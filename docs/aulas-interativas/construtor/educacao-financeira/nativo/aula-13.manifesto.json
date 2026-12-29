@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-13",
+  "title": "Ler com calma e conferir",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Frete, desconto e senha\n\nComparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que a pergunta pede?\n\nAchar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Com a avó, Debinha abriu o frete antes de correr e tirou o desconto uma vez só. Toque num lançamento para incluir ou retirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule o custo da loja A com o frete e o desconto confirmado.",
+                "hints": [
+                  "Comece com o preço de A e inclua o frete.",
+                  "Nenhum desconto exige compartilhar senha."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "depois": "Chega uma mensagem: mande a senha e ganhe mais desconto. O que fazer?",
+                  "titulo": "Compra protegida",
+                  "consulta": "A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Produto A", "Preço de B", "Frete A", "Desconto A"],
+                    "valores": [4000, 5000, 1500, -500]
+                  },
+                  "respostas": ["Informar só parte da senha", "Fechar a mensagem e pedir ajuda"],
+                  "leituras": [
+                    "A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte. Começo com 0 reais. Produto A, mais 40 reais. Preço de B, mais 50 reais. Frete A, mais 15 reais. Desconto A, menos 5 reais.",
+                    "Informar só parte da senha ou Fechar a mensagem e pedir ajuda."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 1,
+                  "ajuste": "Use apenas dados de A. O desconto reduz o total com entrega.",
+                  "tente": "Senha é só sua. Pense em quem pode ajudar.",
+                  "explanation": "O total de A caiu de cinquenta e cinco para cinquenta. Uma promessa extra não justifica enviar dados."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes de calcular, Dedé achou a palavra que decide e separou os dados que ela pede. Toque numa peça e depois no espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encaixe os valores do empréstimo, dos juros e do total devolvido. Uma peça sobra.",
+                "hints": [
+                  "Releia a história: quanto foi emprestado e quanto voltou?",
+                  "Volte à palavra juros."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "depois": "Uma colega marcou R$ 100 quando pediram só os juros. O que ela deve marcar?",
+                  "titulo": "Revise o enunciado",
+                  "consulta": "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Capital", "Juros", "Montante"],
+                    "itens": ["R$ 20", "R$ 100", "R$ 80", "R$ 180"]
+                  },
+                  "respostas": [
+                    "Manter o total",
+                    "Marcar os R$ 80 recebidos",
+                    "Marcar só a diferença de R$ 20"
+                  ],
+                  "leituras": [
+                    "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças. Espaços. Capital, Juros, Montante. Peças. R$ 20, R$ 100, R$ 80, R$ 180.",
+                    "Manter o total ou Marcar os R$ 80 recebidos ou Marcar só a diferença de R$ 20."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "ajuste": "Releia quanto foi emprestado e quanto voltou. O juro é só o que veio a mais.",
+                  "tente": "A pergunta pede o acréscimo acima do valor emprestado.",
+                  "explanation": "Oitenta de capital mais vinte de juros formam cem de montante. A pergunta determina qual parte usar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Frete, desconto e senha",
+      "objective": "Comparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que a pergunta pede?",
+      "objective": "Achar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verifique a segurança de uma oferta e revise os dados pedidos em uma questão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

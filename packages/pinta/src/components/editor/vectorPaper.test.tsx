@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createCanvas, loadImage } from '@napi-rs/canvas'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { COPY } from '../../core/copy'
 import { createVectorBackgroundAsset } from '../../core/project'
 import { buildStudioPayload } from '../../export/studioBridge'
@@ -26,7 +26,18 @@ test('o papel mostra transparência, troca só a visualização e conserva branc
   const before = JSON.stringify(asset)
   render(<PintaApp persistence={persistence} />)
   fireEvent.click(await screen.findByRole('button', { name: /Abrir neve-transparente/ }))
-  const select = await screen.findByRole('combobox', { name: COPY.vector.paperLabel })
+  // Sem lista nativa (C4): a Escolha, três botões lado a lado com o marcado em aria-pressed.
+  const escolha = await screen.findByRole('group', { name: COPY.vector.paperLabel })
+  expect(screen.queryByRole('combobox', { name: COPY.vector.paperLabel })).toBeNull()
+  const botao = (value: string) =>
+    within(escolha).getByRole('button', {
+      name:
+        value === 'white'
+          ? COPY.vector.paperWhite
+          : value === 'dark'
+            ? COPY.vector.paperDark
+            : COPY.vector.paperTransparent,
+    })
   const drawing = screen.getByRole('img', { name: COPY.a11y.drawArea })
   expect(drawing.parentElement?.className).toContain('pin-checkerboard')
   expect(drawing.classList.contains('bg-white/60')).toBe(false)
@@ -35,8 +46,9 @@ test('o papel mostra transparência, troca só a visualização e conserva branc
     ['dark', 'bg-slate-900'],
     ['transparent', 'pin-checkerboard'],
   ]) {
-    fireEvent.change(select, { target: { value } })
+    fireEvent.click(botao(value as string))
     expect(drawing.parentElement?.className).toContain(className)
+    expect(botao(value as string).getAttribute('aria-pressed')).toBe('true')
   }
   expect(JSON.stringify(await persistence.loadAssetById(asset.id))).toBe(before)
   const payload = await buildStudioPayload(asset, () => null, { animationId: null, frameIndex: 0 })

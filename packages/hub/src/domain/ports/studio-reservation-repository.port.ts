@@ -1,13 +1,17 @@
+import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 import type { Thread } from '../thread/thread'
 
 export interface StudioReservationInput {
+  learningAuthority?: LearningPublicationAuthority
   id: string
   scopeKey: string
   idempotencyKey: string
   authorId: string
-  accountId: string
+  accountId: string | null
   audience: 'kids' | 'adult'
   context: string
+  expectedPublishedBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  expectedChannelId?: string
   semanticHash: string
   snapshotHash: string
   /** Only the Members-signed live snapshot supplies an ID. Other IDs are server allocated. */

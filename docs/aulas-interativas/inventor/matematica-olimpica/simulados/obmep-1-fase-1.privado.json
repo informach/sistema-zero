@@ -1,0 +1,832 @@
+{
+  "id": "obmep-1-fase-1",
+  "titulo": "OBMEP 1 · 1ª fase",
+  "band": "inventor",
+  "questoes": 20,
+  "minutos": 150,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "fracoes",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 42 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "504",
+      "value": 504.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "503"
+        },
+        {
+          "id": "B",
+          "label": "506"
+        },
+        {
+          "id": "C",
+          "label": "504"
+        },
+        {
+          "id": "D",
+          "label": "505"
+        },
+        {
+          "id": "E",
+          "label": "502"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "porcentagem",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 45 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "540",
+      "value": 540.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "539"
+        },
+        {
+          "id": "B",
+          "label": "540"
+        },
+        {
+          "id": "C",
+          "label": "542"
+        },
+        {
+          "id": "D",
+          "label": "541"
+        },
+        {
+          "id": "E",
+          "label": "538"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-1-fase-1.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "proporcao",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 48 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "576",
+      "value": 576.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "576"
+        },
+        {
+          "id": "B",
+          "label": "574"
+        },
+        {
+          "id": "C",
+          "label": "578"
+        },
+        {
+          "id": "D",
+          "label": "575"
+        },
+        {
+          "id": "E",
+          "label": "577"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-1-fase-1.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 124 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "9"
+        },
+        {
+          "id": "B",
+          "label": "7"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "8"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-1-fase-1.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "paridade",
+      "prompt": "Quantos inteiros positivos menores que 125 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "7"
+        },
+        {
+          "id": "B",
+          "label": "10"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "9"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "equacao",
+      "prompt": "Resolva 3x+4=22.",
+      "answer": "6",
+      "value": 6.0,
+      "kind": "numeric",
+      "solution": "3x=18; x=6. Conferir na equação inicial.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "8"
+        },
+        {
+          "id": "B",
+          "label": "5"
+        },
+        {
+          "id": "C",
+          "label": "7"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.obmep-1-fase-1.6",
+      "number": 6,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "area",
+      "prompt": "De um retângulo 7 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+      "answer": "50",
+      "value": 50.0,
+      "kind": "numeric",
+      "solution": "Área total 56, menos 6: 50.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "51"
+        },
+        {
+          "id": "B",
+          "label": "52"
+        },
+        {
+          "id": "C",
+          "label": "49"
+        },
+        {
+          "id": "D",
+          "label": "48"
+        },
+        {
+          "id": "E",
+          "label": "50"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-1-fase-1.7",
+      "number": 7,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "cubos",
+      "prompt": "Um cubo 14×14×14 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "144",
+      "value": 144.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "145"
+        },
+        {
+          "id": "B",
+          "label": "142"
+        },
+        {
+          "id": "C",
+          "label": "144"
+        },
+        {
+          "id": "D",
+          "label": "143"
+        },
+        {
+          "id": "E",
+          "label": "146"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.8",
+      "number": 8,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Num grupo de 41 pessoas, 20 usam A e 29 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 37. Interseção=20+29−37=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "14"
+        },
+        {
+          "id": "B",
+          "label": "11"
+        },
+        {
+          "id": "C",
+          "label": "12"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "13"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.9",
+      "number": 9,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 10 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "10/33",
+      "value": 0.30303030303030304,
+      "kind": "numeric",
+      "solution": "AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "10/33"
+        },
+        {
+          "id": "B",
+          "label": "317/1155"
+        },
+        {
+          "id": "C",
+          "label": "383/1155"
+        },
+        {
+          "id": "D",
+          "label": "284/1155"
+        },
+        {
+          "id": "E",
+          "label": "416/1155"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-1-fase-1.10",
+      "number": 10,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "fracoes",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 51 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "612",
+      "value": 612.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "613"
+        },
+        {
+          "id": "B",
+          "label": "614"
+        },
+        {
+          "id": "C",
+          "label": "610"
+        },
+        {
+          "id": "D",
+          "label": "611"
+        },
+        {
+          "id": "E",
+          "label": "612"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-1-fase-1.11",
+      "number": 11,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "porcentagem",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 54 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "648",
+      "value": 648.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "646"
+        },
+        {
+          "id": "B",
+          "label": "649"
+        },
+        {
+          "id": "C",
+          "label": "648"
+        },
+        {
+          "id": "D",
+          "label": "650"
+        },
+        {
+          "id": "E",
+          "label": "647"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.12",
+      "number": 12,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "proporcao",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 57 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "684",
+      "value": 684.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "686"
+        },
+        {
+          "id": "B",
+          "label": "683"
+        },
+        {
+          "id": "C",
+          "label": "684"
+        },
+        {
+          "id": "D",
+          "label": "685"
+        },
+        {
+          "id": "E",
+          "label": "682"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.13",
+      "number": 13,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 126 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "9"
+        },
+        {
+          "id": "B",
+          "label": "7"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.14",
+      "number": 14,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "paridade",
+      "prompt": "Quantos inteiros positivos menores que 127 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "9"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.15",
+      "number": 15,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "equacao",
+      "prompt": "Para x real, qual é o menor valor de x²−26x+171?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1"
+        },
+        {
+          "id": "B",
+          "label": "2"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "0"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-1-fase-1.16",
+      "number": 16,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "area",
+      "prompt": "Um retângulo tem perímetro 82 cm. Seu comprimento é 15 cm maior que a largura. Qual é sua área?",
+      "answer": "364",
+      "value": 364.0,
+      "kind": "numeric",
+      "solution": "Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": "cm²",
+      "choices": [
+        {
+          "id": "A",
+          "label": "366"
+        },
+        {
+          "id": "B",
+          "label": "365"
+        },
+        {
+          "id": "C",
+          "label": "364"
+        },
+        {
+          "id": "D",
+          "label": "363"
+        },
+        {
+          "id": "E",
+          "label": "362"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.17",
+      "number": 17,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "cubos",
+      "prompt": "Um cubo 15×15×15 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "156",
+      "value": 156.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "155"
+        },
+        {
+          "id": "B",
+          "label": "158"
+        },
+        {
+          "id": "C",
+          "label": "156"
+        },
+        {
+          "id": "D",
+          "label": "154"
+        },
+        {
+          "id": "E",
+          "label": "157"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-1-fase-1.18",
+      "number": 18,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Num grupo de 42 pessoas, 20 usam A e 30 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 38. Interseção=20+30−38=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "13"
+        },
+        {
+          "id": "B",
+          "label": "12"
+        },
+        {
+          "id": "C",
+          "label": "14"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "11"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-1-fase-1.19",
+      "number": 19,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 5 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "10/21",
+      "value": 0.47619047619047616,
+      "kind": "numeric",
+      "solution": "AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "10/21"
+        },
+        {
+          "id": "B",
+          "label": "188/483"
+        },
+        {
+          "id": "C",
+          "label": "251/483"
+        },
+        {
+          "id": "D",
+          "label": "272/483"
+        },
+        {
+          "id": "E",
+          "label": "209/483"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-1-fase-1.20",
+      "number": 20,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Cada questão objetiva vale um ponto."
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "engineId": "game-2d",
+    "mode": "cooperative",
+    "target": "browser",
+    "environment": "firefox",
+    "scope": "local",
+    "passed": true,
+    "checks": 92,
+    "stateHashes": {
+      "partida": {
+        "kernel": "fe38ba3c6bfc1b1b4f13f6cd81d2d1b166db3a101aa273d4b7d3f30de3520e84",
+        "presentation": "4b78fea5e65de4403d7b4d241752d254a32f270505d92c6be08997e4b5f60e90"
+      },
+      "botoes": {
+        "kernel": "2e6d808041394f1c893d05680849d78a05d1876f82454b31391589e8e7774ba5",
+        "presentation": "6bff668fa6476e32fb39154d8660b352c81f92b14a2bbffc271b1fbe6685e5ad"
+      },
+      "coleta": {
+        "kernel": "060d1f08c46155c313bf8d0788c27d7646a3b7635f1c9127d0b5a1a79cce9ca9",
+        "presentation": "a592cb1a410b737d7daee7eb514ba2dfe2ca6deb220d02101f46a70b82eec0f5"
+      },
+      "nascer-e-sumir": {
+        "kernel": "2267828f4129bd962b8e9875ecdee865239bac890e8a566a14c0c59c88847a57",
+        "presentation": "69c34fce2e688b52586399ef5502bd92b810ca5ff8c02df7406ccd96aa17a884"
+      },
+      "reconexao": {
+        "kernel": "39d2797f2f2072355576695a374773db9f42e695e37a96295dd9aaa178983ecf",
+        "presentation": "1387d1654872608ffe4453a633580a090aa4b6f2a2d38d1c23605c9c6d061e46"
+      },
+      "pausa-reinicio-recomeco": {
+        "kernel": "37c87937b9c25cf150c6387892099f9ab0b7e4af883eadcb01cf5077a26ae1ce",
+        "presentation": "01724c0ded83694e5d1424d3690bfde3bf7d52ae0b8fcf1f410087006db12ea5"
+      },
+      "hibrido": {
+        "kernel": "c6316313ec6c18a33fecd174f22a79a1df2ff8aea9d7d3fb420dc77acc91d8d9",
+        "presentation": "5d3a906f5b579653cb4f5a83d2fcad7c0a40cb28aae39be2cc915bb05294bf3c"
+      }
+    },
+    "artifactHashes": {
+      "kernel": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+      "rules:cooperative": "aee6d62363984e2f94b00781097d01dbbd6523840824bf4cb571639b904e6879",
+      "rules:turn-based": "9b5e87197c0e59b6ff4a8000df688adc9a77a8fe8b0fb022133c069621abb4a9",
+      "rules:competitive-action": "0c3c644665eaa924afa99ee6e64b0e113a3a1f418fd697fdc58d88dd8fa85cb2",
+      "rules:hybrid": "2a40c7d9654fbc46bc6cc5ac85c37ec16fd2d52007ca4fd6f42b8a70dc0a02e4"
+    },
+    "pending": [
+      "Servidor real, filas e deduplicação durável (MP-18).",
+      "Ponte do Estúdio, SDK mp/sz e prévias reais (MP-21/22): o runtime não executa mp.*.",
+      "Alvos Pro, export web e Python nativo (MP-44/50).",
+      "Homologação online e adapter-support.json assinado: não gerados por resultados locais."
+    ]
+  },
+  {
+    "engineId": "game-2d",
+    "mode": "turn-based",
+    "target": "browser",
+    "environment": "firefox",
+    "scope": "local",
+    "passed": true,
+    "checks": 104,
+    "stateHashes": {
+      "partida": {
+        "kernel": "ca8c1805e8a4c700aa665a1aaa0c6d48891133bcfc0bc34a780e3bc92266be90",
+        "presentation": "4b78fea5e65de4403d7b4d241752d254a32f270505d92c6be08997e4b5f60e90"
+      },
+      "botoes": {
+        "kernel": "ecdf28e5083a7fcd1404684e804a55ccc001a5cdc93d3549dee2704042085333",
+        "presentation": "6bff668fa6476e32fb39154d8660b352c81f92b14a2bbffc271b1fbe6685e5ad"
+      },
+      "coleta": {
+        "kernel": "5ef9c6b0e5e2ef808cb0b1429b96e836e457fb3874085601492c4005a0101977",
+        "presentation": "a592cb1a410b737d7daee7eb514ba2dfe2ca6deb220d02101f46a70b82eec0f5"
+      },
+      "vez": {
+        "kernel": "604165b452ef38b53b787c775bc531b5854b8d244cee9b4cab4986f15331bec1",
+        "presentation": "c58328fc15c3a38d8f659bef89d5855a10c18298fe2f6587523e2958ad6251ae"
+      },
+      "nascer-e-sumir": {
+        "kernel": "f3ecec9d7a9648590555484948580a4e0293aecb064858d624e9af0af37ada6d",
+        "presentation": "69c34fce2e688b52586399ef5502bd92b810ca5ff8c02df7406ccd96aa17a884"
+      },
+      "reconexao": {
+        "kernel": "b56d461b808cdac6ae6d4e46f305d086d6d8c0e64ef6cee10382e06b34ddf421",
+        "presentation": "1387d1654872608ffe4453a633580a090aa4b6f2a2d38d1c23605c9c6d061e46"
+      },
+      "pausa-reinicio-recomeco": {
+        "kernel": "1dc7a077afdab282e6ef470aa2e4a9704470e611994a648ddd80895653af28b7",
+        "presentation": "01724c0ded83694e5d1424d3690bfde3bf7d52ae0b8fcf1f410087006db12ea5"
+      },
+      "hibrido": {
+        "kernel": "c6316313ec6c18a33fecd174f22a79a1df2ff8aea9d7d3fb420dc77acc91d8d9",
+        "presentation": "5d3a906f5b579653cb4f5a83d2fcad7c0a40cb28aae39be2cc915bb05294bf3c"
+      }
+    },
+    "artifactHashes": {
+      "kernel": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+      "rules:cooperative": "aee6d62363984e2f94b00781097d01dbbd6523840824bf4cb571639b904e6879",
+      "rules:turn-based": "9b5e87197c0e59b6ff4a8000df688adc9a77a8fe8b0fb022133c069621abb4a9",
+      "rules:competitive-action": "0c3c644665eaa924afa99ee6e64b0e113a3a1f418fd697fdc58d88dd8fa85cb2",
+      "rules:hybrid": "2a40c7d9654fbc46bc6cc5ac85c37ec16fd2d52007ca4fd6f42b8a70dc0a02e4"
+    },
+    "pending": [
+      "Servidor real, filas e deduplicação durável (MP-18).",
+      "Ponte do Estúdio, SDK mp/sz e prévias reais (MP-21/22): o runtime não executa mp.*.",
+      "Alvos Pro, export web e Python nativo (MP-44/50).",
+      "Homologação online e adapter-support.json assinado: não gerados por resultados locais."
+    ]
+  },
+  {
+    "engineId": "game-2d",
+    "mode": "competitive-action",
+    "target": "browser",
+    "environment": "firefox",
+    "scope": "local",
+    "passed": true,
+    "checks": 92,
+    "stateHashes": {
+      "partida": {
+        "kernel": "32ecbe55056af4afca1e7f33f7b78cb13d0d8d52fa296759eaf5663189b62b21",
+        "presentation": "4b78fea5e65de4403d7b4d241752d254a32f270505d92c6be08997e4b5f60e90"
+      },
+      "botoes": {
+        "kernel": "34e45113b5e2e337f98ebb05710cc027f7d87ba485e5f2d6e71ffb9fb67bfbb0",
+        "presentation": "6bff668fa6476e32fb39154d8660b352c81f92b14a2bbffc271b1fbe6685e5ad"
+      },
+      "coleta": {
+        "kernel": "3a530287e2037bd18fa327daa2699d5f33708f134112c3c181390eba9a3433fb",
+        "presentation": "a592cb1a410b737d7daee7eb514ba2dfe2ca6deb220d02101f46a70b82eec0f5"
+      },
+      "nascer-e-sumir": {
+        "kernel": "fc88340f90fe1d7f5c703711a63a2e8f43c2a604619c8b4297517ec921dac09c",
+        "presentation": "69c34fce2e688b52586399ef5502bd92b810ca5ff8c02df7406ccd96aa17a884"
+      },
+      "reconexao": {
+        "kernel": "33a844af5eb7f442af83042a0a142e454777c5231c31063a1e9fa5b11ddfdd1e",
+        "presentation": "1387d1654872608ffe4453a633580a090aa4b6f2a2d38d1c23605c9c6d061e46"
+      },
+      "pausa-reinicio-recomeco": {
+        "kernel": "18bbc0a0d2914e946b11e3adbe2417bb247cec19bab28cf38a86f325f8fc83b0",
+        "presentation": "01724c0ded83694e5d1424d3690bfde3bf7d52ae0b8fcf1f410087006db12ea5"
+      },
+      "hibrido": {
+        "kernel": "c6316313ec6c18a33fecd174f22a79a1df2ff8aea9d7d3fb420dc77acc91d8d9",
+        "presentation": "5d3a906f5b579653cb4f5a83d2fcad7c0a40cb28aae39be2cc915bb05294bf3c"
+      }
+    },
+    "artifactHashes": {
+      "kernel": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+      "rules:cooperative": "aee6d62363984e2f94b00781097d01dbbd6523840824bf4cb571639b904e6879",
+      "rules:turn-based": "9b5e87197c0e59b6ff4a8000df688adc9a77a8fe8b0fb022133c069621abb4a9",
+      "rules:competitive-action": "0c3c644665eaa924afa99ee6e64b0e113a3a1f418fd697fdc58d88dd8fa85cb2",
+      "rules:hybrid": "2a40c7d9654fbc46bc6cc5ac85c37ec16fd2d52007ca4fd6f42b8a70dc0a02e4"
+    },
+    "pending": [
+      "Servidor real, filas e deduplicação durável (MP-18).",
+      "Ponte do Estúdio, SDK mp/sz e prévias reais (MP-21/22): o runtime não executa mp.*.",
+      "Alvos Pro, export web e Python nativo (MP-44/50).",
+      "Homologação online e adapter-support.json assinado: não gerados por resultados locais."
+    ]
+  }
+]

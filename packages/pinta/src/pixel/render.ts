@@ -1,3 +1,5 @@
+import type { CharacterFace } from '@sistemazero/core/character-face'
+import { faceUrl } from '@sistemazero/core/character-face'
 /**
  * Única camada canvas do motor pixel. Duas partes:
  * - `bitmapToRGBA` — PURA (índices → RGBA pela paleta), testável sem DOM.
@@ -100,6 +102,21 @@ export function paintBitmapCapped(
  * Pinta o bitmap 1:1 num canvas (redimensiona o canvas para o bitmap).
  * Devolve false se o ambiente não tem contexto 2D (happy-dom).
  */
+export function paintCharacter(
+  canvas: HTMLCanvasElement,
+  bitmap: PintaBitmap,
+  colors: readonly string[],
+  face?: CharacterFace,
+) {
+  if (!paintBitmap(canvas, bitmap, colors) || !face) return
+  const layer = new Image()
+  layer.onload = () => canvas.getContext('2d')?.drawImage(layer, 0, 0)
+  layer.src = faceUrl(face, 'normal', bitmap.width, bitmap.height)
+  return () => {
+    layer.onload = null
+  }
+}
+
 export function paintBitmap(
   canvas: HTMLCanvasElement,
   bitmap: PintaBitmap,

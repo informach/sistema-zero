@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import {
   buildProjectRunContextRuntime,
   createProjectRunContext,
+  lifecycleContractForExtensions,
   type ManagedProjectRun,
   type ProjectLifecycleTarget,
   type ProjectRunClock,
@@ -279,6 +280,51 @@ function createManagedGameTwoDRuntime() {
     cancelFrame,
   }
 }
+
+it('descarta recursos complementares no restart, stop e reload sem criar outro palco', () => {
+  const harness = createManagedGameTwoDRuntime()
+  const channel = new EventTarget()
+  const received: number[] = []
+  const runs: ManagedProjectRun[] = []
+  let generation = 0
+  const companion = {
+    attachRun(context: ManagedProjectRun) {
+      runs.push(context)
+      const current = ++generation
+      const receive = () => received.push(current)
+      channel.addEventListener('frame', receive)
+      context.registerResource(() => channel.removeEventListener('frame', receive))
+    },
+  }
+  const code = generateJS({
+    behavior: { start: [], events: [], loops: [] },
+    lifecycle: lifecycleContractForExtensions([
+      { extensionId: 'game-2d' },
+      { extensionId: 'multiplayer' },
+    ]),
+  })
+  const execute = () =>
+    new Function('SZGame2D', 'SZMultiplayer', 'window', code)(
+      harness.api,
+      companion,
+      harness.runtimeWindow,
+    )
+  execute()
+  channel.dispatchEvent(new Event('frame'))
+  harness.api.restart()
+  channel.dispatchEvent(new Event('frame'))
+  expect(received).toEqual([1, 2])
+  expect(runs[0]?.signal.aborted).toBe(true)
+  harness.lifecycle.dispose()
+  channel.dispatchEvent(new Event('frame'))
+  expect(received).toEqual([1, 2])
+  expect(runs[1]?.signal.aborted).toBe(true)
+  execute()
+  channel.dispatchEvent(new Event('frame'))
+  expect(received).toEqual([1, 2, 3])
+  harness.lifecycle.dispose()
+  expect(runs.every((run) => run.signal.aborted)).toBe(true)
+})
 
 function runNextFrame(frames: Map<number, FrameRequestCallback>, time = 16): void {
   const next = frames.entries().next()
@@ -773,5 +819,24 @@ describe('recursos genéricos da execução do projeto', () => {
     expect(reparsed).toEqual(DEFERRED_CALLBACKS_BEHAVIOR)
     expect(code).toContain('.setEventHandler(')
     expect(code).toContain('.run(() => {')
+  })
+
+  it('round-trip retira só o attach complementar gerado e preserva código colado depois', () => {
+    const code = generateJS({
+      behavior: BEHAVIOR,
+      lifecycle: lifecycleContractForExtensions([
+        { extensionId: 'game-2d' },
+        { extensionId: 'multiplayer' },
+      ]),
+    })
+    const parse = (jsSource: string) =>
+      parseProjectFilesFromParts({ html: [], cssSource: '', jsSource }).ir.behavior
+    expect(parse(code)).toEqual(BEHAVIOR)
+    const withPaste = parse(`${code}\nconsole.log("colado");`)
+    expect(withPaste.start).toEqual([
+      { type: 'consoleLog', value: { type: 'str', value: 'colado' } },
+    ])
+    expect(withPaste.events).toEqual(BEHAVIOR.events)
+    expect(withPaste.loops).toEqual(BEHAVIOR.loops)
   })
 })

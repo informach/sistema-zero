@@ -79,6 +79,9 @@ export class KnowledgeAnswerService {
         const result = await this.llm.complete({
           schema: AnswerSchema,
           label: 'draft',
+          // Automação, sombra e avaliação medem/usam o modelo AVALIADO: nunca outro da fila.
+          pinModel:
+            input.purpose === 'automatic' || input.purpose === 'shadow' || input.purpose === 'test',
           maxTokens: 1500,
           temperature: 0,
           deadline: input.deadline,

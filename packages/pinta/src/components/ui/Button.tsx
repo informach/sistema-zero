@@ -1,3 +1,5 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Botao, Instrumento, useDentroDaJanela, usePecasDoKids } from '@sistemazero/ui/kids'
 /**
  * Botão base do Pinta: alvos ≥44px (público kids), variantes por token
  * `pin-*`. CTA primário usa a pill "3D" de sombra dura (.pin-btn-3d, espelho
@@ -5,6 +7,7 @@
  */
 import { clsx } from 'clsx'
 import type { ButtonHTMLAttributes, JSX, Ref } from 'react'
+import { corDoDesenho } from './corDoDesenho'
 import { type LucideIcon, Plus } from './icons'
 
 export type ButtonVariant =
@@ -64,6 +67,25 @@ export function Button({
   /** React 19 entrega o `ref` como prop: ele segue no spread até o `<button>`. */
   ref?: Ref<HTMLButtonElement>
 }): JSX.Element {
+  const naJanela = useDentroDaJanela()
+  if (
+    naJanela &&
+    (variant === 'primary' ||
+      variant === 'danger' ||
+      (variant === 'outline' && props['aria-pressed'] == null))
+  ) {
+    return (
+      <Botao
+        {...props}
+        type={type ?? 'button'}
+        className={className}
+        icone={null}
+        papel={variant === 'primary' ? 'projeto' : variant === 'danger' ? 'tirar' : 'outro'}
+      >
+        {props.children}
+      </Botao>
+    )
+  }
   if (isPillVariant(variant)) {
     // A receita já traz foco, desabilitado e o toque; nada da base aqui.
     return (
@@ -166,19 +188,41 @@ export function AddDotButton({
  * sendo o rótulo puro, que é como o leitor de tela e os testes o encontram.
  */
 export function ToolButton({
+  instrument = false,
   icon: Icon,
   label,
   active,
   shortcut,
   tone,
+  curto = label.replace(/ \(.*\)$/, ''),
   ...props
 }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-label' | 'title'> & {
+  instrument?: boolean
   icon: LucideIcon
   label: string
+  /** O começo do nome, que é o que cabe embaixo do desenho. O leitor de tela diz o nome todo. */
+  curto?: string
   active?: boolean
   shortcut?: string
   tone?: IconButtonTone
 }): JSX.Element {
+  const presentation = useCreatorPresentation()
+  const kids = usePecasDoKids()
+  if (instrument && kids)
+    return (
+      <Instrumento
+        {...props}
+        nome={curto}
+        aria-label={curto === label ? undefined : label}
+        cor={corDoDesenho(Icon)}
+        desenho={<Icon />}
+        escolhido={active}
+        tecla={shortcut}
+        title={shortcut ? `${label} (${shortcut})` : curto === label ? undefined : label}
+      />
+    )
+  const words = instrument && (presentation?.supports.words ?? false)
+  const large = instrument && (presentation?.supports.largeControls ?? false)
   return (
     <IconButton
       active={active ?? false}
@@ -187,8 +231,22 @@ export function ToolButton({
       aria-pressed={active}
       title={shortcut ? `${label} (${shortcut})` : label}
       {...props}
+      style={{
+        ...props.style,
+        // "Botões maiores": o toque da faixa (o host já o sobe um degrau, C4 de 12/12/2026); sem
+        // faixa, os 56px de sempre.
+        ...(large ? { minHeight: 'var(--fx-toque, 56px)', minWidth: 'var(--fx-toque, 56px)' } : {}),
+        ...(words ? { height: 'auto' } : {}),
+        ...(presentation?.supports.reducedMotion ? { transition: 'none' } : {}),
+      }}
+      className={clsx(props.className, words && 'flex-col gap-1 px-1 py-2 text-center')}
     >
-      <Icon aria-hidden="true" className="size-5" />
+      <Icon aria-hidden="true" className="size-5 shrink-0" />
+      {words ? (
+        <span className="line-clamp-2 max-w-20 whitespace-normal break-words text-xs leading-tight">
+          {label}
+        </span>
+      ) : null}
     </IconButton>
   )
 }

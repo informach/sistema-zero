@@ -1,0 +1,159 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-10",
+  "title": "O preço da permissão",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Só o dado necessário\n\nDistinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que os termos dizem\n\nDistinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Dado pessoal diz quem você é, onde está ou com quem fala; antes de permitir, pergunte se a tarefa precisa dele, como no quiz do Dedé, que só precisava da câmera para montar a foto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Trace uma rota usando apenas o dado necessário.",
+                "hints": [
+                  "É preciso acompanhar todos os seus movimentos para escolher onde a rota começa?",
+                  "Os contatos mudam alguma coisa no caminho do portão até o palco?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "dados",
+                  "historia": "O Dedé baixou um aplicativo de teste: qual personagem de anime você é? Antes do resultado, o aplicativo pediu três coisas: a câmera, para montar a foto com o personagem, a localização o tempo todo e a lista de contatos. Dado pessoal é o que diz quem você é, onde está ou com quem fala. A localização contínua mostra a sua rotina inteira: a casa, a escola, a hora em que você sai. E os contatos entregam gente que nunca baixou o aplicativo. A pergunta que resolve é: para esta tarefa, esse dado é necessário? Qual dos três pedidos tem a ver com montar a foto? Aponte. A câmera. Os outros dois não mudam o resultado. Por que dar os contatos expõe pessoas que nem sabem que o aplicativo existe? Guarde essa ideia, porque daqui a pouco é você quem vai traçar uma rota no mapa da feira.",
+                  "titulo": "Só o dado necessário",
+                  "quadro": "O mapa calcula a rota a partir de um ponto de partida. Ele pede localização contínua e acesso aos contatos.",
+                  "grupos": [
+                    {
+                      "nome": "Origem",
+                      "opcoes": ["GPS contínuo", "Portão escolhido"]
+                    },
+                    {
+                      "nome": "Contatos",
+                      "opcoes": ["Recusar", "Permitir"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "dados",
+                  "planos": [[1, 0]],
+                  "ajuste": "O portão já indica onde começar. GPS contínuo registra mais que o necessário.",
+                  "tente": "A origem está certa. Agora os contatos: eles mudam alguma coisa na rota?",
+                  "explanation": "A rota manual usa o portão e dispensa acesso aos contatos e ao histórico de movimentos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Ao ler termos de uso, pergunte para que os dados vão servir, por quanto tempo ficam guardados e com quem são compartilhados, como no sorteio do fone, que pedia o contato para entregar o prêmio e abria outros usos sem prazo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leia a cláusula e decida o que fazer com os lembretes.",
+                "hints": [
+                  "Compare o lembrete do dia da feira com o uso descrito para depois.",
+                  "Que pergunta, respondida, mudaria a sua decisão de ativar?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "termos",
+                  "historia": "A Debinha viu um sorteio de fone: era só se cadastrar com nome, e-mail e telefone. Nos termos, depois de muita rolagem, estava escrito: os dados poderão ser compartilhados com empresas parceiras para fins de marketing, por prazo indeterminado. Para entregar o fone, a loja precisa de um contato. Só que a frase abre outros usos, sem dizer quem recebe e sem data para apagar. Três perguntas ajudam a ler um termo: para que os dados vão servir, por quanto tempo ficam guardados e com quem são compartilhados. Para entregar o prêmio, a loja precisa de um contato? Responda com o polegar. Precisa. O problema é o resto da frase. Por que o prazo indeterminado pesa tanto quanto as empresas parceiras? Agora é a sua vez: trace uma rota no mapa da feira e, depois, leia os termos de um serviço de lembretes.",
+                  "titulo": "O que os termos dizem",
+                  "quadro": "“Usaremos os dados no aviso e em campanhas futuras de parceiros, por prazo indeterminado.”",
+                  "grupos": [
+                    {
+                      "nome": "Uso além do aviso",
+                      "opcoes": ["Enviar o lembrete", "Campanhas de parceiros"]
+                    },
+                    {
+                      "nome": "Perguntar",
+                      "opcoes": ["Qual é a cor do aviso?", "Quem recebe e até quando?"]
+                    },
+                    {
+                      "nome": "Até esclarecer",
+                      "opcoes": ["Adiar ativação", "Aceitar tudo"]
+                    }
+                  ],
+                  "exemplo": [0, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "termos",
+                  "planos": [[1, 1, 0]],
+                  "ajuste": "O lembrete era esperado. Qual uso adicional aparece na cláusula?",
+                  "tente": "Você achou o uso a mais. Agora releia a pergunta e a decisão: elas tratam do que ainda falta saber?",
+                  "explanation": "A cláusula amplia a finalidade. Sem prazo e destinatários claros, é possível adiar o aceite e pedir apoio."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Só o dado necessário",
+      "objective": "Distinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que os termos dizem",
+      "objective": "Distinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

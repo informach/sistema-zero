@@ -1,0 +1,260 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-37-calendario",
+  "title": "Semanas, meses e intervalos de tempo",
+  "blocks": [
+    {
+      "key": "video-37-ideia",
+      "plannedVideo": "Título: Semanas inteiras não mudam o dia\n\nFala integral e direção visual no roteiro 37-calendario.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-37-aplicar",
+      "plannedVideo": "Título: A linha do tempo ou os minutos do dia\n\nFala integral e direção visual no roteiro 37-calendario.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a hora cheia divide o intervalo em antes e depois dela. Até a hora cheia falta sessenta menos os minutos do relógio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quanto do campeonato passa das 21h? Primeiro ande até a linha das 21h.",
+                "hints": ["Ande até a linha das 21h.", "Quanto andou até ela?"],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 1,
+                  "inicio": 1248,
+                  "passo": 12,
+                  "blocos": 12,
+                  "marco": 1260,
+                  "nome": "campeonato",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Até as 21h", "O que passa das 21h"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "O campeonato passa das 21h por mais de 2 horas?",
+                    "opcoes": ["Mais de 2 horas", "Menos de 2 horas"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Início mais duração sempre dá um horário do mesmo dia.",
+                    "casos": [
+                      "20h48 + 144 min",
+                      "144 min, sem a hora de início",
+                      "23h12 + 144 min"
+                    ],
+                    "pergunta": "Para o fim cair no mesmo dia, o que precisa valer?",
+                    "condicoes": [
+                      "A duração ter menos de 3 horas.",
+                      "O início ser depois do meio-dia.",
+                      "Início mais duração, em minutos do dia, não passar de 24 × 60 = 1440."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 48,
+                          "fala": "48 é o minuto do começo. Conte de 20h48 até 21h."
+                        },
+                        {
+                          "valor": 60,
+                          "fala": "60 é uma hora inteira. Conte de 20h48 até 21h."
+                        }
+                      ],
+                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 21h."
+                    },
+                    {
+                      "certo": 132,
+                      "erros": [
+                        {
+                          "valor": 144,
+                          "fala": "144 é o campeonato todo."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é antes das 21h."
+                        },
+                        {
+                          "valor": 96,
+                          "fala": "Esse tirou 48, o minuto do relógio. Tire só o pedaço antes das 21h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 21h."
+                    }
+                  ],
+                  "explanation": "Isso! 12 minutos até as 21h. Depois das 21h: 144 − 12 = 132 minutos, até as 23h12.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "20h48 + 2h24 = 23h12, no mesmo dia. Este caso só confirma.",
+                      "Sem a hora de início não há soma para fazer: nem testa a afirmação.",
+                      "23h12 + 2h24 passa da meia-noite: acaba à 1h36 do dia seguinte. A afirmação cai!"
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "144 min são menos de 3 horas, e de 23h12 o fim passa da meia-noite.",
+                      "23h12 é depois do meio-dia, e o fim cai no dia seguinte.",
+                      "Isso! 12 minutos até as 21h. Depois das 21h: 144 − 12 = 132 minutos, até as 23h12."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: conte o pedaço até a hora cheia e tire esse pedaço da duração inteira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos minutos do trajeto passam das 18h?",
+                "hints": ["Primeiro até as 18h.", "Depois conte o que passa das 18h."],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 2,
+                  "inicio": 1062,
+                  "passo": 18,
+                  "blocos": 11,
+                  "marco": 1080,
+                  "nome": "trajeto",
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Até as 18h", "O que passa das 18h"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "O trajeto passa das 18h por mais, por menos ou por exatamente 3 horas?",
+                    "opcoes": ["Mais de 3 horas", "Menos de 3 horas", "Exatamente 3 horas"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A hora do fim é a hora do início mais as horas inteiras da duração.",
+                    "casos": ["17h10 + 198 min", "17h42 + 198 min", "17h42 − 198 min"],
+                    "pergunta": "Quando somar só as horas inteiras dá a hora certa do fim?",
+                    "condicoes": [
+                      "Quando a duração passa de 1 hora.",
+                      "Quando os minutos do início mais os que sobram da duração não chegam a 60.",
+                      "Quando a duração tem menos de 4 horas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 180,
+                      "erros": [
+                        {
+                          "valor": 198,
+                          "fala": "198 é o trajeto todo."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Esses 18 minutos ficam antes das 18h."
+                        },
+                        {
+                          "valor": 156,
+                          "fala": "Esse tirou 42, o minuto do relógio. Tire só o pedaço antes das 18h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 18h."
+                    }
+                  ],
+                  "explanation": "Isso! 18 minutos até as 18h. Depois: 198 − 18 = 180 minutos, até as 21h.",
+                  "previsao": 2,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "198 min = 3h18: 17 + 3 = 20, e o fim é 20h28. Este caso só confirma.",
+                      "198 min = 3h18, mas 42 + 18 = 60 minutos viram mais 1 hora: o fim é 21h, não 20h. A afirmação cai!",
+                      "Isso volta no tempo, não soma a duração: nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "198 min passam de 1 hora, e o fim foi 21h, não 20h.",
+                      "Isso! 18 minutos até as 18h. Depois: 198 − 18 = 180 minutos, até as 21h.",
+                      "198 min são menos de 4 horas, e mesmo assim a troca de 60 deu mais 1 hora."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Semanas inteiras não mudam o dia",
+      "objective": "Partir um intervalo de tempo na hora cheia e achar o pedaço antes e o depois dela, escrevendo o horário em minutos do dia e usando o resto da divisão por sessenta, ou por sete no calendário, para dizer quando a conta passa de hora ou de semana.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A linha do tempo ou os minutos do dia",
+      "objective": "Partir um intervalo de tempo na hora cheia e achar o pedaço antes e o depois dela, escrevendo o horário em minutos do dia e usando o resto da divisão por sessenta, ou por sete no calendário, para dizer quando a conta passa de hora ou de semana.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Partir um intervalo de tempo na hora cheia e achar o pedaço antes e o depois dela, escrevendo o horário em minutos do dia e usando o resto da divisão por sessenta, ou por sete no calendário, para dizer quando a conta passa de hora ou de semana.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

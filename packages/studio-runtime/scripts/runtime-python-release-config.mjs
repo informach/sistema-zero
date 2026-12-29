@@ -8,6 +8,9 @@ const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 /** Promote one public SDK, retaining every old deployment's immutable bytes.
  * Retired releases continue serving saved projects. Only the reviewed active
  * release of this same profile may retire; no unrelated setting can change.
+ * `release` é a entrada revisada do ambiente em
+ * `scripts/release/objectives-python-releases.json`: a identidade permanente
+ * esperada e se a release declara o Multiplayer (só então a extensão aparece).
  */
 export function pythonReleaseConfigurationTransition(
   bindings,
@@ -17,7 +20,18 @@ export function pythonReleaseConfigurationTransition(
   afterBytes,
   markerBytes,
   environment,
+  release,
 ) {
+  assert(typeof release?.releaseId === 'string' && release.releaseId.length > 0)
+  assert([undefined, true].includes(release.multiplayer))
+  assert([undefined, true].includes(release.multiplayerPgzero))
+  assert(!release.multiplayerPgzero || release.multiplayer)
+  assert([undefined, true].includes(release.multiplayerPygame))
+  assert(!release.multiplayerPygame || release.multiplayer)
+  assert([undefined, true].includes(release.multiplayerRaylib2d))
+  assert(!release.multiplayerRaylib2d || release.multiplayer)
+  assert([undefined, true].includes(release.multiplayerRaylib3d))
+  assert(!release.multiplayerRaylib3d || release.multiplayer)
   assert.equal(descriptor.version, 1)
   assert.equal(descriptor.environment, environment)
   for (const key of [
@@ -42,7 +56,20 @@ export function pythonReleaseConfigurationTransition(
   })
   assert.equal(before.version, 1)
   assert.equal(after.version, 1)
-  assert.deepEqual(after.parentOrigins, before.parentOrigins)
+  // Só a origem HTTPS exata da Escola do ambiente pode ser acrescentada, mantendo
+  // todas as origens anteriores na mesma ordem e sem aceitar domínios por sufixo.
+  if (release.schoolOrigin !== undefined) {
+    assert(['staging', 'production'].includes(environment))
+    assert.equal(
+      release.schoolOrigin,
+      environment === 'staging'
+        ? 'https://escola-staging.up.railway.app'
+        : 'https://escola-production-05542496.up.railway.app',
+    )
+    assert.deepEqual(after.parentOrigins, [
+      ...new Set([...before.parentOrigins, release.schoolOrigin]),
+    ])
+  } else assert.deepEqual(after.parentOrigins, before.parentOrigins)
   assert.equal(after.deployments.length, before.deployments.length + 1)
   let retired = 0
   for (const [index, original] of before.deployments.entries()) {
@@ -60,13 +87,13 @@ export function pythonReleaseConfigurationTransition(
   assert.equal(retired, 1, 'Expected exactly one previous authoring SDK')
   const added = after.deployments.at(-1)
   assert.equal(added.status, 'active')
-  const release = added.deployment.release
-  assert.equal(release.profileId, 'python-browser')
-  assert.equal(release.releaseId, '2026-12-12-objectives-1')
-  assert.equal(release.manifestSha256, descriptor.runtimeManifestSha256)
-  assert.equal(release.manifest.programmingLanguage, 'python')
+  const manifest = added.deployment.release
+  assert.equal(manifest.profileId, 'python-browser')
+  assert.equal(manifest.releaseId, release.releaseId)
+  assert.equal(manifest.manifestSha256, descriptor.runtimeManifestSha256)
+  assert.equal(manifest.manifest.programmingLanguage, 'python')
   for (const capability of ['edit', 'execute', 'export-source'])
-    assert(release.manifest.capabilities.includes(capability))
+    assert(manifest.manifest.capabilities.includes(capability))
   for (const feature of [
     'python-source-analysis-batch-v1',
     'python-scoped-evidence-v2',
@@ -74,7 +101,45 @@ export function pythonReleaseConfigurationTransition(
     'python-bound-member-evidence-v1',
     'python-project-module-probes-v1',
   ])
-    assert(release.manifest.python.features.includes(feature))
+    assert(manifest.manifest.python.features.includes(feature))
+  // O Multiplayer só aparece quando a entrada revisada o pede, e sobre a ponte Python dele.
+  const multiplayer = (manifest.manifest.extensions ?? []).filter(({ id }) => id === 'multiplayer')
+  assert.equal(
+    multiplayer.length,
+    release.multiplayer ? 1 : 0,
+    'Unexpected Multiplayer declaration',
+  )
+  if (release.multiplayer)
+    assert(manifest.manifest.python.features.includes('python-multiplayer-turtle-v1'))
+  // Por motor: o Pygame Zero abre na partida só quando a entrada revisada pede e os bytes trazem
+  // a execução protegida dele (sem o Multiplayer declarado, o recurso não abre nada).
+  if (release.multiplayer)
+    assert.equal(
+      manifest.manifest.python.features.includes('python-multiplayer-pgzero-v1'),
+      release.multiplayerPgzero === true,
+      'Pygame Zero Multiplayer differs from the reviewed release entry',
+    )
+  // pygame-ce (MP-41): the same per-engine proof, with the mark proposed to the Core
+  // (`python-multiplayer-pygame-v1`). Until it exists, no bytes carry it and no entry may ask.
+  if (release.multiplayer)
+    assert.equal(
+      manifest.manifest.python.features.includes('python-multiplayer-pygame-v1'),
+      release.multiplayerPygame === true,
+      'pygame-ce Multiplayer differs from the reviewed release entry',
+    )
+  // Raylib 2D and Raylib 3D (MP-42/MP-43): the same per-engine proof, one mark per extension.
+  if (release.multiplayer) {
+    assert.equal(
+      manifest.manifest.python.features.includes('python-multiplayer-raylib2d-v1'),
+      release.multiplayerRaylib2d === true,
+      'Raylib 2D Multiplayer differs from the reviewed release entry',
+    )
+    assert.equal(
+      manifest.manifest.python.features.includes('python-multiplayer-raylib3d-v1'),
+      release.multiplayerRaylib3d === true,
+      'Raylib 3D Multiplayer differs from the reviewed release entry',
+    )
+  }
   assert.equal(
     after.deployments.filter(
       (entry) =>

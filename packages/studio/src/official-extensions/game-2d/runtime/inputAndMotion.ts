@@ -27,7 +27,7 @@ export const gameTwoDInputAndMotionRuntime = `  // ---- Ponteiro (mouse/toque, P
     return { x: ((e.clientX || 0) - left) * sx, y: ((e.clientY || 0) - top) * sy };
   }
   window.addEventListener('pointermove', function (e) {
-    var fromStage = _canvasEventTarget(e && e.target);
+    var fromStage = _canvasEventTarget(e);
     var continuesStageDrag = pointer.down && _activePointerId === _eventPointerId(e);
     if (!fromStage && !continuesStageDrag) return;
     var p = pointerXY(e); pointer.x = p.x; pointer.y = p.y;
@@ -47,15 +47,17 @@ export const gameTwoDInputAndMotionRuntime = `  // ---- Ponteiro (mouse/toque, P
   /** Verdadeiro enquanto o botão do mouse ou o dedo está pressionado no jogo. */
   function pointerDown() { return !!pointer.down; }
   /**
-   * @param {EventTarget | null} target
+   * O palco, quando o evento começou nele. Ler o alvo pode lançar no Firefox (um evento de outro
+   * compartimento, como o de uma extensão do navegador): esse evento não é do jogo.
+   * @param {Event | null | undefined} e
    * @returns {HTMLCanvasElement | null}
    */
-  function _canvasEventTarget(target) {
-    if (target === _stageCanvas) return _stageCanvas;
+  function _canvasEventTarget(e) {
+    try { if (e && e.target === _stageCanvas) return _stageCanvas; } catch (_) {}
     return null;
   }
   window.addEventListener('pointerdown', function (e) {
-    var target = _canvasEventTarget(e && e.target);
+    var target = _canvasEventTarget(e);
     // O evento pertence ao JOGO somente quando começou no palco. Controles HTML,
     // letterbox e outros canvases do documento não alteram o estado nem chamam
     // blocos “Quando clicar/tocar”. A soltura continua global para encerrar um

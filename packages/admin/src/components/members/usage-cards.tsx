@@ -1,18 +1,12 @@
 'use client'
 
+import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import { Badge } from '@sistemazero/ui/badge'
 import { Card } from '@sistemazero/ui/card'
 import { Progress } from '@sistemazero/ui/progress'
 import { Box, Gamepad2, Lightbulb, MessagesSquare, Palette, Trophy } from 'lucide-react'
 import { relativeDayLabel } from '@/lib/format'
-import type {
-  ClubeUsage,
-  LearnerToolUsageView,
-  MoldaUsage,
-  MuralUsage,
-  PensaUsage,
-  ToolCardKind,
-} from '@/lib/tool-usage'
+import type { ClubeUsage, MoldaUsage, MuralUsage, PensaUsage, ToolCardKind } from '@/lib/tool-usage'
 import type { MemberCourseProgressView } from '@/lib/types'
 
 /**
@@ -217,24 +211,55 @@ export function MuralUsageCard({ name, usage }: { name: string; usage: MuralUsag
   )
 }
 
-/** A grade de ferramentas de UM aprendiz — só os produtos que a FAMÍLIA possui. */
+/** Histórico do sujeito selecionado; os cartões não concedem acesso aos produtos. */
 export function ToolUsageGrid({
   usage,
   owned,
 }: {
-  usage: LearnerToolUsageView
-  /** Cartões a mostrar (das matrículas tool/community) com o nome do produto. */
+  usage: SubjectToolUsage
+  /** Cartões históricos, com nome do snapshot disponível ou nome oficial. */
   owned: { kind: ToolCardKind; name: string }[]
 }) {
   if (owned.length === 0) return null
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {owned.map(({ kind, name }) => {
-        if (kind === 'pensa') return <PensaUsageCard key={kind} name={name} usage={usage.pensa} />
-        if (kind === 'pinta') return <PintaUsageCard key={kind} name={name} usage={usage.pinta} />
+        const value = usage[kind]
+        if (value === null)
+          return (
+            <UsageCardShell
+              key={kind}
+              icon={
+                kind === 'pensa'
+                  ? Lightbulb
+                  : kind === 'pinta'
+                    ? Palette
+                    : kind === 'molda'
+                      ? Box
+                      : kind === 'estudio'
+                        ? Gamepad2
+                        : kind === 'clube'
+                          ? MessagesSquare
+                          : Trophy
+              }
+              name={name}
+            >
+              {usage.states[kind] === 'classification_pending' ? (
+                <p className="text-muted-foreground text-xs">
+                  O histórico ainda precisa de conferência.
+                </p>
+              ) : (
+                <Unavailable />
+              )}
+            </UsageCardShell>
+          )
+        if (kind === 'pensa' && usage.pensa)
+          return <PensaUsageCard key={kind} name={name} usage={usage.pensa} />
+        if (kind === 'pinta' && usage.pinta)
+          return <PintaUsageCard key={kind} name={name} usage={usage.pinta} />
         if (kind === 'molda')
           return <MoldaUsageCard key={kind} name={name} usage={usage.molda ?? null} />
-        if (kind === 'estudio')
+        if (kind === 'estudio' && usage.estudio)
           return <EstudioUsageCard key={kind} name={name} usage={usage.estudio} />
         if (kind === 'clube') return <ClubeUsageCard key={kind} name={name} usage={usage.clube} />
         return <MuralUsageCard key={kind} name={name} usage={usage.mural} />

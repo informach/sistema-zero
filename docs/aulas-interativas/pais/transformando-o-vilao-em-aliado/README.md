@@ -1,113 +1,56 @@
 # Transformando o vilão em aliado
 
-Minicurso gratuito **para pais e responsáveis**, com a Helena na câmera, em **Cursos para pais** na área dos pais do Kids. Refação de 18/11/2026: o curso passa a ser o conteúdo integral do encontro de 13/11/2026, na voz da Helena, organizado em sete aulas na mesma ordem em que foi apresentado.
+**Edição de trabalho de 28/12/2026.** Oito aulas para responsáveis, com três partes cada. Esta edição ainda não tem vídeos, áudio ou publicação.
 
-**Vídeos atualizados em 27/11/2026:** Aula 1, Parte 2; Aula 2, Parte 4; Aula 3, Parte 3;
-Aula 4, Parte 3; Aula 5, Parte 4; Aula 6, Parte 4; e Aula 7, Parte 3. Os arquivos corrigidos foram
-publicados em staging e produção, com as capas originais reenviadas e ativadas, durações corrigidas
-e legendas atuais anexadas às aulas. Consulte o [registro da atualização](troca-videos-2026-11-27.md),
-o [comprovante técnico](troca-videos-2026-11-27.json), as [capas](capas-das-aulas/) e as
-[transcrições atuais](transcricoes/2026-11-27/).
+Para avaliar no seu computador, abra [COMECE-AQUI.html](COMECE-AQUI.html) nesta pasta com o navegador. Escolha **Começar pela aula 1** para acompanhar as cenas desde o início ou selecione uma aula para testar a prática. O percurso funciona sem servidor e sem login. Os links para as fontes externas precisam de internet.
 
-**Regra desta versão:** tudo o que foi dito no encontro está no curso, com os mesmos exemplos, argumentos e jeito de explicar. Saíram apenas as repetições, as perguntas a quem assistia ao vivo, a logística do encontro e a segunda oferta. A ordem foi corrigida onde o encontro se adiantou ou deixou uma promessa sem fechar; as correções estão listadas em Fontes. As explicações da psicóloga que participou do encontro viraram fala da Helena; os casos de consultório são contados como relatos da psicóloga que acompanha o André, sem nome. O detalhamento está em [Fontes](fontes.md).
+[Abrir o percurso](producao-flat2d/percurso.html) · [Ler as falas](leitura.html) · [Ensaiar as cenas](producao-flat2d/ensaio.html) · [Praticar](index.html) · [Consultar a pesquisa](pesquisa.html)
 
-**Convite único:** o Cadê Todo Mundo por sete dias, na Aula 7. Nenhuma outra aula oferece nada, e nenhum outro projeto, cupom ou plano é oferecido.
+## A ideia do curso
 
-| Material | Arquivo |
-| --- | --- |
-| Título, descrições e organização | [Módulos](modulos.md) |
-| Fonte, regra de adaptação e matriz de cobertura | [Fontes](fontes.md) |
-| Consulta opcional | [Apostila](apostila.pdf) |
+O filho chama pra mostrar um vídeo. A família ri, começa outro e o passeio fica pra depois. O que o pai quer guardar daquela tarde? O que quer mudar? A partir daí, Helena mostra por que os limites continuam importantes e como a mesma tela pode abrir espaço para o filho explicar uma ideia, escolher uma estratégia ou criar alguma coisa. A família experimenta um jeito de participar e decide quando se aproximar, esperar ou intervir.
 
-| Aula | Conteúdo | Roteiro | Importação no Admin |
-| --- | --- | --- | --- |
-| 1. O vilão que não dá para tirar | [Conteúdo](transformando-o-vilao-em-aliado-aula-1.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-1.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-1.manifesto.json) |
-| 2. Assistir, jogar ou criar | [Conteúdo](transformando-o-vilao-em-aliado-aula-2.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-2.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-2.manifesto.json) |
-| 3. De onde veio essa ideia e por onde começar | [Conteúdo](transformando-o-vilao-em-aliado-aula-3.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-3.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-3.manifesto.json) |
-| 4. Programar não é um bicho de sete cabeças | [Conteúdo](transformando-o-vilao-em-aliado-aula-4.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-4.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-4.manifesto.json) |
-| 5. Será que meu filho consegue? | [Conteúdo](transformando-o-vilao-em-aliado-aula-5.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-5.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-5.manifesto.json) |
-| 6. Como nasce um jogo | [Conteúdo](transformando-o-vilao-em-aliado-aula-6.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-6.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-6.manifesto.json) |
-| 7. Um presente para vocês experimentarem | [Conteúdo](transformando-o-vilao-em-aliado-aula-7.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-7.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-7.manifesto.json) |
+O percurso começa pela preocupação, passa pelos riscos e limites e só então apresenta a tela como ferramenta. A segunda aula mostra como perceber o esforço de pensar. A terceira compara os tipos de uso. Nas demais, cada experiência pode terminar onde fizer sentido para a família. Não é preciso instalar aplicativo, inscrever o filho, publicar um trabalho ou comprar outro curso.
 
-## Gravação e edição
-
-- São **23 clipes**. Desde 19/11/2026 a voz é gerada no ElevenLabs e a apresentadora é o avatar da Helena (HeyGen), durante toda a aula. Cada roteiro traz a **Fala para ElevenLabs** com as tags de direção, e cada aula tem o seu `.elevenlabs.txt`: é abrir, selecionar tudo e colar. As partes vêm separadas por `[long pause]`.
-- O `.elevenlabs.txt` é derivado do roteiro. Mudou a fala? Mude no `.roteiro.md` e gere o `.txt` de novo (o `validar-roteiros.py` recusa o arquivo desatualizado).
-- O **Na tela** de cada parte cita trechos da fala e indica as imagens a inserir, que correspondem aos slides usados no encontro.
-- Os **depoimentos são fixos**: os mesmos cortes exibidos no encontro entram no ponto marcado em cada roteiro, com a Helena apresentando e comentando. A transcrição de cada corte está no roteiro para localizar o arquivo. Identificar nome e vínculo de quem fala, distinguindo Débora, mãe do Bernardo, da filha da Helena.
-- **Isabela:** a história e o corte estão na Aula 5. A autorização dada pela família foi para a apresentação; confirmar a autorização de nome e imagem para o curso antes de publicar.
-- **Demonstração (Aula 6, Parte 2):** clipe só de captura de tela, com a fala por cima. A tela é gravada pelo robô do EdiAula no palco de gravação, no Estúdio da Aula 1 do Cadê (Parte 4: o jardim, Achados em zero e o Quando clicar ou tocar vazio), com os gestos no "Na tela" do roteiro, na mão da professora. Edição automática pelo fluxo `apps/ediaula/scripts/aula-automatica` do informach-apps (curso `vilao`).
-- **Plataforma (Aula 7):** a área dos pais é gravada pelo robô no staging, com uma conta de ensaio por tomada em nome de uma responsável fictícia (Mariana Alves Costa) e crianças fictícias (Bia; Luquinha), numa aula de QA com o presente e o certificado reais. A área da criança (ferramentas, entrada com o código, Cursos, Mural) entra por prints na edição. Os gestos e os trechos de edição estão no "Na tela" de cada parte.
-
-| Aula | Chave do clipe | Título da parte |
+| Aula | O que a família vai praticar | Material |
 | --- | --- | --- |
-| 1 | `video-a1-abertura` | O maior vilão dos pais |
-| 1 | `video-a1-pergunta` | A pergunta que muda tudo |
-| 2 | `video-a2-tres-usos` | Assistir, jogar ou criar |
-| 2 | `video-a2-funcoes` | Função executiva e o exemplo do Lego |
-| 2 | `video-a2-criar` | Criar em vez de só consumir |
-| 2 | `video-a2-tempo` | Mais tempo de tela? |
-| 3 | `video-a3-historia` | De onde veio tudo isso |
-| 3 | `video-a3-reconhece` | Você reconhece o seu filho aqui? |
-| 3 | `video-a3-mundo` | Entrar no mundo dele |
-| 4 | `video-a4-blocos` | Programar não é um bicho de sete cabeças |
-| 4 | `video-a4-passo` | Um passo a passo para chegar a um objetivo |
-| 4 | `video-a4-olhar` | O que esse vai e volta treina |
-| 5 | `video-a5-foco` | "Será que ele vai ter foco?" |
-| 5 | `video-a5-dificil` | "Será que não vai ser difícil?" |
-| 5 | `video-a5-escola` | Também ajuda na escola |
-| 5 | `video-a5-feliz` | O que a gente mais deseja: que eles sejam felizes |
-| 6 | `video-a6-ciclo` | O ciclo de criação de um jogo |
-| 6 | `video-a6-demonstracao` | Uma regra de cada vez |
-| 6 | `video-a6-causa` | Fui eu que causei isso |
-| 6 | `video-a6-familia` | O assunto que abre a conversa |
-| 7 | `video-a7-plataforma` | Você no controle |
-| 7 | `video-a7-ferramentas` | O que tem na área da criança |
-| 7 | `video-a7-presente` | O presente: sete dias de Cadê Todo Mundo |
+| [1. O que está ficando pra depois?](leitura.html#a1) | [Escolher um cuidado e testar as cinco perguntas antes de ligar](index.html#1) | [Páginas 2 e 3](apostila.html#limites) |
+| [2. O que é que ele precisa pensar?](leitura.html#a2) | [Ajustar a pista quando a criança responde “não sei”](index.html#2) | [Página 4](apostila.html#a2) |
+| [3. Assistir, jogar ou criar?](leitura.html#a3) | [Experimentar as duas pistas e observar o que o aplicativo deixa a criança decidir](index.html#3) | [Página 5](apostila.html#a3) |
+| [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | [Se aproximar mesmo sem convite e respeitar quando a criança quer silêncio](index.html#4) | [Páginas 6 e 7](apostila.html#a4) |
+| [5. Como acompanhar sem pegar o controle?](leitura.html#a5) | [Distinguir o que aconteceu antes e depois da partida e proteger contatos](index.html#5) | [Páginas 8 e 9](apostila.html#a5) |
+| [6. Uma ideia que é dele](leitura.html#a6) | [Testar uma ideia no mapa, com ou sem convidado](index.html#6) | [Páginas 10 a 12](apostila.html#a6) |
+| [7. O que a criança descobre quando alguém joga?](leitura.html#a7) | [Prever, testar as pistas e rever uma regra](index.html#7) | [Página 13](apostila.html#a7) |
+| [8. E na minha casa, por onde eu começo?](leitura.html#a8) | [Montar um cartão e receber uma sugestão depois de tentar](index.html#8) | [Páginas 14 a 16](apostila.html#conversa) |
 
-As chaves de clipe mudaram em relação à versão de 17/11, porque as partes são outras. Nenhum vídeo havia sido gravado ou vinculado. Os manifestos listam as chaves antigas em `retireBlockKeys`.
+## Como usar o curso quando há pouco tempo
 
-## Publicação
+Pense em uma situação em que gostaria de agir diferente. Veja uma cena e experimente uma resposta. Depois da primeira tentativa, abra **E se a situação mudar?** para comparar duas maneiras de lidar com um imprevisto. Escolha a que se encaixa na sua casa ou pense numa terceira saída. Você pode falar, escrever, demonstrar ou só refletir. Se precisar parar, salve a página do ensaio nos favoritos. O endereço guarda a sua posição na leitura das cenas.
 
-1. No Admin, usar audiência Kids e **Para quem: Pais**, fora da Jornada, no formato gravado. O slug do curso foi mantido. Criar a sétima aula com o slug `transformando-o-vilao-em-aliado-aula-7`.
-2. Atualizar títulos e descrições conforme [Módulos](modulos.md) e importar os sete manifestos.
-3. Os vídeos estão como `plannedVideo`. Vincular as gravações novas.
-4. O bloco `apostila` continua na Aula 1.
-5. Na Aula 7, o bloco `presente` usa o tipo `gift` com `benefitCode: vilao-em-aliado-cade`, resolvido no próprio ambiente. É benefício do curso, disponível enquanto a pessoa tem acesso ao guia, comprado ou recebido de presente; não depende do certificado. Publicar os serviços compatíveis e converter a antiga campanha antes de atualizar o bloco. A oferta `cade-todo-mundo-7-dias` conserva o identificador, com 15 dias reais, 7 divulgados e aviso dos 8 extras, sem cartão e sem renovar ao revisitar a aula. Inclui o Mural pelo mesmo prazo, seguido de acesso de visitante. O resgate utiliza a conta autenticada, sem formulário externo. O roteiro e o texto do ElevenLabs da Aula 7 foram revisados em 19/11: ativação na conta logada, criação ou uso de perfil, nome completo privado, apelido público e autorização do aparelho.
+Na [primeira prática](index.html#1), escolha uma cena e uma prioridade. O botão **Antes de ligar · Cinco perguntas** abre uma consulta opcional. Ela ajuda a decidir se cabe participar agora, oferecer companhia, conferir o conteúdo ou deixar pra depois. As respostas dessa consulta são temporárias. Os campos da página 3 permitem lembrar a situação na última aula.
 
-   O Admin mostra os resgates em **Curso → Benefícios**, com pessoas, datas e filtro por período. Em **Origem das vendas**, a origem imediata é “Dentro do curso”, separada da origem do acesso ao guia (campanha, embaixador, compra ou outra fonte). Referência antiga ausente aparece como “Origem não identificada”; não reconstruir por suposição. O código anterior e seus resgates são preservados na conversão.
-6. O bloco `certificado` passou para a Aula 7 e registra a conclusão. O presente não depende do certificado.
+A leitura liga cada cena à sua fonte. Você pode consultar [limites e os 5 Cs](pesquisa.html#fonte1), [a pesquisa do MEC](pesquisa.html#fonte2), [o relatório da UNESCO](pesquisa.html#fonte3), [uso acompanhado](pesquisa.html#fonte4), [emoções e jogos](pesquisa.html#fonte5), [Seymour Papert e Idit Harel](pesquisa.html#fonte6) e [aprendizagem de programação](pesquisa.html#fonte7).
 
-## Página de divulgação
+Se uma atividade tem a etiqueta “educativo”, abra [Quem decidiu?](index.html#3) e experimente as duas pistas. Em uma, a marca ensina onde tocar. Na outra, é você que descobre a direção. A página 5 também permite fazer a comparação no papel.
 
-A porta de entrada do curso é a página pública `/kids/vilao-em-aliado`, no funil
-(`packages/funnel`, ver o `CLAUDE.md` de lá). O responsável conhece o curso e se cadastra de graça;
-o presente da Aula 7 continua em segredo na página. Para ela abrir o cadastro, é preciso, no Admin:
+Quando a dúvida é como se aproximar, abra [Assiste comigo?](index.html#4) e escolha **Sem convite**. Você pode voltar e escolher outra fala. Observe tanto o que acontece quando o filho aceita companhia quanto quando prefere ficar sozinho.
 
-1. Publicar o curso com o slug `transformando-o-vilao-em-aliado`.
-2. Criar no catálogo a oferta sem prazo do curso.
-3. Criar a campanha de presente Kids com o código `vilao-em-aliado`, ligada a essa oferta, com
-   data final distante. Enquanto a campanha não existir, a página mostra "As inscrições abrem em
-   breve".
-4. Preencher o endereço da página no campo de página de vendas do curso.
+## Materiais da família
 
-O mesmo e-mail que se cadastra no curso consegue resgatar o presente da Aula 7: o curso para pais
-não ocupa a vaga do presente Kids no serviço de presentes.
+A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem índice clicável e campos preenchíveis. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 15 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 15. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
 
-## Estado desta entrega
+## Certificado e duração
 
-Roteiros, resumos de aula e manifestos refeitos em 18/11/2026. Curso publicado em staging e produção em 21/11: sete aulas, 23 vídeos finalizados, incluindo a Aula 2 Parte 4, com as capas fornecidas. As sete aulas passaram na validação do serviço de autoria nos dois ambientes. As fontes Vimeo e os materiais privados são próprios de cada ambiente; os manifestos locais mantêm as chaves de autoria.
+A carga cadastrada de **duas horas** vem do [registro de 30/11](../../../qa/certificados-2026-11-30/vilao-producao.json). O manifesto conserva o fundo e as referências de assinatura de Júlio Felipe pela Informach e de Helena Oliveira, ministrante e engenheira de software. A prévia usa os nomes e o fundo local, sem imagens de assinatura, emissão ou código de validação. Conferir o [histórico da configuração](../../../plans/2026-11-30-certificados-producao.md) se o ambiente divergir.
 
-A página `/kids/vilao-em-aliado` está publicada nos dois funis, com campanha Kids `vilao-em-aliado`, entrega sem prazo somente do curso para pais e sem checkout. O endereço da página foi vinculado ao curso. A oferta operacional fica pausada para compra; o cadastro é gratuito pela campanha. Ver [registro da publicação](../../../operations/publicacao-vilao-em-aliado-2026-11-21.md).
+[Modelo de conferência](certificado-modelo.pdf). Os textos somam cerca de 43 minutos previstos com as pausas de reflexão. Uma experiência de duas horas pode incluir 43 minutos de aula, 17 nas práticas, 15 de consulta e registro, 10 para preparar o combinado, 25 para experimentar dentro da rotina habitual e 10 para retomar em outro dia. Estimativa editorial a conferir em uso. A participação nas práticas é opcional.
 
-**Tema visual (18/11/2026):** a ilustração da capa (a menina com o tablet e a sombra que aponta para os blocos e o jogo) define as cores do curso: roxo, lilás, rosa e amarelo, com o painel azul-marinho. A arte fica em `docs/aulas-interativas-tecnico/recursos/caderno-visual/arte/capa-transformando-o-vilao-em-aliado.jpg`, recortada da capa enviada pela dona (1049 px de largura; se houver o original maior, basta trocar o arquivo e gerar de novo).
+## Para a equipe
 
-**Apostila:** refeita em 18/11/2026 para espelhar as sete aulas e atualizada em 21/11 com a capa integral fornecida pelo responsável e uma página com o modelo do certificado. São 19 páginas, sem campos para preencher. A emissão do certificado na Aula 7 é independente da ativação do presente. O texto mora em `docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/caderno-conteudo.json`; as imagens fornecidas ficam no mesmo diretório, em `capa-apostila.png` e `certificado.png`. Para gerar o PDF, `bun docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/gerar-caderno.ts` (usa Chrome ou Edge no Windows, ou o Chromium do ambiente no Linux).
+[Pesquisa e decisões](pesquisa.md) · [Alinhamento pedagógico](producao-flat2d/ALINHAMENTO.md) · [Direção flat 2D](producao-flat2d/README.md) · [Revisão](producao-flat2d/REVIEW.md) · [Manifestos e roteiros por aula](modulos.md)
 
-## Ajuste do certificado em 30/11/2026
+Em futura homologação, usar primeiro o cadastro existente em staging. A página de divulgação é /kids/vilao-em-aliado. Preservar condições de compra e de assinatura, acessos, progresso e certificados. Verificar a migração da edição anterior, a nova oitava aula e a conclusão deslocada para ela. Conferir cada uma das 24 novas chaves antes de qualquer associação com mídia. A lista de anexos da primeira aula permanece vazia até o envio do PDF. Conferir a leitura móvel, o download e a emissão com uma conta de teste. Convites comerciais pertencem ao fluxo próprio da plataforma e ficam fora das aulas.
 
-Por orientação da responsável: carga horária de **2 horas**, **Júlio Felipe** assinando pela Informach e **Helena Oliveira** como ministrante, com a formação **Engenheira de software**. O fundo canônico certificado.png no diretório técnico foi substituído por uma composição no padrão visual aprovado de Frustrações, com tema próprio deste curso e área livre para dados e assinaturas. Geração da imagem remota pelo image_gen; PDF e renderização exclusivamente no GitHub. A apostila de19páginas continua como publicada e não foi regenerada nesta alteração.
+## Memória da edição publicada
 
-Produção: **publicado e verificado**, carga2horas salva com controle de versão, assinaturas e fundo novos ativos. PDF remoto46533824241 aprovado e conferido visualmente; configuração do PDF idêntica à publicação. Demais conteúdos, inclusive o presente, ficaram idênticos. [Recibo](../../../qa/certificados-2026-11-30/vilao-producao.json). Staging aguarda código compatível da frente Famílias e Escolas em andamento; não restaurar o certificado antigo por importação enquanto essa reconciliação estiver pendente. [Plano e recibos](../../../plans/2026-11-30-certificados-producao.md).
-
-Correção visual posterior em30/11: Helena e Dedé passam a seguir as referências oficiais hero.webp e dede-fala.webp; a tela à direita é adaptada da captura real farol-estudio-real.webp. Substituído somente o fundo do certificado em produção, preservando curso,2horas e assinaturas. A prévia canônica e o recibo acima já correspondem à nova publicação.
+A [adaptação anterior](fontes.md), a [troca de vídeos](troca-videos-2026-11-27.md), o [comprovante](troca-videos-2026-11-27.json), as [capas](capas-das-aulas/) e as [transcrições](transcricoes/2026-11-27/) registram o acervo de novembro. Não usar essas legendas como texto da nova edição.

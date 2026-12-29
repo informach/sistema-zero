@@ -71,6 +71,30 @@ async function prepareBlockReadModel(database: ReturnType<typeof postgres>) {
   // migrations supply their real contracts to every sparse repository fixture.
   await database.begin(async (transaction) => {
     await transaction`select pg_advisory_xact_lock(16012026, 116)`
+    // Sparse fixtures share the current repertoire shape; real migrated databases returned above.
+    await transaction.unsafe(`create table if not exists members.studio_block_grants (
+      id uuid primary key, user_id uuid not null, audience text not null default 'kids',
+      course_id uuid, source_band text, source_version integer not null default 1,
+      blocks jsonb not null, granted_at timestamptz not null
+    )`)
+    const [bandColumn] =
+      await transaction`select 1 from information_schema.columns where table_schema='members' and table_name='studio_block_grants' and column_name='source_band'`
+    if (!bandColumn) {
+      const migration = await Bun.file(
+        new URL(
+          '../../src/infrastructure/persistence/drizzle/migrations/0315_studio_essential_band_grants.sql',
+          import.meta.url,
+        ),
+      ).text()
+      for (const statement of migration.split('--> statement-breakpoint'))
+        if (statement.trim()) await transaction.unsafe(statement)
+    }
+    await transaction.unsafe(
+      'create unique index if not exists studio_block_grants_user_course_uq on members.studio_block_grants (user_id,audience,course_id)',
+    )
+    await transaction.unsafe(
+      'create unique index if not exists studio_block_grants_user_band_version_uq on members.studio_block_grants (user_id,audience,source_band,source_version)',
+    )
     for (const [table, migration] of [
       ['adult_profiles', '0132_useful_jigsaw.sql'],
       ['adult_journey_policy', '0131_adult_journey_policy.sql'],

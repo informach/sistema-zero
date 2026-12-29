@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 import { gradeLearningQuiz } from '@sistemazero/core/learning'
 import { falasDoQuiz, vozesPublicasDoQuiz } from '@sistemazero/core/learning/scene'
+import { LessonQuiz } from '@sistemazero/member-shell/components/lesson-ui/quiz'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { KidsQuiz } from '../src/components/kids/kids-quiz'
 
 /**
  * ⭐⭐ A voz do Zappy no QUIZ, de ponta a ponta: o dicionário é montado com a MESMA função que o
@@ -104,7 +104,7 @@ describe('a voz do Zappy no quiz', () => {
     )
     try {
       expect(JSON.stringify(publico)).not.toContain(url('explanation'))
-      render(<KidsQuiz blockId="quiz" content={publico} quizState={null} />)
+      render(<LessonQuiz blockId="quiz" content={publico} quizState={null} />)
       fireEvent.click(screen.getByRole('button', { name: 'Começar!' }))
       fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
       await waitFor(() => expect(audio.tocados).toEqual([url('question')]))
@@ -128,7 +128,7 @@ describe('a voz do Zappy no quiz', () => {
     const sintese = sinteseFalsa()
     try {
       render(
-        <KidsQuiz blockId="quiz" content={{ ...publico, vozes: undefined }} quizState={null} />,
+        <LessonQuiz blockId="quiz" content={{ ...publico, vozes: undefined }} quizState={null} />,
       )
       fireEvent.click(screen.getByRole('button', { name: 'Começar!' }))
       fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))

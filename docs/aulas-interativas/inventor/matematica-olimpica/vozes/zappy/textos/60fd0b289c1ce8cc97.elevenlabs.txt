@@ -1,0 +1,1 @@
+[engaging, conversational voice] Com 7 números inteiros quaisquer, dois deles têm sempre o mesmo resto na divisão por um certo número. Qual é o maior número que garante isso?

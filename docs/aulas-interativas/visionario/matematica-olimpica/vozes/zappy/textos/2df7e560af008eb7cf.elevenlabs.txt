@@ -1,0 +1,1 @@
+[engaging, conversational voice] Qual é a distância do ponto (1, 2, 2) até a origem (0, 0, 0)?

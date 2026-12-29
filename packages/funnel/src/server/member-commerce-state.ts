@@ -1,4 +1,5 @@
 import type { CommerceContact } from '@sistemazero/core/commerce'
+import type { FamilyPlanCheckoutChange } from '@sistemazero/core/family-plan'
 import type { MemberCheckoutPresentation } from '../db/member-commerce-types'
 import { json, jsonError } from '../lib/http'
 import { type CheckoutDeps, pixStatus } from './checkout'
@@ -35,6 +36,11 @@ export async function memberCheckoutState(
   deps: CheckoutDeps,
   funnelUrl: string,
   presentation: MemberCheckoutPresentation = checkout.presentation,
+  /**
+   * Lote 15: a troca na hora (o crédito, a primeira cobrança e quando vem a recorrente cheia). Só
+   * presente no checkout da tela Planos com troca; as outras compras respondem como antes.
+   */
+  planChange: FamilyPlanCheckoutChange | null = null,
 ): Promise<Response> {
   let lead = await deps.repo.getLead(checkout.leadId)
   if (!lead || lead.buyerUserId !== checkout.accountId)
@@ -76,5 +82,6 @@ export async function memberCheckoutState(
     termsVersion: presentation.terms.version,
     termsUrl: presentation.terms.url,
     privacyUrl: new URL('/privacidade', funnelUrl).href,
+    ...(planChange ? { planChange } : {}),
   })
 }

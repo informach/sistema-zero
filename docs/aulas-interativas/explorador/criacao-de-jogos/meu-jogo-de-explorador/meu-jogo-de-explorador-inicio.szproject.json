@@ -1,0 +1,92 @@
+{
+  "formatVersion": 2,
+  "projectTools": [],
+  "id": "meu-jogo-de-explorador-inicio",
+  "name": "Meu jogo de explorador",
+  "createdAt": 1796644800000,
+  "updatedAt": 1796644800000,
+  "mode": "blocks",
+  "files": {
+    "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo de explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+    "style.css": "",
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"meu-heroi\", coluna: 0, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+  },
+  "extraFiles": [],
+  "assets": [
+    {
+      "id": "meu-heroi-lugar",
+      "name": "meu-heroi",
+      "kind": "image",
+      "source": "upload",
+      "dataUrl": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%20viewBox%3D%220%200%20256%20256%22%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2288%22%20r%3D%2258%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%2F%3E%3Cpath%20d%3D%22M44%20236c0-54%2036-84%2084-84s84%2030%2084%2084z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232f6fe0%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2222%2016%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "ir": {
+    "version": 2,
+    "html": [],
+    "css": [],
+    "behavior": {
+      "start": [
+        {
+          "type": "cv:scene",
+          "stage": {
+            "palco": "2d",
+            "inicio": "pronta:floresta",
+            "elenco": [
+              {
+                "quem": "meu-heroi",
+                "coluna": 0,
+                "linha": 2
+              },
+              {
+                "quem": "pronta:estrela",
+                "coluna": 1,
+                "linha": 2
+              }
+            ]
+          },
+          "scripts": []
+        }
+      ],
+      "events": [],
+      "loops": []
+    },
+    "extensions": [
+      {
+        "extensionId": "cena-viva"
+      }
+    ]
+  },
+  "blocksState": {
+    "szCenaViva": {
+      "palco": "2d",
+      "inicio": "pronta:floresta",
+      "casas": [
+        {
+          "quem": "meu-heroi",
+          "coluna": 0,
+          "linha": 2
+        },
+        {
+          "quem": "pronta:estrela",
+          "coluna": 1,
+          "linha": 2
+        }
+      ]
+    },
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": []
+    },
+    "szBehaviorAreasVersion": 7
+  },
+  "installedExtensions": [
+    {
+      "id": "cena-viva",
+      "version": "0.2.0",
+      "installedAt": 1796644800000
+    }
+  ]
+}

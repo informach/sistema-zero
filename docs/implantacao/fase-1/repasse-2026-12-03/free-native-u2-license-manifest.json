@@ -1,0 +1,77 @@
+{
+  "unit": "P1-02 U2 — produtor preparado de licença V1 de editores livres por sujeito",
+  "status": "prepared_for_root_review",
+  "plan": "docs/superpowers/plans/2026-12-03-licenca-editores-livres-v1-por-sujeito.md",
+  "newFiles": [
+    "packages/core/src/creations/free-tool-access.ts",
+    "packages/core/tests/free-tool-access.test.ts",
+    "packages/members/src/domain/creations/authorized-free-tool-context.ts",
+    "packages/members/src/domain/ports/free-tool-access-reader.port.ts",
+    "packages/members/src/application/creations/free-tool-access.service.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/free-tool-access.reader.ts",
+    "packages/members/tests/fakes/free-tool-actor-fixture.ts",
+    "packages/members/tests/unit/free-tool-access.service.test.ts",
+    "packages/members/tests/db/free-tool-access.test.ts",
+    "packages/member-shell/src/server/free-tool-access-read.ts",
+    "packages/member-shell/tests/free-tool-access-read.test.ts",
+    "packages/auth/tests/proposta/p1-02-free-tool-access.test.ts"
+  ],
+  "partialOnly": [
+    {
+      "path": "packages/core/package.json",
+      "scope": "Somente export ./creations/free-tool-access; demais alterações compartilhadas não são desta unidade."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/mastery-journey-facts.ts",
+      "scope": "Parâmetro beforeSql opcional com default e chamada antes dos dois SELECTs; algoritmo preservado."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/usage-time.repository.ts",
+      "scope": "Extração literal readUsageSecondsOn; secondsOn delega; beat inalterado."
+    }
+  ],
+  "contracts": {
+    "publicView": "editor com canReserve boolean e bloqueio conhecido, ou own_library com canReserve null e blockedBy null; sem origem, matrícula, SID ou controles brutos.",
+    "privateReceipt": "purpose free_tool_access_read_v1, request exato, identity, geração Auth UTC6, observationHash, janela original intersectada. Nunca persistir como autorização de job/upload.",
+    "nominal": "AuthorizedFreeToolContext conserva CurrentLearningActorContext e prazo original. creationContext exige operação exata e reserva comprovada; consumidor deve conferir também ferramenta/recurso exatos.",
+    "v1": "AccessCheckService.executeQualified sobre matrículas reais exclusivamente de C. C null não vira A/B; código com ferramenta real não fecha por fullPlan false. Sombra não altera resultado.",
+    "policy": "Controles/tempo por P; diário bloqueia reserva, aiChat/clube não vetam salvamento. Adulto cliente exige projeção readonly da Jornada; equipe exige papel atual próprio e conserva namespace adulto, inclusive na Kids.",
+    "recovery": "read_own/export_own/remove_own dispensam leitor comercial e Jornada, mas preservam fonte atual, geração 0222 e terminalidade local. Não qualificam posse de obra específica."
+  },
+  "verification": [
+    {
+      "scope": "Core + serviço + helper BFF",
+      "result": "12 pass / 44 asserts / 0 fail; 424 ms, repetição final",
+      "log": "D:/sistema-zero-review-fase1-20261129-evidencias/free-tool-access-unit-final.log"
+    },
+    {
+      "scope": "Members SQL real, frames Auth sintéticos declarados",
+      "result": "Sete corpos distintos verdes: seis no primeiro arquivo e adulto corrigido no focal. Não é uma execução única 7/0. Primeiro 6/1 tinha apenas fixture de Jornada errada, sem RED de produto.",
+      "logs": [
+        "D:/sistema-zero-review-fase1-20261129-evidencias/free-tool-access-sql-first.log",
+        "D:/sistema-zero-review-fase1-20261129-evidencias/free-tool-access-sql-adult-final.log"
+      ],
+      "covered": "P/A/B/C, C null, community/course ref exatos, master/visitante não equivalentes, código/fullPlan, controles/diário, adulto UUID igual, Jornada readonly, geração 1 microssegundo divergente, expiração comercial e SELECT realmente bloqueado/503 sem SQL."
+    },
+    {
+      "scope": "Auth HTTP + Members SQL reais, três bancos GUID descartáveis",
+      "result": "2 pass / 13 asserts / 0 fail; 13,78 s; todos processos/GUIDs limpos",
+      "log": "D:/sistema-zero-review-fase1-20261129-evidencias/p102-free-tool-auth-real-first.log",
+      "covered": "A/P/B/C distintos; C retido após remoção física A/C somente fixture; origem null sem fallback; recuperação própria; SID revogado; admin atual preserva adulto na Kids; mudança atual de role; Auth parado indisponível."
+    },
+    {
+      "scope": "Biome dos 12 arquivos novos",
+      "result": "12 arquivos verificados; nenhuma correção pendente."
+    }
+  ],
+  "remainingGates": [
+    "Revalidação comercial/política dentro da mesma TX da reserva, antes do aceite e sem HTTP sob lock; nenhuma prova dependente dessa primitiva foi declarada concluída.",
+    "Ordem de locks da origem C versus A/perfil/quota ainda deve ser desenhada na integração; C histórico não exige login ativo.",
+    "Escritores, intenção aceita, R2, selagem, chave promocionável, recibo durável, recuperação histórica e corte DI continuam com Root. Nenhum deles foi alterado aqui.",
+    "Verificar recurso/ferramenta além da operação ao consumir creationContext; não converter own_library em reserva.",
+    "Mapeamento HTTP do erro FREE_TOOL_ACCESS_UNAVAILABLE e remoção do recibo privado antes do browser dependem de composição futura. Helper não é handler produtivo.",
+    "Studio Pro/Bridge/blocos/linguagem, IA, ferramenta de aula e ParentSID não são aprovados por esse View; manter fontes próprias.",
+    "Tipos remotos do conjunto final ainda pendentes: snapshot7 continha somente cinco TS iniciais. Sem tsc/build/browser/global locais."
+  ],
+  "activation": "Nenhuma DI, rota produtiva, DDL ou escritor; sem commit/push/remote. Não encerra U2, 046002 ou P1-02."
+}

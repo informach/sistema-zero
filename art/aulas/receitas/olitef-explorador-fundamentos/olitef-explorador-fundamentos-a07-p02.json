@@ -1,0 +1,835 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 209,
+      "y": 130,
+      "escala": 1.12
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-rodadas-3",
+      "id": "rodadas-3",
+      "x": 518,
+      "y": 215,
+      "escala": 1,
+      "ate": "A bola de neve"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "juros-a",
+      "x": 912,
+      "y": 643,
+      "escala": 1.18,
+      "de": "sempre uma ficha",
+      "ate": "Esse é o juro"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "juros-b",
+      "x": 1069,
+      "y": 643,
+      "escala": 1.18,
+      "de": "por rodada porque",
+      "ate": "Esse é o juro"
+    },
+    {
+      "arte": "clube-vila-juro-simples",
+      "id": "juro-simples",
+      "x": 796,
+      "y": 658,
+      "escala": 1,
+      "de": "Esse é o juro",
+      "ate": "A bola de neve"
+    },
+    {
+      "arte": "clube-vila-morro",
+      "id": "morro",
+      "x": 321,
+      "y": 146,
+      "escala": 1,
+      "de": "A bola de neve",
+      "ate": "Vamos mudar a regra"
+    },
+    {
+      "arte": "clube-vila-neve",
+      "id": "bola-neve",
+      "x": 379,
+      "y": 276,
+      "escala": 1,
+      "de": "A bola de neve",
+      "ate": "Vamos mudar a regra",
+      "mover": [
+        {
+          "em": {
+            "fala": "A bola de neve",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 379,
+          "y": 276,
+          "duracao": 0.03,
+          "arco": 0,
+          "proporcao": 0.25
+        },
+        {
+          "em": {
+            "fala": "que desce o morro",
+            "offset": 0.01,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 714,
+          "y": 285,
+          "duracao": 1.42,
+          "arco": 0,
+          "proporcao": 0.59
+        },
+        {
+          "em": {
+            "fala": "quanto maior ela fica",
+            "offset": 0.06,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1188,
+          "y": 320,
+          "duracao": 2.91,
+          "arco": 0,
+          "proporcao": 1
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-trilhas",
+      "id": "trilhas",
+      "x": 445,
+      "y": 302,
+      "escala": 1,
+      "de": "Vamos mudar a regra",
+      "ate": "Uma dívida deixada"
+    },
+    {
+      "arte": "clube-vila-percentual-100",
+      "id": "percentual-100",
+      "x": 789,
+      "y": 123,
+      "escala": 1,
+      "de": "de cem por cento por rodada",
+      "ate": "Uma dívida deixada"
+    },
+    {
+      "arte": "clube-vila-somar-duas",
+      "id": "somar-duas",
+      "x": 1188,
+      "y": 346,
+      "escala": 0.91,
+      "de": "entram sempre mais",
+      "ate": "Na próxima rodada"
+    },
+    {
+      "arte": "clube-vila-dobrar",
+      "id": "dobrar",
+      "x": 1171,
+      "y": 596,
+      "escala": 0.91,
+      "de": "ou seja o grupo",
+      "ate": "Na próxima rodada"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "pista-0-0",
+      "x": 750,
+      "y": 363,
+      "escala": 0.76,
+      "de": {
+        "fala": "imagine duas trilhas",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "imagine duas trilhas",
+            "offset": 0.07,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 733,
+          "y": 363,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "pista-0-1",
+      "x": 848,
+      "y": 363,
+      "escala": 0.76,
+      "de": {
+        "fala": "imagine duas trilhas",
+        "offset": 0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "imagine duas trilhas",
+            "offset": 0.54,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 831,
+          "y": 363,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "pista-0-2",
+      "x": 946,
+      "y": 363,
+      "escala": 0.76,
+      "de": {
+        "fala": "entram sempre mais",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "entram sempre mais",
+            "offset": 0.4,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 929,
+          "y": 363,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "pista-0-3",
+      "x": 1044,
+      "y": 363,
+      "escala": 0.76,
+      "de": {
+        "fala": "entram sempre mais",
+        "offset": 0.66,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "entram sempre mais",
+            "offset": 0.73,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1027,
+          "y": 363,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "pista-0-4",
+      "x": 1142,
+      "y": 363,
+      "escala": 0.76,
+      "de": {
+        "fala": "a de cima soma",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "a de cima soma",
+            "offset": 0.27,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1125,
+          "y": 363,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "pista-0-5",
+      "x": 1240,
+      "y": 363,
+      "escala": 0.76,
+      "de": {
+        "fala": "a de cima soma",
+        "offset": 0.6699999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "a de cima soma",
+            "offset": 0.74,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1223,
+          "y": 363,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pista-1-0",
+      "x": 750,
+      "y": 610,
+      "escala": 0.76,
+      "de": {
+        "fala": "imagine duas trilhas",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "imagine duas trilhas",
+            "offset": 0.19,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 733,
+          "y": 610,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pista-1-1",
+      "x": 848,
+      "y": 610,
+      "escala": 0.76,
+      "de": {
+        "fala": "imagine duas trilhas",
+        "offset": 0.59,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "imagine duas trilhas",
+            "offset": 0.6599999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 831,
+          "y": 610,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pista-1-2",
+      "x": 946,
+      "y": 610,
+      "escala": 0.76,
+      "de": {
+        "fala": "Duas porque havia",
+        "offset": 0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "Duas porque havia",
+            "offset": 0.48,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 929,
+          "y": 610,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pista-1-3",
+      "x": 1044,
+      "y": 610,
+      "escala": 0.76,
+      "de": {
+        "fala": "Duas porque havia",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "Duas porque havia",
+            "offset": 0.9299999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1027,
+          "y": 610,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pista-1-4",
+      "x": 1142,
+      "y": 610,
+      "escala": 0.76,
+      "de": {
+        "fala": "a de baixo dobra",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "a de baixo dobra",
+            "offset": 0.42,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1125,
+          "y": 610,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pista-1-5",
+      "x": 1240,
+      "y": 610,
+      "escala": 0.76,
+      "de": {
+        "fala": "a de baixo dobra",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "a de baixo dobra",
+            "offset": 0.79,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1223,
+          "y": 610,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pista-1-6",
+      "x": 1338,
+      "y": 610,
+      "escala": 0.76,
+      "de": {
+        "fala": "a de baixo dobra",
+        "offset": 1.0899999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "a de baixo dobra",
+            "offset": 1.16,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1321,
+          "y": 610,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pista-1-7",
+      "x": 1436,
+      "y": 610,
+      "escala": 0.76,
+      "de": {
+        "fala": "a de baixo dobra",
+        "offset": 1.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Uma dívida deixada",
+      "mover": [
+        {
+          "em": {
+            "fala": "a de baixo dobra",
+            "offset": 1.53,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1419,
+          "y": 610,
+          "duracao": 0.27,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-juro-composto",
+      "id": "juro-composto",
+      "x": 717,
+      "y": 798,
+      "escala": 0.93,
+      "de": "o nome é juros compostos",
+      "ate": "Uma dívida deixada"
+    },
+    {
+      "arte": "clube-vila-morro",
+      "id": "volta-neve",
+      "x": 582,
+      "y": 177,
+      "escala": 0.74,
+      "de": "Uma dívida deixada",
+      "ate": "Comece pelas dez"
+    },
+    {
+      "arte": "clube-vila-neve",
+      "id": "bola-final",
+      "x": 702,
+      "y": 226,
+      "escala": 0.43,
+      "de": "Uma dívida deixada",
+      "ate": "Comece pelas dez",
+      "mover": [
+        {
+          "em": {
+            "fala": "Uma dívida deixada",
+            "offset": 0.5,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1309,
+          "y": 427,
+          "duracao": 2.44,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-rodadas-1",
+      "id": "inicial",
+      "x": 450,
+      "y": 218,
+      "escala": 1,
+      "de": "Comece pelas dez",
+      "ate": "depois na segunda"
+    },
+    {
+      "arte": "clube-vila-rodadas-2",
+      "id": "uma",
+      "x": 450,
+      "y": 218,
+      "escala": 1,
+      "de": "depois na segunda",
+      "ate": "Quanto foi acrescentado",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-rodadas-3",
+      "id": "duas",
+      "x": 450,
+      "y": 218,
+      "escala": 1,
+      "de": "Quanto foi acrescentado",
+      "ate": "Depois compare as duas",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-vez-1",
+      "id": "vez-1",
+      "x": 783,
+      "y": 662,
+      "escala": 1,
+      "de": "Comece pelas dez",
+      "ate": "depois na segunda"
+    },
+    {
+      "arte": "clube-vila-vez-2",
+      "id": "vez-2",
+      "x": 783,
+      "y": 662,
+      "escala": 1,
+      "de": "depois na segunda",
+      "ate": "Quanto foi acrescentado",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-cursor",
+      "id": "demonstrar",
+      "x": 1279,
+      "y": 727,
+      "escala": 0.72,
+      "de": "Toque na primeira",
+      "ate": "Quanto foi acrescentado",
+      "mover": [
+        {
+          "em": {
+            "fala": "Toque na primeira",
+            "offset": 0.17,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1057,
+          "y": 729,
+          "duracao": 0.49,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois na segunda",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1103,
+          "y": 785,
+          "duracao": 0.23,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois na segunda",
+            "offset": 0.47,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1058,
+          "y": 735,
+          "duracao": 0.41,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-comparar-1",
+      "id": "comparar-1",
+      "x": 429,
+      "y": 212,
+      "escala": 1,
+      "de": "Depois compare as duas"
+    },
+    {
+      "arte": "clube-vila-vez-1",
+      "id": "passo-final",
+      "x": 766,
+      "y": 668,
+      "escala": 1,
+      "de": "Depois compare as duas"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "morro",
+      "plano": "detalhe",
+      "zoom": 1.16,
+      "centroX": 963,
+      "centroY": 500,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A bola de neve",
+      "ate": "Vamos mudar a regra",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "trilhas",
+      "plano": "detalhe",
+      "zoom": 1.23,
+      "centroX": 995,
+      "centroY": 463,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na trilha de cima",
+      "ate": "Na primeira rodada quantas",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "trilhas",
+      "plano": "detalhe",
+      "zoom": 1.26,
+      "centroX": 1007,
+      "centroY": 456,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na próxima rodada",
+      "ate": "Quando o juro novo",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.31,
+      "pose": "apresentar",
+      "segundos": 1.54
+    },
+    {
+      "ator": "helena",
+      "em": "Cada uma começa",
+      "pose": "mostrar-dois",
+      "segundos": 1.94
+    },
+    {
+      "ator": "helena",
+      "em": "Na primeira rodada quantas",
+      "pose": "escuta",
+      "segundos": 3.72,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Duas porque havia",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "Dobrou porque",
+      "pose": "apresentar",
+      "segundos": 1.82
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": "Depois compare as duas",
+      "pose": "cara-curiosa",
+      "segundos": 2.31
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Lembrar a regra do empréstimo.",
+      "ilustracao": "rodadas-3"
+    },
+    {
+      "acao": "Observar a bola crescer ladeira abaixo.",
+      "ilustracao": "bola-neve"
+    },
+    {
+      "acao": "Começar com a mesma quantidade.",
+      "ilustracao": "trilhas"
+    },
+    {
+      "acao": "Somar sempre duas.",
+      "ilustracao": "somar-duas"
+    },
+    {
+      "acao": "Duplicar a quantidade da trilha de baixo.",
+      "ilustracao": "dobrar"
+    },
+    {
+      "acao": "Lembrar que juros acumulados entram no cálculo.",
+      "ilustracao": "juro-composto"
+    },
+    {
+      "acao": "Abrir as rodadas.",
+      "ilustracao": "demonstrar"
+    },
+    {
+      "acao": "Comparar as duas regras.",
+      "ilustracao": "comparar-1"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

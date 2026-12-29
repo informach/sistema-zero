@@ -12,6 +12,7 @@ import type {
   StudioBlock,
 } from '@sistemazero/member-shell/lib/types'
 import { createEmptyProject } from '@sistemazero/studio'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 // A experiência de coordenadas da Nave de antes da reautoria do Construtor (24/11/2026), congelada
 // como dado de teste: o teste confere o layout da aula, não o conteúdo do curso.
@@ -78,57 +79,59 @@ const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 const lifetime = new URLSearchParams(location.search).get('workspace-lifetime')
 createRoot(root).render(
-  lifetime === 'book' ? (
-    <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-      <PdfBookView pdfUrl="/sample.pdf" title="Livro de teste" />
-    </div>
-  ) : lifetime === 'mode' || lifetime === 'layout' || lifetime === 'hidden' ? (
-    <WorkspaceLifetimeFixture transition={lifetime} />
-  ) : (
-    <main className="kids-aula mx-auto max-w-[1400px] p-4">
-      <LessonPlayerProvider
-        value={{
-          lessonId: '',
-          viewerId: null,
-          courseSlug: lesson.courseSlug,
-          viewerWatermark: null,
-          initialPositionSeconds: null,
-        }}
-      >
-        <LessonSections
-          lesson={lesson}
-          kids
-          renderBlocks={(blocks) =>
-            blocks.map((block) =>
-              block.kind === 'studio' ? (
-                <StudioBlockView
-                  key={block.id}
-                  blockId={block.id}
-                  content={studio}
-                  studioState={null}
-                />
-              ) : block.kind === 'interactive' ? (
-                <InteractiveLessonBlock key={block.id} block={block} />
-              ) : (
-                <DialogueBlockView
-                  key={block.id}
-                  content={dialogue}
-                  mascot={
-                    <span role="img" aria-label="Zappy">
-                      ✦
-                    </span>
-                  }
-                  speech={{
-                    texts: [dialogue.text],
-                    audioUrl: '/voice.mp3',
-                    fallbackToBrowser: false,
-                  }}
-                />
-              ),
-            )
-          }
-        />
-      </LessonPlayerProvider>
-    </main>
-  ),
+  <PecasDoKids>
+    {lifetime === 'book' ? (
+      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+        <PdfBookView pdfUrl="/sample.pdf" title="Livro de teste" />
+      </div>
+    ) : lifetime === 'mode' || lifetime === 'layout' || lifetime === 'hidden' ? (
+      <WorkspaceLifetimeFixture transition={lifetime} />
+    ) : (
+      <main className="kids-aula mx-auto max-w-[1400px] p-4">
+        <LessonPlayerProvider
+          value={{
+            lessonId: '',
+            viewerId: null,
+            courseSlug: lesson.courseSlug,
+            viewerWatermark: null,
+            initialPositionSeconds: null,
+          }}
+        >
+          <LessonSections
+            lesson={lesson}
+            kids
+            renderBlocks={(blocks) =>
+              blocks.map((block) =>
+                block.kind === 'studio' ? (
+                  <StudioBlockView
+                    key={block.id}
+                    blockId={block.id}
+                    content={studio}
+                    studioState={null}
+                  />
+                ) : block.kind === 'interactive' ? (
+                  <InteractiveLessonBlock key={block.id} block={block} />
+                ) : (
+                  <DialogueBlockView
+                    key={block.id}
+                    content={dialogue}
+                    mascot={
+                      <span role="img" aria-label="Zappy">
+                        ✦
+                      </span>
+                    }
+                    speech={{
+                      texts: [dialogue.text],
+                      audioUrl: '/voice.mp3',
+                      fallbackToBrowser: false,
+                    }}
+                  />
+                ),
+              )
+            }
+          />
+        </LessonPlayerProvider>
+      </main>
+    )}
+  </PecasDoKids>,
 )

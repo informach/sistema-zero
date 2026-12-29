@@ -73,7 +73,7 @@ for (const [name, projection] of [
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto(`/?profile=${projection}-${Date.now()}`)
-    const open = page.getByRole('button', { name: new RegExp(`Abrir ${name} \\(`) })
+    const open = page.getByRole('button', { name: `Abrir ${name}`, exact: true })
     await expect(open).toBeVisible()
     const before = (await page.evaluate(() => window.pintaProjectedQA.documents())).find(
       (item) => item.name === name,
@@ -170,13 +170,15 @@ for (const [name, projection] of [
     try {
       const next = await cold.newPage()
       await next.goto(`/?profile=cold-${projection}-${Date.now()}&blank=1`)
-      await expect(next.getByRole('button', { name: 'Trazer de volta', exact: true })).toBeVisible()
+      await expect(
+        next.getByRole('button', { name: 'Trazer um arquivo', exact: true }),
+      ).toBeVisible()
       await next.locator('input[type="file"][accept^=".pinta.json"]').setInputFiles({
         name: 'galeria.pinta.json',
         mimeType: 'application/json',
         buffer: Buffer.from(backup!),
       })
-      const restoredCard = next.getByRole('button', { name: new RegExp(`Abrir ${name} \\(`) })
+      const restoredCard = next.getByRole('button', { name: `Abrir ${name}`, exact: true })
       await expect(restoredCard).toBeVisible()
       const restored = (await next.evaluate(() => window.pintaProjectedQA.documents())).find(
         (item) => item.name === name,
@@ -256,15 +258,20 @@ for (const projection of ['hexagonal', 'isometric'] as const) {
     await page.goto(`/?profile=new-${projection}-${Date.now()}`)
     await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
     const dialog = page.getByRole('dialog')
+    const seguir = dialog.getByRole('button', { name: 'Continuar', exact: true })
     await dialog.getByRole('button', { name: /^Pixel art/ }).click()
+    await seguir.click()
     await dialog.getByRole('button', { name: /^Mapa / }).click()
+    await seguir.click()
     await dialog
-      .getByRole('button', {
-        name: projection === 'hexagonal' ? /^Mapa hexagonal/ : /^Mapa isométrico/,
+      .getByRole('radio', {
+        name: projection === 'hexagonal' ? 'Mapa hexagonal' : 'Mapa isométrico',
+        exact: true,
       })
       .click()
+    await seguir.click()
     const name = 'novo-' + projection
-    await dialog.getByRole('textbox', { name: 'Qual o nome?' }).fill(name)
+    await dialog.getByRole('textbox', { name: 'Nome', exact: true }).fill(name)
     await dialog.getByRole('button', { name: 'Começar a desenhar', exact: true }).click()
     await expect(page.locator(`[data-projected-map-editor="${projection}"]`)).toBeVisible()
     await page.getByRole('button', { name: 'Criar autorregras', exact: true }).click()
@@ -357,7 +364,7 @@ for (const projection of ['hexagonal', 'isometric'] as const) {
       .not.toBe(content(empty))
     await page.getByRole('button', { name: 'Voltar', exact: true }).click()
     await page.reload()
-    await page.getByRole('button', { name: new RegExp('Abrir ' + name + ' \\(') }).click()
+    await page.getByRole('button', { name: `Abrir ${name}`, exact: true }).click()
     await expect(page.locator(`[data-projected-map-editor="${projection}"]`)).toBeVisible()
     const saved = (await page.evaluate(() => window.pintaProjectedQA.documents())).find(
       (item) => item.name === name,

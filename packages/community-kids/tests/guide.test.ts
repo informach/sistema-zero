@@ -7,111 +7,13 @@ import {
   childWelcomeSteps,
   clearGuideFlag,
   type GuideWelcomeStepId,
-  guideDismissedKey,
-  guideWelcomeSeenKey,
   hasActionableWelcomeStep,
-  type ParentGuideInput,
-  parentPurpose,
-  parentWelcomeSteps,
   readGuideFlag,
   readSessionGuideFlag,
   resolveChildGuideStep,
-  resolveParentGuideStep,
   writeGuideFlag,
   writeSessionGuideFlag,
 } from '../src/lib/guide'
-
-describe('guia dos pais acompanha a autorização do aparelho', () => {
-  const base: ParentGuideInput = {
-    profilesCount: 0,
-    canCreateProfile: true,
-    accessReady: false,
-    dismissed: false,
-  }
-  it('começa no cadastro só quando ainda não existe perfil e há vaga', () => {
-    expect(resolveParentGuideStep(base)).toBe('profile')
-    expect(resolveParentGuideStep({ ...base, canCreateProfile: false })).toBeNull()
-  })
-  it('perfil criado ainda precisa de autorização', () => {
-    expect(resolveParentGuideStep({ ...base, profilesCount: 1 })).toBe('access')
-    expect(resolveParentGuideStep({ ...base, profilesCount: 1, accessReady: true })).toBe('ready')
-  })
-  it('dispensar esconde o guia sem alterar as permissões', () => {
-    expect(resolveParentGuideStep({ ...base, dismissed: true })).toBeNull()
-  })
-  it('família antiga usa perfil existente e guia aponta o novo acesso', () => {
-    const copy = parentWelcomeSteps({ profilesCount: 1, canCreateProfile: false })
-      .map((step) => step.text)
-      .join(' ')
-    expect(copy).toContain('perfil que já existe')
-    expect(copy).toContain('Acesso nos aparelhos')
-    expect(copy).not.toContain('Adicionar criança')
-  })
-  it('os passos citam os rótulos reais da tela e o título acompanha a família', () => {
-    const existing = parentWelcomeSteps({ profilesCount: 1, canCreateProfile: true })
-    const copy = existing.map((step) => step.text).join(' ')
-    for (const label of [
-      'Acesso nos aparelhos',
-      'Autorizar aparelho',
-      'Neste aparelho',
-      'Em outro aparelho',
-      'Autorizar este aparelho',
-      'Gerar código',
-      'Ir para a área da criança',
-    ])
-      expect(copy).toContain(`"${label}"`)
-    expect(copy).not.toContain('Libere este navegador')
-    // Redesenho de 14/11/2026: os cartões moram em "Família" (a seção é "Seus filhos"), o acesso na
-    // aba "Aparelhos" e o "Ir para a área da criança" fica embaixo do menu, não no alto da página.
-    expect(copy).toContain('"Família"')
-    expect(copy).toContain('"Aparelhos"')
-    expect(copy).not.toContain('Suas crianças')
-    expect(copy).not.toContain('no alto da página')
-    expect(parentWelcomeSteps({ profilesCount: 0, canCreateProfile: true })[0]?.text).toContain(
-      '"Adicionar filho(a)"',
-    )
-    // Botão se clica; "toque" sai do fluxo dos pais.
-    expect(copy).not.toMatch(/\btoqu?e\b/i)
-    expect(existing.map((step) => step.title)).toEqual([
-      '1. Escolha a criança',
-      '2. Autorize o aparelho',
-      '3. A criança entra',
-    ])
-    // Sem criança, o primeiro passo não fala em escolher uma que não existe.
-    expect(parentWelcomeSteps({ profilesCount: 0, canCreateProfile: true })[0]?.title).toBe(
-      '1. Adicione a criança',
-    )
-  })
-  it('para quem é a área: segue a compra, sem perguntar', () => {
-    const base = {
-      profilesCount: 0,
-      allowanceKind: 'limited' as const,
-      hasParentCourses: false,
-    }
-    // Comprou para a criança (ou não dá para saber): o guia de sempre.
-    expect(parentPurpose(base)).toBe('filhos')
-    expect(parentPurpose({ ...base, allowanceKind: 'unavailable', hasParentCourses: true })).toBe(
-      'filhos',
-    )
-    // Só um curso para pais: o Início leva ao curso.
-    expect(parentPurpose({ ...base, allowanceKind: 'none', hasParentCourses: true })).toBe('curso')
-    // As duas coisas, ou um filho já cadastrado: o acesso da criança vem primeiro.
-    expect(parentPurpose({ ...base, hasParentCourses: true })).toBe('filhos')
-    expect(parentPurpose({ profilesCount: 1, allowanceKind: 'none', hasParentCourses: true })).toBe(
-      'filhos',
-    )
-  })
-  it('criação pede o nome e a data de nascimento, sem compartilhar senha', () => {
-    const copy = parentWelcomeSteps({ profilesCount: 0, canCreateProfile: true })
-      .map((step) => step.text)
-      .join(' ')
-    // A data é obrigatória desde 23/10/2026: o guia pede, nunca diz que é opcional.
-    expect(copy).toContain('o nome e a data de nascimento')
-    expect(copy).not.toContain('opcional')
-    expect(copy).toContain('Eu sou criador(a)')
-    expect(copy).not.toMatch(/[—–“”]/)
-  })
-})
 
 /** Base: perfil novinho — sem avatar, sem aula, com curso liberado. */
 function childInput(over: Partial<ChildGuideInput> = {}): ChildGuideInput {
@@ -251,14 +153,14 @@ describe('resolveChildGuideStep — fase 2, a criança na home', () => {
     expect(emojis).not.toContain('⭐')
   })
 
-  it('a jornada fala de progresso sem prometer um posto por curso', () => {
+  it('o passo das trilhas fala do que foi feito sem prometer um posto por curso', () => {
     const jornada = childWelcomeSteps({
       hasAvatar: true,
       hasCourseActivity: true,
       startAvailable: true,
     }).find((step) => step.id === 'jornada')
 
-    expect(jornada?.text).toContain('progresso')
+    expect(jornada?.text).toContain('trilha')
     expect(jornada?.text).not.toContain('um posto')
   })
 
@@ -270,10 +172,7 @@ describe('resolveChildGuideStep — fase 2, a criança na home', () => {
     ]
     expect(new Set(keys).size).toBe(3)
     expect(childGuideWelcomeSeenKey('p1')).not.toBe(childGuideWelcomeSeenKey('p2'))
-    // E não colidem com as chaves do guia dos PAIS.
-    expect(keys).not.toContain(guideWelcomeSeenKey('p1'))
     expect(keys.every((key) => key.includes(':v2:'))).toBe(true)
-    expect(guideWelcomeSeenKey('p1')).toContain(':v3:')
   })
 })
 
@@ -302,23 +201,23 @@ describe('storage do guia — fail-soft, chave por conta', () => {
     return map
   }
 
-  it('grava, lê e limpa pela chave da CONTA', () => {
+  it('grava, lê e limpa pela chave do PERFIL', () => {
     fakeStorage()
-    const key = guideDismissedKey('conta-1')
+    const key = childGuideStartDismissedKey('perfil-1')
     expect(readGuideFlag(key)).toBe(false)
     writeGuideFlag(key)
     expect(readGuideFlag(key)).toBe(true)
-    // Chave de OUTRA conta não vaza.
-    expect(readGuideFlag(guideDismissedKey('conta-2'))).toBe(false)
+    // Chave de OUTRO perfil não vaza.
+    expect(readGuideFlag(childGuideStartDismissedKey('perfil-2'))).toBe(false)
     clearGuideFlag(key)
     expect(readGuideFlag(key)).toBe(false)
   })
 
   it('as duas chaves são independentes (boas-vindas ≠ dispensa)', () => {
     fakeStorage()
-    writeGuideFlag(guideWelcomeSeenKey('conta-1'))
-    expect(readGuideFlag(guideWelcomeSeenKey('conta-1'))).toBe(true)
-    expect(readGuideFlag(guideDismissedKey('conta-1'))).toBe(false)
+    writeGuideFlag(childGuideWelcomeSeenKey('perfil-1'))
+    expect(readGuideFlag(childGuideWelcomeSeenKey('perfil-1'))).toBe(true)
+    expect(readGuideFlag(childGuideStartDismissedKey('perfil-1'))).toBe(false)
   })
 
   it('"Agora não" do avatar vale somente para a sessão atual', () => {
@@ -336,9 +235,9 @@ describe('storage do guia — fail-soft, chave por conta', () => {
 
   it('sem localStorage (modo privado) nada quebra — o guia só perde a memória', () => {
     Reflect.deleteProperty(globalThis, 'localStorage')
-    expect(readGuideFlag(guideDismissedKey('conta-1'))).toBe(false)
-    expect(() => writeGuideFlag(guideDismissedKey('conta-1'))).not.toThrow()
-    expect(() => clearGuideFlag(guideDismissedKey('conta-1'))).not.toThrow()
+    expect(readGuideFlag(childGuideStartDismissedKey('perfil-1'))).toBe(false)
+    expect(() => writeGuideFlag(childGuideStartDismissedKey('perfil-1'))).not.toThrow()
+    expect(() => clearGuideFlag(childGuideStartDismissedKey('perfil-1'))).not.toThrow()
   })
 
   it('localStorage que LANÇA (quota/Safari) também não quebra', () => {

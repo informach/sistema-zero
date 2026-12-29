@@ -15,8 +15,8 @@ export interface CertificateRecord {
   id: string
   /** Perfil/aluno (kids = perfil; adulto = a própria conta). */
   userId: string
-  /** Conta do responsável (kids); = userId no adulto. */
-  accountId: string
+  /** Origem imutável; NULL para perfil institucional sem conta criadora. */
+  accountId: string | null
   courseId: string
   /** Slug do curso (snapshot). */
   courseRef: string

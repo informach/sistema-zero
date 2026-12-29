@@ -1,4 +1,5 @@
 import {
+  CONHECA_ROTEIROS,
   defaultLessonSection,
   isFinalProjectSection,
   isGalleryBlock,
@@ -6,6 +7,7 @@ import {
   type LessonDraftDocument,
   type LessonSection,
   PLATFORM_ACTION_LABELS,
+  requiredProjectChecks,
   type SectionCompletion,
   sectionCompletionIssues,
   TEACHER_NOTES_MAX,
@@ -26,7 +28,7 @@ type Block = Document['blocks'][number]
 export type ProjectCopyMode = 'shared' | 'independent'
 export interface SectionStarterOptions {
   /** Molda só começa um projeto NOVO: não tem galeria nem ferramenta completa fora da aula. */
-  tool: 'studio' | 'pinta' | 'molda'
+  tool: 'studio' | 'pinta' | 'molda' | 'pensa'
   project: 'new' | 'existing' | 'external'
   workspaceBlockId: string
 }
@@ -56,6 +58,8 @@ export function lessonContentLabel(block: Block): string {
         : c.initialProject?.name || 'Projeto no Estúdio'
     case 'pinta':
       return isGalleryBlock(c) ? 'Desenho enviado pela galeria do Pinta' : 'Desenho no Pinta'
+    case 'pensa':
+      return c.initialBoard?.title || 'Quadro de ideias no Pensa'
     case 'molda':
       return c.modelName ? `Modelo 3D no Molda (${c.modelName})` : 'Modelo 3D no Molda'
     case 'quiz':
@@ -77,13 +81,15 @@ export function lessonContentLabel(block: Block): string {
     case 'materials':
       // ⚠️ O plural de "material" é "materiais", não "materialis": o sufixo cai no `-l`.
       return c.title || `${c.items.length} ${c.items.length === 1 ? 'material' : 'materiais'}`
+    case 'conheca':
+      return CONHECA_ROTEIROS[c.tema]?.titulo ?? 'Conheça a aula'
   }
 }
 
 export function completionBlockLabel(content: LessonBlockContent): string {
   switch (content.kind) {
     case 'video':
-      return 'Assistir a 90% do vídeo'
+      return 'Assistir a 95% do vídeo'
     case 'ebook':
       return 'Abrir o livro'
     case 'materials':
@@ -91,6 +97,7 @@ export function completionBlockLabel(content: LessonBlockContent): string {
     case 'studio':
     case 'pinta':
     case 'molda':
+    case 'pensa':
       return isGalleryBlock(content)
         ? 'Enviar a criação da galeria à equipe'
         : 'Enviar a criação à equipe'
@@ -98,6 +105,7 @@ export function completionBlockLabel(content: LessonBlockContent): string {
       return `Passar no quiz (${content.passingScore ?? 0}%)`
     case 'interactive':
       if (content.activity.type === 'experimentation') return 'Concluir as descobertas da cena'
+      if (content.activity.type === 'faisca-game') return 'Concluir as rodadas do jogo'
       return 'Responder à atividade'
     case 'certificate':
       return 'Emitir o certificado'
@@ -133,14 +141,18 @@ export function sectionCompletionSummary(
     }
     return block ? completionBlockLabel(block.content) : 'Revisar atividade removida'
   })
+  let practice = ''
   if (c.projectChecks?.length) {
     const project = blocks.find((b) => b.id === section.workspaceBlockId)
-    labels.push(
-      `Conferir ${c.projectChecks.length} objetivo${c.projectChecks.length === 1 ? '' : 's'}${project ? ` em ${lessonContentLabel(project)}` : ' no Estúdio'}`,
-    )
+    const where = project ? `em ${lessonContentLabel(project)}` : 'no Estúdio'
+    const required = requiredProjectChecks(c.projectChecks).length
+    const extra = c.projectChecks.length - required
+    const count = (n: number) => `${n} objetivo${n === 1 ? '' : 's'}`
+    if (required) labels.push(`Conferir ${count(required)} ${where}`)
+    if (extra) practice = ` · Prática opcional ${where} (${count(extra)})`
   }
   if (c.submissionUpToDate) labels.push('Envio em dia')
-  return labels.join(' + ') || 'Falta definir o avanço'
+  return (labels.join(' + ') || 'Falta definir o avanço') + practice
 }
 
 export function sectionCompletionCandidates(document: Document, section: LessonSection) {
@@ -154,6 +166,7 @@ export function sectionCompletionCandidates(document: Document, section: LessonS
         'studio',
         'pinta',
         'molda',
+        'pensa',
         'ebook',
         'video',
         'materials',
@@ -194,7 +207,8 @@ export function sectionCompletionCandidates(document: Document, section: LessonS
     const delivery =
       block.content.kind === 'studio' ||
       block.content.kind === 'pinta' ||
-      block.content.kind === 'molda'
+      block.content.kind === 'molda' ||
+      block.content.kind === 'pensa'
     return [
       {
         id,

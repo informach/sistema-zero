@@ -1,0 +1,29 @@
+{
+  "environment": "staging",
+  "readonly": true,
+  "commit": "d560c24ac392defef16cc81b2cf37235bad954d2",
+  "observedAt": "2026-12-02T05:16:28.060Z",
+  "columns": [
+    {
+      "table_name": "lesson_attachments",
+      "column_name": "zappy_student_notebook",
+      "is_nullable": "NO",
+      "data_type": "boolean",
+      "character_maximum_length": null,
+      "column_default": "false"
+    },
+    {
+      "table_name": "lesson_blocks",
+      "column_name": "content_revision",
+      "is_nullable": "NO",
+      "data_type": "character varying",
+      "character_maximum_length": 32,
+      "column_default": "md5(((random())::text || (clock_timestamp())::text))"
+    }
+  ],
+  "current0091": {
+    "hash": "7125771b2b3caf6b667f882a2e2ea3edc6f809aa07fb96d1de6920586578577e",
+    "when": 1789854211951,
+    "applied": true
+  }
+}

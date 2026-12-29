@@ -1,3 +1,4 @@
+import { queueOfTicket } from '@sistemazero/helpdesk-contracts'
 import type { GmailConnection } from '../../src/domain/connection/gmail-connection'
 import type { ConnectionRepository } from '../../src/domain/ports/connection-repository.port'
 import type {
@@ -32,6 +33,7 @@ import type {
   ListTicketsFilter,
   TicketOperationalPatch,
   TicketRepository,
+  TicketViewer,
 } from '../../src/domain/ports/ticket-repository.port'
 import { DEFAULT_SETTINGS, type HelpdeskSettings } from '../../src/domain/settings/settings'
 import { statusOnInbound, statusOnOutbound, type Ticket } from '../../src/domain/ticket/ticket'
@@ -59,6 +61,31 @@ const clone = <T>(value: T): T => structuredClone(value)
 export class InMemoryTicketRepository implements TicketRepository {
   readonly rows = new Map<string, Ticket>()
   readonly notes: TicketMessage[] = []
+  /** P1-14: `${ticketId}:${accountId}` afastados de casos protegidos. */
+  readonly exclusions = new Set<string>()
+
+  private visible(ticket: Ticket, viewer: TicketViewer | undefined) {
+    if (ticket.protection === 'standard') return true
+    return (
+      viewer?.canReadProtected === true && !this.exclusions.has(`${ticket.id}:${viewer.userId}`)
+    )
+  }
+
+  async readAccess(id: string, viewer: TicketViewer) {
+    const ticket = this.rows.get(id)
+    if (!ticket) return 'missing' as const
+    return this.visible(ticket, viewer) ? ('allowed' as const) : ('denied' as const)
+  }
+
+  async addExclusion(input: Parameters<TicketRepository['addExclusion']>[0]) {
+    const ticket = this.rows.get(input.ticketId)
+    if (!ticket) return 'missing' as const
+    if (ticket.protection !== 'protected') return 'not_protected' as const
+    const key = `${input.ticketId}:${input.accountId}`
+    if (this.exclusions.has(key)) return 'existing' as const
+    this.exclusions.add(key)
+    return 'added' as const
+  }
   async appendNote(note: TicketMessage, at: Date) {
     const ticket = this.rows.get(note.ticketId)
     if (!ticket) return false
@@ -103,11 +130,18 @@ export class InMemoryTicketRepository implements TicketRepository {
     const q = filter.q?.toLowerCase()
     const all = [...this.rows.values()]
       .filter((ticket) => ticket.createdAt.getTime() <= now.getTime())
+      .filter((ticket) => this.visible(ticket, filter.viewer))
+      .filter((ticket) => !filter.protection || ticket.protection === filter.protection)
       // A fila nunca mistura atendimento com ruído: ausente = só `human`.
       .filter((t) => (filter.triage === 'automated' ? t.triage !== 'human' : t.triage === 'human'))
       .filter((t) => !filter.handlingMode || t.handlingMode === filter.handlingMode)
       .filter((t) => !filter.status || t.status === filter.status)
       .filter((t) => !filter.category || t.category === filter.category)
+      .filter(
+        (t) =>
+          filter.requesterEmail === undefined ||
+          t.requesterEmail?.trim().toLowerCase() === filter.requesterEmail.trim().toLowerCase(),
+      )
       .filter(
         (t) => !filter.assignment || (filter.assignment === 'assigned') === (t.assignedTo !== null),
       )
@@ -117,7 +151,7 @@ export class InMemoryTicketRepository implements TicketRepository {
         (t) =>
           !q ||
           t.subject.toLowerCase().includes(q) ||
-          t.requesterEmail.toLowerCase().includes(q) ||
+          (t.requesterEmail ?? '').toLowerCase().includes(q) ||
           (t.requesterName ?? '').toLowerCase().includes(q),
       )
       .sort(
@@ -148,13 +182,15 @@ export class InMemoryTicketRepository implements TicketRepository {
     }
   }
 
-  async stats(now: Date): Promise<TicketStats> {
+  async stats(now: Date, viewer?: TicketViewer): Promise<TicketStats> {
     const w = statsWindows(now)
     const seriesStart = new Date(w.seriesStartIso).getTime()
     const todayStart = new Date(w.todayStartIso).getTime()
     const weekStart = new Date(w.weekStartIso).getTime()
     // O painel nunca conta ruído (espelha o `where triage = 'human'` do SQL).
-    const all = [...this.rows.values()].filter((t) => t.triage === 'human')
+    const all = [...this.rows.values()].filter(
+      (t) => t.triage === 'human' && this.visible(t, viewer),
+    )
     const createdByDay = new Map<string, number>()
     let slaAtRisk = 0
     let slaBreached = 0
@@ -194,6 +230,7 @@ export class InMemoryTicketRepository implements TicketRepository {
       .filter(
         (t) =>
           (t.aiStatus === 'pending' || t.aiStatus === 'processing') &&
+          t.protection === 'standard' &&
           t.aiNextAttemptAt !== null &&
           t.aiNextAttemptAt.getTime() <= at.getTime(),
       )
@@ -433,6 +470,23 @@ export class InMemoryCustomerTicketRepository implements CustomerTicketRepositor
     return clone(ticket)
   }
 
+  async createLearnerReport(input: Parameters<CustomerTicketRepository['createLearnerReport']>[0]) {
+    const key = `${input.ownerKey}:${input.commandKey}`
+    const prior = this.commands.get(key)
+    if (prior) {
+      if (prior.hash !== input.commandHash) throw new ConcurrencyConflictError()
+      return { ticketId: prior.ticketId }
+    }
+    this.tickets.rows.set(input.ticket.id, clone(input.ticket))
+    this.messages.rows.push(clone(input.message))
+    this.commands.set(key, {
+      hash: input.commandHash,
+      ticketId: input.ticket.id,
+      messageId: input.message.id,
+    })
+    return { ticketId: input.ticket.id }
+  }
+
   async createWithInitialMessage(
     input: Parameters<CustomerTicketRepository['createWithInitialMessage']>[0],
   ) {
@@ -453,6 +507,7 @@ export class InMemoryCustomerTicketRepository implements CustomerTicketRepositor
     const all = [...this.tickets.rows.values()]
       .filter((ticket) => this.owns(ticket, filter))
       .filter((ticket) => !filter.status || ticket.status === filter.status)
+      .filter((ticket) => !filter.queue || queueOfTicket(ticket) === filter.queue)
       .sort(
         (a, b) => b.lastMessageAt.getTime() - a.lastMessageAt.getTime() || a.id.localeCompare(b.id),
       )
@@ -521,9 +576,11 @@ export class InMemoryCustomerTicketRepository implements CustomerTicketRepositor
 
   private owns(ticket: Ticket, owner: CustomerTicketOwner): boolean {
     return (
-      ticket.requesterAccountId === owner.accountId ||
-      (ticket.requesterAccountId === null &&
-        ticket.requesterEmail.toLowerCase() === owner.email.toLowerCase())
+      ticket.requesterKind === 'adult_account' &&
+      (ticket.requesterAccountId === owner.accountId ||
+        (ticket.requesterAccountId === null &&
+          ticket.requesterEmail !== null &&
+          ticket.requesterEmail.toLowerCase() === owner.email.toLowerCase()))
     )
   }
   private replay(key: string, hash: string) {

@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs'
 
 const source = JSON.parse(
   readFileSync(
-    'docs/aulas-interativas/faisca/a-ilha-do-farol/ilha-do-farol.szproject.json',
+    'docs/aulas-interativas/arquivados/a-ilha-do-farol/ilha-do-farol.szproject.json',
     'utf8',
   ),
 )

@@ -1,9 +1,10 @@
 'use client'
 
-import type {
-  LearningAnswers,
-  LessonLearningReport,
-  PublicInteractiveBlock,
+import {
+  faiscaGameAnswerKey,
+  type LearningAnswers,
+  type LessonLearningReport,
+  type PublicInteractiveBlock,
 } from '@sistemazero/core/learning'
 import {
   castText,
@@ -18,6 +19,7 @@ import {
   sceneTargets,
 } from '@sistemazero/core/learning/scene'
 import { Button } from '@sistemazero/ui/button'
+import { PedagogicalObservations } from '@sistemazero/ui/pedagogical-observations'
 import { useEffect, useState } from 'react'
 import { apiGet } from '@/lib/api'
 import { LessonEvidenceHistory } from './lesson-evidence-history'
@@ -108,7 +110,7 @@ function answerLines(
   const previsao = [...predictionLines(answers, content), ...conclusaoLines(answers, content)]
 
   if (activity?.type === 'experimentation') {
-    const session = readExperimentSession(activity.scene, answers.sceneCheckpoint)
+    const session = readExperimentSession(activity.scene, answers.sceneCheckpoint, activity.setup)
     if (!session)
       return [
         ...previsao,
@@ -156,6 +158,20 @@ function answerLines(
     ].filter(Boolean)
   }
 
+  if (activity?.type === 'faisca-game')
+    // O servidor confere cada momento; aqui só se diz o que ficou guardado de cada um.
+    return [
+      ...activity.momentos.map(
+        (momento, i) =>
+          `${momento.title}: ${
+            typeof answers[faiscaGameAnswerKey(i)] === 'string'
+              ? 'jogada guardada'
+              : 'ainda não mexeu'
+          }`,
+      ),
+      aprovada ? 'Os momentos passaram na conferência do servidor.' : '',
+    ].filter(Boolean)
+
   const lines: string[] = [...previsao]
   if (
     answers.parameters &&
@@ -171,17 +187,10 @@ function answerLines(
   return lines
 }
 
-export function LessonLearningPanel({
-  lessonId,
-  userId,
-  accountId,
-  sectionId,
-}: {
-  lessonId: string
-  userId: string
-  accountId: string
-  sectionId?: string
-}) {
+type PanelSource = { conversationId: string; sectionId?: string }
+export function LessonLearningPanel(source: PanelSource) {
+  const { sectionId } = source
+  const reportPath = `/api/members/teacher-threads/${encodeURIComponent(source.conversationId)}/learning-report`
   const [open, setOpen] = useState(false)
   const [report, setReport] = useState<LessonLearningReport | null>(null)
   const [error, setError] = useState('')
@@ -192,8 +201,7 @@ export function LessonLearningPanel({
     let active = true
     setReport(null)
     setError('')
-    const search = new URLSearchParams({ userId, accountId })
-    apiGet<LessonLearningReport>(`/api/members/lessons/${lessonId}/learning-report?${search}`)
+    apiGet<LessonLearningReport>(reportPath)
       .then((value) => {
         if (active) setReport(value)
       })
@@ -206,7 +214,7 @@ export function LessonLearningPanel({
     return () => {
       active = false
     }
-  }, [open, lessonId, userId, accountId, retry])
+  }, [open, reportPath, retry])
 
   return (
     <section className="rounded-xl border border-border p-3">
@@ -383,11 +391,19 @@ export function LessonLearningPanel({
                   </div>
                 )
               })}
+              <PedagogicalObservations
+                key={source.conversationId}
+                endpoint={`/api/members/teacher-threads/${encodeURIComponent(source.conversationId)}/pedagogical-observations`}
+                allowEvidence
+                evidenceOptions={(report.evidence ?? []).map((row) => ({
+                  id: row.id,
+                  label: `${row.kind === 'quiz' ? 'Tentativa de quiz' : row.kind === 'studio' ? 'Envio do Estúdio' : row.kind === 'section_project' ? 'Verificação do projeto' : 'Ação na plataforma'} · ${new Date(row.createdAt).toLocaleString('pt-BR')}`,
+                }))}
+              />
               <LessonEvidenceHistory
-                key={`${lessonId}:${accountId}:${userId}`}
-                lessonId={lessonId}
-                userId={userId}
-                accountId={accountId}
+                key={reportPath}
+                conversationId={source.conversationId}
+                userId={report.userId}
                 initial={{
                   items: report.evidence ?? [],
                   nextCursor: report.evidenceNextCursor ?? null,

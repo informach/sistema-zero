@@ -6,7 +6,6 @@ import {
   type LearningAnswers,
   type LearningBlockProgress,
   type LearningResult,
-  lessonCompletionRequirements,
 } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
@@ -21,17 +20,17 @@ import {
   LessonSections,
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
+import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-ui/celebration'
 import { CheckCircle2 } from 'lucide-react'
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { KidsBackButton } from '@/components/kids/back-button'
+import { AltoDaAula } from '@/components/kids/aula/alto'
 import { FocusModeProvider } from '@/components/kids/focus-mode'
 import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
-import { KidsLessonProgress } from '@/components/kids/kids-lesson-progress'
 import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
-import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { LessonCompletionRefreshProvider } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
+import { estadosDasPartes, estrelasDestaAula, partesFeitas } from '@/lib/andamento-da-aula'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
 import type { CourseDetailView, CourseProgressView, LessonDetailView } from '@/lib/types'
 import { PonteDeGravacao } from '~/lib/ponte'
@@ -216,14 +215,11 @@ function Aula({
     [lesson.id, course.slug, viewerId, learning.progress, learning.onProgress, guardarProjeto],
   )
 
-  const requirements = lessonCompletionRequirements({
-    ...lesson,
-    learningProgress: learning.progress,
-  })
   const posicaoInicial = useMemo<PosicaoNaAula | null>(() => {
     const total = lesson.sections?.length ?? 0
     return total ? { index: 0, total } : null
   }, [lesson.sections])
+  const posicao = secao ?? posicaoInicial
 
   // Concluir só comemora: a próxima aula e o curso continuam como estavam na conta.
   const completionAction = completed ? (
@@ -264,18 +260,20 @@ function Aula({
       <LearningExecutionProvider value={execution}>
         <PonteDeGravacao lesson={lesson} />
         <div className="flex min-w-0 flex-1 flex-col gap-6">
-          <div className="mx-auto flex w-full max-w-[860px] items-center gap-3 md:gap-4">
-            {/* Como no Kids; aqui volta à lista das aulas do curso no palco. */}
-            <KidsBackButton
-              href={`/aulas/${encodeURIComponent(course.slug)}`}
-              label={`Voltar às aulas do curso ${course.title}`}
-            />
-            <KidsLessonProgress
-              progress={lesson.sectionProgress}
-              posicao={secao ?? posicaoInicial}
-              atividades={requirements}
-            />
-          </div>
+          {/* O alto do Kids; sair volta à lista das aulas do curso no palco. */}
+          <AltoDaAula
+            curso={{ href: `/aulas/${encodeURIComponent(course.slug)}`, titulo: course.title }}
+            aula={lesson.title}
+            partes={estadosDasPartes(lesson.sections, lesson.sectionProgress, posicao)}
+            percentual={partesFeitas(lesson.sectionProgress, posicao, completed)}
+            estrelas={estrelasDestaAula({
+              progress: lesson.sectionProgress,
+              resposta: null,
+              concluida: completed,
+            })}
+            moedas={null}
+            aulas={null}
+          />
           <LessonSections
             key={`${viewerId}:${lesson.id}`}
             lesson={lesson}

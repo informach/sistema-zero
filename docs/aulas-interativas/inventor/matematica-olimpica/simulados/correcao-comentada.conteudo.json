@@ -1,0 +1,1289 @@
+{
+  "version": 1,
+  "stem": "correcao-comentada",
+  "title": "Correção dos simulados",
+  "subtitle": "Inventor",
+  "band": "realizador",
+  "booktype": "Avaliação reservada",
+  "pages": [
+    {
+      "title": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "24 questões · duração de referência: 100 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais)."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "correcao-comentada-p0001"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Três caixas têm juntas 57 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 23    B) 25    C) 24    D) 22    E) 26",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=11; a terceira tem 24.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "2. Três caixas têm juntas 62 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 27    B) 25    C) 26    D) 28    E) 24",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=12; a terceira tem 26.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0002"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Um sinal toca agora e depois a cada 8 minutos; outro toca agora e depois a cada 16 minutos. Quantas vezes tocarão juntos nos próximos 48 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 4    C) 5    D) 3    E) 2",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48. São 3 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "4. Três caixas têm juntas 67 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 26    B) 27    C) 30    D) 28    E) 29",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=13; a terceira tem 28.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0003"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Um sinal toca agora e depois a cada 11 minutos; outro toca agora e depois a cada 22 minutos. Quantas vezes tocarão juntos nos próximos 88 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 5    B) 3    C) 6    D) 4    E) 2",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 22 minutos. Os instantes são 22, 44, 66, 88. São 4 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "6. Uma fita começa na marca 2 e termina na marca 5 de uma régua em centímetros. Quanto mede?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-e.6.png",
+          "height": 135,
+          "alt": "Uma fita começa na marca 2 e termina na marca 5 de uma régua em centímetros. Quanto mede?"
+        },
+        {
+          "type": "text",
+          "text": "A) 4    B) 3    C) 1    D) 5    E) 2",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "5−2=3 cm.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0004"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Um retângulo tem 3 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-e.7.png",
+          "height": 135,
+          "alt": "Um retângulo tem 3 linhas e 4 colunas de quadradinhos unitários. Qual é a área?"
+        },
+        {
+          "type": "text",
+          "text": "A) 10    B) 14    C) 13    D) 12    E) 11",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "3×4=12 unidades quadradas.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "8. Um cubo 7×7×7 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 60    B) 59    C) 58    D) 62    E) 61",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 5 posições cada. Total 60.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0005"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Num grupo de 37 pessoas, 20 usam A e 25 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 14    B) 13    C) 12    D) 11    E) 10",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "A união tem 33. Interseção=20+25−33=12.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "10. Quantos caminhos de (0,0) a (7,3), só para a direita ou para cima, evitam o ponto (1,1)?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 62    B) 64    C) 65    D) 63    E) 66",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Total C(10,3)=120. Pelo ponto proibido: 2×C(8,2)=56. Subtraia os proibidos.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0006"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. 11 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 18    B) 22    C) 19    D) 21    E) 20",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Some e retire a interseção: 11+12−3=20.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "12. Três caixas têm juntas 72 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 32    B) 29    C) 31    D) 28    E) 30",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=14; a terceira tem 30.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0007"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Duas peças iguais e mais 4 unidades somam 16. Quanto vale cada peça?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 7    B) 8    C) 5    D) 6    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Retire 4: sobram 12; divida por duas peças: 6.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "14. Um sinal toca agora e depois a cada 12 minutos; outro toca agora e depois a cada 24 minutos. Quantas vezes tocarão juntos nos próximos 120 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 5    B) 4    C) 3    D) 7    E) 6",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0008"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Três caixas têm juntas 77 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 34    B) 30    C) 32    D) 33    E) 31",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=15; a terceira tem 32.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "16. Um sinal toca agora e depois a cada 13 minutos; outro toca agora e depois a cada 26 minutos. Quantas vezes tocarão juntos nos próximos 130 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 4    B) 5    C) 6    D) 7    E) 3",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 26 minutos. Os instantes são 26, 52, 78, 104, 130. São 5 coincidências.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0009"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Um sinal toca agora e depois a cada 5 minutos; outro toca agora e depois a cada 10 minutos. Quantas vezes tocarão juntos nos próximos 20 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 2    B) 0    C) 1    D) 3    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 10 minutos. Os instantes são 10, 20. São 2 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "18. Um retângulo tem perímetro 22 cm. Seu comprimento é 5 cm maior que a largura. Qual é sua área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-e.18.png",
+          "height": 135,
+          "alt": "Um retângulo tem perímetro 22 cm. Seu comprimento é 5 cm maior que a largura. Qual é sua área?"
+        },
+        {
+          "type": "text",
+          "text": "A) 23    B) 22    C) 25    D) 24    E) 26",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Soma dos lados=11. Com diferença 5, a largura é 3, o comprimento 8; área=24.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0010"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "19. Um cubo 3×3×3 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 12    B) 13    C) 11    D) 10    E) 14",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 1 posições cada. Total 12.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "20. Num grupo de 33 pessoas, 20 usam A e 21 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 11    B) 13    C) 12    D) 10    E) 14",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "A união tem 29. Interseção=20+21−29=12.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0011"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Quantos caminhos de (0,0) a (4,3), só para a direita ou para cima, evitam o ponto (1,1)?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 16    B) 17    C) 14    D) 13    E) 15",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Total C(7,3)=35. Pelo ponto proibido: 2×C(5,2)=20. Subtraia os proibidos.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "22. Num grupo de 34 pessoas, 20 usam A e 22 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 14    B) 10    C) 11    D) 12    E) 13",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "A união tem 30. Interseção=20+22−30=12.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0012"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Canguru E · 5º–6º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "23. Três caixas têm juntas 82 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 32    B) 34    C) 35    D) 33    E) 36",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=16; a terceira tem 34.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "24. Três caixas têm juntas 87 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 35    B) 34    C) 38    D) 36    E) 37",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=17; a terceira tem 36.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0013"
+    },
+    {
+      "title": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "20 questões · duração de referência: 150 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Cada questão objetiva vale um ponto."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "correcao-comentada-p0014"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Uma coleção perde um quarto das peças. Depois recebe 42 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 503    B) 506    C) 504    D) 505    E) 502",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "2. Uma coleção perde um quarto das peças. Depois recebe 45 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 539    B) 540    C) 542    D) 541    E) 538",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0015"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Uma coleção perde um quarto das peças. Depois recebe 48 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 576    B) 574    C) 578    D) 575    E) 577",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "4. Quantos inteiros positivos menores que 124 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 9    B) 7    C) 6    D) 10    E) 8",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0016"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Quantos inteiros positivos menores que 125 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 7    B) 10    C) 8    D) 6    E) 9",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "6. Resolva 3x+4=22.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 5    C) 7    D) 6    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "3x=18; x=6. Conferir na equação inicial.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0017"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. De um retângulo 7 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 51    B) 52    C) 49    D) 48    E) 50",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Área total 56, menos 6: 50.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "8. Um cubo 14×14×14 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 145    B) 142    C) 144    D) 143    E) 146",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0018"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Num grupo de 41 pessoas, 20 usam A e 29 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 14    B) 11    C) 12    D) 10    E) 13",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "A união tem 37. Interseção=20+29−37=12.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "10. Uma urna tem 10 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 10/33    B) 317/1155    C) 383/1155    D) 284/1155    E) 416/1155",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0019"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Uma coleção perde um quarto das peças. Depois recebe 51 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 613    B) 614    C) 610    D) 611    E) 612",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "12. Uma coleção perde um quarto das peças. Depois recebe 54 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 646    B) 649    C) 648    D) 650    E) 647",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0020"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Uma coleção perde um quarto das peças. Depois recebe 57 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 686    B) 683    C) 684    D) 685    E) 682",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "14. Quantos inteiros positivos menores que 126 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 9    B) 7    C) 8    D) 6    E) 10",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0021"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Quantos inteiros positivos menores que 127 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 9    B) 6    C) 8    D) 10    E) 7",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "16. Para x real, qual é o menor valor de x²−26x+171?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 2    C) 3    D) 0    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0022"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Um retângulo tem perímetro 82 cm. Seu comprimento é 15 cm maior que a largura. Qual é sua área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/ilustracoes/exam.mo.obmep-1-fase-1.17.png",
+          "height": 135,
+          "alt": "Um retângulo tem perímetro 82 cm. Seu comprimento é 15 cm maior que a largura. Qual é sua área?"
+        },
+        {
+          "type": "text",
+          "text": "A) 366    B) 365    C) 364    D) 363    E) 362",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "18. Um cubo 15×15×15 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 155    B) 158    C) 156    D) 154    E) 157",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0023"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "19. Num grupo de 42 pessoas, 20 usam A e 30 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 13    B) 12    C) 14    D) 10    E) 11",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "A união tem 38. Interseção=20+30−38=12.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "20. Uma urna tem 5 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 10/21    B) 188/483    C) 251/483    D) 272/483    E) 209/483",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0024"
+    },
+    {
+      "title": "OBMEP 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "6 questões · duração de referência: 180 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "correcao-comentada-p0025"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Uma coleção tem 120 peças. Primeiro separam-se um terço delas. Depois, um quarto das que restaram. As peças de cada separação são retiradas da coleção.\n\na) Quantas peças restam depois da primeira separação?\n\nb) Quantas peças restam depois das duas separações?\n\nc) Se a coleção inicial tiver N peças, com N múltiplo de 12, que fração dela restará? Justifique sem escolher outro valor para N.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "a) 120−40=80 peças.\n\nb) Um quarto de 80 é 20; restam 60 peças.\n\nc) Restam (2/3)×(3/4)N=N/2. A segunda fração usa o que sobrou, e não o total inicial.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0026"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2. Considere um número inteiro n. Vamos comparar o produto n(n+1) e o número n²−1.\n\na) Para n=8, calcule os dois números.\n\nb) Prove que n(n+1) é par para todo inteiro n.\n\nc) Determine para quais restos de n na divisão por 3 o número n²−1 é divisível por 3. Justifique os três casos.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "a) 8×9=72 e 8²−1=63.\n\nb) Entre n e n+1 há um par; seu produto é par, inclusive para zero ou inteiros negativos.\n\nc) Para restos 0, 1 e 2, os restos de n²−1 são 2, 0 e 0. Portanto, serve exatamente n não divisível por 3.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0027"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Um retângulo de 10 por 8 quadradinhos unitários tem um retângulo de 2 por 1 retirado de cada um dos quatro cantos, sem sobrepor as retiradas.\n\na) Qual era a área antes das retiradas?\n\nb) Qual área resta?\n\nc) O perímetro da figura restante mudou? Compare os segmentos retirados e acrescentados em cada canto.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "a) 10×8=80 unidades quadradas.\n\nb) São quatro retiradas de área 2: restam 80−8=72 unidades quadradas.\n\nc) O perímetro continua 36. Em cada canto saem segmentos de comprimentos 2 e 1 e entram segmentos dos mesmos comprimentos.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0028"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Um código usa apenas A, B e C. A ordem importa e duas letras vizinhas não podem ser iguais.\n\na) Quantos códigos têm duas letras?\n\nb) Quantos têm três letras? Organize a contagem para não repetir nem esquecer códigos.\n\nc) Para n≥1, explique por que a quantidade de códigos com n letras é 3×2^(n−1).",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "a) Há 3 escolhas para a primeira e 2 para a segunda: 6.\n\nb) Cada código de duas letras admite 2 terminações: 12.\n\nc) A primeira letra tem 3 escolhas. Cada posição seguinte tem exatamente 2, diferentes da vizinha anterior. As escolhas sucessivas produzem cada código uma única vez.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0029"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Uma sacola contém 4 peças vermelhas, 5 azuis e 6 verdes. As retiradas acontecem sem olhar e sem reposição.\n\na) É possível tirar três peças sem obter duas da mesma cor? Mostre uma possibilidade.\n\nb) Qual é o menor número de retiradas que garante duas peças da mesma cor? Justifique também por que uma retirada a menos não basta.\n\nc) Qual é o menor número que garante pelo menos uma peça de cada cor? Apresente o pior caso.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "a) Sim: uma peça de cada cor.\n\nb) Quatro. Com três pode haver uma de cada; a quarta repete alguma das três cores.\n\nc) Doze. Podem sair todas as 5 azuis e 6 verdes, faltando vermelho em 11 retiradas. Em 12 não pode faltar nenhuma cor: sem vermelho há só 11, sem azul só 10 e sem verde só 9.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0030"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "OBMEP 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Num tabuleiro 4×4, linhas e colunas são numeradas de 1 a 4. Casas cuja soma das coordenadas é par são claras; as outras são escuras. Um dominó cobre duas casas vizinhas por um lado.\n\na) Quantas casas de cada cor há antes de retirar casas?\n\nb) Retire (1,1) e (4,4). É possível cobrir o restante com dominós? Justifique por uma propriedade de cada dominó.\n\nc) Em outro tabuleiro igual, retire (1,1) e (1,2). Mostre uma cobertura do restante. Ter cores em igual quantidade, sozinho, é uma construção?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "a) Oito claras e oito escuras.\n\nb) Não. As duas casas retiradas são claras; restam 6 claras e 8 escuras. Cada dominó cobre uma de cada.\n\nc) Cubra as duas casas restantes da primeira linha com um dominó horizontal e cada uma das outras três linhas com dois horizontais: 7 dominós. Igualdade de cores é condição necessária, mas a cobertura precisa ser exibida ou provada.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0031"
+    }
+  ]
+}

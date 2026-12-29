@@ -1,0 +1,2144 @@
+{
+  "runner": "test:multiplayer-adapters",
+  "scope": "local",
+  "passed": true,
+  "evidences": [
+    {
+      "engineId": "world-3d",
+      "mode": "cooperative",
+      "target": "pro",
+      "passed": true,
+      "stateHashes": {
+        "partida": {
+          "kernel": "d6bbba112cd799130ebfceaee8d144918b42f137d2902ce5073b0a3ca7d11b03",
+          "presentation": "2fb74b64a1df70526af87b9f0df913dd039a4efb6731f8bbf4a1fd1b05957c6d"
+        },
+        "botoes": {
+          "kernel": "425b750e6c9862d66e928f2ed20d2b984c06f6678762bb47c142416730fe8a66",
+          "presentation": "8c6837ab97b2c74e1ca183703abfa40e83c07577541b0c2bff3302bc95e00628"
+        },
+        "coleta": {
+          "kernel": "7ddaee7d6eb37723d4af02564edc56867df9d1cd5ee7021056ca75f8a3c4bfde",
+          "presentation": "aba09ef51fdf43fa32850cd04ae35c40f01f72f933f2c5f64d1e3ae03568438b"
+        },
+        "nascer-e-sumir": {
+          "kernel": "5f22de8729e499ee8550b4a9dd63bba25f20f3f51a4403c5c07fb1e8cc2a9332",
+          "presentation": "866555bd40aa88d485c07bccc2e3bf576d9acfc4d0e986f1a2709afbc4c5ae62"
+        },
+        "reconexao": {
+          "kernel": "30fead7543e4e432c2b439cf9b66bfd21a4e192336b7f792eb620b5a5cf733cd",
+          "presentation": "4afff8a4e7c52e091b6fb3f2b50f2e71ee7fadefac6e551e35f285b179667722"
+        },
+        "pausa-reinicio-recomeco": {
+          "kernel": "cb5a6e5d42ea2c49435686ae56a7d86cdc88c54f1f627d535154f63b463a4484",
+          "presentation": "d9f89d02524944814fdf68c291eca3c7b60ba23f0233db6c5e5ea849109de769"
+        },
+        "hibrido": {
+          "kernel": "30c881e08c1d68510bb7a7930d192086bc1c29fb8723e30a1eda092f4b033d50",
+          "presentation": "b7614de3359bba8c64d643f4a31ff1545c97400d064ed0a54b470a7d23c24d3d"
+        }
+      },
+      "checks": [
+        {
+          "name": "adapter-errors",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "concurrent-collect",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "concurrent-collect",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "invalid-turn",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "spawn-despawn",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "deterministic-replay",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "stale-reference",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pause",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "reset",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-descriptor",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-altered-copy",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-native-port",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-rules",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "reconnect",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-registered",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {
+        "kernel": "8d3671312581272abae87319061a9b45574074bbf82a8fa6331c4453e0a32480",
+        "world-3d-runtime": "96d3ebd52113deca3eb0353a3a62c56931cf9a9cd7a23c0db1d9bb104e597f79",
+        "rules:cooperative": "e81567b13878209f20e4b83b8e69f63653268c328b9d179601a924b6c0fedd80",
+        "terrain:cooperative": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:cooperative": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:turn-based": "32b32a69909ea8a43592da26783a377d246d8c4b403ffe5e2f843851589f8e04",
+        "terrain:turn-based": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:turn-based": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:competitive-action": "538e5c06aeacca7a17163a7b34beb9714a6facb1e9b900ba07819581a53fc0d7",
+        "terrain:competitive-action": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:competitive-action": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:hybrid": "13b7c66772d22adb6426a62948b3abd1de5aa4d970a3af5d9221432b163b9b6a",
+        "terrain:hybrid": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:hybrid": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "pro-engine-copy": "96d3ebd52113deca3eb0353a3a62c56931cf9a9cd7a23c0db1d9bb104e597f79",
+        "pro-sdk-copy": "38cca829e86e2b6fb21d2235fd3ce6ae9330185e20564b5fed273741d4d6c65e",
+        "pro-descriptor": "6f636bbab51f2a6230733ffe6d37619f72d13445b3699d68f76fda0ed66cc4ad",
+        "world-3d-adapter": "70b29eef2947cfe87bdae270bb14d1600735543128c438ccb3cb7b187df51b48"
+      },
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "official",
+      "pending": [
+        "Servidor real, filas e deduplicação durável (MP-18).",
+        "Prévia, laboratório e sala online do Pro no navegador: a troca das cópias pela porta nativa e pelo SDK no host (MP-50).",
+        "Export web e Python nativo (MP-49/50).",
+        "Homologação online e adapter-support.json assinado: não gerados por resultados locais."
+      ]
+    },
+    {
+      "engineId": "world-3d",
+      "mode": "turn-based",
+      "target": "pro",
+      "passed": true,
+      "stateHashes": {
+        "partida": {
+          "kernel": "3fdf5fe1b3839cc465c1ea208fa02b6f9b9ec77b84b0d5ac8111417600cde00e",
+          "presentation": "2fb74b64a1df70526af87b9f0df913dd039a4efb6731f8bbf4a1fd1b05957c6d"
+        },
+        "botoes": {
+          "kernel": "3c5db22fd6cc6584d23f897308f499938073795f42f5d74161ee9d73cc6e5a26",
+          "presentation": "8c6837ab97b2c74e1ca183703abfa40e83c07577541b0c2bff3302bc95e00628"
+        },
+        "coleta": {
+          "kernel": "000522cf3ac0cb5b8343985f74499b6d6800c3383f5e2de4e66d3b472d514e13",
+          "presentation": "aba09ef51fdf43fa32850cd04ae35c40f01f72f933f2c5f64d1e3ae03568438b"
+        },
+        "vez": {
+          "kernel": "13d5413e482f8cc307793667f50a5b2604860e96524092ebc3b81494341f192f",
+          "presentation": "4e7f984f58dae0760a23cc3899f686e3811c95d6891e8c5275e653566f54ad4a"
+        },
+        "nascer-e-sumir": {
+          "kernel": "a5b597072bccfe68450b4aa04cea389b710283e177554b440c4cb5ea99bc062f",
+          "presentation": "866555bd40aa88d485c07bccc2e3bf576d9acfc4d0e986f1a2709afbc4c5ae62"
+        },
+        "reconexao": {
+          "kernel": "1a2a0fd640a1ff8186c6cee482dddc1f88fddab7c7aa456703665db6d399689c",
+          "presentation": "4afff8a4e7c52e091b6fb3f2b50f2e71ee7fadefac6e551e35f285b179667722"
+        },
+        "pausa-reinicio-recomeco": {
+          "kernel": "9be88d5c46cc74f2ff494ac9a8ca8eecb77cba754997a287ee2c39568274cc26",
+          "presentation": "d9f89d02524944814fdf68c291eca3c7b60ba23f0233db6c5e5ea849109de769"
+        },
+        "hibrido": {
+          "kernel": "30c881e08c1d68510bb7a7930d192086bc1c29fb8723e30a1eda092f4b033d50",
+          "presentation": "b7614de3359bba8c64d643f4a31ff1545c97400d064ed0a54b470a7d23c24d3d"
+        }
+      },
+      "checks": [
+        {
+          "name": "adapter-errors",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "concurrent-collect",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "concurrent-collect",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "invalid-turn",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "spawn-despawn",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "deterministic-replay",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "stale-reference",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pause",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "reset",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-descriptor",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-altered-copy",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-native-port",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-rules",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "reconnect",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-registered",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "invalid-turn",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "vez",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {
+        "kernel": "8d3671312581272abae87319061a9b45574074bbf82a8fa6331c4453e0a32480",
+        "world-3d-runtime": "96d3ebd52113deca3eb0353a3a62c56931cf9a9cd7a23c0db1d9bb104e597f79",
+        "rules:cooperative": "e81567b13878209f20e4b83b8e69f63653268c328b9d179601a924b6c0fedd80",
+        "terrain:cooperative": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:cooperative": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:turn-based": "32b32a69909ea8a43592da26783a377d246d8c4b403ffe5e2f843851589f8e04",
+        "terrain:turn-based": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:turn-based": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:competitive-action": "538e5c06aeacca7a17163a7b34beb9714a6facb1e9b900ba07819581a53fc0d7",
+        "terrain:competitive-action": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:competitive-action": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:hybrid": "13b7c66772d22adb6426a62948b3abd1de5aa4d970a3af5d9221432b163b9b6a",
+        "terrain:hybrid": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:hybrid": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "pro-engine-copy": "96d3ebd52113deca3eb0353a3a62c56931cf9a9cd7a23c0db1d9bb104e597f79",
+        "pro-sdk-copy": "38cca829e86e2b6fb21d2235fd3ce6ae9330185e20564b5fed273741d4d6c65e",
+        "pro-descriptor": "6f636bbab51f2a6230733ffe6d37619f72d13445b3699d68f76fda0ed66cc4ad",
+        "world-3d-adapter": "70b29eef2947cfe87bdae270bb14d1600735543128c438ccb3cb7b187df51b48"
+      },
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "official",
+      "pending": [
+        "Servidor real, filas e deduplicação durável (MP-18).",
+        "Prévia, laboratório e sala online do Pro no navegador: a troca das cópias pela porta nativa e pelo SDK no host (MP-50).",
+        "Export web e Python nativo (MP-49/50).",
+        "Homologação online e adapter-support.json assinado: não gerados por resultados locais."
+      ]
+    },
+    {
+      "engineId": "world-3d",
+      "mode": "competitive-action",
+      "target": "pro",
+      "passed": true,
+      "stateHashes": {
+        "partida": {
+          "kernel": "775e2170ae6e4300bc5e7f8ddbe849bce7957c7ef6ea090dc78c6d36a88cd87a",
+          "presentation": "2fb74b64a1df70526af87b9f0df913dd039a4efb6731f8bbf4a1fd1b05957c6d"
+        },
+        "botoes": {
+          "kernel": "d79ebf5f96abb86c03c01aa8e77e81a9e9dfbe37d3df753abfd9b6da9821aa17",
+          "presentation": "8c6837ab97b2c74e1ca183703abfa40e83c07577541b0c2bff3302bc95e00628"
+        },
+        "coleta": {
+          "kernel": "13828a4556cb6a53de87518a535e7b0b66e88281beee6c4fdda87faf69bf9fbd",
+          "presentation": "aba09ef51fdf43fa32850cd04ae35c40f01f72f933f2c5f64d1e3ae03568438b"
+        },
+        "nascer-e-sumir": {
+          "kernel": "209acd9ff868ecbe65c59dab3c76518fb696a93e219498c17b0d7518729139f0",
+          "presentation": "866555bd40aa88d485c07bccc2e3bf576d9acfc4d0e986f1a2709afbc4c5ae62"
+        },
+        "reconexao": {
+          "kernel": "f2d2eed7a0c7853121234b9862ac2ba109aa25965e37f1ce0800cc320526b2d8",
+          "presentation": "4afff8a4e7c52e091b6fb3f2b50f2e71ee7fadefac6e551e35f285b179667722"
+        },
+        "pausa-reinicio-recomeco": {
+          "kernel": "4150769a9e47e7b060845edb3d837b378616afdb2893280733405ced74721fdd",
+          "presentation": "d9f89d02524944814fdf68c291eca3c7b60ba23f0233db6c5e5ea849109de769"
+        },
+        "hibrido": {
+          "kernel": "30c881e08c1d68510bb7a7930d192086bc1c29fb8723e30a1eda092f4b033d50",
+          "presentation": "b7614de3359bba8c64d643f4a31ff1545c97400d064ed0a54b470a7d23c24d3d"
+        }
+      },
+      "checks": [
+        {
+          "name": "adapter-errors",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "botoes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "concurrent-collect",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "coleta",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "concurrent-collect",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "invalid-turn",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "hibrido",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "spawn-despawn",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "nascer-e-sumir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "input",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "deterministic-replay",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "partida",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "stale-reference",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pause",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "reset",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "pausa-reinicio-recomeco",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-descriptor",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-altered-copy",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-native-port",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pro-rules",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-errors",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-binding",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entity-generation",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "ownership",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "transform",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unique-effect",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private-isolation",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "collision-authority",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "reconnect",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "room-closed",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "dispose",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "solo-intact",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "immutable-world-reset",
+          "scenario": "reconexao",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "adapter-registered",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {
+        "kernel": "8d3671312581272abae87319061a9b45574074bbf82a8fa6331c4453e0a32480",
+        "world-3d-runtime": "96d3ebd52113deca3eb0353a3a62c56931cf9a9cd7a23c0db1d9bb104e597f79",
+        "rules:cooperative": "e81567b13878209f20e4b83b8e69f63653268c328b9d179601a924b6c0fedd80",
+        "terrain:cooperative": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:cooperative": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:turn-based": "32b32a69909ea8a43592da26783a377d246d8c4b403ffe5e2f843851589f8e04",
+        "terrain:turn-based": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:turn-based": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:competitive-action": "538e5c06aeacca7a17163a7b34beb9714a6facb1e9b900ba07819581a53fc0d7",
+        "terrain:competitive-action": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:competitive-action": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "rules:hybrid": "13b7c66772d22adb6426a62948b3abd1de5aa4d970a3af5d9221432b163b9b6a",
+        "terrain:hybrid": "c27944c0960b3a32c6f1482b9306e93c9d436df3705c7f07e7ace7cffb92c7c6",
+        "geometry:hybrid": "75aa79f2dfb015d651bcc744bd05b5834b933bfa8c0e3d9c2ff2babe7d084cc8",
+        "pro-engine-copy": "96d3ebd52113deca3eb0353a3a62c56931cf9a9cd7a23c0db1d9bb104e597f79",
+        "pro-sdk-copy": "38cca829e86e2b6fb21d2235fd3ce6ae9330185e20564b5fed273741d4d6c65e",
+        "pro-descriptor": "6f636bbab51f2a6230733ffe6d37619f72d13445b3699d68f76fda0ed66cc4ad",
+        "world-3d-adapter": "70b29eef2947cfe87bdae270bb14d1600735543128c438ccb3cb7b187df51b48"
+      },
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "official",
+      "pending": [
+        "Servidor real, filas e deduplicação durável (MP-18).",
+        "Prévia, laboratório e sala online do Pro no navegador: a troca das cópias pela porta nativa e pelo SDK no host (MP-50).",
+        "Export web e Python nativo (MP-49/50).",
+        "Homologação online e adapter-support.json assinado: não gerados por resultados locais."
+      ]
+    }
+  ]
+}

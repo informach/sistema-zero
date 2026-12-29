@@ -1,0 +1,57 @@
+# CLAUDE.md: @sistemazero/multiplayer-python
+
+O pacote local do "Baixar fonte" de um projeto Python com Multiplayer (MP-49). Plano:
+`docs/superpowers/plans/2026-11-29-multiplayer-completo/07-produto-desktop-e-conteudo.md` (seção
+MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer/MP-49-*.md`.
+
+## O que é
+
+- `pacote/` vai para o zip, como está (gerado em `studio/src/export/multiplayerPythonPackage.generated.ts`):
+  - `servidor_da_sala.py`: a sala da rede de casa (asyncio, biblioteca padrão), até quatro pessoas;
+  - `jogar_em_rede.py`: cada computador entra com o endereço que a sala mostrou e roda o programa
+    da criança com o `sz` do Estúdio (`runpy`, `sz` no módulo principal, sem import);
+  - `sistemazero_multiplayer/`: `sala.py` (montagem dos quadros = `RoomAuthority`), `kernel.py`
+    (wasmtime com hash, fuel e memória presa), `protocolo.py`, `cliente.py`, `vista.py` (leitura do
+    estado confirmado = `authoring/state.ts`), `partida.py` (o backend do `sz`) e `motores/`.
+- O `export/pythonMultiplayerLocal.ts` do Estúdio acrescenta o kernel qualificado
+  (`sistemazero_multiplayer/kernel/`) e o `partida.json` (regras compiladas pela plataforma, a
+  apresentação do laboratório e o hash de cada `.py` do zip).
+
+## Armadilhas
+
+- **Nunca reescreva regra ou física em Python.** O kernel decide; a sala só monta quadros (a mesma
+  ordem da sala online). Mudou `room-authority.ts`? Mude `sala.py` junto: a paridade
+  (`scripts/paridade.ts`) compara quadro, hash público, entregas e a vista do `sz`.
+- **Queda solta o movimento (lote F, 26/12/2026).** Na queda sem `mp.leave` (conexão morta, lenta
+  ou fora do protocolo; nunca na saída consentida nem no fechamento), o `servidor_da_sala.py`
+  (`_cair`) chama `Sala.soltar_movimento(vaga)`, o `releaseMovement` da sala online: o último
+  movimento da vaga com os valores zero e a sequência acima de tudo o que ela mandou. O canal de
+  cada ação vem do `partida.json` (`apresentacao.channels`, que o Estúdio calculou com o
+  `multiplayerActionChannel`): a `Sala` exige `canais` e não reclassifica nada. A paridade tem o
+  passo `soltar` (rodando, repetido e pausado); `testes/test_servidor.py` prova que a tartaruga
+  para depois da queda e o lugar fica.
+- **Cópias geradas:** `autoria.py` (= `studio/.../multiplayer/authoring.py`), `contratos.py` e
+  `wire.py` (= `multiplayer-sim/python`), `limites.py` (Core) e `requisitos-multiplayer.txt`
+  (= `requirements-parity.txt`). Rode `bun packages/multiplayer-python/scripts/gerar.ts`; o CI
+  confere com `--check` (ci-demais). Arquivos em LF.
+- **Sem vínculo com a plataforma:** nada de URL, conta, token ou endereço no pacote (o teste do
+  Estúdio `export/__tests__/pythonMultiplayerLocal.test.ts` varre o zip). O servidor só aceita
+  endereços privados/loopback e mensagens da lista de `protocolo.py`.
+- **Regras preparadas pelo Estúdio:** mudar um `.py` depois da exportação impede jogar em rede
+  (`jogo.py`, `fontes` do `partida.json`); a frase manda baixar de novo.
+- **Lançamento (MP-53):** `sistemazero_multiplayer/versao.json`, `DEPENDENCIAS.json` e
+  `LICENCAS.txt` são gerados pelo `gerar.ts` do lançamento atual
+  (`packages/multiplayer-sim/releases/<versão>.json`) e do mesmo lock dos artefatos
+  (`scripts/multiplayer/sdk-release-deps.ts`). O `jogo.py` recusa kernel que não seja o do
+  `versao.json` e o `versao.py` recusa Python mais antigo que o mínimo testado (3.14.2). Mudou
+  qualquer arquivo de `pacote/` (ou o SDK do navegador, o kernel, o lock)? Rode
+  `bun scripts/multiplayer/release-artifacts.ts --python <CPython 3.14.2> --gravar`: o job
+  `multiplayer-pacote-local` reprova quando o SHA-256 dos artefatos não é o do manifesto. Guia:
+  `docs/operacao/multiplayer/pacote-local.md`.
+- **Protocolo:** `protocolo.VERSOES_ACEITAS` acompanha `acceptedProtocolVersions.local` do
+  lançamento; outra versão na entrada recebe a recusa `outra-versao` (frase própria), não "mensagem
+  fora do protocolo".
+- **Testes:** `bun test tests` (sem Python). Com o CPython 3.14.2 e o wasmtime:
+  `bun scripts/testar-nativo.ts --python <exe>` (servidor, `sz`, paridade) e, na raiz,
+  `bun scripts/test-local-multiplayer.ts` (os cinco motores e os três modos, um venv por motor
+  instalado pelo LEIA-ME). Pesado: só no CI (job `multiplayer-pacote-local`, Windows/macOS/Linux).

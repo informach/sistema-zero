@@ -269,6 +269,7 @@ export function lessonDraftCases(getDb: () => Database) {
         .values({
           id: randomUUID(),
           userId: randomUUID(),
+          subjectKind: 'learner_profile',
           accountId: randomUUID(),
           lessonId: f.lessonId,
           courseId: f.courseId,
@@ -385,6 +386,47 @@ export function lessonDraftCases(getDb: () => Database) {
           structure.sections.map((part) => ({ ...part, workspaceBlockId: null })),
         ),
       ).rejects.toThrow('parte')
+    })
+
+    test('republicar sem mudança não regrava blocos e editar um preserva as demais versões físicas', async () => {
+      const f = await fixture()
+      const create = (markdown: string) =>
+        f.content.createBlock(f.lessonId, 'rich_text', { kind: 'rich_text', markdown })
+      const first = await create('O começo')
+      const second = await create('A conclusão')
+      const versions = async () =>
+        f.db
+          .select({
+            id: lessonBlocks.id,
+            pos: lessonBlocks.sortOrder,
+            rev: lessonBlocks.contentRevision,
+            tx: sql<string>`xmin::text`,
+          })
+          .from(lessonBlocks)
+          .where(eq(lessonBlocks.lessonId, f.lessonId))
+          .orderBy(lessonBlocks.sortOrder)
+      const start = await f.publish(await f.repo.read(f.lessonId))
+      const before = await versions()
+      expect(before.map((b) => b.id)).toEqual([first.id, second.id])
+      const again = await f.publish(start)
+      expect(await versions()).toEqual(before)
+      const edit = await f.change(again, {
+        type: 'block',
+        block: { id: first.id, content: { kind: 'rich_text', markdown: 'A introdução' } },
+      })
+      await f.publish(edit)
+      const after = await versions()
+      expect(after[0]?.rev).not.toBe(before[0]?.rev)
+      expect(after[0]?.tx).not.toBe(before[0]?.tx)
+      expect(after[1]).toEqual(before[1])
+      const remove = await f.change(await f.repo.read(f.lessonId), {
+        type: 'remove-block',
+        blockId: first.id,
+      })
+      await f.publish(remove)
+      const shifted = (await versions()).find((b) => b.id === second.id)
+      expect(shifted?.pos).toBe(0)
+      expect(shifted?.rev).toBe(before[1]?.rev)
     })
 
     test('aula criada em rascunho passa a publicada pelo mesmo fluxo de revisão', async () => {
@@ -697,7 +739,11 @@ export function lessonDraftCases(getDb: () => Database) {
     })
     test('reorganizing and repeating the same workspace preserves content revisions, passes, submissions and completion', async () => {
       const f = await fixture(),
-        owner = { userId: randomUUID(), accountId: randomUUID() }
+        owner = {
+          userId: randomUUID(),
+          accountId: randomUUID(),
+          subjectKind: 'learner_profile' as const,
+        }
       const studio = await f.content.createBlock(f.lessonId, 'studio', {
         kind: 'studio',
         initialProject: { formatVersion: 2, name: 'Jogo', files: { 'index.html': '' } },
@@ -726,6 +772,7 @@ export function lessonDraftCases(getDb: () => Database) {
       await f.db.insert(lessonCompletions).values({
         id: randomUUID(),
         userId: owner.userId,
+        subjectKind: 'learner_profile',
         lessonId: f.lessonId,
         courseId: f.courseId,
         completedAt: f.now,
@@ -772,6 +819,7 @@ export function lessonDraftCases(getDb: () => Database) {
       await f.db.insert(studioSubmissions).values({
         id: randomUUID(),
         userId: actor,
+        subjectKind: 'learner_profile',
         lessonId: f.lessonId,
         courseId: f.courseId,
         blockId: block.id,

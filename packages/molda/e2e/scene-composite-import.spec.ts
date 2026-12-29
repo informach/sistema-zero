@@ -47,7 +47,7 @@ test('two imported OBJ models join the project as separate groups and undo remov
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+  await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
   await importObj(page, 'primeiro.obj')
   await importObj(page, 'segundo.obj')
 

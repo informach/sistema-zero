@@ -1,8 +1,9 @@
-import { randomUUID } from 'node:crypto'
 import { and, desc, eq, inArray, max } from 'drizzle-orm'
+import type { LessonFactKind } from '../../../domain/learning/legacy-lesson-fact-kind'
 import type { RecentLessonActivity } from '../../../domain/ports/progress-repository.port'
 import type { VideoPositionRepository } from '../../../domain/ports/video-position-repository.port'
 import type { Database } from './db'
+import { readLessonVideoPosition, saveLessonVideoPosition } from './lesson-state-store'
 import { courses, lessonBlockProgress, lessonNavigation, lessonProgress, lessons } from './schema'
 
 export class DrizzleVideoPositionRepository implements VideoPositionRepository {
@@ -69,23 +70,24 @@ export class DrizzleVideoPositionRepository implements VideoPositionRepository {
     courseId: string,
     positionSeconds: number,
     now: Date,
+    subjectKind: LessonFactKind,
   ): Promise<void> {
-    await this.db
-      .insert(lessonProgress)
-      .values({ id: randomUUID(), userId, lessonId, courseId, positionSeconds, updatedAt: now })
-      .onConflictDoUpdate({
-        target: [lessonProgress.userId, lessonProgress.lessonId],
-        set: { positionSeconds, updatedAt: now },
-      })
+    return saveLessonVideoPosition(
+      this.db,
+      { userId, subjectKind },
+      lessonId,
+      courseId,
+      positionSeconds,
+      now,
+    )
   }
 
-  async findPosition(userId: string, lessonId: string): Promise<number | null> {
-    const [row] = await this.db
-      .select({ positionSeconds: lessonProgress.positionSeconds })
-      .from(lessonProgress)
-      .where(and(eq(lessonProgress.userId, userId), eq(lessonProgress.lessonId, lessonId)))
-      .limit(1)
-    return row?.positionSeconds ?? null
+  async findPosition(
+    userId: string,
+    lessonId: string,
+    subjectKind: LessonFactKind,
+  ): Promise<number | null> {
+    return readLessonVideoPosition(this.db, { userId, subjectKind }, lessonId)
   }
 
   async lastAccessedLessonId(userId: string, courseId: string): Promise<string | null> {

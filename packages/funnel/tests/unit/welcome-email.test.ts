@@ -90,7 +90,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     expect(wa?.idempotencyKey).toBe(`welcome-wa-${lead.id}`)
   })
 
-  test('funil kids → link de senha aponta para o app KIDS (kidsCommunityUrl)', async () => {
+  test('funil kids → link de senha aponta para o Família (corte da área dos pais)', async () => {
     const { repo } = createFakeRepo()
     const gw = createFakeGateway()
     const base = await registeredLead(repo)
@@ -104,7 +104,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
       repo,
     })(lead)
 
-    const link = 'http://localhost:3008/redefinir-senha?token=fake-pw-token'
+    const link = `${COMMUNITY_URL}/redefinir-senha?token=fake-pw-token`
     expect(gw.calls.messages[0]?.input.variables?.link).toBe(link)
     expect(gw.calls.messages[1]?.input.variables?.link).toBe(link)
   })
@@ -126,7 +126,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     for (const message of gw.calls.messages) {
       expect(message.input.templateKey).toBe('challenge-access-approved')
       expect(message.input.variables?.expira_em).toBe('16/10/2026, 12:30')
-      expect(message.input.variables?.acao).toBe('Criar senha da área dos pais')
+      expect(message.input.variables?.acao).toBe('Criar senha e entrar')
       expect(message.idempotencyKey).toStartWith('challenge-access-approved')
     }
   })
@@ -166,7 +166,9 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     await makeSendWelcome({ gateway: gw.gateway, communityUrl: COMMUNITY_URL, repo })(lead)
 
     expect(gw.calls.messages[0]?.input.templateKey).toBe('challenge-access-approved-adult')
-    expect(gw.calls.messages[0]?.input.variables?.link).toBe(`${COMMUNITY_URL}/cursos`)
+    expect(gw.calls.messages[0]?.input.variables?.link).toBe(
+      `${COMMUNITY_URL}/login?next=%2Faprender`,
+    )
     expect(gw.calls.messages[0]?.input.variables?.acao).toBe('Entrar e abrir o Desafio')
   })
 
@@ -241,7 +243,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     expect(gw.calls.messages[0]?.input.channel).toBe('email')
   })
 
-  test('comprador RECORRENTE (is_new=false) → new-access SEM token, link p/ /cursos (e-mail + WhatsApp)', async () => {
+  test('comprador RECORRENTE (is_new=false) → new-access SEM token, volta para Aprender (e-mail + WhatsApp)', async () => {
     const { repo } = createFakeRepo()
     const gw = createFakeGateway()
     const lead = await registeredLead(repo, { isNew: false, userId: 'user-existing' })
@@ -251,7 +253,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     // Já tem credenciais → NÃO pede token de senha.
     expect(gw.calls.passwordTokens).toHaveLength(0)
     expect(gw.calls.messages).toHaveLength(2)
-    const link = `${COMMUNITY_URL}/cursos`
+    const link = `${COMMUNITY_URL}/login?next=%2Faprender`
 
     const email = gw.calls.messages[0]
     expect(email?.input.templateKey).toBe('new-access')
@@ -268,7 +270,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     expect(wa?.idempotencyKey).toBe(`new-access-wa-${lead.id}`)
   })
 
-  test('RECORRENTE em funil kids → kids-new-access leva à entrada dos responsáveis', async () => {
+  test('RECORRENTE em funil kids → kids-new-access leva à família no Família', async () => {
     const { repo } = createFakeRepo()
     const gw = createFakeGateway()
     const base = await registeredLead(repo, { isNew: false, userId: 'user-existing' })
@@ -284,13 +286,17 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     expect(gw.calls.passwordTokens).toHaveLength(0)
     expect(gw.calls.messages[0]?.input.templateKey).toBe('kids-new-access')
     expect(gw.calls.messages[0]?.input.variables?.link).toBe(
-      'http://localhost:3008/login/responsavel',
+      `${COMMUNITY_URL}/login?next=%2Fminha-familia`,
     )
   })
 
   describe('curso para pais (a pessoa assiste, sem criança nem aparelho)', () => {
+    // A área dos pais mora no Família (corte, fase 2): o Kids passado é ignorado e o link é a
+    // entrada do Família com a volta ao curso.
     const KIDS_URL = 'http://localhost:3008'
-    const courseLink = `${KIDS_URL}/pais/cursos/como-ajudar-seu-filho-autista-nas-frustracoes`
+    const familyCourse = (slug: string) =>
+      `${COMMUNITY_URL}/login?next=${encodeURIComponent(`/cursos/${slug}`)}`
+    const courseLink = familyCourse('como-ajudar-seu-filho-autista-nas-frustracoes')
 
     for (const isNew of [true, false]) {
       test(`comprador ${isNew ? 'NOVO' : 'RECORRENTE'} → parents-course-access com o curso, sem token de senha`, async () => {
@@ -341,11 +347,11 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
       expect(gw.calls.messages[0]?.input.templateKey).toBe('parents-course-access')
       expect(gw.calls.messages[0]?.input.variables?.curso).toBe('Transformando o vilão em aliado')
       expect(gw.calls.messages[0]?.input.variables?.link).toBe(
-        `${KIDS_URL}/pais/cursos/transformando-o-vilao-em-aliado`,
+        familyCourse('transformando-o-vilao-em-aliado'),
       )
     })
 
-    test('Messaging sem a chave nova → kids-new-access com o mesmo link do curso', async () => {
+    test('Messaging sem a chave nova → new-access adulto com o mesmo link do curso', async () => {
       const { repo } = createFakeRepo()
       const gw = createFakeGateway()
       const sent: Array<{ templateKey: string; link?: string; key: string }> = []
@@ -374,9 +380,9 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
 
       expect(sent.map((s) => s.templateKey)).toEqual([
         'parents-course-access',
-        'kids-new-access',
+        'new-access',
         'parents-course-access',
-        'kids-new-access',
+        'new-access',
       ])
       expect(new Set(sent.map((s) => s.link))).toEqual(new Set([courseLink]))
     })
@@ -419,7 +425,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
         repo,
       })(lead)
 
-      const link = 'http://localhost:3008/redefinir-senha?token=fake-pw-token'
+      const link = `${COMMUNITY_URL}/redefinir-senha?token=fake-pw-token`
       expect(gw.calls.passwordTokens).toHaveLength(1) // um token só, nos dois canais
       expect(messaging.sent).toEqual([
         { templateKey: 'kids-welcome', channel: 'email', link, key: `welcome-${lead.id}` },
@@ -429,7 +435,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
       ])
     })
 
-    test('comprador RECORRENTE cai em new-access, ainda levando à entrada dos responsáveis', async () => {
+    test('comprador RECORRENTE cai em new-access, ainda levando à família no Família', async () => {
       const { repo } = createFakeRepo()
       const gw = createFakeGateway()
       const messaging = legacyMessaging(gw)
@@ -450,7 +456,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
         'new-access',
       ])
       expect(new Set(messaging.sent.map((m) => m.link))).toEqual(
-        new Set(['http://localhost:3008/login/responsavel']),
+        new Set([`${COMMUNITY_URL}/login?next=%2Fminha-familia`]),
       )
     })
 
@@ -643,4 +649,38 @@ describe('toWhatsAppPhone (BR → formato internacional da Evolution)', () => {
     expect(toWhatsAppPhone('99999')).toBeNull()
     expect(toWhatsAppPhone('123456789012345')).toBeNull() // 15 dígitos, não-BR
   })
+})
+
+test('staging só envia após a matrícula e preserva aula no e-mail e grade no WhatsApp', async () => {
+  const old = process.env.RAILWAY_ENVIRONMENT_NAME
+  process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+  try {
+    for (const [path, slug] of [
+      ['vilao-em-aliado', 'transformando-o-vilao-em-aliado'],
+      [
+        'como-ajudar-seu-filho-autista-nas-frustracoes',
+        'como-ajudar-seu-filho-autista-nas-frustracoes',
+      ],
+    ] as const) {
+      const { repo } = createFakeRepo()
+      const gw = createFakeGateway()
+      const lead = { ...(await registeredLead(repo)), funnel: 'kids/' + path }
+      const notify = makeSendWelcome({ gateway: gw.gateway, communityUrl: COMMUNITY_URL, repo })
+      await notify(lead)
+      expect(gw.calls.messages).toHaveLength(0)
+      await repo.setMembersGranted(lead.id, new Date())
+      await notify(lead)
+      await notify(lead)
+      expect(gw.calls.messages).toHaveLength(2)
+      const [email, wa] = gw.calls.messages
+      expect(email?.input.templateKey).toBe('parents-course-start')
+      expect(email?.input.variables?.link).toEndWith(
+        encodeURIComponent('/cursos/' + slug + '/comecar'),
+      )
+      expect(wa?.input.variables?.link).toEndWith(encodeURIComponent('/cursos/' + slug))
+    }
+  } finally {
+    if (old === undefined) delete process.env.RAILWAY_ENVIRONMENT_NAME
+    else process.env.RAILWAY_ENVIRONMENT_NAME = old
+  }
 })

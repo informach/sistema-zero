@@ -4,6 +4,7 @@ import {
   ConcurrencyConflictError,
   ConnectionNotConnectedError,
   GmailSendFailedError,
+  LearnerReportReplyError,
   TicketNotFoundError,
 } from '../../domain/helpdesk-errors'
 import type { AiRunRepository } from '../../domain/ports/ai-run-repository.port'
@@ -76,6 +77,8 @@ export class ReplyService {
     const ticket = await this.tickets.byId(ticketId)
     if (!ticket) throw new TicketNotFoundError()
     assertHumanTicket(ticket)
+    // P1-14: relato da criança não tem canal de resposta (nem e-mail, nem portal da criança).
+    if (ticket.requesterKind === 'learner_profile') throw new LearnerReportReplyError()
     const attribution = await this.draftAttribution(ticketId, input)
     // Ticket do portal que nunca passou pelo Gmail responde NO portal. Se a
     // conversa já vive numa thread do Gmail (legado respondido por e-mail, e o
@@ -130,7 +133,7 @@ export class ReplyService {
       sentVia: 'human',
       fromEmail: null,
       fromName: this.config.fromName,
-      toEmails: [ticket.requesterEmail],
+      toEmails: ticket.requesterEmail ? [ticket.requesterEmail] : [],
       ccEmails: [],
       subject: ticket.subject,
       bodyText: body,
@@ -222,6 +225,7 @@ export class ReplyService {
       .reverse()
       .find((m) => m.direction === 'inbound' && m.triage === 'human')
     const toEmail = lastInbound?.fromEmail ?? ticket.requesterEmail
+    if (!toEmail) throw new LearnerReportReplyError()
     const toName = lastInbound?.fromName ?? ticket.requesterName
     const domain = connection.emailAddress.split('@')[1] ?? 'sistemazero.com.br'
     const messageId = `<${this.idGen()}@${domain}>`

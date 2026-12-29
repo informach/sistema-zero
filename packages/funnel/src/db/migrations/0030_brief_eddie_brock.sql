@@ -1,0 +1,1 @@
+CREATE INDEX "order_charges_lookup_due_idx" ON "funil"."order_charges" USING btree ("updated_at","id") WHERE "funil"."order_charges"."kind" = 'one_time' and "funil"."order_charges"."state" in ('pending', 'dispatched', 'failed') and "funil"."order_charges"."attempted_at" is not null;

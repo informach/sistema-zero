@@ -1,0 +1,134 @@
+/* As peças que os três níveis do Construtor usam no palco: só tamanho e lugar. A aparência vem do
+   `computacao-comum/palco.css`, e o `style.css` de cada nível cuida dos desenhos dele. */
+.ic {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+}
+.pic {
+  display: block;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.sub,
+.note,
+.pair,
+.report,
+.report > div {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.sub {
+  justify-content: space-between;
+}
+.sub b {
+  font-size: 1.15em;
+}
+.note {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  font-size: 0.95em;
+  text-align: left;
+}
+.note .ic {
+  color: var(--v);
+}
+.options {
+  display: grid;
+  gap: min(2.6cqh, 0.75rem);
+}
+.pair > * {
+  flex: 1;
+}
+.do-jogo .opt {
+  justify-content: flex-start;
+  text-align: left;
+}
+.opt .ic,
+.pair .ic {
+  color: var(--kz-azul);
+}
+/* O que o teste mostrou. */
+.report > div {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--soft);
+}
+.report b {
+  margin-left: auto;
+}
+/* O certo e o que falta rever, em qualquer peça. */
+.do-jogo .deu {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+.do-jogo .faltou {
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+/* Uma pergunta com as respostas lado a lado. */
+.question {
+  display: grid;
+  gap: 0.5rem;
+}
+/* Uma repetição do programa: o que se repete fica dentro dela. */
+.bloco {
+  padding: 0.6rem 0.75rem;
+  border-left: 5px solid var(--v);
+  border-radius: 0.875rem;
+  background: var(--soft);
+}
+.bloco .bloco {
+  background: var(--sz-card);
+}
+/* Os passos em linha. */
+.track {
+  display: flex;
+  gap: 0.75rem;
+}
+/* Uma linha com o lugar da resposta no fim. */
+.do-jogo .liga {
+  justify-content: flex-start;
+  padding: 0.4rem 0.5rem 0.4rem 0.875rem;
+  text-align: left;
+}
+.liga > .ic {
+  color: var(--kz-azul);
+}
+.liga > span {
+  flex: 1;
+}
+.liga > b {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  height: 3.1rem;
+  border: 2px dashed var(--sz-field);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+.liga > .cheio {
+  border: 0;
+  background: #ede8fe;
+  color: #3b1a8f;
+}
+
+/* No tablet em pé o nome da pergunta fica ao lado das respostas. */
+@media (max-aspect-ratio: 1 / 1) and (min-width: 40rem) {
+  :is(.controls, .bloco) > .question:not(.bloco) {
+    grid-template-columns: 1fr 2.4fr;
+    align-items: center;
+  }
+}
+@media (max-width: 40rem) {
+  .do-jogo .liga > b {
+    width: 50%;
+  }
+  .report {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

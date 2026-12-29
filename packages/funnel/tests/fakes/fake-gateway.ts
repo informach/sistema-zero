@@ -40,6 +40,8 @@ export interface FakeOfferConfig {
   productSku?: string
   /** `content.pageSellable`: pode ser vendida na página do produto pelo `?oferta=`. */
   pageSellable?: boolean
+  /** `content.paymentMethods` (lote 13): só estes meios de pagamento. */
+  paymentMethods?: unknown
 }
 
 export interface FakeGatewayState {
@@ -52,6 +54,8 @@ export interface FakeGatewayState {
     quote: Array<{ slug: string; couponCode?: string }>
     redeem: Array<{ code: string; idempotencyKey?: string }>
     grant: Array<{ input: unknown }>
+    /** Decisão 5: os estornos do fluxo antigo pedidos ao Members. */
+    refund: Array<{ input: unknown }>
     login: Array<{ email: string }>
     logout: string[]
     passwordTokens: string[]
@@ -79,11 +83,20 @@ export interface FakeGatewayState {
     }>
     products: string[]
     redirects: number
+    /** Lote 15: o cancelamento da troca. (E1: as chamadas ao `institutions` saíram.) */
+    planChangeCancels: Array<{
+      id: string
+      input: { accountId: string; planChangeId: string }
+      /** O prazo pedido pela chamada (`undefined` = o cheio do cliente, 35 s). */
+      timeoutMs?: number
+    }>
   }
   /** Tokens válidos do auth falso (use p/ montar os cookies `admin_access`/`admin_refresh`). */
   auth: { access: string; refresh: string; password: string; email: string }
   /** Status HTTP devolvido por grantMembersAccess (default 200). */
   setGrantStatus: (status: number) => void
+  /** Resposta do Members ao estorno do fluxo antigo (default 200 `revoked`). */
+  setRefundResult: (status: number, body?: unknown) => void
   setStatus: (status: string) => void
   /** Sobrescreve a resposta de createPayment (default 201 + view do método). */
   setCreateResult: (status: number, body?: unknown) => void
@@ -124,6 +137,16 @@ export interface FakeGatewayState {
   setLinkResult: (status: number, body?: unknown) => void
   /** Resposta de resolveCampaignRedirects (default 200 sem endereços). */
   setRedirectResult: (status: number, body?: unknown) => void
+  /**
+   * Resposta de cancelSubscriptionForPlanChange (lote 15). Default: 200 com a view `CANCELED` da
+   * assinatura pedida. `null` volta ao default.
+   */
+  setPlanChangeCancelResult: (
+    result:
+      | { status: number; body?: unknown }
+      | ((id: string) => { status: number; body?: unknown })
+      | null,
+  ) => void
 }
 
 /** Gateway falso em memória (não verifica HMAC; usado nos testes de checkout). */
@@ -151,6 +174,7 @@ export function createFakeGateway(): FakeGatewayState {
     quote: [],
     redeem: [],
     grant: [],
+    refund: [],
     login: [],
     logout: [],
     passwordTokens: [],
@@ -163,10 +187,15 @@ export function createFakeGateway(): FakeGatewayState {
     links: [],
     products: [],
     redirects: 0,
+    planChangeCancels: [],
   }
   let ensureBuyerStatus = 201
   let ensureBuyerBody: unknown = { userId: 'user-1', created: true }
   let grantStatus = 200
+  let refundResult: GatewayResult = {
+    status: 200,
+    body: { ok: true, outcome: 'revoked', reason: null },
+  }
   let createResult: { status: number; body: unknown } | null = null
   let subscriptionResult: { status: number; body: unknown } | null = null
   let passwordTokenStatus = 201
@@ -208,6 +237,10 @@ export function createFakeGateway(): FakeGatewayState {
   const offerConfigs = new Map<string, FakeOfferConfig>() // slug → config (default one_time)
   const productPrimary = new Map<string, string | null>() // sku → slug da oferta principal
   let productStatus: number | null = null
+  let planChangeCancelResult:
+    | { status: number; body?: unknown }
+    | ((id: string) => { status: number; body?: unknown })
+    | null = null
 
   // ── Auth falso (IdP) — login/me/refresh/logout do admin ──────────────────
   const AUTH_PASSWORD = 'segredo'
@@ -242,6 +275,12 @@ export function createFakeGateway(): FakeGatewayState {
   }
 
   const gateway: GatewayClient = {
+    async postSigned() {
+      throw new Error('Pedido V2 requer o dublê específico da P1-05.')
+    },
+    async claimFamilyQuote() {
+      throw new Error('Cotação familiar requer o dublê específico da P1-05.')
+    },
     async getSubscription() {
       return { status: 200, body: { status: 'PENDING' } }
     },
@@ -294,6 +333,7 @@ export function createFakeGateway(): FakeGatewayState {
           content: {
             ...(cfg?.altOffer ? { altOffer: cfg.altOffer } : {}),
             ...(cfg?.pageSellable ? { pageSellable: true } : {}),
+            ...(cfg?.paymentMethods !== undefined ? { paymentMethods: cfg.paymentMethods } : {}),
           },
           includes: [{ name: 'Curso de teste', isPrimary: true }],
         },
@@ -368,6 +408,10 @@ export function createFakeGateway(): FakeGatewayState {
       calls.grant.push({ input })
       return { status: grantStatus, body: { ok: true, granted: 1 } }
     },
+    async refundMembersPayment(input): Promise<GatewayResult> {
+      calls.refund.push({ input })
+      return refundResult
+    },
     async loginAuth(email, password): Promise<GatewayResult> {
       calls.login.push({ email })
       if (email !== authUser.email || password !== AUTH_PASSWORD) return unauthorized()
@@ -434,6 +478,19 @@ export function createFakeGateway(): FakeGatewayState {
       calls.pixUpdates.push({ token, pixKey })
       return pixResult
     },
+    async cancelSubscriptionForPlanChange(id, input, opts): Promise<GatewayResult> {
+      calls.planChangeCancels.push({
+        id,
+        input,
+        ...(opts?.timeoutMs !== undefined ? { timeoutMs: opts.timeoutMs } : {}),
+      })
+      const result =
+        typeof planChangeCancelResult === 'function'
+          ? planChangeCancelResult(id)
+          : planChangeCancelResult
+      if (result) return { status: result.status, body: result.body ?? null }
+      return { status: 200, body: { id, status: 'CANCELED', cancelRequestedAt: null } }
+    },
   }
 
   return {
@@ -455,6 +512,9 @@ export function createFakeGateway(): FakeGatewayState {
     setEnsureBuyerStatus: (status: number, body?: unknown) => {
       ensureBuyerStatus = status
       if (body !== undefined) ensureBuyerBody = body
+    },
+    setRefundResult: (status: number, body?: unknown) => {
+      refundResult = { status, body: body ?? null }
     },
     setGrantStatus: (status: number) => {
       grantStatus = status
@@ -506,6 +566,9 @@ export function createFakeGateway(): FakeGatewayState {
     },
     setRedirectResult: (status: number, body?: unknown) => {
       redirectResult = { status, body: body ?? null }
+    },
+    setPlanChangeCancelResult: (result) => {
+      planChangeCancelResult = result
     },
   }
 }

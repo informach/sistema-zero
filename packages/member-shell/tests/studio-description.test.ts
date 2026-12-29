@@ -3,10 +3,11 @@ import type { StudioAiActor, StudioAiUsageAction } from '@sistemazero/core/ai-cr
 import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { pythonEnvironmentFixture } from '../../studio/src/state/fixtures/pythonEnvironment'
 import { studioDescriptionInput } from '../src/lib/studio-description-input'
+import { aiFailure, aiJson, aiRequestBody, aiSuccess, isAiCall } from './support/ai-service'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'description-test-secret-with-32-characters'
-const { generateProjectDescription } = await import('../src/server/openrouter')
+const { generateProjectDescription } = await import('../src/server/studio-description')
 afterEach(() => mock.restore())
 
 for (const kind of ['classic', 'pro'] as const)
@@ -98,19 +99,29 @@ function execution(denied = false) {
 test('short description uses the adult connection and the same durable cost ledger exactly once', async () => {
   const state = execution()
   const wire = spyOn(globalThis, 'fetch').mockImplementation((async (
-    _url: unknown,
+    url: unknown,
     init: RequestInit,
   ) => {
-    expect(new Headers(init.headers).get('authorization')).toBe('Bearer responsible-adult-test-key')
-    const body = JSON.parse(String(init.body))
-    expect(body.messages[1].content).toContain('Modo Pro')
-    expect(body.max_tokens).toBe(160)
-    expect(body.provider.max_price).toEqual({ prompt: 1, completion: 4, request: 0 })
-    return Response.json({
-      id: 'gen-description',
-      choices: [{ message: { content: 'Este jogo protege uma ilha.' } }],
-      usage: { cost: 0.000004 },
+    // A chave do responsável vai assinada no corpo ao serviço de IA, nunca num cabeçalho.
+    expect(isAiCall(url, '/ai/internal/complete')).toBe(true)
+    expect(new Headers(init.headers).get('authorization')).toBeNull()
+    const body = aiRequestBody(init)
+    expect(body.use).toBe('studio-description')
+    expect(body.output).toEqual({ type: 'text' })
+    expect(body.messages[1]?.content).toContain('Modo Pro')
+    expect(body.maxOutputTokens).toBe(160)
+    expect(body.priceCaps).toEqual({ prompt: 1, completion: 4, request: 0 })
+    expect(body.fallbackOnUncertain).toBe(false)
+    expect(body.credential).toEqual({
+      provider: 'openrouter',
+      apiKey: 'responsible-adult-test-key',
     })
+    return aiJson(
+      aiSuccess('**Este jogo** protege uma ilha.', {
+        generationId: 'gen-description',
+        costUsd: 0.000004,
+      }),
+    )
   }) as typeof fetch)
   const result = await generateProjectDescription(
     { kind: 'pro', projectId: 'project', sources: [{ path: 'src/main.ts', content: 'move()' }] },
@@ -124,7 +135,9 @@ test('short description uses the adult connection and the same durable cost ledg
     'settle',
     'finish',
   ])
-  expect(state.actions[2]).toMatchObject({ settlement: { status: 'confirmed', actualMicroUsd: 4 } })
+  expect(state.actions[2]).toMatchObject({
+    settlement: { status: 'confirmed', actualMicroUsd: 4, generationId: 'gen-description' },
+  })
   expect(state.actors.every((actor) => actor.accountId === 'family' && !actor.privileged)).toBe(
     true,
   )
@@ -145,4 +158,21 @@ test('quota refusal and uncertain transport failures never make another provider
   expect(wire).toHaveBeenCalledTimes(1)
   expect(state.actions[2]).toMatchObject({ settlement: { status: 'uncertain' } })
   expect(state.actions.at(-1)?.operation).toBe('finish')
+})
+
+test('service failure or empty text falls back to the child writing, with the attempt settled', async () => {
+  for (const [answer, status] of [
+    [aiFailure('unavailable', { message: 'provider-secret' }), 'rejected'],
+    [aiSuccess('   ', { costUsd: 0 }), 'confirmed'],
+  ] as const) {
+    const wire = spyOn(globalThis, 'fetch').mockResolvedValue(aiJson(answer))
+    const state = execution()
+    const result = await generateProjectDescription({ files: { js: 'start()' } }, state as never)
+    expect(result).toMatchObject({ description: '', fallback: true })
+    expect(JSON.stringify(result)).not.toContain('provider-secret')
+    expect(wire).toHaveBeenCalledTimes(1)
+    expect(state.actions[2]).toMatchObject({ settlement: { status } })
+    expect(state.actions.at(-1)?.operation).toBe('finish')
+    wire.mockRestore()
+  }
 })

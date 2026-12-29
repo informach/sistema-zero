@@ -1,0 +1,1 @@
+[engaging, conversational voice] Numa reta, quais números inteiros ficam a menos de 5 passos do 3? Isso se escreve |x menos 3| < 5. Quantos são? Explique.

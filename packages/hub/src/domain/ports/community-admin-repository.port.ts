@@ -1,3 +1,4 @@
+import type { WallKind } from '@sistemazero/core/institutions'
 import type { AccessConfig } from '../access/access-config'
 import type { Audience, Channel, PostingPolicy, Space, SpaceStatus } from '../space/space'
 
@@ -11,6 +12,11 @@ export interface SpaceFields {
   requiresApproval: boolean
   teaserWhenLocked: boolean
   status: SpaceStatus
+  /**
+   * A marca do mural (lote 17). Só o seed e os testes a passam (o Mural dos Criadores); o Admin do
+   * hub nunca a escreve, e o mural de instituição nasce pela sincronização.
+   */
+  wallKind?: WallKind | null
 }
 
 export interface ChannelFields {

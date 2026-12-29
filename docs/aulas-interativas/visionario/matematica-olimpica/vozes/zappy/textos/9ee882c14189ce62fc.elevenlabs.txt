@@ -1,0 +1,1 @@
+[engaging, conversational voice] Numa base de 2 por 2, as colunas têm 2 e 3 cubos de frente. De lado, a fileira do fundo tem 3 e a da frente tem 1. Uma casa pode ficar vazia. Qual é o menor número de cubos que dá essas vistas?

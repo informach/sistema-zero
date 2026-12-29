@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./assets": "./src/assets/index.ts",
     "./scene-document": "./src/lesson/sceneDocument.ts",
+    "./preview": "./src/components/MoldaPreview.tsx",
     "./lesson": "./src/lesson/index.ts",
     "./studio-library": "./src/export/studioLibrary.ts",
     "./cenarios-library": "./src/export/cenariosLibrary.ts",
@@ -32,6 +33,8 @@
     "test:3": "bun test --timeout 20000 src/accessibility-contract.test.ts src/host-conformance.test.ts src/assets src/core src/lesson src/model src/paint src/sky src/state src/styles src/templates src/testing src/texture src/viewport"
   },
   "dependencies": {
+    "@sistemazero/core": "workspace:*",
+    "@sistemazero/ui": "workspace:*",
     "@sistemazero/molda-cenarios-core": "workspace:*",
     "clsx": "^2.1.1",
     "earcut": "3.2.4",

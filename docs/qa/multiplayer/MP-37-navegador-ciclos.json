@@ -1,0 +1,121 @@
+{
+  "cycleBaseline": {
+    "geometries": [10, 10, 10, 8],
+    "textures": [14, 14, 14, 14]
+  },
+  "jsHeapInicio": 8268868,
+  "jsHeapFim": 19320044,
+  "iframes": 0,
+  "amostras": [
+    {
+      "cycle": 1,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 1,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 10,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 20,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 30,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 40,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 50,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 60,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 70,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 80,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 90,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 100,
+      "kernelInstances": 5,
+      "replicas": [13, 13, 13, 13],
+      "entities": [13, 13, 13, 13],
+      "heroGeneration": 4,
+      "geometries": [10, 10, 10, 8],
+      "textures": [14, 14, 14, 14],
+      "listeners": [4, 4, 4, 4]
+    }
+  ]
+}

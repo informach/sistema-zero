@@ -1,10 +1,13 @@
 'use client'
-import type {
-  LiveActivityReport,
-  LiveRoomView,
-  LiveStudioConfig,
-  LiveWorkspaceUpdate,
-  LiveWorkspaceView,
+import {
+  LIVE_SAVE_STATUS_TEXT,
+  type LiveActivityReport,
+  type LiveRoomView,
+  type LiveStudioConfig,
+  type LiveWorkspaceSaveStatus,
+  type LiveWorkspaceUpdate,
+  type LiveWorkspaceView,
+  liveReportedSaveState,
 } from '@sistemazero/core/live'
 import type {
   EditableStudioProject as Project,
@@ -15,7 +18,7 @@ import type {
 import { createLocalPersistenceAdapter } from '@sistemazero/studio/local-persistence'
 import { Button, Dialog } from '@sistemazero/ui'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
-import { Maximize2, Minimize2, Save, Volume2, VolumeX } from 'lucide-react'
+import { Maximize2, Minimize2, Save, TriangleAlert, Volume2, VolumeX } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
@@ -33,8 +36,14 @@ import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
 } from '../../lib/studio-publication-adapter'
-import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
+import { AcoesDaAtividade } from '../atividade/acoes'
+import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { Lembrete, usePecasDoKids } from '../kids'
+import { useLessonPlayer } from '../lesson-player-context'
 import { SectionProjectCheck } from '../studio/section-project-check'
+import { DeNovo } from './de-novo'
+import { ProjetoDoKids } from './kids/projeto'
 import { LiveAssistanceCursor } from './live-assistance-cursor'
 import { useLiveProRuntime } from './use-live-pro-runtime'
 import { useLiveStudioRuntime } from './use-live-studio-runtime'
@@ -43,11 +52,7 @@ const StudioEditor = dynamic(
   () => import('@sistemazero/studio/editor').then((module) => module.StudioEditor),
   {
     ssr: false,
-    loading: () => (
-      <p role="status" className="p-6">
-        Preparando seu Estúdio…
-      </p>
-    ),
+    loading: () => <EsperaDaFaixa ferramenta="estudio" lugar="parte" />,
   },
 )
 const SAVE_RETRY_MS = [2_000, 4_000, 8_000, 15_000]
@@ -99,7 +104,7 @@ export function LiveContinuedWorkspace({
       active = false
     }
   }, [workspace, deviceId, onError])
-  if (!claimed) return <p role="status">Abrindo seu projeto…</p>
+  if (!claimed) return <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
   return (
     <WorkspaceEditor
       key={workspace.id}
@@ -227,11 +232,13 @@ export function LiveWorkspace({
           onNeedsAttention={onNeedsAttention}
         />
       ) : (
-        <p className="rounded-2xl border bg-card p-6 text-muted-foreground">
-          {teacher
-            ? 'Escolha um projeto para acompanhar. O jogo da criança não será executado no seu painel.'
-            : 'Abrindo o projeto guardado deste encontro…'}
-        </p>
+        <div className="rounded-2xl border bg-card p-6 text-muted-foreground">
+          {teacher ? (
+            'Escolha um projeto para acompanhar. O jogo da criança não será executado no seu painel.'
+          ) : (
+            <EsperaDaFaixa ferramenta="estudio" lugar="linha" frase="Abrindo o seu projeto" />
+          )}
+        </div>
       )}
     </section>
   )
@@ -335,11 +342,14 @@ export const LiveBlockWorkspace = memo(function LiveBlockWorkspace({
   useBodyScrollLock(expanded)
   useReportActivityExpanded(expanded)
   const view = opened?.key === key ? opened.view : null
+  const kids = usePecasDoKids()
   return (
     <div
       ref={root}
       className={cn(
-        'sz-live-block-workspace flex flex-col gap-3 rounded-lg border border-border bg-card p-4',
+        'sz-live-block-workspace flex flex-col gap-3',
+        // No Kids o cartão é o da parte, como no Estúdio da aula gravada.
+        kids ? expanded && 'bg-card p-3' : 'rounded-lg border border-border bg-card p-4',
         expanded && 'fixed inset-0 z-50 overflow-y-auto rounded-none',
         fillHeight && !expanded && 'min-h-0 flex-1',
       )}
@@ -347,17 +357,12 @@ export const LiveBlockWorkspace = memo(function LiveBlockWorkspace({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="sz-display text-base">{title}</h3>
         <div className="flex flex-wrap items-center gap-2">
-          <LessonVideoToggle expanded={expanded} size="sm" />
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setExpanded((value) => !value)}
-            disabled={!view}
-            {...(expanded ? { [EXPANDED_EXIT_ATTR]: EXPANDED_EXIT_EDITOR } : {})}
-          >
-            {expanded ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
-            {expanded ? 'Reduzir' : 'Expandir'}
-          </Button>
+          <AcoesDaAtividade
+            cheia={expanded}
+            outras={[]}
+            ampliar={{ parada: !view, onClick: () => setExpanded((value) => !value) }}
+            enviar={null}
+          />
         </div>
       </div>
       {teacher ? (
@@ -377,11 +382,15 @@ export const LiveBlockWorkspace = memo(function LiveBlockWorkspace({
           </select>
         </label>
       ) : null}
-      {error ? (
+      {!error ? null : kids ? (
+        <Lembrete icone={TriangleAlert} urgente>
+          {error}
+        </Lembrete>
+      ) : (
         <p role="alert" className="rounded-xl border p-3 text-sm">
           {error}
         </p>
-      ) : null}
+      )}
       {view ? (
         <WorkspaceEditor
           key={view.id}
@@ -402,16 +411,18 @@ export const LiveBlockWorkspace = memo(function LiveBlockWorkspace({
         />
       ) : (
         // A altura do editor já reservada: ele chega sem empurrar a aula.
-        <p
+        <div
           className={cn(
             'grid place-items-center rounded-2xl border bg-card p-6 text-center text-muted-foreground',
             expanded || fillHeight ? 'min-h-[420px] flex-1' : 'h-[min(72vh,820px)] min-h-[420px]',
           )}
         >
-          {teacher && !learnerId
-            ? 'Escolha um projeto para acompanhar. O jogo da criança não será executado no seu painel.'
-            : 'Abrindo o projeto guardado deste encontro…'}
-        </p>
+          {teacher && !learnerId ? (
+            'Escolha um projeto para acompanhar. O jogo da criança não será executado no seu painel.'
+          ) : (
+            <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
+          )}
+        </div>
       )}
     </div>
   )
@@ -447,6 +458,14 @@ function WorkspaceEditor({
   /** "Compartilhar" no Mural: só no Kids (a comunidade adulta não tem o Mural). */
   publishToMural?: boolean
 }) {
+  const player = useLessonPlayer()
+  const creatorPresentation = useCreatorPresentationState({
+    tool: 'studio',
+    viewerId: player?.viewerId ?? null,
+    band: player?.viewerId === initial.learnerId ? (player?.creatorBand ?? null) : null,
+    endpoint: player?.creatorPreferencesEndpoint,
+    readOnly: player?.creatorPreferencesReadOnly ?? false,
+  })
   const [workspace, setWorkspace] = useState(initial)
   const latest = useRef(initial)
   const editor = useRef<StudioHandle>(null)
@@ -471,7 +490,8 @@ function WorkspaceEditor({
   const [viewApplied, setViewApplied] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [status, setStatus] = useState('Projeto guardado na sua conta')
+  const [saveStatus, setSaveStatus] = useState<LiveWorkspaceSaveStatus>('saved')
+  const status = LIVE_SAVE_STATUS_TEXT[saveStatus]
   const [muted, setMuted] = useState(true)
   const [recovery, setRecovery] = useState<Project | null>(null)
   const recoveryRevision = useRef<number | null>(null)
@@ -486,20 +506,18 @@ function WorkspaceEditor({
   const autoRecover = useRef(false)
   const lastAutoRecover = useRef(0)
   const recoverRef = useRef<(() => Promise<void>) | null>(null)
+  // Um estado só (Core `save-state.ts`), relatado à sala; a transmissão não entra nele.
   useEffect(() => {
     onSaveStateChange?.(
-      recovery || error
-        ? 'offline'
-        : !ready
-          ? 'not-open'
-          : status === 'Projeto guardado na sua conta'
-            ? 'saved'
-            : status === 'Guardando o projeto…'
-              ? 'saving'
-              : 'offline',
+      liveReportedSaveState({
+        ready,
+        recovery: recovery ? (autoRecover.current ? 'connection' : 'authorship') : null,
+        error: Boolean(error),
+        status: saveStatus,
+      }),
     )
     return () => onSaveStateChange?.('not-open')
-  }, [status, ready, recovery, error, onSaveStateChange])
+  }, [saveStatus, ready, recovery, error, onSaveStateChange])
   const queue = useRef<Promise<void>>(Promise.resolve())
   const writingBlocked = useRef(false)
   const mounted = useRef(true)
@@ -640,14 +658,17 @@ function WorkspaceEditor({
               input.title,
               input.description,
               input.coverDataUrl,
+              input.origem ?? null,
             ])
             if (publication.current?.key !== key)
               publication.current = { key, id: crypto.randomUUID() }
             const form = new FormData()
+            if (input.familyRequest) form.set('familyRequest', '1')
             form.set('liveWorkspaceId', current.id)
             form.set('liveRevision', String(current.revision))
             form.set('title', input.title)
             form.set('description', input.description)
+            if (input.origem) form.set('origem', JSON.stringify(input.origem))
             form.set('clientIdempotencyKey', publication.current.id)
             if (input.coverDataUrl)
               form.set('cover', dataUrlBase64ToBlob(input.coverDataUrl), 'capa.png')
@@ -657,6 +678,11 @@ function WorkspaceEditor({
               signal: AbortSignal.timeout(60_000),
             })
             const result = await response.json()
+            if (response.status === 403 && result?.error?.code === 'MURAL_PEDIDO_DA_ATIVIDADE')
+              return { familyReview: 'required' as const }
+            if (response.ok && result?.familyReview === 'requested')
+              return { familyReview: 'requested' as const }
+            if (response.ok && input.familyRequest) throw new Error('Confira seu pedido no Mural.')
             if (!response.ok)
               throw new Error(
                 showcaseErrorMessage(
@@ -665,6 +691,7 @@ function WorkspaceEditor({
                 ),
               )
             return {
+              ...(result.awaitingModeration === true ? { awaitingModeration: true } : {}),
               muralUrl: result.muralUrl,
               playUrl: result.playUrl,
               ...(result.publicationId ? { publicationId: result.publicationId } : {}),
@@ -890,7 +917,7 @@ function WorkspaceEditor({
           Date.parse(lease) - Date.now() > 3_000
         ) {
           // Ainda dá tempo: tenta renovar de novo logo, sem tirar a edição da criança.
-          if (mounted.current) setStatus('Sem internet agora: guardado neste aparelho')
+          if (mounted.current) setSaveStatus('offline')
           clearTimeout(timer)
           timer = setTimeout(() => void renew(), 3_000)
           return
@@ -944,8 +971,7 @@ function WorkspaceEditor({
       if (current.revision > 0 && sameLiveProject(current.project, project)) {
         await journal?.confirm(receipt, current.revision)
         if (staged.current?.draft.token === receipt.token) staged.current = null
-        if (mounted.current)
-          setStatus(staged.current ? 'Guardando o projeto…' : 'Projeto guardado na sua conta')
+        if (mounted.current) setSaveStatus(staged.current ? 'saving' : 'saved')
         return
       }
       const body = {
@@ -955,7 +981,7 @@ function WorkspaceEditor({
         expectedRevision: current.revision,
         mutationId: crypto.randomUUID(),
       }
-      setStatus('Guardando o projeto…')
+      setSaveStatus('saving')
       try {
         const saved = await workspaceRequest<LiveWorkspaceView>(`${base}/commits`, body)
         remember(saved)
@@ -964,13 +990,12 @@ function WorkspaceEditor({
         else if (staged.current?.draft.writerEpoch === receipt.writerEpoch)
           staged.current.draft.revision = saved.revision
         retryAttempt.current = 0
-        if (mounted.current)
-          setStatus(staged.current ? 'Guardando o projeto…' : 'Projeto guardado na sua conta')
+        if (mounted.current) setSaveStatus(staged.current ? 'saving' : 'saved')
       } catch (cause) {
         const lease = latest.current.leaseExpiresAt
         if (isTransientLiveFailure(cause) && lease && Date.parse(lease) > Date.now()) {
           // O rascunho já está no aparelho (journal). Não trava a edição: tenta de novo depois.
-          if (mounted.current) setStatus('Sem internet agora: guardado neste aparelho')
+          if (mounted.current) setSaveStatus('offline')
           scheduleRetry()
           return
         }
@@ -986,7 +1011,7 @@ function WorkspaceEditor({
           await preserved.saved.catch(fail)
         }
         setRecovery(snapshot)
-        setStatus('Este rascunho ainda precisa ser guardado')
+        setSaveStatus('pending')
         fail(cause)
         throw cause
       }
@@ -1014,6 +1039,29 @@ function WorkspaceEditor({
   }
   const saveImplementation = useRef(commit)
   saveImplementation.current = commit
+  // Volta do segundo plano, da tela bloqueada, de outro app ou da conexão: o rascunho guardado
+  // neste aparelho segue para a conta já, sem esperar a próxima tentativa (nem `beforeunload`).
+  useEffect(() => {
+    const resume = () => {
+      if (document.visibilityState === 'hidden') return
+      const pending = staged.current?.draft.project as Project | undefined
+      if (!pending || writingBlocked.current || !mounted.current) return
+      if (retryTimer.current) {
+        clearTimeout(retryTimer.current)
+        retryTimer.current = null
+      }
+      retryAttempt.current = 0
+      void saveImplementation.current(pending).catch(() => {})
+    }
+    document.addEventListener('visibilitychange', resume)
+    window.addEventListener('online', resume)
+    window.addEventListener('pageshow', resume)
+    return () => {
+      document.removeEventListener('visibilitychange', resume)
+      window.removeEventListener('online', resume)
+      window.removeEventListener('pageshow', resume)
+    }
+  }, [])
   const persistence = useMemo<StudioPersistenceAdapter | null>(
     () =>
       journal
@@ -1030,7 +1078,7 @@ function WorkspaceEditor({
                 return
               const retained = journal.stage(project, current.revision, current.writerEpoch)
               staged.current = retained
-              if (mounted.current) setStatus('Guardando o projeto…')
+              if (mounted.current) setSaveStatus('saving')
               await retained.saved
             },
             save: (project) => saveImplementation.current(project),
@@ -1119,7 +1167,7 @@ function WorkspaceEditor({
       setDrafts(remaining)
       recoveryRevision.current = null
       autoRecover.current = false
-      setStatus('Projeto guardado na sua conta')
+      setSaveStatus('saved')
     } catch (cause) {
       // Revisão mais nova na conta: aí a escolha é da criança, não tentamos sozinhos de novo.
       if (
@@ -1131,6 +1179,31 @@ function WorkspaceEditor({
     } finally {
       setBusy(false)
     }
+  }
+  async function usarDaConta() {
+    setBusy(true)
+    try {
+      const current = await workspaceRequest<LiveWorkspaceView>(base)
+      setDrafts((await journal?.list()) ?? [])
+      writingBlocked.current = false
+      autoRecover.current = false
+      await apply(current)
+      setRecovery(null)
+      setError(null)
+      setSaveStatus('saved')
+    } catch (cause) {
+      writingBlocked.current = true
+      fail(cause)
+    } finally {
+      setBusy(false)
+    }
+  }
+  function escolherCopia(id: string) {
+    const draft = drafts.find((item) => item.id === id)
+    if (!draft) return
+    recoveryDraft.current = draft
+    recoveryRevision.current = draft.revision
+    setRecovery(draft.project)
   }
   const assistance = workspace.assistance
   const interruptedHelp =
@@ -1144,14 +1217,16 @@ function WorkspaceEditor({
     cursor &&
     Date.parse(cursor.expiresAt) > Date.now()
   const learner = !teacher
+  // As peças do design system são de quem cria; quem conduz a turma continua com as da casa.
+  const kids = usePecasDoKids() && learner
   const asking = learner && assistance?.status === 'requested'
   const askingId = asking ? assistance?.id : null
   // biome-ignore lint/correctness/useExhaustiveDependencies: avisa uma vez por pedido.
   useEffect(() => {
     if (askingId) onNeedsAttention?.()
   }, [askingId])
-  const saving = status === 'Guardando o projeto…'
-  const offline = status.startsWith('Sem internet')
+  const saving = saveStatus === 'saving'
+  const offline = saveStatus === 'offline'
   // ⭐ O ESTÚDIO memorizado: a barra de status, a ajuda e a consulta re-renderizam este componente,
   // e o editor (Blockly, código, prévia) só re-renderiza quando muda o que ele recebe.
   const onStudioReady = useCallback(() => setReady(true), [])
@@ -1175,6 +1250,8 @@ function WorkspaceEditor({
     () =>
       persistence ? (
         <StudioEditor
+          pedagogicalPresentation={creatorPresentation.presentation}
+          presentationControls={creatorPresentation.controls}
           ref={editor}
           initialProject={initialProject.current}
           persistence={persistence}
@@ -1205,11 +1282,11 @@ function WorkspaceEditor({
           }}
         />
       ) : (
-        <p role="status" className="p-6">
-          Preparando seu rascunho…
-        </p>
+        <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
       ),
     [
+      creatorPresentation.presentation,
+      creatorPresentation.controls,
       persistence,
       editing,
       workspace.writerEpoch,
@@ -1233,260 +1310,282 @@ function WorkspaceEditor({
   )
   return (
     <div className={cn('space-y-2.5', fill && 'flex min-h-0 flex-1 flex-col')}>
-      {pythonRuntime.loading ? (
-        <p role="status" className="text-sm">
-          Preparando Python…
-        </p>
-      ) : null}
-      {pythonRuntime.error ? (
-        <div
-          role="alert"
-          className="flex flex-wrap items-center gap-2 rounded-xl border p-3 text-sm"
-        >
-          <span>{pythonRuntime.error}</span>
-          <Button variant="outline" onClick={pythonRuntime.retry}>
-            Tentar novamente
-          </Button>
-        </div>
-      ) : null}
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card p-2.5">
-        <span
-          className={`mr-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-bold text-sm ${offline || recovery ? 'bg-amber-100 text-amber-950' : 'text-muted-foreground'}`}
-          role="status"
-        >
-          {assistance?.status === 'active'
-            ? learner
-              ? `${assistance.teacherName} está mexendo no seu projeto. Você acompanha aqui.`
-              : `${assistance.teacherName} está ajudando no projeto`
-            : recovery
-              ? 'Seu projeto está guardado neste computador'
-              : saving
-                ? 'Guardando…'
-                : offline
-                  ? status
-                  : learner
-                    ? 'Guardado na sua conta'
-                    : status}
-        </span>
-        <Button
-          variant="outline"
-          className="min-h-11"
-          onClick={() => setMuted((value) => !value)}
-          aria-pressed={!muted}
-        >
-          {muted ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
-          {muted ? 'Som do jogo desligado' : 'Som do jogo ligado'}
-        </Button>
-        {onWideChange ? (
-          <Button
-            variant="outline"
-            className="hidden min-h-11 lg:inline-flex"
-            aria-pressed={wide}
-            onClick={() => onWideChange(!wide)}
-          >
-            {wide ? <Minimize2 size={16} aria-hidden /> : <Maximize2 size={16} aria-hidden />}
-            {wide ? 'Diminuir' : 'Ampliar'}
-          </Button>
-        ) : null}
-        {teacher && !assistance && (
-          <Button className="min-h-11" disabled={busy} onClick={() => void act('request')}>
-            Pedir para ajudar
-          </Button>
-        )}
-        {teacher && assistance?.status === 'requested' && assistance.teacherId === room.actorId && (
-          <Button
-            variant="outline"
-            className="min-h-11"
-            disabled={busy}
-            onClick={() => void act('cancel')}
-          >
-            Cancelar pedido de ajuda
-          </Button>
-        )}
-        {learner && assistance && assistance.status !== 'requested' && (
-          <Button className="min-h-11" disabled={busy} onClick={() => void act('revoke')}>
-            Parar ajuda
-          </Button>
-        )}
-        {teacher && assistance?.teacherId === room.actorId && interruptedHelp && (
-          <Button
-            variant="outline"
-            className="min-h-11"
-            disabled={busy}
-            onClick={() => void act('cancel')}
-          >
-            Encerrar ajuda interrompida
-          </Button>
-        )}
-        {teacher && assistance?.status === 'active' && !interruptedHelp && (
-          <Button className="min-h-11" disabled={busy} onClick={() => void act('return')}>
-            Devolver o projeto
-          </Button>
-        )}
-        {editing && (
-          <Button
-            data-live-target="studio-save"
-            variant="outline"
-            className="min-h-11"
-            disabled={busy}
-            onClick={() => void editor.current?.save().catch(fail)}
-          >
-            <Save size={16} aria-hidden /> Guardar
-          </Button>
-        )}
-      </div>
-      {workspace.readOnly && ready ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-3.5">
-          <p className="font-semibold">
-            {learner
-              ? 'O prazo para mexer neste projeto terminou. Você ainda pode ver e baixar uma cópia.'
-              : 'O prazo desta criança terminou: o projeto agora é só para ver.'}
-          </p>
-          <Button
-            variant="outline"
-            className="min-h-11"
-            onClick={() => downloadProject(editor.current?.getProject() ?? workspace.project)}
-          >
-            Baixar uma cópia
-          </Button>
-        </div>
-      ) : null}
-      {learner && !editing && !assistance && !recovery && ready && !workspace.readOnly ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-amber-50 p-3.5">
-          <p className="font-semibold">Seu projeto está aberto em outro computador ou aba.</p>
-          <Button className="min-h-11" disabled={busy} onClick={() => void act('claim')}>
-            Continuar aqui
-          </Button>
-        </div>
-      ) : null}
-      {teacher && assistance?.status === 'active' && (
-        <p className="text-sm text-muted-foreground">
-          Fora da gravação · A turma continua ouvindo.
-        </p>
-      )}
-      {busy && teacher && (
-        <p role="status" className="text-sm">
-          Confirmando o salvamento e a autoria…
-        </p>
-      )}
-      {error && !recovery && (
-        <p
-          role="alert"
-          className="rounded-2xl border border-destructive/30 bg-destructive/5 p-3 text-sm"
-        >
-          {error}
-        </p>
-      )}
-      {!recovery && drafts.length > 0 && (
-        <details className="rounded-2xl border p-3 text-sm">
-          <summary className="min-h-11 cursor-pointer py-2 font-semibold">
-            Cópias guardadas neste computador ({drafts.length})
-          </summary>
-          <p className="py-2">Você pode baixar uma cópia para guardar.</p>
-          {drafts.map((draft) => (
-            <Button
-              key={draft.id}
-              variant="outline"
-              className="m-1 min-h-11"
-              onClick={() => downloadProject(draft.project)}
+      {kids ? (
+        <ProjetoDoKids
+          preparo={{
+            carregando: pythonRuntime.loading,
+            erro: pythonRuntime.error ?? null,
+            tentar: pythonRuntime.retry,
+          }}
+          guardado={saveStatus}
+          ocupado={busy}
+          mudo={muted}
+          onSom={() => setMuted((value) => !value)}
+          onGuardar={editing ? () => void editor.current?.save().catch(fail) : null}
+          ajuda={assistance ? { nome: assistance.teacherName, pedido: Boolean(asking) } : null}
+          onAjuda={(resposta) => void act(resposta)}
+          soParaVer={Boolean(workspace.readOnly) && ready}
+          emOutroLugar={!editing && !assistance && !recovery && ready && !workspace.readOnly}
+          onContinuarAqui={() => void act('claim')}
+          erro={error}
+          copias={drafts}
+          recuperacao={
+            recovery
+              ? {
+                  escolhida: recoveryDraft.current?.id ?? null,
+                  onEscolher: escolherCopia,
+                  onGuardar: () => void recoverConnection(),
+                  onDaConta: () => void usarDaConta(),
+                }
+              : null
+          }
+          onBaixar={(id) =>
+            downloadProject(
+              drafts.find((draft) => draft.id === id)?.project ??
+                recovery ??
+                editor.current?.getProject() ??
+                workspace.project,
+            )
+          }
+        />
+      ) : (
+        <>
+          {pythonRuntime.loading ? <EsperaDaFaixa ferramenta="jogo" lugar="linha" /> : null}
+          {pythonRuntime.error ? (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center gap-2 rounded-xl border p-3 text-sm"
             >
-              Baixar a cópia de {new Date(draft.savedAt).toLocaleString('pt-BR')}
-            </Button>
-          ))}
-        </details>
-      )}
-      {recovery && (
-        <div className="space-y-3 rounded-2xl border-2 border-amber-300 bg-card p-4">
-          <p className="font-bold">
-            {learner
-              ? 'A internet caiu por um tempo, mas nada se perdeu: seu projeto ficou guardado neste computador.'
-              : 'Há um rascunho preservado neste aparelho que ainda precisa ser guardado na conta.'}
-          </p>
-          {error ? (
-            <p role="alert" className="text-sm text-muted-foreground">
-              {error}
-            </p>
+              <span>{pythonRuntime.error}</span>
+              <DeNovo onClick={pythonRuntime.retry} />
+            </div>
           ) : null}
-          {drafts.length > 1 && (
-            <label className="block text-sm">
-              Qual versão guardar
-              <select
-                className="ml-2 min-h-11 rounded-lg border bg-background p-2"
-                value={recoveryDraft.current?.id ?? ''}
-                onChange={(event) => {
-                  const draft = drafts.find((item) => item.id === event.target.value)
-                  if (draft) {
-                    recoveryDraft.current = draft
-                    recoveryRevision.current = draft.revision
-                    setRecovery(draft.project)
-                  }
-                }}
-              >
-                {drafts.map((draft) => (
-                  <option key={draft.id} value={draft.id}>
-                    {new Date(draft.savedAt).toLocaleString('pt-BR')}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          <div className="flex flex-wrap gap-2">
-            {learner && (
-              <Button className="min-h-11" disabled={busy} onClick={() => void recoverConnection()}>
-                {busy ? 'Guardando…' : 'Guardar na minha conta'}
-              </Button>
-            )}
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card p-2.5">
+            <span
+              className={`mr-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-bold text-sm ${offline || recovery ? 'bg-amber-100 text-amber-950' : 'text-muted-foreground'}`}
+              role="status"
+            >
+              {assistance?.status === 'active'
+                ? learner
+                  ? `${assistance.teacherName} está mexendo no seu projeto. Você acompanha aqui.`
+                  : `${assistance.teacherName} está ajudando no projeto`
+                : recovery
+                  ? 'Seu projeto está guardado neste computador'
+                  : saving
+                    ? 'Guardando…'
+                    : offline
+                      ? status
+                      : learner
+                        ? 'Guardado na sua conta'
+                        : status}
+            </span>
             <Button
               variant="outline"
               className="min-h-11"
-              disabled={busy}
-              onClick={async () => {
-                setBusy(true)
-                try {
-                  const current = await workspaceRequest<LiveWorkspaceView>(base)
-                  setDrafts((await journal?.list()) ?? [])
-                  writingBlocked.current = false
-                  autoRecover.current = false
-                  await apply(current)
-                  setRecovery(null)
-                  setError(null)
-                  setStatus('Projeto guardado na sua conta')
-                } catch (cause) {
-                  writingBlocked.current = true
-                  fail(cause)
-                } finally {
-                  setBusy(false)
-                }
-              }}
+              onClick={() => setMuted((value) => !value)}
+              aria-pressed={!muted}
             >
-              Usar a versão da conta
+              {muted ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
+              {muted ? 'Som do jogo desligado' : 'Som do jogo ligado'}
             </Button>
-            <Button variant="ghost" className="min-h-11" onClick={() => downloadProject(recovery)}>
-              Baixar uma cópia
-            </Button>
+            {onWideChange ? (
+              <Button
+                variant="outline"
+                className="hidden min-h-11 lg:inline-flex"
+                aria-pressed={wide}
+                onClick={() => onWideChange(!wide)}
+              >
+                {wide ? <Minimize2 size={16} aria-hidden /> : <Maximize2 size={16} aria-hidden />}
+                {wide ? 'Diminuir' : 'Ampliar'}
+              </Button>
+            ) : null}
+            {teacher && !assistance && (
+              <Button className="min-h-11" disabled={busy} onClick={() => void act('request')}>
+                Pedir para ajudar
+              </Button>
+            )}
+            {teacher &&
+              assistance?.status === 'requested' &&
+              assistance.teacherId === room.actorId && (
+                <Button
+                  variant="outline"
+                  className="min-h-11"
+                  disabled={busy}
+                  onClick={() => void act('cancel')}
+                >
+                  Cancelar pedido de ajuda
+                </Button>
+              )}
+            {learner && assistance && assistance.status !== 'requested' && (
+              <Button className="min-h-11" disabled={busy} onClick={() => void act('revoke')}>
+                Parar ajuda
+              </Button>
+            )}
+            {teacher && assistance?.teacherId === room.actorId && interruptedHelp && (
+              <Button
+                variant="outline"
+                className="min-h-11"
+                disabled={busy}
+                onClick={() => void act('cancel')}
+              >
+                Encerrar ajuda interrompida
+              </Button>
+            )}
+            {teacher && assistance?.status === 'active' && !interruptedHelp && (
+              <Button className="min-h-11" disabled={busy} onClick={() => void act('return')}>
+                Devolver o projeto
+              </Button>
+            )}
+            {editing && (
+              <Button
+                data-live-target="studio-save"
+                variant="outline"
+                className="min-h-11"
+                disabled={busy}
+                onClick={() => void editor.current?.save().catch(fail)}
+              >
+                <Save size={16} aria-hidden /> Guardar
+              </Button>
+            )}
           </div>
-        </div>
-      )}
-      <Dialog
-        open={Boolean(asking)}
-        onClose={() => {}}
-        title={`${assistance?.teacherName ?? 'Quem conduz a turma'} quer ajudar no seu projeto`}
-        description={`Enquanto ${assistance?.teacherName ?? 'quem conduz'} mexe, você acompanha tudo aqui. Você pode parar a ajuda quando quiser.`}
-      >
-        <div className="flex flex-wrap justify-end gap-2">
-          <Button
-            variant="outline"
-            className="min-h-11"
-            disabled={busy}
-            onClick={() => void act('revoke')}
+          {workspace.readOnly && ready ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-3.5">
+              <p className="font-semibold">
+                {learner
+                  ? 'O prazo para mexer neste projeto terminou. Você ainda pode ver e baixar uma cópia.'
+                  : 'O prazo desta criança terminou: o projeto agora é só para ver.'}
+              </p>
+              <Button
+                variant="outline"
+                className="min-h-11"
+                onClick={() => downloadProject(editor.current?.getProject() ?? workspace.project)}
+              >
+                Baixar uma cópia
+              </Button>
+            </div>
+          ) : null}
+          {learner && !editing && !assistance && !recovery && ready && !workspace.readOnly ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-amber-50 p-3.5">
+              <p className="font-semibold">Seu projeto está aberto em outro computador ou aba.</p>
+              <Button className="min-h-11" disabled={busy} onClick={() => void act('claim')}>
+                Continuar aqui
+              </Button>
+            </div>
+          ) : null}
+          {teacher && assistance?.status === 'active' && (
+            <p className="text-sm text-muted-foreground">
+              Fora da gravação · A turma continua ouvindo.
+            </p>
+          )}
+          {busy && teacher && (
+            <p role="status" className="text-sm">
+              Confirmando o salvamento e a autoria…
+            </p>
+          )}
+          {error && !recovery && (
+            <p
+              role="alert"
+              className="rounded-2xl border border-destructive/30 bg-destructive/5 p-3 text-sm"
+            >
+              {error}
+            </p>
+          )}
+          {!recovery && drafts.length > 0 && (
+            <details className="rounded-2xl border p-3 text-sm">
+              <summary className="min-h-11 cursor-pointer py-2 font-semibold">
+                Cópias guardadas neste computador ({drafts.length})
+              </summary>
+              <p className="py-2">Você pode baixar uma cópia para guardar.</p>
+              {drafts.map((draft) => (
+                <Button
+                  key={draft.id}
+                  variant="outline"
+                  className="m-1 min-h-11"
+                  onClick={() => downloadProject(draft.project)}
+                >
+                  Baixar a cópia de {new Date(draft.savedAt).toLocaleString('pt-BR')}
+                </Button>
+              ))}
+            </details>
+          )}
+          {recovery && (
+            <div className="space-y-3 rounded-2xl border-2 border-amber-300 bg-card p-4">
+              <p className="font-bold">
+                {learner
+                  ? 'A internet caiu por um tempo, mas nada se perdeu: seu projeto ficou guardado neste computador.'
+                  : 'Há um rascunho preservado neste aparelho que ainda precisa ser guardado na conta.'}
+              </p>
+              {error ? (
+                <p role="alert" className="text-sm text-muted-foreground">
+                  {error}
+                </p>
+              ) : null}
+              {drafts.length > 1 && (
+                <label className="block text-sm">
+                  Qual versão guardar
+                  <select
+                    className="ml-2 min-h-11 rounded-lg border bg-background p-2"
+                    value={recoveryDraft.current?.id ?? ''}
+                    onChange={(event) => escolherCopia(event.target.value)}
+                  >
+                    {drafts.map((draft) => (
+                      <option key={draft.id} value={draft.id}>
+                        {new Date(draft.savedAt).toLocaleString('pt-BR')}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <div className="flex flex-wrap gap-2">
+                {learner && (
+                  <Button
+                    className="min-h-11"
+                    disabled={busy}
+                    onClick={() => void recoverConnection()}
+                  >
+                    {busy ? 'Guardando…' : 'Guardar na minha conta'}
+                  </Button>
+                )}
+                <Button
+                  variant="outline"
+                  className="min-h-11"
+                  disabled={busy}
+                  onClick={() => void usarDaConta()}
+                >
+                  Usar a versão da conta
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="min-h-11"
+                  onClick={() => downloadProject(recovery)}
+                >
+                  Baixar uma cópia
+                </Button>
+              </div>
+            </div>
+          )}
+          <Dialog
+            open={Boolean(asking)}
+            onClose={() => {}}
+            title={`${assistance?.teacherName ?? 'Quem conduz a turma'} quer ajudar no seu projeto`}
+            description={`Enquanto ${assistance?.teacherName ?? 'quem conduz'} mexe, você acompanha tudo aqui. Você pode parar a ajuda quando quiser.`}
           >
-            Agora não
-          </Button>
-          <Button className="min-h-11" disabled={busy} onClick={() => void act('accept')}>
-            Sim, pode ajudar
-          </Button>
-        </div>
-      </Dialog>
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button
+                variant="outline"
+                className="min-h-11"
+                disabled={busy}
+                onClick={() => void act('revoke')}
+              >
+                Agora não
+              </Button>
+              <Button className="min-h-11" disabled={busy} onClick={() => void act('accept')}>
+                Sim, pode ajudar
+              </Button>
+            </div>
+          </Dialog>
+        </>
+      )}
       <div
         className={`relative overflow-hidden rounded-2xl border ${fill ? 'min-h-[420px] flex-1' : wide ? 'h-[calc(100dvh-13rem)] min-h-[480px]' : 'h-[min(72vh,820px)] min-h-[420px]'}`}
         ref={editorRoot}
@@ -1580,6 +1679,14 @@ function WorkspaceEditor({
 }
 /** This isolated page contains only the teacher's explanation project. */
 export function LiveDemonstration({ room }: { room: LiveRoomView }) {
+  const player = useLessonPlayer()
+  const creatorPresentation = useCreatorPresentationState({
+    tool: 'studio',
+    viewerId: player?.viewerId ?? null,
+    band: player?.creatorBand ?? null,
+    endpoint: player?.creatorPreferencesEndpoint,
+    readOnly: player?.creatorPreferencesReadOnly ?? false,
+  })
   const [project, setProject] = useState<Project | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [persistence] = useState(() =>
@@ -1639,6 +1746,8 @@ export function LiveDemonstration({ room }: { room: LiveRoomView }) {
           </p>
         ) : project ? (
           <StudioEditor
+            pedagogicalPresentation={creatorPresentation.presentation}
+            presentationControls={creatorPresentation.controls}
             initialProject={project}
             persistence={persistence}
             autoRun={false}
@@ -1647,9 +1756,7 @@ export function LiveDemonstration({ room }: { room: LiveRoomView }) {
             features={{ terminal: false, ai: false }}
           />
         ) : (
-          <p role="status" className="p-6">
-            Preparando a demonstração…
-          </p>
+          <EsperaDaFaixa ferramenta="jogo" lugar="parte" frase="Preparando a demonstração" />
         )}
       </div>
     </main>

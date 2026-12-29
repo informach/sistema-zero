@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-12-05T11:38:57.611782+00:00",
+  "sourceSha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+  "members": {
+    "id": "2bb98309-0cd0-4156-85f5-fb37da6d5607",
+    "status": "SUCCESS",
+    "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+    "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+    "serviceId": "aa282801-ffba-477c-af6d-394b2f4f9af9"
+  },
+  "familia": {
+    "id": "4a64a9cd-a50c-466e-864d-b6a5ee2647f6",
+    "status": "SUCCESS",
+    "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+    "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+    "serviceId": "9df1b493-4cea-4b36-bec8-7299f054c17d"
+  },
+  "nativeDemoTablesPresent": false,
+  "nativeDemoRevisionTablePresent": false,
+  "privatePermitTablePresent": false,
+  "membersHasR2Credentials": false,
+  "historicalDemoFeatureNotDeployed": true,
+  "boundary": "Read-only to_regclass in the fully identified Members runtime, and verified deployment metadata. No emission-cut initialization performed.",
+  "privateNamespace": {
+    "services": ["admin", "familia", "kids"],
+    "identitiesVerified": true,
+    "credentialsConfigured": true,
+    "sameAccountAndPrivateBucket": true,
+    "hashTagsComparedOnlyInOperatorMemory": true,
+    "noCloudWrite": true
+  }
+}

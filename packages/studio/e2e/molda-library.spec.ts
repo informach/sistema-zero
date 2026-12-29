@@ -7,7 +7,7 @@ test('traz os três formatos do Molda para o projeto escolhido e preserva o vín
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
   await page.getByRole('button', { name: 'Mais opções' }).click()

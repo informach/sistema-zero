@@ -13,7 +13,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/catalog db:deploy"],
-    "startCommand": "bun run --filter @sistemazero/catalog start",
+    "startCommand": "bun packages/catalog/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

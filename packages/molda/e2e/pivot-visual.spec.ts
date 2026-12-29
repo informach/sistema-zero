@@ -33,7 +33,7 @@ for (const mode of ['Modelar', 'Animar'] as const) {
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: 'Modelo Giro fácil', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir Giro fácil', exact: true }).click()
     await page.getByRole('button', { name: 'Escolher caixa', exact: true }).click()
     // Import converts rigid legacy local-delta clips to equivalent local channels.
     // Pivot editing must preserve the clip that was actually loaded.

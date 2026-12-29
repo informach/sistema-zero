@@ -1,5 +1,19 @@
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
+import { PARTIAL_REFUND_UPDATED_EVENT } from '@sistemazero/core/commerce/family-refund-attribution'
 import { DomainEvent } from '../shared/domain-event'
+
+export class PaymentPartialRefundUpdatedEvent extends DomainEvent {
+  readonly eventName = PARTIAL_REFUND_UPDATED_EVENT
+  constructor(
+    aggregateId: string,
+    private readonly data: { consumerId: string; partialRefundId: string },
+  ) {
+    super(aggregateId)
+  }
+  toPayload(): Record<string, unknown> {
+    return { paymentId: this.aggregateId, ...this.data }
+  }
+}
 
 export class PaymentCreatedEvent extends DomainEvent {
   readonly eventName = 'payment.created'
@@ -99,12 +113,49 @@ export class PaymentExpiredEvent extends DomainEvent {
   }
 }
 
+/**
+ * Estorno TOTAL confirmado pelo provedor. Decisão 5 (24/12/2026): leva a assinatura do ciclo e o
+ * período conferido dele (`cycleAccess`, só quando há) e o instante do estorno, para o consumidor
+ * revogar só o que AQUELE pagamento concedeu.
+ */
 export class PaymentRefundedEvent extends DomainEvent {
   readonly eventName = 'payment.refunded'
 
   constructor(
     aggregateId: string,
-    private readonly data: { consumerId: string },
+    private readonly data: {
+      consumerId: string
+      subscriptionId: string | null
+      refundedAt: string
+      cycleAccess?: SubscriptionCycleAccess
+    },
+  ) {
+    super(aggregateId)
+  }
+
+  toPayload(): Record<string, unknown> {
+    return { paymentId: this.aggregateId, ...structuredClone(this.data) }
+  }
+}
+
+/**
+ * Devolução PARCIAL liquidada (o provedor confirmou pelo id da devolução). Uma por devolução:
+ * `partialRefundId` distingue as várias do mesmo pagamento (a entrega deduplica por ela).
+ * `settledRefundedInCents` é o total já devolvido do pagamento, contando esta.
+ */
+export class PaymentPartiallyRefundedEvent extends DomainEvent {
+  readonly eventName = 'payment.partially_refunded'
+
+  constructor(
+    aggregateId: string,
+    private readonly data: {
+      consumerId: string
+      partialRefundId: string
+      amountInCents: string
+      settledRefundedInCents: string
+      paidAmountInCents: string
+      completedAt: string
+    },
   ) {
     super(aggregateId)
   }

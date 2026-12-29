@@ -15,6 +15,8 @@ export type ProWorkspaceBottom =
   | 'performance'
   /** Meus testes no Pro, quando o host entrega o executor do servidor. */
   | 'tests'
+  /** As quatro telas e a sala online do Multiplayer (MP-50), no JavaScript com o Multiplayer. */
+  | 'multiplayer'
 
 /** Presentation only. Never serialized into the game document or its export. */
 export interface ProWorkspacePreferences {
@@ -48,6 +50,7 @@ const BOTTOMS: readonly ProWorkspaceBottom[] = [
   'investigate',
   'performance',
   'tests',
+  'multiplayer',
 ]
 
 export function emptyWorkspace(): ProWorkspacePreferences {

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "overviewStepSeconds": 6,
+  "overviewFrames": 567,
+  "detailFps": 4,
+  "detailFrames": 352,
+  "visualFramesInspected": 919,
+  "continuousPlayback": false,
+  "soundtrackAudited": false,
+  "sourceTechnologyVerified": false,
+  "clipAudioIncluded": false,
+  "clipsTotalSeconds": 88,
+  "videos": [
+    {
+      "id": "V01",
+      "overviewFrames": 15,
+      "detailFrames": 32,
+      "detailStart": 1,
+      "detailEnd": 9,
+      "clip": "evidencias/v01-trecho.mp4",
+      "poster": "evidencias/v01-quadro.jpg"
+    },
+    {
+      "id": "V02",
+      "overviewFrames": 49,
+      "detailFrames": 32,
+      "detailStart": 178,
+      "detailEnd": 186,
+      "clip": "evidencias/v02-trecho.mp4",
+      "poster": "evidencias/v02-quadro.jpg"
+    },
+    {
+      "id": "V03",
+      "overviewFrames": 38,
+      "detailFrames": 32,
+      "detailStart": 50,
+      "detailEnd": 58,
+      "clip": "evidencias/v03-trecho.mp4",
+      "poster": "evidencias/v03-quadro.jpg"
+    },
+    {
+      "id": "V04",
+      "overviewFrames": 93,
+      "detailFrames": 32,
+      "detailStart": 158,
+      "detailEnd": 166,
+      "clip": "evidencias/v04-trecho.mp4",
+      "poster": "evidencias/v04-quadro.jpg"
+    },
+    {
+      "id": "V05",
+      "overviewFrames": 58,
+      "detailFrames": 32,
+      "detailStart": 118,
+      "detailEnd": 126,
+      "clip": "evidencias/v05-trecho.mp4",
+      "poster": "evidencias/v05-quadro.jpg"
+    },
+    {
+      "id": "V06",
+      "overviewFrames": 63,
+      "detailFrames": 32,
+      "detailStart": 96,
+      "detailEnd": 104,
+      "clip": "evidencias/v06-trecho.mp4",
+      "poster": "evidencias/v06-quadro.jpg"
+    },
+    {
+      "id": "V07",
+      "overviewFrames": 51,
+      "detailFrames": 32,
+      "detailStart": 138,
+      "detailEnd": 146,
+      "clip": "evidencias/v07-trecho.mp4",
+      "poster": "evidencias/v07-quadro.jpg"
+    },
+    {
+      "id": "V08",
+      "overviewFrames": 55,
+      "detailFrames": 32,
+      "detailStart": 145,
+      "detailEnd": 153,
+      "clip": "evidencias/v08-trecho.mp4",
+      "poster": "evidencias/v08-quadro.jpg"
+    },
+    {
+      "id": "V09",
+      "overviewFrames": 71,
+      "detailFrames": 32,
+      "detailStart": 148,
+      "detailEnd": 156,
+      "clip": "evidencias/v09-trecho.mp4",
+      "poster": "evidencias/v09-quadro.jpg"
+    },
+    {
+      "id": "V10",
+      "overviewFrames": 41,
+      "detailFrames": 32,
+      "detailStart": 77,
+      "detailEnd": 85,
+      "clip": "evidencias/v10-trecho.mp4",
+      "poster": "evidencias/v10-quadro.jpg"
+    },
+    {
+      "id": "V11",
+      "overviewFrames": 33,
+      "detailFrames": 32,
+      "detailStart": 108,
+      "detailEnd": 116,
+      "clip": "evidencias/v11-trecho.mp4",
+      "poster": "evidencias/v11-quadro.jpg"
+    }
+  ]
+}

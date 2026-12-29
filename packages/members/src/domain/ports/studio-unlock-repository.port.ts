@@ -1,10 +1,28 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CourseAudience } from '../course/course'
+import type { LearningCreationContext } from '../creations/learning-creation-context'
 import type { LearningOwner } from './learning-repository.port'
 
 /** Uma conquista congelada: o que ESTE curso deu a ESTE aluno. */
 export interface StudioBlockGrant {
   courseId: string
   blocks: string[]
+}
+
+export interface StudioBandGrant {
+  band: AgeBand
+  version: number
+  blocks: string[]
+}
+
+export interface StudioBandGrantRepository {
+  listBandGrants(userId: string, audience: CourseAudience): Promise<StudioBandGrant[]>
+  freezeBandGrants(
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
+    audience: CourseAudience,
+    grants: readonly StudioBandGrant[],
+    context?: LearningCreationContext,
+  ): Promise<void>
 }
 
 /**
@@ -32,7 +50,7 @@ export interface StudioUnlockRepository {
    * leitura elegível começou antes do purge.
    */
   freezeGrants(
-    owner: LearningOwner,
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
     audience: CourseAudience,
     grants: readonly StudioBlockGrant[],
   ): Promise<void>

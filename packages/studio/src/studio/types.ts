@@ -6,7 +6,9 @@ import type { EditableStudioProject as Project } from '../core/editableProject'
 import type { StudioPersistence } from '../persistence/types'
 import type { StudioLimits } from '../state/projectStore'
 import type { StudioFeatures } from './config'
+import type { StudioExtensionPresentation } from './extension-presentation'
 import type { StudioMoldaLibraryAdapter } from './molda-library'
+import type { StudioMultiplayerOnline } from './multiplayer-online'
 import type { StudioPintaLibraryAdapter } from './pinta-library'
 import type { PrepareProDependencies, StudioProRuntimeAdapter } from './pro-runtime'
 import type { StudioShareAdapter } from './share'
@@ -17,6 +19,26 @@ import type { StudioTutorConfig } from './tutor'
 export type StudioLocale = Locale
 
 export type StudioTaskSession = import('@sistemazero/ui/pensa-mission-session').PensaMissionSession
+
+/**
+ * A ideia do Pensa Faísca aberta no Estúdio (15/12/2026): a faixa "Minha ideia" ao lado dos
+ * blocos, no lugar da missão. Só aparece com o projeto `projectId` aberto.
+ */
+export interface StudioPensaIdea {
+  /**
+   * `null`: a leitura do quadro falhou (rede, servidor). A faixa não some calada: mostra "Sua ideia
+   * não veio agora" com "Tentar de novo" (`retry`). Canvas "Estados da Faísca, parte 2".
+   */
+  story: import('@sistemazero/core/pensa/faisca').PensaFaiscaStory | null
+  /** Relê o quadro depois da falha. */
+  retry?: () => void
+  /** O projeto da ideia (`ideia-<32 hex>`). */
+  projectId: string
+  /** Aguarda a fila do projeto antes de deixar o editor. */
+  sync?: () => Promise<void>
+  /** "Voltar ao meu plano". */
+  onBack?: () => void
+}
 
 /** Acesso imperativo à instância (prop `ref` do Studio — React 19). */
 export interface StudioHandle {
@@ -41,6 +63,8 @@ export interface StudioHandle {
   resumeAuthorship(revision: number): void
   setMode(mode: IDEMode): void
   isDirty(): boolean
+  /** Abre a janela de Compartilhar (a aula a oferece depois de enviar o projeto). */
+  openShare(): void
 }
 
 /**
@@ -49,6 +73,9 @@ export interface StudioHandle {
  * vive só no <StudioLesson> via {@link StudioLearningProps}).
  */
 export interface StudioCommonProps {
+  /** Presentation only; independent of repertoire and execution rights. */
+  pedagogicalPresentation?: import('@sistemazero/core/creator-tools').CreatorPedagogicalPresentation
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /**
    * Projeto inicial (uncontrolled: o Studio é dono do estado a partir daqui).
    * É sanitizado com as mesmas regras de projetos persistidos; um payload
@@ -165,6 +192,10 @@ export interface StudioCommonProps {
    * a aba não aparece no Pro. Estático por instância.
    */
   studentTestsServer?: import('./student-tests-server').StudioStudentTestsServer
+  /** Ao fim de cada rodada dos casos de teste, o resumo (o host guarda). Estático por instância. */
+  onStudentTestsRun?: (
+    summary: import('./student-tests-server').StudioStudentTestsRunSummary,
+  ) => void
   /** Canonical lock preparation for authenticated local WebContainer hosts. */
   prepareProDependencies?: PrepareProDependencies
   /** Approved language catalog and providers, shared by editor and public player. */
@@ -216,7 +247,7 @@ export interface StudioCommonProps {
    * antes de saber o id (o desenho de um jogo de exemplo): o host só a leva ao Pinta, em vez
    * de abrir outra (o Safari do iPad bloqueia `window.open` depois de um `await`).
    */
-  onEditDrawing?: (drawingId: string, tab?: Window | null) => void
+  onEditDrawing?: (drawingId: string, tab?: Window | null, pose?: boolean) => void
   /**
    * Callback OPCIONAL "editar esta criação no Molda": quando presente, os modelos,
    * céus e texturas trazidos do Molda ganham o botão "Editar" na janela dos materiais.
@@ -260,6 +291,47 @@ export interface StudioCommonProps {
    * `ProjectList` recebe a mesma flag por prop direta — ela vive fora do núcleo.)
    */
   showExamples?: boolean
+  /**
+   * Laboratório do Multiplayer para a equipe interna: a loja oferece o complemento oculto e o
+   * editor abre o simulador local de quatro jogadores. O host deriva do PAPEL da conta. Default
+   * `false`; latchado por instância. Ver {@link useStudioMultiplayerLab}.
+   */
+  multiplayerLab?: boolean
+  /**
+   * Salas da criança (MP-45): `'child'` liga a aba "Jogar junto" para quem criou o jogo, com o
+   * Multiplayer instalado no projeto e o adaptador `multiplayerOnline`. O host só liga com o
+   * Multiplayer aberto para as famílias e a chave "Abrir salas com os jogos que criou" do
+   * responsável; quem decide se a sala abre é o servidor. Sem o laboratório da equipe. Latchado.
+   * `'school'` (Multiplayer na escola): a mesma aba como "Jogar com a turma" no Estúdio da aula do
+   * tablet, sem convite (a sala aparece para os colegas da turma); o host liga com o combinado.
+   */
+  multiplayerRooms?: 'child' | 'school'
+  /**
+   * Sala ONLINE do laboratório (Etapa 6.4): as rotas do BFF do host para abrir a sala do projeto
+   * salvo e entrar com o código. Só vale com `multiplayerLab` (ou `multiplayerRooms`); latchado. Sem ele, a
+   * aba "Quatro jogadores" fica só com a sala local. Ver {@link useStudioMultiplayerOnline}.
+   */
+  multiplayerOnline?: StudioMultiplayerOnline
+  /**
+   * Falas gravadas da Cena Viva: a criança grava a própria voz para o bloco "falar" (o som fica no
+   * projeto e só toca no palco). É a escolha dos pais, que a plataforma guarda; default `false`
+   * (o gravador não aparece). Não latchado. Ver {@link useStudioRecordedSpeech}.
+   */
+  recordedSpeechAllowed?: boolean
+  /**
+   * Menu de AUTORIA da atividade guiada (botão direito num bloco): "Travar/Destravar este bloco",
+   * "Virar lacuna" e "Mostrar no montador/Tirar do montador". Um objeto também liga "Oferecer este
+   * bloco na paleta" (`onOfferInPalette`) e "Criar objetivo a partir deste bloco"
+   * (`onCreateObjective`); sem o callback, o item some. Ausente (default) → sem menu de autoria.
+   * A presença é latchada por instância; as chamadas vão sempre ao callback mais recente do host.
+   */
+  authoring?: boolean | import('./authoring').StudioAuthoringConfig
+  /**
+   * MONTADOR POR CARTÕES: um painel ao lado da paleta (no celular, uma faixa acima dos blocos)
+   * com cartões grandes para os campos que a professora marcou ("Mostrar no montador"): tocar no
+   * cartão muda o campo do bloco, mesmo travado. Default false. Latchado por instância.
+   */
+  assembler?: boolean
   /** Classes extras no root. O Studio preenche 100% do container do host. */
   className?: string
   style?: CSSProperties
@@ -288,6 +360,8 @@ export interface StudioLearningProps {
   grantedBlockIds?: readonly string[]
   /** IDs de extensões que a jornada/aula permite oferecer para instalação. */
   allowExtensions?: readonly string[]
+  /** Oferta de novas escolhas JavaScript; não restringe abrir/importar o projeto atual. */
+  extensionPresentation?: StudioExtensionPresentation
   /** Nomes de categoria sempre visíveis, independente do nível. */
   allowCategories?: readonly string[]
   /**
@@ -307,6 +381,8 @@ export type StudioCoreProps = StudioCommonProps &
     tutor?: StudioTutorConfig
     /** Interno: somente StudioEditor encaminha este contrato. */
     taskSession?: StudioTaskSession
+    /** Interno: somente StudioEditor encaminha este contrato. */
+    pensaIdea?: StudioPensaIdea
   }
 
 /**
@@ -320,6 +396,8 @@ export type StudioEditorProps = StudioCommonProps &
     tutor?: StudioTutorConfig
     /** Cartão de Criação restaurado pelo host via `?missao=`. */
     taskSession?: StudioTaskSession
+    /** A ideia do Pensa Faísca (`?ideia=`): a faixa "Minha ideia". A missão tem prioridade. */
+    pensaIdea?: StudioPensaIdea
   }
 
 /**

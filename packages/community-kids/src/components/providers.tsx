@@ -1,7 +1,16 @@
 'use client'
 
+import { Zappy } from '@sistemazero/member-shell/components/kids'
 import { StudioPreviewShellProvider } from '@sistemazero/studio/preview-shell'
+import { type CenaDaFamilia, type JeitoDoZappy, PecasDoKids } from '@sistemazero/ui/kids'
+import { Check } from 'lucide-react'
 import { Toaster } from 'sonner'
+import { ChamarAdulto } from './kids/moldura/chamar-adulto'
+import { FamiliaNaFaixa } from './kids/moldura/familia-na-faixa'
+
+const chamarAdulto = ({ cheio }: { cheio?: boolean }) => <ChamarAdulto cheio={cheio} />
+const zappy = (jeito: JeitoDoZappy) => <Zappy pose={jeito} />
+const familia = (cena: CenaDaFamilia) => <FamiliaNaFaixa cena={cena} />
 
 /**
  * A cor da plataforma NÃO passa mais por aqui.
@@ -22,8 +31,30 @@ export function Providers({
 }) {
   return (
     <StudioPreviewShellProvider value={previewShellUrl}>
-      {children}
-      <Toaster position="top-right" richColors closeButton />
+      <PecasDoKids chamarAdulto={chamarAdulto} zappy={zappy} familia={familia}>
+        {children}
+      </PecasDoKids>
+      <Toaster
+        position="bottom-right"
+        expand
+        gap={12}
+        offset={{
+          right: '2rem',
+          bottom: 'calc(2rem + var(--kz-pe-dos-avisos, 0px))',
+        }}
+        mobileOffset={{
+          left: 12,
+          right: 12,
+          bottom: 'calc(12px + var(--kz-pe-dos-avisos, env(safe-area-inset-bottom)))',
+        }}
+        containerAriaLabel="Avisos"
+        icons={{ success: <Check aria-hidden="true" /> }}
+        toastOptions={{
+          unstyled: true,
+          className: 'kz-aviso-no-canto',
+          closeButtonAriaLabel: 'Fechar aviso',
+        }}
+      />
     </StudioPreviewShellProvider>
   )
 }

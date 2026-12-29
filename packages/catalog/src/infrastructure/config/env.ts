@@ -33,11 +33,16 @@ const EnvSchema = z
     DATABASE_POOL_MAX: z.coerce.number().int().positive().default(10),
     REFERRALS_BASE_URL: z.string().url().optional(),
     REFERRALS_INTERNAL_TOKEN: z.string().min(16).optional(),
+    MEMBERS_BASE_URL: z.string().url().optional(),
+    MEMBERS_INTERNAL_TOKEN: z.string().min(16).optional(),
 
     // TTL (ms) do micro-cache das leituras PÚBLICAS por slug (oferta/produto —
     // hot path da página de vendas do funil). Ausente → 30s em produção, 0
     // (desligado) fora dela. 0 desliga. A `quote` nunca é cacheada.
     PUBLIC_CACHE_TTL_MS: z.coerce.number().int().nonnegative().optional(),
+    FAMILY_COMMERCE_ENABLED: optionalBool(false),
+    FAMILY_CHECKOUT_TERMS_VERSION: z.string().trim().min(1).max(120).optional(),
+    FAMILY_QUOTE_TTL_SECONDS: z.coerce.number().int().min(1).max(3600).default(900),
 
     // Defesa em profundidade: prova de origem nas rotas que confiam em headers
     // injetados (admin/escrita, redeem) e na rota S2S de entitlements. O gateway
@@ -68,6 +73,15 @@ const EnvSchema = z
     message: 'REQUIRE_ADMIN não pode ser desligado em produção',
     path: ['REQUIRE_ADMIN'],
   })
+  .refine(
+    (env) =>
+      !env.FAMILY_COMMERCE_ENABLED ||
+      Boolean(env.FAMILY_CHECKOUT_TERMS_VERSION && env.INTERNAL_API_TOKEN),
+    {
+      message: 'Comércio familiar exige termos de checkout e token interno configurados',
+      path: ['FAMILY_COMMERCE_ENABLED'],
+    },
+  )
 
 export type Env = z.infer<typeof EnvSchema>
 

@@ -1,0 +1,48 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+test('Fatia, empréstimo e proteção de cada lugar', async ({ page }, info) => {
+  await page.goto('/faca-voce?manifesto=explorador/educacao-financeira/16')
+  const btn = (name: string) => page.getByRole('button', { name, exact: true })
+  const tap = (name: string) => btn(name).tap()
+  const mesa = page.locator('.ex-fin')
+  const cards = mesa.locator('.ex-cartoes button')
+  const shot = async (nome: string) => {
+    await expect(cards.locator('img')).toHaveCount(3)
+    await mesa.screenshot({ path: info.outputPath(`${nome}.png`), animations: 'disabled' })
+  }
+  const par = async (i: number, grupo: string) => {
+    await cards.nth(i).tap()
+    await tap(grupo)
+  }
+
+  await shot('fatia')
+  await par(0, 'Empréstimo')
+  await par(1, 'Empréstimo')
+  await par(2, 'Empréstimo')
+  await tap('Conferir')
+  await expect(cards.first()).toHaveAttribute('data-erro', 'true')
+  await par(0, 'Parte da empresa')
+  await tap('Conferir')
+  await tap('A avó')
+  await tap('A fábrica')
+  await tap('Agora outro caso')
+  await shot('escudos')
+  await par(0, 'Com o escudo')
+  await par(1, 'Sem o escudo')
+  await par(2, 'Com o escudo')
+  await tap('Conferir')
+  await tap('Sim, é a mesma vitrine')
+  await expect(btn('Sim, é a mesma vitrine')).toHaveAttribute('data-erro', 'true')
+  await tap('Não, precisa ver a regra')
+  await tap('Agora um desafio')
+  await shot('coop')
+  await par(0, 'FGCoop')
+  await par(1, 'Sem escudo')
+  await par(2, 'FGC')
+  await tap('Conferir')
+  await tap('Sim, tudo')
+  await expect(btn('Sim, tudo')).toHaveAttribute('data-erro', 'true')
+  await tap('Não, até um limite')
+  await expect(page.getByText(/Passou dele, o resto/).first()).toBeVisible()
+})

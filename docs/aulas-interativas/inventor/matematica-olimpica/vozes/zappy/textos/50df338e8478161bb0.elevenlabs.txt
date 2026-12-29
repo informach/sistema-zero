@@ -1,0 +1,1 @@
+[engaging, conversational voice] Com 0, 5 e 6, sem repetir nenhum, forme números de três algarismos. Qual é o menor?

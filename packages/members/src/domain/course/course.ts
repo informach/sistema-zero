@@ -1,7 +1,8 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
-import type { CourseJourneyRole } from '@sistemazero/core/journey'
+import type { CourseDestination, CourseOrigin } from './course-distribution'
 import type { LessonBlockContent, LessonBlockKind } from './lesson-block'
 
 /**
@@ -23,14 +24,13 @@ export type CourseAudience = (typeof COURSE_AUDIENCES)[number]
 
 /**
  * Nível pedagógico (dificuldade) do curso. Default `iniciante`. Definido pelo
- * professor no admin; as 3 dificuldades alimentam o NÍVEL DO ALUNO
- * (domain/gamification/levels.ts): um curso concluído E publicado no Mural conta
- * para o nível conforme esta dificuldade.
+ * professor no admin. O NÍVEL DO ALUNO que ele alimentava (o posto da Jornada) saiu nos
+ * lotes FK e FC2; a dificuldade segue no catálogo e no retrato dos marcos do ledger.
  *
  * `lenda` é uma categoria À PARTE, FORA da jornada: cursos bônus "de formatura"
  * que aparecem só na trilha da Lenda (kids). NÃO vira degrau (level×track), NÃO
- * conta para o nível, NÃO recebe trava de curso-base — cursos `lenda` têm sempre
- * `careerSlot = null`. Por isso não entra em `JourneyCourseLevel`/`courseTier`.
+ * conta para o nível, NÃO recebe trava de curso-base. Lote FC1 (07/12/2026): a posição na Jornada
+ * (`career_slot`/`journey_role`) saiu do domínio; as colunas ficam no banco como histórico.
  */
 export const COURSE_LEVELS = [
   // Degrau de ENTRADA da jornada (14/08): 1 posicao so, o curso que a Faisca faz.
@@ -42,15 +42,6 @@ export const COURSE_LEVELS = [
   'lenda',
 ] as const
 export type CourseLevel = (typeof COURSE_LEVELS)[number]
-
-/** Níveis que MAPEIAM para um degrau da jornada (as 3 dificuldades; exclui `lenda`). */
-export type JourneyCourseLevel = Exclude<CourseLevel, 'lenda'>
-export const JOURNEY_COURSE_LEVELS = [
-  'primeiros-passos',
-  'iniciante',
-  'intermediario',
-  'avancado',
-] as const
 
 /**
  * Eixo 2D/3D do curso (ortogonal à dificuldade). O par (level, track) é o DEGRAU
@@ -71,6 +62,11 @@ export function isCourseAccessible(status: CourseStatus): boolean {
   return (ACCESSIBLE_COURSE_STATUSES as readonly CourseStatus[]).includes(status)
 }
 
+// Só os cursos da antiga trilha comum recebem o vínculo no arquivamento.
+export function archivedCreatorJourney(course: Pick<Course, 'metadata' | 'status'>): boolean {
+  return course.status === 'archived' && typeof course.metadata?.archivedJourneyTrackId === 'string'
+}
+
 export interface Course {
   id: string
   /** Versão de concorrência otimista da autoria; incrementa a cada PATCH do curso. */
@@ -80,19 +76,20 @@ export interface Course {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  trailBadge?: string | null
+  /**
+   * Quem apresenta o curso (16/12/2026, migration 0336): o nome das capas ("com Helena") e a foto
+   * do cabeçalho do curso na área da família. `null` = sem; opcional para quem monta cursos à mão
+   * (ausente = não lido, e a vista não manda o campo).
+   */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   status: CourseStatus
   audience: CourseAudience
   /** Dificuldade do curso (iniciante/intermediário/avançado). Default `iniciante`. */
   level: CourseLevel
   /** Eixo 2D/3D (par com `level` = degrau pedagógico). Default `2d`. */
   track: CourseTrack
-  /**
-   * Posição obrigatória na etapa da Jornada do Criador. `1` é o curso-base;
-   * `null` identifica curso bônus/fora da jornada.
-   */
-  careerSlot: number | null
-  /** Posição obrigatória, recompensa da etapa ou curso extra aberto por matrícula. */
-  journeyRole: CourseJourneyRole
   /**
    * Trava sequencial (estilo Duolingo): quando `true`, uma aula só fica acessível
    * depois que TODAS as aulas publicadas anteriores (ordem do curso) estão
@@ -122,8 +119,25 @@ export interface Course {
    * das listagens da criança, da Jornada, da gamificação e da base do Zappy.
    */
   learner: CourseLearner
+  /**
+   * Jornada única (J4): distribuição explícita (`course-distribution.ts`). Opcional enquanto os
+   * leitores não a usam; quem cria curso sem ela recebe o destino pelo público (gatilho da 0250).
+   */
+  origin?: CourseOrigin
+  destination?: CourseDestination | null
   /** Extras livres (ex.: `salesPageUrl` — URL da página de vendas no funil). */
   metadata: Record<string, unknown> | null
+  /**
+   * Primeira ida ao ar (14/12/2026, migration 0332). Gravada pelo repositório na primeira vez
+   * que o curso fica `published` e nunca mais trocada. Opcional para quem monta cursos à mão.
+   */
+  publishedAt?: Date | null
+  /**
+   * Marcações por faixa (T5), lidas para as listas de quem aprende (o Início Kids filtra os
+   * "Últimos lançamentos" pela faixa). Só a rota `band-markings` grava; aqui é só leitura.
+   */
+  ageBand?: AgeBand | null
+  allAges?: boolean
   createdAt: Date
   updatedAt: Date
 }
@@ -179,4 +193,12 @@ export interface ModuleWithLessons extends Module {
 export interface LessonWithContent extends Lesson {
   blocks: LessonBlock[]
   attachments: LessonAttachment[]
+}
+
+/** As linhas de "Situações e mudanças": aparadas, sem vazias, no máximo 6 de até 120 caracteres. */
+export function normalizeSituations(lines: readonly string[] | null | undefined): string[] {
+  return (lines ?? [])
+    .map((line) => line.trim().slice(0, 120))
+    .filter((line) => line.length > 0)
+    .slice(0, 6)
 }

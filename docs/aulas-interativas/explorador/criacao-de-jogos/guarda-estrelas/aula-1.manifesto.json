@@ -1,0 +1,859 @@
+{
+  "version": 5,
+  "courseSlug": "guarda-estrelas",
+  "lessonSlug": "aula-1",
+  "title": "O placar sobe e desce",
+  "blocks": [
+    {
+      "key": "video-parte-1",
+      "plannedVideo": "Título: O número que sobe e desce\n\nOi! Eu sou a Helena. E o Zappy trouxe uma ideia. Vamos juntar estrelas! Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba. Vamos começar? O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma. Acertou a primeira: uma estrela! Acertou outra: agora são duas. A terceira passou do lado! Agora ele precisa devolver uma. Com quantas estrelas ele vai ficar? Com uma! Ele tinha duas e devolveu uma. O placar do jogo faz a mesma conta. Toque na bandeira verde. Toque na estrela. Olha o placar subindo! Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque na bandeira verde. Quem faz o placar subir? Quem faz descer?"
+      }
+    },
+    {
+      "key": "jogo-pronto",
+      "content": {
+        "kind": "interactive",
+        "title": "O placar das estrelas",
+        "required": true,
+        "instructions": "Toque na bandeira verde. Toque na estrela e no pássaro. Consegue encher o placar?",
+        "hints": [],
+        "activity": {
+          "type": "project-play",
+          "project": {
+            "formatVersion": 2,
+            "projectTools": [
+              "sz_cv_acrescentar_estrelas",
+              "sz_cv_fim",
+              "sz_cv_retirar_estrelas",
+              "sz_cv_som",
+              "sz_frame_cv_juntar",
+              "sz_frame_cv_tocar"
+            ],
+            "id": "guarda-estrelas",
+            "name": "Guarda-estrelas",
+            "createdAt": 1796644800000,
+            "updatedAt": 1796644800000,
+            "mode": "blocks",
+            "files": {
+              "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+              "style.css": "",
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            },
+            "extraFiles": [],
+            "assets": [],
+            "ir": {
+              "version": 2,
+              "html": [],
+              "css": [],
+              "behavior": {
+                "start": [
+                  {
+                    "type": "cv:scene",
+                    "stage": {
+                      "palco": "2d",
+                      "inicio": "pronta:praia",
+                      "elenco": [
+                        {
+                          "quem": "pronta:gato",
+                          "coluna": 1,
+                          "linha": 2
+                        },
+                        {
+                          "quem": "pronta:estrela",
+                          "coluna": 3,
+                          "linha": 1
+                        },
+                        {
+                          "quem": "pronta:passaro",
+                          "coluna": 5,
+                          "linha": 1
+                        }
+                      ]
+                    },
+                    "scripts": [
+                      {
+                        "quando": "tocar",
+                        "quem": "pronta:estrela",
+                        "com": [],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "acrescentarEstrelas",
+                            "args": ["1"]
+                          }
+                        ]
+                      },
+                      {
+                        "quando": "tocar",
+                        "quem": "pronta:passaro",
+                        "com": [],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "retirarEstrelas",
+                            "args": ["1"]
+                          }
+                        ]
+                      },
+                      {
+                        "quando": "juntar",
+                        "quem": "pronta:gato",
+                        "com": ["3"],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "som",
+                            "args": ["palma"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "fim",
+                            "args": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "events": [],
+                "loops": []
+              },
+              "extensions": [
+                {
+                  "extensionId": "cena-viva"
+                }
+              ]
+            },
+            "blocksState": {
+              "szCenaViva": {
+                "palco": "2d",
+                "inicio": "pronta:praia",
+                "casas": [
+                  {
+                    "quem": "pronta:gato",
+                    "coluna": 1,
+                    "linha": 2
+                  },
+                  {
+                    "quem": "pronta:estrela",
+                    "coluna": 3,
+                    "linha": 1
+                  },
+                  {
+                    "quem": "pronta:passaro",
+                    "coluna": 5,
+                    "linha": 1
+                  }
+                ]
+              },
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "sz_frame_cv_tocar",
+                    "fields": {
+                      "QUEM": "pronta:estrela"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_acrescentar_estrelas",
+                        "fields": {
+                          "N": "1"
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 32
+                  },
+                  {
+                    "type": "sz_frame_cv_tocar",
+                    "fields": {
+                      "QUEM": "pronta:passaro"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_retirar_estrelas",
+                        "fields": {
+                          "N": "1"
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 268
+                  },
+                  {
+                    "type": "sz_frame_cv_juntar",
+                    "fields": {
+                      "QUEM": "pronta:gato",
+                      "N": "3"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_som",
+                        "fields": {
+                          "SOM": "palma"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_cv_fim",
+                            "fields": {}
+                          }
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 504
+                  }
+                ]
+              },
+              "szBehaviorAreasVersion": 7
+            },
+            "installedExtensions": [
+              {
+                "id": "cena-viva",
+                "version": "0.2.0",
+                "installedAt": 1796644800000
+              }
+            ]
+          },
+          "stage": {
+            "width": 960,
+            "height": 600
+          },
+          "completion": "participation",
+          "targets": []
+        }
+      }
+    },
+    {
+      "key": "video-parte-2",
+      "plannedVideo": "Título: Mais uma estrela\n\nVamos montar o nosso placar! Ele fica aqui em cima, com três estrelas vazias. A primeira regra é esta: tocou na estrela do palco, ganhou uma. Quem vai receber o toque é a estrela. Então eu toco nela, embaixo do palco. Eu abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Ele espera alguém tocar na estrela. Agora vem um bloco novo, que mexe no placar. Ele mora na gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de mais, é o Mais estrelas. Ele põe estrelas no placar. O número diz quantas. Ele veio com o um: põe uma. Eu toco no bloco, e ele encaixa embaixo do Ao tocar. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Se eu tocar duas vezes na estrela, como o placar vai ficar? Um toque: uma estrela. Outro toque: duas! Agora é a sua vez! Escolha a estrela, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta verde, a da estrela. Toque no Mais estrelas, o do sinal de mais. Aperte Rodar, o botão verde. Depois, toque na estrela, lá no palco. O placar ganhou uma estrela? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha a estrela, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta verde, a da estrela, toque no Mais estrelas. Aperte Rodar. Toque na estrela do palco. O placar ganhou uma? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-3",
+      "plannedVideo": "Título: O pássaro pega uma\n\nAté aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais! O pássaro pode atrapalhar! Boa ideia! A regra nova é esta: tocou no pássaro, perdeu uma estrela. Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas. Se eu tocar no pássaro agora, com quantas eu fico? Com uma! Duas menos uma é uma. Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta verde, a da estrela. Toque no Menos estrelas, o do sinal de menos. Aperte Rodar, o botão verde. Toque duas vezes na estrela, lá no palco. Agora, toque no pássaro do palco. O placar perdeu uma estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha o pássaro, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta verde, a da estrela, toque no Menos estrelas. Aperte Rodar. Toque duas vezes na estrela do palco e, depois, no pássaro. O placar perdeu uma? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "experiment",
+        "chain": "guarda-estrelas-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_acrescentar_estrelas",
+          "sz_cv_fim",
+          "sz_cv_iniciar_estrelas",
+          "sz_cv_reiniciar_estrelas",
+          "sz_cv_retirar_estrelas",
+          "sz_cv_som",
+          "sz_frame_cv_comecar",
+          "sz_frame_cv_juntar",
+          "sz_frame_cv_tocar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "guarda-estrelas-inicio",
+          "name": "Guarda-estrelas",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:praia",
+                    "elenco": [
+                      {
+                        "quem": "pronta:gato",
+                        "coluna": 1,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:estrela",
+                        "coluna": 3,
+                        "linha": 1
+                      },
+                      {
+                        "quem": "pronta:passaro",
+                        "coluna": 5,
+                        "linha": 1
+                      }
+                    ]
+                  },
+                  "scripts": []
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:praia",
+              "casas": [
+                {
+                  "quem": "pronta:gato",
+                  "coluna": 1,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:estrela",
+                  "coluna": 3,
+                  "linha": 1
+                },
+                {
+                  "quem": "pronta:passaro",
+                  "coluna": 5,
+                  "linha": 1
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": []
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb10004-0000-4000-8000-000000000011": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "guarda-estrelas-inicio",
+              "name": "Guarda-estrelas",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 5,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": []
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 5,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": []
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb10004-0000-4000-8000-000000000012": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_acrescentar_estrelas", "sz_frame_cv_tocar"],
+              "id": "guarda-estrelas-etapa-1",
+              "name": "Guarda-estrelas",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 5,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:estrela",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "acrescentarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 5,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_acrescentar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb10004-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_acrescentar_estrelas",
+                "sz_cv_retirar_estrelas",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "guarda-estrelas-etapa-2",
+              "name": "Guarda-estrelas",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Guarda-estrelas</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n      { quem: \"pronta:passaro\", coluna: 5, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.acrescentarEstrelas(1);\n        },\n      },\n      {\n        quando: \"tocar\",\n        quem: \"pronta:passaro\",\n        com: [],\n        fazer: function (eu) {\n          eu.retirarEstrelas(1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:praia",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:passaro",
+                            "coluna": 5,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:estrela",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "acrescentarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:passaro",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "retirarEstrelas",
+                              "args": ["1"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:praia",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:passaro",
+                      "coluna": 5,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_acrescentar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:passaro"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_retirar_estrelas",
+                          "fields": {
+                            "N": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 268
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-1": {
+              "entryExampleId": "ceb10004-0000-4000-8000-000000000011",
+              "solutionExampleId": "ceb10004-0000-4000-8000-000000000012"
+            },
+            "passo-2": {
+              "entryExampleId": "ceb10004-0000-4000-8000-000000000012",
+              "solutionExampleId": "ceb10004-0000-4000-8000-000000000013"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "conheca-o-jogo",
+      "title": "O número que sobe e desce",
+      "intent": "explanation",
+      "objective": "Conhecer o jogo e a ideia da aula. O placar guarda um número. Cada regra do jogo muda esse número.",
+      "blockKeys": ["video-parte-1", "ponte-parte-1", "jogo-pronto"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-1", "jogo-pronto"]
+      }
+    },
+    {
+      "key": "passo-1",
+      "title": "Mais uma estrela",
+      "intent": "application",
+      "objective": "Fazer o placar subir quando alguém toca na estrela.",
+      "blockKeys": ["video-parte-2", "ponte-parte-2"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-2"],
+        "projectChecks": [
+          {
+            "id": "estrela-aumenta",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-2",
+      "title": "O pássaro pega uma",
+      "intent": "application",
+      "objective": "Fazer o placar descer quando alguém toca no pássaro.",
+      "blockKeys": ["video-parte-3", "ponte-parte-3", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-3"],
+        "projectChecks": [
+          {
+            "id": "estrela-aumenta-parte-3",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "passaro-diminui",
+            "label": "O toque no pássaro diminui o placar.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_retirar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

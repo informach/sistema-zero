@@ -21,6 +21,10 @@ import type {
   StudioRuntimeSnapshot,
 } from '../types'
 import { samePythonExecutionIdentity } from './frameProtocol'
+import {
+  PRIVATE_PYTHON_MULTIPLAYER,
+  type PythonMultiplayerAdmission,
+} from './multiplayer/admission'
 import { preparePythonExecutionSnapshot } from './snapshot'
 
 export interface PythonExecutionView {
@@ -47,6 +51,7 @@ interface Generation {
   writerEpoch: number | null
   environment: StudioRuntimeEnvironment
   regionalScope?: ProjectStorageScope
+  multiplayer?: PythonMultiplayerAdmission
   session?: StudioRuntimeSession
   unsubscribe?: () => void
   releaseFrame?: () => void
@@ -64,6 +69,8 @@ export function createPythonExecutionController(options: {
   writerEpoch?(): number | null
   audioMuted?(): boolean
   regionalScope?(): ProjectStorageScope | undefined
+  /** Stable, parent-owned admission request for this captured execution generation. */
+  multiplayer?(): PythonMultiplayerAdmission | undefined
   mountFrame(staging?: boolean): { frame: HTMLIFrameElement; release(): void; present?(): void }
   onEvent?(event: StudioRuntimeEvent): void
   /** A dedicated formative generation; absent for ordinary editor/public playback. */
@@ -105,6 +112,8 @@ export function createPythonExecutionController(options: {
       !current.abort.signal.aborted &&
       !current.environment.signal?.aborted &&
       !current.regionalScope?.signal?.aborted &&
+      !current.multiplayer?.signal.aborted &&
+      options.multiplayer?.() === current.multiplayer &&
       (!current.regionalScope || options.regionalScope?.() === current.regionalScope) &&
       options.canExecute() &&
       options.project()?.id === current.project.id &&
@@ -119,6 +128,8 @@ export function createPythonExecutionController(options: {
         current.abort.signal.aborted ||
         current.environment.signal?.aborted ||
         current.regionalScope?.signal?.aborted ||
+        current.multiplayer?.signal.aborted ||
+        options.multiplayer?.() !== current.multiplayer ||
         !options.canExecute() ||
         options.project() !== current.project ||
         options.environment() !== current.environment ||
@@ -186,6 +197,7 @@ export function createPythonExecutionController(options: {
     cancelStaged()
     const project = options.project()
     const environment = options.environment()
+    const multiplayer = options.multiplayer?.()
     const regionalScope = project?.assets?.some(hasRegionalPintaReference)
       ? options.regionalScope?.()
       : undefined
@@ -203,6 +215,7 @@ export function createPythonExecutionController(options: {
       project,
       environment,
       regionalScope,
+      multiplayer,
       writerEpoch: epoch(),
     }
     if (regionalScope) staged = current
@@ -223,9 +236,11 @@ export function createPythonExecutionController(options: {
     }
     environment.signal?.addEventListener('abort', authorityLost, { once: true })
     regionalScope?.signal?.addEventListener('abort', authorityLost, { once: true })
+    multiplayer?.signal.addEventListener('abort', authorityLost, { once: true })
     current.releaseAuthority = () => {
       environment.signal?.removeEventListener('abort', authorityLost)
       regionalScope?.signal?.removeEventListener('abort', authorityLost)
+      multiplayer?.signal.removeEventListener('abort', authorityLost)
     }
     if (!generation || !regionalScope) publish({ status: 'loading', project })
     try {
@@ -272,6 +287,7 @@ export function createPythonExecutionController(options: {
         identity,
         signal: current.abort.signal,
         [PRIVATE_REGIONAL_PROJECT]: regionalScope,
+        [PRIVATE_PYTHON_MULTIPLAYER]: multiplayer,
         frame: mounted.frame,
         hostAudio: {
           getMuted() {

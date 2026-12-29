@@ -31,6 +31,56 @@ export class PrivateObjectNotFoundError extends Error {}
 /** The private bucket could not be read; callers may offer a retry. */
 export class PrivateObjectUnavailableError extends Error {}
 
+const PRIVATE_STORAGE_ERROR_CODES = new Set([
+  'AccessDenied',
+  'InvalidAccessKeyId',
+  'SignatureDoesNotMatch',
+  'NoSuchBucket',
+  'RequestTimeout',
+  'TimeoutError',
+  'AbortError',
+  'SlowDown',
+  'InternalError',
+  'ServiceUnavailable',
+  'NetworkingError',
+])
+function storageErrorName(error: unknown): string | null {
+  return error && typeof error === 'object' && 'name' in error && typeof error.name === 'string'
+    ? error.name
+    : null
+}
+/** SDK errors may contain signed URLs, keys, request bodies and identities. Never propagate them. */
+function privateStorageFailure(
+  operation: 'get' | 'head' | 'put' | 'create' | 'replace',
+  message: string,
+  error: unknown,
+): PrivateObjectUnavailableError {
+  const name = storageErrorName(error)
+  const rawStatus =
+    error &&
+    typeof error === 'object' &&
+    '$metadata' in error &&
+    error.$metadata &&
+    typeof error.$metadata === 'object' &&
+    'httpStatusCode' in error.$metadata
+      ? error.$metadata.httpStatusCode
+      : null
+  const status =
+    typeof rawStatus === 'number' &&
+    Number.isInteger(rawStatus) &&
+    rawStatus >= 100 &&
+    rawStatus <= 599
+      ? rawStatus
+      : null
+  const diagnostics = {
+    operation,
+    code: name && PRIVATE_STORAGE_ERROR_CODES.has(name) ? name : 'StorageUnavailable',
+    status,
+  }
+  console.error('[r2] private operation failed', diagnostics)
+  return Object.assign(new PrivateObjectUnavailableError(message), diagnostics)
+}
+
 interface R2Config {
   accountId: string
   accessKeyId: string
@@ -187,6 +237,30 @@ export async function r2CreateObject(
   return { key, url: `${cfg.publicBaseUrl}/${key}` }
 }
 
+/**
+ * O objeto existe no bucket PÚBLICO? (HEAD, sem abrir o corpo). Espelha o `r2ObjectExists` do
+ * admin: é o que deixa a voz do Zappy da plataforma reaproveitar o MP3 que a autoria já gerou.
+ * ⚠️ Erro de rede NÃO vira "não existe" (pagaria o ElevenLabs à toa e mascararia um R2 fora do
+ * ar): só o 404 responde falso; o resto lança.
+ */
+export async function r2PublicObjectExists(key: string): Promise<boolean> {
+  const cfg = requireR2Config()
+  try {
+    await getClient(cfg).send(new HeadObjectCommand({ Bucket: cfg.bucket, Key: normalizeKey(key) }))
+    return true
+  } catch (error) {
+    const status = (error as { $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode
+    const name = storageErrorName(error)
+    if (status === 404 || name === 'NotFound' || name === 'NoSuchKey') return false
+    throw new Error('Falha ao consultar o armazenamento.', { cause: error })
+  }
+}
+
+/** A URL pública de uma key do bucket público (a mesma base do `r2PutObject`). */
+export function r2PublicUrl(key: string): string {
+  return `${requireR2Config().publicBaseUrl}/${normalizeKey(key)}`
+}
+
 /** Retain the exact key without source bytes so a delayed conditional PUT cannot recreate it. */
 export async function r2FenceObject(key: string): Promise<void> {
   await r2PutObject({
@@ -260,15 +334,11 @@ export async function r2GetObjectPrivate(key: string): Promise<R2PrivateObject> 
       contentLength: typeof res.ContentLength === 'number' ? res.ContentLength : null,
     }
   } catch (error) {
-    const name = (error as { name?: string })?.name
+    const name = storageErrorName(error)
     if (name === 'NotFound' || name === 'NoSuchKey' || name === '404') {
-      throw new PrivateObjectNotFoundError('Arquivo privado não encontrado.', { cause: error })
+      throw new PrivateObjectNotFoundError('Arquivo privado não encontrado.')
     }
-    console.error('[r2] getObjectPrivate falhou', { key: normalized, error })
-    // `cause` preservada: o Sentry (mediaErrorResponse) enxerga o erro real do S3.
-    throw new PrivateObjectUnavailableError('Falha ao buscar o arquivo no armazenamento.', {
-      cause: error,
-    })
+    throw privateStorageFailure('get', 'Falha ao buscar o arquivo no armazenamento.', error)
   }
 }
 
@@ -332,10 +402,9 @@ export async function r2HeadObjectPrivate(key: string): Promise<R2PrivateHead | 
       etag: typeof res.ETag === 'string' ? res.ETag.replace(/^"|"$/g, '') || null : null,
     }
   } catch (error) {
-    const name = (error as { name?: string }).name
+    const name = storageErrorName(error)
     if (name === 'NotFound' || name === 'NoSuchKey' || name === '404') return null
-    console.error('[r2] headObjectPrivate falhou', { key: normalized, error })
-    throw new Error('Falha ao consultar o arquivo no armazenamento.', { cause: error })
+    throw privateStorageFailure('head', 'Falha ao consultar o arquivo no armazenamento.', error)
   }
 }
 
@@ -365,6 +434,7 @@ async function putRestrictedObject(
   onlyIfAbsent: boolean,
   etag?: string,
   signal?: AbortSignal,
+  failureScope: 'private' | 'ugc' = 'private',
 ): Promise<boolean> {
   const key = normalizeKey(input.key)
   try {
@@ -395,8 +465,15 @@ async function putRestrictedObject(
       error.$metadata.httpStatusCode === 412
     )
       return false
-    console.error('[r2] putRestrictedObject falhou', { key, error })
-    throw new Error('Falha ao gravar o arquivo no armazenamento.', { cause: error })
+    if (failureScope === 'ugc') {
+      console.error('[r2] putRestrictedObject falhou', { key, error })
+      throw new Error('Falha ao gravar o arquivo no armazenamento.', { cause: error })
+    }
+    throw privateStorageFailure(
+      onlyIfAbsent ? 'create' : etag ? 'replace' : 'put',
+      'Falha ao gravar o arquivo no armazenamento.',
+      error,
+    )
   }
 }
 
@@ -513,7 +590,7 @@ function requireUgcR2Config(): R2UgcConfig {
  * tipo do que foi autorizado (o tamanho deixa de ser "confiança no cliente"). TTL
  * curto. O arquivo grande nunca toca o Next/gateway (teto de 2MB da borda intacto).
  */
-export async function r2PresignPutUgc(input: {
+export interface R2PresignUgcPutInput {
   key: string
   contentType: string
   contentLength: number
@@ -521,27 +598,45 @@ export async function r2PresignPutUgc(input: {
   signingDate?: Date
   /** Arquivos por hash: uma URL de envio não pode substituir conteúdo já confirmado. */
   criarUmaVez?: boolean
-}): Promise<string> {
-  const cfg = requireUgcR2Config()
-  return getSignedUrl(
-    getClient(cfg),
-    new PutObjectCommand({
-      Bucket: cfg.bucket,
-      Key: normalizeKey(input.key),
-      ContentType: input.contentType,
-      ContentLength: input.contentLength,
-      ...(input.criarUmaVez ? { IfNoneMatch: '*' } : {}),
-    }),
-    {
+  /** SHA256 hexadecimal dos bytes enviados, nunca do JSON descomprimido. CORS do bucket UGC deve admitir o cabeçalho. */
+  checksumSha256?: string
+}
+export const UGC_SHA256_CHECKSUM_HEADER = 'x-amz-checksum-sha256'
+export function ugcSha256ChecksumBase64(hex: string): string {
+  if (!/^[a-f0-9]{64}$/.test(hex)) throw new Error('Checksum SHA256 inválido.')
+  return Buffer.from(hex, 'hex').toString('base64')
+}
+/** Mesmo comando/opções da produção, isolados para prova SigV4 real sem rede ou configuração. */
+export function buildUgcPutPresign(bucket: string, input: R2PresignUgcPutInput) {
+  const checksum =
+    input.checksumSha256 === undefined ? undefined : ugcSha256ChecksumBase64(input.checksumSha256)
+  const command = new PutObjectCommand({
+    Bucket: bucket,
+    Key: normalizeKey(input.key),
+    ContentType: input.contentType,
+    ContentLength: input.contentLength,
+    ...(input.criarUmaVez ? { IfNoneMatch: '*' } : {}),
+    ...(checksum ? { ChecksumSHA256: checksum } : {}),
+  })
+  return {
+    command,
+    options: {
       expiresIn: input.expiresInSeconds ?? 300,
       ...(input.signingDate ? { signingDate: input.signingDate } : {}),
       signableHeaders: new Set([
         'content-type',
         'content-length',
         ...(input.criarUmaVez ? ['if-none-match'] : []),
+        ...(checksum ? [UGC_SHA256_CHECKSUM_HEADER] : []),
       ]),
+      ...(checksum ? { unhoistableHeaders: new Set([UGC_SHA256_CHECKSUM_HEADER]) } : {}),
     },
-  )
+  }
+}
+export async function r2PresignPutUgc(input: R2PresignUgcPutInput): Promise<string> {
+  const cfg = requireUgcR2Config(),
+    { command, options } = buildUgcPutPresign(cfg.bucket, input)
+  return getSignedUrl(getClient(cfg), command, options)
 }
 
 /** Leitura autenticada pelo servidor para conferir um upload UGC sem materializar seu corpo. */
@@ -635,7 +730,7 @@ export async function r2CreateObjectUgc(
   input: R2PutObjectInput,
   signal?: AbortSignal,
 ): Promise<boolean> {
-  return putRestrictedObject(requireUgcR2Config(), input, true, undefined, signal)
+  return putRestrictedObject(requireUgcR2Config(), input, true, undefined, signal, 'ugc')
 }
 
 export async function r2PutObjectUgc(input: R2PutObjectInput): Promise<void> {

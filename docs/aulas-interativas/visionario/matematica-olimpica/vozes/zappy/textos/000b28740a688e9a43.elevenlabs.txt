@@ -1,0 +1,1 @@
+[engaging, conversational voice] Na latitude 45°, o mapa de Mercator multiplica a largura e a altura por √2. Por quanto ele multiplica a área?

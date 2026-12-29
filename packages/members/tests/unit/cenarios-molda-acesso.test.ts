@@ -26,13 +26,7 @@ const adulto: Ator = {
 }
 
 function montar(
-  o: {
-    produto?: string[]
-    kids?: string[]
-    adulto?: string[]
-    curriculo?: boolean
-    falha?: boolean
-  } = {},
+  o: { produto?: string[]; kids?: string[]; adulto?: string[]; falha?: boolean } = {},
 ) {
   const chamadas = { produto: [] as string[][], kids: 0, adulto: 0 }
   let agora = 1_000_000
@@ -46,20 +40,15 @@ function montar(
         return { grants: tem, communities: [] } as never
       },
     },
-    kidsJourney: {
-      get: async () => {
-        chamadas.kids += 1
-        if (o.falha) throw Error('fora do ar')
-        return { earned: { capabilities: o.kids ?? [] } } as never
-      },
-    },
-    adultJourney: {
-      get: async () => {
+    ferramentas: {
+      capabilitiesOf: async (learner) => {
+        if (learner.kind === 'kids') {
+          chamadas.kids += 1
+          if (o.falha) throw Error('fora do ar')
+          return (o.kids ?? []) as never
+        }
         chamadas.adulto += 1
-        return {
-          capabilities: o.adulto ?? [],
-          ...(o.curriculo ? { curriculum: {} } : {}),
-        } as never
+        return (o.adulto ?? []) as never
       },
     },
   })
@@ -98,21 +87,32 @@ describe('o Molda de quem abre os cenários', () => {
     ).toBe(false)
   })
 
-  test('o "pode" fica 60 s na memória e a revogação da matrícula o apaga na hora', async () => {
+  test('a criança relê sua licença a cada operação, sem usar o cache comercial da conta', async () => {
     const ref = creativeToolAccessRef('molda', 'kids')
     const { conferir, chamadas, passar } = montar({ produto: [ref], kids: ['molda'] })
     await conferir(crianca)
     await conferir(crianca)
-    expect(chamadas.produto).toHaveLength(1)
+    expect(chamadas.produto).toHaveLength(2)
     expect(chamadas.kids).toBe(1)
     invalidateToolOwnership(CONTA)
     await conferir(crianca)
-    expect(chamadas.produto).toHaveLength(2)
+    expect(chamadas.produto).toHaveLength(3)
     expect(chamadas.kids).toBe(2)
     passar(61_000)
     await conferir(crianca)
-    expect(chamadas.produto).toHaveLength(3)
+    expect(chamadas.produto).toHaveLength(4)
     expect(chamadas.kids).toBe(3)
+  })
+
+  test('a conta adulta conserva o cache comercial, invalidado pela revogação', async () => {
+    const ref = creativeToolAccessRef('molda', 'adult')
+    const { conferir, chamadas } = montar({ produto: [ref], adulto: ['molda'] })
+    await conferir(adulto)
+    await conferir(adulto)
+    expect(chamadas.produto).toHaveLength(1)
+    invalidateToolOwnership(CONTA)
+    await conferir(adulto)
+    expect(chamadas.produto).toHaveLength(2)
   })
 
   test('recusa não fica guardada e leitura que falha vira indisponível, nunca "não tem"', async () => {
@@ -130,7 +130,7 @@ describe('o Molda de quem abre os cenários', () => {
     ).toBeInstanceOf(CenariosIndisponiveisError)
   })
 
-  test('as faixas seguem a jornada: uma capacidade por faixa, e o adulto antigo tem todas', async () => {
+  test('as faixas seguem as ferramentas da faixa: uma capacidade por faixa da oficina', async () => {
     expect(await montar({ kids: ['molda', 'molda-intermediate'] }).faixas(crianca)).toEqual([
       'basic',
       'intermediate',
@@ -138,13 +138,14 @@ describe('o Molda de quem abre os cenários', () => {
     resetToolOwnershipCacheForTests()
     expect(await montar({ kids: ['molda-professional'] }).faixas(crianca)).toEqual(['professional'])
     resetToolOwnershipCacheForTests()
-    expect(await montar({ adulto: ['molda'] }).faixas(adulto)).toEqual([
-      'basic',
-      'intermediate',
-      'professional',
-    ])
+    // O adulto é Realizador: as ferramentas dele dizem as faixas, como na criança.
+    expect(
+      await montar({ adulto: ['molda', 'molda-intermediate', 'molda-professional'] }).faixas(
+        adulto,
+      ),
+    ).toEqual(['basic', 'intermediate', 'professional'])
     resetToolOwnershipCacheForTests()
-    expect(await montar({ adulto: ['molda'], curriculo: true }).faixas(adulto)).toEqual(['basic'])
+    expect(await montar({ adulto: ['molda'] }).faixas(adulto)).toEqual(['basic'])
     resetToolOwnershipCacheForTests()
     expect(
       await montar({ falha: true, kids: ['molda'] })

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
   CONTENT_MIN_WIDTH_PX,
+  KIDS_LESSON_CONTENT_SIZE,
   type LessonSplit,
   partirSecao,
   resolveLessonSplit,
@@ -113,6 +114,9 @@ describe('as invariantes que a lib não perdoa', () => {
     // o que acontecia com o padrão antigo: 30% ficava ABAIXO do piso do conteúdo
     // (30,9%) em 1080px, ou seja o "30/70" já era mentira ali.
     const r = split(coluna)
+    expect(KIDS_LESSON_CONTENT_SIZE).toBeGreaterThanOrEqual(r.contentMinimum)
+    expect(100 - KIDS_LESSON_CONTENT_SIZE).toBeGreaterThanOrEqual(r.toolMinimum)
+    expect((100 - KIDS_LESSON_CONTENT_SIZE) / KIDS_LESSON_CONTENT_SIZE).toBeCloseTo(1.2)
     expect(SPLIT_DEFAULT_SIZE).toBeGreaterThanOrEqual(r.contentMinimum)
     expect(SPLIT_DEFAULT_SIZE).toBeLessThanOrEqual(100 - r.toolMinimum)
     expect(SPLIT_DEFAULT_SIZE).toBeGreaterThanOrEqual(r.toolMinimum)
@@ -317,8 +321,8 @@ describe('a partição da parte', () => {
     expect(r.podeDividir).toBe(false)
   })
 
-  test('Pinta e Molda (29/11/2026) são editores como o Estúdio: moram na coluna da direita', () => {
-    for (const kind of ['pinta', 'molda']) {
+  test('Pinta, Molda e Pensa são editores como o Estúdio: moram na coluna da direita', () => {
+    for (const kind of ['pinta', 'molda', 'pensa']) {
       const r = partirSecao({ blocks: [texto, { id: `${kind}-1`, kind }] })
       expect(r.toolIds).toEqual([`${kind}-1`])
       expect(r.podeDividir).toBe(true)

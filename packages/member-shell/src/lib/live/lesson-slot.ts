@@ -49,6 +49,8 @@ export interface LiveLessonSlotProps {
   lesson: { courseId: string; courseSlug: string; lessonId: string }
   /** A transmissão (ou a gravação), fixa no alto da coluna da esquerda. */
   stage: ReactNode
+  /** Presencial: aviso compacto; sem moldura ou flutuação de transmissão. */
+  stageLayout?: 'video' | 'compact'
   /** Partes conduzidas pela professora; `null` = navegação livre (gravação, prazo). */
   sectionControl: LiveSectionControl | null
   teacher: boolean
@@ -61,4 +63,9 @@ export interface LiveLessonSlotProps {
   onOutline?(outline: LiveLessonOutline): void
   /** Plataforma do curso (a cópia da aula e a prévia do Admin). */
   audience?: 'adult' | 'kids'
+  /**
+   * O encontro aberto na sala da criança: o "Preciso de ajuda" vai à equipe dele
+   * (origem `workshop_occurrence`), não à ajuda geral da aula.
+   */
+  occurrenceId?: string | null
 }

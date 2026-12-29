@@ -1,0 +1,2973 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-pares-sala",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "quatro carrinhos",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "quatro bonecas",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "quatro carrinhos",
+          "offset": 0.34,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "quatro bonecas",
+          "offset": 0.34,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "quatro carrinhos",
+          "offset": 0.58,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "quatro bonecas",
+          "offset": 0.58,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "quatro carrinhos",
+          "offset": 0.82,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "quatro bonecas",
+          "offset": 0.82,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "uma roda depois",
+          "offset": 0.52,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "uma roda depois",
+          "offset": 0.92,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "ela espalhou",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "ela espalhou",
+          "offset": 0.9,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "fez um montinho",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "fez um montinho",
+          "offset": 0.9,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "ninguém tirou e",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "tirou e ninguém",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "ninguém pôs",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "pôs boneca",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "o mesmo tanto pode",
+          "offset": -0.32,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "pode ficar de",
+          "offset": 0.16,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "muitos jeitos",
+          "offset": 0.16,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "dá para apontar",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "dá para contar",
+          "offset": 0.16,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "dá para falar",
+          "offset": 0.16,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "fila de flores",
+          "offset": 0.11,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "fila de flores",
+          "offset": 0.24,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "fila de flores",
+          "offset": 0.37,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "fila de flores",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "fila de flores",
+          "offset": 0.63,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "as borboletas estão",
+          "offset": 0.11,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "as borboletas estão",
+          "offset": 0.24,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "as borboletas estão",
+          "offset": 0.37,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "as borboletas estão",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "as borboletas estão",
+          "offset": 0.63,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 960,
+      "y": 56,
+      "escala": 1.2
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1360,
+      "y": 70,
+      "escala": 1.2
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Eu fiz os pares, e ninguém sobrou!",
+      "tomada": "fala-debinha-matematica-12"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mudar as bonecas de lugar",
+      "ilustracao": "boneca1-3"
+    },
+    {
+      "acao": "Mostrar os pares de três jeitos",
+      "ilustracao": "cartao-apontar-7"
+    },
+    {
+      "acao": "Fazer pares de flores e borboletas",
+      "ilustracao": "flor1-10"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-close",
+      "arte": "faisca-mat-pares-close",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-parede",
+      "arte": "faisca-mat-pares-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-10",
+      "arte": "faisca-mat-pares-jardim",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora olhe esta",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "fundo-11",
+      "arte": "faisca-mat-pares-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-pares-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "painel-11",
+      "arte": "faisca-mat-pares-jardim-painel",
+      "x": 716,
+      "y": 196,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro1-mesa",
+      "arte": "faisca-mat-carro-verde",
+      "x": 502.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "quatro carrinhos",
+          "offset": 0.1,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro2-mesa",
+      "arte": "faisca-mat-carro-roxo",
+      "x": 754.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "quatro carrinhos",
+          "offset": 0.34,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro3-mesa",
+      "arte": "faisca-mat-carro-laranja",
+      "x": 1006.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "quatro carrinhos",
+          "offset": 0.58,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro4-mesa",
+      "arte": "faisca-mat-carro-vermelho",
+      "x": 1258.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "quatro carrinhos",
+          "offset": 0.82,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro1-close",
+      "arte": "faisca-mat-carro-verde",
+      "x": 198.0,
+      "y": 209.8,
+      "escala": 1.1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "carro2-close",
+      "arte": "faisca-mat-carro-roxo",
+      "x": 618.0,
+      "y": 209.8,
+      "escala": 1.1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "carro3-close",
+      "arte": "faisca-mat-carro-laranja",
+      "x": 1038.0,
+      "y": 209.8,
+      "escala": 1.1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "carro4-close",
+      "arte": "faisca-mat-carro-vermelho",
+      "x": 1458.0,
+      "y": 209.8,
+      "escala": 1.1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "boneca1-mesa",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 704.1,
+      "y": 785.23,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "quatro bonecas",
+          "offset": 0.1,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca2-mesa",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 833.1,
+      "y": 785.23,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "quatro bonecas",
+          "offset": 0.34,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca3-mesa",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 962.1,
+      "y": 785.23,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "quatro bonecas",
+          "offset": 0.58,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca4-mesa",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 1091.1,
+      "y": 785.23,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "quatro bonecas",
+          "offset": 0.82,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca1-3",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 533.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "uma roda depois",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não ninguém tirou",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.02,
+            "vez": 1
+          },
+          "x": 573.75,
+          "y": 521.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.0825,
+            "vez": 1
+          },
+          "x": 614.0,
+          "y": 487.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.145,
+            "vez": 1
+          },
+          "x": 654.25,
+          "y": 457.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.2075,
+            "vez": 1
+          },
+          "x": 694.5,
+          "y": 432.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.27,
+            "vez": 1
+          },
+          "x": 734.75,
+          "y": 411.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.3325,
+            "vez": 1
+          },
+          "x": 775.0,
+          "y": 395.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.395,
+            "vez": 1
+          },
+          "x": 815.25,
+          "y": 383.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.4575,
+            "vez": 1
+          },
+          "x": 855.5,
+          "y": 376.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 785.5,
+          "y": 373.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.0625,
+            "vez": 1
+          },
+          "x": 715.5,
+          "y": 376.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.125,
+            "vez": 1
+          },
+          "x": 645.5,
+          "y": 382.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.1875,
+            "vez": 1
+          },
+          "x": 575.5,
+          "y": 394.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.25,
+            "vez": 1
+          },
+          "x": 505.5,
+          "y": 409.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.3125,
+            "vez": 1
+          },
+          "x": 435.5,
+          "y": 430.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.375,
+            "vez": 1
+          },
+          "x": 365.5,
+          "y": 454.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.4375,
+            "vez": 1
+          },
+          "x": 295.5,
+          "y": 484.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 356.75,
+          "y": 455.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.0625,
+            "vez": 1
+          },
+          "x": 418.0,
+          "y": 432.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.125,
+            "vez": 1
+          },
+          "x": 479.25,
+          "y": 412.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.1875,
+            "vez": 1
+          },
+          "x": 540.5,
+          "y": 398.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.25,
+            "vez": 1
+          },
+          "x": 601.75,
+          "y": 387.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.3125,
+            "vez": 1
+          },
+          "x": 663.0,
+          "y": 382.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.375,
+            "vez": 1
+          },
+          "x": 724.25,
+          "y": 380.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.4375,
+            "vez": 1
+          },
+          "x": 785.5,
+          "y": 384.05,
+          "duracao": 0.0617,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "boneca2-3",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 748.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "uma roda depois",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não ninguém tirou",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.18,
+            "vez": 1
+          },
+          "x": 793.12,
+          "y": 537.67,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.2425,
+            "vez": 1
+          },
+          "x": 837.75,
+          "y": 519.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.305,
+            "vez": 1
+          },
+          "x": 882.38,
+          "y": 506.42,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.3675,
+            "vez": 1
+          },
+          "x": 927.0,
+          "y": 497.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.43,
+            "vez": 1
+          },
+          "x": 971.62,
+          "y": 493.17,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.4925,
+            "vez": 1
+          },
+          "x": 1016.25,
+          "y": 493.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.555,
+            "vez": 1
+          },
+          "x": 1060.88,
+          "y": 497.92,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.6175,
+            "vez": 1
+          },
+          "x": 1105.5,
+          "y": 507.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.16,
+            "vez": 1
+          },
+          "x": 1053.0,
+          "y": 508.42,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.2225,
+            "vez": 1
+          },
+          "x": 1000.5,
+          "y": 514.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.285,
+            "vez": 1
+          },
+          "x": 948.0,
+          "y": 524.67,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.3475,
+            "vez": 1
+          },
+          "x": 895.5,
+          "y": 539.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.41,
+            "vez": 1
+          },
+          "x": 843.0,
+          "y": 558.92,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.4725,
+            "vez": 1
+          },
+          "x": 790.5,
+          "y": 582.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.535,
+            "vez": 1
+          },
+          "x": 738.0,
+          "y": 611.17,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.5975,
+            "vez": 1
+          },
+          "x": 685.5,
+          "y": 644.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.16,
+            "vez": 1
+          },
+          "x": 718.62,
+          "y": 595.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.2225,
+            "vez": 1
+          },
+          "x": 751.75,
+          "y": 552.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.285,
+            "vez": 1
+          },
+          "x": 784.88,
+          "y": 512.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.3475,
+            "vez": 1
+          },
+          "x": 818.0,
+          "y": 478.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.41,
+            "vez": 1
+          },
+          "x": 851.12,
+          "y": 447.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.4725,
+            "vez": 1
+          },
+          "x": 884.25,
+          "y": 422.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.535,
+            "vez": 1
+          },
+          "x": 917.38,
+          "y": 400.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.5975,
+            "vez": 1
+          },
+          "x": 950.5,
+          "y": 384.05,
+          "duracao": 0.0617,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "boneca3-3",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 963.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "uma roda depois",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não ninguém tirou",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.34,
+            "vez": 1
+          },
+          "x": 950.0,
+          "y": 554.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.4025,
+            "vez": 1
+          },
+          "x": 936.5,
+          "y": 552.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.465,
+            "vez": 1
+          },
+          "x": 923.0,
+          "y": 555.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.5275,
+            "vez": 1
+          },
+          "x": 909.5,
+          "y": 563.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.59,
+            "vez": 1
+          },
+          "x": 896.0,
+          "y": 575.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.6525,
+            "vez": 1
+          },
+          "x": 882.5,
+          "y": 591.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.715,
+            "vez": 1
+          },
+          "x": 869.0,
+          "y": 612.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.7775,
+            "vez": 1
+          },
+          "x": 855.5,
+          "y": 638.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.32,
+            "vez": 1
+          },
+          "x": 882.38,
+          "y": 600.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.3825,
+            "vez": 1
+          },
+          "x": 909.25,
+          "y": 567.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.445,
+            "vez": 1
+          },
+          "x": 936.12,
+          "y": 539.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.5075,
+            "vez": 1
+          },
+          "x": 963.0,
+          "y": 515.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.57,
+            "vez": 1
+          },
+          "x": 989.88,
+          "y": 495.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.6325,
+            "vez": 1
+          },
+          "x": 1016.75,
+          "y": 480.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.695,
+            "vez": 1
+          },
+          "x": 1043.62,
+          "y": 470.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.7575,
+            "vez": 1
+          },
+          "x": 1070.5,
+          "y": 464.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.32,
+            "vez": 1
+          },
+          "x": 1025.88,
+          "y": 458.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.3825,
+            "vez": 1
+          },
+          "x": 981.25,
+          "y": 457.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.445,
+            "vez": 1
+          },
+          "x": 936.62,
+          "y": 460.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.5075,
+            "vez": 1
+          },
+          "x": 892.0,
+          "y": 468.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.57,
+            "vez": 1
+          },
+          "x": 847.38,
+          "y": 480.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.6325,
+            "vez": 1
+          },
+          "x": 802.75,
+          "y": 497.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.695,
+            "vez": 1
+          },
+          "x": 758.12,
+          "y": 518.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.7575,
+            "vez": 1
+          },
+          "x": 713.5,
+          "y": 544.05,
+          "duracao": 0.0617,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "boneca4-3",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 1178.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "uma roda depois",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não ninguém tirou",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.5,
+            "vez": 1
+          },
+          "x": 1106.88,
+          "y": 537.67,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.5625,
+            "vez": 1
+          },
+          "x": 1035.25,
+          "y": 519.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.625,
+            "vez": 1
+          },
+          "x": 963.62,
+          "y": 506.42,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.6875,
+            "vez": 1
+          },
+          "x": 892.0,
+          "y": 497.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.75,
+            "vez": 1
+          },
+          "x": 820.38,
+          "y": 493.17,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.8125,
+            "vez": 1
+          },
+          "x": 748.75,
+          "y": 493.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.875,
+            "vez": 1
+          },
+          "x": 677.12,
+          "y": 497.92,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma roda depois",
+            "offset": 0.9375,
+            "vez": 1
+          },
+          "x": 605.5,
+          "y": 507.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.48,
+            "vez": 1
+          },
+          "x": 709.25,
+          "y": 507.17,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.5425,
+            "vez": 1
+          },
+          "x": 813.0,
+          "y": 511.8,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.605,
+            "vez": 1
+          },
+          "x": 916.75,
+          "y": 520.92,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.6675,
+            "vez": 1
+          },
+          "x": 1020.5,
+          "y": 534.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.73,
+            "vez": 1
+          },
+          "x": 1124.25,
+          "y": 552.67,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.7925,
+            "vez": 1
+          },
+          "x": 1228.0,
+          "y": 575.3,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.855,
+            "vez": 1
+          },
+          "x": 1331.75,
+          "y": 602.42,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela espalhou",
+            "offset": 0.9175,
+            "vez": 1
+          },
+          "x": 1435.5,
+          "y": 634.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.48,
+            "vez": 1
+          },
+          "x": 1365.88,
+          "y": 607.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.5425,
+            "vez": 1
+          },
+          "x": 1296.25,
+          "y": 584.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.605,
+            "vez": 1
+          },
+          "x": 1226.62,
+          "y": 566.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.6675,
+            "vez": 1
+          },
+          "x": 1157.0,
+          "y": 553.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.73,
+            "vez": 1
+          },
+          "x": 1087.38,
+          "y": 544.05,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.7925,
+            "vez": 1
+          },
+          "x": 1017.75,
+          "y": 539.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.855,
+            "vez": 1
+          },
+          "x": 948.12,
+          "y": 539.55,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "fez um montinho",
+            "offset": 0.9175,
+            "vez": 1
+          },
+          "x": 878.5,
+          "y": 544.05,
+          "duracao": 0.0617,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "boneca1-4",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 785.5,
+      "y": 384.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "menos bonecas não",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o mesmo tanto pode",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "ninguém tirou e",
+          "offset": 0.1,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca2-4",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 950.5,
+      "y": 384.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "menos bonecas não",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o mesmo tanto pode",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "tirou e ninguém",
+          "offset": 0.2,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca3-4",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 713.5,
+      "y": 544.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "menos bonecas não",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o mesmo tanto pode",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "ninguém pôs",
+          "offset": 0.1,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca4-4",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 878.5,
+      "y": 544.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "menos bonecas não",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o mesmo tanto pode",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "pôs boneca",
+          "offset": 0.2,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca1-6",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 855.3,
+      "y": 679.63,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e como você mostra",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dá para apontar",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "boneca2-6",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 954.3,
+      "y": 679.63,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e como você mostra",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dá para apontar",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "boneca3-6",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 812.1,
+      "y": 775.63,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e como você mostra",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dá para apontar",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "boneca4-6",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 911.1,
+      "y": 775.63,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "de": {
+        "fala": "e como você mostra",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dá para apontar",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "linha1-mesa",
+      "arte": "faisca-mat-pares-linha-1",
+      "x": 438,
+      "y": 496,
+      "escala": 0.6,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha2-mesa",
+      "arte": "faisca-mat-pares-linha-2",
+      "x": 438,
+      "y": 496,
+      "escala": 0.6,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha3-mesa",
+      "arte": "faisca-mat-pares-linha-3",
+      "x": 438,
+      "y": 496,
+      "escala": 0.6,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha4-mesa",
+      "arte": "faisca-mat-pares-linha-4",
+      "x": 438,
+      "y": 496,
+      "escala": 0.6,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "cartao-roda-5",
+      "arte": "faisca-mat-pares-cartao-roda",
+      "x": 90,
+      "y": 200,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "o mesmo tanto pode",
+        "offset": -0.38,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e como você mostra",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-espalhadas-5",
+      "arte": "faisca-mat-pares-cartao-espalhadas",
+      "x": 690,
+      "y": 200,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "pode ficar de",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e como você mostra",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-montinho-5",
+      "arte": "faisca-mat-pares-cartao-montinho",
+      "x": 1290,
+      "y": 200,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "muitos jeitos",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e como você mostra",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-apontar-7",
+      "arte": "faisca-mat-pares-cartao-apontar",
+      "x": 90,
+      "y": 200,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "dá para apontar",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu fiz os pares",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-dedos-7",
+      "arte": "faisca-mat-pares-cartao-dedos",
+      "x": 690,
+      "y": 200,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "dá para contar",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu fiz os pares",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "cartao-falar-7",
+      "arte": "faisca-mat-pares-cartao-falar",
+      "x": 1290,
+      "y": 200,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "dá para falar",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu fiz os pares",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor1-10",
+      "arte": "faisca-mat-pares-flor",
+      "x": 130.0,
+      "y": 156.67,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "fila de flores",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor2-10",
+      "arte": "faisca-mat-pares-flor",
+      "x": 505.0,
+      "y": 156.67,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "fila de flores",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor3-10",
+      "arte": "faisca-mat-pares-flor",
+      "x": 880.0,
+      "y": 156.67,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "fila de flores",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor4-10",
+      "arte": "faisca-mat-pares-flor",
+      "x": 1255.0,
+      "y": 156.67,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "fila de flores",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor5-10",
+      "arte": "faisca-mat-pares-flor",
+      "x": 1630.0,
+      "y": 156.67,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "fila de flores",
+        "offset": 0.58,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor1-11",
+      "arte": "faisca-mat-pares-flor",
+      "x": 808,
+      "y": 256,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor2-11",
+      "arte": "faisca-mat-pares-flor",
+      "x": 1033,
+      "y": 256,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor3-11",
+      "arte": "faisca-mat-pares-flor",
+      "x": 1258,
+      "y": 256,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor4-11",
+      "arte": "faisca-mat-pares-flor",
+      "x": 1483,
+      "y": 256,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "flor5-11",
+      "arte": "faisca-mat-pares-flor",
+      "x": 1708,
+      "y": 256,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta1-10",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 746.67,
+      "y": 550.0,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "as borboletas estão",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta2-10",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 913.34,
+      "y": 513.33,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "as borboletas estão",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta3-10",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 1056.67,
+      "y": 610.0,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "as borboletas estão",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta4-10",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 823.33,
+      "y": 730.0,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "as borboletas estão",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta5-10",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 986.67,
+      "y": 753.33,
+      "escala": 1.6,
+      "entrada": "crescer",
+      "de": {
+        "fala": "as borboletas estão",
+        "offset": 0.58,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta1-11",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 1178,
+      "y": 492,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta2-11",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 1278,
+      "y": 470,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta3-11",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 1364,
+      "y": 528,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta4-11",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 1224,
+      "y": 600,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "borboleta5-11",
+      "arte": "faisca-mat-pares-borboleta",
+      "x": 1322,
+      "y": 614,
+      "escala": 0.96,
+      "entrada": "fixa",
+      "de": {
+        "fala": "mais flores do que",
+        "offset": 0,
+        "vez": 1
+      },
+      "frente": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "bem debinha",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 0.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1.08,
+      "centroX": 960,
+      "centroY": 560,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "debinha-crianca",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "fundo-parede",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -32.0,
+          "dy": -17.867,
+          "escala": 1.0333
+        }
+      ],
+      "ate": {
+        "fala": "olhe o que",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "debinha-crianca",
+      "zoom": 1.08,
+      "centroX": 960,
+      "centroY": 560,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "boneca1-3",
+            "boneca2-3",
+            "boneca3-3",
+            "boneca4-3",
+            "helena",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "fundo-parede",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -445.333,
+          "dy": -12.333,
+          "escala": 1.0333
+        }
+      ],
+      "de": {
+        "fala": "olhe o que",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma roda depois",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "superior",
+      "alvo": "fundo-close",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "boneca1-4",
+            "boneca2-4",
+            "boneca3-4",
+            "boneca4-4",
+            "helena",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "fundo-parede",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "uma roda depois",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não ninguém tirou",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "boneca3-4",
+      "zoom": 1.2,
+      "centroX": 960,
+      "centroY": 505,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "boneca1-3",
+            "boneca2-3",
+            "boneca3-3",
+            "boneca4-3",
+            "cartao-roda-5",
+            "cartao-espalhadas-5",
+            "cartao-montinho-5",
+            "helena",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "fundo-parede",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "não ninguém tirou",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o mesmo tanto pode",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "fundo-parede",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "boneca1-4",
+            "boneca2-4",
+            "boneca3-4",
+            "boneca4-4",
+            "boneca1-6",
+            "boneca2-6",
+            "boneca3-6",
+            "boneca4-6",
+            "helena",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "o mesmo tanto pode",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e como você mostra",
+        "offset": -0.08,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 500,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "cartao-roda-5",
+            "cartao-espalhadas-5",
+            "cartao-montinho-5",
+            "cartao-apontar-7",
+            "cartao-dedos-7",
+            "cartao-falar-7",
+            "debinha-crianca",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "fundo-parede",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -32.0,
+          "dy": -17.867,
+          "escala": 1.0333
+        }
+      ],
+      "de": {
+        "fala": "e como você mostra",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dá para apontar",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "fundo-parede",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "boneca1-6",
+            "boneca2-6",
+            "boneca3-6",
+            "boneca4-6",
+            "helena",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "dá para apontar",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu fiz os pares",
+        "offset": -0.08,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "debinha-crianca",
+      "zoom": 1.16,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "cartao-apontar-7",
+            "cartao-dedos-7",
+            "cartao-falar-7",
+            "helena",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "fundo-parede"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -445.333,
+          "dy": -12.333,
+          "escala": 1.0333
+        }
+      ],
+      "de": {
+        "fala": "eu fiz os pares",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "muito bem debinha",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 552,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-10",
+            "flor1-10",
+            "flor2-10",
+            "flor3-10",
+            "flor4-10",
+            "flor5-10",
+            "borboleta1-10",
+            "borboleta2-10",
+            "borboleta3-10",
+            "borboleta4-10",
+            "borboleta5-10",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "fundo-parede"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -352.0,
+          "dy": -17.867,
+          "escala": 1.0333
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 43.333,
+          "dy": 45.833,
+          "escala": 0.9167
+        }
+      ],
+      "de": {
+        "fala": "muito bem debinha",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora olhe esta",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "fundo-10",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-11",
+            "painel-11",
+            "flor1-11",
+            "flor2-11",
+            "flor3-11",
+            "flor4-11",
+            "flor5-11",
+            "borboleta1-11",
+            "borboleta2-11",
+            "borboleta3-11",
+            "borboleta4-11",
+            "borboleta5-11",
+            "helena",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "fundo-parede",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "agora olhe esta",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "fundo-10",
+            "flor1-10",
+            "flor2-10",
+            "flor3-10",
+            "flor4-10",
+            "flor5-10",
+            "borboleta1-10",
+            "borboleta2-10",
+            "borboleta3-10",
+            "borboleta4-10",
+            "borboleta5-10",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "fundo-parede",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -960.0,
+          "dy": 21.333,
+          "escala": 1.3333
+        }
+      ],
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.02,
+        "vez": 1
+      }
+    }
+  ]
+}

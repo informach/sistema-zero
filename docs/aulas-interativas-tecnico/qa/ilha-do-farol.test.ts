@@ -13,11 +13,9 @@ import {
 import { readManifestStudioProjectExamples } from '../../../packages/core/src/learning/studio-project-examples'
 import { ILHA_SCENE_GLB } from '../../../packages/studio/src/arte/ilha-farol-scene.generated'
 import { evaluateStudioSectionProject } from '../../../packages/studio/src/blockly/projectCheckAuthoring'
-import {
-  isCourseModelLibId,
-  knownCourseModels,
-} from '../../../packages/studio/src/core/courseModels'
+import { isCourseModelLibId } from '../../../packages/studio/src/core/courseModels'
 import { readGlbSummary } from '../../../packages/studio/src/core/glbSummary'
+import { knownCourseModels } from '../../../packages/studio/src/core/knownCourseModels'
 import { isBlockTypeAllowed } from '../../../packages/studio/src/core/levels'
 import { sanitizeProjectAssets } from '../../../packages/studio/src/core/projectAssets'
 import { SZIRInputSchema } from '../../../packages/studio/src/ir/schema'
@@ -37,7 +35,7 @@ import { ilhaChecks } from './ilha-do-farol-criterios'
 import { ILHA_PARTES, montarProjetoIlha } from './ilha-do-farol-projeto'
 import { extrairPartesElevenLabs } from './roteiro-elevenlabs'
 
-const dir = resolve(import.meta.dirname, '../../aulas-interativas/faisca/a-ilha-do-farol')
+const dir = resolve(import.meta.dirname, '../../aulas-interativas/arquivados/a-ilha-do-farol')
 
 /** Examina números ensinados, não coordenadas de layout do Blockly nem dados internos de GLB. */
 function numerosVisiveis(value: unknown): number[] {

@@ -114,8 +114,6 @@ const courseTreeSchema = z.object({
   audience: z.enum(['kids', 'adult']),
   modality: z.enum(['live', 'recorded']),
   status: z.literal('draft'),
-  careerSlot: z.null(),
-  journeyRole: z.literal('reward'),
   version: z.number().int().nonnegative(),
   modules: z
     .array(
@@ -219,7 +217,6 @@ export async function createEmptyPythonLesson(input: {
         modality: input.modality,
         level: 'avancado',
         track: '2d',
-        careerSlot: null,
         sequentialLock: false,
         videoBeforeActivity: false,
       },

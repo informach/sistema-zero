@@ -9,24 +9,26 @@ import { backToSection, isNavActive, NAV_ITEMS, navMatch } from '../src/componen
  */
 describe('backToSection', () => {
   const casos: Array<[string, string, string]> = [
-    ['/mural-dos-criadores', '/comunidade', 'Voltar à Comunidade'],
-    ['/clube-dos-criadores', '/comunidade', 'Voltar à Comunidade'],
-    ['/ranking', '/comunidade', 'Voltar à Comunidade'],
-    ['/recados', '/comunidade', 'Voltar à Comunidade'],
-    ['/recados/conversa-1', '/comunidade', 'Voltar à Comunidade'],
-    ['/crianca/perfil-1', '/comunidade', 'Voltar à Comunidade'],
+    ['/mural-dos-criadores', '/comunidade', 'Voltar para Comunidade'],
+    ['/clube-dos-criadores', '/comunidade', 'Voltar para Comunidade'],
+    ['/recados', '/comunidade', 'Voltar para Comunidade'],
+    ['/recados/conversa-1', '/comunidade', 'Voltar para Comunidade'],
+    ['/crianca/perfil-1', '/comunidade', 'Voltar para Comunidade'],
     ['/estudio', '/criar', 'Voltar para Criar'],
     ['/estudio/pro/projeto-1', '/criar', 'Voltar para Criar'],
     ['/pinta', '/criar', 'Voltar para Criar'],
     ['/pensa', '/criar', 'Voltar para Criar'],
     ['/molda', '/criar', 'Voltar para Criar'],
-    ['/quarto', '/perfil', 'Voltar ao Meu espaço'],
-    ['/meu-avatar', '/perfil', 'Voltar ao Meu espaço'],
-    ['/cursos/trilha/faisca', '/cursos', 'Voltar aos cursos'],
-    ['/cursos/desafio-do-primeiro-jogo', '/cursos', 'Voltar aos cursos'],
+    ['/quarto', '/perfil', 'Voltar para Meu espaço'],
+    ['/meu-avatar', '/perfil', 'Voltar para Meu espaço'],
+    // Trilhas por faixa (U1): os cursos abrem a partir das trilhas.
+    ['/trilhas/2f0edb77-053e-4ec2-9f9e-eb9d74a286a3', '/trilhas', 'Voltar para Aprender'],
+    ['/cursos/desafio-do-primeiro-jogo', '/trilhas', 'Voltar para Aprender'],
+    ['/atividades', '/trilhas', 'Voltar para Aprender'],
+    ['/bibliotecas/uma-biblioteca', '/trilhas', 'Voltar para Aprender'],
     // O "Como fazer" fica FORA das cinco seções (atalho no rodapé), mas a volta é pelo mapa.
-    ['/como-fazer/pinta-camada', '/como-fazer', 'Voltar ao Como fazer'],
-    ['/como-fazer/colecao/pinta', '/como-fazer', 'Voltar ao Como fazer'],
+    ['/como-fazer/pinta-camada', '/como-fazer', 'Voltar para Como fazer'],
+    ['/como-fazer/colecao/pinta', '/como-fazer', 'Voltar para Como fazer'],
   ]
 
   it.each(casos)('%s volta para %s', (rota, href, label) => {
@@ -45,12 +47,11 @@ describe('backToSection', () => {
   it('toda seção com página interna devolve a própria frase de voltar', () => {
     // O Início não tem páginas internas (a raiz só casa exata), então fica de fora.
     const secoes = NAV_ITEMS.filter((item) => item.href !== '/')
-    expect(secoes.length).toBe(6) // Cursos, Oficinas, Arquipélago, Criar, Comunidade, Meu espaço
+    expect(secoes.length).toBe(7) // Aprender, Oficinas, Arquipélago, Criar, Comunidade, Ranking, Meu espaço
     for (const item of secoes) {
-      expect(backToSection(`${item.href}/interna`)).toEqual({
-        href: item.href,
-        label: item.backLabel,
-      })
+      const volta = backToSection(`${item.href}/interna`)
+      expect(volta?.href).toBe(item.href)
+      expect(volta?.label).toStartWith('Voltar para ')
     }
   })
 
@@ -60,11 +61,9 @@ describe('backToSection', () => {
     // e a volta continuaria errada, em silêncio.
     const porHref = new Map(NAV_ITEMS.map((item) => [item.href, navMatch(item)]))
     expect(porHref.get('/criar')).toEqual(['/estudio', '/pinta', '/pensa', '/molda'])
-    expect(porHref.get('/comunidade')).toEqual([
-      '/mural-dos-criadores',
-      '/clube-dos-criadores',
-      '/ranking',
-    ])
+    expect(porHref.get('/comunidade')).toEqual(['/mural-dos-criadores', '/clube-dos-criadores'])
+    // O Ranking virou item do menu (trilhas por faixa, U1): é a página da própria parte, sem seta.
+    expect(backToSection('/ranking')).toBeNull()
     expect(porHref.get('/perfil')).toEqual(['/meu-avatar', '/quarto'])
     // A página da própria seção é um FILHO (o clique no grupo abre em vez de navegar),
     // mas não pode entrar no `match`: ela já acende pelo `href`.

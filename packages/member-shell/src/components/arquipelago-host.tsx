@@ -5,7 +5,6 @@ import {
   type ClubeDoJogo,
   type DesafioAberto,
   EnvioAoClubeSchema,
-  type ModuloDoArquipelago,
   type MoldeDaRotina,
   MoldeDeDesafioSchema,
   MoldeDoJogoDoMuralSchema,
@@ -16,15 +15,16 @@ import {
   PERCURSOS,
   type PedidoDeFerramenta,
   type Plataforma,
+  POSICOES_DA_JORNADA,
   type PublicoJogo,
-  posicaoDoPostoKids,
   QuartoSchema,
   type ResultadoDaFerramentaRotina,
   type ResultadoDeFerramenta,
   SituacaoDoClubeSchema,
   VERSAO_CONTRATO_PLATAFORMA,
 } from '@sistemazero/arquipelago-contracts'
-import { type AdultJourneyView, adultJourneyPosition } from '@sistemazero/core/journey'
+import type { ModuloDoArquipelago } from '@sistemazero/arquipelago-contracts/browser'
+import { type AgeBand, AgeBandSchema } from '@sistemazero/core/age-bands'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
 import { Component, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
 import { lerAparenciaDaConta, listarCriacoesQueCabem } from '../lib/arquipelago-aparencia'
@@ -171,6 +171,19 @@ export function pertenceAoPerfil(corpo: unknown, viewerId: string): boolean {
 }
 
 /** `null` é liberação total explícita; ausência ou resposta malformada não abre a oficina. */
+/**
+ * Trilhas por faixa (T8): a curadoria da caixa do Pinta que o app manda (o Pinta essencial da faixa).
+ * `null` = todas as ferramentas; formato estranho = indisponível.
+ */
+export function lerFerramentasPinta(
+  value: unknown,
+): { ok: true; allowTools: readonly string[] | null } | { ok: false } {
+  if (value === null || value === undefined) return { ok: true, allowTools: null }
+  if (!Array.isArray(value) || !value.every((item) => typeof item === 'string'))
+    return { ok: false }
+  return { ok: true, allowTools: value }
+}
+
 export function lerFerramentasMolda(
   value: unknown,
 ): { ok: true; access: MoldaToolAccess | null } | { ok: false } {
@@ -223,6 +236,7 @@ function lerStudioConfig(value: unknown, viewerId: string): ArquipelagoStudioCon
       'narrationEnabled',
       'voiceInputEnabled',
     ].every((key) => typeof c[key] === 'boolean') ||
+    (c.recordedSpeechAllowed !== undefined && typeof c.recordedSpeechAllowed !== 'boolean') ||
     !(c.aiCredits === null || (c.aiCredits && typeof c.aiCredits === 'object'))
   )
     return null
@@ -297,15 +311,10 @@ export function criarPlataformaDoArquipelago(opcoes: {
     lerAparencia: (id, sinal) => lerAparenciaDaConta(opcoes.perfil.id, id, sinal),
     listarCriacoesQueCabem: (molde, sinal) =>
       listarCriacoesQueCabem(opcoes.perfil.id, molde, sinal),
+    // Trilhas por faixa (T9): o jogo não depende mais da Jornada do Criador. É só da equipe e vê
+    // tudo aberto, então a posição é a máxima, sem ler nada.
     async lerJornada() {
-      const r = await json('/api/members/gamification/me')
-      const dados =
-        r.status === 200
-          ? (r.corpo as { level?: { slug?: string }; journey?: AdultJourneyView } | null)
-          : null
-      if (opcoes.publico === 'adulto')
-        return { posicao: adultJourneyPosition(dados?.journey)?.position ?? 1 }
-      return { posicao: posicaoDoPostoKids(dados?.level?.slug) }
+      return { posicao: POSICOES_DA_JORNADA }
     },
     async lerAvatar() {
       const r = await json('/api/members/avatar')
@@ -400,9 +409,12 @@ export function ArquipelagoHost(props: {
   const [minijogo, setMinijogo] = useState<string | null>(null)
   const [jogoDoMural, setJogoDoMural] = useState<string | null>(null)
   const [creation, setCreation] = useState<{
+    band: AgeBand | null
     ferramenta: 'pinta' | 'molda' | 'estudio'
     studioAvailable: boolean
     toolAccess: MoldaToolAccess | null
+    /** A caixa do Pinta (o Pinta essencial da faixa); `null` = todas. */
+    pintaAllowTools: readonly string[] | null
     studioConfig: ArquipelagoStudioConfig | null
     /** Aparência de um objeto (projeto azul): o Pinta e o Molda abrem com o molde. */
     objeto: PedidoDeObjeto | null
@@ -526,6 +538,13 @@ export function ArquipelagoHost(props: {
             ? lerFerramentasMolda((acesso.corpo as { toolAccess?: unknown } | null)?.toolAccess)
             : { ok: true as const, access: null }
         if (!tools.ok) return { situacao: 'indisponivel', motivo: 'em-breve' }
+        const pinta =
+          pedido.ferramenta === 'pinta'
+            ? lerFerramentasPinta(
+                (acesso.corpo as { pintaAllowTools?: unknown } | null)?.pintaAllowTools,
+              )
+            : { ok: true as const, allowTools: null }
+        if (!pinta.ok) return { situacao: 'indisponivel', motivo: 'em-breve' }
         const studioConfig =
           pedido.ferramenta === 'estudio'
             ? lerStudioConfig((acesso.corpo as { studioConfig?: unknown } | null)?.studioConfig, id)
@@ -536,8 +555,12 @@ export function ArquipelagoHost(props: {
         return await new Promise<ResultadoDeFerramenta>((resolve) => {
           pendente.current = resolve
           setCreation({
+            band: AgeBandSchema.nullable()
+              .catch(null)
+              .parse((acesso.corpo as { creatorBand?: unknown } | null)?.creatorBand),
             ferramenta,
             toolAccess: tools.access,
+            pintaAllowTools: pinta.allowTools,
             studioConfig,
             objeto,
             studioAvailable:
@@ -815,11 +838,13 @@ export function ArquipelagoHost(props: {
           <Suspense fallback={<Aviso ferramenta={creation.ferramenta} falhou={false} />}>
             <CreationDialog
               ferramenta={creation.ferramenta}
+              band={creation.band}
               viewerId={id}
               audience={publico === 'kids' ? 'kids' : 'adult'}
               studioAvailable={creation.studioAvailable}
               narrationEnabled={props.narrationEnabled ?? false}
               toolAccess={creation.toolAccess}
+              pintaAllowTools={creation.pintaAllowTools}
               studioConfig={creation.studioConfig}
               objeto={creation.objeto}
               onFinish={(criacaoId) => {

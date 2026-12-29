@@ -1,8 +1,11 @@
 import { compareContentFingerprints } from '../creations/content-fingerprint'
+import { isSkillList, type SkillId } from '../skills'
 import { isJavaScriptIdentifier } from '../studio/javascript-identifiers'
+import { type CenaVivaResultRule, isCenaVivaResultRule } from './cena-viva-result'
 import type { ChangedGamePositionRule, CollectionMemoryRule } from './collection-memory'
 import { type GameCausalityRule, isGameCausalityRule } from './game-causality'
 import { isInteractiveBlock, type LessonSection } from './index'
+import { type ObjectiveSymbol, projectObjectiveSymbols } from './objective-symbols'
 import { isPlatformAction, type PlatformAction } from './platform-action'
 import {
   EXECUTION_LIMITS,
@@ -67,6 +70,7 @@ export type SectionStructureRule =
   | CollectionMemoryRule
   | ChangedGamePositionRule
   | GameCausalityRule
+  | CenaVivaResultRule
   | { type: 'usesLoop' }
   | { type: 'declaresVariable'; name: string }
   | { type: 'definesFunction'; name: string }
@@ -98,6 +102,8 @@ export interface SectionJavaScriptProjectCheck {
    * objetivo é obrigatório para seguir (todos os objetivos anteriores a 18/10/2026).
    */
   optional?: true
+  /** As habilidades que o objetivo pratica (Mapa de habilidades; nunca vai à criança). */
+  skills?: SkillId[]
 }
 
 /**
@@ -158,9 +164,22 @@ export function projectObjectiveView(check: SectionProjectCheck): ProjectObjecti
   }
 }
 
+/**
+ * O objetivo dentro da aula, que leva também as figuras. Fica fora de `ProjectObjectiveView` porque o
+ * contrato do Arquipélago recusa campo a mais.
+ */
+export interface LessonObjectiveView extends ProjectObjectiveView {
+  symbols?: ObjectiveSymbol[]
+}
+
+export function lessonObjectiveView(check: SectionProjectCheck): LessonObjectiveView {
+  const symbols = check.programmingLanguage === 'python' ? [] : projectObjectiveSymbols(check.rule)
+  return { ...projectObjectiveView(check), ...(symbols.length ? { symbols } : {}) }
+}
+
 /** A conclusão como a criança a recebe: a mesma, com os objetivos trocados pela vista. */
 export type SectionCompletionView = Omit<SectionCompletion, 'projectChecks'> & {
-  projectChecks?: ProjectObjectiveView[]
+  projectChecks?: LessonObjectiveView[]
 }
 
 export function sectionCompletionView(completion: SectionCompletion): SectionCompletionView {
@@ -178,7 +197,7 @@ export function sectionCompletionView(completion: SectionCompletion): SectionCom
     ...(completion.platformAction ? { platformAction: completion.platformAction } : {}),
     ...(completion.submissionUpToDate ? { submissionUpToDate: completion.submissionUpToDate } : {}),
     ...(completion.projectChecks
-      ? { projectChecks: completion.projectChecks.map(projectObjectiveView) }
+      ? { projectChecks: completion.projectChecks.map(lessonObjectiveView) }
       : {}),
   }
 }
@@ -194,6 +213,12 @@ export function requiredProjectChecks<T extends { optional?: true }>(
 export interface ProjectObjectiveResult {
   id: string
   passed: boolean
+  /**
+   * O que o jogo mostrou no fim (`ExecutionObjectiveResult.observado`; no Python, o de
+   * `judgePythonProjectExecution`), só na RESPOSTA da verificação, para a coluna "Aconteceu" do
+   * Construtor. Não é guardado no progresso.
+   */
+  observado?: string
 }
 export type SectionProjectCheck = SectionJavaScriptProjectCheck | SectionPythonProjectCheck
 
@@ -247,6 +272,15 @@ export interface SectionPendingItem {
   text: string
 }
 
+/**
+ * Um passo da parte, feito ou por fazer: o caminho "o que falta para seguir" do Kids. O `blockId` é
+ * o bloco que pede o passo (num vídeo, é com ele que a aula mostra quanto a criança já viu).
+ */
+export interface SectionStep extends SectionPendingItem {
+  done: boolean
+  blockId?: string
+}
+
 export interface SectionProgressView {
   revision: string
   completed: number
@@ -260,6 +294,8 @@ export interface SectionProgressView {
     pending: string[]
     /** As mesmas frases, com o `kind`: é o que a faixa do rodapé lê. */
     pendingItems: SectionPendingItem[]
+    /** Tudo o que a parte pede, na ordem de fazer. Só na parte aberta que ainda não fechou. */
+    steps?: SectionStep[]
     /** O resultado de cada objetivo na última "Verificar esta parte" desta revisão. */
     objectives?: ProjectObjectiveResult[]
   }>
@@ -494,6 +530,7 @@ export function isSectionCompletion(v: unknown): v is SectionCompletion {
         (c.hint !== undefined &&
           !(typeof c.hint === 'string' && c.hint.length <= PROJECT_CHECK_HINT_MAX)) ||
         (c.optional !== undefined && c.optional !== true) ||
+        (c.skills !== undefined && !isSkillList(c.skills)) ||
         !record(c.rule)
       )
         return false
@@ -517,6 +554,8 @@ export function isSectionCompletion(v: unknown): v is SectionCompletion {
           )
         case 'gameCausality':
           return isGameCausalityRule(c.rule)
+        case 'cenaVivaResult':
+          return isCenaVivaResultRule(c.rule)
         case 'usesLoop':
           return true
         case 'usesBlock':
@@ -628,10 +667,13 @@ export function sectionCompletionIssues(
       if (content.kind === 'interactive') {
         // A cena traz a própria sessão; o jogo pronto traz os alvos encontrados
         // (evidência de participação, não prova antitrapaça). HTML livre ainda
-        // exige uma pergunta corrigida pelo servidor.
+        // exige uma pergunta corrigida pelo servidor. O jogo da Faísca é conferido no servidor
+        // rodada a rodada (a solução fica na revisão).
         const atividadeObservavel =
           isInteractiveBlock(content) &&
-          (content.activity.type === 'experimentation' || content.activity.type === 'project-play')
+          (content.activity.type === 'experimentation' ||
+            content.activity.type === 'project-play' ||
+            content.activity.type === 'faisca-game')
         if (!isInteractiveBlock(content) || (!atividadeObservavel && !content.checkpoint))
           add(
             'Use uma exploração nativa ou jogo pronto com objetivo observável, ou uma resposta corrigida no servidor.',
@@ -673,12 +715,15 @@ export function sectionCompletionIssues(
       } else if (
         content.kind === 'studio' ||
         content.kind === 'pinta' ||
-        content.kind === 'molda'
+        content.kind === 'molda' ||
+        content.kind === 'pensa'
       ) {
         if (content.purpose === 'experiment' || !['closing', 'delivery'].includes(s.intent))
           add(
             'A entrega obrigatória do projeto deve ficar em Entrega e compartilhamento ou no fechamento.',
           )
+      } else if (content.kind === 'conheca') {
+        add('O Conheça a aula nunca trava a parte: escolha outro critério de conclusão.')
       } else add('Use uma pergunta, desafio ou entrega como critério de conclusão.')
     }
     for (const requirement of c.materialItems ?? []) {
@@ -704,6 +749,7 @@ export function sectionCompletionIssues(
               : check.rule.type === 'collectionMemory' ||
                   check.rule.type === 'changedGamePosition' ||
                   check.rule.type === 'gameCausality' ||
+                  check.rule.type === 'cenaVivaResult' ||
                   check.rule.type === 'usesLoop' ||
                   check.rule.type === 'behavior' ||
                   check.rule.type === 'script'
@@ -750,12 +796,15 @@ export function sectionCompletionIssues(
       add('A verificação de projeto precisa de um Estúdio incorporado nesta parte.')
     if (c.submissionUpToDate && !submissionUpToDateWorkspace(sections, blocks, s.id))
       add(
-        'O envio em dia precisa de um Estúdio, Pinta ou Molda incorporado nesta parte, já entregue numa seção de entrega anterior.',
+        'O envio em dia precisa de um Estúdio, Pinta, Molda ou Pensa incorporado nesta parte, já entregue numa seção de entrega anterior.',
       )
     for (const b of blocks) {
       if (!s.blockIds.includes(b.id) || !record(b.content)) continue
       if (
-        (b.content.kind === 'studio' || b.content.kind === 'pinta' || b.content.kind === 'molda') &&
+        (b.content.kind === 'studio' ||
+          b.content.kind === 'pinta' ||
+          b.content.kind === 'molda' ||
+          b.content.kind === 'pensa') &&
         b.content.purpose !== 'experiment' &&
         !isFinalProjectSection(sections, s.id)
       )
@@ -768,7 +817,7 @@ export function sectionCompletionIssues(
 }
 
 /**
- * O espaço de trabalho que o "envio em dia" confere: um Estúdio, Pinta ou Molda incorporado (não a
+ * O espaço de trabalho que o "envio em dia" confere: um Estúdio, Pinta, Molda ou Pensa incorporado (não a
  * galeria, que entrega trabalhos de fora da aula) cuja seção DONA é a de entrega do projeto e vem
  * antes desta (ou é esta). Sem isso não há envio a conferir, e a parte nunca fecharia.
  */
@@ -786,7 +835,8 @@ export function submissionUpToDateWorkspace(
     !record(block.content) ||
     (block.content.kind !== 'studio' &&
       block.content.kind !== 'pinta' &&
-      block.content.kind !== 'molda') ||
+      block.content.kind !== 'molda' &&
+      block.content.kind !== 'pensa') ||
     block.content.gallery ||
     block.content.purpose === 'experiment'
   )
@@ -798,7 +848,7 @@ export function submissionUpToDateWorkspace(
 }
 
 /** Os blocos incorporados com entrega ao professor (o "envio em dia" e a trava da conclusão). */
-export type SubmissionWorkspaceKind = 'studio' | 'pinta' | 'molda'
+export type SubmissionWorkspaceKind = 'studio' | 'pinta' | 'molda' | 'pensa'
 
 /** A comparação do "envio em dia", pura: o members só junta os dois lados e pergunta aqui. */
 export type SubmissionFreshness = 'missing' | 'outdated' | 'fresh'
@@ -850,6 +900,8 @@ export function sectionProgressView(
     freeOrder?: boolean
     /** O último resultado de cada objetivo por seção (só os da revisão atual). */
     objectiveResults?: ReadonlyMap<string, readonly ProjectObjectiveResult[]>
+    /** Os passos de cada parte, feitos e por fazer. */
+    steps?: ReadonlyMap<string, readonly SectionStep[]>
   } = {},
 ): SectionProgressView {
   let available = true
@@ -881,12 +933,14 @@ export function sectionProgressView(
               typeof item === 'string' ? { kind: 'other', text: item } : item,
             ),
           )
+    const passos = status === 'available' ? options.steps?.get(s.id) : undefined
     return {
       id: s.id,
       title: s.title,
       status,
       pending: itens.map((item) => item.text),
       pendingItems: itens,
+      ...(passos?.length ? { steps: [...passos] } : {}),
       ...(status === 'locked' ? {} : objetivos(s.id)),
     }
   })

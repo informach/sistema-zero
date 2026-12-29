@@ -18,14 +18,17 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiSend } from '../lib/api'
 import { cn } from '../lib/cn'
 import { renderMarkdown } from '../lib/markdown'
+import { PendingLearningOperation } from '../lib/pending-learning-operation'
 import type { QuizAttemptResultView, QuizBlock, QuizStateView } from '../lib/types'
 import { useLessonPlayer } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
 import { PredictionQuiz } from './prediction-quiz'
+import { VoiceInputButton } from './voice-input/voice-input-button'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 interface Props {
   blockId: string
+  blockRevision?: string
   content: QuizBlock
   /** Estado das tentativas vindo do GET da aula (hidrata score/cooldown). */
   quizState: QuizStateView | null
@@ -48,19 +51,21 @@ export function QuizBlockView(props: Props) {
     <ClassicQuizBlockView {...props} />
   )
 }
-function ClassicQuizBlockView({ blockId, content, quizState }: Props) {
+function ClassicQuizBlockView({ blockId, blockRevision, content, quizState }: Props) {
   const player = useLessonPlayer()
   return (
     <QuizSession
       key={`${player?.viewerId ?? 'preview'}:${player?.lessonId ?? ''}:${blockId}:${JSON.stringify(content)}`}
       blockId={blockId}
+      blockRevision={blockRevision}
       content={content}
       quizState={quizState}
     />
   )
 }
 
-function QuizSession({ blockId, content, quizState }: Props) {
+function QuizSession({ blockId, blockRevision, content, quizState }: Props) {
+  const operation = useRef(new PendingLearningOperation())
   const player = useLessonPlayer()
   const rehearsal = useLessonPreview()
   const [answers, setAnswers] = useState<Record<string, string>>({})
@@ -69,6 +74,10 @@ function QuizSession({ blockId, content, quizState }: Props) {
   const [error, setError] = useState<string | null>(null)
   // Cooldown vindo do 429 de corrida (a pré-checagem passou, o save atômico perdeu).
   const [cooldownUntil, setCooldownUntil] = useState<string | null>(null)
+  // "Explique em uma frase (por escrito ou falando)" (proposta visual do Arquiteto, 11/12/2026):
+  // vai com a tentativa e fica fora da nota. Só no Arquiteto e só na aula de verdade.
+  const explica = player?.creatorBand === 'arquiteto' && !rehearsal
+  const [explicacao, setExplicacao] = useState('')
 
   const questions = content.questions ?? []
   const draftKey = player ? `sz:quiz-draft:${player.viewerId}:${player.lessonId}:${blockId}` : null
@@ -157,12 +166,21 @@ function QuizSession({ blockId, content, quizState }: Props) {
         })
         return
       }
+      const command = operation.current.capture(
+        `${player.viewerId}:${player.lessonId}:${blockId}`,
+        {
+          revision: blockRevision,
+          answers: body,
+          ...(explica && explicacao.trim() ? { explanation: explicacao.trim().slice(0, 600) } : {}),
+        },
+      )
       const res = await apiSend<QuizAttemptResultView>(
         `/api/members/lessons/${encodeURIComponent(player?.lessonId ?? '')}/blocks/${encodeURIComponent(blockId)}/quiz-attempts`,
         'POST',
-        { answers: body },
+        command,
         { 'x-sz-viewer': player.viewerId ?? '' },
       )
+      operation.current.confirmed(command.operationId)
       setResult(res)
       if (res.passed) {
         // Aprovado destrava o "Concluir aula" (gate do backend) → re-render da página.
@@ -173,6 +191,10 @@ function QuizSession({ blockId, content, quizState }: Props) {
       if (apiErr?.code === 'QUIZ_COOLDOWN') {
         if (apiErr.retryAvailableAt) setCooldownUntil(apiErr.retryAvailableAt)
         setError('Aguarde o tempo de espera para refazer o quiz.')
+      } else if (apiErr?.code === 'LEARNING_CONFLICT') {
+        setError(
+          'Esta revisão mudou. Atualize a página e inicie uma nova tentativa com as perguntas atuais.',
+        )
       } else {
         setError(
           !player && err instanceof Error
@@ -304,6 +326,32 @@ function QuizSession({ blockId, content, quizState }: Props) {
         )
       })}
 
+      {explica && !passed ? (
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`${blockId}-explica`} className="font-semibold text-sm">
+            Explique em uma frase (por escrito ou falando)
+          </label>
+          <textarea
+            id={`${blockId}-explica`}
+            value={explicacao}
+            maxLength={600}
+            rows={2}
+            disabled={formDisabled}
+            onChange={(event) => setExplicacao(event.target.value)}
+            className="rounded-lg border bg-background px-3 py-2 text-sm"
+          />
+          <VoiceInputButton
+            viewerId={player?.viewerId ?? null}
+            context="Explicar a escolha no quiz da aula"
+            value={explicacao}
+            maxLength={600}
+            textareaId={`${blockId}-explica`}
+            disabled={formDisabled}
+            onChange={setExplicacao}
+            onSpoken={() => undefined}
+          />
+        </div>
+      ) : null}
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {result && !result.passed && result.questions.some((q) => q.correct) && (
         <p className="text-sm text-muted-foreground">

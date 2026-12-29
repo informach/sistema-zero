@@ -1,5 +1,6 @@
 import { and, eq, inArray, or } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
+import { courseInAudience } from './course-audience.sql'
 import type { Database } from './db'
 import { courses, xpEvents } from './schema'
 
@@ -14,11 +15,15 @@ export function studioGrantCompletionMatchesCourse() {
   )
 }
 
-/** Archived courses remain accessible to enrolled learners and still teach their blocks. */
+/**
+ * Archived courses remain accessible to enrolled learners and still teach their blocks. Jornada
+ * única (J7): o adulto que conclui o curso canônico da Jornada (público Kids) também recebe os
+ * blocos dele (o XP do adulto já fica no público `adult`).
+ */
 export function studioGrantSourceInAudience(audience: CourseAudience) {
   return and(
     eq(courses.id, xpEvents.sourceId),
-    eq(courses.audience, audience),
+    courseInAudience(audience),
     inArray(courses.status, ['published', 'archived']),
     studioGrantCompletionMatchesCourse(),
   )

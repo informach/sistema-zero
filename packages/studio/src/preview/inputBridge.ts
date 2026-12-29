@@ -17,12 +17,18 @@ export function buildInputRuntime(): string {
 }
 
 /** Runtime do preview: entrada compartilhada + controles do player/host. */
-export function buildInputBridgeRuntime(parentOrigin?: string): string {
-  return buildInputRuntimeSource(true, parentOrigin)
+export function buildInputBridgeRuntime(parentOrigin?: string, projectId?: string): string {
+  return buildInputRuntimeSource(true, parentOrigin, projectId)
 }
 
-function buildInputRuntimeSource(includePreviewControls: boolean, parentOrigin?: string): string {
-  const previewControls = includePreviewControls ? buildPreviewControlsRuntime(parentOrigin) : ''
+function buildInputRuntimeSource(
+  includePreviewControls: boolean,
+  parentOrigin?: string,
+  projectId?: string,
+): string {
+  const previewControls = includePreviewControls
+    ? buildPreviewControlsRuntime(parentOrigin, projectId)
+    : ''
   return `(function () {
   var pressed = Object.create(null);
   window.addEventListener('keydown', function (e) { pressed[e.key] = true; pressed[e.code] = true; });
@@ -103,8 +109,18 @@ function buildInputRuntimeSource(includePreviewControls: boolean, parentOrigin?:
     // O evento sabe em qual tela aconteceu. Isso é essencial quando a página
     // tem mais de um canvas: usamos esse alvo e o tornamos a tela ativa; sem um
     // alvo Canvas, o primeiro canvas do DOM continua sendo o fallback estável.
-    var target = e && e.target;
-    var eventCanvas = target && typeof target.getContext === 'function' ? target : null;
+    // No Firefox, um evento vindo de outro compartimento (uma extensão do navegador que roda em
+    // todos os quadros) lança "Permission denied to access property target" só de ler o alvo.
+    // Esse evento não é do jogo: sem alvo, o primeiro canvas continua valendo.
+    // Um evento externo também pode bloquear só uma coordenada. Leia as duas antes
+    // de trocar a tela ativa ou alterar o estado do último toque válido.
+    var x, y;
+    try { x = e.clientX || 0; y = e.clientY || 0; } catch (err) { return false; }
+    var eventCanvas = null;
+    try {
+      var target = e && e.target;
+      eventCanvas = target && typeof target.getContext === 'function' ? target : null;
+    } catch (err) { eventCanvas = null; }
     if (eventCanvas) canvasEl = eventCanvas;
     var c = eventCanvas || getCanvas();
     var rect = c && c.getBoundingClientRect ? c.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
@@ -112,13 +128,14 @@ function buildInputRuntimeSource(includePreviewControls: boolean, parentOrigin?:
     // diferente da resolução, ex.: canvas que preenche a janela).
     var sx = c && rect.width ? c.width / rect.width : 1;
     var sy = c && rect.height ? c.height / rect.height : 1;
-    input.x = ((e.clientX || 0) - rect.left) * sx;
-    input.y = ((e.clientY || 0) - rect.top) * sy;
+    input.x = (x - rect.left) * sx;
+    input.y = (y - rect.top) * sy;
+    return true;
   }
   // passive: true — nunca chamamos preventDefault aqui, então avisamos o navegador
   // (scroll/zoom não bloqueiam, listener mais leve no hot-path do pointermove).
   window.addEventListener('pointermove', at, { passive: true });
-  window.addEventListener('pointerdown', function (e) { at(e); input.down = true; }, { passive: true });
+  window.addEventListener('pointerdown', function (e) { if (at(e)) input.down = true; }, { passive: true });
   window.addEventListener('pointerup', function () { input.down = false; }, { passive: true });
   window.addEventListener('pointercancel', function () { input.down = false; }, { passive: true });
 ${previewControls}
@@ -130,10 +147,18 @@ ${previewControls}
  * Controles exclusivos do iframe/player. São inseridos DENTRO do mesmo IIFE do
  * runtime para reutilizar `input` e `getCanvas`, mas ficam fora do site exportado.
  */
-function buildPreviewControlsRuntime(parentOrigin?: string): string {
+function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string): string {
   return `
   var _szReportOrigin = ${JSON.stringify(parentOrigin ?? null)};
+  var _szReportProject = ${JSON.stringify(projectId ?? null)};
   var _szInteractionReported = false;
+  // A última entrada REAL (toque, clique ou tecla da criança): o código do projeto não forja
+  // isTrusted. Os pedidos do palco da Cena Viva só valem logo depois de uma.
+  var _szLastTrustedInput = 0;
+  function noteTrustedInput(e) { if (e.isTrusted === true) _szLastTrustedInput = Date.now(); }
+  window.addEventListener('pointerdown', noteTrustedInput, { capture: true, passive: true });
+  window.addEventListener('pointerup', noteTrustedInput, { capture: true, passive: true });
+  window.addEventListener('keydown', noteTrustedInput, { capture: true, passive: true });
   function reportInteraction(e) {
     if (!_szReportOrigin || _szInteractionReported || e.isTrusted !== true) return;
     _szInteractionReported = true;
@@ -150,6 +175,55 @@ function buildPreviewControlsRuntime(parentOrigin?: string): string {
   window.__szReportGroupClick = function (x, y) {
     if (!_szReportOrigin || !isFinite(x) || !isFinite(y)) return;
     window.parent.postMessage({ type: 'sz:g2d:group-click', x: x, y: y }, _szReportOrigin);
+  };
+  // Jogo de Treino: cada rodada jogada vira um aviso para quem hospeda (o player de atividades
+  // conta "jogou" sem a criança declarar). Só números e booleanos atravessam.
+  window.__szReportRound = function (info) {
+    if (!_szReportOrigin || !info) return;
+    window.parent.postMessage({
+      type: 'sz:round-played',
+      round: Number(info.round) || 0,
+      total: Number(info.total) || 0,
+      correct: info.correct === true,
+      firstTry: info.firstTry === true
+    }, _szReportOrigin);
+  };
+  // Cena Viva: o palco pede ao Estúdio o que é do projeto (a casa onde um personagem começa, o
+  // escolhido, a cena do começo) e avisa Rodar e Parar. Só nomes de ator ou de cena e números de
+  // casa atravessam; o Estúdio confere de novo e aplica. Trazer arte do Pinta ou do Molda é do
+  // painel do Estúdio (desde 15/12/2026): o documento do jogo não abre janelas.
+  var _szCenaName = /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/;
+  window.__szCenaVivaReport = function (info) {
+    if (!_szReportOrigin || !info || Date.now() - _szLastTrustedInput > 1500) return;
+    var acao = info.acao, out = { type: 'sz:cena-viva', projectId: _szReportProject, acao: acao };
+    if (acao === 'placar') {
+      // A aula usa o número só para orientar o aluno. O placar não concede progresso.
+      if (!Number.isSafeInteger(info.estrelas) || info.estrelas < 0) return;
+      window.parent.postMessage({ type: 'sz:cena-viva-placar', estrelas: info.estrelas }, _szReportOrigin);
+      return;
+    }
+    if (acao === 'casa') {
+      if (!_szCenaName.test(String(info.quem)) || [0, 1, 2, 3, 4, 5].indexOf(info.coluna) < 0 || [0, 1, 2, 3].indexOf(info.linha) < 0) return;
+      out.quem = info.quem; out.coluna = info.coluna; out.linha = info.linha;
+    } else if (acao === 'escolhido') {
+      if (!_szCenaName.test(String(info.quem))) return;
+      out.quem = info.quem;
+    } else if (acao === 'inicio') {
+      if (!_szCenaName.test(String(info.cena))) return;
+      out.cena = info.cena;
+    } else if (acao !== 'rodar' && acao !== 'parar') return;
+    window.parent.postMessage(out, _szReportOrigin);
+  };
+  // Cena Viva no jeito do Explorador: as linhas do script.js que rodam agora (o Estúdio acende o
+  // bloco de cada uma). Só números inteiros atravessam; o Estúdio confere de novo.
+  window.__szCenaVivaPassos = function (lines) {
+    if (!_szReportOrigin || !Array.isArray(lines)) return;
+    var out = [];
+    for (var i = 0; i < lines.length && out.length < 8; i++) {
+      var n = lines[i];
+      if (typeof n === 'number' && n % 1 === 0 && n > 0 && n <= 10000000) out.push(n);
+    }
+    window.parent.postMessage({ type: 'sz:cena-viva-passos', projectId: _szReportProject, linhas: out }, _szReportOrigin);
   };
   var _szGameReadyReported = false;
   window.__szReportGameReady = function () {
@@ -228,6 +302,8 @@ function buildPreviewControlsRuntime(parentOrigin?: string): string {
     var d = e.data;
     if (!d || d.type !== 'sz:audio') return;
     _muted = !!d.muted;
+    // A Cena Viva consulta o estado antes de criar ou retomar o contexto no toque.
+    window.__szAudioMuted = _muted;
     _audioInstances = _audioInstances.filter(function (ctx) {
       if (ctx.state !== 'closed') return true;
       _audioSuspendedByHost.delete(ctx);

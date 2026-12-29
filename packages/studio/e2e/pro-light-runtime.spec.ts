@@ -48,7 +48,9 @@ test('monta no navegador com ES modules de verdade, sem chamar o servidor', asyn
     { timeout: 30_000 },
   )
   // O CSS importado pelo código vem depois da folha do index.html, como no Vite.
-  await expect(saida).toHaveAttribute('data-cor', 'rgb(4, 5, 6)')
+  // Confira a cor no quadro já renderizado. No Firefox a primeira leitura no módulo pode
+  // vir vazia antes do primeiro layout, e guardar essa leitura impede a espera do Playwright.
+  await expect(saida).toHaveCSS('color', 'rgb(4, 5, 6)')
   // A política do documento é a do servidor: nada de rede.
   expect(
     await preview.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'),

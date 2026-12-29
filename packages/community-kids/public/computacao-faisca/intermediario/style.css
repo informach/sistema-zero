@@ -1,0 +1,439 @@
+/* Computação da Faísca, intermediário: o palco da música, a campainha, os aparelhos, o cantinho e a caixa
+   de recados. As peças de tocar e o plano vêm do `../pecas.css`. */
+
+/* ── O palco da música ── */
+.cena:has(> .partitura) {
+  container-type: inline-size;
+}
+.partitura {
+  position: absolute;
+  top: 39%;
+  left: 7%;
+  display: flex;
+  justify-content: center;
+  gap: 2cqw;
+  width: 86%;
+  border-radius: 4cqw;
+}
+/* Com o Modelo embaixo, as figuras sobem. */
+.cena:has(> .modelo) > .partitura {
+  top: 32%;
+}
+.nota {
+  position: relative;
+  display: grid;
+  width: 18cqw;
+  aspect-ratio: 1;
+  padding: 1.6cqw;
+  place-items: center;
+  border-radius: 3.4cqw;
+  background: #fff;
+  box-shadow: 0 1cqw #a4a0ea;
+  color: var(--sz-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 10cqw;
+  line-height: 1;
+}
+.nota:nth-child(2):not(:last-child) {
+  margin-right: 3cqw;
+}
+.nota:nth-child(2):last-child,
+.nota:has(+ .nota:last-child):first-child {
+  width: 23cqw;
+}
+.nota > .pic {
+  width: 100%;
+}
+.luzes > .nota {
+  border-radius: 50%;
+  box-shadow: 0 0.7cqw #ffab3e;
+}
+button.nota {
+  border: 0;
+  cursor: pointer;
+  box-shadow:
+    0 1.2cqw #987ce2,
+    0 0 0 0.6cqw #fff;
+}
+.nota.buraco {
+  outline: 0.9cqw dashed #6b7a96;
+  outline-offset: -0.9cqw;
+  background: #e9eef6;
+}
+.nota.buraco.guia {
+  outline-color: #b98100;
+  background: #fff3c4;
+}
+.nota:is(.marcada, .agora, .acesa) {
+  outline: none;
+  background: #fff7bb;
+  box-shadow:
+    0 0 0 0.8cqw var(--kz-amarelo),
+    0 0 5cqw #fff28b;
+}
+.nota.agora {
+  translate: 0 -1.5cqw;
+  scale: 1.08;
+}
+.nota.errada {
+  outline: 0.9cqw solid var(--kz-laranja);
+  outline-offset: 0.9cqw;
+}
+.modelo {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  gap: 0.4em;
+  min-height: 2.5rem;
+  padding: 0.2em 1em;
+  border-radius: 999px;
+  font-size: clamp(1rem, 4cqw, var(--fx-texto));
+  translate: -50% 0;
+}
+.modelo > .ic {
+  fill: currentColor;
+}
+
+/* ── O par que volta ── */
+.voltas {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: var(--sz-ink);
+  color: #fff;
+  font-size: var(--fx-texto);
+  line-height: 1;
+}
+.voltas > .ic {
+  width: 1.2em;
+  height: 1.2em;
+}
+.par {
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: calc(var(--fx-raio) * 1.15);
+}
+.par > .pic {
+  width: 6rem;
+}
+.marcados {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.marcados > .pic {
+  width: 6rem;
+}
+.marcados > b {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border: 4px dashed #6b7a96;
+  border-radius: 50%;
+  background: #e9eef6;
+  color: #46536e;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+}
+.marcados > .feita {
+  border-style: solid;
+  border-color: var(--kz-verde);
+  background: var(--kz-verde);
+  color: #fff;
+}
+.lado {
+  position: relative;
+}
+.fita {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  border-radius: var(--fx-raio-carta);
+  background: #e9eef6;
+}
+.fita > span {
+  width: 20%;
+  padding: 0.4rem;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+}
+
+/* ── A campainha: na parede ou na tela do celular ── */
+.campainha,
+.telinha,
+.visor {
+  border-radius: var(--fx-raio-carta);
+  background: #26365b;
+}
+.campainha {
+  position: absolute;
+  top: 47%;
+  left: 54%;
+  width: 37%;
+  padding: 2%;
+}
+.campainha > .opcoes {
+  gap: 0.5rem;
+}
+.campainha .peca {
+  gap: 0.2rem;
+  min-height: 0;
+  padding: 0.5rem 0.2rem;
+}
+.campainha .peca > .pic {
+  width: 60%;
+  height: auto;
+}
+.telinha {
+  padding: 1.75rem 1.25rem;
+  border: 0.6rem solid #26365b;
+  background: #a7e6ff;
+}
+
+/* ── O tablet e o computador ── */
+.maquinas {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 1.6);
+  width: 100%;
+  zoom: var(--fit, 1);
+}
+.maquina {
+  display: grid;
+  flex: 0 1 34rem;
+  gap: 0.75rem;
+  justify-items: center;
+  min-width: 0;
+}
+.nome {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 900;
+  font-size: var(--fx-letra);
+}
+.nome.tocou {
+  color: var(--kz-certo-texto);
+}
+.visor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  height: 17rem;
+  padding: 1.25rem;
+  border: 0.6rem solid #26365b;
+  background: #a7e6ff;
+}
+.visor.soa {
+  background: #fff4ae;
+}
+.keys > .visor {
+  width: 80%;
+  height: 9.5rem;
+  padding: 0;
+}
+.monitor {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #24466b;
+}
+.monitor > * {
+  width: auto;
+  height: 7rem;
+}
+.teclado {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.75rem 1rem;
+  border-radius: var(--fx-raio);
+  background: #b8cde0;
+}
+.teclado > .peca {
+  flex-direction: row;
+  max-width: none;
+  min-height: 5rem;
+  padding: 0.4rem;
+}
+.teclado > .peca > .pic {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+
+/* ── A pausa ── */
+.pausa {
+  max-width: 15rem;
+}
+.pausa > .painting {
+  border-radius: var(--fx-raio);
+}
+
+/* ── O recado ── */
+.caixa {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fx-raio-carta);
+  background: none;
+  cursor: pointer;
+}
+.caixa > span {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  background: var(--sz-ink);
+  color: #fff;
+  font-weight: 900;
+  font-size: var(--fx-letra);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.recibo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--fx-raio-carta);
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+.recibo > .pic {
+  width: 6.5rem;
+}
+.recibo > .ic {
+  width: 3.5rem;
+  height: 3.5rem;
+  stroke-width: 3.4;
+}
+.combinados {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.8);
+}
+.pedido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 900;
+  font-size: var(--fx-letra-g);
+}
+.pedido > .pic {
+  width: 4.5rem;
+}
+.combinado {
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: calc(var(--fx-raio) * 1.15);
+}
+.combinado > .pic,
+.combinado > span {
+  width: 5rem;
+}
+.combinado > span {
+  border-radius: var(--fx-raio);
+}
+/* O combinado do convite que a criança guardou. */
+.deste > .pic {
+  border-radius: var(--fx-raio);
+  background: #ffe9a8;
+}
+.combinado > .ic {
+  color: var(--kz-azul);
+}
+
+/* No tablet em pé os dois combinados ficam lado a lado, para o plano caber embaixo. */
+@media (max-aspect-ratio: 1 / 1) and (width >= 40rem) {
+  .arena > .mesa:not(.so) > .cena:has(> .combinados) {
+    width: 100%;
+  }
+  .combinados {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pedido {
+    grid-column: 1 / -1;
+  }
+  .combinado > .pic,
+  .combinado > span {
+    width: 4rem;
+  }
+}
+/* No celular a cena é estreita: o que está escrito nela não passa do cartão. */
+@media (width < 40rem) {
+  .campainha {
+    top: 40%;
+    left: 50%;
+    width: 46%;
+  }
+  .campainha .peca {
+    padding: 0.25rem 0.1rem;
+    font-size: 0.875rem;
+  }
+  .telinha {
+    padding: 1rem 0.6rem;
+    border-width: 0.4rem;
+  }
+  .maquinas {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  .maquina {
+    flex: none;
+    width: 100%;
+  }
+  .visor {
+    height: 11rem;
+    padding: 0.6rem;
+    border-width: 0.4rem;
+  }
+  .par {
+    gap: 0.6rem;
+    padding: 0.6rem;
+  }
+  .par > .pic,
+  .marcados > .pic {
+    width: 4rem;
+  }
+  .marcados > b {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .combinado {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .combinado > .pic,
+  .combinado > span {
+    width: 3.5rem;
+  }
+  .recibo > .pic {
+    width: 5rem;
+  }
+}

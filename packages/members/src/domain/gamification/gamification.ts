@@ -219,7 +219,26 @@ export function pensaProjectBadgeSlugs(projectsCompleted: number): BadgeSlug[] {
   return slugs
 }
 
-/** Badges de participação no Desafio do mês (ledger `challenge_entry` — 1 marco/mês). */
+/**
+ * Trilhas por faixa (G2): trilhas completas (ledger `track_complete`, uma por trilha) — a 1ª e a 3ª.
+ */
+export function trackBadgeSlugs(completedTracks: number): BadgeSlug[] {
+  const slugs: BadgeSlug[] = []
+  if (completedTracks >= 1) slugs.push('track-complete')
+  if (completedTracks >= 3) slugs.push('track-complete-3')
+  return slugs
+}
+
+/** Trilhas por faixa (G2): "Foi além", itens feitos como desafio (ledger `challenge_bonus`). */
+export function wentBeyondBadgeSlugs(challenges: number): BadgeSlug[] {
+  const slugs: BadgeSlug[] = []
+  if (challenges >= 1) slugs.push('went-beyond')
+  if (challenges >= 3) slugs.push('went-beyond-3')
+  if (challenges >= 10) slugs.push('went-beyond-10')
+  return slugs
+}
+
+/** Badges de participação no Tema do mês (ledger `challenge_entry` — 1 marco/mês). */
 export function challengeBadgeSlugs(entries: number): BadgeSlug[] {
   const slugs: BadgeSlug[] = []
   if (entries >= 1) slugs.push('challenge-first')

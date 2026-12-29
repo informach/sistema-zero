@@ -34,23 +34,24 @@ import {
   moradaHeightAdjustable,
   nearestSmallMoradaPiece,
 } from './morada-editor-model'
-import { ROOM_ZOOM_MAX, ROOM_ZOOM_STEP, type RoomZoomRequest } from './room-zoom'
+import { nextRoomTurn, ROOM_ZOOM_MAX, ROOM_ZOOM_STEP, type RoomZoomRequest } from './room-zoom'
 import { useReducedMotion } from './use-reduced-motion'
 
 /**
- * A câmera ortográfica encaixa o quarto no espaço que ele tem (a mesma conta do
- * `useResponsiveZoom`) e guarda o zoom da criança POR CIMA do encaixe: redimensionar a janela
+ * A câmera ortográfica encaixa o quarto no espaço que ele tem e guarda o zoom da criança POR CIMA do encaixe: redimensionar a janela
  * ou abrir o menu reencaixa sem perder o zoom. A rodinha e o gesto de pinça são do
  * OrbitControls (limitados entre o encaixe e `ROOM_ZOOM_MAX`); os botões chegam por `request`.
  * Desde 01/12/2026 o pedido pode trazer um `target` (o centro da vista vai até ele: a peça
  * escolhida nos botões, a peça pequena na lupa `focus`).
  */
 function RoomCameraRig({
+  kids,
   size,
   origin,
   request,
   onZoomChange,
 }: {
+  kids: boolean
   size: [number, number]
   origin: MoradaVector
   request?: RoomZoomRequest | null
@@ -65,6 +66,7 @@ function RoomCameraRig({
     target: Vector3
     update(): void
     reset(): void
+    getAzimuthalAngle(): number
     addEventListener(type: 'change', fn: () => void): void
     removeEventListener(type: 'change', fn: () => void): void
   } | null
@@ -75,16 +77,41 @@ function RoomCameraRig({
   notify.current = onZoomChange
   const worldW = (size[0] + size[1]) * 0.9
   const worldH = (size[0] + size[1]) * 0.7
+  const canvas = useThree((s) => s.gl.domElement)
   useEffect(() => {
-    fit.current = Math.max(8, Math.min(width / worldW, height / worldH) * 0.94)
-    camera.zoom = fit.current * factor.current
-    camera.updateProjectionMatrix()
-    if (controls) {
-      controls.minZoom = fit.current
-      controls.maxZoom = fit.current * ROOM_ZOOM_MAX
+    const stage = kids ? canvas.closest('.kz-montar__palco') : null
+    const top = stage?.querySelector('.kz-montar__em-cima')
+    const bottom = stage?.querySelector('.kz-montar__em-baixo')
+    // A grade pode mudar de linha. Encaixe a vista entre as barras sem reduzir o
+    // canvas nem deslocar a região de toque, inclusive quando só há a barra inferior.
+    const resize = () => {
+      let available = height
+      if (stage && height && width) {
+        const rect = canvas.getBoundingClientRect()
+        const start = top?.clientHeight ? top.getBoundingClientRect().bottom - rect.top : 0
+        const end = bottom?.clientHeight ? bottom.getBoundingClientRect().top - rect.top : height
+        available = Math.max(height * 0.32, end - start)
+        camera.setViewOffset(width, height, 0, (height - start - end) / 2, width, height)
+      }
+      const span = stage ? worldH * 0.85 : worldH
+      fit.current = Math.max(8, Math.min(width / worldW, available / span) * 0.94)
+      camera.zoom = fit.current * factor.current
+      camera.updateProjectionMatrix()
+      if (controls) {
+        controls.minZoom = fit.current
+        controls.maxZoom = fit.current * ROOM_ZOOM_MAX
+      }
+      invalidate()
     }
-    invalidate()
-  }, [camera, controls, width, height, worldW, worldH, invalidate])
+    resize()
+    if (!stage) return
+    const observer = new ResizeObserver(resize)
+    for (const element of [stage, top, bottom]) if (element) observer.observe(element)
+    return () => {
+      observer.disconnect()
+      camera.clearViewOffset()
+    }
+  }, [camera, controls, width, height, worldW, worldH, invalidate, canvas, kids])
   useEffect(() => {
     if (!controls) return
     const changed = () => {
@@ -104,6 +131,13 @@ function RoomCameraRig({
       // Volta o ângulo e o centro do começo (o zoom para o cursor também anda com a câmera).
       controls?.reset()
       factor.current = 1
+    } else if (request.kind === 'turn') {
+      if (!controls) return
+      const now = controls.getAzimuthalAngle()
+      camera.position
+        .sub(controls.target)
+        .applyAxisAngle(new Vector3(0, 1, 0), nextRoomTurn(now) - now)
+        .add(controls.target)
     } else {
       // A vista anda até o alvo (câmera e centro juntos, o ângulo fica) antes do zoom.
       if (request.target && controls) {
@@ -187,6 +221,24 @@ function ProjectorProbe({
   return null
 }
 
+/** "Tirar foto": desenha a cena e lê a imagem no mesmo quadro (o quadro não fica guardado). */
+export type RoomPhoto = () => Promise<Blob | null>
+function PhotoProbe({ target }: { target: MutableRefObject<RoomPhoto | null> }) {
+  const getState = useThree((s) => s.get)
+  useEffect(() => {
+    target.current = () =>
+      new Promise((resolve) => {
+        const { gl, scene, camera } = getState()
+        gl.render(scene, camera)
+        gl.domElement.toBlob(resolve, 'image/png')
+      })
+    return () => {
+      target.current = null
+    }
+  }, [getState, target])
+  return null
+}
+
 export function MoradaRoomScene({
   house,
   selectedId,
@@ -201,6 +253,7 @@ export function MoradaRoomScene({
   className,
   wallsMode,
   showGrid = true,
+  fundoDiurno,
   placement,
   placingPieceId,
   placingExclude,
@@ -210,6 +263,7 @@ export function MoradaRoomScene({
   hint,
   bounce,
   onHeightDrag,
+  photo,
 }: {
   house: MoradaHouse
   selectedId?: string | null
@@ -228,6 +282,7 @@ export function MoradaRoomScene({
   /** O modo construção (26/11/2026): paredes levantadas/cortadas/baixas; manda no `cutaway`. */
   wallsMode?: RoomWallsMode
   showGrid?: boolean
+  fundoDiurno?: string
   /** A peça que está sendo posta ou movida (fantasma); com ela, o ponteiro tem alvos. */
   placement?: MoradaPlacement | null
   /** A peça na mão (os alvos do ponteiro existem antes do primeiro fantasma). */
@@ -244,6 +299,8 @@ export function MoradaRoomScene({
   bounce?: { id: string; n: number } | null
   /** A alça de altura da peça de parede ou de teto escolhida (metros desde o apertar). */
   onHeightDrag?: (deltaMeters: number, done: boolean) => void
+  /** Recebe a função que tira a foto do quarto. */
+  photo?: MutableRefObject<RoomPhoto | null>
 }) {
   const reducedMotion = useReducedMotion()
   const room = house.rooms.find((r) => r.id === house.roomId)
@@ -251,8 +308,20 @@ export function MoradaRoomScene({
   const selected = house.instances.find((i) => i.id === selectedId)
   const piece = selected ? MORADA_CATALOG.pieces[selected.pieceId] : undefined
   const extent = Math.max(...(room?.size ?? [8, 6]))
-  const lighting = lightingPreset(room?.lighting ?? 'dia')
+  const luz = room?.lighting ?? 'dia'
+  const lighting = lightingPreset(luz)
+  const fundo = luz === 'dia' && fundoDiurno ? fundoDiurno : lighting.background
   const mode: RoomWallsMode = wallsMode ?? (cutaway ? 'cut' : 'up')
+  // No Kids a câmera fica sempre à frente e à direita. Com as paredes de pé, abra a
+  // frente para ver os móveis. Ao trabalhar na parede, todos os lados voltam a receber peças.
+  const editing = placingPieceId ? MORADA_CATALOG.pieces[placingPieceId] : piece
+  const needsWall = editing?.mount === 'wall' || editing?.kind === 'construction'
+  const center = selected && piece && needsWall ? moradaInstanceCenter(selected, piece) : null
+  // Selecionar um quadro no fundo não deve erguer a parede na frente dos móveis.
+  const nearFront =
+    room && center && (center[0] >= room.size[0] / 2 - 0.3 || center[1] >= room.size[1] / 2 - 0.3)
+  const showAll =
+    mode === 'up' && (!zoomable || Boolean(needsWall && (placingPieceId || nearFront)))
   // Recorte só da prévia: paredes e porta continuam no documento usado pelo jogo. Com a peça em
   // andamento, a prévia já mostra a parede trocada (a janela no vão novo).
   const shown = useMemo(
@@ -268,7 +337,7 @@ export function MoradaRoomScene({
   const walls = useMemo(() => moradaWalls(shown), [shown])
   const { preview, hiddenWalls } = useMemo(() => {
     const keep = (instance: MoradaInstance) => {
-      if (mode === 'up' || !room || instance.roomId !== room.id || instance.parentId) return true
+      if (showAll || !room || instance.roomId !== room.id || instance.parentId) return true
       const model = MORADA_CATALOG.pieces[instance.pieceId]
       if (
         model?.kind !== 'construction' ||
@@ -296,10 +365,10 @@ export function MoradaRoomScene({
           // Janela e porta acompanham a parede delas: parede cortada ou baixa leva junto.
           if (
             model &&
-            moradaInsertKind(model) &&
+            (moradaInsertKind(model) || (zoomable && model.mount === 'wall')) &&
             room &&
             instance.roomId === room.id &&
-            mode !== 'up'
+            !showAll
           ) {
             const [x, z] = moradaInstanceCenter(instance, model)
             const wall = walls.find((w) => {
@@ -313,9 +382,15 @@ export function MoradaRoomScene({
         }),
       },
     }
-  }, [shown, walls, room, mode, placement])
+  }, [shown, walls, room, mode, placement, showAll, zoomable])
   /** Com as paredes baixas, fica o rodapé de cada trecho (como no The Sims). */
-  const stubs = mode === 'down' && room ? walls.filter((w) => w.instance.roomId === room.id) : []
+  const stubs = room
+    ? walls.filter(
+        (w) =>
+          w.instance.roomId === room.id &&
+          (mode === 'down' || (zoomable && mode === 'cut' && hiddenWalls.has(w.instance.id))),
+      )
+    : []
   const projector = useRef<Projector | null>(null)
   /**
    * O "tocar perto" (01/12/2026): o toque no piso, numa parede ou numa peça grande que passa a até
@@ -379,13 +454,15 @@ export function MoradaRoomScene({
       className={className}
     >
       <RoomCameraRig
+        kids={zoomable}
         size={room?.size ?? [8, 6]}
         origin={origin}
         request={zoomable ? zoom : null}
         onZoomChange={onZoomChange}
       />
       {zoomable ? <ProjectorProbe origin={origin} target={projector} /> : null}
-      <color attach="background" args={[lighting.background]} />
+      {photo ? <PhotoProbe target={photo} /> : null}
+      <color attach="background" args={[fundo]} />
       <ambientLight intensity={lighting.ambient.intensity} color={lighting.ambient.color} />
       <directionalLight
         position={lighting.sun.position}

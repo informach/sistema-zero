@@ -68,10 +68,13 @@ import {
   StudioArtSlotsFields,
 } from '@/components/editor/art-slot-fields'
 import { CommerceBlockFields } from '@/components/editor/commerce-block-fields'
+import { ConhecaTemaPicker } from '@/components/editor/conheca-tema-picker'
 import { HtmlCodeEditor } from '@/components/editor/html-code-editor'
 import { LearningBuilder } from '@/components/editor/learning-builder'
 import { LessonBlockKindBadge } from '@/components/editor/lesson-block-kind'
+import { LessonBriefFields } from '@/components/editor/lesson-brief-fields'
 import { LessonContentCatalog } from '@/components/editor/lesson-content-catalog'
+import { LessonCurriculumRefs } from '@/components/editor/lesson-curriculum-refs'
 import { lessonEditorialWarnings } from '@/components/editor/lesson-editorial-warnings'
 import { LessonManifestExport } from '@/components/editor/lesson-manifest-export'
 import { LessonManifestImport } from '@/components/editor/lesson-manifest-import'
@@ -79,6 +82,7 @@ import { LessonMoreMenu } from '@/components/editor/lesson-more-menu'
 import { LessonPublishedCompare } from '@/components/editor/lesson-published-compare'
 import { LessonStructureEditor } from '@/components/editor/lesson-structure-editor'
 import { LiveBroadcastCard } from '@/components/editor/live-broadcast-card'
+import { PensaInitialBoardEditor } from '@/components/editor/pensa-initial-board-editor'
 import { RichTextEditor } from '@/components/editor/rich-text-editor'
 import { useLessonDraft } from '@/components/editor/use-lesson-draft'
 import { VozZappyButton } from '@/components/editor/voz-zappy-button'
@@ -122,6 +126,7 @@ import {
 } from '@/lib/lesson-authoring'
 import {
   type BlockForm,
+  briefFormFromContent,
   buildContent,
   EMPTY_BLOCK,
   EMPTY_MATERIALS,
@@ -587,7 +592,11 @@ function LessonEditorSession({
       galleryMax: c.kind === 'studio' || c.kind === 'pinta' ? (c.gallery?.maxItems ?? 6) : 6,
       interactive: c.kind === 'interactive' ? c : EMPTY_LEARNING,
       toolPurpose:
-        c.kind === 'studio' || c.kind === 'pinta' ? (c.purpose ?? 'submission') : 'submission',
+        c.kind === 'studio' || c.kind === 'pinta' || c.kind === 'pensa'
+          ? (c.purpose ?? 'submission')
+          : 'submission',
+      pensaInitialBoard: c.kind === 'pensa' ? c.initialBoard : null,
+      conhecaTema: c.kind === 'conheca' ? c.tema : 'video',
       dialoguePose: c.kind === 'dialogue' ? (c.pose ?? 'speaking') : 'speaking',
       dialogueText: c.kind === 'dialogue' ? c.text : '',
       dialogueZappySpeech: c.kind === 'dialogue' ? c.zappySpeech : undefined,
@@ -658,6 +667,8 @@ function LessonEditorSession({
       pintaChain: c.kind === 'pinta' ? (c.chain ?? '') : '',
       pintaArtSlotName: c.kind === 'pinta' ? (c.artSlot?.name ?? '') : '',
       pintaArtSlotReplaces: c.kind === 'pinta' ? (c.artSlot?.replaces ?? '') : '',
+      // "Para quem cria" (Visionário): o Molda traz pelo `moldaFormFromContent`, logo abaixo.
+      ...briefFormFromContent(c.kind === 'pinta' ? c.brief : undefined),
       ...(c.kind === 'molda' ? moldaFormFromContent(c) : {}),
     })
     if (c.kind === 'studio') {
@@ -1121,11 +1132,15 @@ function LessonEditorSession({
       const existing = current.document.blocks.find((b) => b.id === options.workspaceBlockId)
       if (
         options.project === 'existing' &&
-        (!existing || !['studio', 'pinta', 'molda'].includes(existing.content.kind))
+        (!existing || !['studio', 'pinta', 'molda', 'pensa'].includes(existing.content.kind))
       )
         return
       // Molda não tem galeria nem ferramenta completa fora da aula: só começa um projeto NOVO.
-      if (options.tool === 'molda' && options.project !== 'new' && options.project !== 'existing')
+      if (
+        (options.tool === 'molda' || options.tool === 'pensa') &&
+        options.project !== 'new' &&
+        options.project !== 'existing'
+      )
         return
       add(
         seed(
@@ -1139,7 +1154,11 @@ function LessonEditorSession({
       )
       if (intent === 'application') {
         if (options.project === 'existing') section.workspaceBlockId = options.workspaceBlockId
-        else if (options.project === 'external' && options.tool !== 'molda')
+        else if (
+          options.project === 'external' &&
+          options.tool !== 'molda' &&
+          options.tool !== 'pensa'
+        )
           section.externalTool = options.tool === 'studio' ? 'estudio' : 'pinta'
         else section.workspaceBlockId = add(seed(options.tool))
       } else if (
@@ -1147,7 +1166,8 @@ function LessonEditorSession({
         existing &&
         (existing.content.kind === 'studio' ||
           existing.content.kind === 'pinta' ||
-          existing.content.kind === 'molda')
+          existing.content.kind === 'molda' ||
+          existing.content.kind === 'pensa')
       ) {
         // Delivery moves the existing block; all references to that workspace stay intact.
         created.push({ id: existing.id, content: { ...existing.content, purpose: 'submission' } })
@@ -1163,7 +1183,11 @@ function LessonEditorSession({
               }
             : {}),
         }))
-      } else if (options.tool !== 'molda') add(seed(options.tool, true))
+      } else if (options.tool === 'pensa' || options.tool === 'molda') {
+        const content = seed(options.tool)
+        if (content.kind === 'pensa' || content.kind === 'molda')
+          add({ ...content, purpose: 'submission' })
+      } else add(seed(options.tool, true))
     } else if (intent === 'exploration') {
       add({
         ...EMPTY_LEARNING,
@@ -1739,6 +1763,12 @@ function LessonEditorSession({
                 <LessonManifestExport document={draft.document} courseSlug={courseInfo.slug} />
               </div>
             )}
+            {/* E6 (Sistema Zero Escola): as referências da BNCC da aula (relatórios da escola). */}
+            {area === 'data' && !blockOpen && (
+              <div id="lesson-bncc">
+                <LessonCurriculumRefs lessonId={lessonId} canWrite={canWrite} />
+              </div>
+            )}
             {draft && (
               <div hidden={area === 'data' || blockOpen}>
                 <LessonStructureEditor
@@ -1956,7 +1986,8 @@ function LessonEditorSession({
                 )}
                 {(blockForm.kind === 'studio' ||
                   blockForm.kind === 'pinta' ||
-                  blockForm.kind === 'molda') &&
+                  blockForm.kind === 'molda' ||
+                  blockForm.kind === 'pensa') &&
                   !blockForm.galleryEnabled && (
                     <Field label="Papel desta ferramenta" htmlFor="tool-purpose">
                       <Select
@@ -2093,6 +2124,12 @@ function LessonEditorSession({
                     audience={courseInfo?.audience ?? 'kids'}
                     courseSlug={courseInfo?.slug}
                     onChange={(patch) => setBlockForm((f) => ({ ...f, ...patch }))}
+                  />
+                ) : null}
+                {blockForm.kind === 'conheca' ? (
+                  <ConhecaTemaPicker
+                    value={blockForm.conhecaTema}
+                    onChange={(conhecaTema) => setBlockForm((f) => ({ ...f, conhecaTema }))}
                   />
                 ) : null}
                 {blockForm.kind === 'coming_soon' ? (
@@ -2580,9 +2617,19 @@ function LessonEditorSession({
                         }
                       />
                     ) : null}
+                    <LessonBriefFields
+                      value={blockForm}
+                      onChange={(patch) => setBlockForm((f) => ({ ...f, ...patch }))}
+                    />
                   </div>
                 ) : null}
 
+                {blockForm.kind === 'pensa' ? (
+                  <PensaInitialBoardEditor
+                    value={blockForm.pensaInitialBoard}
+                    onChange={(value) => setBlockForm((f) => ({ ...f, pensaInitialBoard: value }))}
+                  />
+                ) : null}
                 {blockForm.kind === 'molda' ? (
                   <div className="flex flex-col gap-4">
                     {/* Sem editor embutido de propósito: o bloco não guarda modelo. A criança abre a
@@ -2683,6 +2730,10 @@ function LessonEditorSession({
                         onChange={(name) => setBlockForm((f) => ({ ...f, moldaArtSlotName: name }))}
                       />
                     ) : null}
+                    <LessonBriefFields
+                      value={blockForm}
+                      onChange={(patch) => setBlockForm((f) => ({ ...f, ...patch }))}
+                    />
                   </div>
                 ) : null}
 
@@ -2779,7 +2830,7 @@ function LessonEditorSession({
                     ) : null}
                     <Field
                       label="Projeto contínuo (nome)"
-                      hint="Opcional. Dê o MESMO nome às aulas que constroem um único projeto (ex.: 'jogo-da-cobrinha'): o aluno abre cada aula com o código que enviou na anterior da cadeia. Vazio = aula independente."
+                      hint="Use o mesmo nome para retomar a entrega da aula anterior. No experimento da Cena Viva, a criança retoma o projeto aprovado na última parte de montagem. Inclua uma verificação obrigatória nessa parte. Deixe em branco para começar um projeto independente."
                     >
                       <Input
                         value={blockForm.studioChain}

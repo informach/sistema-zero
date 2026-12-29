@@ -21,7 +21,7 @@ try {
       name: `jardim-${d}.szproject.json`,
       mimeType: 'application/json',
       buffer: readFileSync(
-        `docs/aulas-interativas/faisca/o-jardim-secreto/jardim-${d}.szproject.json`,
+        `docs/aulas-interativas/arquivados/o-jardim-secreto/jardim-${d}.szproject.json`,
       ),
     })
     await page.waitForURL('**/editor/**')

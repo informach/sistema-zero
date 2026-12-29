@@ -1,0 +1,701 @@
+{
+  "state": "autoria-local-nao-publicada",
+  "activities": [
+    {
+      "key": "realizador-educadores-basico-01",
+      "difficultyWithinBand": "basico",
+      "title": "Planejar pela matriz e pela evidência",
+      "objective": "Ligar conteúdo, representação, prática e avaliação.",
+      "responseType": "justification",
+      "prompt": "Uma lista de produtos estudados comprova que o aluno sabe comparar investimentos?",
+      "expectedAnswer": "Não. A matriz precisa incluir relações observáveis e situações de aplicação.",
+      "explanation": "Planejar começa com uma pergunta concreta: o que o estudante deverá conseguir explicar ou resolver ao final? Em orçamento, por exemplo, queremos que relacione entradas, saídas e saldo no mesmo período. Essa finalidade orienta o vídeo, o exemplo, a prática e a avaliação. Uma lista de termos sozinha não mostra qual relação será ensinada.\n\nA matriz de preparação reúne os três macrotemas: planejamento financeiro, renda fixa e renda variável. Nos níveis mais altos, não podemos reduzir o curso a contas de consumo. Precisamos incluir instituições, economia, regras de remuneração, riscos e instrumentos. Os cadernos oficiais e as provas anteriores ajudam a observar o vocabulário e os tipos de relação cobrados.\n\nSepare o que a fonte confirma do que foi adaptado pedagogicamente. Para os Anos Iniciais, o regulamento consultado confirma a estrutura da prova e os macrotemas. A distribuição detalhada de microtemas proposta aqui é uma adaptação dos materiais disponíveis, sujeita a revisão quando houver orientação específica. Essa distinção permite oferecer uma formação completa sem chamar uma escolha editorial de programa oficial publicado.",
+      "modelCase": "Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso. O vídeo compara prazos; o básico reconhece a função; o intermediário escolhe uma condição adequada; o avançado altera a necessidade e pede nova análise. Cada etapa observa a mesma relação com exigência diferente.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-c565f4e053578b66aa28",
+        "feedback": "zappy-educacao-financeira-b 77 d 4225864 fb 47 d 68 c 7"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-02",
+      "difficultyWithinBand": "basico",
+      "title": "Diagnosticar sem confundir barreiras",
+      "objective": "Distinguir leitura, operação, matemática e conceito financeiro.",
+      "responseType": "justification",
+      "prompt": "Como verificar se o problema foi a leitura e não o conceito?",
+      "expectedAnswer": "Ofereça acesso equivalente, preserve a decisão e observe a relação numa situação nova.",
+      "explanation": "Uma resposta errada pode ter origens diferentes. A pessoa pode desconhecer uma palavra, não conseguir operar a interface, perder uma informação do texto ou escolher uma regra financeira inadequada. O diagnóstico precisa separar essas possibilidades antes de decidir qual conteúdo retomar.\n\nApresente uma situação curta com dados visíveis. Se a leitura for barreira, leia sem interpretar. Se a operação for barreira, registre a escolha da pessoa e opere conforme a indicação. Depois peça que explique ou represente o que fez. A resposta oral, o desenho e a demonstração podem revelar uma compreensão que um texto escrito longo esconderia.\n\nEnsine uma operação ou um termo desconhecido antes de usá-lo como condição de avaliação. Registre o apoio, porque desempenho com leitura assistida e desempenho com leitura autônoma respondem a perguntas diferentes. Nenhum deles autoriza uma conclusão global sobre capacidade. Para o adulto da EJA, mantenha linguagem respeitosa e retome fundamentos sem supor escolarização uniforme. A trilha adulta chega ao Ensino Médio, mas começa pelo que precisa ser construído.",
+      "modelCase": "Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa. Você explica o termo e oferece outro caso. Se a relação aparece, o próximo estudo é de vocabulário e representação, sem repetir indiscriminadamente todas as operações.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-77e16d0a30a8638f79f7",
+        "feedback": "zappy-educacao-financeira-5 ac 7470 a 3178585260 d 5"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-03",
+      "difficultyWithinBand": "basico",
+      "title": "Do concreto à representação",
+      "objective": "Construir a passagem entre objetos, desenhos, tabelas e expressões.",
+      "responseType": "justification",
+      "prompt": "O material concreto deve ser retirado automaticamente quando aparece a fórmula?",
+      "expectedAnswer": "Não. A conexão entre representações deve ser ensinada e pode continuar disponível.",
+      "explanation": "Uma representação ajuda quando torna visível a relação que queremos ensinar. No saldo, podemos começar com fichas disponíveis, mover as usadas e observar o que ficou. Depois ligamos os movimentos a um desenho e a uma tabela. Só então a expressão entrada menos saída passa a resumir algo compreendido.\n\nNão é obrigatório percorrer sempre a mesma sequência. Um estudante pode entender por tabela e precisar de objetos para outra relação. O importante é explicitar a correspondência: esta linha registra este movimento; este número é o saldo depois dele. Evite apresentar várias representações novas ao mesmo tempo sem mostrar o que cada uma conserva.\n\nNos juros compostos, uma tabela preparada com cem, cento e dez e cento e vinte e um mostra que a segunda base é cento e dez. A fórmula com potência representa a repetição do fator. Antes de pedir a fórmula, confira se a pessoa identifica base, taxa e período. Na faixa inicial, reconhecer a mudança numa tabela pode ser o objetivo adequado; o cálculo geral vem quando os fundamentos forem ensinados.",
+      "modelCase": "O professor escreve cem vezes um vírgula um ao quadrado. Uma estudante obtém cento e vinte porque somou dez duas vezes. Volte à linha do segundo período, calcule dez por cento de cento e dez e relacione o resultado à segunda multiplicação. Depois varie o exemplo.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-b736422f66f858dceabf",
+        "feedback": "zappy-educacao-financeira-e 218 b 70 d 02130 bfe 8 f 22"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-04",
+      "difficultyWithinBand": "basico",
+      "title": "Adaptar a faixa sem reduzir o conceito",
+      "objective": "Variar linguagem e apoio preservando a relação financeira.",
+      "responseType": "justification",
+      "prompt": "Qual mudança distingue uma tarefa avançada de uma básica?",
+      "expectedAnswer": "Mais relações, transferência ou análise de condições previamente ensinadas, dentro da faixa.",
+      "explanation": "Adaptar não significa trocar todo conceito por uma moral sobre economizar. Uma criança pequena pode compreender que um recurso usado não continua disponível e que uma participação pode mudar de valor. Ela não precisa memorizar uma sigla nem calcular uma taxa geral para iniciar essas relações.\n\nNo Faísca, escolha poucas possibilidades, uma instrução e uma mudança visível. No Explorador, mantenha leitura e imagens disponíveis. No Construtor, ensine a ligação entre porcentagens usuais e partes do todo. Inventor pode passar da tabela à regra; Arquiteto compara critérios e contraexemplos; Visionário explicita hipóteses e limites dos modelos. Essas orientações não dispensam observar a pessoa.\n\nO avançado de uma faixa deve aumentar a exigência de raciocínio que ela teve oportunidade de construir. Para uma criança menor, mudar o prazo e pedir nova escolha pode ser um avanço relevante. Para quem já domina modelos, podemos combinar inflação, custos e período. Aumentar apenas os números não garante maior profundidade; antecipar álgebra sem ensino também não.",
+      "modelCase": "Na liquidez, o básico reconhece que acesso importa. O intermediário compara necessidade amanhã e resgate em noventa dias. O avançado muda a necessidade para cento e vinte dias e pergunta quais outros critérios faltam. A relação fica mais exigente sem depender de multiplicações maiores.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-e88f8c8d9b38e297015b",
+        "feedback": "zappy-educacao-financeira-f 245489 a 1 cc 8 e 73 d 3 b 2 e"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-05",
+      "difficultyWithinBand": "basico",
+      "title": "Ensinar as contas financeiras",
+      "objective": "Expor dados, unidade, base, período e conferência.",
+      "responseType": "justification",
+      "prompt": "Por que não basta subtrair inflação para obter toda taxa real exata?",
+      "expectedAnswer": "Porque o poder de compra compara fatores; a subtração é uma aproximação que deve ser explicitada.",
+      "explanation": "Uma resolução didática precisa mostrar por que a conta foi escolhida. Primeiro identificamos o que se pede e quais dados têm a mesma unidade e período. Depois representamos a relação, calculamos e conferimos se o resultado responde à pergunta. Escrever apenas a fórmula e o resultado deixa invisível a decisão principal.\n\nEm juros simples, o acréscimo de cada período usa o capital inicial. Nos compostos, o saldo atualizado pode se tornar a nova base. Taxa mensal e número de anos precisam ser colocados numa referência compatível. Converter uma taxa composta por simples multiplicação pode produzir um resultado incorreto; o fator acumulado depende do regime.\n\nNa comparação de retorno real, alinhe períodos e custos. Um rendimento líquido de oito por cento e uma inflação de quatro por cento dão fator real de um vírgula zero oito dividido por um vírgula zero quatro. O resultado é aproximadamente três vírgula oitenta e cinco por cento. A diferença de quatro pontos percentuais é uma aproximação, que precisa ser identificada como tal. Ensine primeiro o poder de compra que justifica a divisão.",
+      "modelCase": "Um saldo de cem chega a cento e oito. A cesta de cem passa a cento e quatro. O saldo final compra cento e oito dividido por cento e quatro cestas, aproximadamente uma vírgula zero três oito cinco. Isso explica o ganho real sem começar por uma fórmula sem significado.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-3b03ce8d411f2ebc4d85",
+        "feedback": "zappy-educacao-financeira-19 c 7 df 038 e 59 bbcf 1811"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-06",
+      "difficultyWithinBand": "basico",
+      "title": "Ensinar economia e instrumentos",
+      "objective": "Distinguir instituição, indicador, contrato e ativo.",
+      "responseType": "justification",
+      "prompt": "Qual pergunta evita confundir dívida e participação?",
+      "expectedAnswer": "Que relação o comprador assume com o emissor: credor de um compromisso ou participante societário?",
+      "explanation": "Muitos erros nas provas são de classificação de funções. B3 é uma instituição de mercado; Ibovespa é um índice. Selic é uma referência de juros; PIB mede produção num território e período. CDB é uma dívida bancária; ação é participação societária. Organizar essas diferenças prepara a interpretação antes de qualquer cálculo.\n\nUse cartões com a pergunta a que cada termo responde. Quem recebeu o dinheiro? Qual regra remunera? Quando o recurso pode ser usado? Quem assume o compromisso? Há proteção e quais limites? A regra conhecida de renda fixa não elimina todos os riscos. Uma ação pode gerar distribuições e variar de preço; o retorno precisa considerar os dois movimentos e os custos pertinentes.\n\nTrate os exemplos do curso como modelos de estudo. Produtos e normas têm condições próprias e podem mudar. O professor não precisa converter a aula numa recomendação de investimento nem pedir que os estudantes abram contas. O propósito é compreender relações, ler condições e reconhecer quando uma informação não basta para concluir.",
+      "modelCase": "Uma pergunta apresenta uma debênture vendida num aplicativo de banco. O canal de venda não muda o emissor nem dá cobertura ordinária do FGC ao produto. Outra apresenta um ETF: conhecer o índice e os ativos é necessário antes de afirmar quais riscos ele acompanha.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-6f4a86aab35b9af53358",
+        "feedback": "zappy-educacao-financeira-0 fe 2 d 7583 b 67 f 9821 c 56"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-07",
+      "difficultyWithinBand": "basico",
+      "title": "Construir problemas por dificuldade",
+      "objective": "Planejar progressão com transferência e condições alteradas.",
+      "responseType": "justification",
+      "prompt": "Trocar cem por mil numa questão torna a exigência necessariamente avançada?",
+      "expectedAnswer": "Não. A progressão deve alterar a relação ou a decisão exigida, não só a magnitude dos números.",
+      "explanation": "Na biblioteca básica, ofereça relações claras e verifique os fundamentos. Na intermediária, peça aplicação com dados selecionados. Na avançada, combine relações, altere uma hipótese ou exija justificar uma conclusão. Cada dificuldade é relativa ao perfil; não corresponde automaticamente ao nível oficial da olimpíada.\n\nUma família de questões pode começar reconhecendo que frete entra no custo. Em seguida, comparar duas ofertas. Depois, introduzir quantidades diferentes e uma necessidade limitada. A oferta com menor preço unitário pode deixar de ser a escolha de menor gasto para aquela necessidade. A tarefa avançada exige usar o critério certo, não apenas fazer uma divisão maior.\n\nAntes de usar um problema, confira se há dados suficientes, unidade clara e uma resposta compatível com o que foi perguntado. Nas alternativas, use erros plausíveis, como ignorar o frete ou confundir desconto com preço final. Uma alternativa absurda pode facilitar a eliminação sem mostrar compreensão. Na justificativa, uma rubrica descreve relações observáveis; não premia tamanho do texto ou vocabulário sofisticado.",
+      "modelCase": "Para comparar compra parcelada, o básico distingue parcela e total; o intermediário soma pagamentos; o avançado pode analisar datas sob uma taxa informada, depois de ensinar equivalência temporal. Sem essa hipótese, não é correto inferir uma taxa efetiva mensal apenas pela diferença entre os totais.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-a32c26894f068d1416f3",
+        "feedback": "zappy-educacao-financeira-6 ef 780 db 1 a 6 cce 38 bc 66"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-08",
+      "difficultyWithinBand": "basico",
+      "title": "Mediar sem entregar a resposta",
+      "objective": "Separar convite, explicação e evidência de aprendizagem.",
+      "responseType": "justification",
+      "prompt": "Uma pergunta de mediação tem o mesmo papel durante estudo e simulado?",
+      "expectedAnswer": "Não. Ela pode ensinar no estudo e alterar a evidência de uma tentativa reservada.",
+      "explanation": "Durante o estudo, a mediação pode apontar para o dado relevante sem fornecer a conclusão. Pergunte de qual valor saiu esse acréscimo ou qual prazo a história exige. Se a dúvida permanecer, explique com outro caso. Ensinar não é um problema; o que precisamos evitar é registrar a resposta construída pelo professor como demonstração independente.\n\nDepois da explicação, ofereça uma nova situação. A pessoa pode mostrar, falar, desenhar ou escrever a relação. Registre o tipo de apoio e observe se a ideia se conserva quando muda um dado. Um acerto acompanhado de justificativa incompatível ainda precisa de investigação; um cálculo errado com modelo correto pede uma retomada diferente.\n\nNo simulado reservado, respeite as condições combinadas e deixe o comentário de conteúdo para a correção. Se for necessário interromper para ensinar, registre essa mudança. A avaliação pode ser retomada com outro conjunto, mas o primeiro resultado já não descreve uma tentativa sem esse apoio. Essa clareza torna os registros úteis para planejar.",
+      "modelCase": "O estudante escolhe o título com maior taxa, embora só possa resgatar depois da data necessária. No estudo, pergunte quando ele precisa usar o recurso. Na revisão, confronte a necessidade com o prazo e ofereça outro caso. No simulado, essa pergunta já seria uma pista de conteúdo.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-f0ec76f1f59332f52376",
+        "feedback": "zappy-educacao-financeira-a 696 d 232 e 39 adaf 38 a 36"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-09",
+      "difficultyWithinBand": "basico",
+      "title": "Corrigir por relações e não só por letras",
+      "objective": "Usar categorias de erro e rubricas para decidir retomadas.",
+      "responseType": "justification",
+      "prompt": "Que dado torna a correção útil para o planejamento?",
+      "expectedAnswer": "A relação ou barreira identificada, o apoio oferecido e a resposta em nova situação.",
+      "explanation": "O gabarito mostra qual alternativa foi escolhida, mas a correção precisa explicar por que ela atende ao pedido. Compare dado, regra, conta e interpretação. Uma letra certa com uma justificativa incompatível pode indicar acaso; uma conta incompleta pode revelar que parte do raciocínio já foi construída.\n\nUse categorias simples para registrar a necessidade: vocabulário, representação, seleção de dados, base ou período, procedimento, cálculo e conferência. Elas ajudam a escolher a retomada sem transformar um erro numa característica da pessoa. Um mesmo estudante pode precisar de apoio em uma categoria e trabalhar bem em outra.\n\nNa rubrica de justificativa, procure a relação que sustenta a conclusão e uma condição pertinente de revisão. Aceite diferentes meios de comunicação. Não exija uma frase idêntica ao modelo. Depois, observe o uso numa questão nova. A correção só vira aprendizagem quando oferece um caminho de revisão e uma oportunidade de aplicar a relação novamente.",
+      "modelCase": "Numa compra de oitenta com desconto de vinte, um estudante responde vinte à pergunta sobre preço final. A intervenção é distinguir o que foi retirado do que permanece, não ensinar novamente toda a multiplicação. Uma nova oferta permite verificar se a distinção foi conservada.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-806a204369ea90f2af46",
+        "feedback": "zappy-educacao-financeira-cbc 8573 cabe 45158 d 708"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-10",
+      "difficultyWithinBand": "basico",
+      "title": "Aplicar simulados e analisar o conjunto",
+      "objective": "Preservar tentativas reservadas e interpretar limites do resultado.",
+      "responseType": "justification",
+      "prompt": "As duas questões finais comprovam domínio integral da renda variável?",
+      "expectedAnswer": "Não. São uma amostra; combine o resultado com evidências por tópico e situações novas.",
+      "explanation": "O simulado é uma amostra de desempenho sob condições definidas. Ele precisa ser separado das listas abertas, com gabarito comentado acessível depois da tentativa. Dificuldade prevista pelo autor não é dificuldade estatisticamente validada. Para validar itens, seria necessário observar respostas reais e revisar o conjunto.\n\nNa estrutura de dois mil e vinte e sete consultada, Anos Iniciais usa quinze questões em noventa minutos, com distribuição de oito, cinco e duas entre os macrotemas. Os demais níveis usam vinte em cem minutos, com dez, oito e duas. As questões têm cinco alternativas. O uso de calculadora e consulta é vedado; os recursos de acesso precisam seguir o regulamento e a organização escolar.\n\nAnalise o total junto com a cobertura dos tópicos e os registros de estudo. Duas questões de um macrotema não permitem concluir domínio de todos os seus instrumentos. O resultado orienta uma revisão, mas precisa ser combinado com prática variada e transferência. Para o adulto da EJA, esta preparação usa percurso único até o Nível três, sem selecionar série na plataforma; isso não redefine a elegibilidade oficial.",
+      "modelCase": "Uma turma acerta as duas questões de renda variável no simulado. Ainda é preciso verificar se distingue ação, fundo, índice e retorno com distribuições em outros problemas. A pontuação daquele conjunto é real, mas a inferência sobre todo o conteúdo precisa de mais evidência.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-ff58a1a4b7ed46c6fcdb",
+        "feedback": "zappy-educacao-financeira-24 deb 59 a 027 dbd 06 df 05"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-11",
+      "difficultyWithinBand": "basico",
+      "title": "Trabalhar com famílias e com EJA",
+      "objective": "Definir papéis e preservar privacidade e tratamento adulto.",
+      "responseType": "justification",
+      "prompt": "A trilha adulta precisa selecionar série escolar para oferecer os fundamentos?",
+      "expectedAnswer": "Não. O percurso é comum até o nível mais alto, com retomadas e apoios definidos pela necessidade observada.",
+      "explanation": "As famílias podem ajudar a organizar acesso, rotina e conversa sobre o exemplo. A escola continua responsável por planejar ensino e aplicação. Uma orientação clara informa o que foi estudado, qual apoio é permitido e como registrar uma dúvida, sem pedir renda ou expor dificuldades de um estudante no grupo.\n\nNa EJA, parta dos objetivos e experiências de cada pessoa, sem presumir que todo adulto administra orçamento doméstico, tem emprego formal ou é responsável por crianças. Use situações fictícias e permita que a experiência pessoal entre por escolha, com privacidade. Retomar uma metade ou uma operação básica não exige linguagem infantil.\n\nA trilha adulta desta proposta cobre os fundamentos e avança aos conteúdos do Ensino Médio em básico, intermediário e avançado. Ela não precisa perguntar a série para escolher o percurso. O diagnóstico orienta apoios e retomadas dentro dessa trilha comum. Pais e professores têm cursos próprios de acompanhamento e ensino, porque exercer esses papéis exige aprendizagens diferentes da preparação como estudante.",
+      "modelCase": "Uma pessoa adulta compreende parcelamento no cotidiano, mas ainda não usa fatores percentuais. O professor parte de uma oferta fictícia, representa parcelas e total e ensina a notação. Não exige que ela exponha uma dívida real para demonstrar experiência.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-2408bcd53a798bc08731",
+        "feedback": "zappy-educacao-financeira-e 6 b 649 b 9 a 8 a 298817475"
+      }
+    },
+    {
+      "key": "realizador-educadores-basico-12",
+      "difficultyWithinBand": "basico",
+      "title": "Revisar o curso e produzir um plano de ensino",
+      "objective": "Integrar matriz, vídeos, prática, avaliação e atualização das fontes.",
+      "responseType": "justification",
+      "prompt": "Quais evidências faltam depois da revisão editorial dos arquivos?",
+      "expectedAnswer": "Gravação e escuta, revisão da edição, uso com estudantes e análise da compreensão; revisão editorial não substitui essas etapas.",
+      "explanation": "Um plano de ensino completo liga cinco elementos. A matriz indica o que deve ser aprendido. O vídeo apresenta a explicação e um exemplo resolvido. A prática permite reconhecer, aplicar e combinar. A avaliação observa uma tentativa reservada. A revisão escolhe o próximo estudo a partir das dúvidas identificadas.\n\nAntes de gravar, confira a clareza da fala, os números e a sincronia entre a representação e a explicação. A parte de vídeo precisa ensinar o conceito inteiro; a apostila é consulta opcional. As experiências curtas entram quando tornam uma relação visível, sem substituir a base teórica. Legendas, contraste, leitura e alternativas de resposta precisam estar previstas na produção.\n\nDepois do primeiro uso, observe estudantes dos perfis atendidos. Uma conferência editorial ou um teste automático não demonstra que uma criança compreendeu. Registre quais representações ajudaram e quais termos ainda confundiram. Mantenha também a data das fontes. Quando o acervo oficial mudar, revise a matriz, os roteiros e os bancos afetados antes de anunciar alinhamento com uma nova edição.",
+      "modelCase": "No plano de porcentagem, o vídeo ensina todo e parte; a prática básica reconhece a base; a intermediária calcula e distingue grandezas; a avançada muda sucessivamente os preços; o simulado reserva outra situação. Uma dúvida sobre base volta à parte correspondente do vídeo e a uma variação inédita.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-1ad4c2d21f11bffa35a2",
+        "feedback": "zappy-educacao-financeira-f 1 d 2686 f 119183 c 94750"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-01",
+      "difficultyWithinBand": "intermediario",
+      "title": "Planejar pela matriz e pela evidência",
+      "objective": "Ligar conteúdo, representação, prática e avaliação.",
+      "responseType": "justification",
+      "prompt": "Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso. O vídeo compara prazos; o básico reconhece a função; o intermediário escolhe uma condição adequada; o avançado altera a necessidade e pede nova análise. Cada etapa observa a mesma relação com exigência diferente. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Ligar conteúdo, representação, prática e avaliação.",
+      "explanation": "Planejar começa com uma pergunta concreta: o que o estudante deverá conseguir explicar ou resolver ao final? Em orçamento, por exemplo, queremos que relacione entradas, saídas e saldo no mesmo período. Essa finalidade orienta o vídeo, o exemplo, a prática e a avaliação. Uma lista de termos sozinha não mostra qual relação será ensinada.\n\nA matriz de preparação reúne os três macrotemas: planejamento financeiro, renda fixa e renda variável. Nos níveis mais altos, não podemos reduzir o curso a contas de consumo. Precisamos incluir instituições, economia, regras de remuneração, riscos e instrumentos. Os cadernos oficiais e as provas anteriores ajudam a observar o vocabulário e os tipos de relação cobrados.\n\nSepare o que a fonte confirma do que foi adaptado pedagogicamente. Para os Anos Iniciais, o regulamento consultado confirma a estrutura da prova e os macrotemas. A distribuição detalhada de microtemas proposta aqui é uma adaptação dos materiais disponíveis, sujeita a revisão quando houver orientação específica. Essa distinção permite oferecer uma formação completa sem chamar uma escolha editorial de programa oficial publicado.",
+      "modelCase": "Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso. O vídeo compara prazos; o básico reconhece a função; o intermediário escolhe uma condição adequada; o avançado altera a necessidade e pede nova análise. Cada etapa observa a mesma relação com exigência diferente.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-dd140f27b9a1b4941ef3",
+        "feedback": "zappy-educacao-financeira-08 bbb 5 bf 809235236267"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-02",
+      "difficultyWithinBand": "intermediario",
+      "title": "Diagnosticar sem confundir barreiras",
+      "objective": "Distinguir leitura, operação, matemática e conceito financeiro.",
+      "responseType": "justification",
+      "prompt": "Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa. Você explica o termo e oferece outro caso. Se a relação aparece, o próximo estudo é de vocabulário e representação, sem repetir indiscriminadamente todas as operações. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Distinguir leitura, operação, matemática e conceito financeiro.",
+      "explanation": "Uma resposta errada pode ter origens diferentes. A pessoa pode desconhecer uma palavra, não conseguir operar a interface, perder uma informação do texto ou escolher uma regra financeira inadequada. O diagnóstico precisa separar essas possibilidades antes de decidir qual conteúdo retomar.\n\nApresente uma situação curta com dados visíveis. Se a leitura for barreira, leia sem interpretar. Se a operação for barreira, registre a escolha da pessoa e opere conforme a indicação. Depois peça que explique ou represente o que fez. A resposta oral, o desenho e a demonstração podem revelar uma compreensão que um texto escrito longo esconderia.\n\nEnsine uma operação ou um termo desconhecido antes de usá-lo como condição de avaliação. Registre o apoio, porque desempenho com leitura assistida e desempenho com leitura autônoma respondem a perguntas diferentes. Nenhum deles autoriza uma conclusão global sobre capacidade. Para o adulto da EJA, mantenha linguagem respeitosa e retome fundamentos sem supor escolarização uniforme. A trilha adulta chega ao Ensino Médio, mas começa pelo que precisa ser construído.",
+      "modelCase": "Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa. Você explica o termo e oferece outro caso. Se a relação aparece, o próximo estudo é de vocabulário e representação, sem repetir indiscriminadamente todas as operações.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-1d8d223f6879d405e6b3",
+        "feedback": "zappy-educacao-financeira-866754 dc 87951 aaaa 2 f 1"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-03",
+      "difficultyWithinBand": "intermediario",
+      "title": "Do concreto à representação",
+      "objective": "Construir a passagem entre objetos, desenhos, tabelas e expressões.",
+      "responseType": "justification",
+      "prompt": "O professor escreve cem vezes um vírgula um ao quadrado. Uma estudante obtém cento e vinte porque somou dez duas vezes. Volte à linha do segundo período, calcule dez por cento de cento e dez e relacione o resultado à segunda multiplicação. Depois varie o exemplo. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Construir a passagem entre objetos, desenhos, tabelas e expressões.",
+      "explanation": "Uma representação ajuda quando torna visível a relação que queremos ensinar. No saldo, podemos começar com fichas disponíveis, mover as usadas e observar o que ficou. Depois ligamos os movimentos a um desenho e a uma tabela. Só então a expressão entrada menos saída passa a resumir algo compreendido.\n\nNão é obrigatório percorrer sempre a mesma sequência. Um estudante pode entender por tabela e precisar de objetos para outra relação. O importante é explicitar a correspondência: esta linha registra este movimento; este número é o saldo depois dele. Evite apresentar várias representações novas ao mesmo tempo sem mostrar o que cada uma conserva.\n\nNos juros compostos, uma tabela preparada com cem, cento e dez e cento e vinte e um mostra que a segunda base é cento e dez. A fórmula com potência representa a repetição do fator. Antes de pedir a fórmula, confira se a pessoa identifica base, taxa e período. Na faixa inicial, reconhecer a mudança numa tabela pode ser o objetivo adequado; o cálculo geral vem quando os fundamentos forem ensinados.",
+      "modelCase": "O professor escreve cem vezes um vírgula um ao quadrado. Uma estudante obtém cento e vinte porque somou dez duas vezes. Volte à linha do segundo período, calcule dez por cento de cento e dez e relacione o resultado à segunda multiplicação. Depois varie o exemplo.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-d0652026f121b2c50d63",
+        "feedback": "zappy-educacao-financeira-786 ada 0 a 5 c 61 cba 7 c 201"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-04",
+      "difficultyWithinBand": "intermediario",
+      "title": "Adaptar a faixa sem reduzir o conceito",
+      "objective": "Variar linguagem e apoio preservando a relação financeira.",
+      "responseType": "justification",
+      "prompt": "Na liquidez, o básico reconhece que acesso importa. O intermediário compara necessidade amanhã e resgate em noventa dias. O avançado muda a necessidade para cento e vinte dias e pergunta quais outros critérios faltam. A relação fica mais exigente sem depender de multiplicações maiores. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Variar linguagem e apoio preservando a relação financeira.",
+      "explanation": "Adaptar não significa trocar todo conceito por uma moral sobre economizar. Uma criança pequena pode compreender que um recurso usado não continua disponível e que uma participação pode mudar de valor. Ela não precisa memorizar uma sigla nem calcular uma taxa geral para iniciar essas relações.\n\nNo Faísca, escolha poucas possibilidades, uma instrução e uma mudança visível. No Explorador, mantenha leitura e imagens disponíveis. No Construtor, ensine a ligação entre porcentagens usuais e partes do todo. Inventor pode passar da tabela à regra; Arquiteto compara critérios e contraexemplos; Visionário explicita hipóteses e limites dos modelos. Essas orientações não dispensam observar a pessoa.\n\nO avançado de uma faixa deve aumentar a exigência de raciocínio que ela teve oportunidade de construir. Para uma criança menor, mudar o prazo e pedir nova escolha pode ser um avanço relevante. Para quem já domina modelos, podemos combinar inflação, custos e período. Aumentar apenas os números não garante maior profundidade; antecipar álgebra sem ensino também não.",
+      "modelCase": "Na liquidez, o básico reconhece que acesso importa. O intermediário compara necessidade amanhã e resgate em noventa dias. O avançado muda a necessidade para cento e vinte dias e pergunta quais outros critérios faltam. A relação fica mais exigente sem depender de multiplicações maiores.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-5712be6cf9eef514578c",
+        "feedback": "zappy-educacao-financeira-377 e 87 d 22 b 6 e 2 a 25 c 2 d 5"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-05",
+      "difficultyWithinBand": "intermediario",
+      "title": "Ensinar as contas financeiras",
+      "objective": "Expor dados, unidade, base, período e conferência.",
+      "responseType": "justification",
+      "prompt": "Um saldo de cem chega a cento e oito. A cesta de cem passa a cento e quatro. O saldo final compra cento e oito dividido por cento e quatro cestas, aproximadamente uma vírgula zero três oito cinco. Isso explica o ganho real sem começar por uma fórmula sem significado. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Expor dados, unidade, base, período e conferência.",
+      "explanation": "Uma resolução didática precisa mostrar por que a conta foi escolhida. Primeiro identificamos o que se pede e quais dados têm a mesma unidade e período. Depois representamos a relação, calculamos e conferimos se o resultado responde à pergunta. Escrever apenas a fórmula e o resultado deixa invisível a decisão principal.\n\nEm juros simples, o acréscimo de cada período usa o capital inicial. Nos compostos, o saldo atualizado pode se tornar a nova base. Taxa mensal e número de anos precisam ser colocados numa referência compatível. Converter uma taxa composta por simples multiplicação pode produzir um resultado incorreto; o fator acumulado depende do regime.\n\nNa comparação de retorno real, alinhe períodos e custos. Um rendimento líquido de oito por cento e uma inflação de quatro por cento dão fator real de um vírgula zero oito dividido por um vírgula zero quatro. O resultado é aproximadamente três vírgula oitenta e cinco por cento. A diferença de quatro pontos percentuais é uma aproximação, que precisa ser identificada como tal. Ensine primeiro o poder de compra que justifica a divisão.",
+      "modelCase": "Um saldo de cem chega a cento e oito. A cesta de cem passa a cento e quatro. O saldo final compra cento e oito dividido por cento e quatro cestas, aproximadamente uma vírgula zero três oito cinco. Isso explica o ganho real sem começar por uma fórmula sem significado.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-c3b833be125b45fc7335",
+        "feedback": "zappy-educacao-financeira-ce 72 a 83926 fae 3910 bf 7"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-06",
+      "difficultyWithinBand": "intermediario",
+      "title": "Ensinar economia e instrumentos",
+      "objective": "Distinguir instituição, indicador, contrato e ativo.",
+      "responseType": "justification",
+      "prompt": "Uma pergunta apresenta uma debênture vendida num aplicativo de banco. O canal de venda não muda o emissor nem dá cobertura ordinária do FGC ao produto. Outra apresenta um ETF: conhecer o índice e os ativos é necessário antes de afirmar quais riscos ele acompanha. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Distinguir instituição, indicador, contrato e ativo.",
+      "explanation": "Muitos erros nas provas são de classificação de funções. B3 é uma instituição de mercado; Ibovespa é um índice. Selic é uma referência de juros; PIB mede produção num território e período. CDB é uma dívida bancária; ação é participação societária. Organizar essas diferenças prepara a interpretação antes de qualquer cálculo.\n\nUse cartões com a pergunta a que cada termo responde. Quem recebeu o dinheiro? Qual regra remunera? Quando o recurso pode ser usado? Quem assume o compromisso? Há proteção e quais limites? A regra conhecida de renda fixa não elimina todos os riscos. Uma ação pode gerar distribuições e variar de preço; o retorno precisa considerar os dois movimentos e os custos pertinentes.\n\nTrate os exemplos do curso como modelos de estudo. Produtos e normas têm condições próprias e podem mudar. O professor não precisa converter a aula numa recomendação de investimento nem pedir que os estudantes abram contas. O propósito é compreender relações, ler condições e reconhecer quando uma informação não basta para concluir.",
+      "modelCase": "Uma pergunta apresenta uma debênture vendida num aplicativo de banco. O canal de venda não muda o emissor nem dá cobertura ordinária do FGC ao produto. Outra apresenta um ETF: conhecer o índice e os ativos é necessário antes de afirmar quais riscos ele acompanha.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-79151a59d5d7b4a11d97",
+        "feedback": "zappy-educacao-financeira-d 817912 fd 1 c 358090 dfb"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-07",
+      "difficultyWithinBand": "intermediario",
+      "title": "Construir problemas por dificuldade",
+      "objective": "Planejar progressão com transferência e condições alteradas.",
+      "responseType": "justification",
+      "prompt": "Para comparar compra parcelada, o básico distingue parcela e total; o intermediário soma pagamentos; o avançado pode analisar datas sob uma taxa informada, depois de ensinar equivalência temporal. Sem essa hipótese, não é correto inferir uma taxa efetiva mensal apenas pela diferença entre os totais. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Planejar progressão com transferência e condições alteradas.",
+      "explanation": "Na biblioteca básica, ofereça relações claras e verifique os fundamentos. Na intermediária, peça aplicação com dados selecionados. Na avançada, combine relações, altere uma hipótese ou exija justificar uma conclusão. Cada dificuldade é relativa ao perfil; não corresponde automaticamente ao nível oficial da olimpíada.\n\nUma família de questões pode começar reconhecendo que frete entra no custo. Em seguida, comparar duas ofertas. Depois, introduzir quantidades diferentes e uma necessidade limitada. A oferta com menor preço unitário pode deixar de ser a escolha de menor gasto para aquela necessidade. A tarefa avançada exige usar o critério certo, não apenas fazer uma divisão maior.\n\nAntes de usar um problema, confira se há dados suficientes, unidade clara e uma resposta compatível com o que foi perguntado. Nas alternativas, use erros plausíveis, como ignorar o frete ou confundir desconto com preço final. Uma alternativa absurda pode facilitar a eliminação sem mostrar compreensão. Na justificativa, uma rubrica descreve relações observáveis; não premia tamanho do texto ou vocabulário sofisticado.",
+      "modelCase": "Para comparar compra parcelada, o básico distingue parcela e total; o intermediário soma pagamentos; o avançado pode analisar datas sob uma taxa informada, depois de ensinar equivalência temporal. Sem essa hipótese, não é correto inferir uma taxa efetiva mensal apenas pela diferença entre os totais.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-cd5f65c2c7535a171898",
+        "feedback": "zappy-educacao-financeira-11 c 28 a 528 f 3775 fc 6 b 03"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-08",
+      "difficultyWithinBand": "intermediario",
+      "title": "Mediar sem entregar a resposta",
+      "objective": "Separar convite, explicação e evidência de aprendizagem.",
+      "responseType": "justification",
+      "prompt": "O estudante escolhe o título com maior taxa, embora só possa resgatar depois da data necessária. No estudo, pergunte quando ele precisa usar o recurso. Na revisão, confronte a necessidade com o prazo e ofereça outro caso. No simulado, essa pergunta já seria uma pista de conteúdo. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Separar convite, explicação e evidência de aprendizagem.",
+      "explanation": "Durante o estudo, a mediação pode apontar para o dado relevante sem fornecer a conclusão. Pergunte de qual valor saiu esse acréscimo ou qual prazo a história exige. Se a dúvida permanecer, explique com outro caso. Ensinar não é um problema; o que precisamos evitar é registrar a resposta construída pelo professor como demonstração independente.\n\nDepois da explicação, ofereça uma nova situação. A pessoa pode mostrar, falar, desenhar ou escrever a relação. Registre o tipo de apoio e observe se a ideia se conserva quando muda um dado. Um acerto acompanhado de justificativa incompatível ainda precisa de investigação; um cálculo errado com modelo correto pede uma retomada diferente.\n\nNo simulado reservado, respeite as condições combinadas e deixe o comentário de conteúdo para a correção. Se for necessário interromper para ensinar, registre essa mudança. A avaliação pode ser retomada com outro conjunto, mas o primeiro resultado já não descreve uma tentativa sem esse apoio. Essa clareza torna os registros úteis para planejar.",
+      "modelCase": "O estudante escolhe o título com maior taxa, embora só possa resgatar depois da data necessária. No estudo, pergunte quando ele precisa usar o recurso. Na revisão, confronte a necessidade com o prazo e ofereça outro caso. No simulado, essa pergunta já seria uma pista de conteúdo.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-11893241c92a239496b6",
+        "feedback": "zappy-educacao-financeira-f 4 f 4 ee 1595 c 6 de 1 e 2 fa 5"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-09",
+      "difficultyWithinBand": "intermediario",
+      "title": "Corrigir por relações e não só por letras",
+      "objective": "Usar categorias de erro e rubricas para decidir retomadas.",
+      "responseType": "justification",
+      "prompt": "Numa compra de oitenta com desconto de vinte, um estudante responde vinte à pergunta sobre preço final. A intervenção é distinguir o que foi retirado do que permanece, não ensinar novamente toda a multiplicação. Uma nova oferta permite verificar se a distinção foi conservada. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Usar categorias de erro e rubricas para decidir retomadas.",
+      "explanation": "O gabarito mostra qual alternativa foi escolhida, mas a correção precisa explicar por que ela atende ao pedido. Compare dado, regra, conta e interpretação. Uma letra certa com uma justificativa incompatível pode indicar acaso; uma conta incompleta pode revelar que parte do raciocínio já foi construída.\n\nUse categorias simples para registrar a necessidade: vocabulário, representação, seleção de dados, base ou período, procedimento, cálculo e conferência. Elas ajudam a escolher a retomada sem transformar um erro numa característica da pessoa. Um mesmo estudante pode precisar de apoio em uma categoria e trabalhar bem em outra.\n\nNa rubrica de justificativa, procure a relação que sustenta a conclusão e uma condição pertinente de revisão. Aceite diferentes meios de comunicação. Não exija uma frase idêntica ao modelo. Depois, observe o uso numa questão nova. A correção só vira aprendizagem quando oferece um caminho de revisão e uma oportunidade de aplicar a relação novamente.",
+      "modelCase": "Numa compra de oitenta com desconto de vinte, um estudante responde vinte à pergunta sobre preço final. A intervenção é distinguir o que foi retirado do que permanece, não ensinar novamente toda a multiplicação. Uma nova oferta permite verificar se a distinção foi conservada.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-8636713a217a5b56a4c5",
+        "feedback": "zappy-educacao-financeira-1123 fb 609550 e 698473 b"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-10",
+      "difficultyWithinBand": "intermediario",
+      "title": "Aplicar simulados e analisar o conjunto",
+      "objective": "Preservar tentativas reservadas e interpretar limites do resultado.",
+      "responseType": "justification",
+      "prompt": "Uma turma acerta as duas questões de renda variável no simulado. Ainda é preciso verificar se distingue ação, fundo, índice e retorno com distribuições em outros problemas. A pontuação daquele conjunto é real, mas a inferência sobre todo o conteúdo precisa de mais evidência. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Preservar tentativas reservadas e interpretar limites do resultado.",
+      "explanation": "O simulado é uma amostra de desempenho sob condições definidas. Ele precisa ser separado das listas abertas, com gabarito comentado acessível depois da tentativa. Dificuldade prevista pelo autor não é dificuldade estatisticamente validada. Para validar itens, seria necessário observar respostas reais e revisar o conjunto.\n\nNa estrutura de dois mil e vinte e sete consultada, Anos Iniciais usa quinze questões em noventa minutos, com distribuição de oito, cinco e duas entre os macrotemas. Os demais níveis usam vinte em cem minutos, com dez, oito e duas. As questões têm cinco alternativas. O uso de calculadora e consulta é vedado; os recursos de acesso precisam seguir o regulamento e a organização escolar.\n\nAnalise o total junto com a cobertura dos tópicos e os registros de estudo. Duas questões de um macrotema não permitem concluir domínio de todos os seus instrumentos. O resultado orienta uma revisão, mas precisa ser combinado com prática variada e transferência. Para o adulto da EJA, esta preparação usa percurso único até o Nível três, sem selecionar série na plataforma; isso não redefine a elegibilidade oficial.",
+      "modelCase": "Uma turma acerta as duas questões de renda variável no simulado. Ainda é preciso verificar se distingue ação, fundo, índice e retorno com distribuições em outros problemas. A pontuação daquele conjunto é real, mas a inferência sobre todo o conteúdo precisa de mais evidência.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-44cd05c571372996456f",
+        "feedback": "zappy-educacao-financeira-8 c 41 e 1 d 414 a 5 dc 950628"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-11",
+      "difficultyWithinBand": "intermediario",
+      "title": "Trabalhar com famílias e com EJA",
+      "objective": "Definir papéis e preservar privacidade e tratamento adulto.",
+      "responseType": "justification",
+      "prompt": "Uma pessoa adulta compreende parcelamento no cotidiano, mas ainda não usa fatores percentuais. O professor parte de uma oferta fictícia, representa parcelas e total e ensina a notação. Não exige que ela exponha uma dívida real para demonstrar experiência. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Definir papéis e preservar privacidade e tratamento adulto.",
+      "explanation": "As famílias podem ajudar a organizar acesso, rotina e conversa sobre o exemplo. A escola continua responsável por planejar ensino e aplicação. Uma orientação clara informa o que foi estudado, qual apoio é permitido e como registrar uma dúvida, sem pedir renda ou expor dificuldades de um estudante no grupo.\n\nNa EJA, parta dos objetivos e experiências de cada pessoa, sem presumir que todo adulto administra orçamento doméstico, tem emprego formal ou é responsável por crianças. Use situações fictícias e permita que a experiência pessoal entre por escolha, com privacidade. Retomar uma metade ou uma operação básica não exige linguagem infantil.\n\nA trilha adulta desta proposta cobre os fundamentos e avança aos conteúdos do Ensino Médio em básico, intermediário e avançado. Ela não precisa perguntar a série para escolher o percurso. O diagnóstico orienta apoios e retomadas dentro dessa trilha comum. Pais e professores têm cursos próprios de acompanhamento e ensino, porque exercer esses papéis exige aprendizagens diferentes da preparação como estudante.",
+      "modelCase": "Uma pessoa adulta compreende parcelamento no cotidiano, mas ainda não usa fatores percentuais. O professor parte de uma oferta fictícia, representa parcelas e total e ensina a notação. Não exige que ela exponha uma dívida real para demonstrar experiência.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-a27a333b4c5abd1ed22a",
+        "feedback": "zappy-educacao-financeira-bc 6768 fe 96 e 5 d 992 c 16 b"
+      }
+    },
+    {
+      "key": "realizador-educadores-intermediario-12",
+      "difficultyWithinBand": "intermediario",
+      "title": "Revisar o curso e produzir um plano de ensino",
+      "objective": "Integrar matriz, vídeos, prática, avaliação e atualização das fontes.",
+      "responseType": "justification",
+      "prompt": "No plano de porcentagem, o vídeo ensina todo e parte; a prática básica reconhece a base; a intermediária calcula e distingue grandezas; a avançada muda sucessivamente os preços; o simulado reserva outra situação. Uma dúvida sobre base volta à parte correspondente do vídeo e a uma variação inédita. Explique qual intervenção preserva a decisão de quem aprende.",
+      "expectedAnswer": "A análise deve conservar a relação: Integrar matriz, vídeos, prática, avaliação e atualização das fontes.",
+      "explanation": "Um plano de ensino completo liga cinco elementos. A matriz indica o que deve ser aprendido. O vídeo apresenta a explicação e um exemplo resolvido. A prática permite reconhecer, aplicar e combinar. A avaliação observa uma tentativa reservada. A revisão escolhe o próximo estudo a partir das dúvidas identificadas.\n\nAntes de gravar, confira a clareza da fala, os números e a sincronia entre a representação e a explicação. A parte de vídeo precisa ensinar o conceito inteiro; a apostila é consulta opcional. As experiências curtas entram quando tornam uma relação visível, sem substituir a base teórica. Legendas, contraste, leitura e alternativas de resposta precisam estar previstas na produção.\n\nDepois do primeiro uso, observe estudantes dos perfis atendidos. Uma conferência editorial ou um teste automático não demonstra que uma criança compreendeu. Registre quais representações ajudaram e quais termos ainda confundiram. Mantenha também a data das fontes. Quando o acervo oficial mudar, revise a matriz, os roteiros e os bancos afetados antes de anunciar alinhamento com uma nova edição.",
+      "modelCase": "No plano de porcentagem, o vídeo ensina todo e parte; a prática básica reconhece a base; a intermediária calcula e distingue grandezas; a avançada muda sucessivamente os preços; o simulado reserva outra situação. Uma dúvida sobre base volta à parte correspondente do vídeo e a uma variação inédita.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-8075d964fdd1b93ba216",
+        "feedback": "zappy-educacao-financeira-afc 45 a 7 c 73 f 95 fc 7 e 7 e 2"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-01",
+      "difficultyWithinBand": "avancado",
+      "title": "Planejar pela matriz e pela evidência",
+      "objective": "Ligar conteúdo, representação, prática e avaliação.",
+      "responseType": "justification",
+      "prompt": "Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso. O vídeo compara prazos; o básico reconhece a função; o intermediário escolhe uma condição adequada; o avançado altera a necessidade e pede nova análise. Cada etapa observa a mesma relação com exigência diferente. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Ligar conteúdo, representação, prática e avaliação.",
+      "explanation": "Planejar começa com uma pergunta concreta: o que o estudante deverá conseguir explicar ou resolver ao final? Em orçamento, por exemplo, queremos que relacione entradas, saídas e saldo no mesmo período. Essa finalidade orienta o vídeo, o exemplo, a prática e a avaliação. Uma lista de termos sozinha não mostra qual relação será ensinada.\n\nA matriz de preparação reúne os três macrotemas: planejamento financeiro, renda fixa e renda variável. Nos níveis mais altos, não podemos reduzir o curso a contas de consumo. Precisamos incluir instituições, economia, regras de remuneração, riscos e instrumentos. Os cadernos oficiais e as provas anteriores ajudam a observar o vocabulário e os tipos de relação cobrados.\n\nSepare o que a fonte confirma do que foi adaptado pedagogicamente. Para os Anos Iniciais, o regulamento consultado confirma a estrutura da prova e os macrotemas. A distribuição detalhada de microtemas proposta aqui é uma adaptação dos materiais disponíveis, sujeita a revisão quando houver orientação específica. Essa distinção permite oferecer uma formação completa sem chamar uma escolha editorial de programa oficial publicado.",
+      "modelCase": "Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso. O vídeo compara prazos; o básico reconhece a função; o intermediário escolhe uma condição adequada; o avançado altera a necessidade e pede nova análise. Cada etapa observa a mesma relação com exigência diferente.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-120d4e6cb9183e99a53e",
+        "feedback": "zappy-educacao-financeira-08 bbb 5 bf 809235236267"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-02",
+      "difficultyWithinBand": "avancado",
+      "title": "Diagnosticar sem confundir barreiras",
+      "objective": "Distinguir leitura, operação, matemática e conceito financeiro.",
+      "responseType": "justification",
+      "prompt": "Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa. Você explica o termo e oferece outro caso. Se a relação aparece, o próximo estudo é de vocabulário e representação, sem repetir indiscriminadamente todas as operações. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Distinguir leitura, operação, matemática e conceito financeiro.",
+      "explanation": "Uma resposta errada pode ter origens diferentes. A pessoa pode desconhecer uma palavra, não conseguir operar a interface, perder uma informação do texto ou escolher uma regra financeira inadequada. O diagnóstico precisa separar essas possibilidades antes de decidir qual conteúdo retomar.\n\nApresente uma situação curta com dados visíveis. Se a leitura for barreira, leia sem interpretar. Se a operação for barreira, registre a escolha da pessoa e opere conforme a indicação. Depois peça que explique ou represente o que fez. A resposta oral, o desenho e a demonstração podem revelar uma compreensão que um texto escrito longo esconderia.\n\nEnsine uma operação ou um termo desconhecido antes de usá-lo como condição de avaliação. Registre o apoio, porque desempenho com leitura assistida e desempenho com leitura autônoma respondem a perguntas diferentes. Nenhum deles autoriza uma conclusão global sobre capacidade. Para o adulto da EJA, mantenha linguagem respeitosa e retome fundamentos sem supor escolarização uniforme. A trilha adulta chega ao Ensino Médio, mas começa pelo que precisa ser construído.",
+      "modelCase": "Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa. Você explica o termo e oferece outro caso. Se a relação aparece, o próximo estudo é de vocabulário e representação, sem repetir indiscriminadamente todas as operações.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-ed817a44af9cb35c9c0e",
+        "feedback": "zappy-educacao-financeira-866754 dc 87951 aaaa 2 f 1"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-03",
+      "difficultyWithinBand": "avancado",
+      "title": "Do concreto à representação",
+      "objective": "Construir a passagem entre objetos, desenhos, tabelas e expressões.",
+      "responseType": "justification",
+      "prompt": "O professor escreve cem vezes um vírgula um ao quadrado. Uma estudante obtém cento e vinte porque somou dez duas vezes. Volte à linha do segundo período, calcule dez por cento de cento e dez e relacione o resultado à segunda multiplicação. Depois varie o exemplo. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Construir a passagem entre objetos, desenhos, tabelas e expressões.",
+      "explanation": "Uma representação ajuda quando torna visível a relação que queremos ensinar. No saldo, podemos começar com fichas disponíveis, mover as usadas e observar o que ficou. Depois ligamos os movimentos a um desenho e a uma tabela. Só então a expressão entrada menos saída passa a resumir algo compreendido.\n\nNão é obrigatório percorrer sempre a mesma sequência. Um estudante pode entender por tabela e precisar de objetos para outra relação. O importante é explicitar a correspondência: esta linha registra este movimento; este número é o saldo depois dele. Evite apresentar várias representações novas ao mesmo tempo sem mostrar o que cada uma conserva.\n\nNos juros compostos, uma tabela preparada com cem, cento e dez e cento e vinte e um mostra que a segunda base é cento e dez. A fórmula com potência representa a repetição do fator. Antes de pedir a fórmula, confira se a pessoa identifica base, taxa e período. Na faixa inicial, reconhecer a mudança numa tabela pode ser o objetivo adequado; o cálculo geral vem quando os fundamentos forem ensinados.",
+      "modelCase": "O professor escreve cem vezes um vírgula um ao quadrado. Uma estudante obtém cento e vinte porque somou dez duas vezes. Volte à linha do segundo período, calcule dez por cento de cento e dez e relacione o resultado à segunda multiplicação. Depois varie o exemplo.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-173cb6318f38b84c84e5",
+        "feedback": "zappy-educacao-financeira-786 ada 0 a 5 c 61 cba 7 c 201"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-04",
+      "difficultyWithinBand": "avancado",
+      "title": "Adaptar a faixa sem reduzir o conceito",
+      "objective": "Variar linguagem e apoio preservando a relação financeira.",
+      "responseType": "justification",
+      "prompt": "Na liquidez, o básico reconhece que acesso importa. O intermediário compara necessidade amanhã e resgate em noventa dias. O avançado muda a necessidade para cento e vinte dias e pergunta quais outros critérios faltam. A relação fica mais exigente sem depender de multiplicações maiores. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Variar linguagem e apoio preservando a relação financeira.",
+      "explanation": "Adaptar não significa trocar todo conceito por uma moral sobre economizar. Uma criança pequena pode compreender que um recurso usado não continua disponível e que uma participação pode mudar de valor. Ela não precisa memorizar uma sigla nem calcular uma taxa geral para iniciar essas relações.\n\nNo Faísca, escolha poucas possibilidades, uma instrução e uma mudança visível. No Explorador, mantenha leitura e imagens disponíveis. No Construtor, ensine a ligação entre porcentagens usuais e partes do todo. Inventor pode passar da tabela à regra; Arquiteto compara critérios e contraexemplos; Visionário explicita hipóteses e limites dos modelos. Essas orientações não dispensam observar a pessoa.\n\nO avançado de uma faixa deve aumentar a exigência de raciocínio que ela teve oportunidade de construir. Para uma criança menor, mudar o prazo e pedir nova escolha pode ser um avanço relevante. Para quem já domina modelos, podemos combinar inflação, custos e período. Aumentar apenas os números não garante maior profundidade; antecipar álgebra sem ensino também não.",
+      "modelCase": "Na liquidez, o básico reconhece que acesso importa. O intermediário compara necessidade amanhã e resgate em noventa dias. O avançado muda a necessidade para cento e vinte dias e pergunta quais outros critérios faltam. A relação fica mais exigente sem depender de multiplicações maiores.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-06e23184bc30d197dba3",
+        "feedback": "zappy-educacao-financeira-377 e 87 d 22 b 6 e 2 a 25 c 2 d 5"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-05",
+      "difficultyWithinBand": "avancado",
+      "title": "Ensinar as contas financeiras",
+      "objective": "Expor dados, unidade, base, período e conferência.",
+      "responseType": "justification",
+      "prompt": "Um saldo de cem chega a cento e oito. A cesta de cem passa a cento e quatro. O saldo final compra cento e oito dividido por cento e quatro cestas, aproximadamente uma vírgula zero três oito cinco. Isso explica o ganho real sem começar por uma fórmula sem significado. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Expor dados, unidade, base, período e conferência.",
+      "explanation": "Uma resolução didática precisa mostrar por que a conta foi escolhida. Primeiro identificamos o que se pede e quais dados têm a mesma unidade e período. Depois representamos a relação, calculamos e conferimos se o resultado responde à pergunta. Escrever apenas a fórmula e o resultado deixa invisível a decisão principal.\n\nEm juros simples, o acréscimo de cada período usa o capital inicial. Nos compostos, o saldo atualizado pode se tornar a nova base. Taxa mensal e número de anos precisam ser colocados numa referência compatível. Converter uma taxa composta por simples multiplicação pode produzir um resultado incorreto; o fator acumulado depende do regime.\n\nNa comparação de retorno real, alinhe períodos e custos. Um rendimento líquido de oito por cento e uma inflação de quatro por cento dão fator real de um vírgula zero oito dividido por um vírgula zero quatro. O resultado é aproximadamente três vírgula oitenta e cinco por cento. A diferença de quatro pontos percentuais é uma aproximação, que precisa ser identificada como tal. Ensine primeiro o poder de compra que justifica a divisão.",
+      "modelCase": "Um saldo de cem chega a cento e oito. A cesta de cem passa a cento e quatro. O saldo final compra cento e oito dividido por cento e quatro cestas, aproximadamente uma vírgula zero três oito cinco. Isso explica o ganho real sem começar por uma fórmula sem significado.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-10df47c8de6791e545cd",
+        "feedback": "zappy-educacao-financeira-ce 72 a 83926 fae 3910 bf 7"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-06",
+      "difficultyWithinBand": "avancado",
+      "title": "Ensinar economia e instrumentos",
+      "objective": "Distinguir instituição, indicador, contrato e ativo.",
+      "responseType": "justification",
+      "prompt": "Uma pergunta apresenta uma debênture vendida num aplicativo de banco. O canal de venda não muda o emissor nem dá cobertura ordinária do FGC ao produto. Outra apresenta um ETF: conhecer o índice e os ativos é necessário antes de afirmar quais riscos ele acompanha. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Distinguir instituição, indicador, contrato e ativo.",
+      "explanation": "Muitos erros nas provas são de classificação de funções. B3 é uma instituição de mercado; Ibovespa é um índice. Selic é uma referência de juros; PIB mede produção num território e período. CDB é uma dívida bancária; ação é participação societária. Organizar essas diferenças prepara a interpretação antes de qualquer cálculo.\n\nUse cartões com a pergunta a que cada termo responde. Quem recebeu o dinheiro? Qual regra remunera? Quando o recurso pode ser usado? Quem assume o compromisso? Há proteção e quais limites? A regra conhecida de renda fixa não elimina todos os riscos. Uma ação pode gerar distribuições e variar de preço; o retorno precisa considerar os dois movimentos e os custos pertinentes.\n\nTrate os exemplos do curso como modelos de estudo. Produtos e normas têm condições próprias e podem mudar. O professor não precisa converter a aula numa recomendação de investimento nem pedir que os estudantes abram contas. O propósito é compreender relações, ler condições e reconhecer quando uma informação não basta para concluir.",
+      "modelCase": "Uma pergunta apresenta uma debênture vendida num aplicativo de banco. O canal de venda não muda o emissor nem dá cobertura ordinária do FGC ao produto. Outra apresenta um ETF: conhecer o índice e os ativos é necessário antes de afirmar quais riscos ele acompanha.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-f57838f4571b3548d564",
+        "feedback": "zappy-educacao-financeira-d 817912 fd 1 c 358090 dfb"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-07",
+      "difficultyWithinBand": "avancado",
+      "title": "Construir problemas por dificuldade",
+      "objective": "Planejar progressão com transferência e condições alteradas.",
+      "responseType": "justification",
+      "prompt": "Para comparar compra parcelada, o básico distingue parcela e total; o intermediário soma pagamentos; o avançado pode analisar datas sob uma taxa informada, depois de ensinar equivalência temporal. Sem essa hipótese, não é correto inferir uma taxa efetiva mensal apenas pela diferença entre os totais. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Planejar progressão com transferência e condições alteradas.",
+      "explanation": "Na biblioteca básica, ofereça relações claras e verifique os fundamentos. Na intermediária, peça aplicação com dados selecionados. Na avançada, combine relações, altere uma hipótese ou exija justificar uma conclusão. Cada dificuldade é relativa ao perfil; não corresponde automaticamente ao nível oficial da olimpíada.\n\nUma família de questões pode começar reconhecendo que frete entra no custo. Em seguida, comparar duas ofertas. Depois, introduzir quantidades diferentes e uma necessidade limitada. A oferta com menor preço unitário pode deixar de ser a escolha de menor gasto para aquela necessidade. A tarefa avançada exige usar o critério certo, não apenas fazer uma divisão maior.\n\nAntes de usar um problema, confira se há dados suficientes, unidade clara e uma resposta compatível com o que foi perguntado. Nas alternativas, use erros plausíveis, como ignorar o frete ou confundir desconto com preço final. Uma alternativa absurda pode facilitar a eliminação sem mostrar compreensão. Na justificativa, uma rubrica descreve relações observáveis; não premia tamanho do texto ou vocabulário sofisticado.",
+      "modelCase": "Para comparar compra parcelada, o básico distingue parcela e total; o intermediário soma pagamentos; o avançado pode analisar datas sob uma taxa informada, depois de ensinar equivalência temporal. Sem essa hipótese, não é correto inferir uma taxa efetiva mensal apenas pela diferença entre os totais.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-3b50381330d7730d478f",
+        "feedback": "zappy-educacao-financeira-11 c 28 a 528 f 3775 fc 6 b 03"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-08",
+      "difficultyWithinBand": "avancado",
+      "title": "Mediar sem entregar a resposta",
+      "objective": "Separar convite, explicação e evidência de aprendizagem.",
+      "responseType": "justification",
+      "prompt": "O estudante escolhe o título com maior taxa, embora só possa resgatar depois da data necessária. No estudo, pergunte quando ele precisa usar o recurso. Na revisão, confronte a necessidade com o prazo e ofereça outro caso. No simulado, essa pergunta já seria uma pista de conteúdo. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Separar convite, explicação e evidência de aprendizagem.",
+      "explanation": "Durante o estudo, a mediação pode apontar para o dado relevante sem fornecer a conclusão. Pergunte de qual valor saiu esse acréscimo ou qual prazo a história exige. Se a dúvida permanecer, explique com outro caso. Ensinar não é um problema; o que precisamos evitar é registrar a resposta construída pelo professor como demonstração independente.\n\nDepois da explicação, ofereça uma nova situação. A pessoa pode mostrar, falar, desenhar ou escrever a relação. Registre o tipo de apoio e observe se a ideia se conserva quando muda um dado. Um acerto acompanhado de justificativa incompatível ainda precisa de investigação; um cálculo errado com modelo correto pede uma retomada diferente.\n\nNo simulado reservado, respeite as condições combinadas e deixe o comentário de conteúdo para a correção. Se for necessário interromper para ensinar, registre essa mudança. A avaliação pode ser retomada com outro conjunto, mas o primeiro resultado já não descreve uma tentativa sem esse apoio. Essa clareza torna os registros úteis para planejar.",
+      "modelCase": "O estudante escolhe o título com maior taxa, embora só possa resgatar depois da data necessária. No estudo, pergunte quando ele precisa usar o recurso. Na revisão, confronte a necessidade com o prazo e ofereça outro caso. No simulado, essa pergunta já seria uma pista de conteúdo.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-14d25d5c2487a32fd313",
+        "feedback": "zappy-educacao-financeira-f 4 f 4 ee 1595 c 6 de 1 e 2 fa 5"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-09",
+      "difficultyWithinBand": "avancado",
+      "title": "Corrigir por relações e não só por letras",
+      "objective": "Usar categorias de erro e rubricas para decidir retomadas.",
+      "responseType": "justification",
+      "prompt": "Numa compra de oitenta com desconto de vinte, um estudante responde vinte à pergunta sobre preço final. A intervenção é distinguir o que foi retirado do que permanece, não ensinar novamente toda a multiplicação. Uma nova oferta permite verificar se a distinção foi conservada. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Usar categorias de erro e rubricas para decidir retomadas.",
+      "explanation": "O gabarito mostra qual alternativa foi escolhida, mas a correção precisa explicar por que ela atende ao pedido. Compare dado, regra, conta e interpretação. Uma letra certa com uma justificativa incompatível pode indicar acaso; uma conta incompleta pode revelar que parte do raciocínio já foi construída.\n\nUse categorias simples para registrar a necessidade: vocabulário, representação, seleção de dados, base ou período, procedimento, cálculo e conferência. Elas ajudam a escolher a retomada sem transformar um erro numa característica da pessoa. Um mesmo estudante pode precisar de apoio em uma categoria e trabalhar bem em outra.\n\nNa rubrica de justificativa, procure a relação que sustenta a conclusão e uma condição pertinente de revisão. Aceite diferentes meios de comunicação. Não exija uma frase idêntica ao modelo. Depois, observe o uso numa questão nova. A correção só vira aprendizagem quando oferece um caminho de revisão e uma oportunidade de aplicar a relação novamente.",
+      "modelCase": "Numa compra de oitenta com desconto de vinte, um estudante responde vinte à pergunta sobre preço final. A intervenção é distinguir o que foi retirado do que permanece, não ensinar novamente toda a multiplicação. Uma nova oferta permite verificar se a distinção foi conservada.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-7811d9713e85f7b0777f",
+        "feedback": "zappy-educacao-financeira-1123 fb 609550 e 698473 b"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-10",
+      "difficultyWithinBand": "avancado",
+      "title": "Aplicar simulados e analisar o conjunto",
+      "objective": "Preservar tentativas reservadas e interpretar limites do resultado.",
+      "responseType": "justification",
+      "prompt": "Uma turma acerta as duas questões de renda variável no simulado. Ainda é preciso verificar se distingue ação, fundo, índice e retorno com distribuições em outros problemas. A pontuação daquele conjunto é real, mas a inferência sobre todo o conteúdo precisa de mais evidência. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Preservar tentativas reservadas e interpretar limites do resultado.",
+      "explanation": "O simulado é uma amostra de desempenho sob condições definidas. Ele precisa ser separado das listas abertas, com gabarito comentado acessível depois da tentativa. Dificuldade prevista pelo autor não é dificuldade estatisticamente validada. Para validar itens, seria necessário observar respostas reais e revisar o conjunto.\n\nNa estrutura de dois mil e vinte e sete consultada, Anos Iniciais usa quinze questões em noventa minutos, com distribuição de oito, cinco e duas entre os macrotemas. Os demais níveis usam vinte em cem minutos, com dez, oito e duas. As questões têm cinco alternativas. O uso de calculadora e consulta é vedado; os recursos de acesso precisam seguir o regulamento e a organização escolar.\n\nAnalise o total junto com a cobertura dos tópicos e os registros de estudo. Duas questões de um macrotema não permitem concluir domínio de todos os seus instrumentos. O resultado orienta uma revisão, mas precisa ser combinado com prática variada e transferência. Para o adulto da EJA, esta preparação usa percurso único até o Nível três, sem selecionar série na plataforma; isso não redefine a elegibilidade oficial.",
+      "modelCase": "Uma turma acerta as duas questões de renda variável no simulado. Ainda é preciso verificar se distingue ação, fundo, índice e retorno com distribuições em outros problemas. A pontuação daquele conjunto é real, mas a inferência sobre todo o conteúdo precisa de mais evidência.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-03a776f9b01c52bb12c8",
+        "feedback": "zappy-educacao-financeira-8 c 41 e 1 d 414 a 5 dc 950628"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-11",
+      "difficultyWithinBand": "avancado",
+      "title": "Trabalhar com famílias e com EJA",
+      "objective": "Definir papéis e preservar privacidade e tratamento adulto.",
+      "responseType": "justification",
+      "prompt": "Uma pessoa adulta compreende parcelamento no cotidiano, mas ainda não usa fatores percentuais. O professor parte de uma oferta fictícia, representa parcelas e total e ensina a notação. Não exige que ela exponha uma dívida real para demonstrar experiência. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Definir papéis e preservar privacidade e tratamento adulto.",
+      "explanation": "As famílias podem ajudar a organizar acesso, rotina e conversa sobre o exemplo. A escola continua responsável por planejar ensino e aplicação. Uma orientação clara informa o que foi estudado, qual apoio é permitido e como registrar uma dúvida, sem pedir renda ou expor dificuldades de um estudante no grupo.\n\nNa EJA, parta dos objetivos e experiências de cada pessoa, sem presumir que todo adulto administra orçamento doméstico, tem emprego formal ou é responsável por crianças. Use situações fictícias e permita que a experiência pessoal entre por escolha, com privacidade. Retomar uma metade ou uma operação básica não exige linguagem infantil.\n\nA trilha adulta desta proposta cobre os fundamentos e avança aos conteúdos do Ensino Médio em básico, intermediário e avançado. Ela não precisa perguntar a série para escolher o percurso. O diagnóstico orienta apoios e retomadas dentro dessa trilha comum. Pais e professores têm cursos próprios de acompanhamento e ensino, porque exercer esses papéis exige aprendizagens diferentes da preparação como estudante.",
+      "modelCase": "Uma pessoa adulta compreende parcelamento no cotidiano, mas ainda não usa fatores percentuais. O professor parte de uma oferta fictícia, representa parcelas e total e ensina a notação. Não exige que ela exponha uma dívida real para demonstrar experiência.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-13439f4bef65bc25fa0e",
+        "feedback": "zappy-educacao-financeira-bc 6768 fe 96 e 5 d 992 c 16 b"
+      }
+    },
+    {
+      "key": "realizador-educadores-avancado-12",
+      "difficultyWithinBand": "avancado",
+      "title": "Revisar o curso e produzir um plano de ensino",
+      "objective": "Integrar matriz, vídeos, prática, avaliação e atualização das fontes.",
+      "responseType": "justification",
+      "prompt": "No plano de porcentagem, o vídeo ensina todo e parte; a prática básica reconhece a base; a intermediária calcula e distingue grandezas; a avançada muda sucessivamente os preços; o simulado reserva outra situação. Uma dúvida sobre base volta à parte correspondente do vídeo e a uma variação inédita. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+      "expectedAnswer": "A análise deve conservar a relação: Integrar matriz, vídeos, prática, avaliação e atualização das fontes.",
+      "explanation": "Um plano de ensino completo liga cinco elementos. A matriz indica o que deve ser aprendido. O vídeo apresenta a explicação e um exemplo resolvido. A prática permite reconhecer, aplicar e combinar. A avaliação observa uma tentativa reservada. A revisão escolhe o próximo estudo a partir das dúvidas identificadas.\n\nAntes de gravar, confira a clareza da fala, os números e a sincronia entre a representação e a explicação. A parte de vídeo precisa ensinar o conceito inteiro; a apostila é consulta opcional. As experiências curtas entram quando tornam uma relação visível, sem substituir a base teórica. Legendas, contraste, leitura e alternativas de resposta precisam estar previstas na produção.\n\nDepois do primeiro uso, observe estudantes dos perfis atendidos. Uma conferência editorial ou um teste automático não demonstra que uma criança compreendeu. Registre quais representações ajudaram e quais termos ainda confundiram. Mantenha também a data das fontes. Quando o acervo oficial mudar, revise a matriz, os roteiros e os bancos afetados antes de anunciar alinhamento com uma nova edição.",
+      "modelCase": "No plano de porcentagem, o vídeo ensina todo e parte; a prática básica reconhece a base; a intermediária calcula e distingue grandezas; a avançada muda sucessivamente os preços; o simulado reserva outra situação. Uma dúvida sobre base volta à parte correspondente do vídeo e a uma variação inédita.",
+      "rubric": [
+        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+        "Preservar privacidade e decisão de quem aprende.",
+        "Alterar uma condição pertinente e prever como observar transferência."
+      ],
+      "zappyVoiceKeys": {
+        "instruction": "zappy-educacao-financeira-2651c5ae9f7ad2924ba6",
+        "feedback": "zappy-educacao-financeira-afc 45 a 7 c 73 f 95 fc 7 e 7 e 2"
+      }
+    }
+  ]
+}

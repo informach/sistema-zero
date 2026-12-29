@@ -6,9 +6,9 @@
  * pipe quando a origem é cancelada — senão viraria `unhandledRejection` (que o
  * `index.ts` trata derrubando o processo). O timer é `unref`'d e o abort idempotente.
  *
- * OBS: aplicamos isto só no corpo da RESPOSTA. O corpo da REQUISIÇÃO não é piped
- * (o teto é enforçado pelo `maxRequestBodySize` do Bun.serve) — pipar o stream de
- * entrada do Bun sob latência disparava um erro interno de `node:stream`.
+ * OBS: aplicamos isto só no corpo da RESPOSTA. O corpo da REQUISIÇÃO não é piped: a
+ * stage de proxy o lê inteiro com `getReader()` (`request-body.ts`, com o teto da rota) —
+ * pipar o stream de entrada do Bun sob latência disparava um erro interno de `node:stream`.
  */
 export function idleTimeoutStream(
   body: ReadableStream<Uint8Array>,

@@ -37,22 +37,7 @@ jobs:
         id: qualification
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          node --input-type=module <<'JS'
-          import assert from 'node:assert/strict'
-          import {readFileSync,appendFileSync} from 'node:fs'
-          import {execFileSync} from 'node:child_process'
-          const {RUNTIME_TARGET:target,GITHUB_REPOSITORY:repo,GH_TOKEN:token}=process.env
-          assert(['production','staging'].includes(target))
-          const d=JSON.parse(readFileSync(`scripts/release/objectives-python-${target}.json`,'utf8'))
-          assert(/^[0-9]+$/.test(String(d.qualificationRun))&&/^[a-f0-9]{40}$/.test(d.qualifiedSource))
-          const response=await fetch(`https://api.github.com/repos/${repo}/actions/runs/${d.qualificationRun}`,{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(30000)})
-          assert(response.ok)
-          const proof=await response.json()
-          assert(proof.status==='completed'&&proof.conclusion==='success'&&proof.head_sha===d.qualifiedSource&&proof.path==='.github/workflows/studio-runtime-image.yml')
-          execFileSync('git',['merge-base','--is-ancestor',d.qualifiedSource,'HEAD'])
-          appendFileSync(process.env.GITHUB_OUTPUT,`run=${d.qualificationRun}\nsha=${d.qualifiedSource}\n`)
-          JS
+        run: node scripts/ci/python-release-source.mjs
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'

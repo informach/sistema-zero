@@ -11,8 +11,16 @@
  * - **Não tem `onSave`.** O salvamento é automático (o autosave da oficina); quem quer gravar na
  *   hora chama `handle.flush()` e recebe o documento confirmado.
  */
+
+import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 import type { JSX, Ref } from 'react'
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import type { MoldaPlatformListen } from '../components/appContext'
+import { MoldaFaixaNaAulaProvider } from '../components/editor/scene/faisca/faixaNaAula'
 import { SceneProjectNameLock } from '../components/editor/scene/SceneProjectName'
 import { SceneWorkshopHost } from '../components/editor/scene/SceneWorkshopHost'
 import { MoldaToolAccessProvider } from '../components/toolAccess'
@@ -61,6 +69,8 @@ export function moldaLessonViewNamespace(namespace: string): string {
 }
 
 export interface MoldaLessonProps {
+  presentation?: import('@sistemazero/core/creator-tools').CreatorPedagogicalPresentation
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /**
    * O documento com que a oficina abre: o rascunho/entrega da criança ou o que o host criou com
    * `createLessonSceneDocument`. Aceita o objeto, o JSON de `sceneToJson` ou o texto dele; é lido
@@ -99,6 +109,18 @@ export interface MoldaLessonProps {
    * true})` com o começo do professor (`createLessonSceneDocument`) e remonta (`key` nova).
    */
   onUnreadableDraft?: (reason: MoldaLessonUnreadableReason) => void
+  /**
+   * O envio do bloco (`FAIXA_NA_AULA`, 17/12/2026): o "Pronto!" da tela da faixa chama isto.
+   * `true` = enviado (a tela mostra a festa); `false` = não foi (o bloco mostra o porquê).
+   */
+  onFinish?: () => Promise<boolean>
+  /** O Ouvir da plataforma (a voz do Zappy, só no Kids) para a tela da faixa. */
+  renderPlatformListen?: MoldaPlatformListen
+  /**
+   * A Proposta da parte (Visionário, 18/12/2026): objetivo (título da parte), público, critérios e
+   * se a parte pede teste com pessoas. A tela do Visionário a mostra só para ler.
+   */
+  lessonBrief?: LessonBriefView
   theme?: 'light' | 'dark'
   /** Palco injetável (testes e playground). */
   viewportFactory?: SceneViewportFactory
@@ -132,6 +154,8 @@ function combinedAccess(
 }
 
 export function MoldaLesson({
+  presentation,
+  presentationControls,
   initialDocument,
   namespace,
   allowTools,
@@ -140,6 +164,9 @@ export function MoldaLesson({
   readOnly = false,
   onChange,
   onUnreadableDraft,
+  onFinish,
+  renderPlatformListen,
+  lessonBrief,
   theme = 'light',
   viewportFactory,
   handleRef,
@@ -256,6 +283,7 @@ export function MoldaLesson({
     <div
       data-molda-theme={theme}
       data-molda-lesson=""
+      data-creator-reduced-motion={presentation?.supports.reducedMotion || undefined}
       className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-mld-bg text-mld-text"
     >
       {status === 'error' || status === 'unsupported' || status === 'invalid' || !boot ? (
@@ -277,33 +305,54 @@ export function MoldaLesson({
           {COPY.lesson.loading}
         </p>
       ) : (
-        <MoldaToolAccessProvider access={access}>
-          <SceneProjectNameLock locked={locked}>
-            <ToastProvider>
-              <p
-                data-molda-lesson-status=""
-                data-over={over ? 'true' : undefined}
-                className="shrink-0 px-3 py-1 text-sm text-mld-text-soft"
-              >
-                {locked ? `${COPY.lesson.readOnly} ` : ''}
-                {COPY.lesson.triangles(triangles, maxTriangles)}
-              </p>
-              {over && (
-                <p role="alert" className="shrink-0 px-3 pb-1 text-sm font-semibold">
-                  {COPY.lesson.overLimit(maxTriangles)}
-                </p>
-              )}
-              <SceneWorkshopHost
-                store={boot.store}
-                initialId={boot.seed.id}
-                exitable={false}
-                theme={theme}
-                onEditorChange={onEditorChange}
-                {...(viewportFactory ? { viewportFactory } : {})}
-              />
-            </ToastProvider>
-          </SceneProjectNameLock>
-        </MoldaToolAccessProvider>
+        <CreatorPresentationProvider value={presentation ?? null}>
+          <CreatorPresentationActionsProvider value={presentationControls ?? null}>
+            <MoldaToolAccessProvider access={access}>
+              <SceneProjectNameLock locked={locked}>
+                <ToastProvider>
+                  <p
+                    data-molda-lesson-status=""
+                    data-over={over ? 'true' : undefined}
+                    className="shrink-0 px-3 py-1 text-sm text-mld-text-soft"
+                  >
+                    {locked ? `${COPY.lesson.readOnly} ` : ''}
+                    {COPY.lesson.triangles(triangles, maxTriangles)}
+                  </p>
+                  {over && (
+                    <p role="alert" className="shrink-0 px-3 pb-1 text-sm font-semibold">
+                      {COPY.lesson.overLimit(maxTriangles)}
+                    </p>
+                  )}
+                  {locked ? (
+                    <SceneWorkshopHost
+                      store={boot.store}
+                      initialId={boot.seed.id}
+                      exitable={false}
+                      theme={theme}
+                      onEditorChange={onEditorChange}
+                      {...(viewportFactory ? { viewportFactory } : {})}
+                    />
+                  ) : (
+                    <MoldaFaixaNaAulaProvider
+                      aoTerminar={onFinish}
+                      listen={renderPlatformListen}
+                      proposta={lessonBrief}
+                    >
+                      <SceneWorkshopHost
+                        store={boot.store}
+                        initialId={boot.seed.id}
+                        exitable={false}
+                        theme={theme}
+                        onEditorChange={onEditorChange}
+                        {...(viewportFactory ? { viewportFactory } : {})}
+                      />
+                    </MoldaFaixaNaAulaProvider>
+                  )}
+                </ToastProvider>
+              </SceneProjectNameLock>
+            </MoldaToolAccessProvider>
+          </CreatorPresentationActionsProvider>
+        </CreatorPresentationProvider>
       )}
     </div>
   )

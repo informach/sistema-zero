@@ -2,6 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import type { Logger } from '@sistemazero/core/logging'
 import { ipMatchesAny } from '@sistemazero/core/security'
 import type { HttpMethod } from '../../domain/routing/route'
+import { routeTelemetryLogger } from './route-telemetry'
 import type { GatewayContext } from './stage.port'
 
 /**
@@ -59,7 +60,7 @@ export function createContext(input: CreateContextInput): GatewayContext {
   const incomingId = request.headers.get('x-request-id')?.trim()
   const requestId = incomingId && REQUEST_ID_RE.test(incomingId) ? incomingId : randomUUID()
   const { traceparent, traceId } = resolveTraceparent(request.headers.get('traceparent'))
-  return {
+  const ctx: GatewayContext = {
     requestId,
     traceparent,
     traceId,
@@ -68,7 +69,7 @@ export function createContext(input: CreateContextInput): GatewayContext {
     url,
     clientIp: input.clientIp,
     startedAt: Date.now(),
-    logger: input.logger,
+    logger: routeTelemetryLogger(input.logger, () => ctx),
     requestedVersion: '',
     versionFromPath: false,
     upstreamPath: `${url.pathname}${url.search}`,
@@ -76,6 +77,7 @@ export function createContext(input: CreateContextInput): GatewayContext {
     upstreamBody: request.body,
     responseHeaders: new Headers(),
   }
+  return ctx
 }
 
 /**
@@ -84,7 +86,11 @@ export function createContext(input: CreateContextInput): GatewayContext {
  */
 export async function ensureRawBody(ctx: GatewayContext): Promise<string> {
   if (ctx.rawBody !== undefined) return ctx.rawBody
-  const text = ctx.method === 'GET' || ctx.method === 'HEAD' ? '' : await ctx.request.text()
+  // Pelo `Response`, não `ctx.request.text()`: o `onParse` do Elysia já tocou no `request.body` e,
+  // no Bun 1.3.11, aí o `text()` do pedido nunca termina se o cliente cai no meio do corpo (o
+  // pedido fica pendente para sempre); pelo `Response` a leitura rejeita com `AbortError`.
+  const text =
+    ctx.method === 'GET' || ctx.method === 'HEAD' ? '' : await new Response(ctx.request.body).text()
   ctx.rawBody = text
   ctx.upstreamBody = text
   return text

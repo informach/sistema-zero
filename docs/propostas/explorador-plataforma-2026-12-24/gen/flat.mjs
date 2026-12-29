@@ -1,0 +1,44 @@
+/** Desenhos flat 2D da proposta, montados a partir do elenco oficial (art/aulas/flat-2d/prototipos). */
+import {createRequire} from 'node:module';import {readFileSync} from 'node:fs'
+const R='C:/Users/tocha/projects/sistema-zero/',{chromium}=createRequire(R+'packages/funnel/package.json')('playwright')
+let uid=0
+const le=n=>{const u='u'+(++uid)+'-';return readFileSync(R+`art/aulas/flat-2d/prototipos/${n}.svg`,'utf8').replace(/ (id|aria-labelledby)="([^"]+)"/g,(_,a,v)=>` ${a}="${u}${v}"`).replace(/url\(#/g,'url(#'+u).replace(/<title[\s\S]*?<\/desc>/,'')}
+const dentro=n=>le(n).replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'')
+/** personagem em (x,y) na escala s; braços em graus (0 = para baixo, 150 = para cima) */
+const P=(n,x,y,s,{be=10,bd=10,me='open',md='open',ae=-5,ad=5,boca,rosto}={})=>`<g class="pes" data-o='${JSON.stringify({be,bd,me,md,ae,ad,boca})}' transform="translate(${x} ${y}) scale(${s})">${dentro(n)}</g>`
+const Z=(pose,x,y,s)=>`<g class="zap" data-pose="${pose}" transform="translate(${x} ${y}) scale(${s})">${dentro('zappy')}</g>`
+const conf=(L)=>L.map(([x,y,c,r])=>`<rect x="${x}" y="${y}" width="20" height="11" rx="3" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')
+const estrela=(x,y,s,c='#ffc02e')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-10 2.9-3.6 9.8-2.9 4.6 1.8 6.1 8.6 0 5.1-6.1 8.6-4.6 1.8-9.8-2.9-2.9-3.6Z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`
+const tela=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#26324c"/><rect x="${x+12}" y="${y+12}" width="${w-24}" height="${h-24}" rx="9" fill="#8fd3ff"/><path d="M${x+12} ${y+h*.68}Q${x+w*.3} ${y+h*.5} ${x+w*.55} ${y+h*.66}T${x+w-12} ${y+h*.6}V${y+h-21}a9 9 0 0 1-9 9H${x+21}a9 9 0 0 1-9-9Z" fill="#3fb86b"/>`
+const trofeu=`<path d="M430 640h140v26a10 10 0 0 1-10 10H440a10 10 0 0 1-10-10Z" fill="#7a3c00"/><path d="M478 585h44v58h-44Z" fill="#e39a00"/><path d="M428 470c-46-4-52 70 22 78M572 470c46-4 52 70-22 78" fill="none" stroke="#e39a00" stroke-width="15" stroke-linecap="round"/><path d="M424 440h152v62c0 62-38 92-76 92s-76-30-76-92Z" fill="#ffc02e"/><path d="M424 440h40v62c0 48 14 76 32 90-40-4-72-34-72-90Z" fill="#ffd873"/>${estrela(500,512,3,'#fff')}`
+const rosto=(n,f)=>[256,256,`0 0 256 256`,`<clipPath id="c${n}"><circle cx="128" cy="128" r="128"/></clipPath><g clip-path="url(#c${n})"><rect width="256" height="256" fill="${f}"/>${P(n,-116,-19,1.016)}</g>`]
+const CENAS={
+ 'zappy-feliz':[300,300,'48 157 384 384',Z('feliz',0,0,1)],'zappy-fala':[300,300,'48 157 384 384',Z('fala',0,0,1)],'zappy-dorme':[300,300,'48 157 384 384',Z('dorme',0,0,1)],'zappy-festa':[300,300,'48 157 384 384',Z('festa',0,0,1)],'zappy-pensa':[300,300,'48 157 384 384',Z('pensa',0,0,1)],
+ moeda:[300,300,'0 0 300 300',`<circle cx="150" cy="156" r="140" fill="#b97400"/><circle cx="150" cy="146" r="140" fill="#ffc02e"/><circle cx="150" cy="146" r="112" fill="#ffd45e"/><circle cx="150" cy="146" r="112" fill="none" stroke="#e39a00" stroke-width="7"/>${Z('moeda',30,-30,.5)}`],
+ 'helena-rosto':rosto('helena','#ffe9c7'),'julio-rosto':rosto('julio','#dbe6f2'),
+ 'dede-corpo':[192,640,'127 48 226 660',P('dede-crianca',0,0,1)],
+ helena:[500,640,'10 20 500 640',P('helena',0,0,1,{bd:62,ad:-60,md:'alto',boca:'E'})],
+ vitoria:[1000,943,'0 0 1000 943',conf([[130,120,'#c8246f',20],[300,70,'#0b7a54',-30],[700,60,'#1b5cf3',35],[880,140,'#ffc02e',-20],[60,330,'#1b5cf3',60],[930,350,'#c8246f',10],[400,200,'#ffc02e',50],[620,230,'#0b7a54',-45],[220,240,'#6d3bf5',12],[790,250,'#b55a00',-12]])+`<ellipse cx="500" cy="905" rx="450" ry="26" fill="#0f1a33" opacity=".12"/>`+P('dede-crianca',-10,205,1,{be:152,bd:152,me:'alto',md:'alto',ae:-8,ad:8,boca:'E'})+P('debinha-crianca',530,205,1,{be:152,bd:152,me:'alto',md:'alto',ae:-8,ad:8,boca:'E'})+Z('festa',308,-48,.8)+`<path d="M380 676h240a14 14 0 0 1 14 14v26H366v-26a14 14 0 0 1 14-14Z" fill="#c98a4b"/><path d="M392 716h34v186h-34ZM574 716h34v186h-34Z" fill="#a86c33"/>`+trofeu],
+ criar:[940,1000,'0 0 940 1000',estrela(150,170,3.6)+estrela(820,330,2.8,'#c8246f')+estrela(560,90,2.4)+P('dede-crianca',20,170,1.05,{be:24,bd:62,ae:-14,ad:-26,md:'point',boca:'E'})+Z('fala',520,-60,.86)+tela(430,430,440,290)+`<circle cx="545" cy="588" r="26" fill="#ff8337"/><circle cx="553" cy="582" r="5" fill="#0f1a33"/><path d="M640 612h84v20h-84ZM746 566h70v20h-70Z" fill="#b55a00"/>${estrela(781,536,1.7)}<path d="M620 720h60v44h-60Z" fill="#26324c"/><rect x="566" y="756" width="168" height="18" rx="9" fill="#26324c"/><rect x="60" y="772" width="840" height="34" rx="14" fill="#c98a4b"/><path d="M84 806h792v170a14 14 0 0 1-14 14H98a14 14 0 0 1-14-14Z" fill="#a86c33"/><path d="M84 806h792v22H84Z" fill="#8a5526"/>`],
+ explorer:[600,600,'0 0 600 600',`<rect width="600" height="600" fill="#1b5cf3"/><circle cx="300" cy="306" r="262" fill="#4d82ff"/><circle cx="300" cy="306" r="214" fill="#bfe3ff"/><path d="M94 356Q190 276 300 344T506 330A214 214 0 0 1 104 390Z" fill="#7fd29a"/><path d="M112 410Q240 340 372 400T488 408A214 214 0 0 1 112 410Z" fill="#3fb86b"/>${P('debinha-crianca',132,82,.7,{be:22,bd:120,ad:-20,md:'alto',boca:'E'})}<g transform="translate(436 206) scale(.9)"><circle r="46" fill="#b97400"/><circle r="38" fill="#fff"/><path d="M-9 9 20-24 9 9Z" fill="#cf3f36"/><path d="M-9 9 9 9-20 28Z" fill="#26324c" transform="translate(0 -2)"/></g>`+estrela(110,110,2.6)+estrela(500,470,2.2)],
+}
+const quais=process.argv.slice(2),b=await chromium.launch(),p=await b.newPage()
+for(const [n,[w,h,vb,x]] of Object.entries(CENAS)){if(quais.length&&!quais.includes(n))continue
+ await p.setViewportSize({width:w*2,height:h*2});await p.setContent(`<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" style="display:block;width:100vw;height:100vh">${x}</svg>`)
+ await p.evaluate(()=>{const N='http://www.w3.org/2000/svg',mk=(h)=>{const g=document.createElementNS(N,'g');g.innerHTML=h;return g}
+  for(const c of document.querySelectorAll('.pes')){const o=JSON.parse(c.dataset.o),q=s=>c.querySelector(s)
+   for(const [l,a,f,m,sg] of [['e',o.be,o.ae,o.me,1],['d',o.bd,o.ad,o.md,-1]]){const br=q(`[data-part="braco-${l}"]`),an=q(`[data-part="antebraco-${l}"]`)
+    br.setAttribute('transform',br.getAttribute('transform').replace(/rotate\([^)]*\)/,`rotate(${sg*a})`));an.setAttribute('transform',an.getAttribute('transform').replace(/rotate\([^)]*\)/,`rotate(${f})`))
+    for(const k of br.querySelectorAll('[data-hand]'))k.style.display=k.dataset.hand===m?'':'none'}
+   if(o.boca)for(const v of c.querySelectorAll('[data-viseme]'))v.style.display=v.dataset.viseme===o.boca?'':'none'}
+  for(const z of document.querySelectorAll('.zap')){const pose=z.dataset.pose,nó=i=>z.querySelector(`[data-edi-object^="node-${i}"]`),olhos=['f6ca1afb','009c958d','83f602c0','c2324a73'],cab=nó('ec50a863').parentNode
+   const braco=(d,lado,emcima)=>{const g=mk(`<g ${lado<0?'transform="translate(500 0) scale(-1 1)"':''}><path d="${d}" fill="none" stroke="${emcima?'#4b5368':'#373d4c'}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${d.match(/([\d.]+) ([\d.]+)$/)[1]}" cy="${d.match(/([\d.]+) ([\d.]+)$/)[2]}" r="11" fill="${emcima?'#4b5368':'#373d4c'}"/></g>`);const alvo=lado<0?z.querySelector('[id$="zappy-braco-direito"]'):nó('29056f62');emcima?cab.append(g):alvo.before(g);if(lado<0)alvo.remove();else for(const i of ['29056f62','1dec174c','2a267142'])nó(i).remove();return g}
+   const arcos=(cima)=>{olhos.forEach(i=>nó(i).remove());cab.append(mk([202.5,297.5].map(x=>`<path d="M${x-23} 238Q${x} ${cima?206:262} ${x+23} 238" fill="none" stroke="#fff2db" stroke-width="8" stroke-linecap="round"/>`).join('')))}
+   const semBoca=(d)=>{['ec50a863','62c1048b','800e1b20'].forEach(i=>nó(i).remove());cab.append(mk(`<path d="${d}" fill="none" stroke="#fff2db" stroke-width="5" stroke-linecap="round"/>`))}
+   if(pose==='fala')braco('M277 323C318 326 352 306 366 268',1)
+   if(pose==='festa'){braco('M277 323C322 324 356 300 368 256',1);braco('M277 323C322 324 356 300 368 256',-1);arcos(true)}
+   if(pose==='dorme'){arcos(false);semBoca('M241 278Q250 284 259 278')}
+   if(pose==='pensa'){for(const [i,x] of [['009c958d',5],['c2324a73',5]]){nó(i).firstElementChild.setAttribute('transform',`translate(${x} -9)`)}semBoca('M240 280Q252 274 262 279');braco('M277 340C330 366 330 330 283 306',1,true)}
+   if(pose==='moeda'){for(const e of z.querySelectorAll('[fill],[stroke]'))for(const a of ['fill','stroke']){const v=e.getAttribute(a);if(!v||v==='none')continue;let l=.8;if(v[0]==='#'){const k=v.length===4?[1,2,3].map(i=>parseInt(v[i]+v[i],16)):[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));l=(k[0]*.3+k[1]*.59+k[2]*.11)/255}e.setAttribute(a,l<.12?'#6b4000':l<.35?'#b97400':l<.65?'#e39a00':l<.85?'#ffc02e':'#fff3c4')}}}})
+ await p.screenshot({path:`shots/flat/${n}.png`,omitBackground:true});console.log(n)}
+await b.close()

@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util'
 import type { Logger } from '@sistemazero/core/logging'
 import type { OfferRepository } from '../../domain/ports/offer-repository.port'
 import type { ProductRepository } from '../../domain/ports/product-repository.port'
@@ -41,6 +42,16 @@ export class UpdateProductService {
   async execute(command: UpdateProductCommand): Promise<ProductView> {
     const product = await this.products.findById(command.id)
     if (!product) throw new ProductNotFoundError()
+    if (
+      product.metadata?.commerceModel === 'family_v2' &&
+      command.metadata !== undefined &&
+      (command.metadata?.commerceModel !== 'family_v2' ||
+        command.metadata.familyCatalogKey !== product.metadata.familyCatalogKey ||
+        !isDeepStrictEqual(command.metadata.familyLibrary, product.metadata.familyLibrary))
+    )
+      throw new ValidationError(
+        'A identidade comercial do produto familiar não pode ser redirecionada.',
+      )
 
     const touchesDetails =
       command.name !== undefined ||

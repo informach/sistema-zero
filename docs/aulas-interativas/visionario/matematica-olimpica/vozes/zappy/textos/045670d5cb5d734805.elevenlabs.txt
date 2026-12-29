@@ -1,0 +1,1 @@
+[engaging, conversational voice] Para n inteiro, 2ⁿ é maior que n ao quadrado sempre, a partir de um certo n. Qual é esse primeiro n?

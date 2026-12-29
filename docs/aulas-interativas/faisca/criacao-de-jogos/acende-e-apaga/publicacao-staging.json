@@ -1,0 +1,144 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-24T12:32:26.712Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "0931366e-00ee-4952-be01-9861264d19ed",
+  "courseSlug": "acende-e-apaga",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/0931366e-00ee-4952-be01-9861264d19ed",
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/acende-e-apaga",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "modules": [
+    {
+      "id": "f8a14ae8-cf75-4745-86b2-612c0eb0d1e5",
+      "title": "Acende e apaga",
+      "lessons": 2
+    }
+  ],
+  "sequentialLock": true,
+  "studioUnlockBlocks": [
+    "sz_cv_cara",
+    "sz_cv_luz",
+    "sz_cv_pular",
+    "sz_frame_cv_acender",
+    "sz_frame_cv_comecar",
+    "sz_frame_cv_tocar"
+  ],
+  "cover": "../capas/acende-e-apaga/capa-do-curso.jpg",
+  "coverSha256": "d1013cc3f252fe405b86545dec2b75f8ec89ca3bcd053ca58040a7e866143d15",
+  "materials": {
+    "attachments": []
+  },
+  "lessons": [
+    {
+      "id": "86daa15f-3a4e-49e2-9a2a-e281dde0cb94",
+      "slug": "aula-1",
+      "title": "A luz da lâmpada",
+      "manifest": "aula-1.manifesto.json",
+      "manifestSha256": "dffec2ae98b25fa488554e2e4f887896e0f1d96e7e217abe488711a633e22de9",
+      "published": true,
+      "publishedRevision": "10e982204dd20a4b24351093feecdf90f71926777c0b7f0a687c00e1e9f844e1",
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "No escuro e no claro",
+          "file": "A1-P1.mp4",
+          "sha256": "152c9d2b263ec1b272aec1acd0ea4b6cd9a5382df42beba3530fa6abd9f8e544",
+          "vimeoId": "1257803047",
+          "durationSeconds": 53,
+          "cover": "../capas/acende-e-apaga/aula-01-parte-01.png",
+          "coverSha256": "94afc6272b761a2373c58770194a5670db0aaaebcdf105bcf2f824aa1ee0df20"
+        },
+        {
+          "part": 2,
+          "title": "Começa no escuro",
+          "file": "A1-P2.mp4",
+          "sha256": "2ac708f810433694a49ab019e804ec4016fefcd245678c3f387eb68d8cf5dea3",
+          "vimeoId": "1257803046",
+          "durationSeconds": 72,
+          "cover": "../capas/acende-e-apaga/aula-01-parte-02.png",
+          "coverSha256": "16e4b72efaa6192c225a8934e4d821afc8e3d6f07302bd1a5a4df340372dd5e5"
+        },
+        {
+          "part": 3,
+          "title": "O toque acende",
+          "file": "A1-P3.mp4",
+          "sha256": "9201a27e86dd08cced95c77288622ddcbbb5df215e847603f2373b2c39114452",
+          "vimeoId": "1257803113",
+          "durationSeconds": 65,
+          "cover": "../capas/acende-e-apaga/aula-01-parte-03.png",
+          "coverSha256": "5dbfafb794586456153c3e87e49ec7dc98533b39c54e8c71906cedd3ccb426e6"
+        }
+      ]
+    },
+    {
+      "id": "d31be48d-0dfe-499b-abd5-eccdaae8ccdc",
+      "slug": "aula-2",
+      "title": "O gato acorda no claro",
+      "manifest": "aula-2.manifesto.json",
+      "manifestSha256": "bbb6415b19cce318de81ba47e2667404c05cc690bc5469b39966c31f8cf85e5e",
+      "published": true,
+      "publishedRevision": "03978b4a8e36003491297eb711abb65e4151955e3b8172db0015905df52d5c7e",
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O gato espera a luz",
+          "file": "A2-P1.mp4",
+          "sha256": "65b07ff6060124687faf8adf7fda652278f0495c2322e61e0d46ace0aac8de89",
+          "vimeoId": "1257803116",
+          "durationSeconds": 76,
+          "cover": "../capas/acende-e-apaga/aula-02-parte-01.png",
+          "coverSha256": "84e7f0b4828d5b1e21feb6b4b2a47cb01ac596fd0777404dce3553602675c948"
+        },
+        {
+          "part": 2,
+          "title": "A carinha no claro",
+          "file": "A2-P2.mp4",
+          "sha256": "133c55f1a8291a21f8fd536e86fec5b65a962c42a03443acdd2ad1dcd89fc837",
+          "vimeoId": "1257803161",
+          "durationSeconds": 81,
+          "cover": "../capas/acende-e-apaga/aula-02-parte-02.png",
+          "coverSha256": "ed80fdf6a176f3d49389fe0402ddd20a91f0363eea9f935d7357b93abc7a7c1e"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 2,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 5,
+    "publicImagesVerified": 6,
+    "playback": "Início de cada vídeo testado no Chrome em um player temporário incorporado no domínio de staging do Faísca.",
+    "progression": {
+      "simulatedStates": 3,
+      "checkedAccesses": 6,
+      "source": "Grade publicada em staging e regras de acesso do Members."
+    },
+    "zappy": {
+      "transcripts": 5,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    },
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 5,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
+}

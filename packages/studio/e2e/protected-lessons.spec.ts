@@ -21,7 +21,7 @@ import { gesto, instalarRobo, type JogoDaAula } from './helpers/palco'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const pacote = resolve(aqui, '..')
-const FAISCA = resolve(pacote, '../../docs/aulas-interativas/faisca')
+const CURSOS_ARQUIVADOS = resolve(pacote, '../../docs/aulas-interativas/arquivados')
 const SAIDA = resolve(pacote, process.env.PROTECTED_LESSONS_DIR ?? '.cache/protected-lessons')
 
 /** O `script.js` que cada parte deixa pronto, guardado como texto exato, sem formatação. */
@@ -126,9 +126,9 @@ async function projetoAssentado(page: Page): Promise<{ files: Record<string, str
 for (const { curso, arquivo } of AULAS) {
   test(`${arquivo}: os gestos gravados montam o jogo no Estúdio da aula`, async ({ page }) => {
     test.setTimeout(15 * 60_000)
-    const manifestoEm = resolve(FAISCA, curso, `${arquivo}.manifesto.json`)
+    const manifestoEm = resolve(CURSOS_ARQUIVADOS, curso, `${arquivo}.manifesto.json`)
     const manifesto = JSON.parse(readFileSync(manifestoEm, 'utf8')) as Manifesto
-    const gestos = gestosDoRoteiro(resolve(FAISCA, curso, `${arquivo}.roteiro.md`))
+    const gestos = gestosDoRoteiro(resolve(CURSOS_ARQUIVADOS, curso, `${arquivo}.roteiro.md`))
     const jogos: JogoDaAula[] = manifesto.blocks.flatMap((bloco) => {
       const atividade = bloco.content?.kind === 'interactive' ? bloco.content.activity : undefined
       return atividade?.type === 'project-play' && atividade.stage
@@ -145,6 +145,8 @@ for (const { curso, arquivo } of AULAS) {
     await page.goto(`/aula?aula=${curso}/${arquivo}`)
     await page.locator('.blocklyToolbox').waitFor({ timeout: 60_000 })
     await page.locator('iframe[title="Pré-visualização"]').waitFor({ timeout: 60_000 })
+    // O Estúdio recompila a prévia ao abrir a aula. Espere a leitura dos blocos antes do primeiro gesto.
+    await projetoAssentado(page)
     await instalarRobo(page, jogos)
 
     let feitos = 0
@@ -163,7 +165,9 @@ for (const { curso, arquivo } of AULAS) {
           try {
             await gesto(page, verbo)
           } catch (erro) {
-            await page.screenshot({ path: resolve(pasta, `${parte.key}-falhou.png`) })
+            await page
+              .screenshot({ path: resolve(pasta, `${parte.key}-falhou.png`), timeout: 5000 })
+              .catch((cause) => console.warn('Falha ao registrar a imagem do gesto', cause))
             throw new Error(
               `${arquivo} › ${parte.key} › gesto ${indice + 1} [${verbo}]: ${
                 erro instanceof Error ? erro.message : String(erro)
@@ -191,7 +195,7 @@ for (const { curso, arquivo } of AULAS) {
         )
         if (CHEGADA[arquivo] === parte.key) {
           const final = JSON.parse(
-            readFileSync(resolve(FAISCA, curso, 'projeto-final.szproject.json'), 'utf8'),
+            readFileSync(resolve(CURSOS_ARQUIVADOS, curso, 'projeto-final.szproject.json'), 'utf8'),
           ) as { files: Record<string, string> }
           expect(gerado.replace(CABECALHO, ''), 'o jogo montado é o projeto final do curso').toBe(
             semChaveDeEvento(final.files['script.js'] ?? ''),

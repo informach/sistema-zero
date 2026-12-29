@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { StudioBlockVersionsSchema } from './block-versions'
 import {
   StudioCatalogIdSchema,
   StudioExactVersionSchema,
@@ -14,6 +15,7 @@ import {
 } from './project-format'
 import { StudioProjectIdSchema } from './project-identity'
 import { copyStudioProjectJson } from './project-json'
+import { StudioProjectMultiplayerSchema } from './project-multiplayer'
 import { parseStudioProAssistanceMeta, type StudioProAssistanceMeta } from './project-pro-metadata'
 import type { StudioRuntimeRelease } from './runtime-catalog'
 import { StudioStudentTestsSchema } from './student-tests'
@@ -158,6 +160,8 @@ const common = {
   assets: z.array(requiredPayload).optional(),
   coverAssetName: z.string().optional(),
   bridgeCodeAhead: z.literal(true).optional(),
+  /** A configuração e a última compilação do Multiplayer (`project-multiplayer.ts`). */
+  multiplayer: StudioProjectMultiplayerSchema.optional(),
 }
 
 const javascriptClassicSchema = z.strictObject({
@@ -171,6 +175,8 @@ const javascriptClassicSchema = z.strictObject({
   blocksState: requiredPayload,
   /** "Meus testes" (`student-tests.ts`): só no projeto que tem testes. */
   studentTests: StudioStudentTestsSchema.optional(),
+  /** As versões nomeadas dos blocos (`block-versions.ts`): só no projeto que tem versões. */
+  blockVersions: StudioBlockVersionsSchema.optional(),
 })
 const javascriptProSchema = z.strictObject({
   ...common,

@@ -68,9 +68,13 @@ export async function createContextualRuntimeEnvironmentCore(
   const initialSubject = studioRuntimeSubject(options.project)
   const scope = { userId: options.scope.userId, context: { ...options.scope.context } }
   const publicPlay = scope.context.kind === 'public'
-  const immutableReview = scope.context.kind === 'mastery-review'
-  const executionOnly = publicPlay || immutableReview
-  if (publicPlay !== (scope.userId === null)) throw new Error('Identidade do contexto inválida.')
+  // D2 (Sistema Zero Escola): the school wall plays the approved version, identified by the viewer.
+  const wallPlay = scope.context.kind === 'school-wall'
+  // MP-45: the multiplayer room's game, played by whoever holds a seat; anonymous like public play.
+  const roomPlay = scope.context.kind === 'multiplayer-room'
+  const executionOnly = publicPlay || wallPlay || roomPlay
+  if ((publicPlay || roomPlay) !== (scope.userId === null))
+    throw new Error('Identidade do contexto inválida.')
   const authority = new AbortController()
   const scopeSignal = AbortSignal.any([options.signal, authority.signal])
   let sequence = 0
@@ -107,11 +111,13 @@ export async function createContextualRuntimeEnvironmentCore(
     const joined = AbortSignal.any([scopeSignal, signal])
     joined.throwIfAborted()
     const subject = studioRuntimeSubject(project)
-    if (executionOnly && operation !== 'execute' && !(immutableReview && operation === 'analyze'))
+    if (executionOnly && operation !== 'execute')
       throw new Error(
         publicPlay
           ? 'Esta página permite somente jogar a revisão publicada.'
-          : 'Este contexto permite somente executar ou inspecionar a versão preservada.',
+          : roomPlay
+            ? 'A sala de jogo permite somente jogar o jogo da sala.'
+            : 'O mural da escola permite somente jogar a versão aprovada.',
       )
     if (project.id !== initialSubject.id || studioProjectContinuityIssue(subject, initialSubject))
       throw new Error('O projeto mudou de ambiente. Reabra o Estúdio para continuar.')
@@ -234,9 +240,10 @@ export async function createContextualRuntimeEnvironmentCore(
     (() => {
       if (
         scope.context.kind === 'public' ||
-        scope.context.kind === 'mastery-review' ||
         scope.context.kind === 'live' ||
-        scope.context.kind === 'arquipelago'
+        scope.context.kind === 'arquipelago' ||
+        scope.context.kind === 'school-wall' ||
+        scope.context.kind === 'multiplayer-room'
       )
         throw new Error('O contexto da análise Python não está disponível.')
       return scope.context
@@ -362,13 +369,8 @@ export async function createContextualRuntimeEnvironmentCore(
       await authorize(project, operation, revision, signal)
     },
     async resolvePythonAnalysis(project, signal) {
-      if (publicPlay) throw new Error('A análise do código não está disponível neste contexto.')
-      // The review parser receives only the retained source and materials. A subject hash
-      // identifies the environment, not its source; use the full snapshot for this context.
-      const revision = immutableReview
-        ? (await (await import('./python/snapshot')).preparePythonExecutionSnapshot(project))
-            .revision
-        : await sha256Hex(canonicalJson(studioRuntimeSubject(project)))
+      if (executionOnly) throw new Error('A análise do código não está disponível neste contexto.')
+      const revision = await sha256Hex(canonicalJson(studioRuntimeSubject(project)))
       const current = base
       if (
         !scopeSignal.aborted &&
@@ -377,9 +379,7 @@ export async function createContextualRuntimeEnvironmentCore(
         current &&
         current.deadline > clock() &&
         current.decision.operation === 'analyze' &&
-        (immutableReview
-          ? current.decision.revision === revision
-          : current.decision.subjectSha256 === revision) &&
+        current.decision.subjectSha256 === revision &&
         current.decision.projectId === project.id
       )
         return analysisFrame(current.decision.frame)

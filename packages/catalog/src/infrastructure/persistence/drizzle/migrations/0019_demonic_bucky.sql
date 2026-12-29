@@ -1,0 +1,1 @@
+ALTER TABLE "catalog"."family_price_approvals" ADD COLUMN "revision_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

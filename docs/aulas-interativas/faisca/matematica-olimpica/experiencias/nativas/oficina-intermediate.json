@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "mo.faisca.oficina-pecas.intermediate",
+  "contentVersion": 1,
+  "content": {
+    "title": "Oficina de peças · Intermediário",
+    "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
+    "objectives": [
+      {
+        "key": "objetivo",
+        "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+        "criterionKeys": ["resposta", "montagem", "transferir"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resposta",
+        "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      },
+      {
+        "key": "montagem",
+        "statement": "Preencher o alvo com todas as peças e sem sobreposição.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      },
+      {
+        "key": "transferir",
+        "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [],
+    "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Leia e ajude a operar sem escolher o encaixe.",
+      "Pergunte o que a tentativa mostrou e deixe a pessoa decidir a próxima mudança."
+    ],
+    "professionalGuidance": [
+      "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+      "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+      "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+      "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+      "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+    ],
+    "variants": [
+      {
+        "key": "individual",
+        "title": "Uma solução sua",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "practice"
+        },
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+        ],
+        "alternatives": [
+          "Responder por desenho ou fala com registro fiel por quem acompanha.",
+          "Usar botões e teclado quando o gesto motor não é o objetivo."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Antes de montar: sua previsão",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "As peças têm 3, 1 quadradinhos. Quantos há ao todo?",
+                "hints": [
+                  "Represente as quantidades e identifique a pergunta.",
+                  "Procure a relação que permanece ou organize os casos."
+                ],
+                "kind": "numeric",
+                "config": {
+                  "answerLabel": "Sua resposta",
+                  "acceptedForms": ["integer", "decimal", "fraction"]
+                },
+                "solution": {
+                  "value": 4.0,
+                  "tolerance": 0,
+                  "misreads": [],
+                  "explanation": "Some as células de cada peça. O alvo completo tem 2×2×1=4 unidades."
+                },
+                "representationTools": "math-board",
+                "figure": {
+                  "kind": "illustration",
+                  "title": "As unidades de cada peça",
+                  "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
+                  "width": 800,
+                  "height": 440,
+                  "elements": [
+                    {
+                      "shape": "text",
+                      "origin": [35, 65],
+                      "text": "Peça 1",
+                      "size": 22,
+                      "color": "ink"
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [35, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "teal",
+                      "outline": true
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [63, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "teal",
+                      "outline": true
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [91, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "teal",
+                      "outline": true
+                    },
+                    {
+                      "shape": "text",
+                      "origin": [290, 65],
+                      "text": "Peça 2",
+                      "size": 22,
+                      "color": "ink"
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [290, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "amber",
+                      "outline": true
+                    }
+                  ]
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "area",
+              "problemFamilyKey": "mo:area:intermediate",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "mo.faisca.oficina-pecas.intermediate"
+            },
+            "criterionKeys": ["resposta"],
+            "assets": []
+          },
+          {
+            "key": "montar",
+            "title": "Construa e confira",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "kind": "pieces",
+                "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                "hints": [
+                  "Procure os cantos e as bordas do alvo.",
+                  "Compare a peça escolhida em outra orientação.",
+                  "Nos sólidos, confira também uma vista diferente antes de concluir."
+                ],
+                "config": {
+                  "challenge": {
+                    "id": "mo-faisca-1",
+                    "nome": "Montagem 2×2×1",
+                    "conhecidoComo": "Oficina de peças do Sistema Zero",
+                    "faixa": "a",
+                    "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "tipo": "malha-plano",
+                    "pecas": [
+                      {
+                        "id": "p1",
+                        "nome": "Peça 1",
+                        "cor": "#0b6b74",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [1, 0, 0]]
+                      },
+                      {
+                        "id": "p2",
+                        "nome": "Peça 2",
+                        "cor": "#1b5cf3",
+                        "celulas": [[0, 0, 0]]
+                      }
+                    ],
+                    "alvo": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]]
+                  },
+                  "initialArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "p1": {
+                        "x": 0,
+                        "y": -5,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "p2": {
+                        "x": 4,
+                        "y": -5,
+                        "z": 0,
+                        "o": 0
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                  "referenceArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "p1": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "p2": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 0,
+                        "o": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "area",
+              "problemFamilyKey": "mo:pecas:faisca:intermediate",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "mo.faisca.oficina-pecas.intermediate:montar"
+            },
+            "criterionKeys": ["montagem"],
+            "assets": []
+          },
+          {
+            "key": "novo-caso",
+            "title": "Use a ideia em outro caso",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Duas montagens com a mesma quantidade de quadradinhos precisam ter o mesmo contorno? Mostre dois exemplos.",
+                "hints": [
+                  "Teste um caso pequeno e registre sua estratégia.",
+                  "Explique por que a ideia funciona para todos os casos permitidos."
+                ],
+                "kind": "justification",
+                "config": {
+                  "answerLabel": "Mostre ou explique sua ideia",
+                  "maxLength": 4000
+                },
+                "solution": {
+                  "sampleResponse": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+                  "rubric": [
+                    "Mantém a quantidade de quadrados.",
+                    "Mostra contornos diferentes.",
+                    "Confere sem confundir superfície e borda."
+                  ],
+                  "explanation": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente."
+                },
+                "representationTools": "math-board"
+              }
+            },
+            "learning": {
+              "skillKey": "area",
+              "problemFamilyKey": "mo:area:intermediate",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "mo.faisca.oficina-pecas.intermediate:transferir"
+            },
+            "criterionKeys": ["transferir"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 0,
+        "to": 1
+      },
+      "suggestedAges": {
+        "from": 5,
+        "to": 6
+      },
+      "primaryArea": "ma-medidas",
+      "secondaryAreas": [],
+      "ageBand": "faisca",
+      "learningArea": "matematica",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "faisca",
+          "topic": "Area",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "Combina relações ou condições e exige organizar a representação.",
+          "objective": "Resolver e conferir a relação deste problema.",
+          "prerequisites": ["Retomar o conceito correspondente no curso."],
+          "supports": [
+            "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+          ],
+          "rubricVersion": 1
+        }
+      ]
+    },
+    "learning": {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "sourceKey": "mo.faisca.oficina-pecas.intermediate",
+      "sourceKind": "pieces",
+      "skillKeys": ["composicao-de-figuras", "medidas"],
+      "prerequisiteKeys": [],
+      "trackKeys": [],
+      "stage": "practice",
+      "gradeRange": {
+        "from": 0,
+        "to": 1
+      }
+    }
+  }
+}

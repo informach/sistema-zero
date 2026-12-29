@@ -1,0 +1,278 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-15-quem-esta-nos-dois-grupos",
+  "title": "Quem está nos dois grupos",
+  "blocks": [
+    {
+      "key": "video-15-ideia",
+      "plannedVideo": "Título: Quem faz as duas coisas fica no meio\n\nFala integral e direção visual no roteiro 15-quem-esta-nos-dois-grupos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-15-ideia-1",
+      "plannedVideo": "Título: O meio não conta duas vezes\n\nFala integral e direção visual no roteiro 15-quem-esta-nos-dois-grupos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quem faz as duas coisas fica no meio, dentro dos dois aros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Onde ficam os que usam os dois? Leve o cartão para a região.",
+                "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 1,
+                  "a": 13,
+                  "b": 11,
+                  "ab": 3,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Os dois juntos", "Só skate e só patins", "Todos"],
+                  "tema": "#6637ca",
+                  "nomes": ["skate", "patins"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 13,
+                          "fala": "13 conta também os do meio. Só skate é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: de quem usa skate, tire os que estão no meio."
+                    },
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 11,
+                          "fala": "11 conta também os do meio. Só patins é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: de quem usa patins, tire os que estão no meio."
+                    },
+                    {
+                      "certo": 21,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Os do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Faltou o meio: os que usam os dois."
+                        }
+                      ],
+                      "outro": "Some as três regiões: só skate, o meio e só patins."
+                    }
+                  ],
+                  "explanation": "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: quem não faz nenhum dos dois fica do lado de fora e também conta na turma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha cada criança no desenho dos aros. Olhe o que ela faz no cartão.",
+                "hints": [
+                  "Quem faz os dois fica no meio. Quem não faz nenhum fica fora dos aros.",
+                  "Toque no cartão e depois no lugar."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "aros",
+                    "nomes": ["futebol", "dança"],
+                    "pessoas": [
+                      {
+                        "nome": "Lia",
+                        "a": true,
+                        "b": false
+                      },
+                      {
+                        "nome": "Caio",
+                        "a": true,
+                        "b": true
+                      },
+                      {
+                        "nome": "Nina",
+                        "a": false,
+                        "b": true
+                      },
+                      {
+                        "nome": "Rui",
+                        "a": false,
+                        "b": false
+                      },
+                      {
+                        "nome": "Bia",
+                        "a": true,
+                        "b": false
+                      },
+                      {
+                        "nome": "Davi",
+                        "a": true,
+                        "b": false
+                      },
+                      {
+                        "nome": "Iara",
+                        "a": true,
+                        "b": true
+                      },
+                      {
+                        "nome": "Téo",
+                        "a": false,
+                        "b": true
+                      },
+                      {
+                        "nome": "Ana",
+                        "a": false,
+                        "b": false
+                      },
+                      {
+                        "nome": "Ivo",
+                        "a": true,
+                        "b": false
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "As 10 crianças",
+                    "linhas": ["Fazem pelo menos um: []", "Não fazem nenhum: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantas fazem pelo menos um dos dois?",
+                  "plano": ["Pôr nos aros", "Contar os grupos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Os cartões estão certos.",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Quem está no meio foi contado duas vezes. Conte cada criança uma vez."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Faltou o meio: quem faz os dois também faz pelo menos um."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Esses são os que fazem os dois. Conte todos os que estão nos aros."
+                        }
+                      ],
+                      "outro": "Conte todas as crianças que estão dentro de algum aro."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "Olhe fora dos aros: há crianças lá."
+                        }
+                      ],
+                      "outro": "Conte as crianças que ficaram fora dos aros."
+                    }
+                  ],
+                  "explanation": "Isso! 8 fazem pelo menos um e 2 não fazem nenhum: juntas, as 10 crianças."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-15-conferir",
+      "plannedVideo": "Título: Olho no engano: quem ficou de fora\n\nFala integral e direção visual no roteiro 15-quem-esta-nos-dois-grupos.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Quem faz as duas coisas fica no meio",
+      "objective": "Organizar dois grupos em dois aros que se cruzam, contar cada pessoa uma vez só e não esquecer quem está fora dos dois.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O meio não conta duas vezes",
+      "objective": "Organizar dois grupos em dois aros que se cruzam, contar cada pessoa uma vez só e não esquecer quem está fora dos dois.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Organizar dois grupos em dois aros que se cruzam, contar cada pessoa uma vez só e não esquecer quem está fora dos dois.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: quem ficou de fora",
+      "objective": "Organizar dois grupos em dois aros que se cruzam, contar cada pessoa uma vez só e não esquecer quem está fora dos dois.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-conferir"]
+      }
+    }
+  ]
+}

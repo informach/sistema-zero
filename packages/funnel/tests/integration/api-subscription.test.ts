@@ -497,6 +497,17 @@ describe('fiação do funil kids/comunidade-dos-criadores (catálogo → mensal 
     return id
   }
 
+  test('com pacote familiar, o checkout antigo não aceita mensal nem anual', async () => {
+    for (const offerSlug of [CDC_MENSAL, CDC_ANUAL]) {
+      const { repo } = createFakeRepo()
+      const gw = cdcGateway()
+      const id = await cdcLead(repo)
+      const deps = { ...cdcDeps(repo, gw), familyPackage: true }
+      const result = await startSubscription(req(cookieFor(id), { ...SUB_CARD, offerSlug }), deps)
+      expect(result.status).toBe(409)
+      expect(gw.calls.createSubscription).toHaveLength(0)
+    }
+  })
   test('assinatura mensal: a principal do produto resolve a oferta e cobra 9700 no intervalo 1', async () => {
     const { repo, leads } = createFakeRepo()
     const gw = cdcGateway()

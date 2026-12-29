@@ -1,0 +1,1 @@
+[engaging, conversational voice] O número é par quando termina em 0 ou em 6. Terminando em 0, há 560 e 650. Terminando em 6, a centena não pode ser 0, então só há 506. São 3 números.

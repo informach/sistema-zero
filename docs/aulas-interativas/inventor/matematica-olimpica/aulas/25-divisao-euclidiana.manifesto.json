@@ -1,0 +1,224 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-25-divisao-euclidiana",
+  "title": "Dividir em etapas e interpretar o resto",
+  "blocks": [
+    {
+      "key": "video-25-ideia",
+      "plannedVideo": "Título: Grupos grandes primeiro\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-25-aplicar",
+      "plannedVideo": "Título: Um resto grande demais\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: tire primeiro os grupos grandes e depois os menores.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é o resto de 1647 dividido por 8? Tire grupos de 8 do estoque.",
+                "hints": [
+                  "Comece pelos grupos grandes.",
+                  "Quando não couber, passe para os menores."
+                ],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 1,
+                  "dividendo": 1647,
+                  "divisor": 8,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "1647 ÷ 8: dá mais de 200 grupos?",
+                    "opcoes": ["Mais de 200", "Menos de 200"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que o resto é 7?",
+                    "itens": [
+                      "Depois de 205 grupos sobram 7, e 7 é menos que 8.",
+                      "Porque 1647 termina em 7.",
+                      "Porque são 205 grupos."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 205,
+                      "erros": [
+                        {
+                          "valor": 1640,
+                          "fala": "1640 é o que os grupos usaram. Aqui vai quantos grupos."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "Os 2 toques de 100 grupos valem 200. Veja o contador de grupos."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é o tamanho do grupo. Aqui vai quantos grupos."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é o que sobrou. Aqui vai quantos grupos."
+                        }
+                      ],
+                      "outro": "Confira: some os grupos de cada etapa."
+                    },
+                    {
+                      "certo": 7,
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 1647 = 8 × 205 + 7. Sobram 7: o resto é 7.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 1647 = 8 × 205 + 7. Sobram 7: o resto é 7.",
+                      "1657 também termina em 7 e sobra 1.",
+                      "205 são os grupos. O resto é o que não forma grupo."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o resto é sempre menor que o tamanho do grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 860 dividido por 7. Tire os grupos e digite só o resto.",
+                "hints": ["Tire 100 grupos de 7, depois grupos de 10, depois de 1. O que sobra?"],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 2,
+                  "dividendo": 860,
+                  "divisor": 7,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "860 ÷ 7: o resto pode ser 7?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que o resto é 6?",
+                    "itens": [
+                      "O resto é o último algarismo.",
+                      "860 = 7 × 122 + 6, e 6 é menor que 7.",
+                      "Porque 8 + 6 + 0 = 14."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 122,
+                          "fala": "122 são os grupos. A pergunta é o resto."
+                        }
+                      ],
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 860 = 7 × 122 + 6. O resto é 6.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "O último é 0, e o resto é 6.",
+                      "Isso! 860 = 7 × 122 + 6. O resto é 6.",
+                      "Somar os algarismos não dá o resto por 7. Os grupos dão."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Grupos grandes primeiro",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um resto grande demais",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

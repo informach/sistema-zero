@@ -1,0 +1,1242 @@
+[
+  {
+    "id": "porcentagem-1",
+    "version": 1,
+    "title": "Cem partes, uma referência",
+    "skillId": "porcentagem",
+    "objective": "Localize a quantidade sobre a qual a porcentagem atua.",
+    "introduction": "Porcentagem significa partes em cada cem. Dez por cento é um décimo; 25% é um quarto; 50% é metade. O total de referência vem antes da conta.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "porcentagem-1-1",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:desconto",
+        "prompt": "Uma mochila de R$ 160 tem desconto de 25%. Qual é o desconto em reais?",
+        "explanation": "25% é um quarto. 160 ÷ 4 = 40 reais de desconto; 120 seria o preço final.",
+        "hints": [
+          "Lembre a ideia: Porcentagem significa partes em cada cem. Dez por cento é um décimo; 25% é um quarto; 50% é metade. O total de referência vem antes da conta.",
+          "Aplicando a esta questão: A pergunta pede o desconto, não o preço final.",
+          "Resolução guiada: 25% é um quarto. 160 ÷ 4 = 40 reais de desconto; 120 seria o preço final."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["40", "120", "25"],
+        "answer": "40",
+        "misconceptions": {
+          "25": "25 é a porcentagem, não o desconto em reais. 25% é um quarto. 160 ÷ 4 = 40 reais de desconto; 120 seria o preço final.",
+          "120": "120 reais é o preço depois do desconto, não o desconto pedido. 25% é um quarto. 160 ÷ 4 = 40 reais de desconto; 120 seria o preço final."
+        }
+      },
+      {
+        "id": "porcentagem-1-2",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:razao",
+        "prompt": "Uma feira vendeu 30 dos 120 ingressos reservados. Qual porcentagem foi vendida?",
+        "explanation": "30 é um quarto de 120; um quarto corresponde a 25%.",
+        "hints": [
+          "Lembre a ideia: Porcentagem significa partes em cada cem. Dez por cento é um décimo; 25% é um quarto; 50% é metade. O total de referência vem antes da conta.",
+          "Aplicando a esta questão: Compare 30 com o total de 120.",
+          "Resolução guiada: 30 é um quarto de 120; um quarto corresponde a 25%."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["25%", "40%", "30%"],
+        "answer": "25%",
+        "misconceptions": {
+          "30%": "30 é a quantidade de ingressos, não a porcentagem do total. 30 é um quarto de 120; um quarto corresponde a 25%.",
+          "40%": "40% de 120 não corresponde aos 30 ingressos vendidos. 30 é um quarto de 120; um quarto corresponde a 25%."
+        }
+      },
+      {
+        "id": "porcentagem-1-3",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:aumento",
+        "prompt": "Um livro custa R$ 70. Seu preço aumenta 10%. Qual é o novo preço em reais?",
+        "explanation": "10% de 70 são 7 reais. O novo preço é 70 + 7 = 77.",
+        "hints": [
+          "Lembre a ideia: Porcentagem significa partes em cada cem. Dez por cento é um décimo; 25% é um quarto; 50% é metade. O total de referência vem antes da conta.",
+          "Aplicando a esta questão: O aumento é acrescentado ao preço inicial.",
+          "Resolução guiada: 10% de 70 são 7 reais. O novo preço é 70 + 7 = 77."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["77", "80", "7"],
+        "answer": "77",
+        "misconceptions": {
+          "7": "7 reais é apenas o aumento; ainda existe o preço inicial. 10% de 70 são 7 reais. O novo preço é 70 + 7 = 77.",
+          "80": "Somar 10 reais confunde uma taxa percentual com um valor fixo. 10% de 70 são 7 reais. O novo preço é 70 + 7 = 77."
+        }
+      },
+      {
+        "id": "porcentagem-1-4",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:decomposicao",
+        "prompt": "Uma turma tem 40 estudantes; 15% vieram de bicicleta. Quantos vieram de bicicleta?",
+        "explanation": "10% de 40 são 4 e 5% são 2. Juntos, 15% são 6 estudantes.",
+        "hints": [
+          "Lembre a ideia: Porcentagem significa partes em cada cem. Dez por cento é um décimo; 25% é um quarto; 50% é metade. O total de referência vem antes da conta.",
+          "Aplicando a esta questão: Separe 15% em 10% mais 5%.",
+          "Resolução guiada: 10% de 40 são 4 e 5% são 2. Juntos, 15% são 6 estudantes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "15", "25"],
+        "answer": "6",
+        "misconceptions": {
+          "15": "15 é a taxa em cada cem; a turma tem apenas quarenta estudantes. 10% de 40 são 4 e 5% são 2. Juntos, 15% são 6 estudantes.",
+          "25": "Subtrair a porcentagem do total mistura unidades diferentes. 10% de 40 são 4 e 5% são 2. Juntos, 15% são 6 estudantes."
+        }
+      },
+      {
+        "id": "porcentagem-1-5",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:inverso",
+        "prompt": "Depois de um desconto de 50%, um jogo custa R$ 45. Qual era o preço original em reais?",
+        "explanation": "45 reais são metade do preço. O inteiro é duas vezes 45, ou 90 reais.",
+        "hints": [
+          "Lembre a ideia: Porcentagem significa partes em cada cem. Dez por cento é um décimo; 25% é um quarto; 50% é metade. O total de referência vem antes da conta.",
+          "Aplicando a esta questão: O valor informado já é metade do original.",
+          "Resolução guiada: 45 reais são metade do preço. O inteiro é duas vezes 45, ou 90 reais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["22,50", "90", "95"],
+        "answer": "90",
+        "misconceptions": {
+          "95": "Somar cinquenta reais trata 50% como uma quantia fixa. 45 reais são metade do preço. O inteiro é duas vezes 45, ou 90 reais.",
+          "22,50": "Dividir 45 por dois reduziria novamente um preço já reduzido. 45 reais são metade do preço. O inteiro é duas vezes 45, ou 90 reais."
+        }
+      },
+      {
+        "id": "porcentagem-1-6",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:complemento",
+        "prompt": "Em um clube de 80 participantes, 20 escolheram xadrez. Qual porcentagem escolheu outra atividade?",
+        "explanation": "20 de 80 são 25%. O restante é 100% − 25% = 75%.",
+        "hints": [
+          "Lembre a ideia: Porcentagem significa partes em cada cem. Dez por cento é um décimo; 25% é um quarto; 50% é metade. O total de referência vem antes da conta.",
+          "Aplicando a esta questão: Calcule a parte do xadrez e depois o restante.",
+          "Resolução guiada: 20 de 80 são 25%. O restante é 100% − 25% = 75%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["75%", "25%", "60%"],
+        "answer": "75%",
+        "misconceptions": {
+          "25%": "25% é a parte que escolheu xadrez, não outra atividade. 20 de 80 são 25%. O restante é 100% − 25% = 75%.",
+          "60%": "60 é a quantidade de participantes restantes; ainda falta expressá-la em porcentagem. 20 de 80 são 25%. O restante é 100% − 25% = 75%."
+        }
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-2",
+    "version": 1,
+    "title": "Quando a base muda",
+    "skillId": "porcentagem",
+    "objective": "Aplique cada porcentagem à quantidade daquele momento.",
+    "introduction": "Mudanças sucessivas atuam sobre bases diferentes. Recalcule o valor após a primeira mudança e use esse resultado como referência da segunda.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["porcentagem-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "porcentagem-2-1",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:sucessivos",
+        "prompt": "Um ingresso de R$ 200 recebe 10% de desconto e depois mais 10% sobre o preço reduzido. Qual é o preço final em reais?",
+        "explanation": "Primeiro: 200 − 20 = 180. Depois: 180 − 18 = 162. O segundo desconto usa 180 como base.",
+        "hints": [
+          "Lembre a ideia: Mudanças sucessivas atuam sobre bases diferentes. Recalcule o valor após a primeira mudança e use esse resultado como referência da segunda.",
+          "Aplicando a esta questão: O segundo desconto não usa mais os 200 reais.",
+          "Resolução guiada: Primeiro: 200 − 20 = 180. Depois: 180 − 18 = 162. O segundo desconto usa 180 como base."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["160", "180", "162"],
+        "answer": "162",
+        "misconceptions": {
+          "160": "160 resultaria de descontar 20% do preço original. O segundo desconto tem outra base. Primeiro: 200 − 20 = 180. Depois: 180 − 18 = 162. O segundo desconto usa 180 como base.",
+          "180": "180 é o preço intermediário, antes do segundo desconto. Primeiro: 200 − 20 = 180. Depois: 180 − 18 = 162. O segundo desconto usa 180 como base."
+        }
+      },
+      {
+        "id": "porcentagem-2-2",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:volta",
+        "prompt": "Uma coleção de 50 selos cresce 20% e depois diminui 20%. Com quantos selos termina?",
+        "explanation": "Cresce de 50 para 60. A redução seguinte é de 12 selos, e restam 48.",
+        "hints": [
+          "Lembre a ideia: Mudanças sucessivas atuam sobre bases diferentes. Recalcule o valor após a primeira mudança e use esse resultado como referência da segunda.",
+          "Aplicando a esta questão: A redução se refere à coleção já aumentada.",
+          "Resolução guiada: Cresce de 50 para 60. A redução seguinte é de 12 selos, e restam 48."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["40", "48", "50"],
+        "answer": "48",
+        "misconceptions": {
+          "40": "40 seria reduzir 20% do valor inicial, ignorando o crescimento. Cresce de 50 para 60. A redução seguinte é de 12 selos, e restam 48.",
+          "50": "Aumentar e reduzir a mesma porcentagem não se anulam quando a base muda. Cresce de 50 para 60. A redução seguinte é de 12 selos, e restam 48."
+        }
+      },
+      {
+        "id": "porcentagem-2-3",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:comparacao",
+        "prompt": "Uma loja aplica 20% de desconto em um objeto de R$ 90. Outra desconta R$ 20 do mesmo preço. Qual oferece o menor preço?",
+        "explanation": "20% de 90 são 18; a primeira cobra 72. A segunda cobra 70 e é mais barata.",
+        "hints": [
+          "Lembre a ideia: Mudanças sucessivas atuam sobre bases diferentes. Recalcule o valor após a primeira mudança e use esse resultado como referência da segunda.",
+          "Aplicando a esta questão: Transforme a porcentagem em reais antes de comparar.",
+          "Resolução guiada: 20% de 90 são 18; a primeira cobra 72. A segunda cobra 70 e é mais barata."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Preços iguais", "A primeira loja", "A segunda loja"],
+        "answer": "A segunda loja",
+        "misconceptions": {
+          "A primeira loja": "Na primeira loja o desconto percentual vale menos que vinte reais. 20% de 90 são 18; a primeira cobra 72. A segunda cobra 70 e é mais barata.",
+          "Preços iguais": "20% de noventa não equivale a vinte reais. 20% de 90 são 18; a primeira cobra 72. A segunda cobra 70 e é mais barata."
+        }
+      },
+      {
+        "id": "porcentagem-2-4",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:razao",
+        "prompt": "O preço passou de R$ 60 para R$ 75. Qual foi o aumento percentual?",
+        "explanation": "O aumento de 15 reais deve ser comparado aos 60 iniciais: 15/60 = 1/4 = 25%.",
+        "hints": [
+          "Lembre a ideia: Mudanças sucessivas atuam sobre bases diferentes. Recalcule o valor após a primeira mudança e use esse resultado como referência da segunda.",
+          "Aplicando a esta questão: A base do aumento é o preço anterior.",
+          "Resolução guiada: O aumento de 15 reais deve ser comparado aos 60 iniciais: 15/60 = 1/4 = 25%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20%", "15%", "25%"],
+        "answer": "25%",
+        "misconceptions": {
+          "15%": "15 é a diferença em reais; uma taxa compara essa diferença ao preço inicial. O aumento de 15 reais deve ser comparado aos 60 iniciais: 15/60 = 1/4 = 25%.",
+          "20%": "20% usa o preço final como base. O aumento se mede em relação ao inicial. O aumento de 15 reais deve ser comparado aos 60 iniciais: 15/60 = 1/4 = 25%."
+        }
+      },
+      {
+        "id": "porcentagem-2-5",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:inverso",
+        "prompt": "Após 20% de desconto, uma peça custa R$ 96. Quanto custava antes, em reais?",
+        "explanation": "96 correspondem a 80% do original. Um quinto vale 24, então cinco quintos valem 120.",
+        "hints": [
+          "Lembre a ideia: Mudanças sucessivas atuam sobre bases diferentes. Recalcule o valor após a primeira mudança e use esse resultado como referência da segunda.",
+          "Aplicando a esta questão: O preço final é 80% do original, não 100%.",
+          "Resolução guiada: 96 correspondem a 80% do original. Um quinto vale 24, então cinco quintos valem 120."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["115,20", "120", "116"],
+        "answer": "120",
+        "misconceptions": {
+          "116": "Acrescentar vinte reais confunde percentual com valor fixo. 96 correspondem a 80% do original. Um quinto vale 24, então cinco quintos valem 120.",
+          "115,20": "Somar 20% a 96 não desfaz um desconto de 20% sobre outra base. 96 correspondem a 80% do original. Um quinto vale 24, então cinco quintos valem 120."
+        }
+      },
+      {
+        "id": "porcentagem-2-6",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:sucessivos",
+        "prompt": "Uma conta de R$ 80 aumenta 25% e depois recebe desconto de 10%. Qual é o valor final em reais?",
+        "explanation": "25% de 80 são 20: o valor passa a 100. O desconto de 10% sobre 100 é 10, restando 90.",
+        "hints": [
+          "Lembre a ideia: Mudanças sucessivas atuam sobre bases diferentes. Recalcule o valor após a primeira mudança e use esse resultado como referência da segunda.",
+          "Aplicando a esta questão: Anote o preço intermediário.",
+          "Resolução guiada: 25% de 80 são 20: o valor passa a 100. O desconto de 10% sobre 100 é 10, restando 90."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["95", "90", "92"],
+        "answer": "90",
+        "misconceptions": {
+          "92": "92 viria de aplicar 15% sobre o preço inicial, somando taxas de bases diferentes. 25% de 80 são 20: o valor passa a 100. O desconto de 10% sobre 100 é 10, restando 90.",
+          "95": "O desconto final deve incidir sobre o valor aumentado, que já é cem. 25% de 80 são 20: o valor passa a 100. O desconto de 10% sobre 100 é 10, restando 90."
+        }
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-3",
+    "version": 2,
+    "title": "A base da porcentagem",
+    "skillId": "porcentagem",
+    "objective": "Interpretar porcentagem como uma razão sobre uma base.",
+    "introduction": "Porcentagem sempre compara uma parte com uma base tomada como cem.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["porcentagem-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "porcentagem-3-1",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:parte-percentual",
+        "prompt": "Uma caixa tem 80 fichas. 25% são azuis. Quantas são azuis?",
+        "explanation": "25% de 80 é 25/100 × 80 = 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: parte percentual.",
+          "Confira cada etapa: 25% de 80 é 25/100 × 80 = 20."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "25", "60"],
+        "answer": "20",
+        "misconceptions": {
+          "25": "Essa alternativa usa apenas parte dos dados. 25% de 80 é 25/100 × 80 = 20.",
+          "60": "Essa alternativa troca a relação pedida por outra. 25% de 80 é 25/100 × 80 = 20."
+        }
+      },
+      {
+        "id": "porcentagem-3-2",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:percentual-como-fracao",
+        "prompt": "Qual fração simplificada representa 40%?",
+        "explanation": "Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: percentual como fracao.",
+          "Confira cada etapa: Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4/5", "2/5", "1/4"],
+        "answer": "2/5",
+        "misconceptions": {
+          "4/5": "Essa alternativa usa apenas parte dos dados. Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão.",
+          "1/4": "Essa alternativa troca a relação pedida por outra. Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão."
+        }
+      },
+      {
+        "id": "porcentagem-3-3",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:aumento-percentual",
+        "prompt": "Um marcador passou de 50 para 60. Qual foi o aumento percentual?",
+        "explanation": "Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: aumento percentual.",
+          "Confira cada etapa: Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12%", "20%", "10%"],
+        "answer": "20%",
+        "misconceptions": {
+          "10%": "Essa alternativa usa apenas parte dos dados. Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento.",
+          "12%": "Essa alternativa troca a relação pedida por outra. Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento."
+        }
+      },
+      {
+        "id": "porcentagem-3-4",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:desconto",
+        "prompt": "Um material de R$ 90,00 recebe 10% de desconto. Qual é o preço final?",
+        "explanation": "Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: desconto.",
+          "Confira cada etapa: Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["R$ 81,00", "R$ 80,00", "R$ 9,00"],
+        "answer": "R$ 81,00",
+        "misconceptions": {
+          "R$ 80,00": "Essa alternativa usa apenas parte dos dados. Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos.",
+          "R$ 9,00": "Essa alternativa troca a relação pedida por outra. Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos."
+        }
+      },
+      {
+        "id": "porcentagem-3-5",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:base-desconhecida",
+        "prompt": "18 participantes correspondem a 30% do grupo. Quantas pessoas há no grupo?",
+        "explanation": "Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: base desconhecida.",
+          "Confira cada etapa: Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["48", "60", "54"],
+        "answer": "60",
+        "misconceptions": {
+          "48": "Essa alternativa troca a relação pedida por outra. Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal.",
+          "54": "Essa alternativa usa apenas parte dos dados. Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal."
+        }
+      },
+      {
+        "id": "porcentagem-3-6",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:mudancas-sucessivas",
+        "prompt": "Um índice de 100 aumenta 10% e depois diminui 10%. Qual é o valor final?",
+        "explanation": "Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: mudancas sucessivas.",
+          "Confira cada etapa: Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["99", "90", "100"],
+        "answer": "99",
+        "misconceptions": {
+          "90": "Essa alternativa troca a relação pedida por outra. Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado.",
+          "100": "Essa alternativa usa apenas parte dos dados. Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado."
+        }
+      },
+      {
+        "id": "porcentagem-3-7",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:taxa-de-acerto",
+        "prompt": "Em 20 tentativas, uma equipe concluiu 15. Qual foi a taxa de conclusão em porcentagem?",
+        "explanation": "Dividimos as conclusões pelo total e multiplicamos por 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: taxa de acerto.",
+          "Confira cada etapa: Dividimos as conclusões pelo total e multiplicamos por 100."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 75,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "%",
+            "aliases": ["por cento"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "Esse é o número de conclusões. A taxa compara esse número com o total de tentativas."
+          },
+          {
+            "value": 25,
+            "feedback": "Essa é a porcentagem que faltou concluir, não a taxa de conclusão."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-3-8",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:percentual-inverso",
+        "prompt": "Depois de aumentar 25%, uma quantidade ficou igual a 75. Qual era a quantidade inicial?",
+        "explanation": "O valor final corresponde a 125%, 120% ou 110% do valor inicial; dividimos pelo fator.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: percentual inverso.",
+          "Confira cada etapa: O valor final corresponde a 125%, 120% ou 110% do valor inicial; dividimos pelo fator."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 56.25,
+            "feedback": "Você descontou a porcentagem do valor final. O aumento foi calculado sobre a quantidade inicial, que é menor."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-3-9",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:metodo-organizado",
+        "prompt": "Organize um método para calcular um desconto percentual.",
+        "explanation": "A taxa incide sobre uma base definida; o desconto calculado é retirado dessa base.",
+        "hints": [
+          "Veja quais passos precisam de informações dos outros.",
+          "Passos independentes podem trocar de lugar; respeite o que cada passo precisa para começar.",
+          "Uma ordem possível é: Identificar o preço que serve de base → Transformar a taxa em fração ou decimal → Calcular o valor do desconto → Subtrair o desconto do preço inicial."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Transformar a taxa em fração ou decimal"
+          },
+          {
+            "id": "solve",
+            "label": "Calcular o valor do desconto"
+          },
+          {
+            "id": "verify",
+            "label": "Subtrair o desconto do preço inicial"
+          },
+          {
+            "id": "understand",
+            "label": "Identificar o preço que serve de base"
+          }
+        ],
+        "grading": {
+          "mode": "precedence",
+          "constraints": [["understand", "solve"], ["represent", "solve"], ["solve", "verify"]]
+        }
+      },
+      {
+        "id": "porcentagem-3-10",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:argumentacao-1",
+        "prompt": "Explique por que uma porcentagem precisa de uma base definida.",
+        "explanation": "Uma boa justificativa liga a ideia “Porcentagem sempre compara uma parte com uma base tomada como cem.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente a taxa e sua base de referência.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A taxa sozinha não determina uma quantidade. Vinte por cento de 50 é 10, enquanto 20% de 80 é 16. Como o cálculo é taxa vezes valor de referência, é preciso declarar a base para saber qual parte a porcentagem representa."
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-4",
+    "version": 1,
+    "title": "Mudanças percentuais",
+    "skillId": "porcentagem",
+    "objective": "Distinguir aumento, desconto e mudanças sucessivas.",
+    "introduction": "A base pode mudar depois de cada aumento ou redução; anote-a em cada etapa.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["porcentagem-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "porcentagem-4-1",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:parte-percentual",
+        "prompt": "Uma caixa tem 150 fichas. 20% são azuis. Quantas são azuis?",
+        "explanation": "20% de 150 é 20/100 × 150 = 30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: parte percentual.",
+          "Confira cada etapa: 20% de 150 é 20/100 × 150 = 30."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "120", "30"],
+        "answer": "30",
+        "misconceptions": {
+          "20": "Essa alternativa usa apenas parte dos dados. 20% de 150 é 20/100 × 150 = 30.",
+          "120": "Essa alternativa troca a relação pedida por outra. 20% de 150 é 20/100 × 150 = 30."
+        }
+      },
+      {
+        "id": "porcentagem-4-2",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:percentual-como-fracao",
+        "prompt": "Qual fração simplificada representa 35%?",
+        "explanation": "Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: percentual como fracao.",
+          "Confira cada etapa: Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7/20", "3/5", "7/10"],
+        "answer": "7/20",
+        "misconceptions": {
+          "3/5": "Essa alternativa usa apenas parte dos dados. Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão.",
+          "7/10": "Essa alternativa troca a relação pedida por outra. Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão."
+        }
+      },
+      {
+        "id": "porcentagem-4-3",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:aumento-percentual",
+        "prompt": "Um marcador passou de 120 para 150. Qual foi o aumento percentual?",
+        "explanation": "Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: aumento percentual.",
+          "Confira cada etapa: Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20%", "30%", "25%"],
+        "answer": "25%",
+        "misconceptions": {
+          "30%": "Essa alternativa usa apenas parte dos dados. Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento.",
+          "20%": "Essa alternativa troca a relação pedida por outra. Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento."
+        }
+      },
+      {
+        "id": "porcentagem-4-4",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:desconto",
+        "prompt": "Um material de R$ 160,00 recebe 25% de desconto. Qual é o preço final?",
+        "explanation": "Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: desconto.",
+          "Confira cada etapa: Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["R$ 120,00", "R$ 135,00", "R$ 40,00"],
+        "answer": "R$ 120,00",
+        "misconceptions": {
+          "R$ 135,00": "Essa alternativa usa apenas parte dos dados. Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos.",
+          "R$ 40,00": "Essa alternativa troca a relação pedida por outra. Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos."
+        }
+      },
+      {
+        "id": "porcentagem-4-5",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:base-desconhecida",
+        "prompt": "32 participantes correspondem a 40% do grupo. Quantas pessoas há no grupo?",
+        "explanation": "Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: base desconhecida.",
+          "Confira cada etapa: Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["80", "72", "128"],
+        "answer": "80",
+        "misconceptions": {
+          "72": "Essa alternativa troca a relação pedida por outra. Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal.",
+          "128": "Essa alternativa usa apenas parte dos dados. Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal."
+        }
+      },
+      {
+        "id": "porcentagem-4-6",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:mudancas-sucessivas",
+        "prompt": "Um índice de 100 aumenta 20% e depois diminui 20%. Qual é o valor final?",
+        "explanation": "Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: mudancas sucessivas.",
+          "Confira cada etapa: Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["100", "96", "80"],
+        "answer": "96",
+        "misconceptions": {
+          "80": "Essa alternativa troca a relação pedida por outra. Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado.",
+          "100": "Essa alternativa usa apenas parte dos dados. Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado."
+        }
+      },
+      {
+        "id": "porcentagem-4-7",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:taxa-de-acerto",
+        "prompt": "Em 40 tentativas, uma equipe concluiu 34. Qual foi a taxa de conclusão em porcentagem?",
+        "explanation": "Dividimos as conclusões pelo total e multiplicamos por 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: taxa de acerto.",
+          "Confira cada etapa: Dividimos as conclusões pelo total e multiplicamos por 100."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 85,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "%",
+            "aliases": ["por cento"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 34,
+            "feedback": "Esse é o número de conclusões. A taxa compara esse número com o total de tentativas."
+          },
+          {
+            "value": 15,
+            "feedback": "Essa é a porcentagem que faltou concluir, não a taxa de conclusão."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-4-8",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:percentual-inverso",
+        "prompt": "Depois de aumentar 20%, uma quantidade ficou igual a 144. Qual era a quantidade inicial?",
+        "explanation": "O valor final corresponde a 125%, 120% ou 110% do valor inicial; dividimos pelo fator.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: percentual inverso.",
+          "Confira cada etapa: O valor final corresponde a 125%, 120% ou 110% do valor inicial; dividimos pelo fator."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 115.2,
+            "feedback": "Você descontou a porcentagem do valor final. O aumento foi calculado sobre a quantidade inicial, que é menor."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-4-9",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize um método para calcular um desconto percentual.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "porcentagem-4-10",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:argumentacao-2",
+        "prompt": "Explique por que aumentar 20% e depois diminuir 20% não costuma voltar ao início.",
+        "explanation": "Uma boa justificativa liga a ideia “A base pode mudar depois de cada aumento ou redução; anote-a em cada etapa.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente a taxa e sua base de referência.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Partindo de 100, um aumento de 20% leva a 120. A redução seguinte usa 120 como base: 20% de 120 é 24, então restam 96. As bases são diferentes; por isso aumentar e depois diminuir a mesma taxa não devolve, em geral, o valor inicial."
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-5",
+    "version": 2,
+    "title": "Porcentagens de trás para frente",
+    "skillId": "porcentagem",
+    "objective": "Recuperar bases desconhecidas e verificar resultados percentuais.",
+    "introduction": "Quando o valor final é conhecido, use o fator percentual para reconstruir o ponto de partida.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["porcentagem-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "porcentagem-5-1",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:parte-percentual",
+        "prompt": "Uma caixa tem 240 fichas. 15% são azuis. Quantas são azuis?",
+        "explanation": "15% de 240 é 15/100 × 240 = 36.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: parte percentual.",
+          "Confira cada etapa: 15% de 240 é 15/100 × 240 = 36."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["15", "36", "204"],
+        "answer": "36",
+        "misconceptions": {
+          "15": "Essa alternativa usa apenas parte dos dados. 15% de 240 é 15/100 × 240 = 36.",
+          "204": "Essa alternativa troca a relação pedida por outra. 15% de 240 é 15/100 × 240 = 36."
+        }
+      },
+      {
+        "id": "porcentagem-5-2",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:percentual-como-fracao",
+        "prompt": "Qual fração simplificada representa 62,5%?",
+        "explanation": "Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: percentual como fracao.",
+          "Confira cada etapa: Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["6/10", "5/8", "3/8"],
+        "answer": "5/8",
+        "misconceptions": {
+          "3/8": "Essa alternativa usa apenas parte dos dados. Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão.",
+          "6/10": "Essa alternativa troca a relação pedida por outra. Escrevemos a porcentagem sobre 100 e simplificamos sem alterar a razão."
+        }
+      },
+      {
+        "id": "porcentagem-5-3",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:aumento-percentual",
+        "prompt": "Um marcador passou de 200 para 230. Qual foi o aumento percentual?",
+        "explanation": "Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: aumento percentual.",
+          "Confira cada etapa: Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["15%", "30%", "13%"],
+        "answer": "15%",
+        "misconceptions": {
+          "30%": "Essa alternativa usa apenas parte dos dados. Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento.",
+          "13%": "Essa alternativa troca a relação pedida por outra. Calculamos a diferença e a comparamos com o valor inicial, que é a base do aumento."
+        }
+      },
+      {
+        "id": "porcentagem-5-4",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:desconto",
+        "prompt": "Um material de R$ 300,00 recebe 30% de desconto. Qual é o preço final?",
+        "explanation": "Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: desconto.",
+          "Confira cada etapa: Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 90,00", "R$ 210,00", "R$ 270,00"],
+        "answer": "R$ 210,00",
+        "misconceptions": {
+          "R$ 270,00": "Essa alternativa usa apenas parte dos dados. Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos.",
+          "R$ 90,00": "Essa alternativa troca a relação pedida por outra. Primeiro calculamos o desconto sobre o preço inicial e depois o subtraímos."
+        }
+      },
+      {
+        "id": "porcentagem-5-5",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:base-desconhecida",
+        "prompt": "45 participantes correspondem a 25% do grupo. Quantas pessoas há no grupo?",
+        "explanation": "Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: base desconhecida.",
+          "Confira cada etapa: Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["135", "180", "120"],
+        "answer": "180",
+        "misconceptions": {
+          "120": "Essa alternativa troca a relação pedida por outra. Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal.",
+          "135": "Essa alternativa usa apenas parte dos dados. Se uma parte conhecida representa certo percentual, dividimos a parte pela taxa em forma decimal."
+        }
+      },
+      {
+        "id": "porcentagem-5-6",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:mudancas-sucessivas",
+        "prompt": "Um índice de 100 aumenta 25% e depois diminui 20%. Qual é o valor final?",
+        "explanation": "Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: mudancas sucessivas.",
+          "Confira cada etapa: Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["105", "100", "95"],
+        "answer": "100",
+        "misconceptions": {
+          "95": "Essa alternativa troca a relação pedida por outra. Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado.",
+          "105": "Essa alternativa usa apenas parte dos dados. Cada mudança usa uma base diferente; a segunda porcentagem incide sobre o valor já alterado."
+        }
+      },
+      {
+        "id": "porcentagem-5-7",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:taxa-de-acerto",
+        "prompt": "Em 80 tentativas, uma equipe concluiu 68. Qual foi a taxa de conclusão em porcentagem?",
+        "explanation": "Dividimos as conclusões pelo total e multiplicamos por 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: taxa de acerto.",
+          "Confira cada etapa: Dividimos as conclusões pelo total e multiplicamos por 100."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 85,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "%",
+            "aliases": ["por cento"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 68,
+            "feedback": "Esse é o número de conclusões. A taxa compara esse número com o total de tentativas."
+          },
+          {
+            "value": 15,
+            "feedback": "Essa é a porcentagem que faltou concluir, não a taxa de conclusão."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-5-8",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:percentual-inverso",
+        "prompt": "Depois de aumentar 10%, uma quantidade ficou igual a 198. Qual era a quantidade inicial?",
+        "explanation": "O valor final corresponde a 125%, 120% ou 110% do valor inicial; dividimos pelo fator.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: percentual inverso.",
+          "Confira cada etapa: O valor final corresponde a 125%, 120% ou 110% do valor inicial; dividimos pelo fator."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 180,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 178.2,
+            "feedback": "Você descontou a porcentagem do valor final. O aumento foi calculado sobre a quantidade inicial, que é menor."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-5-9",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize um método para calcular um desconto percentual.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "porcentagem-5-10",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:argumentacao-3",
+        "prompt": "Justifique como recuperar um valor inicial a partir do valor depois de um aumento.",
+        "explanation": "Uma boa justificativa liga a ideia “Quando o valor final é conhecido, use o fator percentual para reconstruir o ponto de partida.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente a taxa e sua base de referência.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se um valor cresceu 20% e chegou a 144, o final representa 120% do inicial, ou 1,2 vezes esse valor. Faço 144 ÷ 1,2 = 120. Logo, recuperar o início exige dividir pelo fator de aumento, e não subtrair 20% do final."
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-recuperacao-1",
+    "version": 1,
+    "title": "Porcentagem: novo encontro 1",
+    "skillId": "porcentagem",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "porcentagem-recuperacao-1-1",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:parte-percentual",
+        "prompt": "Uma biblioteca recebeu 360 livros; 15% são ilustrados. Quantos livros ilustrados chegaram?",
+        "explanation": "10% são 36 e 5% são 18: total 54.",
+        "hints": [
+          "Porcentagem compara uma parte com cem partes do total.",
+          "Multiplique o total pela taxa dividida por 100.",
+          "10% são 36 e 5% são 18: total 54."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 54,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "porcentagem-recuperacao-1-2",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:base-desconhecida",
+        "prompt": "Após desconto de 25%, uma mochila custa R$ 81. Qual era seu preço, em reais?",
+        "explanation": "81 corresponde a 75%: 81 ÷ 0,75 = 108.",
+        "hints": [
+          "O valor final corresponde à porcentagem que restou.",
+          "Transforme a taxa restante em fator e divida o valor final por ele.",
+          "81 corresponde a 75%: 81 ÷ 0,75 = 108."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 108,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "porcentagem-recuperacao-1-3",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:aumento-percentual",
+        "prompt": "Uma entrada passou de R$ 32 para R$ 40. Qual foi o aumento percentual? Responda apenas a taxa em %.",
+        "explanation": "O aumento foi 8 sobre 32: 8/32 × 100 = 25%.",
+        "hints": [
+          "A taxa usa o valor inicial como referência.",
+          "Divida a mudança pelo valor inicial e multiplique por 100.",
+          "O aumento foi 8 sobre 32: 8/32 × 100 = 25%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-recuperacao-2",
+    "version": 1,
+    "title": "Porcentagem: novo encontro 2",
+    "skillId": "porcentagem",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "porcentagem-recuperacao-2-1",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:parte-percentual",
+        "prompt": "De 250 árvores plantadas, 8% precisam de nova estaca. Quantas árvores precisam?",
+        "explanation": "250 × 8/100 = 20.",
+        "hints": [
+          "Porcentagem compara uma parte com cem partes do total.",
+          "Multiplique o total pela taxa dividida por 100.",
+          "250 × 8/100 = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "porcentagem-recuperacao-2-2",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:base-desconhecida",
+        "prompt": "Uma população de mudas cresceu 20% e chegou a 144. Quantas mudas havia antes?",
+        "explanation": "144 ÷ 1,2 = 120.",
+        "hints": [
+          "No aumento, o valor final corresponde a mais de 100% do inicial.",
+          "Divida o valor final por 1 mais a taxa de crescimento em forma decimal.",
+          "144 ÷ 1,2 = 120."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "porcentagem-recuperacao-2-3",
+        "skillId": "porcentagem",
+        "familyId": "porcentagem:learn:aumento-percentual",
+        "prompt": "Uma turma reduziu o desperdício de 45 para 36 folhas por dia. Qual foi a redução percentual?",
+        "explanation": "Foram 9 folhas a menos sobre 45: 9/45 = 20%.",
+        "hints": [
+          "A taxa usa o valor inicial como referência.",
+          "Divida a mudança pelo valor inicial e multiplique por 100.",
+          "Foram 9 folhas a menos sobre 45: 9/45 = 20%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

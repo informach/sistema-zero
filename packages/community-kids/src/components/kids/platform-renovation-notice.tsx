@@ -1,11 +1,9 @@
 'use client'
 
-import { Button } from '@sistemazero/ui/button'
-import { Dialog } from '@sistemazero/ui/dialog'
-import Link from 'next/link'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react'
 import { dismissRenovation, isRenovationDismissed } from '@/lib/platform-renovation-visit'
-import { KidsMascot } from './mascot'
+import { useFaixa } from './moldura/faixa'
+import { Novidades } from './moldura/novidades'
 
 const OverlayContext = createContext({
   noticePending: false,
@@ -44,42 +42,14 @@ export function PlatformRenovationNotice({
     setDecision({ profileId, dismissed: true })
   }
 
+  const faixa = useFaixa()
+
   return (
     <OverlayContext.Provider value={overlays}>
       {children}
-      <Dialog
-        open={noticePending && decision?.profileId === profileId}
-        onClose={close}
-        title="Tem novidade por aqui!"
-        closeLabel="Fechar aviso"
-        className="max-w-lg rounded-3xl"
-        footer={
-          <Button onClick={close} className="min-h-11 w-full sm:w-auto">
-            Continuar
-          </Button>
-        }
-      >
-        <div className="flex flex-col gap-4 text-base leading-relaxed">
-          <KidsMascot expression="happy" className="mx-auto size-20" />
-          <p>Ouvimos vocês e estamos melhorando a plataforma!</p>
-          <p>
-            Vamos regravar todos os cursos e trocar as aulas aos poucos. Alguns vídeos ainda mostram
-            a versão antiga, mas você pode continuar o seu curso.
-          </p>
-          <p>
-            Na área <strong>Como fazer</strong>, vamos colocar tutoriais para ajudar você a usar as
-            novidades.
-          </p>
-          <Link
-            href="/como-fazer"
-            prefetch={false}
-            onClick={close}
-            className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4"
-          >
-            Conhecer o Como fazer
-          </Link>
-        </div>
-      </Dialog>
+      {noticePending && decision?.profileId === profileId ? (
+        <Novidades faixa={faixa} onFechar={close} />
+      ) : null}
     </OverlayContext.Provider>
   )
 }

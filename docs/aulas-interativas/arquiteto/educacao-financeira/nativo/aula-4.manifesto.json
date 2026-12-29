@@ -1,0 +1,188 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-arquiteto",
+  "lessonSlug": "educacao-financeira-arquiteto-aula-4",
+  "title": "Partes e mudanças de preço",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma parte de qual total?\n\nReconhecer a fração como uma relação com o total e representar a mesma parte como fração, número decimal e porcentagem, uma representação por vez.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma feira divide o orçamento entre som e iluminação. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mostre a parte do som em porcentagem e em reais, e o que vai para a iluminação.",
+                "hints": [
+                  "Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
+                  "Primeiro ache o novo total. A fração do som continua a mesma?",
+                  "Compare a parte do som antes e depois: em que proporção ela mudou?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "depois": "Qual relação continua válida?",
+                  "titulo": "Fundo de som",
+                  "consulta": "A feira destinou três oitavos de R$ 640 ao som. A parcela restante financia a iluminação.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 400", "R$ 240", "37,5%", "62,5%"],
+                    "alvos": ["Som em porcentagem", "Som em reais", "Iluminação"]
+                  },
+                  "respostas": [
+                    "O som recebe R$ 240 sempre.",
+                    "O valor do som também cai 20%.",
+                    "A parcela passa a 17,5%."
+                  ],
+                  "leituras": [
+                    "A feira destinou três oitavos de R$ 640 ao som. A parcela restante financia a iluminação. Destinos. Som em porcentagem, Som em reais, Iluminação. Peças. R$ 400, R$ 240, 37,5%, 62,5%.",
+                    "Opção 1. O som recebe R$ 240 sempre. Opção 2. O valor do som também cai 20%. Opção 3. A parcela passa a 17,5%."
+                  ],
+                  "previsao": {
+                    "pergunta": "O som recebe mais de 35% do total?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o orçamento diminuir 20% e a fração for mantida? Quanto vai para o som?",
+                    "opcoes": ["R$ 240", "R$ 192", "R$ 128"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Primeiro ache o novo total. A fração do som continua a mesma?",
+                  "ajuste": "Confira o quadro. Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
+                  "tente": "Compare a parte do som antes e depois: em que proporção ela mudou?",
+                  "explanation": "Três oitavos equivalem a 37,5%. A quantia cai de R$ 240 para R$ 192, pois o total e a parte variam na mesma proporção."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma câmera ganha um aumento e depois um desconto com a mesma porcentagem. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque o preço depois do aumento, o desconto e o preço final.",
+                "hints": [
+                  "Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.",
+                  "Faça a conta dos 20% sobre a etiqueta que está valendo e compare com o preço do começo.",
+                  "Pergunte de qual preço os R$ 120 precisam ser retirados."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "depois": "Por que 20% desfaz o aumento de 25%?",
+                  "titulo": "Etiquetas sucessivas",
+                  "consulta": "Uma câmera de R$ 480 aumenta 25%. Depois recebe desconto de 25% sobre a nova etiqueta.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 450", "R$ 120", "R$ 600", "R$ 150"],
+                    "alvos": ["Após aumento", "Desconto em reais", "Preço final"]
+                  },
+                  "respostas": [
+                    "Os percentuais se somam.",
+                    "Os R$ 120 são 20% de R$ 600.",
+                    "O preço inicial era R$ 600."
+                  ],
+                  "leituras": [
+                    "Uma câmera de R$ 480 aumenta 25%. Depois recebe desconto de 25% sobre a nova etiqueta. Destinos. Após aumento, Desconto em reais, Preço final. Peças. R$ 450, R$ 120, R$ 600, R$ 150.",
+                    "Opção 1. Os percentuais se somam. Opção 2. Os R$ 120 são 20% de R$ 600. Opção 3. O preço inicial era R$ 600."
+                  ],
+                  "previsao": {
+                    "pergunta": "Onde fica o preço final em relação aos R$ 480?",
+                    "opcoes": ["Acima", "Igual", "Abaixo"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o desconto sobre a nova etiqueta fosse de 20%?",
+                    "opcoes": ["R$ 450", "R$ 500", "R$ 480"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "inicio": [[2, 3, 0]],
+                  "fim": 1,
+                  "previsao": 2,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Faça a conta dos 20% sobre a etiqueta que está valendo e compare com o preço do começo.",
+                  "ajuste": "Confira o quadro. Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.",
+                  "tente": "Pergunte de qual preço os R$ 120 precisam ser retirados.",
+                  "explanation": "O aumento levou a R$ 600. O desconto de 25% tirou R$ 150. Para voltar a R$ 480, basta retirar R$ 120, ou 20% da nova base."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma parte de qual total?",
+      "objective": "Reconhecer a fração como uma relação com o total e representar a mesma parte como fração, número decimal e porcentagem, uma representação por vez.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Desconto, aumento e nova base",
+      "objective": "Calcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacionar frações, percentuais e bases que mudam em sequência.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

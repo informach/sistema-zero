@@ -70,7 +70,7 @@ function bigSkyFile(): { name: string; mimeType: string; buffer: Buffer } {
 
 async function createProject(page: Page): Promise<void> {
   await page.goto(HOLD_AUTOSAVE)
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
 }

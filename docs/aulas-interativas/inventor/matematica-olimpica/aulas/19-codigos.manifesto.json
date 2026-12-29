@@ -1,0 +1,239 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-19-codigos",
+  "title": "Códigos e números escondidos",
+  "blocks": [
+    {
+      "key": "video-19-ideia",
+      "plannedVideo": "Título: Tirar o que você já conhece\n\nFala integral e direção visual no roteiro 19-codigos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-19-aplicar",
+      "plannedVideo": "Título: Começar pela pista mais simples\n\nFala integral e direção visual no roteiro 19-codigos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As duas peças são iguais. Tire 9 cubinhos dos dois lados, um de cada vez.",
+                "hints": ["Tire um cubinho de um lado e depois um do outro. A balança fica reta."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 1,
+                  "soltas": 9,
+                  "total": 17,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Tirar o 9", "Repartir", "Conferir"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Duas peças e mais 9 somam 17. Cada peça vale mais que 9?",
+                    "opcoes": ["Mais que 9", "Menos que 9"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que tirar o 9 primeiro?",
+                    "itens": [
+                      "Porque 17 ÷ 2 dá cada peça.",
+                      "Sem as unidades soltas, sobram só as duas peças iguais para repartir.",
+                      "Porque 9 é o valor da peça."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 26,
+                          "fala": "26 é 17 mais 9. Tirar é menos: conte o que ficou do lado do 17."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "Os 9 já saíram. Conte os cubinhos que ficaram do lado do 17."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Os 9 já saíram. Conte os cubinhos que ficaram do lado do 17."
+                        }
+                      ],
+                      "outro": "Confira: conte os cubinhos que ficaram do lado do 17."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é para as duas peças. Reparta o 8 nas duas."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "16 é 8 vezes 2. Repartir é dividir em partes iguais."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Duas peças de 3 dão 6, não 8."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "Duas peças de 5 dão 10, não 8."
+                        }
+                      ],
+                      "outro": "Confira: duas peças iguais que juntas dão 8."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 são só as duas peças. Some também o 9."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "Faltou uma peça: são duas peças e mais as soltas."
+                        }
+                      ],
+                      "outro": "Confira: as duas peças e mais as soltas."
+                    }
+                  ],
+                  "explanation": "Isso! Cada peça vale 4: 4 + 4 + 9 = 17.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "17 ÷ 2 reparte também o 9. Tire o 9: 8 ÷ 2.",
+                      "Isso! Cada peça vale 4: 4 + 4 + 9 = 17.",
+                      "9 são as unidades soltas, não a peça."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: comece pela pista que tem um símbolo só e confira os valores em todas as pistas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
+                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 22."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 2,
+                  "pistas": [22, 15],
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Estrela + estrela = 22 e estrela + lua = 15. A lua vale menos que a estrela?",
+                    "opcoes": ["Menos", "Mais"]
+                  },
+                  "porque": {
+                    "pergunta": "Como saber que estrela 11 e lua 4 estão certos?",
+                    "itens": [
+                      "Os valores conferem em todas as pistas, até na terceira.",
+                      "11 + 4 = 15 numa pista basta.",
+                      "A estrela é maior no desenho."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 11
+                    },
+                    {
+                      "certo": 4
+                    },
+                    {
+                      "certo": 19,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "São três símbolos: duas luas e uma estrela."
+                        }
+                      ],
+                      "outro": "Use os mesmos valores das outras pistas."
+                    }
+                  ],
+                  "explanation": "Estrela 11 e lua 4 em todas as pistas. A pista 3 dá 19.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Estrela 11 e lua 4 em todas as pistas. A pista 3 dá 19.",
+                      "Uma pista só não basta: confira todas.",
+                      "Tamanho do desenho não é valor."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Tirar o que você já conhece",
+      "objective": "Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Começar pela pista mais simples",
+      "objective": "Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

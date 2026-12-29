@@ -1,0 +1,144 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-01-mapear-curriculo-nivel-e-ponto-de-entrada",
+  "title": "Mapear currículo, nível e ponto de entrada",
+  "blocks": [
+    {
+      "key": "video-1-ideia",
+      "plannedVideo": "Título: A lista da prova mais difícil\n\nFala integral e direção visual no roteiro 01-mapear-curriculo-nivel-e-ponto-de-entrada.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-1-caso",
+      "plannedVideo": "Título: A pizza de oito pedaços\n\nFala integral e direção visual no roteiro 01-mapear-curriculo-nivel-e-ponto-de-entrada.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-1-aplicar",
+      "plannedVideo": "Título: Nesta semana: três problemas antes da lista\n\nFala integral e direção visual no roteiro 01-mapear-curriculo-nivel-e-ponto-de-entrada.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma turma de 6º ano vai fazer a OBMEP pela primeira vez. No diagnóstico, quase todos acertam o problema de figura e erram o de divisão com resto. Por onde começar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Manter os problemas de figura e retomar só a divisão com resto</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Aplicar provas inteiras do nível 1 para a turma se acostumar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Voltar ao conteúdo do 4º ano em todos os assuntos antes da prova</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O nível da prova sai do ano escolar; o ponto de partida sai do que a turma mostrou.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Uma turma de 6º ano vai fazer a OBMEP pela primeira vez. No diagnóstico, quase todos acertam o problema de figura e erram o de divisão com resto. Por onde começar?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Manter os problemas de figura e retomar só a divisão com resto"
+            },
+            {
+              "id": "b",
+              "label": "Aplicar provas inteiras do nível 1 para a turma se acostumar"
+            },
+            {
+              "id": "c",
+              "label": "Voltar ao conteúdo do 4º ano em todos os assuntos antes da prova"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "O diagnóstico separou o que a turma já resolve do que pede retomada. O desafio de figura fica, e a lacuna é retomada sem rebaixar o resto."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>No registro do diagnóstico, uma colega escreveu sobre um aluno do 8º ano: fraco em matemática. Qual reescrita serve para decidir a próxima aula?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Tem dificuldade com frações e precisa de mais atenção</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Com o desenho do mesmo inteiro, comparou frações sem erro</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Fraco em frações e forte em geometria, segundo o diagnóstico</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O registro descreve o que o aluno fez, naquele problema e naquela condição.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "No registro do diagnóstico, uma colega escreveu sobre um aluno do 8º ano: fraco em matemática. Qual reescrita serve para decidir a próxima aula?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Tem dificuldade com frações e precisa de mais atenção"
+            },
+            {
+              "id": "b",
+              "label": "Com o desenho do mesmo inteiro, comparou frações sem erro"
+            },
+            {
+              "id": "c",
+              "label": "Fraco em frações e forte em geometria, segundo o diagnóstico"
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "A ação observada, com a condição em que aconteceu, diz o que fazer na aula seguinte. Fraco e forte são rótulos que não apontam um próximo passo."
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A lista da prova mais difícil",
+      "objective": "Decidir por onde começar a preparação de uma turma com três mapas separados (a prova que o regulamento define para o ano, o que o perfil da faixa pede e a evidência de um diagnóstico curto) e registrar o que cada aluno fez, sem rótulo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "A pizza de oito pedaços",
+      "objective": "Decidir por onde começar a preparação de uma turma com três mapas separados (a prova que o regulamento define para o ano, o que o perfil da faixa pede e a evidência de um diagnóstico curto) e registrar o que cada aluno fez, sem rótulo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Nesta semana: três problemas antes da lista",
+      "objective": "Decidir por onde começar a preparação de uma turma com três mapas separados (a prova que o regulamento define para o ano, o que o perfil da faixa pede e a evidência de um diagnóstico curto) e registrar o que cada aluno fez, sem rótulo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a evidência de aprendizagem e justificar a próxima decisão didática.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+      }
+    }
+  ]
+}

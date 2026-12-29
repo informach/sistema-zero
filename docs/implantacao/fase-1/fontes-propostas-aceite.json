@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-01",
+  "userDirection": "A proposta comercial é o alvo da implementação, atendida por fase; proposta técnica e plano sustentam sua entrega.",
+  "precedence": [
+    "Diretrizes atuais explícitas da direção",
+    "Proposta comercial e promessas aplicáveis à fase",
+    "Proposta técnica e requisitos de qualidade",
+    "Plano de implementação e código existente"
+  ],
+  "commercialVersion": "proposta-2026-11-29-v7",
+  "technicalVersion": "1.5",
+  "pricingStatus": "hipoteses_explicitas_para_revisao; nao_publicado",
+  "sources": [
+    {
+      "kind": "commercial",
+      "root": "C:/Users/tocha/projects/sistema-zero/output/proposta-familias-escolas-2026-11-29",
+      "priority": "primary_product_acceptance",
+      "files": [
+        {
+          "name": "01-manual-interno.html",
+          "bytes": 263854,
+          "sha256": "71942dcd3262bea0da5dd8831d1a0ee194ac29003fe9d654cf9f40b3658a134a"
+        },
+        {
+          "name": "02-para-familias.html",
+          "bytes": 239993,
+          "sha256": "68429f13681191e35ca6ffaf6fee1d699ddc8f2ae34784b07229351fd00c13dc"
+        },
+        {
+          "name": "03-para-instituicoes.html",
+          "bytes": 207740,
+          "sha256": "0d610ed6b69ce307b96ebb81bc2f2605325935dd6105ab4fbe36bac0371613ee"
+        },
+        {
+          "name": "04-para-escolas.html",
+          "bytes": 222106,
+          "sha256": "780a094bac83953fe041a222302a23934d3010cc472575e4261385412c2aa765"
+        },
+        {
+          "name": "05-diretrizes-bibliotecas.html",
+          "bytes": 247602,
+          "sha256": "e90c3ab05c08719a95b39fc03db9dcde9c43b052c005dbc0d9e069d92b00718a"
+        },
+        {
+          "name": "catalogo-exemplos-bibliotecas.json",
+          "bytes": 20419,
+          "sha256": "188b2c02bba2b74a94bdeb8722d5cf6ed67172028517a706eac5fa51b1a36811"
+        },
+        {
+          "name": "index.html",
+          "bytes": 140899,
+          "sha256": "a32a91e48a35d9a0fb43066ea066cb61dd199ae124d13b282a9b1bea9c9da0ca"
+        },
+        {
+          "name": "LEIA-ME.txt",
+          "bytes": 2552,
+          "sha256": "788ff5883eac3c05468c2ce1dcc93a27e7a9fc5f0ef543abdab89bb029f570ab"
+        },
+        {
+          "name": "tabela-precos-proposta.json",
+          "bytes": 7056,
+          "sha256": "89a86922f1e1a3581144fa6fa1d73c2d6c997934fdf2e5b2ccbe54ae05f1a4ec"
+        }
+      ]
+    },
+    {
+      "kind": "technical",
+      "root": "C:/Users/tocha/projects/sistema-zero/output/proposta-tecnica-familias-escolas-2026-11-29",
+      "priority": "technical_requirements_supporting_commercial_scope",
+      "files": [
+        {
+          "name": "baseline-e-fontes.json",
+          "bytes": 10185,
+          "sha256": "56d7f25bafc6d53fef2337a2722cea5dfede53c25e250ea6381a4fc1ae05d98d"
+        },
+        {
+          "name": "especificacao-completa.md",
+          "bytes": 411897,
+          "sha256": "30d87a5d627fb6167ba156f9a7244b0df30e894c90128ba1e2dc5a64d949faa8"
+        },
+        {
+          "name": "especificacao-tecnica.pdf",
+          "bytes": 1576302,
+          "sha256": "093e87403c17affdd99797ffb665cf9f184b90f09012ff51630f361d2c652658"
+        },
+        {
+          "name": "index.html",
+          "bytes": 601630,
+          "sha256": "b0ecb013395727796671c951192a06ed8f02dd7da09934247117b10b5beb831b"
+        },
+        {
+          "name": "LEIA-ME.txt",
+          "bytes": 525,
+          "sha256": "cde9ee6498bf378798413515474c247ca2c1396b0498dc1491141f3ffdcfae5b"
+        },
+        {
+          "name": "relatorio-da-revisao.md",
+          "bytes": 29260,
+          "sha256": "b76a7e08219f6d767e4a2e01bb6621d328541b6c9f99e14b77e3ca0e5f5a614d"
+        },
+        {
+          "name": "verificacao-dos-artefatos.json",
+          "bytes": 10489,
+          "sha256": "18925a40ff352f23e4007f2aafdc9561fbbbfa569cc3dc08f4341f66eb9014df"
+        }
+      ]
+    }
+  ],
+  "reviewPolicy": "docs/implantacao/fase-1/criterios-revisao-propostas.md",
+  "qualification": "Identifica artefatos indicados pela direção; não é evidência de software entregue, preço ativado ou liberação comercial."
+}

@@ -1,0 +1,1 @@
+[engaging, conversational voice] A soma dos k primeiros ímpares vale k ao quadrado. Mostre que a soma dos k mais 1 primeiros vale (k mais 1) ao quadrado.

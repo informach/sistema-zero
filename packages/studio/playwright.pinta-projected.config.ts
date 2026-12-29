@@ -3,6 +3,7 @@ import base from './playwright.pinta-memory-regions.config'
 
 const port = Number(process.env.PINTA_PROJECTED_PORT ?? 5586)
 export default defineConfig({
+  captureGitInfo: { diff: false },
   ...base,
   testMatch: 'pinta-projected.flow.ts',
   outputDir: './.cache/pinta-projected-results',

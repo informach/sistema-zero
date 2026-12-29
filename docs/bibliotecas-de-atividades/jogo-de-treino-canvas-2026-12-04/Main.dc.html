@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa do Jogo de Treino</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="jt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>body{margin:0;background:#f6f7fb}</style>
+</helmet>
+<div class="team">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="cap" style="color: #4f46e5">Proposta para a equipe · 04/12/2026</span>
+<h1>Jogo de Treino: a extensão do Estúdio que monta os jogos das bibliotecas</h1>
+<p class="lead">Uma extensão nova do Estúdio, na cor anil, com a qual a equipe monta qualquer jogo educativo das bibliotecas, do nível 0 (Educação Infantil) ao 9 (9º ano), cobrindo toda a BNCC de Computação (os três eixos) e de Matemática. A criança abre a atividade no player de bibliotecas, monta a parte do jogo que a variante pede, confere, joga o que fez e conta o que mudou.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2>Como um jogo é feito</h2>
+<p class="sub" style="max-width: 980px">Todo jogo de treino é a soma de camadas. As camadas de cima vêm prontas; a camada da regra é onde está o conceito da BNCC e é onde a criança constrói. Os kits e a programação do Estúdio deixam montar qualquer jogo que as camadas prontas não cubram.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="layer"><h3>Motor de rodada<small>pronto, a criança não vê</small></h3><p>Rodadas, contagem de acertos e tentativas, "tente de novo" sem perder ponto, confirmar antes de conferir, fala do Zappy com legenda, pausa, modo calmo, teclado e leitor de tela, alvos grandes. Avisa o player a cada rodada jogada.</p></div>
+<div class="layer"><h3>Rodadas<small>área "🏁 Rodadas"</small></h3><p>Como a criança responde (10 mecânicas: tocar na resposta, completar a sequência, ordenar e conferir, arrastar para a caixa, pôr na reta, montar com peças, programar o caminho, verdadeiro ou falso, digitar o número, escolher na história), quantas rodadas, o que acontece no erro, se fica mais difícil, se tem tempo.</p></div>
+<div class="layer child"><h3>Regra do desafio<small>área "🧩 A regra do desafio": onde a criança constrói</small></h3><p>O que cada rodada sorteia, o que pergunta, qual é a resposta certa, que padrão repete, para qual caixa cada peça vai. Usa as peças matemáticas (25 representações, da reta numérica ao plano cartesiano) para mostrar a pergunta.</p></div>
+<div class="layer"><h3>Aparência<small>área "🎨 Aparência do jogo"</small></h3><p>Cenário, quem faz as perguntas, nome do jogo, som de acerto. No máximo três escolhas por atividade. Arte própria entra pelo "Trazer do Pinta".</p></div>
+<div class="layer"><h3>Kits e programação<small>para o que as camadas não cobrem</small></h3><p>Kit Robô (malha, paredes, tesouro, comandos com repetir e se). Kit Situações (cenas com escolhas e consequências, para Cultura Digital). Do nível 4 em diante, a regra aceita os blocos de Programação do Estúdio (variáveis, listas, funções, eventos). Do nível 6 em diante, a atividade abre a Ponte, com o JavaScript ao lado dos blocos.</p></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2>Como a criança faz uma atividade</h2>
+<p class="sub" style="max-width: 980px">As quatro etapas são as do player de bibliotecas que a P1-11 já entregou. A extensão preenche a etapa Construir com três passos, sempre na mesma ordem.</p>
+<div class="flow">
+<div class="ind"><b>Construir · Ver o exemplo</b><span>Joga um minuto do jogo pronto. A1.</span></div>
+<div class="ind"><b>Construir · Escolher o visual</b><span>Até 3 cartões de aparência. A2.</span></div>
+<div class="ind"><b>Construir · Montar a regra</b><span>Monta ou completa a regra. A3.</span></div>
+<div><b>Conferir</b><span>Adivinha dois resultados e confere com o jogo. A4.</span></div>
+<div><b>Jogar</b><span>Rodadas novas da regra que fez. A5 a A8.</span></div>
+<div><b>Fechar</b><span>Conta o que mudou e conclui. A9.</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2>Quatro graus de construção</h2>
+<p class="sub" style="max-width: 980px">Cada atividade publica variantes. O grau diz quanto da regra a criança faz; o nível diz qual conceito. Os graus usam os formatos de variante que o modelo da P1-10 já tem.</p>
+<div class="g4">
+<div class="box"><h3>Escolher</h3><span class="tag t-lib">complete</span><p>Cartões com figura e voz no montador; os blocos mudam sozinhos. Para quem ainda não lê. G1.</p></div>
+<div class="box"><h3>Completar</h3><span class="tag t-lib">complete</span><p>Regra travada com uma lacuna; a paleta oferece 2 ou 3 blocos. A3 e G2.</p></div>
+<div class="box"><h3>Consertar</h3><span class="tag t-lib">adapt</span><p>A regra vem errada e o jogo mostra o erro. A criança acha e troca o bloco. G3.</p></div>
+<div class="box"><h3>Criar</h3><span class="tag t-lib">build</span><p>Área da regra vazia, paleta da variante, e o desafio vai para o irmão jogar. G4 e G5.</p></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2>As páginas deste canvas</h2>
+<div class="g3">
+<div class="box"><h3>1 · Mapa e cobertura</h3><p>Este mapa e a cobertura da BNCC: cada área de Matemática e de Computação, do nível 0 ao 9, com o que a criança constrói, as mecânicas e as peças.</p></div>
+<div class="box"><h3>2 · A criança na atividade</h3><p>A1 a A9: uma atividade inteira de Matemática (Grupos iguais, nível 2, grau Completar), do exemplo ao concluir.</p></div>
+<div class="box"><h3>3 · Os quatro graus</h3><p>G1 a G5: Trem dos padrões (Escolher), Grupos iguais pronto, Grupos iguais com erro (Consertar), Caixas que decidem (Criar) e o desafio que o irmão joga.</p></div>
+<div class="box"><h3>4 · Os jogos</h3><p>J1 a J3: as dez mecânicas do motor em telas de jogo, o kit Robô e o kit Situações (Cultura Digital) no Estúdio.</p></div>
+<div class="box"><h3>5 · Blocos e autoria</h3><p>B1 a B4: a paleta da extensão (Regra, Peças, Rodadas) e o menu que a equipe usa para travar blocos e abrir lacunas.</p></div>
+<div class="box"><h3>6 · Aparelhos e modo escuro</h3><p>D1 a D3: tablet, celular (abas Blocos e Jogo) e o modo escuro do Estúdio.</p></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2>O que já existe e o que é novo no sistema</h2>
+<table class="tbl">
+<thead><tr><th style="width: 120px">Situação</th><th>Peça</th><th style="width: 300px">Onde</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-has">já existe</span></td><td>Biblioteca, atividade, variante (build, complete, adapt), etapas, critérios e marco BNCC</td><td class="c">P1-10, core/activity-library</td></tr>
+<tr><td><span class="tag t-has">já existe</span></td><td>Player com Construir, Conferir, Jogar e Fechar, Em pausa, dupla de irmãos, sem XP</td><td class="c">P1-11, member-shell e Kids /bibliotecas</td></tr>
+<tr><td><span class="tag t-has">já existe</span></td><td>Estúdio no modo aula: só Blocos, paleta restrita, Rodar de novo, Salvo</td><td class="c">StudioLesson (level, allowBlocks)</td></tr>
+<tr><td><span class="tag t-has">já existe</span></td><td>Objetivos conferidos no servidor e no studio-runtime /v1/check; Ponte com JavaScript; Trazer do Pinta</td><td class="c">members, studio-runtime, Estúdio</td></tr>
+<tr><td><span class="tag t-new">novo</span></td><td>Extensão Jogo de Treino: blocos, áreas da atividade, codec próprio e runtime em DOM e SVG</td><td class="c">studio/src/official-extensions/training-game</td></tr>
+<tr><td><span class="tag t-new">novo</span></td><td>Cadeado, travas e lacuna guardados no projeto e respeitados no editor</td><td class="c">Estúdio (ícone e bloco-sombra do Blockly)</td></tr>
+<tr><td><span class="tag t-new">novo</span></td><td>Montador por cartões com voz, ligado aos campos dos blocos</td><td class="c">Estúdio, painel React</td></tr>
+<tr><td><span class="tag t-new">novo</span></td><td>Passo da atividade no player (faixa do Zappy), Conferir por previsão, tela de fim de rodada</td><td class="c">member-shell, activity-player</td></tr>
+<tr><td><span class="tag t-new">novo</span></td><td>Paleta e extensão por variante dentro do player; convenção do ruleRef (studio-objective:id); partidas registradas pelo motor</td><td class="c">player, P1-10 e members</td></tr>
+<tr><td><span class="tag t-new">novo</span></td><td>Menu de autoria: travar, virar lacuna, oferecer na paleta, criar objetivo</td><td class="c">Estúdio no admin</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2>O que o Blockly deixa, e como cada foto foi feita</h2>
+<p class="sub" style="max-width: 980px">As telas do Estúdio são fotos do playground real (Blockly 12.5.1, renderizador zelos) com os blocos novos criados pela API pública. As partes que não são do Blockly (montador, faixa do passo, jogo) são componentes novos, desenhados com as classes do Kids.</p>
+<div class="g2">
+<div class="box"><h3>Feito com a API do Blockly</h3><ul>
+<li>Cadeado: ícone próprio (API de ícones do Blockly 12).</li>
+<li>Travas: não mover, não apagar e não editar, por bloco.</li>
+<li>Lacuna: bloco-sombra "?" no encaixe, que a criança troca.</li>
+<li>Paleta da atividade: categorias só da variante.</li>
+<li>Menu de autoria: itens novos no menu do bloco.</li>
+<li>Áreas: os moldes de área do Estúdio, com rótulo e cor da atividade.</li>
+</ul></div>
+<div class="box"><h3>Fica fora do Blockly</h3><ul>
+<li>Instrução do passo: na faixa do Zappy, acima do Estúdio. O Blockly não escreve texto dentro do encaixe.</li>
+<li>Montador por cartões: painel ao lado da paleta.</li>
+<li>O jogo: runtime novo na prévia isolada, em DOM e SVG, para ter leitor de tela e teclado em cada peça.</li>
+<li>Cor da extensão: anil (#4f46e5 e tons), que nenhuma categoria usa.</li>
+</ul></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3077}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

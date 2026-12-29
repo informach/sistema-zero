@@ -1,0 +1,50 @@
+{
+  "data": "2026-12-24",
+  "medicao": "docs/operacao/multiplayer/medicoes/medicao-capacidade-mp58-diario.json",
+  "baseProvedor": {
+    "inicio": "2026-12-17T00:00:00Z",
+    "fim": "2026-12-24T00:00:00Z",
+    "fonte": "Railway, ambiente staging, métricas railway.cpu.time, railway.memory.byte_seconds e railway.network.tx (RailQL, lidas em 24/12/2026; serviço multiplayer com 2 réplicas e redis-multiplayer)",
+    "servico": {
+      "cpuSeconds": 17284.33275,
+      "memoryByteSeconds": 287065601298432
+    },
+    "redis": {
+      "cpuSeconds": 1952.45431,
+      "memoryByteSeconds": 11624133853184
+    },
+    "saidaBytes": 19887440
+  },
+  "cenarios": [
+    {
+      "nome": "Hoje na staging (a dona e o marido)",
+      "salasSimultaneas": 1,
+      "horasPorDia": 1,
+      "dias": 30
+    },
+    {
+      "nome": "Grupo pequeno",
+      "salasSimultaneas": 3,
+      "horasPorDia": 2,
+      "dias": 30
+    },
+    {
+      "nome": "Uma família com 7 autores e 21 salas",
+      "salasSimultaneas": 21,
+      "horasPorDia": 1,
+      "dias": 30
+    },
+    {
+      "nome": "Capacidade provisória cheia",
+      "salasSimultaneas": 21,
+      "horasPorDia": 3,
+      "dias": 30
+    },
+    {
+      "nome": "Meta de certificação da MP-58",
+      "salasSimultaneas": 30,
+      "horasPorDia": 4,
+      "dias": 30
+    }
+  ]
+}

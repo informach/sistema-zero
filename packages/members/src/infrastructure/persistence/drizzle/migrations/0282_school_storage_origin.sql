@@ -1,0 +1,9 @@
+ALTER TABLE "members"."hub_moderation_delivery_receipts" ALTER COLUMN "creator_account_snapshot_id" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."hub_moderation_delivery_receipts" ADD COLUMN "institution_profile_id" uuid GENERATED ALWAYS AS (case when creator_account_snapshot_id is null then subject_id else null end) STORED;--> statement-breakpoint
+ALTER TABLE "members"."hub_moderation_delivery_receipts" ADD COLUMN "institution_origin_sha256" varchar(64);--> statement-breakpoint
+ALTER TABLE "members"."hub_moderation_delivery_receipts" ADD CONSTRAINT "hub_moderation_receipts_institution_origin_fk" FOREIGN KEY ("institution_profile_id","institution_origin_sha256") REFERENCES "members"."canonical_learner_profiles"("profile_id","institution_origin_sha256") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "members"."hub_moderation_delivery_receipts" ADD CONSTRAINT "hub_moderation_receipts_institution_origin_ck" CHECK ((
+      ("members"."hub_moderation_delivery_receipts"."creator_account_snapshot_id" is not null and "members"."hub_moderation_delivery_receipts"."institution_profile_id" is null and "members"."hub_moderation_delivery_receipts"."institution_origin_sha256" is null)
+      or ("members"."hub_moderation_delivery_receipts"."subject_kind"='learner_profile' and "members"."hub_moderation_delivery_receipts"."creator_account_snapshot_id" is null and
+        "members"."hub_moderation_delivery_receipts"."institution_profile_id"="members"."hub_moderation_delivery_receipts"."subject_id" and "members"."hub_moderation_delivery_receipts"."institution_origin_sha256" is not null)
+    ) is true);

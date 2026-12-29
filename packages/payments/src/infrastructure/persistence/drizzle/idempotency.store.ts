@@ -1,4 +1,4 @@
-import { and, eq, lt } from 'drizzle-orm'
+import { and, eq, gt, lt } from 'drizzle-orm'
 import type { IdempotencyStore, ReserveResult } from '../../../domain/ports/idempotency-store.port'
 import type { Database } from './db'
 import { idempotencyKeys } from './schema'
@@ -9,12 +9,35 @@ import { idempotencyKeys } from './schema'
  * atômico: apenas o primeiro a inserir "vence" e recebe a permissão de processar;
  * os demais recuperam o registro existente.
  *
- * Reservas `IN_FLIGHT` expiradas (request anterior morreu entre `reserve` e
- * `complete`/`release`) são recicladas dentro do próprio `reserve` — sem isso a
- * chave ficaria travada até o TTL longo.
+ * Only explicitly unstarted reservations expire. Started or legacy-unclassified
+ * execution and completed financial receipts remain durable across cleanup/TTL.
  */
 export class DrizzleIdempotencyStore implements IdempotencyStore {
   constructor(private readonly db: Database) {}
+
+  async claimExecution(input: {
+    consumerId: string
+    key: string
+    requestHash: string
+    reservationId: string
+  }): Promise<boolean> {
+    const changed = await this.db
+      .update(idempotencyKeys)
+      .set({ executionPhase: 'started' })
+      .where(
+        and(
+          eq(idempotencyKeys.consumerId, input.consumerId),
+          eq(idempotencyKeys.key, input.key),
+          eq(idempotencyKeys.requestHash, input.requestHash),
+          eq(idempotencyKeys.reservationId, input.reservationId),
+          eq(idempotencyKeys.state, 'IN_FLIGHT'),
+          eq(idempotencyKeys.executionPhase, 'unstarted'),
+          gt(idempotencyKeys.expiresAt, new Date()),
+        ),
+      )
+      .returning({ key: idempotencyKeys.key })
+    return changed.length === 1
+  }
 
   async reserve(input: {
     consumerId: string
@@ -35,6 +58,7 @@ export class DrizzleIdempotencyStore implements IdempotencyStore {
         requestHash: input.requestHash,
         reservationId,
         state: 'IN_FLIGHT',
+        executionPhase: 'unstarted',
         expiresAt,
       })
       .onConflictDoNothing({ target: [idempotencyKeys.consumerId, idempotencyKeys.key] })
@@ -53,9 +77,12 @@ export class DrizzleIdempotencyStore implements IdempotencyStore {
     // Corrida rara: expirou/foi removido entre o insert e o select → reserva de novo.
     if (!existing) return this.reserve(input)
 
-    // Reserva presa: uma request anterior reservou IN_FLIGHT e morreu sem
-    // concluir/liberar. Passado o TTL curto, recicla a reserva (toma o lugar).
-    if (existing.state === 'IN_FLIGHT' && existing.expiresAt.getTime() <= Date.now()) {
+    // Only a reservation proven unstarted may be reclaimed after its lease.
+    if (
+      existing.state === 'IN_FLIGHT' &&
+      existing.executionPhase === 'unstarted' &&
+      existing.expiresAt.getTime() <= Date.now()
+    ) {
       const reclaimed = await this.db
         .delete(idempotencyKeys)
         .where(
@@ -63,6 +90,7 @@ export class DrizzleIdempotencyStore implements IdempotencyStore {
             eq(idempotencyKeys.consumerId, input.consumerId),
             eq(idempotencyKeys.key, input.key),
             eq(idempotencyKeys.state, 'IN_FLIGHT'),
+            eq(idempotencyKeys.executionPhase, 'unstarted'),
             lt(idempotencyKeys.expiresAt, new Date()),
           ),
         )
@@ -130,6 +158,14 @@ export class DrizzleIdempotencyStore implements IdempotencyStore {
   }
 
   async cleanupExpired(): Promise<void> {
-    await this.db.delete(idempotencyKeys).where(lt(idempotencyKeys.expiresAt, new Date()))
+    await this.db
+      .delete(idempotencyKeys)
+      .where(
+        and(
+          eq(idempotencyKeys.state, 'IN_FLIGHT'),
+          eq(idempotencyKeys.executionPhase, 'unstarted'),
+          lt(idempotencyKeys.expiresAt, new Date()),
+        ),
+      )
   }
 }

@@ -1,3 +1,5 @@
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
+import { verifiedPedagogicalContent } from './pedagogical-content-facts'
 import 'server-only'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
@@ -30,6 +32,7 @@ export interface PintaCausalBlobExpectation extends PintaCausalDocumentExpectati
 }
 
 export interface VerifiedPintaCausalBlob extends Pick<PintaCausalDocument, 'asset' | 'manifest'> {
+  pedagogicalContent: PedagogicalVerifiedContent
   sha256: string
   gzip: Buffer
 }
@@ -77,5 +80,14 @@ export async function readPintaCausalBlob(
   const complete = PintaCausalManifestSchema.safeParse({ ...manifest, authoredFingerprint })
   if (!complete.success)
     throw new PintaCausalUnverifiedContent('A prova do desenho excede o orçamento do manifesto.')
-  return { asset, manifest: complete.data, sha256, gzip }
+  return {
+    asset,
+    manifest: complete.data,
+    sha256,
+    gzip,
+    pedagogicalContent: {
+      ...verifiedPedagogicalContent('pinta', asset, text, authorial),
+      gzipSha256: sha256,
+    },
+  }
 }

@@ -1,5 +1,792 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O corpo do pedido é lido antes do repasse (23/12/2026)
+
+⚠️ Armadilha do Bun 1.3.11 (cliente `fetch`): com corpo em stream (`duplex: 'half'`), se o upstream
+responde ANTES de ler o corpo (recusa cedo: token interno errado, 401/403, rota que não existe, validação),
+o `fetch` para de mandar o corpo e devolve a conexão keep-alive ao pool sem o resto (nem o `0\r\n\r\n` do
+chunked). O upstream ainda está dentro do corpo e lê o pedido SEGUINTE nessa conexão, que pode ser de
+outra pessoa, como pedaço do corpo: 400 (chunked) ou espera eterna (Content-Length). No ensaio do
+Multiplayer isso tirava a criança da sala. Por isso a stage de proxy lê o corpo inteiro
+(`bufferRequestBody` em `src/infrastructure/proxy/request-body.ts`) e repassa BYTES: o `fetch` manda
+`Content-Length` e escreve o corpo todo mesmo com a resposta adiantada. Memória limitada pelo
+`MAX_REQUEST_BODY_BYTES` (o `maxRequestBodySize` do Bun.serve recusa antes) e o teto da rota
+(`maxBodyBytes`) agora vale também para o corpo chunked (413). A RESPOSTA continua em stream.
+- Não volte a repassar `request.body` em stream ao `fetch`, nem conte com o serviço lendo o corpo
+  antes de recusar. `keepalive: false` também evita o defeito, mas dobra a latência dos pedidos pequenos
+  (medida em `scripts/qa/borda-corpo-conexao.mjs medir`); o corpo lido não custa nada a mais.
+- Leia o corpo pelo `Response` (`new Response(body).arrayBuffer()`/`.text()`), nunca por
+  `request.arrayBuffer()`/`request.text()`: o `onParse` toca em `request.body` e, no Bun 1.3.11, aí a
+  leitura do `Request` nunca termina se o cliente cai no meio do corpo (o pedido fica pendente para
+  sempre). O `ensureRawBody` (HMAC, re-assinatura, webhook, auditoria com alvo no corpo) já lê assim.
+- Upload em stream para fora (ex.: o PUT do Drive no `marketing`) vai com `keepalive: false`.
+- Testes: `tests/integration/proxy-body-connection.test.ts` (borda escutando de verdade + upstream
+  Bun.serve que recusa sem ler; corpo grande, upload de 5 MB, teto da rota, cliente que cai, resposta em
+  stream e nenhum pedido pendente). Recibo: `docs/qa/borda-corpo-conexao-20261223.md`.
+
+## A sala da turma pelo crachá (Multiplayer na escola, 23/12/2026)
+
+- **`kidsMayAccess` (crachá):** `SCHOOL_MULTIPLAYER_ROUTES`, caminho a caminho e com o método: a lista
+  da turma, o pedido sem convite, `outcome`, o lugar, `connect`, o jogo, os lugares, denunciar, sair
+  e, para quem abriu, os pedidos, decidir e tirar, e abrir a sala (`POST /multiplayer/v1/rooms`, que
+  ainda exige o HMAC do member-shell; o serviço só aceita o rascunho da aula ao crachá). Fora de
+  propósito: os convites e a supervisão. Antes o crachá não alcançava
+  nada do Multiplayer (o teste de `multiplayer-wss` mudou junto). A criança da família não alcança
+  as rotas `/school/`.
+- **Rotas novas:** `multiplayer-school-class-rooms`, `-room-request` e `-room-outcome`
+  (`multiplayer-routes.ts`); no espaço da escola, `institutions-space-school-game-rooms-switch`,
+  `-game-room-close` e `-game-room-remove` (escrita com auditoria: entram na Auditoria do Admin),
+  `-class-game-rooms`, `-class-game-rooms-log` e `-game-rooms` (leituras); e
+  `auth-internal-school-session-standing` só para o consumidor `institutions`.
+
+## Convidado gratuito do Multiplayer (22/12/2026, Etapa 5.4)
+
+- **Claim `guest`** (`{sessionId, accountId, nickname}`, `parseGuestSessionClaim` do core): o
+  `jwt.strategy` recusa (401) a claim junto de `kids`, `pfl`, `act`, `desktop`, `sid` ou `email`, ou
+  fora da forma; aplica `guestMayAccess` (`application/auth/guest-access-policy.ts`) ANTES da ida
+  ao Auth (403 `GUEST_CONTEXT_FORBIDDEN`) e confere a sessão no Auth a cada pedido
+  (`validateGuestSession` → `POST /auth/guest/session/validate`; fora do ar = 503; sem a opção,
+  nenhum convidado vale).
+- **`guestMayAccess`**, caminho a caminho com o método: `GET /auth/guest/me`,
+  `POST /multiplayer/v1/invitations/{resolve,request}`, `GET /multiplayer/v1/admissions/:id`,
+  `POST /multiplayer/v1/rooms/:id/{seats,connect,reports}` e `GET …/rooms/:id/artifact`. Fora:
+  curso, editor, publicação, recompensas, compras, área dos pais, abrir/fechar sala, convite,
+  decisão, expulsão e as rotas do responsável. O socket entra pelo bilhete do `connect`.
+- **Resolvedor:** o convidado vira `{id: sub, role: 'customer', status: 'active', accountId,
+  profileName: apelido, guestSessionId}` (o papel do token nunca vale). Cabeçalho de identidade
+  novo `x-auth-guest-session-id` (removido da entrada, redigido no log), só com a conta e sem
+  outro contexto.
+- **Rotas** (`sponsored-play-routes.ts`): `auth-family-guests-list|guest-create|guest-delete|
+  guest-code` (JWT de conta ativa, `authInternalTransforms`, trilha nas escritas),
+  `auth-guest-session-exchange` (pública, 10/min por IP, código no corpo) e `auth-guest-me`.
+- **Etapa 5.5 (22/12/2026).** A borda exige conta ativa nas rotas de sala e na gestão dos
+  convidados. A lista de rotas do convidado e a validação da sessão pelo Auth continuam obrigatórias.
+  A `HostingPolicy` do serviço decide o acesso à sala. Os testes ficam em
+  `tests/unit/guest-access.test.ts` e `tests/multiplayer-wss.test.ts`.
+
+## A sala de jogo da criança (MP-45, 23/12/2026)
+
+- `kidsMayAccess` (sessão de ALUNO, nunca crachá nem suporte) libera só as rotas da sala que a criança
+  usa, caminho a caminho com o método (`KIDS_MULTIPLAYER_ROUTES`): criar, lugar, conexão, fim,
+  convite, denúncia, jogo, pedidos, participantes, lugares (`roster`), decidir, tirar, consultar e
+  pedir o convite, ver e cancelar o pedido. As rotas do responsável (`/guardian/*`) e o socket ficam
+  fora. Quem pode abrir ou jogar continua sendo a `HostingPolicy` do serviço.
+- Rotas novas: `multiplayer-admission-cancel` (`POST /multiplayer/v1/admissions/:id/cancel`) e
+  `multiplayer-room-roster` (`GET …/rooms/:id/roster`); o convidado também as alcança
+  (`guestMayAccess`). Testes: `tests/multiplayer-wss.test.ts` e `tests/unit/guest-access.test.ts`.
+
+## O Simulado do Realizador (19/12/2026)
+
+Em `activity-player-routes.ts` (JWT de conta ativa, `membersInternalTransforms`):
+`members-activity-attempt-summary`, `-share-links` (GET), `-share-link-create` (POST, 1 KB,
+auditada, vence o `:action` por ser literal), `-share-link-revoke` (DELETE, auditada),
+`members-realizador-placement` (GET) e `-placement-save` (PUT, 1 KB). A página pública do link:
+`members-public-assessment-share`, `POST /members/public/assessment-shares/lookup`, `public`, 30
+por minuto por IP, 1 KB: o token vai no CORPO porque o `gateway.access` grava o caminho. Teste: o
+bloco do Realizador em `tests/unit/activity-player-routes-config.test.ts`.
+
+## A cobrança da família (Mesa da família, lote 6, 16/12/2026)
+
+`payments-my-family-subscriptions` (GET), `payments-my-family-subscription-pause` (POST, 1 KB,
+auditada) e `payments-my-family-subscription-cancel` (DELETE, 1 KB, auditada): JWT ativo e os
+mesmos `paymentsInternalTransforms` das outras `payments-my-*` (a hora do login vai como sempre).
+O consumidor HMAC `payments` passou a alcançar `auth-internal-family-commerce-authority` e
+`auth-internal-users-emails` (este de 120 para 600 por minuto: os avisos e o histórico da família).
+Teste: "a cobrança da família tem rotas próprias…" em `tests/unit/config.test.ts`.
+- **Revisão de segurança:** as duas rotas do Auth entraram também no `allowedRouteIds` do
+  consumidor `payments` em `gateway.config.ts` (sem isso o `hmac.strategy` respondia 403
+  `HMAC_ROUTE_FORBIDDEN`). Prova com a config REAL: "o payments da config real alcança a família
+  e os contatos no Auth, e só isso do Auth" (assina como `payments` e passa pelo `hmac.strategy` e
+  pelo `auth.stage`; `ensure-buyer` e `password-tokens` seguem 403). O histórico da família virou
+  rota própria, `payments-my-family-payments` (GET `/payments/my/family-payments`, mesmos
+  transforms); ela e `payments-my-family-subscriptions` têm 30 por minuto por usuário (a borda não
+  limita por query, por isso a rota separada do `?scope=family`). O Kids não alcança nenhuma.
+
+## Criações na área do responsável (16/12/2026)
+
+Rotas novas (`gateway.config.ts`, JWT ativo, `membersInternalTransforms`, por principal):
+`members-guardian-creations` (GET `/members/parents/children/:profileId/creations/:tool`),
+`members-guardian-creation-download` (GET `…/:tool/:creationId/download`),
+`members-guardian-creation-drops-get|post` (`…/:tool/drops`, o POST com corpo pequeno: o arquivo
+nunca passa pela borda) e `members-guardian-creation-drop-delete` (`…/drops/:dropId`). A política
+Kids fecha `/members/parents/*` à criança. Lado da criança: `members-creation-drops-get` (GET
+`/members/creation-drops`) e `members-creation-drop-ack` (POST `…/:dropId/ack`); o suporte só lê,
+o crachá não alcança. Teste: `tests/unit/guardian-creations-routes.test.ts`.
+
+## Criança extra depois de assinar (Mesa da família, lote 6, 16/12/2026)
+
+`family-account-routes.ts`: `extra-quote` (30 por minuto, 20 s) e `extra-order` (10 por minuto,
+corpo até 8 KiB, 45 s), as duas com auditoria, como as outras da porta da conta do funil. Teste:
+`tests/unit/family-order-config.test.ts`.
+
+## Cancelar o recado já entregue (Mesa da família, lote 6, 16/12/2026)
+
+`members-parents-child-conversation-withdraw` (POST
+`/members/parents/children/:profileId/conversations/:conversationId/withdraw`, em
+`support-routing-routes.ts`): JWT de conta ativa, 30 por minuto por pessoa, corpo até 1 KB e
+auditoria. Quem confere `communicate` e a criança é o Members. Teste:
+`tests/unit/support-routing-routes-config.test.ts`.
+
+## Apagar a própria resposta (Mesa da família, lote 5, 16/12/2026)
+
+`hub-comment-delete` (DELETE `/hub/comments/:id`, ao lado do `hub-comment-edit`): JWT de conta
+ativa, sem papel, `hubInternalTransforms`, 60/min por principal. Quem decide que é o autor é o Hub.
+O Kids alcança pela regra de `/hub/*` (o Hub só deixa o autor). Teste:
+`tests/unit/hub-comment-delete-routes.test.ts`.
+
+## Transcrição da aula e dúvida do curso (Mesa da família, lote 4, 16/12/2026)
+
+`members-lesson-transcripts` (GET `/members/courses/:slug/lessons/:lessonId/transcripts`, 60/min)
+e `members-course-help` (POST `/members/courses/:slug/course-help`, 10/min, corpo pequeno, o mesmo
+teto da `members-section-help`): JWT de conta ativa, sem papel, `membersInternalTransforms`. A
+política do Kids não mudou: o aluno alcança pela regra de `/members/*` (o Members recusa a criança
+na dúvida do curso), o suporte só lê e o crachá não alcança. Teste:
+`tests/unit/lesson-transcripts-course-help-routes.test.ts`.
+
+## Observação dos circuitos em staging (12/12/2026)
+
+O JSON de `/metrics`, com a mesma proteção `METRICS_TOKEN`, inclui `circuits` por destino
+configurado. `StoreCircuitBreaker.inspect` lê o store e a cópia local, informa relógio/cooldown
+e presença de tentativa, sem expor seu token, adquirir slot ou encerrar tentativa. Estado
+malformado e store indisponível aparecem explicitamente. A leitura não atualiza o cache local
+do breaker. As respostas de métricas levam `private, no-store`; Prometheus conserva o formato.
+Prova: `tests/unit/circuit-inspection.test.ts`, com store real em memória e entrada HTTP real.
+
+## L0: preferências do perfil na sessão de crachá (08/12/2026)
+
+O ramo escolar de `kidsMayAccess` permite apenas GET/PUT de `/members/preferences`, na rota JWT
+existente, com status ativo, introspecção do crachá no Auth, identidade injetada e limite por
+principal preservados. O Members seleciona a fonte escolar e confere o sujeito de novo.
+Essa abertura de transporte guarda somente a cor/apresentação; não concede recursos, IA,
+licenças ou direitos. Outros métodos, sufixos e recursos continuam negados. A sessão de suporte
+continua apenas em leitura. Prova focal: `tests/unit/school-preferences-routes.test.ts`.
+
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+`src/infrastructure/config/profile-merge-routes.ts`: `profileMergeGatewayRoutes` (o responsável,
+JWT de conta ativa: `auth-profile-merge-candidates`, `-start`, `-read`, `-consent`; e
+`auth-admin-profile-merge-revert`, só o superadmin, com trilha) em `gateway.config.ts`, e
+`profileMergeInstitutionsRoutes` (`auth-internal-profile-merge-purpose`, só o HMAC do
+`institutions`) dentro das rotas do serviço das escolas, na lista do consumidor
+(`PROFILE_MERGE_CONSUMER_ROUTE_IDS`). O Kids não alcança nenhuma (o `kidsMayAccess` sem mudança).
+O começo e o consentimento têm 30 s; o resgate do bilhete (`auth-school-tickets-redeem`) também
+passou a 30 s (revisão do lote M), porque o resgate com trabalho da escola começa a junção e o Auth
+espera a prévia dos três pares por até 8 s antes de responder com `previewing`; a conferência fica
+no padrão de 15 s.
+Prova: `tests/unit/profile-merge-config.test.ts` e a lista do consumidor em `institutions-config`.
+
+## A virada das criações pela administração (08/12/2026, lote V7b-admin)
+
+- `src/infrastructure/config/creation-source-cut-admin-routes.ts` (importado no `gateway.config.ts`):
+  `/members/admin/creation-source-cut/{inventory,status,steps/:step/preview,steps/:step/apply}`, só
+  `TEAM_ADMIN_ROLES`, auditoria nas escritas, 120 s e 4 MiB na aplicação. ⚠️ A rota privada dos bytes
+  (`/members/internal/creation-source-cut/objects`) nunca entra na borda. Testes:
+  `creation-source-cut-admin-routes-config.test.ts` e `creation-source-cut-objects-config.test.ts`.
+
+## Borda WSS do Multiplayer (lote 6.3, MP-20, 08/12/2026)
+
+`src/infrastructure/config/multiplayer-routes.ts` (`multiplayerGatewayFromEnv`, no `gateway.config.ts`):
+só existe com `MULTIPLAYER_URL` (portão `RAILWAY_MULTIPLAYER_SERVICE_ID`; as três variáveis do
+api-gateway moram em `.railway/staging-gates.mjs`). Sem `MULTIPLAYER_INTERNAL_TOKEN` (≥16, o
+`INTERNAL_API_TOKEN` do serviço) ou sem `MULTIPLAYER_SOCKET_ORIGINS` (origens https exatas, vírgula),
+a borda inteira do Multiplayer fica desligada com aviso.
+- **HTTP:** `POST /multiplayer/v1/rooms`, `…/rooms/:roomId/{seats,connect,close}` → `/v1/...` do serviço.
+  Desde a 6.4, criar exige o JWT E a prova HMAC do `member-shell` (`mode: 'all'`), com corpo até
+  256 KiB (a cópia assinada do projeto salvo); `GET …/rooms/:roomId/artifact` é o jogo da sala.
+  JWT + `authorize.roles = TEAM_ROLES` (trava da CONSTRUÇÃO, decisão de 07/12: só a equipe, só na
+  staging; a regra de quem joga é só a `HostingPolicy` do serviço), token interno, `retries: 0`,
+  corpo ≤ 4 KiB. O `kidsMayAccess` já nega `/multiplayer/*` (não está na lista do aluno nem do crachá).
+- **Socket:** `GET /multiplayer/v1/socket/:nodeBinding/:roomId?ticket=…` é upgrade REAL no Bun.serve
+  (`interfaces/ws/multiplayer.routes.ts`, registrado ANTES do catch-all HTTP; sem upgrade → 426).
+  Config em `sockets[]` (`socketRouteConfigSchema`, estrito). Ordem da autorização
+  (`application/multiplayer/authorize-upgrade.ts`): caminho (`nodeBinding` opaco
+  `[A-Za-z0-9_-]{1,64}`, sala UUID; nunca vira endereço) → origem exata (403) →
+  limite por IP → bilhete (401) → limite por pessoa → sockets simultâneos por pessoa (429). O
+  limitador fora do ar, ou sem resposta em `limiterTimeoutMs` (2 s), RECUSA (503, falha fechada),
+  ao contrário das rotas HTTP. Em dreno, a rota recusa (503); depois do `closeAll`, nem o upgrade
+  que já esperava o limitador vira túnel. Falha inesperada no upgrade vira 503 com log
+  `gateway.socket_failed` (só o nome do erro) e nunca sobe ao `onError` global; o `beforeSend` do
+  Sentry reduz todo evento do caminho do socket (ou com `ticket=`) ao evento protegido.
+- **Bilhete** (`application/multiplayer/upgrade-ticket.ts`): emitido pelo serviço na rota `connect`
+  (logo, nunca sem JWT + RBAC), HMAC com chave derivada do token interno, claims estritas, ≤ 30 s.
+  A borda NÃO consome o `jti` (só o processo dono, em transação). Ao processo dono vão só
+  `x-mp-upgrade-{ticket,origin,at,proof}` (prova HMAC ligada a `jti` + origem + instante); cookie,
+  `authorization`, `x-auth-*`, `x-internal-token` e a query do cliente nunca passam. O `sessionId`
+  do caminho do Colyseus vem só do bilhete.
+- **Destino (6.6, MP-24):** com o upgrade autorizado, a borda pergunta ao serviço (qualquer réplica,
+  pelo upstream; `POST /internal/v1/socket-route` com o token interno e só `binding`/sala/geração do
+  bilhete) onde está o processo dono (`infrastructure/ws/multiplayer-node-resolver.ts`). O serviço
+  confere o banco (dono e geração) e o registro assinado dos nós. `{ self: true }` = o próprio
+  upstream, que o serviço só responde sem registro (uma réplica): com várias, o upstream é o nome do
+  serviço, espalhado pelo Railway, e o túnel cairia em outra réplica (4503 na abertura, staging de
+  25/12), então o próprio dono devolve o endereço dele; `{ route: { address } }` só vale como `http://<IP privado>:<porta>` (loopback só fora
+  da produção; nome de host nunca). 409 (geração velha, sala mudou de dono) e 503 (registro fora,
+  nó desconhecido, resposta fora da régua) recusam ANTES do túnel, com o motivo só no log
+  `gateway.socket_route_refused`. Nada é guardado entre upgrades (nenhuma rota fantasma), prazo 2 s.
+- **Túnel** (`infrastructure/ws/multiplayer-tunnel.ts`): bytes sem mudar, quadro ≤ `maxFrameBytes`
+  (1009; o `maxPayloadLength` do Bun é 2× o teto, para o túnel fechar tipado), balde de mensagens
+  (4429), fila de envio > 256 KiB (4103), processo dono fora/lento/fechou com código desconhecido
+  (4503), sem motivo de fechamento repassado. Os códigos são os de `room-protocol` do
+  `multiplayer-client` (conferido por teste no pacote do Multiplayer). Nada de log com query.
+- ⚠️ **Bun 1.3.11:** a promessa de `server.stop()` nunca resolve depois de um WebSocket
+  (`pendingWebSockets` não volta a zero). O `stop()` da aplicação fecha os túneis, chama
+  `server.stop()` sem esperar (falha só vira `gateway.stop_failed`) e espera `pendingRequests` zerar
+  até o teto (`stopRequestsTimeoutMs`, 10 s; o que sobrar vai para `gateway.stop_requests_pending`). Nos testes, o `stop` de um
+  servidor com WebSocket também não pode ser esperado.
+- Testes: `tests/multiplayer-wss.test.ts` (gateway escutando + processo dono WebSocket real em outra
+  porta, sem `fetch` no lugar do handshake) e, no pacote do Multiplayer,
+  `tests/integration/gateway-wss.test.ts` (duas réplicas do gateway em processos, serviço real, SDK).
+
+## Transportes canônicos das criações (virada, lote V5, 07/12/2026)
+
+`src/infrastructure/config/canonical-creations-routes.ts` (`canonicalCreationsGatewayRoutes`, no
+`gateway.config.ts`): as 24 rotas do NativeFree (`native-free-creations-routes.ts`), o grafo causal
+canônico do Pinta (`/members/internal/free-creations/{learner,adult}/pinta/*`) e os rascunhos da aula de
+todo sujeito (`/members/internal/lesson-creations/<ferramenta>/:blockId/*`). Só `POST`, só HMAC com
+`allowedConsumers: ['member-shell']`, sem JWT (não há papel a conferir), o teto igual ao do Members, o
+limite pelo sujeito do corpo (os rascunhos pelo `subjectId`). Escuras antes da V7: o Members recusa
+fora de `canonical`. Teste: `tests/unit/canonical-creations-routes.test.ts`.
+
+## As Maestrias e os editores da Jornada Kids saíram (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram `members-masteries-*`, `members-admin-studio-mastery-review-runtime` e os sete
+`members-admin-kids-journey-*` (e `tests/unit/mastery-config.test.ts` e `kids-journey-config.test.ts`).
+A prova de que sumiram está em `tests/unit/config.test.ts` ("lote FK"). A admissão interna
+`/members/internal/kids-journey/*` (o Auth chama direto) não passa pela borda.
+
+## Pausa planejada não abre o disjuntor (06/12/2026, virada das criações, lote V1)
+
+Com a fonte antiga das criações pausada, o Members responde 503 `CREATION_SOURCE_MIGRATING` com
+`retry-after` e o marcador `x-sz-planned-pause: creation-source` (`PLANNED_PAUSE_HEADER` e
+`isPlannedPauseResponse` em `@sistemazero/core/http`). O `ProxyEngine` trata esse 503 como resposta
+de propósito: conta como sucesso no disjuntor e na saúde passiva e não entra no retry de
+502/503/504. Só os valores da lista do core valem; um 503 sem o marcador, ou com outro valor, segue
+falha. O marcador está em `INTERNAL_TRUST_HEADERS`: sai da entrada do cliente (e do log). Teste:
+`tests/unit/planned-pause-breaker.test.ts` (25 pausas não abrem; 25 503 comuns abrem).
+No `finalize`, o `gateway.access` da pausa planejada sai em `warn` (não `error`), e o refund do
+rate limit continua valendo para ela, como para todo 5xx: a nova tentativa do cliente depois do
+`retry-after` não gasta a cota dele. As métricas seguem contando o 503. Teste:
+`tests/unit/finalize.test.ts`.
+
+## A galeria da aula na escola (06/12/2026, Sistema Zero Escola D3)
+
+`members-internal-school-lesson-delivery-gallery-{prepare,commit}` e
+`members-internal-school-origin-lesson-delivery-gallery-{prepare,commit}`
+(`SCHOOL_LESSON_DELIVERY_KINDS` em `school-lesson-creations-routes.ts`): as mesmas guardas da entrega
+do Pinta (só HMAC do `member-shell`, limite por perfil do corpo, 55 s no confirmar). Nenhuma sessão do
+Kids alcança. Testes: `school-lesson-creations-routes` e `school-origin-lesson-deliveries-routes`.
+
+## O mural da escola (06/12/2026, Sistema Zero Escola C4)
+
+`src/infrastructure/config/school-wall-routes.ts`, incluído em `institutions-routes.ts`: as cinco
+rotas do crachá (`/institutions/school-student/wall*`, que o `kids-access-policy.ts` abre ao crachá
+por regex exata), as quatro da equipe (`/institutions/space/:institutionId/school/wall*`, decidir com
+auditoria) e as sete internas (`/hub/internal/school-wall/*`, com a conta `count` da revisão do C4,
+e `/members/internal/school-wall/*`),
+só para o consumidor HMAC `institutions` (`SCHOOL_WALL_CONSUMER_ROUTE_IDS`). Prova caminho por
+caminho em `tests/unit/school-wall-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`,
+seção C4.
+
+D2 e a revisão dele: o ambiente Python do jogo do mural fica na borda de sempre
+(`schoolWallRuntimeGatewayRoutes` em `gateway.config.ts`), só HMAC do `member-shell`, em duas rotas
+com o limite de quem joga: `/members/internal/school-wall/runtime/student` (`viewer.sessionId`) e
+`/runtime/staff` (`viewer.userId`), `SCHOOL_WALL_RUNTIME_VIEWER_LIMIT` por minuto. Nunca pelo envio:
+a turma inteira joga o mesmo envio. O teste passa pelo limitador de verdade.
+
+## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, Sistema Zero Escola C3b)
+
+`school-origin-lesson-creations-routes.ts`: as 18 rotas exatas
+`members-internal-school-origin-lesson-creations-<ferramenta>-<operação>`
+(`/members/internal/school-origin/lesson-creations/<ferramenta>/:blockId/<operação>`), só HMAC do
+`member-shell`, limite por `actor.actor.profileId`; nenhuma sessão do Kids alcança. As rotas preparadas
+das ferramentas livres (`native-free-creations-routes.ts`) seguem fora do registro. Teste:
+`school-origin-lesson-creations-routes`. Revisão do C3b: a entrega do desenho do Pinta em casa
+desse perfil, `members-internal-school-origin-lesson-delivery-pinta-{prepare,commit}`
+(`school-origin-lesson-deliveries-routes.ts`), só HMAC do `member-shell`, limite por
+`actor.actor.profileId`; a galeria não tem rota. Teste: `school-origin-lesson-deliveries-routes`.
+
+## Python e entrega do Pinta do crachá (05/12/2026, Sistema Zero Escola C2b)
+
+O ramo `school` do `kidsMayAccess` abre `POST .../blocks/:blockId/studio-runtime`,
+`POST .../sections/:sectionId/project-check/warm` e `POST /members/studio/python-analysis` (as rotas
+de sempre, JWT, limite por principal, que no crachá é o perfil). A entrega do desenho do Pinta usa
+`members-internal-school-lesson-delivery-pinta-{prepare,commit}` (`school-lesson-creations-routes.ts`):
+só HMAC do `member-shell`, limite por `actor.school.profileId`; nenhuma sessão do Kids alcança. A
+galeria e a publicação seguem fora. Testes: `school-licenses-routes` e `school-lesson-creations-routes`.
+
+## O player comum para a sessão do crachá (05/12/2026, Sistema Zero Escola C2)
+
+O ramo `school` do `kidsMayAccess` abre os caminhos NATIVOS do player, um a um
+(`SCHOOL_PLAYER_ROUTES` em `kids-access-policy.ts`), cada um com o seu método: curso (slug ou id,
+nunca `saved`), aula, conclusão, navegação, progresso e tentativa das partes, quiz, objetivos,
+contexto e entrega do Estúdio e do Molda, leituras do Pinta, continuação e vagas de arte. As rotas
+da aula do E6 saíram (`school-licenses-routes.ts`). Fora: certificado, mural, ajuda, ação na
+plataforma, aquecimento, ambiente Python, entregas do Pinta e da galeria, anexos, e-book, opinião,
+progresso, Minha lista e a posição do curso. Caminho novo só entra depois da prova no Members.
+Teste: `tests/unit/school-licenses-routes.test.ts`.
+Revisão do C2: o crachá alcança também `GET .../blocks/:blockId/pinta-model`. Rota interna nova
+`institutions-internal-school-student-lesson-assignment` (`school-lesson-assignment-routes.ts`,
+montada com o serviço das escolas): só o HMAC do `members` (`allowedConsumers`; o consumidor
+`members` não tem lista própria), teto alto por principal. Teste:
+`tests/unit/school-lesson-assignment-routes.test.ts`.
+
+## Rascunhos da aula do tablet: transporte privado (05/12/2026, Sistema Zero Escola C1)
+
+`src/infrastructure/config/school-lesson-creations-routes.ts`: 18 rotas exatas
+`POST /members/internal/school-student/lesson-creations/<lesson-studio|lesson-pinta|lesson-molda>/:blockId/<read|download|reserve|intent|confirm|remove>`,
+só HMAC do `member-shell`, limite por `actor.school.profileId` do corpo. Nenhuma abre por JWT nem pela
+política do Kids. Teste: `tests/unit/school-lesson-creations-routes.test.ts`.
+
+
+## A escola do filho para a família (05/12/2026, Sistema Zero Escola F)
+
+- `institutions-family-school` (GET, conta ativa, sem trilha) e `institutions-family-school-sync`
+  (POST, conta ativa, com trilha, 1 KB) em `institutions-routes.ts`; o Kids não alcança.
+- Revisão: `auth-internal-guardian-authorization` (POST `/auth/internal/guardian-authorization`, só o
+  HMAC do `institutions`, `authTransforms`, 4 KB, 300/min) na lista
+  `INSTITUTIONS_CONSUMER_ROUTE_IDS`: a guarda de agora de quem acompanha o perfil sem ser o dono. O
+  HMAC não injeta `x-auth-*` (a rota do auth recusa qualquer um). Teste: `institutions-config`.
+
+## O tablet da escola no Kids (05/12/2026, Sistema Zero Escola K)
+
+O ramo `school` do `kidsMayAccess` abre mais uma rota para a sessão do crachá:
+`members-school-student-activity-attempt` (`POST /members/school-student/activities/:id/attempt`, em
+`school-licenses-routes.ts`). A rota interna `institutions-internal-school-student-recipient`
+(`POST /institutions/internal/school-student/recipient`) é só do HMAC do `members`. O "Chamar a
+professora" usa a rota de recados que o crachá já alcançava (`kind: 'ajuda'` no corpo). Teste: o
+caso K de `tests/unit/school-licenses-routes.test.ts`.
+
+## As telas do professor do app Escola (05/12/2026, Sistema Zero Escola A3)
+
+Em `institutions-routes.ts`: `institutions-space-school-class-students` (GET do espaço) e as quatro
+leituras do Members para quem dá aula, `members-school-journey` (GET), `members-school-lessons` (POST,
+4 KB), `members-school-library` e `members-school-formation` (GET), com JWT de conta ativa, token
+interno do Members, 15 s e 60 por minuto. O Kids não alcança nenhuma (`/members/school(/|$)` negado).
+Teste: o caso A3 de `tests/unit/institutions-config.test.ts`.
+
+## As telas da gestão do app Escola (05/12/2026, Sistema Zero Escola A2)
+
+Em `institutions-routes.ts`: `institutions-space-school-people` (GET) e
+`institutions-space-school-invitation-create|resend|revoke` (escrita do espaço, com trilha) para o G6;
+`members-school-curriculum-refs` (POST, JWT de conta ativa, token interno do Members) para o G12. O
+`kidsMayAccess` nega `/members/school(/|$)` (o `/members/school-student` do crachá segue à parte).
+Teste: o caso A2 de `tests/unit/institutions-config.test.ts`.
+
+## Vagas e aula da escola (05/12/2026, Sistema Zero Escola E6)
+
+`src/infrastructure/config/school-licenses-routes.ts`: as internas das vagas no Members (HMAC só do
+`institutions`, na lista `INSTITUTIONS_CONSUMER_ROUTE_IDS`), as três rotas da aula no tablet
+(`/members/school-student/lessons/:lessonId[/position|/complete]`, montadas com o módulo das
+instituições) e o `PUT` da BNCC no Admin (sempre). `kidsMayAccess`: a sessão do crachá alcança só
+essas três rotas do Members, cada uma com o seu método; a criança da família e o responsável nunca
+alcançam `/members/school-student`. Teste: `tests/unit/school-licenses-routes.test.ts`.
+
+## Sessão do crachá da escola (04/12/2026, Sistema Zero Escola E5)
+
+- **Claim `kids.school`** (`sessionId`, `deviceId`, `institutionId`, `badgeId`): o resolvedor monta o
+  usuário sem conta nem e-mail (`kidsContext: 'school'`, `kidsInstitutionId`); com `pfl` ou `act`, o
+  token não vale (também no `jwt.strategy`). Cabeçalho novo de identidade
+  `x-auth-kids-institution-id` (removido da entrada, redigido no log), só com a sessão da escola.
+- **`kidsMayAccess`:** a `school` vai para um ramo próprio, antes de tudo: só
+  `GET /institutions/school-student/activities` e, com uuid, `POST …/:id/open`, `GET …/:id/thread` e
+  `POST …/:id/messages`. Nada de Members, Hub, Auth, pais, compra ou espaço da escola. A aula e o
+  mural abrem com o E6. A sessão é conferida no Auth a cada pedido (`/auth/kids/session/validate`).
+- **Rotas no módulo das instituições** (`institutions-routes.ts`): o espaço
+  (`institutions-space-school-class-{tickets,badges}`, `-devices-list`, `-device-code`,
+  `-device-revoke`), o aluno (`institutions-school-student-*`, JWT), o tablet e o bilhete no Auth
+  (`auth-school-*`, públicas com `passthrough`, sem token interno; 600/min por IP no tablet porque a
+  sala usa a mesma internet, 20/min no preparar, 30/min no bilhete) e as internas
+  (`auth-internal-school-*`, HMAC só do `institutions`, em `INSTITUTIONS_CONSUMER_ROUTE_IDS`).
+- Teste: `tests/unit/school-session.test.ts` (política caminho por caminho, introspecção, resolvedor,
+  cabeçalhos, moldes e colisões).
+
+## Corte da área dos pais do Kids, fase 2, camada 1 (proposta Família, 06/12/2026)
+
+- `claims-user-resolver.ts` não resolve usuário para token com `kids.parent` nem para claim `kids`
+  ilegível (antes a ilegível virava sessão "sem Kids", com app Família). Aluno e escola seguem.
+- O Auth não emite mais `kids.parent`.
+- **Camada 3 (06/12/2026):** o tipo saiu do Core (`KidsSessionClaim` = `student | school`), então a
+  claim `kids.parent` é ilegível: `jwt.strategy.ts` responde 401 `INVALID_TOKEN` e o resolvedor devolve
+  `null`. Saíram o ramo `parent` de `kids-access-policy.ts`, o `kidsAuthTime` do `AuthenticatedUser` e
+  a injeção de `x-auth-kids-auth-time` (`header-rules.ts`). O header continua na lista de identidade:
+  é removido da entrada.
+
+## Descoberta de perfis para consentimento (revisão117,05/12/2026)
+
+`auth-guarded-profile-discovery`: POST privado no path do Core, HMAC exclusivamente
+Members, até4096bytes. Remove identidade humana antes de encaminhar ao Auth. Limite
+600/min por `identity.actor.userId`, não por consumidor compartilhado. A resposta
+enumera perfis; não concede guarda nem permissão de consentimento.
+Prova da borda em `tests/integration/guarded-profile-discovery-consumers.test.ts`.
+
+
+## Bibliotecas do responsável e "Para fazer" (proposta Família, Etapa 3, 05/12/2026)
+
+Em `activity-player-routes.ts`: leituras `members-parents-child-activity-libraries` e
+`-activity-guide` (60/min), `-activity-suggestions`, escritas auditadas
+`members-parents-child-activity-suggest` e `-activity-suggestion-withdraw` (30/min, corpo do
+comando) e a leitura da criança `members-activity-suggestions-mine`. Teste:
+`tests/unit/activity-player-routes-config.test.ts`.
+- **Experimentar como adulto** (`/members/parents/children/:profileId/activity-demos`): abrir
+  `members-parents-child-activity-demo-open` (POST, 30/min, corpo do comando, auditada), ler
+  `-activity-demo` (GET `/:demoId`), o projeto `-activity-demo-project` (GET
+  `/:demoId/projects/:stepId`, 240/min), a chave `-activity-demo-project-key` (GET
+  `…/key/:sha256`, 240/min), salvar `-activity-demo-project-commit` (POST, 120/min, auditada) e o
+  material `-activity-demo-material` (GET `/:demoId/materials/:materialId`, 240/min). JWT de conta
+  ativa; o responsável alcança pelo `/members/parents/*` e a criança nunca. Sem DELETE.
+
+
+## Extra em conferência pela equipe (proposta Família, 04/12/2026)
+
+`family-rider-review-routes.ts` (`familyRiderReviewGatewayRoutes`, logo depois de
+`familyEarlyExitGatewayRoutes`): `POST /funnel/internal/family-rider-reviews/<ação>` com JWT
+`active`, token interno do funil injetado e caminho reescrito para
+`/api/internal/family-rider-reviews/<ação>`. `funnel-family-rider-reviews-read` (`rider-reviews`,
+`TEAM_ROLES`, 1 KiB, 120/min); `funnel-family-rider-review-retry` e `-end` (`TEAM_ADMIN_ROLES`,
+2 KiB, 30/min, auditadas, `timeoutMs: 35_000`: conferir de novo chama o Payments). Teste:
+`tests/unit/family-order-config.test.ts`.
+
+## Mensalidade da família em revisão (proposta Família, 04/12/2026)
+
+Em `subscription-recovery-routes.ts`: `payments-admin-recurring-amount-review` (GET
+`/payments/admin/recurring-amount-review`, 120/min) e `-detail` (GET `…/:id`, 30/min, o Payments
+lê a Efí na hora), papéis da equipe; `-resolve` (POST `…/:id/resolve`, só `superadmin`/`admin`,
+2 KiB, auditada, 30/min). Todas JWT `active`. A cada consulta ou resolução, Payments confirma a
+sessão regular do operador em `POST /auth/internal/own-regular-session`. Mantenha `payments`
+entre os consumidores dessa rota e `auth-early-exit-own-session` nas rotas do consumidor.
+A ausência da segunda permissão gera `HMAC_ROUTE_FORBIDDEN` e a tela recebe 503.
+Testes em `tests/unit/config.test.ts` e `tests/unit/recovery-route-completeness.test.ts`.
+
+## Valor recorrente da base mensal (proposta Família, 04/12/2026)
+
+`payments-subscription-recurring-amount` (`POST /payments/subscriptions/:id/recurring-amount`) em
+`familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, `upstreamAuth: 'resign'`, corpo até
+1 KiB, 120/min, `timeoutMs: 35_000` (o Payments lê, troca e relê a assinatura na Efí). Teste:
+`tests/unit/family-order-config.test.ts`.
+
+## Crianças extras na Conta do Família (proposta Família, 04/12/2026)
+
+`family-account-routes.ts` (`familyAccountGatewayRoutes`, registrada logo depois das rotas da
+saída antecipada): `funnel-family-account-recurring-riders` (120/min) e
+`funnel-family-account-recurring-rider-leave` (20/min, auditada), `POST
+/funnel/internal/family-account/<ação>` com JWT de usuário `active`, 2 KiB, token interno do funil
+injetado e caminho reescrito para `/api/internal/family-account/<ação>`. Crédito do curso (passo 7):
+`funnel-family-account-course-credits` (120/min), `-course-credit-authorize` e
+`-course-credit-authorization-revoke` (20/min, auditadas), no mesmo molde. Assinatura do pacote
+pela conta: `funnel-family-account-subscribe-quote` (30/min, `timeoutMs: 20_000`: Auth, Members e
+Catalog na mesma chamada; sem auditoria, não cobra), `-subscribe-order` (10/min, auditada,
+`maxBodyBytes: 8192` para pagador e cartão tokenizado, `timeoutMs: 45_000`: Catalog, Members,
+Auth e Payments) e `-subscribe-status` (120/min, a tela acompanha o pedido e o Pix). As bibliotecas
+fazem parte da assinatura. A conta não expõe rotas de compra de bibliotecas.
+As consultas internas de catálogo continuam em `catalog-family-price-libraries` (`POST /catalog/internal/family-prices/libraries`)
+e a identidade exata em `catalog-family-price-library-lookup` (`POST .../libraries/lookup`), HMAC
+só do `funnel`, corpo assinado estrito de até 2 KiB, `catalogInternalTransforms`, 600/min e
+`private, no-store`. Não há GET equivalente. A primeira recebe página/busca/cursor; a segunda,
+ID+slug exatos. Teste em `family-pricing-config.test.ts`. O funil confere o
+portador regular e o login recente pelos headers de identidade. Token Kids (pai ou aluno) não
+alcança (segmento `internal`). Testes: `tests/unit/family-order-config.test.ts` e
+`tests/unit/kids-access-policy.test.ts`.
+
+## Saída antecipada e devolução por componente (proposta Família, 04/12/2026)
+
+`family-order-routes.ts`: `members-commerce-license-early-ends` e `payments-partial-refunds`
+(`POST /payments/partial-refunds`, só o consumer `funnel` por HMAC, re-assinado, 4 KiB).
+`family-early-exit-routes.ts`: Admin → funil em `/funnel/internal/family-early-exits/:action`
+com JWT da equipe; `early-exits` para `TEAM_ROLES`, `early-exit` e `early-exit-resume` só para
+`TEAM_ADMIN_ROLES`, auditadas e com 45 s (Members + Payments na mesma chamada). Token interno
+do funil injetado e caminho reescrito para `/api/internal/family-early-exits/:action`.
+
+## Crédito do curso avulso no Payments (proposta Família, 04/12/2026)
+
+`payments-course-credit-{sources,reserve,start,apply,release}` (`/payments/course-credits*`, só
+POST) em `familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, `upstreamAuth: 'resign'`,
+corpo até 8 KiB, 300/min. Teste: `tests/unit/family-order-config.test.ts`.
+
+## Cursos avulsos para o crédito do curso (proposta Família, 04/12/2026)
+
+`members-commerce-standalone-courses` (`POST /members/internal/commerce/standalone-courses`) entra
+em `familyOrderGatewayRoutes`, com as demais rotas da entrega: só o consumer `funnel` por HMAC e a
+credencial exclusiva da entrega. Teste: `tests/unit/family-order-config.test.ts`.
+
+## Contatos de quem comprou para os avisos do plano de 12 meses (04/12/2026)
+
+`auth-internal-users-emails` (`POST /auth/internal/users/emails`): só o funil, por HMAC
+(`allowedConsumers: ['funnel']`), `authInternalTransforms`, corpo pequeno, 120/min. Devolve e-mail
+e primeiro nome por lote de contas (o Auth aceita até 100). Teste em
+`tests/unit/family-identity-config.test.ts`.
+
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+`payments-my-subscription-pause` (`POST /payments/my/subscriptions/:id/pause`): JWT, conta
+`active`, `paymentsInternalTransforms`, 30/min por principal, `maxBodyBytes: 1024`, auditada. O
+responsável alcança pelo prefixo `/payments/my` da política Kids; o aluno não. Teste em
+`tests/unit/config.test.ts` (bloco das rotas POST do cartão).
+
+## Fim da assinatura a pedido (proposta Família, 04/12/2026)
+
+`members-commerce-subscription-ends` (`POST /members/internal/commerce/subscription-ends`) entra
+na lista de `familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, com a credencial exclusiva
+da entrega injetada. Teste: `tests/unit/family-order-config.test.ts`.
+
+## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+Rota `hub-showcase-family` (`GET /hub/showcase/family`, JWT de conta ativa, `hubInternalTransforms`,
+60/min por principal). O Hub só aceita o portador regular. Defesa em profundidade no
+`kids-access-policy.ts`: token Kids (aluno OU responsável Kids) nunca alcança esse caminho (em
+qualquer caixa e método). Testes: `kids-access-policy.test.ts` e `arquipelago-config.test.ts`.
+
+## Minha lista (proposta Família 1.8, 04/12/2026)
+
+Ao lado da classificação: `members-courses-saved-list` (`GET /members/courses/saved`, 300/min) e
+`members-course-saved-put`/`-delete` (`PUT|DELETE /members/courses/:slug/saved`, 120/min, corpo até
+1 KB). JWT + `statuses: ['active']`, sem papéis, `membersInternalTransforms`. O literal `saved` vence
+o `:slug` no matcher (curso com slug `saved` fica sombreado no GET). O `kidsMayAccess` já cobre
+`/members/courses/*` para aluno e responsável. Testes: `route-registry.test.ts` e
+`kids-access-policy.test.ts` (blocos "Minha lista").
+
+## Revisão do Admin (04/12/2026)
+
+`team-authority-routes.ts` expõe a fonte Auth de operação da equipe somente ao HMAC Helpdesk;
+`/helpdesk/team/owners/resolve` usa JWT de equipe ativa e devolve decisões com ACL por caso.
+Fechamento semanal em `team-operations-routes.ts` exige JWT + HMAC `admin-bff` no modo `all`,
+sem substituir o ator humano pelo consumer. O BFF assina novamente após refresh.
+As folhas `/helpdesk/team/hours/mine` permitem autoria ativa e retornam só horas próprias;
+isso não amplia TEAM_ROLES nem o acesso às outras rotas da equipe.
+
+## Pertença adulta à família (04/12/2026)
+
+`src/infrastructure/config/family-membership-routes.ts` (1 linha no `gateway.config.ts`, depois de
+`familyIdentityGatewayRoutes`): apelido (`auth-public-identity-read|save`), pertença
+(`auth-family-membership-read`), convite do segundo adulto (`auth-family-adult-invitation-
+issue|withdraw|preview|accept`), saída e retirada (`auth-family-membership-leave`,
+`auth-family-adult-remove`): JWT de conta ativa, sem papel, corpo ≤4 KB. Equipe
+(`TEAM_ADMIN_ROLES` + `audit`): `auth-admin-family-exit-review` e
+`auth-admin-adult-nickname-moderation`. A fonte `/auth/internal/adult-public-identities` NÃO entra
+na borda (o Hub chama o Auth direto). Teste: `tests/unit/family-identity-config.test.ts`.
+
+## Player de atividades (P1-11, 03/12/2026)
+
+- `src/infrastructure/config/activity-player-routes.ts` (1 linha no `gateway.config.ts`): rotas
+  da criança com JWT ativo e corpo limitado (só a conferência leva o projeto), e escritas do
+  responsável auditadas. A `kids-access-policy` já cobre: criança em `/members/*`, responsável
+  em `/members/parents/*`.
+
+## Ajuda, recados e canais próprios (P1-14, 02/12/2026)
+
+`support-routing-routes.ts`: `members-help-requests-*` (criança), `members-parents-child-*`
+(responsável; o cancelamento é auditado), `members-admin-help-routing-summary` (equipe) e, no
+Helpdesk, `helpdesk-learner-protected-report` e `helpdesk-ticket-exclusions` (admin, auditado).
+`kids-access-policy.ts` libera ao estudante os POSTs exatos `/helpdesk/learner/protected-reports`
+e `/helpdesk/protected-hub-reports`; a fila e o portal adulto continuam bloqueados.
+As rotas públicas de denúncia de tópico/comentário encaminham ao Helpdesk. A fonte
+`/hub/internal/protected-report-target` aceita somente HMAC do consumer `helpdesk`, sem JWT;
+o corpo nunca contém o motivo do relato.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
+## Bibliotecas de atividades (P1-10, 02/12/2026)
+
+`activity-library-routes.ts`: `members-admin-activity-libraries-*` (JWT, equipe lê, admin
+escreve com `audit`; rascunho e revisão com corpo de 1 MB, mesmo valor do Members) e
+`members-activity-libraries-internal-*` (HMAC: `material-confirm` só para `admin-bff`,
+`published` só para `funnel`). O consumidor `admin-bff` só entra na config com
+`ADMIN_HMAC_SECRET` (opcional; o mesmo valor no Admin). A leitura infantil não tem rota até a
+P1-11. Teste: `tests/unit/activity-library-routes-config.test.ts`.
+
+Manifestos V1 (08/12/2026): `POST activity-manifests/preview` permite equipe;
+`POST activity-manifests/apply` exige administração, conta ativa e auditoria. O teto
+`ACTIVITY_MANIFEST_COMMAND_MAX_BYTES` do Core é compartilhado com Members e BFF (arquivo
+até 2 MiB, mais 64 KiB para o comando; até 50 atividades). As duas rotas têm prazo de 45 s
+e `retries: 0`; o Admin repete o mesmo `operationId` quando falta a resposta. A exportação
+`GET activity-libraries/:libraryId/manifest` e `GET library-activities/:activityId/manifest`
+é da equipe, sem escrita. Nenhuma dessas rotas é acessível pelo Kids.
+
+Leituras agregadas da equipe (sem perfil): `GET library-activities/:activityId/measurements`
+(120/min) e `GET library-activities/:activityId/assessment-results` (resultado do simulado, 30/min
+por principal, leitura mais pesada). Teste: `tests/unit/activity-authoring-pagination-route.test.ts`.
+
+## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
+
+learning-history-routes.ts: ids members-admin-learning-history-* (NÃO usar o prefixo
+members-learning-, reservado às rotas de aluno no config.test). JWT, TEAM_ADMIN_ROLES,
+conta ativa, rateLimit por principal; escritas com audit e maxBodyBytes (plans4KB,
+decisions1MiB) e timeout120s em decisions. kidsMayAccess nega responsável e aluno.
+
+## Identidade da sessão regular de equipe
+
+`x-auth-regular-session-id` só vem do sid assinado de contexto regular sem
+Kids/desktop/act/pfl, inclusive quando uma claim não regular estiver malformada.
+Entra em IDENTITY_HEADERS: strip de entrada e redação de diagnóstico automáticos.
+Ausência nunca deriva ID pelo usuário. Upstream confere sessão/papel atuais no
+Auth por finalidade; sid não é permissão nem substitui a sessão Kids.
+
+### Hora da autenticação da sessão regular (03/12/2026)
+
+`x-auth-session-auth-time` (`REGULAR_SESSION_AUTH_TIME_HEADER` do core) leva ao upstream a claim
+`auth_time` do access token: segundos da última autenticação REAL do dono naquela sessão regular
+(login, cadastro ou a confirmação `POST /auth/session/step-up` do Auth). O Auth a usa para exigir
+login recente (15 min) do responsável que age pela sessão regular (app Família).
+
+- `claims-user-resolver.ts` só lê `auth_time` quando já derivou `regularSessionId` (mesmas
+  condições: sem `kids`/`desktop`/`act`/`pfl`) e só aceita inteiro positivo de segundos
+  (`parseRegularSessionAuthTime`); fora disso `regularSessionAuthTime` fica ausente.
+- `header-rules.ts`: entra em `IDENTITY_HEADERS` (strip da entrada e redação no log automáticos) e
+  só é injetado ao lado de `x-auth-regular-session-id`. Sessão Kids, suporte, perfil e desktop
+  nunca o recebem.
+- Ausente = hora desconhecida. O Auth trata como login ANTIGO e pede a confirmação; o Gateway
+  nunca inventa, aproxima ou deriva a hora do relógio.
+- Rotas `auth-session-step-up` (POST `/auth/session/step-up`, 5/min) e
+  `auth-session-step-up-request` (POST `/auth/session/step-up/request`, 3/min): JWT de conta
+  ativa, `passthrough` (o Auth revalida o Bearer), corpo pequeno, limite por principal. As duas
+  estão em `NEVER_WRITABLE_ROUTES` (`impersonation-write.stage.ts`), ao lado da troca de senha:
+  sessão de suporte nunca renova a autenticação do dono. Testes em `config.test.ts` e
+  `impersonation-write-stage.test.ts`.
+- Testes: `tests/unit/claims-user-resolver.test.ts` e `tests/unit/edge-auth-headers.test.ts`.
+
+## Aferição etária — P1-02 (30/11/2026)
+
+`assurance-routes.ts` expõe sete rotas administrativas exatas de políticas e
+avaliações humanas, com JWT/TEAM_ADMIN_ROLES/status ativo, token internoAuth,
+limite por principal, mutação auditada e32KiB. O Auth revalida o operador atual.
+`/auth/internal/age-qualification` NÃO é publicada na borda. Sem curinga de
+edição/exclusão e sem acesso Kids. Gateway29/586 aprovado; backend tem DI real.
+Interface, consumidores e política operacional continuam pendentes; não é liberação familiar.
+
+## Autoedição no estudo — P1-02 (30/11/2026)
+
+GET/PATCH exatos `/auth/kids/profile/details` usam JWT ativo, Bearer passthrough,
+`authInternalTransforms`, corpo pequeno e limites por principal (120/30 por minuto).
+PATCH tem auditoria. A exceção em kids-access-policy vem antes do `/auth/*` parental:
+somente aluno e esses dois métodos. Auth verifica JWT e SID/aparelho/grant atuais;
+o cliente não escolhe alvo. Não ativa família, convite ou backfill. BFF/UX ainda pendentes.
+Ver `docs/implantacao/fase-1/autoedicao-estudo.md` e teste learner-profile-config.
+
+## A área das instituições (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seção 9). Tudo no módulo opcional
+`institutions-routes.ts` (sem `INSTITUTIONS_URL`, nada disso existe); o `gateway.config.ts` não muda.
+- **O espaço** (molde `espaco`/`escritaDoEspaco`: JWT de conta ativa, sem papel na borda; o serviço
+  confere o vínculo do `x-auth-institutions`, o convite aceito no banco e, nas escritas, o vínculo de
+  novo no auth): `institutions-space-list` (GET `/institutions/space`, o exato),
+  `-space-get` (GET `/institutions/space/:institutionId`), `-space-overview`, `-space-children` e
+  `-space-child-get` (`…/children/:profileId`), os três com 15 s (idades, posto e evidências),
+  `-space-professionals`; as escritas `-space-invitations-create` e `-resend` (10/min),
+  `-revoke`, `-space-enrollment-professional` e `-space-enrollment-end` (10/min), com trilha.
+- **A criança e a família** (molde `familia`, 10 s pelas evidências): `institutions-child-plans`
+  (GET `/institutions/me/plans`) e `institutions-enrollment-follow-up` (GET
+  `/institutions/enrollments/:id/follow-up`).
+- **As internas novas** (HMAC só do `institutions`, as duas em `INSTITUTIONS_CONSUMER_ROUTE_IDS`):
+  `auth-internal-profiles-ages` (POST `/auth/internal/profiles/ages`, `vinculoNoAuth`, 300/min) e
+  `members-internal-journey-levels` (POST `/members/internal/journey-levels`, `leituraDoMembers`,
+  4 KB). A `members-internal-lesson-evidence` não muda (o corpo novo cabe nos 16 KB).
+- **`kidsMayAccess`:** o aluno ganha só o GET exato `/institutions/me/plans` (dentro do bloco
+  `student`, antes da negação de `admin|internal`); o GET do responsável passa a
+  `/^\/institutions\/enrollments(?:\/options|\/[0-9a-f-]{36}(?:\/follow-up)?)?$/i`.
+  `/institutions/space*` continua fechado aos dois; o aluno não alcança o `follow-up` e o
+  responsável não alcança o `me/plans`.
+- Testes: os blocos do lote 19 em `tests/unit/institutions-config.test.ts` (rotas, moldes,
+  limites, corpos, prazos, o consumidor e a política), `tests/unit/route-registry.test.ts` (as
+  colisões da seção 9: o GET exato da lista com o `:institutionId` e as irmãs, `children` com
+  `children/:profileId`, os convites do espaço com `lookup|accept`, o `end` da coordenação com o da
+  família, o `follow-up` com o GET da inscrição e as `options`, as idades com o POST exato dos
+  perfis e o `ownership`, os postos com as outras internas) e `tests/unit/kids-access-policy.test.ts`.
+
+## Conjuntos de aulas, tarefa e plano combinado (29/11/2026, Famílias e Escolas, lote 18)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seção 9).
+- **Config real** (`gateway.config.ts`, molde da autoria dos cursos, ao lado de
+  `members-admin-lessons-*`): `members-admin-lesson-sets-read` (GET `/members/admin/lesson-sets/*`,
+  `TEAM_ROLES`, 300/min) e `members-admin-lesson-sets-write` (POST, PATCH, DELETE, mesmo curinga,
+  `TEAM_ADMIN_ROLES`, 120/min, `SMALL_JSON_BODY_BYTES`, `audit: {}`), as duas com
+  `membersInternalTransforms`. O curinga cobre a lista e a criação (cauda vazia), o literal
+  `courses` e o `:id`; o literal `lesson-sets` não colide com `lessons/*`. Sobem para a produção
+  (a tela "Conjuntos" do Admin).
+- **Módulo das instituições** (`institutions-routes.ts`; sem `INSTITUTIONS_URL`, nada disso existe):
+  - o espaço, molde `espaco`/`escritaDoEspaco` (JWT de conta ativa, sem papel; o serviço confere
+    o vínculo do `x-auth-institutions`): `institutions-space-assignments-options` (GET
+    `/institutions/space/:institutionId/assignments/options`, 15 s), `-assignments-list` (GET
+    `…/assignments`), `-assignment-get` (GET `…/:assignmentId`, 15 s), `-assignment-create` (POST
+    `…/assignments`, 8 KB, 20/min, 20 s), `-assignment-update` (PATCH `…/:assignmentId`, 4 KB,
+    20 s, porque mudar o rascunho encadeia o auth e o members), `-assignment-pass` e `-assignment-end` (POST `…/:assignmentId/pass|end`, 20 s). As
+    escritas têm trilha. O literal `options` vence o `:assignmentId` no GET.
+  - a equipe: `institutions-admin-assignments-get` (GET `/institutions/admin/institutions/:id/assignments`,
+    `leituraDaEquipe`, 120/min), sem colidir com `courtesy`, `mural` e `people`.
+  - as leituras internas do members (`leituraDoMembers`: `service: 'members'`, HMAC só do
+    consumidor `institutions`, o `membersTransforms`): `members-internal-lesson-sets-list` (GET
+    `/members/internal/lesson-sets`, 300/min), `members-internal-lesson-set-get` (GET `…/:id`,
+    300/min) e `members-internal-lesson-evidence` (POST `/members/internal/lesson-evidence`, 16 KB,
+    600/min por principal, o agregado do serviço, `timeoutMs: 10_000`). As três entraram em
+    `INSTITUTIONS_CONSUMER_ROUTE_IDS`.
+- **`kids-access-policy.ts` não muda:** `/institutions/space/*` já é fechado aos dois, e os
+  segmentos `admin` e `internal` são sempre negados (também em maiúsculas, `//` e `%69`).
+- Testes: o bloco do lote 18 em `tests/unit/institutions-config.test.ts` (papéis, limites, corpos,
+  prazos, o token do members nas internas, o consumidor, a política Kids e as requisições: só o
+  `institutions` lê as evidências; o espaço leva o vínculo do token), `tests/unit/route-registry.test.ts`
+  (as colisões, real + módulo) e `tests/unit/kids-access-policy.test.ts`.
+
+## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seção 11).
+- **Config real** (`gateway.config.ts`, serviço `hub`, `hubInternalTransforms`): `hub-my-walls`
+  (GET `/hub/my-walls`, JWT de conta ativa, 300/min por principal; o layout do Kids lê uma vez por
+  página) e `hub-showcase-move` (POST `/hub/internal/showcase-move`, a régua das rotas de
+  publicação: `mode: 'all'`, `['jwt', 'hmac']`, `allowedConsumers: ['member-shell']`, conta ativa,
+  `SMALL_JSON_BODY_BYTES`, 30/min por principal; também na lista do
+  `tests/integration/studio-publication-provenance.test.ts`). As duas sobem para a produção.
+- **Módulo das instituições** (`institutions-routes.ts`; sem `INSTITUTIONS_URL`, nada disso
+  existe): `institutionsGatewayFromEnv(..., { hubTransforms })` (o `gateway.config.ts` passa os
+  `hubInternalTransforms`; sem o argumento as rotas do hub vão sem o token).
+  - `hub-internal-institution-wall-sync`: PUT `/hub/internal/institution-walls/:institutionId`,
+    `service: 'hub'`, HMAC só do consumidor `institutions` (entrou em
+    `INSTITUTIONS_CONSUMER_ROUTE_IDS`), o token interno do hub, 64 KB, 600/min por principal.
+  - `hub-institution-thread-hide` e `hub-institution-comment-hide`: POST
+    `/hub/institution/:institutionId/{threads|comments}/:id/hide`, `service: 'hub'`, JWT de conta
+    ativa SEM papel (o hub confere o vínculo do `x-auth-institutions`, que a borda escreve do token
+    em toda rota JWT, sem config por rota), 4 KB, 60/min, `audit: {}`, o token do hub.
+  - `institutions-enrollment-mural` (POST `/institutions/enrollments/:id/mural`, a escrita da
+    família com 10/min); `institutions-admin-mural-get` (GET `.../admin/institutions/:id/mural`,
+    equipe, 120/min) e `-set` (POST, admin, 4 KB, trilha); `institutions-space-mural-get` (GET
+    `/institutions/space/:institutionId/mural`, 120/min) e `-set` (POST, 10/min, 4 KB, trilha, 15 s).
+- **`kidsMayAccess`**: o aluno ganha `/hub/internal/showcase-move` na lista exata de POST e perde
+  `/hub/institution(/...)` (negado antes do `return` final: o prefixo `/hub/` liberaria; o caminho
+  é o canônico, então `//`, `%69` e maiúsculas não furam). `/hub/my-walls` passa pelo prefixo
+  `/hub/`. O responsável: o POST de `/institutions/enrollments/:id/` aceita
+  `(child|end|courtesy|mural)` e continua sem nada de `/hub/*`.
+- Testes: `tests/unit/institutions-config.test.ts` (as rotas do módulo, o `hubTransforms`, o
+  consumidor, a sincronização só do `institutions` com o token do hub e o `x-auth-institutions` do
+  token na moderação; as configs montadas no teste ganharam o serviço `hub`),
+  `tests/unit/route-registry.test.ts` (as colisões, real + módulo), `tests/unit/kids-access-policy.test.ts`
+  e `tests/integration/studio-publication-provenance.test.ts`.
+
+## Instituições: o plano de cortesia (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seção 8). Tudo no módulo opcional
+`institutions-routes.ts` (sem `INSTITUTIONS_URL`, nada novo aparece), menos o `grant-manual`:
+- Equipe (`/institutions/admin/institutions/:id/...`): `institutions-admin-courtesy-get` (GET
+  `/courtesy`, equipe, 120/min), `-indicate` (POST `/courtesies`, admin, trilha, 16 KB, 15 s),
+  `-cancel` e `-stop` (POST `/courtesies/:courtesyId/cancel|stop`, admin, trilha) e `-recount`
+  (POST `/courtesy/recount`, admin, 10/min, 30 s).
+- O espaço da instituição (`/institutions/space/:institutionId/...`, JWT de conta ativa, sem papel
+  na borda: o serviço confere o vínculo de gestão ou coordenação do `x-auth-institutions`):
+  `institutions-space-courtesy-get` (GET `/courtesy`, 120/min), `-indicate` (POST `/courtesies`,
+  10/min) e `-cancel`/`-stop` (20/min), as escritas com 4 KB, trilha e 15 s.
+- O aceite da família: `institutions-enrollment-courtesy` (POST `/institutions/enrollments/:id/courtesy`,
+  a escrita da família com 25 s e 10/min). `kidsMayAccess`: o POST do responsável aceita
+  `(child|end|courtesy)`; o aluno segue sem nada de `/institutions/*` e `/institutions/space/*`
+  fica fechado para os dois.
+- `members-internal-code-plan-payers` (POST `/members/internal/families/code-plan-payers`): HMAC só
+  do consumidor `institutions`, `service: 'members'`, o token interno do members
+  (`institutionsGatewayFromEnv(..., { membersTransforms })`, o `gateway.config.ts` passa
+  `membersInternalTransforms`), 32 KB, 300/min por principal. Mora no módulo porque só existe com o
+  serviço.
+- `members-webhook-grant-manual` (config real): `allowedConsumers: ['referrals', 'institutions']`
+  (cada mês da cortesia). A borda não confere se o consumidor existe: na produção, sem o consumidor
+  `institutions`, nada muda. `INSTITUTIONS_CONSUMER_ROUTE_IDS` ganhou o `grant-manual` e a rota
+  dos pagantes.
+- Testes: o bloco do lote 16 em `tests/unit/institutions-config.test.ts` (papéis, limites, corpos,
+  prazos e o transform do members; as configs montadas no teste ganharam o serviço `members`),
+  `tests/unit/route-registry.test.ts` (as colisões e o `grant-manual` com os dois consumidores) e
+  `tests/unit/kids-access-policy.test.ts`.
+
 ## Entrega do bloco de Molda (29/11/2026)
 
 `members-molda-submission` (POST, 30/min) e `members-molda-submission-get` (GET, 120/min) em
@@ -10,6 +797,131 @@ valia o global de 9 MB). `kidsMayAccess` não muda (o aluno
 alcança `/members/*`; o responsável, `/members/lessons/*` como no Pinta). Testes: `config.test.ts`
 e `kids-access-policy.test.ts`.
 
+## Conta e Planos: as duas rotas S2S da troca de plano (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seção 8.8).
+- `member-checkout-subscription-cancel` (`gateway.config.ts`, ao lado do
+  `member-checkout-subscription-state`): POST `/subscriptions/:id/cancel`, HMAC
+  `allowedConsumers: ['funnel']`, `upstreamAuth: 'resign'`, `timeoutMs: 35_000` (o payments
+  confirma na Efí), 1 KB, 120/min por principal, sem `audit` (S2S; a trilha fica na auditoria de
+  cancelamento do payments). O `/cancel` é um segmento a mais: não colide com o GET `/:id`.
+- `institutions-internal-code-plan-eligibility` (módulo `institutions-routes.ts`, só com
+  `INSTITUTIONS_URL`; em produção não existe e o funil trata a elegibilidade como desconhecida): POST
+  `/institutions/internal/families/code-plan-eligibility`, o molde `doFunil` (HMAC `funnel`, token
+  interno, 4 KB), 1200/min por principal. Fora do `INSTITUTIONS_CONSUMER_ROUTE_IDS`.
+- As ações novas do funil (`plan-options`, `plan-change`) passam pela `member-commerce` de sempre.
+  `kids-access-policy.ts` não muda: o responsável e a criança não alcançam as duas rotas.
+- Testes: `route-registry.test.ts`, `institutions-config.test.ts` e `kids-access-policy.test.ts`.
+
+## Instituições: a inscrição pelo código (29/11/2026, Famílias e Escolas, lote 14)
+
+Tudo no módulo opcional `institutions-routes.ts` (sem `INSTITUTIONS_URL`, nada novo). Contrato:
+`docs/familias-e-escolas/contratos/lote-14-codigo.md`. No `gateway.config.ts`, só o prazo da rota
+`member-commerce` (`/funnel/internal/commerce/:action`) subiu para `timeoutMs: 45_000` (acerto da
+revisão): o `enroll-existing-plan` e o `status` com a confirmação passam dos 15 s (teste em
+`config.test.ts`).
+- `institutions-code-lookup` (POST `/institutions/codes/lookup`, `public`, 20/min por IP, 4 KB) e
+  `institutions-internal-code-lookup` (POST `/institutions/internal/codes/lookup`, HMAC
+  `allowedConsumers: ['funnel']`, 3000/min por principal: o disjuntor do agregado, o limite por
+  visitante é o do funil).
+- Família (JWT, `statuses: ['active']`, sem papel, token interno): `institutions-enrollment-options`
+  (GET `…/enrollments/options`), `-list` (GET `…/enrollments`), `-get` (GET `…/:id`), 120/min; e as
+  escritas `-create` (POST `…/enrollments`, 20/min, 8 KB), `-child` (POST `…/:id/child`, 20/min) e
+  `-end` (POST `…/:id/end`, 10/min), com `audit: {}` e `timeoutMs: 15_000`. O literal `options`
+  vence o `:id` no GET.
+- Funil (HMAC `funnel`): `institutions-internal-enrollment-check` (1200/min) e `-confirm` (600/min,
+  `timeoutMs: 20_000`: a confirmação cria o perfil e o vínculo no auth).
+- Auth (HMAC só `institutions`, `authTransforms`): `auth-internal-profiles-create` (POST
+  `/auth/internal/profiles`, 120/min) e `auth-internal-profiles-ownership` (POST
+  `…/profiles/ownership`, 300/min), na lista `INSTITUTIONS_CONSUMER_ROUTE_IDS`. Não colidem com
+  `auth-internal-profile-public` (GET `…/profiles/:id/public`).
+- `kidsMayAccess`: o responsável alcança só as seis rotas da família (os padrões exatos do
+  contrato, id com 36 caracteres); o aluno, nenhuma; o resto de `/institutions/*` e as internas
+  continuam fechados. A consulta pública do código vai sem JWT e não passa pela política.
+- Testes: `institutions-config.test.ts` (rotas, consumidores, colisões, política Kids e as
+  requisições), `route-registry.test.ts` (colisões com a config real) e `kids-access-policy.test.ts`.
+
+## Instituições: pessoas, convite e o consumidor `institutions` (28/11/2026, Famílias e Escolas, lote 11)
+
+Tudo no módulo opcional `institutions-routes.ts`: só existe com `INSTITUTIONS_URL` (sem ela, nem
+rota, nem consumidor, nem as rotas internas do auth; `tests/unit/institutions-config.test.ts`
+confere na config real). Contrato: `docs/familias-e-escolas/contratos/lote-11-api.md`.
+- Equipe: `institutions-admin-people-list` (GET `…/:id/people`, `TEAM_ROLES`) e
+  `institutions-admin-invitations-{create,resend,revoke}` (POST `…/:id/invitations`,
+  `…/:invitationId/resend`, `…/:invitationId/revoke`; `TEAM_ADMIN_ROLES`, `audit: {}`, 16 KB).
+- Quem foi convidado: `institutions-invitation-lookup` (POST `/institutions/invitations/lookup`
+  `{token}`, `public`, 4 KB, 20/min por IP, com o `x-internal-token`; o token vai no corpo porque o
+  `gateway.access` grava o caminho, e a antiga GET `/:token` não existe mais) e
+  `institutions-invitation-accept` (POST `/institutions/invitations/accept`, JWT de conta ativa sem
+  papel, 4 KB, 10/min por principal, `audit: {}`: o aceite dá acesso ao espaço de uma instituição).
+  O Kids não alcança nenhuma das duas (`kidsMayAccess` não libera `/institutions/*`); o serviço
+  recusa a sessão de perfil, a do Kids e a de suporte pelos cabeçalhos.
+- Rotas internas do auth: `auth-internal-institution-links-{save,end,check}` (POST
+  `/auth/internal/institution-links`, POST `…/:id/end`, GET `…/check`), HMAC com
+  `allowedConsumers: ['institutions']` e o `authInternalTransforms` (passado pelo
+  `gateway.config.ts` no 4º argumento de `institutionsGatewayFromEnv`), 4 KB, 120/min.
+- Consumidor HMAC `institutions` (`INSTITUTIONS_HMAC_SECRET`, o MESMO do serviço;
+  `INSTITUTIONS_ALLOWED_CIDRS` opcional, aberto por padrão como o referrals): opcional também em
+  produção, fora do `PROD_REQUIRED_SECRETS`; ausente ou curto (<16) desliga só o consumidor, com
+  aviso. ⚠️ Diferente do referrals, tem `allowedRouteIds` (`INSTITUTIONS_CONSUMER_ROUTE_IDS`): só
+  as três rotas de vínculo, as duas de perfil do lote 14 e o `messaging-send`; sem isso ele alcançaria toda rota HMAC sem
+  `allowedConsumers` (ensure-buyer, password-tokens). O `messaging-send` continua sem
+  `allowedConsumers` (nada mudou nele).
+
+## Vínculos com instituições no cabeçalho (28/11/2026, Famílias e Escolas, lote 10)
+
+Cabeçalho de identidade novo `x-auth-institutions` (`IDENTITY_HEADERS.institutions`, o nome é o
+`INSTITUTION_LINKS_HEADER` do core): o que o navegador mandar com esse nome é removido (também em
+`passthrough`) e redigido no log. O `claims-user-resolver` lê a claim `inst` do token pelo
+`parseInstitutionLinkClaims` do core (`AuthenticatedUser.institutions`, só quando há algum) e o
+`injectIdentityHeaders` escreve `id:tipo:papel[:ano]` separados por vírgula
+(`formatInstitutionLinksHeader`). Vale também para o aluno do Kids (não há lista separada de
+cabeçalhos para a sessão Kids: `KIDS_IDENTITY_HEADERS` só dá nome aos dois do contexto); o mural da
+escola (lote 17) usa o vínculo da criança. Chamada HMAC não tem usuário, logo não tem o cabeçalho.
+As rotas internas de vínculo do auth (`/auth/internal/institution-links*`) entraram no lote 11,
+no módulo opcional das instituições, com o consumidor `institutions` (seção acima). Teste:
+`tests/unit/institution-links-header.test.ts`.
+
+## App da sessão no cabeçalho (04/12/2026, Jornada única J4b)
+
+Cabeçalho de identidade `x-auth-app` (`IDENTITY_HEADERS.app`, nome `SESSION_APP_HEADER` do core):
+`kids`, `familia` ou `escola`. O que o navegador mandar é removido (também em `passthrough`) e
+redigido no log. O `claims-user-resolver` usa o `resolveSessionApp` do core: o contexto verificado
+manda sobre a claim `app` (sessão Kids e de perfil são `kids`; só a regular é `familia` ou
+`escola`), token antigo sem a claim vale `familia` e o desktop de marketing não leva o cabeçalho
+(a sessão do navegador de marketing vale `familia`). O app nunca concede nada sozinho: só restringe
+onde vale um curso específico, e o do Escola ainda exige o vínculo de equipe do
+`x-auth-institutions`.
+O Members usa o app para decidir onde vale um curso específico (J4c). Prova:
+`tests/unit/session-app-header.test.ts`.
+
+## Instituições (28/11/2026, Famílias e Escolas)
+
+`src/infrastructure/config/institutions-routes.ts` (`institutionsGatewayFromEnv`) só entra na config
+quando `INSTITUTIONS_URL` existe: o serviço nasce só no staging, e sem a variável a borda fica
+idêntica. URL inválida, ou produção sem `INSTITUTIONS_INTERNAL_TOKEN`, desliga só estas rotas com
+aviso. As duas variáveis ficam fora de `PROD_REQUIRED_SECRETS` e de `nonLoopbackProdUrls`; o token
+(≥16) vai ao serviço como `x-internal-token`. Rotas (JWT, conta ativa, limite por principal):
+GET `/institutions/admin/institutions[/:id]` para a equipe (`TEAM_ROLES`, 120/min); POST da lista,
+PATCH `/:id` e POST `/:id/codes` só admin (`TEAM_ADMIN_ROLES`); POST `/:id/entries` (a equipe
+registra a entrada com o motivo) para a equipe. As escritas têm `audit: {}`, corpo de 16 KB e
+60/min. O Kids não alcança (segmento `admin`). Teste: `tests/unit/institutions-config.test.ts`.
+
+## Tempo de uso (28/11/2026, Famílias e Escolas, lote 4)
+
+`members-usage-heartbeat` (POST `/members/usage/heartbeat`, corpo pequeno, 60/min por principal),
+`members-usage-today` (GET `/members/usage/today`) e `members-parent-child-usage` (GET
+`/members/parents/children/:profileId/usage`): JWT de conta ativa e o token interno. A política
+Kids já deixa a criança só em `/members/usage/*` e o responsável só em `/members/parents/*`.
+Testes: `route-registry.test.ts` e `kids-access-policy.test.ts`.
+
+## Papéis pela lista do core (28/11/2026)
+
+`authorize.roles` usa as constantes de `@sistemazero/core/identity` (`[...TEAM_ROLES]`,
+`[...TEAM_ADMIN_ROLES]`, `[...SUPERADMIN_ONLY]`), nunca lista escrita à mão. O schema não valida o
+texto do papel; quem segura é `tests/unit/role-lists.test.ts` (nenhuma lista literal nos arquivos
+de rotas e todo papel citado existe em `USER_ROLES`). Frente Famílias e Escolas, lote 1
+(`docs/familias-e-escolas/`).
 
 ## Produto pelo SKU (25/11/2026)
 
@@ -389,11 +1301,11 @@ Métodos: `slidingWindow` / `slidingWindowRefund(key, windowResetMs?)` (rate lim
 - **LB:** `round-robin` / `least-connections` / `weighted` (SWRR do Nginx) / `p2c-ewma`, + decorator **sticky** (rendezvous/HRW hashing — só ~1/N das sessões remapeiam quando um alvo entra/sai). Ligado por rota via `sticky: { by, header? }`.
 - **Health:** probe ativo periódico + registro passivo (ejeta após N falhas consecutivas, fail-open). `isHealthy` é leitura pura (hot path).
 - **Circuit breaker:** estado no store (TTL) + cache local ~250ms. `closed → open → half-open → closed/open`. Half-open libera **uma** tentativa via gate atômico (`increment`, vence quem fizer `count===1`, vale entre réplicas) com **token único por tentativa**. **Fail-open** em qualquer erro do store.
-- **Retry:** SÓ métodos idempotentes (GET/HEAD/PUT/DELETE), nunca POST, e nunca com corpo em stream. Full jitter; `perTryTimeoutMs` capado pelo `budgetMs` restante (latência ponta-a-ponta limitada). Latência medida com `performance.now()` (monotônico).
+- **Retry:** SÓ métodos idempotentes (GET/HEAD/PUT/DELETE), nunca POST, e só sem corpo ou com corpo em string (HMAC/re-assinatura); o corpo lido em bytes pela stage de proxy continua sem retry, como era em stream. Full jitter; `perTryTimeoutMs` capado pelo `budgetMs` restante (latência ponta-a-ponta limitada). Latência medida com `performance.now()` (monotônico).
 
-### 4.4 Proxy é streaming (zero-copy)
+### 4.4 Proxy: corpo do pedido lido, resposta em stream
 
-`onParse` devolve o stream do corpo → o Elysia NÃO consome → o proxy encaminha intacto via `fetch` (`duplex: 'half'`, `redirect: 'manual'`). O teto do corpo é o **`maxRequestBodySize` do Bun.serve** (413 automático) — **nunca** por pipe do stream de entrada (ver Gotcha ⑥). O corpo da RESPOSTA pode ser piped com segurança (`idleTimeoutStream`).
+`onParse` devolve o stream do corpo → o Elysia NÃO consome. A stage de proxy lê o corpo inteiro (`bufferRequestBody`, pelo `Response`) e o repassa em bytes via `fetch` (`redirect: 'manual'`); desde 23/12/2026 não repassa mais em stream (ver "O corpo do pedido é lido antes do repasse" no topo). O teto global é o **`maxRequestBodySize` do Bun.serve** (413 automático) e o da rota é conferido depois da leitura — **nunca** por pipe do stream de entrada (ver Gotcha ⑥). O corpo da RESPOSTA continua em stream e pode ser piped com segurança (`idleTimeoutStream`).
 
 ### 4.5 Auth plugável (Strategy + Chain) + Autorização (RBAC)
 
@@ -425,7 +1337,7 @@ Proxy, Facade (`route-registry` + `gateway-plugin` + `gateway.config.ts`), Decor
 
 **Fail-fast de PRODUÇÃO** (`env.ts`, 06/2026): com `NODE_ENV=production` o boot **exige** (senão não sobe): `METRICS_TOKEN` + os 8 tokens internos (`MEMBERS/CATALOG/MESSAGING/AUTH/PAYMENTS/FISCAL/HUB/MARKETING_INTERNAL_TOKEN`, ≥16 chars — vazio = injeção silenciosamente desligada, só aceitável em dev), `AUTH_HMAC_SECRET` (consumer `auth` na mensageria), `FISCAL_HMAC_SECRET` (consumer `fiscal` na mensageria), URLs de upstream não-loopback e **`TRUST_PROXY` definido EXPLICITAMENTE** (o default silencioso `false` atrás de proxy colapsaria todos os clientes no IP do edge → um único balde de rate limit). `FUNNEL_*`/resign/jwt já eram fail-fast por outros caminhos (consumer min 16, header-inject vazio, `validateReferences`; `JWT_HS256_SECRET` agora falha se tiver <32 chars). Também em prod: `SHUTDOWN_DRAIN_MS` sem env vira **5s** (não 0) e consumer com CIDR aberto (`0.0.0.0/0`/`::/0`) loga `gateway.consumer_cidr_open` (warn, não falha).
 
-**Teto de corpo:** o GLOBAL é `MAX_REQUEST_BODY_BYTES` (default **3.004.096 bytes**, exigidos pelo builder do Studio), enforçado pelo `maxRequestBodySize` do Bun.serve. Rotas **afinam** via `maxBodyBytes` (checado contra o Content-Length declarado no route-resolve; as públicas de JSON pequeno usam 64 KB e os webhooks da SendGrid mantêm 2 MB). `maxBodyBytes` maior que o global **falha no boot** (o servidor venceria e o valor da rota seria mentira). Corpo chunked (sem Content-Length) só é capado pelo global. O teste de boot carrega todas as rotas reais com o teto padrão para detectar incompatibilidades novas.
+**Teto de corpo** — O Bun.serve aplica o limite global de `MAX_REQUEST_BODY_BYTES` por meio de `maxRequestBodySize`. O padrão é o maior valor entre 9 MiB e `SECTION_PYTHON_PROJECT_TEST_BODY_BYTES`. Cada rota pode reduzir o limite com `maxBodyBytes`. A etapa `route-resolve` confere o Content-Length declarado. O proxy mede os bytes antes do envio, inclusive em pedidos sem Content-Length e no texto UTF-8 já lido para auditoria ou assinatura. O servidor recusa na inicialização as rotas que excedem o teto global.
 
 **`MEMBERS_INTERNAL_TOKEN`** (defesa em profundidade da área de membros): quando setado, o gateway injeta `x-internal-token` (via `header-inject`, **sobrescreve** qualquer valor do cliente) nas rotas do **aluno** E do **admin** (`members-*` + `members-admin-*`; não nos webhooks que já têm HMAC), e o members o exige (`INTERNAL_API_TOKEN`, MESMO valor). Vazio → injeção desligada (só dev). É o que prova ao members que o `x-auth-user-id` veio do gateway. Em `gateway.config.ts` a injeção é condicional (array vazio quando não setado, p/ não falhar o boot do header-inject).
 
@@ -477,7 +1389,7 @@ e de forma fail-closed pelo auth antes de a capacidade ser alterada.
 3. **Em testes use `Bun.sleep`**, não o `sleep` do app — o do app é `unref()`'d (pra não segurar o shutdown) e um timer unref'd trava sob `bun test`.
 4. **Sandbox bloqueia `bun test` multi-arquivo** (trava sem output num prompt de permissão) — rode com sandbox desabilitado.
 5. **`Application.stop()` guarda em `app.server`** (o `stop()` do Elysia lança se nunca houve `listen` — acontece nos testes via `app.handle`).
-6. **NUNCA pipe o corpo da REQUISIÇÃO** (stream de entrada do Bun.serve) por um `TransformStream`. Sob latência do store (Redis), o pipe interno do Bun lança `TypeError` como `unhandledRejection` e o `index.ts` derruba o processo (só no caminho Redis, 1 erro por POST). Teto do corpo = `maxRequestBodySize`. O corpo da RESPOSTA PODE ser piped (`pipeTo(...).catch()`, nunca `pipeThrough`).
+6. **NUNCA pipe o corpo da REQUISIÇÃO** (stream de entrada do Bun.serve) por um `TransformStream`. Sob latência do store (Redis), o pipe interno do Bun lança `TypeError` como `unhandledRejection` e o `index.ts` derruba o processo (só no caminho Redis, 1 erro por POST). Teto do corpo = `maxRequestBodySize` (global) e, depois da leitura inteira pelo `Response` na stage de proxy, o `maxBodyBytes` da rota (23/12/2026). O corpo da RESPOSTA PODE ser piped (`pipeTo(...).catch()`, nunca `pipeThrough`).
 7. **ioredis quebra sob Bun** (TypeError de socket) → use o `RedisClient` nativo do Bun.
 8. **`bun x tsc`** baixa um TS global errado → use `bun run typecheck` (de dentro do pacote) ou `bun run --filter '@sistemazero/api-gateway' typecheck` (da raiz).
 9. **`idleTimeout` do Bun.serve NÃO é o timeout de rota.** O Bun fecha a conexão após N segundos **sem bytes trafegados — inclusive com o handler vivo esperando o upstream (TTFB)**. O default (10s) resetava a conexão do cliente em qualquer rota mais lenta que 10s (ex.: `payments-create` a 35s, Efí fria), anulando os `timeoutMs` da config. O composition-root deriva o valor do MAIOR timeout de upstream + 10s de folga (`idleTimeoutSecondsFor`, cap 255s do Bun; nunca 0 — manteria keep-alive ocioso pra sempre na borda). Ao subir o `timeoutMs` de alguma rota, esse cálculo acompanha sozinho — não chumbe `idleTimeout` na mão.
@@ -530,3 +1442,36 @@ integrada de JWT, forwarding e banco; rollout depende dos gates e seed persistid
 Minijogos: quatro rotas GET do Arquipélago. Kids pai acessa apenas familia/minijogos; aluno usa as próprias rotas e nunca as da família. Serviço confere novamente a conta.
 
 Plano e testes: docs/plans/2026-10-29-arquipelago-minijogos.md.
+
+### Mutação institucional S2S versionada (revisão 001, 29/11/2026)
+
+O consumidor `institutions` alcança `POST /auth/internal/institution-link-sources/apply` (`auth-internal-institution-link-sources-apply`) e a leitura `GET /auth/internal/institution-links/check`. As rotas antigas de gravar/encerrar por ID agregado foram removidas. HMAC, allowlist do consumidor e token interno Auth continuam obrigatórios. A troca exige deploy coordenado Auth/Institutions/Gateway; não deixar uma rota antiga como bypass do ledger/tombstones.
+
+### Bolsas próprias (P1-09, 02/12/2026)
+
+`src/infrastructure/config/scholarship-routes.ts` (uma linha no `gateway.config.ts`): a equipe lê,
+indica e retira a indicação; programa, orçamento, aprovar, recusar, revogar, renovar e a
+justificativa (`/restricted`) são `TEAM_ADMIN_ROLES`, com auditoria nas escritas. A leitura da
+família usa `/members/parents/families/:familyId/scholarships`, já coberta pela política do Kids
+para a sessão do responsável. Teste: `tests/unit/scholarship-routes-config.test.ts`.
+
+
+## Compactação do worker de criações (FAM105,05/12/2026)
+
+POST /members/creations/tombstones/compact é literal e HMAC exclusivo
+member-shell. O worker já chamava a rota nativa do Members; sem este registro
+a borda devolvia404 e o cron reportava tombstoneCompactionFailed. Não usar
+JWT, curinga de edição ou consumidor genérico. Compactação legada não remove
+os tombstones privados activity-demo-private, que precisam impedir PUT tardio.
+
+## Suporte na área da criança (08/12/2026)
+
+- Claim `kids.support` (`{ kind: 'support', sessionId }`): o token é da criança (`pfl`), sempre
+  com o ator do suporte (`act`) em leitura; sem um deles, `jwt.strategy` e o
+  `claims-user-resolver` recusam. `x-auth-kids-context: support`.
+- `kidsMayAccess`: o contexto `support` só faz GET nas rotas da criança (nenhuma escrita; sair é
+  o logout público). A introspecção (`/auth/kids/session/validate`) confere a cada pedido a
+  família, o operador, a guarda e a autorização `support_access`.
+- Rotas `auth-support-children` (GET) e `auth-support-child-view` (POST); a entrada é controle
+  permitido em leitura no `impersonation-write` (a sessão que ela emite é sempre de leitura).
+- Desenho e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.

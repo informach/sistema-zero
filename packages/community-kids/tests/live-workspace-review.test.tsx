@@ -4,21 +4,22 @@ import { fileURLToPath } from 'node:url'
 test('live workspace handoff and durable drafts through the real UI', async () => {
   // Bun shares the module cache across files. Run this real-component test in a
   // separate process so other tests' next/dynamic Studio doubles cannot replace it.
-  const process = Bun.spawn(
-    [Bun.which('bun')!, 'test', './tests/fixtures/live-workspace-review.tsx'],
+  const child = Bun.spawn(
+    [process.execPath, 'test', './tests/fixtures/live-workspace-review.tsx'],
     {
       cwd: fileURLToPath(new URL('..', import.meta.url)),
-      stdout: 'pipe',
-      stderr: 'pipe',
+      // Preserve the last completed assertion even when the child cannot exit.
+      stdout: 'inherit',
+      stderr: 'inherit',
+      windowsHide: true,
+      timeout: 14_000,
+      killSignal: 'SIGKILL',
     },
   )
-  const [exitCode, stdout, stderr] = await Promise.all([
-    process.exited,
-    new Response(process.stdout).text(),
-    new Response(process.stderr).text(),
-  ])
-  expect({ exitCode, output: exitCode === 0 ? '' : stdout + stderr }).toEqual({
-    exitCode: 0,
-    output: '',
-  })
+  try {
+    expect(await child.exited).toBe(0)
+  } finally {
+    if (child.exitCode === null) child.kill()
+    await child.exited
+  }
 }, 15_000)

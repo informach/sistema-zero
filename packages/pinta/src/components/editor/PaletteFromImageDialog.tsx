@@ -3,7 +3,7 @@
  * (não anexa mais nada a `extraColors` — esse era o comportamento antigo do
  * "Trazer uma foto", que segue intocado para importar DESENHOS).
  *
- * Carregado LAZY pelo consumidor (padrão LazyImportImageDialog): o decoder e o
+ * Carregado LAZY pelo consumidor (como o `TrazerUmaFoto` da galeria): o decoder e o
  * quantizador só entram quando a criança abre este diálogo.
  */
 import type { JSX } from 'react'

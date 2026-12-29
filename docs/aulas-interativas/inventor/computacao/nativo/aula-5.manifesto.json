@@ -1,0 +1,159 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-5",
+  "title": "A frota em fichas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A ficha certa\n\nConsultar uma coleção por posição e alterar um campo sem afetar os demais registros.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A fonte de cura\n\nConsultar uma coleção por posição e alterar um campo sem afetar os demais registros.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Para mudar uma ficha, escolha a posição na lista e o campo, e confira as outras fichas depois, como na vida da Brisa no jogo da dupla.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atualize a carga de Lua para 5. Preserve as outras fichas.",
+                "hints": [
+                  "Observe o nome na posição escolhida.",
+                  "Compare o antes e o depois na coluna da carga."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ficha",
+                  "historia": "A dupla está criando um jogo, e cada personagem tem uma ficha com dois campos: vida e velocidade. As fichas ficam numa lista, cada uma na sua posição: na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora. “Vou dar 8 de vida para a Brisa, rapidinho.” Para isso, o Dedé toma duas decisões: qual posição da lista e qual campo da ficha. Aponte onde fica a vida da Brisa. Isso: segunda posição, campo vida. Na pressa, ele mudou a coluna inteira, e todo mundo ficou com 8 de vida. O jogo perdeu a graça: o Raio, que era o mais fraco, virou tão forte quanto a Brisa. Mudar um item é uma coisa; mudar a lista toda é outra. Depois de mudar uma ficha, o que você conferiria para ter certeza de que só ela mudou? Guarde essa ideia, porque daqui a pouco é você quem vai cuidar das fichas de uma frota.",
+                  "titulo": "A ficha certa",
+                  "quadro": "Cada ficha da frota ocupa uma posição da lista e tem um campo de carga.",
+                  "grupos": [
+                    {
+                      "nome": "Selecionar ficha",
+                      "opcoes": ["1 • Sol", "2 • Lua", "3 • Íris"]
+                    },
+                    {
+                      "nome": "Definir carga",
+                      "opcoes": ["3 unidades", "5 unidades", "1 unidade"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ficha",
+                  "planos": [[1, 1]],
+                  "ajuste": "Esse índice aponta para outro veículo.",
+                  "tente": "A ficha está certa. Confira o novo valor da carga.",
+                  "explanation": "Atribuir cinco à segunda posição mudou só a carga de Lua."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Percorra a lista e faça a mesma pergunta em cada ficha. Somar guarda o valor que já havia, e até 3 inclui o próprio 3, como na fonte de cura do jogo da dupla.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some 2 só às cargas de até 2 unidades.",
+                "hints": [
+                  "Leia a regra escolhida com cada carga, 1, 4 e 2. Quais entram?",
+                  "Recarregar acrescenta energia ou troca o que havia? Olhe a primeira ficha depois do teste."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "vetor",
+                  "historia": "A dupla quer uma fonte de cura no jogo: cada personagem com vida até 3 ganha mais 4. A Debinha percorre a lista e, em cada posição, faz a mesma pergunta: a vida está em até 3? Se estiver, soma 4; se não, deixa como está. É a mesma decisão, repetida ficha por ficha. “Então todo mundo fica com 4?” Cuidado, Zappy: é somar, e não trocar. O Raio tinha 2 e fica com 6, porque o que já tinha continua contando. A Brisa, com 8, passa direto. E o Tora, que tinha exatamente 3: com quanto ele fica? Diga em voz alta. Fica com 7, porque até 3 inclui o próprio 3. Imagine que alguém troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê? Agora é a sua vez: atualize a ficha certa da frota e, depois, recarregue só os veículos que precisam de energia.",
+                  "titulo": "A fonte de cura",
+                  "quadro": "Cargas iniciais de Sol, Lua e Íris • 1, 4 e 2.",
+                  "previsao": {
+                    "nome": "Quantos veículos serão recarregados?",
+                    "opcoes": ["1", "2", "3"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Para cada ficha",
+                      "opcoes": ["Se carga até 2", "Se carga menor que 2", "Sempre"]
+                    },
+                    {
+                      "nome": "Editar a carga",
+                      "opcoes": ["Substituir por 2", "Somar 2", "Subtrair 1"]
+                    }
+                  ],
+                  "exemplo": [2, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "vetor",
+                  "planos": [[0, 1]],
+                  "ajuste": "Depois do teste, veja quais fichas mudaram. São só as de até 2 unidades?",
+                  "tente": "A comparação está certa. Agora olhe a primeira ficha: a carga que ela tinha continua contada?",
+                  "explanation": "A lista terminou com três, quatro e quatro. Só a primeira e a última fichas receberam energia."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A ficha certa",
+      "objective": "Consultar uma coleção por posição e alterar um campo sem afetar os demais registros.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A fonte de cura",
+      "objective": "Consultar uma coleção por posição e alterar um campo sem afetar os demais registros.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Consultar uma coleção por posição e alterar um campo sem afetar os demais registros.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 import { TERMOS_DESAFIO } from '../../content/legal/termos-desafio'
 import type { FunnelDef } from '../registry'
 import { DESAFIO_CHECKOUT, DESAFIO_LANDING, DESAFIO_OBRIGADO, DESAFIO_PRODUTO } from './content'
@@ -16,19 +17,17 @@ export const DESAFIO_PRIMEIRO_JOGO: FunnelDef = {
   byline: 'Helena e Júlio · Sistema Zero',
   seoTitle: 'Desafio do Primeiro Jogo | Sistema Zero',
   seoDescription:
-    'Seu filho programa A Chave do Farol na plataforma do Sistema Zero Kids: aulas gravadas com o Estúdio ao lado, ajuda por mensagens e Mural completo por 6 meses. Para 5 a 17 anos; abaixo de 9, com acompanhante. Pagamento único, sem assinatura.',
+    'Seu filho aprende a pensar criando A Chave do Farol na plataforma do Sistema Zero Kids: aulas gravadas com o Estúdio ao lado, ajuda por mensagens e Mural completo por 6 meses. Para 5 a 17 anos; abaixo de 9, com acompanhante. Pagamento único, sem assinatura.',
   theme: 'kids',
   lifetimeAccess: false,
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'fixed',
-    accessDurationValue: 6,
-    accessDurationUnit: 'months',
+    ...STANDALONE_COURSE_ACCESS,
     guaranteeDays: 7,
   },
   steps: { quiz: true, resultado: true, upsell: false, downsell: false },
   giftCourses: ['desafio-primeiro-jogo'],
-  legal: { termos: TERMOS_DESAFIO, termsVersion: 'desafio-2026-11-27' },
+  legal: { termos: TERMOS_DESAFIO, termsVersion: 'desafio-2026-12-23' },
   content: {
     copy: DESAFIO_PRODUTO,
     landing: DESAFIO_LANDING,

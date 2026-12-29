@@ -60,13 +60,13 @@ describe.skipIf(!testDatabaseUrl)('DrizzleChallengeLifecycleRepository no Postgr
     await conn.sql`insert into members.lessons (id, module_id, course_id, slug, title, sort_order)
       values (${retiredModuleLesson}, ${retiredModule}, ${courseId}, 'aula-retirada', 'Retirada', 0)`
     for (const lesson of [retired, retiredModuleLesson]) {
-      await conn.sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id)
-        values (${account}, ${account}, ${lesson}, ${randomUUID()})`
-      await conn.sql`insert into members.lesson_progress (user_id, lesson_id, course_id, updated_at)
-        values (${account}, ${lesson}, ${courseId}, now())`
+      await conn.sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, subject_kind)
+        values (${account}, ${account}, ${lesson}, ${randomUUID()}, 'adult_account')`
+      await conn.sql`insert into members.lesson_progress (user_id, lesson_id, course_id, updated_at, subject_kind)
+        values (${account}, ${lesson}, ${courseId}, now(), 'adult_account')`
     }
-    await conn.sql`insert into members.lesson_completions (id, user_id, course_id, lesson_id, completed_at)
-      values (${randomUUID()}, ${finishedAccount}, ${courseId}, ${active}, now())`
+    await conn.sql`insert into members.lesson_completions (id, user_id, course_id, lesson_id, completed_at, subject_kind)
+      values (${randomUUID()}, ${finishedAccount}, ${courseId}, ${active}, now(), 'adult_account')`
 
     const progress = await loadCourseAccountProgress(conn.db, slug, [account, finishedAccount])
     expect(progress?.lessonCount).toBe(1)
@@ -120,8 +120,8 @@ describe.skipIf(!testDatabaseUrl)('DrizzleChallengeLifecycleRepository no Postgr
     `
     for (const lessonId of lessonIds) {
       await conn.sql`
-        insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
-        values (${randomUUID()}, ${wrongProfileId}, ${lessonId}, ${courseId}, now())
+        insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at, subject_kind)
+        values (${randomUUID()}, ${wrongProfileId}, ${lessonId}, ${courseId}, now(), 'learner_profile')
         on conflict do nothing
       `
     }
@@ -145,13 +145,13 @@ describe.skipIf(!testDatabaseUrl)('DrizzleChallengeLifecycleRepository no Postgr
 
     // `lesson_navigation.account_id` prova a posse do perfil correto.
     await conn.sql`
-      insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at)
-      values (${correctProfileId}, ${accountId}, ${firstLessonId}, ${randomUUID()}, now())
+      insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at, subject_kind)
+      values (${correctProfileId}, ${accountId}, ${firstLessonId}, ${randomUUID()}, now(), 'learner_profile')
       on conflict do nothing
     `
     await conn.sql`
-      insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
-      values (${randomUUID()}, ${correctProfileId}, ${firstLessonId}, ${courseId}, now())
+      insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at, subject_kind)
+      values (${randomUUID()}, ${correctProfileId}, ${firstLessonId}, ${courseId}, now(), 'learner_profile')
       on conflict do nothing
     `
     const attributed = await meusCandidatos()
@@ -422,6 +422,16 @@ async function prepareSchema(conn: DbConnection): Promise<void> {
       add column if not exists lesson_id uuid,
       add column if not exists course_id uuid,
       add column if not exists completed_at timestamptz not null default now()`,
+    // Jornada única (0241): o dono qualificado dos fatos de aula.
+    ...[
+      'lesson_navigation',
+      'lesson_section_progress',
+      'lesson_block_progress',
+      'learning_attempts',
+      'studio_submissions',
+      'lesson_progress',
+      'lesson_completions',
+    ].map((table) => `alter table members.${table} add column if not exists subject_kind text`),
   ]
   for (const statement of statements) await conn.sql.unsafe(statement)
 }

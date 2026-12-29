@@ -16,17 +16,29 @@ const contracts = [
   'game-2d-advanced/campaignVocabulary.ts',
 ]
 const core = path.join(root, 'packages/core/src/studio/pinta-scene.ts')
-const program = ts.createProgram([...contracts.map((p) => path.join(base, p)), core], {
-  declaration: true,
-  newLine: ts.NewLineKind.LineFeed,
-  emitDeclarationOnly: true,
-  target: ts.ScriptTarget.ES2022,
-  module: ts.ModuleKind.ESNext,
-  moduleResolution: ts.ModuleResolutionKind.Bundler,
-  skipLibCheck: true,
-  strict: true,
-  outDir: path.join(root, '.cache/pro-runtime-declarations'),
-})
+// MP-44: o contrato do SDK `mp` (cumprido pela sessão do cliente com `satisfies`).
+const multiplayerContract = path.join(
+  root,
+  'packages/multiplayer-client/src/authoring/sdk-contract.ts',
+)
+const multiplayerValues = path.join(
+  root,
+  'packages/core/src/multiplayer/rule-bindings.generated.ts',
+)
+const program = ts.createProgram(
+  [...contracts.map((p) => path.join(base, p)), core, multiplayerContract],
+  {
+    declaration: true,
+    newLine: ts.NewLineKind.LineFeed,
+    emitDeclarationOnly: true,
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    skipLibCheck: true,
+    strict: true,
+    outDir: path.join(root, '.cache/pro-runtime-declarations'),
+  },
+)
 const entries: Record<string, string> = {}
 const header = '// Generated from the platform TypeScript contracts. Do not edit.\n'
 for (const file of contracts) {
@@ -52,6 +64,45 @@ for (const file of contracts) {
     true,
   )
   if (result.emitSkipped || result.diagnostics.length) throw new Error('Falha na emissão: ' + file)
+}
+{
+  const source = program.getSourceFile(multiplayerContract)
+  if (!source) throw new Error('Contrato do SDK Multiplayer não encontrado.')
+  const errors = program.getSemanticDiagnostics(source)
+  if (errors.length)
+    throw new Error(
+      errors.map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n')).join('\n'),
+    )
+  const result = program.emit(
+    source,
+    (_filename, data) => {
+      const portable = data.replace("'@sistemazero/core/multiplayer'", "'./values'")
+      if (portable.includes('@sistemazero/'))
+        throw new Error('Declaração externa não portátil: contrato do SDK Multiplayer')
+      entries['multiplayer/sdk-contract.d.ts'] = header + portable
+    },
+    undefined,
+    true,
+  )
+  if (result.emitSkipped || result.diagnostics.length)
+    throw new Error('Falha na emissão: contrato do SDK Multiplayer')
+  // Os valores que o SDK devolve, copiados das declarações geradas das regras (sem importar nada).
+  const bindings = program.getSourceFile(multiplayerValues)
+  if (!bindings) throw new Error('Tipos das regras Multiplayer ausentes.')
+  const wanted = [
+    'ChoiceValue',
+    'EntityReferenceValue',
+    'PlayerReferenceValue',
+    'PlayerSlot',
+    'SharedValue',
+  ]
+  const values = bindings.statements.filter(
+    (n): n is ts.TypeAliasDeclaration =>
+      ts.isTypeAliasDeclaration(n) && wanted.includes(n.name.text),
+  )
+  if (values.length !== wanted.length) throw new Error('Valores do SDK Multiplayer incompletos.')
+  entries['multiplayer/values.d.ts'] =
+    header + values.map((n) => n.getText(bindings).replaceAll('\r\n', '\n')).join('\n') + '\n'
 }
 const source = program.getSourceFile(core)
 if (!source) throw new Error('Contrato de objeto ausente.')

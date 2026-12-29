@@ -1,0 +1,1819 @@
+{
+  "schemaVersion": 1,
+  "environment": "staging",
+  "areaSlug": "matematica",
+  "courses": [
+    {
+      "profile": "faisca",
+      "slug": "matematica-olimpica-faisca",
+      "title": "Um mundo de descobertas matemáticas",
+      "folder": "docs/aulas-interativas/faisca/matematica-olimpica",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "faisca",
+      "modules": [
+        {
+          "title": "Contar e perceber padrões",
+          "summary": "Vamos fazer pares, juntar peças e descobrir a parte que se repete. Você pode mostrar o que pensou apontando ou brincando com as peças.",
+          "lessons": [
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/01-um-a-um.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/02-juntar-retirar.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/03-igual-diferente.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/04-bloco.manifesto.json"
+          ]
+        },
+        {
+          "title": "Formas, caminhos e medidas",
+          "summary": "Vamos girar formas, montar figuras e encontrar caminhos. Experimente com as peças e observe o que muda.",
+          "lessons": [
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/05-formas.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/06-caminho.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/07-montagem.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/08-comprimento.manifesto.json"
+          ]
+        },
+        {
+          "title": "Tempo, pistas e descobertas",
+          "summary": "O que vem depois? Qual pista ajuda a descobrir? Vamos observar, escolher e mostrar como chegamos à resposta.",
+          "lessons": [
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/09-tempo.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/10-pistas.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/11-chance.manifesto.json",
+            "docs/aulas-interativas/faisca/matematica-olimpica/aulas/12-mostrar.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias.",
+      "description": "Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias. Em cada aula, assista a dois vídeos e experimente o que aprendeu na tela. Você pode ouvir as instruções e mostrar o que descobriu sem precisar ler."
+    },
+    {
+      "profile": "explorador",
+      "slug": "matematica-olimpica-explorador",
+      "title": "Detetives dos números e das formas",
+      "folder": "docs/aulas-interativas/explorador/matematica-olimpica",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "explorador",
+      "modules": [
+        {
+          "title": "Contar, comparar e transformar quantidades",
+          "summary": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/02-sequencias-iniciais.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/03-formas-e-posicoes.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/04-problemas-com-desenho.manifesto.json"
+          ]
+        },
+        {
+          "title": "O que uma medida realmente conta",
+          "summary": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/05-medir-e-comparar.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/06-orientacao-espacial.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/07-contagem-inicial.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/08-tabelas.manifesto.json"
+          ]
+        },
+        {
+          "title": "Igualdades que se mantêm",
+          "summary": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/09-balancas.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/10-caminhos.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/11-composicao-de-figuras.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/12-padroes-iniciais.manifesto.json"
+          ]
+        },
+        {
+          "title": "Garantir exige olhar o pior caso",
+          "summary": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/13-gavetas.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/14-codigos.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/15-operacoes.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/16-medidas-unidades.manifesto.json"
+          ]
+        },
+        {
+          "title": "Semanas, meses e intervalos de tempo",
+          "summary": "Contar intervalos de tempo, comparar todas as escolhas e ler e montar números até o milhar, com a reta para conferir a conta de cabeça.",
+          "lessons": [
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/17-calendario.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/18-extremos.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/19-numeros-ate-o-milhar.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/20-reta-dos-numeros.manifesto.json"
+          ]
+        },
+        {
+          "title": "Contas e partes",
+          "summary": "Somar e tirar com troca, montar grupos iguais, repartir e dar nome às partes de um inteiro. A criança também inventa os próprios problemas.",
+          "lessons": [
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/21-somar-e-tirar-com-troca.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/23-repartir-metade-e-dobro.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/24-partes-do-inteiro.manifesto.json"
+          ]
+        },
+        {
+          "title": "Figuras, tempo e medidas",
+          "summary": "Reconhecer sólidos e figuras planas em qualquer posição, usar o espelho e ler o relógio.",
+          "lessons": [
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/25-solidos-e-caixa-aberta.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/26-figuras-planas-e-iguais.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/27-espelho-dobra-e-deslize.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/28-horas-e-minutos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Medidas, chance e pistas",
+          "summary": "Medir em litro, quilo e metro, falar de chance, fazer uma pesquisa e resolver casos por pistas.",
+          "lessons": [
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/29-litro-quilo-e-metro.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/30-vai-sair-a-chance.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/31-pesquisa-da-turma.manifesto.json",
+            "docs/aulas-interativas/explorador/matematica-olimpica/aulas/32-pistas-pares-e-verdade.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas.",
+      "description": "Um muro de bloquinhos tem peças escondidas atrás. Como saber quantas são? Conte em grupos, procure o que se repete e siga as pistas para resolver problemas com números, formas, medidas e horas. Em cada aula, assista aos vídeos e pratique na tela. Você pode ouvir as instruções. O curso também prepara para a Olimpíada Mirim da OBMEP e, no 3º ano, para o Canguru de Matemática."
+    },
+    {
+      "profile": "construtor",
+      "slug": "matematica-olimpica-construtor",
+      "title": "Construindo soluções matemáticas",
+      "folder": "docs/aulas-interativas/construtor/matematica-olimpica",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "construtor",
+      "modules": [
+        {
+          "title": "Números e as primeiras contas",
+          "summary": "Você lê e monta números que passam de cem mil, soma e tira com troca e conta pares sem esquecer nenhum.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/01-o-lugar-de-cada-algarismo.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/02-numeros-que-passam-de-mil.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/03-somar-com-troca-e-pensar-antes.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/04-tirar-com-troca.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/05-contar-pares-sem-esquecer-nenhum.manifesto.json"
+          ]
+        },
+        {
+          "title": "Multiplicar e dividir",
+          "summary": "Você multiplica e divide números maiores, decide o que fazer com a sobra e escolhe a conta de cada história.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/06-multiplicar-cortando-em-pedacos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/07-dividir-em-etapas-e-cuidar-da-sobra.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/08-dividir-por-numero-de-dois-algarismos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/09-que-conta-resolve.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/10-garantir-e-pensar-no-pior-caso.manifesto.json"
+          ]
+        },
+        {
+          "title": "Padrões e números escondidos",
+          "summary": "Você acha a regra de uma fila, desfaz contas para descobrir o número escondido e organiza grupos que se misturam.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/11-padroes-que-se-repetem.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/12-multiplos-e-filas-que-crescem.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/13-o-mesmo-dos-dois-lados.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/14-o-numero-que-falta.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/15-quem-esta-nos-dois-grupos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Frações, números com vírgula e chance",
+          "summary": "Você põe frações e números com vírgula na reta, compara pedaços e diz a chance de alguma coisa acontecer.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/16-fracao-metade-de-que.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/17-fracoes-na-reta.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/18-fracoes-com-o-mesmo-valor.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/19-numeros-com-virgula.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/20-a-chance-de-acontecer.manifesto.json"
+          ]
+        },
+        {
+          "title": "Preços, por cento e proporção",
+          "summary": "Você calcula compras e trocos, compara formas de pagar, entende o por cento e aumenta uma receita.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/21-somar-e-tirar-com-virgula-o-troco.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/22-multiplicar-e-dividir-com-virgula.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/23-por-cento-uma-parte-de-que.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/24-dobro-triplo-e-partes-diferentes.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/25-receita-para-mais-gente.manifesto.json"
+          ]
+        },
+        {
+          "title": "Mapas, caminhos e tamanhos",
+          "summary": "Você lê mapas, dá e segue instruções, acha pontos com dois números e aumenta figuras sem deformar.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/26-a-escala-do-mapa.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/27-onde-fica-no-mapa.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/28-dois-numeros-para-um-lugar.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/29-contar-caminhos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/30-ampliar-e-reduzir-sem-deformar.manifesto.json"
+          ]
+        },
+        {
+          "title": "Figuras e movimentos",
+          "summary": "Você mede cantos, dá nome às figuras, espelha, desliza, gira e abre os sólidos para ver por dentro.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/31-cantos-e-nomes-das-figuras.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/32-espelhar-e-deslizar.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/33-girar-em-quartos-de-volta.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/34-prismas-piramides-cilindros-e-cones.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/35-blocos-de-cubos-o-volume.manifesto.json"
+          ]
+        },
+        {
+          "title": "Medir e ter certeza",
+          "summary": "Você põe tudo na mesma unidade, mede a volta e o que cobre a figura e mostra que não existe outra resposta.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/36-a-unidade-importa-quilo-litro-e-metro.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/37-area-quantos-quadradinhos-cobrem.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/38-perimetro-a-volta-da-figura.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/39-como-saber-que-nao-existe-escolha-melhor.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/40-certezas-contraexemplos-e-o-nao.manifesto.json"
+          ]
+        },
+        {
+          "title": "Tempo, tabelas e pesquisas",
+          "summary": "Você calcula horas e dias, lê e monta tabelas e gráficos e faz uma pesquisa do começo ao fim.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/41-horas-minutos-e-segundos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/42-semanas-meses-e-calendario.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/43-ler-tabelas-e-graficos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/44-temperatura-a-mais-alta-e-a-mais-baixa.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/45-fazer-uma-pesquisa-e-contar-o-que-descobriu.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Use desenhos e números para comparar soluções e enfrentar novos desafios.",
+      "description": "Quantos quadradinhos cobrem um mural inteiro? Dá para saber sem contar um por um. Use desenhos e contas para resolver problemas com frações, porcentagens, área, medidas e as quatro operações, e aprenda a conferir a resposta. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a Olimpíada Mirim da OBMEP e para o Canguru de Matemática."
+    },
+    {
+      "profile": "inventor",
+      "slug": "matematica-olimpica-inventor",
+      "title": "Estratégias para problemas novos",
+      "folder": "docs/aulas-interativas/inventor/matematica-olimpica",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "inventor",
+      "modules": [
+        {
+          "title": "Contar, comparar e transformar quantidades",
+          "summary": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/02-fracoes.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/03-porcentagem.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/04-proporcao.manifesto.json"
+          ]
+        },
+        {
+          "title": "Divisibilidade e o que sobra",
+          "summary": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/05-restos.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/06-paridade.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/07-estruturas-numericas.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/08-equacoes.manifesto.json"
+          ]
+        },
+        {
+          "title": "Do desenho à generalização",
+          "summary": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/09-padroes.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/10-coordenadas.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/11-geometria-plana.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/12-medidas.manifesto.json"
+          ]
+        },
+        {
+          "title": "Construções, vistas, planificações e volume",
+          "summary": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/13-espaco.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/14-contagem-casos.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/15-gavetas.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/16-probabilidade.manifesto.json"
+          ]
+        },
+        {
+          "title": "Pistas, certezas e contraexemplos",
+          "summary": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/17-logica.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/18-invariantes.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/19-codigos.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/20-estatistica.manifesto.json"
+          ]
+        },
+        {
+          "title": "Sinais, frações e operações com significado",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/21-inteiros-racionais.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/22-conjuntos.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/23-trocas-posicionais.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/24-multiplicar-decompor.manifesto.json"
+          ]
+        },
+        {
+          "title": "Dividir em etapas e interpretar o resto",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/25-divisao-euclidiana.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/26-poligonos.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/27-quadrados-magicos.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/28-algoritmos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Escolher e conferir as quatro operações",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/29-operacoes.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/30-medidas-unidades.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/31-calendario.manifesto.json",
+            "docs/aulas-interativas/inventor/matematica-olimpica/aulas/32-extremos.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Aprenda a escolher estratégias, organizar informações e conferir seus argumentos.",
+      "description": "Uma fita de LED troca de cor a cada segundo, sempre na mesma ordem. Que cor vai estar acesa no segundo 50? Aprenda a achar o padrão e a usar tabelas, barras, frações e figuras para resolver problemas que você nunca viu. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática."
+    },
+    {
+      "profile": "arquiteto",
+      "slug": "matematica-olimpica-arquiteto",
+      "title": "A arquitetura de uma boa solução",
+      "folder": "docs/aulas-interativas/arquiteto/matematica-olimpica",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "arquiteto",
+      "modules": [
+        {
+          "title": "Contar, comparar e transformar quantidades",
+          "summary": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/02-fracoes.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/03-padroes.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/04-contagem-casos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Garantir exige olhar o pior caso",
+          "summary": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/05-gavetas.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/06-estruturas-numericas.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/07-restos.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/08-paridade.manifesto.json"
+          ]
+        },
+        {
+          "title": "Transformar relações em equações",
+          "summary": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/09-equacoes.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/10-equacoes-em.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/11-porcentagem-n2.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/12-proporcao.manifesto.json"
+          ]
+        },
+        {
+          "title": "Ligar tabelas, expressões e gráficos",
+          "summary": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/13-funcoes.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/14-coordenadas.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/15-semelhanca.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/16-pitagoras.manifesto.json"
+          ]
+        },
+        {
+          "title": "Relações geométricas que explicam a figura",
+          "summary": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/17-geometria-plana.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/18-espaco.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/19-combinacoes.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/20-probabilidade.manifesto.json"
+          ]
+        },
+        {
+          "title": "Dedução em cadeia e análise de procedimentos",
+          "summary": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/21-logica-n2.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/22-invariantes.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/23-reais-potencias.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/24-codigos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Média, mediana e conclusões sustentadas pelos dados",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/25-estatistica.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/26-inteiros-racionais.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/27-conjuntos.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/28-sistemas.manifesto.json"
+          ]
+        },
+        {
+          "title": "Seguir, desfazer e explicar um procedimento",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/29-algoritmos.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/30-quadrados-magicos.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/31-poligonos.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/32-operacoes.manifesto.json"
+          ]
+        },
+        {
+          "title": "Comprimento, massa e capacidade: a unidade importa",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/33-medidas-unidades.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/34-calendario.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/35-extremos.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/36-trocas-posicionais.manifesto.json"
+          ]
+        },
+        {
+          "title": "Multiplicação pela decomposição dos fatores",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/37-multiplicar-decompor.manifesto.json",
+            "docs/aulas-interativas/arquiteto/matematica-olimpica/aulas/38-divisao-euclidiana.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Conecte álgebra, geometria e contagem para resolver problemas com autonomia.",
+      "description": "Você tem 9 moedas, e cada fase do jogo dá 2 ou tira 2. Dá para chegar a 20? Descubra como mostrar que algo é impossível e use equações, gráficos, geometria e o cálculo de chances para resolver problemas. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática."
+    },
+    {
+      "profile": "visionario",
+      "slug": "matematica-olimpica-visionario",
+      "title": "Matemática para pensar longe",
+      "folder": "docs/aulas-interativas/visionario/matematica-olimpica",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "visionario",
+      "modules": [
+        {
+          "title": "Contar, comparar e transformar quantidades",
+          "summary": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/02-fracoes.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/03-padroes.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/04-proporcao.manifesto.json"
+          ]
+        },
+        {
+          "title": "Fatores, primos, representações e relações",
+          "summary": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/05-estruturas-numericas.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/06-equacoes-em.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/07-funcoes.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/08-polinomios.manifesto.json"
+          ]
+        },
+        {
+          "title": "Sequências definidas pelo próximo passo",
+          "summary": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/09-recorrencias.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/10-inducao.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/11-combinacoes.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/12-contagem-casos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Garantir exige olhar o pior caso",
+          "summary": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/13-gavetas.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/14-geometria-plana.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/15-semelhanca.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/16-pitagoras.manifesto.json"
+          ]
+        },
+        {
+          "title": "Escolher coordenadas para revelar relações",
+          "summary": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/17-coordenadas-em.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/18-espaco.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/19-trigonometria.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/20-probabilidade-em.manifesto.json"
+          ]
+        },
+        {
+          "title": "Argumentos com quantificadores e conectivos",
+          "summary": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/21-logica-em.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/22-invariantes.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/23-argumentacao-em.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/24-funcoes-funcionais.manifesto.json"
+          ]
+        },
+        {
+          "title": "Retas, planos e distâncias em três dimensões",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/25-analitica-espacial.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/26-espaco-volumes.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/27-codigos.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/28-estatistica.manifesto.json"
+          ]
+        },
+        {
+          "title": "Sinais, frações e operações com significado",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/29-inteiros-racionais.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/30-conjuntos.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/31-sistemas.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/32-algoritmos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Quando objetos iguais mudam a contagem",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/33-repeticao-combinatoria.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/34-radicais.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/35-operacoes.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/36-medidas-unidades.manifesto.json"
+          ]
+        },
+        {
+          "title": "Semanas, meses e intervalos de tempo",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/37-calendario.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/38-extremos.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/39-trocas-posicionais.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/40-multiplicar-decompor.manifesto.json"
+          ]
+        },
+        {
+          "title": "Dividir em etapas e interpretar o resto",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/41-divisao-euclidiana.manifesto.json",
+            "docs/aulas-interativas/visionario/matematica-olimpica/aulas/42-quadrados-magicos.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Aprofunde suas estratégias e aprenda a construir soluções e demonstrações.",
+      "description": "O padrão funcionou nas cinco primeiras vezes. Como ter certeza de que funciona sempre? Aprenda a construir demonstrações e a resolver problemas de funções, geometria, contagem e chances. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática."
+    },
+    {
+      "profile": "realizador",
+      "slug": "matematica-olimpica-realizador",
+      "title": "Matemática olímpica para retomar e avançar",
+      "folder": "docs/aulas-interativas/realizador/matematica-olimpica",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "realizador",
+      "modules": [
+        {
+          "title": "Contar, comparar e transformar quantidades",
+          "summary": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/02-sequencias-iniciais.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/03-formas-e-posicoes.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/04-problemas-com-desenho.manifesto.json"
+          ]
+        },
+        {
+          "title": "O que uma medida realmente conta",
+          "summary": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/05-medir-e-comparar.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/06-orientacao-espacial.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/07-contagem-inicial.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/08-tabelas.manifesto.json"
+          ]
+        },
+        {
+          "title": "Igualdades que se mantêm",
+          "summary": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/09-balancas.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/10-caminhos.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/11-composicao-de-figuras.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/12-padroes-iniciais.manifesto.json"
+          ]
+        },
+        {
+          "title": "Garantir exige olhar o pior caso",
+          "summary": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/13-gavetas.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/14-tempo-e-medidas.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/15-fracoes.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/16-simetria.manifesto.json"
+          ]
+        },
+        {
+          "title": "Área e perímetro são perguntas diferentes",
+          "summary": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/17-medidas.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/18-contagem.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/19-logica.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/20-porcentagem.manifesto.json"
+          ]
+        },
+        {
+          "title": "Razões, proporcionalidade e situações que não são proporcionais",
+          "summary": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/21-proporcao.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/22-restos.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/23-paridade.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/24-estruturas-numericas.manifesto.json"
+          ]
+        },
+        {
+          "title": "Transformar relações em equações",
+          "summary": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/25-equacoes.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/26-padroes.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/27-coordenadas.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/28-geometria-plana.manifesto.json"
+          ]
+        },
+        {
+          "title": "Construções, vistas, planificações e volume",
+          "summary": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/29-espaco.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/30-contagem-casos.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/31-probabilidade.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/32-invariantes.manifesto.json"
+          ]
+        },
+        {
+          "title": "Equações, restrições e soluções que precisam voltar ao início",
+          "summary": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/33-equacoes-em.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/34-porcentagem-n2.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/35-funcoes.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/36-semelhanca.manifesto.json"
+          ]
+        },
+        {
+          "title": "Distâncias com triângulos retângulos",
+          "summary": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/37-pitagoras.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/38-combinacoes.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/39-logica-n2.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/40-polinomios.manifesto.json"
+          ]
+        },
+        {
+          "title": "Sequências definidas pelo próximo passo",
+          "summary": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/41-recorrencias.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/42-inducao.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/43-coordenadas-em.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/44-trigonometria.manifesto.json"
+          ]
+        },
+        {
+          "title": "Dependência, condicionamento e equiprobabilidade",
+          "summary": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/45-probabilidade-em.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/46-logica-em.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/47-argumentacao-em.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/48-codigos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Escolher e conferir as quatro operações",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/49-operacoes.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/50-medidas-unidades.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/51-calendario.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/52-extremos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Conjuntos que se sobrepõem",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/53-conjuntos.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/54-trocas-posicionais.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/55-multiplicar-decompor.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/56-divisao-euclidiana.manifesto.json"
+          ]
+        },
+        {
+          "title": "Lados, cantos e decomposições de polígonos",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/57-poligonos.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/58-estatistica.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/59-inteiros-racionais.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/60-quadrados-magicos.manifesto.json"
+          ]
+        },
+        {
+          "title": "Seguir, desfazer e explicar um procedimento",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/61-algoritmos.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/62-reais-potencias.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/63-sistemas.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/64-funcoes-funcionais.manifesto.json"
+          ]
+        },
+        {
+          "title": "Retas, planos e distâncias em três dimensões",
+          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/65-analitica-espacial.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/66-espaco-volumes.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/67-repeticao-combinatoria.manifesto.json",
+            "docs/aulas-interativas/realizador/matematica-olimpica/aulas/68-radicais.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Retome os fundamentos e avance conforme sua escolaridade e seus objetivos.",
+      "description": "Faz tempo que você não estuda Matemática? O curso retoma as contas, as frações e as medidas e segue até funções, geometria no espaço e demonstrações. Em cada aula, assista aos vídeos e pratique na tela, no seu ritmo. Para quem vai participar da OBMEP ou do Canguru de Matemática, o curso também prepara para a prova."
+    },
+    {
+      "profile": "pais",
+      "slug": "apoiar-a-preparacao-matematica",
+      "title": "Como acompanhar a preparação matemática",
+      "folder": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica",
+      "audience": "kids",
+      "learner": "parents",
+      "ageBand": null,
+      "modules": [
+        {
+          "title": "Preparar sem transformar a casa em uma prova",
+          "summary": "Separar, num problema da idade do seu filho, o que é ler o enunciado, o que é entender a situação e o que é fazer a conta, e registrar o que observou em ações, sem rótulo e sem nota. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.manifesto.json"
+          ]
+        },
+        {
+          "title": "Organizar uma rotina que pode ser retomada",
+          "summary": "Montar com seu filho dois encontros curtos por semana, com um caderno que registra onde parou e a próxima tentativa, e trazer de volta, dias depois, uma ideia antiga com números novos. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/avaliacao/simulado-final-formacao.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia.",
+      "description": "A escola avisou que vai ter olimpíada de Matemática, e você quer ajudar em casa. E se você não souber resolver os problemas? Não precisa saber. Em oito aulas, aprenda a fazer perguntas sem dar a resposta, a entender o que um erro mostra, a montar uma rotina curta e a chegar com calma ao dia da prova. Em cada aula, assista aos vídeos e pratique na tela. No fim, faça um simulado."
+    },
+    {
+      "profile": "professores",
+      "slug": "ensinar-matematica-olimpica",
+      "title": "Como ensinar matemática para olimpíadas",
+      "folder": "docs/aulas-interativas/professores/ensinar-matematica-olimpica",
+      "audience": "adult",
+      "learner": "child",
+      "ageBand": null,
+      "modules": [
+        {
+          "title": "Mapear currículo, nível e ponto de entrada",
+          "summary": "Decidir por onde começar a preparação de uma turma com três mapas separados (a prova que o regulamento define para o ano, o que o perfil da faixa pede e a evidência de um diagnóstico curto) e registrar o que cada aluno fez, sem rótulo. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/01-mapear-curriculo-nivel-e-ponto-de-entrada.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/02-planejar-a-explicacao-concreto-representacao-e-simbolo.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/03-desenhar-uma-experiencia-que-ensina.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/04-criar-problemas-realmente-basicos-intermediarios-e-avancados.manifesto.json"
+          ]
+        },
+        {
+          "title": "Dar pistas graduais e diagnosticar sem adivinhar",
+          "summary": "Diante de uma resposta errada, perguntar como o aluno pensou antes de concluir a causa, dar pistas em degraus (sobre a tarefa, sobre a representação e só depois sobre a relação), registrar a ajuda usada e propor um caso novo. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/06-ensinar-argumentacao-antes-da-segunda-fase.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/07-organizar-retomada-variacao-e-avaliacao-reservada.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/08-acessibilidade-e-acompanhamento-por-perfil.manifesto.json"
+          ]
+        },
+        {
+          "title": "Revisar matemática, tecnologia e aparência",
+          "summary": "Antes de levar um problema ou um material para a turma, resolver cada item, conferir hipótese, espaço de possibilidades, gabarito e unicidade, testar a figura em mais de uma vista e ver a aparência onde a turma vai ver, separando no parecer matemática, funcionamento, acesso e evidência pedagógica. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "lessons": [
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/09-revisar-matematica-tecnologia-e-aparencia.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/10-planejar-e-conduzir-uma-unidade-completa.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/avaliacao/simulado-final-formacao.manifesto.json"
+          ]
+        }
+      ],
+      "subtitle": "Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa.",
+      "description": "A turma arma a conta de divisão certinha, mas ninguém sabe dizer o que é o resto. Por onde começar? Em dez aulas, aprenda a descobrir de onde cada turma parte, a explicar com material, desenho e conta, a criar problemas em três níveis e a dar pistas sem entregar a resposta. Vale para turmas de 5 a 17 anos, mesmo que você nunca tenha preparado ninguém para a OBMEP ou o Canguru. No fim, faça um simulado."
+    }
+  ],
+  "libraries": [
+    {
+      "slug": "matematica-faisca-avancado",
+      "title": "Matemática · Faísca · Avançado",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-avancado-02.json"
+      ],
+      "items": 13
+    },
+    {
+      "slug": "matematica-faisca-basico",
+      "title": "Matemática · Faísca · Básico",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-basico-02.json"
+      ],
+      "items": 13
+    },
+    {
+      "slug": "matematica-faisca-intermediario",
+      "title": "Matemática · Faísca · Intermediário",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-intermediario-02.json"
+      ],
+      "items": 13
+    },
+    {
+      "slug": "matematica-faisca-desafio-final",
+      "title": "Matemática · Faísca · Desafio final",
+      "profile": "faisca",
+      "kind": "desafios",
+      "files": [
+        "docs/aulas-interativas/faisca/matematica-olimpica/desafios/importacao/matematica-faisca-desafio-final.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "matematica-explorador-avancado",
+      "title": "Matemática · Explorador · Avançado",
+      "profile": "explorador",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-avancado-03.json"
+      ],
+      "items": 32
+    },
+    {
+      "slug": "matematica-explorador-basico",
+      "title": "Matemática · Explorador · Básico",
+      "profile": "explorador",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-basico-04.json"
+      ],
+      "items": 32
+    },
+    {
+      "slug": "matematica-explorador-intermediario",
+      "title": "Matemática · Explorador · Intermediário",
+      "profile": "explorador",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-intermediario-04.json"
+      ],
+      "items": 32
+    },
+    {
+      "slug": "avaliacao-canguru-p-explorador",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos · Explorador",
+      "profile": "explorador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-1-fase-1",
+      "title": "Avaliação reservada · Mirim 1 · 1ª fase",
+      "profile": "explorador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-1-fase-2",
+      "title": "Avaliação reservada · Mirim 1 · 2ª fase",
+      "profile": "explorador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "matematica-construtor-avancado",
+      "title": "Matemática · Construtor · Avançado",
+      "profile": "construtor",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-01.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-02.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-03.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-04.json"
+      ],
+      "items": 91
+    },
+    {
+      "slug": "matematica-construtor-basico",
+      "title": "Matemática · Construtor · Básico",
+      "profile": "construtor",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-01.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-02.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-03.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-04.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-05.json"
+      ],
+      "items": 134
+    },
+    {
+      "slug": "matematica-construtor-intermediario",
+      "title": "Matemática · Construtor · Intermediário",
+      "profile": "construtor",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-01.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-02.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-03.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-04.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-05.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-06.json"
+      ],
+      "items": 176
+    },
+    {
+      "slug": "avaliacao-canguru-e-construtor",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos · Construtor",
+      "profile": "construtor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v3.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-p",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos",
+      "profile": "construtor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v3.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-2-fase-1",
+      "title": "Avaliação reservada · Mirim 2 · 1ª fase",
+      "profile": "construtor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v3.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-2-fase-2",
+      "title": "Avaliação reservada · Mirim 2 · 2ª fase",
+      "profile": "construtor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v4.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "matematica-inventor-avancado",
+      "title": "Matemática · Inventor · Avançado",
+      "profile": "inventor",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-avancado-01.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-avancado-02.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-avancado-03.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-avancado-04.json"
+      ],
+      "items": 115
+    },
+    {
+      "slug": "matematica-inventor-basico",
+      "title": "Matemática · Inventor · Básico",
+      "profile": "inventor",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-basico-01.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-basico-02.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-basico-03.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-basico-04.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-basico-05.json"
+      ],
+      "items": 163
+    },
+    {
+      "slug": "matematica-inventor-intermediario",
+      "title": "Matemática · Inventor · Intermediário",
+      "profile": "inventor",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-intermediario-01.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-intermediario-02.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-intermediario-03.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-intermediario-04.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-intermediario-05.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-intermediario-06.json",
+        "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/importacao/matematica-inventor-intermediario-07.json"
+      ],
+      "items": 216
+    },
+    {
+      "slug": "avaliacao-canguru-b-inventor",
+      "title": "Avaliação reservada · Canguru B · 7º–8º anos · Inventor",
+      "profile": "inventor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/adaptado-canguru-b.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-e",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos",
+      "profile": "inventor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/canguru-e.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-1-fase-1",
+      "title": "Avaliação reservada · OBMEP 1 · 1ª fase",
+      "profile": "inventor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-1.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-1-fase-2",
+      "title": "Avaliação reservada · OBMEP 1 · 2ª fase",
+      "profile": "inventor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-2.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "matematica-arquiteto-avancado",
+      "title": "Matemática · Arquiteto · Avançado",
+      "profile": "arquiteto",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-avancado-01.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-avancado-02.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-avancado-03.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-avancado-04.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-avancado-05.json"
+      ],
+      "items": 174
+    },
+    {
+      "slug": "matematica-arquiteto-basico",
+      "title": "Matemática · Arquiteto · Básico",
+      "profile": "arquiteto",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-basico-01.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-basico-02.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-basico-03.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-basico-04.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-basico-05.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-basico-06.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-basico-07.json"
+      ],
+      "items": 196
+    },
+    {
+      "slug": "matematica-arquiteto-intermediario",
+      "title": "Matemática · Arquiteto · Intermediário",
+      "profile": "arquiteto",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-intermediario-01.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-intermediario-02.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-intermediario-03.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-intermediario-04.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-intermediario-05.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-intermediario-06.json",
+        "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/importacao/matematica-arquiteto-intermediario-07.json"
+      ],
+      "items": 241
+    },
+    {
+      "slug": "avaliacao-canguru-b",
+      "title": "Avaliação reservada · Canguru B · 7º–8º anos",
+      "profile": "arquiteto",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-b.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-c",
+      "title": "Avaliação reservada · Canguru C · 9º ano",
+      "profile": "arquiteto",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-c.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-2-fase-1",
+      "title": "Avaliação reservada · OBMEP 2 · 1ª fase",
+      "profile": "arquiteto",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-1.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-2-fase-2",
+      "title": "Avaliação reservada · OBMEP 2 · 2ª fase",
+      "profile": "arquiteto",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-2.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "matematica-visionario-avancado",
+      "title": "Matemática · Visionário · Avançado",
+      "profile": "visionario",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-avancado-01.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-avancado-02.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-avancado-03.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-avancado-04.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-avancado-05.json"
+      ],
+      "items": 161
+    },
+    {
+      "slug": "matematica-visionario-basico",
+      "title": "Matemática · Visionário · Básico",
+      "profile": "visionario",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-basico-01.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-basico-02.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-basico-03.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-basico-04.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-basico-05.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-basico-06.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-basico-07.json"
+      ],
+      "items": 242
+    },
+    {
+      "slug": "matematica-visionario-intermediario",
+      "title": "Matemática · Visionário · Intermediário",
+      "profile": "visionario",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-intermediario-01.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-intermediario-02.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-intermediario-03.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-intermediario-04.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-intermediario-05.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-intermediario-06.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-intermediario-07.json",
+        "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao/matematica-visionario-intermediario-08.json"
+      ],
+      "items": 287
+    },
+    {
+      "slug": "avaliacao-canguru-j",
+      "title": "Avaliação reservada · Canguru J · 1º–2º EM",
+      "profile": "visionario",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-j.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-s",
+      "title": "Avaliação reservada · Canguru S · 3º EM",
+      "profile": "visionario",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-s.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-3-fase-1",
+      "title": "Avaliação reservada · OBMEP 3 · 1ª fase",
+      "profile": "visionario",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-1.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-3-fase-2",
+      "title": "Avaliação reservada · OBMEP 3 · 2ª fase",
+      "profile": "visionario",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-2.v2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "matematica-realizador-avancado",
+      "title": "Matemática · Realizador · Avançado",
+      "profile": "realizador",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-avancado-01.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-avancado-02.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-avancado-03.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-avancado-04.json"
+      ],
+      "items": 108
+    },
+    {
+      "slug": "matematica-realizador-basico",
+      "title": "Matemática · Realizador · Básico",
+      "profile": "realizador",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-basico-01.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-basico-02.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-basico-03.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-basico-04.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-basico-05.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-basico-06.json"
+      ],
+      "items": 198
+    },
+    {
+      "slug": "matematica-realizador-intermediario",
+      "title": "Matemática · Realizador · Intermediário",
+      "profile": "realizador",
+      "kind": "bibliotecas",
+      "files": [
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-intermediario-01.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-intermediario-02.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-intermediario-03.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-intermediario-04.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-intermediario-05.json",
+        "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/importacao/matematica-realizador-intermediario-06.json"
+      ],
+      "items": 192
+    },
+    {
+      "slug": "avaliacao-realizador-aberta",
+      "title": "Avaliação reservada · Prova intermediária · questão aberta · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/aberta.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-b-realizador",
+      "title": "Avaliação reservada · Canguru B · 7º–8º anos · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-b.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-c-realizador",
+      "title": "Avaliação reservada · Canguru C · 9º ano · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-c.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-e-realizador",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-e.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-j-realizador",
+      "title": "Avaliação reservada · Canguru J · 1º–2º EM · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-j.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-p-realizador",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-1-fase-1-realizador",
+      "title": "Avaliação reservada · Mirim 1 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-mirim-1-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-1-fase-2-realizador",
+      "title": "Avaliação reservada · Mirim 1 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-mirim-1-fase-2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-2-fase-1-realizador",
+      "title": "Avaliação reservada · Mirim 2 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-mirim-2-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-2-fase-2-realizador",
+      "title": "Avaliação reservada · Mirim 2 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-mirim-2-fase-2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-1-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 1 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-1-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-1-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 1 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-1-fase-2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-2-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 2 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-2-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-2-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 2 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-2-fase-2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-realizador-base",
+      "title": "Avaliação reservada · Prova de base · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/base.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-realizador-intermediaria",
+      "title": "Avaliação reservada · Prova intermediária · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/intermediaria.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-s-realizador",
+      "title": "Avaliação reservada · Canguru S · 3º ano · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-canguru-s.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-3-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 3 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-obmep-3-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-3-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 3 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-obmep-3-fase-2.json"
+      ],
+      "items": 1
+    }
+  ],
+  "tracks": [
+    {
+      "key": "matematica-olimpica-faisca",
+      "name": "Matemática",
+      "ageBand": "faisca",
+      "audience": "kids",
+      "areaSlug": "matematica",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "matematica-olimpica-faisca"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-faisca-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-faisca-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-faisca-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-faisca-desafio-final"
+        }
+      ]
+    },
+    {
+      "key": "matematica-olimpica-explorador",
+      "name": "Matemática",
+      "ageBand": "explorador",
+      "audience": "kids",
+      "areaSlug": "matematica",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "matematica-olimpica-explorador"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-explorador-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-explorador-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-explorador-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-mirim-1-fase-1"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-mirim-1-fase-2"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-p-explorador"
+        }
+      ]
+    },
+    {
+      "key": "matematica-olimpica-construtor",
+      "name": "Matemática",
+      "ageBand": "construtor",
+      "audience": "kids",
+      "areaSlug": "matematica",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "matematica-olimpica-construtor"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-construtor-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-construtor-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-construtor-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-mirim-2-fase-1"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-mirim-2-fase-2"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-p"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-e-construtor"
+        }
+      ]
+    },
+    {
+      "key": "matematica-olimpica-inventor",
+      "name": "Matemática",
+      "ageBand": "inventor",
+      "audience": "kids",
+      "areaSlug": "matematica",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "matematica-olimpica-inventor"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-inventor-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-inventor-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-inventor-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-e"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-b-inventor"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-obmep-1-fase-1"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-obmep-1-fase-2"
+        }
+      ]
+    },
+    {
+      "key": "matematica-olimpica-arquiteto",
+      "name": "Matemática",
+      "ageBand": "arquiteto",
+      "audience": "kids",
+      "areaSlug": "matematica",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "matematica-olimpica-arquiteto"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-arquiteto-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-arquiteto-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-arquiteto-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-b"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-c"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-obmep-2-fase-1"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-obmep-2-fase-2"
+        }
+      ]
+    },
+    {
+      "key": "matematica-olimpica-visionario",
+      "name": "Matemática",
+      "ageBand": "visionario",
+      "audience": "kids",
+      "areaSlug": "matematica",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "matematica-olimpica-visionario"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-visionario-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-visionario-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-visionario-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-j"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-s"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-obmep-3-fase-1"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-obmep-3-fase-2"
+        }
+      ]
+    },
+    {
+      "key": "matematica-olimpica-realizador",
+      "name": "Matemática",
+      "ageBand": "realizador",
+      "audience": "kids",
+      "areaSlug": "matematica",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "matematica-olimpica-realizador"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-realizador-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-realizador-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-realizador-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-realizador-base"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-realizador-intermediaria"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-realizador-aberta"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-obmep-3-fase-1-realizador"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-obmep-3-fase-2-realizador"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-s-realizador"
+        }
+      ]
+    },
+    {
+      "key": "apoiar-a-preparacao-matematica",
+      "name": "Matemática · Pais e responsáveis",
+      "ageBand": null,
+      "audience": "adult",
+      "areaSlug": null,
+      "items": [
+        {
+          "kind": "course",
+          "slug": "apoiar-a-preparacao-matematica"
+        }
+      ]
+    },
+    {
+      "key": "ensinar-matematica-olimpica",
+      "name": "Matemática · Professores e educadores",
+      "ageBand": null,
+      "audience": "adult",
+      "areaSlug": null,
+      "items": [
+        {
+          "kind": "course",
+          "slug": "ensinar-matematica-olimpica"
+        }
+      ]
+    }
+  ]
+}

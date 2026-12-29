@@ -92,7 +92,7 @@ const scriptDir = import.meta.dir
 const root = resolve(scriptDir, '../../../..')
 const output = resolve(
   root,
-  'docs/aulas-interativas/faisca/cade-todo-mundo/passo-a-passo-do-projeto.pdf',
+  'docs/aulas-interativas/arquivados/cade-todo-mundo/passo-a-passo-do-projeto.pdf',
 )
 const pages = JSON.parse(
   readFileSync(resolve(scriptDir, 'caderno-conteudo.json'), 'utf8'),

@@ -1,0 +1,611 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 207,
+      "y": 137,
+      "escala": 1.11
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1653,
+      "y": 243,
+      "escala": 0.94,
+      "de": "de cada cem"
+    },
+    {
+      "id": "zappy",
+      "x": 1389,
+      "y": 181,
+      "escala": 0.75,
+      "de": {
+        "fala": "Então cinquenta",
+        "offset": -0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a turma"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-shop",
+      "id": "shop",
+      "x": 500,
+      "y": 273,
+      "escala": 2.77,
+      "ate": "dois círculos pequenos"
+    },
+    {
+      "arte": "clube-vila-jornal",
+      "id": "jornal",
+      "x": 1093,
+      "y": 223,
+      "escala": 1,
+      "ate": "dois círculos pequenos"
+    },
+    {
+      "arte": "clube-vila-anel-sinal",
+      "id": "alto",
+      "x": 763,
+      "y": 225,
+      "escala": 0.96,
+      "de": "dois círculos pequenos",
+      "ate": "de cada cem"
+    },
+    {
+      "arte": "clube-vila-anel-sinal",
+      "id": "baixo",
+      "x": 988,
+      "y": 440,
+      "escala": 0.96,
+      "de": {
+        "fala": "dois círculos pequenos",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "de cada cem"
+    },
+    {
+      "arte": "clube-vila-risco-sinal",
+      "id": "risco-sinal",
+      "x": 754,
+      "y": 220,
+      "escala": 1,
+      "de": "um risquinho",
+      "ate": "de cada cem"
+    },
+    {
+      "arte": "clube-vila-painel-cem",
+      "id": "painel-cem",
+      "x": 680,
+      "y": 153,
+      "escala": 1,
+      "de": "de cada cem"
+    },
+    {
+      "arte": "clube-vila-pincel",
+      "id": "pincel",
+      "x": 1278,
+      "y": 324,
+      "escala": 0.96,
+      "de": "painel da escola",
+      "ate": "Se a turma de Debinha"
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-0",
+      "x": 698,
+      "y": 171,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-1",
+      "x": 698,
+      "y": 223,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 0.169,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-2",
+      "x": 698,
+      "y": 275,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 0.338,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-3",
+      "x": 698,
+      "y": 327,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 0.507,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-4",
+      "x": 698,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 0.676,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-5",
+      "x": 698,
+      "y": 431,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 0.8450000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-6",
+      "x": 698,
+      "y": 483,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 1.014,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-7",
+      "x": 698,
+      "y": 535,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 1.183,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-8",
+      "x": 698,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 1.352,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "linha-9",
+      "x": 698,
+      "y": 639,
+      "escala": 1,
+      "de": {
+        "fala": "pintar todos",
+        "offset": 1.5210000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-percentual-100",
+      "id": "cheio",
+      "x": 795,
+      "y": 749,
+      "escala": 1,
+      "de": "o painel inteiro Agora",
+      "ate": "Agora a turma"
+    },
+    {
+      "arte": "clube-vila-coluna",
+      "id": "faixa-0",
+      "x": 698,
+      "y": 171,
+      "escala": 1,
+      "de": {
+        "fala": "turma pintou só",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coluna",
+      "id": "faixa-1",
+      "x": 750,
+      "y": 171,
+      "escala": 1,
+      "de": {
+        "fala": "turma pintou só",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coluna",
+      "id": "faixa-2",
+      "x": 802,
+      "y": 171,
+      "escala": 1,
+      "de": {
+        "fala": "turma pintou só",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coluna",
+      "id": "faixa-3",
+      "x": 854,
+      "y": 171,
+      "escala": 1,
+      "de": {
+        "fala": "turma pintou só",
+        "offset": 0.9299999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coluna",
+      "id": "faixa-4",
+      "x": 906,
+      "y": 171,
+      "escala": 1,
+      "de": {
+        "fala": "turma pintou só",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a turma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-percentual-50",
+      "id": "percentual-50",
+      "x": 797,
+      "y": 741,
+      "escala": 1,
+      "de": "cinquenta por cento Então",
+      "ate": "E se a turma"
+    },
+    {
+      "arte": "clube-vila-metade",
+      "id": "metade",
+      "x": 381,
+      "y": 403,
+      "escala": 0.73,
+      "de": "dois jeitos",
+      "ate": "E se a turma"
+    },
+    {
+      "arte": "clube-vila-cruz-painel",
+      "id": "cruz-painel",
+      "x": 680,
+      "y": 153,
+      "escala": 1,
+      "de": "quatro partes iguais",
+      "ate": "dão cem por cento"
+    },
+    {
+      "arte": "clube-vila-quadrante",
+      "id": "parte-pintada",
+      "x": 698,
+      "y": 171,
+      "escala": 1,
+      "de": "e pintar uma"
+    },
+    {
+      "arte": "clube-vila-percentual-25",
+      "id": "percentual-25",
+      "x": 797,
+      "y": 740,
+      "escala": 1,
+      "de": "vinte e cinco por cento Quantas",
+      "ate": {
+        "fala": "Quatro Quatro",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-quadrante",
+      "id": "pintura-2087",
+      "x": 958,
+      "y": 171,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro partes de vinte",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-quadrante",
+      "id": "pintura-1827",
+      "x": 698,
+      "y": 431,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro partes de vinte",
+        "offset": 1.01,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-quadrante",
+      "id": "pintura-2347",
+      "x": 958,
+      "y": 431,
+      "escala": 1,
+      "de": {
+        "fala": "Quatro partes de vinte",
+        "offset": 1.89,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-percentual-100",
+      "id": "uniao",
+      "x": 797,
+      "y": 740,
+      "escala": 1,
+      "de": "dão cem por cento"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "alto",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 964,
+      "centroY": 415,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "dois círculos pequenos",
+      "ate": "de cada cem",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "painel-cem",
+      "plano": "detalhe",
+      "zoom": 1.17,
+      "centroX": 957,
+      "centroY": 490,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Se a turma de Debinha",
+      "ate": {
+        "fala": "Então cinquenta",
+        "offset": -0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "painel-cem",
+      "plano": "detalhe",
+      "zoom": 1.17,
+      "centroX": 954,
+      "centroY": 490,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E se a turma",
+      "ate": "Quantas partes dessas",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.7,
+      "pose": "apresentar",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "de cada cem",
+      "pose": "apresentar",
+      "segundos": 1.7,
+      "alvo": "painel-cem"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Se a turma de Debinha",
+      "pose": "cara-curiosa",
+      "segundos": 1.49
+    },
+    {
+      "ator": "helena",
+      "em": "Quantas partes dessas",
+      "pose": "escuta",
+      "segundos": 4.84,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quatro Quatro",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-quatro",
+      "segundos": 2.86
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Quantas partes dessas",
+      "pose": "pensar",
+      "segundos": 4.84,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Quatro Quatro",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-quatro",
+      "segundos": 2.86
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Localizar um sinal comum.",
+      "ilustracao": "jornal"
+    },
+    {
+      "acao": "Completar o sinal de por cento.",
+      "ilustracao": "risco-sinal"
+    },
+    {
+      "acao": "Ver as dez fileiras.",
+      "ilustracao": "painel-cem"
+    },
+    {
+      "acao": "Pintar o painel inteiro.",
+      "ilustracao": "cheio"
+    },
+    {
+      "acao": "Pintar a metade.",
+      "ilustracao": "percentual-50"
+    },
+    {
+      "acao": "Dividir em quatro partes iguais.",
+      "ilustracao": "cruz-painel"
+    },
+    {
+      "acao": "Observar vinte e cinco quadrados.",
+      "ilustracao": "parte-pintada"
+    },
+    {
+      "acao": "Completar o inteiro.",
+      "ilustracao": "uniao"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então cinquenta por cento é a mesma coisa que metade!",
+      "tomada": "fala-zappy-exp-fin-6",
+      "retiming": [[0, 0], [2.22, 2.22], [2.53, 2.73], [2.84, 2.77], [3.19, 3.19]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "06aa0e49a9ec2919214ae86d8f33fefe2dbdbbd41e02afc4b88ddb01d3a378bc",
+    "tempos": [
+      [29.36, 29.36],
+      [29.47, 29.48],
+      [30.52, 29.56],
+      [30.64, 30.3],
+      [31.01, 31.01],
+      [46.53, 46.53],
+      [47.08, 46.88],
+      [47.45, 47.45]
+    ]
+  }
+}

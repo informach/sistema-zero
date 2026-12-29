@@ -1,0 +1,1 @@
+[engaging, conversational voice] O menor número que se divide por 4, por 5 e por 6 é 60. Devolva o 1.

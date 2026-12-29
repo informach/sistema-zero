@@ -12,6 +12,15 @@ import type {
 } from '../../domain/ports/studio-ai-account.port'
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex')
+/**
+ * Onde o OpenRouter devolve a pessoa: a Conta dos pais do Kids (até o corte do ramo dos pais) e a
+ * Conta do Família (#32). A origem continua sendo conferida em `STUDIO_AI_CALLBACK_ORIGINS`.
+ */
+const STUDIO_AI_CALLBACK_PATHS: readonly string[] = [
+  '/api/parents/openrouter/callback',
+  '/api/familia/openrouter/callback',
+]
+
 export class StudioAiAccountService {
   constructor(
     private readonly deps: {
@@ -55,7 +64,7 @@ export class StudioAiAccountService {
       !this.deps.callbackOrigins.includes(callback.origin) ||
       callback.username ||
       callback.password ||
-      callback.pathname !== '/api/parents/openrouter/callback' ||
+      !STUDIO_AI_CALLBACK_PATHS.includes(callback.pathname) ||
       callback.search ||
       callback.hash
     )

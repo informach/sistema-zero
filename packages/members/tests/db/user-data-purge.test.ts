@@ -5,14 +5,10 @@ import { PurgeUserDataService } from '../../src/application/admin/purge-user-dat
 import { InvalidStateTransitionError } from '../../src/domain/shared/errors'
 import { DrizzleCenariosRepository } from '../../src/infrastructure/persistence/drizzle/cenarios.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzlePensaProjectRepository } from '../../src/infrastructure/persistence/drizzle/pensa-project.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
-import {
-  kidsJourneyTestTarget,
-  OwnedKidsJourneyTestWork,
-  openKidsJourneyTestDatabase,
-} from './kids-journey-database'
+import { kidsJourneyTestTarget, OwnedKidsJourneyTestWork } from './kids-journey-database'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 const target = process.env.KIDS_JOURNEY_PURGE_TEST_DATABASE_URL
 if (target !== undefined) kidsJourneyTestTarget(target) // Invalid explicit targets fail, never skip/fallback.
@@ -28,16 +24,8 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     () =>
       ownedWork.track(async () => {
         // Additive real migration history in an explicit owned DB. Never DROP, FORCE or port fallback.
-        conn = await openKidsJourneyTestDatabase(target!)
-        // One initial owned reset belongs to bootstrap. Every case uses new account/profile UUIDs;
-        // all subsequent checks are owner-scoped, and no singleton/configuration is reused.
-        const tables = await conn.sql<{ name: string }[]>`
-      select format('%I.%I', schemaname, tablename) as name
-      from pg_tables where schemaname = 'members'
-    `
-        await conn.sql.unsafe(
-          `truncate table ${tables.map((table) => table.name).join(', ')} cascade`,
-        )
+        conn = await openOwnedKidsJourneyTestDatabase(target!)
+        // Every suite starts from real migration seeds in its own GUID; cases use new identities.
       }),
     60_000,
   )
@@ -73,8 +61,12 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
       (id, module_id, course_id, slug, title, created_at, updated_at)
       values (${lessonId}, ${moduleId}, ${courseId}, ${lessonId}, 'Aula', now(), now())`
     await conn.sql`insert into members.lesson_section_progress
-      (user_id, account_id, lesson_id, section_id, revision)
-      values (${profileId}, ${accountId}, ${lessonId}, ${randomUUID()}, 'revision')`
+      (user_id, account_id, lesson_id, section_id, revision, subject_kind)
+      values (${profileId}, ${accountId}, ${lessonId}, ${randomUUID()}, 'revision', 'learner_profile')`
+    // Saúde do curso (Lote 11 da melhoria do admin): quem baixou o material também sai.
+    await conn.sql`insert into members.lesson_material_downloads
+      (lesson_id, course_id, attachment_id, user_id, first_at, last_at, subject_kind)
+      values (${lessonId}, ${courseId}, ${randomUUID()}, ${profileId}, now(), now(), 'learner_profile')`
   }
 
   test('remove dados de todas as tabelas pessoais, inclusive as adicionadas recentemente', async () => {
@@ -82,23 +74,17 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     const profileId = randomUUID()
     const entitlementId = randomUUID()
 
-    const kids = new DrizzleKidsJourneyRepository(conn.db)
-    await kids.initializeSeed()
-    const preparation = (await kids.createSeedPreparation())!
-    const authOwners = [
-      { userId: profileId, accountId },
-      { userId: randomUUID(), accountId }, // A child omitted from purge.userIds is still account-owned.
-    ].sort((a, b) => a.userId.localeCompare(b.userId))
-    await kids.startSeedOwnerCapture(preparation.id, authOwners.at(-1)!.userId)
-    let authCursor: string | null = null
-    for (const owner of authOwners) {
-      await kids.appendSeedOwner({
-        preparationId: preparation.id,
-        expectedCursor: authCursor,
-        owner,
-      })
-      authCursor = owner.userId
-    }
+    // Histórico do bootstrap da Jornada Kids (saiu no lote FC2): a coorte capturada da conta também
+    // sai na purga, inclusive o filho que não veio em `userIds`.
+    const preparationId = randomUUID()
+    await conn.sql`insert into members.kids_journey_preparations
+      (id, expected_version, source_policy, candidate_policy, draft_hash, catalog_hash, catalog,
+       origin, actor_kind, capture_stage, status, reason, created_at, updated_at)
+      values (${preparationId}, 0, '{}'::jsonb, '{}'::jsonb, repeat('a',64), repeat('b',64),
+        '[]'::jsonb, 'seed', 'system', 'auth', 'capturing', 'Carga inicial', now(), now())`
+    for (const userId of [profileId, randomUUID()])
+      await conn.sql`insert into members.kids_journey_preparation_owners(preparation_id, user_id, account_id)
+        values (${preparationId}, ${userId}, ${accountId})`
     await addEntitlement(accountId, entitlementId)
     await conn.sql`insert into members.pinta_causal_units(user_id,account_id,audience,op_id,intent_hash,state,expires_at)
       values(${profileId},${accountId},'kids',${randomUUID()},repeat('1',64),'reserved',now())`
@@ -119,6 +105,10 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     await conn.sql`insert into members.ai_usage_daily (account_id, day, feature) values (${accountId}, '2026-07-24', 'pensa-chat')`
     await conn.sql`insert into members.parent_reports_sent (account_id, week_key, sent_at) values (${accountId}, 'w:2026-07-20', now())`
     await conn.sql`insert into members.parent_report_prefs (account_id, updated_at) values (${accountId}, now())`
+    // Famílias e Escolas: as chaves dos pais (lote 2) e o tempo de uso (lote 4).
+    await conn.sql`insert into members.parent_controls (user_id, account_id, updated_by, updated_at) values (${profileId}, ${accountId}, ${accountId}, now())`
+    await conn.sql`insert into members.usage_time_days (user_id, account_id, day, seconds, updated_at) values (${profileId}, ${accountId}, '2026-11-28', 600, now())`
+    await conn.sql`insert into members.usage_time_clocks (user_id, account_id, last_beat_at, updated_at) values (${profileId}, ${accountId}, now(), now())`
     await conn.sql`insert into members.renewal_reminders_sent (entitlement_id, expires_on) values (${entitlementId}, '2026-08-01')`
     // Jornada adulta da conta: capacidades congeladas e o piso da etapa (0138).
     await conn.sql`insert into members.adult_journey_grants (user_id, capability, policy_version, granted_at)
@@ -161,9 +151,13 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
       'ai_usage_daily',
       'parent_reports_sent',
       'parent_report_prefs',
+      'parent_controls',
+      'usage_time_days',
+      'usage_time_clocks',
       'renewal_reminders_sent',
       'adult_journey_grants',
       'adult_journey_reached',
+      'lesson_material_downloads',
     ]
     for (const table of tables) {
       const rows = await conn.sql.unsafe<{ count: number }[]>(

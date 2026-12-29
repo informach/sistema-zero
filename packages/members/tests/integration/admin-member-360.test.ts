@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ListMemberCertificatesService } from '../../src/application/list-member-certificates/list-member-certificates.service'
+import { ListMemberRatingsService } from '../../src/application/list-member-ratings/list-member-ratings.service'
 import type { CertificateRecord } from '../../src/domain/certificate/certificate'
 import { buildApp, seedSampleCourse } from '../helpers'
 
@@ -10,7 +12,7 @@ const get = (app: App, path: string, headers: Record<string, string> = {}) =>
   app.handle(new Request(`http://localhost${path}`, { headers }))
 
 describe('Members HTTP — admin: gamificação do aluno (ficha 360)', () => {
-  test('perfil Kids admitido sem atividade → zeros + nível noob + catálogo de badges', async () => {
+  test('perfil Kids admitido sem atividade → zeros, sem posto, e o catálogo de badges', async () => {
     const { app, gamification, kidsJourneySnapshots } = buildApp()
     // Admission has a canonical owner even before the first XP activity; account != profile.
     kidsJourneySnapshots.owners.set(A, '22222222-2222-4222-8222-222222222222')
@@ -19,7 +21,8 @@ describe('Members HTTP — admin: gamificação do aluno (ficha 360)', () => {
     expect(res.status).toBe(200)
     const body = await readJson(res)
     expect(body.xp).toBe(0)
-    expect(body.level.slug).toBe('noob')
+    // Lote FK: o posto da Jornada saiu da ficha.
+    expect(body).not.toHaveProperty('level')
     expect(body.coins.balance).toBe(0)
     expect(Array.isArray(body.badges)).toBe(true)
     // Visão admin: nunca marca passe de equipe (estado REAL do aluno).
@@ -71,11 +74,25 @@ describe('Members HTTP — admin: linha do tempo de atividade', () => {
     )
 
     // 5 eventos em datas crescentes (o mais novo deve vir primeiro).
-    await positions.upsert(A, lesson, course, 30, new Date('2026-06-01T00:00:00.000Z'))
-    await progress.markComplete(A, lesson, course, new Date('2026-06-02T00:00:00.000Z'))
+    await positions.upsert(
+      A,
+      lesson,
+      course,
+      30,
+      new Date('2026-06-01T00:00:00.000Z'),
+      'adult_account',
+    )
+    await progress.markComplete(
+      A,
+      lesson,
+      course,
+      new Date('2026-06-02T00:00:00.000Z'),
+      'adult_account',
+    )
     await quizAttempts.save({
       id: randomUUID(),
       userId: A,
+      subjectKind: 'adult_account' as const,
       accountId: A,
       lessonId: lesson,
       blockId: studioBlock,
@@ -88,6 +105,7 @@ describe('Members HTTP — admin: linha do tempo de atividade', () => {
     await studioSubmissions.upsert({
       id: randomUUID(),
       userId: A,
+      subjectKind: 'adult_account' as const,
       accountId: A,
       blockId: studioBlock,
       lessonId: lesson,
@@ -99,6 +117,7 @@ describe('Members HTTP — admin: linha do tempo de atividade', () => {
     await studioSubmissions.upsert({
       id: randomUUID(),
       userId: A,
+      subjectKind: 'adult_account' as const,
       accountId: A,
       blockId: pintaBlock,
       lessonId: lesson,
@@ -157,7 +176,7 @@ describe('Members HTTP — admin: certificados e classificações', () => {
   }
 
   test('certificados: inclui revogado, mais recente primeiro', async () => {
-    const { app, certificates } = buildApp()
+    const { app, certificates, courses } = buildApp()
     await certificates.insertIfAbsent(
       cert({ courseTitle: 'Antigo', issuedAt: new Date('2026-06-01T00:00:00.000Z') }),
     )
@@ -169,25 +188,28 @@ describe('Members HTTP — admin: certificados e classificações', () => {
         workloadHours: null,
       }),
     )
-    const body = await readJson(await get(app, `/members/admin/members/${A}/certificates`))
+    expect((await get(app, `/members/admin/members/${A}/certificates`)).status).toBe(404)
+    // Projeção histórica sem endpoint em produção.
+    const body = await new ListMemberCertificatesService(certificates, courses).execute(A)
     expect(body.certificates.map((c: { courseTitle: string }) => c.courseTitle)).toEqual([
       'Novo',
       'Antigo',
     ])
-    expect(body.certificates[0].revokedAt).not.toBeNull()
+    expect(body.certificates[0]?.revokedAt).not.toBeNull()
   })
 
   test('classificações: nota volta como 1–5 (ratingHalf÷2)', async () => {
-    const { app, ratings } = buildApp()
+    const { app, ratings, courses } = buildApp()
     await ratings.upsert(
       A,
       randomUUID(),
       { ratingHalf: 9, comment: 'bom', feedbackAnswers: null },
       new Date('2026-06-01T00:00:00.000Z'),
     )
-    const body = await readJson(await get(app, `/members/admin/members/${A}/ratings`))
+    expect((await get(app, `/members/admin/members/${A}/ratings`)).status).toBe(404)
+    const body = await new ListMemberRatingsService(ratings, courses).execute(A)
     expect(body.ratings).toHaveLength(1)
-    expect(body.ratings[0].rating).toBe(4.5)
-    expect(body.ratings[0].comment).toBe('bom')
+    expect(body.ratings[0]?.rating).toBe(4.5)
+    expect(body.ratings[0]?.comment).toBe('bom')
   })
 })

@@ -1,0 +1,37 @@
+[
+  {
+    "faixa": "faisca",
+    "textosUnicos": 132,
+    "estado": "aguarda-geracao-escuta-e-registro-no-dicionario-nativo"
+  },
+  {
+    "faixa": "explorador",
+    "textosUnicos": 361,
+    "estado": "aguarda-geracao-escuta-e-registro-no-dicionario-nativo"
+  },
+  {
+    "faixa": "construtor",
+    "textosUnicos": 536,
+    "estado": "aguarda-geracao-escuta-e-registro-no-dicionario-nativo"
+  },
+  {
+    "faixa": "inventor",
+    "textosUnicos": 698,
+    "estado": "aguarda-geracao-escuta-e-registro-no-dicionario-nativo"
+  },
+  {
+    "faixa": "arquiteto",
+    "textosUnicos": 796,
+    "estado": "aguarda-geracao-escuta-e-registro-no-dicionario-nativo"
+  },
+  {
+    "faixa": "visionario",
+    "textosUnicos": 867,
+    "estado": "aguarda-geracao-escuta-e-registro-no-dicionario-nativo"
+  },
+  {
+    "faixa": "realizador",
+    "textosUnicos": 993,
+    "estado": "aguarda-geracao-escuta-e-registro-no-dicionario-nativo"
+  }
+]

@@ -59,7 +59,7 @@ export type { StudioProPlatformFiles, StudioProVerifiedPlatformFiles } from './p
  * Platform files: path → accepted SHA-256 digests. A revision file whose digest is listed for its
  * own path stays in the revision (and in its hash) but outside the author's source budget; any
  * other content at that path is the author's and counts as usual. A JavaScript revision accepts the
- * published 2D engine copies (`STUDIO_PRO_PLATFORM_FILES`) on every host, the HTTP boundary
+ * published 2D and 3D engine copies (`STUDIO_PRO_PLATFORM_FILES`) on every host, the HTTP boundary
  * (`parseStudioProRevision`) and every server included, so the client and the servers agree.
  */
 export interface StudioProRevisionOptions {

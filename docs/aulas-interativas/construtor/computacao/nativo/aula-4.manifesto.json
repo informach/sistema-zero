@@ -1,0 +1,167 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-4",
+  "title": "A porta dos sensores",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O colete e o adulto\n\nUsar E, OU e NÃO para prever o estado de uma porta em casos diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Casaco, boné e o NÃO\n\nUsar E, OU e NÃO para prever o estado de uma porta em casos diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Com E, as duas condições precisam valer ao mesmo tempo, como o colete e o adulto para entrar no barco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Decida o que a porta faz em cada caso. Ela só abre com sol E solo seco.",
+                "hints": [
+                  "Compare os dois sinais da primeira linha.",
+                  "Nas outras linhas, qual sinal está faltando?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "e",
+                  "historia": "No lago da reserva, a regra é clara: a turma só entra no barco com colete salva-vidas E com um adulto junto. Repare no E: ele junta duas condições, e as duas precisam valer ao mesmo tempo. “Já estou de colete, posso entrar no barco?” E eu estou ao lado dela. Joinha para cima se ela pode entrar, joinha para baixo se não pode. Pode, sim: as duas condições valem. Agora eu continuo junto, mas ela tirou o colete e deixou no banco. E agora? Não pode, porque falta o colete, mesmo com o adulto do lado. Com o E, basta faltar uma condição para a resposta virar não. Agora pense: de quantos jeitos diferentes dá para combinar colete e adulto, e em quantos a Debinha entra no barco? São quatro combinações. Só dá para entrar com o colete e o adulto juntos.",
+                  "titulo": "O colete e o adulto",
+                  "quadro": "Cada linha é um novo teste.",
+                  "grupos": [
+                    {
+                      "nome": "Sol e solo seco",
+                      "opcoes": ["Fecha", "Abre"]
+                    },
+                    {
+                      "nome": "Sol e solo úmido",
+                      "opcoes": ["Fecha", "Abre"]
+                    },
+                    {
+                      "nome": "Sombra e solo seco",
+                      "opcoes": ["Fecha", "Abre"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "e",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "Leia a primeira linha: os dois sinais que a regra pede estão lá?",
+                  "tente": "A primeira linha está certa. Agora a linha marcada: falta algum sinal?",
+                  "explanation": "Só a primeira linha reuniu sol e solo seco ao mesmo tempo."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Com OU, basta uma condição valer, e as duas juntas também valem. O NÃO vira a condição do avesso, como na regra do boné do Dedé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ative o alerta se há vento OU se NÃO há luz.",
+                "hints": [
+                  "Leia a regra em duas partes: o vento e o escuro. Cada uma sozinha basta?",
+                  "Escuro quer dizer sem luz. E quando as duas partes valem juntas?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "ou",
+                  "historia": "Na varanda, o Dedé tem uma regra para o casaco: ele leva o casaco se estiver frio OU se estiver chovendo. O OU é mais generoso que o E: basta uma das condições valer. “E se estiver frio e chovendo, ele leva dois casacos?” Um só, Zappy! Quando as duas valem juntas, o OU também aceita. Agora conheça a palavrinha NÃO: ela vira a condição do avesso, e chovendo vira não chovendo. Imagine uma regra nova: o Dedé leva o boné se estiver sol OU se NÃO estiver ventando. Hoje está nublado e sem vento. Ele leva o boné? Faça o joinha. Leva, sim: não tem sol, mas também não tem vento, e o NÃO faz essa parte valer. E num dia nublado e com muito vento, ele leva? Explique com as suas palavras. Agora é a sua vez: abra a porta da irrigação só no caso certo e, depois, decida quando o alerta da equipe toca.",
+                  "titulo": "Casaco, boné e o NÃO",
+                  "quadro": "Compare os quatro casos de vento e luz.",
+                  "grupos": [
+                    {
+                      "nome": "Vento e luz",
+                      "opcoes": ["Silêncio", "Alerta"]
+                    },
+                    {
+                      "nome": "Sem vento e com luz",
+                      "opcoes": ["Silêncio", "Alerta"]
+                    },
+                    {
+                      "nome": "Vento e escuro",
+                      "opcoes": ["Silêncio", "Alerta"]
+                    },
+                    {
+                      "nome": "Sem vento e no escuro",
+                      "opcoes": ["Silêncio", "Alerta"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "ou",
+                  "planos": [[1, 0, 1, 1]],
+                  "ajuste": "Olhe a primeira linha: há vento? O que a regra diz quando há vento?",
+                  "tente": "A primeira linha está certa. Na linha marcada, confira: há vento? Há luz?",
+                  "explanation": "O alerta ficou quieto só quando havia luz e não havia vento."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O colete e o adulto",
+      "objective": "Usar E, OU e NÃO para prever o estado de uma porta em casos diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Casaco, boné e o NÃO",
+      "objective": "Usar E, OU e NÃO para prever o estado de uma porta em casos diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Usar E, OU e NÃO para prever o estado de uma porta em casos diferentes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

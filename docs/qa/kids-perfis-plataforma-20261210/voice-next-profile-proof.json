@@ -1,0 +1,35 @@
+{
+  "kind": "voice-next-client-graph-proof",
+  "sourceRun": 48707867488,
+  "baseline": "4b66a87166f8e11069a8c949c3b3387612d34de0",
+  "candidate": "0a36c0e933f4bb854d7dcd91711d8cbd6d7143d8",
+  "scope": "Separate CPU/resource profile: one cold Faisca Criar page per version, not the 48-row latency comparison. Decoded JS bytes through a TLS proxy; not Railway compressed transfer.",
+  "eagerVoiceComponent": {
+    "id": 389614,
+    "asyncBefore": false,
+    "asyncAfter": false
+  },
+  "heavySceneChunk": {
+    "path": "/_next/static/chunks/3mec-58jii0fp.js",
+    "decodedBytesBefore": 537169,
+    "requestedBefore": true,
+    "requestedAfter": false,
+    "listedByVoiceClientBefore": true,
+    "listedByVoiceClientAfter": false
+  },
+  "decodedJavaScriptBytes": {
+    "before": 1486067,
+    "after": 950607,
+    "reduction": 535460
+  },
+  "largestCandidateChunkBytes": 270072,
+  "manifestHashes": {
+    "before": "947d2a31ee49a374c1449426b22d4e5beffa0c39da0d6a9fb6d69679357fc54f",
+    "after": "3e2d161d91e9b2560d3993622798f52b97165e9b28ee57795be16b16bab4e568"
+  },
+  "cpuProfileHashes": {
+    "before": "6e522bc199b6008c640f81c86d5ea10233c4657a9ce143c0771e14692496d642",
+    "after": "53768156e46434e5bb3befc8f5ee822c82a8dd246c15dbe84ca9239819903cb9"
+  },
+  "verdict": "Excess initial scene dependency removed; voice remains an eager client. See separate matched latency data and CI gates."
+}

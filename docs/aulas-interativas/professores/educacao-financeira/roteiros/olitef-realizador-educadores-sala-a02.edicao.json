@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a02",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a02",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a02",
+          "personagem": "Dedé",
+          "falaPrincipal": "Se a gente não comprar hoje, perde a promoção, professor!",
+          "falaPersonagem": "Se a gente não comprar hoje, perde a promoção, professor!",
+          "ancoraAntes": "O Dedé já estava convencido.",
+          "ancoraDepois": "Esta aula tem duas ideias que a turma confunde.",
+          "ocorrencia": 1,
+          "tags": ["[excited]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { resolveConversationQuery } from '@/server/conversation-identities'
 import { forwardUpstream } from '@/server/forward'
-import { resolveStudentQuery } from '@/server/studio-submissions'
 import { markAllTeacherThreadsRead } from '@/server/teacher-threads'
 
 const scopeSchema = z
@@ -15,6 +15,7 @@ const scopeSchema = z
         'mural_publication',
         'lesson_section',
         'pinta_recovery',
+        'workshop_occurrence',
       ])
       .optional(),
     courseId: z.uuid().optional(),
@@ -32,11 +33,27 @@ export async function POST(req: Request) {
       { status: 400 },
     )
   const { userId, q, ...scope } = parsed.data
-  const { userIds: queried } = userId ? { userIds: [userId] } : await resolveStudentQuery(q)
-  if (queried?.length === 0) return NextResponse.json({ updated: 0 })
-  const { status, body } = await markAllTeacherThreadsRead({
-    ...scope,
-    userIds: queried ?? undefined,
-  })
-  return forwardUpstream({ status, body })
+  try {
+    const { subjects } = userId
+      ? { subjects: null }
+      : await resolveConversationQuery(q, scope.audience)
+    if (subjects?.length === 0) return NextResponse.json({ updated: 0 })
+    return forwardUpstream(
+      await markAllTeacherThreadsRead({
+        ...scope,
+        subjectId: userId,
+        subjects: subjects ?? undefined,
+      }),
+    )
+  } catch {
+    return NextResponse.json(
+      {
+        error: {
+          code: 'DIRECTORY_UNAVAILABLE',
+          message: 'Não foi possível pesquisar os aprendizes agora.',
+        },
+      },
+      { status: 503 },
+    )
+  }
 }

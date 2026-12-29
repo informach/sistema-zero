@@ -16,6 +16,7 @@ import { htmlBlockToIR } from '../codecs/web/htmlBlockToIR'
 import { nativeSoundBlockToIR } from '../codecs/web/nativeSoundBlockCodec'
 import { webCodecForBlockType } from '../codecs/web/registry'
 import { requiredRuntimeExtensions } from '../ir/runtimeDependencies'
+import { cenaBlockToIR } from '../official-extensions/cena-viva/codec'
 import {
   gameTwoDActionBlockExpression,
   gameTwoDActionBlockToIR,
@@ -49,6 +50,11 @@ import {
   gameRulesBlockExpression,
   gameRulesBlockToIR,
 } from '../official-extensions/game3dRules/codec'
+import {
+  multiplayerBlockExpression,
+  multiplayerBlockToIR,
+} from '../official-extensions/multiplayer/classicCodec'
+import * as Jt from '../official-extensions/training-game/codec'
 import { world3DNewBlockToIR } from '../official-extensions/world-3d/worldCodec'
 import { resolveCanvas3DAddonImports } from '../three/canvas3dAddons'
 import { isFullscreenGame3DKit } from '../three/fullscreenKits'
@@ -61,7 +67,10 @@ import {
   FRAME_STRUCTURE,
 } from './blockContracts'
 import { getSuperName } from './blocks/extendsMutator'
+import { GAP_BLOCK_TYPE } from './blocks/gap'
 import { getParamNames } from './blocks/paramsMutator'
+import { collectExtensionRoots } from './extensionAreas'
+import { extensionWorkspaceData, storeExtensionWorkspaceData } from './extensionWorkspaceStore'
 
 export { SHADOW_PRESETS } from '../codecs/web/cssBlockToIR'
 /** Tipos das seis Áreas do projeto. */
@@ -94,7 +103,10 @@ function resolveCanvas3DAddonStatements(statements: JSStatement[]): JSStatement[
  *
  * Blocos não-reconhecidos DENTRO de um frame viram "modo avançado" (nada se perde).
  */
-export function buildIRFromWorkspace(workspace: Blockly.Workspace): SZIRV2 {
+export function buildIRFromWorkspace(
+  workspace: Blockly.Workspace,
+  onExtensionDataSettled?: () => void,
+): SZIRV2 {
   const ir: SZIRV2 = {
     version: 2,
     html: [],
@@ -122,6 +134,20 @@ export function buildIRFromWorkspace(workspace: Blockly.Workspace): SZIRV2 {
   if (events) ir.behavior.events.push(...getStatementChildren(events, 'CHILDREN', seen))
   const loops = firstOf(FRAME_LOOPS)
   if (loops) ir.behavior.loops.push(...getStatementChildren(loops, 'CHILDREN', seen))
+  // Raízes de extensão (áreas do Jogo de Treino, chapéus da Cena Viva): UM statement em "start".
+  ir.behavior.start.push(
+    ...collectExtensionRoots(tops, {
+      areaChildren: (frame) => getStatementChildren(frame, 'CHILDREN', seen),
+      hatFields: namedFieldValues,
+      hatBody: (hat) => statementChain(hat.getNextBlock(), seen),
+      extensionData: (set) => set.data && extensionWorkspaceData(workspace, set.data.key),
+      settleData: (set, data) => {
+        if (!set.data) return
+        storeExtensionWorkspaceData(workspace, set.data.key, data)
+        onExtensionDataSettled?.()
+      },
+    }),
+  )
 
   // ⚠️ A chave só entra quando há molde: sem ela, um projeto que nunca usou a
   // área tem a IR com a forma EXATA de antes de a área existir.
@@ -185,6 +211,17 @@ type RoutedNode =
   | { kind: 'css'; value: CSSEntry }
   | { kind: 'js'; value: JSStatement }
 
+/** Os campos nomeados de um bloco (os de um chapéu de extensão viram parte do programa). */
+function namedFieldValues(block: Blockly.Block): Record<string, string> {
+  return Object.fromEntries(
+    block.inputList.flatMap((input) =>
+      input.fieldRow.flatMap((field) =>
+        field.name ? [[field.name, String(field.getValue() ?? '')] as const] : [],
+      ),
+    ),
+  )
+}
+
 function f(block: Blockly.Block, name: string): string {
   return String(block.getFieldValue(name) ?? '')
 }
@@ -245,10 +282,13 @@ function getStatementChildren(
   name: string,
   seen: Set<string>,
 ): JSStatement[] {
-  const input = block.getInputTargetBlock(name)
-  if (!input) return []
+  return statementChain(block.getInputTargetBlock(name), seen)
+}
+
+/** Os statements de uma pilha, a partir do primeiro bloco (o de um encaixe ou o de baixo). */
+function statementChain(first: Blockly.Block | null, seen: Set<string>): JSStatement[] {
   const out: JSStatement[] = []
-  let cur: Blockly.Block | null = input
+  let cur: Blockly.Block | null = first
   while (cur) {
     if (cur.isInsertionMarker()) {
       cur = cur.getNextBlock()
@@ -332,6 +372,8 @@ function blockToExpr(block: Blockly.Block | null): JSExpr | null {
 }
 
 function blockToExprInner(block: Blockly.Block): JSExpr | null {
+  // A lacuna "?" (blocks/gap.ts) é o "nada": roda, mas nunca é resposta certa.
+  if (block.type === GAP_BLOCK_TYPE) return { type: 'null' }
   const actionExpression = gameTwoDActionBlockExpression(block, f)
   if (actionExpression) return actionExpression
   const textExpression = textSpriteBlockExpression(block, f, exprInput)
@@ -340,8 +382,15 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
   if (classicExpression) return classicExpression
   const platformExpression = platformGameThreeDBlockExpression(block, f)
   if (platformExpression) return platformExpression
-  const rulesExpression = gameRulesBlockExpression(block, f, exprInput)
+  const rulesExpression =
+    Jt.trainingBlockExpression(block, { field: f, expression: exprInput }) ??
+    gameRulesBlockExpression(block, f, exprInput)
   if (rulesExpression) return rulesExpression
+  const multiplayerExpression = multiplayerBlockExpression(block, {
+    field: f,
+    expression: exprInput,
+  })
+  if (multiplayerExpression) return multiplayerExpression
   const gameplayExpression = gameKit3DGameplayBlockExpression(block, f, exprInput)
   if (gameplayExpression) return gameplayExpression
   const webCodec = webCodecForBlockType(block.type)
@@ -1119,11 +1168,17 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
     })
     if (programmingStatement !== PROGRAMMING_CODEC_UNHANDLED) return programmingStatement
   }
-  const rules = gameRulesBlockToIR(block, {
+  const extensionTools = {
     field: f,
     expression: exprInput,
-    statements: (candidate, name) => getStatementChildren(candidate, name, seen),
-  })
+    statements: (candidate: Blockly.Block, name: string) =>
+      getStatementChildren(candidate, name, seen),
+  }
+  const training =
+    Jt.trainingBlockToIR(block, extensionTools) ?? cenaBlockToIR(block, extensionTools)
+  if (training) return { kind: 'js', value: training }
+  const rules =
+    gameRulesBlockToIR(block, extensionTools) ?? multiplayerBlockToIR(block, extensionTools)
   if (rules) {
     seen.add(rules.extensionId)
     return { kind: 'js', value: rules.statement }

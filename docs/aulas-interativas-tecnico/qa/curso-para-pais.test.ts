@@ -13,7 +13,7 @@ import { PASTA_CURSOS } from './caminhos'
 
 const PASTA_PAIS = resolve(PASTA_CURSOS, 'pais')
 const cursos = readdirSync(PASTA_PAIS, { withFileTypes: true })
-  .filter((entrada) => entrada.isDirectory())
+  .filter((entrada) => entrada.isDirectory() && entrada.name !== 'bibliotecas')
   .map((entrada) => entrada.name)
 
 /** Cursos apresentados pela Vivianne Lima, psicóloga da Laopa. */
@@ -38,24 +38,52 @@ type Manifesto = {
 
 describe.each(cursos)('curso para pais %s', (curso) => {
   const pasta = resolve(PASTA_PAIS, curso)
-  const arquivos = readdirSync(pasta)
-  const manifestos = arquivos.filter((nome) => nome.endsWith('.manifesto.json')).sort()
+  const pacotePath = resolve(pasta, 'nativo/curso.json')
+  const pacote = existsSync(pacotePath)
+    ? (JSON.parse(readFileSync(pacotePath, 'utf8')) as {
+        courseSlug: string
+        learner: string
+        lessonFiles: string[]
+      })
+    : null
+  const pastaManifestos = pacote ? resolve(pasta, 'nativo') : pasta
+  const arquivos = readdirSync(pasta, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name)
+    .concat(
+      pacote
+        ? readdirSync(resolve(pasta, 'roteiros'))
+            .filter((nome) => /\.(roteiro\.md|elevenlabs\.txt)$/.test(nome))
+            .map((nome) => `roteiros/${nome}`)
+        : [],
+    )
+  const manifestos = readdirSync(pastaManifestos)
+    .filter((nome) => nome.endsWith('.manifesto.json'))
+    .sort()
 
   const conteudoDaApostila = resolve(import.meta.dir, `../recursos/${curso}/caderno-conteudo.json`)
 
   // A apostila pode vir numa segunda etapa: ela é cobrada quando o conteúdo dela já existe.
   test('tem aulas, módulos, fontes e, quando há conteúdo de apostila, o PDF', () => {
     expect(manifestos.length).toBeGreaterThan(0)
-    const obrigatorios = ['README.md', 'modulos.md', 'fontes.md']
+    const obrigatorios = ['README.md', pacote ? 'nativo/modulos.md' : 'modulos.md', 'fontes.md']
     if (existsSync(conteudoDaApostila)) obrigatorios.push('apostila.pdf')
     for (const nome of obrigatorios) expect(existsSync(resolve(pasta, nome))).toBe(true)
+    if (pacote) {
+      expect(pacote.learner).toBe('parents')
+      expect([...pacote.lessonFiles].sort()).toEqual(manifestos)
+    }
   })
 
   test.each(manifestos)('%s passa no validador do core', (nome) => {
-    const manifesto = JSON.parse(readFileSync(resolve(pasta, nome), 'utf8')) as Manifesto
+    const manifesto = JSON.parse(readFileSync(resolve(pastaManifestos, nome), 'utf8')) as Manifesto
     expect(isLearningManifest(manifesto)).toBe(true)
-    expect(manifesto.courseSlug).toBe(curso)
-    expect(nome).toBe(`${manifesto.lessonSlug}.manifesto.json`)
+    expect(manifesto.courseSlug).toBe(pacote?.courseSlug ?? curso)
+    // O arquivo do simulado identifica a formação. O identificador da aula
+    // termina em -simulado-final, como nos demais simulados para adultos.
+    const base = nome.replace('.manifesto.json', '')
+    const sufixo = base === 'simulado-final-formacao' ? 'simulado-final' : base
+    expect(manifesto.lessonSlug).toBe(pacote ? `${pacote.courseSlug}-${sufixo}` : base)
     for (const secao of manifesto.sections) {
       expect(isSectionCompletion(secao.completion)).toBe(true)
       expect(secao.workspaceKey).toBeNull()
@@ -67,7 +95,7 @@ describe.each(cursos)('curso para pais %s', (curso) => {
   })
 
   test.each(manifestos)('%s não usa Estúdio nem Pinta (régua de publicação)', (nome) => {
-    const manifesto = JSON.parse(readFileSync(resolve(pasta, nome), 'utf8')) as Manifesto
+    const manifesto = JSON.parse(readFileSync(resolve(pastaManifestos, nome), 'utf8')) as Manifesto
     const blocos = manifesto.blocks
       .filter((bloco) => bloco.content)
       .map((bloco) => ({ id: bloco.key, content: { kind: String(bloco.content?.kind) } }))
@@ -102,7 +130,11 @@ describe.each(cursos)('curso para pais %s', (curso) => {
   test('o que os pais leem não cita outra autora nem a palestra de origem', () => {
     const textoDoCurso = arquivos
       .filter((n) => /\.(roteiro\.md|manifesto\.json)$/.test(n) || /-aula-\d+\.md$/.test(n))
-      .concat(['README.md', 'modulos.md'])
+      .concat([
+        'README.md',
+        pacote ? 'nativo/modulos.md' : 'modulos.md',
+        ...manifestos.map((nome) => (pacote ? `nativo/${nome}` : nome)),
+      ])
       .map((nome) => ({ nome, texto: readFileSync(resolve(pasta, nome), 'utf8') }))
     if (existsSync(conteudoDaApostila))
       textoDoCurso.push({
@@ -126,40 +158,33 @@ describe.each(cursos)('curso para pais %s', (curso) => {
   })
 })
 
-describe('Aula 7: jornada autenticada e identidade infantil', () => {
+describe('Aula 8 do Vilão encerra a aprendizagem em família', () => {
   const pasta = resolve(PASTA_PAIS, 'transformando-o-vilao-em-aliado')
-  const base = 'transformando-o-vilao-em-aliado-aula-7'
+  const base = 'transformando-o-vilao-em-aliado-aula-8'
   const manifesto = JSON.parse(
     readFileSync(resolve(pasta, `${base}.manifesto.json`), 'utf8'),
   ) as Manifesto
   const fala = readFileSync(resolve(pasta, `${base}.elevenlabs.txt`), 'utf8')
 
-  test('benefício nativo independe de campanha e não é requisito para concluir a aula', () => {
-    const presente = manifesto.blocks.find((bloco) => bloco.key === 'presente')
-    expect(presente?.content?.kind).toBe('gift')
-    expect(presente?.content?.benefitCode).toBe('vilao-em-aliado-cade')
-    expect(presente?.content).not.toHaveProperty('campaignCode')
-    for (const secao of manifesto.sections) {
-      expect((secao.completion as { blockIds: string[] }).blockIds).not.toContain('presente')
-    }
+  test('conclusão com certificado e sem resgate comercial', () => {
+    expect(manifesto.blocks.some((b) => b.content?.kind === 'gift')).toBe(false)
+    const certificate = manifesto.blocks.find((b) => b.content?.kind === 'certificate')
+    expect(certificate?.key).toBe('certificado')
+    const last = manifesto.sections.at(-1)?.completion as { blockIds: string[] }
+    expect(last.blockIds).toContain('certificado')
     expect(manifesto.blocks.filter((bloco) => bloco.plannedVideo)).toHaveLength(3)
   })
 
-  test('fala orienta ativação na conta, identidade e aparelho sem novo cadastro do responsável', () => {
-    for (const trecho of [
-      'Ativar meu presente',
-      'conta com que você já está logado',
-      'Editar perfil',
-      'apelido público',
-      'nome completo',
-      'Autorizar aparelho',
-    ]) {
-      expect(fala).toContain(trecho)
-    }
-    expect(fala).not.toMatch(/outra aba|preencha.*e-mail|informe.*mesmo e-mail/i)
-    expect(fala).toContain('A gente não guarda a gravação na plataforma')
-    expect(fala).toContain('se você autorizar')
-    expect(fala).toContain('idade recomendada')
-    expect(fala).toMatch(/perfil (?:de |de uma |para uma )criança/)
+  test('a criação cabe no papel e antecede o plano da família', () => {
+    const jogo = readFileSync(
+      resolve(pasta, 'transformando-o-vilao-em-aliado-aula-7.elevenlabs.txt'),
+      'utf8',
+    )
+    expect(jogo).toContain('quatro cartas')
+    expect(jogo).toContain('O esconderijo do filhote')
+    expect(jogo).not.toContain('certificado')
+    expect(fala).toContain('Meu combinado da semana')
+    expect(fala).toContain('emitir o seu certificado')
+    expect(fala).not.toMatch(/ativar|presente|resgatar|assinar/i)
   })
 })

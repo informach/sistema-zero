@@ -16,11 +16,11 @@ import { criarManifesto } from './gerar-manifesto'
 const manifesto = criarManifesto()
 const raiz = new URL('../../aulas-interativas/', import.meta.url)
 /** Só a trilha do Faísca: a sua ilha abre no primeiro posto, sem extra nem Poder. */
-const TRILHA_DO_FAISCA = ['faisca/desafio-primeiro-jogo', 'faisca/o-jardim-secreto']
+const TRILHA_DO_FAISCA = ['arquivados/desafio-primeiro-jogo', 'arquivados/o-jardim-secreto']
 const blocosDaTrilha = new Set(
   TRILHA_DO_FAISCA.flatMap((curso) => {
     const dados = JSON.parse(readFileSync(new URL(`${curso}/blocos.json`, raiz), 'utf8'))
-    return dados.blocks ?? dados['2d']
+    return dados.allowBlocks ?? dados.blocks ?? dados['2d']
   }),
 )
 function tipos(value: unknown): string[] {

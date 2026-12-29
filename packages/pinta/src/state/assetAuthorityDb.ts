@@ -1,5 +1,6 @@
 import type { UseStore } from 'idb-keyval'
 import { isLocalAssetInventoryKey } from './assetAuthorityKeys'
+import { decodeCausalBlobs, encodeCausalBlobs } from './causalBlobStorage'
 import {
   type LocalStorageCodec,
   localDenseStorageCodec,
@@ -88,7 +89,7 @@ function transactAssetRecords<T>(
             const before = new Map(records)
             result = plan(records)
             const writes = planLocalStorageWrites(before, records, physical, codec)
-            for (const [key, value] of writes.puts) store.put(value, key)
+            for (const [key, value] of writes.puts) store.put(encodeCausalBlobs(key, value), key)
             for (const key of writes.deletes) store.delete(key)
           } catch (error) {
             abort(error)
@@ -154,7 +155,7 @@ function transactAssetRecords<T>(
             visited.add(key)
             const request = store.get(key)
             request.onsuccess = () => {
-              records.set(key, request.result)
+              records.set(key, decodeCausalBlobs(key, request.result))
               if (codec) physical.set(key, request.result)
               if (--pending === 0) step()
             }

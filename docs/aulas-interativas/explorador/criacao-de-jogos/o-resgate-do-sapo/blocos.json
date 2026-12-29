@@ -1,0 +1,14 @@
+{
+  "2d": [
+    "sz_cv_cara",
+    "sz_cv_enviar_sinal",
+    "sz_cv_ir_ate",
+    "sz_cv_mudar_cena",
+    "sz_cv_pular",
+    "sz_cv_som",
+    "sz_frame_cv_cena",
+    "sz_frame_cv_encostar",
+    "sz_frame_cv_sinal",
+    "sz_frame_cv_tocar"
+  ]
+}

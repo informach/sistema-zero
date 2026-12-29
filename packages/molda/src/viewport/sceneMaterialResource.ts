@@ -1,4 +1,11 @@
-import { DoubleSide, FrontSide, MeshStandardMaterial, ShaderChunk, SRGBColorSpace } from 'three'
+import {
+  DoubleSide,
+  FrontSide,
+  MeshStandardMaterial,
+  type Plane,
+  ShaderChunk,
+  SRGBColorSpace,
+} from 'three'
 import type { SceneRgba } from '../scene/composite'
 import type { SceneMaterial } from '../scene/document'
 import type { SceneMaterialImageKind } from '../scene/materialImages'
@@ -109,6 +116,20 @@ export class SceneMaterialResource {
     const wasTransparent = this.material.transparent
     this.applyXray()
     if (wasTransparent !== this.material.transparent) this.material.needsUpdate = true
+  }
+
+  /**
+   * O Corte do Visionário (só na tela): os planos do corte, compartilhados por todos os materiais
+   * do modelo (`null` tira). O programa muda só quando o corte liga ou desliga; mover o plano é
+   * uniform. Também na sombra (`clipShadows`), para o que está dentro não ficar no escuro da
+   * casca que saiu.
+   */
+  setClipping(planes: Plane[] | null): void {
+    if (this.disposed || this.material.clippingPlanes === planes) return
+    const changed = (this.material.clippingPlanes === null) !== (planes === null)
+    this.material.clippingPlanes = planes
+    this.material.clipShadows = planes !== null
+    if (changed) this.material.needsUpdate = true
   }
 
   private applyXray(): void {

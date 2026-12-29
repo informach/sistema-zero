@@ -14,7 +14,7 @@ import { createContext, useContext } from 'react'
  * `asset-library/personalSync.ts`. Mesmo padrão do {@link useStudioCloudSync}.
  */
 /** `tab`: aba aberta pelo Studio no próprio clique, para o host só navegar (ver `types.ts`). */
-export type StudioEditDrawing = (drawingId: string, tab?: Window | null) => void
+export type StudioEditDrawing = (drawingId: string, tab?: Window | null, pose?: boolean) => void
 
 const StudioEditDrawingContext = createContext<StudioEditDrawing | null>(null)
 

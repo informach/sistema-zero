@@ -33,6 +33,27 @@ export const PINTA_TOOL_PRESETS = {
    * VISTA: quem aproximou demais pela rolagem precisa do caminho de volta.
    */
   essencial: ['pencil', 'brush', 'pen', 'eraser', 'fill', 'picker', 'fit'],
+  /**
+   * O Pinta essencial das faixas etárias sem o Pinta completo (Faísca e Explorador), no Pinta livre
+   * inteiro: o essencial mais o começo do editor de mapa (o nível "Começar": selecionar, mover a
+   * vista e os objetos básicos). Sem isso o mapa e o cenário grande ficavam sem caixa na camada de
+   * objetos e sem como mover a vista.
+   */
+  essencialDaFaixa: [
+    'pencil',
+    'brush',
+    'pen',
+    'eraser',
+    'fill',
+    'picker',
+    'fit',
+    'select',
+    'pan',
+    'object-select',
+    'object-point',
+    'object-rect',
+    'snapObjects',
+  ],
   /** O essencial mais formas, seleção e os ajustes da caixa. */
   livre: [
     'pencil',

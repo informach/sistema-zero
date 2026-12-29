@@ -11,7 +11,7 @@
  *              o Members aponta o que falta, o texto é extraído com o código do próprio Admin
  *              (com as variáveis do Admin do ambiente, só na memória) e entregue ao Members
  *   conferir   o relatório da base para o curso (aula com vídeo sem transcrição, fonte com erro,
- *              curso sem caderno)
+ *              curso sem caderno quando exigido pela faixa)
  *
  * Produção exige --confirmo-producao.
  */
@@ -67,6 +67,7 @@ interface Relatorio {
   semTranscricao: string[]
   falhas: { sourceRef: string; lessonTitle: string; error: string }[]
   semCaderno: boolean
+  semApostila: boolean
 }
 async function conferir() {
   const r = await membros<Relatorio>({ acao: 'zappy' })
@@ -80,10 +81,13 @@ async function conferir() {
         aula: f.lessonTitle,
         erro: f.error,
       })),
-      cursoSemCaderno: r.semCaderno,
+      ...(r.semApostila
+        ? { caderno: 'dispensado na faixa Faísca' }
+        : { cursoSemCaderno: r.semCaderno }),
     }),
   )
-  const ok = r.semTranscricao.length === 0 && r.falhas.length === 0 && !r.semCaderno
+  const ok =
+    r.semTranscricao.length === 0 && r.falhas.length === 0 && (r.semApostila || !r.semCaderno)
   console.log(ok ? 'Base do Zappy em dia para este curso.' : 'A base ainda tem pendências.')
   return ok
 }

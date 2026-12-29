@@ -1,11 +1,14 @@
 'use client'
 
 import { CommerceBlockSchema } from '@sistemazero/core/commerce'
+import { conhecaBlockIssue } from '@sistemazero/core/learning'
+import { PensaLessonBlockSchema } from '@sistemazero/core/learning/pensa-block'
 import { renderMarkdown } from '../lib/markdown'
 import type {
   AudioBlock,
   CertificateBlock,
   ComingSoonBlock,
+  ConhecaBlock,
   DialogueBlock,
   EbookBlock,
   EmbedBlock,
@@ -25,16 +28,16 @@ import type {
 } from '../lib/types'
 import { CertificateBlockView } from './certificate-block'
 import { CommerceLessonBlock } from './commerce/commerce-card'
+import { ConhecaBlockView } from './conheca/conheca-block'
 import { DialogueBlockView } from './dialogue-block'
 import { EbookBlockView } from './ebook/ebook-block'
-import { InteractiveLessonBlock } from './learning-activity'
+import { MoldaBlockView, PintaBlockView, StudioBlockView } from './lesson-editors'
+import { InteractiveLessonBlock } from './lesson-interactive'
 import { useLessonPlayer } from './lesson-player-context'
 import { LessonVideo } from './lesson-video'
 import { MaterialsBlockView } from './materials-block'
-import { MoldaBlockView } from './molda/molda-block'
-import { PintaBlockView } from './pinta/pinta-block'
+import { PensaBlockView } from './pensa/pensa-block'
 import { QuizBlockView } from './quiz-block'
-import { StudioBlockView } from './studio/studio-block'
 
 /**
  * Renderer dos blocos de aula (união discriminada por `kind`). O `content` chega
@@ -111,6 +114,7 @@ function BlockRenderer({
       return (
         <QuizBlockView
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as unknown as QuizBlock}
           quizState={(block.quizState as QuizStateView | null | undefined) ?? null}
         />
@@ -127,6 +131,7 @@ function BlockRenderer({
       return (
         <StudioBlockView
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as unknown as StudioBlock}
           studioState={(block.studioState as StudioStateView | null | undefined) ?? null}
           enableShare={
@@ -147,12 +152,28 @@ function BlockRenderer({
       return (
         <MoldaBlockView
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as unknown as MoldaBlock}
           moldaState={(block.moldaState as MoldaStateView | null | undefined) ?? null}
         />
       )
+    case 'pensa': {
+      const parsed = PensaLessonBlockSchema.safeParse(content)
+      return parsed.success ? (
+        <PensaBlockView
+          blockId={block.id}
+          blockRevision={block.blockRevision}
+          content={parsed.data}
+          pensaState={block.pensaState ?? null}
+        />
+      ) : null
+    }
     case 'coming_soon':
       return <ComingSoon content={content as unknown as ComingSoonBlock} />
+    case 'conheca':
+      return conhecaBlockIssue(content) === null ? (
+        <ConhecaBlockView block={block} content={content as unknown as ConhecaBlock} />
+      ) : null
     case 'materials':
       return (
         <MaterialsBlockView

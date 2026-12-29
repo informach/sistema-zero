@@ -1,0 +1,391 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-63-sistemas",
+  "title": "Duas condições precisam valer ao mesmo tempo",
+  "blocks": [
+    {
+      "key": "video-63-ideia",
+      "plannedVideo": "Título: A parte igual some na diferença\n\nFala integral e direção visual no roteiro 63-sistemas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-63-aplicar",
+      "plannedVideo": "Título: Testar preços ou tirar uma da outra\n\nFala integral e direção visual no roteiro 63-sistemas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: tirar o mesmo valor dos dois lados mantém a igualdade, e a parte que as duas notas têm igual some.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "2 inteiros e 1 reduzido custam 74; 1 inteiro e 1 reduzido, 45. Leve a 2ª barra até a 1ª.",
+                "hints": [
+                  "Compare as barras: o que a 1ª tem a mais que a 2ª é o que sobra quando a 2ª sai."
+                ],
+                "config": {
+                  "mechanic": "aula_arq_sistema",
+                  "momento": 1,
+                  "inteiro": 29,
+                  "reduzido": 16,
+                  "plano": ["Tirar a 2ª da 1ª", "Achar o inteiro", "Achar o reduzido"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Tirando a 2ª barra da 1ª, o que sobra vale mais ou menos que a 2ª barra?",
+                    "opcoes": ["Mais que a 2ª", "Menos que a 2ª"]
+                  },
+                  "situacao": {
+                    "contexto": "Um plano de celular cobra uma taxa fixa mais um valor por giga extra. Com 4 GB extras deu R$ 62; com 1 GB, R$ 47. Quanto custa o giga?",
+                    "metodos": [
+                      "Dividir R$ 62 pelos 4 gigas",
+                      "Tirar uma conta da outra",
+                      "Ligar para a operadora e perguntar"
+                    ],
+                    "pergunta": "O que garante que o giga custa R$ 5?",
+                    "razoes": [
+                      "A taxa igual some na diferença: 3 GB = R$ 15. E a taxa dá R$ 42 nas duas contas.",
+                      "Porque R$ 5 é o preço de giga mais comum.",
+                      "Porque o mês com mais gigas sempre custa mais."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_sistema",
+                  "registro": [
+                    {
+                      "certo": 29,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Dividir 74 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "Dividir 74 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 37,
+                          "fala": "74 ÷ 2 trata o reduzido como um inteiro. Olhe o que sobrou."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "45 é a 2ª barra toda: inteiro mais reduzido."
+                        },
+                        {
+                          "valor": 74,
+                          "fala": "74 é a 1ª barra toda. Tire dela a 2ª."
+                        }
+                      ],
+                      "outro": "Olhe o que sobrou na 1ª barra quando a 2ª saiu."
+                    },
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "45 é o inteiro mais o reduzido juntos. Tire o inteiro."
+                        },
+                        {
+                          "valor": 29,
+                          "fala": "29 é o inteiro. O reduzido é o resto da 2ª barra."
+                        },
+                        {
+                          "valor": 74,
+                          "fala": "Tire, não some: na 2ª barra, inteiro + reduzido = 45."
+                        }
+                      ],
+                      "outro": "Na 2ª barra: inteiro + reduzido = 45. Tire o inteiro."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 24,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 25,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 37,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 45,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 74,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 45,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 29,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 74,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "b2"
+                    }
+                  ],
+                  "explanation": "Isso! Inteiro 29, reduzido 16: 2 × 29 + 16 = 74 e 29 + 16 = 45. O mesmo par vale nas duas condições.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "62 ÷ 4 = 15,50 põe a taxa dentro do giga. Com 47 ÷ 1 daria 47: não bate.",
+                      "É a mesma matemática da aula: a taxa some, e 3 GB custam 62 − 47 = 15. Cada giga, R$ 5.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o preço do giga nestas contas."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Inteiro 29, reduzido 16: 2 × 29 + 16 = 74 e 29 + 16 = 45. O mesmo par vale nas duas condições.",
+                      "Costume não prova: com 4 GB a R$ 62 e 1 GB a R$ 47, quem decide é a conta.",
+                      "Custar mais não diz quanto: com R$ 6 por giga, 3 GB a mais custariam R$ 18, e a diferença é R$ 15."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira o mesmo par nas duas condições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 50 e 31. Tire a 2ª da 1ª e ache os dois preços.",
+                "hints": ["Tire a 2ª da 1ª. No fim, confira o par de preços nas duas barras."],
+                "config": {
+                  "mechanic": "aula_arq_sistema",
+                  "momento": 2,
+                  "inteiro": 19,
+                  "reduzido": 12,
+                  "plano": ["Tirar a 2ª da 1ª", "Inteiro e reduzido"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Agora 50 e 31. O inteiro custa mais ou menos que 20?",
+                    "opcoes": ["Mais que 20", "Menos que 20"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma lanchonete vende 1 lanche e 2 sucos por R$ 34, e 1 lanche e 1 suco por R$ 25. Quanto custa o suco?",
+                    "metodos": [
+                      "Tirar um combo do outro",
+                      "Dividir R$ 34 pelos 3 itens",
+                      "Pedir o cardápio dos avulsos"
+                    ],
+                    "pergunta": "Por que dá para confiar nos R$ 9?",
+                    "razoes": [
+                      "Porque suco costuma custar menos de R$ 10.",
+                      "16 + 9 + 9 = 34 e 16 + 9 = 25: o par vale nos dois combos.",
+                      "Porque 9 é ímpar, como 25."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_sistema",
+                  "registro": [
+                    {
+                      "certo": 19,
+                      "erros": [
+                        {
+                          "valor": 81,
+                          "fala": "Tire, não some: a 1ª barra menos a 2ª."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Dividir 50 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "Dividir 50 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "50 ÷ 2 trata o reduzido como um inteiro. Olhe o que sobrou."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "31 é a 2ª barra toda: inteiro mais reduzido."
+                        },
+                        {
+                          "valor": 50,
+                          "fala": "50 é a 1ª barra toda. Tire dela a 2ª."
+                        }
+                      ],
+                      "outro": "Olhe o que sobrou na 1ª barra quando a 2ª saiu."
+                    },
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 31,
+                          "fala": "31 é o inteiro mais o reduzido juntos. Tire o inteiro."
+                        },
+                        {
+                          "valor": 19,
+                          "fala": "19 é o inteiro. O reduzido é o resto da 2ª barra."
+                        },
+                        {
+                          "valor": 50,
+                          "fala": "Tire, não some: na 2ª barra, inteiro + reduzido = 31."
+                        }
+                      ],
+                      "outro": "Na 2ª barra: inteiro + reduzido = 31. Tire o inteiro."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 81,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 17,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 25,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 31,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 50,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 31,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 19,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 50,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "b2"
+                    }
+                  ],
+                  "explanation": "Inteiro 19, reduzido 12: 38 + 12 = 50 e 19 + 12 = 31. Só esse par serve nas duas condições.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: o lanche e um suco somem, e sobra 1 suco: 34 − 25 = 9. Suco: R$ 9.",
+                      "34 ÷ 3 dá cerca de 11,33 e supõe 3 preços iguais. Lanche e suco custam diferente.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o preço pelos dois combos."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Costume não fixa o valor: com suco a R$ 8, o lanche seria R$ 17, e 17 + 8 + 8 = 33, não 34.",
+                      "Inteiro 19, reduzido 12: 38 + 12 = 50 e 19 + 12 = 31. Só esse par serve nas duas condições.",
+                      "Ser ímpar não decide: com suco a R$ 7, o lanche seria R$ 18, e 18 + 7 + 7 = 32, não 34."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A parte igual some na diferença",
+      "objective": "Achar dois preços que cumprem duas condições ao mesmo tempo, tirando uma relação da outra para a parte igual sumir, conferir o par nas duas e reconhecer, pelas retas, quando há um par só, nenhum (retas paralelas) ou infinitos (a mesma reta).",
+      "intent": "explanation",
+      "blockKeys": ["video-63-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-63-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Testar preços ou tirar uma da outra",
+      "objective": "Achar dois preços que cumprem duas condições ao mesmo tempo, tirando uma relação da outra para a parte igual sumir, conferir o par nas duas e reconhecer, pelas retas, quando há um par só, nenhum (retas paralelas) ou infinitos (a mesma reta).",
+      "intent": "explanation",
+      "blockKeys": ["video-63-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-63-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar dois preços que cumprem duas condições ao mesmo tempo, tirando uma relação da outra para a parte igual sumir, conferir o par nas duas e reconhecer, pelas retas, quando há um par só, nenhum (retas paralelas) ou infinitos (a mesma reta).",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

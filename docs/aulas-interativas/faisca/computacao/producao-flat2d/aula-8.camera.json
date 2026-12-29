@@ -1,0 +1,33 @@
+{
+  "computacao-faisca-a08-p01": {
+    "Olha o que a Debinha desenhou no tablet!": "A Debinha apresenta o tablet. Os dois desenhos aparecem lado a lado.",
+    "Uma flor e uma abelha.": "O quadro aproxima a flor à esquerda e a abelha à direita.",
+    "ela toca na flor": "O toque na flor rosa seleciona o desenho. A abelha permanece à direita.",
+    "guardar o desenho no álbum.": "A flor encolhe até caber na página do álbum. Conserva as cores e as pétalas.",
+    "Ué, essa é outra flor?": "O Zappy olha a figura pequena e pergunta com a própria voz.",
+    "É a mesma, Zappy!": "A Helena compara o desenho grande com a miniatura. Ambos têm pétalas cor-de-rosa e centro amarelo.",
+    "se chama miniatura.": "A figura pequena recebe contorno.",
+    "A Debinha guardou a abelha também.": "A abelha entra na segunda casa do álbum, ao lado da flor.",
+    "No dia seguinte, ela abriu o álbum.": "A Debinha volta ao tablet. As duas miniaturas têm o mesmo tamanho.",
+    "Aponte.": "A flor e a abelha ficam visíveis, sem contorno, gesto ou som que entregue a resposta. Espere 3 segundos.",
+    "A da flor!": "O contorno identifica a miniatura da flor.",
+    "A Debinha tocou nela": "O toque abre a mesma flor em tamanho grande na tela."
+  },
+  "computacao-faisca-a08-p02": {
+    "A Debinha encontrou a flor no álbum": "A Helena mostra a miniatura e a flor grande para retomar a ideia.",
+    "duas caixas iguais?": "Duas caixas iguais aparecem fechadas e sem marca.",
+    "Como ia saber qual é a sua?": "A Helena espera uma ideia. As duas caixas permanecem iguais. Espere 3 segundos.",
+    "O Dedé teve uma ideia.": "Dedé aparece ao lado das caixas.",
+    "guardou os cartões numa caixa": "Um maço de cartões entra na caixa da esquerda. A tampa fecha.",
+    "escolheu uma lua": "Uma lua se fixa na tampa da caixa do Dedé.",
+    "Na outra caixa tem uma estrela.": "A estrela aparece na tampa da caixa da direita.",
+    "Qual é a marca do Dedé?": "As duas caixas ficam imóveis com as marcas igualmente visíveis. Espere 3 segundos.",
+    "A lua!": "Um contorno destaca brevemente a marca da esquerda.",
+    "As caixas vão trocar de lugar.": "As caixas passam uma acima da outra. Cada marca se move com a sua tampa.",
+    "Ué, qual caixa é a minha?": "O Dedé pergunta com a própria voz sem apontar.",
+    "Aponte para a caixa dele.": "As duas opções ficam imóveis e sem destaque. Espere 3 segundos.",
+    "É a que tem a lua!": "O contorno identifica a caixa com lua, agora à direita.",
+    "Escolha um desenho para guardar.": "A Helena mostra a flor e a abelha sem sugerir uma escolha.",
+    "Na brincadeira das caixas,": "A lua e a estrela voltam aos lados iniciais, sem destaque. Cada criança escolhe a sua marca."
+  }
+}

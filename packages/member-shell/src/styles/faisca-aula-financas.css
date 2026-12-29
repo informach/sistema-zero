@@ -1,0 +1,662 @@
+@layer utilities {
+  .ef-scene {
+    container-type: inline-size;
+    color: #142747;
+    text-align: center;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 900;
+    --ef-sky: #b3dcf6;
+    --ef-ink: #142747;
+  }
+  .ef-scene button {
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .ef-scene button:disabled {
+    cursor: default;
+  }
+  .ef-scene button:focus-visible {
+    outline: 4px solid #154fcc;
+    outline-offset: 3px;
+  }
+  .ef-trays,
+  .ef-pair,
+  .ef-actions,
+  .ef-summary,
+  .ef-label,
+  .ef-slots,
+  .ef-choice,
+  .ef-minis,
+  .ef-demo,
+  .ef-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .ef-trays,
+  .ef-pair {
+    gap: clamp(10px, 3cqw, 24px);
+    align-items: stretch;
+  }
+  .ef-bin,
+  .ef-choice {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    max-width: 365px;
+    border: 3px solid var(--ef-sky);
+    background: linear-gradient(#e7f7ff, #f3fbff);
+    border-radius: 26px;
+    padding: 12px 8px;
+    box-shadow: 0 5px 0 var(--ef-sky);
+  }
+  .ef-bin:nth-child(2),
+  .ef-choice:nth-child(2) {
+    --ef-sky: #f4cf76;
+    background: linear-gradient(#fff1c9, #fffaec);
+  }
+  .ef-choice:nth-child(3) {
+    --ef-sky: #c8b8f8;
+    background: #f3efff;
+  }
+  .ef-choice:not(:disabled):hover,
+  .ef-coin:not(:disabled):hover {
+    background-color: #fff;
+    outline: 3px solid #2b71d5;
+  }
+  .ef-choice[aria-pressed="true"] {
+    --ef-sky: #49b889;
+    background: #dcfce7;
+  }
+  .ef-choice[data-erro="true"] {
+    --ef-sky: #eb8f73;
+    background: #fff0e6;
+  }
+  .ef-choice {
+    position: relative;
+    min-height: 146px;
+    gap: 7px;
+  }
+  .ef-choice > .ef-check {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: #fff;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+  }
+  .ef-label {
+    min-height: 64px;
+    font-size: 1.04em;
+    line-height: 1.1;
+  }
+  .ef-label svg,
+  .ef-label .ef-person {
+    width: 62px;
+    height: 64px;
+    object-fit: contain;
+  }
+  .ef-slots {
+    gap: 2px;
+    flex-wrap: wrap;
+    min-height: 60px;
+    margin: auto 0;
+    padding: 6px 0;
+  }
+  .ef-coin,
+  .ef-hole,
+  .ef-saved,
+  .ef-empty {
+    display: grid;
+    place-items: center;
+    width: clamp(50px, 8cqw, 59px);
+    height: clamp(50px, 8cqw, 59px);
+    border-radius: 50%;
+  }
+  .ef-coin {
+    touch-action: none;
+    user-select: none;
+    position: relative;
+    z-index: 2;
+  }
+  .ef-coin svg,
+  .ef-saved svg {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .ef-saved {
+    background: #fde4a0;
+  }
+  .ef-dot,
+  .ef-hole {
+    width: clamp(44px, 7cqw, 50px);
+    height: clamp(44px, 7cqw, 50px);
+    margin: 2px;
+    border: 3px dashed #ab7830;
+  }
+  .ef-mark {
+    display: inline-block;
+    width: clamp(14px, 5cqw, 28px);
+    aspect-ratio: 1;
+    background: #3488f8;
+    border: 2px solid #193b77;
+    border-radius: 50%;
+    margin: 1px;
+  }
+  .ef-dot {
+    pointer-events: none;
+    background: #3488f8;
+    border: 4px solid #193b77;
+    border-radius: 50%;
+    box-shadow: inset 0 4px 0 #91d8ff;
+  }
+  .ef-hole {
+    background: #ffffff80;
+  }
+  .ef-actions,
+  .ef-pair[data-compact] {
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .ef-actions button {
+    min-height: 56px;
+    border-radius: 20px;
+    padding: 9px 22px;
+    gap: 8px;
+    line-height: 1.1;
+  }
+  .ef-demo {
+    background: #eaf2ff;
+    box-shadow: 0 4px 0 #b6cff6;
+    color: #114f9f;
+  }
+  .ef-send {
+    background: #1458d5;
+    color: white;
+    box-shadow: 0 5px 0 #0d3893;
+  }
+  .ef-send:disabled {
+    background: #e3eaf6;
+    color: #52647d;
+    box-shadow: 0 5px 0 #bccae1;
+  }
+  .ef-minis {
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .ef-minis svg {
+    width: clamp(22px, 5.8cqw, 43px);
+    height: auto;
+  }
+  .ef-pair[data-compact] .ef-choice {
+    min-height: 86px;
+    max-width: 210px;
+    padding: 7px 2px;
+    gap: 0;
+  }
+  .ef-minis .ef-ficha,
+  .ef-pair[data-compact] .ef-minis svg {
+    width: clamp(16px, 5.6cqw, 34px);
+  }
+  .ef-pair[data-compact] .ef-check {
+    position: absolute;
+    right: 2px;
+    top: auto;
+    bottom: 3px;
+    width: 22px;
+    height: 22px;
+  }
+  .ef-summary {
+    min-height: 64px;
+    width: fit-content;
+    border-radius: 24px;
+    margin: 0 auto 14px;
+    padding: 6px 20px;
+    background: #f1f5ff;
+    line-height: 1.15;
+  }
+  .ef-summary .ef-picture,
+  .ef-summary .ef-person,
+  .ef-summary > svg {
+    width: clamp(42px, 11cqw, 68px);
+    height: 65px;
+    object-fit: contain;
+  }
+  .ef-summary .ef-mission {
+    width: clamp(98px, 32cqw, 152px);
+    height: auto;
+  }
+  .ef-saldos .ef-label {
+    gap: 3px;
+  }
+  .ef-saldos .ef-label svg {
+    width: clamp(38px, 13cqw, 70px);
+    height: auto;
+  }
+  .ef-saldos .ef-minis svg {
+    width: clamp(24px, 9cqw, 46px);
+  }
+  .ef-choice > .ef-person,
+  .ef-choice > .ef-picture,
+  .ef-choice > svg:first-child {
+    height: clamp(85px, 18cqw, 120px);
+    width: 100%;
+    object-fit: contain;
+  }
+  /* Aula 3: as barracas e a trilha têm as medidas de arte_barracas.py (760 × 860 e 800 × 480). */
+  .ef-desenho {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .ef-barraca {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 760 / 860;
+    container-type: inline-size;
+  }
+  .ef-lapis {
+    position: absolute;
+    left: 18.5%;
+    top: 37.5%;
+    height: 40%;
+    width: auto;
+  }
+  .ef-barraca[data-qual="lua"] .ef-lapis {
+    left: 44.5%;
+  }
+  .ef-placa {
+    position: absolute;
+    left: 65.5%;
+    top: 23.2%;
+    width: 24%;
+    height: 56.5%;
+    transform-style: preserve-3d;
+  }
+  .ef-barraca[data-qual="lua"] .ef-placa {
+    left: 10.5%;
+  }
+  .ef-frente,
+  .ef-verso {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8cqw;
+    padding-top: 2cqw;
+    border-radius: 3.4cqw;
+    background: #fff;
+    box-shadow: 0 0.8cqw 0 #b8c3d9;
+    backface-visibility: hidden;
+  }
+  .ef-frente .ef-ficha {
+    width: 14.2cqw;
+    height: auto;
+  }
+  .ef-verso {
+    justify-content: center;
+    padding: 0;
+    background: #7a4bd6;
+    box-shadow: 0 0.8cqw 0 #4b2fa3;
+    color: #fff;
+    font-size: 26cqw;
+    line-height: 1;
+    transform: rotateY(180deg);
+  }
+  .ef-scene[data-cena="precos"] .ef-choice {
+    max-width: 380px;
+    justify-content: flex-start;
+  }
+  .ef-scene[data-cena="caminho"] .ef-trays {
+    align-items: center;
+  }
+  .ef-scene[data-cena="caminho"] .ef-bin {
+    flex: 0 0 27%;
+  }
+  .ef-trilha {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    max-width: 640px;
+    aspect-ratio: 800 / 480;
+  }
+  .ef-lugar {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 12.8%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .ef-lugar > .ef-coin {
+    width: 100%;
+    height: 100%;
+  }
+  .ef-coin > .ef-ficha,
+  .ef-lugar > .ef-ficha {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .ef-chegada {
+    position: absolute;
+    left: 17.5%;
+    top: 76.25%;
+    width: 16%;
+    translate: -50% -50%;
+  }
+  .ef-chegada > .ef-bola {
+    width: 100%;
+    height: auto;
+  }
+  .ef-carteira {
+    position: relative;
+    width: clamp(73px, 18cqw, 108px);
+    display: block;
+  }
+  .ef-carteira > img:first-child {
+    width: 100%;
+    display: block;
+  }
+  .ef-carteira .ef-ficha {
+    position: absolute;
+    width: 17%;
+    top: 71.5%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .ef-scene[data-cena="governo"] .ef-summary .ef-ficha {
+    width: clamp(23px, 6cqw, 37px);
+  }
+  /* Aula 4: a caixa tem 560 × 560 e as medidas de arte_caixas.py. */
+  .ef-guarda {
+    display: grid;
+    place-items: center;
+    flex: 0 1 320px;
+    min-width: 0;
+  }
+  .ef-scene[data-cena="guardar"] .ef-trays {
+    align-items: center;
+  }
+  .ef-scene[data-cena="guardar"] .ef-bin {
+    flex: 0 1 240px;
+  }
+  .ef-caixa {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+  }
+  .ef-caixa > .ef-desenho,
+  .ef-tampa {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .ef-vaga {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 22.8%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .ef-vaga > .ef-coin,
+  .ef-vaga > .ef-hole {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .ef-vaga > .ef-hole {
+    border-color: #c9b3ff;
+    background: #ffffff1f;
+  }
+  .ef-vaga > .ef-ficha {
+    width: 100%;
+    height: auto;
+  }
+  .ef-calendario {
+    position: absolute;
+    left: 10.7%;
+    top: 0.7%;
+    width: 78.6%;
+    aspect-ratio: 2;
+  }
+  .ef-dia {
+    position: absolute;
+    width: 27.3%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .ef-dia[data-passou="true"] {
+    opacity: 0.2;
+    filter: grayscale(1);
+  }
+  .ef-cadeado {
+    position: absolute;
+    left: 36.6%;
+    top: 46.8%;
+    width: 26.8%;
+    aspect-ratio: 150 / 190;
+  }
+  .ef-cadeado[data-sai="true"] {
+    display: none;
+  }
+  .ef-cadeado > .ef-desenho {
+    overflow: visible;
+  }
+  .ef-scene[data-cena="prazo"] .ef-choice {
+    max-width: 330px;
+    justify-content: flex-end;
+  }
+  .ef-scene[data-cena="prazo"] .ef-caixa {
+    max-width: 260px;
+  }
+  .ef-pedido > .ef-picole,
+  .ef-pedido > .ef-suco {
+    width: auto;
+    height: 65px;
+  }
+  .ef-pedido > .ef-desenho {
+    width: 56px;
+    height: 56px;
+  }
+  .ef-scene[data-cena="devolver"] .ef-choice {
+    justify-content: flex-start;
+    min-height: 210px;
+  }
+  .ef-scene[data-cena="devolver"] .ef-choice > span:last-of-type {
+    margin-top: auto;
+  }
+  /* A mesma escala nas três fileiras permite comparar sem ler os algarismos. */
+  .ef-scene[data-cena="valor"] .ef-minis {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .ef-scene[data-cena="valor"] .ef-minis .ef-ficha {
+    width: min(6.45cqw, 44px);
+    height: auto;
+    flex: none;
+  }
+  .ef-scene[data-cena="valor"] .ef-choice {
+    padding-inline: 2px;
+    gap: 10px;
+  }
+  .ef-scene[data-cena="valor"] .ef-summary .ef-picture,
+  .ef-scene[data-cena="feira"] .ef-summary .ef-picture {
+    object-fit: contain;
+    width: clamp(60px, 16cqw, 108px);
+  }
+  @container (max-width: 650px) {
+    .ef-trays {
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ef-scene[data-cena="caminho"] .ef-bin {
+      flex: none;
+      width: 100%;
+      flex-direction: row;
+      justify-content: center;
+      gap: 14px;
+    }
+    .ef-trilha {
+      flex: none;
+      width: 100%;
+    }
+    .ef-scene[data-cena="guardar"] .ef-bin {
+      flex: none;
+      width: 100%;
+      flex-direction: row;
+      justify-content: center;
+      gap: 14px;
+    }
+    .ef-guarda {
+      flex: none;
+      width: 100%;
+    }
+    .ef-guarda > .ef-caixa {
+      max-width: 240px;
+    }
+    .ef-bin {
+      max-width: none;
+      padding: 5px 6px;
+    }
+    .ef-label {
+      min-height: 42px;
+      gap: 6px;
+    }
+    .ef-label svg,
+    .ef-label .ef-person {
+      height: 42px;
+      width: 44px;
+    }
+    .ef-coin,
+    .ef-hole,
+    .ef-saved {
+      width: clamp(40px, 16.5cqw, 55px);
+      height: clamp(44px, 16.5cqw, 55px);
+    }
+    .ef-hole,
+    .ef-saved {
+      width: clamp(28px, 13cqw, 50px);
+      height: clamp(28px, 13cqw, 50px);
+      margin: 0;
+    }
+    .ef-slots {
+      min-height: 52px;
+      padding: 2px 0;
+      gap: 1px;
+    }
+    .ef-summary {
+      gap: 6px;
+      padding: 5px 8px;
+    }
+    .ef-summary .ef-minis svg {
+      width: clamp(19px, 6.8cqw, 32px);
+    }
+    .ef-actions button {
+      padding: 6px 10px;
+      gap: 4px;
+    }
+    .ef-actions {
+      gap: 8px;
+    }
+    .ef-choice > .ef-check {
+      right: 2px;
+      top: 2px;
+    }
+    .ef-pair[data-compact] .ef-picture,
+    .ef-pair[data-compact] .ef-person {
+      height: 54px;
+    }
+  }
+  @keyframes ef-vira {
+    0%,
+    45% {
+      transform: rotateY(180deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes ef-chegou {
+    40% {
+      transform: translateY(-34%) rotate(-18deg);
+    }
+    75% {
+      transform: translateY(0) rotate(12deg);
+    }
+  }
+  @keyframes ef-fecha {
+    0% {
+      transform: translateY(-34%);
+    }
+    70% {
+      transform: translateY(2%);
+    }
+  }
+  @keyframes ef-passa {
+    0% {
+      opacity: 1;
+      filter: none;
+      scale: 1;
+    }
+    40% {
+      opacity: 1;
+      filter: none;
+      scale: 1.2;
+    }
+  }
+  @keyframes ef-surge {
+    0% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+  }
+  @keyframes ef-some {
+    to {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ef-scene[data-cena="guardar"] .ef-tampa {
+      animation: ef-fecha 0.5s ease-in;
+    }
+    .ef-dia[data-passou="true"] {
+      animation: ef-passa 0.6s ease-in-out both;
+    }
+    .ef-cadeado[data-sai="true"] {
+      display: block;
+      animation: ef-some 0.1s 1.9s both;
+    }
+    .ef-cadeado[data-entra="true"] {
+      animation: ef-surge 0.35s ease-out 1.9s both;
+    }
+    .ef-placa[data-virou="true"] {
+      animation: ef-vira 1.5s ease-in-out both;
+    }
+    .ef-chegada[data-chegou="true"] > .ef-bola {
+      animation: ef-chegou 0.7s ease-out 0.3s 2;
+    }
+    .ef-choice[data-erro="true"] {
+      animation: fg-shake 0.4s;
+    }
+    .ef-pair,
+    .ef-choice .ef-minis,
+    .ef-summary,
+    .ef-pair[data-compact] {
+      animation: fg-pop 0.28s ease-out;
+    }
+  }
+}

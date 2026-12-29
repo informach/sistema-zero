@@ -404,15 +404,15 @@ export const COMUNIDADE_VISUALS: Record<string, ComunidadeVisual> = {
     ],
     caption: 'A recuperação de senha começa na tela de entrada.',
   },
-  // Área dos pais (redesenhada em 14/11/2026; fotos do staging de 15/11/2026). As legendas são as
-  // do plano de provas visuais.
+  // O responsável no Sistema Zero Família (Minha família, Conta e Ajuda), desde o corte da área
+  // dos pais do Kids. Fotos do Família na staging, com a família de teste.
   responsavel: {
     mode: 'set',
     frames: [
       tela(
         'pais-painel',
         'A página do filho',
-        'A página de um filho na Área dos pais, com o nome, a conquista atual, o botão Editar perfil e as abas Progresso, Aparelhos, No jogo e Perfil.',
+        'A página de um filho em Minha família, no Sistema Zero Família, com o nome e as abas Progresso, Aparelhos, Limites, No jogo e Perfil.',
         1012,
         254,
       ),
@@ -431,7 +431,7 @@ export const COMUNIDADE_VISUALS: Record<string, ComunidadeVisual> = {
       tela(
         'pais-perfil',
         'Editar perfil',
-        'Editar o perfil de um filho na aba Perfil da Área dos pais, com o nome, a data de nascimento, a opção Perfil público na comunidade kids e a opção Falar em vez de escrever.',
+        'A aba Perfil da página de um filho, em Minha família, com o nome, a data de nascimento e as opções do perfil na comunidade e de Falar em vez de escrever.',
         608,
         784,
       ),
@@ -444,7 +444,7 @@ export const COMUNIDADE_VISUALS: Record<string, ComunidadeVisual> = {
       tela(
         'pais-atendimento',
         'Atendimento',
-        'Atendimento, na Ajuda da Área dos pais, com os botões Atualizar e Abrir chamado.',
+        'Atendimento, na Ajuda do Sistema Zero Família, com o botão para abrir um chamado.',
         784,
         357,
       ),
@@ -458,7 +458,7 @@ export const COMUNIDADE_VISUALS: Record<string, ComunidadeVisual> = {
     ],
     caption: 'O atendimento da família reúne dúvidas sobre conta e assinatura.',
   },
-  // As telas da Área dos pais são capturas do staging de 15/11/2026 (área redesenhada), menos
+  // Fotos ANTIGAS (área dos pais do Kids, staging de 15/11/2026) até a troca pelas do Família; menos
   // "Minhas compras": ela vem de uma captura da própria dona na conta dela (02/10/2026), com os
   // dígitos do cartão embaçados, porque o staging não tem assinatura ativa para mostrar. O @2x
   // dela é ampliado: não há captura em escala 2. ⚠️ `compras` e `creditos` são da área ANTIGA:
@@ -469,40 +469,40 @@ export const COMUNIDADE_VISUALS: Record<string, ComunidadeVisual> = {
     frames: [
       tela(
         'pais-creditos',
-        'Créditos do Zappy e do Pensa',
-        'Quadro dos créditos do mês na Conta da Área dos pais, usados pelo Pensa e pela ajuda do Zappy: 0 de 500 no mês, renovação em 1º de novembro, 0 de 50 no dia e o aviso de que as crianças da família dividem o mesmo total.',
+        'Créditos e voz',
+        'Créditos e voz, na Conta do Sistema Zero Família: os créditos do mês usados pelo Pensa e pela ajuda do Zappy, o total do dia e o aviso de que as crianças da família dividem o mesmo total.',
         384,
         239,
       ),
     ],
     caption:
-      'Os créditos do Pensa e da ajuda do Zappy têm limite por dia e por mês, num só total para a família, que aparece na Área dos pais.',
+      'Os créditos do Pensa e da ajuda do Zappy têm limite por dia e por mês, num só total para a família, que aparece na Conta do Sistema Zero Família, em Créditos e voz.',
   },
   compras: {
     frames: [
       tela(
         'pais-compras',
-        'Minhas compras',
-        'Minhas compras, na Conta da Área dos pais: a assinatura da Comunidade dos Criadores ativa, com o valor, a data da próxima cobrança e o botão Cancelar, e as compras pagas logo abaixo.',
+        'Compras e assinatura',
+        'Compras e assinatura, na Conta do Sistema Zero Família: a assinatura da Comunidade dos Criadores ativa, com o valor, a data da próxima cobrança e o botão Cancelar assinatura, e as compras pagas logo abaixo.',
         592,
         572,
       ),
     ],
     caption:
-      'Em Conta, na parte Minhas compras, ficam a assinatura, a data da próxima cobrança e a opção de cancelar.',
+      'Em Conta, na parte Compras e assinatura, ficam a assinatura, a data da próxima cobrança e a opção de cancelar.',
   },
   perfis: {
     frames: [
       tela(
         'pais-perfis',
-        'Família',
-        'Seus filhos, na Família da Área dos pais: o cartão de cada filho com o acesso Liberado, dias seguidos, XP e medalhas, o que fez na semana e os botões Ver a página e Acesso nos aparelhos.',
+        'Crianças',
+        'Crianças, em Minha família: o cartão de cada filho com o acesso, o que fez na semana e os botões Ver a página e Acesso nos aparelhos.',
         1004,
         521,
       ),
     ],
     caption:
-      'Cada filho tem o próprio cartão na Família, com o acesso nos aparelhos e a página dele.',
+      'Cada filho tem o próprio cartão em Minha família, com o acesso nos aparelhos e a página dele.',
   },
 }
 

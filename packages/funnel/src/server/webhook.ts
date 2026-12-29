@@ -4,12 +4,15 @@ import {
   type SubscriptionCycleAccess,
 } from '@sistemazero/core/billing'
 import type { FunnelRepo, Lead } from '../db/repo'
+import type { RefundMembersInput } from '../lib/gateway-client'
 import { json, jsonError } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
+import type { FamilyOrderService } from './checkout-components'
 import { FulfillmentRetryError } from './fulfillment'
-import { GrantRetryError } from './members-grant'
+import { GrantRetryError, RefundRetryError } from './members-grant'
 import { paymentApprovedAt } from './payment-approved-at'
 import { applyPaymentContextToLead } from './payment-context'
+import type { PaymentRefundStore } from './payment-refunds'
 import { InvalidPurchasedOfferSnapshotError } from './purchased-offer-snapshot'
 
 export interface WebhookDeps {
@@ -34,6 +37,167 @@ export interface WebhookDeps {
     billingPeriod?: BillingPeriod,
   ) => Promise<void>
   log?: (msg: string, meta?: Record<string, unknown>) => void
+  /**
+   * P1-05: pedido familiar V2. Pagamento de um pedido confirma o financiamento dos componentes e
+   * abre a entrega; cobrança encerrada libera o crédito e a família. `not_order` segue o fluxo
+   * antigo de lead, que só consulta `adoptPayment` quando também não reconhece o pagamento.
+   * Falha → 502 (o gateway reentrega).
+   */
+  familyOrders?: Pick<
+    FamilyOrderService,
+    'handlePayment' | 'handleClosed' | 'adoptPayment' | 'handleRefund'
+  >
+  /**
+   * Decisão 5 (24/12/2026): estorno. O total revoga só o que o pagamento concedeu (pedido familiar
+   * pelo `familyOrders`, lead pelo `revokeLead`) e a marca segura a confirmação atrasada do mesmo
+   * pagamento; a devolução parcial não revoga, fica para conferência. Sem isto, o estorno só é
+   * reconhecido (o comportamento antigo).
+   */
+  refunds?: Readonly<{
+    store: PaymentRefundStore
+    /** Fluxo antigo: o Members revoga (`/members/webhooks/refund`). Falha → lança (502). */
+    revokeLead: (input: RefundMembersInput) => Promise<{ outcome: string; reason: string | null }>
+    clock?: () => Date
+  }>
+}
+
+const REFUND_REVIEW_PARTIAL =
+  'Devolução parcial: o acesso não é revogado. Conferir se a parte devolvida pede outra ação.'
+
+/**
+ * Decisão 5: o estorno que chegou do Payments. `null` = processado; `Response` = falha a devolver.
+ * Grava a notícia antes (a marca do total), revoga e registra o desfecho.
+ */
+async function handleRefundEvent(
+  deps: WebhookDeps,
+  refunds: NonNullable<WebhookDeps['refunds']>,
+  event: Readonly<{
+    eventName: string
+    paymentId: string
+    subscriptionId: string | null
+    data: Record<string, unknown>
+  }>,
+): Promise<Response | null> {
+  const now = () => (refunds.clock ?? (() => new Date()))()
+  if (event.eventName === 'payment.partially_refunded') {
+    const partialId =
+      typeof event.data.partialRefundId === 'string' ? event.data.partialRefundId : ''
+    if (!partialId) return jsonError('partialRefundId ausente.', 400, 'BAD_REQUEST')
+    const id = `${event.paymentId}:partial:${partialId}`
+    await refunds.store.begin({ id, paymentId: event.paymentId, kind: 'partial' }, now())
+    await refunds.store.finish(
+      id,
+      {
+        flow: 'unknown',
+        state: 'review',
+        reason: REFUND_REVIEW_PARTIAL,
+        details: {
+          amountInCents: event.data.amountInCents ?? null,
+          settledRefundedInCents: event.data.settledRefundedInCents ?? null,
+          paidAmountInCents: event.data.paidAmountInCents ?? null,
+        },
+      },
+      now(),
+    )
+    deps.log?.('payment_refund.partial_review', { paymentId: event.paymentId })
+    return null
+  }
+  const id = event.paymentId
+  // A marca vem ANTES de revogar: a confirmação do mesmo pagamento que chegar depois não concede.
+  await refunds.store.begin({ id, paymentId: event.paymentId, kind: 'full' }, now())
+  if (deps.familyOrders) {
+    const familyOrders = deps.familyOrders
+    let outcome: Awaited<ReturnType<typeof familyOrders.handleRefund>>
+    try {
+      outcome = await familyOrders.handleRefund({ paymentId: event.paymentId })
+    } catch (error) {
+      deps.log?.('family_order.refund_failed', {
+        paymentId: event.paymentId,
+        message: error instanceof Error ? error.message : String(error),
+      })
+      return jsonError('Estorno do pedido pendente; reentregar.', 502, 'REFUND_RETRY')
+    }
+    if (outcome !== 'not_order') {
+      await refunds.store.finish(
+        id,
+        {
+          flow: 'family_order',
+          state: outcome.review ? 'review' : 'applied',
+          reason: outcome.review,
+          details: { results: outcome.results },
+        },
+        now(),
+      )
+      return null
+    }
+  }
+  let lead = await deps.repo.findLeadByPayment(event.paymentId)
+  if (!lead && event.subscriptionId)
+    lead = await deps.repo.findLeadBySubscription(event.subscriptionId)
+  if (!lead) {
+    await refunds.store.finish(
+      id,
+      { flow: 'unknown', state: 'not_found', reason: null, details: null },
+      now(),
+    )
+    deps.log?.('payment_refund.not_found', { paymentId: event.paymentId })
+    return null
+  }
+  let access: SubscriptionCycleAccess | null
+  try {
+    access = readSubscriptionCycleAccess(event.data.cycleAccess)
+  } catch {
+    access = null
+  }
+  let result: { outcome: string; reason: string | null }
+  try {
+    result = await refunds.revokeLead({
+      paymentId: event.paymentId,
+      subscriptionId: event.subscriptionId ?? lead.subscriptionId ?? null,
+      period: access?.kind === 'VERIFIED_PERIOD' ? access.period : null,
+    })
+  } catch (error) {
+    if (error instanceof RefundRetryError)
+      return jsonError('Estorno no Members pendente; reentregar.', 502, 'REFUND_RETRY')
+    throw error
+  }
+  await refunds.store.finish(
+    id,
+    {
+      flow: 'lead',
+      state: result.outcome === 'review' ? 'review' : 'applied',
+      reason: result.reason,
+      details: { leadId: lead.id, outcome: result.outcome },
+    },
+    now(),
+  )
+  deps.log?.('payment_refund.lead', {
+    leadId: lead.id,
+    paymentId: event.paymentId,
+    outcome: result.outcome,
+  })
+  return null
+}
+
+/** Executa um passo do pedido familiar; `null` = falhou e o evento precisa ser reentregue. */
+async function familyOrderStep(
+  deps: WebhookDeps,
+  paymentId: string | null,
+  step: () => Promise<'handled' | 'not_order'>,
+): Promise<'handled' | 'not_order' | null> {
+  try {
+    return await step()
+  } catch (error) {
+    deps.log?.('family_order.webhook_failed', {
+      paymentId,
+      message: error instanceof Error ? error.message : String(error),
+    })
+    return null
+  }
+}
+
+function familyOrderRetry() {
+  return jsonError('Pedido familiar indisponível; reentregar.', 502, 'FAMILY_ORDER_RETRY')
 }
 
 /**
@@ -49,12 +213,14 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
 
   const raw = await request.text()
   let payload: {
+    id?: unknown
     event?: string
     data?: {
       paymentId?: string
       subscriptionId?: string | null
       paidAt?: string
       cycleAccess?: unknown
+      cancellationOrigin?: unknown
     }
   }
   try {
@@ -63,7 +229,14 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
     return jsonError('JSON inválido.', 400, 'BAD_REQUEST')
   }
 
-  const deliveryId = request.headers.get('x-delivery-id')
+  // MP-56: a assinatura do Payments cobre só o CORPO, que já leva o id da entrega. O cabeçalho
+  // `x-delivery-id` não é assinado: diferente do corpo, é outra entrega se passando por esta (a
+  // mesma notícia repetida com outro id escaparia da deduplicação).
+  const headerDeliveryId = request.headers.get('x-delivery-id')
+  const signedDeliveryId = typeof payload.id === 'string' && payload.id ? payload.id : null
+  if (headerDeliveryId && signedDeliveryId && headerDeliveryId !== signedDeliveryId)
+    return jsonError('Entrega diferente da assinada.', 400, 'DELIVERY_ID_MISMATCH')
+  const deliveryId = signedDeliveryId ?? headerDeliveryId
   const eventName = payload.event ?? request.headers.get('x-event-type') ?? ''
   const paymentId = payload.data?.paymentId ?? null
   const subscriptionId =
@@ -75,6 +248,57 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
   // NULL), então reprocessar é seguro e o polling do checkout é a rede extra.
   if (deliveryId && (await deps.repo.isWebhookProcessed(deliveryId))) {
     return json({ ok: true, deduped: true })
+  }
+
+  // Cobrança encerrada de um pedido familiar. Na assinatura, uma recusa (`payment.failed`) ainda
+  // pode ser recuperada pela operadora: só o evento da própria assinatura encerra.
+  const familyOrders = deps.familyOrders
+  if (familyOrders) {
+    const closed =
+      paymentId &&
+      !subscriptionId &&
+      (eventName === 'payment.failed' || eventName === 'payment.expired')
+        ? ({ kind: 'payment', paymentId } as const)
+        : subscriptionId &&
+            (eventName === 'subscription.canceled' || eventName === 'subscription.expired')
+          ? ({
+              kind: 'subscription',
+              subscriptionId,
+              cancellationOrigin:
+                eventName === 'subscription.canceled' &&
+                typeof payload.data?.cancellationOrigin === 'string'
+                  ? payload.data.cancellationOrigin
+                  : null,
+            } as const)
+          : null
+    if (closed) {
+      const outcome = await familyOrderStep(deps, paymentId, () =>
+        familyOrders.handleClosed(closed),
+      )
+      if (outcome === null) return familyOrderRetry()
+      if (outcome === 'handled') {
+        if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+        return json({ ok: true })
+      }
+    }
+  }
+
+  // Decisão 5: estorno total ou devolução parcial.
+  if (
+    deps.refunds &&
+    (eventName === 'payment.refunded' || eventName === 'payment.partially_refunded')
+  ) {
+    if (typeof paymentId !== 'string' || !paymentId)
+      return jsonError('paymentId ausente.', 400, 'BAD_REQUEST')
+    const failed = await handleRefundEvent(deps, deps.refunds, {
+      eventName,
+      paymentId,
+      subscriptionId,
+      data: payload.data ?? {},
+    })
+    if (failed) return failed
+    if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+    return json({ ok: true })
   }
 
   // Payments owns renewal recovery and its notice clock. Acknowledge failure
@@ -96,6 +320,40 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
     if (typeof paymentId !== 'string' || !paymentId) {
       return jsonError('paymentId ausente.', 400, 'BAD_REQUEST')
     }
+    // Decisão 5: o pagamento já foi estornado (o estorno chegou antes desta confirmação). Nada
+    // é concedido nem confirmado; a entrega acabou.
+    if (deps.refunds && (await deps.refunds.store.isRefunded(paymentId))) {
+      deps.log?.('webhook.paid_after_refund', { paymentId })
+      if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+      return json({ ok: true, refunded: true })
+    }
+    const familyPayment = {
+      paymentId,
+      subscriptionId,
+      paidAt: paymentApprovedAt(payload.data?.paidAt),
+      access,
+    }
+    if (familyOrders) {
+      const outcome = await familyOrderStep(deps, paymentId, () =>
+        familyOrders.handlePayment(familyPayment),
+      )
+      if (outcome === null) return familyOrderRetry()
+      if (outcome === 'handled') {
+        // O estorno que correu junto com esta confirmação já gravou a marca, mas pode ter lido as
+        // entregas antes de elas existirem: o mesmo estorno roda de novo (idempotente).
+        if (deps.refunds && (await deps.refunds.store.isRefunded(paymentId))) {
+          const failed = await handleRefundEvent(deps, deps.refunds, {
+            eventName: 'payment.refunded',
+            paymentId,
+            subscriptionId,
+            data: {},
+          })
+          if (failed) return failed
+        }
+        if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+        return json({ ok: true })
+      }
+    }
     let lead = await deps.repo.findLeadByPayment(paymentId)
 
     // Cobrança DESCONHECIDA de uma assinatura conhecida = ciclo criado no payments
@@ -109,6 +367,18 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
       if (bySub) {
         await deps.repo.linkCyclePayment(bySub.id, paymentId)
         lead = bySub
+      }
+    }
+
+    // Nem pedido nem lead: pode ser a cobrança de um pedido cuja resposta de criação se perdeu.
+    if (!lead && familyOrders) {
+      const outcome = await familyOrderStep(deps, paymentId, () =>
+        familyOrders.adoptPayment(familyPayment),
+      )
+      if (outcome === null) return familyOrderRetry()
+      if (outcome === 'handled') {
+        if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+        return json({ ok: true })
       }
     }
 

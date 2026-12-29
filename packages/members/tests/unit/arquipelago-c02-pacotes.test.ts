@@ -5,20 +5,16 @@ import {
   ArquipelagoObjectivesService,
   type ObjetivoRecebido,
 } from '../../src/application/arquipelago/arquipelago-objectives.service'
-import { PlatformActionService } from '../../src/application/learning/platform-action.service'
 import { SectionProgressionService } from '../../src/application/learning/section-progression.service'
 import type { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
 import type { ProjectExecutionChecker } from '../../src/domain/ports/project-execution-checker.port'
 import {
-  InMemoryAvatarRepository,
   InMemoryCertificateRepository,
   InMemoryProgressRepository,
   InMemoryQuizAttemptRepository,
-  InMemoryRoomRepository,
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
-import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'
 import { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'
 
 /**
@@ -66,11 +62,6 @@ function criar(gabarito: unknown) {
     new InMemoryQuizAttemptRepository(),
     new InMemoryStudioSubmissionRepository(),
     () => new Date('2026-10-30T00:00:00Z'),
-    new PlatformActionService(
-      new InMemoryAvatarRepository(),
-      new InMemoryRoomRepository(),
-      new InMemoryProfilePreferencesRepository(),
-    ),
     new InMemoryCertificateRepository(),
     undefined,
     undefined,

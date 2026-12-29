@@ -1,0 +1,871 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-dias-painel",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1570,
+      "y": 197,
+      "escala": 1.19,
+      "ate": "uma bola sem"
+    },
+    {
+      "id": "zappy",
+      "x": 1450,
+      "y": 65,
+      "escala": 1.65,
+      "de": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": "boa pergunta"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E o dado, não serve?",
+      "tomada": "fala-zappy-matematica-10"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "recall",
+      "arte": "faisca-mat-pistas-bola",
+      "x": 787,
+      "y": 272,
+      "escala": 1.12,
+      "de": "uma coisa redonda",
+      "ate": "uma bola sem",
+      "entrada": "fixa"
+    },
+    {
+      "id": "bancada",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "uma bola sem",
+      "ate": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "uma",
+      "arte": "faisca-mat-pistas-escolha",
+      "x": 197,
+      "y": 351,
+      "escala": 1,
+      "de": {
+        "fala": "achou as duas",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "essa aqui",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "duas",
+      "arte": "faisca-mat-pistas-escolha",
+      "x": 728,
+      "y": 351,
+      "escala": 1,
+      "de": {
+        "fala": "achou as duas",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "lisa",
+      "arte": "faisca-mat-pistas-bola",
+      "x": 230,
+      "y": 383,
+      "escala": 1,
+      "de": "uma bola sem",
+      "ate": {
+        "fala": "essa aqui",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "colorida",
+      "arte": "faisca-mat-pistas-listrada",
+      "x": 760,
+      "y": 383,
+      "escala": 1,
+      "de": "uma bola sem",
+      "ate": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "cubo",
+      "arte": "faisca-mat-pistas-listrado",
+      "x": 1290,
+      "y": 383,
+      "escala": 1,
+      "de": "uma bola sem",
+      "ate": {
+        "fala": "essa aqui",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "pista-1",
+      "arte": "faisca-mat-pistas-redondo",
+      "x": 684,
+      "y": 136,
+      "escala": 1,
+      "de": "a primeira pista",
+      "ate": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "pista-2",
+      "arte": "faisca-mat-pistas-listras",
+      "x": 1000,
+      "y": 136,
+      "escala": 1,
+      "de": "tem listras das",
+      "ate": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "sim-bola",
+      "arte": "faisca-mat-pistas-brilha",
+      "x": 690,
+      "y": 383,
+      "escala": 1,
+      "de": {
+        "fala": "essa aqui",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "duvida",
+      "arte": "faisca-mat-pistas-listrado",
+      "x": 295,
+      "y": 212,
+      "escala": 1.32,
+      "de": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": "boa pergunta",
+      "entrada": "fixa"
+    },
+    {
+      "id": "cartao-1",
+      "arte": "faisca-mat-pistas-redondo",
+      "x": 523,
+      "y": 177,
+      "escala": 1.53,
+      "de": "boa pergunta",
+      "ate": "vamos brincar com peças",
+      "entrada": "fixa"
+    },
+    {
+      "id": "cartao-2",
+      "arte": "faisca-mat-pistas-listras",
+      "x": 1013,
+      "y": 177,
+      "escala": 1.53,
+      "de": "boa pergunta",
+      "ate": "vamos brincar com peças",
+      "entrada": "fixa"
+    },
+    {
+      "id": "dado-teste",
+      "arte": "faisca-mat-pistas-listrado",
+      "x": 760,
+      "y": 500,
+      "escala": 1,
+      "de": "boa pergunta",
+      "ate": "a bola listrada combina",
+      "entrada": "fixa"
+    },
+    {
+      "id": "pontas",
+      "arte": "faisca-mat-pistas-quinas",
+      "x": 760,
+      "y": 500,
+      "escala": 1,
+      "de": "mas tem cantos",
+      "ate": "a bola listrada combina",
+      "entrada": "fixa"
+    },
+    {
+      "id": "acerto-listras",
+      "arte": "faisca-mat-pistas-sim",
+      "x": 1321,
+      "y": 383,
+      "escala": 1,
+      "de": "listras mas",
+      "ate": "a bola listrada combina",
+      "entrada": "crescer"
+    },
+    {
+      "id": "falha",
+      "arte": "faisca-mat-pistas-nao",
+      "x": 830,
+      "y": 383,
+      "escala": 1,
+      "de": "ele não é",
+      "ate": "a bola listrada combina",
+      "entrada": "crescer"
+    },
+    {
+      "id": "combina",
+      "arte": "faisca-mat-pistas-listrada",
+      "x": 760,
+      "y": 500,
+      "escala": 1,
+      "de": "a bola listrada combina",
+      "ate": "vamos brincar com peças",
+      "entrada": "fixa"
+    },
+    {
+      "id": "bate-1",
+      "arte": "faisca-mat-pistas-sim",
+      "x": 830,
+      "y": 383,
+      "escala": 1,
+      "de": "combina com as duas",
+      "ate": "vamos brincar com peças",
+      "entrada": "crescer"
+    },
+    {
+      "id": "bate-2",
+      "arte": "faisca-mat-pistas-sim",
+      "x": 1321,
+      "y": 383,
+      "escala": 1,
+      "de": "as duas pistas",
+      "ate": "vamos brincar com peças",
+      "entrada": "crescer"
+    },
+    {
+      "id": "apresentacao",
+      "arte": "faisca-ordem-cozinha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "vamos brincar com peças",
+      "ate": "olhe a capa",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "livro-mesa",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "olhe a capa",
+      "ate": "e se a pista",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "livro",
+      "arte": "faisca-mat-pistas-livro",
+      "x": 670,
+      "y": 210,
+      "escala": 1.45,
+      "de": "olhe a capa",
+      "ate": "e se a pista",
+      "entrada": "fixa"
+    },
+    {
+      "id": "reto",
+      "arte": "faisca-mat-pistas-trecho",
+      "x": 612,
+      "y": 152,
+      "escala": 1.45,
+      "de": "cada pedacinho",
+      "ate": "conte comigo",
+      "entrada": "fixa"
+    },
+    {
+      "id": "conta-1",
+      "arte": "faisca-mat-pistas-lado-1",
+      "x": 612,
+      "y": 152,
+      "escala": 1.45,
+      "de": "um dois três quatro",
+      "ate": "e se a pista",
+      "entrada": "fixa"
+    },
+    {
+      "id": "conta-2",
+      "arte": "faisca-mat-pistas-lado-2",
+      "x": 612,
+      "y": 152,
+      "escala": 1.45,
+      "de": "dois três quatro",
+      "ate": "e se a pista",
+      "entrada": "fixa"
+    },
+    {
+      "id": "conta-3",
+      "arte": "faisca-mat-pistas-lado-3",
+      "x": 612,
+      "y": 152,
+      "escala": 1.45,
+      "de": "três quatro voltamos",
+      "ate": "e se a pista",
+      "entrada": "fixa"
+    },
+    {
+      "id": "conta-4",
+      "arte": "faisca-mat-pistas-lado-4",
+      "x": 612,
+      "y": 152,
+      "escala": 1.45,
+      "de": "quatro voltamos",
+      "ate": "e se a pista",
+      "entrada": "fixa"
+    },
+    {
+      "id": "primeira",
+      "arte": "faisca-mat-pistas-rodada-1",
+      "x": 384,
+      "y": 210,
+      "escala": 1,
+      "de": "e se a pista",
+      "ate": "depois procure uma",
+      "entrada": "fixa"
+    },
+    {
+      "id": "segunda",
+      "arte": "faisca-mat-pistas-rodada-2",
+      "x": 692,
+      "y": 210,
+      "escala": 1,
+      "de": "depois procure uma",
+      "entrada": "fixa"
+    },
+    {
+      "id": "ouvir",
+      "arte": "faisca-mat-dias-toque",
+      "x": 1203,
+      "y": 298,
+      "escala": 0.64,
+      "de": "toque no cartão",
+      "entrada": "crescer"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "ate": "uma bola sem",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "lisa",
+      "de": "uma bola sem",
+      "ate": "a primeira pista",
+      "zoom": 1.2,
+      "centroX": 960,
+      "centroY": 570,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "pista-1",
+      "de": "a primeira pista",
+      "ate": "aponte para cada",
+      "zoom": 1.14,
+      "centroX": 960,
+      "centroY": 480,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "lisa",
+      "de": "aponte para cada",
+      "ate": {
+        "fala": "achou as duas",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "zoom": 1.22,
+      "centroX": 960,
+      "centroY": 470,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "duas",
+      "de": {
+        "fala": "achou as duas",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": "das duas bolas",
+      "zoom": 1.15,
+      "centroX": 960,
+      "centroY": 480,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "duas",
+      "de": "das duas bolas",
+      "ate": {
+        "fala": "essa aqui",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "zoom": 1.23,
+      "centroX": 960,
+      "centroY": 476,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "colorida",
+      "de": {
+        "fala": "essa aqui",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "zoom": 1.38,
+      "centroX": 960,
+      "centroY": 485,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": {
+        "fala": "e o dado não",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": "boa pergunta",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "dado-teste",
+      "de": "boa pergunta",
+      "ate": "a bola listrada combina",
+      "zoom": 1.15,
+      "centroX": 960,
+      "centroY": 523,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "combina",
+      "de": "a bola listrada combina",
+      "ate": "vamos brincar com peças",
+      "zoom": 1.25,
+      "centroX": 960,
+      "centroY": 534,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "vamos brincar com peças",
+      "ate": "olhe a capa",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "livro",
+      "de": "olhe a capa",
+      "ate": "conte comigo",
+      "zoom": 1.32,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "livro",
+      "de": "conte comigo",
+      "ate": "e se a pista",
+      "zoom": 1.39,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "primeira",
+      "de": "e se a pista",
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "zoom": 1.53,
+      "centroX": 960,
+      "centroY": 490,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "ate": "depois procure uma",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        },
+        {
+          "ids": ["primeira"],
+          "dx": 308,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "depois procure uma",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "a pista da debinha",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.69
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vamos brincar com peças",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.95
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua",
+        "offset": 0.52,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.53
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "se quiser ouvir",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.8
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": "uma bola sem",
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": "a primeira pista",
+        "efeito": "tecido",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "achou as duas",
+          "offset": 0.19,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.34
+      },
+      {
+        "em": "tem listras das",
+        "efeito": "tecido",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "essa aqui",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.26
+      },
+      {
+        "em": "mas tem cantos",
+        "efeito": "clique",
+        "volume": 0.34
+      },
+      {
+        "em": "as duas pistas",
+        "efeito": "sinal",
+        "volume": 0.24
+      },
+      {
+        "em": "olhe a capa",
+        "efeito": "tecido",
+        "volume": 0.34
+      },
+      {
+        "em": "um dois três quatro",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": "dois três quatro",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": "três quatro voltamos",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": "quatro voltamos",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": "e se a pista",
+        "efeito": "tecido",
+        "volume": 0.34
+      },
+      {
+        "em": "depois procure uma",
+        "efeito": "tecido",
+        "volume": 0.34
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Separar as duas bolas",
+      "ilustracao": "duas"
+    },
+    {
+      "acao": "Verificar as listras do dado",
+      "ilustracao": "duvida"
+    },
+    {
+      "acao": "Conferir as duas pistas",
+      "ilustracao": "combina"
+    },
+    {
+      "acao": "Contar os lados da capa",
+      "ilustracao": "conta-4"
+    },
+    {
+      "acao": "Procurar uma peça dentro da caixa",
+      "ilustracao": "segunda"
+    }
+  ]
+}

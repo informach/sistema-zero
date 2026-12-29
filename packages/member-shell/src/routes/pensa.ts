@@ -36,14 +36,25 @@ import type { PensaClient } from '../server/pensa-client'
 import { pensaLlmAvailable } from '../server/pensa-llm'
 import { r2PresignGetUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
+import { pensaBoardRoute } from './pensa-board'
 
 const uuid = z.uuid()
 const RequestId = z.strictObject({ requestId: uuid })
 const WorkRequest = z.strictObject({ requestId: uuid, retry: z.boolean().optional() })
-const error = (status: number, message: string, code = 'OPERATION_FAILED') =>
+/**
+ * Virada, lote V2: `retryAfter` só vem no 503 da fonte das criações pausada (a cópia e a
+ * restauração do jogo); o cabeçalho segue para o cliente esperar e tentar de novo.
+ */
+const error = (status: number, message: string, code = 'OPERATION_FAILED', retryAfter?: string) =>
   NextResponse.json(
     { error: { code, message } },
-    { status, headers: { 'Cache-Control': 'private, no-store' } },
+    {
+      status,
+      headers: {
+        'Cache-Control': 'private, no-store',
+        ...(retryAfter ? { 'retry-after': retryAfter } : {}),
+      },
+    },
   )
 const reply = (response: { status: number; body: unknown }) =>
   response.status === 204
@@ -107,7 +118,7 @@ export function createPensaRoutes({
 }: {
   members: PensaClient &
     PensaContextMembers &
-    Pick<MembersClient, 'getAiCredits' | 'getGamification'>
+    Pick<MembersClient, 'getAiCredits' | 'getGamification' | 'aiUsageConsume'>
   audience?: 'kids' | 'adult'
   session: Pick<SessionModule, 'getSession'>
   loadContext?: typeof loadPensaContext
@@ -132,6 +143,14 @@ export function createPensaRoutes({
       )
     if (request.method !== 'GET' && isReadonlyImpersonation(user))
       return error(403, 'A sessão de suporte é só leitura.', 'IMPERSONATION_READONLY')
+    const boardPath = (await route.params).path ?? []
+    if (boardPath[0] === 'boards') {
+      try {
+        return await pensaBoardRoute(request, boardPath, members)
+      } catch {
+        return error(503, 'O quadro não respondeu agora. Sua edição continua nesta janela.')
+      }
+    }
     const actor: PensaActor = {
       ...(audience === 'adult' ? { audience: 'adult' as const } : {}),
       profileId: user.id,
@@ -140,13 +159,14 @@ export function createPensaRoutes({
     }
     if (
       audience === 'adult' &&
+      request.method !== 'GET' &&
       request.method !== 'DELETE' &&
       (!(await hasAdultCapability(members, user, 'pensa')) ||
         !(await hasAdultCapability(members, user, 'ai')))
     )
       return error(
         403,
-        'O Pensa será liberado após a formação avançada.',
+        'O Pensa não está liberado para a faixa Realizador agora.',
         'ADULT_CAPABILITY_REQUIRED',
       )
     const { path = [] } = await route.params
@@ -220,11 +240,15 @@ export function createPensaRoutes({
         if (audience === 'kids') {
           const capability = await readKidsCapabilities(members, ['pensa', 'ai'])
           if (capability === 'unavailable')
-            return error(503, 'Não consegui conferir sua jornada agora.', 'JOURNEY_UNAVAILABLE')
+            return error(
+              503,
+              'Não consegui conferir suas ferramentas agora.',
+              'JOURNEY_UNAVAILABLE',
+            )
           if (capability !== 'allowed')
             return error(
               403,
-              'O Pensa ainda não está liberado na sua jornada.',
+              'O Pensa ainda não está liberado na sua faixa.',
               'JOURNEY_CAPABILITY_REQUIRED',
             )
         }
@@ -366,11 +390,15 @@ export function createPensaRoutes({
         if (audience === 'kids') {
           const capability = await readKidsCapabilities(members, ['pensa', 'ai'])
           if (capability === 'unavailable')
-            return error(503, 'Não consegui conferir sua jornada agora.', 'JOURNEY_UNAVAILABLE')
+            return error(
+              503,
+              'Não consegui conferir suas ferramentas agora.',
+              'JOURNEY_UNAVAILABLE',
+            )
           if (capability !== 'allowed')
             return error(
               403,
-              'O Pensa ainda não está liberado na sua jornada.',
+              'O Pensa ainda não está liberado na sua faixa.',
               'JOURNEY_CAPABILITY_REQUIRED',
             )
         }
@@ -549,7 +577,8 @@ export function createPensaRoutes({
     } catch (cause) {
       if (cause instanceof z.ZodError)
         return error(400, 'Confira os campos e tente de novo.', 'VALIDATION_ERROR')
-      if (cause instanceof PensaUnavailable) return error(cause.status, cause.message, cause.code)
+      if (cause instanceof PensaUnavailable)
+        return error(cause.status, cause.message, cause.code, cause.retryAfter)
       console.error('[pensa] pedido interrompido', {
         name: cause instanceof Error ? cause.name : typeof cause,
       })

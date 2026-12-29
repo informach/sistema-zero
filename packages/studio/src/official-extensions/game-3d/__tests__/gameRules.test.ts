@@ -234,6 +234,18 @@ describe('Jogo 3D — regras de jogo de ponta a ponta', () => {
     expect(quadros).toBe(3)
   })
 
+  it('a regra escrita à mão antes do primeiro runProject continua valendo', () => {
+    const { real, fire } = boot()
+    let teclas = 0
+    real.onKey?.('Space', () => teclas++)
+    real.runProject?.(() => {
+      real.createFullscreenScene?.('#000')
+    })
+    fire('keydown', { code: 'Space', preventDefault() {} })
+    fire('keyup', { code: 'Space', preventDefault() {} })
+    expect(teclas).toBe(1)
+  })
+
   it('"Quando apertar a tecla" roda uma vez por aperto e "clicar no objeto" acerta o objeto', () => {
     const { real, fire } = boot()
     let teclas = 0

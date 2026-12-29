@@ -1,9 +1,14 @@
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { EditableStudioProject as Project } from '../src/core/editableProject'
 import { LESSON_DEFAULT_FEATURES } from '../src/studio/lessonFeatures'
 import type { StudioHandle, StudioLessonProps } from '../src/studio/types'
-import { PLAYGROUND_LESSON, PLAYGROUND_PREVIEW_SHELL_URL } from './initialQuery'
+import {
+  PLAYGROUND_LESSON,
+  PLAYGROUND_PEDAGOGICAL_BAND,
+  PLAYGROUND_PREVIEW_SHELL_URL,
+} from './initialQuery'
 
 /**
  * A aula dentro do playground (`/aula?aula=<curso>/<aula>&bloco=<chave>`): monta o Estúdio da aula
@@ -16,8 +21,10 @@ import { PLAYGROUND_LESSON, PLAYGROUND_PREVIEW_SHELL_URL } from './initialQuery'
  * disto entra no pacote da lista inicial.
  */
 const MANIFESTOS = import.meta.glob<{ default: unknown }>([
-  '../../../docs/aulas-interativas/faisca/cade-todo-mundo/*.manifesto.json',
-  '../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/*.manifesto.json',
+  '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/*.manifesto.json',
+  '../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/*.manifesto.json',
+  '../../../docs/aulas-interativas/faisca/criacao-de-jogos/*/*.manifesto.json',
+  '../../../docs/aulas-interativas/explorador/criacao-de-jogos/*/*.manifesto.json',
 ])
 
 // O `StudioLesson` é o `StudioCore` com os recursos da aula desligados. Aqui a aula entra pela
@@ -263,7 +270,7 @@ export function LessonHarness(): JSX.Element {
   )
   if (estado.fase === 'carregando') return carregando
   const { content } = estado.bloco
-  return (
+  const editor = (
     <Suspense fallback={carregando}>
       <div className="h-full" data-aula-bloco={estado.bloco.key}>
         <StudioDaAula
@@ -275,7 +282,17 @@ export function LessonHarness(): JSX.Element {
           allowedModes={content.allowedModes}
           allowLevelReveal={content.allowLevelReveal}
           // Os mesmos cortes que a página da aula faz para o aluno.
-          features={{ ...LESSON_DEFAULT_FEATURES, extensions: false }}
+          // `&faixa=faisca` e `&faixa=explorador` abrem os cursos da Cena Viva no jeito da faixa, como
+          // `cenaVivaEditorSetup`.
+          features={{
+            ...LESSON_DEFAULT_FEATURES,
+            extensions: false,
+            faisca: PLAYGROUND_PEDAGOGICAL_BAND === 'faisca',
+            explorador:
+              PLAYGROUND_PEDAGOGICAL_BAND === 'explorador' &&
+              content.initialProject.installedExtensions.some(({ id }) => id === 'cena-viva'),
+            blockWords: true,
+          }}
           persistence="none"
           blockUnloadWhenDirty={false}
           previewShellUrl={PLAYGROUND_PREVIEW_SHELL_URL}
@@ -283,4 +300,6 @@ export function LessonHarness(): JSX.Element {
       </div>
     </Suspense>
   )
+  // Com `&faixa=`, as peças do design system, como o community-kids liga.
+  return PLAYGROUND_PEDAGOGICAL_BAND ? <PecasDoKids>{editor}</PecasDoKids> : editor
 }

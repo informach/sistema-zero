@@ -53,7 +53,7 @@ export async function createGameTree(template: StudioProTemplateMetadata): Promi
       : template.engine === 'three'
         ? { three: STUDIO_THREE_VERSION }
         : {}
-  const devDependencies: Record<string, string> = { vite: '8.1.6', typescript: '5.9.3' }
+  const devDependencies: Record<string, string> = { vite: '8.1.7', typescript: '5.9.3' }
   if (template.engine === 'three') devDependencies['@types/three'] = STUDIO_THREE_TYPES_VERSION
   const sources: Record<string, string> = {
     'THIRD_PARTY_NOTICES.md': GAMEDEV_NOTICES,

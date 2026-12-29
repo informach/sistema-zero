@@ -2,6 +2,7 @@ import type { Logger } from '@sistemazero/core/logging'
 import { composeServiceDescription } from '../../domain/dps/emitter-profile'
 import { SkipReason } from '../../domain/invoice/invoice.status'
 import { redactSensitiveText } from '../../domain/invoice/redact-documents'
+import { netPaidCents } from '../../domain/money'
 import type { CatalogClient, PaymentsClient } from '../../domain/ports/clients.port'
 import type { Invoice, InvoiceRepository } from '../../domain/ports/invoice-repository.port'
 
@@ -57,6 +58,8 @@ export class HandlePaymentWebhookService {
         return this.onPaid(paymentId)
       case 'payment.refunded':
         return this.onRefunded(paymentId)
+      case 'payment.partially_refunded':
+        return this.onPartiallyRefunded(paymentId)
       default:
         // Evento não-assinado/futuro: consumir sem efeito.
         return { kind: 'ok' }
@@ -78,6 +81,12 @@ export class HandlePaymentWebhookService {
     if (snapshot.status !== 'PAID' || !snapshot.paidAt) {
       // Corrida paid→refunded antes de processarmos: não agenda nada.
       this.logger.info('fiscal.paid_but_not_paid_anymore', { paymentId, status: snapshot.status })
+      return { kind: 'ok' }
+    }
+    // A nota descreve o que ficou pago: devolução parcial já liquidada sai do valor.
+    const amountInCents = netPaidCents(snapshot)
+    if (amountInCents <= 0n) {
+      this.logger.info('fiscal.paid_fully_refunded_in_parts', { paymentId })
       return { kind: 'ok' }
     }
 
@@ -131,7 +140,7 @@ export class HandlePaymentWebhookService {
         email: snapshot.customer?.email ?? '',
         document,
       },
-      amountInCents: snapshot.amountInCents,
+      amountInCents,
       serviceDescription,
       offerId,
       guaranteeDays,
@@ -163,6 +172,87 @@ export class HandlePaymentWebhookService {
       scheduledFor: scheduledFor.toISOString(),
     })
     return { kind: 'ok' }
+  }
+
+  /**
+   * Devolução PARCIAL liquidada (saída antecipada do anual por componente; proposta Família:
+   * "conciliar tributos, taxas, bônus e pedidos ligados, sem duplicar devolução"). A NFS-e não
+   * se cancela em parte: a nota ainda agendada passa ao valor líquido; a já emitida fica como
+   * está e a conciliação aflora à equipe (substituir pelo valor líquido é a ação do Admin). O
+   * valor vem do Payments (soma liquidada), então ordem e repetição das entregas não importam.
+   */
+  private async onPartiallyRefunded(paymentId: string): Promise<HandleResult> {
+    let snapshot: Awaited<ReturnType<PaymentsClient['getPayment']>>
+    try {
+      snapshot = await this.payments.getPayment(paymentId)
+    } catch (error) {
+      return { kind: 'retryable', reason: `payments indisponível: ${msg(error)}` }
+    }
+    if (!snapshot) {
+      this.logger.error('fiscal.partial_refund_payment_not_found', { paymentId })
+      return { kind: 'ok' }
+    }
+    const net = netPaidCents(snapshot)
+    // Tudo devolvido (em partes ou de uma vez) é o estorno: mesma regra do integral.
+    if (snapshot.status === 'REFUNDED' || snapshot.refundedAt || net <= 0n)
+      return this.onRefunded(paymentId)
+    if (snapshot.status !== 'PAID') return { kind: 'ok' }
+
+    for (const invoice of await this.invoices.findActiveManyByPaymentId(paymentId)) {
+      if (invoice.amountInCents <= net) continue
+      if (invoice.status === 'SCHEDULED') {
+        const fromCents = invoice.amountInCents
+        if (await this.invoices.reduceScheduledAmount(invoice.id, net)) {
+          await this.invoices.appendEvent(invoice.id, 'AMOUNT_REDUCED', 'system:partial-refund', {
+            paymentId,
+            fromCents: fromCents.toString(),
+            toCents: net.toString(),
+          })
+          this.logger.info('fiscal.amount_reduced_on_partial_refund', {
+            invoiceId: invoice.id,
+            paymentId,
+          })
+          continue
+        }
+        const current = await this.invoices.findById(invoice.id)
+        // Uma réplica está emitindo: ela relê o pagamento antes, mas pode já ter passado dessa
+        // conferência. A reentrega vê o desfecho (agendada de novo ou emitida).
+        if (current?.status === 'SCHEDULED' && current.amountInCents > net)
+          return { kind: 'retryable', reason: 'nota em emissão; conferir o valor depois' }
+        if (current?.status !== 'EMITTED' || current.amountInCents <= net) continue
+        await this.flagEmittedAfterPartialRefund(current, net, snapshot.partialRefundedInCents)
+        continue
+      }
+      if (invoice.status === 'EMITTED')
+        await this.flagEmittedAfterPartialRefund(invoice, net, snapshot.partialRefundedInCents)
+      // CANCEL_PENDING/CANCEL_FAILED: já em análise pela equipe.
+    }
+    return { kind: 'ok' }
+  }
+
+  private async flagEmittedAfterPartialRefund(
+    invoice: Invoice,
+    net: bigint,
+    refunded: bigint,
+  ): Promise<void> {
+    await this.invoices.appendEvent(
+      invoice.id,
+      'PARTIAL_REFUND_RECONCILIATION_REQUIRED',
+      'system:partial-refund',
+      {
+        paymentId: invoice.paymentId,
+        invoiceCents: invoice.amountInCents.toString(),
+        refundedCents: refunded.toString(),
+        netCents: net.toString(),
+      },
+    )
+    // Alertável: a nota emitida descreve mais do que ficou pago. A equipe decide com a
+    // contabilidade (substituir pelo valor líquido no Admin); nada é cancelado sozinho.
+    this.logger.error('fiscal.partial_refund_after_emission', {
+      invoiceId: invoice.id,
+      paymentId: invoice.paymentId,
+      netCents: net.toString(),
+    })
   }
 
   private async onRefunded(paymentId: string): Promise<HandleResult> {

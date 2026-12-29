@@ -92,8 +92,9 @@ describe('copy do presente: as regras de voz valem nos dois públicos', () => {
 describe('página Kids', () => {
   test('conversa com o responsável sobre o filho e diz o que o presente inclui', () => {
     const texto = JSON.stringify(PRESENTE_KIDS)
-    expect(texto).toContain('treinar habilidades cognitivas para a vida')
-    expect(texto).toContain('funções executivas')
+    expect(texto).toContain('a criança aprende a pensar criando jogos')
+    expect(texto).toContain('Cada parte do jogo pede uma ação')
+    expect(texto).not.toMatch(/cognitiv|funções executivas|treinar|treino/i)
     expect(texto).toContain('causa e consequência')
     expect(texto).toContain('O primeiro passo é do responsável')
     expect(texto).toContain('7 dias de acesso ao curso e ao Mural')
@@ -340,7 +341,7 @@ describe('presente pela oferta do catálogo', () => {
       'Presente gratuito, sem cartão e sem assinatura automática',
     ])
     expect(texto).toContain('Transformando o vilão em aliado')
-    expect(texto).toContain('Cursos para pais')
+    expect(texto).toContain('abra o curso em Aprender')
     expect(texto).not.toMatch(/Mural|seu filho|perfil|Cadê|7 dias/)
     expect(P.seoTitle).toBe('Presente para pais: Transformando o vilão em aliado | Sistema Zero')
 
@@ -363,7 +364,7 @@ describe('presente pela oferta do catálogo', () => {
     expect(html).toContain('você confirma que tem 18 anos ou mais')
     expect(html).not.toMatch(/Mural|perfil da criança|responsável pela criança|7 dias/)
     const t = resgateCopy('kids', OFERTA_PAIS, 'pais')
-    expect(t.concluido.proximo).toContain('abra o curso em Cursos para pais')
+    expect(t.concluido.proximo).toContain('abra o curso em Aprender')
     expect(t.concluido.nota).toBe('Este presente não tem prazo e não gera cobrança.')
     expect(cursoParaPaisHref('https://kids.example.com', 'transformando-o-vilao-em-aliado')).toBe(
       'https://kids.example.com/pais/cursos/transformando-o-vilao-em-aliado',
@@ -706,6 +707,17 @@ describe('painel do embaixador', () => {
       id: 'b1',
       status: 'eligible' as const,
       bonusCents: 3000,
+      reconciliation: {
+        originalBonusCents: 3000,
+        effectiveBonusCents: 3000,
+        paidBonusCents: null,
+        contractualOutstandingCents: 0,
+        settledCents: 0,
+        reviewState: 'ready' as const,
+        paidAmountKind: 'none' as const,
+        ledgerVersion: '1',
+        asOf: '2026-10-14T12:00:00Z',
+      },
       subscribedAt: '2026-10-14T12:00:00Z',
       paidMarkedAt: null,
     }
@@ -718,20 +730,20 @@ describe('painel do embaixador', () => {
       />,
     )
     expect(com).toMatch(/R\$\s?45,00/)
-    expect(com).toContain('Kids ou adulta')
-    expect(com).toContain('Cadastre a sua chave para o dinheiro sair')
+    expect(com).toContain('primeira assinatura do Sistema Zero')
+    expect(com).toContain('Cadastre a sua chave Pix para a equipe')
     const plans = renderToStaticMarkup(
       <EmbaixadorBonus
         token={'t'.repeat(20)}
         bonus={{ pixKey: null, items: [], amountCents: 3000, annualAmountCents: 8000 }}
       />,
     )
-    expect(plans).toMatch(/R\$\s?30,00 no plano mensal ou R\$\s?80,00 no anual/)
+    expect(plans).toMatch(/R\$\s?30,00 no plano mensal ou até R\$\s?80,00 no anual/)
     expect(plans).toContain('sem bônus nas renovações')
     const sem = renderToStaticMarkup(
       <EmbaixadorBonus token={'t'.repeat(20)} bonus={{ pixKey: 'a@b.com', items: [] }} />,
     )
-    expect(sem).toContain('você recebe um bônus, depois dos 7 dias de garantia')
+    expect(sem).toContain('você pode receber um bônus')
     expect(sem).not.toMatch(/R\$\s?\d/)
   })
 
@@ -760,10 +772,11 @@ describe('painel do embaixador', () => {
     const page = await src('pages/kids/embaixadores.astro')
     expect(page).toContain('Seja embaixador | Sistema Zero')
     expect(page).toContain('ou a um adulto')
-    expect(page).toContain('Meu perfil')
-    // A seção Embaixador de Meu perfil no app adulto (`id="embaixador"` no community).
-    expect(page).toContain('/perfil#embaixador`')
-    expect(page).toContain('/pais/conta#embaixador`')
+    // A seção Embaixador da Conta do Sistema Zero Família (`id="embaixador"`): um botão só, porque o
+    // app adulto e a antiga área dos pais do Kids são o mesmo lugar desde o corte (fase 2).
+    expect(page).toContain('abra Conta e a seção Embaixador')
+    expect(page).toContain('/conta#embaixador`')
+    expect(page).not.toContain('/pais/conta#embaixador')
     expect(JSON.stringify(AMBASSADOR_SECTIONS)).toContain('a versão adulta')
   })
 })

@@ -1,0 +1,131 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-2",
+  "title": "Programe a entrega",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Passos de robô\n\nCriar uma rota curta e localizar o primeiro passo que impediu a entrega.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A caixa no caminho\n\nCriar uma rota curta e localizar o primeiro passo que impediu a entrega.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Cada seta vale uma casa, e a ponta mostra para onde o robô vai.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o robô até a bandeira com três setas.",
+                "hints": [
+                  "Ponha o dedo no robô e conte as casas até a bandeira.",
+                  "Quantas casas o robô precisa subir? E quantas precisa andar para a direita?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "entrega",
+                  "historia": "No clube, a gente brinca de robô: o Dedé é o robô e faz exatamente o que mandam, nem mais nem menos. “Robô, anda um pouquinho!” E olha só: ele foi andando até bater na parede! Um pouquinho não diz quanto. Por isso o robô do clube só entende setas, e cada seta vale uma casa do chão. A ponta da seta mostra para onde ele vai. Aqui, a seta para cima faz o Dedé subir uma casa. A outra leva o Dedé uma casa para a direita. Agora o Dedé quer chegar à cesta de bolas. Ponha o dedo no Dedé. Que caminho você faria até a cesta? Mostre com o dedo, uma casa de cada vez. Três casas: duas para cima e uma para a direita! Será que dá para chegar começando pela direita? Dá, sim! Uma para a direita e duas para cima. A ordem das setas mudou, e ele chegou à mesma cesta. Um lugar pode ter mais de um caminho.",
+                  "titulo": "Passos de robô"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "entrega",
+                  "planos": [[0, 0, 1], [0, 1, 0], [1, 0, 0]],
+                  "ajuste": "Confira para que lado o robô pode andar.",
+                  "tente": "Uma seta levou o robô para fora. Troque a seta marcada.",
+                  "explanation": "Entrega feita! Você pode subir no começo, no meio ou no fim."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Siga o plano seta por seta e ache a primeira que não deu certo. As de antes podem ficar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conserte a entrega. Desvie da pedra.",
+                "hints": [
+                  "Teste e veja em qual seta o robô para.",
+                  "Olhe as casas em volta da pedra: por qual fileira o robô passa livre?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "obra",
+                  "historia": "Cada seta leva o robô uma casa. O Dedé vai até a cesta. Mas hoje alguém deixou uma caixa de brinquedos no caminho. A Debinha mostrou as mesmas setas de antes, e lá foi ele: deu um passo e... opa, parou! “Então eu jogo o plano inteiro fora e começo de novo?” Calma, Zappy, não precisa. A gente segue o plano seta por seta, até achar o erro. Aponte a seta em que o robô parou. A segunda! A primeira fica. E o que você mudaria para ele passar longe da caixa? Dá para trocar a ordem: sobe, vai para a direita e sobe. Chegou à cesta! Agora é a sua vez! Leve o robô até a bandeira. Toque em Direita ou Cima até colocar três setas. Toque em Testar. Depois, aparece uma pedra. Teste as setas que já estão lá. Troque a seta marcada e teste de novo!",
+                  "titulo": "A caixa no caminho"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "obra",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "A pedra está logo depois da saída. Troque a seta marcada.",
+                  "tente": "Siga o robô casa por casa até a bandeira.",
+                  "explanation": "Você achou o bloqueio e mudou o caminho até a bandeira."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Passos de robô",
+      "objective": "Criar uma rota curta e localizar o primeiro passo que impediu a entrega.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A caixa no caminho",
+      "objective": "Criar uma rota curta e localizar o primeiro passo que impediu a entrega.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar uma rota curta e localizar o primeiro passo que impediu a entrega.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

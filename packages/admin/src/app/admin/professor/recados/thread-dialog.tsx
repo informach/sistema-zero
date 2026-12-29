@@ -1,6 +1,8 @@
 'use client'
 
+import { conversationSubjectId } from '@sistemazero/core/conversations'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
+import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Skeleton } from '@sistemazero/ui/skeleton'
@@ -17,6 +19,7 @@ import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { COMMUNITY_NAMES } from '@/lib/platform'
 import { threadSubject } from '@/lib/teacher-thread-subject'
 import type { TeacherThreadView } from '@/lib/types'
+import { HelpRoutePanel } from './help-route-panel'
 import { CONTEXT_DETAIL, WORKFLOW_STATUSES, workflowLabel } from './recados-copy'
 
 /** Teto do corpo — espelha o DTO do members (`TeacherThreadReplyBody`). */
@@ -49,6 +52,7 @@ export function ThreadDialog({ threadId, studentName, onClose, onLoaded }: Props
   const [thread, setThread] = useState<TeacherThreadView | null>(null)
   const [loading, setLoading] = useState(true)
   const [reply, setReply] = useState('')
+  const pendingReply = useRef(new PendingLearningOperation())
   const [sending, setSending] = useState(false)
   const [loadingOlder, setLoadingOlder] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -106,17 +110,22 @@ export function ThreadDialog({ threadId, studentName, onClose, onLoaded }: Props
       toast.error(`O recado passou de ${MAX_BODY} caracteres. Encurte um pouco e envie de novo.`)
       return
     }
+    const operation = pendingReply.current.capture(`conversation:${threadId}`, { body })
     setSending(true)
     try {
       const updated = await apiSend<TeacherThreadView>(
         `/api/members/teacher-threads/${threadId}/messages`,
         'POST',
-        { body },
+        { id: operation.operationId, body },
       )
+      pendingReply.current.confirmed(operation.operationId)
       setThread(updated)
       setReply('')
     } catch (err) {
-      toast.error((err as ApiError).message ?? 'O recado não foi enviado. Tente de novo.')
+      toast.error(
+        (err as ApiError).message ??
+          'Não foi possível confirmar o envio. Tente de novo com o mesmo texto.',
+      )
     } finally {
       setSending(false)
     }
@@ -180,7 +189,13 @@ export function ThreadDialog({ threadId, studentName, onClose, onLoaded }: Props
                   void apiSend<TeacherThreadView>(
                     `/api/members/teacher-threads/${threadId}/status`,
                     'POST',
-                    { status: e.target.value },
+                    {
+                      workflowStatus: e.target.value,
+                      expected: {
+                        lastMessageSequence: thread.lastMessageSequence,
+                        workflowStatus: thread.workflowStatus,
+                      },
+                    },
                   )
                     .then((updated) => {
                       setThread(updated)
@@ -201,6 +216,7 @@ export function ThreadDialog({ threadId, studentName, onClose, onLoaded }: Props
                 {statusSaved ? 'Salvo' : ''}
               </span>
             </div>
+            <HelpRoutePanel threadId={thread.id} />
             {thread.messages
               .filter((m) => m.helpContext)
               .slice(-1)
@@ -233,9 +249,7 @@ export function ThreadDialog({ threadId, studentName, onClose, onLoaded }: Props
 
             {thread.lessonId ? (
               <LessonLearningPanel
-                lessonId={thread.lessonId}
-                userId={thread.userId}
-                accountId={thread.accountId ?? thread.userId}
+                conversationId={thread.id}
                 sectionId={
                   thread.contextType === 'lesson_section'
                     ? thread.contextRef?.split(':')[1]
@@ -300,8 +314,9 @@ export function ThreadDialog({ threadId, studentName, onClose, onLoaded }: Props
         <StudioSubmissionViewer
           open
           onClose={() => setViewingSubmission(false)}
+          conversationId={thread.id}
           blockId={thread.contextRef}
-          userId={thread.userId}
+          userId={conversationSubjectId(thread.subject)}
           studentName={studentName}
           audience={thread.audience}
           courseId={thread.courseId}

@@ -1,5 +1,6 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
-import { Elysia } from 'elysia'
+import { TEACHING_ROLES } from '@sistemazero/core/identity'
+import { Elysia, t } from 'elysia'
 import type { BatchGetProfilesService } from '../../../application/admin/batch-get-profiles/batch-get-profiles.service'
 import type { BatchGetUsersService } from '../../../application/admin/batch-get-users/batch-get-users.service'
 import type { CreateUserService } from '../../../application/admin/create-user/create-user.service'
@@ -20,6 +21,7 @@ import { type GatewayActor, resolveGatewayActor } from '../auth'
 import {
   BatchGetUsersBody,
   CreateUserBody,
+  ImpersonateBody,
   ListAuditQuery,
   ListUsersQuery,
   PlatformQuery,
@@ -104,6 +106,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
           requireActor(headers, READ_ROLES)
           return deps.listUsers.execute({
             q: query.q,
+            email: query.email,
             role: query.role,
             status: query.status,
             source: query.source,
@@ -133,6 +136,31 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         },
         { body: CreateUserBody },
       )
+      // Só os nomes de quem trabalha no conteúdo (equipe e professores ativos), sem dados da
+      // conta: o admin escolhe autor e revisor por aqui (melhoria do admin, Lote 16).
+      .get('/teaching-people', async ({ headers }) => {
+        requireActor(headers, READ_ROLES)
+        const people: { userId: string; name: string; role: UserRole }[] = []
+        for (const role of TEACHING_ROLES) {
+          for (let offset = 0; offset < 1_000; offset += 100) {
+            const page = await deps.listUsers.execute({
+              role,
+              status: 'active',
+              limit: 100,
+              offset,
+            })
+            for (const user of page.items)
+              people.push({
+                userId: user.id,
+                name: `${user.firstName} ${user.lastName}`.trim() || 'Sem nome',
+                // A página veio filtrada por este papel.
+                role,
+              })
+            if (page.items.length < 100) break
+          }
+        }
+        return { people: people.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')) }
+      })
       .post(
         '/users/batch',
         async ({ headers, body }) => {
@@ -224,13 +252,26 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         },
         { params: UserIdParams },
       )
+      // Virada, lote V3b: o que o prepare responderia, só lendo (sem bloquear a conta nem gravar
+      // nada). O painel confere aqui antes de qualquer efeito. 5 segmentos, literal próprio.
+      .get(
+        '/users/:id/deletion/eligibility',
+        async ({ headers, params }) => {
+          const actor = requireActor(headers, DELETE_ROLES)
+          return deps.deleteUser.eligibility({
+            targetId: params.id,
+            actor: { id: actor.id, role: actor.role },
+          })
+        },
+        { params: UserIdParams },
+      )
       // "Entrar como": emite o token de HANDOFF de impersonação (single-use, ~60s).
       // O serviço re-checa a matriz (admin só customer/staff; superadmin qualquer;
       // nunca a si mesmo) — o RBAC do gateway é só a 1ª camada. A URL devolvida
       // aponta p/ a rota `/impersonar` da community, que faz o exchange.
       .post(
         '/users/:id/impersonate',
-        async ({ headers, params, query, set }) => {
+        async ({ headers, params, query, body, set }) => {
           const actor = requireActor(headers, WRITE_ROLES)
           // `?platform=kids` → URL do app kids (a env ausente → 400, ANTES de
           // emitir o token — sem handoff órfão).
@@ -239,6 +280,8 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             actorId: actor.id,
             actorRole: actor.role,
             targetUserId: params.id,
+            // Motivo do "entrar como" (opcional por enquanto; o Admin manda no lote 11).
+            reason: body?.reason,
           })
           set.status = 201
           return {
@@ -247,7 +290,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             communityUrl,
           }
         },
-        { params: UserIdParams, query: PlatformQuery },
+        { params: UserIdParams, query: PlatformQuery, body: t.Optional(ImpersonateBody) },
       )
       // Reenviar CONVITE (link de 1º acesso): cliente cujo link expirou / ainda não
       // definiu a senha. Regenera o token (TTL longo) + reenvia o e-mail welcome.

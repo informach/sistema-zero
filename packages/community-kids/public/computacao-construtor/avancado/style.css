@@ -1,0 +1,554 @@
+/* A Feira em Cena: os desenhos deste nível. As peças que se repetem moram em `../pecas.css`. */
+.sub b {
+  overflow-wrap: anywhere;
+}
+.face {
+  display: block;
+  object-fit: contain;
+}
+.visto {
+  margin-left: auto;
+}
+.opt .visto,
+.pair .visto,
+.slot .visto {
+  color: var(--kz-certo-texto);
+}
+.pair button > .visto {
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: 0;
+}
+/* Um número do programa, com os botões de diminuir e aumentar. */
+.conta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.875rem;
+  border-radius: 0.875rem;
+  background: var(--sz-card);
+  box-shadow: var(--contorno);
+}
+.conta.bad {
+  box-shadow: 0 0 0 4px var(--kz-laranja);
+}
+.conta > b {
+  margin-right: auto;
+}
+.conta > output {
+  width: 1.4em;
+  font-family: var(--font-display);
+  font-size: 1.6em;
+  line-height: 1;
+  text-align: center;
+}
+.conta > button {
+  width: 3.1rem;
+  padding: 0.2rem;
+}
+/* O lugar de um passo, um embaixo do outro. */
+.do-jogo .fileira {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  min-height: 3.4rem;
+  padding: 0.4rem 0.875rem;
+  text-align: left;
+}
+.fileira > b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+}
+
+/* ── 1. Um piso inteiro ── */
+.pavement {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-self: center;
+  gap: 0.3rem;
+  width: min(100%, calc(54cqh * var(--cols) / var(--rows)));
+  padding: 0.5rem;
+  border-radius: 1rem;
+  background: var(--soft);
+}
+.slab {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px dashed var(--sz-field);
+  border-radius: 0.7rem;
+  background: var(--sz-card);
+  color: var(--sz-ink-muted);
+  font-size: 1.2em;
+}
+.slab.laid {
+  border-color: transparent;
+  background: none;
+}
+.slab .pic {
+  width: 100%;
+  height: 100%;
+}
+.borda {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+/* ── 2. A feira em quatro vistas ── */
+.miniGrid {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+.miniGrid > b {
+  font-family: var(--font-display);
+  font-size: 1.2em;
+  text-align: center;
+}
+.do-jogo .miniGrid > button {
+  flex-direction: column;
+  height: min(26cqh, 9rem);
+}
+.miniGrid .ic {
+  width: 2.4em;
+  height: 2.4em;
+  color: var(--kz-azul);
+}
+.graph,
+.graph > div > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.graph {
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  background: var(--soft);
+}
+.graph > div {
+  display: grid;
+  flex: 1;
+  gap: 0.6rem;
+}
+.graph b {
+  flex: 1;
+  padding: 0.6rem 0.4rem;
+  border-radius: 999px;
+  background: var(--sz-card);
+  text-align: center;
+}
+.graph > b {
+  flex: none;
+  padding-inline: 0.875rem;
+}
+.graph .ic {
+  color: var(--v);
+}
+.graph .parada > b:first-of-type {
+  background: var(--kz-azul);
+  color: #fff;
+}
+
+/* ── 3. Atendimento da feira ── */
+.visitantes,
+.comic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.visitantes > div,
+.comic > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.4rem;
+  border-radius: 1rem;
+  background: var(--soft);
+  text-align: center;
+}
+.visitantes strong,
+.comic strong {
+  font-family: var(--font-display);
+  font-size: 1.15em;
+}
+.visitantes .face {
+  width: min(100%, 24cqh, 7rem);
+}
+.visitantes b {
+  width: 92%;
+  margin-top: auto;
+  padding: 0.4rem 0.2rem;
+  border-radius: 0.75rem;
+}
+.visitantes b:not(.deu, .faltou) {
+  background: var(--sz-card);
+}
+
+/* ── 4. Montagem em equipe ── */
+.planSteps {
+  display: grid;
+  gap: 0.75rem;
+}
+.planSteps > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: min(15cqh, 4.5rem);
+  border-radius: 1rem;
+  font-size: 1.1em;
+}
+
+/* ── 5. O mapa em trânsito ── */
+.luzes,
+.codigo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.do-jogo .luzes > button {
+  flex-direction: column;
+  height: min(30cqh, 9rem);
+  padding: 0.25rem;
+}
+.luzes .ic {
+  width: 2.2em;
+  height: 2.2em;
+  color: var(--sz-ink-muted);
+}
+.luzes .on .ic {
+  fill: var(--kz-amarelo);
+  color: var(--ink);
+}
+.luzes b,
+.codigo b {
+  font-family: var(--font-display);
+  font-size: 1.7em;
+  line-height: 1;
+}
+.codigo b {
+  padding: 0.9rem 0;
+  border-radius: 0.875rem;
+  background: var(--soft);
+  text-align: center;
+}
+/* A rota é azul porque a pergunta e a dica falam da faixa azul. */
+.walkMap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-self: center;
+  gap: 0.4rem;
+  width: min(100%, 58cqh, 21rem);
+}
+.do-jogo .casa {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--soft);
+  color: var(--sz-ink-muted);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6em;
+}
+.do-jogo button.casa {
+  background: var(--sz-card);
+  box-shadow: var(--contorno);
+  cursor: pointer;
+}
+.do-jogo .casa.feita {
+  background: var(--kz-azul);
+  color: #fff;
+}
+.casa .gold {
+  fill: var(--kz-amarelo);
+  color: var(--kz-amarelo);
+}
+.do-jogo .casa.aqui {
+  background: var(--sz-action-step);
+  outline: 4px solid var(--kz-amarelo);
+  outline-offset: -4px;
+}
+.do-jogo .seta {
+  flex: 1;
+  min-height: 3.4rem;
+  padding: 0.25rem;
+}
+.do-jogo .lida {
+  outline: 3px solid var(--kz-verde);
+  outline-offset: -3px;
+}
+.setas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ── Abrir as fontes ── */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: min(34cqh, 12rem);
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--soft);
+}
+.sheet > .pic {
+  width: 6rem;
+  height: min(17cqh, 6rem);
+}
+.autoria {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--sz-line);
+}
+.autoria .ic {
+  color: var(--v);
+}
+.autoria .face {
+  width: 2.75rem;
+}
+.sheet > p {
+  width: 100%;
+  font-size: 1.12em;
+  line-height: 1.4;
+}
+
+/* ── 7 e 11. A tirinha e o vídeo ── */
+.comic > div:first-child {
+  background: #fff1d5;
+}
+.comic > div:last-child {
+  background: #ddf9ed;
+}
+.comic .pic,
+.comic .face {
+  width: 90%;
+  height: min(20cqh, 7rem);
+}
+.comic > .apagada {
+  opacity: 0.4;
+}
+
+/* ── 8. Ferramenta certa ── */
+.do-jogo .aparelho {
+  flex-direction: column;
+  padding: 0.875rem 0.5rem;
+}
+.aparelho strong {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.2em;
+}
+.aparelho .pic {
+  width: 90%;
+  height: min(24cqh, 9rem);
+}
+.aparelho > b {
+  width: 92%;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+}
+.aparelho > b:not(.deu, .faltou) {
+  background: var(--soft);
+}
+.aparelho:has(.faltou) .pic {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* ── 9 e 10. O guia do visitante ── */
+.flyer {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: 1rem;
+  box-shadow: var(--contorno);
+  text-align: center;
+}
+.capa,
+.capa > :first-child,
+.itinerary,
+.itinerary b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.capa {
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  background: var(--soft);
+  text-align: left;
+}
+.passos .capa {
+  background: #fff0c4;
+}
+.capa :is(.pic, .face) {
+  width: auto;
+  height: min(18cqh, 6.5rem);
+}
+.capa strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5em;
+  line-height: 1.1;
+}
+.itinerary b {
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  box-shadow: var(--contorno);
+}
+
+/* ── As janelas ── */
+.fontes,
+.bancada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.fontes:has(> :nth-child(3)) {
+  grid-template-columns: repeat(3, 1fr);
+}
+.fontes article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--soft);
+}
+.fontes strong {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.2em;
+}
+.fontes strong .ic,
+.fontes button .ic {
+  color: var(--v);
+}
+.fontes button {
+  margin-top: auto;
+}
+.bancada {
+  align-items: center;
+}
+.bancada .pavement {
+  width: min(100%, calc(18rem * var(--cols) / var(--rows)));
+}
+.compose,
+.compose input {
+  width: 100%;
+}
+.limite {
+  text-align: center;
+  min-height: 1.4em;
+  color: var(--sz-ink-muted);
+  font-weight: 700;
+}
+
+@media (max-aspect-ratio: 1 / 1) and (min-width: 40rem) {
+  .pavement {
+    width: min(100%, calc(30cqh * var(--cols) / var(--rows)));
+  }
+  .walkMap {
+    width: min(100%, 40cqh, 21rem);
+  }
+  .setas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .options:has(> .opt) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .do-jogo .fileira {
+    min-height: 3rem;
+  }
+  .planSteps > span {
+    min-height: min(9cqh, 4.5rem);
+  }
+  .liga > b {
+    height: 2.5rem;
+  }
+  .sheet {
+    min-height: min(24cqh, 12rem);
+    padding: 0.75rem;
+  }
+  .sheet > .pic,
+  .capa :is(.pic, .face) {
+    height: min(11cqh, 6rem);
+  }
+  .comic :is(.pic, .face) {
+    height: min(13cqh, 7rem);
+  }
+  .do-jogo .aparelho {
+    padding-block: 0.6rem;
+  }
+  .aparelho .pic {
+    height: min(14cqh, 9rem);
+  }
+}
+@media (max-width: 40rem) {
+  .pair {
+    gap: 0.5rem;
+  }
+  .do-jogo .pair > button {
+    padding-inline: 0.2rem;
+    font-size: 0.9375rem;
+  }
+  .do-jogo .abas > button {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .abas .visto {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+  }
+  .capa {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .itinerary b {
+    padding-inline: 0.6rem;
+    white-space: nowrap;
+  }
+  .miniGrid {
+    gap: 0.5rem;
+  }
+  .visitantes,
+  .comic {
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+  }
+  .graph > b {
+    padding-inline: 0.6rem;
+  }
+  .fontes,
+  .fontes:has(> :nth-child(3)),
+  .bancada {
+    grid-template-columns: 1fr;
+  }
+}

@@ -409,11 +409,13 @@ export function projectCheckAuthoring(workspace: unknown) {
       for (let index = 0; index < queue.length && !found; index++) {
         const state = queue[index]
         if (!state) continue
-        // Dentro de um bloco vale o "dentro de"; embaixo dele, não (é a mesma sequência).
+        // Dentro de um bloco vale o "dentro de"; embaixo dele, não (é a mesma sequência). A exceção é
+        // o chapéu que começa o programa (os "Quando" da Cena Viva): a fila embaixo é o programa dele.
         const nested = state.inside || state.block.type === within
+        const below = state.inside || (state.block === frame && frame.type === within)
         const steps = [
           ...children(state.block).map((child) => ({ block: child, inside: nested })),
-          ...followers(state.block).map((child) => ({ block: child, inside: state.inside })),
+          ...followers(state.block).map((child) => ({ block: child, inside: below })),
         ]
         for (const step of steps) {
           if (step.block.type === type && (!within || step.inside)) {
@@ -475,6 +477,10 @@ export function projectCheckAuthoring(workspace: unknown) {
       return project.kind !== 'pro' && blocksEnabled && extensions.has('game-2d')
         ? []
         : ['Este objetivo precisa de um projeto com blocos e a extensão Jogo 2D.']
+    if (rule.type === 'cenaVivaResult')
+      return project.kind !== 'pro' && blocksEnabled && extensions.has('cena-viva')
+        ? []
+        : ['Este objetivo precisa de um projeto com blocos e a extensão Cena Viva.']
     // Etapa 2 (18/10/2026): as ideias de programação também são lidas no CÓDIGO. No Pro elas
     // sempre valem (e "usar um bloco" nunca: não há blocos); com a Ponte a criança pode digitá-las.
     if (project.kind === 'pro')
@@ -528,26 +534,26 @@ export function projectCheckAuthoring(workspace: unknown) {
       (!Number.isInteger(rule.count) || rule.count < 0 || rule.count > 200_000)
     )
       errors.push('A quantidade precisa ser um número inteiro entre zero e 200000.')
+    // O chapéu de uma extensão abre a sequência por next, sem conexão previous.
+    // Exija que o comando pertença a esse chapéu e tenha um encaixe compatível.
+    const canPrecede = (following: ServerBlockCatalogEntry) => {
+      if (viaExtension && extensionFrames.includes(block))
+        return followers(block).includes(following)
+      return (
+        block.connections.previous !== undefined &&
+        following.connections.previous !== undefined &&
+        compatible(block.connections.previous, following.connections.previous) &&
+        sameSequence(following)
+      )
+    }
     if (rule.beforeBlock) {
       const following = byType.get(rule.beforeBlock)
-      if (
-        !following ||
-        block.connections.previous === undefined ||
-        following.connections.previous === undefined ||
-        !compatible(block.connections.previous, following.connections.previous) ||
-        !sameSequence(following)
-      )
+      if (!following || !canPrecede(following))
         errors.push('A ordem precisa comparar dois comandos compatíveis na mesma sequência.')
     }
     if (rule.beforePattern) {
       const following = byType.get(rule.beforePattern.blockType)
-      if (
-        !following ||
-        block.connections.previous === undefined ||
-        following.connections.previous === undefined ||
-        !compatible(block.connections.previous, following.connections.previous) ||
-        !sameSequence(following)
-      )
+      if (!following || !canPrecede(following))
         errors.push('A ordem precisa comparar dois comandos compatíveis na mesma sequência.')
       else
         errors.push(

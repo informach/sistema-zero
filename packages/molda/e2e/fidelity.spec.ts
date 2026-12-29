@@ -32,7 +32,7 @@ for (const theme of ['default', 'pink', 'dark'] as const) {
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: 'Modelo car2', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir car2', exact: true }).click()
     await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
     await page.getByRole('button', { name: 'Mover', exact: true }).click()
     // A reproducible camera framing, retaining the real proportions of the source geometry.

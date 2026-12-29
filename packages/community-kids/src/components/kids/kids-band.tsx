@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 /**
@@ -15,9 +15,9 @@ import { cn } from '@/lib/cn'
  * janela — por isso `w-full` e nunca `100vw`, que estouraria a largura da barra
  * lateral.
  *
- * A régua é a das telas-modelo (11/09/2026), medida a 1440px: a coluna à direita do
- * menu de 268px tem 1172px (`73.25rem`) e o conteúdo fica a 64px das bordas dela,
- * o que dá 1044px de linha útil. Em tela maior a régua para ali e centraliza.
+ * A margem dos lados é a da régua da faixa (`--fx-margem`: de 52px na Faísca a 36px no
+ * Realizador; 28px no tablet e 16px no celular), a mesma das galerias. A largura para em
+ * `--kids-content-width`, a coluna ao lado do menu a 1440px; em tela maior, centraliza.
  */
 export type BandTone = 'creme' | 'menta' | 'ceu' | 'lilas' | 'rosa' | 'amarelo' | 'branco'
 
@@ -36,13 +36,22 @@ export function KidsBand({
   children,
   className,
   innerClassName,
+  larga = false,
+  style,
 }: {
   tone: BandTone
   children: ReactNode
+  /**
+   * Régua mais larga (85rem) para a tela que é feita de figuras grandes e precisa da largura (o
+   * Início da Faísca, 15/12/2026). As outras páginas ficam na régua das telas-modelo.
+   */
+  larga?: boolean
   /** Só para o fundo da faixa (decoração, `overflow`). */
   className?: string
   /** Para o container interno (espaçamento vertical da parte). */
   innerClassName?: string
+  /** Variáveis de cor da faixa (a cor da ilha da tela de jogo da Faísca). */
+  style?: CSSProperties
 }) {
   return (
     <div
@@ -50,19 +59,20 @@ export function KidsBand({
         'w-full',
         // A ÚLTIMA faixa vai até o fim: cresce até o pé da janela quando a página é curta
         // (o `<main>` é `flex-col`) e desce por baixo da barra de abas do celular. O
-        // `<main>` reserva 96px (`pb-24`) para a barra fixa, e sem isto esse vão aparecia
+        // `<main>` reserva a altura dela (`--kids-barra`), e sem isto esse vão aparecia
         // como uma tira do fundo da página abaixo do lilás: a margem negativa devolve o
         // espaço e o padding pinta a cor nele; o conteúdo continua acima da barra.
-        'last:grow last:-mb-24 last:pb-24 md:last:mb-0 md:last:pb-0',
+        'last:grow last:-mb-(--kids-barra) last:pb-(--kids-barra)',
         FUNDO[tone],
         className,
       )}
+      style={style}
     >
       <div
         className={cn(
-          // 48px de respiro vertical: o chip do cabeçalho e o primeiro cartão das faixas
-          // ficam a essa distância do topo nas telas-modelo (medido).
-          'mx-auto w-full max-w-[73.25rem] px-5 py-10 md:px-10 md:py-12 lg:px-16',
+          // No tablet e no celular, a margem de cima segue a medida própria da tela.
+          'kids-pagina mx-auto w-full px-(--fx-margem) pt-[var(--kids-respiro,min(2.5rem,calc(var(--fx-margem)*0.8)))] pb-[calc(var(--fx-margem)*1.2)]',
+          larga ? 'max-w-[85rem]' : 'max-w-(--kids-content-width)',
           innerClassName,
         )}
       >

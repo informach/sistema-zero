@@ -1,0 +1,1287 @@
+{
+  "versao": 1,
+  "cenario": "jantar-casa",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 290,
+      "y": 111,
+      "escala": 1.15
+    },
+    {
+      "id": "julio",
+      "x": 592,
+      "y": 162,
+      "escala": 1.03,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "retornos": [
+        {
+          "x": 592,
+          "y": 162,
+          "escala": 1.03,
+          "de": "E olha quem",
+          "ate": "E até o fim"
+        }
+      ]
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 895,
+      "y": 239,
+      "escala": 0.86,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "retornos": [
+        {
+          "x": 895,
+          "y": 239,
+          "escala": 0.86,
+          "de": "E olha quem",
+          "ate": "E até o fim"
+        }
+      ]
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1614,
+      "y": 230,
+      "escala": 0.97,
+      "de": "Hoje eu quero",
+      "ate": "E olha quem",
+      "retornos": [
+        {
+          "x": 1196,
+          "y": 195,
+          "escala": 0.94,
+          "de": {
+            "fala": "E olha quem",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "ate": "E até o fim"
+        }
+      ]
+    },
+    {
+      "id": "zappy",
+      "x": 1220,
+      "y": 46,
+      "escala": 0.94,
+      "de": "Essa foi",
+      "ate": "Só que antes"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "jantar-cadeira",
+      "id": "assentoinicio0",
+      "x": 163,
+      "y": 373,
+      "escala": 1,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cadeira",
+      "id": "assentoinicio1",
+      "x": 465,
+      "y": 373,
+      "escala": 1,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cadeira",
+      "id": "assentoinicio2",
+      "x": 768,
+      "y": 373,
+      "escala": 1,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cadeira",
+      "id": "assentoinicio3",
+      "x": 1069,
+      "y": 373,
+      "escala": 1,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mesa",
+      "id": "mesainicio",
+      "x": 100,
+      "y": 560,
+      "escala": 1,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "massainicio0",
+      "x": 189,
+      "y": 592,
+      "escala": 0.92,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "massainicio1",
+      "x": 491,
+      "y": 592,
+      "escala": 0.92,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "massainicio2",
+      "x": 794,
+      "y": 592,
+      "escala": 0.92,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "massainicio3",
+      "x": 1095,
+      "y": 592,
+      "escala": 0.92,
+      "de": "Hoje eu quero",
+      "ate": "Só que antes",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-sofa",
+      "id": "sofa",
+      "x": 1392,
+      "y": 373,
+      "escala": 1,
+      "de": "Hoje eu quero",
+      "ate": "E olha quem",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-manta",
+      "id": "manta",
+      "x": 1392,
+      "y": 637,
+      "escala": 1,
+      "de": "Hoje eu quero",
+      "ate": "E olha quem",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-fone",
+      "id": "fone",
+      "x": 1507.3,
+      "y": 230.97,
+      "escala": 0.97,
+      "de": "Hoje eu quero",
+      "ate": "E olha quem",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "controle",
+      "x": 1509,
+      "y": 519,
+      "escala": 0.9,
+      "de": "Hoje eu quero",
+      "ate": "E olha quem",
+      "frente": true,
+      "mover": [
+        {
+          "em": "então deixa essa",
+          "x": 1378,
+          "y": 665,
+          "duracao": 0.83,
+          "arco": 28,
+          "proporcao": 0.69
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-vapor",
+      "id": "fumaca0",
+      "x": 254,
+      "y": 524,
+      "escala": 0.65,
+      "de": "O macarrão já",
+      "ate": "E o Dedé",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "O macarrão já",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 254,
+          "y": 456,
+          "duracao": 2.2,
+          "arco": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-vapor",
+      "id": "fumaca1",
+      "x": 555,
+      "y": 524,
+      "escala": 0.65,
+      "de": "O macarrão já",
+      "ate": "E o Dedé",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "O macarrão já",
+            "offset": 0.37,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 555,
+          "y": 456,
+          "duracao": 2.2,
+          "arco": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-vapor",
+      "id": "fumaca2",
+      "x": 856,
+      "y": 524,
+      "escala": 0.65,
+      "de": "O macarrão já",
+      "ate": "E o Dedé",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "O macarrão já",
+            "offset": 0.62,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 856,
+          "y": 456,
+          "duracao": 2.2,
+          "arco": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-fala",
+      "id": "fala",
+      "x": 478,
+      "y": 164,
+      "escala": 1.26,
+      "de": "Daqui a pouco",
+      "ate": "Na minha cabeça",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-pouco",
+      "id": "pouco",
+      "x": 585,
+      "y": 213,
+      "escala": 1,
+      "de": "Daqui a pouco",
+      "ate": "Na minha cabeça",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-ideia",
+      "id": "ideia",
+      "x": 451,
+      "y": 151,
+      "escala": 1.22,
+      "de": "Na minha cabeça",
+      "ate": "Deixa eu voltar",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-escorrer",
+      "id": "escorrer",
+      "x": 531,
+      "y": 202,
+      "escala": 1.03,
+      "de": "faltava escorrer",
+      "ate": "Deixa eu voltar",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-ideia",
+      "id": "ideia-dede",
+      "x": 972,
+      "y": 151,
+      "escala": 1.22,
+      "de": "Na do Dedé",
+      "ate": "Deixa eu voltar",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "mais-uma",
+      "x": 1069,
+      "y": 193,
+      "escala": 1,
+      "de": "ainda dava",
+      "ate": "Deixa eu voltar",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-relogio",
+      "id": "relogio",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": "Deixa eu voltar",
+      "ate": "Filho daqui",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-0",
+      "id": "volta-0",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": "Deixa eu voltar",
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-1",
+      "id": "volta-1",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.36000000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-2",
+      "id": "volta-2",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.44000000000000006,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-3",
+      "id": "volta-3",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-4",
+      "id": "volta-4",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-5",
+      "id": "volta-5",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-6",
+      "id": "volta-6",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.6799999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-7",
+      "id": "volta-7",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.8400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-8",
+      "id": "volta-8",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.8400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.92,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-9",
+      "id": "volta-9",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 0.9199999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deixa eu voltar",
+        "offset": 1.0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-volta-10",
+      "id": "volta-10",
+      "x": 777,
+      "y": 185,
+      "escala": 1.35,
+      "de": {
+        "fala": "Deixa eu voltar",
+        "offset": 1.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Filho daqui",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-panela",
+      "id": "panela",
+      "x": 827,
+      "y": 564,
+      "escala": 1.07,
+      "de": "A água ainda",
+      "ate": "Filho daqui",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-panela",
+      "id": "fervura",
+      "x": 535,
+      "y": 278,
+      "escala": 1.18,
+      "de": "Filho daqui",
+      "ate": "E olha quem",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-10",
+      "id": "10",
+      "x": 512,
+      "y": 544,
+      "escala": 1,
+      "de": "Filho daqui",
+      "ate": "E olha quem",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "partida",
+      "x": 998,
+      "y": 285,
+      "escala": 1.17,
+      "de": "Quanto tempo",
+      "ate": "E olha quem",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-15",
+      "id": "15",
+      "x": 983,
+      "y": 544,
+      "escala": 1,
+      "de": "Quinze",
+      "ate": "E olha quem",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-cadeira",
+      "id": "assentovolta0",
+      "x": 163,
+      "y": 373,
+      "escala": 1,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cadeira",
+      "id": "assentovolta1",
+      "x": 465,
+      "y": 373,
+      "escala": 1,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cadeira",
+      "id": "assentovolta2",
+      "x": 768,
+      "y": 373,
+      "escala": 1,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cadeira",
+      "id": "assentovolta3",
+      "x": 1069,
+      "y": 373,
+      "escala": 1,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mesa",
+      "id": "mesavolta",
+      "x": 100,
+      "y": 560,
+      "escala": 1,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "massavolta0",
+      "x": 189,
+      "y": 592,
+      "escala": 0.92,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "massavolta1",
+      "x": 491,
+      "y": 592,
+      "escala": 0.92,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "massavolta2",
+      "x": 794,
+      "y": 592,
+      "escala": 0.92,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "massavolta3",
+      "x": 1095,
+      "y": 592,
+      "escala": 0.92,
+      "de": "E olha quem",
+      "ate": "E até o fim",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-celular",
+      "id": "celular",
+      "x": 408,
+      "y": 446,
+      "escala": 0.7,
+      "de": "E olha quem",
+      "ate": "Eu achava",
+      "frente": true,
+      "mover": [
+        {
+          "em": "Vou guardar",
+          "x": 483,
+          "y": 592,
+          "duracao": 0.92,
+          "arco": 89
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cesto",
+      "id": "cesto",
+      "x": 414,
+      "y": 631,
+      "escala": 0.73,
+      "de": "E olha quem",
+      "ate": "Eu achava",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mapa",
+      "id": "mapa",
+      "x": 535,
+      "y": 220,
+      "escala": 1.09,
+      "de": "E até o fim",
+      "ate": "Na hora de desligar",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-barco",
+      "id": "barco",
+      "x": 678,
+      "y": 485,
+      "escala": 1,
+      "de": "inventar um jogo",
+      "ate": "Na hora de desligar",
+      "frente": false,
+      "mover": [
+        {
+          "em": "pra você experimentar",
+          "x": 848,
+          "y": 376,
+          "duracao": 1,
+          "arco": 42
+        },
+        {
+          "em": "com seu filho",
+          "x": 1032,
+          "y": 492,
+          "duracao": 0.97,
+          "arco": 33
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-estrela",
+      "id": "estrela",
+      "x": 1200,
+      "y": 242,
+      "escala": 0.87,
+      "de": "até no papel",
+      "ate": "Na hora de desligar",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-fala",
+      "id": "resposta",
+      "x": 784,
+      "y": 235,
+      "escala": 1.25,
+      "de": "Na hora de desligar",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-relogio",
+      "id": "hora",
+      "x": 476,
+      "y": 284,
+      "escala": 0.89,
+      "de": "Na hora de desligar",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-ponteiro",
+      "id": "hora-ponteiro",
+      "x": 476,
+      "y": 284,
+      "escala": 0.89,
+      "de": "Na hora de desligar",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "jantar",
+      "x": 1395,
+      "y": 329,
+      "escala": 1.45,
+      "de": "Na hora de desligar",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 2.13,
+      "centroX": 955,
+      "centroY": 318,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "ate": "Hoje eu quero",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 665,
+          "dy": -48
+        }
+      ]
+    },
+    {
+      "alvo": "dede-inventor",
+      "zoom": 1.87,
+      "centroX": 1405,
+      "centroY": 435,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "proximo",
+      "de": {
+        "fala": "E o Dedé",
+        "offset": -0.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Essa foi",
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.83,
+      "centroX": 530,
+      "centroY": 354,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "de": "Essa foi",
+      "ate": "E se eu desligar",
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 50
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "zoom": 1.89,
+      "centroX": 1230,
+      "centroY": 356,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "proximo",
+      "de": "E se eu desligar",
+      "ate": "Olha Zappy",
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-inventor", "fone", "controle", "sofa", "manta"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "relogio",
+      "zoom": 1.32,
+      "centroX": 960,
+      "centroY": 502,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "detalhe",
+      "de": "Deixa eu voltar",
+      "ate": "Filho daqui",
+      "compor": [
+        {
+          "ids": ["helena", "dede-inventor", "controle", "fone", "sofa", "manta"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.22,
+      "centroX": 791,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "de": "E olha quem",
+      "ate": "Eu achava"
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.2,
+      "centroX": 805,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "conjunto",
+      "de": "Eu achava",
+      "ate": "E até o fim"
+    },
+    {
+      "alvo": "mapa",
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 477,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "superior",
+      "de": "E até o fim",
+      "ate": "Na hora de desligar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Oi",
+      "pose": "aceno",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": "Dedé vem",
+      "pose": "olhar",
+      "segundos": 1.4,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "a Debinha já",
+      "pose": "cara-feliz",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E o Dedé",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.8
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "de fone",
+      "pose": "cara-feliz",
+      "segundos": 0.88
+    },
+    {
+      "ator": "helena",
+      "em": "Essa foi",
+      "pose": "mostrar-tres",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E se eu desligar",
+        "offset": -0.1,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "escuta",
+      "segundos": 2.18
+    },
+    {
+      "ator": "helena",
+      "em": "Olha Zappy",
+      "pose": "cara-cansada",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": "na terceira vez",
+      "pose": "pensar",
+      "segundos": 1.62
+    },
+    {
+      "ator": "helena",
+      "em": "sabe o que",
+      "pose": "e-agora",
+      "segundos": 1.47
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "ainda dava",
+      "pose": "cara-surpresa",
+      "segundos": 1.49
+    },
+    {
+      "ator": "helena",
+      "em": "Deixa eu voltar",
+      "pose": "apresentar",
+      "segundos": 1.13
+    },
+    {
+      "ator": "helena",
+      "em": "dez minutos",
+      "pose": "apresentar",
+      "segundos": 1.39,
+      "alvo": "10"
+    },
+    {
+      "ator": "helena",
+      "em": "Quanto tempo",
+      "pose": "cara-curiosa",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": "Ah então",
+      "pose": "mao-pare",
+      "segundos": 1.12
+    },
+    {
+      "ator": "helena",
+      "em": "Eu vou guardar",
+      "pose": "cara-surpresa",
+      "segundos": 0.83
+    },
+    {
+      "ator": "helena",
+      "em": "Eu achava",
+      "pose": "pensar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": "só precisei",
+      "pose": "apresentar",
+      "segundos": 1.81
+    },
+    {
+      "ator": "helena",
+      "em": "Na hora de desligar",
+      "pose": "cara-curiosa",
+      "segundos": 4.32
+    },
+    {
+      "ator": "helena",
+      "em": "você já falou",
+      "pose": "escuta",
+      "segundos": 2.21
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um lugar vazio enquanto os outros jantam",
+      "ilustracao": "mesainicio"
+    },
+    {
+      "acao": "Uma nova partida pouco antes de comer",
+      "ilustracao": "controle"
+    },
+    {
+      "acao": "Dois sentidos para daqui a pouco",
+      "ilustracao": "escorrer"
+    },
+    {
+      "acao": "Recuar dez minutos",
+      "ilustracao": "volta-10"
+    },
+    {
+      "acao": "Quinze minutos de jogo e dez até o jantar",
+      "ilustracao": "15"
+    },
+    {
+      "acao": "Helena guarda o próprio celular",
+      "ilustracao": "celular"
+    },
+    {
+      "acao": "Uma partida de papel até o farol",
+      "ilustracao": "mapa"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se eu desligar logo esse jogo?",
+      "tomada": "fala-zappy-vilao-1"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.74,
+    "abelha": 0.15,
+    "efeitos": [
+      {
+        "em": "Deixa eu voltar",
+        "efeito": "tecido",
+        "volume": 0.1
+      },
+      {
+        "em": "depois do jantar",
+        "efeito": "toque-mesa",
+        "volume": 0.13
+      },
+      {
+        "em": "o meu também",
+        "efeito": "tecido",
+        "volume": 0.17
+      },
+      {
+        "em": "E até o fim",
+        "efeito": "tecido",
+        "volume": 0.17
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "e639ea64503f4b8bb37b879aa78f9b62fb7b520d0b335cbb5baa8e2acbbb31d4",
+    "tempos": [
+      [6.05, 6.05],
+      [6.32, 6.57],
+      [6.67, 6.67],
+      [7.09, 7.39],
+      [7.66, 7.66],
+      [9.43, 9.43],
+      [9.54, 9.91],
+      [9.61, 10.02],
+      [10.16, 10.16],
+      [12.46, 12.46],
+      [12.74, 13.25],
+      [12.86, 13.55],
+      [12.94, 14.29],
+      [12.98, 14.46],
+      [13.05, 14.63],
+      [14.65, 14.65],
+      [17.93, 17.93],
+      [18.31, 18.56],
+      [18.44, 18.88],
+      [18.73, 18.93],
+      [19.24, 19.24]
+    ]
+  }
+}

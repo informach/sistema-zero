@@ -1,0 +1,49 @@
+name: Diagnóstico da tipagem Admin
+
+# Segunda medição: mesma configuração/heap/cobertura, Zod Admin alinhado ao Core4.3.6.
+
+on:
+  push:
+    branches: [staging]
+    paths: ['.github/workflows/admin-types-profile.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: admin-types-profile-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências congeladas
+        run: bun install --frozen-lockfile
+      - name: Rastrear compilação completa sem alterar heap ou excluir arquivos
+        shell: bash
+        run: |
+          ulimit -c 0
+          mkdir -p .cache/fase1-familias/admin-types-profile
+          /usr/bin/time -v bun run --cwd packages/admin typecheck \
+            --generateTrace "$GITHUB_WORKSPACE/.cache/fase1-familias/admin-types-profile/trace" \
+            --extendedDiagnostics 2>&1 | tee .cache/fase1-familias/admin-types-profile/compiler.log
+      - name: Guardar diagnóstico mesmo em falha
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-types-profile-${{ github.sha }}
+          path: .cache/fase1-familias/admin-types-profile
+          if-no-files-found: warn
+          retention-days: 3

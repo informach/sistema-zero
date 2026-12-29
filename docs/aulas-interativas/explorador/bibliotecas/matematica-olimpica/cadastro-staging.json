@@ -1,0 +1,789 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-28T00:59:21.256Z",
+  "libraries": [
+    {
+      "id": "3367b0ab-7e6b-5439-98a4-166534fbb645",
+      "slug": "matematica-explorador-avancado",
+      "title": "Matemática · Explorador · Avançado",
+      "profile": "explorador",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3367b0ab-7e6b-5439-98a4-166534fbb645/testar",
+      "files": [
+        "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-avancado-03.json"
+      ],
+      "items": [
+        {
+          "key": "mo.explorador.jogo.advanced.01",
+          "activityId": "69aa772f-aa25-581e-b4d4-8dae3d178001",
+          "draftId": "7f530535-2746-5c2f-89d6-83ccbdcc0a19",
+          "draftVersion": 2,
+          "revisionId": "872258f6-f281-4977-b5c2-d929c3fe6c79"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.02",
+          "activityId": "93257b0d-c793-5e3d-9845-75d52e507d28",
+          "draftId": "bb789b7c-bf27-5594-a951-bb41c57b4d3b",
+          "draftVersion": 2,
+          "revisionId": "b3352749-bb2e-4518-a712-e7a16131b4f8"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.03",
+          "activityId": "5e49d4ea-2732-5c50-85b5-f35ac96d59a9",
+          "draftId": "336a13b1-20c4-572a-afae-d537c86502e7",
+          "draftVersion": 2,
+          "revisionId": "7fbebe95-e84f-47b3-b3bb-2f58b27ab963"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.04",
+          "activityId": "a287e659-07aa-5837-bd7a-cf22ab0f238e",
+          "draftId": "e2313ded-c3c1-5b95-9098-c5a5ca115bad",
+          "draftVersion": 2,
+          "revisionId": "ba14d01a-e64e-402f-bb5c-dc9fe8b53f41"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.05",
+          "activityId": "d1d6a17c-4606-5ee6-a100-229660d18ee1",
+          "draftId": "842138df-c4c3-5e44-8acb-98e44e0651f9",
+          "draftVersion": 2,
+          "revisionId": "487fb991-0c07-49b1-8ff0-a42cb160df3c"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.06",
+          "activityId": "6dc6e261-be96-5a68-8838-d1ad8cf2ed9a",
+          "draftId": "220e7bc6-4fa5-5907-9554-ef3b1c6cff05",
+          "draftVersion": 2,
+          "revisionId": "177f26da-0038-4895-ac58-b9a53858f4b2"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.07",
+          "activityId": "191886c0-3288-5808-b00e-f08ab622dd0a",
+          "draftId": "3d6ff6a4-a8e9-52fe-a4f9-e4f50cd0ef54",
+          "draftVersion": 3,
+          "revisionId": "16a37ff1-94ff-465e-9a73-99d3725ff635"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.08",
+          "activityId": "0a0aacf1-e547-5fbc-b528-2ea7b864d33f",
+          "draftId": "9d2f542c-548c-5254-8eae-a236349c366f",
+          "draftVersion": 2,
+          "revisionId": "01228f1e-62e8-4d2a-ab48-b0d4ee53e535"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.09",
+          "activityId": "7afdf22c-7131-5a2d-b8ae-78ef30b9279b",
+          "draftId": "d27ae707-ae38-5a58-a73a-3341e85f8748",
+          "draftVersion": 2,
+          "revisionId": "5def9e8c-2425-42b6-9496-b8e4d445111c"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.10",
+          "activityId": "63426193-92dd-508d-9680-11e0d730bd21",
+          "draftId": "eb06d540-a58b-5107-84bd-91df8b5966a8",
+          "draftVersion": 2,
+          "revisionId": "30774ee1-e64d-4068-91b6-e90d10f71dfc"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.11",
+          "activityId": "63525f80-5fd6-5c91-9e65-5c194d57afa9",
+          "draftId": "227f9b7f-4d49-5cb5-837a-20a9cef6cf54",
+          "draftVersion": 2,
+          "revisionId": "93d6d06c-7841-4d44-b8b1-70a5798a0ea1"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.12",
+          "activityId": "5a621213-4bc7-581b-8b41-dd470818ae6e",
+          "draftId": "1a33a87e-f0eb-59ea-b6e9-4644ac86cdb9",
+          "draftVersion": 2,
+          "revisionId": "680c0cfe-8094-45a5-a616-3159ee9d1d96"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.13",
+          "activityId": "b955474c-4a8c-5917-8afe-f5878fa6bdc9",
+          "draftId": "5be02b73-20f0-51bf-b37d-61af7974112e",
+          "draftVersion": 2,
+          "revisionId": "1c48032b-b818-4f6d-9d3f-5fd92362d468"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.14",
+          "activityId": "21350844-f31b-56bb-947b-d3a733763a96",
+          "draftId": "c2c689ac-2229-5710-bc6d-bfd22ec578f9",
+          "draftVersion": 3,
+          "revisionId": "92a80118-42cc-4ea5-8444-e03775418a9a"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.15",
+          "activityId": "fc956f8a-d4a4-56d6-94a6-63c503e93c0f",
+          "draftId": "3d30992c-8f1a-532a-8fd9-db4a469c4114",
+          "draftVersion": 2,
+          "revisionId": "d2879575-7860-4bb0-a0d5-4fa9cb0fb02d"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.16",
+          "activityId": "07ad3c0a-c6c2-5f1c-82ee-96b7102be67d",
+          "draftId": "8c561467-711f-50f9-ac20-8fc98cfb1437",
+          "draftVersion": 2,
+          "revisionId": "c3b611f8-9c60-4c62-ad00-2af6e14ae7ac"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.17",
+          "activityId": "6502a7ba-e06e-5b5f-b8c2-05b1315d65cc",
+          "draftId": "f8dace54-d217-596e-95f4-74227b8535e3",
+          "draftVersion": 2,
+          "revisionId": "6acba7ac-82d6-4a98-b6a8-c15b879160f0"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.18",
+          "activityId": "c8406b70-d634-5626-85f2-8fdbf9160c5a",
+          "draftId": "9e62d9ea-0bba-53b6-800d-c0e9e3772b39",
+          "draftVersion": 2,
+          "revisionId": "d1ffcee6-9243-4991-b0d4-07de2fb59eb4"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.19",
+          "activityId": "f30b5d08-34e5-5029-8e0c-f81ee92a7f72",
+          "draftId": "c7012fb6-4374-5036-9c3b-6eca877c99b0",
+          "draftVersion": 2,
+          "revisionId": "24acbd17-fc25-4a19-a617-5c072cf4ab7b"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.20",
+          "activityId": "36dba39e-6235-5e10-bc2d-b50f54430bf7",
+          "draftId": "60b3da93-baa8-5ea4-bef0-1afdcbac5887",
+          "draftVersion": 2,
+          "revisionId": "533603e3-1fdb-479e-8059-b8c6c156f8fd"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.21",
+          "activityId": "214cc764-7a49-59f2-9a37-8be44a4251c4",
+          "draftId": "76720e2b-7d87-5126-a9ae-264e16ab13f9",
+          "draftVersion": 2,
+          "revisionId": "5a7cff97-a6c0-4213-9c97-cdc7b0ea7089"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.22",
+          "activityId": "6b722d93-1dbf-595e-9168-fba02ba7f701",
+          "draftId": "41587471-02ca-5c2b-85e3-b7607b745748",
+          "draftVersion": 2,
+          "revisionId": "b849ceb4-fc2b-4de3-8018-c2e3971cb36d"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.23",
+          "activityId": "2626e61e-7c4b-5bb7-8312-ab4ffa7f4def",
+          "draftId": "7974683a-82a4-534c-b4fd-b4c8bf1b3823",
+          "draftVersion": 2,
+          "revisionId": "87f77f4d-b3fc-432f-ad48-c84f3058d461"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.24",
+          "activityId": "36ee7035-f1a4-5915-b96a-a3fafa5adbdd",
+          "draftId": "c58b133c-0ab7-5c38-977d-65a439c56d17",
+          "draftVersion": 2,
+          "revisionId": "4ed8954c-37d5-4ef3-b162-98a372095ee2"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.25",
+          "activityId": "7056ba26-798e-5395-8683-eeb2190e30b8",
+          "draftId": "b1159f23-d906-5995-8bf3-3b5ef40d3c6c",
+          "draftVersion": 2,
+          "revisionId": "ddd6faaf-84c6-4ff9-8ad1-c2df02ae8312"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.26",
+          "activityId": "a17a6e51-e3bc-50c7-811c-f70342152b3b",
+          "draftId": "40ba7ed0-fb1d-5533-8001-a5fbc7d720b0",
+          "draftVersion": 2,
+          "revisionId": "c64cd1cf-87da-49fc-883d-1e694fbccd1d"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.27",
+          "activityId": "532d1c9f-4519-5819-a86f-9e6810d20d9f",
+          "draftId": "99f893eb-a30b-5cbc-8084-db81acc26389",
+          "draftVersion": 2,
+          "revisionId": "d6622f46-410c-4b2e-9bf1-92d0842f6267"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.28",
+          "activityId": "7f37a398-fb25-5c46-a8da-111c079f4dc8",
+          "draftId": "1924ecca-905d-5857-bdd4-e7820a82bce1",
+          "draftVersion": 2,
+          "revisionId": "aa361b14-b887-4e4d-81d7-f5e6c5d96069"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.29",
+          "activityId": "eba1357c-08a3-5c47-b6b6-73ab76853fb0",
+          "draftId": "50ac8ba8-e8a4-5e7f-b3fd-4f45d7ace4de",
+          "draftVersion": 2,
+          "revisionId": "3b9bf41f-c832-4cb2-b9d2-417f425b0135"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.30",
+          "activityId": "f8867938-4db2-5acb-a449-81b28a0eb9f6",
+          "draftId": "0e45ec4d-4f68-564f-a9d4-5ad8aa4e3b4b",
+          "draftVersion": 2,
+          "revisionId": "04ab4cec-593f-4027-967d-0de3f08e1c8d"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.31",
+          "activityId": "4d5649e6-3d98-5b0a-ab6e-525c6623ed9c",
+          "draftId": "509087c0-e316-560d-97a8-77a27bed9c25",
+          "draftVersion": 2,
+          "revisionId": "eaef7e84-df85-4d86-a087-3c62b7798a7b"
+        },
+        {
+          "key": "mo.explorador.jogo.advanced.32",
+          "activityId": "4cc260d3-66d8-5a59-970a-7fe8e86c7375",
+          "draftId": "5f28991e-b8eb-5e6e-8f26-d1654eb0516a",
+          "draftVersion": 2,
+          "revisionId": "32516cdb-a841-4409-b4bb-e58dd13793b4"
+        }
+      ]
+    },
+    {
+      "id": "e8ea2fc2-5720-5c85-9fa5-282f31aa7515",
+      "slug": "matematica-explorador-basico",
+      "title": "Matemática · Explorador · Básico",
+      "profile": "explorador",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/e8ea2fc2-5720-5c85-9fa5-282f31aa7515/testar",
+      "files": [
+        "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-basico-04.json"
+      ],
+      "items": [
+        {
+          "key": "mo.explorador.jogo.basic.01",
+          "activityId": "30a13472-733d-5869-9c6c-854166c3ff2b",
+          "draftId": "1afdfe57-27a2-50a1-8134-eca5b5d4c387",
+          "draftVersion": 2,
+          "revisionId": "e16b0d50-efd7-40ed-b335-d9af6828ea92"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.02",
+          "activityId": "fedf3237-86bf-5056-8d85-d23e7f86f7b9",
+          "draftId": "eae6399c-84ed-5349-84b2-da2c9cff9293",
+          "draftVersion": 2,
+          "revisionId": "0647af8c-e9ea-4972-9ac8-3cabce41839b"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.03",
+          "activityId": "8b973b82-6ed5-53f2-a3f7-1efd186b80bc",
+          "draftId": "d0ddff20-e817-5527-b1f6-08766bd6735b",
+          "draftVersion": 1,
+          "revisionId": "e6ad4a70-f0f1-4302-9990-17aeb1eea63b"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.04",
+          "activityId": "1571a061-2523-5f59-9cd6-be216d83f30c",
+          "draftId": "d6e311df-088d-52e9-ba44-168367c12c72",
+          "draftVersion": 2,
+          "revisionId": "43070176-f292-4921-9dd2-11e505dc6183"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.05",
+          "activityId": "5c77ace2-38e5-5ed3-b784-04d784b33e1a",
+          "draftId": "670b1663-6d5a-5580-9f50-484d28c69765",
+          "draftVersion": 1,
+          "revisionId": "cfdb046e-e64b-4a23-9c6a-6c41499ba558"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.06",
+          "activityId": "1dcccbda-cdae-5354-814f-8b9d308a59e8",
+          "draftId": "c953cdee-7293-577f-9295-a9366bb49710",
+          "draftVersion": 2,
+          "revisionId": "119d72da-9489-48a8-b5b7-0e15f325bd35"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.07",
+          "activityId": "83251b13-7c53-5804-adff-4ec28abdd358",
+          "draftId": "40300dc7-1089-5df4-a8cd-62b1a1df10e8",
+          "draftVersion": 1,
+          "revisionId": "82de1700-e59d-4916-b6c2-eed180948312"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.08",
+          "activityId": "04d2432c-06c6-57aa-b1e3-8d6679552b58",
+          "draftId": "acd189e3-c3d4-5e53-9c2e-6fc9cbd344d4",
+          "draftVersion": 3,
+          "revisionId": "bb567893-4627-4788-9622-983d9531fbd1"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.09",
+          "activityId": "3bc50cdc-903b-5327-9ca5-a5551c9079f0",
+          "draftId": "c20d938f-e04a-58f7-a8b4-299c7d1f9c2d",
+          "draftVersion": 2,
+          "revisionId": "d02290c2-1657-4487-9ca3-c266339b09cd"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.10",
+          "activityId": "3b9f2204-ccf3-5dcf-8889-d865f7318d22",
+          "draftId": "75b33145-5768-5809-842e-bae17b748b86",
+          "draftVersion": 1,
+          "revisionId": "40153133-c7b7-460e-8862-fe8aa4b51d38"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.11",
+          "activityId": "a0898b56-2236-59bd-a579-74b255bac4a8",
+          "draftId": "a06d6ff2-70fb-562e-a828-9ecce6d5de1a",
+          "draftVersion": 2,
+          "revisionId": "767dbdb5-e61a-473c-a001-81498326e0c3"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.12",
+          "activityId": "aac98f13-37c5-5b98-95b0-1f669915b1c8",
+          "draftId": "34a46ff5-a8a2-585b-9e5e-e245e47c61fe",
+          "draftVersion": 2,
+          "revisionId": "e4dc9ae0-098a-48cf-a0e8-01631270f0e9"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.13",
+          "activityId": "afe4b2df-a72e-5623-8727-3de326379a21",
+          "draftId": "7e06d521-3bd9-5e6a-bc0b-cc7e08dca61f",
+          "draftVersion": 2,
+          "revisionId": "b45b0832-e7ef-44e4-8726-679893934bf0"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.14",
+          "activityId": "3f9565e2-b4f4-5165-a477-7d3f278707bf",
+          "draftId": "2bb952a4-7b01-52fd-a691-d3d4136d6f39",
+          "draftVersion": 2,
+          "revisionId": "43626bac-6140-4469-baa5-1aae21317d76"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.15",
+          "activityId": "9222c64e-0644-5bf7-9057-c5d1d3712a94",
+          "draftId": "e689d132-71e8-53da-9b37-afc3245cfd03",
+          "draftVersion": 2,
+          "revisionId": "30fdabc3-6693-40fc-a14d-0d1264da4b35"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.16",
+          "activityId": "d21620a2-9dbb-58a7-8210-a0409a8ddcda",
+          "draftId": "8b4c184c-b569-512b-a97b-9f6cc4ff433a",
+          "draftVersion": 2,
+          "revisionId": "8603167d-a8c9-4a95-ba28-99929ff14b56"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.17",
+          "activityId": "0dede358-3a4d-58dd-b307-9390a1db04cb",
+          "draftId": "5d902a27-b878-55d1-b2ca-4354930342f5",
+          "draftVersion": 2,
+          "revisionId": "43b1068e-e490-4e55-9b70-02174e620f11"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.18",
+          "activityId": "ed61862d-2755-5978-bb9e-284515707fcb",
+          "draftId": "566c14b6-07bf-5497-9350-040857ed35a6",
+          "draftVersion": 2,
+          "revisionId": "146a8e43-1cec-46c2-993a-b445b89a41c2"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.19",
+          "activityId": "4d5bacb7-d245-5114-829f-ac9130e891db",
+          "draftId": "51401e11-327d-5b85-99ca-ed064f552cb9",
+          "draftVersion": 2,
+          "revisionId": "228cad98-1c7e-4035-80c2-6de1fa10acaa"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.20",
+          "activityId": "773f8c73-ae77-5ca2-b627-53ad5303c6a6",
+          "draftId": "dc8b2c48-2a02-5977-ba28-281585c04c13",
+          "draftVersion": 2,
+          "revisionId": "e6b12605-63f4-45e2-88ba-c43057cbaa25"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.21",
+          "activityId": "add5a8ad-0265-5fbe-b271-22ab812dfbc6",
+          "draftId": "93f9c7db-dfa3-58a1-8e93-14806892a374",
+          "draftVersion": 2,
+          "revisionId": "adecc54b-d675-455b-8af3-e81593b959d7"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.22",
+          "activityId": "6632e296-92ff-5ed5-8b1c-9765d1069693",
+          "draftId": "4b895e86-6ef1-547c-8d22-5d716a2528b3",
+          "draftVersion": 2,
+          "revisionId": "b1828546-4d03-4aa8-87cb-0d32ec7f23c3"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.23",
+          "activityId": "d3025bab-3ec3-5937-8515-c8823119431c",
+          "draftId": "89716f15-9bd3-5595-b945-484b154f68ed",
+          "draftVersion": 2,
+          "revisionId": "c4bcc354-600e-452a-8a79-eb3bc05644db"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.24",
+          "activityId": "582e64be-2b41-5634-9bfa-04888a420269",
+          "draftId": "29afeb40-edc7-57e3-8952-48c7b1136e43",
+          "draftVersion": 2,
+          "revisionId": "8006e1a4-d58c-48c2-a383-0ce025976c2b"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.25",
+          "activityId": "8152f182-7f78-50a1-a913-6c210a918f92",
+          "draftId": "d039eb19-9351-5543-b8b8-457bac865daf",
+          "draftVersion": 1,
+          "revisionId": "49e78dc4-4089-43fc-a28b-b94345f76f81"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.26",
+          "activityId": "8ddf1477-04e4-5ba2-847a-6abb3f22874c",
+          "draftId": "714159be-9260-59d6-9378-e8a1b6bde8e7",
+          "draftVersion": 1,
+          "revisionId": "234983f9-7ce1-4468-8399-7bf913eb5a3d"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.27",
+          "activityId": "28722f33-6e60-5328-9574-b74990954b7f",
+          "draftId": "e62449eb-82cb-5d86-844d-9ec8ad436795",
+          "draftVersion": 2,
+          "revisionId": "9d9c06e5-0f2b-4e6b-8195-1ac5c797382b"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.28",
+          "activityId": "7c370b12-caa1-56ca-91f4-ab4118e228ad",
+          "draftId": "9d535404-7efc-582a-bd46-2510d0727f91",
+          "draftVersion": 1,
+          "revisionId": "7b899c36-000a-47a6-bec2-2e0c0ad1231c"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.29",
+          "activityId": "f01d61c8-296a-58bf-9ed5-eb314468c89b",
+          "draftId": "1b9eb9f9-f166-5b7c-b48c-3e164a714f4e",
+          "draftVersion": 2,
+          "revisionId": "926eb60c-1d55-4678-997c-85ece704cb6a"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.30",
+          "activityId": "cbe9dce6-a9c6-57c1-9721-24f1b11021bc",
+          "draftId": "87760332-d08c-56e6-a3b2-564be4ed1655",
+          "draftVersion": 2,
+          "revisionId": "92aca49b-ff17-463b-aed1-05e8577be40a"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.31",
+          "activityId": "5a3aafa7-8b31-52a7-be2e-426b1fa99c8c",
+          "draftId": "2f54c7ba-0b84-54e8-bfb2-c2c1fde1b524",
+          "draftVersion": 2,
+          "revisionId": "86c9cd97-d03e-4ec0-8393-e257d87ba98b"
+        },
+        {
+          "key": "mo.explorador.jogo.basic.32",
+          "activityId": "72043b1f-d45c-5913-9ab0-25d9b3de59ba",
+          "draftId": "4c9115b9-f1ec-5427-967f-0c30b37b3af8",
+          "draftVersion": 2,
+          "revisionId": "d85fa729-833c-4f17-bc36-059c7173899d"
+        }
+      ]
+    },
+    {
+      "id": "a12c90ed-b5ab-55aa-9285-1519efb1f91a",
+      "slug": "matematica-explorador-intermediario",
+      "title": "Matemática · Explorador · Intermediário",
+      "profile": "explorador",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/a12c90ed-b5ab-55aa-9285-1519efb1f91a/testar",
+      "files": [
+        "docs/aulas-interativas/explorador/bibliotecas/matematica-olimpica/importacao/matematica-explorador-intermediario-04.json"
+      ],
+      "items": [
+        {
+          "key": "mo.explorador.jogo.intermediate.01",
+          "activityId": "1fa7df90-6f3a-5b42-a7ba-2c51c8543e45",
+          "draftId": "e9af0c22-6eb2-5d9e-901f-19613667fc7d",
+          "draftVersion": 1,
+          "revisionId": "eb724ca8-e9a2-4114-abb5-bb55bd92225b"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.02",
+          "activityId": "480e9901-d0e5-5618-bc81-983fefbdf09c",
+          "draftId": "f05b7ecd-0ed5-58ca-8847-7f32044828cc",
+          "draftVersion": 2,
+          "revisionId": "de69e2ff-22b0-4347-8650-6ae2fb4df355"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.03",
+          "activityId": "c84df129-293f-558e-879b-492e820696b0",
+          "draftId": "4359e969-f343-5960-af17-c8a8a75ba44d",
+          "draftVersion": 1,
+          "revisionId": "1de07f61-7e18-4f3a-a377-f54710714dfe"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.04",
+          "activityId": "084589f1-995b-5093-bb39-ffda2b579adf",
+          "draftId": "5959cb39-082b-555d-9b67-ff71e2073389",
+          "draftVersion": 2,
+          "revisionId": "65d76654-1d92-4b56-bc9c-11e437d83b41"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.05",
+          "activityId": "288c2d0b-7ab9-5513-9ae1-4539f1c23913",
+          "draftId": "aadc642b-afce-578c-b13a-23fe12119fbf",
+          "draftVersion": 2,
+          "revisionId": "0c1e11cb-2be4-47ea-bd6a-9cd673becf59"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.06",
+          "activityId": "d10201df-ef56-5d01-8906-3b5dfcfa6f4e",
+          "draftId": "f1f2734f-dc76-5d21-9a4e-a620556866af",
+          "draftVersion": 2,
+          "revisionId": "8d3058d6-df9f-4ecb-a9a3-7ed78746a077"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.07",
+          "activityId": "9f9a394c-3e08-5ced-886b-2cb5863e3750",
+          "draftId": "11517f0e-1311-5a11-bfb3-81b03b2cfb3c",
+          "draftVersion": 1,
+          "revisionId": "d7e3f7aa-de09-429c-a47a-937861c4532b"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.08",
+          "activityId": "30877d17-2f8b-58b3-a951-7caea83db984",
+          "draftId": "dd2224b2-56e2-56c4-adf2-603d3bcf2f0b",
+          "draftVersion": 3,
+          "revisionId": "5854de9b-0ddb-448c-ba18-29a5a2163678"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.09",
+          "activityId": "02c612bb-5e59-5544-a09e-91d4f70d2058",
+          "draftId": "3dbbb4dc-ab21-5382-9cff-51693baf276b",
+          "draftVersion": 2,
+          "revisionId": "7ac781ec-3a4f-40b8-b25c-0e483ac39733"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.10",
+          "activityId": "2c593e54-8918-595a-8aab-300ac54cc525",
+          "draftId": "a265c94c-5d47-5d36-99fc-7f6e66075fa6",
+          "draftVersion": 2,
+          "revisionId": "b73a58af-d957-4313-a40c-bcb4b525041d"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.11",
+          "activityId": "bfe9a259-4e2a-564f-8686-af5a2b3123e1",
+          "draftId": "102a19ac-f75c-5b72-ac70-b49a745710f9",
+          "draftVersion": 2,
+          "revisionId": "3f7c142a-2937-45bf-bbce-3c07f1fc8b09"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.12",
+          "activityId": "8ba08e4f-4d78-56da-a7ca-7b6161eae53c",
+          "draftId": "89752178-a510-58e1-85ec-0102a7b73cda",
+          "draftVersion": 1,
+          "revisionId": "9abfdb5d-c84b-4620-89ff-8a8bbc6cbe76"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.13",
+          "activityId": "835bd8f6-02d6-5210-a55f-e1754b6bf79c",
+          "draftId": "903cc8f4-7d4b-5592-a9a3-28ab79b5dfdf",
+          "draftVersion": 2,
+          "revisionId": "bb289359-4667-4e6d-96ab-98a648e923e2"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.14",
+          "activityId": "d9085aec-c395-5aff-ac66-12b05b75bf0d",
+          "draftId": "9c42c49e-9279-518a-86bf-40ba20fb8deb",
+          "draftVersion": 2,
+          "revisionId": "d4231415-13f3-435c-8da2-d0811bb24294"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.15",
+          "activityId": "c25fcf9b-0cef-5587-8ba6-af9ff7953233",
+          "draftId": "8437f473-0ecf-572d-92b4-ff7649309942",
+          "draftVersion": 2,
+          "revisionId": "9750a2de-2d20-414b-aae5-62f550d70ab7"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.16",
+          "activityId": "ed8388e0-d5a4-5966-989d-f3275108c1a3",
+          "draftId": "30325588-b742-549a-bfb2-4460db240df5",
+          "draftVersion": 1,
+          "revisionId": "4049b370-18e1-440f-a68f-94b54cd2f9c4"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.17",
+          "activityId": "065af965-c6bb-5eb4-8057-0d09bfaa20aa",
+          "draftId": "81641e0e-cf12-5218-936f-fdf759c184d1",
+          "draftVersion": 2,
+          "revisionId": "09a82852-7c28-4e8f-b463-eed536be6f17"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.18",
+          "activityId": "999f79dc-f186-54d2-81ae-a8dd1795e904",
+          "draftId": "ce30a119-8daa-5c8e-9f9c-6cdae8637360",
+          "draftVersion": 2,
+          "revisionId": "06497e66-887c-4bf8-8bee-506ffcaa3a21"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.19",
+          "activityId": "6fe28069-9e7a-5426-96f5-357ad2cc6563",
+          "draftId": "2ebbce60-adea-5d22-aa1a-33fa386fb29d",
+          "draftVersion": 1,
+          "revisionId": "7716a8b4-4872-4a27-96da-f2772e8048d7"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.20",
+          "activityId": "c876562a-1968-5ac0-95d6-ef8d9c200cfb",
+          "draftId": "911d3a5d-5ee5-577a-89da-7a3aec551f64",
+          "draftVersion": 2,
+          "revisionId": "37652706-c3c7-467d-8875-672eb9ab95e4"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.21",
+          "activityId": "22dec9da-def2-5cdc-ad1e-f8f75950d123",
+          "draftId": "2a1ae483-125a-5803-b123-bf40d1893d88",
+          "draftVersion": 2,
+          "revisionId": "815c0698-8d13-4b19-bc23-a6c485187cec"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.22",
+          "activityId": "3c8c3b33-e21b-5245-9133-bf6cfbde65a7",
+          "draftId": "92d4a448-84d4-540c-b435-fd1f414c341c",
+          "draftVersion": 2,
+          "revisionId": "9765efd6-cf46-4011-91b1-5c794c591ba0"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.23",
+          "activityId": "8ced84ed-227d-56b1-87da-b56543bf85a4",
+          "draftId": "96b7fc8c-5d7f-5eb1-a90a-18292b1ea26b",
+          "draftVersion": 2,
+          "revisionId": "38d60b07-0ced-4233-a2f3-d68dce3533c9"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.24",
+          "activityId": "1770ca64-ecfe-53bc-a1ba-8b8620f69ae5",
+          "draftId": "75c99468-0aa6-5815-857f-8557f31f7e9d",
+          "draftVersion": 2,
+          "revisionId": "7b810ac0-f1ad-46e0-9355-b5b68450f7e1"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.25",
+          "activityId": "3bd9f659-62d8-5957-9d6d-10e6b9a38667",
+          "draftId": "1a27af8b-20d8-5566-939e-75ced9d47897",
+          "draftVersion": 2,
+          "revisionId": "05b20b32-bb19-4377-9b62-b25c2c2fb929"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.26",
+          "activityId": "385a25f0-e4ec-552a-8e59-5b4796b6df86",
+          "draftId": "dadc16af-11c4-5f92-bb98-044da2d08f68",
+          "draftVersion": 2,
+          "revisionId": "dc5c843c-8159-4c99-93cf-985693c180c2"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.27",
+          "activityId": "b6f0ff74-6b5d-50eb-ba32-7a2e1c797ed8",
+          "draftId": "fd50a63a-9774-5274-b46a-e47aae129eb8",
+          "draftVersion": 2,
+          "revisionId": "287e7fcc-adde-422c-8ef2-4da7bf31fb6a"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.28",
+          "activityId": "83b2332c-b8a7-5cd9-99f0-6b3e67c982cc",
+          "draftId": "676244d8-8dec-50c1-a489-d129cbd9409a",
+          "draftVersion": 2,
+          "revisionId": "fae35c7e-d712-4756-8b86-a0cb7296c9ae"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.29",
+          "activityId": "d9461fca-41ba-5d58-85ea-ca4d58abd54c",
+          "draftId": "d4b27deb-5af0-5706-98f9-cbdd10de24f6",
+          "draftVersion": 2,
+          "revisionId": "62db2795-3558-4b75-ba1c-503b8dab6009"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.30",
+          "activityId": "b6bb6a3a-2899-50fd-9a35-f9b4e583596a",
+          "draftId": "b4622c7a-6301-55c4-bdb0-6f997b5467dc",
+          "draftVersion": 2,
+          "revisionId": "05e0199e-a9d9-4b9a-b625-704109beae24"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.31",
+          "activityId": "a5431a97-65d9-5949-8455-52d63710d647",
+          "draftId": "b14314ad-561e-5536-b763-7d1949e05977",
+          "draftVersion": 2,
+          "revisionId": "88975cf2-8658-494b-993b-dfba8b06f29e"
+        },
+        {
+          "key": "mo.explorador.jogo.intermediate.32",
+          "activityId": "85c13a79-d115-5b2c-b17a-1f14024902a1",
+          "draftId": "e1f7fa27-ce25-5abf-a23b-68984db0bdc4",
+          "draftVersion": 2,
+          "revisionId": "f5e16e89-f057-41ab-8151-6634667c06c1"
+        }
+      ]
+    },
+    {
+      "id": "0aab5423-e038-5c4f-89f3-9ca7bc736bbb",
+      "slug": "avaliacao-canguru-p-explorador",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos · Explorador",
+      "profile": "explorador",
+      "kind": "simulados",
+      "state": "published",
+      "version": 4,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0aab5423-e038-5c4f-89f3-9ca7bc736bbb/testar",
+      "files": [
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.v2.json"
+      ],
+      "items": [
+        {
+          "key": "exam.mo.canguru-p.explorador",
+          "activityId": "da86899e-4edd-597d-8058-8102bb01b93d",
+          "draftId": "b510a31a-ef89-5db7-8cf7-80ceee007ecf",
+          "draftVersion": 4,
+          "revisionId": "55557b21-3c4e-42b0-a893-172d7406acf7"
+        }
+      ]
+    },
+    {
+      "id": "cab502bf-4653-5847-afdb-8819da1635f4",
+      "slug": "avaliacao-mirim-1-fase-1",
+      "title": "Avaliação reservada · Mirim 1 · 1ª fase",
+      "profile": "explorador",
+      "kind": "simulados",
+      "state": "published",
+      "version": 4,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/cab502bf-4653-5847-afdb-8819da1635f4/testar",
+      "files": [
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.v2.json"
+      ],
+      "items": [
+        {
+          "key": "exam.mo.mirim-1-fase-1",
+          "activityId": "6a5bcf55-fa7a-5318-9232-bf05465395a7",
+          "draftId": "3a3d0069-1730-52bd-ac8a-7de396e54444",
+          "draftVersion": 4,
+          "revisionId": "8c5f8853-f0eb-457a-b691-7115c0a15684"
+        }
+      ]
+    },
+    {
+      "id": "3d6b3662-8555-5ff0-8199-d18b2b62801b",
+      "slug": "avaliacao-mirim-1-fase-2",
+      "title": "Avaliação reservada · Mirim 1 · 2ª fase",
+      "profile": "explorador",
+      "kind": "simulados",
+      "state": "published",
+      "version": 4,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3d6b3662-8555-5ff0-8199-d18b2b62801b/testar",
+      "files": [
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.v2.json"
+      ],
+      "items": [
+        {
+          "key": "exam.mo.mirim-1-fase-2",
+          "activityId": "3f3f8497-4126-5c48-8e1d-743d317834f7",
+          "draftId": "2949856f-4169-5cf8-981a-b201b20003d3",
+          "draftVersion": 4,
+          "revisionId": "f854a89c-4dd0-4950-9b49-9940ba73b898"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Para números inteiros, vale f(x mais y) é igual a f(x) mais f(y). Se f(1) é igual a 5, quanto vale f(6)?

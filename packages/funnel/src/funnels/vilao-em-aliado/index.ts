@@ -1,13 +1,5 @@
-// Funil kids do guia para pais "Transformando o vilão em aliado" (`kids/vilao-em-aliado`,
-// 25/11/2026): curso pago normal, com 6 meses de acesso (27/11/2026; antes, 1 ano). A página pública `/kids/vilao-em-aliado` é a página de
-// venda dele (o mesmo corpo de `/kids/vilao-em-aliado/oferta`); o presente sai pelos links de
-// campanha e de embaixador, que abrem a página no modo presente (`?presente=`). Quem assiste é o
-// adulto, na área dos pais do app Kids.
-//
-// Oferta no catálogo: a principal do produto (marcada no Admin) (a oferta de 6 meses, R$ 27, do curso
-// `transformando-o-vilao-em-aliado`). Registrado por último: a landing `/kids` segue abrindo o
-// Desafio.
-
+import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
+// Oferta avulsa do Família. A campanha mantém a validade própria.
 import { TERMOS_GUIA_PAIS } from '../../content/legal/termos-guia-pais'
 import type {
   FunnelCheckoutIntro,
@@ -19,7 +11,7 @@ import type {
 
 const GUIA_PRODUTO: FunnelCopy = {
   nome: 'Transformando o vilão em aliado',
-  precoLabel: 'R$ 27',
+  precoLabel: 'R$ 67',
   artigo: 'o',
 }
 
@@ -34,32 +26,32 @@ const GUIA_LANDING: FunnelLanding = {
 const GUIA_CHECKOUT: FunnelCheckoutIntro = {
   titulo: 'Falta pouco para a primeira aula do guia',
   paragrafos: [
-    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o guia aparece na área dos pais, em Cursos para pais.',
+    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o guia aparece no Sistema Zero Família, em Aprender.',
   ],
 }
 
 const GUIA_OBRIGADO: FunnelObrigado = {
   titulo: 'Seu guia está confirmado.',
-  intro: 'O próximo passo é abrir a primeira aula na área dos pais.',
+  intro: 'O próximo passo é abrir a primeira aula no Sistema Zero Família.',
   acesso:
-    'Entre como responsável com o e-mail da compra. Um código de acesso chega nesse e-mail, e não é preciso criar senha nem cadastrar criança. Se já tem conta no Sistema Zero Kids, pode usar o seu acesso de sempre.',
+    'Entre com o e-mail da compra. Um código de acesso chega nesse e-mail, e não é preciso criar senha nem cadastrar criança. Se você já tem conta no Sistema Zero, use o mesmo e-mail.',
   passosTitulo: 'Os primeiros passos',
-  botao: 'Entrar na área dos pais →',
+  botao: 'Entrar no Sistema Zero Família →',
   entrega: [
     'Transformando o vilão em aliado: 7 aulas curtas em vídeo.',
     'Apostila para consultar e certificado no final.',
-    'O guia fica na sua conta pelo prazo contratado, contado da aprovação do pagamento.',
+    'O guia fica na sua conta nas condições confirmadas na compra.',
     'Pagamento único, sem assinatura.',
   ],
   passos: [
     {
       titulo: 'Entre com o e-mail da compra',
       texto:
-        'Na entrada dos responsáveis, digite o e-mail e toque em Enviar código. O código chega em alguns segundos. Confira também a caixa de spam.',
+        'Na entrada, escolha Com código no e-mail, digite o e-mail da compra e toque em Enviar código. O código chega em alguns segundos. Confira também a caixa de spam.',
     },
     {
-      titulo: 'Abra Cursos para pais',
-      texto: 'Na área dos pais, o guia aparece no menu Cursos para pais.',
+      titulo: 'Abra Aprender',
+      texto: 'O guia fica em Aprender.',
     },
     {
       titulo: 'Assista no seu ritmo',
@@ -86,18 +78,15 @@ export const VILAO_EM_ALIADO: FunnelDef = {
     'Guia para pais, em 7 aulas curtas em vídeo. A Helena mostra como a tela que hoje vira briga em casa pode ser sua aliada no desenvolvimento do seu filho.',
   theme: 'kids',
   lifetimeAccess: false,
-  // 6 meses de acesso (decisão de 27/11/2026: prazo único das compras avulsas; nada de vitalício).
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'fixed',
-    accessDurationValue: 6,
-    accessDurationUnit: 'months',
+    ...STANDALONE_COURSE_ACCESS,
     guaranteeDays: null,
     anyGuarantee: true,
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: ['transformando-o-vilao-em-aliado'],
-  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-11-27' },
+  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-12-26' },
   content: {
     copy: GUIA_PRODUTO,
     landing: GUIA_LANDING,

@@ -1,0 +1,3032 @@
+{
+  "course": "Cadê Todo Mundo?",
+  "updatedAt": "2026-11-28T20:40:06.619Z",
+  "sourceFolder": "C:/Users/tocha/Downloads/Cadê todo Mundo/FINALIZADAS",
+  "coversFolder": "C:/Users/tocha/Downloads/Cadê todo Mundo/Capas",
+  "sourceFiles": [
+    {
+      "part": "1-1",
+      "file": "Aula01 - Parte 1.mp4",
+      "sizeBytes": 23396014,
+      "sha256": "2cb680d198bc552781308e82e170eafba2870bb50e4dda4ea8432a414702eaee",
+      "durationSeconds": 42.8,
+      "cover": "capas-das-aulas/aula-01-parte-01.png",
+      "coverSha256": "bdff2f1a7202bf0125f3f2fee1f3457fb1e5d8ffea7f95c8b7e82351d347a63f"
+    },
+    {
+      "part": "1-2",
+      "file": "Aula01 - Parte 2.mp4",
+      "sizeBytes": 19753632,
+      "sha256": "172e447022b510de51610df272c6616d04dfe072b07ac7e1cee0616f1225ae96",
+      "durationSeconds": 25,
+      "cover": "capas-das-aulas/aula-01-parte-02.png",
+      "coverSha256": "8630c30f533e9a2c7996d3ace19139571594c2ecf63776e9c8bab4e5f71699ca"
+    },
+    {
+      "part": "1-4",
+      "file": "Aula01 - Parte 4.mp4",
+      "sizeBytes": 109089992,
+      "sha256": "2067ce3706c89e174a1bf9e49e1374ca35757e831a36fb6b2ae899beb5eb9b37",
+      "durationSeconds": 201.4,
+      "cover": "capas-das-aulas/aula-01-parte-04.png",
+      "coverSha256": "9c5de06be65fc15d9a0f535981595e7e9bce4aa1d37cea5f6e90e5109afd0c70"
+    },
+    {
+      "part": "1-3",
+      "file": "Aula01-  Parte 3.mp4",
+      "sizeBytes": 35158377,
+      "sha256": "841533c73b15997416aead8d4f550b529cd2c3498b5abce94ea40509580c279e",
+      "durationSeconds": 44.7,
+      "cover": "capas-das-aulas/aula-01-parte-03.png",
+      "coverSha256": "4c801c59100891dd6daab688a52f471b630fcade9ad4abdcc04711eceb675b96"
+    },
+    {
+      "part": "2-1",
+      "file": "Aula02 - Parte 1.mp4",
+      "sizeBytes": 19627560,
+      "sha256": "8911404b0aeb998bb91c4d83ff4ead9855be774d99e183ee030e82b78c01c8f5",
+      "durationSeconds": 27.3,
+      "cover": "capas-das-aulas/aula-02-parte-01.png",
+      "coverSha256": "43baa9fb6f55e1897d9533c9c7a3bad51e3f8dd895d27052b20ac36d5231cfe4"
+    },
+    {
+      "part": "2-2",
+      "file": "Aula02 - Parte 2.mp4",
+      "sizeBytes": 30040849,
+      "sha256": "fb6acf8445933bcdb4265a8eb2117d71585a36f6ad80f60d31ddf79f323e3516",
+      "durationSeconds": 44.3,
+      "cover": "capas-das-aulas/aula-02-parte-02.png",
+      "coverSha256": "893f49901f0018cc193c8c230511b7bc2dd53aa326ffb6f00d9130fd37563b14"
+    },
+    {
+      "part": "2-3",
+      "file": "Aula02 - Parte 3.mp4",
+      "sizeBytes": 78161856,
+      "sha256": "4ffc204dd2a39eda04fae42fc82667d77842a731d8bb0b46207a03b08282b149",
+      "durationSeconds": 152.9,
+      "cover": "capas-das-aulas/aula-02-parte-03.png",
+      "coverSha256": "1d03c67ac1aedd90988b1bf877bb2f96a8e4a2c0e02d3112deb3bbfe0c8aa852"
+    },
+    {
+      "part": "2-4",
+      "file": "Aula02 - Parte 4.mp4",
+      "sizeBytes": 82979557,
+      "sha256": "16aab49ed54fd28d30de0e59232564c98afaef8d033edfa34ec5009dfbd7e089",
+      "durationSeconds": 158.1,
+      "cover": "capas-das-aulas/aula-02-parte-04.png",
+      "coverSha256": "e50c7d0d5103ab653ddfc68c4257c8331b7783762cfec2120718dc3b4fcfc1ef"
+    },
+    {
+      "part": "2-5",
+      "file": "Aula02 - Parte 5.mp4",
+      "sizeBytes": 33895846,
+      "sha256": "522caa3419edb0b0514d280d60c8a27a95385c2f1a1378bad87898872c53016e",
+      "durationSeconds": 68.5,
+      "cover": "capas-das-aulas/aula-02-parte-05.png",
+      "coverSha256": "7c44c943a1fd0bc7f2a763aad2c998bfbd3d62b6513c1fa5eb19bd31967ef792"
+    },
+    {
+      "part": "3-2",
+      "file": "Aula03 - Parte 2.mp4",
+      "sizeBytes": 16085399,
+      "sha256": "4674d57dd4aaee6694e1474710829e3978c4efaf06620663134f2545af1fa735",
+      "durationSeconds": 27.9,
+      "cover": "capas-das-aulas/aula-03-parte-02.png",
+      "coverSha256": "ac5936505208a8b4fc3ccaa2aa4c4e69918d8d5313dc712cefcf1317277e940d"
+    }
+  ],
+  "covers": [
+    {
+      "part": "1-2",
+      "sourceFile": "Aula 1 — Seção 2 — Seu Mapa da Aventura.png",
+      "file": "capas-das-aulas/aula-01-parte-02.png",
+      "sizeBytes": 1190739,
+      "sha256": "8630c30f533e9a2c7996d3ace19139571594c2ecf63776e9c8bab4e5f71699ca",
+      "hasVideo": true
+    },
+    {
+      "part": "1-3",
+      "sourceFile": "Aula 1 — Seção 3 — O que um toque faz!.png",
+      "file": "capas-das-aulas/aula-01-parte-03.png",
+      "sizeBytes": 1189319,
+      "sha256": "4c801c59100891dd6daab688a52f471b630fcade9ad4abdcc04711eceb675b96",
+      "hasVideo": true
+    },
+    {
+      "part": "1-4",
+      "sourceFile": "Aula 1 — Seção 4 — Faça alguém aparecer.png",
+      "file": "capas-das-aulas/aula-01-parte-04.png",
+      "sizeBytes": 1190067,
+      "sha256": "9c5de06be65fc15d9a0f535981595e7e9bce4aa1d37cea5f6e90e5109afd0c70",
+      "hasVideo": true
+    },
+    {
+      "part": "1-1",
+      "sourceFile": "Aula 1- Seção 1 — Cadê Todo Mundo! 16!9.png",
+      "file": "capas-das-aulas/aula-01-parte-01.png",
+      "sizeBytes": 1189340,
+      "sha256": "bdff2f1a7202bf0125f3f2fee1f3457fb1e5d8ffea7f95c8b7e82351d347a63f",
+      "hasVideo": true
+    },
+    {
+      "part": "2-1",
+      "sourceFile": "Aula 2 — Seção 1 — Volte ao seu jardim.png",
+      "file": "capas-das-aulas/aula-02-parte-01.png",
+      "sizeBytes": 1188300,
+      "sha256": "43baa9fb6f55e1897d9533c9c7a3bad51e3f8dd895d27052b20ac36d5231cfe4",
+      "hasVideo": true
+    },
+    {
+      "part": "2-2",
+      "sourceFile": "Aula 2 — Seção 2 — Um número que acompanha a busca.png",
+      "file": "capas-das-aulas/aula-02-parte-02.png",
+      "sizeBytes": 1191086,
+      "sha256": "893f49901f0018cc193c8c230511b7bc2dd53aa326ffb6f00d9130fd37563b14",
+      "hasVideo": true
+    },
+    {
+      "part": "2-3",
+      "sourceFile": "Aula 2 — Seção 3 — Cada personagem vale um achado.png",
+      "file": "capas-das-aulas/aula-02-parte-03.png",
+      "sizeBytes": 1192846,
+      "sha256": "1d03c67ac1aedd90988b1bf877bb2f96a8e4a2c0e02d3112deb3bbfe0c8aa852",
+      "hasVideo": true
+    },
+    {
+      "part": "2-4",
+      "sourceFile": "Aula 2 — Seção 4 — Deixe o jogo com a sua cara.png",
+      "file": "capas-das-aulas/aula-02-parte-04.png",
+      "sizeBytes": 1190742,
+      "sha256": "e50c7d0d5103ab653ddfc68c4257c8331b7783762cfec2120718dc3b4fcfc1ef",
+      "hasVideo": true
+    },
+    {
+      "part": "2-5",
+      "sourceFile": "Aula 2 — Seção 5 — Publique seu jogo.png",
+      "file": "capas-das-aulas/aula-02-parte-05.png",
+      "sizeBytes": 1188783,
+      "sha256": "7c44c943a1fd0bc7f2a763aad2c998bfbd3d62b6513c1fa5eb19bd31967ef792",
+      "hasVideo": true
+    },
+    {
+      "part": "3-1",
+      "sourceFile": "Aula 3 — Seção 1 — Como o seu jardim funciona.png",
+      "file": "capas-das-aulas/aula-03-parte-01.png",
+      "sizeBytes": 1191293,
+      "sha256": "043e3b1a4d436a5a3a9e4f26319406b866ece28dc932bfa47f04e1413d8585aa",
+      "hasVideo": false
+    },
+    {
+      "part": "3-2",
+      "sourceFile": "Aula 3 — Seção 2 — Comemore sua criação.png",
+      "file": "capas-das-aulas/aula-03-parte-02.png",
+      "sizeBytes": 1191503,
+      "sha256": "ac5936505208a8b4fc3ccaa2aa4c4e69918d8d5313dc712cefcf1317277e940d",
+      "hasVideo": true
+    }
+  ],
+  "quizPart": "3-1",
+  "environments": [
+    {
+      "environment": "staging",
+      "media": [
+        {
+          "part": "1-1",
+          "videoId": "1246819171",
+          "version": "/videos/1246819171/versions/1258839270",
+          "sourceSha256": "2cb680d198bc552781308e82e170eafba2870bb50e4dda4ea8432a414702eaee",
+          "sourceBytes": 23396014,
+          "durationFile": 42.8,
+          "durationPublished": 43,
+          "coverUri": "/videos/1246819171/pictures/2231636143",
+          "coverSha256": "bdff2f1a7202bf0125f3f2fee1f3457fb1e5d8ffea7f95c8b7e82351d347a63f",
+          "transcript": {
+            "uri": "/videos/1246819171/texttracks/346768305",
+            "file": "transcricoes/2026-11-28/staging-aula-01-parte-01.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819171-346768305-6a754cc18a5baad97012a6175222d469a3b7c787ae514d1d83fbc3c508a39cfd.vtt",
+            "sha256": "6a754cc18a5baad97012a6175222d469a3b7c787ae514d1d83fbc3c508a39cfd",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:210e8a86-43a0-5781-adb9-af003dd8f543",
+            "contentHash": "6a754cc18a5baad97012a6175222d469a3b7c787ae514d1d83fbc3c508a39cfd",
+            "blockRevision": "743e018973b345388fe13b4f252991db",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "1-2",
+          "videoId": "1246819185",
+          "version": "/videos/1246819185/versions/1258839268",
+          "sourceSha256": "172e447022b510de51610df272c6616d04dfe072b07ac7e1cee0616f1225ae96",
+          "sourceBytes": 19753632,
+          "durationFile": 25,
+          "durationPublished": 25,
+          "coverUri": "/videos/1246819185/pictures/2231636314",
+          "coverSha256": "8630c30f533e9a2c7996d3ace19139571594c2ecf63776e9c8bab4e5f71699ca",
+          "transcript": {
+            "uri": "/videos/1246819185/texttracks/346768401",
+            "file": "transcricoes/2026-11-28/staging-aula-01-parte-02.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819185-346768401-2748cbbf5e616f17898a569a6478d9514093219c6aa9b4e14ec9f20f81bc8f63.vtt",
+            "sha256": "2748cbbf5e616f17898a569a6478d9514093219c6aa9b4e14ec9f20f81bc8f63",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:23d610fd-545c-553f-a2cd-a334d8d2549f",
+            "contentHash": "2748cbbf5e616f17898a569a6478d9514093219c6aa9b4e14ec9f20f81bc8f63",
+            "blockRevision": "bc890c15a4e24cccae119f17d5b44cc4",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "1-3",
+          "videoId": "1246819199",
+          "version": "/videos/1246819199/versions/1258839269",
+          "sourceSha256": "841533c73b15997416aead8d4f550b529cd2c3498b5abce94ea40509580c279e",
+          "sourceBytes": 35158377,
+          "durationFile": 44.7,
+          "durationPublished": 45,
+          "coverUri": "/videos/1246819199/pictures/2231636322",
+          "coverSha256": "4c801c59100891dd6daab688a52f471b630fcade9ad4abdcc04711eceb675b96",
+          "transcript": {
+            "uri": "/videos/1246819199/texttracks/346768355",
+            "file": "transcricoes/2026-11-28/staging-aula-01-parte-03.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819199-346768355-94fbea9fbdcc73ea2f6721653c32e287dce8e7e9b988c1a8aa09ffb051828260.vtt",
+            "sha256": "94fbea9fbdcc73ea2f6721653c32e287dce8e7e9b988c1a8aa09ffb051828260",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:1c50910a-d566-5799-abc3-993e073981ed",
+            "contentHash": "94fbea9fbdcc73ea2f6721653c32e287dce8e7e9b988c1a8aa09ffb051828260",
+            "blockRevision": "9298e740d46a44ca99eceb6423560cd1",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "1-4",
+          "videoId": "1246888109",
+          "version": "/videos/1246888109/versions/1258839277",
+          "sourceSha256": "2067ce3706c89e174a1bf9e49e1374ca35757e831a36fb6b2ae899beb5eb9b37",
+          "sourceBytes": 109089992,
+          "durationFile": 201.4,
+          "durationPublished": 201,
+          "coverUri": "/videos/1246888109/pictures/2231636331",
+          "coverSha256": "9c5de06be65fc15d9a0f535981595e7e9bce4aa1d37cea5f6e90e5109afd0c70",
+          "transcript": {
+            "uri": "/videos/1246888109/texttracks/346768392",
+            "file": "transcricoes/2026-11-28/staging-aula-01-parte-04.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246888109-346768392-2c112f42438da1da79a585a16599883038e3b8b5d8dc0d78d039d6be9c38264a.vtt",
+            "sha256": "2c112f42438da1da79a585a16599883038e3b8b5d8dc0d78d039d6be9c38264a",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:41788af2-884e-5867-a140-e1621775b137",
+            "contentHash": "2c112f42438da1da79a585a16599883038e3b8b5d8dc0d78d039d6be9c38264a",
+            "blockRevision": "260549f422e942a0bd9f592e5b69b60f",
+            "chunks": 2,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-1",
+          "videoId": "1246819232",
+          "version": "/videos/1246819232/versions/1258839280",
+          "sourceSha256": "8911404b0aeb998bb91c4d83ff4ead9855be774d99e183ee030e82b78c01c8f5",
+          "sourceBytes": 19627560,
+          "durationFile": 27.3,
+          "durationPublished": 27,
+          "coverUri": "/videos/1246819232/pictures/2231636341",
+          "coverSha256": "43baa9fb6f55e1897d9533c9c7a3bad51e3f8dd895d27052b20ac36d5231cfe4",
+          "transcript": {
+            "uri": "/videos/1246819232/texttracks/346768302",
+            "file": "transcricoes/2026-11-28/staging-aula-02-parte-01.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819232-346768302-dd968cc38660b2cd7d63680094dcf97d590e80671f14c108b7a69364dc7a87ae.vtt",
+            "sha256": "dd968cc38660b2cd7d63680094dcf97d590e80671f14c108b7a69364dc7a87ae",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:9d302454-0331-561e-a1fe-375c2372aaa9",
+            "contentHash": "dd968cc38660b2cd7d63680094dcf97d590e80671f14c108b7a69364dc7a87ae",
+            "blockRevision": "676897ae7ece4832816b8066b52fc5e9",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-2",
+          "videoId": "1246819245",
+          "version": "/videos/1246819245/versions/1258839283",
+          "sourceSha256": "fb6acf8445933bcdb4265a8eb2117d71585a36f6ad80f60d31ddf79f323e3516",
+          "sourceBytes": 30040849,
+          "durationFile": 44.3,
+          "durationPublished": 44,
+          "coverUri": "/videos/1246819245/pictures/2231636346",
+          "coverSha256": "893f49901f0018cc193c8c230511b7bc2dd53aa326ffb6f00d9130fd37563b14",
+          "transcript": {
+            "uri": "/videos/1246819245/texttracks/346768418",
+            "file": "transcricoes/2026-11-28/staging-aula-02-parte-02.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819245-346768418-71d9a7a9b69270d74a863a39d17b494e2e9ae34fa4b82231c73daba845587d97.vtt",
+            "sha256": "71d9a7a9b69270d74a863a39d17b494e2e9ae34fa4b82231c73daba845587d97",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:94f1cdcc-db5b-56e7-a8d8-3a99a15f9efe",
+            "contentHash": "71d9a7a9b69270d74a863a39d17b494e2e9ae34fa4b82231c73daba845587d97",
+            "blockRevision": "b0233371d06849c49d8ad0855edad9f0",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-3",
+          "videoId": "1246819259",
+          "version": "/videos/1246819259/versions/1258839288",
+          "sourceSha256": "4ffc204dd2a39eda04fae42fc82667d77842a731d8bb0b46207a03b08282b149",
+          "sourceBytes": 78161856,
+          "durationFile": 152.9,
+          "durationPublished": 153,
+          "coverUri": "/videos/1246819259/pictures/2231636461",
+          "coverSha256": "1d03c67ac1aedd90988b1bf877bb2f96a8e4a2c0e02d3112deb3bbfe0c8aa852",
+          "transcript": {
+            "uri": "/videos/1246819259/texttracks/346768507",
+            "file": "transcricoes/2026-11-28/staging-aula-02-parte-03.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819259-346768507-c0a0224628fbcb80dc19d013290e592fc7dc6547d9e1a40432c655750a434fed.vtt",
+            "sha256": "c0a0224628fbcb80dc19d013290e592fc7dc6547d9e1a40432c655750a434fed",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:16001c14-1a0b-541a-a523-876c0995adfe",
+            "contentHash": "c0a0224628fbcb80dc19d013290e592fc7dc6547d9e1a40432c655750a434fed",
+            "blockRevision": "14bce74e4f2f4ca48e5cf3ed75a5b6e0",
+            "chunks": 2,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-4",
+          "videoId": "1246819280",
+          "version": "/videos/1246819280/versions/1258839292",
+          "sourceSha256": "16aab49ed54fd28d30de0e59232564c98afaef8d033edfa34ec5009dfbd7e089",
+          "sourceBytes": 82979557,
+          "durationFile": 158.1,
+          "durationPublished": 158,
+          "coverUri": "/videos/1246819280/pictures/2231636467",
+          "coverSha256": "e50c7d0d5103ab653ddfc68c4257c8331b7783762cfec2120718dc3b4fcfc1ef",
+          "transcript": {
+            "uri": "/videos/1246819280/texttracks/346768435",
+            "file": "transcricoes/2026-11-28/staging-aula-02-parte-04.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819280-346768435-d7256e5d8360dea40cdfb25daf5cbf932739e0d9617f2cc1d9472d0215d7be59.vtt",
+            "sha256": "d7256e5d8360dea40cdfb25daf5cbf932739e0d9617f2cc1d9472d0215d7be59",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:ef4ea5ce-00f2-54f3-abc6-7effdd432514",
+            "contentHash": "d7256e5d8360dea40cdfb25daf5cbf932739e0d9617f2cc1d9472d0215d7be59",
+            "blockRevision": "ce25668cf509417b800c1849be01ecae",
+            "chunks": 2,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-5",
+          "videoId": "1246819294",
+          "version": "/videos/1246819294/versions/1258839309",
+          "sourceSha256": "522caa3419edb0b0514d280d60c8a27a95385c2f1a1378bad87898872c53016e",
+          "sourceBytes": 33895846,
+          "durationFile": 68.5,
+          "durationPublished": 68,
+          "coverUri": "/videos/1246819294/pictures/2231636476",
+          "coverSha256": "7c44c943a1fd0bc7f2a763aad2c998bfbd3d62b6513c1fa5eb19bd31967ef792",
+          "transcript": {
+            "uri": "/videos/1246819294/texttracks/346768366",
+            "file": "transcricoes/2026-11-28/staging-aula-02-parte-05.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819294-346768366-6a4de48f133532b0ec695678506b5b04e08e039b9ae3cf1114a02eff1fc64d55.vtt",
+            "sha256": "6a4de48f133532b0ec695678506b5b04e08e039b9ae3cf1114a02eff1fc64d55",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:b4d879b0-c240-59a2-a37b-33a5b007c147",
+            "contentHash": "6a4de48f133532b0ec695678506b5b04e08e039b9ae3cf1114a02eff1fc64d55",
+            "blockRevision": "55b187c39ad74ff8becdca86affca629",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "3-2",
+          "videoId": "1246819311",
+          "version": "/videos/1246819311/versions/1258839317",
+          "sourceSha256": "4674d57dd4aaee6694e1474710829e3978c4efaf06620663134f2545af1fa735",
+          "sourceBytes": 16085399,
+          "durationFile": 27.9,
+          "durationPublished": 28,
+          "coverUri": "/videos/1246819311/pictures/2231636483",
+          "coverSha256": "ac5936505208a8b4fc3ccaa2aa4c4e69918d8d5313dc712cefcf1317277e940d",
+          "transcript": {
+            "uri": "/videos/1246819311/texttracks/346768439",
+            "file": "transcricoes/2026-11-28/staging-aula-03-parte-02.vtt",
+            "publicUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/captions/2026-11-28/1246819311-346768439-f54796bb5c6293b629100024c467d478d4cc4862c35865468c7d021bb3774dd3.vtt",
+            "sha256": "f54796bb5c6293b629100024c467d478d4cc4862c35865468c7d021bb3774dd3",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:55661d6e-245e-5cd5-a148-e0ae8592ebd1",
+            "contentHash": "f54796bb5c6293b629100024c467d478d4cc4862c35865468c7d021bb3774dd3",
+            "blockRevision": "22747d99163e417e996d0c081b9659b0",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        }
+      ],
+      "zappy": {
+        "videoSourcesUpdated": 10,
+        "notebookSourcesUpdated": 1,
+        "lessonsWithoutTranscript": 0,
+        "failedSources": 0,
+        "studentNotebookPresent": true,
+        "replacedVideoHashesMatchCurrentTranscripts": true
+      },
+      "retiredInactiveCaptions": 11
+    },
+    {
+      "environment": "production",
+      "media": [
+        {
+          "part": "1-1",
+          "videoId": "1246819330",
+          "version": "/videos/1246819330/versions/1258840044",
+          "sourceSha256": "2cb680d198bc552781308e82e170eafba2870bb50e4dda4ea8432a414702eaee",
+          "sourceBytes": 23396014,
+          "durationFile": 42.8,
+          "durationPublished": 43,
+          "coverUri": "/videos/1246819330/pictures/2231637160",
+          "coverSha256": "bdff2f1a7202bf0125f3f2fee1f3457fb1e5d8ffea7f95c8b7e82351d347a63f",
+          "transcript": {
+            "uri": "/videos/1246819330/texttracks/346769043",
+            "file": "transcricoes/2026-11-28/production-aula-01-parte-01.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819330-346769043-6234f25b7cddb4cfabb4db17d43164b80dbe93a7b79cd1fee2f06246e91e7c16.vtt",
+            "sha256": "6234f25b7cddb4cfabb4db17d43164b80dbe93a7b79cd1fee2f06246e91e7c16",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:aa9fdaf9-ca3e-502e-acde-0d98df654e65",
+            "contentHash": "6234f25b7cddb4cfabb4db17d43164b80dbe93a7b79cd1fee2f06246e91e7c16",
+            "blockRevision": "568677eccfa44ffe839673a1da303932",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "1-2",
+          "videoId": "1246819339",
+          "version": "/videos/1246819339/versions/1258840047",
+          "sourceSha256": "172e447022b510de51610df272c6616d04dfe072b07ac7e1cee0616f1225ae96",
+          "sourceBytes": 19753632,
+          "durationFile": 25,
+          "durationPublished": 25,
+          "coverUri": "/videos/1246819339/pictures/2231637329",
+          "coverSha256": "8630c30f533e9a2c7996d3ace19139571594c2ecf63776e9c8bab4e5f71699ca",
+          "transcript": {
+            "uri": "/videos/1246819339/texttracks/346769261",
+            "file": "transcricoes/2026-11-28/production-aula-01-parte-02.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819339-346769261-2748cbbf5e616f17898a569a6478d9514093219c6aa9b4e14ec9f20f81bc8f63.vtt",
+            "sha256": "2748cbbf5e616f17898a569a6478d9514093219c6aa9b4e14ec9f20f81bc8f63",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:f92b8832-d0fc-5df1-acf9-0953c802928e",
+            "contentHash": "2748cbbf5e616f17898a569a6478d9514093219c6aa9b4e14ec9f20f81bc8f63",
+            "blockRevision": "15866bab73b34ab8ad95837d153fbe0c",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "1-3",
+          "videoId": "1246819350",
+          "version": "/videos/1246819350/versions/1258840045",
+          "sourceSha256": "841533c73b15997416aead8d4f550b529cd2c3498b5abce94ea40509580c279e",
+          "sourceBytes": 35158377,
+          "durationFile": 44.7,
+          "durationPublished": 45,
+          "coverUri": "/videos/1246819350/pictures/2231637344",
+          "coverSha256": "4c801c59100891dd6daab688a52f471b630fcade9ad4abdcc04711eceb675b96",
+          "transcript": {
+            "uri": "/videos/1246819350/texttracks/346769167",
+            "file": "transcricoes/2026-11-28/production-aula-01-parte-03.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819350-346769167-94fbea9fbdcc73ea2f6721653c32e287dce8e7e9b988c1a8aa09ffb051828260.vtt",
+            "sha256": "94fbea9fbdcc73ea2f6721653c32e287dce8e7e9b988c1a8aa09ffb051828260",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:e0633249-0719-548a-a193-f26d495647ee",
+            "contentHash": "94fbea9fbdcc73ea2f6721653c32e287dce8e7e9b988c1a8aa09ffb051828260",
+            "blockRevision": "e78dfa752678436dae18301d217fbfca",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "1-4",
+          "videoId": "1246888386",
+          "version": "/videos/1246888386/versions/1258840068",
+          "sourceSha256": "2067ce3706c89e174a1bf9e49e1374ca35757e831a36fb6b2ae899beb5eb9b37",
+          "sourceBytes": 109089992,
+          "durationFile": 201.4,
+          "durationPublished": 201,
+          "coverUri": "/videos/1246888386/pictures/2231637349",
+          "coverSha256": "9c5de06be65fc15d9a0f535981595e7e9bce4aa1d37cea5f6e90e5109afd0c70",
+          "transcript": {
+            "uri": "/videos/1246888386/texttracks/346769173",
+            "file": "transcricoes/2026-11-28/production-aula-01-parte-04.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246888386-346769173-2c112f42438da1da79a585a16599883038e3b8b5d8dc0d78d039d6be9c38264a.vtt",
+            "sha256": "2c112f42438da1da79a585a16599883038e3b8b5d8dc0d78d039d6be9c38264a",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:85e890cc-128e-5f2a-aa42-323e0c5d530b",
+            "contentHash": "2c112f42438da1da79a585a16599883038e3b8b5d8dc0d78d039d6be9c38264a",
+            "blockRevision": "579b4d097f524d9a949a380811c53740",
+            "chunks": 2,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-1",
+          "videoId": "1246819375",
+          "version": "/videos/1246819375/versions/1258840069",
+          "sourceSha256": "8911404b0aeb998bb91c4d83ff4ead9855be774d99e183ee030e82b78c01c8f5",
+          "sourceBytes": 19627560,
+          "durationFile": 27.3,
+          "durationPublished": 27,
+          "coverUri": "/videos/1246819375/pictures/2231637353",
+          "coverSha256": "43baa9fb6f55e1897d9533c9c7a3bad51e3f8dd895d27052b20ac36d5231cfe4",
+          "transcript": {
+            "uri": "/videos/1246819375/texttracks/346769184",
+            "file": "transcricoes/2026-11-28/production-aula-02-parte-01.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819375-346769184-3fd6e2c3ec50e42ab14d3a561027835738c1684c75a74ce7ca6f24a830e4f8f6.vtt",
+            "sha256": "3fd6e2c3ec50e42ab14d3a561027835738c1684c75a74ce7ca6f24a830e4f8f6",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:f0045159-1b94-50ad-a647-c6ca84eb18f0",
+            "contentHash": "3fd6e2c3ec50e42ab14d3a561027835738c1684c75a74ce7ca6f24a830e4f8f6",
+            "blockRevision": "9952f842733649529ed18cca6a1b16da",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-2",
+          "videoId": "1246819383",
+          "version": "/videos/1246819383/versions/1258840074",
+          "sourceSha256": "fb6acf8445933bcdb4265a8eb2117d71585a36f6ad80f60d31ddf79f323e3516",
+          "sourceBytes": 30040849,
+          "durationFile": 44.3,
+          "durationPublished": 44,
+          "coverUri": "/videos/1246819383/pictures/2231637356",
+          "coverSha256": "893f49901f0018cc193c8c230511b7bc2dd53aa326ffb6f00d9130fd37563b14",
+          "transcript": {
+            "uri": "/videos/1246819383/texttracks/346768998",
+            "file": "transcricoes/2026-11-28/production-aula-02-parte-02.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819383-346768998-ae0c77cc6ef887c6683a80c16dfa8fd30a19946128a6b753e3b5ca988657378d.vtt",
+            "sha256": "ae0c77cc6ef887c6683a80c16dfa8fd30a19946128a6b753e3b5ca988657378d",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:a68f2732-0c26-555c-aeeb-ccea436a939b",
+            "contentHash": "ae0c77cc6ef887c6683a80c16dfa8fd30a19946128a6b753e3b5ca988657378d",
+            "blockRevision": "917b68c2572e47908dcbda7602302919",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-3",
+          "videoId": "1246819395",
+          "version": "/videos/1246819395/versions/1258840082",
+          "sourceSha256": "4ffc204dd2a39eda04fae42fc82667d77842a731d8bb0b46207a03b08282b149",
+          "sourceBytes": 78161856,
+          "durationFile": 152.9,
+          "durationPublished": 153,
+          "coverUri": "/videos/1246819395/pictures/2231637361",
+          "coverSha256": "1d03c67ac1aedd90988b1bf877bb2f96a8e4a2c0e02d3112deb3bbfe0c8aa852",
+          "transcript": {
+            "uri": "/videos/1246819395/texttracks/346769067",
+            "file": "transcricoes/2026-11-28/production-aula-02-parte-03.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819395-346769067-c0a0224628fbcb80dc19d013290e592fc7dc6547d9e1a40432c655750a434fed.vtt",
+            "sha256": "c0a0224628fbcb80dc19d013290e592fc7dc6547d9e1a40432c655750a434fed",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:7517cf2c-d4a9-5c44-a277-cdca2e790f62",
+            "contentHash": "c0a0224628fbcb80dc19d013290e592fc7dc6547d9e1a40432c655750a434fed",
+            "blockRevision": "1cdf796ba0e946c7ac1459ca7cbeb846",
+            "chunks": 2,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-4",
+          "videoId": "1246819402",
+          "version": "/videos/1246819402/versions/1258840090",
+          "sourceSha256": "16aab49ed54fd28d30de0e59232564c98afaef8d033edfa34ec5009dfbd7e089",
+          "sourceBytes": 82979557,
+          "durationFile": 158.1,
+          "durationPublished": 158,
+          "coverUri": "/videos/1246819402/pictures/2231637367",
+          "coverSha256": "e50c7d0d5103ab653ddfc68c4257c8331b7783762cfec2120718dc3b4fcfc1ef",
+          "transcript": {
+            "uri": "/videos/1246819402/texttracks/346769010",
+            "file": "transcricoes/2026-11-28/production-aula-02-parte-04.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819402-346769010-7fd8c47e295f68cf8a4690f9dcd34a9106d54ed5c7a63d48b4d28939a6660973.vtt",
+            "sha256": "7fd8c47e295f68cf8a4690f9dcd34a9106d54ed5c7a63d48b4d28939a6660973",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:6adaf6d4-4d27-569d-aeca-43439e3889be",
+            "contentHash": "7fd8c47e295f68cf8a4690f9dcd34a9106d54ed5c7a63d48b4d28939a6660973",
+            "blockRevision": "5ef4110b4c58445cb0e975944c5233b8",
+            "chunks": 2,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "2-5",
+          "videoId": "1246819412",
+          "version": "/videos/1246819412/versions/1258840107",
+          "sourceSha256": "522caa3419edb0b0514d280d60c8a27a95385c2f1a1378bad87898872c53016e",
+          "sourceBytes": 33895846,
+          "durationFile": 68.5,
+          "durationPublished": 68,
+          "coverUri": "/videos/1246819412/pictures/2231637398",
+          "coverSha256": "7c44c943a1fd0bc7f2a763aad2c998bfbd3d62b6513c1fa5eb19bd31967ef792",
+          "transcript": {
+            "uri": "/videos/1246819412/texttracks/346769304",
+            "file": "transcricoes/2026-11-28/production-aula-02-parte-05.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819412-346769304-6a4de48f133532b0ec695678506b5b04e08e039b9ae3cf1114a02eff1fc64d55.vtt",
+            "sha256": "6a4de48f133532b0ec695678506b5b04e08e039b9ae3cf1114a02eff1fc64d55",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:5b768d06-6c11-53df-a2dd-5bb537833e5b",
+            "contentHash": "6a4de48f133532b0ec695678506b5b04e08e039b9ae3cf1114a02eff1fc64d55",
+            "blockRevision": "8d020ae094194f18a749cbe6f4d6de63",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        },
+        {
+          "part": "3-2",
+          "videoId": "1246819423",
+          "version": "/videos/1246819423/versions/1258840106",
+          "sourceSha256": "4674d57dd4aaee6694e1474710829e3978c4efaf06620663134f2545af1fa735",
+          "sourceBytes": 16085399,
+          "durationFile": 27.9,
+          "durationPublished": 28,
+          "coverUri": "/videos/1246819423/pictures/2231637404",
+          "coverSha256": "ac5936505208a8b4fc3ccaa2aa4c4e69918d8d5313dc712cefcf1317277e940d",
+          "transcript": {
+            "uri": "/videos/1246819423/texttracks/346769148",
+            "file": "transcricoes/2026-11-28/production-aula-03-parte-02.vtt",
+            "publicUrl": "https://cdn.sistemazero.com.br/admin/captions/2026-11-28/1246819423-346769148-bd9181569e11e422cf780f12349bd3dfa178efc396f9425fed35d4d581df8309.vtt",
+            "sha256": "bd9181569e11e422cf780f12349bd3dfa178efc396f9425fed35d4d581df8309",
+            "active": true,
+            "downloadedHashMatches": true
+          },
+          "zappy": {
+            "status": "ready",
+            "sourceRef": "block:f37316d9-0a5c-51c5-a8ad-41e7fb3dc64d",
+            "contentHash": "bd9181569e11e422cf780f12349bd3dfa178efc396f9425fed35d4d581df8309",
+            "blockRevision": "81d8748c989b45aebb7244e464fb96b8",
+            "chunks": 1,
+            "transcriptHashMatches": true
+          }
+        }
+      ],
+      "zappy": {
+        "videoSourcesUpdated": 10,
+        "notebookSourcesUpdated": 1,
+        "lessonsWithoutTranscript": 0,
+        "failedSources": 0,
+        "studentNotebookPresent": true,
+        "replacedVideoHashesMatchCurrentTranscripts": true
+      },
+      "retiredInactiveCaptions": 10
+    }
+  ],
+  "contexts": [
+    {
+      "environment": "staging",
+      "audience": "kids",
+      "course": {
+        "id": "38c9380b-6e18-4c67-bf91-7f4341ccb314",
+        "slug": "cade-todo-mundo",
+        "titulo": "Cadê Todo Mundo?",
+        "status": "published",
+        "publico": "kids"
+      },
+      "configurationPreserved": true,
+      "lessons": [
+        {
+          "lesson": 1,
+          "id": "f59382bb-9791-42ac-8912-7f011c2959d1",
+          "videosUpdated": 4,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        },
+        {
+          "lesson": 2,
+          "id": "51e58b39-991b-4404-a532-594abf1fd12c",
+          "videosUpdated": 5,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        },
+        {
+          "lesson": 3,
+          "id": "bd8682aa-1f42-4266-a164-b160ea77318c",
+          "videosUpdated": 1,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        }
+      ],
+      "quizPartPreserved": "3-1",
+      "videoAndCoverVerification": [
+        {
+          "parte": "1-1",
+          "id": "1246819171",
+          "status": "available",
+          "duracao": 43,
+          "arquivo": 42.8,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-2",
+          "id": "1246819185",
+          "status": "available",
+          "duracao": 25,
+          "arquivo": 25,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-3",
+          "id": "1246819199",
+          "status": "available",
+          "duracao": 45,
+          "arquivo": 44.7,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-4",
+          "id": "1246888109",
+          "status": "available",
+          "duracao": 201,
+          "arquivo": 201.4,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-1",
+          "id": "1246819232",
+          "status": "available",
+          "duracao": 27,
+          "arquivo": 27.3,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-2",
+          "id": "1246819245",
+          "status": "available",
+          "duracao": 44,
+          "arquivo": 44.3,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-3",
+          "id": "1246819259",
+          "status": "available",
+          "duracao": 153,
+          "arquivo": 152.9,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-4",
+          "id": "1246819280",
+          "status": "available",
+          "duracao": 158,
+          "arquivo": 158.1,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-5",
+          "id": "1246819294",
+          "status": "available",
+          "duracao": 68,
+          "arquivo": 68.5,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "3-2",
+          "id": "1246819311",
+          "status": "available",
+          "duracao": 28,
+          "arquivo": 27.9,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        }
+      ],
+      "playback": [
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "1-2",
+          "videoId": "1246819185",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819185/versions/1258839268",
+          "picture": "/videos/1246819185/pictures/2231636314",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.50841,
+            "duration": 24.966666666666665,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 19.981323,
+            "duration": 24.966666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 170,
+            "audioDecodedBytes": 38094
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "1-3",
+          "videoId": "1246819199",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819199/versions/1258839269",
+          "picture": "/videos/1246819199/pictures/2231636322",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.388564,
+            "duration": 44.63333333333333,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 39.6681,
+            "duration": 44.63333333333333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 151,
+            "audioDecodedBytes": 49367
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "1-1",
+          "videoId": "1246819171",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819171/versions/1258839270",
+          "picture": "/videos/1246819171/pictures/2231636143",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.154282,
+            "duration": 42.7,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 38.684579,
+            "duration": 42.7,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 204,
+            "audioDecodedBytes": 60229
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "1-4",
+          "videoId": "1246888109",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246888109/versions/1258839277",
+          "picture": "/videos/1246888109/pictures/2231636331",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.51449,
+            "duration": 201.33333333333334,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 196.766388,
+            "duration": 201.333333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 146,
+            "audioDecodedBytes": 43671
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "2-1",
+          "videoId": "1246819232",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819232/versions/1258839280",
+          "picture": "/videos/1246819232/pictures/2231636341",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.536401,
+            "duration": 27.233333333333334,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 22.309246,
+            "duration": 27.233333333333334,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 150,
+            "audioDecodedBytes": 39862
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "2-2",
+          "videoId": "1246819245",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819245/versions/1258839283",
+          "picture": "/videos/1246819245/pictures/2231636346",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.348978,
+            "duration": 44.266666666666666,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 39.324907,
+            "duration": 44.266666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 140,
+            "audioDecodedBytes": 48761
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "2-3",
+          "videoId": "1246819259",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819259/versions/1258839288",
+          "picture": "/videos/1246819259/pictures/2231636461",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.518229,
+            "duration": 152.8,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 148.309132,
+            "duration": 152.8,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 130,
+            "audioDecodedBytes": 44456
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "2-4",
+          "videoId": "1246819280",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819280/versions/1258839292",
+          "picture": "/videos/1246819280/pictures/2231636467",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.520092,
+            "duration": 158,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 153.325885,
+            "duration": 158,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 98,
+            "audioDecodedBytes": 42633
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "3-2",
+          "videoId": "1246819311",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819311/versions/1258839317",
+          "picture": "/videos/1246819311/pictures/2231636483",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.507316,
+            "duration": 27.8,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 22.813801,
+            "duration": 27.8,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 165,
+            "audioDecodedBytes": 38559
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "kids",
+          "key": "2-5",
+          "videoId": "1246819294",
+          "domain": "https://community-kids-staging.up.railway.app",
+          "version": "/videos/1246819294/versions/1258839309",
+          "picture": "/videos/1246819294/pictures/2231636476",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.363445,
+            "duration": 68.46666666666667,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 63.480827,
+            "duration": 68.466666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 137,
+            "audioDecodedBytes": 48905
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "environment": "staging",
+      "audience": "adult",
+      "course": {
+        "id": "fabf5124-e141-471f-8623-2ea569aa5e85",
+        "slug": "cade-todo-mundo-adulto",
+        "titulo": "Cadê Todo Mundo?",
+        "status": "published",
+        "publico": "adult"
+      },
+      "configurationPreserved": true,
+      "lessons": [
+        {
+          "lesson": 1,
+          "id": "f8b53cfb-6c9b-45ae-9f0e-248ffc2b2d8d",
+          "videosUpdated": 4,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        },
+        {
+          "lesson": 2,
+          "id": "09506569-90b0-475e-869c-ee774af15c67",
+          "videosUpdated": 5,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        },
+        {
+          "lesson": 3,
+          "id": "1b194c29-cd4e-4ab3-bef7-d63106384627",
+          "videosUpdated": 1,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        }
+      ],
+      "quizPartPreserved": "3-1",
+      "videoAndCoverVerification": [
+        {
+          "parte": "1-1",
+          "id": "1246819171",
+          "status": "available",
+          "duracao": 43,
+          "arquivo": 42.8,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-2",
+          "id": "1246819185",
+          "status": "available",
+          "duracao": 25,
+          "arquivo": 25,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-3",
+          "id": "1246819199",
+          "status": "available",
+          "duracao": 45,
+          "arquivo": 44.7,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-4",
+          "id": "1246888109",
+          "status": "available",
+          "duracao": 201,
+          "arquivo": 201.4,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-1",
+          "id": "1246819232",
+          "status": "available",
+          "duracao": 27,
+          "arquivo": 27.3,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-2",
+          "id": "1246819245",
+          "status": "available",
+          "duracao": 44,
+          "arquivo": 44.3,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-3",
+          "id": "1246819259",
+          "status": "available",
+          "duracao": 153,
+          "arquivo": 152.9,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-4",
+          "id": "1246819280",
+          "status": "available",
+          "duracao": 158,
+          "arquivo": 158.1,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-5",
+          "id": "1246819294",
+          "status": "available",
+          "duracao": 68,
+          "arquivo": 68.5,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "3-2",
+          "id": "1246819311",
+          "status": "available",
+          "duracao": 28,
+          "arquivo": 27.9,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app",
+            "funnel-staging-c4a5.up.railway.app",
+            "palco-gravacao-staging.up.railway.app"
+          ],
+          "ok": true
+        }
+      ],
+      "playback": [
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "1-2",
+          "videoId": "1246819185",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819185/versions/1258839268",
+          "picture": "/videos/1246819185/pictures/2231636314",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.511468,
+            "duration": 24.966666666666665,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 19.979118,
+            "duration": 24.966666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 169,
+            "audioDecodedBytes": 38094
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "1-1",
+          "videoId": "1246819171",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819171/versions/1258839270",
+          "picture": "/videos/1246819171/pictures/2231636143",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.560849,
+            "duration": 42.7,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 37.704225,
+            "duration": 42.7,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 153,
+            "audioDecodedBytes": 39267
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "1-3",
+          "videoId": "1246819199",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819199/versions/1258839269",
+          "picture": "/videos/1246819199/pictures/2231636322",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.340829,
+            "duration": 44.63333333333333,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 39.640531,
+            "duration": 44.633333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 149,
+            "audioDecodedBytes": 48643
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "2-1",
+          "videoId": "1246819232",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819232/versions/1258839280",
+          "picture": "/videos/1246819232/pictures/2231636341",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.628069,
+            "duration": 27.233333333333334,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 22.393986,
+            "duration": 27.233333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 149,
+            "audioDecodedBytes": 42031
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "2-2",
+          "videoId": "1246819245",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819245/versions/1258839283",
+          "picture": "/videos/1246819245/pictures/2231636346",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.512721,
+            "duration": 44.266666666666666,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 39.281447,
+            "duration": 44.266666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 112,
+            "audioDecodedBytes": 38110
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "1-4",
+          "videoId": "1246888109",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246888109/versions/1258839277",
+          "picture": "/videos/1246888109/pictures/2231636331",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.64623,
+            "duration": 201.33333333333334,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 196.337992,
+            "duration": 201.333333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 130,
+            "audioDecodedBytes": 40237
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "2-4",
+          "videoId": "1246819280",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819280/versions/1258839292",
+          "picture": "/videos/1246819280/pictures/2231636467",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.448073,
+            "duration": 158,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 153.160232,
+            "duration": 158,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 119,
+            "audioDecodedBytes": 51841
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "2-5",
+          "videoId": "1246819294",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819294/versions/1258839309",
+          "picture": "/videos/1246819294/pictures/2231636476",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.512692,
+            "duration": 68.46666666666667,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 63.482177,
+            "duration": 68.466666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 110,
+            "audioDecodedBytes": 38571
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "3-2",
+          "videoId": "1246819311",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819311/versions/1258839317",
+          "picture": "/videos/1246819311/pictures/2231636483",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.517884,
+            "duration": 27.8,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 22.808312,
+            "duration": 27.8,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 166,
+            "audioDecodedBytes": 38800
+          },
+          "ok": true
+        },
+        {
+          "environment": "staging",
+          "audience": "adult",
+          "key": "2-3",
+          "videoId": "1246819259",
+          "domain": "https://community-staging-66f2.up.railway.app",
+          "version": "/videos/1246819259/versions/1258839288",
+          "picture": "/videos/1246819259/pictures/2231636461",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.341688,
+            "duration": 152.8,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 147.807251,
+            "duration": 152.8,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 139,
+            "audioDecodedBytes": 48599
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "environment": "production",
+      "audience": "kids",
+      "course": {
+        "id": "ca6b4fe1-9767-4e48-8bc7-d70d99963fca",
+        "slug": "cade-todo-mundo",
+        "titulo": "Cadê Todo Mundo?",
+        "status": "published",
+        "publico": "kids"
+      },
+      "configurationPreserved": true,
+      "lessons": [
+        {
+          "lesson": 1,
+          "id": "f983f5c6-6a48-4f8b-b503-327ec1d0e569",
+          "videosUpdated": 4,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        },
+        {
+          "lesson": 2,
+          "id": "ab1eda51-547d-4184-b153-687680f5895e",
+          "videosUpdated": 5,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        },
+        {
+          "lesson": 3,
+          "id": "67911f31-eb28-4e50-ad9e-6b7abf1b3e6b",
+          "videosUpdated": 1,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        }
+      ],
+      "quizPartPreserved": "3-1",
+      "videoAndCoverVerification": [
+        {
+          "parte": "1-1",
+          "id": "1246819330",
+          "status": "available",
+          "duracao": 43,
+          "arquivo": 42.8,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-2",
+          "id": "1246819339",
+          "status": "available",
+          "duracao": 25,
+          "arquivo": 25,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-3",
+          "id": "1246819350",
+          "status": "available",
+          "duracao": 45,
+          "arquivo": 44.7,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-4",
+          "id": "1246888386",
+          "status": "available",
+          "duracao": 201,
+          "arquivo": 201.4,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-1",
+          "id": "1246819375",
+          "status": "available",
+          "duracao": 27,
+          "arquivo": 27.3,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-2",
+          "id": "1246819383",
+          "status": "available",
+          "duracao": 44,
+          "arquivo": 44.3,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-3",
+          "id": "1246819395",
+          "status": "available",
+          "duracao": 153,
+          "arquivo": 152.9,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-4",
+          "id": "1246819402",
+          "status": "available",
+          "duracao": 158,
+          "arquivo": 158.1,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-5",
+          "id": "1246819412",
+          "status": "available",
+          "duracao": 68,
+          "arquivo": 68.5,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "3-2",
+          "id": "1246819423",
+          "status": "available",
+          "duracao": 28,
+          "arquivo": 27.9,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        }
+      ],
+      "playback": [
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "1-2",
+          "videoId": "1246819339",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819339/versions/1258840047",
+          "picture": "/videos/1246819339/pictures/2231637329",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.306546,
+            "duration": 24.966666666666665,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 20.872248,
+            "duration": 24.966666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 219,
+            "audioDecodedBytes": 58608
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "1-1",
+          "videoId": "1246819330",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819330/versions/1258840044",
+          "picture": "/videos/1246819330/pictures/2231637160",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.367576,
+            "duration": 42.7,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 38.215895,
+            "duration": 42.7,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 196,
+            "audioDecodedBytes": 57242
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "1-3",
+          "videoId": "1246819350",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819350/versions/1258840045",
+          "picture": "/videos/1246819350/pictures/2231637344",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.508199,
+            "duration": 44.63333333333333,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 39.774171,
+            "duration": 44.633333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 127,
+            "audioDecodedBytes": 39962
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "2-1",
+          "videoId": "1246819375",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819375/versions/1258840069",
+          "picture": "/videos/1246819375/pictures/2231637353",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.357105,
+            "duration": 27.233333333333334,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 23.179906,
+            "duration": 27.233333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 202,
+            "audioDecodedBytes": 60334
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "1-4",
+          "videoId": "1246888386",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246888386/versions/1258840068",
+          "picture": "/videos/1246888386/pictures/2231637349",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.337159,
+            "duration": 201.33333333333334,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 196.977997,
+            "duration": 201.333333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 178,
+            "audioDecodedBytes": 56327
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "2-2",
+          "videoId": "1246819383",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819383/versions/1258840074",
+          "picture": "/videos/1246819383/pictures/2231637356",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.511205,
+            "duration": 44.266666666666666,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 40.164144,
+            "duration": 44.266666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 139,
+            "audioDecodedBytes": 48785
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "2-4",
+          "videoId": "1246819402",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819402/versions/1258840090",
+          "picture": "/videos/1246819402/pictures/2231637367",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.477694,
+            "duration": 158,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 153.5255,
+            "duration": 158,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 132,
+            "audioDecodedBytes": 56464
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "2-3",
+          "videoId": "1246819395",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819395/versions/1258840082",
+          "picture": "/videos/1246819395/pictures/2231637361",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.530101,
+            "duration": 152.8,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 148.087485,
+            "duration": 152.8,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 123,
+            "audioDecodedBytes": 41903
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "2-5",
+          "videoId": "1246819412",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819412/versions/1258840107",
+          "picture": "/videos/1246819412/pictures/2231637398",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.510418,
+            "duration": 68.46666666666667,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 63.901179,
+            "duration": 68.466666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 123,
+            "audioDecodedBytes": 43569
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "kids",
+          "key": "3-2",
+          "videoId": "1246819423",
+          "domain": "https://kids.sistemazero.com.br",
+          "version": "/videos/1246819423/versions/1258840106",
+          "picture": "/videos/1246819423/pictures/2231637404",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.516306,
+            "duration": 27.8,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 22.814704,
+            "duration": 27.8,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 166,
+            "audioDecodedBytes": 38800
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "environment": "production",
+      "audience": "adult",
+      "course": {
+        "id": "76afdda7-63e7-5a76-a0ba-154b3bbada57",
+        "slug": "cade-todo-mundo-adulto",
+        "titulo": "Cadê Todo Mundo?",
+        "status": "published",
+        "publico": "adult"
+      },
+      "configurationPreserved": true,
+      "lessons": [
+        {
+          "lesson": 1,
+          "id": "efbe76d3-a9d9-4236-a465-4bd03eb2de16",
+          "videosUpdated": 4,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        },
+        {
+          "lesson": 2,
+          "id": "1bd7c94a-27a0-54b6-a47a-cca1e4e3aa09",
+          "videosUpdated": 5,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        },
+        {
+          "lesson": 3,
+          "id": "e26a5fac-b177-5a72-a8ad-cfd5ba3dd5be",
+          "videosUpdated": 1,
+          "draftMatchesPublished": true,
+          "publishedDocumentOnlyVideoMetadataChanged": true,
+          "authoringPlannedVideosExcludedFromComparison": true
+        }
+      ],
+      "quizPartPreserved": "3-1",
+      "videoAndCoverVerification": [
+        {
+          "parte": "1-1",
+          "id": "1246819330",
+          "status": "available",
+          "duracao": 43,
+          "arquivo": 42.8,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-2",
+          "id": "1246819339",
+          "status": "available",
+          "duracao": 25,
+          "arquivo": 25,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-3",
+          "id": "1246819350",
+          "status": "available",
+          "duracao": 45,
+          "arquivo": 44.7,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "1-4",
+          "id": "1246888386",
+          "status": "available",
+          "duracao": 201,
+          "arquivo": 201.4,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-1",
+          "id": "1246819375",
+          "status": "available",
+          "duracao": 27,
+          "arquivo": 27.3,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-2",
+          "id": "1246819383",
+          "status": "available",
+          "duracao": 44,
+          "arquivo": 44.3,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-3",
+          "id": "1246819395",
+          "status": "available",
+          "duracao": 153,
+          "arquivo": 152.9,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-4",
+          "id": "1246819402",
+          "status": "available",
+          "duracao": 158,
+          "arquivo": 158.1,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "2-5",
+          "id": "1246819412",
+          "status": "available",
+          "duracao": 68,
+          "arquivo": 68.5,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        },
+        {
+          "parte": "3-2",
+          "id": "1246819423",
+          "status": "available",
+          "duracao": 28,
+          "arquivo": 27.9,
+          "versaoNovaAtiva": true,
+          "capa": true,
+          "privado": true,
+          "dominios": [
+            "informach.com.br",
+            "localhost",
+            "programandocomdiversao.com.br",
+            "programandocomdiversao.com",
+            "sistemazero.com.br",
+            "community-kids-staging.up.railway.app",
+            "admin-staging-f8fe.up.railway.app",
+            "kids.sistemazero.com.br",
+            "admin.sistemazero.com.br",
+            "comunidade.sistemazero.com.br",
+            "community-staging-66f2.up.railway",
+            "community-staging-66f2.up.railway.app"
+          ],
+          "ok": true
+        }
+      ],
+      "playback": [
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "1-2",
+          "videoId": "1246819339",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819339/versions/1258840047",
+          "picture": "/videos/1246819339/pictures/2231637329",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.525484,
+            "duration": 24.966666666666665,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 20.453246,
+            "duration": 24.966666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 184,
+            "audioDecodedBytes": 44219
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "1-1",
+          "videoId": "1246819330",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819330/versions/1258840044",
+          "picture": "/videos/1246819330/pictures/2231637160",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.538367,
+            "duration": 42.7,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 37.737303,
+            "duration": 42.7,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 158,
+            "audioDecodedBytes": 39282
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "1-3",
+          "videoId": "1246819350",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819350/versions/1258840045",
+          "picture": "/videos/1246819350/pictures/2231637344",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.518581,
+            "duration": 44.63333333333333,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 40.539213,
+            "duration": 44.633333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 151,
+            "audioDecodedBytes": 49834
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "2-1",
+          "videoId": "1246819375",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819375/versions/1258840069",
+          "picture": "/videos/1246819375/pictures/2231637353",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 1.15074,
+            "duration": 27.233333333333334,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 22.871805,
+            "duration": 27.233333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 186,
+            "audioDecodedBytes": 53840
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "2-2",
+          "videoId": "1246819383",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819383/versions/1258840074",
+          "picture": "/videos/1246819383/pictures/2231637356",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.512527,
+            "duration": 44.266666666666666,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 39.284867,
+            "duration": 44.266666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 113,
+            "audioDecodedBytes": 38110
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "1-4",
+          "videoId": "1246888386",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246888386/versions/1258840068",
+          "picture": "/videos/1246888386/pictures/2231637349",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.562822,
+            "duration": 201.33333333333334,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 197.106675,
+            "duration": 201.333333,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 153,
+            "audioDecodedBytes": 48329
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "2-3",
+          "videoId": "1246819395",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819395/versions/1258840082",
+          "picture": "/videos/1246819395/pictures/2231637361",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.627895,
+            "duration": 152.8,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 148.001914,
+            "duration": 152.8,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 122,
+            "audioDecodedBytes": 42035
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "2-5",
+          "videoId": "1246819412",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819412/versions/1258840107",
+          "picture": "/videos/1246819412/pictures/2231637398",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.513799,
+            "duration": 68.46666666666667,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 64.376488,
+            "duration": 68.466666,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 138,
+            "audioDecodedBytes": 49397
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "2-4",
+          "videoId": "1246819402",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819402/versions/1258840090",
+          "picture": "/videos/1246819402/pictures/2231637367",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.681114,
+            "duration": 158,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 153.09145,
+            "duration": 158,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 87,
+            "audioDecodedBytes": 41692
+          },
+          "ok": true
+        },
+        {
+          "environment": "production",
+          "audience": "adult",
+          "key": "3-2",
+          "videoId": "1246819423",
+          "domain": "https://comunidade.sistemazero.com.br",
+          "version": "/videos/1246819423/versions/1258840106",
+          "picture": "/videos/1246819423/pictures/2231637404",
+          "playerPictureMatches": true,
+          "hlsVerified": true,
+          "start": {
+            "time": 0.522364,
+            "duration": 27.8,
+            "error": null,
+            "paused": false
+          },
+          "tail": {
+            "time": 22.831827,
+            "duration": 27.8,
+            "error": null,
+            "paused": false,
+            "decodedFrames": 165,
+            "audioDecodedBytes": 39041
+          },
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Todos os dez vídeos substituídos em cada ambiente: vinte versões no Vimeo e quarenta reproduções verificadas, cobrindo Kids e adulto.",
+    "Onze capas fornecidas pela usuária arquivadas nesta pasta. A Parte 1 da Aula 3 é um quiz e não tem MP4.",
+    "Os endereços e IDs de cursos, aulas e vídeos foram preservados. A comparação integral confirmou alterações restritas à duração e às legendas dos dez vídeos de cada curso.",
+    "A base didática do Zappy foi atualizada nos cursos Kids dos dois ambientes. As legendas atuais também foram publicadas nas aulas do adulto.",
+    "Os arquivos MP4 permanecem na pasta de origem, identificados por nome, tamanho e SHA-256.",
+    "Verificação com player Vimeo real e domínios das comunidades, por página respondida apenas no navegador local. Sem contas, matrículas, progresso, eventos ou resgates de teste nos serviços.",
+    "Nenhum código da aplicação foi alterado ou implantado."
+  ],
+  "sourceFilesChangedSincePrevious": 10,
+  "sourceAudioAndVideoStreamsVerified": true,
+  "captionNormalization": {
+    "environment": "staging",
+    "part": "2-2",
+    "reason": "Duas legendas automáticas atuais ativas, equivalentes em palavras e tempos, com diferença de pontuação.",
+    "kept": "/videos/1246819245/texttracks/346768418",
+    "retiredEquivalentDuplicate": "/videos/1246819245/texttracks/346768419",
+    "backupsVerified": true
+  }
+}

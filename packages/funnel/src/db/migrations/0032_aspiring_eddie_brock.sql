@@ -1,0 +1,2 @@
+ALTER TABLE "funil"."family_orders" ADD COLUMN "credit_source_payment_id" uuid;--> statement-breakpoint
+ALTER TABLE "funil"."family_orders" ADD CONSTRAINT "family_orders_credit_source_check" CHECK ("funil"."family_orders"."credit_source_payment_id" is null or "funil"."family_orders"."applied_credit_cents" > 0);

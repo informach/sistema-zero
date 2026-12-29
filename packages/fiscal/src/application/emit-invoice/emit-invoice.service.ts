@@ -3,10 +3,14 @@ import type { Logger } from '@sistemazero/core/logging'
 import { dCompetBRT } from '../../domain/dps/dps-builder'
 import { SkipReason } from '../../domain/invoice/invoice.status'
 import { redactDocuments, redactSensitiveText } from '../../domain/invoice/redact-documents'
-import { centsToReais, formatBrl } from '../../domain/money'
+import { centsToReais, formatBrl, netPaidCents } from '../../domain/money'
 import type { PaymentsClient } from '../../domain/ports/clients.port'
 import type { DanfseProvider } from '../../domain/ports/danfse-provider.port'
-import type { Invoice, InvoiceRepository } from '../../domain/ports/invoice-repository.port'
+import type {
+  Invoice,
+  InvoiceEmissionData,
+  InvoiceRepository,
+} from '../../domain/ports/invoice-repository.port'
 import type { MessagingClient } from '../../domain/ports/messaging-client.port'
 import type { SefinNacionalGateway } from '../../domain/ports/sefin-gateway.port'
 
@@ -46,7 +50,9 @@ export class EmitInvoiceService {
     private readonly logger: Logger,
   ) {}
 
-  async execute(invoice: Invoice, claimToken: string): Promise<void> {
+  async execute(claimed: Invoice, claimToken: string): Promise<void> {
+    // O valor pode descer pela devolução parcial conferida abaixo; o resto da nota é o claim.
+    let invoice = claimed
     // 1. Re-verificação fail-closed.
     let snapshot: Awaited<ReturnType<PaymentsClient['getPayment']>>
     try {
@@ -57,6 +63,74 @@ export class EmitInvoiceService {
         claimToken,
         `re-verificação no payments falhou: ${msg(error)}`,
       )
+      return
+    }
+    let net: bigint | null = null
+    try {
+      if (snapshot) net = netPaidCents(snapshot)
+    } catch (error) {
+      await this.backoffOrFail(
+        invoice,
+        claimToken,
+        `Payments money facts unavailable: ${msg(error)}`,
+      )
+      return
+    }
+    const allocatedBefore =
+      invoice.dpsId !== null || invoice.dpsNumber !== null || invoice.dpsXml !== null
+    let review =
+      snapshot &&
+      net !== null &&
+      snapshot.partialRefundedInCents > 0n &&
+      net < invoice.amountInCents
+        ? {
+            paymentId: invoice.paymentId,
+            invoiceCents: invoice.amountInCents.toString(),
+            refundedCents: snapshot.partialRefundedInCents.toString(),
+            netCents: net.toString(),
+          }
+        : undefined
+    // A legacy allocation may already be a real NFS-e, despite the missing local ACK/XML.
+    // Never mint different XML under that ID, nor call a missing GET proof "not sent".
+    if (
+      allocatedBefore &&
+      (!invoice.dpsXml ||
+        !invoice.competenceDate ||
+        snapshot?.status !== 'PAID' ||
+        snapshot.refundedAt ||
+        net === null ||
+        net <= 0n)
+    ) {
+      if (!invoice.dpsId) {
+        await this.holdUnknownDps(invoice, claimToken)
+        return
+      }
+      let recovered: { accessKey: string } | null
+      try {
+        recovered = await this.sefin.findNfseByDpsId(invoice.dpsId)
+      } catch (error) {
+        await this.backoffOrFail(invoice, claimToken, `DPS recovery unavailable: ${msg(error)}`)
+        return
+      }
+      if (!recovered) {
+        await this.holdUnknownDps(invoice, claimToken)
+        return
+      }
+      if (snapshot?.status !== 'PAID' || snapshot.refundedAt || net === null || net <= 0n)
+        await this.invoices.skip(
+          invoice.id,
+          SkipReason.PAYMENT_NOT_PAID_AT_EMISSION,
+          'authorized DPS recovered after refund',
+          claimToken,
+        )
+      await this.finishEmission(invoice, claimToken, {
+        accessKey: recovered.accessKey,
+        nfseXml: '',
+        dpsXml: invoice.dpsXml ?? '',
+        competenceDate: invoice.competenceDate,
+        recovered: true,
+        partialReconciliation: review,
+      })
       return
     }
     if (snapshot?.status !== 'PAID' || snapshot.refundedAt) {
@@ -77,6 +151,34 @@ export class EmitInvoiceService {
       })
       return
     }
+    // Devolução parcial liquidada depois do agendamento: a nota sai pelo valor líquido (a
+    // entrega do evento pode ainda não ter chegado). Tudo devolvido em partes = não fatura.
+    if (net === null) throw new Error('Payment money facts unavailable')
+    if (net <= 0n) {
+      const skipped = await this.invoices.skip(
+        invoice.id,
+        SkipReason.PAYMENT_NOT_PAID_AT_EMISSION,
+        'devolvido em partes',
+        claimToken,
+      )
+      if (skipped)
+        await this.invoices.appendEvent(invoice.id, 'SKIPPED', 'system', {
+          reason: SkipReason.PAYMENT_NOT_PAID_AT_EMISSION,
+          status: 'PARTIALLY_REFUNDED_IN_FULL',
+        })
+      return
+    }
+    if (!allocatedBefore && snapshot.partialRefundedInCents > 0n && net < invoice.amountInCents) {
+      const fromCents = invoice.amountInCents
+      if (!(await this.invoices.reduceScheduledAmount(invoice.id, net, claimToken))) return
+      await this.invoices.appendEvent(invoice.id, 'AMOUNT_REDUCED', 'system:partial-refund', {
+        paymentId: invoice.paymentId,
+        fromCents: fromCents.toString(),
+        toCents: net.toString(),
+      })
+      invoice = { ...invoice, amountInCents: net }
+      review = undefined
+    }
 
     // 2. Numeração (alocada uma vez; reuso no retry).
     const allocation = await this.invoices.allocateDpsNumber(
@@ -92,7 +194,7 @@ export class EmitInvoiceService {
     // síncronos (em especial o fallback estruturado do DANFSe).
     const allocatedInvoice: Invoice = {
       ...invoice,
-      dpsSeries: this.config.serie,
+      dpsSeries: invoice.dpsSeries ?? this.config.serie,
       dpsNumber,
       dpsId,
     }
@@ -100,7 +202,7 @@ export class EmitInvoiceService {
     // 3. Competência = HOJE em BRT, na MESMA base/margem do dhEmi (dps-builder):
     // sem isso, na virada da meia-noite dCompet podia ficar 1 dia à frente do
     // dhEmi (que subtrai 60s de folga de clock skew) → rejeição da Sefin.
-    const competenceDate = dCompetBRT()
+    const competenceDate = invoice.competenceDate ?? dCompetBRT()
 
     await this.invoices.appendEvent(invoice.id, 'EMIT_ATTEMPT', 'system', {
       attempt: invoice.attempts,
@@ -132,18 +234,35 @@ export class EmitInvoiceService {
       }
     }
 
+    let preparedXml = invoice.dpsXml
     let result: Awaited<ReturnType<SefinNacionalGateway['emitDps']>>
     try {
-      result = await this.sefin.emitDps({
-        dpsId,
-        dpsNumber,
-        serie: this.config.serie,
-        competenceDate,
-        tomador: { cpf: invoice.customer.document, nome: invoice.customer.name },
-        valor: centsToReais(invoice.amountInCents),
-        descricao: invoice.serviceDescription,
-        substituicao,
-      })
+      result = await this.sefin.emitDps(
+        {
+          dpsId,
+          dpsNumber,
+          serie: allocatedInvoice.dpsSeries!,
+          competenceDate,
+          tomador: { cpf: invoice.customer.document, nome: invoice.customer.name },
+          valor: centsToReais(invoice.amountInCents),
+          descricao: invoice.serviceDescription,
+          substituicao,
+        },
+        {
+          preparedXml: invoice.dpsXml ?? undefined,
+          beforeSend: async (xml) => {
+            const frozen = await this.invoices.freezeDpsPayload(
+              invoice.id,
+              xml,
+              competenceDate,
+              claimToken,
+            )
+            if (frozen) preparedXml = xml
+            return frozen
+          },
+        },
+      )
+      if (!preparedXml) throw new Error('Gateway did not persist the original signed DPS')
     } catch (error) {
       await this.backoffOrFail(invoice, claimToken, `Sefin indisponível: ${msg(error)}`)
       return
@@ -168,9 +287,10 @@ export class EmitInvoiceService {
       await this.finishEmission(allocatedInvoice, claimToken, {
         accessKey: result.accessKey,
         nfseXml: '',
-        dpsXml: result.dpsXml,
+        dpsXml: preparedXml,
         competenceDate,
         recovered: true,
+        partialReconciliation: review,
       })
       return
     }
@@ -178,9 +298,10 @@ export class EmitInvoiceService {
     await this.finishEmission(allocatedInvoice, claimToken, {
       accessKey: result.accessKey,
       nfseXml: result.nfseXml,
-      dpsXml: result.dpsXml,
+      dpsXml: preparedXml,
       competenceDate,
       recovered: false,
+      partialReconciliation: review,
     })
   }
 
@@ -188,6 +309,8 @@ export class EmitInvoiceService {
     const invoice = await this.invoices.findById(invoiceId)
     if (!invoice) return { complete: true }
     if (invoice.status !== 'EMITTED' || invoice.claimToken !== claimToken) return { complete: true }
+    if (!invoice.dpsXml || !invoice.competenceDate)
+      return { complete: false, error: 'DPS_PAYLOAD_RECONCILIATION_REQUIRED' }
     if (!invoice.accessKey || !invoice.pdfToken) {
       return { complete: false, error: 'nota emitida sem chave de acesso ou pdfToken' }
     }
@@ -215,8 +338,9 @@ export class EmitInvoiceService {
       accessKey: string
       nfseXml: string
       dpsXml: string
-      competenceDate: string
+      competenceDate: string | null
       recovered: boolean
+      partialReconciliation?: InvoiceEmissionData['partialReconciliation']
     },
   ): Promise<void> {
     const pdfToken = randomBytes(32).toString('hex')
@@ -226,6 +350,7 @@ export class EmitInvoiceService {
       accessKey: data.accessKey,
       competenceDate: data.competenceDate,
       pdfToken,
+      partialReconciliation: data.partialReconciliation,
     }
     // Substituição: gravar a emissão da substituta E marcar a original SUBSTITUTED
     // numa ÚNICA transação (atomicidade — um crash entre as duas escritas deixava
@@ -257,6 +382,11 @@ export class EmitInvoiceService {
       recovered: data.recovered,
     })
     this.logger.info('fiscal.invoice_emitted', { invoiceId: invoice.id, accessKey: data.accessKey })
+    if (data.partialReconciliation)
+      this.logger.error('fiscal.partial_refund_after_emission', {
+        invoiceId: invoice.id,
+        ...data.partialReconciliation,
+      })
 
     // Substituição: a original vira SUBSTITUTED na MESMA transação acima.
     if (invoice.substitutesId) {
@@ -299,6 +429,15 @@ export class EmitInvoiceService {
     // emittedAt/competenceDate são null NELE — os valores recém-autorizados vão
     // explícitos (sem isso a 1ª geração do DANFSe cairia no fallback, achado do
     // review do plano).
+    if (!data.dpsXml || !data.competenceDate) {
+      await this.invoices.releaseDeliveryRetry(
+        invoice.id,
+        new Date(Date.now() + 15 * 60_000),
+        'DPS_PAYLOAD_RECONCILIATION_REQUIRED',
+        claimToken,
+      )
+      return
+    }
     const delivery = await this.deliverInvoiceArtifacts(
       invoice,
       {
@@ -411,7 +550,7 @@ export class EmitInvoiceService {
    */
   private async reconcileRacedEmission(
     invoice: Invoice,
-    data: { dpsXml: string; nfseXml: string; accessKey: string; competenceDate: string },
+    data: { dpsXml: string; nfseXml: string; accessKey: string; competenceDate: string | null },
     pdfToken: string,
   ): Promise<void> {
     const current = await this.invoices.findById(invoice.id)
@@ -446,6 +585,19 @@ export class EmitInvoiceService {
   }
 
   /** Backoff exponencial (1min × 2^attempts, teto 6h) ou FAILED se esgotou. */
+  private async holdUnknownDps(invoice: Invoice, claimToken: string) {
+    const held = await this.invoices.markFailed(
+      invoice.id,
+      'DPS_PAYLOAD_RECONCILIATION_REQUIRED: prior allocation has no durable XML/authorization proof; never rebuild or resend',
+      claimToken,
+    )
+    if (held)
+      await this.invoices.appendEvent(invoice.id, 'DPS_PAYLOAD_RECONCILIATION_REQUIRED', 'system', {
+        dpsId: invoice.dpsId,
+        reason: 'Legacy or incomplete allocation requires protected manual reconciliation',
+      })
+  }
+
   private async backoffOrFail(invoice: Invoice, claimToken: string, reason: string): Promise<void> {
     if (invoice.attempts >= this.config.maxAttempts) {
       const failed = await this.invoices.markFailed(

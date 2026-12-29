@@ -33,13 +33,13 @@ function inclusiveDaysBetween(a: string, b: string): number {
  */
 export class SetVacationService {
   constructor(
-    private readonly repo: GamificationRepository,
+    private readonly repo: Pick<GamificationRepository, 'setVacation'>,
     private readonly clock: () => Date,
   ) {}
 
   async execute(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     from: string | null,
     to: string | null,

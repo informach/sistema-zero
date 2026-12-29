@@ -1,3 +1,5 @@
+import { INSTITUTION_GRADES } from '@sistemazero/core/institutions'
+import { ORIGEM_QUANTIDADE_MAX, TIPOS_DE_ORIGEM } from '@sistemazero/core/mural/origem'
 import { t } from 'elysia'
 
 // Ids que vão a colunas `uuid` validam o FORMATO na borda — um id lixo chegaria
@@ -6,7 +8,13 @@ const UUID_PATTERN = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{
 const UUID = t.String({ pattern: UUID_PATTERN })
 
 export const IdParams = t.Object({ id: UUID })
-export const AdultCommunityAccessBody = t.Object({ userId: UUID, accountId: UUID })
+// `learningActor`: a sessão da conta adulta que o Members recebeu (o serviço confere a forma e a
+// sessão de agora). Sem ela, uma Mostra `community_gated` responde `false`.
+export const AdultCommunityAccessBody = t.Object({
+  userId: UUID,
+  accountId: UUID,
+  learningActor: t.Optional(t.Unknown()),
+})
 export const AccountDeletionFinalizeBody = t.Object({
   accountId: UUID,
   userIds: t.Array(UUID, { minItems: 1, maxItems: 51 }),
@@ -140,7 +148,19 @@ const MARKDOWN_BODY = t.String({ minLength: 1, maxLength: 50_000 })
 /** Ids de anexos já registrados (pending_upload) a vincular ao post. */
 const ATTACHMENT_IDS = t.Optional(t.Array(UUID, { maxItems: 50 }))
 
+const TARGET_AGE_BAND = t.Optional(
+  t.Union([
+    t.Literal('faisca'),
+    t.Literal('explorador'),
+    t.Literal('construtor'),
+    t.Literal('inventor'),
+    t.Literal('arquiteto'),
+    t.Literal('visionario'),
+    t.Literal('realizador'),
+  ]),
+)
 export const CreateThreadBody = t.Object({
+  targetAgeBand: TARGET_AGE_BAND,
   title: t.String({ minLength: 1, maxLength: 300 }),
   body: MARKDOWN_BODY,
   /** Referência opcional a um jogo do Mural (`play_id`) — o service valida a visibilidade. */
@@ -151,6 +171,8 @@ export const CreateThreadBody = t.Object({
 export const CreateCommentBody = t.Object({
   body: MARKDOWN_BODY,
   replyToId: t.Optional(t.Union([UUID, t.Null()])),
+  /** "Mostrar um jogo" na resposta do Clube: o service valida a visibilidade no Mural. */
+  playId: t.Optional(t.Union([UUID, t.Null()])),
   attachmentIds: ATTACHMENT_IDS,
 })
 
@@ -164,6 +186,7 @@ export const EditBody = t.Object({ body: MARKDOWN_BODY, version: VERSION })
  * header de perfil do gateway) — NUNCA confiados do corpo (a rota é alcançável na borda).
  */
 export const ShowcaseThreadBody = t.Object({
+  targetAgeBand: TARGET_AGE_BAND,
   spaceSlug: SLUG,
   lessonId: UUID,
   blockId: UUID,
@@ -208,13 +231,47 @@ export const StudioMetaBody = t.Union([
   }),
 ])
 
+/** A autoria do projeto (Arquiteto): texto da criança, saneado de novo no service. */
+const AuthorshipBody = t.Object({
+  decision: t.Optional(t.String({ maxLength: 400 })),
+  nextTest: t.Optional(t.String({ maxLength: 400 })),
+  credits: t.Optional(t.String({ maxLength: 400 })),
+  zappy: t.Optional(t.Union([t.Literal('nenhuma'), t.Literal('ideias'), t.Literal('codigo')])),
+})
+/**
+ * "De onde veio" dos recursos do projeto (Construtor, 11/12/2026): [{tipo, quantidade}] das chaves
+ * `share.origin.*`. Cosmético como o `studioMeta`; o service normaliza (soma repetidos, ordena).
+ */
+const OrigemBody = t.Array(
+  t.Object(
+    {
+      tipo: t.Union(TIPOS_DE_ORIGEM.map((tipo) => t.Literal(tipo))),
+      quantidade: t.Integer({ minimum: 1, maximum: ORIGEM_QUANTIDADE_MAX }),
+    },
+    { additionalProperties: false },
+  ),
+  { maxItems: TIPOS_DE_ORIGEM.length },
+)
+
 const StudioPublisherBody = t.Object({
   authorId: UUID,
   accountId: UUID,
   audience: t.Union([t.Literal('kids'), t.Literal('adult')]),
 })
 
+const triagemMural = t.Optional(
+  t.Object(
+    {
+      versao: t.String({ pattern: '^[a-f0-9]{64}$' }),
+      pedido: t.Optional(UUID),
+      modelo: t.Optional(t.String({ pattern: '^[a-f0-9]{64}$' })),
+    },
+    { additionalProperties: false },
+  ),
+)
 export const ShowcaseThreadStudioBody = t.Object({
+  triagem: triagemMural,
+  targetAgeBand: TARGET_AGE_BAND,
   reservationId: UUID,
   snapshotHash: t.String({ pattern: '^[a-f0-9]{64}$' }),
   publisher: StudioPublisherBody,
@@ -228,6 +285,8 @@ export const ShowcaseThreadStudioBody = t.Object({
   playId: UUID,
   clientIdempotencyKey: UUID,
   studioMeta: t.Optional(t.Union([StudioMetaBody, t.Null()])),
+  authorship: t.Optional(t.Union([AuthorshipBody, t.Null()])),
+  origem: t.Optional(t.Union([OrigemBody, t.Null()])),
 })
 
 /**
@@ -239,6 +298,8 @@ export const ShowcaseThreadStudioBody = t.Object({
  * do header confiável; `clientIdempotencyKey` dedup-a duplo-clique (republicar = post novo).
  */
 export const ShowcaseThreadStudioStandaloneBody = t.Object({
+  triagem: triagemMural,
+  targetAgeBand: TARGET_AGE_BAND,
   reservationId: UUID,
   snapshotHash: t.String({ pattern: '^[a-f0-9]{64}$' }),
   publisher: StudioPublisherBody,
@@ -263,6 +324,8 @@ export const ShowcaseThreadStudioStandaloneBody = t.Object({
   // (um 400 aqui falharia a publicação da criança por causa do desafio).
   challengeKey: t.Optional(t.Union([t.String({ maxLength: 16 }), t.Null()])),
   studioMeta: t.Optional(t.Union([StudioMetaBody, t.Null()])),
+  authorship: t.Optional(t.Union([AuthorshipBody, t.Null()])),
+  origem: t.Optional(t.Union([OrigemBody, t.Null()])),
   // Identidade do projeto no Estúdio livre: republicar o mesmo projeto atualiza o post.
   sourceProjectId: t.Optional(t.Union([STUDIO_PROJECT_ID, t.Null()])),
   // Link local de publicação antiga (Pro/Python) para adotar o post de antes.
@@ -294,6 +357,15 @@ export const ShowcaseThreadStudioStandaloneUpdateBody = t.Omit(ShowcaseThreadStu
   'adoptPlayId',
 ])
 
+/** O Meu acervo do Construtor: quais destes projetos do Estúdio livre estão no Mural. */
+export const ShowcaseSourcesBody = t.Object(
+  {
+    spaceSlug: SLUG,
+    projectIds: t.Array(STUDIO_PROJECT_ID, { maxItems: 50 }),
+  },
+  { additionalProperties: false },
+)
+
 /** Qual projeto o botão Compartilhar consulta (o post volta só se for do próprio ator). */
 export const ShowcaseSourceBody = t.Union([
   t.Object({ kind: t.Literal('lesson'), lessonId: UUID, blockId: UUID }),
@@ -310,13 +382,47 @@ export const ShowcaseTouchBody = t.Object({ playId: UUID })
 
 /** Paginação por cursor opaco (listagem de tópicos). */
 export const ThreadListQuery = t.Object({
+  origin: t.Optional(t.Union([t.Literal('team'), t.Literal('community')])),
   cursor: t.Optional(t.String({ maxLength: 500 })),
   limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
   /** Prateleira do desafio mensal: só posts com este `challenge_key` (`m:YYYY-MM`). */
   challenge: t.Optional(t.String({ pattern: '^m:\\d{4}-\\d{2}$' })),
   /** Ordem (filtros do Mural): ausente = `activity`, a de sempre. */
   sort: t.Optional(t.Union([t.Literal('activity'), t.Literal('recent'), t.Literal('plays')])),
+  /**
+   * Lote 17: só os jogos deste ano (vocabulário do core; só no mural da escola). União de literais,
+   * não `t.UnionEnum`: opcional na query, o `UnionEnum` do Elysia preenche o PRIMEIRO valor quando o
+   * campo não vem (o filtro `ef1` ligaria sozinho).
+   */
+  grade: t.Optional(t.Union(INSTITUTION_GRADES.map((grade) => t.Literal(grade)))),
+  /** Lote 17: "Os meus" (só os posts do próprio autor). */
+  mine: t.Optional(t.Literal('1')),
+  /** "Minha turma" (Arquiteto): ids de perfil separados por vírgula (até 60), do BFF. */
+  authors: t.Optional(
+    t.String({
+      maxLength: 60 * 37,
+      pattern:
+        '^$|^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(,[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})*$',
+    }),
+  ),
+  /** Construtor (11/12/2026): cada post traz o primeiro comentário visível (leitura em lote). */
+  primeiroComentario: t.Optional(t.Literal('1')),
+  /** Comunidade do Família (lote 5): "Sem resposta", só os tópicos com `comment_count = 0`. */
+  semResposta: t.Optional(t.Literal('1')),
 })
+
+/** `POST /hub/internal/showcase-move` (lote 17): qual jogo do próprio autor e para qual mural. */
+export const ShowcaseMoveBody = t.Object(
+  {
+    playId: UUID,
+    spaceSlug: t.String({ minLength: 1, maxLength: 80, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }),
+  },
+  { additionalProperties: false },
+)
+
+/** As rotas da instituição (lote 17): o id da instituição e o do alvo. */
+export const InstitutionIdParams = t.Object({ institutionId: UUID })
+export const InstitutionTargetParams = t.Object({ institutionId: UUID, id: UUID })
 
 /** Query do resolve do /jogar: `count=1` = conta a jogada (hit fundido no UPDATE). */
 export const PlayResolveQuery = t.Object({
@@ -324,30 +430,11 @@ export const PlayResolveQuery = t.Object({
   count: t.Optional(t.Literal('1')),
 })
 
-/**
- * `POST /hub/internal/showcase-by-authors` (members→hub S2S, HMAC — report dos
- * pais). `authorIds` = perfis dos filhos (o members garante a posse da conta).
- */
-export const ShowcaseByAuthorsBody = t.Object({
-  authorIds: t.Array(UUID, { minItems: 1, maxItems: 50 }),
-  from: t.String({ maxLength: 40 }),
-  to: t.String({ maxLength: 40 }),
-})
-
 // Perfil público kids: vitrine INTEIRA de UM autor (sem janela), com capa.
 export const ShowcaseByAuthorBody = t.Object({
   audience: t.Optional(t.Union([t.Literal('adult'), t.Literal('kids')])),
   authorId: UUID,
   limit: t.Optional(t.Integer({ minimum: 1, maximum: 50 })),
-})
-
-/**
- * `POST /hub/internal/activity-by-authors` (members→hub S2S, HMAC — "uso por
- * ferramenta" do admin): participação agregada no Clube e no Mural por perfil.
- * Duplicados são aceitos (dedupe interno); teto 50, como as irmãs em lote.
- */
-export const ActivityByAuthorsBody = t.Object({
-  authorIds: t.Array(UUID, { minItems: 1, maxItems: 50 }),
 })
 
 /**
@@ -364,6 +451,14 @@ export const PlayCheckBody = t.Object({
 export const CommentListQuery = t.Object({
   after: t.Optional(t.String({ maxLength: 500 })),
   limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
+  /**
+   * Mesa da família, lote 5: `desc` = "Mais recentes", paginado pelo `before` (o `nextCursor` da
+   * página). União de literais, não `t.UnionEnum` (opcional na query, ele preencheria o 1º valor).
+   */
+  order: t.Optional(t.Union([t.Literal('asc'), t.Literal('desc')])),
+  before: t.Optional(t.String({ maxLength: 500 })),
+  /** Lote 5: inclui a marca "Resposta apagada" (a que o autor apagou e ainda tem resposta). */
+  apagadas: t.Optional(t.Literal('1')),
 })
 
 // ── Moderação ────────────────────────────────────────────────────────────────
@@ -374,6 +469,23 @@ export const ReportBody = t.Object({ reason: t.String({ minLength: 1, maxLength:
 
 export const ResolveReportBody = t.Object({
   action: t.Union([t.Literal('resolve'), t.Literal('dismiss')]),
+})
+
+/** Pedido de revisão do autor (Famílias e Escolas, lote 7). */
+export const AppealBody = t.Object({ message: t.String({ minLength: 1, maxLength: 1000 }) })
+
+/** A equipe decide o pedido de revisão: aceitar volta ao ar; negar é final. */
+export const ResolveAppealBody = t.Object({
+  action: t.Union([t.Literal('accept'), t.Literal('deny')]),
+  note: t.Optional(t.String({ maxLength: 1000 })),
+})
+
+export const AppealsQuery = t.Object({
+  spaceId: t.Optional(UUID),
+  audience: t.Optional(AUDIENCE),
+  status: t.Optional(t.Union([t.Literal('open'), t.Literal('accepted'), t.Literal('denied')])),
+  limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
+  offset: t.Optional(t.Numeric({ minimum: 0, maximum: 1_000_000 })),
 })
 
 /** Fila de aprovação (admin). */
@@ -426,20 +538,6 @@ export const UnMuteBanBody = t.Object({ userId: UUID, spaceId: UUID })
 export const ReactBody = t.Object({ emoji: t.String({ minLength: 1, maxLength: 16 }) })
 /** DELETE de reação: emoji vai no path (o cliente faz encodeURIComponent). */
 export const EmojiParams = t.Object({ id: UUID, emoji: t.String({ minLength: 1, maxLength: 64 }) })
-
-// ── Webhooks (entrada via gateway) ───────────────────────────────────────────
-/**
- * Concessão/revogação de acesso (funil/members → gateway → hub): invalida o
- * micro-cache de acesso a cursos do usuário. Só o `userId` importa aqui; demais
- * campos do payload são ignorados (contrato tolerante).
- */
-export const GrantWebhookBody = t.Object(
-  {
-    userId: UUID,
-    event: t.Optional(t.String({ maxLength: 100 })),
-  },
-  { additionalProperties: true },
-)
 
 // ── Anexos ───────────────────────────────────────────────────────────────────
 const ATTACHMENT_KIND = t.Union([

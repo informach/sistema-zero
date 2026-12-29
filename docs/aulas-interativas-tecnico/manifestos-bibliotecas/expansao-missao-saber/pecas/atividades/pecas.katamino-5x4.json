@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber.pecas",
+  "key": "pecas.katamino-5x4",
+  "contentVersion": 3,
+  "content": {
+    "title": "Retângulo 5 × 4",
+    "description": "Feche o retângulo com as quatro peças.",
+    "objectives": [
+      {
+        "key": "montar",
+        "observableResult": "Combinar, girar e reposicionar as peças para preencher o alvo, revendo os encaixes.",
+        "criterionKeys": ["encaixe"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "encaixe",
+        "statement": "Montar o alvo com todas as peças sem sobreposição ou peças para fora.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF03MA16",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
+    "startingInstructions": "Feche o retângulo com as quatro peças.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Convide a criança a escolher uma peça de cada vez e dizer onde pretende colocá-la. Ajude na leitura e nos controles quando necessário.",
+      "Quando uma tentativa não encaixar, pergunte o que ela pode girar ou reposicionar. Registre o apoio sem transformá-lo em desconto.",
+      "Você pode explorar a mesma ideia com formas de papel ou blocos disponíveis em casa. A montagem salva permite fazer pausas."
+    ],
+    "professionalGuidance": [
+      "Observe as tentativas de decomposição, rotação e recomposição. O encaixe conferido descreve esta tarefa; não é um diagnóstico nem um retrato geral da criança.",
+      "A faixa e os anos são uma adaptação editorial das faixas a–d da fonte. A faixa d significa 8º ano em diante; revise mediação, linguagem e referências antes de publicar.",
+      "A correção aceita qualquer montagem geometricamente válida. A montagem de referência e a estratégia permanecem na autoria da equipe."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Montar em família",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Feche o retângulo com as quatro peças.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "katamino-5x4",
+                    "nome": "Retângulo 5 × 4",
+                    "conhecidoComo": "Katamino",
+                    "faixa": "b",
+                    "objetivo": "Feche o retângulo com as quatro peças.",
+                    "tipo": "malha-plano",
+                    "pecas": [
+                      {
+                        "id": "L",
+                        "nome": "Peça L",
+                        "cor": "#2FBF6B",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0], [1, 3, 0]]
+                      },
+                      {
+                        "id": "N",
+                        "nome": "Peça N",
+                        "cor": "#8B5CF6",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 2, 0], [1, 3, 0]]
+                      },
+                      {
+                        "id": "U",
+                        "nome": "Peça U",
+                        "cor": "#FFC23C",
+                        "celulas": [[0, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]]
+                      },
+                      {
+                        "id": "P",
+                        "nome": "Peça P",
+                        "cor": "#FF8A3D",
+                        "celulas": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 2, 0]]
+                      }
+                    ],
+                    "alvo": [
+                      [0, 0, 0],
+                      [1, 0, 0],
+                      [2, 0, 0],
+                      [3, 0, 0],
+                      [4, 0, 0],
+                      [0, 1, 0],
+                      [1, 1, 0],
+                      [2, 1, 0],
+                      [3, 1, 0],
+                      [4, 1, 0],
+                      [0, 2, 0],
+                      [1, 2, 0],
+                      [2, 2, 0],
+                      [3, 2, 0],
+                      [4, 2, 0],
+                      [0, 3, 0],
+                      [1, 3, 0],
+                      [2, 3, 0],
+                      [3, 3, 0],
+                      [4, 3, 0]
+                    ]
+                  },
+                  "initialArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "P": {
+                        "x": 0,
+                        "y": -2,
+                        "z": 0,
+                        "o": 3
+                      },
+                      "N": {
+                        "x": 4,
+                        "y": -2,
+                        "z": 0,
+                        "o": 3
+                      },
+                      "L": {
+                        "x": 3,
+                        "y": -6,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "U": {
+                        "x": 7,
+                        "y": -5,
+                        "z": 0,
+                        "o": 2
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "A peça comprida quase sempre vai na borda. Teste-a de pé e deitada.",
+                  "referenceArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "L": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "N": {
+                        "x": 2,
+                        "y": 3,
+                        "z": 0,
+                        "o": 2
+                      },
+                      "U": {
+                        "x": 4,
+                        "y": 1,
+                        "z": 0,
+                        "o": 2
+                      },
+                      "P": {
+                        "x": 3,
+                        "y": 3,
+                        "z": 0,
+                        "o": 6
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "katamino-5x4",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:katamino-5x4",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "katamino-5x4"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Montar com mediação",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Feche o retângulo com as quatro peças.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "katamino-5x4",
+                    "nome": "Retângulo 5 × 4",
+                    "conhecidoComo": "Katamino",
+                    "faixa": "b",
+                    "objetivo": "Feche o retângulo com as quatro peças.",
+                    "tipo": "malha-plano",
+                    "pecas": [
+                      {
+                        "id": "L",
+                        "nome": "Peça L",
+                        "cor": "#2FBF6B",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0], [1, 3, 0]]
+                      },
+                      {
+                        "id": "N",
+                        "nome": "Peça N",
+                        "cor": "#8B5CF6",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 2, 0], [1, 3, 0]]
+                      },
+                      {
+                        "id": "U",
+                        "nome": "Peça U",
+                        "cor": "#FFC23C",
+                        "celulas": [[0, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]]
+                      },
+                      {
+                        "id": "P",
+                        "nome": "Peça P",
+                        "cor": "#FF8A3D",
+                        "celulas": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 2, 0]]
+                      }
+                    ],
+                    "alvo": [
+                      [0, 0, 0],
+                      [1, 0, 0],
+                      [2, 0, 0],
+                      [3, 0, 0],
+                      [4, 0, 0],
+                      [0, 1, 0],
+                      [1, 1, 0],
+                      [2, 1, 0],
+                      [3, 1, 0],
+                      [4, 1, 0],
+                      [0, 2, 0],
+                      [1, 2, 0],
+                      [2, 2, 0],
+                      [3, 2, 0],
+                      [4, 2, 0],
+                      [0, 3, 0],
+                      [1, 3, 0],
+                      [2, 3, 0],
+                      [3, 3, 0],
+                      [4, 3, 0]
+                    ]
+                  },
+                  "initialArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "P": {
+                        "x": 0,
+                        "y": -2,
+                        "z": 0,
+                        "o": 3
+                      },
+                      "N": {
+                        "x": 4,
+                        "y": -2,
+                        "z": 0,
+                        "o": 3
+                      },
+                      "L": {
+                        "x": 3,
+                        "y": -6,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "U": {
+                        "x": 7,
+                        "y": -5,
+                        "z": 0,
+                        "o": 2
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "A peça comprida quase sempre vai na borda. Teste-a de pé e deitada.",
+                  "referenceArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "L": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "N": {
+                        "x": 2,
+                        "y": 3,
+                        "z": 0,
+                        "o": 2
+                      },
+                      "U": {
+                        "x": 4,
+                        "y": 1,
+                        "z": 0,
+                        "o": 2
+                      },
+                      "P": {
+                        "x": 3,
+                        "y": 3,
+                        "z": 0,
+                        "o": 6
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "katamino-5x4",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:katamino-5x4",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "katamino-5x4"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 4,
+        "to": 5
+      },
+      "suggestedAges": {
+        "from": 9,
+        "to": 10
+      },
+      "primaryArea": "ma-formas-transformacoes",
+      "secondaryAreas": [],
+      "ageBand": "construtor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "construtor",
+          "topic": "Composição de figuras planas",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "É preciso escolher orientações e revisar o espaço restante, articulando bordas e possíveis encaixes. Não é requerida uma prova de unicidade ou um método geral de pavimentação.",
+          "objective": "Combinar pentominós de contornos diferentes para completar um retângulo.",
+          "prerequisites": [
+            "Distinguir peça, alvo, espaço vazio e sobreposição.",
+            "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+          ],
+          "supports": [
+            "Usar botões ou teclado como alternativa ao arrasto.",
+            "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+            "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+            "Salvar a montagem e fazer pausas."
+          ],
+          "rubricVersion": 1
+        }
+      ],
+      "learningArea": "matematica"
+    },
+    "learning": {
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "sourceKey": "pecas:katamino-5x4",
+      "sourceKind": "pieces",
+      "skillKeys": ["composicao-de-figuras"],
+      "prerequisiteKeys": [],
+      "trackKeys": [],
+      "stage": "challenge",
+      "gradeRange": {
+        "from": 4,
+        "to": 5
+      }
+    }
+  }
+}

@@ -1,30 +1,56 @@
-import { KidsLockedClube } from '@/components/kids/kids-locked-clube'
+import { ClubeDesligado, ClubeFechado } from '@/components/kids/convivio/fechado'
+import { abrirDoEndereco } from '@/components/kids/convivio/tipos'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
+import { vozDaCrianca } from '@/server/convivio'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
-/**
- * Clube dos Criadores — fórum kids (servidor `clube-dos-criadores`). O ACESSO é decidido
- * por UM portão só: o **"Quem vê"** do servidor no hub (admin). Se a criança não tem
- * acesso, o hub devolve o servidor BLOQUEADO (teaser) e mostramos `KidsLockedClube`
- * ("ainda não liberado"); com acesso, entra no fórum. Para vender como produto, o admin
- * põe "Quem vê = Por comunidade" com a chave do produto Clube (ver hub/CLAUDE.md).
- */
-// Papel da EQUIPE (espelha o `PRIVILEGED_ROLES` do hub) — só quem está aqui pode
-// escrever nos canais `staff_only` (ex.: "Recados da equipe"); o resto só lê e reage.
-const STAFF_ROLES = new Set(['superadmin', 'admin', 'staff'])
+/** Quem escreve nos canais só da equipe, como no `PRIVILEGED_ROLES` do hub. */
+const EQUIPE = new Set(['superadmin', 'admin', 'staff'])
+const CLUBE = 'clube-dos-criadores'
 
-export default async function ClubePage() {
-  const session = await getSession()
+/** A família desligou o Clube para esta criança. Sem resposta, segue o Clube: o hub fecha por dentro. */
+async function desligadoPelaFamilia(): Promise<boolean> {
+  try {
+    const { status, body } = await shell.hub.getSpaceReadonly(CLUBE)
+    return status === 200 && body?.locked === true && body.lockReason === 'parent'
+  } catch {
+    return false
+  }
+}
+
+/**
+ * O Clube dos Criadores (servidor `clube-dos-criadores` do hub, no modo conversa). Quem entra é
+ * decidido pelo "Quem vê" do servidor no admin: sem acesso, aparece `ClubeFechado`. Com a chave da
+ * família desligada, `ClubeDesligado`, sem falar de compra.
+ */
+export default async function ClubePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const [session, { presentationBand }, endereco] = await Promise.all([
+    getSession(),
+    getKidsPlatformContext(),
+    searchParams,
+  ])
+  if (session?.activeProfile && (await desligadoPelaFamilia())) return <ClubeDesligado />
   return (
     <KidsSpaceViewClient
-      slug="clube-dos-criadores"
+      slug={CLUBE}
       viewerId={session?.id ?? ''}
       mode="forum"
-      isStaff={STAFF_ROLES.has(session?.role ?? '')}
-      lockedView={<KidsLockedClube />}
-      unavailableTitle="Clube dos Criadores"
+      isStaff={Boolean(session && !session.kids && EQUIPE.has(session.role ?? ''))}
+      lockedView={<ClubeFechado />}
+      parentOffView={<ClubeDesligado />}
+      convivio={{
+        // Falar em vez de escrever: no Explorador, quando a família deixa.
+        voz: presentationBand === 'explorador' && (await vozDaCrianca(session)),
+        abrir: abrirDoEndereco(endereco),
+      }}
     />
   )
 }

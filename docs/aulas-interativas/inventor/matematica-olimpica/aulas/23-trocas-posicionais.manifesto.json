@@ -1,0 +1,226 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-23-trocas-posicionais",
+  "title": "Somar e subtrair entendendo as trocas",
+  "blocks": [
+    {
+      "key": "video-23-ideia",
+      "plannedVideo": "Título: A troca não muda a quantidade\n\nFala integral e direção visual no roteiro 23-trocas-posicionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-23-aplicar",
+      "plannedVideo": "Título: Conferir somando\n\nFala integral e direção visual no roteiro 23-trocas-posicionais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quando falta numa casa, troque uma ficha da casa da esquerda por dez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelas unidades: 7 − 2. Escreva o resultado embaixo da conta.",
+                "hints": [
+                  "Comece pelas unidades. Se em cima tem menos, troque 1 ficha da ordem de cima."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 1,
+                  "a": 5007,
+                  "b": 1382,
+                  "lacunas": [1, 1, 1, 1, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "5007 − 1382 dá mais ou menos que 4000?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que trocar um milhar?",
+                    "itens": [
+                      "Nas centenas e dezenas havia 0: sem trocar, não dá para tirar.",
+                      "Porque 0 − 8 = 8.",
+                      "Em cada ordem, tira o menor do maior."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 5
+                    },
+                    {
+                      "certo": 2
+                    },
+                    {
+                      "certo": 6
+                    },
+                    {
+                      "certo": 3
+                    },
+                    {
+                      "certo": 5007,
+                      "erros": [
+                        {
+                          "valor": 2243,
+                          "fala": "Para conferir, some o resultado com o número de baixo."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 5007 − 1382 = 3625, e 3625 + 1382 volta a 5007.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 5007 − 1382 = 3625, e 3625 + 1382 volta a 5007.",
+                      "De 0 não se tiram 8. A troca traz 10 da ordem de cima.",
+                      "Isso daria 4385. Tira-se o de baixo do de cima, trocando quando falta."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: some o resultado com o que foi tirado: tem de voltar ao número de cima.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 7003 − 2468, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "hints": [
+                  "Nas unidades, 3 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 2,
+                  "a": 7003,
+                  "b": 2468,
+                  "lacunas": [4, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "7003 − 2468 vai precisar de troca?",
+                    "opcoes": ["Vai", "Não vai"]
+                  },
+                  "porque": {
+                    "pergunta": "Como saber que 4535 está certo?",
+                    "itens": [
+                      "Parece perto de 4500.",
+                      "4535 + 2468 reconstrói 7003.",
+                      "Nos milhares, 7 − 2 = 5."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 4535,
+                      "erros": [
+                        {
+                          "valor": 5465,
+                          "fala": "Em cada ordem você tirou o menor do maior. Quando falta, troque."
+                        },
+                        {
+                          "valor": 4545,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 4635,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        }
+                      ],
+                      "outro": "Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque."
+                    },
+                    {
+                      "certo": 7003,
+                      "erros": [
+                        {
+                          "valor": 2067,
+                          "fala": "Para conferir, some o resultado com o número de baixo."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 7003 − 2468 = 4535, e 4535 + 2468 volta a 7003.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Parecer não confere. A soma inversa confere.",
+                      "Isso! 7003 − 2468 = 4535, e 4535 + 2468 volta a 7003.",
+                      "Depois da troca, nos milhares ficou 6 − 2 = 4."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A troca não muda a quantidade",
+      "objective": "Subtrair com trocas em cadeia quando há casas vazias, explicando por que a troca muda a escrita sem mudar a quantidade, e conferir o resultado pela soma.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Conferir somando",
+      "objective": "Subtrair com trocas em cadeia quando há casas vazias, explicando por que a troca muda a escrita sem mudar a quantidade, e conferir o resultado pela soma.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Subtrair com trocas em cadeia quando há casas vazias, explicando por que a troca muda a escrita sem mudar a quantidade, e conferir o resultado pela soma.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

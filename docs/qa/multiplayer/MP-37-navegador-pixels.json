@@ -1,0 +1,30 @@
+[
+  {
+    "own": 246,
+    "other": 250,
+    "mold": 0,
+    "head": 16,
+    "total": 128582
+  },
+  {
+    "own": 250,
+    "other": 774,
+    "mold": 0,
+    "head": 37,
+    "total": 128582
+  },
+  {
+    "own": 57,
+    "other": 950,
+    "mold": 0,
+    "head": 84,
+    "total": 129060
+  },
+  {
+    "own": 95,
+    "other": 31,
+    "mold": 895,
+    "head": 19,
+    "total": 129060
+  }
+]

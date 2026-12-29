@@ -1,0 +1,270 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { eq } from 'drizzle-orm'
+import { CourseNotFoundError, LessonNotFoundError } from '../../src/domain/course/course.errors'
+import { DrizzleAdultCourseNextStepRepository } from '../../src/infrastructure/persistence/drizzle/adult-course-next-step.repository'
+import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/persistence/drizzle/learning-saved-course.repository'
+import {
+  adultCourseHomeIdeas,
+  courses,
+  entitlements,
+  learningSavedCourses,
+  lessons,
+  modules,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujeito', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  const base = Date.parse('2027-01-10T15:00:00Z')
+  let now = base
+  const clock = () => new Date(now),
+    sharedId = randomUUID(),
+    creator = randomUUID(),
+    adultCourse = randomUUID(),
+    kidsCourse = randomUUID(),
+    otherCourse = randomUUID(),
+    adult: LearningStorageContext = { kind: 'adult_account', accountId: sharedId }
+  const actor = { userId: creator, profileId: sharedId, sessionId: randomUUID() }
+  const learner: LearningStorageContext = {
+    kind: 'learner_profile',
+    scope: {
+      state: 'resolved',
+      actor,
+      identity: { kind: 'learner_profile', profileId: sharedId, creatorAccountSnapshotId: creator },
+      verifiedActor: {
+        kind: 'learner',
+        actorId: creator,
+        sessionId: actor.sessionId,
+        effectiveProfileId: sharedId,
+        familyId: null,
+        supportCaseId: null,
+        authorizationVersion: 1,
+      },
+      authorizationVersion: 1,
+      checkedAt: new Date(base).toISOString(),
+      validUntil: new Date(base + 2000).toISOString(),
+    },
+  }
+  const course = (id: string, audience: 'adult' | 'kids') => ({
+    id,
+    slug: id,
+    title: 'Curso',
+    audience,
+    status: 'published' as const,
+    createdAt: clock(),
+    updatedAt: clock(),
+  })
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase()
+    await database.connection.db
+      .insert(courses)
+      .values([
+        course(adultCourse, 'adult'),
+        course(kidsCourse, 'kids'),
+        course(otherCourse, 'adult'),
+      ])
+  }, 60_000)
+  afterAll(async () => {
+    await database?.close()
+  })
+
+  test('idempotente com o primeiro saved_at; ordem mais novo primeiro; não cria matrícula', async () => {
+    const db = database.connection.db,
+      repo = new DrizzleLearningSavedCourseRepository(db, clock)
+    const first = await repo.save(adult, adultCourse)
+    now = base + 500
+    expect(await repo.save(adult, adultCourse)).toEqual(first)
+    now = base + 1000
+    await repo.save(adult, otherCourse)
+    expect((await repo.list(adult, 10)).map((row) => row.courseId)).toEqual([
+      otherCourse,
+      adultCourse,
+    ])
+    expect((await repo.list(adult, 1)).map((row) => row.courseId)).toEqual([otherCourse])
+    expect(await db.select().from(entitlements).where(eq(entitlements.userId, sharedId))).toEqual(
+      [],
+    )
+    await repo.remove(adult, otherCourse)
+    await repo.remove(adult, otherCourse)
+    expect((await repo.list(adult, 10)).map((row) => row.courseId)).toEqual([adultCourse])
+    now = base
+  })
+
+  test('UUID igual entre adulto e perfil: namespaces separados; espaço errado e rascunho recusados', async () => {
+    const db = database.connection.db,
+      repo = new DrizzleLearningSavedCourseRepository(db, clock)
+    expect(await repo.list(learner, 10)).toEqual([])
+    const refused = await repo.save(learner, adultCourse).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(refused).toBeInstanceOf(CourseNotFoundError)
+    await repo.save(learner, kidsCourse)
+    expect((await repo.list(learner, 10)).map((row) => row.courseId)).toEqual([kidsCourse])
+    expect((await repo.list(adult, 10)).map((row) => row.courseId)).toEqual([adultCourse])
+    await db.update(courses).set({ status: 'draft' }).where(eq(courses.id, otherCourse))
+    const draft = await repo.save(adult, otherCourse).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(draft).toBeInstanceOf(CourseNotFoundError)
+    const rows = await db.select().from(learningSavedCourses)
+    expect(rows.map((row) => `${row.subjectKind}:${row.creatorAccountSnapshotId}`).sort()).toEqual(
+      [`adult_account:${sharedId}`, `learner_profile:${creator}`].sort(),
+    )
+  })
+
+  test('banco recusa adulto com criador diferente; curso apagado leva a linha', async () => {
+    const db = database.connection.db,
+      repo = new DrizzleLearningSavedCourseRepository(db, clock)
+    const failure = await db
+      .insert(learningSavedCourses)
+      .values({
+        subjectKind: 'adult_account',
+        subjectId: randomUUID(),
+        creatorAccountSnapshotId: randomUUID(),
+        courseId: adultCourse,
+        savedAt: clock(),
+      })
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect(failure === null).toBe(false)
+    await db.delete(courses).where(eq(courses.id, kidsCourse))
+    expect(await repo.list(learner, 10)).toEqual([])
+  })
+
+  test('próximo passo reconfere aula, curso e publicação na transação; recusa conserva a anotação', async () => {
+    const db = database.connection.db
+    const repo = new DrizzleAdultCourseNextStepRepository(db, clock)
+    const moduleId = randomUUID()
+    const otherModuleId = randomUUID()
+    const lessonId = randomUUID()
+    const otherLessonId = randomUUID()
+    const timestamps = { createdAt: clock(), updatedAt: clock() }
+    await db.insert(modules).values([
+      { id: moduleId, courseId: adultCourse, title: 'Anotação', sortOrder: 0, ...timestamps },
+      {
+        id: otherModuleId,
+        courseId: otherCourse,
+        title: 'Outro curso',
+        sortOrder: 0,
+        ...timestamps,
+      },
+    ])
+    await db.insert(lessons).values([
+      {
+        id: lessonId,
+        moduleId,
+        courseId: adultCourse,
+        slug: lessonId,
+        title: 'Aula',
+        sortOrder: 0,
+        isPublished: true,
+        ...timestamps,
+      },
+      {
+        id: otherLessonId,
+        moduleId: otherModuleId,
+        courseId: otherCourse,
+        slug: otherLessonId,
+        title: 'Outra aula',
+        sortOrder: 0,
+        isPublished: true,
+        ...timestamps,
+      },
+    ])
+    const note = { courseId: adultCourse, lessonId, text: 'Retomar daqui', spoken: false }
+    const saved = await repo.put(adult, note)
+    for (const invalid of [randomUUID(), otherLessonId]) {
+      const error = await repo
+        .put(adult, { ...note, lessonId: invalid, text: 'Não deve substituir' })
+        .then(
+          () => null,
+          (cause: unknown) => cause,
+        )
+      expect(error).toBeInstanceOf(LessonNotFoundError)
+      expect(await repo.get(adult, adultCourse)).toEqual(saved)
+    }
+    await db.update(lessons).set({ isPublished: false }).where(eq(lessons.id, lessonId))
+    const unpublished = await repo.put(adult, note).then(
+      () => null,
+      (cause: unknown) => cause,
+    )
+    expect(unpublished).toBeInstanceOf(LessonNotFoundError)
+    expect(await repo.get(adult, adultCourse)).toEqual(saved)
+    expect(
+      await repo.get({ kind: 'adult_account', accountId: randomUUID() }, adultCourse),
+    ).toBeNull()
+    expect((await repo.put(adult, { ...note, lessonId: null })).lessonId).toBeNull()
+    await repo.remove(adult, adultCourse)
+    expect(await repo.get(adult, adultCourse)).toBeNull()
+  })
+
+  test('ideia para casa (lote 4): tabela própria, uma por curso, feita com a primeira data, lista dos dois tipos', async () => {
+    const db = database.connection.db
+    const repo = new DrizzleAdultCourseNextStepRepository(db, clock)
+    now = base + 10_000
+    const where = await repo.put(adult, {
+      courseId: adultCourse,
+      lessonId: null,
+      text: 'Onde parei',
+      spoken: false,
+    })
+    expect(where).toMatchObject({ kind: 'onde_parei', doneAt: null })
+    now = base + 11_000
+    const idea = await repo.put(adult, {
+      kind: 'ideia',
+      courseId: adultCourse,
+      lessonId: null,
+      text: 'Uma ideia',
+      spoken: true,
+    })
+    expect(idea).toMatchObject({ kind: 'ideia', text: 'Uma ideia', doneAt: null })
+    // A ideia não troca o onde parei, e o onde parei não lê a ideia.
+    expect(await repo.get(adult, adultCourse)).toEqual(where)
+    expect(await repo.get(adult, adultCourse, 'ideia')).toEqual(idea)
+    now = base + 12_000
+    const done = await repo.setIdeaDone(adult, adultCourse, true)
+    expect(done?.doneAt?.toISOString()).toBe(new Date(base + 12_000).toISOString())
+    now = base + 13_000
+    expect((await repo.setIdeaDone(adult, adultCourse, true))?.doneAt).toEqual(done?.doneAt ?? null)
+    expect((await repo.setIdeaDone(adult, adultCourse, false))?.doneAt).toBeNull()
+    await repo.setIdeaDone(adult, adultCourse, true)
+    // Guardar de novo troca a frase e volta a "por fazer".
+    now = base + 14_000
+    const again = await repo.put(adult, {
+      kind: 'ideia',
+      courseId: adultCourse,
+      lessonId: null,
+      text: 'Outra ideia',
+      spoken: false,
+    })
+    expect(again).toMatchObject({ text: 'Outra ideia', doneAt: null })
+    expect(await repo.setIdeaDone(adult, otherCourse, true)).toBeNull()
+    expect(
+      await repo.setIdeaDone({ kind: 'adult_account', accountId: randomUUID() }, adultCourse, true),
+    ).toBeNull()
+    expect((await repo.list(adult, 10)).map((row) => `${row.kind}:${row.text}`)).toEqual([
+      'ideia:Outra ideia',
+      'onde_parei:Onde parei',
+    ])
+    expect(await repo.list({ kind: 'adult_account', accountId: randomUUID() }, 10)).toEqual([])
+    const refusal = await db
+      .insert(adultCourseHomeIdeas)
+      .values({ accountId: sharedId, courseId: otherCourse, text: '   ', updatedAt: clock() })
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect(refusal === null).toBe(false)
+    await repo.remove(adult, adultCourse, 'ideia')
+    expect(await repo.get(adult, adultCourse, 'ideia')).toBeNull()
+    expect(await repo.get(adult, adultCourse)).toEqual(where)
+    await repo.remove(adult, adultCourse)
+    now = base
+  })
+})

@@ -1,3 +1,4 @@
+import { type AgeBand, isAgeBand } from '@sistemazero/core/age-bands'
 /**
  * Cursor de paginação OPACO (base64url de `{t,id}`). Mantém o formato interno
  * escondido do cliente — é o que permite trocar a chave de ordenação sem quebrar
@@ -11,6 +12,7 @@
 export type CursorSort = 'recent' | 'plays'
 
 export interface CursorPos {
+  b?: AgeBand
   t: Date
   id: string
   /** Ordem que emitiu o cursor; ausente = a ordem padrão (atividade). */
@@ -23,6 +25,7 @@ export function encodeCursor(pos: CursorPos): string {
   const json = JSON.stringify({
     t: pos.t.toISOString(),
     id: pos.id,
+    ...(pos.b ? { b: pos.b } : {}),
     ...(pos.s ? { s: pos.s } : {}),
     ...(pos.s === 'plays' ? { n: pos.n ?? 0 } : {}),
   })
@@ -37,16 +40,19 @@ export function decodeCursor(raw: string | undefined): CursorPos | null {
       id?: unknown
       s?: unknown
       n?: unknown
+      b?: unknown
     }
     if (typeof parsed.t !== 'string' || typeof parsed.id !== 'string') return null
     const t = new Date(parsed.t)
     if (Number.isNaN(t.getTime())) return null
-    if (parsed.s === undefined) return { t, id: parsed.id }
-    if (parsed.s === 'recent') return { t, id: parsed.id, s: 'recent' }
+    if (parsed.b !== undefined && !isAgeBand(parsed.b)) return null
+    const band = parsed.b ? { b: parsed.b as AgeBand } : {}
+    if (parsed.s === undefined) return { t, id: parsed.id, ...band }
+    if (parsed.s === 'recent') return { t, id: parsed.id, s: 'recent', ...band }
     if (parsed.s === 'plays') {
       const n = parsed.n
       if (typeof n !== 'number' || !Number.isSafeInteger(n) || n < 0) return null
-      return { t, id: parsed.id, s: 'plays', n }
+      return { t, id: parsed.id, s: 'plays', n, ...band }
     }
     return null
   } catch {

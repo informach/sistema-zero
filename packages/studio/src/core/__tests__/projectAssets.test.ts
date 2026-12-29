@@ -190,6 +190,28 @@ describe('sanitizeProjectAssets', () => {
     expect(out[0]?.libId).toBeUndefined()
   })
 
+  it('preserva a marca da fala gravada (`capture: microphone`) só nos sons', () => {
+    const out = sanitizeProjectAssets([
+      { kind: 'audio', name: 'oi-gato', dataUrl: MP3, source: 'upload', capture: 'microphone' },
+      { kind: 'audio', name: 'pulo', dataUrl: MP3, source: 'upload', capture: 'camera' },
+      { kind: 'image', name: 'gato', dataUrl: PNG, source: 'upload', capture: 'microphone' },
+      { kind: 'audio', name: 'musica', dataUrl: MP3, source: 'upload' },
+    ])
+    expect(out.map((a) => a.capture)).toEqual(['microphone', undefined, undefined, undefined])
+    expect(out.map((a) => 'capture' in a)).toEqual([true, false, false, false])
+  })
+
+  it('preserva a marca de fundo (`background`, o cenário da Cena Viva) só nas imagens', () => {
+    const out = sanitizeProjectAssets([
+      { kind: 'image', name: 'castelo', dataUrl: PNG, source: 'upload', background: true },
+      { kind: 'image', name: 'gato', dataUrl: PNG, source: 'upload', background: 'sim' },
+      { kind: 'audio', name: 'pulo', dataUrl: MP3, source: 'upload', background: true },
+      { kind: 'image', name: 'peixe', dataUrl: PNG, source: 'upload' },
+    ])
+    expect(out.map((a) => a.background)).toEqual([true, undefined, undefined, undefined])
+    expect(out.map((a) => 'background' in a)).toEqual([true, false, false, false])
+  })
+
   it('respeita o orçamento total (descarta o que estoura)', () => {
     // Dinâmico sobre os tetos: cada imagem ~metade do limite por-imagem (válida),
     // e quantidade suficiente para a SOMA estourar o orçamento total — sem encostar

@@ -1,0 +1,27 @@
+{
+  "lessonKey": "olitef-realizador-educadores-a05",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-a05-p01",
+      "interventions": []
+    },
+    {
+      "clipKey": "olitef-realizador-educadores-a05-p02",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-a05-p02",
+          "personagem": "Dedé",
+          "falaPrincipal": "Acertei as duas de renda variável, então já sei tudo.",
+          "falaPersonagem": "Acertei as duas de renda variável, então já sei tudo.",
+          "ancoraAntes": "O Dedé saiu da sala comemorando.",
+          "ancoraDepois": "Um simulado é uma amostra do desempenho, em condições combinadas.",
+          "ocorrencia": 1,
+          "tags": ["[pleased, lively voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

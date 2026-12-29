@@ -7,7 +7,7 @@ Referências prontas para copiar:
 - Gerador mais simples: [`../cade-todo-mundo/gerar-caderno.ts`](../cade-todo-mundo/gerar-caderno.ts), com o conteúdo em [`caderno-conteudo.json`](../cade-todo-mundo/caderno-conteudo.json).
 - Gerador mais completo (galerias, índice, temas por dia): [`../desafio-farol/gerar-caderno.ts`](../desafio-farol/gerar-caderno.ts).
 - Peças comuns: [`visual.ts`](visual.ts). Arte: [`arte/`](arte/).
-- PDFs de referência: `docs/aulas-interativas/faisca/cade-todo-mundo/passo-a-passo-do-projeto.pdf` e `docs/aulas-interativas/faisca/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf`. Um curso 3D na mesma receita: [`../ilha-farol/gerar-caderno.ts`](../ilha-farol/gerar-caderno.ts) (blocos do Jogo 3D e galerias com miniaturas dos modelos).
+- PDFs de referência: `docs/aulas-interativas/arquivados/cade-todo-mundo/passo-a-passo-do-projeto.pdf` e `docs/aulas-interativas/arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf`. Um curso 3D na mesma receita: [`../ilha-farol/gerar-caderno.ts`](../ilha-farol/gerar-caderno.ts) (blocos do Jogo 3D e galerias com miniaturas dos modelos).
 
 ## A ideia
 
@@ -31,7 +31,7 @@ Função `capaHtml`. A capa é sempre a mesma composição, com medidas fixas pa
 | Título | Duas linhas em Baloo 2 extra-negrito, maiúsculas, centralizadas: a primeira branca (92 px), a segunda amarela (86 px) |
 | Frase | "Todos os passos para construir ..." em 21 px, numa cor clara do painel |
 | Frase de baixo | A promessa do curso ("Do primeiro ... ao ...") em 17 px, branca |
-| Logo | Sistema Zero kids no pé, a partir de `packages/community-kids/public/logo_kids_vertical.svg` |
+| Logo | Sistema Zero Kids no pé, usando a marca canônica `packages/ui/assets/marca/sistema-zero-kids-vertical-fundo-escuro.svg`, sem recolorir ou copiar outro arquivo |
 
 Cada curso define, na classe `capa--<curso>`:
 
@@ -123,6 +123,10 @@ Os rótulos dos blocos são os do Estúdio, palavra por palavra. Se o Estúdio m
 
 ## Cursos que ainda estão no visual antigo
 
-Os geradores de `corre-dino`, `meu-jeito` e `nave-contra-asteroides` ainda usam o CSS do antigo `cade-todo-mundo/caderno-do-aluno.template.html`.
+O gerador de `corre-dino` ainda usa o CSS do antigo `cade-todo-mundo/caderno-do-aluno.template.html`.
 
 Em 23/11/2026, os outros cursos do Faísca passaram para esta receita: `moedas-no-caminho`, `o-segredo-da-cabana`, `a-ponte-apressada` e `o-bau-dos-simbolos` (os Poderes, com a Aula 1 em 2D e a Aula 2 em 3D), `jardim-secreto` (a missão) e `meu-primeiro-desenho` (o extra do Pinta, com prints da aula real). As capas dos Poderes e do Jardim são cenas do jogo 3D renderizadas no Blender com as peças publicadas (`docs/design/<curso>-capa/capa.py`, no molde da Ilha); a do Pinta é 2D, sobre a arte da Chave do Farol. Esses cursos vêm depois da trilha: não têm as páginas "Conheça a plataforma". Todos entram no `gerar-materiais.py` e na régua do `guia-da-plataforma.test.ts`. Esse template só continua no repositório por causa deles. Ao refazer um desses cursos, passe-o para esta receita. Quando o último sair, apague o template.
+
+Em 24/11/2026, a reautoria do Construtor também passou para esta receita: [Nave Contra Asteroides](../construtor-nave/) e [Patrulha Espacial](../construtor-patrulha/), pelo [pipeline comum](../construtor-base/README.md). O caminho antigo do gerador da Nave encaminha ao novo. As capas recompõem as artes dos projetos aprovados; no 3D, a projeção usa somente os GLBs provisórios da galeria, aguardando as artes do Blender. Os esquemas são derivados dos snapshots progressivos e das definições oficiais. O JSON contém o texto das partes e o mapa de paginação conserva os blocos inteiros nas continuações. A impressão pode usar WeasyPrint 70, com verificação de limites, fontes, cores e revisão visual de todas as páginas.
+
+Em 29/11/2026, O Jogo do Meu Jeito, reescrito, passou para esta receita ([`../meu-jeito/`](../meu-jeito/README.md)): as folhas do Pinta no molde de `meu-primeiro-desenho` (prints do bloco de Pinta real, com marcas, e os cards das ferramentas com o botão da tela) e as do Estúdio com os esquemas de `construtor-base/blocos.ts`, derivados das etapas do curso. A capa é a cena do jogo com a nave e as pedras desenhadas como as aulas pedem (`gerar-capa.ts`). Entra na régua do `guia-da-plataforma.test.ts`.

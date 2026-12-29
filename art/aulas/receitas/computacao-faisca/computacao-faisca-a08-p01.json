@@ -1,0 +1,651 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-guarde-atelie",
+  "iris": {
+    "fala": "no dia seguinte",
+    "offset": -0.02,
+    "vez": 1
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 419,
+      "y": 133,
+      "escala": 1.17
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 445,
+      "y": 252,
+      "escala": 1.04
+    },
+    {
+      "id": "zappy",
+      "x": 389,
+      "y": 140,
+      "escala": 1.36,
+      "de": {
+        "fala": "viu como a flor",
+        "offset": 0.21000000000000002,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "é a mesma",
+        "offset": 0.59,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ué, essa é outra flor?",
+      "tomada": "fala-zappy-40e63aea5e17e08b8e4d"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "tablet",
+      "arte": "faisca-guarde-tablet",
+      "x": 725,
+      "y": 191,
+      "escala": 1,
+      "entrada": "fixa"
+    },
+    {
+      "id": "tela",
+      "arte": "faisca-guarde-tela",
+      "x": 769,
+      "y": 236,
+      "escala": 1,
+      "de": {
+        "fala": "o desenho abriu",
+        "offset": -0.22999999999999998,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "album",
+      "arte": "faisca-guarde-album",
+      "x": 775,
+      "y": 248,
+      "escala": 1,
+      "de": {
+        "fala": "guardar o desenho",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o desenho abriu",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "inseto",
+      "arte": "faisca-guarde-abelha",
+      "x": 1270,
+      "y": 317,
+      "escala": 1,
+      "ate": {
+        "fala": "guardar o desenho",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "flor",
+      "arte": "faisca-guarde-flor",
+      "x": 815,
+      "y": 317,
+      "escala": 1,
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "guardar o desenho",
+            "offset": 0.25,
+            "vez": 1
+          },
+          "x": 900,
+          "y": 370,
+          "duracao": 0.93,
+          "arco": 0,
+          "proporcao": 0.62
+        },
+        {
+          "em": {
+            "fala": "o desenho abriu",
+            "offset": 0.01,
+            "vez": 1
+          },
+          "x": 1042,
+          "y": 311,
+          "duracao": 0.69,
+          "arco": 0,
+          "proporcao": 1
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "arte": "faisca-guarde-flor",
+      "x": 1272,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "é a mesma",
+        "offset": 0.09,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha guardou",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "abelha",
+      "arte": "faisca-guarde-abelha",
+      "x": 1270,
+      "y": 310,
+      "escala": 1,
+      "de": {
+        "fala": "a debinha guardou",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o desenho abriu",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "a abelha também",
+            "offset": 0.09,
+            "vez": 1
+          },
+          "x": 1300,
+          "y": 370,
+          "duracao": 0.66,
+          "arco": 0,
+          "proporcao": 0.62
+        }
+      ]
+    },
+    {
+      "id": "mini",
+      "arte": "faisca-guarde-anel",
+      "x": 853,
+      "y": 322,
+      "escala": 0.88,
+      "de": {
+        "fala": "se chama miniatura",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha guardou",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "resposta",
+      "arte": "faisca-guarde-anel",
+      "x": 853,
+      "y": 322,
+      "escala": 0.88,
+      "de": {
+        "fala": "a da flor",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tocou nela",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "selecionar",
+      "arte": "faisca-guarde-brilho",
+      "x": 843,
+      "y": 494,
+      "escala": 1,
+      "de": {
+        "fala": "ela toca na flor",
+        "offset": 0.73,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela toca na flor",
+        "offset": 1.33,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "abrir",
+      "arte": "faisca-guarde-brilho",
+      "x": 876,
+      "y": 458,
+      "escala": 1,
+      "de": {
+        "fala": "tocou nela",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tocou nela",
+        "offset": 0.94,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "pose": "apresentar",
+      "em": "olha o que",
+      "segundos": 1.4
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": "uma flor e",
+      "segundos": 1.32,
+      "alvo": "flor"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "ela toca na flor",
+        "offset": 0.73,
+        "vez": 1
+      },
+      "segundos": 1.16,
+      "alvo": "flor"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "é a mesma",
+        "offset": 0.32999999999999996,
+        "vez": 1
+      },
+      "segundos": 1.21
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "pétalas cor",
+      "segundos": 2,
+      "alvo": "real"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "se chama miniatura",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "segundos": 1.43,
+      "alvo": "flor"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "assim cabem",
+      "segundos": 1.25
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "no dia seguinte",
+        "offset": 0.44999999999999996,
+        "vez": 1
+      },
+      "segundos": 1.01,
+      "alvo": "tablet"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "escuta",
+      "em": "qual miniatura"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "tocou nela",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "segundos": 0.7,
+      "alvo": "flor"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "comemorar",
+      "em": "bem grande de novo",
+      "segundos": 0.94
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "ate": {
+        "fala": "uma flor e uma",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "uma flor e uma",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "por isso",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "zoom": 1.14,
+      "centroX": 1000,
+      "centroY": 552,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tablet",
+      "de": {
+        "fala": "por isso",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "viu como a flor",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "zoom": 1.39,
+      "centroX": 1226,
+      "centroY": 516,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "tablet",
+      "de": {
+        "fala": "viu como a flor",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "é a mesma",
+        "offset": 0.09,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "helena",
+      "de": {
+        "fala": "é a mesma",
+        "offset": 0.09,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha guardou",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "zoom": 1.07,
+      "centroX": 971,
+      "centroY": 510,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "zappy"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -86,
+          "dy": -65,
+          "escala": 1.27
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tablet",
+      "de": {
+        "fala": "a debinha guardou",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no dia seguinte",
+        "offset": -0.02,
+        "vez": 1
+      },
+      "zoom": 1.39,
+      "centroX": 1226,
+      "centroY": 516,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "no dia seguinte",
+        "offset": -0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "qual miniatura",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tablet",
+      "de": {
+        "fala": "qual miniatura",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o desenho abriu",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "zoom": 1.39,
+      "centroX": 1226,
+      "centroY": 516,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "o desenho abriu",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "zoom": 1.09,
+      "centroX": 990,
+      "centroY": 515,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "abelha": 0,
+    "efeitos": [
+      {
+        "efeito": "clique",
+        "em": {
+          "fala": "ela toca na flor",
+          "offset": 0.73,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "guardar o desenho",
+          "offset": 0.93,
+          "vez": 1
+        },
+        "volume": 0.52
+      },
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "a abelha também",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "volume": 0.58
+      },
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "no dia seguinte",
+          "offset": -0.02,
+          "vez": 1
+        },
+        "volume": 0.55
+      },
+      {
+        "efeito": "clique",
+        "em": {
+          "fala": "tocou nela",
+          "offset": 0.34,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "o desenho abriu",
+          "offset": 0.31,
+          "vez": 1
+        },
+        "volume": 0.55
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Guardar a flor no tablet",
+      "ilustracao": "flor"
+    },
+    {
+      "acao": "Comparar a flor com a miniatura no álbum",
+      "ilustracao": "real"
+    },
+    {
+      "acao": "Encontrar a flor ao lado da abelha",
+      "ilustracao": "abelha"
+    },
+    {
+      "acao": "Tocar na miniatura e reabrir a flor",
+      "ilustracao": "abrir"
+    }
+  ]
+}

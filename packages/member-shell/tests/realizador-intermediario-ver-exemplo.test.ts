@@ -1,0 +1,60 @@
+// O "Ver exemplo" do intermediário dos jogos de finanças do Realizador roda até a fala final nas 144 rodadas
+// (arquiteto-intermediario.js com tier realizador-intermediario). A regra do conteúdo (o exemplo nunca passa
+// pela resposta e devolve a vez) é conferida no core, em
+// tests/activity-games-exemplos-realizador-intermediario.test.ts.
+import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import { realizadorIntermediateGames } from '@sistemazero/core/activity-games/arquiteto-financas'
+import { lerTela, liso, passarAbertura } from './support/tela-das-financas'
+
+const ligouOHappyDom = typeof document === 'undefined'
+beforeAll(() => {
+  if (ligouOHappyDom) GlobalRegistrator.register()
+  window.matchMedia = ((query: string) => ({ matches: true, media: query })) as never
+})
+afterAll(async () => {
+  if (ligouOHappyDom) await GlobalRegistrator.unregister()
+})
+
+test('realizador-intermediario · o Ver exemplo de cada rodada vai do primeiro passo à fala final', async () => {
+  const { mountFinance } = await import('./support/montar-financas')
+  const falhas: string[] = []
+  let rodadas = 0
+  for (const [gi, game] of realizadorIntermediateGames.entries())
+    for (const [ri, round] of game.rounds.entries()) {
+      rodadas++
+      const element = document.createElement('div')
+      document.body.append(element)
+      const board = mountFinance(element, {
+        tier: 'realizador-intermediario',
+        screen: 'attempt',
+        game: gi + 1,
+        level: ri,
+        progress: { done: {}, draft: {}, last: gi + 1, rounds: {} },
+        speak: () => {},
+        stop: () => {},
+      })
+      const root = element.shadowRoot
+      passarAbertura(root)
+      const click = (act: string) =>
+        (root?.querySelector(`[data-do="${act}"]`) as HTMLElement | null)?.click()
+      const id = `${gi + 1}.${ri + 1}`
+      try {
+        click('demo')
+        for (let k = 1; k < 4; k++) click('demoNext')
+        const tela = lerTela(root)
+        const passo = tela.passo().join(' de ')
+        const fim = tela.balao()
+        if (passo !== '4 de 4') falhas.push(`${id}: parou em ${passo}`)
+        if (fim !== liso(round.lines?.[3])) falhas.push(`${id}: fala final "${fim}"`)
+        if (!tela.temVerDeNovo()) falhas.push(`${id}: sem Repetir`)
+        click('endDemo')
+      } catch (error) {
+        falhas.push(`${id}: ${String(error)}`)
+      }
+      board.destroy()
+      element.remove()
+    }
+  expect(rodadas).toBe(144)
+  expect(falhas).toEqual([])
+}, 120_000)

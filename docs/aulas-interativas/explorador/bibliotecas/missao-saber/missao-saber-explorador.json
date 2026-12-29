@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.missao-saber.acervo",
+  "key": "missao-saber-acervo-explorador",
+  "contentVersion": 3,
+  "library": {
+    "slug": "missao-saber-acervo-explorador",
+    "title": "Missão Saber · Explorador",
+    "description": "Missões, retomadas e investigações autorais de Matemática e Pensamento Computacional para a faixa Explorador, com orientação para a família e mediação profissional. Faixa, referências curriculares e dificuldade passam pela revisão editorial do Sistema Zero.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-explorador-explicar-caminho",
+      "contentVersion": 3,
+      "content": {
+        "title": "Como explicar um caminho",
+        "description": "Organize quatro cartões para ensinar alguém a chegar a um lugar.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Organizar instruções com começo, direção, percurso e reconhecimento da chegada.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Organizar instruções com começo, direção, percurso e reconhecimento da chegada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "passos"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Como você ensinaria alguém a chegar a um lugar? Coloque os cartões na ordem. Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia os cartões se a criança quiser. Peça que conte o caminho com suas palavras e espere que ela teste a ordem antes de ajudar.",
+          "Conversa opcional: Qual informação você precisa saber antes de começar a andar?",
+          "Para criar depois, se quiser: Invente um caminho curto em casa e dê as instruções para outra pessoa seguir."
+        ],
+        "professionalGuidance": [
+          "Observe se a criança considera a posição inicial. O resultado desta atividade não avalia fluência de leitura; ofereça leitura oral quando necessário.",
+          "Conversa opcional: Qual informação você precisa saber antes de começar a andar?",
+          "Extensão de criação: Invente um caminho curto em casa e dê as instruções para outra pessoa seguir."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Antes de andar, precisamos saber onde estamos.",
+              "Pense no que muda quando aparece uma esquina.",
+              "A última informação ajuda a perceber que o caminho terminou."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Organize os passos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Como você ensinaria alguém a chegar a um lugar? Coloque os cartões na ordem.",
+                    "hints": [
+                      "Antes de andar, precisamos saber onde estamos.",
+                      "Pense no que muda quando aparece uma esquina.",
+                      "A última informação ajuda a perceber que o caminho terminou."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "trecho",
+                          "label": "Dizer quanto andar no primeiro trecho"
+                        },
+                        {
+                          "id": "chegada",
+                          "label": "Dizer como reconhecer que chegou"
+                        },
+                        {
+                          "id": "comeco",
+                          "label": "Dizer onde começa e para onde está olhando"
+                        },
+                        {
+                          "id": "viradas",
+                          "label": "Dizer para que lado virar e quanto andar depois"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["comeco", "trecho", "viradas", "chegada"],
+                      "explanation": "O começo e a direção dão sentido às instruções. Os trechos e as viradas levam até a chegada."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/content/skills/orientacao-espacial.ts",
+                      "sourceActivityId": "orientacao-espacial-3-9",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Antes de andar, precisamos saber onde estamos.",
+              "Pense no que muda quando aparece uma esquina.",
+              "A última informação ajuda a perceber que o caminho terminou."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Organize os passos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Como você ensinaria alguém a chegar a um lugar? Coloque os cartões na ordem.",
+                    "hints": [
+                      "Antes de andar, precisamos saber onde estamos.",
+                      "Pense no que muda quando aparece uma esquina.",
+                      "A última informação ajuda a perceber que o caminho terminou."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "trecho",
+                          "label": "Dizer quanto andar no primeiro trecho"
+                        },
+                        {
+                          "id": "chegada",
+                          "label": "Dizer como reconhecer que chegou"
+                        },
+                        {
+                          "id": "comeco",
+                          "label": "Dizer onde começa e para onde está olhando"
+                        },
+                        {
+                          "id": "viradas",
+                          "label": "Dizer para que lado virar e quanto andar depois"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["comeco", "trecho", "viradas", "chegada"],
+                      "explanation": "O começo e a direção dão sentido às instruções. Os trechos e as viradas levam até a chegada."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/content/skills/orientacao-espacial.ts",
+                      "sourceActivityId": "orientacao-espacial-3-9",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["ma-localizacao-caminhos"],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Algoritmos e orientação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A pessoa organiza instruções já formuladas segundo uma dependência cotidiana explícita. Não precisa criar o trajeto nem comparar algoritmos.",
+              "objective": "Ordenar cartões fornecidos em uma sequência linear de orientação: começo, percurso, viradas e chegada.",
+              "prerequisites": [
+                "Reconhecer começo, direção, trecho e chegada, com leitura em voz alta se necessário."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-explorador-de-as-instrucoes",
+      "contentVersion": 3,
+      "content": {
+        "title": "Dê as instruções",
+        "description": "Monte uma sequência de setas para levar o personagem até o destino.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Criar, executar e alterar uma sequência curta de movimentos na malha.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Criar, executar e alterar uma sequência curta de movimentos na malha.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["passos", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leve o personagem de A até B. Cada seta anda uma casa. Você pode desfazer e experimentar outro caminho. Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Combine o significado das setas e deixe a criança experimentar. Desfazer um comando faz parte da atividade.",
+          "Conversa opcional: Você consegue chegar ao mesmo lugar mudando a ordem de algumas setas?",
+          "Para criar depois, se quiser: Desenhe outro destino em papel e convide alguém a montar uma sequência de setas."
+        ],
+        "professionalGuidance": [
+          "Observe a relação entre comando e movimento. Registre a estratégia explicada pela criança, sem usar velocidade como medida de aprendizagem.",
+          "Conversa opcional: Você consegue chegar ao mesmo lugar mudando a ordem de algumas setas?",
+          "Extensão de criação: Desenhe outro destino em papel e convide alguém a montar uma sequência de setas."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Olhe onde está o começo e onde está o destino.",
+              "Use uma seta para mudar de linha ou de coluna.",
+              "Você pode desfazer o último passo sem apagar tudo."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Monte o caminho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leve o personagem de A até B. Cada seta anda uma casa. Você pode desfazer e experimentar outro caminho.",
+                    "hints": [
+                      "Olhe onde está o começo e onde está o destino.",
+                      "Use uma seta para mudar de linha ou de coluna.",
+                      "Você pode desfazer o último passo sem apagar tudo."
+                    ],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 3,
+                        "minY": 0,
+                        "maxY": 3
+                      },
+                      "start": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "target": {
+                        "x": 2,
+                        "y": 2
+                      },
+                      "obstacles": [],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 16
+                    },
+                    "solution": {
+                      "goal": "reach",
+                      "explanation": "Sua sequência levou o personagem ao destino. Outras ordens de movimentos também podem chegar lá."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                      "sourceActivityId": "L07.instrucoes-malha",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Olhe onde está o começo e onde está o destino.",
+              "Use uma seta para mudar de linha ou de coluna.",
+              "Você pode desfazer o último passo sem apagar tudo."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Monte o caminho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leve o personagem de A até B. Cada seta anda uma casa. Você pode desfazer e experimentar outro caminho.",
+                    "hints": [
+                      "Olhe onde está o começo e onde está o destino.",
+                      "Use uma seta para mudar de linha ou de coluna.",
+                      "Você pode desfazer o último passo sem apagar tudo."
+                    ],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 3,
+                        "minY": 0,
+                        "maxY": 3
+                      },
+                      "start": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "target": {
+                        "x": 2,
+                        "y": 2
+                      },
+                      "obstacles": [],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 16
+                    },
+                    "solution": {
+                      "goal": "reach",
+                      "explanation": "Sua sequência levou o personagem ao destino. Outras ordens de movimentos também podem chegar lá."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                      "sourceActivityId": "L07.instrucoes-malha",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 1,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["ma-localizacao-caminhos"],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Algoritmos e orientação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena deslocamento em duas direções, posição atual e destino ao produzir a própria sequência. Poder desfazer é apoio ao teste, não um fator que diminui a dificuldade.",
+              "objective": "Construir e executar uma sequência de setas que leve do início ao destino numa malha sem obstáculos.",
+              "prerequisites": [
+                "Relacionar cada seta a um deslocamento de uma casa.",
+                "Distinguir posição inicial e destino na malha."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-explorador-bloco-repete",
+      "contentVersion": 3,
+      "content": {
+        "title": "O bloco que se repete",
+        "description": "Observe um bloco de figuras e descubra a figura de uma nova posição.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Identificar e continuar um padrão visual com um bloco de repetição declarado.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Identificar e continuar um padrão visual com um bloco de repetição declarado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["passos", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5? Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Fale os nomes das figuras junto com a criança se ela pedir. Ajude a apontar o bloco, sem indicar a resposta.",
+          "Conversa opcional: Qual é o pedaço que você repete para continuar a sequência?",
+          "Para criar depois, se quiser: Crie um padrão com duas figuras no Pinta ou em papel e peça que alguém o continue."
+        ],
+        "professionalGuidance": [
+          "Separe reconhecimento do bloco e contagem da posição. O padrão é declarado; não conclua que exemplos finitos determinam uma única regra.",
+          "Conversa opcional: Qual é o pedaço que você repete para continuar a sequência?",
+          "Extensão de criação: Crie um padrão com duas figuras no Pinta ou em papel e peça que alguém o continue."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "O bloco tem duas figuras.",
+              "Depois da última figura do bloco, ele recomeça.",
+              "Você pode falar o bloco enquanto aponta as posições."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Encontre a regra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5?",
+                    "hints": [
+                      "O bloco tem duas figuras.",
+                      "Depois da última figura do bloco, ele recomeça.",
+                      "Você pode falar o bloco enquanto aponta as posições."
+                    ],
+                    "kind": "pattern",
+                    "config": {
+                      "representation": "cycle",
+                      "ruleDescription": "O bloco círculo, quadrado se repete sempre na mesma ordem.",
+                      "terms": [
+                        {
+                          "input": 1,
+                          "value": "circulo"
+                        },
+                        {
+                          "input": 2,
+                          "value": "quadrado"
+                        },
+                        {
+                          "input": 3,
+                          "value": "circulo"
+                        },
+                        {
+                          "input": 4,
+                          "value": "quadrado"
+                        }
+                      ],
+                      "targetInput": 5,
+                      "answerLabel": "Figura da posição 5",
+                      "answerKind": "choice",
+                      "choices": [
+                        {
+                          "id": "circulo",
+                          "label": "Círculo",
+                          "symbol": "●"
+                        },
+                        {
+                          "id": "quadrado",
+                          "label": "Quadrado",
+                          "symbol": "■"
+                        },
+                        {
+                          "id": "triangulo",
+                          "label": "Triângulo",
+                          "symbol": "▲"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "cycle",
+                      "symbolIds": ["circulo", "quadrado"],
+                      "explanation": "Na posição 5 começa um novo bloco. Repetir o bloco ajuda a continuar sem inventar uma regra diferente."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                      "sourceActivityId": "L09.padrao-repetido",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "O bloco tem duas figuras.",
+              "Depois da última figura do bloco, ele recomeça.",
+              "Você pode falar o bloco enquanto aponta as posições."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Encontre a regra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5?",
+                    "hints": [
+                      "O bloco tem duas figuras.",
+                      "Depois da última figura do bloco, ele recomeça.",
+                      "Você pode falar o bloco enquanto aponta as posições."
+                    ],
+                    "kind": "pattern",
+                    "config": {
+                      "representation": "cycle",
+                      "ruleDescription": "O bloco círculo, quadrado se repete sempre na mesma ordem.",
+                      "terms": [
+                        {
+                          "input": 1,
+                          "value": "circulo"
+                        },
+                        {
+                          "input": 2,
+                          "value": "quadrado"
+                        },
+                        {
+                          "input": 3,
+                          "value": "circulo"
+                        },
+                        {
+                          "input": 4,
+                          "value": "quadrado"
+                        }
+                      ],
+                      "targetInput": 5,
+                      "answerLabel": "Figura da posição 5",
+                      "answerKind": "choice",
+                      "choices": [
+                        {
+                          "id": "circulo",
+                          "label": "Círculo",
+                          "symbol": "●"
+                        },
+                        {
+                          "id": "quadrado",
+                          "label": "Quadrado",
+                          "symbol": "■"
+                        },
+                        {
+                          "id": "triangulo",
+                          "label": "Triângulo",
+                          "symbol": "▲"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "cycle",
+                      "symbolIds": ["circulo", "quadrado"],
+                      "explanation": "Na posição 5 começa um novo bloco. Repetir o bloco ajuda a continuar sem inventar uma regra diferente."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                      "sourceActivityId": "L09.padrao-repetido",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 1,
+            "to": 2
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-repeticao",
+          "secondaryAreas": ["ma-padroes-igualdade"],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Padrões de repetição",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica uma relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, cliques e apoio para operar não definem o nível.",
+              "objective": "Identificar o bloco que recomeça e prever a figura de uma nova posição seguindo a regra declarada.",
+              "prerequisites": [
+                "Reconhecer as figuras ou combinar seus nomes antes de começar.",
+                "Acompanhar as posições a partir de um."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

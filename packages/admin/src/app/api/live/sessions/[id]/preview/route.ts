@@ -1,11 +1,11 @@
 import { handleLivePreview } from '@sistemazero/member-shell/routes/live-preview'
-import { isAdminRole } from '@/lib/types'
+import { isTeamRole } from '@/lib/types'
 import { gatewayFetch } from '@/server/gateway'
 import { getSession } from '@/server/session'
 
 async function handle(request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await getSession()
-  if (user?.status !== 'active' || !isAdminRole(user.role))
+  if (user?.status !== 'active' || !isTeamRole(user.role))
     return Response.json(
       { error: { message: 'Entre com a conta de quem conduz a turma.' } },
       { status: user ? 403 : 401 },

@@ -10,7 +10,6 @@ import {
   type ObjetivoRecebido,
   REQUISITANTE_DA_ANALISE,
 } from '../../src/application/arquipelago/arquipelago-objectives.service'
-import { PlatformActionService } from '../../src/application/learning/platform-action.service'
 import { SectionProgressionService } from '../../src/application/learning/section-progression.service'
 import {
   ProjectCheckBusyError,
@@ -22,15 +21,12 @@ import type {
   ProjectExecutionCheckInput,
 } from '../../src/domain/ports/project-execution-checker.port'
 import {
-  InMemoryAvatarRepository,
   InMemoryCertificateRepository,
   InMemoryProgressRepository,
   InMemoryQuizAttemptRepository,
-  InMemoryRoomRepository,
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
-import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'
 import { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'
 
 /**
@@ -125,11 +121,6 @@ function criar(executor?: ProjectExecutionChecker) {
     new InMemoryQuizAttemptRepository(),
     new InMemoryStudioSubmissionRepository(),
     () => new Date('2026-10-27T00:00:00Z'),
-    new PlatformActionService(
-      new InMemoryAvatarRepository(),
-      new InMemoryRoomRepository(),
-      new InMemoryProfilePreferencesRepository(),
-    ),
     new InMemoryCertificateRepository(),
     undefined,
     undefined,
@@ -353,6 +344,40 @@ describe('analisar', () => {
     })
     expect(codigos(sincronizando)).toContain('PROJETO_SINCRONIZANDO')
     expect(chamadas).toHaveLength(0)
+  })
+
+  test('extensão ainda em construção (Multiplayer) impede publicar o desafio, sem rodar nada', async () => {
+    const { executor, chamadas } = executorFalso(() => true)
+    const multiplayer = { id: 'multiplayer', version: '1.0.0', installedAt: 1 }
+    const comMultiplayer = await analisar(criar(executor), {
+      gabarito: { ...gabarito, installedExtensions: [multiplayer] },
+    })
+    expect(codigos(comMultiplayer)).toContain('PROJETO_EXTENSAO_EM_CONSTRUCAO')
+    expect(chamadas).toHaveLength(0)
+    const semMultiplayer = await analisar(criar(executor))
+    expect(codigos(semMultiplayer)).not.toContain('PROJETO_EXTENSAO_EM_CONSTRUCAO')
+  })
+
+  test('fala gravada no microfone do Estúdio impede publicar o desafio, sem rodar nada (proteção do menor)', async () => {
+    const { executor, chamadas } = executorFalso(() => true)
+    const som = (capture?: 'microphone') => ({
+      id: 'f1',
+      name: 'fala-1',
+      kind: 'audio',
+      source: 'upload',
+      dataUrl: 'data:audio/webm;base64,AAAA',
+      ...(capture ? { capture } : {}),
+    })
+    const comFala = await analisar(criar(executor), {
+      gabarito: { ...gabarito, assets: [som('microphone')] },
+    })
+    expect(codigos(comFala)).toContain('STUDIO_RECORDED_VOICE')
+    expect(chamadas).toHaveLength(0)
+    // O nome sozinho não conta: o som `fala-1` enviado do computador é um som qualquer.
+    const semMarca = await analisar(criar(executor), {
+      gabarito: { ...gabarito, assets: [som()] },
+    })
+    expect(codigos(semMarca)).not.toContain('STUDIO_RECORDED_VOICE')
   })
 
   test('tetos do desafio, regra inválida, repetidos e sem obrigatório', async () => {

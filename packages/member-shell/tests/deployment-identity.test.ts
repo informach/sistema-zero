@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 
 const version = '1234567890abcdef1234567890abcdef12345678'
 test('web hosts stamp one release into assets and navigation without affecting another test process', () => {
-  const script = `const configs=await Promise.all([import('./packages/community/next.config.ts'),import('./packages/community-kids/next.config.ts'),import('./packages/admin/next.config.ts')]); console.log(JSON.stringify(await Promise.all(configs.map(async c=>({id:c.default.deploymentId,headers:await c.default.headers()})))))`
+  const script = `const configs=await Promise.all([import('./packages/familia/next.config.ts'),import('./packages/community-kids/next.config.ts'),import('./packages/admin/next.config.ts')]); console.log(JSON.stringify(await Promise.all(configs.map(async c=>({id:c.default.deploymentId,headers:await c.default.headers()})))))`
   const results = JSON.parse(
     execFileSync(process.execPath, ['-e', script], {
       cwd: resolve(import.meta.dir, '../../..'),
@@ -21,7 +21,7 @@ test('web hosts stamp one release into assets and navigation without affecting a
       { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
     )
   }
-  for (const app of ['community', 'community-kids', 'admin'])
+  for (const app of ['familia', 'community-kids', 'admin'])
     expect(readFileSync(resolve(import.meta.dir, `../../${app}/Dockerfile`), 'utf8')).toContain(
       'ARG RAILWAY_GIT_COMMIT_SHA',
     )

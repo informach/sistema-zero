@@ -1,5 +1,248 @@
 # CLAUDE.md — @sistemazero/catalog
 
+
+## Oferta familiar única (24/12/2026)
+
+O Catálogo não vende cursos infantis nem bibliotecas avulsas. A lista de bibliotecas à venda é vazia e a reserva de uma cotação anterior é recusada. O modo histórico existe para reproduzir recibos anteriores nos testes de banco. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
+
+## Histórico anterior a 24/12/2026 · Vitrine das bibliotecas avulsas (proposta Família, 05/12/2026)
+
+"Avulsos para não assinantes": `POST /catalog/internal/family-prices/libraries` (consumidor de
+checkout, `private, no-store`; borda `catalog-family-price-libraries`, HMAC só do `funnel`) recebe
+o corpo estrito `{limit?, q?, after?}` e devolve `FamilyLibraryOfferListSchema` do Core
+(`{items, hasMore, nextCursor}`, itens com `libraryId, slug, title, mensal, anual`, preço por
+condição ou `null`). `limit` 1..50, padrão 20, limita a página, não o catálogo; `q` é uma busca
+normalizada de título. Cursor por UUID imutável e hash da busca, nunca autoridade. A SQL
+readonly/RR filtra vendabilidade ANTES de selecionar `limit+1` grupos de bibliotecas; depois
+lê as duas condições desses grupos. O cursor avança pelo último candidato examinado, inclusive
+quando a página não contém metadados qualificados. Regra pura em `domain/pricing/family-library-offers.ts`
+(`familyLibraryOfferList`): só entra a oferta `family_v2` vendável (`isSellable`, a mesma régua do
+`assertSellable` da cotação) cujo código é EXATAMENTE uma das duas condições da biblioteca congelada
+no produto (`familyLibraryOfferCodes` da identidade com a impressão certa); o resto fica de fora, a
+vitrine nunca adivinha. Não há teto global de 100 bibliotecas/200 ofertas. A vitrine
+não sabe da família: quem esconde de quem já assina é o funil (cobertura do Members), e a cotação
+continua recusando o que já está incluído. `POST /libraries/lookup` no mesmo prefixo recebe
+`{libraryId, slug}` e devolve `{request, item|null}` com eco exato, sem varrer a primeira página.
+Identidade presente corrompida é indisponibilidade; ausência qualificada é `null`. As duas rotas
+assinam o corpo completo e não criam cotações/pedidos. O GET recém-preparado não foi implantado
+e foi substituído, sem compatibilidade paralela. Testes: `tests/family-library-offers.test.ts`,
+`tests/db/family-library-offers-pagination.test.ts`, `tests/integration/server.test.ts` e
+`tests/db/family-library-quotes.test.ts`.
+
+## Renovação do plano de 12 meses na cotação (proposta Família, 04/12/2026)
+
+`family-quote-eligibility.ts` (`renewalIneligibility`): com uma base vigente, o pacote só passa
+quando é a renovação do plano de 12 meses (base `one_time`, carrinho com a base de 12 meses) e a
+janela do core (`familyAnnualRenewal`) está aberta; senão recusa com a frase do caso (troca de
+plano tem fluxo próprio, a data em que a renovação abre, já renovado, período terminado). Na
+renovação as extras do período atual não contam no teto e as novas não têm proporcionalidade.
+`buildFamilyQuote` (`family-price-revision.ts`) põe `renewsLicense` na base e limita o `expiresAt`
+ao início do período novo. Teste: "renovação do plano de 12 meses…" em
+`tests/family-pricing-eligibility.test.ts`.
+**Mês zerado pelo crédito do curso (proposta "base R$ 0"):** a base `one_time` que não cobre 12 meses
+civis (`familyBaseIsAnnual` do core) é o primeiro mês do mensal pago só pelo crédito. Com ela
+vigente, qualquer pacote é recusado com a data do fim ("O primeiro mês, pago com o crédito do curso,
+vai até DD/MM/AAAA. A mensalidade pode ser contratada a partir desse dia."), e a criança extra
+coterminal é a mensal (`familyBaseOfferMode`), cobrada pelos dias que faltam do mês. Teste: "mês sem
+cobrança do crédito do curso…".
+
+## Regras da assinatura conferidas contra a tabela (proposta Família, 04/12/2026)
+
+`tests/family-pricing-eligibility.test.ts` compara `grace`, `pause_reminder_days`,
+`family_package.annual_notice_days` e `withdrawal_days` da fonte com `FAMILY_SUBSCRIPTION_RULES` do
+Core. Mudou a tabela, mude o Core junto (o teste reprova a divergência).
+
+## Pacote familiar da proposta Família (04/12/2026)
+
+Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS`, versão
+`proposta-2026-12-03-v8`), exportada por `scripts/export-family-pricing.py write|check` para
+`family-pricing.source.json`. A fonte antiga (`docs/plans/...fase-1...`) não é mais lida.
+- **Ofertas gerais (4):** `familia-completa-{mensal,12-meses}-v2` (R$ 297/mês no cartão, R$ 3.190
+  por 12 meses em compra única; 2 crianças, jornada, comunidade, criação livre, jogo e
+  `digitalCatalog: true`) e `perfil-extra-{mensal,12-meses}-v2` (R$ 49,90 / R$ 539, "Criança
+  extra"). Nomes neutros enquanto a marca é decidida: "Assinatura familiar" e "Criança extra".
+  Bibliotecas selecionadas geram `biblioteca-<uuid>-{mensal,12-meses}-v2` (avulsas para quem não
+  assina). Os avulsos de jogo e criação livre não são mais gerados; os códigos `-v1` e
+  documentos antigos continuam legíveis (`FamilyDraftOfferSchema` aceita 6 meses). Os códigos
+  das quatro gerais vêm de `FAMILY_PACKAGE_OFFER_CODES` do Core e o slug da preparação, de
+  `familyOfferSlug` (o funil procura a oferta por ele para a assinatura pela conta); teste "os
+  códigos do pacote no Core…" em `tests/family-pricing-source.test.ts`.
+- **Schema da fonte:** `family_package`, `extra_profile` (`max_per_family` 3, termo
+  `co_termed_prorata_by_days`), `standalone_course_credit`, `pause_reminder_days` [30, 60],
+  `grace` (7 dias, tentativas D0/D3/D7), `referral_bonus`, `withdrawal_days` 7. Os blocos
+  institucionais e de oficinas continuam (tabelas preparadas). Sem `cost_assumptions`.
+- **Elegibilidade:** biblioteca avulsa com a assinatura no carrinho ou vigente
+  (`includesDigitalCatalog`) é recusada com `FAMILY_INCLUDED_IN_SUBSCRIPTION`
+  ("Incluído na sua assinatura.", a mesma frase do funil e da Conta). Mais de 3 crianças extras
+  no carrinho: "A assinatura aceita até 3 crianças extras." (teto lido da fonte). As regras de
+  jogo/criação livre avulsos ficam para documento antigo ou avulso futuro "se ofertado".
+  `coverage.activeFamilyPlan` (DTO da rota e Core) exige `includesDigitalCatalog`.
+- **Criança extra numa base vigente (P1-06, 04/12/2026):** a cobertura traz
+  `activeFamilyPlan.base` (`licenseId`, `licenseVersion`, `pricingMode`, período vigente e
+  `extraProfiles`, lido pelo Members de `purchase_source_periods`). `familyQuoteIneligibility`
+  recusa: plano sem base ("não recebe criança extra por aqui; fale com a equipe": parceria e
+  legado), forma de pagamento diferente da base (`familyBaseOfferMode`), período que termina hoje em São Paulo
+  (`contractDaysBetween` = 0) e extras da base + carrinho acima do teto. `buildFamilyQuote` aplica
+  `prorateByRemainingDays` (referência = preço cheio da linha, período = o da base, entrada =
+  `quotedAt`): bruto = cheio, desconto = cheio − cobrado, líquido = cobrado; o componente leva
+  `coTerm` com a memória de cálculo e a validade da cotação não passa do fim da base. O Core
+  recusa a cotação cujo valor não sai da memória (`coTermProblem`) e o extra sem `coTerm` com
+  plano vigente. O funil transforma o `coTerm` em pedido `co_termed` + `existing_family_license`
+  e o Members entrega contra a base vigente (CLAUDE.md de lá). Testes: o fim de
+  `tests/family-pricing-eligibility.test.ts` (exemplo da proposta 53900 → 26581, mensal 4990 ×
+  10/30 = 1663; e o `max_per_family` igual ao `FAMILY_EXTRA_PROFILES_MAX` do Core).
+- Provas: os testes de banco desta seção rodaram num Postgres 16 local descartável em 04/12/2026
+  (`FAMILY_PRICING_TEST_DATABASE_URL`, 57 casos). "cotação que expira enquanto aguarda trava" é
+  sensível a carga quando roda junto das outras suítes; isolado passa.
+
+## Fonte comercial selecionada de bibliotecas (02/12/2026)
+
+`MembersLibraryDirectoryHttpClient` consulta somente o endpoint privado
+`/members/internal/activity-libraries/commercial-directory`, com `MEMBERS_BASE_URL` e
+`MEMBERS_INTERNAL_TOKEN` (credencial do serviço Members), `x-consumer-id: catalog`, sem cookies
+ou headers do usuário. Sem configuração, echo completo, digest dos metadados ou prazo válido,
+falha fechada com `FAMILY_LIBRARY_SOURCE_UNAVAILABLE`503; ausência real vem explícita em200.
+Os 2s começam antes do RPC e não renascem na resposta; o getter privado `deadline` expõe o menor
+prazo para orçamento de SQL. O repositório recebe o diretório obrigatoriamente na composição.
+Não criar variáveis remotas nem dar fallback para token do Catalog ou assunto fixo.
+
+O catálogo base gera 4 ofertas gerais (pacote familiar e criança extra). `POST /catalog/admin/family-prices/source/library`
+seleciona um UUID publicado e projeta 2 condições familiares (mensal/12 meses), com identidade
+própria do Members; não é inventário global nem concessão. `prepare` recebe opcionalmente
+`librarySelection:{libraryId,expectedFingerprint}` e cria 1 produto/2 ofertas draft, SKU/códigos
+estáveis por UUID. Preserva cadastros/recibos antigos; não reprecifica nem ativa. Metadados
+`familyLibrary` e origem comercial não são redirecionáveis pela edição genérica.
+
+Preparação, criação de revisão e publicação consultam Members antes da TX e reconhecem replay
+antes da dependência; a janela original de 2s limita pool/SQL/locks até o efeito. A revisão congela o vínculo
+factual; mudar cabeçalho exige novo documento/aceites, novo acervo não invalida preço. Histórico
+sem UUID só resolve o slug que a revisão anterior já congelou; nome/código nunca classifica.
+Nova quote/claim reconfirma identidade e vendabilidade em lote antes da TX; a TX relê as revisões,
+recusa mudança concorrente de head e limita SQL/locks ao menor prazo original das fontes. O título
+do preço continua congelado: acervo novo ou cabeçalho renomeado não reprecifica o documento.
+O componente novo congela `libraryBinding:{libraryId,slug}`; histórico sem o campo permanece
+legível e não é regravado. Funnel confere o destino ao montar a entrega. Replay de quote válida e
+claim já aceito não exige Members atual; o claim aceito permanece retomável após prazo/arquivo
+ou venda desabilitada. Nunca converte indisponibilidade em ausência/zero. Gestão paginada e UI
+selecionada são descritas abaixo; liberação comercial e aceite de fase continuam dependentes dos gates.
+
+`POST /catalog/admin/family-prices/libraries/search` busca nomes/slugs reais no Members por
+`{query,limit,afterLibraryId?}`. `limit`1..100 é página, não inventário. A pesquisa devolve só
+metadados publicados com atividade vigente, nunca preço/capacidade/qualificação. Escolher um
+UUID exige a consulta `source/library` atual e preparar com seu fingerprint; não copiar nome
+ou assunto do navegador para classificar produto. O endpoint privado Members é
+`/members/internal/activity-libraries/commercial-search`, consumer `catalog`, mesmo token/config
+da fonte selecionada, sem ator humano ou fallback. SQL readonlyRR e orçamento original2s.
+
+`GET state` recebe `limit,afterOfferId?,afterApprovalId?,productId?`; cursores UUID estáveis e
+independentes informam `pagination.nextOfferId/nextApprovalId`. Filtro de produto também filtra
+aceites pelo destino factual, sem misturar páginas de outras ofertas. `historyOfferId` seleciona
+uma oferta; `revisionBefore` navega revisões e a tríade
+`publicationBeforeAt/publicationBeforeKind/publicationBeforeId` navega eventos. Tempo do cursor
+é UTC com6casas (não derivar do Date truncado a ms). Os cursores continuam válidos se a âncora
+sair da página. Head/latestRevision e contagens são do histórico completo. A consulta usa
+row_number por oferta e21itens para expor janelas20+continuação real, sem materializar todo o histórico no processo.
+CAS de oferta começa em0; o DTO preserva esse valor, diferente da revisão comercial>=1.
+
+## Fase 1, P1-04: preço versionado, catálogo e cotações (01/12/2026)
+
+Arquivos: `domain/pricing/*` (fonte, rascunhos, revisão, elegibilidade, aceites, tabelas
+preparadas), `application/family-pricing` + `application/quote/quote.service.ts`,
+`infrastructure/persistence/drizzle/family-pricing.repository.ts` e
+`family-catalog.repository.ts`, rotas em `interfaces/http/routes/family-pricing.routes.ts`.
+Contratos em `@sistemazero/core/family-commerce` (cotação, cobertura, tabelas preparadas, estado).
+
+- **Fonte única:** `scripts/export-family-pricing.py write|check` exporta `PRECOS` com o hash da
+  origem; o runtime lê `family-pricing.source.json` validado por `FamilyPricingSourceSchema`, que
+  agora valida TODA a configuração comercial (família, parceria, instituições, oficinas). Custos
+  (`cost_assumptions`) ficam fora do read-model. Sem Python nem import de `docs` em produção.
+- **Ofertas familiares (4 gerais + 2 por biblioteca selecionada, ver o pacote familiar acima):** `pricing-table.ts`. Anual direto = compra única por 12
+  meses (pix/cartão, sem renovação automática); mensal = assinatura no cartão. Avatar e quarto
+  não têm SKU. Simulação (`simulateFamilyPriceDrafts`) nunca vira revisão publicável.
+- **Tabelas preparadas** (`prepared-schedules.ts`, rota `GET .../family-prices/prepared`):
+  parceria por faixa de famílias pagantes (volume, `paid_family_program_snapshot`), Flex (piso
+  de cobrança 10), Reserva (piso 50, blocos marginais), adicionais institucionais (mensal e 12
+  meses = ×10) e oficinas. Só leitura: NÃO são ofertas, não têm revisão nem cotação.
+  `releasedBy` diz a etapa que pode publicá-las (P1-16, P2-04, P2-05, P2-12). A F1 não publica B2B.
+  `priceBasis` diz se o valor é mensal, total do prazo ou por compra (a Reserva é por vaga e por
+  mês; os adicionais de 12 meses são o total). Piso não recusa quantidade menor: use
+  `calculatePreparedPrice`, que cobra `max(quantidade, piso)`. Ids derivados da fonte e do código.
+  A fonte é `strictObject`: campo novo em `PRECOS` quebra a validação até ser modelado aqui.
+- **Revisões:** `family_price_revisions` (imutáveis), `family_price_heads` (atual),
+  `family_price_publications` (log publicar/retirar). Publicar copia preço/termos para a linha
+  da oferta, mas NÃO a ativa. O editor genérico não muda preço/termos de `family_v2`, não a ativa
+  e não converte oferta antiga (assinatura anual antiga continua como está).
+- **Aceites** (`family_price_approvals`, migrations 0017 e 0019): `pricing` e
+  `delivery_qualification`, escopo `homologation` ou `sale`, sobre REVISÕES exatas
+  (`revisionIds`; oferta e fonte são derivadas). Publicar exige os dois, ativos, distintos e
+  cobrindo aquela revisão (erro `FAMILY_PRICE_APPROVAL_INVALID`, 422): aceite da revisão 1 não
+  publica a revisão 2. Revogar não despublica: para parar, retire a revisão. Limites conhecidos:
+  qualquer admin registra o aceite (separação de funções é decisão pendente da direção), o hash do
+  documento é declarado, não conferido, e o escopo `sale` só será exigido na ativação (P1-21).
+- **Cotação** (`buildFamilyQuote`): cada componente congela unidade, quantidade, prazo
+  (`accessPolicy`), `autoRenew`, renovação (`automatic_cycle` com os mesmos termos e aviso de
+  30 dias para aumento, ou `none`), termos, garantia, meios de pagamento, benefícios e o hash da
+  fonte. Repetir a mesma solicitação devolve a cotação original; documento de versão anterior do
+  contrato responde `FAMILY_QUOTE_EXPIRED`.
+- **Elegibilidade** (`family-quote-eligibility.ts`, política `family-quote-eligibility-v1`):
+  o checkout interno informa `coverage` (plano vigente e o que inclui, perfis admitidos e já
+  cobertos por jogo, criação livre e cada biblioteca, com `asOf` dentro da validade). Recusa
+  (`FAMILY_QUOTE_NOT_ELIGIBLE`, 422): jogo/criação livre já incluídos no plano (na cotação ou
+  vigente); segundo plano base (troca de plano é P1-06); perfil extra sem plano, com prazo
+  diferente do plano do carrinho, ou num plano vigente (entra no mesmo contrato com valor
+  proporcional, P1-06); quantidade acima dos perfis sem cobertura (admitidos ou capacidade do
+  plano do carrinho, mais extras do carrinho), somando mensal e anual do mesmo recurso. A cobertura
+  é gravada na cotação e a reserva (`claim`) exige cobertura medida de novo, reconfere e a grava
+  em `claim_coverage` (0018). A cotação não tem chave de família: compras paralelas ainda não
+  pagas da mesma família são serializadas pelo pedido da P1-05. Na P1-05 a cobertura vem do
+  `AccessDecision` (P1-03), nunca do navegador. Repetir a cotação com cobertura medida de novo
+  devolve a original (identidade = seleção e contexto).
+- **Reserva:** trava pedido e depois cotação; índice único protege pedido→cotação; o relógio é
+  reavaliado depois das travas. `claimedAt` não é pagamento nem aceite humano.
+- **Leitura administrativa:** `GET .../family-prices/state` (head com preço e termos, histórico,
+  aceites, contagem de cotações, sem dados de pedido) e a seção "Revisões de preço" em
+  `/admin/catalogo/familias`: criar, descartar rascunho, registrar aceites e publicar, retirar,
+  revogar aceite. Rascunho de outra versão da fonte não pode ser publicado.
+- **Seed:** `db:seed plan|status|apply` inclui `family` (inspeção das4ofertas gerais contra a fonte:
+  ausente/preparada/bloqueada, preço e head). O seed NUNCA cria nem altera ofertas familiares; a
+  preparação é `POST .../family-prices/prepare` (Admin), com recibo.
+- **Entrega:** ofertas `family_v2` não usam `FulfillmentSpec`; o manifesto e a cotação legados
+  recusam o modelo. A entrega V2 a partir da cotação é da P1-05.
+- **Configuração:** `FAMILY_COMMERCE_ENABLED` começa false (cotação nova recusada; claim
+  repetido continua). Habilitar exige `FAMILY_CHECKOUT_TERMS_VERSION` e token interno.
+  `FAMILY_QUOTE_TTL_SECONDS` padrão 900, máximo 3600 (também limita a idade da cobertura).
+- **Provas:** `tests/proposta/p1-04.test.ts` (probe do plano) e `tests/db/family-pricing.test.ts`
+  são opt-in com `FAMILY_PRICING_TEST_DATABASE_URL` (localhost, caminho `/fase1_auth` ou
+  `/sistemazero`), criam banco aleatório e usam as migrations reais; no CI são obrigatórios.
+  Unidade: `family-pricing-eligibility`, `family-pricing-schedules` (T26/T34),
+  `family-pricing-source`, `application/family-seed-inspection`.
+
+## Plano pelo código, perfil extra e meio de pagamento da oferta (29/11/2026, Famílias e Escolas, lote 13)
+
+- **Seed** (`scripts/catalog-seed-definitions.ts`, 22 produtos e 16 ofertas): combo
+  `plano-familia-codigo` (kids, molde da Comunidade Kids: chave-mestra `todos-os-cursos-kids`
+  `isPrimary` + Estúdio, Pensa, Pinta e Molda; SEM Clube e SEM Mural; os cursos para pais vêm pela
+  chave-mestra) com as irmãs `plano-familia-codigo-mensal` (assinatura R$ 69,90/mês,
+  `maxProfiles: 2`, `paymentMethods: ['card']`) e `plano-familia-codigo-6-meses` (avulsa R$ 399,
+  `fixed` 6 meses, `maxProfiles: 2`, `paymentMethods: ['pix']`), ligadas por `altOffer`, garantia 7.
+  Produto `perfil-extra` (kids, `kind: 'service'`, entrega `community` courseRef `perfil-extra`) e a
+  oferta `perfil-extra-mensal` (assinatura R$ 39,90/mês, `extraProfiles: 1`, `paymentMethods:
+  ['card']`). Nenhuma tem `pageSellable` nem é principal de produto: nada as vende até o lote 14. O
+  seed só cria o que falta (as ofertas de hoje ficam iguais; `catalog-seed.test.ts` congela preço,
+  intervalo, perfis e meios das 13 ofertas anteriores e os 7 componentes da Comunidade).
+- **`content.paymentMethods`** (opcional, JSONB, sem migração): limita o meio de pagamento; ausente =
+  todos. O agregado (`assertProfilesAndPaymentMethods`, no create e no `updateDetails` consolidado)
+  recusa lista inválida, lista sem Pix nem cartão (só boleto não se paga em tela nenhuma) e
+  assinatura não anual sem `card` (a renovação é no cartão). DTO:
+  `t.UnionEnum(OFFER_PAYMENT_METHODS)`. Quem COBRA a regra é o funil (`paymentMethodError`).
+- **`content.extraProfiles`** (1..`MAX_EXTRA_PROFILES_PER_OFFER` = `OFFER_MAX_EXTRA_PROFILES` do
+  core = 10, nunca junto de `maxProfiles`):
+  o `getEntitlements` injeta no fulfillment do item primário, como o `maxProfiles`
+  (`EntitlementFulfillment`), e loga `catalog.extra_profiles_unapplied` sem item primário.
+- ⚠️ **Staging/produção:** o seed NÃO roda no deploy. Rodar `bun run db:seed plan` e, sem bloqueio,
+  `apply` no ambiente (ou criar pelo Admin). Componente com drift bloqueia o combo novo
+  (`dependency-drift`).
+
 ## Oferta principal da página de venda (25/11/2026)
 
 `products.primary_offer_id` (uuid, nulo; migration `0013_product_primary_offer`, sem FK porque
@@ -359,7 +602,7 @@ migration faz `CREATE SCHEMA "catalog"`.
 ## Deploy (Railway)
 
 Serviço próprio no projeto `sistema-zero` via **`packages/catalog/railway.json`** (config-as-code:
-Dockerfile `oven/bun:1` com build context = RAIZ do repo, watchPatterns catalog/core/lockfile,
+Dockerfile com a base Bun fixada por versão e digest, build context = RAIZ do repo, watchPatterns catalog/core/lockfile,
 healthcheck **`/readyz`**). `preDeployCommand` roda **`db:deploy` = somente migrations**. Seed comercial
 é explícito: `bun run db:seed plan`, `status`, e depois `apply`. Sem argumento, apenas planeja.
 As definições aprovadas vivem em `scripts/catalog-seed-definitions.ts`; o relatório inclui preços,

@@ -19,7 +19,6 @@
  * de MOLDA (a oficina 3D de verdade, `MoldaBlockView`) que preenche a vaga `minha-peca`, e a Aula 2
  * o Estúdio 3D que recebe a peça como `model3d`. A página abre um curso e uma aula pela busca
  * (`/?curso=peca&aula=2`; sem busca, o do Pinta).
-
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -44,7 +43,7 @@ type MembersApp = { handle(request: Request): Promise<Response> }
 type MembersEnv = {
   app: MembersApp
   courses: {
-    lessons: { id: string; slug: string }[]
+    lessons: { id: string; slug: string; sortOrder: number }[]
     blocks: { id: string; lessonId: string; content: { kind: string; [key: string]: unknown } }[]
   }
   entitlements: unknown
@@ -72,13 +71,14 @@ const { draftRequest } = (await import(
   ): Promise<Response>
 }
 const { buildApp, grantLifetime, seedSampleCourse } = (await import(
-  resolve(membersDir, 'tests/helpers.ts')
+  resolve(membersDir, 'tests/support/art-slots-current-owned-fixture.ts')
 )) as {
   buildApp(options: {
     projectExecutor: unknown
     internalToken: string
     pintaLessonSource: unknown
     pintaLessonModelSource: unknown
+    currentOwnedLessonFixture: { accountId: string; sessionId: string; sessionExpiresAt: string }
   }): MembersEnv
   grantLifetime(entitlements: unknown, options: { userId: string; courseRef: string }): unknown
   seedSampleCourse(
@@ -133,7 +133,6 @@ const threeVersion = (
 const threeDir = existsSync(resolve(runtime, 'node_modules/three'))
   ? resolve(runtime, 'node_modules/three')
   : resolve(studio, 'node_modules/three')
-
 for (const f of readdirSync(runtime))
   if (f.endsWith('.mjs')) {
     let s = readFileSync(resolve(runtime, f), 'utf8')
@@ -213,6 +212,7 @@ async function localCheck(_url: string | URL, init?: RequestInit): Promise<Respo
 // ── O members, com os extras importados e publicados ───────────────────────────────────────────
 const env = buildApp({
   internalToken: token,
+  currentOwnedLessonFixture: storage.identity,
   pintaLessonSource: storage.source,
   pintaLessonModelSource: models.source,
   projectExecutor: createStudioRuntimeChecker({
@@ -232,9 +232,19 @@ const authoringApp: MembersApp = {
   },
 }
 
-/** Prepara o curso de exemplo do helper com as aulas do extra (só os slugs e os blocos dele). */
+/**
+ * Prepara o curso de exemplo do helper com as aulas do extra (só os slugs e os blocos dele). O
+ * helper traz duas aulas; as que passam disso são cópias da última, nas posições seguintes.
+ */
 function semearCurso(slug: string, aulas: string[]): Record<string, string> {
   const course = seedSampleCourse(env.courses, slug, 'published', 'adult')
+  const ultima = env.courses.lessons.find((l) => l.id === course.lessonIds.at(-1))
+  if (!ultima) throw new Error(`Curso sem aulas: ${slug}`)
+  for (let i = course.lessonIds.length; i < aulas.length; i++) {
+    const id = crypto.randomUUID()
+    env.courses.lessons.push({ ...ultima, id, slug: `aula-${i + 1}`, sortOrder: i })
+    course.lessonIds.push(id)
+  }
   const ids: Record<string, string> = {}
   for (const [index, lessonSlug] of aulas.entries()) {
     const lessonId = course.lessonIds[index]
@@ -249,6 +259,36 @@ function semearCurso(slug: string, aulas: string[]): Record<string, string> {
   }
   grantLifetime(env.entitlements, { userId: CRIANCA, courseRef: slug })
   return ids
+}
+
+/** Os exemplos de projeto do bloco de Estúdio (o "ver a solução" de cada parte do Admin). */
+type ExemplosDoEstudio = {
+  version: 1
+  examples: Record<string, unknown>
+  sections: Record<string, { entryExampleId: string; solutionExampleId: string }>
+}
+
+/**
+ * Os exemplos do Estúdio só das partes que ficaram: o manifesto recusa exemplo de parte que não
+ * existe e exemplo que nenhuma parte usa.
+ */
+function semExemplosDePartesFora<B extends { content?: { kind?: string } }>(
+  block: B,
+  partes: Set<string>,
+): B {
+  const content = block.content as { kind?: string; projectExamples?: ExemplosDoEstudio }
+  const registro = content?.projectExamples
+  if (content?.kind !== 'studio' || !registro) return block
+  const sections = Object.fromEntries(
+    Object.entries(registro.sections).filter(([key]) => partes.has(key)),
+  )
+  const usados = new Set(
+    Object.values(sections).flatMap((s) => [s.entryExampleId, s.solutionExampleId]),
+  )
+  const examples = Object.fromEntries(
+    Object.entries(registro.examples).filter(([id]) => usados.has(id)),
+  )
+  return { ...block, content: { ...content, projectExamples: { ...registro, examples, sections } } }
 }
 
 /**
@@ -286,9 +326,14 @@ async function importarEPublicar(options: {
   const usados = new Set(partes.flatMap((s) => s.blockKeys as string[]))
   const semVideos = {
     ...authored,
-    blocks: authored.blocks.filter(
-      (b) => usados.has(b.key) || (options.manter ?? []).includes(b.key),
-    ),
+    blocks: authored.blocks
+      .filter((b) => usados.has(b.key) || (options.manter ?? []).includes(b.key))
+      .map((b) =>
+        semExemplosDePartesFora(
+          b,
+          new Set(partes.map((s) => (s as Record<string, unknown>).key as string)),
+        ),
+      ),
     sections: partes,
   }
   if (!isLearningManifest(semVideos))
@@ -350,7 +395,7 @@ await importarEPublicar({
   lessonSlug: 'aula-1',
   lessonId,
   manifesto:
-    'docs/aulas-interativas/faisca/meu-primeiro-desenho-no-pinta/meu-desenho-aula-1.manifesto.json',
+    'docs/aulas-interativas/arquivados/meu-primeiro-desenho-no-pinta/meu-desenho-aula-1.manifesto.json',
   manter: ['desenho', 'projeto'],
 })
 
@@ -367,20 +412,64 @@ for (const lessonSlug of ['aula-1', 'aula-2'])
     manifesto: `packages/community-kids/e2e-art-slots/fixtures/molda-course/minha-peca-${lessonSlug}.manifesto.json`,
   })
 
-/** O curso e a aula que a página abre (`/?curso=peca&aula=2`; sem busca, o do Pinta). */
+// O extra do Construtor "O Jogo do Meu Jeito" (reescrito em 29/11/2026): as Aulas 2 e 3 desenham a
+// nave no Pinta (cadeia `meu-jeito-nave`; a 3 preenche a vaga `minha-nave`) e a Aula 6 a põe no
+// jogo (cadeia `o-jogo-do-meu-jeito`, vaga em `add`). As aulas entram e PUBLICAM em ordem: a
+// conferência das vagas recusa a Aula 6 antes de a Aula 3 (que preenche a vaga) estar publicada.
+const jeitoSlug = 'o-jogo-do-meu-jeito'
+const jeitoAulas = ['aula-01', 'aula-02', 'aula-03', 'aula-04', 'aula-05', 'aula-06']
+const jeito = semearCurso(jeitoSlug, jeitoAulas)
+for (const lessonSlug of jeitoAulas)
+  await importarEPublicar({
+    slug: jeitoSlug,
+    lessonSlug,
+    lessonId: jeito[lessonSlug] as string,
+    manifesto: `docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito/meu-jeito-${lessonSlug}.manifesto.json`,
+  })
+
+/**
+ * O gabarito do bloco de Estúdio da Aula 6: a solução da parte "A nave animada" nos exemplos do
+ * próprio manifesto (o projeto da etapa `nave-animada`, com a nave de exemplo nos materiais; a
+ * página troca os materiais pelos da criança).
+ */
+const gabaritoJeito = (() => {
+  const manifesto = JSON.parse(
+    readFileSync(
+      resolve(
+        root,
+        'docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito/meu-jeito-aula-06.manifesto.json',
+      ),
+      'utf8',
+    ),
+  ) as { blocks: { key: string; content?: { projectExamples?: ExemplosDoEstudio } }[] }
+  const exemplos = manifesto.blocks.find((b) => b.key === 'projeto')?.content?.projectExamples
+  const solucao = exemplos?.examples[exemplos.sections['animar-nave']?.solutionExampleId ?? '']
+  if (!solucao) throw new Error('A Aula 6 do Meu Jeito ficou sem a solução de "A nave animada"')
+  return JSON.stringify(solucao)
+})()
+
+/** Os cursos de várias aulas que a página abre pela busca (`/?curso=peca&aula=2`). */
+const CURSOS: Record<string, { slug: string; ids: Record<string, string>; gabarito: string }> = {
+  peca: { slug: pecaSlug, ids: peca, gabarito: '/gabarito-peca.json' },
+  jeito: { slug: jeitoSlug, ids: jeito, gabarito: '/gabarito-jeito.json' },
+}
+
+/** O curso e a aula que a página abre (`/?curso=jeito&aula=03`; sem busca, o do Pinta). */
 function fixtureDe(search: URLSearchParams) {
-  if (search.get('curso') === 'peca') {
-    const aula = `aula-${search.get('aula') ?? '1'}`
-    const id = peca[aula]
+  const curso = CURSOS[search.get('curso') ?? '']
+  if (curso) {
+    const id = curso.ids[`aula-${search.get('aula') ?? '1'}`]
     if (!id) return null
     return {
-      slug: pecaSlug,
+      slug: curso.slug,
       lessonId: id,
       viewerId: CRIANCA,
-      lessons: { 'aula-1': peca['aula-1'], 'aula-2': peca['aula-2'] },
+      regularSessionId: storage.identity.sessionId,
+      lessons: curso.ids,
+      gabarito: curso.gabarito,
     }
   }
-  return { slug, lessonId, viewerId: CRIANCA }
+  return { slug, lessonId, viewerId: CRIANCA, regularSessionId: storage.identity.sessionId }
 }
 
 /**
@@ -426,7 +515,7 @@ const styles = await postcss([tailwind()]).process(await Bun.file(cssPath).text(
 const bundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define: { 'process.env': JSON.stringify({ NODE_ENV: 'production' }) },
 })
 if (!bundle.success) throw new Error(bundle.logs.join('\n'))
 const js = bundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -480,6 +569,8 @@ Bun.serve({
       return fixture ? Response.json(fixture) : new Response('Not found', { status: 404 })
     }
     if (path === '/gabarito-peca.json') return new Response(Bun.file(gabaritoPeca))
+    if (path === '/gabarito-jeito.json')
+      return new Response(gabaritoJeito, { headers: { 'Content-Type': 'application/json' } })
     if (path.endsWith('.worker.ts')) {
       const worker = await workerBundle(path.slice(1))
       return worker
@@ -493,7 +584,7 @@ Bun.serve({
       return new Response(Bun.file(resolve(app, 'public', path.slice(1))))
     if (path !== '/') return new Response('Not found', { status: 404 })
     return new Response(
-      '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/studio.css"></head><body><div id="root"></div><script type="module" src="/client.js"></script></body></html>',
+      `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="sz-session" content="${storage.identity.sessionId}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/studio.css"></head><body><div id="root"></div><script type="module" src="/client.js"></script></body></html>`,
       { headers: { 'Content-Type': 'text/html' } },
     )
   },

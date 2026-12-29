@@ -20,7 +20,11 @@ import type { PintaWorkshopAsset } from '../core/assetMemory'
 import { PintaLocalStorageError } from '../core/localStorageErrors'
 import { isTilesetKind, pintaAssetDependencyIds } from '../core/project'
 import { pintaDoorBindings } from '../core/sceneMapClosure'
-import { PINTA_CAUSAL_OUTBOX_KEY } from './assetAuthorityKeys'
+import {
+  localPreparedKey,
+  PINTA_CAUSAL_BLOBS_KEY,
+  PINTA_CAUSAL_OUTBOX_KEY,
+} from './assetAuthorityKeys'
 import type { LocalAssetTransition, LocalSnapshot } from './localAssetAuthority'
 import { copyArchivedRecovery, planArchivedRecovery } from './localCausalArchive'
 import {
@@ -34,8 +38,11 @@ import {
 } from './localCausalPins'
 import { localRecoveryClosure, localRecoverySeeds, recoverLocalAssets } from './localCausalRecovery'
 
-export { PINTA_CAUSAL_OUTBOX_KEY } from './assetAuthorityKeys'
-export const PINTA_CAUSAL_BLOBS_KEY = 'pinta:sync:sealed-blobs'
+export {
+  localPreparedKey,
+  PINTA_CAUSAL_BLOBS_KEY,
+  PINTA_CAUSAL_OUTBOX_KEY,
+} from './assetAuthorityKeys'
 
 interface PintaCausalDraftMember {
   itemId: string
@@ -140,10 +147,6 @@ export interface PintaCausalPrepared {
 export interface PintaCandidateBytes {
   puts: readonly PintaPreparedPut[]
   blobs: ReadonlyMap<string, Blob>
-}
-
-export function localPreparedKey(opId: string): string {
-  return `pinta:sync:prepared:${opId}`
 }
 
 export interface PintaCausalSealed {

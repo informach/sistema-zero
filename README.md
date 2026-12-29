@@ -5,6 +5,10 @@ identidade, pagamentos, área do aluno, painel admin e mensageria, atrás de um 
 Gateway. Cada serviço é um pacote em `packages/*`, deployável de forma independente
 (Railway), compartilhando uma lib comum e **um único Postgres** (um schema por serviço).
 
+## Produção de aulas animadas
+
+Consulte o [guia do Estúdio para produzir, transferir e revisar aulas](scripts/cursos/estudio/README.md). O pacote de edição do EdiAula inclui as cenas originais do EdiSVG e o áudio.
+
 ## Arquitetura
 
 ```
@@ -49,12 +53,12 @@ Gateway. Cada serviço é um pacote em `packages/*`, deployável de forma indepe
 |---|---|---|
 | [`@sistemazero/api-gateway`](packages/api-gateway) | 3000 | Borda/PEP: proxy, auth (HMAC+JWT), RBAC, rate limit, LB, CORS, transforms |
 | [`@sistemazero/payments`](packages/payments) | 3001 | Pagamentos (Pix/boleto/cartão + assinaturas) via **Efí Pay** — DDD/Hexagonal |
-| [`@sistemazero/auth`](packages/auth) | 3002 | Identidade (IdP): registro/login + JWT (access/refresh), RBAC, reset/definição de senha |
+| [`@sistemazero/auth`](packages/auth) | 3002 | Identidade (IdP): registro/login + JWT (access/refresh), RBAC, reset/definição de senha; família durável, guardiões, convites, admissão por fonte, consentimentos e cadastro parental (rotas em `api-gateway/src/infrastructure/config/family-identity-routes.ts`) |
 | [`@sistemazero/catalog`](packages/catalog) | 3003 | Catálogo: produtos, combos e ofertas (fonte da verdade comercial) + entitlements — DDD/Hexagonal |
 | [`@sistemazero/members`](packages/members) | 3004 | Área de membros: matrícula/entitlement + cursos/aulas (blocos polimórficos) + progresso — DDD/Hexagonal |
 | [`@sistemazero/admin`](packages/admin) | 3005 | Painel admin (Next.js 16, BFF via gateway): catálogo, usuários, pagamentos, membros |
 | [`@sistemazero/messaging`](packages/messaging) | 3006 | Mensageria transacional: e-mail (SendGrid) + WhatsApp (Evolution), templates no banco — DDD/Hexagonal |
-| [`@sistemazero/community`](packages/community) | 3007 | Área do aluno (Next.js 16, BFF via gateway): login (senha/OTP), cursos/player, catálogo "todos os cursos", materiais c/ marca d'água do aluno, perfil c/ foto, compras |
+| [`@sistemazero/familia`](packages/familia) | 3007 | Área do aluno (Next.js 16, BFF via gateway): login (senha/OTP), cursos/player, catálogo "todos os cursos", materiais c/ marca d'água do aluno, perfil c/ foto, compras |
 | [`@sistemazero/community-kids`](packages/community-kids) | 3008 | Área do aluno infantil (Next.js 16, BFF via gateway): redesign Duolingo + gamificação (XP/streak/badges/ranking) |
 | [`@sistemazero/fiscal`](packages/fiscal) | 3009 | Emissão automática de NFS-e pós-garantia (Efí/prefeitura) — DDD/Hexagonal |
 | [`@sistemazero/hub`](packages/hub) | 3010 | Comunidade em fórum: servidores/canais/tópicos/comentários + reações + moderação — DDD/Hexagonal |
@@ -63,6 +67,10 @@ Gateway. Cada serviço é um pacote em `packages/*`, deployável de forma indepe
 | [`@sistemazero/helpdesk`](packages/helpdesk) | 3013 | Help desk com IA para e-mail e portal (back-end): ingestão Gmail por polling, tickets, SLA interno e IA copiloto com revisão humana — DDD/Hexagonal |
 | [`@sistemazero/helpdesk-app`](packages/helpdesk-app) | 3014 | Front do help desk (Next.js 16, BFF via gateway): painel operacional, fila SLA, thread/resposta, base de conhecimento, configurações |
 | [`@sistemazero/arquipelago-api`](packages/arquipelago-api) | 3015 | Serviço do jogo Arquipélago Vagalume: acesso, salvamento por revisão, tempo livre do Kids, limite da família e publicação do cliente, com schema próprio |
+| [`@sistemazero/institutions`](packages/institutions) | 3016 | Instituições (escolas, clínicas e projetos parceiros), com isolamento por linha no banco — DDD/Hexagonal; por enquanto só no staging |
+| [`@sistemazero/multiplayer`](packages/multiplayer) | 3019 | Salas das partidas Multiplayer: reserva atômica de sala e lugar no Postgres, regra única de quem pode jogar (na construção, só a equipe); só no staging, atrás do portão `RAILWAY_MULTIPLAYER_SERVICE_ID` |
+| [`@sistemazero/escola`](packages/escola) | 3018 | App Escola (Next.js 16, BFF via gateway): a área da gestão e dos professores de cada escola, com entrada só para a equipe da escola e menu por função; por enquanto só no staging |
+| [`@sistemazero/ai`](packages/ai) | 3017 | Serviço de IA: o único que chama OpenAI, Anthropic e OpenRouter, com fila por uso, preços, contador central e teto mensal por fornecedor (configuração no Admin); clientes em [`@sistemazero/ai-contracts`](packages/ai-contracts) — DDD/Hexagonal |
 | [`@sistemazero/funnel`](packages/funnel) | 4321 | Funil de vendas (Astro 6 + ilhas React): quiz → vendas → checkout (Pix/cartão/boleto) → admin |
 | [`@sistemazero/core`](packages/core) | — | Lib compartilhada (security/logging/errors/result/http), sem framework |
 | [`@sistemazero/member-shell`](packages/member-shell) | — | Shell compartilhado da área do aluno (route handlers, proxy anti-CSRF, componentes de domínio) — consumido por community/community-kids |
@@ -115,7 +123,8 @@ isolado por `pgSchema` no Drizzle:
 - `payments` → schema `payments` · `funnel` → schema `funil` · `auth` → schema `auth` ·
   `catalog` → schema `catalog` · `members` → schema `members` · `messaging` → schema `messaging` ·
   `fiscal` → schema `fiscal` · `hub` → schema `hub` · `marketing` → schema `marketing` ·
-  `helpdesk` → schema `helpdesk` · `arquipelago-api` → schema `arquipelago`.
+  `helpdesk` → schema `helpdesk` · `arquipelago-api` → schema `arquipelago` ·
+  `institutions` → schema `institutions`.
 - O gateway/admin/community/community-kids/core/tui **não** têm banco (admin/community/
   community-kids são BFFs do gateway; member-shell/studio/ui/core/tui são libs).
 - Cada serviço tem **journal de migrations próprio** (`<serviço>_migrations` no schema
@@ -138,6 +147,7 @@ bun run --filter @sistemazero/fiscal    db:migrate
 bun run --filter @sistemazero/hub       db:migrate
 bun run --filter @sistemazero/marketing db:migrate
 bun run --filter @sistemazero/helpdesk  db:migrate
+bun run --filter @sistemazero/institutions db:migrate
 ```
 
 ## Setup
@@ -181,9 +191,9 @@ Aceita subconjunto (`bun run dev:up auth payments`). Só para ambiente local.
 | Comando | O quê |
 |---|---|
 | `bun run dev:up` / `dev:down` / `dev:restart` / `dev:status` / `dev:logs <svc>` | orquestrador de dev (sobe/para/reinicia tudo em background) |
-| `bun run dev:gateway` / `dev:payments` / `dev:auth` / `dev:catalog` / `dev:members` / `dev:messaging` / `dev:funnel` / `dev:admin` / `dev:community` | sobe cada serviço |
-| `bun run test:gateway` / `test:payments` / `test:auth` / `test:catalog` / `test:members` / `test:messaging` / `test:funnel` / `test:community` | testes por serviço |
-| `bun run build:admin` / `build:community` / `build:funnel` · `typecheck:admin` / `typecheck:community` | build/typecheck dos frontends |
+| `bun run dev:gateway` / `dev:payments` / `dev:auth` / `dev:catalog` / `dev:members` / `dev:messaging` / `dev:funnel` / `dev:admin` / `dev:familia` | sobe cada serviço |
+| `bun run test:gateway` / `test:payments` / `test:auth` / `test:catalog` / `test:members` / `test:messaging` / `test:funnel` / `test:familia` | testes por serviço |
+| `bun run build:admin` / `build:familia` / `build:funnel` · `typecheck:admin` / `typecheck:familia` | build/typecheck dos frontends |
 | `bun run db:auth:migrate` / `db:funnel:migrate` / `db:catalog:migrate` / `db:members:migrate` / `db:messaging:migrate` / `db:catalog:seed` | migrations + seed do catálogo (atalhos) |
 | `bun run check` / `check:fix` | Biome (lint + format) no monorepo |
 

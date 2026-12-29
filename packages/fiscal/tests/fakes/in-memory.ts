@@ -9,11 +9,13 @@ import type {
 import type { DanfseProvider, DanfseRenderInput } from '../../src/domain/ports/danfse-provider.port'
 import type {
   Invoice,
+  InvoiceEmissionData,
   InvoiceRepository,
   ScheduleInvoiceInput,
 } from '../../src/domain/ports/invoice-repository.port'
 import type { ProcessedWebhookStore } from '../../src/domain/ports/processed-webhook.port'
 import type {
+  DpsDispatch,
   EmitDpsInput,
   EmitResult,
   SefinNacionalGateway,
@@ -167,6 +169,27 @@ export class InMemoryInvoiceRepository implements InvoiceRepository {
     return this.schedule(input)
   }
 
+  async reduceScheduledAmount(
+    id: string,
+    amountInCents: bigint,
+    claimToken?: string,
+  ): Promise<boolean> {
+    const inv = this.invoices.get(id)
+    if (
+      amountInCents <= 0n ||
+      inv?.status !== 'SCHEDULED' ||
+      inv.dpsNumber !== null ||
+      inv.dpsId !== null ||
+      inv.dpsXml !== null ||
+      inv.amountInCents <= amountInCents ||
+      (claimToken ? inv.claimToken !== claimToken : (inv.claimToken ?? null) !== null)
+    )
+      return false
+    inv.amountInCents = amountInCents
+    inv.version += 1
+    return true
+  }
+
   async skip(
     id: string,
     reason: SkipReason,
@@ -247,27 +270,50 @@ export class InMemoryInvoiceRepository implements InvoiceRepository {
     return { dpsNumber: next, dpsId: inv.dpsId }
   }
 
-  async markEmitted(
+  async freezeDpsPayload(
     id: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
+    xml: string,
+    competenceDate: string,
     claimToken: string,
   ): Promise<boolean> {
+    const inv = this.invoices.get(id)
+    if (inv?.status !== 'SCHEDULED' || inv.claimToken !== claimToken || !inv.dpsId || !xml)
+      return false
+    if (inv.dpsXml !== null) return inv.dpsXml === xml && inv.competenceDate === competenceDate
+    Object.assign(inv, { dpsXml: xml, competenceDate, version: inv.version + 1 })
+    return true
+  }
+  private async recordEmissionReconciliation(id: string, data: InvoiceEmissionData) {
+    if (data.partialReconciliation)
+      await this.appendEvent(
+        id,
+        'PARTIAL_REFUND_RECONCILIATION_REQUIRED',
+        'system:partial-refund',
+        data.partialReconciliation,
+      )
+    if (!data.dpsXml || !data.competenceDate)
+      await this.appendEvent(id, 'DPS_PAYLOAD_RECONCILIATION_REQUIRED', 'system', {
+        reason: 'Legacy DPS payload unknown; delivery held',
+      })
+  }
+
+  async markEmitted(id: string, data: InvoiceEmissionData, claimToken: string): Promise<boolean> {
     const inv = this.invoices.get(id)
     if (inv?.status === 'SCHEDULED' && inv.claimToken === claimToken) {
       Object.assign(inv, {
         status: 'EMITTED',
         ...data,
         emittedAt: new Date(),
-        lastError: null,
+        lastError:
+          !data.dpsXml || !data.competenceDate
+            ? 'DPS_PAYLOAD_RECONCILIATION_REQUIRED'
+            : data.partialReconciliation
+              ? 'PARTIAL_REFUND_RECONCILIATION_REQUIRED'
+              : null,
         nextAttemptAt: null,
         version: inv.version + 1,
       })
+      await this.recordEmissionReconciliation(id, data)
       return true
     }
     return false
@@ -275,13 +321,7 @@ export class InMemoryInvoiceRepository implements InvoiceRepository {
 
   async forceCancelAfterRacedEmission(
     id: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
+    data: InvoiceEmissionData,
     cancelReason: string,
   ): Promise<void> {
     const inv = this.invoices.get(id)
@@ -435,13 +475,7 @@ export class InMemoryInvoiceRepository implements InvoiceRepository {
 
   async markEmittedAsSubstitute(
     substituteId: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
+    data: InvoiceEmissionData,
     originalId: string,
     claimToken: string,
   ): Promise<{
@@ -457,10 +491,16 @@ export class InMemoryInvoiceRepository implements InvoiceRepository {
       status: 'EMITTED',
       ...data,
       emittedAt: new Date(),
-      lastError: null,
+      lastError:
+        !data.dpsXml || !data.competenceDate
+          ? 'DPS_PAYLOAD_RECONCILIATION_REQUIRED'
+          : data.partialReconciliation
+            ? 'PARTIAL_REFUND_RECONCILIATION_REQUIRED'
+            : null,
       nextAttemptAt: null,
       version: sub.version + 1,
     })
+    await this.recordEmissionReconciliation(substituteId, data)
     const orig = this.invoices.get(originalId)
     if (orig?.status === 'EMITTED') {
       Object.assign(orig, {
@@ -649,13 +689,20 @@ export class FakeCatalogClient implements CatalogClient {
 
 export class ScriptedSefinGateway implements SefinNacionalGateway {
   emitted: EmitDpsInput[] = []
+  payloads: string[] = []
   nextResults: EmitResult[] = []
   emitError: Error | null = null
   lookupResult: { accessKey: string } | null = null
   /** Hook p/ simular trabalho concorrente DURANTE a chamada à Sefin (ex.: estorno). */
   onEmit: (() => Promise<void>) | null = null
 
-  async emitDps(input: EmitDpsInput): Promise<EmitResult> {
+  async emitDps(input: EmitDpsInput, dispatch?: DpsDispatch): Promise<EmitResult> {
+    const xml =
+      dispatch?.preparedXml ??
+      `<DPS id="${input.dpsId}" value="${input.valor}" competence="${input.competenceDate}"/>`
+    if (dispatch && !(await dispatch.beforeSend(xml)))
+      throw new Error('DPS claim changed before dispatch')
+    this.payloads.push(xml)
     this.emitted.push(input)
     if (this.onEmit) await this.onEmit()
     if (this.emitError) throw this.emitError
@@ -665,7 +712,7 @@ export class ScriptedSefinGateway implements SefinNacionalGateway {
         kind: 'accepted',
         accessKey: '1'.repeat(50),
         nfseXml: '<NFSe/>',
-        dpsXml: `<DPS id="${input.dpsId}"/>`,
+        dpsXml: xml,
       }
     )
   }
@@ -733,6 +780,7 @@ export function paidSnapshot(overrides: Partial<PaymentSnapshot> = {}): PaymentS
     id: 'pay-1',
     status: 'PAID',
     amountInCents: 3700n,
+    partialRefundedInCents: 0n,
     paidAt: new Date('2026-06-01T12:00:00Z'),
     customer: { name: 'Maria Compradora', email: 'maria@example.com', document: '52998224725' },
     metadata: { offerId: 'offer-1' },

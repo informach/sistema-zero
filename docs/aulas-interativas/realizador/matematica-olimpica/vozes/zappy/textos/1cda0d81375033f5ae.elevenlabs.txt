@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa começa com o número 1. Ele dobra o número até passar de 50. Em que número ele para?

@@ -1,0 +1,3 @@
+ALTER TABLE "funil"."family_orders" ADD COLUMN "snapshot_invalid_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "funil"."order_charges" ADD COLUMN "initial_outcome" text;--> statement-breakpoint
+ALTER TABLE "funil"."order_charges" ADD CONSTRAINT "order_charges_initial_outcome_check" CHECK ("funil"."order_charges"."initial_outcome" is null or "funil"."order_charges"."initial_outcome" in ('open', 'refused', 'closed'));

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Os pontos A é igual a (0,0), B é igual a (4,0), C é igual a (4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.

@@ -1,4 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
+import { familiaLink } from '../../domain/familia-links'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type {
   ChallengeAnalyticsEvent,
@@ -174,11 +175,16 @@ function linkFor(
   courseRef: string,
   opts: ChallengeLifecycleOptions,
 ): string {
-  // A senha é opcional desde 15/11/2026: quem nunca entrou vai ao login do responsável, que abre
-  // no código do e-mail.
-  if (kind === 'not_activated') return `${opts.kidsUrl}/login/responsavel`
-  // O responsável prepara o computador da criança na Área dos pais antes da 1ª fase.
-  if (kind === 'not_started') return `${opts.kidsUrl}/pais`
+  // A senha é opcional desde 15/11/2026: quem nunca entrou vai ao login do Família, que abre no
+  // código do e-mail.
+  if (kind === 'not_activated')
+    return familiaLink(opts.adultUrl, '/login', {
+      kidsUrl: opts.kidsUrl,
+      path: '/login/responsavel',
+    })
+  // O responsável prepara o computador da criança no Família antes da 1ª fase.
+  if (kind === 'not_started')
+    return familiaLink(opts.adultUrl, '/minha-familia', { kidsUrl: opts.kidsUrl, path: '/pais' })
   if (kind === 'completed')
     return `${opts.funnelUrl}/kids/comunidade-dos-criadores/oferta/continuar`
   return `${opts.kidsUrl}/cursos/${encodeURIComponent(courseRef)}`

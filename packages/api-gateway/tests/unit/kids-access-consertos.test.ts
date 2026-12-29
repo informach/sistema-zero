@@ -29,7 +29,8 @@ const student: KidsSessionClaim = {
   deviceId: randomUUID(),
   grantId: randomUUID(),
 }
-const parent: KidsSessionClaim = {
+/** A claim antiga da sessão adulta do Kids, que o Core não lê mais (corte da área dos pais). */
+const parent = {
   kind: 'parent',
   sessionId: randomUUID(),
   authenticatedAt: 1_800_000_000,
@@ -58,8 +59,6 @@ describe('política Kids no caminho canônico', () => {
     ])
       expect(kidsMayAccess(student, path, 'GET', 'andre')).toBe(false)
     expect(kidsMayAccess(student, '/members//learning/session', 'POST', 'andre')).toBe(true)
-    expect(kidsMayAccess(parent, '/members//parents/report-prefs', 'GET', 'pai')).toBe(true)
-    expect(kidsMayAccess(parent, '/members/parents/../learning/session', 'POST', 'pai')).toBe(false)
   })
 })
 
@@ -154,7 +153,6 @@ describe('identidade do aluno sem a ficha do responsável', () => {
       email: '',
       kidsContext: 'student',
     })
-    expect(user?.kidsAuthTime).toBeUndefined()
     expect(await resolver.resolve(principal({ role: 'customer', status: 'active' }))).toBeNull()
     // Aluno sem a conta (pfl) não tem identidade de acesso.
     expect(
@@ -162,7 +160,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
     ).toBeNull()
   })
 
-  test('responsável leva o contexto e a hora do login aos serviços', async () => {
+  test('a sessão adulta antiga do Kids não resolve mais (corte da área dos pais)', async () => {
     const user = await resolver.resolve(
       principal({
         email: 'pai@example.com',
@@ -173,13 +171,14 @@ describe('identidade do aluno sem a ficha do responsável', () => {
         kids: parent,
       }),
     )
-    expect(user).toMatchObject({ kidsContext: 'parent', kidsAuthTime: parent.authenticatedAt })
+    expect(user).toBeNull()
   })
 
   test('headers Kids: injetados a partir das claims, nunca aceitos da entrada', async () => {
     const out = new Headers({
       [KIDS_IDENTITY_HEADERS.context]: 'parent',
       [KIDS_IDENTITY_HEADERS.authTime]: '9999999999',
+      [KIDS_IDENTITY_HEADERS.sessionId]: 'forjada',
     })
     injectIdentityHeaders(out, {
       id: 'perfil-1',
@@ -194,6 +193,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
     })
     expect(out.get(KIDS_IDENTITY_HEADERS.context)).toBe('student')
     expect(out.get(KIDS_IDENTITY_HEADERS.authTime)).toBeNull()
+    expect(out.get(KIDS_IDENTITY_HEADERS.sessionId)).toBeNull()
     expect(out.get('x-auth-user-email')).toBeNull()
     expect(out.get('x-auth-user-name')).toBeNull()
     expect(out.get('x-auth-profile-name')).toBe('Ana')
@@ -206,6 +206,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
       headers: {
         [KIDS_IDENTITY_HEADERS.context]: 'parent',
         [KIDS_IDENTITY_HEADERS.authTime]: String(Math.floor(Date.now() / 1000)),
+        [KIDS_IDENTITY_HEADERS.sessionId]: parent.sessionId,
       },
     })
     ctx.route = {
@@ -225,6 +226,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
     await stage.run(ctx)
     expect(ctx.upstreamHeaders.get(KIDS_IDENTITY_HEADERS.context)).toBeNull()
     expect(ctx.upstreamHeaders.get(KIDS_IDENTITY_HEADERS.authTime)).toBeNull()
+    expect(ctx.upstreamHeaders.get(KIDS_IDENTITY_HEADERS.sessionId)).toBeNull()
   })
 })
 

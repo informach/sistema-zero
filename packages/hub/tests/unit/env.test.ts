@@ -20,4 +20,9 @@ describe('env', () => {
     const env = loadEnv(validEnv)
     expect(showcaseWallChannelSlug(env)).toBe('parede')
   })
+
+  test('a lista SHOWCASE_WALL_SLUGS saiu: o destino é a marca do mural (lote 17)', () => {
+    const env = loadEnv({ ...validEnv, SHOWCASE_WALL_SLUGS: 'outro-mural' })
+    expect('SHOWCASE_WALL_SLUGS' in env).toBe(false)
+  })
 })

@@ -1,12 +1,36 @@
 import * as P from '@sistemazero/core/pensa'
+import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, or, sql } from 'drizzle-orm'
-import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
+import { DemoPrivatePendingError } from '../../../domain/activity-demos/private-errors'
+import { deterministicSourceId } from '../../../domain/gamification/source-id'
+import type {
+  UserDataPurgePreflightRepository,
+  UserDataPurgeRepository,
+} from '../../../domain/ports/user-data-purge-repository.port'
+import { eraseActivityDemoLedgersOn } from './activity-demo-erasure'
+import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.repository'
+import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
+import {
+  assertLegacyConversationPurgeAllowed,
+  withLegacyConversationMutation,
+} from './conversation-source-control'
 import type { Database } from './db'
+import {
+  assertLegacyCreationErasureOwnerLimit,
+  eraseAccountCreationsOn,
+  readLegacyCreationOwners,
+} from './legacy-creation-erasure'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import {
   accountDeletionFences,
+  activityAssessmentGrades,
+  activityAssessmentPlans,
+  activityGuardianDemoRevisions,
+  activityGuardianDemos,
+  adultCourseHomeIdeas,
+  adultCourseNextSteps,
   adultJourneyGrants,
   adultJourneyReached,
   adultProfiles,
@@ -20,27 +44,43 @@ import {
   coinEvents,
   courseRatings,
   creationCleanupJobs,
+  creationExports,
   creationInventoryFloors,
   creations,
   creatorJourneyCourseGrants,
   entitlements,
   galleryCopyAttempts,
   gamificationProfiles,
+  guardianCreationDrops,
   kidsJourneyEarned,
   kidsJourneyPreparationOwners,
   leagueMembership,
+  learnerBandSnapshots,
+  learnerLegacyJourneyCapabilities,
+  learnerRetainedCapabilities,
   learningAttempts,
+  learningLessonSubjects,
+  learningPreferences,
+  learningSavedCourses,
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
+  lessonLearnerDrawings,
+  lessonLearnerInvestigations,
+  lessonLearnerNotes,
+  lessonMaterialDownloads,
   lessonNavigation,
   lessonProgress,
   lessonSectionProgress,
   masterySubmissions,
   missionClaims,
   moradaHouses,
+  muralRequests,
+  parentControls,
   parentReportPrefs,
   parentReportsSent,
+  pedagogicalCreationEvents,
+  pensaBoards,
   pensaExecutionEvents,
   pensaOperations,
   pensaProjectMembers,
@@ -50,6 +90,8 @@ import {
   pintaCausalObjects,
   pintaCausalUnits,
   privateNarrations,
+  profileMergeRows,
+  profileMergeRuns,
   profilePreferences,
   quizAttempts,
   renewalRemindersSent,
@@ -59,24 +101,74 @@ import {
   studioBlockGrants,
   studioBuilderJobs,
   studioBuilderProjectDeletions,
+  studioGameMarks,
   studioLessonBindings,
   studioSealedHeads,
   studioSealedObjects,
+  studioStudentTestRuns,
   studioSubmissions,
   teacherBroadcastRecipients,
   teacherThreads,
+  usageTimeClocks,
+  usageTimeDays,
   userBadges,
   xpEvents,
   zappyConversations,
 } from './schema'
 
 /**
+ * Os donos da purga: a conta, a lista do Auth e todo dono de linha V1 da conta, em minúsculas e
+ * ordenados. Lote V3b: a mesma leitura na purga e na conferência prévia.
+ */
+export async function readLegacyPurgeOwnersOn(
+  tx: Pick<Database, 'execute'>,
+  accountId: string,
+  userIds: readonly string[],
+) {
+  return [
+    ...new Set(
+      [accountId, ...userIds, ...(await readLegacyCreationOwners(tx, accountId))].map((ownerId) =>
+        ownerId.toLowerCase(),
+      ),
+    ),
+  ].sort()
+}
+
+/**
  * Purga os dados do aluno numa única transação. Cobre as tabelas keyadas em
  * `user_id` (e as que também têm `account_id`, p/ os dados kids dos perfis sob a
  * conta). `processed_webhooks` e o CONTEÚDO (cursos/aulas/blocos) NÃO são tocados.
  */
-export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
+export class DrizzleUserDataPurgeRepository
+  implements UserDataPurgeRepository, UserDataPurgePreflightRepository
+{
   constructor(private readonly db: Database) {}
+
+  /**
+   * Virada, lote V3b: as recusas determinísticas da purga, na mesma ordem e pelas mesmas funções,
+   * numa transação só de leitura e sem trava (nada é gravado, nada é bloqueado):
+   * 1. perfil canônico na conta (`ACCOUNT_REMOVAL_REQUIRED`, 409);
+   * 2. donos demais para a intenção das criações (o mesmo erro sem código da purga, 500);
+   * 3. a fonte de recados fora do `legacy` (`CONVERSATION_SOURCE_UNAVAILABLE`, 503): espelha o
+   *    gatilho SQL `guard_legacy_conversation_source`, que recusa o DELETE de `teacher_threads`
+   *    (a paridade está em `tests/db/user-data-purge-preflight.test.ts`).
+   * Os perfis vêm do Auth (a lista que o `prepare` capturaria), como na purga.
+   * Uma mudança entre esta conferência e a purga (uma criança que grava no caminho nativo e ganha
+   * a linha canônica) ainda é recusada pela própria purga.
+   */
+  async preflightForUser({ userIds, accountId }: { userIds: string[]; accountId: string }) {
+    if (userIds.length === 0) return
+    await this.db.transaction(
+      async (tx) => {
+        await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
+        const owners = await readLegacyPurgeOwnersOn(tx, accountId, userIds)
+        await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, owners)
+        assertLegacyCreationErasureOwnerLimit(accountId, owners)
+        await assertLegacyConversationPurgeAllowed(tx)
+      },
+      { accessMode: 'read only' },
+    )
+  }
 
   async isFenced(accountId: string): Promise<boolean> {
     const [fence] = await this.db
@@ -103,7 +195,9 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
   }): Promise<void> {
     userIds = [...userIds]
     if (userIds.length === 0) return
-    await this.db.transaction(async (tx) => {
+    const privateObjects = new DrizzleActivityDemoPrivateRepository(this.db)
+    const operationId = deterministicSourceId('63a61a86-8774-4bcd-8657-aea8b54adc19', accountId)
+    const privatePending = await withLegacyConversationMutation(this.db, async (tx) => {
       const readScope = () =>
         tx
           .select({ id: pensaProjects.id })
@@ -156,6 +250,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         )
         await lockPensaAccount(tx, payerId)
       }
+      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
       if (
         (await readScope()).some((p) => !projectIds.includes(p.id)) ||
         (await readPayers()).some((p) => !lockedAccounts.includes(p.accountId))
@@ -167,6 +262,56 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         .insert(accountDeletionFences)
         .values({ accountId, createdAt: cleanup.createdAt })
         .onConflictDoNothing()
+      // Keep the capture-table fence first, then drain all target owners before checking
+      // canonical scope again. A materialization may have committed while this purge waited.
+      // Virada, lote V2: a ordem única das criações (conta → perfil → quota), a mesma do
+      // apagamento de um sujeito que a purga chama abaixo: todos os `learner-profile` antes de
+      // qualquer `creation-quota` (nunca o perfil depois da quota). Os donos: a conta (o
+      // apagamento trata o id dela também como o perfil-padrão legado), a lista do Auth e todo
+      // dono de linha V1 da conta que a lista não trouxe (os DELETEs por `account_id` abaixo levam
+      // as linhas dele, então ele também ganha o apagamento e a retirada das pastas). Em
+      // minúsculas, como as chaves das travas do apagamento de um sujeito.
+      const readOwners = () => readLegacyPurgeOwnersOn(tx, accountId, userIds)
+      const owners = await readOwners()
+      for (const ownerId of owners) {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${ownerId}`}, 0))`,
+        )
+      }
+      for (const ownerId of owners) {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
+        )
+      }
+      // Um dono novo gravou enquanto a purga esperava as travas: recomeça com ele na lista.
+      if ((await readOwners()).some((ownerId) => !owners.includes(ownerId)))
+        throw new Error('Creation owners changed during purge; retry the transaction')
+      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, owners)
+      const privateBudget = async () => {
+        await tx.execute(sql`select set_config('statement_timeout','30000ms',true)`)
+      }
+      const previousPrivate = await privateObjects.readOperation(tx, operationId, privateBudget)
+      if (previousPrivate?.state === 'private_pending') return true
+      const privateOperation = await privateObjects.retireInTransaction(
+        tx,
+        {
+          operationId,
+          accountId,
+          kind: 'legacy_account',
+          requestHash: sha256Hex(
+            JSON.stringify({ accountId, purpose: 'legacy_account_private_removal_v1' }),
+          ),
+        },
+        privateBudget,
+      )
+      // Virada, lote V2: as criações nos dois armazenamentos, em qualquer modo da fonte. A
+      // intenção da purga (V1 fora do `legacy`), a cerca de cada perfil e o apagamento de cada
+      // sujeito (o adulto e cada perfil), com o recibo e a retirada dos prefixos V1 e canônicos.
+      await eraseAccountCreationsOn(
+        tx,
+        { operationId, accountId, userIds: owners, now: cleanup.createdAt },
+        privateBudget,
+      )
       if (projectIds.length)
         await tx
           .select({ id: pensaProjects.id })
@@ -223,14 +368,6 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
             inArray(teacherBroadcastRecipients.profileId, userIds),
           ),
         )
-      // Usa o mesmo lock das reservas/commits, em ordem estável para evitar
-      // deadlock entre duas purgas. Assim uma operação que já começou termina
-      // antes do DELETE; as seguintes só prosseguem depois de enxergar a cerca.
-      for (const ownerId of [...userIds].sort()) {
-        await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
-        )
-      }
       // Same account -> owner -> gamification order as award; drain an in-flight
       // reward before erasing its ledger. Future deliveries observe the fence.
       for (const ownerId of [...userIds].sort()) {
@@ -263,17 +400,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           createdAt: cleanup.createdAt,
           updatedAt: cleanup.createdAt,
         })
-        .onConflictDoUpdate({
-          target: creationCleanupJobs.accountId,
-          set: {
-            prefixes: cleanup.prefixes,
-            userIds,
-            completedAt: null,
-            lockedAt: null,
-            lastError: null,
-            updatedAt: cleanup.createdAt,
-          },
-        })
+        .onConflictDoNothing({ target: creationCleanupJobs.accountId })
       // `renewal_reminders_sent` referencia a matrícula sem FK. Capture os ids
       // ANTES de apagá-las para não deixar rastros do vencimento de uma conta excluída.
       const ownedEntitlements = await tx
@@ -325,6 +452,55 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       await tx.delete(entitlements).where(inArray(entitlements.userId, userIds))
       await tx.delete(lessonCompletions).where(inArray(lessonCompletions.userId, userIds))
       await tx.delete(lessonProgress).where(inArray(lessonProgress.userId, userIds))
+      // O que a criança escreveu ou falou na aula (a reflexão, a previsão e o "aprendi").
+      await tx.delete(lessonLearnerNotes).where(inArray(lessonLearnerNotes.profileId, userIds))
+      // Os pedidos do Mural do Explorador para um adulto.
+      await tx.delete(muralRequests).where(inArray(muralRequests.profileId, userIds))
+      // As imagens que a criança baixou das criações (só o formato e a data).
+      await tx.delete(creationExports).where(inArray(creationExports.profileId, userIds))
+      // O desenho como resposta na aula (a linha; o arquivo sai com `creations/<perfil>/`).
+      await tx
+        .delete(lessonLearnerDrawings)
+        .where(inArray(lessonLearnerDrawings.profileId, userIds))
+      // O diário de testes do Inventor (o caso, a hipótese e o resultado de cada teste).
+      await tx
+        .delete(lessonLearnerInvestigations)
+        .where(inArray(lessonLearnerInvestigations.profileId, userIds))
+      // Os arquivos que o responsável mandou para a criança (a linha; o arquivo sai com
+      // `creations/<perfil>/`) e os que esta conta mandou como responsável.
+      await tx
+        .delete(guardianCreationDrops)
+        .where(
+          or(
+            inArray(guardianCreationDrops.profileId, userIds),
+            eq(guardianCreationDrops.createdBy, accountId),
+          ),
+        )
+      // As marcas dos jogos do Estúdio das crianças da conta e os nomes novos que esta conta pediu
+      // como responsável (o nome é autoria do adulto).
+      await tx
+        .delete(studioGameMarks)
+        .where(
+          or(inArray(studioGameMarks.profileId, userIds), eq(studioGameMarks.createdBy, accountId)),
+        )
+      // A nota do item c da 2ª fase da OBMEP: a das crianças da conta e a que esta conta deu como
+      // responsável (a nota é autoria do adulto).
+      await tx
+        .delete(activityAssessmentGrades)
+        .where(
+          or(
+            inArray(activityAssessmentGrades.profileId, userIds),
+            eq(activityAssessmentGrades.gradedBy, accountId),
+          ),
+        )
+      // O plano da prova do Arquiteto das crianças da conta (a FK também o levaria com a tentativa).
+      await tx
+        .delete(activityAssessmentPlans)
+        .where(inArray(activityAssessmentPlans.profileId, userIds))
+      // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
+      await tx
+        .delete(lessonMaterialDownloads)
+        .where(inArray(lessonMaterialDownloads.userId, userIds))
       await tx.delete(quizAttempts).where(inArray(quizAttempts.userId, userIds))
       await tx.delete(courseRatings).where(inArray(courseRatings.userId, userIds))
       // Grants have no account column or cascading profile FK. Resolve ownership
@@ -381,6 +557,14 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
             eq(kidsJourneyEarned.accountId, accountId),
           ),
         )
+      // Trilhas por faixa (T4): o retrato da faixa de cada perfil da conta.
+      await tx.delete(learnerBandSnapshots).where(inArray(learnerBandSnapshots.profileId, userIds))
+      await tx
+        .delete(learnerRetainedCapabilities)
+        .where(inArray(learnerRetainedCapabilities.profileId, userIds))
+      await tx
+        .delete(learnerLegacyJourneyCapabilities)
+        .where(inArray(learnerLegacyJourneyCapabilities.profileId, userIds))
       await tx.delete(userBadges).where(inArray(userBadges.userId, userIds))
       await tx.delete(coinEvents).where(inArray(coinEvents.userId, userIds))
       await tx.delete(avatarInventory).where(inArray(avatarInventory.userId, userIds))
@@ -398,6 +582,69 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           or(
             inArray(profilePreferences.userId, userIds),
             eq(profilePreferences.accountId, accountId),
+          ),
+        )
+      // This legacy path has already refused every canonical child. Never infer child settings
+      // from the historical creator account; only the explicit adult namespace belongs here.
+      await tx
+        .delete(learningPreferences)
+        .where(
+          and(
+            eq(learningPreferences.subjectKind, 'adult_account'),
+            eq(learningPreferences.subjectId, accountId),
+          ),
+        )
+      await tx
+        .delete(pensaBoards)
+        .where(
+          and(eq(pensaBoards.subjectKind, 'adult_account'), eq(pensaBoards.subjectId, accountId)),
+        )
+      // Metadata follows its explicit namespace; an equal UUID never classifies a child as adult.
+      await tx
+        .delete(pedagogicalCreationEvents)
+        .where(
+          and(
+            eq(pedagogicalCreationEvents.subjectKind, 'adult_account'),
+            eq(pedagogicalCreationEvents.subjectId, accountId),
+          ),
+        )
+      await tx
+        .delete(studioStudentTestRuns)
+        .where(
+          and(
+            eq(studioStudentTestRuns.subjectKind, 'adult_account'),
+            eq(studioStudentTestRuns.subjectId, accountId),
+          ),
+        )
+      // "Minha lista" (Família 1.8): só o namespace adulto explícito, como as preferências.
+      await tx
+        .delete(learningSavedCourses)
+        .where(
+          and(
+            eq(learningSavedCourses.subjectKind, 'adult_account'),
+            eq(learningSavedCourses.subjectId, accountId),
+          ),
+        )
+      // O próximo passo do adulto (Realizador, 12/12/2026): a frase de retomada de cada curso.
+      await tx.delete(adultCourseNextSteps).where(eq(adultCourseNextSteps.accountId, accountId))
+      // A ideia para casa de cada curso (Mesa da família, lote 4, 16/12/2026).
+      await tx.delete(adultCourseHomeIdeas).where(eq(adultCourseHomeIdeas.accountId, accountId))
+      // "Experimentar como adulto": a demonstração é só desta conta (as revisões antes, pela FK).
+      await eraseActivityDemoLedgersOn(tx, accountId, privateBudget)
+      const demoIds = tx
+        .select({ id: activityGuardianDemos.id })
+        .from(activityGuardianDemos)
+        .where(eq(activityGuardianDemos.accountId, accountId))
+      await tx
+        .delete(activityGuardianDemoRevisions)
+        .where(inArray(activityGuardianDemoRevisions.demoId, demoIds))
+      await tx.delete(activityGuardianDemos).where(eq(activityGuardianDemos.accountId, accountId))
+      await tx
+        .delete(learningLessonSubjects)
+        .where(
+          and(
+            eq(learningLessonSubjects.subjectKind, 'adult_account'),
+            eq(learningLessonSubjects.subjectId, accountId),
           ),
         )
       const pensaStore = new DrizzlePensaProjectRepository(this.db, () => cleanup.createdAt)
@@ -550,6 +797,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       // Índice das criações "guardadas na conta" (Estúdio Completo/Pinta). ⚠️ Só o
       // ÍNDICE: os blobs no R2 UGC ficam para o job durável acima (a chave leva o
       // perfil no prefixo, `creations/<perfil>/…`, então dá para varrer por prefixo).
+      // Fora do `legacy`, estes DELETEs V1 passam pela intenção da purga (lote V2).
       await tx
         .delete(creations)
         .where(or(inArray(creations.userId, userIds), eq(creations.accountId, accountId)))
@@ -602,6 +850,35 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       await tx.delete(pensaProviderUsage).where(eq(pensaProviderUsage.accountId, accountId))
       await tx.delete(parentReportsSent).where(eq(parentReportsSent.accountId, accountId))
       await tx.delete(parentReportPrefs).where(eq(parentReportPrefs.accountId, accountId))
+      // Famílias e Escolas: as chaves dos pais (lote 2) e o tempo de uso (lote 4), por conta e
+      // por perfil (o perfil-padrão das contas antigas tem o id da própria conta).
+      await tx.delete(parentControls).where(inArray(parentControls.userId, userIds))
+      await tx
+        .delete(usageTimeDays)
+        .where(or(eq(usageTimeDays.accountId, accountId), inArray(usageTimeDays.userId, userIds)))
+      await tx
+        .delete(usageTimeClocks)
+        .where(
+          or(eq(usageTimeClocks.accountId, accountId), inArray(usageTimeClocks.userId, userIds)),
+        )
+      // Lote M: o livro da junção do perfil da escola (as linhas inteiras dos dois perfis) sai com
+      // qualquer perfil da conta, as linhas antes da junção (FK restrita). A junção só acontece com
+      // perfis canônicos, que esta purga recusa acima; fica aqui para nenhum caminho deixar o livro.
+      const merged = or(
+        inArray(profileMergeRuns.sourceProfileId, userIds),
+        inArray(profileMergeRuns.targetProfileId, userIds),
+      )
+      await tx
+        .delete(profileMergeRows)
+        .where(
+          inArray(
+            profileMergeRows.runId,
+            tx.select({ runId: profileMergeRuns.runId }).from(profileMergeRuns).where(merged),
+          ),
+        )
+      await tx.delete(profileMergeRuns).where(merged)
+      return privateOperation.state === 'private_pending'
     })
+    if (privatePending) throw new DemoPrivatePendingError()
   }
 }

@@ -1,0 +1,1395 @@
+[
+  {
+    "id": "composicao-de-figuras-1",
+    "version": 1,
+    "title": "Peças que formam figuras",
+    "skillId": "composicao-de-figuras",
+    "objective": "Montar figuras conhecidas com peças e contar quantas peças são necessárias.",
+    "introduction": "Figuras podem ser montadas com peças menores, como um quebra-cabeça. Dois triângulos iguais podem formar um quadrado; quatro quadradinhos formam um quadrado maior.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "composicao-de-figuras-1-1",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Quantos quadradinhos iguais são necessários para montar um quadrado com 3 quadradinhos de lado?",
+        "explanation": "3 fileiras de 3: 3 × 3 = 9.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Figuras podem ser montadas com peças menores, como um quebra-cabeça.",
+          "Veja como se resolve. 3 fileiras de 3: 3 × 3 = 9."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 seria 2 fileiras de 3; um quadrado de lado 3 tem 3 fileiras."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-1-2",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Um quadrado de papel é cortado ao meio pela diagonal. Que figuras aparecem?",
+        "explanation": "O corte de canto a canto forma dois triângulos do mesmo tamanho.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Figuras podem ser montadas com peças menores, como um quebra-cabeça.",
+          "Veja como se resolve. O corte de canto a canto forma dois triângulos do mesmo tamanho."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Dois retângulos iguais", "Dois triângulos iguais", "Dois quadrados menores"],
+        "answer": "Dois triângulos iguais",
+        "misconceptions": {
+          "Dois retângulos iguais": "Retângulos aparecem com um corte reto de um lado ao lado oposto. O corte de canto a canto forma dois triângulos do mesmo tamanho.",
+          "Dois quadrados menores": "Quadrados menores aparecem com dois cortes, um em cada direção. O corte de canto a canto forma dois triângulos do mesmo tamanho."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-1-3",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Com 2 triângulos iguais forma-se 1 quadrado. Quantos triângulos iguais são necessários para formar 5 quadrados iguais a esse?",
+        "explanation": "5 quadrados × 2 triângulos = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Figuras podem ser montadas com peças menores, como um quebra-cabeça.",
+          "Veja como se resolve. 5 quadrados × 2 triângulos = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Somou 5 com 2; cada quadrado precisa de 2 triângulos."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-1-4",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Um retângulo tem 2 quadradinhos de altura e 4 de comprimento. Quantos quadradinhos ele tem?",
+        "explanation": "2 fileiras de 4: 8 quadradinhos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Figuras podem ser montadas com peças menores, como um quebra-cabeça.",
+          "Veja como se resolve. 2 fileiras de 4: 8 quadradinhos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "6", "16"],
+        "answer": "8",
+        "misconceptions": {
+          "6": "6 soma 2 com 4; são 2 fileiras de 4. 2 fileiras de 4: 8 quadradinhos.",
+          "16": "16 seria um quadrado de 4 por 4. 2 fileiras de 4: 8 quadradinhos."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-1-5",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Uma peça em forma de L é feita com 3 quadradinhos. Quantas peças em L são necessárias para cobrir um retângulo de 3 por 4, com 12 quadradinhos, sem sobrar nem faltar?",
+        "explanation": "12 ÷ 3 = 4 peças.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Figuras podem ser montadas com peças menores, como um quebra-cabeça.",
+          "Veja como se resolve. 12 ÷ 3 = 4 peças."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o tamanho de cada peça; 12 ÷ 3 dá 4 peças."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-1-6",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Duas peças iguais em forma de L, cada uma com 3 quadradinhos, podem ser encaixadas para formar:",
+        "explanation": "Dois L de 3 quadradinhos somam 6 quadradinhos e encaixam num retângulo de 2 por 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Figuras podem ser montadas com peças menores, como um quebra-cabeça.",
+          "Veja como se resolve. Dois L de 3 quadradinhos somam 6 quadradinhos e encaixam num retângulo de 2 por 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Um quadrado de 3 por 3", "Um retângulo de 2 por 3", "Um quadrado de 2 por 2"],
+        "answer": "Um retângulo de 2 por 3",
+        "misconceptions": {
+          "Um quadrado de 2 por 2": "Um quadrado de 2 por 2 tem só 4 quadradinhos, e as peças somam 6. Dois L de 3 quadradinhos somam 6 quadradinhos e encaixam num retângulo de 2 por 3.",
+          "Um quadrado de 3 por 3": "Um quadrado de 3 por 3 tem 9 quadradinhos. Dois L de 3 quadradinhos somam 6 quadradinhos e encaixam num retângulo de 2 por 3."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-1-7",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Um quadrado grande é montado com 4 quadrados médios. Cada quadrado médio é montado com 4 quadradinhos. Quantos quadradinhos tem o quadrado grande?",
+        "explanation": "4 × 4 = 16.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Figuras podem ser montadas com peças menores, como um quebra-cabeça.",
+          "Veja como se resolve. 4 × 4 = 16."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Somou 4 com 4; cada um dos 4 médios tem 4 quadradinhos."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-1-8",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Para formar um hexágono com triângulos iguais, encostando todos num ponto central, são necessários:",
+        "explanation": "O hexágono tem 6 lados; um triângulo para cada lado, todos com um vértice no centro.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Figuras podem ser montadas com peças menores, como um quebra-cabeça.",
+          "Veja como se resolve. O hexágono tem 6 lados; um triângulo para cada lado, todos com um vértice no centro."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6 triângulos", "4 triângulos", "8 triângulos"],
+        "answer": "6 triângulos",
+        "misconceptions": {
+          "4 triângulos": "4 triângulos em volta de um ponto formam um quadrado. O hexágono tem 6 lados; um triângulo para cada lado, todos com um vértice no centro.",
+          "8 triângulos": "8 triângulos formariam uma figura de 8 lados. O hexágono tem 6 lados; um triângulo para cada lado, todos com um vértice no centro."
+        }
+      }
+    ]
+  },
+  {
+    "id": "composicao-de-figuras-2",
+    "version": 1,
+    "title": "O contorno da figura",
+    "skillId": "composicao-de-figuras",
+    "objective": "Contar o contorno de figuras montadas com quadradinhos e ver que juntar peças esconde lados.",
+    "introduction": "O contorno é a linha que dá a volta na figura. Quando dois quadradinhos se encostam, os lados encostados somem do contorno. Por isso figuras com a mesma quantidade de peças podem ter contornos diferentes.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["composicao-de-figuras-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "composicao-de-figuras-2-1",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Um quadradinho tem 4 lados de 1 centímetro. Dois quadradinhos encostados lado a lado formam um retângulo. Qual é o contorno desse retângulo, em centímetros?",
+        "explanation": "8 lados ao todo, menos os 2 lados encostados: 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O contorno é a linha que dá a volta na figura.",
+          "Veja como se resolve. 8 lados ao todo, menos os 2 lados encostados: 6."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Os 2 lados encostados ficam dentro da figura e não contam no contorno."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-2-2",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Três quadradinhos de lado 1 em fila formam um retângulo. Qual é o seu contorno?",
+        "explanation": "12 lados ao todo, menos 4 lados encostados (2 encontros × 2): 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O contorno é a linha que dá a volta na figura.",
+          "Veja como se resolve. 12 lados ao todo, menos 4 lados encostados (2 encontros × 2): 8."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "12", "6"],
+        "answer": "8",
+        "misconceptions": {
+          "6": "6 é o contorno de 2 quadradinhos. 12 lados ao todo, menos 4 lados encostados (2 encontros × 2): 8.",
+          "12": "12 conta os lados escondidos entre os quadradinhos. 12 lados ao todo, menos 4 lados encostados (2 encontros × 2): 8."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-2-3",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Quatro quadradinhos de lado 1 formam um quadrado de 2 por 2. Qual é o contorno desse quadrado?",
+        "explanation": "Cada lado do quadrado grande mede 2: 4 × 2 = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O contorno é a linha que dá a volta na figura.",
+          "Veja como se resolve. Cada lado do quadrado grande mede 2: 4 × 2 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "16 conta todos os lados dos quadradinhos, inclusive os de dentro."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-2-4",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Quatro quadradinhos de lado 1 podem formar um quadrado de 2 por 2 ou uma fila de 4. Qual figura tem o contorno maior?",
+        "explanation": "Na fila há 3 encontros (6 lados escondidos): 16 − 6 = 10. No quadrado há 4 encontros: 16 − 8 = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O contorno é a linha que dá a volta na figura.",
+          "Veja como se resolve. Na fila há 3 encontros (6 lados escondidos): 16 − 6 = 10. No quadrado há 4 encontros: 16 − 8 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "O quadrado de 2 por 2, com contorno 8",
+          "A fila de 4, com contorno 10",
+          "As duas têm o mesmo contorno"
+        ],
+        "answer": "A fila de 4, com contorno 10",
+        "misconceptions": {
+          "O quadrado de 2 por 2, com contorno 8": "O quadrado tem mais lados escondidos, então o contorno é menor. Na fila há 3 encontros (6 lados escondidos): 16 − 6 = 10. No quadrado há 4 encontros: 16 − 8 = 8.",
+          "As duas têm o mesmo contorno": "Mesma quantidade de peças não garante o mesmo contorno. Na fila há 3 encontros (6 lados escondidos): 16 − 6 = 10. No quadrado há 4 encontros: 16 − 8 = 8."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-2-5",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Uma figura em forma de L é feita com 3 quadradinhos de lado 1. Qual é o seu contorno?",
+        "explanation": "12 lados menos 4 escondidos em 2 encontros: 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O contorno é a linha que dá a volta na figura.",
+          "Veja como se resolve. 12 lados menos 4 escondidos em 2 encontros: 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Faltou tirar os lados encostados entre os quadradinhos."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-2-6",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Ao encostar um quadradinho a mais numa figura, encostando por um único lado, o contorno:",
+        "explanation": "O novo quadradinho traz 4 lados, mas 1 dele e 1 da figura ficam escondidos: 4 − 2 = 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O contorno é a linha que dá a volta na figura.",
+          "Veja como se resolve. O novo quadradinho traz 4 lados, mas 1 dele e 1 da figura ficam escondidos: 4 − 2 = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Não muda", "Aumenta 4", "Aumenta 2"],
+        "answer": "Aumenta 2",
+        "misconceptions": {
+          "Aumenta 4": "4 seria se nenhum lado ficasse escondido. O novo quadradinho traz 4 lados, mas 1 dele e 1 da figura ficam escondidos: 4 − 2 = 2.",
+          "Não muda": "O novo quadradinho traz 3 lados novos e esconde 1 antigo. O novo quadradinho traz 4 lados, mas 1 dele e 1 da figura ficam escondidos: 4 − 2 = 2."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-2-7",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Um retângulo de 2 por 5 quadradinhos de lado 1 é montado. Qual é o contorno?",
+        "explanation": "2 + 5 + 2 + 5 = 14.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O contorno é a linha que dá a volta na figura.",
+          "Veja como se resolve. 2 + 5 + 2 + 5 = 14."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 é o número de quadradinhos, não o contorno."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-2-8",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Duas figuras têm 6 quadradinhos cada. Uma é um retângulo de 2 por 3 e a outra é uma fila de 6. Os contornos são:",
+        "explanation": "Retângulo 2 por 3: 2 + 3 + 2 + 3 = 10. Fila de 6: 1 + 6 + 1 + 6 = 14.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O contorno é a linha que dá a volta na figura.",
+          "Veja como se resolve. Retângulo 2 por 3: 2 + 3 + 2 + 3 = 10. Fila de 6: 1 + 6 + 1 + 6 = 14."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["10 e 14", "12 e 14", "10 e 10"],
+        "answer": "10 e 14",
+        "misconceptions": {
+          "10 e 10": "A fila é mais comprida e mostra mais lados. Retângulo 2 por 3: 2 + 3 + 2 + 3 = 10. Fila de 6: 1 + 6 + 1 + 6 = 14.",
+          "12 e 14": "O retângulo de 2 por 3 tem contorno 10. Retângulo 2 por 3: 2 + 3 + 2 + 3 = 10. Fila de 6: 1 + 6 + 1 + 6 = 14."
+        }
+      }
+    ]
+  },
+  {
+    "id": "composicao-de-figuras-3",
+    "version": 2,
+    "title": "Dobrar, cortar e abrir",
+    "skillId": "composicao-de-figuras",
+    "objective": "Prever o que acontece ao dobrar um papel, cortar e abrir, e reconhecer partes iguais.",
+    "introduction": "Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada. Depois de uma dobra ao meio, aparecem dois furos separados, um de cada lado da dobra. Um recorte na própria dobra pode abrir um único buraco ao desdobrar.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["composicao-de-figuras-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "composicao-de-figuras-3-1",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:dobrar",
+        "prompt": "Uma folha é dobrada ao meio uma vez. Quantas camadas de papel ficam sobrepostas?",
+        "explanation": "Uma dobra ao meio junta duas metades.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
+          "Veja como se resolve. Uma dobra ao meio junta duas metades."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1", "2", "4"],
+        "answer": "2",
+        "misconceptions": {
+          "1": "Antes de dobrar havia 1 camada. Uma dobra ao meio junta duas metades.",
+          "4": "4 camadas aparecem com duas dobras. Uma dobra ao meio junta duas metades."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-3-2",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:dobrar",
+        "prompt": "Uma folha é dobrada ao meio duas vezes. Um furo pequeno, sem tocar nas dobras nem nas bordas, atravessa todas as camadas. Quantos furos separados aparecem ao abrir a folha?",
+        "explanation": "Duas dobras dão 4 camadas; o furo atravessa as 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
+          "Veja como se resolve. Duas dobras dão 4 camadas; o furo atravessa as 4."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 furos seriam com uma dobra só."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-3-3",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:dobrar",
+        "prompt": "Uma folha é dobrada ao meio e um pedaço é cortado bem no meio da dobra. Ao abrir, o buraco fica:",
+        "explanation": "O meio da dobra é o meio da folha aberta; o corte abre ali um buraco com os dois lados iguais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
+          "Veja como se resolve. O meio da dobra é o meio da folha aberta; o corte abre ali um buraco com os dois lados iguais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Só em uma das metades", "Em um dos cantos da folha", "Bem no meio da folha"],
+        "answer": "Bem no meio da folha",
+        "misconceptions": {
+          "Em um dos cantos da folha": "O pedaço cortado estava na dobra, que é o meio da folha aberta, não num canto. O meio da dobra é o meio da folha aberta; o corte abre ali um buraco com os dois lados iguais.",
+          "Só em uma das metades": "O corte atravessou as duas camadas juntas, então o buraco pega as duas metades. O meio da dobra é o meio da folha aberta; o corte abre ali um buraco com os dois lados iguais."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-3-4",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:dobrar",
+        "prompt": "Uma tira de papel é dobrada ao meio 3 vezes. Quantas partes iguais aparecem ao abrir, contando as marcas das dobras?",
+        "explanation": "Cada dobra dobra o número de partes: 2, 4, 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
+          "Veja como se resolve. Cada dobra dobra o número de partes: 2, 4, 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 soma 2 três vezes, mas cada dobra dobra a quantidade."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-3-5",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:dobrar",
+        "prompt": "Um quadrado de papel é dobrado ao meio de modo que as duas metades fiquem exatamente uma sobre a outra. De quantos jeitos diferentes dá para fazer isso?",
+        "explanation": "O quadrado tem 4 linhas de simetria: duas dobras pelo meio dos lados e duas pelas diagonais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
+          "Veja como se resolve. O quadrado tem 4 linhas de simetria: duas dobras pelo meio dos lados e duas pelas diagonais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "4: dois pelo meio dos lados e dois na diagonal",
+          "3: dois pelo meio dos lados e um na diagonal",
+          "2: só pelo meio dos lados"
+        ],
+        "answer": "4: dois pelo meio dos lados e dois na diagonal",
+        "misconceptions": {
+          "3: dois pelo meio dos lados e um na diagonal": "As duas diagonais funcionam, cada uma ligando dois cantos opostos. O quadrado tem 4 linhas de simetria: duas dobras pelo meio dos lados e duas pelas diagonais.",
+          "2: só pelo meio dos lados": "As diagonais também juntam as metades certinhas. O quadrado tem 4 linhas de simetria: duas dobras pelo meio dos lados e duas pelas diagonais."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-3-6",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:dobrar",
+        "prompt": "Um retângulo de papel tem 8 centímetros de comprimento. Ele é dobrado ao meio de modo que o comprimento fique pela metade, e depois é dobrado de novo do mesmo jeito. Quantos centímetros de comprimento tem o papel dobrado?",
+        "explanation": "8 → 4 → 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
+          "Veja como se resolve. 8 → 4 → 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é depois da primeira dobra; houve uma segunda."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-3-7",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:dobrar",
+        "prompt": "Uma folha é dobrada ao meio e recorta-se meio coração na dobra. Ao abrir, aparece:",
+        "explanation": "Ao abrir, aparece um coração inteiro, com os dois lados iguais: a dobra vira o eixo de simetria do coração.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
+          "Veja como se resolve. Ao abrir, aparece um coração inteiro, com os dois lados iguais: a dobra vira o eixo de simetria do coração."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Dois meios corações separados", "Um coração inteiro", "Meio coração"],
+        "answer": "Um coração inteiro",
+        "misconceptions": {
+          "Dois meios corações separados": "As duas metades estão ligadas pela dobra. Ao abrir, aparece um coração inteiro, com os dois lados iguais: a dobra vira o eixo de simetria do coração.",
+          "Meio coração": "Cada camada recebeu o corte; ao abrir, as metades se juntam. Ao abrir, aparece um coração inteiro, com os dois lados iguais: a dobra vira o eixo de simetria do coração."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-3-8",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:dobrar",
+        "prompt": "Um quadrado de papel é dobrado ao meio pela diagonal. Que figura aparece?",
+        "explanation": "A dobra pela diagonal junta dois triângulos iguais em um só: aparece um triângulo com dois lados iguais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
+          "Veja como se resolve. A dobra pela diagonal junta dois triângulos iguais em um só: aparece um triângulo com dois lados iguais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Um triângulo", "Um quadrado menor", "Um retângulo"],
+        "answer": "Um triângulo",
+        "misconceptions": {
+          "Um retângulo": "Um retângulo aparece dobrando pelo meio de um lado. A dobra pela diagonal junta dois triângulos iguais em um só: aparece um triângulo com dois lados iguais.",
+          "Um quadrado menor": "Um quadrado menor aparece com duas dobras pelo meio dos lados. A dobra pela diagonal junta dois triângulos iguais em um só: aparece um triângulo com dois lados iguais."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-3-9",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para decidir se uma região pode ser coberta com peças iguais.",
+        "explanation": "A divisão diz se é possível em número; o encaixe diz se é possível de fato.",
+        "hints": [
+          "Veja quais passos precisam de informações dos outros.",
+          "Passos independentes podem trocar de lugar; respeite o que cada passo precisa para começar.",
+          "Uma ordem possível é: Contar os quadradinhos da região → Contar os quadradinhos de uma peça → Dividir para ver se a conta fecha sem sobra → Tentar o encaixe das peças de verdade."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Contar os quadradinhos de uma peça"
+          },
+          {
+            "id": "solve",
+            "label": "Dividir para ver se a conta fecha sem sobra"
+          },
+          {
+            "id": "verify",
+            "label": "Tentar o encaixe das peças de verdade"
+          },
+          {
+            "id": "understand",
+            "label": "Contar os quadradinhos da região"
+          }
+        ],
+        "grading": {
+          "mode": "precedence",
+          "constraints": [["understand", "solve"], ["represent", "solve"], ["solve", "verify"]]
+        }
+      },
+      {
+        "id": "composicao-de-figuras-3-10",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:argumentacao-1",
+        "prompt": "Explique por que 4 quadradinhos em fila têm contorno maior que 4 quadradinhos em quadrado.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: o que muda e o que não muda ao juntar ou mover peças.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Cada quadradinho tem 4 lados, então 4 quadradinhos têm 16 lados. Na fila há 3 encontros entre vizinhos, e cada encontro esconde 2 lados: 16 − 6 = 10. No quadrado 2 por 2 há 4 encontros: 16 − 8 = 8. Mais encontros, menos contorno."
+      }
+    ]
+  },
+  {
+    "id": "composicao-de-figuras-4",
+    "version": 2,
+    "title": "Cobrir sem deixar buracos",
+    "skillId": "composicao-de-figuras",
+    "objective": "Cobrir uma região com peças iguais e decidir se dá certo, contando quadradinhos.",
+    "introduction": "Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos. Contar os quadradinhos da região e os de cada peça já diz se a conta fecha; depois é preciso ver se o encaixe é possível.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["composicao-de-figuras-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "composicao-de-figuras-4-1",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Um tabuleiro de 4 por 6 quadradinhos será coberto com peças de 2 quadradinhos (dominós). Quantas peças são necessárias?",
+        "explanation": "4 × 6 = 24 quadradinhos; 24 ÷ 2 = 12 peças.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos.",
+          "Veja como se resolve. 4 × 6 = 24 quadradinhos; 24 ÷ 2 = 12 peças."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "24 são os quadradinhos; cada peça cobre 2."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-4-2",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Um tabuleiro de 3 por 3 pode ser coberto só com dominós de 2 quadradinhos?",
+        "explanation": "Cada dominó cobre 2 quadradinhos, e 9 quadradinhos não se dividem em pares.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos.",
+          "Veja como se resolve. Cada dominó cobre 2 quadradinhos, e 9 quadradinhos não se dividem em pares."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Sim, com 4 dominós", "Não, porque 9 é ímpar", "Sim, com 5 dominós"],
+        "answer": "Não, porque 9 é ímpar",
+        "misconceptions": {
+          "Sim, com 4 dominós": "4 dominós cobrem só 8 quadradinhos, e sobra 1 sem cobrir. Cada dominó cobre 2 quadradinhos, e 9 quadradinhos não se dividem em pares.",
+          "Sim, com 5 dominós": "5 dominós cobrem 10 quadradinhos, mais do que 9. Cada dominó cobre 2 quadradinhos, e 9 quadradinhos não se dividem em pares."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-4-3",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Um retângulo de 6 por 4 será coberto com quadrados de 2 por 2. Quantos quadrados cabem?",
+        "explanation": "3 quadrados na largura e 2 na altura: 3 × 2 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos.",
+          "Veja como se resolve. 3 quadrados na largura e 2 na altura: 3 × 2 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 seria com peças de 2 quadradinhos; cada quadrado 2 por 2 tem 4."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-4-4",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Um piso de 5 por 5 será coberto com quadrados de 2 por 2. O que acontece?",
+        "explanation": "25 não é múltiplo de 4, então sobram quadradinhos: no máximo 4 peças cabem e ficam 9 quadradinhos sem cobrir.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos.",
+          "Veja como se resolve. 25 não é múltiplo de 4, então sobram quadradinhos: no máximo 4 peças cabem e ficam 9 quadradinhos sem cobrir."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Cabe certinho, com 7 peças",
+          "Cabe certinho, com 6 peças",
+          "Sobra um pedaço sem cobrir"
+        ],
+        "answer": "Sobra um pedaço sem cobrir",
+        "misconceptions": {
+          "Cabe certinho, com 6 peças": "6 peças cobririam 24, mas o formato 5 por 5 nem deixa encaixar 6. 25 não é múltiplo de 4, então sobram quadradinhos: no máximo 4 peças cabem e ficam 9 quadradinhos sem cobrir.",
+          "Cabe certinho, com 7 peças": "7 peças cobririam 28, mais que 25. 25 não é múltiplo de 4, então sobram quadradinhos: no máximo 4 peças cabem e ficam 9 quadradinhos sem cobrir."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-4-5",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Uma mesa retangular de 60 por 40 centímetros será coberta com azulejos quadrados de 20 centímetros de lado. Quantos azulejos são necessários?",
+        "explanation": "3 azulejos no comprimento e 2 na largura: 3 × 2 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos.",
+          "Veja como se resolve. 3 azulejos no comprimento e 2 na largura: 3 × 2 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou 3 com 2; são 2 fileiras de 3 azulejos."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-4-6",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Para cobrir um retângulo de 2 por 6 com peças em L de 3 quadradinhos, a conta 12 ÷ 3 = 4 fecha. Isso garante que dá para cobrir?",
+        "explanation": "A conta é necessária, mas é preciso ver se as peças encaixam. Neste caso encaixam: dois pares de L formam dois retângulos 2 por 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos.",
+          "Veja como se resolve. A conta é necessária, mas é preciso ver se as peças encaixam. Neste caso encaixam: dois pares de L formam dois retângulos 2 por 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Sim, a conta fechar sempre garante",
+          "Não; peças em L nunca cobrem retângulos",
+          "Sozinha não garante, mas aqui as peças encaixam"
+        ],
+        "answer": "Sozinha não garante, mas aqui as peças encaixam",
+        "misconceptions": {
+          "Sim, a conta fechar sempre garante": "Há regiões em que a conta fecha e o encaixe não existe. A conta é necessária, mas é preciso ver se as peças encaixam. Neste caso encaixam: dois pares de L formam dois retângulos 2 por 3.",
+          "Não; peças em L nunca cobrem retângulos": "Duas peças em L formam um retângulo 2 por 3, então cobrem o 2 por 6. A conta é necessária, mas é preciso ver se as peças encaixam. Neste caso encaixam: dois pares de L formam dois retângulos 2 por 3."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-4-7",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Uma parede de 8 por 3 quadradinhos será coberta com tiras de 1 por 3. Quantas tiras são necessárias?",
+        "explanation": "24 quadradinhos ÷ 3 = 8 tiras, uma em cada coluna, em pé.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos.",
+          "Veja como se resolve. 24 quadradinhos ÷ 3 = 8 tiras, uma em cada coluna, em pé."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "24 são os quadradinhos; cada tira cobre 3."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-4-8",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Ao cobrir um tabuleiro com dominós, uma peça foi colocada e depois não sobrou lugar para as outras. O que deve ser feito?",
+        "explanation": "A conta fechar não quer dizer que qualquer arrumação funciona. A ordem e a posição das peças importam; o problema pode ter solução com outra arrumação.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos.",
+          "Veja como se resolve. A conta fechar não quer dizer que qualquer arrumação funciona. A ordem e a posição das peças importam; o problema pode ter solução com outra arrumação."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Desistir: o tabuleiro não pode ser coberto",
+          "Deixar um buraco e seguir com as outras",
+          "Voltar e tentar outra posição para a peça"
+        ],
+        "answer": "Voltar e tentar outra posição para a peça",
+        "misconceptions": {
+          "Deixar um buraco e seguir com as outras": "Cobrir é não deixar buracos; um buraco quer dizer que essa arrumação não deu certo. A conta fechar não quer dizer que qualquer arrumação funciona. A ordem e a posição das peças importam; o problema pode ter solução com outra arrumação.",
+          "Desistir: o tabuleiro não pode ser coberto": "Uma tentativa que falha não prova que não dá. A conta fechar não quer dizer que qualquer arrumação funciona. A ordem e a posição das peças importam; o problema pode ter solução com outra arrumação."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-4-9",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Cobrir sem deixar buracos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "composicao-de-figuras-4-10",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:argumentacao-2",
+        "prompt": "Uma folha dobrada ao meio duas vezes recebe um furo pequeno que atravessa todas as camadas sem tocar nas dobras nem nas bordas. Explique quantos furos separados aparecem ao abrir e por quê.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: o que muda e o que não muda ao juntar ou mover peças.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Cada dobra ao meio dobra as camadas: 1, 2, 4. O furo atravessa as 4 camadas longe das dobras e das bordas, então, ao abrir, aparecem 4 furos separados, um em cada parte da folha."
+      }
+    ]
+  },
+  {
+    "id": "composicao-de-figuras-5",
+    "version": 2,
+    "title": "Mover sem mudar",
+    "skillId": "composicao-de-figuras",
+    "objective": "Reconhecer quando uma figura é a mesma peça girada ou virada e quando é uma peça diferente.",
+    "introduction": "Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno. Duas figuras que parecem diferentes podem ser a mesma peça em outra posição.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["composicao-de-figuras-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "composicao-de-figuras-5-1",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:mover",
+        "prompt": "Uma peça em forma de L é girada meia volta. O que muda?",
+        "explanation": "Girar não acrescenta nem tira nada da peça: a quantidade de quadradinhos e o contorno continuam iguais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
+          "Veja como se resolve. Girar não acrescenta nem tira nada da peça: a quantidade de quadradinhos e o contorno continuam iguais."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["A peça ganha um quadradinho", "O contorno fica maior", "Só a posição da peça"],
+        "answer": "Só a posição da peça",
+        "misconceptions": {
+          "O contorno fica maior": "Girar não estica nem encolhe a peça; o contorno continua do mesmo tamanho. Girar não acrescenta nem tira nada da peça: a quantidade de quadradinhos e o contorno continuam iguais.",
+          "A peça ganha um quadradinho": "Girar não muda a quantidade de quadradinhos. Girar não acrescenta nem tira nada da peça: a quantidade de quadradinhos e o contorno continuam iguais."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-5-2",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:mover",
+        "prompt": "Com 4 quadradinhos formando uma peça só, cada um encostado em outro por um lado inteiro, quantas peças diferentes dá para montar, contando como iguais as que são uma só peça girada ou virada?",
+        "explanation": "Fila, quadrado, L, T e S: 5 peças (os tetraminós).",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
+          "Veja como se resolve. Fila, quadrado, L, T e S: 5 peças (os tetraminós)."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "7 contaria L e S espelhados como peças diferentes; virar não muda a peça."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-5-3",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:mover",
+        "prompt": "Duas figuras de 3 quadradinhos: uma é uma fila deitada e a outra uma fila em pé. Elas são:",
+        "explanation": "Girar a fila deitada um quarto de volta dá a fila em pé.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
+          "Veja como se resolve. Girar a fila deitada um quarto de volta dá a fila em pé."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "A mesma peça, uma girada um quarto de volta",
+          "A mesma peça, uma girada meia volta",
+          "Peças diferentes, porque uma é mais alta"
+        ],
+        "answer": "A mesma peça, uma girada um quarto de volta",
+        "misconceptions": {
+          "Peças diferentes, porque uma é mais alta": "Têm a mesma forma e o mesmo tamanho; só a posição muda. Girar a fila deitada um quarto de volta dá a fila em pé.",
+          "A mesma peça, uma girada meia volta": "Meia volta deixa a fila deitada de novo; para ficar em pé, basta um quarto de volta. Girar a fila deitada um quarto de volta dá a fila em pé."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-5-4",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:mover",
+        "prompt": "Um retângulo de 2 por 3 é cortado em dois pedaços e os pedaços são reorganizados sem sobrepor. Quantos quadradinhos tem a nova figura?",
+        "explanation": "Mover pedaços não muda a quantidade de quadradinhos: 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
+          "Veja como se resolve. Mover pedaços não muda a quantidade de quadradinhos: 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Cortar e mover não dobra a figura; os quadradinhos são os mesmos 6."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-5-5",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:mover",
+        "prompt": "Um triângulo é cortado de um canto de um quadrado e colado no lado oposto, encaixando direitinho. A nova figura tem:",
+        "explanation": "Mover um pedaço não cria nem tira papel, mas muda o formato da figura.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
+          "Veja como se resolve. Mover um pedaço não cria nem tira papel, mas muda o formato da figura."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "A mesma quantidade de papel, mas outro formato",
+          "A mesma quantidade de papel e o mesmo formato",
+          "Mais papel, porque ficou mais comprida"
+        ],
+        "answer": "A mesma quantidade de papel, mas outro formato",
+        "misconceptions": {
+          "Mais papel, porque ficou mais comprida": "A figura pode parecer maior por ficar mais comprida, mas nenhum papel foi acrescentado. Mover um pedaço não cria nem tira papel, mas muda o formato da figura.",
+          "A mesma quantidade de papel e o mesmo formato": "O pedaço mudou de lugar, então o formato mudou; só a quantidade de papel ficou igual. Mover um pedaço não cria nem tira papel, mas muda o formato da figura."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-5-6",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:mover",
+        "prompt": "Com 3 quadradinhos formando uma peça só, cada um encostado em outro por um lado inteiro, quantas peças diferentes existem, contando giros e viradas como a mesma peça?",
+        "explanation": "A fila de 3 e o L: 2 peças.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
+          "Veja como se resolve. A fila de 3 e o L: 2 peças."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 contaria a fila em pé e deitada e dois L virados como peças diferentes."
+          }
+        ]
+      },
+      {
+        "id": "composicao-de-figuras-5-7",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:mover",
+        "prompt": "Uma peça em L de 4 quadradinhos é virada como num espelho. A peça virada e a original:",
+        "explanation": "Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
+          "Veja como se resolve. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Encaixam uma sobre a outra só girando",
+          "São peças diferentes, porque uma foi virada",
+          "São a mesma peça, mas só girando não encaixam"
+        ],
+        "answer": "São a mesma peça, mas só girando não encaixam",
+        "misconceptions": {
+          "São peças diferentes, porque uma foi virada": "Se a peça pode ser levantada e virada, é a mesma. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros.",
+          "Encaixam uma sobre a outra só girando": "Girar no papel não transforma um L no seu espelho; é preciso levantar e virar a peça. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-5-8",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:mover",
+        "prompt": "Por que contar os quadradinhos e o contorno ajuda a decidir se duas figuras são a mesma peça?",
+        "explanation": "Se os números forem diferentes, as peças são diferentes. Números iguais não garantem que são a mesma peça, mas números diferentes garantem que não são.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
+          "Veja como se resolve. Se os números forem diferentes, as peças são diferentes. Números iguais não garantem que são a mesma peça, mas números diferentes garantem que não são."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Porque os números sempre mudam ao girar",
+          "Porque girar e virar não mudam esses números",
+          "Porque números iguais garantem a mesma peça"
+        ],
+        "answer": "Porque girar e virar não mudam esses números",
+        "misconceptions": {
+          "Porque os números sempre mudam ao girar": "Girar e virar mantêm quadradinhos e contorno. Se os números forem diferentes, as peças são diferentes. Números iguais não garantem que são a mesma peça, mas números diferentes garantem que não são.",
+          "Porque números iguais garantem a mesma peça": "Números iguais não bastam: a fila de 3 e o L de 3 têm 3 quadradinhos e contorno 8, e são peças diferentes. Se os números forem diferentes, as peças são diferentes. Números iguais não garantem que são a mesma peça, mas números diferentes garantem que não são."
+        }
+      },
+      {
+        "id": "composicao-de-figuras-5-9",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Mover sem mudar”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "composicao-de-figuras-5-10",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:argumentacao-3",
+        "prompt": "Explique por que um tabuleiro de 3 por 3 não pode ser coberto só com dominós.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: o que muda e o que não muda ao juntar ou mover peças.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "O tabuleiro tem 9 quadradinhos. Cada dominó cobre exatamente 2, então qualquer quantidade de dominós cobre um número par de quadradinhos. Como 9 é ímpar, não dá para cobrir tudo: se encaixarmos 4 dominós, sobra 1 quadradinho; outras arrumações podem deixar mais quadradinhos descobertos."
+      }
+    ]
+  },
+  {
+    "id": "composicao-de-figuras-recuperacao-1",
+    "version": 1,
+    "title": "Montar figuras: novo encontro 1",
+    "skillId": "composicao-de-figuras",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "composicao-de-figuras-recuperacao-1-1",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Um desenho usa 6 quadradinhos numa parte e 9 em outra, sem sobreposição. Quantos quadradinhos usa?",
+        "explanation": "6 + 9 = 15.",
+        "hints": [
+          "Partes sem sobreposição podem ser somadas.",
+          "Conte as peças de cada parte uma só vez.",
+          "6 + 9 = 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "composicao-de-figuras-recuperacao-1-2",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Três quadrados de lado 1 cm são colados em uma fila reta. Qual é o contorno do retângulo formado, em cm?",
+        "explanation": "O retângulo mede 3 por 1; contorno 3 + 1 + 3 + 1 = 8.",
+        "hints": [
+          "Lados colados no interior não fazem parte do contorno.",
+          "Ao juntar dois quadrados por um lado, esse lado deixa de aparecer duas vezes.",
+          "O retângulo mede 3 por 1; contorno 3 + 1 + 3 + 1 = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "composicao-de-figuras-recuperacao-1-3",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Uma placa de 4 por 7 quadradinhos é coberta sem buracos. Quantos quadradinhos são usados?",
+        "explanation": "4 × 7 = 28.",
+        "hints": [
+          "Veja quantas peças cabem em uma fileira.",
+          "Multiplique a quantidade por fileira pelo número de fileiras.",
+          "4 × 7 = 28."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 28,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "composicao-de-figuras-recuperacao-2",
+    "version": 1,
+    "title": "Montar figuras: novo encontro 2",
+    "skillId": "composicao-de-figuras",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "composicao-de-figuras-recuperacao-2-1",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:montar",
+        "prompt": "Um retângulo feito de 18 quadradinhos é separado em duas partes. Uma tem 7. Quantos há na outra?",
+        "explanation": "18 − 7 = 11.",
+        "hints": [
+          "Partes sem sobreposição podem ser somadas.",
+          "Subtraia do total a parte conhecida para encontrar a outra.",
+          "18 − 7 = 11."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "composicao-de-figuras-recuperacao-2-2",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:contorno",
+        "prompt": "Quatro quadrados de lado 1 cm formam um quadrado de 2 por 2. Qual é o contorno em cm?",
+        "explanation": "São quatro lados de 2 cm: 8 cm.",
+        "hints": [
+          "Lados colados no interior não fazem parte do contorno.",
+          "Ao juntar dois quadrados por um lado, esse lado deixa de aparecer duas vezes.",
+          "São quatro lados de 2 cm: 8 cm."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "composicao-de-figuras-recuperacao-2-3",
+        "skillId": "composicao-de-figuras",
+        "familyId": "composicao-de-figuras:learn:cobrir",
+        "prompt": "Um tabuleiro tem 6 fileiras de 6 casas. Nove casas já estão cobertas. Quantas faltam cobrir?",
+        "explanation": "Há 36 casas; 36 − 9 = 27.",
+        "hints": [
+          "Veja quantas peças cabem em uma fileira.",
+          "Calcule o total pelas fileiras e subtraia as casas já cobertas.",
+          "Há 36 casas; 36 − 9 = 27."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 27,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

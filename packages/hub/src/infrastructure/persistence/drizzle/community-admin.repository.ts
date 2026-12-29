@@ -11,6 +11,7 @@ import type { Audience, Channel, Space } from '../../../domain/space/space'
 import type { Database } from './db'
 import { isUniqueViolation } from './pg-errors'
 import { type ChannelRow, channels, type SpaceRow, spaces } from './schema'
+import { toChannel, toSpace } from './space-mapping'
 
 /**
  * Reordenação só vale se os ids forem EXATAMENTE os filhos atuais. Re-checado DENTRO
@@ -26,39 +27,6 @@ function assertExactSet(current: string[], provided: string[]): void {
     if (!set.has(id)) throw new InvalidReorderError('Id desconhecido na reordenação')
   }
 }
-
-const toSpace = (r: SpaceRow): Space => ({
-  id: r.id,
-  version: r.version,
-  slug: r.slug,
-  name: r.name,
-  description: r.description,
-  iconUrl: r.iconUrl,
-  audience: r.audience,
-  accessConfig: r.accessConfig,
-  requiresApproval: r.requiresApproval,
-  teaserWhenLocked: r.teaserWhenLocked,
-  sortOrder: r.sortOrder,
-  status: r.status,
-  createdAt: r.createdAt,
-  updatedAt: r.updatedAt,
-})
-
-const toChannel = (r: ChannelRow): Channel => ({
-  id: r.id,
-  version: r.version,
-  spaceId: r.spaceId,
-  slug: r.slug,
-  name: r.name,
-  topic: r.topic,
-  accessConfig: r.accessConfig ?? null,
-  postingPolicy: r.postingPolicy,
-  requiresApproval: r.requiresApproval,
-  sortOrder: r.sortOrder,
-  status: r.status,
-  createdAt: r.createdAt,
-  updatedAt: r.updatedAt,
-})
 
 export class DrizzleCommunityAdminRepository implements CommunityAdminRepository {
   constructor(private readonly db: Database) {}
@@ -109,6 +77,8 @@ export class DrizzleCommunityAdminRepository implements CommunityAdminRepository
           accessConfig: fields.accessConfig,
           requiresApproval: fields.requiresApproval,
           teaserWhenLocked: fields.teaserWhenLocked,
+          // A marca do mural só vem do seed (lote 17); o Admin do hub nunca a escreve.
+          wallKind: fields.wallKind ?? null,
           // `max+1` dentro do INSERT (1 statement) — ordena por audiência.
           sortOrder: sql`coalesce((select max(${spaces.sortOrder}) + 1 from ${spaces} where ${spaces.audience} = ${fields.audience}), 0)`,
           status: fields.status,

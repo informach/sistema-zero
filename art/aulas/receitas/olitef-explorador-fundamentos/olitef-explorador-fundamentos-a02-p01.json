@@ -1,0 +1,591 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 185,
+      "y": 136,
+      "escala": 1.09
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 568,
+      "y": 223,
+      "escala": 0.98,
+      "de": "E quantas",
+      "ate": "Muda a quantidade"
+    },
+    {
+      "id": "zappy",
+      "x": 1577,
+      "y": 236,
+      "escala": 0.85,
+      "de": {
+        "fala": "Então a moeda",
+        "offset": -0.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Olha só"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha",
+      "x": 778,
+      "y": 252,
+      "escala": 3,
+      "ate": "Mas qual"
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "avo",
+      "x": 1123,
+      "y": 226,
+      "escala": 1.37,
+      "de": "Mas qual",
+      "ate": "As de papel"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 649,
+      "y": 306,
+      "escala": 2.97,
+      "de": "Mas qual",
+      "ate": "As de papel"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real",
+      "x": 756,
+      "y": 138,
+      "escala": 0.94,
+      "de": "No Brasil",
+      "ate": "As de papel"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "aberta",
+      "x": 820,
+      "y": 272,
+      "escala": 2.27,
+      "de": "As de papel",
+      "ate": "dois cinco"
+    },
+    {
+      "arte": "clube-vila-papel-2",
+      "id": "nota-2",
+      "x": 399,
+      "y": 236,
+      "escala": 1,
+      "de": "dois cinco",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-papel-5",
+      "id": "nota-5",
+      "x": 687,
+      "y": 236,
+      "escala": 1,
+      "de": {
+        "fala": "dois cinco dez",
+        "offset": 0.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-papel-10",
+      "id": "nota-10",
+      "x": 975,
+      "y": 236,
+      "escala": 1,
+      "de": "dez vinte cinquenta",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-papel-20",
+      "id": "nota-20",
+      "x": 1263,
+      "y": 236,
+      "escala": 1,
+      "de": "vinte cinquenta",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-papel-50",
+      "id": "nota-50",
+      "x": 544,
+      "y": 397,
+      "escala": 1,
+      "de": "cinquenta cem",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-papel-100",
+      "id": "nota-100",
+      "x": 832,
+      "y": 397,
+      "escala": 1,
+      "de": "cem e duzentos",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-papel-200",
+      "id": "nota-200",
+      "x": 1120,
+      "y": 397,
+      "escala": 1,
+      "de": "duzentos reais",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "moeda-1",
+      "x": 475,
+      "y": 604.19,
+      "escala": 1.01,
+      "de": "Aqui tem uma",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-metal-5",
+      "id": "moeda-5",
+      "x": 687,
+      "y": 618.77,
+      "escala": 0.83,
+      "de": "cinco dez vinte e cinco",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-metal-10",
+      "id": "moeda-10",
+      "x": 899,
+      "y": 624.44,
+      "escala": 0.76,
+      "de": "dez vinte e cinco",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-metal-25",
+      "id": "moeda-25",
+      "x": 1111,
+      "y": 609.05,
+      "escala": 0.95,
+      "de": "vinte e cinco e cinquenta",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-metal-50",
+      "id": "moeda-50",
+      "x": 1323,
+      "y": 615.53,
+      "escala": 0.87,
+      "de": "cinquenta O centavo",
+      "ate": "O centavo é"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "unidade",
+      "x": 606,
+      "y": 310,
+      "escala": 1.75,
+      "de": "O centavo é",
+      "ate": {
+        "fala": "Então a moeda",
+        "offset": -0.44,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-igual",
+      "id": "vale",
+      "x": 908,
+      "y": 397,
+      "escala": 1,
+      "de": "cem centavos juntos",
+      "ate": {
+        "fala": "Então a moeda",
+        "offset": -0.44,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-valor-real",
+      "id": "valor-real",
+      "x": 1052,
+      "y": 392,
+      "escala": 1,
+      "de": "cem centavos juntos",
+      "ate": {
+        "fala": "Então a moeda",
+        "offset": -0.44,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-metal-5",
+      "id": "grande",
+      "x": 540,
+      "y": 261,
+      "escala": 2.2,
+      "de": {
+        "fala": "Então a moeda",
+        "offset": -0.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Olha só"
+    },
+    {
+      "arte": "clube-vila-metal-10",
+      "id": "pequena",
+      "x": 1003,
+      "y": 278,
+      "escala": 2,
+      "de": {
+        "fala": "Então a moeda",
+        "offset": -0.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Olha só"
+    },
+    {
+      "arte": "clube-vila-aro-valor",
+      "id": "leia-0",
+      "x": 540,
+      "y": 261,
+      "escala": 2.2,
+      "de": "o número escrito",
+      "ate": "Olha só"
+    },
+    {
+      "arte": "clube-vila-aro-valor",
+      "id": "leia-1",
+      "x": 1003,
+      "y": 278,
+      "escala": 2,
+      "de": "o número escrito",
+      "ate": "Olha só"
+    },
+    {
+      "arte": "clube-vila-doiscinquenta",
+      "id": "doiscinquenta",
+      "x": 383,
+      "y": 306,
+      "escala": 2.21,
+      "de": "Olha só",
+      "ate": "E quantas"
+    },
+    {
+      "arte": "clube-vila-igual",
+      "id": "equivale",
+      "x": 1002,
+      "y": 380,
+      "escala": 1,
+      "de": "Olha só",
+      "ate": "E quantas"
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "quantas",
+      "x": 1003,
+      "y": 383,
+      "escala": 0.85,
+      "de": "E quantas",
+      "ate": {
+        "fala": "Quatro Vinte",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "quanto",
+      "x": 1191,
+      "y": 290,
+      "escala": 1.71,
+      "de": "Olha só",
+      "ate": {
+        "fala": "Quatro Vinte",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-metal-25",
+      "id": "vintec",
+      "x": 745,
+      "y": 343,
+      "escala": 1.32,
+      "de": "E quantas",
+      "ate": {
+        "fala": "Quatro Vinte",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-metal-25",
+      "id": "contagem-0",
+      "x": 759,
+      "y": 307,
+      "escala": 0.99,
+      "de": "Vinte e cinco cinquenta",
+      "ate": "Muda a quantidade"
+    },
+    {
+      "arte": "clube-vila-soma-25",
+      "id": "passo-0",
+      "x": 876,
+      "y": 534,
+      "escala": 1,
+      "de": "Vinte e cinco cinquenta",
+      "ate": "cinquenta setenta",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-metal-25",
+      "id": "contagem-1",
+      "x": 931,
+      "y": 307,
+      "escala": 0.99,
+      "de": "cinquenta setenta",
+      "ate": "Muda a quantidade"
+    },
+    {
+      "arte": "clube-vila-soma-50",
+      "id": "passo-1",
+      "x": 876,
+      "y": 534,
+      "escala": 1,
+      "de": "cinquenta setenta",
+      "ate": "setenta e cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-metal-25",
+      "id": "contagem-2",
+      "x": 1103,
+      "y": 307,
+      "escala": 0.99,
+      "de": "setenta e cinco",
+      "ate": "Muda a quantidade"
+    },
+    {
+      "arte": "clube-vila-soma-75",
+      "id": "passo-2",
+      "x": 876,
+      "y": 534,
+      "escala": 1,
+      "de": "setenta e cinco",
+      "ate": "cem Muda",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-metal-25",
+      "id": "contagem-3",
+      "x": 1275,
+      "y": 307,
+      "escala": 0.99,
+      "de": "cem Muda",
+      "ate": "Muda a quantidade"
+    },
+    {
+      "arte": "clube-vila-soma-100",
+      "id": "passo-3",
+      "x": 876,
+      "y": 534,
+      "escala": 1,
+      "de": "cem Muda",
+      "ate": "Muda a quantidade",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-equiv",
+      "id": "equiv",
+      "x": 473,
+      "y": 318,
+      "escala": 1.05,
+      "de": "Muda a quantidade"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "nota-2",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 958,
+      "centroY": 450,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "dois cinco",
+      "ate": "O centavo é",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "grande",
+      "plano": "detalhe",
+      "zoom": 1.68,
+      "centroX": 931,
+      "centroY": 438,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "quem diz",
+      "ate": "Olha só",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.59,
+      "centroX": 619,
+      "centroY": 395,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Quatro Vinte",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Vinte e cinco cinquenta"
+    },
+    {
+      "alvo": "equiv",
+      "plano": "detalhe",
+      "zoom": 1.51,
+      "centroX": 1017,
+      "centroY": 454,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Muda a quantidade",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.1,
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "E quantas",
+      "pose": "escuta",
+      "segundos": 2.52,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Mostre nos dedos",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 2.64,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quatro Vinte",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-quatro",
+      "segundos": 2.49
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Quatro Vinte",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-quatro",
+      "segundos": 2.46
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Localizar o dinheiro da avó.",
+      "ilustracao": "avo"
+    },
+    {
+      "acao": "Ler as notas.",
+      "ilustracao": "nota-2"
+    },
+    {
+      "acao": "Reconhecer moedas.",
+      "ilustracao": "moeda-1"
+    },
+    {
+      "acao": "Ligar real e centavos.",
+      "ilustracao": "valor-real"
+    },
+    {
+      "acao": "Comparar 5 e 10 centavos.",
+      "ilustracao": "grande"
+    },
+    {
+      "acao": "Somar duas moedas.",
+      "ilustracao": "doiscinquenta"
+    },
+    {
+      "acao": "Somar quatro moedas.",
+      "ilustracao": "contagem-3"
+    },
+    {
+      "acao": "Conferir três maneiras de formar um real.",
+      "ilustracao": "equiv"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então a moeda maior é sempre a que vale mais?",
+      "tomada": "fala-zappy-exp-fin-2"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

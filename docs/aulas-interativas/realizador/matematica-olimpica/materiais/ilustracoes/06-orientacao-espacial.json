@@ -1,0 +1,148 @@
+{
+  "kind": "illustration",
+  "title": "Do começo ao destino",
+  "description": "Uma malha de quatro colunas e três linhas. O começo fica no canto inferior esquerdo e o destino no superior direito. Dois caminhos de sete passos seguem ordens diferentes, usando apenas direita e cima.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [150, 110],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [220, 110],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [290, 110],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [360, 110],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [150, 180],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [220, 180],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [290, 180],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [360, 180],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [150, 250],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [220, 250],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [290, 250],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [360, 250],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "line",
+      "points": [[150, 320], [430, 320], [430, 110]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[150, 320], [150, 110], [430, 110]],
+      "color": "amber",
+      "dashed": true
+    },
+    {
+      "shape": "circle",
+      "center": [150, 320],
+      "radius": 12,
+      "color": "green",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [430.0, 92.0],
+        [434.66, 103.59],
+        [447.12, 104.44],
+        [437.53, 112.45],
+        [440.58, 124.56],
+        [430.0, 117.92],
+        [419.42, 124.56],
+        [422.47, 112.45],
+        [412.88, 104.44],
+        [425.34, 103.59]
+      ],
+      "color": "red",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [75, 380],
+      "text": "Mude a ordem. Confira o destino.",
+      "size": 25,
+      "color": "ink"
+    }
+  ]
+}

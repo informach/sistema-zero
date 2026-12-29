@@ -1,0 +1,268 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-61-algoritmos",
+  "title": "Seguir, desfazer e explicar um procedimento",
+  "blocks": [
+    {
+      "key": "video-61-ideia",
+      "plannedVideo": "Título: A planilha que calcula ao contrário\n\nFala integral e direção visual no roteiro 61-algoritmos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-61-aplicar",
+      "plannedVideo": "Título: Testar notas ou desfazer\n\nFala integral e direção visual no roteiro 61-algoritmos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: desfaça do último passo para o primeiro, com a operação inversa de cada um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A máquina deu 81. Qual era a entrada? Desfaça um passo por vez.",
+                "hints": ["Qual foi o último passo da máquina? Comece por ele."],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 1,
+                  "passos": [
+                    {
+                      "op": "vezes",
+                      "n": 4
+                    },
+                    {
+                      "op": "mais",
+                      "n": 13
+                    }
+                  ],
+                  "saida": 81,
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "A máquina multiplica por 4 e soma 13. Saiu 81. A entrada passa de 20?",
+                    "opcoes": ["Passa de 20", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma loja somou R$ 15 de frete ao preço e depois deu 25% de desconto no total. Você pagou R$ 90. Qual era o preço?",
+                    "metodos": [
+                      "Tirar o frete primeiro: 90 − 15 = 75",
+                      "Desfazer do último ao primeiro: ÷ 0,75 e − 15",
+                      "Procurar o preço no site da loja"
+                    ],
+                    "pergunta": "Como saber que R$ 105 está certo?",
+                    "razoes": [
+                      "Refazendo para a frente: 105 + 15 = 120, e 75% de 120 = 90.",
+                      "Frete e desconto se cancelam, então tanto faz a ordem.",
+                      "105 é um preço comum de loja."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 68,
+                      "erros": [
+                        {
+                          "valor": 94,
+                          "fala": "Desfazer o + 13 é tirar 13, não somar."
+                        }
+                      ],
+                      "outro": "Confira a subtração: a saída menos o 13."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 64,
+                          "fala": "Desfazer o × 4 é dividir por 4, não tirar 4."
+                        },
+                        {
+                          "valor": 72,
+                          "fala": "Desfazer o × 4 é dividir por 4, não somar 4."
+                        }
+                      ],
+                      "outro": "Desfaça o × 4: reparta em 4 partes iguais."
+                    },
+                    {
+                      "certo": 81,
+                      "erros": [
+                        {
+                          "valor": 68,
+                          "fala": "Falta o + 13: 17 × 4 dá 68, e depois soma 13."
+                        }
+                      ],
+                      "outro": "Rode na ordem da máquina: primeiro × 4, depois + 13."
+                    }
+                  ],
+                  "explanation": "Isso! (81 − 13) ÷ 4 = 17, e 17 × 4 + 13 = 81. A entrada era 17.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Isso desfaz na mesma ordem. O desconto veio por último: desfaça ele primeiro.",
+                      "É a mesma ideia da aula: desfaz o desconto, R$ 120, e depois o frete: o preço era R$ 105.",
+                      "Faz sentido na vida, mas não responde: a pergunta é desfazer as contas da loja."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! (81 − 13) ÷ 4 = 17, e 17 × 4 + 13 = 81. A entrada era 17.",
+                      "Não se cancelam: na outra ordem, 75 ÷ 0,75 = 100, e não 105.",
+                      "Preço comum não confere nada: o que confere é refazer as contas e chegar a 90."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: depois de desfazer, rode o procedimento para a frente e confira a saída.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Nova máquina, nova saída. Desfaça os passos e ache a entrada.",
+                "hints": ["A máquina terminou com × 5. Desfaça esse primeiro."],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 2,
+                  "passos": [
+                    {
+                      "op": "menos",
+                      "n": 9
+                    },
+                    {
+                      "op": "vezes",
+                      "n": 5
+                    }
+                  ],
+                  "saida": 95,
+                  "lacunas": [2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "A entrada"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Agora a máquina tira 9 e depois multiplica por 5. A volta começa pelo × 5?",
+                    "opcoes": ["Pelo × 5", "Pelo − 9"]
+                  },
+                  "situacao": {
+                    "contexto": "Um eletricista cobra R$ 30 de visita mais as horas, e no domingo o total dobra. Uma conta de domingo deu R$ 380. Quanto foi das horas?",
+                    "metodos": [
+                      "Desfazer do último: ÷ 2 e depois − 30",
+                      "Tirar a visita primeiro: (380 − 30) ÷ 2",
+                      "Pedir a nota detalhada ao eletricista"
+                    ],
+                    "pergunta": "Por que desfazer o dobro primeiro?",
+                    "razoes": [
+                      "Porque dividir é sempre o primeiro passo.",
+                      "O dobro foi o último passo da cobrança, então é o primeiro a ser desfeito.",
+                      "Porque 380 é par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 28,
+                      "erros": [
+                        {
+                          "valor": 19,
+                          "fala": "19 é o meio do caminho: falta desfazer o − 9."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "Desfazer o − 9 é somar 9, não tirar."
+                        },
+                        {
+                          "valor": 86,
+                          "fala": "95 − 9 desfaz o − 9 primeiro. O último passo foi × 5."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "Confira: (20 − 9) × 5 = 55. O último passo foi × 5."
+                        }
+                      ],
+                      "outro": "Desfaça os dois passos: primeiro o × 5, depois o − 9."
+                    }
+                  ],
+                  "explanation": "Isso! 95 ÷ 5 = 19 e 19 + 9 = 28. A entrada era 28.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma ideia da aula: desfaz o dobro e depois a visita. As horas deram R$ 160.",
+                      "Isso tira a visita antes de desfazer o dobro: dá 175, e (175 + 30) × 2 = 410, não 380.",
+                      "Faz sentido na vida, mas não responde: a pergunta é desfazer as contas da cobrança."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não é sempre: se a visita entrasse depois do dobro, o primeiro a desfazer seria a visita.",
+                      "Isso! 95 ÷ 5 = 19 e 19 + 9 = 28. A entrada era 28.",
+                      "Ser par só garante que a metade é inteira. Quem decide a ordem é a ordem da cobrança."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A planilha que calcula ao contrário",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrevê-lo como função e a volta como a inversa, conferir rodando para a frente e reconhecer quando a ordem errada ou um passo que multiplica por zero impedem a volta.",
+      "intent": "explanation",
+      "blockKeys": ["video-61-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-61-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Testar notas ou desfazer",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrevê-lo como função e a volta como a inversa, conferir rodando para a frente e reconhecer quando a ordem errada ou um passo que multiplica por zero impedem a volta.",
+      "intent": "explanation",
+      "blockKeys": ["video-61-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-61-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrevê-lo como função e a volta como a inversa, conferir rodando para a frente e reconhecer quando a ordem errada ou um passo que multiplica por zero impedem a volta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

@@ -1,4 +1,16 @@
 import {
+  MAX_TEAM_QUEUE_DEADLINE_HOURS,
+  MAX_USD_BRL_RATE_CENTS,
+  MIN_USD_BRL_RATE_CENTS,
+  TEAM_HOUR_FRONTS,
+  TEAM_QUEUE_KEYS,
+  type TeamCapacityMember,
+  type TeamHourFront,
+  type TeamQueueKey,
+  type WeeklyAgreementState,
+  type WeeklySignals,
+} from '@sistemazero/core/team-operations'
+import {
   type AiFeedbackKind,
   type AiRunView,
   type AutomationEvaluation,
@@ -8,17 +20,24 @@ import {
   KNOWLEDGE_AUDIENCES,
   KNOWLEDGE_INDEX_STATES,
   KNOWLEDGE_PRODUCTS,
+  TICKET_PROTECTIONS,
+  TICKET_PURPOSES,
+  TICKET_REQUESTER_KINDS,
   TRIAGE_KINDS,
 } from '@sistemazero/helpdesk-contracts'
+import type { ProtectedHubStoredEvidence } from '@sistemazero/helpdesk-contracts/protected-reports'
 import { sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   bigserial,
   boolean,
+  check,
+  date,
   index,
   integer,
   jsonb,
   pgSchema,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -26,7 +45,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import { DEFAULT_TRIAGE_RULES, type TriageRules } from '../../../domain/mail/triage'
 import type { SendEmailInput } from '../../../domain/ports/messaging-gateway.port'
-import type { AiClassification } from '../../../domain/ticket/ticket'
+import type { AiClassification, Ticket } from '../../../domain/ticket/ticket'
 import type { AttachmentMeta } from '../../../domain/ticket/ticket-message'
 
 // Compartilha o MESMO Postgres dos demais serviços, mas é dono do schema
@@ -59,6 +78,12 @@ export const ticketCategoryEnum = helpdesk.enum('ticket_category', [
   'outro',
 ])
 export const ticketPriorityEnum = helpdesk.enum('ticket_priority', ['baixa', 'normal', 'alta'])
+// P1-14: finalidade (canais próprios), proteção e quem abriu. Ver `helpdesk-contracts`.
+export const ticketPurposeEnum = helpdesk.enum('ticket_purpose', [...TICKET_PURPOSES])
+export const ticketProtectionEnum = helpdesk.enum('ticket_protection', [...TICKET_PROTECTIONS])
+export const ticketRequesterKindEnum = helpdesk.enum('ticket_requester_kind', [
+  ...TICKET_REQUESTER_KINDS,
+])
 export const aiStatusEnum = helpdesk.enum('ai_status', [
   'idle',
   'pending',
@@ -174,8 +199,17 @@ export const tickets = helpdesk.table(
     // Categoria escolhida por humano NUNCA é sobrescrita pela IA.
     categoryManual: boolean('category_manual').notNull().default(false),
     priority: ticketPriorityEnum('priority'),
+    // P1-14: canal próprio. Privacidade e denúncia são protegidos (CHECK abaixo).
+    purpose: ticketPurposeEnum('purpose').notNull().default('support'),
+    protection: ticketProtectionEnum('protection').notNull().default('standard'),
+    /** Sujeito do atendimento formal: a conta (padrão) ou o perfil no relato da criança. */
+    subjectKind: text('subject_kind').$type<Ticket['subjectKind']>().notNull().default('account'),
+    subjectId: uuid('subject_id'),
+    requesterKind: ticketRequesterKindEnum('requester_kind').notNull().default('adult_account'),
+    /** Só no relato protegido da criança: o perfil que relatou (nunca a conta responsável). */
+    requesterProfileId: uuid('requester_profile_id'),
     requesterName: text('requester_name'),
-    requesterEmail: text('requester_email').notNull(),
+    requesterEmail: text('requester_email'),
     requesterAccountId: uuid('requester_account_id'),
     assignedTo: uuid('assigned_to'),
     assignedToName: text('assigned_to_name'),
@@ -232,6 +266,50 @@ export const tickets = helpdesk.table(
     index('tickets_ai_claim_idx')
       .on(t.aiStatus, t.aiNextAttemptAt)
       .where(sql`${t.aiStatus} in ('pending', 'processing')`),
+    index('tickets_protection_idx')
+      .on(t.protection, t.lastMessageAt)
+      .where(sql`${t.protection} = 'protected'`),
+    check(
+      'tickets_protection_check',
+      sql`(${t.purpose} in ('privacy', 'safety')) = (${t.protection} = 'protected')`,
+    ),
+    check(
+      'tickets_subject_check',
+      sql`${t.subjectKind} in ('account', 'family', 'profile', 'order', 'security_case') and (${t.subjectKind} = 'account' or ${t.subjectId} is not null)`,
+    ),
+    // A criança só abre relato protegido, sem e-mail e sem conta dona (não aparece no portal
+    // do responsável); o adulto sempre tem e-mail.
+    check(
+      'tickets_requester_check',
+      sql`(${t.requesterKind} = 'adult_account' and ${t.requesterEmail} is not null and ${t.requesterProfileId} is null) or (${t.requesterKind} = 'learner_profile' and ${t.requesterEmail} is null and ${t.requesterAccountId} is null and ${t.requesterProfileId} is not null and ${t.protection} = 'protected' and ${t.source} = 'portal' and ${t.subjectKind} = 'profile' and ${t.subjectId} = ${t.requesterProfileId})`,
+    ),
+    // Caso protegido nunca entra na IA nem na resposta automática.
+    check(
+      'tickets_protected_ai_check',
+      sql`${t.protection} = 'standard' or (${t.aiStatus} in ('idle', 'skipped') and ${t.aiSummary} is null and ${t.aiDraft} is null and ${t.aiClassification} is null and ${t.handlingMode} = 'human')`,
+    ),
+  ],
+)
+
+/**
+ * P1-14: pessoa da equipe afastada de um caso protegido (citada ou com conflito de interesse).
+ * O afastado não vê o caso na fila, no detalhe, nas notas nem nas contagens por caso.
+ */
+export const ticketAccessExclusions = helpdesk.table(
+  'ticket_access_exclusions',
+  {
+    ticketId: uuid('ticket_id')
+      .notNull()
+      .references(() => tickets.id, { onDelete: 'cascade' }),
+    accountId: uuid('account_id').notNull(),
+    reason: text('reason').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.ticketId, t.accountId] }),
+    check('ticket_access_exclusions_reason_check', sql`${t.reason} in ('accused', 'conflict')`),
+    index('ticket_access_exclusions_account_idx').on(t.accountId),
   ],
 )
 
@@ -540,6 +618,44 @@ export const customerCommands = helpdesk.table(
   (t) => [uniqueIndex('customer_commands_key_uq').on(t.accountId, t.key)],
 )
 
+/** Intenção e evidência privadas; conflito automático não finge afastamento por um operador. */
+export const protectedHubReports = helpdesk.table(
+  'protected_hub_reports',
+  {
+    requesterKind: text('requester_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
+    requesterId: uuid('requester_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    commandHash: text('command_hash').notNull(),
+    ticketId: uuid('ticket_id')
+      .notNull()
+      .references(() => tickets.id, { onDelete: 'cascade' }),
+    evidence: jsonb('evidence').$type<ProtectedHubStoredEvidence>().notNull(),
+    evidenceSha256: text('evidence_sha256').notNull(),
+    automaticConflicts: uuid('automatic_conflicts').array().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true, precision: 6 }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.requesterKind, t.requesterId, t.operationId] }),
+    uniqueIndex('protected_hub_report_ticket_uq').on(t.ticketId),
+    check(
+      'protected_hub_report_kind_ck',
+      sql`${t.requesterKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'protected_hub_report_hash_ck',
+      sql`${t.commandHash} ~ '^[0-9a-f]{64}$' and ${t.evidenceSha256} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'protected_hub_report_reporter_ck',
+      sql`(${t.evidence}->'reporter'->>'subjectKind'=${t.requesterKind} and (${t.evidence}->'reporter'->>'subjectId')::uuid=${t.requesterId}) is true`,
+    ),
+    check(
+      'protected_hub_report_conflict_ck',
+      sql`(${t.automaticConflicts}=case when ${t.evidence}->'evidence'->'author'->>'subjectKind'='adult_account' then array[(${t.evidence}->'evidence'->'author'->>'subjectId')::uuid] else array[]::uuid[] end) is true`,
+    ),
+  ],
+)
+
 export const aiFeedback = helpdesk.table(
   'ai_feedback',
   {
@@ -611,7 +727,270 @@ export const resolutionEvents = helpdesk.table(
   (t) => [index('resolution_events_created_idx').on(t.createdAt)],
 )
 
+// ── Operação da equipe (proposta de melhoria do admin, 03/12/2026) ───────────
+// Dono, substituto e prazo de cada fila da Caixa; ausências com quem cobre; o "Passar para" de
+// um item. Pessoas são snapshots do auth (id + nome), como `assigned_to` dos tickets.
+// A lista do CHECK sai da mesma constante do core (as chaves são palavras fixas, sem aspas).
+export const TEAM_QUEUE_SQL_VALUES = `(${TEAM_QUEUE_KEYS.map((key) => `'${key}'`).join(', ')})`
+const TEAM_QUEUE_SQL_LIST = sql.raw(TEAM_QUEUE_SQL_VALUES)
+
+export const teamMembers = helpdesk.table(
+  'team_members',
+  {
+    userId: uuid('user_id').primaryKey(),
+    name: text('name').notNull(),
+    active: boolean('active').notNull(),
+    plannedHours: integer('planned_hours').notNull(),
+    reserveHours: integer('reserve_hours').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'team_members_hours_ck',
+      sql`${t.plannedHours} between 0 and 60 and ${t.reserveHours} between 0 and 60`,
+    ),
+    check('team_members_name_ck', sql`char_length(${t.name}) between 1 and 120`),
+  ],
+)
+
+export const teamQueues = helpdesk.table(
+  'team_queues',
+  {
+    key: text('key').$type<TeamQueueKey>().primaryKey(),
+    ownerUserId: uuid('owner_user_id'),
+    ownerName: text('owner_name'),
+    substituteUserId: uuid('substitute_user_id'),
+    substituteName: text('substitute_name'),
+    deadlineHours: integer('deadline_hours').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_queues_key_ck', sql`${t.key} in ${TEAM_QUEUE_SQL_LIST}`),
+    check(
+      'team_queues_deadline_ck',
+      sql`${t.deadlineHours} between 1 and ${sql.raw(String(MAX_TEAM_QUEUE_DEADLINE_HOURS))}`,
+    ),
+    check('team_queues_owner_ck', sql`(${t.ownerUserId} is null) = (${t.ownerName} is null)`),
+    check(
+      'team_queues_substitute_ck',
+      sql`(${t.substituteUserId} is null) = (${t.substituteName} is null)`,
+    ),
+    check(
+      'team_queues_distinct_ck',
+      sql`${t.ownerUserId} is null or ${t.substituteUserId} is null or ${t.ownerUserId} <> ${t.substituteUserId}`,
+    ),
+  ],
+)
+
+export const teamAbsences = helpdesk.table(
+  'team_absences',
+  {
+    id: uuid('id').primaryKey(),
+    userId: uuid('user_id').notNull(),
+    userName: text('user_name').notNull(),
+    startsOn: date('starts_on', { mode: 'string' }).notNull(),
+    endsOn: date('ends_on', { mode: 'string' }).notNull(),
+    coveredByUserId: uuid('covered_by_user_id'),
+    coveredByName: text('covered_by_name'),
+    note: text('note'),
+    createdBy: uuid('created_by').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_absences_range_ck', sql`${t.startsOn} <= ${t.endsOn}`),
+    check(
+      'team_absences_cover_ck',
+      sql`(${t.coveredByUserId} is null) = (${t.coveredByName} is null)`,
+    ),
+    check(
+      'team_absences_cover_other_ck',
+      sql`${t.coveredByUserId} is null or ${t.coveredByUserId} <> ${t.userId}`,
+    ),
+    index('team_absences_ends_idx').on(t.endsOn),
+  ],
+)
+
+export const teamItemAssignments = helpdesk.table(
+  'team_item_assignments',
+  {
+    itemKey: text('item_key').primaryKey(),
+    queue: text('queue').$type<TeamQueueKey>().notNull(),
+    assigneeUserId: uuid('assignee_user_id').notNull(),
+    assigneeName: text('assignee_name').notNull(),
+    assignedBy: uuid('assigned_by').notNull(),
+    assignedByName: text('assigned_by_name').notNull(),
+    assignedAt: timestamp('assigned_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_item_assignments_queue_ck', sql`${t.queue} in ${TEAM_QUEUE_SQL_LIST}`),
+    check('team_item_assignments_key_ck', sql`char_length(${t.itemKey}) between 3 and 300`),
+    index('team_item_assignments_assigned_idx').on(t.assignedAt),
+  ],
+)
+
+/** A configuração da equipe (uma linha só): a cotação do dólar dos custos (Lote 13). */
+export const teamSettings = helpdesk.table(
+  'team_settings',
+  {
+    key: text('key').primaryKey(),
+    usdBrlRateCents: integer('usd_brl_rate_cents').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_settings_key_ck', sql`${t.key} = 'equipe'`),
+    check(
+      'team_settings_rate_ck',
+      sql`${t.usdBrlRateCents} between ${sql.raw(String(MIN_USD_BRL_RATE_CENTS))} and ${sql.raw(String(MAX_USD_BRL_RATE_CENTS))}`,
+    ),
+  ],
+)
+
+// ── Revisão da semana (melhoria do admin, Lote 14) ───────────────────────────
+// A semana é a segunda-feira de São Paulo. A linha da semana só nasce quando ela é fechada, com
+// os sinais congelados; combinados e aprendizados são gravados enquanto ela está aberta.
+
+export const weeklyReviews = helpdesk.table(
+  'weekly_reviews',
+  {
+    weekStart: date('week_start', { mode: 'string' }).primaryKey(),
+    signals: jsonb('signals').$type<WeeklySignals>().notNull(),
+    closedBy: uuid('closed_by').notNull(),
+    closedByName: text('closed_by_name').notNull(),
+    closedAt: timestamp('closed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_reviews_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_reviews_signals_ck', sql`jsonb_typeof(${t.signals}) = 'object'`),
+  ],
+)
+
+export const weeklyAgreements = helpdesk.table(
+  'weekly_agreements',
+  {
+    id: uuid('id').primaryKey(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    text: text('text').notNull(),
+    ownerUserId: uuid('owner_user_id').notNull(),
+    ownerName: text('owner_name').notNull(),
+    dueOn: date('due_on', { mode: 'string' }),
+    state: text('state').$type<WeeklyAgreementState>().notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_agreements_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_agreements_text_ck', sql`char_length(${t.text}) between 3 and 300`),
+    check('weekly_agreements_state_ck', sql`${t.state} in ('aberto', 'feito', 'cancelado')`),
+    index('weekly_agreements_week_idx').on(t.weekStart),
+    index('weekly_agreements_open_idx').on(t.state, t.weekStart),
+  ],
+)
+
+export const weeklyLearnings = helpdesk.table(
+  'weekly_learnings',
+  {
+    id: uuid('id').primaryKey(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    text: text('text').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_learnings_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_learnings_text_ck', sql`char_length(${t.text}) between 3 and 500`),
+    index('weekly_learnings_week_idx').on(t.weekStart),
+  ],
+)
+
+// ── Horas da equipe (melhoria do admin, Lote 15) ─────────────────────────────
+// Cada pessoa registra as próprias horas por semana e frente, em décimos de hora.
+export const TEAM_HOUR_FRONT_SQL_VALUES = `(${TEAM_HOUR_FRONTS.map((front) => `'${front}'`).join(', ')})`
+
+export const teamHours = helpdesk.table(
+  'team_hours',
+  {
+    userId: uuid('user_id').notNull(),
+    userName: text('user_name').notNull(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    front: text('front').$type<TeamHourFront>().notNull(),
+    hoursTenths: integer('hours_tenths').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.weekStart, t.front] }),
+    check('team_hours_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('team_hours_front_ck', sql`${t.front} in ${sql.raw(TEAM_HOUR_FRONT_SQL_VALUES)}`),
+    check('team_hours_tenths_ck', sql`${t.hoursTenths} between 0 and 600`),
+    index('team_hours_week_idx').on(t.weekStart),
+  ],
+)
+
+/** Base imutável capturada apenas na primeira submissão da semana corrente. */
+export const teamWeekCapacity = helpdesk.table(
+  'team_week_capacity',
+  {
+    weekStart: date('week_start', { mode: 'string' }).primaryKey(),
+    capturedAt: timestamp('captured_at', { withTimezone: true })
+      .notNull()
+      .default(sql`clock_timestamp()`),
+    members: jsonb('members').$type<TeamCapacityMember[]>().notNull(),
+  },
+  (t) => [
+    check('team_week_capacity_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check(
+      'team_week_capacity_members_ck',
+      sql`jsonb_typeof(${t.members}) = 'array' and jsonb_array_length(${t.members}) between 1 and 1000`,
+    ),
+  ],
+)
+
+/**
+ * Recibos do par helpdesk na exclusão definitiva do perfil da criança (06/12/2026). Sem FK: é o
+ * registro mínimo que fica (contagens, sem conteúdo). Um por operação do Auth.
+ */
+export const learnerRemovalPeerReceipts = helpdesk.table(
+  'learner_removal_peer_receipts',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    receipt: jsonb('receipt')
+      .$type<import('@sistemazero/core/account-removal/learner').LearnerRemovalPeerReceipt>()
+      .notNull(),
+    completedAt: timestamp('completed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'helpdesk_learner_removal_receipts_ck',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and jsonb_typeof(${t.receipt})='object'`,
+    ),
+  ],
+)
+
 export const schema = {
+  learnerRemovalPeerReceipts,
+  teamMembers,
+  teamSettings,
+  teamHours,
+  teamWeekCapacity,
+  weeklyReviews,
+  weeklyAgreements,
+  weeklyLearnings,
+  teamQueues,
+  teamAbsences,
+  teamItemAssignments,
   automationHandoffs,
   resolutionEvents,
   messageEvidence,
@@ -621,6 +1000,7 @@ export const schema = {
   automationJobs,
   automationReservations,
   customerCommands,
+  protectedHubReports,
   aiRuns,
   aiFeedback,
   gmailConnections,

@@ -19,13 +19,16 @@ export interface LessonCopy {
     enviarAjuda: string
     /** O rótulo do campo do pedido de ajuda ("Em que ponto desta seção…"). */
     duvida: string
-    /** O link de um recado de ajuda de volta à seção em que a dúvida nasceu. */
-    voltarParaSecao: string
     /** A mensagem de AUTORIA fora do ensaio: o aluno lê esta, nunca a do professor. */
     preparando: string
     /** A faixa do rodapé com a seção pronta; `prontaUltima` na última (ao lado de "Concluir"). */
     pronta: string
     prontaUltima: string
+    /** O botão enquanto a parte com "envio em dia" chega à conta: a única espera ao avançar. */
+    guardandoJogo: string
+    guardandoTrabalho: string
+    /** Tudo feito neste aparelho, à espera da confirmação do servidor. */
+    guardandoFeito: string
     /** Avançar foi recusado porque a parte ainda tem algo a fazer (o envio mudou, por exemplo). */
     confiraAntes: string
   }
@@ -49,6 +52,8 @@ export interface LessonCopy {
     progresso: (cumpridos: number, total: number) => string
     cumprido: string
     faltou: string
+    /** Mais de um objetivo obrigatório ainda não cumprido. */
+    faltaram: string
     /** O projeto passou do limite da rota (413 `PAYLOAD_TOO_LARGE`, 2 MB) ao ser conferido. */
     grandeDemais: string
     /** Os obrigatórios passaram e ainda há desafio extra por cumprir. */
@@ -189,6 +194,8 @@ export interface LessonCopy {
     guardado: string
     offline: string
     erro: string
+    /** Virada, lote V6: a pausa da virada. Curto e calmo: o trabalho está neste aparelho. */
+    migrando: string
     mudouProjeto: string
     mudouDesenho: string
     mudouModelo: string
@@ -227,6 +234,9 @@ export interface LessonCopy {
     cadernoIndisponivel: string
     vincularPdf: string
     baixaNaAula: string
+    /** O arquivo que a pessoa precisa baixar: no Kids, a frase diz o que fazer. */
+    obrigatorio: string
+    baixeParaSeguir: string
   }
   certificado: {
     locked: string
@@ -287,22 +297,29 @@ export function fraseDoServidor(erro: unknown): string | undefined {
 function itemPendente(item: SectionPendingItem): string {
   switch (item.kind) {
     case 'QUIZ_GATE_NOT_PASSED': {
+      // Até o Construtor a meta chega em respostas certas (`pendenciasEmAcertos`).
+      const acertar = /^acertar \d+$/.exec(item.text)?.[0]
       const meta = /(\d+)\s*%/.exec(item.text)?.[1]
-      return meta ? `Passe no quiz (meta: ${meta}% de acertos)` : 'Passe no quiz'
+      const alvo = acertar ?? (meta && `${meta}% de acertos`)
+      return alvo ? `Passe no quiz (meta: ${alvo})` : 'Passe no quiz'
     }
     case 'STUDIO_GATE_NOT_SUBMITTED':
       return 'Envie o seu projeto'
     case 'PINTA_GATE_NOT_SUBMITTED':
       return 'Envie o seu desenho'
+    case 'PENSA_GATE_NOT_SUBMITTED':
+      return 'Envie o seu quadro de ideias'
     case 'MOLDA_GATE_NOT_SUBMITTED':
       return 'Envie o seu modelo 3D'
     // "Envio em dia": o rótulo do botão no Kids é "Enviar de novo" (Estúdio, Pinta e Molda).
     case 'submission-outdated':
-      return /desenho/i.test(item.text)
-        ? 'Você mudou o desenho depois de enviar. Clique em Enviar de novo'
-        : /modelo/i.test(item.text)
-          ? 'Você mudou o modelo 3D depois de enviar. Clique em Enviar de novo'
-          : 'Você mudou o projeto depois de enviar. Clique em Enviar de novo'
+      return /quadro/i.test(item.text)
+        ? 'Você mudou o quadro depois de enviar. Clique em Enviar de novo'
+        : /desenho/i.test(item.text)
+          ? 'Você mudou o desenho depois de enviar. Clique em Enviar de novo'
+          : /modelo/i.test(item.text)
+            ? 'Você mudou o modelo 3D depois de enviar. Clique em Enviar de novo'
+            : 'Você mudou o projeto depois de enviar. Clique em Enviar de novo'
     case 'LESSON_COMING_SOON':
       return 'Espere a aula ficar pronta'
     case 'locked':
@@ -334,6 +351,7 @@ const ERRO_DO_SERVIDOR: Record<string, string> = {
   STUDIO_GATE_NOT_SUBMITTED: 'Envie o seu projeto para concluir a aula.',
   PINTA_GATE_NOT_SUBMITTED: 'Envie o seu desenho para concluir a aula.',
   MOLDA_GATE_NOT_SUBMITTED: 'Envie o seu modelo 3D para concluir a aula.',
+  PENSA_GATE_NOT_SUBMITTED: 'Envie o seu quadro de ideias para concluir a aula.',
   CERTIFICATE_GATE_NOT_ISSUED: 'Baixe o seu certificado para concluir a aula.',
   LESSON_COMING_SOON: 'Esta aula ainda está sendo preparada.',
   LESSON_LOCKED: 'Esta aula abre quando a anterior for concluída.',
@@ -382,10 +400,12 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     semRequisitos: 'Explore o conteúdo e conclua a aula quando terminar.',
     enviarAjuda: 'Enviar para a equipe',
     duvida: 'Em que ponto desta parte você ficou com dúvida?',
-    voltarParaSecao: 'Voltar à parte',
     preparando: 'Esta parte ainda está sendo preparada',
     pronta: 'Tudo pronto nesta parte. Pode seguir!',
     prontaUltima: 'Tudo pronto nesta parte!',
+    guardandoJogo: 'Guardando seu jogo…',
+    guardandoTrabalho: 'Guardando seu trabalho…',
+    guardandoFeito: 'Guardando o que você fez',
     confiraAntes: 'Antes de seguir, confira o que falta nesta parte.',
   },
   itemPendente,
@@ -396,6 +416,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     progresso: (cumpridos, total) => `${cumpridos} de ${total} cumpridos`,
     cumprido: 'Objetivo cumprido!',
     faltou: 'Ainda falta um objetivo. Veja a lista e tente de novo.',
+    faltaram: 'Ainda faltam alguns objetivos. Veja a lista e tente de novo.',
     grandeDemais:
       'Seu projeto ficou grande demais para conferir. Tire algumas imagens ou sons e tente de novo.',
     cumpridoComExtra: 'Objetivos cumpridos! Ainda tem um desafio extra, se você quiser.',
@@ -432,7 +453,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     // O componente completa com "(opcional)": na tela fica "Recado (opcional)".
     recado: 'Recado',
     recadoExemplo: 'Se quiser, conte algo para a equipe sobre o seu projeto.',
-    enviado: (quando) => (quando ? `Projeto enviado! Foi em ${quando}.` : 'Projeto enviado!'),
+    enviado: (quando) => (quando ? `Projeto enviado! Foi ${quando}.` : 'Projeto enviado!'),
     conferido: 'A equipe já viu o seu projeto.',
     paraConcluir: 'Envie o seu projeto para concluir a aula.',
     continueConstruindo: 'Continue construindo. Você envia o projeto no fim da aula.',
@@ -456,7 +477,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     enviar: 'Enviar meu desenho',
     confirmarEnviar: 'Enviar o seu desenho?',
     confirmarReenviar: 'Enviar o seu desenho de novo?',
-    enviado: (quando) => (quando ? `Desenho enviado! Foi em ${quando}.` : 'Desenho enviado!'),
+    enviado: (quando) => (quando ? `Desenho enviado! Foi ${quando}.` : 'Desenho enviado!'),
     visto: 'A equipe já viu o seu desenho.',
     paraConcluir: 'Envie o seu desenho para concluir a aula.',
     continueDesenhando: 'Continue desenhando. Você envia o desenho no fim da aula.',
@@ -467,7 +488,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     enviar: 'Enviar meu modelo',
     confirmarEnviar: 'Enviar o seu modelo 3D?',
     confirmarReenviar: 'Enviar o seu modelo 3D de novo?',
-    enviado: (quando) => (quando ? `Modelo enviado! Foi em ${quando}.` : 'Modelo enviado!'),
+    enviado: (quando) => (quando ? `Modelo enviado! Foi ${quando}.` : 'Modelo enviado!'),
     visto: 'A equipe já viu o seu modelo.',
     paraConcluir: 'Envie o seu modelo 3D para concluir a aula.',
     continueModelando: 'Continue modelando. Você envia o modelo no fim da aula.',
@@ -498,6 +519,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     guardado: 'Guardado na sua conta',
     offline: 'Sem internet. Está guardado neste aparelho',
     erro: 'Não deu para guardar na conta agora',
+    migrando: 'Estamos organizando as criações. Está guardado neste aparelho',
     mudouProjeto:
       'Você mudou o projeto depois de enviar. Clique em Enviar de novo para a equipe ver a versão nova.',
     mudouDesenho:
@@ -525,8 +547,9 @@ export const COMMON_LESSON_COPY: LessonCopy = {
       `Crie no ${ferramenta}, guarde na sua conta e volte para atualizar a galeria.`,
     maisItens: 'Mostrar mais criações',
     enviar: (quantos) => `Enviar${quantos ? ` (${quantos})` : ''}`,
-    recado: 'Recado (opcional)',
-    erro: 'Não foi possível carregar suas criações. Tente novamente.',
+    // O componente completa com "(opcional)".
+    recado: 'Recado',
+    erro: 'Não foi possível carregar suas criações. Tente de novo.',
     abrirNoPinta: GALERIA_ABRA_NO_PINTA,
   },
   material: {
@@ -540,6 +563,8 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     vincularPdf:
       'Vincule um PDF a este bloco de materiais para mostrar o Passo a passo do projeto aqui.',
     baixaNaAula: 'baixa na aula',
+    obrigatorio: 'Obrigatório para avançar',
+    baixeParaSeguir: 'Baixe para seguir',
   },
   certificado: {
     locked: 'Conclua as aulas de antes e seu certificado aparece aqui!',

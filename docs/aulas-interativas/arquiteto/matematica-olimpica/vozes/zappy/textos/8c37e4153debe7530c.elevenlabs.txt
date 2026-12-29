@@ -1,0 +1,1 @@
+[engaging, conversational voice] O menor valor é 4, com x é igual a 6. Um quadrado nunca é negativo, e (x menos 6) ao quadrado vale 0 só quando x é 6. Com qualquer outro x, sobra algo a mais que 4.

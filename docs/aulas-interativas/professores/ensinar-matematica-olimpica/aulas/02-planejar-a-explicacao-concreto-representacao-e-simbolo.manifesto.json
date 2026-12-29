@@ -1,0 +1,144 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-02-planejar-a-explicacao-concreto-representacao-e-simbolo",
+  "title": "Planejar a explicação: concreto, representação e símbolo",
+  "blocks": [
+    {
+      "key": "video-2-ideia",
+      "plannedVideo": "Título: A conta certa, a resposta errada\n\nFala integral e direção visual no roteiro 02-planejar-a-explicacao-concreto-representacao-e-simbolo.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-2-caso",
+      "plannedVideo": "Título: As caixas de ovos\n\nFala integral e direção visual no roteiro 02-planejar-a-explicacao-concreto-representacao-e-simbolo.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-2-aplicar",
+      "plannedVideo": "Título: Nesta semana: uma explicação em três passos\n\nFala integral e direção visual no roteiro 02-planejar-a-explicacao-concreto-representacao-e-simbolo.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma turma de 3º ano repartiu doze fichas entre três crianças, com as fichas na mesa. Qual passo vem antes de escrever a conta?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Escrever a conta no quadro e pedir que a turma copie</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Desenhar os três grupos de quatro e dizer o papel de cada número</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir mais três repartições com fichas antes de escrever qualquer coisa</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Cada número da conta tem um papel na história das fichas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Uma turma de 3º ano repartiu doze fichas entre três crianças, com as fichas na mesa. Qual passo vem antes de escrever a conta?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Escrever a conta no quadro e pedir que a turma copie"
+            },
+            {
+              "id": "b",
+              "label": "Desenhar os três grupos de quatro e dizer o papel de cada número"
+            },
+            {
+              "id": "c",
+              "label": "Pedir mais três repartições com fichas antes de escrever qualquer coisa"
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "O desenho guarda o que as fichas mostraram e faz a ponte para o símbolo. Mais repartições sem registro adiam essa ponte."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma turma de 5º ano soma frações de mesmo denominador, mas erra quando os denominadores são diferentes. Qual explicação planejar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Ensinar a regra do mínimo múltiplo comum e treinar com dez contas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Mostrar a soma numa pizza colorida e depois passar direto à regra</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Usar tiras iguais e trocar os pedaços por outros do mesmo tamanho</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Somar pedaços pede que os pedaços tenham o mesmo tamanho.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Uma turma de 5º ano soma frações de mesmo denominador, mas erra quando os denominadores são diferentes. Qual explicação planejar?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Ensinar a regra do mínimo múltiplo comum e treinar com dez contas"
+            },
+            {
+              "id": "b",
+              "label": "Mostrar a soma numa pizza colorida e depois passar direto à regra"
+            },
+            {
+              "id": "c",
+              "label": "Usar tiras iguais e trocar os pedaços por outros do mesmo tamanho"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "A tira mostra por que os pedaços precisam ter o mesmo tamanho antes de somar. A regra vem depois, como resumo do desenho."
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A conta certa, a resposta errada",
+      "objective": "Planejar uma explicação que vai do objeto ao desenho e do desenho ao símbolo, dizendo o que cada número representa, com um exemplo resolvido e um caso novo com menos apoio.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "As caixas de ovos",
+      "objective": "Planejar uma explicação que vai do objeto ao desenho e do desenho ao símbolo, dizendo o que cada número representa, com um exemplo resolvido e um caso novo com menos apoio.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Nesta semana: uma explicação em três passos",
+      "objective": "Planejar uma explicação que vai do objeto ao desenho e do desenho ao símbolo, dizendo o que cada número representa, com um exemplo resolvido e um caso novo com menos apoio.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a evidência de aprendizagem e justificar a próxima decisão didática.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+      }
+    }
+  ]
+}

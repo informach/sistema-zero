@@ -39,7 +39,18 @@ interface LessonChromeContextValue {
   toggleOutline: () => void
   /** Um editor aberto toma toda a largura; a galeria preserva a escolha do menu. */
   setWorkspaceActive: (active: boolean) => void
+  /** No Kids, a preparação e a revisão da oficina usam a navegação do desktop. */
+  setLiveOverview: (active: boolean) => void
+  /**
+   * Na galeria de uma ferramenta o menu fica (e o tablet em pé mantém a barra de baixo), como no
+   * Criar; só a criação aberta recolhe.
+   */
+  galleryNav: boolean
+  /** Os dois valores que o servidor escreveu no HTML: quem chega depois hidrata com eles. */
+  noHtml: { galleryNav: boolean; navCollapsed: boolean }
 }
+
+const SEM_MENU = { galleryNav: false, navCollapsed: false }
 
 const INERT: LessonChromeContextValue = {
   navHidden: false,
@@ -51,6 +62,9 @@ const INERT: LessonChromeContextValue = {
   toggleNav: () => {},
   toggleOutline: () => {},
   setWorkspaceActive: () => {},
+  setLiveOverview: () => {},
+  galleryNav: false,
+  noHtml: SEM_MENU,
 }
 
 /**
@@ -83,19 +97,21 @@ function useMinWidth(minWidthPx: number): boolean {
 const LessonChromeContext = createContext<LessonChromeContextValue>(INERT)
 
 /**
- * Em aulas e ferramentas de criação, o menu esquerdo começa recolhido a cada
- * entrada. Na aula, a lista da direita também começa recolhida. Fora dessas
- * telas, como em Criar, o menu esquerdo permanece aberto.
+ * Em aulas e criações abertas, o menu esquerdo começa recolhido a cada entrada.
+ * Na aula, a lista da direita também começa recolhida. Fora dessas telas, como em
+ * Criar e nas galerias das ferramentas, o menu esquerdo permanece aberto.
  */
 export function FocusModeProvider({
   viewerId,
+  collapseGallery = false,
   children,
 }: {
   viewerId: string | null
+  /** Galerias da Faísca no desktop também têm alça. O editor continua sem menu. */
+  collapseGallery?: boolean
   children: ReactNode
 }) {
   const pathname = usePathname()
-  const isTablet = useMinWidth(768) // md — barra esquerda (menu)
   const onLesson = isLessonPath(pathname)
   // A régua do foco é UMA (`isFocusRoutePath`): aula + apps embarcados + telas de foco de
   // altura livre (o Quarto). Somar as listas aqui foi o que fez a distinção entre "recolhe o
@@ -117,8 +133,22 @@ export function FocusModeProvider({
   const workspaceActive =
     inCreationTool &&
     (studioProOpen || (workspace?.path === pathname && workspace.viewerId === viewerId))
+  const galleryNav = inCreationTool && !workspaceActive
+  const collapsibleGallery = galleryNav && collapseGallery
+  const hasSideMenu = useMinWidth(galleryNav ? 1024 : 768)
+  const [overviewPath, setOverviewPath] = useState<string | null>(null)
+  const setLiveOverview = useCallback(
+    (active: boolean) => {
+      setOverviewPath((previous) => (active ? pathname : previous === pathname ? null : previous))
+    },
+    [pathname],
+  )
+  const liveOverview = overviewPath !== null && overviewPath === pathname
   const navHidden =
-    onFocus && (workspaceActive || !(focusChrome?.path === pathname && focusChrome.navOpen))
+    onFocus &&
+    !liveOverview &&
+    (!galleryNav || collapsibleGallery) &&
+    (workspaceActive || !(focusChrome?.path === pathname && focusChrome.navOpen))
   const outlineHidden = onLesson
     ? !(focusChrome?.path === pathname && focusChrome.outlineOpen)
     : false
@@ -164,9 +194,15 @@ export function FocusModeProvider({
   )
 
   const value = useMemo<LessonChromeContextValue>(() => {
-    const navAvailable = onFocus && isTablet && !workspaceActive
+    const navAvailable =
+      onFocus &&
+      hasSideMenu &&
+      !workspaceActive &&
+      (!galleryNav || collapsibleGallery) &&
+      !liveOverview
     // A lista de aulas é EXCLUSIVA da aula: nos apps embarcados ela nem existe.
     const outlineAvailable = onLesson
+    const galeriaNoHtml = inCreationTool && !studioProOpen
     return {
       navHidden,
       outlineHidden,
@@ -179,9 +215,19 @@ export function FocusModeProvider({
       toggleNav,
       toggleOutline,
       setWorkspaceActive,
+      setLiveOverview,
+      galleryNav,
+      noHtml: {
+        galleryNav: galeriaNoHtml,
+        navCollapsed: onFocus && (!galeriaNoHtml || collapsibleGallery),
+      },
     }
   }, [
-    isTablet,
+    galleryNav,
+    inCreationTool,
+    studioProOpen,
+    hasSideMenu,
+    collapsibleGallery,
     onFocus,
     onLesson,
     navHidden,
@@ -190,6 +236,8 @@ export function FocusModeProvider({
     toggleNav,
     toggleOutline,
     setWorkspaceActive,
+    setLiveOverview,
+    liveOverview,
   ])
 
   return <LessonChromeContext.Provider value={value}>{children}</LessonChromeContext.Provider>
@@ -203,10 +251,8 @@ export function useFocusMode(): LessonChromeContextValue {
  * Fallback do `<Suspense>` da sidebar no layout `(app)` (a chrome carrega avatar +
  * gamificação por trás). Espelha o esqueleto antigo, mas REAGE a `navCollapsed` para
  * já vir recolhido no 1º paint quando a aula começa —
- * senão piscaria a barra aberta antes da barra real montar. ⚠️ A largura acompanha a
- * do `AppSidebar` (16.75rem, as telas-modelo de 11/09/2026): diferente, a página pula
- * de lado quando o menu real chega. A cor também (a âncora escura do Pen): um esqueleto
- * claro piscaria branco antes de o menu escuro chegar.
+ * senão piscaria a barra aberta antes da barra real montar. A largura e a cor são as do
+ * menu (`--fx-menu`): diferentes, a página pularia de lado ou piscaria quando ele chegasse.
  */
 export function SidebarFallback() {
   const { navCollapsed } = useFocusMode()
@@ -216,9 +262,8 @@ export function SidebarFallback() {
       inert={navCollapsed}
       aria-hidden={navCollapsed}
       className={cn(
-        'sticky top-0 hidden h-screen shrink-0 overflow-hidden border-(--menu-2) bg-(--menu) md:block',
-        'kids-menu transition-[width,border,opacity] duration-300 ease-in-out motion-reduce:transition-none',
-        navCollapsed ? 'w-0 border-r-0 opacity-0' : 'w-(--kids-menu-width) border-r opacity-100',
+        'kids-menu sticky top-0 hidden h-dvh shrink-0 overflow-hidden bg-(--menu)',
+        navCollapsed ? 'w-0 opacity-0 md:block' : 'w-(--fx-menu) opacity-100 lg:block',
       )}
     />
   )

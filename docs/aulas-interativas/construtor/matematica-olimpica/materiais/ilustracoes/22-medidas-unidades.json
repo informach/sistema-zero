@@ -1,0 +1,96 @@
+{
+  "kind": "illustration",
+  "title": "O comprimento não mudou",
+  "description": "A mesma fita de seis unidades pequenas corresponde a três unidades grandes, cada uma com o dobro do comprimento. Os começos estão alinhados.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [90, 65],
+      "width": 600,
+      "height": 60,
+      "color": "violet",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [90.0, 175],
+      "width": 100.0,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [190.0, 175],
+      "width": 100.0,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [290.0, 175],
+      "width": 100.0,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [390.0, 175],
+      "width": 100.0,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [490.0, 175],
+      "width": 100.0,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [590.0, 175],
+      "width": 100.0,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [90.0, 285],
+      "width": 200.0,
+      "height": 60,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [290.0, 285],
+      "width": 200.0,
+      "height": 60,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [490.0, 285],
+      "width": 200.0,
+      "height": 60,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [90, 400],
+      "text": "Mesma fita. Unidades diferentes.",
+      "size": 28,
+      "color": "ink"
+    }
+  ]
+}

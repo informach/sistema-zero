@@ -53,19 +53,37 @@ export class DrizzleRepositorioDeDesafios implements RepositorioDeDesafios {
     if (filtro.ilha) condicoes.push(eq(desafios.ilha, filtro.ilha))
     if (filtro.tipo) condicoes.push(eq(desafios.tipo, filtro.tipo))
     if (filtro.situacao) condicoes.push(eq(desafios.situacao, filtro.situacao))
-    const linhas = await this.db
-      .select()
-      .from(desafios)
+    const linhas = await this.leituraAtual()
       .where(condicoes.length > 0 ? and(...condicoes) : undefined)
       .orderBy(asc(desafios.publico), asc(desafios.ilha), asc(desafios.ordem), asc(desafios.slug))
-    return this.comPublicados(linhas)
+    return linhas.map(paraLeituraAtual)
   }
 
   async ler(id: string): Promise<DesafioNoBanco | null> {
-    const [linha] = await this.db.select().from(desafios).where(eq(desafios.id, id))
-    if (!linha) return null
-    const [comBlocos] = await this.comPublicados([linha])
-    return comBlocos ?? null
+    const [linha] = await this.leituraAtual().where(eq(desafios.id, id)).limit(1)
+    return linha ? paraLeituraAtual(linha) : null
+  }
+
+  /** Um snapshot, sem transportar outra cópia do conteúdo publicado para comparar no app. */
+  private leituraAtual() {
+    return this.db
+      .select({
+        linha: desafios,
+        blocosPublicados: desafioPublicacoes.blocosExigidos,
+        alteradoDepoisDePublicar: sql<boolean>`
+          ${desafioPublicacoes.desafioId} is not null and (
+            ${desafios.conteudo} is distinct from ${desafioPublicacoes.conteudo}
+            or ${metadadosEmSql()} is distinct from ${desafioPublicacoes.metadados}
+          )`,
+      })
+      .from(desafios)
+      .leftJoin(
+        desafioPublicacoes,
+        and(
+          eq(desafioPublicacoes.desafioId, desafios.id),
+          eq(desafioPublicacoes.revisao, desafios.revisaoPublicada),
+        ),
+      )
   }
 
   async lerPublicacaoParaAnalise(id: string, revisao: number) {
@@ -136,7 +154,7 @@ export class DrizzleRepositorioDeDesafios implements RepositorioDeDesafios {
             .set({
               situacao: 'publicado',
               revisaoPublicada: e.revisaoBase,
-              metadadosPublicados: sql`jsonb_build_object('slug', ${desafios.slug}, 'publico', ${desafios.publico}, 'ilha', ${desafios.ilha}, 'tipo', ${desafios.tipo}, 'quadro', ${desafios.quadro}, 'ordem', ${desafios.ordem})`,
+              metadadosPublicados: metadadosEmSql(),
               atualizadoEm: e.agora,
               atualizadoPor: e.por,
             })
@@ -218,7 +236,10 @@ export class DrizzleRepositorioDeDesafios implements RepositorioDeDesafios {
     return d
   }
 
-  /** Junta os blocos congelados da última publicação de cada desafio (uma consulta). */
+  /**
+   * Enriquece a linha EXATA devolvida pelo CAS da escrita. Relê só a cópia imutável da
+   * publicação; reler o cadastro aqui poderia devolver a revisão de outro escritor.
+   */
   private async comPublicados(linhas: Linha[]): Promise<DesafioNoBanco[]> {
     const publicadas = linhas.filter((l) => l.revisaoPublicada !== null)
     const publicados = new Map<
@@ -249,6 +270,21 @@ export class DrizzleRepositorioDeDesafios implements RepositorioDeDesafios {
           canonicalJson(d.metadados) !== canonicalJson(publicado.metadados))
       return d
     })
+  }
+}
+
+function metadadosEmSql() {
+  return sql`jsonb_build_object('slug', ${desafios.slug}, 'publico', ${desafios.publico}, 'ilha', ${desafios.ilha}, 'tipo', ${desafios.tipo}, 'quadro', ${desafios.quadro}, 'ordem', ${desafios.ordem})`
+}
+
+function paraLeituraAtual(row: {
+  linha: Linha
+  blocosPublicados: string[] | null
+  alteradoDepoisDePublicar: boolean
+}): DesafioNoBanco {
+  return {
+    ...paraDominio(row.linha, row.blocosPublicados),
+    alteradoDepoisDePublicar: row.alteradoDepoisDePublicar,
   }
 }
 

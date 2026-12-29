@@ -64,7 +64,7 @@ const paletaDaNave = types(
     readFileSync(
       resolve(
         import.meta.dirname,
-        '../../aulas-interativas/construtor/prototipos-base/2d/nave-2d-completo.szproject.json',
+        '../../aulas-interativas/arquivados/prototipos-base/2d/nave-2d-completo.szproject.json',
       ),
       'utf8',
     ),

@@ -1,0 +1,622 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1651,
+      "y": 210,
+      "escala": 1.1,
+      "de": "o dedé a"
+    },
+    {
+      "id": "zappy",
+      "x": 1651,
+      "y": 266,
+      "escala": 0.87,
+      "de": {
+        "fala": "pronto duas",
+        "offset": -0.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "então são"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-guardar-tapete",
+      "id": "tapete",
+      "x": 405,
+      "y": 602,
+      "escala": 1,
+      "de": "o dedé a",
+      "ate": "mostre nos"
+    },
+    {
+      "arte": "clube-detetive-guardar-garagem",
+      "id": "casa-0",
+      "x": 419,
+      "y": 209,
+      "escala": 1,
+      "de": "em cada garagem",
+      "ate": "mostre nos"
+    },
+    {
+      "arte": "clube-detetive-guardar-garagem",
+      "id": "casa-1",
+      "x": 774,
+      "y": 209,
+      "escala": 1,
+      "de": "duas guardam",
+      "ate": "mostre nos"
+    },
+    {
+      "arte": "clube-detetive-guardar-garagem",
+      "id": "casa-2",
+      "x": 1129,
+      "y": 209,
+      "escala": 1,
+      "de": "então são",
+      "ate": "mostre nos"
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-0",
+      "id": "carro-0",
+      "x": 472,
+      "y": 618,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma garagem cheia",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 455,
+          "y": 315,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-1",
+      "id": "carro-1",
+      "x": 679,
+      "y": 618,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma garagem cheia",
+            "offset": 0.33999999999999997,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 597,
+          "y": 315,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-2",
+      "id": "carro-2",
+      "x": 886,
+      "y": 618,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma garagem cheia",
+            "offset": 0.53,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 455,
+          "y": 416,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-3",
+      "id": "carro-3",
+      "x": 1093,
+      "y": 618,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma garagem cheia",
+            "offset": 0.7200000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 597,
+          "y": 416,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-4",
+      "id": "carro-4",
+      "x": 1300,
+      "y": 618,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "duas guardam",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 810,
+          "y": 315,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-5",
+      "id": "carro-5",
+      "x": 472,
+      "y": 708,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "duas guardam",
+            "offset": 0.33999999999999997,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 952,
+          "y": 315,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-6",
+      "id": "carro-6",
+      "x": 679,
+      "y": 708,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "duas guardam",
+            "offset": 0.53,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 810,
+          "y": 416,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-7",
+      "id": "carro-7",
+      "x": 886,
+      "y": 708,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "duas guardam",
+            "offset": 0.7200000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 952,
+          "y": 416,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-8",
+      "id": "carro-8",
+      "x": 1093,
+      "y": 708,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "e uma com",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1165,
+          "y": 315,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-auto-9",
+      "id": "carro-9",
+      "x": 1300,
+      "y": 708,
+      "escala": 0.84,
+      "de": "o dedé a",
+      "ate": "mostre nos",
+      "mover": [
+        {
+          "em": {
+            "fala": "e uma com",
+            "offset": 0.33999999999999997,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1307,
+          "y": 315,
+          "duracao": 0.67,
+          "arco": 31
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-sobra",
+      "id": "sobra",
+      "x": 1068,
+      "y": 689,
+      "escala": 1,
+      "de": "sobraram dois",
+      "ate": "então são"
+    },
+    {
+      "arte": "clube-detetive-guardar-conta-0",
+      "id": "conta-0",
+      "x": 528,
+      "y": 99,
+      "escala": 1,
+      "de": "guarda quatro",
+      "ate": "duas guardam"
+    },
+    {
+      "arte": "clube-detetive-guardar-conta-1",
+      "id": "conta-1",
+      "x": 577,
+      "y": 99,
+      "escala": 1,
+      "de": {
+        "fala": "duas guardam",
+        "offset": 0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "olha só",
+        "offset": -0.5,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-guardar-livre",
+      "id": "lugar-0",
+      "x": 1161,
+      "y": 410,
+      "escala": 1,
+      "de": {
+        "fala": "vagas livres",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos"
+    },
+    {
+      "arte": "clube-detetive-guardar-livre",
+      "id": "lugar-1",
+      "x": 1303,
+      "y": 410,
+      "escala": 1,
+      "de": {
+        "fala": "vagas livres",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos"
+    },
+    {
+      "arte": "clube-detetive-guardar-estacionados",
+      "id": "resumo",
+      "x": 430,
+      "y": 319,
+      "escala": 1,
+      "de": "mostre nos"
+    },
+    {
+      "arte": "clube-detetive-guardar-total",
+      "id": "total",
+      "x": 891,
+      "y": 661,
+      "escala": 1,
+      "de": {
+        "fala": "três garagens a última",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "o dedé a",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "tapete",
+      "plano": "detalhe",
+      "zoom": 1.28,
+      "centroX": 960,
+      "centroY": 480,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "uma garagem cheia",
+      "ate": {
+        "fala": "pronto duas",
+        "offset": -0.58,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "proximo",
+      "zoom": 1.07,
+      "centroX": 960,
+      "centroY": 513,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "pronto duas",
+        "offset": -0.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "então são",
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "casa-2",
+      "plano": "detalhe",
+      "zoom": 1.37,
+      "centroX": 962,
+      "centroY": 509,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "então são",
+      "ate": "repare na",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "casa-2",
+      "plano": "detalhe",
+      "zoom": 2.74,
+      "centroX": 1298,
+      "centroY": 372,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "repare na",
+      "ate": "mostre nos",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "dez carrinhos",
+      "pose": "apresentar",
+      "segundos": 2.22,
+      "alvo": "tapete"
+    },
+    {
+      "ator": "helena",
+      "em": "de quantas",
+      "pose": "escuta",
+      "segundos": 5.98,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "de quantas",
+      "pose": "pensar",
+      "segundos": 5.97,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "o dedé usou",
+        "offset": 0.15,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "mostrar-tres",
+      "segundos": 4.48,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "mostre nos",
+      "pose": "escuta",
+      "segundos": 4.3,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dez carrinhos no tapete.",
+      "ilustracao": "tapete"
+    },
+    {
+      "acao": "Quatro vagas por garagem.",
+      "ilustracao": "casa-0"
+    },
+    {
+      "acao": "Duas garagens guardam oito.",
+      "ilustracao": "conta-1"
+    },
+    {
+      "acao": "Dois ainda estão fora.",
+      "ilustracao": "carro-9"
+    },
+    {
+      "acao": "A terceira garagem recebe o par.",
+      "ilustracao": "casa-2"
+    },
+    {
+      "acao": "Dedé conta nos dedos as três garagens usadas.",
+      "ilustracao": "total"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Pronto! Duas garagens já dão, né?",
+      "tomada": "fala-zappy-exp-mat-15",
+      "retiming": [
+        [0, 0],
+        [0.2, 0.2],
+        [0.51, 0.68],
+        [0.97, 1.01],
+        [1.82, 2.01],
+        [2.24, 2.05],
+        [2.28, 2.26],
+        [2.67, 2.79],
+        [3.04, 3.04]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "guarda quatro",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "duas guardam",
+          "offset": 1.09,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "b64e06e968202e0e78cedcfc6c1e16fc859acea0487b82effabc800406c2a24a",
+    "tempos": [
+      [5.91, 5.91],
+      [6.36, 6.35],
+      [6.59, 7.4],
+      [6.75, 7.54],
+      [7.03, 7.99],
+      [8.02, 8.02],
+      [15.32, 15.36],
+      [16.02, 15.73],
+      [16.39, 16.43],
+      [17.75, 17.78],
+      [17.89, 18.24],
+      [18.02, 18.72],
+      [18.75, 18.75],
+      [28.49, 28.59],
+      [28.99, 29.01],
+      [29.16, 29.44],
+      [29.49, 29.49],
+      [37.88, 37.89],
+      [38.45, 38.41],
+      [39.16, 39.43],
+      [39.7, 39.7]
+    ]
+  }
+}

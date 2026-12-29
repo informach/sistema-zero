@@ -1,9 +1,11 @@
-import type {
-  HelpCollectionView,
-  HelpTutorialDocument,
-  HelpTutorialEntry,
-  HelpTutorialStatus,
-  HelpTutorialView,
+import {
+  type HelpCollectionView,
+  type HelpTutorialDocument,
+  type HelpTutorialEntry,
+  type HelpTutorialKind,
+  type HelpTutorialStatus,
+  type HelpTutorialView,
+  helpTutorialKindOf,
 } from '@sistemazero/core/help'
 import type {
   HelpCollectionRecord,
@@ -44,6 +46,8 @@ export function toHelpTutorialEntry(
     summary: doc.summary,
     keywords: doc.keywords ?? [],
     toolRef: doc.toolRef ?? null,
+    // Lote 6: sempre presente na lista; o documento de antes (sem `kind`) é passo a passo.
+    kind: helpTutorialKindOf(doc),
     searchText: record.publishedSearchText ?? '',
     position: record.position,
     // A data que a criança vê é a do PUBLICADO: salvar rascunho não pode dizer "atualizado".
@@ -80,6 +84,8 @@ export interface HelpTutorialAdminSummaryView {
   title: string
   summary: string
   toolRef: string | null
+  /** Tipo do RASCUNHO (lote 6); ausente no documento = passo a passo. */
+  kind: HelpTutorialKind
   revision: number
   position: number
   /** O rascunho mudou depois da última publicação. */
@@ -110,6 +116,7 @@ export function toHelpTutorialAdminSummaryView(
     title: record.draft.title,
     summary: record.draft.summary,
     toolRef: record.draft.toolRef ?? null,
+    kind: helpTutorialKindOf(record.draft),
     revision: record.revision,
     position: record.position,
     hasUnpublishedChanges:

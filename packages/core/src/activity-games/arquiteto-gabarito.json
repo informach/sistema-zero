@@ -1,0 +1,1394 @@
+[
+  {
+    "key": "olitef-arquiteto-basico-autoral-dinheiro",
+    "source": "Para que existe dinheiro?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 2], [4, 1]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 90 podem pagar quatro cartazes e um kit ou dois cartazes e dois kits."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 2], [4, 1]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 120 menos R$ 90 dá R$ 30. Dessa sobra, a reserva também sai: R$ 30 menos R$ 20 dá R$ 10.",
+        "prediction": "R$ 10",
+        "detail": "Todo pedido custa um múltiplo de R$ 15. O maior que cabe é R$ 90."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Faltam R$ 2. O cabo vai a R$ 37. R$ 55 mais R$ 37 dá R$ 92, e a equipe tem R$ 90."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-pagamentos",
+    "source": "Dinheiro, conta, Pix e instituições",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Moeda de metal · Dura muitos anos. Cédula · Papel leve de carregar. Pix · Pagamento à distância."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Dedé: R$ 72 mais R$ 8 dá R$ 80. Debinha: R$ 38 menos R$ 8 dá R$ 30. O total dos dois continua R$ 110.",
+        "prediction": "R$ 110",
+        "detail": "A saída de uma conta é a entrada da outra. Não há tarifa neste caso."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 100. R$ 55 mais R$ 55 dá R$ 110. O novo Pix saiu do par: R$ 110 menos R$ 10 dá R$ 100. O total só cai quando o dinheiro vai para fora."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-necessidades",
+    "source": "O que importa nesta escolha?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Prioridade · Sem isso não há gravação. Extra · Recurso opcional. Pressão · Tenta apressar a compra."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 60 cabem em R$ 65 e sobram R$ 5. Como a turma já tem o cabo, a capa virou a prioridade.",
+        "prediction": "R$ 2",
+        "detail": "O cabo também faz parte da compra. Os dois somam R$ 63."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 30. R$ 300 mais R$ 80 dá R$ 380. R$ 380 menos R$ 350 dá R$ 30. O kit ajuda só quem precisa dos extras."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-orcamento",
+    "source": "Entradas, saídas e saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Uma reserva reduz o dinheiro livre sem deixar de pertencer ao projeto."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 2]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 30 mais R$ 25 dá R$ 55. O reembolso é uma entrada. O gasto que já foi pago continua registrado.",
+        "prediction": "Cai R$ 30",
+        "detail": "Uma saída extra reduz o dinheiro livre no mesmo valor."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 20. R$ 80 menos R$ 60 dá R$ 20. A conta era prevista para junho, mas o que vale é o mês em que o dinheiro saiu."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-precos",
+    "source": "Comparar o que realmente se compra",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Uma caixa A custa só R$ 18 e já traz as 6 canetas. Na caixa B cada caneta sai mais barata, mas a compra custa R$ 25."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "Três caixas A trazem 18 canetas e custam R$ 54. Duas caixas B trazem 20 canetas e custam R$ 50. B custa menos.",
+        "prediction": "Duas A",
+        "detail": "Nos dois casos é preciso comprar duas caixas. Compare os totais de R$ 36 e R$ 50."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Uma caixa de 10 por R$ 25. Ela já atende às nove pessoas. Com a caixa de 6, seriam duas: 2 vezes R$ 18 dá R$ 36."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-metas",
+    "source": "Quanto falta e em quanto tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[7, 4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Com R$ 60 iniciais, quatro aportes de R$ 90 completam R$ 420."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[8, 3]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 420 menos R$ 120 dá R$ 300. R$ 300 dividido por R$ 75 dá 4, então são quatro meses.",
+        "prediction": "R$ 390",
+        "detail": "Os aportes somam R$ 270. Acrescente os R$ 120 iniciais."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 120. R$ 500 menos R$ 140 dá R$ 360. R$ 360 dividido por 3 dá R$ 120. O aporte menor do começo aumenta os seguintes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-porcentagem",
+    "source": "Uma parte de qual total?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A parte em reais depende da base. A fração fica em 25%."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[6]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 60 dividido por R$ 120 dá 0,5, que é metade. O valor ficou igual e a verba caiu pela metade, então a fração dobrou.",
+        "prediction": "Aumenta",
+        "detail": "Um quarto de R$ 240 vale R$ 60. Antes, com R$ 160, valia R$ 40."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "20%. R$ 45 dividido por R$ 225 dá 0,2, que são 20%. O gasto não mudou, mas a verba cresceu."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-descontos",
+    "source": "Desconto, aumento e nova base",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[4, 4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 40 de desconto e R$ 32 de aumento levam a R$ 192."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[4, 5]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "50% de R$ 200 são R$ 100. Para voltar, o preço novo precisa subir outros R$ 100, que são ele inteiro de novo.",
+        "prediction": "Abaixo do inicial",
+        "detail": "A alta incide sobre um preço menor. Ela devolve só R$ 32 dos R$ 40 descontados."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "25%. R$ 200 menos R$ 160 dá R$ 40. R$ 40 dividido por R$ 160 dá 0,25. O preço com desconto é menor, por isso a alta precisa passar de 20%."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-juros-simples",
+    "source": "O valor inicial como referência",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A 2% sobre R$ 500, cada mês gera R$ 10. Três meses geram R$ 30."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 4]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "3% de R$ 300 são R$ 9 por mês. 3 vezes R$ 9 dá R$ 27. Nos juros simples, todo mês soma o mesmo valor.",
+        "prediction": "R$ 48",
+        "detail": "O ganho mensal é constante em R$ 12. Quatro meses somam R$ 48."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Os juros passam de R$ 40 para R$ 80. 4 vezes R$ 10 dá R$ 40. 8 vezes R$ 10 dá R$ 80. O capital de R$ 500 não muda."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-juros-compostos",
+    "source": "Quando os juros entram na base",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O primeiro mês rendeu R$ 20. Depois, 10% de R$ 220 renderam R$ 22."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[3]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 242 mais R$ 24,20 dá R$ 266,20. No juro composto, o juro de um mês entra na base do mês seguinte.",
+        "prediction": "Maior que o do segundo",
+        "detail": "O terceiro mês começa com os juros dos dois meses anteriores na base."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 24,20. R$ 220 mais R$ 22 dá R$ 242. 10% de R$ 242 são R$ 24,20. O juro cresce porque a base cresce."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-credito",
+    "source": "Uma parcela faz parte de um compromisso",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Quatro parcelas de R$ 60 totalizam R$ 240."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[6]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 70 menos R$ 16 dá R$ 54. Os juros pagam pelo uso do dinheiro. A parte que diminui a dívida se chama amortização.",
+        "prediction": "Sim",
+        "detail": "Seis prestações de R$ 70 somam R$ 420, R$ 60 acima do preço à vista."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 145. R$ 90 menos R$ 10 dá R$ 80. R$ 225 menos R$ 80 dá R$ 145."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-inflacao",
+    "source": "O mesmo dinheiro compra a mesma coisa?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[5]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Quando os dois valores coincidem, o ganho real é zero."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[11]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 111 divididos por R$ 110 dão cerca de 1,009. São cerca de 0,9% a mais, porque o R$ 1 que sobra se compara com a cesta de R$ 110.",
+        "prediction": "A mesma quantidade",
+        "detail": "Os dois valores foram multiplicados pelo mesmo fator."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O poder de compra se manteve. A renda e a cesta subiram os mesmos 4%. A pessoa compra a mesma cesta de antes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-selic",
+    "source": "A taxa de referência e o Copom",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Selic · Taxa básica. IPCA · Preços ao consumidor. Crédito · Juros do contrato."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "18% menos 10,5% dá 7,5. Quando duas taxas são subtraídas, a diferença se mede em pontos percentuais.",
+        "prediction": "A taxa do contrato",
+        "detail": "A meta influencia o mercado. A taxa do contrato é a que vale para o financiamento."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A nova taxa do cartão é incerta. O Copom decide a meta. A loja decide a taxa do cartão e ainda soma custos e risco de atraso. Sem ler o contrato, não dá para saber."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-pib",
+    "source": "Produção não conta toda a história",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[10]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "10 peças a R$ 12 dão R$ 120."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[8]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "10 menos 8 dá 2. São 2 peças a menos em 10, uma queda de 20%. O preço subiu, por isso a receita continuou em R$ 120.",
+        "prediction": "Menos peças",
+        "detail": "A mesma receita passou de 10 peças de R$ 12 para 8 peças de R$ 15."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Não. Ele só soma o valor produzido. Crescer com responsabilidade pede olhar outros números junto: a água, as contas do governo e a vida das pessoas."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-poupar",
+    "source": "Guardar, investir e ter um objetivo",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Meta · Destino e data. Aporte · Valor que entrou de fora. Rendimento · Variação da aplicação."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 1.010 menos R$ 1.004 dá R$ 6. Com a nova data, os dois planos chegam a tempo, e o valor passa a decidir.",
+        "prediction": "R$ 1.004",
+        "detail": "A segunda quantia só chega quinze dias depois do pagamento."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Se o dinheiro fica disponível a tempo. O intercâmbio agora é no mês que vem. Se o dinheiro ficar preso até depois disso, o rendimento não paga a viagem."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-risco",
+    "source": "Risco, retorno, prazo e liquidez",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Crédito · Falta de pagamento. Mercado · Oscilação do preço. Liquidez · Acesso a tempo."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Risco de liquidez é não conseguir transformar o título em dinheiro na hora em que se precisa. Aqui não apareceu comprador.",
+        "prediction": "De mercado",
+        "detail": "A perda vem do preço de venda. O emissor pode estar pagando em dia."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Se o título tem cobertura e até que valor. Falta de pagamento é risco de crédito. A cobertura do Fundo Garantidor de Créditos vale só para certos títulos e até um limite."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-renda-fixa",
+    "source": "O que fica combinado na renda fixa?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Prefixada · Taxa definida. Pós-fixada · Segue uma referência. Híbrida · Índice e taxa."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "9% de R$ 200 são R$ 18. 8% de R$ 200 são R$ 16. R$ 18 menos R$ 16 dá R$ 2.",
+        "prediction": "A",
+        "detail": "A regra de B é conhecida, mas o CDI do ano ainda pode mudar."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O preço de venda hoje. A oferta foi de R$ 231 para R$ 238. No vencimento continua valendo o combinado, R$ 250. Só muda o que recebe quem vende antes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-indexadores",
+    "source": "CDI, IPCA e comparações de rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A 100% do CDI, o ganho bruto do modelo é igual à referência."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[6]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "8,8% menos 8% dá 0,8. Os 110% são calculados sobre o CDI. Eles não somam 10 pontos à taxa.",
+        "prediction": "8,8%",
+        "detail": "O multiplicador é 1,10. Multiplique a referência de 8% por ele."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Não. É preciso conferir a regra diária. No modelo de um período, 110% de 8% são 8,8%. Com a conta de cada dia, o resultado muda um pouco, e o contrato diz como calcular."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-poupanca",
+    "source": "Poupar é uma ação; poupança é um produto",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Poupar · Hábito. Poupança · Produto financeiro. Aniversário · Fecha um ciclo."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Os R$ 30 já estavam poupados. O dinheiro trocou de lugar, então o total guardado continua igual.",
+        "prediction": "Os dois",
+        "detail": "Os dois deixaram dinheiro para depois. Só Dedé usou a caderneta."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "70% da meta, passados para o mês. Nos depósitos novos, com a meta até 8,5% ao ano, a parcela adicional é 70% da meta, convertida para o mês. A TR entra além disso."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-titulos-publicos",
+    "source": "Os títulos do Tesouro e seus objetivos",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Selic · Taxa básica. Prefixado · Taxa definida. IPCA+ · Inflação mais taxa."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "5 vezes 12 dá 60. O Educa+ paga uma vez por mês durante a fase de renda.",
+        "prediction": "Educa+",
+        "detail": "Os pagamentos duram cinco anos no Educa+ e vinte no RendA+."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Datas e duração dos pagamentos. A renda precisa começar junto com a faculdade e durar até o fim dela. Por isso se olham as datas e a duração, e não só o nome do título."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-cdb",
+    "source": "Quem recebe o empréstimo?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "CDB · Banco. RDC · Cooperativa. Tesouro · Título público."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Quem deve é quem emitiu: o Banco Ponte no CDB e a Cooperativa Vale no RDC. A corretora só mostra as opções.",
+        "prediction": "Não",
+        "detail": "O CDB é dívida do banco e o RDC, da cooperativa. O aplicativo só mostra os dois."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O banco emissor. O Banco Ponte emitiu o CDB e ficou com a dívida. Quem mostra o anúncio só faz a propaganda."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-garantias",
+    "source": "Proteção tem cobertura e limite",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Produto · O tipo do investimento. Emissor · Quem assumiu a dívida. Limite · Valor máximo."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O banco continua em dia, então o FGC não entra. Receber menos por vender antes do prazo é risco de mercado.",
+        "prediction": "CDB elegível",
+        "detail": "Uma ação representa participação na empresa. Não é um depósito bancário."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 310 mil. R$ 170 mil e R$ 140 mil ficam, cada um, abaixo de R$ 250 mil. R$ 170 mil mais R$ 140 mil dá R$ 310 mil."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-acoes",
+    "source": "Emprestar e ser sócio são papéis diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A distribuição de R$ 6 apenas compensou a queda de R$ 6."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[5]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "5 vezes R$ 2 dá R$ 10. O próximo dividendo pode ser outro, então essa conta vale só para este caso.",
+        "prediction": "Perda de R$ 2",
+        "detail": "Os dividendos compensaram a queda de preço. Os custos continuam na conta."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Perda de R$ 1. R$ 38 mais R$ 3 dá R$ 41. A compra e os custos somam R$ 42. Entrou R$ 1 a menos do que saiu."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-bolsa",
+    "source": "Bolsa, índices e diferentes fundos",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "1851 · Começo no Brasil. 2008 · Duas viram uma. 2017 · Bolsa de hoje."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O índice é uma média com pesos. Umas ações sobem e outras caem no mesmo dia, e o grupo ainda pode terminar em alta.",
+        "prediction": "Pode",
+        "detail": "O índice reúne ativos com pesos e variações diferentes."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Não. Ele segue o próprio índice. ETF é um fundo que acompanha um índice. Se o índice dele é outro, a variação também é outra."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-retorno-real",
+    "source": "Ganhar reais e ganhar poder de compra",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[7]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Quando os dois valores coincidem, o ganho real é zero."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[15]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "111 dividido por 110 dá 1,009, com arredondamento. São cerca de 0,9% de ganho real, porque o R$ 1 que sobra se compara com a cesta de R$ 110.",
+        "prediction": "Fica igual",
+        "detail": "Depois dos custos restam R$ 110, o preço da mesma cesta."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "10%. R$ 112 menos R$ 2 dá R$ 110. Com a cesta em R$ 100, o saldo compra uma cesta e mais um décimo dela."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-valor-tempo",
+    "source": "Comparar valores em datas diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Daqui a um mês, R$ 210 equivalem a R$ 200 hoje sob essa regra."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[6]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 222 menos R$ 220,50 dá R$ 1,50. Só se comparam valores que estão na mesma data.",
+        "prediction": "R$ 220,50",
+        "detail": "Os juros do segundo mês incidem sobre R$ 210."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Receber depois, R$ 10 a mais. 5% de R$ 200 são R$ 10, e R$ 200 mais R$ 10 dá R$ 210. A proposta para depois é de R$ 220."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-digital",
+    "source": "Ofertas, pressão e proteção dos dados",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Pressão · Prazo forçado. Segredo · Dado a proteger. Canal oficial · Acesso independente."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Avisar sem repassar o link protege a amiga e corta o caminho do golpe. Ela pode confirmar pelo número que já tinha.",
+        "prediction": "Usar outro canal conhecido",
+        "detail": "A foto pode ter sido copiada. Abra um contato verificado por conta própria."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 84, ou R$ 5 a menos. 3 vezes R$ 28 dá R$ 84. R$ 89 menos R$ 84 dá R$ 5. A opção verificada custa menos e não pede senha."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-prova",
+    "source": "Como pensar e conferir suas respostas",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Hipótese · O que espero. Teste · O que mudo. Evidência · O que observei."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "10% de R$ 200 são R$ 20. 10% de R$ 150 são R$ 15. R$ 20 menos R$ 15 dá R$ 5. O percentual ficou igual, mas o preço diminuiu.",
+        "prediction": "Diminui",
+        "detail": "A base menor reduz o desconto de R$ 20 para R$ 15."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Um quarto. R$ 120 menos R$ 90 dá R$ 30. R$ 30 dividido por R$ 120 dá 0,25, que é um quarto."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-01",
+    "source": "Instituições e supervisão",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "BC · Banco Central. CVM · Valores mobiliários. Susep · Seguros privados."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A Previc cuida da previdência fechada, como o fundo de pensão de uma empresa. A Susep cuida dos planos abertos a qualquer pessoa.",
+        "prediction": "Aberta ou fechada",
+        "detail": "A Previc atua no segmento fechado e a Susep no aberto."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Previc. Ela cuida das entidades fechadas. A Susep fica com os seguros e a previdência aberta, e a CVM, com as ações."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-02",
+    "source": "A referência de uma regra",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "TR · Taxa Referencial. CDI · Referência de juros. IPCA · Índice de preços."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "0,95 vezes 10% dá 9,5%. É um pouco menos que o CDI.",
+        "prediction": "Menor que o CDI",
+        "detail": "Multiplicar uma taxa positiva por 0,95 reduz seu valor."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "6%. 1,20 vezes 5% dá 6%. O contrato não mudou. Quem caiu foi a referência."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-03",
+    "source": "Acesso e crédito do rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Depósito · Entrada inicial. Aniversário · Crédito mensal. Acesso · Possibilidade de saque."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Dá para sacar em qualquer dia, mas o rendimento só entra quando o depósito completa mais um mês. Quem saca antes perde o ciclo em curso.",
+        "prediction": "Ainda não",
+        "detail": "O aniversário de 8 de maio ainda não chegou."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Um ciclo já foi remunerado. De 10 de junho a 10 de julho passa um mês completo. O rendimento desse ciclo entra na conta, e o ciclo seguinte está só começando."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-04",
+    "source": "Selic, Prefixado e IPCA+",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Selic · Taxa de referência. Prefixado · Taxa nominal fixa. IPCA+ · Inflação mais taxa."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 200 menos R$ 196 dá R$ 4. A cotação subiu, mas ainda está abaixo do preço de compra.",
+        "prediction": "R$ 188",
+        "detail": "A venda antes do vencimento usa o preço disponível agora."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ganho de R$ 5. R$ 205 menos R$ 200 dá R$ 5. Esse ganho só existe se a venda for feita agora."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-05",
+    "source": "Educa+ e RendA+",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Educa+ · Estudos. RendA+ · Aposentadoria. Conversão · Início da renda."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "240 menos 60 dá 180. 12 parcelas são um ano, e 180 dividido por 12 dá 15. Ainda faltam 15 anos de renda.",
+        "prediction": "15 anos",
+        "detail": "A diferença é de 180 parcelas. Divida por 12 para obter anos."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "36 em cada plano. 3 vezes 12 dá 36. Nos três primeiros anos, os dois títulos pagam a mesma quantidade de parcelas."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-06",
+    "source": "Tesouro Reserva e condições próprias",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Referência · Taxa usada. Acesso · Prazo para receber. Condições · Outras regras."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "0h30 fica dentro da pausa, que vai de 0h a 1h. A partir de 1h o resgate volta, também no sábado.",
+        "prediction": "Na segunda",
+        "detail": "Sábado e domingo não são dias úteis."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Sim. O resgate também funciona no domingo. Às 9h já passou a pausa, que vai de 0h a 1h."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-07",
+    "source": "LCI e LCA",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "LCI · Imobiliário. LCA · Agronegócio. Carência · Espera mínima."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O dia 190 e o dia 270 vêm antes do dia 300. Com a nova data, o prazo deixa de ser um problema.",
+        "prediction": "Só uma",
+        "detail": "Só a LCA libera antes do dia 200. A LCI chega depois."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 62,50. 20% de R$ 62,50 são R$ 12,50. Tirando o imposto, sobram R$ 50, o mesmo que a LCI."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-08",
+    "source": "RDC, RDB e mecanismos de proteção",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Cooperativa · Clientes são donos. Financeira · Empréstimo sem ser banco. Consórcio · Grupo que espera a vez."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Cota de fundo não é depósito. Por isso ela fica fora do FGC e do FGCoop, mesmo vendida pelo mesmo banco.",
+        "prediction": "FGCoop",
+        "detail": "A proteção de depósitos de cooperativas segue o mecanismo próprio."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Nenhuma dessas garantias. Ação é uma parte da empresa, não um depósito. Se o preço cair, nem o FGC nem o FGCoop pagam a diferença."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-09",
+    "source": "Cobertura por produto e instituição",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "CDB · Depósito elegível. Ação · Sócio. Fundo · Cota."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 140 mil mais R$ 140 mil dá R$ 280 mil. R$ 280 mil menos R$ 250 mil dá R$ 30 mil.",
+        "prediction": "Somar os créditos",
+        "detail": "A regra considera o grupo de bancos e o titular."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A soma de cada grupo. Agora são dois grupos, cada um com o seu teto. O que está no mesmo grupo se soma, mesmo com nomes de banco diferentes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-10",
+    "source": "FII e Fiagro",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "FII · Imóveis e títulos. Fiagro · Setor agro. Cota · Parte do fundo."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 5 mais R$ 2 dá R$ 7 por cota. 4 vezes R$ 7 dá R$ 28.",
+        "prediction": "Ainda é incerto",
+        "detail": "O histórico não determina o próximo pagamento."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Os dois meses pagaram valores diferentes. Março pagou R$ 6 e abril pagou R$ 3. Isso já aconteceu. Maio ainda não tem valor certo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-11",
+    "source": "ETF, BDR e ativo representado",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "BDR · Certificado. ETF · Fundo de índice. Índice · Referência."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "20 vezes R$ 5 dá R$ 100. 20 vezes R$ 6 dá R$ 120. Só o câmbio mudou, e o valor em reais mudou junto.",
+        "prediction": "Sobe",
+        "detail": "Cada dólar do ativo passa a valer mais reais."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Cai. Com o dólar mais barato, os mesmos dólares viram menos reais. O câmbio mexe no valor mesmo com a ação parada."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-autoral-distincao-12",
+    "source": "Preço, distribuição e resultado",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 4 por cota geram R$ 12. Esse valor compensa a queda de R$ 4 em cada uma das três cotas."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[5]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "5 vezes R$ 1 dá R$ 5. R$ 9 menos R$ 5 dá R$ 4.",
+        "prediction": "R$ 15",
+        "detail": "A queda totalizou R$ 10. Os pagamentos somaram R$ 25."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Perda de R$ 6. R$ 100 menos R$ 96 dá R$ 4 de queda. R$ 4 mais R$ 2 dá R$ 6."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-regra-poupanca",
+    "source": "Poupança: cenário, referência e período",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "TR · Taxa Referencial. Acima de 8,5% · Meta Selic anual alta. Até 8,5% · Inclui o limite."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "8% vezes 0,70 dá 5,6%. A meta é de um ano, então o resultado também é ao ano. Só depois ele é levado para o mês.",
+        "prediction": "Até 8,5%",
+        "detail": "A palavra “até” inclui o valor do limite."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "0,5% ao mês. Acima de 8,5% ao ano, a parcela adicional é fixa. Até esse limite, seriam 70% da meta. A TR entra nos dois casos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-regra-fgc",
+    "source": "FGC: somar créditos e considerar os limites",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[9]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O teto ordinário do FGC considera a soma por titular e grupo de bancos."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 1.000 mil menos R$ 180 mil dá R$ 820 mil. O teto global soma tudo o que o FGC pagou à mesma pessoa em quatro anos.",
+        "prediction": "R$ 180 mil",
+        "detail": "Os dois limites se aplicam ao mesmo tempo. Vale o menor valor disponível."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 100 mil. R$ 1.000 mil menos R$ 900 mil dá R$ 100 mil. Esse resto é menor que o teto do grupo, de R$ 250 mil. Por isso é ele que vale."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-experiencia-orcamento",
+    "source": "O dinheiro tem um lugar",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Uma reserva reduz o dinheiro livre sem deixar de pertencer ao projeto."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 3], [3, 3], [4, 3], [5, 3]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 390 menos R$ 150 dá R$ 240. O evento tem um valor certo. A meta fica com o que sobra dele.",
+        "prediction": "Cai R$ 60",
+        "detail": "O valor reservado ao evento permanece fixo. A redução recai sobre o restante."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 30. R$ 90 dividido por 3 dá R$ 30. Cortar esse valor dos gastos extras resolve, sem precisar de dívida."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-experiencia-juros",
+    "source": "Dois caminhos para o saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Em juros simples, cada mês rende R$ 10. Nos compostos, a base cresce."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[6]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "1% de R$ 1.000 são R$ 10. Nos simples, todo mês rende isso. Nos compostos, a base cresce com os juros já ganhos.",
+        "prediction": "No segundo mês",
+        "detail": "No primeiro mês a base é igual. No segundo, os juros compostos já incidem sobre R$ 1.010."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Zero. 1% de R$ 2.000 são R$ 20 nas duas regras. Elas só se separam no segundo mês, quando os R$ 20 também rendem nos compostos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-experiencia-cesta",
+    "source": "Dinheiro e preços em movimento",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[6]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A alta de 10% afeta R$ 60 dos R$ 100. A cesta fica 6% mais cara."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[6]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 8 dividido por R$ 100 dá 0,08, ou seja, 8%. A renda precisa subir o mesmo que a cesta.",
+        "prediction": "Alta de 5%",
+        "detail": "Metade de 20% menos metade de 10% resulta em 5%."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "3%. 10% de R$ 30 são R$ 3. R$ 3 dividido por R$ 100 dá 0,03, ou seja, 3%. O transporte pesa menos, então mexe menos na cesta."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-experiencia-liquidez",
+    "source": "O recurso chega a tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O último mês possível é o terceiro. Uma rentabilidade maior não recupera um prazo perdido."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[4]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "O começo do mês vem antes do fim. O número do mês é igual, mas a conta vence antes de o dinheiro cair.",
+        "prediction": "4 meses",
+        "detail": "O mês de espera para o crédito também conta no prazo."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "B, com R$ 220. A chega hoje e B chega em cinco dias. Agora as duas cumprem o prazo. R$ 220 menos R$ 204 dá R$ 16 a mais para B."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-experiencia-ofertas",
+    "source": "O preço que aparece e o total",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[2, 2]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 12 dividido por 3 dá R$ 4 por 250 g. 4 vezes R$ 4 dá R$ 16. O quilo de A é mais caro que o de B, mas dois pacotes de A já bastam e custam menos."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[3, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 38 mais R$ 3 dá R$ 41. A outra oferta não mudou de preço e passa a custar menos.",
+        "prediction": "Faltam 250 g",
+        "detail": "Dois pacotes fornecem 1.350 g depois das perdas."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 130. 2 vezes 5 dá 10, e falta uma. São três pacotes. 3 vezes R$ 40 dá R$ 120, e R$ 120 mais R$ 10 dá R$ 130."
+      }
+    ]
+  },
+  {
+    "key": "olitef-arquiteto-basico-experiencia-contratos",
+    "source": "Emprestar ou participar?",
+    "rounds": [
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Dívida · Investidor é credor. Ação · Investidor é sócio. Garantia · Condições de proteção."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "40% de R$ 250 são R$ 100. Quatro partes perdem R$ 400. Diversificar só ajuda quando as empresas não caem pelo mesmo motivo.",
+        "prediction": "Não acaba",
+        "detail": "A perda fica menor quando só uma empresa vai mal. Mas o preço das outras também pode cair."
+      },
+      {
+        "mechanic": "fin_arquiteto",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O banco emissor, o limite e o prazo. A garantia depende de quem emitiu, do que a pessoa já tem no mesmo grupo e do tempo até o pagamento. A projeção não mostra nada disso."
+      }
+    ]
+  }
+]

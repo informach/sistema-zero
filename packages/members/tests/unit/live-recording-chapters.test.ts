@@ -127,6 +127,26 @@ describe('regras do curso ao vivo', () => {
       'course:c1:chain:meu-jogo',
     )
     expect(liveProjectKey('c1', { blockId: 'b1', chain: null })).toBe('course:c1:block:b1')
+    // E-7: na turma de uma escola, o projeto é da escola e da turma; a oficial segue igual.
+    const escola = {
+      id: 't1',
+      owner: {
+        kind: 'institution' as const,
+        institutionId: 'e1',
+        classId: 'k1',
+        offeringId: 'o1',
+        rootScheduleId: 'r1',
+        scheduleId: 'r1',
+        scheduleVersion: 1,
+        format: 'onsite' as const,
+      },
+    }
+    expect(liveProjectKey('c1', { blockId: 'b1', chain: 'meu-jogo' }, escola)).toBe(
+      'school:e1:cohort:t1:course:c1:chain:meu-jogo',
+    )
+    expect(liveProjectKey('c1', { blockId: 'b1', chain: 'meu-jogo' }, { id: 't2' })).toBe(
+      'course:c1:chain:meu-jogo',
+    )
     expect(liveProjectKey('c2', { blockId: 'b1', chain: 'meu-jogo' })).not.toBe(
       liveProjectKey('c1', { blockId: 'b1', chain: 'meu-jogo' }),
     )

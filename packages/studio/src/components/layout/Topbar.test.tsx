@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { createEmptyProject } from '#core'
@@ -6,6 +8,7 @@ import { useProjectStore } from '../../state/projectStore'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
 import { useUIStore } from '../../state/uiStore'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { type StudioHostChrome, StudioHostChromeProvider } from '../../studio/host-chrome'
 import { type StudioLayout, StudioLayoutProvider } from '../../studio/layoutContext'
 import {
@@ -136,6 +139,21 @@ describe('Topbar × chrome do host', () => {
     expect(salvo.className).toContain('sz-bar-seal--ok')
     expect(salvo.getAttribute('title')).toBe('Salvo · Guardado na sua conta')
     expect(header?.querySelectorAll('.sz-bar-seal')).toHaveLength(1)
+  })
+
+  it('o primeiro envio mostra Guardando no lugar de Salvo mesmo a 1366px', () => {
+    const { chrome } = chromeWith({
+      status: {
+        tone: 'muted',
+        icon: 'upload',
+        label: 'Guardando…',
+        text: 'Guardando na sua conta…',
+      },
+    })
+    mount(1366, chrome)
+    expect(screen.queryByText('Salvo')).toBeNull()
+    expect(screen.getByText('Guardando…')).toBeTruthy()
+    expect(screen.getAllByTitle('Guardando na sua conta…')).toHaveLength(1)
   })
 
   it('a partir de 1600px: quando algo acontece (sem internet) o selo volta a ter a frase curta', () => {
@@ -283,6 +301,38 @@ describe('Topbar × o projeto Pro (redesenho de 11/2026)', () => {
       'sz-bar-pill sz-bar-pill--joy',
     )
     expect(screen.queryByRole('button', { name: 'Ocultar pré-visualização' })).toBeNull()
+  })
+
+  it('Cena Viva: sem "Rodar"/"Rodar de novo" e "Parar" na barra (o jogo se controla pelo palco)', () => {
+    const projeto = createEmptyProject('01J00000000000000000000CEN', 'Minha cena')
+    useProjectStore.setState({
+      project: {
+        ...projeto,
+        installedExtensions: [{ id: 'cena-viva', version: '0.2.0', installedAt: 1 }],
+      },
+    })
+    const { container } = mount(1440, null, (node) => (
+      <StudioShareProvider value={SHARE}>{node}</StudioShareProvider>
+    ))
+    const header = container.querySelector('header') as HTMLElement
+    expect(header.hasAttribute('data-sz-cena-viva')).toBe(true)
+    expect(header.querySelector('.sz-bar__center')).toBeNull()
+    expect(header.querySelectorAll('[data-live-target="studio-run"]')).toHaveLength(0)
+    expect(header.querySelectorAll('[data-live-target="studio-stop"]')).toHaveLength(0)
+    expect(within(header).queryByRole('button', { name: /^Rodar/ })).toBeNull()
+    expect(within(header).queryByRole('button', { name: 'Parar' })).toBeNull()
+    // A única ação colorida da barra é o Compartilhar (o CSS da faixa dá o relevo).
+    expect(within(header).getByRole('button', { name: 'Compartilhar' }).className).toContain(
+      'sz-bar-pill--joy',
+    )
+    cleanup()
+    // Sem a Cena Viva (o Jogo 2D), o Rodar e o Parar continuam no meio da barra.
+    useProjectStore.setState({ project: projeto })
+    const outro = mount(1440, null)
+    const barra = outro.container.querySelector('header') as HTMLElement
+    expect(barra.hasAttribute('data-sz-cena-viva')).toBe(false)
+    expect(within(barra).getByRole('button', { name: 'Rodar' })).toBeTruthy()
+    expect(within(barra).getByRole('button', { name: 'Parar' })).toBeTruthy()
   })
 
   it('com o projeto já no Mural, o botão vira "Atualizar no Mural"', async () => {
@@ -569,6 +619,24 @@ describe('Topbar × a tela-modelo do Estúdio', () => {
     fireEvent.click(botao)
     expect(screen.queryByRole('dialog')).toBeNull()
   })
+
+  it('projeto com extensão ainda em construção: Compartilhar desabilitado com a frase da recusa', () => {
+    const project = createEmptyProject('01J00000000000000000000TOP', 'Meu jogo')
+    useProjectStore.setState({
+      project: {
+        ...project,
+        installedExtensions: [
+          { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+          { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+        ],
+      },
+    })
+    mount(1440, null, (node) => <StudioShareProvider value={SHARE}>{node}</StudioShareProvider>)
+    const botao = screen.getByRole('button', { name: /ainda está em construção/ })
+    expect(botao.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(botao)
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
 })
 
 describe('Topbar × desfazer e refazer', () => {
@@ -715,5 +783,116 @@ describe('Topbar × desfazer e refazer', () => {
     expect((itens[1] as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(itens[0] as HTMLElement)
     expect(blocos.undo).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('Topbar × fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
+  const VOZ =
+    'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.'
+  const comFala = (asset: Record<string, unknown>) =>
+    useProjectStore.setState({
+      project: {
+        ...createEmptyProject('01J00000000000000000000VOZ', 'Cena'),
+        assets: [
+          {
+            id: 'f1',
+            kind: 'audio',
+            source: 'upload',
+            dataUrl: 'data:audio/webm;base64,AAAA',
+            name: 'fala-1',
+            capture: 'microphone',
+            ...asset,
+          },
+        ],
+      },
+    })
+
+  it('o Compartilhar diz por que não publica antes de a criança tentar, e volta sem as falas', () => {
+    comFala({})
+    mount(1440, null, (node) => <StudioShareProvider value={SHARE}>{node}</StudioShareProvider>)
+    const botao = screen.getByRole('button', { name: VOZ })
+    expect(botao.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(botao)
+    expect(screen.queryByRole('dialog') === null).toBe(true)
+    act(() => {
+      comFala({ name: 'oi-gato' })
+    })
+    expect(screen.getByRole('button', { name: VOZ }).getAttribute('aria-disabled')).toBe('true')
+    // O som `fala-1` enviado do computador, sem a marca do microfone, não trava nada.
+    act(() => {
+      comFala({ capture: undefined })
+    })
+    expect(screen.getByRole('button', { name: 'Compartilhar' }).getAttribute('aria-disabled')).toBe(
+      'false',
+    )
+    act(() => {
+      comFala({})
+    })
+    expect(screen.getByRole('button', { name: VOZ }).getAttribute('aria-disabled')).toBe('true')
+    act(() => {
+      useProjectStore.setState({
+        project: createEmptyProject('01J00000000000000000000VOZ', 'Cena'),
+      })
+    })
+    expect(screen.getByRole('button', { name: 'Compartilhar' }).getAttribute('aria-disabled')).toBe(
+      'false',
+    )
+  })
+})
+
+it('palavras opcionais preservam os nomes acessíveis de Rodar e Parar', () => {
+  const view = mount(1600, null, (node) => (
+    <CreatorPresentationProvider
+      value={creatorPedagogicalPresentation('studio', 'inventor', { words: false })}
+    >
+      {node}
+    </CreatorPresentationProvider>
+  ))
+  const run = screen.getByRole('button', { name: 'Rodar' })
+  const stop = screen.getByRole('button', { name: 'Parar' })
+  expect(run.querySelector('span')?.className).toBe('sr-only')
+  expect(stop.querySelector('span')?.className).toBe('sr-only')
+  expect(view.container.querySelectorAll('[data-live-target="studio-run"]')).toHaveLength(1)
+})
+
+describe('A barra da Faísca', () => {
+  const naFaisca = (width: number) => {
+    const stores = createStudioStores({ persistence: 'none' })
+    const project = createEmptyProject('01J00000000000000000000FAI', 'Meu jogo')
+    stores.project.setState({ project, isDirty: false, saveError: null })
+    return mount(width, null, (node) => (
+      <StudioStoresContext.Provider value={stores}>
+        <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca: true }}>
+          {node}
+        </StudioConfigProvider>
+      </StudioStoresContext.Provider>
+    ))
+  }
+
+  it('muda o nome na janela e descarta a segunda edição ao cancelar', async () => {
+    naFaisca(1600)
+    fireEvent.click(screen.getByRole('button', { name: 'Meu jogo' }))
+    const caixa = within(await screen.findByRole('dialog', { name: 'Que nome ele vai ter?' }))
+    fireEvent.change(caixa.getByLabelText('Nome do jogo'), { target: { value: 'Gato na Lua' } })
+    fireEvent.submit(caixa.getByRole('button', { name: 'Guardar o nome' }).closest('form')!)
+    fireEvent.click(screen.getByRole('button', { name: 'Gato na Lua' }))
+    fireEvent.change(screen.getByLabelText('Nome do jogo'), { target: { value: 'Outro nome' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Agora não' }))
+    expect(screen.getByRole('button', { name: 'Gato na Lua' })).toBeTruthy()
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('é a do design system, com o Desfazer por extenso e sem "Mais opções"', () => {
+    naFaisca(1600)
+    expect(document.querySelector('.kz-editor') !== null).toBe(true)
+    expect(document.querySelector('.sz-bar') === null).toBe(true)
+    expect(screen.getByRole('button', { name: 'Desfazer' }).textContent).toBe('Desfazer')
+    expect(screen.queryByRole('button', { name: 'Mais opções' }) === null).toBe(true)
+  })
+
+  it('no celular, o Desfazer continua na barra e o resto vai para "Mais opções"', () => {
+    naFaisca(390)
+    expect(screen.getAllByRole('button', { name: 'Desfazer' })).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Mais opções' }) !== null).toBe(true)
   })
 })

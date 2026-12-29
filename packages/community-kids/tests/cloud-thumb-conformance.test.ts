@@ -2,8 +2,8 @@
  * O teto da MINIATURA que viaja na nuvem (12 000 chars de data URL) vive em cinco lugares fora
  * do domínio do members, e um espelho desalinhado não quebra nada visível: acima do teto o
  * members DESCARTA a miniatura em silêncio, e o card do outro aparelho fica sem capa para sempre.
- * Cada espelho é lido por TEXTO (no molde do `molda-conformance`), e o valor de verdade vem do
- * domínio puro do members por caminho relativo.
+ * Cada espelho é lido por TEXTO (no molde do `molda-conformance`). O valor de verdade é a política
+ * única do core (`core/src/creations/limits.ts`), que o domínio do members reexporta.
  */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -37,11 +37,15 @@ const MIRRORS: Array<{ file: string; pattern: RegExp }> = [
 ]
 
 describe('o teto da miniatura na nuvem (CREATION_LIMITS.maxThumbChars) em lockstep', () => {
-  test('o members declara 12 000 (e o texto do arquivo diz o mesmo que o módulo)', () => {
+  test('o core declara 12 000 e o members usa a mesma constante (sem cópia)', () => {
     expect(CREATION_LIMITS.maxThumbChars).toBe(12_000)
-    expect(
-      declared(read('members/src/domain/creations/creation.ts'), /maxThumbChars: (\d[\d_]*)/),
-    ).toBe(CREATION_LIMITS.maxThumbChars)
+    // A política única mora no core; o domínio do members só a reexporta.
+    expect(declared(read('core/src/creations/limits.ts'), /maxThumbChars: (\d[\d_]*)/)).toBe(
+      CREATION_LIMITS.maxThumbChars,
+    )
+    const members = read('members/src/domain/creations/creation.ts')
+    expect(members).toContain("export { CREATION_LIMITS } from '@sistemazero/core/creations'")
+    expect(declared(members, /maxThumbChars: (\d[\d_]*)/)).toBeNull()
   })
 
   test.each(MIRRORS)('$file declara o mesmo teto do members', ({ file, pattern }) => {

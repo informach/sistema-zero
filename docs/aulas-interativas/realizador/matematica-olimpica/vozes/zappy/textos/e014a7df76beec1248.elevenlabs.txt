@@ -1,0 +1,1 @@
+[engaging, conversational voice] Quantos números de 4 algarismos têm soma dos algarismos igual a 4? Explique como contar sem esquecer nenhum.

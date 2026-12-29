@@ -1,0 +1,2 @@
+CREATE INDEX "credit_applications_account_created_idx" ON "payments"."credit_applications" USING btree ("account_id","created_at");--> statement-breakpoint
+CREATE INDEX "credit_ledger_account_created_idx" ON "payments"."credit_ledger_entries" USING btree ("account_id","created_at");

@@ -13,6 +13,11 @@ const { createRoot } = await import('react-dom/client')
 const { AtendimentoClient } = await import('../src/app/admin/atendimento/atendimento-client')
 const { UserMenu } = await import('../src/components/admin/user-menu')
 
+/** Os links do painel, sem as abas da Caixa (navegação interna do admin). */
+function linksDoPainel(container: HTMLElement): HTMLAnchorElement[] {
+  return [...container.querySelectorAll('a')].filter((a) => !a.closest('nav[aria-label="Caixa"]'))
+}
+
 const APP = 'https://atendimento.sistemazero.com.br'
 const originalFetch = globalThis.fetch
 
@@ -89,8 +94,9 @@ test('o painel mostra os números e leva ao atendimento já no filtro certo', as
   expect(hrefs).toContain(`${APP}/tickets/tk-1`)
   // Total maior que a lista: o atalho para o resto da fila aparece.
   expect(text).toContain('Ver os 3 tickets no atendimento')
-  // Tudo abre em outra aba, sem dar ao app de atendimento acesso a esta janela.
-  for (const a of container.querySelectorAll('a')) {
+  // Tudo do painel abre em outra aba, sem dar ao app de atendimento acesso a esta janela (as
+  // abas da Caixa, no topo, são navegação do próprio admin).
+  for (const a of linksDoPainel(container)) {
     expect(a.getAttribute('target')).toBe('_blank')
     expect(a.getAttribute('rel')).toBe('noopener noreferrer')
   }
@@ -125,7 +131,7 @@ test('sem a URL do app, o painel funciona e os atalhos somem', async () => {
     '/api/helpdesk/attention': { status: 200, body: ATTENTION },
   })
   const { container, root } = await montar(React.createElement(AtendimentoClient, { appUrl: null }))
-  expect(container.querySelectorAll('a').length).toBe(0)
+  expect(linksDoPainel(container).length).toBe(0)
   expect(container.textContent).toContain('O link do atendimento ainda não foi configurado.')
   expect(container.textContent).toContain('Não consigo entrar')
   await act(async () => root.unmount())

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "porta-do-jardim",
+    "title": "Porta do jardim",
+    "description": "Arco, painéis, vidraça, alvenaria, folhas e degraus.",
+    "path": "art/aulas/flat-2d/ilustracoes/porta-do-jardim.svg",
+    "raster": false,
+    "status": "cenario-flat"
+  },
+  {
+    "id": "chave-botanica",
+    "title": "Chave botânica",
+    "description": "Argola, detalhe de folha, haste e dentes independentes.",
+    "path": "art/aulas/flat-2d/ilustracoes/chave-botanica.svg",
+    "raster": false,
+    "status": "cenario-flat"
+  },
+  {
+    "id": "mapa-descobertas",
+    "title": "Mapa de descobertas",
+    "description": "Ilha, caminho, marcos e vegetação em planos flat.",
+    "path": "art/aulas/flat-2d/ilustracoes/mapa-descobertas.svg",
+    "raster": false,
+    "status": "cenario-flat"
+  },
+  {
+    "id": "portal-do-projeto",
+    "title": "Portal do projeto",
+    "description": "Bancada e cenário de investigação com entrada controlada.",
+    "path": "art/aulas/flat-2d/ilustracoes/portal-do-projeto.svg",
+    "raster": false,
+    "status": "cenario-flat"
+  },
+  {
+    "id": "regra-de-envio",
+    "title": "Regra de envio",
+    "description": "Formulário fictício com campo, verificação e consequência.",
+    "path": "art/aulas/flat-2d/ilustracoes/regra-de-envio.svg",
+    "raster": false,
+    "status": "cenario-flat"
+  }
+]

@@ -6,7 +6,7 @@ import { compareExecutionValue } from '../../../packages/core/src/learning/proje
 import { jardimChecks } from './jardim-criterios'
 
 const root = resolve(import.meta.dir, '../../..')
-const course = 'docs/aulas-interativas/faisca/o-jardim-secreto'
+const course = 'docs/aulas-interativas/arquivados/o-jardim-secreto'
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8')
 const json = (p: string) => JSON.parse(read(p))
 const names = ['regador-azul', 'flor-fechada', 'flor-aberta']

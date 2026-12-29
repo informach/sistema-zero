@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/member-shell/lib/lesson-media-focus'
 import { KIDS_VIDEO_GATE_COPY } from '@sistemazero/member-shell/lib/video-gate-copy'
 import voice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 
 const originalAudio = globalThis.Audio
@@ -37,10 +38,21 @@ afterEach(() => {
   audios.length = 0
 })
 
-function Gate({ sectionId = 'parte-1', locked = true }: { sectionId?: string; locked?: boolean }) {
+function Gate({
+  sectionId = 'parte-1',
+  locked = true,
+  visto = 0,
+  comConta,
+}: {
+  sectionId?: string
+  locked?: boolean
+  visto?: number
+  comConta?: boolean
+}) {
   return (
     <LessonVideoGate
-      gate={{ locked, videoBlockId: 'video', watchedFraction: 0 }}
+      gate={{ locked, videoBlockId: 'video', watchedFraction: visto }}
+      comConta={comConta}
       sectionId={sectionId}
       kids
       audioUrl={voice.url}
@@ -50,6 +62,26 @@ function Gate({ sectionId = 'parte-1', locked = true }: { sectionId?: string; lo
     </LessonVideoGate>
   )
 }
+
+describe('quanto falta do vídeo, no Kids', () => {
+  const Kids = (props: { comConta?: boolean }) => (
+    <PecasDoKids>
+      <Gate visto={0.45} {...props} />
+    </PecasDoKids>
+  )
+
+  test('é uma barra que enche, sem porcentagem escrita', () => {
+    render(<Kids />)
+    const barra = screen.getByRole('progressbar', { name: 'Quanto do vídeo você já viu' })
+    expect(barra.getAttribute('aria-valuenow')).toBe('45')
+    expect(screen.queryByText(/%/)).toBeNull()
+  })
+
+  test('o número entra ao lado da barra do Inventor em diante', () => {
+    render(<Kids comConta />)
+    expect(screen.getByText('45%')).toBeDefined()
+  })
+})
 
 describe('voz na orientação para assistir ao vídeo', () => {
   test('a gravação corresponde ao texto visível e acompanha o app', async () => {

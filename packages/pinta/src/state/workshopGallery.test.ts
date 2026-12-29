@@ -1,6 +1,5 @@
 import { expect, test } from 'bun:test'
 import '../testing/idbMock'
-import { filterGalleryAssets } from '../core/gallerySearch'
 import { expandSelection } from '../core/gallerySelection'
 import { pintaWorkshopBackup, readPintaWorkshopBackup } from '../export/workshopDocument'
 import { automapFixture } from '../testing/automapFixture'
@@ -10,7 +9,7 @@ import { setCell } from '../tiles/tilemapOps'
 import { createGalleryStore } from './galleryStore'
 import { createWorkshopPintaPersistence } from './workshopPersistence'
 
-test('galeria normal encontra, duplica e restaura regiões e regras com IDs novos, sem converter células', async () => {
+test('galeria normal lê, duplica e restaura regiões e regras com IDs novos, sem converter células', async () => {
   const { sheet, map, book } = await automapFixture()
   const init = prepareMapRegions(map)
   if (!init.ok) throw Error(init.reason)
@@ -23,9 +22,7 @@ test('galeria normal encontra, duplica e restaura regiões e regras com IDs novo
   const store = createGalleryStore(local)
   await store.getState().load()
   const all = store.getState().assets
-  expect(
-    filterGalleryAssets(all, { query: 'mapa', style: 'all', role: 'all' }).map((a) => a.id),
-  ).toContain(map.id)
+  expect(all.map(({ id }) => id)).toContain(map.id)
   const chosen = expandSelection(all, new Set([map.id]))
   expect(chosen.autoIncludedTilesetIds).toEqual([sheet.id])
   const copy = await store.getState().duplicate(map.id)

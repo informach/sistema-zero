@@ -1,0 +1,390 @@
+/* Computação da Faísca, básico: o tamanho e o lugar das peças de cada parada e as cores do que é
+   desenho (a mesa do lanche, a foto, a festa). As peças de tocar e o plano vêm do `pecas.css`. */
+
+/* ── O farol ── */
+.encaixes {
+  position: absolute;
+  right: 0;
+  bottom: 3%;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 2%;
+}
+.encaixe {
+  position: relative;
+  width: 16%;
+  aspect-ratio: 1;
+  padding: 1.4%;
+  border-radius: 20%;
+  background: #fff;
+  box-shadow: 0 4px 0 #28477960;
+}
+.encaixe > .pic {
+  width: 100%;
+  height: 100%;
+}
+.encaixe.vazio {
+  border: 3px dashed #164671;
+}
+.encaixe.vazio > .pic {
+  opacity: 0.15;
+}
+.encaixe > b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.25rem;
+}
+
+/* ── A mesa do lanche ── */
+.dining {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--fx-raio-carta);
+}
+.dining > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.food {
+  position: absolute;
+  top: 34%;
+  left: 32%;
+  width: 34%;
+}
+.food > .pic {
+  width: 100%;
+}
+.fmat {
+  top: 22%;
+  left: 20%;
+  width: 58%;
+  height: 76%;
+}
+.fmat > .pic {
+  height: 100%;
+  transform: scaleX(1.28);
+}
+.fglass {
+  top: 27%;
+  left: 72%;
+  width: 18%;
+}
+.ffork {
+  top: 41%;
+  left: 17%;
+  width: 17%;
+}
+.fcake {
+  top: 31%;
+  left: 36%;
+  width: 26%;
+}
+
+/* ── As caixas ── */
+.separar {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--fx-vao) * 0.7);
+  width: 100%;
+  zoom: var(--fit, 1);
+}
+.vez {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  font-size: var(--fx-letra);
+}
+.vez > span {
+  border-radius: calc(var(--fx-raio) * 1.15);
+}
+.vez :is(.pic, .gold) {
+  width: 7.5rem;
+  height: 7.5rem;
+}
+.vez > .gold {
+  fill: var(--kz-amarelo);
+  stroke: var(--kz-amarelo-degrau);
+}
+.bolinhas {
+  display: flex;
+  gap: 0.4rem;
+}
+.bolinhas > i {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: #d8e0ed;
+}
+.bolinhas > .cheia {
+  background: var(--kz-verde);
+}
+.caixas {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 1.2);
+  width: 100%;
+}
+.caixa {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 25rem;
+  padding: 0.75rem;
+  border-radius: var(--fx-raio-carta);
+  font-size: var(--fx-letra);
+}
+.tampa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.tampa > .pic {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.dentro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 6rem;
+  padding: 0.5rem;
+  border-radius: var(--fx-raio);
+  background: #fff2ca;
+}
+.caixa + .caixa .dentro {
+  background: #e8deff;
+}
+.dentro > .pic {
+  width: 38%;
+  height: 100%;
+}
+
+/* ── Os aparelhos ── */
+.aparelhos {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 1.2);
+  width: 100%;
+  zoom: var(--fit, 1);
+}
+.aparelho {
+  gap: 0.9rem;
+  max-width: 22rem;
+  min-height: 18rem;
+  font-size: var(--fx-letra);
+}
+.aparelho > .pic {
+  width: min(100%, 11.5rem);
+  height: 11.5rem;
+}
+.estado {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: #dfe8f4;
+  color: var(--sz-ink);
+  font-size: var(--fx-apoio);
+}
+.on > .estado {
+  background: var(--kz-verde);
+  color: #fff;
+}
+
+/* ── O recado e a foto ── */
+.chat {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  padding: 1.25rem 1.25rem 1.75rem;
+  border-radius: var(--fx-raio-carta);
+  background: #e5e0f7;
+}
+.msg {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 1.25rem 0.4rem 0.75rem;
+  border-radius: calc(var(--fx-raio) * 1.15);
+  background: var(--sz-card);
+  font-weight: 900;
+  font-size: var(--fx-letra);
+  line-height: 1.2;
+}
+.msg > svg {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  color: var(--kz-roxo);
+}
+.polaroid {
+  position: relative;
+  width: min(74%, 62cqh);
+  rotate: -3deg;
+  border: 0.7rem solid #fff;
+  border-radius: 0.6rem;
+  box-shadow: 0 6px 0 #0f1a3329;
+}
+.polaroid > svg:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.polaroid > .ic {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 4.25rem;
+  height: 4.25rem;
+  padding: 0.6rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--kz-verde);
+}
+.opcoes.em-pe {
+  flex-direction: column;
+}
+.deitada {
+  flex: none;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 1.1rem;
+  max-width: none;
+  min-height: 7.5rem;
+  padding: 0.75rem 1.1rem;
+  font-size: var(--fx-letra);
+  text-align: left;
+}
+.deitada > svg {
+  flex: none;
+  width: 6.25rem;
+  height: 5.75rem;
+}
+
+/* ── A festa do farol ── */
+.party {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--fx-raio-carta);
+}
+.party > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arena > .party {
+  width: min(100%, 165cqh);
+}
+.lado .aparelhos {
+  gap: calc(var(--fx-vao) * 0.6);
+  zoom: 1;
+}
+.lado .aparelho {
+  min-height: 13rem;
+  font-size: var(--fx-texto);
+}
+.lado .aparelho > .pic {
+  width: min(100%, 7.5rem);
+  height: 7.5rem;
+}
+.lado .estado {
+  padding-inline: 0.75rem;
+}
+
+/* ── Os brinquedos da telinha ── */
+.brinquedos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  aspect-ratio: 600 / 350;
+  border-radius: var(--fx-raio-carta);
+  background: #dff3ea;
+}
+.brinquedos > .pic {
+  width: 30%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .food {
+    animation: aparece 0.27s;
+  }
+  .dance {
+    animation: ritmo 0.65s ease-in-out infinite alternate;
+  }
+  .landed {
+    animation: chega 1.6s ease-out;
+  }
+  @keyframes aparece {
+    from {
+      scale: 0.76;
+      opacity: 0.2;
+    }
+  }
+  @keyframes ritmo {
+    to {
+      transform: translateY(-11px);
+    }
+  }
+  @keyframes chega {
+    from {
+      transform: translateX(83px);
+    }
+  }
+}
+
+@media (width < 40rem) {
+  .caixas,
+  .aparelhos {
+    gap: 0.75rem;
+  }
+  .caixa {
+    padding: 0.5rem;
+    font-size: 1.0625rem;
+  }
+  .tampa {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .aparelho {
+    min-height: 12rem;
+  }
+  .aparelho > .pic {
+    width: min(100%, 7.5rem);
+    height: 7.5rem;
+  }
+  .estado {
+    padding-inline: 0.6rem;
+  }
+  .encaixe > b {
+    font-size: 1.75rem;
+  }
+  .msg {
+    font-size: 1.125rem;
+  }
+  .msg > svg {
+    width: 3rem;
+    height: 3rem;
+  }
+  .polaroid {
+    width: 78%;
+  }
+  .deitada {
+    min-height: 6rem;
+  }
+  .deitada > svg {
+    width: 5rem;
+    height: 4.5rem;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "hub"."comments" ADD COLUMN "play_id" uuid;

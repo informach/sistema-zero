@@ -4,6 +4,8 @@ import type {
   ImpersonationTokenRecord,
   ImpersonationTokenRepository,
 } from '../../../domain/ports/impersonation-token-repository.port'
+import { UserNotActiveError } from '../../../domain/user/user.errors'
+import { lockActiveAccounts } from './account-deletion-state'
 import type { Database } from './db'
 import { impersonationTokens } from './schema'
 
@@ -17,12 +19,16 @@ export class DrizzleImpersonationTokenRepository implements ImpersonationTokenRe
   constructor(private readonly db: Database) {}
 
   async create(input: CreateImpersonationTokenInput): Promise<void> {
-    await this.db.insert(impersonationTokens).values({
-      id: input.id,
-      tokenHash: input.tokenHash,
-      actorId: input.actorId,
-      targetUserId: input.targetUserId,
-      expiresAt: input.expiresAt,
+    await this.db.transaction(async (tx) => {
+      if (!(await lockActiveAccounts(tx, [input.actorId, input.targetUserId])))
+        throw new UserNotActiveError()
+      await tx.insert(impersonationTokens).values({
+        id: input.id,
+        tokenHash: input.tokenHash,
+        actorId: input.actorId,
+        targetUserId: input.targetUserId,
+        expiresAt: input.expiresAt,
+      })
     })
   }
 

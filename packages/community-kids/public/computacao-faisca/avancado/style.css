@@ -1,0 +1,159 @@
+/* Computação da Faísca, avançado: os lugares da cena que se tocam, a faixa dos sinais e o que se mexe nos
+   desenhos. As peças de tocar e o plano vêm do `../pecas.css`. */
+
+/* ── Os lugares da cena que se tocam ── */
+.toque {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 24%;
+  background: none;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .toque:hover:enabled {
+    box-shadow:
+      0 0 0 3px #fff,
+      0 0 0 6px var(--kz-azul);
+  }
+}
+
+/* ── O plano ── */
+.dois {
+  display: flex;
+  align-items: center;
+}
+.dois > .pic {
+  width: 50%;
+}
+.vaga.pega {
+  background: #fff3c4;
+  box-shadow: 0 0 0 5px var(--kz-amarelo);
+}
+
+/* O plano de quatro passos fica embaixo da cena, para cada figura caber no dedo. */
+.mesa:has(.plano > :nth-child(7)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mesa:has(.plano > :nth-child(7)) > .cena {
+  width: min(100%, calc(104cqh / var(--fit, 1)));
+}
+
+/* ── A faixa verde dos sinais, e o aviso em cima das figuras ── */
+.faixa,
+.nota {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: var(--fx-raio-carta);
+}
+.faixa {
+  padding: 0.75rem;
+  background: var(--kz-certo-suave);
+}
+.faixa > .pic {
+  width: 5.5rem;
+  padding: 0.5rem;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+}
+.nota {
+  font-weight: 900;
+  font-size: var(--fx-letra);
+}
+.nota > .pic {
+  width: 3.75rem;
+}
+.nota > .ic {
+  color: var(--kz-azul);
+}
+
+/* Quatro figuras não cabem lado a lado: ficam de duas em duas. */
+.opcoes:has(> :nth-child(4)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 13rem));
+}
+.lado > .opcoes:only-child:has(> :nth-child(4)) > .peca:not(.deitada) {
+  min-height: 10rem;
+}
+.lado > .opcoes:only-child:has(> :nth-child(4)) > .peca:not(.deitada) > .pic {
+  width: 5.75rem;
+  height: 5.75rem;
+}
+
+@media (max-aspect-ratio: 1 / 1) and (width >= 40rem) {
+  .opcoes:has(> :nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 13rem));
+  }
+}
+
+/* ── O que se mexe na cena ── */
+@media (prefers-reduced-motion: no-preference) {
+  .pressMark,
+  .waveA,
+  .popA,
+  .inkDrop,
+  .barsA {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .pressMark {
+    animation: apertar 1.3s ease-in-out infinite;
+  }
+  .popA {
+    animation: apertar 0.53s ease-in-out 2;
+  }
+  .waveA {
+    animation: acenar 0.62s ease-in-out 3;
+  }
+  .inkDrop {
+    animation: carimbar 0.37s ease-out;
+  }
+  .barsA {
+    animation: soar 0.47s ease-in-out 7;
+  }
+}
+@keyframes apertar {
+  50% {
+    transform: scale(0.83) translateY(6px);
+  }
+}
+@keyframes acenar {
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes carimbar {
+  from {
+    transform: scale(1.25) rotate(9deg);
+    opacity: 0.25;
+  }
+  60% {
+    transform: scale(0.91);
+  }
+}
+@keyframes soar {
+  50% {
+    transform: scaleY(0.42);
+  }
+}
+
+@media (width < 40rem) {
+  .faixa {
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+  .faixa > .pic {
+    width: 4rem;
+  }
+  .plano:has(> :nth-child(7)) {
+    gap: 0.2rem;
+  }
+  .plano:has(> :nth-child(7)) > .seta {
+    width: 1.1rem;
+  }
+}

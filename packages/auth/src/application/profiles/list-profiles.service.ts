@@ -9,9 +9,7 @@ export class ListProfilesService {
     accountUserId: string,
     options: { includePending: boolean },
   ): Promise<{ profiles: ProfileView[] }> {
-    const list = options.includePending
-      ? await this.profiles.listForParent(accountUserId)
-      : await this.profiles.listActiveByAccount(accountUserId)
+    const list = await this.profiles.listLegacyForSession(accountUserId, options.includePending)
     return { profiles: list.map((profile) => toProfileView(profile, options.includePending)) }
   }
 }

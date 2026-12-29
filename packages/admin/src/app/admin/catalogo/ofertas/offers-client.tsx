@@ -4,6 +4,7 @@ import {
   type MemberPromotion,
   memberPromotionSchema,
 } from '@sistemazero/core/commerce'
+import { isCourseSale, STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
@@ -280,6 +281,11 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState<OfferListItem | null>(null)
   const [form, setForm] = useState<FormState>(EMPTY_FORM)
+  const courseSale = isCourseSale(
+    products.find((p) => p.id === form.productId)?.kind ?? '',
+    form.pricingMode,
+    form.slug.trim(),
+  )
   const [accessErrors, setAccessErrors] = useState<OfferAccessPolicyErrors>({})
   const [saving, setSaving] = useState(false)
   const { confirm, confirmDialog } = useConfirm()
@@ -468,7 +474,15 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
     }
     const compareAtCents = form.compareAt.trim() ? reaisToCents(form.compareAt) : null
     const isSubscription = form.pricingMode === 'subscription'
-    const accessPolicy = validateOfferAccessPolicyForm(form)
+    const accessPolicy = validateOfferAccessPolicyForm(
+      courseSale
+        ? {
+            ...form,
+            ...STANDALONE_COURSE_ACCESS,
+            accessDurationValue: String(STANDALONE_COURSE_ACCESS.accessDurationValue),
+          }
+        : form,
+    )
     if (!accessPolicy.payload) {
       setAccessErrors(accessPolicy.errors)
       toast.error('Confira o acesso da oferta, em Acesso e garantia.')
@@ -497,6 +511,7 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
     // de novo). Fora disso o campo some do `content`.
     const fixedDays =
       form.pricingMode === 'one_time' &&
+      !courseSale &&
       form.accessMode === 'fixed' &&
       form.accessDurationUnit === 'days'
     const advertisedAccessDays = fixedDays ? optInt(form.advertisedAccessDays) : null
@@ -941,7 +956,15 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
           </FormSection>
 
           <FormSection title="Acesso e garantia">
-            {form.pricingMode === 'subscription' ? (
+            {courseSale ? (
+              <Field
+                label="Acesso"
+                htmlFor="accessMode"
+                hint="O prazo começa na liberação após a aprovação do pagamento."
+              >
+                <Input id="accessMode" value="6 meses" disabled readOnly />
+              </Field>
+            ) : form.pricingMode === 'subscription' ? (
               <Field
                 label="Acesso"
                 htmlFor="accessMode"
@@ -967,7 +990,7 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
                 </Select>
               </Field>
             )}
-            {form.pricingMode === 'one_time' && form.accessMode === 'fixed' ? (
+            {!courseSale && form.pricingMode === 'one_time' && form.accessMode === 'fixed' ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field
                   label="Duração do acesso"

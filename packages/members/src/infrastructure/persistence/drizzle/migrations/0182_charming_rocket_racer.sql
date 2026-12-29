@@ -1,0 +1,2 @@
+ALTER TABLE "members"."access_grant_sources" DROP CONSTRAINT "access_sources_capacity_check";--> statement-breakpoint
+ALTER TABLE "members"."access_grant_sources" ADD CONSTRAINT "access_sources_capacity_check" CHECK (("members"."access_grant_sources"."beneficiary_kind" = 'profile' and "members"."access_grant_sources"."profile_capacity" is null) or ("members"."access_grant_sources"."beneficiary_kind" in ('family', 'institution') and "members"."access_grant_sources"."profile_capacity" is not null and "members"."access_grant_sources"."profile_capacity" between 1 and 100000));

@@ -1,4 +1,6 @@
+import { AvisoNoPalco, Botao, usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
+import { createPortal } from 'react-dom'
 import { cn } from '#ui'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioTutor } from '../../studio/tutor'
@@ -30,11 +32,37 @@ function TutorErrorFallback({
   onClose,
   isNarrow,
   embedded,
+  lugar,
 }: ErrorBoundaryFallbackProps & {
   onClose: () => void
   isNarrow: boolean
   embedded?: boolean
+  lugar: HTMLElement | null
 }): JSX.Element {
+  const kids = usePecasDoKids()
+  if (kids) {
+    const aviso = (
+      <aside className="sz-zappy">
+        <AvisoNoPalco
+          urgente
+          titulo="O Zappy tropeçou aqui"
+          acoes={
+            <>
+              <Botao papel="denovo" onClick={reset}>
+                Tentar de novo
+              </Botao>
+              <Botao papel="outro" icone={null} onClick={onClose}>
+                Fechar o Zappy
+              </Botao>
+            </>
+          }
+        >
+          Seu jogo está do jeitinho que você deixou. Foi só a conversa que travou.
+        </AvisoNoPalco>
+      </aside>
+    )
+    return lugar && !embedded ? createPortal(aviso, lugar) : aviso
+  }
   return (
     <aside
       role="alert"
@@ -80,8 +108,11 @@ function TutorErrorFallback({
 export function ZappyPanelBoundary({
   onError,
   embedded = false,
+  lugar = null,
 }: {
   embedded?: boolean
+  /** Onde o painel abre no Kids (o lugar do jogo). */
+  lugar?: HTMLElement | null
   /** Telemetria do host: sem isto, um crash do tutor morre num console.error. */
   onError?: (error: Error) => void
 }): JSX.Element {
@@ -107,6 +138,7 @@ export function ZappyPanelBoundary({
             {...props}
             isNarrow={isNarrow}
             embedded={embedded}
+            lugar={lugar}
             onClose={() => {
               props.reset()
               setOpen(false)
@@ -115,7 +147,7 @@ export function ZappyPanelBoundary({
         ) : null
       }
     >
-      <ZappyPanel embedded={embedded} />
+      <ZappyPanel embedded={embedded} lugar={lugar} />
     </ErrorBoundary>
   )
 }

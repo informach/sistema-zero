@@ -1,0 +1,478 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "zappy",
+      "x": 1548,
+      "y": 220,
+      "escala": 0.87,
+      "de": "nela aparece",
+      "ate": "A Selic é a taxa"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "cestavila",
+      "x": 737,
+      "y": 201,
+      "escala": 1.17,
+      "ate": "Outra notícia"
+    },
+    {
+      "arte": "clube-vila-ipca",
+      "id": "ipca",
+      "x": 832,
+      "y": 541,
+      "escala": 1,
+      "ate": "Outra notícia"
+    },
+    {
+      "arte": "clube-vila-jornalvila",
+      "id": "jornalvila",
+      "x": 755,
+      "y": 208,
+      "escala": 2.37,
+      "de": "Outra notícia",
+      "ate": "A Selic é a taxa"
+    },
+    {
+      "arte": "clube-vila-selic",
+      "id": "selic",
+      "x": 836,
+      "y": 639,
+      "escala": 1,
+      "de": "nela aparece",
+      "ate": "A Selic é a taxa"
+    },
+    {
+      "arte": "clube-vila-dial",
+      "id": "dial",
+      "x": 803,
+      "y": 131,
+      "escala": 3.11,
+      "de": "A Selic é a taxa",
+      "ate": "As outras taxas"
+    },
+    {
+      "arte": "clube-vila-taxa-basica",
+      "id": "taxa-basica",
+      "x": 639,
+      "y": 558,
+      "escala": 1,
+      "de": "taxa básica",
+      "ate": "As outras taxas"
+    },
+    {
+      "arte": "clube-vila-banda",
+      "id": "banda",
+      "x": 1030,
+      "y": 343,
+      "escala": 1,
+      "de": "As outras taxas",
+      "ate": "E o que muda",
+      "mover": [
+        {
+          "em": {
+            "fala": "como a banda",
+            "offset": 0.26,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1030,
+          "y": 343,
+          "duracao": 0.31,
+          "arco": 17
+        },
+        {
+          "em": {
+            "fala": "como a banda",
+            "offset": 0.6799999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1030,
+          "y": 343,
+          "duracao": 0.31,
+          "arco": 17
+        },
+        {
+          "em": {
+            "fala": "como a banda",
+            "offset": 1.1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1030,
+          "y": 343,
+          "duracao": 0.31,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-maestro-0",
+      "id": "regente-0",
+      "x": 517,
+      "y": 259,
+      "escala": 1.2,
+      "de": "As outras taxas",
+      "ate": {
+        "fala": "como a banda",
+        "offset": 0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-maestro-1",
+      "id": "regente-1",
+      "x": 517,
+      "y": 259,
+      "escala": 1.2,
+      "de": {
+        "fala": "como a banda",
+        "offset": 0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "como a banda",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-maestro-0",
+      "id": "regente-2",
+      "x": 517,
+      "y": 259,
+      "escala": 1.2,
+      "de": {
+        "fala": "como a banda",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "como a banda",
+        "offset": 1.1400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-maestro-1",
+      "id": "regente-3",
+      "x": 517,
+      "y": 259,
+      "escala": 1.2,
+      "de": {
+        "fala": "como a banda",
+        "offset": 1.1400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E o que muda",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-sinal-10",
+      "id": "medidor-0",
+      "x": 535,
+      "y": 212,
+      "escala": 1,
+      "de": "E o que muda",
+      "ate": "para doze por cento",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-sinal-12",
+      "id": "medidor-1",
+      "x": 535,
+      "y": 212,
+      "escala": 1,
+      "de": "para doze por cento",
+      "ate": "Imagine dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-sinal-10",
+      "id": "medidor-2",
+      "x": 535,
+      "y": 212,
+      "escala": 1,
+      "de": "E quando a Selic desce",
+      "ate": "Então guarde",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-sinal-12",
+      "id": "medidor-3",
+      "x": 535,
+      "y": 212,
+      "escala": 1,
+      "de": "Então guarde",
+      "ate": "Quando ela desce",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-sinal-10",
+      "id": "medidor-4",
+      "x": 535,
+      "y": 212,
+      "escala": 1,
+      "de": "Quando ela desce",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-juros-10",
+      "id": "preco-credito-0",
+      "x": 1044,
+      "y": 318,
+      "escala": 1,
+      "de": "E o que muda",
+      "ate": "pegar emprestado costuma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-juros-12",
+      "id": "preco-credito-1",
+      "x": 1044,
+      "y": 318,
+      "escala": 1,
+      "de": "pegar emprestado costuma",
+      "ate": "Imagine dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-juros-10",
+      "id": "preco-credito-2",
+      "x": 1044,
+      "y": 318,
+      "escala": 1,
+      "de": {
+        "fala": "Mais barato",
+        "offset": 0.27,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Então guarde",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-juros-12",
+      "id": "preco-credito-3",
+      "x": 1044,
+      "y": 318,
+      "escala": 1,
+      "de": "quando a Selic sobe os",
+      "ate": "Quando ela desce",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-juros-10",
+      "id": "preco-credito-4",
+      "x": 1044,
+      "y": 318,
+      "escala": 1,
+      "de": "Quando ela desce",
+      "ate": "Mas quem",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-calendar",
+      "id": "calendar",
+      "x": 650,
+      "y": 134,
+      "escala": 1.84,
+      "de": "Imagine dois",
+      "ate": "E quando a Selic desce"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 1138,
+      "y": 137,
+      "escala": 1.75,
+      "de": "Imagine dois",
+      "ate": "E quando a Selic desce"
+    },
+    {
+      "arte": "clube-vila-devolver-11",
+      "id": "devolver-11",
+      "x": 477,
+      "y": 392,
+      "escala": 1,
+      "de": "Num deles",
+      "ate": "E quando a Selic desce"
+    },
+    {
+      "arte": "clube-vila-devolver-12",
+      "id": "devolver-12",
+      "x": 477,
+      "y": 616,
+      "escala": 1,
+      "de": "No outro devolve",
+      "ate": "E quando a Selic desce"
+    },
+    {
+      "arte": "clube-vila-so-uma",
+      "id": "so-uma",
+      "x": 1344,
+      "y": 647,
+      "escala": 1,
+      "de": "O de doze",
+      "ate": "E quando a Selic desce"
+    },
+    {
+      "arte": "clube-vila-pergunta-juros",
+      "id": "pergunta-juros",
+      "x": 1044,
+      "y": 318,
+      "escala": 1,
+      "de": "E quando a Selic desce",
+      "ate": {
+        "fala": "Mais barato",
+        "offset": 0.27,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "duvida",
+      "x": 1104,
+      "y": 285,
+      "escala": 1,
+      "de": "Mas quem"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "devolver-11",
+      "plano": "detalhe",
+      "zoom": 1.29,
+      "centroX": 1058,
+      "centroY": 487,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No outro devolve",
+      "ate": "E quando a Selic desce",
+      "compor": [
+        {
+          "ids": ["helena", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Bicho não",
+      "pose": "cara-curiosa",
+      "segundos": 1.62
+    },
+    {
+      "ator": "helena",
+      "em": "pegar emprestado costuma",
+      "pose": "apontar-d",
+      "segundos": 1.81,
+      "alvo": "preco-credito-1"
+    },
+    {
+      "ator": "helena",
+      "em": "Um empréstimo novo",
+      "pose": "escuta",
+      "segundos": 5.63,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mais barato",
+        "offset": 0.27,
+        "vez": 2,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.11
+    },
+    {
+      "ator": "helena",
+      "em": "os outros juros",
+      "pose": "apontar-d",
+      "segundos": 1.57,
+      "alvo": "preco-credito-3"
+    },
+    {
+      "ator": "helena",
+      "em": "Mas quem",
+      "pose": "pensar",
+      "segundos": 2.39
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Zappy pergunta sobre a palavra do jornal.",
+      "ilustracao": "selic"
+    },
+    {
+      "acao": "A banda acompanha a batuta do maestro.",
+      "ilustracao": "regente-1"
+    },
+    {
+      "acao": "O ponteiro sobe de dez para doze na notícia fictícia.",
+      "ilustracao": "medidor-1"
+    },
+    {
+      "acao": "Uma ficha a mais no segundo empréstimo de mesmo valor e prazo.",
+      "ilustracao": "so-uma"
+    },
+    {
+      "acao": "O ponteiro recua e os juros tendem a acompanhar.",
+      "ilustracao": "medidor-4"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Selic é nome de bicho?",
+      "tomada": "fala-zappy-exp-fin-9-bicho",
+      "retiming": [
+        [0, 0],
+        [0.16, 0.11],
+        [0.76, 0.79],
+        [0.99, 0.86],
+        [1.03, 1.02],
+        [1.35, 1.49],
+        [1.5, 1.65],
+        [1.77, 2.23],
+        [2.46, 2.46]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "bb9450cda7ea87b0bb174625d98677fe3d095611c08608823fcf6c17a43b70c6",
+    "tempos": [[8.03, 8.03], [8.54, 8.76], [9.13, 9.08], [10.43, 10.57], [10.9, 10.9]]
+  }
+}

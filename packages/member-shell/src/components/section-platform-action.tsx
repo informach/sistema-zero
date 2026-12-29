@@ -30,6 +30,9 @@ export function SectionPlatformAction({
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const inFlight = useRef(false)
+  // Nonce da conferência: a mesma conferência repetida (rede caiu antes da resposta) reaproveita o
+  // id e recebe o resultado original; um novo clique depois de uma resposta é outra conferência.
+  const operation = useRef<{ key: string; id: string } | null>(null)
   const destination =
     action === 'customize-avatar'
       ? '/meu-avatar'
@@ -41,16 +44,21 @@ export function SectionPlatformAction({
     inFlight.current = true
     setBusy(true)
     setError('')
+    const key = `${player.lessonId}:${sectionId}:${revision}`
+    if (operation.current?.key !== key) operation.current = { key, id: crypto.randomUUID() }
     try {
       const saved = await apiSend<PlatformActionResult>(
         `/api/members/lessons/${encodeURIComponent(player.lessonId)}/sections/${encodeURIComponent(sectionId)}/action-check`,
         'POST',
-        { revision },
+        { revision, operationId: operation.current.id },
         { 'x-sz-viewer': player.viewerId ?? '' },
       )
+      operation.current = null
       setResult(saved)
       if (saved.passed) player.refreshAfterLearning?.()
     } catch (cause) {
+      // Uma resposta recebida (recusa, conflito) encerra esta conferência; sem resposta, repete.
+      if (typeof cause === 'object' && cause !== null && 'status' in cause) operation.current = null
       setError(erroDoServidor(cause, 'Não consegui verificar agora. Tente novamente.'))
     } finally {
       inFlight.current = false

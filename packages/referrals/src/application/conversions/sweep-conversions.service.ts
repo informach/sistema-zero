@@ -7,6 +7,7 @@ import type {
   ConversionToNotify,
   ReferralRepository,
 } from '../../domain/ports/referral-repository.port'
+import type { BonusReconciliationService } from './bonus-reconciliation.service'
 
 export interface SweepOptions {
   funnelPublicUrl: string
@@ -29,33 +30,52 @@ export class SweepConversionsService {
     private readonly opts: SweepOptions,
     private readonly logger: Logger,
     private readonly now: () => Date = () => new Date(),
+    private readonly bonus?: BonusReconciliationService,
   ) {}
 
   /** Etapa 1 (só banco): promove as maduras. Devolve o nº promovido. */
   async mature(): Promise<number> {
+    if (this.bonus) return this.bonus.sweep(this.opts.batchSize)
     return this.repo.matureConversions(this.now(), this.opts.batchSize)
   }
 
   /** Etapa 2 (S2S): avisa elegíveis ainda não notificadas. */
   async notify(): Promise<number> {
-    const pending = await this.repo.listConversionsToNotify(this.opts.batchSize)
     let sent = 0
-    for (const item of pending) {
-      try {
-        if (await this.notifyOne(item)) sent++
-      } catch (error) {
-        // Um item podre não pode abortar o lote (nem a poda que vem depois).
-        this.logger.error('referrals.bonus_notify_item_failed', {
-          conversionId: item.id,
-          error: error instanceof Error ? error.message : String(error),
-        })
+    const pages = this.bonus
+      ? this.bonus.notificationPages(this.opts.batchSize)
+      : (async function* (rows: ConversionToNotify[]) {
+          yield rows
+        })(await this.repo.listConversionsToNotify(this.opts.batchSize))
+    for await (const page of pages)
+      for (const candidate of page) {
+        const item = {
+          ...candidate,
+          bonusCents: 'bonusCents' in candidate ? candidate.bonusCents : 0,
+        }
+        try {
+          if (await this.notifyOne(item)) sent++
+        } catch (error) {
+          // Um item podre não pode abortar o lote (nem a poda que vem depois).
+          this.logger.error('referrals.bonus_notify_item_failed', {
+            conversionId: item.id,
+            error: error instanceof Error ? error.message : String(error),
+          })
+        }
       }
-    }
     return sent
   }
 
   private async notifyOne(item: ConversionToNotify): Promise<boolean> {
     {
+      let notificationKey = `bonus-eligible:${item.id}`
+      if (this.bonus) {
+        const view = await this.bonus.refresh(item.id)
+        if (view?.reviewState !== 'ready' || (view.effectiveBonusCents ?? 0) <= 0) return false
+        // The email is an invitation to consult the live statement, not a promise of a frozen amount.
+        item = { ...item, bonusCents: view.effectiveBonusCents ?? 0 }
+        notificationKey += `:financial:${view.ledgerVersion}`
+      }
       if (!item.ambassadorId) {
         // Sem embaixador (código de conta, fase futura) não há quem avisar —
         // marca notificado p/ não re-varrer para sempre.
@@ -83,7 +103,7 @@ export class SweepConversionsService {
             link: ambassadorPageUrl(this.opts.funnelPublicUrl, fresh.pageToken),
           },
         },
-        `bonus-eligible:${item.id}`,
+        notificationKey,
       )
       if (res.status === 202 || res.status === 200) {
         await this.repo.markConversionNotified(item.id, this.now())

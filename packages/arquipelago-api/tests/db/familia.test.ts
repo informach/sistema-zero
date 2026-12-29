@@ -71,7 +71,7 @@ describe.skipIf(!url)('DrizzleRepositorioDaFamilia (Postgres real)', () => {
     await conexao?.close()
   })
   beforeEach(async () => {
-    await conexao.sql`truncate arquipelago.salvamentos, arquipelago.tempo_diario, arquipelago.perfis_da_conta, arquipelago.permissoes_da_familia, arquipelago.sessoes_de_tempo cascade`
+    await conexao.sql`truncate arquipelago.salvamentos, arquipelago.tempo_diario, arquipelago.perfis_da_conta, arquipelago.permissoes_da_familia, arquipelago.permissoes_da_crianca, arquipelago.sessoes_de_tempo cascade`
   })
 
   const guardar = (jogadorId: string, contaId: string | null, revisaoBase = 0) =>
@@ -185,5 +185,29 @@ describe.skipIf(!url)('DrizzleRepositorioDaFamilia (Postgres real)', () => {
     expect(await familia.gravarPermissoes(CONTA, outra, AGORA)).toEqual(outra)
     expect(await familia.lerPermissoes(CONTA)).toEqual(outra)
     expect(await familia.lerPermissoes(OUTRA)).toBeNull()
+  })
+
+  test('permissões por criança (16/12/2026): uma linha por conta e criança', async () => {
+    const lia = {
+      perfilId: LIA,
+      visitasDeIrmaos: false,
+      visitasDeOutrasCriancas: true,
+      fotosNoClube: true,
+    }
+    expect(await familia.lerPermissoesDasCriancas(CONTA)).toEqual([])
+    expect(await familia.gravarPermissoesDaCrianca(CONTA, lia, AGORA)).toEqual(lia)
+    const depois = new Date(AGORA.getTime() + 1_000)
+    const tom = { ...lia, perfilId: TOM, fotosNoClube: false }
+    await familia.gravarPermissoesDaCrianca(CONTA, tom, depois)
+    // A mais recente primeiro; com perfis, só as deles; a chave leva a conta.
+    expect(await familia.lerPermissoesDasCriancas(CONTA)).toEqual([tom, lia])
+    expect(await familia.lerPermissoesDasCriancas(CONTA, [LIA])).toEqual([lia])
+    expect(await familia.lerPermissoesDasCriancas(CONTA, [])).toEqual([])
+    expect(await familia.lerPermissoesDasCriancas(OUTRA, [LIA])).toEqual([])
+    const outra = { ...lia, visitasDeIrmaos: true }
+    expect(await familia.gravarPermissoesDaCrianca(CONTA, outra, depois)).toEqual(outra)
+    expect(await familia.lerPermissoesDasCriancas(CONTA, [LIA])).toEqual([outra])
+    // A regra da família não muda com a da criança.
+    expect(await familia.lerPermissoes(CONTA)).toBeNull()
   })
 })

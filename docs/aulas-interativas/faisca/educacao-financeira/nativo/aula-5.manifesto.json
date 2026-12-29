@@ -1,0 +1,129 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-5",
+  "title": "Conhecer um combinado",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Conhecer o combinado\n\nReconhecer que emprestar não é dar: quem recebe emprestado combina quando devolve.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quem recebeu o empréstimo?\n\nSeguir o caminho de um empréstimo de brincadeira e indicar quem recebeu as fichas e quem combinou devolver.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Brinque com Debinha. Você pode tocar ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Debinha emprestou uma ficha para Dedé. Os dois combinaram o dia de devolver.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dedé pediu uma ficha emprestada. Quem recebe a ficha?",
+                "hints": ["Quem pediu a ficha foi Dedé.", "Emprestado volta para quem emprestou."],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "devolver",
+                  "depois": "Chegou o dia combinado. Para quem vai a ficha?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "devolver",
+                  "inicio": 2,
+                  "fim": [1],
+                  "ajuste": "Debinha já tem a ficha. Toque em quem pediu emprestado.",
+                  "tente": "Emprestar não é dar. A ficha volta para quem emprestou.",
+                  "explanation": "A ficha voltou para Debinha, como os dois combinaram."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O prédio é o governo, que cuida da praça. Ele pegou fichas emprestadas e combinou devolver.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Siga a seta. Quem recebe as fichas emprestadas?",
+                "hints": [
+                  "A seta começa em Debinha. Onde ela termina?",
+                  "Quem recebe as fichas emprestadas combina devolver."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "governo",
+                  "depois": "O governo recebeu. Quem combinou devolver?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "governo",
+                  "inicio": 2,
+                  "fim": [1],
+                  "ajuste": "A caixa só guarda. Olhe a ponta da seta.",
+                  "tente": "Debinha emprestou. Quem ficou com as fichas?",
+                  "explanation": "O governo recebeu as fichas e combinou devolver. A caixa só guarda."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Conhecer o combinado",
+      "objective": "Reconhecer que emprestar não é dar: quem recebe emprestado combina quando devolve.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quem recebeu o empréstimo?",
+      "objective": "Seguir o caminho de um empréstimo de brincadeira e indicar quem recebeu as fichas e quem combinou devolver.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Acompanhar a entrega e a devolução de um empréstimo e mostrar quem combinou devolver.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

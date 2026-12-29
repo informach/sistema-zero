@@ -1,0 +1,303 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-34-porcentagem-n2",
+  "title": "Bases diferentes e porcentagens de trás para frente",
+  "blocks": [
+    {
+      "key": "video-34-ideia",
+      "plannedVideo": "Título: Por cento de quê?\n\nFala integral e direção visual no roteiro 34-porcentagem-n2.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-34-ideia-1",
+      "plannedVideo": "Título: De trás para frente\n\nFala integral e direção visual no roteiro 34-porcentagem-n2.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a segunda porcentagem é calculada sobre o valor novo, não sobre o de antes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra toda é 100% = 300. Aumente 20%: toque nas colunas novas.",
+                "hints": [
+                  "Cada coluna da barra é 10% de 300.",
+                  "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 1,
+                  "base": 300,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [2, 3, 2, 3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "300 sobe 20% e depois desce 25%. O final fica acima ou abaixo de 300?",
+                    "opcoes": ["Acima", "Igual", "Abaixo"]
+                  },
+                  "situacao": {
+                    "contexto": "Depois de um desconto de 25%, um tênis sai por R$ 180. Qual era o preço antes do desconto?",
+                    "metodos": [
+                      "Somar 25% de 180: 180 + 45 = R$ 225",
+                      "Dividir 180 por 0,75",
+                      "Perguntar o preço antigo na loja"
+                    ],
+                    "pergunta": "O que garante que eram R$ 240?",
+                    "razoes": [
+                      "Tirar 25% e pôr 25% de volta se anulam.",
+                      "Porque 240 é um número redondo.",
+                      "Conferindo: 25% de 240 é 60, e 240 − 60 = 180, o preço pago."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "30 é 10%, uma coluna só. 20% são duas colunas."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "20 é a taxa, não o valor. Cada coluna vale 10% de 300."
+                        }
+                      ],
+                      "outro": "Cada coluna é 10% de 300. Quanto valem duas?"
+                    },
+                    {
+                      "certo": 360,
+                      "outro": "Confira: o valor de antes mais o aumento."
+                    },
+                    {
+                      "certo": 90,
+                      "erros": [
+                        {
+                          "valor": 75,
+                          "fala": "75 é 25% de 300. Os 25% são do novo valor, 360."
+                        }
+                      ],
+                      "outro": "25% é um quarto da barra nova. Quanto vale cada quarto?"
+                    },
+                    {
+                      "certo": 270,
+                      "erros": [
+                        {
+                          "valor": 285,
+                          "fala": "285 tira 25% de 300. A base agora é o novo valor."
+                        }
+                      ],
+                      "outro": "Confira: o novo valor menos o que saiu."
+                    }
+                  ],
+                  "falas": [
+                    "A barra toda é 100% = 300. Aumente 20%: toque nas colunas novas.",
+                    "Duas colunas novas: 20%. Quanto é 20% de 300? Use o teclado.",
+                    "Isso: 20% de 300 é 60. Quanto ficou depois do aumento?",
+                    "300 aumentou para 360. A base mudou: toque em Nova barra.",
+                    "Agora 100% são 360. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% de 360?",
+                    "Isso: um quarto de 360 é 90. Quanto sobrou?"
+                  ],
+                  "explanation": "Isso! 300 virou 360, e 25% de 360 é 90: sobram 270.",
+                  "previsao": 2,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Os 25% eram do preço antigo, não de 180. 225 com 25% de desconto dá 168,75.",
+                      "É a mesma matemática da aula: sobraram 75% do preço. 180 ÷ 0,75 = R$ 240.",
+                      "Faz sentido na vida, mas não responde: o desconto e o preço pago já dão o preço antigo."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não se anulam: 180 + 25% dá 225, e 225 − 25% dá 168,75, não 180.",
+                      "Ser redondo não prova: 200 também é, e 200 com 25% de desconto dá 150.",
+                      "Isso! 300 virou 360, e 25% de 360 é 90: sobram 270."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cada mudança é uma multiplicação: aumentar é multiplicar por um mais a taxa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo aumento: toque nas colunas novas da barra.",
+                "hints": [
+                  "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
+                  "Os 25% são do novo valor, não de 520."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 2,
+                  "base": 520,
+                  "aumento": 30,
+                  "desconto": 25,
+                  "lacunas": [3],
+                  "plano": ["Aumentar 30%", "Nova base", "Tirar 25%"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Agora o aumento é de 30%, e o desconto, de 25%. O final ainda fica abaixo de 520?",
+                    "opcoes": ["Fica abaixo", "Passa de 520"]
+                  },
+                  "situacao": {
+                    "contexto": "Depois de um reajuste de 8%, o aluguel passou a R$ 1.350. Qual era o aluguel antes do reajuste?",
+                    "metodos": [
+                      "Tirar 8% de 1.350: 1.350 − 108",
+                      "Dividir 1.350 por 1,08",
+                      "Olhar o contrato do ano passado"
+                    ],
+                    "pergunta": "Por que dividir por 1,08 funciona?",
+                    "razoes": [
+                      "Porque 8% de 1.350 é 108.",
+                      "Porque dividir sempre desfaz uma porcentagem.",
+                      "O reajuste multiplicou por 1,08; dividir por 1,08 volta: 1.250 × 1,08 = 1.350."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 507,
+                      "erros": [
+                        {
+                          "valor": 546,
+                          "fala": "Os 25% são do novo valor, não de 520."
+                        },
+                        {
+                          "valor": 390,
+                          "fala": "Falta o aumento de 30% antes de tirar os 25%."
+                        },
+                        {
+                          "valor": 520,
+                          "fala": "Aumentar 30% e tirar 25% não se anulam."
+                        },
+                        {
+                          "valor": 676,
+                          "fala": "Esse é o valor depois do aumento. Falta tirar 25%."
+                        }
+                      ],
+                      "outro": "Confira: 30% de 520 a mais, depois tire um quarto do novo valor."
+                    }
+                  ],
+                  "falas": [
+                    "Comece pelo aumento: toque nas colunas novas da barra.",
+                    "Três colunas: 30% a mais. Agora a base mudou: toque em Nova barra.",
+                    "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
+                    "Agora digite o resultado: quanto ficou?"
+                  ],
+                  "explanation": "Isso! 520 virou 676, e um quarto de 676 é 169: dá 507, ainda menos que 520.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Os 8% eram do aluguel antigo, não de 1.350. 1.242 com 8% de reajuste dá 1.341,36.",
+                      "É a mesma matemática da aula: o novo é 108% do antigo. 1.350 ÷ 1,08 = R$ 1.250.",
+                      "Faz sentido em casa, mas não responde: o reajuste e o valor novo já dão o antigo."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "108 é 8% do aluguel novo. O reajuste foi 8% do antigo: 100.",
+                      "Só com o fator certo: 1.350 ÷ 0,92 dá cerca de 1.467, e isso não volta a 1.350.",
+                      "Isso! 520 virou 676, e um quarto de 676 é 169: dá 507, ainda menos que 520."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-34-conferir",
+      "plannedVideo": "Título: Conferir a solução: o desconto maior\n\nFala integral e direção visual no roteiro 34-porcentagem-n2.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Por cento de quê?",
+      "objective": "Calcular aumentos e descontos sucessivos usando a cada passo a base nova, escrever cada mudança como multiplicação por um fator, justificar por que um aumento e um desconto não se anulam e voltar ao valor antigo dividindo pelo fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "De trás para frente",
+      "objective": "Calcular aumentos e descontos sucessivos usando a cada passo a base nova, escrever cada mudança como multiplicação por um fator, justificar por que um aumento e um desconto não se anulam e voltar ao valor antigo dividindo pelo fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular aumentos e descontos sucessivos usando a cada passo a base nova, escrever cada mudança como multiplicação por um fator, justificar por que um aumento e um desconto não se anulam e voltar ao valor antigo dividindo pelo fator.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: o desconto maior",
+      "objective": "Calcular aumentos e descontos sucessivos usando a cada passo a base nova, escrever cada mudança como multiplicação por um fator, justificar por que um aumento e um desconto não se anulam e voltar ao valor antigo dividindo pelo fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-34-ideia-2",
+    "video-34-ideia-3",
+    "video-34-ideia-4",
+    "video-34-ideia-5"
+  ]
+}

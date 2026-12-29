@@ -1,0 +1,1 @@
+[engaging, conversational voice] Cinco parcelas f(1 dividido por 5) somam f(1) é igual a 3, então f(1 dividido por 5) é igual a 3 dividido por 5. Duas delas dão f(2 dividido por 5) é igual a 6 dividido por 5. Do mesmo jeito, f(p/q) é igual a 3p/q. Para p negativo, use f( menos x) é igual a menos f(x).

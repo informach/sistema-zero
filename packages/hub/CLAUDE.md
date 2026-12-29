@@ -1,5 +1,431 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Comunidade da assinatura familiar no Kids (24/12/2026)
+
+O Members pode devolver `familyCommunity` na prova curta de um aluno. O Hub só aplica esse
+benefício ao Mural e ao Clube dos Criadores pessoais do Kids, com slug e referência oficiais.
+Não vale para uma cópia da sala, canal com outra licença, escola ou área de adultos. A chave do
+responsável continua fechando o Clube. A Faísca joga, reage, usa as frases prontas e mostra o
+próprio jogo no Mural; no Clube ela só lê (`cohortAllows`). Em toda faixa infantil, o envio ao Mural
+exige aceite vigente. No piloto de staging, o servidor pode liberar um jogo aprovado na triagem
+sem novo pedido ao responsável, inclusive na Faísca. Fora do piloto, o fluxo anterior exige
+aprovação por projeto abaixo de 13 anos ou sem data confiável. Atualizar o Hub antes do Members.
+Veja [Jogos no Mural do Kids em staging](../../docs/implantacao/explorador-visual/mural-staging.md).
+
+## Apagar a própria resposta e "Mais recentes" (16/12/2026, Mesa da família, lote 5, migration 0045)
+
+- `DELETE /hub/comments/:id` (`ThreadService.deleteComment`): só o AUTOR (vínculo de sujeito); outra
+  pessoa e a equipe recebem 403 `ACCESS_DENIED` (a equipe apaga pela moderação). Apagamento lógico:
+  `status = deleted`, `comments.author_deleted_at` (`0045_comment_author_deleted`), `version + 1`; o
+  texto fica no banco (denúncias e moderação seguem com a evidência). `comment_count` desce 1 só se
+  estava `visible` (pendente não conta); `last_activity_at` não muda. Repetir devolve a mesma marca;
+  inexistente, oculta, movida ou já apagada pela equipe = 404. Responde 200 com o `CommentView`
+  apagado (`deleted: true`, `body: ''`, `status: 'deleted'`, sem reações nem anexos).
+  SQL em `comment-author-delete.ts` (trava o post, `FOR UPDATE` no comentário, canal conferido =
+  409). O repositório Root recusa (`HubLegacyOperationRetiredError`); só o geral apaga.
+- `GET /hub/threads/:id/comments`: `?apagadas=1` inclui a resposta que o AUTOR apagou quando ainda
+  há resposta visível com `replyToId` para ela (a tela mostra "Resposta apagada"); a apagada pela
+  equipe nunca aparece. `?order=desc&before=<nextCursor>` = "Mais recentes" (mesmo cursor opaco);
+  `after` com `desc`, `before` sem `desc` ou `order` torto = 400 `VALIDATION_ERROR`. Sem os
+  parâmetros, a lista de sempre (o Kids não muda).
+- `GET /hub/showcase/family`: cada item traz `playsCount` (as jogadas do post).
+- Testes: `tests/integration/familia-lote5-respostas.test.ts`, o caso novo de
+  `family-showcase.test.ts` e o SQL em `tests/db/familia-lote5-respostas.test.ts`
+  (`HUB_TEST_DATABASE_URL`, loopback).
+
+## Conversas da Comunidade: reações curadas, Sem resposta, não lidos e total do tema (16/12/2026, Mesa da família, lote 5, sem migration)
+
+- **Reações curadas no fórum adulto** (`CREATOR_CLUB_SLUGS.adult`, `clube-dos-criadores-adulto`): só
+  as chaves `ADULT_FORUM_REACTIONS` do core (`ajudou`, `obrigado`, `tambem-passo`), em tópico e
+  comentário; outra = 400 `EMOJI_NOT_ALLOWED` "Esta reação não existe na Comunidade." (conferida
+  antes do combinado). `isAllowedEmoji(emoji, audience, spaceSlug)` em `domain/reactions/emoji.ts`;
+  a leitura do fórum adulto (lista, detalhe, comentários) passa por `readableReactions` e devolve só
+  as curadas. O Mural adulto e o Kids não mudam. Reação antiga (ex. 👍) fica no banco, só não aparece.
+- **`GET /hub/channels/:id/threads?semResposta=1`**: só tópicos com `comment_count = 0`
+  (`ListThreadsOpts.unansweredOnly`); combina com `mine=1`, `sort` e o cursor. Outro valor = 400.
+- **`unreadCount`** em cada canal de `GET /hub/spaces/:slug/channels`: tópicos visíveis com
+  `last_activity_at` depois do `lastSeenAt` da pessoa no canal (sem ele, os dos últimos 7 dias),
+  teto `CHANNEL_UNREAD_CAP` 99. Uma consulta agrupada (`unreadCountByChannel`), só quando algum canal
+  tem novidade. O `ReadCommunityService` recebe o relógio (5º argumento).
+- **`challengeTotal`** na resposta da lista quando a consulta traz `challenge`: o total do tema no
+  canal (com a mesma visibilidade), não só a página (`ListThreadsOpts.countTotal`).
+- Testes: `tests/integration/familia-lote5-conversas.test.ts`; Postgres real:
+  `tests/db/familia-lote5-conversas.test.ts` (`HUB_TEST_DATABASE_URL`).
+
+## "De onde veio" como dado do post (Construtor, 11/12/2026, migration 0043)
+
+- `threads.origem` (jsonb, `0043_whole_frog_thor`): `[{tipo, quantidade}]` com os tipos de
+  `@sistemazero/core/mural/origem` (`TIPOS_DE_ORIGEM`, os sufixos das chaves `share.origin.*` do
+  Estúdio). `[]` = tudo feito no Estúdio; nulo = post antigo ou de outra faixa (o antigo guarda a
+  frase no fim do `body`, e a UI mostra o `body` como sempre).
+- Entra pelas quatro rotas `showcase-thread-studio*` (criar e atualizar, aula e Estúdio livre; o
+  prepare herda o campo). A borda (TypeBox) recusa tipo desconhecido; o service normaliza com
+  `normalizarOrigem` (soma repetidos, ordem fixa). Atualizar troca a origem inteira.
+- Vai no hash semântico da reserva SÓ quando existe: reserva preparada antes desta coluna mantém o
+  mesmo hash. A view só traz `origem` quando a coluna não é nula.
+- Dado da criança na linha do post: sai com o post na remoção, anda com ele na junção (o inventário
+  conta linhas de `threads`), sem tratamento à parte.
+
+## Primeiro comentário no cartão do Mural (Construtor, 11/12/2026, sem migration)
+
+- `GET /hub/channels/:id/threads?primeiroComentario=1`: cada post com comentário traz
+  `primeiroComentario` ({id, authorId, authorKind, authorDisplayName, authorPublic, isOwn, texto}).
+  Sem o parâmetro a lista é a de sempre e nada é lido a mais.
+- Uma leitura só por página (`firstVisibleComments`, `DISTINCT ON (thread_id)`, usa o índice
+  `comments_thread_status_created_idx`): só `visible`, fora da troca de mural (`moved_at`), e na
+  clínica só de participantes. O pendente do próprio viewer não entra.
+- O nome passa pela `PublicAuthorIdentities.project` como os comentários; o BFF redige o comentário
+  de dentro com a mesma régua (`hub-redact.ts`, `comComentarioDentro`). `texto` sem markdown, até
+  160 caracteres (`trechoDoComentario`, core `mural/primeiro-comentario`).
+
+## Suporte na área da criança: o Hub só para olhar (09/12/2026, sem migration)
+
+- A sessão de suporte que olha a área de uma criança (`x-auth-kids-context: support`, com o operador
+  e fora do modo escrita, `isSupportChildView` em `interfaces/http/auth.ts`) lê como a criança:
+  `resolveLearningActor` devolve o ator da criança e `assertKidsProfileSession` (`GET /hub/my-walls`)
+  aceita. A sessão, a guarda e a autorização `support_access` são do Auth (as mesmas fontes do
+  resolvedor de atores).
+- ⚠️ A trava `assertSupportReadOnly` roda no `onRequest` global (antes da leitura e da validação do
+  corpo): qualquer método que não seja GET ou HEAD com o contexto `support`, e o `support` em modo
+  escrita, recebe 403 `ACCESS_DENIED`. Não depende só da borda, que também só deixa o suporte ler.
+- Teste: `tests/integration/support-child-view.test.ts`.
+
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migration 0041)
+
+`POST /hub/internal/profile-merge/{preview,apply,revert}` (`profile-merge.routes.ts`, o token
+interno, só o Auth). `ProfileMergeHubPeerService` relê o propósito no Auth. O repositório
+(`DrizzleProfileMergeHubRepository`) move `school_wall_posts` de S para F com a revisão, a impressão
+digital, a situação e a decisão da professora; o jogo vivo no mesmo bloco nos dois é item
+(`hub:wall_post:<escola>.<bloco>`; "Escola" troca os dois de dono passando pela situação
+`substituido` dentro da transação, por causa do índice único dos vivos). A autoria no mural comum vai
+com o sujeito de F e o hash do sujeito recalculado (`sha256(canonicalJson(...))`): tópicos,
+comentários e só os vínculos de sujeito deles (`general_content_subjects` com `target_kind` em
+`thread`/`comment`, `learning_publication_subjects` com `thread`). ⚠️ Os vínculos de anexo, denúncia e
+recurso e as reservas de publicação ficam em S com o dono deles (`attachments.owner_id`,
+`reports.reporter_id`, `appeals.author_id`, `studio_publication_reservations.author_id`): o leitor do
+anexo exige o mesmo dono nos dois. Reações, leitura, silenciamentos, participação, moderação vista,
+denúncias, recursos, anexos e reservas ficam em S, só contados (`kept`). Itens para escolher acima de
+`PROFILE_MERGE_ITEM_MAX`: 409 `PROFILE_MERGE_TOO_MANY_ITEMS` (nunca um corte calado).
+- **Repetição:** a aplicação e a volta pegam a trava da junção (`hub-profile-merge-run:<runId>`) e
+  depois as do sujeito, e releem o recibo com `for update`: o mesmo pedido (também em paralelo)
+  devolve o recibo gravado (`replay: true`); outro consentimento é `PROFILE_MERGE_CHANGED`.
+- **O livro** (`profile_merge_receipts`, 0041, gerada; linhas em `profile-merge-ledger.ts`): cada
+  linha com a entidade (`wall:<id>`, `wall_swap:<escola>.<bloco>`, `thread:<id>`, `comment:<id>`), a
+  chave, a de antes e a de depois. A volta anda por entidade, do fim para o começo: volta inteira só
+  quando todas as linhas ainda têm o dono que a junção deixou (compara só as colunas de dono,
+  `PROFILE_MERGE_OWNERSHIP`) e devolve só essas colunas (a edição depois da junção fica); senão fica
+  inteira em F (`preserved`). A troca "Escola" volta junta num ponto de salvamento, com a situação de
+  agora de cada jogo; um conflito de unicidade (F mandou outro jogo vivo no mesmo bloco) deixa o par
+  onde está.
+- **Apagamento:** o par da exclusão da criança (política `hub-learner-v2`) e a purga da conta
+  (`DrizzleUserDataPurgeRepository`) apagam as linhas do livro em que o perfil é S ou F.
+- Provas: `tests/unit/profile-merge-peer.service.test.ts`, `tests/unit/profile-merge-ledger.test.ts`;
+  Postgres real: `tests/db/profile-merge.test.ts` e o caso do livro em
+  `tests/db/learner-removal-peer.test.ts`.
+
+## Mostra adulta pela faixa Realizador (07/12/2026, lote FA)
+
+- `getAdultCreatorState` (`GET /members/internal/adult-creator-state`) valida as capacidades pelo
+  vocabulário inteiro (`CreatorCapabilitySchema`, com `pinta-complete`): são as ferramentas da faixa
+  Realizador ∪ o que a conta já tinha ganhado, não mais a Jornada adulta. A identidade continua
+  estrita (`{ publicEnabled }`). Publicar projeto sem a ferramenta: "Sua conta ainda não tem a
+  ferramenta deste projeto". Teste: `tests/unit/members-gateway.test.ts`.
+
+## Exclusão definitiva do perfil da criança: o par Hub (lote 6, 06/12/2026)
+
+- **Rota:** `POST /hub/internal/learner-removal/peer` (`learner-removal-peer.routes.ts`), S2S do
+  Auth com o token interno. Recusa `authorization` e `x-auth-*`.
+- **Serviço:** `LearnerRemovalPeerService` relê o propósito no Auth antes da transação. O
+  repositório (`learner-removal-peer.repository.ts`, política `hub-learner-v2`) apaga numa
+  transação, com orçamento de tempo até o fim da janela de 2 s do propósito.
+- **Trava:** `hub-learning-subject:learner_profile:<P>`.
+- **O que some:** posts e jogos da criança (em cascata: comentários de outros, anexos e entregas),
+  os comentários dela em posts de outros (o `comment_count` acompanha), reações, leituras,
+  silenciamentos, recursos, eventos de publicação, vínculos (menos os de denúncia), participação
+  e envios ao mural da escola.
+- **O que fica, sem apagar:** denúncias e decisões/ações de moderação, contadas em `held`
+  (evidência, P1-14).
+- **Perfil-padrão legado com o UUID da conta de quem pediu:** só sai o que tem vínculo
+  `learner_profile`; o resto vai a `retained` e a operação vai à revisão.
+- **Recibo:** `learner_removal_peer_receipts`. Repetir devolve o mesmo recibo.
+- **Anexos no R2:** `learner_attachment_cleanups` (migration `0039_loving_raider`) guarda o prefixo
+  `hub/<P>/`.
+  - O member-shell drena pelo `creation-cleanup`, com as rotas
+    `/hub/internal/learner-attachment-cleanups/{claim,complete,fail}` (HMAC `member-shell`).
+  - O `attempts` é o arrendamento: confirmar ou falhar uma tentativa velha não vale.
+- **Anexos de OUTRAS pessoas nos jogos e comentários da criança:** as linhas caem em cascata com o
+  jogo; antes disso, a chave exata (`hub/<dono>/<uuid>.<ext>`) vai para `attachment_object_cleanups`
+  (migration `0040_fine_brood`). O member-shell drena por
+  `/hub/internal/attachment-object-cleanups/{claim,complete,fail}` (HMAC `member-shell`) e apaga o
+  objeto no R2 UGC. O recibo conta em `queued.other_attachments`.
+- **Testes:** `tests/db/learner-removal-peer.test.ts` (Postgres real) e
+  `tests/unit/learner-removal-peer-routes.test.ts`.
+
+## Mural da escola: envio e aprovação (06/12/2026, Sistema Zero Escola C4)
+
+`hub.school_wall_posts` (migration `0037_school_wall_posts`) guarda o envio do aluno e a decisão da
+equipe. Um envio vivo por jogo (escola, perfil e bloco; índice parcial nas situações vivas); a
+versão nova vira `substituido` na anterior; o mesmo `requestId` devolve o mesmo envio. Rotas
+`POST /hub/internal/school-wall/{submit,query,count,decide,withdraw}` (`school-wall.routes.ts`), só
+do consumidor HMAC `institutions`, sem `authorization` nem `x-auth-*`. Revisão do C4: o cursor torto
+é 400 (`isSchoolWallCursor` do core, no serviço e no repositório); `latestPerGame` traz só o envio
+mais novo de cada jogo (a aba "Meus"); `/count` é a conta exata por autor com o mesmo filtro da
+consulta (o P1 e o número da aba do P2). O hub não decide quem vê: toda
+consulta e decisão filtra pela escola e pela lista `authors` que o serviço das escolas manda.
+Aprovar e não aprovar prendem a revisão e a impressão (`SCHOOL_WALL_SOURCE_CHANGED`). A publicação
+do Estúdio livre (`showcase.service.ts`, `checkAccess`) passa o `profileId` na sessão de perfil Kids.
+Sem a ref do Clube (publicação sem desafio), o Members não lê a chave dos pais (revisão do C4).
+Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
+## ⚠️ CHECK em tabela existente: NOT VALID e VALIDATE depois (revisão final da Escola, 06/12/2026)
+
+`ADD CONSTRAINT ... CHECK` numa tabela que já existe varre a tabela inteira sob ACCESS EXCLUSIVE, no
+preDeploy (o `db:migrate` roda todas as pendentes numa transação só). Em `reactions` e `read_state`
+isso para o Hub. Regra: a CHECK entra `NOT VALID` e uma migration custom seguinte
+(`db:generate --custom`) faz `SET LOCAL lock_timeout` e `VALIDATE CONSTRAINT` (SHARE UPDATE
+EXCLUSIVE: leituras e escritas seguem). Assim são a 0034 e a 0035 (`subject_provenance`,
+`showcase_deliveries_origin_ck`) com a `0038_school_hub_origin_validate`. ⚠️ Na mesma rodada do
+`db:migrate`, a VALIDATE ainda roda dentro da transação que já tem as travas da 0035: o ganho vale
+quando a 0038 sobe num deploy depois do Hub com a 0035 a 0037. Provas: `tests/unit/migration-safety.test.ts`
+(da 0034 em diante, a remota incluída) e o caso "revisão final" de `tests/db/school-wall.test.ts` (`convalidated`).
+
+## Mural da família: paginação e identidade atuais (FAM-90, 05/12/2026)
+
+`GET /hub/showcase/family` aceita `limit` de 1 a 48 e `after` JSON fechado. A sessão é
+regular própria, sem perfil, suporte ou desktop. Toda página captura um roster Auth V2 novo,
+com a janela original limitada pelo JWT, e responde `private, no-store`.
+
+- O reader escolhe a publicação mais recente por `playId` ANTES do keyset e do limite,
+  depois busca página + sentinela. Cursor usa viewer, hash estável das tuplas de visibilidade,
+  timestamp UTC6 original do PostgreSQL e ID. Não é prova de autoridade.
+- Roster diferente produz 409 `FAMILY_SHOWCASE_CHANGED`; não misturar páginas de guardas
+  diferentes. O hash exclui nonce, clocks e validade do atestado; é calculado somente no servidor.
+- Mesmo RR e orçamento para SQL/projeção; guard também depois da transação, nomes e resposta.
+  Namespaces distinguem adulto/criança com UUID igual. Nome privado nunca substitui apelido.
+- Contrato de página tem `items`, `hasMore`, `nextCursor`; o acervo não tem teto de 48 jogos.
+  Nenhuma nova tabela ou migration foi necessária.
+- Provas: `tests/db/family-showcase-pagination.test.ts` e `family-showcase-v2.test.ts` usam
+  PostgreSQL real e fonte Auth de protocolo declarada. `tests/integration/family-showcase-v2-actual.test.ts`
+  usa Auth/Hub/TCP e dois bancos próprios; não confundir esse recorte com paginação totalmente
+  integrada ao login humano ou com a conferência de nomes, cuja fonte é dublê nesse probe.
+
+## Nome público adulto = apelido do Auth (04/12/2026, proposta Família)
+
+- Porta `AdultPublicIdentitySource` + `createAdultPublicIdentityHttpGateway`
+  (`POST ${AUTH_BASE_URL}/auth/internal/adult-public-identities`, `x-internal-token`, lotes de 200,
+  resposta validada pelo core e filtrada pelos ids pedidos). `AdultAuthorNames`
+  (`application/adult-author-names.ts`) é o único uso: composto no `composition-root.ts` e injetado
+  em `ThreadService` e `ShowcaseService`.
+- **Publicar** (tópico, comentário, Mostra adulta e equipe sem perfil no Mural): a sessão adulta
+  (`isAdultAccountActor`: sem perfil e sem Kids) grava o apelido atual; sem apelido → 409
+  `ADULT_NICKNAME_REQUIRED` ("Escolha seu apelido em Minha família antes de publicar."); a equipe
+  sem apelido assina `TEAM_AUTHOR_LABEL`; Auth fora do ar ou não configurado → 503 (ninguém
+  publica sem a prova). O perfil infantil continua com o nome do cabeçalho, projetado pelo Members.
+- **Ler** (`PublicAuthorIdentities`): linha `adult_account` mostra o apelido ATUAL; sem apelido,
+  moderado ou fonte fora do ar → `Criador(a)` (o snapshot antigo com o primeiro nome nunca volta;
+  só o rótulo da equipe é mantido quando não houve moderação). Sem fonte composta, mantém o snapshot.
+- `resolveDisplayName` não cai mais no `x-auth-user-name`: fora da sessão de perfil é `Criador(a)`.
+  O recado da moderação usa `resolveStaffFirstName` (nome da equipe, não do autor). A jornada adulta
+  do Members (`getAdultCreatorState`) passou a dar só `publicEnabled` e as capacidades.
+- Testes: `tests/integration/adult-nickname.test.ts`, `tests/unit/adult-public-identity-gateway.test.ts`,
+  o último caso de `adult-showcase.test.ts`; dublê `tests/fakes/adult-public-identities.ts`
+  (apelido padrão "Apelido Teste" em toda conta, `buildApp({ adultNicknames })`).
+
+## Suíte reconciliada com o corte por sujeito e o mural contido (03/12/2026)
+
+- **Mural de instituição CONTIDO** (código do lote 17 dormente; a seção dele abaixo descreve o que
+  NÃO vale hoje): `AccessResolutionService.wallAccess` lança `HubInstitutionAuthorityUnavailableError`
+  (503 `HUB_INSTITUTION_AUTHORITY_UNAVAILABLE`). Servidor/canais = 404 `SPACE_NOT_FOUND`; lista,
+  detalhe, comentar, editar, reagir, visto e anexo = 503; publicar/trocar para lá = 503 com o
+  vínculo de aluno e 403 `WALL_CLOSED` sem ele; `my-walls` só lista o Mural dos Criadores; a rota
+  `/hub/institution/...` responde 503 para qualquer sessão. A sincronização segue aceita.
+  Os testes `institution-*`, `showcase-one-wall` e o bloco do lote 17 de `showcase-family-tier`
+  provam a contenção; conteúdo "que já estava no mural" entra por `seedWallGame`/`seedWallComment`
+  (`tests/institution-walls.ts`), nunca pela API. Ainda sai de lá: o próprio autor troca o jogo
+  para os Criadores (`showcase-move` não exige acesso à origem) e vê o próprio jogo em
+  `my-playable-showcase`/estatísticas; o `/jogar` público do jogo segue pelo `playId`.
+- **Equipe × instituição:** a fronteira real é SQL (`general-moderation-boundary.ts`); os dublês
+  `systemModerationReads`/`protocolModerationDecisions` (`tests/fakes/general-moderation-protocol.ts`)
+  só a espelham para o contrato HTTP. A prova de verdade é `tests/db/general-subjects.test.ts`.
+- **Nome público = vínculo de sujeito.** A linha que o repositório de PUBLICAÇÃO devolve não leva
+  `authorSubject`: a resposta de publicar mostra `Criador(a)`; as leituras gerais e o `/jogar`
+  projetam o vínculo da prova da aula. **Achados 1 e 2 (06/12/2026):** o Estúdio livre e a oficina
+  passaram a gravar quem publicou. Na finalização, `executeStandaloneShowcase` qualifica o ator com a
+  sessão de agora (`accessActor`) e leva `generalSubject`; `finalizeStudioPublication` grava em
+  `general_content_subjects` na MESMA transação que cria o tópico (`recordPublicationGeneralSubject`,
+  só quando o tópico nasce), e a resposta já leva o `authorSubject` (o nome sai certo). Com isso o
+  autor do jogo escondido pede revisão (`ownsGeneralContent`) e o jogo aparece em
+  `listModeratedByAuthor`. Sem sessão no pedido, publica como antes, sem vínculo. Os posts antigos:
+  a `0034_general_subjects_studio_backfill` (custom) grava o vínculo dos ADULTOS com a prova da reserva
+  finalizada (autor = conta) e o hash do serviço (provado em `tests/db/studio-reservations.test.ts`).
+  ⚠️ Os das crianças ficam sem vínculo: a CHECK exige a data de criação do perfil, que o Hub não tem.
+  Para listá-los (pendência, sem inventar vínculo): `select t.id, t.author_id from hub.threads t join
+  hub.studio_publication_reservations r on r.thread_id = t.id where r.audience = 'kids' and not exists
+  (select 1 from hub.general_content_subjects g where g.target_kind = 'thread' and g.target_id = t.id)
+  and not exists (select 1 from hub.learning_publication_subjects p where p.target_kind = 'thread' and
+  p.target_id = t.id)`. O fake guarda o `generalSubject` no tópico, como o Postgres.
+- **Sem cache de permissão:** `resolveCourseAccess` consulta a fonte qualificada a cada leitura. O
+  cache de acesso a cursos da `AccessResolutionService`, o `invalidate` e o webhook de concessão
+  (`POST /hub/webhooks/grant`) SAÍRAM (05/12/2026, achado 5), junto com as chamadas do members
+  (`notifyAccessChanged`). Fica o cache do participante do mural de instituição (`wallCache`,
+  contido; é da frente da Escola, lote S03). A tabela `processed_webhooks` só é drenada pela
+  retenção. A licença e a chave dos pais do Clube vêm da MESMA consulta: com ela fora, a lista
+  fecha tudo.
+- **Papel da equipe** vem da conta adulta atestada, não do cabeçalho numa sessão de perfil (a
+  chave dos pais vale para a equipe dentro do perfil). Mute/ban pedem `subject` qualificado.
+- **Mostra adulta:** o `ShowcaseService` qualifica o ator (`qualifyActor`, composição) antes do
+  `canInteractChannel`; sem isso toda publicação adulta em Mostra `community_gated` dava 403.
+  `POST /hub/internal/adult-community-access` (achado 3, corrigido em 06/12/2026): o Members manda
+  junto `learningActor`, a sessão da conta adulta que ele recebeu
+  (`NativeOwnGamificationService.community`). O Hub confere a forma, a conta e a sessão de agora
+  (`qualifyActor`), e a licença da Mostra `community_gated` decide. Sem a sessão, ou com a de outra
+  conta, uma Mostra fechada continua respondendo `false`. As missões adultas de publicar voltam a
+  aparecer para quem tem o Mural pleno.
+
+## Histórico de denúncias protegido (03/12/2026)
+
+`GeneralModerationService` conserva os gates atuais e responde503 `HUB_LEGACY_REPORT_HISTORY_HELD` antes de ler/repetir/resolver `hub.reports`, inclusive Admin. O intake protegido novo do Helpdesk continua separado. `my-moderation` não consulta relatos: devolve `reportsState:protected_hold`, reports vazio e unseen somente de remoções/decisões de recursos. O estado é genérico, nunca confirma relato por perfil. Plano/inventário readonly: `docs/superpowers/plans/2026-12-03-historico-denuncias-protegido-p1-14.md`; contenção não é migração/aceite do legado.
+
+
+## Autorização da família para o Mural (24/12/2026)
+
+`ShowcaseService` consulta `social_publication` no Auth a cada envio infantil ao
+Mural dos Criadores. Só o aceite vigente permite enviar à moderação. A recusa e
+a pendência resultam em 403 `SOCIAL_PUBLICATION_REFUSED`. Sem integração com o
+Auth ou durante indisponibilidade, o Hub responde 503. O mural institucional e
+a entrega privada seguem regras próprias. Prova de moderação pelo dono: `moderation-owner.test.ts`.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
+## Hub completo para o probe da P1-02 (02/12/2026, só teste)
+
+tests/support/serve-hub-for-p102.ts cria banco p102_hub_* com as migrations oficiais, sobe
+createApplication real ligado ao Auth do probe (par da remoção adulta V2) e imprime
+P102_HUB_READY {port,databaseUrl}; SIGTERM/fim do stdin encerra e apaga o banco. Quem o roda é
+packages/auth/tests/proposta/p1-02.test.ts. Env nova obrigatória do loadEnv precisa entrar aqui.
+
+## Correções da revisão dos lotes1–19 (29/11/2026)
+
+- A autorização lida fora da transação acompanha a escrita como escopo esperado. Mudar o canal
+  entre leitura e mutação não transfere autoridade de uma instituição para outra. O helper
+  `content-lock.ts` aplica a cerca e a ordem conta/reserva→post→comentário→interações.
+- Migration `0029_condemned_thunderball`: comentários novos guardam `origin_channel_id`;
+  `moved_at` marca deslocamento independentemente do motivo de moderação. O backfill não inventa
+  o canal de origem do legado. Excluir o canal de origem não permite restaurar comentário movido.
+- Comentário oculto/rejeitado ANTES da troca mantém o motivo e o histórico do recurso, mas não
+  pode ser republicado no novo contexto. Aceitar recurso exige escopo e ausência de deslocamento.
+- Provas PostgreSQL: `tests/db/moderation-wall-races.test.ts`, com variável exclusiva
+  `HUB_MODERATION_TEST_DATABASE_URL` apontando para banco loopback `hub_review_*`. O CI cria esse
+  banco explicitamente; teste pulado não comprova concorrência.
+
+## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 2 a 7, 9.1, 10.1 e 10.2).
+Tipos e réguas do core em `@sistemazero/core/institutions` (`walls.ts`).
+- **Migrations:** `0026_institution_walls` (gerada e reescrita com `IF NOT EXISTS`/`DO ... duplicate_object`;
+  sem drift) e `0027_walls_mark` (`--custom`, idempotente: marca `mural-dos-criadores` Kids e
+  `mural-dos-criadores-adulto` com `wall_kind = 'criadores'`). Colunas novas: `spaces.wall_kind`,
+  `institution_id|kind|name|status`, `wall_open`, `institution_sync_version` (CHECKs escritos das listas
+  do core pelo `sqlLiterals` do `schema.ts`, único parcial `spaces_institution_uq` e o
+  `spaces_institution_wall_check`), `channels.segment`, `threads.author_grade`,
+  `threads|comments.moderation_source` e a tabela `wall_participants` (PK espaço+perfil).
+  `0028_comment_move_source` (gerada, reescrita com `DROP CONSTRAINT IF EXISTS` + `DO`): o CHECK de
+  `comments.moderation_source` aceita também `troca` (vocabulário do hub, `COMMENT_MODERATION_SOURCES`
+  no `domain/thread/thread.ts`: os do core + `troca`; as linhas de hoje passam).
+  ⚠️ Antes do push: `select slug, wall_kind from hub.spaces where wall_kind is not null` na staging.
+- **A marca substitui a lista:** `SHOWCASE_WALL_SLUGS`/`showcaseWallSlugs` saíram. O destino Kids da
+  vitrine exige `space.wallKind` (`resolveShowcaseDestination`, FONTE ÚNICA da publicação e da troca):
+  `criadores` → `parede` + `assertNotVisitorOnly` (a guarda MUDOU para dentro do ramo; antes rodava
+  antes do destino e fecharia o mural da escola para o plano pelo código); `instituicao` → a regra do
+  vínculo (403 `WALL_CLOSED` igual para tudo, `WALL_GRADE_MISSING` na escola sem ano; slug de mural que
+  não existe também é `WALL_CLOSED`). A oficina ao vivo e a auto-publicação antiga só vão aos Criadores.
+  O `ShowcaseService` recebe o `AccessResolutionService` e `{channelSlug, adultWalls}`. O seed grava
+  `wallKind` e o fake da estrutura marca os dois slugs do Mural (espelho da `0027`).
+- **Um servidor por instituição** (`InstitutionWallService.sync`, `PUT /hub/internal/institution-walls/:id`,
+  `institution.routes.ts`): só o consumidor `institutions` pela borda (`x-consumer-id` + token interno).
+  Trava por instituição (`pg_advisory_xact_lock` + `FOR UPDATE`), versão menor ou igual ignorada,
+  nasce em `em_uso`/`pausada` (acesso gravado `role_gated` sem papel = ninguém; escola: três canais por
+  segmento; clínica/parceira: `parede`; todos `staff_only`), `encerrada` arquiva, `wall_open` = interruptor,
+  `wall_participants` trocada inteira (só clínica). Depois do commit apaga o micro-cache do participante.
+- **Acesso** (`domain/space/institution-wall.ts`, função pura; `AccessResolutionService.wallAccess`):
+  com `space.institution`, TODOS os pontos (`resolveSpaceVisibility`, `canAccess/InteractSpace`,
+  `decideSpaceAccess`, `canAccess/InteractChannel`, `filterVisibleChannels`) desviam para a regra do
+  vínculo ANTES do `accessConfig`. `Actor.institutions` vem do `x-auth-institutions`
+  (`parseInstitutionLinksHeader`); o vínculo precisa do tipo certo. Participante da clínica com o
+  micro-cache `wall:<espaço>:<perfil>`. Sem acesso, o detalhe e os canais do servidor = 404
+  `SPACE_NOT_FOUND`. Clínica: lista, detalhe, comentários, reação, denúncia e anexo só do participante
+  de agora (`participantsFilter`/`isAuthorVisible`; a equipe vê tudo). ⚠️ O comentário da equipe num
+  mural de clínica também some para as crianças (o filtro é por participante, como no contrato).
+- **`GET /hub/my-walls`** (`ReadCommunityService.myWalls`, só sessão de perfil Kids, senão 403
+  `KIDS_ONLY`): `creators` `open|not-in-plan|locked` (o `familyTier` do access-check), os murais e o
+  `defaultWall` do core. O detalhe do servidor ganha `wall` (anos com jogo pelo `distinct author_grade`).
+  A leitura do Mural e a guarda (`accountCommunityAccess`) pedem as MESMAS refs, em sequência, pelo
+  micro-cache do acesso: o layout do Kids lê `my-walls` em toda página (uma ida ao members por TTL).
+- **Lista de posts:** `grade` (só escola; fora, 400) e `mine=1`; `sort=plays` no mural da instituição = 400.
+  ⚠️ O `grade` é união de literais, NÃO `t.UnionEnum`: opcional na query, o `UnionEnum` do Elysia
+  preenche o PRIMEIRO valor quando o campo não vem (provado; o filtro `ef1` ligaria sozinho).
+- **Um jogo, um mural:** `existing` e `showcase-source` trazem `wall: {slug}`; `asNewPost` com o post
+  em outro mural = 409 `SHOWCASE_OTHER_WALL` (prepare e finalização); `POST /hub/internal/showcase-move`
+  (`moveShowcase` + `moveShowcaseThread`, na ordem de trava do `setThreadStatus`): o MESMO registro
+  muda de canal, `author_grade` do destino, sem desafio, sem fixado, `created_at`/`last_activity_at` =
+  agora, `comment_count = 0`; comentários `visible|pending` → `hidden` com `moderation_source = 'troca'`
+  e SEM `moderated_at` (`Comment.hiddenByMove`); reações do post e dos comentários apagadas; nada vai à
+  limpeza. Só post `visible` do próprio autor. A tag do desafio cai fora dos Criadores.
+  ⚠️ O comentário da troca NÃO é moderação: fica fora de "Avisos da equipe" (`listModeratedByAuthor`
+  filtra `troca`, mesmo com um `moderated_at` antigo) e o recurso é recusado na criação
+  (`ModerationFeedbackService.appeal`) e no aceite (`resolveAppeal`): voltar ao ar o poria no mural novo,
+  onde quem o escreveu pode não estar. O comentário que a EQUIPE já tinha escondido antes da
+  troca mantém o motivo/recurso no histórico, com restauração cercada por `moved_at`.
+- **Moderação da instituição** (`POST /hub/institution/:institutionId/{threads|comments}/:id/hide`,
+  `institutionWallStaff` no `auth.ts`: conta ativa sem perfil, Kids, computador ou suporte, e o vínculo
+  de `INSTITUTION_WALL_STAFF_ROLES`): só esconder, alvo do próprio mural (senão 404), grava
+  `moderation_source = 'instituicao'`, sem recado. A equipe grava `equipe`. `removedBy` em
+  `GET /hub/my-moderation` e `GET /hub/admin/appeals`.
+- **Fora da vitrine pública:** `listShowcaseByAuthor(..., 'public')` (o perfil público) só lê murais sem
+  instituição; `listActiveSpaces` tira os murais de instituição. O Admin do hub responde 409
+  `INSTITUTION_WALL_MANAGED` a PATCH/DELETE do servidor e dos canais (e, acréscimo, a criar ou
+  reordenar canais nele).
+- **Clube (chave dos pais):** no `clube-dos-criadores` Kids, sessão Kids fora da equipe, o access-check
+  vai com o `profileId` (na chave do micro-cache); só `clube === false` fecha (detalhe = teaser com
+  `lockReason: 'parent'`, canais e escrita 403, `my-threads` sem o Clube); members fora = indisponível.
+  ⚠️ Na LISTA de espaços a chave vai numa ida À PARTE (`clubeClosed`, só as refs do Clube com o
+  perfil), nunca no lote: a falha ao ler as chaves dos pais fecha só o Clube, e o Mural dos Criadores
+  e os outros seguem com o access-check de sempre.
+- Testes: `tests/integration/institution-walls-{isolation,clinic,filters,admin}.test.ts`,
+  `showcase-one-wall`, `institution-moderation`, `clube-parent-control`, o bloco novo de
+  `showcase-family-tier`, `tests/unit/members-gateway.test.ts` e `tests/db/institution-walls-repository.test.ts`
+  (`TEST_DATABASE_URL`). Montagem comum em `tests/institution-walls.ts`.
+
+## O degrau da família no Mural dos Criadores (29/11/2026, Famílias e Escolas, lote 12)
+
+`CourseAccessResult.fullPlan?` (o adaptador lê do access-check do members; só o `false` explícito
+fecha, members anterior sem o campo = `true`). `assertNotVisitorOnly` do `ShowcaseService` recusa
+(403 `PostingNotAllowedError`) a publicação Kids da conta com APENAS matrículas da instituição e/ou
+do plano pelo código, nas três rotas de vitrine (aula, Estúdio com aula e Estúdio livre, inclusive
+`prepare` e `update`). A equipe (`privileged`) passa; a publicação da oficina ao vivo
+(`liveWorkspace`) e a Mostra adulta não passam por esta guarda. Ler, comentar e reagir seguem o
+`accessConfig` do espaço. Testes: `tests/integration/showcase-family-tier.test.ts` e o caso novo em
+`tests/unit/members-gateway.test.ts`.
+
+## Retorno da moderação e pedido de revisão (28/11/2026, Famílias e Escolas, lote 7; ECA Digital)
+
+- Migration `0025_moderation_feedback`: `moderated_at`/`moderation_reason` em `threads` e `comments`
+  (índices parciais por autor), tabela `appeals` (um por publicação, `appeals_target_uq`; `status` em
+  texto com CHECK `open|accepted|denied`, nota da equipe) e `moderation_seen` (a última vez que a pessoa
+  abriu os avisos); índice `reports_reporter_created_idx`.
+- Esconder, recusar ou apagar (tópico ou comentário) grava a data e o motivo no conteúdo e FECHA as
+  denúncias abertas dele (`afterRemoval`, best-effort). O motivo vem do corpo (`reasonFromBody`) em todas
+  essas rotas, até 1000.
+- `ModerationFeedbackService`: `GET /hub/my-moderation` (as denúncias da pessoa com o desfecho, que sai do
+  status e do estado de agora do conteúdo: `open|removed|handled|kept`, sem mostrar o conteúdo de outra
+  pessoa; as publicações dela moderadas, com o motivo e o pedido; `unseen` desde `moderation_seen`),
+  `POST /hub/my-moderation/seen` e `POST /hub/{threads,comments}/:id/appeal` (só o autor; só escondida ou
+  recusada, e post de vitrine recusado não, porque a recusa aposentou o jogo; 409 `APPEAL_EXISTS`/
+  `APPEAL_NOT_ALLOWED`).
+- Equipe: `GET /hub/admin/appeals` e `POST /hub/admin/appeals/:id/resolve` `{action: accept|deny, note?}`;
+  aceitar volta o conteúdo a `visible` (de `hidden`/`rejected`).
+- Testes: `tests/integration/moderation-feedback.test.ts` e o caso do lote 7 em
+  `tests/db/moderation-repository.test.ts` (`TEST_DATABASE_URL`).
+
 ## Identidade pública Kids (full review da Aula 7, 19/11/2026)
 
 Toda leitura Kids de autor consulta a identidade pública atual em lote, inclusive quando
@@ -45,7 +471,7 @@ nunca da query; reusa `listShowcaseByAuthor`. Resposta sem cache, só `{jogos: [
 sem capa ou dados de identidade. Abertura continua usando `studio-play` e a moderação vigente.
 Testes de isolamento, limite e retirada em `tests/integration/my-playable-showcase.test.ts`.
 
-**Comunidade em FÓRUM** (só back-end/API; os front-ends são o **[@sistemazero/community](../community)**
+**Comunidade em FÓRUM** (só back-end/API; os front-ends são o **[@sistemazero/familia](../familia)**
 e o **[@sistemazero/community-kids](../community-kids)**, que consomem via api-gateway). Modelo de
 fórum (NÃO chat): **servidores (`spaces`) → canais (`channels`) → tópicos (`threads`) →
 comentários (`comments`)** + **reações** (emoji) + **moderação** (pré-moderação + reativa).
@@ -626,8 +1052,13 @@ recusa a aplicação, e canais novos não herdam configuração divergente ou mo
 `SEED_PUBLIC` que habilite acesso público é recusado antes de abrir o banco.
 Também inclui o Mural adulto (`mural-dos-criadores-adulto`, chave plena
 `adult-mural-dos-criadores`, canal `parede` staff_only), reutilizando a definição aprovada de
-`ensureAdultMural` do setup local. A chave visitante nunca é persistida no acesso. O Clube adulto
-permanece `pendingDefinitions`: sua estrutura completa ainda não foi aprovada.
+`ensureAdultMural` do setup local. A chave visitante nunca é persistida no acesso.
+**Clube adulto = a Comunidade do Família (proposta Família 1.8, 04/12/2026):** o
+`clube-dos-criadores-adulto` (chave `adult-clube-dos-criadores`) tem os quatro canais da tela
+"Comunidade": `recados-da-equipe` (staff_only, sortOrder 1, sem tópico, igual ao de antes para não
+gerar divergência), `dia-a-dia-em-casa` (2), `telas-e-aparelhos` (3) e `criando-jogos` (4), os três
+`members` e com tópico. O `geral` saiu da definição; como o seed nunca apaga, onde ele já existe
+(staging) fica até a equipe arquivá-lo pelo Admin. O Família embute esse fórum em `/comunidade`.
 **Canal "Recados da equipe" (staff_only, full review do Clube, 07/2026):** `SpaceSeed.channel` virou
 `channels[]` (idempotente por `(spaceId, slug)`, `sortOrder` = índice); o **Clube** ganhou o canal
 `recados-da-equipe` (`postingPolicy: staff_only`) além do `geral`, e o Mural segue com `parede`. SEM
@@ -702,3 +1133,23 @@ backoff permitem retomar após falha/reinício. Não apagar pendências ao rever
 injetados pelo gateway. Não recebe o dono por query. O status não substitui o ledger de Members.
 Entregas anteriores ao outbox não foram retroativamente inventadas: conciliação histórica
 exige referências reais. Ver `../../docs/plans/creator-journey-rollout.md`.
+
+## Remoção adulta: o conteúdo do adulto (política hub v4, 07/12/2026)
+
+`adult-removal-native-erasure.ts` (`eraseAdultHubNativeContent`), chamado pelo par antes das
+contagens. Só o que tem o vínculo persistido do sujeito adulto: os tópicos saem, ou ficam no lugar
+como "Conteúdo removido" (sem texto, sem capa, autor `REMOVED_AUTHOR_ID`, o UUID nulo) quando outra
+pessoa respondeu; o mesmo nos comentários com resposta; os jogos publicados saem com os arquivos em
+`studio_artifact_cleanups`; os anexos saem com a chave exata em `attachment_object_cleanups`; as
+reservas são aposentadas só pelo autor adulto (pela conta, a regra pegaria a publicação de uma
+criança da família). O que fica no lugar perde o vínculo adulto. No Core, a v4 guarda denúncias,
+recursos e moderação como `staff_record` e os antigos sem classificação como `ambiguous_preserved`;
+o conflito de vínculo continua travando. Prova SQL em `tests/db/adult-removal-native-inventory.test.ts`.
+
+## Convivência do Explorador (24/12/2026)
+
+- `comments.play_id` (0046): a resposta do Clube pode citar um jogo do Mural; sai em `jogo`.
+- Comentário na vitrine, na faixa Explorador, só com `ehFraseDoMural` (core); senão 403. As outras
+  faixas comentam como antes.
+- `my-moderation` traz `jogo` (playId e capa) e `my-threads` traz `coverImageUrl`.
+- Cobertura: `tests/integration/explorador-convivio.test.ts`.

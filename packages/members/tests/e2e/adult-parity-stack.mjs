@@ -1,7 +1,7 @@
 // Synthetic, loopback-only QA stack. Run from the repository root with bun --no-env-file.
 // No payments, messaging or AI provider is configured; no remote records are modified.
 import { randomUUID } from 'node:crypto'
-import { appendFile, mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import postgres from 'postgres'
@@ -11,13 +11,15 @@ import { createApplication as authApp } from '../../../auth/src/composition-root
 import { loadEnv as authEnv } from '../../../auth/src/infrastructure/config/env'
 import { createApplication as hubApp } from '../../../hub/src/composition-root'
 import { loadEnv as hubEnv } from '../../../hub/src/infrastructure/config/env'
+import { createApplication as institutionsApp } from '../../../institutions/src/composition-root'
+import { loadEnv as institutionsEnv } from '../../../institutions/src/infrastructure/config/env'
 import { SERVER_BLOCK_CATALOG } from '../../../studio/src/blockly/blockCatalog'
 import { createApplication as membersApp } from '../../src/composition-root'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { loadEnv as membersEnv } from '../../src/infrastructure/config/env'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
-import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import {
   qaPythonHostOptionsFromEnvironment,
   readQaPythonPolicyDirectory,
@@ -61,7 +63,6 @@ const artifactDirectory = resolve(
 await mkdir(artifactDirectory, { recursive: true })
 console.log(`Owned QA artifacts: ${artifactDirectory}`)
 const manifestPath = resolve(artifactDirectory, 'manifest.json')
-const cliLog = resolve(artifactDirectory, 'bootstrap.log')
 const lifetime = new AbortController()
 const startup = Promise.withResolvers()
 const apps = []
@@ -72,13 +73,14 @@ let manifest = {
   database: databaseName,
   state: 'starting',
   startedAt: new Date().toISOString(),
-  ports: { gateway: 43100, auth: 43102, members: 43104, hub: 43110 },
+  ports: { gateway: 43100, auth: 43102, members: 43104, hub: 43110, institutions: 43118 },
 }
 async function persistManifest() {
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
 }
 async function migrateCanonicalHistory(pkg) {
-  if (!['members', 'auth', 'hub'].includes(pkg)) throw new Error('Unknown QA migration owner')
+  if (!['members', 'auth', 'hub', 'institutions'].includes(pkg))
+    throw new Error('Unknown QA migration owner')
   const table = `${pkg}_migrations`
   const migrations = readMigrationFiles({
     migrationsFolder: resolve(`packages/${pkg}/src/infrastructure/persistence/drizzle/migrations`),
@@ -196,89 +198,6 @@ for (const signal of ['SIGINT', 'SIGTERM'])
       },
     )
   })
-async function boundedText(stream, maximum = 256 * 1024) {
-  const reader = stream.getReader(),
-    chunks = []
-  let length = 0
-  try {
-    for (;;) {
-      const next = await reader.read()
-      if (next.done) break
-      length += next.value.byteLength
-      if (length > maximum) throw new Error('Bootstrap CLI output exceeded its QA limit')
-      chunks.push(next.value)
-    }
-    return Buffer.concat(chunks).toString('utf8')
-  } finally {
-    reader.releaseLock()
-  }
-}
-async function bootstrapCli(command, ...args) {
-  lifetime.signal.throwIfAborted()
-  const child = Bun.spawn(
-    [
-      process.execPath,
-      '--no-env-file',
-      'scripts/bootstrap-kids-journey.ts',
-      command,
-      ...args,
-      '--confirm-rollout-order',
-    ],
-    {
-      cwd: resolve('packages/members'),
-      stdin: 'ignore',
-      stdout: 'pipe',
-      stderr: 'pipe',
-      env: {
-        PATH: process.env.PATH,
-        SystemRoot: process.env.SystemRoot,
-        TEMP: process.env.TEMP,
-        TMP: process.env.TMP,
-        NODE_ENV: 'test',
-        DATABASE_URL: database,
-        AUTH_BASE_URL: 'http://127.0.0.1:43102',
-        AUTH_INTERNAL_TOKEN: secret,
-        AUTH_REQUEST_TIMEOUT_MS: '8000',
-      },
-    },
-  )
-  const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(180_000)])
-  const abort = () => child.kill()
-  signal.addEventListener('abort', abort, { once: true })
-  let output
-  try {
-    const text = boundedText(child.stdout).catch((error) => {
-      child.kill()
-      throw error
-    })
-    const errors = boundedText(child.stderr).catch((error) => {
-      child.kill()
-      throw error
-    })
-    const results = await Promise.allSettled([text, errors, child.exited])
-    const failed = results
-      .filter((result) => result.status === 'rejected')
-      .map((result) => result.reason)
-    if (failed.length) throw new AggregateError(failed, 'Bootstrap CLI I/O failed')
-    output = {
-      command,
-      args,
-      exit: results[2].value,
-      stdout: results[0].value,
-      stderr: results[1].value,
-    }
-    await appendFile(cliLog, JSON.stringify(output) + '\n')
-    signal.throwIfAborted()
-    if (output.exit !== 0) throw new Error(`Bootstrap CLI ${command} failed; see ${cliLog}`)
-    return output.stdout
-      .trim()
-      .split(/\r?\n/)
-      .filter((line) => line.startsWith('{'))
-      .map((line) => JSON.parse(line))
-  } finally {
-    signal.removeEventListener('abort', abort)
-  }
-}
 try {
   await persistManifest()
   const admin = postgres('postgres://postgres@127.0.0.1:55433/postgres', {
@@ -297,7 +216,10 @@ try {
   }
   sql = postgres(database, { max: 2, onnotice: () => {} })
   connection = createDbConnection(database, { max: 2 })
-  for (const pkg of ['members', 'auth', 'hub']) await migrateCanonicalHistory(pkg)
+  for (const pkg of ['members', 'auth', 'hub', 'institutions']) await migrateCanonicalHistory(pkg)
+  // Somente no banco descartável criado acima, antes de qualquer conversa.
+  if (process.env.STUDIO_QA_NEW_DATABASE === '1')
+    await activateEmptyConversationSourceFixture(connection.db, () => new Date())
   const userId = '11111111-aaaa-4111-8111-111111111111',
     courseId = '33333333-aaaa-4333-8333-333333333333'
   const password = 'Local-QA-adult-2026!'
@@ -378,18 +300,8 @@ try {
       }),
     )
   }
-  for (const capability of ['studio', 'pinta', 'molda', 'bridge', 'pro'])
-    await sql`insert into members.adult_journey_grants(user_id,capability,policy_version,granted_at)values(${userId},${capability},0,${now})on conflict do nothing`
-  const gamification = new DrizzleGamificationRepository(connection.db)
-  await gamification.award({
-    userId,
-    accountId: userId,
-    audience: 'adult',
-    events: [{ sourceType: 'course_complete', sourceId: courseId, amount: 100, coins: 100 }],
-    today: now.toISOString().slice(0, 10),
-    now,
-    privileged: false,
-  })
+  // A faixa Realizador vem da leitura nativa. Gravar a carteira antiga antes do
+  // primeiro acesso deixa o adulto com histórico sem origem e bloqueia a leitura.
   await connection.close()
   connection = undefined
   const base = {
@@ -404,6 +316,10 @@ try {
     FUNNEL_INTERNAL_TOKEN: secret,
     AUTH_INTERNAL_TOKEN: secret,
     MEMBERS_INTERNAL_TOKEN: secret,
+    GATEWAY_URL: 'http://127.0.0.1:43100',
+    MEMBERS_HMAC_SECRET: 'local-qa-members-hmac-secret-2026-only',
+    INSTITUTIONS_URL: 'http://127.0.0.1:43118',
+    INSTITUTIONS_INTERNAL_TOKEN: secret,
     MEMBERS_PROFILE_ADMISSION_TOKEN: 'local-qa-profile-admission-secret-2026-only',
     CATALOG_INTERNAL_TOKEN: secret,
     HUB_INTERNAL_TOKEN: secret,
@@ -446,14 +362,12 @@ try {
     console.log('Local QA Python policy loaded:', pythonQaConfig.runtime.manifestSha256)
   }
   Object.assign(process.env, base)
-  // initialize is operator-only and may run before Members boot; advance requires real Auth cohort HTTP.
-  const initialized = (await bootstrapCli('initialize'))[0]
-  if (!initialized || !['initializing', 'already-published'].includes(initialized.status))
-    throw new Error('Canonical bootstrap did not return an explicit policy state')
+  // Lote FC2: a admissão Kids não depende mais da política da Jornada (sem bootstrap aqui).
   for (const [create, load, port] of [
     [membersApp, membersEnv, '43104'],
     [authApp, authEnv, '43102'],
     [hubApp, hubEnv, '43110'],
+    [institutionsApp, institutionsEnv, '43118'],
     [gatewayApp, gatewayEnv, '43100'],
   ]) {
     lifetime.signal.throwIfAborted()
@@ -462,34 +376,6 @@ try {
     lifetime.signal.throwIfAborted()
     await app.start()
   }
-  if (initialized.status === 'initializing') {
-    if (!/^[a-f0-9-]{36}$/.test(initialized.preparationId ?? ''))
-      throw new Error('Missing seed preparation identity')
-    let phase
-    for (let batch = 0; batch < 100; batch++) {
-      const records = await bootstrapCli(
-        'advance',
-        '--preparation',
-        initialized.preparationId,
-        '--steps',
-        '20',
-      )
-      phase = records.at(-1)?.phase
-      if (phase === 'ready') break
-      if (!['capturing', 'preparing'].includes(phase))
-        throw new Error(`Seed preparation cannot continue: ${phase}`)
-    }
-    if (phase !== 'ready')
-      throw new Error(
-        'Bounded QA bootstrap did not finish; preserve artifacts and resume explicitly',
-      )
-    const published = (await bootstrapCli('publish', '--preparation', initialized.preparationId))[0]
-    if (!published || !['published', 'already-published'].includes(published.status))
-      throw new Error('Canonical seed publication failed')
-  }
-  const [policy] = await sql`select version,phase from members.kids_journey_policy`
-  if (policy?.phase !== 'published' || policy.version < 1)
-    throw new Error('Persisted Kids policy is not published')
   async function request(path, token, body) {
     lifetime.signal.throwIfAborted()
     const response = await fetch(`http://127.0.0.1:43100${path}`, {
@@ -577,7 +463,6 @@ try {
     userId,
     childId,
     profileOrigin,
-    policyVersion: policy.version,
     profileCreationRequestId:
       profileOrigin === 'real-auth-create-and-admit'
         ? '88888888-aaaa-4888-8888-888888888888'
@@ -586,18 +471,13 @@ try {
     manifestPath,
   }
   await persistManifest()
-  if (process.env.STUDIO_QA_SEED_KIDS_49 === '1') {
-    // Optional explicit QA curriculum facts, awarded through the production milestone/grant hook.
-    const { seedKidsPublicQa49 } = await import('./qa-public-chain/seed-kids-49.mjs')
-    manifest.kidsSeed49 = await seedKidsPublicQa49({ database, userId: childId, accountId: userId })
-  }
   await sql.end()
   sql = undefined
   manifest = { ...manifest, state: 'ready', readyAt: new Date().toISOString() }
   await persistManifest()
   startup.resolve()
   console.log(
-    `Local QA stack ready; canonical Kids policy and real Auth admission verified. Manifest: ${manifestPath}`,
+    `Local QA stack ready; real Auth admission and the Kids profile registry verified. Manifest: ${manifestPath}`,
   )
 } catch (error) {
   startup.resolve()

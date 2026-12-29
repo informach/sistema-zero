@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-5",
+  "title": "A catraca por eventos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Estados e eventos\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A seta que faltava\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Numa máquina de estados, cada situação é um estado e só os eventos com seta mudam o estado; um evento sem seta naquele estado não muda nada, como o pulo do jogador diante do guarda do jogo da Debinha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe a catraca para que cada ingresso válido deixe passar uma pessoa só.",
+                "hints": [
+                  "Execute e conte as passagens. Quantas pessoas entraram com um ingresso só?",
+                  "Depois da primeira passagem, em que estado a catraca ficou? É o estado certo para quem chega sem ingresso?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "porta",
+                  "historia": "No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta. Então que seta a mais fazia o pulo mudar o guarda? Por que ela não deveria existir? Guarde essa ideia, porque daqui a pouco é você quem vai programar a catraca da feira.",
+                  "titulo": "Estados e eventos",
+                  "quadro": "Começo • fechada. Teste • ingresso válido, passagem, nova passagem.",
+                  "grupos": [
+                    {
+                      "nome": "Fechada + ingresso",
+                      "opcoes": ["Manter fechada", "Abrir"]
+                    },
+                    {
+                      "nome": "Aberta + passagem",
+                      "opcoes": ["Fechar", "Manter aberta"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Quantas pessoas passam?",
+                    "opcoes": ["0", "1", "2"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "porta",
+                  "planos": [[1, 0]],
+                  "ajuste": "O ingresso válido deveria mudar o primeiro estado.",
+                  "tente": "O ingresso já abre a catraca. Mas o segundo visitante passou sem ingresso: o que acontece depois da passagem?",
+                  "explanation": "Um ingresso liberou uma única passagem. O último evento foi ignorado com a catraca fechada."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma falha de máquina de estados costuma ser uma transição que falta: reproduza a sequência, veja em que estado o sistema fica e mude só a seta do evento esquecido, como o tempo sem uso no celular do Dedé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija a falha sem bloquear o ingresso válido.",
+                "hints": [
+                  "Execute a versão como está, sem mudar nada. Em que evento a catraca deveria ter mudado de estado?",
+                  "Das duas regras, qual foi usada no fim do prazo?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "evento",
+                  "historia": "O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo e deixou o celular na mesa do intervalo. “Quem colocou a careta da Debinha no meu papel de parede?” Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe. Por que acrescentar só a seta do tempo, sem mexer na digital? E que teste mostra que a digital ainda funciona? Agora é a sua vez: programe a catraca e, depois, corrija a falha de quem valida o ingresso e desiste.",
+                  "titulo": "A seta que faltava",
+                  "quadro": "Relato da feira • alguém validou o ingresso e desistiu; depois do prazo, outra pessoa passou sem ingresso.",
+                  "grupos": [
+                    {
+                      "nome": "Fechada + ingresso",
+                      "opcoes": ["Manter fechada", "Abrir"]
+                    },
+                    {
+                      "nome": "Aberta + fim do prazo",
+                      "opcoes": ["Fechar", "Manter aberta"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Na versão inicial, alguém passa após o prazo?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "evento",
+                  "planos": [[1, 0]],
+                  "ajuste": "A regra de entrada estava correta. Preserve a abertura com ingresso.",
+                  "tente": "A entrada com ingresso continua certa. Agora o fim do prazo: em que estado a catraca fica?",
+                  "explanation": "O ingresso abriu a catraca e o prazo a fechou. A última passagem foi bloqueada."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Estados e eventos",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A seta que faltava",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

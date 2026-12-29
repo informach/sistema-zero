@@ -1,0 +1,131 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-4",
+  "title": "A hora de parar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O trem do clube\n\nComparar uma quantidade fixa com a regra de parar em um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Já chegamos?\n\nComparar uma quantidade fixa com a regra de parar em um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Andar 3 faz três passos. Até a bandeira confere a casa antes de cada passo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pare na bandeira. Escolha a regra e marque quantos passos o trem vai dar.",
+                "hints": [
+                  "Imagine o trem andando com cada regra. Onde ele para?",
+                  "Comece na casa seguinte à do trem. Conte até a casa da bandeira."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "parada",
+                  "historia": "Oi! Hoje você vai ser maquinista do trem do clube! A missão é parar na casa da bandeira. Cada vez que o trem muda de casa, ele dá um passo. Qual é o plano, Dedé? “Eu vou mandar o trem andar três passos!” Um, dois, três. Parou bem na bandeira! Agora a bandeira ficou pertinho. Se o trem andar três passos de novo, onde vai parar? Olha só! Um, dois, três. Passou da bandeira! Vamos tentar outra regra. Antes de andar, o trem pergunta: já estou na bandeira? Ainda não. Ele anda uma casa e pergunta de novo. Cheguei? Sim! Então para. Agora a bandeira mudou. Escolha a regra: andar três ou até a bandeira. Marque quantos passos você acha que o trem vai dar. Toque em Testar e veja onde ele para.",
+                  "titulo": "O trem do clube"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "parada",
+                  "planos": [[1, 2]],
+                  "ajuste": "Com três passos, o trem passou da bandeira. Qual regra para no lugar certo?",
+                  "tente": "Conte as mudanças de casa, sem contar a partida.",
+                  "explanation": "O trem andou duas casas. A bandeira fez o trem parar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes de dar o primeiro passo, confira a casa de partida.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A bandeira mudou de lugar. Escolha a regra e marque quantos passos o trem vai dar.",
+                "hints": [
+                  "Com cada regra, o trem sai do lugar?",
+                  "Se já chegou, precisa sair do lugar?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "partida",
+                  "historia": "Oi! Lembra do trem do clube? A missão é parar na bandeira. A Debinha escolheu a regra até a bandeira. “E se a bandeira estiver lá no fim?” Vamos descobrir, Zappy! Acompanhe o trem com o dedo e conte cada mudança de casa. Três passos! Antes de cada passo, o trem olhou se já estava na bandeira. Quando chegou, parou. E se o trem já começar na casa da bandeira? Pense um pouquinho. Ele precisa sair do lugar? Repare na primeira casa. O trem e a bandeira estão juntos. Lembre que a regra até a bandeira olha antes mesmo do primeiro passo. Agora escolha a regra, marque quantos passos você acha que o trem vai dar e toque em Testar. Veja se ele termina na casa da bandeira!",
+                  "titulo": "Já chegamos?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "partida",
+                  "planos": [[1, 0]],
+                  "ajuste": "Com três passos, o trem sai da bandeira. Qual regra olha antes de andar?",
+                  "tente": "Quantos passos o trem dá se já começa na bandeira?",
+                  "explanation": "Zero passos! O trem viu a bandeira antes de andar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O trem do clube",
+      "objective": "Comparar uma quantidade fixa com a regra de parar em um sinal.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Já chegamos?",
+      "objective": "Comparar uma quantidade fixa com a regra de parar em um sinal.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar uma quantidade fixa com a regra de parar em um sinal.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

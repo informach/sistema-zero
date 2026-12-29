@@ -1,0 +1,2223 @@
+{
+  "versao": 1,
+  "cenario": "aliado-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "de": {
+        "fala": "Ela precisou prestar atenção, seguir uma sequência, conferir se tava certo. Agora, vamos guardar o manual e usar as mesmas peças.",
+        "offset": -0.48,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": -2.58,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+            "offset": -0.21,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Lembra do Dedé",
+            "offset": -0.31,
+            "fim": false
+          }
+        },
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "E quando vocês vão brincar no quintal e começa a chover? Tem que pensar em outra brincadeira pra fazer dentro de casa. Essa capacidade de mudar de plano se chama flexibilidade cognitiva. Foi o que a Debinha usou quando a porteira ficou pequena pro cavalo.",
+            "offset": -0.41,
+            "fim": false
+          },
+          "ate": {
+            "fala": "A vontade de falar na mesma hora. É aquele freio que o Dedé usou na curva. Um tava com o controle na mão. O outro só queria contar uma novidade.",
+            "offset": 1.05,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "julio",
+      "x": 496,
+      "y": 69,
+      "escala": 2.2,
+      "de": 0.19,
+      "ate": {
+        "fala": "Ela precisou prestar atenção, seguir uma sequência, conferir se tava certo. Agora, vamos guardar o manual e usar as mesmas peças.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 496,
+          "y": 69,
+          "escala": 2.2,
+          "de": {
+            "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+            "offset": -0.44,
+            "fim": false
+          },
+          "ate": {
+            "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+            "offset": 0.31,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1382,
+      "y": 116,
+      "escala": 2.06,
+      "de": 0.19,
+      "ate": {
+        "fala": "Ela precisou prestar atenção, seguir uma sequência, conferir se tava certo. Agora, vamos guardar o manual e usar as mesmas peças.",
+        "offset": -0.28,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 1382,
+          "y": 116,
+          "escala": 2.06,
+          "de": {
+            "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+            "offset": -0.44,
+            "fim": false
+          },
+          "ate": {
+            "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+            "offset": 0.38,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1339,
+      "y": 207,
+      "escala": 2.1,
+      "de": {
+        "fala": "Lembra do Dedé",
+        "offset": -0.31,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele queria acelerar",
+        "offset": 0.39,
+        "fim": false
+      },
+      "retornos": []
+    }
+  ],
+  "pecas": [
+    {
+      "id": "bancada-mini",
+      "arte": "aliado-bancada-mini",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Sabe aquelas pecinhas de montar que vêm com um manual? A Debinha tá montando o curral da fazendinha. Ela procura a peça, confere a posição e encaixa onde o desenho mostra.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ela precisou prestar atenção, seguir uma sequência, conferir se tava certo. Agora, vamos guardar o manual e usar as mesmas peças.",
+        "offset": -0.23,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pista-cap1",
+      "arte": "aliado-pista-cap1",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Sabe aquelas pecinhas de montar que vêm com um manual? A Debinha tá montando o curral da fazendinha. Ela procura a peça, confere a posição e encaixa onde o desenho mostra.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mesa-livre",
+      "arte": "aliado-mesa-livre",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "que vêm com",
+        "offset": 0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manual",
+      "arte": "aliado-manual",
+      "x": 126,
+      "y": 139,
+      "escala": 1,
+      "de": {
+        "fala": "que vêm com",
+        "offset": 0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "curral-vazio",
+      "arte": "aliado-curral-vazio",
+      "x": 851,
+      "y": 248,
+      "escala": 0.676,
+      "de": {
+        "fala": "que vêm com",
+        "offset": 0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-0",
+      "arte": "aliado-madeira-0",
+      "x": 932.12,
+      "y": 504.88,
+      "escala": 0.676,
+      "de": {
+        "fala": "Sabe aquelas pecinhas de montar que vêm com um manual? A Debinha tá montando o curral da fazendinha. Ela procura a peça, confere a posição e encaixa onde o desenho mostra.",
+        "offset": 3.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "madeira-2",
+      "arte": "aliado-madeira-2",
+      "x": 1337.72,
+      "y": 504.88,
+      "escala": 0.676,
+      "de": {
+        "fala": "Sabe aquelas pecinhas de montar que vêm com um manual? A Debinha tá montando o curral da fazendinha. Ela procura a peça, confere a posição e encaixa onde o desenho mostra.",
+        "offset": 4.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "madeira-3",
+      "arte": "aliado-madeira-3",
+      "x": 1540.52,
+      "y": 504.88,
+      "escala": 0.676,
+      "de": {
+        "fala": "Sabe aquelas pecinhas de montar que vêm com um manual? A Debinha tá montando o curral da fazendinha. Ela procura a peça, confere a posição e encaixa onde o desenho mostra.",
+        "offset": 4.53,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "madeira-1",
+      "arte": "aliado-madeira-1",
+      "x": 1135,
+      "y": 700,
+      "escala": 0.676,
+      "de": {
+        "fala": "Ela procura",
+        "offset": -0.32,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "e encaixa",
+            "offset": 0,
+            "fim": false
+          },
+          "x": 1135,
+          "y": 505,
+          "duracao": 0.67,
+          "arco": 14
+        }
+      ]
+    },
+    {
+      "id": "encaixe",
+      "arte": "aliado-encaixe",
+      "x": 331,
+      "y": 471,
+      "escala": 0.41,
+      "de": {
+        "fala": "confere a posição",
+        "offset": -0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "manual-r",
+      "arte": "aliado-manual",
+      "x": 128,
+      "y": 590,
+      "escala": 0.44,
+      "de": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ela precisou prestar atenção, seguir uma sequência, conferir se tava certo. Agora, vamos guardar o manual e usar as mesmas peças.",
+        "offset": -0.23,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "potro",
+      "arte": "aliado-potro",
+      "x": 853,
+      "y": 742,
+      "escala": 0.33,
+      "de": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": -0.45,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ela precisou prestar atenção, seguir uma sequência, conferir se tava certo. Agora, vamos guardar o manual e usar as mesmas peças.",
+        "offset": -0.23,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "mesa-livre-r",
+      "arte": "aliado-mesa-livre",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora vamos",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": -2.51,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manual-r-r",
+      "arte": "aliado-manual",
+      "x": 126,
+      "y": 139,
+      "escala": 1,
+      "de": {
+        "fala": "Agora vamos",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e usar as mesmas",
+        "offset": 0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "guardar o manual",
+            "offset": 0.11,
+            "fim": false
+          },
+          "x": 3,
+          "y": 145,
+          "duracao": 0.57,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "curral-base",
+      "arte": "aliado-curral-base",
+      "x": 851,
+      "y": 248,
+      "escala": 0.676,
+      "de": {
+        "fala": "Agora vamos",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": -2.51,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "e usar as mesmas",
+            "offset": 0.21,
+            "fim": false
+          },
+          "x": 483,
+          "y": 248,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "pista-cap2",
+      "arte": "aliado-pista-cap2",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": -2.53,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "bancada-mini-r",
+      "arte": "aliado-bancada-mini",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": -0.44,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 0.32,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "nova-peca",
+      "arte": "aliado-nova-peca",
+      "x": 321,
+      "y": 767,
+      "escala": 0.62,
+      "de": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": -0.44,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-0-r",
+      "arte": "aliado-madeira-0",
+      "x": 1421,
+      "y": 767,
+      "escala": 0.62,
+      "de": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": -0.44,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O cavalinho! Pai, faz de conta que esse aqui é ele.",
+        "offset": 0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "cavalo",
+      "arte": "aliado-cavalo",
+      "x": 1287,
+      "y": 757,
+      "escala": 0.53,
+      "de": {
+        "fala": "O cavalinho! Pai, faz de conta que esse aqui é ele.",
+        "offset": 0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "tabuleiro",
+      "arte": "aliado-tabuleiro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "curral-vazio-r",
+      "arte": "aliado-curral-vazio",
+      "x": 240,
+      "y": 84,
+      "escala": 1,
+      "de": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-0-r-r",
+      "arte": "aliado-madeira-0",
+      "x": 360,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-2-r",
+      "arte": "aliado-madeira-2",
+      "x": 960,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-3-r",
+      "arte": "aliado-madeira-3",
+      "x": 1260,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-1-r",
+      "arte": "aliado-madeira-1",
+      "x": 660,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": 0.96,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+            "offset": 0.28,
+            "fim": false
+          },
+          "x": 660,
+          "y": 503,
+          "duracao": 0.56,
+          "arco": 0,
+          "proporcao": 0.1
+        }
+      ]
+    },
+    {
+      "id": "potro-r",
+      "arte": "aliado-potro",
+      "x": 681,
+      "y": 685,
+      "escala": 1,
+      "de": {
+        "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Esse que ela",
+        "offset": 0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "O cavalinho que veio na caixa passava pela porteira. Esse que ela trouxe é maior. Olha aqui. A entrada tem um espaço e o cavalo ocupa dois. Ela quer tirar ele pra passear e fechar o curral quando ele voltar.",
+            "offset": 1.13,
+            "fim": false
+          },
+          "x": 681,
+          "y": 178,
+          "duracao": 1.2,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "cavalo-r",
+      "arte": "aliado-cavalo",
+      "x": 678,
+      "y": 688,
+      "escala": 1,
+      "de": {
+        "fala": "Esse que ela",
+        "offset": 0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Esse que ela",
+            "offset": 0.52,
+            "fim": false
+          },
+          "x": 678,
+          "y": 650,
+          "duracao": 0.63,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "vao",
+      "arte": "aliado-vao",
+      "x": 634,
+      "y": 237,
+      "escala": 0.98,
+      "de": {
+        "fala": "A entrada tem",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "exige",
+      "arte": "aliado-exige",
+      "x": 678,
+      "y": 855,
+      "escala": 1,
+      "de": {
+        "fala": "e o cavalo ocupa",
+        "offset": 0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "encaixe-r",
+      "arte": "aliado-encaixe",
+      "x": 658,
+      "y": 460,
+      "escala": 1,
+      "de": {
+        "fala": "A entrada tem",
+        "offset": 0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tabuleiro-r",
+      "arte": "aliado-tabuleiro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "curral-vazio-r-r",
+      "arte": "aliado-curral-vazio",
+      "x": 240,
+      "y": 84,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-0-r-r-r",
+      "arte": "aliado-madeira-0",
+      "x": 360,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-3-r-r",
+      "arte": "aliado-madeira-3",
+      "x": 1260,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "madeira-1-r-r",
+      "arte": "aliado-madeira-1",
+      "x": 660,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 5.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+            "offset": 4.37,
+            "fim": false
+          },
+          "x": 660,
+          "y": 496,
+          "duracao": 0.65,
+          "arco": 0,
+          "proporcao": 0.07
+        }
+      ]
+    },
+    {
+      "id": "madeira-2-r-r",
+      "arte": "aliado-madeira-2",
+      "x": 960,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 1.35,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+            "offset": 0.39,
+            "fim": false
+          },
+          "x": 1577,
+          "y": 331,
+          "duracao": 0.84,
+          "arco": 47
+        }
+      ]
+    },
+    {
+      "id": "porta-2",
+      "arte": "aliado-porta-2",
+      "x": 1559,
+      "y": 646,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 1.46,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 5.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+            "offset": 2.03,
+            "fim": false
+          },
+          "x": 960,
+          "y": 464,
+          "duracao": 0.82,
+          "arco": 48
+        },
+        {
+          "em": {
+            "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+            "offset": 4.37,
+            "fim": false
+          },
+          "x": 1229,
+          "y": 496,
+          "duracao": 0.65,
+          "arco": 0,
+          "proporcao": 0.07
+        }
+      ]
+    },
+    {
+      "id": "duas-portas",
+      "arte": "aliado-duas-portas",
+      "x": 660,
+      "y": 465,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 3.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 4.16,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "cavalo-r-r",
+      "arte": "aliado-cavalo",
+      "x": 678,
+      "y": 650,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+            "offset": 5.56,
+            "fim": false
+          },
+          "x": 678,
+          "y": 178,
+          "duracao": 1.38,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "madeira-1-r-r-r",
+      "arte": "aliado-madeira-1",
+      "x": 660,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 7.57,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "porta-2-r",
+      "arte": "aliado-porta-2",
+      "x": 960,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 7.57,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "confirmar",
+      "arte": "aliado-confirmar",
+      "x": 895,
+      "y": 692,
+      "escala": 1,
+      "de": {
+        "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+        "offset": 8.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "procurar",
+      "arte": "aliado-procurar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "É como ir",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Isso é memória",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "meias",
+      "arte": "aliado-meias",
+      "x": 1375,
+      "y": 353,
+      "escala": 0.95,
+      "de": {
+        "fala": "par de meias",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Isso é memória",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "ideia-memoria",
+      "arte": "aliado-ideia-memoria",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Isso é memória",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Sabe quando a gente quer contar uma coisa e precisa esperar o outro terminar de falar? A gente chama esse freio de controle inibitório. Lembra do Dedé? Ele queria acelerar, mas precisou segurar essa vontade pra fazer a curva.",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-escutar",
+      "arte": "aliado-ideia-escutar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Sabe quando a gente quer contar uma coisa e precisa esperar o outro terminar de falar? A gente chama esse freio de controle inibitório. Lembra do Dedé? Ele queria acelerar, mas precisou segurar essa vontade pra fazer a curva.",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A gente chama esse freio",
+        "offset": 0.47,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "ideia-freio",
+      "arte": "aliado-ideia-freio",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "A gente chama esse freio",
+        "offset": 0.47,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra do Dedé",
+        "offset": -0.25,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "manta",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra do Dedé",
+        "offset": -0.3,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele queria acelerar",
+        "offset": 0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "no-sofa",
+      "arte": "aliado-no-sofa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra do Dedé",
+        "offset": -0.3,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele queria acelerar",
+        "offset": 0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pilotar",
+      "arte": "aliado-pilotar",
+      "x": 275,
+      "y": 350,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra do Dedé",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele queria acelerar",
+        "offset": 0.24,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tv-pista",
+      "arte": "aliado-tv-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ele queria acelerar",
+        "offset": 0.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E quando vocês vão brincar no quintal e começa a chover? Tem que pensar em outra brincadeira pra fazer dentro de casa. Essa capacidade de mudar de plano se chama flexibilidade cognitiva. Foi o que a Debinha usou quando a porteira ficou pequena pro cavalo.",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "tv-controle",
+      "arte": "aliado-tv-controle",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ele queria acelerar",
+        "offset": 0.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E quando vocês vão brincar no quintal e começa a chover? Tem que pensar em outra brincadeira pra fazer dentro de casa. Essa capacidade de mudar de plano se chama flexibilidade cognitiva. Foi o que a Debinha usou quando a porteira ficou pequena pro cavalo.",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pilotar-r",
+      "arte": "aliado-pilotar",
+      "x": 247,
+      "y": 105,
+      "escala": 1,
+      "de": {
+        "fala": "Ele queria acelerar",
+        "offset": 0.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E quando vocês vão brincar no quintal e começa a chover? Tem que pensar em outra brincadeira pra fazer dentro de casa. Essa capacidade de mudar de plano se chama flexibilidade cognitiva. Foi o que a Debinha usou quando a porteira ficou pequena pro cavalo.",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "auto-amarelo",
+      "arte": "aliado-auto-amarelo",
+      "x": 371.06,
+      "y": 428.22,
+      "escala": 1,
+      "de": {
+        "fala": "Ele queria acelerar",
+        "offset": 0.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E quando vocês vão brincar no quintal e começa a chover? Tem que pensar em outra brincadeira pra fazer dentro de casa. Essa capacidade de mudar de plano se chama flexibilidade cognitiva. Foi o que a Debinha usou quando a porteira ficou pequena pro cavalo.",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 0.4,
+            "fim": false
+          },
+          "x": 652.28,
+          "y": 428.22,
+          "duracao": 1.16,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 1.56,
+            "fim": false
+          },
+          "x": 787.48,
+          "y": 428.22,
+          "duracao": 0.97,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 2.53,
+            "fim": false
+          },
+          "x": 826.15,
+          "y": 441.45,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -15.86
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 2.622,
+            "fim": false
+          },
+          "x": 854.34,
+          "y": 451.82,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -34.95
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 2.714,
+            "fim": false
+          },
+          "x": 881.39,
+          "y": 450.8,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -51.15
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 2.806,
+            "fim": false
+          },
+          "x": 905.99,
+          "y": 431.88,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -60.23
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 2.898,
+            "fim": false
+          },
+          "x": 926.58,
+          "y": 397.61,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -61.91
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 2.99,
+            "fim": false
+          },
+          "x": 946.4,
+          "y": 352.04,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -56.71
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.082,
+            "fim": false
+          },
+          "x": 972.72,
+          "y": 298.49,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -45.05
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.174,
+            "fim": false
+          },
+          "x": 1015.14,
+          "y": 244.0,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -28.91
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.266,
+            "fim": false
+          },
+          "x": 1078.84,
+          "y": 201.0,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": -12.75
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.358,
+            "fim": false
+          },
+          "x": 1162.66,
+          "y": 178.1,
+          "duracao": 0.092,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.45,
+            "fim": false
+          },
+          "x": 1249.59,
+          "y": 172.71,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 12.8
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.551,
+            "fim": false
+          },
+          "x": 1326.14,
+          "y": 182.0,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 29.23
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.652,
+            "fim": false
+          },
+          "x": 1390.39,
+          "y": 208.0,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 45.95
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.753,
+            "fim": false
+          },
+          "x": 1436.85,
+          "y": 245.79,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 58.37
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.854,
+            "fim": false
+          },
+          "x": 1466.09,
+          "y": 286.2,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 64.37
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 3.955,
+            "fim": false
+          },
+          "x": 1482.42,
+          "y": 322.69,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 63.54
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 4.056,
+            "fim": false
+          },
+          "x": 1488.56,
+          "y": 352.43,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 55.11
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 4.157,
+            "fim": false
+          },
+          "x": 1486.66,
+          "y": 377.97,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 38.55
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 4.258,
+            "fim": false
+          },
+          "x": 1488.71,
+          "y": 405.18,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 17.66
+        },
+        {
+          "em": {
+            "fala": "Ele queria acelerar",
+            "offset": 4.359,
+            "fim": false
+          },
+          "x": 1514.18,
+          "y": 428.22,
+          "duracao": 0.101,
+          "arco": 0,
+          "graus": 0.0
+        }
+      ]
+    },
+    {
+      "id": "tv-freio",
+      "arte": "aliado-tv-freio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "segurar essa vontade",
+        "offset": 0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "pra fazer a curva",
+        "offset": 0.01,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "ideia-chuva",
+      "arte": "aliado-ideia-chuva",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E quando vocês vão brincar no quintal e começa a chover? Tem que pensar em outra brincadeira pra fazer dentro de casa. Essa capacidade de mudar de plano se chama flexibilidade cognitiva. Foi o que a Debinha usou quando a porteira ficou pequena pro cavalo.",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Tem que pensar",
+        "offset": 0.15,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "ideia-sala",
+      "arte": "aliado-ideia-sala",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Tem que pensar",
+        "offset": 0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Essa capacidade",
+        "offset": 0.34,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-mudar",
+      "arte": "aliado-ideia-mudar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Essa capacidade",
+        "offset": 0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Foi o que a",
+        "offset": 0.05,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "mesa-livre-r-r",
+      "arte": "aliado-mesa-livre",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Foi o que a",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "curral-base-r",
+      "arte": "aliado-curral-base",
+      "x": 95,
+      "y": 295,
+      "escala": 0.58,
+      "de": {
+        "fala": "Foi o que a",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "cavalo-r-r-r",
+      "arte": "aliado-cavalo",
+      "x": 349,
+      "y": 625,
+      "escala": 0.58,
+      "de": {
+        "fala": "Foi o que a",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "vao-r",
+      "arte": "aliado-vao",
+      "x": 321,
+      "y": 144,
+      "escala": 1,
+      "de": {
+        "fala": "Foi o que a",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "curral-pronto",
+      "arte": "aliado-curral-pronto",
+      "x": 976,
+      "y": 295,
+      "escala": 0.58,
+      "de": {
+        "fala": "Foi o que a",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "cavalo-r-r-r-r",
+      "arte": "aliado-cavalo",
+      "x": 1230,
+      "y": 625,
+      "escala": 0.58,
+      "de": {
+        "fala": "Foi o que a",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "dois-vaos",
+      "arte": "aliado-dois-vaos",
+      "x": 1202,
+      "y": 144,
+      "escala": 1,
+      "de": {
+        "fala": "Foi o que a",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-pensar",
+      "arte": "aliado-ideia-pensar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos ver se",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "novidade",
+      "arte": "aliado-novidade",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Seu filho já ia te interromper pra contar uma novidade. Aí viu que você tava falando com a irmã dele e esperou.",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O que ele teve que segurar ali?",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-vez",
+      "arte": "aliado-ideia-vez",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "O que ele teve que segurar ali?",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A vontade de falar na mesma hora. É aquele freio que o Dedé usou na curva. Um tava com o controle na mão. O outro só queria contar uma novidade.",
+        "offset": 0.35,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-resposta",
+      "arte": "aliado-ideia-resposta",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "A vontade de falar na mesma hora. É aquele freio que o Dedé usou na curva. Um tava com o controle na mão. O outro só queria contar uma novidade.",
+        "offset": 0.35,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É aquele freio",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-freio-r",
+      "arte": "aliado-ideia-freio",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "É aquele freio",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O outro só queria",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-resposta-r",
+      "arte": "aliado-ideia-resposta",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "O outro só queria",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Ela precisou prestar atenção, seguir uma sequência, conferir se tava certo. Agora, vamos guardar o manual e usar as mesmas peças.",
+        "offset": 0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora vamos",
+        "offset": -0.17,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Vamos ver se",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Seu filho já ia te interromper pra contar uma novidade. Aí viu que você tava falando com a irmã dele e esperou.",
+        "offset": -0.22,
+        "fim": false
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Ficou igualzinho ao da caixa!",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.54
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+        "offset": 0.04,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 2.19
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O cavalinho! Pai, faz de conta que esse aqui é ele.",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 2.1
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+        "offset": 0.43,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Ela precisou prestar atenção, seguir uma sequência, conferir se tava certo. Agora, vamos guardar o manual e usar as mesmas peças.",
+        "offset": 0.28,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 2.17
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mesmo procurando",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A gente chama esse freio",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "mao-pare",
+      "segundos": 1.41
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E quando vocês vão brincar no quintal e começa a chover? Tem que pensar em outra brincadeira pra fazer dentro de casa. Essa capacidade de mudar de plano se chama flexibilidade cognitiva. Foi o que a Debinha usou quando a porteira ficou pequena pro cavalo.",
+        "offset": 0.25,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.93
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Essa capacidade",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2.02
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Essas três habilidades fazem parte das funções executivas. Elas ajudam a gente a pensar antes de agir. Vamos ver se você reconhece uma delas em casa? Nem precisa lembrar o nome.",
+        "offset": 0.14,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Seu filho já ia te interromper pra contar uma novidade. Aí viu que você tava falando com a irmã dele e esperou.",
+        "offset": 0.57,
+        "fim": false
+      },
+      "pose": "mao-pare",
+      "segundos": 2.74
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O que ele teve que segurar ali?",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.32
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A vontade de falar na mesma hora. É aquele freio que o Dedé usou na curva. Um tava com o controle na mão. O outro só queria contar uma novidade.",
+        "offset": 0.37,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.71
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Seguir o manual",
+      "ilustracao": "pista-cap1"
+    },
+    {
+      "acao": "Inventar uma saída",
+      "ilustracao": "pista-cap2"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "julio",
+      "fala": "Ficou igualzinho ao da caixa!",
+      "tomada": "aliado-pista-fala-65-4b1227abbfe5"
+    },
+    {
+      "ator": "julio",
+      "fala": "Filha, lembra da fazenda que a gente visitou? O que você mais gostou de ver lá?",
+      "tomada": "aliado-pista-fala-68-32b6fef2a703"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "O cavalinho! Pai, faz de conta que esse aqui é ele.",
+      "tomada": "aliado-pista-fala-69-0ec1faf1ee17"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Ih, não passa! Vou fazer uma porteira maior.",
+      "tomada": "aliado-pista-fala-72-ea5e14e1e37a"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "e encaixa",
+          "offset": 0.65,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.105
+      },
+      {
+        "em": {
+          "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+          "offset": 2.88,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "A Debinha tá procurando uma peça maior. Enquanto procura, precisa lembrar de duas coisas. O cavalo tem que passar e a porteira tem que fechar. É como ir até o quarto buscar uma camiseta e um par de meias. Mesmo procurando a camiseta, você tem que lembrar das meias. Isso é memória de trabalho.",
+          "offset": 7.81,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.12
+      }
+    ]
+  }
+}

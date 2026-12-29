@@ -1,0 +1,22 @@
+{
+  "staging": {
+    "releaseId": "2026-12-28-multiplayer-raylib-2",
+    "multiplayer": true,
+    "multiplayerPgzero": true,
+    "beforePolicySha256": "8320724a3bed1a7421bdad769b134b0f84725073e68eecf2dfc9c89480240a88",
+    "multiplayerPygame": true,
+    "multiplayerRaylib2d": true,
+    "multiplayerRaylib3d": true,
+    "schoolOrigin": "https://escola-staging.up.railway.app"
+  },
+  "production": {
+    "releaseId": "2026-12-28-multiplayer-raylib-1",
+    "schoolOrigin": "https://escola-production-05542496.up.railway.app",
+    "multiplayer": true,
+    "multiplayerPgzero": true,
+    "multiplayerPygame": true,
+    "multiplayerRaylib2d": true,
+    "multiplayerRaylib3d": true,
+    "beforePolicySha256": "1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d"
+  }
+}

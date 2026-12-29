@@ -311,6 +311,7 @@ export async function advanceStudioBuilder(
         schema: studioBuilderAnswerSchema,
         jsonSchema: z.toJSONSchema(studioBuilderAnswerSchema),
         schemaName: 'studio_pro_builder',
+        use: 'studio-builder',
         model: job.model,
         maxTokens: request.maxOutputTokens,
         maxAttempts: 1,

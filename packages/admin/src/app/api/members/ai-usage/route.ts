@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { AiUsageStatsView, AiUsageTopAccountView, UserView } from '@/lib/types'
 import { normalizeUpstreamError } from '@/lib/upstream'
+import { testAccountIds } from '@/server/learning-indicators'
 import { getAiUsageStats } from '@/server/members'
 import { batchGetUsers } from '@/server/users'
 
@@ -21,7 +22,19 @@ export async function GET(req: Request) {
     )
   }
 
-  const { status, body } = await getAiUsageStats(monthRaw)
+  const excludeTests = searchParams.get('excludeTests')
+  if (excludeTests !== null && excludeTests !== 'true' && excludeTests !== 'false')
+    return NextResponse.json(
+      { error: { code: 'INVALID_FILTER', message: 'Filtro de contas de teste inválido.' } },
+      { status: 400 },
+    )
+  const accounts = excludeTests === 'true' ? await testAccountIds() : { ids: [] }
+  if ('error' in accounts)
+    return NextResponse.json(
+      { error: { code: 'EXCLUSIONS_UNAVAILABLE', message: accounts.error } },
+      { status: 503 },
+    )
+  const { status, body } = await getAiUsageStats(monthRaw, accounts.ids)
   const stats = body as
     | (Omit<AiUsageStatsView, 'topAccounts'> & {
         topAccounts: { accountId: string; used: number; privileged: boolean }[]

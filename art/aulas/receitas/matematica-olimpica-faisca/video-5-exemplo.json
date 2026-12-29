@@ -1,0 +1,1630 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-atelie",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1480,
+      "y": 200,
+      "escala": 1
+    },
+    {
+      "id": "zappy",
+      "x": 1590,
+      "y": 259,
+      "escala": 1.03,
+      "de": {
+        "fala": "gira o papel",
+        "offset": 0.41,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos conferir",
+        "offset": 0.35,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Olha, virou outra forma!",
+      "tomada": "fala-zappy-matematica-5"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-mesa-atelie",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": "veja a estrela",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "material",
+      "arte": "faisca-mat-pipa-materiais",
+      "x": 518,
+      "y": 700,
+      "escala": 0.86,
+      "ate": "veja a estrela",
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "bancada",
+      "arte": "faisca-mat-pipa-bancada",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "veja a estrela",
+      "ate": "olhe como era",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "limpa",
+      "arte": "faisca-mat-pipa-base",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "veja a estrela",
+      "ate": "olhe como era",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "folha",
+      "arte": "faisca-mat-pipa-papel",
+      "x": 720,
+      "y": 250,
+      "escala": 1,
+      "de": "veja a estrela",
+      "ate": "olhe como era",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 725.7506063035894,
+          "y": 244.3839957314181,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 1.3569160323170604
+        },
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0.11,
+            "vez": 1
+          },
+          "x": 743.0309754616394,
+          "y": 228.99340546478084,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 5.264000029822995
+        },
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0.22,
+            "vez": 1
+          },
+          "x": 771.4332099870954,
+          "y": 207.78985541935396,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 11.249999999999998
+        },
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0.33,
+            "vez": 1
+          },
+          "x": 809.0482288906506,
+          "y": 186.00400858078638,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 18.592916002494064
+        },
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0.44,
+            "vez": 1
+          },
+          "x": 851.781393997487,
+          "y": 168.30335203040607,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 26.407083997505932
+        },
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0.55,
+            "vez": 1
+          },
+          "x": 893.7841489720936,
+          "y": 157.11043712268457,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 33.74999999999999
+        },
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0.66,
+            "vez": 1
+          },
+          "x": 928.860735628244,
+          "y": 152.02019851123362,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 39.735999970177005
+        },
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0.77,
+            "vez": 1
+          },
+          "x": 951.962592585311,
+          "y": 150.68392304217252,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 43.64308396768294
+        },
+        {
+          "em": {
+            "fala": "gira o papel",
+            "offset": 0.88,
+            "vez": 1
+          },
+          "x": 960,
+          "y": 150.58874503045718,
+          "duracao": 0.109,
+          "arco": 0,
+          "graus": 45
+        }
+      ]
+    },
+    {
+      "id": "halo",
+      "arte": "faisca-mat-pipa-brilho",
+      "x": 1024,
+      "y": 554,
+      "escala": 1,
+      "de": {
+        "fala": "veja a estrela",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "ate": "fique de olho",
+      "entrada": "crescer"
+    },
+    {
+      "id": "faixa-0",
+      "arte": "faisca-mat-pipa-lado-45-0",
+      "x": 606.5887450304572,
+      "y": 136.58874503045718,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três quatro",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "fixa",
+      "tracarS": 0.67
+    },
+    {
+      "id": "valor-0",
+      "arte": "faisca-mat-n1",
+      "x": 1032.6726188957803,
+      "y": 329.3273811042196,
+      "escala": 0.82,
+      "de": {
+        "fala": "um dois três quatro",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "crescer"
+    },
+    {
+      "id": "faixa-1",
+      "arte": "faisca-mat-pipa-lado-45-1",
+      "x": 606.5887450304572,
+      "y": 136.58874503045718,
+      "escala": 1,
+      "de": {
+        "fala": "dois três quatro",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "fixa",
+      "tracarS": 0.82
+    },
+    {
+      "id": "valor-1",
+      "arte": "faisca-mat-n2",
+      "x": 1032.6726188957803,
+      "y": 562.6726188957804,
+      "escala": 0.82,
+      "de": {
+        "fala": "dois três quatro",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "crescer"
+    },
+    {
+      "id": "faixa-2",
+      "arte": "faisca-mat-pipa-lado-45-2",
+      "x": 606.5887450304572,
+      "y": 136.58874503045718,
+      "escala": 1,
+      "de": {
+        "fala": "três quatro",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "fixa",
+      "tracarS": 0.71
+    },
+    {
+      "id": "valor-2",
+      "arte": "faisca-mat-n3",
+      "x": 799.3273811042196,
+      "y": 562.6726188957804,
+      "escala": 0.82,
+      "de": {
+        "fala": "três quatro",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "crescer"
+    },
+    {
+      "id": "faixa-3",
+      "arte": "faisca-mat-pipa-lado-45-3",
+      "x": 606.5887450304572,
+      "y": 136.58874503045718,
+      "escala": 1,
+      "de": {
+        "fala": "quatro",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "fixa",
+      "tracarS": 0.67
+    },
+    {
+      "id": "valor-3",
+      "arte": "faisca-mat-n4",
+      "x": 799.3273811042196,
+      "y": 329.3273811042197,
+      "escala": 0.82,
+      "de": {
+        "fala": "quatro",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "crescer"
+    },
+    {
+      "id": "guia",
+      "ajustarAoRitmoDaFala": true,
+      "arte": "faisca-mat-pipa-guia",
+      "x": 949,
+      "y": 143.58874503045718,
+      "escala": 0.5,
+      "de": {
+        "fala": "um dois três quatro",
+        "offset": -0.46,
+        "vez": 1
+      },
+      "ate": "continuam quatro lados",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 977.2842712474619,
+          "y": 171.87301627791908,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.05583333333333334,
+            "vez": 1
+          },
+          "x": 1005.5685424949238,
+          "y": 200.15728752538098,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.11166666666666668,
+            "vez": 1
+          },
+          "x": 1033.8528137423857,
+          "y": 228.44155877284288,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.1675,
+            "vez": 1
+          },
+          "x": 1062.1370849898476,
+          "y": 256.7258300203048,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.22333333333333336,
+            "vez": 1
+          },
+          "x": 1090.4213562373095,
+          "y": 285.0101012677667,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.2791666666666667,
+            "vez": 1
+          },
+          "x": 1118.7056274847714,
+          "y": 313.2943725152286,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.335,
+            "vez": 1
+          },
+          "x": 1146.9898987322333,
+          "y": 341.5786437626905,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.39083333333333337,
+            "vez": 1
+          },
+          "x": 1175.2741699796952,
+          "y": 369.8629150101524,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.4466666666666667,
+            "vez": 1
+          },
+          "x": 1203.5584412271571,
+          "y": 398.1471862576143,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.5025000000000001,
+            "vez": 1
+          },
+          "x": 1231.842712474619,
+          "y": 426.4314575050762,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.5583333333333333,
+            "vez": 1
+          },
+          "x": 1260.126983722081,
+          "y": 454.7157287525381,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três quatro",
+            "offset": 0.6141666666666666,
+            "vez": 1
+          },
+          "x": 1288.4112549695428,
+          "y": 483,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 1260.126983722081,
+          "y": 511.2842712474619,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.06833333333333333,
+            "vez": 1
+          },
+          "x": 1231.842712474619,
+          "y": 539.5685424949238,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.13666666666666666,
+            "vez": 1
+          },
+          "x": 1203.5584412271571,
+          "y": 567.8528137423857,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.205,
+            "vez": 1
+          },
+          "x": 1175.2741699796952,
+          "y": 596.1370849898476,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.2733333333333333,
+            "vez": 1
+          },
+          "x": 1146.9898987322333,
+          "y": 624.4213562373095,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.3416666666666666,
+            "vez": 1
+          },
+          "x": 1118.7056274847714,
+          "y": 652.7056274847714,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.41,
+            "vez": 1
+          },
+          "x": 1090.4213562373095,
+          "y": 680.9898987322333,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.4783333333333333,
+            "vez": 1
+          },
+          "x": 1062.1370849898476,
+          "y": 709.2741699796952,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.5466666666666666,
+            "vez": 1
+          },
+          "x": 1033.8528137423857,
+          "y": 737.5584412271571,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.615,
+            "vez": 1
+          },
+          "x": 1005.5685424949238,
+          "y": 765.842712474619,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.6833333333333332,
+            "vez": 1
+          },
+          "x": 977.2842712474619,
+          "y": 794.1269837220809,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.7516666666666666,
+            "vez": 1
+          },
+          "x": 949,
+          "y": 822.4112549695428,
+          "duracao": 0.06813333333333332,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 920.7157287525381,
+          "y": 794.1269837220809,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.059166666666666666,
+            "vez": 1
+          },
+          "x": 892.4314575050762,
+          "y": 765.842712474619,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.11833333333333333,
+            "vez": 1
+          },
+          "x": 864.1471862576143,
+          "y": 737.5584412271571,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.1775,
+            "vez": 1
+          },
+          "x": 835.8629150101524,
+          "y": 709.2741699796952,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.23666666666666666,
+            "vez": 1
+          },
+          "x": 807.5786437626905,
+          "y": 680.9898987322333,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.29583333333333334,
+            "vez": 1
+          },
+          "x": 779.2943725152286,
+          "y": 652.7056274847714,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.355,
+            "vez": 1
+          },
+          "x": 751.0101012677667,
+          "y": 624.4213562373095,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.4141666666666666,
+            "vez": 1
+          },
+          "x": 722.7258300203048,
+          "y": 596.1370849898476,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.47333333333333333,
+            "vez": 1
+          },
+          "x": 694.4415587728429,
+          "y": 567.8528137423857,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.5325,
+            "vez": 1
+          },
+          "x": 666.157287525381,
+          "y": 539.5685424949238,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.5916666666666667,
+            "vez": 1
+          },
+          "x": 637.8730162779191,
+          "y": 511.28427124746196,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": 0.6508333333333333,
+            "vez": 1
+          },
+          "x": 609.5887450304572,
+          "y": 483.00000000000006,
+          "duracao": 0.05896666666666667,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0,
+            "vez": 1
+          },
+          "x": 637.8730162779191,
+          "y": 454.71572875253815,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.05583333333333334,
+            "vez": 1
+          },
+          "x": 666.157287525381,
+          "y": 426.43145750507625,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.11166666666666668,
+            "vez": 1
+          },
+          "x": 694.4415587728429,
+          "y": 398.14718625761435,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.1675,
+            "vez": 1
+          },
+          "x": 722.7258300203048,
+          "y": 369.86291501015245,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.22333333333333336,
+            "vez": 1
+          },
+          "x": 751.0101012677667,
+          "y": 341.5786437626905,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.2791666666666667,
+            "vez": 1
+          },
+          "x": 779.2943725152286,
+          "y": 313.2943725152286,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.335,
+            "vez": 1
+          },
+          "x": 807.5786437626904,
+          "y": 285.0101012677667,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.39083333333333337,
+            "vez": 1
+          },
+          "x": 835.8629150101523,
+          "y": 256.7258300203048,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.4466666666666667,
+            "vez": 1
+          },
+          "x": 864.1471862576142,
+          "y": 228.4415587728429,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.5025000000000001,
+            "vez": 1
+          },
+          "x": 892.4314575050762,
+          "y": 200.15728752538098,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.5583333333333333,
+            "vez": 1
+          },
+          "x": 920.715728752538,
+          "y": 171.87301627791908,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro",
+            "offset": 0.6141666666666666,
+            "vez": 1
+          },
+          "x": 948.9999999999999,
+          "y": 143.58874503045718,
+          "duracao": 0.05563333333333334,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ponto-0",
+      "arte": "faisca-mat-pipa-canto",
+      "x": 930,
+      "y": 120.58874503045718,
+      "escala": 1,
+      "de": {
+        "fala": "e os quatro cantos",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "crescer"
+    },
+    {
+      "id": "ponto-1",
+      "arte": "faisca-mat-pipa-canto",
+      "x": 1269.4112549695428,
+      "y": 460,
+      "escala": 1,
+      "de": {
+        "fala": "e os quatro cantos",
+        "offset": 0.54,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "crescer"
+    },
+    {
+      "id": "ponto-2",
+      "arte": "faisca-mat-pipa-canto",
+      "x": 930,
+      "y": 799.4112549695428,
+      "escala": 1,
+      "de": {
+        "fala": "e os quatro cantos",
+        "offset": 0.91,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "crescer"
+    },
+    {
+      "id": "ponto-3",
+      "arte": "faisca-mat-pipa-canto",
+      "x": 590.5887450304572,
+      "y": 460.00000000000006,
+      "escala": 1,
+      "de": {
+        "fala": "e os quatro cantos",
+        "offset": 1.2799999999999998,
+        "vez": 1
+      },
+      "ate": "olhe como era",
+      "entrada": "crescer"
+    },
+    {
+      "id": "painel",
+      "arte": "faisca-mat-pipa-cartao",
+      "x": 160,
+      "y": 56,
+      "escala": 1,
+      "de": "olhe como era",
+      "ate": {
+        "fala": "olha a pipa",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "antes",
+      "arte": "faisca-mat-pipa-papel",
+      "x": 323,
+      "y": 231,
+      "escala": 1,
+      "de": "olhe como era",
+      "ate": {
+        "fala": "olha a pipa",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "depois",
+      "arte": "faisca-mat-pipa-virada",
+      "x": 1010.5887450304572,
+      "y": 131.58874503045718,
+      "escala": 1,
+      "de": {
+        "fala": "e como ficou",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha a pipa",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "aqui",
+      "arte": "faisca-mat-pipa-brilho",
+      "x": 627,
+      "y": 535,
+      "escala": 1,
+      "de": "a ponta mudou",
+      "ate": "ainda é um quadrado",
+      "entrada": "crescer"
+    },
+    {
+      "id": "ali",
+      "arte": "faisca-mat-pipa-brilho",
+      "x": 1252,
+      "y": 602,
+      "escala": 1,
+      "de": {
+        "fala": "a ponta mudou",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "ate": "ainda é um quadrado",
+      "entrada": "crescer"
+    },
+    {
+      "id": "parque",
+      "arte": "faisca-mat-pipa-campo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "olha a pipa",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "pipa",
+      "arte": "faisca-mat-pipa-voando",
+      "x": 415,
+      "y": 96,
+      "escala": 1,
+      "de": {
+        "fala": "olha a pipa",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "olha a pipa",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 562,
+          "y": 51,
+          "duracao": 1.56,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "id": "luz",
+      "arte": "faisca-mat-pipa-brilho",
+      "x": 943,
+      "y": 442,
+      "escala": 1,
+      "de": {
+        "fala": "lá está ela",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "fundo",
+      "arte": "faisca-mat-pipa-jogo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "olhe este triângulo",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "triangulo",
+      "arte": "faisca-mat-pipa-triangulo",
+      "x": 540,
+      "y": 85,
+      "escala": 2,
+      "de": "olhe este triângulo",
+      "entrada": "fixa"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": "veja a estrela",
+      "zoom": 1.13,
+      "centroX": 960,
+      "centroY": 501,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 260,
+          "dy": -51,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -211,
+          "dy": -68,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "folha",
+      "de": "veja a estrela",
+      "ate": "fique de olho",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 492,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["limpa"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "folha",
+      "de": "fique de olho",
+      "ate": {
+        "fala": "olha virou",
+        "offset": -0.39,
+        "vez": 1
+      },
+      "zoom": 1.13,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["zappy", "limpa"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": {
+        "fala": "olha virou",
+        "offset": -0.39,
+        "vez": 1
+      },
+      "ate": "será zappy",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "será zappy",
+      "ate": {
+        "fala": "vamos conferir",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -210,
+          "dy": -97,
+          "escala": 1.53
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "folha",
+      "de": {
+        "fala": "vamos conferir",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "ate": "siga a beirada",
+      "zoom": 1.06,
+      "centroX": 960,
+      "centroY": 515,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["limpa"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "folha",
+      "de": "siga a beirada",
+      "ate": "olhe como era",
+      "zoom": 1.16,
+      "centroX": 960,
+      "centroY": 516,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["limpa"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "antes",
+      "de": "olhe como era",
+      "ate": "a ponta mudou",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "depois",
+      "de": "a ponta mudou",
+      "ate": {
+        "fala": "olha a pipa",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "zoom": 1.06,
+      "centroX": 960,
+      "centroY": 517,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "olha a pipa",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "ate": "você encontra",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -1040,
+          "dy": -17,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pipa",
+      "de": "você encontra",
+      "ate": {
+        "fala": "lá está ela",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "zoom": 1.05,
+      "centroX": 960,
+      "centroY": 525,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pipa",
+      "de": {
+        "fala": "lá está ela",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "ate": "vamos experimentar",
+      "zoom": 1.09,
+      "centroX": 997,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "vamos experimentar",
+      "ate": "olhe este triângulo",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "triangulo",
+      "de": "olhe este triângulo",
+      "ate": "quantos lados ele",
+      "zoom": 1.01,
+      "centroX": 960,
+      "centroY": 536,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "triangulo",
+      "de": "quantos lados ele",
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 521,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -184,
+          "dy": -91,
+          "escala": 1.67
+        },
+        {
+          "ids": ["triangulo"],
+          "dx": 212,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.55,
+      "pose": "apresentar",
+      "segundos": 1.68
+    },
+    {
+      "ator": "dede-crianca",
+      "em": 1.72,
+      "pose": "apresentar",
+      "segundos": 1.28
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "será zappy",
+        "offset": 0.13,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.15
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "olha a pipa",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.27
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vamos experimentar",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.35
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.35,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.36
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "depois procure",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.83
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "veja a estrela",
+          "offset": 0.53,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": "gira o papel",
+        "efeito": "tecido",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "um dois três quatro",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.47
+      },
+      {
+        "em": {
+          "fala": "dois três quatro",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.47
+      },
+      {
+        "em": {
+          "fala": "três quatro",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.47
+      },
+      {
+        "em": {
+          "fala": "quatro",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.47
+      },
+      {
+        "em": {
+          "fala": "e os quatro cantos",
+          "offset": 0.32,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.36
+      },
+      {
+        "em": {
+          "fala": "e como ficou",
+          "offset": 0.22,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.29
+      },
+      {
+        "em": {
+          "fala": "olha a pipa",
+          "offset": -0.05,
+          "vez": 1
+        },
+        "efeito": "vento",
+        "volume": 0.7
+      },
+      {
+        "em": {
+          "fala": "olha a pipa",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "passarinho",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "lá está ela",
+          "offset": 0.28,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.45
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Girar o quadrado sem alterar os lados",
+      "ilustracao": "folha"
+    },
+    {
+      "acao": "Reconhecer o papel na pipa do Dedé",
+      "ilustracao": "pipa"
+    },
+    {
+      "acao": "Preparar a contagem com a figura original do jogo",
+      "ilustracao": "triangulo"
+    }
+  ]
+}

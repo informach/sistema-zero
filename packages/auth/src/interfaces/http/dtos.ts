@@ -1,4 +1,7 @@
+import { INSTITUTION_LINK_ROLES } from '@sistemazero/core/institutions'
 import { t } from 'elysia'
+import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../domain/institution-links/institution-link'
+import { PUBLIC_OTP_PURPOSES } from '../../domain/ports/otp-code-repository.port'
 import { USER_ROLES } from '../../domain/user/user.role'
 import { USER_STATUSES } from '../../domain/user/user.status'
 
@@ -11,9 +14,12 @@ const UUID_PATTERN = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{
 const roleLiteral = t.Union(USER_ROLES.map((r) => t.Literal(r)))
 const statusLiteral = t.Union(USER_STATUSES.map((s) => t.Literal(s)))
 const platformLiteral = t.Union([t.Literal('main'), t.Literal('kids')])
+/** App da sessão regular (J4b): o BFF do Família ou do Escola diz qual. */
+const regularSessionAppLiteral = t.Union([t.Literal('familia'), t.Literal('escola')])
 
 /** Corpo de `POST /auth/register`. `phone`/`source` são opcionais. */
 export const RegisterBody = t.Object({
+  platform: t.Optional(platformLiteral),
   email: t.String({ minLength: 3, maxLength: 320, pattern: EMAIL_PATTERN }),
   // O mínimo real é a política de senha (configurável); aqui só o teto + piso defensivo.
   password: t.String({ minLength: 1, maxLength: 200 }),
@@ -26,6 +32,7 @@ export const RegisterBody = t.Object({
 /** Corpo de `POST /auth/login`. */
 export const LoginBody = t.Object({
   platform: t.Optional(platformLiteral),
+  app: t.Optional(regularSessionAppLiteral),
   email: t.String({ minLength: 3, maxLength: 320 }),
   password: t.String({ minLength: 1, maxLength: 200 }),
 })
@@ -60,7 +67,9 @@ export const ResetPasswordBody = t.Object({
   newPassword: t.String({ minLength: 1, maxLength: 200 }),
 })
 
-const otpPurposeLiteral = t.Union([t.Literal('sign_in'), t.Literal('password_reset')])
+// Só as finalidades PÚBLICAS: o código `step_up` nunca sai para um e-mail informado (a rota
+// autenticada `/auth/session/step-up/request` o envia ao dono da sessão).
+const otpPurposeLiteral = t.Union(PUBLIC_OTP_PURPOSES.map((purpose) => t.Literal(purpose)))
 
 /** Corpo de `POST /auth/otp/request` (pede um código por e-mail). Resposta é SEMPRE 200. */
 export const RequestOtpBody = t.Object({
@@ -69,9 +78,23 @@ export const RequestOtpBody = t.Object({
   purpose: otpPurposeLiteral,
 })
 
+/**
+ * Corpo de `POST /auth/session/step-up`: EXATAMENTE uma prova, a senha da conta ou o código
+ * `step_up` do e-mail (a rota recusa as duas juntas e nenhuma). Sem e-mail: a conta é a do
+ * Bearer, e qualquer outro campo enviado é descartado pela validação, nunca interpretado.
+ */
+export const SessionStepUpBody = t.Object(
+  {
+    password: t.Optional(t.String({ minLength: 1, maxLength: 200 })),
+    code: t.Optional(t.String({ minLength: 4, maxLength: 12 })),
+  },
+  { additionalProperties: false },
+)
+
 /** Corpo de `POST /auth/otp/verify` (login por código → tokens). */
 export const VerifyOtpBody = t.Object({
   platform: t.Optional(platformLiteral),
+  app: t.Optional(regularSessionAppLiteral),
   email: t.String({ minLength: 3, maxLength: 320, pattern: EMAIL_PATTERN }),
   code: t.String({ minLength: 4, maxLength: 12 }),
 })
@@ -124,6 +147,7 @@ export const EnsureBuyerBody = t.Object({
 
 /** Query de `GET /auth/admin/users` (listagem paginada do painel). */
 export const ListUsersQuery = t.Object({
+  email: t.Optional(t.String({ minLength: 3, maxLength: 320, pattern: EMAIL_PATTERN })),
   q: t.Optional(t.String({ maxLength: 320 })),
   role: t.Optional(roleLiteral),
   status: t.Optional(statusLiteral),
@@ -139,6 +163,15 @@ export const ListUsersQuery = t.Object({
 /** Params das rotas admin `/auth/admin/users/:id` (uuid — 400 na borda, não 500 no banco). */
 export const UserIdParams = t.Object({
   id: t.String({ pattern: UUID_PATTERN }),
+})
+
+/**
+ * Corpo (opcional) de `POST /auth/admin/users/:id/impersonate`: o MOTIVO do "entrar como"
+ * (Famílias e Escolas, lote 10). Opcional por enquanto; quem chama sem corpo segue igual. A régua
+ * de 10 a 500 caracteres aparados é do serviço (`normalizeImpersonationReason`).
+ */
+export const ImpersonateBody = t.Object({
+  reason: t.Optional(t.String({ maxLength: 1000 })),
 })
 
 /** Corpo de `POST /auth/admin/users/batch` — hidratação de identidade em lote (≤100 ids). */
@@ -270,6 +303,18 @@ export const CreateProfileBody = t.Object({
   voiceInputEnabled: t.Optional(t.Boolean()),
 })
 
+/**
+ * Corpo de `POST /auth/internal/profiles` (Famílias e Escolas, lote 14): o serviço `institutions`
+ * cria o perfil da criança inscrita pelo código, depois do pagamento. O MESMO `PROFILE_NAME` e a
+ * mesma data do cadastro de sempre; `requestId` = o id da inscrição (repetir não cria irmão).
+ */
+export const InternalCreateProfileBody = t.Object({
+  requestId: t.String({ pattern: UUID_PATTERN }),
+  accountId: t.String({ pattern: UUID_PATTERN }),
+  name: PROFILE_NAME,
+  birthDate: t.Union([PROFILE_BIRTH_DATE, t.Null()]),
+})
+
 /** Corpo de `PATCH /auth/profiles/:id` (edição parcial). */
 export const UpdateProfileBody = t.Object({
   name: t.Optional(PROFILE_NAME),
@@ -293,4 +338,19 @@ export const SelectProfileSessionBody = t.Object({
 export const ExitProfileSessionBody = t.Object({
   password: t.String({ minLength: 1, maxLength: 200 }),
   refreshToken: t.Optional(t.String({ minLength: 1, maxLength: 512 })),
+})
+
+// ── Vínculos com instituições (S2S, Famílias e Escolas, lote 10) ─────────────────────────────
+// O vocabulário vem do core: valor fora da lista é 400 na borda.
+const literals = <T extends string>(values: readonly T[]) =>
+  t.Union(values.map((v) => t.Literal(v)))
+const INSTITUTION_LINK_UUID = t.String({ pattern: UUID_PATTERN })
+
+/** Query de `GET /auth/internal/institution-links/check`. */
+export const CheckInstitutionLinkQuery = t.Object({
+  subjectId: INSTITUTION_LINK_UUID,
+  institutionId: INSTITUTION_LINK_UUID,
+  role: t.Optional(literals(INSTITUTION_LINK_ROLES)),
+  // O perfil-padrão legado tem o id da conta: sem o tipo, a checagem olha os dois.
+  subjectKind: t.Optional(literals(INSTITUTION_LINK_SUBJECT_KINDS)),
 })

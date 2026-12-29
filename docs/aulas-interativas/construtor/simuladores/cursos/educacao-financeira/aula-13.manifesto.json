@@ -1,0 +1,272 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-13",
+  "title": "Ler com calma e conferir",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Frete, desconto e senha\n\nComparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que a pergunta pede?\n\nAchar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p02\n\nDemonstração dentro da plataforma. Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom. Some o frete ao preço e tire o desconto onde houver cupom. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Frete e cupom",
+              "rever": "Some o frete ao preço e tire o desconto onde houver cupom.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.",
+                "hints": ["Some o frete ao preço e tire o desconto onde houver cupom."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "ct-1-13-1",
+                  "band": "construtor",
+                  "title": "Frete e cupom",
+                  "goal": "Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.",
+                  "help": "Some o frete ao preço e tire o desconto onde houver cupom.",
+                  "apps": ["Mercado", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual carrinho custa menos ou os dois custam igual?",
+                      "choices": ["Carrinho A", "Carrinho B", "Os dois custam igual"]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "Chega uma mensagem: mande a senha e ganhe mais desconto. O que fazer?",
+                      "choices": ["Informar só parte da senha", "Fechar a mensagem e pedir ajuda"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Ver o total de A",
+                      "app": "Mercado",
+                      "say": "Toque no carrinho A para ver o total.",
+                      "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
+                      "done": [
+                        {
+                          "key": "somou:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Ver o total de B",
+                      "app": "Mercado",
+                      "say": "Agora toque no carrinho B e compare os dois totais.",
+                      "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
+                      "done": [
+                        {
+                          "key": "somou:0"
+                        },
+                        {
+                          "key": "somou:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Responda às duas perguntas, uma de cada vez.",
+                      "tip": "Em A, some o frete e tire o cupom uma vez.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "carrinhos",
+                    "nome": "Carrinho",
+                    "lojas": [
+                      {
+                        "linhas": [
+                          {
+                            "nome": "Tênis",
+                            "valor": 40
+                          },
+                          {
+                            "nome": "Frete",
+                            "valor": 15
+                          },
+                          {
+                            "nome": "Cupom",
+                            "valor": -5
+                          }
+                        ]
+                      },
+                      {
+                        "linhas": [
+                          {
+                            "nome": "Tênis",
+                            "valor": 50
+                          },
+                          {
+                            "nome": "Frete",
+                            "valor": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "ct-1-13-1",
+                  "rules": [
+                    {
+                      "key": "somou:0",
+                      "accept": ["sim"],
+                      "hint": "Falta ver o total do carrinho A."
+                    },
+                    {
+                      "key": "somou:1",
+                      "accept": ["sim"],
+                      "hint": "Falta ver o total do carrinho B."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Os dois custam igual"],
+                      "hint": "Em A, some o frete e tire o cupom uma vez.",
+                      "when": [
+                        {
+                          "is": "Carrinho A",
+                          "say": "O preço de A é menor, mas o frete é alto. Leia o total."
+                        },
+                        {
+                          "is": "Carrinho B",
+                          "say": "O cupom tira 5 do total de A. Compare de novo."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": ["Fechar a mensagem e pedir ajuda"],
+                      "hint": "Senha é só sua. Pense em quem pode ajudar."
+                    }
+                  ],
+                  "example": [
+                    ["produto", "0"],
+                    ["produto", "1"],
+                    ["campo:fim", "Os dois custam igual"],
+                    ["campo:p1", "Fechar a mensagem e pedir ajuda"]
+                  ],
+                  "explanation": "Quarenta mais 15 menos 5 dá R$ 50, igual ao carrinho B. E senha nunca se troca por desconto."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes de calcular, Dedé achou a palavra que decide e separou os dados que ela pede. Toque numa peça e depois no espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encaixe os valores do empréstimo, dos juros e do total devolvido. Uma peça sobra.",
+                "hints": [
+                  "Releia a história: quanto foi emprestado e quanto voltou?",
+                  "Volte à palavra juros."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "depois": "Uma colega marcou R$ 100 quando pediram só os juros. O que ela deve marcar?",
+                  "titulo": "Revise o enunciado",
+                  "consulta": "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Capital", "Juros", "Montante"],
+                    "itens": ["R$ 20", "R$ 100", "R$ 80", "R$ 180"]
+                  },
+                  "respostas": [
+                    "Manter o total",
+                    "Marcar os R$ 80 recebidos",
+                    "Marcar só a diferença de R$ 20"
+                  ],
+                  "leituras": [
+                    "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças. Espaços. Capital, Juros, Montante. Peças. R$ 20, R$ 100, R$ 80, R$ 180.",
+                    "Manter o total ou Marcar os R$ 80 recebidos ou Marcar só a diferença de R$ 20."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "ajuste": "Releia quanto foi emprestado e quanto voltou. O juro é só o que veio a mais.",
+                  "tente": "A pergunta pede o acréscimo acima do valor emprestado.",
+                  "explanation": "Oitenta de capital mais vinte de juros formam cem de montante. A pergunta determina qual parte usar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Frete, desconto e senha",
+      "objective": "Comparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que a pergunta pede?",
+      "objective": "Achar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verifique a segurança de uma oferta e revise os dados pedidos em uma questão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

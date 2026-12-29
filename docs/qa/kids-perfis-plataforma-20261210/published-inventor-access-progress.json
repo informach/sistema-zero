@@ -1,0 +1,64 @@
+{
+  "kind": "published-inventor-access-progress",
+  "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+  "progressBefore": {
+    "status": 200,
+    "finalPath": "/perfil",
+    "band": "inventor",
+    "gamificationStatus": 200,
+    "xp": 1108,
+    "coins": 375,
+    "values": [
+      {
+        "label": "XP desde o começo",
+        "value": "1.108"
+      },
+      {
+        "label": "moedas Zappy",
+        "value": "375"
+      },
+      {
+        "label": "trilhas completas",
+        "value": "0"
+      }
+    ],
+    "numericUiHidden": false,
+    "scope": "Own authorized GET and local details expansion only; Faísca intentionally omits the numeric summary. No profile, work or parental control changed."
+  },
+  "progressAfter": {
+    "status": 200,
+    "band": "inventor",
+    "xp": 1108,
+    "coins": 375
+  },
+  "cohort": {
+    "capturedAt": "2026-12-11T01:53:18.793Z",
+    "platform": {
+      "status": 200,
+      "state": "ready",
+      "band": "inventor"
+    },
+    "spaces": [
+      {
+        "slug": "mural-dos-criadores",
+        "status": 200,
+        "locked": true,
+        "audienceBand": null,
+        "expectedBand": "inventor",
+        "matchesPersonalBand": false,
+        "channels": []
+      },
+      {
+        "slug": "clube-dos-criadores",
+        "status": 200,
+        "locked": true,
+        "audienceBand": null,
+        "expectedBand": "inventor",
+        "matchesPersonalBand": false,
+        "channels": []
+      }
+    ],
+    "scope": "Authorized ordinary GETs; only status, personal band and counts recorded. No author, thread, channel identifiers or content retained. Does not prove cross-band rejection on real accounts; synthetic HTTP/SQL cases cover that."
+  },
+  "scope": "Progress before/after this QA session; historical Explorador baseline refers to another profile. Locked spaces do not qualify live cross-band filtering."
+}

@@ -1,0 +1,6867 @@
+{
+  "engine": "Runtime oficial Jogo 3D, GLTFLoader oficial, geometria Three.js e Canvas2D reais; renderer WebGL sem desenho. Passos de teclado/espera adaptados para relógio determinístico, incluindo 80 ms padrão de tecla e checkpoints desde afterStep 0; observações escalares passam pelo codec oficial, e os vereditos usam judgeExecutionObservation oficial.",
+  "limitation": "Não é importação no Estúdio publicado, inspeção visual WebGL, gravação de aula nem execução pelo navegador do aluno.",
+  "reports": [
+    {
+      "stage": "inicio",
+      "sha256": "d6cdb1b5d440e0de8c3c436f30ad79359382b6315a7b7dd61a274ce7da4a3382",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "disparo",
+      "sha256": "929a7fb52a3cc3c513650f449788e5d0a7408d386a5f7e1cb5ef6e987c1c7e93",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "origem",
+      "sha256": "8aaba11d2ee9de20a56ea9d29449749baeba615c5f2143b1ea7259ddf1991d7f",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "trajeto-tiro",
+      "sha256": "78d4cf57c7a33861ae065930659fc5a77ff9441f8a610bed93e0cb2b4bd9a62a",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "limite-tiro",
+      "sha256": "375d8b08836df884c40ca528fc7b95fd12f4d50bf794ffe6b53e48bcd7f0d035",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "relogio",
+      "sha256": "b9a8c70cc5011dcdc9c06cbb91170f2963924673dcf1272972e6847c8938418b",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "entrada",
+      "sha256": "a8353e554307330aa67f278faeb2449f66079a00d80f23c5e6c51a883a88f00b",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "trajeto-asteroide",
+      "sha256": "da8acb4dfdf7fd287ca720fc6d804a26429b3ec83a1b2136d6318e8e18e32613",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "limite-asteroide",
+      "sha256": "6fc2dfb755b7e3122d00c8e5a49d50f0af7f52c691b1de6185b7dad6ec23d253",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "contato",
+      "sha256": "b5c0cec17668082dfce0c318c28938ee630b86ef6760b54e73db551ee31e3de8",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "contador",
+      "sha256": "530ccfa99462d3e09a14bcd995de115de7d2d627d0ea4261991ce4e95e5fa50e",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "soma",
+      "sha256": "99c5a319d5f0956180d8524fcff642a9864baed666f0d85e57265e628606e80d",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "placar",
+      "sha256": "542c7f4d246b1b5f687934553adaa8b22844660fd7f0945f05bbe2e6359ab5d5",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "vidas",
+      "sha256": "e26d77877f667ec0f4c969f8450a951a5db8b673d805c44f8a8b4d4ecf0ec13b",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "dano",
+      "sha256": "b41f63998a59c3b04d6ecdadcc8094d455044b5d20de275602e5389ab7a72988",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "retirada-batida",
+      "sha256": "6e75593d4bafdc67988e31a80136e8f9fb8c01a7b9c0f1317215b6ce78539293",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "derrota",
+      "sha256": "82559ba1c725aaff3d0120fa76bba1fd756ec321bb7d2f07988ac70747a84728",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "vitoria",
+      "sha256": "5ab7a57fa6472ce27507b0e7ef139bbc567bec4fe93cc7845d59f71f685e2b68",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    },
+    {
+      "stage": "completo",
+      "sha256": "655046b752e67840bcf6b1fffd49184b0a60f13834b79e0f7295a04e36f52f3c",
+      "checks": [
+        "Três GLBs reais carregados; pontos e vida existem somente nas etapas em que foram construídos",
+        "Abertura preservada: sem movimento, tiros ou asteroides antes de Enter",
+        "Progressão do laser: inexistente → cópia parada central → origem na nave → Z negativo → retirada no limite",
+        "Progressão do asteroide: sem relógio → cópia parada → faixa X → aproximação em Z → retirada, sem dano ao escapar",
+        "Contato consome apenas o par; contador não soma antes da etapa soma; dois lasers não duplicam ponto; placar aparece só na sua etapa",
+        "Vida começa em três; dano surge somente no encontro ensinado; retirada da pedra só na etapa seguinte; proteção nativa preservada",
+        "Resultados só surgem na etapa ensinada; quando presentes, botão nativo reinicia e derrota precede vitória simultânea"
+      ],
+      "consoleMessages": []
+    }
+  ],
+  "objectives": [
+    {
+      "stage": "disparo",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "disparo",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "disparo",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "origem",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "origem",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "origem",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "trajeto-tiro",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "trajeto-tiro",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "trajeto-tiro",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-tiro",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-tiro",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-tiro",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-tiro",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "entrada",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "entrada",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "entrada",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "entrada",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "entrada",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "trajeto-asteroide",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "trajeto-asteroide",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "trajeto-asteroide",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "trajeto-asteroide",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "trajeto-asteroide",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-asteroide",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-asteroide",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-asteroide",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-asteroide",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite-asteroide",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contato",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contato",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contato",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contato",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contato",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contador",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contador",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contador",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contador",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "contador",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "soma",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "soma",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "soma",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "soma",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "soma",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "retirada-batida",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "retirada-batida",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "retirada-batida",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "retirada-batida",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "retirada-batida",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "completo",
+      "id": "valores-do-comeco",
+      "observation": {
+        "id": "valores-do-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, "inicio"]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -22]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 7]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [
+                  0,
+                  "Use as setas, WASD, espaço, mouse ou toque conforme as instruções do jogo.❤️❤️❤️PATRULHA ESPACIAL | Abra uma rota entre os asteroidesAcertos: 0 / 20ENTER: começar | SETAS: mover | ESPAÇO: atirar"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "completo",
+      "id": "um-aperto-um-tiro",
+      "observation": {
+        "id": "um-aperto-um-tiro",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "completo",
+      "id": "pilotar-so-na-partida",
+      "observation": {
+        "id": "pilotar-so-na-partida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, -5.2]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, -5.2]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "completo",
+      "id": "tiro-sai-do-grupo",
+      "observation": {
+        "id": "tiro-sai-do-grupo",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "completo",
+      "id": "relogio-respeita-comeco",
+      "observation": {
+        "id": "relogio-respeita-comeco",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ]
+      },
+      "verdict": {
+        "passed": true
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "mutation": "contador-nunca-comeca-em-zero",
+      "objective": "valores-do-comeco",
+      "rejected": true,
+      "verdict": {
+        "passed": false,
+        "detail": "Após o passo 0: Esperava pontos igual a 0; o jogo mostrou 5."
+      }
+    },
+    {
+      "mutation": "vida-inicial-alterada",
+      "objective": "valores-do-comeco",
+      "rejected": true,
+      "verdict": {
+        "passed": false,
+        "detail": "Após o passo 0: Esperava nave._szLife.hp igual a 3; o jogo mostrou 2."
+      }
+    },
+    {
+      "mutation": "movimento-preparado-removido",
+      "objective": "pilotar-so-na-partida",
+      "rejected": true,
+      "verdict": {
+        "passed": false,
+        "detail": "Após o passo 3: Esperava nave.position.x maior que 0; o jogo mostrou 0."
+      }
+    },
+    {
+      "mutation": "transporte-dos-tiros-removido",
+      "objective": "tiro-sai-do-grupo",
+      "rejected": true,
+      "verdict": {
+        "passed": false,
+        "detail": "Esperava tiros.length igual a 0; o jogo mostrou 1."
+      }
+    }
+  ]
+}

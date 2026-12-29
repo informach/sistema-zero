@@ -1,0 +1,2679 @@
+{
+  "versao": 1,
+  "cenario": "faisca-fin-pracinha",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "ela custa seis",
+          "offset": 0.15,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "tem duas então",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "tem duas então",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "com seis lugares",
+          "offset": 0.15,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "com seis lugares",
+          "offset": 0.28,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "com seis lugares",
+          "offset": 0.41,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "com seis lugares",
+          "offset": 0.54,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "com seis lugares",
+          "offset": 0.67,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "com seis lugares",
+          "offset": 0.8,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "a bola no",
+          "offset": 0.15,
+          "vez": 1
+        },
+        "efeito": "motivo-tres-notas",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "as duas fichas que",
+          "offset": 0.9,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.45
+      },
+      {
+        "em": {
+          "fala": "as duas fichas que",
+          "offset": 1.65,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.45
+      },
+      {
+        "em": {
+          "fala": "um dois três",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "dois três",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "três quatro",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "quatro faltam",
+          "offset": 0.09,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "mais duas fichas",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "mais duas fichas",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "virarem olhe",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "toque numa depois",
+          "offset": 0.3,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "depois na outra",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "toque na marca",
+          "offset": 0.15,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "toque no cartão",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "toque no cartão",
+          "offset": 0.28,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "toque no cartão",
+          "offset": 0.46,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 430,
+      "y": 40,
+      "escala": 1.3
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 960,
+      "y": 60,
+      "escala": 1.24
+    },
+    {
+      "id": "zappy",
+      "x": 430,
+      "y": 170,
+      "escala": 1.1,
+      "de": {
+        "fala": "já dá pra",
+        "offset": -0.5,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "boa pergunta zappy",
+        "offset": 0.3,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Já dá pra levar a bola?",
+      "tomada": "fala-zappy-financas-3-1"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Guardar cada ficha num lugar da trilha",
+      "ilustracao": "guardada1"
+    },
+    {
+      "acao": "Contar os lugares vazios até a bola",
+      "ilustracao": "conta1-10"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-mesa",
+      "arte": "faisca-fin-mesa-cima",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "frente": true,
+      "entrada": "fixa",
+      "fundoIntegral": true
+    },
+    {
+      "id": "cavalete",
+      "arte": "faisca-fin-trilha-cavalete",
+      "x": 880,
+      "y": 176,
+      "escala": 1.16,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "papel",
+      "arte": "faisca-fin-trilha-papel",
+      "x": 510,
+      "y": 132,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "caminho",
+      "arte": "faisca-fin-trilha-caminho",
+      "x": 510,
+      "y": 132,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "fixa",
+      "de": {
+        "fala": "desenhou uma trilha",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "tracarS": 0.8
+    },
+    {
+      "id": "lugar1",
+      "arte": "faisca-fin-trilha-lugar",
+      "x": 605.2,
+      "y": 237.4,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "com seis lugares",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pulsar": [
+        {
+          "fala": "ocupa um lugar",
+          "offset": 0.3,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "lugar2",
+      "arte": "faisca-fin-trilha-lugar",
+      "x": 901.0,
+      "y": 237.4,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "com seis lugares",
+        "offset": 0.23,
+        "vez": 1
+      }
+    },
+    {
+      "id": "lugar3",
+      "arte": "faisca-fin-trilha-lugar",
+      "x": 1196.8,
+      "y": 237.4,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "com seis lugares",
+        "offset": 0.36,
+        "vez": 1
+      }
+    },
+    {
+      "id": "lugar4",
+      "arte": "faisca-fin-trilha-lugar",
+      "x": 1496.0,
+      "y": 448.2,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "com seis lugares",
+        "offset": 0.49,
+        "vez": 1
+      }
+    },
+    {
+      "id": "lugar5",
+      "arte": "faisca-fin-trilha-lugar",
+      "x": 1278.4,
+      "y": 659.0,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "com seis lugares",
+        "offset": 0.62,
+        "vez": 1
+      }
+    },
+    {
+      "id": "lugar6",
+      "arte": "faisca-fin-trilha-lugar",
+      "x": 982.6,
+      "y": 659.0,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "com seis lugares",
+        "offset": 0.75,
+        "vez": 1
+      }
+    },
+    {
+      "id": "chegada",
+      "arte": "faisca-fin-trilha-chegada",
+      "x": 595.0,
+      "y": 601.2,
+      "escala": 1.7,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "a bola no",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "pulsar": [
+        {
+          "fala": "deixa a bola",
+          "offset": 0.5,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "barraca-sol",
+      "arte": "faisca-fin-barraca-sol",
+      "x": 150,
+      "y": 116,
+      "escala": 0.95,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "barraca-lua",
+      "arte": "faisca-fin-barraca-lua",
+      "x": 1048,
+      "y": 116,
+      "escala": 0.95,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "emblema-sol",
+      "arte": "faisca-fin-emblema-sol",
+      "x": 424.26,
+      "y": 122.37,
+      "escala": 0.8673,
+      "frente": true,
+      "entrada": "fixa",
+      "pulsar": [
+        {
+          "fala": "barraca que pedia",
+          "offset": 0.1,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "emblema-lua",
+      "arte": "faisca-fin-emblema-lua",
+      "x": 1322.26,
+      "y": 122.37,
+      "escala": 0.8673,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "placa-sol",
+      "arte": "faisca-fin-placa",
+      "x": 623.1,
+      "y": 306.0,
+      "escala": 0.95,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "placa-lua",
+      "arte": "faisca-fin-placa",
+      "x": 1124.0,
+      "y": 306.0,
+      "escala": 0.95,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "placa-de-sol-15",
+      "arte": "faisca-fin-placa-preco-2",
+      "x": 623.1,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quando as placas",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "placa-de-lua-15",
+      "arte": "faisca-fin-placa-preco-3",
+      "x": 1124.0,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quando as placas",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "verso-de-sol-15",
+      "arte": "faisca-fin-placa-verso",
+      "x": 623.1,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois ajude a",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "verso-de-lua-15",
+      "arte": "faisca-fin-placa-verso",
+      "x": 1124.0,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois ajude a",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "vira1-sol-15",
+      "arte": "faisca-fin-placa-sol-1",
+      "x": 623.1,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "vira2-sol-15",
+      "arte": "faisca-fin-placa-sol-2",
+      "x": 623.1,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "vira3-sol-15",
+      "arte": "faisca-fin-placa-sol-3",
+      "x": 623.1,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "vira4-sol-15",
+      "arte": "faisca-fin-placa-sol-4",
+      "x": 623.1,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "vira1-lua-15",
+      "arte": "faisca-fin-placa-lua-1",
+      "x": 1124.0,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "vira2-lua-15",
+      "arte": "faisca-fin-placa-lua-2",
+      "x": 1124.0,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "vira3-lua-15",
+      "arte": "faisca-fin-placa-lua-3",
+      "x": 1124.0,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "vira4-lua-15",
+      "arte": "faisca-fin-placa-lua-4",
+      "x": 1124.0,
+      "y": 306.0,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "de": {
+        "fala": "virarem olhe",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "virarem olhe",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "id": "etiqueta-3",
+      "arte": "faisca-fin-trilha-etiqueta",
+      "x": 1014,
+      "y": 556,
+      "escala": 1.3,
+      "entrada": "crescer",
+      "de": {
+        "fala": "ela custa seis",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "então ela teve",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bola-3",
+      "arte": "faisca-fin-trilha-chegada",
+      "x": 1060,
+      "y": 60,
+      "escala": 2.6,
+      "entrada": "fixa",
+      "de": {
+        "fala": "olha só essa",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "então ela teve",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bandeja-dela-3",
+      "arte": "faisca-fin-trilha-bandeja",
+      "x": 330,
+      "y": 720,
+      "escala": 0.96,
+      "entrada": "crescer",
+      "de": {
+        "fala": "a debinha só tem",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "então ela teve",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "bandeja",
+      "arte": "faisca-fin-trilha-bandeja",
+      "x": 28,
+      "y": 430,
+      "escala": 1.1,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "opcao2-18",
+      "arte": "faisca-fin-cartao-2",
+      "x": 60,
+      "y": 380,
+      "escala": 1.12,
+      "entrada": "crescer",
+      "de": {
+        "fala": "toque no cartão",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar pelas",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "opcao3-18",
+      "arte": "faisca-fin-cartao-3",
+      "x": 670,
+      "y": 380,
+      "escala": 1.12,
+      "entrada": "crescer",
+      "de": {
+        "fala": "toque no cartão",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar pelas",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "opcao4-18",
+      "arte": "faisca-fin-cartao-4",
+      "x": 1280,
+      "y": 380,
+      "escala": 1.12,
+      "entrada": "crescer",
+      "de": {
+        "fala": "toque no cartão",
+        "offset": 0.41,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar pelas",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "mesinha",
+      "arte": "faisca-fin-mesinha",
+      "x": 1210,
+      "y": 690,
+      "escala": 1,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "lapis-1",
+      "arte": "faisca-lapis",
+      "x": 1212,
+      "y": 390,
+      "escala": 1.9,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "mas e quando",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "lapis-sol",
+      "arte": "faisca-lapis",
+      "x": 237.4,
+      "y": 406.7,
+      "escala": 1.805,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "lapis-lua",
+      "arte": "faisca-lapis",
+      "x": 1323.5,
+      "y": 406.7,
+      "escala": 1.805,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "ficha-sol1",
+      "arte": "faisca-ficha",
+      "x": 647.74,
+      "y": 309.12,
+      "escala": 0.6181,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "ficha-sol2",
+      "arte": "faisca-ficha",
+      "x": 647.74,
+      "y": 417.42,
+      "escala": 0.6181,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "ficha1-3",
+      "arte": "faisca-ficha",
+      "x": 357.28,
+      "y": 732.02,
+      "escala": 0.86,
+      "entrada": "crescer",
+      "de": {
+        "fala": "tem duas então",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "então ela teve",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ficha2-3",
+      "arte": "faisca-ficha",
+      "x": 533.92,
+      "y": 732.02,
+      "escala": 0.86,
+      "entrada": "crescer",
+      "de": {
+        "fala": "tem duas então",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "então ela teve",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "ficha1-5",
+      "arte": "faisca-ficha",
+      "x": 256.2,
+      "y": 438.26,
+      "escala": 1.04,
+      "entrada": "fixa",
+      "de": {
+        "fala": "desenhou uma trilha",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "já dá pra",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 294.76,
+          "y": 391.9,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.3667,
+            "vez": 1
+          },
+          "x": 333.31,
+          "y": 351.47,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.4333,
+            "vez": 1
+          },
+          "x": 371.87,
+          "y": 316.96,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.5,
+            "vez": 1
+          },
+          "x": 410.42,
+          "y": 288.38,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.5667,
+            "vez": 1
+          },
+          "x": 448.98,
+          "y": 265.72,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.6333,
+            "vez": 1
+          },
+          "x": 487.53,
+          "y": 248.99,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.7,
+            "vez": 1
+          },
+          "x": 526.09,
+          "y": 238.19,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.7667,
+            "vez": 1
+          },
+          "x": 564.64,
+          "y": 233.31,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 0.8333,
+            "vez": 1
+          },
+          "x": 603.2,
+          "y": 234.36,
+          "duracao": 0.0659,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "ficha2-5",
+      "arte": "faisca-ficha",
+      "x": 53.8,
+      "y": 438.26,
+      "escala": 1.04,
+      "entrada": "fixa",
+      "de": {
+        "fala": "desenhou uma trilha",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "já dá pra",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.05,
+            "vez": 1
+          },
+          "x": 147.71,
+          "y": 391.9,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.1167,
+            "vez": 1
+          },
+          "x": 241.62,
+          "y": 351.47,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.1833,
+            "vez": 1
+          },
+          "x": 335.53,
+          "y": 316.96,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.25,
+            "vez": 1
+          },
+          "x": 429.44,
+          "y": 288.38,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.3167,
+            "vez": 1
+          },
+          "x": 523.36,
+          "y": 265.72,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.3833,
+            "vez": 1
+          },
+          "x": 617.27,
+          "y": 248.99,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.45,
+            "vez": 1
+          },
+          "x": 711.18,
+          "y": 238.19,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.5167,
+            "vez": 1
+          },
+          "x": 805.09,
+          "y": 233.31,
+          "duracao": 0.0659,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as duas fichas que",
+            "offset": 1.5833,
+            "vez": 1
+          },
+          "x": 899.0,
+          "y": 234.36,
+          "duracao": 0.0659,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "ficha-lua1",
+      "arte": "faisca-ficha",
+      "x": 1148.64,
+      "y": 309.12,
+      "escala": 0.6181,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "ficha-lua2",
+      "arte": "faisca-ficha",
+      "x": 1148.64,
+      "y": 417.42,
+      "escala": 0.6181,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "ficha-lua3",
+      "arte": "faisca-ficha",
+      "x": 1148.64,
+      "y": 525.72,
+      "escala": 0.6181,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "guardada1",
+      "arte": "faisca-ficha",
+      "x": 603.2,
+      "y": 234.36,
+      "escala": 1.04,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "guardada2",
+      "arte": "faisca-ficha",
+      "x": 899.0,
+      "y": 234.36,
+      "escala": 1.04,
+      "frente": true,
+      "entrada": "fixa"
+    },
+    {
+      "id": "nova1",
+      "arte": "faisca-ficha",
+      "x": 53.8,
+      "y": 438.26,
+      "escala": 1.04,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "mais duas fichas",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pulsar": [
+        {
+          "fala": "toque numa depois",
+          "offset": 0.3,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "nova2",
+      "arte": "faisca-ficha",
+      "x": 256.2,
+      "y": 438.26,
+      "escala": 1.04,
+      "frente": true,
+      "entrada": "crescer",
+      "de": {
+        "fala": "mais duas fichas",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "pulsar": [
+        {
+          "fala": "depois na outra",
+          "offset": 0.5,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "conta1-10",
+      "arte": "faisca-fin-trilha-conta-1",
+      "x": 1176.4,
+      "y": 217.0,
+      "escala": 1.7,
+      "entrada": "crescer",
+      "de": {
+        "fala": "um dois três",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela vai guardando",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "conta2-10",
+      "arte": "faisca-fin-trilha-conta-2",
+      "x": 1475.6,
+      "y": 427.8,
+      "escala": 1.7,
+      "entrada": "crescer",
+      "de": {
+        "fala": "dois três",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela vai guardando",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "conta3-10",
+      "arte": "faisca-fin-trilha-conta-3",
+      "x": 1258.0,
+      "y": 638.6,
+      "escala": 1.7,
+      "entrada": "crescer",
+      "de": {
+        "fala": "três quatro",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela vai guardando",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "conta4-10",
+      "arte": "faisca-fin-trilha-conta-4",
+      "x": 962.2,
+      "y": 638.6,
+      "escala": 1.7,
+      "entrada": "crescer",
+      "de": {
+        "fala": "quatro faltam",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela vai guardando",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "certo-16",
+      "arte": "faisca-fin-certo",
+      "x": 103,
+      "y": 720,
+      "escala": 1.5,
+      "entrada": "crescer",
+      "de": {
+        "fala": "toque na marca",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "conte só os",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "a debinha comprou",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "ainda não dão",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "a debinha adorou",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "teve uma ideia",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "surpresa",
+      "segundos": 1.1
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "a bola mais",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.1
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "é a sua vez",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "os lugares que",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.4
+    }
+  ],
+  "camera": [
+    {
+      "plano": "proximo",
+      "alvo": "barraca-sol",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "zappy",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 700.0,
+          "dy": 20.0,
+          "escala": 1.0
+        },
+        {
+          "ids": ["barraca-sol", "emblema-sol", "placa-sol", "ficha-sol1", "ficha-sol2"],
+          "dx": 52.11,
+          "dy": -52.11,
+          "escala": 1.0526
+        }
+      ],
+      "ate": {
+        "fala": "mas e quando",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 500,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "lapis-1",
+            "bola-3",
+            "etiqueta-3",
+            "bandeja-dela-3",
+            "ficha1-3",
+            "ficha2-3",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 549.846,
+          "dy": 1.846,
+          "escala": 0.9538
+        }
+      ],
+      "de": {
+        "fala": "mas e quando",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha só essa",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -430.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": {
+        "fala": "olha só essa",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "então ela teve",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "debinha-crianca",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 500,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "bola-3",
+            "etiqueta-3",
+            "bandeja-dela-3",
+            "ficha1-3",
+            "ficha2-3",
+            "ficha1-5",
+            "ficha2-5",
+            "helena",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 0.0,
+          "dy": 0.0,
+          "escala": 1.0
+        }
+      ],
+      "de": {
+        "fala": "então ela teve",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "desenhou uma trilha",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "superior",
+      "alvo": "papel",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "desenhou uma trilha",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "já dá pra",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "papel",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "ficha1-5",
+            "ficha2-5",
+            "helena",
+            "debinha-crianca",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "bandeja",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "guardada1",
+            "guardada2"
+          ],
+          "dx": 532.0,
+          "dy": 85.93,
+          "escala": 0.6824
+        }
+      ],
+      "de": {
+        "fala": "já dá pra",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "boa pergunta zappy",
+        "offset": -0.08,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "bandeja",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 10.0,
+          "dy": 20.0,
+          "escala": 1.0
+        },
+        {
+          "ids": [
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "guardada1",
+            "guardada2"
+          ],
+          "dx": 532.0,
+          "dy": 85.93,
+          "escala": 0.6824
+        }
+      ],
+      "de": {
+        "fala": "boa pergunta zappy",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhe a trilha",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "superior",
+      "alvo": "papel",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "bandeja",
+            "cavalete",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "guardada1",
+            "guardada2"
+          ],
+          "dx": -370.0,
+          "dy": -63.53,
+          "escala": 1.1176
+        }
+      ],
+      "de": {
+        "fala": "olhe a trilha",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ainda não a",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "conta1-10",
+            "conta2-10",
+            "conta3-10",
+            "conta4-10",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "bandeja",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 10.0,
+          "dy": 20.0,
+          "escala": 1.0
+        },
+        {
+          "ids": [
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "guardada1",
+            "guardada2"
+          ],
+          "dx": 532.0,
+          "dy": 85.93,
+          "escala": 0.6824
+        }
+      ],
+      "de": {
+        "fala": "ainda não a",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quantos lugares ainda",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "superior",
+      "alvo": "papel",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "bandeja",
+            "cavalete",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "guardada1",
+            "guardada2",
+            "conta1-10",
+            "conta2-10",
+            "conta3-10",
+            "conta4-10"
+          ],
+          "dx": -370.0,
+          "dy": -63.53,
+          "escala": 1.1176
+        }
+      ],
+      "de": {
+        "fala": "quantos lugares ainda",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela vai guardando",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "conta1-10",
+            "conta2-10",
+            "conta3-10",
+            "conta4-10",
+            "helena",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "bandeja",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -520.0,
+          "dy": 30.0,
+          "escala": 1.0
+        },
+        {
+          "ids": [
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "guardada1",
+            "guardada2"
+          ],
+          "dx": 532.0,
+          "dy": 85.93,
+          "escala": 0.6824
+        }
+      ],
+      "de": {
+        "fala": "ela vai guardando",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e olha o",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "superior",
+      "alvo": "papel",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "cavalete",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "e olha o",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "debinha-crianca",
+            "zappy",
+            "mesinha",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -10.0,
+          "dy": 20.0,
+          "escala": 1.0
+        },
+        {
+          "ids": [
+            "barraca-sol",
+            "emblema-sol",
+            "lapis-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2"
+          ],
+          "dx": 689.47,
+          "dy": 244.53,
+          "escala": 0.7368
+        },
+        {
+          "ids": [
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "dx": 579.79,
+          "dy": 244.53,
+          "escala": 0.7368
+        }
+      ],
+      "de": {
+        "fala": "agora é a sua",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque na que",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "barraca-sol",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "placa-de-sol-15",
+            "vira1-sol-15",
+            "vira2-sol-15",
+            "vira3-sol-15",
+            "vira4-sol-15",
+            "verso-de-sol-15",
+            "placa-de-lua-15",
+            "vira1-lua-15",
+            "vira2-lua-15",
+            "vira3-lua-15",
+            "vira4-lua-15",
+            "verso-de-lua-15",
+            "helena",
+            "debinha-crianca",
+            "zappy",
+            "mesinha",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "toque na que",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando as placas",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "barraca-sol",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "certo-16",
+            "helena",
+            "debinha-crianca",
+            "zappy",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "quando as placas",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "depois ajude a",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "superior",
+      "alvo": "papel",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "placa-de-sol-15",
+            "vira1-sol-15",
+            "vira2-sol-15",
+            "vira3-sol-15",
+            "vira4-sol-15",
+            "verso-de-sol-15",
+            "placa-de-lua-15",
+            "vira1-lua-15",
+            "vira2-lua-15",
+            "vira3-lua-15",
+            "vira4-lua-15",
+            "verso-de-lua-15",
+            "helena",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "cavalete",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "depois ajude a",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "conte só os",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 500,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "certo-16",
+            "opcao2-18",
+            "opcao3-18",
+            "opcao4-18",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 549.846,
+          "dy": 1.846,
+          "escala": 0.9538
+        }
+      ],
+      "de": {
+        "fala": "conte só os",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque no cartão",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "fundo-mesa",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "zappy",
+            "barraca-sol",
+            "emblema-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2",
+            "mesinha",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2",
+            "lapis-sol",
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "toque no cartão",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar pelas",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "opcao2-18",
+            "opcao3-18",
+            "opcao4-18",
+            "debinha-crianca",
+            "zappy",
+            "mesinha",
+            "fundo-mesa",
+            "papel",
+            "caminho",
+            "lugar1",
+            "lugar2",
+            "lugar3",
+            "lugar4",
+            "lugar5",
+            "lugar6",
+            "chegada",
+            "bandeja",
+            "cavalete",
+            "guardada1",
+            "guardada2",
+            "nova1",
+            "nova2"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -10.0,
+          "dy": 20.0,
+          "escala": 1.0
+        },
+        {
+          "ids": [
+            "barraca-sol",
+            "emblema-sol",
+            "lapis-sol",
+            "placa-sol",
+            "ficha-sol1",
+            "ficha-sol2"
+          ],
+          "dx": 689.47,
+          "dy": 244.53,
+          "escala": 0.7368
+        },
+        {
+          "ids": [
+            "barraca-lua",
+            "emblema-lua",
+            "lapis-lua",
+            "placa-lua",
+            "ficha-lua1",
+            "ficha-lua2",
+            "ficha-lua3"
+          ],
+          "dx": 579.79,
+          "dy": 244.53,
+          "escala": 0.7368
+        }
+      ],
+      "de": {
+        "fala": "vamos começar pelas",
+        "offset": -0.1,
+        "vez": 1
+      }
+    }
+  ]
+}

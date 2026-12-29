@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a08",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a08",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a08",
+          "personagem": "Debinha",
+          "falaPrincipal": "Mas o dinheiro da festa não é para isso!",
+          "falaPersonagem": "Mas o dinheiro da festa não é para isso!",
+          "ancoraAntes": "A Debinha ficou dividida.",
+          "ancoraDepois": "Dinheiro guardado tem uma pergunta que vem antes do quanto rende: quando dá para usar?",
+          "ocorrencia": 1,
+          "tags": ["[thoughtful]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

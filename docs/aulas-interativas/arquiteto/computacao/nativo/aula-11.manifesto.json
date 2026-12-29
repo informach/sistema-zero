@@ -1,0 +1,170 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-11",
+  "title": "O que os dados sustentam",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem foi ouvido?\n\nAvaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Anúncio ou teste?\n\nAvaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a11-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma conta pode estar certa e a conclusão ir além de quem foi ouvido: a amostra diz para quem o resultado vale, como na enquete do time do Dedé, que a ferramenta resumiu como se fosse a escola inteira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Confira se o resumo da IA está certo.",
+                "hints": [
+                  "A cada dez votos, quantos foram favoráveis? Quanto isso dá em cem?",
+                  "Quem teve acesso à pergunta?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "amostra",
+                  "historia": "O Dedé fez uma enquete no grupo do time de futsal: treino no sábado de manhã? Nove dos doze jogadores votaram sim. Ele pediu para uma ferramenta de inteligência artificial resumir, e veio a frase: 75% dos alunos da escola preferem treinar no sábado. A conta está certa: 9 de 12 é 75%. O problema é quem foi ouvido. Só o time viu a pergunta, e o resumo falou da escola inteira. O grupo de pessoas que respondeu se chama amostra, e uma conclusão só vale para quem a amostra representa. Quem respondeu à enquete do Dedé? Aponte. Só os doze do time. Que informação você pediria antes de repassar essa frase? E por que uma resposta bem escrita não prova que está certa? Guarde essa ideia, porque daqui a pouco é você quem vai revisar o resumo de uma consulta sobre a feira.",
+                  "titulo": "Quem foi ouvido?",
+                  "quadro": "IA • “80% da cidade apoiam a feira.” Registro • 8 de 10 membros do clube votaram a favor.",
+                  "grupos": [
+                    {
+                      "nome": "Oito de dez representam",
+                      "opcoes": ["8%", "80%", "100%"]
+                    },
+                    {
+                      "nome": "O resultado vale para",
+                      "opcoes": ["Quem respondeu", "A cidade inteira"]
+                    },
+                    {
+                      "nome": "Antes de generalizar",
+                      "opcoes": ["Repetir o resumo", "Ouvir outros grupos"]
+                    }
+                  ],
+                  "exemplo": [2, 1, 0],
+                  "previsao": {
+                    "nome": "Esse registro representa toda a cidade?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "amostra",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Converta oito em dez para a escala de cem.",
+                  "tente": "A conta está certa. Agora: quem respondeu à pergunta? E o que fazer antes de falar pela cidade?",
+                  "explanation": "Oito de dez equivalem a oitenta por cento entre os respondentes. A seleção pelo clube limita a conclusão."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Patrocínio mostra interesse na venda, não prova que a promessa é falsa; o que decide é como foi medido, por quanto tempo e por quem, como no vídeo do fone que a Debinha viu, com a hashtag publi e o link de compra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Analise o vídeo antes de acreditar na promessa.",
+                "hints": [
+                  "Observe quem financia e o que o vídeo pede ao final.",
+                  "Que tipo de dado mostraria se a fila ficou mesmo menor?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "fontes",
+                  "historia": "A Debinha viu um vídeo com cara de teste sério: um fone gamer cuja bateria dura três dias. No canto, uma hashtag publi pequena, e no fim, um link de compra com desconto. Publicidade paga não quer dizer mentira; quer dizer que quem fala tem interesse na venda. Por isso a pergunta muda: como essa bateria foi medida, por quanto tempo e por quem? “Mas mil comentários elogiando não provam nada?” Provam outra coisa, Zappy: quantas pessoas gostaram, não quantas horas a bateria aguentou. Qual pista mostra que o vídeo é um anúncio? Aponte. A hashtag publi e o link de compra. Patrocínio quer dizer que a promessa é falsa? Que teste mostraria se a bateria dura mesmo três dias? Agora é a sua vez: revise o resumo de uma consulta e, depois, avalie a promessa de um vídeo patrocinado.",
+                  "titulo": "Anúncio ou teste?",
+                  "quadro": "Vídeo • “Reduza filas em 50%. Compre hoje.” Patrocínio da fabricante. Não há método informado.",
+                  "grupos": [
+                    {
+                      "nome": "Finalidade predominante",
+                      "opcoes": ["Vender", "Informar horários"]
+                    },
+                    {
+                      "nome": "Conferir com",
+                      "opcoes": [
+                        "Número de curtidas",
+                        "Medição independente em turnos equivalentes"
+                      ]
+                    },
+                    {
+                      "nome": "Conclusão agora",
+                      "opcoes": ["Promessa confirmada", "Evidência insuficiente"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "fontes",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "O pedido de compra e o patrocínio apontam um interesse comercial.",
+                  "tente": "A finalidade está certa. Agora: que dado mostraria se a fila ficou mesmo menor? Esse dado já existe?",
+                  "explanation": "A fonte tem interesse na venda. Uma comparação justa exige condições semelhantes e dados verificáveis."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quem foi ouvido?",
+      "objective": "Avaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Anúncio ou teste?",
+      "objective": "Avaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Avaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

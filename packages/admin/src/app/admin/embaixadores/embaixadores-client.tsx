@@ -52,6 +52,8 @@ import type {
   ConversionStatus,
 } from '@/lib/types'
 
+import { BonusReconciliationPanel, bonusMoney } from './bonus-reconciliation-panel'
+
 const PAGE_SIZE = 25
 const WRITE_ROLES = new Set(['superadmin', 'admin'])
 
@@ -67,10 +69,11 @@ type AmbassadorSort = 'subscriptions' | 'revenue' | 'recent'
 
 /** A soma dos bônus de cada embaixador (pelo e-mail): a pagar, na garantia e pagos. */
 export interface AmbassadorBonusTotals {
-  toPay: number
-  pending: number
-  paid: number
+  toPay: number | null
+  pending: number | null
+  paid: number | null
 }
+const addKnown = (a: number | null, b: number | null) => (a === null || b === null ? null : a + b)
 export function bonusTotalsByEmail(
   conversions: ConversionAdminView[],
 ): Map<string, AmbassadorBonusTotals> {
@@ -79,9 +82,11 @@ export function bonusTotalsByEmail(
     if (!c.ambassadorEmail) continue
     const key = c.ambassadorEmail.toLowerCase()
     const row = totals.get(key) ?? { toPay: 0, pending: 0, paid: 0 }
-    if (c.status === 'eligible') row.toPay += c.bonusCents
-    else if (c.status === 'pending') row.pending += c.bonusCents
-    else if (c.status === 'paid') row.paid += c.bonusCents
+    const current = c.reconciliation
+    const net = current?.reviewState === 'ready' ? current.effectiveBonusCents : null
+    if (c.status === 'eligible') row.toPay = addKnown(row.toPay, net)
+    else if (c.status === 'pending') row.pending = addKnown(row.pending, net)
+    else if (c.status === 'paid') row.paid = addKnown(row.paid, current?.paidBonusCents ?? null)
     totals.set(key, row)
   }
   return totals
@@ -243,7 +248,10 @@ function EmbaixadoresForCommunity({
   const ambassadorRow = report?.byOrigin.find((row) => row.origin === 'ambassador')
   const bonusTotal = bonus
     ? [...bonus.values()].reduce(
-        (acc, row) => ({ toPay: acc.toPay + row.toPay, pending: acc.pending + row.pending }),
+        (acc: { toPay: number | null; pending: number | null }, row) => ({
+          toPay: addKnown(acc.toPay, row.toPay),
+          pending: addKnown(acc.pending, row.pending),
+        }),
         { toPay: 0, pending: 0 },
       )
     : null
@@ -315,8 +323,8 @@ function EmbaixadoresForCommunity({
         {bonusTotal ? (
           <OverviewCard
             title="Bônus a pagar"
-            value={moneyRounded(bonusTotal.toPay)}
-            description={`${moneyFromCents(bonusTotal.pending)} na garantia`}
+            value={bonusMoney(bonusTotal.toPay)}
+            description={`${bonusMoney(bonusTotal.pending)} na garantia`}
           />
         ) : null}
       </div>
@@ -417,14 +425,16 @@ function EmbaixadoresForCommunity({
                     ) : null}
                     {showBonus ? (
                       <TableCell className="text-sm">
-                        {totals && totals.toPay > 0 ? (
+                        {totals && (totals.toPay === null || totals.pending === null) ? (
+                          <div>Em conferência financeira</div>
+                        ) : totals && totals.toPay !== null && totals.toPay > 0 ? (
                           <div className="font-medium">{moneyFromCents(totals.toPay)} a pagar</div>
-                        ) : totals && totals.pending > 0 ? (
+                        ) : totals && totals.pending !== null && totals.pending > 0 ? (
                           <div>{moneyFromCents(totals.pending)} na garantia</div>
                         ) : (
                           <div className="text-muted-foreground">Nada a pagar</div>
                         )}
-                        {totals && totals.paid > 0 ? (
+                        {totals && totals.paid !== null && totals.paid > 0 ? (
                           <div className="text-xs text-muted-foreground">
                             {moneyFromCents(totals.paid)} pagos
                           </div>
@@ -604,6 +614,7 @@ function BonusSection({
   const [total, setTotal] = useState(0)
   const [offset, setOffset] = useState(0)
   const [status, setStatus] = useState<'' | ConversionStatus>('')
+  const [reconciliationId, setReconciliationId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   // ⚠️ Falha de carga NÃO pode virar "nenhum bônus" (régua da casa: lista que
   // FALHOU ≠ lista vazia). Numa tela de dinheiro, o vazio falso faz a operadora
@@ -668,26 +679,7 @@ function BonusSection({
   }, [apiGet, items])
 
   function markPaid(row: ConversionAdminView) {
-    confirm({
-      title: 'Marcar bônus como pago?',
-      message: `Confirme que você já fez o Pix de ${formatCents(row.bonusCents)} para ${row.ambassadorName ?? 'o embaixador'}${row.ambassadorPixKey ? ` (chave ${row.ambassadorPixKey})` : ''}. Essa marcação não envia dinheiro, só registra o controle.`,
-      confirmText: 'Já paguei, marcar',
-      onConfirm: async () => {
-        try {
-          await apiSend(`/api/admin/referrals/conversions/${row.id}/mark-paid`, 'POST', {})
-          toast.success('Bônus marcado como pago.')
-          void load()
-        } catch (err) {
-          if (isCanceledCommunityRequest(err)) return
-          const apiErr = err as ApiError
-          toast.error(
-            apiErr.code === 'CONVERSION_NOT_ELIGIBLE'
-              ? 'Este bônus não está aguardando pagamento. Recarregue a lista.'
-              : apiErr.message,
-          )
-        }
-      },
-    })
+    setReconciliationId(row.id)
   }
 
   function matureNow(row: ConversionAdminView) {
@@ -820,7 +812,17 @@ function BonusSection({
                     </div>
                   </TableCell>
                   <TableCell className="text-right tabular-nums font-medium">
-                    {formatCents(row.bonusCents)}
+                    <div>Original {formatCents(row.bonusCents)}</div>
+                    <div className="text-xs text-muted-foreground">
+                      Líquido {bonusMoney(row.reconciliation?.effectiveBonusCents)}
+                    </div>
+                    {row.reconciliation?.paidBonusCents !== null &&
+                      row.reconciliation?.paidBonusCents !== undefined && (
+                        <div className="text-xs">
+                          Marcado pago {formatCents(row.reconciliation.paidBonusCents)} · diferença{' '}
+                          {bonusMoney(row.reconciliation.contractualOutstandingCents)}
+                        </div>
+                      )}
                   </TableCell>
                   <TableCell>
                     {row.ambassadorPixKey ? (
@@ -864,9 +866,9 @@ function BonusSection({
                   {canWrite && (
                     <TableCell>
                       <div className="flex justify-end gap-1">
-                        {row.status === 'eligible' && (
+                        {['pending', 'eligible', 'paid', 'canceled'].includes(row.status) && (
                           <Button variant="ghost" size="sm" onClick={() => markPaid(row)}>
-                            Marcar como pago
+                            Conciliar bônus
                           </Button>
                         )}
                         {row.status === 'pending' && (
@@ -896,6 +898,17 @@ function BonusSection({
         onChange={(next: number) => setOffset(next)}
       />
 
+      {reconciliationId && (
+        <BonusReconciliationPanel
+          key={reconciliationId}
+          id={reconciliationId}
+          status={items.find((item) => item.id === reconciliationId)?.status ?? ''}
+          get={apiGet}
+          send={apiSend}
+          onClose={() => setReconciliationId(null)}
+          onChanged={() => void load()}
+        />
+      )}
       {confirmDialog}
     </section>
   )
@@ -1099,8 +1112,8 @@ function AmbassadorDetailDialog({
             {bonus ? (
               <DetailKpi
                 title="Bônus"
-                value={moneyRounded(bonus.toPay)}
-                hint={`a pagar · ${moneyFromCents(bonus.paid)} já pagos`}
+                value={bonusMoney(bonus.toPay)}
+                hint={`a pagar · ${bonusMoney(bonus.paid)} marcados como pagos`}
               />
             ) : null}
           </div>

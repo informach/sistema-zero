@@ -1,0 +1,258 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-42-semanas-meses-e-calendario",
+  "title": "Semanas, meses e calendário",
+  "blocks": [
+    {
+      "key": "video-42-ideia",
+      "plannedVideo": "Título: A semana volta de sete em sete\n\nFala integral e direção visual no roteiro 42-semanas-meses-e-calendario.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-42-ideia-1",
+      "plannedVideo": "Título: Virar a página do mês\n\nFala integral e direção visual no roteiro 42-semanas-meses-e-calendario.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a cada sete dias, o dia da semana se repete.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Hoje é quinta, 4 de maio. Ande 23 dias com poucos saltos.",
+                "hints": ["O salto de uma semana cai no mesmo dia da semana."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "calendario",
+                    "comeca": 1,
+                    "meses": [
+                      {
+                        "nome": "maio",
+                        "dias": 31
+                      }
+                    ],
+                    "dia": 4,
+                    "anda": 23,
+                    "conta": true
+                  },
+                  "painel": {
+                    "titulo": "Daqui a 23 dias",
+                    "linhas": ["23 = [] semanas", "e mais [] dias"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantas semanas inteiras cabem em 23 dias?",
+                  "depois": {
+                    "pergunta": "E que dia da semana vai ser?",
+                    "cartas": ["Sexta", "Sábado", "Domingo"]
+                  },
+                  "plano": ["Andar 23 dias", "Contar as semanas", "Dizer o dia"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Você andou os 23 dias.",
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 semanas são 14 dias. Ainda cabe mais uma."
+                        }
+                      ],
+                      "outro": "Quantos grupos de 7 cabem em 23?"
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "Em 9 dias ainda cabe uma semana."
+                        }
+                      ],
+                      "outro": "3 semanas são 21 dias. Quantos faltam para 23?"
+                    }
+                  ],
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Hoje é quinta e não conta. O primeiro dia que passa já é sexta.",
+                      "",
+                      "Depois de 3 semanas é quinta de novo. Ande só mais 2 dias."
+                    ]
+                  },
+                  "explanation": "Sábado! 3 semanas voltam para quinta, e mais 2 dias levam ao sábado."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: veja quantos dias tem o mês antes de virar a página.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As férias vão de 18 de agosto a 6 de setembro. Ande até o último dia.",
+                "hints": ["Agosto tem 31 dias. Primeiro chegue ao fim dele."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "calendario",
+                    "comeca": 0,
+                    "meses": [
+                      {
+                        "nome": "agosto",
+                        "dias": 31
+                      },
+                      {
+                        "nome": "setembro",
+                        "dias": 30
+                      }
+                    ],
+                    "dia": 18,
+                    "anda": 19,
+                    "conta": false
+                  },
+                  "painel": {
+                    "titulo": "Virar o mês",
+                    "linhas": [
+                      "Até 31 de agosto: []",
+                      "Até 6 de setembro: mais []",
+                      "Passaram [] dias"
+                    ]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "De 18 a 31 de agosto, quantos dias passam?",
+                  "plano": ["Andar até o fim", "Somar os dias"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Você chegou a 6 de setembro.",
+                  "registro": [
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "O dia 18 é o começo: ele ainda não passou."
+                        }
+                      ],
+                      "outro": "Tire 18 de 31."
+                    },
+                    {
+                      "certo": 6,
+                      "outro": "Depois do dia 31 vem o dia 1. Conte até o 6."
+                    },
+                    {
+                      "certo": 19,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "O dia 18 é o começo: ele ainda não passou."
+                        }
+                      ],
+                      "outro": "Some os dias de agosto com os de setembro."
+                    }
+                  ],
+                  "explanation": "Isso! 13 dias em agosto e 6 em setembro: passaram 19."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-42-conferir",
+      "plannedVideo": "Título: Olho no engano: hoje ainda não passou\n\nFala integral e direção visual no roteiro 42-semanas-meses-e-calendario.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A semana volta de sete em sete",
+      "objective": "Descobrir o dia da semana depois de muitos dias usando grupos de 7 e contar os dias entre duas datas que ficam em meses diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-42-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-42-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Virar a página do mês",
+      "objective": "Descobrir o dia da semana depois de muitos dias usando grupos de 7 e contar os dias entre duas datas que ficam em meses diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-42-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-42-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Descobrir o dia da semana depois de muitos dias usando grupos de 7 e contar os dias entre duas datas que ficam em meses diferentes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: hoje ainda não passou",
+      "objective": "Descobrir o dia da semana depois de muitos dias usando grupos de 7 e contar os dias entre duas datas que ficam em meses diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-42-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-42-conferir"]
+      }
+    }
+  ]
+}

@@ -1,8 +1,21 @@
 'use client'
-import type { LiveRoomView } from '@sistemazero/core/live'
+import type { LiveRecordingGate, LiveRecordingState, LiveRoomView } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui'
 import { useState } from 'react'
 import { liveRequest } from '../../lib/live/client'
+
+/**
+ * Por que esta turma não grava agora (só a professora recebe `recordingGate`). Quem tranca é o
+ * Members: a turma sem política, a presencial ou um assento sem a autorização da família.
+ */
+export function recordingGateText(gate: LiveRecordingGate | undefined): string | null {
+  if (!gate || gate.status === 'allowed') return null
+  if (gate.status === 'off') return 'Esta turma não grava os encontros.'
+  if (gate.status === 'onsite') return 'Encontro presencial: não tem gravação.'
+  return gate.missing === 1
+    ? 'Sem gravação: falta a autorização de 1 família.'
+    : `Sem gravação: falta a autorização de ${gate.missing} famílias.`
+}
 
 export function LiveRecordingStatus({
   room,
@@ -27,7 +40,8 @@ export function LiveRecordingStatus({
     failed: 'A gravação foi interrompida. A chamada continua.',
     empty: 'Este encontro terminou sem trechos gravados.',
     unavailable: 'O gravador não está respondendo. A chamada continua.',
-  }
+    purged: 'O prazo da gravação terminou e os arquivos foram apagados.',
+  } satisfies Record<LiveRecordingState, string>
   async function command(action: 'pause' | 'resume') {
     setBusy(true)
     setError(null)
@@ -40,6 +54,7 @@ export function LiveRecordingStatus({
       setBusy(false)
     }
   }
+  const gateText = room.role === 'teacher' ? recordingGateText(room.recordingGate) : null
   // Quem começou o encontro conduz a gravação; antes de começar, a primeira professora da turma.
   const conductor = room.occurrence?.conductorId ?? room.cohort.teacherIds[0]
   const conducting = room.actorId === conductor
@@ -51,7 +66,7 @@ export function LiveRecordingStatus({
             className={`mr-2 inline-block size-2 rounded-full ${state === 'recording' ? 'bg-red-600' : 'bg-muted-foreground'}`}
             aria-hidden
           />
-          {labels[state]}
+          {gateText && state === 'not_started' ? gateText : labels[state]}
         </p>
         {room.role === 'teacher' && conducting && room.occurrence?.state === 'live' ? (
           state === 'recording' || state === 'starting' ? (
@@ -75,6 +90,11 @@ export function LiveRecordingStatus({
           ) : null
         ) : null}
       </div>
+      {gateText && state !== 'not_started' ? (
+        <p className="text-xs font-semibold" data-live-recording-gate={room.recordingGate?.status}>
+          {gateText}
+        </p>
+      ) : null}
       {room.role === 'teacher' ? (
         <p className="text-xs text-muted-foreground">
           {conducting

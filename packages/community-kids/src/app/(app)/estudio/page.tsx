@@ -1,26 +1,36 @@
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
+import {
+  hasTool,
+  learnerTools,
+  learnerToolsForSession,
+} from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
 import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
 import {
-  KidsJourneyLockedStudio,
-  KidsStudioWithoutTools,
-} from '@/components/kids/kids-journey-locked-studio'
-import { KidsLockedStudio } from '@/components/kids/kids-locked-studio'
-import { KidsStudioUnavailable } from '@/components/kids/kids-studio-unavailable'
+  EstudioSemBlocos,
+  FerramentaDeOutraFaixa,
+  FerramentaForaDoAcesso,
+} from '@/components/kids/ferramenta-fechada'
+import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { StudioFullClient } from '@/components/kids/studio-full-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
-import { toolEarnedInJourney, toolOpensAtLevel } from '@/lib/tool-opens-at'
+import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
 import {
   checkCreativeToolsAccessReadonly,
   getGamificationReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
+import { childMayOpenRooms } from '@/server/multiplayer-kids'
 import { getSession } from '@/server/session'
 import { studioGate } from '@/server/studio-gate'
 import { prepareStudioServices } from '@/server/studio-services'
+import { vozDoNome } from '@/server/voz-do-nome'
 
 export const dynamic = 'force-dynamic'
+
+/** Não deu para conferir o acesso agora: é diferente de estar fechada para esta pessoa. */
+const NAO_ABRIU = <ToolRouteRecado screen={<FerramentaNaoAbriu ferramenta="estudio" />} />
 
 /**
  * Estúdio Completo — produto vendável (igual ao Mural/Clube): quem comprou acessa o
@@ -29,16 +39,16 @@ export const dynamic = 'force-dynamic'
  * `STUDIO_ACCESS_REF` no member-shell). Acesso resolve pela CONTA (o responsável compra).
  *
  * São 3 estados, NÃO 2: o members RESPONDEU (200) e não tem o produto → bloqueio real
- * (`KidsLockedStudio`, "peça a um responsável"); o gateway/token soluçou (status ≠ 200,
- * ex.: 502/401) → "tente de novo" (`KidsStudioUnavailable`), pois mostrar "ainda não
+ * (`FerramentaForaDoAcesso`, "peça a um responsável"); o gateway/token soluçou (status ≠ 200,
+ * ex.: 502/401) → "tente de novo" (`FerramentaNaoAbriu`), pois mostrar "ainda não
  * liberado" a quem JÁ comprou, num erro transitório, mentiria que ela não tem acesso.
  */
 export default async function EstudioPage({
   searchParams,
 }: {
-  searchParams: Promise<{ missao?: string; projeto?: string }>
+  searchParams: Promise<{ missao?: string; projeto?: string; ideia?: string }>
 }) {
-  const { missao, projeto } = await searchParams
+  const { missao, projeto, ideia } = await searchParams
   const readServices = prepareStudioServices()
   const [res, session, gam, unlocksRes] = await Promise.all([
     // ⚠️ Pede refs `estudio-completo,pinta,molda` numa ida SÓ: o gate segue sendo o
@@ -55,55 +65,84 @@ export default async function EstudioPage({
     getStudioUnlocksReadonly().catch(() => null),
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).
-  if (res.status !== 200) return <ToolRouteRecado screen={KidsStudioUnavailable} />
+  if (res.status !== 200) return NAO_ABRIU
   const hasAccess = res.body?.access?.['estudio-completo'] === true
   if (!hasAccess) {
-    const lockedJourney = gam?.status === 200 ? kidsJourneyAccess(gam.body) : null
-    const opensAt = toolOpensAtLevel('estudio-completo', lockedJourney)
-    const earned = toolEarnedInJourney('estudio-completo', lockedJourney)
-    return <ToolRouteRecado screen={<KidsLockedStudio opensAt={opensAt} earned={earned} />} />
+    const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
+    const opensAt = toolOpensAtBand('estudio-completo', lockedTools)
+    const earned = toolInBand('estudio-completo', lockedTools)
+    return (
+      <ToolRouteRecado
+        screen={<FerramentaForaDoAcesso ferramenta="estudio" opensAt={opensAt} earned={earned} />}
+      />
+    )
   }
   const pintaOwned = res.body?.access?.pinta === true
   const moldaOwned = res.body?.access?.molda === true
-  // Falha ao consultar o rank não pode virar Faísca: isso esconderia ferramentas de
-  // uma criança que já as conquistou. Mantemos o mesmo estado honesto de indisponibilidade.
-  if (gam?.status !== 200) return <ToolRouteRecado screen={KidsStudioUnavailable} />
-  const journey = kidsJourneyAccess(gam.body)
-  if (!journey) return <ToolRouteRecado screen={KidsStudioUnavailable} />
-  // A política decide livre/Ponte/Pro; a paleta vem do CURRÍCULO e os cursos
+  // Falha ao ler as ferramentas não pode virar Faísca: isso esconderia ferramentas de uma
+  // criança que já as tem. Mantemos o mesmo estado honesto de indisponibilidade.
+  if (gam?.status !== 200) return NAO_ABRIU
+  const tools = learnerToolsForSession(gam.body, session)
+  if (!tools) return NAO_ABRIU
+  // As ferramentas da faixa decidem livre/Ponte/Pro; a paleta vem do CURRÍCULO e os cursos
   // conquistados decidem os BLOCOS. O produto pode estar comprado pela conta, mas a criação
   // livre só começa com algum bloco conquistado. Dentro das aulas o Estúdio segue disponível.
-  const gate = studioGate(journey, unlocksRes)
-  if (gate.kind === 'unavailable') return <ToolRouteRecado screen={KidsStudioUnavailable} />
-  if (gate.kind === 'journey-locked') {
+  const gate = studioGate(tools, unlocksRes)
+  if (gate.kind === 'unavailable') return NAO_ABRIU
+  if (gate.kind === 'locked') {
     return (
       <ToolRouteRecado
-        screen={gate.reason === 'no-blocks' ? KidsStudioWithoutTools : KidsJourneyLockedStudio}
+        screen={
+          gate.reason === 'no-blocks' ? (
+            EstudioSemBlocos
+          ) : (
+            <FerramentaDeOutraFaixa
+              ferramenta="estudio"
+              opensAt={toolOpensAtBand('estudio-completo', tools)}
+              moldaAberto={moldaOwned && hasTool(tools, 'molda')}
+            />
+          )
+        }
       />
     )
   }
   const { tier } = gate
-  const services = await readServices(session, journey)
+  // No Explorador, falar o nome do jogo não depende do Zappy.
+  const [services, falaDoNome] = await Promise.all([
+    readServices(session, tools, gam.body),
+    vozDoNome(tools.band, session),
+  ])
   // Exemplos prontos (vitrine + "Exemplos clássicos") aparecem SÓ p/ a EQUIPE
   // interna (superadmin/admin/staff), enquanto a usuária valida o catálogo — o
   // cliente segue sem eles. Deriva do PAPEL da conta, não do rank: uma criança
   // que chegou a Lenda (rank `god`) NÃO é equipe e continua sem exemplos.
-  const showExamples = isPrivilegedRole(session?.role)
+  const showExamples = tools.catalog === 'all' && isPrivilegedRole(session?.role)
   return (
     <StudioFullClient
       viewerId={session?.id ?? null}
       {...services}
+      voiceInputEnabled={services.voiceInputEnabled || falaDoNome}
       tier={tier}
+      preferencesReadOnly={isReadonlyImpersonation(session)}
       showExamples={showExamples}
+      // Laboratório do Multiplayer: só a equipe, pelo mesmo papel da conta.
+      multiplayerLab={showExamples}
+      // MP-45: a aba "Jogar junto" da criança (Multiplayer aberto para as famílias e a chave
+      // "Abrir salas com os jogos que criou"). O servidor das salas decide de novo a cada sala.
+      multiplayerRooms={childMayOpenRooms(session, gam.body) ? 'child' : undefined}
       exampleFilesBaseUrl={studioExampleFilesBase()}
       showPythonCreation={canShowPythonCreation(
-        session?.role,
+        tools.catalog === 'all' ? session?.role : undefined,
         unlocksRes?.status === 200 && unlocksRes.body ? unlocksRes.body.blocks : [],
       )}
       taskId={missao ?? null}
       initialProjectId={projeto ?? null}
+      // "Fazer no Estúdio" do Pensa Faísca: o cliente só usa o quadro com o projeto dele.
+      ideaBoardId={ideia ?? null}
       pintaOwned={pintaOwned}
       moldaOwned={moldaOwned}
+      // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
+      creationSource={res.body?.creationSource}
     />
   )
 }

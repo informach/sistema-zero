@@ -81,7 +81,7 @@ const css = readStylesheet(resolve(import.meta.dirname, '../../src/app/globals.c
 const shakeStart = css.indexOf('@keyframes kids-chest-shake')
 const shakeEnd = css.indexOf('}', css.indexOf('.kids-chest-opening', shakeStart)) + 1
 assert.ok(shakeStart >= 0 && shakeEnd > shakeStart)
-const styles = `body{font:16px system-ui;margin:24px;background:#faf8ff;color:#292439}button{margin:8px;padding:10px;border:1px solid #8672ad;border-radius:10px;background:white}main{display:flex;flex-wrap:wrap;gap:24px}.voice-size{width:160px;height:160px}.art-size{width:200px;height:200px}.size-full{width:100%;height:100%}.absolute{position:absolute}.inset-0{inset:0}.grid{display:grid}.place-items-center{place-items:center}.opacity-0{opacity:0}.kids-node--chest{position:relative;display:grid;place-items:center;width:72px;height:72px}.kids-chest-hit-area{position:absolute;left:0;top:0;width:72px;height:72px;z-index:10;background:transparent;border:0;margin:0}.kids-chest-artwork{width:72%;height:72%;display:grid;place-items:center}.size-8{width:32px;height:32px}.size-7{width:28px;height:28px}[data-trail-obstacle]{left:0!important;margin:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:180px}.sz-overlay{position:fixed;inset:0;background:#221138aa;display:grid;place-items:center;z-index:50}.sz-modal{background:white;border:1px solid #cdc3e5;border-radius:24px;padding:24px;max-width:340px}.size-24{width:96px;height:96px}${css.slice(shakeStart, shakeEnd)}`
+const styles = `body{font:16px system-ui;margin:24px;background:#faf8ff;color:#292439}button{margin:8px;padding:10px;border:1px solid #8672ad;border-radius:10px;background:white}main{display:flex;flex-wrap:wrap;gap:24px}.voice-size{width:160px;height:160px}.art-size{width:200px;height:200px}.size-full{width:100%;height:100%}.absolute{position:absolute}.inset-0{inset:0}.grid{display:grid}.place-items-center{place-items:center}.opacity-0{opacity:0}.kids-node--chest{position:relative;display:grid;place-items:center;width:72px;height:72px}.kids-chest-hit-area{position:absolute;left:0;top:0;width:72px;height:72px;z-index:10;background:transparent;border:0;margin:0}.kids-chest-artwork{width:72%;height:72%;display:grid;place-items:center}.size-8{width:32px;height:32px}.size-7{width:28px;height:28px}[data-trail-obstacle]{left:0!important;margin:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:180px}.sz-overlay{position:fixed;inset:0;background:#221138aa;display:grid;place-items:center;z-index:50}.sz-modal{background:white;border:1px solid #cdc3e5;border-radius:24px;padding:24px;max-width:340px}.size-24{width:96px;height:96px}.kz-bau-arte{position:relative;display:block;width:72px;height:72px}.kz-bau-arte[data-sacode]{animation:kids-chest-shake .52s ease-in-out}${css.slice(shakeStart, shakeEnd)}`
 const html = `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><title>ediSVG QA</title><style>${styles}</style><div id="root"></div><script type="module" src="/edisvg.js"></script></html>`
 const tone = Buffer.alloc(44 + 16000 * 2)
 tone.write('RIFF', 0)
@@ -319,7 +319,7 @@ try {
         }
       }
       if (mode === 'opened') {
-        await expect(page.getByRole('button', { name: /Abrir o baú/ })).toHaveCount(0)
+        await expect(page.getByRole('button', { name: /^Abrir: Baú/ })).toHaveCount(0)
         await expect(page.locator('#chest img')).toHaveAttribute(
           'src',
           /chestOpen\.[a-f0-9]+\.webp$/,
@@ -330,17 +330,17 @@ try {
         const authorized = page.waitForResponse((response) =>
           response.url().endsWith('/chest/claim'),
         )
-        await page.getByRole('button', { name: /Abrir o baú/ }).click()
+        await page.getByRole('button', { name: /^Abrir: Baú/ }).click()
         const claim = await authorized
         if (mode !== 'reduced') await expect(page.getByRole('dialog')).toHaveCount(0)
         if (mode === 'claim-error') {
-          await expect(page.getByRole('button', { name: /Abrir o baú/ })).toBeEnabled()
+          await expect(page.getByRole('button', { name: /^Abrir: Baú/ })).toBeEnabled()
           await expect(page.getByRole('dialog')).toHaveCount(0)
         } else if (mode === 'zero-award') {
           assert.equal((await claim.json()).xpAwarded, 0)
-          await expect(page.locator('#chest [data-trail-obstacle]')).toHaveAttribute(
-            'aria-label',
-            /aberto$/,
+          await expect(page.locator('#chest [data-chest-state]')).toHaveAttribute(
+            'data-chest-state',
+            'aberto',
           )
           await expect(page.locator('#chest img')).toHaveAttribute(
             'src',

@@ -1,0 +1,82 @@
+[
+  {
+    "course": "explorador",
+    "book": "cadernos-de-prova",
+    "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
+    "paginasPlanejadas": 19,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "explorador",
+    "book": "correcao-comentada",
+    "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\simulados\\correcao-comentada.docx",
+    "paginasPlanejadas": 33,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "construtor",
+    "book": "cadernos-de-prova",
+    "arquivo": "docs\\aulas-interativas\\construtor\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
+    "paginasPlanejadas": 32,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "construtor",
+    "book": "correcao-comentada",
+    "arquivo": "docs\\aulas-interativas\\construtor\\matematica-olimpica\\simulados\\correcao-comentada.docx",
+    "paginasPlanejadas": 58,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "inventor",
+    "book": "cadernos-de-prova",
+    "arquivo": "docs\\aulas-interativas\\inventor\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
+    "paginasPlanejadas": 32,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "inventor",
+    "book": "correcao-comentada",
+    "arquivo": "docs\\aulas-interativas\\inventor\\matematica-olimpica\\simulados\\correcao-comentada.docx",
+    "paginasPlanejadas": 54,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "arquiteto",
+    "book": "cadernos-de-prova",
+    "arquivo": "docs\\aulas-interativas\\arquiteto\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
+    "paginasPlanejadas": 51,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "arquiteto",
+    "book": "correcao-comentada",
+    "arquivo": "docs\\aulas-interativas\\arquiteto\\matematica-olimpica\\simulados\\correcao-comentada.docx",
+    "paginasPlanejadas": 90,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "visionario",
+    "book": "cadernos-de-prova",
+    "arquivo": "docs\\aulas-interativas\\visionario\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
+    "paginasPlanejadas": 51,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  },
+  {
+    "course": "visionario",
+    "book": "correcao-comentada",
+    "arquivo": "docs\\aulas-interativas\\visionario\\matematica-olimpica\\simulados\\correcao-comentada.docx",
+    "paginasPlanejadas": 87,
+    "rodapeReservadoMm": 26,
+    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
+  }
+]

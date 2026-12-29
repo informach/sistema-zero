@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um tabuleiro 5 vezes 5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1 vezes 2 sem cortar nem sobrepor? Apresente uma razão geral.

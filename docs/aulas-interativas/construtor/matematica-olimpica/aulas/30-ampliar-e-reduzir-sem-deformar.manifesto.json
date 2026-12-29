@@ -1,0 +1,202 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-30-ampliar-e-reduzir-sem-deformar",
+  "title": "Ampliar e reduzir sem deformar",
+  "blocks": [
+    {
+      "key": "video-30-ideia",
+      "plannedVideo": "Título: O dobro em todos os lados\n\nFala integral e direção visual no roteiro 30-ampliar-e-reduzir-sem-deformar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-30-ideia-1",
+      "plannedVideo": "Título: Reduzir com a mesma regra\n\nFala integral e direção visual no roteiro 30-ampliar-e-reduzir-sem-deformar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a mesma regra vale para todos os lados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Desenhe a casinha duas vezes maior. Ligue os pontos e feche a figura.",
+                "hints": [
+                  "Conte cada lado da casinha e dobre.",
+                  "O telhado também dobra: na largura e na altura."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "desenhar",
+                    "colunas": 13,
+                    "linhas": 9,
+                    "pede": "escala",
+                    "escala": [2, 1],
+                    "modelo": [[1, 7], [1, 5], [2, 4], [3, 5], [3, 7]],
+                    "exemplo": [[6, 7], [6, 3], [8, 1], [10, 3], [10, 7]]
+                  },
+                  "painel": {
+                    "titulo": "O dobro",
+                    "linhas": ["A casinha tem 2 de largura.", "A nova tem []."]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Que largura ficou a casinha nova?",
+                  "depois": {
+                    "pergunta": "E os cantos da casinha, mudaram?",
+                    "cartas": ["Sim, dobraram", "Não, continuam iguais", "Só os do telhado mudaram"]
+                  },
+                  "plano": ["Desenhar o dobro", "Conferir a medida", "Olhar os cantos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A casinha dobrou sem entortar.",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "outro": "Conte os espaços da parte de baixo da sua casinha."
+                    }
+                  ],
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Se os cantos abrissem, a casinha entortaria. Compare os dois desenhos.",
+                      "",
+                      "Compare a ponta dos dois telhados: a abertura é a mesma."
+                    ]
+                  },
+                  "explanation": "Isso! Os lados dobraram, e os cantos ficaram iguais. A forma é a mesma."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: se só um lado muda, a foto deforma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Uma destas fotos diminuiu sem deformar. Toque nela para medir.",
+                "hints": ["Divida a largura e a altura pelo mesmo número."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "fotos",
+                    "original": [6, 4],
+                    "fotos": [[4, 2], [3, 4], [3, 2], [6, 2]]
+                  },
+                  "painel": {
+                    "titulo": "A foto certa",
+                    "linhas": ["A primeira: 6 por 4", "Cada lado foi dividido por []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "De 6 por 4 a 3 por 2: cada lado foi dividido por quanto?",
+                  "plano": ["Achar a foto", "Dizer a regra"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Essa não deformou.",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "De 6 para 3 é a metade. E de 4 para 2?"
+                        }
+                      ],
+                      "outro": "6 dividido por quanto dá 3?"
+                    }
+                  ],
+                  "explanation": "Isso! 6 ÷ 2 = 3 e 4 ÷ 2 = 2. A mesma regra nas duas medidas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-30-conferir",
+      "plannedVideo": "Título: Olho no engano: somar em vez de multiplicar\n\nFala integral e direção visual no roteiro 30-ampliar-e-reduzir-sem-deformar.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O dobro em todos os lados",
+      "objective": "Ampliar e reduzir uma figura na malha usando a mesma regra em todos os lados e dizer por que ela não deformou, comparando os lados e os cantos.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Reduzir com a mesma regra",
+      "objective": "Ampliar e reduzir uma figura na malha usando a mesma regra em todos os lados e dizer por que ela não deformou, comparando os lados e os cantos.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ampliar e reduzir uma figura na malha usando a mesma regra em todos os lados e dizer por que ela não deformou, comparando os lados e os cantos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: somar em vez de multiplicar",
+      "objective": "Ampliar e reduzir uma figura na malha usando a mesma regra em todos os lados e dizer por que ela não deformou, comparando os lados e os cantos.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-conferir"]
+      }
+    }
+  ]
+}

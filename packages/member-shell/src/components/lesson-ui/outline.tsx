@@ -12,7 +12,11 @@ export function LessonOutlineContent({
   shareUrl,
   viewer,
 }: {
-  course: Pick<CourseDetailView, 'title' | 'slug' | 'progress' | 'myRating' | 'modules'>
+  course: Pick<
+    CourseDetailView,
+    'title' | 'slug' | 'progress' | 'myRating' | 'modules' | 'ratingState'
+  > &
+    Partial<Pick<CourseDetailView, 'coverImageUrl'>>
   courseHref: string
   currentLessonId: string
   shareUrl: string | null
@@ -31,7 +35,10 @@ export function LessonOutlineContent({
       <div className="px-5 pt-5 pb-3">
         <p className="sz-display text-lg leading-tight">{course.title}</p>
         <CourseRatingFlow
+          classificationPending={course.ratingState === 'classification_pending'}
           courseSlug={course.slug}
+          courseTitle={course.title}
+          courseCover={course.coverImageUrl ?? null}
           initialRating={course.myRating}
           shareUrl={shareUrl}
           viewer={viewer}

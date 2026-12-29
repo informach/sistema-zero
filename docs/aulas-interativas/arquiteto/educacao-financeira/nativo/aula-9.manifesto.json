@@ -1,0 +1,188 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-arquiteto",
+  "lessonSlug": "educacao-financeira-arquiteto-aula-9",
+  "title": "Conhecer a renda fixa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer as regras prefixada, pós-fixada e híbrida pelo que já se conhece no começo e explicar que renda fixa não quer dizer risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Por cento de uma taxa\n\nCalcular uma porcentagem do CDI como porcentagem de uma taxa e comparar, na mesma unidade e no mesmo período, com uma taxa prefixada por estimativa proporcional.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Três contratos de renda fixa combinam o rendimento de jeitos diferentes. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada contrato ao tipo de regra dele.",
+                "hints": [
+                  "Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
+                  "Com o CDI em 8%, quanto rende B? Compare com a taxa de A.",
+                  "Com os dados do quadro, qual contrato você ainda não consegue calcular?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "O que ainda não sabemos?",
+                  "titulo": "Três contratos",
+                  "consulta": "No mesmo período, A paga 9% combinados na contratação, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["C · índice e taxa", "A · 9%", "B · CDI"],
+                    "alvos": ["Prefixado", "Pós-fixado", "Híbrido"]
+                  },
+                  "respostas": [
+                    "O valor da taxa de A.",
+                    "O valor do CDI neste cenário.",
+                    "O resultado de C, pois falta o IPCA."
+                  ],
+                  "leituras": [
+                    "No mesmo período, A paga 9% combinados na contratação, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · índice e taxa, A · 9%, B · CDI.",
+                    "Opção 1. O valor da taxa de A. Opção 2. O valor do CDI neste cenário. Opção 3. O resultado de C, pois falta o IPCA."
+                  ],
+                  "previsao": {
+                    "pergunta": "Em qual contrato a taxa nominal já é conhecida desde o início?",
+                    "opcoes": ["C", "B", "A"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o CDI acumulado for 8%? Entre A e B, qual paga mais no período?",
+                    "opcoes": ["B", "A", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 2,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Com o CDI em 8%, quanto rende B? Compare com a taxa de A.",
+                  "ajuste": "Confira o quadro. Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
+                  "tente": "Com os dados do quadro, qual contrato você ainda não consegue calcular?",
+                  "explanation": "B rende 8% nesse cenário e A, 9%. Para calcular C precisamos do índice de preços. Renda fixa descreve uma regra e não elimina riscos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um contrato acompanha o CDI e outro tem taxa fixa. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue a taxa de A, a de B e a diferença entre elas.",
+                "hints": [
+                  "Comece pela taxa de referência do período e compare com a taxa fixa de B.",
+                  "Só o CDI mudou. Refaça A e veja se B se mexe.",
+                  "O que mudou entre os dois cenários, e qual contrato reagiu a essa mudança?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Qual conclusão resiste aos dois cenários?",
+                  "titulo": "Referência variável",
+                  "consulta": "Para um período, compare A a 90% do CDI com B a 10% prefixados. Use CDI de 12% e uma aproximação proporcional, sem tributos nem custos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["10%", "0,8", "10,8%", "1,2"],
+                    "alvos": ["Taxa de A", "Taxa de B", "Diferença em pontos percentuais"]
+                  },
+                  "respostas": [
+                    "A ordem de rendimento depende do CDI do período.",
+                    "A sempre rende 90% sobre o capital.",
+                    "B acompanha o IPCA."
+                  ],
+                  "leituras": [
+                    "Para um período, compare A a 90% do CDI com B a 10% prefixados. Use CDI de 12% e uma aproximação proporcional, sem tributos nem custos. Destinos. Taxa de A, Taxa de B, Diferença em pontos percentuais. Peças. 10%, 0,8, 10,8%, 1,2.",
+                    "Opção 1. A ordem de rendimento depende do CDI do período. Opção 2. A sempre rende 90% sobre o capital. Opção 3. B acompanha o IPCA."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quem rende mais na estimativa?",
+                    "opcoes": ["A", "B", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o CDI acumulado ficar em 10%?",
+                    "opcoes": ["A vence", "Empate", "B vence"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Só o CDI mudou. Refaça A e veja se B se mexe.",
+                  "ajuste": "Confira o quadro. Comece pela taxa de referência do período e compare com a taxa fixa de B.",
+                  "tente": "O que mudou entre os dois cenários, e qual contrato reagiu a essa mudança?",
+                  "explanation": "A passa de 10,8% para 9% e B mantém 10%. A estimativa proporcional ajuda a comparar. Um contrato real pode usar fatores diários e incluir custos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que fica combinado na renda fixa?",
+      "objective": "Reconhecer as regras prefixada, pós-fixada e híbrida pelo que já se conhece no começo e explicar que renda fixa não quer dizer risco zero.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Por cento de uma taxa",
+      "objective": "Calcular uma porcentagem do CDI como porcentagem de uma taxa e comparar, na mesma unidade e no mesmo período, com uma taxa prefixada por estimativa proporcional.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar regras de remuneração e determinar quando um índice altera a classificação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

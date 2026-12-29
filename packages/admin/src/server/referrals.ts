@@ -150,6 +150,18 @@ export function markConversionPaid(
   })
 }
 
+/** Private bonus statement: no family contact or financial credentials in this projection. */
+export function bonusReconciliation(
+  id: string,
+  action?: 'refresh' | 'review' | 'settle',
+  body?: unknown,
+): Promise<GatewayResponse<unknown>> {
+  return gatewayFetch(
+    `/referrals/admin/conversions/${encodeURIComponent(id)}/reconciliation${action ? `/${action}` : ''}`,
+    action ? { method: 'POST', body } : {},
+  )
+}
+
 /** Antecipa a garantia de uma conversão pendente (teste/exceção; o sweep promove em seguida). */
 export function matureConversionNow(id: string): Promise<GatewayResponse<{ ok: true }>> {
   return gatewayFetch(`/referrals/admin/conversions/${encodeURIComponent(id)}/mature-now`, {

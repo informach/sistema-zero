@@ -10,6 +10,7 @@ import {
   currentPythonRelease,
   providedPythonRelease,
 } from '../../core/tests/fixtures/python-provided-release'
+import { aiJson, aiSuccess } from './support/ai-service'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'builder-test-secret-at-least-32-characters'
@@ -60,7 +61,7 @@ async function fixture(provided = true, repair = false) {
     projectId: base.projectId,
     base,
     objective: 'Ajustar meta',
-    model: 'provider/model',
+    model: 'ai:studio-builder',
     phase: 'generating',
     version: 1,
     modelCalls: 1,
@@ -163,7 +164,9 @@ async function fixture(provided = true, repair = false) {
         if (action.operation === 'dispatch')
           return {
             status: 200,
-            body: { dispatch: { source: 'openrouter', apiKey: 'qa-test-key' } },
+            body: {
+              dispatch: { source: 'openrouter', apiKey: 'qa-synthetic-family-key-not-real' },
+            },
           }
         return { status: 200, body: { ok: true } }
       },
@@ -175,35 +178,31 @@ async function fixture(provided = true, repair = false) {
       async (_url: RequestInfo | URL, init?: RequestInit) => {
         events.push('model')
         const body = JSON.parse(String(init?.body))
+        expect(body.use).toBe('studio-builder')
         requests.push({
           system: body.messages[0].content,
           context: JSON.parse(body.messages[1].content),
         })
-        return Response.json({
-          id: 'gen-python-test',
-          usage: { cost: 0.000003 },
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  action: 'propose',
-                  summary: 'Ajustar meta',
-                  plan: ['Ajustar meta.'],
-                  inspections: [],
-                  edits: [
-                    {
-                      operation: 'replace',
-                      path: 'src/main.py',
-                      before: await studioProDigest(base.files['src/main.py']!),
-                      find: 'goal = 10',
-                      content: 'goal = 12',
-                    },
-                  ],
-                }),
-              },
-            },
-          ],
-        })
+        return aiJson(
+          aiSuccess(
+            JSON.stringify({
+              action: 'propose',
+              summary: 'Ajustar meta',
+              plan: ['Ajustar meta.'],
+              inspections: [],
+              edits: [
+                {
+                  operation: 'replace',
+                  path: 'src/main.py',
+                  before: await studioProDigest(base.files['src/main.py']!),
+                  find: 'goal = 10',
+                  content: 'goal = 12',
+                },
+              ],
+            }),
+            { generationId: 'gen-python-test', costUsd: 0.000003 },
+          ),
+        )
       },
       { preconnect: globalThis.fetch.preconnect },
     ),

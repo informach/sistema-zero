@@ -141,6 +141,7 @@ export type MemberActivityKind =
   | 'studio_submission'
   | 'pinta_submission'
   | 'molda_submission'
+  | 'pensa_submission'
 
 /**
  * Um item da linha do tempo de atividade do aluno (ficha admin). União achatada das

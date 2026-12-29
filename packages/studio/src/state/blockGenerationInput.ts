@@ -2,6 +2,7 @@ import { GENERATED_JS_HEADER, generateHTML, type ProjectGenerationInput } from '
 import type { HTMLShell, SZIRV2 } from '#ir'
 import { createBlankProjectSnapshot } from '../core/blankProject'
 import type { Project } from '../core/project'
+import { withInstalledPrimaryForCompanion } from '../official-extensions/multiplayer/composition'
 import { extractInlineAssetMetadata } from '../parsers/html'
 
 const TITLE_ELEMENT = /<title>[\s\S]*?<\/title>/i
@@ -67,7 +68,7 @@ export function blockGenerationInput(
       ir = { ...built, htmlShell: shell }
   }
   return {
-    ir,
+    ir: withInstalledPrimaryForCompanion(ir, project?.installedExtensions),
     projectName: project?.name ?? 'Projeto',
     jsHeader:
       force && project && !jsSource.startsWith(GENERATED_JS_HEADER)

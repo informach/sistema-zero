@@ -1,6 +1,6 @@
 import type { LearningAnswers } from './index'
 
-export const VIDEO_WATCH_THRESHOLD = 0.9
+export const VIDEO_WATCH_THRESHOLD = 0.95
 export interface VideoWatchCoverage {
   duration: number
   ranges: Array<[number, number]>

@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { LiveService } from '../../src/application/live/live.service'
 import { LivePublicationService } from '../../src/application/live/live-publication.service'
 import { LiveWorkspaceService } from '../../src/application/live/live-workspace.service'
+import { LiveConflictError } from '../../src/domain/live/live.errors'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
 import {
   createDbConnection,
@@ -14,6 +15,7 @@ import { purgeLiveAccount } from '../../src/infrastructure/persistence/drizzle/l
 import { DrizzleLiveWorkspaceRepository } from '../../src/infrastructure/persistence/drizzle/live-workspace.repository'
 import { accountDeletionFences } from '../../src/infrastructure/persistence/drizzle/schema'
 import { InMemoryLiveCourses } from '../fakes/live-in-memory'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 import { persistLiveCourse } from './live-course-rows'
 import { prepareTestDatabase } from './test-database'
 
@@ -84,6 +86,45 @@ describe.skipIf(!databaseUrl)('Oficinas no PostgreSQL real', () => {
       block,
     }
   }
+
+  test('turma de curso gravado marcado: a marcação é conferida de novo sob a trava do curso', async () => {
+    const repository = new DrizzleLiveRepository(connection.db)
+    const service = new LiveService(
+      repository,
+      () => new Date('2026-11-07T17:00:00Z'),
+      { assertOwnership: async () => ({ name: 'Criador' }) },
+      { mediaReady: true, courses },
+    )
+    const actor: LiveActor = { id: randomUUID(), accountId: randomUUID(), name: 'Ana', staff: true }
+    const { course, lessons } = courses.add({
+      lessons: 3,
+      modality: 'recorded',
+      liveCohortEligible: true,
+    })
+    const input = {
+      title: 'Turma do curso gravado',
+      timeZone: 'America/Sao_Paulo',
+      capacity: 4,
+      accessDays: 30,
+      teacherIds: [actor.id],
+      schedule: [
+        {
+          startsAt: '2026-11-07T17:00:00Z',
+          endsAt: '2026-11-07T18:00:00Z',
+          lessonId: lessons[2]!.id,
+        },
+      ],
+    }
+    const { cohort } = await service.createCohort(actor, course.id, input)
+    const [stored] = await connection.sql`
+      select document->>'courseSource' as source from members.live_cohorts where id = ${cohort.id}`
+    expect(stored?.source).toBe('recorded')
+    // A marcação saiu no banco depois da leitura do serviço: a gravação recusa.
+    await connection.sql`update members.courses set metadata = metadata - 'liveCohortEligible' where id = ${course.id}`
+    const refused = await service.createCohort(actor, course.id, input).catch((error) => error)
+    expect(refused).toBeInstanceOf(LiveConflictError)
+    expect(String(refused.message)).toContain('não pode mais ter turma')
+  }, 30_000)
 
   test('SQL filters owned cohorts before cursor pagination, excluding unrelated drafts', async () => {
     // The fourth cohort is open, but its live course is still a draft: not discovery.
@@ -239,7 +280,7 @@ describe.skipIf(!databaseUrl)('Oficinas no PostgreSQL real', () => {
   })
 
   test('posição de replay persiste por perfil, aula e versão; nova instância recupera o dado', async () => {
-    const { service, actor, cohort, session } = await setup(2)
+    const { service, actor, cohort, session, repository } = await setup(2)
     const child: LiveActor = {
       id: randomUUID(),
       accountId: randomUUID(),
@@ -253,6 +294,11 @@ describe.skipIf(!databaseUrl)('Oficinas no PostgreSQL real', () => {
         learnerId: learner.id,
         learnerName: learner.name,
       })
+    await syntheticRecordingAdmission(
+      repository,
+      session.occurrenceId,
+      new Date('2026-11-07T17:00:00Z'),
+    )
     const recording = await service.setRecordingState(session.occurrenceId, {
       state: 'review',
       storageKey: `live/recordings/${session.occurrenceId}/replay.webm`,

@@ -1,0 +1,147 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-08-comprimento",
+  "title": "Comparar com o mesmo começo",
+  "blocks": [
+    {
+      "key": "video-8-ideia",
+      "plannedVideo": "Título: Começar na mesma linha\n\nFala integral e direção visual no roteiro 08-comprimento.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-8-exemplo",
+      "plannedVideo": "Título: Medir com blocos iguais\n\nFala integral e direção visual no roteiro 08-comprimento.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: para comparar, as duas começam na mesma linha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encoste as duas fitas na linha de partida.",
+                "hints": [
+                  "Arraste cada fita até encostar na linha. Depois compare as pontas.",
+                  "Com o mesmo começo, a mais comprida vai mais longe."
+                ],
+                "config": {
+                  "mechanic": "aula_fitas",
+                  "momento": 1,
+                  "fitas": [
+                    {
+                      "tamanho": 6,
+                      "inicio": 1,
+                      "cor": "verde"
+                    },
+                    {
+                      "tamanho": 4,
+                      "inicio": 6,
+                      "cor": "rosa"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_fitas",
+                  "maisComprida": 0,
+                  "explanation": "Isso! Com o mesmo começo, a fita de seis blocos vai mais longe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: blocos iguais, um do lado do outro, sem espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Meça as fitas: ponha blocos debaixo de cada uma.",
+                "hints": [
+                  "Ponha blocos debaixo de cada fita, sem deixar espaço.",
+                  "Depois conte só os blocos que passam da primeira fita."
+                ],
+                "config": {
+                  "mechanic": "aula_fitas",
+                  "momento": 2,
+                  "fitas": [
+                    {
+                      "tamanho": 5,
+                      "inicio": 0,
+                      "cor": "rosa"
+                    },
+                    {
+                      "tamanho": 7,
+                      "inicio": 0,
+                      "cor": "verde"
+                    }
+                  ],
+                  "cartas": [1, 2, 3, 7]
+                },
+                "solution": {
+                  "mechanic": "aula_fitas",
+                  "diferenca": 2,
+                  "explanation": "Dois blocos a mais! Medimos com o mesmo começo. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Começar na mesma linha",
+      "objective": "Comparar comprimentos com o mesmo começo e medir com blocos iguais.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Medir com blocos iguais",
+      "objective": "Comparar comprimentos com o mesmo começo e medir com blocos iguais.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar comprimentos com o mesmo começo e medir com blocos iguais.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

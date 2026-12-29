@@ -1,0 +1,131 @@
+{
+  "status": "frozen_for_root_review",
+  "scope": "U2: intenção aceita de objetos numerados livres Pinta/Molda, sem worker/DI/rotas/BFF/R2",
+  "newFiles": [
+    "packages/core/src/creations/numbered-intent.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/numbered-creation-intent.schema.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/numbered-creation-intent.ts",
+    "packages/members/tests/support/numbered-creation-intent-fixture.ts",
+    "packages/members/tests/db/numbered-creation-intent.test.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0228_rich_juggernaut.sql",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0228_snapshot.json"
+  ],
+  "partialOnly": [
+    "packages/core/package.json",
+    "packages/core/src/account-removal/peer-destination.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/schema.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-creations.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/adult-removal-creation-inventory.ts",
+    "packages/members/src/domain/ports/creations-repository.port.ts",
+    "packages/members/src/domain/ports/learning-creations-repository.port.ts",
+    "packages/members/src/application/creations/native-free-creations.service.ts",
+    "packages/members/src/application/creations/creation-application-rules.ts",
+    "packages/members/tests/db/native-free-creations-application.test.ts",
+    "packages/members/tests/db/learning-canonical-creations.test.ts",
+    "packages/members/tests/db/canonical-creations-budget.test.ts",
+    "packages/members/tests/db/canonical-retirement-promotion-fence.test.ts",
+    "packages/members/tests/db/adult-removal-native-inventory.test.ts",
+    "packages/auth/tests/proposta/p1-02-native-free-creations.test.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json"
+  ],
+  "migrationProof": {
+    "prefixFilesUnchanged": true,
+    "journalPrefixExact": true,
+    "onlyAddedTable": "members.numbered_creation_intents",
+    "migration": "0228_rich_juggernaut.sql"
+  },
+  "verification": {
+    "newSql": {
+      "pass": 10,
+      "asserts": 44,
+      "log": ".tmp/numbered-intent-sql-green.log"
+    },
+    "regressions": {
+      "pass": 21,
+      "asserts": 129,
+      "logs": [
+        ".tmp/numbered-regression-native-free-creations-application.log",
+        ".tmp/numbered-regression-learning-canonical-creations.log",
+        ".tmp/numbered-regression-canonical-creations-budget.log",
+        ".tmp/numbered-regression-canonical-retirement-promotion-fence.log",
+        ".tmp/numbered-regression-adult-removal-native-inventory.log"
+      ]
+    },
+    "actualAuthHttpAndMembersSql": {
+      "pass": 1,
+      "asserts": 11,
+      "log": ".tmp/numbered-intent-auth-actual.log"
+    },
+    "redGreenAckDivergence": {
+      "red": "0pass/1fail, prova jsonSha256 alterada recebia sucesso sem comparação proofHash",
+      "green": "1pass/4asserts",
+      "logs": [
+        ".tmp/numbered-intent-ack-proof-red.log",
+        ".tmp/numbered-intent-ack-proof-green.log"
+      ],
+      "exactRestoration": {
+        "file": "packages\\members\\src\\infrastructure\\persistence\\drizzle\\creations.repository.ts",
+        "beforeSha256": "f2fbcb8cdae93f0d4eb7300c966f612744365e74bc2c96d421138032a74d6069",
+        "afterSha256": "f2fbcb8cdae93f0d4eb7300c966f612744365e74bc2c96d421138032a74d6069",
+        "exactRestoration": true
+      }
+    },
+    "biomeFiles": 19,
+    "localTypesBuildBrowserOrGlobalSuites": false,
+    "allSqlGuidDatabasesClosed": true,
+    "activeProcesses": false
+  },
+  "contract": {
+    "acceptance": "NumberedCreationAcceptanceSchema",
+    "ticket": "NumberedCreationTicketSchema",
+    "privateProof": "NumberedCreationProofSchema",
+    "lookup": "NativeFreeCreationsService.numberedIntent(actor,{tool,catalogAudience,itemId,operationId})",
+    "states": [
+      "pending",
+      "expired",
+      "superseded",
+      "committed"
+    ],
+    "confirmation": "NativeFreeCreationsService.confirm actor atual + numberedProof; ACK antes do TTL, válido mesmo após revisão posterior",
+    "durationSeconds": 600,
+    "hashes": "request/ticket/proof/ack versionados pelo protocolo; gzip separado do hash JSON e fingerprint",
+    "generation": "Auth UTC6 factual + FK222, sem SID/JWT durável"
+  },
+  "limitations": [
+    "Não ativado em DI/HTTP/BFF/R2; Root integra apenas prova privada emitida por BFF autenticado, nunca raw browser.",
+    "Os hashes dos testes SQL/actual são fixtures declaradas: não qualificam codecs/bytes R2 de 40MB.",
+    "Sem worker, lease ou persistência intermediária verified. BFF repete verificação após interrupção; ticket e ACK são duráveis.",
+    "Recuperação do aceite após perda de licença usa lookup read_own; tentativa de reserva nova continua exigindo licença atual.",
+    "Histórico/classificação e cópia de obras não foram implementados nesta unidade.",
+    "Metadados privados de trabalho (nome/kind/datas/hashes, e miniatura no ACK) são requires_resolution em V4; não tombstone anônimo.",
+    "Sem mudanças Auth produtivas. Só fixture/probe Auth adaptado ao contrato estrito.",
+    "Retenção/limpeza da nova tabela não automatizadas: inventário adulto por namespace e sujeito, filhoUUIDigual preservado."
+  ],
+  "sha256": {
+    "packages/core/src/creations/numbered-intent.ts": "35634d44308f36caf1a432d9ccf7c751fb69c20681498f532087aee2b66073b2",
+    "packages/members/src/infrastructure/persistence/drizzle/numbered-creation-intent.schema.ts": "6db9e820608886a83fc0b7ff726bd7ddb65f35eb488b6d5bdc14122963320966",
+    "packages/members/src/infrastructure/persistence/drizzle/numbered-creation-intent.ts": "118ba36e4dd5d89d5f3eff99f1f419f4b2bd94c7a73cceec41e032f183a46de8",
+    "packages/members/tests/support/numbered-creation-intent-fixture.ts": "383873f11cf2dd54bed77b582290dc1dc4b48cb7fefdae43ffebd8fbcc81d1af",
+    "packages/members/tests/db/numbered-creation-intent.test.ts": "db52093a4b27ed612fd8b379cfdc6e69c1f9e63b7b3ca55db851f2b38dadb060",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0228_rich_juggernaut.sql": "73754dc168d9b3330f42a95003e915800cb0b2231b43766c416a81d22c7214cd",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0228_snapshot.json": "6a403c43e459e61bd269115e7896f0a840b5767bf4c3ef76cd49bafcd1f3e1ba",
+    "packages/core/package.json": "2228b97e3981c7c27760d4764cef60cdc444c0fd509a6520ae70158d37f0f7be",
+    "packages/core/src/account-removal/peer-destination.ts": "f0dd3c52118306dee56e04fa8a9b6172a6f1ed14ca2260369d7d531fb1a39b85",
+    "packages/members/src/infrastructure/persistence/drizzle/schema.ts": "1e13cba09037b85d2bd1a0720caae71c1ea880311d46513b2aef25186f7ca18e",
+    "packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts": "f2fbcb8cdae93f0d4eb7300c966f612744365e74bc2c96d421138032a74d6069",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-creations.repository.ts": "4472b46a223fc2c0f79789e9dbca6653dbc920322c5d78c5f8cb5eff645be939",
+    "packages/members/src/infrastructure/persistence/drizzle/adult-removal-creation-inventory.ts": "443b14fa09fda430929ff6e56879cfb88483b03706ec4c01cd9fdceb233d62cf",
+    "packages/members/src/domain/ports/creations-repository.port.ts": "ccf723f65b6f535322579c745f00bd3a4c653dd3a418e57c7c7fd331417a6318",
+    "packages/members/src/domain/ports/learning-creations-repository.port.ts": "a27a316ecd9eb7c9fc6278f36e788cce550bd347c66823f4d0291a024ccd0095",
+    "packages/members/src/application/creations/native-free-creations.service.ts": "b382631f28964bc351088c4131b78f35e27867ce2183a4d16ff02d1de10a7b43",
+    "packages/members/src/application/creations/creation-application-rules.ts": "6170b7c9da1dfc556ceff9362afa8fa09ec9578c149d524259883221d3c8004c",
+    "packages/members/tests/db/native-free-creations-application.test.ts": "d1343f76a6e422f5ee6068897340cca5dec29a0742f6eb8fcab645af428693cb",
+    "packages/members/tests/db/learning-canonical-creations.test.ts": "c58e75bac5f653344891297392084c34b30fe4a75bc3017c06d67f69f98e3486",
+    "packages/members/tests/db/canonical-creations-budget.test.ts": "ba7e7566b08039832edd5c1127008437fac02864a5b98e243f2f5259cfc51658",
+    "packages/members/tests/db/canonical-retirement-promotion-fence.test.ts": "ae7c1ed31668130115354907341e7310f406cf0af9dbb5bfb7154fe54efada79",
+    "packages/members/tests/db/adult-removal-native-inventory.test.ts": "33df7e3895da8c774d09d0c3572509bd6859f72f4a28adb2b8a9811edb1a28f4",
+    "packages/auth/tests/proposta/p1-02-native-free-creations.test.ts": "2b3ed25096cc066d536233f94d6fdb2c413801d8a6ecfaac7b9bef6223cc532c",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json": "52147ce204b2c0b749ec567c642e9a1fbdedea8898ab5b586fcd5c74bb00678c"
+  }
+}

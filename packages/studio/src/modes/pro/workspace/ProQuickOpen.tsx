@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react'
-import { cn, IconFile, Modal } from '#ui'
+import { Modal } from '#ui'
+import { LadrilhoDoArquivo } from '../../../components/code/LadrilhoDoArquivo'
 import { proFileBaseName, proFileKind } from '../../../components/code/proFileKinds'
 import type { ProjectTree } from '../../../core/proProject'
 import { useT } from '../../../studio/i18n'
@@ -92,12 +93,7 @@ export function ProQuickOpen({
               onClick={() => choose(path)}
               className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 py-1 text-left aria-selected:bg-sz-accent/15 hover:bg-sz-bg"
             >
-              <span
-                aria-hidden="true"
-                className={cn('sz-pro-tile sz-pro-tile--sm', `sz-pro-tile--${kind.tone}`)}
-              >
-                {kind.short || <IconFile />}
-              </span>
+              <LadrilhoDoArquivo menor kind={kind} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-bold">{proFileBaseName(path)}</span>
                 <span className="block truncate font-mono text-xs text-sz-fg-soft">{path}</span>

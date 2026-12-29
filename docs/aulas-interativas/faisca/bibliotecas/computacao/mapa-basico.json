@@ -1,0 +1,60 @@
+{
+  "biblioteca": "computacao-faisca-basico",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-faisca-basico-farol",
+      "titulo": "Acenda o farol",
+      "ilha": 1,
+      "desafio": false,
+      "bncc": ["EI03CO02", "EI03CO03", "EI03CO04"],
+      "rodadas": ["Descobrir o que falta", "Montar o plano", "Trocar uma peça"]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-faisca-basico-mesa",
+      "titulo": "Prepare a mesa",
+      "ilha": 1,
+      "desafio": false,
+      "bncc": ["EF01CO02"],
+      "rodadas": ["Começar a mesa", "Continuar de onde parou", "Seguir outro plano"]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-faisca-basico-guardar",
+      "titulo": "Onde guardar?",
+      "ilha": 2,
+      "desafio": false,
+      "bncc": ["EF01CO01"],
+      "rodadas": ["Olhar a forma", "Pensar no uso", "Guardar outra peça"]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-faisca-basico-ligado",
+      "titulo": "Está ligado?",
+      "ilha": 2,
+      "desafio": false,
+      "bncc": ["EI03CO07"],
+      "rodadas": ["Achar o aparelho", "Ligar o rádio", "Mudar duas coisas"]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-faisca-basico-mostrar",
+      "titulo": "Posso mostrar?",
+      "ilha": 3,
+      "desafio": false,
+      "bncc": ["EI03CO10"],
+      "rodadas": ["Pedir ajuda", "Perguntar primeiro", "Respeitar a resposta"]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-faisca-basico-festa",
+      "titulo": "A festa do farol",
+      "ilha": 3,
+      "desafio": true,
+      "bncc": ["EF01CO02", "EI03CO07", "EI03CO10"],
+      "rodadas": ["Preparar a festa", "Acertar a música", "Escolher a lembrança"]
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "mode": "read-only",
+  "selectionRef": "proposal-mp12-20261203-staging-v1",
+  "observedAt": "2026-12-03T08:35:52.732Z",
+  "offers": [
+    {
+      "offerId": "d71dc4af-0bce-4d2e-bd4f-74cf953a32a4",
+      "productId": "cb426b7d-6555-43c5-978a-4e6d549020b5",
+      "status": "active",
+      "pricingMode": "subscription",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "52684ec64fea9a9c478636c039f86b7640a73e40ece9fb2b268704f042c3db51",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": true
+      },
+      "requiresPrimaryReview": true,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "f48054ac-8e52-4fe2-8f8f-bbf30d13eefa",
+      "productId": "cb426b7d-6555-43c5-978a-4e6d549020b5",
+      "status": "active",
+      "pricingMode": "subscription",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "9d6b75fb778d77578c692813b46ed8cf3cfa532465928e9041b3187c2c267de7",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": true
+      },
+      "requiresPrimaryReview": true,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "f5e1f4c3-4cb4-4edf-b55c-0f8c0ef5f2ba",
+      "productId": "633e4d1f-0dfe-4bcc-a21b-67f687d0e99f",
+      "status": "active",
+      "pricingMode": "subscription",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "46c08c677417cff18fa9c2f7ce1911b624f55f2051cd08c82aeb73983bb3864d",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": true
+      },
+      "requiresPrimaryReview": true,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "fc7899c7-46b0-43e3-893d-f8d99608c62a",
+      "productId": "633e4d1f-0dfe-4bcc-a21b-67f687d0e99f",
+      "status": "active",
+      "pricingMode": "subscription",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "55f5232dff4eb47c1562cd039b6a0b852d2db386657afbfba28d31f4911ae1d1",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": true
+      },
+      "requiresPrimaryReview": true,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "3e2147ad-a410-40e6-af76-701ab38700a8",
+      "productId": "59c7bb01-506c-4660-a8cd-69c170fa99fd",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "c04f13f218b3f3dda9c80e5ce598b810996d03b1a27321ed7026545e06e0881c",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "f170a741-1048-4cdd-9f97-d0f89c5b13c0",
+      "productId": "59c7bb01-506c-4660-a8cd-69c170fa99fd",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "369ae3031c9446f399a68e9db57b2db272e81eb28f90d2a1ea9e404a71a507a1",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "40a7a00b-5ef9-49a2-a12f-46cdba7c53c5",
+      "productId": "49b43f5b-5fbd-484d-a0dc-797f3c33d3b6",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "1f997eeff9f2c8fd41558225cf859ca873c23065927e0b606ce5a1b459f617c0",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "2b2bd142-2fa0-4435-b136-46abe3c363a2",
+      "productId": "49b43f5b-5fbd-484d-a0dc-797f3c33d3b6",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "f5d2f95890f208065345b43179c0842d92a4dd2ed92c7f24ba091de24d13af40",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "e0eee52a-1155-46e1-b437-294b0aad3540",
+      "productId": "de7a2383-9b49-4480-91b4-3f09615451ca",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "0ddb9ba8fac5db43da1e677b33a50dfd3b8d786a0e0a75427d5f791659ed791b",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "3382c2fd-66a5-495c-abaf-2a75b75b893f",
+      "productId": "37bb4388-c9f4-41ba-9aa7-9748bb4cb89f",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "648bcae10cd866bff04db6238edf3ce4bd2e57eedd4cf522ba3d2ccb734a679b",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "770001ae-fa18-4fbb-9444-a5a45bbe4f8a",
+      "productId": "d4396538-d754-4757-a5dd-f74c9b5f8586",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "8a26698a5e00da1618f2aa1c31c97626080842ceb5c75ac5ef81fe3f3f6e0abd",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "529924a1-f86f-45c5-9efa-576528795f8e",
+      "productId": "9213d30e-4234-4ea1-a0fb-ef643b713eb7",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "7ae21428228073819bcbaa9b68446e3581eddba356fe6443d3c3980df9f5ba3f",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "6613b4c3-00a2-4673-83f1-ed69d2df5e3d",
+      "productId": "9abb8e27-cd1a-45ce-bf3c-1889a9cb4e3d",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "2d71039ce48ff3fc4a178135fa473db8514742fb1e14ac30009c146566e60e24",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "b8fa30a5-912e-4ff8-a557-d2f29c338c22",
+      "productId": "d1222226-0cc7-4d1e-85f0-21163bca500e",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "1eded8c265247cbd09ba61d379f28ee23f54488460871dc882e67614c7bb0fdd",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "e835e7a8-9829-4ce5-9a6b-97e855967899",
+      "productId": "26e2b4a8-7cb6-4b22-bd5f-8bc034ec2b8c",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "ef2a65efa65d567e70b31cfe2baffb2e386ad65d4d3c8c75f1bfc29d7b08a487",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": false,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "d8973464-5632-4b91-9fef-508d6b12f5a8",
+      "productId": "26e2b4a8-7cb6-4b22-bd5f-8bc034ec2b8c",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "56e2e6f3e1444f5b8f21c02b40812579a92a8b0d0ba6b68c0ba2369b40586a60",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": false,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    },
+    {
+      "offerId": "5447734f-d36a-4428-88bd-a4448dd3ebea",
+      "productId": "61d3a682-f154-40e9-b686-e8c1246007dd",
+      "status": "active",
+      "pricingMode": "one_time",
+      "currentOfferBenefit": null,
+      "currentProductBenefit": null,
+      "observedHash": "dd15a4020a225d4a099c03acac67bc4aaeacae5d1e41cdf1fb5bd037de860472",
+      "proposedOfferBenefit": {
+        "version": 1,
+        "singlePlayer": false,
+        "multiplayer": false
+      },
+      "requiresPrimaryReview": false,
+      "decision": "pending-commercial-review"
+    }
+  ],
+  "institutionEntitlements": [],
+  "activation": "not-applied",
+  "legacyMapVersion": 1
+}

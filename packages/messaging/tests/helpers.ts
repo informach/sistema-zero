@@ -7,6 +7,7 @@ import {
   UpdateInstanceService,
 } from '../src/application/instances/instance-admin.service'
 import { ListMessagesService } from '../src/application/list-messages/list-messages.service'
+import type { AcceptParentReportService } from '../src/application/parent-report/accept-parent-report.service'
 import { SendMessageService } from '../src/application/send-message/send-message.service'
 import {
   CreateSenderService,
@@ -34,6 +35,7 @@ import {
 } from './fakes/in-memory'
 
 export interface BuildAppOptions {
+  parentReports?: AcceptParentReportService
   requireAdmin?: boolean
   internalToken?: string
   sendgridPublicKey?: string
@@ -84,6 +86,7 @@ export function buildApp(opts: BuildAppOptions = {}) {
       whatsappSending: 0,
       whatsappOldestDueAgeSeconds: null,
     }),
+    parentReports: opts.parentReports,
     sendMessage: new SendMessageService(
       templates,
       messages,

@@ -4,8 +4,6 @@ import { type ArtSlotFiller, artSlotFillers } from '../../../domain/course/art-s
 import type {
   Course,
   CourseAudience,
-  CourseLevel,
-  CourseTrack,
   Lesson,
   LessonAttachment,
   LessonBlock,
@@ -15,11 +13,13 @@ import type {
 } from '../../../domain/course/course'
 import { ACCESSIBLE_COURSE_STATUSES } from '../../../domain/course/course'
 import type { CertificateBlock } from '../../../domain/course/lesson-block'
+import type { AdultJourneyReading } from '../../../domain/learning/course-enrollment'
 import type { CourseRepository } from '../../../domain/ports/course-repository.port'
 import { listArtSlotBlocks } from './art-slots.repository'
 import type { Database } from './db'
 import { lessonContentAvailable } from './lesson-availability'
 import { memberStudioContentProjection } from './member-studio-content-projection'
+import { publishedLessonPredicate } from './published-lesson-predicate'
 import {
   courses,
   lessonAttachments,
@@ -39,7 +39,10 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     title: row.title,
     subtitle: row.subtitle,
     description: row.description,
+    trailBadge: row.trailBadge,
     coverImageUrl: row.coverImageUrl,
+    presenterName: row.presenterName ?? null,
+    presenterPhotoUrl: row.presenterPhotoUrl ?? null,
     status: row.status,
     audience: row.audience,
     sequentialLock: row.sequentialLock,
@@ -47,11 +50,15 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     workloadHours: row.workloadHours,
     modality: row.modality,
     learner: row.learner,
+    // Jornada única (J4c): a distribuição decide onde o curso vale.
+    origin: row.origin,
+    destination: row.destination ?? null,
     level: row.level,
     track: row.track,
-    careerSlot: row.careerSlot,
-    journeyRole: row.journeyRole,
     metadata: row.metadata ?? null,
+    publishedAt: row.publishedAt ?? null,
+    ageBand: row.ageBand ?? null,
+    allAges: row.allAges,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }
@@ -105,9 +112,15 @@ function toAttachment(row: typeof lessonAttachments.$inferSelect): LessonAttachm
   }
 }
 
+/** Jornada única (J5/J7): há uma conversão do histórico aplicada (os adultos estão no canônico). */
+const adultJourneyConverted = sql`exists (
+  select 1 from members.journey_history_conversion_runs r where r.state = 'applied'
+)`
+
 export class DrizzleCourseRepository implements CourseRepository {
   constructor(
     private readonly db: Database | Parameters<Parameters<Database['transaction']>[0]>[0],
+    private readonly beforeSql: () => Promise<void> = async () => {},
   ) {}
 
   async listMaterialLessonIds(courseId: string): Promise<string[]> {
@@ -167,11 +180,13 @@ export class DrizzleCourseRepository implements CourseRepository {
   }
 
   async findCourseBySlug(slug: string): Promise<Course | null> {
+    await this.beforeSql()
     const [row] = await this.db.select().from(courses).where(eq(courses.slug, slug)).limit(1)
     return row ? toCourse(row) : null
   }
 
   async findCourseById(id: string): Promise<Course | null> {
+    await this.beforeSql()
     const [row] = await this.db.select().from(courses).where(eq(courses.id, id)).limit(1)
     return row ? toCourse(row) : null
   }
@@ -199,6 +214,7 @@ export class DrizzleCourseRepository implements CourseRepository {
     learner: CourseLearner = 'child',
   ): Promise<Course[]> {
     if (slugs.length === 0) return []
+    await this.beforeSql()
     const rows = await this.db
       .select()
       .from(courses)
@@ -225,21 +241,43 @@ export class DrizzleCourseRepository implements CourseRepository {
 
   async findCoursesByIds(ids: string[]): Promise<Course[]> {
     if (ids.length === 0) return []
+    await this.beforeSql()
     const rows = await this.db.select().from(courses).where(inArray(courses.id, ids))
     return rows.map(toCourse)
+  }
+
+  async adultJourneyReading(): Promise<AdultJourneyReading> {
+    await this.beforeSql()
+    const [state] = await this.db.execute<{ converted: boolean }>(
+      sql`select ${adultJourneyConverted} as converted`,
+    )
+    if (!state?.converted) return { converted: false, aliases: new Map() }
+    const rows = await this.db.execute<{ copy: string; canonical: string }>(sql`
+      select legacy.slug as copy, canonical.slug as canonical
+      from members.course_equivalences e
+      join members.courses legacy on legacy.id = e.legacy_course_id
+      join members.courses canonical on canonical.id = e.canonical_course_id
+      where legacy.origin = 'journey_copy' and canonical.origin = 'shared_journey'`)
+    return { converted: true, aliases: new Map(rows.map((row) => [row.copy, row.canonical])) }
   }
 
   async listPublishedCourses(
     audience: CourseAudience,
     learner: CourseLearner = 'child',
   ): Promise<Course[]> {
+    await this.beforeSql()
     const rows = await this.db
       .select()
       .from(courses)
       .where(
         and(
           eq(courses.status, 'published'),
-          eq(courses.audience, audience),
+          // Jornada única (J7): depois da conversão do histórico, a vitrine adulta lê o curso
+          // canônico da Jornada no lugar da cópia antiga `-adulto`.
+          audience === 'adult'
+            ? sql`((${courses.audience} = 'adult' and not (${courses.origin} = 'journey_copy' and ${adultJourneyConverted}))
+                or (${courses.origin} = 'shared_journey' and ${adultJourneyConverted}))`
+            : eq(courses.audience, audience),
           // Curso ao vivo só existe em Oficinas: fora do catálogo e da chave-mestra.
           eq(courses.modality, 'recorded'),
           // Curso para pais só existe em "Cursos para pais": fora das vitrines da criança.
@@ -250,30 +288,6 @@ export class DrizzleCourseRepository implements CourseRepository {
       // decisão da usuária 13/07. A→Z virou opção do seletor no front.
       .orderBy(asc(courses.createdAt))
     return rows.map(toCourse)
-  }
-
-  async hasPublishedFoundationCourse(
-    audience: CourseAudience,
-    level: CourseLevel,
-    track: CourseTrack,
-  ): Promise<boolean> {
-    // Índice `courses_career_slot_uq (audience, level, track, career_slot)` cobre
-    // este lookup — `limit 1` só confere existência.
-    const [row] = await this.db
-      .select({ id: courses.id })
-      .from(courses)
-      .where(
-        and(
-          eq(courses.status, 'published'),
-          eq(courses.audience, audience),
-          eq(courses.level, level),
-          eq(courses.track, track),
-          eq(courses.careerSlot, 1),
-          eq(courses.modality, 'recorded'),
-        ),
-      )
-      .limit(1)
-    return row !== undefined
   }
 
   async findOutline(
@@ -316,14 +330,18 @@ export class DrizzleCourseRepository implements CourseRepository {
           eq(lessons.isPublished, true),
         )
       : and(inArray(lessons.courseId, courseIds), isNull(lessons.archivedAt))
-    const [mods, less] = await Promise.all([
-      this.db
-        .select()
-        .from(modules)
-        .where(and(inArray(modules.courseId, courseIds), isNull(modules.archivedAt)))
-        .orderBy(asc(modules.sortOrder)),
-      this.db.select().from(lessons).where(lessonWhere).orderBy(asc(lessons.sortOrder)),
-    ])
+    await this.beforeSql()
+    const mods = await this.db
+      .select()
+      .from(modules)
+      .where(and(inArray(modules.courseId, courseIds), isNull(modules.archivedAt)))
+      .orderBy(asc(modules.sortOrder))
+    await this.beforeSql()
+    const less = await this.db
+      .select()
+      .from(lessons)
+      .where(lessonWhere)
+      .orderBy(asc(lessons.sortOrder))
     // Aulas por módulo (a ordenação global por sortOrder preserva a relativa por módulo).
     const lessonsByModule = new Map<string, Lesson[]>()
     for (const l of less) {
@@ -424,7 +442,7 @@ export class DrizzleCourseRepository implements CourseRepository {
     lessonId: string,
     chain: string,
     kind: 'studio' | 'pinta',
-    owner?: { userId: string; accountId: string },
+    owner?: { userId: string; accountId: string | null },
   ): Promise<{ blockId: string; lessonId: string } | null> {
     // Posição da aula atual no curso: (module.sortOrder, lesson.sortOrder).
     const [cur] = await this.db
@@ -495,18 +513,12 @@ export class DrizzleCourseRepository implements CourseRepository {
 
   async countPublishedLessonsByCourseIds(courseIds: string[]): Promise<Map<string, number>> {
     if (courseIds.length === 0) return new Map()
+    await this.beforeSql()
     const rows = await this.db
       .select({ courseId: lessons.courseId, c: count() })
       .from(lessons)
       .innerJoin(modules, eq(modules.id, lessons.moduleId))
-      .where(
-        and(
-          inArray(lessons.courseId, courseIds),
-          isNull(lessons.archivedAt),
-          isNull(modules.archivedAt),
-          eq(lessons.isPublished, true),
-        ),
-      )
+      .where(and(inArray(lessons.courseId, courseIds), publishedLessonPredicate()))
       .groupBy(lessons.courseId)
     return new Map(rows.map((r) => [r.courseId, r.c]))
   }

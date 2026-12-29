@@ -1,4 +1,5 @@
 import { signatureCredentialLines } from '@sistemazero/core/course/certificate'
+import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type {
   LessonRequirement,
@@ -22,7 +23,6 @@ import { toMemberFacingQuizContent } from '../../domain/course/quiz'
 import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { COIN_VALUES } from '../../domain/gamification/coins'
 import { XP_VALUES } from '../../domain/gamification/gamification'
-import type { StudentLevel, StudentLevelSlug } from '../../domain/gamification/levels'
 import type { AwardResult } from '../../domain/ports/gamification-repository.port'
 import type { CourseProgress } from '../../domain/progress/progress'
 import type { CourseFeedbackAnswers, CourseRating } from '../../domain/rating/course-rating'
@@ -106,20 +106,35 @@ export interface CertificateView {
   serial: string
   studentName: string
   courseTitle: string
+  /**
+   * O curso (revisão da A3 do Escola): o `courseRef` é o slug guardado na emissão e pode não ser
+   * mais o do curso; quem procura o certificado de um curso compara pelo id.
+   */
+  courseId: string
   courseRef: string
   completedAt: string
   issuedAt: string
   revokedAt: string | null
   /** Carga horária em horas inteiras (a da emissão ou, nos antigos, a do curso). */
   workloadHours: number | null
+  /**
+   * Quem apresenta o curso e as aulas no ar dele HOJE (Mesa da família, lote 4: a lista de
+   * certificados do Família). Só na lista do próprio aluno; `null` = curso sem quem apresenta ou
+   * que saiu do catálogo.
+   */
+  presenterName?: string | null
+  lessonCount?: number | null
 }
 
-export function toCertificateView(record: CertificateRecord): CertificateView {
+export function toCertificateView(
+  record: Omit<CertificateRecord, 'userId' | 'accountId'>,
+): CertificateView {
   return {
     id: record.id,
     serial: record.serial,
     studentName: record.studentName,
     courseTitle: record.courseTitle,
+    courseId: record.courseId,
     courseRef: record.courseRef,
     completedAt: record.completedAt.toISOString(),
     issuedAt: record.issuedAt.toISOString(),
@@ -226,9 +241,33 @@ export interface LessonCompleteView extends CourseProgressView {
 
 /** Perfil de gamificação do aluno (widgets/perfil — `GET /members/gamification/me`). */
 export interface GamificationMeView {
-  journey?: import('@sistemazero/core/journey').AdultJourneyView
-  kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
-  kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
+  /**
+   * Trilhas por faixa (T4): a faixa de quem aprende (criança: a efetiva; adulto: Realizador). O
+   * serviço sempre preenche; o repositório não a conhece.
+   */
+  platform?: import('@sistemazero/core/kids-platform').KidsPlatformContext
+  ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
+  /**
+   * Trilhas por faixa (T8): as ferramentas de quem aprende (a faixa, o guardado e a Jornada antiga)
+   * e o que a próxima faixa acrescenta. O serviço sempre preenche.
+   */
+  tools?: import('@sistemazero/core/creator-tools').LearnerToolsView
+  /**
+   * Trilhas por faixa (G2): a última faixa nova da criança (com o presente quando veio do
+   * aniversário); `null` sem faixa nova. A tela celebra uma vez. Só no Kids.
+   */
+  bandCelebration?: import('@sistemazero/core/age-bands').BandCelebrationView | null
+  /** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias, para celebrar uma vez. */
+  trackRewards?: import('@sistemazero/core/age-bands').TrackRewardView[]
+  /**
+   * Proteção do menor (07/12/2026): o ranking aparece quando os pais não escolheram? É o padrão pela
+   * faixa da IDADE (desligado na Faísca e sem idade conhecida), não pela faixa da turma. Só no Kids.
+   */
+  rankingDefault?: boolean
+  /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
+  parentControls?: import('@sistemazero/core/parent-controls').ParentControls
+  /** E6: a regra do Zappy da escola (só a criança com vaga numa escola). */
+  schoolControls?: import('@sistemazero/core/institutions').SchoolAiChatControl
   xp: number
   /** Revisão curta das ferramentas do Estúdio; presente na vitrine kids. */
   studioUnlockRevision?: string
@@ -249,32 +288,26 @@ export interface GamificationMeView {
     onVacation: boolean
     /** Data civil SP do fim das férias quando `onVacation` (senão null). */
     vacationUntil: string | null
+    /** Segunda a domingo da semana atual: `true` onde houve atividade com XP (só no Kids). */
+    weekDays?: boolean[]
+    /** O XP ganho hoje, dia civil de São Paulo (só no Kids): a meta do dia do Inventor. */
+    xpToday?: number
   }
   /** Catálogo COMPLETO na ordem do domain — badge bloqueada tem `unlockedAt: null`. */
   badges: { slug: string; unlockedAt: string | null }[]
-  /**
-   * Nível do aluno (rank): `slug` (noob…god), próximo nível e o que falta p/ subir
-   * (por dificuldade). Derivado dos cursos qualificados (concluído + publicado no
-   * Mural). Rótulo/cor/ícone são apresentação e vivem no app.
-   */
-  /** null only for an explicit own-account staff preview, never a missing child policy. */
-  level: StudentLevel | null
   /**
    * Colocação no ranking de XP da VITRINE pedida (`?ranking=true` junto do
    * `?audience=`) — XP/perfil/coorte são por audiência, então os rankings
    * adult/kids são separados. Ausente quando o caller não pediu.
    */
   ranking?: { position: number; totalStudents: number }
-}
-
-/**
- * A etapa da jornada ADULTA de uma pessoa, para as listas (o anel da cor da etapa). `title` nulo =
- * terminou todas as etapas (a interface dá o nome e a cor dessa última posição).
- */
-export interface AdultJourneyBadgeView {
-  position: number
-  total: number
-  title: string | null
+  /**
+   * Pediu o ranking e a posição nunca virá por causa do degrau da família (Famílias e Escolas,
+   * lote 12): a conta só tem a instituição e/ou o plano pelo código. Ausente nos outros casos.
+   */
+  rankingNotInPlan?: true
+  /** Jornada válida; posição não calculada enquanto a coorte nativa não está qualificada. */
+  rankingUnavailable?: true
 }
 
 /** Linha pública do ranking geral. Nunca carrega ids internos de conta. */
@@ -284,18 +317,18 @@ export interface RankingEntryView {
   isMe: boolean
   firstName: string | null
   photoUrl: string | null
-  levelSlug: StudentLevelSlug | null
-  /** Rank enrichment unavailable; never a replacement Noob. */
-  journeyUnavailable?: true
+  /** Trilhas por faixa (G1): a divisão da liga da semana, a cor em volta do avatar. */
+  division: import('../../domain/gamification/league').LeagueTier | null
   /** Só existe quando o perfil kids aceitou ser público. */
   profileId?: string
-  /** Só no adulto, e só para quem mostra o perfil (ou a própria pessoa). */
-  journey?: AdultJourneyBadgeView
 }
 
 /** Página pública do ranking geral, com a própria linha disponível fora da página. */
 export interface RankingLeaderboardView {
   audience?: 'adult'
+  /** Trilhas por faixa (G1): o ranking é o do mês (`m:YYYY-MM`), dentro da faixa de quem vê. */
+  monthKey: string
+  band: import('@sistemazero/core/age-bands').AgeBand | null
   items: RankingEntryView[]
   total: number
   limit: number
@@ -306,14 +339,13 @@ export interface RankingLeaderboardView {
 /** Linha interna do ranking, consumida exclusivamente pelo BFF administrativo. */
 export interface AdminRankingEntryView {
   userId: string
-  accountId: string
+  accountId: string | null
   position: number
   xp: number
   lastActivityDate: string | null
   photoUrl: string | null
-  levelSlug: StudentLevelSlug | null
-  /** Rank enrichment unavailable; never a replacement Noob. */
-  journeyUnavailable?: true
+  /** Trilhas por faixa (G1): a divisão da liga da semana. */
+  division: import('../../domain/gamification/league').LeagueTier | null
 }
 
 /** Página interna; `totalMatches` permite paginar buscas sem alterar a posição global. */
@@ -335,12 +367,9 @@ export interface AdminRankingPageView {
 export interface PublicProfileView {
   audience?: 'adult'
   displayName?: string
-  journey?: import('@sistemazero/core/journey').AdultJourneyView
   profileId: string
   xp: number
   ranking: { position: number; totalStudents: number } | null
-  /** Nível do aluno (rank) — derivado dos cursos qualificados (concluído + Mural). */
-  level: StudentLevel
   /** SÓ as conquistas conquistadas (não o catálogo completo). */
   badges: { slug: string; unlockedAt: string }[]
   /** O avatar equipado (encaixe → peça do pack). */
@@ -383,9 +412,9 @@ export interface MissionsMeView {
 }
 
 /**
- * Uma linha do board da liga. Enriquecida na vitrine kids com rosto+nível+1º nome do
- * colega (mesma decisão do Clube/Mural — `revealNames`): `photoUrl`/`levelSlug` vêm do
- * avatar 3D + rank; `firstName` do auth (ausente → o front cai em "Colega"); `profileId`
+ * Uma linha do board da liga. Enriquecida na vitrine kids com rosto+divisão+1º nome do
+ * colega (mesma decisão do Clube/Mural — `revealNames`): `photoUrl` vem do avatar 3D e
+ * `division` da liga da semana; `firstName` do auth (ausente → o front cai em "Colega"); `profileId`
  * sai SÓ p/ perfil PÚBLICO (opt-in dos pais) → habilita o link p/ `/crianca/[id]`.
  * Best-effort: se a hidratação falhar, sobram só `position`/`weeklyXp`/`isMe`.
  */
@@ -395,15 +424,12 @@ export interface LeagueEntryView {
   isMe: boolean
   /** Foto do avatar 3D (`null`/ausente → boneco padrão). */
   photoUrl?: string | null
-  /** Posto canônico; null quando a jornada Kids está indisponível. */
-  levelSlug?: StudentLevelSlug | null
-  journeyUnavailable?: true
+  /** Trilhas por faixa (G1): a divisão da liga da semana, a cor em volta do avatar. */
+  division?: import('../../domain/gamification/league').LeagueTier | null
   /** 1º nome do colega (só a vitrine kids revela; ausente → "Colega"). */
   firstName?: string | null
   /** id do perfil — SÓ quando público (opt-in) → link p/ `/crianca/[id]`. */
   profileId?: string
-  /** Só no adulto, e só para quem mostra o perfil (ou a própria pessoa). */
-  journey?: AdultJourneyBadgeView
 }
 
 /** Liga semanal do aluno (`GET …/league/me`). */
@@ -411,6 +437,8 @@ export interface LeagueMeView {
   audience?: 'adult'
   tier: string
   weekKey: string
+  /** Trilhas por faixa (G1): a faixa da coorte da semana (nula nas semanas de antes das faixas). */
+  band: import('@sistemazero/core/age-bands').AgeBand | null
   /** Quantos sobem no topo / caem na base ESTA semana (0 = semana amistosa, pouca massa). */
   promotionCount: number
   relegationCount: number
@@ -490,7 +518,6 @@ export interface AvatarStateView {
 }
 
 export interface MyCourseView {
-  curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
   /** Stable curriculum identity for explicit policy requirements; labels/slugs may change. */
   courseId: string
@@ -504,25 +531,26 @@ export interface MyCourseView {
   level: string
   /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
   track: string
-  /** Posição na etapa da jornada; `null` = bônus ou extra. */
-  careerSlot: number | null
-  journeyRole: string
-  /** Trava pedagógica da jornada; independente da matrícula comercial. */
-  careerLock: JourneyCourseLockView
   access: AccessView
   progress: CourseProgress
   /** Marcos do aluno neste curso (ledger) — o selo do card. Kids; adulto vem zerado. */
   milestones: CourseMilestonesView
   /** Atalho seguro do card: última aula acessada, ou a próxima liberada se a última travou. */
   continueLessonId: string | null
+  /** Primeira ida ao ar (ISO; nula = sem data). Ordena os "Últimos lançamentos" do Início Kids. */
+  publishedAt?: string | null
+  /** Faixa do curso (nula = sem faixa) e "para todas as idades", para o filtro do Início Kids. */
+  ageBand?: string | null
+  allAges?: boolean
+  /** Quem apresenta o curso ("com Helena" no "Continue assistindo"); `null` = sem. */
+  presenterName?: string | null
 }
 
 export function toMyCourseView(
   course: Course,
-  entitlement: EntitlementAggregate,
+  entitlement: EntitlementAggregate | AccessView,
   progress: CourseProgress,
   continueLessonId: string | null,
-  careerLock: JourneyCourseLockView = { locked: false },
   milestones: CourseMilestonesView = { completed: false, showcased: false },
 ): MyCourseView {
   return {
@@ -534,13 +562,47 @@ export function toMyCourseView(
     audience: course.audience,
     level: course.level,
     track: course.track,
-    careerSlot: course.careerSlot,
-    journeyRole: course.journeyRole,
-    careerLock,
     milestones,
-    access: toAccessView(entitlement),
+    access: 'toSnapshot' in entitlement ? toAccessView(entitlement) : entitlement,
     progress,
     continueLessonId,
+    ...(course.publishedAt !== undefined
+      ? { publishedAt: course.publishedAt ? course.publishedAt.toISOString() : null }
+      : {}),
+    ...(course.ageBand !== undefined ? { ageBand: course.ageBand } : {}),
+    ...(course.allAges !== undefined ? { allAges: course.allAges } : {}),
+    ...presenterNameField(course),
+  }
+}
+
+type PresenterCourse = Pick<Course, 'presenterName' | 'audience' | 'learner'>
+
+/**
+ * Quem apresenta o curso nas vistas (Mesa da família, lote 4). Só nos cursos que o ADULTO lê (o
+ * adulto e o curso para pais): o curso da criança nunca leva o campo. E só quando o curso foi lido
+ * com ele (o repositório sempre lê; o curso montado à mão nos testes não tem): a vista não ganha
+ * uma chave `undefined`.
+ */
+function showsPresenter(course: Pick<Course, 'audience' | 'learner'>): boolean {
+  return course.audience === 'adult' || course.learner === 'parents'
+}
+
+export function presenterNameField(course: PresenterCourse): { presenterName?: string | null } {
+  return showsPresenter(course) && course.presenterName !== undefined
+    ? { presenterName: course.presenterName }
+    : {}
+}
+
+/** O nome e a foto de quem apresenta (o cabeçalho do curso). */
+export function presenterFields(course: PresenterCourse & Pick<Course, 'presenterPhotoUrl'>): {
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
+} {
+  return {
+    ...presenterNameField(course),
+    ...(showsPresenter(course) && course.presenterPhotoUrl !== undefined
+      ? { presenterPhotoUrl: course.presenterPhotoUrl }
+      : {}),
   }
 }
 
@@ -549,7 +611,6 @@ export function toMyCourseView(
  * com a flag de acesso do aluno. Sem progresso (isso é da home/detalhe).
  */
 export interface CatalogCourseView {
-  curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
   /** Stable curriculum identity for explicit policy requirements; labels/slugs may change. */
   courseId: string
@@ -563,11 +624,6 @@ export interface CatalogCourseView {
   level: string
   /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
   track: string
-  /** Posição na etapa da jornada; `null` = bônus ou extra. */
-  careerSlot: number | null
-  journeyRole: string
-  /** Trava pedagógica da jornada; `hasAccess` continua representando só a matrícula. */
-  careerLock: JourneyCourseLockView
   hasAccess: boolean
   /** Marcos do aluno neste curso (ledger) — o selo do card. Kids; adulto vem zerado. */
   milestones: CourseMilestonesView
@@ -579,16 +635,17 @@ export interface CatalogCourseView {
    */
   salesOfferRef: string | null
   description: string | null
-  /** Aulas publicadas; só no catálogo dos cursos para pais (o cartão diz "7 aulas"). */
+  /** Aulas publicadas: no catálogo dos cursos para pais e no do adulto (Mesa da família, lote 6). */
   lessonsCount?: number
   /** Criação do curso (ISO) — alimenta o seletor de ordem por data do catálogo. */
   createdAt: string
+  /** Quem apresenta o curso ("com Helena" na capa e na tabela "Todos os cursos"); `null` = sem. */
+  presenterName?: string | null
 }
 
 export function toCatalogCourseView(
   course: Course,
   hasAccess: boolean,
-  careerLock: JourneyCourseLockView = { locked: false },
   milestones: CourseMilestonesView = { completed: false, showcased: false },
 ): CatalogCourseView {
   return {
@@ -600,29 +657,25 @@ export function toCatalogCourseView(
     audience: course.audience,
     level: course.level,
     track: course.track,
-    careerSlot: course.careerSlot,
-    journeyRole: course.journeyRole,
-    careerLock,
     milestones,
     hasAccess,
     salesPageUrl: resolveSalesPageUrl(course),
     salesOfferRef: resolveSalesOfferRef(course),
     description: course.description,
     createdAt: course.createdAt.toISOString(),
+    ...presenterNameField(course),
   }
 }
 
 /**
  * Os marcos do aluno NESTE curso, como o card precisa deles: separados.
  *
- * A jornada cruza os dois (`course_complete` ∩ `course_showcased`) e devolve um
- * veredito; a vitrine precisa da diferença, porque é ela que responde a pergunta
- * "por que este curso ainda não conta?" — concluir e publicar no Mural são passos
- * distintos e só o segundo costuma ficar para trás.
+ * Concluir e publicar no Mural são passos distintos e só o segundo costuma ficar
+ * para trás. Lote FC1: os marcos vêm do ledger (`listCourseMilestones`) da pessoa no
+ * público da vitrine, para quem aprende e para a equipe (antes, da projeção da Jornada).
  *
  * ⚠️ NÃO é o `progress`: o progresso regride quando a autora publica uma aula nova,
- * o marco não. Contador da trilha e selo do card leem daqui, então nunca divergem.
- * ⚠️ Curso de vitrine ADULTA vem sempre zerado (não há Mural lá) — quem lê é o kids.
+ * o marco não.
  */
 export interface CourseMilestonesView {
   /** Concluiu o curso inteiro (marco `course_complete`). */
@@ -631,16 +684,9 @@ export interface CourseMilestonesView {
   showcased: boolean
 }
 
-export interface JourneyCourseLockView {
-  locked: boolean
-  reason?: 'future-tier' | 'foundation-first' | 'tier-reward'
-  requiredLevel?: StudentLevelSlug
-  /** Curso-base (posição 1) que explica e resolve a trava, quando publicado. */
-  foundationCourseSlug?: string
-}
-
 export type CourseAccessReason =
   | 'journey'
+  | 'profile-license'
   | 'direct-purchase'
   | 'gift'
   | 'manual-grant'
@@ -649,13 +695,27 @@ export type CourseAccessReason =
   /** Curso para pais aberto pela chave dos cursos Kids (fora da Jornada). */
   | 'parents'
 
-/** Identity comes from the published curriculum, never from mutable course titles/tags. */
-export type CourseCurriculumView = import('@sistemazero/core/journey').CreatorCoursePlacement
-
 /** A oferta de venda (`metadata.salesOfferRef`), só com o formato de slug do catálogo. */
 export function resolveSalesOfferRef(course: Course): string | null {
   const raw = course.metadata?.salesOfferRef
   return typeof raw === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$/.test(raw) ? raw : null
+}
+
+/** "Você vai entregar" do curso (`metadata.deliverable`), ou `null` sem o texto. */
+export function resolveDeliverable(course: Course): string | null {
+  const raw = course.metadata?.deliverable
+  return typeof raw === 'string' && raw.trim() ? raw.trim().slice(0, 400) : null
+}
+
+/** "Situações e mudanças" do curso (`metadata.situations`): só as linhas de texto válidas. */
+export function resolveSituations(course: Course): string[] {
+  const raw = course.metadata?.situations
+  return Array.isArray(raw)
+    ? raw
+        .filter((line): line is string => typeof line === 'string' && line.trim().length > 0)
+        .map((line) => line.trim().slice(0, 120))
+        .slice(0, 6)
+    : []
 }
 
 /** URL da página de vendas (funil) — `metadata.salesPageUrl` string não-vazia, senão `null`. */
@@ -745,13 +805,17 @@ export interface ModuleOutlineView {
 }
 
 export interface CourseDetailView {
-  curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
-  careerLock?: JourneyCourseLockView
   id: string
   milestones?: CourseMilestonesView
   showcaseLessonId?: string | null
   materialLessonIds?: string[]
+  /** O curso tem certificado (um bloco de certificado publicado). Kids, para o Explorador. */
+  hasCertificate?: boolean
+  /** "Você vai entregar" (o texto da autora), ou `null`. */
+  deliverable?: string | null
+  /** "Situações e mudanças" (o curso usado como desafio); vazio sem elas. */
+  situations?: string[]
   slug: string
   title: string
   subtitle: string | null
@@ -759,12 +823,17 @@ export interface CourseDetailView {
   coverImageUrl: string | null
   /** Plataforma do curso (`adult` | `kids`) — o BFF pode validar/redirecionar. */
   audience: string
+  /**
+   * Revisão da A4 (Sistema Zero Escola): de onde vem o curso e o app de destino (Jornada única).
+   * O BFF do Escola leva o curso à área certa (a Jornada ou a Formação). `null` = curso sem a
+   * distribuição conhecida (objeto antigo).
+   */
+  origin: CourseOrigin | null
+  destination: CourseDestination | null
   /** Dificuldade do curso (`iniciante` | `intermediario` | `avancado`). */
   level: string
   /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
   track: string
-  /** Posição na etapa da jornada; `null` = curso bônus. */
-  careerSlot: number | null
   access: AccessView
   progress: CourseProgressView
   /** Aula-alvo do CTA "Continuar de onde parou" (ver `resolveContinueLesson`). */
@@ -773,6 +842,9 @@ export interface CourseDetailView {
   myRating: CourseRatingView | null
   /** URL da página de vendas (compartilhar) — `metadata.salesPageUrl`; `null` se não setada. */
   salesPageUrl: string | null
+  /** Quem apresenta o curso: o nome e a foto do cabeçalho do curso (`null` = sem). */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   modules: ModuleOutlineView[]
 }
 
@@ -790,22 +862,53 @@ export function toCourseDetailView(
   /** Unidades cujo baú já foi aberto. `null` = curso sem trilha (adulto). */
   claimedUnitIds: Set<string> | null = null,
 ): CourseDetailView {
+  return toCourseDetailViewWithAccess(
+    course,
+    modules,
+    completedLessonIds,
+    toAccessView(entitlement),
+    progress,
+    continueLessonId,
+    myRating,
+    lockedLessonIds,
+    claimedUnitIds,
+  )
+}
+
+export function toCourseDetailViewWithAccess(
+  course: Course,
+  modules: ModuleWithLessons[],
+  completedLessonIds: Set<string>,
+  access: AccessView,
+  progress: CourseProgressView,
+  continueLessonId: string | null,
+  myRating: CourseRating | null,
+  // Aulas TRAVADAS pela trava sequencial (já resolvido pelo service: vazio quando a
+  // trava está desligada ou para equipe interna). Default vazio = nada travado.
+  lockedLessonIds: Set<string> = new Set(),
+  /** Unidades cujo baú já foi aberto. `null` = curso sem trilha (adulto). */
+  claimedUnitIds: Set<string> | null = null,
+): CourseDetailView {
   return {
     id: course.id,
+    deliverable: resolveDeliverable(course),
+    situations: resolveSituations(course),
     slug: course.slug,
     title: course.title,
     subtitle: course.subtitle,
     description: course.description,
     coverImageUrl: course.coverImageUrl,
     audience: course.audience,
+    origin: course.origin ?? null,
+    destination: course.destination ?? null,
     level: course.level,
     track: course.track,
-    careerSlot: course.careerSlot,
-    access: toAccessView(entitlement),
+    access,
     progress,
     continueLessonId,
     myRating: myRating ? toCourseRatingView(myRating) : null,
     salesPageUrl: resolveSalesPageUrl(course),
+    ...presenterFields(course),
     modules: modules.map((m) => ({
       id: m.id,
       title: m.title,
@@ -878,12 +981,18 @@ export interface LessonBlockView {
   pintaState?: StudioStateView | null
   /** Presente só em blocos de Molda. Mesma forma do `studioState`, em campo próprio. */
   moldaState?: StudioStateView | null
+  pensaState?: StudioStateView | null
   /**
    * Presente só em blocos de certificado, e só quando a aula NÃO tem progresso por seção (conta
    * da equipe, layout antigo): aí a tela recalcula os requisitos bloco a bloco e precisa saber se
    * o certificado já foi pego. Revogado conta como pego (reemitir devolve 410).
    */
   certificateState?: { issued: boolean } | null
+  /**
+   * Presente só no Conheça a aula: a criança já fez este tema em alguma aula (11/12/2026). O
+   * cartão aparece como feito, com "Ver de novo", em vez de pedir de novo.
+   */
+  conhecaJaFeito?: boolean
 }
 
 /**
@@ -916,12 +1025,15 @@ export interface EbookDownloadView {
 }
 
 export interface LessonDetailView {
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   commerceAccessSource?: import('@sistemazero/core/commerce').CommerceAccessSource | null
   requirements?: LessonRequirement[]
   sections?: (Pick<
     LessonSection,
     'id' | 'title' | 'blockIds' | 'workspaceBlockId' | 'externalTool'
   > & {
+    /** O objetivo da parte em uma frase (vem só quando a autora escreveu). */
+    objective?: string
     /** A VISTA do critério: os objetivos sem a regra (`sectionCompletionView`). */
     completion?: SectionCompletionView
   })[]
@@ -929,11 +1041,7 @@ export interface LessonDetailView {
   structureRevision?: string | null
   sectionProgress?: SectionProgressView
   learningProgress?: LessonLearningProgress
-  /**
-   * O curso pede o vídeo antes da atividade (`courses.video_before_activity`). Já vem `false`
-   * para a equipe. É guia de interface: o player tranca a atividade da seção até o vídeo dela
-   * chegar a 90%; o servidor não confere.
-   */
+  /** Orientação do player. A prévia editorial recebe a opção desligada. */
   videoBeforeActivity?: boolean
   id: string
   slug: string
@@ -963,9 +1071,19 @@ export function toLessonDetailView(
   // aula inteira (é como a autoria confere pelo "Ver como aluno"). O gate da
   // conclusão vive no mark-lesson-complete; aqui é só a projeção.
   const comingSoon = hasComingSoonBlock(lesson.blocks) && !privileged
-  const visibleBlocks = comingSoon
-    ? lesson.blocks.filter((b) => b.content.kind === 'coming_soon')
-    : lesson.blocks
+  let visibleBlocks = lesson.blocks
+  if (comingSoon) {
+    // Cada vídeo pendente pode trazer o mesmo recado. Preserve a primeira ocorrência
+    // na ordem da aula e os textos diferentes. A prévia mantém os blocos originais.
+    const messages = new Set<string>()
+    visibleBlocks = lesson.blocks.filter(({ content }) => {
+      if (content.kind !== 'coming_soon') return false
+      const message = content.message?.trim() ?? ''
+      if (messages.has(message)) return false
+      messages.add(message)
+      return true
+    })
+  }
   const anexos = new Map(lesson.attachments.map((a) => [a.id, a]))
 
   return {
@@ -1047,6 +1165,16 @@ export function toLessonDetailView(
       }
       // Molda: a config inteira (como começa, nome, faixa, teto, vaga) vai ao aluno; o estado vem
       // no campo PRÓPRIO `moldaState`, pela mesma razão do Pinta.
+      if (b.content.kind === 'pensa') {
+        return {
+          id: b.id,
+          blockRevision: b.contentRevision,
+          kind: b.kind,
+          sortOrder: b.sortOrder,
+          content: b.content,
+          pensaState: studioStates.get(b.id) ?? { submitted: false, submittedAt: null },
+        }
+      }
       if (b.content.kind === 'molda') {
         return {
           id: b.id,

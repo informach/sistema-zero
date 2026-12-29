@@ -11,7 +11,7 @@ import type {
   TicketIngestionRepository,
 } from '../../domain/ports/ticket-ingestion-repository.port'
 import { initialHandling } from '../../domain/ticket/automation'
-import type { Ticket } from '../../domain/ticket/ticket'
+import { STANDARD_TICKET_SCOPE, type Ticket } from '../../domain/ticket/ticket'
 
 export type IngestStatus = 'created' | 'appended' | 'duplicate'
 export interface IngestResult {
@@ -24,7 +24,7 @@ export interface IngestResult {
 }
 
 export interface IngestConfig {
-  /** Grupo OpenRouter configurado → inbound novo entra em `ai_status='pending'`. */
+  /** IA configurada (serviço de IA via gateway) → inbound novo entra em `ai_status='pending'`. */
   aiEnabled: boolean
 }
 
@@ -119,6 +119,7 @@ export class IngestService {
       requesterName: isFromUs ? null : parsed.fromName,
       requesterEmail,
       requesterAccountId: null,
+      ...STANDARD_TICKET_SCOPE,
       assignedTo: null,
       assignedToName: null,
       firstMessageAt: at,

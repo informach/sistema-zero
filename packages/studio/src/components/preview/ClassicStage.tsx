@@ -1,19 +1,59 @@
-import { type JSX, type ReactNode, useEffect, useRef, useState } from 'react'
+import { Botao } from '@sistemazero/ui/kids'
+import { Flag } from 'lucide-react'
+import {
+  type CSSProperties,
+  type JSX,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { ImperativePanelGroupHandle } from 'react-resizable-panels'
 import { useShallow } from 'zustand/react/shallow'
 import { cn, IconColumns, IconMaximize, IconMinimize, IconPlay, IconRefresh, IconStop } from '#ui'
+import { javaScriptProject } from '../../core/editableProject'
 import { useFullscreen } from '../../hooks/useFullscreen'
 import { useMeasuredWidth } from '../../hooks/useMeasuredWidth'
 import { useHighlightStoreApi } from '../../state/highlightStore'
 import { useProjectStore } from '../../state/projectStore'
 import { type ProRunActions, proRunLabelKey, useProRun, useProRunApi } from '../../state/proRun'
-import { useUIStore } from '../../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
+import { useStudioExecution } from '../../studio/observation'
+import { useBarraDoKids, useTelaDoKids } from '../../studio/useTelaDoKids'
 import { proLayoutTier } from '../layout/layoutBreakpoints'
+import { BotaoDeRodar, RodarEParar } from '../layout/topbar/RodarEParar'
+import { CabecalhoDoJogo } from './CabecalhoDoJogo'
+import { ConstrutorConferencia } from './ConstrutorConferencia'
+import { InventorPartes } from './InventorPartes'
 import { ProStageState, type ProStageSubject } from './ProStageState'
-import { STAGE_PILL } from './stagePill'
+import { SomDoJogo } from './SomDoJogo'
+import { stagePillFor } from './stagePill'
+import { UmaMudancaUmTeste } from './UmaMudancaUmTeste'
+import { useLadoDoJogo } from './useLadoDoJogo'
+
+/**
+ * O painel de arrumar a Cena Viva (L2 da proposta do canvas da Faísca), sob demanda: fora do
+ * pacote de abertura e só para projetos com a extensão.
+ */
+const CenaArrumacao = lazy(() =>
+  import('../../official-extensions/cena-viva/CenaArrumacao').then((m) => ({
+    default: m.CenaArrumacao,
+  })),
+)
+
+/**
+ * A proporção do palco da Cena Viva (a área do jogo) e a altura da barra de botões embaixo: a mesma
+ * do motor (`runtimeStage.ts`; o teste do painel confere, sem importar o motor no pacote).
+ */
+const CENA_STAGE_RATIO = 600 / 1180
+export const CENA_STAGE_BAR_PX = 100
+/** O painel de arrumar nunca fica menor que isto: o palco encolhe antes. */
+const CENA_PANEL_MIN_PX = 140
 
 /** Abaixo desta largura do PRÓPRIO palco, os botões do cabeçalho ficam só no ícone. */
 const STAGE_HEAD_COMPACT_MAX_PX = 520
@@ -68,6 +108,21 @@ export function ClassicStage({
   const fullscreen = useFullscreen(card)
   const compact = phone || (width > 0 && width < STAGE_HEAD_COMPACT_MAX_PX)
   const stageLarge = useUIStore((s) => s.stageLarge)
+  // No Kids, o lado do jogo usa as peças do design system; o alto dele (`CabecalhoDoJogo`) é o mesmo
+  // nas sete faixas. O Explorador ainda tem o palco dele (`palcoExplorador.ts`), com o Rodar e o
+  // Parar dentro, e a Faísca, o palco escuro.
+  const claro = useTelaDoKids()
+  const cabecalhoDoKids = useBarraDoKids()
+  const { explorador: doExplorador, faisca } = useStudioConfig()
+  const { soundControl } = useStudioExecution()
+  // A Cena Viva: o palco ocupa a largura toda na proporção dele (sem faixas) e a arrumação mora
+  // embaixo, no Estúdio. Só no jogo em JavaScript (a extensão não existe no Python).
+  const cena = useProjectStore(
+    (s) =>
+      subject === 'game' &&
+      (javaScriptProject(s.project)?.installedExtensions.some((ext) => ext.id === 'cena-viva') ??
+        false),
+  )
   const { state, canRun, canStop } = useProRun(
     useShallow((s) => ({
       state: s.state,
@@ -76,53 +131,103 @@ export function ClassicStage({
     })),
   )
   const phase = state?.phase ?? null
-  const pill = phase ? STAGE_PILL[phase] : null
+  const held = state?.held === true
+  const pill = stagePillFor(state)
+  const { coberto } = useLadoDoJogo(card, width, claro)
   const run = () => {
     const { actions, revealStage } = api.getState()
     actions?.run()
     revealStage?.()
   }
   return (
-    <div ref={card} className="sz-pro-stage flex h-full min-h-0 flex-col bg-sz-bg">
-      <header className="sz-pro-stage__head">
-        <h2 className="sz-pro-stage__title">{t(`pro.stage.title.${subject}`)}</h2>
-        {pill ? (
-          <span role="status" className={cn('sz-pro-pill', pill.tone)}>
-            {t(pill.key)}
-          </span>
-        ) : null}
-        <span className="flex-1" />
-        {onToggleLarge && !phone ? (
+    <div
+      ref={card}
+      // O painel aberto cobre o lado do jogo: ele continua rodando, sem receber toque nem foco.
+      inert={coberto || undefined}
+      data-maior={(claro && stageLarge) || undefined}
+      data-palco={claro && doExplorador ? 'explorador' : undefined}
+      // A gaveta da Cena Viva (Trazer do Pinta e do Molda) sobe por cima do palco inteiro.
+      className={cn(
+        'sz-pro-stage flex h-full min-h-0 flex-col',
+        claro ? 'sz-jogo' : faisca ? 'sz-jogo-escuro' : 'bg-sz-bg',
+        cena && 'relative',
+      )}
+    >
+      {cabecalhoDoKids ? (
+        <CabecalhoDoJogo
+          subject={subject}
+          onToggleLarge={phone ? undefined : onToggleLarge}
+          cheia={fullscreen.active}
+          onCheia={() => void fullscreen.toggle().catch(() => undefined)}
+        >
+          {faisca && soundControl ? <SomDoJogo /> : null}
+        </CabecalhoDoJogo>
+      ) : (
+        <header className="sz-pro-stage__head">
+          <h2 className="sz-pro-stage__title">{t(`pro.stage.title.${subject}`)}</h2>
+          {pill ? (
+            <span role="status" className={cn('sz-pro-pill', pill.tone)}>
+              {t(pill.key)}
+            </span>
+          ) : null}
+          <span className="flex-1" />
+          {onToggleLarge && !phone ? (
+            <button
+              type="button"
+              className={cn('sz-pro-btn sz-pro-btn--sm', compact && 'sz-pro-btn--icon')}
+              aria-pressed={stageLarge}
+              title={compact ? t(stageLarge ? 'stage.smaller' : 'stage.bigger') : undefined}
+              onClick={onToggleLarge}
+            >
+              <IconColumns />
+              {!compact ? <span>{t(stageLarge ? 'stage.smaller' : 'stage.bigger')}</span> : null}
+              {compact ? (
+                <span className="sr-only">{t(stageLarge ? 'stage.smaller' : 'stage.bigger')}</span>
+              ) : null}
+            </button>
+          ) : null}
           <button
             type="button"
-            className={cn('sz-pro-btn sz-pro-btn--sm', compact && 'sz-pro-btn--icon')}
-            aria-pressed={stageLarge}
-            title={compact ? t(stageLarge ? 'stage.smaller' : 'stage.bigger') : undefined}
-            onClick={onToggleLarge}
+            className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--icon"
+            aria-label={t(fullscreen.active ? 'run.exitFullscreen' : 'run.fullscreen')}
+            title={t(fullscreen.active ? 'run.exitFullscreen' : 'run.fullscreen')}
+            onClick={() => void fullscreen.toggle().catch(() => undefined)}
           >
-            <IconColumns />
-            {!compact ? <span>{t(stageLarge ? 'stage.smaller' : 'stage.bigger')}</span> : null}
-            {compact ? (
-              <span className="sr-only">{t(stageLarge ? 'stage.smaller' : 'stage.bigger')}</span>
-            ) : null}
+            {fullscreen.active ? <IconMinimize /> : <IconMaximize />}
           </button>
-        ) : null}
-        <button
-          type="button"
-          className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--icon"
-          aria-label={t(fullscreen.active ? 'run.exitFullscreen' : 'run.fullscreen')}
-          title={t(fullscreen.active ? 'run.exitFullscreen' : 'run.fullscreen')}
-          onClick={() => void fullscreen.toggle().catch(() => undefined)}
-        >
-          {fullscreen.active ? <IconMinimize /> : <IconMaximize />}
-        </button>
-      </header>
-      <div className="relative min-h-0 flex-1">
+        </header>
+      )}
+      {subject === 'game' ? <ConstrutorConferencia /> : null}
+      {subject === 'game' ? (
+        <>
+          <UmaMudancaUmTeste />
+          <InventorPartes />
+        </>
+      ) : null}
+      <div
+        className={cn(
+          'relative min-h-0',
+          cena ? 'sz-cena-palco' : 'flex-1',
+          claro && !cena && 'sz-jogo__quadro',
+        )}
+        style={
+          cena && !claro && width > 0
+            ? ({
+                '--sz-cena-altura': `${Math.round(width * CENA_STAGE_RATIO) + CENA_STAGE_BAR_PX}px`,
+              } as CSSProperties)
+            : undefined
+        }
+      >
         {children}
         {state &&
         ((cards === 'all' && state.phase === 'idle') ||
           (state.phase === 'error' && state.errorKind === 'runtime')) ? (
-          <div className="absolute inset-0 flex items-center justify-center overflow-auto bg-sz-bg p-4">
+          <div
+            className={cn(
+              'absolute inset-0 flex items-center justify-center overflow-auto',
+              claro ? 'sz-jogo__aviso' : 'bg-sz-bg p-4',
+            )}
+          >
             <ProStageState
               state={state}
               subject={subject}
@@ -135,7 +240,20 @@ export function ClassicStage({
           </div>
         ) : null}
       </div>
-      {phone ? (
+      {cena ? (
+        <div className="sz-cena-arrumacao-slot" style={{ minHeight: CENA_PANEL_MIN_PX }}>
+          <Suspense fallback={null}>
+            <CenaArrumacao />
+          </Suspense>
+        </div>
+      ) : null}
+      {/* No Explorador, o Rodar e o Parar são os do palco, em qualquer tamanho. */}
+      {phone && claro && !doExplorador ? (
+        <div className="sz-jogo__pe">
+          <RodarEParar alvo={liveTargets} />
+        </div>
+      ) : null}
+      {phone && !claro ? (
         <div className="flex shrink-0 items-center justify-center gap-2 border-t border-sz-border bg-sz-panel p-2">
           <button
             type="button"
@@ -144,8 +262,12 @@ export function ClassicStage({
             disabled={!canRun}
             onClick={run}
           >
-            {phase && proRunLabelKey({ phase }) === 'run.runAgain' ? <IconRefresh /> : <IconPlay />}
-            <span>{t(proRunLabelKey(phase ? { phase } : null))}</span>
+            {phase && proRunLabelKey({ phase, held }) === 'run.runAgain' ? (
+              <IconRefresh />
+            ) : (
+              <IconPlay />
+            )}
+            <span>{t(proRunLabelKey(phase ? { phase, held } : null))}</span>
           </button>
           <button
             type="button"
@@ -209,10 +331,12 @@ export function useClassicStage(
   const previewConfigured = useStudioConfig().preview
   const observer = useProjectStore((s) => s.editingAccess === 'observer')
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
+  const ui = useUIStoreApi()
   useEffect(() => {
     if (showPreview || isNarrow || !previewConfigured) return
     const actions: ProRunActions = {
       run: () => {
+        ui.setState({ cenaRodarAoAbrir: true })
         setPreviewRunning(true)
         setShowPreview(true)
       },
@@ -222,7 +346,16 @@ export function useClassicStage(
     return () => {
       if (api.getState().actions === actions) api.getState().publish(null, null)
     }
-  }, [showPreview, isNarrow, previewConfigured, observer, api, setPreviewRunning, setShowPreview])
+  }, [
+    showPreview,
+    isNarrow,
+    previewConfigured,
+    observer,
+    api,
+    ui,
+    setPreviewRunning,
+    setShowPreview,
+  ])
   const phone = proLayoutTier(width) === 'phone'
   return {
     group,
@@ -255,24 +388,43 @@ export function useClassicStage(
 export function ClassicRunFab(): JSX.Element {
   const t = useT()
   const api = useProRunApi()
-  const { phase, canRun } = useProRun(
+  const { phase, held, canRun } = useProRun(
     useShallow((s) => ({
       phase: s.state?.phase ?? null,
+      held: s.state?.held === true,
       canRun: Boolean(s.actions && s.state?.canRun),
     })),
   )
-  const key = proRunLabelKey(phase ? { phase } : null)
+  const { explorador } = useStudioConfig()
+  const kids = useTelaDoKids()
+  const key = proRunLabelKey(phase ? { phase, held } : null)
+  const run = () => {
+    const { actions, revealStage } = api.getState()
+    actions?.run()
+    revealStage?.()
+  }
+  // O mesmo Rodar do palco dele: verde, com a bandeira.
+  if (explorador)
+    return (
+      <Botao
+        papel="terminar"
+        icone={Flag}
+        className="sz-jogo__rodar"
+        data-live-target="studio-run"
+        disabled={!canRun}
+        onClick={run}
+      >
+        {t('run.run')}
+      </Botao>
+    )
+  if (kids) return <BotaoDeRodar className="sz-jogo__rodar" />
   return (
     <button
       type="button"
       className="sz-pro-fab"
       data-live-target="studio-run"
       disabled={!canRun}
-      onClick={() => {
-        const { actions, revealStage } = api.getState()
-        actions?.run()
-        revealStage?.()
-      }}
+      onClick={run}
     >
       {key === 'run.runAgain' ? <IconRefresh /> : <IconPlay />}
       <span>{t(key)}</span>

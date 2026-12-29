@@ -405,6 +405,48 @@
     },
     {
       "collection": "sources",
+      "key": "ilha-do-farol-m1-b1-a1",
+      "source": "ilha-do-farol-m1.edisvg",
+      "sourceSha256": "baa014b91976c000c5502735e7cc4f2a290872f4761e9866516c3d3f00df1874",
+      "boardId": "artboard-ilha-do-farol-m1",
+      "animationId": "anim-ilha-do-farol-m1",
+      "file": "ilha-do-farol-m1-b1-a1.fd1612bf68a7.edi-animation.json",
+      "sha256": "fd1612bf68a79357ca69de2423c8b005ae60e1688aa97df272a532c16599e5b3",
+      "bytes": 182037,
+      "poster": {
+        "file": "ilha-do-farol-m1-b1-a1.84abd2e7095c.png",
+        "sha256": "84abd2e7095c3eaa578aba672262448781d07499a8fcb3c0e6437de23f71125f",
+        "bytes": 53820,
+        "width": 512,
+        "height": 410
+      },
+      "title": "ilha-do-farol-m1 · A Ilha do Farol · Sua aventura em três dimensões",
+      "inputs": [],
+      "machines": []
+    },
+    {
+      "collection": "sources",
+      "key": "moedas-no-caminho-m1-b1-a1",
+      "source": "moedas-no-caminho-m1.edisvg",
+      "sourceSha256": "58feee9d0e2578bc3d257d0b427e993479596cda344462b922ece0e5cbd98592",
+      "boardId": "artboard-moedas-no-caminho-m1",
+      "animationId": "anim-moedas-no-caminho-m1",
+      "file": "moedas-no-caminho-m1-b1-a1.36bdc0a5eab2.edi-animation.json",
+      "sha256": "36bdc0a5eab2f7f60fa9d757f6e1450e14f6f53f256c786badfc6f8399f1a91f",
+      "bytes": 248206,
+      "poster": {
+        "file": "moedas-no-caminho-m1-b1-a1.819d4f7d516a.png",
+        "sha256": "819d4f7d516af458ed3d24452b02f3f2c40f55a0d83935e86a7289210ec7206b",
+        "bytes": 59277,
+        "width": 512,
+        "height": 389
+      },
+      "title": "moedas-no-caminho-m1 · Moedas no caminho · o baú abre com 5 moedas",
+      "inputs": [],
+      "machines": []
+    },
+    {
+      "collection": "sources",
       "key": "jardim-secreto-m1-b1-a1",
       "source": "jardim-secreto-m1.edisvg",
       "sourceSha256": "4e944fab40bf303ae8852b9a724854da1519562c5cbd7158c835bc66c0f446cb",

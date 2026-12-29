@@ -71,6 +71,33 @@ describe.skipIf(!databaseUrl)('Retirada de mensagem — PostgreSQL real', () => 
     await connection.db.delete(outbox).where(eq(outbox.aggregateId, item.id))
     await connection.db.delete(messages).where(eq(messages.id, item.id))
   })
+  test('destinatário de teste só retira o WhatsApp autorizado, mesmo com outro prioritário', async () => {
+    const allowed = '5511999999999'
+    const restricted = new DrizzleMessageRepository(connection.db, undefined, allowed)
+    const ids = [crypto.randomUUID(), crypto.randomUUID()]
+    try {
+      await connection.db.insert(messages).values(
+        ids.map((id, index) => ({
+          id,
+          channel: 'whatsapp' as const,
+          templateKey: 'qa',
+          recipientName: 'QA',
+          recipientPhone: index === 0 ? '5521999999999' : allowed,
+          priority: 100 - index,
+          renderedBody: 'teste',
+          scheduledAt: now,
+          nextAttemptAt: now,
+        })),
+      )
+      expect((await restricted.claimNextWhatsApp(now, 30000))?.id).toBe(ids[1])
+      expect(await restricted.claimNextWhatsApp(now, 30000)).toBeNull()
+      const [other] = await connection.db.select().from(messages).where(eq(messages.id, ids[0]!))
+      expect(other).toMatchObject({ status: 'QUEUED', attempts: 0, laneId: null })
+      expect((await repository.claimNextWhatsApp(now, 30000))?.id).toBe(ids[0])
+    } finally {
+      await connection.db.delete(messages).where(inArray(messages.id, ids))
+    }
+  })
   test('retirada persiste estado e evento uma vez, sem ficar disponível para envio', async () => {
     const service = new SuppressMessageService(repository, { now: () => now })
     expect((await service.execute(item.id, 'payments')).suppressed).toBe(true)

@@ -1,5 +1,103 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
+## Permissões por criança (16/12/2026, Mesa da família, lote 3)
+
+- **Tabela** `permissoes_da_crianca` (migration `0032_concerned_redwing`): chave
+  `(conta_id, perfil_id)` e os três interruptores. Sem linha, a criança segue
+  `permissoes_da_familia` (e, sem ela, `PERMISSOES_PADRAO`). A linha só vale para a criança
+  jogando NESTA conta. `perfil_id` cai na exclusão definitiva pelo catálogo.
+- **Permissão efetiva** (`application/permissoes-efetivas.ts`, regra no contrato:
+  `permissoesDaCrianca`). Toda conferência passa por ela, nunca pela regra da família sozinha:
+  - **irmãos**: precisa do "sim" das DUAS crianças (vale o "não" de qualquer uma). Quem desligou
+    recebe `desligado` / 403 `VISITAS_DESLIGADAS`. O irmão que desligou some da lista e a casa e o
+    fantasma dele dão 404 `IRMAO_NAO_ENCONTRADO`;
+  - **amigos**: o mesmo para quem visita e para quem mora na casa. A situação do cartão e o aceite
+    do convite são da conta: ligados se a família ou alguma criança com escolha própria liga.
+    Gerar convite confere a criança do convite;
+  - **fotos no Clube** (`GET /clube`): a da criança da sessão.
+- **Rotas**:
+  - `GET /familia/permissoes` continua só com os três campos; com `?porCrianca=1` traz
+    `porCrianca: [{perfilId, ...}]` (até 20, das mais recentes). As telas de antes leem com
+    `PermissoesDaFamiliaSchema` estrito: não mandar `porCrianca` sem o pedido;
+  - `PUT` aceita `PedidoDePermissoesSchema`: com `perfilId`, grava só aquela criança e devolve a
+    leitura com `porCrianca`; sem ele, a família, como antes (`?porCrianca=1` também vale aqui).
+    O `porCrianca` do corpo é ignorado.
+- **A criança é da família?** Já jogou nesta conta (`perfisDaConta`) ou o Members diz que sim
+  (`DireitoAoJogo.daConta`, pela cobertura: `not_authorized` = de outra conta). Recusa:
+  404 `CRIANCA_NAO_ENCONTRADA`. Members fora: 424. Sem Members (dev e testes) vale só quem jogou.
+- ⚠️ Mudar a regra da família NÃO muda a criança com escolha própria. Ainda não há como apagar a
+  escolha de uma criança para ela voltar a seguir a família.
+- **Testes**: `tests/unit/visitas.test.ts` (herança e regra do irmão),
+  `tests/unit/direito-familia-amigos.test.ts`, `tests/unit/direito-ao-jogo.test.ts`, o bloco
+  "permissões por criança" em `tests/integration/familia.test.ts` e `tests/db/familia.test.ts`.
+
+## O currículo de blocos sem a Jornada (07/12/2026, trilhas por faixa, T9)
+
+- O Members manda os cursos sem posto, sem papel e sem cursos-base, e a régua do jogador inteira
+  aberta. Curso sem posto não é "depois da ilha" (`coberturaDosBlocos` no contrato). O Quadro das
+  Cores segue exigindo um bloco de base da trilha, que agora vem só do repertório planejado
+  (`repertorio-planejado.json`).
+
+## Exclusão definitiva do perfil da criança: o par do jogo (lote 7, 06/12/2026)
+
+- **Rota:** `POST /arquipelago/internal/learner-removal/peer`, S2S direto do Auth com o
+  `INTERNAL_API_TOKEN`. Recusa `authorization` e `x-auth-*`; o gateway não a expõe (as rotas do
+  jogo lá são explícitas). Só existe com `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN`.
+- **Serviço:** `ServicoDaExclusaoDaCrianca` (`application/exclusao-da-crianca.ts`) relê o propósito
+  no Auth antes da transação.
+- **Repositório** (`repositorio-da-exclusao-da-crianca.ts`, política `arquipelago-learner-v1`):
+  - trava primeiro a linha do salvamento, como os escritores;
+  - acha no catálogo do Postgres as tabelas do esquema com `jogador_id`, `perfil_id` ou
+    `perfil_anfitriao` e apaga as linhas da criança, com o salvamento por último. Tabela nova
+    entra sozinha;
+  - perfil-padrão legado com o UUID da conta de quem pediu: o salvamento do adulto tem a mesma
+    chave. Nada sai; as contagens vão a `retained` e a operação vai à revisão.
+- **Recibo:** `recibos_da_exclusao_da_crianca` (migration `0031_sturdy_the_captain`).
+- **Teste:** `tests/db/exclusao-da-crianca.test.ts` (Postgres descartável).
+
+## O responsável pela sessão regular (app Família, 04/12/2026)
+
+`lerResponsavel` (`interfaces/http/identidade.ts`) aceita também a sessão REGULAR própria do
+adulto (`x-auth-regular-session-id`), lida pela regra única do core
+(`guardianSessionFromGatewayHeaders`): nunca junto do contexto Kids, de perfil, de suporte ou de
+desktop. `sessaoId` = id da família de refresh, e a cobertura por perfil segue no Members → Auth.
+**Desde 07/12/2026 (camada 3b do corte)** é o ÚNICO portador do responsável: a sessão adulta do
+Kids (contexto `parent`) é recusada em `lerResponsavel` e em `lerJogador`. Efeito: o suporte não lê
+mais as permissões e o tempo da família (a regra do portador regular recusa suporte).
+Testes: `tests/unit/identidade.test.ts` e o bloco das permissões em
+`tests/integration/familia.test.ts`.
+
+## Direito positivo ao jogo (P1-03, 01/12/2026; substitui o degrau da família do lote 12)
+
+A criança do Kids só joga com uma FONTE atual (plano direto, jogo avulso, bolsa ou concessão manual
+da equipe) decidida pelo Members para a SESSÃO dela: `POST /members/internal/arquipelago/direito`
+(`{actor: {userId: conta, profileId: perfil, sessionId}, action}` → `AccessDecision` do Core; o
+Members prova a sessão de novo no Auth). Nunca por ausência de classificação nem pela conta.
+- `DireitoAoJogo` (`application/direito-ao-jogo.ts`, leitor `MembrosHttp`, prazo 3 s): cache por
+  perfil e sessão só dentro da janela da decisão (no máximo 2 s). ⚠️ Fecha na falha: Members fora,
+  sem configuração, sem resposta ou formato estranho = `indisponivel` (nunca libera). A equipe e o
+  público ADULTO não são consultados (o adulto não tem fonte positiva na F1 e segue só pela política).
+- `Jogador.sessaoId` vem de `x-auth-kids-session-id`; `Jogador.direito` (`liberado|negado|indisponivel`)
+  e `decidirAcesso`: qualquer valor diferente de `liberado` bloqueia com `MOTIVO_SEM_DIREITO`
+  (`publico-desligado`, reaproveitado: motivo novo é contrato do jogo compilado).
+- A porta `exigirDireito` (`interfaces/http/direito.ts`, `onBeforeHandle` no servidor) antes de toda
+  rota de quem joga: 403 `ACESSO_BLOQUEADO` sem fonte; 424 `DIREITO_INDISPONIVEL` com Members/Auth
+  fora (424, não 5xx, pelo disjuntor do gateway). `/acesso` (no `ServicoDoJogo`) responde o motivo e
+  também 424 na indisponibilidade. Fora da porta: `/acesso`, `/cliente/*`, `/admin/*`, o responsável,
+  a equipe e o adulto. A composição SEMPRE liga a porta: sem `MEMBERS_URL`/token, a criança não joga.
+- Cartão do tempo livre e semana da família: `POST /members/internal/arquipelago/cobertura`
+  (responsável na própria sessão, `read_progress` atual por perfil no Auth). Visitas de amigos:
+  `POST /members/internal/arquipelago/cobertura-das-casas` (só o fato de licença do anfitrião).
+  Semana/limite: cobertura indisponível (inclusive resultado individual unavailable ou sem SID)
+  responde424DIREITO_INDISPONIVEL, sem afirmar falta de licença ou publicar conjunto parcial.
+  Set vazio permanece ausência confirmada; visita de casas mantém sua regra de não mostrar na falha.
+  RED3casos e GREEN37/133 em quatro suítes, incluindo HTTP real424 de semana/limite. Revisão
+  independente limpa. Não qualifica namespace/proveniência do relatório para B: o BFF/perfisDaConta
+  e os limites por conta ainda precisam do corte próprio. Não fecha P1-03 ou P1-02.
+- Testadores do jogo na staging recebem a fonte pela concessão manual do Admin (Direitos de acesso).
+- Testes: `tests/unit/acesso.test.ts`, `tests/unit/direito-ao-jogo.test.ts`,
+  `tests/unit/direito-familia-amigos.test.ts` e `tests/integration/direito.test.ts`.
+
 ## Planejamento editorial antes dos cursos, 02/11/2026
 
 O catálogo remoto só inclui cursos publicados. No adulto, ter somente o Cadê como extra
@@ -367,19 +465,17 @@ dois, o serviço sobe igual e as leituras ficam desligadas.
 - `domain/membros.port.ts` (`PortaDosMembros`, `MembrosIndisponiveisError` com o motivo) e
   `infrastructure/members/membros-http.ts` (teto de `TEMPO_DA_LEITURA_MS`, resposta validada pelo
   contrato: formato estranho conta como indisponível).
-- `application/mapa-das-ilhas.ts` (`ConferenciaDoMapa`): na subida, sem segurar o boot, confere o
-  mapa ilha → posto do contrato contra `GET /jornada` (`conferirMapaDasIlhas`). Problema vai ao log
-  (`arquipelago.mapa_das_ilhas_invalido`) e ao `/readyz` (`mapaDasIlhas`: `desligada`, `pendente`,
-  `ok`, `com-problemas`, `indisponivel`), que continua 200.
+- A conferência do mapa ilha → posto contra a jornada publicada (`ConferenciaDoMapa`, `GET /jornada`,
+  `mapaDasIlhas` no `/readyz` e `mapa` na cobertura do Admin) saiu em 07/12/2026 (trilhas por
+  faixa, T9): o jogo não depende mais da Jornada do Criador.
 - `application/leituras-dos-membros.ts` (`LeiturasDosMembros`): posto e blocos de quem joga
   (`GET /jogador`, cache de 30 s por pessoa, teto de 5 mil no processo) e o currículo de blocos
   (`GET /curriculo-de-blocos`, 5 min por público); pedidos iguais dividem a ida e falha não fica no
   cache. Sem Members, ou com ele fora, `PlataformaIndisponivelError` → 424 (nunca 5xx: o disjuntor
   do gateway contaria contra o jogo inteiro).
 - `application/servico-das-cartas.ts` (`ServicoDasCartas`): `GET /arquipelago/cartas`.
-- Testes: `tests/unit/mapa-das-ilhas.test.ts` (postos do contrato iguais ao `JOURNEY_LEVEL_SLUGS`
-  do core, conferência e adaptador), `tests/unit/leituras-dos-membros.test.ts` e os cartões em
-  `tests/integration/http.test.ts`.
+- Testes: `tests/unit/leituras-dos-membros.test.ts`, o adaptador em
+  `tests/unit/galeria-portas.test.ts` e os cartões em `tests/integration/http.test.ts`.
 
 ## Seção Jogo do Admin: cadastro dos desafios (27/10/2026)
 
@@ -532,7 +628,7 @@ Regras do jogo, em linguagem da dona e com onde mudar cada número: `docs/arquip
 | `GET /familia/limite?perfis=` | responsável do Kids | o limite diário da família e `algumaCriancaVe` (algum dos perfis da conta, mandados pelo BFF dos pais, vê o jogo pela política de acesso); perfis fora do formato → 400 |
 | `PUT /familia/limite` | responsável do Kids | muda o limite diário da família (padrão 30, de 10 a 240, passo 5) |
 | `GET /familia/semana?perfis=` | responsável do Kids | a semana de cada criança que vê o jogo e que guardou o jogo nesta conta (desafios aprovados, objetos com aparência do Pinta e do Molda, tempo livre na janela); as outras em `aindaSemJogo` |
-| `GET` e `PUT /familia/permissoes` | responsável do Kids | as permissões de visita da família (sem nada gravado, `PERMISSOES_PADRAO`); suporte não grava |
+| `GET` e `PUT /familia/permissoes` | responsável do Kids | as permissões de visita da família (sem nada gravado, `PERMISSOES_PADRAO`); suporte não grava. Por criança (16/12/2026): `?porCrianca=1` e `perfilId` no corpo, ver o topo |
 | `GET /galeria` | jogador liberado | as aparências da galeria pagas, o saldo de moedas (`null` sem a leitura) e `ilimitado` (equipe) |
 | `POST /galeria/compras` | jogador liberado, sem suporte | `{aparencia, chave}`: debita no Members e só então vale; saldo curto → 409 `SALDO_INSUFICIENTE` com `preco` e `saldo`; porta fora → 424 |
 | `GET /irmaos` | jogador liberado | os irmãos (mesma conta em `perfis_da_conta`, que veem o jogo) com o melhor de cada percurso e `temCasa`, sem nomes; `situacao: 'desligado'` com as visitas de irmãos desligadas; adulto, lista vazia (fase3-12) |
@@ -542,7 +638,8 @@ Regras do jogo, em linguagem da dona e com onde mudar cada número: `docs/arquip
 - **Quem é quem** (`interfaces/http/identidade.ts`, mesmas regras de sessão do Members): sessão de
   perfil (`x-auth-account-id`, contexto `student` ou ausente) = criança do Kids, salvamento no
   PERFIL e limite na CONTA da família; sem perfil e sem contexto do Kids = membro adulto, sem
-  limite; contexto `parent` = responsável, que não joga e só muda o limite.
+  limite; o responsável (sessão regular, sem perfil) joga como adulto e muda o limite pelas rotas
+  da família. Qualquer outro contexto do Kids (inclusive o antigo `parent`) dá 403.
 - **Suporte** (`x-auth-impersonator-id`, em qualquer modo: o gateway não injeta nem limpa o modo) só lê: gravar salvamento ou limite dá
   403 `SOMENTE_LEITURA` e o tempo não é somado.
 - **Quem vê o jogo** (`domain/acesso.ts`): `ARQUIPELAGO_MODO` desligado (todos bloqueados,

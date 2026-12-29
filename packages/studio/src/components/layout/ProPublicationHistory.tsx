@@ -1,5 +1,7 @@
 import type { StudioPublication } from '@sistemazero/core/studio/python-publication'
+import { Link2, RotateCcw, RotateCw, Unlink } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { Abrindo, Button, NotaDaJanela } from '#ui'
 import { flushProjectOperations } from '../../state/projectOperations'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStoreApi } from '../../state/projectStore'
@@ -103,64 +105,62 @@ export function ProPublicationHistory({
     }
   }
   return (
-    <section
-      aria-label="Versões do jogo publicado"
-      className="mb-4 space-y-2 rounded-lg border border-sz-border p-3 text-sm"
-    >
-      <p className="font-semibold">Versões do jogo</p>
-      <p className="text-sz-fg-soft">
+    <section aria-label="Versões do jogo publicado" className="sz-versoes-do-link">
+      <h3>Versões do jogo</h3>
+      <p>
         Para pôr a versão de agora no link, use o botão Atualizar. Aqui você volta a uma versão
         antiga ou desliga o link.
       </p>
-      {error && (
-        <p role="alert" className="text-sz-error">
-          {error}
-        </p>
-      )}
-      <button
-        type="button"
-        disabled={busy}
-        onClick={() => setReload((value) => value + 1)}
-        className="underline disabled:opacity-50"
-      >
-        Atualizar histórico
-      </button>
-      {busy && <p role="status">Verificando a publicação…</p>}
-      {state && (
+      {error ? <NotaDaJanela tom="falha">{error}</NotaDaJanela> : null}
+      {busy ? <Abrindo>Verificando a publicação…</Abrindo> : null}
+      {state ? (
         <>
           <p role="status">{state.disabled ? 'Link desativado' : 'Link ativo'}</p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void change(state.activeRevision, !state.disabled)}
-              className="rounded border border-sz-border px-3 py-2 disabled:opacity-50"
-            >
-              {state.disabled ? 'Reativar link' : 'Desativar link'}
-            </button>
-          </div>
-          <ol className="space-y-2">
+          <ol>
             {state.revisions.map((revision, index) => (
-              <li key={revision.id} className="flex flex-wrap items-center justify-between gap-2">
+              <li key={revision.id}>
                 <span>
                   Versão {index + 1} · {new Date(revision.createdAt).toLocaleString('pt-BR')}
                   {revision.id === state.activeRevision ? ' · atual' : ''}
                 </span>
-                {revision.id !== state.activeRevision && (
-                  <button
-                    type="button"
+                {revision.id === state.activeRevision ? null : (
+                  <Button
+                    size="sm"
+                    variant="subtle"
+                    icone={RotateCcw}
                     disabled={busy}
                     onClick={() => void change(revision.id, state.disabled)}
-                    className="underline disabled:opacity-50"
                   >
                     Restaurar no link
-                  </button>
+                  </Button>
                 )}
               </li>
             ))}
           </ol>
         </>
-      )}
+      ) : null}
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant="ghost"
+          icone={RotateCw}
+          disabled={busy}
+          onClick={() => setReload((value) => value + 1)}
+        >
+          Atualizar histórico
+        </Button>
+        {state ? (
+          <Button
+            size="sm"
+            variant="ghost"
+            icone={state.disabled ? Link2 : Unlink}
+            disabled={busy}
+            onClick={() => void change(state.activeRevision, !state.disabled)}
+          >
+            {state.disabled ? 'Reativar link' : 'Desativar link'}
+          </Button>
+        ) : null}
+      </div>
     </section>
   )
 }

@@ -107,8 +107,8 @@ async function renderDialog(ferramenta: 'pinta' | 'molda' | 'estudio' = 'pinta')
     container.remove()
   }
   async function click(label: string) {
-    const button = [...container.querySelectorAll('button')].find((item) =>
-      item.textContent?.includes(label),
+    const button = [...container.querySelectorAll('button')].find(
+      (item) => item.getAttribute('aria-label') === label || item.textContent?.includes(label),
     )
     if (!button) throw new Error(`Botão ausente: ${label}`)
     await act(async () => button.click())
@@ -118,6 +118,10 @@ async function renderDialog(ferramenta: 'pinta' | 'molda' | 'estudio' = 'pinta')
 
 test('entrega o desenho somente depois do salvamento', async () => {
   const ui = await renderDialog()
+  expect(ui.container.querySelector('header .kz-quadrado')?.getAttribute('aria-label')).toBe(
+    'Voltar ao jogo',
+  )
+  expect(ui.container.querySelector('header .kz-botao--terminar')?.textContent).toBe('Usar no jogo')
   await ui.click('Usar no jogo')
   expect(saves).toBe(1)
   expect(ui.finished).toEqual(['desenho-1'])
@@ -137,6 +141,9 @@ test('falha de salvamento não encerra a ferramenta; saída sem confirmação ex
   expect(ui.container.textContent).toContain('Não consegui guardar')
   await ui.click('Sair sem guardar')
   expect(ui.finished).toEqual([])
+  expect(ui.container.querySelector('[role="alert"] .kz-botao--tirar')?.textContent).toBe(
+    'Sair mesmo assim',
+  )
   await ui.click('Sair mesmo assim')
   expect(ui.finished).toEqual([null])
 })

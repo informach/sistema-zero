@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa desenha uma estrela: repete 5 vezes “ande 10 e gire 144°”. Quantas voltas inteiras a seta dá até fechar?

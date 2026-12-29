@@ -1,0 +1,303 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-06-estruturas-numericas",
+  "title": "Fatores, primos, representações e relações",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: O produto é um encontro, mas é o primeiro?\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-ideia-1",
+      "plannedVideo": "Título: Listar ou decompor\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: O primeiro encontro é o menor múltiplo comum, o MMC.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O sino A toca a cada 18 s e o apito B a cada 24 s. Toque em +18 s para marcar A.",
+                "hints": [
+                  "Liste os toques de A e de B. O primeiro encontro é o menor número que está nas duas listas."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_sinais",
+                  "momento": 1,
+                  "a": 18,
+                  "b": 24,
+                  "ate": 96,
+                  "marca": 6,
+                  "brilho": true,
+                  "multiplos": true,
+                  "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "18 s e 24 s: voltam a tocar juntos antes de 1 minuto?",
+                    "opcoes": ["Antes", "Depois"]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para sinais de 18 e 24 s",
+                    "linhas": [
+                      "A toca aos 18, 36, 54, 72 segundos…",
+                      "B toca aos 24, 48, 72 segundos…",
+                      "Tocam juntos em 18 × 24 = 432 segundos.",
+                      "Resposta: 432 s."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Pelos primos, 18 = 2 × 3² e 24 = 2³ × 3: o primeiro encontro é 2³ × 3² = 72 s.",
+                      "6 divide 18 e 24: tocam juntos aos 6 s.",
+                      "Somar: 18 + 24 = 42 s."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_sinais",
+                  "encontro": 72,
+                  "registro": [
+                    {
+                      "certo": 54,
+                      "erros": [
+                        {
+                          "valor": 60,
+                          "fala": "60 é 36 + 24, o passo de B. A toca a cada 18 s."
+                        }
+                      ],
+                      "outro": "Os toques de A vão de 18 em 18. Confira o toque que vem depois do 36."
+                    },
+                    {
+                      "certo": 72,
+                      "erros": [
+                        {
+                          "valor": 432,
+                          "fala": "18 × 24 também é um encontro, mas não o primeiro."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 divide os dois. A pergunta é quando tocam juntos."
+                        },
+                        {
+                          "valor": 42,
+                          "fala": "Somar não dá o encontro: 42 não é múltiplo de 18."
+                        }
+                      ],
+                      "outro": "Procure a primeira marca que brilha nas duas trilhas."
+                    }
+                  ],
+                  "toques": {
+                    "ambos": "{n} também é encontro, mas antes já tocaram juntos.",
+                    "soA": "Aos {n} s só o sino A toca.",
+                    "soB": "Aos {n} s só o apito B toca."
+                  },
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 60,
+                      "marca": "trilha-a"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "trilha-a"
+                    }
+                  ],
+                  "explanation": "Isso! 72 está nas duas listas: 18 = 2 × 3² e 24 = 2³ × 3, e o MMC é 2³ × 3² = 72.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os múltiplos de 18.",
+                      "Esta está certa: são os múltiplos de 24.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 72 está nas duas listas: 18 = 2 × 3² e 24 = 2³ × 3, e o MMC é 2³ × 3² = 72.",
+                      "Aos 6 s nenhum sinal toca. 6 divide os dois; o encontro é múltiplo.",
+                      "42 não está na lista de A: 18, 36, 54."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: Na decomposição, cada primo entra com a maior quantidade de vezes que aparece.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o sino toca a cada 14 s e o apito, a cada 35 s. Marque os toques de A.",
+                "hints": ["Decomponha 14 e 35 em primos. Que primo os dois têm em comum?"],
+                "config": {
+                  "mechanic": "aula_inv_sinais",
+                  "momento": 2,
+                  "a": 14,
+                  "b": 35,
+                  "ate": 98,
+                  "marca": 7,
+                  "brilho": false,
+                  "multiplos": false,
+                  "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "14 e 35. Vão coincidir antes de 14 × 35 segundos?",
+                    "opcoes": ["Antes", "Só em 14 × 35"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 14 e 35 s",
+                    "linhas": [
+                      "A toca de 14 em 14 s; B, de 35 em 35 s.",
+                      "35 é múltiplo de 14, então aos 35 s tocam juntos.",
+                      "Confere: B toca aos 35 s.",
+                      "Resposta: 35 s."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Nada: 35 é o maior dos dois, então é o encontro.",
+                      "Devia ser 14 × 35 = 490 s.",
+                      "35 não é múltiplo de 14: A toca aos 14, 28, 42. Pelos primos, o 1º encontro é 70."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_sinais",
+                  "encontro": 70,
+                  "registro": [
+                    {
+                      "certo": 70,
+                      "erros": [
+                        {
+                          "valor": 490,
+                          "fala": "Também é encontro, mas antes já tocaram juntos."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "Aos 7 s nenhum sinal toca."
+                        },
+                        {
+                          "valor": 35,
+                          "fala": "A toca aos 14, 28, 42: não toca aos 35."
+                        },
+                        {
+                          "valor": 49,
+                          "fala": "Somar não dá o encontro: A não toca aos 49."
+                        }
+                      ],
+                      "outro": "Compare as marcas: quando as duas trilhas tocam?"
+                    }
+                  ],
+                  "toques": {
+                    "ambos": "Também é encontro, mas antes já tocaram juntos.",
+                    "soA": "A toca aos {n}, mas B não: confira os toques de B, de 35 em 35.",
+                    "soB": "B toca aos {n}, mas A não: confira os toques de A, de 14 em 14."
+                  },
+                  "explanation": "70 s! 14 = 2 × 7 e 35 = 5 × 7: o 7 comum entra uma vez, 2 × 5 × 7 = 70.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "",
+                      "Esta confere só o B. O erro começou antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Ser o maior não basta: A toca aos 14, 28, 42. Não toca aos 35.",
+                      "Aos 490 também tocam juntos, mas antes já coincidiram.",
+                      "70 s! 14 = 2 × 7 e 35 = 5 × 7: o 7 comum entra uma vez, 2 × 5 × 7 = 70."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Revisão com critério: o maior é múltiplo do menor?\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O produto é um encontro, mas é o primeiro?",
+      "objective": "Achar o primeiro encontro de dois ciclos como o mínimo múltiplo comum, pelas listas de múltiplos e pela decomposição em primos, e explicar por que o produto dos dois tempos é um encontro, mas nem sempre o primeiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Listar ou decompor",
+      "objective": "Achar o primeiro encontro de dois ciclos como o mínimo múltiplo comum, pelas listas de múltiplos e pela decomposição em primos, e explicar por que o produto dos dois tempos é um encontro, mas nem sempre o primeiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar o primeiro encontro de dois ciclos como o mínimo múltiplo comum, pelas listas de múltiplos e pela decomposição em primos, e explicar por que o produto dos dois tempos é um encontro, mas nem sempre o primeiro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: o maior é múltiplo do menor?",
+      "objective": "Achar o primeiro encontro de dois ciclos como o mínimo múltiplo comum, pelas listas de múltiplos e pela decomposição em primos, e explicar por que o produto dos dois tempos é um encontro, mas nem sempre o primeiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-6-ideia-2",
+    "video-6-ideia-3",
+    "video-6-ideia-4",
+    "video-6-ideia-5"
+  ]
+}

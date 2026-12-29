@@ -1,0 +1,326 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-59-inteiros-racionais",
+  "title": "Sinais, frações e operações com significado",
+  "blocks": [
+    {
+      "key": "video-59-ideia",
+      "plannedVideo": "Título: A tábua cortada em duas\n\nFala integral e direção visual no roteiro 59-inteiros-racionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-59-aplicar",
+      "plannedVideo": "Título: Testar pares ou usar a fórmula\n\nFala integral e direção visual no roteiro 59-inteiros-racionais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: sem o pedaço da diferença, as duas barras ficam iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 35; o maior tem o pedaço 19 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": ["O pedaço é a diferença. O que acontece com as duas barras sem ele?"],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 35,
+                  "diferenca": 19,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "Soma 35 e diferença 19. O menor passa de 10?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Duas colegas dividem R$ 1900 de aluguel; o quarto maior paga R$ 300 a mais. Quanto paga quem fica no quarto maior?",
+                    "metodos": [
+                      "Dividir R$ 1900 por 2: R$ 950 cada",
+                      "Tirar 300, dividir por 2 e devolver os 300",
+                      "Pagar pelo tamanho do quarto em m²"
+                    ],
+                    "pergunta": "Como saber que R$ 1100 está certo?",
+                    "razoes": [
+                      "Porque o quarto maior paga sempre a metade mais um pouco.",
+                      "Porque 1100 é um número redondo.",
+                      "Voltando ao combinado: 1100 + 800 = 1900 e 1100 − 800 = 300."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 27,
+                  "registro": [
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 54,
+                          "fala": "Tire o pedaço: é menos, não mais."
+                        }
+                      ],
+                      "outro": "Tire da soma o pedaço da diferença."
+                    },
+                    {
+                      "certo": 8,
+                      "outro": "Reparta em 2 barras iguais."
+                    },
+                    {
+                      "certo": 27,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é o menor. O maior tem o pedaço 19 a mais."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "O pedaço volta para o maior: some, não tire."
+                        },
+                        {
+                          "valor": 19,
+                          "fala": "19 é só o pedaço. Some o menor e o pedaço."
+                        },
+                        {
+                          "valor": 35,
+                          "fala": "35 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Some o menor e o pedaço."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 54,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 8,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 11,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 19,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 27: 27 + 8 = 35 e 27 − 8 = 19.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "950 e 950 têm diferença 0, não 300. Falta usar a segunda condição.",
+                      "É a mesma matemática da aula: tira a diferença, reparte e devolve: R$ 1100 no quarto maior.",
+                      "Faz sentido numa conversa, mas não responde: o combinado já diz R$ 300 a mais."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Isso não dá o valor: R$ 1000 também é, e 1000 e 900 têm diferença 100, não 300.",
+                      "Ser redondo não prova: 1200 e 700 também somam 1900, mas a diferença é 500.",
+                      "Isso! O maior é 27: 27 + 8 = 35 e 27 − 8 = 19."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o maior é metade da soma mais metade da diferença.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 38 e a diferença é 14. Tire o pedaço e descubra o maior.",
+                "hints": ["Sem o pedaço, reparta o que sobra; depois o pedaço volta ao maior."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 38,
+                  "diferenca": 14,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "Soma 38 e diferença 14. O maior é 19 + 14 = 33?",
+                    "opcoes": ["É 33", "Não é"]
+                  },
+                  "situacao": {
+                    "contexto": "Em dois turnos, uma loja vendeu 96 sacos de cimento; de manhã vendeu 18 a mais que à tarde. Quantos de manhã?",
+                    "metodos": [
+                      "Tirar 18, dividir por 2 e somar 18",
+                      "Dividir 96 por 2: 48 sacos",
+                      "Olhar o relatório do caixa"
+                    ],
+                    "pergunta": "O que garante os 57 sacos?",
+                    "razoes": [
+                      "Porque 57 é mais que a metade de 96.",
+                      "Conferindo: 57 + 39 = 96 e 57 − 39 = 18. Soma e diferença batem.",
+                      "Porque 96 é par, então a conta sempre fecha."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 26,
+                  "registro": [
+                    {
+                      "certo": 26,
+                      "erros": [
+                        {
+                          "valor": 19,
+                          "fala": "Metade da soma não confere a diferença: o maior tem 14 a mais que o menor."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "24 são as duas barras iguais juntas."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é o menor."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "14 é a diferença, o pedaço."
+                        },
+                        {
+                          "valor": 33,
+                          "fala": "Metade da soma mais o pedaço inteiro passa da conta: o pedaço também foi repartido."
+                        },
+                        {
+                          "valor": 52,
+                          "fala": "Somou o pedaço à soma. Tire o pedaço antes de repartir."
+                        }
+                      ],
+                      "outro": "Reparta as barras iguais e junte o pedaço ao maior."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 19,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 24,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 14,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 33,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 52,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 26: 26 + 12 = 38 e 26 − 12 = 14.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: sem os 18 a mais, os dois turnos ficam iguais. De manhã, 57 sacos.",
+                      "48 e 48 têm diferença 0, não 18. Metade da soma só serve sem diferença.",
+                      "Faz sentido na loja, mas não responde: a pergunta pede quantos sacos saíram de manhã."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Mais que a metade não basta: 55 também é, e 55 e 41 têm diferença 14, não 18.",
+                      "O maior é 26: 26 + 12 = 38 e 26 − 12 = 14.",
+                      "Ser par não basta: soma 96 e diferença 17 dariam 56,5 e 39,5."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A tábua cortada em duas",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo ao meio e devolvendo o pedaço ao maior, escrever x + y = S e x − y = D, justificar por que o maior é metade da soma mais metade da diferença e dizer quando o menor sairia negativo.",
+      "intent": "explanation",
+      "blockKeys": ["video-59-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-59-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Testar pares ou usar a fórmula",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo ao meio e devolvendo o pedaço ao maior, escrever x + y = S e x − y = D, justificar por que o maior é metade da soma mais metade da diferença e dizer quando o menor sairia negativo.",
+      "intent": "explanation",
+      "blockKeys": ["video-59-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-59-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo ao meio e devolvendo o pedaço ao maior, escrever x + y = S e x − y = D, justificar por que o maior é metade da soma mais metade da diferença e dizer quando o menor sairia negativo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

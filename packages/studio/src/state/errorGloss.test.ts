@@ -2,6 +2,11 @@ import { describe, expect, it } from 'bun:test'
 import { glossErrorMessage } from './errorGloss'
 
 describe('glossErrorMessage', () => {
+  it('orienta a tentar de novo quando o palco da Cena Viva não carregou', () => {
+    expect(glossErrorMessage('ReferenceError: SZCenaViva is not defined')).toContain(
+      'Rodar de novo',
+    )
+  })
   it('reconhece "is not defined" e cita o nome', () => {
     const gloss = glossErrorMessage('x is not defined')
     expect(gloss).not.toBeNull()

@@ -1,0 +1,133 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-2",
+  "title": "Escolhas que cabem",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que ajuda agora?\n\nEscolher entre duas opções pelo que a personagem quer fazer agora, quando as fichas só dão para uma.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que saiu e o que ficou\n\nComparar o que sobrou em duas compras e prever que usar menos fichas deixa mais na carteira.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Brinque com Debinha. Você pode tocar ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O lápis quebrou. Para terminar a casa, Debinha precisava de outro lápis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Debinha quer terminar o desenho. O que ajuda agora?",
+                "hints": [
+                  "Imagine fazer um traço no papel.",
+                  "Depois do desenho, a brincadeira mudou."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "desenho",
+                  "depois": "Desenho pronto! Agora ela quer brincar no quintal. E agora?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "desenho",
+                  "inicio": 1,
+                  "fim": [2],
+                  "ajuste": "A bola rola, mas não desenha. O que faz um risco no papel?",
+                  "tente": "O desenho já ficou pronto. O que ajuda a brincar no quintal?",
+                  "explanation": "Cada coisa ajudou na sua hora. O que ela queria fazer mudou, e a escolha também."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Da outra vez, Debinha usou três das cinco fichas e sobraram duas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Hoje o picolé custa duas fichas. Use só duas das cinco.",
+                "hints": [
+                  "Toque para separar as fichas usadas.",
+                  "Compare as duas carteiras, uma ficha de cada lado."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "sobrou",
+                  "depois": "Da outra vez, sobraram duas. Sobrou mais antes ou agora?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "sobrou",
+                  "inicio": 2,
+                  "fim": [2],
+                  "ajuste": "Falta usar mais uma ficha.",
+                  "excesso": "Use só duas. Toque nas que passaram para trazer de volta.",
+                  "tente": "Faça pares. Qual carteira tem uma ficha sem par?",
+                  "explanation": "Agora sobraram três. Usar uma ficha a menos deixou uma a mais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que ajuda agora?",
+      "objective": "Escolher entre duas opções pelo que a personagem quer fazer agora, quando as fichas só dão para uma.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que saiu e o que ficou",
+      "objective": "Comparar o que sobrou em duas compras e prever que usar menos fichas deixa mais na carteira.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mudar a escolha quando o objetivo muda e comparar duas sobras.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

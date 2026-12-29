@@ -549,6 +549,7 @@ function SubstituteInvoiceDialog({
   const [customerName, setCustomerName] = useState('')
   const [customerDocument, setCustomerDocument] = useState('')
   const [serviceDescription, setServiceDescription] = useState('')
+  const [adjustToNetPaid, setAdjustToNetPaid] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
@@ -556,18 +557,21 @@ function SubstituteInvoiceDialog({
       setCustomerName('')
       setCustomerDocument('')
       setServiceDescription('')
+      setAdjustToNetPaid(false)
     }
   }, [open])
 
   const hasField =
     customerName.trim().length > 0 ||
     customerDocument.trim().length > 0 ||
-    serviceDescription.trim().length > 0
+    serviceDescription.trim().length > 0 ||
+    adjustToNetPaid
 
   async function doSubstitute() {
     setSubmitting(true)
     try {
-      const body: Record<string, string> = {}
+      const body: Record<string, string | boolean> = {}
+      if (adjustToNetPaid) body.adjustToNetPaid = true
       if (customerName.trim()) body.customerName = customerName.trim()
       if (customerDocument.trim()) body.customerDocument = customerDocument.trim()
       if (serviceDescription.trim()) body.serviceDescription = serviceDescription.trim()
@@ -598,7 +602,7 @@ function SubstituteInvoiceDialog({
       open={open}
       onClose={onClose}
       title="Substituir nota fiscal"
-      description="Corrija o que saiu errado. Só os campos preenchidos mudam."
+      description="Corrija os dados ou confira o valor após uma devolução parcial."
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={submitting}>
@@ -616,6 +620,22 @@ function SubstituteInvoiceDialog({
           A nota de agora é <span className="font-semibold">cancelada e trocada</span> por uma nota
           nova com os dados corrigidos.
         </p>
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-sm">
+          <input
+            type="checkbox"
+            name="adjustToNetPaid"
+            checked={adjustToNetPaid}
+            onChange={(event) => setAdjustToNetPaid(event.target.checked)}
+            className="mt-0.5 size-4 shrink-0 accent-primary"
+          />
+          <span>
+            Ajustar ao valor líquido do pagamento
+            <span className="mt-1 block text-xs text-muted-foreground">
+              O sistema confere a devolução parcial liquidada e calcula o valor. Nenhum valor é
+              informado aqui. Sem redução comprovada, a nota não é criada por este ajuste.
+            </span>
+          </span>
+        </label>
         <Field
           label="Nome de quem comprou"
           hint={`Hoje: ${invoice.customer.name}`}

@@ -3,13 +3,8 @@
  * existe tem subject/body/variables/name atualizados; `active` é preservado).
  * Uso: `bun run templates:seed`.
  *
- * O conteúdo aqui é a FONTE DA VERDADE versionada dos templates padrão — rode o
- * seed após editar. E-mails usam HTML compatível com clientes de e-mail (tabelas
- * + CSS inline; nada de flex/grid/oklch) e a logo hospedada no R2 público
- * (`EMAIL_LOGO_URL` — default aponta p/ o bucket de DEV `testes`; em produção
- * suba a mesma PNG no bucket público de prod e exporte a env antes de rodar).
- * A PNG fonte está em `assets/logo-sistema-zero.png` (gerada do
- * `community/public/logo_white.svg` — tinta #0D1117, p/ fundo claro).
+ * O conteúdo aqui é a fonte dos modelos padrão. As logos viajam como anexos inline
+ * (Content-ID). O corpo é fluido até 600 px e usa tabelas e estilos compatíveis com e-mail.
  */
 import { EmailSender } from '../src/domain/sender/email-sender.aggregate'
 import { Template } from '../src/domain/template/template.aggregate'
@@ -17,6 +12,10 @@ import { loadEnv } from '../src/infrastructure/config/env'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 import { DrizzleSenderRepository } from '../src/infrastructure/persistence/drizzle/sender.repository'
 import { DrizzleTemplateRepository } from '../src/infrastructure/persistence/drizzle/template.repository'
+import { activityDemoRetentionTemplates } from './activity-demo-retention-templates'
+import { familyAnnualRenewalTemplates } from './family-annual-renewal-templates'
+import { familyPauseTemplates } from './family-pause-templates'
+import { familySubscriptionNoticeTemplates } from './family-subscription-notice-templates'
 import { subscriptionRecoveryTemplates } from './subscription-recovery-templates'
 
 // Logos EMBUTIDAS no e-mail (attachment inline + Content-ID, padrão do
@@ -122,6 +121,11 @@ function emailLayout(input: EmailLayoutInput): string {
   <title>Sistema Zero</title>
   <style>
     :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px !important; }
+      .btn a { padding-inline: 18px !important; }
+      .code { font-size: 28px !important; letter-spacing: 5px !important; }
+    }
     @media (prefers-color-scheme: dark) {
       body, .page { background: ${D_PAGE} !important; }
       .card { background: ${D_CARD} !important; border-color: ${D_BORDER} !important; }
@@ -143,7 +147,7 @@ function emailLayout(input: EmailLayoutInput): string {
   <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="${PAGE_BG}" class="page" style="background:${PAGE_BG};">
     <tr>
       <td align="center" style="padding:32px 16px;">
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="width:600px;max-width:100%;">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;max-width:600px;table-layout:fixed;overflow-wrap:anywhere;">
           <!-- Logo: chip (default/Gmail) + texto claro (só no dark desenhado) -->
           <tr>
             <td align="center" style="padding:0 0 24px;">
@@ -179,19 +183,12 @@ const small = (html: string) =>
   `<p class="mut" style="margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:20px;color:${MUTED};">${html}</p>`
 const divider = `<hr class="dvd" style="border:0;border-top:1px solid ${BORDER};margin:28px 0 20px;">`
 
-// ── Acesso infantil por aparelho (10/10/2026) ─────────────────────────────────
-// A criança entra pelo próprio perfil num computador que o responsável autorizou
-// na Área dos pais. Os rótulos em negrito são os da tela (community-kids:
-// `app/(auth)/login/page.tsx`, `app/pais/parents-client.tsx`,
-// `app/pais/_components/child-card.tsx` e `components/kids/study-device-manager.tsx`).
-// A conta pode nascer sem perfil, por isso "Adicionar criança" vem antes de
-// "Acesso nos aparelhos". Desde 11/10/2026 cada criança tem uma página própria:
-// salvar uma criança nova já abre a página dela, onde fica "Autorizar aparelho".
-
-/** Preparação do computador, em texto puro (WhatsApp) e em HTML (e-mail). */
+// Os dois canais usam o mesmo roteiro. Só os rótulos ganham destaque no e-mail.
+const DEVICE_SETUP_HTML =
+  'Depois de entrar, abra <strong>Minha família</strong>. Se precisar criar o perfil, toque em <strong>Adicionar uma criança</strong>. Se a criança já tem perfil, abra o dela. Na página da criança, abra <strong>Limites e aparelhos</strong> e toque em <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e toque em <strong>Gerar código</strong>. No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em <strong>Tenho um código</strong>. Digite o código do aparelho e toque em <strong>Entrar</strong>. A criança pode entrar pelo próprio perfil, sem sua senha nem o código do seu e-mail.'
 const DEVICE_SETUP = {
-  text: 'Depois de entrar como responsável, clique em Adicionar criança. Se a criança já tem perfil, clique em Acesso nos aparelhos no cartão dela. Na página da criança, clique em Autorizar aparelho e prepare o computador em que seu filho vai usar a plataforma, pelo prazo que você escolher. Nesse computador, se aparecer Quem vai entrar?, ele clica em Eu sou criador(a) e entra no próprio perfil, sem a sua senha e sem o código do seu e-mail.',
-  html: 'Depois de entrar como responsável, clique em <strong>Adicionar criança</strong>. Se a criança já tem perfil, clique em <strong>Acesso nos aparelhos</strong> no cartão dela. Na página da criança, clique em <strong>Autorizar aparelho</strong> e prepare o computador em que seu filho vai usar a plataforma, pelo prazo que você escolher. Nesse computador, se aparecer <strong>Quem vai entrar?</strong>, ele clica em <strong>Eu sou criador(a)</strong> e entra no próprio perfil, sem a sua senha e sem o código do seu e-mail.',
+  html: DEVICE_SETUP_HTML,
+  text: DEVICE_SETUP_HTML.replaceAll(/<\/?strong>/g, ''),
 }
 
 /** Conta que já existia: a autorização feita antes continua valendo. */
@@ -200,7 +197,7 @@ const DEVICE_ALREADY_READY =
 
 /** Esqueceu a senha: na entrada dos responsáveis, o código chega ao e-mail. */
 const PARENT_SIGN_IN_HELP =
-  'Não lembra a senha? Na entrada dos responsáveis, receba um código no seu e-mail ou use “Esqueci minha senha”.'
+  'Não lembra a senha? Na entrada do Família, escolha “Com código por e-mail” ou “Esqueci minha senha”.'
 
 // ── Presente adulto (20/10/2026; oferta do catálogo desde 15/11/2026) ─────────
 /** O que o presente adulto libera: o curso e o prazo prontos (`curso`, `prazo`). */
@@ -212,6 +209,10 @@ const adultGiftOrigin = (campaign: boolean) =>
 
 export const seeds = [
   ...subscriptionRecoveryTemplates({ emailLayout, p, ctaButton, fallbackLink }),
+  ...familyPauseTemplates({ emailLayout, p, ctaButton, fallbackLink }),
+  ...familySubscriptionNoticeTemplates({ emailLayout, p, ctaButton, fallbackLink }),
+  ...activityDemoRetentionTemplates({ emailLayout, p, ctaButton, fallbackLink }),
+  ...familyAnnualRenewalTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...(['kids-welcome', 'kids-new-access'] as const).flatMap((key) => {
     const first = key === 'kids-welcome'
     const greeting = first
@@ -219,8 +220,8 @@ export const seeds = [
       : 'Olá, {{nome}}! Há um novo acesso liberado para sua família.'
     const instruction = (where: 'botão' | 'link') =>
       first
-        ? `Crie sua senha pelo ${where} abaixo e entre na Área dos pais.`
-        : 'Entre na Área dos pais com o código enviado ao seu e-mail ou com sua senha.'
+        ? `Crie sua senha pelo ${where} abaixo e entre no Sistema Zero Família.`
+        : 'Entre no Sistema Zero Família com o código enviado ao seu e-mail ou com sua senha.'
     return [
       {
         key,
@@ -233,7 +234,7 @@ export const seeds = [
         body: emailLayout({
           preheader: first
             ? 'Crie sua senha e prepare o computador para seu filho entrar pelo próprio perfil.'
-            : 'O novo acesso já está na sua conta. Confira o computador do seu filho na Área dos pais.',
+            : 'O novo acesso já está na sua conta. Confira o computador do seu filho em Minha família.',
           title: first
             ? 'Compra confirmada! Falta preparar o acesso'
             : 'Há um novo acesso na sua conta',
@@ -242,7 +243,7 @@ export const seeds = [
             p(instruction('botão')),
             p(DEVICE_SETUP.html),
             ...(first ? [] : [p(DEVICE_ALREADY_READY)]),
-            ctaButton(first ? 'Criar senha da área dos pais' : 'Abrir a área dos pais', '{{link}}'),
+            ctaButton(first ? 'Criar senha e entrar' : 'Abrir Minha família', '{{link}}'),
             divider,
             small(
               'Cada criança e cada computador têm uma autorização própria. Você escolhe o prazo e pode encerrar o acesso quando precisar.',
@@ -286,20 +287,20 @@ export const seeds = [
     variables: ['nome', 'link'],
     body: emailLayout({
       preheader:
-        'Prepare o computador uma vez na Área dos pais. Perfis, criações e progresso continuam guardados.',
+        'Prepare o computador uma vez em Minha família, no Sistema Zero Família. Perfis, criações e progresso continuam guardados.',
       title: 'A entrada das crianças mudou',
       content: [
         p(
           'Olá, {{nome}}! Mudamos a forma de entrar na plataforma. Agora seu filho entra pelo próprio perfil, sem usar a sua senha nem o código que chega ao seu e-mail.',
         ),
         p(
-          'Para isso, você prepara o computador dele uma vez. Entre como responsável e, na <strong>Área dos pais</strong>, clique em <strong>Acesso nos aparelhos</strong> no cartão da criança. Na página dela, clique em <strong>Autorizar aparelho</strong> e escolha o prazo. Se estiver no celular, escolha <strong>Em outro aparelho</strong> e passe o código para a criança digitar no computador dela.',
+          'Para isso, você prepara o computador dele uma vez. Entre no Sistema Zero Família e, em <strong>Minha família</strong>, abra o perfil da criança. Em <strong>Limites e aparelhos</strong>, clique em <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e clique em <strong>Gerar código</strong>. O Família mostra um código para a criança digitar no computador dela.',
         ),
         p(
-          'Nesse computador, se aparecer <strong>Quem vai entrar?</strong>, a criança clica em <strong>Eu sou criador(a)</strong> e escolhe o próprio perfil. Irmãos no mesmo computador recebem cada um a sua autorização, na página de cada criança.',
+          'No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em <strong>Tenho um código</strong>. Digite o código do aparelho e toque em <strong>Entrar</strong>. Irmãos no mesmo computador recebem cada um a sua autorização, na página de cada criança.',
         ),
         p('Os perfis, as criações e o progresso continuam guardados. Ninguém precisa recomeçar.'),
-        ctaButton('Abrir a área dos pais', '{{link}}'),
+        ctaButton('Abrir Minha família', '{{link}}'),
         divider,
         small(
           'Por segurança, quem já estava com a plataforma aberta vai precisar entrar de novo uma vez.',
@@ -318,14 +319,51 @@ export const seeds = [
     variables: ['nome', 'link'],
     body: [
       'Olá, {{nome}}! Mudamos a forma de entrar na plataforma. Agora seu filho entra pelo próprio perfil, sem usar a sua senha nem o código que chega ao seu e-mail.',
-      'Você prepara o computador dele uma vez: entre como responsável pelo link abaixo, clique em Acesso nos aparelhos no cartão da criança e, na página dela, em Autorizar aparelho. Se estiver no celular, escolha Em outro aparelho e passe o código para a criança digitar no computador dela.',
+      'Você prepara o computador dele uma vez: entre no Sistema Zero Família pelo link abaixo, abra Minha família e escolha o perfil da criança. Em Limites e aparelhos, clique em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. O Família mostra um código para a criança digitar no computador dela.',
       '{{link}}',
-      'Nesse computador, se aparecer Quem vai entrar?, a criança clica em Eu sou criador(a) e escolhe o próprio perfil. Os perfis, as criações e o progresso continuam guardados.',
+      'No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em Tenho um código. Digite o código do aparelho e toque em Entrar. Os perfis, as criações e o progresso continuam guardados.',
     ].join('\n\n'),
   },
-  // Compra de curso PARA PAIS (10/12/2026): quem compra assiste na própria área dos pais, sem
+  // Compra de curso PARA PAIS (10/12/2026): quem compra assiste no próprio Família (Para pais), sem
   // criança nem aparelho, e entra com o código do e-mail. Novo ou recorrente, sem link de senha.
-  // `link` = `<kids>/pais/cursos/<slug>` (sem sessão, a entrada dos responsáveis volta ao curso).
+  // `link` = `<familia>/login?next=/cursos/<slug>` (com sessão, abre direto o curso). A entrada do
+  ...(process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+    ? [
+        {
+          key: 'parents-course-start',
+          channel: 'email' as const,
+          name: 'Família · primeira aula',
+          subject: 'Seu curso já está no Família',
+          variables: ['nome', 'curso', 'link', 'aula', 'pergunta', 'orientacao'],
+          body: emailLayout({
+            preheader: 'Entre com o e-mail da compra e abra sua primeira aula.',
+            title: 'Seu curso já está no Família',
+            content: [
+              p('Oi, {{nome}}! Seu pagamento foi confirmado. O curso já está na sua conta.'),
+              p('<strong>{{curso}}</strong><br>Aula 1 · {{aula}}'),
+              p('<strong>{{pergunta}}</strong> {{orientacao}}'),
+              ctaButton('Começar a primeira aula', '{{link}}'),
+              p(
+                'Entre com o e-mail da compra. Você pode pedir um código de 6 números ou usar sua senha. Para voltar, abra Aprender no Família.',
+              ),
+              divider,
+              small('Precisou de ajuda? Escreva para contato@sistemazero.com.br.'),
+              fallbackLink('{{link}}'),
+            ].join('\n'),
+            footerNote:
+              'Você recebeu este e-mail porque uma compra foi realizada com este endereço.',
+          }),
+        },
+        {
+          key: 'parents-course-start',
+          channel: 'whatsapp' as const,
+          name: 'Família · abrir meu curso',
+          variables: ['nome', 'link'],
+          body: 'Oi, {{nome}}! Seu curso já está disponível no Sistema Zero Família. Entre com o e-mail da compra. Se preferir, peça um código na tela de entrada. O código é só seu. Não envie por mensagem.\n\nAbrir meu curso · {{link}}',
+        },
+      ]
+    : []),
+  // Família abre na senha: o texto manda escolher "Com código por e-mail" (rótulo real da tela).
   {
     key: 'parents-course-access',
     channel: 'email' as const,
@@ -336,14 +374,12 @@ export const seeds = [
       preheader: 'Entre com o código que chega no seu e-mail e assista à primeira aula.',
       title: 'Compra confirmada! Seu curso está liberado',
       content: [
+        p('Olá, {{nome}}! Você já pode começar <strong>{{curso}}</strong>.'),
         p(
-          'Olá, {{nome}}! Sua compra foi confirmada e o curso <strong>{{curso}}</strong> já está na sua conta, em Cursos para pais.',
+          'Se precisar entrar, escolha <strong>Com código por e-mail</strong>. Informe o e-mail da compra, toque em <strong>Enviar código</strong> e use os seis números que chegarem aqui.',
         ),
-        p(
-          'Para assistir, toque no botão abaixo e digite o e-mail desta compra. Depois toque em <strong>Enviar código</strong>: um código de 6 números chega neste e-mail em alguns segundos. Digite o código e toque em <strong>Entrar</strong>. O curso abre logo em seguida.',
-        ),
-        p('Você não precisa criar senha nem cadastrar criança para assistir.'),
-        ctaButton('Assistir ao curso', '{{link}}'),
+        ctaButton('Abrir meu curso', '{{link}}'),
+        p('Para continuar depois, abra <strong>Aprender</strong> no Sistema Zero Família.'),
         divider,
         small('Não achou o código? Confira também as pastas Spam e Promoções.'),
         fallbackLink('{{link}}'),
@@ -357,10 +393,10 @@ export const seeds = [
     name: 'Curso para pais liberado (WhatsApp)',
     variables: ['nome', 'curso', 'link'],
     body: [
-      'Olá, {{nome}}! Sua compra foi confirmada e o curso {{curso}} já está liberado na sua conta, em Cursos para pais.',
-      'Para assistir, abra o link abaixo e digite o e-mail da compra. Toque em Enviar código, digite o código de 6 números que chega no seu e-mail e toque em Entrar.',
+      'Olá, {{nome}}! Seu curso *{{curso}}* já está disponível no Sistema Zero Família.',
       '{{link}}',
-      'Você não precisa criar senha nem cadastrar criança para assistir.',
+      'Se precisar entrar, escolha *Com código por e-mail*, informe o e-mail da compra e toque em *Enviar código*.',
+      'Para continuar depois, abra *Aprender*.',
     ].join('\n\n'),
   },
   {
@@ -370,17 +406,19 @@ export const seeds = [
     subject: 'Bem-vindo(a) ao Sistema Zero, {{nome}}! Seu acesso está pronto',
     variables: ['nome', 'link'],
     body: emailLayout({
-      preheader: 'Crie sua senha e entre na área de membros — leva menos de um minuto.',
+      preheader: 'Acesse o Família com o e-mail da compra. A senha é opcional.',
       title: 'Seu acesso está pronto, {{nome}} 🎉',
       content: [
         p(
           'Que bom ter você com a gente! Sua compra foi confirmada e a sua conta no <strong>Sistema Zero</strong> já está criada.',
         ),
         p(
-          'Falta só um passo: criar a sua senha de acesso. Clique no botão abaixo — leva menos de um minuto.',
+          'Você pode entrar em Sistema Zero Família com o e-mail da compra. Escolha <strong>Com código por e-mail</strong> ou crie uma senha pelo botão abaixo.',
         ),
         ctaButton('Criar minha senha', '{{link}}'),
-        p('Depois é só entrar na área de membros e começar pela primeira aula. Bons estudos! 🚀'),
+        p(
+          'Em Aprender, escolha o curso e abra a primeira aula. Você pode começar sem cadastrar uma criança.',
+        ),
         divider,
         small(
           'Por segurança, o link acima expira em <strong>1 hora</strong> e só pode ser usado uma vez. Se expirar, use a opção <strong>“Esqueci minha senha”</strong> na página de login para gerar outro.',
@@ -400,7 +438,7 @@ export const seeds = [
       '',
       'Que bom ter você com a gente! Sua compra foi confirmada e o seu acesso ao *Sistema Zero* já está pronto. 🎉',
       '',
-      'Falta só criar a sua senha — toque no link abaixo (leva menos de um minuto):',
+      'Na entrada do Família, escolha Com código por e-mail. Se preferir criar uma senha, use este link:',
       '{{link}}',
       '',
       '_Por segurança, o link expira em 1 hora e só pode ser usado uma vez. Se expirar, use a opção "Esqueci minha senha" na página de login._',
@@ -422,7 +460,7 @@ export const seeds = [
           'Boa notícia! Um novo curso já está liberado na sua conta do <strong>Sistema Zero</strong>.',
         ),
         p(
-          'Como você já tem conta, não precisa criar senha de novo — é só entrar com o seu e-mail e senha de sempre e começar.',
+          'Entre com o e-mail da compra. Escolha <strong>Com código por e-mail</strong> ou use sua senha. Em <strong>Aprender</strong>, procure o curso pelo nome.',
         ),
         ctaButton('Ver meus cursos', '{{link}}'),
         divider,
@@ -444,7 +482,7 @@ export const seeds = [
       '',
       'Boa notícia! Um novo curso já está liberado no seu *Sistema Zero*. 🎉',
       '',
-      'Como você já tem conta, é só entrar com o seu e-mail e senha de sempre e começar:',
+      'Entre com o e-mail da compra. Escolha Com código por e-mail ou use sua senha. Procure o curso em Aprender:',
       '{{link}}',
       '',
       '_Esqueceu a senha? Use a opção "Esqueci minha senha" na página de login._',
@@ -564,7 +602,7 @@ export const seeds = [
         ctaButton('Ver o acompanhamento', '{{link}}'),
         divider,
         small(
-          'Para deixar de receber este resumo semanal, desligue <strong>Receber o resumo da semana por e-mail</strong> em <strong>Acompanhamento</strong>, na Área dos pais.',
+          'Para deixar de receber este e-mail, abra <strong>Minha família</strong> e escolha uma criança. Na aba <strong>Semana</strong>, desligue <strong>Resumo da semana por e-mail</strong>. A escolha vale para todas as crianças da sua conta.',
         ),
       ].join('\n'),
       footerNote:
@@ -651,9 +689,9 @@ export const seeds = [
       content: [
         p('Olá, {{nome}}! A conta já está pronta, mas a primeira etapa ainda não foi iniciada.'),
         p(
-          'Entre na <strong>Área dos pais</strong> e prepare o computador da criança em <strong>Acesso nos aparelhos</strong>. No computador autorizado, ela escolhe o próprio perfil e abre a introdução para conhecer A Chave do Farol jogando. Depois vêm as três etapas de montagem. Vocês podem pausar e continuar dentro do prazo de acesso; não precisam fazer tudo no mesmo dia.',
+          'Entre no Sistema Zero Família e, em <strong>Minha família</strong>, prepare o computador da criança em <strong>Limites e aparelhos</strong>. No computador autorizado, ela escolhe o próprio perfil e abre a introdução para conhecer A Chave do Farol jogando. Depois vêm as três etapas de montagem. Vocês podem pausar e continuar dentro do prazo de acesso; não precisam fazer tudo no mesmo dia.',
         ),
-        ctaButton('Abrir a área dos pais', '{{link}}'),
+        ctaButton('Abrir Minha família', '{{link}}'),
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote: 'Você recebeu este e-mail porque tem acesso ativo ao Desafio do Primeiro Jogo.',
@@ -693,7 +731,7 @@ export const seeds = [
           'Olá, {{nome}}! O acesso ao Desafio do Primeiro Jogo termina em <strong>{{data}}</strong>.',
         ),
         p(
-          'Falta uma semana. Em <strong>Acompanhamento</strong>, na Área dos pais, veja onde a criança parou. No computador autorizado, ela entra pelo próprio perfil e segue para a próxima etapa possível, sem precisar recomeçar.',
+          'Falta uma semana. Abra <strong>Minha família</strong>, escolha a criança e veja onde ela parou na aba <strong>Semana</strong>. No computador autorizado, ela entra pelo próprio perfil e continua de onde parou.',
         ),
         ctaButton('Ver onde a criança parou', '{{link}}'),
         fallbackLink('{{link}}'),
@@ -718,9 +756,9 @@ export const seeds = [
           'Se o jogo ainda não ficou pronto, tudo bem: retomem agora e avancem até o próximo marco possível. No computador autorizado, a criança entra pelo próprio perfil e continua de onde parou. O projeto e o progresso continuam guardados na conta.',
         ),
         p(
-          'Se o acesso do computador tiver vencido, renove o prazo em <strong>Acesso nos aparelhos</strong>, na Área dos pais.',
+          'Se o acesso do computador tiver vencido, renove o prazo em <strong>Limites e aparelhos</strong>, em <strong>Minha família</strong>.',
         ),
-        ctaButton('Abrir a área dos pais', '{{link}}'),
+        ctaButton('Abrir Minha família', '{{link}}'),
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote:
@@ -836,7 +874,7 @@ export const seeds = [
       content: [
         p('Olá, {{nome}}. O acesso já foi liberado, mas a sua conta ainda não foi aberta.'),
         p(
-          'O prazo de acesso começou na aprovação do pagamento, então vale entrar agora. A senha é opcional. Use o botão abaixo, toque em <strong>Com código no e-mail</strong>, informe o e-mail da compra e digite o código de 6 números que chega para você.',
+          'O prazo de acesso começou na aprovação do pagamento, então vale entrar agora. A senha é opcional. Use o botão abaixo, toque em <strong>Com código por e-mail</strong>, informe o e-mail da compra e digite o código de 6 números que chega para você.',
         ),
         ctaButton('Entrar com o código do e-mail', '{{link}}'),
         fallbackLink('{{link}}'),
@@ -1026,6 +1064,94 @@ export const seeds = [
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote: 'Você recebeu este e-mail porque recebeu um presente na sua conta.',
+    }),
+  },
+  // Bolsas próprias do Sistema Zero (P1-09), enviadas pelo MEMBERS (ciclo das bolsas). O members
+  // manda o programa, o fim do período em São Paulo, a frase de renovação pronta e o link da Conta.
+  // Nunca levam o motivo ou a justificativa da equipe. Bolsa não é cobrança nem presente.
+  {
+    key: 'scholarship-awarded',
+    channel: 'email' as const,
+    name: 'Bolsa do Sistema Zero: concedida (e-mail)',
+    subject: '{{nome}}, a bolsa do Sistema Zero foi liberada',
+    variables: ['nome', 'programa', 'fim', 'renovacao', 'link'],
+    body: emailLayout({
+      preheader: 'A bolsa não gera cobrança e os detalhes ficam na sua Conta.',
+      title: 'A bolsa foi liberada',
+      content: [
+        p(
+          'Olá, {{nome}}. A equipe do Sistema Zero concedeu a bolsa <strong>{{programa}}</strong> para a sua família. Ela vale até <strong>{{fim}}</strong> e não gera nenhuma cobrança.',
+        ),
+        p('{{renovacao}}'),
+        ctaButton('Ver a bolsa', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família recebeu uma bolsa do Sistema Zero.',
+    }),
+  },
+  {
+    key: 'scholarship-expiring',
+    channel: 'email' as const,
+    name: 'Bolsa do Sistema Zero: termina em 7 dias (e-mail)',
+    subject: '{{nome}}, a bolsa termina em {{fim}}',
+    variables: ['nome', 'programa', 'fim', 'renovacao', 'link'],
+    body: emailLayout({
+      preheader: 'Os projetos continuam com a criança depois do fim.',
+      title: 'A bolsa termina em {{fim}}',
+      content: [
+        p('A bolsa <strong>{{programa}}</strong> termina em <strong>{{fim}}</strong>.'),
+        p('{{renovacao}}'),
+        p(
+          'Depois do fim, os projetos continuam com a criança e as outras compras da família seguem valendo.',
+        ),
+        ctaButton('Ver a bolsa', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família recebeu uma bolsa do Sistema Zero.',
+    }),
+  },
+  {
+    key: 'scholarship-renewed',
+    channel: 'email' as const,
+    name: 'Bolsa do Sistema Zero: renovada (e-mail)',
+    subject: '{{nome}}, a bolsa foi renovada',
+    variables: ['nome', 'programa', 'fim', 'renovacao', 'link'],
+    body: emailLayout({
+      preheader: 'O novo período também não gera cobrança.',
+      title: 'A bolsa foi renovada',
+      content: [
+        p(
+          'Olá, {{nome}}. A equipe renovou a bolsa <strong>{{programa}}</strong>. O novo período vai até <strong>{{fim}}</strong>, sem cobrança.',
+        ),
+        p('{{renovacao}}'),
+        ctaButton('Ver a bolsa', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família recebeu uma bolsa do Sistema Zero.',
+    }),
+  },
+  {
+    key: 'scholarship-ended',
+    channel: 'email' as const,
+    name: 'Bolsa do Sistema Zero: terminou (e-mail)',
+    subject: 'A bolsa {{programa}} terminou',
+    variables: ['nome', 'programa', 'fim', 'renovacao', 'link'],
+    body: emailLayout({
+      preheader: 'Os projetos continuam com a criança.',
+      title: 'A bolsa terminou',
+      content: [
+        p(
+          'Olá, {{nome}}. A bolsa <strong>{{programa}}</strong> terminou. Os projetos continuam com a criança: ela pode concluir o que começou por 30 dias e exportar por 90.',
+        ),
+        p('As outras compras da família seguem valendo.'),
+        ctaButton('Ver a Conta', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família recebeu uma bolsa do Sistema Zero.',
     }),
   },
   // Fim do presente ADULTO (20/10/2026), enviados pelo MEMBERS no mesmo ciclo do Kids, com as
@@ -1276,14 +1402,14 @@ export const seeds = [
     key: 'course-not-started-vilao-em-aliado',
     channel: 'email' as const,
     name: 'Guia dos pais: ainda não começou (e-mail)',
-    subject: '{{nome}}, a primeira aula do guia já está na área dos pais',
+    subject: '{{nome}}, a primeira aula do guia já está no Sistema Zero Família',
     variables: ['nome', 'link'],
     body: emailLayout({
       preheader: 'As aulas são curtas e dá para assistir no celular ou no computador.',
       title: 'A primeira aula do guia',
       content: [
         p(
-          'Olá, {{nome}}. O guia <strong>Transformando o vilão em aliado</strong> está liberado na sua conta, em Cursos para pais.',
+          'Olá, {{nome}}. O guia <strong>Transformando o vilão em aliado</strong> está liberado na sua conta, em Aprender.',
         ),
         p(
           'Na primeira aula, a Helena mostra como a tela que hoje vira briga em casa pode ajudar o seu filho a planejar, seguir um passo a passo e lidar com o erro. As aulas são curtas, e dá para assistir no celular ou no computador.',
@@ -1305,7 +1431,7 @@ export const seeds = [
       title: 'O guia continua de onde você parou',
       content: [
         p(
-          'Olá, {{nome}}. Você começou o guia <strong>Transformando o vilão em aliado</strong>, e ele continua na área dos pais, de onde você parou.',
+          'Olá, {{nome}}. Você começou o guia <strong>Transformando o vilão em aliado</strong>, e ele continua no Sistema Zero Família, de onde você parou.',
         ),
         p(
           'Cada aula traz uma ideia para levar para a rotina com o seu filho. As aulas são curtas, e a apostila ajuda a lembrar o que você já viu.',
@@ -1330,7 +1456,7 @@ export const seeds = [
           'Olá, {{nome}}. Você concluiu o guia <strong>Transformando o vilão em aliado</strong>. Parabéns por ter chegado até o fim.',
         ),
         p(
-          'As aulas e a apostila continuam na área dos pais para você rever, e o certificado fica na última aula.',
+          'As aulas e a apostila continuam no Sistema Zero Família para você rever, e o certificado fica na última aula.',
         ),
         ctaButton('Abrir o guia', '{{link}}'),
         p(
@@ -1348,14 +1474,14 @@ export const seeds = [
     key: 'course-not-started-autismo-frustracoes',
     channel: 'email' as const,
     name: 'Curso da Vivianne: ainda não começou (e-mail)',
-    subject: '{{nome}}, a primeira aula com a Vivianne já está na área dos pais',
+    subject: '{{nome}}, a primeira aula com a Vivianne já está no Sistema Zero Família',
     variables: ['nome', 'link'],
     body: emailLayout({
       preheader: 'São 5 aulas curtas, para assistir no celular ou no computador.',
       title: 'A primeira aula do curso',
       content: [
         p(
-          'Olá, {{nome}}. O curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong> está liberado na sua conta, em Cursos para pais.',
+          'Olá, {{nome}}. O curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong> está liberado na sua conta, em Aprender.',
         ),
         p(
           'Na primeira aula, a psicóloga Vivianne Lima parte de uma cena conhecida, a hora de parar uma brincadeira, para mostrar o que a crise pode estar dizendo. As aulas são curtas, e dá para assistir no celular ou no computador.',
@@ -1377,7 +1503,7 @@ export const seeds = [
       title: 'O curso continua de onde você parou',
       content: [
         p(
-          'Olá, {{nome}}. Você começou o curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong>, e ele continua na área dos pais, de onde você parou.',
+          'Olá, {{nome}}. Você começou o curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong>, e ele continua no Sistema Zero Família, de onde você parou.',
         ),
         p(
           'As próximas aulas seguem o caminho de antes, durante e depois de uma crise, com exemplos do dia a dia. A apostila ajuda a lembrar o que você já viu.',
@@ -1402,7 +1528,7 @@ export const seeds = [
           'Olá, {{nome}}. Você concluiu o curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong>. Parabéns por ter chegado até o fim.',
         ),
         p(
-          'As aulas e a apostila continuam na área dos pais para você rever quando precisar, e o certificado fica na última aula.',
+          'As aulas e a apostila continuam no Sistema Zero Família para você rever quando precisar, e o certificado fica na última aula.',
         ),
         ctaButton('Abrir o curso', '{{link}}'),
         p(
@@ -1418,17 +1544,17 @@ export const seeds = [
     key: 'course-not-started-pais',
     channel: 'email' as const,
     name: 'Curso para pais: ainda não começou (e-mail)',
-    subject: '{{nome}}, o curso {{curso}} está na área dos pais',
+    subject: '{{nome}}, o curso {{curso}} está no Sistema Zero Família',
     variables: ['nome', 'curso', 'link'],
     body: emailLayout({
-      preheader: 'As aulas ficam na área dos pais, para você assistir no seu ritmo.',
-      title: 'O curso está na área dos pais',
+      preheader: 'As aulas ficam no Sistema Zero Família, para você assistir no seu ritmo.',
+      title: 'O curso está no Sistema Zero Família',
       content: [
         p(
-          'Olá, {{nome}}. O curso <strong>{{curso}}</strong> está liberado na sua conta, em Cursos para pais.',
+          'Olá, {{nome}}. O curso <strong>{{curso}}</strong> está liberado na sua conta, em Aprender.',
         ),
         p(
-          'As aulas ficam na área dos pais, e você assiste no seu ritmo, no celular ou no computador.',
+          'As aulas ficam no Sistema Zero Família, e você assiste no seu ritmo, no celular ou no computador.',
         ),
         ctaButton('Assistir à primeira aula', '{{link}}'),
         fallbackLink('{{link}}'),
@@ -1443,11 +1569,11 @@ export const seeds = [
     subject: '{{nome}}, o curso {{curso}} continua de onde você parou',
     variables: ['nome', 'curso', 'link'],
     body: emailLayout({
-      preheader: 'As aulas continuam na área dos pais.',
+      preheader: 'As aulas continuam no Sistema Zero Família.',
       title: 'O curso continua de onde você parou',
       content: [
         p(
-          'Olá, {{nome}}. Você começou o curso <strong>{{curso}}</strong>, e ele continua na área dos pais, de onde você parou.',
+          'Olá, {{nome}}. Você começou o curso <strong>{{curso}}</strong>, e ele continua no Sistema Zero Família, de onde você parou.',
         ),
         ctaButton('Continuar o curso', '{{link}}'),
         fallbackLink('{{link}}'),
@@ -1468,7 +1594,7 @@ export const seeds = [
         p(
           'Olá, {{nome}}. Você concluiu o curso <strong>{{curso}}</strong>. Parabéns por ter chegado até o fim.',
         ),
-        p('As aulas continuam na área dos pais para você rever.'),
+        p('As aulas continuam no Sistema Zero Família para você rever.'),
         ctaButton('Abrir o curso', '{{link}}'),
         p(
           'Para o seu filho criar jogos com orientação, a Comunidade dos Criadores reúne cursos, o Estúdio e o Mural, para crianças de 5 a 17 anos.',
@@ -1525,6 +1651,59 @@ export const seeds = [
         'Você recebeu este e-mail porque a sua assinatura da Comunidade dos Criadores terminou.',
     }),
   },
+  // Troca de plano pronta (29/11/2026, Famílias e Escolas, lote 15), enviada pelo FUNIL (consumer
+  // `funnel`) na manhã do dia em que o período pago termina e de novo 2 dias depois, para o pedido
+  // guardado na tela Planos. E-mail só. CONTRATO com o funil (`plan-change-cycle`): `nome`,
+  // `plano` (o nome do plano novo), `data` (o fim do período pago, por extenso) e `link` (a tela
+  // Planos do Kids, pelo login do responsável). Copy da seção 9.5 do contrato do lote 15.
+  {
+    key: 'plan-change-ready',
+    channel: 'email' as const,
+    name: 'Troca de plano pronta (e-mail)',
+    subject: 'Sua troca de plano está pronta, {{nome}}',
+    variables: ['nome', 'plano', 'data', 'link'],
+    body: emailLayout({
+      preheader: 'Seu plano foi pago até {{data}}. Assine o {{plano}} para continuar.',
+      title: 'Sua troca está pronta',
+      content: [
+        p(
+          'Olá, {{nome}}. Hoje termina o período pago do seu plano, como você pediu. Para continuar com o {{plano}}, assine pelo link.',
+        ),
+        p('Você digita o cartão de novo. Nos planos pagos no Pix, você gera o código na hora.'),
+        ctaButton('Assinar o {{plano}}', '{{link}}'),
+        divider,
+        small('Se você já assinou, pode ignorar este e-mail.'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque pediu uma troca de plano na sua conta.',
+    }),
+  },
+  // Fim do plano pelo código (29/11/2026, Famílias e Escolas, lote 15), enviado pelo MEMBERS
+  // (consumer `members`, `SendAccessEndedMessagesService`) quando a mensal pelo código encerra ou
+  // quando os 6 meses vencem sem renovação. E-mail só. CONTRATO com o members: `nome` e `link` (a
+  // tela Planos do Kids, pelo login do responsável). Copy da seção 9.5 do contrato do lote 15.
+  {
+    key: 'code-plan-ended',
+    channel: 'email' as const,
+    name: 'Plano pelo código encerrado (e-mail)',
+    subject: 'O plano pelo código terminou, {{nome}}',
+    variables: ['nome', 'link'],
+    body: emailLayout({
+      preheader: 'O perfil, a Jornada, os projetos e os jogos publicados continuam na conta.',
+      title: 'O plano pelo código terminou',
+      content: [
+        p(
+          'Olá, {{nome}}. O perfil, o posto da Jornada, os projetos e os jogos publicados continuam na conta.',
+        ),
+        p(
+          'Para voltar, assine de novo em Conta, na tela Planos: com a inscrição numa escola ou instituição, pelo preço do código; sem ela, pelo plano completo.',
+        ),
+        ctaButton('Ver os planos', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque o plano pelo código terminou na sua conta.',
+    }),
+  },
   // Perfil Kids que fez 18 anos (20/10/2026), enviado pelo AUTH ao responsável. E-mail só.
   // CONTRATO: `nome` (primeiro nome do responsável), `nome_perfil` e `link` (área adulta).
   {
@@ -1539,7 +1718,7 @@ export const seeds = [
       title: '{{nome_perfil}} fez 18 anos',
       content: [
         p(
-          'Olá, {{nome}}. {{nome_perfil}} fez 18 anos, e o perfil Kids continua funcionando enquanto a sua assinatura estiver ativa.',
+          'Olá, {{nome}}. {{nome_perfil}} fez 18 anos e pode continuar no Kids até os 24 anos completos. Aos 25, o acesso existente e os trabalhos continuam disponíveis; a plataforma apresenta a opção de conhecer a experiência adulta.',
         ),
         p(
           'Agora {{nome_perfil}} também pode ter uma conta própria na área adulta. Ela começa nova, usa o mesmo Estúdio, e os projetos continuam no perfil Kids.',
@@ -1548,6 +1727,33 @@ export const seeds = [
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote: 'Você recebeu este e-mail porque é responsável por um perfil Kids na sua conta.',
+    }),
+  },
+  // Convite do SEGUNDO ADULTO para a família (proposta Família, 04/12/2026), enviado pelo AUTH.
+  // E-mail só. CONTRATO: `quem_convida` (apelido de quem convidou ou o primeiro nome),
+  // `validade` (dd/mm/aaaa) e `link` (app Família, com o segredo no fragmento).
+  {
+    key: 'family-adult-invitation',
+    channel: 'email' as const,
+    name: 'Convite para participar da família (e-mail)',
+    subject: '{{quem_convida}} convidou você para a família no Sistema Zero',
+    variables: ['quem_convida', 'validade', 'link'],
+    body: emailLayout({
+      preheader: 'Aceite o convite para participar da família como responsável.',
+      title: 'Você recebeu um convite',
+      content: [
+        p(
+          '{{quem_convida}} convidou você para participar da família no Sistema Zero como responsável familiar.',
+        ),
+        p(
+          'Entre com este e-mail para aceitar. Se você já tem conta, ela é usada; nada é duplicado. O acompanhamento de cada criança é confirmado depois do aceite.',
+        ),
+        ctaButton('Ver o convite', '{{link}}'),
+        fallbackLink('{{link}}'),
+        p('O convite vale até {{validade}}.'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque alguém informou este endereço num convite. Se não reconhece o convite, ignore esta mensagem.',
     }),
   },
   // Lembrete de RENOVAÇÃO do plano anual à vista (assinaturas, 07/2026) — enviado
@@ -1623,27 +1829,25 @@ export const seeds = [
     key: 'referrals-ambassador-link',
     channel: 'email' as const,
     name: 'Página do embaixador (e-mail)',
-    // Os DOIS presentes (20/10/2026): Kids, com o cadastro do responsável, e adulto, com o
-    // cadastro da própria pessoa. A página mostra um link para cada um.
-    subject: 'Sua página de embaixador do Sistema Zero está pronta, {{nome}}',
+    subject: 'Seu painel de embaixador do Sistema Zero está pronto, {{nome}}',
     variables: ['nome', 'link'],
     body: emailLayout({
-      preheader: 'Presenteie crianças e adultos que você conhece com 7 dias de curso e de Mural.',
-      title: 'Sua página de embaixador está pronta, {{nome}}',
+      preheader: 'Escolha um curso do Família e copie seu link de indicação.',
+      title: 'Seu painel está pronto, {{nome}}',
       content: [
         p(
-          'Você agora é embaixador(a) do <strong>Sistema Zero</strong> e pode dar dois presentes, sem custo para quem recebe: o curso <strong>Cadê Todo Mundo?</strong> para crianças, com o cadastro feito pelo responsável, e a versão adulta do curso para adultos, com o cadastro da própria pessoa.',
+          'Uma conversa sobre os desafios de cuidar de uma criança pode ser um bom ponto de partida para indicar um curso.',
         ),
         p(
-          'Cada presente vale 7 dias a partir do cadastro pelo link, com o curso e a participação no Mural.',
+          'Abra seu painel, escolha um curso do <strong>Sistema Zero Família</strong> e copie o link de indicação. A página do curso apresenta as aulas e o preço. Para quem já decidiu comprar, há um link direto de pagamento.',
         ),
         p(
-          'Na sua página você encontra um link para cada presente e também pode enviar convites por e-mail.',
+          'A compra avulsa registra a indicação. Se a pessoa fizer a primeira assinatura com o mesmo e-mail dentro do prazo, você pode receber um bônus. Confira as condições e acompanhe o andamento no painel.',
         ),
-        ctaButton('Abrir minha página', '{{link}}'),
+        ctaButton('Abrir meu painel', '{{link}}'),
         divider,
         small(
-          'Guarde este e-mail: o link acima é a sua chave de acesso à página, sem senha. Se suspeitar que ele vazou, fale com a gente para gerar outro.',
+          'Guarde este e-mail só para você. O botão dá acesso à sua chave Pix. Compartilhe apenas os links dos cursos que estão dentro do painel.',
         ),
         fallbackLink('{{link}}'),
       ].join('\n'),
@@ -1698,9 +1902,9 @@ export const seeds = [
         p(
           'O curso indicado por <strong>{{indicador}}</strong> já está liberado na sua conta do <strong>Sistema Zero</strong>.',
         ),
-        p('Primeiro, crie a sua senha pelo botão abaixo e entre na Área dos pais.'),
+        p('Primeiro, crie a sua senha pelo botão abaixo e entre no Sistema Zero Família.'),
         p(DEVICE_SETUP.html),
-        ctaButton('Criar senha da área dos pais', '{{link}}'),
+        ctaButton('Criar senha e entrar', '{{link}}'),
         p('Depois, seu filho já pode abrir o curso no computador e começar.'),
         divider,
         small(
@@ -1756,7 +1960,7 @@ export const seeds = [
         ),
         p(DEVICE_SETUP.html),
         p(DEVICE_ALREADY_READY),
-        ctaButton('Abrir a área dos pais', '{{link}}'),
+        ctaButton('Abrir o Sistema Zero Família', '{{link}}'),
         divider,
         fallbackLink('{{link}}'),
       ].join('\n'),
@@ -2035,16 +2239,16 @@ export const seeds = [
     subject: '{{indicador}} indicou {{oferta}} para a sua família',
     variables: ['nome', 'indicador', 'oferta', 'link'],
     body: emailLayout({
-      preheader: 'Veja com calma o que a oferta inclui antes de decidir.',
+      preheader: 'Conheça o curso e veja se ele faz sentido para a sua rotina.',
       title: '{{nome}}, {{indicador}} lembrou da sua família',
       content: [
         p(
           '<strong>{{indicador}}</strong> lembrou de vocês e indicou <strong>{{oferta}}</strong>, do Sistema Zero.',
         ),
         p(
-          'No link abaixo você conhece a oferta com calma: o que ela inclui, para quem é e o preço. Comprar ou não é decisão de vocês.',
+          'Veja o que vai aprender e confira o preço antes de decidir. Este é um curso pago. Quem fez a indicação pode receber um bônus caso você assine o Sistema Zero depois de comprar o curso.',
         ),
-        ctaButton('Conhecer a oferta', '{{link}}'),
+        ctaButton('Conhecer o curso', '{{link}}'),
         divider,
         small(
           'Este é um convite único: {{indicador}} nos passou o seu e-mail só para isso. Se não tiver interesse, pode ignorar, que a gente não escreve de novo.',
@@ -2062,7 +2266,7 @@ export const seeds = [
     subject: '{{indicador}} indicou {{oferta}} para você',
     variables: ['nome', 'indicador', 'oferta', 'link'],
     body: emailLayout({
-      preheader: 'Veja com calma o que a oferta inclui antes de decidir.',
+      preheader: 'Conheça o curso e veja se ele faz sentido para a sua rotina.',
       title: '{{indicador}} lembrou de você',
       content: [
         p('Oi, {{nome}}.'),
@@ -2134,21 +2338,22 @@ export const seeds = [
     key: 'referrals-bonus-eligible',
     channel: 'email' as const,
     name: 'Bônus do embaixador liberado (e-mail)',
-    // Vale para os dois presentes (Kids e adulto): quem assinou pode ser a família ou o adulto.
     subject: 'Seu bônus de embaixador foi liberado, {{nome}}',
     variables: ['nome', 'valor', 'link'],
     body: emailLayout({
-      preheader: 'Uma pessoa que recebeu o seu presente assinou a Comunidade dos Criadores.',
+      preheader: 'Confira sua chave Pix no painel para receber o bônus.',
       title: 'Seu bônus foi liberado, {{nome}}',
       content: [
         p(
-          'Uma pessoa que recebeu o presente pelo seu link assinou a <strong>Comunidade dos Criadores</strong>. O período de garantia passou e o seu bônus de <strong>{{valor}}</strong> está liberado.',
+          'Uma pessoa que você indicou assinou o <strong>Sistema Zero</strong>. A conferência terminou e seu bônus de <strong>{{valor}}</strong> está liberado.',
         ),
-        p('Para receber, cadastre ou confira a sua chave Pix na sua página de embaixador.'),
-        ctaButton('Abrir minha página', '{{link}}'),
+        p(
+          'Confira sua chave Pix na seção Bônus. Se ainda não cadastrou uma chave, salve-a no painel para que a equipe possa fazer o pagamento.',
+        ),
+        ctaButton('Conferir minha chave Pix', '{{link}}'),
         divider,
         small(
-          'O bônus é um agradecimento único por indicação que virar assinatura. O pagamento é por Pix, na chave que você cadastrar, normalmente em poucos dias. Ele não é salário nem renda garantida e não cria vínculo com a plataforma.',
+          'O pagamento é feito pela equipe após a liberação. Guarde este link só para você. Nunca envie sua chave em resposta a este e-mail.',
         ),
         fallbackLink('{{link}}'),
       ].join('\n'),
@@ -2186,6 +2391,132 @@ export const seeds = [
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote: 'Você recebeu este e-mail porque abriu um chamado na Ajuda do Sistema Zero.',
+    }),
+  },
+  // P1-14 (02/12/2026): aviso do caso protegido (privacidade e denúncia). Sem assunto e sem trecho:
+  // quem lê a caixa de e-mail pode não ser quem abriu o relato. Só o link autenticado da Ajuda.
+  // Enviado pelo helpdesk (consumer HMAC `helpdesk`) pela mesma outbox do `helpdesk-reply`.
+  {
+    key: 'helpdesk-reply-protegido',
+    channel: 'email' as const,
+    name: 'Resposta no atendimento protegido (e-mail, só o link)',
+    subject: 'Há uma resposta no seu atendimento',
+    variables: ['saudacao', 'link'],
+    body: emailLayout({
+      preheader: 'A equipe do Sistema Zero respondeu ao seu atendimento.',
+      title: '{{saudacao}} Há uma resposta para você',
+      content: [
+        p('A equipe do <strong>Sistema Zero</strong> respondeu ao seu atendimento.'),
+        p(
+          'Para proteger a sua conversa, a resposta fica só na área de Ajuda, com o seu login. Ela não aparece neste e-mail.',
+        ),
+        ctaButton('Ver a resposta', '{{link}}'),
+        divider,
+        small(
+          'Não responda a este e-mail: a resposta não fica protegida. Para continuar a conversa, use a Ajuda pelo botão acima.',
+        ),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque abriu um atendimento na Ajuda do Sistema Zero.',
+    }),
+  },
+  // Convite para a equipe de uma instituição (Famílias e Escolas, lote 11, 28/11/2026). Enviado
+  // pelo serviço `institutions` (consumer HMAC `institutions`) ao convidar e ao reenviar.
+  // CONTRATO de variáveis (docs/familias-e-escolas/contratos/lote-11-api.md): `instituicao`
+  // (nome), `papel` (rótulo do papel: Gestão, Coordenação, Professor, Profissional) e `link`
+  // (`<COMMUNITY_URL>/convite/instituicao?token=`). Sem artigo antes do nome da instituição
+  // ("Colégio" e "Escola" pedem artigos diferentes). O prazo de 14 dias é o do core.
+  // ⚠️ PARADO desde 03/12/2026 (proposta Família): a página do link saiu e nada no produto envia
+  // este e-mail. Fica com o serviço `institutions` (parado), base do futuro Sistema Zero Escola.
+  {
+    key: 'institutions-staff-invite',
+    channel: 'email' as const,
+    name: 'Convite para a equipe de uma instituição (e-mail)',
+    subject: '{{instituicao}} convidou você para o Sistema Zero',
+    variables: ['instituicao', 'papel', 'link'],
+    body: emailLayout({
+      preheader: 'Aceite com a conta que você já tem ou crie uma. O convite vale por 14 dias.',
+      title: '{{instituicao}} convidou você',
+      content: [
+        p(
+          '<strong>{{instituicao}}</strong> convidou você para fazer parte da equipe dela no <strong>Sistema Zero</strong>.',
+        ),
+        p(
+          'Pela plataforma, você vai acompanhar as crianças que aprendem a criar jogos com a instituição. O seu papel na equipe: <strong>{{papel}}</strong>.',
+        ),
+        p(
+          'Para aceitar, entre com a conta que você já tem no Sistema Zero. Se ainda não tem, crie uma pelo mesmo botão. Use este e-mail nos dois casos.',
+        ),
+        ctaButton('Aceitar o convite', '{{link}}'),
+        divider,
+        small(
+          'O convite vale por 14 dias. Se não esperava por ele, pode ignorar este e-mail: sem o aceite, nada muda na sua conta.',
+        ),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque {{instituicao}} convidou este endereço para a equipe dela no Sistema Zero.',
+    }),
+  },
+  // O plano de cortesia (Famílias e Escolas, lote 16, 29/11/2026). Enviados pelo serviço
+  // `institutions` (consumer HMAC `institutions`). CONTRATO de variáveis
+  // (docs/familias-e-escolas/contratos/lote-16-cortesia.md, seção 10.4):
+  // - indicação: `instituicao` (a FORMA DE SUJEITO, com o artigo: "A Clínica Girassol"),
+  //   `crianca` (o nome que a instituição escreveu), `email` (o do responsável) e `link`
+  //   (`<KIDS_COMMUNITY_URL>/codigo/<CÓDIGO>`, o código ativo mais antigo);
+  // - fim: `de_instituicao` ("da Clínica Girassol"), `crianca`, `data` ("31 de dezembro", o último
+  //   dia do mês liberado) e `link` (`<KIDS_COMMUNITY_URL>/login/responsavel?next=%2Fpais%2Fconta%2Fplanos`).
+  // "Olá!" sem nome: o serviço não lê o nome da pessoa no auth. A indicação vale 30 dias (o core).
+  {
+    key: 'institutions-courtesy-invite',
+    channel: 'email' as const,
+    name: 'Indicação para o plano de cortesia de uma instituição (e-mail)',
+    subject: '{{instituicao}} indicou a sua família para um plano de cortesia',
+    variables: ['instituicao', 'crianca', 'email', 'link'],
+    body: emailLayout({
+      preheader: 'Faça a inscrição pelo link, no lugar do pagamento. A indicação vale por 30 dias.',
+      title: 'Um plano de cortesia para a sua família',
+      content: [
+        p(
+          'Olá! {{instituicao}} indicou a sua família para um plano de cortesia do <strong>Sistema Zero</strong>, para <strong>{{crianca}}</strong>.',
+        ),
+        p(
+          'A criança aprende a pensar criando os próprios jogos, com o plano da família pelo código, sem pagar.',
+        ),
+        p(
+          'Para usar, abra o link, entre com a sua conta ou crie uma com este e-mail: <strong>{{email}}</strong>. Na inscrição, no lugar do pagamento, aparece a cortesia.',
+        ),
+        ctaButton('Fazer a inscrição', '{{link}}'),
+        divider,
+        small('A indicação vale por 30 dias.'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque {{instituicao}} indicou este endereço para um plano de cortesia do Sistema Zero.',
+    }),
+  },
+  {
+    key: 'institutions-courtesy-ending',
+    channel: 'email' as const,
+    name: 'Fim do plano de cortesia de uma instituição (e-mail)',
+    subject: 'O plano de cortesia {{de_instituicao}} termina em {{data}}',
+    variables: ['de_instituicao', 'crianca', 'data', 'link'],
+    body: emailLayout({
+      preheader: 'Nada é cobrado, e tudo o que foi criado continua guardado.',
+      title: 'O plano de cortesia termina em {{data}}',
+      content: [
+        p(
+          'Olá! O plano de cortesia {{de_instituicao}} vale até <strong>{{data}}</strong> e não será renovado. Nada é cobrado.',
+        ),
+        p('Tudo o que <strong>{{crianca}}</strong> criou continua guardado.'),
+        p(
+          'Para continuar com Estúdio, Pinta, Pensa e Molda livres, você pode assinar o plano pelo código em Conta, na tela Planos.',
+        ),
+        ctaButton('Ver os planos', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família usa um plano de cortesia de uma instituição no Sistema Zero.',
     }),
   },
 ]

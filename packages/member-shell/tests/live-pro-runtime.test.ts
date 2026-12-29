@@ -235,7 +235,7 @@ test('live preparation derives only the private source and rechecks authority be
       fetchDouble(async (url, init) => {
         expect(String(url)).toBe('https://runtime.example.test/v1/dependencies')
         const body = JSON.parse(String(init?.body))
-        expect(JSON.parse(body.packageJson).devDependencies.vite).toBe('8.1.6')
+        expect(JSON.parse(body.packageJson).devDependencies.vite).toBe('8.1.7')
         if (revoked) f.deny(409)
         return Response.json({ packageLock: prepareRuntimeDependencyLock(body.packageJson) })
       }),
@@ -248,7 +248,7 @@ test('live preparation derives only the private source and rechecks authority be
       else {
         expect(Object.keys(body).sort()).toEqual(['packageLock', 'workspaceRevision'])
         expect(body.workspaceRevision).toBe(3)
-        expect(JSON.parse(body.packageLock).packages['node_modules/vite'].version).toBe('8.1.6')
+        expect(JSON.parse(body.packageLock).packages['node_modules/vite'].version).toBe('8.1.7')
       }
       expect(f.calls).toHaveLength(2)
       expect(fetch).toHaveBeenCalledTimes(1)

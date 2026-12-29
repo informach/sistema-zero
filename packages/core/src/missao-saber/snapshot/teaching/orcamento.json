@@ -1,0 +1,1265 @@
+[
+  {
+    "id": "orcamento-1",
+    "version": 1,
+    "title": "Planejar é fazer escolhas",
+    "skillId": "orcamento",
+    "objective": "Registre entradas e saídas antes de decidir o que sobra.",
+    "introduction": "Saldo é o que entra menos o que sai. Uma reserva tem um propósito: separe esse valor antes de considerar dinheiro disponível para novas escolhas.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "orcamento-1-1",
+        "skillId": "orcamento",
+        "familyId": "orcamento:saldo",
+        "prompt": "Uma turma arrecadou R$ 240 e gastou R$ 165 em materiais. Qual é o saldo em reais?",
+        "explanation": "O saldo é 240 − 165 = 75 reais.",
+        "hints": [
+          "Lembre a ideia: Saldo é o que entra menos o que sai. Uma reserva tem um propósito: separe esse valor antes de considerar dinheiro disponível para novas escolhas.",
+          "Aplicando a esta questão: Gastos diminuem o saldo.",
+          "Resolução guiada: O saldo é 240 − 165 = 75 reais."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["75", "85", "405"],
+        "answer": "75",
+        "misconceptions": {
+          "85": "Confira a subtração com empréstimo entre dezenas e unidades. O saldo é 240 − 165 = 75 reais.",
+          "405": "405 soma a arrecadação ao gasto; uma saída diminui o saldo. O saldo é 240 − 165 = 75 reais."
+        }
+      },
+      {
+        "id": "orcamento-1-2",
+        "skillId": "orcamento",
+        "familyId": "orcamento:reserva",
+        "prompt": "Você tem R$ 90 e reserva R$ 30 para transporte. Quanto fica disponível para outras escolhas, em reais?",
+        "explanation": "A reserva já tem destino. Restam 90 − 30 = 60 reais disponíveis.",
+        "hints": [
+          "Lembre a ideia: Saldo é o que entra menos o que sai. Uma reserva tem um propósito: separe esse valor antes de considerar dinheiro disponível para novas escolhas.",
+          "Aplicando a esta questão: Separe primeiro o dinheiro comprometido.",
+          "Resolução guiada: A reserva já tem destino. Restam 90 − 30 = 60 reais disponíveis."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["120", "60", "90"],
+        "answer": "60",
+        "misconceptions": {
+          "90": "90 inclui dinheiro que já tem destino no transporte. A reserva já tem destino. Restam 90 − 30 = 60 reais disponíveis.",
+          "120": "Somar a reserva aumenta artificialmente o dinheiro disponível. A reserva já tem destino. Restam 90 − 30 = 60 reais disponíveis."
+        }
+      },
+      {
+        "id": "orcamento-1-3",
+        "skillId": "orcamento",
+        "familyId": "orcamento:meta",
+        "prompt": "Um projeto exige R$ 180. O grupo já tem R$ 75 e arrecada R$ 35 por semana. Após quantas semanas completas atingirá a meta pela primeira vez?",
+        "explanation": "Faltam 180 − 75 = 105 reais. 105 ÷ 35 = 3 semanas.",
+        "hints": [
+          "Lembre a ideia: Saldo é o que entra menos o que sai. Uma reserva tem um propósito: separe esse valor antes de considerar dinheiro disponível para novas escolhas.",
+          "Aplicando a esta questão: Calcule o que falta, não a meta inteira.",
+          "Resolução guiada: Faltam 180 − 75 = 105 reais. 105 ÷ 35 = 3 semanas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["4", "2", "3"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "Duas semanas arrecadam setenta reais, menos do que falta. Faltam 180 − 75 = 105 reais. 105 ÷ 35 = 3 semanas.",
+          "4": "Quatro semanas bastam, mas a meta já é atingida antes. Faltam 180 − 75 = 105 reais. 105 ÷ 35 = 3 semanas."
+        }
+      },
+      {
+        "id": "orcamento-1-4",
+        "skillId": "orcamento",
+        "familyId": "orcamento:recorrencia",
+        "prompt": "Uma assinatura custa R$ 8 por mês. Quanto custa em 6 meses, em reais?",
+        "explanation": "São seis cobranças de 8 reais: 6 × 8 = 48.",
+        "hints": [
+          "Lembre a ideia: Saldo é o que entra menos o que sai. Uma reserva tem um propósito: separe esse valor antes de considerar dinheiro disponível para novas escolhas.",
+          "Aplicando a esta questão: Uma cobrança pequena se repete a cada mês.",
+          "Resolução guiada: São seis cobranças de 8 reais: 6 × 8 = 48."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["14", "48", "96"],
+        "answer": "48",
+        "misconceptions": {
+          "14": "14 soma meses e reais, duas unidades diferentes. São seis cobranças de 8 reais: 6 × 8 = 48.",
+          "96": "96 corresponde a doze cobranças; a pergunta pede seis. São seis cobranças de 8 reais: 6 × 8 = 48."
+        }
+      },
+      {
+        "id": "orcamento-1-5",
+        "skillId": "orcamento",
+        "familyId": "orcamento:restricao",
+        "prompt": "Para uma oficina, o limite é R$ 100. Materiais custam R$ 62 e transporte R$ 25. Qual é o máximo que pode ser gasto em lanches, em reais?",
+        "explanation": "Os gastos definidos somam 87 reais. Restam 100 − 87 = 13 para lanches.",
+        "hints": [
+          "Lembre a ideia: Saldo é o que entra menos o que sai. Uma reserva tem um propósito: separe esse valor antes de considerar dinheiro disponível para novas escolhas.",
+          "Aplicando a esta questão: Some todos os compromissos antes de decidir.",
+          "Resolução guiada: Os gastos definidos somam 87 reais. Restam 100 − 87 = 13 para lanches."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["25", "38", "13"],
+        "answer": "13",
+        "misconceptions": {
+          "25": "25 é uma despesa já definida, não a quantia restante. Os gastos definidos somam 87 reais. Restam 100 − 87 = 13 para lanches.",
+          "38": "38 considera somente os materiais e esquece o transporte. Os gastos definidos somam 87 reais. Restam 100 − 87 = 13 para lanches."
+        }
+      },
+      {
+        "id": "orcamento-1-6",
+        "skillId": "orcamento",
+        "familyId": "orcamento:saldo",
+        "prompt": "Uma reserva de R$ 120 recebeu R$ 25 e depois pagou um conserto de R$ 40. Qual é o novo saldo em reais?",
+        "explanation": "120 + 25 − 40 = 105 reais. Entrada soma; gasto subtrai.",
+        "hints": [
+          "Lembre a ideia: Saldo é o que entra menos o que sai. Uma reserva tem um propósito: separe esse valor antes de considerar dinheiro disponível para novas escolhas.",
+          "Aplicando a esta questão: Siga a ordem das entradas e saídas.",
+          "Resolução guiada: 120 + 25 − 40 = 105 reais. Entrada soma; gasto subtrai."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["105", "135", "185"],
+        "answer": "105",
+        "misconceptions": {
+          "135": "135 não corresponde à diferença entre a entrada e o conserto. 120 + 25 − 40 = 105 reais. Entrada soma; gasto subtrai.",
+          "185": "185 soma o conserto como se ele fosse uma entrada. 120 + 25 − 40 = 105 reais. Entrada soma; gasto subtrai."
+        }
+      }
+    ]
+  },
+  {
+    "id": "orcamento-2",
+    "version": 1,
+    "title": "Comparar no tempo",
+    "skillId": "orcamento",
+    "objective": "Compare valores totais no mesmo período e explicite as condições.",
+    "introduction": "Para comparar pagamentos, use o mesmo período. Parcelamento não muda a quantidade de parcelas; juros simples, quando informados, usam sempre o capital inicial como base.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["orcamento-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "orcamento-2-1",
+        "skillId": "orcamento",
+        "familyId": "orcamento:recorrencia",
+        "prompt": "Um passe custa R$ 18 por mês ou R$ 190 por ano. Quanto o anual economiza em relação a 12 mensalidades, em reais?",
+        "explanation": "Doze mensalidades custam 216 reais. A economia anual é 216 − 190 = 26.",
+        "hints": [
+          "Lembre a ideia: Para comparar pagamentos, use o mesmo período. Parcelamento não muda a quantidade de parcelas; juros simples, quando informados, usam sempre o capital inicial como base.",
+          "Aplicando a esta questão: Um ano corresponde a doze mensalidades.",
+          "Resolução guiada: Doze mensalidades custam 216 reais. A economia anual é 216 − 190 = 26."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["26", "18", "44"],
+        "answer": "26",
+        "misconceptions": {
+          "18": "18 é a mensalidade; a economia exige comparar doze pagamentos com o anual. Doze mensalidades custam 216 reais. A economia anual é 216 − 190 = 26.",
+          "44": "Confira a diferença depois de obter o custo das doze mensalidades. Doze mensalidades custam 216 reais. A economia anual é 216 − 190 = 26."
+        }
+      },
+      {
+        "id": "orcamento-2-2",
+        "skillId": "orcamento",
+        "familyId": "orcamento:parcelas",
+        "prompt": "Um equipamento custa R$ 150 à vista ou 4 parcelas de R$ 40. Quanto a compra parcelada custa a mais, em reais?",
+        "explanation": "As parcelas somam 160 reais, 10 a mais que os 150 à vista.",
+        "hints": [
+          "Lembre a ideia: Para comparar pagamentos, use o mesmo período. Parcelamento não muda a quantidade de parcelas; juros simples, quando informados, usam sempre o capital inicial como base.",
+          "Aplicando a esta questão: Compare o total das parcelas com o preço à vista.",
+          "Resolução guiada: As parcelas somam 160 reais, 10 a mais que os 150 à vista."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["10", "40", "110"],
+        "answer": "10",
+        "misconceptions": {
+          "40": "40 é uma parcela, não o acréscimo total do parcelamento. As parcelas somam 160 reais, 10 a mais que os 150 à vista.",
+          "110": "110 compara o preço à vista com apenas uma parcela. As parcelas somam 160 reais, 10 a mais que os 150 à vista."
+        }
+      },
+      {
+        "id": "orcamento-2-3",
+        "skillId": "orcamento",
+        "familyId": "orcamento:juros-simples",
+        "prompt": "Em uma simulação de juros simples, R$ 200 rendem 2% do valor inicial por mês. Qual é o rendimento total em 3 meses, em reais?",
+        "explanation": "2% de 200 são 4 reais por mês. Em 3 meses rende 12. 212 seria o saldo final.",
+        "hints": [
+          "Lembre a ideia: Para comparar pagamentos, use o mesmo período. Parcelamento não muda a quantidade de parcelas; juros simples, quando informados, usam sempre o capital inicial como base.",
+          "Aplicando a esta questão: A questão pede rendimento, não saldo final.",
+          "Resolução guiada: 2% de 200 são 4 reais por mês. Em 3 meses rende 12. 212 seria o saldo final."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["6", "12", "212"],
+        "answer": "12",
+        "misconceptions": {
+          "6": "6 multiplica a taxa pelos meses, mas ainda não calcula o rendimento em reais. 2% de 200 são 4 reais por mês. Em 3 meses rende 12. 212 seria o saldo final.",
+          "212": "212 é o saldo final, com o capital inicial incluído. 2% de 200 são 4 reais por mês. Em 3 meses rende 12. 212 seria o saldo final."
+        }
+      },
+      {
+        "id": "orcamento-2-4",
+        "skillId": "orcamento",
+        "familyId": "orcamento:meta",
+        "prompt": "Guardar R$ 12 por semana durante 8 semanas permite juntar quantos reais, sem rendimento?",
+        "explanation": "Oito depósitos iguais de 12 reais somam 96 reais.",
+        "hints": [
+          "Lembre a ideia: Para comparar pagamentos, use o mesmo período. Parcelamento não muda a quantidade de parcelas; juros simples, quando informados, usam sempre o capital inicial como base.",
+          "Aplicando a esta questão: Conte todos os oito depósitos.",
+          "Resolução guiada: Oito depósitos iguais de 12 reais somam 96 reais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["84", "96", "20"],
+        "answer": "96",
+        "misconceptions": {
+          "20": "20 soma reais e semanas, em vez de repetir o depósito. Oito depósitos iguais de 12 reais somam 96 reais.",
+          "84": "84 corresponde a sete depósitos, e foram previstos oito. Oito depósitos iguais de 12 reais somam 96 reais."
+        }
+      },
+      {
+        "id": "orcamento-2-5",
+        "skillId": "orcamento",
+        "familyId": "orcamento:restricao",
+        "prompt": "Uma reserva de R$ 300 precisa manter pelo menos R$ 180 intactos. Uma despesa de R$ 135 pode ser paga sem quebrar essa regra?",
+        "explanation": "Após pagar, sobrariam 165 reais. Isso está 15 abaixo do mínimo de 180.",
+        "hints": [
+          "Lembre a ideia: Para comparar pagamentos, use o mesmo período. Parcelamento não muda a quantidade de parcelas; juros simples, quando informados, usam sempre o capital inicial como base.",
+          "Aplicando a esta questão: Ter dinheiro para pagar não significa respeitar a reserva mínima.",
+          "Resolução guiada: Após pagar, sobrariam 165 reais. Isso está 15 abaixo do mínimo de 180."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Não; faltariam R$ 15 na reserva mínima",
+          "Sim; sobrariam R$ 165 suficientes",
+          "Não; faltariam R$ 45"
+        ],
+        "answer": "Não; faltariam R$ 15 na reserva mínima",
+        "misconceptions": {
+          "Sim; sobrariam R$ 165 suficientes": "Sobrar dinheiro não basta: ele precisa atingir os cento e oitenta reais mínimos. Após pagar, sobrariam 165 reais. Isso está 15 abaixo do mínimo de 180.",
+          "Não; faltariam R$ 45": "A insuficiência deve ser comparada ao mínimo, não a outra parte da reserva. Após pagar, sobrariam 165 reais. Isso está 15 abaixo do mínimo de 180."
+        }
+      },
+      {
+        "id": "orcamento-2-6",
+        "skillId": "orcamento",
+        "familyId": "orcamento:saldo",
+        "prompt": "Um projeto recebe R$ 50 por semana e gasta R$ 35 por semana. Partindo de zero, qual será o saldo após 4 semanas, em reais?",
+        "explanation": "O saldo cresce 50 − 35 = 15 reais por semana. Em quatro semanas cresce 60 reais.",
+        "hints": [
+          "Lembre a ideia: Para comparar pagamentos, use o mesmo período. Parcelamento não muda a quantidade de parcelas; juros simples, quando informados, usam sempre o capital inicial como base.",
+          "Aplicando a esta questão: Calcule primeiro o saldo líquido de uma semana.",
+          "Resolução guiada: O saldo cresce 50 − 35 = 15 reais por semana. Em quatro semanas cresce 60 reais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["200", "140", "60"],
+        "answer": "60",
+        "misconceptions": {
+          "140": "140 é o total gasto; a pergunta pede o saldo que permanece. O saldo cresce 50 − 35 = 15 reais por semana. Em quatro semanas cresce 60 reais.",
+          "200": "200 conta as entradas e esquece as saídas. O saldo cresce 50 − 35 = 15 reais por semana. Em quatro semanas cresce 60 reais."
+        }
+      }
+    ]
+  },
+  {
+    "id": "orcamento-3",
+    "version": 2,
+    "title": "Entradas, saídas e saldo",
+    "skillId": "orcamento",
+    "objective": "Organizar receitas, despesas e saldo sem duplicar valores.",
+    "introduction": "Um orçamento registra o que entra, o que sai e quando cada valor pode ser usado.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["orcamento-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "orcamento-3-1",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:saldo",
+        "prompt": "Um projeto recebeu R$ 320,00, reservou R$ 180,00 para custos fixos e gastou R$ 65,00 em materiais. Qual é o saldo?",
+        "explanation": "Saldo é tudo que entrou menos todos os valores que saíram.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: saldo.",
+          "Confira cada etapa: Saldo é tudo que entrou menos todos os valores que saíram."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 140,00", "R$ 245,00", "R$ 75,00"],
+        "answer": "R$ 75,00",
+        "misconceptions": {
+          "R$ 140,00": "Essa alternativa usa apenas parte dos dados. Saldo é tudo que entrou menos todos os valores que saíram.",
+          "R$ 245,00": "Essa alternativa troca a relação pedida por outra. Saldo é tudo que entrou menos todos os valores que saíram."
+        }
+      },
+      {
+        "id": "orcamento-3-2",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:necessidade-e-desejo",
+        "prompt": "Qual item deve aparecer primeiro em um orçamento com recursos limitados?",
+        "explanation": "Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: necessidade e desejo.",
+          "Confira cada etapa: Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Adesivos colecionáveis",
+          "Uma segunda capa decorativa",
+          "Transporte necessário para chegar à escola"
+        ],
+        "answer": "Transporte necessário para chegar à escola",
+        "misconceptions": {
+          "Adesivos colecionáveis": "Essa alternativa usa apenas parte dos dados. Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família.",
+          "Uma segunda capa decorativa": "Essa alternativa troca a relação pedida por outra. Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família."
+        }
+      },
+      {
+        "id": "orcamento-3-3",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:meta-e-prazo",
+        "prompt": "Uma meta custa R$ 180,00. Já há R$ 30,00 e será possível guardar R$ 25,00 por mês. Qual é o menor número de meses completos?",
+        "explanation": "Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: meta e prazo.",
+          "Confira cada etapa: Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["6", "5", "7"],
+        "answer": "6",
+        "misconceptions": {
+          "5": "Essa alternativa usa apenas parte dos dados. Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima.",
+          "7": "Essa alternativa troca a relação pedida por outra. Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima."
+        }
+      },
+      {
+        "id": "orcamento-3-4",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:limite-por-categoria",
+        "prompt": "O limite para materiais é R$ 90,00. Já foram usados R$ 35,00 e R$ 28,00. Quanto ainda pode ser usado?",
+        "explanation": "Somamos os gastos da categoria e subtraímos do limite definido.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: limite por categoria.",
+          "Confira cada etapa: Somamos os gastos da categoria e subtraímos do limite definido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 63,00", "R$ 55,00", "R$ 27,00"],
+        "answer": "R$ 27,00",
+        "misconceptions": {
+          "R$ 55,00": "Essa alternativa usa apenas parte dos dados. Somamos os gastos da categoria e subtraímos do limite definido.",
+          "R$ 63,00": "Essa alternativa troca a relação pedida por outra. Somamos os gastos da categoria e subtraímos do limite definido."
+        }
+      },
+      {
+        "id": "orcamento-3-5",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:ajuste-de-plano",
+        "prompt": "O orçamento excedeu o limite em R$ 18,00. Qual ajuste resolve o excesso sem cortar um gasto essencial?",
+        "explanation": "O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ajuste de plano.",
+          "Confira cada etapa: O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Cortar R$ 10,00", "Ignorar o excesso", "Adiar um item opcional de R$ 20,00"],
+        "answer": "Adiar um item opcional de R$ 20,00",
+        "misconceptions": {
+          "Cortar R$ 10,00": "Essa alternativa usa apenas parte dos dados. O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais.",
+          "Ignorar o excesso": "Essa alternativa troca a relação pedida por outra. O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais."
+        }
+      },
+      {
+        "id": "orcamento-3-6",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:imprevisto",
+        "prompt": "Uma reserva tem R$ 120,00. Surge um imprevisto de R$ 45,00. Que valor permanece na reserva?",
+        "explanation": "Usar a reserva reduz seu saldo pelo valor do imprevisto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: imprevisto.",
+          "Confira cada etapa: Usar a reserva reduz seu saldo pelo valor do imprevisto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 75,00", "R$ 165,00", "R$ 45,00"],
+        "answer": "R$ 75,00",
+        "misconceptions": {
+          "R$ 165,00": "Essa alternativa usa apenas parte dos dados. Usar a reserva reduz seu saldo pelo valor do imprevisto.",
+          "R$ 45,00": "Essa alternativa troca a relação pedida por outra. Usar a reserva reduz seu saldo pelo valor do imprevisto."
+        }
+      },
+      {
+        "id": "orcamento-3-7",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:poupanca-regular",
+        "prompt": "Uma meta recebe R$ 18,00 por mês durante 7 meses, sem rendimento. Quanto será acumulado?",
+        "explanation": "Sem rendimento, o total é o aporte mensal multiplicado pelo número de meses.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: poupanca regular.",
+          "Confira cada etapa: Sem rendimento, o total é o aporte mensal multiplicado pelo número de meses."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 126,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "Esse é o aporte de um mês. O acumulado soma todos os meses do plano."
+          }
+        ]
+      },
+      {
+        "id": "orcamento-3-8",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:margem-de-seguranca",
+        "prompt": "Um custo estimado é R$ 200,00. O plano reserva mais 10% para variações. Qual é o total planejado?",
+        "explanation": "Somamos ao custo a margem calculada sobre a estimativa inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: margem de seguranca.",
+          "Confira cada etapa: Somamos ao custo a margem calculada sobre a estimativa inicial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 220,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "Essa é apenas a margem reservada. O total planejado soma a margem ao custo estimado."
+          }
+        ]
+      },
+      {
+        "id": "orcamento-3-9",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:metodo-organizado",
+        "prompt": "Organize a construção de um orçamento simples.",
+        "explanation": "O saldo só é confiável depois de registrar entradas e despesas sem omissões.",
+        "hints": [
+          "Veja quais passos precisam de informações dos outros.",
+          "Passos independentes podem trocar de lugar; respeite o que cada passo precisa para começar.",
+          "Uma ordem possível é: Listar todas as entradas → Separar despesas obrigatórias e opcionais → Calcular o saldo → Ajustar o plano se o saldo ficar negativo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Separar despesas obrigatórias e opcionais"
+          },
+          {
+            "id": "solve",
+            "label": "Calcular o saldo"
+          },
+          {
+            "id": "verify",
+            "label": "Ajustar o plano se o saldo ficar negativo"
+          },
+          {
+            "id": "understand",
+            "label": "Listar todas as entradas"
+          }
+        ],
+        "grading": {
+          "mode": "precedence",
+          "constraints": [["understand", "solve"], ["represent", "solve"], ["solve", "verify"]]
+        }
+      },
+      {
+        "id": "orcamento-3-10",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:argumentacao-1",
+        "prompt": "Explique a diferença entre saldo disponível e total recebido.",
+        "explanation": "Uma boa justificativa liga a ideia “Um orçamento registra o que entra, o que sai e quando cada valor pode ser usado.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente entradas, compromissos e saldo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Receber R$ 500 não significa ter R$ 500 livres. Se R$ 320 já estão destinados a despesas e R$ 80 a uma reserva, o saldo disponível é 500 − 320 − 80 = R$ 100. Portanto, saldo é o que permanece depois dos compromissos, não o total recebido."
+      }
+    ]
+  },
+  {
+    "id": "orcamento-4",
+    "version": 1,
+    "title": "Metas com restrições",
+    "skillId": "orcamento",
+    "objective": "Transformar uma meta em valor, prazo e contribuição possível.",
+    "introduction": "Uma meta executável combina o que já existe, o que falta, um prazo e uma contribuição viável.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["orcamento-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "orcamento-4-1",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:saldo",
+        "prompt": "Um projeto recebeu R$ 480,00, reservou R$ 275,00 para custos fixos e gastou R$ 90,00 em materiais. Qual é o saldo?",
+        "explanation": "Saldo é tudo que entrou menos todos os valores que saíram.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: saldo.",
+          "Confira cada etapa: Saldo é tudo que entrou menos todos os valores que saíram."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 365,00", "R$ 205,00", "R$ 115,00"],
+        "answer": "R$ 115,00",
+        "misconceptions": {
+          "R$ 205,00": "Essa alternativa usa apenas parte dos dados. Saldo é tudo que entrou menos todos os valores que saíram.",
+          "R$ 365,00": "Essa alternativa troca a relação pedida por outra. Saldo é tudo que entrou menos todos os valores que saíram."
+        }
+      },
+      {
+        "id": "orcamento-4-2",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:necessidade-e-desejo",
+        "prompt": "Qual item deve aparecer primeiro em um orçamento com recursos limitados?",
+        "explanation": "Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: necessidade e desejo.",
+          "Confira cada etapa: Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Remédio prescrito", "Acessório de moda", "Ingresso para um evento"],
+        "answer": "Remédio prescrito",
+        "misconceptions": {
+          "Ingresso para um evento": "Essa alternativa usa apenas parte dos dados. Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família.",
+          "Acessório de moda": "Essa alternativa troca a relação pedida por outra. Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família."
+        }
+      },
+      {
+        "id": "orcamento-4-3",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:meta-e-prazo",
+        "prompt": "Uma meta custa R$ 315,00. Já há R$ 75,00 e será possível guardar R$ 40,00 por mês. Qual é o menor número de meses completos?",
+        "explanation": "Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: meta e prazo.",
+          "Confira cada etapa: Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["6", "8", "7"],
+        "answer": "6",
+        "misconceptions": {
+          "7": "Essa alternativa usa apenas parte dos dados. Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima.",
+          "8": "Essa alternativa troca a relação pedida por outra. Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima."
+        }
+      },
+      {
+        "id": "orcamento-4-4",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:limite-por-categoria",
+        "prompt": "O limite para materiais é R$ 140,00. Já foram usados R$ 68,00 e R$ 46,00. Quanto ainda pode ser usado?",
+        "explanation": "Somamos os gastos da categoria e subtraímos do limite definido.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: limite por categoria.",
+          "Confira cada etapa: Somamos os gastos da categoria e subtraímos do limite definido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 114,00", "R$ 72,00", "R$ 26,00"],
+        "answer": "R$ 26,00",
+        "misconceptions": {
+          "R$ 72,00": "Essa alternativa usa apenas parte dos dados. Somamos os gastos da categoria e subtraímos do limite definido.",
+          "R$ 114,00": "Essa alternativa troca a relação pedida por outra. Somamos os gastos da categoria e subtraímos do limite definido."
+        }
+      },
+      {
+        "id": "orcamento-4-5",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:ajuste-de-plano",
+        "prompt": "O orçamento excedeu o limite em R$ 35,00. Qual ajuste resolve o excesso sem cortar um gasto essencial?",
+        "explanation": "O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ajuste de plano.",
+          "Confira cada etapa: O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Reduzir dois itens opcionais em R$ 18,00 e R$ 20,00",
+          "Reduzir apenas R$ 30,00",
+          "Aumentar outro gasto em R$ 5,00"
+        ],
+        "answer": "Reduzir dois itens opcionais em R$ 18,00 e R$ 20,00",
+        "misconceptions": {
+          "Reduzir apenas R$ 30,00": "Essa alternativa usa apenas parte dos dados. O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais.",
+          "Aumentar outro gasto em R$ 5,00": "Essa alternativa troca a relação pedida por outra. O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais."
+        }
+      },
+      {
+        "id": "orcamento-4-6",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:imprevisto",
+        "prompt": "Uma reserva tem R$ 240,00. Surge um imprevisto de R$ 135,00. Que valor permanece na reserva?",
+        "explanation": "Usar a reserva reduz seu saldo pelo valor do imprevisto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: imprevisto.",
+          "Confira cada etapa: Usar a reserva reduz seu saldo pelo valor do imprevisto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 135,00", "R$ 375,00", "R$ 105,00"],
+        "answer": "R$ 105,00",
+        "misconceptions": {
+          "R$ 375,00": "Essa alternativa usa apenas parte dos dados. Usar a reserva reduz seu saldo pelo valor do imprevisto.",
+          "R$ 135,00": "Essa alternativa troca a relação pedida por outra. Usar a reserva reduz seu saldo pelo valor do imprevisto."
+        }
+      },
+      {
+        "id": "orcamento-4-7",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:poupanca-regular",
+        "prompt": "Uma meta recebe R$ 35,00 por mês durante 9 meses, sem rendimento. Quanto será acumulado?",
+        "explanation": "Sem rendimento, o total é o aporte mensal multiplicado pelo número de meses.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: poupanca regular.",
+          "Confira cada etapa: Sem rendimento, o total é o aporte mensal multiplicado pelo número de meses."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 315,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 35,
+            "feedback": "Esse é o aporte de um mês. O acumulado soma todos os meses do plano."
+          }
+        ]
+      },
+      {
+        "id": "orcamento-4-8",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:margem-de-seguranca",
+        "prompt": "Um custo estimado é R$ 360,00. O plano reserva mais 15% para variações. Qual é o total planejado?",
+        "explanation": "Somamos ao custo a margem calculada sobre a estimativa inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: margem de seguranca.",
+          "Confira cada etapa: Somamos ao custo a margem calculada sobre a estimativa inicial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 414,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 54,
+            "feedback": "Essa é apenas a margem reservada. O total planejado soma a margem ao custo estimado."
+          }
+        ]
+      },
+      {
+        "id": "orcamento-4-9",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize a construção de um orçamento simples.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "orcamento-4-10",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:argumentacao-2",
+        "prompt": "Justifique por que uma meta precisa considerar valor e prazo.",
+        "explanation": "Uma boa justificativa liga a ideia “Uma meta executável combina o que já existe, o que falta, um prazo e uma contribuição viável.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente entradas, compromissos e saldo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Para alcançar R$ 240 em seis meses, a meta pede R$ 40 por mês. Sem o prazo, não sabemos o esforço mensal; sem o valor, não sabemos quando terminamos. Valor e prazo juntos permitem verificar se o plano cabe no orçamento."
+      }
+    ]
+  },
+  {
+    "id": "orcamento-5",
+    "version": 1,
+    "title": "Planos que suportam imprevistos",
+    "skillId": "orcamento",
+    "objective": "Replanejar categorias e margens quando as condições mudam.",
+    "introduction": "Planejar inclui reconhecer incerteza e decidir antecipadamente como ajustar itens opcionais.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["orcamento-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "orcamento-5-1",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:saldo",
+        "prompt": "Um projeto recebeu R$ 750,00, reservou R$ 430,00 para custos fixos e gastou R$ 145,00 em materiais. Qual é o saldo?",
+        "explanation": "Saldo é tudo que entrou menos todos os valores que saíram.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: saldo.",
+          "Confira cada etapa: Saldo é tudo que entrou menos todos os valores que saíram."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 575,00", "R$ 175,00", "R$ 320,00"],
+        "answer": "R$ 175,00",
+        "misconceptions": {
+          "R$ 320,00": "Essa alternativa usa apenas parte dos dados. Saldo é tudo que entrou menos todos os valores que saíram.",
+          "R$ 575,00": "Essa alternativa troca a relação pedida por outra. Saldo é tudo que entrou menos todos os valores que saíram."
+        }
+      },
+      {
+        "id": "orcamento-5-2",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:necessidade-e-desejo",
+        "prompt": "Qual item deve aparecer primeiro em um orçamento com recursos limitados?",
+        "explanation": "Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: necessidade e desejo.",
+          "Confira cada etapa: Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Troca de celular funcionando",
+          "Assinatura de entretenimento",
+          "Alimentação da semana"
+        ],
+        "answer": "Alimentação da semana",
+        "misconceptions": {
+          "Assinatura de entretenimento": "Essa alternativa usa apenas parte dos dados. Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família.",
+          "Troca de celular funcionando": "Essa alternativa troca a relação pedida por outra. Priorizar é relacionar o gasto a uma necessidade e às consequências de adiá-lo, sem julgar a família."
+        }
+      },
+      {
+        "id": "orcamento-5-3",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:meta-e-prazo",
+        "prompt": "Uma meta custa R$ 560,00. Já há R$ 140,00 e será possível guardar R$ 60,00 por mês. Qual é o menor número de meses completos?",
+        "explanation": "Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: meta e prazo.",
+          "Confira cada etapa: Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["6", "7", "8"],
+        "answer": "7",
+        "misconceptions": {
+          "6": "Essa alternativa usa apenas parte dos dados. Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima.",
+          "8": "Essa alternativa troca a relação pedida por outra. Subtraímos o valor já guardado e dividimos o restante pela contribuição mensal, arredondando para cima."
+        }
+      },
+      {
+        "id": "orcamento-5-4",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:limite-por-categoria",
+        "prompt": "O limite para materiais é R$ 220,00. Já foram usados R$ 95,00 e R$ 72,00. Quanto ainda pode ser usado?",
+        "explanation": "Somamos os gastos da categoria e subtraímos do limite definido.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: limite por categoria.",
+          "Confira cada etapa: Somamos os gastos da categoria e subtraímos do limite definido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 167,00", "R$ 53,00", "R$ 125,00"],
+        "answer": "R$ 53,00",
+        "misconceptions": {
+          "R$ 125,00": "Essa alternativa usa apenas parte dos dados. Somamos os gastos da categoria e subtraímos do limite definido.",
+          "R$ 167,00": "Essa alternativa troca a relação pedida por outra. Somamos os gastos da categoria e subtraímos do limite definido."
+        }
+      },
+      {
+        "id": "orcamento-5-5",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:ajuste-de-plano",
+        "prompt": "O orçamento excedeu o limite em R$ 52,00. Qual ajuste resolve o excesso sem cortar um gasto essencial?",
+        "explanation": "O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ajuste de plano.",
+          "Confira cada etapa: O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Trocar um item opcional de R$ 75,00 por outro de R$ 20,00",
+          "Retirar um remédio necessário",
+          "Economizar apenas R$ 50,00"
+        ],
+        "answer": "Trocar um item opcional de R$ 75,00 por outro de R$ 20,00",
+        "misconceptions": {
+          "Economizar apenas R$ 50,00": "Essa alternativa usa apenas parte dos dados. O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais.",
+          "Retirar um remédio necessário": "Essa alternativa troca a relação pedida por outra. O ajuste precisa cobrir todo o excesso e preservar os itens definidos como essenciais."
+        }
+      },
+      {
+        "id": "orcamento-5-6",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:imprevisto",
+        "prompt": "Uma reserva tem R$ 450,00. Surge um imprevisto de R$ 280,00. Que valor permanece na reserva?",
+        "explanation": "Usar a reserva reduz seu saldo pelo valor do imprevisto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: imprevisto.",
+          "Confira cada etapa: Usar a reserva reduz seu saldo pelo valor do imprevisto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 170,00", "R$ 280,00", "R$ 730,00"],
+        "answer": "R$ 170,00",
+        "misconceptions": {
+          "R$ 730,00": "Essa alternativa usa apenas parte dos dados. Usar a reserva reduz seu saldo pelo valor do imprevisto.",
+          "R$ 280,00": "Essa alternativa troca a relação pedida por outra. Usar a reserva reduz seu saldo pelo valor do imprevisto."
+        }
+      },
+      {
+        "id": "orcamento-5-7",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:poupanca-regular",
+        "prompt": "Uma meta recebe R$ 55,00 por mês durante 12 meses, sem rendimento. Quanto será acumulado?",
+        "explanation": "Sem rendimento, o total é o aporte mensal multiplicado pelo número de meses.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: poupanca regular.",
+          "Confira cada etapa: Sem rendimento, o total é o aporte mensal multiplicado pelo número de meses."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 660,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 55,
+            "feedback": "Esse é o aporte de um mês. O acumulado soma todos os meses do plano."
+          }
+        ]
+      },
+      {
+        "id": "orcamento-5-8",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:margem-de-seguranca",
+        "prompt": "Um custo estimado é R$ 640,00. O plano reserva mais 20% para variações. Qual é o total planejado?",
+        "explanation": "Somamos ao custo a margem calculada sobre a estimativa inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: margem de seguranca.",
+          "Confira cada etapa: Somamos ao custo a margem calculada sobre a estimativa inicial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 768,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 128,
+            "feedback": "Essa é apenas a margem reservada. O total planejado soma a margem ao custo estimado."
+          }
+        ]
+      },
+      {
+        "id": "orcamento-5-9",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize a construção de um orçamento simples.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "orcamento-5-10",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:argumentacao-3",
+        "prompt": "Explique como uma margem para imprevistos altera um plano sem julgar as escolhas da família.",
+        "explanation": "Uma boa justificativa liga a ideia “Planejar inclui reconhecer incerteza e decidir antecipadamente como ajustar itens opcionais.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente entradas, compromissos e saldo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Num plano de R$ 600, separar R$ 60 para imprevistos deixa R$ 540 para as demais categorias. Se nada inesperado ocorrer, a reserva pode permanecer para o futuro. A margem muda os limites do plano sem classificar nenhuma escolha pessoal como certa ou errada."
+      }
+    ]
+  },
+  {
+    "id": "orcamento-recuperacao-1",
+    "version": 1,
+    "title": "Planejamento financeiro: novo encontro 1",
+    "skillId": "orcamento",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "orcamento-recuperacao-1-1",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:saldo",
+        "prompt": "Um projeto recebeu R$ 275 e R$ 125. Gastou R$ 168 e R$ 97. Quantos reais sobraram?",
+        "explanation": "Entradas 400, saídas 265; saldo 135.",
+        "hints": [
+          "Separe entradas e saídas.",
+          "Some entradas, some saídas e calcule a diferença.",
+          "Entradas 400, saídas 265; saldo 135."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 135,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "orcamento-recuperacao-1-2",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:meta-e-prazo",
+        "prompt": "Uma meta é de R$ 345 e já há R$ 105. Guardando R$ 30 por semana, quantas semanas completas faltam?",
+        "explanation": "Faltam 240; 240 ÷ 30 = 8.",
+        "hints": [
+          "Descubra quanto ainda falta para a meta.",
+          "Divida a falta pelo valor poupado a cada período.",
+          "Faltam 240; 240 ÷ 30 = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "orcamento-recuperacao-1-3",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:limite-por-categoria",
+        "prompt": "Com R$ 100, pagam-se R$ 19 de entrega e caixas de R$ 12 cada. Qual é o máximo de caixas que cabe no orçamento?",
+        "explanation": "Sobram 81; seis caixas custam 72 e sete custam 84.",
+        "hints": [
+          "O limite vale para a compra inteira.",
+          "Desconte a despesa fixa e veja quantas unidades inteiras cabem.",
+          "Sobram 81; seis caixas custam 72 e sete custam 84."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "orcamento-recuperacao-2",
+    "version": 1,
+    "title": "Planejamento financeiro: novo encontro 2",
+    "skillId": "orcamento",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "orcamento-recuperacao-2-1",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:saldo",
+        "prompt": "Havia R$ 86 no caixa. Entraram R$ 49 e saíram R$ 112. Qual é o saldo em reais?",
+        "explanation": "86 + 49 − 112 = 23.",
+        "hints": [
+          "Separe entradas e saídas.",
+          "Some entradas, some saídas e calcule a diferença.",
+          "86 + 49 − 112 = 23."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 23,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "orcamento-recuperacao-2-2",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:meta-e-prazo",
+        "prompt": "Uma turma precisa de R$ 560 e já tem R$ 200. Em seis meses iguais, quantos reais deve juntar por mês?",
+        "explanation": "(560 − 200) ÷ 6 = 60.",
+        "hints": [
+          "Descubra quanto ainda falta para a meta.",
+          "Divida o valor que falta pelo número de meses para achar quanto juntar por mês.",
+          "(560 − 200) ÷ 6 = 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "orcamento-recuperacao-2-3",
+        "skillId": "orcamento",
+        "familyId": "orcamento:learn:limite-por-categoria",
+        "prompt": "Um passeio tem verba de R$ 170. O transporte custa R$ 62 e cada lanche R$ 9. Quantos lanches podem ser comprados no máximo?",
+        "explanation": "Restam 108; 108 ÷ 9 = 12.",
+        "hints": [
+          "O limite vale para a compra inteira.",
+          "Desconte a despesa fixa e veja quantas unidades inteiras cabem.",
+          "Restam 108; 108 ÷ 9 = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

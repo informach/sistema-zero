@@ -24,7 +24,7 @@ for (const theme of ['light', 'dark'] as const) {
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: 'Modelo faces-interface', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir faces-interface', exact: true }).click()
     await page.getByRole('button', { name: COPY.scene.select('corpo'), exact: true }).click()
     await page.getByRole('button', { name: COPY.scene.editFaces, exact: true }).click()
     const panel = page.locator('.mld-component-root')

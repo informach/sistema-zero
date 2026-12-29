@@ -122,6 +122,7 @@ const nextConfig: NextConfig = {
   // é feito com o @napi-rs/canvas — ver `extractPdfText` em server/zappy-knowledge.ts.
   // Pacotes workspace com TS cru (componentes compartilhados + editor embarcável) — transpilar junto.
   transpilePackages: [
+    '@sistemazero/ai-contracts',
     '@sistemazero/arquipelago-admin',
     '@sistemazero/ui',
     '@sistemazero/studio',
@@ -155,6 +156,27 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  // Trilhas por faixa (U4): os editores da Jornada e a fila das Maestrias saíram; os endereços
+  // guardados da equipe levam a Faixas e trilhas.
+  async redirects() {
+    return [
+      ...ADMIN_RETIRED_JOURNEY_SOURCES.map((source) => ({
+        source,
+        destination: '/admin/faixas',
+        permanent: true,
+      })),
+      // Lote FE: a tela antiga das trilhas (Cursos e trilhas › Trilhas) saiu; as trilhas, inclusive
+      // as livres, as dos pais e as "outras", estão na Matriz de Faixas e trilhas.
+      { source: '/admin/membros/trilhas', destination: '/admin/faixas/matriz', permanent: true },
+    ]
+  },
 }
+
+const ADMIN_RETIRED_JOURNEY_SOURCES = [
+  '/admin/professor/jornada',
+  '/admin/professor/jornada-kids',
+  '/admin/professor/jornada-adulta',
+  '/admin/professor/maestrias',
+] as const
 
 export default nextConfig

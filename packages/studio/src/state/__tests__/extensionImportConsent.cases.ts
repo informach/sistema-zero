@@ -20,6 +20,7 @@ mock.module('idb-keyval', () => ({
 const { useProjectStore } = await import('../projectStore')
 
 const baseFiles = { 'index.html': '<h1>ok</h1>', 'style.css': '', 'script.js': '' }
+const originalFindExtension = officialExtensions.findExtension
 
 /** Manifesto mínimo de extensão de teste com as permissões dadas. */
 function fakeExtension(id: string, permissions: string[]): ExtensionDefinition {
@@ -59,24 +60,28 @@ describe('import: consentimento de permissões de extensão', () => {
       files: baseFiles,
       installedExtensions: [{ id: 'extensao-inexistente', version: '9.9.9' }],
     }
-    await expect(useProjectStore.getState().importProjectFromJSON(source)).rejects.toThrow(
-      'Nenhuma cópia foi gravada',
-    )
+    await expect(useProjectStore.getState().importProjectFromJSON(source)).rejects.toMatchObject({
+      code: 'invalid-document',
+      path: '$.installedExtensions',
+    })
     expect(source.installedExtensions).toHaveLength(1)
     expect(useProjectStore.getState().project).toBeNull()
   })
 
   it('recusa extensão que exige rede sem a habilitar silenciosamente', async () => {
     spyOn(officialExtensions, 'findExtension').mockImplementation((id) =>
-      id === 'rede-futura' ? fakeExtension('rede-futura', ['canvas', 'network']) : undefined,
+      id === 'multiplayer' ? fakeExtension('multiplayer', ['network']) : originalFindExtension(id),
     )
     await expect(
       useProjectStore.getState().importProjectFromJSON({
         name: 'Rede',
         files: baseFiles,
-        installedExtensions: [{ id: 'rede-futura', version: '1.0.0' }],
+        installedExtensions: [
+          { id: 'game-2d', version: '2.1.0' },
+          { id: 'multiplayer', version: '1.0.0' },
+        ],
       }),
-    ).rejects.toThrow('Nenhuma cópia foi gravada')
+    ).rejects.toMatchObject({ code: 'migration-pending', path: '$.installedExtensions' })
     expect(useProjectStore.getState().project).toBeNull()
   })
 
@@ -89,10 +94,12 @@ describe('import: consentimento de permissões de extensão', () => {
         { id: 'world-3d', version: '1.0.0' },
       ],
     }
-    await expect(useProjectStore.getState().importProjectFromJSON(source)).rejects.toThrow(
-      'Nenhuma cópia foi gravada',
-    )
+    await expect(useProjectStore.getState().importProjectFromJSON(source)).rejects.toMatchObject({
+      code: 'invalid-document',
+      path: '$.installedExtensions',
+    })
     expect(source.installedExtensions).toHaveLength(2)
+    expect(useProjectStore.getState().project).toBeNull()
   })
 
   it('recusa IR que usa extensões incompatíveis', async () => {
@@ -112,7 +119,8 @@ describe('import: consentimento de permissões de extensão', () => {
           extensions: [{ extensionId: 'world-3d' }, { extensionId: 'game-3d-advanced' }],
         },
       }),
-    ).rejects.toThrow('Nenhuma cópia foi gravada')
+    ).rejects.toMatchObject({ code: 'invalid-document', path: '$.installedExtensions' })
+    expect(useProjectStore.getState().project).toBeNull()
   })
 })
 

@@ -17,8 +17,9 @@ describe('biblioteca Morada importada', () => {
       ),
     ).toBe(true)
   })
-  test('só oito troféus preservam arte anterior; estante usa Morada', () => {
-    expect(pieces.filter((p) => p.id.startsWith('trophy/'))).toHaveLength(8)
+  // Os oito troféus antigos e os dois das trilhas por faixa (G2).
+  test('só os dez troféus preservam arte anterior; estante usa Morada', () => {
+    expect(pieces.filter((p) => p.id.startsWith('trophy/'))).toHaveLength(10)
     expect(pieces.some((p) => p.id === 'trophy/estante-trofeus')).toBe(false)
   })
   test('todo recurso é permitido explicitamente, sem caminho público antigo', () => {

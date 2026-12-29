@@ -2,6 +2,7 @@ import type { Logger } from '@sistemazero/core/logging'
 import { buildCancelEventXml, buildDpsXml } from '../../../domain/dps/dps-builder'
 import type { EmitterProfile } from '../../../domain/dps/emitter-profile'
 import type {
+  DpsDispatch,
   EmitDpsInput,
   EmitResult,
   SefinNacionalGateway,
@@ -57,10 +58,13 @@ export class SefinHttpGateway implements SefinNacionalGateway {
     return Math.max(1, Math.min(this.perReqMs, deadline - Date.now()))
   }
 
-  async emitDps(input: EmitDpsInput): Promise<EmitResult> {
+  async emitDps(input: EmitDpsInput, dispatch?: DpsDispatch): Promise<EmitResult> {
     const deadline = Date.now() + this.totalBudgetMs
-    const xml = buildDpsXml(this.profile, input)
-    const signed = signXml(xml, 'infDPS', this.certRef, this.sigAlgo)
+    const signed =
+      dispatch?.preparedXml ??
+      signXml(buildDpsXml(this.profile, input), 'infDPS', this.certRef, this.sigAlgo)
+    if (dispatch && !(await dispatch.beforeSend(signed)))
+      throw new Error('DPS claim changed before dispatch')
 
     const res = await this.fetch(
       `${this.base}/nfse`,

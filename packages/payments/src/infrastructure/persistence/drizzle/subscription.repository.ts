@@ -16,7 +16,7 @@ import { cancellationRecordFromWire, cancellationRecordToWire } from './cancella
 import { PG_CHANNELS } from './channels'
 import { ConcurrencyConflictError } from './concurrency.error'
 import type { Database } from './db'
-import { outbox, subscriptionPaidCycles, subscriptions } from './schema'
+import { outbox, payments, subscriptionPaidCycles, subscriptions } from './schema'
 
 type SubscriptionRow = typeof subscriptions.$inferSelect
 type SubscriptionTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -30,7 +30,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
   constructor(private readonly db: Database) {}
 
   async save(subscription: SubscriptionAggregate): Promise<void> {
-    await this.db.transaction((tx) => this.write(tx, subscription))
+    await this.db.transaction((tx) => this.writeOn(tx, subscription))
     subscription.pullEvents()
   }
 
@@ -86,13 +86,14 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
       const subscription = SubscriptionAggregate.restore(rowToSnapshot(row))
       if (subscription.status === 'PENDING') subscription.activate()
       subscription.recordCharge(input.chargeId, input.paidAt)
-      await this.write(tx, subscription)
+      await this.writeOn(tx, subscription)
     })
   }
 
-  private async write(
+  async writeOn(
     tx: SubscriptionTransaction,
     subscription: SubscriptionAggregate,
+    beforeSql: () => Promise<void> = async () => {},
   ): Promise<void> {
     const snap = subscription.toSnapshot()
     const events = [...subscription.events]
@@ -100,20 +101,25 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
 
     if (subscription.isNew) {
       // A unique (consumer_id, idempotency_key) protege contra duplicação por chave.
+      await beforeSql()
       await tx.insert(subscriptions).values(values)
     } else {
+      await beforeSql()
       const updated = await tx
         .update(subscriptions)
         .set({
           version: snap.version + 1,
           status: values.status,
           card: values.card,
+          // Muda só pela mudança de valor recorrente confirmada na Efí (proposta Família).
+          amountInCents: values.amountInCents,
           providerSubscriptionId: values.providerSubscriptionId,
           cyclesCompleted: values.cyclesCompleted,
           lastChargeId: values.lastChargeId,
           lastChargeAt: values.lastChargeAt,
           metadata: values.metadata,
           firstChargePricing: values.firstChargePricing,
+          billingOrigin: values.billingOrigin,
           canceledAt: values.canceledAt,
           cancelRequestedAt: values.cancelRequestedAt,
           cancellationRecord: values.cancellationRecord,
@@ -127,6 +133,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
 
     for (const event of events) {
       if (event instanceof SubscriptionChargePaidEvent) {
+        await beforeSql()
         const inserted = await tx
           .insert(subscriptionPaidCycles)
           .values({ subscriptionId: snap.id, providerPaymentId: event.chargeId })
@@ -139,6 +146,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
     }
 
     if (events.length > 0) {
+      await beforeSql()
       await tx.insert(outbox).values(
         events.map((event) => ({
           aggregateId: event.aggregateId,
@@ -146,16 +154,22 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
           payload: event.toPayload(),
         })),
       )
+      await beforeSql()
       await tx.execute(sql`select pg_notify(${PG_CHANNELS.outbox}, '')`)
     }
   }
 
   async findById(id: string): Promise<SubscriptionAggregate | null> {
-    const [row] = await this.db
-      .select()
-      .from(subscriptions)
-      .where(eq(subscriptions.id, id))
-      .limit(1)
+    return this.findByIdOn(this.db, id)
+  }
+
+  async findByIdOn(
+    reader: Pick<Database, 'select'>,
+    id: string,
+    beforeSql: () => Promise<void> = async () => {},
+  ): Promise<SubscriptionAggregate | null> {
+    await beforeSql()
+    const [row] = await reader.select().from(subscriptions).where(eq(subscriptions.id, id)).limit(1)
     return row ? SubscriptionAggregate.restore(rowToSnapshot(row)) : null
   }
 
@@ -234,8 +248,42 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
           and(
             sql`${subscriptions.firstChargePricing}->>'renewalPriceConfirmed' = 'false'`,
             inArray(subscriptions.status, ['ACTIVE', 'PENDING']),
-            isNotNull(subscriptions.providerSubscriptionId),
-            // Creation owns the first minute. Worker never races the activation POST.
+            or(
+              isNotNull(subscriptions.providerSubscriptionId),
+              // Somente geração comprovadamente liberada antes de executar; nunca disputar o produtor ativo.
+              and(
+                eq(subscriptions.status, 'PENDING'),
+                isNull(subscriptions.providerSubscriptionId),
+                eq(subscriptions.cyclesCompleted, 0),
+                sql`${subscriptions.firstChargePricing}->>'providerChargeId' is null`,
+                sql`exists (
+                  select 1 from ${payments} as credit_source
+                  where credit_source.id = case
+                    when ${subscriptions.metadata}->>'planChangeCreditSource' ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+                    then (${subscriptions.metadata}->>'planChangeCreditSource')::uuid else null end
+                    and credit_source.consumer_id = ${subscriptions.consumerId}
+                    and exists (
+                      select 1 from jsonb_array_elements(
+                        jsonb_build_array(credit_source.metadata->'planChangeCredit') ||
+                        case when jsonb_typeof(credit_source.metadata->'planChangeCreditHistory') = 'array'
+                          then credit_source.metadata->'planChangeCreditHistory' else '[]'::jsonb end
+                      ) as proof
+                      where jsonb_typeof(proof) = 'object'
+                        and proof->>'sourcePaymentId' = credit_source.id::text
+                        and proof->>'consumerId' = ${subscriptions.consumerId}
+                        and proof->>'targetSubscriptionId' = ${subscriptions.id}::text
+                        and proof->>'changeId' = ${subscriptions.metadata}->>'planChangeId'
+                        and proof->>'accountId' = ${subscriptions.metadata}->>'accountUserId'
+                        and proof->>'targetLeadId' = ${subscriptions.metadata}->>'leadId'
+                        and proof->>'targetIdempotencyKey' = ${subscriptions.idempotencyKey}
+                        and proof->>'state' = 'RELEASED'
+                        and proof->>'releaseReason' = 'BEFORE_TARGET_EXECUTION'
+                        and proof->>'executionId' is null and proof->>'startedAt' is null
+                    )
+                )`,
+              ),
+            ),
+            // O produtor possui o primeiro minuto; o worker nunca disputa o POST de ativação.
             sql`${subscriptions.createdAt} < now() - interval '1 minute'`,
             or(
               isNull(subscriptions.firstChargeNextAttemptAt),
@@ -304,6 +352,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
 function snapshotToRow(snap: SubscriptionSnapshot): typeof subscriptions.$inferInsert {
   return {
     firstChargePricing: snap.firstChargePricing ?? null,
+    billingOrigin: snap.billingOrigin ?? null,
     id: snap.id,
     version: snap.version,
     consumerId: snap.consumerId,
@@ -335,6 +384,7 @@ function snapshotToRow(snap: SubscriptionSnapshot): typeof subscriptions.$inferI
 export function rowToSnapshot(row: SubscriptionRow): SubscriptionSnapshot {
   return {
     firstChargePricing: row.firstChargePricing,
+    billingOrigin: row.billingOrigin,
     id: row.id,
     version: row.version,
     consumerId: row.consumerId,
@@ -360,4 +410,9 @@ export function rowToSnapshot(row: SubscriptionRow): SubscriptionSnapshot {
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }
+}
+
+/** Shared persistence projection for paged review reads; no second aggregate/metadata parser. */
+export function restoreSubscriptionRow(row: SubscriptionRow): SubscriptionAggregate {
+  return SubscriptionAggregate.restore(rowToSnapshot(row))
 }

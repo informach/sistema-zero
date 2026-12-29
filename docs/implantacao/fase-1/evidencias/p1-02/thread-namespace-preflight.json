@@ -1,0 +1,135 @@
+{
+  "classification": "thread namespace structural inventory; no ownership classification, migration or backfill",
+  "observations": [
+    {
+      "environment": "staging",
+      "commit": "a75227070a0c7fd31c70a63630572fb5e303dd6d",
+      "observedAt": "2026-12-01T08:07:32.759Z",
+      "mode": "read-only; aggregate counts and schema only; no message or identity payload",
+      "result": {
+        "threads": [
+          {
+            "audience": "adult",
+            "context_type": "lesson_section",
+            "total": 1,
+            "without_origin": 0
+          },
+          {
+            "audience": "kids",
+            "context_type": "studio_submission",
+            "total": 3,
+            "without_origin": 0
+          },
+          {
+            "audience": "kids",
+            "context_type": "lesson_section",
+            "total": 2,
+            "without_origin": 0
+          }
+        ],
+        "messages": [
+          {
+            "audience": "adult",
+            "author_role": "teacher",
+            "total": 1,
+            "without_author": 0
+          },
+          {
+            "audience": "adult",
+            "author_role": "student",
+            "total": 1,
+            "without_author": 0
+          },
+          {
+            "audience": "kids",
+            "author_role": "student",
+            "total": 5,
+            "without_author": 0
+          }
+        ],
+        "indexes": [
+          {
+            "indexname": "teacher_threads_context_uq",
+            "indexdef": "CREATE UNIQUE INDEX teacher_threads_context_uq ON members.teacher_threads USING btree (user_id, context_type, context_ref) WHERE (context_type <> 'general'::members.teacher_thread_context)"
+          },
+          {
+            "indexname": "teacher_threads_lastmsg_idx",
+            "indexdef": "CREATE INDEX teacher_threads_lastmsg_idx ON members.teacher_threads USING btree (last_message_at)"
+          },
+          {
+            "indexname": "teacher_threads_pkey",
+            "indexdef": "CREATE UNIQUE INDEX teacher_threads_pkey ON members.teacher_threads USING btree (id)"
+          },
+          {
+            "indexname": "teacher_threads_user_lastmsg_idx",
+            "indexdef": "CREATE INDEX teacher_threads_user_lastmsg_idx ON members.teacher_threads USING btree (user_id, audience, last_message_at)"
+          }
+        ],
+        "futureKeyDuplicates": [
+          {
+            "groups": 0
+          }
+        ]
+      }
+    },
+    {
+      "environment": "production",
+      "commit": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "observedAt": "2026-12-01T08:07:36.149Z",
+      "mode": "read-only; aggregate counts and schema only; no message or identity payload",
+      "result": {
+        "threads": [
+          {
+            "audience": "kids",
+            "context_type": "studio_submission",
+            "total": 13,
+            "without_origin": 2
+          },
+          {
+            "audience": "kids",
+            "context_type": "lesson_section",
+            "total": 1,
+            "without_origin": 0
+          }
+        ],
+        "messages": [
+          {
+            "audience": "kids",
+            "author_role": "teacher",
+            "total": 15,
+            "without_author": 0
+          },
+          {
+            "audience": "kids",
+            "author_role": "student",
+            "total": 13,
+            "without_author": 0
+          }
+        ],
+        "indexes": [
+          {
+            "indexname": "teacher_threads_context_uq",
+            "indexdef": "CREATE UNIQUE INDEX teacher_threads_context_uq ON members.teacher_threads USING btree (user_id, context_type, context_ref) WHERE (context_type <> 'general'::members.teacher_thread_context)"
+          },
+          {
+            "indexname": "teacher_threads_lastmsg_idx",
+            "indexdef": "CREATE INDEX teacher_threads_lastmsg_idx ON members.teacher_threads USING btree (last_message_at)"
+          },
+          {
+            "indexname": "teacher_threads_pkey",
+            "indexdef": "CREATE UNIQUE INDEX teacher_threads_pkey ON members.teacher_threads USING btree (id)"
+          },
+          {
+            "indexname": "teacher_threads_user_lastmsg_idx",
+            "indexdef": "CREATE INDEX teacher_threads_user_lastmsg_idx ON members.teacher_threads USING btree (user_id, audience, last_message_at)"
+          }
+        ],
+        "futureKeyDuplicates": [
+          {
+            "groups": 0
+          }
+        ]
+      }
+    }
+  ]
+}

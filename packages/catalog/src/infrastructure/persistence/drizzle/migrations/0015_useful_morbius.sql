@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "family_pricing_quote_order_uq" ON "catalog"."family_pricing_quotes" USING btree ("claimed_order_id") WHERE "catalog"."family_pricing_quotes"."claimed_order_id" is not null;

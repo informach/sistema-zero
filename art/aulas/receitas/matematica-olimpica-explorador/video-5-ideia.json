@@ -1,0 +1,743 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 201,
+      "y": 136,
+      "escala": 1.13
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1673,
+      "y": 180,
+      "escala": 1.1
+    },
+    {
+      "id": "zappy",
+      "x": 1355,
+      "y": 3,
+      "escala": 0.55,
+      "de": {
+        "fala": "Quanto mede o lápis",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Vamos contar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-regua-partida",
+      "id": "regua",
+      "x": 446,
+      "y": 467,
+      "escala": 1,
+      "ate": "É como subir"
+    },
+    {
+      "arte": "clube-detetive-lapis-escola",
+      "id": "lapis",
+      "x": 502,
+      "y": 235,
+      "escala": 1,
+      "ate": "É como subir",
+      "mover": [
+        {
+          "em": "Ele pôs o lápis",
+          "x": 504,
+          "y": 357,
+          "duracao": 1.03,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "unidade",
+      "x": 506,
+      "y": 637,
+      "escala": 1,
+      "de": "Cada espaço",
+      "ate": "Quanto mede o lápis"
+    },
+    {
+      "arte": "clube-detetive-um-cm",
+      "id": "um-cm",
+      "x": 506,
+      "y": 676,
+      "escala": 1,
+      "de": "vale um centímetro",
+      "ate": "Quanto mede o lápis"
+    },
+    {
+      "arte": "clube-detetive-circulo-cm",
+      "id": "fim-sete",
+      "x": 1225,
+      "y": 506,
+      "escala": 1,
+      "de": {
+        "fala": "termina no sete então",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Vamos contar",
+      "pulsar": ["sete marca"]
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "vaos-0",
+      "x": 506,
+      "y": 625,
+      "escala": 1,
+      "de": "um dois três",
+      "ate": "É como subir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-1",
+      "id": "ordem-0",
+      "x": 533,
+      "y": 680,
+      "escala": 0.65,
+      "de": "um dois três",
+      "ate": "É como subir"
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "vaos-1",
+      "x": 660,
+      "y": 625,
+      "escala": 1,
+      "de": "dois três quatro",
+      "ate": "É como subir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-2",
+      "id": "ordem-1",
+      "x": 687,
+      "y": 680,
+      "escala": 0.65,
+      "de": "dois três quatro",
+      "ate": "É como subir"
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "vaos-2",
+      "x": 814,
+      "y": 625,
+      "escala": 1,
+      "de": "três quatro cinco",
+      "ate": "É como subir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "ordem-2",
+      "x": 841,
+      "y": 680,
+      "escala": 0.65,
+      "de": "três quatro cinco",
+      "ate": "É como subir"
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "vaos-3",
+      "x": 968,
+      "y": 625,
+      "escala": 1,
+      "de": "quatro cinco",
+      "ate": "É como subir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "ordem-3",
+      "x": 995,
+      "y": 680,
+      "escala": 0.65,
+      "de": "quatro cinco",
+      "ate": "É como subir"
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "vaos-4",
+      "x": 1122,
+      "y": 625,
+      "escala": 1,
+      "de": "cinco o lápis",
+      "ate": "É como subir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-5",
+      "id": "ordem-4",
+      "x": 1149,
+      "y": 680,
+      "escala": 0.65,
+      "de": "cinco o lápis",
+      "ate": "É como subir"
+    },
+    {
+      "arte": "clube-detetive-cinco-cm",
+      "id": "tamanho",
+      "x": 752,
+      "y": 191,
+      "escala": 1,
+      "de": "o lápis mede",
+      "ate": "É como subir"
+    },
+    {
+      "arte": "clube-detetive-andares",
+      "id": "andares",
+      "x": 589,
+      "y": 148,
+      "escala": 1,
+      "de": "É como subir",
+      "ate": "Comece no dois"
+    },
+    {
+      "arte": "clube-detetive-cabine",
+      "id": "cabine",
+      "x": 674,
+      "y": 755,
+      "escala": 1,
+      "de": "É como subir",
+      "ate": "Comece no dois",
+      "mover": [
+        {
+          "em": {
+            "fala": "no elevador",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 674,
+          "y": 640,
+          "duracao": 0.49,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "no elevador",
+            "offset": 0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 674,
+          "y": 525,
+          "duracao": 0.49,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "no elevador",
+            "offset": 1.09,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 674,
+          "y": 410,
+          "duracao": 0.49,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "no elevador",
+            "offset": 1.62,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 674,
+          "y": 295,
+          "duracao": 0.49,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "no elevador",
+            "offset": 2.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 674,
+          "y": 180,
+          "duracao": 0.49,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-1",
+      "id": "pisos-0",
+      "x": 1247,
+      "y": 653,
+      "escala": 0.66,
+      "de": {
+        "fala": "no elevador",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Comece no dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-2",
+      "id": "pisos-1",
+      "x": 1247,
+      "y": 538,
+      "escala": 0.66,
+      "de": {
+        "fala": "no elevador",
+        "offset": 0.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Comece no dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "pisos-2",
+      "x": 1247,
+      "y": 423,
+      "escala": 0.66,
+      "de": {
+        "fala": "no elevador",
+        "offset": 1.4500000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Comece no dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "pisos-3",
+      "x": 1247,
+      "y": 308,
+      "escala": 0.66,
+      "de": {
+        "fala": "no elevador",
+        "offset": 1.98,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Comece no dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-5",
+      "id": "pisos-4",
+      "x": 1247,
+      "y": 193,
+      "escala": 0.66,
+      "de": {
+        "fala": "no elevador",
+        "offset": 2.5100000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Comece no dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-regua-partida",
+      "id": "volta-regua",
+      "x": 446,
+      "y": 467,
+      "escala": 1,
+      "de": "Comece no dois"
+    },
+    {
+      "arte": "clube-detetive-lapis-escola",
+      "id": "volta-lapis",
+      "x": 504,
+      "y": 357,
+      "escala": 1,
+      "de": "Comece no dois"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dedo-conta",
+      "x": 450,
+      "y": 628,
+      "escala": 1,
+      "de": "Comece no dois",
+      "ate": {
+        "fala": "Cinco espaços",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "contando os espaços",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 604,
+          "y": 628,
+          "duracao": 0.67,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "contando os espaços",
+            "offset": 0.84,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 758,
+          "y": 628,
+          "duracao": 0.67,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "contando os espaços",
+            "offset": 1.5299999999999998,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 912,
+          "y": 628,
+          "duracao": 0.67,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "contando os espaços",
+            "offset": 2.2199999999999998,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1066,
+          "y": 628,
+          "duracao": 0.67,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "contando os espaços",
+            "offset": 2.9099999999999997,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1220,
+          "y": 628,
+          "duracao": 0.67,
+          "arco": 0
+        }
+      ],
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "mede-0",
+      "x": 506,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "contando os espaços",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "mede-1",
+      "x": 660,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "contando os espaços",
+        "offset": 0.95,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "mede-2",
+      "x": 814,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "contando os espaços",
+        "offset": 1.64,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "mede-3",
+      "x": 968,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "contando os espaços",
+        "offset": 2.33,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-espaco-cm",
+      "id": "mede-4",
+      "x": 1122,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "contando os espaços",
+        "offset": 3.0199999999999996,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-traco-cm",
+      "id": "traco-cm",
+      "x": 498,
+      "y": 473,
+      "escala": 1,
+      "de": "primeiro tracinho"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "regua",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 960,
+      "centroY": 476,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ele pôs o lápis",
+      "ate": "Quanto mede o lápis",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "lapis",
+      "plano": "detalhe",
+      "zoom": 1.38,
+      "centroX": 962,
+      "centroY": 455,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Vamos contar",
+      "ate": "É como subir",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1,
+      "pose": "apresentar",
+      "segundos": 2.45,
+      "alvo": "regua"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Quanto mede o lápis",
+      "pose": "pensar",
+      "segundos": 3.7,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Quanto mede o lápis",
+      "pose": "escuta",
+      "segundos": 3.86,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Mas o sete",
+      "pose": "apresentar",
+      "segundos": 2.05,
+      "alvo": "lapis"
+    },
+    {
+      "ator": "helena",
+      "em": "do segundo ao sétimo",
+      "pose": "apresentar",
+      "segundos": 2,
+      "alvo": "andares"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "contando os espaços",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "mede-0",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "contando os espaços",
+        "offset": 0.95,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "mede-1",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "contando os espaços",
+        "offset": 1.64,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "mede-2",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "contando os espaços",
+        "offset": 2.33,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "mede-3",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "contando os espaços",
+        "offset": 3.0199999999999996,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 0.72,
+      "alvo": "mede-4",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Comece no dois",
+      "pose": "escuta",
+      "segundos": 6.65,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Régua quebrada antes do dois.",
+      "ilustracao": "regua"
+    },
+    {
+      "acao": "Alinhar as extremidades com dois e sete.",
+      "ilustracao": "lapis"
+    },
+    {
+      "acao": "O espaço de um centímetro.",
+      "ilustracao": "unidade"
+    },
+    {
+      "acao": "O quinto intervalo termina na marca sete.",
+      "ilustracao": "vaos-4"
+    },
+    {
+      "acao": "O elevador sobe cinco andares.",
+      "ilustracao": "cabine"
+    },
+    {
+      "acao": "Acompanhar o gesto do Dedé e contar os intervalos.",
+      "ilustracao": "dedo-conta"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Termina no sete, então mede sete!",
+      "tomada": "fala-zappy-exp-mat-5",
+      "retiming": [
+        [0, 0],
+        [0.36, 0.41],
+        [0.99, 0.45],
+        [1.03, 0.56],
+        [1.32, 1.26],
+        [1.71, 1.42],
+        [1.94, 1.95],
+        [2, 1.99],
+        [2.3, 2.32],
+        [2.7, 2.36],
+        [2.98, 2.96],
+        [3.28, 3.28]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "um dois três",
+        "efeito": "madeira",
+        "volume": 0.095
+      },
+      {
+        "em": "dois três quatro",
+        "efeito": "madeira",
+        "volume": 0.095
+      },
+      {
+        "em": "três quatro cinco",
+        "efeito": "madeira",
+        "volume": 0.095
+      },
+      {
+        "em": "quatro cinco",
+        "efeito": "madeira",
+        "volume": 0.095
+      },
+      {
+        "em": "cinco o lápis",
+        "efeito": "madeira",
+        "volume": 0.095
+      }
+    ]
+  }
+}

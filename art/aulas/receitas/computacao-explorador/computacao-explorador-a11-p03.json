@@ -1,0 +1,353 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1760,
+      "y": 220,
+      "escala": 0.91,
+      "de": "Eu abri dois",
+      "ate": "Um site diz"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-pes-guia",
+      "id": "livro",
+      "x": 729,
+      "y": 168,
+      "escala": 1.41,
+      "ate": "E na internet"
+    },
+    {
+      "arte": "clube-pes-lupa",
+      "id": "pesquisa",
+      "x": 797,
+      "y": 251,
+      "escala": 3,
+      "de": "E na internet",
+      "ate": "Eu abri dois"
+    },
+    {
+      "arte": "clube-pes-janela-a",
+      "id": "janela-0",
+      "x": 410,
+      "y": 127,
+      "escala": 1,
+      "de": "Eu abri dois"
+    },
+    {
+      "arte": "clube-pes-pergunta-casco",
+      "id": "assunto-0",
+      "x": 523,
+      "y": 247,
+      "escala": 1,
+      "de": "o Dedé pesquisou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pes-fato",
+      "id": "fato",
+      "x": 431,
+      "y": 330,
+      "escala": 1,
+      "de": "Um site diz",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pes-comum",
+      "id": "duro-0",
+      "x": 490,
+      "y": 577,
+      "escala": 1,
+      "de": {
+        "fala": "Que o casco é duro a gente",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A gente olha"
+    },
+    {
+      "arte": "clube-pes-bio",
+      "id": "bio",
+      "x": 435,
+      "y": 720,
+      "escala": 1,
+      "de": "A gente olha",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pes-pesquisar",
+      "id": "termos-0",
+      "x": 523,
+      "y": 247,
+      "escala": 1,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pes-botao-0",
+      "id": "botao-0",
+      "x": 470,
+      "y": 468,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "e em Busca Foguete"
+    },
+    {
+      "arte": "clube-pes-moldura",
+      "id": "toque-0",
+      "x": 464,
+      "y": 465,
+      "escala": 1,
+      "de": "Toque em Busca",
+      "ate": "e em Busca Foguete",
+      "seca": true
+    },
+    {
+      "arte": "clube-pes-fonte-0",
+      "id": "fonte-0",
+      "x": 445,
+      "y": 349,
+      "escala": 1,
+      "de": "e em Busca Foguete"
+    },
+    {
+      "arte": "clube-pes-assinatura",
+      "id": "quem-0",
+      "x": 466,
+      "y": 671,
+      "escala": 1,
+      "de": "Depois veja"
+    },
+    {
+      "arte": "clube-pes-janela-b",
+      "id": "janela-1",
+      "x": 1042,
+      "y": 127,
+      "escala": 1,
+      "de": "Eu abri dois"
+    },
+    {
+      "arte": "clube-pes-pergunta-casco",
+      "id": "assunto-1",
+      "x": 1155,
+      "y": 247,
+      "escala": 1,
+      "de": "o Dedé pesquisou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pes-conto",
+      "id": "conto",
+      "x": 1063,
+      "y": 330,
+      "escala": 1,
+      "de": "O outro diz",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pes-comum",
+      "id": "duro-1",
+      "x": 1122,
+      "y": 577,
+      "escala": 1,
+      "de": {
+        "fala": "Que o casco é duro a gente",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A gente olha"
+    },
+    {
+      "arte": "clube-pes-autor",
+      "id": "autor",
+      "x": 1067,
+      "y": 720,
+      "escala": 1,
+      "de": "A gente olha",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pes-pesquisar",
+      "id": "termos-1",
+      "x": 1155,
+      "y": 247,
+      "escala": 1,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pes-botao-1",
+      "id": "botao-1",
+      "x": 1102,
+      "y": 468,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "dizem igual sobre o coelho"
+    },
+    {
+      "arte": "clube-pes-moldura",
+      "id": "toque-1",
+      "x": 1096,
+      "y": 465,
+      "escala": 1,
+      "de": "e em Busca Foguete",
+      "ate": "dizem igual sobre o coelho",
+      "seca": true
+    },
+    {
+      "arte": "clube-pes-fonte-1",
+      "id": "fonte-1",
+      "x": 1077,
+      "y": 349,
+      "escala": 1,
+      "de": "dizem igual sobre o coelho"
+    },
+    {
+      "arte": "clube-pes-assinatura",
+      "id": "quem-1",
+      "x": 1098,
+      "y": 671,
+      "escala": 1,
+      "de": "Depois veja"
+    },
+    {
+      "arte": "clube-pes-selo1",
+      "id": "certo",
+      "x": 842,
+      "y": 317,
+      "escala": 0.97,
+      "de": {
+        "fala": "No da bióloga",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "janela-0",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 1024,
+      "centroY": 466,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Um site diz",
+      "ate": "A gente olha",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "janela-0",
+      "plano": "detalhe",
+      "zoom": 1.36,
+      "centroX": 1022,
+      "centroY": 468,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No da bióloga",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "janela-0",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 1022,
+      "centroY": 468,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque em Busca",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Navegador é",
+      "pose": "apresentar",
+      "segundos": 1.73
+    },
+    {
+      "ator": "helena",
+      "em": "Em qual você",
+      "pose": "escuta",
+      "segundos": 2.38,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Abrir um navegador.",
+      "ilustracao": "pesquisa"
+    },
+    {
+      "acao": "Pesquisar a mesma coisa nos dois navegadores.",
+      "ilustracao": "janela-0"
+    },
+    {
+      "acao": "Comparar uma história com a página sobre animais.",
+      "ilustracao": "conto"
+    },
+    {
+      "acao": "Achar a informação comum.",
+      "ilustracao": "duro-0"
+    },
+    {
+      "acao": "Conferir a autoria.",
+      "ilustracao": "bio"
+    },
+    {
+      "acao": "Indicar as duas buscas da atividade.",
+      "ilustracao": "toque-0"
+    },
+    {
+      "acao": "Localizar a indicação de autoria.",
+      "ilustracao": "quem-1"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "a0f733be7e17affc5fe297a1ab3f604ef5c1139b290d26a7f4fa4831ed27f149",
+    "tempos": [[22.15, 22.15], [22.52, 22.7], [22.59, 23.23], [23.26, 23.29], [23.37, 23.37]]
+  }
+}

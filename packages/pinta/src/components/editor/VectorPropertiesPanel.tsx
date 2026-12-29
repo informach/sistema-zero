@@ -149,7 +149,7 @@ export function VectorPropertiesPanel({
 
   if (disclosure && !disclosure.open) {
     return (
-      <div className={stack}>
+      <div data-pin-stack="" className={stack}>
         <Panel title={COPY.vector.appearance} disclosure={disclosure}>
           {null}
         </Panel>
@@ -158,7 +158,7 @@ export function VectorPropertiesPanel({
   }
 
   return (
-    <div className={stack}>
+    <div data-pin-stack="" className={stack}>
       <Panel title={COPY.vector.appearance} disclosure={disclosure}>
         {/* A amostra mostra o degradê VIGENTE (ou o que sairia ao ligar). */}
         <Button
@@ -167,6 +167,7 @@ export function VectorPropertiesPanel({
           aria-haspopup="dialog"
           aria-expanded={gradientOpen}
           onClick={() => setGradientOpen(true)}
+          data-pin-gradient=""
           className="mt-1 w-full justify-start"
         >
           <span

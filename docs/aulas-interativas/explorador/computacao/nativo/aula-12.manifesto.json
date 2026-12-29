@@ -1,0 +1,180 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-12",
+  "title": "O mural é de todos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A foto do Dedé\n\nPedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pedido inesperado\n\nPedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a12-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Antes de devolver\n\nPedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a12-p03"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma foto no grupo pode se espalhar. Pergunte antes e respeite o não.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Sua colega aparece na foto. O que fazer antes do mural?",
+                "hints": [
+                  "Quem aparece na foto? Você já sabe se ela quer ir para o mural?",
+                  "Ela disse não. O que pode ir no lugar da foto?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "mural",
+                  "historia": "Oi! Na festa do Dedé, a Debinha tirou uma foto dele com a bochecha suja de bolo. Ela achou graça e quis mandar para o grupo da turma. Mas a foto mostra o Dedé, e ele pode dizer não. No grupo, a foto pode ser copiada e chegar a gente que ele nem conhece. “Dedé, posso mandar essa foto para o grupo?” O Dedé fez sinal de não. A Debinha respeitou, guardou a foto e não mandou. Se fosse uma foto sua, você ia querer que perguntassem antes? Perguntar é um jeito de cuidar do outro. O que ela pode mandar no lugar da foto do Dedé? Uma foto do bolo, por exemplo! Agora sua colega aparece na foto. O que fazer antes de pôr no mural? Escolha. Depois veja o que ela diz e decida o que vai para o mural.",
+                  "titulo": "A foto do Dedé",
+                  "depois": "Ela disse que não quer. O que vai para o mural?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "mural",
+                  "planos": [[0, 1]],
+                  "ajuste": "Ainda não sabemos se ela quer aparecer. O que fazer antes?",
+                  "tente": "Ela disse que não. A foto pode ir?",
+                  "explanation": "Você respeitou a escolha da colega, e a foto dela não se espalha. O desenho foi para o mural."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Com o endereço, um estranho descobre onde você mora. Senha e endereço são segredo: pare e chame um adulto de confiança.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Uma mensagem pediu a senha. O que você faz?",
+                "hints": [
+                  "Senha é para mostrar ou para guardar?",
+                  "Quem cuida de você na internet?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "segredo",
+                  "historia": "A gente cuida da foto dos outros e do que é nosso. O Dedé está jogando no tablet, e chega uma mensagem. Mande o seu endereço e ganhe cem moedas! Opa, cuidado! Endereço, senha, foto e o nome da sua escola não são para mandar numa mensagem assim. Com o endereço, um estranho descobre onde você mora. Se pedirem, você para, não responde e chama um adulto de confiança. O Dedé fez isso: parou e me chamou. Mostre comigo a mão de pare. Muito bem! E quem é um adulto de confiança que você pode chamar? Pode ser alguém da sua família ou a sua professora. Agora apareceu um pedido de senha no jogo. Toque no que fazer. Depois escolha quem pode ajudar.",
+                  "titulo": "Pedido inesperado",
+                  "depois": "Quem pode ajudar a cuidar desse pedido?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "segredo",
+                  "planos": [[1, 0]],
+                  "ajuste": "Senha é segredo. Pare antes de responder.",
+                  "tente": "Um colega também pode não saber o que fazer. Quem pode ajudar?",
+                  "explanation": "Você parou e pediu ajuda a um adulto de confiança sem mandar a senha."
+                }
+              }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "Terminou de usar? Toque em Sair. No jogo, use um apelido que não conte quem você é.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Você terminou de usar o tablet da turma. O que fazer antes de devolver?",
+                "hints": [
+                  "Fechar a janela garante que você saiu da conta?",
+                  "Qual nome não diz a sua família nem a sua escola?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sair",
+                  "historia": "A gente guarda bem a senha e o endereço. E se outra pessoa usar o mesmo aparelho? O tablet do clube é de todos. A Debinha entrou na conta dela, desenhou e foi brincar. Quando o Dedé pegou o tablet, os desenhos dela estavam ali, abertos! O Dedé não mexeu. O que a Debinha esqueceu de fazer? Sair da conta! Fechar a janela pode deixar a conta aberta. Procure o botão Sair. Assim, a próxima pessoa não entra direto na sua conta. E no jogo, a gente põe um apelido. Qual dá menos pistas sobre você? Raio Azul ou o seu nome e a sua escola? Raio Azul! Agora é a sua vez! Toque no que fazer antes de devolver o tablet da turma. Depois escolha um apelido para o jogo, sem contar seu nome nem sua escola.",
+                  "titulo": "Antes de devolver",
+                  "depois": "O jogo pede um nome. Qual apelido dá menos pistas sobre você?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sair",
+                  "planos": [[1, 1]],
+                  "ajuste": "A janela fechou. A conta pode continuar aberta. O que falta?",
+                  "tente": "Esse nome conta quem você é e onde estuda. Procure um apelido.",
+                  "explanation": "Você saiu da conta e escolheu um apelido sem seu nome nem sua escola."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A foto do Dedé",
+      "objective": "Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pedido inesperado",
+      "objective": "Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Antes de devolver",
+      "objective": "Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal e sair da conta ao terminar de usar um aparelho.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

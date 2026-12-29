@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation'
-import { AuthSplitShell } from '@/components/kids/auth-split-shell'
-import { KidsScreen } from '@/components/kids/kids-screen'
+import { PortaDoKids } from '@/components/kids/entrada/porta'
 import { ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
 import { StudentEntry } from '@/components/kids/student-entry'
 import { SupportProfileSelector } from '@/components/kids/support-profile-selector'
 import { actorLabel } from '@/lib/act'
-import { shell } from '@/server/shell'
+import { familiaHref } from '@/server/familia-url'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 export default async function ProfilesPage({
@@ -13,32 +13,38 @@ export default async function ProfilesPage({
 }: {
   searchParams: Promise<{ manage?: string }>
 }) {
-  if ((await searchParams).manage === '1') redirect('/pais')
+  // Gerenciar os perfis (inclusive um link de e-mail para `/perfis`) vai para Minha família, no
+  // Sistema Zero Família. A grade é só das crianças.
+  const family = familiaHref('/minha-familia') ?? '/pais'
+  if ((await searchParams).manage === '1') redirect(family)
   const session = await shell.session.getSession()
-  // A grade é só das crianças. O responsável (inclusive o que chega por um link antigo de
-  // e-mail para `/perfis`) vai para a área dele; a troca para a criança é o "Ir para a área
-  // do aluno", que encerra a sessão adulta antes.
-  if (session?.kids?.kind === 'parent') redirect('/pais')
   if (session?.act) {
-    const profiles = await shell.profiles.listReadonly()
+    const [profiles, converted] = await Promise.all([
+      shell.profiles.listReadonly(),
+      // Suporte na área da criança: as crianças da conta no modelo novo, com a autorização da
+      // família ligada ou não (o Auth decide; sem a rota, a lista fica vazia).
+      shell.gateway.gatewayFetchReadonly<{
+        children?: { id: string; name: string; supportAllowed: boolean }[]
+      }>('/auth/support/children'),
+    ])
     if (profiles.status !== 200) return <ProfilesUnavailable />
     return (
-      <KidsScreen innerClassName="max-w-xl">
+      <PortaDoKids inicio="/perfis">
         <SupportProfileSelector
           profiles={(profiles.body?.profiles ?? []).map(({ id, name }) => ({ id, name }))}
+          familyChildren={converted.status === 200 ? (converted.body?.children ?? []) : []}
           actorName={actorLabel(session.act)}
           familyName={session.firstName}
           mode={session.act.mode}
         />
-      </KidsScreen>
+      </PortaDoKids>
     )
   }
   const device = await shell.study.recognize()
-  // A mesma moldura da entrada pelo login (logo + painel da marca): a grade é o mesmo momento
-  // da criança, e aqui ela boiava sem logo, num chão vazio.
+  // A mesma porta da entrada pelo login: a grade é o mesmo momento da criança.
   return (
-    <AuthSplitShell>
+    <PortaDoKids>
       <StudentEntry profiles={device.body.profiles} unavailable={device.status !== 200} />
-    </AuthSplitShell>
+    </PortaDoKids>
   )
 }

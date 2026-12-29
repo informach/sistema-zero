@@ -1,12 +1,20 @@
-import { en } from './en'
 import { ptBR } from './pt-BR'
-import { createDictionaryTranslator, type Locale, type Translator } from './translator'
+import { DICIONARIOS_DA_LISTA } from './shared'
+import {
+  createDictionaryTranslator,
+  type Dicionarios,
+  type Locale,
+  type Translator,
+} from './translator'
 
 export type { Locale, Translator } from './translator'
 
-const DICT: Record<Locale, Record<string, string>> = {
-  'pt-BR': ptBR,
-  en,
+const DICIONARIOS: Dicionarios = { 'pt-BR': ptBR }
+
+/** Põe no Estúdio os textos de `ingles.ts`. */
+export function acrescentarIngles(ingles: typeof import('./ingles')): void {
+  DICIONARIOS.en = ingles.en
+  DICIONARIOS_DA_LISTA.en = ingles.lista
 }
 
 /**
@@ -22,10 +30,10 @@ export function translate(
 }
 
 export function createTranslator(locale: Locale = 'pt-BR'): Translator {
-  return createDictionaryTranslator(DICT, locale)
+  return createDictionaryTranslator(DICIONARIOS, locale)
 }
 
 /** Tradução padrão para telas avulsas que não pertencem a uma instância Studio. */
 export const t = createTranslator('pt-BR')
 
-export { en, ptBR }
+export { ptBR }

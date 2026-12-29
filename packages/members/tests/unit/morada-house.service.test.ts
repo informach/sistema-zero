@@ -582,8 +582,26 @@ describe('casa canônica Members', () => {
   })
   test('moradaOwned: troféus, estante, compradas e as da casa; nunca as grátis', () => {
     const house = createMoradaHouse()
-    const owned = moradaOwned(['trofeu-foguete', 'estante-trofeus', 'sofa', 'nao-existe'], house)
-    expect(owned).toEqual(expect.arrayContaining(['trophy/trofeu-foguete', MORADA_TROPHY_SHELF]))
+    const owned = moradaOwned(
+      [
+        'trofeu-foguete',
+        'trofeu-trilha',
+        'trofeu-foi-alem',
+        'estante-trofeus',
+        'sofa',
+        'nao-existe',
+      ],
+      house,
+    )
+    // Os troféus das trilhas por faixa (G2) também viram a peça Morada `trophy/<id>`.
+    expect(owned).toEqual(
+      expect.arrayContaining([
+        'trophy/trofeu-foguete',
+        'trophy/trofeu-trilha',
+        'trophy/trofeu-foi-alem',
+        MORADA_TROPHY_SHELF,
+      ]),
+    )
     expect(owned).not.toContain('sofa')
     for (const i of house.instances) expect(owned).not.toContain(i.pieceId)
   })

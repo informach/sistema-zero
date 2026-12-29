@@ -1,8 +1,10 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
+import { backToSection } from '../src/components/kids/nav'
 import type { CloudSyncState, CreationsCloud } from '../src/lib/creations-cloud'
 import type { HostChrome } from '../src/lib/host-chrome'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * `useHostChrome` (07/09/2026): o contrato que as ferramentas desenham na própria barra —
@@ -12,12 +14,9 @@ import type { HostChrome } from '../src/lib/host-chrome'
  * re-renderiza a cada autosave). Desde 11/09 também a seta das galerias (`back`) e o sinal
  * da nuvem da conta (`account`).
  *
- * ⚠️ `mock.module` não é isolado por arquivo no bun: o mock ESPALHA o módulo real (receita
- * do focus-mode.test.tsx) para nenhum outro arquivo perder export. O `router` é UM objeto
- * só, como o do App Router: um `useRouter` que devolvesse objeto novo a cada render
+ * O `router` é UM objeto só, como o do App Router: um `useRouter` que devolvesse objeto novo a cada render
  * esconderia (ou inventaria) quebra de identidade da seta.
  */
-const nav = await import('next/navigation')
 let pathname = '/pinta'
 const router = {
   back: mock(() => {}),
@@ -27,15 +26,14 @@ const router = {
   replace: mock(() => {}),
   prefetch: mock(async () => {}),
 }
-mock.module('next/navigation', () => ({
-  ...nav,
+await fingirNavegacao({
   usePathname: () => pathname,
   useRouter: () => router,
-}))
+})
 
 const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
 const { HostChromeAnnouncer, useHostChrome } = await import(
-  '../src/components/kids/use-host-chrome'
+  '@sistemazero/member-shell/components/creator/use-host-chrome'
 )
 const { EMPTY_HOST_CHROME } = await import('../src/lib/host-chrome')
 
@@ -91,7 +89,7 @@ function fakeCloud(initial: Partial<CloudSyncState> = {}) {
 const seen: HostChrome[] = []
 
 function Probe({ cloud, syncing = false }: { cloud: CreationsCloud | null; syncing?: boolean }) {
-  const { chrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome, announcement } = useHostChrome({ cloud, syncing, resolveBack: backToSection })
   seen.push(chrome)
   return (
     <>
@@ -306,8 +304,15 @@ describe('useHostChrome — a nuvem da conta', () => {
 })
 
 describe('EMPTY_HOST_CHROME', () => {
-  it('é o contrato inteiro, com os quatro campos nulos (quem não embrulha não desenha nada)', () => {
-    expect(Object.keys(EMPTY_HOST_CHROME).sort()).toEqual(['account', 'back', 'menu', 'status'])
+  it('é o contrato inteiro, com os cinco campos nulos (quem não embrulha não desenha nada)', () => {
+    // `askHelp`: o "Me ajuda" da tela da Faísca no Pinta e no Molda (16/12/2026).
+    expect(Object.keys(EMPTY_HOST_CHROME).sort()).toEqual([
+      'account',
+      'askHelp',
+      'back',
+      'menu',
+      'status',
+    ])
     expect(Object.values(EMPTY_HOST_CHROME).every((value) => value === null)).toBe(true)
   })
 })

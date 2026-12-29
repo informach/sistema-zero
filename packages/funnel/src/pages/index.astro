@@ -1,14 +1,17 @@
 ---
+import Principal from '../components/comercial/Principal.astro'
+import { commercialEnabled } from '../server/commercial'
 import '../styles/kids-oferta.css'
 import { COMUNIDADE_DOS_CRIADORES as kids } from '../funnels/comunidade-dos-criadores'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { getEnv } from '../lib/env'
 import { funnelLinkWithAttribution } from '../lib/lead-attribution'
 
 // Página da bio do Instagram @criecomhelenaejulio (26/11/2026, proposta no Canvas "Página da bio"):
 // no estilo de uma página de links. A foto do perfil, o nome, o posicionamento e três botões, cada
 // um dizendo para quem é: o PRINCIPAL é o presente do guia para pais (pelo link da campanha
 // `vilao-em-aliado`, que abre a página do guia no modo presente); os dois secundários levam ao
-// Desafio do Primeiro Jogo Kids (para o filho) e adulto (para a própria pessoa). Cada link já leva
+// pacote da família e ao Desafio adulto. Cada link já leva
 // as UTMs da bio. Se a visita chegou com atribuição própria (anúncio, evento, cupom), ela vai
 // INTEIRA no lugar das UTMs da bio (`funnelLinkWithAttribution`), sem misturar as duas.
 // A raiz não cria lead.
@@ -25,7 +28,9 @@ const link = (pathComUtm: string) =>
 
 const LINKS_DA_BIO = {
   guia: `/i/vilao-em-aliado?${utm('transformando-o-vilao-em-aliado', 'guia-pais-presente')}`,
-  desafioKids: `/kids/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo', 'desafio-kids')}`,
+  assinaturaKids: getEnv().FAMILY_COMMERCE_ENABLED
+    ? `/kids/familia?${utm('familia', 'assinatura-kids')}`
+    : `/kids/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo', 'desafio-kids')}`,
   desafioAdulto: `/pro/desafio-primeiro-jogo/oferta?${utm('desafio-primeiro-jogo-adulto', 'desafio-adulto')}`,
 } as const
 
@@ -33,14 +38,15 @@ const seta = '<path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>'
 const presente =
   '<rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>'
 ---
-<BaseLayout title="Helena e Júlio | Sistema Zero" description="Ajudamos pais a transformar parte do tempo de tela dos filhos em oportunidades de desenvolver habilidades cognitivas para a vida, por meio da criação de jogos." htmlClass="theme-kids">
+{commercialEnabled() ? <Principal /> : (
+<BaseLayout title="Helena e Júlio | Sistema Zero" description="Ajudamos pais a transformar parte do tempo de tela dos filhos em tempo de aprender a pensar criando jogos: planejar, testar e corrigir o que deu errado." htmlClass="theme-kids">
   <main class="bio" id="bio">
     <div class="bio-coluna">
       <div class="bio-perfil">
         <img class="bio-foto" src={`${kids.imagesBase}/helena-julio-perfil.webp`} alt="Helena e Júlio" width="360" height="360" fetchpriority="high" />
         <h1 class="bio-nome">Helena e Júlio</h1>
         <p class="bio-arroba">@criecomhelenaejulio</p>
-        <p class="bio-posicionamento">Ajudamos pais a transformar parte do tempo de tela dos filhos em oportunidades de desenvolver habilidades cognitivas para a vida, por meio da criação de jogos.</p>
+        <p class="bio-posicionamento">Ajudamos pais a transformar parte do tempo de tela dos filhos em tempo de aprender a pensar criando jogos: planejar, testar e corrigir o que deu errado.</p>
       </div>
 
       <nav class="bio-links" aria-label="Links">
@@ -57,11 +63,11 @@ const presente =
           <svg class="bio-botao-seta" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" set:html={seta} />
         </a>
 
-        <a class="bio-botao" href={link(LINKS_DA_BIO.desafioKids)} data-analytics-id="bio-desafio-kids">
+        <a class="bio-botao" href={link(LINKS_DA_BIO.assinaturaKids)} data-analytics-id="bio-assinatura-kids">
           <span class="bio-botao-texto">
-            <span class="bio-botao-para">Para o seu filho, de 5 a 17 anos</span>
-            <strong>Desafio do Primeiro Jogo</strong>
-            <span class="bio-botao-linha">Ele cria o primeiro jogo dele em casa. Abaixo de 9 anos, com você junto.</span>
+            <span class="bio-botao-para">Para a família</span>
+            <strong>Sistema Zero Kids e Família</strong>
+            <span class="bio-botao-linha">Uma assinatura inclui os cursos e as bibliotecas do Kids e os cursos para responsáveis.</span>
           </span>
           <svg class="bio-botao-seta" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" set:html={seta} />
         </a>
@@ -264,3 +270,4 @@ const presente =
     }
   }
 </style>
+)}

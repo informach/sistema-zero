@@ -21,7 +21,7 @@ const { createPensaRoutes } = await import('../src/routes/pensa')
 const { createPensaClient } = await import('../src/server/pensa-client')
 const { inspectPensaGame } = await import('../src/server/pensa/inspection')
 
-function fixture(user: SessionUser | null = PENSA_USER) {
+function fixture(user: SessionUser | null = PENSA_USER, audience: 'kids' | 'adult' = 'kids') {
   const context = pensaContext()
   const unexpected = async (): Promise<never> => {
     throw new Error('Unexpected upstream request')
@@ -31,9 +31,11 @@ function fixture(user: SessionUser | null = PENSA_USER) {
     ...pensaContextMembers(context),
     getGamification: unexpected,
     getAiCredits: unexpected,
+    aiUsageConsume: unexpected,
   }
   const scheduled: Array<() => Promise<void>> = []
   const route = createPensaRoutes({
+    audience,
     members,
     session: { getSession: async () => user },
     loadContext: async () => context,
@@ -305,4 +307,49 @@ test('setup completion forwards facts from the validated saved game, never a bro
       })
     ).status,
   ).toBe(400)
+})
+
+test('the source pause on copy and restore forwards its code and retry-after (virada, lote V2)', async () => {
+  const f = fixture()
+  const actions: string[] = []
+  f.members.pensaProtect = async (_actor, _id, action) => {
+    actions.push(action.type)
+    return {
+      status: 503,
+      body: { error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Pausa.' } },
+      retryAfter: '45',
+    } as unknown as Awaited<ReturnType<typeof f.members.pensaProtect>>
+  }
+  const input = { requestId: pensaId(30), baseRevisionId: pensaId(31), saveRevision: '7' }
+  for (const path of [
+    ['projects', pensaId(1), 'checkpoints'],
+    ['projects', pensaId(1), 'checkpoints', pensaId(45), 'restore'],
+  ]) {
+    const response = await f.request('POST', path, input)
+    expect(response.status).toBe(503)
+    expect(response.headers.get('retry-after')).toBe('45')
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({ error: { code: 'CREATION_SOURCE_MIGRATING' } })
+  }
+  expect(actions).toEqual(['prepare', 'prepare'])
+  // Outra recusa do mesmo passo segue sem o cabeçalho.
+  f.members.pensaProtect = async () =>
+    ({ status: 409, body: f.context.view }) as Awaited<ReturnType<typeof f.members.pensaProtect>>
+  const refused = await f.request('POST', ['projects', pensaId(1), 'checkpoints'], input)
+  expect(refused.status).toBe(409)
+  expect(refused.headers.get('retry-after')).toBeNull()
+})
+
+test('adulto consulta planos anteriores mesmo quando a IA deixou de estar disponível', async () => {
+  const user: SessionUser = { ...PENSA_USER, activeProfile: undefined, kids: undefined }
+  const f = fixture(user, 'adult')
+  let calls = 0
+  f.members.pensaListProjects = async () => {
+    calls++
+    return { status: 200, body: [] }
+  }
+  const response = await f.request('GET', ['projects'])
+  expect(response.status).toBe(200)
+  expect(calls).toBe(1)
+  expect(f.scheduled).toHaveLength(0)
 })

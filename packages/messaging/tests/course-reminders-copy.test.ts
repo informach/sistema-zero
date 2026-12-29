@@ -87,7 +87,7 @@ describe('lembretes do curso', () => {
       'course-not-started-pais',
       'course-stalled-pais',
     ]) {
-      expect(readable(key)).toContain('área dos pais')
+      expect(readable(key)).toContain('Sistema Zero Família')
       expect(readable(key)).not.toMatch(/Comunidade|criança|criando jogos/)
     }
     // O guia nomeia o próprio conteúdo; o presente do fim do guia continua surpresa.
@@ -106,7 +106,7 @@ describe('lembretes do curso', () => {
       'course-not-started-autismo-frustracoes',
       'course-stalled-autismo-frustracoes',
     ]) {
-      expect(readable(key)).toContain('área dos pais')
+      expect(readable(key)).toContain('Sistema Zero Família')
       expect(readable(key)).not.toMatch(/Comunidade|criança|criando jogos/)
     }
     for (const key of [

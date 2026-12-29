@@ -115,6 +115,7 @@ const CHAVES_DRAFT = new Set([
   'video',
   'steps',
   'related',
+  'kind',
 ])
 const CHAVES_PASSO = new Set(['id', 'title', 'body', 'imageUrl', 'imageAlt'])
 const CHAVES_VIDEO = new Set(['provider', 'src', 'posterUrl'])

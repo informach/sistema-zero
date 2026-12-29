@@ -12,7 +12,7 @@ export interface AvatarRepository {
   /** Upsert da config equipada (`accountId` gravado só no INSERT). */
   upsertConfig(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     config: AvatarConfig,
     now: Date,
@@ -43,7 +43,7 @@ export interface AvatarRepository {
    */
   setPhotoUrl(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     photoUrl: string,
     now: Date,

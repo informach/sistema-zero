@@ -14,13 +14,23 @@ import {
 } from '@sistemazero/core/learning'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { RevokeEntitlementService } from '../../src/application/revoke-entitlement/revoke-entitlement.service'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
+import { currentOwnedLessonCompatibilityHttp } from '../support/current-owned-lesson-compatibility-http'
 
-const USER = '11111111-1111-1111-1111-111111111111'
-const OUTRO = '22222222-2222-2222-2222-222222222222'
+const USER = '11111111-1111-4111-8111-111111111111'
+const OUTRO = '22222222-2222-4222-8222-222222222222'
 const REVISION = '12345678901234567890123456789012'
 const impressao = (letra: string) => `v1:${letra.repeat(64)}`
+/** Um projeto de verdade do Estúdio (tipo, modo e os três arquivos), como o navegador o envia. */
+const projetoDoEstudio = (name: string) => ({
+  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+  formatVersion: STUDIO_PROJECT_FORMAT_VERSION,
+  mode: 'blocks',
+  name,
+  files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+})
 const MODELO = sceneToJson(
   createLessonSceneDocument({
     start: { kind: 'template', templateId: 'nave' },
@@ -32,6 +42,7 @@ const MODELO = sceneToJson(
 function setup(
   opts: {
     audience?: 'adult' | 'kids'
+    parents?: boolean
     personalizar?: LessonSection['completion']
     matricula?: { subscriptionId?: string; expiresAt?: Date }
     /** O espaço de trabalho da fase: o Estúdio (padrão) ou um bloco de Molda (29/11/2026). */
@@ -43,8 +54,16 @@ function setup(
   const env = buildApp({ now: agora })
   const audience = opts.audience ?? 'adult'
   const course = seedSampleCourse(env.courses, 'curso-demo', 'published', audience)
+  if (opts.parents) {
+    const parentCourse = env.courses.courses.find((item) => item.id === course.courseId)
+    if (!parentCourse) throw new Error('Curso parental da fixture ausente.')
+    parentCourse.learner = 'parents'
+  }
+  const draftAudience = opts.parents ? 'adult' : audience
   const lessonId = course.lessonIds[0] as string
   grantLifetime(env.entitlements, { userId: USER, courseRef: course.slug, ...opts.matricula })
+  // A fixture usa a conta como perfil Kids admitido (o acesso ao curso Kids confere o registro).
+  if (audience === 'kids') env.kidsJourneySnapshots.owners.set(USER, USER)
   env.courses.blocks = env.courses.blocks.filter((b) => b.lessonId !== lessonId)
   const projeto = randomUUID()
   const fecho = randomUUID()
@@ -73,7 +92,7 @@ function setup(
           content: {
             kind: 'studio',
             purpose: 'submission',
-            initialProject: { formatVersion: STUDIO_PROJECT_FORMAT_VERSION },
+            initialProject: projetoDoEstudio('Jogo da aula') as never,
           },
         },
     {
@@ -122,31 +141,63 @@ function setup(
     },
   ]
   env.learningRepository.structures.set(lessonId, { revision: randomUUID(), sections })
-  const request = (path: string, method = 'GET', body?: unknown, user = USER) =>
-    env.app.handle(
+  const request = async (
+    path: string,
+    method = 'GET',
+    body?: unknown,
+    user = USER,
+    headers: Record<string, string> = {},
+  ) => {
+    if (draftAudience === 'adult') {
+      const current = await currentOwnedLessonCompatibilityHttp(
+        env,
+        path,
+        method,
+        body,
+        user,
+        headers,
+      )
+      if (current) return current
+    }
+    return env.app.handle(
       new Request(
-        `http://localhost/members${path}${path.startsWith('/creations/') && audience === 'adult' && !path.includes('audience=') ? `${path.includes('?') ? '&' : '?'}audience=adult` : ''}`,
+        `http://localhost/members${path}${path.startsWith('/creations/') && draftAudience === 'adult' && !path.includes('audience=') ? `${path.includes('?') ? '&' : '?'}audience=adult` : ''}`,
         {
           method,
-          headers: { 'content-type': 'application/json', 'x-auth-user-id': user },
+          headers: {
+            'content-type': 'application/json',
+            'x-auth-user-id': user,
+            ...(draftAudience === 'kids' && path.startsWith('/creations/')
+              ? { 'x-auth-account-id': user }
+              : {}),
+            ...headers,
+          },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         },
       ),
     )
+  }
   const avancar = (minutos: number) => {
     agora = new Date(agora.getTime() + minutos * 60_000)
     env.clockRef.now = agora
   }
-  const enviar = (fingerprint?: string) =>
-    molda
+  /** A entrega como o bloco a faz hoje: nonce da operação + a revisão publicada do bloco. */
+  const enviar = async (fingerprint?: string) => {
+    const comando = {
+      operationId: randomUUID(),
+      revision: await lessonBlockRevisionForTest(env.app, projeto),
+      ...(fingerprint ? { fingerprint } : {}),
+    }
+    return molda
       ? request(`/lessons/${lessonId}/blocks/${projeto}/molda-submission`, 'POST', {
+          ...comando,
           scene: MODELO,
-          ...(fingerprint ? { fingerprint } : {}),
         })
       : request(`/lessons/${lessonId}/blocks/${projeto}/studio-submission`, 'POST', {
-          project: { formatVersion: STUDIO_PROJECT_FORMAT_VERSION, name: 'Meu jogo', files: {} },
-          ...(fingerprint ? { fingerprint } : {}),
+          ...comando,
+          project: projetoDoEstudio('Meu jogo'),
         })
+  }
   const tool = molda ? 'lesson-molda' : 'lesson-studio'
   const formatVersion = molda ? 2 : STUDIO_PROJECT_FORMAT_VERSION
   /** Reserva + confirma o rascunho do bloco (o PUT no R2 é do BFF; aqui não importa). */
@@ -199,6 +250,99 @@ function setup(
 }
 
 describe('o rascunho da fase guardado na conta', () => {
+  test.each([
+    'studio',
+    'molda',
+  ] as const)('curso parental Kids guarda e retoma %s no namespace adulto', async (ferramenta) => {
+    const ctx = setup({ audience: 'kids', parents: true, ferramenta })
+    const fingerprint = impressao('a')
+    expect((await ctx.guardarRascunho(fingerprint)).status).toBe(200)
+    const tool = ferramenta === 'molda' ? 'lesson-molda' : 'lesson-studio'
+    const read = await ctx.request(`/creations/${tool}/${ctx.projeto}/download`)
+    expect(read.status).toBe(200)
+    expect(await read.json()).toMatchObject({ summary: { contentFingerprint: fingerprint } })
+    expect(await ctx.creations.get(USER, tool, ctx.projeto)).toBeNull()
+    expect(
+      [...ctx.creations.rows.values()].find(
+        (row) => row.audience === 'adult' && row.itemId === ctx.projeto,
+      )?.accountId,
+    ).toBe(USER)
+    expect((await ctx.guardarRascunho(impressao('b'), OUTRO)).status).toBe(403)
+  })
+
+  test('curso parental recusa gravador Kids e perfil infantil inclusive com UUID igual ao adulto', async () => {
+    const ctx = setup({ audience: 'kids', parents: true })
+    const body = {
+      name: 'QA',
+      kind: 'classic',
+      bytes: 100,
+      formatVersion: STUDIO_PROJECT_FORMAT_VERSION,
+      itemUpdatedAt: '2026-10-10T12:00:00Z',
+    }
+    expect(
+      (
+        await ctx.request(
+          `/creations/lesson-studio/${ctx.projeto}/upload?audience=kids`,
+          'POST',
+          body,
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await ctx.request(
+          `/creations/lesson-studio/${ctx.projeto}/upload?audience=kids`,
+          'POST',
+          body,
+          USER,
+          { 'x-auth-account-id': USER, 'x-auth-kids-context': 'student' },
+        )
+      ).status,
+    ).toBe(404)
+    for (const childId of [USER, OUTRO]) {
+      const result = await ctx.request(
+        `/creations/lesson-studio/${ctx.projeto}/upload`,
+        'POST',
+        body,
+        childId,
+        {
+          'x-auth-account-id': USER,
+          'x-auth-kids-context': 'student',
+        },
+      )
+      expect(result.status).toBe(403)
+    }
+    expect(ctx.creations.rows.size).toBe(0)
+    const other = seedSampleCourse(ctx.courses, 'outro-curso-sem-matricula', 'published', 'adult')
+    const blockId = randomUUID()
+    ctx.courses.blocks.push({
+      id: blockId,
+      lessonId: other.lessonIds[0],
+      kind: 'studio',
+      sortOrder: 0,
+      content: { kind: 'studio', initialProject: projetoDoEstudio('Outro curso') },
+    })
+    expect(
+      (await ctx.request(`/creations/lesson-studio/${blockId}/upload`, 'POST', body)).status,
+    ).toBe(403)
+    expect(ctx.creations.rows.size).toBe(0)
+  })
+
+  test.each([
+    'studio',
+    'molda',
+  ] as const)('curso parental confere envio em dia de %s pelo dono adulto', async (ferramenta) => {
+    const ctx = setup({ audience: 'kids', parents: true, ferramenta })
+    expect((await ctx.enviar(impressao('a'))).status).toBe(200)
+    ctx.avancar(1)
+    expect((await ctx.guardarRascunho(impressao('b'))).status).toBe(200)
+    expect((await ctx.parte('personalizar'))?.pendingItems[0]?.kind).toBe('submission-outdated')
+    expect((await ctx.navegar('conclusao')).status).toBe(423)
+    ctx.avancar(1)
+    expect((await ctx.enviar(impressao('b'))).status).toBe(200)
+    expect((await ctx.navegar('conclusao')).status).toBe(200)
+  })
+
   test('rascunho Pinta capacidade 4 recusa gravador 3 antes e depois do commit', async () => {
     const ctx = setup()
     ctx.courses.blocks = ctx.courses.blocks.map((block) =>
@@ -250,6 +394,50 @@ describe('o rascunho da fase guardado na conta', () => {
       })
     }
   })
+  test('rascunho do Molda do Construtor, do Inventor e do Arquiteto (3, 4 e 5) guarda e volta com a versão', async () => {
+    // 17/12/2026: a página da aula passou a declarar a versão do documento (com o piso do passo
+    // publicado). O members guarda qualquer geração; quem recusa o 6 é a página que lê.
+    const ctx = setup({ ferramenta: 'molda' })
+    const path = `/creations/lesson-molda/${ctx.projeto}`
+    let base = 0
+    for (const formatVersion of [3, 4, 5]) {
+      const reserva = await ctx.request(`${path}/upload`, 'POST', {
+        formatVersion,
+        name: 'nave',
+        kind: 'model',
+        bytes: 100,
+        itemUpdatedAt: '2026-10-10T12:00:00Z',
+        baseRevision: base,
+        fingerprint: impressao(String(formatVersion)),
+      })
+      expect(reserva.status).toBe(200)
+      const { revision } = (await reserva.json()) as { revision: number }
+      const commit = await ctx.request(`${path}/commit`, 'POST', {
+        revision,
+        verifiedPartHashes: [],
+        verifiedFormatVersion: formatVersion,
+      })
+      expect(commit.status).toBe(200)
+      base = revision
+      const lida = await ctx.request(`${path}/download`)
+      expect(lida.status).toBe(200)
+      expect(await lida.json()).toMatchObject({ summary: { formatVersion, revision } })
+    }
+    // Declarar menos do que o item tem é recusado: por isso a página nunca desce do passo.
+    const abaixo = await ctx.request(`${path}/upload`, 'POST', {
+      formatVersion: 2,
+      name: 'nave',
+      kind: 'model',
+      bytes: 100,
+      itemUpdatedAt: '2026-10-10T12:00:00Z',
+      baseRevision: base,
+    })
+    expect(abaixo.status).toBe(409)
+    expect(await abaixo.json()).toMatchObject({
+      error: { code: 'CREATION_CLIENT_OUTDATED' },
+      details: { requiredVersion: 5 },
+    })
+  })
   test('id de bloco inválido é 400 sem consultar o repositório', async () => {
     const ctx = setup()
     ctx.courses.findBlockLessonId = async () => {
@@ -295,7 +483,8 @@ describe('o rascunho da fase guardado na conta', () => {
         itemUpdatedAt: '2026-10-10T12:00:00Z',
       },
     )
-    expect(response.status).toBe(404)
+    // Neither an adult choosing Kids nor a child choosing adult may select the removed writer.
+    expect(response.status).toBe(403)
   })
 
   test('quem não tem o curso, ou o tipo errado de rascunho, não guarda', async () => {
@@ -459,7 +648,12 @@ describe('o critério "envio em dia" com um bloco de Molda (29/11/2026)', () => 
     expect((await ctx.parte('contar'))?.pendingItems).toEqual([
       { kind: 'MOLDA_GATE_NOT_SUBMITTED', text: 'Envie seu modelo 3D para o professor' },
     ])
+    // O caminho do pé: o envio aparece uma vez só, mesmo pedido pelo bloco e pelo "envio em dia".
+    expect((await ctx.parte('contar'))?.steps).toMatchObject([
+      { kind: 'MOLDA_GATE_NOT_SUBMITTED', done: false },
+    ])
     expect((await ctx.parte('personalizar'))?.pendingItems[0]?.kind).toBe('locked')
+    expect((await ctx.parte('personalizar'))?.steps).toBeUndefined()
     expect((await ctx.enviar(impressao('a'))).status).toBe(200)
     ctx.avancar(1)
     expect((await ctx.guardarRascunho(impressao('a'))).status).toBe(200)

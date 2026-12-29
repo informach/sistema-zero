@@ -1,14 +1,38 @@
 import { createHash } from 'node:crypto'
-import { isContentFingerprint } from '@sistemazero/core/creations'
+import { EXIT_REASONS } from '@sistemazero/core/business-metrics'
+import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
+import {
+  RequestBodyTooLargeError,
+  readJsonBodyWithLimit,
+  readTextBodyWithLimit,
+} from '@sistemazero/core/http'
+import {
+  MarkCourseIdeaDoneBodySchema,
+  PutCourseNextStepBodySchema,
+} from '@sistemazero/core/learning-identity'
+import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
+import { StudentTestRunInputSchema } from '@sistemazero/core/studio/student-test-runs'
+import { isUsageTabId } from '@sistemazero/core/usage-time'
+import { captureCourseDownloadRead } from '../server/course-download-read'
+import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
+import { createCourseHelpTranscriptsRoutes } from './course-help-transcripts'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
+import { createGamificationLeagueRoutes } from './gamification-league'
 import { createLearningRoutes } from './learning'
-import { createMasteryRoutes } from './masteries'
+import { createLessonDrawingRoutes } from './lesson-drawing'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
+import { createMultiplayerRoutes } from './multiplayer'
+import { createMultiplayerGuardianRoomsRoutes } from './multiplayer-guardian-rooms'
+import { createParentReadRoutes, currentParentProfile, privateParentResponse } from './parent-reads'
 import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
-import { createProfilePreferencesRoutes } from './profile-preferences'
+import {
+  createProfilePreferencesRoutes,
+  createSchoolProfilePreferencesRoutes,
+} from './profile-preferences'
+import { replaceSessionLogin } from './session-login'
 import { createStudioFreeRuntimeRoutes } from './studio-free-runtime'
 import { createStudioLessonRuntimeRoutes } from './studio-lesson-runtime'
 import 'server-only'
@@ -16,16 +40,20 @@ import { redirect } from 'next/navigation'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
+import { isSameOriginRequest } from '../lib/csrf'
 import {
   DIRECT_DELIVERY_MIN_BYTES,
   resolveDownloadMedia,
   WATERMARK_MAX_BYTES,
 } from '../lib/download-mime'
+import { getEnv } from '../lib/env'
+import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
-import { type ChildDashboardView, IMPERSONATION_MODES } from '../lib/types'
+import { IMPERSONATION_MODES, PAYMENT_KINDS } from '../lib/types'
 import { watermarkIdentity } from '../lib/watermark-identity'
 import type { AuthClient, MembersClient, PaymentsClient, ProfilesClient } from '../server/clients'
 import type { GatewayModule, GatewayResponse } from '../server/gateway'
+import { readLearningCourseDeliverySession } from '../server/learning-course-delivery-session'
 import {
   IMAGE_MIME_TYPES,
   MAX_IMAGE_BYTES,
@@ -42,7 +70,9 @@ import {
   r2GetObjectPrivate,
   r2HeadObjectPrivate,
   r2PresignGetPrivate,
+  r2PresignGetUgc,
 } from '../server/r2'
+import type { SchoolTabletModule } from '../server/school-tablet'
 import type { SessionModule } from '../server/session'
 import { watermarkImage } from '../server/watermark'
 import { WatermarkUnavailableError } from '../server/watermark-error'
@@ -105,6 +135,8 @@ export interface ShellRoutesDeps {
   media: MediaModule
   /** Nome do cookie que espelha a cor escolhida (ver `lib/palette-cookie`). */
   paletteCookie: string
+  /** Só a composição Kids fornece o transporte próprio da sessão de crachá. */
+  schoolTablet?: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>
 }
 
 export type ShellRoutes = ReturnType<typeof createShellRoutes>
@@ -260,51 +292,32 @@ const ParentReportPrefsBody = z.object({
 const ImpersonationModeBody = z.object({ mode: z.enum(IMPERSONATION_MODES) })
 
 /** Resposta do aluno numa conversa com o professor (o members revalida ≤1000 + trim). */
-const TeacherReplyBody = z.object({
+const TeacherReplyBody = z.strictObject({
+  id: z.uuid(),
   body: z.string().trim().min(1).max(1000),
   // O texto veio da fala transcrita (botão "Falar" do Kids): a equipe vê o chip "falado".
   spoken: z.boolean().optional(),
 })
 
-/** O recado do envio veio da fala transcrita? Só `true` conta. */
-function readMessageSpoken(raw: unknown): boolean {
-  return (raw as { messageSpoken?: unknown } | null)?.messageSpoken === true
-}
-
-const QuizAttemptBody = z.object({
-  questionId: z.string().min(1).max(64).optional(),
-  // Espelha o TypeBox do members: ≤100 questões, ≤20 choices/questão, chaves/ids ≤64.
-  answers: z
-    .record(z.string().min(1).max(64), z.array(z.string().min(1).max(64)).max(20))
-    .refine((a) => Object.keys(a).length <= 100, 'Máximo de 100 questões'),
-})
-
-/**
- * Valida o corpo da entrega do Estúdio SEM reserializar/strip — o projeto precisa
- * chegar ao members INTACTO (zod `.parse` removeria `mode`/`ir`/`blocksState`/
- * `installedExtensions`, corrompendo a entrega). Só checamos a forma mínima e
- * devolvemos a referência ORIGINAL; o shape inteiro é sanitizado no front da lib e
- * revalidado no members. Teto de tamanho é da borda (gateway 2 MB) e do members.
- */
-function extractStudioProject(raw: unknown): Record<string, unknown> | null {
-  if (!raw || typeof raw !== 'object') return null
-  const project = (raw as { project?: unknown }).project
-  if (!project || typeof project !== 'object' || Array.isArray(project)) return null
-  const p = project as Record<string, unknown>
-  if (typeof p.name !== 'string' || typeof p.files !== 'object' || p.files === null) return null
-  return p
-}
-
 const invalidInput = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
+/** O cancelamento pela conta aceita o motivo da saída, se a família quiser contar. */
+const CancelReasonBody = z.object({ reason: z.enum(EXIT_REASONS).optional() }).strict()
 
-/**
- * A impressão digital do conteúdo enviado ("envio em dia"). Só a FORMA é conferida; fora dela,
- * fica de fora (o envio continua valendo, sem a conferência).
- */
-function readFingerprint(raw: unknown): string | undefined {
-  const value = (raw as { fingerprint?: unknown } | null)?.fingerprint
-  return isContentFingerprint(value) ? value : undefined
+// O proxy pode encaminhar um DELETE sem motivo como stream vazio e sem Content-Length.
+// Aceitar só a ausência de bytes. Se vier um corpo, validar o JSON inteiro e o limite.
+async function cancellationInput(req: Request) {
+  try {
+    const text = await readTextBodyWithLimit(req, 1024, req.signal)
+    return CancelReasonBody.parse(text === '' ? {} : JSON.parse(text))
+  } catch {
+    return null
+  }
 }
+
+/** Pausa mensal da família (proposta Família): lembrete em 30 ou 60 dias, nada mais. */
+const PauseSubscriptionBody = z
+  .object({ reminderDays: z.union([z.literal(30), z.literal(60)]) })
+  .strict()
 
 /** Valida ids de path (perfil etc.) ANTES de tocar gateway/R2 — fail-fast e não
  * deixa um id forjado virar prefixo de chave no R2 (ex.: avatarSnapshot). */
@@ -356,19 +369,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
   // ── Auth ──────────────────────────────────────────────────────────────────
 
-  async function replaceLogin(
-    tokens: import('../server/session').AuthTokens,
-  ): Promise<NextResponse | null> {
-    if (session.audience === 'kids') {
-      const previous = await session.getRefreshToken()
-      if (previous && !(await gateway.logoutRequest(previous))) {
-        await gateway.logoutRequest(tokens.refreshToken)
-        return NextResponse.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
-      }
-    }
-    await session.setSessionCookies(tokens)
-    return null
-  }
+  const replaceLogin = (tokens: import('../server/session').AuthTokens) =>
+    replaceSessionLogin(session, gateway, tokens)
 
   /**
    * Login do aluno: qualquer conta ATIVA entra (inclusive `customer` — diferente
@@ -382,7 +384,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { status, body } = await gateway.loginRequest(parsed.data.email, parsed.data.password)
 
       if (status === 403) {
-        return NextResponse.json({ error: { code: 'INACTIVE' } }, { status: 403 })
+        return NextResponse.json({ error: { code: forbiddenLoginCode(body) } }, { status: 403 })
       }
       // NÃO mascarar erro de upstream como credencial inválida (já atrapalhou
       // diagnóstico): 429 = rate-limit do gateway (20/min/IP); 5xx = indisponível.
@@ -424,6 +426,12 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   const authImpersonationMode = {
     POST: async (req: Request) => {
       const user = await session.getSession()
+      // A área da criança vista pelo suporte (`kids.support`) é sempre só leitura.
+      if (user?.kids)
+        return NextResponse.json(
+          { error: { code: 'IMPERSONATION_READONLY', message: 'Esta sessão de suporte só olha.' } },
+          { status: 403 },
+        )
       if (!user?.act) {
         return NextResponse.json(
           { error: { code: 'IMPERSONATION_REQUIRED', message: 'Sessão de suporte necessária.' } },
@@ -554,12 +562,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
         // O auth distingue dois 403: conta INATIVA × conta da EQUIPE sem senha (a senha é
         // opcional para o cliente desde 15/11/2026, mas a equipe precisa dela para operar).
         // Repassar o code real deixa a UI orientar "crie sua senha em Esqueci minha senha".
-        const upstreamCode =
-          body?.error && typeof body.error === 'object' && 'code' in body.error
-            ? (body.error as { code?: unknown }).code
-            : undefined
-        const code = upstreamCode === 'PASSWORD_NOT_SET' ? 'PASSWORD_NOT_SET' : 'INACTIVE'
-        return NextResponse.json({ error: { code } }, { status: 403 })
+        return NextResponse.json({ error: { code: forbiddenLoginCode(body) } }, { status: 403 })
       }
       // NÃO mascarar rate limit/indisponibilidade como "código inválido".
       if (status === 429) {
@@ -688,7 +691,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       req: Request,
       ctx: { params: Promise<{ slug: string; lessonId: string; attachmentId: string }> },
     ) => {
-      const user = await media.requireUploadSession(req, { parentCourseDownload: true })
+      const user = await media.requireUploadSession(req)
       if (user instanceof NextResponse) return user
 
       const { slug, lessonId, attachmentId } = await ctx.params
@@ -713,6 +716,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           },
           { status: 400 },
         )
+      const downloadStarted = Date.now()
       const resolved = await members.resolveAttachment(slug, lessonId, attachmentId)
       if (resolved.status !== 200 || !resolved.body) {
         return NextResponse.json(
@@ -722,10 +726,75 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       }
 
       const { label, storageRef } = resolved.body
+      let downloadRead: ReturnType<typeof captureCourseDownloadRead>
+      try {
+        downloadRead = captureCourseDownloadRead(resolved.body.readReceipt, user, downloadStarted)
+      } catch {
+        return NextResponse.json(
+          {
+            error: {
+              code: 'DOWNLOAD_UNAVAILABLE',
+              message: 'Não foi possível conferir o material agora.',
+            },
+          },
+          { status: 503 },
+        )
+      }
       const finish = async (response: Response): Promise<Response> => {
+        try {
+          if (Date.now() >= downloadRead.deadline) {
+            // A preparação pode ser longa. A nova consulta confere o mesmo alvo e o mesmo SID original.
+            const started = Date.now(),
+              next = await members.resolveAttachment(slug, lessonId, attachmentId)
+            if (
+              next.status !== 200 ||
+              !next.body ||
+              next.body.storageRef !== storageRef ||
+              next.body.label !== label ||
+              next.body.fileType !== resolved.body?.fileType ||
+              next.body.sizeBytes !== resolved.body?.sizeBytes
+            )
+              throw Error('Material alterado.')
+            downloadRead = captureCourseDownloadRead(next.body.readReceipt, user, started)
+          }
+          req.signal.throwIfAborted()
+          downloadRead.assertCurrent()
+        } catch {
+          await response.body?.cancel().catch(() => undefined)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'DOWNLOAD_UNAVAILABLE',
+                message: 'Abra o material novamente para conferir sua autorização.',
+              },
+            },
+            { status: 503 },
+          )
+        }
         if (!blockId || !itemId || !blockRevision || user.act) return response
+        const current = await readLearningCourseDeliverySession(session, gateway)
+        if (
+          current.state !== 'resolved' ||
+          current.user.id !== user.id ||
+          current.user.activeProfile?.accountId !== user.activeProfile?.accountId
+        ) {
+          await response.body?.cancel().catch(() => undefined)
+          return NextResponse.json(
+            {
+              error: {
+                code: current.state === 'denied' ? current.code : 'VIEWER_CHANGED',
+                message:
+                  current.state === 'denied'
+                    ? current.message
+                    : 'O perfil mudou. Abra o material novamente.',
+              },
+            },
+            { status: current.state === 'denied' ? current.status : 409 },
+          )
+        }
         const recorded = await members.recordMaterialDownload({
-          actor: { userId: user.id, accountId: user.activeProfile?.accountId ?? user.id },
+          actor: current.actor,
+          readReceipt: downloadRead.receipt,
           courseSlug: slug,
           lessonId,
           attachmentId,
@@ -733,6 +802,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           itemId,
           expectedRevision: blockRevision,
           expectedStorageRefHash: createHash('sha256').update(storageRef).digest('hex'),
+          // Revisão da A4: o app e os vínculos verificados (o Members decide onde o curso vale).
+          ...(current.context ? { session: current.context } : {}),
         })
         if (recorded.status !== 200) {
           await response.body?.cancel().catch(() => undefined)
@@ -744,6 +815,21 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
               },
             },
             { status: recorded.status },
+          )
+        }
+        try {
+          downloadRead.assertCurrent()
+          req.signal.throwIfAborted()
+        } catch {
+          await response.body?.cancel().catch(() => undefined)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'DOWNLOAD_UNAVAILABLE',
+                message: 'A conferência do material expirou. Tente novamente.',
+              },
+            },
+            { status: 503 },
           )
         }
         return response
@@ -882,10 +968,11 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       req: Request,
       ctx: { params: Promise<{ slug: string; lessonId: string; blockId: string }> },
     ) => {
-      const user = await media.requireUploadSession(req, { parentCourseDownload: true })
+      const user = await media.requireUploadSession(req)
       if (user instanceof NextResponse) return user
 
       const { slug, lessonId, blockId } = await ctx.params
+      const downloadStarted = Date.now()
       const resolved = await members.resolveEbook(slug, lessonId, blockId)
       if (resolved.status !== 200 || !resolved.body) {
         return NextResponse.json(
@@ -895,6 +982,50 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       }
 
       const { storageRef } = resolved.body
+      let downloadRead: ReturnType<typeof captureCourseDownloadRead>
+      try {
+        downloadRead = captureCourseDownloadRead(resolved.body.readReceipt, user, downloadStarted)
+      } catch {
+        return NextResponse.json(
+          {
+            error: {
+              code: 'DOWNLOAD_UNAVAILABLE',
+              message: 'Não foi possível conferir o livro agora.',
+            },
+          },
+          { status: 503 },
+        )
+      }
+      const finish = async (response: Response) => {
+        try {
+          if (Date.now() >= downloadRead.deadline) {
+            const started = Date.now(),
+              next = await members.resolveEbook(slug, lessonId, blockId)
+            if (
+              next.status !== 200 ||
+              !next.body ||
+              next.body.storageRef !== storageRef ||
+              next.body.title !== resolved.body?.title
+            )
+              throw Error('Livro alterado.')
+            downloadRead = captureCourseDownloadRead(next.body.readReceipt, user, started)
+          }
+          downloadRead.assertCurrent()
+          req.signal.throwIfAborted()
+          return response
+        } catch {
+          await response.body?.cancel().catch(() => undefined)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'DOWNLOAD_UNAVAILABLE',
+                message: 'Abra o livro novamente para conferir sua autorização.',
+              },
+            },
+            { status: 503 },
+          )
+        }
+      }
 
       // Livro 3D exige PDF privado para que a marca chegue ao pdf.js.
       if (!storageRef.startsWith(R2_PRIVATE_PREFIX)) {
@@ -932,7 +1063,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
             responseContentDisposition: 'inline',
             signal: req.signal,
           })
-          return NextResponse.redirect(url, 302)
+          return finish(NextResponse.redirect(url, 302))
         }
 
         const headers = {
@@ -953,9 +1084,11 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           userId: watermarkIdentity(user).cacheUser,
           signal: req.signal,
         })
-        return new Response(pdf.body instanceof Uint8Array ? new Uint8Array(pdf.body) : pdf.body, {
-          headers,
-        })
+        return finish(
+          new Response(pdf.body instanceof Uint8Array ? new Uint8Array(pdf.body) : pdf.body, {
+            headers,
+          }),
+        )
       } catch (error) {
         return mediaErrorResponse(error)
       }
@@ -985,11 +1118,130 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** Única mutação do player: marca a aula como concluída (idempotente no members). */
-  const lessonComplete = {
-    POST: async (_req: Request, ctx: { params: Promise<{ lessonId: string }> }) => {
+  /**
+   * Minha lista (proposta Família 1.8): marcador privado, sem corpo. Guardar não
+   * matricula; o members decide visibilidade (404) e recusa suporte (403).
+   */
+  const savedCourses = {
+    GET: async () => {
+      const { status, body } = await members.listSavedCourses()
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  const savedCourse = {
+    PUT: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
       const readonly = await requireWritableSession()
       if (readonly) return readonly
+      const { slug } = await ctx.params
+      const { status, body } = await members.saveCourse(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+    DELETE: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const { status, body } = await members.unsaveCourse(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  /**
+   * O próximo passo do adulto num curso (redesenho do Família, 12/12/2026): "Parar e anotar onde
+   * parei" e "Leve uma ideia para casa". O members decide quem anota (só a conta adulta).
+   */
+  const courseNextStep = {
+    GET: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const { slug } = await ctx.params
+      const { status, body } = await members.getCourseNextStep(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+    PUT: async (req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const parsed = PutCourseNextStepBodySchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Revise a frase do próximo passo.' } },
+          { status: 400 },
+        )
+      const { status, body } = await members.putCourseNextStep(slug, parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
+  /**
+   * Onde parei e ideia para casa (Mesa da família, lote 4): a lista da pessoa em todos os cursos
+   * (`GET`). A ideia é gravada pelo `courseNextStep` com `kind: 'ideia'`.
+   */
+  const courseNextSteps = {
+    GET: async () => {
+      const { status, body } = await members.listCourseNextSteps()
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
+  /** "Marcar como feita" (e desfazer) da ideia para casa do curso (`PATCH {done}`). */
+  const courseIdeaDone = {
+    PATCH: async (req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const parsed = MarkCourseIdeaDoneBodySchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Diga se a ideia foi feita.' } },
+          { status: 400 },
+        )
+      const { status, body } = await members.markCourseIdeaDone(slug, parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
+  /** Única mutação do player: marca a aula como concluída (idempotente no members). */
+  const lessonComplete = {
+    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      if (session.audience === 'adult') {
+        const user = await session.getSession()
+        if (!user) return NextResponse.json({ error: { code: 'UNAUTHORIZED' } }, { status: 401 })
+        // A sessão de suporte mantém sua política própria, conferida acima e no Members.
+        if (!user.act) {
+          const parent = parentSessionOf(user)
+          if (parent?.carrier !== 'regular')
+            return NextResponse.json(
+              { error: { code: 'OWN_REGULAR_SESSION_REQUIRED' } },
+              { status: 403 },
+            )
+          if (
+            req.headers.get('x-sz-viewer') !== user.id ||
+            !documentMatchesParentSession(req, parent)
+          )
+            return NextResponse.json(
+              {
+                error: {
+                  code: 'SESSION_CHANGED',
+                  message: 'A sessão mudou. Abra esta aula novamente.',
+                },
+              },
+              { status: 409 },
+            )
+        }
+      }
       const { lessonId } = await ctx.params
       const { status, body } = await members.markLessonComplete(lessonId)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
@@ -1003,6 +1255,12 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
+
+  /**
+   * A divisão e a posição na liga da semana (a festa do fim da aula no Arquiteto). Só o que a
+   * tela mostra: sem a lista dos colegas.
+   */
+  const gamificationLeague = createGamificationLeagueRoutes({ session, gateway })
 
   /** Ranking geral acumulado — paginação validada no BFF, identidade já redigida no members. */
   const gamificationRanking = {
@@ -1052,6 +1310,29 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { partId } = await ctx.params
       const { status, body } = await members.buyAvatarPart(partId)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  /**
+   * O resumo da rodada dos casos de teste (Arquiteto): o Estúdio grava ao fim de cada rodada; o
+   * envio da aula lê o do projeto. O members confere o formato e o dono vem da sessão.
+   */
+  const studioStudentTestRuns = {
+    PUT: async (req: Request) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const parsed = StudentTestRunInputSchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json({ error: { code: 'VALIDATION_ERROR' } }, { status: 400 })
+      const { status, body } = await members.saveStudentTestRun(parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+    GET: async (req: Request) => {
+      const projectId = new URL(req.url).searchParams.get('projeto') ?? ''
+      if (!projectId || projectId.length > 80)
+        return NextResponse.json({ error: { code: 'VALIDATION_ERROR' } }, { status: 400 })
+      const { status, body } = await members.getStudentTestRun(projectId)
+      return NextResponse.json(body ?? { run: null }, { status })
     },
   }
 
@@ -1202,6 +1483,21 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   }
 
   /**
+   * Marco B (B5): o baú no fim de uma unidade da trilha (abre junto os baús dos módulos dos
+   * cursos da unidade). Escrita: a sessão em leitura é recusada.
+   */
+  const trackUnitChestClaim = {
+    POST: async (_req: Request, ctx: { params: Promise<{ id: string; unitId: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { id, unitId } = await ctx.params
+      if (!UUID_RE.test(id) || !UUID_RE.test(unitId)) return invalidInput()
+      const { status, body } = await members.claimTrackUnitChest(id, unitId)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  /**
    * Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco da missão
    * gated por estudio-completo (retenção pós-cursos). Best-effort do cliente kids
    * (o toast do remix não espera); os guards anti-farm (posse + playId real no hub
@@ -1238,16 +1534,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** Compra 1 protetor de sequência com moedas (sem saldo → 402; no máximo → 409). */
-  const streakFreezeBuy = {
-    POST: async () => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { status, body } = await members.buyStreakFreeze()
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-
   /** Agenda/limpa as férias (pausa a sequência sem culpa). */
   const vacationSet = {
     PUT: async (req: Request) => {
@@ -1265,72 +1551,24 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /**
-   * Resumo de progresso dos FILHOS p/ a área dos pais (kids). Junta a IDENTIDADE dos
-   * perfis (auth — nome/foto) com os STATS por perfil (members).
-   *
-   * ⚠️ `profiles.list()` usa o `accountContext` do auth, que ACEITA tanto sessão de
-   * conta quanto de perfil (resolve pela conta) — NÃO recusa 403 numa sessão de perfil.
-   * Os STATS, porém, ficam zerados p/ a criança: o members keya por `x-auth-user-id`
-   * (= profileId numa sessão de perfil), que não casa nenhum `account_id` → tudo 0
-   * (intencional). Mesmo assim, p/ o portão ser coerente o shim do KIDS gateia esta
-   * rota com `requireParentGateAccountOnly` (recusa sessão de perfil), então a criança
-   * não chega aqui — é uma tela exclusiva dos pais.
-   */
-  const childrenStats = {
-    GET: async () => {
-      const list = await profiles.list()
-      if (list.status !== 200) {
-        return NextResponse.json(list.body ?? { children: [] }, { status: list.status })
-      }
-      const accountProfiles = list.body?.profiles ?? []
-      if (accountProfiles.length === 0) return NextResponse.json({ children: [] })
+  // As crianças da família nos dois formatos (a convertida para a guarda nova também).
+  const familyLearnerList = createFamilyLearnerList({ session, gateway })
 
-      const stats = await members.getChildrenStats(accountProfiles.map((p) => p.id))
-      if (stats.status !== 200) {
-        return NextResponse.json(stats.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, {
-          status: stats.status,
-        })
-      }
-      const byId = new Map((stats.body?.children ?? []).map((c) => [c.profileId, c]))
-      const children: ChildDashboardView[] = accountProfiles.map((p) => {
-        const s = byId.get(p.id)
-        return {
-          profileId: p.id,
-          name: p.name,
-          avatarUrl: p.avatarUrl,
-          xp: s?.xp ?? 0,
-          streak: s?.streak ?? { current: 0, best: 0 },
-          badgesCount: s?.badgesCount ?? 0,
-          coursesInProgress: s?.coursesInProgress ?? 0,
-          coursesCompleted: s?.coursesCompleted ?? 0,
-          projectsCount: s?.projectsCount ?? 0,
-          submissionsCount: s?.submissionsCount ?? s?.projectsCount ?? 0,
-          rankingPosition: s?.rankingPosition ?? null,
-          career: s?.career,
-          // "Esta semana" + jogos do Mural (Fase 5) — opcionais (members antigo).
-          week: s?.week,
-          games: s?.games ?? null,
-        }
-      })
-      return NextResponse.json({ children })
-    },
-  }
+  const reads = createParentReadRoutes({ session, members, familyLearnerList })
+  const { childrenStats, parentChildUsage } = reads
 
   /**
    * A foto do avatar 3D de cada filho da conta, para o menu da área dos pais (kids), que monta
    * a lista dos filhos no navegador. Antes de 21/11/2026 o menu mostrava só a inicial, enquanto
    * o Início e a Família, que leem as fotos no servidor, mostravam o rosto. Os ids saem da
-   * própria conta (`profiles.list()`), nunca do pedido. O shim do KIDS gateia com
+   * própria família (o diretório dos responsáveis, os dois formatos), nunca do pedido. O shim do KIDS gateia com
    * `requireParentGateAccountOnly`, como o children-stats.
    */
   const familyAvatars = {
     GET: async () => {
-      const list = await profiles.list()
-      if (list.status !== 200) {
-        return NextResponse.json(list.body ?? { avatars: {} }, { status: list.status })
-      }
-      const ids = (list.body?.profiles ?? []).map((profile) => profile.id)
+      const list = await familyLearnerList()
+      if (list.status !== 200) return NextResponse.json(list.body, { status: list.status })
+      const ids = list.body.profiles.map((profile) => profile.id)
       if (ids.length === 0) return NextResponse.json({ avatars: {} })
       const found = await members.listAvatarsByProfileIds(ids)
       if (found.status !== 200) {
@@ -1351,10 +1589,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * `requireParentGateAccountOnly` (sessão de perfil é recusada lá).
    */
   const parentReportPrefs = {
-    GET: async () => {
-      const { status, body } = await members.getParentReportPrefs()
-      return NextResponse.json(body ?? { disabled: false }, { status })
-    },
+    ...reads.parentReportPrefs,
     PUT: async (req: Request) => {
       const readonly = await requireWritableSession()
       if (readonly) return readonly
@@ -1367,6 +1602,75 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       }
       const { status, body } = await members.setParentReportPrefs(parsed.data.disabled)
       return NextResponse.json(body ?? { disabled: parsed.data.disabled }, { status })
+    },
+  }
+
+  /**
+   * Chaves dos pais de UM filho (aba Limites da página do filho; Famílias e Escolas, lote 2).
+   * Sessão parental própria e documento atual. Members/Auth decide guarda e permissão atuais;
+   * o vínculo financeiro não substitui a guarda nem bloqueia um acompanhante autorizado.
+   */
+  const parentChildControls = {
+    ...reads.parentChildControls,
+    PUT: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const id = await currentParentProfile(session, req, (await ctx.params).id)
+      if (id instanceof Response) return id
+      if (
+        !isSameOriginRequest({
+          secFetchSite: req.headers.get('sec-fetch-site'),
+          origin: req.headers.get('origin'),
+          host:
+            req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? new URL(req.url).host,
+        })
+      )
+        return privateParentResponse({ error: { code: 'FORBIDDEN' } }, 403)
+      let input: unknown
+      try {
+        input = await readJsonBodyWithLimit(req, 8 * 1024, req.signal)
+      } catch (cause) {
+        req.signal.throwIfAborted()
+        return privateParentResponse(
+          {
+            error: {
+              code:
+                cause instanceof RequestBodyTooLargeError
+                  ? 'PAYLOAD_TOO_LARGE'
+                  : 'VALIDATION_ERROR',
+            },
+          },
+          cause instanceof RequestBodyTooLargeError ? 413 : 400,
+        )
+      }
+      const patch = parseParentControlsPatch(input)
+      if (!patch) {
+        return privateParentResponse(
+          { error: { code: 'VALIDATION_ERROR', message: 'Corpo inválido' } },
+          400,
+        )
+      }
+      const { status, body } = await members.setChildControls(id, patch)
+      return privateParentResponse(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, status)
+    },
+  }
+
+  /**
+   * Batimento do tempo de uso da área da criança (lote 4). Não passa pela régua de escrita: não
+   * mexe em dado da criança, e o members nem conta a sessão de suporte. Corpo `{ action }`.
+   */
+  const usageHeartbeat = {
+    POST: async (req: Request) => {
+      const input = (await req.json().catch(() => null)) as {
+        action?: unknown
+        tabId?: unknown
+      } | null
+      if ((input?.action !== 'beat' && input?.action !== 'pause') || !isUsageTabId(input.tabId)) {
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Corpo inválido' } },
+          { status: 400 },
+        )
+      }
+      const { status, body } = await members.usageHeartbeat(input.action, input.tabId)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
     },
   }
 
@@ -1427,61 +1731,19 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProjectCheck,
     learningProjectCheckWarm,
     learningActionCheck,
+    learningNotes,
+    learningInvestigations,
+    learningInvestigation,
+    learnerInvestigationsRecent,
+    quizAttempts,
+    studioSubmit,
+    pintaSubmit,
+    moldaSubmit,
+    pensaSubmit,
+    pensaSubmissionGet,
   } = createLearningRoutes({ session, gateway })
-
-  /** Submete o quiz ao members (score no servidor; gabarito SÓ na resposta). */
-  const quizAttempts = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const parsed = QuizAttemptBody.safeParse(await req.json().catch(() => null))
-      if (!parsed.success) {
-        return NextResponse.json(
-          { error: { code: 'VALIDATION_ERROR', message: 'Respostas inválidas' } },
-          { status: 400 },
-        )
-      }
-      const { status, body } = await members.submitQuizAttempt(
-        lessonId,
-        blockId,
-        parsed.data.answers,
-        parsed.data.questionId,
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-
-  /** Entrega do projeto do Estúdio ao members (destrava a conclusão da aula). */
-  const studioSubmit = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const raw = await req.json().catch(() => null)
-      const project = extractStudioProject(raw)
-      if (!project) return invalidInput()
-      // Resultados das checagens rodadas no cliente (correção híbrida). Repassa como
-      // veio; o members revalida o shape (DTO) e RECALCULA a estrutura no servidor.
-      const results = Array.isArray((raw as { results?: unknown })?.results)
-        ? (raw as { results?: unknown[] }).results
-        : undefined
-      // Recado OPCIONAL do aluno ao professor (cap defensivo; o members revalida ≤1000 + trim).
-      const rawMessage = (raw as { message?: unknown })?.message
-      const message = typeof rawMessage === 'string' ? rawMessage.slice(0, 1000) : undefined
-      const { status, body } = await members.submitStudioProject(
-        lessonId,
-        blockId,
-        project,
-        results,
-        message,
-        readFingerprint(raw),
-        readMessageSpoken(raw),
-        req.signal,
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
+  // O desenho como resposta no fim da aula do Explorador (o PNG refeito no bucket privado).
+  const { learningDrawing } = createLessonDrawingRoutes({ session, gateway })
 
   /** Carrega o projeto da aula contínua anterior (cadeia) p/ semear o editor (lazy). */
   const studioCarryover = {
@@ -1538,59 +1800,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** Entrega do DESENHO do bloco de Pinta ao members (destrava a conclusão da aula). */
-  const pintaSubmit = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const raw = await req.json().catch(() => null)
-      const asset = (raw as { asset?: unknown })?.asset
-      // Só a FORMA mínima aqui; quem valida o desenho é o members (DTO) e o Pinta (sanitize).
-      if (!asset || typeof asset !== 'object') return invalidInput()
-      const rawMessage = (raw as { message?: unknown })?.message
-      const message = typeof rawMessage === 'string' ? rawMessage.slice(0, 1000) : undefined
-      const { status, body } = await members.submitPintaAsset(
-        lessonId,
-        blockId,
-        asset,
-        message,
-        readFingerprint(raw),
-        readMessageSpoken(raw),
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-
   const pintaReads = createPintaLessonReadRoutes(session, members)
   const pintaSubmissionGet = pintaReads.own
   const pintaCarryover = pintaReads.chain
-
-  /**
-   * Entrega do MODELO 3D do bloco de Molda (29/11/2026), espelho do `pintaSubmit`. Só a forma
-   * mínima aqui; quem lê o documento, a geração e o teto de triângulos é o members.
-   */
-  const moldaSubmit = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const raw = await req.json().catch(() => null)
-      const scene = (raw as { scene?: unknown } | null)?.scene
-      if (!scene || typeof scene !== 'object' || Array.isArray(scene)) return invalidInput()
-      const rawMessage = (raw as { message?: unknown })?.message
-      const message = typeof rawMessage === 'string' ? rawMessage.slice(0, 1000) : undefined
-      const { status, body } = await members.submitMoldaModel(
-        lessonId,
-        blockId,
-        scene,
-        message,
-        readFingerprint(raw),
-        readMessageSpoken(raw),
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
 
   /** GET do MESMO path: o modelo já enviado (retomar num navegador novo). */
   const moldaSubmissionGet = {
@@ -1612,11 +1824,12 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   const teacherThreadsList = {
     GET: async (req: Request) => {
       const { searchParams } = new URL(req.url)
-      const offset = Number(searchParams.get('offset'))
+      const before = searchParams.get('before') ?? undefined
+      if (before && before.length > 300) return invalidInput()
       const { status, body } = await members.listTeacherThreads({
-        ...(Number.isInteger(offset) && offset >= 0 ? { offset } : {}),
+        before,
       })
-      return NextResponse.json(body ?? { threads: [], nextOffset: null }, { status })
+      return NextResponse.json(body, { status })
     },
   }
   /** Contador de conversas não-lidas — alimenta o sino. */
@@ -1649,8 +1862,21 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
         threadId,
         parsed.data.body,
         parsed.data.spoken === true,
+        parsed.data.id,
       )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+      if (status !== 200) return NextResponse.json(body, { status })
+      const receipt = ConversationReceiptSchema.safeParse(body)
+      if (
+        !receipt.success ||
+        receipt.data.messageId !== parsed.data.id ||
+        receipt.data.conversationId !== threadId
+      )
+        return NextResponse.json(
+          { error: { code: 'UPSTREAM_ERROR', message: 'Não foi possível confirmar o recado.' } },
+          { status: 502 },
+        )
+      const refreshed = await members.getTeacherThread(threadId)
+      return NextResponse.json(refreshed.body, { status: refreshed.status })
     },
   }
   /** Marca a conversa como lida (zera o não-lido do aluno). */
@@ -1673,8 +1899,69 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const url = new URL(req.url)
       const limit = clampInt(url.searchParams.get('limit'), 20, 1, 100)
       const offset = clampInt(url.searchParams.get('offset'), 0, 0, 1_000_000)
-      const { status, body } = await payments.listMyPayments({ limit, offset })
+      // Mesa da família, lote 6: filtro por tipo e o histórico da família, ambos opcionais.
+      // Sem eles, a chamada é a de antes. Valor fora da lista = 400 (nunca ignorado).
+      const kindParam = url.searchParams.get('kind')
+      const scopeParam = url.searchParams.get('scope')
+      const kind = kindParam === null ? undefined : PAYMENT_KINDS.find((item) => item === kindParam)
+      if ((kindParam !== null && !kind) || (scopeParam !== null && scopeParam !== 'family'))
+        return invalidInput()
+      if (scopeParam === 'family') {
+        const denied = await requireOwnBillingSession()
+        if (denied) return denied
+      }
+      const { status, body } = await payments.listMyPayments({
+        limit,
+        offset,
+        ...(kind ? { kind } : {}),
+        ...(scopeParam === 'family' ? { scope: 'family' as const } : {}),
+      })
       return NextResponse.json(body, { status })
+    },
+  }
+
+  /**
+   * A cobrança da família (Mesa da família, lote 6): qualquer adulto ATUAL vê a assinatura do
+   * pacote e pausa ou cancela a renovação. A sessão própria do adulto (suporte e criança
+   * recusados aqui, como na troca de cartão); a família vem do Auth no payments. O 403
+   * `PARENT_REAUTH_REQUIRED` do payments passa com o código (o Família abre o "confirmar").
+   */
+  const paymentsMyFamilySubscriptions = {
+    GET: async () => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { status, body } = await payments.listFamilySubscriptions()
+      return NextResponse.json(body, { status })
+    },
+  }
+  const paymentsMyFamilySubscription = {
+    DELETE: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      const input = await cancellationInput(req)
+      if (!input) return invalidInput()
+      const { status, body } = await payments.cancelFamilySubscription(id, input.reason)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+  const paymentsMyFamilySubscriptionPause = {
+    POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      let input: unknown
+      try {
+        input = await readJsonBodyWithLimit(req, 1024, req.signal)
+      } catch {
+        return invalidInput()
+      }
+      const parsed = PauseSubscriptionBody.safeParse(input)
+      if (!parsed.success) return invalidInput()
+      const { status, body } = await payments.pauseFamilySubscription(id, parsed.data.reminderDays)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
 
@@ -1787,15 +2074,42 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
   /**
    * Cancela a PRÓPRIA assinatura (o acesso segue até o fim do ciclo pago +
-   * carência). Escrita → sessão real (impersonação read-only).
+   * carência). Desde o lote 6 da Mesa da família, a régua da pausa: só a sessão própria do adulto
+   * (suporte em qualquer modo e criança recusados); o login recente é conferido no payments.
    */
   const paymentsMySubscriptionCancel = {
-    DELETE: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
+    DELETE: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
       const { id } = await ctx.params
       if (!UUID_RE.test(id)) return invalidInput()
-      const { status, body } = await payments.cancelMySubscription(id)
+      const input = await cancellationInput(req)
+      if (!input) return invalidInput()
+      const { status, body } = await payments.cancelMySubscription(id, input.reason)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  /**
+   * Pausa mensal da família (proposta Família): cancela a próxima renovação (acesso até o fim pago)
+   * e agenda o lembrete em 30 ou 60 dias, sem reativação automática. Decisão da própria família:
+   * suporte (qualquer modo) e sessão da criança não pausam (a régua da troca de cartão).
+   */
+  const paymentsMySubscriptionPause = {
+    POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      let input: unknown
+      try {
+        input = await readJsonBodyWithLimit(req, 1024, req.signal)
+      } catch {
+        return invalidInput()
+      }
+      const parsed = PauseSubscriptionBody.safeParse(input)
+      if (!parsed.success) return invalidInput()
+      const { status, body } = await payments.pauseMySubscription(id, parsed.data.reminderDays)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
@@ -1996,10 +2310,17 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     attachmentDownload,
     ebookDownload,
     courseRating,
-    masteries: createMasteryRoutes(session, gateway),
+    savedCourses,
+    savedCourse,
+    courseNextStep,
+    courseNextSteps,
+    courseIdeaDone,
+    ...createCourseHelpTranscriptsRoutes({ members, requireWritableSession }),
     lessonComplete,
     gamificationMe,
     gamificationRanking,
+    gamificationLeague,
+    studioStudentTestRuns,
     aiCredits,
     avatarGet,
     avatarBuy,
@@ -2015,13 +2336,16 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     missionsGet,
     missionClaim,
     unitChestClaim,
+    trackUnitChestClaim,
     studioRemix,
     studioActivityDay,
-    streakFreezeBuy,
     vacationSet,
     childrenStats,
     familyAvatars,
     parentReportPrefs,
+    parentChildControls,
+    parentChildUsage,
+    usageHeartbeat,
     ambassadorMe,
     lessonPosition,
     quizAttempts,
@@ -2030,8 +2354,15 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProjectCheck,
     learningProjectCheckWarm,
     learningActionCheck,
+    learningNotes,
+    learningDrawing,
+    // O diário de testes do Inventor: os testes da aula, um teste e os recentes do perfil.
+    learningInvestigations,
+    learningInvestigation,
+    learnerInvestigationsRecent,
     learningProgress,
     profilePreferences: createProfilePreferencesRoutes(session, gateway, paletteCookie),
+    schoolProfilePreferences: createSchoolProfilePreferencesRoutes(deps.schoolTablet),
     galleryDelivery: createGalleryDeliveryRoutes(session, gateway),
     pintaLessonDelivery: createPintaLessonDeliveryRoutes(session, gateway),
     learningAttempt,
@@ -2041,12 +2372,24 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     studioContext,
     studioRuntime: createStudioLessonRuntimeRoutes(members),
     studioFree: createStudioFreeRuntimeRoutes(members, session.audience),
+    // Sala online do laboratório da equipe (Etapa 6.4): o projeto salvo pela borda.
+    multiplayer: createMultiplayerRoutes({
+      session,
+      gateway,
+      members,
+      presignGet: r2PresignGetUgc,
+      socketUrl: () => getEnv().MULTIPLAYER_SOCKET_URL,
+    }),
+    // MP-47: as salas de jogo da criança para o responsável (app Família).
+    multiplayerGuardianRooms: createMultiplayerGuardianRoomsRoutes({ session, gateway }),
     studioSubmissionGet,
     pintaSubmit,
     pintaSubmissionGet,
     pintaCarryover,
     pintaModel: createPintaLessonModelReadRoute(session, members),
     moldaSubmit,
+    pensaSubmit,
+    pensaSubmissionGet,
     moldaSubmissionGet,
 
     artSlots,
@@ -2063,6 +2406,10 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     paymentsMyRetryIntents,
     paymentsMyRetryIntent,
     paymentsMySubscriptionCancel,
+    paymentsMySubscriptionPause,
+    paymentsMyFamilySubscriptions,
+    paymentsMyFamilySubscription,
+    paymentsMyFamilySubscriptionPause,
     profilesList,
     profileCreate,
     profileUpdate,
@@ -2072,4 +2419,23 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     impersonate,
     healthz,
   }
+}
+
+/**
+ * O 403 do login. O Auth distingue: conta INATIVA, conta da EQUIPE sem senha (a UI orienta "crie
+ * sua senha em Esqueci minha senha") e, no app Escola (J4b), conta sem vínculo de equipe com uma
+ * escola (a UI orienta pedir o convite). Fora desses, vale INACTIVE.
+ */
+function forbiddenLoginCode(
+  body: unknown,
+): 'INACTIVE' | 'PASSWORD_NOT_SET' | 'SCHOOL_STAFF_REQUIRED' {
+  const error =
+    body && typeof body === 'object' && 'error' in body
+      ? (body as { error?: unknown }).error
+      : undefined
+  const code =
+    error && typeof error === 'object' && 'code' in error
+      ? (error as { code?: unknown }).code
+      : undefined
+  return code === 'PASSWORD_NOT_SET' || code === 'SCHOOL_STAFF_REQUIRED' ? code : 'INACTIVE'
 }

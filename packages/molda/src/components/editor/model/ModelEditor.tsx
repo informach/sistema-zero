@@ -96,11 +96,10 @@ import {
 } from '../../../state/sessionStore'
 import { type ApplyMode, applyTextureToPart } from '../../../texture/ops'
 import type { CameraView, ViewName } from '../../../viewport/types'
-import { Button, ToolButton } from '../../ui/Button'
 import { CircleHelp, Download } from '../../ui/icons'
 import { useToast } from '../../ui/Toast'
 import { useMediaQuery } from '../../ui/useMediaQuery'
-import { EditorTopBar } from '../EditorTopBar'
+import { TelaDoEditor } from '../EditorTopBar'
 import { useEditorGesture } from '../useEditorGesture'
 import { ApplyTextureDialog } from './ApplyTextureDialog'
 import { ArrangePanel, type RepeatAdjustmentValue } from './ArrangePanel'
@@ -1404,41 +1403,36 @@ export function ModelEditor({
   )
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <EditorTopBar
-        editor={editor}
-        onBack={onBack}
-        center={
-          <ModeTabs
-            mode={mode}
-            onMode={(next) => {
-              cancelSnapTool()
-              setFaceTarget(null)
-              session.getState().setMode(next)
-              if (next === 'paint') session.getState().setPlacingShape(null)
-            }}
-          />
-        }
-        actions={
-          <>
-            <ToolButton
-              icon={CircleHelp}
-              label={COPY.editor.model.help.button}
-              onClick={() => setHelpOpen(true)}
-            />
-            <Button
-              variant="outline"
-              onClick={download}
-              aria-label={COPY.editor.model.download.glb}
-              title={COPY.editor.model.download.glb}
-              className="min-h-11 px-3 text-sm"
-            >
-              <Download aria-hidden="true" className="size-4" />
-              <span className="hidden md:inline">{COPY.editor.model.download.glb}</span>
-            </Button>
-          </>
-        }
-      />
+    <TelaDoEditor
+      editor={editor}
+      onBack={onBack}
+      center={
+        <ModeTabs
+          mode={mode}
+          onMode={(next) => {
+            cancelSnapTool()
+            setFaceTarget(null)
+            session.getState().setMode(next)
+            if (next === 'paint') session.getState().setPlacingShape(null)
+          }}
+        />
+      }
+      acoes={[
+        {
+          id: 'ajuda',
+          nome: COPY.editor.model.help.button,
+          icone: CircleHelp,
+          soDesenho: true,
+          onClick: () => setHelpOpen(true),
+        },
+        {
+          id: 'baixar',
+          nome: COPY.editor.model.download.glb,
+          icone: Download,
+          onClick: () => void download(),
+        },
+      ]}
+    >
       <div className="relative flex min-h-0 flex-1">
         {mode === 'paint' ? (
           <PaintToolbox
@@ -1537,6 +1531,6 @@ export function ModelEditor({
         onToggleMirror={() => session.getState().toggleMirrorPaint()}
         onClose={() => setFaceTarget(null)}
       />
-    </div>
+    </TelaDoEditor>
   )
 }

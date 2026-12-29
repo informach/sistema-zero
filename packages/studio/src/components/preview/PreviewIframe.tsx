@@ -17,12 +17,12 @@ import {
   type InstalledExtension,
   type Project,
   type ProjectAsset,
-  preloadCourseModels,
   soundManifest,
 } from '#core'
 import {
   extensionBootstrapContext,
   extensionBootstrapVariantsKey,
+  extensionsEsmImports,
   loadExtensionBootstrapScripts,
   uniqueExtensionIds,
 } from '#extensions'
@@ -33,7 +33,6 @@ import {
   PREVIEW_SNAPSHOT_REQUEST,
   sanitizePreviewStorageData,
 } from '#preview'
-import { Button } from '#ui'
 import { javaScriptProject } from '../../core/editableProject'
 import {
   hasRegionalPintaReference,
@@ -44,8 +43,23 @@ import { criarTransporteDeCenas3D } from '../../core/scene3d/transporte'
 import { resolveCoverAsset } from '../../cover/coverAsset'
 import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
+import {
+  buildCenaArrumarRuntime,
+  CENA_MONTAGEM,
+} from '../../official-extensions/cena-viva/arrumacaoAoVivo'
+import { preloadPlayModels } from '../../official-extensions/cena-viva/readyModels'
+import {
+  CENA_VIVA_FAISCA_HINT,
+  CENA_VIVA_HOLD_HINT,
+} from '../../official-extensions/cena-viva/stageHint'
+import {
+  codigoDoJogo,
+  readCenaRunningLines,
+  readCenaStageMessage,
+} from '../../official-extensions/cena-viva/stageRequests'
 import { loadGameUiFont } from '../../official-extensions/gameUiFont'
 import { resolveGameUiFontId } from '../../official-extensions/gameUiFonts/resolve'
+import { buildTrocaSemPiscarRuntime } from '../../preview/trocaSemPiscar'
 import {
   buildJavaScriptClassicDocument,
   resolveJavaScriptClassicExtensions,
@@ -56,6 +70,7 @@ import { loadGameStorage, writeGameStorage } from '../../state/gameStorage'
 import { useHighlightStoreApi } from '../../state/highlightStore'
 import { previewErrorLocation, useLogsStore } from '../../state/logsStore'
 import type { PreviewDocumentFactory } from '../../state/previewDocumentFactory'
+import { projectSourceKey } from '../../state/projectSourceKey'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { type ProRunActions, type ProRunState, useProRunApi } from '../../state/proRun'
 import {
@@ -68,6 +83,7 @@ import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioExecution } from '../../studio/observation'
 import { carregarModuloDeCenas3D, type ModuloDeCenas3D } from '../../three/scene3dResources'
+import { AvisoDaPrevia, JogoTravado } from './AvisoDaPrevia'
 import { validateIsolatedPreviewUrl } from './playerOriginAdapter'
 import { createRunPreparation } from './prepareRun'
 import {
@@ -82,6 +98,8 @@ import {
   forgetInterruptedRuns,
   wasRunInterrupted,
 } from './runTripwire'
+import { useCenaSemRecarga } from './useCenaSemRecarga'
+import { useTrocaSemPiscar } from './useTrocaSemPiscar'
 import {
   projectUsesKeyboardControls,
   useTouchInput,
@@ -119,6 +137,8 @@ export function PreviewIframe(): JSX.Element {
   // As abas Desempenho e Investigar: o jogo é montado com a ponte (e recomeça ao ligar/desligar).
   const measuring = useUIStore((s) => s.measuring)
   const investigating = useUIStore((s) => s.investigating)
+  // "Testar só esta parte" (o Inventor): só o script.js da prévia troca; o projeto não muda.
+  const trialRun = useUIStore((s) => s.trialRun)
   const devtoolsOn = measuring || investigating
   const ui = useUIStoreApi()
   const locale = useT().locale
@@ -196,10 +216,12 @@ export function PreviewIframe(): JSX.Element {
     [projectStore, runIdentity, persistence, pendingEdits],
   )
   const pushLog = useLogsStore((s) => s.push)
-  const previewSecurity = useStudioConfig().previewSecurity
+  const { previewSecurity, explorador, faisca } = useStudioConfig()
   const previewRunning = useUIStore((s) => s.previewRunning)
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
   const iframeRef = useRef<HTMLIFrameElement>(null)
+  // O último sinal de vida do jogo (qualquer mensagem dele).
+  const lastFrameSignalRef = useRef(0)
   // A ponte (e quem escuta o que ela manda) só é baixada quando uma das abas liga: no pacote de
   // abertura do modo Blocos ela pesaria para todos. As mensagens chegam do MESMO iframe, e os
   // comandos do painel (Pausar, Continuar, Avançar) vão a ele.
@@ -436,6 +458,58 @@ export function PreviewIframe(): JSX.Element {
     setRenderNonce((n) => n + 1)
   }
 
+  // Cena Viva: o documento que nasce de arrumar o palco (a casa de um personagem, a cena do começo)
+  // abre PARADO, para a criança seguir arrumando; só o Rodar roda (`cenaVivaStageHint`).
+  const cenaHoldRef = useRef(false)
+  // F2 (proposta do canvas da Faísca, 15/12/2026): o palco está parado (o Parar do palco, ou o
+  // documento que abriu parado depois de arrumar). A pílula diz "Parado" e o botão diz "Rodar".
+  const [cenaHeld, setCenaHeld] = useState(false)
+  // Lido pelo ouvinte de mensagens (que não refaz a cada render): o projeto usa a Cena Viva?
+  const cenaInstalledRef = useRef(false)
+  cenaInstalledRef.current = installedExtensions.some((extension) => extension.id === 'cena-viva')
+  // O Explorador monta com o jogo parado (26/12/2026, pedido dela): o projeto abre parado, mudar um
+  // bloco para o jogo e só o Rodar roda. Nas outras faixas o projeto abre rodando, sem "Parado".
+  const montaParado = explorador === true && cenaInstalledRef.current
+  const [porTestar, setPorTestar] = useState(false)
+  const codigoVisto = useRef({ projectId, codigo: '' })
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `projectId` é só o GATILHO
+  useEffect(() => {
+    // Rodar com o jogo escondido traz o jogo de volta já rodando.
+    const parado = montaParado && !ui.getState().cenaRodarAoAbrir
+    cenaHoldRef.current = parado
+    setCenaHeld(parado)
+    setPorTestar(false)
+    codigoVisto.current = { projectId, codigo: codigoDoJogo(js) }
+  }, [projectId, montaParado])
+  useEffect(() => {
+    if (!montaParado) return
+    const codigo = codigoDoJogo(js)
+    const visto = codigoVisto.current
+    if (visto.projectId !== projectId || visto.codigo === codigo) return
+    codigoVisto.current = { projectId, codigo }
+    cenaHoldRef.current = true
+    setCenaHeld(true)
+    setPorTestar(true)
+  }, [montaParado, projectId, js])
+  // Arrumar pelo painel do Estúdio (`CenaArrumacao`: pôr, tirar, escolher, trocar o cenário) também
+  // não roda o programa: o documento seguinte abre parado, como ao arrumar no palco.
+  useEffect(
+    () =>
+      ui.subscribe((state, previous) => {
+        if (!cenaInstalledRef.current) return
+        if (
+          state.cenaArrumacao.length > previous.cenaArrumacao.length ||
+          state.cenaStageRequests.length > previous.cenaStageRequests.length
+        ) {
+          cenaHoldRef.current = true
+          setCenaHeld(true)
+        }
+      }),
+    [ui],
+  )
+  // O bloco aceso do Explorador: a prévia escreve as linhas que rodam (e as apaga a cada documento).
+  const cenaHighlight = useHighlightStoreApi()
+
   const handleTogglePreviewRunning = () => {
     if (execution.editingAccess === 'observer') return
     if (previewRunning) {
@@ -446,9 +520,23 @@ export function PreviewIframe(): JSX.Element {
     handleRefresh()
   }
 
+  /** Rodar roda: nada fica parado, e conta como um teste no "Uma mudança, um teste". */
+  const cenaRodou = (codigo: string) => {
+    cenaHoldRef.current = false
+    setCenaHeld(false)
+    setPorTestar(false)
+    codigoVisto.current = { projectId, codigo: codigoDoJogo(codigo) }
+    ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
+  }
+
   const handleRefresh = () => {
     if (execution.editingAccess === 'observer') return
-    void preparation.run(() => {
+    // O próximo documento não abre parado, mesmo logo depois de arrumar o palco.
+    cenaHoldRef.current = false
+    setCenaHeld(false)
+    void preparation.run((project) => {
+      // De novo aqui: o que o editor ainda segurava acabou de descer e contaria como mudança.
+      cenaRodou(javaScriptProject(project)?.files['script.js'] ?? '')
       processStorageNow()
       markCurrentProjectStarted()
       setSourceVersion((version) => version + 1)
@@ -470,7 +558,50 @@ export function PreviewIframe(): JSX.Element {
   const sourceIdentity = `${projectId}:${sourceVersion}`
   const debouncedHtml = useDebounced(html, 800, sourceIdentity)
   const debouncedCss = useDebounced(css, 800, sourceIdentity)
-  const debouncedJs = useDebounced(js, 800, sourceIdentity)
+  // O teste vem do painel de blocos (`testeDaParte`), que já carrega o gerador.
+  const testeDaParte = useUIStore((s) => s.testeDaParte)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `js` muda quando os blocos mudam: o teste é refeito
+  const trialJs = useMemo(() => {
+    if (!trialRun || trialRun.projectId !== projectId || !testeDaParte) return null
+    const teste = testeDaParte.script(
+      javaScriptProject(projectStore.getState().project),
+      trialRun.rootIds,
+    )
+    return 'js' in teste ? teste.js : null
+  }, [trialRun, projectId, projectStore, testeDaParte, js])
+  const settledJs = useDebounced(trialJs ?? js, 800, sourceIdentity)
+  // Arrumar o palco da Cena Viva não refaz o documento: o palco aberto recebe só a arrumação.
+  const cenaLive = useCenaSemRecarga({
+    ligado:
+      cenaInstalledRef.current &&
+      previewRunning &&
+      trialJs === null &&
+      !devtoolsOn &&
+      execution.editingAccess !== 'observer',
+    identidade: sourceIdentity,
+    agora: js,
+    assentado: settledJs,
+    parado: cenaHoldRef,
+    montagem: montaParado,
+    iframeRef,
+    recarregar: () => rerenderPreview(),
+  })
+  const debouncedJs = cenaLive.documentJs
+  const { envelheceu } = cenaLive
+  // biome-ignore lint/correctness/useExhaustiveDependencies: o documento novo deixa de ser velho
+  const programaVelho = useMemo(
+    () => montaParado && envelheceu(js),
+    [montaParado, envelheceu, js, debouncedJs],
+  )
+  // O Rodar do palco roda o que está no documento. Com o programa velho (ou uma edição que o editor
+  // ainda segurava), quem roda é o Rodar da barra, com um documento novo.
+  const rodarDoPalcoRef = useRef(() => {})
+  rodarDoPalcoRef.current = () => {
+    if (montaParado) pendingEdits?.flush()
+    const codigo = javaScriptProject(projectStore.getState().project)?.files['script.js'] ?? ''
+    if (montaParado && envelheceu(codigo)) handleRefresh()
+    else cenaRodou(codigo)
+  }
   const debouncedIds = useDebounced(installedIds, 800, sourceIdentity)
   const debouncedExtraFiles = useDebounced(extraFiles, 800, sourceIdentity)
 
@@ -485,10 +616,24 @@ export function PreviewIframe(): JSX.Element {
     error?: string
   }>({ key: '', status: 'ready', scripts: [] })
 
-  const extensionContext = useMemo(
-    () => resolveJavaScriptClassicExtensions(debouncedIds ? debouncedIds.split(',') : []),
-    [debouncedIds],
-  )
+  const extensionContext = useMemo(() => {
+    try {
+      return {
+        ...resolveJavaScriptClassicExtensions(debouncedIds ? debouncedIds.split(',') : []),
+        error: undefined,
+      }
+    } catch (error) {
+      return {
+        extensions: [],
+        extensionImports: {},
+        installedPermissions: [],
+        error:
+          error instanceof Error
+            ? error.message
+            : 'Não foi possível conferir as extensões deste projeto.',
+      }
+    }
+  }, [debouncedIds])
 
   // O código do aluno decide a VARIANTE de cada runtime (o Jogo 3D sem o Kit Plataforma, por
   // exemplo). O mesmo contexto da capa e do export; os runtimes só recarregam quando a variante
@@ -544,6 +689,16 @@ export function PreviewIframe(): JSX.Element {
 
   useEffect(() => {
     void runtimeAttempt
+    if (extensionContext.error) {
+      setExtensionRuntimeState({
+        key: runtimeKey,
+        status: 'error',
+        scripts: [],
+        regionalRequest,
+        error: extensionContext.error,
+      })
+      return
+    }
     const { extensions } = extensionContext
     if (extensions.length === 0 && !comCenas3D && !regionalRequest) {
       setExtensionRuntimeState({ key: runtimeKey, status: 'ready', scripts: [] })
@@ -646,6 +801,21 @@ export function PreviewIframe(): JSX.Element {
 
   const gameUiFontReady = gameUiFontState.key === `${debouncedIds}|${gameUiFontId}`
 
+  // O palco claro do Explorador (a dica do jeito, a folha e a letra) só baixa no Estúdio dele.
+  const [palcoExplorador, setPalcoExplorador] = useState<string | null>(null)
+  useEffect(() => {
+    if (!explorador) return
+    let active = true
+    void import('../../official-extensions/cena-viva/palcoExplorador')
+      .then((modulo) => modulo.loadPalcoExplorador(iframeRef.current))
+      .then((script) => {
+        if (active) setPalcoExplorador(script)
+      })
+    return () => {
+      active = false
+    }
+  }, [explorador])
+
   const ownsMaterials =
     extensionRuntimeState.regionalRequest === regionalRequest && !regionalScope?.signal?.aborted
   const extensionRuntimesReady =
@@ -663,7 +833,15 @@ export function PreviewIframe(): JSX.Element {
   const extensionScripts = extensionRuntimesReady ? extensionRuntimeState.scripts : []
   const moduloDeCenas = extensionRuntimesReady ? extensionRuntimeState.cenas3d : undefined
 
-  const { extensionImports, installedPermissions } = extensionContext
+  const { installedPermissions } = extensionContext
+  // Os módulos ESM seguem a VARIANTE de cada runtime (o palco 3D da Cena Viva pede o three; o 2D,
+  // nada): mudam junto com a chave das variantes, não a cada tecla.
+  const variantsKey = extensionBootstrapVariantsKey(extensionContext.extensions, bootstrapContext)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a variante decide os imports sozinha (variantsKey); o contexto vem pelo ref.
+  const extensionImports = useMemo(
+    () => extensionsEsmImports(extensionContext.extensions, bootstrapContextRef.current),
+    [extensionContext.extensions, variantsKey],
+  )
 
   // Manifesto de assets (nome → dataUrl) semeado no preview. Recomputa só quando a
   // lista de assets muda (add/remover/renomear) — não a cada tecla. Não entra no
@@ -697,12 +875,12 @@ export function PreviewIframe(): JSX.Element {
   } | null>(null)
   useEffect(() => {
     let active = true
-    void preloadCourseModels(courseModelRequest.assets, courseModelRequest.code).then(
-      () => {
+    void preloadPlayModels(courseModelRequest.assets, courseModelRequest.code).then(
+      (models) => {
         if (active)
           setCourseModelState({
             request: courseModelRequest,
-            manifest: asset3DManifest(courseModelRequest.assets),
+            manifest: asset3DManifest(models),
             error: null,
           })
       },
@@ -729,7 +907,11 @@ export function PreviewIframe(): JSX.Element {
   const models3dManifest = courseModelsReady ? courseModelState!.manifest! : undefined
   // The document and toolbar share the same asynchronous preparation gate.
   const documentResourcesReady =
-    extensionRuntimesReady && gameUiFontReady && courseModelsReady && (!projectId || storageReady)
+    extensionRuntimesReady &&
+    gameUiFontReady &&
+    courseModelsReady &&
+    (!explorador || palcoExplorador !== null) &&
+    (!projectId || storageReady)
 
   const previewBudgetInput = useMemo(
     () => ({
@@ -783,7 +965,10 @@ export function PreviewIframe(): JSX.Element {
     // A prévia pode montar já rodando com uma edição ainda não gravada (o Rodar do palco com o
     // jogo escondido, a troca Blocos ⇄ Ponte, o olho). Pela mesma preparação do Rodar: sem
     // edição pendente roda na hora, como antes; com ela, grava e só executa a revisão confirmada.
-    void preparation.run(() => setRenderNonce((n) => n + 1))
+    void preparation.run(() => {
+      ui.setState({ cenaRodarAoAbrir: false })
+      setRenderNonce((n) => n + 1)
+    })
   }, [
     projectId,
     previewRunning,
@@ -793,6 +978,7 @@ export function PreviewIframe(): JSX.Element {
     execution.editingAccess,
     setPreviewRunning,
     preparation,
+    ui,
   ])
 
   useEffect(() => {
@@ -859,17 +1045,29 @@ export function PreviewIframe(): JSX.Element {
               locale === 'en' ? devtoolsBridge.EN_VALUE_LABELS : devtoolsBridge.PT_BR_VALUE_LABELS,
           })
         : null
+    const documentJs = cenaLive.codigoDoDocumento(debouncedJs)
     const base = buildJavaScriptClassicDocument({
       html: debouncedHtml,
       css: debouncedCss,
       // Investigar: o leitor das variáveis entra no script (as linhas não mudam de número).
       js: investigate
-        ? devtoolsBridge.instrumentForInvestigation(debouncedJs, investigationScope)
-        : debouncedJs,
+        ? devtoolsBridge.instrumentForInvestigation(documentJs, investigationScope)
+        : documentJs,
       resources: {
-        extensionScripts: devtoolsRuntime
-          ? [...extensionScripts, devtoolsRuntime]
-          : extensionScripts,
+        extensionScripts: [
+          ...extensionScripts,
+          ...(devtoolsRuntime ? [devtoolsRuntime] : []),
+          // Lido do ref, como o estado salvo: arrumar o palco não reconstrói o doc sozinho.
+          ...(cenaHoldRef.current ? [CENA_VIVA_HOLD_HINT] : []),
+          ...(parentOrigin && cenaInstalledRef.current
+            ? [buildCenaArrumarRuntime(parentOrigin)]
+            : []),
+          ...(parentOrigin ? [buildTrocaSemPiscarRuntime(parentOrigin)] : []),
+          // O jeito do Explorador no palco da Cena Viva (Começo, número das estrelas, bloco aceso).
+          ...(explorador && cenaInstalledRef.current && palcoExplorador ? [palcoExplorador] : []),
+          // E o da Faísca (F6): o mesmo guia, sem os textos.
+          ...(faisca && !explorador && cenaInstalledRef.current ? [CENA_VIVA_FAISCA_HINT] : []),
+        ],
         extensionImports,
         installedPermissions,
         gameUiFont: gameUiFontState.bundle ?? undefined,
@@ -882,7 +1080,8 @@ export function PreviewIframe(): JSX.Element {
       // Semeia o estado salvo (lido do ref: deliberadamente FORA das deps do memo
       // — uma escrita não deve reconstruir o doc e recarregar o preview).
       localStorageSnapshot: gameStorageRef.current,
-      storageProjectId: projectId ?? undefined,
+      // No teste de uma parte, o jogo não lê nem grava os dados salvos de verdade.
+      storageProjectId: trialJs === null ? (projectId ?? undefined) : undefined,
       // Manifesto de assets: ESTE entra nas deps (adicionar/remover imagem deve
       // reconstruir o doc para o sprite aparecer/sumir no preview).
       assets: assetsManifest,
@@ -898,14 +1097,19 @@ export function PreviewIframe(): JSX.Element {
     // quando o conteúdo é idêntico. Fazemos isso em vez de remontar o iframe via
     // `key`, porque remontar um iframe `srcDoc` corre com o load do navegador e
     // deixava o preview branco de forma intermitente.
-    return `${base}\n<!-- r:${renderNonce} -->`
+    const built = `${base}\n<!-- r:${renderNonce} -->`
+    cenaLive.montou(built, documentJs, debouncedJs)
+    return built
   }, [
+    cenaLive.codigoDoDocumento,
+    cenaLive.montou,
     previewRunning,
     previewPaused,
     currentProjectHasRun,
     documentResourcesReady,
     gameUiFontState.bundle,
     projectId,
+    trialJs,
     debouncedHtml,
     debouncedCss,
     debouncedJs,
@@ -920,6 +1124,9 @@ export function PreviewIframe(): JSX.Element {
     soundsManifest,
     models3dManifest,
     previewSecurity,
+    explorador,
+    palcoExplorador,
+    faisca,
     renderNonce,
     execution.editingAccess,
     shell?.origin,
@@ -939,9 +1146,38 @@ export function PreviewIframe(): JSX.Element {
   // (sem `storageProjectId`), e o quadro dele mora na página do editor (a origem vem de quem pede,
   // nunca a da casca).
   const previewDocument = usePreviewDocumentSource()
+  const previewFactoryLifetime = useRef<{
+    identity: typeof runIdentity
+    controller: AbortController
+  } | null>(null)
+  useLayoutEffect(() => {
+    const lifetime = { identity: runIdentity, controller: new AbortController() }
+    previewFactoryLifetime.current = lifetime
+    return () => {
+      lifetime.controller.abort()
+      if (previewFactoryLifetime.current === lifetime) previewFactoryLifetime.current = null
+    }
+  }, [runIdentity])
   const testDocumentFactory = useCallback<PreviewDocumentFactory>(
-    async ({ transformScript, trustedScripts, parentOrigin, runtimeInspection, checkScope }) => {
+    async (request) => {
+      const {
+        transformScript,
+        trustedScripts,
+        parentOrigin,
+        runtimeInspection,
+        multiplayer,
+        checkScope,
+      } = request
+      const lifetime = previewFactoryLifetime.current
       if (execution.editingAccess === 'observer' || !documentResourcesReady)
+        return { unavailable: 'loading' }
+      if (
+        multiplayer &&
+        (!lifetime ||
+          lifetime.identity !== runIdentity ||
+          lifetime.controller.signal.aborted ||
+          multiplayer.signal.aborted)
+      )
         return { unavailable: 'loading' }
       const prepared = await new Promise<{
         project: ReturnType<typeof javaScriptProject>
@@ -972,6 +1208,24 @@ export function PreviewIframe(): JSX.Element {
       })
       const project = prepared.project
       if (!project) return { unavailable: prepared.failed ? 'unsaved' : 'loading' }
+      if (multiplayer && lifetime) {
+        const { buildSavedMultiplayerDocument } = await import(
+          '../../runtime/javascript/multiplayerDocument'
+        )
+        // A gravação que acabou de acontecer troca o objeto da store (a data muda) sem mudar o
+        // que roda: a partida só fica velha quando as fontes ou o projeto aberto mudam.
+        const sources = projectSourceKey(project)
+        return buildSavedMultiplayerDocument(
+          project,
+          request,
+          lifetime.controller.signal,
+          () => {
+            const open = projectStore.getState().project
+            return open === project || (open !== null && projectSourceKey(open) === sources)
+          },
+          previewSecurity,
+        )
+      }
       return {
         document: buildJavaScriptClassicDocument({
           html: project.files['index.html'] ?? '',
@@ -1000,6 +1254,7 @@ export function PreviewIframe(): JSX.Element {
     },
     [
       execution.editingAccess,
+      runIdentity,
       documentResourcesReady,
       projectStore,
       projectId,
@@ -1018,7 +1273,7 @@ export function PreviewIframe(): JSX.Element {
       transporteDeCenas,
     ],
   )
-  useEffect(
+  useLayoutEffect(
     () => previewDocument?.register(testDocumentFactory),
     [previewDocument, testDocumentFactory],
   )
@@ -1036,7 +1291,7 @@ export function PreviewIframe(): JSX.Element {
     (!extensionRuntimeFailed || !!regionalRequest) &&
     !courseModelError &&
     execution.editingAccess !== 'observer'
-  const doc = heldPreviewDocument({
+  const nextDoc = heldPreviewDocument({
     holding:
       previewRunning &&
       (preparingRun || preparationError !== null || waitingForDocumentResources) &&
@@ -1047,6 +1302,23 @@ export function PreviewIframe(): JSX.Element {
     stuck: stuckDocumentRef.current,
     candidate: candidateDoc,
   })
+  // Jogo no lugar de jogo: o que sai fica na tela até a foto dele chegar (`useTrocaSemPiscar`).
+  const swap = useTrocaSemPiscar(iframeRef, projectId)
+  const holdForPicture = swap.segurar(
+    nextDoc,
+    nextDoc !== committedDoc.current.document &&
+      nextDoc !== PAUSED_PREVIEW_DOC &&
+      committedDoc.current.document !== PAUSED_PREVIEW_DOC &&
+      committedDoc.current.projectId === projectId &&
+      committedDoc.current.regionalScope === regionalScope &&
+      !regionalScope?.signal?.aborted &&
+      loadedSrcDoc === committedDoc.current.document &&
+      !frameAbsent &&
+      !execution.originAdapter &&
+      !execution.requireIsolatedPreview &&
+      Date.now() - lastFrameSignalRef.current <= UNRESPONSIVE_AFTER_MS,
+  )
+  const doc = holdForPicture ? committedDoc.current.document : nextDoc
   useLayoutEffect(() => {
     committedDoc.current = { projectId, regionalScope, document: doc }
   }, [doc, projectId, regionalScope])
@@ -1178,6 +1450,33 @@ export function PreviewIframe(): JSX.Element {
   }, [execution.muted])
 
   const docIsLive = doc !== PAUSED_PREVIEW_DOC
+  const { arrumar } = cenaLive
+  const documentoAberto = docIsLive && loadedSrcDoc === doc ? loadedSrcDoc : null
+  useEffect(() => arrumar(documentoAberto), [arrumar, documentoAberto])
+  // O Explorador em montagem: o palco aberto para, sabe se o programa dele ficou velho e destaca o
+  // Rodar enquanto há mudança por testar (`palcoExplorador.ts`).
+  useEffect(() => {
+    if (!montaParado || documentoAberto === null) return
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: CENA_MONTAGEM, parar: cenaHeld, velho: programaVelho, testar: porTestar },
+      '*',
+    )
+    // O bloco que estava aceso apaga: a linha dele já pode ser de outro bloco.
+    if (cenaHeld && porTestar && cenaHighlight.getState().cenaRunningLines.length)
+      cenaHighlight.setState({ cenaRunningLines: [] })
+  }, [montaParado, documentoAberto, cenaHeld, programaVelho, porTestar, cenaHighlight])
+  // A foto da troca sai já na edição, enquanto ela assenta: a troca não espera por ela.
+  const editPending =
+    (trialJs ?? js) !== settledJs ||
+    html !== debouncedHtml ||
+    css !== debouncedCss ||
+    installedIds !== debouncedIds ||
+    extraFiles !== debouncedExtraFiles
+  // biome-ignore lint/correctness/useExhaustiveDependencies: cada edição pede uma foto nova
+  useEffect(() => {
+    if (editPending && docIsLive && loadedSrcDoc === doc && !cenaLive.soArrumacao())
+      swap.adiantar(montaParado)
+  }, [editPending, js, trialJs, html, css, installedIds, extraFiles])
 
   // Documento novo que não entra: o `srcDoc` mudou e o iframe não deu `load` dele em
   // `SWAP_STUCK_AFTER_MS`. É o jogo anterior preso segurando o processo (por exemplo: a criança
@@ -1199,7 +1498,6 @@ export function PreviewIframe(): JSX.Element {
   //   segundo): ele estava vivo no pedido.
   // O que prende a si mesmo fica com o vigia de batimentos ("O preview parece travado") e o Parar.
   const swapRescueRef = useRef<{ doc: string; count: number } | null>(null)
-  const lastFrameSignalRef = useRef(0)
   // A geração do iframe em que o `loadedSrcDoc` entrou. O documento em branco só prova o processo
   // livre se entrou NESTE iframe: depois de uma troca, o iframe novo pode ter caído no processo
   // ainda preso e não ter carregado nada (e2e `preview-startup`: o primeiro arranque preso).
@@ -1330,6 +1628,9 @@ export function PreviewIframe(): JSX.Element {
     return () => clearInterval(id)
   }, [docIsLive, previewSecurity.heartbeatTimeoutMs])
 
+  const swapReceive = swap.receber
+  const swapAdiantar = swap.adiantar
+  const cenaLiveReceive = cenaLive.receber
   useEffect(() => {
     const handler = (ev: MessageEvent) => {
       // Autenticação da mensagem: `ev.source === contentWindow` é a verificação
@@ -1391,6 +1692,49 @@ export function PreviewIframe(): JSX.Element {
         }
         return
       }
+      if (swapReceive(ev.data) || cenaLiveReceive(ev.data)) return
+      const running = readCenaRunningLines(ev.data)
+      if (running) {
+        // Só o documento do projeto aberto acende blocos (o mesmo cercado dos pedidos do palco).
+        if (running.projectId !== projectIdRef.current || !cenaInstalledRef.current) return
+        const current = cenaHighlight.getState().cenaRunningLines
+        if (
+          current.length !== running.linhas.length ||
+          current.some((line, index) => line !== running.linhas[index])
+        )
+          cenaHighlight.setState({ cenaRunningLines: running.linhas })
+        return
+      }
+      const stage = readCenaStageMessage(ev.data)
+      if (stage) {
+        // A mesma cerca do armazenamento: o documento ANTIGO não mexe no palco do projeto NOVO. E só
+        // um projeto da Cena Viva arruma palco (o código de outro projeto não cria dados de palco).
+        const projectId = projectIdRef.current
+        if (!projectId || stage.projectId !== projectId || !cenaInstalledRef.current) return
+        if (stage.request.acao === 'rodar') {
+          // O Rodar do palco: daqui em diante as edições voltam a rodar sozinhas (no Explorador,
+          // não: a próxima mudança para o jogo).
+          rodarDoPalcoRef.current()
+          return
+        }
+        if (stage.request.acao === 'parar') {
+          // O Parar do palco: "Parado" no Estúdio, e as edições seguintes abrem paradas.
+          cenaHoldRef.current = true
+          setCenaHeld(true)
+          // O Começo pôs cada um na sua casa: a foto da próxima troca é esta.
+          if (explorador) swapAdiantar(true)
+          return
+        }
+        // Sem o editor de blocos aberto (modo Código), arrumar não grava nada no projeto.
+        if (!ui.getState().cenaStageEditorOpen) return
+        // Arrumar o palco (a casa, o escolhido, a cena do começo) não roda o programa.
+        cenaHoldRef.current = true
+        setCenaHeld(true)
+        ui.setState((state) => ({
+          cenaStageRequests: [...state.cenaStageRequests, { projectId, request: stage.request }],
+        }))
+        return
+      }
       if (!isPreviewMessage(ev.data)) return
       // Heartbeat NÃO é log: alimenta o watchdog e não vai para o console.
       if (ev.data.kind === 'heartbeat') {
@@ -1414,7 +1758,17 @@ export function PreviewIframe(): JSX.Element {
     }
     window.addEventListener('message', handler)
     return () => window.removeEventListener('message', handler)
-  }, [pushLog, scheduleStorageFlush, shell])
+  }, [
+    pushLog,
+    scheduleStorageFlush,
+    shell,
+    ui,
+    explorador,
+    cenaHighlight,
+    swapReceive,
+    swapAdiantar,
+    cenaLiveReceive,
+  ])
 
   // Descarrega o estado salvo pendente quando a aba/IDE fecha — a última jogada
   // antes de um F5 não pode se perder na janela do throttle. (O unmount/troca de
@@ -1483,8 +1837,10 @@ export function PreviewIframe(): JSX.Element {
       }
     if (!documentResourcesReady)
       return { phase: 'preparing', step: { index: 1, total: 1 }, canRun: false, canStop: !observer }
+    if (cenaHeld) return { phase: 'running', held: true, canRun: !observer, canStop: false }
     return { phase: 'running', canRun: !observer, canStop: !observer }
   }, [
+    cenaHeld,
     preparingRun,
     preparationError,
     previewRunning,
@@ -1511,7 +1867,11 @@ export function PreviewIframe(): JSX.Element {
   // biome-ignore lint/correctness/useExhaustiveDependencies: `doc` é só o GATILHO
   useEffect(() => {
     setGameError(null)
+    // E o bloco aceso do documento anterior apaga (o novo avisa o que rodar).
+    if (cenaHighlight.getState().cenaRunningLines.length)
+      cenaHighlight.setState({ cenaRunningLines: [] })
   }, [doc])
+  useEffect(() => () => cenaHighlight.setState({ cenaRunningLines: [] }), [cenaHighlight])
   // O sinal vermelho no bloco que parou: o editor de blocos acha o bloco pela linha.
   const t = useT()
   const highlight = useHighlightStoreApi()
@@ -1577,134 +1937,85 @@ export function PreviewIframe(): JSX.Element {
           className="h-full w-full flex-1 bg-white"
         />
       )}
+      {swap.coberta && docIsLive && !frameAbsent && (
+        <canvas
+          ref={swap.pintar}
+          data-sz-preview-troca=""
+          className="pointer-events-none absolute"
+        />
+      )}
       {doc !== PAUSED_PREVIEW_DOC && requiresRemoteDocument && !isolatedUrl && (
         <p role="status" className="absolute inset-x-0 bottom-0 bg-sz-panel p-3 text-sm text-sz-fg">
           {!originAdapter
             ? 'O ambiente de execução desta sala ainda não está configurado.'
             : remoteDocument?.document === doc && remoteDocument.error
               ? remoteDocument.error
-              : 'Preparando o jogo no ambiente isolado…'}
+              : 'Preparando o jogo'}
         </p>
       )}
       {previewRunning && !courseModelsReady && extensionRuntimesReady && (
-        <div
-          role={courseModelError ? 'alert' : 'status'}
-          className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
-        >
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">
-              {courseModelError
-                ? 'Os modelos do jogo não carregaram'
-                : 'Carregando os modelos do jogo…'}
-            </p>
-            {courseModelError && (
-              <>
-                <p className="mt-2 text-xs text-sz-fg-soft">{courseModelError}</p>
-                <Button
-                  className="mt-3"
-                  size="sm"
-                  variant="primary"
-                  onClick={() => setRenderNonce((n) => n + 1)}
-                >
-                  Tentar de novo
-                </Button>
-              </>
-            )}
-          </div>
-        </div>
+        <AvisoDaPrevia
+          urgente={Boolean(courseModelError)}
+          titulo={
+            courseModelError ? 'Os modelos do jogo não carregaram' : 'Preparando os modelos do jogo'
+          }
+          texto={courseModelError || undefined}
+          acoes={courseModelError ? [tentarDeNovo(() => setRenderNonce((n) => n + 1))] : undefined}
+        />
       )}
       {previewRunning && extensionRuntimesLoading && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
-        >
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">Carregando o motor do jogo…</p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              O preview começa assim que a extensão estiver pronta.
-            </p>
-          </div>
-        </div>
+        <AvisoDaPrevia titulo="Preparando o jogo" texto="Ele começa sozinho, num instante." />
       )}
       {extensionRuntimeFailed && (
-        <div
-          role="alert"
-          className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
-        >
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">
-              Não consegui carregar o motor do jogo
-            </p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              {extensionRuntimeState.error ??
-                'O projeto ficou parado para não executar sem a extensão instalada.'}
-            </p>
-            <Button
-              className="mt-3"
-              size="sm"
-              variant="primary"
-              onClick={() => setRuntimeAttempt((attempt) => attempt + 1)}
-            >
-              Tentar de novo
-            </Button>
-          </div>
-        </div>
+        <AvisoDaPrevia
+          urgente
+          titulo="Não consegui carregar o motor do jogo"
+          texto={
+            extensionRuntimeState.error ??
+            'O jogo precisa dele para rodar. Os seus blocos continuam aqui.'
+          }
+          acoes={[tentarDeNovo(() => setRuntimeAttempt((attempt) => attempt + 1))]}
+        />
+      )}
+      {faisca && preparationError && !preparingRun && (
+        <AvisoDaPrevia
+          urgente
+          titulo="Não deu para guardar o jogo"
+          texto="Seus blocos continuam aqui. Tente guardar e rodar de novo."
+          acoes={[tentarDeNovo(handleRefresh)]}
+        />
       )}
       {touchInput && usesKeyboardControls && previewRunning && !previewPaused && (
         <VirtualGamepad onInput={sendVirtualGamepadInput} />
       )}
       {previewPaused && (
-        <div className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center">
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">Preview pausado</p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              O projeto tem {formatPreviewSize(previewInputChars)} de conteúdo renderizável. A
-              atualização automática pausa acima de{' '}
-              {formatPreviewSize(PREVIEW_RENDER_INPUT_LIMIT_CHARS)}
-              para manter a IDE responsiva.
-            </p>
-            <Button
-              className="mt-3"
-              size="sm"
-              variant="primary"
-              onClick={() => setRenderLargePreviewForInput(previewBudgetInput)}
-            >
-              Renderizar uma vez
-            </Button>
-          </div>
-        </div>
+        <AvisoDaPrevia
+          titulo="O jogo é grande demais para atualizar sozinho"
+          texto={`Ele tem ${formatPreviewSize(previewInputChars)}. Atualize quando quiser ver o que mudou.`}
+          acoes={[
+            {
+              rotulo: 'Atualizar agora',
+              papel: 'denovo',
+              onClick: () => setRenderLargePreviewForInput(previewBudgetInput),
+            },
+          ]}
+        />
       )}
       {previewStalled && !previewPaused && (
-        <div className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center">
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">O preview parece travado</p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              O código pode estar preso em um cálculo muito longo. Você pode parar a execução ou
-              continuar esperando se for algo demorado de propósito.
-            </p>
-            <div className="mt-3 flex items-center justify-center gap-2">
-              {/* O mesmo Parar da barra: também cancela um Rodar que ainda está gravando. */}
-              <Button size="sm" variant="primary" onClick={() => runActions.stop()}>
-                Parar
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  lastHeartbeatRef.current = Date.now()
-                  setPreviewStalled(false)
-                }}
-              >
-                Continuar esperando
-              </Button>
-            </div>
-          </div>
-        </div>
+        <JogoTravado
+          parar={() => runActions.stop()}
+          esperar={() => {
+            lastHeartbeatRef.current = Date.now()
+            setPreviewStalled(false)
+          }}
+        />
       )}
     </div>
   )
 }
+
+const tentarDeNovo = (onClick: () => void) =>
+  ({ rotulo: 'Tentar de novo', papel: 'denovo', onClick }) as const
 
 const PAUSED_PREVIEW_DOC = '<!doctype html><html lang="pt-BR"><body></body></html>'
 

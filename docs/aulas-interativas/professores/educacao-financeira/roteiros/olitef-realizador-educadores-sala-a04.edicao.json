@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a04",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a04",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a04",
+          "personagem": "Dedé",
+          "falaPrincipal": "Dez por cento de qualquer coisa é dez reais, professor.",
+          "falaPersonagem": "Dez por cento de qualquer coisa é dez reais, professor.",
+          "ancoraAntes": "O Dedé nem pegou o lápis.",
+          "ancoraDepois": "Toda porcentagem é de alguma coisa.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

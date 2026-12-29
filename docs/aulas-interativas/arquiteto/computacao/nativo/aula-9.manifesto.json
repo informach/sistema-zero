@@ -1,0 +1,159 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-9",
+  "title": "Do arquivo à mensagem",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Guardado no aparelho\n\nDistinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Protegido no caminho\n\nDistinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A criptografia guarda os dados embaralhados no aparelho, e só o sistema, com a chave, os mostra a quem desbloqueia; um nome de disfarce não protege nada, como na pasta do pen drive do Dedé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Proteja a lista guardada no aparelho da feira.",
+                "hints": [
+                  "O que muda no conteúdo do arquivo quando ele troca de nome?",
+                  "Depois que o aparelho é desbloqueado, quem precisa mesmo abrir a lista?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arquivo",
+                  "historia": "Na mesma semana, o Dedé perdeu um pen drive e a Debinha esqueceu o celular no ônibus. No pen drive, as fotos da turma estavam numa pasta com nome de disfarce: trabalho de geografia. “Relaxa, ninguém abre pasta de geografia.” Quem achar abre a pasta e vê tudo, porque o nome não muda o conteúdo. O celular da Debinha guarda tudo embaralhado com criptografia: sem a chave, quem copia vê só uma sopa de letras. Quando ela desbloqueia, o sistema usa a chave e mostra tudo a quem está usando. Quem achar o pen drive consegue ver as fotos? Responda com o polegar. Consegue: o disfarce não protege nada. E se o celular criptografado ficar desbloqueado na mesa, o que a criptografia ainda protege? O que falta? Guarde essa ideia, porque daqui a pouco é você quem vai proteger uma lista num aparelho da feira.",
+                  "titulo": "Guardado no aparelho",
+                  "quadro": "Modelo de aparelho bloqueado. O sistema oferece proteção de disco e perfis de acesso.",
+                  "grupos": [
+                    {
+                      "nome": "No disco",
+                      "opcoes": ["Renomear arquivo", "Criptografia do sistema"]
+                    },
+                    {
+                      "nome": "Permissões",
+                      "opcoes": ["Apenas equipe autorizada", "Todos os perfis"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arquivo",
+                  "planos": [[1, 0]],
+                  "ajuste": "Procure a opção que protege o conteúdo em repouso.",
+                  "tente": "O disco está protegido. Mas, depois do desbloqueio, quem consegue abrir a lista?",
+                  "explanation": "O disco protegido reduz a exposição em caso de perda. As permissões restringem a leitura durante o uso."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O TLS, o cadeado da conexão, protege os dados no caminho entre o aparelho e o serviço, mas não escolhe quem recebe nem impede o destino de ler, como no site em que a Debinha trocou a senha na praça.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Envie o relatório com segurança.",
+                "hints": [
+                  "No caminho até a escola, quem poderia ler um relatório enviado sem proteção?",
+                  "O cadeado protege o caminho. Quem vai estar do outro lado?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "canal",
+                  "historia": "No wi-fi aberto da praça, a Debinha entrou no site do jogo para trocar a senha. No endereço, apareceu um cadeado. Ele quer dizer que a conexão usa TLS, um protocolo que embaralha o caminho entre o celular e o site. Quem está na mesma rede da praça vê que ela acessou o site, mas não vê a senha. Do outro lado, o site lê a senha normalmente: ela é para ele. E um site falso também pode ter cadeado: o cadeado protege o caminho, não diz se o destino é o certo. Alguém na rede da praça consegue ler a senha nova? Responda com o polegar. Não consegue. Se ela mandasse uma foto da turma ao grupo errado, por um aplicativo com cadeado, o cadeado resolveria? Agora é a sua vez: proteja uma lista no aparelho e, depois, mande um relatório da feira pelo caminho protegido para quem pode recebê-lo.",
+                  "titulo": "Protegido no caminho",
+                  "quadro": "O relatório só pode chegar à equipe da escola. Nenhuma transmissão real será feita.",
+                  "grupos": [
+                    {
+                      "nome": "Trajeto",
+                      "opcoes": ["Conexão sem proteção", "Serviço oficial com TLS"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Mural público", "Equipe autorizada"]
+                    }
+                  ],
+                  "exemplo": [0, 0],
+                  "previsao": {
+                    "nome": "O destinatário autorizado pode ler o relatório?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "canal",
+                  "planos": [[1, 1]],
+                  "ajuste": "Use a conexão protegida oferecida pelo serviço oficial.",
+                  "tente": "O caminho está protegido. Agora o destino: quem vai estar do outro lado?",
+                  "explanation": "O canal protege o trânsito. O destinatário autorizado ainda lê o conteúdo e precisa cuidar da cópia."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Guardado no aparelho",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Protegido no caminho",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

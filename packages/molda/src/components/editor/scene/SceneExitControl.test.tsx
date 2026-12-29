@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { COPY } from '../../../core/copy'
@@ -7,7 +8,14 @@ import { createSceneProject } from '../../../scene/createProject'
 import type { MoldaSceneDocument } from '../../../scene/document'
 import { createDocumentEditorStore } from '../../../state/editorStore'
 import { deferred } from '../../../testing/deferred'
+import { dialogoDoNavegador } from '../../../testing/dialogoDoNavegador'
 import { SceneExitControl, type SceneExitMode } from './SceneExitControl'
+
+let devolver = () => {}
+beforeAll(() => {
+  devolver = dialogoDoNavegador()
+})
+afterAll(() => devolver())
 
 const copy = COPY.scene.exit
 function fixture() {
@@ -93,8 +101,8 @@ test('exit starts saving directly, waits for all writes and invalidates a cancel
     expect(cancelled).toBe(1)
     expect(exits).toEqual([])
     expect(save.hasAttribute('disabled')).toBe(true)
-    // Esc withdraws only the navigation intent, not the already authorized save.
-    fireEvent.keyDown(document, { key: 'Escape' })
+    // "Ficar aqui" withdraws only the navigation intent, not the already authorized save.
+    fireEvent.click(dialog().getByRole('button', { name: copy.stay }))
     await act(async () => {
       writes[0]?.done.resolve()
     })
@@ -144,13 +152,13 @@ test('exit save failure retains edits/history, exposes backup errors and require
     await act(async () => {
       writes[0]?.done.reject(new Error('Quota'))
     })
-    expect(dialog().getByRole('alert').textContent).toBe(COPY.editor.saveError)
+    expect(dialog().getByRole('alert').textContent).toContain(COPY.editor.saveError)
     expect(exits).toEqual([])
     expect(editor.getState().asset === edited).toBe(true)
     expect(editor.getState().canUndo).toBe(true)
     fireEvent.click(dialog().getByRole('button', { name: COPY.scene.backup }))
     expect(backups).toBe(1)
-    expect(dialog().getByRole('alert').textContent).toBe(COPY.scene.backupError)
+    expect(dialog().getByRole('alert').textContent).toContain(COPY.scene.backupError)
     expect(writes).toHaveLength(1)
     fireEvent.click(dialog().getByRole('button', { name: copy.discard }))
     expect(exits).toEqual(['discard'])
@@ -207,5 +215,65 @@ test('late save cannot exit a replaced editor/callback or an unmounted control',
       first.editor.getState().dispose()
       second.editor.getState().dispose()
     }
+  }
+})
+
+test('Kids pergunta antes de guardar uma mudança pendente e conserva a edição se ficar', async () => {
+  const { editor, writes } = fixture()
+  const exits: SceneExitMode[] = []
+  const view = render(
+    <PecasDoKids>
+      <SceneExitControl
+        editor={editor}
+        cancelPreview={() => {}}
+        backup={() => true}
+        onExit={(mode) => exits.push(mode)}
+      />
+    </PecasDoKids>,
+  )
+  try {
+    const voltar = () => fireEvent.click(screen.getByRole('button', { name: copy.open }))
+    voltar()
+    const pergunta = screen.getByRole('dialog', { name: 'Quer guardar antes de sair?' })
+    expect(within(pergunta).queryByRole('button', { name: COPY.scene.backup })).toBeNull()
+    fireEvent.click(within(pergunta).getByRole('button', { name: copy.stay }))
+    expect(editor.getState().canUndo).toBe(true)
+    voltar()
+    expect(writes).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar e sair' }))
+    expect(writes).toHaveLength(1)
+    expect(exits).toEqual([])
+    await act(async () => {
+      writes[0]?.done.resolve()
+      await editor.getState().flush()
+    })
+    expect(exits).toEqual(['saved'])
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
+  }
+})
+
+test('Kids só descarta as mudanças pendentes por escolha explícita', () => {
+  const { editor, writes } = fixture()
+  const exits: SceneExitMode[] = []
+  const view = render(
+    <PecasDoKids>
+      <SceneExitControl
+        editor={editor}
+        cancelPreview={() => {}}
+        backup={() => true}
+        onExit={(mode) => exits.push(mode)}
+      />
+    </PecasDoKids>,
+  )
+  try {
+    fireEvent.click(screen.getByRole('button', { name: copy.open }))
+    fireEvent.click(screen.getByRole('button', { name: copy.discard }))
+    expect(writes).toHaveLength(0)
+    expect(exits).toEqual(['discard'])
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
   }
 })

@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useMemo } from 'react'
 import { COPY } from '../../../core/copy'
 import { sceneRasterPreview } from '../../../scene/imageImport'
@@ -108,18 +109,16 @@ export function ScenePaintStampTools({ paint }: { paint: ReturnType<typeof useSc
             </select>
           </label>
           {(['flipX', 'flipY'] as const).map((axis) => (
-            <label key={axis} className="flex min-h-11 items-center gap-2 text-sm">
-              <input
-                name={`paintStamp-${axis}`}
-                type="checkbox"
-                checked={settings[axis]}
-                className="size-5 accent-mld-accent"
-                onChange={(event) =>
-                  paint.setStampSettings({ ...settings, [axis]: event.target.checked })
-                }
-              />
+            <Caixinha
+              key={axis}
+              name={`paintStamp-${axis}`}
+              checked={settings[axis]}
+              onChange={(event) =>
+                paint.setStampSettings({ ...settings, [axis]: event.target.checked })
+              }
+            >
               {copy.paintStampFlips[axis]}
-            </label>
+            </Caixinha>
           ))}
           <Button className="w-full text-sm" onClick={file.clear}>
             {copy.paintStampClear}

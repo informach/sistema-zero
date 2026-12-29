@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-responsaveis",
+  "lessonSlug": "computacao-realizador-responsaveis-aula-7",
+  "title": "Um pedido de código",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "O grupo de caminhada do bairro abriu inscrições numa planilha que pede nome, telefone, endereço, número do documento e os remédios de cada pessoa, sem dizer para quê, com o link aberto no grupo de mensagens. Para avisar o horário, basta um contato; o documento não serve para essa tarefa. A LGPD, a Lei Geral de Proteção de Dados, pede que cada dado tenha uma finalidade e que se colete só o necessário. Remédio é dado de saúde, um dado sensível, que pede ainda mais cuidado. Proteger também é decidir quem pode ver a planilha. A Débora recebe a mensagem de um número novo, de alguém que diz ser o sobrinho dela e pede um Pix urgente, com a foto dele no perfil. A pressa é parte do golpe: quem pede quer uma decisão antes da conferência, e uma foto de perfil qualquer pessoa copia. O seguro é conferir por um canal conhecido antes da mensagem, como o número antigo do sobrinho ou outra pessoa da família, e, se for golpe, avisar o banco pelo aplicativo oficial."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A LGPD pede que cada dado tenha uma finalidade e que se colete só o necessário para ela; dados de saúde pedem ainda mais cuidado. Na planilha da caminhada, o documento não ajudava a avisar o horário, e o link aberto deixava qualquer um ver.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a ficha de presença e diga quem pode consultá-la.",
+                "hints": [
+                  "Para conferir a entrada, o que a recepção precisa saber de cada pessoa?",
+                  "Quem precisa ver a lista para conferir a entrada?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "minimo",
+                  "historia": "O grupo de caminhada do bairro abriu inscrições numa planilha online. Os campos pedem nome, telefone, endereço, número do documento e os remédios que a pessoa usa, sem dizer para quê. E o link circula no grupo de mensagens, aberto para qualquer um ver. Para avisar o horário da caminhada, o número do documento ajuda em quê? Pense e responda. Em nada. Para avisar, basta um jeito de contato. A Lei Geral de Proteção de Dados, a LGPD, pede isto: que cada dado tenha uma finalidade, e que se colete só o necessário para ela. Remédio é dado de saúde, um dado sensível, que exige ainda mais cuidado. E proteger também é decidir quem consegue ver. Quem precisa ver essa planilha, e quem não precisa? Guarde essa ideia, porque daqui a pouco é você quem vai montar a ficha de presença da oficina.",
+                  "titulo": "Cada dado com uma finalidade",
+                  "quadro": "A senha é o número do pedido. A recepção confere o turno na entrada.",
+                  "grupos": [
+                    {
+                      "nome": "Ficha",
+                      "opcoes": ["Senha e turno", "Senha, documento e saúde"]
+                    },
+                    {
+                      "nome": "Acesso",
+                      "opcoes": ["Link público", "Recepção autorizada"]
+                    }
+                  ],
+                  "exemplo": [1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "minimo",
+                  "planos": [[0, 1]],
+                  "ajuste": "Para que a recepção usaria o documento e a saúde na entrada?",
+                  "tente": "A ficha está certa. Com o acesso que você escolheu, quem mais consegue ver a lista?",
+                  "explanation": "A recepção usa apenas a senha e o turno. A consulta fica restrita à equipe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Num pedido com pressa, confira por um canal que você já conhecia antes da mensagem, como o número antigo do sobrinho da Débora, e nunca pela própria conversa. Uma foto de perfil não prova quem está do outro lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Responda a um pedido de código que chegou sem você pedir.",
+                "hints": [
+                  "Quem precisa conhecer esse código para você entrar na sua conta?",
+                  "Como você chegaria ao suporte se essa mensagem nunca tivesse chegado?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "apoio",
+                  "historia": "A Débora recebe uma mensagem de um número novo, que diz ser o sobrinho dela: troquei de número e preciso de um Pix urgente. Vem com a foto dele e o jeito dele de escrever. “Tem a foto do meu sobrinho, então posso fazer o Pix agora?” A pressa é parte do golpe: quem pede quer que você decida antes de conferir. Uma foto de perfil prova quem está do outro lado? Pense e responda. Não prova. Qualquer pessoa copia uma foto. O seguro é conferir por um canal que você já conhecia antes da mensagem: ligar para o número antigo dele ou para alguém da família. Se for golpe, avise o banco pelo aplicativo oficial. Por que conferir na própria conversa não serve, e ligar para o número antigo, sim? Agora é a sua vez: monte a ficha de presença da oficina e, depois, responda a uma mensagem que pede um código.",
+                  "titulo": "Um pedido com pressa",
+                  "quadro": "O contato não foi solicitado. A mensagem pede um código temporário e oferece um link. O aplicativo oficial tem uma área de ajuda.",
+                  "grupos": [
+                    {
+                      "nome": "Código",
+                      "opcoes": ["Compartilhar", "Manter em sigilo"]
+                    },
+                    {
+                      "nome": "Contato",
+                      "opcoes": ["Encerrar e abrir ajuda no aplicativo", "Seguir o link recebido"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "apoio",
+                  "planos": [[1, 0]],
+                  "ajuste": "Com o código na mão, o que essa pessoa consegue fazer na sua conta?",
+                  "tente": "O código ficou com você, bom começo. O link da mensagem veio de quem?",
+                  "explanation": "O código continua privado. A equipe pode avaliar o relato pelo canal oficial."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com crianças de 5 a 10 anos, sente junto na hora de criar um perfil e pergunte, campo por campo, para que aquele dado serve. Um apelido e um desenho no lugar da foto costumam bastar. Combine que, antes de digitar qualquer informação, a criança chama um adulto.\n\nCom quem tem de 11 a 17 anos, agradeça quando a pessoa vier mostrar uma mensagem estranha, antes de discutir as pistas. Combinem uma frase para parar a conversa e um canal conhecido para conferir. Se um código ou uma senha já foi enviado, usem a recuperação oficial da conta e revejam os aparelhos conectados a ela."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Um pedido de código",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Para que serve cada dado nessa lista?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O menino de dez anos recebe, de um perfil com a foto do melhor amigo, o pedido do código que acabou de chegar por mensagem, para liberar um jogo.\",\"scene\":\"\",\"items\":[[\"Perguntar ao perfil se ele é mesmo o amigo.\",\"Quem fez o pedido controla a resposta.\",\"\"],[\"Mandar só a primeira metade do código.\",\"Quem pediu já recebe parte de um segredo de acesso.\",\"\"],[\"Parar a conversa e conferir com o amigo por um canal que vocês já conhecem.\",\"O código fica protegido, e a conferência acontece fora da conversa suspeita.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Para uma lista de turnos de uma brincadeira, que dados bastam?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "O nome completo e a escola de cada criança."
+            },
+            {
+              "id": "b",
+              "label": "Um apelido e o horário."
+            },
+            {
+              "id": "c",
+              "label": "Uma foto do documento de cada participante."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "A lista só precisa distinguir as pessoas e os horários."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nEncenem um pedido com cartões em branco, sem nenhum dado de verdade. Combinem uma frase para parar a conversa e chamar um adulto de confiança. Com os maiores, listem os campos de um cadastro inventado e risquem os que não têm para quê.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Só os dados necessários",
+      "objective": "Limitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Em família · Um pedido de código",
+      "objective": "Encenem um pedido com cartões em branco, sem nenhum dado de verdade. Combinem uma frase para parar a conversa e chamar um adulto de confiança. Com os maiores, listem os campos de um cadastro inventado e risquem os que não têm para quê.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import type { HubWallInfo } from '@sistemazero/core/institutions'
 import type { Audience } from '../../domain/space/space'
 import {
   type Channel,
@@ -8,6 +9,7 @@ import {
 
 /** Servidor visto pelo aluno (sem accessConfig/version — detalhe interno). */
 export interface SpacePublicView {
+  audienceBand?: import('@sistemazero/core/age-bands').AgeBand
   id: string
   slug: string
   name: string
@@ -21,6 +23,10 @@ export interface SpacePublicView {
   locked: boolean
   /** Acesso completo permite publicar/comentar/reagir; visitante só lê e joga. */
   canInteract: boolean
+  /** O espaço é um mural (lote 17): o Mural dos Criadores ou o de uma instituição. */
+  wall?: HubWallInfo
+  /** O Clube fechado pela chave dos pais (lote 17, regra adotada 71); vem com `locked: true`. */
+  lockReason?: 'parent'
 }
 
 /** Canal visto pelo aluno. `requiresApproval` é o efetivo (canal ?? space). */
@@ -34,6 +40,11 @@ export interface ChannelPublicView {
   requiresApproval: boolean
   /** Há tópicos com atividade depois da última visita do aluno (badge de novidade). */
   hasUnread: boolean
+  /**
+   * Lote 5: quantos tópicos tiveram atividade depois da última visita àquele canal (sem visita, os
+   * dos últimos 7 dias), até 99. Só na listagem de canais do aluno.
+   */
+  unreadCount?: number
 }
 
 export function toSpacePublicView(

@@ -1,0 +1,1 @@
+[engaging, conversational voice] 12 pontos estão numa roda, de 0 a 11. Você sai do 0 e pula sempre 5 pontos. Depois de quantos pulos volta ao 0 pela primeira vez?

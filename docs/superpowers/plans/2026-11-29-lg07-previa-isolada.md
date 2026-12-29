@@ -10,6 +10,10 @@
 
 **Spec:** [plano gradual](../../plans/2026-11-23-plano-de-liberacao-gradual.md); [isolamento da prévia](../../estudio-evolucao/isolamento-da-previa.md); [Firefox com isolamento por site](../../qa/2026-11-20-studio-firefox-site-isolation.md). Orientação: continuar LG07 após LG06 concluído; manter documento atualizado e uma opção nova padrão de execução.
 
+## Situação atual
+
+Atualizado em 2026-11-29T16:28:31.033Z: O CI 46279748756 encerrou com 12 grupos paralelos aprovados e uma falha no DB Members: a fixture acrescentada pelo Molda ocupa sort_order=3, mas o caso de herança do responsável ainda tentava criar outro bloco ativo na mesma posição. Erro real 23505 em lesson_blocks_lesson_sort_order_uq, antes de executar a restauração. A prova DB antecipada passara porque o banco compartilhado nem sempre tinha esse índice naquele ponto; a ordem dos arquivos não é contrato. Correção ba43f5c79 muda o bloco adicional para posição 5 e reproduz na própria preparação o índice parcial real da migration 0081 (archived_at is null), com a coluna nullable correspondente. Sem alteração no serviço, migration, banco remoto ou asserções. Workflow dirigido de vermelho/verde e sequência DB inteira usa PostgreSQL descartável no GitHub; nova CI canônica obrigatória. Candidata de produção 4ee6245d5 continua 13/13 e desligada; nenhuma publicação de staging/produção pela LG07.
+
 ## Restrições globais
 
 - Nenhum processo pesado local: instalação, build, typecheck, suítes, medição e programas hostis exclusivamente no GitHub Actions. Local: edição/Git, leitura de metadados, transferências e aceite leve publicado.
@@ -41,7 +45,8 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 - [x] Criar a chave de produção inicialmente `STUDIO_CLASSIC_SHELL_ENABLED=0`, só nos dois apps, com skipDeploys:true.
 - [x] Preservar essa chave também em extra.production de community/community-kids; não copiar variáveis das entregas concorrentes.
 - [x] Abrir PR 303 da candidata isolada e acompanhar o plano Railway (46243476358 aprovado).
-- [ ] Incorporar a correção funcional descoberta no aceite e qualificar novas imagens dos dois apps antes da promoção; configuração sozinha não encerra LG07.
+- [x] Incorporar as correções funcionais e aprovar integralmente a candidata (13/13, CI 46252398620 e plano Railway 46252398483).
+- [ ] Qualificar as novas imagens publicadas de staging antes da promoção; configuração e fixture sozinhas não encerram LG07.
 
 ## Tarefa 2 — qualificação remota do caminho existente
 
@@ -50,10 +55,10 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 **Interfaces:** ready/load/loaded com sequência; origem/window de mensagens; foco e sandbox do jogo; gravação confirmada antes de Rodar.
 
 - [x] Executar no GitHub contratos de configuração, CSP, origem/mensagens e ciclo/gravação, fixando a fonte (job contracts de 46245749957 aprovado); aulas protegidas seguem na qualificação de navegador.
-- [ ] Executar a suíte de casca nas três engines; programas hostis apenas em Chromium/Firefox, como determina a especificação. Firefox com fission.webContentIsolationStrategy=1.
-- [ ] Provar Parar/recomeçar, teclado, rejeição de mensagens forjadas, descarte de documentos/recursos, salvamento antes de execução e proteção de vídeos.
+- [x] Executar a suíte de casca nas três engines; programas hostis apenas em Chromium/Firefox, como determina a especificação. Firefox com fission.webContentIsolationStrategy=1.
+- [x] Provar Parar/recomeçar, teclado, rejeição de mensagens forjadas, descarte de documentos/recursos, salvamento antes de execução e proteção de vídeos nos runners; aceite das novas imagens publicadas permanece pendente.
 - [ ] Conferir o endpoint real de staging em navegador remoto e fazer aceite leve no app conectado; não executar programas hostis localmente.
-- [ ] Se aparecer falha funcional, reproduzir e corrigir na autoridade existente, com prova vermelha/verde no GitHub; não relaxar CSP, sandbox, tetos ou critérios.
+- [x] Reproduzir e corrigir as falhas funcionais na autoridade existente, com prova vermelha/verde no GitHub, sem relaxar CSP, sandbox, tetos ou critérios.
 
 ## Tarefa 3 — ativação coordenada de produção
 
@@ -68,7 +73,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 - [ ] Confirmar 200, cabeçalhos e lista exata; métodos/embutimento não autorizado continuam recusados.
 - [ ] Após staging qualificada, promover a fonte corrigida e qualificada pelo pipeline canônico, com a chave `1` em cada app e nova imagem correspondente. Reler configuração, fonte e ausência de alteração concorrente imediatamente antes de publicar.
 - [ ] Confirmar fonte/saúde/retirada de predecessores e declaração incorporada em main; nenhuma onda de backend ou de campanhas.
-- [ ] Retorno operacional em falha comprovada: registrar e restaurar a chave anterior nos apps pela mesma operação controlada; conservar a casca inacessível a origens não autorizadas e sem apagar dados.
+- Contingência, somente em falha comprovada: registrar e restaurar a chave anterior nos apps pela mesma operação controlada; conservar a casca inacessível a origens não autorizadas e sem apagar dados.
 
 ## Tarefa 4 — aceite público e fechamento
 
@@ -107,7 +112,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 
 ## Próxima ação
 
-Concluir a investigação do foco do WebKit na rota HTTPS real, sem confundir a aprovação local com o aceite publicado. Encerrar CI canônico e publicação de staging, conferir as contas administradora/cliente indicadas e então ativar produção com os mesmos bytes qualificados.
+Acompanhar o CI integral 46271756573 da fonte consolidada c3af84825; gerados, vagas de arte e os 48 pacotes nas provas dirigidas já concluídos. Após CI integral, conferir a publicação canônica de staging. Validar endpoints nas três engines e contas normais; somente então binding/flags guardados, merge da candidata LG07, onda Community/Kids, aceite de produção, limpeza dos quatro projetos próprios e fechamento. A candidata continua aprovada 13/13; produção LG07 desligada.
 
 ### Diagnóstico consolidado — 10:01 UTC
 
@@ -151,3 +156,111 @@ Os 14 novos contratos de host migram para member-shell/tests/studio-classic-shel
 - Operador 84b073635, run 46252067450 concluído com sucesso: check:validation-profile aprovado sem regeneração; contratos dirigidos e Ubuntu aprovados; WebKit aprovado no caminho definitivo da mesma casca em fixture. Configuração de navegador agora pertence ao member-shell; Core/página/runtime seguem nos bytes LG06. Falta repetir o aceite dos endpoints publicados, sem interceptar a casca.
 - Usuário entrou na aba isolada de teste pela autenticação normal. Perfil Construtor existente, free-options 200, sem suporte/alteração de produto ou progresso. Baseline real da conta: 15 registros de criações no servidor (dez cartões apresentados na galeria). Projeto próprio lg07-qa-kids-stage-20261129 criado, id 01M8KDEDP5GMQ9FQ23CN2XKCK0, revisão 1, 587 bytes; download selado próprio conferido e backup privado guardado. Reabrir e executar no caminho novo aguardam a imagem corrigida. Preservar todos os registros anteriores.
 - Candidata e integração seguem separadas; publicar só Community/Kids em produção após o CI completo e staging real qualificada. O CI anterior falhado por perfil imutável será substituído por fonte com essa fronteira corrigida, sem pular checks. Produção permanece LG06, chave 0/0; Worker/imagem/pools/seletores Python relidos e preservados.
+
+### Acompanhamento — 10:34 UTC
+
+Candidata final 4ee6245d522fc887e5c8d9154e458a6b97954ec8, CI 46252398620; plano Railway 46252398483 aprovado. Integração 8e6ce29f12c7c7bb195620745efc0d9eba3a2bdb, CI 46252401040 em execução. O CI anterior de staging 46251667231 já falhara no perfil e foi encerrado sem deploy, preservado integralmente na descendente. O CI novo da candidata passou construção de imagem/perfil, sandbox sem rede e lint; suíte completa ainda pendente. Não publicar LG07 antes da aprovação integral.
+
+Rodada 46250952796 concluída integralmente com sucesso em Chromium/Firefox/WebKit; WebKit em fixture do endereço provisório. Rodada 46252067450 concluída com perfil imutável, 131 contratos, Ubuntu 11 e WebKit no endereço definitivo da casca em fixture. As duas provas públicas reais ainda serão repetidas após a nova staging: Worker remoto para Chromium/Firefox e host para WebKit.
+
+Projeto próprio adulto 01M8K7VF854C0NE8YP3VVDAWB8: programa mínimo de teclado digitado pela Ponte, sem laço ou carga, revisão 3/1010 bytes na nuvem; backup selado próprio confirmado. Projeto próprio infantil 01M8KDEDP5GMQ9FQ23CN2XKCK0: revisão 1/587 bytes já confirmada pela sessão estudantil normal. Ambos aguardam executar/reabrir com a imagem nova e depois limpar somente esses ids. A sessão de suporte temporária foi encerrada (logout 200) e contextos redundantes fechados; sessão normal do usuário e abas originais preservadas. Sem processo pesado local.
+
+### Typecheck da integração — 2026-11-29T11:54:00.543Z
+
+CI 46252401040, job 141313592975: três TS2345 no pacote Institutions, dois no patch da fixture de isolamento sem codeId/childName e um na inferência da lista de headers (membros opcionais undefined). Mesmos trechos ainda presentes na sucessora concorrente 3d321857c. Produção candidata não contém essa frente e passou integralmente. Correção restrita aos testes de staging: patch completo tipado com o código real da inscrição semeada e nome de tentativa, mais array Record<string, string>[] explícito, sem casts, mudança de contrato, SQL ou autorização. Prova dirigida e CI integral serão feitos nos runners. Nenhum deployment iniciado/cancelado por esta falha; não contar 12/13 como qualificação.
+
+### Prova dirigida aprovada e outra asserção de staging — 2026-11-29T12:03:39.759Z
+
+Run 46259650416 aprovado: reproduziu exatamente os três TS2345 em 3d321857c; a correção 2f2c758e3 passou typecheck e 32 testes (HTTP e Postgres real, zero falha). A nova integração preserva também a9fcfe12d/curso A Tartaruga, sem mudanças nas quatro autoridades funcionais LG07. CI 46253036145 da outra frente falhou no build Kids por TS2531 em conta-planos.test.tsx:325: childAccessLine retorna string | null e a asserção chamava replace sem guardar null. Ajuste mínimo usa ?.replace e conserva a comparação exata, sem alterar a função ou regras do plano. Fonte corretiva cfdce094b na branch de integração; prova Kids dirigida em runner pendente. CI 46259977473 (8cfeab41e, anterior a esse último ajuste) permanece pendente atrás da fonte já sabidamente inválida. Não publicar essas fontes incompletas; encerrar só validações substituídas sem deployment iniciado, após comprovar sucessora/preservação.
+
+### Nova dependência gerada na integração — 2026-11-29T12:16:38.257Z
+
+CI 46260669589, global 141339554632, bloqueado em check:validation-profile antes do Docker: Contrato playtest Python desatualizado. A entrega concorrente f24bdf0c9 introduziu moldaContentFingerprint no módulo compartilhado e um new Set global. Hipótese a provar: essa inicialização impede a eliminação da função não usada no bundle Python. Diagnóstico remoto 43ad8d491 conserva o gerador/entradas/perfil e troca temporariamente só esse conjunto por literal readonly para comparar os bytes exatos e testar as impressões digitais existentes. É experimento, ainda sem correção de produto ou liberação. Não excluir arquivos do fingerprint, não anunciar perfil aprovado e não alterar o Worker/imagem Python de produção.
+
+### Estratégia após a dependência concorrente — 2026-11-29T12:26:45.276Z
+
+O diagnóstico de restauração de um único módulo (46261656554, job 141342496531) passou o verificador inteiro, sem alterar perfil/arquivos gerados. A tentativa anterior só com array (46261388975) continuou vermelha: não tratá-la como correção. Solução de fronteira em a3fc0c6b2: manter a função nova do Molda num módulo próprio/subpath, atualizar seu consumidor de teste e documentação, e restaurar content-fingerprint.ts exatamente ao blob 9d7fd0863b6e4f505688dec3305cd4e8da004465. Uma função Molda, sem alias no barrel compartilhado ou cópia do algoritmo. CanonicalJson/sha256Hex permanecem únicos.
+
+Para evitar descobrir tipos só no fim da suíte longa, a qualificação dirigida da fonte real verifica primeiro os contratos/perfil sem regenerar e as impressões digitais; em runners separados, checa core, members, molda, studio, member-shell, community, community-kids, admin, institutions, api-gateway e funnel. Isso complementa o CI integral obrigatório, não o substitui. Todos os builds/typechecks/testes seguem exclusivamente no GitHub. O lote 16 concorrente foi preservado na integração; nenhuma alteração dessa frente entra na candidata de produção LG07.
+
+### Coordenação confirmada pela usuária — 2026-11-29T12:37:12.674Z
+
+A outra sessão ainda conclui o bloco de aula do Molda no Admin e nas comunidades. Não completar essa mesma frente aqui nem relaxar seus testes de conformidade. O preflight de a3fc0c6b2 encontrou: mapa de estados sem MOLDA_GATE_NOT_SUBMITTED no member-shell; conformidade Admin ainda sem o tipo molda; conformidade Kids ainda sem lesson-molda. São dependências da frente concorrente, não da candidata LG07. Manter os fixes independentes em integration/lg07-institutions-types-20261129 (b121159a4), qualificar a anotação da fixture de cortesia e aguardar a conclusão/integração das telas antes da nova rodada canônica. Sem merge/ativação de produção até o aceite real.
+
+Provas independentes: 46262650629 tem Institutions e Funnel aprovados (80 e 45 testes, zero falha), mas o job contracts falhou apenas no probe executado em pacote sem dependência Core; perfil imutável e 18 fingerprints passaram. Não chamar o workflow inteiro de aprovado. Probe corrigido separado 46262974560 aprovado, consumidor member-shell com dependência Core declarada e um único export público da função Molda. Nenhuma imagem/perfil/critério modificado.
+
+Pontos de integração para retomar após a outra frente: member-shell/src/components/lesson-section-status.tsx precisa representar MOLDA_GATE_NOT_SUBMITTED; conformidades Admin/Kids devem acompanhar a implementação real do tipo molda e do armazenamento lesson-molda, sem apenas afrouxar expectativas. O cálculo novo de conteúdo é importado unicamente de @sistemazero/core/creations/molda-content-fingerprint. As correções independentes e recibos estão em integration/lg07-institutions-types-20261129, cabeça documentada 65c891670; nenhum desses trabalhos concorrentes entra na candidata de produção 4ee6245d5.
+
+### Telas recebidas e integração retomada — 2026-11-29T13:06:41.909Z
+
+Admin 71542e817 e comunidades 1336eadb2 chegaram à staging, junto com Minha primeira peça e o ajuste de vagas de arte; preservados até fffc5d54b. Merge em 6322ad49a: todos os commits conservados, um conflito só na anotação de courtesyAnswer resolvido adotando o tipo explícito equivalente da sessão responsável. Três consumidores novos de moldaContentFingerprint foram atualizados ao subpath próprio (lesson-molda-draft.ts, molda-block.tsx e molda-lesson.test.ts), sem reexport paralelo no barrel. Nenhuma funcionalidade da outra frente foi reimplementada.
+
+A qualificação dirigida da integração recebida verifica perfil sem regeneração, impressões digitais e consumidores Molda/BFF; tipos de core, members, molda, studio, member-shell, community, community-kids, admin e api-gateway em runners separados. Depois segue CI canônico integral, sem dispensar nenhum gate ou aceite publicado. Candidata de produção e Worker/imagem Python continuam intactos.
+
+### Integração completa no CI canônico — 2026-11-29T13:19:21.876Z
+
+Fonte `aba6fa633d5ed131e095479e77e641f34b3027d8`, [CI 46266385789](https://github.com/informach/sistema-zero/actions/runs/46266385789), tentativa 1. Preserva fffc5d54b e todas as entregas concorrentes recebidas. Os dez grupos dirigidos de 46265669279 passaram. A validação substituída 46263978023 já falhara no perfil Python e no tipo de fixture da cortesia; foi encerrada apenas após confirmar sucessora enfileirada, ancestralidade integral e ausência de implantação. Ambos os pontos estão corrigidos e qualificados; nenhum deployment cancelado. Publicação de staging e produção continuam condicionadas ao CI integral e aceite real.
+
+### Lint isolado e prova concorrente preservada — 2026-11-29T13:27:48.991Z
+
+O CI 46266385789 bloqueou antes da publicação por um erro de formatação. Diagnóstico remoto [46267167464](https://github.com/informach/sistema-zero/actions/runs/46267167464), job 141359597897, identificou somente a asserção de art-slots-course.test.ts:296. Correção 9962ba075 altera apenas quebras de linha; comparação e regra mantidas. Conferência leve de um único arquivo, com biome.json e .gitignore exatos, aprovada em 19 ms; nenhuma suíte/build/typecheck local. Integração 5b1cd0084 preserva também a prova de navegador Molda → jogo recebida em 159c7f688/5cc082396. Nova rodada canônica integral obrigatória antes de qualquer publicação.
+
+### Diagnóstico da suíte e ensaio Molda — 2026-11-29T13:56:41.765Z
+
+CI staging 46267585687 bloqueado por dois testes: timeout de 15 s no wrapper de ajuda ao vivo (inalterado) e seletor ambíguo no novo ensaio Molda. Quatro comparações isoladas de 46269735834 passaram nas duas fontes, sem alterar prazos/asserts. Correção c89ee0fa3 usa o título exato do manifesto no seletor e preserva a atualização de gravidade recebida em 1a5970a23. Prova dirigida 46270018738 executa a suíte canônica de pacotes com rastreamento do filho e os três percursos reais de vagas de arte. Produção permanece LG07 desligada, candidata 4ee6245d5 aprovada 13/13.
+
+### Cabeçalho composto confirmado no artefato — 2026-11-29T14:01:33.168Z
+
+A correção inicial c89ee0fa3 falhou na prova 46270018738, job 141368597731: o nome acessível completo é a aula, uma vírgula e o título da parte. Fonte b7cc8b8ab usa regex ancorada conferindo Conhecer o Molda e fazer a peça e Faça a sua peça, com espaços flexíveis apenas na separação. Sem first(), remoção de asserções ou alteração de prazos. Pinta passou nos dois percursos dessa rodada; Molda é repetido integralmente com eles em 46270468331. A prova de serviços/timeout da mesma rodada continua independente em execução.
+
+### Vagas de arte aprovadas e ordem de alternativas — 2026-11-29T14:06:40.583Z
+
+Os três ensaios reais Pinta/Molda → Estúdio passaram em 46270468331 (3/3, job 141370012811), com cabeçalho composto corrigido em b7cc8b8ab. O timeout de rascunhos não reapareceu nas quatro comparações nem na suíte instrumentada (Kids 1901/0; wrapper 761 ms). Essa suíte falhou no Core pela proporção de alternativas corretas após a revisão de gravidade (37/124). Fonte 352ce6226 conserva a alternativa correta na primeira posição da questão altura, com mesmos textos/explicação e fonte/manifesto correspondentes; verificação dos gerados e suíte canônica sem instrumentação em 46270940283. CI completo/publicação/aceites LG07 ainda pendentes. Produção segue desligada, candidata 4ee6245d5 aprovada 13/13. O ajuste de alternativas está restrito aos arquivos de autoria e manifesto; nenhuma aula foi importada, editada ou publicada no Admin. A proporção exigida e todas as asserções/prazos são mantidos. A instrumentação existiu somente no checkout de diagnóstico do runner, sem entrar na fonte do produto.
+
+### Prova original e preparo corrigido do operador — 2026-11-29T14:14:43.055Z
+
+46270940283 confirmou gerados exatos, 11 testes de distribuição e 18 contratos da aula. No job de serviços, Kids 1901/0 (wrapper original 676 ms) e Core 3961/0 passaram; não há correção de produto ou prazo no wrapper. A parada em live-recorder foi executável Chromium ausente no workflow dirigido, omitido ao preparar essa prova. Operador 802a212c5, run 46271617889, inclui o Node 24 e o preparo canônico de mídia/Chromium, com sandbox mantido. O CI de produto já continha esse preparo. Nenhum deployment iniciado/cancelado por essas falhas; todas as fontes concorrentes preservadas.
+
+### CI consolidada e substituição confirmada — 2026-11-29T14:18:36.135Z
+
+Fonte consolidada `c3af84825b051bf694f48ac90d90287cc05e1280`, [CI integral 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573), tentativa 1. A predecessora 46268618767 falhou efetivamente no Core (37/124), conforme log do job 141369235974; encerrada somente após conferir fonte integral preservada, sucessora enfileirada, provas de conteúdo/fluxos e ausência de implantação iniciada. Intenção/ACK privados registrados; nenhum deployment cancelado.
+
+### Escopo da prova suplementar — 2026-11-29T14:32:24.796Z
+
+A prova dirigida 46271617889 aprovou 45 pacotes, incluindo os alterados, e falhou depois no studio-runtime: 426 testes passaram e 25 falharam porque runtime/node_modules não fora instalado no operador (Three, Vite e TypeScript ausentes). O CI canônico já contém npm ci pinado e instalação do Chromium próprio do executor. A prova complementar 393531c51 executa só studio-runtime, tui e ui com essas dependências, sem repetir os 45 pacotes, mudar versões ou desabilitar testes. Não chamar o workflow anterior inteiro de aprovado. A rodada canônica c3af84825/46271756573 continua obrigatória.
+
+### Provas dirigidas dos pacotes completadas — 2026-11-29T14:36:49.099Z
+
+Provas dirigidas da integração concluídas: 45 pacotes aprovados em 46271617889 e os três restantes em 46273293958 (runtime 451/0, TUI 7/0, UI 135/0; skips padrão preservados). O primeiro workflow inteiro permanece falhado por preparo incompleto do operador; não o contar como CI aprovado. Gerados exatos e 11+18 contratos em 46270940283; vagas de arte Pinta/Molda 3/3 em 46270468331. CI canônico 46271756573 da fonte c3af84825 continua em execução, com 12 grupos paralelos aprovados; o job geral está nos testes do Estúdio, sem falhas na leitura de 14:58 UTC. Publicação e aceites ainda pendentes. Candidata de produção 4ee6245d5 aprovada 13/13; LG07 desligada, campanhas e Python preservados. O resultado do runtime inclui 54 skips já definidos pelo escopo padrão; Docker, Python real, banco e plataformas são conferidos nos passos próprios do pipeline obrigatório, sem novos skips/relaxamentos.
+
+### Encerramento do operador de tipos — 2026-11-29T15:22:42.211Z
+
+Preflight de tipos: a primeira execução 46277608269 comprovou 13 scripts sem erro no grupo 3, mas o operador falhou ao interpretar seu terminador heredoc; não é workflow aprovado. O encerramento foi corrigido e conferido após roundtrip YAML em 0d3fda835. A execução 46278048051 repete somente os 52 scripts de tipos em quatro grupos, preservando a prova DB original em andamento e o CI canônico obrigatório. Nenhuma mudança de produto, asserção ou prazo.
+
+### Bancos reais antecipados — 2026-11-29T15:27:14.300Z
+
+A sequência completa dos bancos reais do CI passou na fonte 2cb60e9ff, job 141392295335 da execução 46277608269: 1229 testes Bun e um ensaio Pensa nativo aprovados, zero falha, com os 100 skips padrão preservados. Members teve 598/0; a expectativa de restauração Molda está corrigida. Migrações, transações, isolamento de instituições, catálogo/pagamentos, Helpdesk, Marketing e Auth rodaram em PostgreSQL descartável no GitHub. O workflow inteiro não está aprovado: seus jobs de tipos pertencem ao operador com heredoc incorreto; a rodada corrigida 46278048051 é independente. CI canônico/publicação/aceites continuam obrigatórios.
+
+### Tipos antecipados: fixtures e capacidade do runner — 2026-11-29T15:36:55.209Z
+
+A antecipação de tipos encerrou em 46278048051: 50 dos 52 scripts passaram; Hub apontou três erros nas fixtures novas e Members excedeu o heap de 6 GiB do CI. Não chamar essa rodada de aprovada. Correção Hub 09907b9e4 usa tuplas literais, exige o mural parceiro criado e tipa os cinco cabeçalhos restritos; mesmas asserções e regras. Verificação leve apenas dos dois arquivos passou (40/26 ms); tipos e Postgres real estão no GitHub 46279331976. A medição Members compara c3af84825 e 2cb60e9ff com estatísticas do compilador e pico de memória; a prova anterior 46265669279 já usava 8 GiB, enquanto o CI canônico reserva 6 GiB. Medir antes de ajustar a capacidade; sem excluir arquivos, desativar verificação ou alterar testes.
+
+### Tipos e memória medidos — 2026-11-29T15:40:33.238Z
+
+46279331976 concluiu com sucesso: Hub 09907b9e4 passou typecheck, sete integrações e seis casos PostgreSQL real, sem falhas. Members passou integralmente nas fontes c3af84825 e 2cb60e9ff com estatísticas: RSS máximo 7.215.168/7.218.484 KiB, heap usado 7.031.193/7.025.967 KiB; 1,32 milhão de tipos e 5,36/5,38 milhões de instanciações. O diagnóstico usou teto 10 GiB para medir; a configuração canônica passa de 6 para 8 GiB (capacidade já usada em 46265669279), mantendo um compilador por vez no runner de 16 GB. Nenhuma exclusão, relaxamento de tipos, prazo ou asserção. O CI integral da fonte corrigida permanece obrigatório antes de publicar.
+
+### Nova validação canônica após prova antecipada — 2026-11-29T15:42:01.839Z
+
+Nova fonte c4f4f76b06f2bc51af1cf099412e3e00988d7e55, CI canônico 46279748756: contém todos os commits de 2cb60e9ff, fixtures Hub 09907b9e4 aprovadas e capacidade medida do runner (8 GiB). A execução anterior 46276043006 foi encerrada apenas após comprovar os três erros de tipos na mesma fonte pelo preflight 46278048051, sucessora enfileirada, ancestralidade integral e ausência de deployment iniciado. Não houve falha canônica de tipos nessa rodada anterior: ela foi substituída antes desse passo; o erro foi antecipado na prova equivalente. Intenção/ACK privados registrados. Nenhum deployment cancelado e nenhum gate dispensado.
+
+### Comando exato do Members aprovado — 2026-11-29T15:45:22.009Z
+
+O comando exato do Members, sem flags diagnósticas, passou na fonte c4f4f76b0 com o heap canônico de 8 GiB: 46279875909, job 141399390848, conclusão success. Assim os 52 scripts de tipos têm provas dirigidas aprovadas (50 de 2cb60e9ff, Hub corrigido e Members c4); são provas em rodadas distintas e não substituem o CI integral de c4. O workflow 46278048051 continua falhado no registro histórico. Novas revisões das telas e cursos recebidas em 2cb motivam repetição dirigida dos três percursos de arte e dos cinco passos canônicos de conteúdo, sempre nos runners.
+
+### Fluxos e conteúdos da fonte atual aprovados — 2026-11-29T15:48:51.866Z
+
+Fonte c4f4f76b0: 46280070776 (job 141400003561) aprovou novamente os três percursos reais Pinta/Molda → Studio após o full review das telas. 46280150461 (job 141400255919) aprovou os cinco passos de cursos copiados exatamente do CI: manifestos, falas ElevenLabs --check, roteiros, testes/guardas e tutoriais. Mesmos preparos de navegador/mídia e asserções. São provas dirigidas em fixtures/arquivos versionados; não são aceite do aplicativo publicado. Nenhuma aula importada/publicada, nenhum curso/progresso real alterado. CI canônico 46279748756 segue obrigatório.
+
+### Conflito de posição na fixture real — 2026-11-29T16:28:31.033Z
+
+O CI 46279748756 encerrou com 12 grupos paralelos aprovados e uma falha no DB Members: a fixture acrescentada pelo Molda ocupa sort_order=3, mas o caso de herança do responsável ainda tentava criar outro bloco ativo na mesma posição. Erro real 23505 em lesson_blocks_lesson_sort_order_uq, antes de executar a restauração. A prova DB antecipada passara porque o banco compartilhado nem sempre tinha esse índice naquele ponto; a ordem dos arquivos não é contrato. Correção ba43f5c79 muda o bloco adicional para posição 5 e reproduz na própria preparação o índice parcial real da migration 0081 (archived_at is null), com a coluna nullable correspondente. Sem alteração no serviço, migration, banco remoto ou asserções. Workflow dirigido de vermelho/verde e sequência DB inteira usa PostgreSQL descartável no GitHub; nova CI canônica obrigatória. Candidata de produção 4ee6245d5 continua 13/13 e desligada; nenhuma publicação de staging/produção pela LG07.

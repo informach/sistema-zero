@@ -1,7 +1,7 @@
 'use client'
 
 import { Cloud, CloudOff, CloudUpload, RefreshCw, TriangleAlert } from 'lucide-react'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type {
   LessonDraftChannel,
   LessonDraftCloud,
@@ -9,6 +9,7 @@ import type {
   LessonDraftState,
   LessonDraftTool,
 } from '../lib/lesson-draft-cloud'
+import { type EstadoDoSelo, SeloDeSalvarDaFaixa } from './estados/estados-da-faixa'
 import { useLessonCopy } from './lesson-copy-context'
 
 const subscribeNothing = () => () => {}
@@ -70,7 +71,8 @@ export function useLessonDraftState(
         prev &&
         prev.status === next.status &&
         prev.message === next.message &&
-        Boolean(prev.outdated) === Boolean(next.outdated)
+        Boolean(prev.outdated) === Boolean(next.outdated) &&
+        Boolean(prev.migrating) === Boolean(next.migrating)
           ? prev
           : next,
       )
@@ -82,32 +84,86 @@ export function useLessonDraftState(
 }
 
 /**
+ * Guardar de novo o rascunho deste bloco (o "Tentar de novo" do selo da Faísca, 16/12/2026): salva
+ * os editores da aula pelo coordenador e espera a conta confirmar ESTE bloco. A falha volta para o
+ * estado do bloco (o selo mostra de novo); aqui ela só é engolida.
+ */
+export function useLessonDraftRetry(
+  cloud: LessonDraftCloud | null | undefined,
+  lessonId: string,
+  blockId: string,
+): (() => Promise<void>) | undefined {
+  const retry = useCallback(async () => {
+    await cloud
+      ?.withSavedDrafts(lessonId, async () => undefined, { confirm: [blockId] })
+      .catch(() => undefined)
+  }, [cloud, lessonId, blockId])
+  return cloud ? retry : undefined
+}
+
+function estadoDoSelo(state: LessonDraftState): EstadoDoSelo {
+  if (state.outdated) return 'atualizar'
+  if (state.migrating || state.status === 'offline') return 'aqui'
+  if (state.status === 'saving') return 'guardando'
+  if (state.status === 'saved') return 'guardado'
+  return 'nao-guardou'
+}
+
+/**
  * `onReload`: a versão da conta é de um editor mais novo que esta página. O bloco guarda o que está
  * na tela e recarrega; a página nova junta as duas versões (abre a mais nova, a outra fica guardada).
  */
 export function LessonDraftStatus({
   state,
   onReload,
+  tool,
+  onRetry,
 }: {
   state: LessonDraftState | null
+  onReload?: () => Promise<void> | void
+  /** De quem é o bloco: a peça da faixa diz o que continua na tela. */
+  tool?: LessonDraftTool
+  /** Guardar de novo (`useLessonDraftRetry`): só a peça da faixa oferece. */
+  onRetry?: () => Promise<void> | void
+}) {
+  if (!state || state.status === 'idle' || state.status === 'unsupported') return null
+  return (
+    <SeloDeSalvarDaFaixa
+      estado={estadoDoSelo(state)}
+      ferramenta={tool}
+      tentarDeNovo={onRetry}
+      atualizar={onReload}
+      padrao={<PilulaDoRascunho state={state} onReload={onReload} />}
+    />
+  )
+}
+
+/** A pílula de sempre (as outras faixas, o Família, o Escola). */
+function PilulaDoRascunho({
+  state,
+  onReload,
+}: {
+  state: LessonDraftState
   onReload?: () => Promise<void> | void
 }) {
   const { rascunho } = useLessonCopy()
   const [recarregando, setRecarregando] = useState(false)
-  if (!state || state.status === 'idle' || state.status === 'unsupported') return null
   const vista = state.outdated
     ? { Icone: TriangleAlert, texto: rascunho.paginaDesatualizada, tom: 'aviso' }
-    : state.status === 'saving'
-      ? { Icone: CloudUpload, texto: rascunho.guardando, tom: 'neutro' }
-      : state.status === 'saved'
-        ? { Icone: Cloud, texto: rascunho.guardado, tom: 'ok' }
-        : state.status === 'offline'
-          ? { Icone: CloudOff, texto: rascunho.offline, tom: 'aviso' }
-          : { Icone: TriangleAlert, texto: state.message ?? rascunho.erro, tom: 'aviso' }
+    : // Virada, lote V6: a pausa da virada; o trabalho espera neste aparelho, sem erro.
+      state.migrating
+      ? { Icone: Cloud, texto: rascunho.migrando, tom: 'neutro' }
+      : state.status === 'saving'
+        ? { Icone: CloudUpload, texto: rascunho.guardando, tom: 'neutro' }
+        : state.status === 'saved'
+          ? { Icone: Cloud, texto: rascunho.guardado, tom: 'ok' }
+          : state.status === 'offline'
+            ? { Icone: CloudOff, texto: rascunho.offline, tom: 'aviso' }
+            : { Icone: TriangleAlert, texto: state.message ?? rascunho.erro, tom: 'aviso' }
   return (
     <span
       className="sz-lesson-draft-status inline-flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
-      data-state={state.outdated ? 'outdated' : state.status}
+      data-state={state.outdated ? 'outdated' : state.migrating ? 'migrating' : state.status}
       data-tom={vista.tom}
       // Só o que muda de verdade é anunciado: "guardando ↔ guardado" a cada autosave seria ruído.
       role={vista.tom === 'aviso' ? 'status' : undefined}

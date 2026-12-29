@@ -40,6 +40,7 @@ import { ModuleAnimationUploader } from '@/components/media/module-animation-upl
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { isLiveCourse } from '@/lib/course-modality'
+import type { CourseTab } from '@/lib/course-tabs'
 import { COMMUNITY_NAMES } from '@/lib/platform'
 import { slugify } from '@/lib/slug'
 import {
@@ -49,10 +50,11 @@ import {
 } from '@/lib/submission-counts'
 import type { CourseTreeView, LessonView, ModuleView } from '@/lib/types'
 import { CourseFormDialog } from '../course-form-dialog'
+import { CourseBandPanel } from './course-band-panel'
 import { CourseBenefitsPanel } from './course-benefits-panel'
+import { CourseHealthPanel } from './course-health-panel'
+import { CourseSkillsPanel } from './course-skills-panel'
 import { CourseSubmissionsPanel } from './course-submissions-client'
-
-type CourseTab = 'estrutura' | 'projetos' | 'beneficios'
 
 type Tree = CourseTreeView
 type TreeModule = Tree['modules'][number]
@@ -60,16 +62,21 @@ type TreeModule = Tree['modules'][number]
 export function CourseEditorClient({
   courseId,
   currentRole,
+  initialTab = 'estrutura',
 }: {
   courseId: string
   currentRole: string
+  /** A aba aberta ao chegar (`?aba=saude` abre direto a Saúde do curso). */
+  initialTab?: CourseTab
 }) {
   const canWrite = currentRole === 'superadmin' || currentRole === 'admin'
 
   // Aba do curso: "Estrutura" (árvore de módulos/aulas) × "Entregas" (entregas do
   // Estúdio de todas as aulas, centralizadas). Estado local — a sub-rota de aula
   // vive fora deste componente, então não dá p/ usar layout com abas por rota.
-  const [tab, setTab] = useState<CourseTab>('estrutura')
+  const [tab, setTab] = useState<CourseTab>(
+    initialTab === 'beneficios' && !canWrite ? 'estrutura' : initialTab,
+  )
 
   const [tree, setTree] = useState<Tree | null>(null)
   const [loading, setLoading] = useState(true)
@@ -364,12 +371,17 @@ export function CourseEditorClient({
         <div
           role="group"
           aria-label="O que mostrar do curso"
-          className="flex items-center gap-1 border-b border-border"
+          className="flex flex-wrap items-center gap-1 border-b border-border"
         >
           {(
             [
               ['estrutura', 'Estrutura'],
+              // Trilhas por faixa (U4): a faixa, a área, a BNCC do curso e as competências.
+              ['faixa', 'Faixa e marcações'],
               ['projetos', 'Projetos'],
+              // Lote 11 da melhoria do admin: as habilidades e a saúde do curso, sem sair dele.
+              ['habilidades', 'Habilidades'],
+              ['saude', 'Saúde'],
               ...(canWrite ? [['beneficios', 'Benefícios'] as const] : []),
             ] as const
           ).map(([key, label]) => (
@@ -391,7 +403,33 @@ export function CourseEditorClient({
         </div>
       )}
 
-      {notFound ? null : tab === 'beneficios' ? (
+      {notFound ? null : tab === 'saude' ? (
+        <CourseHealthPanel courseId={courseId} />
+      ) : tab === 'faixa' ? (
+        tree ? (
+          <CourseBandPanel courseId={courseId} audience={tree.audience} canWrite={canWrite} />
+        ) : loading ? (
+          <Card className="py-10 text-center text-muted-foreground">
+            <Spinner className="mx-auto" />
+          </Card>
+        ) : (
+          <Card>
+            <LoadError what="o curso" onRetry={() => void load()} />
+          </Card>
+        )
+      ) : tab === 'habilidades' ? (
+        loading ? (
+          <Card className="py-10 text-center text-muted-foreground">
+            <Spinner className="mx-auto" />
+          </Card>
+        ) : tree ? (
+          <CourseSkillsPanel courseId={courseId} audience={tree.audience} />
+        ) : (
+          <Card>
+            <LoadError what="o curso" onRetry={() => void load()} />
+          </Card>
+        )
+      ) : tab === 'beneficios' ? (
         tree ? (
           <CourseBenefitsPanel courseSlug={tree.slug} audience={tree.audience} />
         ) : null
@@ -614,7 +652,7 @@ function SortableModuleItem({
 
   return (
     <Card ref={setNodeRef} style={style} className="p-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-1">
           {canWrite ? (
             <button
@@ -720,7 +758,7 @@ function SortableLessonItem({
     <div
       ref={setNodeRef}
       style={style}
-      className="flex items-center justify-between gap-3 bg-background py-2"
+      className="flex flex-col items-stretch gap-2 bg-background py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
     >
       <div className="flex min-w-0 items-center gap-2">
         {canWrite ? (
@@ -734,9 +772,9 @@ function SortableLessonItem({
             <GripVertical className="size-4" />
           </button>
         ) : null}
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="truncate text-sm font-medium">{lesson.title}</span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="min-w-0 break-words text-sm font-medium">{lesson.title}</span>
             <Badge variant={lesson.isPublished ? 'success' : 'muted'}>
               {lesson.isPublished ? 'Publicada' : 'Rascunho'}
             </Badge>
@@ -747,7 +785,7 @@ function SortableLessonItem({
           </div>
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center justify-end gap-1">
         <Link
           href={`/admin/membros/cursos/${courseId}/aulas/${lesson.id}`}
           className={buttonVariants({ variant: 'ghost', size: 'sm' })}

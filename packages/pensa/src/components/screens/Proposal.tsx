@@ -66,7 +66,7 @@ export function Proposal({
       <ScreenHeader
         titleAs="strong"
         title={view.project.name}
-        back={{ label: 'Voltar aos meus jogos', onClick: onLater }}
+        back={{ label: 'Voltar para Meus planos de jogos', onClick: onLater }}
         actions={<ZeroTrail stage="e" />}
       />
       <div className="pz-column pz-column--1240">

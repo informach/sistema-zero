@@ -1,0 +1,142 @@
+{
+  "base": "ab853666443b94e5babd2d25d59485d55c33e698",
+  "scope": "additive private producer only; never native consumers cut",
+  "files": [
+    {
+      "path": "packages/core/src/learning-identity/delivery-actor.ts",
+      "sha256": "3c62b9697ed9002b876353857c116850ef754f35bafbc1b5c16b33f2a828e5f7"
+    },
+    {
+      "path": "packages/core/src/learning-identity/current-actor.ts",
+      "sha256": "9cd3c10373005c8c7a94c68489f6b228c06e8ec26ab46496d7902abbd472a355"
+    },
+    {
+      "path": "packages/core/src/hub-access/index.ts",
+      "sha256": "5f86db94b38531c49f11a640eeb4e3b0c72ae83e576c75254b437d710823acb7"
+    },
+    {
+      "path": "packages/core/tests/hub-access.test.ts",
+      "sha256": "0dc416fa6d170189173eaf996f156a2949a2521fab870a0c1ded139c93d6668f"
+    },
+    {
+      "path": "packages/hub/src/domain/identity/hub-actor-identity.ts",
+      "sha256": "3e27d57f665506ce54db3c090081adb933fdedf64a58c61ce810e5ddda554ab3"
+    },
+    {
+      "path": "packages/hub/src/domain/ports/hub-actor-identity-source.port.ts",
+      "sha256": "75e0341272dbc711107b1d841b5405ef06667c7b69e605accbabe9c70de72173"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/gateways/hub-actor-identity-http.gateway.ts",
+      "sha256": "b076c4aa2de9268cb835ddee2dbe80b3eb3dde4fd8f8333429e89a4bae86fabe"
+    },
+    {
+      "path": "packages/hub/src/domain/ports/hub-access-source.port.ts",
+      "sha256": "f2f0e9b126e46c0d9297ea8a23ddece442da87dfde4c831ee97d76e87c8eb283"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/gateways/hub-access-http.gateway.ts",
+      "sha256": "4c36fae7043a55c4f8d3fa175a7fa1fb151bc671835252caf27421d885e68686"
+    },
+    {
+      "path": "packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts",
+      "sha256": "64e70eabb4abdd88f77518639f28faabbe36a7d78f1ebe26044e2a90784b023e"
+    },
+    {
+      "path": "packages/members/src/domain/learning/learning-identity.errors.ts",
+      "sha256": "85eb3dcab3741e71bdda3e887f898070ca5d7abbb80acb82d624694970df99ac"
+    },
+    {
+      "path": "packages/members/src/domain/ports/current-learning-actor-authority.port.ts",
+      "sha256": "ec451311ea633511d9ec2c1f30a120425b37c046e108416ee502b24a38fe139d"
+    },
+    {
+      "path": "packages/members/src/application/access-check/hub-access-check.service.ts",
+      "sha256": "179e63292ade2f53eeb2e9e4f8cedbc051cbc580fbf88dac933b3a8c919b2219"
+    },
+    {
+      "path": "packages/members/src/application/access-check/hub-access-read.port.ts",
+      "sha256": "b2fe57bb5fec68ef9d70bea5464ac939105bdd302c01bdf5ba5d758bbfe55788"
+    },
+    {
+      "path": "packages/members/src/application/access-check/access-check.service.ts",
+      "sha256": "c76e7ae394e81d661245a35ab17c3d603afabd116b041a38698c6018e64ab1c7"
+    },
+    {
+      "path": "packages/members/src/infrastructure/gateways/current-learning-actor-http.gateway.ts",
+      "sha256": "9a2fa97e0fe20ef15f73b5d329a616c7a028d8123159e14f6ea62bcb1ee43d3a"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/hub-access.reader.ts",
+      "sha256": "149f1dd6c909f200950a789abd4efac03ff95baf48d7eb50f4c64e18e2e41caf"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/entitlement.repository.ts",
+      "sha256": "5702073da07c0b5bd3feab80a0377d02ac9364b8a8760773629581db7b49ede0"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/parent-controls.repository.ts",
+      "sha256": "dfef0aaa71f07685773d73f5b3bbb0149d630581eb89194abfa1cb2ee934f7e0"
+    },
+    {
+      "path": "packages/members/src/interfaces/http/routes/hub-access-check.routes.ts",
+      "sha256": "a9730cc9f860fb6a671f6d5e22744f38ec76d62988246b3f9d7718ccefe62ef0"
+    },
+    {
+      "path": "packages/members/src/hub-access-check.composition.ts",
+      "sha256": "1e34bae6117b2bf629d001cc21c056df319b543bb18e7dad4409481ad264bdc3"
+    },
+    {
+      "path": "packages/members/tests/hub-access-check-routes.test.ts",
+      "sha256": "df13b99e0c23832e956b470a52b85640c242f5e5e997f9bb16dc23a551be4199"
+    },
+    {
+      "path": "packages/members/tests/unit/review-current-actor-private-custody.test.ts",
+      "sha256": "9559a797997a2b0243c7682227a57027e9fa014154fdb16c60e61628a8ac3669"
+    },
+    {
+      "path": "packages/members/tests/unit/review-current-actor-redirect.test.ts",
+      "sha256": "443d3f69e3b91973f982e1421d36751a1be9c163fff3e1884f27c4af826b9d28"
+    },
+    {
+      "path": "packages/auth/tests/proposta/p1-02-hub-access.test.ts",
+      "sha256": "f23d8e453535311c6a6885ea280ca2d5e4d37e94b0bf85bec4ab8bf038431295"
+    },
+    {
+      "path": "packages/core/src/learning-identity/index.ts",
+      "sha256": "92a8d1acfca5ca19d210b0d554b7db6e0df27acef9c5bc1fd6919b9a5dd1f49f"
+    },
+    {
+      "path": "packages/core/package.json",
+      "sha256": "780babff15c4527d08774366b03f6291ebc5384b3f8cba9a8c28df201f1ac53b"
+    },
+    {
+      "path": "packages/members/src/interfaces/http/server.ts",
+      "sha256": "d8b4937982dc6ecc9f5a4fb8c79b4235352aa0b2c0c80c3f93e25c916cdb41ec"
+    },
+    {
+      "path": "packages/members/src/composition-root.ts",
+      "sha256": "39200ae8768f9ebf4d77a1b526a15ce4d35d5d3732ee0043973611c3addb9150"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "02ab62a66af004aa5b987bb767cb2090ebaf21bc7380616f437c649a2d676e8c"
+    },
+    {
+      "path": ".github/workflows/familias-escolas-sql.yml",
+      "sha256": "0374e2031b06751f32e17b90954e321846bdf4896438ef09cca71ad955be0e9e"
+    },
+    {
+      "path": "docs/implantacao/fase-1/acesso-qualificado-hub.md",
+      "sha256": "43f1f48ed4812612521ac88be8afc552d004bf74a0df5b68fe99888b79c3e545"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-autoridade-compartilhada-e-acesso-hub.md",
+      "sha256": "46d95136f687771292c2ac93695a443156dc9ab18fa33dceddc83a5e915696a8"
+    },
+    {
+      "path": "docs/implantacao/fase-1/coordenacao-frentes.md",
+      "sha256": "0f33aca663d9cacb7803797f90805c4ea393bb6f168fe68a91527ca88d48ddb9"
+    }
+  ]
+}

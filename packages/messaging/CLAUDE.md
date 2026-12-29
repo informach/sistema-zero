@@ -1,5 +1,79 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Aviso de pausa e cancelamento da renovação da família (16/12/2026, Mesa da família, lote 6)
+
+`scripts/family-subscription-notice-templates.ts` → `family-subscription-paused` (`nome`, `quem`,
+`data`, `dias`, `link`) e `family-subscription-canceled` (`nome`, `quem`, `data`, `link`), só
+e-mail, consumer `payments`, compostos no `seed-templates.ts`. Vão a cada adulto atual da família
+depois que a pausa ou o cancelamento foi aceito; `quem` chega "Você" ou o primeiro nome de quem
+pediu, `data` é o fim do período pago. Idempotência `<modelo>:<assinatura>:<conta>`. Rodar o seed
+antes de ligar os avisos no Payments. Teste: `tests/unit/family-subscription-notice-templates.test.ts`.
+
+## Aviso do fim do plano de 12 meses (proposta Família, 04/12/2026)
+
+`scripts/family-annual-renewal-templates.ts` → `family-annual-renewal-notice` (só e-mail, consumer
+`funnel`, variáveis `nome`, `dias`, `data`, `link`), composto no `seed-templates.ts`. A copy diz a
+data do fim, que a renovação não é automática e exige novo aceite de 12 meses, que nenhuma cobrança
+acontece sem essa confirmação e a continuidade 30/90 dos trabalhos iniciados. Rodar o seed antes de
+ligar a assinatura familiar. Teste: `tests/unit/family-annual-renewal-templates.test.ts`.
+
+## Lembrete da pausa mensal (proposta Família, 04/12/2026)
+
+`scripts/family-pause-templates.ts` → `family-pause-reminder` (só e-mail, consumer `payments`,
+variáveis `nome`, `dias`, `link`), composto no `seed-templates.ts`. A copy diz que a assinatura não
+foi renovada, que nenhuma cobrança acontece sem nova contratação e que o histórico fica preservado;
+nunca promete reativação. Rodar o seed antes de ligar a assinatura familiar. Teste:
+`tests/unit/family-pause-templates.test.ts`. O seed restrito da regularização
+(`scripts/recovery-template-seed.ts`) passou a esperar os DOZE modelos (Kids, adulto e família).
+
+## Avisos da regularização da assinatura familiar (proposta Família, 04/12/2026)
+
+`scripts/subscription-recovery-templates.ts` ganhou `recovery-family-{initial,reminder,recovered,
+canceled}` (mesmas variáveis dos outros: `nome`, `produto`, `valor`, `dias`, `prazo`, `link`). A
+copy diz que o acesso da família continua na carência e que nenhuma tentativa de pagamento acontece
+sem confirmação; não diz "não amplia o período de acesso já pago" (a família tem a carência). O
+Payments escolhe a chave pela política do caso. Rodar o seed dos modelos no ambiente antes de ligar
+a assinatura familiar. Teste: `tests/unit/subscription-recovery-templates.test.ts`.
+
+O seed restrito `scripts/recovery-template-seed.ts` exige exatamente os doze modelos
+Kids/adult/family × initial/reminder/recovered/canceled. O catálogo inteiro é validado antes
+de escrever: faltas, duplicatas, canal diferente de email e chaves recovery desconhecidas são
+recusados. Campos de modelos alheios e desativações intencionais são preservados. A prova
+PostgreSQL em `tests/db/recovery-template-seed.test.ts` cobre também preview/replay/aposentadoria
+explícita do legado; não substituir a lista fechada por uma contagem derivada do catálogo recebido.
+
+## Conta e Planos (29/11/2026, Famílias e Escolas, lote 15)
+
+Dois e-mails (só e-mail), pelo `templates:seed` do deploy; copy da seção 9.5 de
+`docs/familias-e-escolas/contratos/lote-15-planos.md`:
+- `plan-change-ready` (consumer `funnel`, ciclo `plan-change-cycle`): a troca guardada está
+  pronta. Variáveis `nome`, `plano` (o nome do plano novo), `data` (o fim do período pago, já
+  formatado; vai no pré-cabeçalho, "Seu plano foi pago até {{data}}") e `link` (a tela Planos do
+  Kids). Idempotência `plan-change-ready:<troca>:1|2` (o primeiro e o lembrete 2 dias depois).
+- `code-plan-ended` (consumer `members`, `SendAccessEndedMessagesService`): o plano pelo código
+  terminou. Variáveis `nome` e `link` (a tela Planos do Kids).
+Nenhum valor em reais na copy (os preços vêm do catálogo). Seed DEPOIS do deploy do members e do
+funil. Teste: `tests/plans-copy.test.ts` (contrato, canal, textos, Light Copy na fonte).
+
+## Convite para a equipe de uma instituição (28/11/2026, Famílias e Escolas, lote 11)
+
+⚠️ **Parado desde 03/12/2026 (proposta Família):** a página `/convite/instituicao` e as telas de
+instituição do Admin saíram, então nada no produto envia este e-mail hoje. O modelo fica porque o
+serviço `institutions` fica parado como base do futuro Sistema Zero Escola; quando o Escola existir,
+o link muda para a área dele.
+`institutions-staff-invite` (só e-mail), enviado pelo serviço `institutions` (consumer HMAC
+`institutions`, que na borda só alcança o `messaging-send` e as rotas de vínculo do auth) ao
+convidar e ao reenviar. Variáveis (contrato em `docs/familias-e-escolas/contratos/lote-11-api.md`):
+`instituicao` (nome), `papel` (rótulo do core: Gestão, Coordenação, Professor, Profissional) e
+`link` (`<COMMUNITY_URL>/convite/instituicao?token=`). O texto diz quem convidou, o que a pessoa
+vai fazer, que entra com a conta que já tem ou cria uma com o mesmo e-mail e o prazo de 14 dias;
+sem artigo antes do nome da instituição ("Colégio" e "Escola" pedem artigos diferentes).
+Idempotência `institutions-staff-invite:<convite>:<16 hex do hash do token>` (uma por token: o
+reenvio sai de novo). Entra pelo `templates:seed` do deploy; enquanto o seed não roda, o serviço
+recebe 404 `TEMPLATE_NOT_FOUND` e responde `emailSent: false` (o convite fica criado e dá para
+reenviar). Testes: `tests/institutions-copy.test.ts` (aqui) e
+`packages/institutions/tests/unit/message-templates-contract.test.ts` (lá).
+
 ## Delegação da equipe pelo auth (15/10/2026)
 
 `POST /messaging/staff/send` e `/status` recebem ator validado exclusivamente do consumer HMAC auth, com token interno obrigatório inclusive em desenvolvimento. AUTH_CONSUMER_ID deve coincidir com auth (gateway reserva auth). Mensagens usam consumerId staff:UUID para isolar recibos por usuário. A mesma intenção com payload diferente retorna IDEMPOTENCY_CONFLICT/409; a comparação vale também para consumidores S2S existentes e para a corrida da unique. Nenhuma alteração no transporte SendGrid/Evolution ou nas políticas do worker. O TUI jamais recebe segredo interno. Testes em staff-routes.test.ts e send-message.test.ts.
@@ -59,7 +133,7 @@ Porta **3006**. Schema Postgres próprio **`messaging`**.
    renewal-reminder:<entitlementId>:<expiresOn>`). ⚠️ **É e-mail só** (o members NÃO carrega
    telefone — `AccountIdentity` = `{id,email,firstName}` por decisão de privacidade); NÃO existe
    template/braço whatsapp deste. Para mandar por WhatsApp um dia, precisaria expor o telefone no auth→members;
-   `recovery-{kids|adult}-{initial|reminder|recovered|canceled}` (e-mail): oito
+   `recovery-{kids|adult|family}-{initial|reminder|recovered|canceled}` (e-mail): doze
    modelos de regularização solicitados pelo Payments. O envio antigo
    `subscription-charge-failed` foi retirado do Funil; suas linhas históricas
    podem ser desativadas pelo seed restrito, sem apagar mensagens anteriores.
@@ -157,7 +231,7 @@ tests/    unit/ (render, pacing, message, send-worker, sendgrid-webhook) · inte
 | `bun run typecheck` | `tsc --noEmit` |
 | `bun test` | testes (**sandbox off** — gotcha do monorepo) |
 | `bun run db:generate` / `db:migrate` | migrations (Drizzle; cria o schema `messaging`) |
-| `bun run templates:seed` | **UPSERT** dos templates padrão: `welcome` (e-mail + whatsapp), `new-access` (e-mail + whatsapp — comprador recorrente; `{{nome}}/{{link}}` p/ `/cursos`, sem token), `challenge-*` (confirmação, ativação, progresso e vencimento do Desafio; contratos na Decisão 3), `password-reset` (e-mail), `otp` (e-mail + whatsapp — `{{codigo}}`), `nfse-emitida` (e-mail — `{{nome}}/{{produto}}/{{valor}}/{{chave}}`, NFS-e anexada em PDF via anexos por URL), `weekly-report` (e-mail — report semanal dos pais, `{{nome}}/{{criancas}}/{{semana}}/{{resumo}}/{{link}}`), `marketing-reminder` (whatsapp — lembrete de publicação manual, `{{titulo}}/{{formato}}/{{horario}}/{{link}}`), `renewal-reminder` (**e-mail SÓ** — plano anual à vista vencendo, `{{nome}}/{{produto}}/{{data}}/{{link}}`; o members não tem telefone, ver Decisões §3) `recovery-{kids|adult}-{initial|reminder|recovered|canceled}` (oito e-mails coordenados pelo Payments), os três `referrals-*` (e-mail) e `helpdesk-reply` (e-mail — aviso de que a equipe respondeu um chamado aberto no PORTAL da Ajuda, enviado pelo helpdesk como consumer HMAC `helpdesk`; `{{saudacao}}/{{assunto}}/{{link}}`, SÓ o link, nunca o texto da resposta). É a fonte da verdade versionada do conteúdo — key existente tem subject/body/variables/name ATUALIZADOS (`active` preservado). E-mails têm layout HTML da marca (tabelas + CSS inline) com **logos EMBUTIDAS** (attachment inline + `cid:`, padrão do comunidade-sistema-zero — a imagem viaja DENTRO do e-mail; sem hospedagem externa/proxy/R2; PNGs PURAS em `assets/logo-sistema-zero-{light,dark}.png`, injetadas no gateway pelo composition-root, anexadas só quando o HTML referencia o `cid:`) e **dark mode** via `@media (prefers-color-scheme: dark)` com o tema dark do community + swap da logo (Apple Mail/Samsung/Outlook iOS; o Gmail que inverte à força mantém a logo de tinta escura — limitação aceita). ⚠️ NUNCA apague asset remoto referenciado por e-mail JÁ ENVIADO (aprendido na marra) |
+| `bun run templates:seed` | **UPSERT** dos templates padrão: `welcome` (e-mail + whatsapp), `new-access` (e-mail + whatsapp — comprador recorrente; `{{nome}}/{{link}}` p/ `/cursos`, sem token), `challenge-*` (confirmação, ativação, progresso e vencimento do Desafio; contratos na Decisão 3), `password-reset` (e-mail), `otp` (e-mail + whatsapp — `{{codigo}}`), `nfse-emitida` (e-mail — `{{nome}}/{{produto}}/{{valor}}/{{chave}}`, NFS-e anexada em PDF via anexos por URL), `weekly-report` (e-mail — report semanal dos pais, `{{nome}}/{{criancas}}/{{semana}}/{{resumo}}/{{link}}`), `marketing-reminder` (whatsapp — lembrete de publicação manual, `{{titulo}}/{{formato}}/{{horario}}/{{link}}`), `renewal-reminder` (**e-mail SÓ** — plano anual à vista vencendo, `{{nome}}/{{produto}}/{{data}}/{{link}}`; o members não tem telefone, ver Decisões §3) `recovery-{kids|adult|family}-{initial|reminder|recovered|canceled}` (doze e-mails coordenados pelo Payments), os três `referrals-*` (e-mail) e `helpdesk-reply` (e-mail — aviso de que a equipe respondeu um chamado aberto no PORTAL da Ajuda, enviado pelo helpdesk como consumer HMAC `helpdesk`; `{{saudacao}}/{{assunto}}/{{link}}`, SÓ o link, nunca o texto da resposta). É a fonte da verdade versionada do conteúdo — key existente tem subject/body/variables/name ATUALIZADOS (`active` preservado). E-mails têm layout HTML da marca (tabelas + CSS inline) com **logos EMBUTIDAS** (attachment inline + `cid:`, padrão do comunidade-sistema-zero — a imagem viaja DENTRO do e-mail; sem hospedagem externa/proxy/R2; PNGs PURAS em `assets/logo-sistema-zero-{light,dark}.png`, injetadas no gateway pelo composition-root, anexadas só quando o HTML referencia o `cid:`) e **dark mode** via `@media (prefers-color-scheme: dark)` com o tema dark do community + swap da logo (Apple Mail/Samsung/Outlook iOS; o Gmail que inverte à força mantém a logo de tinta escura — limitação aceita). ⚠️ NUNCA apague asset remoto referenciado por e-mail JÁ ENVIADO (aprendido na marra) |
 | `bun run evolution:create-instance <name> <phone>` | cria instância na Evolution (QR) + registra no banco |
 | `bun run webhooks:register <name> <url>` | aponta o webhook da instância p/ o nosso endpoint |
 | `bun run send:test <email\|whatsapp> <templateKey> <contato>` | dispara um envio de teste |
@@ -321,7 +395,7 @@ escalonados (cada lane com seu próprio `next_available_at`).
   chaves de idempotência POR tipo+canal — `welcome-`/`new-access-<leadId>` + `-wa-`; o funil prefixa
   o DDI 55 no telefone BR). O `welcome` leva o link de **definir senha**
   (o `auth` emite o token via `POST /auth/internal/password-tokens`;
-  link aponta p/ o app `@sistemazero/community` `/redefinir-senha?token=...`). O `auth` também envia
+  link aponta p/ o app `@sistemazero/familia` `/redefinir-senha?token=...`). O `auth` também envia
   o `password-reset` (reset por link) e o **`otp`** (login passwordless + recuperação de senha por
   código — variáveis `nome`/`codigo`). Tudo chega aqui via gateway (HMAC consumers
   `funnel`/`auth` + `x-internal-token`). **Falta p/ e-mails saírem de fato:** `SENDGRID_API_KEY`
@@ -441,3 +515,49 @@ pessoa (sem criança, responsável ou Área dos pais), pelo `templates:seed` do 
 com UTM. Enquanto o seed não roda, o funil cai em `welcome`/`new-access` (404 `TEMPLATE_NOT_FOUND`); o
 members não tem reserva e o envio falha e é tentado de novo no ciclo seguinte. Teste:
 `tests/challenge-adult-copy.test.ts` (contrato, canais, botões, segunda pessoa e Light Copy na fonte).
+
+
+## Aceitação privada do relatório parental (P1-02, 03/12/2026)
+
+Unidade preparada: `AcceptParentReportService`, porta de autoridade de finalidade fixa e
+`DrizzleMessageRepository.createQualifiedWeekly/findQualifiedWeekly`. A integração do produtor
+Members/Auth, Gateway e cron é um gate separado; dublê não qualifica a fonte real.
+
+`POST /messaging/parent-reports/accept` recebe ParentReportAcceptRequest do Core e retorna202
+recibo `accepted` (não sent/delivered). `POST /messaging/parent-reports/status` recebe locator
+`{guardian:{accountId,generationCreatedAt},weekKey}`. Exige token interno e consumer members;
+recusa Authorization, x-auth-*, query e aliases com barra. Cache privado/no-store é restrito aos
+paths canônicos. O aceite admite1MiB (Core constante compartilhada), sem mudar64KiB genérico.
+
+Chave lógica é por responsável+geração UTC6+semanaSP. Primeiro aceite vence; payload/escopo
+conflitante retorna409. Status not_found não prova ausência de outro POST em voo: outro candidato
+atualmente qualificado pode disputar o primeiro aceite, mas somente um Message/outbox é gravado;
+409 deve consultar o vencedor pelo locator, sem atribuí-lo ao hash do perdedor. Semana encerrada
+retorna410 sem abrir admissão antiga; histórico não retido não permite reenviar. Não há ledger
+perpétuo. Generic send só admite replay factual de weekly-report existente; novo envio exige a
+borda qualificada, inclusive tombstone genérico novo não contorna a política.
+
+Messaging0004 adiciona somente JSONB nullable `messages.parent_report_acceptance`, privado,
+sem dados pessoais/texto duplicados no evento ou MessageView. Custom0005 protege contexto/payload
+imutáveis e usa constraint diferida/clock_timestamp para aceite NOVO até o fechamento da TX.
+Update do worker após prazo não repete autoridade. Source RPC é foraTX; original2s e fim de semana
+só estreitam. acceptedAt é expressão DB no INSERT. Message/context/outbox reverte integralmente.
+
+Retenção terminal preserva qualificado até o fim da admissão mesmo com MESSAGES_RETENTION_DAYS=1;
+demais mensagens mantêm política existente. Contexto malformado não vira registro ausente nem é
+expurgado por inferência. Weekly V1 sem contexto é preservado conservadoramente na semana atual,
+sem classificar destinatário/geração como V2.
+
+Provas: `tests/unit/weekly-report-generic.test.ts`, `tests/unit/parent-report-acceptance.test.ts`,
+`tests/integration/parent-report-acceptance.test.ts`, `tests/db/parent-report-acceptance.test.ts`.
+O SQL cria/migra/apaga só GUID messaging_parent_test_*, usa TEST_DATABASE_URL local para servidor
+e falha se MESSAGING_PARENT_REPORT_TEST_REQUIRED=1 sem DSN. Não envia a provedor real.
+
+
+## Aviso de retenção da demo adulta (05/12/2026)
+
+activity-demo-retention usa a fila e a idempotência nativas. POST /intents/status
+é consulta estrita por consumer/intent; não envia nem retenta o provider.
+Members só considera DELIVERED/READ com deliveredAt factual para retenção;
+QUEUED/SENT não autorizam limpeza. Seed dedicado tem prévia e apply, preserva
+template desativado e não envia email. Guia em demonstracoes-adultas.md.

@@ -191,6 +191,19 @@ describe('Mundo 3D — robustez do runtime', () => {
     }
   })
 
+  it('adapta o desenho a quadros lentos sem esperar 120 quadros de física', async () => {
+    const { renderers } = await loadStartedWorld()
+    const renderer = renderers[0]
+    const loop = renderer?.loop
+    if (!renderer || !loop) throw new Error('o Mundo 3D não iniciou')
+    // Uma pausa isolada, como a volta de outra aba, não decide a qualidade.
+    loop(10_000)
+    expect(renderer.pixelRatio).toBe(1)
+    // Com 4 FPS contínuos, o modo leve deve entrar em cerca de quatro segundos.
+    for (let i = 1; i <= 17; i++) loop(10_000 + i * 250)
+    expect(renderer.pixelRatio).toBe(0.75)
+  })
+
   it('restaura resolução e mapa de sombra ao sair do modo desempenho', async () => {
     const { api, renderers } = await loadStartedWorld((world) => world.quality('desempenho'))
     const renderer = renderers[0]

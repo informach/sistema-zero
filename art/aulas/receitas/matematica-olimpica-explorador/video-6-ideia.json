@@ -1,0 +1,636 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 211,
+      "y": 148,
+      "escala": 1.11
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1665,
+      "y": 159,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-quintal",
+      "id": "mapa",
+      "x": 550,
+      "y": 196,
+      "escala": 1,
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bau",
+      "id": "tesouro",
+      "x": 1034,
+      "y": 377,
+      "escala": 0.99,
+      "ate": "Os quadradinhos também"
+    },
+    {
+      "arte": "clube-detetive-saida",
+      "id": "saida",
+      "x": 557,
+      "y": 683,
+      "escala": 1,
+      "de": "de onde ele saiu",
+      "ate": "Os quadradinhos também"
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "ir-0",
+      "x": 670,
+      "y": 728,
+      "escala": 0.59,
+      "de": {
+        "fala": "três quadradinhos",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "ir-1",
+      "x": 830,
+      "y": 728,
+      "escala": 0.59,
+      "de": {
+        "fala": "três quadradinhos",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "ir-2",
+      "x": 990,
+      "y": 728,
+      "escala": 0.59,
+      "de": {
+        "fala": "três quadradinhos",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-subindo-0",
+      "id": "ir-3",
+      "x": 1083,
+      "y": 637,
+      "escala": 0.59,
+      "de": {
+        "fala": "depois dois",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-subindo-0",
+      "id": "ir-4",
+      "x": 1083,
+      "y": 477,
+      "escala": 0.59,
+      "de": {
+        "fala": "depois dois",
+        "offset": 0.43,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pino-dede",
+      "id": "dede-mapa",
+      "x": 588,
+      "y": 680,
+      "escala": 0.19,
+      "ate": "Os quadradinhos também",
+      "mover": [
+        {
+          "em": "um dois três",
+          "x": 748,
+          "y": 680,
+          "duracao": 0.45,
+          "arco": 18
+        },
+        {
+          "em": "dois três para",
+          "x": 908,
+          "y": 680,
+          "duracao": 0.45,
+          "arco": 18
+        },
+        {
+          "em": "três para cima quatro",
+          "x": 1068,
+          "y": 680,
+          "duracao": 0.45,
+          "arco": 18
+        },
+        {
+          "em": "quatro cinco",
+          "x": 1068,
+          "y": 520,
+          "duracao": 0.45,
+          "arco": 18
+        },
+        {
+          "em": "cinco cinco passos",
+          "x": 1068,
+          "y": 360,
+          "duracao": 0.45,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-etapa-1",
+      "id": "passo-0",
+      "x": 814,
+      "y": 681,
+      "escala": 0.6,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-etapa-2",
+      "id": "passo-1",
+      "x": 974,
+      "y": 681,
+      "escala": 0.6,
+      "de": {
+        "fala": "dois três para",
+        "offset": 0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-etapa-3",
+      "id": "passo-2",
+      "x": 1134,
+      "y": 681,
+      "escala": 0.6,
+      "de": {
+        "fala": "três para cima quatro",
+        "offset": 0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-etapa-4",
+      "id": "passo-3",
+      "x": 1134,
+      "y": 521,
+      "escala": 0.6,
+      "de": {
+        "fala": "quatro cinco",
+        "offset": 0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-etapa-5",
+      "id": "passo-4",
+      "x": 1134,
+      "y": 361,
+      "escala": 0.6,
+      "de": {
+        "fala": "cinco cinco passos",
+        "offset": 0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os quadradinhos também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-quarto",
+      "id": "planta",
+      "x": 556,
+      "y": 222,
+      "escala": 1.03,
+      "de": "Os quadradinhos também",
+      "ate": "De volta ao mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-porta",
+      "id": "planta-porta",
+      "x": 561,
+      "y": 616,
+      "escala": 1.02,
+      "de": "a porta",
+      "ate": "De volta ao mapa"
+    },
+    {
+      "arte": "clube-detetive-janela",
+      "id": "planta-janela",
+      "x": 951,
+      "y": 226,
+      "escala": 1.02,
+      "de": "a janela",
+      "ate": "De volta ao mapa"
+    },
+    {
+      "arte": "clube-detetive-cama",
+      "id": "planta-cama",
+      "x": 691,
+      "y": 356,
+      "escala": 1.02,
+      "de": "os móveis",
+      "ate": "De volta ao mapa"
+    },
+    {
+      "arte": "clube-detetive-mesa-alta",
+      "id": "planta-mesa-alta",
+      "x": 821,
+      "y": 356,
+      "escala": 1.02,
+      "de": "os móveis",
+      "ate": "De volta ao mapa"
+    },
+    {
+      "arte": "clube-detetive-quintal",
+      "id": "retorno",
+      "x": 550,
+      "y": 196,
+      "escala": 1,
+      "de": "De volta ao mapa"
+    },
+    {
+      "arte": "clube-detetive-pino-dede",
+      "id": "inicio",
+      "x": 588,
+      "y": 680,
+      "escala": 0.19,
+      "de": "De volta ao mapa"
+    },
+    {
+      "arte": "clube-detetive-bau",
+      "id": "premio",
+      "x": 1034,
+      "y": 377,
+      "escala": 0.99,
+      "de": "De volta ao mapa"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mover",
+      "x": 579,
+      "y": 765,
+      "escala": 1,
+      "de": "De volta ao mapa",
+      "ate": "São cinco passos",
+      "mover": [
+        {
+          "em": {
+            "fala": "três para a direita e dois para cima",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 739,
+          "y": 765,
+          "duracao": 0.7,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três para a direita e dois para cima",
+            "offset": 0.87,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 899,
+          "y": 765,
+          "duracao": 0.7,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três para a direita e dois para cima",
+            "offset": 1.5899999999999999,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1059,
+          "y": 765,
+          "duracao": 0.7,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três para a direita e dois para cima",
+            "offset": 2.31,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1059,
+          "y": 605,
+          "duracao": 0.7,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três para a direita e dois para cima",
+            "offset": 3.03,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1059,
+          "y": 445,
+          "duracao": 0.7,
+          "arco": 0
+        }
+      ],
+      "junto": true,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "repete-0",
+      "x": 670,
+      "y": 728,
+      "escala": 0.59,
+      "de": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "repete-1",
+      "x": 830,
+      "y": 728,
+      "escala": 0.59,
+      "de": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 1.08,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "repete-2",
+      "x": 990,
+      "y": 728,
+      "escala": 0.59,
+      "de": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 1.7999999999999998,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-subindo-0",
+      "id": "repete-3",
+      "x": 1083,
+      "y": 637,
+      "escala": 0.59,
+      "de": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 2.52,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-subindo-0",
+      "id": "repete-4",
+      "x": 1083,
+      "y": 477,
+      "escala": 0.59,
+      "de": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 3.2399999999999998,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-cubos-5",
+      "id": "total",
+      "x": 792,
+      "y": 307,
+      "escala": 1,
+      "de": "São cinco passos"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mapa",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 954,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Do lugar dele",
+      "ate": "Num caminho",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "planta",
+      "plano": "detalhe",
+      "zoom": 1.55,
+      "centroX": 940,
+      "centroY": 472,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Os quadradinhos também",
+      "ate": "De volta ao mapa",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.06,
+      "pose": "apresentar",
+      "segundos": 2.42,
+      "alvo": "tesouro"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Num caminho",
+      "pose": "mao-pare",
+      "segundos": 2.47
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "repete-0",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 1.08,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "repete-1",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 1.7999999999999998,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "repete-2",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 2.52,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "repete-3",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "três para a direita e dois para cima",
+        "offset": 3.2399999999999998,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 0.63,
+      "alvo": "repete-4",
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mapa de quadrados no quintal.",
+      "ilustracao": "mapa"
+    },
+    {
+      "acao": "Dedé avança de vizinho em vizinho.",
+      "ilustracao": "dede-mapa"
+    },
+    {
+      "acao": "Separar o ponto de partida dos cinco passos.",
+      "ilustracao": "saida"
+    },
+    {
+      "acao": "O quarto visto de cima.",
+      "ilustracao": "planta"
+    },
+    {
+      "acao": "Dedé acompanha o caminho com a criança.",
+      "ilustracao": "mover"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "um dois três",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "dois três para",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "três para cima quatro",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "quatro cinco",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "cinco cinco passos",
+        "efeito": "madeira",
+        "volume": 0.11
+      }
+    ]
+  }
+}

@@ -1,9 +1,9 @@
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
+import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { StudioBuilderService } from '../../../application/studio-pro/studio-builder.service'
 import { StudioAiUnavailableError } from '../../../domain/ai-usage/studio-ai.errors'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
 
@@ -11,7 +11,8 @@ export function studioBuilderRoutes(deps: {
   service?: StudioBuilderService
   internalToken?: string
   accessCheck: AccessCheckService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador). */
+  adultTools?: AdultToolGate
 }) {
   return new Elysia({ prefix: '/members/internal/studio-ai' })
     .onTransform(({ headers }) => {
@@ -75,7 +76,11 @@ export function studioBuilderRoutes(deps: {
         if (body.actor.audience === 'adult' && !retainingWork)
           await assertAdultCreativeAccess(deps, body.actor, 'studio', true, true)
         if (!body.actor.privileged && !retainingWork && body.actor.audience !== 'adult') {
-          const access = await deps.accessCheck.execute(body.actor.accountId, ['estudio-completo'])
+          const access = await deps.accessCheck.execute(
+            body.actor.accountId,
+            ['estudio-completo'],
+            body.actor.userId,
+          )
           if (
             !access.grants.includes('estudio-completo') &&
             !access.communities.includes('estudio-completo')

@@ -52,4 +52,17 @@ export interface FulfillmentSpec {
    * default). Inteiro ≥ 1. Congelado no snapshot da matrícula no grant.
    */
   maxProfiles?: number
+  /**
+   * PERFIS EXTRAS (29/11/2026, Famílias e Escolas, lote 13): crianças que esta compra SOMA ao teto
+   * da conta (o perfil extra = 1). Cada matrícula ativa com o campo acrescenta o valor por cima do
+   * MAIOR `maxProfiles`; ela não entra na conta do maior nem no teto do legado. Inteiro ≥ 1.
+   * Congelado no snapshot no grant, como o `maxProfiles`.
+   */
+  extraProfiles?: number
+}
+
+/** As crianças que a matrícula SOMA ao teto (0 = a matrícula não é um perfil extra). */
+export function extraProfilesOf(fulfillment: FulfillmentSpec | null | undefined): number {
+  const value = fulfillment?.extraProfiles
+  return typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : 0
 }

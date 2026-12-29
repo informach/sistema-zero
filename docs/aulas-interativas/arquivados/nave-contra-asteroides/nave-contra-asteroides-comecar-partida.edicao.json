@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "modeloDeProducao": "ElevenLabs v4",
+  "master": "A professora grava toda a fala; a versão adulta conserva o master integral.",
+  "pausaEntrePartes": {
+    "tag": "[long pause]",
+    "alvoDeEdicaoSegundos": 3,
+    "duracaoGarantidaPelaTag": false
+  },
+  "clipes": ["video-estado-do-jogo", "video-teste-inicio", "video-aparencias", "video-entrega"],
+  "intervencoes": [
+    {
+      "id": "video-estado-do-jogo-K1",
+      "clipe": "video-estado-do-jogo",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "regra nova que você montou ganhou um Se jogando, que confere a placa antes de liberar movimento, tiros e novas pedras.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "O jogo pode desenhar a nave mesmo quando ela ainda não pode se mover?",
+      "falaPersonagem": "O jogo pode desenhar a nave mesmo quando ela ainda não pode se mover?",
+      "tags": ["[curious]"]
+    }
+  ]
+}

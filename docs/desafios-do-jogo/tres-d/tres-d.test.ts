@@ -19,7 +19,7 @@ import { DESAFIOS_3D } from './projetos'
 const TRILHA_3D = new Set<string>(
   JSON.parse(
     readFileSync(
-      new URL('../../aulas-interativas/faisca/a-ilha-do-farol/blocos.json', import.meta.url),
+      new URL('../../aulas-interativas/arquivados/a-ilha-do-farol/blocos.json', import.meta.url),
       'utf8',
     ),
   ).blocks,

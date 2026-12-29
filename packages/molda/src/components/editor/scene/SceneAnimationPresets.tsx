@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useEffect, useId, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { SceneAnimationPresetOptions } from '../../../scene/animationPresets'
@@ -263,19 +264,16 @@ export function SceneAnimationPresets({
                 (arms) => motion.tune({ arms }),
               )}
             {has('inPlace') && (
-              <label className="flex min-h-11 items-start gap-2 text-xs">
-                <input
-                  type="checkbox"
-                  name="molda-character-in-place"
-                  className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-                  checked={motion.inPlace}
-                  onChange={(event) => motion.tune({ inPlace: event.target.checked })}
-                />
+              <Caixinha
+                name="molda-character-in-place"
+                checked={motion.inPlace}
+                onChange={(event) => motion.tune({ inPlace: event.target.checked })}
+              >
                 <span>
                   <span className="block font-bold">{motions.inPlace}</span>
                   <span className="text-mld-muted">{motions.inPlaceHint}</span>
                 </span>
-              </label>
+              </Caixinha>
             )}
             <p className="text-xs text-mld-muted">{motions.tuneHint}</p>
             {motion.auto && <p className="text-xs text-mld-muted">{motions.autoRigged}</p>}

@@ -148,7 +148,8 @@ nativeTest(
             // Nada muda no runtime distribuído, nas teclas ou na física do jogo.
             if (scenario.slowFrames) {
               expect(source).toContain('const page = await context.newPage()')
-              expect(source).toContain('await page.keyboard.down(step.key)')
+              const press = 'await pressKey(page, step.key,'
+              expect(source).toContain(press)
               source = source
                 .replace(
                   'const page = await context.newPage()',
@@ -162,10 +163,10 @@ nativeTest(
               const page = await context.newPage()`,
                 )
                 .replace(
-                  'await page.keyboard.down(step.key)',
+                  press,
                   `
               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve())))
-              await page.keyboard.down(step.key)`,
+              $&`,
                 )
             }
             await writeFile(join(dir, 'check-objectives.mjs'), source)

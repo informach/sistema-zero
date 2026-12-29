@@ -8,21 +8,26 @@ const source = (relativePath: string) =>
     ? readStylesheet(resolve(import.meta.dir, '..', relativePath))
     : readFileSync(resolve(import.meta.dir, '..', relativePath), 'utf8')
 
+const outlinePadding =
+  'padding-right: calc(var(--kids-lesson-gutter, 2rem) + var(--lesson-outline-width))'
+
 describe('rodapé da aula entre os menus abertos', () => {
   test('Kids usa a mesma largura do menu e recua somente no desktop', () => {
     const css = source('src/app/globals.css')
-    const sidebar = source('src/components/kids/app-sidebar.tsx')
+    const sidebar = source('src/components/kids/moldura/menu-lateral.tsx')
     const fallback = source('../member-shell/src/components/creator/focus-mode.tsx')
     const layout = source('src/app/(app)/layout.tsx')
 
     expect(layout).toContain('kids-shell-row')
-    expect(sidebar).toContain('w-(--kids-menu-width)')
-    expect(fallback).toContain('w-(--kids-menu-width)')
-    expect(css).toContain('--kids-menu-width: 16.75rem')
+    expect(sidebar).toContain('kids-menu kz-menu kz-lateral')
+    expect(css).toMatch(/\.kz-lateral \{[^}]*width: var\(--fx-menu\)/)
+    expect(fallback).toContain('w-(--fx-menu)')
+    // A alça e o pé da aula leem `--kids-menu-width`: no Kids ela é a largura da faixa.
+    expect(css).toMatch(/\.kids-shell-row \{\s*--kids-menu-width: var\(--fx-menu\);/)
     // O tema compartilhado reconhece os dois menus e conserva a medida Kids como reserva.
     const rule =
       '.kids-shell-row:has(:is(aside.kids-menu, aside.sz-community-menu):not([aria-hidden="true"])) .sz-lesson-nav-immersive { left: var(--sz-community-sidebar-width, var(--kids-menu-width)); }'
-    for (const stylesheet of [css, source('../community/src/app/globals.generated.css')]) {
+    for (const stylesheet of [css, source('../familia/src/app/globals.generated.css')]) {
       // Evita despejar o CSS inteiro nos logs quando a regra não corresponde.
       expect(stylesheet.replace(/\s+/g, ' ').includes(rule)).toBe(true)
     }
@@ -30,24 +35,24 @@ describe('rodapé da aula entre os menus abertos', () => {
 
   test('a lista Kids ocupa a borda direita e acompanha o rodapé sem cobrir a aula', () => {
     const kidsCss = source('src/app/globals.css')
+    const lista = source('src/components/kids/aula/lista.tsx')
     const kidsPlayer = source(
       'src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
     )
 
-    expect(kidsPlayer).toContain('id="kids-lesson-outline"')
-    expect(kidsPlayer).toContain('inert={outlineCollapsed}')
-    expect(kidsPlayer).toContain('translate-x-full')
-    expect(kidsPlayer).toContain('transition-transform duration-300')
-    expect(kidsPlayer).toContain('w-(--lesson-outline-width)')
+    expect(kidsPlayer).toContain('<AulasAoLado')
+    expect(kidsPlayer).toContain('aberta={!outlineCollapsed}')
+    expect(lista).toContain('id="kids-lesson-outline"')
+    expect(lista).toContain('inert={!aberta}')
+    expect(lista).toContain('translate-x-full')
+    expect(lista).toContain('transition-transform duration-300')
+    expect(lista).toContain('w-(--lesson-outline-width)')
     expect(kidsCss).toContain('--lesson-outline-width: min(20rem, 90vw)')
-    const outline = source('../member-shell/src/components/lesson-ui/outline.tsx')
-    expect(kidsPlayer).toContain('<LessonOutlineContent')
-    expect(outline).toContain('lg:max-h-none lg:min-h-0 lg:flex-1')
-    expect(outline).toContain('lg:rounded-none lg:border-0')
-    expect(kidsPlayer).toContain('transition-opacity duration-300 motion-reduce:transition-none')
-    expect(kidsPlayer).not.toContain("outlineCollapsed && 'hidden'")
+    expect(lista).toContain('<ListaDeAulas')
+    expect(lista).toContain('transition-opacity duration-300 motion-reduce:transition-none')
+    expect(lista).not.toContain("'hidden'")
     expect(kidsCss).toContain('transition: padding-right 0.3s ease-in-out')
-    expect(kidsCss).toContain('padding-right: calc(2rem + var(--lesson-outline-width))')
+    expect(kidsCss).toContain(outlinePadding)
     expect(kidsCss).toContain(
       '.kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .sz-lesson-nav-immersive',
     )
@@ -55,31 +60,30 @@ describe('rodapé da aula entre os menus abertos', () => {
   })
 
   test('a lista Adulto acompanha o rodapé e conserva a leitura da aula', () => {
-    const adultCss = source('../community/src/app/globals.generated.css')
+    const adultCss = source('../familia/src/app/globals.generated.css')
     const adultPlayer = source(
-      '../community/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
+      '../familia/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
     )
-    const adultOutline = source('../community/src/components/community/lesson-outline-content.tsx')
-
-    expect(adultPlayer).toContain('id="kids-lesson-outline"')
-    expect(adultPlayer).toContain('inert={!outlineOpen}')
-    expect(adultPlayer).toContain('translate-x-full')
-    expect(adultPlayer).toContain('transition-transform duration-300')
-    expect(adultPlayer).toContain('w-(--lesson-outline-width)')
-    expect(adultPlayer).toContain('<EdgePanelHandle')
-    expect(adultPlayer).toContain('openOffset="var(--lesson-outline-width)"')
+    // A Mesa do Família usa o próprio painel. O tema ainda depende do id e de
+    // aria-hidden para reservar a coluna e deslocar o rodapé quando ele abre.
+    const panel = source('../familia/src/components/familia/aprender/cursos/aula.tsx')
+    expect(adultPlayer).toContain('<PainelDasAulas')
+    expect(adultPlayer).toContain('aberto={outlineOpen}')
+    expect(adultPlayer).toContain('onFechar={() => setOutlineOpen(false)}')
+    expect(adultPlayer).toContain("matchMedia?.('(min-width: 1024px)')")
+    expect(panel).toContain('aria-controls="kids-lesson-outline"')
+    expect(panel).toContain('id="kids-lesson-outline"')
+    expect(panel).toContain('aria-hidden={aberto === false ? true : undefined}')
+    expect(panel).toContain('inert={aberto === false}')
+    expect(panel).toContain("aberto === null && 'max-lg:hidden'")
+    expect(panel).toContain("aberto === false && 'hidden'")
+    expect(panel).toContain('fixed inset-y-0 right-0')
+    expect(panel).toContain('w-[var(--lesson-outline-width,min(20rem,90vw))]')
+    expect(panel).toContain('overflow-y-auto')
     expect(adultCss).toContain('--lesson-outline-width: min(20rem, 90vw)')
-    expect(adultPlayer).toContain('<LessonOutlineContent')
-    expect(adultOutline).toContain('SharedOutline')
-    const sharedOutline = source('../member-shell/src/components/lesson-ui/outline.tsx')
-    expect(sharedOutline).toContain('overflow-y-auto')
-    expect(sharedOutline).toContain('lg:max-h-none lg:min-h-0 lg:flex-1')
-    expect(sharedOutline).toContain('lg:rounded-none lg:border-0')
-    expect(adultPlayer).toContain('transition-opacity duration-300 motion-reduce:transition-none')
-    expect(adultPlayer).not.toContain("!outlineOpen && 'hidden'")
     expect(adultCss).toContain(':where(body:has(.sz-lesson-ui)) .kids-aula')
     expect(adultCss).toContain('max-width: none')
-    expect(adultCss).toContain('padding-right: calc(2rem + var(--lesson-outline-width))')
+    expect(adultCss).toContain(outlinePadding)
     expect(adultCss).toContain(
       '.kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .sz-lesson-nav-immersive',
     )
@@ -93,7 +97,7 @@ describe('o rodapé fixo diz à página quanto ele mede (30/09/2026)', () => {
   test('o member-shell publica `--sz-lesson-nav-height` e os dois apps reservam a partir dela', () => {
     const shell = source('../member-shell/src/components/lesson-sections.tsx')
     const kidsCss = source('src/app/globals.css')
-    const adultCss = source('../community/src/app/globals.generated.css')
+    const adultCss = source('../familia/src/app/globals.generated.css')
     expect(shell).toMatch(/raiz\.style\.setProperty\(\s*'--sz-lesson-nav-height'/)
     expect(shell).toContain('new ResizeObserver(publicar)')
     expect(shell).toContain("raiz.style.removeProperty('--sz-lesson-nav-height')")

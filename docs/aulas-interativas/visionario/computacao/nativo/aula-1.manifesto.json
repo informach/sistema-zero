@@ -1,0 +1,982 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-1",
+  "title": "Três canteiros, uma regra",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma função, quatro metas\n\nReutilizar uma função, adaptar o limite e testar casos de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a01-p01"
+    },
+    {
+      "key": "fala-crie",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Monte a função do alerta e teste com 22%, 30% e 41%."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Do objetivo às etapas\n\nReutilizar uma função, adaptar o limite e testar casos de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a01-p02"
+    },
+    {
+      "key": "crie",
+      "content": {
+        "kind": "studio",
+        "purpose": "experiment",
+        "level": "avancado-2d",
+        "allowedModes": ["blocks", "bridge"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_css_body_background",
+          "sz_css_body_text_color",
+          "sz_css_border_radius",
+          "sz_css_decl",
+          "sz_css_font_size",
+          "sz_css_padding",
+          "sz_css_rule",
+          "sz_css_text_color",
+          "sz_frame_appearance",
+          "sz_frame_start",
+          "sz_frame_structure",
+          "sz_html_h3",
+          "sz_html_p",
+          "sz_js_function",
+          "sz_js_if_else",
+          "sz_js_return",
+          "sz_js_set_property",
+          "sz_val_arg",
+          "sz_val_call_function",
+          "sz_val_compare",
+          "sz_val_number",
+          "sz_val_text"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "01MAW4ZV9TJ694DEEKME8WCT3Z",
+          "name": "O alerta da horta",
+          "createdAt": 1798388575546,
+          "updatedAt": 1798388575546,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O alerta da horta</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h3 id=\"caso0\">Canteiro A · 22%</h3>\n    <p id=\"linha0\">Teste o programa</p>\n    <h3 id=\"caso1\">Canteiro B · 30%</h3>\n    <p id=\"linha1\">Teste o programa</p>\n    <h3 id=\"caso2\">Canteiro C · 41%</h3>\n    <p id=\"linha2\">Teste o programa</p>\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "body {\n  margin: 0;\n  padding: 18px;\n  background: #e9eef6;\n  color: #0f1a33;\n  font-family: system-ui, sans-serif;\n}\n\nh3 {\n  margin: 0 0 6px;\n  font-size: 16px;\n}\n\np {\n  margin: 0 0 16px;\n  padding: 12px;\n  background: #fff;\n  border-radius: 12px;\n  color: #1b5cf3;\n  font-weight: 700;\n}\n",
+            "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  function alerta(umidade, limite) {\n    if (umidade <= limite) {\n      return \"Regar hoje\";\n    } else {\n      return \"Aguardar\";\n    }\n  }\n  {\n    const el = document.getElementById(\"linha0\");\n    if (el) el.textContent = alerta(22, 30);\n  }\n  {\n    const el = document.getElementById(\"linha1\");\n    if (el) el.textContent = alerta(30, 30);\n  }\n  {\n    const el = document.getElementById(\"linha2\");\n    if (el) el.textContent = alerta(41, 30);\n  }\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso0",
+                "text": "Canteiro A · 22%",
+                "__id": "example_html_0"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha0",
+                "text": "Teste o programa",
+                "__id": "example_html_1"
+              },
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso1",
+                "text": "Canteiro B · 30%",
+                "__id": "example_html_2"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha1",
+                "text": "Teste o programa",
+                "__id": "example_html_3"
+              },
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso2",
+                "text": "Canteiro C · 41%",
+                "__id": "example_html_4"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha2",
+                "text": "Teste o programa",
+                "__id": "example_html_5"
+              }
+            ],
+            "css": [
+              {
+                "selector": "body",
+                "declarations": {
+                  "margin": "0",
+                  "padding": "18px",
+                  "background": "#e9eef6",
+                  "color": "#0f1a33",
+                  "font-family": "system-ui, sans-serif"
+                },
+                "__id": "example_css_0"
+              },
+              {
+                "selector": "h3",
+                "declarations": {
+                  "margin": "0 0 6px",
+                  "font-size": "16px"
+                },
+                "__id": "example_css_1"
+              },
+              {
+                "selector": "p",
+                "declarations": {
+                  "margin": "0 0 16px",
+                  "padding": "12px",
+                  "background": "#fff",
+                  "border-radius": "12px",
+                  "color": "#1b5cf3",
+                  "font-weight": "700"
+                },
+                "__id": "example_css_2"
+              }
+            ],
+            "behavior": {
+              "start": [
+                {
+                  "type": "funcDecl",
+                  "name": "alerta",
+                  "params": ["umidade", "limite"],
+                  "body": [
+                    {
+                      "type": "if",
+                      "cond": {
+                        "type": "binop",
+                        "op": "<=",
+                        "left": {
+                          "type": "var",
+                          "name": "umidade",
+                          "__id": "example_start_0_body_0_cond_left"
+                        },
+                        "right": {
+                          "type": "var",
+                          "name": "limite",
+                          "__id": "example_start_0_body_0_cond_right"
+                        },
+                        "__id": "example_start_0_body_0_cond"
+                      },
+                      "then": [
+                        {
+                          "type": "return",
+                          "value": {
+                            "type": "str",
+                            "value": "Regar hoje",
+                            "__id": "example_start_0_body_0_then_0_value"
+                          },
+                          "__id": "example_start_0_body_0_then_0"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "return",
+                          "value": {
+                            "type": "str",
+                            "value": "Aguardar",
+                            "__id": "example_start_0_body_0_else_0_value"
+                          },
+                          "__id": "example_start_0_body_0_else_0"
+                        }
+                      ],
+                      "__id": "example_start_0_body_0"
+                    }
+                  ],
+                  "__id": "example_start_0"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha0",
+                  "value": {
+                    "type": "call",
+                    "name": "alerta",
+                    "args": [
+                      {
+                        "type": "num",
+                        "value": 22,
+                        "__id": "example_start_1_value_args_0"
+                      },
+                      {
+                        "type": "num",
+                        "value": 30,
+                        "__id": "example_start_1_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_1_value"
+                  },
+                  "__id": "example_start_1"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha1",
+                  "value": {
+                    "type": "call",
+                    "name": "alerta",
+                    "args": [
+                      {
+                        "type": "num",
+                        "value": 30,
+                        "__id": "example_start_2_value_args_0"
+                      },
+                      {
+                        "type": "num",
+                        "value": 30,
+                        "__id": "example_start_2_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_2_value"
+                  },
+                  "__id": "example_start_2"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha2",
+                  "value": {
+                    "type": "call",
+                    "name": "alerta",
+                    "args": [
+                      {
+                        "type": "num",
+                        "value": 41,
+                        "__id": "example_start_3_value_args_0"
+                      },
+                      {
+                        "type": "num",
+                        "value": 30,
+                        "__id": "example_start_3_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_3_value"
+                  },
+                  "__id": "example_start_3"
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": []
+          },
+          "blocksState": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_structure",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_html_h3",
+                        "id": "example_html_0",
+                        "fields": {
+                          "TEXT": "Canteiro A · 22%"
+                        },
+                        "data": "{\"id\":\"caso0\"}",
+                        "next": {
+                          "block": {
+                            "type": "sz_html_p",
+                            "id": "example_html_1",
+                            "fields": {
+                              "TEXT": "Teste o programa"
+                            },
+                            "data": "{\"id\":\"linha0\"}",
+                            "next": {
+                              "block": {
+                                "type": "sz_html_h3",
+                                "id": "example_html_2",
+                                "fields": {
+                                  "TEXT": "Canteiro B · 30%"
+                                },
+                                "data": "{\"id\":\"caso1\"}",
+                                "next": {
+                                  "block": {
+                                    "type": "sz_html_p",
+                                    "id": "example_html_3",
+                                    "fields": {
+                                      "TEXT": "Teste o programa"
+                                    },
+                                    "data": "{\"id\":\"linha1\"}",
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_html_h3",
+                                        "id": "example_html_4",
+                                        "fields": {
+                                          "TEXT": "Canteiro C · 41%"
+                                        },
+                                        "data": "{\"id\":\"caso2\"}",
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_html_p",
+                                            "id": "example_html_5",
+                                            "fields": {
+                                              "TEXT": "Teste o programa"
+                                            },
+                                            "data": "{\"id\":\"linha2\"}"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 1050
+                },
+                {
+                  "type": "sz_frame_appearance",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_css_body_background",
+                        "fields": {
+                          "COLOR": "#e9eef6"
+                        },
+                        "id": "example_css_0",
+                        "next": {
+                          "block": {
+                            "type": "sz_css_body_text_color",
+                            "fields": {
+                              "COLOR": "#0f1a33"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_css_padding",
+                                "fields": {
+                                  "SELECTOR": "body",
+                                  "VALUE": 18
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_css_rule",
+                                    "fields": {
+                                      "SELECTOR": "body"
+                                    },
+                                    "inputs": {
+                                      "CHILDREN": {
+                                        "block": {
+                                          "type": "sz_css_decl",
+                                          "fields": {
+                                            "PROP": "margin",
+                                            "VALUE": "0"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_css_decl",
+                                              "fields": {
+                                                "PROP": "font-family",
+                                                "VALUE": "system-ui, sans-serif"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_css_font_size",
+                                        "fields": {
+                                          "SELECTOR": "h3",
+                                          "VALUE": 16
+                                        },
+                                        "id": "example_css_1",
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_css_rule",
+                                            "fields": {
+                                              "SELECTOR": "h3"
+                                            },
+                                            "inputs": {
+                                              "CHILDREN": {
+                                                "block": {
+                                                  "type": "sz_css_decl",
+                                                  "fields": {
+                                                    "PROP": "margin",
+                                                    "VALUE": "0 0 6px"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_css_padding",
+                                                "fields": {
+                                                  "SELECTOR": "p",
+                                                  "VALUE": 12
+                                                },
+                                                "id": "example_css_2",
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_css_text_color",
+                                                    "fields": {
+                                                      "SELECTOR": "p",
+                                                      "COLOR": "#1b5cf3"
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_css_border_radius",
+                                                        "fields": {
+                                                          "SELECTOR": "p",
+                                                          "VALUE": 12
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "sz_css_rule",
+                                                            "fields": {
+                                                              "SELECTOR": "p"
+                                                            },
+                                                            "inputs": {
+                                                              "CHILDREN": {
+                                                                "block": {
+                                                                  "type": "sz_css_decl",
+                                                                  "fields": {
+                                                                    "PROP": "margin",
+                                                                    "VALUE": "0 0 16px"
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "sz_css_decl",
+                                                                      "fields": {
+                                                                        "PROP": "background",
+                                                                        "VALUE": "#fff"
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "sz_css_decl",
+                                                                          "fields": {
+                                                                            "PROP": "font-weight",
+                                                                            "VALUE": "700"
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 1850
+                },
+                {
+                  "type": "sz_frame_start",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_js_function",
+                        "id": "example_start_0",
+                        "fields": {
+                          "NAME": "alerta"
+                        },
+                        "inputs": {
+                          "BODY": {
+                            "block": {
+                              "type": "sz_js_if_else",
+                              "id": "example_start_0_body_0",
+                              "inputs": {
+                                "THEN": {
+                                  "block": {
+                                    "type": "sz_js_return",
+                                    "id": "example_start_0_body_0_then_0",
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_text",
+                                          "fields": {
+                                            "TEXT": "Regar hoje"
+                                          },
+                                          "id": "example_start_0_body_0_then_0_value"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "ELSE": {
+                                  "block": {
+                                    "type": "sz_js_return",
+                                    "id": "example_start_0_body_0_else_0",
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_text",
+                                          "fields": {
+                                            "TEXT": "Aguardar"
+                                          },
+                                          "id": "example_start_0_body_0_else_0_value"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "COND": {
+                                  "block": {
+                                    "type": "sz_val_compare",
+                                    "fields": {
+                                      "OP": "<="
+                                    },
+                                    "inputs": {
+                                      "LEFT": {
+                                        "block": {
+                                          "type": "sz_val_arg",
+                                          "fields": {
+                                            "NAME": "umidade"
+                                          },
+                                          "id": "example_start_0_body_0_cond_left"
+                                        }
+                                      },
+                                      "RIGHT": {
+                                        "block": {
+                                          "type": "sz_val_arg",
+                                          "fields": {
+                                            "NAME": "limite"
+                                          },
+                                          "id": "example_start_0_body_0_cond_right"
+                                        }
+                                      }
+                                    },
+                                    "id": "example_start_0_body_0_cond"
+                                  }
+                                }
+                              },
+                              "extraState": {
+                                "hasElse": true
+                              }
+                            }
+                          }
+                        },
+                        "extraState": {
+                          "params": [
+                            {
+                              "name": "umidade",
+                              "id": "p0"
+                            },
+                            {
+                              "name": "limite",
+                              "id": "p1"
+                            }
+                          ]
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_js_set_property",
+                            "id": "example_start_1",
+                            "fields": {
+                              "PROP": "textContent",
+                              "TARGET_KIND": "id",
+                              "TARGET": "linha0"
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "sz_val_call_function",
+                                  "fields": {
+                                    "NAME": "alerta"
+                                  },
+                                  "inputs": {
+                                    "ARG0": {
+                                      "block": {
+                                        "type": "sz_val_number",
+                                        "fields": {
+                                          "NUM": 22
+                                        },
+                                        "id": "example_start_1_value_args_0"
+                                      }
+                                    },
+                                    "ARG1": {
+                                      "block": {
+                                        "type": "sz_val_number",
+                                        "fields": {
+                                          "NUM": 30
+                                        },
+                                        "id": "example_start_1_value_args_1"
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "items": 2
+                                  },
+                                  "id": "example_start_1_value"
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_js_set_property",
+                                "id": "example_start_2",
+                                "fields": {
+                                  "PROP": "textContent",
+                                  "TARGET_KIND": "id",
+                                  "TARGET": "linha1"
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "sz_val_call_function",
+                                      "fields": {
+                                        "NAME": "alerta"
+                                      },
+                                      "inputs": {
+                                        "ARG0": {
+                                          "block": {
+                                            "type": "sz_val_number",
+                                            "fields": {
+                                              "NUM": 30
+                                            },
+                                            "id": "example_start_2_value_args_0"
+                                          }
+                                        },
+                                        "ARG1": {
+                                          "block": {
+                                            "type": "sz_val_number",
+                                            "fields": {
+                                              "NUM": 30
+                                            },
+                                            "id": "example_start_2_value_args_1"
+                                          }
+                                        }
+                                      },
+                                      "extraState": {
+                                        "items": 2
+                                      },
+                                      "id": "example_start_2_value"
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_js_set_property",
+                                    "id": "example_start_3",
+                                    "fields": {
+                                      "PROP": "textContent",
+                                      "TARGET_KIND": "id",
+                                      "TARGET": "linha2"
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_call_function",
+                                          "fields": {
+                                            "NAME": "alerta"
+                                          },
+                                          "inputs": {
+                                            "ARG0": {
+                                              "block": {
+                                                "type": "sz_val_number",
+                                                "fields": {
+                                                  "NUM": 41
+                                                },
+                                                "id": "example_start_3_value_args_0"
+                                              }
+                                            },
+                                            "ARG1": {
+                                              "block": {
+                                                "type": "sz_val_number",
+                                                "fields": {
+                                                  "NUM": 30
+                                                },
+                                                "id": "example_start_3_value_args_1"
+                                              }
+                                            }
+                                          },
+                                          "extraState": {
+                                            "items": 2
+                                          },
+                                          "id": "example_start_3_value"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          "installedExtensions": []
+        }
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Para reaproveitar uma solução, mantenha uma função só e passe o que muda como entrada, como a meta de cada matéria na planilha da Debinha. E teste primeiro o caso exatamente igual ao limite, onde abaixo de e até dão respostas diferentes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Adapte a função de alerta do viveiro para a horta.",
+                "hints": [
+                  "Teste o canteiro que está exatamente em 30%. Pela regra da horta, ele deve receber alerta?",
+                  "Se o limite mudar de novo no mês que vem, em quantos lugares você vai ter que mexer?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "limiar",
+                  "historia": "Eu acompanho a turma que cria o Pulso Verde, um painel da horta da escola para o conselho escolar. Antes da horta, um caso de vestibular. Na planilha de estudos da Debinha, uma função manda Matemática para a revisão quando a nota do simulado fica abaixo da meta. Ela quer o mesmo alerta em Redação, Física e Química, cada uma com sua meta. O Dedé sugeriu copiar a fórmula, só que aí cada mudança vira quatro consertos, e um fica esquecido. Reaproveitar bem é manter uma função só e passar a meta como entrada. Em Química, a meta é 60 e ela tirou 60. A matéria volta para a revisão? Polegar. Não volta: abaixo de 60 não inclui o 60. Por que esse caso, igual à meta, é o primeiro teste a fazer? Guarde essa ideia, porque daqui a pouco é você quem vai adaptar o alerta da horta.",
+                  "titulo": "Uma função, quatro metas",
+                  "quadro": "A • 22%, B • 30%, C • 41%. Na horta, 30% ainda é terra boa: o alerta é para o que fica abaixo disso. O viveiro usava 25%, e o limite ainda pode mudar.",
+                  "grupos": [
+                    {
+                      "nome": "Limite (%)",
+                      "opcoes": ["25", "30", "40"]
+                    },
+                    {
+                      "nome": "Comparação",
+                      "opcoes": ["Menor ou igual", "Menor"]
+                    },
+                    {
+                      "nome": "Reutilização",
+                      "opcoes": ["Três cópias", "Função comum"]
+                    }
+                  ],
+                  "exemplo": [2, 0, 0],
+                  "previsao": {
+                    "nome": "Com a regra da horta, quantos canteiros recebem alerta?",
+                    "opcoes": ["Um", "Dois", "Três"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "limiar",
+                  "planos": [[1, 1, 1]],
+                  "ajuste": "Esse limite é o do viveiro. Qual é o número da horta?",
+                  "tente": "O limite da horta está certo. Agora teste o B, que está em 30%, e pense: se o limite mudar, em quantos lugares você mexe?",
+                  "explanation": "Só A recebe alerta: B está em 30%, e 30% ainda é terra boa. Com uma função comum, a próxima mudança de limite se faz num lugar só."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um objetivo vira programa em refinamentos, até as etapas que o computador segue, e conferir se o dado que entrou é possível é uma etapa própria, como no 650 que o Dedé digitou numa prova de 0 a 100.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a rotina do alerta, passo a passo.",
+                "hints": [
+                  "Qual passo produz o número que todos os outros usam?",
+                  "Siga o −4 pela sua rotina. Em que passo ele é barrado: antes ou depois de virar alerta?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "fluxo",
+                  "historia": "A planilha da Debinha ganhou um problema novo. O simulado vale de 0 a 100, e as notas de Física eram 60, 70 e 65. Só que o Dedé digitou 650 no lugar de 65. A média de Física foi a 260, e a planilha disse que estava tudo ótimo. “Pronto, Física eu nem preciso mais revisar.” Um objetivo vira programa aos poucos, em refinamentos: do que você quer, avisar quando uma matéria precisa de revisão, até as etapas que o computador segue. E uma dessas etapas é validar o dado que entrou: conferir se ele é possível. Uma nota de 650 existe numa prova de 0 a 100? Polegar. Não existe. Em que momento a conferência precisa acontecer para o 650 nunca chegar à média? E o que fazer com ele? Agora é a sua vez: adapte o alerta para os três canteiros e, depois, monte a rotina que barra uma leitura impossível.",
+                  "titulo": "Do objetivo às etapas",
+                  "quadro": "O sensor pode mandar 22 ou −4. Umidade só existe de 0 a 100%, e uma leitura impossível nunca pode virar alerta.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": [
+                        "Mostrar resultado",
+                        "Validar faixa",
+                        "Ler sensor",
+                        "Aplicar função"
+                      ]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": [
+                        "Mostrar resultado",
+                        "Validar faixa",
+                        "Ler sensor",
+                        "Aplicar função"
+                      ]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": [
+                        "Mostrar resultado",
+                        "Validar faixa",
+                        "Ler sensor",
+                        "Aplicar função"
+                      ]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": [
+                        "Mostrar resultado",
+                        "Validar faixa",
+                        "Ler sensor",
+                        "Aplicar função"
+                      ]
+                    }
+                  ],
+                  "exemplo": [3, 2, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "fluxo",
+                  "planos": [[2, 1, 3, 0]],
+                  "ajuste": "Qual passo traz o número que os outros passos usam?",
+                  "tente": "A rotina começa no passo certo. Agora siga o −4: ele chega à função de alerta antes de ser conferido?",
+                  "explanation": "22 gera um alerta. −4 exige nova leitura. A mesma rotina trata dois casos diferentes."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma função, quatro metas",
+      "objective": "Reutilizar uma função, adaptar o limite e testar casos de fronteira.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Do objetivo às etapas",
+      "objective": "Reutilizar uma função, adaptar o limite e testar casos de fronteira.",
+      "intent": "explanation",
+      "blockKeys": ["fala-crie", "video-2", "crie"],
+      "workspaceKey": "crie",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"],
+        "projectChecks": [
+          {
+            "id": "visionario-crie-1",
+            "label": "22% recebe alerta",
+            "hint": "Confira o que a função devolve abaixo de 30%.",
+            "rule": {
+              "type": "functionReturns",
+              "name": "alerta",
+              "cases": [
+                {
+                  "args": [22, 30],
+                  "expected": "Regar hoje"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "id": "visionario-crie-2",
+            "label": "A função recebe o limite como entrada",
+            "hint": "Use o parâmetro limite na comparação.",
+            "rule": {
+              "type": "functionReturns",
+              "name": "alerta",
+              "cases": [
+                {
+                  "args": [41, 50],
+                  "expected": "Regar hoje"
+                },
+                {
+                  "args": [41, 30],
+                  "expected": "Aguardar"
+                },
+                {
+                  "args": [22, 20],
+                  "expected": "Aguardar"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "id": "visionario-crie-3",
+            "label": "30% não recebe alerta",
+            "hint": "Confira a comparação usada quando o valor é igual ao limite.",
+            "rule": {
+              "type": "functionReturns",
+              "name": "alerta",
+              "cases": [
+                {
+                  "args": [30, 30],
+                  "expected": "Aguardar"
+                },
+                {
+                  "args": [41, 30],
+                  "expected": "Aguardar"
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reutilizar uma função, adaptar o limite e testar casos de fronteira.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

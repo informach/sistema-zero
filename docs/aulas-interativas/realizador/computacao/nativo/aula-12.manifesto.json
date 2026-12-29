@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-12",
+  "title": "Organizar o trabalho em conjunto",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que a automação muda no trabalho\n\nDistribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Revisar sem estar na reunião\n\nDistribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a12-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A automação muda o trabalho: tira a parte repetitiva, e a conferência continua com quem conhece o caso. A planilha do André importava o extrato em 5 minutos, mas classificou o Pix da irmã como venda, e a conferência levava mais 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a rotina dos dez pedidos dentro do prazo e diga quanto tempo ela leva.",
+                "hints": [
+                  "Quanto tempo leva cada etapa da sua rotina? Some todas.",
+                  "Se o lote trouxer uma duplicação, quem percebe e corrige?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "turno",
+                  "historia": "Todo mês, o André passa a limpo, numa planilha, os gastos e as vendas das marmitas. Levava uma hora. Agora o banco exporta o extrato, e a planilha importa tudo e separa por tipo em 5 minutos. “A planilha classificou sozinha, pode mandar para o contador assim.” Só que ela classificou como venda o Pix da irmã dele, que pagou um empréstimo. Conferir os casos estranhos leva mais 15 minutos. Com 5 minutos de importação e 15 de conferência, quanto leva o fechamento agora? Diga o número. Vinte minutos. A automação mudou o trabalho do André: tirou a parte repetitiva e deixou com ele o que pede conhecer a própria vida. Em que tipo de lançamento você não deixaria a planilha decidir sozinha? Guarde essa ideia, porque daqui a pouco é você quem vai redesenhar o registro de pedidos da oficina.",
+                  "titulo": "O que a automação muda no trabalho",
+                  "quadro": "Registro manual • 40 min. Importação • 10 min. Revisão dos casos duvidosos • 12 min. O lote pode trazer duplicações. Prazo • 30 min.",
+                  "grupos": [
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["Manual", "Importação"]
+                    },
+                    {
+                      "nome": "Conferência",
+                      "opcoes": ["Com correção humana", "Pular revisão"]
+                    },
+                    {
+                      "nome": "Tempo total",
+                      "opcoes": ["10 min", "22 min", "52 min"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "turno",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Compare no painel o tempo do registro com o prazo de 30 minutos.",
+                  "tente": "O registro está certo. Alguém confere as duplicações? Some as etapas da rotina que você montou.",
+                  "explanation": "A nova rotina leva 22 minutos. A decisão sobre duplicações continua com a equipe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Colaborar num documento é combinar quem pode editar, como cada pessoa deixa a revisão, mesmo em outro horário, e como voltar a uma versão anterior. Na ata da associação, o link aberto para editar fez sumir um parágrafo, e a Débora, que trabalha à noite, precisava revisar sem ir à reunião.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Combine como a equipe revisa a agenda.",
+                "hints": [
+                  "Quem precisa de permissão para editar?",
+                  "Como alguém que não pôde ir à reunião vê o que mudou e deixa a sua opinião?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acesso",
+                  "historia": "A associação de moradores escreve a ata das reuniões num documento online. A Débora, da diretoria, trabalha no turno da noite e não vai às reuniões, mas precisa revisar a ata. O documento estava com a opção qualquer pessoa com o link pode editar, e um parágrafo sumiu. Com essa opção, quem consegue mudar a ata? Pense e responda. Qualquer pessoa com o link, até quem não é da diretoria. Colaborar num documento é combinar três coisas: quem pode editar, como cada um deixa a sua revisão, mesmo em outro horário, e como voltar a uma versão anterior. E precisa funcionar para todo mundo, inclusive para quem não usa mouse. Como a Débora revisa a ata no turno dela, sem que ninguém perca o que ela sugeriu? Agora é a sua vez: redesenhe o registro de pedidos e, depois, a revisão da agenda da oficina.",
+                  "titulo": "Revisar sem estar na reunião",
+                  "quadro": "A agenda é da equipe de quatro pessoas. A revisão precisa ficar registrada. Uma das pessoas navega por teclado.",
+                  "grupos": [
+                    {
+                      "nome": "Permissão",
+                      "opcoes": ["Equipe autorizada", "Qualquer visitante"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Somente ao vivo", "Comentários e versões"]
+                    },
+                    {
+                      "nome": "Controle",
+                      "opcoes": ["Só arrastar", "Botões e teclado"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acesso",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "Com essa permissão, quem mais consegue mudar a agenda?",
+                  "tente": "A permissão está certa. Quem não foi à reunião consegue revisar? E quem usa só o teclado?",
+                  "explanation": "A agenda pode ser revisada em outro horário, com acesso restrito e alternativa ao mouse."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que a automação muda no trabalho",
+      "objective": "Distribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Revisar sem estar na reunião",
+      "objective": "Distribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

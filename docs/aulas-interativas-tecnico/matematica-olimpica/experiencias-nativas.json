@@ -1,0 +1,2129 @@
+[
+  {
+    "id": "mo.faisca.oficina-pecas.basic",
+    "faixa": "faisca",
+    "dificuldade": "basic",
+    "motor": "pieces-v1",
+    "dimensoes": [2, 2, 1],
+    "pecas": 2,
+    "atividade": "docs/aulas-interativas/faisca/matematica-olimpica/experiencias/nativas/oficina-basic.json",
+    "geometria": {
+      "id": "mo-faisca-0",
+      "nome": "Montagem 2×2×1",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "a",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-plano",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0]]
+        }
+      ],
+      "alvo": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "area",
+      "prompt": "Duas montagens com a mesma quantidade de quadradinhos precisam ter o mesmo contorno? Mostre dois exemplos.",
+      "answer": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+      "kind": "justification",
+      "solution": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+      "rubric": [
+        "Mantém a quantidade de quadrados.",
+        "Mostra contornos diferentes.",
+        "Confere sem confundir superfície e borda."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.faisca.oficina-pecas.intermediate",
+    "faixa": "faisca",
+    "dificuldade": "intermediate",
+    "motor": "pieces-v1",
+    "dimensoes": [2, 2, 1],
+    "pecas": 2,
+    "atividade": "docs/aulas-interativas/faisca/matematica-olimpica/experiencias/nativas/oficina-intermediate.json",
+    "geometria": {
+      "id": "mo-faisca-1",
+      "nome": "Montagem 2×2×1",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "a",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-plano",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0]]
+        }
+      ],
+      "alvo": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "area",
+      "prompt": "Duas montagens com a mesma quantidade de quadradinhos precisam ter o mesmo contorno? Mostre dois exemplos.",
+      "answer": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+      "kind": "justification",
+      "solution": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+      "rubric": [
+        "Mantém a quantidade de quadrados.",
+        "Mostra contornos diferentes.",
+        "Confere sem confundir superfície e borda."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.faisca.oficina-pecas.advanced",
+    "faixa": "faisca",
+    "dificuldade": "advanced",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 1],
+    "pecas": 3,
+    "atividade": "docs/aulas-interativas/faisca/matematica-olimpica/experiencias/nativas/oficina-advanced.json",
+    "geometria": {
+      "id": "mo-faisca-2",
+      "nome": "Montagem 3×2×1",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "a",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-plano",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 1, 0], [1, 1, 0], [2, 0, 0], [2, 1, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0]]
+        }
+      ],
+      "alvo": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "area",
+      "prompt": "Duas montagens com a mesma quantidade de quadradinhos precisam ter o mesmo contorno? Mostre dois exemplos.",
+      "answer": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+      "kind": "justification",
+      "solution": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+      "rubric": [
+        "Mantém a quantidade de quadrados.",
+        "Mostra contornos diferentes.",
+        "Confere sem confundir superfície e borda."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.explorador.oficina-pecas.basic",
+    "faixa": "explorador",
+    "dificuldade": "basic",
+    "motor": "pieces-v1",
+    "dimensoes": [2, 2, 2],
+    "pecas": 2,
+    "atividade": "docs/aulas-interativas/explorador/matematica-olimpica/experiencias/nativas/oficina-basic.json",
+    "geometria": {
+      "id": "mo-explorador-0",
+      "nome": "Montagem 2×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "a",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 0, 1], [1, 0, 0], [1, 1, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 1, 0], [0, 1, 1], [1, 0, 1], [1, 1, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.explorador.oficina-pecas.intermediate",
+    "faixa": "explorador",
+    "dificuldade": "intermediate",
+    "motor": "pieces-v1",
+    "dimensoes": [2, 2, 2],
+    "pecas": 3,
+    "atividade": "docs/aulas-interativas/explorador/matematica-olimpica/experiencias/nativas/oficina-intermediate.json",
+    "geometria": {
+      "id": "mo-explorador-1",
+      "nome": "Montagem 2×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "a",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 1]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [1, 0, 0], [1, 0, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.explorador.oficina-pecas.advanced",
+    "faixa": "explorador",
+    "dificuldade": "advanced",
+    "motor": "pieces-v1",
+    "dimensoes": [2, 2, 2],
+    "pecas": 4,
+    "atividade": "docs/aulas-interativas/explorador/matematica-olimpica/experiencias/nativas/oficina-advanced.json",
+    "geometria": {
+      "id": "mo-explorador-2",
+      "nome": "Montagem 2×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "a",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 0, 1], [0, 1, 1]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [0, 1, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 1,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.construtor.oficina-pecas.basic",
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 2],
+    "pecas": 3,
+    "atividade": "docs/aulas-interativas/construtor/matematica-olimpica/experiencias/nativas/oficina-basic.json",
+    "geometria": {
+      "id": "mo-construtor-0",
+      "nome": "Montagem 3×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "b",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 1], [1, 0, 1], [2, 0, 0], [2, 0, 1], [2, 1, 0], [2, 1, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.construtor.oficina-pecas.intermediate",
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 2],
+    "pecas": 4,
+    "atividade": "docs/aulas-interativas/construtor/matematica-olimpica/experiencias/nativas/oficina-intermediate.json",
+    "geometria": {
+      "id": "mo-construtor-1",
+      "nome": "Montagem 3×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "b",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 1, 0], [1, 0, 0], [1, 1, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0], [2, 0, 1], [2, 1, 0], [2, 1, 1]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.construtor.oficina-pecas.advanced",
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 2],
+    "pecas": 5,
+    "atividade": "docs/aulas-interativas/construtor/matematica-olimpica/experiencias/nativas/oficina-advanced.json",
+    "geometria": {
+      "id": "mo-construtor-2",
+      "nome": "Montagem 3×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "b",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0], [1, 0, 0], [1, 0, 1]]
+        },
+        {
+          "id": "p5",
+          "nome": "Peça 5",
+          "cor": "#0b7a3e",
+          "celulas": [[0, 0, 0], [1, 0, 0], [1, 0, 1], [2, 0, 0], [2, 0, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p4": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p5": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.inventor.oficina-pecas.basic",
+    "faixa": "inventor",
+    "dificuldade": "basic",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 2],
+    "pecas": 3,
+    "atividade": "docs/aulas-interativas/inventor/matematica-olimpica/experiencias/nativas/oficina-basic.json",
+    "geometria": {
+      "id": "mo-inventor-0",
+      "nome": "Montagem 3×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "b",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 0, 1], [0, 1, 1], [1, 0, 1], [1, 1, 1]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [0, 0, 1], [0, 1, 0], [1, 1, 0], [2, 0, 0], [2, 1, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.inventor.oficina-pecas.intermediate",
+    "faixa": "inventor",
+    "dificuldade": "intermediate",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 2],
+    "pecas": 4,
+    "atividade": "docs/aulas-interativas/inventor/matematica-olimpica/experiencias/nativas/oficina-intermediate.json",
+    "geometria": {
+      "id": "mo-inventor-1",
+      "nome": "Montagem 3×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "b",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 1, 0], [0, 1, 1], [1, 1, 0], [2, 1, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 1], [1, 1, 1]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p4": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.inventor.oficina-pecas.advanced",
+    "faixa": "inventor",
+    "dificuldade": "advanced",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 2],
+    "pecas": 5,
+    "atividade": "docs/aulas-interativas/inventor/matematica-olimpica/experiencias/nativas/oficina-advanced.json",
+    "geometria": {
+      "id": "mo-inventor-2",
+      "nome": "Montagem 3×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "b",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 1], [0, 1, 1], [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1]]
+        },
+        {
+          "id": "p5",
+          "nome": "Peça 5",
+          "cor": "#0b7a3e",
+          "celulas": [[0, 0, 0], [0, 0, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p5": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.arquiteto.oficina-pecas.basic",
+    "faixa": "arquiteto",
+    "dificuldade": "basic",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 3, 2],
+    "pecas": 4,
+    "atividade": "docs/aulas-interativas/arquiteto/matematica-olimpica/experiencias/nativas/oficina-basic.json",
+    "geometria": {
+      "id": "mo-arquiteto-0",
+      "nome": "Montagem 3×3×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "c",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [0, 1, 1], [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1], [1, 2, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [1, 1, 0], [1, 2, 0]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 2, 0],
+        [1, 2, 0],
+        [2, 2, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1],
+        [0, 2, 1],
+        [1, 2, 1],
+        [2, 2, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p3": {
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.arquiteto.oficina-pecas.intermediate",
+    "faixa": "arquiteto",
+    "dificuldade": "intermediate",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 3, 2],
+    "pecas": 5,
+    "atividade": "docs/aulas-interativas/arquiteto/matematica-olimpica/experiencias/nativas/oficina-intermediate.json",
+    "geometria": {
+      "id": "mo-arquiteto-1",
+      "nome": "Montagem 3×3×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "c",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [2, 1, 0], [2, 2, 0]]
+        },
+        {
+          "id": "p5",
+          "nome": "Peça 5",
+          "cor": "#0b7a3e",
+          "celulas": [[0, 2, 1], [1, 1, 0], [1, 1, 1], [1, 2, 1], [2, 0, 1], [2, 1, 1], [2, 2, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 2, 0],
+        [1, 2, 0],
+        [2, 2, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1],
+        [0, 2, 1],
+        [1, 2, 1],
+        [2, 2, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p4": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p5": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.arquiteto.oficina-pecas.advanced",
+    "faixa": "arquiteto",
+    "dificuldade": "advanced",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 3, 2],
+    "pecas": 6,
+    "atividade": "docs/aulas-interativas/arquiteto/matematica-olimpica/experiencias/nativas/oficina-advanced.json",
+    "geometria": {
+      "id": "mo-arquiteto-2",
+      "nome": "Montagem 3×3×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "c",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [0, 0, 1], [1, 0, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 2, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0]]
+        },
+        {
+          "id": "p5",
+          "nome": "Peça 5",
+          "cor": "#0b7a3e",
+          "celulas": [[0, 0, 0], [0, 0, 1], [1, 0, 0], [1, 1, 0]]
+        },
+        {
+          "id": "p6",
+          "nome": "Peça 6",
+          "cor": "#a3271f",
+          "celulas": [[0, 0, 0], [0, 0, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 2, 0],
+        [1, 2, 0],
+        [2, 2, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1],
+        [0, 2, 1],
+        [1, 2, 1],
+        [2, 2, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 1,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 2,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      },
+      "p5": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p6": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.visionario.oficina-pecas.basic",
+    "faixa": "visionario",
+    "dificuldade": "basic",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 3, 3],
+    "pecas": 4,
+    "atividade": "docs/aulas-interativas/visionario/matematica-olimpica/experiencias/nativas/oficina-basic.json",
+    "geometria": {
+      "id": "mo-visionario-0",
+      "nome": "Montagem 3×3×3",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "d",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [1, 0, 0], [1, 2, 0], [2, 0, 0], [2, 1, 0], [2, 2, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [
+            [0, 0, 0],
+            [0, 0, 1],
+            [0, 0, 2],
+            [0, 1, 1],
+            [0, 1, 2],
+            [1, 1, 1],
+            [2, 1, 0],
+            [2, 1, 1]
+          ]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 1, 0], [1, 0, 0], [1, 0, 1], [1, 0, 2], [1, 1, 0], [2, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 1], [2, 0, 0], [2, 0, 1], [2, 1, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 2, 0],
+        [1, 2, 0],
+        [2, 2, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1],
+        [0, 2, 1],
+        [1, 2, 1],
+        [2, 2, 1],
+        [0, 0, 2],
+        [1, 0, 2],
+        [2, 0, 2],
+        [0, 1, 2],
+        [1, 1, 2],
+        [2, 1, 2],
+        [0, 2, 2],
+        [1, 2, 2],
+        [2, 2, 2]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 2,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.visionario.oficina-pecas.intermediate",
+    "faixa": "visionario",
+    "dificuldade": "intermediate",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 3, 3],
+    "pecas": 5,
+    "atividade": "docs/aulas-interativas/visionario/matematica-olimpica/experiencias/nativas/oficina-intermediate.json",
+    "geometria": {
+      "id": "mo-visionario-1",
+      "nome": "Montagem 3×3×3",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "d",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 1, 0], [1, 0, 0], [1, 0, 1], [1, 0, 2], [1, 1, 0], [1, 1, 1], [1, 1, 2]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 1, 0], [0, 1, 1], [1, 0, 1], [1, 1, 1]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [0, 0, 1], [0, 0, 2], [0, 1, 1], [0, 1, 2], [1, 0, 1], [1, 0, 2]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 1, 0], [0, 2, 0], [1, 0, 0], [1, 1, 0], [2, 0, 0], [2, 0, 1], [2, 0, 2]]
+        },
+        {
+          "id": "p5",
+          "nome": "Peça 5",
+          "cor": "#0b7a3e",
+          "celulas": [[0, 0, 0], [0, 1, 0]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 2, 0],
+        [1, 2, 0],
+        [2, 2, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1],
+        [0, 2, 1],
+        [1, 2, 1],
+        [2, 2, 1],
+        [0, 0, 2],
+        [1, 0, 2],
+        [2, 0, 2],
+        [0, 1, 2],
+        [1, 1, 2],
+        [2, 1, 2],
+        [0, 2, 2],
+        [1, 2, 2],
+        [2, 2, 2]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p5": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.visionario.oficina-pecas.advanced",
+    "faixa": "visionario",
+    "dificuldade": "advanced",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 3, 3],
+    "pecas": 6,
+    "atividade": "docs/aulas-interativas/visionario/matematica-olimpica/experiencias/nativas/oficina-advanced.json",
+    "geometria": {
+      "id": "mo-visionario-2",
+      "nome": "Montagem 3×3×3",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "d",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [
+            [0, 0, 0],
+            [0, 0, 1],
+            [0, 0, 2],
+            [0, 1, 0],
+            [0, 1, 1],
+            [1, 0, 0],
+            [1, 1, 0],
+            [1, 1, 1],
+            [2, 0, 0],
+            [2, 1, 0],
+            [2, 1, 1]
+          ]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [0, 0, 1], [1, 0, 1], [2, 0, 1]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [1, 0, 0], [2, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0], [1, 0, 0]]
+        },
+        {
+          "id": "p5",
+          "nome": "Peça 5",
+          "cor": "#0b7a3e",
+          "celulas": [[0, 0, 0], [0, 1, 0]]
+        },
+        {
+          "id": "p6",
+          "nome": "Peça 6",
+          "cor": "#a3271f",
+          "celulas": [[0, 0, 0], [1, 0, 0], [1, 0, 1], [1, 1, 1], [2, 0, 0]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 2, 0],
+        [1, 2, 0],
+        [2, 2, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1],
+        [0, 2, 1],
+        [1, 2, 1],
+        [2, 2, 1],
+        [0, 0, 2],
+        [1, 0, 2],
+        [2, 0, 2],
+        [0, 1, 2],
+        [1, 1, 2],
+        [2, 1, 2],
+        [0, 2, 2],
+        [1, 2, 2],
+        [2, 2, 2]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 2,
+        "z": 2,
+        "o": 0
+      },
+      "p4": {
+        "x": 1,
+        "y": 1,
+        "z": 2,
+        "o": 0
+      },
+      "p5": {
+        "x": 2,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p6": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.realizador.oficina-pecas.basic",
+    "faixa": "realizador",
+    "dificuldade": "basic",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 2],
+    "pecas": 3,
+    "atividade": "docs/aulas-interativas/realizador/matematica-olimpica/experiencias/nativas/oficina-basic.json",
+    "geometria": {
+      "id": "mo-realizador-0",
+      "nome": "Montagem 3×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "d",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [2, 0, 1]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [1, 0, 0], [1, 0, 1], [2, 0, 0], [2, 0, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.realizador.oficina-pecas.intermediate",
+    "faixa": "realizador",
+    "dificuldade": "intermediate",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 2, 2],
+    "pecas": 4,
+    "atividade": "docs/aulas-interativas/realizador/matematica-olimpica/experiencias/nativas/oficina-intermediate.json",
+    "geometria": {
+      "id": "mo-realizador-1",
+      "nome": "Montagem 3×2×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "d",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 0], [0, 0, 1], [0, 1, 1]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 1, 0], [1, 0, 0], [1, 1, 0], [2, 0, 0], [2, 0, 1]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 1,
+        "y": 0,
+        "z": 1,
+        "o": 0
+      },
+      "p3": {
+        "x": 2,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  },
+  {
+    "id": "mo.realizador.oficina-pecas.advanced",
+    "faixa": "realizador",
+    "dificuldade": "advanced",
+    "motor": "pieces-v1",
+    "dimensoes": [3, 3, 2],
+    "pecas": 6,
+    "atividade": "docs/aulas-interativas/realizador/matematica-olimpica/experiencias/nativas/oficina-advanced.json",
+    "geometria": {
+      "id": "mo-realizador-2",
+      "nome": "Montagem 3×3×2",
+      "conhecidoComo": "Oficina de peças do Sistema Zero",
+      "faixa": "d",
+      "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+      "tipo": "malha-espaco",
+      "pecas": [
+        {
+          "id": "p1",
+          "nome": "Peça 1",
+          "cor": "#0b6b74",
+          "celulas": [[0, 0, 1], [1, 0, 0], [1, 0, 1], [1, 1, 1], [2, 0, 1], [2, 1, 1]]
+        },
+        {
+          "id": "p2",
+          "nome": "Peça 2",
+          "cor": "#1b5cf3",
+          "celulas": [[0, 0, 0], [0, 1, 0]]
+        },
+        {
+          "id": "p3",
+          "nome": "Peça 3",
+          "cor": "#a34a00",
+          "celulas": [[0, 0, 0], [0, 1, 0]]
+        },
+        {
+          "id": "p4",
+          "nome": "Peça 4",
+          "cor": "#7036a7",
+          "celulas": [[0, 0, 0]]
+        },
+        {
+          "id": "p5",
+          "nome": "Peça 5",
+          "cor": "#0b7a3e",
+          "celulas": [[0, 0, 1], [1, 0, 0], [1, 0, 1], [2, 0, 1]]
+        },
+        {
+          "id": "p6",
+          "nome": "Peça 6",
+          "cor": "#a3271f",
+          "celulas": [[0, 0, 0], [1, 0, 0], [2, 0, 0]]
+        }
+      ],
+      "alvo": [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+        [1, 1, 0],
+        [2, 1, 0],
+        [0, 2, 0],
+        [1, 2, 0],
+        [2, 2, 0],
+        [0, 0, 1],
+        [1, 0, 1],
+        [2, 0, 1],
+        [0, 1, 1],
+        [1, 1, 1],
+        [2, 1, 1],
+        [0, 2, 1],
+        [1, 2, 1],
+        [2, 2, 1]
+      ]
+    },
+    "referencia": {
+      "p1": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "o": 0
+      },
+      "p2": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p3": {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p4": {
+        "x": 0,
+        "y": 2,
+        "z": 1,
+        "o": 0
+      },
+      "p5": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "o": 0
+      },
+      "p6": {
+        "x": 0,
+        "y": 2,
+        "z": 0,
+        "o": 0
+      }
+    },
+    "transferencia": {
+      "topic": "cubos",
+      "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+      "answer": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "kind": "justification",
+      "solution": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+      "rubric": [
+        "Constrói ou descreve dois exemplos válidos.",
+        "Confere a mesma projeção frontal.",
+        "Aponta uma informação que distingue os exemplos."
+      ],
+      "hints": [
+        "Teste um caso pequeno e registre sua estratégia.",
+        "Explique por que a ideia funciona para todos os casos permitidos."
+      ]
+    },
+    "implementacao": "manifesto nativo; rascunho local, não publicado"
+  }
+]

@@ -1,0 +1,299 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 212,
+      "y": 144,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1652,
+      "y": 148,
+      "escala": 0.93
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1282,
+      "y": 150,
+      "escala": 0.96,
+      "ate": "Ele fez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-caderno",
+      "id": "pagina",
+      "x": 382,
+      "y": 253,
+      "escala": 1,
+      "de": "Ele fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-figura-1",
+      "id": "a-mais-0",
+      "x": 522,
+      "y": 329,
+      "escala": 1.42,
+      "de": {
+        "fala": "três figurinhas a mais que",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Ele fez"
+    },
+    {
+      "arte": "clube-detetive-figura-2",
+      "id": "a-mais-1",
+      "x": 698,
+      "y": 329,
+      "escala": 1.42,
+      "de": {
+        "fala": "três figurinhas a mais que",
+        "offset": -0.009999999999999981,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Ele fez"
+    },
+    {
+      "arte": "clube-detetive-figura-3",
+      "id": "a-mais-2",
+      "x": 874,
+      "y": 329,
+      "escala": 1.42,
+      "de": {
+        "fala": "três figurinhas a mais que",
+        "offset": 0.16000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Ele fez"
+    },
+    {
+      "arte": "clube-detetive-nome-deb",
+      "id": "autor-deb",
+      "x": 412,
+      "y": 374,
+      "escala": 0.96,
+      "de": "Ele fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-faixa-rosa",
+      "id": "linha-deb",
+      "x": 655,
+      "y": 367,
+      "escala": 1,
+      "de": "Ele fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-constelacao",
+      "id": "estrelas-deb",
+      "x": 655,
+      "y": 367,
+      "escala": 1,
+      "de": "com estrelinhas",
+      "ate": {
+        "fala": "Ainda não",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-nome-ded",
+      "id": "autor-ded",
+      "x": 412,
+      "y": 588,
+      "escala": 0.96,
+      "de": "Ele fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-faixa-azul",
+      "id": "linha-ded",
+      "x": 655,
+      "y": 581,
+      "escala": 1,
+      "de": "Ele fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-constelacao",
+      "id": "estrelas-ded",
+      "x": 655,
+      "y": 581,
+      "escala": 1,
+      "de": "com estrelinhas",
+      "ate": {
+        "fala": "Ainda não",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-adesivos-3",
+      "id": "extensao",
+      "x": 1155,
+      "y": 367,
+      "escala": 1,
+      "de": "fica mais comprida",
+      "pulsar": ["três a mais no fim"]
+    },
+    {
+      "arte": "clube-detetive-figura-1",
+      "id": "extra-0",
+      "x": 1174,
+      "y": 385,
+      "escala": 0.61,
+      "de": {
+        "fala": "com um pedaço",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-figura-2",
+      "id": "extra-1",
+      "x": 1274,
+      "y": 385,
+      "escala": 0.61,
+      "de": {
+        "fala": "com um pedaço",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-figura-3",
+      "id": "extra-2",
+      "x": 1374,
+      "y": 385,
+      "escala": 0.61,
+      "de": {
+        "fala": "com um pedaço",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pagina",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 941,
+      "centroY": 514,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ele fez",
+      "ate": "Esse desenho",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pagina",
+      "plano": "detalhe",
+      "zoom": 1.45,
+      "centroX": 941,
+      "centroY": 514,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Ainda não",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "de quem é",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.18,
+      "pose": "apresentar",
+      "segundos": 1.85
+    },
+    {
+      "ator": "helena",
+      "em": "Esse desenho",
+      "pose": "escuta",
+      "segundos": 3.72,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Esse desenho",
+      "pose": "pensar",
+      "segundos": 3.18,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "de quem é",
+      "pose": "escuta",
+      "segundos": 5.2,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "a da Debinha",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.06,
+      "alvo": "extensao"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha tem três figurinhas a mais.",
+      "ilustracao": "a-mais-0"
+    },
+    {
+      "acao": "Dedé desenha duas barras iguais.",
+      "ilustracao": "pagina"
+    },
+    {
+      "acao": "Retirar o enfeite preserva os comprimentos.",
+      "ilustracao": "estrelas-deb"
+    },
+    {
+      "acao": "As três figurinhas ampliam apenas a barra da Debinha.",
+      "ilustracao": "extensao"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

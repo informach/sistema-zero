@@ -1,0 +1,360 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1643,
+      "y": 190,
+      "escala": 1.03,
+      "de": "A Debinha quis",
+      "ate": "Agora o que cobre"
+    },
+    {
+      "id": "zappy",
+      "x": 1294,
+      "y": 288,
+      "escala": 1.13,
+      "de": "Faça o joinha",
+      "ate": "A Debinha abriu"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-pes-guia",
+      "id": "lembrar",
+      "x": 768,
+      "y": 248,
+      "escala": 1.23,
+      "ate": "A Debinha quis"
+    },
+    {
+      "arte": "clube-pes-pinguim",
+      "id": "ave",
+      "x": 811,
+      "y": 193,
+      "escala": 1.87,
+      "de": "A Debinha quis",
+      "ate": "o palpite"
+    },
+    {
+      "arte": "clube-pes-palpite",
+      "id": "palpite",
+      "x": 595,
+      "y": 211,
+      "escala": 1,
+      "de": "o palpite",
+      "ate": "A Debinha abriu"
+    },
+    {
+      "arte": "clube-pes-pinguim",
+      "id": "voar",
+      "x": 735,
+      "y": 304,
+      "escala": 0.97,
+      "de": "o palpite",
+      "ate": "A Debinha abriu",
+      "mover": [
+        {
+          "em": "Sim o pinguim",
+          "x": 737,
+          "y": 223,
+          "duracao": 0.78,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Sim o pinguim",
+            "offset": 0.84,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 718,
+          "y": 277,
+          "duracao": 0.8,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Sim o pinguim",
+            "offset": 1.72,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 755,
+          "y": 233,
+          "duracao": 0.6,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-pes-selo2",
+      "id": "selo2",
+      "x": 960,
+      "y": 553,
+      "escala": 0.89,
+      "de": "Mesmo assim",
+      "ate": "A Debinha abriu"
+    },
+    {
+      "arte": "clube-pes-indice",
+      "id": "indice",
+      "x": 652,
+      "y": 228,
+      "escala": 1.05,
+      "de": "A Debinha abriu",
+      "ate": "O pinguim tem"
+    },
+    {
+      "arte": "clube-pes-linha",
+      "id": "linha",
+      "x": 689,
+      "y": 456,
+      "escala": 1.05,
+      "de": "pinguim no índice",
+      "ate": "O pinguim tem"
+    },
+    {
+      "arte": "clube-pes-nada",
+      "id": "nada",
+      "x": 964,
+      "y": 229,
+      "escala": 1,
+      "de": "O pinguim tem",
+      "ate": "Agora o que cobre"
+    },
+    {
+      "arte": "clube-pes-nadar",
+      "id": "movel",
+      "x": 1162,
+      "y": 329,
+      "escala": 1,
+      "de": "O pinguim tem",
+      "ate": "Agora o que cobre",
+      "mover": [
+        {
+          "em": "Ele nada",
+          "x": 1002,
+          "y": 341,
+          "duracao": 1.48,
+          "arco": 35
+        }
+      ]
+    },
+    {
+      "arte": "clube-pes-palpite",
+      "id": "errado",
+      "x": 472,
+      "y": 229,
+      "escala": 0.94,
+      "de": "O pinguim tem",
+      "ate": "Agora o que cobre"
+    },
+    {
+      "arte": "clube-pes-pinguim",
+      "id": "falso",
+      "x": 587,
+      "y": 279,
+      "escala": 0.99,
+      "de": "O pinguim tem",
+      "ate": "Agora o que cobre"
+    },
+    {
+      "arte": "clube-pes-selo0",
+      "id": "xis",
+      "x": 840,
+      "y": 172,
+      "escala": 0.89,
+      "de": "Joinha para baixo",
+      "ate": "Agora o que cobre"
+    },
+    {
+      "arte": "clube-pes-selo1",
+      "id": "visto",
+      "x": 1338,
+      "y": 172,
+      "escala": 0.89,
+      "de": "Joinha para baixo",
+      "ate": "Agora o que cobre"
+    },
+    {
+      "arte": "clube-pes-coelho",
+      "id": "coelho",
+      "x": 854,
+      "y": 138,
+      "escala": 1.85,
+      "de": "Agora o que cobre"
+    },
+    {
+      "arte": "clube-pes-capitulo0",
+      "id": "capitulo0",
+      "x": 523,
+      "y": 555,
+      "escala": 1,
+      "de": "Agora o que cobre"
+    },
+    {
+      "arte": "clube-pes-capitulo1",
+      "id": "capitulo1",
+      "x": 1001,
+      "y": 555,
+      "escala": 1,
+      "de": "Agora o que cobre"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.66,
+      "centroX": 588,
+      "centroY": 381,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Faça o joinha",
+      "ate": "se acha que não"
+    },
+    {
+      "alvo": "indice",
+      "plano": "detalhe",
+      "zoom": 1.88,
+      "centroX": 965,
+      "centroY": 437,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A Debinha abriu",
+      "ate": "O pinguim tem",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "nada",
+      "plano": "detalhe",
+      "zoom": 1.63,
+      "centroX": 969,
+      "centroY": 467,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O pinguim tem",
+      "ate": "Joinha para baixo",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.18,
+      "centroX": 831,
+      "centroY": 472,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora o que cobre"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "se o pinguim voa",
+      "pose": "pensar",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "Faça o joinha",
+      "pose": "joinha-cima",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "ou para baixo se acha que não",
+      "pose": "joinha-baixo",
+      "segundos": 1.51
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "ou para baixo se acha que não",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 1.92,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Joinha para baixo",
+      "pose": "joinha-baixo",
+      "segundos": 1.34
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Joinha para baixo",
+      "pose": "joinha-baixo",
+      "segundos": 1.34
+    },
+    {
+      "ator": "helena",
+      "em": "Agora o que cobre",
+      "pose": "apresentar",
+      "segundos": 1.62
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Perguntar se o pinguim voa.",
+      "ilustracao": "ave"
+    },
+    {
+      "acao": "Destacar que a afirmação é um palpite.",
+      "ilustracao": "palpite"
+    },
+    {
+      "acao": "Localizar o pinguim no índice.",
+      "ilustracao": "linha"
+    },
+    {
+      "acao": "Ver o pinguim nadar.",
+      "ilustracao": "movel"
+    },
+    {
+      "acao": "Conferir o palpite com o guia.",
+      "ilustracao": "visto"
+    },
+    {
+      "acao": "Escolher o capítulo do livro.",
+      "ilustracao": "coelho"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Mas a resposta veio com tanta certeza!",
+      "tomada": "fala-zappy-exp-comp-11"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

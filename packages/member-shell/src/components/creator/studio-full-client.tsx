@@ -1,6 +1,7 @@
 'use client'
 
 import type { AiCreditsView } from '@sistemazero/core/ai-credits'
+import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { useFreeStudioOptions } from '@sistemazero/member-shell/components/studio/use-free-options'
 // O CSS do Estúdio (tokens + @theme que GERA as utilitárias sz-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — um JS-import aqui só
@@ -10,15 +11,36 @@ import { requestPersistentStorage } from '@sistemazero/member-shell/lib/persiste
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import { useIsDesktop } from '@sistemazero/member-shell/lib/use-is-desktop'
-import { RefreshCw } from 'lucide-react'
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
+import { AltoDaGaleria, VoltarDaPlataforma } from '@sistemazero/ui/kids/galeria'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { enderecoDoPro } from '../../lib/arquipelago-pro-mensagem'
 import { concluirStudio } from '../../lib/arquipelago-studio'
+import {
+  creationSourceFromServer,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
+import { moldaHiddenModels } from '../../lib/molda-hidden-models'
+import { createMultiplayerOnlineAdapter, kidsInvitationLink } from '../../lib/multiplayer-online'
+import { loadPensaIdeaStory, pensaIdeaBoardPath, resolvePensaIdeaBoard } from '../../lib/pensa-idea'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
 import {
   clearPensaRestore,
@@ -33,14 +55,32 @@ import {
   pensaPlanIdFromStudioProjectId,
   pensaStudioProjectId,
 } from '../../lib/pensa-studio-link'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { resumeExistingCreation } from '../../lib/resume-creation'
-import { createStudioCloudSync } from '../../lib/studio-cloud'
+import { createStudioCloudSync, guardStudioUpload } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
+import { watchStudioGallery } from '../../lib/studio-gallery-refresh'
+import { createStudioGameMarks } from '../../lib/studio-game-marks'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
+import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
+import { AvisoDeFalha, Botao, EsperaCurta } from '../kids'
+import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
-import { PensaMissionBlocked } from './pensa-mission-blocked'
+import { ExploradorHostDaFerramenta } from './explorador-host'
+import {
+  enderecoDoPlano,
+  FerramentaNaoAbriu,
+  JogoEmOutroAparelho,
+  JogoNaoAbriu,
+  MissaoDeOutraPessoa,
+  MissaoNaoAbriu,
+  SemModoPro,
+} from './nao-abriu'
 import { StudioFullEditor } from './studio-full-editor'
+import * as studioGallery from './studio-gallery'
+import { VozDoZappyNoEstudio } from './studio-zappy-voice'
+import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -52,11 +92,12 @@ import { useStudioCreationLibraries } from './use-studio-creation-libraries'
 import { useStudioShare } from './use-studio-share'
 import { useStudioTaskSession } from './use-studio-task-session'
 import { useKidsStudioTutor } from './use-studio-tutor'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 // O package do Estúdio é pesado (Monaco/Blockly/IndexedDB) e NÃO roda no SSR — por
-// isso carregamos o módulo inteiro DENTRO de um effect (igual ao public-player) e o
+// isso carregamos a galeria DENTRO de um effect (igual ao public-player) e o
 // server renderiza só o placeholder. `mod` guarda os exports carregados.
-type StudioModule = typeof import('@sistemazero/studio')
+type StudioModule = typeof studioGallery
 type View =
   | { name: 'list' }
   | { name: 'editor' | 'pro'; projectId: string }
@@ -73,24 +114,39 @@ type View =
 export function StudioFullClient({
   viewerId,
   audience = 'kids',
+  frame = null,
+  hostBack = true,
+  creationSource,
   challenge = null,
   tier,
   showExamples = false,
+  multiplayerLab = false,
+  multiplayerRooms,
   exampleFilesBaseUrl,
   showPythonCreation = false,
   zappyEnabled = false,
+  aiChatOff = false,
   aiCredits = null,
   taskId = null,
   initialProjectId = null,
+  ideaBoardId: linkedBoardId = null,
   pintaOwned = false,
   moldaOwned = false,
   narrationEnabled = false,
   voiceInputEnabled = false,
+  recordedSpeechAllowed = false,
   onCompletionControlChange,
   embeddedInArquipelago = false,
+  preferencesReadOnly = false,
 }: {
   viewerId: string | null
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
+  /** `false` quando o host já mostra a seta de voltar por cima (o cabeçalho do Família). */
+  hostBack?: boolean
   /**
    * DESAFIO do mês (game jam) — presente SÓ quando a criança possui Clube +
    * Estúdio (a página checa as refs): liga o checkbox "Participar do Desafio"
@@ -106,6 +162,13 @@ export function StudioFullClient({
    * o cliente segue sem exemplos. Default `false`.
    */
   showExamples?: boolean
+  /** Laboratório do Multiplayer, só para a equipe interna (a página deriva de `session.role`). */
+  multiplayerLab?: boolean
+  /**
+   * MP-45: `'child'` liga a aba "Jogar junto" da criança (a página do Kids decide no servidor: o
+   * Multiplayer aberto para as famílias e a chave "Abrir salas com os jogos que criou").
+   */
+  multiplayerRooms?: 'child'
   /**
    * Onde a galeria busca os arquivos dos exemplos GRANDES (o jogo E), do mesmo domínio
    * (`studioExampleFilesBase()` do servidor). Sem ele, esses cards não aparecem.
@@ -115,12 +178,19 @@ export function StudioFullClient({
   showPythonCreation?: boolean
   /** Capacidade de oferta derivada no servidor; o BFF mantém o gate autoritativo. */
   zappyEnabled?: boolean
+  /** Os pais desligaram a conversa com o Zappy (Kids): sem a descrição com ajuda dele. */
+  aiChatOff?: boolean
   /** Saldo lido no Server Component. Nulo = não sei → o medidor não aparece. */
   aiCredits?: AiCreditsView | null
   /** Cartão de Criação aberto por `/estudio?missao=<id>`. */
   taskId?: string | null
   /** Resume an existing item from the creator hub; never creates a replacement. */
   initialProjectId?: string | null
+  /**
+   * O quadro do Pensa Faísca de onde veio o projeto (`?ideia=`, "Fazer no Estúdio"). Só vale com o
+   * `initialProjectId` daquele quadro: o editor mostra a faixa "Minha ideia" relida do quadro.
+   */
+  ideaBoardId?: string | null
   /**
    * Posse do PINTA (a página checa `refs=pinta,estudio-completo` numa ida) —
    * liga o "Trazer do Pinta" na aba "Imagens". Produtos vendidos à parte:
@@ -135,11 +205,40 @@ export function StudioFullClient({
   moldaOwned?: boolean
   narrationEnabled?: boolean
   voiceInputEnabled?: boolean
+  /**
+   * O gravador das falas da Cena Viva: a chave "Falas gravadas" dos pais, decidida pela página no
+   * servidor (só o Kids passa). Desligado (o padrão), o gravador não aparece.
+   */
+  recordedSpeechAllowed?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
   embeddedInArquipelago?: boolean
+  /** Sessão de suporte em leitura: conserva a escolha, sem oferecer gravação. */
+  preferencesReadOnly?: boolean
 }) {
   const localNamespace = creatorStorageNamespace(viewerId, audience)
+  // As marcas dos jogos (18/12/2026): o "Tirar daqui" esconde por 30 dias e o nome novo do
+  // responsável é aplicado aqui. Só o perfil da criança no Kids (o adulto não tem marcas).
+  const studioGameMarks = useMemo(
+    () => (audience === 'kids' && viewerId ? createStudioGameMarks({ viewerId }) : undefined),
+    [audience, viewerId],
+  )
   const router = useRouter()
+  const curatedPresentation = tier.presentationPolicy?.catalog === 'earned'
+  const {
+    presentation: pedagogicalPresentation,
+    controls: presentationControls,
+    preference: presentationPreference,
+    band: creatorBand,
+  } = useCreatorPresentationState({
+    tool: 'studio',
+    viewerId: curatedPresentation ? viewerId : null,
+    band: tier.presentationPolicy?.band ?? (audience === 'adult' ? 'realizador' : null),
+    readOnly: preferencesReadOnly,
+  })
+  const extensionPresentation = useMemo(
+    () => studioPresentationForTier(tier, presentationPreference.preference),
+    [tier, presentationPreference.preference],
+  )
   const [mod, setMod] = useState<StudioModule | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [view, setView] = useState<View>({ name: 'list' })
@@ -210,6 +309,16 @@ export function StudioFullClient({
     cancelPull: () => void
   } | null>(null)
   const cloud = cloudSync?.cloud ?? null
+  const editingId = view.name === 'editor' ? view.projectId : null
+  useEffect(() => {
+    if (!cloud?.supported || !editingId) return
+    return guardStudioUpload(cloud, editingId, window)
+  }, [cloud, editingId])
+
+  useEffect(() => {
+    if (!cloudSync?.cloud.supported || view.name !== 'list' || taskId || initialProjectId) return
+    return watchStudioGallery(cloudSync.pullMissing)
+  }, [cloudSync, view.name, taskId, initialProjectId])
   /** Reconcile the authoritative saved revision before opening a restored game. */
   const preparePensaOpen = useCallback(
     async (projectId: string): Promise<void> => {
@@ -310,6 +419,7 @@ export function StudioFullClient({
     update: updateTaskProgress,
   } = usePensaMissionHandoff(taskId, 'studio', viewerId)
 
+  const source = creationSourceFromServer(creationSource)
   const loadStudio = useCallback(
     async (isCurrent?: () => boolean) => {
       setMod(null)
@@ -318,7 +428,10 @@ export function StudioFullClient({
       // despejá-los (Safari ~7 dias sem visita; pressão de disco). Best-effort, 1×/sessão.
       requestPersistentStorage()
       try {
-        const m = await import('@sistemazero/studio')
+        // A galeria chega junto com esta rota autorizada, sem esperar pela hidratação
+        // para iniciar outra rodada de downloads. O editor continua sob demanda.
+        // Deixe a limpeza de uma montagem cancelada ocorrer antes de ligar o espelho.
+        const m = await Promise.resolve(studioGallery)
         if (isCurrent && !isCurrent()) return
         // Isola o armazenamento LOCAL por PERFIL (kids): irmãos no mesmo navegador NÃO compartilham
         // a lista de projetos. ANTES de renderizar a ProjectList. Vazio (sem sessão) = store padrão.
@@ -339,6 +452,7 @@ export function StudioFullClient({
           const nextCloud = createStudioCloudTransport({
             viewerId,
             idleMs: 10_000,
+            source,
           })
           const sync = createStudioCloudSync({
             studio: m,
@@ -370,14 +484,12 @@ export function StudioFullClient({
           setSyncing(false)
         }
         setMod(m)
-        // Aquece os chunks pesados (Blockly/Monaco) enquanto a criança olha a lista.
-        m.prefetchStudioModes()
       } catch {
         if (isCurrent && !isCurrent()) return
         setLoadError(true)
       }
     },
-    [viewerId, localNamespace],
+    [viewerId, localNamespace, source],
   )
 
   useEffect(() => {
@@ -569,7 +681,24 @@ export function StudioFullClient({
     outline: taskOutline,
   })
 
-  const share = useStudioShare(challenge, audience === 'kids' || zappyEnabled)
+  // No Kids a descrição com o Zappy vale sem o posto, mas some com a conversa desligada pelos pais.
+  // Sala online do laboratório (Etapa 6.4): só junto do laboratório, que só a equipe recebe.
+  const multiplayerOnline = useMemo(
+    () =>
+      multiplayerLab || multiplayerRooms === 'child'
+        ? createMultiplayerOnlineAdapter(
+            undefined,
+            // A criança chama pelo link (`/sala#<código>` deste app); a equipe, pelo código.
+            multiplayerRooms === 'child' ? { invitationLink: kidsInvitationLink } : {},
+          )
+        : undefined,
+    [multiplayerLab, multiplayerRooms],
+  )
+  const share = useStudioShare(
+    challenge,
+    audience === 'kids' ? !aiChatOff : zappyEnabled,
+    audience === 'kids',
+  )
   const tutor = useKidsStudioTutor({
     viewerId,
     zappyEnabled,
@@ -580,11 +709,23 @@ export function StudioFullClient({
     audience,
   })
 
+  // Os desenhos tirados da galeria do Pinta não aparecem no "Trazer do Pinta" (19/12/2026).
+  const hiddenPinta = useMemo(
+    () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
+    [audience, viewerId],
+  )
+  const hiddenMolda = useMemo(
+    () => (audience === 'kids' ? moldaHiddenModels(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
+    hiddenPinta,
+    hiddenMolda,
+    { audience, creationSource },
   )
 
   // "Trazer da equipe": só no jogo de um plano do Pensa em equipe, para quem programa, e só
@@ -613,6 +754,56 @@ export function StudioFullClient({
       }
     },
     [precisaPrepararAbertura, preparePensaOpen],
+  )
+  // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Quadro que não é uma
+  // ideia da Faísca: sem faixa. Falha de rede ou do servidor: a faixa diz "Sua ideia não veio
+  // agora" com "Tentar de novo" (canvas "Estados da Faísca, parte 2"); o jogo abre igual.
+  const ideaProjectId = !taskId && view.name === 'editor' ? view.projectId : null
+  const ideaBoardId = resolvePensaIdeaBoard(
+    ideaProjectId,
+    ideaProjectId === initialProjectId ? linkedBoardId : null,
+    creatorBand === 'faisca',
+  )
+  const [loadedIdea, setLoadedIdea] = useState<{
+    story: PensaFaiscaStory | 'failed'
+    boardId: string
+    viewerId: string | null
+  } | null>(null)
+  const [ideaAttempt, setIdeaAttempt] = useState(0)
+  const ideaStory =
+    loadedIdea && loadedIdea.boardId === ideaBoardId && loadedIdea.viewerId === viewerId
+      ? loadedIdea.story
+      : null
+  useEffect(() => {
+    if (!ideaProjectId || !ideaBoardId) return
+    void ideaAttempt
+    const controller = new AbortController()
+    void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal).then(
+      (story) => {
+        if (!controller.signal.aborted)
+          setLoadedIdea(story ? { story, boardId: ideaBoardId, viewerId } : null)
+      },
+      () => {
+        if (!controller.signal.aborted)
+          setLoadedIdea({ story: 'failed', boardId: ideaBoardId, viewerId })
+      },
+    )
+    return () => controller.abort()
+  }, [ideaProjectId, ideaBoardId, viewerId, ideaAttempt])
+  const pensaIdea = useMemo(
+    () =>
+      ideaStory && ideaProjectId && ideaBoardId
+        ? {
+            story: ideaStory === 'failed' ? null : ideaStory,
+            ...(ideaStory === 'failed' ? { retry: () => setIdeaAttempt((n) => n + 1) } : {}),
+            projectId: ideaProjectId,
+            sync: async () => {
+              if (cloud?.supported) await cloud.confirm(ideaProjectId, { timeoutMs: 12000 })
+            },
+            onBack: () => window.location.assign(pensaIdeaBoardPath(ideaBoardId)),
+          }
+        : undefined,
+    [ideaStory, ideaProjectId, ideaBoardId, cloud],
   )
   const backToList = useCallback(() => {
     setView({ name: 'list' })
@@ -644,7 +835,54 @@ export function StudioFullClient({
   // O selo "Guardado na sua conta" fica na Topbar do editor e no cabeçalho da lista.
   // O menu lateral é controlado pela alça do shell Kids (`hostChrome.menu` é null).
   // UM provider cobre as duas raízes (lista e editor).
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, frame, hostBack })
+  // O "Ouvir" da plataforma (a voz do Zappy) para a galeria do Estúdio da Faísca (18/12/2026). Só o
+  // desenho do botão; quem decide o que é texto da criança (voz do aparelho) é a galeria.
+  const { askHelp, ajuda } = useAjudaAoLado(
+    'estudio',
+    tier.presentationPolicy?.band,
+    view.name === 'editor' || view.name === 'pro',
+    viewerId,
+  )
+  const studioHostChrome = useMemo(
+    () => ({ ...hostChrome, askHelp, syncing, listen: renderZappyPlatformListen }),
+    [hostChrome, askHelp, syncing],
+  )
+
+  // Um link direto também precisa da volta para Criar e dos apoios da galeria.
+  const faixaDaGaleria =
+    audience === 'kids' && !frame && !embeddedInArquipelago ? creatorBand : null
+  const naGaleria = (aviso: ReactNode) =>
+    faixaDaGaleria ? (
+      <CreatorPresentationProvider value={pedagogicalPresentation ?? null}>
+        <CreatorPresentationActionsProvider value={presentationControls ?? null}>
+          <ExploradorHostDaFerramenta
+            viewerId={viewerId}
+            enabled
+            voice={voiceInputEnabled}
+            context="Estúdio: o nome do meu jogo"
+          >
+            <div
+              className="kz-galeria kz-galeria--aviso"
+              data-ferramenta="estudio"
+              data-band={faixaDaGaleria}
+            >
+              <AltoDaGaleria
+                ferramenta="estudio"
+                faixa={faixaDaGaleria}
+                semPlaca={faixaDaGaleria === 'faisca'}
+                titulo={faixaDaGaleria === 'faisca' ? 'Criar' : undefined}
+                voltar={<VoltarDaPlataforma alto={hostChrome} />}
+                apoios={<CreatorPresentationControls so="apoios" />}
+              />
+              {aviso}
+            </div>
+          </ExploradorHostDaFerramenta>
+        </CreatorPresentationActionsProvider>
+      </CreatorPresentationProvider>
+    ) : (
+      aviso
+    )
 
   // O editor PREENCHE o espaço disponível: `flex-1` dentro do <main> do MainContainer
   // (no /estudio o main é `flex flex-col` de largura+altura totais). `min-h-[34rem]`
@@ -658,126 +896,46 @@ export function StudioFullClient({
   // dimensionam por `h-full` contando com isso.
   return (
     <div className={EMBEDDED_STUDIO_FRAME}>
+      <VozDoZappyNoEstudio />
       {taskHandoffStatus === 'error' ||
       // Missão de outra pessoa: depois de reler o guia, a tela certa é a da missão bloqueada
-      // (com "Voltar ao plano"), e não o erro da abertura.
+      // (com "Voltar para o plano"), e não o erro da abertura.
       (taskError && !(taskHandoff && !canOpenPensaMission(taskHandoff))) ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">{taskHandoffError ?? taskError}</p>
-            <div className="flex flex-wrap justify-center gap-2">
-              <button
-                type="button"
-                // Enquanto o guia é relido, tentar de novo começaria uma abertura que a releitura
-                // derruba no meio (a criança ficava sem tela e sem erro).
-                disabled={taskHandoffStatus === 'loading'}
-                onClick={() => {
-                  setTaskError(null)
-                  openedTaskKeyRef.current = null
-                  if (taskHandoffStatus === 'error') retryTaskHandoff()
-                  else setOpenAttempt((n) => n + 1)
-                }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground disabled:opacity-60"
-              >
-                <RefreshCw className="size-4" /> Tentar de novo
-              </button>
-              {taskId ? (
-                // A frase costuma mandar voltar ao plano ("a missão saiu do plano"): a saída
-                // precisa estar aqui, e não só o "Tentar de novo" que repete a mesma recusa.
-                <a
-                  href={
-                    handoffProjectId
-                      ? `/pensa?plano=${encodeURIComponent(handoffProjectId)}`
-                      : '/pensa'
-                  }
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border px-4 font-bold"
-                >
-                  Voltar ao plano
-                </a>
-              ) : null}
-            </div>
-          </div>
-        </div>
+        <MissaoNaoAbriu
+          motivo={taskHandoffError ?? taskError}
+          planoId={handoffProjectId}
+          relendo={taskHandoffStatus === 'loading'}
+          tentarDeNovo={() => {
+            setTaskError(null)
+            openedTaskKeyRef.current = null
+            if (taskHandoffStatus === 'error') retryTaskHandoff()
+            else setOpenAttempt((n) => n + 1)
+          }}
+        />
       ) : taskHandoff && !canOpenPensaMission(taskHandoff) ? (
         // A missão é de outra pessoa da equipe (ou a conta não tem o Estúdio): sem guia, sem
         // concluir, e com o caminho de volta ao plano.
-        <PensaMissionBlocked
-          reason={taskHandoff.availability.message}
-          onBackToPlan={() =>
-            router.push(`/pensa?plano=${encodeURIComponent(taskHandoff.project.id)}`)
-          }
-        />
+        naGaleria(
+          <MissaoDeOutraPessoa
+            ocupada={taskHandoff.availability.reason === 'claimed'}
+            motivo={taskHandoff.availability.message}
+            aoVoltar={() => router.push(enderecoDoPlano(taskHandoff.project.id))}
+          />,
+        )
       ) : missingTaskProject ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-md flex-col items-center gap-3">
-            <h2 className="font-black text-xl">Este projeto não está neste aparelho</h2>
-            <p className="text-muted-foreground">
-              Seu plano e seu progresso continuam guardados. Vamos buscar o jogo salvo na sua conta
-              para continuar.
-            </p>
-            <button
-              type="button"
-              onClick={() => void restoreMissingTaskProject()}
-              className="min-h-11 rounded-full bg-primary px-5 font-bold text-primary-foreground"
-            >
-              Buscar jogo na conta
-            </button>
-            <button
-              type="button"
-              onClick={() => window.location.assign('/pensa')}
-              className="min-h-11 rounded-full border border-border px-5 font-bold"
-            >
-              Voltar ao meu plano
-            </button>
-          </div>
-        </div>
+        naGaleria(
+          <JogoEmOutroAparelho
+            faisca={faixaDaGaleria === 'faisca'}
+            aoBuscar={() => void restoreMissingTaskProject()}
+            aoVoltar={() => window.location.assign(enderecoDoPlano())}
+          />,
+        )
       ) : loadError ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Estúdio.</p>
-            <button
-              type="button"
-              onClick={() => void loadStudio()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <FerramentaNaoAbriu ferramenta="estudio" tentarDeNovo={() => void loadStudio()} />
       ) : openingProject === 'error' ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-md flex-col gap-3">
-            <h2 className="sz-display text-xl">Não conseguimos abrir este jogo</h2>
-            <p className="text-sm text-muted-foreground">
-              {openingError ??
-                'Ele pode estar em outro aparelho ou aguardando conexão. Tente novamente ou procure na sua galeria.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="min-h-11 rounded-full bg-primary px-5 font-bold text-primary-foreground"
-            >
-              Tentar novamente
-            </button>
-            {openingPlanId ? (
-              <a
-                href={`/pensa?plano=${encodeURIComponent(openingPlanId)}`}
-                className="inline-flex min-h-11 items-center justify-center font-bold text-primary"
-              >
-                Voltar ao meu plano
-              </a>
-            ) : (
-              <a
-                href="/estudio"
-                className="inline-flex min-h-11 items-center justify-center font-bold text-primary"
-              >
-                Voltar à galeria
-              </a>
-            )}
-          </div>
-        </div>
+        naGaleria(<JogoNaoAbriu motivo={openingError} planoId={openingPlanId} />)
       ) : openingProject === 'loading' ? (
-        <EmbeddedAppLoadingBody label="Abrindo seu jogo…" />
+        <EmbeddedAppLoadingBody label="Abrindo seu jogo…" ferramenta="estudio" />
       ) : // Espera do guia da tarefa (deep link do Pensa) e espera do pacote viram
       // UMA só: os dois correm em paralelo, e mostrar dois textos diferentes em
       // sequência fazia `/estudio?missao=` ter uma tela a mais.
@@ -785,103 +943,123 @@ export function StudioFullClient({
       // nova NÃO troca o editor pela tela de carregamento: canvas, desfazer e posição ficam
       // (ver `useStudioTaskHandoff`).
       (taskHandoffStatus === 'loading' && !taskHandoff) || mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" />
+        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />
       ) : (
         // A moldura é BLOCO e a lista/o editor se dimensionam por `h-full`; o Provider
         // não é elemento DOM, então nada entra no fluxo. A região viva do selo fica no
         // host (sr-only, absoluta: também fora do fluxo).
-        <mod.StudioHostChromeProvider value={hostChrome}>
-          <HostChromeAnnouncer text={announcement} />
-          {view.name === 'list' ? (
-            <div className="flex h-full min-h-0 flex-col">
-              {pythonCreationVisible &&
-                (freeOptions.loading || freeOptions.error || freeOptions.unavailable) && (
-                  <div
-                    role={freeOptions.error ? 'alert' : 'status'}
-                    className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm"
-                  >
-                    {freeOptions.error ??
-                      (freeOptions.loading
-                        ? 'Consultando ambientes Python…'
-                        : 'Python ainda não está disponível para novos projetos.')}
-                    {freeOptions.error && (
-                      <button
-                        type="button"
-                        className="min-h-10 rounded px-3 font-semibold underline"
-                        onClick={freeOptions.retry}
-                      >
-                        Tentar novamente
-                      </button>
-                    )}
-                  </div>
-                )}
-              <div className="min-h-0 flex-1">
-                <mod.ProjectList
-                  onOpenProject={openProject}
-                  theme={studioTheme}
-                  professional={proAvailable}
-                  javascriptAvailable={
-                    tier.allowBlocks === undefined || tier.allowBlocks.length > 0
-                  }
-                  authorizeJavaScript={authorizeJavaScriptCreation}
-                  authorizePythonImport={freeOptions.authorizeImport}
-                  pythonCreation={pythonCreationVisible ? freeOptions.creation : undefined}
-                  pythonDiscovery={pythonCreationVisible ? freeOptions : undefined}
-                  initialExtensions={tier.initialExtensions}
-                  allowedExtensions={tier.allowedExtensions}
-                  showExamples={showExamples}
-                  exampleFilesBaseUrl={exampleFilesBaseUrl}
-                  sections={projectSections}
-                />
-              </div>
-            </div>
-          ) : view.name === 'pro-denied' ? (
-            <div role="alert" className="grid h-full place-content-center gap-4 p-6 text-center">
-              <p>O modo Pro não está disponível nesta conta ou neste dispositivo.</p>
-              <button
-                type="button"
-                onClick={() => setView({ name: 'list' })}
-                className="rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground"
-              >
-                Voltar à galeria
-              </button>
-            </div>
-          ) : view.name === 'pro' ? (
-            // O modo Código por cima do jogo abre a rota isolada num quadro (lacunas, 01/11/2026):
-            // a página do jogo fica sem `unsafe-eval`; o quadro reconcilia a nuvem e, ao sair,
-            // sobe o projeto e avisa aqui.
-            <ArquipelagoProFrame
-              src={enderecoDoPro({ projetoId: view.projectId })}
-              titulo="Estúdio Pro"
-              onMensagem={(m) => {
-                if (m.evento === 'saiu') exitEditor()
-              }}
-            />
-          ) : (
-            <StudioFullEditor
-              key={JSON.stringify([viewerId, view.projectId])}
-              audience={audience}
-              mod={mod}
-              projectId={view.projectId}
+        <CreatorPresentationProvider value={pedagogicalPresentation ?? null}>
+          <CreatorPresentationActionsProvider value={presentationControls ?? null}>
+            <ExploradorHostDaFerramenta
               viewerId={viewerId}
-              onExit={exitEditor}
-              share={share}
-              tutor={tutor}
-              theme={studioTheme}
-              tier={tier}
-              showExamples={showExamples}
-              professional={proAvailable && tier.canPromoteToPro}
-              taskSession={taskSession}
-              pintaLibrary={pintaLibrary}
-              moldaLibrary={moldaLibrary}
-              teamLibrary={teamLibrary}
-              onCompletionControlChange={registerCompletionControl}
-              onOpenEmbeddedPro={embeddedInArquipelago ? openEmbeddedPro : undefined}
-              // A versão em blocos de um Pro convertido abre como qualquer projeto da lista.
-              onOpenProject={embeddedInArquipelago ? undefined : openProject}
-            />
-          )}
-        </mod.StudioHostChromeProvider>
+              enabled={audience === 'kids'}
+              voice={voiceInputEnabled}
+              context="Estúdio: o nome do meu jogo"
+              mural={Boolean(share)}
+            >
+              <ComAjudaAoLado ajuda={ajuda}>
+                <mod.StudioHostChromeProvider value={studioHostChrome}>
+                  <HostChromeAnnouncer text={announcement} />
+                  {view.name === 'list' ? (
+                    <div className="flex h-full min-h-0 flex-col">
+                      {pythonCreationVisible &&
+                        (freeOptions.loading || freeOptions.error || freeOptions.unavailable) && (
+                          <div className="kz-linha px-(--fx-vao) pt-(--fx-vao)">
+                            {freeOptions.error ? (
+                              <>
+                                <AvisoDeFalha>{freeOptions.error}</AvisoDeFalha>
+                                <Botao papel="denovo" onClick={freeOptions.retry}>
+                                  Tentar de novo
+                                </Botao>
+                              </>
+                            ) : freeOptions.loading ? (
+                              <EsperaCurta>Procurando o Python</EsperaCurta>
+                            ) : (
+                              <p role="status" className="kz-apoio">
+                                Python ainda não está disponível para novos projetos.
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      <div className="min-h-0 flex-1">
+                        <mod.ProjectList
+                          onOpenProject={openProject}
+                          theme={studioTheme}
+                          professional={proAvailable}
+                          javascriptAvailable={
+                            tier.allowBlocks === undefined || tier.allowBlocks.length > 0
+                          }
+                          authorizeJavaScript={authorizeJavaScriptCreation}
+                          authorizePythonImport={freeOptions.authorizeImport}
+                          pythonCreation={pythonCreationVisible ? freeOptions.creation : undefined}
+                          pythonDiscovery={pythonCreationVisible ? freeOptions : undefined}
+                          initialExtensions={tier.initialExtensions}
+                          // Faísca e Explorador: o "Novo projeto" escolhe o palco da Cena Viva (C7b-a).
+                          cenaVivaCreation={tier.cenaViva}
+                          cenaVivaOtherGames={tier.cenaVivaOtherGames === true}
+                          allowedExtensions={tier.allowedExtensions}
+                          extensionPresentation={extensionPresentation}
+                          grantedBlockIds={tier.allowBlocks}
+                          showExamples={showExamples}
+                          exampleFilesBaseUrl={exampleFilesBaseUrl}
+                          sections={projectSections}
+                          gameMarks={studioGameMarks}
+                        />
+                      </div>
+                    </div>
+                  ) : view.name === 'pro-denied' ? (
+                    <SemModoPro aoVoltar={() => setView({ name: 'list' })} />
+                  ) : view.name === 'pro' ? (
+                    // O modo Código por cima do jogo abre a rota isolada num quadro (lacunas, 01/11/2026):
+                    // a página do jogo fica sem `unsafe-eval`; o quadro reconcilia a nuvem e, ao sair,
+                    // sobe o projeto e avisa aqui.
+                    <ArquipelagoProFrame
+                      src={enderecoDoPro({ projetoId: view.projectId })}
+                      titulo="Estúdio Pro"
+                      onMensagem={(m) => {
+                        if (m.evento === 'saiu') exitEditor()
+                      }}
+                    />
+                  ) : (
+                    <StudioFullEditor
+                      key={JSON.stringify([viewerId, view.projectId])}
+                      audience={audience}
+                      mod={mod}
+                      projectId={view.projectId}
+                      viewerId={viewerId}
+                      onExit={exitEditor}
+                      share={share}
+                      tutor={tutor}
+                      theme={studioTheme}
+                      tier={tier}
+                      pedagogicalPresentation={pedagogicalPresentation}
+                      creatorBand={creatorBand}
+                      presentationControls={presentationControls}
+                      extensionPresentation={extensionPresentation}
+                      showExamples={showExamples}
+                      multiplayerLab={multiplayerLab}
+                      multiplayerRooms={multiplayerRooms}
+                      multiplayerOnline={multiplayerOnline}
+                      recordedSpeechAllowed={recordedSpeechAllowed}
+                      professional={proAvailable && tier.canPromoteToPro}
+                      taskSession={taskSession}
+                      {...(pensaIdea && view.projectId === pensaIdea.projectId
+                        ? { pensaIdea }
+                        : {})}
+                      pintaLibrary={pintaLibrary}
+                      moldaLibrary={moldaLibrary}
+                      teamLibrary={teamLibrary}
+                      onCompletionControlChange={registerCompletionControl}
+                      onOpenEmbeddedPro={embeddedInArquipelago ? openEmbeddedPro : undefined}
+                      // A versão em blocos de um Pro convertido abre como qualquer projeto da lista.
+                      onOpenProject={embeddedInArquipelago ? undefined : openProject}
+                    />
+                  )}
+                </mod.StudioHostChromeProvider>
+              </ComAjudaAoLado>
+            </ExploradorHostDaFerramenta>
+          </CreatorPresentationActionsProvider>
+        </CreatorPresentationProvider>
       )}
     </div>
   )

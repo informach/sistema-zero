@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
 import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
 import { ProfileAdmissionService } from '../../src/application/profiles/profile-admission.service'
 import { UpdateProfileDetailsService } from '../../src/application/profiles/update-profile.service'
@@ -8,6 +9,7 @@ import {
   assertMayEnableVoiceInput,
   VOICE_INPUT_SUPPORT_FORBIDDEN_MESSAGE,
 } from '../../src/application/profiles/voice-input.policy'
+import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import { ProfileAggregate, type VoiceInputActor } from '../../src/domain/profile/profile.aggregate'
 import { VoiceInputSupportCannotEnableError } from '../../src/domain/profile/profile.errors'
 import { ParentReauthenticationRequiredError } from '../../src/domain/study-access/errors'
@@ -319,5 +321,92 @@ describe('fala da criança: serviços de perfil', () => {
     expect(profiles.byId.get(profile.id)?.voiceInputEnabled).toBe(false)
     expect(profiles.byId.get(profile.id)?.name).toBe('Sofia Maria')
     expect(profiles.voiceInputEvents.map((event) => event.enabled)).toEqual([false])
+  })
+})
+
+describe('ditado de recados no perfil da sessão de estudo', () => {
+  function setup() {
+    const repo = new InMemoryProfileRepository()
+    const profile = newProfile()
+    repo.byId.set(profile.id, { ...profile.toSnapshot(), admissionState: 'ready' })
+    const claims: AccessTokenClaims = {
+      sub: profile.id,
+      pfl: { accountId: ACCOUNT },
+      kids: {
+        kind: 'student',
+        grantId: randomUUID(),
+        deviceId: randomUUID(),
+        sessionId: randomUUID(),
+      },
+      email: 'qa@example.invalid',
+      firstName: 'Conta',
+      lastName: 'Teste',
+      role: 'admin',
+      status: 'active',
+    }
+    return { repo, profile, claims }
+  }
+
+  test('a mesma sessão acompanha a autorização vigente do próprio perfil e a retirada', async () => {
+    const { repo, claims } = setup()
+    let enabled = true
+    const service = new GetOwnProfileService(
+      repo,
+      { validateSession: async () => true },
+      {
+        async current(selection) {
+          expect(selection).toEqual({
+            profileId: claims.sub,
+            purpose: 'voice_messages',
+            context: { kind: 'platform' },
+          })
+          return {
+            selection,
+            state: enabled ? 'allowed' : 'denied',
+            reason: enabled ? 'current_consent' : 'negative_decision',
+            decisionRefs: [randomUUID()],
+            validUntil: new Date(Date.now() + 2000).toISOString(),
+          }
+        },
+      },
+    )
+    expect(await service.execute(claims)).toMatchObject({
+      voiceMessagesEnabled: true,
+      voiceInputEnabled: false,
+    })
+    enabled = false
+    expect(await service.execute(claims)).toMatchObject({
+      voiceMessagesEnabled: false,
+      voiceInputEnabled: false,
+    })
+  })
+
+  test('um perfil convertido não herda o aceite antigo e o erro de leitura não derruba a tela', async () => {
+    const { repo, claims, profile } = setup()
+    repo.byId.set(profile.id, {
+      ...profile.toSnapshot(),
+      admissionState: 'ready',
+      voiceInputEnabled: true,
+      voiceInputEnabledAt: T0,
+    })
+    repo.canUseLegacySession = async () => false
+    const service = new GetOwnProfileService(
+      repo,
+      { validateSession: async () => true },
+      {
+        current: async () => {
+          throw Error('indisponível')
+        },
+      },
+    )
+    expect(await service.execute(claims)).toMatchObject({
+      voiceMessagesEnabled: false,
+      voiceInputEnabled: false,
+    })
+    repo.canUseLegacySession = async () => true
+    expect(await service.execute(claims)).toMatchObject({
+      voiceMessagesEnabled: true,
+      voiceInputEnabled: true,
+    })
   })
 })

@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import {
   SCENE_FIRST_STEPS_COPY as copy,
@@ -40,6 +41,7 @@ export function SceneFirstSteps({
   inline?: boolean
 }) {
   const [open, setOpen] = useState(false)
+  const presentation = useCreatorPresentation()
   const [chosen, setTopic] = useState(context)
   const { can } = useMoldaToolAccess()
   const topics = (Object.keys(copy.tracks) as SceneFirstStepsTopic[]).filter((name) =>
@@ -174,6 +176,7 @@ export function SceneFirstSteps({
           <div aria-live="polite" aria-atomic="true" className="space-y-2">
             <p className="text-sm text-mld-muted">{copy.position(position, track.steps.length)}</p>
             <h3 className="font-bold">{step.title}</h3>
+            {presentation && <p className="text-sm leading-relaxed">{presentation.help}</p>}
             <p className="text-sm leading-relaxed">{step.text}</p>
           </div>
           <div className="flex flex-wrap gap-2">

@@ -14,6 +14,7 @@ interface PublishedLessonBlockView {
 interface PublishedCourseView {
   courseId: string
   courseTitle: string
+  ageBand?: string | null
 }
 
 interface PublishedNotebookAttachmentView {
@@ -31,7 +32,10 @@ export function coursesMissingStudentNotebook<TCourse extends PublishedCourseVie
       .filter((attachment) => attachment.zappyStudentNotebook)
       .map((attachment) => attachment.courseId),
   )
-  return courses.filter((course) => !withNotebook.has(course.courseId))
+  // Faísca trabalha com vídeo e prática oral. Cursos sem faixa mantêm a regra anterior.
+  return courses.filter(
+    (course) => course.ageBand !== 'faisca' && !withNotebook.has(course.courseId),
+  )
 }
 
 /** Uma aula fica pendente quando qualquer um de seus vídeos não tem fonte VTT pronta. */

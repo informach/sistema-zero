@@ -1,0 +1,187 @@
+import type { AulasFaiscaDoGrupo } from './aulas-tipos'
+
+/**
+ * Os dois momentos de cada aula do grupo 3 (A09–A12), com as falas, os números e as frases-chave
+ * dos protótipos `A09-Semente`, `A10-Pistas`, `A11-Sacola` e `A12-Pares`. O `prompt` é a fala de
+ * abertura do momento; `rever`, a frase do vídeo (botão Rever); `explanation`, a fala da festa.
+ */
+export const A3_AULAS: AulasFaiscaDoGrupo = {
+  9: [
+    {
+      prompt: 'Coloque na ordem: o que acontece primeiro?',
+      hints: [
+        'O que acontece primeiro: plantar a semente ou o broto aparecer?',
+        'Toque numa figura e depois num lugar: primeiro, depois, por último.',
+      ],
+      rever: 'No vídeo: algumas coisas têm uma ordem certa: o que vem antes e o que vem depois.',
+      config: { mechanic: 'aula_semente', momento: 1, figuras: ['broto', 'plantar', 'regar'] },
+      solution: {
+        mechanic: 'aula_semente',
+        ordem: ['plantar', 'regar', 'broto'],
+        explanation: 'Isso! Primeiro plantar, depois regar, por último o broto.',
+      },
+    },
+    {
+      prompt: 'Toque no dia logo depois de plantar.',
+      hints: [
+        'Ache a mão plantando. Pule esse dia e toque no dia ao lado, à direita.',
+        'Cada toque faz um xis. Marque também o dia em que o broto apareceu.',
+      ],
+      rever: 'No vídeo: o dia do começo ainda não passou.',
+      config: {
+        mechanic: 'aula_semente',
+        momento: 2,
+        dias: 7,
+        plantio: 1,
+        broto: 4,
+        opcoes: [2, 3, 4],
+      },
+      solution: {
+        mechanic: 'aula_semente',
+        dias: 3,
+        explanation: 'Três dias passaram até o broto. Aula feita!',
+      },
+    },
+  ],
+  10: [
+    {
+      prompt: 'Toque na peça que tem três lados.',
+      hints: [
+        'Toque na pista para ouvir. Depois conte os lados de cada peça.',
+        'Siga a borda com o dedo. Conte cada lado reto até voltar ao começo.',
+      ],
+      rever: 'No vídeo: a gente olha cada coisa e vê se combina com a pista.',
+      config: {
+        mechanic: 'aula_pistas',
+        momento: 1,
+        pistas: ['tres_lados'],
+        pecas: [
+          { id: 'circulo', forma: 'circulo' },
+          { id: 'quadrado', forma: 'quadrado' },
+          { id: 'triangulo', forma: 'triangulo' },
+        ],
+      },
+      solution: {
+        mechanic: 'aula_pistas',
+        peca: 'triangulo',
+        explanation: 'Isso! Três lados: a pista escolhe o triângulo.',
+      },
+    },
+    {
+      prompt: 'Toque na peça que está dentro da caixa e tem três lados.',
+      hints: [
+        'Toque nos cartões para ouvir as pistas. A peça precisa combinar com as duas.',
+        'Olhe só as peças dentro da caixa. Qual delas tem três lados?',
+      ],
+      rever: 'No vídeo: confira uma pista, depois a outra.',
+      config: {
+        mechanic: 'aula_pistas',
+        momento: 2,
+        pistas: ['dentro', 'tres_lados'],
+        pecas: [
+          { id: 'triangulo-dentro', forma: 'triangulo', dentro: true },
+          { id: 'quadrado-dentro', forma: 'quadrado', dentro: true },
+          { id: 'triangulo-fora', forma: 'triangulo', dentro: false },
+          { id: 'circulo-fora', forma: 'circulo', dentro: false },
+        ],
+      },
+      solution: {
+        mechanic: 'aula_pistas',
+        peca: 'triangulo-dentro',
+        explanation: 'Combinou com as duas pistas. Aula feita!',
+      },
+    },
+  ],
+  11: [
+    {
+      prompt: 'Pode sair da sacola ou não pode? Leve cada cartão para um cesto.',
+      hints: ['Olhe dentro da sacola. O que tem lá?', 'Toque num cartão e depois num cesto.'],
+      rever: 'No vídeo: o que não está lá dentro não pode sair.',
+      config: {
+        mechanic: 'aula_sacola',
+        momento: 1,
+        verbo: 'sair',
+        sacola: ['estrela', 'estrela', 'estrela'],
+        tirada: 'estrela',
+        itens: [
+          { id: 'estrela', tira: 'estrela' },
+          { id: 'lua', tira: 'lua' },
+        ],
+        cestos: ['pode', 'nao'],
+      },
+      solution: {
+        mechanic: 'aula_sacola',
+        cestos: [
+          { id: 'estrela', cesto: 'pode' },
+          { id: 'lua', cesto: 'nao' },
+        ],
+        explanation: 'Saiu estrela! Lua não podia sair: não tem lua na sacola.',
+      },
+    },
+    {
+      prompt: 'Vai acontecer, pode acontecer ou não pode? Leve cada caixa para um cesto.',
+      hints: [
+        'Olhe dentro de cada caixa. Tem só uma coisa, tem as duas, ou não tem?',
+        'Toque numa caixa e depois num cesto.',
+      ],
+      rever: 'No vídeo: se só tem bola, vai sair bola.',
+      config: {
+        mechanic: 'aula_sacola',
+        momento: 2,
+        verbo: 'acontecer',
+        itens: [
+          {
+            id: 'misturada',
+            tira: 'redonda',
+            caixa: ['redonda', 'quadrada', 'redonda', 'quadrada', 'redonda'],
+          },
+          {
+            id: 'redondas',
+            tira: 'redonda',
+            caixa: ['redonda', 'redonda', 'redonda', 'redonda', 'redonda'],
+          },
+          {
+            id: 'quadrada',
+            tira: 'quadrada',
+            caixa: ['redonda', 'redonda', 'redonda', 'redonda', 'redonda'],
+          },
+        ],
+        cestos: ['vai', 'pode', 'nao'],
+      },
+      solution: {
+        mechanic: 'aula_sacola',
+        cestos: [
+          { id: 'misturada', cesto: 'pode' },
+          { id: 'redondas', cesto: 'vai' },
+          { id: 'quadrada', cesto: 'nao' },
+        ],
+        explanation: 'Você olhou dentro antes de decidir. Aula feita!',
+      },
+    },
+  ],
+  12: [
+    {
+      prompt: 'Tem mais flores? Faça pares: toque uma flor e uma borboleta.',
+      hints: [
+        'Toque numa flor e numa borboleta. Uma linha liga o par.',
+        'Se nenhuma sobrar sem par, é o mesmo tanto.',
+      ],
+      rever: 'No vídeo: fila comprida não quer dizer mais.',
+      config: { mechanic: 'aula_pares', momento: 1, cima: 5, baixo: 5 },
+      solution: {
+        mechanic: 'aula_pares',
+        explanation: 'Nenhuma sobrou: é o mesmo tanto, mesmo com a fila comprida.',
+      },
+    },
+    {
+      prompt: 'Ponha o mesmo tanto de bolachas nas duas bandejas. Depois toque em Conferir.',
+      hints: [
+        'Ponha bolachas nas duas bandejas. Depois toque em Conferir: as linhas mostram os pares.',
+        'Duas, três ou quatro em cada bandeja: o mesmo tanto nas duas.',
+      ],
+      rever: 'No vídeo: o mesmo tanto pode ficar de muitos jeitos.',
+      config: { mechanic: 'aula_pares', momento: 2, monte: 8, casas: 4, minimo: 2 },
+      solution: { mechanic: 'aula_pares', explanation: 'Nenhuma sobrou. É o mesmo tanto!' },
+    },
+  ],
+}

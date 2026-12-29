@@ -1,10 +1,13 @@
 'use client'
 import { gradeLearningQuiz, isManifestQuiz } from '@sistemazero/core/learning'
 import { falaDaExplicacaoDoQuiz, falaDaQuestaoDoQuiz } from '@sistemazero/core/learning/scene'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { ArrowRight, Check, CheckCircle2, Hand, Play, RotateCcw, Sparkles, X } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { apiSend } from '../lib/api'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type ApiError, apiSend } from '../lib/api'
+import { resultadoEmMovimento } from '../lib/figura-da-alternativa'
 import { renderInline, renderMarkdown } from '../lib/markdown'
+import { PendingLearningOperation } from '../lib/pending-learning-operation'
 import type {
   QuizAttemptResultView,
   QuizBlock,
@@ -15,23 +18,13 @@ import { DialogueBlockView } from './dialogue-block'
 import { SceneButton } from './exploration-stage'
 import { useLessonPlayer } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
-import { ArmaQuizScene } from './quiz-arma-scene'
-import { CabanaQuizScene } from './quiz-cabana-scene'
-import { ChefaoQuizScene } from './quiz-chefao-scene'
-import { EscudoQuizScene } from './quiz-escudo-scene'
-import { GardenQuizScene } from './quiz-garden-scene'
-import { InimigoQuizScene } from './quiz-inimigo-scene'
-import { IslandQuizScene } from './quiz-island-scene'
-import { JeitoQuizScene } from './quiz-jeito-scene'
-import { LighthouseQuizScene } from './quiz-lighthouse-scene'
-import { MoedasQuizScene } from './quiz-moedas-scene'
-import { PonteQuizScene } from './quiz-ponte-scene'
-import { SimbolosQuizScene } from './quiz-simbolos-scene'
-import { TriploQuizScene } from './quiz-triplo-scene'
+import { FimDaPrevisao, PrevisaoDoKids } from './lesson-ui/previsao-do-kids'
+import { CenaDaPergunta, ehCenaViva, textosDaCena } from './quiz-cena-da-pergunta'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 /** Same radio-card recipe as KidsQuiz; the approved prediction flow needs immediate feedback. */
 export function PredictionQuiz(props: {
   blockId: string
+  blockRevision?: string
   content: QuizBlock
   quizState: QuizStateView | null
 }) {
@@ -45,15 +38,20 @@ export function PredictionQuiz(props: {
 }
 function PredictionQuizSession({
   blockId,
+  blockRevision,
   content,
   quizState,
 }: {
   blockId: string
+  blockRevision?: string
   content: QuizBlock
   quizState: QuizStateView | null
 }) {
   const player = useLessonPlayer()
   const rehearsal = useLessonPreview()
+  // No Kids a tela é a `previsao-do-kids.tsx`. A correção, o rascunho e o envio são os daqui.
+  const noKids = usePecasDoKids()
+  const operation = useRef(new PendingLearningOperation())
   const questions = content.questions
   const [answers, setAnswers] = useState<Record<string, string[]>>({})
   const [feedback, setFeedback] = useState<QuizQuestionResultView | null>(null)
@@ -61,6 +59,7 @@ function PredictionQuizSession({
   const [error, setError] = useState('')
   const checked = feedback !== null
   const [scenePlaying, setScenePlaying] = useState(false)
+  const [acabou, setAcabou] = useState(false)
   async function requestGrade(body: Record<string, string[]>, questionId?: string) {
     if (rehearsal) {
       const authored = { ...content, passingScore: content.passingScore || 100 }
@@ -74,11 +73,19 @@ function PredictionQuizSession({
       )
     }
     if (!player) throw Error('Abra esta revisão pela aula.')
-    return apiSend<QuizAttemptResultView>(
+    const command = operation.current.capture(`${player.viewerId}:${player.lessonId}:${blockId}`, {
+      revision: blockRevision,
+      answers: body,
+      ...(questionId ? { questionId } : {}),
+    })
+    const result = await apiSend<QuizAttemptResultView>(
       `/api/members/lessons/${encodeURIComponent(player.lessonId)}/blocks/${encodeURIComponent(blockId)}/quiz-attempts`,
       'POST',
-      { answers: body, ...(questionId ? { questionId } : {}) },
+      command,
+      { 'x-sz-viewer': player.viewerId ?? '' },
     )
+    operation.current.confirmed(command.operationId)
+    return result
   }
   async function reveal() {
     if (!selected || busy || !question) return
@@ -92,8 +99,13 @@ function PredictionQuizSession({
       setAnswers(nextAnswers)
       saveDraft(nextAnswers, index, selected)
       setFeedback(correction)
-    } catch {
-      setError('Não foi possível conferir a resposta. Tente de novo.')
+      player?.onPredictionResult?.({ questionId: question.id, correct: correction.correct })
+    } catch (error) {
+      setError(
+        (error as ApiError)?.code === 'LEARNING_CONFLICT'
+          ? 'Esta revisão mudou. Atualize a página e inicie uma nova tentativa com as perguntas atuais.'
+          : 'Não foi possível conferir a resposta. Tente de novo.',
+      )
     } finally {
       setBusy(false)
     }
@@ -114,10 +126,15 @@ function PredictionQuizSession({
       if (!result.passed) throw Error('A revisão precisa ser conferida novamente')
       if (rehearsal) await rehearsal.onQuiz(blockId, result)
       else player?.refreshAfterQuiz?.()
+      setAcabou(true)
       setIndex(questions.length)
       setFocusRevision((v) => v + 1)
-    } catch {
-      setError('Não foi possível concluir a revisão. Tente de novo.')
+    } catch (error) {
+      setError(
+        (error as ApiError)?.code === 'LEARNING_CONFLICT'
+          ? 'Esta revisão mudou. Atualize a página e inicie uma nova tentativa com as perguntas atuais.'
+          : 'Não foi possível concluir a revisão. Tente de novo.',
+      )
     } finally {
       setBusy(false)
     }
@@ -189,9 +206,17 @@ function PredictionQuizSession({
     saveDraft(answers, index, choice)
   }
   const [focusRevision, setFocusRevision] = useState(0)
+  // A figura em movimento que não veio não deixa um buraco: o palco parado continua.
+  const [semFigura, setSemFigura] = useState<string | null>(null)
   const group = useRef<HTMLDivElement>(null)
-  const heading = useRef<HTMLHeadingElement>(null)
-  const sceneHeading = useRef<HTMLSpanElement>(null)
+  const heading = useRef<HTMLElement>(null)
+  const sceneHeading = useRef<HTMLElement>(null)
+  const naPergunta = useCallback((lugar: HTMLElement | null) => {
+    heading.current = lugar
+  }, [])
+  const naCena = useCallback((lugar: HTMLElement | null) => {
+    sceneHeading.current = lugar
+  }, [])
   useLayoutEffect(() => {
     if (focusRevision > 0) heading.current?.focus()
   }, [focusRevision])
@@ -202,15 +227,7 @@ function PredictionQuizSession({
     }
   }, [checked])
   const question = questions[index]
-  const sceneIndex = ['garden-touch', 'garden-count', 'garden-repeat'].indexOf(
-    question?.predictionScene ?? '',
-  )
   const questionSpeech = question ? falaDaQuestaoDoQuiz(question) : undefined
-  const captions = [
-    'As pedras vão receber o toque. Os outros esconderijos também estão visíveis.',
-    'Um personagem já foi encontrado. A sequência será: jardim vazio → flores.',
-    'O arbusto já ficou invisível, e o coelho está à vista.',
-  ]
   const move = (retry: boolean) => {
     setSelected(null)
     setFeedback(null)
@@ -219,7 +236,24 @@ function PredictionQuizSession({
     saveDraft(answers, retry ? index : index + 1, null)
     setFocusRevision((revision) => revision + 1)
   }
-  if (!question)
+  const recomecar = () => {
+    setIndex(0)
+    setSelected(null)
+    setFeedback(null)
+    setAnswers({})
+    saveDraft({}, 0, null)
+  }
+  if (!question) {
+    const doJardim = questions.every((q) => q.predictionScene?.startsWith('garden-'))
+    if (noKids)
+      return (
+        <FimDaPrevisao
+          doJardim={doJardim}
+          acabouDePassar={acabou}
+          titulo={naPergunta}
+          onRefazer={recomecar}
+        />
+      )
     return (
       <div className="sz-garden-quiz-finish rounded-[1.25rem] bg-background p-5 md:p-6">
         <div className="sz-garden-finish-mark">
@@ -228,10 +262,10 @@ function PredictionQuizSession({
         <p className="sz-garden-eyebrow">
           {questions.length} de {questions.length}
         </p>
-        <h3 className="sz-display text-2xl" ref={heading} tabIndex={-1}>
+        <h3 className="sz-display text-2xl" ref={naPergunta} tabIndex={-1}>
           Você relembrou as regras.
         </h3>
-        {questions.every((q) => q.predictionScene?.startsWith('garden-')) && (
+        {doJardim && (
           <>
             <div className="sz-garden-remember">
               <span>01</span>
@@ -251,21 +285,54 @@ function PredictionQuizSession({
           </>
         )}
         <p className="text-sm">Revisão concluída. Use o botão da aula para continuar.</p>
-        <SceneButton
-          onClick={() => {
-            setIndex(0)
-            setSelected(null)
-            setFeedback(null)
-            setAnswers({})
-            saveDraft({}, 0, null)
-          }}
-        >
+        <SceneButton onClick={recomecar}>
           <RotateCcw size={16} aria-hidden />
           Refazer revisão
         </SceneButton>
       </div>
     )
+  }
   const correct = feedback?.correct === true
+  const ultima = index === questions.length - 1
+  // Na correção, a figura da resposta certa da Cena Viva roda no lugar do palco parado, quando ela é
+  // uma figura nossa.
+  const certa = question.choices.find((c) => feedback?.correctChoiceIds?.includes(c.id))
+  const movimento = ehCenaViva(question) && certa ? resultadoEmMovimento(certa.label) : null
+  const depois = movimento && movimento.src !== semFigura ? movimento : null
+  const textos = textosDaCena(question, checked, depois !== null)
+  const cena = (
+    <CenaDaPergunta
+      key={question.id}
+      pergunta={question}
+      conferida={checked}
+      depois={depois}
+      onSemFigura={() => setSemFigura(movimento?.src ?? null)}
+      onAnimating={setScenePlaying}
+    />
+  )
+  const testarDeNovo = () => move(true)
+  if (noKids)
+    return (
+      <PrevisaoDoKids
+        pergunta={question}
+        passo={index}
+        total={questions.length}
+        vozes={content.vozes}
+        cena={cena}
+        textos={textos}
+        escolhida={selected}
+        correcao={feedback}
+        ocupada={busy}
+        animando={scenePlaying}
+        erro={error}
+        lugarDaPergunta={naPergunta}
+        lugarDaCena={naCena}
+        onEscolher={choose}
+        onVer={() => void reveal()}
+        onSeguir={() => void advance()}
+        onTestarDeNovo={testarDeNovo}
+      />
+    )
   const selectedIndex = question.choices.findIndex((c) => c.id === selected)
   const rovingIndex = Math.max(selectedIndex, 0)
   return (
@@ -297,7 +364,7 @@ function PredictionQuizSession({
         mascot={player?.videoGateMascot}
       >
         <h3
-          ref={heading}
+          ref={naPergunta}
           tabIndex={-1}
           id="prediction-prompt"
           className="sz-display text-lg md:text-xl"
@@ -312,91 +379,12 @@ function PredictionQuizSession({
       )}
       <div className="sz-garden-quiz-layout">
         <div className="sz-garden-quiz-world">
-          <span
-            ref={sceneHeading}
-            tabIndex={-1}
-            className="sz-garden-state-label"
-            data-result={checked}
-          >
+          <span ref={naCena} tabIndex={-1} className="sz-garden-state-label" data-result={checked}>
             {checked ? <CheckCircle2 size={16} aria-hidden /> : <Hand size={16} aria-hidden />}
-            {question.predictionScene
-              ? checked
-                ? 'Resultado da experiência'
-                : 'Antes do teste'
-              : 'Pense no seu jogo'}
+            {textos.titulo}
           </span>
-          {!question.predictionScene ? (
-            <p className="p-5 text-base">
-              Leia a pergunta e escolha uma resposta. Depois, veja a explicação.
-            </p>
-          ) : question.predictionScene.startsWith('simbolos-') ? (
-            <SimbolosQuizScene
-              key={question.id}
-              scene={question.predictionScene}
-              result={checked}
-            />
-          ) : question.predictionScene.startsWith('ponte-') ? (
-            <PonteQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('cabana-') ? (
-            <CabanaQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('moedas-') ? (
-            <MoedasQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('escudo-') ? (
-            <EscudoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('triplo-') ? (
-            <TriploQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('inimigo-') ? (
-            <InimigoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('chefao-') ? (
-            <ChefaoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('arma-') ? (
-            <ArmaQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('jeito-') ? (
-            // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): o registro de `quiz-jeito-scene.tsx`.
-            <JeitoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
-          ) : question.predictionScene.startsWith('island-') ? (
-            <IslandQuizScene
-              key={question.id}
-              scene={question.predictionScene}
-              result={checked}
-              onAnimating={setScenePlaying}
-            />
-          ) : question.predictionScene?.startsWith('lighthouse-') ? (
-            <LighthouseQuizScene
-              key={question.id}
-              scene={question.predictionScene}
-              result={checked}
-              onAnimating={setScenePlaying}
-            />
-          ) : (
-            <GardenQuizScene
-              scene={question.predictionScene as 'garden-touch' | 'garden-count' | 'garden-repeat'}
-              result={checked}
-            />
-          )}
-          <p className="sz-garden-caption">
-            {checked
-              ? question.predictionScene
-                ? 'Observe o resultado antes de continuar.'
-                : 'Leia a explicação antes de continuar.'
-              : (captions[sceneIndex] ?? 'Observe a situação antes de escolher a resposta.')}
-          </p>
-          {checked && sceneIndex === 1 && (
-            <ol className="sz-garden-sequence">
-              <li>
-                <span>1</span>
-                <p>
-                  Jardim vazio<strong>Achados continua em 1.</strong>
-                </p>
-              </li>
-              <li>
-                <span>2</span>
-                <p>
-                  Novo personagem nas flores<strong>1 + 1 → Achados passa para 2.</strong>
-                </p>
-              </li>
-            </ol>
-          )}
+          {cena}
+          <p className="sz-garden-caption">{textos.legenda}</p>
         </div>
         <div className="sz-garden-quiz-answer">
           <div
@@ -516,21 +504,11 @@ function PredictionQuizSession({
                   disabled={busy || scenePlaying}
                   onClick={() => void advance()}
                 >
-                  {correct
-                    ? index === questions.length - 1
-                      ? 'Concluir revisão'
-                      : 'Próxima pergunta'
-                    : 'Tentar de novo'}
+                  {correct ? (ultima ? 'Concluir revisão' : 'Próxima pergunta') : 'Tentar de novo'}
                   {correct && <ArrowRight size={16} aria-hidden />}
                 </SceneButton>
                 {correct && (
-                  <SceneButton
-                    disabled={busy || scenePlaying}
-                    onClick={() => {
-                      setFeedback(null)
-                      setSelected(null)
-                    }}
-                  >
+                  <SceneButton disabled={busy || scenePlaying} onClick={testarDeNovo}>
                     <RotateCcw size={16} aria-hidden />
                     {question.predictionScene ? 'Testar novamente' : 'Responder novamente'}
                   </SceneButton>

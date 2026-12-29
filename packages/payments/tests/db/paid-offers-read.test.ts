@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import {
   createDbConnection,
@@ -53,6 +54,56 @@ describe.skipIf(!url)('ofertas pagas pelo e-mail: Postgres real', () => {
         ${row.paidAt === undefined ? '2033-01-10T00:00:00Z' : row.paidAt}::timestamptz)`
     return id
   }
+
+  test('FAM-19: base familiar vem do pagamento factual sem offerId nem evento consumido', async () => {
+    const owner = `fam19-${randomUUID()}@example.invalid`
+    const repo = new DrizzlePaymentMyReadRepository(conn.db)
+    const metadata = familyBonusBasisMetadata({
+      offerId: offerA,
+      listPriceCents: 29700,
+      eligiblePaidCents: 29700,
+      cycleMonths: 1,
+    })
+    const original = await pay({ email: owner, metadata })
+    const query = { email: owner.toUpperCase(), before: new Date('2033-02-01T00:00:00Z') }
+    expect(await repo.listPaidOfferIds(query)).toEqual([])
+    expect(await repo.hasPaidFamilyBase(query)).toBe(true)
+    expect(await repo.hasPaidFamilyBase({ ...query, excludePaymentId: original })).toBe(false)
+    expect(await repo.hasPaidFamilyBase({ ...query, email: `other-${owner}` })).toBe(false)
+    expect(
+      await repo.hasPaidFamilyBase({ ...query, before: new Date('2033-01-10T00:00:00Z') }),
+    ).toBe(false)
+    await conn.sql`update payments.payments set status = 'REFUNDED' where id = ${original}`
+    expect(await repo.hasPaidFamilyBase(query)).toBe(false)
+    await conn.sql`update payments.payments set status = 'PENDING' where id = ${original}`
+    expect(await repo.hasPaidFamilyBase(query)).toBe(false)
+  })
+
+  test('FAM-19: origem familiar malformada não autoriza bônus como se não houvesse histórico', async () => {
+    const owner = `fam19-invalid-${randomUUID()}@example.invalid`
+    await pay({ email: owner, metadata: { familiaBaseOfertaId: offerA } })
+    const repo = new DrizzlePaymentMyReadRepository(conn.db)
+    let failed = false
+    try {
+      await repo.hasPaidFamilyBase({ email: owner, before: new Date('2033-02-01T00:00:00Z') })
+    } catch {
+      failed = true
+    }
+    expect(failed).toBe(true)
+  })
+
+  test('histórico de ofertas acima do orçamento não vira uma lista truncada', async () => {
+    const owner = `fam19-overflow-${randomUUID()}@example.invalid`
+    for (let i = 0; i < 51; i++) await pay({ email: owner, metadata: { offerId: randomUUID() } })
+    const repo = new DrizzlePaymentMyReadRepository(conn.db)
+    let failed = false
+    try {
+      await repo.listPaidOfferIds({ email: owner, before: new Date('2033-02-01T00:00:00Z') })
+    } catch {
+      failed = true
+    }
+    expect(failed).toBe(true)
+  })
 
   test('só PAID, antes da data, do e-mail (sem caixa), com oferta, sem a própria compra e sem repetir', async () => {
     await pay({ metadata: { offerId: offerA } })

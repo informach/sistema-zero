@@ -1,0 +1,3591 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-arquiteto-avaliacao",
+  "contentVersion": 4,
+  "library": {
+    "slug": "educacao-financeira-arquiteto-avaliacao",
+    "title": "Educação financeira · Arquiteto · Simulado final",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado de Educação Financeira",
+      "invitation": "Mostre o que você já sabe e veja o que vale treinar de novo.",
+      "label": "Educação financeira · simulado"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "educacao-financeira-arquiteto-avaliacao",
+      "contentVersion": 4,
+      "content": {
+        "title": "Simulado de educação financeira",
+        "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2",
+              "criterio-3",
+              "criterio-4",
+              "criterio-5",
+              "criterio-6",
+              "criterio-7",
+              "criterio-8",
+              "criterio-9",
+              "criterio-10",
+              "criterio-11",
+              "criterio-12",
+              "criterio-13",
+              "criterio-14",
+              "criterio-15",
+              "criterio-16",
+              "criterio-17",
+              "criterio-18",
+              "criterio-19",
+              "criterio-20"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "O que o PIB mede",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "O que já saiu do caixa",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-3",
+            "statement": "Poder de compra",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-4",
+            "statement": "Alta em porcentagem no gráfico",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-5",
+            "statement": "A Selic e o crédito",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-6",
+            "statement": "Juros sobre juros",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-7",
+            "statement": "Quanto custa parcelar",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-8",
+            "statement": "Aumento seguido de desconto",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-9",
+            "statement": "Descobrir a taxa dos juros simples",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-10",
+            "statement": "Ganho real",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-11",
+            "statement": "Rendimento que segue o CDI",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-12",
+            "statement": "O dinheiro chega a tempo?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-13",
+            "statement": "Credor ou sócio",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-14",
+            "statement": "Limite do FGC no grupo",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-15",
+            "statement": "Aplicação com e sem imposto",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-16",
+            "statement": "Aniversário da poupança",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-17",
+            "statement": "Título que paga a faculdade",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-18",
+            "statement": "Vender o título antes do prazo",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-19",
+            "statement": "Risco do mesmo setor",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-20",
+            "statement": "Resultado de uma ação",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Escolha uma alternativa por questão. Você pode deixar uma em branco e voltar antes da entrega. Depois de entregar, confira a correção comentada.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+              "objective": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "educacao-financeira-arquiteto-avaliacao",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "educacao-financeira-ma01",
+            "educacao-financeira-ma02",
+            "educacao-financeira-ma03"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "assessment"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado de educação financeira",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O PIB de uma cidade cresceu 4% no ano. No mesmo ano, o rio que passa por ela ficou mais poluído. O que dá para concluir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A poluição do rio fez o PIB crescer 4%."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O PIB está errado, porque o rio piorou."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A produção cresceu, mas o PIB não mede a saúde do rio."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A produção da cidade caiu por causa da poluição."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A vida de todas as famílias melhorou 4%."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "PIB é a soma do que foi produzido num lugar, num período. Para saber do rio, é preciso outro dado, como a qualidade da água.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os dois aconteceram no mesmo ano. Isso não prova que um causou o outro.",
+                        "opcao-2": "O PIB pode subir com o rio poluído. Ele mede a produção, não a natureza.",
+                        "opcao-3": "PIB é a soma do que foi produzido num lugar, num período. Para saber do rio, é preciso outro dado, como a qualidade da água.",
+                        "opcao-4": "O enunciado diz que o PIB cresceu. A produção subiu.",
+                        "opcao-5": "O PIB soma o que foi produzido. Ele não diz com quem o dinheiro ficou.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelo que cada número mede",
+                        "text": "Os 4% falam da produção. A água do rio tem outra medida. Um número não responde pelo outro."
+                      },
+                      "variation": {
+                        "prompt": "E se o PIB tivesse caído 4%?",
+                        "answer": "Também não daria para saber do rio. O PIB diria só que a produção diminuiu."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-2": "relation",
+                        "opcao-4": "test",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-1:peso-3:missao-14",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A equipe do torneio tem R$ 400. Dos R$ 130 previstos para materiais, metade foi paga hoje. Quanto há em caixa agora?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 65"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 270"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 205"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 465"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 335"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Metade de R$ 130 é R$ 65. Em caixa ficam 400 − 65 = R$ 335.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 65 é o que foi pago hoje. Falta tirar dos R$ 400.",
+                        "opcao-2": "Você tirou os R$ 130 inteiros. Só metade dos R$ 130 já saiu.",
+                        "opcao-3": "Você tirou os R$ 130 e mais a metade deles.",
+                        "opcao-4": "Você somou os R$ 65. Pagamento tira dinheiro do caixa.",
+                        "opcao-5": "Metade de R$ 130 é R$ 65. Em caixa ficam 400 − 65 = R$ 335.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelo que falta pagar",
+                        "text": "Depois de pagar tudo, restariam 400 − 130 = R$ 270. Como R$ 65 ainda não saíram, o caixa tem 270 + 65 = R$ 335."
+                      },
+                      "variation": {
+                        "prompt": "E quando a outra metade for paga?",
+                        "answer": "Ficam R$ 270: 335 − 65."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "test",
+                        "opcao-3": "cases",
+                        "opcao-4": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-2:peso-3:missao-04",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O dinheiro guardado de Helena cresceu 5%, já sem os descontos. No mesmo período, a cesta de compras subiu 8%. O que mudou para ela?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A cesta de compras ficou 3% mais barata."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O dinheiro compra uma parte menor da cesta."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O dinheiro compra 5% a mais da cesta."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O dinheiro compra a mesma cesta de antes."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O saldo em reais diminuiu 3%."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "De cada R$ 100, o saldo foi a R$ 105 e a cesta, a R$ 108. Faltam R$ 3 para comprar a mesma cesta.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A cesta subiu 8%. Quem ficou para trás foi o saldo.",
+                        "opcao-2": "De cada R$ 100, o saldo foi a R$ 105 e a cesta, a R$ 108. Faltam R$ 3 para comprar a mesma cesta.",
+                        "opcao-3": "O saldo subiu 5%, mas a cesta subiu mais. Compare os dois.",
+                        "opcao-4": "Só compraria a mesma cesta se o saldo e os preços subissem igual.",
+                        "opcao-5": "O saldo cresceu 5%. O que caiu foi o que ele compra.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "por divisão",
+                        "text": "1,05 ÷ 1,08 dá cerca de 0,97. O saldo compra perto de 97% da cesta de antes."
+                      },
+                      "variation": {
+                        "prompt": "E se o saldo também tivesse crescido 8%?",
+                        "answer": "Compraria a mesma cesta: 108 ÷ 108 = 1."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-3": "test",
+                        "opcao-4": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-3:peso-3:missao-12",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um gráfico de barras mostra o preço de um tênis: R$ 100 em maio e R$ 110 em junho. O eixo começa em R$ 95, e não em zero. De quantos por cento foi a alta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "110%"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "10%"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "200%"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "15%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "9%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O preço subiu 110 − 100 = R$ 10. Comparando com o preço de antes, 10 ÷ 100 = 10%. As barras enganam porque o eixo começa em R$ 95.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "110% é o preço novo comparado com o antigo. A alta é o que passa de 100%.",
+                        "opcao-2": "O preço subiu 110 − 100 = R$ 10. Comparando com o preço de antes, 10 ÷ 100 = 10%. As barras enganam porque o eixo começa em R$ 95.",
+                        "opcao-3": "De R$ 95 a R$ 110 são 15, o triplo de 5. Essa é a altura das barras, e não a alta do preço.",
+                        "opcao-4": "R$ 15 é a distância de R$ 95 até R$ 110. A alta começa em R$ 100.",
+                        "opcao-5": "R$ 10 são cerca de 9% de R$ 110. A base é o preço de antes, R$ 100.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelo preço novo",
+                        "text": "110 ÷ 100 = 1,10. O que passa de 1 é a alta: 10%."
+                      },
+                      "variation": {
+                        "prompt": "E se o eixo começasse no zero?",
+                        "answer": "A segunda barra seria só um pouco mais alta que a primeira: 10% a mais."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-3": "test",
+                        "opcao-4": "question",
+                        "opcao-5": "relation"
+                      }
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Preço do tênis",
+                      "description": "Gráfico de duas barras. O eixo começa em R$ 95. Maio: R$ 100. Junho: R$ 110.",
+                      "width": 560,
+                      "height": 320,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[90, 270], [520, 270]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 210], [520, 210]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 150], [520, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 90], [520, 90]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 276],
+                          "text": "R$ 95",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 216],
+                          "text": "R$ 100",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 156],
+                          "text": "R$ 105",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 96],
+                          "text": "R$ 110",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [150, 210],
+                          "width": 110,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 90],
+                          "width": 110,
+                          "height": 180,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [180, 300],
+                          "text": "Maio",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [378, 300],
+                          "text": "Junho",
+                          "size": 20,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-4:peso-3:missao-07",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Copom subiu a meta da Selic de 9% para 10% ao ano. O que tende a acontecer com o crédito?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Os empréstimos novos ficam mais caros."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Os preços das lojas sobem 1%."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todas as dívidas antigas passam a cobrar 10% ao ano."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Nada muda, porque a Selic só vale para o governo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Os empréstimos novos ficam mais baratos."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "A Selic é a taxa básica de juros. Com ela mais alta, os bancos cobram mais para emprestar. As compras a prazo diminuem, e os preços sobem menos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A Selic é a taxa básica de juros. Com ela mais alta, os bancos cobram mais para emprestar. As compras a prazo diminuem, e os preços sobem menos.",
+                        "opcao-2": "A Selic sobe para segurar os preços. Ela não é somada às etiquetas.",
+                        "opcao-3": "A dívida antiga segue o contrato dela. A meta da Selic não troca a taxa combinada.",
+                        "opcao-4": "Os bancos usam a Selic como referência para emprestar e para aplicar.",
+                        "opcao-5": "A Selic é a base dos juros do país. Quando ela sobe, o crédito tende a subir junto.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelo caminho inverso",
+                        "text": "Se a Selic caísse, pegar dinheiro emprestado custaria menos. Subindo, acontece o contrário."
+                      },
+                      "variation": {
+                        "prompt": "E para quem tem dinheiro aplicado a 100% do CDI?",
+                        "answer": "O rendimento tende a subir, porque o CDI anda perto da Selic."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-2": "relation",
+                        "opcao-3": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-5:peso-3:missao-13",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida de R$ 400 cresce 15% ao mês, com juros compostos. De quanto ela fica depois de dois meses sem nenhum pagamento?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 529"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 430"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 129"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 460"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 520"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "No primeiro mês, 15% de R$ 400 são R$ 60, e a dívida vai a R$ 460. No segundo, 15% de R$ 460 são R$ 69. A dívida chega a R$ 529.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "No primeiro mês, 15% de R$ 400 são R$ 60, e a dívida vai a R$ 460. No segundo, 15% de R$ 460 são R$ 69. A dívida chega a R$ 529.",
+                        "opcao-2": "Você somou 15 com 15 e tratou como reais. São 15% da dívida de cada mês.",
+                        "opcao-3": "R$ 129 são só os juros. Falta somar os R$ 400.",
+                        "opcao-4": "Essa é a dívida depois de um mês só.",
+                        "opcao-5": "Isso é juro simples: R$ 60 por mês. No segundo mês, os 15% são sobre R$ 460.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "na calculadora",
+                        "text": "400 × 1,15 × 1,15 = 529."
+                      },
+                      "variation": {
+                        "prompt": "E com juros simples?",
+                        "answer": "Seriam R$ 60 por mês: 400 + 120 = R$ 520."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-2": "test",
+                        "opcao-3": "question",
+                        "opcao-4": "cases",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-6:peso-4:missao-10",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um celular custa R$ 1.200 à vista ou 10 parcelas de R$ 132. Quantos por cento o parcelado custa a mais que à vista?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "13,2%"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "9%"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "12%"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "110%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "10%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "As parcelas somam 10 × 132 = R$ 1.320. São R$ 120 a mais. 120 ÷ 1.200 = 10%.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 132 é uma parcela. Falta somar as dez e comparar com o preço à vista.",
+                        "opcao-2": "R$ 120 são cerca de 9% de R$ 1.320. A base é o preço à vista.",
+                        "opcao-3": "R$ 120 é a diferença em reais. Falta comparar com R$ 1.200.",
+                        "opcao-4": "110% é o total parcelado comparado com o preço à vista. A pergunta é o que passa de 100%.",
+                        "opcao-5": "As parcelas somam 10 × 132 = R$ 1.320. São R$ 120 a mais. 120 ÷ 1.200 = 10%.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "por parcela",
+                        "text": "Sem acréscimo, cada parcela seria 1.200 ÷ 10 = R$ 120. Ela é R$ 12 maior, e 12 ÷ 120 = 10%."
+                      },
+                      "variation": {
+                        "prompt": "E se cada parcela fosse de R$ 126?",
+                        "answer": "O total seria R$ 1.260: R$ 60 a mais, ou 5%."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-2": "relation",
+                        "opcao-3": "test",
+                        "opcao-4": "question"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-7"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-7:peso-4:missao-11",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um produto de R$ 80 subiu 15%. Depois, a loja deu 15% de desconto sobre o preço novo. Qual é o preço final?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 92"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 68"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 80"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 78,20"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 104"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "15% de R$ 80 são R$ 12, e o preço vai a R$ 92. 15% de R$ 92 são R$ 13,80. 92 − 13,80 = R$ 78,20.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o preço depois do aumento. Faltou o desconto.",
+                        "opcao-2": "Você tirou 15% de R$ 80. O desconto vem depois do aumento.",
+                        "opcao-3": "As duas mudanças não se anulam. O desconto é calculado sobre R$ 92, um valor maior.",
+                        "opcao-4": "15% de R$ 80 são R$ 12, e o preço vai a R$ 92. 15% de R$ 92 são R$ 13,80. 92 − 13,80 = R$ 78,20.",
+                        "opcao-5": "Você somou R$ 12 duas vezes. O desconto diminui o preço.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "na calculadora",
+                        "text": "80 × 1,15 × 0,85 = 78,20. Os dois passos juntos deixam 97,75% do preço."
+                      },
+                      "variation": {
+                        "prompt": "E se o desconto viesse antes do aumento?",
+                        "answer": "Também R$ 78,20: 80 × 0,85 × 1,15. A ordem não muda o final."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "test",
+                        "opcao-3": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-8"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-8:peso-4:missao-08",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "R$ 600 viraram R$ 672 em 4 meses, com juros simples. Qual foi a taxa ao mês?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "12%"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "18%"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "2,7%"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "28%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "3%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Os juros foram 672 − 600 = R$ 72. Em 4 meses iguais, 72 ÷ 4 = R$ 18 por mês. 18 ÷ 600 = 3%.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "12% é o ganho dos quatro meses juntos. Falta dividir por 4.",
+                        "opcao-2": "R$ 18 são os juros de um mês, em reais. Falta comparar com R$ 600.",
+                        "opcao-3": "Você comparou R$ 18 com o saldo final. Nos juros simples, a base é R$ 600.",
+                        "opcao-4": "Você dividiu o saldo inteiro por 4. Só os juros se dividem pelos meses.",
+                        "opcao-5": "Os juros foram 672 − 600 = R$ 72. Em 4 meses iguais, 72 ÷ 4 = R$ 18 por mês. 18 ÷ 600 = 3%.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pela taxa total",
+                        "text": "72 ÷ 600 = 12% em 4 meses. 12 ÷ 4 = 3% ao mês."
+                      },
+                      "variation": {
+                        "prompt": "E se levasse 6 meses para chegar aos mesmos R$ 672?",
+                        "answer": "A taxa seria 12 ÷ 6 = 2% ao mês."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "test",
+                        "opcao-3": "relation",
+                        "opcao-4": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-9"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-9:peso-5:missao-09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O saldo de uma aplicação cresceu 21%. No mesmo período, os preços subiram 10%. De quanto foi o ganho real?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "21%"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "2,1%"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "31%"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "10%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "11%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "De cada R$ 100, o saldo vai a R$ 121 e a cesta, a R$ 110. 121 ÷ 110 = 1,10. O saldo compra 10% a mais.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "21% é o ganho em reais, antes de olhar os preços.",
+                        "opcao-2": "Você dividiu 21 por 10. A divisão é de 121 por 110.",
+                        "opcao-3": "Você somou as duas altas. A alta dos preços tira parte do ganho.",
+                        "opcao-4": "De cada R$ 100, o saldo vai a R$ 121 e a cesta, a R$ 110. 121 ÷ 110 = 1,10. O saldo compra 10% a mais.",
+                        "opcao-5": "Subtrair dá só uma ideia aproximada. Compare 121 com 110, dividindo.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pela cesta",
+                        "text": "Uma cesta de R$ 100 passou a custar R$ 110. Com R$ 121, dá para comprar 1,1 cesta. Antes, dava para 1."
+                      },
+                      "variation": {
+                        "prompt": "E se os preços tivessem subido 21%?",
+                        "answer": "O ganho real seria zero: 121 ÷ 121 = 1."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "relation",
+                        "opcao-3": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-10"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-10:peso-5:missao-25",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um CDB paga 100% do CDI. Se o CDI cair, o que ocorre com o rendimento dos próximos dias?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Passa a ser pago em outra data."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Aumenta, para compensar a queda."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Diminui, acompanhando o CDI."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O que já rendeu é devolvido."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Continua igual até o vencimento."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "100% do CDI quer dizer render o mesmo que o CDI. É uma regra que acompanha a taxa do dia.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A data do pagamento está no contrato. A queda do CDI muda a taxa, não a data.",
+                        "opcao-2": "100% do CDI quer dizer igual ao CDI. Se ele cai, o rendimento cai junto.",
+                        "opcao-3": "100% do CDI quer dizer render o mesmo que o CDI. É uma regra que acompanha a taxa do dia.",
+                        "opcao-4": "O que já rendeu fica na conta. A mudança vale para os próximos dias.",
+                        "opcao-5": "Isso vale para o prefixado. Aqui a taxa segue o CDI.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "com números",
+                        "text": "Com CDI de 10% no ano, R$ 1.000 rendem R$ 100. Com CDI de 8%, rendem R$ 80."
+                      },
+                      "variation": {
+                        "prompt": "E se fosse um CDB prefixado a 10% ao ano?",
+                        "answer": "A taxa continuaria em 10% ao ano até o vencimento, mesmo com o CDI em queda."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-11"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-11:peso-3:missao-18",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O dinheiro de um resgate cai na conta dois dias úteis depois do pedido. Ele precisa chegar até sexta-feira. Sem feriados, qual é o último dia para pedir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sexta-feira."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quarta-feira."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quinta-feira."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Segunda-feira da mesma semana."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Terça-feira."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Com o pedido na sexta, o dinheiro só cairia na terça seguinte.",
+                        "opcao-2": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-3": "De quinta a sexta há só um dia útil. O dinheiro cairia na segunda.",
+                        "opcao-4": "O dinheiro chegaria na quarta. A pergunta é o último dia possível.",
+                        "opcao-5": "O dinheiro chegaria na quinta. Dá tempo, mas ainda é possível pedir um dia depois.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "de trás para a frente",
+                        "text": "Comece na sexta e volte dois dias úteis: quinta, depois quarta."
+                      },
+                      "variation": {
+                        "prompt": "E se quinta fosse feriado?",
+                        "answer": "O pedido teria de ser na terça. Quarta e sexta seriam os dois dias úteis."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "test",
+                        "opcao-3": "cases",
+                        "opcao-4": "question",
+                        "opcao-5": "question"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-12"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-12:peso-3:missao-46",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma empresa vende ações e debêntures comuns. Quem se torna credor dela, isto é, empresta dinheiro e tem a receber de volta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Quem compra a debênture."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quem compra a ação."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quem vende a ação para outra pessoa."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quem compra qualquer um dos dois papéis."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A corretora que vende os papéis."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Debênture é um empréstimo para a empresa, com juros e data para devolver. Ação é uma parte da empresa.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Debênture é um empréstimo para a empresa, com juros e data para devolver. Ação é uma parte da empresa.",
+                        "opcao-2": "Quem compra a ação vira sócio. Divide os resultados, sem uma dívida a receber.",
+                        "opcao-3": "Quem vende a ação deixa de ser sócio. Não emprestou nada à empresa.",
+                        "opcao-4": "Os dois são da mesma empresa, mas só a debênture é um empréstimo.",
+                        "opcao-5": "A corretora só faz a venda. Quem empresta é quem compra a debênture.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pela promessa",
+                        "text": "Pergunte se a empresa prometeu devolver o dinheiro. Na debênture, sim. Na ação, não."
+                      },
+                      "variation": {
+                        "prompt": "E se a empresa tiver prejuízo no ano?",
+                        "answer": "A dívida da debênture continua valendo. Já o sócio pode ficar sem dividendo."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-2": "relation",
+                        "opcao-3": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "question"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-13"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-13:peso-3:missao-21",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena tem dois CDBs, em dois bancos do mesmo grupo. Como conferir se eles cabem no limite do FGC, de R$ 250 mil por pessoa em cada grupo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Somar os CDBs e as ações que ela tem no banco."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Comparar a soma com R$ 500 mil, porque são dois bancos."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Comparar cada CDB com R$ 250 mil."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Conferir só o CDB de maior valor."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Somar os dois CDBs e comparar com R$ 250 mil."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "O FGC olha a pessoa e o grupo de bancos. Tudo o que é coberto ali entra na mesma soma, e o limite é R$ 250 mil.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ações não têm cobertura do FGC. Elas ficam fora da conta.",
+                        "opcao-2": "Os bancos são do mesmo grupo. O limite de R$ 250 mil é um só.",
+                        "opcao-3": "O limite é do grupo, não de cada aplicação. Os dois se somam.",
+                        "opcao-4": "Os dois CDBs contam para o mesmo limite.",
+                        "opcao-5": "O FGC olha a pessoa e o grupo de bancos. Tudo o que é coberto ali entra na mesma soma, e o limite é R$ 250 mil.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "com números",
+                        "text": "Se cada CDB tem R$ 150 mil, a soma é R$ 300 mil. R$ 50 mil ficam fora, mesmo com cada um abaixo do limite."
+                      },
+                      "variation": {
+                        "prompt": "E se os bancos fossem de grupos diferentes?",
+                        "answer": "Cada grupo teria o seu limite de R$ 250 mil."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "cases",
+                        "opcao-2": "relation",
+                        "opcao-3": "relation",
+                        "opcao-4": "cases"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-14"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-14:peso-4:missao-42",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena compara duas aplicações de R$ 1.000 pelo mesmo prazo. O CDB rende 10% e paga 20% de imposto sobre o ganho. A LCI rende 8,5% e não paga imposto. Qual deixa mais dinheiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As duas deixam o mesmo."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O CDB, com R$ 20 a mais."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A LCI, com R$ 5 a mais."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O CDB, com R$ 15 a mais."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A LCI, com R$ 205 a mais."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O CDB rende R$ 100 e paga R$ 20 de imposto: ficam R$ 80. A LCI rende R$ 85, sem imposto. A diferença é R$ 5.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O CDB deixa R$ 80 de ganho e a LCI, R$ 85.",
+                        "opcao-2": "R$ 20 é o imposto do CDB, não a diferença entre os dois.",
+                        "opcao-3": "O CDB rende R$ 100 e paga R$ 20 de imposto: ficam R$ 80. A LCI rende R$ 85, sem imposto. A diferença é R$ 5.",
+                        "opcao-4": "Faltou o imposto. Dos R$ 100 que o CDB rende, R$ 20 vão para o imposto.",
+                        "opcao-5": "Você cobrou o imposto sobre os R$ 1.100. Ele vale só para o ganho de R$ 100.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "por porcentagem",
+                        "text": "10% menos um quinto de imposto dá 8%. A LCI rende 8,5%. A diferença é 0,5% de R$ 1.000, ou R$ 5."
+                      },
+                      "variation": {
+                        "prompt": "E se o CDB rendesse 11%?",
+                        "answer": "Depois do imposto, ficariam 8,8%. O CDB deixaria R$ 3 a mais que a LCI."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "test",
+                        "opcao-2": "question",
+                        "opcao-4": "test",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-15"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-15:peso-4:missao-35",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q15"
+                }
+              },
+              {
+                "key": "etapa-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio depositou na poupança em 5 de maio e sacou tudo em 2 de junho. O que ele recebe de rendimento por esse período?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Nada, porque sacar cedo tem multa."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Metade do rendimento do mês."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Nada, porque o depósito não completou o mês."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O rendimento dos 28 dias em que o dinheiro ficou lá."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O rendimento de um mês inteiro."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O rendimento da poupança cai no aniversário do depósito. Aqui, seria em 5 de junho. O saque veio três dias antes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A poupança não cobra multa. O que faltou foi completar o mês.",
+                        "opcao-2": "A poupança não paga por partes do mês.",
+                        "opcao-3": "O rendimento da poupança cai no aniversário do depósito. Aqui, seria em 5 de junho. O saque veio três dias antes.",
+                        "opcao-4": "A poupança não paga por dia. Ela paga quando o depósito completa o mês.",
+                        "opcao-5": "O mês só se completa em 5 de junho.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "na linha do tempo",
+                        "text": "Depósito em 5 de maio, saque em 2 de junho, aniversário em 5 de junho. O saque vem antes do aniversário."
+                      },
+                      "variation": {
+                        "prompt": "E se ele sacasse em 6 de junho?",
+                        "answer": "Receberia o rendimento do mês, creditado no dia 5."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-2": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "test"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-16"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-16:peso-4:missao-31",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q16"
+                }
+              },
+              {
+                "key": "etapa-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio quer receber uma quantia todo mês, de 2030 a 2034, para pagar uma faculdade. Qual título do Tesouro combina com isso?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O RendA+ que começa a pagar em 2030."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O Educa+ que começa a pagar em 2030."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Tesouro Selic, porque rende todo dia."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O Prefixado que vence em 2034."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O Educa+ que começa a pagar em 2034."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O Educa+ paga 60 parcelas mensais, que são 5 anos. Começando em 2030, ele vai até 2034, junto com a faculdade.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O RendA+ divide o dinheiro em 20 anos. Só um quarto das parcelas chegaria durante a faculdade.",
+                        "opcao-2": "O Educa+ paga 60 parcelas mensais, que são 5 anos. Começando em 2030, ele vai até 2034, junto com a faculdade.",
+                        "opcao-3": "Render todo dia não é pagar todo mês. O Tesouro Selic não tem parcelas mensais.",
+                        "opcao-4": "Ele paga tudo de uma vez, no fim. Faltaria dinheiro nos primeiros anos.",
+                        "opcao-5": "Ele pagaria de 2034 a 2038. A faculdade já estaria no fim.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelas datas",
+                        "text": "De 2030 a 2034 são 5 anos, ou 60 meses. Só o Educa+ paga em 60 parcelas."
+                      },
+                      "variation": {
+                        "prompt": "E se o curso durasse só dois anos?",
+                        "answer": "O Educa+ continuaria pagando por 5 anos. Nos três últimos, o dinheiro chegaria depois do curso."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-3": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "test"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-17"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-17:peso-5:missao-33",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q17"
+                }
+              },
+              {
+                "key": "etapa-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um título paga R$ 1.100 daqui a um ano. Júlio pagou R$ 1.030 por ele. Depois, os títulos novos iguais passaram a render 10% ao ano. Por quanto o dele deve ser vendido hoje?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 1.030"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 1.133"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 1.100"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 1.000"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 990"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Quem compra hoje quer ganhar 10% até receber R$ 1.100. 1.100 ÷ 1,10 = R$ 1.000. Se vender agora, Júlio recebe R$ 30 a menos do que pagou.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O preço de venda acompanha a taxa dos títulos novos. Ele não fica parado no preço da compra.",
+                        "opcao-2": "Você somou 10% ao preço da compra. O título paga R$ 1.100, qualquer que seja a taxa nova.",
+                        "opcao-3": "Esse valor só é pago no vencimento, daqui a um ano.",
+                        "opcao-4": "Quem compra hoje quer ganhar 10% até receber R$ 1.100. 1.100 ÷ 1,10 = R$ 1.000. Se vender agora, Júlio recebe R$ 30 a menos do que pagou.",
+                        "opcao-5": "Você tirou 10% de R$ 1.100. Mas R$ 990 com mais 10% dá R$ 1.089, e não R$ 1.100.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "conferindo de volta",
+                        "text": "10% de R$ 1.000 são R$ 100. 1.000 + 100 = R$ 1.100, o valor do vencimento."
+                      },
+                      "variation": {
+                        "prompt": "E se Júlio esperar até o vencimento?",
+                        "answer": "Ele recebe os R$ 1.100 combinados. A queda do preço só pesa para quem vende antes."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-2": "relation",
+                        "opcao-3": "question",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-18"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-18:peso-5:missao-32",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q18"
+                }
+              },
+              {
+                "key": "etapa-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um ETF, fundo que segue um índice, reúne ações de 20 empresas do mesmo setor. O que pode derrubar quase todas de uma vez?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A venda de algumas cotas do fundo."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A falência de uma só empresa."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A troca de corretora de quem investe."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Uma regra que encareça todo o setor."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A alta das ações de outro setor."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Ter 20 empresas ajuda quando o problema é de uma. Quando o problema é do setor, as 20 sofrem juntas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Algumas cotas mudam de dono. As empresas continuam iguais.",
+                        "opcao-2": "Ela atinge uma parte do fundo. As outras 19 empresas continuam.",
+                        "opcao-3": "Isso muda só o lugar em que a pessoa guarda as cotas.",
+                        "opcao-4": "Ter 20 empresas ajuda quando o problema é de uma. Quando o problema é do setor, as 20 sofrem juntas.",
+                        "opcao-5": "A alta em outro setor não derruba, por si só, as empresas deste.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "contando as atingidas",
+                        "text": "Uma falência atinge 1 empresa em 20. Uma regra do setor atinge as 20."
+                      },
+                      "variation": {
+                        "prompt": "E se o ETF tivesse empresas de vários setores?",
+                        "answer": "A mesma regra atingiria só uma parte delas. Dividir assim se chama diversificar."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "cases",
+                        "opcao-2": "cases",
+                        "opcao-3": "question",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-19"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-19:peso-3:missao-48",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q19"
+                }
+              },
+              {
+                "key": "etapa-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena comprou uma ação por R$ 20. Recebeu R$ 1 de dividendo e vendeu a ação por R$ 23. Sem custos, qual foi o resultado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Ganho de R$ 4."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ganho de R$ 1."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Ganho de R$ 24."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Ganho de R$ 2."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Ganho de R$ 3."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Entraram 23 + 1 = R$ 24. A compra custou R$ 20. O ganho é R$ 4.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Entraram 23 + 1 = R$ 24. A compra custou R$ 20. O ganho é R$ 4.",
+                        "opcao-2": "R$ 1 é só o dividendo. Falta o ganho da venda.",
+                        "opcao-3": "R$ 24 é tudo o que entrou. Falta tirar os R$ 20 da compra.",
+                        "opcao-4": "Você tirou o dividendo. Ele é dinheiro que entrou.",
+                        "opcao-5": "Faltou o dividendo de R$ 1.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "por partes",
+                        "text": "A venda deu 23 − 20 = R$ 3. Com o dividendo, 3 + 1 = R$ 4."
+                      },
+                      "variation": {
+                        "prompt": "E se a venda fosse por R$ 18?",
+                        "answer": "Entrariam 18 + 1 = R$ 19: perda de R$ 1."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-2": "cases",
+                        "opcao-3": "question",
+                        "opcao-4": "relation",
+                        "opcao-5": "cases"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-20"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-20:peso-3:missao-40",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q20"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado de educação financeira",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O PIB de uma cidade cresceu 4% no ano. No mesmo ano, o rio que passa por ela ficou mais poluído. O que dá para concluir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A poluição do rio fez o PIB crescer 4%."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O PIB está errado, porque o rio piorou."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A produção cresceu, mas o PIB não mede a saúde do rio."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A produção da cidade caiu por causa da poluição."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A vida de todas as famílias melhorou 4%."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "PIB é a soma do que foi produzido num lugar, num período. Para saber do rio, é preciso outro dado, como a qualidade da água.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os dois aconteceram no mesmo ano. Isso não prova que um causou o outro.",
+                        "opcao-2": "O PIB pode subir com o rio poluído. Ele mede a produção, não a natureza.",
+                        "opcao-3": "PIB é a soma do que foi produzido num lugar, num período. Para saber do rio, é preciso outro dado, como a qualidade da água.",
+                        "opcao-4": "O enunciado diz que o PIB cresceu. A produção subiu.",
+                        "opcao-5": "O PIB soma o que foi produzido. Ele não diz com quem o dinheiro ficou.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelo que cada número mede",
+                        "text": "Os 4% falam da produção. A água do rio tem outra medida. Um número não responde pelo outro."
+                      },
+                      "variation": {
+                        "prompt": "E se o PIB tivesse caído 4%?",
+                        "answer": "Também não daria para saber do rio. O PIB diria só que a produção diminuiu."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-2": "relation",
+                        "opcao-4": "test",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-1:peso-3:missao-14",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A equipe do torneio tem R$ 400. Dos R$ 130 previstos para materiais, metade foi paga hoje. Quanto há em caixa agora?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 65"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 270"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 205"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 465"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 335"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Metade de R$ 130 é R$ 65. Em caixa ficam 400 − 65 = R$ 335.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 65 é o que foi pago hoje. Falta tirar dos R$ 400.",
+                        "opcao-2": "Você tirou os R$ 130 inteiros. Só metade dos R$ 130 já saiu.",
+                        "opcao-3": "Você tirou os R$ 130 e mais a metade deles.",
+                        "opcao-4": "Você somou os R$ 65. Pagamento tira dinheiro do caixa.",
+                        "opcao-5": "Metade de R$ 130 é R$ 65. Em caixa ficam 400 − 65 = R$ 335.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelo que falta pagar",
+                        "text": "Depois de pagar tudo, restariam 400 − 130 = R$ 270. Como R$ 65 ainda não saíram, o caixa tem 270 + 65 = R$ 335."
+                      },
+                      "variation": {
+                        "prompt": "E quando a outra metade for paga?",
+                        "answer": "Ficam R$ 270: 335 − 65."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "test",
+                        "opcao-3": "cases",
+                        "opcao-4": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-2:peso-3:missao-04",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O dinheiro guardado de Helena cresceu 5%, já sem os descontos. No mesmo período, a cesta de compras subiu 8%. O que mudou para ela?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A cesta de compras ficou 3% mais barata."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O dinheiro compra uma parte menor da cesta."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O dinheiro compra 5% a mais da cesta."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O dinheiro compra a mesma cesta de antes."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O saldo em reais diminuiu 3%."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "De cada R$ 100, o saldo foi a R$ 105 e a cesta, a R$ 108. Faltam R$ 3 para comprar a mesma cesta.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A cesta subiu 8%. Quem ficou para trás foi o saldo.",
+                        "opcao-2": "De cada R$ 100, o saldo foi a R$ 105 e a cesta, a R$ 108. Faltam R$ 3 para comprar a mesma cesta.",
+                        "opcao-3": "O saldo subiu 5%, mas a cesta subiu mais. Compare os dois.",
+                        "opcao-4": "Só compraria a mesma cesta se o saldo e os preços subissem igual.",
+                        "opcao-5": "O saldo cresceu 5%. O que caiu foi o que ele compra.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "por divisão",
+                        "text": "1,05 ÷ 1,08 dá cerca de 0,97. O saldo compra perto de 97% da cesta de antes."
+                      },
+                      "variation": {
+                        "prompt": "E se o saldo também tivesse crescido 8%?",
+                        "answer": "Compraria a mesma cesta: 108 ÷ 108 = 1."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-3": "test",
+                        "opcao-4": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-3:peso-3:missao-12",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um gráfico de barras mostra o preço de um tênis: R$ 100 em maio e R$ 110 em junho. O eixo começa em R$ 95, e não em zero. De quantos por cento foi a alta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "110%"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "10%"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "200%"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "15%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "9%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O preço subiu 110 − 100 = R$ 10. Comparando com o preço de antes, 10 ÷ 100 = 10%. As barras enganam porque o eixo começa em R$ 95.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "110% é o preço novo comparado com o antigo. A alta é o que passa de 100%.",
+                        "opcao-2": "O preço subiu 110 − 100 = R$ 10. Comparando com o preço de antes, 10 ÷ 100 = 10%. As barras enganam porque o eixo começa em R$ 95.",
+                        "opcao-3": "De R$ 95 a R$ 110 são 15, o triplo de 5. Essa é a altura das barras, e não a alta do preço.",
+                        "opcao-4": "R$ 15 é a distância de R$ 95 até R$ 110. A alta começa em R$ 100.",
+                        "opcao-5": "R$ 10 são cerca de 9% de R$ 110. A base é o preço de antes, R$ 100.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelo preço novo",
+                        "text": "110 ÷ 100 = 1,10. O que passa de 1 é a alta: 10%."
+                      },
+                      "variation": {
+                        "prompt": "E se o eixo começasse no zero?",
+                        "answer": "A segunda barra seria só um pouco mais alta que a primeira: 10% a mais."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-3": "test",
+                        "opcao-4": "question",
+                        "opcao-5": "relation"
+                      }
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Preço do tênis",
+                      "description": "Gráfico de duas barras. O eixo começa em R$ 95. Maio: R$ 100. Junho: R$ 110.",
+                      "width": 560,
+                      "height": 320,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[90, 270], [520, 270]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 210], [520, 210]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 150], [520, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 90], [520, 90]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 276],
+                          "text": "R$ 95",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 216],
+                          "text": "R$ 100",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 156],
+                          "text": "R$ 105",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 96],
+                          "text": "R$ 110",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [150, 210],
+                          "width": 110,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 90],
+                          "width": 110,
+                          "height": 180,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [180, 300],
+                          "text": "Maio",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [378, 300],
+                          "text": "Junho",
+                          "size": 20,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-4:peso-3:missao-07",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Copom subiu a meta da Selic de 9% para 10% ao ano. O que tende a acontecer com o crédito?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Os empréstimos novos ficam mais caros."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Os preços das lojas sobem 1%."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todas as dívidas antigas passam a cobrar 10% ao ano."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Nada muda, porque a Selic só vale para o governo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Os empréstimos novos ficam mais baratos."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "A Selic é a taxa básica de juros. Com ela mais alta, os bancos cobram mais para emprestar. As compras a prazo diminuem, e os preços sobem menos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A Selic é a taxa básica de juros. Com ela mais alta, os bancos cobram mais para emprestar. As compras a prazo diminuem, e os preços sobem menos.",
+                        "opcao-2": "A Selic sobe para segurar os preços. Ela não é somada às etiquetas.",
+                        "opcao-3": "A dívida antiga segue o contrato dela. A meta da Selic não troca a taxa combinada.",
+                        "opcao-4": "Os bancos usam a Selic como referência para emprestar e para aplicar.",
+                        "opcao-5": "A Selic é a base dos juros do país. Quando ela sobe, o crédito tende a subir junto.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelo caminho inverso",
+                        "text": "Se a Selic caísse, pegar dinheiro emprestado custaria menos. Subindo, acontece o contrário."
+                      },
+                      "variation": {
+                        "prompt": "E para quem tem dinheiro aplicado a 100% do CDI?",
+                        "answer": "O rendimento tende a subir, porque o CDI anda perto da Selic."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-2": "relation",
+                        "opcao-3": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-5:peso-3:missao-13",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida de R$ 400 cresce 15% ao mês, com juros compostos. De quanto ela fica depois de dois meses sem nenhum pagamento?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 529"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 430"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 129"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 460"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 520"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "No primeiro mês, 15% de R$ 400 são R$ 60, e a dívida vai a R$ 460. No segundo, 15% de R$ 460 são R$ 69. A dívida chega a R$ 529.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "No primeiro mês, 15% de R$ 400 são R$ 60, e a dívida vai a R$ 460. No segundo, 15% de R$ 460 são R$ 69. A dívida chega a R$ 529.",
+                        "opcao-2": "Você somou 15 com 15 e tratou como reais. São 15% da dívida de cada mês.",
+                        "opcao-3": "R$ 129 são só os juros. Falta somar os R$ 400.",
+                        "opcao-4": "Essa é a dívida depois de um mês só.",
+                        "opcao-5": "Isso é juro simples: R$ 60 por mês. No segundo mês, os 15% são sobre R$ 460.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "na calculadora",
+                        "text": "400 × 1,15 × 1,15 = 529."
+                      },
+                      "variation": {
+                        "prompt": "E com juros simples?",
+                        "answer": "Seriam R$ 60 por mês: 400 + 120 = R$ 520."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-2": "test",
+                        "opcao-3": "question",
+                        "opcao-4": "cases",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-6:peso-4:missao-10",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um celular custa R$ 1.200 à vista ou 10 parcelas de R$ 132. Quantos por cento o parcelado custa a mais que à vista?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "13,2%"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "9%"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "12%"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "110%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "10%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "As parcelas somam 10 × 132 = R$ 1.320. São R$ 120 a mais. 120 ÷ 1.200 = 10%.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 132 é uma parcela. Falta somar as dez e comparar com o preço à vista.",
+                        "opcao-2": "R$ 120 são cerca de 9% de R$ 1.320. A base é o preço à vista.",
+                        "opcao-3": "R$ 120 é a diferença em reais. Falta comparar com R$ 1.200.",
+                        "opcao-4": "110% é o total parcelado comparado com o preço à vista. A pergunta é o que passa de 100%.",
+                        "opcao-5": "As parcelas somam 10 × 132 = R$ 1.320. São R$ 120 a mais. 120 ÷ 1.200 = 10%.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "por parcela",
+                        "text": "Sem acréscimo, cada parcela seria 1.200 ÷ 10 = R$ 120. Ela é R$ 12 maior, e 12 ÷ 120 = 10%."
+                      },
+                      "variation": {
+                        "prompt": "E se cada parcela fosse de R$ 126?",
+                        "answer": "O total seria R$ 1.260: R$ 60 a mais, ou 5%."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-2": "relation",
+                        "opcao-3": "test",
+                        "opcao-4": "question"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-7"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-7:peso-4:missao-11",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um produto de R$ 80 subiu 15%. Depois, a loja deu 15% de desconto sobre o preço novo. Qual é o preço final?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 92"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 68"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 80"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 78,20"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 104"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "15% de R$ 80 são R$ 12, e o preço vai a R$ 92. 15% de R$ 92 são R$ 13,80. 92 − 13,80 = R$ 78,20.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o preço depois do aumento. Faltou o desconto.",
+                        "opcao-2": "Você tirou 15% de R$ 80. O desconto vem depois do aumento.",
+                        "opcao-3": "As duas mudanças não se anulam. O desconto é calculado sobre R$ 92, um valor maior.",
+                        "opcao-4": "15% de R$ 80 são R$ 12, e o preço vai a R$ 92. 15% de R$ 92 são R$ 13,80. 92 − 13,80 = R$ 78,20.",
+                        "opcao-5": "Você somou R$ 12 duas vezes. O desconto diminui o preço.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "na calculadora",
+                        "text": "80 × 1,15 × 0,85 = 78,20. Os dois passos juntos deixam 97,75% do preço."
+                      },
+                      "variation": {
+                        "prompt": "E se o desconto viesse antes do aumento?",
+                        "answer": "Também R$ 78,20: 80 × 0,85 × 1,15. A ordem não muda o final."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "test",
+                        "opcao-3": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-8"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-8:peso-4:missao-08",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "R$ 600 viraram R$ 672 em 4 meses, com juros simples. Qual foi a taxa ao mês?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "12%"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "18%"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "2,7%"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "28%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "3%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Os juros foram 672 − 600 = R$ 72. Em 4 meses iguais, 72 ÷ 4 = R$ 18 por mês. 18 ÷ 600 = 3%.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "12% é o ganho dos quatro meses juntos. Falta dividir por 4.",
+                        "opcao-2": "R$ 18 são os juros de um mês, em reais. Falta comparar com R$ 600.",
+                        "opcao-3": "Você comparou R$ 18 com o saldo final. Nos juros simples, a base é R$ 600.",
+                        "opcao-4": "Você dividiu o saldo inteiro por 4. Só os juros se dividem pelos meses.",
+                        "opcao-5": "Os juros foram 672 − 600 = R$ 72. Em 4 meses iguais, 72 ÷ 4 = R$ 18 por mês. 18 ÷ 600 = 3%.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pela taxa total",
+                        "text": "72 ÷ 600 = 12% em 4 meses. 12 ÷ 4 = 3% ao mês."
+                      },
+                      "variation": {
+                        "prompt": "E se levasse 6 meses para chegar aos mesmos R$ 672?",
+                        "answer": "A taxa seria 12 ÷ 6 = 2% ao mês."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "test",
+                        "opcao-3": "relation",
+                        "opcao-4": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-9"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-9:peso-5:missao-09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O saldo de uma aplicação cresceu 21%. No mesmo período, os preços subiram 10%. De quanto foi o ganho real?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "21%"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "2,1%"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "31%"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "10%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "11%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "De cada R$ 100, o saldo vai a R$ 121 e a cesta, a R$ 110. 121 ÷ 110 = 1,10. O saldo compra 10% a mais.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "21% é o ganho em reais, antes de olhar os preços.",
+                        "opcao-2": "Você dividiu 21 por 10. A divisão é de 121 por 110.",
+                        "opcao-3": "Você somou as duas altas. A alta dos preços tira parte do ganho.",
+                        "opcao-4": "De cada R$ 100, o saldo vai a R$ 121 e a cesta, a R$ 110. 121 ÷ 110 = 1,10. O saldo compra 10% a mais.",
+                        "opcao-5": "Subtrair dá só uma ideia aproximada. Compare 121 com 110, dividindo.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pela cesta",
+                        "text": "Uma cesta de R$ 100 passou a custar R$ 110. Com R$ 121, dá para comprar 1,1 cesta. Antes, dava para 1."
+                      },
+                      "variation": {
+                        "prompt": "E se os preços tivessem subido 21%?",
+                        "answer": "O ganho real seria zero: 121 ÷ 121 = 1."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "relation",
+                        "opcao-3": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-10"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-10:peso-5:missao-25",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um CDB paga 100% do CDI. Se o CDI cair, o que ocorre com o rendimento dos próximos dias?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Passa a ser pago em outra data."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Aumenta, para compensar a queda."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Diminui, acompanhando o CDI."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O que já rendeu é devolvido."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Continua igual até o vencimento."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "100% do CDI quer dizer render o mesmo que o CDI. É uma regra que acompanha a taxa do dia.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A data do pagamento está no contrato. A queda do CDI muda a taxa, não a data.",
+                        "opcao-2": "100% do CDI quer dizer igual ao CDI. Se ele cai, o rendimento cai junto.",
+                        "opcao-3": "100% do CDI quer dizer render o mesmo que o CDI. É uma regra que acompanha a taxa do dia.",
+                        "opcao-4": "O que já rendeu fica na conta. A mudança vale para os próximos dias.",
+                        "opcao-5": "Isso vale para o prefixado. Aqui a taxa segue o CDI.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "com números",
+                        "text": "Com CDI de 10% no ano, R$ 1.000 rendem R$ 100. Com CDI de 8%, rendem R$ 80."
+                      },
+                      "variation": {
+                        "prompt": "E se fosse um CDB prefixado a 10% ao ano?",
+                        "answer": "A taxa continuaria em 10% ao ano até o vencimento, mesmo com o CDI em queda."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "question",
+                        "opcao-2": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-11"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-11:peso-3:missao-18",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O dinheiro de um resgate cai na conta dois dias úteis depois do pedido. Ele precisa chegar até sexta-feira. Sem feriados, qual é o último dia para pedir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sexta-feira."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quarta-feira."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quinta-feira."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Segunda-feira da mesma semana."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Terça-feira."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Com o pedido na sexta, o dinheiro só cairia na terça seguinte.",
+                        "opcao-2": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-3": "De quinta a sexta há só um dia útil. O dinheiro cairia na segunda.",
+                        "opcao-4": "O dinheiro chegaria na quarta. A pergunta é o último dia possível.",
+                        "opcao-5": "O dinheiro chegaria na quinta. Dá tempo, mas ainda é possível pedir um dia depois.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "de trás para a frente",
+                        "text": "Comece na sexta e volte dois dias úteis: quinta, depois quarta."
+                      },
+                      "variation": {
+                        "prompt": "E se quinta fosse feriado?",
+                        "answer": "O pedido teria de ser na terça. Quarta e sexta seriam os dois dias úteis."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "test",
+                        "opcao-3": "cases",
+                        "opcao-4": "question",
+                        "opcao-5": "question"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-12"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-12:peso-3:missao-46",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma empresa vende ações e debêntures comuns. Quem se torna credor dela, isto é, empresta dinheiro e tem a receber de volta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Quem compra a debênture."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quem compra a ação."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quem vende a ação para outra pessoa."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quem compra qualquer um dos dois papéis."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A corretora que vende os papéis."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Debênture é um empréstimo para a empresa, com juros e data para devolver. Ação é uma parte da empresa.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Debênture é um empréstimo para a empresa, com juros e data para devolver. Ação é uma parte da empresa.",
+                        "opcao-2": "Quem compra a ação vira sócio. Divide os resultados, sem uma dívida a receber.",
+                        "opcao-3": "Quem vende a ação deixa de ser sócio. Não emprestou nada à empresa.",
+                        "opcao-4": "Os dois são da mesma empresa, mas só a debênture é um empréstimo.",
+                        "opcao-5": "A corretora só faz a venda. Quem empresta é quem compra a debênture.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pela promessa",
+                        "text": "Pergunte se a empresa prometeu devolver o dinheiro. Na debênture, sim. Na ação, não."
+                      },
+                      "variation": {
+                        "prompt": "E se a empresa tiver prejuízo no ano?",
+                        "answer": "A dívida da debênture continua valendo. Já o sócio pode ficar sem dividendo."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-2": "relation",
+                        "opcao-3": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "question"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-13"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-13:peso-3:missao-21",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena tem dois CDBs, em dois bancos do mesmo grupo. Como conferir se eles cabem no limite do FGC, de R$ 250 mil por pessoa em cada grupo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Somar os CDBs e as ações que ela tem no banco."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Comparar a soma com R$ 500 mil, porque são dois bancos."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Comparar cada CDB com R$ 250 mil."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Conferir só o CDB de maior valor."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Somar os dois CDBs e comparar com R$ 250 mil."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "O FGC olha a pessoa e o grupo de bancos. Tudo o que é coberto ali entra na mesma soma, e o limite é R$ 250 mil.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ações não têm cobertura do FGC. Elas ficam fora da conta.",
+                        "opcao-2": "Os bancos são do mesmo grupo. O limite de R$ 250 mil é um só.",
+                        "opcao-3": "O limite é do grupo, não de cada aplicação. Os dois se somam.",
+                        "opcao-4": "Os dois CDBs contam para o mesmo limite.",
+                        "opcao-5": "O FGC olha a pessoa e o grupo de bancos. Tudo o que é coberto ali entra na mesma soma, e o limite é R$ 250 mil.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "com números",
+                        "text": "Se cada CDB tem R$ 150 mil, a soma é R$ 300 mil. R$ 50 mil ficam fora, mesmo com cada um abaixo do limite."
+                      },
+                      "variation": {
+                        "prompt": "E se os bancos fossem de grupos diferentes?",
+                        "answer": "Cada grupo teria o seu limite de R$ 250 mil."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "cases",
+                        "opcao-2": "relation",
+                        "opcao-3": "relation",
+                        "opcao-4": "cases"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-14"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-14:peso-4:missao-42",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena compara duas aplicações de R$ 1.000 pelo mesmo prazo. O CDB rende 10% e paga 20% de imposto sobre o ganho. A LCI rende 8,5% e não paga imposto. Qual deixa mais dinheiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As duas deixam o mesmo."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O CDB, com R$ 20 a mais."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A LCI, com R$ 5 a mais."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O CDB, com R$ 15 a mais."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A LCI, com R$ 205 a mais."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O CDB rende R$ 100 e paga R$ 20 de imposto: ficam R$ 80. A LCI rende R$ 85, sem imposto. A diferença é R$ 5.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O CDB deixa R$ 80 de ganho e a LCI, R$ 85.",
+                        "opcao-2": "R$ 20 é o imposto do CDB, não a diferença entre os dois.",
+                        "opcao-3": "O CDB rende R$ 100 e paga R$ 20 de imposto: ficam R$ 80. A LCI rende R$ 85, sem imposto. A diferença é R$ 5.",
+                        "opcao-4": "Faltou o imposto. Dos R$ 100 que o CDB rende, R$ 20 vão para o imposto.",
+                        "opcao-5": "Você cobrou o imposto sobre os R$ 1.100. Ele vale só para o ganho de R$ 100.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "por porcentagem",
+                        "text": "10% menos um quinto de imposto dá 8%. A LCI rende 8,5%. A diferença é 0,5% de R$ 1.000, ou R$ 5."
+                      },
+                      "variation": {
+                        "prompt": "E se o CDB rendesse 11%?",
+                        "answer": "Depois do imposto, ficariam 8,8%. O CDB deixaria R$ 3 a mais que a LCI."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "test",
+                        "opcao-2": "question",
+                        "opcao-4": "test",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-15"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-15:peso-4:missao-35",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q15"
+                }
+              },
+              {
+                "key": "etapa-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio depositou na poupança em 5 de maio e sacou tudo em 2 de junho. O que ele recebe de rendimento por esse período?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Nada, porque sacar cedo tem multa."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Metade do rendimento do mês."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Nada, porque o depósito não completou o mês."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O rendimento dos 28 dias em que o dinheiro ficou lá."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O rendimento de um mês inteiro."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O rendimento da poupança cai no aniversário do depósito. Aqui, seria em 5 de junho. O saque veio três dias antes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A poupança não cobra multa. O que faltou foi completar o mês.",
+                        "opcao-2": "A poupança não paga por partes do mês.",
+                        "opcao-3": "O rendimento da poupança cai no aniversário do depósito. Aqui, seria em 5 de junho. O saque veio três dias antes.",
+                        "opcao-4": "A poupança não paga por dia. Ela paga quando o depósito completa o mês.",
+                        "opcao-5": "O mês só se completa em 5 de junho.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "na linha do tempo",
+                        "text": "Depósito em 5 de maio, saque em 2 de junho, aniversário em 5 de junho. O saque vem antes do aniversário."
+                      },
+                      "variation": {
+                        "prompt": "E se ele sacasse em 6 de junho?",
+                        "answer": "Receberia o rendimento do mês, creditado no dia 5."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-2": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "test"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-16"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-16:peso-4:missao-31",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q16"
+                }
+              },
+              {
+                "key": "etapa-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio quer receber uma quantia todo mês, de 2030 a 2034, para pagar uma faculdade. Qual título do Tesouro combina com isso?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O RendA+ que começa a pagar em 2030."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O Educa+ que começa a pagar em 2030."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Tesouro Selic, porque rende todo dia."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O Prefixado que vence em 2034."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O Educa+ que começa a pagar em 2034."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O Educa+ paga 60 parcelas mensais, que são 5 anos. Começando em 2030, ele vai até 2034, junto com a faculdade.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O RendA+ divide o dinheiro em 20 anos. Só um quarto das parcelas chegaria durante a faculdade.",
+                        "opcao-2": "O Educa+ paga 60 parcelas mensais, que são 5 anos. Começando em 2030, ele vai até 2034, junto com a faculdade.",
+                        "opcao-3": "Render todo dia não é pagar todo mês. O Tesouro Selic não tem parcelas mensais.",
+                        "opcao-4": "Ele paga tudo de uma vez, no fim. Faltaria dinheiro nos primeiros anos.",
+                        "opcao-5": "Ele pagaria de 2034 a 2038. A faculdade já estaria no fim.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "pelas datas",
+                        "text": "De 2030 a 2034 são 5 anos, ou 60 meses. Só o Educa+ paga em 60 parcelas."
+                      },
+                      "variation": {
+                        "prompt": "E se o curso durasse só dois anos?",
+                        "answer": "O Educa+ continuaria pagando por 5 anos. Nos três últimos, o dinheiro chegaria depois do curso."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-3": "relation",
+                        "opcao-4": "relation",
+                        "opcao-5": "test"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-17"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-17:peso-5:missao-33",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q17"
+                }
+              },
+              {
+                "key": "etapa-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um título paga R$ 1.100 daqui a um ano. Júlio pagou R$ 1.030 por ele. Depois, os títulos novos iguais passaram a render 10% ao ano. Por quanto o dele deve ser vendido hoje?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 1.030"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 1.133"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 1.100"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 1.000"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 990"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Quem compra hoje quer ganhar 10% até receber R$ 1.100. 1.100 ÷ 1,10 = R$ 1.000. Se vender agora, Júlio recebe R$ 30 a menos do que pagou.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O preço de venda acompanha a taxa dos títulos novos. Ele não fica parado no preço da compra.",
+                        "opcao-2": "Você somou 10% ao preço da compra. O título paga R$ 1.100, qualquer que seja a taxa nova.",
+                        "opcao-3": "Esse valor só é pago no vencimento, daqui a um ano.",
+                        "opcao-4": "Quem compra hoje quer ganhar 10% até receber R$ 1.100. 1.100 ÷ 1,10 = R$ 1.000. Se vender agora, Júlio recebe R$ 30 a menos do que pagou.",
+                        "opcao-5": "Você tirou 10% de R$ 1.100. Mas R$ 990 com mais 10% dá R$ 1.089, e não R$ 1.100.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "conferindo de volta",
+                        "text": "10% de R$ 1.000 são R$ 100. 1.000 + 100 = R$ 1.100, o valor do vencimento."
+                      },
+                      "variation": {
+                        "prompt": "E se Júlio esperar até o vencimento?",
+                        "answer": "Ele recebe os R$ 1.100 combinados. A queda do preço só pesa para quem vende antes."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "relation",
+                        "opcao-2": "relation",
+                        "opcao-3": "question",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-18"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-18:peso-5:missao-32",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q18"
+                }
+              },
+              {
+                "key": "etapa-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um ETF, fundo que segue um índice, reúne ações de 20 empresas do mesmo setor. O que pode derrubar quase todas de uma vez?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A venda de algumas cotas do fundo."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A falência de uma só empresa."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A troca de corretora de quem investe."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Uma regra que encareça todo o setor."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A alta das ações de outro setor."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Ter 20 empresas ajuda quando o problema é de uma. Quando o problema é do setor, as 20 sofrem juntas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Algumas cotas mudam de dono. As empresas continuam iguais.",
+                        "opcao-2": "Ela atinge uma parte do fundo. As outras 19 empresas continuam.",
+                        "opcao-3": "Isso muda só o lugar em que a pessoa guarda as cotas.",
+                        "opcao-4": "Ter 20 empresas ajuda quando o problema é de uma. Quando o problema é do setor, as 20 sofrem juntas.",
+                        "opcao-5": "A alta em outro setor não derruba, por si só, as empresas deste.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "contando as atingidas",
+                        "text": "Uma falência atinge 1 empresa em 20. Uma regra do setor atinge as 20."
+                      },
+                      "variation": {
+                        "prompt": "E se o ETF tivesse empresas de vários setores?",
+                        "answer": "A mesma regra atingiria só uma parte delas. Dividir assim se chama diversificar."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-1": "cases",
+                        "opcao-2": "cases",
+                        "opcao-3": "question",
+                        "opcao-5": "relation"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-19"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-19:peso-3:missao-48",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q19"
+                }
+              },
+              {
+                "key": "etapa-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena comprou uma ação por R$ 20. Recebeu R$ 1 de dividendo e vendeu a ação por R$ 23. Sem custos, qual foi o resultado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Ganho de R$ 4."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ganho de R$ 1."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Ganho de R$ 24."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Ganho de R$ 2."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Ganho de R$ 3."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Entraram 23 + 1 = R$ 24. A compra custou R$ 20. O ganho é R$ 4.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Entraram 23 + 1 = R$ 24. A compra custou R$ 20. O ganho é R$ 4.",
+                        "opcao-2": "R$ 1 é só o dividendo. Falta o ganho da venda.",
+                        "opcao-3": "R$ 24 é tudo o que entrou. Falta tirar os R$ 20 da compra.",
+                        "opcao-4": "Você tirou o dividendo. Ele é dinheiro que entrou.",
+                        "opcao-5": "Faltou o dividendo de R$ 1.",
+                        "blank": "Ficou em branco."
+                      },
+                      "alternatePath": {
+                        "label": "por partes",
+                        "text": "A venda deu 23 − 20 = R$ 3. Com o dividendo, 3 + 1 = R$ 4."
+                      },
+                      "variation": {
+                        "prompt": "E se a venda fosse por R$ 18?",
+                        "answer": "Entrariam 18 + 1 = R$ 19: perda de R$ 1."
+                      },
+                      "errorKindByChoiceId": {
+                        "opcao-2": "cases",
+                        "opcao-3": "question",
+                        "opcao-4": "relation",
+                        "opcao-5": "cases"
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-20"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-20:peso-3:missao-40",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q20"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

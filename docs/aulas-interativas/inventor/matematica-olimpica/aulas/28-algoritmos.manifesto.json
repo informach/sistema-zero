@@ -1,0 +1,248 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-28-algoritmos",
+  "title": "Seguir, desfazer e explicar um procedimento",
+  "blocks": [
+    {
+      "key": "video-28-ideia",
+      "plannedVideo": "Título: Do último passo para o primeiro\n\nFala integral e direção visual no roteiro 28-algoritmos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-28-aplicar",
+      "plannedVideo": "Título: Testar entradas ou desfazer\n\nFala integral e direção visual no roteiro 28-algoritmos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: desfazer é usar a operação inversa, do último passo para o primeiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo.",
+                "hints": ["Qual foi o último passo da máquina? Comece por ele."],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 1,
+                  "passos": [
+                    {
+                      "op": "vezes",
+                      "n": 2
+                    },
+                    {
+                      "op": "mais",
+                      "n": 5
+                    }
+                  ],
+                  "saida": 17,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Para achar a entrada, você desfaz primeiro qual passo?",
+                    "opcoes": ["O × 2", "O + 5"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que desfazer o + 5 primeiro?",
+                    "itens": [
+                      "O + 5 foi o último passo; desfaz-se do fim para o começo.",
+                      "Porque somar é mais fácil.",
+                      "Porque 17 é ímpar."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "Desfazer o + 5 é tirar 5, não somar."
+                        }
+                      ],
+                      "outro": "Confira: desfaça o + 5 da saída."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Desfazer o × 2 é dividir por 2, não dobrar."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "Desfazer o × 2 é dividir por 2, não tirar 2."
+                        }
+                      ],
+                      "outro": "Desfazer o × 2 é dividir por 2."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Falta o + 5: rode os dois passos da máquina."
+                        }
+                      ],
+                      "outro": "Rode na ordem da máquina: primeiro × 2, depois + 5."
+                    }
+                  ],
+                  "explanation": "Isso! (17 − 5) ÷ 2 = 6, e 6 × 2 + 5 = 17. A entrada era 6.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! (17 − 5) ÷ 2 = 6, e 6 × 2 + 5 = 17. A entrada era 6.",
+                      "Não é questão de fácil: a ordem é do fim para o começo.",
+                      "Mesmo com saída par, o + 5 continua sendo o último."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira voltando pela máquina.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada.",
+                "hints": ["A máquina terminou com × 3. Desfaça esse primeiro."],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 2,
+                  "passos": [
+                    {
+                      "op": "mais",
+                      "n": 3
+                    },
+                    {
+                      "op": "vezes",
+                      "n": 3
+                    }
+                  ],
+                  "saida": 33,
+                  "lacunas": [2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "A entrada"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Nova máquina: + 3 e depois × 3. Saiu 33. Desfaz primeiro o quê?",
+                    "opcoes": ["O × 3", "O + 3"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que a entrada é 8?",
+                    "itens": [
+                      "Porque (33 − 3) ÷ 3 = 10.",
+                      "Porque 33 ÷ 3 = 11.",
+                      "33 ÷ 3 = 11 e 11 − 3 = 8; conferindo, (8 + 3) × 3 = 33."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Confira: (10 + 3) × 3 = 39. O último passo foi × 3."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é o meio do caminho: falta desfazer o + 3."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "33 − 3 desfaz o + 3 primeiro. O último passo foi × 3."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Desfazer o + 3 é tirar 3, não somar."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "Desfazer o + 3 é tirar 3, não somar."
+                        }
+                      ],
+                      "outro": "Desfaça os dois passos: primeiro o × 3, depois o + 3."
+                    }
+                  ],
+                  "explanation": "Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "Essa ordem desfaz errado: (10 + 3) × 3 = 39.",
+                      "11 é o meio do caminho; falta desfazer o + 3.",
+                      "Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Do último passo para o primeiro",
+      "objective": "Achar a entrada de uma máquina de dois passos desfazendo do último passo para o primeiro com a operação inversa, e conferir voltando pela máquina.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Testar entradas ou desfazer",
+      "objective": "Achar a entrada de uma máquina de dois passos desfazendo do último passo para o primeiro com a operação inversa, e conferir voltando pela máquina.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar a entrada de uma máquina de dois passos desfazendo do último passo para o primeiro com a operação inversa, e conferir voltando pela máquina.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cuidado com as telas</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#eedbff"/>
+      <stop offset="1" stop-color="#b194ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(126 34)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g transform="translate(20 102) scale(0.8)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g id="arte">
+    <g transform="translate(80 80) scale(0.94)">
+      <g transform="translate(-80 -80)">
+        <g transform="translate(75 78) rotate(-10)">
+          <rect x="-46" y="-57" width="92" height="114" rx="12" fill="#5959be" stroke="#20234e" stroke-width="4.5"/>
+          <rect x="-38" y="-47" width="76" height="84" rx="6" fill="#79ecff" stroke="#20234e" stroke-width="3.5"/>
+          <path d="M-34 8L11 -44H31L-35 28Z" fill="#c6ffff"/>
+          <circle cx="0" cy="47" r="5" fill="#fff"/>
+        </g>
+        <g transform="translate(98 95) rotate(8)">
+          <path d="M0 -40Q16 -29 37 -29Q39 22 0 39Q-39 22 -37 -29Q-16 -29 0 -40Z" fill="#15c99c" stroke="#20234e" stroke-width="4.5"/>
+          <path d="M0 -33Q14 -23 31 -23Q32 14 0 32Z" fill="#009584"/>
+          <path d="M-17 -2L-5 10L17 -13" fill="none" stroke="#fff" stroke-width="9"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

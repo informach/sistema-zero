@@ -24,6 +24,7 @@ export const CONTEXT_LABELS: Record<TeacherThreadContext, string> = {
   mural_publication: 'Mural',
   general: 'Recado geral',
   pinta_recovery: 'Ajuda do Pinta',
+  workshop_occurrence: 'Oficina ao vivo',
 }
 
 export const CONTEXTS: readonly TeacherThreadContext[] = [
@@ -32,6 +33,7 @@ export const CONTEXTS: readonly TeacherThreadContext[] = [
   'mural_publication',
   'general',
   'pinta_recovery',
+  'workshop_occurrence',
 ]
 
 /** A frase do contexto no alto do recado aberto. */
@@ -43,4 +45,6 @@ export const CONTEXT_DETAIL: Record<TeacherThreadContext, string> = {
   // Sem aula: a criança pediu ajuda no aviso de recuperação da galeria do Pinta. O recado traz o
   // perfil no aparelho, as edições guardadas e os desenhos de cada uma.
   pinta_recovery: 'Ajuda do Pinta: recuperação de desenhos',
+  // A criança pediu ajuda numa oficina ao vivo: quem responde é a equipe daquele encontro.
+  workshop_occurrence: 'Oficina ao vivo: ajuda pedida durante o encontro',
 }

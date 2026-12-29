@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Theo · Limites e aparelhos</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line-2);background:#fff;font:800 15px Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--explorador);border-color:var(--explorador);color:#fff}
+.st{font-size:13px;font-weight:800}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a class="on" href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px;background:rgb(255 255 255/.12)"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+
+  <main class="main" style="max-width:1240px;gap:20px">
+    <div class="crumbs"><a href="Familia.dc.html">Minha família</a><span aria-hidden="true">/</span><span>Theo</span></div>
+    <div style="background:color-mix(in oklab,var(--explorador) 13%,white);border-radius:var(--r-lg);padding:18px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <span class="av" style="background:var(--explorador)">T</span>
+      <div class="col" style="gap:2px;flex:1"><h1 style="font-size:30px">Theo</h1><span class="small" style="color:var(--explorador);font-weight:800">Explorador · 8 anos</span></div>
+      <a class="btn btn-s" href="EntregarAparelho.dc.html">Abrir o Kids do Theo</a>
+    </div>
+    <nav class="tabs" aria-label="Partes da página do Theo">
+      <a href="CriancaSemana.dc.html">Semana</a>
+      <a class="on" href="CriancaLimites.dc.html" aria-current="page">Limites e aparelhos</a>
+      <a href="CriancaAutorizacoes.dc.html">Autorizações</a>
+      <a href="CriancaPerfil.dc.html">Perfil</a>
+    </nav>
+    <div class="row" style="gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ok)"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><p><b>Tudo aqui volta atrás com um toque.</b> <span class="muted">Cada mudança vale na hora, e o Theo vê o aviso no Kids.</span></p></div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start">
+      <div class="col" style="gap:20px">
+        <section class="card col" style="gap:14px" aria-labelledby="tpd">
+          <div class="row" style="justify-content:space-between"><h2 id="tpd">Tempo por dia</h2><span class="small muted">Hoje 54 min · média de 48 min nos dias de uso</span></div>
+          <div class="seg" role="group" aria-label="Limite por dia">
+            <button>Sem limite</button><button>30 min</button><button>1 h</button><button class="on" aria-pressed="true">1 h 30</button><button>2 h</button><button>Outro</button>
+          </div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Avisar o Theo 5 minutos antes</b><span class="small muted">Ligado: aparece um aviso para ele salvar o que está fazendo.</span></div><button class="switch on" aria-label="Ligado"></button></div>
+          <p class="small muted">Quando o tempo acaba, o Kids salva o trabalho e fecha até o dia seguinte.</p>
+          <div class="row" role="status" style="background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;justify-content:space-between;gap:12px"><span><b>Limite salvo:</b> 1 h 30 por dia.</span><button class="btn btn-sm" style="background:transparent;color:#fff;border-color:rgb(255 255 255/.4)">Desfazer</button></div>
+        </section>
+
+        <section class="card col" style="gap:12px" aria-labelledby="apa">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h2 id="apa">Aparelhos</h2><a class="btn btn-p btn-sm" href="CriancaAparelhos.dc.html">Autorizar um aparelho</a></div>
+          <div class="row" style="background:var(--familia-50);border-radius:12px;padding:12px 14px;gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--familia);flex:none"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18h2"/></svg><p class="small" style="color:#6B3300"><b>O Theo ainda não tem aparelho de casa autorizado.</b> Gere um código e digite no tablet dele.</p></div>
+          <table class="tbl">
+            <thead><tr><th>Aparelho</th><th>Desde</th><th>Último uso</th><th>Prazo</th><th><span style="position:absolute;left:-9999px">Ações</span></th></tr></thead>
+            <tbody>
+              <tr><td><b>Tablet da sala</b></td><td>10 nov</td><td>2 dez</td><td><span class="tag t-er">Acesso terminou</span></td><td><a class="btn btn-s btn-sm" href="CriancaAparelhos.dc.html">Autorizar de novo</a></td></tr>
+              <tr><td><b>Tablet da escola</b><div class="xs muted">Cuidado pela escola</div></td><td>1 dez</td><td>ontem</td><td class="small muted">A escola decide</td><td></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card col" style="gap:4px" aria-labelledby="arq">
+          <div class="col" style="gap:2px;margin-bottom:6px"><h2 id="arq">No Arquipélago</h2><span class="small muted">O jogo do Theo. O tempo livre por dia vale para os dois e fica em Minha família.</span></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Visitas da Sofia</b><span class="small muted">A irmã pode entrar na ilha do Theo.</span></div><button class="switch on" aria-label="Ligado"></button></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Visitas de outras crianças</b><span class="small muted">Desligado: só entra quem tiver um convite com código.</span></div><button class="switch" aria-label="Desligado"></button></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Fotos no Clube</b><span class="small muted">A equipe revisa cada foto antes de aparecer.</span></div><button class="switch on" aria-label="Ligado"></button></div>
+          <div class="row" style="padding-top:12px;border-top:1px solid var(--line);justify-content:space-between;flex-wrap:wrap;gap:10px"><span class="small muted">Convite ativo: <b>K7P-2QM</b>, vale até sexta</span><a class="btn btn-q btn-sm" href="#">Gerar outro código</a></div>
+        </section>
+      </div>
+
+      <div class="col" style="gap:20px">
+        <section class="card" aria-labelledby="cvp">
+          <div class="row" style="gap:10px;margin-bottom:4px"><span class="ico" style="background:var(--comunidade-50);color:var(--comunidade);width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></span><h3 id="cvp">Conversas e participação</h3></div>
+          <div class="sw" style="border-top:0"><div class="col" style="gap:2px"><b>Conversar com o Zappy</b><span class="small muted">Ligado: o Theo pode pedir dicas ao Zappy nas aulas e no Estúdio.</span></div><button class="switch on" aria-label="Ligado"></button></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Ver a sequência de dias</b><span class="small muted">Desligado: o Theo não vê quantos dias seguidos estudou.</span></div><button class="switch" aria-label="Desligado"></button></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Aparecer no ranking</b><span class="small muted">Ligado: o apelido dele aparece na liga da faixa.</span></div><button class="switch on" aria-label="Ligado"></button></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Clube dos Criadores</b><span class="small muted">Ligado: ele lê e reage às criações de outras crianças.</span></div><button class="switch on" aria-label="Ligado"></button></div>
+        </section>
+        <section class="card" aria-labelledby="ofi">
+          <div class="row" style="gap:10px;margin-bottom:4px"><span class="ico" style="background:var(--aprender-50);color:var(--aprender);width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><h3 id="ofi">Oficinas ao vivo</h3></div>
+          <div class="sw" style="border-top:0"><div class="col" style="gap:2px"><b>Falar no microfone</b><span class="small muted">Desligado: o microfone dele fica trancado.</span></div><button class="switch" aria-label="Desligado"></button></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Escrever no chat</b><span class="small muted">Ligado: ele pode escrever para a turma.</span></div><button class="switch on" aria-label="Ligado"></button></div>
+        </section>
+        <section class="card" aria-labelledby="crp">
+          <div class="row" style="gap:10px;margin-bottom:4px"><span class="ico" style="background:var(--criar-50);color:var(--criar);width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg></span><h3 id="crp">Criar e jogar</h3></div>
+          <div class="sw" style="border-top:0"><div class="col" style="gap:2px"><b>Gravar a própria voz nos projetos</b><span class="small muted">Ligado: as falas ficam só no projeto dele.</span></div><button class="switch on" aria-label="Ligado"></button></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Entrar em salas de jogo de outras pessoas</b><span class="small muted">Desligado.</span></div><button class="switch" aria-label="Desligado"></button></div>
+          <div class="sw"><div class="col" style="gap:2px"><b>Abrir salas com os jogos que criou</b><span class="small muted">Desligado. Ligado, até 4 pessoas por sala.</span></div><button class="switch" aria-label="Desligado"></button></div>
+        </section>
+        <section class="card row" style="gap:14px;background:var(--ok-50);border-color:transparent;box-shadow:none">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ok);width:28px;height:28px;flex:none"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p class="small"><b>O Theo sabe que você acompanha.</b> No Kids, ele vê que os responsáveis cuidam do tempo e do que pode fazer.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

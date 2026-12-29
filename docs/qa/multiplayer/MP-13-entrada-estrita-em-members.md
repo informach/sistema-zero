@@ -1,0 +1,9 @@
+# MP-13: entrada estrita em Members
+
+Checkpoint 3 do plano de recepção, em 01/12/2026. Members preserva o recibo no DTO e verifica o JSON bruto assinado contra o contrato completo, antes do dedupe legado. O contexto financeiro exige o token interno existente, o consumidor atestado igual ao signatário e a origem pertencente a esse consumidor. O delivery id precisa corresponder à captura e ao evento financeiro. Versões futuras, null e campos extras não podem desaparecer na normalização do Elysia para se tornarem concessões antigas.
+
+O servidor limita a rota aos mesmos 148 KiB do Gateway, por bytes reais, inclusive em streams sem content-length. Corpo válido acima de 64 KiB e corpo exatamente no teto alcançam a validação; excesso e stream infinito param antes de qualquer concessão. O receptor atômico ainda não está ligado, portanto uma entrada financeira válida retorna 503 sem catálogo, dedupe, marcação, concessão ou aviso ao Hub. Um marcador genérico preexistente não transforma essa resposta em sucesso. O fluxo legado sem o campo financeiro continua disponível até sua revisão de autoridade própria no bloco 6.
+
+Revisão: regressão completa de Members com 2.928 testes passando, 834 ignorados pelas condições existentes, zero falhas, 26.670 verificações em 432 arquivos. Após corrigir um argumento extra no teste contra o fake de recibos, os seis testes específicos passaram novamente, com 49 verificações, e os tipos completos de Members passaram. A concessão legada com HTTP/HMAC e SQL descartável passou em um teste com seis verificações. Biome conferiu os oito arquivos TypeScript. Nenhum ambiente publicado ou dado de produção alterado.
+
+A comprovação de conta ativa em Auth e a primeira concessão financeira atômica continuam pendentes. A consulta de e-mails existente em Auth não retorna status e inclui contas suspensas; sua mera resposta não será usada como prova de conta ativa.

@@ -4,11 +4,13 @@ import {
   AiNotConfiguredError,
   ConcurrencyConflictError,
   TicketNotFoundError,
+  TicketProtectedError,
 } from '../../domain/helpdesk-errors'
 import type { LlmClient } from '../../domain/ports/llm-client.port'
 import type { MessageRepository } from '../../domain/ports/message-repository.port'
 import type { AiWriteGuard, TicketRepository } from '../../domain/ports/ticket-repository.port'
 import type { Ticket } from '../../domain/ticket/ticket'
+import { isProtectedTicket } from '../../domain/ticket/ticket'
 import { assertHumanTicket } from '../../domain/ticket/ticket-triage'
 import type { TicketView } from '../views'
 import { toTicketView } from '../views'
@@ -57,6 +59,7 @@ export class TicketAiService {
   /** Pipeline completo (worker): classifica+resume e rascunha. NÃO mexe em ai_status. */
   async runPipeline(ticket: Ticket): Promise<AiPipelineResult> {
     assertHumanTicket(ticket)
+    if (isProtectedTicket(ticket)) throw new TicketProtectedError()
     const guard = {
       generation: ticket.aiGeneration,
       ...(ticket.aiStatus === 'processing' ? { processingAttempt: ticket.aiAttempts } : {}),
@@ -74,6 +77,7 @@ export class TicketAiService {
   async summarize(ticketId: string): Promise<TicketView> {
     const ticket = await this.requireTicket(ticketId)
     assertHumanTicket(ticket)
+    if (isProtectedTicket(ticket)) throw new TicketProtectedError()
     const messages = (await this.messages.page(ticketId, { limit: 50, publicOnly: true }))
       .slice(0, 50)
       .reverse()
@@ -96,6 +100,7 @@ export class TicketAiService {
   async regenerateDraft(ticketId: string): Promise<TicketView> {
     const ticket = await this.requireTicket(ticketId)
     assertHumanTicket(ticket)
+    if (isProtectedTicket(ticket)) throw new TicketProtectedError()
     const messages = (await this.messages.page(ticketId, { limit: 50, publicOnly: true }))
       .slice(0, 50)
       .reverse()

@@ -1,0 +1,1 @@
+ALTER TABLE "institutions"."classes" ADD COLUMN "multiplayer_enabled" boolean DEFAULT false NOT NULL;

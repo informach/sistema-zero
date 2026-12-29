@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a12",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a12",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a12",
+          "personagem": "Dedé",
+          "falaPrincipal": "Se der lucro, eu fico com mais, porque a ideia foi minha.",
+          "falaPersonagem": "Se der lucro, eu fico com mais, porque a ideia foi minha.",
+          "ancoraAntes": "Cada um colocou vinte reais nos ingredientes.",
+          "ancoraDepois": "Eles viraram sócios.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

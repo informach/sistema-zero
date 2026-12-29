@@ -85,6 +85,32 @@ test('o índice da galeria focal lê ao lado da fila V4 só quando quem pede é 
   expect(index?.assets.map((asset) => asset.id)).toEqual([sheet.id])
 })
 
+test('mapas simultâneos recebem nomes livres e o nome digitado continua protegido', async () => {
+  const namespace = 'mundo-nomes'
+  setPintaStorageNamespace(namespace)
+  const workshop = createWorkshopPintaPersistence({ namespace, nativeCeiling: 8 })
+  const sheet = createTilesetAsset({ name: 'pecas', tileSize: 16 })
+  await workshop.persistAsset(sheet)
+  const gallery = createGalleryStore(workshop)
+  await gallery.getState().load()
+  const input = { name: 'mundo', tilesetId: sheet.id }
+  const { createRegionMap } = gallery.getState()
+  const maps = await Promise.all([
+    createRegionMap(input),
+    createRegionMap(input, { autoName: true }),
+    createRegionMap(input, { autoName: true }),
+  ])
+  expect(maps.map((map) => map?.name)).toEqual(['mundo', 'mundo-2', 'mundo-3'])
+  expect(await createRegionMap(input)).toBeNull()
+  expect(gallery.getState().mutateError).toBe(COPY.newAsset.nameTaken)
+  expect((await workshop.listAllAssets()).map((asset) => asset.name).sort()).toEqual([
+    'mundo',
+    'mundo-2',
+    'mundo-3',
+    'pecas',
+  ])
+})
+
 test('a galeria cria o mundo gigante só no armazenamento da oficina', async () => {
   const namespace = 'mundo-galeria'
   setPintaStorageNamespace(namespace)

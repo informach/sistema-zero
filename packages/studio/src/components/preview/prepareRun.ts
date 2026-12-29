@@ -22,18 +22,18 @@ export function createRunPreparation<Project extends { id: string }>(options: {
     },
     async run(start: (project: Project) => void): Promise<void> {
       if (pending) return
-      options.flush()
-      const before = options.project()
-      if (!before) return
-      options.error(null)
-      if (!options.dirty()) {
-        start(before)
-        return
-      }
       const attempt = ++generation
-      pending = true
-      options.pending(true)
       try {
+        options.flush()
+        const before = options.project()
+        if (!before) return
+        options.error(null)
+        if (!options.dirty()) {
+          start(before)
+          return
+        }
+        pending = true
+        options.pending(true)
         let revision = before
         while (attempt === generation) {
           await options.save()
@@ -58,7 +58,7 @@ export function createRunPreparation<Project extends { id: string }>(options: {
           )
         }
       } finally {
-        if (attempt === generation) {
+        if (attempt === generation && pending) {
           pending = false
           options.pending(false)
         }

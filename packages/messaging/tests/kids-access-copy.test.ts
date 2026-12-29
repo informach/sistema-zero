@@ -19,18 +19,23 @@ const transition = between(source, "key: 'kids-access-transition'", "key: 'welco
 describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
   test('a preparação usa os rótulos reais e cobre a conta que nasce sem perfil', () => {
     for (const label of [
-      'Adicionar criança',
-      'Acesso nos aparelhos',
+      'Minha família',
+      'Adicionar uma criança',
+      'Limites e aparelhos',
       'Autorizar aparelho',
-      'Quem vai entrar?',
-      'Eu sou criador(a)',
+      'Gerar código',
+      'Tenho um código',
+      'Entrar',
     ]) {
-      expect(constants.split(label).length - 1).toBeGreaterThanOrEqual(2) // texto e HTML
+      expect(constants).toContain(`<strong>${label}</strong>`)
     }
     // A conta que já tem perfil vai pelo cartão; a página da criança é onde se autoriza
-    // (área dos pais com páginas próprias, 11/10/2026).
+    // (Minha família, no Sistema Zero Família). O Família só gera o código; a criança o digita no Kids.
     expect(constants).toContain('Se a criança já tem perfil')
-    expect(constants.split('Na página da criança').length - 1).toBe(2)
+    expect(constants).toContain('Na página da criança')
+    expect(constants).toContain('Digite o código do aparelho')
+    expect(source).not.toContain('Eu sou criador(a)')
+    expect(constants).not.toContain('Área dos pais')
     expect(source).not.toContain('escolha o perfil do seu filho e abra')
     expect(source).not.toContain('Libere o computador')
     expect(source).not.toContain('O perfil da criança vocês criam juntos')
@@ -43,12 +48,14 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
     expect(transition).toContain("variables: ['nome', 'link']")
     for (const text of [
       'sem usar a sua senha',
-      'Acesso nos aparelhos',
+      'Limites e aparelhos',
       'Autorizar aparelho',
-      'Em outro aparelho',
-      'Eu sou criador(a)',
+      'Gerar código',
+      'O Família mostra um código',
+      'Tenho um código',
+      'Entrar',
       'continuam guardados',
-      'Abrir a área dos pais',
+      'Abrir Minha família',
       'pelo link abaixo',
     ]) {
       expect(transition).toContain(text)
@@ -78,14 +85,14 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
       "key: 'referrals-scholarship-welcome-7d-mural'",
     )
     expect(existing).toContain('DEVICE_SETUP.html')
-    expect(existing).toContain("ctaButton('Abrir a área dos pais'")
+    expect(existing).toContain("ctaButton('Abrir o Sistema Zero Família'")
     const notStarted = between(
       source,
       "key: 'challenge-not-started'",
       "key: 'challenge-day-one-complete'",
     )
-    expect(notStarted).toContain('Acesso nos aparelhos')
-    expect(notStarted).toContain("ctaButton('Abrir a área dos pais'")
+    expect(notStarted).toContain('Limites e aparelhos')
+    expect(notStarted).toContain("ctaButton('Abrir Minha família'")
   })
 
   test('sem travessão nos textos novos', () => {

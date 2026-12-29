@@ -40,6 +40,26 @@ export interface StudioAiSettlement {
   generationId?: string
   promptTokens?: number
   completionTokens?: number
+  /** Factual pair with model; both omitted only for historical/unattributed attempts. */
+  provider?: StudioAiProvider
+  /** Modelo com o nome usado por esse fornecedor (ex.: `gpt-4.1`, `openai/gpt-4.1`). */
+  model?: string
+}
+/** Fornecedores que o serviço de IA usa (OpenAI e Anthropic diretos, OpenRouter). */
+export const STUDIO_AI_PROVIDERS = ['openai', 'anthropic', 'openrouter'] as const
+export type StudioAiProvider = (typeof STUDIO_AI_PROVIDERS)[number]
+/** No inferred direct-provider generation or half-attributed model in a private settlement. */
+export function studioAiProviderMetadataValid(
+  value: Pick<StudioAiSettlement, 'provider' | 'model' | 'generationId'>,
+): boolean {
+  if (value.provider === undefined && value.model === undefined) return true
+  return (
+    value.provider !== undefined &&
+    STUDIO_AI_PROVIDERS.includes(value.provider) &&
+    typeof value.model === 'string' &&
+    /^[a-zA-Z0-9_.:/~-]{1,160}$/.test(value.model) &&
+    (value.generationId === undefined || value.provider === 'openrouter')
+  )
 }
 export type StudioAiUsageAction =
   | { operation: 'reserve'; request: StudioAiRunRequest }

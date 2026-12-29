@@ -1,18 +1,9 @@
-import { AdminHeader } from '@/components/admin/admin-header'
-import { DashboardCards } from './dashboard-cards'
-import { SalesPanel } from './sales-panel'
+import { redirect } from 'next/navigation'
 
-export const dynamic = 'force-dynamic'
-
-export default function PainelPage() {
-  return (
-    <div className="space-y-8">
-      <AdminHeader
-        title="Visão geral"
-        description="Vendas e catálogo da comunidade selecionada. A gestão de contas é compartilhada entre Kids e Adultos."
-      />
-      <DashboardCards />
-      <SalesPanel />
-    </div>
-  )
+/**
+ * A antiga Visão geral: o painel de vendas virou a aba Resumo de Vendas e a entrada do painel é
+ * o Hoje (proposta de melhoria do admin, 03/12/2026).
+ */
+export default function AdminIndexRedirect() {
+  redirect('/admin/hoje')
 }

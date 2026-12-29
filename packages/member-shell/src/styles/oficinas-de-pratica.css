@@ -1,0 +1,306 @@
+.kz-botao.oc-abrir {
+  display: flex;
+  max-width: 100%;
+  margin: 0.5rem auto 1rem;
+  overflow-wrap: anywhere;
+}
+.oc-abrir small {
+  display: block;
+}
+.oc-conteudo :where(button:not(.kz-botao)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--fx-toque);
+  padding: 0.5rem 0.7rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: var(--fx-raio);
+  border: 2px solid var(--sz-line);
+  background: var(--kz-branco);
+  box-shadow: 0 2px 0 var(--sz-line);
+  color: var(--sz-ink);
+  line-height: 1.28;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.oc-conteudo svg.lucide {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.oc-conteudo button:not(.kz-botao):hover:not(:disabled) {
+  border-color: var(--sz-action);
+}
+.oc-conteudo :focus-visible {
+  outline: 3px solid var(--sz-action);
+  outline-offset: 2px;
+}
+.oc-conteudo {
+  container: pratica / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.oc-conteudo p {
+  margin: 0;
+}
+.oc-conteudo > button:not(.oc-aviso),
+.oc-conteudo button:not(.kz-botao)[aria-pressed="true"] {
+  background: var(--kz-azul);
+  color: var(--kz-branco);
+  box-shadow: 0 2px 0 var(--kz-azul-degrau);
+  border-color: var(--kz-azul);
+}
+.oc-conteudo button:not(.kz-botao):disabled:not(.oc-colunas button) {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+.oc-conteudo .oc-aviso {
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  gap: 4px;
+  font-weight: 600;
+}
+.oc-conteudo .oc-aviso small {
+  font-size: 0.92rem;
+}
+.oc-conteudo fieldset {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  margin: 0;
+}
+.oc-conteudo legend {
+  font-weight: 850;
+  margin-bottom: 8px;
+}
+.oc-opcoes,
+.oc-feedback,
+.oc-passo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.oc-conteudo .oc-feedback {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  border-radius: var(--fx-raio);
+  padding: 12px;
+  color: var(--kz-quase-texto);
+  background: var(--kz-quase-suave);
+  font-weight: 750;
+}
+.oc-conteudo .oc-feedback[data-ok="true"] {
+  background: var(--kz-guardado-suave);
+  color: var(--kz-guardado-texto);
+}
+.oc-quadro {
+  background: var(--kz-acao-suave);
+  border-radius: var(--fx-raio-carta);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.oc-quadro > svg,
+.oc-conteudo > svg {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-width: 400px;
+}
+.oc-passo strong {
+  flex: 1;
+  min-width: 80px;
+}
+.oc-passo output {
+  font-weight: 900;
+  text-align: center;
+  min-width: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.oc-passo button {
+  font-size: 1.25rem;
+  width: var(--fx-toque);
+  padding: 6px;
+}
+.oc-grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  width: calc(3 * var(--fx-toque) + 10px);
+  max-width: 100%;
+  margin: auto;
+}
+.oc-grade span,
+.oc-grade button {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--fx-toque);
+  aspect-ratio: 1;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--kz-acao-suave);
+  color: var(--sz-ink);
+  border-radius: 10px;
+}
+.oc-grade [data-ativo="true"] {
+  background: var(--kz-verde);
+  color: var(--kz-branco);
+}
+.oc-codigo {
+  font-family: monospace;
+  font-size: 1.5rem;
+  line-height: 2;
+  font-weight: 800;
+}
+.oc-conteudo input {
+  color: var(--sz-ink);
+  font-weight: 850;
+  border: 2px solid var(--sz-line);
+  background: var(--kz-branco);
+  border-radius: 10px;
+  text-align: center;
+  padding: 4px;
+  min-height: var(--fx-toque);
+  width: 7em;
+  max-width: 100%;
+}
+.oc-tabela {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+}
+.oc-tabela input {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+}
+.oc-tabela input[data-atual="true"] {
+  border-color: var(--kz-azul);
+  background: var(--kz-quase-suave);
+}
+.oc-colunas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+.oc-colunas > div,
+.oc-colunas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 8px 1px;
+  font-size: 0.94rem;
+  min-height: 160px;
+}
+.oc-colunas button:disabled {
+  cursor: default;
+  box-shadow: none;
+}
+.oc-colunas i {
+  background: var(--kz-azul);
+  width: 60%;
+  height: 21px;
+  border-radius: 4px;
+}
+.oc-colunas > :nth-child(2) i {
+  background: var(--kz-verde);
+}
+.oc-colunas > :nth-child(3) i {
+  background: var(--kz-laranja);
+}
+.oc-placar {
+  display: grid;
+  gap: 4px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.oc-placar span {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 20px 1fr 22px 48px;
+  gap: 5px;
+  background: var(--kz-guardado-suave);
+  color: var(--kz-guardado-texto);
+  padding: 6px;
+  border-radius: 10px;
+}
+.oc-placar span:first-child {
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+.oc-placar svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 480px) {
+  .oc-quadro {
+    padding: 10px;
+    gap: 12px;
+  }
+  .oc-opcoes {
+    gap: 6px;
+  }
+
+  .oc-tabela,
+  .oc-colunas button {
+    font-size: 0.85rem;
+  }
+}
+.oc-calendario {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.oc-calendario span {
+  background: var(--kz-branco);
+  border-radius: 8px;
+  padding: 6px 0;
+  font-weight: 800;
+}
+.oc-calendario [data-prazo="true"] {
+  background: var(--kz-amarelo);
+}
+.oc-conteudo table {
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.oc-conteudo td {
+  text-align: right;
+}
+
+.oc-opcoes > .kz-botao {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.oc-conteudo .oc-ficha {
+  min-width: var(--fx-toque);
+}
+@container pratica (width < 21rem) {
+  /* Em vez de espremer os campos, cada dia ganha uma linha com mínimo e máximo. */
+  .oc-tabela {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+  }
+}

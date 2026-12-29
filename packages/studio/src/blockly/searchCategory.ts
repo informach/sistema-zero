@@ -4,6 +4,7 @@ import * as Blockly from 'blockly/core'
 // do JavaScript.
 import '@blockly/toolbox-search'
 import type { LearningProfile } from '#core'
+import { decorateDrawerRow } from './drawerCategory'
 import { palettePathOf } from './paletteMap'
 import { blockedDynamicSearchTypes, dynamicCategoryBlockTypes } from './paramsFlyout'
 import { installSearchFlyoutMetrics } from './searchFlyoutMetrics'
@@ -126,6 +127,8 @@ interface SearchCategoryInstance {
     indexBlocks(blocks: Array<{ kind: string; type?: string }>): void
   }
   rowContents_?: HTMLElement | null
+  rowDiv_?: HTMLElement | null
+  colour_?: string
   workspace_?: { getInjectionDiv?(): HTMLElement } | null
   parentToolbox_?: {
     refreshSelection?(): void
@@ -312,10 +315,9 @@ export function registerPtSearchCategory(): void {
       // `rowContents_` é interno do plugin: se sumir, mantemos o DOM que o
       // `super` já montou (sem o realinhamento) em vez de quebrar.
       if (this.rowContents_) {
-        this.rowContents_.replaceChildren(
-          this.createIconDom_(),
-          this.createLabelDom_(this.getName()),
-        )
+        const label = this.createLabelDom_(this.getName())
+        this.rowContents_.replaceChildren(this.createIconDom_(), label)
+        decorateDrawerRow(this.rowDiv_ ?? null, label, this.colour_ ?? '')
         // Centraliza verticalmente o ícone+rótulo (sem isso o título fica colado
         // na borda inferior da linha).
         this.rowContents_.style.display = 'flex'

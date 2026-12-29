@@ -12,6 +12,9 @@ describe('cursor cifrado do ranking', () => {
       snapshot: '31337:31342:31338,31340',
       xp: 80,
       userId: '22222222-2222-2222-2222-222222222222',
+      // Trilhas por faixa (G1): o mês e a faixa da primeira página.
+      monthKey: 'm:2026-12',
+      band: 'explorador' as const,
     }
 
     const token = codec.encode(payload)
@@ -31,6 +34,8 @@ describe('cursor cifrado do ranking', () => {
       snapshot: '31337:31337:',
       xp: 10,
       userId: 'last',
+      monthKey: 'm:2026-12',
+      band: null,
     })
     const at = Math.floor(token.length / 2)
     const tampered = `${token.slice(0, at)}${token[at] === 'a' ? 'b' : 'a'}${token.slice(at + 1)}`

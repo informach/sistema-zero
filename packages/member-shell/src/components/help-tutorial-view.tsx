@@ -92,7 +92,8 @@ export function HelpTutorialView({
   )
 }
 
-function HelpVideo({
+/** O vídeo do tutorial, com a marca d'água; a tela de passos do Explorador usa sozinho. */
+export function HelpVideo({
   video,
   watermark,
 }: {

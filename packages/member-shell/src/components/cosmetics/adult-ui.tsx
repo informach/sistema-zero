@@ -5,7 +5,7 @@ import { adultCoins, type ShortText } from './skin'
 
 /**
  * Peças pequenas da pele ADULTA dos editores 3D (avatar e espaço). As classes `sz-cos-*` só têm
- * desenho na comunidade adulta (`community/src/app/cosmetics-adult.css`).
+ * desenho na comunidade adulta (`familia/src/app/cosmetics-adult.css`).
  */
 
 /** Rótulo que encolhe no celular: o começo fica à vista e o resto só some da tela (`compact`). */

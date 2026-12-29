@@ -1,0 +1,262 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-37-pitagoras",
+  "title": "Distâncias com triângulos retângulos",
+  "blocks": [
+    {
+      "key": "video-37-ideia",
+      "plannedVideo": "Título: O esquadro da trena\n\nFala integral e direção visual no roteiro 37-pitagoras.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-37-ideia-1",
+      "plannedVideo": "Título: Tirar quadrados, não lados\n\nFala integral e direção visual no roteiro 37-pitagoras.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a hipotenusa fica de frente para o ângulo reto e é o maior lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um retângulo tem lado 33 e diagonal 65. Qual é o outro lado? Toque primeiro na hipotenusa.",
+                "hints": [
+                  "O ângulo reto fica no canto do retângulo. Qual lado do triângulo não encosta nele?"
+                ],
+                "config": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "momento": 1,
+                  "lado": 33,
+                  "diagonal": 65,
+                  "plano": ["Achar a hipotenusa", "Tirar os quadrados", "O outro lado"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Lado 33 e diagonal 65. O outro lado passa de 50?",
+                    "opcoes": ["Passa de 50", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Um cabo de 10 m vai do alto de um poste de 8 m até o chão. A que distância do poste ele fica preso?",
+                    "metodos": [
+                      "Fazer 10 − 8 = 2 m",
+                      "Fazer 10² − 8² = 36 e tirar a raiz",
+                      "Esticar o cabo e medir no local"
+                    ],
+                    "pergunta": "Por que tirar os quadrados aqui?",
+                    "razoes": [
+                      "O poste fica em pé no chão plano: o ângulo é reto, e o cabo é a hipotenusa.",
+                      "Porque todo cabo esticado forma um triângulo.",
+                      "Porque 6, 8 e 10 são todos pares."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "outroLado": 56,
+                  "registro": [
+                    {
+                      "certo": 3136,
+                      "erros": [
+                        {
+                          "valor": 32,
+                          "fala": "Isso tira os lados. Aqui são os quadrados, não os lados."
+                        },
+                        {
+                          "valor": 5314,
+                          "fala": "Você somou. A diagonal tem o quadrado maior: tire dela o quadrado do lado."
+                        }
+                      ],
+                      "outro": "Confira a subtração: o quadrado da diagonal menos o quadrado do lado."
+                    },
+                    {
+                      "certo": 56,
+                      "erros": [
+                        {
+                          "valor": 32,
+                          "fala": "32 = 65 − 33 tira os lados. 32 × 32 = 1024, não 3136."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! O outro lado é 56: 56 × 56 = 3136 = 4225 − 1089.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Tirar os comprimentos não vale: 2² + 8² = 68, não 100. A conta usa os quadrados.",
+                      "É a mesma matemática da aula: 100 − 64 = 36, e a raiz é 6. O cabo fica a 6 m do poste.",
+                      "Faz sentido na obra, mas não responde: a pergunta pede a distância antes de instalar."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! O outro lado é 56: 56 × 56 = 3136 = 4225 − 1089.",
+                      "Triângulo sem ângulo reto não serve: aí a² + b² = c² não vale.",
+                      "Ser par não garante: 4, 6 e 8 são pares, e 16 + 36 = 52, não 64."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para achar um cateto, tire os quadrados, não os lados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora lado 39 e diagonal 89. Toque na hipotenusa.",
+                "hints": [
+                  "A diagonal é a maior medida. Tire os quadrados antes de comparar com o lado."
+                ],
+                "config": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "momento": 2,
+                  "lado": 39,
+                  "diagonal": 89,
+                  "plano": ["Achar a hipotenusa", "O outro lado"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Lado 39 e diagonal 89. O outro lado é maior ou menor que 39?",
+                    "opcoes": ["Maior", "Menor"]
+                  },
+                  "situacao": {
+                    "contexto": "Um painel retangular tem 51 cm de diagonal e 24 cm de altura. Qual é a largura do painel?",
+                    "metodos": [
+                      "Fazer 51² + 24² e tirar a raiz",
+                      "Perguntar ao vendedor",
+                      "Fazer 51² − 24² e tirar a raiz"
+                    ],
+                    "pergunta": "O que garante os 45 cm?",
+                    "razoes": [
+                      "Porque 51 − 24 = 27, e falta pouco.",
+                      "Conferindo: 24² + 45² = 576 + 2.025 = 2.601 = 51².",
+                      "Porque a largura costuma ser maior que a altura."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "outroLado": 80,
+                  "registro": [
+                    {
+                      "certo": 80,
+                      "erros": [
+                        {
+                          "valor": 50,
+                          "fala": "89 − 39 = 50 tira os lados. Para o outro lado, tire os quadrados, não os lados."
+                        },
+                        {
+                          "valor": 39,
+                          "fala": "39 é o lado que já está no retângulo. Falta o outro lado."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "O outro lado é 80: 7921 − 1521 = 6400 = 80 × 80.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Aqui a diagonal é a hipotenusa. Somar os quadrados dá um lado maior que a própria diagonal.",
+                      "Faz sentido na compra, mas não responde: a diagonal e a altura já dão a largura.",
+                      "É a mesma matemática da aula: 2.601 − 576 = 2.025, e a raiz é 45. São 45 cm."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "27 não é a largura: 24² + 27² = 1.305, não 2.601.",
+                      "O outro lado é 80: 7921 − 1521 = 6400 = 80 × 80.",
+                      "Costume não prova: com 40 cm, 24² + 40² = 2.176, não 2.601."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-37-conferir",
+      "plannedVideo": "Título: Conferir a solução: a cerca do lote\n\nFala integral e direção visual no roteiro 37-pitagoras.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O esquadro da trena",
+      "objective": "Identificar a hipotenusa de um triângulo retângulo, achar um lado pela diferença dos quadrados (c² − a²) e não pela diferença dos lados, conferir o ângulo reto antes de usar a relação e julgar se a medida achada é plausível.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Tirar quadrados, não lados",
+      "objective": "Identificar a hipotenusa de um triângulo retângulo, achar um lado pela diferença dos quadrados (c² − a²) e não pela diferença dos lados, conferir o ângulo reto antes de usar a relação e julgar se a medida achada é plausível.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identificar a hipotenusa de um triângulo retângulo, achar um lado pela diferença dos quadrados (c² − a²) e não pela diferença dos lados, conferir o ângulo reto antes de usar a relação e julgar se a medida achada é plausível.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a cerca do lote",
+      "objective": "Identificar a hipotenusa de um triângulo retângulo, achar um lado pela diferença dos quadrados (c² − a²) e não pela diferença dos lados, conferir o ângulo reto antes de usar a relação e julgar se a medida achada é plausível.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-37-ideia-2",
+    "video-37-ideia-3",
+    "video-37-ideia-4",
+    "video-37-ideia-5"
+  ]
+}

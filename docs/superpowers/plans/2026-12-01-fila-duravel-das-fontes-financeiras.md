@@ -1,0 +1,19 @@
+# Fila durável das fontes financeiras
+
+**Objetivo:** conservar notificações financeiras autenticadas antes de sua aplicação, inclusive quando ainda faltam original, comprador ou primeira entrega. Trabalho pendente não cria conta e não fornece acesso. Parte do consumidor completo de MP-13, ainda sem ativação pública.
+
+**Arquitetura:** Members conserva cada referência de evento em uma fila privada, com identidade imutável por evento e por fonte/versão. Uma reserva durável por fonte impede dois executores de processarem simultaneamente eventos da mesma origem. Eventos de fontes diferentes podem trabalhar em paralelo, no limite do worker; todo RPC acontece depois do commit da reserva. Não agrupar notificações ainda não verificadas como se fossem provas financeiras já aplicadas.
+
+**Identidade:** pedido contém somente a referência estrita do Core e contexto privado do consumidor real. Mesmo evento com outro conteúdo, mesma fonte/versão com outro evento e troca de consumidor são conflitos. Referência é intenção recebida, não autoridade monetária nem prova de comprador; o worker usa recuperação/observação atuais antes da unidade financeira. Não gravar contato, tokens, corpo completo de pagamento ou snapshot de 2 MiB na fila.
+
+**Posse:** uma reserva de até 45 segundos captura evento, token e fonte. Seleção limitada usa SQL e `SKIP LOCKED`, com CAS da reserva por fonte. Worker anterior/expirado não pode concluir nem liberar trabalho de outro. Vencimento da reserva só habilita nova tentativa; nunca renova os quinze segundos da observação financeira. Uma transação financeira já aceita permanece idempotente se a confirmação da fila se perder.
+
+**Retomada:** sucesso registra a versão financeira efetivamente observada (no mínimo a notificada) e encerra somente aquele evento. Pendências têm motivos enumerados, tentativas e backoff limitado; erros não guardam mensagens livres com dados pessoais. O último estado, próxima tentativa e posse pertencem ao agendamento, sem substituir as provas de direitos. Processar primeiro a versão elegível mais nova de cada fonte, preservando as antigas para verificação/encerramento próprios.
+
+1. [x] Definir porta e contratos puros de referência, trabalho, resultado e razões. Validar limites antes de SQL e capturar objetos antes de esperas.
+2. [x] Acrescentar tabelas/índices/checks privados no schema de Members. Gerar DDL pelo `db:generate`, sem alterar arquivos gerados; se necessária, gerar migration custom separada para guards de identidade. Não migrar ou reinterpretar registros antigos.
+3. [x] Implementar recepção idempotente, conflitos de identidade, claim limitado por fonte, expiração e conclusão por token. Usar relógio do banco para posse/backoff e retornar trabalho próprio, sem autoridade de permissão.
+4. [x] Provar em SQL real: duas conexões, reentrega, mesmo evento/versão conflitantes, fontes/consumidores distintos, reserva expirada, conclusão atrasada, falha entre fila/reserva/commit e versão nova durante processamento. Conferir upgrade com a base anterior preenchida e replay idempotente das migrations.
+5. [x] Medir seleção limitada, revisar índices/limites, tipos e regressão pertinente. Incluir os ensaios no runner protegido, registrar evidências e comitar localmente. Não abrir ingresso público antes da composição do worker, primeira entrega, financiamento e revisão final.
+
+**Implementação prevista:** porta `packages/members/src/domain/ports/financial-source-notification-queue.port.ts`; validação/políticas em `domain/entitlement/financial-source-notification.ts`; schema/repositório na pasta Drizzle de Members; provas em `packages/multiplayer/tests/integration/financial-source-notification-queue.test.ts`. Reutilizar os helpers de banco descartável e atualizar a contagem revisada do histórico somente após conferir as migrations novas.

@@ -20,6 +20,16 @@ export class IrmaoNaoEncontradoError extends Error {
   }
 }
 
+/**
+ * O perfil pedido não é criança desta família (16/12/2026, permissões por criança): nunca jogou
+ * nesta conta e o Members diz que não é do responsável. → 404
+ */
+export class CriancaForaDaFamiliaError extends Error {
+  constructor() {
+    super('Criança não encontrada nesta família')
+  }
+}
+
 export class SomenteLeituraError extends Error {
   constructor() {
     super('A sessão de suporte só olha o jogo, sem gravar')
@@ -63,6 +73,13 @@ export class SalvamentoIlegivelError extends Error {
 }
 
 /** O Members não está configurado ou não respondeu: desafios e cartões ficam fora por agora. */
+/** P1-03: o direito ao jogo não pôde ser conferido agora (Members ou Auth fora). Nunca libera. */
+export class DireitoIndisponivelError extends Error {
+  constructor(readonly causa?: unknown) {
+    super('Não foi possível conferir o acesso ao jogo agora')
+  }
+}
+
 export class PlataformaIndisponivelError extends Error {
   constructor(readonly causa?: unknown) {
     super('Os desafios e os cartões não estão disponíveis agora')

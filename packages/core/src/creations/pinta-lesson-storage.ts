@@ -57,3 +57,28 @@ export const PintaLessonDraftSealProofSchema = z.strictObject({
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
 })
 export type PintaLessonDraftSealProof = z.infer<typeof PintaLessonDraftSealProofSchema>
+
+/**
+ * Virada, lote V6: o endereço do desenho completo do bloco que a entrega aceita, do próprio dono:
+ * o selado do V1 de sempre ou, com a fonte em `canonical`, o objeto canônico da aula do sujeito
+ * (`subject-lesson-creations/v1/<tipo>/...`), que termina no endereço V1 do desenho (o importado pela
+ * V4 mantém o selado; o gravado no canônico, o numerado). O Members e o BFF usam a mesma régua.
+ */
+export function pintaLessonSourceKey(
+  storageRef: string,
+  userId: string,
+  blockId: string,
+  revision: number,
+  audience: 'kids' | 'adult',
+): boolean {
+  const sealed = pintaLessonDraftSealedKey(userId, blockId, revision, audience)
+  if (storageRef === sealed) return true
+  const kind = audience === 'adult' ? 'adult_account' : 'learner_profile'
+  return (
+    storageRef.startsWith(`subject-lesson-creations/v1/${kind}/`) &&
+    (storageRef.endsWith(`/${sealed}`) ||
+      storageRef.endsWith(
+        `/${creationStorageKey(userId, 'lesson-pinta', blockId, revision, audience)}`,
+      ))
+  )
+}

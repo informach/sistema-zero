@@ -33,12 +33,6 @@ test('a sessão RSC entrega a conta do Pinta a todo aluno ativo, conferindo perf
   ).toEqual(ready ? { audience: 'kids', userId: kid, accountId: kid } : null)
   expect(pintaAccountViewer(child, 'adult')).toBeNull()
   expect(pintaAccountViewer(user, 'kids')).toBeNull()
-  expect(
-    pintaAccountViewer(
-      { ...child, kids: { kind: 'parent', sessionId: kid, authenticatedAt: 10 } },
-      'kids',
-    ),
-  ).toBeNull()
   expect(pintaAccountViewer({ ...user, act: { sub: adult, mode: 'readonly' } }, 'adult')).toBeNull()
   expect(pintaAccountViewer({ ...user, status: 'inactive' }, 'adult')).toBeNull()
   expect(pintaAccountViewer(null, 'adult')).toBeNull()

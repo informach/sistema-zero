@@ -13,6 +13,9 @@ export const CURSOS_DIRETRIZES_ATUAIS = new Set([
   'jornada-faisca-extra-2',
   'desafio-primeiro-jogo',
   'nave-contra-asteroides',
+  'jornada-construtor-base-3d',
+  'jornada-construtor-extra-2',
+  'jornada-construtor-extra-3',
   'corre-dino',
   'o-jogo-do-meu-jeito',
 ])

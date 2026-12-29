@@ -1,0 +1,1215 @@
+[
+  {
+    "id": "paridade-1",
+    "version": 1,
+    "title": "O que sobra ao formar pares",
+    "skillId": "paridade",
+    "objective": "Use pares e restos para prever resultados sem calcular tudo.",
+    "introduction": "Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "paridade-1-1",
+        "skillId": "paridade",
+        "familyId": "paridade:soma",
+        "prompt": "A soma de dois números ímpares é sempre de que tipo?",
+        "explanation": "Cada ímpar deixa uma sobra ao formar pares. As duas sobras formam mais um par.",
+        "hints": [
+          "Lembre a ideia: Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
+          "Aplicando a esta questão: Junte as sobras dos dois grupos.",
+          "Resolução guiada: Cada ímpar deixa uma sobra ao formar pares. As duas sobras formam mais um par."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Ímpar", "Par", "Depende dos números"],
+        "answer": "Par",
+        "misconceptions": {
+          "Ímpar": "As duas sobras dos ímpares formam um novo par. Cada ímpar deixa uma sobra ao formar pares. As duas sobras formam mais um par.",
+          "Depende dos números": "A paridade da soma é determinada pelas paridades das parcelas, mesmo sem conhecer seus valores. Cada ímpar deixa uma sobra ao formar pares. As duas sobras formam mais um par."
+        }
+      },
+      {
+        "id": "paridade-1-2",
+        "skillId": "paridade",
+        "familyId": "paridade:resto",
+        "prompt": "Um tabuleiro tem 31 peças. Quantas duplas completas podem ser formadas?",
+        "explanation": "15 duplas usam 30 peças e sobra uma. Não há peças para uma décima sexta dupla.",
+        "hints": [
+          "Lembre a ideia: Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
+          "Aplicando a esta questão: Uma peça pode ficar sem dupla.",
+          "Resolução guiada: 15 duplas usam 30 peças e sobra uma. Não há peças para uma décima sexta dupla."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["16", "14", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "14": "Quatorze duplas ainda deixam peças suficientes para formar outra. 15 duplas usam 30 peças e sobra uma. Não há peças para uma décima sexta dupla.",
+          "16": "Dezesseis duplas exigiriam trinta e duas peças, uma a mais que o disponível. 15 duplas usam 30 peças e sobra uma. Não há peças para uma décima sexta dupla."
+        }
+      },
+      {
+        "id": "paridade-1-3",
+        "skillId": "paridade",
+        "familyId": "paridade:produto",
+        "prompt": "Qual é a paridade do produto de um número par por qualquer inteiro?",
+        "explanation": "Um fator par já contém o fator 2, que permanece no produto.",
+        "hints": [
+          "Lembre a ideia: Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
+          "Aplicando a esta questão: Escreva o número par como duas vezes outro inteiro.",
+          "Resolução guiada: Um fator par já contém o fator 2, que permanece no produto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Ímpar", "Pode ser ímpar", "Par"],
+        "answer": "Par",
+        "misconceptions": {
+          "Ímpar": "O fator par garante um fator dois no produto. Um fator par já contém o fator 2, que permanece no produto.",
+          "Pode ser ímpar": "Nem um fator ímpar elimina o fator dois já presente. Um fator par já contém o fator 2, que permanece no produto."
+        }
+      },
+      {
+        "id": "paridade-1-4",
+        "skillId": "paridade",
+        "familyId": "paridade:soma",
+        "prompt": "A soma de três números ímpares é sempre de que tipo?",
+        "explanation": "Os dois primeiros ímpares somam um par. Somar o terceiro ímpar deixa uma sobra.",
+        "hints": [
+          "Lembre a ideia: Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
+          "Aplicando a esta questão: Some primeiro dois dos números.",
+          "Resolução guiada: Os dois primeiros ímpares somam um par. Somar o terceiro ímpar deixa uma sobra."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Par", "Ímpar", "Depende"],
+        "answer": "Ímpar",
+        "misconceptions": {
+          "Par": "Dois ímpares somam um par, mas ainda falta acrescentar o terceiro ímpar. Os dois primeiros ímpares somam um par. Somar o terceiro ímpar deixa uma sobra.",
+          "Depende": "A paridade é determinada pela quantidade de parcelas ímpares. Os dois primeiros ímpares somam um par. Somar o terceiro ímpar deixa uma sobra."
+        }
+      },
+      {
+        "id": "paridade-1-5",
+        "skillId": "paridade",
+        "familyId": "paridade:intervalo",
+        "prompt": "Quantos números pares existem de 1 a 15, inclusive?",
+        "explanation": "São 2, 4, 6, 8, 10, 12 e 14: sete números.",
+        "hints": [
+          "Lembre a ideia: Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
+          "Aplicando a esta questão: O intervalo começa com um ímpar e termina com outro.",
+          "Resolução guiada: São 2, 4, 6, 8, 10, 12 e 14: sete números."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7", "15", "8"],
+        "answer": "7",
+        "misconceptions": {
+          "8": "Oito contaria zero ou dezesseis, ambos fora do intervalo dado. São 2, 4, 6, 8, 10, 12 e 14: sete números.",
+          "15": "Quinze conta todos os números, incluindo os ímpares. São 2, 4, 6, 8, 10, 12 e 14: sete números."
+        }
+      },
+      {
+        "id": "paridade-1-6",
+        "skillId": "paridade",
+        "familyId": "paridade:invariante",
+        "prompt": "Um robô está no número 4 e a cada salto soma 2. Pode chegar ao número 17?",
+        "explanation": "Somar 2 mantém a paridade. Partindo de 4, o robô só alcança números pares, e 17 é ímpar.",
+        "hints": [
+          "Lembre a ideia: Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
+          "Aplicando a esta questão: Observe o que todo salto preserva.",
+          "Resolução guiada: Somar 2 mantém a paridade. Partindo de 4, o robô só alcança números pares, e 17 é ímpar."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Não", "Sim, após 7 saltos", "Sim, após 6 saltos"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim, após 6 saltos": "Seis saltos levam de quatro a dezesseis, que não é dezessete. Somar 2 mantém a paridade. Partindo de 4, o robô só alcança números pares, e 17 é ímpar.",
+          "Sim, após 7 saltos": "Sete saltos levam de quatro a dezoito, saltando por cima de dezessete. Somar 2 mantém a paridade. Partindo de 4, o robô só alcança números pares, e 17 é ímpar."
+        }
+      }
+    ]
+  },
+  {
+    "id": "paridade-2",
+    "version": 1,
+    "title": "Uma razão para ser impossível",
+    "skillId": "paridade",
+    "objective": "Encontre uma propriedade preservada para justificar impossibilidades.",
+    "introduction": "Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["paridade-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "paridade-2-1",
+        "skillId": "paridade",
+        "familyId": "paridade:invariante",
+        "prompt": "Uma pilha começa com 12 fichas. Em cada jogada retiramos 2. Pode terminar com exatamente 1 ficha?",
+        "explanation": "Retirar 2 preserva a paridade. Uma quantidade inicialmente par não pode virar 1, que é ímpar.",
+        "hints": [
+          "Lembre a ideia: Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
+          "Aplicando a esta questão: Qual propriedade permanece após cada retirada?",
+          "Resolução guiada: Retirar 2 preserva a paridade. Uma quantidade inicialmente par não pode virar 1, que é ímpar."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Não", "Sim, em 5 jogadas", "Sim, em 6 jogadas"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim, em 5 jogadas": "Cinco retiradas deixam duas fichas, não uma. Retirar 2 preserva a paridade. Uma quantidade inicialmente par não pode virar 1, que é ímpar.",
+          "Sim, em 6 jogadas": "Seis retiradas deixam zero fichas, não uma. Retirar 2 preserva a paridade. Uma quantidade inicialmente par não pode virar 1, que é ímpar."
+        }
+      },
+      {
+        "id": "paridade-2-2",
+        "skillId": "paridade",
+        "familyId": "paridade:resto",
+        "prompt": "Qual é o resto de 38 dividido por 5?",
+        "explanation": "Sete grupos de 5 usam 35 unidades; sobram 3.",
+        "hints": [
+          "Lembre a ideia: Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
+          "Aplicando a esta questão: Use o maior múltiplo de cinco que não supera 38.",
+          "Resolução guiada: Sete grupos de 5 usam 35 unidades; sobram 3."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7", "2", "3"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "Confira a diferença entre trinta e oito e o múltiplo de cinco anterior. Sete grupos de 5 usam 35 unidades; sobram 3.",
+          "7": "Sete é o quociente inteiro; o resto é o que não entra nos grupos. Sete grupos de 5 usam 35 unidades; sobram 3."
+        }
+      },
+      {
+        "id": "paridade-2-3",
+        "skillId": "paridade",
+        "familyId": "paridade:restos-soma",
+        "prompt": "Dois números deixam resto 1 na divisão por 3. Qual é o resto da soma deles por 3?",
+        "explanation": "Os múltiplos de 3 somam outro múltiplo. As sobras 1 + 1 deixam resto 2.",
+        "hints": [
+          "Lembre a ideia: Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
+          "Aplicando a esta questão: Separe os múltiplos de três das sobras.",
+          "Resolução guiada: Os múltiplos de 3 somam outro múltiplo. As sobras 1 + 1 deixam resto 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["0", "1", "2"],
+        "answer": "2",
+        "misconceptions": {
+          "0": "As duas sobras de um não completam um grupo de três. Os múltiplos de 3 somam outro múltiplo. As sobras 1 + 1 deixam resto 2.",
+          "1": "Somar os números também soma as duas sobras, não apenas uma. Os múltiplos de 3 somam outro múltiplo. As sobras 1 + 1 deixam resto 2."
+        }
+      },
+      {
+        "id": "paridade-2-4",
+        "skillId": "paridade",
+        "familyId": "paridade:invariante-resto",
+        "prompt": "Uma sequência começa em 2 e soma 3 a cada passo. Qual dos números pode aparecer?",
+        "explanation": "Todos deixam resto 2 na divisão por 3. 20 = 2 + 6 × 3; 21 e 22 têm outros restos.",
+        "hints": [
+          "Lembre a ideia: Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
+          "Aplicando a esta questão: Compare o resto de cada opção na divisão por três.",
+          "Resolução guiada: Todos deixam resto 2 na divisão por 3. 20 = 2 + 6 × 3; 21 e 22 têm outros restos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "22", "21"],
+        "answer": "20",
+        "misconceptions": {
+          "21": "Vinte e um deixa resto zero, diferente do resto da sequência. Todos deixam resto 2 na divisão por 3. 20 = 2 + 6 × 3; 21 e 22 têm outros restos.",
+          "22": "Vinte e dois deixa resto um, diferente do resto da sequência. Todos deixam resto 2 na divisão por 3. 20 = 2 + 6 × 3; 21 e 22 têm outros restos."
+        }
+      },
+      {
+        "id": "paridade-2-5",
+        "skillId": "paridade",
+        "familyId": "paridade:soma",
+        "prompt": "A soma dos inteiros de 1 a 6 é par ou ímpar?",
+        "explanation": "1 + 2 + 3 + 4 + 5 + 6 = 21. Também há três parcelas ímpares, que deixam soma ímpar.",
+        "hints": [
+          "Lembre a ideia: Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
+          "Aplicando a esta questão: Conte quantas parcelas ímpares há.",
+          "Resolução guiada: 1 + 2 + 3 + 4 + 5 + 6 = 21. Também há três parcelas ímpares, que deixam soma ímpar."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Não é possível saber", "Ímpar", "Par"],
+        "answer": "Ímpar",
+        "misconceptions": {
+          "Par": "Três parcelas ímpares deixam uma sobra ímpar no total. 1 + 2 + 3 + 4 + 5 + 6 = 21. Também há três parcelas ímpares, que deixam soma ímpar.",
+          "Não é possível saber": "Conhecemos todas as parcelas e também suas paridades. 1 + 2 + 3 + 4 + 5 + 6 = 21. Também há três parcelas ímpares, que deixam soma ímpar."
+        }
+      },
+      {
+        "id": "paridade-2-6",
+        "skillId": "paridade",
+        "familyId": "paridade:cobertura",
+        "prompt": "Um retângulo de 3 por 5 quadradinhos pode ser totalmente coberto por peças que cobrem exatamente 2 quadradinhos cada, sem sobrepor?",
+        "explanation": "A área é 15. Peças de área 2 cobrem sempre uma área par; 7 deixam uma célula e 8 excedem a área.",
+        "hints": [
+          "Lembre a ideia: Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
+          "Aplicando a esta questão: Compare a área total com a área de cada peça.",
+          "Resolução guiada: A área é 15. Peças de área 2 cobrem sempre uma área par; 7 deixam uma célula e 8 excedem a área."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Sim, com 7 peças", "Não, pois a área é ímpar", "Sim, com 8 peças"],
+        "answer": "Não, pois a área é ímpar",
+        "misconceptions": {
+          "Sim, com 7 peças": "Sete peças cobrem quatorze quadradinhos e deixam um vazio. A área é 15. Peças de área 2 cobrem sempre uma área par; 7 deixam uma célula e 8 excedem a área.",
+          "Sim, com 8 peças": "Oito peças cobrem dezesseis, mais do que a área disponível sem sobreposição. A área é 15. Peças de área 2 cobrem sempre uma área par; 7 deixam uma célula e 8 excedem a área."
+        }
+      }
+    ]
+  },
+  {
+    "id": "paridade-3",
+    "version": 2,
+    "title": "Pares, ímpares e possibilidades",
+    "skillId": "paridade",
+    "objective": "Usar paridade para decidir possibilidades sem testar todos os números.",
+    "introduction": "A paridade registra apenas o resto por dois, mas já permite provar muitas impossibilidades.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["paridade-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "paridade-3-1",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:soma-e-paridade",
+        "prompt": "A soma de 3 números ímpares tem qual paridade?",
+        "explanation": "Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: soma e paridade.",
+          "Confira cada etapa: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["depende dos valores", "ímpar", "par"],
+        "answer": "ímpar",
+        "misconceptions": {
+          "par": "Essa alternativa usa apenas parte dos dados. Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.",
+          "depende dos valores": "Essa alternativa troca a relação pedida por outra. Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar."
+        }
+      },
+      {
+        "id": "paridade-3-2",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:produto-e-paridade",
+        "prompt": "Um produto tem um fator par e 2 fatores ímpares. Qual é a paridade do produto?",
+        "explanation": "O fator par já contém um fator 2, então todo o produto é par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: produto e paridade.",
+          "Confira cada etapa: O fator par já contém um fator 2, então todo o produto é par."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["ímpar", "depende da ordem", "par"],
+        "answer": "par",
+        "misconceptions": {
+          "ímpar": "Essa alternativa usa apenas parte dos dados. O fator par já contém um fator 2, então todo o produto é par.",
+          "depende da ordem": "Essa alternativa troca a relação pedida por outra. O fator par já contém um fator 2, então todo o produto é par."
+        }
+      },
+      {
+        "id": "paridade-3-3",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:resto",
+        "prompt": "Qual é o resto de 83 na divisão por 6?",
+        "explanation": "Retiramos o maior múltiplo do divisor que não ultrapassa o número.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: resto.",
+          "Confira cada etapa: Retiramos o maior múltiplo do divisor que não ultrapassa o número."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["5", "4", "6"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Essa alternativa usa apenas parte dos dados. Retiramos o maior múltiplo do divisor que não ultrapassa o número.",
+          "6": "Essa alternativa troca a relação pedida por outra. Retiramos o maior múltiplo do divisor que não ultrapassa o número."
+        }
+      },
+      {
+        "id": "paridade-3-4",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:ciclo-de-restos",
+        "prompt": "Uma sequência começa em 2 e soma 4 a cada passo. Qual resto por 2 aparece em todos os termos?",
+        "explanation": "Somar um número par preserva o resto por 2 do termo inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ciclo de restos.",
+          "Confira cada etapa: Somar um número par preserva o resto por 2 do termo inicial."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["0", "2", "1"],
+        "answer": "0",
+        "misconceptions": {
+          "1": "Essa alternativa usa apenas parte dos dados. Somar um número par preserva o resto por 2 do termo inicial.",
+          "2": "Essa alternativa troca a relação pedida por outra. Somar um número par preserva o resto por 2 do termo inicial."
+        }
+      },
+      {
+        "id": "paridade-3-5",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:possibilidade-por-paridade",
+        "prompt": "É possível somar 4 números ímpares e obter um número ímpar?",
+        "explanation": "Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: possibilidade por paridade.",
+          "Confira cada etapa: Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Sim, sempre", "Não", "Somente se forem consecutivos"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim, sempre": "Essa alternativa usa apenas parte dos dados. Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par.",
+          "Somente se forem consecutivos": "Essa alternativa troca a relação pedida por outra. Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par."
+        }
+      },
+      {
+        "id": "paridade-3-6",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:ultimo-algarismo",
+        "prompt": "Qual é o último algarismo de 7 elevado a 5?",
+        "explanation": "Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ultimo algarismo.",
+          "Confira cada etapa: Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["9", "5", "7"],
+        "answer": "7",
+        "misconceptions": {
+          "5": "Essa alternativa troca a relação pedida por outra. Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo.",
+          "9": "Essa alternativa usa apenas parte dos dados. Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo."
+        }
+      },
+      {
+        "id": "paridade-3-7",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:proximo-multiplo",
+        "prompt": "Qual é o menor número inteiro não negativo que deve ser somado a 74 para obter um múltiplo de 9?",
+        "explanation": "Calculamos o resto atual e completamos até o divisor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: proximo multiplo.",
+          "Confira cada etapa: Calculamos o resto atual e completamos até o divisor."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "Esse é o resto atual da divisão. A pergunta pede quanto falta para chegar ao próximo múltiplo."
+          }
+        ]
+      },
+      {
+        "id": "paridade-3-8",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:quantidade-de-impares",
+        "prompt": "Quantos números ímpares existem de 1 até 31, inclusive?",
+        "explanation": "A sequência de ímpares alterna com os pares e começa em 1; arredondamos a metade para cima.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: quantidade de impares.",
+          "Confira cada etapa: A sequência de ímpares alterna com os pares e começa em 1; arredondamos a metade para cima."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "Você arredondou a metade para baixo. A contagem começa em 1, então sobra um ímpar a mais."
+          }
+        ]
+      },
+      {
+        "id": "paridade-3-9",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:metodo-organizado",
+        "prompt": "Organize uma análise de possibilidade usando paridade.",
+        "explanation": "A conclusão vem da estrutura de paridade, sem precisar testar valores particulares.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Classificar cada parcela como par ou ímpar → Aplicar as regras de soma ou produto → Determinar a paridade obrigatória do resultado → Comparar com a condição pedida."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Aplicar as regras de soma ou produto"
+          },
+          {
+            "id": "solve",
+            "label": "Determinar a paridade obrigatória do resultado"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a condição pedida"
+          },
+          {
+            "id": "understand",
+            "label": "Classificar cada parcela como par ou ímpar"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "paridade-3-10",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:argumentacao-1",
+        "prompt": "Explique por que a soma de dois números ímpares é par.",
+        "explanation": "Uma boa justificativa liga a ideia “A paridade registra apenas o resto por dois, mas já permite provar muitas impossibilidades.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente classes de resto e suas operações.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Escrevo dois ímpares como 2a+1 e 2b+1. A soma é 2a+1+2b+1 = 2(a+b+1), que é múltiplo de 2. Portanto, a soma de quaisquer dois números ímpares é par."
+      }
+    ]
+  },
+  {
+    "id": "paridade-4",
+    "version": 2,
+    "title": "Restos que organizam",
+    "skillId": "paridade",
+    "objective": "Interpretar restos como classes e completar múltiplos.",
+    "introduction": "O resto mede o que sobra depois de retirar grupos completos do tamanho do divisor.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["paridade-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "paridade-4-1",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:soma-e-paridade",
+        "prompt": "A soma de 5 números ímpares tem qual paridade?",
+        "explanation": "Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: soma e paridade.",
+          "Confira cada etapa: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["ímpar", "depende dos valores", "par"],
+        "answer": "ímpar",
+        "misconceptions": {
+          "par": "Essa alternativa usa apenas parte dos dados. Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.",
+          "depende dos valores": "Essa alternativa troca a relação pedida por outra. Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar."
+        }
+      },
+      {
+        "id": "paridade-4-2",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:produto-e-paridade",
+        "prompt": "Um produto tem um fator par e 4 fatores ímpares. Qual é a paridade do produto?",
+        "explanation": "O fator par já contém um fator 2, então todo o produto é par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: produto e paridade.",
+          "Confira cada etapa: O fator par já contém um fator 2, então todo o produto é par."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["depende da ordem", "par", "ímpar"],
+        "answer": "par",
+        "misconceptions": {
+          "ímpar": "Essa alternativa usa apenas parte dos dados. O fator par já contém um fator 2, então todo o produto é par.",
+          "depende da ordem": "Essa alternativa troca a relação pedida por outra. O fator par já contém um fator 2, então todo o produto é par."
+        }
+      },
+      {
+        "id": "paridade-4-3",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:resto",
+        "prompt": "Qual é o resto de 157 na divisão por 8?",
+        "explanation": "Retiramos o maior múltiplo do divisor que não ultrapassa o número.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: resto.",
+          "Confira cada etapa: Retiramos o maior múltiplo do divisor que não ultrapassa o número."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["5", "4", "8"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Essa alternativa usa apenas parte dos dados. Retiramos o maior múltiplo do divisor que não ultrapassa o número.",
+          "8": "Essa alternativa troca a relação pedida por outra. Retiramos o maior múltiplo do divisor que não ultrapassa o número."
+        }
+      },
+      {
+        "id": "paridade-4-4",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:ciclo-de-restos",
+        "prompt": "Uma sequência começa em 3 e soma 6 a cada passo. Qual resto por 2 aparece em todos os termos?",
+        "explanation": "Somar um número par preserva o resto por 2 do termo inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ciclo de restos.",
+          "Confira cada etapa: Somar um número par preserva o resto por 2 do termo inicial."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["2", "1", "0"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "Essa alternativa usa apenas parte dos dados. Somar um número par preserva o resto por 2 do termo inicial.",
+          "2": "Essa alternativa troca a relação pedida por outra. Somar um número par preserva o resto por 2 do termo inicial."
+        }
+      },
+      {
+        "id": "paridade-4-5",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:possibilidade-por-paridade",
+        "prompt": "É possível somar 6 números ímpares e obter um número ímpar?",
+        "explanation": "Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: possibilidade por paridade.",
+          "Confira cada etapa: Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Não", "Sim, sempre", "Somente se forem consecutivos"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim, sempre": "Essa alternativa usa apenas parte dos dados. Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par.",
+          "Somente se forem consecutivos": "Essa alternativa troca a relação pedida por outra. Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par."
+        }
+      },
+      {
+        "id": "paridade-4-6",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:ultimo-algarismo",
+        "prompt": "Qual é o último algarismo de 3 elevado a 8?",
+        "explanation": "Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ultimo algarismo.",
+          "Confira cada etapa: Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["1", "8", "3"],
+        "answer": "1",
+        "misconceptions": {
+          "3": "Essa alternativa usa apenas parte dos dados. Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo.",
+          "8": "Essa alternativa troca a relação pedida por outra. Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo."
+        }
+      },
+      {
+        "id": "paridade-4-7",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:proximo-multiplo",
+        "prompt": "Qual é o menor número inteiro não negativo que deve ser somado a 118 para obter um múltiplo de 11?",
+        "explanation": "Calculamos o resto atual e completamos até o divisor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: proximo multiplo.",
+          "Confira cada etapa: Calculamos o resto atual e completamos até o divisor."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Esse é o resto atual da divisão. A pergunta pede quanto falta para chegar ao próximo múltiplo."
+          }
+        ]
+      },
+      {
+        "id": "paridade-4-8",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:quantidade-de-impares",
+        "prompt": "Quantos números ímpares existem de 1 até 57, inclusive?",
+        "explanation": "A sequência de ímpares alterna com os pares e começa em 1; arredondamos a metade para cima.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: quantidade de impares.",
+          "Confira cada etapa: A sequência de ímpares alterna com os pares e começa em 1; arredondamos a metade para cima."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 29,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 28,
+            "feedback": "Você arredondou a metade para baixo. A contagem começa em 1, então sobra um ímpar a mais."
+          }
+        ]
+      },
+      {
+        "id": "paridade-4-9",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize uma análise de possibilidade usando paridade.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "paridade-4-10",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:argumentacao-2",
+        "prompt": "Justifique uma impossibilidade usando apenas restos.",
+        "explanation": "Uma boa justificativa liga a ideia “O resto mede o que sobra depois de retirar grupos completos do tamanho do divisor.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente classes de resto e suas operações.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A soma de quatro ímpares é par, pois posso agrupá-los em dois pares de ímpares. Um número com resto 1 na divisão por 2 é ímpar. Logo, é impossível que essa soma tenha resto 1, independentemente dos valores escolhidos."
+      }
+    ]
+  },
+  {
+    "id": "paridade-5",
+    "version": 2,
+    "title": "Ciclos numéricos",
+    "skillId": "paridade",
+    "objective": "Reconhecer ciclos de restos e últimos algarismos.",
+    "introduction": "Operações repetidas criam ciclos; procure o período antes de calcular termos enormes.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["paridade-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "paridade-5-1",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:soma-e-paridade",
+        "prompt": "A soma de 7 números ímpares tem qual paridade?",
+        "explanation": "Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: soma e paridade.",
+          "Confira cada etapa: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["par", "depende dos valores", "ímpar"],
+        "answer": "ímpar",
+        "misconceptions": {
+          "par": "Essa alternativa usa apenas parte dos dados. Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.",
+          "depende dos valores": "Essa alternativa troca a relação pedida por outra. Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar."
+        }
+      },
+      {
+        "id": "paridade-5-2",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:produto-e-paridade",
+        "prompt": "Um produto tem um fator par e 6 fatores ímpares. Qual é a paridade do produto?",
+        "explanation": "O fator par já contém um fator 2, então todo o produto é par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: produto e paridade.",
+          "Confira cada etapa: O fator par já contém um fator 2, então todo o produto é par."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["ímpar", "depende da ordem", "par"],
+        "answer": "par",
+        "misconceptions": {
+          "ímpar": "Essa alternativa usa apenas parte dos dados. O fator par já contém um fator 2, então todo o produto é par.",
+          "depende da ordem": "Essa alternativa troca a relação pedida por outra. O fator par já contém um fator 2, então todo o produto é par."
+        }
+      },
+      {
+        "id": "paridade-5-3",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:resto",
+        "prompt": "Qual é o resto de 263 na divisão por 10?",
+        "explanation": "Retiramos o maior múltiplo do divisor que não ultrapassa o número.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: resto.",
+          "Confira cada etapa: Retiramos o maior múltiplo do divisor que não ultrapassa o número."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["10", "2", "3"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "Essa alternativa usa apenas parte dos dados. Retiramos o maior múltiplo do divisor que não ultrapassa o número.",
+          "10": "Essa alternativa troca a relação pedida por outra. Retiramos o maior múltiplo do divisor que não ultrapassa o número."
+        }
+      },
+      {
+        "id": "paridade-5-4",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:ciclo-de-restos",
+        "prompt": "Uma sequência começa em 5 e soma 8 a cada passo. Qual resto por 2 aparece em todos os termos?",
+        "explanation": "Somar um número par preserva o resto por 2 do termo inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ciclo de restos.",
+          "Confira cada etapa: Somar um número par preserva o resto por 2 do termo inicial."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["1", "0", "2"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "Essa alternativa usa apenas parte dos dados. Somar um número par preserva o resto por 2 do termo inicial.",
+          "2": "Essa alternativa troca a relação pedida por outra. Somar um número par preserva o resto por 2 do termo inicial."
+        }
+      },
+      {
+        "id": "paridade-5-5",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:possibilidade-por-paridade",
+        "prompt": "É possível somar 8 números ímpares e obter um número ímpar?",
+        "explanation": "Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: possibilidade por paridade.",
+          "Confira cada etapa: Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Sim, sempre", "Não", "Somente se forem consecutivos"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim, sempre": "Essa alternativa usa apenas parte dos dados. Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par.",
+          "Somente se forem consecutivos": "Essa alternativa troca a relação pedida por outra. Uma quantidade par de parcelas ímpares pode ser agrupada em pares, e cada par soma um número par."
+        }
+      },
+      {
+        "id": "paridade-5-6",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:ultimo-algarismo",
+        "prompt": "Qual é o último algarismo de 9 elevado a 7?",
+        "explanation": "Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ultimo algarismo.",
+          "Confira cada etapa: Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["7", "9", "1"],
+        "answer": "9",
+        "misconceptions": {
+          "1": "Essa alternativa usa apenas parte dos dados. Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo.",
+          "7": "Essa alternativa troca a relação pedida por outra. Os últimos algarismos das potências formam um ciclo; localizamos a posição do expoente nesse ciclo."
+        }
+      },
+      {
+        "id": "paridade-5-7",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:proximo-multiplo",
+        "prompt": "Qual é o menor número inteiro não negativo que deve ser somado a 203 para obter um múltiplo de 12?",
+        "explanation": "Calculamos o resto atual e completamos até o divisor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: proximo multiplo.",
+          "Confira cada etapa: Calculamos o resto atual e completamos até o divisor."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11,
+            "feedback": "Esse é o resto atual da divisão. A pergunta pede quanto falta para chegar ao próximo múltiplo."
+          }
+        ]
+      },
+      {
+        "id": "paridade-5-8",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:quantidade-de-impares",
+        "prompt": "Quantos números ímpares existem de 1 até 101, inclusive?",
+        "explanation": "A sequência de ímpares alterna com os pares e começa em 1; arredondamos a metade para cima.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: quantidade de impares.",
+          "Confira cada etapa: A sequência de ímpares alterna com os pares e começa em 1; arredondamos a metade para cima."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 51,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 50,
+            "feedback": "Você arredondou a metade para baixo. A contagem começa em 1, então sobra um ímpar a mais."
+          }
+        ]
+      },
+      {
+        "id": "paridade-5-9",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma análise de possibilidade usando paridade.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "paridade-5-10",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:argumentacao-3",
+        "prompt": "Explique como um ciclo de últimos algarismos evita calcular uma potência inteira.",
+        "explanation": "Uma boa justificativa liga a ideia “Operações repetidas criam ciclos; procure o período antes de calcular termos enormes.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente classes de resto e suas operações.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "As potências de 3 terminam em 3, 9, 7, 1 e então repetem esse ciclo de quatro posições. Para 3^10, uso o resto 2 de 10 por 4 e escolho a segunda posição, 9. Assim, o ciclo determina o último algarismo sem calcular a potência inteira."
+      }
+    ]
+  },
+  {
+    "id": "paridade-recuperacao-1",
+    "version": 1,
+    "title": "Paridade e restos: novo encontro 1",
+    "skillId": "paridade",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "paridade-recuperacao-1-1",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:soma-e-paridade",
+        "prompt": "Somam-se 7 números ímpares e 4 números pares. A soma é par ou ímpar?",
+        "explanation": "Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade.",
+        "hints": [
+          "Some pares e ímpares separadamente.",
+          "Cada par de parcelas ímpares produz uma soma par.",
+          "Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Par", "Depende dos valores", "Ímpar"],
+        "answer": "Ímpar",
+        "misconceptions": {
+          "Par": "Esta alternativa não corresponde às condições da pergunta. Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade.",
+          "Depende dos valores": "Confira esta alternativa usando a relação pedida. Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade."
+        }
+      },
+      {
+        "id": "paridade-recuperacao-1-2",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:resto",
+        "prompt": "Noventa e quatro peças são guardadas em caixas de 8. Quantas ficam fora das caixas completas?",
+        "explanation": "94 = 11 × 8 + 6.",
+        "hints": [
+          "Retire grupos completos do divisor.",
+          "O resto precisa ser não negativo e menor que o divisor.",
+          "94 = 11 × 8 + 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "paridade-recuperacao-1-3",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:ciclo-de-restos",
+        "prompt": "As letras A, B, C, D repetem-se nessa ordem. Qual letra ocupa a posição 23, contando A como a primeira?",
+        "explanation": "23 = 5 × 4 + 3; a terceira letra é C.",
+        "hints": [
+          "A sequência retorna ao início depois de um ciclo completo.",
+          "Use o resto da posição pelo tamanho do ciclo.",
+          "23 = 5 × 4 + 3; a terceira letra é C."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["D", "C", "A"],
+        "answer": "C",
+        "misconceptions": {
+          "A": "Esta alternativa não corresponde às condições da pergunta. 23 = 5 × 4 + 3; a terceira letra é C.",
+          "D": "Confira esta alternativa usando a relação pedida. 23 = 5 × 4 + 3; a terceira letra é C."
+        }
+      }
+    ]
+  },
+  {
+    "id": "paridade-recuperacao-2",
+    "version": 1,
+    "title": "Paridade e restos: novo encontro 2",
+    "skillId": "paridade",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "paridade-recuperacao-2-1",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:soma-e-paridade",
+        "prompt": "Uma soma de 12 números ímpares é dividida por 2. Qual é o resto?",
+        "explanation": "Doze ímpares formam seis pares; a soma é par, com resto zero.",
+        "hints": [
+          "Some pares e ímpares separadamente.",
+          "Cada par de parcelas ímpares produz uma soma par.",
+          "Doze ímpares formam seis pares; a soma é par, com resto zero."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 0,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "paridade-recuperacao-2-2",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:resto",
+        "prompt": "Um número deixa resto 5 ao dividir por 9. Qual é o resto da divisão por 9 desse número somado a 7?",
+        "explanation": "5 + 7 = 12; 12 deixa resto 3 por 9.",
+        "hints": [
+          "Retire grupos completos do divisor.",
+          "O resto precisa ser não negativo e menor que o divisor.",
+          "5 + 7 = 12; 12 deixa resto 3 por 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "paridade-recuperacao-2-3",
+        "skillId": "paridade",
+        "familyId": "paridade:learn:ciclo-de-restos",
+        "prompt": "Uma luz alterna vermelho, verde e azul, começando em vermelho. Qual é a cor do 17º sinal?",
+        "explanation": "17 deixa resto 2 por 3: é a segunda cor.",
+        "hints": [
+          "A sequência retorna ao início depois de um ciclo completo.",
+          "Use o resto da posição pelo tamanho do ciclo.",
+          "17 deixa resto 2 por 3: é a segunda cor."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Azul", "Vermelho", "Verde"],
+        "answer": "Verde",
+        "misconceptions": {
+          "Vermelho": "Esta alternativa não corresponde às condições da pergunta. 17 deixa resto 2 por 3: é a segunda cor.",
+          "Azul": "Confira esta alternativa usando a relação pedida. 17 deixa resto 2 por 3: é a segunda cor."
+        }
+      }
+    ]
+  }
+]

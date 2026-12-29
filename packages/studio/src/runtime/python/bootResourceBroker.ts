@@ -34,7 +34,7 @@ export function createPythonBootResourceBroker(options: {
     () => fail(new Error('O carregamento dos arquivos Python demorou demais.')),
     PYTHON_BOOT_LIMITS.deadlineMs,
   )
-  function close(message: PythonBootResponse) {
+  function close(message: PythonBootResponse | null) {
     if (closed) return
     closed = true
     clearTimeout(timer)
@@ -43,13 +43,19 @@ export function createPythonBootResourceBroker(options: {
     port.onmessage = null
     port.onmessageerror = null
     try {
-      port.postMessage(message)
+      if (message) port.postMessage(message)
     } finally {
       port.close()
     }
   }
+  /**
+   * O dono descarta a execução: o quadro (e o Worker do quadro) sai junto, na mesma limpeza. Não é
+   * falha de leitura e nada vai ao leitor: um `failed` agora rejeitaria TODAS as leituras pendentes,
+   * e o carregador fixado do Pyodide, que pede os arquivos em paralelo, deixa uma delas sem quem a
+   * espere (erro solto no Worker, na troca de motor). As leituras ficam com o Worker que acaba.
+   */
   function dispose() {
-    close({ protocol: 1, type: 'failed', message: 'Canal de arquivos Python encerrado.' })
+    close(null)
   }
   function abort() {
     dispose()

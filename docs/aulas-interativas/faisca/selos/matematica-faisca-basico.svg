@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Casinha de formas</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#ffe9f5"/>
+      <stop offset="1" stop-color="#ff93b5"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(125 42)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g transform="translate(21 94) scale(0.8)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g id="arte">
+    <g transform="translate(80 80) scale(0.96)">
+      <g transform="translate(-80 -80)">
+        <rect x="32" y="76" width="48" height="53" rx="5" fill="#30b2ff" stroke="#20234e" stroke-width="4.5"/>
+        <rect x="80" y="76" width="48" height="53" rx="5" fill="#18ceb1" stroke="#20234e" stroke-width="4.5"/>
+        <path d="M41 110V86H53M90 110V86H102" fill="none" stroke="#a8fbff" stroke-width="5"/>
+        <path d="M22 76L75 25Q80 20 85 25L138 76Z" fill="#ff5565" stroke="#20234e" stroke-width="4.5"/>
+        <path d="M44 66L72 39" fill="none" stroke="#ffb3a7" stroke-width="6"/>
+        <circle cx="80" cy="56" r="12" fill="#ffce36" stroke="#20234e" stroke-width="4"/>
+        <path d="M64 129V108A16 16 0 0 1 96 108V129Z" fill="#ffce36" stroke="#20234e" stroke-width="4.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

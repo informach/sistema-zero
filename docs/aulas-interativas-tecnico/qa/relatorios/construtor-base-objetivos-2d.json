@@ -1,0 +1,4866 @@
+{
+  "scope": "Jogo 2D oficial e Canvas2D real, teclas/esperas adaptadas para relógio determinístico, codec escalar e judgeExecutionObservation oficiais; checkpoints e settle250ms do executor respeitados. Não é execução no Estúdio publicado nem Verificar plano da gravação.",
+  "objectives": [
+    {
+      "stage": "movimento",
+      "id": "voar-direita",
+      "sha256": "515ca467a334d108a50ff03cc42e93ece39c02564698222bd08dcac2da537fa9",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 447]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "movimento",
+      "id": "voar-esquerda",
+      "sha256": "515ca467a334d108a50ff03cc42e93ece39c02564698222bd08dcac2da537fa9",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 297]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite",
+      "id": "voar-direita",
+      "sha256": "ec5bbd770c5146c3097f1fbffc1f9a00216d7de2546268e83cf515120cc684ca",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limite",
+      "id": "voar-esquerda",
+      "sha256": "ec5bbd770c5146c3097f1fbffc1f9a00216d7de2546268e83cf515120cc684ca",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "instrucoes",
+      "id": "voar-direita",
+      "sha256": "d3f116eacfac04aa9fc8a62c30a850df5d1705201cac081228e883be6d895378",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "instrucoes",
+      "id": "voar-esquerda",
+      "sha256": "d3f116eacfac04aa9fc8a62c30a850df5d1705201cac081228e883be6d895378",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "evento-tiro",
+      "id": "voar-direita",
+      "sha256": "9c7bbe2de5252076fbc5ec13beed06d82b66d7bdfd1df205c903af6a0723d55a",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "evento-tiro",
+      "id": "voar-esquerda",
+      "sha256": "9c7bbe2de5252076fbc5ec13beed06d82b66d7bdfd1df205c903af6a0723d55a",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "evento-tiro",
+      "id": "abertura-protegida",
+      "sha256": "9c7bbe2de5252076fbc5ec13beed06d82b66d7bdfd1df205c903af6a0723d55a",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "grupo-tiros",
+      "id": "voar-direita",
+      "sha256": "ca4af388bd1fd1176d5a451f8a7b75f19d8ffa8f37c3b0e7ad768a207bdc59a7",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "grupo-tiros",
+      "id": "voar-esquerda",
+      "sha256": "ca4af388bd1fd1176d5a451f8a7b75f19d8ffa8f37c3b0e7ad768a207bdc59a7",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "grupo-tiros",
+      "id": "um-tiro-por-toque",
+      "sha256": "ca4af388bd1fd1176d5a451f8a7b75f19d8ffa8f37c3b0e7ad768a207bdc59a7",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "grupo-tiros",
+      "id": "abertura-protegida",
+      "sha256": "ca4af388bd1fd1176d5a451f8a7b75f19d8ffa8f37c3b0e7ad768a207bdc59a7",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "origem-tiro",
+      "id": "voar-direita",
+      "sha256": "44fb84fc5768eaa9ba80203607a49e0d81dd5ba52143c149c76bc2166a723887",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "origem-tiro",
+      "id": "voar-esquerda",
+      "sha256": "44fb84fc5768eaa9ba80203607a49e0d81dd5ba52143c149c76bc2166a723887",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "origem-tiro",
+      "id": "um-tiro-por-toque",
+      "sha256": "44fb84fc5768eaa9ba80203607a49e0d81dd5ba52143c149c76bc2166a723887",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "origem-tiro",
+      "id": "abertura-protegida",
+      "sha256": "44fb84fc5768eaa9ba80203607a49e0d81dd5ba52143c149c76bc2166a723887",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "voo-tiros",
+      "id": "voar-direita",
+      "sha256": "3b9e2be2f5f26a748c942b2e4723b5dcd51f45e734839046afa498535e560b1b",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "voo-tiros",
+      "id": "voar-esquerda",
+      "sha256": "3b9e2be2f5f26a748c942b2e4723b5dcd51f45e734839046afa498535e560b1b",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "voo-tiros",
+      "id": "um-tiro-por-toque",
+      "sha256": "3b9e2be2f5f26a748c942b2e4723b5dcd51f45e734839046afa498535e560b1b",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "voo-tiros",
+      "id": "abertura-protegida",
+      "sha256": "3b9e2be2f5f26a748c942b2e4723b5dcd51f45e734839046afa498535e560b1b",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-tiros",
+      "id": "voar-direita",
+      "sha256": "8c24b570ad0ff79bc7fd4d87bc01336ca78d0c868fd780603a03f0324ceaadf0",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-tiros",
+      "id": "voar-esquerda",
+      "sha256": "8c24b570ad0ff79bc7fd4d87bc01336ca78d0c868fd780603a03f0324ceaadf0",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-tiros",
+      "id": "um-tiro-por-toque",
+      "sha256": "8c24b570ad0ff79bc7fd4d87bc01336ca78d0c868fd780603a03f0324ceaadf0",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-tiros",
+      "id": "tiro-retirado",
+      "sha256": "8c24b570ad0ff79bc7fd4d87bc01336ca78d0c868fd780603a03f0324ceaadf0",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-tiros",
+      "id": "abertura-protegida",
+      "sha256": "8c24b570ad0ff79bc7fd4d87bc01336ca78d0c868fd780603a03f0324ceaadf0",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio-asteroides",
+      "id": "voar-direita",
+      "sha256": "5e5c0e825f00a3781fe0eb3ef4d5199647259b3bacf9dadb065a9ab1b19a5763",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio-asteroides",
+      "id": "voar-esquerda",
+      "sha256": "5e5c0e825f00a3781fe0eb3ef4d5199647259b3bacf9dadb065a9ab1b19a5763",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio-asteroides",
+      "id": "um-tiro-por-toque",
+      "sha256": "5e5c0e825f00a3781fe0eb3ef4d5199647259b3bacf9dadb065a9ab1b19a5763",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio-asteroides",
+      "id": "tiro-retirado",
+      "sha256": "5e5c0e825f00a3781fe0eb3ef4d5199647259b3bacf9dadb065a9ab1b19a5763",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "relogio-asteroides",
+      "id": "abertura-protegida",
+      "sha256": "5e5c0e825f00a3781fe0eb3ef4d5199647259b3bacf9dadb065a9ab1b19a5763",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "asteroides",
+      "id": "voar-direita",
+      "sha256": "7c5923cbc8f9f9c759bfee95a1e59fce4227fb13c17c1f21d61daa2956f57160",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "asteroides",
+      "id": "voar-esquerda",
+      "sha256": "7c5923cbc8f9f9c759bfee95a1e59fce4227fb13c17c1f21d61daa2956f57160",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "asteroides",
+      "id": "um-tiro-por-toque",
+      "sha256": "7c5923cbc8f9f9c759bfee95a1e59fce4227fb13c17c1f21d61daa2956f57160",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "asteroides",
+      "id": "tiro-retirado",
+      "sha256": "7c5923cbc8f9f9c759bfee95a1e59fce4227fb13c17c1f21d61daa2956f57160",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "asteroides",
+      "id": "pedra-criada",
+      "sha256": "7c5923cbc8f9f9c759bfee95a1e59fce4227fb13c17c1f21d61daa2956f57160",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "asteroides",
+      "id": "abertura-protegida",
+      "sha256": "7c5923cbc8f9f9c759bfee95a1e59fce4227fb13c17c1f21d61daa2956f57160",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "asteroides",
+      "id": "abertura-sem-pedras",
+      "sha256": "7c5923cbc8f9f9c759bfee95a1e59fce4227fb13c17c1f21d61daa2956f57160",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-asteroides",
+      "id": "voar-direita",
+      "sha256": "b0d4028227e195b8184a6a8b1ec6cf114e55ef3e64aa85d2747f0304d28205c0",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-asteroides",
+      "id": "voar-esquerda",
+      "sha256": "b0d4028227e195b8184a6a8b1ec6cf114e55ef3e64aa85d2747f0304d28205c0",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-asteroides",
+      "id": "um-tiro-por-toque",
+      "sha256": "b0d4028227e195b8184a6a8b1ec6cf114e55ef3e64aa85d2747f0304d28205c0",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-asteroides",
+      "id": "tiro-retirado",
+      "sha256": "b0d4028227e195b8184a6a8b1ec6cf114e55ef3e64aa85d2747f0304d28205c0",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-asteroides",
+      "id": "pedra-criada",
+      "sha256": "b0d4028227e195b8184a6a8b1ec6cf114e55ef3e64aa85d2747f0304d28205c0",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-asteroides",
+      "id": "abertura-protegida",
+      "sha256": "b0d4028227e195b8184a6a8b1ec6cf114e55ef3e64aa85d2747f0304d28205c0",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "limpeza-asteroides",
+      "id": "abertura-sem-pedras",
+      "sha256": "b0d4028227e195b8184a6a8b1ec6cf114e55ef3e64aa85d2747f0304d28205c0",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-tiros",
+      "id": "voar-direita",
+      "sha256": "813381d090ec97dc6b60fb0bccfb4be3e585d224288cd7e0bf62247a5791548a",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-tiros",
+      "id": "voar-esquerda",
+      "sha256": "813381d090ec97dc6b60fb0bccfb4be3e585d224288cd7e0bf62247a5791548a",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-tiros",
+      "id": "um-tiro-por-toque",
+      "sha256": "813381d090ec97dc6b60fb0bccfb4be3e585d224288cd7e0bf62247a5791548a",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-tiros",
+      "id": "tiro-retirado",
+      "sha256": "813381d090ec97dc6b60fb0bccfb4be3e585d224288cd7e0bf62247a5791548a",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-tiros",
+      "id": "pedra-criada",
+      "sha256": "813381d090ec97dc6b60fb0bccfb4be3e585d224288cd7e0bf62247a5791548a",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-tiros",
+      "id": "abertura-protegida",
+      "sha256": "813381d090ec97dc6b60fb0bccfb4be3e585d224288cd7e0bf62247a5791548a",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-tiros",
+      "id": "abertura-sem-pedras",
+      "sha256": "813381d090ec97dc6b60fb0bccfb4be3e585d224288cd7e0bf62247a5791548a",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "efeitos-acerto",
+      "id": "voar-direita",
+      "sha256": "ad6c0bcd45af9f4c7bdc50c4ab69cd1e4cd846a99b00523b54479eebc0716614",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "efeitos-acerto",
+      "id": "voar-esquerda",
+      "sha256": "ad6c0bcd45af9f4c7bdc50c4ab69cd1e4cd846a99b00523b54479eebc0716614",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "efeitos-acerto",
+      "id": "um-tiro-por-toque",
+      "sha256": "ad6c0bcd45af9f4c7bdc50c4ab69cd1e4cd846a99b00523b54479eebc0716614",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "efeitos-acerto",
+      "id": "tiro-retirado",
+      "sha256": "ad6c0bcd45af9f4c7bdc50c4ab69cd1e4cd846a99b00523b54479eebc0716614",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "efeitos-acerto",
+      "id": "pedra-criada",
+      "sha256": "ad6c0bcd45af9f4c7bdc50c4ab69cd1e4cd846a99b00523b54479eebc0716614",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "efeitos-acerto",
+      "id": "abertura-protegida",
+      "sha256": "ad6c0bcd45af9f4c7bdc50c4ab69cd1e4cd846a99b00523b54479eebc0716614",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "efeitos-acerto",
+      "id": "abertura-sem-pedras",
+      "sha256": "ad6c0bcd45af9f4c7bdc50c4ab69cd1e4cd846a99b00523b54479eebc0716614",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "voar-direita",
+      "sha256": "a6e49c40ea6d872f94fffbf65474e71cd3ca11fee7ec4c683a56ae67ca76d83a",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "voar-esquerda",
+      "sha256": "a6e49c40ea6d872f94fffbf65474e71cd3ca11fee7ec4c683a56ae67ca76d83a",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "um-tiro-por-toque",
+      "sha256": "a6e49c40ea6d872f94fffbf65474e71cd3ca11fee7ec4c683a56ae67ca76d83a",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "tiro-retirado",
+      "sha256": "a6e49c40ea6d872f94fffbf65474e71cd3ca11fee7ec4c683a56ae67ca76d83a",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "pedra-criada",
+      "sha256": "a6e49c40ea6d872f94fffbf65474e71cd3ca11fee7ec4c683a56ae67ca76d83a",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "abertura-protegida",
+      "sha256": "a6e49c40ea6d872f94fffbf65474e71cd3ca11fee7ec4c683a56ae67ca76d83a",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "valores-iniciais",
+      "sha256": "a6e49c40ea6d872f94fffbf65474e71cd3ca11fee7ec4c683a56ae67ca76d83a",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "placar",
+      "id": "abertura-sem-pedras",
+      "sha256": "a6e49c40ea6d872f94fffbf65474e71cd3ca11fee7ec4c683a56ae67ca76d83a",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "pontos",
+      "id": "voar-direita",
+      "sha256": "7cb34b59249b7b1c2841ee47559bced16336ad320339c888ae12a892144eeee9",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "pontos",
+      "id": "voar-esquerda",
+      "sha256": "7cb34b59249b7b1c2841ee47559bced16336ad320339c888ae12a892144eeee9",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "pontos",
+      "id": "um-tiro-por-toque",
+      "sha256": "7cb34b59249b7b1c2841ee47559bced16336ad320339c888ae12a892144eeee9",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "pontos",
+      "id": "tiro-retirado",
+      "sha256": "7cb34b59249b7b1c2841ee47559bced16336ad320339c888ae12a892144eeee9",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "pontos",
+      "id": "pedra-criada",
+      "sha256": "7cb34b59249b7b1c2841ee47559bced16336ad320339c888ae12a892144eeee9",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "pontos",
+      "id": "abertura-protegida",
+      "sha256": "7cb34b59249b7b1c2841ee47559bced16336ad320339c888ae12a892144eeee9",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "pontos",
+      "id": "valores-iniciais",
+      "sha256": "7cb34b59249b7b1c2841ee47559bced16336ad320339c888ae12a892144eeee9",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "pontos",
+      "id": "abertura-sem-pedras",
+      "sha256": "7cb34b59249b7b1c2841ee47559bced16336ad320339c888ae12a892144eeee9",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "voar-direita",
+      "sha256": "e27b0a75d1b46e46b2f0deac2d311cc301eb3d03c5cd453671e768b5406c9615",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "voar-esquerda",
+      "sha256": "e27b0a75d1b46e46b2f0deac2d311cc301eb3d03c5cd453671e768b5406c9615",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "um-tiro-por-toque",
+      "sha256": "e27b0a75d1b46e46b2f0deac2d311cc301eb3d03c5cd453671e768b5406c9615",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "tiro-retirado",
+      "sha256": "e27b0a75d1b46e46b2f0deac2d311cc301eb3d03c5cd453671e768b5406c9615",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "pedra-criada",
+      "sha256": "e27b0a75d1b46e46b2f0deac2d311cc301eb3d03c5cd453671e768b5406c9615",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "abertura-protegida",
+      "sha256": "e27b0a75d1b46e46b2f0deac2d311cc301eb3d03c5cd453671e768b5406c9615",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "valores-iniciais",
+      "sha256": "e27b0a75d1b46e46b2f0deac2d311cc301eb3d03c5cd453671e768b5406c9615",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vidas",
+      "id": "abertura-sem-pedras",
+      "sha256": "e27b0a75d1b46e46b2f0deac2d311cc301eb3d03c5cd453671e768b5406c9615",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-nave",
+      "id": "voar-direita",
+      "sha256": "b04ea304563bcbcbfdaf483e4115a9c06a5446eb9a2fd5b2e4c1cad7784bc5ef",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-nave",
+      "id": "voar-esquerda",
+      "sha256": "b04ea304563bcbcbfdaf483e4115a9c06a5446eb9a2fd5b2e4c1cad7784bc5ef",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-nave",
+      "id": "um-tiro-por-toque",
+      "sha256": "b04ea304563bcbcbfdaf483e4115a9c06a5446eb9a2fd5b2e4c1cad7784bc5ef",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-nave",
+      "id": "tiro-retirado",
+      "sha256": "b04ea304563bcbcbfdaf483e4115a9c06a5446eb9a2fd5b2e4c1cad7784bc5ef",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-nave",
+      "id": "pedra-criada",
+      "sha256": "b04ea304563bcbcbfdaf483e4115a9c06a5446eb9a2fd5b2e4c1cad7784bc5ef",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-nave",
+      "id": "abertura-protegida",
+      "sha256": "b04ea304563bcbcbfdaf483e4115a9c06a5446eb9a2fd5b2e4c1cad7784bc5ef",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-nave",
+      "id": "valores-iniciais",
+      "sha256": "b04ea304563bcbcbfdaf483e4115a9c06a5446eb9a2fd5b2e4c1cad7784bc5ef",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "colisao-nave",
+      "id": "abertura-sem-pedras",
+      "sha256": "b04ea304563bcbcbfdaf483e4115a9c06a5446eb9a2fd5b2e4c1cad7784bc5ef",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "voar-direita",
+      "sha256": "eff2775836d067b579d05bef09e00d62ec1666eff83dd7b71468ec15e3be1eca",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "voar-esquerda",
+      "sha256": "eff2775836d067b579d05bef09e00d62ec1666eff83dd7b71468ec15e3be1eca",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "um-tiro-por-toque",
+      "sha256": "eff2775836d067b579d05bef09e00d62ec1666eff83dd7b71468ec15e3be1eca",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "tiro-retirado",
+      "sha256": "eff2775836d067b579d05bef09e00d62ec1666eff83dd7b71468ec15e3be1eca",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "pedra-criada",
+      "sha256": "eff2775836d067b579d05bef09e00d62ec1666eff83dd7b71468ec15e3be1eca",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "abertura-protegida",
+      "sha256": "eff2775836d067b579d05bef09e00d62ec1666eff83dd7b71468ec15e3be1eca",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "valores-iniciais",
+      "sha256": "eff2775836d067b579d05bef09e00d62ec1666eff83dd7b71468ec15e3be1eca",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "dano",
+      "id": "abertura-sem-pedras",
+      "sha256": "eff2775836d067b579d05bef09e00d62ec1666eff83dd7b71468ec15e3be1eca",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "inicio-conferido",
+      "id": "voar-direita",
+      "sha256": "5de181d72a60a915bc08570f58dc3bcf9d8057c4985e4c6c956649d71b40ba99",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "inicio-conferido",
+      "id": "voar-esquerda",
+      "sha256": "5de181d72a60a915bc08570f58dc3bcf9d8057c4985e4c6c956649d71b40ba99",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "inicio-conferido",
+      "id": "um-tiro-por-toque",
+      "sha256": "5de181d72a60a915bc08570f58dc3bcf9d8057c4985e4c6c956649d71b40ba99",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "inicio-conferido",
+      "id": "tiro-retirado",
+      "sha256": "5de181d72a60a915bc08570f58dc3bcf9d8057c4985e4c6c956649d71b40ba99",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "inicio-conferido",
+      "id": "pedra-criada",
+      "sha256": "5de181d72a60a915bc08570f58dc3bcf9d8057c4985e4c6c956649d71b40ba99",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "inicio-conferido",
+      "id": "abertura-protegida",
+      "sha256": "5de181d72a60a915bc08570f58dc3bcf9d8057c4985e4c6c956649d71b40ba99",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "inicio-conferido",
+      "id": "valores-iniciais",
+      "sha256": "5de181d72a60a915bc08570f58dc3bcf9d8057c4985e4c6c956649d71b40ba99",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "inicio-conferido",
+      "id": "abertura-sem-pedras",
+      "sha256": "5de181d72a60a915bc08570f58dc3bcf9d8057c4985e4c6c956649d71b40ba99",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "aparencias",
+      "id": "voar-direita",
+      "sha256": "fc6ca7963dd7aa527f5faabd69ca3c35c9cdbccd767b317238c8db515a619f95",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "aparencias",
+      "id": "voar-esquerda",
+      "sha256": "fc6ca7963dd7aa527f5faabd69ca3c35c9cdbccd767b317238c8db515a619f95",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "aparencias",
+      "id": "um-tiro-por-toque",
+      "sha256": "fc6ca7963dd7aa527f5faabd69ca3c35c9cdbccd767b317238c8db515a619f95",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "aparencias",
+      "id": "tiro-retirado",
+      "sha256": "fc6ca7963dd7aa527f5faabd69ca3c35c9cdbccd767b317238c8db515a619f95",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "aparencias",
+      "id": "pedra-criada",
+      "sha256": "fc6ca7963dd7aa527f5faabd69ca3c35c9cdbccd767b317238c8db515a619f95",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "aparencias",
+      "id": "abertura-protegida",
+      "sha256": "fc6ca7963dd7aa527f5faabd69ca3c35c9cdbccd767b317238c8db515a619f95",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "aparencias",
+      "id": "valores-iniciais",
+      "sha256": "fc6ca7963dd7aa527f5faabd69ca3c35c9cdbccd767b317238c8db515a619f95",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "aparencias",
+      "id": "abertura-sem-pedras",
+      "sha256": "fc6ca7963dd7aa527f5faabd69ca3c35c9cdbccd767b317238c8db515a619f95",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "meta",
+      "id": "voar-direita",
+      "sha256": "99dac6fc05741de665db2b67839ea2a3fe63d0bd2f2dec46520c99832d8b1957",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "meta",
+      "id": "voar-esquerda",
+      "sha256": "99dac6fc05741de665db2b67839ea2a3fe63d0bd2f2dec46520c99832d8b1957",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "meta",
+      "id": "um-tiro-por-toque",
+      "sha256": "99dac6fc05741de665db2b67839ea2a3fe63d0bd2f2dec46520c99832d8b1957",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "meta",
+      "id": "tiro-retirado",
+      "sha256": "99dac6fc05741de665db2b67839ea2a3fe63d0bd2f2dec46520c99832d8b1957",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "meta",
+      "id": "pedra-criada",
+      "sha256": "99dac6fc05741de665db2b67839ea2a3fe63d0bd2f2dec46520c99832d8b1957",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "meta",
+      "id": "abertura-protegida",
+      "sha256": "99dac6fc05741de665db2b67839ea2a3fe63d0bd2f2dec46520c99832d8b1957",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "meta",
+      "id": "valores-iniciais",
+      "sha256": "99dac6fc05741de665db2b67839ea2a3fe63d0bd2f2dec46520c99832d8b1957",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 20]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 20]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "meta",
+      "id": "abertura-sem-pedras",
+      "sha256": "99dac6fc05741de665db2b67839ea2a3fe63d0bd2f2dec46520c99832d8b1957",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "voar-direita",
+      "sha256": "de3650c4d87833e4041f7fb2cabccb60a56f83d68d4eb06c2296de47a583e327",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "voar-esquerda",
+      "sha256": "de3650c4d87833e4041f7fb2cabccb60a56f83d68d4eb06c2296de47a583e327",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "um-tiro-por-toque",
+      "sha256": "de3650c4d87833e4041f7fb2cabccb60a56f83d68d4eb06c2296de47a583e327",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "tiro-retirado",
+      "sha256": "de3650c4d87833e4041f7fb2cabccb60a56f83d68d4eb06c2296de47a583e327",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "pedra-criada",
+      "sha256": "de3650c4d87833e4041f7fb2cabccb60a56f83d68d4eb06c2296de47a583e327",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "abertura-protegida",
+      "sha256": "de3650c4d87833e4041f7fb2cabccb60a56f83d68d4eb06c2296de47a583e327",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "valores-iniciais",
+      "sha256": "de3650c4d87833e4041f7fb2cabccb60a56f83d68d4eb06c2296de47a583e327",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 20]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 20]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "vitoria",
+      "id": "abertura-sem-pedras",
+      "sha256": "de3650c4d87833e4041f7fb2cabccb60a56f83d68d4eb06c2296de47a583e327",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "voar-direita",
+      "sha256": "736d73b09ec32efe7689d0802dd3ff80168cc7dd2d7e9ee580a93ca9a3855510",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "voar-esquerda",
+      "sha256": "736d73b09ec32efe7689d0802dd3ff80168cc7dd2d7e9ee580a93ca9a3855510",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "um-tiro-por-toque",
+      "sha256": "736d73b09ec32efe7689d0802dd3ff80168cc7dd2d7e9ee580a93ca9a3855510",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "tiro-retirado",
+      "sha256": "736d73b09ec32efe7689d0802dd3ff80168cc7dd2d7e9ee580a93ca9a3855510",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "pedra-criada",
+      "sha256": "736d73b09ec32efe7689d0802dd3ff80168cc7dd2d7e9ee580a93ca9a3855510",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "abertura-protegida",
+      "sha256": "736d73b09ec32efe7689d0802dd3ff80168cc7dd2d7e9ee580a93ca9a3855510",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "valores-iniciais",
+      "sha256": "736d73b09ec32efe7689d0802dd3ff80168cc7dd2d7e9ee580a93ca9a3855510",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 20]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 20]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "derrota",
+      "id": "abertura-sem-pedras",
+      "sha256": "736d73b09ec32efe7689d0802dd3ff80168cc7dd2d7e9ee580a93ca9a3855510",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "final",
+      "id": "voar-direita",
+      "sha256": "c2cd4275155f711de07c9b43d017d094168feb0cb17b1fb086eae72c58456eb0",
+      "observation": {
+        "id": "voar-direita",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 744]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "final",
+      "id": "voar-esquerda",
+      "sha256": "c2cd4275155f711de07c9b43d017d094168feb0cb17b1fb086eae72c58456eb0",
+      "observation": {
+        "id": "voar-esquerda",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "final",
+      "id": "um-tiro-por-toque",
+      "sha256": "c2cd4275155f711de07c9b43d017d094168feb0cb17b1fb086eae72c58456eb0",
+      "observation": {
+        "id": "um-tiro-por-toque",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "final",
+      "id": "tiro-retirado",
+      "sha256": "c2cd4275155f711de07c9b43d017d094168feb0cb17b1fb086eae72c58456eb0",
+      "observation": {
+        "id": "tiro-retirado",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 1]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "final",
+      "id": "pedra-criada",
+      "sha256": "c2cd4275155f711de07c9b43d017d094168feb0cb17b1fb086eae72c58456eb0",
+      "observation": {
+        "id": "pedra-criada",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 1]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "final",
+      "id": "abertura-protegida",
+      "sha256": "c2cd4275155f711de07c9b43d017d094168feb0cb17b1fb086eae72c58456eb0",
+      "observation": {
+        "id": "abertura-protegida",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 372]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 0]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "final",
+      "id": "valores-iniciais",
+      "sha256": "c2cd4275155f711de07c9b43d017d094168feb0cb17b1fb086eae72c58456eb0",
+      "observation": {
+        "id": "valores-iniciais",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "checkpoints": [
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 3]
+              }
+            }
+          },
+          {
+            "initial": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 20]
+              }
+            },
+            "final": {
+              "found": true,
+              "value": {
+                "format": "sz-observed-v1",
+                "value": [0, 20]
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    },
+    {
+      "stage": "final",
+      "id": "abertura-sem-pedras",
+      "sha256": "c2cd4275155f711de07c9b43d017d094168feb0cb17b1fb086eae72c58456eb0",
+      "observation": {
+        "id": "abertura-sem-pedras",
+        "type": "behavior",
+        "initial": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "final": {
+          "found": true,
+          "value": {
+            "format": "sz-observed-v1",
+            "value": [0, 0]
+          }
+        },
+        "errors": []
+      },
+      "verdict": {
+        "passed": true
+      }
+    }
+  ]
+}

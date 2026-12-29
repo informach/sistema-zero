@@ -38,7 +38,7 @@ test('marcar 5 pontos de frente monta o esqueleto, e os movimentos trocam na hor
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(document))),
   })
-  await page.getByRole('button', { name: 'Modelo Boneco', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Boneco', exact: true }).click()
   await page
     .getByRole('navigation', { name: 'Áreas da oficina' })
     .getByRole('button', { name: 'Ossos e pesos', exact: true })
@@ -101,7 +101,7 @@ test('sem esqueleto, escolher um movimento põe os ossos sozinho, e dá para aju
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(document))),
   })
-  await page.getByRole('button', { name: 'Modelo Boneco', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Boneco', exact: true }).click()
   await page.getByRole('button', { name: COPY.scene.animationMode, exact: true }).click()
   const motions = COPY.scene.characterMotions
   const presets = page.getByRole('region', { name: COPY.scene.animationPresetTitle })
@@ -141,7 +141,7 @@ test('o aventureiro da ilha, de braços junto do corpo, também ganha ossos sozi
         ),
       ),
     )
-  await page.getByRole('button', { name: /^Modelo .*Aventureiro$/ }).click()
+  await page.getByRole('button', { name: /^Abrir .*Aventureiro$/ }).click()
   await page.getByRole('button', { name: COPY.scene.animationMode, exact: true }).click()
   const motions = COPY.scene.characterMotions
   const presets = page.getByRole('region', { name: COPY.scene.animationPresetTitle })

@@ -1,0 +1,170 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-02-sequencias-iniciais",
+  "title": "Blocos repetidos e sequências que crescem",
+  "blocks": [
+    {
+      "key": "video-2-ideia",
+      "plannedVideo": "Título: Entre os números ficam os saltos\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-2-ideia-1",
+      "plannedVideo": "Título: O bloco que volta\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: entre quatro números cabem três pulos, sempre um a menos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o sapo até o 4º número: toque em +3 a cada pulo.",
+                "hints": [
+                  "Toque em +3. O sapo pula três casas de cada vez.",
+                  "Quantos pulos cabem do 1º ao 4º número? Conte os arcos."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_saltos",
+                  "momento": 1,
+                  "inicio": 5,
+                  "salto": 3,
+                  "termos": 4,
+                  "ate": 20,
+                  "cartas": [12, 14, 17]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_saltos",
+                  "termo": 14,
+                  "whys": [
+                    {
+                      "value": 17,
+                      "text": "17 é um pulo a mais. Conte os arcos do 1º ao 4º número."
+                    },
+                    {
+                      "value": 12,
+                      "text": "O sapo não pousou no 12. Olhe as casas onde ele pousou."
+                    }
+                  ],
+                  "proximo": "O sapo chegou. Em que número ele está?",
+                  "explanation": "Isso! 5, 8, 11, 14. Três saltos de 3: o quarto termo é 14."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: contando de três em três: três, seis, nove, doze. O doze também fecha um bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Que figuras formam o bloco que se repete? Toque nelas.",
+                "hints": [
+                  "Toque nas figuras do começo, até o bloco recomeçar.",
+                  "Olhe o número em cima de cada figura que fecha um bloco. Que conta eles seguem?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_saltos",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 30
+                },
+                "solution": {
+                  "mechanic": "aula_exp_saltos",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "A estrela começa cada bloco: 1, 4, 7... O 30 não está nessa conta."
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "O círculo fica no meio do bloco: 2, 5, 8... O 30 não está nessa conta."
+                    }
+                  ],
+                  "proximo": "Isso, esse é o bloco. Qual figura fica no lugar 30?",
+                  "explanation": "Quadrado! O 30 fecha um bloco, como o 3, o 6 e o 9."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-2-conferir",
+      "plannedVideo": "Título: Olho no engano: dois tipos, três no bloco\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Entre os números ficam os saltos",
+      "objective": "Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O bloco que volta",
+      "objective": "Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: dois tipos, três no bloco",
+      "objective": "Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["video-2-ideia-2", "video-2-ideia-3", "video-2-ideia-4", "video-2-ideia-5"]
+}

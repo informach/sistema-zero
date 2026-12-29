@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type ComponentProps, type ReactNode, useMemo, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { SceneMeshGeometry, Vec2 } from '../../../scene/document'
@@ -371,17 +372,14 @@ export function SceneUvEditor({
       )}
       {!compact && (
         <>
-          <label className="flex min-h-11 items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              name="uv-pixel-snap"
-              checked={snap}
-              disabled={!texture}
-              className="size-5 accent-mld-accent"
-              onChange={(event) => setSnap(event.target.checked)}
-            />
+          <Caixinha
+            name="uv-pixel-snap"
+            checked={snap}
+            disabled={!texture}
+            onChange={(event) => setSnap(event.target.checked)}
+          >
             {copy.uvPixelSnap}
-          </label>
+          </Caixinha>
           <Button
             className="w-full text-sm"
             disabled={!ids.length || mixedImages}

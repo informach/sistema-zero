@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'bun:test'
+import { deepStrictEqual } from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
-import { draftCommand } from '../../src/interfaces/http/lesson-draft.dtos'
+import {
+  draftCommand,
+  parsePublishedLessonBlock,
+} from '../../src/interfaces/http/lesson-draft.dtos'
 
 const bloco = (activity: unknown) => ({
   expectedRevision: randomUUID(),
@@ -41,4 +45,40 @@ describe('contrato do rascunho interativo', () => {
       expect(() => draftCommand(bloco(activity) as never)).toThrow(ValidationError)
     }
   })
+})
+
+test('publicação do Pensa usa a validação canônica, inclusive quando o envelope é aceito', () => {
+  expect(parsePublishedLessonBlock({ kind: 'pensa', initialBoard: null })).toEqual({
+    kind: 'pensa',
+    initialBoard: null,
+  })
+  expect(() => parsePublishedLessonBlock({ kind: 'pensa', initialBoard: {} })).toThrow(
+    ValidationError,
+  )
+  expect(() =>
+    parsePublishedLessonBlock({
+      kind: 'pensa',
+      initialBoard: {
+        version: 1,
+        title: 'Ideia',
+        nodes: [],
+        links: [{ id: randomUUID(), from: randomUUID(), to: randomUUID(), label: '' }],
+      },
+    }),
+  ).toThrow(ValidationError)
+})
+
+test('a fronteira de publicação aceita o quarto momento e recusa o quinto', () => {
+  const rodada = (total: number) =>
+    bloco({
+      type: 'faisca-game',
+      momentos: Array.from({ length: total }, (_, i) => ({
+        key: `parte-${i + 1}`,
+        title: `Parte ${i + 1}`,
+        interaction: { kind: 'faisca_game', version: 1 },
+      })),
+    }).change.block.content
+  const quatro = rodada(4)
+  deepStrictEqual(parsePublishedLessonBlock(quatro), quatro)
+  expect(() => parsePublishedLessonBlock(rodada(5))).toThrow(ValidationError)
 })

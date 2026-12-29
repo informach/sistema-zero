@@ -1,5 +1,11 @@
 import { randomUUID } from 'node:crypto'
-import { ADULT_CREATOR_CAPABILITIES } from '@sistemazero/core/journey'
+import { canonicalJson } from '@sistemazero/core/creations'
+import { CREATOR_CAPABILITIES } from '@sistemazero/core/creator-tools'
+import { isFamilyTier } from '@sistemazero/core/family-tier'
+import {
+  LearningDeliveryActorSchema,
+  LearningShowcaseSourceSchema,
+} from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { AdultProfilePreferencesSchema } from '@sistemazero/core/profiles'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
@@ -17,6 +23,7 @@ import type {
   ShowcasePublishedArgs,
   StandaloneShowcaseArgs,
 } from '../../domain/ports/members-gateway.port'
+import { captureLearningPublicationAuthority } from '../../domain/showcase/learning-publication-authority'
 
 export interface MembersHttpGatewayOptions {
   /** Base do members (ex.: http://localhost:3004). Sem `/members`. */
@@ -103,16 +110,22 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
         `${base}/members/internal/adult-creator-state?${new URLSearchParams({ userId })}`,
         { headers, signal: AbortSignal.timeout(timeoutMs) },
       )
-      if (!response.ok) throw new Error('Jornada adulta indisponível')
+      if (!response.ok) throw new Error('Estado de criador adulto indisponível')
       const parsed = z
         .object({
           audience: z.literal('adult'),
-          capabilities: z.array(z.enum(ADULT_CREATOR_CAPABILITIES)),
-          identity: AdultProfilePreferencesSchema.pick({ displayName: true, publicEnabled: true }),
+          // Lote FA: as ferramentas da faixa Realizador (o vocabulário inteiro das capacidades). O
+          // schema é montado com o zod do Hub a partir da lista do core (as versões do zod diferem).
+          capabilities: z.array(z.enum(CREATOR_CAPABILITIES)),
+          // O nome público do adulto é o apelido do Auth; daqui só a escolha de aparecer.
+          identity: AdultProfilePreferencesSchema.pick({ publicEnabled: true }),
         })
         .safeParse(await response.json())
-      if (!parsed.success) throw new Error('Contrato de jornada adulta inválido')
-      return { capabilities: parsed.data.capabilities, ...parsed.data.identity }
+      if (!parsed.success) throw new Error('Contrato do estado de criador adulto inválido')
+      return {
+        capabilities: parsed.data.capabilities,
+        publicEnabled: parsed.data.identity.publicEnabled,
+      }
     },
     async getLiveMuralAccess(userId, accountId) {
       const response = await doFetch(`${base}/members/internal/live/mural-access`, {
@@ -160,46 +173,69 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
       userId: string,
       courseRefs: string[],
       communityRefs: string[] = [],
+      profileId?: string,
     ): Promise<CourseAccessResult> {
       const res = await doFetch(`${base}/members/internal/access-check`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ userId, courseRefs, communityRefs }),
+        // Lote 17: com `profileId` o members devolve também a chave dos pais do Clube (`clube`).
+        body: JSON.stringify({
+          userId,
+          courseRefs,
+          communityRefs,
+          ...(profileId ? { profileId } : {}),
+        }),
         signal: AbortSignal.timeout(timeoutMs),
       })
       if (!res.ok) {
         throw new Error(`members access-check respondeu ${res.status}`)
       }
-      // O members responde `{ grants, hasMaster, hasMasterKids, communities }` (access-check.service).
+      // O members responde `{ grants, hasMaster, hasMasterKids, communities, familyTier, fullPlan }`
+      // (access-check.service).
       const body = (await res.json()) as {
         grants?: unknown
         hasMaster?: unknown
         hasMasterKids?: unknown
         communities?: unknown
+        fullPlan?: unknown
+        familyTier?: unknown
+        clube?: unknown
       }
       return {
         granted: Array.isArray(body.grants) ? (body.grants as string[]) : [],
         hasMaster: Boolean(body.hasMaster),
         hasMasterKids: Boolean(body.hasMasterKids),
         communities: Array.isArray(body.communities) ? (body.communities as string[]) : [],
+        // Lote 12: só o `false` explícito fecha (members anterior não manda o campo).
+        fullPlan: body.fullPlan !== false,
+        // Lote 17: o degrau (my-walls) e a chave do Clube (só com `profileId`). Valor fora do
+        // vocabulário ou ausente (members anterior) não entra: quem lê trata a ausência.
+        ...(isFamilyTier(body.familyTier) ? { familyTier: body.familyTier } : {}),
+        ...(typeof body.clube === 'boolean' ? { clube: body.clube } : {}),
       }
     },
 
     async getShowcaseEligibility(
       args: ShowcaseEligibilityArgs,
     ): Promise<ShowcaseEligibilityResult> {
-      const qs = new URLSearchParams({
-        accountId: args.accountId,
-        userId: args.userId,
-        lessonId: args.lessonId,
-        blockId: args.blockId,
-      })
-      // Equipe (chave-mestra virtual): repassa `privileged=true` p/ o members honrar (publicar
-      // no Mural p/ testar). Aluno comum → omite (o default do members é `false`).
-      if (args.privileged) qs.set('privileged', 'true')
-      const res = await doFetch(`${base}/members/internal/showcase-eligibility?${qs}`, {
-        method: 'GET',
-        headers,
+      const parsed = LearningDeliveryActorSchema.safeParse(args.actor)
+      if (!parsed.success) throw new Error('Sessão atual da publicação ausente.')
+      const actor = parsed.data,
+        userId = actor.kind === 'learner_profile' ? actor.actor.profileId : actor.accountId,
+        accountId = actor.kind === 'learner_profile' ? actor.actor.userId : actor.accountId,
+        started = now().getTime()
+      if (
+        userId !== args.userId ||
+        accountId !== args.accountId ||
+        !Number.isFinite(started) ||
+        Date.parse(actor.sessionExpiresAt) <= started
+      )
+        throw new Error('Sessão atual da publicação divergente ou vencida.')
+      const request = { actor, lessonId: args.lessonId, blockId: args.blockId }
+      const res = await doFetch(`${base}/members/internal/showcase-eligibility`, {
+        method: 'POST',
+        headers: { ...headers, 'content-type': 'application/json' },
+        body: JSON.stringify(request),
         signal: AbortSignal.timeout(timeoutMs),
       })
       // 403 (sem matrícula real — ex.: equipe testando, que o internal checa com
@@ -219,18 +255,31 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
         }
       }
       if (!res.ok) throw new Error(`members showcase-eligibility respondeu ${res.status}`)
-      const b = (await res.json()) as Partial<ShowcaseEligibilityResult>
-      if (b.audience !== 'kids' && b.audience !== 'adult')
-        throw new Error('Público da publicação inválido')
-      return {
-        eligible: Boolean(b.eligible),
-        title: typeof b.title === 'string' ? b.title : '',
-        summary: typeof b.summary === 'string' ? b.summary : '',
-        defaultCoverUrl: typeof b.defaultCoverUrl === 'string' ? b.defaultCoverUrl : null,
-        chain: typeof b.chain === 'string' ? b.chain : null,
-        courseId: typeof b.courseId === 'string' ? b.courseId : '',
-        audience: b.audience === 'kids' ? 'kids' : 'adult',
+      const source = LearningShowcaseSourceSchema.parse(await res.json())
+      if (canonicalJson(source.request) !== canonicalJson(request))
+        throw new Error('Fonte da publicação não corresponde ao pedido atual.')
+      const received = now().getTime()
+      if (
+        !Number.isFinite(received) ||
+        received < started ||
+        received >= Math.min(started + 2_000, Date.parse(source.validUntil))
+      )
+        throw new Error('Fonte da publicação vencida ou relógio inconsistente.')
+      const authority = {
+        source,
+        transportStartedAt: new Date(started).toISOString(),
+        receivedAt: new Date(received).toISOString(),
+        observedAt: new Date(received).toISOString(),
+        closed: false,
       }
+      if (!source.payload.eligible) return source.payload
+      const current = captureLearningPublicationAuthority(
+        authority,
+        { authorId: userId, accountId },
+        now,
+      )
+      current.assertCurrent()
+      return { ...source.payload, authority: current.authority }
     },
 
     async notifyShowcasePublished(
@@ -245,6 +294,7 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
           accountId: args.accountId,
           courseId: args.courseId,
           audience: args.audience,
+          ...('publication' in args ? { publication: args.publication } : {}),
         },
         deliveryId,
       )
@@ -336,7 +386,7 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
   async function postSignedWebhook(
     path: string,
     kind: string,
-    payload: Record<string, string | number>,
+    payload: Record<string, unknown>,
     persistentDeliveryId?: string,
   ): Promise<boolean> {
     if (!opts.hmacSecret) return false

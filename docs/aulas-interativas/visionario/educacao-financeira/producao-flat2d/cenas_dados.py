@@ -1,0 +1,606 @@
+"""Cena, atuação, pausas e último quadro dos 28 clipes da Educação financeira do Visionário.
+
+Um só conjunto de dados alimenta três saídas: o Na tela de cada parte em roteiros/curso.json (montado por
+aplicar_revisao_20261222.py), os storyboards aula-NN.storyboard.md e o cenas.json (gerar_storyboards.py).
+A fala não mora aqui: cada âncora é um trecho exato de roteiros/curso.json, e os dois scripts recusam âncora
+que não esteja na fala. Laboratório de ideias (15 a 17 anos): a cena é uma bancada de projeto, com modelo,
+hipótese, comparação e verificação; a câmera fica parada enquanto há número para ler. O Zappy entra em nove clipes: na abertura
+do curso (1.1) e, nos outros oito, como parceiro de teste ou contraponto, dizendo o engano comum de um exemplo
+próprio do vídeo, nunca do Faça você, ou perguntando como conferir; a Helena responde pelo nome. A fala dele é uma
+frase inteira da fala do clipe, e a pose `falando` marca a frase que a voz dele substitui na montagem
+(zappy_no_video.py).
+"""
+
+K = 'olitef-visionario-fundamentos-'
+
+NOMES = {'helena': 'Helena', 'debinha-visionario': 'Debinha Visionário', 'dede-visionario': 'Dedé Visionário', 'zappy': 'Zappy'}
+
+CENARIOS = {
+    'praca-festival': 'praça do festival com o palco desmontado, a mesa do coletivo e o painel do caixa',
+    'balcao-loja': 'balcão da loja de material de construção onde Dedé é jovem aprendiz, com o celular desenhado e o painel do extrato',
+    'quarto-debinha': 'quarto de Debinha com o notebook, a câmera do celular e o painel de comparação em duas colunas',
+    'escrivaninha-dede': 'escrivaninha de Dedé com o calendário do mês e a linha do caixa',
+    'estudio-ensaio': 'corredor de dois estúdios de ensaio, com as placas de preço e o painel das faixas',
+    'mesa-cursinho': 'mesa de estudos de Debinha com o folheto do cursinho e a barra da meta',
+    'cozinha-dede': 'cozinha da casa de Dedé com o contracheque na mesa e a barra do salário',
+    'loja-notebook': 'loja de eletrônicos com a etiqueta do notebook e o painel do que fica',
+    'loja-guitarra': 'loja de instrumentos usados com a guitarra na parede e a reta dos saldos',
+    'escritorio-estagio': 'escritório do estágio de Debinha com a planilha desenhada em duas colunas',
+    'loja-celular': 'balcão da loja de celulares com o calendário dos pagamentos e a barra da parcela',
+    'cozinha-debinha': 'cozinha da casa de Debinha com a cesta do mês e a balança dos pesos',
+    'sala-manchete': 'sala de Dedé com o celular da manchete, a mesa do Copom e a escala das taxas',
+    'mapa-cidade': 'mapa da cidade vizinha com o painel do PIB e a régua dos fatores',
+    'quarto-debinha-extrato': 'quarto de Debinha com o extrato desenhado e as duas colunas do painel',
+    'calendario-matricula': 'mesa de Debinha com o calendário da matrícula e os três cofres do painel',
+    'simulador-renda-fixa': 'tela desenhada do simulador com o cadeado, o ponteiro e a régua dos fatores',
+    'anuncio-cdi': 'anúncio desenhado no celular e a escala de taxas na bancada',
+    'agencia-poupanca': 'agência com o calendário de março e abril e a caderneta',
+    'rua-governo': 'rua com a escola, o hospital, a estrada e o prédio do governo, ao lado das duas linhas de parcelas',
+    'corretora-tela': 'tela desenhada da corretora com os cartões dos papéis e as setas até os emissores',
+    'painel-escudo': 'painel do escudo do FGC com a régua do limite e os grupos de bancos',
+    'sala-aula-simulacao': 'sala de aula com o painel da simulação e a linha do tempo da ação',
+    'bolsa-placar': 'mercado organizado que vira painel desenhado, com o placar do índice e as fichas dos fundos',
+    'quarto-debinha-fone': 'quarto de Debinha com o extrato, a vitrine do fone e a fila de fones',
+    'loja-guitarra-propostas': 'loja de instrumentos com a linha do tempo de dois anos',
+    'quarto-dede-compra': 'quarto de Dedé com o notebook, as duas lojas e o celular desenhado',
+    'mesa-prova': 'mesa de estudos com o cartão da questão e a linha dos dois anos',
+}
+
+
+# voz: Dedé ou Debinha, quando a âncora é a fala deles;
+# tom: direção de voz da lista da casa para a fala que não é alegre (objeção, desânimo, plano), em zappy_no_video.tom()
+def L(ancora, plano, imagem, atuacao, fica, funcao, alvo, mecanismo, pose=None, pausa=None, plano_alvo=None, zappy=None, voz=None, tom=None):
+    return dict(ancora=ancora, plano=plano, imagem=imagem, atuacao=atuacao, fica=fica, funcao=funcao,
+                alvo=alvo, mecanismo=mecanismo, pose=pose, pausa=pausa, plano_alvo=plano_alvo, zappy=zappy, voz=voz, tom=tom)
+
+
+def ESCUTA(ancora, plano, imagem, segundos, funcao, alvo, atuacao='Helena `escuta`, boca em repouso', plano_alvo=None):
+    return L(ancora, plano, imagem + f' **Pausa de {segundos} s.**', atuacao, 'tudo', funcao, alvo, 'lugar vazio pulsando',
+             pose='escuta', pausa=segundos, plano_alvo=plano_alvo)
+
+
+def ZAPPY(ancora, plano, imagem, atuacao, fica, funcao, alvo, mecanismo='aparecer', pose='pensar'):
+    return L(ancora, plano, imagem, atuacao, fica, funcao, alvo, mecanismo, pose=pose, zappy='falando')
+
+
+AULAS = {
+1: dict(
+    objetivo='Reconhecer as três funções do dinheiro, separar a reserva antes de testar uma proposta e calcular o saldo de hoje sem o limite e sem o agendado.',
+    bncc='EM13MAT203 · EM13CO08 em parte',
+    faca='Como no vídeo: prever quais coberturas cabem, registrar uma proposta sem o letreiro, calcular o teto da cobertura com o som mais caro e justificar o plano. Agora outro caso: prever o saldo de hoje, selecionar só os movimentos liquidados, projetar o saldo de amanhã e escolher a frase que separa crédito e transferência.',
+    clipes={
+    K + 'a01-p01': dict(
+        elenco=['helena', 'dede-visionario', 'zappy'], cenario='praca-festival',
+        objetos=['abertura-curso', 'desenho-comparar', 'desenho-testar', 'desenho-conferir', 'palco-desmontado', 'meme-ingresso-locadora', 'tres-funcoes', 'barra-banda', 'cadeado-reserva', 'barra-festival', 'cartao-som', 'cartao-tenda', 'cartao-lona', 'cartao-letreiro', 'figurante-baterista', 'figurante-locador'],
+        linhas=[
+            L('Oi, eu sou a Helena', 'médio', 'Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: contracheque, capelo, cartão e um gráfico pequeno.', 'Helena `apresentar`', 'fundo', 'apresentar o curso', 'abertura-curso', 'aparecer', pose='apresentar'),
+            L('Eu testo as ideias, e você me ajuda a conferir.', 'médio', 'O Zappy entra voando e pousa na bancada, longe dos ícones, e fala.', 'Zappy fala; Helena sorri, de boca parada', 'ícones', 'apresentar o companheiro', 'abertura-curso', 'mover', pose='repouso', zappy='falando'),
+            L('Você vai comparar propostas pelo custo total', 'comparação', 'Três desenhos entram um por vez, cada um quando é falado: duas barras lado a lado (comparar), uma alavanca que muda uma condição (testar) e uma seta que volta por outro caminho com um visto (conferir).', 'Helena `contar-dedos`, um a três', 'Zappy', 'o que o estudante vai fazer', 'desenho-comparar', 'aparecer', pose='contar-dedos'),
+            L('Primeiro você assiste, e depois é você quem testa no Faça você', 'médio', 'Os três desenhos se juntam num quadro do Faça você, sem nenhum caso da atividade.', 'Helena `apontar-d` para o quadro', 'desenhos', 'como as aulas funcionam', 'desenho-testar', 'separar e juntar', pose='apontar-d'),
+            L('Vamos começar?', 'médio', 'A abertura sai da tela por fusão; o Zappy voa para fora.', 'Helena `apresentar`', 'fundo', 'passar para a história', 'abertura-curso', 'mover', pose='apresentar'),
+            L('O coletivo de música de Dedé vai fazer um festival independente na praça', 'conjunto', 'Praça ao entardecer: Dedé e o coletivo montam o palco; a mesa do coletivo à esquerda e o painel do caixa à direita, em áreas fixas. Helena entra pela direita.', 'Helena `apresentar`; Dedé confere uma lista, expressão `curiosa`', 'praça', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('pagar o aluguel com ingressos do próprio festival', 'médio', 'Meme vetorial de 2 s: o baterista, figurante, estende um maço de ingressos ao locador de som, que cruza os braços.', 'Helena `pensar` e sorri', 'balcão', 'humor da situação', 'meme-ingresso-locadora', 'troca de estado', pose='pensar'),
+            ESCUTA('Será que a locadora aceita?', 'médio', 'O meme parado, os ingressos no ar.', 3, 'participação: prever', 'meme-ingresso-locadora'),
+            L('por isso ele tem três funções', 'comparação', 'Três ícones aparecem um por vez, presos às palavras da fala: uma seta de troca (meio de troca), uma régua com R$ (unidade de conta) e um cofre com um calendário (reserva de valor).', 'Helena `contar-dedos`, um a três', 'painel', 'nomear a ideia', 'tres-funcoes', 'aparecer', pose='contar-dedos'),
+            L('Num orçamento, a reserva sai primeiro', 'comparação', 'Barra de uma banda da escola, 600, em escala fixa: o trecho de 100 se separa e ganha um cadeado; o resto recebe o número 500.', 'Helena `apontar-d` para o cadeado', 'ícones', 'modelar', 'cadeado-reserva', 'separar e juntar', pose='apontar-d'),
+            L('Agora o caixa do festival: novecentos reais, com cento e cinquenta guardados de reserva', 'comparação', 'Fusão para a barra do festival, 900, na mesma escala; o trecho de 150 ganha o cadeado; o resto fica pontilhado, sem número.', 'Helena sai do quadro; câmera parada', 'cadeado', 'nova situação', 'barra-festival', 'barra em escala fixa'),
+            L('O som custa quatrocentos e sessenta', 'comparação', 'O cartão do som, 460, encosta na barra pela esquerda, sem mostrar quanto sobra.', 'Dedé aponta o cartão, expressão `atencao`', 'barra', 'dado fixo', 'cartao-som', 'mover'),
+            L('uma tenda por duzentos e oitenta ou uma lona por duzentos e quinze', 'comparação', 'Os cartões da tenda, 280, e da lona, 215, na mesma escala, lado a lado fora da barra; o letreiro, 65, fica num canto, riscado de leve.', 'Helena volta, `pensar`', 'barra', 'abrir a hipótese', 'cartao-tenda', 'comparar lado a lado', pose='pensar'),
+            ESCUTA('quais coberturas cabem sem mexer na reserva?', 'comparação', 'Os dois cartões fora da barra, o trecho pontilhado e o cadeado, sem conta.', 4, 'passar a vez', 'barra-festival'),
+        ],
+        termina='A barra de 900 com a reserva trancada, o cartão do som encostado e o trecho pontilhado sem número; a tenda e a lona ficam fora, lado a lado, sem conta.',
+    ),
+    K + 'a01-p02': dict(
+        elenco=['helena', 'dede-visionario', 'zappy'], cenario='balcao-loja',
+        objetos=['cracha-aprendiz', 'celular', 'caixa-saldo', 'etiqueta-limite', 'cartao-debito', 'cartao-credito', 'fatura', 'seta-pix', 'predio-banco-central', 'calendario-semana', 'extrato-cinco-linhas'],
+        linhas=[
+            L('Dedé começou como jovem aprendiz numa loja de material de construção', 'conjunto', 'Balcão da loja: Dedé de colete e crachá de aprendiz; o celular desenhado vibra com o aviso do salário, sem marca de banco. Helena entra pela esquerda.', 'Helena `apresentar`; Dedé olha o celular, expressão `curiosa`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('saldo, trezentos reais, e limite, mil', 'detalhe', 'A tela do celular, ampliada: saldo 300 numa caixa e limite 1.000 numa etiqueta maior, ao lado.', 'câmera parada', 'loja', 'mostrar os números', 'caixa-saldo', 'aparecer'),
+            ZAPPY('Então dá mil e trezentos para gastar, que primeiro salário!', 'médio', 'O Zappy pousa no ombro de Dedé e junta, com as asas, a etiqueta do limite à caixa do saldo.', 'Zappy fala, animado; Helena `pensar`, de boca parada', 'celular', 'engano comum do Zappy', 'etiqueta-limite', 'mover'),
+            ESCUTA('De qual desses números dá para gastar sem pegar dinheiro emprestado?', 'médio', 'A caixa e a etiqueta separadas de novo, paradas; o Zappy fica longe delas.', 3, 'participação: prever', 'caixa-saldo'),
+            L('O limite é crédito', 'comparação', 'A etiqueta do limite sai da caixa e fica presa por uma corrente ao prédio de um banco ao fundo, com o rótulo crédito.', 'Helena `apontar-d` para a corrente', 'caixa de 300', 'nomear a ideia', 'etiqueta-limite', 'trajeto', pose='apontar-d'),
+            L('No débito, a compra sai do saldo na hora', 'comparação', 'Dois cartões lado a lado: o de débito tira um bloco da caixa na hora; o de crédito manda o bloco para uma folha de fatura com a data do mês seguinte, e a caixa não muda.', 'Helena `contar-dedos`, dois', 'caixa', 'comparar', 'cartao-credito', 'comparar lado a lado', pose='contar-dedos'),
+            L('ele só leva o dinheiro de uma conta para outra', 'comparação', 'Uma seta Pix leva 40 da caixa do amigo para a de Dedé; o débito tira 25; a conta 300 + 40 − 25 aparece ao lado; ao fundo, o prédio do Banco Central sem brasão nem texto.', 'Helena `apresentar`', 'fatura', 'trajeto do dinheiro', 'seta-pix', 'trajeto', pose='apresentar'),
+            L('Já a conta de luz agendada para sexta ainda não saiu', 'detalhe', 'O cartão da conta de luz fica preso na sexta de um calendário da semana; a caixa não se mexe.', 'Helena `pensar`', 'caixa', 'o que ainda não saiu', 'calendario-semana', 'troca de estado', pose='pensar'),
+            L('Agora uma conta que começou o dia com trezentos e sessenta reais', 'comparação', 'Fusão para um extrato de cinco linhas: 360 no começo, Pix +275, débito −148, limite 300 e Pix agendado −80; a linha do saldo fica vazia.', 'Helena sai do quadro; câmera parada', 'extrato', 'nova situação', 'extrato-cinco-linhas', 'aparecer'),
+            ESCUTA('o saldo de hoje passa de quinhentos reais?', 'comparação', 'O extrato parado, com a linha do saldo vazia e uma marca tracejada em 500.', 4, 'passar a vez', 'extrato-cinco-linhas'),
+        ],
+        termina='O extrato de cinco linhas com o saldo vazio e a marca tracejada em 500; o limite e o Pix de amanhã ficam nas suas linhas, sem conta.',
+    ),
+    },
+),
+2: dict(
+    objetivo='Separar a necessidade de uso da pressão do anúncio, comparar comprar e alugar pelo mesmo número de usos e localizar no fluxo de caixa o menor saldo do mês.',
+    bncc='EM13CHS303 · EM13LP44 em parte · EM13MAT203',
+    faca='Como no vídeo: prever a opção mais barata para seis sessões, ligar os valores do aluguel, da diferença e do empate, recalcular com a manutenção e escolher o critério. Agora outro caso: prever o menor saldo, reconstruir o caixa na ordem das datas, calcular a falta com a entrada atrasada e justificar o que o fechamento esconde.',
+    clipes={
+    K + 'a02-p01': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='quarto-debinha',
+        objetos=['notebook', 'anuncio-relogio', 'camera', 'cartao-locadora', 'barras-tres-diarias', 'ficha-vestibular', 'microfone', 'cartao-aluguel'],
+        linhas=[
+            L('Debinha precisa gravar um vídeo de apresentação para uma vaga de estágio', 'conjunto', 'Quarto de Debinha: ela grava com o celular apoiado em livros, a imagem treme na tela do notebook. Helena entra pela direita.', 'Helena `apresentar`; Debinha suspira, expressão `duvida`', 'quarto', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('com um relógio dizendo que a oferta acaba em duas horas', 'médio', 'O anúncio desenhado salta na tela do notebook: a câmera, o preço 490 e um relógio vermelho correndo.', 'Debinha se inclina para a tela', 'notebook', 'pressão do anúncio', 'anuncio-relogio', 'troca de estado'),
+            ESCUTA('O relógio prova que ela precisa comprar a câmera?', 'médio', 'O relógio congela; o anúncio fica parado.', 3, 'participação: prever', 'anuncio-relogio'),
+            L('Ele fala do prazo da oferta, e não da necessidade dela', 'comparação', 'O relógio sai do anúncio e vai para uma coluna própria, prazo da oferta; na outra coluna aparece uma claquete com três dias marcados.', 'Helena `apontar-d` para as colunas', 'anúncio', 'nomear a ideia', 'anuncio-relogio', 'separar e juntar', pose='apontar-d'),
+            L('três diárias custam duzentos e dez', 'comparação', 'Duas barras na mesma escala: a da compra, 490, e a do aluguel, três blocos de 70 empilhados, 210; uma linha tracejada mostra que sete blocos alcançariam a barra da compra.', 'Helena `contar-dedos`, três', 'colunas', 'comparar pelo mesmo uso', 'barras-tres-diarias', 'barra em escala fixa', pose='contar-dedos'),
+            L('Os duzentos e oitenta que ela deixaria de gastar pagam a inscrição do vestibular', 'detalhe', 'O pedaço de 280 que separa as barras se destaca e vira a ficha de inscrição do vestibular.', 'Debinha sorri, expressão `descoberta`', 'barras', 'custo de oportunidade', 'ficha-vestibular', 'troca de estado'),
+            L('Agora o podcast do grêmio', 'comparação', 'Fusão para a mesa do grêmio: o cartão do microfone, 360, e o cartão do aluguel, 45 por sessão, lado a lado; seis marcas de sessão abaixo, sem conta.', 'Helena sai do quadro; câmera parada', 'mesa', 'nova situação', 'cartao-aluguel', 'comparar lado a lado'),
+            ESCUTA('qual opção custa menos para seis sessões?', 'comparação', 'Os dois cartões e as seis marcas parados, sem barra preenchida.', 4, 'passar a vez', 'cartao-aluguel'),
+        ],
+        termina='O cartão do microfone e o do aluguel lado a lado, com as seis marcas de sessão abaixo e nenhuma barra preenchida.',
+    ),
+    K + 'a02-p02': dict(
+        elenco=['helena', 'dede-visionario'], cenario='escrivaninha-dede',
+        objetos=['orcamento-mes', 'calendario-mes', 'linha-caixa', 'cartao-salario', 'cartao-ingles', 'marca-menor-saldo', 'tabela-caixa-projeto'],
+        linhas=[
+            L('Dedé montou o orçamento do mês e ficou orgulhoso', 'conjunto', 'Escrivaninha de Dedé: uma folha do orçamento com um selo verde, no azul, ao lado do calendário do mês. Helena entra pela esquerda.', 'Helena `apresentar`; Dedé ergue a folha, expressão `satisfeita`', 'escrivaninha', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('No fim do mês, sobram duzentos e trinta', 'médio', 'Na folha, entradas e saídas em duas colunas e o total 230 no pé, com o selo.', 'câmera parada', 'calendário', 'mostrar o fechamento', 'orcamento-mes', 'aparecer'),
+            L('Sobrou no fim, então o mês inteiro está garantido.', 'médio', 'Dedé fala, apontando o total 230 com o selo verde.', 'Dedé fala, orgulhoso', 'calendário', 'a aposta dele', 'dede-visionario', 'troca de estado', voz='dede-visionario', tom='[confident, clear, unhurried voice]'),
+            ESCUTA('Fechar no azul garante dinheiro no dia de cada pagamento?', 'médio', 'A folha parada, o selo verde em destaque.', 3, 'participação: prever', 'orcamento-mes'),
+            L('O fluxo de caixa olha as datas, uma linha depois da outra', 'comparação', 'O calendário vira uma linha do tempo: o salário vai para o dia 20 e a mensalidade para o dia 10, cada um com o seu cartão.', 'Helena `apontar-d` para a linha', 'folha', 'nomear a ideia', 'linha-caixa', 'trajeto', pose='apontar-d'),
+            L('Faltam setenta naquele dia', 'detalhe', 'No dia 10, a caixa de 50 encontra o cartão de 120 e fica com um buraco vermelho de 70.', 'Dedé franze a testa, expressão `atencao`', 'linha', 'o menor saldo', 'marca-menor-saldo', 'troca de estado'),
+            L('vale procurar o menor saldo do mês, e não só o último', 'comparação', 'Uma lupa passa pela linha e para no dia 10; o selo do fim do mês continua verde.', 'Helena `pensar`', 'linha', 'regra para guardar', 'marca-menor-saldo', 'mover', pose='pensar'),
+            L('Agora o caixa do projeto, que começa com cento e vinte reais', 'comparação', 'Fusão para uma tabela de quatro datas: dia 5 entra 180, dia 10 sai 270, dia 20 entra 260, dia 25 sai 160; a coluna do saldo fica vazia.', 'Helena sai do quadro; câmera parada', 'tabela', 'nova situação', 'tabela-caixa-projeto', 'aparecer'),
+            ESCUTA('o menor saldo do mês fica abaixo de cinquenta reais?', 'comparação', 'A tabela parada com a coluna do saldo vazia e uma linha tracejada em 50.', 4, 'passar a vez', 'tabela-caixa-projeto'),
+        ],
+        termina='A tabela das quatro datas com a coluna do saldo vazia e a linha tracejada em 50, sem nenhum saldo calculado.',
+    ),
+    },
+),
+3: dict(
+    objetivo='Calcular uma tarifa por faixas e a taxa por pedido e calcular o aporte de uma meta, refazendo o plano quando um depósito falha.',
+    bncc='EM13MAT404 · EM13MAT203',
+    faca='Como no vídeo: prever a gráfica mais barata, separar as faixas de A e o total de B, recalcular A para 120 folhas e justificar quem vence. Agora outro caso: prever se 115 por mês bastam, completar o plano exato, refazer o aporte depois de um mês sem depósito e escolher a hipótese do plano novo.',
+    clipes={
+    K + 'a03-p01': dict(
+        elenco=['helena', 'dede-visionario', 'zappy'], cenario='estudio-ensaio',
+        objetos=['placa-norte', 'placa-sul', 'faixas-norte', 'bloco-taxa', 'barras-estudios', 'cartaz-festival', 'cartao-grafica-a', 'cartao-grafica-b'],
+        linhas=[
+            L('A banda de Dedé precisa ensaiar cinco horas antes do festival', 'conjunto', 'Corredor de dois estúdios: Dedé com o baixo nas costas entre duas portas, Norte e Sul. Helena entra pela direita.', 'Helena `apresentar`; Dedé lê as placas, expressão `curiosa`', 'corredor', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('O Estúdio Norte cobra trinta e cinco reais por hora nas duas primeiras horas e vinte por hora depois disso', 'comparação', 'As duas placas lado a lado: Norte com 35 nas horas 1 e 2 e 20 depois; Sul com 30 por hora e taxa 20 por ensaio.', 'câmera parada', 'corredor', 'mostrar as regras', 'placa-norte', 'comparar lado a lado'),
+            ZAPPY('Cinco horas a vinte dá cem reais, fechado!', 'médio', 'O Zappy aparece na placa do Norte e pinta as cinco horas com a cor do 20.', 'Zappy fala, confiante; Helena `pensar`, de boca parada', 'placas', 'engano comum do Zappy', 'faixas-norte', 'troca de estado'),
+            ESCUTA('Será que é isso?', 'médio', 'As cinco horas pintadas de uma cor só, paradas; o Zappy se afasta da placa.', 3, 'participação: prever', 'faixas-norte'),
+            L('porque o preço do Norte muda de regra no meio do caminho', 'comparação', 'A faixa das cinco horas se divide: as duas primeiras voltam à cor do 35 e somam 70; as três seguintes ficam na cor do 20 e somam 60.', 'Helena `apontar-d` para a divisão', 'placa do Sul', 'nomear a ideia', 'faixas-norte', 'separar e juntar', pose='apontar-d'),
+            L('a taxa entra uma vez só', 'comparação', 'No Sul, cinco blocos de 30 e um único bloco de taxa, 20, no fim da barra; as duas barras, 130 do Norte e 170 do Sul, na mesma escala.', 'Helena `contar-dedos`, um', 'faixas', 'comparar', 'barras-estudios', 'barra em escala fixa', pose='contar-dedos'),
+            L('é uma função definida por partes', 'detalhe', 'Um gráfico simples do Norte: dois segmentos de reta com inclinações diferentes, emendados na hora 2.', 'Helena `pensar`', 'barras', 'nomear o modelo', 'faixas-norte', 'contorno progressivo', pose='pensar'),
+            L('Agora as impressões do cartaz do festival, cento e cinquenta folhas', 'comparação', 'Fusão para o cartaz do festival e dois cartões: A com 0,80 até 100 e 0,50 acima; B com 0,65 por folha e 10 por pedido. Uma pilha de 150 folhas ao lado.', 'Helena sai do quadro; câmera parada', 'cartões', 'nova situação', 'cartao-grafica-a', 'comparar lado a lado'),
+            ESCUTA('qual gráfica tem o menor total?', 'comparação', 'Os dois cartões e a pilha parados, sem total e sem faixa pintada.', 4, 'passar a vez', 'cartao-grafica-a'),
+        ],
+        termina='Os cartões das gráficas A e B e a pilha de 150 folhas, sem faixa pintada e sem total.',
+    ),
+    K + 'a03-p02': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='mesa-cursinho',
+        objetos=['folheto-cursinho', 'barra-meta', 'blocos-deposito', 'oculos-quebrados', 'linha-meses', 'barra-meta-grupo'],
+        linhas=[
+            L('Debinha conseguiu um estágio de meio período e decidiu juntar para a matrícula do cursinho', 'conjunto', 'Mesa de estudos: Debinha com o crachá do estágio e o folheto do cursinho, 1.200, preso na luminária. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha faz contas num caderno, expressão `curiosa`', 'mesa', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Cinco meses de estágio e a matrícula está paga.', 'conjunto', 'Debinha fala, prendendo o folheto do cursinho na luminária.', 'Debinha fala, decidida', 'folheto', 'o plano dela', 'debinha-visionario', 'troca de estado', voz='debinha-visionario', tom='[confident, clear, unhurried voice]'),
+            ESCUTA('Quanto precisa guardar por mês?', 'médio', 'A barra da meta de 1.200 com o trecho de 300 preenchido e cinco casas vazias abaixo.', 3, 'participação: prever', 'barra-meta'),
+            L('Primeiro, o que falta', 'comparação', 'O trecho vazio da barra, 900, ganha um colchete; ele se divide em cinco blocos iguais de 180, um por casa.', 'Helena `apontar-d` para os blocos', 'barra', 'modelar', 'blocos-deposito', 'separar e juntar', pose='apontar-d'),
+            L('dá para conferir somando', 'comparação', 'Os cinco blocos sobem e completam a barra até 1.200, um por vez.', 'Helena `contar-dedos`, cinco', 'casas', 'conferir', 'barra-meta', 'contar', pose='contar-dedos'),
+            L('no quarto mês, os óculos quebraram', 'detalhe', 'Meme vetorial de 2 s: os óculos de Debinha caem e trincam; o quarto bloco sai voando para a ótica.', 'Debinha leva a mão ao rosto, expressão `surpresa` contida', 'barra', 'humor da situação', 'oculos-quebrados', 'troca de estado'),
+            L('agora resta um único depósito', 'comparação', 'A barra mostra 840 preenchidos; o que falta, 360, fica sobre a única casa restante, maior que as outras.', 'Helena `pensar`', 'meses anteriores', 'refazer o plano', 'barra-meta', 'barra em escala fixa', pose='pensar'),
+            L('A matemática mostra o tamanho do problema', 'médio', 'Três cartões aparecem ao lado: adiar, outro cursinho, cortar uma despesa.', 'Debinha escolhe com calma, expressão `atencao`', 'barra', 'decidir com a vida real', 'barra-meta', 'aparecer'),
+            L('Agora a meta do grupo: novecentos e cinquenta reais em seis meses', 'comparação', 'Fusão para a barra do grupo, 950, com 230 preenchidos e seis casas vazias abaixo; nenhum bloco desenhado.', 'Helena sai do quadro; câmera parada', 'barra', 'nova situação', 'barra-meta-grupo', 'barra em escala fixa'),
+            ESCUTA('cento e quinze reais por mês bastam?', 'comparação', 'A barra do grupo parada, as seis casas vazias e uma etiqueta 115 fora da barra.', 4, 'passar a vez', 'barra-meta-grupo'),
+        ],
+        termina='A barra de 950 com 230 preenchidos, as seis casas vazias e a etiqueta 115 fora da barra, sem nenhum depósito somado.',
+    ),
+    },
+),
+4: dict(
+    objetivo='Achar a base de cada porcentagem numa regra em etapas, multiplicar as frações de uma parte de uma parte e aplicar descontos seguidos pelo que fica.',
+    bncc='EF09MA05 (retomada) · EM13MAT203',
+    faca='Como no vídeo: prever se a criação fica com 30% do total, identificar a base de cada parte, recalcular a participação com a reserva nova e justificar a mudança. Agora outro caso: prever se o desconto chega a 30%, aplicar as reduções em sequência, achar o desconto único equivalente e justificar o efeito da ordem.',
+    clipes={
+    K + 'a04-p01': dict(
+        elenco=['helena', 'dede-visionario'], cenario='cozinha-dede',
+        objetos=['contracheque', 'barra-salario', 'fatia-casa', 'fatia-faculdade', 'quadrado-fracoes', 'barra-evento'],
+        linhas=[
+            L('Dedé recebeu o primeiro salário completo de jovem aprendiz', 'conjunto', 'Cozinha: Dedé mostra o contracheque à mãe, figurante; a barra do salário, 1.200, presa na geladeira. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `satisfeita`', 'cozinha', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('quinze por cento do que sobrar vão para a poupança da faculdade', 'médio', 'Na barra, uma etiqueta 15% flutua sem encostar em nenhum trecho.', 'câmera parada', 'barra', 'regra em etapas', 'barra-salario', 'aparecer'),
+            ESCUTA('Dá no mesmo?', 'médio', 'A etiqueta de 15% parada sobre a barra inteira, com um ponto de interrogação.', 3, 'participação: prever', 'barra-salario'),
+            L('Primeiro sai um terço para a casa', 'comparação', 'A barra se divide em três; o primeiro terço, 400, vai para a casa; sobram 800.', 'Helena `apontar-d` para o terço', 'etiqueta', 'modelar', 'fatia-casa', 'separar e juntar', pose='apontar-d'),
+            L('Os quinze por cento valem sobre esses oitocentos', 'comparação', 'A etiqueta de 15% encosta só no trecho de 800 e separa dele um pedaço de 120, para a faculdade.', 'Helena `contar-dedos`, dois passos', 'terço da casa', 'a base certa', 'fatia-faculdade', 'barra em escala fixa', pose='contar-dedos'),
+            L('É uma parte de uma parte, e as frações se multiplicam', 'detalhe', 'Um quadrado dividido em três colunas, com duas pintadas, e cada coluna em faixas de 15%; a área comum fica destacada como um décimo.', 'Helena `pensar`', 'barra', 'nomear a ideia', 'quadrado-fracoes', 'contorno progressivo', pose='pensar'),
+            L('Agora o orçamento de um evento: oitocentos reais', 'comparação', 'Fusão para a barra do evento, 800, com um quarto marcado como reserva, sem número, e uma etiqueta 30% flutuando fora da barra.', 'Helena sai do quadro; câmera parada', 'barra', 'nova situação', 'barra-evento', 'barra em escala fixa'),
+            ESCUTA('a criação fica com trinta por cento do orçamento inteiro?', 'comparação', 'A barra parada; a etiqueta de 30% fora dela, sem base escolhida.', 4, 'passar a vez', 'barra-evento'),
+        ],
+        termina='A barra de 800 com um quarto marcado como reserva, sem número, e a etiqueta de 30% fora da barra, sem base escolhida.',
+    ),
+    K + 'a04-p02': dict(
+        elenco=['helena', 'debinha-visionario', 'zappy'], cenario='loja-notebook',
+        objetos=['etiqueta-notebook', 'barra-preco', 'barra-fica', 'etiqueta-equipamento'],
+        linhas=[
+            L('Debinha achou o notebook para a faculdade numa promoção dupla', 'conjunto', 'Loja de eletrônicos: Debinha diante do notebook, com a etiqueta de 2.000 e dois selos de desconto, 25% e 20%. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha, expressão `curiosa`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            ZAPPY('Vinte e cinco mais vinte, quarenta e cinco por cento de desconto!', 'médio', 'O Zappy cola os dois selos um no outro, formando um selo de 45%.', 'Zappy fala, animado; Helena `pensar`, de boca parada', 'etiqueta', 'engano comum do Zappy', 'etiqueta-notebook', 'separar e juntar'),
+            ESCUTA('Vale somar as porcentagens?', 'médio', 'O selo de 45% parado sobre a etiqueta; o Zappy se afasta.', 3, 'participação: prever', 'etiqueta-notebook'),
+            L('Vinte e cinco por cento de dois mil são quinhentos', 'comparação', 'O selo de 45% se desfaz. Barra do preço, 2.000: o primeiro corte tira 500 e deixa 1.500.', 'Helena `apontar-d` para o corte', 'etiqueta', 'modelar', 'barra-preco', 'barra em escala fixa', pose='apontar-d'),
+            L('O desconto do caixa é calculado sobre esses mil e quinhentos', 'comparação', 'O segundo corte tira 300 da barra menor, e não da original; sobra 1.200. As duas economias ficam lado a lado, 500 e 300.', 'Helena `contar-dedos`, dois', 'primeiro corte', 'a base nova', 'barra-preco', 'separar e juntar', pose='contar-dedos'),
+            L('Outro jeito de ver é olhar o que fica, e não o que sai', 'comparação', 'Uma segunda barra mostra o que fica: 75% e depois 80% disso, até 60% do preço.', 'Helena `pensar`', 'economias', 'mudar de representação', 'barra-fica', 'barra em escala fixa', pose='pensar'),
+            L('Agora um equipamento de setecentos e cinquenta reais com dois descontos seguidos', 'comparação', 'Fusão para a etiqueta do equipamento, 750, com dois selos, 20% e 10%, ainda não aplicados.', 'Helena sai do quadro; câmera parada', 'etiqueta', 'nova situação', 'etiqueta-equipamento', 'aparecer'),
+            ESCUTA('o desconto total chega a trinta por cento?', 'comparação', 'A etiqueta parada com os dois selos e uma linha tracejada na marca de 30%, sem corte.', 4, 'passar a vez', 'etiqueta-equipamento'),
+        ],
+        termina='A etiqueta de 750 com os selos de 20% e 10% ainda não aplicados e a linha tracejada em 30%, sem corte.',
+    ),
+    },
+),
+5: dict(
+    objetivo='Converter a taxa para a unidade do prazo, calcular juros simples sobre a base fixa e comparar numa planilha o crescimento linear e o exponencial.',
+    bncc='EM13MAT303 · EM13MAT507 · EM13MAT508 · EM13MAT203',
+    faca='Como no vídeo: prever se os juros passam de R$ 100, converter a taxa e calcular juros e montante, prolongar o prazo e justificar quando a projeção deixa de valer. Agora outro caso: prever quando B passa A, preencher a planilha até o segundo período, avançar B um período e escolher a fórmula de B.',
+    clipes={
+    K + 'a05-p01': dict(
+        elenco=['helena', 'dede-visionario'], cenario='loja-guitarra',
+        objetos=['guitarra', 'etiqueta-24-ano', 'regua-unidades', 'blocos-juros', 'reta-saldos', 'cartao-contrato'],
+        linhas=[
+            L('Dedé quer uma guitarra usada de mil reais', 'conjunto', 'Loja de instrumentos usados: Dedé olha a guitarra na parede, com a etiqueta 1.000; o vendedor, figurante, mostra uma proposta. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Vinte e quatro por cento de mil, duzentos e quarenta de juros!', 'médio', 'Dedé fala, de olhos arregalados; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada.', 'Dedé fala, expressão `surpresa` contida', 'guitarra', 'engano comum', 'cartao-contrato', 'aparecer', voz='dede-visionario', tom='[thoughtful]'),
+            ESCUTA('Será que é isso?', 'médio', 'O papel parado com a conta rabiscada.', 3, 'participação: prever', 'cartao-contrato'),
+            L('as duas precisam falar a mesma língua antes da conta', 'comparação', 'Duas réguas lado a lado: a da taxa, marcada ao ano, e a do prazo, em meses; a régua do ano se divide em doze partes.', 'Helena `apontar-d` para as réguas', 'papel', 'nomear a ideia', 'regua-unidades', 'separar e juntar', pose='apontar-d'),
+            L('Nos juros simples, a base fica fixa', 'comparação', 'O bloco do capital, 1.000, fica parado; a cada mês, um bloco de juros de 20 sai dele e empilha ao lado.', 'Helena `contar-dedos`, três', 'réguas', 'modelar', 'blocos-juros', 'contar', pose='contar-dedos'),
+            L('os saldos de cada mês ficam numa reta', 'detalhe', 'Os saldos 1.020, 1.040 e 1.060 viram pontos num gráfico e se ligam numa reta, com degraus iguais.', 'Helena `pensar`', 'blocos', 'representar', 'reta-saldos', 'contorno progressivo', pose='pensar'),
+            L('Agora um contrato de exemplo cobra juros simples de dezoito por cento ao ano sobre oitocentos reais', 'comparação', 'Fusão para o cartão do contrato: 800, 18% ao ano, 8 meses; as réguas do ano e dos meses aparecem vazias.', 'Helena sai do quadro; câmera parada', 'cartão', 'nova situação', 'cartao-contrato', 'aparecer'),
+            ESCUTA('os juros passam de cem reais?', 'comparação', 'O cartão parado com as réguas vazias e uma marca tracejada em 100.', 4, 'passar a vez', 'cartao-contrato'),
+        ],
+        termina='O cartão do contrato de 800 a 18% ao ano por 8 meses, com as réguas vazias e a marca tracejada em 100, sem taxa mensal.',
+    ),
+    K + 'a05-p02': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='escritorio-estagio',
+        objetos=['planilha-duas-colunas', 'formula-simples', 'formula-composta', 'grafico-reta-curva', 'celula-arredondada', 'planilha-ab'],
+        linhas=[
+            L('Debinha abriu uma planilha no estágio', 'conjunto', 'Escritório do estágio: Debinha ao computador; a planilha desenhada ocupa a tela grande, com duas colunas, simples e composta. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha digita, expressão `atencao`', 'escritório', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Na primeira linha, as duas mostram mil e cem', 'comparação', 'As duas células da primeira linha acendem com 1.100, iguais.', 'câmera parada', 'escritório', 'mostrar a coincidência', 'planilha-duas-colunas', 'comparar lado a lado'),
+            ESCUTA('Se as duas colunas começam iguais, como saber qual é a composta?', 'comparação', 'As duas colunas paradas, a primeira linha acesa, as fórmulas escondidas.', 3, 'participação: prever', 'planilha-duas-colunas'),
+            L('Na coluna simples, a fórmula soma sempre cem', 'comparação', 'A fórmula da coluna simples aparece na barra: soma 100; a coluna desce 1.100, 1.200 e 1.300.', 'Helena `apontar-e` para a coluna', 'coluna composta', 'acréscimos iguais', 'formula-simples', 'aparecer', pose='apontar-e'),
+            L('Na coluna composta, a fórmula multiplica o saldo da linha anterior por um vírgula um', 'comparação', 'A fórmula da coluna composta aparece com uma seta para a célula de cima: vezes 1,1; a coluna desce 1.100, 1.210 e 1.331.', 'Helena `apontar-d` para a seta', 'coluna simples', 'fatores iguais', 'formula-composta', 'trajeto', pose='apontar-d'),
+            L('Os dez reais a mais da segunda linha são juros sobre os primeiros cem de juros', 'detalhe', 'Os 10 a mais se destacam e ganham uma seta que volta aos primeiros 100 de juros.', 'Helena `pensar`', 'colunas', 'nomear a ideia', 'formula-composta', 'trajeto', pose='pensar'),
+            L('arredonde para centavos só no final', 'detalhe', 'Uma célula mostra 2 casas; a barra de fórmula mostra o valor com mais casas guardado.', 'Debinha aponta a célula, expressão `descoberta`', 'gráfico', 'cuidado de planilha', 'celula-arredondada', 'troca de estado'),
+            L('Agora duas simulações começam com seiscentos reais a cinco por cento por período', 'comparação', 'Fusão para uma planilha nova: colunas A, simples, e B, composta, com 600 no período zero e as linhas seguintes vazias.', 'Helena sai do quadro; câmera parada', 'planilha', 'nova situação', 'planilha-ab', 'aparecer'),
+            ESCUTA('em qual período B começa a passar A?', 'comparação', 'A planilha parada com as células vazias pulsando de leve.', 4, 'passar a vez', 'planilha-ab'),
+        ],
+        termina='A planilha com as colunas A e B, 600 no período zero e as linhas seguintes vazias, sem fórmula à vista.',
+    ),
+    },
+),
+6: dict(
+    objetivo='Somar todas as saídas de uma compra parcelada, separar juros e amortização e calcular a variação de uma cesta como média ponderada.',
+    bncc='EM13MAT203 · EM13MAT104',
+    faca='Como no vídeo: prever se a diferença passa de R$ 50, identificar todas as saídas, calcular a amortização da primeira parcela e justificar por que a diferença não é a taxa. Agora outro caso: prever se a cesta sobe mais de 3%, calcular cada parte pelo peso, refazer com pesos iguais e explicar a diferença.',
+    clipes={
+    K + 'a06-p01': dict(
+        elenco=['helena', 'dede-visionario'], cenario='loja-celular',
+        objetos=['celular-quebrado', 'cartao-a-vista', 'calendario-pagamentos', 'barra-saidas', 'etiqueta-cet', 'parcela-duas-partes', 'calendario-caso'],
+        linhas=[
+            L('O celular de Dedé morreu', 'conjunto', 'Loja de celulares: Dedé põe no balcão o celular apagado; o vendedor, figurante, mostra duas plaquinhas, à vista e parcelado. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `duvida`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Duzentos por mês cabe no meu salário, então está ótimo.', 'médio', 'Dedé fala e encosta a plaquinha da parcela, 200, no contracheque, e ela cabe com folga.', 'Dedé fala, expressão `satisfeita`', 'balcão', 'o atalho comum', 'calendario-pagamentos', 'mover', voz='dede-visionario', tom='[confident, clear, unhurried voice]'),
+            ESCUTA('Isso basta para saber quanto custa a compra parcelada?', 'médio', 'A plaquinha encostada no contracheque, parada.', 3, 'participação: prever', 'calendario-pagamentos'),
+            L('Primeiro, todas as saídas de dinheiro, cada uma uma vez', 'comparação', 'Calendário dos pagamentos: entrada 300 e tarifa 30 hoje, cinco parcelas de 200 nos meses seguintes; uma barra soma tudo, 1.330, ao lado da barra à vista, 1.200.', 'Helena `contar-dedos`, três tipos', 'calendário', 'modelar', 'barra-saidas', 'barra em escala fixa', pose='contar-dedos'),
+            L('Por isso existe o custo efetivo total', 'detalhe', 'A diferença de 130 ganha a etiqueta não é a taxa; uma etiqueta CET aparece ligada às datas do calendário.', 'Helena `apontar-d` para as datas', 'barras', 'nomear a ideia', 'etiqueta-cet', 'aparecer', pose='apontar-d'),
+            L('E cada parcela tem duas partes', 'comparação', 'A primeira parcela, 200, se divide em dois blocos: 27 de juros e 173 que descem e diminuem a barra da dívida de 900.', 'Helena `pensar`', 'calendário', 'juros e amortização', 'parcela-duas-partes', 'separar e juntar', pose='pensar'),
+            L('Agora uma compra de oitocentos reais à vista', 'comparação', 'Fusão para um calendário novo: à vista 800 de um lado; do outro, entrada 160 e tarifa 20 hoje e quatro parcelas de 170 nos meses seguintes. A barra do total fica vazia.', 'Helena sai do quadro; câmera parada', 'calendário', 'nova situação', 'calendario-caso', 'aparecer'),
+            ESCUTA('a diferença para o preço à vista passa de cinquenta reais?', 'comparação', 'O calendário parado, a barra do total vazia e uma marca tracejada de 50 ao lado da barra à vista.', 4, 'passar a vez', 'calendario-caso'),
+        ],
+        termina='O calendário com a entrada, a tarifa e as quatro parcelas, a barra do total vazia e a marca tracejada de 50, sem soma.',
+    ),
+    K + 'a06-p02': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='cozinha-debinha',
+        objetos=['cesta-mes', 'blocos-grupos', 'balanca-pesos', 'mapa-ipca', 'cesta-caso'],
+        linhas=[
+            L('Debinha divide com a mãe as contas da casa', 'conjunto', 'Cozinha de Debinha: ela e a mãe, figurante, com a cesta do mês desenhada em dois blocos, transporte 200 e alimentação 600. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha, expressão `curiosa`', 'cozinha', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Uma colega fez a média na hora', 'médio', 'Uma colega, figurante, aparece numa chamada de vídeo e escreve 20 e −5, com uma seta para 7,5%.', 'Debinha ergue a sobrancelha', 'cesta', 'engano comum', 'blocos-grupos', 'aparecer'),
+            ESCUTA('A cesta subiu sete e meio por cento?', 'médio', 'A conta da colega parada ao lado da cesta.', 3, 'participação: prever', 'blocos-grupos'),
+            L('Passe cada mudança para reais', 'comparação', 'O bloco do transporte ganha 40; o da alimentação perde 30; a cesta passa de 800 a 810.', 'Helena `apontar-d` para os blocos', 'cesta', 'modelar', 'blocos-grupos', 'barra em escala fixa', pose='apontar-d'),
+            L('Isso é uma média ponderada', 'comparação', 'Uma balança: o transporte num prato pequeno, um quarto; a alimentação num prato grande, três quartos; o ponteiro para em 1,25%.', 'Helena `pensar`', 'blocos', 'nomear a ideia', 'balanca-pesos', 'comparar lado a lado', pose='pensar'),
+            L('um índice de preços como o IPCA', 'detalhe', 'Um mapa simples com várias cidades e cestinhas, cada uma com pesos diferentes; nenhum número do índice.', 'Helena `apresentar`', 'balança', 'o índice', 'mapa-ipca', 'aparecer', pose='apresentar'),
+            L('Agora uma cesta fixa de quinhentos reais', 'comparação', 'Fusão para a cesta do caso: 60% alimentação e 40% transporte, sem reais escritos; setas +10% e −5% fora dos blocos.', 'Helena sai do quadro; câmera parada', 'cesta', 'nova situação', 'cesta-caso', 'barra em escala fixa'),
+            ESCUTA('a cesta sobe mais de três por cento?', 'comparação', 'A cesta parada com as setas fora dos blocos e uma marca tracejada em 3%.', 4, 'passar a vez', 'cesta-caso'),
+        ],
+        termina='A cesta de 500 com 60% e 40% marcados, as setas de +10% e −5% fora dos blocos e a marca tracejada em 3%, sem reais calculados.',
+    ),
+    },
+),
+7: dict(
+    objetivo='Ligar Selic, taxa DI e IPCA ao que cada um mede, distinguir ponto percentual de variação relativa e separar crescimento nominal e real do PIB.',
+    bncc='EM13MAT104 · EM13CHS402 em parte · EM13MAT101',
+    faca='Como no vídeo: prever se a alta relativa passa de 10%, separar as três medidas, calcular a redução relativa da volta e justificar a diferença. Agora outro caso: prever o volume real, deflacionar os fatores, calcular o PIB por pessoa com outra população e justificar o limite da média.',
+    clipes={
+    K + 'a07-p01': dict(
+        elenco=['helena', 'dede-visionario', 'zappy'], cenario='sala-manchete',
+        objetos=['celular-manchete', 'mesa-copom', 'ponteiro-selic', 'cartao-di', 'cartao-ipca', 'escala-taxas', 'boletim-tres-linhas'],
+        linhas=[
+            L('Dedé abriu o celular e deu de cara com a manchete', 'conjunto', 'Sala de Dedé: no celular desenhado, a manchete fictícia sobre o Copom, sem logotipo; o grupo da família vibra ao lado. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'sala', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('quem define a meta dela é o Copom, um comitê do Banco Central', 'médio', 'Uma mesa de reunião de figurantes de terno e blazer gira um ponteiro grande, a Selic, que puxa ponteiros menores ao fundo.', 'Helena `apontar-d` para o ponteiro', 'celular', 'nomear a ideia', 'ponteiro-selic', 'trajeto', pose='apontar-d'),
+            L('a taxa DI, ligada ao CDI', 'comparação', 'Dois cartões aparecem em linhas próprias: taxa DI com dois bancos trocando dinheiro de um dia; IPCA com uma cestinha de compras.', 'Helena `contar-dedos`, dois', 'ponteiro', 'separar as medidas', 'cartao-di', 'comparar lado a lado', pose='contar-dedos'),
+            ZAPPY('De quatro para cinco, subiu um por cento, simples assim.', 'médio', 'Numa escala de taxas, uma seta vai de 4 a 5; o Zappy escreve 1% ao lado dela.', 'Zappy fala, seguro; Helena `pensar`, de boca parada', 'cartões', 'engano comum do Zappy', 'escala-taxas', 'aparecer'),
+            ESCUTA('Qual leitura está certa?', 'médio', 'A seta de 4 a 5 parada com o 1% do Zappy; o Zappy se afasta.', 3, 'participação: prever', 'escala-taxas'),
+            L('A distância entre os dois números é de um ponto percentual', 'comparação', 'O 1% vira 1 p.p. sobre a seta; ao lado, um colchete compara a distância com o 4 de antes e mostra 25%.', 'Helena `apontar-e` para o colchete', 'escala', 'duas unidades', 'escala-taxas', 'comparar lado a lado', pose='apontar-e'),
+            L('Agora um boletim de exemplo', 'comparação', 'Fusão para um boletim de três linhas: meta da Selic de 10 para 12, taxa DI 11 e IPCA 5; nenhuma ligação nem diferença escrita.', 'Helena sai do quadro; câmera parada', 'boletim', 'nova situação', 'boletim-tres-linhas', 'aparecer'),
+            ESCUTA('em termos relativos, a meta cresceu mais de dez por cento?', 'comparação', 'O boletim parado, com a linha da meta pulsando e um espaço vazio ao lado.', 4, 'passar a vez', 'boletim-tres-linhas'),
+        ],
+        termina='O boletim com a meta de 10 para 12, a taxa DI 11 e o IPCA 5, sem ligação e sem diferença calculada.',
+    ),
+    K + 'a07-p02': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='mapa-cidade',
+        objetos=['jornal-cidade', 'cesta-producao', 'regua-fatores', 'cidades-mesma-media', 'painel-regiao'],
+        linhas=[
+            L('Uma cidade vizinha publicou', 'conjunto', 'Mapa desenhado da cidade vizinha; um jornal fictício mostra +21% sobre a produção, e uma faixa da prefeitura comemora. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha lê o jornal no celular, expressão `duvida`', 'mapa', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            ESCUTA('Isso é verdade?', 'médio', 'O jornal parado com o +21% em destaque.', 3, 'participação: prever', 'jornal-cidade'),
+            L('soma em reais o valor dos bens e serviços finais', 'comparação', 'Uma cesta da produção com pão, conserto e consulta; o trigo dentro do pão aparece apagado, para não contar duas vezes.', 'Helena `apontar-d` para a cesta', 'mapa', 'nomear a ideia', 'cesta-producao', 'aparecer', pose='apontar-d'),
+            L('Para separar as duas coisas, use fatores', 'comparação', 'Régua dos fatores: 1,21 em cima, 1,1 dos preços no meio, e a divisão dá 1,1 do volume, embaixo.', 'Helena `contar-dedos`, dois fatores', 'cesta', 'modelar', 'regua-fatores', 'separar e juntar', pose='contar-dedos'),
+            L('o PIB por habitante, que é uma média', 'comparação', 'Duas cidadezinhas com a mesma média: numa, casas iguais; noutra, uma casa enorme e várias pequenas.', 'Helena `pensar`', 'régua', 'limite da média', 'cidades-mesma-media', 'comparar lado a lado', pose='pensar'),
+            L('Agora uma região que produziu seiscentos milhões de reais', 'comparação', 'Fusão para o painel da região: 600 milhões, 30 mil habitantes, +20% nominal e +20% nos preços; a régua dos fatores fica vazia.', 'Helena sai do quadro; câmera parada', 'painel', 'nova situação', 'painel-regiao', 'aparecer'),
+            ESCUTA('o volume real produzido cresceu, caiu ou ficou igual?', 'comparação', 'O painel parado com a régua vazia pulsando de leve.', 4, 'passar a vez', 'painel-regiao'),
+        ],
+        termina='O painel da região com 600 milhões, 30 mil habitantes e as duas altas de 20%, com a régua dos fatores vazia.',
+    ),
+    },
+),
+8: dict(
+    objetivo='Separar no extrato o dinheiro da pessoa do resultado da aplicação, calcular a taxa líquida e distinguir riscos de crédito, mercado e liquidez pela data e pela condição de cada opção.',
+    bncc='EM13MAT203',
+    faca='Como no vídeo: prever se o aumento passa de 10%, registrar os fluxos efetivos, recalcular a taxa líquida com custos maiores e justificar por que a alta do saldo não é retorno. Agora outro caso: prever a opção que chega a tempo, ligar cada evento ao risco, calcular a queda máxima de C e escolher o limite da conclusão.',
+    clipes={
+    K + 'a08-p01': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='quarto-debinha-extrato',
+        objetos=['extrato-debinha', 'painel-dois-grupos', 'divisao-taxa', 'nuvem-previsao', 'extrato-caso'],
+        linhas=[
+            L('Debinha guarda o que sobra do estágio para a faculdade', 'conjunto', 'Quarto de Debinha: o extrato desenhado ao lado do notebook, com um porquinho de faculdade, uma capelo, na estante. Helena entra pela direita.', 'Helena `apresentar`; Debinha, expressão `atencao`', 'quarto', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('A aplicação rendeu duzentos e vinte e seis!', 'médio', 'O saldo do extrato pula de 2.000 para 2.226, e Debinha fala, comemorando com o punho fechado, curto.', 'Debinha fala, `comemorar` curto', 'extrato', 'humor da situação', 'extrato-debinha', 'troca de estado', voz='debinha-visionario', tom='[excited]'),
+            ESCUTA('Quanto disso a aplicação rendeu de verdade?', 'médio', 'O extrato parado com a alta de 226 em destaque.', 3, 'participação: prever', 'extrato-debinha'),
+            L('separe o extrato em dois grupos', 'comparação', 'Painel de duas colunas: à esquerda, o que Debinha fez, aporte 300 e saque 100; à direita, o que a aplicação fez, rendimento 30 e custos 4.', 'Helena `apontar-d` para a coluna da direita', 'extrato', 'modelar', 'painel-dois-grupos', 'separar e juntar', pose='apontar-d'),
+            L('divida o ganho líquido pelo dinheiro que estava rendendo', 'comparação', 'Na coluna da direita, 26 sobre 2.000, e a taxa 1,3% aparece embaixo; a coluna da esquerda fica apagada.', 'Helena `contar-dedos`, dois', 'coluna da esquerda', 'a base certa', 'divisao-taxa', 'aparecer', pose='contar-dedos'),
+            L('previsão ainda não é dinheiro', 'detalhe', 'Uma nuvem com a previsão do mês que vem fica fora das duas colunas.', 'Helena `pensar`', 'painel', 'o que fica fora', 'nuvem-previsao', 'mover', pose='pensar'),
+            L('Agora um extrato que começa em setecentos reais', 'comparação', 'Fusão para o extrato do caso: 700, rendimento 42, custos 7, aporte 130, saque 65 e uma linha de previsão; as duas colunas vazias.', 'Helena sai do quadro; câmera parada', 'extrato', 'nova situação', 'extrato-caso', 'aparecer'),
+            ESCUTA('o aumento do saldo passa de dez por cento do valor inicial?', 'comparação', 'O extrato parado, as colunas vazias e uma marca tracejada em 10% de 700.', 4, 'passar a vez', 'extrato-caso'),
+        ],
+        termina='O extrato de 700 com as cinco linhas e as duas colunas vazias, a marca tracejada em 10% e nenhuma linha separada.',
+    ),
+    K + 'a08-p02': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='calendario-matricula',
+        objetos=['boleto-matricula', 'cofre-cdb', 'cofre-titulo', 'cofre-debenture', 'calendario-dias', 'tres-riscos', 'calendario-caso'],
+        linhas=[
+            L('Debinha precisa pagar a matrícula da faculdade, mil reais, no dia cinco', 'conjunto', 'Mesa de Debinha: o boleto da matrícula, 1.000, preso no dia 5 do calendário; três cofres desenhados ao lado. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha, expressão `atencao`', 'mesa', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Um CDB que paga mais, mas só libera no dia dez', 'comparação', 'Os três cofres ganham etiquetas: CDB com o dia 10, título com uma seta de preço que sobe e desce, debênture com o dia 3 e o nome de uma empresa de exemplo.', 'câmera parada', 'calendário', 'mostrar as opções', 'calendario-dias', 'comparar lado a lado'),
+            ESCUTA('Qual desses lugares garante a matrícula?', 'médio', 'Os três cofres parados ao lado do dia 5.', 3, 'participação: prever', 'calendario-dias'),
+            L('é risco de liquidez', 'comparação', 'O cofre do CDB fica do lado de lá do dia 5, com um relógio; ganha o rótulo liquidez.', 'Helena `contar-dedos`, um', 'cofres', 'nomear a ideia', 'tres-riscos', 'troca de estado', pose='contar-dedos'),
+            L('é risco de mercado', 'comparação', 'A seta de preço do título desce de 1.050; ganha o rótulo mercado.', 'Helena `contar-dedos`, dois', 'cofres', 'nomear a ideia', 'tres-riscos', 'troca de estado', pose='contar-dedos'),
+            L('é risco de crédito', 'comparação', 'O cofre da debênture ganha um ponto de interrogação sobre a empresa; rótulo crédito.', 'Helena `contar-dedos`, três', 'cofres', 'nomear a ideia', 'tres-riscos', 'troca de estado', pose='contar-dedos'),
+            L('a primeira pergunta é quando o dinheiro fica disponível', 'detalhe', 'O calendário em destaque, com o dia 5 contornado.', 'Helena `pensar`', 'rótulos', 'regra para guardar', 'calendario-dias', 'contorno progressivo', pose='pensar'),
+            L('Agora uma conta de setecentos e vinte reais que vence no dia doze', 'comparação', 'Fusão para o calendário do caso: o boleto de 720 no dia 12; A com 735 no dia 11, B com 770 no dia 15, C com 750 hoje e a seta de preço; três eventos soltos abaixo, sem ligação.', 'Helena sai do quadro; câmera parada', 'calendário', 'nova situação', 'calendario-caso', 'aparecer'),
+            ESCUTA('qual opção garante o valor a tempo, sem vender nada antes?', 'comparação', 'O calendário parado com as três opções e os eventos soltos.', 4, 'passar a vez', 'calendario-caso'),
+        ],
+        termina='O calendário do caso com o boleto no dia 12, as opções A, B e C nas suas datas e os três eventos soltos, sem ligação.',
+    ),
+    },
+),
+9: dict(
+    objetivo='Reconhecer as regras prefixada, pós-fixada e híbrida, combinar inflação e taxa real multiplicando fatores e calcular uma porcentagem do CDI como porcentagem de uma taxa.',
+    bncc='EM13MAT304 · EM13MAT104',
+    faca='Como no vídeo: prever se C passa A, associar cada contrato à sua regra, recalcular C com outra inflação e justificar a troca de posição. Agora outro caso: prever quem lidera, comparar as regras no mesmo período, achar o CDI do empate e escolher o limite da comparação.',
+    clipes={
+    K + 'a09-p01': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='simulador-renda-fixa',
+        objetos=['tela-simulador', 'cadeado', 'ponteiro', 'cadeado-ponteiro', 'regua-fatores', 'cartoes-contratos'],
+        linhas=[
+            L('Com o primeiro dinheiro guardado do estágio', 'conjunto', 'Debinha diante da tela desenhada do simulador, sem marca, com a expressão renda fixa no topo. Helena entra pela direita.', 'Helena `apresentar`; Debinha, expressão `curiosa`', 'simulador', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Renda fixa, então já sei quanto vou ter daqui a um ano.', 'médio', 'Debinha fala, apontando a expressão renda fixa no topo da tela.', 'Debinha fala, confiante', 'tela', 'a aposta dela', 'debinha-visionario', 'troca de estado', voz='debinha-visionario', tom='[confident, clear, unhurried voice]'),
+            L('o que fica combinado na contratação é a regra do rendimento', 'médio', 'A palavra fixa se desloca do valor final para um cartão de regra.', 'Helena `apontar-d` para o cartão', 'tela', 'nomear a ideia', 'tela-simulador', 'mover', pose='apontar-d'),
+            L('Há três tipos de regra', 'comparação', 'Uma legenda de exemplo aparece, item por item: cadeado (taxa travada), ponteiro (referência que muda) e cadeado com ponteiro (as duas coisas).', 'Helena `contar-dedos`, três', 'tela', 'legenda', 'cadeado-ponteiro', 'aparecer', pose='contar-dedos'),
+            L('os dois pedaços não se somam: se multiplicam', 'comparação', 'Régua dos fatores: 1,03 da inflação e 1,07 da taxa travada; a soma 10% aparece riscada e o produto 1,1021 aparece ao lado.', 'Helena `pensar`', 'legenda', 'modelar', 'regua-fatores', 'separar e juntar', pose='pensar'),
+            ESCUTA('Por que o resultado passa um pouco de dez?', 'comparação', 'A régua parada com o produto em destaque.', 3, 'participação: explicar', 'regua-fatores'),
+            L('Porque os sete por cento também incidem sobre a correção da inflação', 'detalhe', 'Um pedacinho da barra de juros cresce sobre o trecho da correção.', 'Helena `apresentar`', 'régua', 'o porquê', 'regua-fatores', 'barra em escala fixa', pose='apresentar'),
+            L('Agora três contratos para um ano', 'comparação', 'Fusão para três cartões, A, B e C, com os dados do caso; a legenda fica ao lado e nenhum cartão recebe símbolo.', 'Helena sai do quadro; câmera parada', 'cartões', 'nova situação', 'cartoes-contratos', 'aparecer'),
+            ESCUTA('ao combinar os fatores, C passa A?', 'comparação', 'Os três cartões parados, sem símbolo, e a régua vazia.', 4, 'passar a vez', 'cartoes-contratos'),
+        ],
+        termina='Os cartões A, B e C com os dados do caso, sem símbolo de regra, a legenda ao lado e a régua dos fatores vazia.',
+    ),
+    K + 'a09-p02': dict(
+        elenco=['helena', 'dede-visionario', 'zappy'], cenario='anuncio-cdi',
+        objetos=['anuncio-celular', 'escala-taxas', 'barra-cdi', 'barra-prefixado', 'cartoes-xy'],
+        linhas=[
+            L('Dedé recebeu no celular um anúncio piscando', 'conjunto', 'Dedé no ônibus; no celular desenhado, um anúncio sem marca pisca: 110% do CDI. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'ônibus', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            ZAPPY('Cento e dez por cento do CDI, o dinheiro vai mais que dobrar!', 'médio', 'O Zappy desenha uma pilha de moedas que dobra de tamanho ao lado do anúncio.', 'Zappy fala, animado; Helena `pensar`, de boca parada', 'anúncio', 'engano comum do Zappy', 'anuncio-celular', 'troca de estado'),
+            ESCUTA('Quanto esse anúncio paga de verdade?', 'médio', 'A pilha dobrada some; o anúncio fica parado. O Zappy se afasta.', 3, 'participação: prever', 'anuncio-celular'),
+            L('A porcentagem do anúncio vale sobre essa taxa, e não sobre o dinheiro', 'comparação', 'Na escala de taxas, a barra do CDI, 8, ganha um pedaço de um décimo e vai a 8,8.', 'Helena `apontar-d` para a barra', 'anúncio', 'nomear a ideia', 'barra-cdi', 'barra em escala fixa', pose='apontar-d'),
+            L('os dois precisam estar na mesma unidade e no mesmo período', 'comparação', 'Ao lado, a barra do prefixado, 9, na mesma escala; as duas com o rótulo ao ano.', 'Helena `contar-dedos`, dois', 'escala', 'comparar', 'barra-prefixado', 'comparar lado a lado', pose='contar-dedos'),
+            L('se o CDI mudar, a comparação pode mudar', 'detalhe', 'A barra do CDI balança devagar; a do prefixado fica parada.', 'Helena `pensar`', 'barra do prefixado', 'o limite', 'barra-cdi', 'troca de estado', pose='pensar'),
+            L('Agora dois contratos para o mesmo período', 'comparação', 'Fusão para os cartões X, 120% do CDI, e Y, 12% fixos, com o CDI de 9% numa etiqueta; as barras ficam vazias.', 'Helena sai do quadro; câmera parada', 'cartões', 'nova situação', 'cartoes-xy', 'aparecer'),
+            ESCUTA('quem fica na frente?', 'comparação', 'Os cartões X e Y parados, as barras vazias.', 4, 'passar a vez', 'cartoes-xy'),
+        ],
+        termina='Os cartões X e Y com a etiqueta do CDI de 9% e as barras vazias, sem nenhuma taxa calculada.',
+    ),
+    },
+),
+10: dict(
+    objetivo='Reconhecer a regra da poupança e o aniversário de cada depósito e comparar planos de parcelas mensais pela duração, pelo valor e pela data.',
+    bncc='EM13MAT203 · EM13MAT507 em parte',
+    faca='Como no vídeo: prever se os dois depósitos já renderam, separar os dois ciclos, somar os dois primeiros créditos e justificar o extrato. Agora outro caso: prever a maior soma, converter anos em meses e somar, achar a parcela que iguala as somas e escolher a ressalva da comparação.',
+    clipes={
+    K + 'a10-p01': dict(
+        elenco=['helena', 'dede-visionario'], cenario='agencia-poupanca',
+        objetos=['cofre-poupar', 'caderneta', 'faixas-regra', 'calendario-aniversario', 'extrato-abril', 'calendario-caso'],
+        linhas=[
+            L('Poupar é uma ação', 'conjunto', 'Dois cartões lado a lado: um cofrinho, um envelope e uma conta (poupar); a caderneta de poupança (produto). Helena entra pela esquerda.', 'Helena `apresentar`', 'agência', 'nomear a ideia', 'cofre-poupar', 'comparar lado a lado', pose='apresentar'),
+            L('Dedé recebeu a primeira parcela do décimo terceiro', 'médio', 'Dedé, de crachá de aprendiz, na agência com o envelope do décimo terceiro.', 'Dedé, expressão `curiosa`', 'cartões', 'situar', 'caderneta', 'aparecer'),
+            L('A regra tem duas partes', 'comparação', 'Duas faixas da regra: acima de 8,5% ao ano, meio por cento ao mês; nesse nível ou abaixo, 70% da Selic no mês. A TR aparece nas duas, igual a zero nesta aula.', 'Helena `contar-dedos`, duas', 'Dedé', 'regra', 'faixas-regra', 'comparar lado a lado', pose='contar-dedos'),
+            L('cada depósito tem a sua data de aniversário', 'comparação', 'Calendário de março e abril: o depósito de 800 em 20 de março e uma seta até 20 de abril, onde aparecem 4 reais.', 'Helena `apontar-d` para 20 de abril', 'faixas', 'modelar', 'calendario-aniversario', 'trajeto', pose='apontar-d'),
+            ESCUTA('Se ele consultar o extrato em quinze de abril, quanto de rendimento aparece?', 'comparação', 'O calendário parado com 15 de abril contornado e a seta ainda a meio caminho.', 3, 'participação: prever', 'calendario-aniversario'),
+            L('Nada ainda, porque o ciclo não terminou', 'detalhe', 'O extrato de 15 de abril sem nenhuma linha de rendimento; a seta segue até o dia 20.', 'Helena `pensar`', 'calendário', 'o porquê', 'extrato-abril', 'troca de estado', pose='pensar'),
+            L('Agora dois depósitos de uma pessoa', 'comparação', 'Fusão para o calendário de maio e junho: 600 em 5 de maio e 400 em 15 de maio; a data da consulta, 10 de junho, marcada; nenhuma seta de aniversário.', 'Helena sai do quadro; câmera parada', 'calendário', 'nova situação', 'calendario-caso', 'aparecer'),
+            ESCUTA('nessa data, os dois depósitos já receberam rendimento?', 'comparação', 'O calendário parado com os dois depósitos e 10 de junho contornado.', 4, 'passar a vez', 'calendario-caso'),
+        ],
+        termina='O calendário de maio e junho com os depósitos de 600 e 400 e o dia 10 de junho contornado, sem seta de aniversário nem rendimento.',
+    ),
+    K + 'a10-p02': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='rua-governo',
+        objetos=['predio-governo', 'seta-emprestimo', 'tres-titulos', 'preco-do-dia', 'linhas-parcelas', 'linhas-caso'],
+        linhas=[
+            L('Quem paga um título público?', 'conjunto', 'Rua com a escola, o hospital e a estrada; o prédio do governo, sem bandeira nem brasão, ao fundo. Helena entra pela direita.', 'Helena `apresentar`', 'rua', 'situar', 'predio-governo', 'aparecer', pose='apresentar'),
+            L('ele pega emprestado vendendo títulos', 'médio', 'Debinha, com o celular, manda uma seta de dinheiro até o prédio, passando por uma corretora pequena no meio do caminho; o prédio devolve um título.', 'Helena `apontar-d` para a seta', 'rua', 'trajeto do dinheiro', 'seta-emprestimo', 'trajeto', pose='apontar-d'),
+            L('quem vende antes do vencimento recebe o preço do dia', 'detalhe', 'Uma etiqueta de preço sobe e desce sobre o título.', 'Helena `pensar`', 'seta', 'o limite', 'preco-do-dia', 'troca de estado', pose='pensar'),
+            L('Aí aparece uma armadilha de comparação', 'comparação', 'Duas linhas do tempo na mesma escala: uma curta, com 36 marquinhas de 400; outra longa, com 180 marquinhas de 100; as somas 14.400 e 18.000 no fim de cada uma.', 'Helena `contar-dedos`, dois planos', 'rua', 'modelar', 'linhas-parcelas', 'comparar lado a lado', pose='contar-dedos'),
+            ESCUTA('O segundo vale mais?', 'comparação', 'As duas linhas paradas com as somas.', 3, 'participação: prever', 'linhas-parcelas'),
+            L('uma parcela distante vale menos hoje do que uma parcela próxima', 'detalhe', 'As últimas marquinhas da linha longa ficam mais claras, como se estivessem longe.', 'Helena `apresentar`', 'linhas', 'o porquê', 'linhas-parcelas', 'troca de estado', pose='apresentar'),
+            L('Agora uma simulação em reais de hoje', 'comparação', 'Fusão para duas linhas novas: Educa mais com 600 por mês por 5 anos e Renda mais com 180 por mês por 20 anos; as linhas sem marquinhas e sem soma.', 'Helena sai do quadro; câmera parada', 'linhas', 'nova situação', 'linhas-caso', 'aparecer'),
+            ESCUTA('qual dos dois tem a maior soma de parcelas?', 'comparação', 'As duas linhas paradas, sem marquinhas.', 4, 'passar a vez', 'linhas-caso'),
+        ],
+        termina='As linhas do Educa mais e do Renda mais com o valor mensal e o prazo em anos, sem marquinhas e sem soma.',
+    ),
+    },
+),
+11: dict(
+    objetivo='Seguir o dinheiro até o emissor, calcular a exposição a um emissor e aplicar o limite do FGC por titular e por conglomerado.',
+    bncc='EM13MAT203',
+    faca='Como no vídeo: prever se a posição na empresa supera a do banco, ligar cada dívida ao emissor, calcular a participação da empresa depois da troca e justificar o efeito no risco. Agora outro caso: prever se tudo fica dentro dos limites, aplicar o limite a cada grupo, calcular o excedente com um grupo só e escolher o dado que mudou a cobertura.',
+    clipes={
+    K + 'a11-p01': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='corretora-tela',
+        objetos=['tela-corretora', 'cartoes-papeis', 'setas-emissores', 'fatia-pizza', 'barra-carteira', 'cartoes-caso'],
+        linhas=[
+            L('Debinha abriu a conta numa corretora pela primeira vez', 'conjunto', 'Tela desenhada da corretora, sem marca real: quatro cartões, CDB, Tesouro, debênture e ação, todos com o mesmo logotipo inventado. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha, expressão `duvida`', 'tela', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Aposto que é tudo dinheiro emprestado para a corretora.', 'médio', 'Debinha fala, apontando o logotipo repetido nos quatro cartões.', 'Debinha fala, confiante', 'cartões', 'a aposta dela', 'debinha-visionario', 'troca de estado', voz='debinha-visionario', tom='[confident, clear, unhurried voice]'),
+            ESCUTA('Então é a corretora que fica com o dinheiro?', 'médio', 'Os quatro cartões parados com o logotipo da corretora.', 3, 'participação: prever', 'cartoes-papeis'),
+            L('A corretora é a vitrine, o distribuidor', 'comparação', 'O logotipo vira uma moldura de vitrine; de cada cartão sai uma seta que atravessa a vitrine.', 'Helena `apontar-d` para as setas', 'cartões', 'nomear a ideia', 'setas-emissores', 'trajeto', pose='apontar-d'),
+            L('O título do Tesouro é uma dívida do governo federal', 'comparação', 'As setas chegam aos emissores: a do Tesouro a um prédio de governo; a da debênture a uma fábrica, com o rótulo credor.', 'Helena `contar-dedos`, dois', 'vitrine', 'seguir a seta', 'setas-emissores', 'trajeto', pose='contar-dedos'),
+            L('quem compra vira sócio e divide o resultado', 'detalhe', 'A seta da ação chega à mesma fábrica, mas entra numa fatia de pizza da empresa, com o rótulo sócio.', 'Helena `pensar`', 'outras setas', 'credor e sócio', 'fatia-pizza', 'troca de estado', pose='pensar'),
+            L('Essa fatia é a exposição ao emissor', 'comparação', 'Barra da carteira de Debinha, 2.000: o trecho de 500 da empresa se destaca e ganha um quarto.', 'Helena `apresentar`', 'setas', 'exposição', 'barra-carteira', 'barra em escala fixa', pose='apresentar'),
+            L('Agora uma simulação com mil reais', 'comparação', 'Fusão para três cartões, CDB 400, RDC 300 e debênture 300, na vitrine; três emissores ao fundo (banco, cooperativa, empresa), sem setas.', 'Helena sai do quadro; câmera parada', 'cartões', 'nova situação', 'cartoes-caso', 'aparecer'),
+            ESCUTA('a posição na empresa é maior que a posição no banco?', 'comparação', 'Os cartões e os emissores parados, sem setas.', 4, 'passar a vez', 'cartoes-caso'),
+        ],
+        termina='Os cartões do CDB, do RDC e da debênture na vitrine e os três emissores ao fundo, sem nenhuma seta ligando um ao outro.',
+    ),
+    K + 'a11-p02': dict(
+        elenco=['helena', 'debinha-visionario'], cenario='painel-escudo',
+        objetos=['escudo-regua', 'fora-do-escudo', 'teto-total', 'bancos-lume-sereno', 'barra-grupo', 'tabela-grupos'],
+        linhas=[
+            L('Debinha decidiu guardar o dinheiro da faculdade em CDBs', 'conjunto', 'Painel do escudo: Debinha diante de um escudo com uma régua na borda, o FGC. Helena entra pela direita.', 'Helena `apresentar`; Debinha, expressão `atencao`', 'painel', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('até um limite: duzentos e cinquenta mil reais por pessoa em cada instituição ou conglomerado', 'comparação', 'A régua do escudo marca 250 mil; embaixo dele, poupança, CDB e RDB.', 'Helena `apontar-d` para a régua', 'escudo', 'nomear a ideia', 'escudo-regua', 'aparecer', pose='apontar-d'),
+            L('Ações, debêntures, cotas de fundos e títulos do Tesouro ficam fora', 'detalhe', 'Quatro cartões ficam do lado de fora do escudo.', 'Helena `contar-dedos`, quatro', 'régua', 'o que fica fora', 'fora-do-escudo', 'mover', pose='contar-dedos'),
+            L('E há um teto total por pessoa', 'detalhe', 'Uma etiqueta separada, 1 milhão a cada 4 anos, presa acima do escudo, sem tocar a régua.', 'Helena `pensar`', 'escudo', 'regra separada', 'teto-total', 'aparecer', pose='pensar'),
+            L('Imagine os bancos Lume e Sereno, do mesmo conglomerado', 'comparação', 'Dois aplicativos desenhados, Lume com 220 mil e Sereno com 60 mil, ligados por um laço do mesmo grupo.', 'Debinha olha os dois celulares', 'escudo', 'modelar', 'bancos-lume-sereno', 'comparar lado a lado'),
+            ESCUTA('Dois aplicativos, dois limites?', 'comparação', 'Os dois aplicativos parados com o laço.', 3, 'participação: prever', 'bancos-lume-sereno'),
+            L('o limite vale uma vez só', 'comparação', 'Os dois valores formam uma barra do grupo, 280 mil; a régua de 250 mil corta a barra e o pedaço de 30 mil fica fora.', 'Helena `apontar-d` para o pedaço', 'aplicativos', 'o porquê', 'barra-grupo', 'barra em escala fixa', pose='apontar-d'),
+            L('Agora um titular com valores já com juros, em milhares de reais', 'comparação', 'Fusão para uma tabela de dois grupos: A com CDB 180 e RDB 110; B com CDB 210; a régua de 250 ao lado; nenhuma soma.', 'Helena sai do quadro; câmera parada', 'tabela', 'nova situação', 'tabela-grupos', 'aparecer'),
+            ESCUTA('todo o valor fica dentro dos limites?', 'comparação', 'A tabela parada, a régua ao lado e as linhas de total vazias.', 4, 'passar a vez', 'tabela-grupos'),
+        ],
+        termina='A tabela dos grupos A e B com os três valores, a régua de 250 ao lado e as linhas de total vazias.',
+    ),
+    },
+),
+12: dict(
+    objetivo='Calcular o resultado de uma ação só com o dinheiro que passou de mão, distinguir bolsa e índice e calcular a variação de uma carteira pelos pesos.',
+    bncc='EM13MAT104 · EM13MAT101',
+    faca='Como no vídeo: prever o sinal do resultado, reconstruir só o dinheiro que entrou e saiu, recalcular o retorno com outra venda e escolher a interpretação prudente. Agora outro caso: prever se a carteira sobe, ligar cada instrumento à sua função, recalcular com outros pesos e explicar como o índice sobe com quedas.',
+    clipes={
+    K + 'a12-p01': dict(
+        elenco=['helena', 'dede-visionario', 'zappy'], cenario='sala-aula-simulacao',
+        objetos=['credor-socio', 'painel-simulacao', 'linha-cotacao', 'caixa-operacao', 'extrato-caso'],
+        linhas=[
+            L('Comprar uma ação é virar sócio de um pedaço de uma empresa', 'conjunto', 'Dois cartões lado a lado: sócio, com uma fatia de pizza e um ponto de interrogação nos dividendos; credor, com um contrato e uma data de pagamento. Helena entra pela esquerda.', 'Helena `apresentar`', 'sala', 'nomear a ideia', 'credor-socio', 'comparar lado a lado', pose='apresentar'),
+            L('Na simulação da aula de matemática', 'conjunto', 'Sala de aula: o grupo de Dedé diante do painel da simulação; a linha da cotação parte de 200.', 'Dedé, expressão `curiosa`', 'cartões', 'situar', 'painel-simulacao', 'aparecer'),
+            ZAPPY('A cotação bateu duzentos e sessenta, a gente ganhou sessenta!', 'médio', 'A linha sobe até 260; o Zappy solta confetes desenhados no pico.', 'Zappy fala, comemorando; Helena `pensar`, de boca parada', 'painel', 'engano comum do Zappy', 'linha-cotacao', 'contorno progressivo'),
+            ESCUTA('Ganhou?', 'médio', 'Os confetes param no ar; o pico da linha fica em destaque.', 3, 'participação: prever', 'linha-cotacao'),
+            L('cotação sem venda é só um preço na tela', 'comparação', 'O pico de 260 fica tracejado, fora do caixa; a linha segue até a venda, 236.', 'Helena `apontar-d` para o pico', 'linha', 'nomear a ideia', 'linha-cotacao', 'troca de estado', pose='apontar-d'),
+            L('O resultado conta só o dinheiro que passou de mão', 'comparação', 'Caixa da operação em duas colunas: saíram 200 e 4; voltaram 236 e 6; o resultado 38 aparece embaixo.', 'Helena `contar-dedos`, quatro linhas', 'pico', 'modelar', 'caixa-operacao', 'separar e juntar', pose='contar-dedos'),
+            L('o retorno foi de dezenove por cento', 'detalhe', 'O resultado 38 sobre 200, e 19% ao lado.', 'Helena `pensar`', 'caixa', 'retorno', 'caixa-operacao', 'aparecer', pose='pensar'),
+            L('Agora outra operação', 'comparação', 'Fusão para o extrato do caso: compra 500, máxima 540, venda 475, custos 5 e dividendos 45; a linha do resultado fica vazia.', 'Helena sai do quadro; câmera parada', 'extrato', 'nova situação', 'extrato-caso', 'aparecer'),
+            ESCUTA('depois dos custos, o resultado é negativo, nulo ou positivo?', 'comparação', 'O extrato parado com a linha do resultado vazia e três sinais, menos, zero e mais, apagados ao lado.', 4, 'passar a vez', 'extrato-caso'),
+        ],
+        termina='O extrato do caso com as cinco linhas, a máxima ainda entre elas, e a linha do resultado vazia, sem sinal escolhido.',
+    ),
+    K + 'a12-p02': dict(
+        elenco=['helena', 'dede-visionario'], cenario='bolsa-placar',
+        objetos=['mercado-bolsa', 'placar-indice', 'carteira-xy', 'fichas-fundos', 'carteira-caso'],
+        linhas=[
+            L('Onde as ações são compradas e vendidas?', 'conjunto', 'Um mercado de bancas que vira um painel desenhado de ofertas de compra e de venda, sem marca real. Helena entra pela direita.', 'Helena `apresentar`', 'painel', 'situar', 'mercado-bolsa', 'troca de estado', pose='apresentar'),
+            L('é um índice, um número que resume o desempenho de uma carteira teórica de ações', 'médio', 'Um placar de campeonato sobe acima do painel, com o nome índice e um número genérico.', 'Helena `apontar-d` para o placar', 'painel', 'nomear a ideia', 'placar-indice', 'aparecer', pose='apontar-d'),
+            L('Imagine uma carteira de mil reais', 'comparação', 'Barra da carteira, 1.000: 600 em X, com seta +5%; 400 em Y, com seta −10%.', 'Dedé, expressão `atencao`', 'placar', 'modelar', 'carteira-xy', 'barra em escala fixa'),
+            ESCUTA('A carteira sobe ou cai?', 'comparação', 'A barra parada com as duas setas.', 3, 'participação: prever', 'carteira-xy'),
+            L('Passe para reais', 'comparação', 'X ganha 30, Y perde 40; a barra termina 10 menor.', 'Helena `contar-dedos`, dois', 'setas', 'o porquê', 'carteira-xy', 'separar e juntar', pose='contar-dedos'),
+            L('Na bolsa também há fundos e certificados, cada um com uma função', 'comparação', 'Quatro fichas aparecem uma por vez: ETF com um placar, FII com um galpão, Fiagro com uma colheitadeira, BDR com um globo.', 'Helena `apresentar`', 'barra', 'reconhecer a função', 'fichas-fundos', 'aparecer', pose='apresentar'),
+            L('Agora uma carteira de exemplo com setenta por cento na ação A', 'comparação', 'Fusão para a carteira do caso: 70% em A com +10% e 30% em B com −20%; as quatro fichas soltas embaixo, sem ligação; o placar em branco.', 'Helena sai do quadro; câmera parada', 'carteira', 'nova situação', 'carteira-caso', 'aparecer'),
+            ESCUTA('a carteira sobe, cai ou empata?', 'comparação', 'A carteira parada, as fichas soltas e o placar em branco.', 4, 'passar a vez', 'carteira-caso'),
+        ],
+        termina='A carteira de 70% e 30% com as setas de +10% e −20%, as quatro fichas soltas e o placar em branco.',
+    ),
+    },
+),
+13: dict(
+    objetivo='Distinguir saldo bruto, líquido e real, com imposto e custos, e levar valores de datas diferentes a uma data comum antes de comparar.',
+    bncc='EM13MAT304 · EM13MAT104 · EM13MAT508',
+    faca='Como no vídeo: prever se o retorno real passa de 4%, ligar cada número ao que mede, recalcular com outra inflação e explicar por que subtrair não é exato. Agora outro caso: prever qual proposta vale mais hoje, descontar cada pagamento, recalcular com a segunda parcela maior e justificar a data comum.',
+    clipes={
+    K + 'a13-p01': dict(
+        elenco=['helena', 'debinha-visionario', 'zappy'], cenario='quarto-debinha-fone',
+        objetos=['extrato-bruto-liquido', 'fone-vitrine', 'fila-fones', 'regua-fatores', 'extrato-caso'],
+        linhas=[
+            L('Há um ano, Debinha aplicou mil reais do estágio', 'conjunto', 'Quarto de Debinha: o extrato mostra 1.150; do lado, a vitrine do fone. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha, expressão `curiosa`', 'quarto', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Esse é o saldo bruto, antes dos descontos', 'comparação', 'Uma escada de três degraus: bruto 1.150; descontos de 30, com as etiquetas imposto e taxas; líquido 1.120.', 'Helena `apontar-d` para os degraus', 'vitrine', 'bruto e líquido', 'extrato-bruto-liquido', 'separar e juntar', pose='apontar-d'),
+            ESCUTA('Ela consegue comprar mais coisas?', 'médio', 'O fone na vitrine e o saldo líquido parados, lado a lado.', 3, 'participação: prever', 'fone-vitrine'),
+            ZAPPY('Rendeu doze, a inflação foi cinco, então ganhei sete, pronto.', 'médio', 'O Zappy escreve 12 − 5 = 7 num papelzinho ao lado da vitrine.', 'Zappy fala, seguro; Helena `pensar`, de boca parada', 'vitrine', 'engano comum do Zappy', 'fone-vitrine', 'aparecer'),
+            L('Conte em fones', 'comparação', 'Uma fila de fones: há um ano, dez fones de 100; hoje, fones de 105, dez inteiros e dois terços de outro.', 'Helena `contar-dedos`', 'papelzinho', 'modelar', 'fila-fones', 'contar', pose='contar-dedos'),
+            L('Esse é o retorno real', 'comparação', 'Régua dos fatores: 1,12 dividido por 1,05, e 6,6% ao lado; o 7 do papelzinho fica com a etiqueta aproximação.', 'Helena `apresentar`', 'fila', 'nomear a ideia', 'regua-fatores', 'comparar lado a lado', pose='apresentar'),
+            L('Agora oitocentos reais que viram novecentos e quatro brutos em um ano', 'comparação', 'Fusão para o extrato do caso: 800, bruto 904, custos e impostos 24, índice de preços +5,6%; a escada e a régua ficam vazias.', 'Helena sai do quadro; câmera parada', 'extrato', 'nova situação', 'extrato-caso', 'aparecer'),
+            ESCUTA('o retorno real líquido passa de quatro por cento?', 'comparação', 'O extrato parado, a escada e a régua vazias e uma marca tracejada em 4%.', 4, 'passar a vez', 'extrato-caso'),
+        ],
+        termina='O extrato do caso com 800, 904, 24 e a alta de 5,6%, a escada e a régua vazias e a marca tracejada em 4%.',
+    ),
+    K + 'a13-p02': dict(
+        elenco=['helena', 'dede-visionario'], cenario='loja-guitarra-propostas',
+        objetos=['guitarra', 'linha-tempo-dois-anos', 'setas-fator', 'soma-mesma-data', 'linha-tempo-caso'],
+        linhas=[
+            L('Dedé vai vender a guitarra', 'conjunto', 'Loja de instrumentos: Dedé com a guitarra no case; o comprador, figurante, mostra duas propostas num papel. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('setecentos reais hoje, ou seiscentos daqui a um ano e trezentos e sessenta daqui a dois anos', 'comparação', 'Linha do tempo de dois anos: 700 em hoje; 600 em um ano e 360 em dois anos; uma soma 960 aparece rabiscada.', 'câmera parada', 'loja', 'mostrar as propostas', 'linha-tempo-dois-anos', 'aparecer'),
+            L('Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada.', 'comparação', 'Dedé fala, apontando o 960 rabiscado na linha do tempo.', 'Dedé fala, confiante', 'linha', 'a aposta dele', 'dede-visionario', 'troca de estado', voz='dede-visionario', tom='[confident, clear, unhurried voice]'),
+            ESCUTA('Dá para somar valores de datas diferentes e comparar?', 'comparação', 'A linha parada com o 960 rabiscado.', 3, 'participação: prever', 'linha-tempo-dois-anos'),
+            L('escolha uma data comum e leve todos os valores para ela', 'comparação', 'O 960 some; a data hoje ganha um contorno; setas de ida (vezes 1,2) e de volta (dividido por 1,2) aparecem entre os anos.', 'Helena `apontar-d` para as setas', 'linha', 'nomear a ideia', 'setas-fator', 'trajeto', pose='apontar-d'),
+            L('Os seiscentos de daqui a um ano, trazidos para hoje, valem quinhentos', 'comparação', 'O 600 volta um ano e vira 500; o 360 volta dois anos, passando por 300, e vira 250.', 'Helena `contar-dedos`, dois recuos', 'setas', 'valor presente', 'setas-fator', 'trajeto', pose='contar-dedos'),
+            L('Agora sim, na mesma data, dá para somar', 'detalhe', 'Na data hoje: 500 + 250 = 750, ao lado de 700.', 'Helena `pensar`', 'linha', 'comparar na mesma data', 'soma-mesma-data', 'comparar lado a lado', pose='pensar'),
+            L('Agora compare receber seiscentos reais hoje', 'comparação', 'Fusão para a linha do caso: 600 hoje; 330 no fim do ano 1 e 363 no fim do ano 2; a taxa de 10% numa etiqueta; nenhuma seta.', 'Helena sai do quadro; câmera parada', 'linha', 'nova situação', 'linha-tempo-caso', 'aparecer'),
+            ESCUTA('qual proposta vale mais hoje?', 'comparação', 'A linha do caso parada, sem setas, com a data hoje contornada.', 4, 'passar a vez', 'linha-tempo-caso'),
+        ],
+        termina='A linha do tempo do caso com 600 hoje, 330 e 363 nos anos 1 e 2 e a taxa de 10%, sem nenhuma seta nem valor presente.',
+    ),
+    },
+),
+14: dict(
+    objetivo='Comparar ofertas pelo custo mínimo confirmado, proteger o código de acesso e conferir uma resposta de prova pela unidade e por outro caminho.',
+    bncc='EM13CO08 · EM13LP39 em parte · EM13MAT304',
+    faca='Como no vídeo: prever a oferta confirmada mais barata, montar o custo mínimo de B, calcular a diferença com cinco mensalidades e escolher o procedimento que protege os dados. Agora outro caso: prever a taxa anual, testar o fator repetido, calcular o montante no regime simples e explicar o engano dos 10,5%.',
+    clipes={
+    K + 'a14-p01': dict(
+        elenco=['helena', 'dede-visionario'], cenario='quarto-dede-compra',
+        objetos=['duas-lojas', 'asterisco-clube', 'barras-custo-minimo', 'mensagem-codigo', 'escudo-codigo', 'passos-se-enviou', 'ofertas-caso'],
+        linhas=[
+            L('Dedé achou o fone que queria em duas lojas', 'conjunto', 'Quarto de Dedé: o notebook com duas lojas desenhadas, sem marca, lado a lado. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'quarto', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('a compra exige assinar o clube da loja por pelo menos dois meses', 'detalhe', 'O asterisco da segunda loja cresce e mostra o clube: dois meses de 25.', 'Dedé se aproxima da tela', 'lojas', 'a letra miúda', 'asterisco-clube', 'troca de estado'),
+            L('Cento e trinta com entrega grátis, essa é a minha loja.', 'médio', 'Dedé fala, com o dedo na segunda loja; o asterisco continua aberto.', 'Dedé fala, empolgado', 'lojas', 'a aposta dele', 'dede-visionario', 'troca de estado', voz='dede-visionario', tom='[confident, clear, unhurried voice]'),
+            ESCUTA('O preço da vitrine é o preço da compra?', 'médio', 'As duas lojas paradas, o asterisco aberto.', 3, 'participação: prever', 'duas-lojas'),
+            L('O custo mínimo junta tudo o que é obrigatório', 'comparação', 'Duas barras na mesma escala: 150 + 20 = 170 e 130 + 25 + 25 = 180.', 'Helena `contar-dedos`, três parcelas da segunda', 'lojas', 'modelar', 'barras-custo-minimo', 'barra em escala fixa', pose='contar-dedos'),
+            L('Aí chega uma mensagem', 'médio', 'Uma mensagem desenhada, sem link legível nem número real, promete 50 de desconto em troca do código do SMS.', 'Dedé, expressão `duvida`', 'barras', 'nova pressão', 'mensagem-codigo', 'aparecer'),
+            L('Não mande o código e não clique no link', 'comparação', 'A mensagem é interrompida por um escudo; um caminho alternativo leva ao site oficial digitado à mão.', 'Helena `palma`, firme e calma', 'barras', 'regra de segurança', 'escudo-codigo', 'troca de estado', pose='palma'),
+            L('se o código já foi enviado', 'detalhe', 'Dois passos em ícones: falar com um adulto de confiança e avisar a instituição pelo canal oficial, com um relógio de agora.', 'Helena `apresentar`', 'escudo', 'o que fazer', 'passos-se-enviou', 'aparecer', pose='apresentar'),
+            L('Agora duas ofertas', 'comparação', 'Fusão para as ofertas do caso: A com 260 e frete 18; B com 240 entregue e três mensalidades de 14; a mensagem de 30 de desconto num canto, com o escudo. As barras ficam vazias.', 'Helena sai do quadro; câmera parada', 'ofertas', 'nova situação', 'ofertas-caso', 'aparecer'),
+            ESCUTA('qual oferta confirmada custa menos?', 'comparação', 'As duas ofertas paradas e as barras vazias.', 4, 'passar a vez', 'ofertas-caso'),
+        ],
+        termina='As ofertas A e B com os seus dados, a mensagem barrada pelo escudo e as duas barras vazias, sem total.',
+    ),
+    K + 'a14-p02': dict(
+        elenco=['helena', 'debinha-visionario', 'zappy'], cenario='mesa-prova',
+        objetos=['cartao-questao', 'regua-fator', 'alternativas', 'linha-dois-anos', 'cartao-questao-caso'],
+        linhas=[
+            L('Faltam poucas semanas para a OLITEF', 'conjunto', 'Mesa de estudos: Debinha com o cartão de uma questão antiga e um lápis; nenhuma calculadora na mesa. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha, expressão `atencao`', 'mesa', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('ela sublinha a pergunta', 'detalhe', 'No cartão, a palavra anual ganha um sublinhado; dois anos ganha um círculo.', 'Debinha sublinha', 'cartão', 'ler a pergunta', 'cartao-questao', 'contorno progressivo'),
+            L('O saldo final dividido pelo inicial dá o fator do período inteiro', 'comparação', 'Régua: 1.440 sobre 1.000 dá 1,44; ao lado, um quadrado de lado 1,2 com área 1,44.', 'Helena `apontar-d` para o quadrado', 'cartão', 'modelar', 'regua-fator', 'separar e juntar', pose='apontar-d'),
+            L('é o engano de quem divide como se os juros fossem simples', 'comparação', 'As alternativas 20% e 22% lado a lado; a 22% ganha a etiqueta metade de 44.', 'Helena `pensar`', 'régua', 'o engano comum', 'alternativas', 'comparar lado a lado', pose='pensar'),
+            ZAPPY('Como você confere sem fazer a mesma conta de novo?', 'médio', 'O Zappy pousa no canto do cartão, longe das alternativas, com um ponto de interrogação.', 'Zappy fala; Helena `escuta` com a boca parada', 'alternativas', 'parceiro de teste', 'cartao-questao', 'aparecer', pose='escuta'),
+            ESCUTA('Pense num jeito antes de seguir.', 'médio', 'O cartão e as alternativas parados; o Zappy fica imóvel.', 3, 'participação: pensar', 'cartao-questao'),
+            L('Um caminho é reconstruir o saldo ano a ano', 'comparação', 'Linha de dois anos: 1.000, depois 1.200, depois 1.440, com um visto no fim.', 'Helena `contar-dedos`, dois anos', 'alternativas', 'conferir por outro caminho', 'linha-dois-anos', 'trajeto', pose='contar-dedos'),
+            L('Agora a questão da atividade', 'comparação', 'Fusão para o cartão do caso: 500 vira 605 em dois anos, taxa composta anual; as três alternativas embaixo, sem marcação.', 'Helena sai do quadro; câmera parada', 'cartão', 'nova situação', 'cartao-questao-caso', 'aparecer'),
+            ESCUTA('qual taxa anual reproduz esse saldo?', 'comparação', 'O cartão parado, as alternativas sem marcação e a régua vazia.', 4, 'passar a vez', 'cartao-questao-caso'),
+        ],
+        termina='O cartão do caso com 500 e 605 em dois anos e as três alternativas sem marcação, com a régua do fator vazia.',
+    ),
+    },
+),
+}

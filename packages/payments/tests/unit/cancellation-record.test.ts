@@ -15,6 +15,29 @@ test('origem e autor distinguem cliente, equipe e consumidor, sem inferir pelo e
     })
   }
 })
+test('troca de plano (lote 15) é um pedido da conta: uuid como autor, sem caso de recuperação', () => {
+  const account = '22222222-2222-4222-8222-222222222222'
+  const record = CancellationRecord.request({ origin: 'PLAN_CHANGE', actorId: account }, now)
+  expect(record.toSnapshot()).toMatchObject({
+    origin: 'PLAN_CHANGE',
+    actorId: account,
+    requestedAt: now,
+    confirmedAt: null,
+    recoveryCaseId: null,
+  })
+  const confirmed = record.confirm('CANCELED', new Date(now.getTime() + 1_000)).toSnapshot()
+  expect(CancellationRecord.restore(confirmed).toSnapshot().endedStatus).toBe('CANCELED')
+  // O autor é sempre a conta (uuid): rótulo do sistema, vazio ou sem pedido não restauram.
+  for (const actorId of ['system:plan-change', 'qa-owner', '']) {
+    expect(() => CancellationRecord.request({ origin: 'PLAN_CHANGE', actorId }, now)).toThrow()
+  }
+  expect(() => CancellationRecord.restore({ ...record.toSnapshot(), requestedAt: null })).toThrow()
+  expect(() =>
+    CancellationRecord.restore({ ...record.toSnapshot(), recoveryCaseId: caseId }),
+  ).toThrow()
+  // Nunca é retirado pela recuperação (só o pedido automático é).
+  expect(() => record.withdraw('RECOVERED', now)).toThrow()
+})
 test('não pagamento exige caso real identificado e ator do processo', () => {
   const record = CancellationRecord.request(
     { origin: 'NONPAYMENT', actorId: 'system:subscription-recovery', recoveryCaseId: caseId },

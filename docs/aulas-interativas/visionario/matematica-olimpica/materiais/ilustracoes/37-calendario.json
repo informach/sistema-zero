@@ -1,0 +1,127 @@
+{
+  "kind": "illustration",
+  "title": "Um movimento por dia",
+  "description": "Uma semana com sete dias, de segunda a domingo; a seta mostra que depois de domingo vem outra segunda. Marcar o dia inicial não conta como um dia transcorrido.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [40, 110],
+      "width": 98,
+      "height": 125,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [52, 180],
+      "text": "Seg",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [143, 110],
+      "width": 98,
+      "height": 125,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [155, 180],
+      "text": "Ter",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [246, 110],
+      "width": 98,
+      "height": 125,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [258, 180],
+      "text": "Qua",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [349, 110],
+      "width": 98,
+      "height": 125,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [361, 180],
+      "text": "Qui",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [452, 110],
+      "width": 98,
+      "height": 125,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [464, 180],
+      "text": "Sex",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [555, 110],
+      "width": 98,
+      "height": 125,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [567, 180],
+      "text": "Sáb",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [658, 110],
+      "width": 98,
+      "height": 125,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [670, 180],
+      "text": "Dom",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[720, 265], [720, 325], [80, 325], [80, 265]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [140, 390],
+      "text": "Sete movimentos: volta à segunda.",
+      "size": 28,
+      "color": "ink"
+    }
+  ]
+}

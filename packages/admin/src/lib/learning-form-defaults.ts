@@ -8,6 +8,9 @@ export function newLearningActivity(type: LearningActivity['type']): LearningAct
       return newProjectPlayActivity()
     case 'experimentation':
       return { type, scene: 'world' }
+    case 'faisca-game':
+      // Só chega pelo manifesto do curso (seção "Faça você"): o editor não oferece este tipo.
+      return { type, momentos: [] }
     case 'html':
       return {
         type,

@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-28",
+  "curso": "o-robo-explorador",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "aula-1",
+      "revisaoPublicada": "7e2f4bb7301faec1f3f0444ed3cbf0d09440ef523fc13b819b5f72ed3dc398b7",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 75,
+          "sha256Mp4": "2559c8fdeda119a50090de9e03bf1745ce077b06bb6c00676f17a74d8b732f20",
+          "sha256Capa": "89212afd89d8f48f773a0eb9a6f9e7f180b52cbf222c64d8a40001cd83ed8421"
+        },
+        {
+          "parte": 2,
+          "segundos": 137,
+          "sha256Mp4": "ef3bec7089c4e309e0fa06f36fb3be2c82806e7624a0f759ced52ef19e8c0d1c",
+          "sha256Capa": "cd39efe72e65f37f6cfd13466cd650a11196000b6815a85031878c78c0aad246"
+        },
+        {
+          "parte": 3,
+          "segundos": 102,
+          "sha256Mp4": "c705e2c08854a94e4b0f62ee6fd4a9d5efe87226e356e2fbf64f4cd2e256338b",
+          "sha256Capa": "1dd02bd4360adcbf34ba3a3e6e5fe87729aba551a5f5c16f5ecfb40180f84f19"
+        },
+        {
+          "parte": 4,
+          "segundos": 102,
+          "sha256Mp4": "6adebaa91f5e4f0c2e790072f0dcc446a33199437ea53af26883890201ee9ce3",
+          "sha256Capa": "eb2ebe19ec4e040dce7f0dcedcb01d8874bdc938373e3c03b543ec06ca9d2257"
+        },
+        {
+          "parte": 5,
+          "segundos": 140,
+          "sha256Mp4": "706dc46d2d41a7e4a9a89b9363c8cdb71a7560f6d84baed205e0190bf05f167b",
+          "sha256Capa": "b4191766335ddb819a136a04c119ee78a681503a33b4107436cfebc6ce8c669a"
+        }
+      ]
+    }
+  ]
+}

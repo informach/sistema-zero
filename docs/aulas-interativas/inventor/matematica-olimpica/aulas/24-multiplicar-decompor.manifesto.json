@@ -1,0 +1,257 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-24-multiplicar-decompor",
+  "title": "Multiplicação pela decomposição dos fatores",
+  "blocks": [
+    {
+      "key": "video-24-ideia",
+      "plannedVideo": "Título: Cortar os lados\n\nFala integral e direção visual no roteiro 24-multiplicar-decompor.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-24-aplicar",
+      "plannedVideo": "Título: Os quatro pedaços\n\nFala integral e direção visual no roteiro 24-multiplicar-decompor.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: corte cada lado em dezenas e unidades.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O retângulo mede 43 por 16. Corte cada lado em dezenas e unidades.",
+                "hints": [
+                  "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
+                ],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 1,
+                  "largura": 43,
+                  "altura": 16,
+                  "cortesLargura": [[21, 22], [40, 3], [42, 1]],
+                  "cortesAltura": [[8, 8], [15, 1], [10, 6]],
+                  "prontas": [0, 3],
+                  "malha": true,
+                  "ordem": [0, 2, 1, 3],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "43 × 16 passa de 600?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que somar 4 áreas?",
+                    "itens": [
+                      "40 × 10 + 3 × 6 basta.",
+                      "43 + 16 = 59, vezes 10.",
+                      "Cortar os lados divide o retângulo em 4 partes que formam o todo."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 400
+                    },
+                    {
+                      "certo": 30
+                    },
+                    {
+                      "certo": 240
+                    },
+                    {
+                      "certo": 18
+                    },
+                    {
+                      "certo": 688,
+                      "erros": [
+                        {
+                          "valor": 418,
+                          "fala": "Faltaram dois retângulos."
+                        },
+                        {
+                          "valor": 288,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 658,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 448,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 670,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 400 + 240 + 30 + 18 = 688. Então 43 × 16 = 688.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "Faltam dois retângulos: 3 × 10 e 40 × 6.",
+                      "Somar os lados não dá a área.",
+                      "Isso! 400 + 240 + 30 + 18 = 688. Então 43 × 16 = 688."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os quatro pedaços cobrem o retângulo inteiro, sem sobrar nem repetir.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 27 por 13, sem nenhuma área pronta. Corte os lados.",
+                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 2,
+                  "largura": 27,
+                  "altura": 13,
+                  "cortesLargura": [[14, 13], [20, 7], [17, 10]],
+                  "cortesAltura": [[10, 3], [7, 6], [12, 1]],
+                  "prontas": [],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "27 × 13 passa de 300?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 351?",
+                    "itens": [
+                      "200 + 70 + 60 + 21: as 4 partes do retângulo.",
+                      "20 × 10 + 7 × 3 = 221.",
+                      "27 × 10 + 3."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 200
+                    },
+                    {
+                      "certo": 70
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 21
+                    },
+                    {
+                      "certo": 351,
+                      "erros": [
+                        {
+                          "valor": 221,
+                          "fala": "Faltaram dois retângulos. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 151,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 281,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 291,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 330,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 200 + 70 + 60 + 21 = 351. Então 27 × 13 = 351.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 200 + 70 + 60 + 21 = 351. Então 27 × 13 = 351.",
+                      "Faltaram 20 × 3 e 7 × 10.",
+                      "O 3 multiplica o 27 todo: 27 × 3 = 81."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Cortar os lados",
+      "objective": "Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Os quatro pedaços",
+      "objective": "Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

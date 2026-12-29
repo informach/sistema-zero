@@ -1,0 +1,432 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1699,
+      "y": 210,
+      "escala": 0.94,
+      "de": {
+        "fala": "Esse bilhete",
+        "offset": -0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora conte"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-reg-geladeira",
+      "id": "geladeira",
+      "x": 663,
+      "y": 111,
+      "escala": 1,
+      "de": "na porta da geladeira",
+      "ate": "Podem ser ovos"
+    },
+    {
+      "arte": "clube-reg-cinco",
+      "id": "bilhete",
+      "x": 808,
+      "y": 156,
+      "escala": 1,
+      "de": "na porta da geladeira",
+      "ate": "Podem ser ovos"
+    },
+    {
+      "arte": "clube-reg-cinco",
+      "id": "enigma",
+      "x": 829,
+      "y": 170,
+      "escala": 1.13,
+      "de": "Podem ser ovos",
+      "ate": "O cinco é um dado"
+    },
+    {
+      "arte": "clube-reg-ovo",
+      "id": "exemplo-ovo",
+      "x": 554,
+      "y": 521,
+      "escala": 1.35,
+      "de": "Podem ser ovos",
+      "ate": "Pense numa ideia"
+    },
+    {
+      "arte": "clube-reg-calendario",
+      "id": "exemplo-dias",
+      "x": 822,
+      "y": 494,
+      "escala": 0.99,
+      "de": "dias para a festa",
+      "ate": "Pense numa ideia"
+    },
+    {
+      "arte": "clube-reg-amigos",
+      "id": "amigos",
+      "x": 1163,
+      "y": 511,
+      "escala": 1.15,
+      "de": "ou amigos",
+      "ate": "Pense numa ideia"
+    },
+    {
+      "arte": "clube-reg-cinco",
+      "id": "numero",
+      "x": 617,
+      "y": 225,
+      "escala": 1.12,
+      "de": "O cinco é um dado",
+      "ate": "Agora conte"
+    },
+    {
+      "arte": "clube-reg-ideia",
+      "id": "ideia",
+      "x": 944,
+      "y": 291,
+      "escala": 1,
+      "de": "Para entender",
+      "ate": "Então vamos"
+    },
+    {
+      "arte": "clube-reg-ovos",
+      "id": "ovos",
+      "x": 944,
+      "y": 291,
+      "escala": 1,
+      "de": "escrever ovos",
+      "ate": "E se a etiqueta"
+    },
+    {
+      "arte": "clube-reg-ovo",
+      "id": "ovo-0",
+      "x": 588,
+      "y": 528,
+      "escala": 1.16,
+      "de": {
+        "fala": "Tem cinco ovos",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a etiqueta"
+    },
+    {
+      "arte": "clube-reg-ovo",
+      "id": "ovo-1",
+      "x": 747,
+      "y": 528,
+      "escala": 1.16,
+      "de": {
+        "fala": "Tem cinco ovos",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a etiqueta"
+    },
+    {
+      "arte": "clube-reg-ovo",
+      "id": "ovo-2",
+      "x": 906,
+      "y": 528,
+      "escala": 1.16,
+      "de": {
+        "fala": "Tem cinco ovos",
+        "offset": 0.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a etiqueta"
+    },
+    {
+      "arte": "clube-reg-ovo",
+      "id": "ovo-3",
+      "x": 1065,
+      "y": 528,
+      "escala": 1.16,
+      "de": {
+        "fala": "Tem cinco ovos",
+        "offset": 0.8400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a etiqueta"
+    },
+    {
+      "arte": "clube-reg-ovo",
+      "id": "ovo-4",
+      "x": 1224,
+      "y": 528,
+      "escala": 1.16,
+      "de": {
+        "fala": "Tem cinco ovos",
+        "offset": 1.12,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se a etiqueta"
+    },
+    {
+      "arte": "clube-reg-dias",
+      "id": "dias",
+      "x": 944,
+      "y": 291,
+      "escala": 1,
+      "de": "fosse dias",
+      "ate": "Agora conte"
+    },
+    {
+      "arte": "clube-reg-calendario",
+      "id": "agenda-dias",
+      "x": 755,
+      "y": 470,
+      "escala": 1.41,
+      "de": {
+        "fala": "Cinco dias",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora conte"
+    },
+    {
+      "arte": "clube-reg-dia",
+      "id": "dia-0",
+      "x": 797.0,
+      "y": 635,
+      "escala": 1.41,
+      "de": {
+        "fala": "Cinco dias",
+        "offset": 0.63,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora conte",
+      "seca": true
+    },
+    {
+      "arte": "clube-reg-dia",
+      "id": "dia-1",
+      "x": 856.22,
+      "y": 635,
+      "escala": 1.41,
+      "de": {
+        "fala": "Cinco dias",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora conte",
+      "seca": true
+    },
+    {
+      "arte": "clube-reg-dia",
+      "id": "dia-2",
+      "x": 915.44,
+      "y": 635,
+      "escala": 1.41,
+      "de": {
+        "fala": "Cinco dias",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora conte",
+      "seca": true
+    },
+    {
+      "arte": "clube-reg-dia",
+      "id": "dia-3",
+      "x": 974.66,
+      "y": 635,
+      "escala": 1.41,
+      "de": {
+        "fala": "Cinco dias",
+        "offset": 1.4700000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora conte",
+      "seca": true
+    },
+    {
+      "arte": "clube-reg-dia",
+      "id": "dia-4",
+      "x": 1033.88,
+      "y": 635,
+      "escala": 1.41,
+      "de": {
+        "fala": "Cinco dias",
+        "offset": 1.75,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora conte",
+      "seca": true
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 554,
+      "y": 422,
+      "escala": 1,
+      "de": "Agora conte"
+    },
+    {
+      "arte": "clube-reg-ramo",
+      "id": "ramo",
+      "x": 1082,
+      "y": 360,
+      "escala": 2.07,
+      "de": "Agora conte"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "na porta da geladeira",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "bilhete",
+      "plano": "detalhe",
+      "zoom": 1.69,
+      "centroX": 941,
+      "centroY": 366,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Está escrito",
+      "ate": "Podem ser ovos",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "numero",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 960,
+      "centroY": 444,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Tem cinco ovos",
+      "ate": "E se a etiqueta",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.27,
+      "centroX": 777,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora conte"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Pense numa ideia",
+      "pose": "pensar",
+      "segundos": 2.7,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "O cinco é um dado",
+      "pose": "apresentar",
+      "segundos": 1.57
+    },
+    {
+      "ator": "helena",
+      "em": "o que o cinco ia contar",
+      "pose": "escuta",
+      "segundos": 2.44,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora conte",
+      "pose": "apresentar",
+      "segundos": 1.7
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Imaginar o que o cinco conta.",
+      "ilustracao": "bilhete"
+    },
+    {
+      "acao": "Comparar possíveis significados.",
+      "ilustracao": "exemplo-ovo"
+    },
+    {
+      "acao": "Completar o bilhete com a etiqueta.",
+      "ilustracao": "ovos"
+    },
+    {
+      "acao": "Contar os dias.",
+      "ilustracao": "agenda-dias"
+    },
+    {
+      "acao": "Observar o ramo da atividade.",
+      "ilustracao": "ramo"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Esse bilhete é meu, eu contei os ovos!",
+      "tomada": "fala-dede-exp-comp-9",
+      "retiming": [
+        [0, 0],
+        [0.76, 0.8],
+        [1.19, 1.36],
+        [1.5, 1.48],
+        [2.05, 2.04],
+        [2.11, 2.15],
+        [2.42, 2.17],
+        [2.63, 2.65],
+        [3.04, 3.04]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

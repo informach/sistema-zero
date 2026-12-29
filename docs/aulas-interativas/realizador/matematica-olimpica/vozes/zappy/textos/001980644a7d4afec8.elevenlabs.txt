@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um trajeto vai do ponto (0,0) ao (2,2), andando só para a direita ou para cima, uma casa por vez. Quantos trajetos diferentes existem?

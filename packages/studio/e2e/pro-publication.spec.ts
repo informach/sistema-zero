@@ -8,6 +8,7 @@ import { build, type PreviewServer, preview } from 'vite'
 import { artifactPrefix } from '../../studio-runtime/src/artifacts'
 import { publicationCommand, servePublishedArtifact } from '../../studio-runtime/src/publications'
 import { materializeTestTemplate } from '../../studio-runtime/tests/template-files'
+import { createEmptyProject } from '../src/core/project'
 import { createTestProArtifact } from './helpers/proArtifact'
 
 let directory: string, server: PreviewServer, origin: string
@@ -94,6 +95,26 @@ test.afterAll(async () => {
     await rm(directory, { recursive: true, force: true })
 })
 
+test('classic public player still starts after the production module boundary is loaded', async ({
+  page,
+}) => {
+  const project = createEmptyProject('classic-publication', 'Jogo clássico')
+  project.mode = 'code'
+  project.ir = null
+  project.files['index.html'] =
+    '<!doctype html><html><head></head><body><output id="classic-proof"></output><script src="script.js"></script></body></html>'
+  project.files['script.js'] =
+    "document.getElementById('classic-proof').textContent = 'clássico pronto'"
+  await page.route('**/fixture-publication', (route) => route.fulfill({ json: { project } }))
+  await page.goto(origin)
+  await expect(page.frameLocator('iframe').locator('#classic-proof')).toHaveText('clássico pronto')
+  await expect(page.getByLabel('Player status')).toHaveText('ready')
+  await expect(page.locator('iframe')).toHaveAttribute(
+    'sandbox',
+    'allow-scripts allow-modals allow-pointer-lock',
+  )
+})
+
 test('permanent Pro player preserves published progress across revisions, isolates editor storage and honors host controls', async ({
   page,
 }, info) => {
@@ -142,7 +163,11 @@ window.szGameStorage!.get('score').then(value => { read.textContent = value ?? '
       const response = await servePublishedArtifact(
         new Request(route.request().url()),
         compiled.bucket,
-        async () => visible,
+        // MP-27: a decisão tipada, presa à revisão pedida e a uma janela curta.
+        async (context) =>
+          visible
+            ? { allowed: true, revision: context.revision, expiresAt: Date.now() + 30_000 }
+            : { allowed: false, revision: context.revision, expiresAt: null },
       )
       await route.fulfill({
         status: response.status,

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aprender</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.cover{border-radius:16px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:140px}
+.trk{border-radius:var(--r-lg);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}
+.trk .band{padding:16px 18px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:104px;justify-content:space-between}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a class="on" href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+<header style="background:var(--aprender-50);border-radius:var(--r-lg);padding:26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+  <div class="row" style="gap:16px;align-items:flex-start;max-width:720px">
+    <span class="ico" style="background:var(--aprender);color:#fff;width:48px;height:48px;border-radius:14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span>
+    <div class="col" style="gap:6px"><span class="kicker" style="color:var(--aprender)">Aprender</span><h1>Construa a partir do seu objetivo</h1><p class="muted">Cada pessoa no seu ritmo. Comece por um curso, siga uma trilha ou retome de onde parou.</p></div>
+  </div>
+  <div class="field" style="min-width:320px"><label for="busca">Buscar curso</label><div class="input" style="gap:10px;color:var(--ink-3)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca" type="search" placeholder="Nome do curso ou tema" style="border:0;outline:0;font:600 15px Nunito,sans-serif;flex:1;background:transparent;color:var(--ink)"></div></div>
+</header>
+<nav class="tabs" aria-label="Partes de Aprender"><a class="on" aria-current="page" href="Aprender.dc.html">Cursos e trilhas</a><a href="Bibliotecas.dc.html">Bibliotecas de atividades</a><a href="Oficinas.dc.html">Oficinas ao vivo</a><a href="Certificados.dc.html">Certificados</a><a href="Percurso.dc.html">Seu percurso</a></nav>
+
+<section class="col" style="gap:14px" aria-labelledby="ca">
+  <h2 id="ca">Continue assistindo</h2>
+  <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px">
+    <article class="card" style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:stretch">
+      <div class="cover" style="background:var(--navy-2)"><span class="kicker" style="color:var(--navy-ink)">Aula 5 de 7</span><h3 style="color:#fff">Transformando o vilão em aliado</h3></div>
+      <div class="col" style="gap:12px">
+        <div class="flat col" style="gap:4px"><span class="kicker">Onde você parou</span><p>“Testar a frase de acolhimento antes do jantar e contar como foi.”</p><span class="xs muted">Sua anotação na aula 4, sexta-feira</span></div>
+        <div class="col" style="gap:6px"><div class="row small muted" style="justify-content:space-between"><span>4 de 7 aulas</span><span>com Helena</span></div><div class="bar"><i style="width:57%"></i></div></div>
+        <div class="row"><a class="btn btn-p" href="Aula.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:#fff;stroke:none"><path d="M7 4.5v15l12-7.5z"/></svg>Continuar a aula 5</a></div>
+      </div>
+    </article>
+    <article class="card col" style="gap:12px">
+      <div class="row" style="gap:14px"><span class="ico" style="background:var(--comunidade);color:#fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><div class="col" style="gap:2px"><h3>Tecnologia para aprender a vida toda</h3><span class="small muted">com Júlio · Aula 2 de 8</span></div></div>
+      <div class="bar"><i style="width:13%;background:var(--comunidade)"></i></div>
+      <p class="small muted">Sem anotação ainda. Na aula, use “Parar e anotar onde parei”.</p>
+      <div class="row"><a class="btn btn-s" href="Aula.dc.html">Continuar a aula 2</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="col" style="gap:14px" aria-labelledby="tv">
+  <div class="row" style="justify-content:space-between;align-items:baseline"><h2 id="tv">Trilhas para você</h2><span class="small muted">Sugeridas, não obrigatórias</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+    <a class="trk" href="Trilha.dc.html" style="color:var(--ink)"><div class="band" style="background:var(--criar)"><span class="tag" style="background:#fff;color:var(--criar);align-self:flex-start">Para todas as idades</span><h3 style="color:#fff">Criação de Jogos</h3></div><div class="col" style="gap:8px;padding:16px 18px"><span class="small muted">Você já fez 1 de 5</span><div class="bar"><i style="width:20%;background:var(--criar)"></i></div><span class="small" style="color:var(--criar);font-weight:800">Ver trilha</span></div></a>
+    <a class="trk" href="Trilha.dc.html" style="color:var(--ink)"><div class="band" style="background:var(--familia)"><span class="tag" style="background:#fff;color:var(--familia);align-self:flex-start">Faixa Realizador</span><h3 style="color:#fff">Acompanhar a aprendizagem em casa</h3></div><div class="col" style="gap:8px;padding:16px 18px"><span class="small muted">Você já fez 2 de 5</span><div class="bar"><i style="width:40%;background:var(--familia)"></i></div><span class="small" style="color:var(--familia);font-weight:800">Ver trilha</span></div></a>
+    <a class="trk" href="Trilha.dc.html" style="color:var(--ink)"><div class="band" style="background:var(--inventor)"><span class="tag" style="background:#fff;color:var(--inventor);align-self:flex-start">Faixa Realizador</span><h3 style="color:#fff">Apoiar a preparação matemática</h3></div><div class="col" style="gap:8px;padding:16px 18px"><span class="small muted">Ainda não começou</span><div class="bar"><i style="width:0"></i></div><span class="small" style="color:var(--inventor);font-weight:800">Ver trilha</span></div></a>
+  </div>
+  <p class="nota">Nomes de trilha de exemplo, exceto “Criação de Jogos”. A cor vem da área da trilha e o selo diz para quem ela foi pensada.</p>
+</section>
+
+<section class="col" style="gap:14px" aria-labelledby="cv">
+  <div class="row" style="justify-content:space-between"><h2 id="cv">Cursos para você</h2><a href="#todos">Ver todos</a></div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+    <a class="card" href="Curso.dc.html" style="padding:10px;display:flex;flex-direction:column;gap:10px;color:var(--ink)"><div class="cover" style="background:var(--navy-2)"><span class="kicker" style="color:var(--navy-ink)">7 aulas</span><h3 style="color:#fff">Transformando o vilão em aliado</h3></div><div class="row" style="justify-content:space-between;padding:0 6px 4px"><span class="small muted">com Helena</span><span class="muted" title="Salvar na minha lista"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span></div></a>
+    <a class="card" href="Curso.dc.html" style="padding:10px;display:flex;flex-direction:column;gap:10px;color:var(--ink)"><div class="cover" style="background:var(--comunidade)"><span class="kicker" style="color:#CFEDEB">8 aulas</span><h3 style="color:#fff">Tecnologia para aprender a vida toda</h3></div><div class="row" style="justify-content:space-between;padding:0 6px 4px"><span class="small muted">com Júlio, pedagogo</span><span class="muted" title="Salvar na minha lista"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span></div></a>
+    <a class="card" href="Curso.dc.html" style="padding:10px;display:flex;flex-direction:column;gap:10px;color:var(--ink)"><div class="cover" style="background:var(--criar)"><span class="kicker" style="color:#F8D3E2">5 aulas</span><h3 style="color:#fff">Como ajudar seu filho autista a lidar com frustrações e evitar crises</h3></div><div class="row" style="justify-content:space-between;padding:0 6px 4px"><span class="small muted">com Vivianne Lima</span><span class="muted" title="Salvar na minha lista"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span></div></a>
+    <a class="card" href="Curso.dc.html" style="padding:10px;display:flex;flex-direction:column;gap:10px;color:var(--ink)"><div class="cover" style="background:var(--arquiteto)"><span class="kicker" style="color:#CDEBD9">20 aulas</span><h3 style="color:#fff">Educação financeira</h3></div><div class="row" style="justify-content:space-between;padding:0 6px 4px"><span class="small muted">Na sua lista</span><span class="muted" title="Salvar na minha lista"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span></div></a>
+  </div>
+</section>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px">
+  <section class="card col" style="gap:10px" aria-labelledby="ml">
+    <div class="row" style="justify-content:space-between"><h3 id="ml">Minha lista</h3><a class="small" href="#">Ver tudo</a></div>
+    <div class="row" style="gap:12px"><span class="dot" style="background:var(--arquiteto);width:12px;height:12px"></span><span style="flex:1"><b>Educação financeira</b> · 20 aulas</span><a class="btn btn-s btn-sm" href="Curso.dc.html">Começar</a></div>
+    <p class="xs muted">Salve um curso pelo marcador do cartão para achar depois.</p>
+  </section>
+  <section class="card col" style="gap:10px" aria-labelledby="tf">
+    <h3 id="tf">A trilha das crianças</h3>
+    <div class="row" style="gap:12px"><span class="av av-sm" style="background:var(--explorador)">T</span><span style="flex:1"><b>Theo</b> · Faixa Explorador</span><a class="btn btn-q btn-sm" href="#">Abrir o guia da faixa</a></div>
+    <div class="row" style="gap:12px"><span class="av av-sm" style="background:var(--inventor)">S</span><span style="flex:1"><b>Sofia</b> · Faixa Inventor</span><a class="btn btn-q btn-sm" href="#">Abrir o guia da faixa</a></div>
+  </section>
+</div>
+
+<section id="todos" class="card col" style="gap:14px" aria-labelledby="tc">
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <h2 id="tc">Todos os cursos</h2>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><span class="small muted" style="font-weight:800">Acesso</span><button class="chip on">Todos</button><button class="chip">Incluídos</button><button class="chip">Na minha lista</button><label class="small muted" for="ord" style="font-weight:800;margin-left:8px">Ordem</label><select id="ord" class="input" style="min-height:36px"><option>Mais recentes</option><option>A a Z</option></select></div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Curso</th><th>Quem apresenta</th><th>Aulas</th><th>Seu andamento</th><th style="text-align:right">Ação</th></tr></thead>
+    <tbody>
+      <tr><td><div class="row" style="gap:10px"><span class="dot" style="background:var(--navy-2)"></span><b>Transformando o vilão em aliado</b></div></td><td class="muted">Helena</td><td>7</td><td><div class="row" style="gap:10px"><div class="bar" style="width:110px"><i style="width:57%"></i></div><span class="small muted">4 de 7</span></div></td><td style="text-align:right"><a class="btn btn-p btn-sm" href="Aula.dc.html">Continuar</a></td></tr>
+      <tr><td><div class="row" style="gap:10px"><span class="dot" style="background:var(--comunidade)"></span><b>Tecnologia para aprender a vida toda</b></div></td><td class="muted">Júlio</td><td>8</td><td><div class="row" style="gap:10px"><div class="bar" style="width:110px"><i style="width:13%"></i></div><span class="small muted">1 de 8</span></div></td><td style="text-align:right"><a class="btn btn-s btn-sm" href="Aula.dc.html">Continuar</a></td></tr>
+      <tr><td><div class="row" style="gap:10px"><span class="dot" style="background:var(--criar)"></span><b>Como ajudar seu filho autista a lidar com frustrações e evitar crises</b></div></td><td class="muted">Vivianne Lima</td><td>5</td><td><span class="tag t-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Concluído</span></td><td style="text-align:right"><a class="btn btn-q btn-sm" href="Certificados.dc.html">Ver certificado</a></td></tr>
+      <tr><td><div class="row" style="gap:10px"><span class="dot" style="background:var(--arquiteto)"></span><b>Educação financeira</b></div></td><td class="muted">Equipe Sistema Zero</td><td>20</td><td><span class="small muted">Não começou</span></td><td style="text-align:right"><a class="btn btn-s btn-sm" href="Curso.dc.html">Começar</a></td></tr>
+      <tr style="background:var(--paper)"><td><div class="row" style="gap:10px"><span class="muted"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span><b>Tecnologia para aprender a vida toda</b></div></td><td class="muted">Júlio</td><td>8</td><td><span class="small">Faz parte do pacote da família</span></td><td style="text-align:right"><a class="btn btn-s btn-sm" href="Pacote.dc.html">Ver o pacote</a></td></tr>
+    </tbody>
+  </table>
+  <p class="nota">A última linha mostra como o mesmo curso aparece para quem comprou só um curso avulso. Para quem assina, nada tem cadeado. O cadeado só aparece no que a conta realmente não tem e leva ao pacote, com o caminho de volta.</p>
+</section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2160}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

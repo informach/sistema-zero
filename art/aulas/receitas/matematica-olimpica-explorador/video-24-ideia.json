@@ -1,0 +1,750 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1671,
+      "y": 173,
+      "escala": 1.1,
+      "de": "pra dividir com"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-fracoes-pratinho",
+      "id": "inicio",
+      "x": 566,
+      "y": 388,
+      "escala": 1,
+      "de": "pra dividir com",
+      "ate": "olhe dois"
+    },
+    {
+      "arte": "clube-detetive-fracoes-inteiro",
+      "id": "inteiro",
+      "x": 600,
+      "y": 411,
+      "escala": 1,
+      "de": "pra dividir com",
+      "ate": "olhe dois"
+    },
+    {
+      "arte": "clube-detetive-fracoes-pratinho",
+      "id": "bandeja-0",
+      "x": 566,
+      "y": 249,
+      "escala": 1,
+      "de": "olhe dois",
+      "ate": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-desigual",
+      "id": "bolo-0",
+      "x": 600,
+      "y": 275,
+      "escala": 1,
+      "de": "olhe dois",
+      "ate": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-numero-0",
+      "id": "numero-0",
+      "x": 439.0,
+      "y": 323,
+      "escala": 1,
+      "de": "olhe dois",
+      "ate": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-pratinho",
+      "id": "bandeja-1",
+      "x": 566,
+      "y": 570,
+      "escala": 1,
+      "de": "olhe dois",
+      "ate": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-tres",
+      "id": "bolo-1",
+      "x": 600,
+      "y": 596,
+      "escala": 1,
+      "de": "olhe dois",
+      "ate": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-numero-1",
+      "id": "numero-1",
+      "x": 439.0,
+      "y": 644,
+      "escala": 1,
+      "de": "olhe dois",
+      "ate": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-estreito",
+      "id": "estreito",
+      "x": 905,
+      "y": 266,
+      "escala": 1,
+      "de": "bem fininho",
+      "ate": "no outro"
+    },
+    {
+      "arte": "clube-detetive-fracoes-mesmo",
+      "id": "mesmo",
+      "x": 590,
+      "y": 587,
+      "escala": 1,
+      "de": "os três pedaços",
+      "ate": "se você fosse"
+    },
+    {
+      "arte": "clube-detetive-fracoes-pratinho",
+      "id": "igual",
+      "x": 566,
+      "y": 395,
+      "escala": 1,
+      "de": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o nome da parte",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-pedaco",
+      "id": "porcao-0",
+      "x": 600,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o nome da parte",
+      "mover": [
+        {
+          "em": "um pedaço em",
+          "x": 840,
+          "y": 421,
+          "duracao": 0.8,
+          "arco": 60
+        },
+        {
+          "em": {
+            "fala": "cada pessoa ganha",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 600,
+          "y": 421,
+          "duracao": 0.67,
+          "arco": 40
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-pedaco",
+      "id": "porcao-1",
+      "x": 840,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o nome da parte",
+      "mover": [],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-pedaco",
+      "id": "porcao-2",
+      "x": 1080,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o nome da parte",
+      "mover": [
+        {
+          "em": "em cima do",
+          "x": 840,
+          "y": 421,
+          "duracao": 0.8,
+          "arco": 60
+        },
+        {
+          "em": {
+            "fala": "cada pessoa ganha",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1080,
+          "y": 421,
+          "duracao": 0.67,
+          "arco": 40
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-encaixou",
+      "id": "encaixou",
+      "x": 832,
+      "y": 411,
+      "escala": 1,
+      "de": "viu como",
+      "ate": "cada pessoa ganha"
+    },
+    {
+      "arte": "clube-detetive-fracoes-uma-terca",
+      "id": "uma-terca",
+      "x": 592,
+      "y": 411,
+      "escala": 1,
+      "de": "uma das três",
+      "ate": "o nome da parte"
+    },
+    {
+      "arte": "clube-detetive-fracoes-nome-terca",
+      "id": "nome-terca",
+      "x": 723.5,
+      "y": 665,
+      "escala": 1,
+      "de": "essa é a terça",
+      "ate": "o nome da parte"
+    },
+    {
+      "arte": "clube-detetive-fracoes-inteiro",
+      "id": "antes",
+      "x": 600,
+      "y": 438,
+      "escala": 1,
+      "de": "o nome da parte",
+      "ate": "quando corto"
+    },
+    {
+      "arte": "clube-detetive-fracoes-pratinho",
+      "id": "nomes",
+      "x": 566,
+      "y": 412,
+      "escala": 1,
+      "de": "quando corto",
+      "ate": "olhe essas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-2",
+      "id": "dividido-2",
+      "x": 600,
+      "y": 438,
+      "escala": 1,
+      "de": "quando corto",
+      "ate": "em três cada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-2-foco",
+      "id": "dividido-2-foco",
+      "x": 592,
+      "y": 430,
+      "escala": 1,
+      "de": "quando corto",
+      "ate": "em três cada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-2-nome",
+      "id": "dividido-2-nome",
+      "x": 717.0,
+      "y": 669,
+      "escala": 1,
+      "de": {
+        "fala": "quando corto",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "em três cada"
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-3",
+      "id": "dividido-3",
+      "x": 600,
+      "y": 438,
+      "escala": 1,
+      "de": "em três cada",
+      "ate": "e se eu",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-3-foco",
+      "id": "dividido-3-foco",
+      "x": 592,
+      "y": 430,
+      "escala": 1,
+      "de": "em três cada",
+      "ate": "e se eu",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-3-nome",
+      "id": "dividido-3-nome",
+      "x": 717.0,
+      "y": 669,
+      "escala": 1,
+      "de": {
+        "fala": "em três cada",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se eu"
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-4",
+      "id": "dividido-4",
+      "x": 600,
+      "y": 438,
+      "escala": 1,
+      "de": "e se eu",
+      "ate": "em cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-4-foco",
+      "id": "dividido-4-foco",
+      "x": 592,
+      "y": 430,
+      "escala": 1,
+      "de": "e se eu",
+      "ate": "em cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-4-nome",
+      "id": "dividido-4-nome",
+      "x": 717.0,
+      "y": 669,
+      "escala": 1,
+      "de": {
+        "fala": "e se eu",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "em cinco"
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-5",
+      "id": "dividido-5",
+      "x": 600,
+      "y": 438,
+      "escala": 1,
+      "de": "em cinco",
+      "ate": "em dez cada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-5-foco",
+      "id": "dividido-5-foco",
+      "x": 592,
+      "y": 430,
+      "escala": 1,
+      "de": "em cinco",
+      "ate": "em dez cada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-5-nome",
+      "id": "dividido-5-nome",
+      "x": 717.0,
+      "y": 669,
+      "escala": 1,
+      "de": {
+        "fala": "em cinco",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "em dez cada"
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-10",
+      "id": "dividido-10",
+      "x": 600,
+      "y": 438,
+      "escala": 1,
+      "de": "em dez cada",
+      "ate": "olhe essas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-10-foco",
+      "id": "dividido-10-foco",
+      "x": 592,
+      "y": 430,
+      "escala": 1,
+      "de": "em dez cada",
+      "ate": "olhe essas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-dividido-10-nome",
+      "id": "dividido-10-nome",
+      "x": 717.0,
+      "y": 669,
+      "escala": 1,
+      "de": {
+        "fala": "em dez cada",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "olhe essas"
+    },
+    {
+      "arte": "clube-detetive-fracoes-chocolate-0",
+      "id": "chocolate-0",
+      "x": 560,
+      "y": 303,
+      "escala": 1,
+      "de": "olhe essas",
+      "ate": "voltamos"
+    },
+    {
+      "arte": "clube-detetive-fracoes-por-pessoa-0",
+      "id": "por-pessoa-0",
+      "x": 552,
+      "y": 295,
+      "escala": 1,
+      "de": "uma pra dividir",
+      "ate": "voltamos"
+    },
+    {
+      "arte": "clube-detetive-fracoes-chocolate-1",
+      "id": "chocolate-1",
+      "x": 560,
+      "y": 603,
+      "escala": 1,
+      "de": "olhe essas",
+      "ate": "voltamos"
+    },
+    {
+      "arte": "clube-detetive-fracoes-por-pessoa-1",
+      "id": "por-pessoa-1",
+      "x": 552,
+      "y": 595,
+      "escala": 1,
+      "de": "outra pra dividir",
+      "ate": "voltamos"
+    },
+    {
+      "arte": "clube-detetive-fracoes-pratinho",
+      "id": "lanche",
+      "x": 566,
+      "y": 380,
+      "escala": 1,
+      "de": "voltamos"
+    },
+    {
+      "arte": "clube-detetive-fracoes-pedaco",
+      "id": "fatia-0",
+      "x": 600,
+      "y": 406,
+      "escala": 1,
+      "de": "voltamos",
+      "pulsar": [
+        {
+          "fala": "pode apontar",
+          "offset": 0.2,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-pedaco",
+      "id": "fatia-1",
+      "x": 840,
+      "y": 406,
+      "escala": 1,
+      "de": "voltamos",
+      "pulsar": [
+        {
+          "fala": "pode apontar",
+          "offset": 0.8999999999999999,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-pedaco",
+      "id": "fatia-2",
+      "x": 1080,
+      "y": 406,
+      "escala": 1,
+      "de": "voltamos",
+      "pulsar": [
+        {
+          "fala": "pode apontar",
+          "offset": 1.5999999999999999,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "pra dividir com",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "bolo-0",
+      "plano": "comparacao",
+      "zoom": 1.45,
+      "centroX": 923,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "olhe dois",
+      "ate": "se você fosse",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "igual",
+      "plano": "detalhe",
+      "zoom": 1.68,
+      "centroX": 960,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o segundo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o nome da parte",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "nomes",
+      "plano": "detalhe",
+      "zoom": 1.55,
+      "centroX": 960,
+      "centroY": 544,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "quando corto",
+      "ate": "olhe essas",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "chocolate-0",
+      "plano": "comparacao",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 522,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "olhe essas",
+      "ate": "voltamos",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "são três pessoas",
+      "pose": "mostrar-tres",
+      "segundos": 2.54
+    },
+    {
+      "ator": "helena",
+      "em": "se você fosse",
+      "pose": "escuta",
+      "segundos": 6.22,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "se você fosse",
+      "pose": "pensar",
+      "segundos": 6.31,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "aponte com",
+      "pose": "escuta",
+      "segundos": 5.36,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "aponte com",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 5.33,
+      "alvo": "fatia-2",
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O bolo inteiro espera a divisão.",
+      "ilustracao": "inteiro"
+    },
+    {
+      "acao": "Comparar o tamanho das porções.",
+      "ilustracao": "estreito"
+    },
+    {
+      "acao": "Conferir por sobreposição.",
+      "ilustracao": "encaixou"
+    },
+    {
+      "acao": "Nomear cada parte igual.",
+      "ilustracao": "dividido-4"
+    },
+    {
+      "acao": "Comparar uma metade com um décimo da mesma barra.",
+      "ilustracao": "chocolate-0"
+    },
+    {
+      "acao": "Apontar uma das três partes iguais com o Dedé.",
+      "ilustracao": "fatia-2"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "f5a44aa7242a217d49bea43de24c16c230162331663e01e5c1db9ae2e9c75674",
+    "tempos": [
+      [8.05, 8.05],
+      [8.26, 8.88],
+      [8.38, 9.22],
+      [9.26, 9.26],
+      [17.38, 17.38],
+      [17.83, 18.37],
+      [17.93, 18.55],
+      [17.99, 18.85],
+      [18.89, 18.89],
+      [19.18, 19.18],
+      [19.57, 19.86],
+      [19.63, 20.18],
+      [20.22, 20.22],
+      [56.01, 56.01],
+      [56.51, 56.98],
+      [56.59, 57.26],
+      [57.29, 57.29]
+    ]
+  }
+}

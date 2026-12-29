@@ -1,0 +1,3604 @@
+{
+  "updatedAt": "2026-11-26T21:28:55.313Z",
+  "environment": "production",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+  "authorization": "Publicação manual urgente explicitamente solicitada, seguida pelo processo normal do GitHub; promoção seletiva, sem integrar staging inteira.",
+  "base": "fed288d8e78620e1224259b4f6b9081e3083413a",
+  "approvedCommercialSource": "fa103eb324fe9ff62b097d342d7436a195229463",
+  "firstPullRequest": {
+    "headRefOid": "fa103eb324fe9ff62b097d342d7436a195229463",
+    "mergeCommit": {
+      "oid": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5"
+    },
+    "state": "MERGED",
+    "url": "https://github.com/informach/sistema-zero/pull/290"
+  },
+  "secondPullRequest": {
+    "headRefOid": "873a9c59ef4c653e363d8789f076ff9ad08225aa",
+    "mergeCommit": {
+      "oid": "027f895b8a67300a4bae28f86423953893a1a289"
+    },
+    "state": "MERGED",
+    "url": "https://github.com/informach/sistema-zero/pull/291"
+  },
+  "runs": [
+    {
+      "id": 45824448955,
+      "conclusion": "success",
+      "headSha": "fa103eb324fe9ff62b097d342d7436a195229463",
+      "status": "completed",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/45824448955"
+    },
+    {
+      "id": 45824448947,
+      "conclusion": "success",
+      "headSha": "fa103eb324fe9ff62b097d342d7436a195229463",
+      "status": "completed",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/45824448947"
+    },
+    {
+      "id": 45823780172,
+      "conclusion": "success",
+      "headSha": "873a9c59ef4c653e363d8789f076ff9ad08225aa",
+      "status": "completed",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/45823780172"
+    },
+    {
+      "id": 45823779952,
+      "conclusion": "success",
+      "headSha": "873a9c59ef4c653e363d8789f076ff9ad08225aa",
+      "status": "completed",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/45823779952"
+    }
+  ],
+  "manualWaves": [
+    {
+      "wave": "1",
+      "source": "a39b6764a5980a0f7ddd7c9f28e31ef2635bbc7b",
+      "services": "members,auth,catalog,payments,messaging",
+      "state": "PRODUCTION_WAVE_PASSED",
+      "startedAt": "2026-11-26T12:21:06.104Z",
+      "completedAt": "2026-11-26T12:39:26.883Z",
+      "deployments": [
+        {
+          "name": "members",
+          "id": "3d56f3c0-abc8-4ff0-9f3f-68a1e9b7a019"
+        },
+        {
+          "name": "auth",
+          "id": "b0ce118c-85b4-4cb6-a4ed-35e20e301535"
+        },
+        {
+          "name": "catalog",
+          "id": "79141af8-215f-4ce5-8d27-2e1c75f77cea"
+        },
+        {
+          "name": "payments",
+          "id": "fe6800c3-615b-490d-b335-787395b29133"
+        },
+        {
+          "name": "messaging",
+          "id": "c0f7ec63-9b6c-462a-984f-5ed5ccf7cb40"
+        }
+      ]
+    },
+    {
+      "wave": "2",
+      "source": "a39b6764a5980a0f7ddd7c9f28e31ef2635bbc7b",
+      "services": "referrals",
+      "state": "PRODUCTION_WAVE_PASSED",
+      "startedAt": "2026-11-26T12:33:22.526Z",
+      "completedAt": "2026-11-26T12:41:00.862Z",
+      "deployments": [
+        {
+          "name": "referrals",
+          "id": "d895d90f-66c2-4daf-bb8b-a207a7351312"
+        }
+      ]
+    },
+    {
+      "wave": "3",
+      "source": "a39b6764a5980a0f7ddd7c9f28e31ef2635bbc7b",
+      "services": "api-gateway,admin,community,community-kids",
+      "state": "PRODUCTION_WAVE_PASSED",
+      "startedAt": "2026-11-26T12:42:47.925Z",
+      "completedAt": "2026-11-26T12:56:02.588Z",
+      "deployments": [
+        {
+          "name": "api-gateway",
+          "id": "d0258b4d-b432-4a25-8f06-98c19e8203a5"
+        },
+        {
+          "name": "admin",
+          "id": "03d0b7c1-54fc-4ff3-9d13-f33c0d2f35be"
+        },
+        {
+          "name": "community",
+          "id": "ce74828a-828a-45e7-8394-d50685bd985e"
+        },
+        {
+          "name": "community-kids",
+          "id": "458dec45-7c0f-457d-aef7-d58317fdc226"
+        }
+      ]
+    },
+    {
+      "wave": "4",
+      "source": "fa103eb324fe9ff62b097d342d7436a195229463",
+      "services": "funnel",
+      "state": "PRODUCTION_WAVE_PASSED",
+      "startedAt": "2026-11-26T12:45:18.124Z",
+      "completedAt": "2026-11-26T12:53:42.459Z",
+      "deployments": [
+        {
+          "name": "funnel",
+          "id": "855e6247-0ddc-4668-96c6-ba7972444ee6"
+        }
+      ]
+    }
+  ],
+  "canonicalVersion": 4,
+  "normalFirst": {
+    "stage": "first",
+    "pr": 290,
+    "head": "fa103eb324fe9ff62b097d342d7436a195229463",
+    "ci": "completed",
+    "plan": "success",
+    "services": "members,auth,catalog,payments,messaging,referrals,api-gateway,admin,community,community-kids,funnel",
+    "state": "OFFICIAL_DEPLOY_PASSED",
+    "startedAt": "2026-11-26T14:00:49.164Z",
+    "events": [
+      {
+        "state": "WAITING_CI",
+        "at": "2026-11-26T14:00:52.497Z",
+        "ci": "completed",
+        "passed": 13,
+        "plan": "success"
+      },
+      {
+        "state": "CI_AND_PLAN_PASSED",
+        "at": "2026-11-26T14:00:52.501Z"
+      },
+      {
+        "state": "MERGED_EXACT_TREE",
+        "at": "2026-11-26T14:00:55.764Z",
+        "mergeSha": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+        "tree": "79019c1fbea5152697059f88c5bf024a0446f439"
+      },
+      {
+        "state": "DISPATCHING_OFFICIAL_DEPLOY",
+        "at": "2026-11-26T14:00:58.258Z",
+        "dispatchAt": "2026-11-26T14:00:58.258Z"
+      },
+      {
+        "state": "DISPATCH_ACKNOWLEDGED",
+        "at": "2026-11-26T14:01:00.604Z"
+      },
+      {
+        "state": "OFFICIAL_DEPLOY_RUNNING",
+        "at": "2026-11-26T14:01:01.918Z",
+        "runId": 45834759877,
+        "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45834759877"
+      },
+      {
+        "state": "FAILED_REQUIRES_INSPECTION",
+        "at": "2026-11-26T14:01:02.482Z",
+        "failure": "Command failed: gh run view 45834759877 --json status,conclusion,headSha\nfailed to get run: HTTP 404: Not Found (https://api.github.com/repos/informach/sistema-zero/actions/runs/45834759877?exclude_pull_requests=true)\n"
+      },
+      {
+        "state": "OFFICIAL_DEPLOY_RUNNING",
+        "at": "2026-11-26T14:02:04.448Z",
+        "monitoringResumed": true,
+        "repeatedDispatch": false
+      },
+      {
+        "state": "OFFICIAL_DEPLOY_PASSED",
+        "at": "2026-11-26T14:25:39.879Z",
+        "completedAt": "2026-11-26T14:25:39.879Z"
+      }
+    ],
+    "passed": 13,
+    "mergeSha": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+    "tree": "79019c1fbea5152697059f88c5bf024a0446f439",
+    "dispatchAt": "2026-11-26T14:00:58.258Z",
+    "runId": 45834759877,
+    "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45834759877",
+    "monitoringResumed": true,
+    "repeatedDispatch": false,
+    "completedAt": "2026-11-26T14:25:39.879Z",
+    "officialResult": {
+      "state": "PRODUCTION_WAVE_PASSED",
+      "sha": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+      "source": {
+        "kind": "production-promoted-source",
+        "sha": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+        "approvedHead": "fa103eb324fe9ff62b097d342d7436a195229463",
+        "tree": "79019c1fbea5152697059f88c5bf024a0446f439",
+        "ci": {
+          "run": 45824448955,
+          "attempt": 1,
+          "passedJobs": 9
+        },
+        "planArtifact": {
+          "id": 15118698772,
+          "run": 45824448947
+        }
+      },
+      "publishedVersion": 4,
+      "deployments": [
+        {
+          "name": "members",
+          "id": "8a2f41c2-ef55-4d39-a3a9-d053f04299cc"
+        },
+        {
+          "name": "auth",
+          "id": "b0f79c16-6eb8-40aa-ac89-8f02e9e24300"
+        },
+        {
+          "name": "catalog",
+          "id": "aacbde86-7d24-422b-865d-bc38d9934918"
+        },
+        {
+          "name": "payments",
+          "id": "e9f980a1-6e35-406b-8825-da431b4eb985"
+        },
+        {
+          "name": "referrals",
+          "id": "916b4a7a-4f1d-42a9-8acd-506d4d5963e2"
+        },
+        {
+          "name": "messaging",
+          "id": "7d7e9a76-6fdc-4e27-bffc-fa3f7783e138"
+        },
+        {
+          "name": "api-gateway",
+          "id": "17604ef0-bf57-460e-83be-8f8df2a480f5"
+        },
+        {
+          "name": "admin",
+          "id": "f09c09ba-a33d-4702-a77d-2716f5699ff6"
+        },
+        {
+          "name": "community",
+          "id": "48bbbf42-7b96-47b1-b23e-b479ce75b2cb"
+        },
+        {
+          "name": "community-kids",
+          "id": "011e9129-26f5-4d49-aefa-2c5c1e30e093"
+        },
+        {
+          "name": "funnel",
+          "id": "150c3927-a91e-4716-bc52-b2335daa7368"
+        }
+      ]
+    }
+  },
+  "normalSecond": {
+    "stage": "second",
+    "pr": 291,
+    "head": "873a9c59ef4c653e363d8789f076ff9ad08225aa",
+    "ci": "completed",
+    "plan": "success",
+    "services": "members,auth",
+    "state": "FAILED_REQUIRES_INSPECTION",
+    "startedAt": "2026-11-26T14:02:22.747Z",
+    "events": [
+      {
+        "state": "WAITING_FIRST_OFFICIAL_DEPLOY",
+        "at": "2026-11-26T14:02:22.748Z"
+      },
+      {
+        "state": "WAITING_CI",
+        "at": "2026-11-26T14:25:58.356Z",
+        "ci": "completed",
+        "passed": 13,
+        "plan": "success"
+      },
+      {
+        "state": "CI_AND_PLAN_PASSED",
+        "at": "2026-11-26T14:25:58.358Z"
+      },
+      {
+        "state": "MERGED_EXACT_TREE",
+        "at": "2026-11-26T14:26:08.512Z",
+        "mergeSha": "027f895b8a67300a4bae28f86423953893a1a289",
+        "tree": "3a40e057c51d46e1870cb071e12eef1d7e261359"
+      },
+      {
+        "state": "DISPATCHING_OFFICIAL_DEPLOY",
+        "at": "2026-11-26T14:26:09.886Z",
+        "dispatchAt": "2026-11-26T14:26:09.886Z"
+      },
+      {
+        "state": "DISPATCH_ACKNOWLEDGED",
+        "at": "2026-11-26T14:26:12.077Z"
+      },
+      {
+        "state": "OFFICIAL_DEPLOY_RUNNING",
+        "at": "2026-11-26T14:26:44.808Z",
+        "runId": 45838983875,
+        "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45838983875"
+      },
+      {
+        "state": "FAILED_REQUIRES_INSPECTION",
+        "at": "2026-11-26T14:43:47.669Z",
+        "failure": "Deploy oficial terminou failure"
+      },
+      {
+        "state": "DISPATCHING_OFFICIAL_COMPLEMENT",
+        "at": "2026-11-26T14:50:34.139Z",
+        "dispatchAt": "2026-11-26T14:50:34.138Z",
+        "complementReason": "Todos os cinco deployments originais foram reconferidos sem mutação; repetir a onda canônica pelo workflow oficial para concluir o registro operacional."
+      },
+      {
+        "state": "DISPATCH_ACKNOWLEDGED",
+        "at": "2026-11-26T14:50:36.192Z"
+      },
+      {
+        "state": "OFFICIAL_DEPLOY_RUNNING",
+        "at": "2026-11-26T14:50:37.823Z",
+        "runId": 45843053362,
+        "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45843053362"
+      },
+      {
+        "state": "FAILED_REQUIRES_INSPECTION",
+        "at": "2026-11-26T14:52:13.490Z",
+        "failure": "Deploy oficial terminou failure"
+      }
+    ],
+    "passed": 13,
+    "mergeSha": "027f895b8a67300a4bae28f86423953893a1a289",
+    "tree": "3a40e057c51d46e1870cb071e12eef1d7e261359",
+    "dispatchAt": "2026-11-26T14:50:34.138Z",
+    "initialAttempt": {
+      "runId": 45838983875,
+      "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45838983875",
+      "services": "members,auth,admin,community,community-kids",
+      "workflowConclusion": "failure",
+      "failure": "Deploy oficial terminou failure",
+      "readOnlyVerification": {
+        "state": "READ_ONLY_RECOVERY_VERIFIED",
+        "verifiedAt": "2026-11-26T14:49:03.241Z",
+        "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+        "source": {
+          "kind": "production-promoted-source",
+          "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+          "approvedHead": "873a9c59ef4c653e363d8789f076ff9ad08225aa",
+          "tree": "3a40e057c51d46e1870cb071e12eef1d7e261359",
+          "ci": {
+            "run": 45823780172,
+            "attempt": 1,
+            "passedJobs": 9
+          },
+          "planArtifact": {
+            "id": 15118772697,
+            "run": 45823779952
+          }
+        },
+        "canonical": {
+          "status": "published",
+          "version": 4
+        },
+        "deployments": [
+          {
+            "name": "members",
+            "id": "3e84b05b-bebd-4230-bb91-08e5d78ed31d",
+            "status": "SUCCESS",
+            "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+            "previousId": "8a2f41c2-ef55-4d39-a3a9-d053f04299cc",
+            "previousStatus": "REMOVED"
+          },
+          {
+            "name": "auth",
+            "id": "5be4e269-a6d1-489e-a27b-3f5740d20a25",
+            "status": "SUCCESS",
+            "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+            "previousId": "b0f79c16-6eb8-40aa-ac89-8f02e9e24300",
+            "previousStatus": "REMOVED"
+          },
+          {
+            "name": "admin",
+            "id": "784df78d-e90d-4866-bd4b-093e081f0637",
+            "status": "SUCCESS",
+            "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+            "previousId": "f09c09ba-a33d-4702-a77d-2716f5699ff6",
+            "previousStatus": "REMOVED"
+          },
+          {
+            "name": "community",
+            "id": "47d826e8-4b90-44d0-9e90-1b0e606da8ac",
+            "status": "SUCCESS",
+            "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+            "previousId": "48bbbf42-7b96-47b1-b23e-b479ce75b2cb",
+            "previousStatus": "REMOVED"
+          },
+          {
+            "name": "community-kids",
+            "id": "70d48906-3440-4185-9765-b25d84b3348f",
+            "status": "SUCCESS",
+            "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+            "previousId": "011e9129-26f5-4d49-aefa-2c5c1e30e093",
+            "previousStatus": "REMOVED"
+          }
+        ],
+        "configurationChanges": 0,
+        "nativeTriggersDisabled": true,
+        "newDeploymentsSent": 0,
+        "events": [
+          {
+            "stage": "members-first-poll",
+            "deployment": "3e84b05b-bebd-4230-bb91-08e5d78ed31d"
+          },
+          {
+            "stage": "auth-first-poll",
+            "deployment": "5be4e269-a6d1-489e-a27b-3f5740d20a25"
+          },
+          {
+            "stage": "admin-first-poll",
+            "deployment": "784df78d-e90d-4866-bd4b-093e081f0637"
+          },
+          {
+            "stage": "community-first-poll",
+            "deployment": "47d826e8-4b90-44d0-9e90-1b0e606da8ac"
+          },
+          {
+            "stage": "community-kids-first-poll",
+            "deployment": "70d48906-3440-4185-9765-b25d84b3348f"
+          }
+        ]
+      }
+    },
+    "complementReason": "Todos os cinco deployments originais foram reconferidos sem mutação; repetir a onda canônica pelo workflow oficial para concluir o registro operacional.",
+    "runId": 45843053362,
+    "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45843053362",
+    "failure": "Deploy oficial terminou failure"
+  },
+  "ambassador": {
+    "name": "Vivianne Lima",
+    "audience": "kids",
+    "url": "https://sistemazero.com.br/i/vivianne-e8ez/frustracoes",
+    "expiresAt": null,
+    "campaignCreated": false,
+    "offer": "como-ajudar-seu-filho-autista-nas-frustracoes-1-ano",
+    "priceCents": 6700,
+    "accessMonths": 12,
+    "giftAvailable": false
+  },
+  "activation": {
+    "primaryOffers": 8,
+    "paidOffers": [
+      {
+        "slug": "cade-todo-mundo-1-ano",
+        "priceCents": 3700,
+        "mural": "kids"
+      },
+      {
+        "slug": "cade-todo-mundo-adulto-1-ano",
+        "priceCents": 3700,
+        "mural": "adult"
+      },
+      {
+        "slug": "transformando-o-vilao-em-aliado-1-ano",
+        "priceCents": 2700
+      },
+      {
+        "slug": "como-ajudar-seu-filho-autista-nas-frustracoes-1-ano",
+        "priceCents": 6700
+      }
+    ],
+    "paidTerms": {
+      "accessMonths": 12,
+      "guaranteeDays": 7,
+      "allowCoupon": true,
+      "autoRenew": false
+    },
+    "gifts": {
+      "offerSlugs": [
+        "cade-todo-mundo-7-dias",
+        "cade-todo-mundo-adulto-7-dias",
+        "transformando-o-vilao-em-aliado-presente"
+      ],
+      "accessDays": 15,
+      "advertisedDays": 7,
+      "extraDays": 8,
+      "previousRedemptionTermsPreserved": true
+    },
+    "parentsCourseSalesLinks": 2,
+    "ambassadorOfferOptions": 11,
+    "messagingTemplates": 21,
+    "legacyBefore": "2026-11-26T12:28:15.681Z",
+    "guideRedirect": {
+      "from": "/kids/vilao-em-aliado",
+      "to": "/i/vilao-em-aliado",
+      "until": "2026-12-26T12:52:08.847Z"
+    },
+    "backfill": {
+      "missingGifts": 0,
+      "missingConversions": 0,
+      "availableGiftAcquisitionsAtVerification": 23,
+      "recordedConversionsAtVerification": 0,
+      "originInventedForOldPayments": false
+    }
+  },
+  "checks": {
+    "public": {
+      "target": "production",
+      "verifiedAt": "2026-11-26T14:27:40.582Z",
+      "results": [
+        {
+          "path": "/kids/comunidade-dos-criadores/oferta",
+          "status": 200,
+          "priceFound": "97"
+        },
+        {
+          "path": "/pro/comunidade-dos-criadores/oferta",
+          "status": 200,
+          "priceFound": "97"
+        },
+        {
+          "path": "/kids/desafio-primeiro-jogo/oferta",
+          "status": 200,
+          "priceFound": "67"
+        },
+        {
+          "path": "/pro/desafio-primeiro-jogo/oferta",
+          "status": 200,
+          "priceFound": "67"
+        },
+        {
+          "path": "/kids/cade-todo-mundo/oferta",
+          "status": 200,
+          "priceFound": "37"
+        },
+        {
+          "path": "/pro/cade-todo-mundo/oferta",
+          "status": 200,
+          "priceFound": "37"
+        },
+        {
+          "path": "/kids/vilao-em-aliado/oferta",
+          "status": 200,
+          "priceFound": "27"
+        },
+        {
+          "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta",
+          "status": 200,
+          "priceFound": "67"
+        },
+        {
+          "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+          "status": 200,
+          "priceFound": "67"
+        },
+        {
+          "ambassador": "vivianne-e8ez",
+          "offerToCheckout": true,
+          "priceCents": 6700,
+          "checkoutArtwork": true,
+          "noPaymentSubmitted": true
+        },
+        {
+          "courseWidth": 320,
+          "noHorizontalOverflow": true
+        },
+        {
+          "courseWidth": 390,
+          "noHorizontalOverflow": true
+        },
+        {
+          "courseWidth": 768,
+          "noHorizontalOverflow": true
+        },
+        {
+          "courseWidth": 1440,
+          "noHorizontalOverflow": true
+        },
+        {
+          "originCookie": true,
+          "httpOnly": true,
+          "secure": true,
+          "place": "pais-curso-fechado"
+        }
+      ]
+    },
+    "legacyLinks": {
+      "state": "PASS",
+      "verifiedAt": "2026-11-26T21:28:48.176Z",
+      "results": [
+        {
+          "path": "/kids/vilao-em-aliado?utm_source=release-proof",
+          "status": 302,
+          "location": "/i/vilao-em-aliado?utm_source=release-proof"
+        },
+        {
+          "path": "/bolsa/laopa-20261113",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?presente=laopa-20261113"
+        },
+        {
+          "path": "/i/laopa-20261113",
+          "status": 302,
+          "location": "/bolsa/laopa-20261113"
+        },
+        {
+          "path": "/bolsa/vilao-em-aliado",
+          "status": 302,
+          "location": "/kids/vilao-em-aliado/oferta?presente=vilao-em-aliado"
+        },
+        {
+          "path": "/i/vivianne-e8ez/cade",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?indicacao=vivianne-e8ez"
+        },
+        {
+          "path": "/i/vivianne-s4mx/cade",
+          "status": 302,
+          "location": "/pro/cade-todo-mundo/oferta?indicacao=vivianne-s4mx"
+        },
+        {
+          "path": "/cupom/LAOPA131126?oferta=desafio-primeiro-jogo-30-dias&publico=kids&event_code=laopa-20261113",
+          "status": 302,
+          "location": "/kids/desafio-primeiro-jogo/oferta?cupom=LAOPA131126&event_code=laopa-20261113&indicacao=laopa-20261113"
+        },
+        {
+          "path": "/bolsa/vilao-em-aliado-cade",
+          "status": 302,
+          "location": "https://kids.sistemazero.com.br/pais/cursos/transformando-o-vilao-em-aliado"
+        },
+        {
+          "path": "/i/vilao-em-aliado-cade",
+          "status": 302,
+          "location": "/bolsa/vilao-em-aliado-cade"
+        },
+        {
+          "path": "/i/vivianne-e8ez/frustracoes",
+          "status": 302,
+          "location": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez"
+        },
+        {
+          "path": "/i/vivianne-e8ez/frustracoes/presente",
+          "status": 404,
+          "location": null
+        }
+      ],
+      "couponCampaignOrigin": true,
+      "couponDiscount3350": true,
+      "courseBenefitRequiresAuthenticatedCourse": true,
+      "vivianneNoGift": true,
+      "paymentSubmitted": false
+    },
+    "miniCheckout": {
+      "target": "production",
+      "verifiedAt": "2026-11-26T14:48:34.012Z",
+      "closedParentsCourse": true,
+      "miniCheckoutOpened": true,
+      "priceCents": 6700,
+      "pix": true,
+      "card": true,
+      "coupon": true,
+      "noPaymentSubmitted": true,
+      "mobileNoOverflow": true
+    },
+    "syntheticCleanup": {
+      "cleaned": true,
+      "grantRevoked": true,
+      "status": "blocked"
+    },
+    "adminOrigins": {
+      "adminStatus": 200,
+      "staffStatus": 403
+    },
+    "paymentSubmitted": false,
+    "testMessagesSent": false,
+    "referralsAfterOfficialDeploy": {
+      "verifiedAt": "2026-11-26T14:24:28.298Z",
+      "paymentsHistoryEndpoint": true,
+      "catalogOfferResolved": true,
+      "counts": [
+        {
+          "acquisitions": 24,
+          "ambassador_offers": 11,
+          "conversions": 0
+        }
+      ],
+      "originReport": {
+        "status": 200,
+        "totals": {
+          "newPeople": 23,
+          "gifts": 23,
+          "purchases": 0,
+          "subscriptions": 0,
+          "revenueCents": "0",
+          "referralShare": 0
+        },
+        "truncated": false,
+        "staffDenied": true
+      },
+      "policy": {
+        "monthlyCents": 3000,
+        "annualCents": 8000,
+        "personalWindowDays": 45,
+        "matureHours": 180,
+        "legacyBefore": "2026-11-26T12:28:15.681Z"
+      },
+      "offer": {
+        "offerId": "98049085-2891-4aa0-8fa4-28c61bf0b354",
+        "slug": "como-ajudar-seu-filho-autista-nas-frustracoes-1-ano",
+        "audience": "kids",
+        "productSku": "como-ajudar-seu-filho-autista-nas-frustracoes"
+      }
+    },
+    "avatarAfterSecondDeploy": {
+      "verifiedAt": "2026-11-26T14:32:28.218Z",
+      "target": "production",
+      "subject": "synthetic-customer",
+      "readOnly": true,
+      "avatarStatus": 200,
+      "photoFramingContract": true,
+      "framing": null,
+      "syntheticAccountRemainsBlocked": true
+    },
+    "checkoutArtwork": {
+      "verifiedAt": "2026-11-26T13:11:23.461Z",
+      "results": [
+        {
+          "width": 1440,
+          "artworkLoaded": true,
+          "noHorizontalOverflow": true
+        },
+        {
+          "width": 390,
+          "artworkLoaded": true,
+          "noHorizontalOverflow": true
+        }
+      ],
+      "noPaymentSubmitted": true
+    },
+    "stagingVivianneCatalog": {
+      "verifiedAt": "2026-11-26T13:39:09.211Z",
+      "paidOffers": 1,
+      "priceCents": 6700,
+      "giftOffers": 0
+    },
+    "historicalLegacyLinks": {
+      "verifiedAt": "2026-11-26T14:27:38.416Z",
+      "results": [
+        {
+          "path": "/kids/vilao-em-aliado?utm_source=deploy-proof",
+          "status": 302,
+          "location": "/i/vilao-em-aliado?utm_source=deploy-proof"
+        },
+        {
+          "path": "/bolsa/vilao-em-aliado?utm_source=deploy-proof",
+          "status": 302,
+          "location": "/kids/vilao-em-aliado/oferta?presente=vilao-em-aliado&utm_source=deploy-proof"
+        },
+        {
+          "path": "/bolsa/vilao-em-aliado-cade?utm_source=deploy-proof",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?presente=vilao-em-aliado-cade&utm_source=deploy-proof"
+        },
+        {
+          "path": "/bolsa/laopa-20261113?utm_source=deploy-proof",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?presente=laopa-20261113&utm_source=deploy-proof"
+        },
+        {
+          "path": "/cupom/LAOPA131126?oferta=desafio-primeiro-jogo-30-dias&publico=kids",
+          "status": 302,
+          "location": "/kids/desafio-primeiro-jogo/oferta?cupom=LAOPA131126"
+        },
+        {
+          "path": "/i/vivianne-s4mx/cade",
+          "status": 302,
+          "location": "/pro/cade-todo-mundo/oferta?indicacao=vivianne-s4mx"
+        },
+        {
+          "path": "/i/vivianne-e8ez/cade",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?indicacao=vivianne-e8ez"
+        },
+        {
+          "path": "/i/vivianne-e8ez/frustracoes",
+          "status": 302,
+          "location": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez"
+        },
+        {
+          "path": "/i/vivianne-e8ez/frustracoes/presente",
+          "status": 404,
+          "reason": "Somente oferta de compra"
+        }
+      ],
+      "ambassadorOriginCookie": true
+    }
+  },
+  "artwork": {
+    "stagingLocalCommit": "8ce00dedb",
+    "firstSource": "fa103eb324fe9ff62b097d342d7436a195229463",
+    "originalsAndWebCopies": "comercial/",
+    "checkoutImage": "checkout-capa.webp",
+    "offerImages": ["oferta-antecipar.webp", "oferta-acolher.webp"]
+  },
+  "limitations": [
+    "A origem registra cada aquisição; compra avulsa de curso não gera o bônus automático da primeira Comunidade.",
+    "Histórico importado depende dos registros de resgates/conversões existentes, sem inventar origem de vendas antigas.",
+    "Checkout de produção conferido sem enviar pagamento; emissão e entrega por pagamento cobertas nas suítes.",
+    "A rota legada de boleto preserva o payload anterior para idempotência; novos checkouts usam Pix/cartão."
+  ],
+  "controllerFix": {
+    "pullRequest": 292,
+    "url": "https://github.com/informach/sistema-zero/pull/292",
+    "head": "49c60358f44f084bfeeeb2a249466691f489e706",
+    "stagingLocalCommit": "da3a17030",
+    "ciRun": 45848643226,
+    "planRun": 45848643481,
+    "files": 4,
+    "localChecks": {
+      "baselineFailures": 5,
+      "operationalTestsPassed": 367,
+      "operationalTestsFailed": 0
+    },
+    "cause": {
+      "provider": "Railway API",
+      "httpStatus": 429,
+      "remaining": 0,
+      "retryAfterSeconds": 60,
+      "phase": "native-trigger-check",
+      "defect": "O prazo não era encaminhado ao transporte de consultas com espera limitada."
+    },
+    "realDiagnostics": {
+      "before": {
+        "run": 45844349028,
+        "result": "429 no primeiro read, nenhuma publicação"
+      },
+      "after": {
+        "run": 45846185800,
+        "result": "todas as leituras e a barreira canônica aprovadas, nenhuma publicação"
+      }
+    },
+    "publication": {
+      "stage": "third",
+      "pr": 292,
+      "head": "49c60358f44f084bfeeeb2a249466691f489e706",
+      "ci": "completed",
+      "plan": "success",
+      "services": "referrals",
+      "state": "OFFICIAL_DEPLOY_PASSED",
+      "startedAt": "2026-11-26T15:24:30.485Z",
+      "events": [
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:24:33.656Z",
+          "ci": "in_progress",
+          "passed": 0,
+          "plan": "in_progress"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:25:06.873Z",
+          "ci": "in_progress",
+          "passed": 0,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:25:40.194Z",
+          "ci": "in_progress",
+          "passed": 1,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:26:13.380Z",
+          "ci": "in_progress",
+          "passed": 2,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:27:19.823Z",
+          "ci": "in_progress",
+          "passed": 3,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:28:26.339Z",
+          "ci": "in_progress",
+          "passed": 4,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:29:33.297Z",
+          "ci": "in_progress",
+          "passed": 5,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:30:39.902Z",
+          "ci": "in_progress",
+          "passed": 6,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:31:46.706Z",
+          "ci": "in_progress",
+          "passed": 7,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:37:19.625Z",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:39:32.884Z",
+          "ci": "in_progress",
+          "passed": 9,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:45:09.368Z",
+          "ci": "in_progress",
+          "passed": 10,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:45:49.056Z",
+          "ci": "in_progress",
+          "passed": 11,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T15:49:43.939Z",
+          "ci": "in_progress",
+          "passed": 12,
+          "plan": "success"
+        },
+        {
+          "state": "WAITING_CI",
+          "at": "2026-11-26T16:52:22.998Z",
+          "ci": "completed",
+          "passed": 13,
+          "plan": "success"
+        },
+        {
+          "state": "CI_AND_PLAN_PASSED",
+          "at": "2026-11-26T16:52:23.001Z"
+        },
+        {
+          "state": "MERGED_EXACT_TREE",
+          "at": "2026-11-26T16:52:25.331Z",
+          "mergeSha": "920fc09abb9e249130d99b4d266cf2a0c8d844ea",
+          "tree": "e0c97aabfc0ff0209377e06e2899cc51cfd708f4"
+        },
+        {
+          "state": "DISPATCHING_OFFICIAL_DEPLOY",
+          "at": "2026-11-26T16:52:26.781Z",
+          "dispatchAt": "2026-11-26T16:52:26.781Z"
+        },
+        {
+          "state": "DISPATCH_ACKNOWLEDGED",
+          "at": "2026-11-26T16:52:28.662Z"
+        },
+        {
+          "state": "OFFICIAL_DEPLOY_RUNNING",
+          "at": "2026-11-26T16:52:30.091Z",
+          "runId": 45862730855,
+          "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45862730855"
+        },
+        {
+          "state": "OFFICIAL_DEPLOY_PASSED",
+          "at": "2026-11-26T16:58:10.821Z",
+          "completedAt": "2026-11-26T16:58:10.821Z"
+        }
+      ],
+      "passed": 13,
+      "selectionChange": {
+        "before": "funnel",
+        "after": "referrals",
+        "at": "2026-11-26T16:52:19.687Z",
+        "reason": "Validar controlador com serviço fora da nova leva manual, sem sobrescrever o Funil novo.",
+        "beforeAnyDispatch": true
+      },
+      "mergeSha": "920fc09abb9e249130d99b4d266cf2a0c8d844ea",
+      "tree": "e0c97aabfc0ff0209377e06e2899cc51cfd708f4",
+      "dispatchAt": "2026-11-26T16:52:26.781Z",
+      "runId": 45862730855,
+      "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45862730855",
+      "completedAt": "2026-11-26T16:58:10.821Z",
+      "officialResult": {
+        "state": "PRODUCTION_WAVE_PASSED",
+        "sha": "920fc09abb9e249130d99b4d266cf2a0c8d844ea",
+        "source": {
+          "kind": "production-promoted-source",
+          "sha": "920fc09abb9e249130d99b4d266cf2a0c8d844ea",
+          "approvedHead": "49c60358f44f084bfeeeb2a249466691f489e706",
+          "tree": "e0c97aabfc0ff0209377e06e2899cc51cfd708f4",
+          "ci": {
+            "run": 45848643226,
+            "attempt": 1,
+            "passedJobs": 9
+          },
+          "planArtifact": {
+            "id": 15132451414,
+            "run": 45848643481
+          }
+        },
+        "publishedVersion": 4,
+        "deployments": [
+          {
+            "name": "referrals",
+            "id": "ac30926d-04ff-496a-bbea-d0f3e4b1c53f"
+          }
+        ]
+      }
+    }
+  },
+  "completion": {
+    "featuresPublishedAndVerified": true,
+    "secondDeploymentsReadOnlyVerified": true,
+    "operationalProcessCompleted": true,
+    "productionIncludingAdditionalRequestsComplete": true,
+    "latestNormalPullRequest": 296,
+    "latestOfficialSource": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+    "stagingBusinessRegistrationVerified": true
+  },
+  "permanentBenefit": {
+    "updatedAt": "2026-11-26T18:51:29.922Z",
+    "productionFeaturePublished": true,
+    "normalRegularizationComplete": false,
+    "manualSource": "6c245bf73cf028237937f4a5b137a12f84f35cee",
+    "approvedNormalSource": "ca7d5c6b226e4c97c01f0498aeb60178fa0a98f3",
+    "normalPullRequest": 294,
+    "normalCiRun": 45876725356,
+    "normalObservedState": "WAITING_MANUAL_AND_CI",
+    "normalStatus": "aguardando CI completo, merge protegido e publicação oficial; falha de prazo do teste Windows investigada, com repetição completa programada",
+    "courseBenefit": {
+      "state": "COURSE_BENEFIT_CONVERTED_AND_VERIFIED",
+      "verifiedAt": "2026-11-26T18:29:32.110Z",
+      "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+      "benefitId": "fd741378-dffd-478e-ac5c-f89c948b7f9e",
+      "code": "vilao-em-aliado-cade",
+      "converted": true,
+      "originalRedemptionsPreserved": 2,
+      "originalAcquisitionsPreserved": 2,
+      "fingerprints": {
+        "redemptions": "33d241e1fa287d99a5e606ae2787acf0f6865fdf4deff5190cc56c31878c5bf2",
+        "acquisitions": "8666824713211db5cd654d6a40554b89275694d7585bb7fb1c8c4fe5d794a532"
+      },
+      "archivedHistoryRows": 2,
+      "totalGifts": 2,
+      "reportStatus": 200,
+      "staffStatus": 403,
+      "publicRedemptionAvailable": false,
+      "campaigns": [
+        {
+          "code": "laopa-20261113",
+          "name": "Laopa - palestra de 13 de novembro de 2026, às 20h",
+          "ends_at": "2026-12-13 03:00:00+00"
+        },
+        {
+          "code": "vilao-em-aliado",
+          "name": "Guia para pais — acesso de presente ao minicurso",
+          "ends_at": "2030-01-01 03:00:00+00"
+        }
+      ],
+      "courseId": "3edc936c-5b72-4dd9-9c33-0b66e44d5a8b",
+      "lessonId": "0947bc6e-ec79-4a8b-a390-e58764ab4cf6",
+      "blockId": "142105fd-0a3f-5066-af79-3e8e56ce92a8",
+      "manifestPublished": true,
+      "immediateOrigin": "course",
+      "upstreamOriginSeparate": true,
+      "historicalUnknownPreserved": true,
+      "availability": "enquanto houver acesso ao guia; sem calendário próprio"
+    },
+    "linksVerified": {
+      "state": "PASS",
+      "verifiedAt": "2026-11-26T18:50:45.392Z",
+      "results": [
+        {
+          "path": "/kids/vilao-em-aliado?utm_source=release-proof",
+          "status": 302,
+          "location": "/i/vilao-em-aliado?utm_source=release-proof"
+        },
+        {
+          "path": "/bolsa/laopa-20261113",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?presente=laopa-20261113"
+        },
+        {
+          "path": "/i/laopa-20261113",
+          "status": 302,
+          "location": "/bolsa/laopa-20261113"
+        },
+        {
+          "path": "/bolsa/vilao-em-aliado",
+          "status": 302,
+          "location": "/kids/vilao-em-aliado/oferta?presente=vilao-em-aliado"
+        },
+        {
+          "path": "/i/vivianne-e8ez/cade",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?indicacao=vivianne-e8ez"
+        },
+        {
+          "path": "/i/vivianne-s4mx/cade",
+          "status": 302,
+          "location": "/pro/cade-todo-mundo/oferta?indicacao=vivianne-s4mx"
+        },
+        {
+          "path": "/cupom/LAOPA131126?oferta=desafio-primeiro-jogo-30-dias&publico=kids&event_code=laopa-20261113",
+          "status": 302,
+          "location": "/kids/desafio-primeiro-jogo/oferta?cupom=LAOPA131126&event_code=laopa-20261113&indicacao=laopa-20261113"
+        },
+        {
+          "path": "/bolsa/vilao-em-aliado-cade",
+          "status": 302,
+          "location": "https://kids.sistemazero.com.br/pais/cursos/transformando-o-vilao-em-aliado"
+        },
+        {
+          "path": "/i/vilao-em-aliado-cade",
+          "status": 302,
+          "location": "/bolsa/vilao-em-aliado-cade"
+        },
+        {
+          "path": "/i/vivianne-e8ez/frustracoes",
+          "status": 302,
+          "location": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez"
+        },
+        {
+          "path": "/i/vivianne-e8ez/frustracoes/presente",
+          "status": 404,
+          "location": null
+        }
+      ],
+      "couponCampaignOrigin": true,
+      "couponDiscount3350": true,
+      "courseBenefitRequiresAuthenticatedCourse": true,
+      "vivianneNoGift": true,
+      "paymentSubmitted": false
+    },
+    "checks": {
+      "core": {
+        "pass": 3353,
+        "fail": 0
+      },
+      "memberShell": {
+        "pass": 2819,
+        "skip": 2,
+        "fail": 0
+      },
+      "members": {
+        "pass": 2447,
+        "skip": 778,
+        "fail": 0
+      },
+      "admin": {
+        "pass": 1038,
+        "fail": 0
+      },
+      "funnel": {
+        "pass": 759,
+        "skip": 6,
+        "fail": 0
+      },
+      "referralsRealPostgres": {
+        "pass": 330,
+        "fail": 0
+      },
+      "gateway": {
+        "pass": 336,
+        "skip": 2,
+        "fail": 0
+      },
+      "types": {
+        "core": "pass",
+        "memberShell": "pass",
+        "members": "pass",
+        "admin": "pass",
+        "referrals": "pass",
+        "gateway": "pass",
+        "funnel": "pass"
+      },
+      "funnelBuild": "pass",
+      "editorAndHttpAdditional": {
+        "pass": 2,
+        "fail": 0
+      },
+      "courseBenefitDtoAndDraft": {
+        "pass": 20,
+        "fail": 0
+      },
+      "benefitRealDatabase": {
+        "pass": 4,
+        "expectations": 34,
+        "fail": 0
+      },
+      "browserWidths": [390, 1440],
+      "originsSeparated": true,
+      "unknownOriginPreserved": true,
+      "dateFiltersAndCsv": true,
+      "canonicalVersion": 4,
+      "configurationChanges": 0,
+      "newEnvironmentVariables": 0,
+      "paymentSubmitted": false,
+      "testMessagesSent": false,
+      "courseGuards": {
+        "pass": 919,
+        "fail": 0
+      }
+    },
+    "staging": {
+      "localMerged": true,
+      "remoteBusinessRegistrationVerified": false,
+      "publicationOwnedByOtherSession": true
+    },
+    "backupSha256": "5cfcd0c8aee7b2680d5739504472f178ef8f7c923abd24e3d0dbc05dbc25f83c",
+    "paymentSubmitted": false,
+    "testMessagesSent": false
+  },
+  "workshopRelease": {
+    "updatedAt": "2026-11-26T21:28:54.579Z",
+    "productionPublished": true,
+    "normalRegularizationComplete": true,
+    "source": {
+      "reviewed": true,
+      "pr": 295,
+      "sha": "2237b3ea61118badaf0494bfcfe2325c78cc50d2",
+      "tree": "ae05f99400f4694e627facd94cf927e9d50c1ef5",
+      "ciRun": 45883785338,
+      "planRun": 45883785199,
+      "services": "funnel",
+      "checks": {
+        "testsPassed": 766,
+        "testsFailed": 0,
+        "testsSkipped": 6,
+        "typeErrors": 0,
+        "build": "pass",
+        "browserWidths": [320, 390, 768, 1440],
+        "configurationChanges": 0
+      }
+    },
+    "sourceStagingCommits": ["841df0d59", "ce86a01d5", "6db1b97c0", "499ae7dc5"],
+    "deployments": [
+      {
+        "name": "funnel",
+        "id": "d709a4b8-55e2-4b62-baa6-cf2cf9de6a32"
+      }
+    ],
+    "manualCompletedAt": "2026-11-26T19:35:31.458Z",
+    "normal": {
+      "pr": 296,
+      "head": "fd8923232b6a73e925c176261664d5f652c0b891",
+      "ciRun": 45886332315,
+      "planRun": 45886332411,
+      "services": "members,auth,referrals,api-gateway,admin,community,community-kids,funnel",
+      "state": "OFFICIAL_DEPLOY_PASSED",
+      "startedAt": "2026-11-26T19:55:57.775Z",
+      "events": [
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:56:00.819Z",
+          "worker": "pending",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:00:25.967Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:01:32.454Z",
+          "worker": "REGRESSION_FAILED_REQUIRES_INSPECTION",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:03:46.170Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:06:31.565Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 9,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:08:43.786Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 10,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:13:08.710Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 11,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:17:00.216Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 12,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T21:00:08.589Z",
+          "worker": "PASS",
+          "ci": "completed",
+          "passed": 13,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "CI_PLAN_AND_MANUAL_PASSED",
+          "at": "2026-11-26T21:00:09.382Z"
+        },
+        {
+          "state": "MERGED_EXACT_TREE",
+          "at": "2026-11-26T21:00:16.734Z",
+          "mergeSha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+          "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4"
+        },
+        {
+          "state": "DISPATCHING_OFFICIAL_DEPLOY",
+          "at": "2026-11-26T21:00:18.166Z",
+          "dispatchAt": "2026-11-26T21:00:18.166Z"
+        },
+        {
+          "state": "DISPATCH_ACKNOWLEDGED",
+          "at": "2026-11-26T21:00:20.159Z"
+        },
+        {
+          "state": "OFFICIAL_DEPLOY_RUNNING",
+          "at": "2026-11-26T21:00:21.594Z",
+          "runId": 45895045759,
+          "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45895045759"
+        },
+        {
+          "state": "OFFICIAL_DEPLOY_PASSED",
+          "at": "2026-11-26T21:28:11.709Z",
+          "completedAt": "2026-11-26T21:28:11.709Z"
+        }
+      ],
+      "worker": "PASS",
+      "ci": "completed",
+      "passed": 13,
+      "plan": "success",
+      "manual": "PRODUCTION_WAVE_PASSED",
+      "mergeSha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+      "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4",
+      "dispatchAt": "2026-11-26T21:00:18.166Z",
+      "runId": 45895045759,
+      "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45895045759",
+      "completedAt": "2026-11-26T21:28:11.709Z"
+    },
+    "originalNormal": {
+      "pr": 295,
+      "head": "2237b3ea61118badaf0494bfcfe2325c78cc50d2",
+      "ciRun": 45883785338,
+      "planRun": 45883785199,
+      "services": "funnel",
+      "state": "SUPERSEDED_BY_PR296",
+      "startedAt": "2026-11-26T19:33:08.213Z",
+      "events": [
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:33:11.571Z",
+          "ci": "in_progress",
+          "passed": 4,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:33:45.135Z",
+          "ci": "in_progress",
+          "passed": 5,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:34:51.622Z",
+          "ci": "in_progress",
+          "passed": 6,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:35:25.061Z",
+          "ci": "in_progress",
+          "passed": 7,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:35:58.299Z",
+          "ci": "in_progress",
+          "passed": 7,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:37:04.748Z",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:43:09.817Z",
+          "ci": "in_progress",
+          "passed": 9,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:47:39.661Z",
+          "ci": "in_progress",
+          "passed": 10,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        }
+      ],
+      "ci": "in_progress",
+      "passed": 10,
+      "plan": "success",
+      "manual": "PRODUCTION_WAVE_PASSED",
+      "supersededBy": {
+        "pr": 296,
+        "head": "fd8923232b6a73e925c176261664d5f652c0b891",
+        "at": "2026-11-26T19:48:38.006Z",
+        "reason": "Promoção seletiva consolidada da árvore mais recente; impedir que publicações anteriores sobrescrevam os ajustes novos"
+      }
+    },
+    "official": {
+      "kind": "production-owned-release",
+      "source": {
+        "kind": "production-promoted-source",
+        "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+        "approvedHead": "fd8923232b6a73e925c176261664d5f652c0b891",
+        "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4",
+        "ci": {
+          "run": 45886332315,
+          "attempt": 1,
+          "passedJobs": 9
+        },
+        "planArtifact": {
+          "id": 15149038297,
+          "run": 45886332411
+        }
+      },
+      "state": "PRODUCTION_WAVE_PASSED",
+      "initialApplications": [],
+      "events": [
+        {
+          "stage": "preflight",
+          "at": "2026-11-26T21:01:30.992Z"
+        },
+        {
+          "stage": "members-deploy",
+          "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+          "at": "2026-11-26T21:01:32.782Z"
+        },
+        {
+          "stage": "members-active-refresh",
+          "at": "2026-11-26T21:01:32.938Z"
+        },
+        {
+          "stage": "members-deploy-mutation",
+          "mutationOutcome": "unknown",
+          "at": "2026-11-26T21:01:33.781Z"
+        },
+        {
+          "stage": "members-deploy-ack",
+          "deployment": "ff716dfb-2e46-4266-a7ef-a4922e1e91a9",
+          "mutationOutcome": "acknowledged",
+          "at": "2026-11-26T21:01:34.581Z"
+        },
+        {
+          "stage": "members-first-poll",
+          "deployment": "ff716dfb-2e46-4266-a7ef-a4922e1e91a9",
+          "at": "2026-11-26T21:01:34.582Z"
+        },
+        {
+          "stage": "members-migrate-initialize",
+          "deployment": "ff716dfb-2e46-4266-a7ef-a4922e1e91a9",
+          "at": "2026-11-26T21:03:56.949Z"
+        },
+        {
+          "stage": "auth-deploy-and-retire",
+          "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+          "at": "2026-11-26T21:03:59.526Z"
+        },
+        {
+          "stage": "auth-active-refresh",
+          "at": "2026-11-26T21:03:59.526Z"
+        },
+        {
+          "stage": "auth-deploy-mutation",
+          "mutationOutcome": "unknown",
+          "at": "2026-11-26T21:04:00.593Z"
+        },
+        {
+          "stage": "auth-deploy-ack",
+          "deployment": "2ddc63d4-a357-46dc-aa9e-333110699087",
+          "mutationOutcome": "acknowledged",
+          "at": "2026-11-26T21:04:01.326Z"
+        },
+        {
+          "stage": "auth-first-poll",
+          "deployment": "2ddc63d4-a357-46dc-aa9e-333110699087",
+          "at": "2026-11-26T21:04:01.327Z"
+        },
+        {
+          "stage": "BACKEND_BARRIER_PASSED",
+          "publishedVersion": 4,
+          "at": "2026-11-26T21:06:45.069Z"
+        },
+        {
+          "stage": "referrals-active-refresh",
+          "at": "2026-11-26T21:06:45.070Z"
+        },
+        {
+          "stage": "referrals-deploy-mutation",
+          "mutationOutcome": "unknown",
+          "at": "2026-11-26T21:06:45.915Z"
+        },
+        {
+          "stage": "referrals-deploy-ack",
+          "deployment": "bb74e01f-e334-41b4-89ed-6666b4a0a0ef",
+          "mutationOutcome": "acknowledged",
+          "at": "2026-11-26T21:06:47.104Z"
+        },
+        {
+          "stage": "referrals-first-poll",
+          "deployment": "bb74e01f-e334-41b4-89ed-6666b4a0a0ef",
+          "at": "2026-11-26T21:06:47.105Z"
+        },
+        {
+          "stage": "api-gateway-active-refresh",
+          "at": "2026-11-26T21:13:11.365Z"
+        },
+        {
+          "stage": "api-gateway-deploy-mutation",
+          "mutationOutcome": "unknown",
+          "at": "2026-11-26T21:13:12.261Z"
+        },
+        {
+          "stage": "api-gateway-deploy-ack",
+          "deployment": "711282d5-dd1f-45fc-a22d-1ad15579b89c",
+          "mutationOutcome": "acknowledged",
+          "at": "2026-11-26T21:13:13.098Z"
+        },
+        {
+          "stage": "admin-active-refresh",
+          "at": "2026-11-26T21:13:13.099Z"
+        },
+        {
+          "stage": "admin-deploy-mutation",
+          "mutationOutcome": "unknown",
+          "at": "2026-11-26T21:13:13.740Z"
+        },
+        {
+          "stage": "admin-deploy-ack",
+          "deployment": "99a45b49-4bb4-4855-832f-7f319e539f88",
+          "mutationOutcome": "acknowledged",
+          "at": "2026-11-26T21:13:14.821Z"
+        },
+        {
+          "stage": "community-active-refresh",
+          "at": "2026-11-26T21:13:14.822Z"
+        },
+        {
+          "stage": "community-deploy-mutation",
+          "mutationOutcome": "unknown",
+          "at": "2026-11-26T21:13:15.543Z"
+        },
+        {
+          "stage": "community-deploy-ack",
+          "deployment": "6b404b1f-db84-46c4-bfc3-ce4e87ab948c",
+          "mutationOutcome": "acknowledged",
+          "at": "2026-11-26T21:13:16.576Z"
+        },
+        {
+          "stage": "community-kids-active-refresh",
+          "at": "2026-11-26T21:13:16.577Z"
+        },
+        {
+          "stage": "community-kids-deploy-mutation",
+          "mutationOutcome": "unknown",
+          "at": "2026-11-26T21:13:17.295Z"
+        },
+        {
+          "stage": "community-kids-deploy-ack",
+          "deployment": "6ea154f3-0c9a-4e9e-b3c2-b8caf633c01f",
+          "mutationOutcome": "acknowledged",
+          "at": "2026-11-26T21:13:18.075Z"
+        },
+        {
+          "stage": "funnel-active-refresh",
+          "at": "2026-11-26T21:13:18.076Z"
+        },
+        {
+          "stage": "funnel-deploy-mutation",
+          "mutationOutcome": "unknown",
+          "at": "2026-11-26T21:13:18.761Z"
+        },
+        {
+          "stage": "funnel-deploy-ack",
+          "deployment": "1b4a8e63-a49c-4c3f-8199-fb7b07fded67",
+          "mutationOutcome": "acknowledged",
+          "at": "2026-11-26T21:13:19.601Z"
+        },
+        {
+          "stage": "api-gateway-first-poll",
+          "deployment": "711282d5-dd1f-45fc-a22d-1ad15579b89c",
+          "at": "2026-11-26T21:13:19.601Z"
+        },
+        {
+          "stage": "admin-first-poll",
+          "deployment": "99a45b49-4bb4-4855-832f-7f319e539f88",
+          "at": "2026-11-26T21:13:19.602Z"
+        },
+        {
+          "stage": "community-first-poll",
+          "deployment": "6b404b1f-db84-46c4-bfc3-ce4e87ab948c",
+          "at": "2026-11-26T21:13:19.602Z"
+        },
+        {
+          "stage": "community-kids-first-poll",
+          "deployment": "6ea154f3-0c9a-4e9e-b3c2-b8caf633c01f",
+          "at": "2026-11-26T21:13:19.603Z"
+        },
+        {
+          "stage": "funnel-first-poll",
+          "deployment": "1b4a8e63-a49c-4c3f-8199-fb7b07fded67",
+          "at": "2026-11-26T21:13:19.603Z"
+        }
+      ],
+      "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+      "target": "production",
+      "environment": "19c212a5-85c0-493c-9630-a7a0569e8412",
+      "publishedVersion": 4,
+      "deployments": [
+        {
+          "name": "referrals",
+          "id": "bb74e01f-e334-41b4-89ed-6666b4a0a0ef"
+        },
+        {
+          "name": "api-gateway",
+          "id": "711282d5-dd1f-45fc-a22d-1ad15579b89c"
+        },
+        {
+          "name": "admin",
+          "id": "99a45b49-4bb4-4855-832f-7f319e539f88"
+        },
+        {
+          "name": "community",
+          "id": "6b404b1f-db84-46c4-bfc3-ce4e87ab948c"
+        },
+        {
+          "name": "community-kids",
+          "id": "6ea154f3-0c9a-4e9e-b3c2-b8caf633c01f"
+        },
+        {
+          "name": "funnel",
+          "id": "1b4a8e63-a49c-4c3f-8199-fb7b07fded67"
+        }
+      ]
+    },
+    "catalog": {
+      "offerId": "98049085-2891-4aa0-8fa4-28c61bf0b354",
+      "offerSlug": "como-ajudar-seu-filho-autista-nas-frustracoes-1-ano",
+      "previousMonths": 12,
+      "currentMonths": 6,
+      "durationUnit": "months",
+      "priceCents": 6700,
+      "guaranteeDays": 7,
+      "identifierPreserved": true,
+      "activatedAt": "2026-11-26T19:35:55.729Z",
+      "paymentRecordsChanged": false,
+      "existingAccessGrantsChanged": false
+    },
+    "verification": {
+      "state": "PASS",
+      "verifiedAt": "2026-11-26T21:28:44.872Z",
+      "pages": [
+        {
+          "path": "/",
+          "status": 200,
+          "title": "Helena e Júlio: criação de jogos para a família",
+          "image": "https://sistemazero.com.br/img/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta",
+          "status": 200,
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+          "status": 200,
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/vilao-em-aliado/oferta",
+          "status": 200,
+          "title": "Workshop para pais: a tela que vira briga em casa pode ser sua aliada",
+          "image": "https://sistemazero.com.br/img/transformando-o-vilao-em-aliado/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/vilao-em-aliado/checkout",
+          "status": 200,
+          "title": "Workshop para pais: a tela que vira briga em casa pode ser sua aliada",
+          "image": "https://sistemazero.com.br/img/transformando-o-vilao-em-aliado/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/cade-todo-mundo/oferta",
+          "status": 200,
+          "title": "Cadê Todo Mundo: o primeiro jogo do seu filho",
+          "image": "https://sistemazero.com.br/img/cade-todo-mundo/compartilhar.jpg"
+        },
+        {
+          "path": "/pro/cade-todo-mundo/oferta",
+          "status": 200,
+          "title": "Cadê Todo Mundo: o seu primeiro jogo em duas aulas",
+          "image": "https://sistemazero.com.br/img/cade-todo-mundo/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/desafio-primeiro-jogo/oferta",
+          "status": 200,
+          "title": "Desafio do Primeiro Jogo: seu filho cria o primeiro jogo dele em casa",
+          "image": "https://sistemazero.com.br/img/desafio-primeiro-jogo/compartilhar.jpg"
+        },
+        {
+          "path": "/pro/desafio-primeiro-jogo/oferta",
+          "status": 200,
+          "title": "Desafio do Primeiro Jogo: crie o seu primeiro jogo",
+          "image": "https://sistemazero.com.br/img/desafio-primeiro-jogo/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/comunidade-dos-criadores/oferta",
+          "status": 200,
+          "title": "Comunidade dos Criadores: seu filho criando jogos com orientação",
+          "image": "https://sistemazero.com.br/img/comunidade-dos-criadores/compartilhar.jpg"
+        },
+        {
+          "path": "/pro/comunidade-dos-criadores/oferta",
+          "status": 200,
+          "title": "Comunidade dos Criadores: tire suas ideias de jogo do papel",
+          "image": "https://sistemazero.com.br/img/comunidade-adulto/compartilhar.jpg"
+        }
+      ],
+      "imagesVerified": 7,
+      "ambassadorOriginPreserved": true,
+      "browser": [
+        {
+          "step": "oferta",
+          "width": 390,
+          "sixMonths": true,
+          "price67": true,
+          "noOldDuration": true
+        },
+        {
+          "step": "checkout",
+          "width": 390,
+          "sixMonths": true,
+          "price67": true,
+          "noOldDuration": true
+        },
+        {
+          "step": "oferta",
+          "width": 1440,
+          "sixMonths": true,
+          "price67": true,
+          "noOldDuration": true
+        },
+        {
+          "step": "checkout",
+          "width": 1440,
+          "sixMonths": true,
+          "price67": true,
+          "noOldDuration": true
+        }
+      ],
+      "paymentSubmitted": false,
+      "testMessagesSent": false
+    },
+    "whatsapp": {
+      "crawlerChecks": {
+        "state": "PASS",
+        "verifiedAt": "2026-11-26T19:37:22.057Z",
+        "checks": [
+          {
+            "ua": "WhatsApp/2.26.20.80 A",
+            "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+            "status": 200,
+            "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+            "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+            "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+            "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+            "cacheControl": "no-store",
+            "age": null,
+            "cfCache": "DYNAMIC"
+          },
+          {
+            "ua": "WhatsApp/2.26.20.80 A",
+            "path": "/i/vivianne-e8ez/frustracoes",
+            "status": 200,
+            "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez",
+            "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+            "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+            "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+            "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+            "age": null,
+            "cfCache": "DYNAMIC"
+          },
+          {
+            "ua": "WhatsApp/2.26.20.80 A",
+            "path": "/i/vivianne-e8ez/frustracoes?utm_content=whatsapp-20261126",
+            "status": 200,
+            "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez&utm_content=whatsapp-20261126",
+            "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+            "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+            "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+            "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+            "age": null,
+            "cfCache": "DYNAMIC"
+          },
+          {
+            "ua": "facebookexternalhit/1.1",
+            "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+            "status": 200,
+            "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+            "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+            "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+            "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+            "cacheControl": "no-store",
+            "age": null,
+            "cfCache": "DYNAMIC"
+          },
+          {
+            "ua": "facebookexternalhit/1.1",
+            "path": "/i/vivianne-e8ez/frustracoes",
+            "status": 200,
+            "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez",
+            "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+            "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+            "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+            "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+            "age": null,
+            "cfCache": "DYNAMIC"
+          },
+          {
+            "ua": "facebookexternalhit/1.1",
+            "path": "/i/vivianne-e8ez/frustracoes?utm_content=whatsapp-20261126",
+            "status": 200,
+            "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez&utm_content=whatsapp-20261126",
+            "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+            "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+            "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+            "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+            "age": null,
+            "cfCache": "DYNAMIC"
+          }
+        ]
+      },
+      "exactPaymentLink": {
+        "state": "PASS",
+        "verifiedAt": "2026-11-26T19:38:27.963Z",
+        "url": "https://sistemazero.com.br/i/vivianne-e8ez/frustracoes/pagamento?utm_content=whatsapp-20261126",
+        "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout?indicacao=vivianne-e8ez&utm_content=whatsapp-20261126",
+        "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+        "status": 200,
+        "ambassadorOriginPreserved": true
+      },
+      "cacheInference": "A resposta atual com User-Agent do WhatsApp tem os textos novos; não houve observação direta do aplicativo. Prévia antiga é compatível com cache do WhatsApp.",
+      "versionedLinkRetainsCheckoutAndAttribution": true
+    },
+    "coordination": {
+      "previousPullRequest": 294,
+      "previousOfficialServices": [
+        "members",
+        "auth",
+        "referrals",
+        "api-gateway",
+        "admin",
+        "community",
+        "community-kids"
+      ],
+      "newOfficialServices": [
+        "members",
+        "auth",
+        "referrals",
+        "api-gateway",
+        "admin",
+        "community",
+        "community-kids",
+        "funnel"
+      ],
+      "consolidatedPullRequest": 296,
+      "previousServicesDoNotIncludeFunnel": true
+    },
+    "staging": {
+      "codeAlreadyOnLocalBranch": true,
+      "remoteCatalogActivationNotClaimed": true,
+      "publicationOwnedByOtherSession": true
+    },
+    "paymentSubmitted": false,
+    "testMessagesSent": false
+  },
+  "currentCommercialTerms": {
+    "sku": "como-ajudar-seu-filho-autista-nas-frustracoes",
+    "accessMonths": 6,
+    "priceCents": 6700,
+    "guaranteeDays": 7,
+    "giftAvailable": false
+  },
+  "consolidatedRelease": {
+    "updatedAt": "2026-11-26T21:28:55.313Z",
+    "environment": "production",
+    "productionRequestsPublishedAndVerified": true,
+    "normalRegularizationComplete": true,
+    "currentMain": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+    "approvedSource": {
+      "reviewed": true,
+      "pr": 296,
+      "sha": "fd8923232b6a73e925c176261664d5f652c0b891",
+      "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4",
+      "ciRun": 45886332315,
+      "planRun": 45886332411,
+      "services": "members,auth,referrals,api-gateway,admin,community,community-kids,funnel",
+      "checks": {
+        "coreTests": 3357,
+        "coreTypecheck": "pass",
+        "jardimGuards": 11,
+        "approachTests": 12,
+        "runtimeTestsPassed": 442,
+        "runtimeTestsSkipped": 56,
+        "configurationChanges": 0,
+        "workerQualification": {
+          "coreTests": 3357,
+          "runtimeTests": 442,
+          "coreTypes": "pass",
+          "runtimeTypes": "pass",
+          "jardimGuards": 11,
+          "approachTests": 12,
+          "dockerImage": "sistemazero-jardim-release:20261126",
+          "imageSmoke": "pass",
+          "validationSmoke": "pass",
+          "templatesSmoke": "pass",
+          "threeObjectivesSmoke": "pass",
+          "browserScenarios": ["guardado", "jeffrey", "regador:-4,-2", "sem-memoria", "sem-guarda"]
+        }
+      },
+      "manualServices": "members,auth,admin,community,community-kids",
+      "previousMain": "6b102721d54ad848c1337da3e4270ff2d4342b57",
+      "previousPullRequest": 293,
+      "supersededPullRequests": [294, 295],
+      "workerRequiredProfile": "720ddc18e570aa87898fab13b073ab54edb30ffec15a354465976aeca444923c"
+    },
+    "normal": {
+      "pr": 296,
+      "head": "fd8923232b6a73e925c176261664d5f652c0b891",
+      "ciRun": 45886332315,
+      "planRun": 45886332411,
+      "services": "members,auth,referrals,api-gateway,admin,community,community-kids,funnel",
+      "state": "OFFICIAL_DEPLOY_PASSED",
+      "startedAt": "2026-11-26T19:55:57.775Z",
+      "events": [
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T19:56:00.819Z",
+          "worker": "pending",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:00:25.967Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:01:32.454Z",
+          "worker": "REGRESSION_FAILED_REQUIRES_INSPECTION",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:03:46.170Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 8,
+          "plan": "success",
+          "manual": "PREPARING"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:06:31.565Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 9,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:08:43.786Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 10,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:13:08.710Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 11,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T20:17:00.216Z",
+          "worker": "PASS",
+          "ci": "in_progress",
+          "passed": 12,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "WAITING_MANUAL_AND_CI",
+          "at": "2026-11-26T21:00:08.589Z",
+          "worker": "PASS",
+          "ci": "completed",
+          "passed": 13,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED"
+        },
+        {
+          "state": "CI_PLAN_AND_MANUAL_PASSED",
+          "at": "2026-11-26T21:00:09.382Z"
+        },
+        {
+          "state": "MERGED_EXACT_TREE",
+          "at": "2026-11-26T21:00:16.734Z",
+          "mergeSha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+          "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4"
+        },
+        {
+          "state": "DISPATCHING_OFFICIAL_DEPLOY",
+          "at": "2026-11-26T21:00:18.166Z",
+          "dispatchAt": "2026-11-26T21:00:18.166Z"
+        },
+        {
+          "state": "DISPATCH_ACKNOWLEDGED",
+          "at": "2026-11-26T21:00:20.159Z"
+        },
+        {
+          "state": "OFFICIAL_DEPLOY_RUNNING",
+          "at": "2026-11-26T21:00:21.594Z",
+          "runId": 45895045759,
+          "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45895045759"
+        },
+        {
+          "state": "OFFICIAL_DEPLOY_PASSED",
+          "at": "2026-11-26T21:28:11.709Z",
+          "completedAt": "2026-11-26T21:28:11.709Z"
+        }
+      ],
+      "worker": "PASS",
+      "ci": "completed",
+      "passed": 13,
+      "plan": "success",
+      "manual": "PRODUCTION_WAVE_PASSED",
+      "mergeSha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+      "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4",
+      "dispatchAt": "2026-11-26T21:00:18.166Z",
+      "runId": 45895045759,
+      "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45895045759",
+      "completedAt": "2026-11-26T21:28:11.709Z"
+    },
+    "official": {
+      "state": "PRODUCTION_WAVE_PASSED",
+      "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+      "source": {
+        "kind": "production-promoted-source",
+        "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+        "approvedHead": "fd8923232b6a73e925c176261664d5f652c0b891",
+        "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4",
+        "ci": {
+          "run": 45886332315,
+          "attempt": 1,
+          "passedJobs": 9
+        },
+        "planArtifact": {
+          "id": 15149038297,
+          "run": 45886332411
+        }
+      },
+      "publishedVersion": 4,
+      "deployments": [
+        {
+          "name": "members",
+          "id": "ff716dfb-2e46-4266-a7ef-a4922e1e91a9"
+        },
+        {
+          "name": "auth",
+          "id": "2ddc63d4-a357-46dc-aa9e-333110699087"
+        },
+        {
+          "name": "referrals",
+          "id": "bb74e01f-e334-41b4-89ed-6666b4a0a0ef"
+        },
+        {
+          "name": "api-gateway",
+          "id": "711282d5-dd1f-45fc-a22d-1ad15579b89c"
+        },
+        {
+          "name": "admin",
+          "id": "99a45b49-4bb4-4855-832f-7f319e539f88"
+        },
+        {
+          "name": "community",
+          "id": "6b404b1f-db84-46c4-bfc3-ce4e87ab948c"
+        },
+        {
+          "name": "community-kids",
+          "id": "6ea154f3-0c9a-4e9e-b3c2-b8caf633c01f"
+        },
+        {
+          "name": "funnel",
+          "id": "1b4a8e63-a49c-4c3f-8199-fb7b07fded67"
+        }
+      ]
+    },
+    "manual": {
+      "state": "PRODUCTION_WAVE_PASSED",
+      "source": "fd8923232b6a73e925c176261664d5f652c0b891",
+      "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4",
+      "completedAt": "2026-11-26T20:06:19.159Z",
+      "deployments": [
+        {
+          "name": "members",
+          "id": "48fd9856-3326-4fbf-93b0-06e6a497089c"
+        },
+        {
+          "name": "auth",
+          "id": "d7be94c1-a5ed-46c2-9c6a-e5da12cde653"
+        },
+        {
+          "name": "admin",
+          "id": "9e167dd9-0678-4aae-beb8-6cab0fcf9bc4"
+        },
+        {
+          "name": "community",
+          "id": "c999105d-2f45-4fbd-bc25-877666938f10"
+        },
+        {
+          "name": "community-kids",
+          "id": "9e645958-b5ce-4d5a-934a-724a9d59ef72"
+        }
+      ],
+      "publishedVersion": 4
+    },
+    "worker": {
+      "state": "PASS",
+      "verifiedAt": "2026-11-26T19:59:53.710Z",
+      "source": "fd8923232b6a73e925c176261664d5f652c0b891",
+      "profile": "720ddc18e570aa87898fab13b073ab54edb30ffec15a354465976aeca444923c",
+      "workerVersion": "5df90fce-6396-4e52-81e3-ec56f57a7b0c",
+      "workerDeployment": "0dff02f7-0a00-4b75-b8b1-444ac22a4294",
+      "percentage": 100,
+      "images": {
+        "state": "PASS",
+        "at": "2026-11-26T19:59:21.624Z",
+        "imageDigest": "sha256:096f5368eb8c8018087671f039ae04d08894d7a9df98db152539d762288c2a1b",
+        "qualifiedLocalImageMatchesBothPublishedImages": true,
+        "apps": [
+          {
+            "id": "a03f07be-3a1a-4bb8-82bc-5d2c3c01c057",
+            "name": "sistemazero-studio-runtime-probuildsandbox",
+            "image": "registry.cloudflare.com/bcc0f2d44140e05b69152cba326132f8/sistemazero-studio-runtime-probuildsandbox@sha256:096f5368eb8c8018087671f039ae04d08894d7a9df98db152539d762288c2a1b",
+            "version": 16,
+            "updatedAt": "2026-11-26T19:58:26.756Z",
+            "healthy": 5,
+            "errors": 0
+          },
+          {
+            "id": "a038f0a1-9723-4c1e-9fe4-1ff277a748e6",
+            "name": "sistemazero-studio-runtime-threedchecksandbox",
+            "image": "registry.cloudflare.com/bcc0f2d44140e05b69152cba326132f8/sistemazero-studio-runtime-threedchecksandbox@sha256:096f5368eb8c8018087671f039ae04d08894d7a9df98db152539d762288c2a1b",
+            "version": 9,
+            "updatedAt": "2026-11-26T19:58:14.508999936Z",
+            "healthy": 5,
+            "errors": 0
+          }
+        ]
+      },
+      "qualification": {
+        "coreTests": 3357,
+        "runtimeTests": 442,
+        "coreTypes": "pass",
+        "runtimeTypes": "pass",
+        "jardimGuards": 11,
+        "approachTests": 12,
+        "dockerImage": "sistemazero-jardim-release:20261126",
+        "imageSmoke": "pass",
+        "validationSmoke": "pass",
+        "templatesSmoke": "pass",
+        "threeObjectivesSmoke": "pass",
+        "browserScenarios": ["guardado", "jeffrey", "regador:-4,-2", "sem-memoria", "sem-guarda"]
+      },
+      "healthStatus": 200,
+      "warmChecks": [
+        {
+          "threeD": false,
+          "status": 200,
+          "ok": true,
+          "skipped": false,
+          "ms": 4612
+        },
+        {
+          "threeD": true,
+          "status": 200,
+          "ok": true,
+          "skipped": false,
+          "ms": 4664
+        }
+      ],
+      "variableChanges": 0,
+      "partialUploadFailurePreserved": {
+        "state": "KNOWN_PARTIAL_DEPLOYMENT_INSPECTED",
+        "at": "2026-11-26T19:55:07.862Z",
+        "source": "fd8923232b6a73e925c176261664d5f652c0b891",
+        "workerVersionAcknowledged": "87dfd046-483d-4b8f-8d07-f6fab404957a",
+        "workerDeploymentAcknowledged": "28acdd2f-6d94-49a6-89f2-782cb3616f95",
+        "failurePhase": "content-addressed-container-image-push",
+        "reason": "timeout awaiting response headers",
+        "nextAction": "Uma retomada explícita pelo Wrangler após confirmar a versão ativa; camadas por digest reutilizadas; código e variáveis iguais"
+      },
+      "testMessagesSent": false,
+      "paymentSubmitted": false,
+      "liveRegression": {
+        "state": "PASS",
+        "verifiedAt": "2026-11-26T20:03:17.479Z",
+        "source": "fd8923232b6a73e925c176261664d5f652c0b891",
+        "scenario": "3d-jeffrey",
+        "status": 200,
+        "durationMs": 77902,
+        "documentBytes": 1707992,
+        "results": [
+          {
+            "id": "andar",
+            "passed": true
+          },
+          {
+            "id": "coletar",
+            "passed": true
+          },
+          {
+            "id": "sem-regador",
+            "passed": true
+          },
+          {
+            "id": "com-regador",
+            "passed": true
+          },
+          {
+            "id": "uma-vez",
+            "passed": true
+          }
+        ],
+        "code": null,
+        "message": null,
+        "accountProgressWritten": false,
+        "paymentSubmitted": false,
+        "testMessagesSent": false
+      }
+    },
+    "publicVerification": {
+      "state": "PASS",
+      "verifiedAt": "2026-11-26T21:28:44.872Z",
+      "pages": [
+        {
+          "path": "/",
+          "status": 200,
+          "title": "Helena e Júlio: criação de jogos para a família",
+          "image": "https://sistemazero.com.br/img/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta",
+          "status": 200,
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+          "status": 200,
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/vilao-em-aliado/oferta",
+          "status": 200,
+          "title": "Workshop para pais: a tela que vira briga em casa pode ser sua aliada",
+          "image": "https://sistemazero.com.br/img/transformando-o-vilao-em-aliado/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/vilao-em-aliado/checkout",
+          "status": 200,
+          "title": "Workshop para pais: a tela que vira briga em casa pode ser sua aliada",
+          "image": "https://sistemazero.com.br/img/transformando-o-vilao-em-aliado/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/cade-todo-mundo/oferta",
+          "status": 200,
+          "title": "Cadê Todo Mundo: o primeiro jogo do seu filho",
+          "image": "https://sistemazero.com.br/img/cade-todo-mundo/compartilhar.jpg"
+        },
+        {
+          "path": "/pro/cade-todo-mundo/oferta",
+          "status": 200,
+          "title": "Cadê Todo Mundo: o seu primeiro jogo em duas aulas",
+          "image": "https://sistemazero.com.br/img/cade-todo-mundo/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/desafio-primeiro-jogo/oferta",
+          "status": 200,
+          "title": "Desafio do Primeiro Jogo: seu filho cria o primeiro jogo dele em casa",
+          "image": "https://sistemazero.com.br/img/desafio-primeiro-jogo/compartilhar.jpg"
+        },
+        {
+          "path": "/pro/desafio-primeiro-jogo/oferta",
+          "status": 200,
+          "title": "Desafio do Primeiro Jogo: crie o seu primeiro jogo",
+          "image": "https://sistemazero.com.br/img/desafio-primeiro-jogo/compartilhar.jpg"
+        },
+        {
+          "path": "/kids/comunidade-dos-criadores/oferta",
+          "status": 200,
+          "title": "Comunidade dos Criadores: seu filho criando jogos com orientação",
+          "image": "https://sistemazero.com.br/img/comunidade-dos-criadores/compartilhar.jpg"
+        },
+        {
+          "path": "/pro/comunidade-dos-criadores/oferta",
+          "status": 200,
+          "title": "Comunidade dos Criadores: tire suas ideias de jogo do papel",
+          "image": "https://sistemazero.com.br/img/comunidade-adulto/compartilhar.jpg"
+        }
+      ],
+      "imagesVerified": 7,
+      "ambassadorOriginPreserved": true,
+      "browser": [
+        {
+          "step": "oferta",
+          "width": 390,
+          "sixMonths": true,
+          "price67": true,
+          "noOldDuration": true
+        },
+        {
+          "step": "checkout",
+          "width": 390,
+          "sixMonths": true,
+          "price67": true,
+          "noOldDuration": true
+        },
+        {
+          "step": "oferta",
+          "width": 1440,
+          "sixMonths": true,
+          "price67": true,
+          "noOldDuration": true
+        },
+        {
+          "step": "checkout",
+          "width": 1440,
+          "sixMonths": true,
+          "price67": true,
+          "noOldDuration": true
+        }
+      ],
+      "paymentSubmitted": false,
+      "testMessagesSent": false
+    },
+    "linksVerified": {
+      "state": "PASS",
+      "verifiedAt": "2026-11-26T21:28:48.176Z",
+      "results": [
+        {
+          "path": "/kids/vilao-em-aliado?utm_source=release-proof",
+          "status": 302,
+          "location": "/i/vilao-em-aliado?utm_source=release-proof"
+        },
+        {
+          "path": "/bolsa/laopa-20261113",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?presente=laopa-20261113"
+        },
+        {
+          "path": "/i/laopa-20261113",
+          "status": 302,
+          "location": "/bolsa/laopa-20261113"
+        },
+        {
+          "path": "/bolsa/vilao-em-aliado",
+          "status": 302,
+          "location": "/kids/vilao-em-aliado/oferta?presente=vilao-em-aliado"
+        },
+        {
+          "path": "/i/vivianne-e8ez/cade",
+          "status": 302,
+          "location": "/kids/cade-todo-mundo/oferta?indicacao=vivianne-e8ez"
+        },
+        {
+          "path": "/i/vivianne-s4mx/cade",
+          "status": 302,
+          "location": "/pro/cade-todo-mundo/oferta?indicacao=vivianne-s4mx"
+        },
+        {
+          "path": "/cupom/LAOPA131126?oferta=desafio-primeiro-jogo-30-dias&publico=kids&event_code=laopa-20261113",
+          "status": 302,
+          "location": "/kids/desafio-primeiro-jogo/oferta?cupom=LAOPA131126&event_code=laopa-20261113&indicacao=laopa-20261113"
+        },
+        {
+          "path": "/bolsa/vilao-em-aliado-cade",
+          "status": 302,
+          "location": "https://kids.sistemazero.com.br/pais/cursos/transformando-o-vilao-em-aliado"
+        },
+        {
+          "path": "/i/vilao-em-aliado-cade",
+          "status": 302,
+          "location": "/bolsa/vilao-em-aliado-cade"
+        },
+        {
+          "path": "/i/vivianne-e8ez/frustracoes",
+          "status": 302,
+          "location": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez"
+        },
+        {
+          "path": "/i/vivianne-e8ez/frustracoes/presente",
+          "status": 404,
+          "location": null
+        }
+      ],
+      "couponCampaignOrigin": true,
+      "couponDiscount3350": true,
+      "courseBenefitRequiresAuthenticatedCourse": true,
+      "vivianneNoGift": true,
+      "paymentSubmitted": false
+    },
+    "campaigns": [
+      {
+        "code": "laopa-20261113",
+        "name": "Laopa - palestra de 13 de novembro de 2026, às 20h",
+        "ends_at": "2026-12-13 03:00:00+00"
+      },
+      {
+        "code": "vilao-em-aliado",
+        "name": "Guia para pais — acesso de presente ao minicurso",
+        "ends_at": "2030-01-01 03:00:00+00"
+      }
+    ],
+    "courseBenefit": {
+      "state": "COURSE_BENEFIT_CONVERTED_AND_VERIFIED",
+      "verifiedAt": "2026-11-26T18:29:32.110Z",
+      "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+      "benefitId": "fd741378-dffd-478e-ac5c-f89c948b7f9e",
+      "code": "vilao-em-aliado-cade",
+      "converted": true,
+      "originalRedemptionsPreserved": 2,
+      "originalAcquisitionsPreserved": 2,
+      "fingerprints": {
+        "redemptions": "33d241e1fa287d99a5e606ae2787acf0f6865fdf4deff5190cc56c31878c5bf2",
+        "acquisitions": "8666824713211db5cd654d6a40554b89275694d7585bb7fb1c8c4fe5d794a532"
+      },
+      "archivedHistoryRows": 2,
+      "totalGifts": 2,
+      "reportStatus": 200,
+      "staffStatus": 403,
+      "publicRedemptionAvailable": false,
+      "campaigns": [
+        {
+          "code": "laopa-20261113",
+          "name": "Laopa - palestra de 13 de novembro de 2026, às 20h",
+          "ends_at": "2026-12-13 03:00:00+00"
+        },
+        {
+          "code": "vilao-em-aliado",
+          "name": "Guia para pais — acesso de presente ao minicurso",
+          "ends_at": "2030-01-01 03:00:00+00"
+        }
+      ],
+      "courseId": "3edc936c-5b72-4dd9-9c33-0b66e44d5a8b",
+      "lessonId": "0947bc6e-ec79-4a8b-a390-e58764ab4cf6",
+      "blockId": "142105fd-0a3f-5066-af79-3e8e56ce92a8",
+      "manifestPublished": true,
+      "immediateOrigin": "course",
+      "upstreamOriginSeparate": true,
+      "historicalUnknownPreserved": true,
+      "availability": "enquanto houver acesso ao guia; o presente concede quinze dias reais, sete divulgados",
+      "backupSha256": "5cfcd0c8aee7b2680d5739504472f178ef8f7c923abd24e3d0dbc05dbc25f83c"
+    },
+    "historicalReleases": {
+      "initial": {
+        "stage": "first",
+        "pr": 290,
+        "head": "fa103eb324fe9ff62b097d342d7436a195229463",
+        "ci": "completed",
+        "plan": "success",
+        "services": "members,auth,catalog,payments,messaging,referrals,api-gateway,admin,community,community-kids,funnel",
+        "state": "OFFICIAL_DEPLOY_PASSED",
+        "startedAt": "2026-11-26T14:00:49.164Z",
+        "events": [
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T14:00:52.497Z",
+            "ci": "completed",
+            "passed": 13,
+            "plan": "success"
+          },
+          {
+            "state": "CI_AND_PLAN_PASSED",
+            "at": "2026-11-26T14:00:52.501Z"
+          },
+          {
+            "state": "MERGED_EXACT_TREE",
+            "at": "2026-11-26T14:00:55.764Z",
+            "mergeSha": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+            "tree": "79019c1fbea5152697059f88c5bf024a0446f439"
+          },
+          {
+            "state": "DISPATCHING_OFFICIAL_DEPLOY",
+            "at": "2026-11-26T14:00:58.258Z",
+            "dispatchAt": "2026-11-26T14:00:58.258Z"
+          },
+          {
+            "state": "DISPATCH_ACKNOWLEDGED",
+            "at": "2026-11-26T14:01:00.604Z"
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_RUNNING",
+            "at": "2026-11-26T14:01:01.918Z",
+            "runId": 45834759877,
+            "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45834759877"
+          },
+          {
+            "state": "FAILED_REQUIRES_INSPECTION",
+            "at": "2026-11-26T14:01:02.482Z",
+            "failure": "Command failed: gh run view 45834759877 --json status,conclusion,headSha\nfailed to get run: HTTP 404: Not Found (https://api.github.com/repos/informach/sistema-zero/actions/runs/45834759877?exclude_pull_requests=true)\n"
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_RUNNING",
+            "at": "2026-11-26T14:02:04.448Z",
+            "monitoringResumed": true,
+            "repeatedDispatch": false
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_PASSED",
+            "at": "2026-11-26T14:25:39.879Z",
+            "completedAt": "2026-11-26T14:25:39.879Z"
+          }
+        ],
+        "passed": 13,
+        "mergeSha": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+        "tree": "79019c1fbea5152697059f88c5bf024a0446f439",
+        "dispatchAt": "2026-11-26T14:00:58.258Z",
+        "runId": 45834759877,
+        "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45834759877",
+        "monitoringResumed": true,
+        "repeatedDispatch": false,
+        "completedAt": "2026-11-26T14:25:39.879Z",
+        "official": {
+          "state": "PRODUCTION_WAVE_PASSED",
+          "sha": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+          "source": {
+            "kind": "production-promoted-source",
+            "sha": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+            "approvedHead": "fa103eb324fe9ff62b097d342d7436a195229463",
+            "tree": "79019c1fbea5152697059f88c5bf024a0446f439",
+            "ci": {
+              "run": 45824448955,
+              "attempt": 1,
+              "passedJobs": 9
+            },
+            "planArtifact": {
+              "id": 15118698772,
+              "run": 45824448947
+            }
+          },
+          "publishedVersion": 4,
+          "deployments": [
+            {
+              "name": "members",
+              "id": "8a2f41c2-ef55-4d39-a3a9-d053f04299cc"
+            },
+            {
+              "name": "auth",
+              "id": "b0f79c16-6eb8-40aa-ac89-8f02e9e24300"
+            },
+            {
+              "name": "catalog",
+              "id": "aacbde86-7d24-422b-865d-bc38d9934918"
+            },
+            {
+              "name": "payments",
+              "id": "e9f980a1-6e35-406b-8825-da431b4eb985"
+            },
+            {
+              "name": "referrals",
+              "id": "916b4a7a-4f1d-42a9-8acd-506d4d5963e2"
+            },
+            {
+              "name": "messaging",
+              "id": "7d7e9a76-6fdc-4e27-bffc-fa3f7783e138"
+            },
+            {
+              "name": "api-gateway",
+              "id": "17604ef0-bf57-460e-83be-8f8df2a480f5"
+            },
+            {
+              "name": "admin",
+              "id": "f09c09ba-a33d-4702-a77d-2716f5699ff6"
+            },
+            {
+              "name": "community",
+              "id": "48bbbf42-7b96-47b1-b23e-b479ce75b2cb"
+            },
+            {
+              "name": "community-kids",
+              "id": "011e9129-26f5-4d49-aefa-2c5c1e30e093"
+            },
+            {
+              "name": "funnel",
+              "id": "150c3927-a91e-4716-bc52-b2335daa7368"
+            }
+          ]
+        }
+      },
+      "second": {
+        "stage": "second",
+        "pr": 291,
+        "head": "873a9c59ef4c653e363d8789f076ff9ad08225aa",
+        "ci": "completed",
+        "plan": "success",
+        "services": "members,auth",
+        "state": "FAILED_REQUIRES_INSPECTION",
+        "startedAt": "2026-11-26T14:02:22.747Z",
+        "events": [
+          {
+            "state": "WAITING_FIRST_OFFICIAL_DEPLOY",
+            "at": "2026-11-26T14:02:22.748Z"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T14:25:58.356Z",
+            "ci": "completed",
+            "passed": 13,
+            "plan": "success"
+          },
+          {
+            "state": "CI_AND_PLAN_PASSED",
+            "at": "2026-11-26T14:25:58.358Z"
+          },
+          {
+            "state": "MERGED_EXACT_TREE",
+            "at": "2026-11-26T14:26:08.512Z",
+            "mergeSha": "027f895b8a67300a4bae28f86423953893a1a289",
+            "tree": "3a40e057c51d46e1870cb071e12eef1d7e261359"
+          },
+          {
+            "state": "DISPATCHING_OFFICIAL_DEPLOY",
+            "at": "2026-11-26T14:26:09.886Z",
+            "dispatchAt": "2026-11-26T14:26:09.886Z"
+          },
+          {
+            "state": "DISPATCH_ACKNOWLEDGED",
+            "at": "2026-11-26T14:26:12.077Z"
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_RUNNING",
+            "at": "2026-11-26T14:26:44.808Z",
+            "runId": 45838983875,
+            "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45838983875"
+          },
+          {
+            "state": "FAILED_REQUIRES_INSPECTION",
+            "at": "2026-11-26T14:43:47.669Z",
+            "failure": "Deploy oficial terminou failure"
+          },
+          {
+            "state": "DISPATCHING_OFFICIAL_COMPLEMENT",
+            "at": "2026-11-26T14:50:34.139Z",
+            "dispatchAt": "2026-11-26T14:50:34.138Z",
+            "complementReason": "Todos os cinco deployments originais foram reconferidos sem mutação; repetir a onda canônica pelo workflow oficial para concluir o registro operacional."
+          },
+          {
+            "state": "DISPATCH_ACKNOWLEDGED",
+            "at": "2026-11-26T14:50:36.192Z"
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_RUNNING",
+            "at": "2026-11-26T14:50:37.823Z",
+            "runId": 45843053362,
+            "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45843053362"
+          },
+          {
+            "state": "FAILED_REQUIRES_INSPECTION",
+            "at": "2026-11-26T14:52:13.490Z",
+            "failure": "Deploy oficial terminou failure"
+          }
+        ],
+        "passed": 13,
+        "mergeSha": "027f895b8a67300a4bae28f86423953893a1a289",
+        "tree": "3a40e057c51d46e1870cb071e12eef1d7e261359",
+        "dispatchAt": "2026-11-26T14:50:34.138Z",
+        "initialAttempt": {
+          "runId": 45838983875,
+          "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45838983875",
+          "services": "members,auth,admin,community,community-kids",
+          "workflowConclusion": "failure",
+          "failure": "Deploy oficial terminou failure",
+          "readOnlyVerification": {
+            "state": "READ_ONLY_RECOVERY_VERIFIED",
+            "verifiedAt": "2026-11-26T14:49:03.241Z",
+            "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+            "source": {
+              "kind": "production-promoted-source",
+              "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+              "approvedHead": "873a9c59ef4c653e363d8789f076ff9ad08225aa",
+              "tree": "3a40e057c51d46e1870cb071e12eef1d7e261359",
+              "ci": {
+                "run": 45823780172,
+                "attempt": 1,
+                "passedJobs": 9
+              },
+              "planArtifact": {
+                "id": 15118772697,
+                "run": 45823779952
+              }
+            },
+            "canonical": {
+              "status": "published",
+              "version": 4
+            },
+            "deployments": [
+              {
+                "name": "members",
+                "id": "3e84b05b-bebd-4230-bb91-08e5d78ed31d",
+                "status": "SUCCESS",
+                "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+                "previousId": "8a2f41c2-ef55-4d39-a3a9-d053f04299cc",
+                "previousStatus": "REMOVED"
+              },
+              {
+                "name": "auth",
+                "id": "5be4e269-a6d1-489e-a27b-3f5740d20a25",
+                "status": "SUCCESS",
+                "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+                "previousId": "b0f79c16-6eb8-40aa-ac89-8f02e9e24300",
+                "previousStatus": "REMOVED"
+              },
+              {
+                "name": "admin",
+                "id": "784df78d-e90d-4866-bd4b-093e081f0637",
+                "status": "SUCCESS",
+                "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+                "previousId": "f09c09ba-a33d-4702-a77d-2716f5699ff6",
+                "previousStatus": "REMOVED"
+              },
+              {
+                "name": "community",
+                "id": "47d826e8-4b90-44d0-9e90-1b0e606da8ac",
+                "status": "SUCCESS",
+                "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+                "previousId": "48bbbf42-7b96-47b1-b23e-b479ce75b2cb",
+                "previousStatus": "REMOVED"
+              },
+              {
+                "name": "community-kids",
+                "id": "70d48906-3440-4185-9765-b25d84b3348f",
+                "status": "SUCCESS",
+                "sha": "027f895b8a67300a4bae28f86423953893a1a289",
+                "previousId": "011e9129-26f5-4d49-aefa-2c5c1e30e093",
+                "previousStatus": "REMOVED"
+              }
+            ],
+            "configurationChanges": 0,
+            "nativeTriggersDisabled": true,
+            "newDeploymentsSent": 0,
+            "events": [
+              {
+                "stage": "members-first-poll",
+                "deployment": "3e84b05b-bebd-4230-bb91-08e5d78ed31d"
+              },
+              {
+                "stage": "auth-first-poll",
+                "deployment": "5be4e269-a6d1-489e-a27b-3f5740d20a25"
+              },
+              {
+                "stage": "admin-first-poll",
+                "deployment": "784df78d-e90d-4866-bd4b-093e081f0637"
+              },
+              {
+                "stage": "community-first-poll",
+                "deployment": "47d826e8-4b90-44d0-9e90-1b0e606da8ac"
+              },
+              {
+                "stage": "community-kids-first-poll",
+                "deployment": "70d48906-3440-4185-9765-b25d84b3348f"
+              }
+            ]
+          }
+        },
+        "complementReason": "Todos os cinco deployments originais foram reconferidos sem mutação; repetir a onda canônica pelo workflow oficial para concluir o registro operacional.",
+        "runId": 45843053362,
+        "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45843053362",
+        "failure": "Deploy oficial terminou failure"
+      },
+      "controllerFix": {
+        "stage": "third",
+        "pr": 292,
+        "head": "49c60358f44f084bfeeeb2a249466691f489e706",
+        "ci": "completed",
+        "plan": "success",
+        "services": "referrals",
+        "state": "OFFICIAL_DEPLOY_PASSED",
+        "startedAt": "2026-11-26T15:24:30.485Z",
+        "events": [
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:24:33.656Z",
+            "ci": "in_progress",
+            "passed": 0,
+            "plan": "in_progress"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:25:06.873Z",
+            "ci": "in_progress",
+            "passed": 0,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:25:40.194Z",
+            "ci": "in_progress",
+            "passed": 1,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:26:13.380Z",
+            "ci": "in_progress",
+            "passed": 2,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:27:19.823Z",
+            "ci": "in_progress",
+            "passed": 3,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:28:26.339Z",
+            "ci": "in_progress",
+            "passed": 4,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:29:33.297Z",
+            "ci": "in_progress",
+            "passed": 5,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:30:39.902Z",
+            "ci": "in_progress",
+            "passed": 6,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:31:46.706Z",
+            "ci": "in_progress",
+            "passed": 7,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:37:19.625Z",
+            "ci": "in_progress",
+            "passed": 8,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:39:32.884Z",
+            "ci": "in_progress",
+            "passed": 9,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:45:09.368Z",
+            "ci": "in_progress",
+            "passed": 10,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:45:49.056Z",
+            "ci": "in_progress",
+            "passed": 11,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T15:49:43.939Z",
+            "ci": "in_progress",
+            "passed": 12,
+            "plan": "success"
+          },
+          {
+            "state": "WAITING_CI",
+            "at": "2026-11-26T16:52:22.998Z",
+            "ci": "completed",
+            "passed": 13,
+            "plan": "success"
+          },
+          {
+            "state": "CI_AND_PLAN_PASSED",
+            "at": "2026-11-26T16:52:23.001Z"
+          },
+          {
+            "state": "MERGED_EXACT_TREE",
+            "at": "2026-11-26T16:52:25.331Z",
+            "mergeSha": "920fc09abb9e249130d99b4d266cf2a0c8d844ea",
+            "tree": "e0c97aabfc0ff0209377e06e2899cc51cfd708f4"
+          },
+          {
+            "state": "DISPATCHING_OFFICIAL_DEPLOY",
+            "at": "2026-11-26T16:52:26.781Z",
+            "dispatchAt": "2026-11-26T16:52:26.781Z"
+          },
+          {
+            "state": "DISPATCH_ACKNOWLEDGED",
+            "at": "2026-11-26T16:52:28.662Z"
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_RUNNING",
+            "at": "2026-11-26T16:52:30.091Z",
+            "runId": 45862730855,
+            "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45862730855"
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_PASSED",
+            "at": "2026-11-26T16:58:10.821Z",
+            "completedAt": "2026-11-26T16:58:10.821Z"
+          }
+        ],
+        "passed": 13,
+        "selectionChange": {
+          "before": "funnel",
+          "after": "referrals",
+          "at": "2026-11-26T16:52:19.687Z",
+          "reason": "Validar controlador com serviço fora da nova leva manual, sem sobrescrever o Funil novo.",
+          "beforeAnyDispatch": true
+        },
+        "mergeSha": "920fc09abb9e249130d99b4d266cf2a0c8d844ea",
+        "tree": "e0c97aabfc0ff0209377e06e2899cc51cfd708f4",
+        "dispatchAt": "2026-11-26T16:52:26.781Z",
+        "runId": 45862730855,
+        "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45862730855",
+        "completedAt": "2026-11-26T16:58:10.821Z",
+        "official": {
+          "state": "PRODUCTION_WAVE_PASSED",
+          "sha": "920fc09abb9e249130d99b4d266cf2a0c8d844ea",
+          "source": {
+            "kind": "production-promoted-source",
+            "sha": "920fc09abb9e249130d99b4d266cf2a0c8d844ea",
+            "approvedHead": "49c60358f44f084bfeeeb2a249466691f489e706",
+            "tree": "e0c97aabfc0ff0209377e06e2899cc51cfd708f4",
+            "ci": {
+              "run": 45848643226,
+              "attempt": 1,
+              "passedJobs": 9
+            },
+            "planArtifact": {
+              "id": 15132451414,
+              "run": 45848643481
+            }
+          },
+          "publishedVersion": 4,
+          "deployments": [
+            {
+              "name": "referrals",
+              "id": "ac30926d-04ff-496a-bbea-d0f3e4b1c53f"
+            }
+          ]
+        }
+      },
+      "constructionAndPages": {
+        "pr": 293,
+        "head": "8b47c56cd614ee94b424de01f307ed052fa0d4b9",
+        "ciRun": 45861524903,
+        "planRun": 45861524875,
+        "services": "members,auth,arquipelago-api,community,community-kids,funnel",
+        "state": "OFFICIAL_DEPLOY_PASSED",
+        "startedAt": "2026-11-26T16:54:44.609Z",
+        "events": [
+          {
+            "state": "WAITING_MANUAL_AND_CI",
+            "at": "2026-11-26T16:54:47.872Z",
+            "ci": "in_progress",
+            "passed": 8,
+            "plan": "success",
+            "manual": "PREPARING"
+          },
+          {
+            "state": "WAITING_MANUAL_AND_CI",
+            "at": "2026-11-26T17:03:04.816Z",
+            "ci": "in_progress",
+            "passed": 9,
+            "plan": "success",
+            "manual": "PREPARING"
+          },
+          {
+            "state": "WAITING_MANUAL_AND_CI",
+            "at": "2026-11-26T17:05:17.916Z",
+            "ci": "in_progress",
+            "passed": 10,
+            "plan": "success",
+            "manual": "PREPARING"
+          },
+          {
+            "state": "WAITING_MANUAL_AND_CI",
+            "at": "2026-11-26T17:08:36.607Z",
+            "ci": "in_progress",
+            "passed": 11,
+            "plan": "success",
+            "manual": "PREPARING"
+          },
+          {
+            "state": "WAITING_MANUAL_AND_CI",
+            "at": "2026-11-26T17:11:56.002Z",
+            "ci": "in_progress",
+            "passed": 12,
+            "plan": "success",
+            "manual": "PREPARING"
+          },
+          {
+            "state": "FAILED_REQUIRES_INSPECTION",
+            "at": "2026-11-26T17:17:27.261Z",
+            "failure": "Publicação manual exige inspeção"
+          },
+          {
+            "state": "WAITING_MANUAL_AND_CI",
+            "at": "2026-11-26T17:24:41.451Z",
+            "ci": "in_progress",
+            "passed": 12,
+            "plan": "success",
+            "manual": "PRODUCTION_WAVE_PASSED"
+          },
+          {
+            "state": "WAITING_MANUAL_AND_CI",
+            "at": "2026-11-26T17:39:39.430Z",
+            "ci": "completed",
+            "passed": 13,
+            "plan": "success",
+            "manual": "PRODUCTION_WAVE_PASSED"
+          },
+          {
+            "state": "CI_PLAN_AND_MANUAL_PASSED",
+            "at": "2026-11-26T17:39:40.137Z"
+          },
+          {
+            "state": "MERGED_EXACT_TREE",
+            "at": "2026-11-26T17:39:47.532Z",
+            "mergeSha": "6b102721d54ad848c1337da3e4270ff2d4342b57",
+            "tree": "597b1154d673030b95a5accbb9da3d18f4c848df"
+          },
+          {
+            "state": "DISPATCHING_OFFICIAL_DEPLOY",
+            "at": "2026-11-26T17:39:48.915Z",
+            "dispatchAt": "2026-11-26T17:39:48.915Z"
+          },
+          {
+            "state": "DISPATCH_ACKNOWLEDGED",
+            "at": "2026-11-26T17:39:50.752Z"
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_RUNNING",
+            "at": "2026-11-26T17:39:52.041Z",
+            "runId": 45869619738,
+            "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45869619738"
+          },
+          {
+            "state": "OFFICIAL_DEPLOY_PASSED",
+            "at": "2026-11-26T18:03:36.587Z",
+            "completedAt": "2026-11-26T18:03:36.587Z"
+          }
+        ],
+        "ci": "completed",
+        "passed": 13,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED",
+        "inspectedRecovery": "manual-readonly-recovery.json",
+        "mergeSha": "6b102721d54ad848c1337da3e4270ff2d4342b57",
+        "tree": "597b1154d673030b95a5accbb9da3d18f4c848df",
+        "dispatchAt": "2026-11-26T17:39:48.915Z",
+        "runId": 45869619738,
+        "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45869619738",
+        "completedAt": "2026-11-26T18:03:36.587Z",
+        "official": {
+          "state": "PRODUCTION_WAVE_PASSED",
+          "sha": "6b102721d54ad848c1337da3e4270ff2d4342b57",
+          "source": {
+            "kind": "production-promoted-source",
+            "sha": "6b102721d54ad848c1337da3e4270ff2d4342b57",
+            "approvedHead": "8b47c56cd614ee94b424de01f307ed052fa0d4b9",
+            "tree": "597b1154d673030b95a5accbb9da3d18f4c848df",
+            "ci": {
+              "run": 45861524903,
+              "attempt": 1,
+              "passedJobs": 9
+            },
+            "planArtifact": {
+              "id": 15137768112,
+              "run": 45861524875
+            }
+          },
+          "publishedVersion": 4,
+          "deployments": [
+            {
+              "name": "members",
+              "id": "a2a468e6-d0e4-41b1-b64b-456185a732e8"
+            },
+            {
+              "name": "auth",
+              "id": "e16cd6b3-9937-4cfb-bba4-46d394de627e"
+            },
+            {
+              "name": "arquipelago-api",
+              "id": "24c83e30-f0db-4058-91fa-1ac9403497ba"
+            },
+            {
+              "name": "community",
+              "id": "0b567305-00db-49be-94c1-f5ec0f06c749"
+            },
+            {
+              "name": "community-kids",
+              "id": "c41470d4-4bf6-410a-a556-6bff38edfb88"
+            },
+            {
+              "name": "funnel",
+              "id": "0deafb41-69f0-4230-838d-79986e3e376a"
+            }
+          ]
+        }
+      },
+      "benefit": {
+        "manualSource": "6c245bf73cf028237937f4a5b137a12f84f35cee",
+        "normal": {
+          "pr": 294,
+          "head": "ca7d5c6b226e4c97c01f0498aeb60178fa0a98f3",
+          "ciRun": 45876725356,
+          "planRun": 45876725338,
+          "services": "members,auth,referrals,api-gateway,admin,community,community-kids",
+          "state": "SUPERSEDED_BY_PR296",
+          "startedAt": "2026-11-26T19:45:05.300Z",
+          "events": [
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:45:08.509Z",
+              "ci": "queued",
+              "passed": 0,
+              "plan": "success",
+              "manual": "PRODUCTION_WAVE_PASSED"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:45:42.692Z",
+              "ci": "in_progress",
+              "passed": 0,
+              "plan": "success",
+              "manual": "PRODUCTION_WAVE_PASSED"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:46:50.177Z",
+              "ci": "in_progress",
+              "passed": 1,
+              "plan": "success",
+              "manual": "PRODUCTION_WAVE_PASSED"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:47:56.762Z",
+              "ci": "in_progress",
+              "passed": 2,
+              "plan": "success",
+              "manual": "PRODUCTION_WAVE_PASSED"
+            }
+          ],
+          "manualRuntimeSource": "6c245bf73cf028237937f4a5b137a12f84f35cee",
+          "runtimeEquivalentChanges": ["docs/aulas-interativas-tecnico/qa/curso-para-pais.test.ts"],
+          "ci": "in_progress",
+          "passed": 2,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED",
+          "supersededBy": {
+            "pr": 296,
+            "head": "fd8923232b6a73e925c176261664d5f652c0b891",
+            "at": "2026-11-26T19:48:38.005Z",
+            "reason": "Promoção seletiva consolidada da árvore mais recente; impedir que publicações anteriores sobrescrevam os ajustes novos"
+          }
+        },
+        "supersededBy": 296
+      },
+      "workshop": {
+        "manualSource": "2237b3ea61118badaf0494bfcfe2325c78cc50d2",
+        "normal": {
+          "pr": 295,
+          "head": "2237b3ea61118badaf0494bfcfe2325c78cc50d2",
+          "ciRun": 45883785338,
+          "planRun": 45883785199,
+          "services": "funnel",
+          "state": "SUPERSEDED_BY_PR296",
+          "startedAt": "2026-11-26T19:33:08.213Z",
+          "events": [
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:33:11.571Z",
+              "ci": "in_progress",
+              "passed": 4,
+              "plan": "success",
+              "manual": "PREPARING"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:33:45.135Z",
+              "ci": "in_progress",
+              "passed": 5,
+              "plan": "success",
+              "manual": "PREPARING"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:34:51.622Z",
+              "ci": "in_progress",
+              "passed": 6,
+              "plan": "success",
+              "manual": "PREPARING"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:35:25.061Z",
+              "ci": "in_progress",
+              "passed": 7,
+              "plan": "success",
+              "manual": "PREPARING"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:35:58.299Z",
+              "ci": "in_progress",
+              "passed": 7,
+              "plan": "success",
+              "manual": "PRODUCTION_WAVE_PASSED"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:37:04.748Z",
+              "ci": "in_progress",
+              "passed": 8,
+              "plan": "success",
+              "manual": "PRODUCTION_WAVE_PASSED"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:43:09.817Z",
+              "ci": "in_progress",
+              "passed": 9,
+              "plan": "success",
+              "manual": "PRODUCTION_WAVE_PASSED"
+            },
+            {
+              "state": "WAITING_MANUAL_AND_CI",
+              "at": "2026-11-26T19:47:39.661Z",
+              "ci": "in_progress",
+              "passed": 10,
+              "plan": "success",
+              "manual": "PRODUCTION_WAVE_PASSED"
+            }
+          ],
+          "ci": "in_progress",
+          "passed": 10,
+          "plan": "success",
+          "manual": "PRODUCTION_WAVE_PASSED",
+          "supersededBy": {
+            "pr": 296,
+            "head": "fd8923232b6a73e925c176261664d5f652c0b891",
+            "at": "2026-11-26T19:48:38.006Z",
+            "reason": "Promoção seletiva consolidada da árvore mais recente; impedir que publicações anteriores sobrescrevam os ajustes novos"
+          }
+        },
+        "supersededBy": 296
+      }
+    },
+    "supersededPullRequests": [294, 295],
+    "supersededCi": {
+      "run45876725356": {
+        "attempt1": "Falhou somente no teste Windows de prazo de 500 ms; a etapa principal passou",
+        "attempt2": "Cancelada para consolidar a promoção na fonte mais recente"
+      },
+      "run45883785338": "Cancelado para consolidar a promoção na fonte mais recente",
+      "skippedDeployStagingIsNotFailure": true
+    },
+    "currentCommercialTerms": {
+      "sku": "como-ajudar-seu-filho-autista-nas-frustracoes",
+      "accessMonths": 6,
+      "priceCents": 6700,
+      "guaranteeDays": 7,
+      "giftAvailable": false
+    },
+    "staging": {
+      "localIntegrated": true,
+      "publicationOwnedByOtherSession": true,
+      "lastObservation": {
+        "observedAt": "2026-11-26T21:26:06.114Z",
+        "state": "READY",
+        "ci": {
+          "conclusion": "success",
+          "databaseId": 45886165574,
+          "headSha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+          "status": "completed"
+        },
+        "observations": [
+          {
+            "name": "members",
+            "id": "c266c26e-75d3-4045-9577-d10f71008c21",
+            "status": "SUCCESS",
+            "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "previousStatus": "REMOVED",
+            "compatible": true
+          },
+          {
+            "name": "auth",
+            "id": "ac514f36-c3f5-4531-9cbe-9abb3df3620d",
+            "status": "SUCCESS",
+            "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "previousStatus": "REMOVED",
+            "compatible": true
+          },
+          {
+            "name": "referrals",
+            "id": "e6a75624-b211-4f83-a464-c3f31d4d6768",
+            "status": "SUCCESS",
+            "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "previousStatus": "REMOVED",
+            "compatible": true
+          },
+          {
+            "name": "api-gateway",
+            "id": "bccb6083-eab4-4d7c-9ecf-716d5270a8d3",
+            "status": "SUCCESS",
+            "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "previousStatus": "REMOVED",
+            "compatible": true
+          },
+          {
+            "name": "admin",
+            "id": "a34d012f-5e8b-4397-968f-f8a00fc2f375",
+            "status": "SUCCESS",
+            "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "previousStatus": "REMOVED",
+            "compatible": true
+          },
+          {
+            "name": "community",
+            "id": "17dc28c4-cede-4f61-b61d-0d87f9b3d073",
+            "status": "SUCCESS",
+            "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "previousStatus": "REMOVED",
+            "compatible": true
+          },
+          {
+            "name": "community-kids",
+            "id": "ff947c9f-b747-4bda-83ae-f4a344601afa",
+            "status": "SUCCESS",
+            "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "previousStatus": "REMOVED",
+            "compatible": true
+          },
+          {
+            "name": "funnel",
+            "id": "5514f0d8-e556-4622-a18a-ed87c72ab915",
+            "status": "SUCCESS",
+            "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "previousStatus": "REMOVED",
+            "compatible": true
+          }
+        ]
+      },
+      "remoteBusinessRegistrationVerified": true,
+      "registration": {
+        "state": "PASS",
+        "startedAt": "2026-11-26T20:14:39.283Z",
+        "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+        "codeDeploymentOwnedByOtherSession": true,
+        "ci": {
+          "conclusion": "success",
+          "databaseId": 45886165574,
+          "headSha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+          "status": "completed"
+        },
+        "completedAt": "2026-11-26T21:26:19.861Z",
+        "readiness": {
+          "observedAt": "2026-11-26T21:26:06.114Z",
+          "state": "READY",
+          "ci": {
+            "conclusion": "success",
+            "databaseId": 45886165574,
+            "headSha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+            "status": "completed"
+          },
+          "observations": [
+            {
+              "name": "members",
+              "id": "c266c26e-75d3-4045-9577-d10f71008c21",
+              "status": "SUCCESS",
+              "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+              "previousStatus": "REMOVED",
+              "compatible": true
+            },
+            {
+              "name": "auth",
+              "id": "ac514f36-c3f5-4531-9cbe-9abb3df3620d",
+              "status": "SUCCESS",
+              "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+              "previousStatus": "REMOVED",
+              "compatible": true
+            },
+            {
+              "name": "referrals",
+              "id": "e6a75624-b211-4f83-a464-c3f31d4d6768",
+              "status": "SUCCESS",
+              "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+              "previousStatus": "REMOVED",
+              "compatible": true
+            },
+            {
+              "name": "api-gateway",
+              "id": "bccb6083-eab4-4d7c-9ecf-716d5270a8d3",
+              "status": "SUCCESS",
+              "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+              "previousStatus": "REMOVED",
+              "compatible": true
+            },
+            {
+              "name": "admin",
+              "id": "a34d012f-5e8b-4397-968f-f8a00fc2f375",
+              "status": "SUCCESS",
+              "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+              "previousStatus": "REMOVED",
+              "compatible": true
+            },
+            {
+              "name": "community",
+              "id": "17dc28c4-cede-4f61-b61d-0d87f9b3d073",
+              "status": "SUCCESS",
+              "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+              "previousStatus": "REMOVED",
+              "compatible": true
+            },
+            {
+              "name": "community-kids",
+              "id": "ff947c9f-b747-4bda-83ae-f4a344601afa",
+              "status": "SUCCESS",
+              "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+              "previousStatus": "REMOVED",
+              "compatible": true
+            },
+            {
+              "name": "funnel",
+              "id": "5514f0d8-e556-4622-a18a-ed87c72ab915",
+              "status": "SUCCESS",
+              "sha": "b95aa95d1eccee9c9acb6dd6dd959c2d20c70ca7",
+              "previousStatus": "REMOVED",
+              "compatible": true
+            }
+          ]
+        },
+        "benefit": {
+          "state": "COURSE_BENEFIT_CONVERTED_AND_VERIFIED",
+          "id": "89f47efb-069e-44dc-b3e7-5f8053b54051",
+          "code": "vilao-em-aliado-cade",
+          "originalRedemptionsPreserved": 11,
+          "archivedHistoryRows": 1
+        },
+        "manifest": {
+          "state": "GUIDE_BENEFIT_BLOCK_PUBLISHED",
+          "courseId": "780b2167-c74a-4f87-8dc7-305455b0230c",
+          "lessonId": "15b1dd95-c98c-40ab-b9ad-d078888af6a2",
+          "blockId": "12b2bc7f-6a5a-5933-ab43-5adad2fa2fd5"
+        },
+        "catalog": {
+          "id": "5447734f-d36a-4428-88bd-a4448dd3ebea",
+          "slug": "como-ajudar-seu-filho-autista-nas-frustracoes-1-ano",
+          "months": 6,
+          "priceCents": 6700
+        },
+        "noCodeDeploymentPerformed": true
+      },
+      "pendingState": null,
+      "originalCourseAssetsAndCorrectedVideoPreviouslyVerifiedInBothEnvironments": true
+    },
+    "paymentSubmitted": false,
+    "testMessagesSent": false
+  }
+}

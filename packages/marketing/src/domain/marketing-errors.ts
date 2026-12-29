@@ -163,7 +163,7 @@ export class OAuthNotConfiguredError extends DomainError {
 }
 export class AiNotConfiguredError extends DomainError {
   readonly code = 'AI_NOT_CONFIGURED'
-  constructor(message = 'IA da copy não configurada neste ambiente (OPENROUTER_API_KEY)') {
+  constructor(message = 'IA da copy não configurada neste ambiente') {
     super(message)
   }
 }

@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-06-orientacao-espacial",
+  "title": "Localizar, girar e mudar de perspectiva",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: Passo a passo até o tesouro\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-ideia-1",
+      "plannedVideo": "Título: A direita de quem está de frente\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: um passo é ir de um quadradinho para o vizinho.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve a Debinha até a estrela pelas setas.",
+                "hints": [
+                  "Ande para a direita até ficar embaixo da estrela. Depois suba.",
+                  "Conte os números do caminho."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_direita",
+                  "momento": 1,
+                  "colunas": 6,
+                  "linhas": 4,
+                  "direita": 4,
+                  "cima": 2,
+                  "cartas": [4, 6, 8]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_direita",
+                  "resposta": 6,
+                  "whys": [
+                    {
+                      "value": 4,
+                      "text": "4 é só para a direita. Conte os para cima também."
+                    },
+                    {
+                      "value": 8,
+                      "text": "8 é demais. Conte os números do caminho."
+                    }
+                  ],
+                  "explanation": "Isso! 4 para a direita e 2 para cima: 6 passos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Para onde fica a direita DELE? Toque na seta.",
+                "hints": [
+                  "Imagine que você é o Dedé. Olhe para onde ele olha.",
+                  "Ele vira para um lado: não segue reto."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_direita",
+                  "momento": 2,
+                  "pedidos": ["frente", "costas"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_direita",
+                  "explanation": "Isso! A direita dele depende de para onde ele olha."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: a planta mostra a porta, a janela e os móveis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a planta de um quarto, do seu jeito. Siga as duas pistas.",
+                "hints": [
+                  "Toque numa peça e depois num quadradinho. A parede é a beirada.",
+                  "Ponha a cama primeiro. A mesa fica no quadradinho à direita dela."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "planta",
+                    "modo": "montar",
+                    "colunas": 6,
+                    "linhas": 4,
+                    "pecas": [
+                      {
+                        "nome": "porta",
+                        "desenho": "porta",
+                        "na": "parede"
+                      },
+                      {
+                        "nome": "janela",
+                        "desenho": "janela",
+                        "na": "parede"
+                      },
+                      {
+                        "nome": "cama",
+                        "desenho": "cama"
+                      },
+                      {
+                        "nome": "mesa",
+                        "desenho": "mesa",
+                        "lado": "direita",
+                        "de": 2
+                      }
+                    ],
+                    "pistas": [
+                      "A porta e a janela ficam na parede.",
+                      "A mesa fica logo à direita da cama."
+                    ]
+                  },
+                  "depois": "Uma planta mostra o quarto visto de onde?",
+                  "cartas": ["De frente", "De cima", "De baixo"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "De frente, a cama esconderia o que está atrás dela.",
+                    "",
+                    "De baixo, só daria para ver o chão."
+                  ],
+                  "explanation": "Isso! É a planta do quarto: o desenho de quem olha de cima."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Olho no engano: a direita de quem?\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Passo a passo até o tesouro",
+      "objective": "Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A direita de quem está de frente",
+      "objective": "Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: a direita de quem?",
+      "objective": "Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-6-ideia-2",
+    "video-6-ideia-3",
+    "video-6-ideia-4",
+    "video-6-ideia-5"
+  ]
+}

@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import { COPY } from '../../core/copy'
@@ -70,18 +71,13 @@ export function AnimatedSvgExport({
         </div>
       ) : null}
 
-      <label className="flex min-h-11 cursor-pointer items-start gap-2 py-1">
-        <input
-          type="checkbox"
-          className="mt-1 size-4 accent-pin-accent"
-          checked={smooth}
-          onChange={(event) => setSmooth(event.target.checked)}
-        />
-        <span>
-          <strong className="block text-sm text-pin-text">{COPY.exportDialog.smoothMotion}</strong>
-          <small className="block text-pin-muted">{COPY.exportDialog.smoothMotionHint}</small>
-        </span>
-      </label>
+      <Caixinha
+        ajuda={COPY.exportDialog.smoothMotionHint}
+        checked={smooth}
+        onChange={(event) => setSmooth(event.target.checked)}
+      >
+        {COPY.exportDialog.smoothMotion}
+      </Caixinha>
 
       {result.ok ? (
         <p className="mb-2 text-sm text-pin-muted">

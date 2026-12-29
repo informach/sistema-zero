@@ -98,6 +98,12 @@ const gameThreeDModelAssetsRuntimeTemplate = `
     // Lado MAIOR = size e centro da caixa do modelo na origem, onde o cubo estava: posição,
     // gravidade e colisão continuam valendo pela mesma régua.
     var half = models.fit(clone, hit, { mode: 'longest', anchor: 'center', size: size });
+    // A colisão é a caixa de CONTATO (sem as peças szSemContato): o centro dela vai para o
+    // objeto. Sem peça marcada ela é a caixa inteira e nada se mexe.
+    var c = half.contact;
+    clone.position.x -= c.x;
+    clone.position.y -= c.y;
+    clone.position.z -= c.z;
     mesh.add(clone);
     // O cubo de reserva some (só o material; o Mesh segue sendo o objeto da criança).
     if (mesh.material) mesh.material.visible = false;
@@ -105,9 +111,9 @@ const gameThreeDModelAssetsRuntimeTemplate = `
     mesh.castShadow = false;
     mesh.receiveShadow = false;
     if (mesh.userData && mesh.userData.sz) {
-      mesh.userData.sz.hw = half.hw;
-      mesh.userData.sz.hh = half.hh;
-      mesh.userData.sz.hd = half.hd;
+      mesh.userData.sz.hw = c.hw;
+      mesh.userData.sz.hh = c.hh;
+      mesh.userData.sz.hd = c.hd;
       hideOn(mesh.userData.sz, 'modelRoot', clone);
       mesh.userData.sz.modelLoaded = true;
       startModelAnimator(mesh, world, clone, hit);
@@ -248,9 +254,16 @@ const gameThreeDModelAssetsRuntimeTemplate = `
   var MODEL_CUBE_MAX = 64;
   function createModelFile(world, name, size) {
     if (!world || !world.scene) return null;
+    return modelFileObject(world, name, size, function (geometry, dims) {
+      return addMesh(world, geometry, '#9ca3af', dims);
+    });
+  }
+  // O objeto com modelo: o cubo de reserva sai de make (addMesh para a criança; a camada de
+  // apresentação usa o próprio) e o GLB é pendurado nele quando o parse termina.
+  function modelFileObject(world, name, size, make) {
     var s = positive(size, 1, MODEL_SIZE_MAX);
     var k = String(name || '');
-    var mesh = addMesh(world, new THREE.BoxGeometry(s, s, s), '#9ca3af', { hw: s / 2, hh: s / 2, hd: s / 2 });
+    var mesh = make(new THREE.BoxGeometry(s, s, s), { hw: s / 2, hh: s / 2, hd: s / 2 });
     if (!mesh) return null;
     if (s > MODEL_CUBE_MAX && mesh.material) mesh.material.visible = false;
     if (mesh.userData && mesh.userData.sz) {

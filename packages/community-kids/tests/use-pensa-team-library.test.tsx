@@ -1,6 +1,10 @@
 import { afterEach, expect, mock, test } from 'bun:test'
+import {
+  JogoEmOutroAparelho,
+  MissaoDeOutraPessoa,
+} from '@sistemazero/member-shell/components/creator/nao-abriu'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
-import { PensaMissionBlocked } from '../src/components/kids/pensa-mission-blocked'
 import { usePensaTeamLibrary } from '../src/components/kids/use-pensa-team-library'
 import { pensaStudioProjectId } from '../src/lib/pensa-studio-link'
 import {
@@ -92,15 +96,53 @@ test('plano solo, quem só desenha, ou nenhuma arte entregue: sem botão', async
   }
 })
 
-test('a missão bloqueada: a frase do servidor (ou a de reserva) e o "Voltar ao plano"', () => {
+test('a missão bloqueada: a frase do servidor (ou a de reserva) e o "Voltar para o plano"', () => {
   const onBack = mock(() => {})
   const view = render(
-    <PensaMissionBlocked reason="Essa missão é de quem programa o jogo." onBackToPlan={onBack} />,
+    <MissaoDeOutraPessoa motivo="Essa missão é de quem programa o jogo." aoVoltar={onBack} />,
   )
-  expect(screen.getByRole('status').textContent).toBe('Essa missão é de quem programa o jogo.')
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao plano' }))
+  expect(screen.getByRole('heading').textContent).toBe('Essa missão é de quem programa o jogo.')
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para o plano' }))
   expect(onBack).toHaveBeenCalledTimes(1)
   view.unmount()
-  render(<PensaMissionBlocked reason={null} onBackToPlan={onBack} />)
-  expect(screen.getByRole('status').textContent).toBe('Essa missão é de outra pessoa da equipe.')
+  render(<MissaoDeOutraPessoa motivo={null} aoVoltar={onBack} />)
+  expect(screen.getByRole('heading').textContent).toBe('Essa missão é de outra pessoa da equipe.')
+})
+
+test('a missão ocupada explica por que outra pessoa precisa terminar', () => {
+  render(
+    <MissaoDeOutraPessoa
+      motivo="Esta missão é de quem cuida das artes"
+      ocupada
+      aoVoltar={() => {}}
+    />,
+  )
+  expect(screen.getByText(/Outra pessoa da equipe já está fazendo/)).toBeTruthy()
+})
+
+test('o jogo em outro aparelho oferece ajuda na Faísca e a volta ao plano nas outras faixas', () => {
+  const buscar = mock(() => {})
+  const voltar = mock(() => {})
+  const ajuda = mock(() => {})
+  const tela = (faisca: boolean) => (
+    <PecasDoKids
+      chamarAdulto={() => (
+        <button type="button" onClick={ajuda}>
+          Chamar um adulto
+        </button>
+      )}
+    >
+      <JogoEmOutroAparelho faisca={faisca} aoBuscar={buscar} aoVoltar={voltar} />
+    </PecasDoKids>
+  )
+  const view = render(tela(true))
+  expect(screen.getByRole('heading').textContent).toBe('Este jogo não está aqui')
+  fireEvent.click(screen.getByRole('button', { name: 'Buscar o jogo' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Chamar um adulto' }))
+  expect(buscar).toHaveBeenCalledTimes(1)
+  expect(ajuda).toHaveBeenCalledTimes(1)
+  view.rerender(tela(false))
+  expect(screen.queryByRole('button', { name: 'Chamar um adulto' })).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para o plano' }))
+  expect(voltar).toHaveBeenCalledTimes(1)
 })

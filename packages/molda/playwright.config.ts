@@ -4,6 +4,7 @@ const port = Number(process.env.E2E_PORT ?? 5198)
 const baseURL = `http://127.0.0.1:${port}`
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   outputDir: './.cache/playwright-results',
   fullyParallel: false,

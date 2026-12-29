@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
 import { strToU8, zipSync } from 'fflate'
 import { COPY } from '../src/core/copy'
-import { GALLERY_SHELL_COPY } from '../src/core/galleryShellCopy'
 import { GLTF_IMPORT_COPY } from '../src/core/gltfImportCopy'
 import { NATIVE_IMPORT_COPY } from '../src/core/nativeImportCopy'
 import { MOLDA_GALLERY_ZIP_ENTRY } from '../src/export/backupFormat'
 import { galleryToJsonText } from '../src/export/projectJson'
 import { sceneToJson } from '../src/scene/documentJson'
 import { animatedScene } from '../src/testing/sceneAnimation'
+import { criarNovo } from './criar'
 
 for (const extension of ['molda.json', 'zip'] as const) {
   test(`gallery imports a ${extension} project and keeps 3D import inside the editor`, async ({
@@ -28,7 +28,7 @@ for (const extension of ['molda.json', 'zip'] as const) {
         : Buffer.from(json)
     await page.goto('/?nivel=god')
     await expect(page.getByRole('button', { name: 'Importar modelo', exact: true })).toHaveCount(0)
-    const restore = page.getByRole('button', { name: 'Importar projeto', exact: true })
+    const restore = page.getByRole('button', { name: COPY.gallery.importJson, exact: true })
     await expect(restore).toBeEnabled()
     const fileChoice = page.waitForEvent('filechooser')
     await restore.click()
@@ -38,7 +38,7 @@ for (const extension of ['molda.json', 'zip'] as const) {
       buffer,
     })
     const card = page.getByRole('button', {
-      name: COPY.a11y.assetCard(source.name, 'Modelo'),
+      name: `Abrir ${source.name}`,
       exact: true,
     })
     await expect(card).toBeVisible()
@@ -57,14 +57,13 @@ for (const extension of ['molda.json', 'zip'] as const) {
   })
 }
 
-test('project import stays in the lower gallery card on a narrow screen', async ({ page }) => {
+test('project import stays reachable below the start button on a narrow screen', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/?nivel=god')
-  const header = page.locator('header[data-mld-band="creme"]')
-  await expect(header.getByRole('button', { name: COPY.gallery.create, exact: true })).toBeVisible()
-  await expect(header.getByRole('button', { name: 'Importar projeto', exact: true })).toHaveCount(0)
-  const lowerCard = page.getByRole('region', { name: GALLERY_SHELL_COPY.savedDevice(0) })
-  const restore = lowerCard.getByRole('button', { name: 'Importar projeto', exact: true })
+  await expect(criarNovo(page)).toBeVisible()
+  const restore = page.getByRole('button', { name: COPY.gallery.importJson, exact: true })
   await restore.scrollIntoViewIfNeeded()
   await expect(restore).toBeVisible()
   const box = await restore.boundingBox()
@@ -82,8 +81,8 @@ test('a 3D model selected as a project gives guidance without creating anything'
     mimeType: 'application/json',
     buffer: Buffer.from('{"asset":{"version":"2.0"},"scenes":[]}'),
   })
-  await expect(page.getByText(COPY.gallery.importFailed, { exact: true })).toBeVisible()
-  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('dialog', { name: 'Este arquivo não é do Molda' })).toBeVisible()
   await page.reload()
-  await expect(page.getByText(COPY.gallery.empty, { exact: true })).toBeVisible()
+  await expect(criarNovo(page)).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Abrir / })).toHaveCount(0)
 })

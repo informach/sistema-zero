@@ -1,11 +1,20 @@
 import { describe, expect, test } from 'bun:test'
 import { fileURLToPath } from 'node:url'
 import { SECTION_PYTHON_PROJECT_TEST_BODY_BYTES } from '@sistemazero/core/learning'
+import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import realConfig from '../../gateway.config'
+import { createAuthChain } from '../../src/application/auth/auth-chain'
+import { createHmacStrategy } from '../../src/application/auth/hmac.strategy'
+import { createAuthStage } from '../../src/application/pipeline/stages/auth.stage'
 import { loadEnv } from '../../src/infrastructure/config/env'
-import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import {
+  consumerConfigSchema,
+  routeConfigSchema,
+} from '../../src/infrastructure/config/gateway-config.schema'
 import { loadGatewayConfig } from '../../src/infrastructure/config/load-gateway-config'
+import { createStaticConsumerRepository } from '../../src/infrastructure/routing/consumer-registry'
 import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
+import { makeContext } from '../helpers'
 
 const env = loadEnv({})
 const service = { name: 'p', upstreamGroups: { default: [{ url: 'http://p' }] } }
@@ -148,6 +157,8 @@ describe('loadGatewayConfig', () => {
         'payments-my-card-intent-status',
       ],
       ['POST', '/payments/my/subscriptions/sub/card-intents/intent', 'payments-my-card-update'],
+      // Proposta Família: pausa mensal (cancela a renovação e agenda o lembrete).
+      ['POST', '/payments/my/subscriptions/sub/pause', 'payments-my-subscription-pause'],
     ]) {
       const route = registry.resolve(method!, path!, 'v1')?.route
       expect(route).toMatchObject({
@@ -160,19 +171,80 @@ describe('loadGatewayConfig', () => {
       expect(registry.resolve('PUT', path!, 'v1')).toBeUndefined()
     }
   })
-  test('jornada adulta tem leitura autenticada e configuração restrita à equipe', () => {
+  // Mesa da família, lote 6: a cobrança da família (qualquer adulto atual pausa ou cancela).
+  test('a cobrança da família tem rotas próprias de conta ativa, com auditoria nas mutações', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
     )
-    expect(registry.resolve('GET', '/members/journey/adult', 'v1')?.route).toMatchObject({
-      auth: { strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-    })
-    for (const method of ['GET', 'PUT'])
-      expect(registry.resolve(method, '/members/admin/journey/adult', 'v1')?.route).toMatchObject({
-        auth: { strategies: ['jwt'] },
-        authorize: { statuses: ['active'], roles: ['superadmin', 'admin', 'staff'] },
+    for (const [method, path, id] of [
+      ['GET', '/payments/my/family-subscriptions', 'payments-my-family-subscriptions'],
+      ['GET', '/payments/my/family-payments', 'payments-my-family-payments'],
+      ['DELETE', '/payments/my/family-subscriptions/sub', 'payments-my-family-subscription-cancel'],
+      [
+        'POST',
+        '/payments/my/family-subscriptions/sub/pause',
+        'payments-my-family-subscription-pause',
+      ],
+    ] as const) {
+      const route = registry.resolve(method, path, 'v1')?.route
+      expect(route).toMatchObject({
+        id,
+        service: 'payments',
+        auth: { required: true, strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
       })
+      // JWT de conta ativa sem papel; o token interno é o mesmo das irmãs `my`.
+      expect(route?.authorize?.roles).toBeUndefined()
+      expect(route?.transforms).toEqual(
+        registry.resolve('GET', '/payments/my/subscriptions', 'v1')?.route.transforms,
+      )
+      // Cada leitura gasta o balde agregado do consumidor `payments` no Auth: 30 por pessoa.
+      expect(route?.rateLimit).toMatchObject({ max: 30, by: 'principal' })
+      if (method === 'GET') expect(route?.audit).toBeUndefined()
+      else expect(route).toMatchObject({ maxBodyBytes: 1024, audit: {} })
+      expect(registry.resolve('PUT', path, 'v1')).toBeUndefined()
+    }
+    // O literal não cai no `/payments/my/:id` e o id nunca vira família.
+    expect(registry.resolve('GET', '/payments/my/family-subscriptions/sub', 'v1')).toBeUndefined()
+    // A autoridade e os e-mails do Auth aceitam o payments (HMAC), nunca JWT.
+    for (const path of ['/auth/internal/family-commerce-authority', '/auth/internal/users/emails'])
+      expect(registry.resolve('POST', path, 'v1')?.route.auth).toMatchObject({
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'payments'],
+      })
+  })
+  test('lote FA: a Jornada adulta saiu da borda (leitura e configuração)', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    expect(registry.resolve('GET', '/members/journey/adult', 'v1')).toBeUndefined()
+    for (const method of ['GET', 'PUT'])
+      expect(registry.resolve(method, '/members/admin/journey/adult', 'v1')).toBeUndefined()
+    // O estado de criador adulto é S2S (Hub → members), nunca exposto na borda.
+    expect(registry.resolve('GET', '/members/internal/adult-creator-state', 'v1')).toBeUndefined()
+  })
+  test('lote FK: as Maestrias e os editores da Jornada Kids saíram da borda', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const id = '11111111-1111-4111-8111-111111111111'
+    for (const [method, path] of [
+      ['GET', '/members/journey/masteries'],
+      ['GET', '/members/journey/masteries/evidence'],
+      ['POST', '/members/journey/masteries/python2d/levels/1/submissions'],
+      ['GET', '/members/admin/journey/masteries/submissions'],
+      ['GET', `/members/admin/journey/masteries/submissions/${id}`],
+      ['POST', `/members/admin/journey/masteries/submissions/${id}/review`],
+      ['POST', '/members/admin/studio/mastery-review-runtime'],
+      ['GET', '/members/admin/journey/kids'],
+      ['GET', '/members/admin/journey/kids/history'],
+      ['POST', '/members/admin/journey/kids/preview'],
+      ['POST', '/members/admin/journey/kids/preparations'],
+      ['GET', `/members/admin/journey/kids/preparations/${id}`],
+      ['POST', `/members/admin/journey/kids/preparations/${id}/advance`],
+      ['POST', `/members/admin/journey/kids/preparations/${id}/publish`],
+    ] as const)
+      expect(registry.resolve(method, path, 'v1')).toBeUndefined()
   })
   test('live execution resolves its exact authenticated bounded route before generic room actions', () => {
     const registry = new RouteRegistry(
@@ -368,14 +440,23 @@ describe('loadGatewayConfig', () => {
       authorize: { roles: ['superadmin', 'admin', 'staff'] },
     })
     expect(registry.resolve('POST', '/members/admin/pensa/funnel', 'v1')).toBeUndefined()
+    // As dúvidas em aberto do Pensa (Arquiteto) não caem na rota de um quadro.
+    expect(registry.resolve('GET', '/members/pensa/boards/open-questions', 'v1')?.route.id).toBe(
+      'members-pensa-board-open-questions',
+    )
+    expect(registry.resolve('PUT', '/members/pensa/boards/open-questions', 'v1')?.route.id).toBe(
+      'members-pensa-board',
+    )
     // The child's project by block stays under the authenticated child routes.
     expect(registry.resolve('GET', '/members/live/workspaces', 'v1')?.route.id).toBe('members-live')
     expect(
       registry.resolve('POST', '/members/admin/live/workspaces/a/cursor', 'v1')?.route.id,
     ).toBe('members-live-cursor')
+    // A professora fora da equipe interna também ajuda no projeto (o members confere o escopo
+    // dela na turma; proposta Família, Etapa 4).
     expect(
       registry.resolve('POST', '/members/admin/live/workspaces/a/return', 'v1')?.route,
-    ).toMatchObject({ authorize: { roles: ['superadmin', 'admin', 'staff'] } })
+    ).toMatchObject({ authorize: { roles: ['superadmin', 'admin', 'staff', 'professor'] } })
     expect(registry.resolve('POST', '/members/internal/live/materials', 'v1')?.route).toMatchObject(
       { auth: { strategies: ['hmac'], allowedConsumers: ['member-shell'] }, maxBodyBytes: 4096 },
     )
@@ -409,6 +490,29 @@ describe('loadGatewayConfig', () => {
         authorize: { statuses: ['active'] },
         upstreamAuth: 'passthrough',
       })
+    }
+  })
+
+  test('confirmação de login recente (step-up): JWT de conta ativa, Bearer preservado e limite curto', () => {
+    const byId = new Map(realConfig.routes.map((route) => [route.id, route]))
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const expected = [
+      ['auth-session-step-up', '/auth/session/step-up', 5],
+      ['auth-session-step-up-request', '/auth/session/step-up/request', 3],
+    ] as const
+    for (const [id, path, max] of expected) {
+      expect(byId.get(id)).toMatchObject({
+        methods: ['POST'],
+        pathPattern: path,
+        service: 'auth',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        upstreamAuth: 'passthrough',
+        rateLimit: { max, windowMs: 60_000, by: 'principal' },
+      })
+      expect(registry.resolve('POST', path, 'v1')?.route.id).toBe(id)
     }
   })
 
@@ -787,21 +891,21 @@ describe('loadGatewayConfig', () => {
 // invariantes que valem só sobre as rotas REAIS ficavam sem rede. O subprocesso prova
 // o carregamento com credenciais de fixture; as demais asserções conferem as rotas exportadas.
 describe('gateway.config.ts (configuração real)', () => {
-  async function bootRealConfig(bodyLimit?: string, paymentsSecret?: string) {
+  async function bootRealConfig(bodyLimit?: string, paymentsSecret?: string, fromRoot = false) {
     const child = Bun.spawn(
       [
         process.execPath,
         '--no-env-file',
         '-e',
-        `import { loadEnv } from './src/infrastructure/config/env';
-         import { loadGatewayConfig } from './src/infrastructure/config/load-gateway-config';
+        `import { loadEnv } from ${JSON.stringify(new URL('../../src/infrastructure/config/env.ts', import.meta.url).href)};
+         import { loadGatewayConfig } from ${JSON.stringify(new URL('../../src/infrastructure/config/load-gateway-config.ts', import.meta.url).href)};
          const config = await loadGatewayConfig(loadEnv(process.env));
          console.log(JSON.stringify({routes: config.routes.length,
            builderLimit: config.routes.find(r => r.id === 'members-internal-studio-builder')?.maxBodyBytes,
            paymentsRoutes: config.consumers.find(c => c.id === 'payments')?.allowedRouteIds}));`,
       ],
       {
-        cwd: fileURLToPath(new URL('../..', import.meta.url)),
+        cwd: fileURLToPath(new URL(fromRoot ? '../../../..' : '../..', import.meta.url)),
         env: {
           NODE_ENV: 'test',
           JWT_JWKS_URL: 'http://localhost/jwks',
@@ -834,6 +938,13 @@ describe('gateway.config.ts (configuração real)', () => {
     })
   })
 
+  test('carrega a configuração padrão quando o servidor inicia na raiz do monorepo', async () => {
+    const result = await bootRealConfig(undefined, undefined, true)
+    expect(result.stderr).toBe('')
+    expect(result.code).toBe(0)
+    expect(JSON.parse(result.stdout).routes).toBe(realConfig.routes.length)
+  })
+
   test('recusa teto explícito que impede o corpo do builder do Studio', async () => {
     const result = await bootRealConfig('2097152')
     expect(result.code).not.toBe(0)
@@ -851,7 +962,7 @@ describe('gateway.config.ts (configuração real)', () => {
     )
   })
 
-  test('Payments só é cadastrado com segredo próprio e recebe quatro capacidades de comunicação', async () => {
+  test('Payments exige segredo próprio e só consulta as rotas previstas, inclusive a sessão de revisão', async () => {
     const result = await bootRealConfig(undefined, 'qa-payments-secret-with-32-characters')
     expect(result.code).toBe(0)
     expect(result.stderr).toBe('')
@@ -860,9 +971,72 @@ describe('gateway.config.ts (configuração real)', () => {
       'messaging-message-get',
       'messaging-message-suppress',
       'messaging-intent-suppress',
+      'funnel-family-pause-return',
+      'auth-early-exit-own-session',
+      'auth-internal-family-commerce-authority',
+      'auth-internal-users-emails',
     ])
     const ids = new Set(realConfig.routes.map((route) => route.id))
     for (const id of JSON.parse(result.stdout).paymentsRoutes) expect(ids.has(id)).toBe(true)
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    expect(
+      registry.resolve('POST', '/funnel/internal/family-orders/paid-base-presence', 'v1')?.route,
+    ).toMatchObject({
+      id: 'funnel-family-pause-return',
+      methods: ['POST'],
+      service: 'funnel',
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['payments'] },
+      maxBodyBytes: 4096,
+    })
+  })
+
+  // Mesa da família, lote 6 (revisão): o consumidor `payments` da config REAL, assinando de
+  // verdade, passa pela `hmac.strategy` e pelo `allowedConsumers` das três rotas do Auth; o resto
+  // do Auth continua fechado para ele.
+  test('Payments consulta família, contatos e sessão regular no Auth, sem acesso a cadastro e senha', async () => {
+    const secret = 'qa-payments-secret-with-32-characters'
+    const result = await bootRealConfig(undefined, secret)
+    expect(result.code).toBe(0)
+    const consumers = createStaticConsumerRepository([
+      consumerConfigSchema.parse({
+        id: 'payments',
+        hmacSecret: secret,
+        allowedRouteIds: JSON.parse(result.stdout).paymentsRoutes,
+      }),
+    ])
+    const stage = createAuthStage(
+      createAuthChain({ hmac: createHmacStrategy({ consumers, toleranceSeconds: 30 }) }),
+    )
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    for (const [path, expected] of [
+      ['/auth/internal/family-commerce-authority', undefined],
+      ['/auth/internal/users/emails', undefined],
+      ['/auth/internal/own-regular-session', undefined],
+      ['/auth/internal/ensure-buyer', 403],
+      ['/auth/internal/password-tokens', 403],
+    ] as const) {
+      const now = Math.floor(Date.now() / 1000)
+      const body = '{"op":"billing_view_scope"}'
+      const ctx = makeContext({
+        method: 'POST',
+        url: `http://gateway.test${path}`,
+        body,
+        headers: {
+          'x-consumer-id': 'payments',
+          'x-signature': `t=${now},v1=${signHmac(secret, canonicalHmacMessage({ method: 'POST', path, body }), now)}`,
+        },
+      })
+      ctx.route = registry.resolve('POST', path, 'v1')
+      expect(ctx.route).toBeDefined()
+      const response = await stage.run(ctx)
+      expect(response?.status).toBe(expected)
+      if (expected === undefined)
+        expect(ctx.principal).toEqual({ kind: 'hmac', subject: 'payments' })
+    }
   })
 
   test('consulta do curso-presente é exclusiva do referrals e re-assinada para members', () => {
@@ -1041,6 +1215,45 @@ describe('gateway.config.ts (configuração real)', () => {
     expect(byId.get('members-admin-gamification-ranking')?.transforms).toBeDefined()
   })
 
+  test('placar da faixa e ficha da criança (trilhas por faixa, U4): só GET, só a equipe', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const profileId = '11111111-1111-4111-8111-111111111111'
+    const expected = {
+      service: 'members',
+      methods: ['GET'],
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+    }
+    const board = registry.resolve('GET', '/members/admin/gamification/band-scoreboard', 'v1')
+    const card = registry.resolve('GET', `/members/admin/learner-scorecards/${profileId}`, 'v1')
+    expect(board?.route).toMatchObject({
+      ...expected,
+      id: 'members-admin-gamification-band-scoreboard',
+    })
+    expect(card?.route).toMatchObject({ ...expected, id: 'members-admin-learner-scorecard' })
+    expect(board?.route.transforms).toBeDefined()
+    expect(card?.route.transforms).toBeDefined()
+    // Nada de escrita: a equipe não concede XP, moedas nem conquistas por aqui.
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE'] as const) {
+      expect(
+        registry.resolve(method, '/members/admin/gamification/band-scoreboard', 'v1'),
+      ).toBeUndefined()
+      expect(
+        registry.resolve(method, `/members/admin/learner-scorecards/${profileId}`, 'v1'),
+      ).toBeUndefined()
+    }
+    // As leituras da ficha por sujeito (6 segmentos) continuam com as rotas delas.
+    expect(
+      registry.resolve(
+        'GET',
+        `/members/admin/learners/learner_profile/${profileId}/tool-usage`,
+        'v1',
+      )?.route.id,
+    ).toBe('members-admin-member-tool-usage')
+  })
+
   test('entrega do bloco de Molda espelha a do Pinta (POST 30/min, GET 120/min, conta ativa)', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
@@ -1100,6 +1313,48 @@ describe('gateway.config.ts (configuração real)', () => {
       maxBodyBytes: 2_000_000,
       rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'context.playId' },
     })
+  })
+
+  test('MP-26/MP-56: a regra do jogo hospedado existe na borda, só para o BFF assinado', () => {
+    expect(
+      realConfig.routes.find((route) => route.id === 'members-studio-hosted-play'),
+    ).toMatchObject({
+      methods: ['POST'],
+      pathPattern: '/members/internal/studio/hosted-play',
+      service: 'members',
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      maxBodyBytes: 4_096,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'json-field', field: 'playId' },
+    })
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    expect(registry.resolve('POST', '/members/internal/studio/hosted-play', 'v1')?.route.id).toBe(
+      'members-studio-hosted-play',
+    )
+    expect(
+      registry.resolve('GET', '/members/internal/studio/hosted-play', 'v1')?.route.id,
+    ).not.toBe('members-studio-hosted-play')
+  })
+
+  test('MP-45: o ambiente Python da sala de jogo é só do BFF assinado, com cota por sala', () => {
+    expect(
+      realConfig.routes.find((route) => route.id === 'members-studio-multiplayer-room-runtime'),
+    ).toMatchObject({
+      methods: ['POST'],
+      pathPattern: '/members/internal/studio/multiplayer-room-runtime',
+      service: 'members',
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      maxBodyBytes: 2_000_000,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'context.roomId' },
+    })
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    // Por GET, ou com outro caminho, não existe.
+    expect(
+      registry.resolve('GET', '/members/internal/studio/multiplayer-room-runtime', 'v1')?.route.id,
+    ).not.toBe('members-studio-multiplayer-room-runtime')
   })
 
   test('cover reconciliation is a signed member-shell route, separate from public play', () => {
@@ -1253,7 +1508,7 @@ describe('gateway.config.ts (configuração real)', () => {
       methods: ['POST'],
       pathPattern: '/members/internal/material-downloads',
       auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
-      rateLimit: { by: 'json-field', field: 'actor.userId' },
+      rateLimit: { by: 'json-field', field: 'requesterAccountId' },
     })
   })
 
@@ -1272,5 +1527,20 @@ describe('gateway.config.ts (configuração real)', () => {
     expect(byId.get('members-creations-upload')?.maxBodyBytes).toBeGreaterThanOrEqual(64 * 1024)
     // `uploadedParts` com 128 hashes (~9 KB) cabe no commit.
     expect(byId.get('members-creations-commit')?.maxBodyBytes).toBeGreaterThanOrEqual(16 * 1024)
+  })
+
+  // Famílias e Escolas, lote 15: o `status` e o `pay` com a conclusão da troca de plano passam dos
+  // 15 s de sempre (o `enroll-existing-plan` do lote 14 saiu no E1 do Sistema Zero Escola).
+  test('o mini checkout do member-shell (member-commerce) espera até 45 s pelo funil', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const route = registry.resolve('POST', '/funnel/internal/commerce/status', 'v1')?.route
+    expect(route).toMatchObject({
+      id: 'member-commerce',
+      service: 'funnel',
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      timeoutMs: 45_000,
+    })
   })
 })

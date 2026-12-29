@@ -55,30 +55,39 @@ test.skipIf(!url)(
 )
 
 test.skipIf(!url)(
-  'perfil infantil com conta responsável diferente avança a revisão migrada e não alcança outro perfil',
+  'a conta atual não reatribui uma casa de origem divergente nem altera a revisão',
   async () => {
     const child = randomUUID()
     const account = randomUUID()
     const repository = new DrizzleMoradaHouseRepository(connection.db)
     const house = createMoradaHouse()
-    // Estado histórico com a conta incorretamente preenchida pelo próprio perfil.
+    // O dado legado com o próprio perfil como origem requer classificação antes de ser usado.
     await repository.compareAndSwap(child, child, 'kids', 0, house, now)
-    const current = await repository.get(child, 'kids')
-    expect(current?.revision).toBe(1)
-    // Repro mínimo do filtro antigo: a leitura encontra a revisão, mas o predicado
-    // adicional da conta do responsável não encontra a mesma linha histórica.
-    const legacyMatch =
-      await connection.sql`select id from members.morada_houses where user_id=${child} and audience='kids' and account_id=${account} and revision=1`
-    expect(legacyMatch).toHaveLength(0)
-    expect(
-      (await repository.compareAndSwap(child, account, 'kids', current!.revision, house, now))
-        ?.revision,
-    ).toBe(2)
+    expect((await repository.get(child, 'kids'))?.revision).toBe(1)
+    expect(await repository.compareAndSwap(child, account, 'kids', 1, house, now)).toBeNull()
+    const [row] =
+      await connection.sql`select account_id, revision from members.morada_houses where user_id=${child} and audience='kids'`
+    expect(row).toMatchObject({ account_id: child, revision: 1 })
+    expect(await repository.compareAndSwap(randomUUID(), account, 'kids', 1, house, now)).toBeNull()
+    expect(await repository.get(child, 'adult')).toBeNull()
+  },
+)
+
+test.skipIf(!url)(
+  'perfil infantil com origem familiar válida avança sem trocar a conta de origem',
+  async () => {
+    const child = randomUUID()
+    const account = randomUUID()
+    const repository = new DrizzleMoradaHouseRepository(connection.db)
+    const house = createMoradaHouse()
+    await repository.compareAndSwap(child, account, 'kids', 0, house, now)
+    expect(await repository.compareAndSwap(child, randomUUID(), 'kids', 1, house, now)).toBeNull()
+    expect((await repository.compareAndSwap(child, account, 'kids', 1, house, now))?.revision).toBe(
+      2,
+    )
     const [row] =
       await connection.sql`select account_id from members.morada_houses where user_id=${child} and audience='kids'`
     expect(row?.account_id).toBe(account)
-    expect(await repository.compareAndSwap(randomUUID(), account, 'kids', 2, house, now)).toBeNull()
-    expect(await repository.get(child, 'adult')).toBeNull()
   },
 )
 

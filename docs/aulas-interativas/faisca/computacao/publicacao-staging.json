@@ -1,0 +1,290 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-22T23:30:34.625Z",
+  "courseId": "400f64be-191b-4825-ad95-758e6df7397b",
+  "courseSlug": "computacao-faisca",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/400f64be-191b-4825-ad95-758e6df7397b",
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/computacao-faisca",
+  "courseStatus": "published",
+  "audience": "kids",
+  "learner": "child",
+  "sequentialLock": true,
+  "cover": "capas/capa-do-curso.jpg",
+  "coverSha256": "c19361ecdb3bd447a00c906f1a513fc6a308fd1be132a33cff01bb37031addd5",
+  "lessons": [
+    {
+      "id": "6194230a-9126-4ae5-96cc-31d2a373471e",
+      "slug": "computacao-faisca-aula-1",
+      "title": "Quem vem depois?",
+      "manifest": "nativo/aula-1.manifesto.json",
+      "manifestSha256": "f7d44c94ace2c70f2b99dc607a3a626a92890dba87fa8d933cb63d993ae29629",
+      "videos": [
+        {
+          "part": 1,
+          "title": "Duas figuras, um ritmo",
+          "file": "A1-P1.mp4",
+          "sha256": "00ca78c11af0ff759594b9e076a55b65a9d6d947f697bf85b02f8fe8c8b60b7d",
+          "vimeoId": "1257464831",
+          "durationSeconds": 80,
+          "cover": "capas/aula-01-parte-01.png",
+          "coverSha256": "19ef4360bbbeb0c38da71b3cffa0e0d4f60abd00004a23b7ecbf476cc28026c5"
+        },
+        {
+          "part": 2,
+          "title": "Quando escurece",
+          "file": "A1-P2.mp4",
+          "sha256": "ac5fd616ccfc1c5d1fff67d324d16a1c8cb8d2e7aa8cbd699c9e136da8591c42",
+          "vimeoId": "1257464832",
+          "durationSeconds": 67,
+          "cover": "capas/aula-01-parte-02.png",
+          "coverSha256": "760c57dca117288005cff88290b146453c305140430dc2c1e8782d598a567b2a"
+        }
+      ]
+    },
+    {
+      "id": "1eac8119-1285-47c2-ba3a-7498c8db7860",
+      "slug": "computacao-faisca-aula-2",
+      "title": "Cada um no seu grupo",
+      "manifest": "nativo/aula-2.manifesto.json",
+      "manifestSha256": "6c1b152a3b92c81b98b99e0f688b95b921cfe569595a24172d5b7893ba1e7f16",
+      "videos": [
+        {
+          "part": 1,
+          "title": "Plantas e bichos",
+          "file": "A2-P1.mp4",
+          "sha256": "4eab1e141d7c8f10992d44d690daedafc1d1e3d47377b5f30a2a50541d0a7150",
+          "vimeoId": "1257464830",
+          "durationSeconds": 47,
+          "cover": "capas/aula-02-parte-01.png",
+          "coverSha256": "1c51105a18a7a09cb4e2290d5d00b85e3765cf47fc5f605da0316e8f4a84db2d"
+        },
+        {
+          "part": 2,
+          "title": "A regra mudou",
+          "file": "A2-P2.mp4",
+          "sha256": "927e9d9e4e8260beead3ad730ecd2106d7c2494359b6325634f22e9079e1c8d5",
+          "vimeoId": "1257464859",
+          "durationSeconds": 63,
+          "cover": "capas/aula-02-parte-02.png",
+          "coverSha256": "c626444f0d3bccfa5a6a6cfc89952688da85e463eab6e9ef024319f3dfd63c07"
+        }
+      ]
+    },
+    {
+      "id": "59e7c2aa-4998-496d-a31d-2d965c6e84f6",
+      "slug": "computacao-faisca-aula-3",
+      "title": "Uma coisa de cada vez",
+      "manifest": "nativo/aula-3.manifesto.json",
+      "manifestSha256": "591d42b6d7fece70ea37dc6d702760f6e93cbab29efe7d678663832b7a593d1c",
+      "videos": [
+        {
+          "part": 1,
+          "title": "Uma flor no vaso",
+          "file": "A3-P1.mp4",
+          "sha256": "c9795f9b1fd2f075fb8e84640c29a5f070db1014c48e31fc4f9e7e761184f64b",
+          "vimeoId": "1257464862",
+          "durationSeconds": 53,
+          "cover": "capas/aula-03-parte-01.png",
+          "coverSha256": "3db8cafb671c0bf6657b7c5bde10e7636bdadfd8528c4e54b7a483fc2d6c93d1"
+        },
+        {
+          "part": 2,
+          "title": "Um copo de suco",
+          "file": "A3-P2.mp4",
+          "sha256": "f567f113a1b9dbcb55c69d6e0b6b4b3e879124ac5de75e55935cd3d950daddce",
+          "vimeoId": "1257464882",
+          "durationSeconds": 52,
+          "cover": "capas/aula-03-parte-02.png",
+          "coverSha256": "ee21350c433f49e5cc0c1a8b02e2a38f098c7fe8eb6a092322572aed15d29a3e"
+        }
+      ]
+    },
+    {
+      "id": "0ff92c41-800a-49b7-8d9d-012370be64d7",
+      "slug": "computacao-faisca-aula-4",
+      "title": "Um voo até a flor",
+      "manifest": "nativo/aula-4.manifesto.json",
+      "manifestSha256": "6df12b030465cd0dd2f6db8e573403d945446bbf9bd08e39d5a402fdbcd7bd3a",
+      "videos": [
+        {
+          "part": 1,
+          "title": "Para onde aponta a seta?",
+          "file": "A4-P1.mp4",
+          "sha256": "f176d85713915e9860274a60816bd54c5eada12a50e3c8980690fe17105e1e7e",
+          "vimeoId": "1257464893",
+          "durationSeconds": 47,
+          "cover": "capas/aula-04-parte-01.png",
+          "coverSha256": "cda9ef1d9278e9d8681dc15d7b40f1c5f6eef544322b92f4d86e1e6f19c96d6b"
+        },
+        {
+          "part": 2,
+          "title": "A flor mais distante",
+          "file": "A4-P2.mp4",
+          "sha256": "29542922282273f4a77be49e96fe7fe635c28e24240480f1c61189a2bdb1f4d1",
+          "vimeoId": "1257464901",
+          "durationSeconds": 54,
+          "cover": "capas/aula-04-parte-02.png",
+          "coverSha256": "339249e2aac29dc7cbec96a282d9f48c539c7214bf253f199e5ed54da59d41dc"
+        }
+      ]
+    },
+    {
+      "id": "f1014d2e-a7d1-41e4-b001-a912a444d8e4",
+      "slug": "computacao-faisca-aula-5",
+      "title": "Onde o plano parou?",
+      "manifest": "nativo/aula-5.manifesto.json",
+      "manifestSha256": "55fd2d1c60ccf4fed5b86064d8cd2dfb391e46fe5ed6ac49f2eb27e6bfe5b07f",
+      "videos": [
+        {
+          "part": 1,
+          "title": "Uma pedra no caminho",
+          "file": "A5-P1.mp4",
+          "sha256": "93eb626945b29ae51d7ed0350654cdbb0624dd26c61a456948095b0ebd9d9648",
+          "vimeoId": "1257464914",
+          "durationSeconds": 47,
+          "cover": "capas/aula-05-parte-01.png",
+          "coverSha256": "02dec522371ac1c36d29629e79f5d134c08e209783ebc8bf8c4c1a7d6ba78d30"
+        },
+        {
+          "part": 2,
+          "title": "Outro lugar para a pedra",
+          "file": "A5-P2.mp4",
+          "sha256": "298f246ed100236764f4f63e0373b3f10892c088a3aa0b6c460779f6bdbd3211",
+          "vimeoId": "1257464922",
+          "durationSeconds": 53,
+          "cover": "capas/aula-05-parte-02.png",
+          "coverSha256": "9f045d1b2701bc87913744adf749e6e22576101567144b501b91f8c4577fc510"
+        }
+      ]
+    },
+    {
+      "id": "8112f7d6-2142-489f-9dc8-cd94e4f6458f",
+      "slug": "computacao-faisca-aula-6",
+      "title": "E se o tempo mudar?",
+      "manifest": "nativo/aula-6.manifesto.json",
+      "manifestSha256": "bc7eb7093612592d8453a1b8468ad6190727f362999ec8187af85c785b2c5e60",
+      "videos": [
+        {
+          "part": 1,
+          "title": "Olhe o céu",
+          "file": "A6-P1.mp4",
+          "sha256": "4748d4041762e155b38e73cbd79ceedb14c584e4f2d5b003c2093825cfb4720a",
+          "vimeoId": "1257464923",
+          "durationSeconds": 56,
+          "cover": "capas/aula-06-parte-01.png",
+          "coverSha256": "c0d224066d2356994df4bcd1f55b630e746a8541bbcc4a43913df60ac8e6bde5"
+        },
+        {
+          "part": 2,
+          "title": "Piquenique no jardim",
+          "file": "A6-P2.mp4",
+          "sha256": "2482ceac74dbfbddda5836a54d3703b97975a777f1f80e7bb91dc8f0faeb93e5",
+          "vimeoId": "1257464942",
+          "durationSeconds": 62,
+          "cover": "capas/aula-06-parte-02.png",
+          "coverSha256": "0d078a3e8aea21e0c1bf6e9ba28f870061f5bcbf0e641860bd3e7506f4458d10"
+        }
+      ]
+    },
+    {
+      "id": "c2dd0695-d3fc-405c-bd40-f040acb84b46",
+      "slug": "computacao-faisca-aula-7",
+      "title": "O botão e a mudança",
+      "manifest": "nativo/aula-7.manifesto.json",
+      "manifestSha256": "cfc33025e84e8dcb6cc0f4747561ac32c448fabd8ce6bd5343e18b990c7197e6",
+      "videos": [
+        {
+          "part": 1,
+          "title": "Um quarto iluminado",
+          "file": "A7-P1.mp4",
+          "sha256": "0d2cabaa3260e9d5936772fd825fb65848f1de6d1289f24dbfbb3d5807a6e8c5",
+          "vimeoId": "1257464956",
+          "durationSeconds": 61,
+          "cover": "capas/aula-07-parte-01.png",
+          "coverSha256": "f4e08bc217a4cef0f430e86a56b4498e881b4d3a350f22251953c904dca61180"
+        },
+        {
+          "part": 2,
+          "title": "O ventilador do Dedé",
+          "file": "A7-P2.mp4",
+          "sha256": "e8967b70f6b69e1aaa8ae81b491ac3a78d295cf649eff07fe05a74454781fb7a",
+          "vimeoId": "1257464983",
+          "durationSeconds": 64,
+          "cover": "capas/aula-07-parte-02.png",
+          "coverSha256": "5ac4c73e5a30cbe2617a964814562fc5f7ff01aaa8cca443ef7b01ee1bd66124"
+        }
+      ]
+    },
+    {
+      "id": "219470f3-90ca-456b-b39f-c2648a74ff6a",
+      "slug": "computacao-faisca-aula-8",
+      "title": "Guarde e encontre",
+      "manifest": "nativo/aula-8.manifesto.json",
+      "manifestSha256": "f890420fe89b202e965aeef326a6faa2c1a3af64ed4a04b61912aa1c29507fef",
+      "videos": [
+        {
+          "part": 1,
+          "title": "Meu desenho",
+          "file": "A8-P1.mp4",
+          "sha256": "8022d8db581d499afec58c6c75f87b9a6f97fe86f350fa1b10b2859989bcba5e",
+          "vimeoId": "1257464998",
+          "durationSeconds": 49,
+          "cover": "capas/aula-08-parte-01.png",
+          "coverSha256": "bd2f7fb9c2eef5e8bd62f6541410b5d54e164b4fdbec466b0bf64f834662aa18"
+        },
+        {
+          "part": 2,
+          "title": "Uma marca para a caixa",
+          "file": "A8-P2.mp4",
+          "sha256": "3d7bceffff54b43e8a9d02bc367ee6017851d960dd3431985f987602892c21b5",
+          "vimeoId": "1257465006",
+          "durationSeconds": 62,
+          "cover": "capas/aula-08-parte-02.png",
+          "coverSha256": "267856805eeed599908f119fabd04b594045004852d11b1dd31050c25ceba032"
+        }
+      ]
+    },
+    {
+      "id": "c1dd3f0a-56e6-4f93-a1de-7beb4c425a6b",
+      "slug": "computacao-faisca-aula-9",
+      "title": "Posso mostrar?",
+      "manifest": "nativo/aula-9.manifesto.json",
+      "manifestSha256": "0a8076f0447c3d53e6e23c2aaf88dbb720ff9a47a7363b62ccda1dd414f81ba6",
+      "videos": [
+        {
+          "part": 1,
+          "title": "O desenho do Dedé",
+          "file": "A9-P1.mp4",
+          "sha256": "18013e9a465f004889d7c51f8c2909570bf7022f015e7d176e0fa092279c8759",
+          "vimeoId": "1257465016",
+          "durationSeconds": 63,
+          "cover": "capas/aula-09-parte-01.png",
+          "coverSha256": "9d7cc7ed4ad3752e6ae4a01ce03eb1ef3d515797238c0d10cc4e8466687343dc"
+        },
+        {
+          "part": 2,
+          "title": "Hora de pedir ajuda",
+          "file": "A9-P2.mp4",
+          "sha256": "09ff216a79d6e22b0255dcb571a8d1a75465ca459449b4a6112ee70ec5ef9459",
+          "vimeoId": "1257465029",
+          "durationSeconds": 66,
+          "cover": "capas/aula-09-parte-02.png",
+          "coverSha256": "9bce09dd336d7de73592670824f361fe23eed35294424414d5d6c8eac8cc8ada"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 9,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 18,
+    "publicImagesVerified": 19,
+    "playback": "Início dos 18 vídeos testado no player incorporado localmente no Chrome.",
+    "progression": "Dez estados de progresso simulados com a grade de staging e as regras do Members. Apenas a primeira aula fica aberta para quem inicia o curso.",
+    "zappy": {
+      "transcripts": 18,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    }
+  }
+}

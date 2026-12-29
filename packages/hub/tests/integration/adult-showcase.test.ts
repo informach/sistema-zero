@@ -74,7 +74,7 @@ test('publicação de aula adulta valida curso, autor e parede adulta; tentativa
   expect(ctx.members.showcaseNotifications.every((event) => event.audience === 'adult')).toBe(true)
 })
 
-test('criação livre adulta exige licença e jornada adulta; jogo e marcos de plays ficam no público certo', async () => {
+test('criação livre adulta exige licença e a ferramenta da faixa Realizador; jogo e marcos de plays ficam no público certo', async () => {
   const ctx = await setup()
   const userId = randomUUID()
   const body = { ...adultBody(), title: 'Minha nave' }
@@ -133,7 +133,9 @@ test('moderação adulta envia recado e limpeza ao contexto adulto, sem premiar 
   const userId = randomUUID()
   ctx.members.grantsByUser.set(userId, new Set(['adult-estudio-completo']))
   ctx.members.adultCapabilities.set(userId, ['studio'])
-  ctx.members.adultIdentities.set(userId, { displayName: 'Criador escolhido', publicEnabled: true })
+  ctx.members.adultIdentities.set(userId, { publicEnabled: true })
+  // O nome público do adulto é o apelido do Auth (proposta Família), não o da jornada do Members.
+  ctx.adultNicknames.set(userId, 'Criador escolhido')
   const body = {
     spaceSlug: CREATOR_SHOWCASE_SLUGS.adult,
     title: 'Meu jogo',
@@ -189,8 +191,21 @@ test('disponibilidade da mostra adulta exige HMAC e conta própria', async () =>
   const ctx = await setup()
   const path = '/hub/internal/adult-community-access'
   const userId = randomUUID()
-  const ask = (accountId: string, signed = true) => {
-    const body = JSON.stringify({ userId, accountId })
+  const ask = (accountId: string, signed = true, qualified = true) => {
+    const body = JSON.stringify({
+      userId,
+      accountId,
+      ...(qualified
+        ? {
+            learningActor: {
+              kind: 'adult_account',
+              accountId,
+              sessionId: '90000000-0000-4000-8000-000000000003',
+              sessionExpiresAt: '2099-01-01T00:00:00.000Z',
+            },
+          }
+        : {}),
+    })
     const ts = Math.floor(Date.now() / 1000)
     const signature = signHmac(
       'test-gateway-hmac-secret-0001',
@@ -209,10 +224,39 @@ test('disponibilidade da mostra adulta exige HMAC e conta própria', async () =>
     )
   }
   expect((await ask(userId, false)).status).toBe(401)
+  expect(await (await ask(userId, true, false)).json()).toEqual({
+    audience: 'adult',
+    available: false,
+  })
   expect(await (await ask(userId)).json()).toEqual({ audience: 'adult', available: true })
   expect(await (await ask(randomUUID())).json()).toEqual({ audience: 'adult', available: false })
   const space = await ctx.repo.findActiveSpaceBySlug(CREATOR_SHOWCASE_SLUGS.adult)
   if (!space) throw new Error('Mostra ausente')
   await ctx.repo.updateSpace({ ...space, status: 'archived' })
   expect(await (await ask(userId)).json()).toEqual({ audience: 'adult', available: false })
+})
+
+test('adulto sem apelido não publica na Mostra; a equipe do Members não dá nome', async () => {
+  const ctx = await setup()
+  const userId = randomUUID()
+  ctx.members.grantsByUser.set(userId, new Set(['adult-estudio-completo']))
+  ctx.members.adultCapabilities.set(userId, ['studio'])
+  ctx.members.adultIdentities.set(userId, { publicEnabled: true })
+  ctx.adultNicknames.set(userId, null)
+  const response = await publishStudioRequest(
+    ctx.app,
+    jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+      headers: studentHeaders(userId, { 'x-auth-user-name': 'Mariana Souza' }),
+      body: {
+        spaceSlug: CREATOR_SHOWCASE_SLUGS.adult,
+        title: 'Meu jogo',
+        description: 'Um jogo de blocos.',
+        playId: randomUUID(),
+        clientIdempotencyKey: randomUUID(),
+      },
+    }),
+  )
+  expect(response.status).toBe(409)
+  expect(await response.json()).toMatchObject({ error: { code: 'ADULT_NICKNAME_REQUIRED' } })
+  expect(ctx.threadRepo.threads).toHaveLength(0)
 })

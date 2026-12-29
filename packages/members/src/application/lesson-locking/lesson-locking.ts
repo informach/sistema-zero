@@ -32,7 +32,7 @@ export function assertLessonUnlockedFromState(
 
 export async function resolveLessonLockState(
   courses: CourseRepository,
-  progress: ProgressRepository,
+  progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,
   userId: string,
   courseId: string,
 ): Promise<LessonLockState> {
@@ -48,7 +48,7 @@ export async function resolveLessonLockState(
 
 export async function assertLessonUnlocked(
   courses: CourseRepository,
-  progress: ProgressRepository,
+  progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,
   course: Course,
   lessonId: string,
   userId: string,

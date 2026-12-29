@@ -1,5 +1,6 @@
 import { and, desc, eq, gt, inArray, lte, ne, or, sql } from 'drizzle-orm'
 import { ValidationError } from '../../../domain/shared/errors'
+import { SubscriptionAggregate } from '../../../domain/subscription/subscription.aggregate'
 import type {
   SubscriptionOperation,
   SubscriptionOperationRepository,
@@ -12,6 +13,7 @@ import {
 import { ConcurrencyConflictError } from './concurrency.error'
 import type { Database } from './db'
 import { payments, subscriptionOperations, subscriptions } from './schema'
+import { rowToSnapshot } from './subscription.repository'
 
 export class DrizzleSubscriptionOperationRepository implements SubscriptionOperationRepository {
   constructor(
@@ -205,7 +207,9 @@ export class DrizzleSubscriptionOperationRepository implements SubscriptionOpera
         payment.provider !== subscription.provider ||
         payment.currency !== current.currency ||
         payment.amountInCents !== current.amountInCents ||
-        subscription.amountInCents !== current.amountInCents ||
+        SubscriptionAggregate.restore(rowToSnapshot(subscription)).chargeAmount(
+          current.providerPaymentId,
+        ).amountInCents !== current.amountInCents ||
         subscription.currency !== current.currency ||
         payment.cycleAccess?.kind !== 'VERIFIED_PERIOD' ||
         payment.cycleAccess.period.startsAt !== confirmation.period.startsAt ||

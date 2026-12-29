@@ -1,17 +1,16 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import {
-  CREATIVE_TOOL_LEVELS,
-  type CreativeToolId,
-  creativeToolAvailability,
-  kidsCreativeToolAvailability,
-  type ParentJourneyView,
-} from '@sistemazero/core/journey'
 import type { LearningTopicSummary } from '@sistemazero/core/learning'
+import type { ChildSkillsView } from '@sistemazero/core/skills'
 import type { CourseAudience } from '../../domain/course/course'
 import { effectiveStreak, localDateSaoPaulo } from '../../domain/gamification/gamification'
-import { computeStudentLevel } from '../../domain/gamification/levels'
-import { weekBoundsUtc, weeklyPeriodKey } from '../../domain/gamification/missions'
+import {
+  monthBoundsUtc,
+  monthlyPeriodKey,
+  weekBoundsUtc,
+  weeklyPeriodKey,
+} from '../../domain/gamification/missions'
 import { KidsJourneyUnavailableError } from '../../domain/kids-journey/kids-journey.errors'
+import { childSkillsView } from '../../domain/learning/skill-practice'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import {
   type GamificationRepository,
@@ -21,9 +20,7 @@ import type { HubGateway } from '../../domain/ports/hub-gateway.port'
 import type { LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
-import type { AccessCheckService } from '../access-check/access-check.service'
-import type { KidsJourneyProfilesService } from '../kids-journey/kids-journey-profiles.service'
-import { kidsStudentLevel } from '../kids-journey/kids-student-level'
+import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 
 /** Janela "Esta semana" (semana civil SP corrente, parcial) de um filho. */
 export interface ChildWeekStatsView {
@@ -46,7 +43,6 @@ export interface ChildWeekGameView {
 /** Resumo de progresso de UM filho (perfil) para a área dos pais. */
 export interface ChildStatsView {
   learningTopics: LearningTopicSummary[]
-  career?: ParentJourneyView
   profileId: string
   xp: number
   streak: { current: number; best: number }
@@ -66,13 +62,20 @@ export interface ChildStatsView {
    * degrada sem a lista; NUNCA falha por causa dela).
    */
   games: ChildWeekGameView[] | null
+  gamesState?: 'unavailable'
+  /**
+   * Mapa de habilidades da semana e do mês (Famílias e Escolas, lote 6). `null` = a leitura falhou
+   * (a área dos pais e o e-mail seguem sem o bloco); listas vazias = nada marcado foi praticado.
+   */
+  skills: ChildSkillsView | null
 }
 
 /**
  * Resumo de progresso de CADA FILHO (perfil) p/ a área dos pais (kids). Escopo-CONTA:
  * só devolve os perfis cujo `account_id` (na gamificação) bate com o `accountId` pedido
  * — perfil de OUTRA conta NÃO volta. Registro Kids materializado inclui criança sem XP;
- * ausência de registro de uma atividade própria é indisponibilidade, nunca perda de posto.
+ * ausência de registro de uma atividade própria é indisponibilidade. Sem o posto da Jornada nem as
+ * ferramentas pela Jornada (lote FK): a faixa e as trilhas do filho vêm do resumo dos pais (U2).
  * Por filho: xp/streak/badges + cursos (em andamento/concluídos, sobre os cursos
  * publicados da vitrine) + projetos do Estúdio + colocação no ranking.
  */
@@ -82,12 +85,11 @@ export class GetChildrenStatsService {
     private readonly courses: CourseRepository,
     private readonly progress: ProgressRepository,
     private readonly studio: StudioSubmissionRepository,
-    private readonly accessCheck: AccessCheckService,
     private readonly learning: LearningRepository,
     private readonly clock: () => Date,
-    private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getOwnedStates'>,
+    private readonly kidsRegistry: KidsProfileRegistry,
     /** Jogos da semana no Mural (S2S direto, best-effort — `null` degrada). */
-    private readonly hub?: HubGateway,
+    _legacyHub?: HubGateway,
   ) {}
 
   async execute(
@@ -106,11 +108,17 @@ export class GetChildrenStatsService {
 
     // 1) AUTORIZA + xp/streak num passo: só perfis da CONTA (account_id). Perfil de
     //    outra conta não volta (defesa em profundidade); sem atividade tb não volta.
-    const [authorized, learningProfiles, kidsStates] = await Promise.all([
+    const [authorized, learningProfiles, kidsOwners] = await Promise.all([
       this.gamification.listByAccount(accountId, profileIds, audience),
       this.learning.listProfileIdsByAccount(accountId, audience),
-      audience === 'kids' ? this.kidsProfiles.getOwnedStates(accountId, profileIds) : null,
+      audience === 'kids' ? this.kidsRegistry.owners(profileIds) : null,
     ])
+    // Os perfis Kids admitidos NESTA conta (o registro do members), inclusive sem XP.
+    const kidsRegistered = kidsOwners
+      ? new Set(
+          kidsOwners.filter((owner) => owner.accountId === accountId).map((owner) => owner.userId),
+        )
+      : null
     // Uma primeira descoberta já é atividade, mesmo antes de qualquer prêmio de XP.
     // O elo de conta vem da persistência autenticada, nunca do perfil pedido pelo cliente.
     for (const userId of learningProfiles) {
@@ -129,10 +137,10 @@ export class GetChildrenStatsService {
         })
       }
     }
-    if (kidsStates) {
+    if (kidsRegistered) {
       for (const record of authorized)
-        if (!kidsStates.has(record.userId)) throw new KidsJourneyUnavailableError()
-      for (const profileId of kidsStates.keys())
+        if (!kidsRegistered.has(record.userId)) throw new KidsJourneyUnavailableError()
+      for (const profileId of kidsRegistered)
         if (!authorized.some((record) => record.userId === profileId))
           authorized.push({
             userId: profileId,
@@ -149,10 +157,6 @@ export class GetChildrenStatsService {
     }
     if (authorized.length === 0) return []
     const authorizedIds = authorized.map((rec) => rec.userId)
-    const toolIds: CreativeToolId[] = ['estudio-completo', 'pinta', 'pensa', 'molda']
-    const access = await this.accessCheck.execute(accountId, toolIds)
-    const ownedTools = new Set([...access.grants, ...access.communities])
-
     // 2) Cursos publicados da vitrine UMA vez (denominador compartilhado entre os filhos).
     const published = await this.courses.listPublishedCourses(audience)
     const courseIds = published.map((c) => c.id)
@@ -160,8 +164,8 @@ export class GetChildrenStatsService {
       ? await this.courses.countPublishedLessonsByCourseIds(courseIds)
       : new Map<string, number>()
 
-    // 3) Ranking de TODOS os filhos numa só passada (coorte da audiência resolvida UMA
-    //    vez) — evita o fan-out de N `getRanking`, cada um re-derivando a mesma coorte.
+    // 3) Ranking de TODOS os filhos: a posição do mês na faixa de cada um, uma leitura por faixa
+    //    (os irmãos da mesma faixa saem juntos), sem uma consulta por filho.
     const now = this.clock()
     const today = localDateSaoPaulo(now)
     const positions = await this.gamification.rankProfiles(accountId, authorizedIds, audience, now)
@@ -171,12 +175,16 @@ export class GetChildrenStatsService {
     //     jogos do Mural em 1 ida ao hub (best-effort → null degrada, nunca falha).
     const weekKey = weeklyPeriodKey(today)
     const { from: weekFrom } = weekBoundsUtc(weekKey)
-    const [weekXpByProfile, weekGames] = await Promise.all([
-      this.gamification.sumWeeklyXp(audience, authorizedIds, weekFrom, now),
-      this.hub
-        ? this.hub.listShowcaseByAuthors(authorizedIds, weekFrom, now)
-        : Promise.resolve(null),
-    ])
+    const { from: monthFrom } = monthBoundsUtc(monthlyPeriodKey(today))
+    const skillsSince = weekFrom < monthFrom ? weekFrom : monthFrom
+    // This financial legacy report has no current guardian or durable delivery purpose.
+    // Native interactive games use GetGuardianGamesService; a weekly job cannot invent its SID.
+    const weekXpByProfile = await this.gamification.sumWeeklyXp(
+      audience,
+      authorizedIds,
+      weekFrom,
+      now,
+    )
 
     // 4) Por filho (em paralelo): badges + progresso + entregas + contadores da semana.
     return Promise.all(
@@ -190,8 +198,8 @@ export class GetChildrenStatsService {
           weekQuizzes,
           weekBadges,
           weekSubmissions,
-          journeyState,
           learningTopics,
+          skills,
         ] = await Promise.all([
           this.gamification.listBadges(profileId, audience),
           courseIds.length
@@ -214,10 +222,12 @@ export class GetChildrenStatsService {
           ),
           this.gamification.countBadgesUnlockedInPeriod(profileId, audience, weekFrom, now),
           this.studio.countSubmittedInPeriodByAudience(profileId, audience, weekFrom, now),
-          audience === 'adult'
-            ? this.gamification.listJourneyCourseState(profileId, 'adult')
-            : null,
           this.learning.weeklyTopics(accountId, profileId, audience, weekFrom, now),
+          // Best-effort: o Mapa nunca derruba a área dos pais nem o e-mail da semana.
+          this.learning
+            .skillFacts(accountId, profileId, audience, skillsSince, now)
+            .then((facts) => childSkillsView(facts, { weekFrom, monthFrom }))
+            .catch(() => null),
         ])
 
         let coursesInProgress = 0
@@ -230,59 +240,7 @@ export class GetChildrenStatsService {
           else if (done > 0) coursesInProgress++
         }
 
-        const kids = kidsStates?.get(profileId)
-        if (audience === 'kids' && !kids) throw new KidsJourneyUnavailableError()
-        const level = kids
-          ? kidsStudentLevel(kids.journey)
-          : computeStudentLevel(journeyState!.qualified)
-        const pendingIds = kids
-          ? new Set(
-              kids.milestones
-                .filter(
-                  (milestone) =>
-                    milestone.completed &&
-                    !milestone.showcased &&
-                    kids.journey.missing.some(
-                      (requirement) =>
-                        requirement.milestone === 'showcase' &&
-                        (requirement.kind === 'course'
-                          ? requirement.courseId === milestone.courseId
-                          : requirement.tier === milestone.qualifiedTier &&
-                            requirement.slot === milestone.qualifiedSlot),
-                    ),
-                )
-                .map((milestone) => milestone.courseId),
-            )
-          : null
         return {
-          career: {
-            ...(kids?.journey.curriculum ? { curriculum: kids.journey.curriculum } : {}),
-            level: level.slug,
-            nextLevel: level.next,
-            pendingPublications: published
-              .filter((course) => {
-                if (pendingIds) return pendingIds.has(course.id)
-                const milestones = journeyState!.milestones.get(course.id)
-                return course.careerSlot !== null && milestones?.completed && !milestones.showcased
-              })
-              .map((course) => ({ courseSlug: course.slug, title: course.title })),
-            tools: toolIds.map((id) => {
-              const owned = ownedTools.has(id)
-              if (kids)
-                return {
-                  id,
-                  owned,
-                  ...kidsCreativeToolAvailability({ tool: id, owned, journey: kids.journey }),
-                }
-              // Adult still uses its existing course report; do not remove its legitimate helper.
-              return {
-                id,
-                owned,
-                requiredLevel: CREATIVE_TOOL_LEVELS[id],
-                state: creativeToolAvailability({ tool: id, owned, level: level.slug }),
-              }
-            }),
-          },
           learningTopics,
           profileId,
           xp: rec.xp,
@@ -322,11 +280,9 @@ export class GetChildrenStatsService {
             submissionsSubmitted: weekSubmissions,
             projectsSubmitted: weekSubmissions,
           },
-          games: weekGames
-            ? weekGames
-                .filter((g) => g.authorId === profileId)
-                .map((g) => ({ title: g.title, playId: g.playId, publishedAt: g.createdAt }))
-            : null,
+          games: null,
+          gamesState: 'unavailable' as const,
+          skills,
         }
       }),
     )

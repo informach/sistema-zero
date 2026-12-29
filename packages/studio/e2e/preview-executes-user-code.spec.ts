@@ -3,7 +3,7 @@ import { expect, type Page, test } from '@playwright/test'
 /** Regressão: o preview abria no Firefox, mas o código do aluno não executava. */
 async function createProject(page: Page): Promise<void> {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//, { timeout: 15_000 })
 }

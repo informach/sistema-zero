@@ -28,6 +28,32 @@ export function modalityJoinsJourney(modality: CourseModality): boolean {
   return modality === 'recorded'
 }
 
+/**
+ * Curso GRAVADO que a equipe marcou como "pode ser usado em turma ao vivo" (proposta Família,
+ * 08/12/2026). A marcação fica em `metadata.liveCohortEligible` (jsonb, sem migração) e só vale
+ * no gravado: o curso ao vivo já é de turma. A turma de um curso gravado abre para a família só as
+ * aulas dos encontros, nunca o curso inteiro (esse continua sendo do plano ou da compra avulsa).
+ */
+export const LIVE_COHORT_ELIGIBLE_KEY = 'liveCohortEligible'
+
+export function recordedCourseLiveCohortEligible(course: {
+  modality: CourseModality
+  metadata?: Readonly<Record<string, unknown>> | null
+}): boolean {
+  return course.modality === 'recorded' && course.metadata?.[LIVE_COHORT_ELIGIBLE_KEY] === true
+}
+
+/** De onde uma turma pode sair: o curso ao vivo, ou o gravado marcado. `null` = não pode. */
+export type CohortCourseSource = 'live' | 'recorded'
+
+export function cohortCourseSource(course: {
+  modality: CourseModality
+  metadata?: Readonly<Record<string, unknown>> | null
+}): CohortCourseSource | null {
+  if (course.modality === 'live') return 'live'
+  return recordedCourseLiveCohortEligible(course) ? 'recorded' : null
+}
+
 /** Live Studio uses the canonical workspace and project checks, without course submissions. */
 export function liveLessonCompletionIssues(
   blocks: { id: string; content: { kind: string; purpose?: unknown } }[],

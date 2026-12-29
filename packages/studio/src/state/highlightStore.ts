@@ -48,6 +48,21 @@ interface HighlightStore {
     target: RevealTarget
     nonce: number
   } | null
+  /**
+   * As linhas do script.js que a Cena Viva roda agora, no jeito do Explorador (o bloco aceso,
+   * proposta visual de 11/12/2026, L8): a prévia publica o aviso do palco e o editor de blocos
+   * acende o bloco de cada linha pelo mapa de origem. Vazio = nada aceso. Escrito com `setState`.
+   */
+  cenaRunningLines: readonly number[]
+  /**
+   * A sugestão do Zappy esperando o bloco (faixa Construtor, a marca "veio do Zappy"): a criança
+   * tocou num bloco da resposta do Zappy e a paleta abriu nele; o próximo bloco DESTE tipo que ela
+   * puser na bancada, dentro de `ZAPPY_SUGGESTION_WINDOW_MS`, ganha a marca. Não persiste.
+   */
+  zappySuggestion: { blockType: string; at: number } | null
+  armZappySuggestion: (blockType: string) => void
+  /** O bloco deste tipo é o da sugestão? Consome a sugestão quando é. */
+  takeZappySuggestion: (blockType: string, now?: number) => boolean
   setRuntimeMark: (mark: RuntimeMark | null) => void
   revealBlock: (target: RevealTarget) => void
   selectBlock: (id: string | null) => void
@@ -60,6 +75,9 @@ interface HighlightStore {
   }) => void
   reset: () => void
 }
+
+/** Quanto tempo a sugestão espera o bloco (a criança lê, procura na paleta e arrasta). */
+export const ZAPPY_SUGGESTION_WINDOW_MS = 10 * 60 * 1000
 
 export type RevealTarget =
   | { kind: 'runtime' }
@@ -76,9 +94,22 @@ export interface RuntimeMark {
 }
 
 export function createHighlightStore(): StoreApi<HighlightStore> {
-  return createStore<HighlightStore>((set) => ({
+  return createStore<HighlightStore>((set, get) => ({
+    zappySuggestion: null,
+    armZappySuggestion: (blockType) => set({ zappySuggestion: { blockType, at: Date.now() } }),
+    takeZappySuggestion: (blockType, now = Date.now()) => {
+      const suggestion = get().zappySuggestion
+      if (!suggestion || suggestion.blockType !== blockType) return false
+      if (now - suggestion.at > ZAPPY_SUGGESTION_WINDOW_MS) {
+        set({ zappySuggestion: null })
+        return false
+      }
+      set({ zappySuggestion: null })
+      return true
+    },
     runtimeMark: null,
     revealRequest: null,
+    cenaRunningLines: [],
     setRuntimeMark: (runtimeMark) => set({ runtimeMark }),
     revealBlock: (target) =>
       set((s) => ({ revealRequest: { target, nonce: (s.revealRequest?.nonce ?? 0) + 1 } })),
@@ -110,6 +141,8 @@ export function createHighlightStore(): StoreApi<HighlightStore> {
         tutorTarget: null,
         runtimeMark: null,
         revealRequest: null,
+        cenaRunningLines: [],
+        zappySuggestion: null,
       }),
   }))
 }

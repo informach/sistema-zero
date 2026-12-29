@@ -1,9 +1,11 @@
+import { isCourseGift } from '@sistemazero/core/course/standalone'
 import { couponCampaignId } from '../../domain/coupon/campaign-coupon'
 import {
   CouponExpiredError,
   CouponNotApplicableError,
   CouponNotFoundError,
 } from '../../domain/coupon/coupon.errors'
+import { allowsCourseSale } from '../../domain/offer/family-sale'
 import type { OfferAggregate } from '../../domain/offer/offer.aggregate'
 import { OfferNotAvailableError, OfferNotFoundError } from '../../domain/offer/offer.errors'
 import type { CampaignPolicyClient } from '../../domain/ports/campaign-policy.port'
@@ -42,7 +44,9 @@ export class QuoteOfferService {
     if (!offer) throw new OfferNotFoundError()
     // Disponibilidade é AUTORITATIVA aqui: a cotação é o gate de cobrança do funil,
     // então oferta pausada/draft/arquivada (ou fora da janela) não gera preço a cobrar.
-    if (!offer.isAvailable()) throw new OfferNotAvailableError()
+    if (!offer.isAvailable() || isCourseGift(offer.slug)) throw new OfferNotAvailableError()
+    if (offer.content?.commerceModel === 'family_v2')
+      throw new OfferNotAvailableError('Esta oferta exige a cotação familiar por componentes.')
     const audience = await this.assertDeliverable(offer)
 
     const priceCents = offer.priceCents
@@ -124,7 +128,9 @@ export class QuoteOfferService {
     const product = await this.products.findById(offer.productId)
     if (!product) throw new OfferNotAvailableError('Oferta sem produto principal válido')
     try {
-      await assertActiveOfferDeliverable(offer, product, this.resolver)
+      const items = await assertActiveOfferDeliverable(offer, product, this.resolver)
+      if (!allowsCourseSale(product, offer, items))
+        throw new OfferNotAvailableError('Os cursos do Kids fazem parte da assinatura familiar.')
     } catch (error) {
       if (error instanceof ValidationError) {
         throw new OfferNotAvailableError('Oferta sem entrega disponível')

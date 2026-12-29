@@ -1,0 +1,270 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-12-padroes-iniciais",
+  "title": "Padrões em números, tabelas e desenhos",
+  "blocks": [
+    {
+      "key": "video-12-ideia",
+      "plannedVideo": "Título: O treino do dia vinte e oito\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-12-ideia-1",
+      "plannedVideo": "Título: Contar de bloco em bloco ou olhar a diferença\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: resto zero não é o começo do bloco: é o último elemento dele.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual símbolo fica na posição 24? Comece tocando no bloco que se repete.",
+                "hints": ["Pule de bloco em bloco até o 24. Depois veja se sobra alguma posição."],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 24,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#0b7a3e",
+                  "sobraZero": true,
+                  "previsao": {
+                    "pergunta": "Até a posição 24, quantos blocos de 3 cabem inteiros?",
+                    "opcoes": ["7 blocos", "8 blocos", "9 blocos"]
+                  },
+                  "situacao": {
+                    "contexto": "Num prédio, a limpeza da escada é um rodízio de 4 andares: 1º, 2º, 3º, 4º e recomeça. A semana 1 é do 1º. Quem cuida na semana 24?",
+                    "metodos": [
+                      "Sobra 0: é a vez do 1º andar",
+                      "Dividir 24 por 4 e olhar a sobra",
+                      "Esperar o aviso no grupo do prédio"
+                    ],
+                    "pergunta": "O que garante que é o 4º andar?",
+                    "razoes": [
+                      "Porque 24 é par.",
+                      "Porque 24 dividido por 3 dá exato.",
+                      "O rodízio repete a cada 4 semanas: sem sobra, a 24 é a última da volta."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "registro": [
+                    {
+                      "certo": 0,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com mais 3 seria outro bloco, até o 27, depois do 24. Conte só o que fica depois dos blocos inteiros."
+                        }
+                      ],
+                      "outro": "Compare onde termina o último bloco inteiro com o 24: sobra alguma posição?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "ultimo"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "A estrela abre o bloco: seria sobra 1. Confira a sobra do registro.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "O círculo fica no meio do bloco: seria sobra 2. Confira a sobra do registro.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Isso! 24 = 8 blocos de 3 + 0. Sem sobra, o 24 fecha o bloco: quadrado.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Sobra 0 não é o começo: a semana 24 fecha a 6ª volta. O 1º andar volta na 25.",
+                      "É a mesma matemática da aula: 24 = 6 voltas de 4, sem sobra. Fecha a volta: 4º andar.",
+                      "Faz sentido na vida, mas não responde: o rodízio tem regra, e a conta diz de quem é a vez."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Ser par não decide: a semana 22 também é par e cai no 2º andar.",
+                      "O bloco aqui tem 4 andares, não 3. A semana 21 divide por 3 e cai no 1º andar.",
+                      "Isso! 24 = 8 blocos de 3 + 0. Sem sobra, o 24 fecha o bloco: quadrado."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: só o resto decide: blocos inteiros não mudam o elemento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 46, com o bloco já marcado. Qual símbolo fica nela?",
+                "hints": [
+                  "Pule blocos sem passar do 46 e conte quantas posições sobram depois do último bloco inteiro."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 46,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Do 24 ao 46 são mais 22 posições. O símbolo continua o quadrado?",
+                    "opcoes": ["Continua quadrado", "Muda"]
+                  },
+                  "situacao": {
+                    "contexto": "A coleta seletiva da rua alterna papel, plástico e vidro, um por semana. A semana 1 é de papel. Que coleta cai na semana 50?",
+                    "metodos": [
+                      "50 termina em zero: fecha a volta, vidro",
+                      "Perguntar ao vizinho que separa o lixo",
+                      "Ver a sobra de 50 na divisão por 3"
+                    ],
+                    "pergunta": "Por que dá para confiar no plástico?",
+                    "razoes": [
+                      "Porque 50 é par, e o plástico é a 2ª coleta.",
+                      "Depois de 16 voltas inteiras sobram 2 semanas, e a 2ª da volta é o plástico.",
+                      "Porque 50 ÷ 3 dá 16 e pouco, e 16 é par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "estrela",
+                  "porques": [
+                    {
+                      "figura": "circulo",
+                      "text": "O círculo fica no meio do bloco: seria sobra 2. Conte as posições depois do último bloco inteiro.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco: seria sobra zero. Confira se sobra alguma posição depois dos blocos.",
+                      "marca": "ultimo"
+                    }
+                  ],
+                  "explanation": "Estrela! 46 = 3 × 15 + 1: sobra 1 depois do 15º bloco, e o 1º do bloco é a estrela. Do 24 ao 46 são 22 posições, que não é múltiplo de 3.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Terminar em zero não fecha uma volta de 3: o 48 fecha a 16ª volta, e sobram 2 semanas.",
+                      "Faz sentido na rua, mas não responde: a coleta tem regra, e a conta diz qual é.",
+                      "É a mesma matemática da aula: 50 = 3 × 16 + 2. Sobram 2: a 2ª da volta, plástico."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Ser par não decide: a semana 52 também é par e cai no papel.",
+                      "Estrela! 46 = 3 × 15 + 1: sobra 1 depois do 15º bloco, e o 1º do bloco é a estrela. Do 24 ao 46 são 22 posições, que não é múltiplo de 3.",
+                      "16 é quantas voltas cabem, não o lugar dentro da volta. Quem decide é a sobra."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-12-conferir",
+      "plannedVideo": "Título: Conferir a solução: o boleto de trinta em trinta dias\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O treino do dia vinte e oito",
+      "objective": "Achar o elemento de uma posição num padrão que se repete escrevendo a posição como n = k · q + r, reconhecer que resto zero corresponde ao último elemento do bloco e justificar que posições cuja diferença é múltiplo do tamanho do bloco têm o mesmo elemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Contar de bloco em bloco ou olhar a diferença",
+      "objective": "Achar o elemento de uma posição num padrão que se repete escrevendo a posição como n = k · q + r, reconhecer que resto zero corresponde ao último elemento do bloco e justificar que posições cuja diferença é múltiplo do tamanho do bloco têm o mesmo elemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar o elemento de uma posição num padrão que se repete escrevendo a posição como n = k · q + r, reconhecer que resto zero corresponde ao último elemento do bloco e justificar que posições cuja diferença é múltiplo do tamanho do bloco têm o mesmo elemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: o boleto de trinta em trinta dias",
+      "objective": "Achar o elemento de uma posição num padrão que se repete escrevendo a posição como n = k · q + r, reconhecer que resto zero corresponde ao último elemento do bloco e justificar que posições cuja diferença é múltiplo do tamanho do bloco têm o mesmo elemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-12-ideia-2",
+    "video-12-ideia-3",
+    "video-12-ideia-4",
+    "video-12-ideia-5"
+  ]
+}

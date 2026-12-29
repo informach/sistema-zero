@@ -1,0 +1,84 @@
+{
+  "kind": "illustration",
+  "title": "Uma parte que recomeça",
+  "description": "A regra repete bola e cubo. Três pares aparecem separados por molduras. Falta a última peça do terceiro par.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [55, 140],
+      "width": 220,
+      "height": 145,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [110, 212],
+      "radius": 30,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [175, 180],
+      "width": 65,
+      "height": 65,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [305, 140],
+      "width": 220,
+      "height": 145,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [360, 212],
+      "radius": 30,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [425, 180],
+      "width": 65,
+      "height": 65,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [555, 140],
+      "width": 220,
+      "height": 145,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [610, 212],
+      "radius": 30,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [690, 230],
+      "text": "?",
+      "size": 48,
+      "color": "blue"
+    },
+    {
+      "shape": "text",
+      "origin": [80, 65],
+      "text": "Qual parte recomeça?",
+      "size": 31,
+      "color": "ink"
+    }
+  ]
+}

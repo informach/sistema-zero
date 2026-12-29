@@ -20,7 +20,7 @@ export function updateLegacyProToolchainManifest(source: string): string | null 
     const dependencies = value[key]
     if (dependencies !== undefined && !object(dependencies))
       throw new Error('As dependências do projeto são inválidas.')
-    if (object(dependencies) && dependencies.vite === '8.0.16') {
+    if (object(dependencies) && (dependencies.vite === '8.0.16' || dependencies.vite === '8.1.6')) {
       next[key] = { ...dependencies, vite: STUDIO_PRO_REMOTE_PACKAGES.vite }
       changed = true
     }

@@ -1,0 +1,254 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-23T17:16:25.731Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "576c67a0-e92c-492d-acb3-8b9ead08a91c",
+  "courseSlug": "educacao-financeira-faisca",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/576c67a0-e92c-492d-acb3-8b9ead08a91c",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "e05853d9-9ab0-4fce-aba1-506b2fdbc7b4",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/e05853d9-9ab0-4fce-aba1-506b2fdbc7b4",
+  "modules": [
+    {
+      "id": "ab24b7ad-5499-4e3e-aa70-e4cd221af2fb",
+      "title": "Fundamentos de educação financeira",
+      "lessons": 6
+    }
+  ],
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/educacao-financeira-faisca",
+  "sequentialLock": true,
+  "cover": "capas/capa-do-curso.jpg",
+  "coverSha256": "e2e624b2670d8425591845070f45f4e363b566b1fd32df977c90a1ad5b1f123c",
+  "materials": {
+    "attachments": [],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/educacao-financeira-faisca/e2e624b2670d8425591845070f45f4e363b566b1fd32df977c90a1ad5b1f123c.jpg",
+      "sha256": "e2e624b2670d8425591845070f45f4e363b566b1fd32df977c90a1ad5b1f123c",
+      "bytes": 471088
+    }
+  },
+  "lessons": [
+    {
+      "id": "5c72c126-2b5a-456e-81a7-e6d337f1eb50",
+      "slug": "educacao-financeira-faisca-aula-1",
+      "title": "O dinheiro nas trocas",
+      "manifest": "nativo/aula-1.manifesto.json",
+      "manifestSha256": "f60b2d9fa7745342393b059017a9f7b94db27f4c5046557153ef950e4b59d3a4",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Dinheiro nas trocas",
+          "file": "A1-P1.mp4",
+          "sha256": "983c0306e8e7fd78e564c9507d8efd6896a54dc2b89b7fdf2d7bd01b549195a5",
+          "vimeoId": "1257644576",
+          "durationSeconds": 79,
+          "cover": "capas/aula-01-parte-01.png",
+          "coverSha256": "0d419f293889e3f81b4bc1b17ec306303f9b1ec5000b497c14f78776a723c3c5"
+        },
+        {
+          "part": 2,
+          "title": "Pagar pelo celular",
+          "file": "A1-P2.mp4",
+          "sha256": "190b37590d678e3066021a12f9505c1470a61b9163d4518f2f9a408e430efc2f",
+          "vimeoId": "1257644578",
+          "durationSeconds": 100,
+          "cover": "capas/aula-01-parte-02.png",
+          "coverSha256": "2ec006e9997f334461c1a792d141cd8271c91a56a245727a573a4a54518785e9"
+        }
+      ]
+    },
+    {
+      "id": "285f9da5-e7b2-4a23-968d-98bd99370e2a",
+      "slug": "educacao-financeira-faisca-aula-2",
+      "title": "Escolhas que cabem",
+      "manifest": "nativo/aula-2.manifesto.json",
+      "manifestSha256": "f2efb58315e2d6de519b4290631ca9e4c0539df8d354b671facce7703edde980",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O que ajuda agora?",
+          "file": "A2-P1.mp4",
+          "sha256": "3965fd718786fc92dcbedf9677ad38782657b0057213c36f506c45d0fb8ee89a",
+          "vimeoId": "1257644577",
+          "durationSeconds": 91,
+          "cover": "capas/aula-02-parte-01.png",
+          "coverSha256": "4aa96c0de1f0559b1d876ebf9ee0e8d54385ac7d928dd567b2708972b0a5f23f"
+        },
+        {
+          "part": 2,
+          "title": "O que saiu e o que ficou",
+          "file": "A2-P2.mp4",
+          "sha256": "4c1080794c11b963f7993c23941b42b2edaef57d09a7eff772a296d3bddccf34",
+          "vimeoId": "1257644606",
+          "durationSeconds": 93,
+          "cover": "capas/aula-02-parte-02.png",
+          "coverSha256": "c501d68e1e3b79752b09146bb6fae3f9ae43b0b1172fb2d5d6a538a23a14cfc6"
+        }
+      ]
+    },
+    {
+      "id": "897fb0e7-85ad-4e8d-929e-9eb8123bc42d",
+      "slug": "educacao-financeira-faisca-aula-3",
+      "title": "Olhar preços e esperar",
+      "manifest": "nativo/aula-3.manifesto.json",
+      "manifestSha256": "73ca9ef5b6a29e322fada701e0a1ea970e84cf90ef7e8e35a9f715169f793e21",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O mesmo item com dois preços",
+          "file": "A3-P1.mp4",
+          "sha256": "bbbe40bb53241b5d9fdbbafb2e971a08567f0cd33847cc039137327d010fd1f4",
+          "vimeoId": "1257644621",
+          "durationSeconds": 78,
+          "cover": "capas/aula-03-parte-01.png",
+          "coverSha256": "e26435466f870bc265ee626192db9d3dbdf04b7fd79ebe8a11ffb73d8d80fbb0"
+        },
+        {
+          "part": 2,
+          "title": "Um pouco de cada vez",
+          "file": "A3-P2.mp4",
+          "sha256": "8ca5460d38b9e03b4cfaf8653b0b32b4e4f76f033f3101a72e93fa65ae9d9e69",
+          "vimeoId": "1257644622",
+          "durationSeconds": 96,
+          "cover": "capas/aula-03-parte-02.png",
+          "coverSha256": "2b32f41e9ab4b7c0d6c1af59c5403e807f7ecf9e17c5e507ac679df0c169a927"
+        }
+      ]
+    },
+    {
+      "id": "22c1370a-9737-471b-b515-e6c05e486fa8",
+      "slug": "educacao-financeira-faisca-aula-4",
+      "title": "Guardar e poder usar",
+      "manifest": "nativo/aula-4.manifesto.json",
+      "manifestSha256": "83cc182f24a2fdc7b6ccd4f4d5a5d7a4d390c437ead03fba9d45c4feec909556",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Guardar para depois",
+          "file": "A4-P1.mp4",
+          "sha256": "b034412b587ec599bb48797be2b046c9be7c0e6156b31b545a5372c2a8bc8e78",
+          "vimeoId": "1257644625",
+          "durationSeconds": 74,
+          "cover": "capas/aula-04-parte-01.png",
+          "coverSha256": "7dffda03e9b891d7be5aae5a2a8c65e7d28c9a1c0c47acbc9a906b6c2964313c"
+        },
+        {
+          "part": 2,
+          "title": "Quando vou precisar?",
+          "file": "A4-P2.mp4",
+          "sha256": "9439e7a8219ea0286163d9c803aa90524a228002cf307b519a3b7ff3f70b0fbc",
+          "vimeoId": "1257644632",
+          "durationSeconds": 86,
+          "cover": "capas/aula-04-parte-02.png",
+          "coverSha256": "870da377d0e8ccfb5da0227653d7635db3cab9c48f6b465da00d5e1a51784dc8"
+        }
+      ]
+    },
+    {
+      "id": "b4bcea1e-0ad3-4ebb-a090-ef5b1551ed38",
+      "slug": "educacao-financeira-faisca-aula-5",
+      "title": "Conhecer um combinado",
+      "manifest": "nativo/aula-5.manifesto.json",
+      "manifestSha256": "41ea4cf2fc32a7ae3736bbb742b74fbc8f1783b154729c67b686bd9468c96423",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Conhecer o combinado",
+          "file": "A5-P1.mp4",
+          "sha256": "5c52c40e0a3dda19432b25bf5863d13d8426580dc50961ee3efd7edbe3c774ee",
+          "vimeoId": "1257644641",
+          "durationSeconds": 80,
+          "cover": "capas/aula-05-parte-01.png",
+          "coverSha256": "6a63b79122653c291408fece01779697aaa24772520a0d177a1485c545b1ea26"
+        },
+        {
+          "part": 2,
+          "title": "Quem recebeu o empréstimo?",
+          "file": "A5-P2.mp4",
+          "sha256": "5653794a747fe0cf8302b069a5635ecb4e4b39e45463674bf062ae8bdbe6424e",
+          "vimeoId": "1257644645",
+          "durationSeconds": 96,
+          "cover": "capas/aula-05-parte-02.png",
+          "coverSha256": "527e6836e5623786809e8dca1b9a9159aeb24570c5f861b290aa1752ca9c136b"
+        }
+      ]
+    },
+    {
+      "id": "8a0a42fd-1f03-45c1-8cd7-cce8fa917454",
+      "slug": "educacao-financeira-faisca-aula-6",
+      "title": "Conhecer uma participação",
+      "manifest": "nativo/aula-6.manifesto.json",
+      "manifestSha256": "98f76291584ff62acc190ba131641704d5e5c0ededd5972ab42bead17a9ff7b5",
+      "published": true,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Um valor que pode mudar",
+          "file": "A6-P1.mp4",
+          "sha256": "a9feba070c8c8db52c14a955326e4d37e13b61fab1d923d97f38ee91499a5285",
+          "vimeoId": "1257644663",
+          "durationSeconds": 83,
+          "cover": "capas/aula-06-parte-01.png",
+          "coverSha256": "9135f92108030381cf968c5027d138fbf8f98df7a920d6f265c4194eb5cb0823"
+        },
+        {
+          "part": 2,
+          "title": "O lugar da negociação",
+          "file": "A6-P2.mp4",
+          "sha256": "38000e78fccc64c5006d91fd10e26a122a79920e371eec72492d663540ec76ba",
+          "vimeoId": "1257644670",
+          "durationSeconds": 79,
+          "cover": "capas/aula-06-parte-02.png",
+          "coverSha256": "94284ec51f763bb147e8d6ebd83b457baddd1fbdeaf3d7ab0643f3aa37035324"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 6,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 12,
+    "publicImagesVerified": 13,
+    "playback": "Início dos 12 vídeos testado no player incorporado localmente no Chrome.",
+    "progression": "7 estados de progresso simulados com a grade de staging e as regras do Members. Verificados 42 acessos. Concluir uma aula libera apenas a próxima.",
+    "zappy": {
+      "transcripts": 12,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    },
+    "scriptMatching": "Para cada um dos 12 vídeos, a transcrição em português correspondeu melhor ao roteiro da parte prevista do que a qualquer outra parte do curso."
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "hub"."threads" ADD COLUMN "origem" jsonb;

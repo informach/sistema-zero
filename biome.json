@@ -12,6 +12,11 @@
       "!**/dist",
       "!**/migrations",
       "!bun.lock",
+      "!packages/core/src/bncc/catalog.generated.ts",
+      "!packages/core/src/activity-games/regras-financas.generated.json",
+      "!packages/core/src/activity-games/regras-vila.generated.json",
+      "!packages/community-kids/src/components/kids/construtor/matematica/ids-matematica.generated.json",
+      "!packages/community-kids/src/components/kids/construtor/matematica/ids-basico.generated.json",
       "!packages/pinta/src/export/phaser/phaser.generated.ts",
       "!packages/molda-cenarios/src/exportar/runtime-three.generated.ts",
       "!packages/studio/src/three/scene3dRuntime.generated.ts",
@@ -19,6 +24,11 @@
       "!packages/studio/src/monaco/pro/defaultLibraries.json",
       "!packages/studio/src/arte/ilha-farol-scene.generated.ts",
       "!packages/studio/src/examples/jogoD.generated.ts",
+      "!packages/studio/src/export/multiplayerPythonPackage.generated.ts",
+      "!packages/multiplayer-python/pacote/sistemazero_multiplayer/versao.json",
+      "!packages/multiplayer-python/pacote/sistemazero_multiplayer/DEPENDENCIAS.json",
+      "!packages/multiplayer-sim/native/licencas-das-dependencias.json",
+      "!packages/multiplayer-sim/releases/*.json",
       "!packages/studio/src/examples/python/pygame/*/desenhos.pinta.json",
       "!packages/studio/playground/moldaDemoAssets.json",
       "!packages/studio-runtime/runtime/portable-path.generated.mjs",
@@ -33,7 +43,9 @@
       "!packages/edisvg/src/builtins.generated.ts",
       "!packages/core/src/avatar/catalog.generated.ts",
       "!packages/core/src/morada/catalog.generated.ts",
-      "!packages/community/src/app/globals.generated.css",
+      "!packages/ui/src/kids/moldura/gerada",
+      "!packages/familia/src/app/globals.generated.css",
+      "!packages/escola/src/app/globals.generated.css",
       "!art/edisvg",
       "!docs/pinta-cenarios/missao-completa-2026-11-18/qa/automapping-2026-11-22/mundo.pinta.json",
       "!docs/pinta-cenarios/missao-completa-2026-11-18/qa/automapping-2026-11-22/mapa.pinta-regras.json",
@@ -47,6 +59,19 @@
       "!docs/marketing/**/instagram/producao",
       "!docs/marketing/**/instagram/historico",
       "!docs/marketing/comunidade-dos-criadores/proposta-2026-10-19",
+      "!docs/familias-e-escolas/canvas",
+      "!docs/implantacao/fase-1/repasse-2026-12-03",
+      "!docs/propostas/sistema-zero-familia-2026-12-03",
+      "!docs/propostas/familia-mesa-2026-12-15",
+      "!docs/propostas/multiplayer-mp45-48-2026-12-23/project",
+      "!docs/propostas/multiplayer-escola-2026-12-23/project",
+      "!docs/propostas/explorador-plataforma-2026-12-24",
+      "!docs/propostas/faisca-uniformizacao-2026-12-24",
+      "!docs/propostas/padrao-plataforma-2026-12-24",
+      "!docs/propostas/faixas-no-padrao-2026-12-24",
+      "!docs/propostas/computador-das-atividades-2026-12-28",
+      "!docs/bibliotecas-de-atividades/estudo-2026-12-04",
+      "!docs/bibliotecas-de-atividades/jogo-de-treino-canvas-2026-12-04",
       "!**/.agents",
       "!**/.claude",
       "!.audits",
@@ -114,6 +139,14 @@
       }
     },
     {
+      "includes": [
+        "docs/aulas-interativas/arquivados/nave-contra-asteroides/**/*.szproject.json",
+        "docs/aulas-interativas/arquivados/patrulha-espacial/**/*.szproject.json",
+        "docs/aulas-interativas/arquivados/prototipos-base/**/*.szproject.json"
+      ],
+      "formatter": { "enabled": false }
+    },
+    {
       "includes": ["docs/design/ilha-do-farol-molda/projetos/*.molda.json"],
       "formatter": { "enabled": false }
     },
@@ -131,6 +164,10 @@
           }
         }
       }
+    },
+    {
+      "includes": ["packages/community-kids/public/**/*.js"],
+      "linter": { "rules": { "style": { "useConst": "off" } } }
     },
     {
       "includes": ["**/tests/**", "**/scripts/**", "**/*.test.ts"],
@@ -232,7 +269,7 @@
       }
     },
     {
-      "includes": ["packages/community/**/*.tsx"],
+      "includes": ["packages/familia/**/*.tsx"],
       "linter": {
         "rules": {
           "a11y": {
@@ -253,7 +290,7 @@
       }
     },
     {
-      "includes": ["packages/community/**/*.css"],
+      "includes": ["packages/familia/**/*.css"],
       "linter": {
         "rules": {
           "complexity": {

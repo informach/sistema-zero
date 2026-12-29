@@ -1,7 +1,22 @@
 import { describe, expect, test } from 'bun:test'
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import realConfig from '../../gateway.config'
 import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import { institutionsGatewayFromEnv } from '../../src/infrastructure/config/institutions-routes'
 import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
+
+test('dashboard parental tem rota exata JWT somente leitura', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const path = '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/dashboard'
+  expect(registry.resolve('GET', path, 'v1')?.route).toMatchObject({
+    id: 'members-guardian-dashboard',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+  })
+  expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+})
 
 const r = (o: { id: string; methods: string[]; pathPattern: string }) =>
   routeConfigSchema.parse({ ...o, service: 'p' })
@@ -608,4 +623,592 @@ test('Lote 7: "começaram o curso do presente" é POST staff+ do members, com co
   expect(registry.resolve('GET', '/members/admin/course-starts', 'v1')?.route.id).not.toBe(
     'members-admin-course-starts',
   )
+})
+
+test('Famílias e Escolas, lote 2: chaves dos pais por criança, conta ativa e sem papel', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const path = '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/controls'
+  const get = registry.resolve('GET', path, 'v1')
+  expect(get?.route).toMatchObject({
+    id: 'members-parent-child-controls-get',
+    service: 'members',
+    authorize: { statuses: ['active'] },
+  })
+  expect(get?.route.authorize?.roles).toBeUndefined()
+  expect(get?.params.profileId).toBe('4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010')
+  const put = registry.resolve('PUT', path, 'v1')?.route
+  expect(put).toMatchObject({ id: 'members-parent-child-controls-put', service: 'members' })
+  expect(put?.maxBodyBytes).toBeGreaterThan(0)
+  expect(registry.resolve('POST', path, 'v1')?.route.id).toBeUndefined()
+})
+
+test('progresso parental por guarda tem rota própria JWT somente leitura e permanece fechado à criança', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const path =
+    '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/courses/5fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/progress'
+  const match = registry.resolve('GET', path, 'v1')
+  expect(match?.route).toMatchObject({
+    id: 'members-guardian-course-progress',
+    service: 'members',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+  })
+  expect(match?.params).toEqual({
+    profileId: '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010',
+    courseId: '5fa0e474-1f0d-4a52-9a6a-3f2b8c85e010',
+  })
+  expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+})
+
+test('Famílias e Escolas, lote 4: tempo de uso (batimento, leitura do dia e a dos pais)', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const heartbeat = registry.resolve('POST', '/members/usage/heartbeat', 'v1')?.route
+  expect(heartbeat).toMatchObject({ id: 'members-usage-heartbeat', service: 'members' })
+  expect(heartbeat?.authorize?.roles).toBeUndefined()
+  expect(heartbeat?.maxBodyBytes).toBeGreaterThan(0)
+  expect(registry.resolve('GET', '/members/usage/today', 'v1')?.route.id).toBe(
+    'members-usage-today',
+  )
+  const usage = '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/usage'
+  const parent = registry.resolve('GET', usage, 'v1')
+  expect(parent?.route.id).toBe('members-parent-child-usage')
+  expect(parent?.params.profileId).toBe('4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010')
+  expect(registry.resolve('PUT', usage, 'v1')?.route.id).toBeUndefined()
+})
+
+test('Famílias e Escolas, lote 6: a cobertura do Mapa de habilidades é da equipe e só leitura', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const route = registry.resolve('GET', '/members/admin/skills/coverage', 'v1')?.route
+  expect(route).toMatchObject({
+    id: 'members-admin-skills-coverage',
+    service: 'members',
+    authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+  })
+  expect(registry.resolve('POST', '/members/admin/skills/coverage', 'v1')?.route.id).not.toBe(
+    'members-admin-skills-coverage',
+  )
+})
+
+test('Famílias e Escolas, lote 7: retorno da moderação e pedido de revisão, conta ativa e sem papel', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  for (const [method, path, routeId] of [
+    ['GET', '/hub/my-moderation', 'hub-my-moderation'],
+    ['POST', '/hub/my-moderation/seen', 'hub-my-moderation-seen'],
+    ['POST', `/hub/threads/${id}/appeal`, 'hub-thread-appeal'],
+    ['POST', `/hub/comments/${id}/appeal`, 'hub-comment-appeal'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route).toMatchObject({
+      id: routeId,
+      service: 'hub',
+      authorize: { statuses: ['active'] },
+    })
+    expect(route?.authorize?.roles).toBeUndefined()
+  }
+  // A fila dos pedidos cai nos curingas da equipe (ler staff+, decidir admin+).
+  expect(registry.resolve('GET', '/hub/admin/appeals', 'v1')?.route.id).toBe('hub-admin-read')
+  expect(registry.resolve('POST', `/hub/admin/appeals/${id}/resolve`, 'v1')?.route.id).toBe(
+    'hub-admin-write',
+  )
+})
+
+test('Famílias e Escolas, lote 15: cancelar da troca de plano não colide com a leitura da assinatura', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const cancel = registry.resolve('POST', `/subscriptions/${id}/cancel`, 'v1')
+  expect(cancel?.route).toMatchObject({
+    id: 'member-checkout-subscription-cancel',
+    service: 'payments',
+    auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+    upstreamAuth: 'resign',
+    timeoutMs: 35_000,
+    rateLimit: { max: 120, by: 'principal' },
+  })
+  expect(cancel?.route.maxBodyBytes).toBeLessThanOrEqual(1024)
+  // S2S: a trilha fica na auditoria de cancelamento do payments, não no `audit` da borda.
+  expect(cancel?.route.audit).toBeUndefined()
+  expect(cancel?.params.id).toBe(id)
+  // A leitura continua no GET de sempre; o POST `/:id` e o GET `/:id/cancel` não existem.
+  expect(registry.resolve('GET', `/subscriptions/${id}`, 'v1')?.route.id).toBe(
+    'member-checkout-subscription-state',
+  )
+  expect(registry.resolve('GET', `/subscriptions/${id}/cancel`, 'v1')).toBeUndefined()
+  expect(registry.resolve('POST', `/subscriptions/${id}`, 'v1')).toBeUndefined()
+  expect(registry.resolve('DELETE', `/subscriptions/${id}`, 'v1')).toBeUndefined()
+  // O checkout recorrente segue no POST exato.
+  expect(registry.resolve('POST', '/subscriptions', 'v1')?.route.id).toBe(
+    'payments-subscriptions-create',
+  )
+})
+
+test('Sistema Zero Escola, E1: o grant-manual volta a ser só do referrals e a cortesia sai da borda', () => {
+  const grantManual = realConfig.routes.find((route) => route.id === 'members-webhook-grant-manual')
+  expect((grantManual?.auth as { allowedConsumers?: string[] }).allowedConsumers).toEqual([
+    'referrals',
+  ])
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  const base = '/institutions/admin/institutions'
+  for (const [method, path, routeId] of [
+    // As da equipe continuam onde estavam.
+    ['GET', `${base}/${id}`, 'institutions-admin-get'],
+    ['GET', `${base}/${id}/people`, 'institutions-admin-people-list'],
+    ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
+    ['GET', `/institutions/enrollments/${id}`, 'institutions-enrollment-get'],
+    ['GET', '/members/internal/commerce/access', 'member-commerce-internal-access'],
+    ['POST', '/members/webhooks/grant-manual', 'members-webhook-grant-manual'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
+  // A cortesia (lote 16) e a contagem dos pagantes saíram no E1.
+  for (const [method, path] of [
+    ['GET', `${base}/${id}/courtesy`],
+    ['POST', `${base}/${id}/courtesies`],
+    ['POST', `${base}/${id}/courtesy/recount`],
+    ['POST', `${base}/${id}/courtesies/${outro}/cancel`],
+    ['GET', `/institutions/space/${id}/courtesy`],
+    ['POST', `/institutions/space/${id}/courtesies`],
+    ['POST', `/institutions/enrollments/${id}/courtesy`],
+    ['POST', '/members/internal/families/code-plan-payers'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')).toBeUndefined()
+})
+
+test('Famílias e Escolas, lote 14: as rotas da inscrição não colidem com as reais (E1: sem o código)', () => {
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  for (const [method, path, routeId] of [
+    ['GET', `/institutions/enrollments/${id}`, 'institutions-enrollment-get'],
+    ['GET', '/institutions/enrollments', 'institutions-enrollment-list'],
+    ['POST', `/institutions/enrollments/${id}/child`, 'institutions-enrollment-child'],
+    ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
+    // O dono do perfil (POST) não colide com o perfil público (GET).
+    ['POST', '/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership'],
+    ['GET', `/auth/internal/profiles/${id}/public`, 'auth-internal-profile-public'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
+  // O que não foi declarado (ou saiu no E1) continua sem rota.
+  for (const [method, path] of [
+    ['POST', '/institutions/enrollments'],
+    ['POST', '/institutions/enrollments/options'],
+    ['POST', '/institutions/codes/lookup'],
+    ['POST', '/institutions/internal/codes/lookup'],
+    ['POST', '/institutions/internal/enrollments/check'],
+    ['POST', '/institutions/internal/enrollments/confirm'],
+    ['POST', '/auth/internal/profiles'],
+    ['GET', `/institutions/enrollments/${id}/end`],
+    ['DELETE', `/institutions/enrollments/${id}`],
+    ['GET', '/auth/internal/profiles'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')).toBeUndefined()
+})
+
+test('Famílias e Escolas, lote 17: as rotas do mural na config real e no módulo não colidem', () => {
+  const hubToken = [
+    {
+      type: 'header-inject' as const,
+      options: { headers: { 'x-internal-token': 'h'.repeat(20) } },
+    },
+  ]
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+    { hubTransforms: hubToken },
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const ids = new Set(realConfig.routes.map((route) => route.id))
+  expect(institutions.routes.filter((route) => ids.has(route.id))).toEqual([])
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  // Config real: `my-walls` (aluno, conta ativa, 300/min) e `showcase-move` (a régua das rotas de
+  // publicação, molde do `showcase-source`).
+  const walls = registry.resolve('GET', '/hub/my-walls', 'v1')?.route
+  expect(walls).toMatchObject({
+    id: 'hub-my-walls',
+    service: 'hub',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    rateLimit: { max: 300, by: 'principal' },
+  })
+  expect(walls?.authorize?.roles).toBeUndefined()
+  const source = registry.resolve('POST', '/hub/internal/showcase-source', 'v1')?.route
+  const move = registry.resolve('POST', '/hub/internal/showcase-move', 'v1')?.route
+  expect(source?.id).toBe('hub-showcase-source')
+  expect(move?.id).toBe('hub-showcase-move')
+  expect(move?.service).toBe('hub')
+  expect(move?.auth).toEqual({
+    required: true,
+    mode: 'all',
+    strategies: ['jwt', 'hmac'],
+    allowedConsumers: ['member-shell'],
+  })
+  expect(move?.authorize).toEqual({ statuses: ['active'] })
+  expect(move?.rateLimit).toMatchObject({ max: 30, by: 'principal' })
+  // A mesma régua do `showcase-source`: corpo e token interno do hub.
+  expect(move?.maxBodyBytes).toBe(source?.maxBodyBytes)
+  expect(move?.transforms).toEqual(source?.transforms)
+  // O módulo: a sincronização (4 segmentos) e a moderação da instituição (6 segmentos).
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  for (const [method, path, routeId] of [
+    ['PUT', `/hub/internal/institution-walls/${id}`, 'hub-internal-institution-wall-sync'],
+    ['POST', `/hub/institution/${id}/threads/${outro}/hide`, 'hub-institution-thread-hide'],
+    ['POST', `/hub/institution/${id}/comments/${outro}/hide`, 'hub-institution-comment-hide'],
+    ['POST', `/institutions/enrollments/${id}/mural`, 'institutions-enrollment-mural'],
+    ['GET', `/institutions/admin/institutions/${id}/mural`, 'institutions-admin-mural-get'],
+    ['POST', `/institutions/admin/institutions/${id}/mural`, 'institutions-admin-mural-set'],
+    ['GET', `/institutions/space/${id}/mural`, 'institutions-space-mural-get'],
+    ['POST', `/institutions/space/${id}/mural`, 'institutions-space-mural-set'],
+    // As vizinhas continuam onde estavam.
+    ['GET', '/hub/my-threads', 'hub-my-threads'],
+    ['GET', `/hub/threads/${id}`, 'hub-thread-get'],
+    ['POST', `/hub/admin/threads/${id}/hide`, 'hub-admin-write'],
+    ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
+  for (const route of institutions.routes)
+    if (route.service === 'hub') expect(route.transforms).toEqual(hubToken)
+  for (const [method, path] of [
+    ['POST', '/hub/my-walls'],
+    ['GET', '/hub/internal/showcase-move'],
+    ['GET', `/hub/internal/institution-walls/${id}`],
+    ['PUT', '/hub/internal/institution-walls'],
+    ['POST', `/hub/institution/${id}/threads/${outro}`],
+    ['DELETE', `/hub/institution/${id}/threads/${outro}/hide`],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')).toBeUndefined()
+})
+
+test('Famílias e Escolas, lote 18: os conjuntos, a tarefa e as evidências não colidem com as reais', () => {
+  const membersToken = [
+    {
+      type: 'header-inject' as const,
+      options: { headers: { 'x-internal-token': 'm'.repeat(20) } },
+    },
+  ]
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+    { membersTransforms: membersToken },
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const ids = new Set(realConfig.routes.map((route) => route.id))
+  expect(institutions.routes.filter((route) => ids.has(route.id))).toEqual([])
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  const espaco = `/institutions/space/${id}/assignments`
+  const base = '/institutions/admin/institutions'
+  for (const [method, path, routeId] of [
+    // A autoria dos conjuntos (config real): o curinga cobre a lista e a criação (cauda vazia), o
+    // literal `courses` e o `:id`, e não invade `lessons/*`, `courses/*` nem `blocks/*`.
+    ['GET', '/members/admin/lesson-sets', 'members-admin-lesson-sets-read'],
+    ['GET', '/members/admin/lesson-sets/courses', 'members-admin-lesson-sets-read'],
+    ['GET', `/members/admin/lesson-sets/${id}`, 'members-admin-lesson-sets-read'],
+    ['POST', '/members/admin/lesson-sets', 'members-admin-lesson-sets-write'],
+    ['PATCH', `/members/admin/lesson-sets/${id}`, 'members-admin-lesson-sets-write'],
+    ['DELETE', `/members/admin/lesson-sets/${id}`, 'members-admin-lesson-sets-write'],
+    ['GET', `/members/admin/lessons/${id}`, 'members-admin-lessons-read'],
+    ['POST', `/members/admin/lessons/${id}/blocks`, 'members-admin-lessons-write'],
+    ['GET', '/members/admin/courses', 'members-admin-courses-read'],
+    ['PATCH', `/members/admin/courses/${id}`, 'members-admin-courses-write'],
+    ['GET', `/members/admin/blocks/${id}/studio-submissions`, 'members-admin-blocks-read'],
+    ['GET', '/members/admin/skills/coverage', 'members-admin-skills-coverage'],
+    // As internas do members (módulo): a lista, o `:id` e as evidências são rotas distintas, e
+    // não colidem com as outras internas.
+    ['GET', '/members/internal/lesson-sets', 'members-internal-lesson-sets-list'],
+    ['GET', `/members/internal/lesson-sets/${id}`, 'members-internal-lesson-set-get'],
+    ['POST', '/members/internal/lesson-evidence', 'members-internal-lesson-evidence'],
+    ['GET', '/members/internal/commerce/access', 'member-commerce-internal-access'],
+    // O espaço: o literal `options` vence o `:assignmentId` no GET.
+    ['GET', `${espaco}/options`, 'institutions-space-assignments-options'],
+    ['GET', espaco, 'institutions-space-assignments-list'],
+    ['POST', espaco, 'institutions-space-assignment-create'],
+    ['GET', `${espaco}/${outro}`, 'institutions-space-assignment-get'],
+    ['PATCH', `${espaco}/${outro}`, 'institutions-space-assignment-update'],
+    ['POST', `${espaco}/${outro}/pass`, 'institutions-space-assignment-pass'],
+    ['POST', `${espaco}/${outro}/end`, 'institutions-space-assignment-end'],
+    ['GET', `/institutions/space/${id}/mural`, 'institutions-space-mural-get'],
+    // A lista da equipe não colide com as irmãs (`mural`, `people`).
+    ['GET', `${base}/${id}/assignments`, 'institutions-admin-assignments-get'],
+    ['GET', `${base}/${id}/mural`, 'institutions-admin-mural-get'],
+    ['GET', `${base}/${id}/people`, 'institutions-admin-people-list'],
+    ['GET', `${base}/${id}`, 'institutions-admin-get'],
+  ] as const)
+    expect({ method, path, id: registry.resolve(method, path, 'v1')?.route.id }).toEqual({
+      method,
+      path,
+      id: routeId,
+    })
+  expect(registry.resolve('GET', `${espaco}/${outro}`, 'v1')?.params.assignmentId).toBe(outro)
+  expect(registry.resolve('GET', `/members/internal/lesson-sets/${id}`, 'v1')?.params.id).toBe(id)
+  // O que não foi declarado continua sem rota.
+  for (const [method, path] of [
+    ['PUT', `/members/admin/lesson-sets/${id}`],
+    ['DELETE', `${espaco}/${outro}`],
+    ['POST', `${espaco}/options`],
+    ['GET', `${espaco}/${outro}/pass`],
+    ['POST', `${base}/${id}/assignments`],
+    ['POST', '/members/internal/lesson-sets'],
+    ['GET', '/members/internal/lesson-evidence'],
+  ] as const)
+    expect({ method, path, route: registry.resolve(method, path, 'v1') }).toEqual({
+      method,
+      path,
+      route: undefined,
+    })
+  // A config real: a leitura é da equipe; a escrita, só admin, com trilha e corpo de 64 KB.
+  const read = realConfig.routes.find((route) => route.id === 'members-admin-lesson-sets-read')
+  const write = realConfig.routes.find((route) => route.id === 'members-admin-lesson-sets-write')
+  expect(read).toMatchObject({
+    methods: ['GET'],
+    pathPattern: '/members/admin/lesson-sets/*',
+    service: 'members',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+    rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+  })
+  expect(read?.audit).toBeUndefined()
+  expect(write).toMatchObject({
+    methods: ['POST', 'PATCH', 'DELETE'],
+    pathPattern: '/members/admin/lesson-sets/*',
+    service: 'members',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    maxBodyBytes: 64 * 1024,
+    audit: {},
+  })
+  // O token interno do members, como as outras rotas de autoria.
+  const courses = realConfig.routes.find((route) => route.id === 'members-admin-courses-write')
+  expect(read?.transforms).toEqual(courses?.transforms)
+  expect(write?.transforms).toEqual(courses?.transforms)
+  for (const route of institutions.routes)
+    if (route.service === 'members') expect(route.transforms).toEqual(membersToken)
+})
+
+test('Sistema Zero Escola, E1: as rotas da área (lote 19) saíram; as irmãs do espaço ficam', () => {
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const ids = new Set(realConfig.routes.map((route) => route.id))
+  expect(institutions.routes.filter((route) => ids.has(route.id))).toEqual([])
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  const espaco = `/institutions/space/${id}`
+  for (const [method, path, routeId] of [
+    ['GET', `${espaco}/mural`, 'institutions-space-mural-get'],
+    ['GET', `${espaco}/assignments`, 'institutions-space-assignments-list'],
+    ['GET', `${espaco}/assignments/options`, 'institutions-space-assignments-options'],
+    ['POST', '/institutions/invitations/lookup', 'institutions-invitation-lookup'],
+    ['POST', '/institutions/invitations/accept', 'institutions-invitation-accept'],
+    ['POST', `/institutions/enrollments/${outro}/end`, 'institutions-enrollment-end'],
+    ['GET', `/institutions/enrollments/${outro}`, 'institutions-enrollment-get'],
+    ['POST', '/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership'],
+    ['POST', '/members/internal/lesson-evidence', 'members-internal-lesson-evidence'],
+    ['GET', '/members/internal/lesson-sets', 'members-internal-lesson-sets-list'],
+  ] as const)
+    expect({ method, path, id: registry.resolve(method, path, 'v1')?.route.id }).toEqual({
+      method,
+      path,
+      id: routeId,
+    })
+  for (const [method, path] of [
+    ['GET', '/institutions/space'],
+    ['GET', espaco],
+    ['GET', `${espaco}/overview`],
+    ['GET', `${espaco}/children`],
+    ['GET', `${espaco}/children/${outro}`],
+    ['GET', `${espaco}/professionals`],
+    ['GET', `${espaco}/courtesy`],
+    ['POST', `${espaco}/invitations`],
+    ['POST', `${espaco}/invitations/${outro}/resend`],
+    ['POST', `${espaco}/enrollments/${outro}/end`],
+    ['POST', `${espaco}/enrollments/${outro}/professional`],
+    ['GET', `/institutions/enrollments/${outro}/follow-up`],
+    ['GET', '/institutions/me/plans'],
+    ['POST', '/auth/internal/profiles/ages'],
+    ['POST', '/auth/internal/profiles'],
+    ['POST', '/members/internal/journey-levels'],
+    ['POST', '/members/internal/families/code-plan-payers'],
+  ] as const)
+    expect({ method, path, route: registry.resolve(method, path, 'v1') }).toEqual({
+      method,
+      path,
+      route: undefined,
+    })
+})
+
+test('Minha lista (Família 1.8): leitura e PUT/DELETE do aluno, literal `saved` vence o `:slug`', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const list = registry.resolve('GET', '/members/courses/saved', 'v1')?.route
+  expect(list).toMatchObject({
+    id: 'members-courses-saved-list',
+    service: 'members',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    rateLimit: { by: 'principal' },
+  })
+  expect(list?.authorize?.roles).toBeUndefined()
+  expect(registry.resolve('GET', '/members/courses/meu-curso', 'v1')?.route.id).toBe(
+    'members-course-detail',
+  )
+  for (const [method, id] of [
+    ['PUT', 'members-course-saved-put'],
+    ['DELETE', 'members-course-saved-delete'],
+  ] as const) {
+    const match = registry.resolve(method, '/members/courses/meu-curso/saved', 'v1')
+    expect(match?.route).toMatchObject({
+      id,
+      service: 'members',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { max: 120, by: 'principal' },
+    })
+    expect(match?.route.authorize?.roles).toBeUndefined()
+    expect(match?.route.maxBodyBytes).toBe(1024)
+    expect(match?.params.slug).toBe('meu-curso')
+  }
+  // Leitura por slug e escrita na lista não existem.
+  expect(registry.resolve('GET', '/members/courses/meu-curso/saved', 'v1')).toBeUndefined()
+  expect(registry.resolve('POST', '/members/courses/saved', 'v1')).toBeUndefined()
+  // Mesmo transformador do members (x-internal-token) que a classificação usa.
+  const rating = registry.resolve('PUT', '/members/courses/meu-curso/rating', 'v1')?.route
+  expect(list?.transforms).toEqual(rating?.transforms)
+})
+
+test('onde parei e ideia para casa (Mesa da família, lote 4): lista e marcar com o perfil do próximo passo', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const step = registry.resolve('PUT', '/members/courses/meu-curso/next-step', 'v1')?.route
+  expect(step?.id).toBe('members-course-next-step-put')
+  const list = registry.resolve('GET', '/members/courses/next-steps', 'v1')?.route
+  const mark = registry.resolve('PATCH', '/members/courses/meu-curso/next-step/idea', 'v1')?.route
+  expect(list?.id).toBe('members-course-next-steps-list')
+  expect(mark?.id).toBe('members-course-next-step-idea-patch')
+  for (const route of [list, mark]) {
+    expect(route).toMatchObject({
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { by: 'principal' },
+    })
+    expect(route?.authorize?.roles).toBeUndefined()
+    expect(route?.transforms).toEqual(step?.transforms)
+  }
+  expect(mark?.maxBodyBytes).toBe(1024)
+  // O detalhe do curso segue no `:slug`; só os métodos declarados existem.
+  expect(registry.resolve('GET', '/members/courses/meu-curso', 'v1')?.route.id).toBe(
+    'members-course-detail',
+  )
+  expect(registry.resolve('POST', '/members/courses/next-steps', 'v1')).toBeUndefined()
+  expect(registry.resolve('GET', '/members/courses/meu-curso/next-step/idea', 'v1')).toBeUndefined()
+  expect(
+    registry.resolve('DELETE', '/members/courses/meu-curso/next-step/idea', 'v1'),
+  ).toBeUndefined()
+})
+
+test('lote V3b: a conferência prévia da purga é GET só do superadmin e não colide com a purga', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const preflight = registry.resolve(
+    'GET',
+    `/members/admin/users/${id}/data/deletion-preflight`,
+    'v1',
+  )
+  expect(preflight?.route).toMatchObject({
+    id: 'members-admin-user-purge-preflight',
+    service: 'members',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { roles: ['superadmin'], statuses: ['active'] },
+  })
+  expect(preflight?.params.id).toBe(id)
+  expect(
+    registry.resolve('DELETE', `/members/admin/users/${id}/data/deletion-preflight`, 'v1')?.route
+      .id,
+  ).not.toBe('members-admin-user-purge-preflight')
+  expect(registry.resolve('DELETE', `/members/admin/users/${id}/data`, 'v1')?.route.id).toBe(
+    'members-admin-user-purge',
+  )
+})
+
+test('lote V3b: a conferência do Auth é GET só do superadmin e não colide com o prepare', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const eligibility = registry.resolve('GET', `/auth/admin/users/${id}/deletion/eligibility`, 'v1')
+  expect(eligibility?.route).toMatchObject({
+    id: 'auth-admin-user-deletion-eligibility',
+    service: 'auth',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { roles: ['superadmin'], statuses: ['active'] },
+  })
+  expect(eligibility?.params.id).toBe(id)
+  expect(registry.resolve('POST', `/auth/admin/users/${id}/deletion/prepare`, 'v1')?.route.id).toBe(
+    'auth-admin-user-deletion-prepare',
+  )
+  expect(
+    registry.resolve('POST', `/auth/admin/users/${id}/deletion/eligibility`, 'v1')?.route.id,
+  ).not.toBe('auth-admin-user-deletion-eligibility')
 })

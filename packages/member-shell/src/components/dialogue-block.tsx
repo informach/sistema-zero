@@ -2,13 +2,14 @@
 
 import { filaDeVoz, roteiroDoZappy, type SceneVozes } from '@sistemazero/core/learning/scene'
 import { Button } from '@sistemazero/ui/button'
+import { Figura, Ouvir, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Square, Volume2 } from 'lucide-react'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
 import { EVENTO_DO_SOM, sonsLigados } from '../lib/scene-sons'
 import type { DialogueBlock } from '../lib/types'
-import { useSceneVoice } from './use-scene-voice'
-import { useZappyFala, ZappyFalaProvider } from './zappy-fala-context'
+import { useNarracaoZappy } from './use-narracao-zappy'
+import { useFalaNaCena, useZappyFala, ZappyFalaProvider } from './zappy-fala-context'
 
 /** A fala de um balão que não vem diretamente do conteúdo `dialogue` da aula. */
 export interface DialogueSpeech {
@@ -70,14 +71,16 @@ export function DialogueBlockView({
    */
   falarSozinho?: boolean
 }) {
-  const voz = useSceneVoice()
+  const pecasDoKids = usePecasDoKids()
+  const falaNaCena = useFalaNaCena()
+  const voz = useNarracaoZappy()
   /**
    * A cena já é dona da fala quando usa este balão para vestir sua instrução. Nesse caso o estado
    * vem de fora, no mesmo instante em que o botão "Ouvir" inicia ou para o MP3. O balão não pode
    * pôr um provider vazio por cima dele: o mascote veria "modo livre" e o Rive ficaria em loop.
    *
    * Nos blocos `dialogue` normais não há provider ancestral; eles continuam criando e entregando
-   * seu próprio estado, a partir do `useSceneVoice` deste componente.
+   * seu próprio estado, a partir do `useNarracaoZappy` deste componente.
    */
   const falaDaCena = useZappyFala()
   const textos = speech?.texts ?? [content.text]
@@ -109,9 +112,12 @@ export function DialogueBlockView({
    * que o kids injeta enxerga isto). ⚠️ A dependência é `temFala`, e não `fila`: o `filaDeVoz`
    * devolve um array NOVO a cada render e o contexto mudaria de identidade em todos eles.
    */
-  const temFala =
-    Boolean(speech?.audioUrl) || fila !== null || (speech?.fallbackToBrowser === true && voz.temVoz)
-  const falando = tocandoArquivo || voz.falando
+  const temFala = voz.hospedada
+    ? voz.temVoz
+    : Boolean(speech?.audioUrl) ||
+      fila !== null ||
+      (speech?.fallbackToBrowser === true && voz.temVoz)
+  const falando = tocandoArquivo || voz.falando || voz.carregando
   const falaPropria = useMemo(() => ({ podeFalar: temFala, falando }), [falando, temFala])
   const cairParaFala = useCallback(() => {
     if (!arquivoPedido.current || arquivoFalhou.current) return
@@ -125,7 +131,7 @@ export function DialogueBlockView({
   // já pausa as outras mídias antes de o som entrar.
   const tocar = () => {
     void requestLessonMediaFocus(owner.current)
-    if (speech?.audioUrl) {
+    if (!voz.hospedada && speech?.audioUrl) {
       arquivoFalhou.current = false
       arquivoPedido.current = true
       const arquivo = audio.current
@@ -137,7 +143,7 @@ export function DialogueBlockView({
       void arquivo.play().catch(cairParaFala)
       return
     }
-    voz.falar(textos, vozes, roteiros)
+    voz.falar(textos, vozes, roteiros, speech?.audioUrl)
   }
   const tocarAgora = useRef(tocar)
   tocarAgora.current = tocar
@@ -172,6 +178,56 @@ export function DialogueBlockView({
   ) : (
     <ZappyFalaProvider value={falaPropria}>{mascot}</ZappyFalaProvider>
   )
+  const gravada = (
+    <>
+      {!voz.hospedada && speech?.audioUrl ? (
+        <audio
+          ref={audio}
+          src={speech.audioUrl}
+          preload="metadata"
+          className="sr-only"
+          onPlay={() => setTocandoArquivo(true)}
+          onPause={() => setTocandoArquivo(false)}
+          onEnded={() => {
+            arquivoPedido.current = false
+            setTocandoArquivo(false)
+          }}
+          onError={cairParaFala}
+        >
+          <track
+            kind="captions"
+            srcLang="pt-BR"
+            label="Fala do Zappy"
+            src={`data:text/vtt;charset=utf-8,${encodeURIComponent(`WEBVTT\n\n00:00:00.000 --> 24:00:00.000\n${speech.captionsText ?? content.text}`)}`}
+          />
+        </audio>
+      ) : null}
+      {voz.indisponivel ? (
+        <span role="status">A voz do Zappy está indisponível. Tente ouvir de novo.</span>
+      ) : null}
+    </>
+  )
+  const aoTocar = () => (falando ? parar() : tocar())
+  if (pecasDoKids && !falaNaCena)
+    return (
+      <div className="kz-balao kz-balao--largo">
+        {/* O tamanho é o da régua da faixa, e não o que quem chama deu ao mascote. */}
+        {mascot ? <Figura className="[&>*]:size-full!">{mascote}</Figura> : null}
+        <div className="kz-balao__caixa" data-sem-bico={mascot ? undefined : ''}>
+          <div className="kz-balao__texto">
+            {children ?? <p className="whitespace-pre-line">{content.text}</p>}
+            {gravada}
+          </div>
+          {temFala ? (
+            <Ouvir
+              redondo
+              estado={voz.carregando ? 'carregando' : falando ? 'falando' : 'parado'}
+              onClick={aoTocar}
+            />
+          ) : null}
+        </div>
+      </div>
+    )
   return (
     <div className="sz-fala-linha flex items-end gap-3">
       {mascote}
@@ -190,28 +246,7 @@ export function DialogueBlockView({
             {content.text}
           </p>
         )}
-        {speech?.audioUrl ? (
-          <audio
-            ref={audio}
-            src={speech.audioUrl}
-            preload="metadata"
-            className="sr-only"
-            onPlay={() => setTocandoArquivo(true)}
-            onPause={() => setTocandoArquivo(false)}
-            onEnded={() => {
-              arquivoPedido.current = false
-              setTocandoArquivo(false)
-            }}
-            onError={cairParaFala}
-          >
-            <track
-              kind="captions"
-              srcLang="pt-BR"
-              label="Fala do Zappy"
-              src={`data:text/vtt;charset=utf-8,${encodeURIComponent(`WEBVTT\n\n00:00:00.000 --> 24:00:00.000\n${speech.captionsText ?? content.text}`)}`}
-            />
-          </audio>
-        ) : null}
+        {gravada}
         {temFala ? (
           <Button
             variant="outline"
@@ -220,13 +255,7 @@ export function DialogueBlockView({
             // ficaria chapado — o único controle sem relevo dentro do balão. `min-h-11` é o alvo de
             // toque do público (o ui desenha 36px).
             className="mt-3 min-h-11 gap-2 rounded-full"
-            onClick={() => {
-              if (falando) {
-                parar()
-                return
-              }
-              tocar()
-            }}
+            onClick={aoTocar}
           >
             {falando ? <Square size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
             {falando ? 'Parar' : 'Ouvir'}

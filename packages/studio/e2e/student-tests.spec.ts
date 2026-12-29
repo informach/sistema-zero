@@ -27,7 +27,7 @@ const GAME = [
 
 async function createProject(page: Page): Promise<void> {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//, { timeout: 15_000 })
   // A URL troca antes de o editor montar ("Carregando projeto…"): no WebKit os cartões da lista
@@ -89,7 +89,7 @@ test('Meus testes: cria, roda no palco escondido, mostra o resultado e guarda no
 
 const CADE_FINAL = resolve(
   dirname(fileURLToPath(import.meta.url)),
-  '../../../docs/aulas-interativas/faisca/cade-todo-mundo/projeto-final.szproject.json',
+  '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/projeto-final.szproject.json',
 )
 
 test('Meus testes: clicar no sprite de um grupo, no jogo final do Cadê Todo Mundo', async ({
@@ -97,7 +97,7 @@ test('Meus testes: clicar no sprite de um grupo, no jogo final do Cadê Todo Mun
 }) => {
   test.setTimeout(90_000)
   await page.goto('/')
-  await page.getByLabel('Importar projeto').setInputFiles(CADE_FINAL)
+  await page.locator('input[name="project-import-file"]').setInputFiles(CADE_FINAL)
   await expect(page).toHaveURL(/\/editor\//, { timeout: 20_000 })
   await page.getByRole('tab', { name: 'Meus testes' }).click()
 

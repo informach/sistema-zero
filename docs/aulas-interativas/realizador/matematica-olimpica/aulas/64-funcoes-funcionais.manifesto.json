@@ -1,0 +1,230 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-64-funcoes-funcionais",
+  "title": "Equações funcionais: escolhas que revelam a regra",
+  "blocks": [
+    {
+      "key": "video-64-ideia",
+      "plannedVideo": "Título: Escolhas que revelam a regra\n\nFala integral e direção visual no roteiro 64-funcoes-funcionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-64-aplicar",
+      "plannedVideo": "Título: Somar um de cada vez ou dobrar\n\nFala integral e direção visual no roteiro 64-funcoes-funcionais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a escolha que revela usa saídas que a tabela já tem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "f(x + y) = f(x) + f(y) e f(1) = 18. Escolha x e y para revelar f(5).",
+                "hints": ["Só revela algo a escolha em que f(x) e f(y) já estão na tabela."],
+                "config": {
+                  "mechanic": "aula_vis_funcional",
+                  "momento": 1,
+                  "f1": 18,
+                  "alvo": 5,
+                  "plano": ["Escolher x e y", "Registrar o novo", "Chegar a f(5)"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "f(1) = 18. Quanto você acha que vale f(5)?",
+                    "opcoes": ["18 + 4", "5 vezes 18", "Não dá para saber"]
+                  },
+                  "situacao": {
+                    "contexto": "Num app de entregas, o ganho de duas rotas juntas é a soma do de cada uma. 4 entregas pagam R$ 26. Quanto pagam 10 entregas?",
+                    "metodos": [
+                      "Somar 6 aos R$ 26: são 6 entregas a mais",
+                      "Achar 1 entrega e juntar 10 vezes",
+                      "Esperar o fim do dia e ver no app"
+                    ],
+                    "pergunta": "O que garante os R$ 65?",
+                    "razoes": [
+                      "Juntar rotas soma o ganho: 10 entregas são 1 + 1 + … + 1, de R$ 6,50 cada.",
+                      "Porque mais entregas sempre pagam mais.",
+                      "Porque todo app paga R$ 6,50 por entrega."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_funcional",
+                  "tabela": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 18
+                    },
+                    {
+                      "certo": 36
+                    },
+                    {
+                      "certo": 54
+                    },
+                    {
+                      "certo": 72
+                    },
+                    {
+                      "certo": 90
+                    }
+                  ],
+                  "explanation": "Isso! f(5) = 90: cada escolha somou saídas que a tabela já tinha, e f(5) = 5 · f(1).",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "26 + 6 soma entregas com reais. 6 entregas a mais valem 6 × 6,50 = R$ 39, não R$ 6.",
+                      "É a mesma matemática da aula: 4 entregas = R$ 26, então 1 entrega = R$ 6,50. 10 entregas = R$ 65.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto pagam 10 entregas antes de fazer."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! f(5) = 90: cada escolha somou saídas que a tabela já tinha, e f(5) = 5 · f(1).",
+                      "Pagar mais não diz quanto: R$ 32 também é mais que R$ 26, e está errado.",
+                      "Os R$ 6,50 saíram destes dados: 26 ÷ 4. Em outro app ou outra cidade, muda."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: escreva o alvo como soma de entradas que a tabela já tem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora f(1) = 16. Escolha x e y até revelar f(3).",
+                "hints": [
+                  "Primeiro revele uma entrada nova. Depois use essa entrada para chegar ao alvo."
+                ],
+                "config": {
+                  "mechanic": "aula_vis_funcional",
+                  "momento": 2,
+                  "f1": 16,
+                  "alvo": 3,
+                  "plano": ["Escolher x e y", "Chegar a f(3)"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Agora f(1) = 16 e o alvo é f(3). Ele passa de 40?",
+                    "opcoes": ["Passa de 40", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma academia cobra R$ 40 de matrícula e R$ 90 por mês. 2 meses custam R$ 220. Quanto custam 4 meses?",
+                    "metodos": [
+                      "Dobrar: 2 × R$ 220 = R$ 440",
+                      "Separar a matrícula e somar só os meses",
+                      "Pagar e ver no recibo"
+                    ],
+                    "pergunta": "Por que R$ 400, e não R$ 440?",
+                    "razoes": [
+                      "Porque academia sempre dá desconto em plano longo.",
+                      "Só a parte por mês soma: 4 meses = 2 meses + 2 meses. A matrícula é paga uma vez.",
+                      "Porque 400 é um número redondo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_funcional",
+                  "tabela": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 16
+                    },
+                    {
+                      "certo": 32
+                    },
+                    {
+                      "certo": 48
+                    },
+                    {
+                      "certo": 64
+                    },
+                    {
+                      "certo": 80
+                    }
+                  ],
+                  "explanation": "Isso! f(3) = 48: f(2) = 16 + 16 e f(3) = f(2) + f(1). Duas escolhas bastam.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Dobrar cobra a matrícula 2 vezes: 440 = 40 + 40 + 360. A matrícula é uma só.",
+                      "É a mesma matemática da aula: só os meses somam, 4 × 90 = 360. Com a matrícula, R$ 400.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o valor antes de assinar."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não é desconto: o mês continua R$ 90. A diferença é a matrícula, paga uma vez.",
+                      "Isso! f(3) = 48: f(2) = 16 + 16 e f(3) = f(2) + f(1). Duas escolhas bastam.",
+                      "Ser redondo não decide: R$ 420 também é redondo e não fecha a conta."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Escolhas que revelam a regra",
+      "objective": "Escolher entradas que revelam valores novos de uma função com f(x + y) = f(x) + f(y), registrar cada valor na tabela, chegar a f(n) = n · f(1) para n inteiro positivo e reconhecer quando a regra não vale para uma cobrança real (a parte fixa não soma).",
+      "intent": "explanation",
+      "blockKeys": ["video-64-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-64-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Somar um de cada vez ou dobrar",
+      "objective": "Escolher entradas que revelam valores novos de uma função com f(x + y) = f(x) + f(y), registrar cada valor na tabela, chegar a f(n) = n · f(1) para n inteiro positivo e reconhecer quando a regra não vale para uma cobrança real (a parte fixa não soma).",
+      "intent": "explanation",
+      "blockKeys": ["video-64-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-64-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher entradas que revelam valores novos de uma função com f(x + y) = f(x) + f(y), registrar cada valor na tabela, chegar a f(n) = n · f(1) para n inteiro positivo e reconhecer quando a regra não vale para uma cobrança real (a parte fixa não soma).",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

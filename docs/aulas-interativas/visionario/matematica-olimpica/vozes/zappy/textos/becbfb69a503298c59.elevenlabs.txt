@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um dado foi lançado, e saiu um número maior que 2. Qual é a chance de ele ser par? Responda com uma fração.

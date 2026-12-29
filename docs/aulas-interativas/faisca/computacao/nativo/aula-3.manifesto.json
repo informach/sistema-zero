@@ -1,0 +1,128 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-3",
+  "title": "Uma coisa de cada vez",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma flor no vaso\n\nOrganizar e executar uma sequência curta de imagens.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um copo de suco\n\nOrganizar e executar uma sequência curta de imagens.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma coisa de cada vez: primeiro a meia, depois o tênis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a história da semente até a flor.",
+                "hints": ["Qual figura mostra o começo?", "Deixe a flor para o final."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "semente",
+                  "historia": "Hora de calçar o tênis! “E se a gente calçar o tênis primeiro e a meia depois?” Ih, Zappy, a meia ficou por cima do tênis! Não dá certo, né? É que muita coisa acontece uma de cada vez, numa ordem: primeiro a meia, depois o tênis. Faz comigo, de mentirinha: primeiro a meia, depois o tênis. Agora olha o vaso da Debinha. Hoje ele tem uma flor bem bonita, mas lá no começo não tinha flor nenhuma, só terra. Então o que será que aconteceu antes de a flor aparecer? Mostre com as mãos como tudo começou. Pense nisso, porque daqui a pouco é você quem vai contar a história dessa flor, do começo ao fim.",
+                  "titulo": "Uma flor no vaso"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "semente",
+                  "planos": [[1, 2, 0]],
+                  "ajuste": "O vasinho ainda está vazio. Por onde começamos?",
+                  "tente": "A água vem antes da flor. Troque os cartões.",
+                  "explanation": "Semente, água e, dias depois, uma flor!"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Olhando o copo cheio, dá para descobrir o que veio antes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque em ordem. Como o suco chegou ao copo?",
+                "hints": [
+                  "Comece pela fruta inteira.",
+                  "O que aconteceu entre a fruta e o copo cheio?"
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "suco",
+                  "historia": "Primeiro a meia, depois o tênis. Será que a ordem também importa na cozinha? Olha quem apareceu com um copo de suco de laranja: o Dedé! “Hum, que suco gostoso!” E você ganhou um bigode de suco, Dedé! Ele fez esse suco com a ajuda de um adulto, só que eu não vi como foi. Mas dá para descobrir olhando o fim, porque, se o copo está cheio de suco, alguma coisa aconteceu antes. Repare nestas três figuras: uma laranja inteira, um espremedor e o copo cheio. Mostre com as mãos o que você acha que o Dedé fez. Agora é a sua vez: conte a história da flor e descubra como o suco chegou ao copo.",
+                  "titulo": "Um copo de suco"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "suco",
+                  "planos": [[2, 0, 1]],
+                  "ajuste": "Procure a laranja que ainda está inteira.",
+                  "tente": "Antes do copo cheio, precisamos espremer a laranja.",
+                  "explanation": "Você mostrou a fruta, o espremedor e o suco pronto."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma flor no vaso",
+      "objective": "Organizar e executar uma sequência curta de imagens.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um copo de suco",
+      "objective": "Organizar e executar uma sequência curta de imagens.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Organizar e executar uma sequência curta de imagens.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

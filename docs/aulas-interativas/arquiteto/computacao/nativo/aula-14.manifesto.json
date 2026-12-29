@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-14",
+  "title": "Tecnologia em debate",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Energia e voz\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Mais de uma medida\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma mudança técnica tem efeito no ambiente e na cultura: energia é potência vezes tempo, e quem decide o conteúdo muda quem tem voz, como na rádio do intervalo, que ficou ligada o dia todo e tirou do ar as bandas da escola.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe o painel de avisos do bairro.",
+                "hints": [
+                  "Energia em Wh é potência em W vezes horas de uso.",
+                  "Quem pode propor avisos e questionar escolhas?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "impacto",
+                  "historia": "A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. 100 watts-hora. Por que uma playlist automática pode calar as bandas da escola sem ninguém querer? E quem deveria opinar? Guarde essa ideia, porque daqui a pouco é você quem vai programar o painel de avisos da feira.",
+                  "titulo": "Energia e voz",
+                  "quadro": "Painel de 100 W. A feira dura 8 h. Limite diário de 1 kWh.",
+                  "grupos": [
+                    {
+                      "nome": "Funcionamento",
+                      "opcoes": ["24 horas", "8 horas"]
+                    },
+                    {
+                      "nome": "Decisão editorial",
+                      "opcoes": ["Conselho local com critérios públicos", "Somente patrocinadores"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Quanto o painel gasta em 8 horas?",
+                    "opcoes": ["0,8 kWh", "2,4 kWh", "8 kWh"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "impacto",
+                  "planos": [[1, 0]],
+                  "ajuste": "Em 24 horas, o painel consome 2.400 Wh. O limite é 1.000 Wh.",
+                  "tente": "O horário cabe no limite de energia. Agora: quem pode propor avisos e questionar as escolhas?",
+                  "explanation": "Em oito horas o consumo foi de 0,8 kWh. O conselho pode abrir espaço para diferentes grupos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Para testar uma mudança no trabalho, olhe mais de uma medida, inclua quem faz o trabalho e deixe um jeito de contestar e revisar, como no aplicativo do primo do Dedé, que ficou mais rápido e cortou as pausas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Decida a nova escala da fila e como acompanhá-la.",
+                "hints": [
+                  "Compare os dois planos com a situação inicial, nas duas medidas.",
+                  "O que a equipe pode fazer se a escala falhar no turno real?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "trabalho",
+                  "historia": "O primo do Dedé faz entregas de bicicleta. O aplicativo ganhou um sistema que monta a rota e a escala para tudo chegar mais rápido, e o tempo médio caiu de 40 para 30 minutos. Só que o sistema cortou as pausas, e não existe botão para contestar a escala. “Meu primo chega em casa moído, e o aplicativo comemora.” Um teste responsável de uma mudança assim olha mais de uma medida, inclui quem faz o trabalho e deixa um jeito de contestar e revisar. Se só o tempo de entrega for medido, o aplicativo vê que o primo do Dedé não parou para almoçar? Responda com o polegar. Não vê. Que outra medida você poria ao lado do tempo de entrega? E quem participa da revisão? Agora é a sua vez: programe o painel de avisos da feira e, depois, escolha uma escala de atendentes que reduza a fila sem piorar o turno.",
+                  "titulo": "Mais de uma medida",
+                  "quadro": "Antes • 12 min de fila e 4 pausas. Plano A • 6 min e 1 pausa. Plano B • 8 min e 4 pausas.",
+                  "grupos": [
+                    {
+                      "nome": "Escala",
+                      "opcoes": ["Plano A", "Plano B"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Equipe pode contestar", "Aplicar sem revisão"]
+                    },
+                    {
+                      "nome": "Monitorar",
+                      "opcoes": ["Só velocidade", "Fila e pausas"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "trabalho",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "A fila caiu, mas o primeiro plano eliminou três pausas.",
+                  "tente": "A escala escolhida preserva as pausas. Agora: o que a equipe faz se ela falhar, e o que vale acompanhar?",
+                  "explanation": "O segundo plano preserva as pausas e reduz a fila na simulação. A equipe ainda precisa avaliar a experiência real."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Energia e voz",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Mais de uma medida",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

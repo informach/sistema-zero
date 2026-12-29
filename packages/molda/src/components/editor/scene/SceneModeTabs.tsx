@@ -8,6 +8,7 @@
  * em pílula azul cheia, cada uma com o seu ícone. Sem `mr-auto`: quem empurra o resto da barra
  * é a própria barra, e no nível de entrada as abas flutuavam no meio dela.
  */
+import { Ajuste, Ajustes, usePecasDoKids } from '@sistemazero/ui/kids'
 import { COPY } from '../../../core/copy'
 import { SCENE_PAINT_COPY } from '../../../core/scenePaintCopy'
 import { Box, Clapperboard, type LucideIcon, Paintbrush } from '../../ui/icons'
@@ -26,6 +27,20 @@ export function SceneModeTabs({
   mode: SceneWorkshopMode
   onChange(next: SceneWorkshopMode): void
 }) {
+  if (usePecasDoKids())
+    return (
+      <Ajustes nome={COPY.scene.animationModes} juntos>
+        {TABS.map(([value, label, Icon]) => (
+          <Ajuste
+            key={value}
+            nome={label}
+            desenho={<Icon aria-hidden />}
+            escolhido={mode === value}
+            onClick={() => onChange(value)}
+          />
+        ))}
+      </Ajustes>
+    )
   return (
     <fieldset aria-label={COPY.scene.animationModes} className="mld-seg">
       {TABS.map(([value, label, Icon]) => (

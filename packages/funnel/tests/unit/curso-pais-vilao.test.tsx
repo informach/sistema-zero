@@ -2,7 +2,7 @@
  * Página pública do guia para pais "Transformando o vilão em aliado" (`/kids/vilao-em-aliado`,
  * 18/11/2026; texto e layout novos em 21/11/2026; página de venda do funil `kids/vilao-em-aliado`
  * desde 25/11/2026): a copy segue as regras de voz do presente, não resume aula, chama o curso de
- * guia e o presente do fim continua em segredo. A copy aprovada do guia gratuito é a do modo
+ * guia e o encerramento é educativo. A copy aprovada do guia gratuito é a do modo
  * presente; a venda troca só o que falava de "gratuito".
  */
 import { describe, expect, test } from 'bun:test'
@@ -51,10 +51,10 @@ describe('copy da página do curso para pais', () => {
     expect(CURSO_PAIS_VILAO.seoTitle).toContain('guia gratuito para pais')
   })
 
-  test('o presente do fim é surpresa e não há segunda oferta', () => {
+  test('o encerramento não promete outro benefício', () => {
     expect(texto).not.toMatch(/Cadê Todo Mundo|7 dias|sete dias|Desafio do Primeiro Jogo|cupom/i)
     expect(texto).not.toMatch(/R\$|assinatura mensal|plano anual|presente/i)
-    expect(CURSO_PAIS_VILAO.hero.surpresa).toBe('Uma surpresa na última aula')
+    expect(CURSO_PAIS_VILAO.hero.surpresa).toBe('')
   })
 
   test('a página não resume aula: sem lista de aulas, cenas ou o fim da história do André', () => {
@@ -79,7 +79,7 @@ describe('copy da página do curso para pais', () => {
       'Tem que pagar alguma coisa?',
       'Onde eu assisto?',
       'Quanto tempo leva?',
-      'Já tenho conta no Sistema Zero Kids. Preciso de outra?',
+      'Já tenho conta no Sistema Zero. Preciso de outra?',
       'Por quanto tempo fico com o guia?',
     ])
   })
@@ -106,10 +106,10 @@ describe('copy da página do curso para pais', () => {
 })
 
 describe('venda do guia', () => {
-  const venda = comPreco(guiaPaisVenda(7), 'R$ 27')
+  const venda = comPreco(guiaPaisVenda(7), 'R$ 67')
   const textoVenda = JSON.stringify(venda)
 
-  test('o funil do guia é registrado com a página pública, 6 meses de acesso e Termo próprio', () => {
+  test('o funil do guia é registrado com a página pública, acesso por 6 meses e Termo próprio', () => {
     expect(getFunnelByKey('kids/vilao-em-aliado')).toBe(VILAO_EM_ALIADO)
     expect(VILAO_EM_ALIADO.basePath).toBe(CURSO_PAIS_VILAO_PATH)
     expect(VILAO_EM_ALIADO.offerContract).toMatchObject({
@@ -118,12 +118,10 @@ describe('venda do guia', () => {
       accessDurationValue: 6,
       accessDurationUnit: 'months',
     })
-    // Nada de prometer acesso vitalício (decisão de 25/11/2026; 6 meses desde 27/11/2026).
     expect(VILAO_EM_ALIADO.lifetimeAccess).toBe(false)
-    expect(JSON.stringify(VILAO_EM_ALIADO.legal.termos)).not.toMatch(
-      /vitalíc|sem prazo|não tem prazo/i,
-    )
-    expect(textoVenda).not.toMatch(/vitalíc|sem prazo/i)
+    expect(JSON.stringify(VILAO_EM_ALIADO.legal.termos)).toContain('6 meses na compra avulsa')
+    expect(textoVenda).toContain('6 meses')
+    expect(textoVenda).not.toMatch(/permanente|sem prazo de expiração/i)
     expect(VILAO_EM_ALIADO.legal.termos.titulo).toContain('Transformando o vilão em aliado')
     expect(VILAO_EM_ALIADO.productSku).toBe(CURSO_PAIS_VILAO_SLUG)
   })
@@ -132,21 +130,21 @@ describe('venda do guia', () => {
     expect(textoVenda).not.toMatch(/gratuit|de graça|sem cartão/i)
     expect(textoVenda).not.toContain('{{preco}}')
     expect(venda.hero.selo).toBe('Workshop para pais')
-    expect(venda.barra.titulo).toBe('R$ 27')
+    expect(venda.barra.titulo).toBe('R$ 67')
     expect(venda.duvidas.itens.map((item) => item.pergunta)).toContain('Quanto custa?')
     expect(venda.oferta.garantia).toContain('7 dias de garantia')
     expect(venda.hero.cta).toBe('Quero o guia')
     expect(venda.compra.texto).not.toMatch(/R\$|6 meses|pagamento/)
     expect(venda.formato.itens.at(-1)?.texto).toContain('por 6 meses')
-    expect(comPreco(guiaPaisVenda(null), 'R$ 27').oferta.garantia).toBeNull()
+    expect(comPreco(guiaPaisVenda(null), 'R$ 67').oferta.garantia).toBeNull()
   })
 
-  test('a venda segue as regras de voz e o presente do fim continua surpresa', () => {
+  test('a venda segue as regras de voz e não oferece outro benefício', () => {
     expect(/[—–!]/.test(textoVenda)).toBe(false)
     expect(/mesmo que|sem precisar|em preparação|carreira/i.test(textoVenda)).toBe(false)
     expect(textoVenda).not.toMatch(/Cadê Todo Mundo|Desafio do Primeiro Jogo|presente/i)
     expect(textoVenda).not.toMatch(/\bcursos?\b(?! para pais)|minicurso/i)
-    expect(venda.hero.surpresa).toBe('Uma surpresa na última aula')
+    expect(venda.hero.surpresa).toBe('')
   })
 })
 
@@ -183,7 +181,7 @@ describe('formulário do guia no modo presente', () => {
       '(mãe, pai ou responsável). Para assistir, você não precisa criar o perfil do seu filho.',
     )
     expect(html).toContain('Liberar o meu guia')
-    expect(html).toContain('O guia fica na sua conta do Sistema Zero Kids, sem prazo.')
+    expect(html).toContain('O guia fica no Sistema Zero Família, sem prazo.')
     expect(html).not.toMatch(/\bcurso\b|presente|Minicurso|Mural|Cadê|tutor/i)
   })
 
@@ -194,10 +192,10 @@ describe('formulário do guia no modo presente', () => {
       entrar: 'Abrir o guia',
       nota: 'O guia fica na sua conta sem prazo e não gera cobrança.',
     })
-    expect(guia.concluido.proximo).toContain('abra o guia em Cursos para pais')
+    expect(guia.concluido.proximo).toContain('abra o guia em Aprender')
     expect(guia.jaResgatado).toMatchObject({
       titulo: 'Este e-mail já tem o guia',
-      texto: 'Entre com ele e abra o guia em Cursos para pais, na área dos pais.',
+      texto: 'Entre com ele no Sistema Zero Família e abra o guia em Aprender.',
     })
     const textos = JSON.stringify([
       guia.aviso,
@@ -211,7 +209,7 @@ describe('formulário do guia no modo presente', () => {
     ])
     expect(textos).not.toMatch(/[—–!]|\bcurso\b|presente/i)
     expect(resgateCopy('kids', { ...ofertaDoGuia, accessDays: 30 }, 'guia').rodapeCampanha).toBe(
-      'O guia fica na sua conta do Sistema Zero Kids por 30 dias.',
+      'O guia fica no Sistema Zero Família por 30 dias.',
     )
     expect(resgateCopy('kids', ofertaDoGuia, 'pais').botao).toBe('Liberar o meu curso')
     expect(resgateCopy('adult', ofertaDoGuia, 'guia').botao).toBe(
@@ -272,7 +270,7 @@ describe('rota e peças da página', () => {
 
   test('a página e o Termo estão no sitemap', async () => {
     const config = await Bun.file(new URL('../../astro.config.mjs', import.meta.url)).text()
-    expect(config).toContain('`${site}/kids/vilao-em-aliado`')
-    expect(config).toContain('`${site}/kids/vilao-em-aliado/termos`')
+    expect(config).toMatch(/\$\{site\}\/kids\/vilao-em-aliado`/)
+    expect(config).toMatch(/\$\{site\}\/kids\/vilao-em-aliado\/termos`/)
   })
 })

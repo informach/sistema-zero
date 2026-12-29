@@ -29,12 +29,15 @@ export const EXTENSOES_DA_RELEASE_C02 = [
 
 const sha256 = (texto: string) => createHash('sha256').update(texto).digest('hex')
 
-/** Um projeto Python clássico (só `main.py`), como o Estúdio guarda, sem materiais. */
+/**
+ * Um projeto Python clássico (só `main.py`), como o Estúdio guarda, sem materiais. A Turtle entra
+ * desde 29/11/2026, com o extra "A Tartaruga" do Construtor (`qa/tartaruga-projeto.ts`).
+ */
 export function projetoPythonClassico(opcoes: {
   id: string
   nome: string
   fonte: string
-  extensao: 'python-pgzero' | 'python-raylib-2d' | 'python-raylib-3d'
+  extensao: 'python-turtle' | 'python-pgzero' | 'python-raylib-2d' | 'python-raylib-3d'
 }) {
   const { profileId, releaseId, manifestSha256, pythonVersion } = AMBIENTE_PYTHON_C02
   return {

@@ -1,0 +1,53 @@
+{
+  "unit": "P1-02 U3 — fonte factual Auth de participantes Pensa",
+  "status": "frozen_for_root_review",
+  "plan": "docs/superpowers/plans/2026-12-03-fatos-participantes-pensa.md",
+  "newFiles": [
+    "packages/core/src/pensa-participant-facts/index.ts",
+    "packages/core/tests/pensa-participant-facts.test.ts",
+    "packages/auth/src/domain/ports/pensa-participant-facts.port.ts",
+    "packages/auth/src/domain/profile/pensa-participant-facts.errors.ts",
+    "packages/auth/src/application/internal/read-pensa-participant-facts.service.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/pensa-participant-facts.repository.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/learner-legacy-origin-facts.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/learning-event-lifecycle-facts.ts",
+    "packages/auth/src/interfaces/http/routes/pensa-participant-facts.routes.ts",
+    "packages/auth/tests/db/pensa-participant-facts.test.ts"
+  ],
+  "partialOnly": [
+    { "path": "packages/core/package.json", "scope": "Somente novo export ./pensa-participant-facts; não selecionar alterações compartilhadas alheias." },
+    { "path": "packages/auth/src/composition-root.ts", "scope": "Dois imports e instanciação pensaParticipantFacts com db/clock reais." },
+    { "path": "packages/auth/src/interfaces/http/server.ts", "scope": "Imports, HttpDeps opcional e mount privado usando env.AUTH_INTERNAL_TOKEN existente." },
+    { "path": "packages/auth/src/interfaces/http/error-handler.ts", "scope": "PENSA_PARTICIPANT_FACTS_UNAVAILABLE:503." },
+    { "path": "packages/auth/tests/integration/http-server.test.ts", "scope": "Imports/opção/passagem pensaParticipantFacts + um teste focal createServer token/consumer/schema antes do port503 tipado. Sem novos casts ou mudanças nos fakes antigos." },
+    { "path": "packages/auth/src/infrastructure/persistence/drizzle/learner-legacy-access-origin-context.ts", "scope": "Reusa helpers extraídos literalmente para intent e família, preservando autoridade Study, orçamento e DTOs." },
+    { "path": "packages/auth/src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository.ts", "scope": "Extrai/reusa SELECT de registro privado sem modificar o guard ator==creator ou o DTO/hash V2." },
+    { "path": "packages/auth/src/infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository.ts", "scope": "Extrai/reusa dois SELECTs registration/adulto; projeções, DTOs e hash v1 preservados." }
+  ],
+  "contract": {
+    "request": "PensaParticipantFactsRequestSchema: purpose pensa_participant_facts_v1 + operationId + target PensaSubjectSnapshot existente (identity/generationCreatedAt UTC6) + window checkedAt/validUntil positiva <=2s. Sem actor/SID/projectId/participationHash/role/capabilities.",
+    "response": "PensaParticipantFactsSchema: source auth-pensa-participant-facts-v1, request inteiro, result, checkedAt original e validUntil intersectado com início local+2s, snapshotHash de canonicalPensaParticipantFacts(request,result). Hash não comprova participação.",
+    "notCurrent": "state not_current distingue absent/origin_changed/generation_changed, sem retornar Cnull por ausência/divergência.",
+    "observed": "Lifecycle atual e financialOrigin known family_legacy(C|null,familyId,familyState) ou legacy_private(C=A qualificado A7) ou adult_self; unqualified tem motivo próprio e nenhum accountId/C.",
+    "namespace": "Conta e perfil de UUID igual são consultas distintas. Criador A, principal/guardião B e C nunca são alternados. Login A/C pode desaparecer sem eliminar fatos do perfil/custódia/família e C histórico.",
+    "factsOnly": "Archived/pending/inactive/closed/recovery_pending são fatos, não grants. Não autentica colega, não emite Study/OwnRegular, licença, autorização de projeto/inventário ou privilégio por role. Sem papel factual do alvo, conforme alinhado com aprendizagem."
+  },
+  "privateBoundary": "POST /auth/internal/pensa-participant-facts: token AUTH_INTERNAL_TOKEN obrigatório, x-consumer-id members obrigatório, rejeita Bearer/x-auth, private no-store. Sem configuração nova/DDL/efeitos.",
+  "window": "RR readonly único, início antes da TX; interseção do pedido original com local+2s. Observer highwater/latch antes e depois de cada SQL e no retorno; statement/lock timeout restante rearma antes de cada SELECT. NaN/recuo/expiry/corrupção/timeout =>503 próprio sem SQL/cause; jamais Cnull ou lease renovada.",
+  "verification": [
+    { "scope": "Core puro", "result": "3 pass / 11 asserts: schema estrito, janela inteira no hash, tuple UTC6 e unqualified sem Cnull." },
+    { "scope": "Auth SQL/HTTP real", "result": "Seis corpos distintos qualificados: primeiro5/1 por expectativa de fixture422 onde o handler existente recusa400; sem mudança produtiva para esse caso, focalHTTP1/8 verde. Total lógico38asserts, sem alegação de uma execução única6/0. Focal posterior legacy_private1/4 qualificou retorno unqualified antecipado e nenhum lookup financeiro para inscrição unproven.",
+      "logs": ["D:/sistema-zero-review-fase1-20261129-evidencias/pensa-participant-facts-sql-first.log", "D:/sistema-zero-review-fase1-20261129-evidencias/pensa-participant-facts-http-final.log", "D:/sistema-zero-review-fase1-20261129-evidencias/pensa-participant-facts-legacy-final.log"] },
+    { "scope": "Regressão lifecycle após extração literal", "result": "4 pass / 26 asserts, SQL/HTTP reais.", "log": "D:/sistema-zero-review-fase1-20261129-evidencias/pensa-facts-lifecycle-regression.log" },
+    { "scope": "Regressão V2 após extração literal", "result": "8 pass / 55 asserts, Auth/SQL/HTTP/Study reais, 21,56s. Inclui V1 literal familyNULL, privado genuine, A/P/B/C e recuperação/null, guarda histórica, fences, prazo/pool/clock e timeout.", "log": "D:/sistema-zero-review-fase1-20261129-evidencias/pensa-facts-v2-regression.log" },
+    { "scope": "Montagem createServer real", "result": "1 pass / 7 asserts: registro da rota, token/consumer/schema antes do port tipado503; positivo com repository SQL real coberto acima.", "log": "D:/sistema-zero-review-fase1-20261129-evidencias/pensa-participant-facts-server-registration.log" },
+    { "scope": "Import/Biome", "result": "Import real repository+server passou; 13 arquivos novos/refatorados e quatro compartilhados limpos. Sem tsc/build/global/browser." }
+  ],
+  "remaining": [
+    "Members ainda deve comprovar participação confirmada/ID+hash/projeto/alvo/papel e escopo antes de chamar a fonte; Auth não substitui esse ledger.",
+    "Consumidor composto da porta PensaParticipantResourcesAuthority ainda não ligado: precisa eco/hash/janela original, V1+sombra/controles/Jornada por destinatário e revalidação na TX do efeito. Sem inventar SID/Study de colega ou congelar C do join.",
+    "A existência de fatos não permite ler todo inventário do alvo: apenas artes/revisões aceitas e game do projeto, sob escopo Members.",
+    "Sem engine/schema Pensa, mutação Auth, DDL, provider/R2, job, ambiente, commit/push/deploy. Qualificação estática remota e revisão Root ainda pendentes. Não fecha U3/P102."
+  ],
+  "sqlStatus": "Nenhum processo ativo; todos GUIDs das provas limpos. Aprendizagem recebeu liberação direta da janela."
+}

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma senha tem 4 algarismos. Os 3 primeiros são ímpares, e o último é par. Pode repetir. Quantas senhas existem?

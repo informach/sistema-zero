@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import {
-  computeFixedExpiry,
   computeSubscriptionExpiry,
   GrantEntitlementService,
 } from '../../src/application/grant-entitlement/grant-entitlement.service'
@@ -16,8 +15,9 @@ import {
   ADULT_MURAL_VISITOR_PRODUCT_ID,
   ADULT_MURAL_VISITOR_REF,
 } from '../../src/domain/entitlement/mural-visitor'
+import { computeFixedExpiry } from '../../src/domain/entitlement/purchase-expiry'
 import { FakeCatalogGateway, InMemoryEntitlementRepository, silentLogger } from '../fakes/in-memory'
-import { offerWithCourse, offerWithMural } from '../helpers'
+import { offerWithAllCourses, offerWithCourse, offerWithMural } from '../helpers'
 
 const T = (s: string) => new Date(s)
 const DESAFIO_30_DIAS = 'desafio-primeiro-jogo-30-dias'
@@ -400,7 +400,50 @@ describe('GrantEntitlementService', () => {
     expect(entitlements.byId.size).toBe(3)
   })
 
-  test('compra única → matrícula vitalícia com snapshot do catálogo', async () => {
+  test('curso avulso e assinatura vencem independentemente, inclusive em ano bissexto', async () => {
+    const { catalog, entitlements, grant } = setup()
+    const policy = { mode: 'fixed', durationValue: 6, durationUnit: 'months' } as const
+    catalog.set('curso', { ...offerWithCourse('curso', 'pistas'), accessPolicy: policy })
+    catalog.set('assinatura', offerWithAllCourses('assinatura'))
+    for (const userId of ['nova', 'anterior']) {
+      const cmd = {
+        userId,
+        offerRef: 'curso',
+        paymentId: `curso-${userId}`,
+        grantedAt: T('2027-08-31T15:00:00Z'),
+        accessPolicy:
+          userId === 'nova'
+            ? policy
+            : ({ mode: 'lifetime', durationValue: null, durationUnit: null } as const),
+      }
+      await grant.execute(cmd)
+      expect((await grant.execute(cmd)).granted).toBe(0)
+      const [course] = await entitlements.listByUserId(userId)
+      expect(course?.expiresAt?.toISOString()).toBe('2028-02-29T15:00:00.000Z')
+      expect(course?.snapshot.accessPolicy).toEqual(cmd.accessPolicy)
+      await grant.execute({
+        userId,
+        offerRef: 'assinatura',
+        paymentId: `assinatura-${userId}`,
+        grantedAt: T('2027-10-01'),
+        subscription: { subscriptionId: `s-${userId}`, intervalMonths: userId === 'nova' ? 1 : 12 },
+      })
+      const read = (at: string) =>
+        new AccessCheckService(entitlements, () => T(at)).execute(userId, ['pistas'])
+      expect(await read('2027-10-02')).toMatchObject({ grants: ['pistas'], hasMaster: true })
+      expect(await read('2028-02-29T14:59:59Z')).toMatchObject({
+        grants: ['pistas'],
+        hasMaster: userId === 'anterior',
+      })
+      expect(await read('2028-02-29T15:00:00Z')).toMatchObject({
+        grants: [],
+        hasMaster: userId === 'anterior',
+      })
+      expect(await read('2029-01-01')).toMatchObject({ grants: [], hasMaster: false })
+    }
+  })
+
+  test('contrato legado sem política nova conserva a evidência original', async () => {
     const { catalog, entitlements, grant } = setup()
     catalog.set('offer-x', offerWithCourse('offer-x', 'curso-demo'))
     const result = await grant.execute({
@@ -410,9 +453,10 @@ describe('GrantEntitlementService', () => {
       grantedAt: T('2026-06-01'),
     })
     expect(result.granted).toBe(1)
-    const list = await entitlements.listActiveByUser('u1', T('2030-01-01'))
+    const list = await entitlements.listActiveByUser('u1', T('2026-11-30'))
     expect(list).toHaveLength(1)
-    expect(list[0]?.expiresAt).toBeNull()
+    expect(list[0]?.expiresAt).toEqual(T('2026-12-01'))
+    expect(await entitlements.listActiveByUser('u1', T('2026-12-01'))).toHaveLength(0)
     expect(list[0]?.courseRef).toBe('curso-demo')
     expect(list[0]?.snapshot.accessPolicy).toEqual({
       mode: 'lifetime',
@@ -472,7 +516,7 @@ describe('GrantEntitlementService', () => {
     expect(entitlements.byId.size).toBe(1)
   })
 
-  test('compra por PERÍODO legada: expiresAt = grant + 12 meses, sem carência nem assinatura', async () => {
+  test('compra anual legada: teto de seis meses, sem carência nem assinatura', async () => {
     const { catalog, entitlements, grant } = setup()
     catalog.set('offer-anual', offerWithCourse('offer-anual', 'curso-demo'))
     const result = await grant.execute({
@@ -483,15 +527,15 @@ describe('GrantEntitlementService', () => {
       accessPeriodMonths: 12,
     })
     expect(result.granted).toBe(1)
-    const list = await entitlements.listActiveByUser('u1', T('2026-12-01'))
+    const list = await entitlements.listActiveByUser('u1', T('2026-11-30'))
     expect(list).toHaveLength(1)
     expect(list[0]?.expiresAt?.getTime()).toBe(
-      computeFixedExpiry(T('2026-06-01T00:00:00Z'), 12, 'months').getTime(),
+      computeFixedExpiry(T('2026-06-01T00:00:00Z'), 6, 'months').getTime(),
     )
     // SEM assinatura sintética: revogação por subscriptionId nunca a alcança.
     expect(list[0]?.toSnapshot().subscriptionId).toBeNull()
-    // Expira sozinha depois da validade + carência.
-    expect(await entitlements.listActiveByUser('u1', T('2027-06-10'))).toHaveLength(0)
+    expect(list[0]?.snapshot.accessPolicy).toMatchObject({ durationValue: 12 })
+    expect(await entitlements.listActiveByUser('u1', T('2026-12-01'))).toHaveLength(0)
   })
 
   test('compra por período é idempotente pelo pagamento; renovar = compra nova = linha nova', async () => {
@@ -515,7 +559,7 @@ describe('GrantEntitlementService', () => {
     const list = await entitlements.listActiveByUser('u1', T('2027-06-10'))
     expect(list).toHaveLength(1)
     expect(list[0]?.expiresAt?.getTime()).toBe(
-      computeFixedExpiry(T('2027-05-20T00:00:00Z'), 12, 'months').getTime(),
+      computeFixedExpiry(T('2027-05-20T00:00:00Z'), 6, 'months').getTime(),
     )
   })
 
@@ -570,7 +614,7 @@ describe('GrantEntitlementService', () => {
     expect(entitlements.byId.size).toBe(0)
   })
 
-  test('uma compra temporária não encurta o acesso vitalício já existente', async () => {
+  test('uma compra de 30 dias não encurta os seis meses de outra compra', async () => {
     const { catalog, entitlements, grant } = setup()
     catalog.set('offer-x', offerWithCourse('offer-x', 'curso-demo'))
     await grant.execute({
@@ -590,10 +634,10 @@ describe('GrantEntitlementService', () => {
 
     const activeAfterTemporaryExpiry = await entitlements.listActiveByUser(
       'u1',
-      T('2030-01-01T00:00:00Z'),
+      T('2027-01-01T00:00:00Z'),
     )
     expect(activeAfterTemporaryExpiry).toHaveLength(1)
-    expect(activeAfterTemporaryExpiry[0]?.expiresAt).toBeNull()
+    expect(activeAfterTemporaryExpiry[0]?.expiresAt).toEqual(T('2027-03-01T15:00:00Z'))
   })
 
   test('assinatura: expiresAt = grant + intervalo + carência; 2º ciclo estende', async () => {
@@ -737,7 +781,7 @@ describe('GrantEntitlementService', () => {
     })
 
     offer.items[0]!.name = 'Nome Novo' // muta a oferta no catálogo depois do grant
-    const list = await entitlements.listActiveByUser('u1', T('2030-01-01'))
+    const list = await entitlements.listByUserId('u1')
     expect(list[0]?.toSnapshot().snapshot.name).toBe('Nome Original')
   })
 

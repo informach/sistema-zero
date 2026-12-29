@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "modeloDeProducao": "ElevenLabs v4",
+  "master": "A professora grava toda a fala; a versão adulta conserva o master integral.",
+  "pausaEntrePartes": {
+    "tag": "[long pause]",
+    "alvoDeEdicaoSegundos": 3,
+    "duracaoGarantidaPelaTag": false
+  },
+  "clipes": [
+    "video-vidas-no-comeco",
+    "video-vidas",
+    "video-batida",
+    "video-respiro",
+    "video-dano",
+    "video-entrega"
+  ],
+  "intervencoes": [
+    {
+      "id": "video-vidas-no-comeco-K1",
+      "clipe": "video-vidas-no-comeco",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "começa, ou uma preparação que se repete enquanto ela acontece. Observe como cada jeito se relaciona com as batidas.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "O que muda quando eu preparo as vidas enquanto a partida já está acontecendo?",
+      "falaPersonagem": "O que muda quando eu preparo as vidas enquanto a partida já está acontecendo?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-respiro-K1",
+      "clipe": "video-respiro",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "a proteção, outro contato não tira uma nova vida. Quando esse tempo acaba, ela pode perder outra vida numa nova batida.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "Como eu consigo perceber quando esse respiro começou e terminou?",
+      "falaPersonagem": "Como eu consigo perceber quando esse respiro começou e terminou?",
+      "tags": ["[curious]"]
+    }
+  ]
+}

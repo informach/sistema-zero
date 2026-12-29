@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-13-gavetas",
+  "title": "Garantir exige olhar o pior caso",
+  "blocks": [
+    {
+      "key": "video-13-ideia",
+      "plannedVideo": "Título: Mais bolas do que caixas\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-13-ideia-1",
+      "plannedVideo": "Título: O caso mais azarado\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha uma peça em cada caixa. Depois, guarde a que sobrou.",
+                "hints": [
+                  "Ponha uma peça em cada caixa vazia.",
+                  "Toque numa peça e depois numa caixa."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_caixas",
+                  "momento": 1,
+                  "caixas": 5,
+                  "limite": 1,
+                  "pecas": 6
+                },
+                "solution": {
+                  "mechanic": "aula_exp_caixas",
+                  "espalhar": "Ainda há caixas vazias. Toque em uma delas para mover a última peça.",
+                  "explanation": "Não tem como fugir: alguma caixa fica com 2."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha 2 peças em cada caixa. Depois, coloque mais uma em qualquer caixa.",
+                "hints": [
+                  "Encha todas as caixas por igual: uma de cada vez.",
+                  "Quando todas estiverem no máximo, para onde vai a próxima peça?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_caixas",
+                  "momento": 2,
+                  "caixas": 4,
+                  "limite": 2,
+                  "pecas": 12,
+                  "cartas": [8, 9, 12]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_caixas",
+                  "espalhar": "Essa já tem 3. Toque em outra que tenha menos de 2 para mover a última peça.",
+                  "proximo": "Quantas peças, no mínimo, garantem 3 numa mesma caixa?",
+                  "resposta": 9,
+                  "whys": [
+                    {
+                      "value": 8,
+                      "text": "Com 8 você deixou todas com 2."
+                    },
+                    {
+                      "value": 12,
+                      "text": "Com 12 também dá certo. Será que dá para garantir 3 numa caixa com menos peças?"
+                    }
+                  ],
+                  "explanation": "Isso! Com 8 dá para deixar 2 em cada caixa. A 9ª peça precisa entrar em uma delas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-13-conferir",
+      "plannedVideo": "Título: Olho no engano: deu certo não é certeza\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Mais bolas do que caixas",
+      "objective": "Pensar no caso mais azarado para ter certeza: espalhar o máximo antes de repetir.",
+      "intent": "explanation",
+      "blockKeys": ["video-13-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-13-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O caso mais azarado",
+      "objective": "Pensar no caso mais azarado para ter certeza: espalhar o máximo antes de repetir.",
+      "intent": "explanation",
+      "blockKeys": ["video-13-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-13-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pensar no caso mais azarado para ter certeza: espalhar o máximo antes de repetir.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: deu certo não é certeza",
+      "objective": "Pensar no caso mais azarado para ter certeza: espalhar o máximo antes de repetir.",
+      "intent": "explanation",
+      "blockKeys": ["video-13-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-13-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-13-ideia-2",
+    "video-13-ideia-3",
+    "video-13-ideia-4",
+    "video-13-ideia-5"
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 220,
+      "y": 139,
+      "escala": 1.11
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1642,
+      "y": 213,
+      "escala": 1.01,
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-pao",
+      "id": "vitrine-0",
+      "x": 513,
+      "y": 271,
+      "escala": 2.02,
+      "ate": "Na do pão"
+    },
+    {
+      "arte": "clube-vila-etiqueta",
+      "id": "et-0",
+      "x": 513,
+      "y": 522,
+      "escala": 0.43,
+      "ate": "Na do pão"
+    },
+    {
+      "arte": "clube-vila-juice",
+      "id": "vitrine-1",
+      "x": 841,
+      "y": 271,
+      "escala": 2.02,
+      "ate": "Na do pão"
+    },
+    {
+      "arte": "clube-vila-etiqueta",
+      "id": "et-1",
+      "x": 841,
+      "y": 522,
+      "escala": 0.43,
+      "ate": "Na do pão"
+    },
+    {
+      "arte": "clube-vila-candy",
+      "id": "vitrine-2",
+      "x": 1169,
+      "y": 271,
+      "escala": 2.02,
+      "ate": "Na do pão"
+    },
+    {
+      "arte": "clube-vila-etiqueta",
+      "id": "et-2",
+      "x": 1169,
+      "y": 522,
+      "escala": 0.43,
+      "ate": "Na do pão"
+    },
+    {
+      "arte": "clube-vila-pao",
+      "id": "pao",
+      "x": 464,
+      "y": 248,
+      "escala": 2.98,
+      "de": "Na do pão",
+      "ate": "Na etiqueta do suco"
+    },
+    {
+      "arte": "clube-vila-etiqueta",
+      "id": "etiqueta",
+      "x": 835,
+      "y": 304,
+      "escala": 1.13,
+      "de": "Na do pão",
+      "ate": "E a bala"
+    },
+    {
+      "arte": "clube-vila-letra",
+      "id": "erre",
+      "x": 862,
+      "y": 316,
+      "escala": 1.08,
+      "de": "um R um cifrão",
+      "ate": "E a bala"
+    },
+    {
+      "arte": "clube-vila-cifrao",
+      "id": "cifrao",
+      "x": 945,
+      "y": 316,
+      "escala": 1.08,
+      "de": "um cifrão e o número",
+      "ate": "E a bala"
+    },
+    {
+      "arte": "clube-vila-digito",
+      "id": "digito",
+      "x": 1113,
+      "y": 316,
+      "escala": 1.08,
+      "de": "o número seis",
+      "ate": "Na etiqueta do suco"
+    },
+    {
+      "arte": "clube-vila-par",
+      "id": "marcado",
+      "x": 924,
+      "y": 336,
+      "escala": 1.08,
+      "de": "Juntos o R",
+      "ate": "Na etiqueta do suco"
+    },
+    {
+      "arte": "clube-vila-reais",
+      "id": "unidade",
+      "x": 912,
+      "y": 566,
+      "escala": 0.98,
+      "de": "querem dizer reais",
+      "ate": "Na etiqueta do suco"
+    },
+    {
+      "arte": "clube-vila-juice",
+      "id": "juice",
+      "x": 484,
+      "y": 269,
+      "escala": 2.83,
+      "de": "Na etiqueta do suco",
+      "ate": "E a bala"
+    },
+    {
+      "arte": "clube-vila-dois",
+      "id": "dois",
+      "x": 1065,
+      "y": 316,
+      "escala": 1.08,
+      "de": "um dois uma",
+      "ate": "E a bala"
+    },
+    {
+      "arte": "clube-vila-virgula",
+      "id": "virgula",
+      "x": 1121,
+      "y": 316,
+      "escala": 1.08,
+      "de": "uma vírgula",
+      "ate": "E a bala"
+    },
+    {
+      "arte": "clube-vila-final",
+      "id": "final",
+      "x": 1204,
+      "y": 316,
+      "escala": 1.08,
+      "de": "um cinquenta",
+      "ate": "E a bala"
+    },
+    {
+      "arte": "clube-vila-reais",
+      "id": "reais",
+      "x": 1038,
+      "y": 552,
+      "escala": 0.8,
+      "de": "O que fica antes",
+      "ate": {
+        "fala": "Dois reais e cinquenta",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-centavos",
+      "id": "centavos",
+      "x": 1221,
+      "y": 552,
+      "escala": 0.8,
+      "de": "o que fica depois",
+      "ate": {
+        "fala": "Dois reais e cinquenta",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-barato",
+      "id": "moedas",
+      "x": 862,
+      "y": 530,
+      "escala": 1,
+      "de": {
+        "fala": "Dois reais e cinquenta",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E a bala"
+    },
+    {
+      "arte": "clube-vila-candy",
+      "id": "candy",
+      "x": 510,
+      "y": 242,
+      "escala": 2.83,
+      "de": "E a bala",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-bala",
+      "id": "bala",
+      "x": 922,
+      "y": 291,
+      "escala": 1.16,
+      "de": "Nela está escrito",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-metal-50",
+      "id": "metade",
+      "x": 1057,
+      "y": 488,
+      "escala": 1.09,
+      "de": "Zero reais",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-grupos",
+      "id": "grupos",
+      "x": 453,
+      "y": 193,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois separe"
+    },
+    {
+      "arte": "clube-vila-separar",
+      "id": "separar",
+      "x": 453,
+      "y": 193,
+      "escala": 1,
+      "de": "Depois separe",
+      "ate": "Por último"
+    },
+    {
+      "arte": "clube-vila-etiquetas",
+      "id": "etiquetas",
+      "x": 453,
+      "y": 193,
+      "escala": 1,
+      "de": "Por último"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "etiqueta",
+      "plano": "detalhe",
+      "zoom": 1.65,
+      "centroX": 934,
+      "centroY": 453,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "um R um cifrão",
+      "ate": "Na etiqueta do suco",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "juice",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 1009,
+      "centroY": 449,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na etiqueta do suco",
+      "ate": "Quanto custa o suco",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "bala",
+      "plano": "detalhe",
+      "zoom": 1.71,
+      "centroX": 973,
+      "centroY": 420,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Zero reais",
+      "ate": "Agora é a sua vez",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "grupos",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 1017,
+      "centroY": 460,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque num grupo",
+      "ate": "Depois separe",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "separar",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 1017,
+      "centroY": 460,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois separe",
+      "ate": "Por último",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "etiquetas",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 1017,
+      "centroY": 460,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por último",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Quanto custa o suco",
+      "pose": "escuta",
+      "segundos": 2.38,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Diga em voz alta",
+      "pose": "pensar",
+      "segundos": 2.67,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Dois reais e cinquenta",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.53
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.25
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Reler o preço do pão.",
+      "ilustracao": "pao"
+    },
+    {
+      "acao": "Reconhecer o cifrão ao lado do R.",
+      "ilustracao": "cifrao"
+    },
+    {
+      "acao": "Distinguir reais de centavos.",
+      "ilustracao": "virgula"
+    },
+    {
+      "acao": "Ler o preço do suco.",
+      "ilustracao": "moedas"
+    },
+    {
+      "acao": "Relacionar 50 centavos com meio real.",
+      "ilustracao": "metade"
+    },
+    {
+      "acao": "Reunir as moedas.",
+      "ilustracao": "grupos"
+    },
+    {
+      "acao": "Separar o troco.",
+      "ilustracao": "separar"
+    },
+    {
+      "acao": "Associar os preços às etiquetas.",
+      "ilustracao": "etiquetas"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

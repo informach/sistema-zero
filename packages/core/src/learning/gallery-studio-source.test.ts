@@ -185,3 +185,101 @@ test('signed source references are strict and reject duplicate hashes or storage
   )
   expect(GalleryStudioSourceSchema.safeParse({ ...reference, actor: 'forged' }).success).toBe(false)
 })
+
+/** D3 (revisão): a cópia de um trabalho da aula da escola é o manifesto selado do Estúdio (v2). */
+function sealedManifest(
+  program: Record<string, unknown>,
+  assets: string[],
+  requirements: Record<string, unknown> = {},
+) {
+  return bytes(
+    JSON.stringify({
+      format: 'sz-studio-parts',
+      version: 2,
+      requirements: {
+        envelopeVersion: 2,
+        projectFormat: program.formatVersion,
+        materials: 'legacy',
+        ...requirements,
+      },
+      program: { ...program, assets: [] },
+      assets,
+    }),
+  )
+}
+
+test('D3: the sealed v2 manifest of a lesson draft copy opens with its exact parts', async () => {
+  const part = bytes('{"id":"dino","name":"Dino"}')
+  const hash = digest(part)
+  const reads: string[] = []
+  const value = await materializeStudioGallerySnapshot({
+    readMain: async () =>
+      sealedManifest({ id: 'jogo', formatVersion: 2, files: { 'script.js': 'jump()' } }, [hash]),
+    readPart: async (expected) => {
+      reads.push(expected)
+      return part
+    },
+    signal: live().signal,
+  })
+  expect(value).toEqual({
+    id: 'jogo',
+    formatVersion: 2,
+    files: { 'script.js': 'jump()' },
+    assets: [{ id: 'dino', name: 'Dino' }],
+  })
+  expect(reads).toEqual([hash])
+})
+
+test('D3: a sealed v2 manifest whose requirements, materials or parts do not match is refused', async () => {
+  const legacy = bytes('{"id":"dino","name":"Dino"}')
+  const regional = bytes('{"id":"mapa","regional":{"version":5}}')
+  const cases: Array<{ main: Uint8Array; part: Uint8Array }> = [
+    // O programa diz formato 3, os requisitos dizem 2.
+    {
+      main: bytes(
+        JSON.stringify({
+          format: 'sz-studio-parts',
+          version: 2,
+          requirements: { envelopeVersion: 2, projectFormat: 2, materials: 'legacy' },
+          program: { id: 'jogo', formatVersion: 3, assets: [] },
+          assets: [digest(legacy)],
+        }),
+      ),
+      part: legacy,
+    },
+    // Material regional num manifesto que declara só os materiais de sempre.
+    { main: sealedManifest({ id: 'jogo', formatVersion: 2 }, [digest(regional)]), part: regional },
+    // Declara material regional e não traz nenhum.
+    {
+      main: sealedManifest({ id: 'jogo', formatVersion: 2 }, [digest(legacy)], {
+        materials: 'pinta-region-5',
+      }),
+      part: legacy,
+    },
+    // A mesma parte duas vezes (o selo não repete partes).
+    {
+      main: sealedManifest({ id: 'jogo', formatVersion: 2 }, [digest(legacy), digest(legacy)]),
+      part: legacy,
+    },
+    // Uma versão que este leitor não conhece.
+    {
+      main: bytes(
+        JSON.stringify({ format: 'sz-studio-parts', version: 3, program: {}, assets: [] }),
+      ),
+      part: legacy,
+    },
+  ]
+  for (const { main, part } of cases) {
+    let failed = false
+    try {
+      await materializeStudioGallerySnapshot({
+        readMain: async () => main,
+        readPart: async () => part,
+        signal: live().signal,
+      })
+    } catch {
+      failed = true
+    }
+    expect(failed).toBe(true)
+  }
+})

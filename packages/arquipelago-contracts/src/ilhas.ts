@@ -4,13 +4,15 @@
  * POSTO dela na Jornada do Criador (no adulto, a etapa na mesma posição; as duas jornadas têm 8
  * posições, a última é a Lenda). O jogo nunca concede posto: só lê.
  *
- * Este arquivo é o ÚNICO lugar do mapa ilha → posto (decisão de 27/10/2026). O serviço do jogo
- * confere o mapa contra a jornada publicada no Members (`conferirMapaDasIlhas`).
+ * Este arquivo é o ÚNICO lugar do mapa ilha → posto (decisão de 27/10/2026). Os postos são o
+ * vocabulário interno do jogo: a conferência do mapa contra a jornada publicada no Members saiu em
+ * 07/12/2026 (trilhas por faixa, T9).
  */
 /**
- * Os postos da Jornada do Criador na ordem (espelha `JOURNEY_LEVEL_SLUGS` do core; o contrato não
- * importa o core, e o teste do serviço do jogo confere os dois). A página que hospeda o jogo no
- * Kids converte o posto em posição com `posicaoDoPostoKids`; a do adulto já tem a posição da etapa.
+ * Os postos da Jornada do Criador na ordem (os nomes vieram de `JOURNEY_LEVEL_SLUGS` do core; o
+ * contrato não importa o core e nada mais confere os dois desde 07/12/2026). A página que hospeda
+ * o jogo no Kids converte o posto em posição com `posicaoDoPostoKids`; a do adulto já tem a posição
+ * da etapa.
  */
 export const POSTOS_DA_JORNADA = [
   'noob',

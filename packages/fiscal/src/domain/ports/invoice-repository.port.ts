@@ -7,6 +7,20 @@ export interface InvoiceCustomer {
   document: string
 }
 
+export interface InvoiceEmissionData {
+  dpsXml: string
+  nfseXml: string
+  accessKey: string
+  competenceDate: string | null
+  pdfToken: string
+  partialReconciliation?: {
+    paymentId: string
+    invoiceCents: string
+    refundedCents: string
+    netCents: string
+  }
+}
+
 /** Linha completa da nota (leitura). */
 export interface Invoice {
   id: string
@@ -105,6 +119,13 @@ export interface InvoiceRepository {
    */
   scheduleIfAbsent(input: ScheduleInvoiceInput): Promise<Invoice | null>
 
+  /**
+   * Devolução parcial antes da emissão: a nota SCHEDULED passa a ter o valor líquido (só para
+   * baixo). Sem `claimToken`, só se nenhuma réplica a reivindicou (quem emite relê o pagamento);
+   * com ele, só a dona do claim, que segue com o claim. false = corrida perdida.
+   */
+  reduceScheduledAmount(id: string, amountInCents: bigint, claimToken?: string): Promise<boolean>
+
   /** SCHEDULED → SKIPPED (refund antes da emissão / não-PAID na re-verificação). */
   skip(id: string, reason: SkipReason, detail?: string, claimToken?: string): Promise<boolean>
 
@@ -142,23 +163,21 @@ export interface InvoiceRepository {
     claimToken: string,
   ): Promise<{ dpsNumber: bigint; dpsId: string } | null>
 
+  /** Freezes the signed XML/competence under the current claim before the external POST. */
+  freezeDpsPayload(
+    id: string,
+    xml: string,
+    competenceDate: string,
+    claimToken: string,
+  ): Promise<boolean>
+
   /**
    * Resultado de emissão bem-sucedida (SCHEDULED → EMITTED). Retorna `false`
    * quando NENHUMA linha casou (o status mudou no meio — ex.: um estorno marcou
    * SKIPPED entre a emissão confirmada na Sefin e esta gravação). O chamador
    * trata o `false` SEM perder a chave (ver `forceCancelAfterRacedEmission`).
    */
-  markEmitted(
-    id: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
-    claimToken: string,
-  ): Promise<boolean>
+  markEmitted(id: string, data: InvoiceEmissionData, claimToken: string): Promise<boolean>
 
   /**
    * Reconciliação de corrida: a NFS-e foi REALMENTE autorizada na Sefin, mas um
@@ -169,13 +188,7 @@ export interface InvoiceRepository {
    */
   forceCancelAfterRacedEmission(
     id: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
+    data: InvoiceEmissionData,
     cancelReason: string,
   ): Promise<void>
 
@@ -220,13 +233,7 @@ export interface InvoiceRepository {
    */
   markEmittedAsSubstitute(
     substituteId: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
+    data: InvoiceEmissionData,
     originalId: string,
     claimToken: string,
   ): Promise<{

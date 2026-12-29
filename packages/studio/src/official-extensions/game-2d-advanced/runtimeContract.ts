@@ -30,6 +30,76 @@ export interface GameKitEntity {
   [property: string]: unknown
 }
 
+/** Capacidade privada do executor Multiplayer; não faz parte de SZGameKit nem dos blocos. */
+export interface GameKitConfirmedPose {
+  /** Canto superior esquerdo, em px do palco lógico, como o personagem nativo. */
+  readonly x: number
+  readonly y: number
+  readonly w: number
+  readonly h: number
+  /** Graus, como o `setAngle` do motor; a ponte converte o quaternion do kernel. */
+  readonly angle: number
+}
+export interface GameKitNativeEntityBinding {
+  apply(pose: GameKitConfirmedPose): void
+  release(): void
+  /** Libera a pose e retira o desenho da partida; um novo vínculo explícito pode reutilizá-lo. */
+  retire(): void
+}
+export interface GameKitNativePresentation {
+  /** O palco lógico configurado pelo projeto (`setup`). */
+  stageSize(): Readonly<{ width: number; height: number }> | null
+  /**
+   * Uma fase privada por quadro do motor: `prepare` antes da simulação local, `paint` no fim do
+   * passe de mundo (com a câmera) e `paintHud` depois do HUD do projeto.
+   */
+  present(
+    prepare: () => void,
+    paint: () => void,
+    paintHud: () => void,
+    onError: (error: unknown) => void,
+  ): () => void
+  /** Só aceita o personagem original criado pelo motor nesta geração, nunca uma cópia ou proxy. */
+  bind(entity: GameKitEntity, onClosed?: () => void): GameKitNativeEntityBinding
+  /** Câmera da participação, sem sobrescrever a intenção de câmera do projeto. */
+  follow(binding: GameKitNativeEntityBinding): () => void
+  /** O executor invalida toda referência nativa antiga. */
+  reset(): void
+  /**
+   * A aventura na partida (MP-35): as fases na ordem em que o projeto definiu (a mesma do
+   * compilador) e a fase que a partida mostra. Mostrar para a aventura local; `hide` não a religa.
+   */
+  readonly campaign: GameKitNativeCampaign
+  /** Revoga os vínculos desta entrega sem apagar os personagens do projeto. */
+  dispose(): void
+}
+export interface GameKitNativeCampaign {
+  /** As fases com as peças como o projeto definiu (a partida acha nelas os blocos que tira). */
+  stages(): readonly Readonly<{
+    id: string
+    width: number
+    height: number
+    tiles: readonly string[]
+  }>[]
+  show(index: number): boolean
+  /**
+   * Troca uma peça do cenário da fase mostrada, só entre vazio, bloco de prêmio e tijolo: o bloco
+   * que a cabeçada tirou na partida (MP-35). Fora da fase ou outra peça, nada muda (`false`).
+   */
+  setTile(column: number, row: number, tile: string): boolean
+  /**
+   * Avisa o projeto do gatilho que a partida disparou (MP-35): o de número `number`, contado de 1
+   * na lista de todos os gatilhos das fases, na ordem do projeto. Os ouvintes de
+   * `onCampaignEvent` recebem o nome e o gatilho, como na campanha. Sem o gatilho, `false`.
+   */
+  emit(number: number): boolean
+  hide(): void
+}
+/** Instalado pelo bootstrap oficial antes do motor e retirado antes do código autoral. */
+export interface GameKitNativeHostBootstrap {
+  registerGameKit(presentation: GameKitNativePresentation): void
+}
+
 export type GameKitCampaignEventValue = string | number | boolean
 export type GameKitCampaignEventPayload = Readonly<{
   id?: string
@@ -642,7 +712,13 @@ export interface GameKitKnownApi extends AdvancedSpriteSceneApi {
   campaignHero(): GameKitEntity | null
   campaignProgress(): GameKitCampaignSave
   onDraw(fn: (context: CanvasRenderingContext2D) => void): void
-  createCharacter(opts?: Partial<GameKitEntity> & { speed?: number }): GameKitEntity
+  createCharacter(
+    opts?: Partial<GameKitEntity> & {
+      speed?: number
+      /** False for presentation replicas whose collider belongs to the multiplayer kernel. */
+      trackHitbox?: boolean
+    },
+  ): GameKitEntity
   placeCharacter(c: GameKitEntity, x: number, y: number): void
   setHitbox(who: GameKitEntity, ox: number, oy: number, w: number, h: number): void
   setHitboxShape(who: GameKitEntity, shape: string, radius?: number): void

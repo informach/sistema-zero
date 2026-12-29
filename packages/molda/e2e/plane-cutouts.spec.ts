@@ -46,7 +46,7 @@ for (const atlasBorder of [false, true])
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: 'Modelo Plano vazado', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir Plano vazado', exact: true }).click()
     await page.getByRole('button', { name: COPY.scene.select('Plano'), exact: true }).click()
     await page.getByRole('button', { name: COPY.scene.showGrid, exact: true }).click()
     const canvas = page.locator(

@@ -1,0 +1,171 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-19",
+  "title": "Ler com calma e conferir",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Pressa, frete e senha\n\nComparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a19-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que a pergunta pede?\n\nPerceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a19-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Com a avó, Debinha olhou o frete antes de correr atrás do anúncio. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em Frete e depois em Total. Compare as duas lojas.",
+                "hints": [
+                  "Veja o que a entrega acrescentou.",
+                  "Desconfie de quem exige segredo e pressa."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 37,
+                  "depois": "Uma mensagem pede a senha de Debinha para dar desconto. O que fazer?",
+                  "leituras": [
+                    "A mesma mochila em duas lojas. Preços em reais. Com tudo junto, qual loja custa menos? A ou B.",
+                    "Uma mensagem pede a senha para dar desconto. O que fazer? Parar e chamar um adulto de confiança ou enviar a senha?"
+                  ],
+                  "figura": "mochilaVila",
+                  "consulta": "A mesma mochila em duas lojas. Preços em reais.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Preço", "Frete", "Total"],
+                    "cenaFinal": {
+                      "consulta": "Uma mensagem pede a senha em troca de desconto. O que fazer?",
+                      "figura": "mensagemDesconto"
+                    },
+                    "linhas": [["Loja A", "40", "+ 15", "55"], ["Loja B", "50", "+ 0", "50"]],
+                    "pergunta": "Com tudo junto, qual loja custa menos?",
+                    "opcoes": ["A", "B"],
+                    "narracao": [
+                      "A mesma mochila em duas lojas. Preços em reais. Preço. Loja A, 40. Loja B, 50.",
+                      "Frete. Loja A, mais 15. Loja B, mais 0.",
+                      "Total. Loja A, 55. Loja B, 50. Com tudo junto, qual loja custa menos? A ou B."
+                    ]
+                  },
+                  "respostas": ["Parar e chamar um adulto de confiança", "Enviar a senha"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 37,
+                  "inicio": [1],
+                  "fim": 0,
+                  "ajuste": "Quarenta é só o anúncio. Na última coluna já entrou a entrega.",
+                  "tente": "Não envie dados nem clique em links da mensagem. Pense em quem pode ajudar.",
+                  "explanation": "B custa cinco reais a menos. Mesmo com desconto, não compartilhe senhas. Pare e peça ajuda a um adulto de confiança."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dedé achou a palavra que decide antes de contar. Toque numa ficha para mudar de lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em cada ficha que saiu para pagar o lanche. Depois toque em Conferir.",
+                "hints": [
+                  "Passe para o outro lado só o que saiu.",
+                  "Leia o nome de cada lado antes de responder."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 38,
+                  "depois": "Agora a pergunta mudou. Quantas ficaram?",
+                  "leituras": [
+                    "Dedé tinha 8 fichas. Passe 3 para o lado Saíram. De um lado, Ficaram. Do outro, Saíram.",
+                    "Olhe o lado Ficaram. Quantas fichas ficaram? Três, cinco ou oito?"
+                  ],
+                  "figura": "bread",
+                  "consulta": "Dedé tinha 8 fichas. Passe 3 para o lado Saíram.",
+                  "painel": {
+                    "tipo": "moedas",
+                    "total": 8,
+                    "lados": ["Ficaram", "Saíram"],
+                    "contagemFinal": {
+                      "consulta": "Agora olhe o lado Ficaram. Quantas fichas ficaram?",
+                      "lado": 0
+                    }
+                  },
+                  "respostas": ["3", "5", "8"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 38,
+                  "inicio": [3],
+                  "fim": 1,
+                  "ajuste": "Oito é o começo. Passe só as que saíram.",
+                  "tente": "Você encontrou a saída. Agora olhe o grupo que ficou.",
+                  "explanation": "Saíram três e ficaram cinco. Juntando os grupos, voltamos às oito do começo. Conferir a pergunta muda a resposta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Pressa, frete e senha",
+      "objective": "Comparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que a pergunta pede?",
+      "objective": "Perceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pare diante de uma pressão e confira exatamente o que foi perguntado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

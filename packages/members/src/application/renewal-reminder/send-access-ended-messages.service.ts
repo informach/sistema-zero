@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { Logger } from '@sistemazero/core/logging'
 import { ADULT_MURAL_FULL_REF, MURAL_FULL_REF } from '../../domain/entitlement/mural-visitor'
+import { FAMILIA_PLANS_PATH, familiaLink } from '../../domain/familia-links'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type { MessagingGateway } from '../../domain/ports/messaging-gateway.port'
 import {
@@ -8,6 +9,7 @@ import {
   type AccessEndedMessagesRepository,
   BONUS_DAYS_KIND,
   type BonusDaysEntitlement,
+  type EndedCodePlanEntitlement,
   type EndedSubscriptionEntitlement,
   expiresOnKey,
   type GiftLifecycleEntitlement,
@@ -22,7 +24,7 @@ export interface AccessEndedMessagesOptions {
   batchLimit?: number
   /** Base do app Kids (o responsável entra para a criança continuar). Sem ela, a continuidade. */
   kidsAppUrl?: string
-  /** Base do app adulto (`/cursos`). Sem ela, a continuidade adulta. */
+  /** Base do app adulto (`/aprender`). Sem ela, a continuidade adulta. */
   adultAppUrl?: string
 }
 
@@ -59,6 +61,23 @@ export function accessEndedLink(
   url.searchParams.set('utm_campaign', campaign)
   if (content) url.searchParams.set('utm_content', content)
   return url.toString()
+}
+
+/** O endereço antigo da tela Planos do Kids (lote 15), que hoje redireciona ao Família. */
+export const KIDS_PLANS_PATH = '/pais/conta/planos'
+
+/**
+ * Onde a família vê, troca e renova o plano: Conta › Compras do Família. Sem a URL do Família, o
+ * endereço antigo do Kids pelo login do responsável (que redireciona ao mesmo lugar).
+ */
+export function familyPlansLink(
+  familiaUrl: string | undefined,
+  kidsUrl: string | undefined,
+): string {
+  return familiaLink(familiaUrl, FAMILIA_PLANS_PATH, {
+    kidsUrl,
+    path: `/login/responsavel?next=${encodeURIComponent(KIDS_PLANS_PATH)}`,
+  })
 }
 
 /** `dd/mm/aaaa` no calendário de São Paulo (igual aos avisos do Desafio). */
@@ -161,6 +180,14 @@ export class SendAccessEndedMessagesService {
     ))
       this.count(totals, await this.sendSubscriptionEnded(group))
 
+    // Fim do plano pelo código (lote 15): a mensal que encerrou ou os 6 meses que venceram.
+    const codePlans = await this.repository.listEndedCodePlans(now, windowMs, limit)
+    for (const group of groupBy(
+      codePlans,
+      (row) => `${row.userId}|${row.groupId}|${row.messageKind}`,
+    ))
+      this.count(totals, await this.sendCodePlanEnded(group))
+
     if (totals.sent > 0 || totals.failed > 0)
       this.logger.info('access_ended_messages.cycle', totals)
     return totals
@@ -214,17 +241,23 @@ export class SendAccessEndedMessagesService {
 
   /**
    * `gift-bonus-days` (Kids, ao responsável) ou `gift-bonus-days-adult`: "você ganhou mais N dias".
-   * `data` é o fim REAL; o link leva ao app (Kids: entrada do responsável; adulto: `/cursos`).
+   * `data` é o fim REAL; o link leva ao app (Kids: entrada do responsável; adulto: `/aprender`).
    */
   private async sendBonusDays(group: BonusDaysEntitlement[]) {
     const first = group[0]
     if (!first || first.extraDays < 1) return 'skipped' as const
     const adult = first.audience === 'adult'
     const templateKey = adult ? 'gift-bonus-days-adult' : 'gift-bonus-days'
-    const appBase = (adult ? this.opts.adultAppUrl : this.opts.kidsAppUrl)?.replace(/\/+$/, '')
-    const link = appBase
-      ? `${appBase}${adult ? '/cursos' : '/login/responsavel'}`
-      : accessEndedLink(this.opts.funnelUrl, adult ? 'adult' : 'kids', 'fim-do-presente')
+    const link = adult
+      ? this.opts.adultAppUrl
+        ? `${this.opts.adultAppUrl.replace(/\/+$/, '')}/aprender`
+        : accessEndedLink(this.opts.funnelUrl, 'adult', 'fim-do-presente')
+      : this.opts.adultAppUrl || this.opts.kidsAppUrl
+        ? familiaLink(this.opts.adultAppUrl, '/minha-familia', {
+            kidsUrl: this.opts.kidsAppUrl,
+            path: '/login/responsavel',
+          })
+        : accessEndedLink(this.opts.funnelUrl, 'kids', 'fim-do-presente')
     const curso = first.courseTitle ?? UNKNOWN_GIFT_COURSE
     const dias = first.extraDays === 1 ? '1 dia' : `${first.extraDays} dias`
     return this.deliver({
@@ -260,6 +293,37 @@ export class SendAccessEndedMessagesService {
         kind: 'subscription_ended' as const,
       })),
       logContext: { entitlementId: first.id, messageKind: 'subscription_ended' },
+    })
+  }
+
+  /**
+   * `code-plan-ended` (lote 15), ao responsável: um e-mail por conta + origem (a assinatura da
+   * mensal ou o pagamento dos 6 meses), com o link da tela Planos do Kids. Sem a URL do app Kids
+   * não há para onde levar: o grupo espera o próximo ciclo (nada é marcado).
+   */
+  private async sendCodePlanEnded(group: EndedCodePlanEntitlement[]) {
+    const first = group[0]
+    if (!first) return 'skipped' as const
+    if (!this.opts.kidsAppUrl && !this.opts.adultAppUrl) {
+      this.logger.warn('access_ended_messages.kids_url_missing', {
+        entitlementId: first.id,
+        messageKind: first.messageKind,
+      })
+      return 'skipped' as const
+    }
+    const link = familyPlansLink(this.opts.adultAppUrl, this.opts.kidsAppUrl)
+    return this.deliver({
+      userId: first.userId,
+      templateKey: 'code-plan-ended',
+      fallbackName: 'Responsável',
+      variables: (nome) => ({ nome, link }),
+      idempotency: [first.userId, first.groupId, expiresOnKey(first.endedAt), first.messageKind],
+      marks: group.map((row) => ({
+        id: row.id,
+        expiresOn: expiresOnKey(row.endedAt),
+        kind: row.messageKind,
+      })),
+      logContext: { entitlementId: first.id, messageKind: first.messageKind },
     })
   }
 

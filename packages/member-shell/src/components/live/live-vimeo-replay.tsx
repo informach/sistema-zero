@@ -1,9 +1,10 @@
 'use client'
-import { Button } from '@sistemazero/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { readReplayProgress, writeReplayProgress } from '../../lib/live/replay-progress'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import type { LessonVideoControls } from '../lesson-player-context'
 import { VimeoPlayer } from '../vimeo-player'
+import { DeNovo } from './de-novo'
 
 interface ReplayProps {
   sessionId: string
@@ -11,6 +12,7 @@ interface ReplayProps {
   vimeoId: string
   vimeoHash?: string | null
   watermark: string | null
+  onTempo?: (seconds: number) => void
   onControls(value: LessonVideoControls | null): void
 }
 
@@ -32,12 +34,15 @@ function ReplayAttempt({
   vimeoHash,
   watermark,
   onControls,
+  onTempo,
   onRetry,
 }: ReplayProps & { onRetry(): void }) {
   const [initial, setInitial] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
   const position = useRef<number | null>(null)
   const dirty = useRef(false)
+  const tempo = useRef(onTempo)
+  tempo.current = onTempo
   const flush = useCallback(
     (seconds?: number) => {
       if (seconds !== undefined) {
@@ -62,6 +67,7 @@ function ReplayAttempt({
       .then((value) => {
         if (controller.signal.aborted) return
         position.current = value.positionSeconds
+        tempo.current?.(value.positionSeconds)
         setInitial(value.positionSeconds)
         setError(null)
       })
@@ -86,11 +92,8 @@ function ReplayAttempt({
   return (
     <div>
       {initial === null ? (
-        <div
-          role="status"
-          className="grid aspect-video place-items-center rounded-xl bg-black p-6 text-white"
-        >
-          Preparando a gravação…
+        <div className="grid aspect-video place-items-center rounded-xl border border-border bg-card p-6">
+          <EsperaDaFaixa ferramenta="oficina" lugar="linha" frase="Preparando a gravação" />
         </div>
       ) : (
         <VimeoPlayer
@@ -100,6 +103,7 @@ function ReplayAttempt({
           initialPositionSeconds={initial}
           onControls={onControls}
           onProgress={(seconds) => {
+            onTempo?.(seconds)
             position.current = seconds
             dirty.current = true
           }}
@@ -109,11 +113,7 @@ function ReplayAttempt({
       {error ? (
         <p role="alert" className="mt-2 text-sm">
           {error}
-          {initial === null ? (
-            <Button variant="outline" onClick={onRetry}>
-              Tentar novamente
-            </Button>
-          ) : null}
+          {initial === null ? <DeNovo className="mt-2" onClick={onRetry} /> : null}
         </p>
       ) : null}
     </div>

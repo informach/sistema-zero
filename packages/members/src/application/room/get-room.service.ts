@@ -22,7 +22,7 @@ import type { MoradaHouseService } from './morada-house.service'
 export class GetRoomService {
   constructor(
     private readonly room: RoomRepository,
-    private readonly coins: GamificationRepository,
+    private readonly coins: Pick<GamificationRepository, 'getBalance'>,
     private readonly morada?: Pick<MoradaHouseService, 'read'>,
   ) {}
 

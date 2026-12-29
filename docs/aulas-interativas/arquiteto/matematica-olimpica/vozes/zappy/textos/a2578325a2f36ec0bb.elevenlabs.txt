@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma bola é jogada para cima. Depois de t segundos, a altura é 20t menos 5t ao quadrado, em metros. Qual é a altura aos 3 segundos?

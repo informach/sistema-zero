@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { stagingJourney } from '../release/kids-journey-bootstrap.mjs'
+import { stagingJourney } from '../release/kids-journey-targets.mjs'
 import {
   ARQUIPELAGO_SERVICE_ID,
   classifyArquipelagoInventory,

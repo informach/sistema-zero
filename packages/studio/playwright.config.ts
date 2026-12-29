@@ -16,6 +16,7 @@ const reuseExistingServer = process.env.PW_REUSE_SERVER === '1'
 const outputDir = process.env.PLAYWRIGHT_OUTPUT_DIR ?? './.cache/playwright-results'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   outputDir,
   fullyParallel: true,
@@ -39,6 +40,17 @@ export default defineConfig({
         /engine-regions\.spec\.ts/,
         // A medida dos mundos grandes só vale numa placa de vídeo de verdade (`playwright.gpu.config.ts`).
         /grande-gpu\.spec\.ts/,
+        // A sala online precisa do BFF, da borda e do serviço de salas do ensaio (job próprio:
+        // `playwright.multiplayer-online.config.ts`); as telas da criança, também o Auth e o app
+        // Kids (`playwright.multiplayer-online-kids.config.ts`); a sala da turma, também o Members das
+        // aulas e o armazenamento S3 (`playwright.multiplayer-online-school.config.ts`); turnos e ação
+        // dos cinco motores, `playwright.multiplayer-online-modes.config.ts`.
+        /multiplayer-editor-online(?:-kids|-school|-modes)?\.spec\.ts/,
+        // A ponte da sala online (MP-21), na mesma pilha do ensaio online.
+        /multiplayer-online-bridge\.spec\.ts/,
+        // MP-57: os aparelhos com toque e as redes emuladas, na mesma pilha das telas da criança
+        // (`playwright.multiplayer-online-dispositivos.config.ts`).
+        /multiplayer-online-dispositivos\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Chrome'],
@@ -69,6 +81,17 @@ export default defineConfig({
         /student-tests\.spec\.ts/,
         /student-tests-hostile\.spec\.ts/,
         /pro-light-runtime\.spec\.ts/,
+        /cena-viva-expansion\.spec\.ts/,
+        /canvas-pixels\.spec\.ts/,
+        /multiplayer-simulator\.spec\.ts/,
+        /multiplayer-bridge\.spec\.ts/,
+        /multiplayer-adapter-game2d\.spec\.ts/,
+        /multiplayer-editor-four\.spec\.ts/,
+        /multiplayer-editor-lab\.spec\.ts/,
+        // MP-50: o laboratório de quatro telas com um projeto do modo Profissional.
+        /multiplayer-editor-lab-pro\.spec\.ts/,
+        // MP-50: a cópia exportada com Multiplayer numa origem de outra pessoa.
+        /export-multiplayer\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Firefox'],
@@ -76,7 +99,15 @@ export default defineConfig({
         // outro site no MESMO processo da página); o Firefox de mesa usa 1 (isolar todo site).
         // Sem devolver o 1, o ensaio media o navegador de teste e não o das famílias: foi assim
         // que a casca pareceu exigir COEP no host (docs/qa/2026-11-20-studio-firefox-site-isolation.md).
-        launchOptions: { firefoxUserPrefs: { 'fission.webContentIsolationStrategy': 1 } },
+        // O Firefox de mesa das famílias tem WebGL pela placa de vídeo; o runner do CI não tem
+        // placa e o Firefox sem tela recusa o WebGL por software, salvo com `webgl.force-enabled`.
+        // Sem ele, o Jogo 3D do laboratório não criava a cena só no ensaio (Etapa 3.2, 07/12/2026).
+        launchOptions: {
+          firefoxUserPrefs: {
+            'fission.webContentIsolationStrategy': 1,
+            'webgl.force-enabled': true,
+          },
+        },
       },
     },
     {
@@ -97,12 +128,24 @@ export default defineConfig({
         /student-tests\.spec\.ts/,
         /student-tests-hostile\.spec\.ts/,
         /pro-light-runtime\.spec\.ts/,
+        /cena-viva-expansion\.spec\.ts/,
+        /canvas-pixels\.spec\.ts/,
+        /multiplayer-simulator\.spec\.ts/,
+        /multiplayer-bridge\.spec\.ts/,
+        /multiplayer-adapter-game2d\.spec\.ts/,
+        /multiplayer-editor-four\.spec\.ts/,
+        /multiplayer-editor-lab\.spec\.ts/,
+        // MP-50: o laboratório de quatro telas com um projeto do modo Profissional.
+        /multiplayer-editor-lab-pro\.spec\.ts/,
+        // MP-50: a cópia exportada com Multiplayer numa origem de outra pessoa.
+        /export-multiplayer\.spec\.ts/,
       ],
       use: { ...devices['Desktop Safari'] },
     },
   ],
   webServer: {
-    command: 'bun run serve:e2e',
+    command:
+      process.env.E2E_PREBUILT === '1' ? 'bun run serve:e2e --preview-only' : 'bun run serve:e2e',
     env: { E2E_PORT: String(e2ePort) },
     url: baseURL,
     reuseExistingServer,

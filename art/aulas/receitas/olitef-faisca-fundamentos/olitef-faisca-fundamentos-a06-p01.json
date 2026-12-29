@@ -1,0 +1,1043 @@
+{
+  "versao": 1,
+  "cenario": "faisca-loja",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 960,
+      "y": 96,
+      "escala": 1.31
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 390,
+      "y": 159,
+      "escala": 1.29
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1526,
+      "y": 117,
+      "escala": 1.29
+    },
+    {
+      "id": "zappy",
+      "x": 1451,
+      "y": 211,
+      "escala": 1.04,
+      "de": "E aí Zappy",
+      "ate": "Não dá"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Olha a nossa barraca de limonada!",
+      "tomada": "fala-dede-financas-6-1"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.7,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Olha a nossa",
+          "offset": 0.26,
+          "vez": 1
+        },
+        "efeito": "vidro",
+        "volume": 0.102
+      },
+      {
+        "em": "Uma duas",
+        "efeito": "madeira",
+        "volume": 0.135
+      },
+      {
+        "em": "duas três",
+        "efeito": "madeira",
+        "volume": 0.135
+      },
+      {
+        "em": "três quatro",
+        "efeito": "madeira",
+        "volume": 0.135
+      },
+      {
+        "em": "quatro cinco",
+        "efeito": "madeira",
+        "volume": 0.135
+      },
+      {
+        "em": "cinco fichas",
+        "efeito": "madeira",
+        "volume": 0.135
+      },
+      {
+        "em": {
+          "fala": "De um lado",
+          "offset": 0.54,
+          "vez": 1
+        },
+        "efeito": "passarinho",
+        "volume": 0.1
+      },
+      {
+        "em": "e mais uma",
+        "efeito": "sinal",
+        "volume": 0.105
+      },
+      {
+        "em": "chove",
+        "efeito": "chuva",
+        "volume": 0.18
+      },
+      {
+        "em": "Tira uma",
+        "efeito": "tecido",
+        "volume": 0.13
+      },
+      {
+        "em": {
+          "fala": "A da chuva",
+          "offset": 0.22,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "A do sol",
+          "offset": 0.22,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.11
+      }
+    ]
+  },
+  "pecas": [
+    {
+      "id": "rua",
+      "arte": "faisca-fin-dia",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Olha a nossa",
+      "ate": "Viu a estrela",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "barraca",
+      "arte": "faisca-fin-limonaria",
+      "x": 663,
+      "y": 211,
+      "escala": 1.48,
+      "de": "Olha a nossa",
+      "ate": "Viu a estrela",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "cartao",
+      "arte": "faisca-fin-estrela",
+      "x": 947,
+      "y": 261,
+      "escala": 1.36,
+      "de": "Viu a estrela",
+      "ate": "Na nossa brincadeira",
+      "frente": false,
+      "entrada": "crescer"
+    },
+    {
+      "id": "mini",
+      "arte": "faisca-fin-limonaria",
+      "x": 1124,
+      "y": 613,
+      "escala": 0.51,
+      "de": "Esse cartão mostra",
+      "ate": "Na nossa brincadeira",
+      "frente": false
+    },
+    {
+      "id": "referencia",
+      "arte": "faisca-fin-estrela",
+      "x": 724,
+      "y": 184,
+      "escala": 1.18,
+      "de": "Na nossa brincadeira",
+      "ate": "E amanhã",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "cnt0",
+      "arte": "faisca-ficha",
+      "x": 510,
+      "y": 569,
+      "escala": 0.9,
+      "de": "Uma duas",
+      "ate": "E amanhã",
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "cnt1",
+      "arte": "faisca-ficha",
+      "x": 690,
+      "y": 569,
+      "escala": 0.9,
+      "de": "duas três",
+      "ate": "E amanhã",
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "cnt2",
+      "arte": "faisca-ficha",
+      "x": 870,
+      "y": 569,
+      "escala": 0.9,
+      "de": "três quatro",
+      "ate": "E amanhã",
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "cnt3",
+      "arte": "faisca-ficha",
+      "x": 1050,
+      "y": 569,
+      "escala": 0.9,
+      "de": "quatro cinco",
+      "ate": "E amanhã",
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "cnt4",
+      "arte": "faisca-ficha",
+      "x": 1230,
+      "y": 569,
+      "escala": 0.9,
+      "de": "cinco fichas",
+      "ate": "E amanhã",
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "basefundo0",
+      "arte": "faisca-fin-painel-sol",
+      "x": 116,
+      "y": 400,
+      "escala": 1,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basefundo1",
+      "arte": "faisca-fin-amarelo",
+      "x": 1014,
+      "y": 400,
+      "escala": 1,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basea",
+      "arte": "faisca-fin-saldo",
+      "x": 490,
+      "y": 99,
+      "escala": 1,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basecartao",
+      "arte": "faisca-fin-estrela",
+      "x": 542,
+      "y": 138,
+      "escala": 0.69,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basehoje0",
+      "arte": "faisca-ficha",
+      "x": 822.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basehoje1",
+      "arte": "faisca-ficha",
+      "x": 934.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basehoje2",
+      "arte": "faisca-ficha",
+      "x": 1046.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basehoje3",
+      "arte": "faisca-ficha",
+      "x": 1158.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basehoje4",
+      "arte": "faisca-ficha",
+      "x": 1270.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "E amanhã",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basetempo0",
+      "arte": "faisca-fin-solzinho",
+      "x": 379,
+      "y": 441,
+      "escala": 0.83,
+      "de": "De um lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo00",
+      "arte": "faisca-ficha",
+      "x": 175.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "De um lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo01",
+      "arte": "faisca-ficha",
+      "x": 287.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "De um lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo02",
+      "arte": "faisca-ficha",
+      "x": 399.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "De um lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo03",
+      "arte": "faisca-ficha",
+      "x": 511.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "De um lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo04",
+      "arte": "faisca-ficha",
+      "x": 623.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "De um lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "baseentra",
+      "arte": "faisca-ficha",
+      "x": 735,
+      "y": 697,
+      "escala": 0.56,
+      "de": "e mais uma",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "basetempo1",
+      "arte": "faisca-fin-chuvinha",
+      "x": 1277,
+      "y": 441,
+      "escala": 0.83,
+      "de": "Do outro lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo10",
+      "arte": "faisca-ficha",
+      "x": 1185.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Do outro lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo11",
+      "arte": "faisca-ficha",
+      "x": 1297.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Do outro lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo12",
+      "arte": "faisca-ficha",
+      "x": 1409.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Do outro lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basegrupo13",
+      "arte": "faisca-ficha",
+      "x": 1521.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Do outro lado",
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "basesai",
+      "arte": "faisca-ficha",
+      "x": 1633,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Do outro lado",
+      "ate": {
+        "fala": "Tira uma",
+        "offset": 0.88,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "Tira uma",
+          "x": 1695,
+          "y": 563,
+          "duracao": 0.63,
+          "arco": 38
+        }
+      ]
+    },
+    {
+      "id": "ainda",
+      "arte": "faisca-fin-duvida",
+      "x": 1315,
+      "y": 545,
+      "escala": 0.95,
+      "de": "E amanhã",
+      "ate": "Do outro lado",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "adivinha",
+      "arte": "faisca-fin-duvida",
+      "x": 417,
+      "y": 545,
+      "escala": 0.95,
+      "de": "E amanhã",
+      "ate": "De um lado",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "venda0",
+      "arte": "faisca-fin-limonada",
+      "x": 184,
+      "y": 471,
+      "escala": 0.52,
+      "de": {
+        "fala": "Muita gente",
+        "offset": 0.0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Nesse caminho o cartão",
+        "offset": 0.58,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "venda1",
+      "arte": "faisca-fin-limonada",
+      "x": 243,
+      "y": 471,
+      "escala": 0.52,
+      "de": {
+        "fala": "Muita gente",
+        "offset": 0.36,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Nesse caminho o cartão",
+        "offset": 0.58,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "venda2",
+      "arte": "faisca-fin-limonada",
+      "x": 302,
+      "y": 471,
+      "escala": 0.52,
+      "de": {
+        "fala": "Muita gente",
+        "offset": 0.72,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Nesse caminho o cartão",
+        "offset": 0.58,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "umcopo",
+      "arte": "faisca-fin-limonada",
+      "x": 1122,
+      "y": 471,
+      "escala": 0.52,
+      "de": "Pouca gente",
+      "ate": {
+        "fala": "Nesse caminho o cartão",
+        "offset": 0.58,
+        "vez": 2
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "silenciosa": true
+    },
+    {
+      "id": "quatro",
+      "arte": "faisca-fin-marca",
+      "x": 1014,
+      "y": 400,
+      "escala": 1,
+      "de": {
+        "fala": "A da chuva",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "ate": "Agora aponte",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "seis",
+      "arte": "faisca-fin-marca",
+      "x": 116,
+      "y": 400,
+      "escala": 1,
+      "de": {
+        "fala": "A do sol",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "ate": "E aí Zappy",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "talvez",
+      "arte": "faisca-fin-duvida",
+      "x": 807,
+      "y": 304,
+      "escala": 1.37,
+      "de": "E aí Zappy",
+      "ate": "Não dá",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "volta",
+      "arte": "faisca-fin-estrela",
+      "x": 949,
+      "y": 192,
+      "escala": 1.14,
+      "de": "Não dá",
+      "frente": false
+    },
+    {
+      "id": "fim0",
+      "arte": "faisca-ficha",
+      "x": 904.0,
+      "y": 568,
+      "escala": 0.55,
+      "de": "Não dá",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "fim1",
+      "arte": "faisca-ficha",
+      "x": 1014.0,
+      "y": 568,
+      "escala": 0.55,
+      "de": "Não dá",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "fim2",
+      "arte": "faisca-ficha",
+      "x": 1124.0,
+      "y": 568,
+      "escala": 0.55,
+      "de": "Não dá",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "fim3",
+      "arte": "faisca-ficha",
+      "x": 1234.0,
+      "y": 568,
+      "escala": 0.55,
+      "de": "Não dá",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "fim4",
+      "arte": "faisca-ficha",
+      "x": 1344.0,
+      "y": 568,
+      "escala": 0.55,
+      "de": "Não dá",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "duvida",
+      "arte": "faisca-fin-duvida",
+      "x": 1398,
+      "y": 176,
+      "escala": 0.75,
+      "de": "Só amanhã",
+      "frente": false
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.33,
+      "pose": "aceno",
+      "segundos": 1.48
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Olha a nossa",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.61
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O Dedé e a Debinha",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "segundos": 1.3,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Viu a estrela",
+        "offset": 0.47,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E aí Zappy",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 2.2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Não dá",
+        "offset": 0.52,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 2.12
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 2.18,
+      "centroX": 960,
+      "centroY": 312,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Olha a nossa"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 1.27,
+      "centroX": 1130,
+      "centroY": 475,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha a nossa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -84,
+          "dy": -5,
+          "escala": 1
+        }
+      ],
+      "ate": "O Dedé e a Debinha"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "barraca",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O Dedé e a Debinha",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Viu a estrela"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 1.19,
+      "centroX": 940,
+      "centroY": 463,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Viu a estrela",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 245,
+          "dy": -43,
+          "escala": 1
+        }
+      ],
+      "ate": "Na nossa brincadeira"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "referencia",
+      "zoom": 1.22,
+      "centroX": 960,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na nossa brincadeira",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "E amanhã"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "basea",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E amanhã",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "De um lado"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "basetempo0",
+      "zoom": 1.035,
+      "centroX": 945,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "De um lado",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Do outro lado"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "basetempo1",
+      "zoom": 1.035,
+      "centroX": 975,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Do outro lado",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Olhe as duas"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "basea",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olhe as duas",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "E aí Zappy"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "zoom": 1.105,
+      "centroX": 960,
+      "centroY": 503,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E aí Zappy",
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -460,
+          "dy": 56,
+          "escala": 1
+        }
+      ],
+      "ate": "Não dá"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.235,
+      "centroX": 970,
+      "centroY": 444,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Não dá",
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -385,
+          "dy": 21,
+          "escala": 1
+        }
+      ]
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Relacionar o cartão à barraca de limonada",
+      "ilustracao": "barraca"
+    },
+    {
+      "acao": "Comparar os dois valores possíveis",
+      "ilustracao": "basea"
+    }
+  ]
+}

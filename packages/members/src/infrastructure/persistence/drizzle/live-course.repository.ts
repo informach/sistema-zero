@@ -1,4 +1,8 @@
-import { type CourseModality, courseModalityOf } from '@sistemazero/core/course/modality'
+import {
+  type CourseModality,
+  cohortCourseSource,
+  courseModalityOf,
+} from '@sistemazero/core/course/modality'
 import type { LiveStudioConfig } from '@sistemazero/core/live'
 import { and, asc, eq, inArray, ne } from 'drizzle-orm'
 import type {
@@ -83,7 +87,10 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       coverImageUrl: row.coverImageUrl,
       status: row.status,
       modality: courseModality(row),
+      cohortSource: cohortCourseSource({ modality: courseModality(row), metadata: row.metadata }),
       lessons: lessonsByCourse.get(row.id) ?? [],
+      ageBand: row.ageBand ?? null,
+      allAges: row.allAges,
     }))
   }
 
@@ -105,19 +112,30 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
         ),
       )
       .orderBy(asc(courses.title), asc(courses.id))
-    // A modalidade é filtrada aqui (e não no SQL) enquanto a coluna pode não existir.
-    return this.records(rows.filter((row) => courseModality(row) === 'live'))
+    // A origem da turma é filtrada aqui (e não no SQL): a modalidade enquanto a coluna pode não
+    // existir, e a marcação do gravado mora no jsonb.
+    return this.records(
+      rows.filter(
+        (row) =>
+          cohortCourseSource({ modality: courseModality(row), metadata: row.metadata }) !== null,
+      ),
+    )
   }
 
   async lessonSections(lessonId: string): Promise<LiveLessonSections | null> {
     const [lesson] = await this.db
-      .select({ id: lessons.id, courseId: lessons.courseId, published: lessons.isPublished })
+      .select({
+        id: lessons.id,
+        courseId: lessons.courseId,
+        published: lessons.isPublished,
+        title: lessons.title,
+      })
       .from(lessons)
       .where(eq(lessons.id, lessonId))
       .limit(1)
     if (!lesson) return null
     const [structure] = await this.db
-      .select({ sections: lessonStructures.sections })
+      .select({ sections: lessonStructures.sections, revision: lessonStructures.revision })
       .from(lessonStructures)
       .where(eq(lessonStructures.lessonId, lessonId))
     return {
@@ -127,11 +145,13 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       // Sem estrutura gravada, a aula publicada tem UMA parte, com o id da aula
       // (`defaultLessonSection`, a mesma régua do player).
       sectionIds: structure?.sections.map((section) => section.id) ?? [lesson.id],
+      structureRevision: structure?.revision ?? null,
+      sectionTitles: structure?.sections.map((section) => section.title) ?? [lesson.title],
     }
   }
 
-  async studioBlock(lessonId: string, blockId: string): Promise<LiveStudioBlockRecord | null> {
-    const [row] = await this.db
+  private studioBlockRows(lessonId: string, blockId?: string) {
+    return this.db
       .select({
         blockId: lessonBlocks.id,
         lessonId: lessonBlocks.lessonId,
@@ -142,8 +162,18 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       })
       .from(lessonBlocks)
       .innerJoin(lessons, eq(lessons.id, lessonBlocks.lessonId))
-      .where(and(eq(lessonBlocks.id, blockId), eq(lessonBlocks.lessonId, lessonId)))
-      .limit(1)
+      .where(
+        and(
+          eq(lessonBlocks.lessonId, lessonId),
+          ...(blockId ? [eq(lessonBlocks.id, blockId)] : [eq(lessonBlocks.kind, 'studio')]),
+        ),
+      )
+      .orderBy(asc(lessonBlocks.sortOrder), asc(lessonBlocks.id))
+  }
+
+  private studioRecord(
+    row: Awaited<ReturnType<DrizzleLiveCourseRepository['studioBlockRows']>>[number] | undefined,
+  ): LiveStudioBlockRecord | null {
     if (row?.kind !== 'studio' || !row.published || row.content.kind !== 'studio') return null
     const content = row.content as unknown as Record<string, unknown>
     const chain = typeof content.chain === 'string' ? content.chain.trim() : ''
@@ -155,5 +185,17 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       initialProject: row.content.initialProject,
       studio: studioConfig(content),
     }
+  }
+
+  async studioBlock(lessonId: string, blockId: string): Promise<LiveStudioBlockRecord | null> {
+    const [row] = await this.studioBlockRows(lessonId, blockId).limit(1)
+    return this.studioRecord(row)
+  }
+
+  async studioBlocks(lessonId: string): Promise<LiveStudioBlockRecord[]> {
+    const rows = await this.studioBlockRows(lessonId).limit(50)
+    return rows
+      .map((row) => this.studioRecord(row))
+      .filter((item): item is LiveStudioBlockRecord => item !== null)
   }
 }

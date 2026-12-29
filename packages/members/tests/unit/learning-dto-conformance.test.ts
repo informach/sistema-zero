@@ -207,6 +207,38 @@ const validos: Array<[string, InteractiveBlock]> = [
   ],
   ['html', { ...base, activity: { type: 'html', html: '<p>oi</p>' } }],
   [
+    // O jogo da Faísca dentro da aula (seção "Faça você" do curso de matemática): a borda só
+    // garante a forma dos momentos; quem confere a rodada inteira é o domínio.
+    'jogo da Faísca com dois momentos',
+    {
+      ...base,
+      required: true,
+      activity: {
+        type: 'faisca-game',
+        momentos: [
+          {
+            key: 'como-no-video',
+            title: 'Como no vídeo',
+            rever: 'Chegaram dois.',
+            interaction: {
+              version: 1,
+              kind: 'faisca_game',
+              prompt: 'Quantos sapos vão ficar no barco?',
+              hints: ['Conte os sapos do barco.'],
+              config: {
+                mechanic: 'barquinho',
+                start: 3,
+                moves: [{ dir: 'in', count: 2 }],
+                options: [4, 5, 6],
+              },
+              solution: { mechanic: 'barquinho', answer: 5, explanation: 'Isso!' },
+            },
+          },
+        ],
+      },
+    },
+  ],
+  [
     // ⚠️ O TERCEIRO tempo do ciclo (15/09/2026): mexer, prever e ENUNCIAR a regra. Era recusado
     // pelo domínio enquanto a sessão da cena dividia a chave `answers.checkpoint` com a
     // alternativa escolhida; hoje a sessão mora em `sceneCheckpoint` e as duas convivem.

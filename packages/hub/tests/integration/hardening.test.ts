@@ -63,24 +63,32 @@ describe('endurecimento (achados do full review)', () => {
     const chB = await seedChannel(ctx, space.id)
     const user = randomUUID()
 
-    // Mute só no canal A.
-    await ctx.app.handle(
-      jsonRequest('POST', '/hub/admin/mutes', {
-        headers: adminHeaders(),
-        body: { userId: user, spaceId: space.id, channelId: chA.id },
-      }),
+    const mute = (body: Record<string, unknown>) =>
+      ctx.app.handle(jsonRequest('POST', '/hub/admin/mutes', { headers: adminHeaders(), body }))
+    // O alvo é o SUJEITO qualificado (conta adulta ou perfil); o corpo antigo, só com `userId`,
+    // é recusado e não silencia ninguém.
+    const legacy = await mute({ userId: user, spaceId: space.id, channelId: chA.id })
+    expect(legacy.status).toBe(400)
+    expect(((await legacy.json()) as { error: { code: string } }).error.code).toBe(
+      'VALIDATION_ERROR',
     )
-    expect((await postThread(ctx, chA.id, studentHeaders(user))).status).toBe(403)
+    expect(ctx.moderationRepo.mutesBans).toHaveLength(0)
+
+    // Mute só no canal A.
+    const subject = { kind: 'adult_account', accountId: user }
+    const scoped = await mute({ subject, spaceId: space.id, channelId: chA.id })
+    expect(scoped.status).toBe(200)
+    expect(await scoped.json()).toMatchObject({ kind: 'mute', userId: user, channelId: chA.id })
+    const mutedInA = await postThread(ctx, chA.id, studentHeaders(user))
+    expect(mutedInA.status).toBe(403)
+    expect(((await mutedInA.json()) as { error: { code: string } }).error.code).toBe('USER_MUTED')
     expect((await postThread(ctx, chB.id, studentHeaders(user))).status).toBe(201)
 
     // Mute do servidor inteiro (channelId ausente) → bloqueia o canal B também.
-    await ctx.app.handle(
-      jsonRequest('POST', '/hub/admin/mutes', {
-        headers: adminHeaders(),
-        body: { userId: user, spaceId: space.id },
-      }),
-    )
-    expect((await postThread(ctx, chB.id, studentHeaders(user))).status).toBe(403)
+    expect((await mute({ subject, spaceId: space.id })).status).toBe(200)
+    const mutedInB = await postThread(ctx, chB.id, studentHeaders(user))
+    expect(mutedInB.status).toBe(403)
+    expect(((await mutedInB.json()) as { error: { code: string } }).error.code).toBe('USER_MUTED')
   })
 
   // #11 — re-silenciar o mesmo escopo NÃO duplica linhas.
@@ -89,12 +97,13 @@ describe('endurecimento (achados do full review)', () => {
     const space = await seedSpace(ctx)
     const user = randomUUID()
     for (let i = 0; i < 3; i++) {
-      await ctx.app.handle(
+      const res = await ctx.app.handle(
         jsonRequest('POST', '/hub/admin/mutes', {
           headers: adminHeaders(),
-          body: { userId: user, spaceId: space.id },
+          body: { subject: { kind: 'adult_account', accountId: user }, spaceId: space.id },
         }),
       )
+      expect(res.status).toBe(200)
     }
     const list = (await (
       await ctx.app.handle(

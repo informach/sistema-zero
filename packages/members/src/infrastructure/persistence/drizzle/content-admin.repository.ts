@@ -1,35 +1,43 @@
 import { randomUUID } from 'node:crypto'
 import { DEFAULT_WORKLOAD_HOURS } from '@sistemazero/core/course/certificate'
+import {
+  LIVE_COHORT_ELIGIBLE_KEY,
+  recordedCourseLiveCohortEligible,
+} from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
-import { KidsJourneyPolicySchema } from '@sistemazero/core/journey'
 import {
   isPdfAttachment,
   lessonStudioProjectExampleIssues,
   remapStudioExampleContent,
 } from '@sistemazero/core/learning'
+import {
+  preserveCoursePedagogicalClassifications,
+  withoutCoursePedagogicalClassifications,
+} from '@sistemazero/core/learning-difficulty'
 import { and, asc, count, eq, inArray, isNull, ne, or, type SQL, sql } from 'drizzle-orm'
 import { blockRevisionFingerprint } from '../../../domain/course/block-revision'
-import type {
-  Course,
-  Lesson,
-  LessonAttachment,
-  LessonBlock,
-  Module,
+import {
+  type Course,
+  type Lesson,
+  type LessonAttachment,
+  type LessonBlock,
+  type Module,
+  normalizeSituations,
 } from '../../../domain/course/course'
 import {
   CloneSameAudienceError,
+  CourseCohortSourceLockedError,
   CourseConflictError,
+  CourseEquivalenceInUseError,
   CourseModalityLockedError,
   DuplicateSlugError,
   InvalidContentCommandError,
-  JourneySlotConflictError,
-  NoShowcaseBlockError,
 } from '../../../domain/course/course.errors'
 import {
-  assertCreatorPlannedLessonsKept,
-  CreatorSeedMetadataSchema,
-  creatorSeedRequiredLessonIds,
-} from '../../../domain/course/creator-seed-metadata'
+  appSpecificDistribution,
+  type CourseDistributionChoice,
+  distributionFromChoice,
+} from '../../../domain/course/course-distribution'
 import { curriculumParkingPositions } from '../../../domain/course/curriculum-order'
 import {
   type LessonBlockContent,
@@ -55,11 +63,12 @@ import type { StudioAuthoringPolicy } from '../../../domain/studio/authoring-pol
 import type { StudioChainCandidate } from '../../../domain/studio/chain-environment'
 import { listArtSlotBlocks } from './art-slots.repository'
 import type { Database } from './db'
+import { withEditorialPublicationInTransaction } from './editorial-publication-transaction'
 import { lessonContentAvailable } from './lesson-availability'
 import { lockLessonStructure, syncLessonStructure } from './lesson-structure'
 import {
+  courseEquivalences,
   courses,
-  kidsJourneyPolicy,
   lessonAttachments,
   lessonBlocks,
   lessonCompletions,
@@ -93,7 +102,10 @@ const toCourse = (r: CourseRow): Course => ({
   title: r.title,
   subtitle: r.subtitle,
   description: r.description,
+  trailBadge: r.trailBadge,
   coverImageUrl: r.coverImageUrl,
+  presenterName: r.presenterName ?? null,
+  presenterPhotoUrl: r.presenterPhotoUrl ?? null,
   status: r.status,
   audience: r.audience,
   sequentialLock: r.sequentialLock,
@@ -103,9 +115,8 @@ const toCourse = (r: CourseRow): Course => ({
   learner: r.learner,
   level: r.level,
   track: r.track,
-  careerSlot: r.careerSlot,
-  journeyRole: r.journeyRole,
   metadata: r.metadata ?? null,
+  publishedAt: r.publishedAt ?? null,
   createdAt: r.createdAt,
   updatedAt: r.updatedAt,
 })
@@ -160,7 +171,6 @@ const SORT_ORDER_UNIQUE_CONSTRAINTS = new Set([
 ])
 
 const SLUG_UNIQUE_CONSTRAINTS = new Set(['courses_slug_uq', 'lessons_course_slug_uq'])
-const CAREER_SLOT_UNIQUE_CONSTRAINT = 'courses_career_slot_uq'
 
 // Deslocamento p/ "estacionar" linhas num intervalo negativo disjunto durante a
 // reordenação (ver os métodos `reorder*`). Maior que qualquer nº realista de
@@ -188,6 +198,9 @@ function buildCourseMetadata(fields: CourseFields): Record<string, unknown> | nu
   const metadata: Record<string, unknown> = {}
   if (fields.salesPageUrl) metadata.salesPageUrl = fields.salesPageUrl
   if (fields.salesOfferRef) metadata.salesOfferRef = fields.salesOfferRef
+  if (fields.deliverable?.trim()) metadata.deliverable = fields.deliverable.trim()
+  const situations = normalizeSituations(fields.situations)
+  if (situations.length > 0) metadata.situations = situations
   // ⚠️ TRIM antes de guardar (e não só p/ filtrar): um id com espaço sobreviveria aqui e
   // nunca casaria com o catálogo do studio — bloco que a criança ganhou e nunca aparece.
   // Espelha o `normalizeUnlockBlocks` do caminho de UPDATE.
@@ -195,16 +208,15 @@ function buildCourseMetadata(fields: CourseFields): Record<string, unknown> | nu
     .map((type) => type.trim())
     .filter((type) => type.length > 0)
   if (blocks.length > 0) metadata.studioUnlockBlocks = [...new Set(blocks)]
+  // Só o curso gravado leva "pode ser usado em turma ao vivo" (o ao vivo já é de turma).
+  if (fields.liveCohortEligible && (fields.modality ?? 'recorded') === 'recorded')
+    metadata[LIVE_COHORT_ELIGIBLE_KEY] = true
   return Object.keys(metadata).length > 0 ? metadata : null
 }
 
 function isSlugUniqueViolation(error: unknown): boolean {
   const constraint = uniqueViolationConstraint(error)
   return constraint === '' || (constraint !== null && SLUG_UNIQUE_CONSTRAINTS.has(constraint))
-}
-
-function isJourneySlotUniqueViolation(error: unknown): boolean {
-  return uniqueViolationConstraint(error) === CAREER_SLOT_UNIQUE_CONSTRAINT
 }
 
 function isSortOrderUniqueViolation(error: unknown): boolean {
@@ -244,14 +256,31 @@ export { quizGateFingerprint }
 type DatabaseTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type DatabaseExecutor = Database | DatabaseTransaction
 
-async function hasCreatorCurriculum(tx: DatabaseExecutor): Promise<boolean> {
-  const [row] = await tx
-    .select({ phase: kidsJourneyPolicy.phase, policy: kidsJourneyPolicy.policy })
-    .from(kidsJourneyPolicy)
-    .where(eq(kidsJourneyPolicy.id, 'kids'))
-  if (row?.phase !== 'published') return false
-  const policy = KidsJourneyPolicySchema.safeParse(row.policy)
-  return policy.success && Boolean(policy.data.curriculum)
+/**
+ * Jornada única (J6): o curso está preso à Jornada pelo mesmo critério da regra única do banco
+ * (`members.sync_course_distribution()`, 0250), que o devolveria à Jornada na publicação seguinte:
+ * citado na última revisão do currículo, canônico de uma equivalência provada ou gerado pelo seed
+ * (sem ser um clone). Lote FC2 (07/12/2026): o editor do currículo saiu, então a âncora é
+ * permanente e a recusa diz o caminho de hoje (faixas e trilhas decidem quem vê o curso).
+ */
+async function sharedJourneyAnchor(
+  tx: Pick<Database, 'execute'>,
+  courseId: string,
+  metadata: unknown,
+): Promise<boolean> {
+  const meta = metadata && typeof metadata === 'object' ? (metadata as Record<string, unknown>) : {}
+  if ('creatorSeed' in meta && !('clonedFrom' in meta)) return true
+  const [row] = await tx.execute<{ anchored: boolean }>(sql`
+    select exists (
+      select 1 from members.course_equivalences where canonical_course_id = ${courseId}
+    ) or exists (
+      select 1 from (
+        select curriculum from members.creator_journey_curriculum_revisions
+        order by version desc limit 1
+      ) latest, jsonb_path_query(latest.curriculum, '$.** ? (@.type() == "string")') v
+      where lower(v #>> '{}') = lower(${courseId})
+    ) as anchored`)
+  return row?.anchored === true
 }
 
 export class DrizzleContentAdminRepository implements ContentAdminRepository {
@@ -259,73 +288,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     private readonly db: DatabaseExecutor,
     private readonly studioPolicy?: StudioAuthoringPolicy,
   ) {}
-
-  /** Every removal and course publication locks the course first, so concurrent
-   * editors cannot each remove the other's remaining publication activity. */
-  private async preserveShowcase(
-    tx: DatabaseExecutor,
-    courseId: string,
-    exclude: { blockId?: string; lessonId?: string; moduleId?: string; deleting?: boolean },
-  ): Promise<void> {
-    const [course] = await tx
-      .select({
-        status: courses.status,
-        audience: courses.audience,
-        slot: courses.careerSlot,
-        metadata: courses.metadata,
-      })
-      .from(courses)
-      .where(eq(courses.id, courseId))
-      .for('update')
-    if (!course) return
-    const required = creatorSeedRequiredLessonIds(course.metadata)
-    if (required && (exclude.lessonId || exclude.moduleId)) {
-      const removedIds = exclude.lessonId
-        ? [exclude.lessonId]
-        : (
-            await tx
-              .select({ id: lessons.id })
-              .from(lessons)
-              .where(eq(lessons.moduleId, exclude.moduleId!))
-          ).map((lesson) => lesson.id)
-      if (exclude.deleting) assertCreatorPlannedLessonsKept(course.metadata, removedIds)
-      if (course.status === 'published' && removedIds.some((id) => required.includes(id)))
-        throw new InvalidContentCommandError(
-          'Esta aula faz parte do planejamento obrigatório. Despublique o curso antes de despublicar suas aulas planejadas.',
-        )
-    }
-    if (course.status !== 'published') return
-    if (course.audience !== 'kids' || course.slot === null) return
-    if (await hasCreatorCurriculum(tx)) return
-    const candidates = await tx
-      .select({ blockId: lessonBlocks.id, lessonId: lessons.id, moduleId: lessons.moduleId })
-      .from(lessonBlocks)
-      .innerJoin(lessons, eq(lessonBlocks.lessonId, lessons.id))
-      .where(
-        and(
-          eq(lessons.courseId, courseId),
-          eq(lessons.isPublished, true),
-          isNull(lessonBlocks.archivedAt),
-          eq(lessonBlocks.kind, 'studio'),
-          sql`${lessonBlocks.content} -> 'showcase' ->> 'enabled' = 'true'`,
-          lessonContentAvailable(lessons.id),
-        ),
-      )
-    // Legacy incomplete courses remain repairable. A valid course must stay valid.
-    if (
-      candidates.length &&
-      !candidates.some(
-        (row) =>
-          row.blockId !== exclude.blockId &&
-          row.lessonId !== exclude.lessonId &&
-          row.moduleId !== exclude.moduleId,
-      )
-    ) {
-      throw new NoShowcaseBlockError(
-        'Esta é a última atividade de publicação deste curso da jornada. Adicione outra atividade publicada ou despublique o curso antes de removê-la.',
-      )
-    }
-  }
 
   // ── Cursos ──────────────────────────────────────────────────────────────
   async listCoursesAdmin(
@@ -359,26 +321,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     return { items: rows.map(toCourse), total: counted?.c ?? 0 }
   }
 
-  async listCourseIdsWithShowcaseBlock(courseIds: string[]): Promise<string[]> {
-    if (courseIds.length === 0) return []
-    const rows = await this.db
-      .selectDistinct({ courseId: lessons.courseId })
-      .from(lessonBlocks)
-      .innerJoin(lessons, eq(lessonBlocks.lessonId, lessons.id))
-      .where(
-        and(
-          inArray(lessons.courseId, courseIds),
-          eq(lessons.isPublished, true),
-          isNull(lessonBlocks.archivedAt),
-          eq(lessonBlocks.kind, 'studio'),
-          // `enabled` é boolean no jsonb → `->>` devolve o texto 'true'.
-          sql`${lessonBlocks.content} -> 'showcase' ->> 'enabled' = 'true'`,
-          lessonContentAvailable(lessons.id),
-        ),
-      )
-    return rows.map((row) => row.courseId)
-  }
-
   async listPublishedLessonTitlesWithChildOnlyBlocks(courseId: string): Promise<string[]> {
     const rows = await this.db
       .selectDistinct({ title: lessons.title })
@@ -389,7 +331,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
           eq(lessons.courseId, courseId),
           eq(lessons.isPublished, true),
           isNull(lessonBlocks.archivedAt),
-          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
+          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda', 'pensa']),
           lessonContentAvailable(lessons.id),
         ),
       )
@@ -405,7 +347,11 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       title: fields.title,
       subtitle: fields.subtitle,
       description: fields.description,
+      trailBadge: fields.trailBadge,
       coverImageUrl: fields.coverImageUrl,
+      // Quem apresenta (0336): ausente no create = sem.
+      presenterName: fields.presenterName ?? null,
+      presenterPhotoUrl: fields.presenterPhotoUrl ?? null,
       status: fields.status,
       // O service normaliza `audience` no create; o `?? 'adult'` cobre chamadas diretas.
       audience: fields.audience ?? ('adult' as const),
@@ -418,8 +364,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       level: fields.level ?? ('iniciante' as const),
       // Idem: `?? '2d'` cobre chamada direta.
       track: fields.track ?? ('2d' as const),
-      careerSlot: fields.careerSlot ?? null,
-      journeyRole: fields.journeyRole ?? (fields.careerSlot == null ? 'reward' : 'positioned'),
       // Idem: o service normaliza; `?? 'recorded'` cobre chamada direta.
       modality: fields.modality ?? ('recorded' as const),
       // Idem: o service normaliza; `?? 'child'` cobre chamada direta.
@@ -427,18 +371,22 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       // `salesPageUrl` e `studioUnlockBlocks` moram no metadata (jsonb) — as duas
       // chaves geridas pelo form do curso (a 2ª é o currículo do Estúdio livre).
       metadata: buildCourseMetadata(fields),
+      // Primeira ida ao ar: o curso que já nasce publicado tem a data de agora.
+      publishedAt: fields.status === 'published' ? now : null,
       createdAt: now,
       updatedAt: now,
     }
+    const distribution = fields.distribution
+      ? distributionFromChoice(fields.distribution)
+      : appSpecificDistribution(row)
     try {
-      await this.db.insert(courses).values(row)
+      await this.db.insert(courses).values({ ...row, ...distribution })
     } catch (error) {
-      if (isJourneySlotUniqueViolation(error)) throw new JourneySlotConflictError()
       if (isSlugUniqueViolation(error))
         throw new DuplicateSlugError('Já existe um curso com esse slug')
       throw error
     }
-    return toCourse(row as CourseRow)
+    return toCourse({ ...row, ...distribution } as CourseRow)
   }
 
   async cloneCourseTree(
@@ -467,8 +415,12 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       }
 
       const now = new Date()
+      // O clone não leva o planejamento do seed da Jornada (`creatorSeed`, lote FC1): as aulas
+      // planejadas não são mais conferidas e o clone, com `clonedFrom`, nunca foi da Jornada.
+      const { creatorSeed: _creatorSeed, ...sourceMetadata } =
+        (src.metadata as Record<string, unknown> | null) ?? {}
       const metadata: Record<string, unknown> = {
-        ...((src.metadata as Record<string, unknown> | null) ?? {}),
+        ...withoutCoursePedagogicalClassifications(sourceMetadata),
         clonedFrom: src.slug,
       }
 
@@ -479,7 +431,11 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         title: overrides.title,
         subtitle: src.subtitle,
         description: src.description,
+        trailBadge: src.trailBadge,
         coverImageUrl: src.coverImageUrl,
+        // O clone leva quem apresenta, como a capa.
+        presenterName: src.presenterName,
+        presenterPhotoUrl: src.presenterPhotoUrl,
         status: 'draft' as const,
         audience: overrides.audience,
         sequentialLock: src.sequentialLock,
@@ -487,10 +443,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         workloadHours: src.workloadHours,
         level: src.level,
         track: src.track,
-        // Fora da jornada até a operadora etiquetar (evita conflito de posição
-        // e a armadilha de um clone virar curso-base sem querer).
-        careerSlot: null,
-        journeyRole: 'reward' as const,
         // A modalidade pedida (o service usa a da origem quando o pedido não diz).
         modality: overrides.modality,
         learner: overrides.learner,
@@ -499,7 +451,8 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         updatedAt: now,
       }
       try {
-        await tx.insert(courses).values(row)
+        // O clone nunca herda a Jornada: nasce específico, como o cadastro.
+        await tx.insert(courses).values({ ...row, ...appSpecificDistribution(row) })
       } catch (error) {
         if (isSlugUniqueViolation(error))
           throw new DuplicateSlugError('Já existe um curso com esse slug')
@@ -536,21 +489,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       const blockIdMap = new Map(srcBlocks.map((block) => [block.id, randomUUID()]))
       const moduleIdMap = new Map(srcModules.map((m) => [m.id, randomUUID()]))
       const lessonIdMap = new Map(srcLessons.map((l) => [l.id, randomUUID()]))
-      if (Object.hasOwn(metadata, 'creatorSeed')) {
-        const planning = CreatorSeedMetadataSchema.parse(metadata.creatorSeed)
-        metadata.creatorSeed = {
-          ...planning,
-          requiredLessonIds: planning.requiredLessonIds.map((id) => {
-            const mapped = lessonIdMap.get(id)
-            if (!mapped)
-              throw new InvalidContentCommandError(
-                'Uma aula planejada foi removida da origem. Revise o planejamento antes de clonar.',
-              )
-            return mapped
-          }),
-        }
-        await tx.update(courses).set({ metadata }).where(eq(courses.id, row.id))
-      }
       const structures =
         lessonIds.length > 0
           ? await tx
@@ -706,111 +644,150 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     })
   }
 
-  async updateCourse(course: Course): Promise<boolean> {
+  async updateCourse(course: Course, distribution?: CourseDistributionChoice): Promise<boolean> {
     // O caso de uso recebe a versão que o editor leu e a propaga até aqui. Não
     // reler a versão: isso aceitaria um payload velho e perderia a edição alheia.
     const expectedVersion = course.version
     try {
       return await this.db.transaction(async (tx) => {
+        // A troca de origem segue a ordem da publicação da Jornada: a fonte curricular antes do
+        // curso (a publicação pode citar este curso ao mesmo tempo).
+        if (distribution)
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended('creator-journey-curriculum', 0))`,
+          )
         const [previous] = await tx
           .select({
             status: courses.status,
-            audience: courses.audience,
-            slot: courses.careerSlot,
             modality: courses.modality,
             slug: courses.slug,
+            origin: courses.origin,
+            metadata: courses.metadata,
           })
           .from(courses)
           .where(eq(courses.id, course.id))
           .for('update')
+        if (
+          distribution &&
+          distribution !== 'shared_journey' &&
+          previous?.origin === 'shared_journey' &&
+          (await sharedJourneyAnchor(tx, course.id, previous.metadata))
+        )
+          throw new InvalidContentCommandError(
+            'Este curso é canônico (Kids, Família e Escola) e a origem dele não muda: ele está no último currículo da Jornada antiga, foi gerado por ela ou recebeu o histórico de uma cópia antiga. Para decidir quem o vê, use as faixas e as trilhas do curso.',
+          )
         // Trocar a modalidade só sem turma: a turma das oficinas é feita das aulas do curso ao
         // vivo. Conferido sob a trava do curso (a turma guarda o `courseId` no documento).
-        if (previous && previous.modality !== course.modality) {
+        // A mesma régua vale para desmarcar "pode ser usado em turma ao vivo" num curso gravado:
+        // a turma dele é feita das aulas desse curso.
+        const modalityChanged = previous !== undefined && previous.modality !== course.modality
+        const cohortSourceDropped =
+          previous !== undefined &&
+          !modalityChanged &&
+          recordedCourseLiveCohortEligible({
+            modality: previous.modality,
+            metadata: previous.metadata,
+          }) &&
+          !recordedCourseLiveCohortEligible({
+            modality: course.modality,
+            metadata: course.metadata,
+          })
+        if (modalityChanged || cohortSourceDropped) {
           const [cohort] = await tx
             .select({ id: liveCohorts.id })
             .from(liveCohorts)
             .where(sql`${liveCohorts.document}->>'courseId' = ${course.id}`)
             .limit(1)
-          if (cohort) throw new CourseModalityLockedError()
+          if (cohort && modalityChanged) throw new CourseModalityLockedError()
+          if (cohort) throw new CourseCohortSourceLockedError()
         }
-        if (course.status === 'published') {
-          const required = creatorSeedRequiredLessonIds(course.metadata)
-          if (required) {
-            const rows = await tx
-              .select({ id: lessons.id, title: lessons.title, published: lessons.isPublished })
-              .from(lessons)
-              .where(eq(lessons.courseId, course.id))
-            const missing = required.flatMap((id, index) => {
-              const lesson = rows.find((row) => row.id === id)
-              return lesson?.published
-                ? []
-                : [lesson?.title ?? `Aula planejada ${index + 1} (removida)`]
-            })
-            if (missing.length)
-              throw new InvalidContentCommandError(
-                `Publique todas as aulas planejadas antes de liberar este curso. Faltam: ${missing.join('; ')}.`,
-              )
-          }
-        }
-        const updated = await tx
-          .update(courses)
-          .set({
-            slug: course.slug,
-            title: course.title,
-            subtitle: course.subtitle,
-            description: course.description,
-            coverImageUrl: course.coverImageUrl,
-            status: course.status,
-            audience: course.audience,
-            sequentialLock: course.sequentialLock,
-            videoBeforeActivity: course.videoBeforeActivity,
-            workloadHours: course.workloadHours,
-            level: course.level,
-            track: course.track,
-            careerSlot: course.careerSlot,
-            journeyRole: course.journeyRole,
-            modality: course.modality,
-            learner: course.learner,
-            metadata: course.metadata,
-            updatedAt: new Date(),
-            version: expectedVersion + 1,
-          })
-          .where(and(eq(courses.id, course.id), eq(courses.version, expectedVersion)))
-          .returning({ id: courses.id })
-        if (
-          updated.length &&
-          course.status === 'published' &&
-          course.audience === 'kids' &&
-          course.careerSlot !== null &&
-          (previous?.status !== 'published' ||
-            previous.audience !== 'kids' ||
-            previous.slot === null) &&
-          !(await hasCreatorCurriculum(tx))
-        ) {
-          const repository = new DrizzleContentAdminRepository(tx, this.studioPolicy)
-          if (!(await repository.listCourseIdsWithShowcaseBlock([course.id])).length)
-            throw new NoShowcaseBlockError()
-        }
-        if (updated.length && previous?.slug !== course.slug) {
-          const courseLessons = await tx
-            .select({ id: lessons.id })
-            .from(lessons)
-            .where(eq(lessons.courseId, course.id))
-            .orderBy(asc(lessons.id))
-          for (const lesson of courseLessons) {
-            await lockLessonStructure(tx, lesson.id)
-            await assertPublishedStudioExamples(tx, lesson.id, this.studioPolicy, course.slug)
-            await assertDraftStudioExampleTransport(tx, lesson.id, course.slug)
-          }
-        }
-        return updated.length > 0
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'course', id: course.id },
+          course.status === 'published' ? { goingLive: previous?.status !== 'published' } : null,
+          async () => {
+            const updated = await tx
+              .update(courses)
+              .set({
+                slug: course.slug,
+                title: course.title,
+                subtitle: course.subtitle,
+                description: course.description,
+                trailBadge: course.trailBadge,
+                coverImageUrl: course.coverImageUrl,
+                // Quem apresenta: o serviço já juntou com o guardado; o curso montado sem o campo
+                // (ausente) não mexe na coluna.
+                ...(course.presenterName !== undefined
+                  ? { presenterName: course.presenterName }
+                  : {}),
+                ...(course.presenterPhotoUrl !== undefined
+                  ? { presenterPhotoUrl: course.presenterPhotoUrl }
+                  : {}),
+                status: course.status,
+                audience: course.audience,
+                sequentialLock: course.sequentialLock,
+                videoBeforeActivity: course.videoBeforeActivity,
+                workloadHours: course.workloadHours,
+                level: course.level,
+                track: course.track,
+                // Lote FC1: a posição antiga na Jornada sai ao salvar (o neutro que os CHECKs
+                // aceitam). Nada mais grava uma posição; assim a troca de nível, eixo, público,
+                // modalidade ou "Para quem" de um curso antigo nunca esbarra nos CHECKs da
+                // posição (`courses_career_slot_check`, `courses_live_off_journey_check`,
+                // `courses_parents_off_journey_check`) nem no índice único da posição.
+                careerSlot: null,
+                journeyRole: 'reward',
+                modality: course.modality,
+                learner: course.learner,
+                // A classificação por faixa só muda na rota band-markings. O valor atual,
+                // relido sob a trava, prevalece sobre o retrato antigo do formulário geral.
+                metadata: preserveCoursePedagogicalClassifications(
+                  course.metadata,
+                  previous?.metadata,
+                ),
+                ...(distribution ? distributionFromChoice(distribution) : {}),
+                // Primeira ida ao ar: grava só quando ainda não tem; republicar não muda a data.
+                ...(course.status === 'published'
+                  ? { publishedAt: sql`coalesce(${courses.publishedAt}, now())` }
+                  : {}),
+                updatedAt: new Date(),
+                version: expectedVersion + 1,
+              })
+              .where(and(eq(courses.id, course.id), eq(courses.version, expectedVersion)))
+              .returning({ id: courses.id })
+            if (updated.length && previous?.slug !== course.slug) {
+              const courseLessons = await tx
+                .select({ id: lessons.id })
+                .from(lessons)
+                .where(eq(lessons.courseId, course.id))
+                .orderBy(asc(lessons.id))
+              for (const lesson of courseLessons) {
+                await lockLessonStructure(tx, lesson.id)
+                await assertPublishedStudioExamples(tx, lesson.id, this.studioPolicy, course.slug)
+                await assertDraftStudioExampleTransport(tx, lesson.id, course.slug)
+              }
+            }
+            return updated.length > 0
+          },
+          (result) => result,
+        )
       })
     } catch (error) {
-      if (isJourneySlotUniqueViolation(error)) throw new JourneySlotConflictError()
       if (isSlugUniqueViolation(error))
         throw new DuplicateSlugError('Já existe um curso com esse slug')
       throw error
     }
+  }
+
+  async courseHasLearnerFacts(courseId: string): Promise<boolean> {
+    const [row] = await this.db.execute<{ found: boolean }>(sql`select (
+      exists (select 1 from members.lesson_completions where course_id = ${courseId}::uuid)
+      or exists (select 1 from members.lesson_progress where course_id = ${courseId}::uuid)
+      or exists (select 1 from members.studio_submissions where course_id = ${courseId}::uuid)
+      or exists (select 1 from members.course_ratings where course_id = ${courseId}::uuid)
+      or exists (select 1 from members.lesson_material_downloads where course_id = ${courseId}::uuid)
+    ) as found`)
+    return row?.found === true
   }
 
   async countPublishedLessons(
@@ -829,6 +806,18 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
 
   async deleteCourse(id: string): Promise<boolean> {
     return this.db.transaction(async (tx) => {
+      // Jornada única: a equivalência prende a cópia antiga e o curso canônico (FK restrict).
+      const [equivalence] = await tx
+        .select({ id: courseEquivalences.legacyCourseId })
+        .from(courseEquivalences)
+        .where(
+          or(
+            eq(courseEquivalences.legacyCourseId, id),
+            eq(courseEquivalences.canonicalCourseId, id),
+          ),
+        )
+        .limit(1)
+      if (equivalence) throw new CourseEquivalenceInUseError()
       await tx.delete(lessonCompletions).where(eq(lessonCompletions.courseId, id))
       const deleted = await tx
         .delete(courses)
@@ -891,7 +880,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .select({ courseId: modules.courseId })
         .from(modules)
         .where(eq(modules.id, id))
-      if (mod) await this.preserveShowcase(tx, mod.courseId, { moduleId: id, deleting: true })
       const lessonRows = await tx
         .select({ id: lessons.id })
         .from(lessons)
@@ -985,11 +973,9 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     try {
       return await this.db.transaction(async (tx) => {
         const [existing] = await tx
-          .select({ courseId: lessons.courseId })
+          .select({ courseId: lessons.courseId, isPublished: lessons.isPublished })
           .from(lessons)
           .where(eq(lessons.id, id))
-        if (existing && !fields.isPublished)
-          await this.preserveShowcase(tx, existing.courseId, { lessonId: id })
         await lockLessonStructure(tx, id)
         if (fields.isPublished) {
           const [structure] = await tx
@@ -1001,19 +987,29 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
               'Produza e vincule as mídias pendentes antes de publicar a aula.',
             )
         }
-        const [row] = await tx
-          .update(lessons)
-          .set({
-            slug: fields.slug,
-            title: fields.title,
-            estimatedMinutes: fields.estimatedMinutes,
-            isPublished: fields.isPublished,
-            updatedAt: new Date(),
-          })
-          .where(eq(lessons.id, id))
-          .returning()
-        if (row) await assertPublishedStudioExamples(tx, id, this.studioPolicy)
-        return row ? toLesson(row) : null
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'lesson', id },
+          (fields.isPublished ?? existing?.isPublished)
+            ? { goingLive: !existing?.isPublished }
+            : null,
+          async () => {
+            const [row] = await tx
+              .update(lessons)
+              .set({
+                slug: fields.slug,
+                title: fields.title,
+                estimatedMinutes: fields.estimatedMinutes,
+                isPublished: fields.isPublished,
+                updatedAt: new Date(),
+              })
+              .where(eq(lessons.id, id))
+              .returning()
+            if (row) await assertPublishedStudioExamples(tx, id, this.studioPolicy)
+            return row ? toLesson(row) : null
+          },
+          (result) => result !== null,
+        )
       })
     } catch (error) {
       if (isSlugUniqueViolation(error)) {
@@ -1029,8 +1025,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .select({ courseId: lessons.courseId })
         .from(lessons)
         .where(eq(lessons.id, id))
-      if (existing)
-        await this.preserveShowcase(tx, existing.courseId, { lessonId: id, deleting: true })
       if (existing) await preserveStudioChainsForLessons(tx, existing.courseId, [id])
       await tx.delete(lessonCompletions).where(eq(lessonCompletions.lessonId, id))
       const deleted = await tx
@@ -1082,13 +1076,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         // O lock é por AULA, que é exatamente o agregado da ordenação. Ele cobre também
         // cadeias diferentes e criações sem cadeia, eliminando a corrida de `max+1` entre
         // todos os escritores que passam por este repositório.
-        if (kind === 'coming_soon') {
-          const [lesson] = await tx
-            .select({ courseId: lessons.courseId })
-            .from(lessons)
-            .where(eq(lessons.id, lessonId))
-          if (lesson) await this.preserveShowcase(tx, lesson.courseId, { lessonId })
-        }
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`lesson-block-order:${lessonId}`}, 0))`,
         )
@@ -1121,16 +1108,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .from(lessonBlocks)
         .innerJoin(lessons, eq(lessons.id, lessonBlocks.lessonId))
         .where(and(isNull(lessonBlocks.archivedAt), eq(lessonBlocks.id, id)))
-      if (
-        linkage &&
-        !(kind === 'studio' && content.kind === 'studio' && content.showcase?.enabled)
-      ) {
-        await this.preserveShowcase(
-          tx,
-          linkage.courseId,
-          kind === 'coming_soon' ? { lessonId: linkage.lessonId } : { blockId: id },
-        )
-      }
       if (linkage) await lockLessonStructure(tx, linkage.lessonId)
       const [current] = await tx
         .select()
@@ -1168,11 +1145,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
 
   async deleteBlock(id: string): Promise<boolean> {
     return this.db.transaction(async (tx) => {
-      const courseId = await new DrizzleContentAdminRepository(
-        tx,
-        this.studioPolicy,
-      ).findBlockCourseId(id)
-      if (courseId) await this.preserveShowcase(tx, courseId, { blockId: id })
       const [block] = await tx
         .select({ lessonId: lessonBlocks.lessonId })
         .from(lessonBlocks)
@@ -1263,7 +1235,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     // domínio, então uma divergência aqui passaria batida nos testes.
     const gating = or(
       and(
-        inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
+        inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda', 'pensa']),
         sql`coalesce(${lessonBlocks.content}->>'purpose', 'submission') <> 'experiment'`,
       ),
       and(eq(lessonBlocks.kind, 'interactive'), sql`${lessonBlocks.content}->>'required' = 'true'`),

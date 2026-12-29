@@ -1,0 +1,1480 @@
+{
+  "generatedAtUtc": "2026-11-30T00:22:10.155438+00:00",
+  "mode": "read-only",
+  "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+  "method": "Railway SSH, transação PostgreSQL READ ONLY, statement_timeout8s, sem escrita ou coleta de identificadores pessoais",
+  "records": {
+    "auth": {
+      "environment": "production",
+      "service": "auth",
+      "tables": [
+        {
+          "table_name": "audit_logs"
+        },
+        {
+          "table_name": "browser_sessions"
+        },
+        {
+          "table_name": "desktop_devices"
+        },
+        {
+          "table_name": "desktop_pairings"
+        },
+        {
+          "table_name": "impersonation_tokens"
+        },
+        {
+          "table_name": "otp_codes"
+        },
+        {
+          "table_name": "password_reset_tokens"
+        },
+        {
+          "table_name": "profile_admissions"
+        },
+        {
+          "table_name": "profile_adult_notices"
+        },
+        {
+          "table_name": "profile_voice_input_events"
+        },
+        {
+          "table_name": "profiles"
+        },
+        {
+          "table_name": "refresh_token_families"
+        },
+        {
+          "table_name": "refresh_tokens"
+        },
+        {
+          "table_name": "study_attempts"
+        },
+        {
+          "table_name": "study_codes"
+        },
+        {
+          "table_name": "study_devices"
+        },
+        {
+          "table_name": "study_grants"
+        },
+        {
+          "table_name": "user_deletion_receipts"
+        },
+        {
+          "table_name": "users"
+        }
+      ],
+      "users": [
+        {
+          "role": "superadmin",
+          "status": "active",
+          "count": 1
+        },
+        {
+          "role": "customer",
+          "status": "active",
+          "count": 46
+        }
+      ],
+      "profiles": [
+        {
+          "status": "active",
+          "admission_state": "ready",
+          "count": 14,
+          "owners": 13
+        }
+      ]
+    },
+    "members": {
+      "environment": "production",
+      "service": "members",
+      "observedAt": "2026-11-30T00:21:17.597Z",
+      "queries": [
+        "select now()::text as observed_at",
+        "select status,source_kind,access_type,product_kind,snapshot->>'sku' as sku,snapshot->'fulfillment' as fulfillment,snapshot->'accessPolicy' as access_policy,count(*)::int as count,count(distinct user_id)::int as accounts,count(*) filter (where expires_at is null or expires_at>now())::int as unexpired,min(expires_at)::text as first_expiry,max(expires_at)::text as last_expiry from members.entitlements group by status,source_kind,access_type,product_kind,snapshot->>'sku',snapshot->'fulfillment',snapshot->'accessPolicy' order by sku,status,source_kind",
+        "select count(*)::int as grants,count(distinct user_id)::int as accounts,min(expires_at)::text as first_expiry,max(expires_at)::text as last_expiry from members.entitlements where snapshot->>'sku'='desafio-primeiro-jogo-adulto' and status='active' and (expires_at is null or expires_at>now())",
+        "select 'live_enrollments' as resource,count(*)::int as count from members.live_enrollments union all select 'live_presence',count(*)::int from members.live_presence",
+        "select audience,tool,kind,count(*)::int as count from members.creations group by audience,tool,kind order by audience,tool,kind",
+        "select table_name from information_schema.tables where table_schema='members' and table_type='BASE TABLE' and (table_name like 'live_%' or table_name like '%workshop%' or table_name like '%python%') order by table_name"
+      ],
+      "results": [
+        [
+          {
+            "observed_at": "2026-11-30 00:21:17.563136+00"
+          }
+        ],
+        [
+          {
+            "status": "expired",
+            "source_kind": "manual",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "",
+            "fulfillment": {
+              "courseRef": "cade-todo-mundo",
+              "accessType": "course"
+            },
+            "access_policy": null,
+            "count": 2,
+            "accounts": 2,
+            "unexpired": 0,
+            "first_expiry": "2026-11-21 00:36:34.593+00",
+            "last_expiry": "2026-11-21 13:43:29.244+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "adult-mural-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "adult-mural-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": {
+              "mode": "fixed",
+              "durationUnit": "days",
+              "durationValue": 30
+            },
+            "count": 5,
+            "accounts": 5,
+            "unexpired": 5,
+            "first_expiry": "2026-12-17 08:01:05+00",
+            "last_expiry": "2026-12-26 15:25:33+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "adult-mural-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "adult-mural-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": {
+              "mode": "fixed",
+              "durationUnit": "months",
+              "durationValue": 6
+            },
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2027-05-28 14:28:44+00",
+            "last_expiry": "2027-05-28 14:28:44+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "adult-mural-dos-criadores-visitante",
+            "fulfillment": {
+              "courseRef": "adult-mural-dos-criadores-visitante",
+              "accessType": "community"
+            },
+            "access_policy": {
+              "mode": "lifetime",
+              "durationUnit": null,
+              "durationValue": null
+            },
+            "count": 6,
+            "accounts": 6,
+            "unexpired": 6,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "clube-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "clube-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2026-12-17 06:02:31+00",
+            "last_expiry": "2026-12-17 06:02:31+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "clube-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "clube-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 4,
+            "accounts": 4,
+            "unexpired": 4,
+            "first_expiry": "2027-08-25 02:59:59.999+00",
+            "last_expiry": "2027-08-25 02:59:59.999+00"
+          },
+          {
+            "status": "expired",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "clube-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "clube-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 0,
+            "first_expiry": "2026-09-19 19:18:36.549+00",
+            "last_expiry": "2026-09-19 19:18:36.549+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "como-ajudar-seu-filho-autista-nas-frustracoes",
+            "fulfillment": {
+              "courseRef": "como-ajudar-seu-filho-autista-nas-frustracoes",
+              "accessType": "course"
+            },
+            "access_policy": {
+              "mode": "fixed",
+              "durationUnit": "months",
+              "durationValue": 6
+            },
+            "count": 6,
+            "accounts": 6,
+            "unexpired": 6,
+            "first_expiry": "2027-05-26 22:53:57+00",
+            "last_expiry": "2027-05-29 09:32:31.17+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "como-ajudar-seu-filho-autista-nas-frustracoes",
+            "fulfillment": {
+              "courseRef": "como-ajudar-seu-filho-autista-nas-frustracoes",
+              "accessType": "course"
+            },
+            "access_policy": {
+              "mode": "fixed",
+              "durationUnit": "months",
+              "durationValue": 12
+            },
+            "count": 2,
+            "accounts": 2,
+            "unexpired": 2,
+            "first_expiry": "2027-11-26 18:01:39+00",
+            "last_expiry": "2027-11-26 18:04:13+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "desafio-primeiro-jogo",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "desafio-primeiro-jogo",
+              "accessType": "course",
+              "maxProfiles": 1
+            },
+            "access_policy": null,
+            "count": 6,
+            "accounts": 6,
+            "unexpired": 6,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "desafio-primeiro-jogo",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "desafio-primeiro-jogo",
+              "accessType": "course",
+              "maxProfiles": 1
+            },
+            "access_policy": null,
+            "count": 8,
+            "accounts": 8,
+            "unexpired": 8,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "desafio-primeiro-jogo-adulto",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "desafio-primeiro-jogo-adulto",
+              "accessType": "course"
+            },
+            "access_policy": {
+              "mode": "fixed",
+              "durationUnit": "days",
+              "durationValue": 30
+            },
+            "count": 5,
+            "accounts": 5,
+            "unexpired": 5,
+            "first_expiry": "2026-12-17 08:01:05+00",
+            "last_expiry": "2026-12-26 15:25:33+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "desafio-primeiro-jogo-adulto",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "desafio-primeiro-jogo-adulto",
+              "accessType": "course"
+            },
+            "access_policy": {
+              "mode": "fixed",
+              "durationUnit": "months",
+              "durationValue": 6
+            },
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2027-05-28 14:28:44+00",
+            "last_expiry": "2027-05-28 14:28:44+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "estudio-completo",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "estudio-completo",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2026-12-17 06:02:31+00",
+            "last_expiry": "2026-12-17 06:02:31+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "estudio-completo",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "estudio-completo",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 4,
+            "accounts": 4,
+            "unexpired": 4,
+            "first_expiry": "2027-08-25 02:59:59.999+00",
+            "last_expiry": "2027-08-25 02:59:59.999+00"
+          },
+          {
+            "status": "expired",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "estudio-completo",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "estudio-completo",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 0,
+            "first_expiry": "2026-09-19 19:18:36.549+00",
+            "last_expiry": "2026-09-19 19:18:36.549+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "kids-pais-vilao",
+            "fulfillment": {
+              "courseRef": "transformando-o-vilao-em-aliado",
+              "accessType": "course"
+            },
+            "access_policy": {
+              "mode": "lifetime",
+              "durationUnit": null,
+              "durationValue": null
+            },
+            "count": 17,
+            "accounts": 17,
+            "unexpired": 17,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "molda",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "molda",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2026-12-17 06:02:31+00",
+            "last_expiry": "2026-12-17 06:02:31+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "molda",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "molda",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 4,
+            "accounts": 4,
+            "unexpired": 4,
+            "first_expiry": "2027-08-25 02:59:59.999+00",
+            "last_expiry": "2027-08-25 02:59:59.999+00"
+          },
+          {
+            "status": "expired",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "molda",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "molda",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 0,
+            "first_expiry": "2026-09-19 19:18:36.549+00",
+            "last_expiry": "2026-09-19 19:18:36.549+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "mural-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "mural-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 6,
+            "accounts": 6,
+            "unexpired": 6,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "mural-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "mural-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2026-12-17 06:02:31+00",
+            "last_expiry": "2026-12-17 06:02:31+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "mural-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "mural-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 9,
+            "accounts": 9,
+            "unexpired": 9,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "expired",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "mural-dos-criadores",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "mural-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 0,
+            "first_expiry": "2026-09-19 19:18:36.549+00",
+            "last_expiry": "2026-09-19 19:18:36.549+00"
+          },
+          {
+            "status": "expired",
+            "source_kind": "manual",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "mural-dos-criadores",
+            "fulfillment": {
+              "courseRef": "mural-dos-criadores",
+              "accessType": "community"
+            },
+            "access_policy": {
+              "mode": "fixed",
+              "durationUnit": "days",
+              "durationValue": 7
+            },
+            "count": 2,
+            "accounts": 2,
+            "unexpired": 0,
+            "first_expiry": "2026-11-21 00:36:34.593+00",
+            "last_expiry": "2026-11-21 13:43:29.244+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "mural-dos-criadores-visitante",
+            "fulfillment": {
+              "courseRef": "mural-dos-criadores-visitante",
+              "accessType": "community"
+            },
+            "access_policy": {
+              "mode": "lifetime",
+              "durationUnit": null,
+              "durationValue": null
+            },
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "community",
+            "product_kind": "community",
+            "sku": "mural-dos-criadores-visitante",
+            "fulfillment": {
+              "courseRef": "mural-dos-criadores-visitante",
+              "accessType": "community"
+            },
+            "access_policy": {
+              "mode": "lifetime",
+              "durationUnit": null,
+              "durationValue": null
+            },
+            "count": 2,
+            "accounts": 2,
+            "unexpired": 2,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "nave-contra-asteroides",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "nave-contra-asteroides",
+              "accessType": "course",
+              "maxProfiles": 1
+            },
+            "access_policy": null,
+            "count": 6,
+            "accounts": 6,
+            "unexpired": 6,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "course",
+            "product_kind": "course",
+            "sku": "nave-contra-asteroides",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "nave-contra-asteroides",
+              "accessType": "course",
+              "maxProfiles": 1
+            },
+            "access_policy": null,
+            "count": 8,
+            "accounts": 8,
+            "unexpired": 8,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "payment",
+            "access_type": "course",
+            "product_kind": "ebook",
+            "sku": "no-comando-da-ia",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "no-comando-da-ia",
+              "accessType": "course"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": null,
+            "last_expiry": null
+          },
+          {
+            "status": "active",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "pensa",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "pensa",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2026-12-17 06:02:31+00",
+            "last_expiry": "2026-12-17 06:02:31+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "pensa",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "pensa",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 4,
+            "accounts": 4,
+            "unexpired": 4,
+            "first_expiry": "2027-08-25 02:59:59.999+00",
+            "last_expiry": "2027-08-25 02:59:59.999+00"
+          },
+          {
+            "status": "expired",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "pensa",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "pensa",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 0,
+            "first_expiry": "2026-09-19 19:18:36.549+00",
+            "last_expiry": "2026-09-19 19:18:36.549+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "pinta",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "pinta",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2026-12-17 06:02:31+00",
+            "last_expiry": "2026-12-17 06:02:31+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "pinta",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "pinta",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 4,
+            "accounts": 4,
+            "unexpired": 4,
+            "first_expiry": "2027-08-25 02:59:59.999+00",
+            "last_expiry": "2027-08-25 02:59:59.999+00"
+          },
+          {
+            "status": "expired",
+            "source_kind": "subscription",
+            "access_type": "community",
+            "product_kind": "tool",
+            "sku": "pinta",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "pinta",
+              "accessType": "community"
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 0,
+            "first_expiry": "2026-09-19 19:18:36.549+00",
+            "last_expiry": "2026-09-19 19:18:36.549+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "subscription",
+            "access_type": "all_kids_courses",
+            "product_kind": "course",
+            "sku": "todos-os-cursos-kids",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "accessType": "all_kids_courses",
+              "maxProfiles": 2
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 1,
+            "first_expiry": "2026-12-17 06:02:31+00",
+            "last_expiry": "2026-12-17 06:02:31+00"
+          },
+          {
+            "status": "active",
+            "source_kind": "manual",
+            "access_type": "all_kids_courses",
+            "product_kind": "course",
+            "sku": "todos-os-cursos-kids",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "accessType": "all_kids_courses",
+              "maxProfiles": 2
+            },
+            "access_policy": null,
+            "count": 4,
+            "accounts": 4,
+            "unexpired": 4,
+            "first_expiry": "2027-08-25 02:59:59.999+00",
+            "last_expiry": "2027-08-25 02:59:59.999+00"
+          },
+          {
+            "status": "expired",
+            "source_kind": "subscription",
+            "access_type": "all_kids_courses",
+            "product_kind": "course",
+            "sku": "todos-os-cursos-kids",
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "accessType": "all_kids_courses",
+              "maxProfiles": 2
+            },
+            "access_policy": null,
+            "count": 1,
+            "accounts": 1,
+            "unexpired": 0,
+            "first_expiry": "2026-09-19 19:18:36.549+00",
+            "last_expiry": "2026-09-19 19:18:36.549+00"
+          }
+        ],
+        [
+          {
+            "grants": 6,
+            "accounts": 6,
+            "first_expiry": "2026-12-17 08:01:05+00",
+            "last_expiry": "2027-05-28 14:28:44+00"
+          }
+        ],
+        [
+          {
+            "resource": "live_enrollments",
+            "count": 0
+          },
+          {
+            "resource": "live_presence",
+            "count": 0
+          }
+        ],
+        [
+          {
+            "audience": "adult",
+            "tool": "studio",
+            "kind": "classic",
+            "count": 1
+          },
+          {
+            "audience": "adult",
+            "tool": "lesson-studio",
+            "kind": "classic",
+            "count": 2
+          },
+          {
+            "audience": "kids",
+            "tool": "studio",
+            "kind": "classic",
+            "count": 29
+          },
+          {
+            "audience": "kids",
+            "tool": "studio",
+            "kind": "pro",
+            "count": 1
+          },
+          {
+            "audience": "kids",
+            "tool": "pinta",
+            "kind": "pixel-sprite",
+            "count": 21
+          },
+          {
+            "audience": "kids",
+            "tool": "pinta",
+            "kind": "tilemap",
+            "count": 2
+          },
+          {
+            "audience": "kids",
+            "tool": "pinta",
+            "kind": "tileset",
+            "count": 5
+          },
+          {
+            "audience": "kids",
+            "tool": "pinta",
+            "kind": "vector-sprite",
+            "count": 5
+          },
+          {
+            "audience": "kids",
+            "tool": "lesson-studio",
+            "kind": "classic",
+            "count": 23
+          }
+        ],
+        [
+          {
+            "table_name": "live_access_grants"
+          },
+          {
+            "table_name": "live_audit"
+          },
+          {
+            "table_name": "live_cohorts"
+          },
+          {
+            "table_name": "live_enrollments"
+          },
+          {
+            "table_name": "live_learning_attempts"
+          },
+          {
+            "table_name": "live_learning_progress"
+          },
+          {
+            "table_name": "live_materials"
+          },
+          {
+            "table_name": "live_media_connections"
+          },
+          {
+            "table_name": "live_media_reconcile_leases"
+          },
+          {
+            "table_name": "live_occurrences"
+          },
+          {
+            "table_name": "live_presence"
+          },
+          {
+            "table_name": "live_programs"
+          },
+          {
+            "table_name": "live_project_templates"
+          },
+          {
+            "table_name": "live_recording_jobs"
+          },
+          {
+            "table_name": "live_replay_positions"
+          },
+          {
+            "table_name": "live_sessions"
+          },
+          {
+            "table_name": "live_workspace_revisions"
+          },
+          {
+            "table_name": "live_workspaces"
+          }
+        ]
+      ]
+    },
+    "catalog": {
+      "environment": "production",
+      "service": "catalog",
+      "observedAt": "2026-11-30T00:20:12.339Z",
+      "queries": [
+        "select p.sku,p.audience,p.kind,o.slug,o.status,o.price_cents,o.pricing_mode,o.access_mode,o.access_duration_value,o.access_duration_unit,o.billing_interval_months,o.guarantee_days,p.fulfillment from catalog.offers o join catalog.products p on p.id=o.product_id order by p.sku,o.slug"
+      ],
+      "results": [
+        [
+          {
+            "sku": "cade-todo-mundo",
+            "audience": "kids",
+            "kind": "course",
+            "slug": "cade-todo-mundo-1-ano",
+            "status": "active",
+            "price_cents": 3700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "cade-todo-mundo",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "cade-todo-mundo",
+            "audience": "kids",
+            "kind": "course",
+            "slug": "cade-todo-mundo-7-dias",
+            "status": "active",
+            "price_cents": 3700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 15,
+            "access_duration_unit": "days",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "cade-todo-mundo",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "cade-todo-mundo-adulto",
+            "audience": "adult",
+            "kind": "course",
+            "slug": "cade-todo-mundo-adulto-1-ano",
+            "status": "active",
+            "price_cents": 3700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "cade-todo-mundo-adulto",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "cade-todo-mundo-adulto",
+            "audience": "adult",
+            "kind": "course",
+            "slug": "cade-todo-mundo-adulto-7-dias",
+            "status": "active",
+            "price_cents": 3700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 15,
+            "access_duration_unit": "days",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "cade-todo-mundo-adulto",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "como-ajudar-seu-filho-autista-nas-frustracoes",
+            "audience": "kids",
+            "kind": "course",
+            "slug": "como-ajudar-seu-filho-autista-nas-frustracoes-1-ano",
+            "status": "active",
+            "price_cents": 6700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "courseRef": "como-ajudar-seu-filho-autista-nas-frustracoes",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "comunidade-dos-criadores",
+            "audience": "kids",
+            "kind": "bundle",
+            "slug": "comunidade-dos-criadores-anual",
+            "status": "active",
+            "price_cents": 97000,
+            "pricing_mode": "subscription",
+            "access_mode": "billing_cycle",
+            "access_duration_value": null,
+            "access_duration_unit": null,
+            "billing_interval_months": 12,
+            "guarantee_days": 7,
+            "fulfillment": null
+          },
+          {
+            "sku": "comunidade-dos-criadores",
+            "audience": "kids",
+            "kind": "bundle",
+            "slug": "comunidade-dos-criadores-mensal",
+            "status": "active",
+            "price_cents": 9700,
+            "pricing_mode": "subscription",
+            "access_mode": "billing_cycle",
+            "access_duration_value": null,
+            "access_duration_unit": null,
+            "billing_interval_months": 1,
+            "guarantee_days": 7,
+            "fulfillment": null
+          },
+          {
+            "sku": "comunidade-dos-criadores-adulto",
+            "audience": "adult",
+            "kind": "bundle",
+            "slug": "comunidade-dos-criadores-adulto-anual",
+            "status": "active",
+            "price_cents": 97000,
+            "pricing_mode": "subscription",
+            "access_mode": "billing_cycle",
+            "access_duration_value": null,
+            "access_duration_unit": null,
+            "billing_interval_months": 12,
+            "guarantee_days": 7,
+            "fulfillment": null
+          },
+          {
+            "sku": "comunidade-dos-criadores-adulto",
+            "audience": "adult",
+            "kind": "bundle",
+            "slug": "comunidade-dos-criadores-adulto-mensal",
+            "status": "active",
+            "price_cents": 9700,
+            "pricing_mode": "subscription",
+            "access_mode": "billing_cycle",
+            "access_duration_value": null,
+            "access_duration_unit": null,
+            "billing_interval_months": 1,
+            "guarantee_days": 7,
+            "fulfillment": null
+          },
+          {
+            "sku": "desafio-primeiro-jogo",
+            "audience": "kids",
+            "kind": "course",
+            "slug": "desafio-primeiro-jogo",
+            "status": "paused",
+            "price_cents": 3700,
+            "pricing_mode": "one_time",
+            "access_mode": "lifetime",
+            "access_duration_value": null,
+            "access_duration_unit": null,
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "desafio-primeiro-jogo",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "desafio-primeiro-jogo",
+            "audience": "kids",
+            "kind": "course",
+            "slug": "desafio-primeiro-jogo-30-dias",
+            "status": "active",
+            "price_cents": 6700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "desafio-primeiro-jogo",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "desafio-primeiro-jogo-adulto",
+            "audience": "adult",
+            "kind": "course",
+            "slug": "desafio-primeiro-jogo-adulto-30-dias",
+            "status": "active",
+            "price_cents": 6700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "desafio-primeiro-jogo-adulto",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "estudio-completo",
+            "audience": "kids",
+            "kind": "tool",
+            "slug": "estudio-completo",
+            "status": "active",
+            "price_cents": 9700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "estudio-completo",
+              "accessType": "community"
+            }
+          },
+          {
+            "sku": "molda",
+            "audience": "kids",
+            "kind": "tool",
+            "slug": "molda",
+            "status": "active",
+            "price_cents": 9700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "molda",
+              "accessType": "community"
+            }
+          },
+          {
+            "sku": "no-comando-da-ia",
+            "audience": "adult",
+            "kind": "ebook",
+            "slug": "no-comando-da-ia",
+            "status": "archived",
+            "price_cents": 3700,
+            "pricing_mode": "one_time",
+            "access_mode": "lifetime",
+            "access_duration_value": null,
+            "access_duration_unit": null,
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "no-comando-da-ia",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "pensa",
+            "audience": "kids",
+            "kind": "tool",
+            "slug": "pensa",
+            "status": "active",
+            "price_cents": 9700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "pensa",
+              "accessType": "community"
+            }
+          },
+          {
+            "sku": "pinta",
+            "audience": "kids",
+            "kind": "tool",
+            "slug": "pinta",
+            "status": "active",
+            "price_cents": 9700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "release": {
+                "mode": "immediate"
+              },
+              "courseRef": "pinta",
+              "accessType": "community"
+            }
+          },
+          {
+            "sku": "transformando-o-vilao-em-aliado",
+            "audience": "kids",
+            "kind": "course",
+            "slug": "transformando-o-vilao-em-aliado-1-ano",
+            "status": "active",
+            "price_cents": 2700,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 6,
+            "access_duration_unit": "months",
+            "billing_interval_months": null,
+            "guarantee_days": 7,
+            "fulfillment": {
+              "courseRef": "transformando-o-vilao-em-aliado",
+              "accessType": "course"
+            }
+          },
+          {
+            "sku": "transformando-o-vilao-em-aliado",
+            "audience": "kids",
+            "kind": "course",
+            "slug": "transformando-o-vilao-em-aliado-presente",
+            "status": "paused",
+            "price_cents": 1,
+            "pricing_mode": "one_time",
+            "access_mode": "fixed",
+            "access_duration_value": 15,
+            "access_duration_unit": "days",
+            "billing_interval_months": null,
+            "guarantee_days": null,
+            "fulfillment": {
+              "courseRef": "transformando-o-vilao-em-aliado",
+              "accessType": "course"
+            }
+          }
+        ]
+      ]
+    },
+    "payments": {
+      "environment": "production",
+      "service": "payments",
+      "observedAt": "2026-11-30T00:20:15.929Z",
+      "queries": [
+        "select status,method,consumer_id,count(*)::int as count,sum(amount_in_cents)::text as total_cents from payments.payments group by status,method,consumer_id order by status,method,consumer_id",
+        "select status,consumer_id,count(*)::int as count,sum(amount_in_cents)::text as total_cents from payments.subscriptions group by status,consumer_id order by status,consumer_id"
+      ],
+      "results": [
+        [
+          {
+            "status": "PENDING",
+            "method": "PIX",
+            "consumer_id": "gateway",
+            "count": 4,
+            "total_cents": "204400"
+          },
+          {
+            "status": "PAID",
+            "method": "PIX",
+            "consumer_id": "gateway",
+            "count": 17,
+            "total_cents": "95900"
+          },
+          {
+            "status": "PAID",
+            "method": "CREDIT_CARD",
+            "consumer_id": "gateway",
+            "count": 10,
+            "total_cents": "82000"
+          },
+          {
+            "status": "FAILED",
+            "method": "CREDIT_CARD",
+            "consumer_id": "gateway",
+            "count": 3,
+            "total_cents": "29100"
+          }
+        ],
+        [
+          {
+            "status": "ACTIVE",
+            "consumer_id": "gateway",
+            "count": 2,
+            "total_cents": "19400"
+          }
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "Contagens não comprovam ausência de uso de todos os recursos.",
+    "A inspeção de metadata das criações não leu arquivos de usuários nem determina a linguagem interna de todo projeto.",
+    "Arquipélago ainda requer fotografia própria de persistência/consumo.",
+    "A retirada do aluno adulto e o inventário individual de direitos são da fase2."
+  ]
+}

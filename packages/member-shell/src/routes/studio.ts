@@ -1,3 +1,5 @@
+import { pilotoMural, type TriagemMural } from '@sistemazero/core/mural/triagem'
+import { analisarEnvio, type EnvioMural } from '../server/mural-triagem'
 import 'server-only'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import { CREATOR_SHOWCASE_SLUGS, canonicalJson } from '@sistemazero/core/creations'
@@ -6,6 +8,7 @@ import {
   RequestBodyTooLargeError,
   readJsonBodyWithLimit,
 } from '@sistemazero/core/http'
+import { normalizarOrigem, type OrigemDoPost } from '@sistemazero/core/mural/origem'
 import {
   isStudioClassicPublication,
   isStudioProjectId,
@@ -14,6 +17,11 @@ import {
   isStudioPythonPublication,
   studioProPublicationUrl,
 } from '@sistemazero/core/studio'
+import {
+  STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
+  type StudioPublicArtifactAuthorizationReply,
+  StudioPublicArtifactAuthorizationRequestSchema,
+} from '@sistemazero/core/studio/artifact-authorization'
 import { isStudioPortablePath } from '@sistemazero/core/studio/portable-path'
 import {
   type StudioPublicProjectMetadata,
@@ -24,11 +32,21 @@ import {
   StudioReservationRetirementSchema,
 } from '@sistemazero/core/studio/publication-reservation'
 import {
+  STUDIO_RECORDED_VOICE,
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   StudioFreeRuntimeDecisionSchema,
   StudioLessonRuntimeDecisionSchema,
   StudioLivePublicationRuntimeDecisionSchema,
   type StudioRuntimeCandidate,
 } from '@sistemazero/core/studio/runtime-authorization'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import type { EditableStudioProject } from '@sistemazero/studio'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { ProjectDocumentError } from '@sistemazero/studio/project-document'
@@ -36,7 +54,9 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getEnv } from '../lib/env'
 import { UGC_IMAGE_INPUT_MIME } from '../lib/hub-attachments'
-import { hasKidsCapability, kidsJourneyAccess } from '../lib/kids-journey-access'
+import { readWallFromForm, wallUrl } from '../lib/kids-walls'
+import { hasTool, learnerToolsForSession } from '../lib/learner-tools'
+import { parseShowcaseAuthorship } from '../lib/showcase-authorship'
 import { showcaseFailureBody } from '../lib/showcase-failure'
 import { verifyCleanupSignature, verifyReservationCleanupSignature } from '../lib/studio-cleanup'
 import { isPrivilegedRole } from '../lib/studio-tier'
@@ -45,11 +65,12 @@ import type {
   MembersClient,
   StudioPublicationPreparation,
   StudioPublicationUpdate,
+  StudioShowcaseMove,
 } from '../server/clients'
 import type { GatewayResponse } from '../server/gateway'
 import { optimizeImage } from '../server/image-optimizer'
 import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '../server/media'
-import { generateProjectDescription } from '../server/openrouter'
+import type { MuralPedidoGate } from '../server/mural-pedido-gate'
 import {
   bufferFromStream,
   MediaNotConfiguredError,
@@ -64,12 +85,19 @@ import {
   enqueueStudioCoverCandidate,
   readStudioCoverReceipt,
 } from '../server/studio-cover-candidates'
+import { generateProjectDescription } from '../server/studio-description'
+import {
+  authorizeHostedPlay,
+  hostedPlayDeadline,
+  hostedPlayDormantBody,
+} from '../server/studio-hosted-play'
 import {
   StudioProRuntimeInputError,
   StudioProRuntimeUpstreamError,
   studioProRuntimePublicStatus,
 } from '../server/studio-pro-runtime'
 import {
+  assertStudioProjectWithoutRecordedVoice,
   callStudioPublication,
   isStudioClassicHistoryProject,
   prepareStudioPublicProject,
@@ -91,7 +119,10 @@ import {
   createStudioPublicationCover,
   retireStudioPublicationCover,
 } from '../server/studio-publication-cover'
-import { recordStudioPublicationOwner } from '../server/studio-publication-ownership'
+import {
+  readStudioPublicationOwner,
+  recordStudioPublicationOwner,
+} from '../server/studio-publication-ownership'
 import {
   createStudioPublicationSnapshot,
   isRetiredStudioPublicationSnapshot,
@@ -142,6 +173,37 @@ function publicationError(error: unknown): NextResponse {
 }
 
 const invalid = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
+/**
+ * Extensão ainda em construção (Multiplayer, decisão de 06/12/2026): o projeto não é publicado
+ * nem entregue para cópia. A frase é a mesma de todos os caminhos (`core/studio/unreleased-extensions`).
+ */
+const unreleasedExtension = () =>
+  NextResponse.json(
+    {
+      error: {
+        code: 'STUDIO_UNRELEASED_EXTENSION',
+        message: STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+      },
+    },
+    { status: 409 },
+  )
+/**
+ * Proteção do menor (07/12/2026): a fala gravada pela criança nunca fica pública (Mural, link de
+ * jogar, remix). Entregar à professora e a galeria da aula não passam por aqui. A frase e o código
+ * são os de todos os caminhos (`core/studio/recorded-voice`).
+ */
+const recordedVoice = (who: 'author' | 'viewer' = 'author') =>
+  NextResponse.json(
+    {
+      error: {
+        code: STUDIO_RECORDED_VOICE,
+        // Quem publica lê "a sua voz"; quem só abre o link (o visitante, o remix), a frase neutra.
+        message:
+          who === 'author' ? STUDIO_RECORDED_VOICE_REFUSAL : STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+      },
+    },
+    { status: 409 },
+  )
 /** The client shows `error.message`; without it the author only saw a generic failure. */
 const projectTooLarge = () =>
   NextResponse.json(
@@ -175,6 +237,22 @@ const coverTooBig = (form: FormData) => {
 
 /** Slug do servidor do Mural (kids). Só a vitrine kids chama estas rotas. */
 const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/
+
+/**
+ * O "De onde veio" que o Estúdio do Construtor manda (campo `origem`, JSON de [{tipo, quantidade}]).
+ * Cosmético: ausente ou inválido não barra a publicação, só não vai ao post (`{}`). A lista vazia
+ * vale ("Tudo foi feito aqui no Estúdio").
+ */
+function origemDoForm(form: FormData): { origem?: OrigemDoPost } {
+  const bruto = form.get('origem')
+  if (typeof bruto !== 'string' || !bruto || bruto.length > 2000) return {}
+  try {
+    const origem = normalizarOrigem(JSON.parse(bruto))
+    return origem ? { origem } : {}
+  } catch {
+    return {}
+  }
+}
 
 const COVER_MAX_BYTES = 4 * 1024 * 1024 // print do jogo (WebP/PNG)
 const PROJECT_MAX_BYTES = 6 * 1024 * 1024 // projeto auto-suficiente (assets data URLs)
@@ -310,20 +388,162 @@ function commitCountPlay(ip: string, playId: string): void {
 
 /**
  * Rotas do "Compartilhar" do Estúdio (consumidas pelo community-kids):
- * - `POST /api/studio/describe` — rascunho da descrição via OpenRouter (servidor), fail-soft.
+ * - `POST /api/studio/describe` — rascunho da descrição pelo serviço de IA (servidor), fail-soft.
  * - `POST /api/studio/publish` — print→R2 público, projeto→R2 privado, post no Mural + link de jogar.
  * - `GET  /api/studio/play/:id` — PÚBLICO (sem login): stream do projeto do R2 (mesma origem).
  * - `POST /api/studio/cleanup` — S2S do hub (HMAC): apaga os artefatos R2 ao MODERAR-apagar o post.
  */
+export const MURAL_PEDIDO_NECESSARIO =
+  'Para mostrar no Mural, peça para um adulto primeiro: no Mural, toque em Mostrar uma criação.'
+
+/** O pedido por projeto é adicional ao aceite para o Mural e à moderação. */
+async function muralPedidoAprovado(
+  gate: MuralPedidoGate,
+  profileId: string,
+  projetoId: string | null,
+  signal: AbortSignal,
+  contexto?: { titulo: string; pedir: boolean },
+): Promise<string | null | NextResponse> {
+  try {
+    if (!(await gate.exigePedido(profileId, signal))) return contexto?.pedir ? invalid() : null
+    // Um pedido explícito nunca publica, mesmo se o responsável aprovou em outra aba.
+    if (contexto?.pedir && projetoId) {
+      await gate.pedir(projetoId, contexto.titulo, signal)
+      return NextResponse.json({ familyReview: 'requested' })
+    }
+    const recusa = NextResponse.json(
+      {
+        error: {
+          code: contexto ? 'MURAL_PEDIDO_DA_ATIVIDADE' : 'MURAL_PEDIDO_NECESSARIO',
+          message: contexto
+            ? 'Confira os combinados e peça a um adulto da família.'
+            : MURAL_PEDIDO_NECESSARIO,
+        },
+      },
+      { status: 403 },
+    )
+    if (!projetoId) return recusa
+    return (await gate.pedidoAprovado(projetoId, signal)) ?? recusa
+  } catch {
+    return NextResponse.json(
+      {
+        error: {
+          code: 'MURAL_PEDIDO_INDISPONIVEL',
+          message: 'Não deu para conferir o pedido do Mural agora. Tente de novo daqui a pouco.',
+        },
+      },
+      { status: 503 },
+    )
+  }
+}
+
 export function createStudioRoutes(deps: {
   hub: HubClient
   members: MembersClient
   media: MediaModule
   audience?: 'adult' | 'kids'
+  /**
+   * Mural do Explorador (11/12/2026): a publicação livre no Mural dos Criadores da criança com menos de 13
+   * anos só passa com o pedido aprovado por um adulto. Ausente (o adulto, os testes antigos) = sem
+   * pedido, como sempre.
+   */
+  muralPedidos?: MuralPedidoGate
 }) {
   const { hub, members, media } = deps
   const audience = deps.audience ?? 'kids'
   const muralSpaceSlug = CREATOR_SHOWCASE_SLUGS[audience]
+  async function conferirMural(
+    req: Request,
+    form: FormData,
+    wall: string,
+    profileId: string,
+    projetoId: string | null,
+    envio: EnvioMural,
+    titulo?: string,
+  ) {
+    const pedir = form.get('familyRequest') === '1'
+    if (audience === 'kids' && wall === muralSpaceSlug && pilotoMural(process.env)) {
+      const gate = deps.muralPedidos
+      try {
+        if (!gate?.idade || !projetoId) throw new Error('Perfil não conferido')
+        const resultado = await analisarEnvio(envio, form)
+        if (!resultado)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'MURAL_CONTATO_EXTERNO',
+                message: 'Retire links, telefones e e-mails para compartilhar o jogo.',
+              },
+            },
+            { status: 422 },
+          )
+        const { revisao, modelo } = resultado
+        const idade = await gate.idade(profileId, req.signal)
+        if (idade !== null && idade >= 18 && idade <= 120)
+          return pedir ? invalid() : (res: NextResponse) => res
+        if (idade === null || idade < 0 || idade > 17) throw new Error('Idade não conferida')
+        if (!modelo || pedir)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'MURAL_AJUSTAR_JOGO',
+                message:
+                  'Seu jogo continua guardado. Para compartilhar, use um modelo do Mural sem fotos, gravações ou textos pessoais.',
+              },
+            },
+            { status: 422 },
+          )
+        const triagem: TriagemMural = { versao: revisao.versao, modelo }
+        return Object.assign(
+          async (res: NextResponse, playId: string) => {
+            if (res.status === 200 && !(await res.clone().json()).awaitingModeration) {
+              for (let i = 0; i < 2; i++) {
+                try {
+                  await gate.pedir(
+                    projetoId,
+                    envio.titulo,
+                    AbortSignal.timeout(3500),
+                    revisao,
+                    playId,
+                  )
+                  break
+                } catch {
+                  if (i === 1) console.warn('[mural] aviso de publicação indisponível')
+                }
+              }
+            }
+            return res
+          },
+          { triagem },
+        )
+      } catch {
+        return NextResponse.json(
+          {
+            error: {
+              code: 'MURAL_PEDIDO_INDISPONIVEL',
+              message: 'Não deu para conferir a versão agora. Tente novamente.',
+            },
+          },
+          { status: 503 },
+        )
+      }
+    }
+    if (!deps.muralPedidos || audience !== 'kids' || wall !== muralSpaceSlug)
+      return pedir ? invalid() : (response: NextResponse, _playId: string) => response
+    if (pedir && !titulo) return invalid()
+    const pedido = await muralPedidoAprovado(
+      deps.muralPedidos,
+      profileId,
+      projetoId,
+      req.signal,
+      titulo ? { titulo, pedir } : undefined,
+    )
+    if (pedido instanceof NextResponse) return pedido
+    return async (response: NextResponse, playId: string) => {
+      if (pedido && response.status === 200) await deps.muralPedidos?.publicado(pedido, playId)
+      return response
+    }
+  }
   // Next may reconstruct request.url with an internal host behind a reverse proxy.
   // The published frame must authorize the public app, never a forwarded project-supplied URL.
   const publicationParentOrigin = (request: Request) =>
@@ -346,10 +566,19 @@ export function createStudioRoutes(deps: {
       pro: project.kind === 'pro',
       extensions: project.installedExtensions.map((extension) => extension.id).slice(0, 8),
     })
+  // O Hub recebeu o jogo. A URL de jogar só existe para o público após a moderação.
+  function awaitingModeration(playId: string, project: EditableStudioProject | null) {
+    return NextResponse.json({
+      awaitingModeration: true,
+      ...(retained(project) ? { publicationId: playId } : {}),
+    })
+  }
+
   function resolvePreparation(
     result: Awaited<ReturnType<HubClient['prepareShowcaseThreadStudio']>>,
     project: EditableStudioProject | null,
     snapshotHash: string,
+    spaceSlug: string,
     expectedPlayId?: string,
   ) {
     if (result.status !== 200 || !result.body)
@@ -367,6 +596,8 @@ export function createStudioRoutes(deps: {
       return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
     if (prepared.state === 'finalized') {
       const thread = prepared.thread
+      if (thread?.status === 'pending' && thread.playId && UUID_RE.test(thread.playId))
+        return awaitingModeration(thread.playId, project)
       if (thread?.status !== 'visible' || !thread.playId || !UUID_RE.test(thread.playId))
         return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
       const hasHistory =
@@ -374,7 +605,7 @@ export function createStudioRoutes(deps: {
         thread.studioMeta?.pro === true ||
         thread.studioMeta?.programmingLanguage === 'python'
       return NextResponse.json({
-        muralUrl: `/${muralSpaceSlug}?thread=${encodeURIComponent(thread.id)}`,
+        muralUrl: wallUrl(spaceSlug, thread.id),
         playUrl: `/jogar/${thread.playId}`,
         ...(hasHistory ? { publicationId: thread.playId } : {}),
         deduped: true,
@@ -473,19 +704,21 @@ export function createStudioRoutes(deps: {
     })
   }
 
-  async function proPublicationAccess(user: { role: string }): Promise<NextResponse | null> {
+  async function proPublicationAccess(user: {
+    role: string
+    status: string
+    act?: unknown
+  }): Promise<NextResponse | null> {
     if (audience === 'adult' && isPrivilegedRole(user.role)) return null
     const progress = await members.getGamification()
     if (progress.status !== 200 || !progress.body)
       return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-    const kids = audience === 'kids' ? kidsJourneyAccess(progress.body) : null
-    if (audience === 'kids' && !kids)
+    // As ferramentas da faixa (Trilhas por faixa, T8), iguais para a criança e o adulto.
+    const tools = learnerToolsForSession(progress.body, user)
+    if (!tools)
       return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-    const pro =
-      audience === 'adult'
-        ? progress.body.journey?.capabilities.includes('pro') === true
-        : kids !== null && hasKidsCapability(kids, 'studio') && hasKidsCapability(kids, 'pro')
-    if (!pro) return NextResponse.json({ error: { code: 'FORBIDDEN_MODE' } }, { status: 403 })
+    if (!hasTool(tools, 'studio') || !hasTool(tools, 'pro'))
+      return NextResponse.json({ error: { code: 'FORBIDDEN_MODE' } }, { status: 403 })
     return null
   }
 
@@ -542,6 +775,39 @@ export function createStudioRoutes(deps: {
   }
 
   type ExistingPublication = Extract<StudioPublicationPreparation, { state: 'existing' }>
+
+  /**
+   * O mural do formulário (lote 17, seção 4.5): só no Kids; ausente = o Mural dos Criadores, como
+   * antes; fora de `isKidsWallSlug` = `null` (400). No adulto o campo é ignorado.
+   */
+  const wallOf = (form: FormData): string | null =>
+    audience === 'kids' ? readWallFromForm(form, muralSpaceSlug) : muralSpaceSlug
+
+  /**
+   * O post do projeto está em outro mural (o hub novo diz qual em `existing.wall`): a troca. Com o
+   * hub de antes (sem `wall`) ou no adulto, nunca há troca.
+   */
+  const needsMove = (existing: ExistingPublication, spaceSlug: string): boolean =>
+    audience === 'kids' &&
+    typeof existing.wall?.slug === 'string' &&
+    existing.wall.slug !== spaceSlug
+
+  /**
+   * A troca de mural (regra adotada 64), chamada por `updateExistingPublication` depois das
+   * conferências e da revisão do jogo: o hub confere o destino como numa publicação. Recusa = a
+   * resposta do hub, com o código e a frase (`WALL_CLOSED`, `SHOWCASE_MOVE_NOT_ALLOWED`...).
+   */
+  async function moveExisting(
+    existing: ExistingPublication,
+    spaceSlug: string,
+  ): Promise<StudioShowcaseMove | NextResponse> {
+    const moved = await hub.moveShowcase({ playId: existing.playId, spaceSlug })
+    if (moved.status !== 200 || !moved.body?.thread)
+      return NextResponse.json(showcaseFailureBody(moved.body, 'SHOWCASE_FAILED'), {
+        status: moved.status === 200 ? 502 : moved.status,
+      })
+    return moved.body
+  }
   const unchanged = () =>
     NextResponse.json(
       {
@@ -553,9 +819,32 @@ export function createStudioRoutes(deps: {
       { status: 409 },
     )
 
+  /** A frase da troca que entrou com a atualização do post que não entrou (lote 17). */
+  const MOVED_WITHOUT_UPDATE =
+    'Seu jogo mudou de mural, mas a descrição e a capa novas não entraram agora. Tente de novo mais tarde.'
+
+  const kindChanged = () =>
+    NextResponse.json(
+      {
+        error: {
+          code: 'SHOWCASE_KIND_CHANGED',
+          message:
+            'Este projeto virou outro tipo de jogo depois de publicado e não pode atualizar o post de antes. Publique como jogo novo.',
+        },
+      },
+      { status: 409 },
+    )
+
   /**
    * Republicar o MESMO projeto: uma versão nova atrás do mesmo link /jogar e o post do
    * Mural atualizado (descrição, capa), mantendo comentários, jogadas e a data.
+   *
+   * Com a troca de mural (lote 17, `move`), a ordem garante que nada se mexe à toa: primeiro tudo o
+   * que pode recusar sem efeito (o jogo publicado, o serviço de versões e o tipo do jogo quando o
+   * jogo mudou), depois a revisão do jogo, depois a troca e por último a atualização do post. Com
+   * o jogo IGUAL não há `SHOWCASE_UNCHANGED` (mudar de mural já é a mudança) nem revisão, e o post
+   * só é atualizado se o texto ou a capa mudaram. Se algo falhar DEPOIS de mover, a resposta diz
+   * que o jogo mudou de mural (`moved: true`) com um aviso, nunca um erro que esconda a troca.
    */
   async function updateExistingPublication(options: {
     req: Request
@@ -570,44 +859,91 @@ export function createStudioRoutes(deps: {
     clientIdempotencyKey: string
     form: FormData
     defaultCoverUrl?: string | null
+    /** O mural do post (o escolhido): o `muralUrl` da resposta e o destino da troca. */
+    spaceSlug: string
+    /** O post está em outro mural: a troca (lote 17, regra adotada 64). */
+    move?: boolean
+    /**
+     * O texto que vai ao post, para saber se mudou em relação ao de agora (na troca com o jogo
+     * igual). `title` só no Estúdio livre (na aula o título é o da autora).
+     */
+    postText: { description: string; title?: string; origem?: OrigemDoPost }
     update: (coverImageUrl: string | null) => Promise<GatewayResponse<StudioPublicationUpdate>>
   }): Promise<NextResponse> {
     const { req, existing, owner, project, clientIdempotencyKey } = options
     const playId = existing.playId
+    const done = (threadId: string, extra?: { moved: true; notice?: string }) =>
+      NextResponse.json(
+        {
+          muralUrl: wallUrl(options.spaceSlug, threadId),
+          playUrl: `/jogar/${playId}`,
+          publicationId: playId,
+          updated: true,
+          ...extra,
+        },
+        { status: 200 },
+      )
+    let gameChanged = true
     try {
-      if (!retained(project))
-        throw new StudioPublicationError(
-          503,
-          'Atualizar o jogo publicado ainda não está disponível neste ambiente.',
+      if (options.move) {
+        const published = await publishedGame(playId, owner, req.signal)
+        gameChanged = !(
+          published.fingerprint && published.fingerprint === studioGameFingerprint(project)
         )
-      const published = await publishedGame(playId, owner, req.signal)
-      if (published.kind && published.kind !== publicationKind(project))
-        return NextResponse.json(
-          {
-            error: {
-              code: 'SHOWCASE_KIND_CHANGED',
-              message:
-                'Este projeto virou outro tipo de jogo depois de publicado e não pode atualizar o post de antes. Publique como jogo novo.',
-            },
-          },
-          { status: 409 },
-        )
-      if (published.fingerprint && published.fingerprint === studioGameFingerprint(project))
-        return unchanged()
-      await publishRevision({
-        project,
-        requiredPintaRuntimeFeatures: options.requiredPintaRuntimeFeatures ?? [],
-        source: options.projectBytes.toString('utf8'),
-        playId,
-        owner,
-        requestId: clientIdempotencyKey,
-        expectedVersion: published.version,
-        parentOrigin: publicationParentOrigin(req),
-        signal: req.signal,
-        context: options.context,
-      })
+        if (gameChanged) {
+          if (!retained(project))
+            throw new StudioPublicationError(
+              503,
+              'Atualizar o jogo publicado ainda não está disponível neste ambiente.',
+            )
+          if (published.kind && published.kind !== publicationKind(project)) return kindChanged()
+          await publishRevision({
+            project,
+            requiredPintaRuntimeFeatures: options.requiredPintaRuntimeFeatures ?? [],
+            source: options.projectBytes.toString('utf8'),
+            playId,
+            owner,
+            requestId: clientIdempotencyKey,
+            expectedVersion: published.version,
+            parentOrigin: publicationParentOrigin(req),
+            signal: req.signal,
+            context: options.context,
+          })
+        }
+      } else {
+        if (!retained(project))
+          throw new StudioPublicationError(
+            503,
+            'Atualizar o jogo publicado ainda não está disponível neste ambiente.',
+          )
+        const published = await publishedGame(playId, owner, req.signal)
+        if (published.kind && published.kind !== publicationKind(project)) return kindChanged()
+        if (published.fingerprint && published.fingerprint === studioGameFingerprint(project))
+          return unchanged()
+        await publishRevision({
+          project,
+          requiredPintaRuntimeFeatures: options.requiredPintaRuntimeFeatures ?? [],
+          source: options.projectBytes.toString('utf8'),
+          playId,
+          owner,
+          requestId: clientIdempotencyKey,
+          expectedVersion: published.version,
+          parentOrigin: publicationParentOrigin(req),
+          signal: req.signal,
+          context: options.context,
+        })
+      }
     } catch (error) {
       return publicationError(error)
+    }
+
+    // A troca de mural, depois de tudo o que podia recusar sem efeito. Recusa = a resposta do hub
+    // com o código e a frase; nada foi movido.
+    let moved: StudioShowcaseMove | null = null
+    if (options.move) {
+      const result = await moveExisting(existing, options.spaceSlug)
+      if (result instanceof NextResponse) return result
+      moved = result
     }
 
     // Capa nova só quando a criança escolheu outra; sem ela o post mantém a atual.
@@ -645,12 +981,31 @@ export function createStudioRoutes(deps: {
       coverImageUrl = options.defaultCoverUrl
     }
 
-    const r = await options.update(coverImageUrl)
+    // Na troca com o jogo igual, o post só é atualizado se o texto ou a capa mudaram.
+    if (moved && !gameChanged) {
+      const thread = existing.thread
+      const textChanged =
+        options.postText.description !== thread.body ||
+        (options.postText.title !== undefined && options.postText.title !== thread.title) ||
+        JSON.stringify(options.postText.origem ?? null) !== JSON.stringify(thread.origem ?? null)
+      const coverChanged = coverImageUrl !== null && coverImageUrl !== thread.coverImageUrl
+      if (!textChanged && !coverChanged) return done(moved.thread.id, { moved: true })
+    }
+
+    // A resposta do hub pode vir sem corpo (rede, 5xx): o `null` é conferido logo abaixo.
+    let r: GatewayResponse<StudioPublicationUpdate | null>
+    try {
+      r = await options.update(coverImageUrl)
+    } catch {
+      r = { status: 503, body: null }
+    }
     if (r.status !== 200 || !r.body) {
       if (uploadedCoverKey) {
         await retireStudioPublicationCover(uploadedCoverKey).catch(() => {})
         await acknowledgeStudioCoverCandidate(audience, playId, uploadedCoverKey).catch(() => {})
       }
+      // O jogo já mudou de mural: a resposta diz isso, com o aviso do que não entrou.
+      if (moved) return done(moved.thread.id, { moved: true, notice: MOVED_WITHOUT_UPDATE })
       return NextResponse.json(showcaseFailureBody(r.body, 'SHOWCASE_FAILED'), {
         status: r.status === 200 ? 502 : r.status,
       })
@@ -667,15 +1022,8 @@ export function createStudioRoutes(deps: {
         // A intenção durável da capa nova reconcilia depois.
       }
     }
-    return NextResponse.json(
-      {
-        muralUrl: `/${muralSpaceSlug}?thread=${encodeURIComponent(thread.id)}`,
-        playUrl: `/jogar/${playId}`,
-        publicationId: playId,
-        updated: true,
-      },
-      { status: 200 },
-    )
+    if (thread.status === 'pending') return awaitingModeration(playId, project)
+    return done(thread.id, moved ? { moved: true } : undefined)
   }
 
   const studioDescribe = {
@@ -684,9 +1032,10 @@ export function createStudioRoutes(deps: {
       if (sess instanceof NextResponse) return sess
       if (audience === 'adult' && !isPrivilegedRole(sess.role)) {
         const progress = await members.getGamification()
-        if (progress.status !== 200 || !progress.body?.journey)
+        const tools = progress.status === 200 ? learnerToolsForSession(progress.body, sess) : null
+        if (!tools)
           return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-        if (!progress.body.journey.capabilities.includes('ai'))
+        if (!hasTool(tools, 'ai'))
           return NextResponse.json({ error: { code: 'AI_NOT_UNLOCKED' } }, { status: 403 })
       }
       if (describeRateLimited(sess.id)) {
@@ -732,9 +1081,13 @@ export function createStudioRoutes(deps: {
       const blockId = String(form.get('blockId') ?? '')
       const clientIdempotencyKey = String(form.get('clientIdempotencyKey') ?? '')
       const description = String(form.get('description') ?? '').trim()
+      const authorship = parseShowcaseAuthorship(form.get('authorship'))
       if (!UUID_RE.test(lessonId) || !UUID_RE.test(blockId)) return invalid()
       if (!UUID_RE.test(clientIdempotencyKey)) return invalid()
       if (description.length < 1 || description.length > 280) return invalid()
+      const comOrigem = origemDoForm(form)
+      const wallSlug = wallOf(form)
+      if (wallSlug === null) return invalid()
 
       // Projeto auto-suficiente (JSON com assets data URLs). Persistimos já normalizado:
       // o player público espera o contrato completo do Project e não pode depender de
@@ -783,6 +1136,8 @@ export function createStudioRoutes(deps: {
           )
         const project = await prepareEditableStudioProject(submitted.body.project)
         if (!project) return invalid()
+        if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice()
         publicationProject = await prepareStudioPublicProject(project)
         requiredPintaRuntimeFeatures = studioRequiredPintaRuntimeFeatures(project)
         studioMeta = publicMetadata(project)
@@ -809,29 +1164,51 @@ export function createStudioRoutes(deps: {
       } catch (error) {
         return publicationError(error)
       }
+      const fecharPedido = await conferirMural(
+        req,
+        form,
+        wallSlug,
+        sess.id,
+        `sz_aula_${lessonId.toLowerCase()}_${blockId.toLowerCase()}`,
+        {
+          bytes: projectBytes,
+          titulo: payload.body.title?.trim() || 'Projeto da aula',
+          descricao: description,
+          autoria: authorship,
+          origem: comOrigem.origem,
+          capaPadrao: payload.body.defaultCoverUrl,
+        },
+        payload.body.title?.trim() || 'Projeto da aula',
+      )
+      if (fecharPedido instanceof NextResponse) return fecharPedido
+      const revisao =
+        'triagem' in fecharPedido ? { triagem: fecharPedido.triagem as TriagemMural } : {}
       const snapshotHash = createHash('sha256').update(projectBytes).digest('hex')
       const preparation = resolvePreparation(
         await hub.prepareShowcaseThreadStudio({
+          ...revisao,
           publisher: {
             authorId: sess.id,
             accountId: sess.activeProfile?.accountId ?? sess.id,
             audience,
           },
-          spaceSlug: muralSpaceSlug,
+          spaceSlug: wallSlug,
           lessonId,
           blockId,
           description,
           clientIdempotencyKey,
           snapshotHash,
           studioMeta,
+          ...comOrigem,
         }),
         publicationProject,
         snapshotHash,
+        wallSlug,
       )
       if (preparation instanceof NextResponse) return preparation
       if (preparation.state === 'existing') {
         if (!publicationProject) return invalid()
-        return updateExistingPublication({
+        const updated = await updateExistingPublication({
           req,
           sessionId: sess.id,
           owner,
@@ -843,14 +1220,18 @@ export function createStudioRoutes(deps: {
           clientIdempotencyKey,
           form,
           defaultCoverUrl: payload.body.defaultCoverUrl ?? null,
+          spaceSlug: wallSlug,
+          move: needsMove(preparation, wallSlug),
+          postText: { description, ...comOrigem },
           update: (coverImageUrl) =>
             hub.updateShowcaseThreadStudio({
+              ...revisao,
               publisher: {
                 authorId: sess.id,
                 accountId: sess.activeProfile?.accountId ?? sess.id,
                 audience,
               },
-              spaceSlug: muralSpaceSlug,
+              spaceSlug: wallSlug,
               lessonId,
               blockId,
               coverImageUrl,
@@ -858,8 +1239,11 @@ export function createStudioRoutes(deps: {
               playId: preparation.playId,
               clientIdempotencyKey,
               studioMeta,
+              ...(authorship !== undefined ? { authorship } : {}),
+              ...comOrigem,
             }),
         })
+        return fecharPedido(updated, preparation.playId)
       }
       const { playId, reservationId } = preparation
       try {
@@ -983,6 +1367,7 @@ export function createStudioRoutes(deps: {
 
       // 4. Cria o post no Mural (o hub re-valida elegibilidade + autor do header).
       const r = await hub.createShowcaseThreadStudio({
+        ...revisao,
         reservationId,
         snapshotHash,
         publisher: {
@@ -990,7 +1375,7 @@ export function createStudioRoutes(deps: {
           accountId: sess.activeProfile?.accountId ?? sess.id,
           audience,
         },
-        spaceSlug: muralSpaceSlug,
+        spaceSlug: wallSlug,
         lessonId,
         blockId,
         coverImageUrl,
@@ -998,6 +1383,8 @@ export function createStudioRoutes(deps: {
         playId,
         clientIdempotencyKey,
         studioMeta,
+        ...(authorship !== undefined ? { authorship } : {}),
+        ...comOrigem,
       })
       if (r.status !== 200 || !r.body) {
         return NextResponse.json(showcaseFailureBody(r.body, 'SHOWCASE_FAILED'), {
@@ -1027,18 +1414,21 @@ export function createStudioRoutes(deps: {
           await commitStudioCoverCandidate(audience, playId, uploadedCoverKey).catch(() => {})
         }
       }
+      if (r.body.thread.status === 'pending')
+        return fecharPedido(awaitingModeration(resolvedPlayId, publicationProject), resolvedPlayId)
       if (r.body.thread.status !== 'visible') {
         return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
       }
-      return NextResponse.json(
+      const response = NextResponse.json(
         {
-          muralUrl: `/${muralSpaceSlug}?thread=${encodeURIComponent(threadId)}`,
+          muralUrl: wallUrl(wallSlug, threadId),
           playUrl: `/jogar/${resolvedPlayId}`,
           ...(retained(publicationProject) ? { publicationId: resolvedPlayId } : {}),
           deduped: r.body.deduped,
         },
         { status: 200 },
       )
+      return fecharPedido(response, resolvedPlayId)
     },
   }
 
@@ -1053,9 +1443,10 @@ export function createStudioRoutes(deps: {
       if (sess instanceof NextResponse) return sess
       if (audience === 'adult' && !isPrivilegedRole(sess.role)) {
         const progress = await members.getGamification()
-        if (progress.status !== 200 || !progress.body?.journey)
+        const tools = progress.status === 200 ? learnerToolsForSession(progress.body, sess) : null
+        if (!tools)
           return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-        if (!progress.body.journey.capabilities.includes('studio'))
+        if (!hasTool(tools, 'studio'))
           return NextResponse.json({ error: { code: 'JOURNEY_LOCKED' } }, { status: 403 })
         const access = await members.checkStudioAccess()
         if (access.status !== 200 || access.body?.access?.['estudio-completo'] !== true)
@@ -1081,9 +1472,11 @@ export function createStudioRoutes(deps: {
       const title = String(form.get('title') ?? '').trim()
       const description = String(form.get('description') ?? '').trim()
       const clientIdempotencyKey = String(form.get('clientIdempotencyKey') ?? '')
+      const authorship = parseShowcaseAuthorship(form.get('authorship'))
       if (!UUID_RE.test(clientIdempotencyKey)) return invalid()
       if (title.length < 1 || title.length > 200) return invalid()
       if (description.length < 1 || description.length > 280) return invalid()
+      const comOrigem = origemDoForm(form)
       // Tag do DESAFIO do mês — repassada FROUXA (formato só): o gate real (posse
       // Clube+Estúdio + mês corrente) é o do hub, com drop silencioso da tag.
       const rawChallenge = String(form.get('challengeKey') ?? '')
@@ -1093,10 +1486,16 @@ export function createStudioRoutes(deps: {
       const asNewPost = form.get('asNewPost') === '1'
       const rawAdopt = String(form.get('adoptPlayId') ?? '')
       const adoptPlayId = UUID_RE.test(rawAdopt) ? rawAdopt : null
+      const wallSlug = wallOf(form)
+      if (wallSlug === null) return invalid()
+      // O desafio do mês é da prateleira do Mural dos Criadores: fora dele a tag nem vai (o hub
+      // também a derruba).
+      const wallChallenge = wallSlug === muralSpaceSlug ? challengeKey : null
 
       const liveWorkspaceId = String(form.get('liveWorkspaceId') ?? '')
       const liveRevision = Number(form.get('liveRevision') ?? 0)
       let liveSnapshot: {
+        title?: string
         project: Record<string, unknown>
         playId: string
         publicationToken: string
@@ -1143,6 +1542,8 @@ export function createStudioRoutes(deps: {
             : null)
         const project = await prepareEditableStudioProject(rawProject)
         if (!project) return invalid()
+        if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice()
         publicationProject = await prepareStudioPublicProject(project)
         requiredPintaRuntimeFeatures = studioRequiredPintaRuntimeFeatures(project)
         studioMeta = publicMetadata(project)
@@ -1170,9 +1571,33 @@ export function createStudioRoutes(deps: {
             { status: access.status >= 500 ? 503 : 403 },
           )
       }
+      // A oficina e a aula não aparecem na galeria do Estúdio livre. A identidade da
+      // atividade e o título vêm da entrega que o Members acabou de validar.
+      if (sourceProjectId && /^sz_(aula|oficina)_/.test(sourceProjectId)) return invalid()
+      const fecharPedido = await conferirMural(
+        req,
+        form,
+        wallSlug,
+        sess.id,
+        liveSnapshot ? `sz_oficina_${liveWorkspaceId.toLowerCase()}` : sourceProjectId,
+        {
+          bytes: projectBytes,
+          titulo: title,
+          descricao: description,
+          autoria: authorship,
+          origem: comOrigem.origem,
+          desafio: challengeKey,
+          livre: !liveSnapshot,
+        },
+        liveSnapshot ? liveSnapshot.title?.trim() || 'Projeto da oficina' : undefined,
+      )
+      if (fecharPedido instanceof NextResponse) return fecharPedido
+      const revisao =
+        'triagem' in fecharPedido ? { triagem: fecharPedido.triagem as TriagemMural } : {}
       const snapshotHash = createHash('sha256').update(projectBytes).digest('hex')
       const preparation = resolvePreparation(
         await hub.prepareShowcaseThreadStudioStandalone({
+          ...revisao,
           publisher: {
             authorId: sess.id,
             accountId: sess.activeProfile?.accountId ?? sess.id,
@@ -1188,25 +1613,27 @@ export function createStudioRoutes(deps: {
                 },
               }
             : {}),
-          spaceSlug: muralSpaceSlug,
+          spaceSlug: wallSlug,
           title,
           description,
           clientIdempotencyKey,
-          challengeKey: liveSnapshot ? null : challengeKey,
+          challengeKey: liveSnapshot ? null : wallChallenge,
           snapshotHash,
           studioMeta,
+          ...comOrigem,
           ...(sourceProjectId ? { sourceProjectId } : {}),
           ...(adoptPlayId && !liveSnapshot ? { adoptPlayId } : {}),
           ...(asNewPost && !liveSnapshot ? { asNewPost: true } : {}),
         }),
         publicationProject,
         snapshotHash,
+        wallSlug,
         liveSnapshot?.playId,
       )
       if (preparation instanceof NextResponse) return preparation
       if (preparation.state === 'existing') {
         if (!publicationProject) return invalid()
-        return updateExistingPublication({
+        const updated = await updateExistingPublication({
           req,
           sessionId: sess.id,
           owner,
@@ -1219,8 +1646,12 @@ export function createStudioRoutes(deps: {
             : { kind: 'free' },
           clientIdempotencyKey,
           form,
+          spaceSlug: wallSlug,
+          move: needsMove(preparation, wallSlug),
+          postText: { description, title, ...comOrigem },
           update: (coverImageUrl) =>
             hub.updateShowcaseThreadStudioStandalone({
+              ...revisao,
               publisher: {
                 authorId: sess.id,
                 accountId: sess.activeProfile?.accountId ?? sess.id,
@@ -1236,7 +1667,7 @@ export function createStudioRoutes(deps: {
                     },
                   }
                 : {}),
-              spaceSlug: muralSpaceSlug,
+              spaceSlug: wallSlug,
               title,
               description,
               coverImageUrl,
@@ -1244,8 +1675,11 @@ export function createStudioRoutes(deps: {
               clientIdempotencyKey,
               ...(sourceProjectId ? { sourceProjectId } : {}),
               studioMeta,
+              ...(authorship !== undefined ? { authorship } : {}),
+              ...comOrigem,
             }),
         })
+        return fecharPedido(updated, preparation.playId)
       }
       const { playId, reservationId } = preparation
       try {
@@ -1370,6 +1804,7 @@ export function createStudioRoutes(deps: {
 
       // Cria o post no Mural (o hub re-valida a POSSE do produto + autor do header).
       const r = await hub.createShowcaseThreadStudioStandalone({
+        ...revisao,
         reservationId,
         snapshotHash,
         publisher: {
@@ -1387,14 +1822,16 @@ export function createStudioRoutes(deps: {
               },
             }
           : {}),
-        spaceSlug: muralSpaceSlug,
+        spaceSlug: wallSlug,
         title,
         description,
         coverImageUrl,
         playId,
         clientIdempotencyKey,
-        challengeKey: liveSnapshot ? null : challengeKey,
+        challengeKey: liveSnapshot ? null : wallChallenge,
         studioMeta,
+        ...(authorship !== undefined ? { authorship } : {}),
+        ...comOrigem,
         // A identidade do projeto vai também na finalização: é dela que o hub grava o
         // vínculo do post (sem isso, a próxima publicação criaria outro post).
         ...(sourceProjectId ? { sourceProjectId } : {}),
@@ -1429,17 +1866,22 @@ export function createStudioRoutes(deps: {
           await commitStudioCoverCandidate(audience, playId, uploadedCoverKey).catch(() => {})
         }
       }
+      if (r.body.thread.status === 'pending')
+        return fecharPedido(awaitingModeration(resolvedPlayId, publicationProject), resolvedPlayId)
       if (r.body.thread.status !== 'visible') {
         return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
       }
-      return NextResponse.json(
-        {
-          muralUrl: `/${muralSpaceSlug}?thread=${encodeURIComponent(threadId)}`,
-          playUrl: `/jogar/${resolvedPlayId}`,
-          ...(retained(publicationProject) ? { publicationId: resolvedPlayId } : {}),
-          deduped: r.body.deduped,
-        },
-        { status: 200 },
+      return fecharPedido(
+        NextResponse.json(
+          {
+            muralUrl: wallUrl(wallSlug, threadId),
+            playUrl: `/jogar/${resolvedPlayId}`,
+            ...(retained(publicationProject) ? { publicationId: resolvedPlayId } : {}),
+            deduped: r.body.deduped,
+          },
+          { status: 200 },
+        ),
+        resolvedPlayId,
       )
     },
   }
@@ -1453,8 +1895,14 @@ export function createStudioRoutes(deps: {
       if (!UUID_RE.test(id))
         return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
       const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
-      const wouldCount = peekCountPlay(ip, id)
-      const playable = await hub.resolveStudioPlay(id, wouldCount)
+      const remix = new URL(req.url).searchParams.get('remix') === '1'
+      const viewer = remix ? await media.requireUploadSession(req) : null
+      if (viewer instanceof NextResponse) return viewer
+      if (viewer?.kids?.kind === 'support')
+        return NextResponse.json({ error: { code: 'IMPERSONATION_READONLY' } }, { status: 403 })
+      const wouldCount = !remix && peekCountPlay(ip, id)
+      // MP-26: a jogada só conta DEPOIS da autorização (abaixo); aqui só a visibilidade.
+      const playable = await hub.resolveStudioPlay(id, false)
       if (playable.status >= 500) {
         return NextResponse.json(playable.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, {
           status: playable.status,
@@ -1467,8 +1915,6 @@ export function createStudioRoutes(deps: {
       ) {
         return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
       }
-      // Visível confirmado → grava o dedupe (não polui o mapa com playIds inexistentes/ocultos).
-      if (wouldCount) commitCountPlay(ip, id)
       try {
         const obj = await r2GetObjectPrivate(PLAY_KEY(id))
         const bytes = await bufferFromStream(obj.body, PROJECT_MAX_BYTES)
@@ -1476,9 +1922,14 @@ export function createStudioRoutes(deps: {
         if (isRetiredStudioPublicationSnapshot(raw))
           return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
         let project = await prepareEditableStudioProject(raw)
+        // Segunda barreira: um snapshot com extensão em construção nunca vai para jogar ou copiar.
+        if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
         let compiledUrl: string | undefined
         let compiledRevision: string | undefined
         let pythonRevision: string | undefined
+        // A revisão EXATA que vai sair (a ativa do serviço de versões); `null` = o primeiro retrato
+        // de um clássico sem histórico.
+        let servedRevision: string | null = null
         if (project?.programmingLanguage === 'python' || project?.kind === 'pro') {
           const published = await callStudioPublication(
             { operation: 'resolve', playId: id },
@@ -1497,6 +1948,7 @@ export function createStudioRoutes(deps: {
             )
               throw new ProjectDocumentError('invalid-document', 'Publicação Python inválida.')
             pythonRevision = published.publication.activeRevision
+            servedRevision = pythonRevision
           } else {
             if (
               project?.programmingLanguage === 'python' ||
@@ -1505,6 +1957,7 @@ export function createStudioRoutes(deps: {
             )
               throw new ProjectDocumentError('invalid-document', 'Publicação Pro inválida.')
             compiledRevision = published.publication.activeRevision
+            servedRevision = compiledRevision
             compiledUrl = studioProPublicationUrl(
               new URL(getEnv().STUDIO_PRO_RUNTIME_URL!).origin,
               id,
@@ -1535,6 +1988,7 @@ export function createStudioRoutes(deps: {
               project = await prepareEditableStudioProject(JSON.parse(published.source))
               if (project?.programmingLanguage === 'python' || project?.kind === 'pro')
                 throw new ProjectDocumentError('invalid-document', 'Publicação clássica inválida.')
+              servedRevision = published.publication.activeRevision
             } else {
               const status = await callStudioPublication(
                 { operation: 'resolve-status', playId: id },
@@ -1550,10 +2004,57 @@ export function createStudioRoutes(deps: {
           }
         }
         if (!project) throw new ProjectDocumentError('invalid-document', 'Projeto inválido.')
+        // Segunda barreira da voz gravada da criança, sobre o que vai mesmo para jogar e copiar: a
+        // versão ativa do serviço de versões (que pode ser uma reativada) ou o retrato antigo.
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice('viewer')
+        // MP-26: a regra comum dos players hospedados, sobre a revisão exata que vai sair, antes
+        // de qualquer byte executável (o jogo, a cópia do remix, o endereço do Pro).
+        const hosted = await authorizeHostedPlay({
+          members,
+          playId: id,
+          audience,
+          revision: servedRevision,
+          surface: remix ? 'remix' : 'play',
+        })
+        if (hosted.kind === 'unavailable')
+          return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+        if (hosted.kind === 'dormant')
+          return NextResponse.json(hostedPlayDormantBody(hosted.decision), {
+            status: 403,
+            headers: { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' },
+          })
+        // Autorizado → conta a jogada (o 1º acesso por ip:playId na janela). A contagem é do Mural:
+        // falhar nela não tira o jogo de ninguém.
+        if (wouldCount) {
+          const counted = await hub.resolveStudioPlay(id, true).catch(() => null)
+          if (counted?.status === 200 && counted.body?.visible === true) commitCountPlay(ip, id)
+        }
         const headers: Record<string, string> = {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'private, no-store',
           'X-Content-Type-Options': 'nosniff',
+        }
+        // O player aberto pergunta de novo quando a cauda dos 12 meses acabar.
+        const hostingUntil = hostedPlayDeadline(hosted)
+        if (hostingUntil) headers['X-Studio-Hosting-Until'] = hostingUntil
+        if (remix) {
+          // A autoria é a do perfil da sessão, nunca a do responsável ou de um
+          // parâmetro do cliente. Sem recibo antigo, não liberar os originais.
+          const owner = await readStudioPublicationOwner(audience, id)
+          const { remixProject } = await import('../server/studio-remix-art')
+          try {
+            const copy = await remixProject(
+              project,
+              Boolean(owner && viewer && viewer.id === owner.authorId),
+            )
+            headers['X-Studio-Remix'] = copy.replaced ? 'substituted' : 'original'
+            return new NextResponse(JSON.stringify(copy.project), { status: 200, headers })
+          } catch {
+            return NextResponse.json(
+              { error: { code: 'REMIX_ART_UNAVAILABLE' } },
+              { status: 422, headers },
+            )
+          }
         }
         if (compiledUrl && compiledRevision) {
           headers['X-Studio-Pro-Url'] = compiledUrl
@@ -1743,19 +2244,46 @@ export function createStudioRoutes(deps: {
       if (!token || supplied.length !== expected.length || !timingSafeEqual(supplied, expected))
         return NextResponse.json({ visible: false }, { status: 401 })
       try {
-        const parsed = z
-          .object({ playId: z.string().uuid() })
-          .strict()
-          .safeParse(await readJsonBodyWithLimit(request, 1024))
-        if (!parsed.success) return invalid()
-        const result = await hub.resolveStudioPlay(parsed.data.playId, false)
-        return NextResponse.json(
-          { visible: result.status === 200 && result.body?.visible === true },
-          { status: result.status >= 500 ? 503 : 200, headers: { 'Cache-Control': 'no-store' } },
-        )
+        // MP-27: o contexto tipado (`public-play`, revisão exata). O Worker anterior mandava só
+        // `{ playId }` (a revisão ativa); a forma antiga vale durante a onda de publicação.
+        const raw = await readJsonBodyWithLimit(request, 1024)
+        const typed = StudioPublicArtifactAuthorizationRequestSchema.safeParse(raw)
+        const legacy = z.object({ playId: z.string().uuid() }).strict().safeParse(raw)
+        if (!typed.success && !legacy.success) return invalid()
+        const playId = typed.success ? typed.data.context.playId : (legacy.data?.playId ?? '')
+        const revision = typed.success ? typed.data.context.revision : null
+        const reply = (body: StudioPublicArtifactAuthorizationReply, status = 200): NextResponse =>
+          NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+        const denied = { visible: false, allowed: false, revision, expiresAt: null }
+        const result = await hub.resolveStudioPlay(playId, false)
+        if (result.status >= 500) return reply(denied, 503)
+        if (result.status !== 200 || result.body?.visible !== true) return reply(denied)
+        // MP-26: os arquivos Pro só saem para quem a regra comum deixa jogar, na revisão pedida.
+        const hosted = await authorizeHostedPlay({
+          members,
+          playId,
+          audience,
+          revision,
+          surface: 'pro-artifact',
+        })
+        if (hosted.kind !== 'playable') return reply(denied)
+        const access = hosted.decision?.artifactAccess
+        return reply({
+          visible: true,
+          allowed: true,
+          revision,
+          expiresAt:
+            revision === null
+              ? null
+              : access && access.revision === revision
+                ? access.expiresAt
+                : // Regra observada com o Members fora: a mesma janela curta de sempre.
+                  Date.now() + STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
+        })
       } catch {
+        // Hub ou Members fora (com a regra ligada): indisponível, nunca "pode servir".
         return NextResponse.json(
-          { visible: false },
+          { visible: false, allowed: false, revision: null, expiresAt: null },
           { status: 503, headers: { 'Cache-Control': 'no-store' } },
         )
       }
@@ -1822,6 +2350,30 @@ export function createStudioRoutes(deps: {
             await publicationStatus(input.context, owner, request.signal, input.compare === true),
             { headers: { 'Cache-Control': 'no-store' } },
           )
+        // Reativar uma versão torna pública a fonte dela: a voz gravada da criança não volta ao
+        // link. A versão que não dá para ler e conferir também não é reativada (desativar segue).
+        if (
+          input.operation === 'activate' &&
+          !input.disabled &&
+          audience === 'kids' &&
+          pilotoMural(process.env)
+        )
+          return NextResponse.json(
+            {
+              error: {
+                code: 'MURAL_REPUBLICAR',
+                message: 'Abra essa versão no Estúdio e compartilhe novamente para a verificação.',
+              },
+            },
+            { status: 409 },
+          )
+        if (input.operation === 'activate' && !input.disabled)
+          await assertRevisionWithoutRecordedVoice(
+            input.playId,
+            input.revision,
+            owner,
+            request.signal,
+          )
         const result = await callStudioPublication({ ...input, owner }, request.signal)
         // Restaurar ou desativar uma versão também é atualizar o jogo publicado.
         if (
@@ -1836,6 +2388,37 @@ export function createStudioRoutes(deps: {
         return publicationError(error)
       }
     },
+  }
+
+  /**
+   * Proteção do menor: lê a fonte da revisão que vai ser reativada e confere a voz gravada. Sem a
+   * fonte (o serviço não a devolve ou ela não abre como projeto), recusa: reativar às cegas poderia
+   * tornar pública uma voz. O `/jogar` confere de novo a versão ativa.
+   */
+  async function assertRevisionWithoutRecordedVoice(
+    playId: string,
+    revision: string,
+    owner: string,
+    signal: AbortSignal,
+  ): Promise<void> {
+    const unreadable = () =>
+      new StudioPublicationError(
+        409,
+        'Não deu para conferir esta versão, então ela não foi reativada.',
+      )
+    const read = await callStudioPublication(
+      { operation: 'source', playId, owner, revision },
+      signal,
+    )
+    if (!read || !('source' in read)) throw unreadable()
+    let project: EditableStudioProject | null
+    try {
+      project = await prepareEditableStudioProject(JSON.parse(read.source))
+    } catch {
+      throw unreadable()
+    }
+    if (!project) throw unreadable()
+    assertStudioProjectWithoutRecordedVoice(project)
   }
 
   /**
@@ -1868,6 +2451,11 @@ export function createStudioRoutes(deps: {
       )
     const thread = source.body.thread
     if (!thread?.playId || !UUID_RE.test(thread.playId)) return { published: false as const }
+    // O mural do post de agora (lote 17); o hub de antes não diz, e então é o de sempre.
+    const postWall =
+      typeof source.body.wall?.slug === 'string' && source.body.wall.slug
+        ? source.body.wall.slug
+        : null
     let candidate: unknown = null
     if (compare && context.kind === 'free') candidate = context.project ?? null
     if (compare && context.kind === 'lesson') {
@@ -1892,10 +2480,13 @@ export function createStudioRoutes(deps: {
     return {
       published: true as const,
       playId: thread.playId,
-      muralUrl: `/${muralSpaceSlug}?thread=${encodeURIComponent(thread.id)}`,
+      wall: postWall,
+      muralUrl: wallUrl(postWall ?? muralSpaceSlug, thread.id),
       playUrl: `/jogar/${thread.playId}`,
       title: thread.title,
       description: thread.body,
+      // A autoria do post (Arquiteto): o diálogo abre com ela para atualizar ou apagar.
+      authorship: thread.authorship ?? null,
       coverUrl: thread.coverImageUrl ?? null,
       hidden: thread.status !== 'visible',
       gameUpdatedAt: thread.gameUpdatedAt ?? null,
@@ -1904,7 +2495,7 @@ export function createStudioRoutes(deps: {
     }
   }
   return {
-    studioPublicRuntime: createStudioPublicRuntimeRoute({ hub, members }),
+    studioPublicRuntime: createStudioPublicRuntimeRoute({ hub, members, audience }),
     studioExampleFiles: createStudioExampleFilesRoute({
       requireSession: (request) => media.requireUploadSession(request),
     }),

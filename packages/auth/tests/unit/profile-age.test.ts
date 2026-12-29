@@ -28,9 +28,9 @@ describe('idade do perfil Kids', () => {
     )
   })
 
-  test('recusa cadastro com 18 anos completos usando código de domínio específico', () => {
+  test('recusa novo cadastro com 25 anos completos usando código de domínio específico', () => {
     try {
-      createProfile('2008-08-15')
+      createProfile('2001-08-15')
       throw new Error('cadastro adulto deveria ter sido recusado')
     } catch (error) {
       expect((error as { code?: string }).code).toBe('PROFILE_AGE_RESTRICTED')
@@ -93,5 +93,30 @@ describe('data de nascimento obrigatória (23/10/2026)', () => {
     expect(legacy.birthDate).toBeNull()
     legacy.setBirthDate('2015-01-20', NOW)
     expect(legacy.birthDate).toBe('2015-01-20')
+  })
+})
+
+describe('admissão e continuidade do Realizador no Kids', () => {
+  test('aceita novos alunos aos 18 e durante todo o ano dos 24', () => {
+    for (const birthDate of ['2008-08-15', '2002-08-15', '2001-08-16']) {
+      expect(createProfile(birthDate).birthDate).toBe(birthDate)
+    }
+  })
+  test('o limite de 25 usa o aniversário no dia de São Paulo', () => {
+    expect(createProfile('2001-08-16', new Date('2026-08-16T00:30:00Z')).birthDate).toBe(
+      '2001-08-16',
+    )
+    expect(() => createProfile('2001-08-16', new Date('2026-08-16T03:00:00Z'))).toThrow()
+  })
+  test('perfil que completou 25 mantém a data e o acesso existente', () => {
+    const profile = createProfile('2002-08-15')
+    expect(() => profile.setBirthDate('2002-08-15', new Date('2027-08-15T12:00:00Z'))).not.toThrow()
+    expect(profile.birthDate).toBe('2002-08-15')
+  })
+  test('29 de fevereiro completa 25 em primeiro de março no ano não bissexto', () => {
+    expect(createProfile('2000-02-29', new Date('2025-02-28T12:00:00Z')).birthDate).toBe(
+      '2000-02-29',
+    )
+    expect(() => createProfile('2000-02-29', new Date('2025-03-01T12:00:00Z'))).toThrow()
   })
 })

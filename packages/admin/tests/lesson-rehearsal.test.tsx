@@ -28,6 +28,62 @@ const { useLessonPreview } = await import(
 )
 const { LessonRehearsal } = await import('../src/components/editor/lesson-rehearsal')
 
+test('a faixa do ensaio muda a apresentação sem criar uma sessão de aluno', async () => {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const section = defaultLessonSection('preview', 'Prévia', ['probe'])
+  const content = { kind: 'video', provider: 'file', src: 'https://example.com/video.mp4' } as const
+  const doc: LessonDraftDocument<LessonBlockContent> = {
+    title: 'Prévia',
+    slug: 'previa',
+    estimatedMinutes: null,
+    attachments: [],
+    plannedVideos: [],
+    blocks: [{ id: 'probe', content }],
+    sections: [section],
+  }
+  const lesson: LessonDetailView = {
+    id: 'preview',
+    title: 'Prévia',
+    slug: 'previa',
+    courseSlug: 'previa',
+    moduleId: 'module',
+    completed: false,
+    positionSeconds: null,
+    estimatedMinutes: null,
+    attachments: [],
+    blocks: [{ id: 'probe', kind: 'video', content, sortOrder: 0 }],
+    sections: [section],
+  }
+  function Probe() {
+    return <output>{useLessonPreview()?.band}</output>
+  }
+  const request = spyOn(globalThis, 'fetch').mockRejectedValue(
+    new Error('O ensaio não deve acessar a conta.'),
+  )
+  try {
+    await act(async () =>
+      root.render(
+        <LessonRehearsal kids lesson={lesson} document={doc} renderBlocks={() => <Probe />} />,
+      ),
+    )
+    expect(container.querySelector('output')?.textContent).toBe('faisca')
+    const select = container.querySelector('select')!
+    await act(async () => {
+      select.value = 'inventor'
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    expect(container.querySelector('output')?.textContent).toBe('inventor')
+    expect(container.textContent).toContain('Faixa alterada')
+    expect(request).not.toHaveBeenCalled()
+  } finally {
+    request.mockRestore()
+    await act(async () => root.unmount())
+    container.remove()
+  }
+})
+
 /**
  * O palpite que abre a cena, quando ela tem previsão.
  *
@@ -58,6 +114,85 @@ async function palpitar(container: HTMLElement, content: InteractiveBlock) {
   )
   if (opcao) await act(async () => opcao.click())
 }
+
+test('a prévia libera a parte seguinte pelo vídeo sem cobrar a prática opcional', async () => {
+  const doc: LessonDraftDocument<LessonBlockContent> = {
+    title: 'Computação',
+    slug: 'computacao',
+    estimatedMinutes: null,
+    attachments: [],
+    plannedVideos: [],
+    blocks: [
+      { id: 'v', content: { kind: 'video', provider: 'file', src: 'https://example.com/v.mp4' } },
+      {
+        id: 'p',
+        content: {
+          kind: 'studio',
+          purpose: 'experiment',
+          initialProject: createEmptyProject('p', 'Robô'),
+        },
+      },
+    ],
+    sections: [
+      {
+        ...defaultLessonSection('exemplo', 'Exemplo', ['v', 'p']),
+        workspaceBlockId: 'p',
+        completion: {
+          version: 1,
+          blockIds: ['v'],
+          projectChecks: [
+            { id: 'laco', label: 'Repetir', rule: { type: 'usesLoop' }, optional: true },
+          ],
+        },
+      },
+      {
+        ...defaultLessonSection('fim', 'Faça você', []),
+        completion: { version: 1, blockIds: [], platformAction: 'customize-avatar' },
+      },
+    ],
+  }
+  const lesson: LessonDetailView = {
+    id: 'computacao',
+    title: doc.title,
+    slug: doc.slug,
+    courseSlug: 'computacao',
+    moduleId: 'm',
+    completed: false,
+    positionSeconds: null,
+    estimatedMinutes: null,
+    attachments: [],
+    blocks: doc.blocks.map((block, sortOrder) => ({
+      ...block,
+      sortOrder,
+      kind: block.content.kind,
+    })),
+    sections: doc.sections,
+  }
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const button = (name: string) => {
+    const found = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent?.trim() === name,
+    )
+    if (!found) throw new Error(name)
+    return found
+  }
+  try {
+    await act(async () =>
+      root.render(
+        <LessonRehearsal kids lesson={lesson} document={doc} renderBlocks={() => null} />,
+      ),
+    )
+    expect(button('Próxima parte').disabled).toBe(true)
+    await act(async () => button('Simular confirmação da ação externa').click())
+    expect(button('Próxima parte').disabled).toBe(false)
+    expect(container.textContent).not.toContain('Confira o objetivo desta parte no seu projeto')
+  } finally {
+    await act(async () => root.unmount())
+    container.remove()
+  }
+})
 
 test('external confirmations do not bypass discoveries or unfinished section criteria', async () => {
   const content: InteractiveBlock = {

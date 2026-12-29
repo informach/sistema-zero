@@ -6,26 +6,42 @@ import {
 } from '@sistemazero/core/course/certificate'
 import { COURSE_LEARNERS } from '@sistemazero/core/course/learner'
 import { COURSE_MODALITIES } from '@sistemazero/core/course/modality'
+import { MAX_COURSE_PRESENTER_NAME_LENGTH } from '@sistemazero/core/course/presenter'
 import { CONTENT_FINGERPRINT_PATTERN } from '@sistemazero/core/creations'
 import {
   HELP_COLLECTION_ICONS,
   HELP_COLLECTION_TONES,
   HELP_SLUG_MAX,
   HELP_TOOL_REFS,
+  HELP_TUTORIAL_KINDS,
   HELP_TUTORIAL_STATUSES,
   HELP_VIDEO_PROVIDERS,
 } from '@sistemazero/core/help'
+import { MAX_INSTITUTION_LINK_CLAIMS } from '@sistemazero/core/institutions'
 import {
   ART_SLOT_NAME_MAX_CHARS,
   ART_SLOT_NAME_PATTERN,
+  CENA_VIVA_PREDICTION_SCENE,
+  CENA_VIVA_PREVISAO_CENARIOS,
+  CENA_VIVA_PREVISAO_COLUNAS,
+  CENA_VIVA_PREVISAO_LINHAS,
+  CENA_VIVA_PREVISAO_MAX_ELENCO,
+  CENA_VIVA_PREVISAO_MAX_ESTRELAS,
+  CENA_VIVA_PREVISAO_PERSONAGENS,
+  CONHECA_TEMAS,
   JEITO_PREDICTION_SCENE_IDS,
+  LESSON_BRIEF_LIMITS,
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
   MOLDA_LESSON_MAX_TRIANGLES,
   MOLDA_LESSON_TEMPLATE_IDS,
   MOLDA_LESSON_TOOL_TIERS,
 } from '@sistemazero/core/learning'
+import { LESSON_SET_STATUSES } from '@sistemazero/core/lesson-sets'
+import { SESSION_APPS } from '@sistemazero/core/security'
+import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
+import { TRAIL_BADGE_PATTERN } from '@sistemazero/core/trail-badge'
 import { t } from 'elysia'
 import { MAX_SUBMISSION_MESSAGE_CHARS, PINTA_ASSET_KINDS } from '../../domain/course/lesson-block'
 import { InteractiveBlockSchema } from './learning.dtos'
@@ -53,10 +69,17 @@ export const CreationCleanupClaimBody = t.Optional(
   }),
 )
 
+const CLEANUP_REVISION = t.Integer({ minimum: 1, maximum: 2147483647 })
 export const CreationCleanupFailureBody = t.Object({
   error: t.String({ minLength: 1, maxLength: 1000 }),
   attempts: t.Integer({ minimum: 1, maximum: 1000 }),
+  /** A versão da lista de prefixos do apagamento de um sujeito (`subject-erasure`). */
+  revision: t.Optional(CLEANUP_REVISION),
 })
+/** Corpo OPCIONAL da confirmação: só o job `subject-erasure` manda a versão da lista. */
+export const CreationCleanupCompleteBody = t.Optional(
+  t.Object({ revision: t.Optional(CLEANUP_REVISION) }),
+)
 
 export const AccountDeletionFinalizeBody = t.Object({
   accountId: UUID,
@@ -74,7 +97,9 @@ export const AttachmentResolveParams = t.Object({
   attachmentId: UUID,
 })
 export const MaterialDownloadBody = t.Object({
-  actor: t.Object({ userId: UUID, accountId: UUID }),
+  actor: t.Unknown(),
+  requesterAccountId: UUID,
+  readReceipt: t.Unknown(),
   courseSlug: SLUG,
   lessonId: UUID,
   attachmentId: UUID,
@@ -82,6 +107,25 @@ export const MaterialDownloadBody = t.Object({
   itemId: UUID,
   expectedRevision: t.String({ pattern: '^[0-9a-f]{32}$' }),
   expectedStorageRefHash: t.String({ pattern: '^[0-9a-f]{64}$' }),
+  /**
+   * Revisão da A4: a sessão que o member-shell verificou (o app e os vínculos da claim `inst`),
+   * para a mesma régua de acesso dos caminhos com os cabeçalhos da sessão. Opcional: o BFF anterior
+   * não manda, e vale a régua de antes.
+   */
+  session: t.Optional(
+    t.Object({
+      app: t.Union(SESSION_APPS.map((app) => t.Literal(app))),
+      institutions: t.Array(
+        t.Object({
+          i: UUID,
+          k: t.String({ minLength: 1, maxLength: 32 }),
+          r: t.String({ minLength: 1, maxLength: 32 }),
+          g: t.Optional(t.String({ minLength: 1, maxLength: 8 })),
+        }),
+        { maxItems: MAX_INSTITUTION_LINK_CLAIMS },
+      ),
+    }),
+  ),
 })
 export const EbookResolveParams = t.Object({ slug: SLUG, lessonId: UUID, blockId: UUID })
 export const QuizAttemptParams = t.Object({ lessonId: UUID, blockId: UUID })
@@ -137,6 +181,7 @@ export const AiUsageConsumeBody = t.Object({
 /** `?month=YYYY-MM` (ausente → mês civil SP corrente). Validação semântica no service. */
 export const AiUsageStatsQuery = t.Object({
   month: t.Optional(t.String({ minLength: 7, maxLength: 7 })),
+  excludeAccountIds: t.Optional(t.String({ maxLength: 7400 })),
 })
 
 /** `?days=` do funil do Pensa (ausente → 30). */
@@ -300,6 +345,8 @@ export const AvatarsBatchQuery = t.Object({
 export const MissionSlugParams = t.Object({ slug: AVATAR_SLUG })
 /** Baú de fim de unidade: o curso pelo slug, a unidade pelo id do módulo. */
 export const UnitChestParams = t.Object({ slug: SLUG, moduleId: UUID })
+/** Marco B (B5): o baú no fim de uma unidade da trilha. */
+export const TrackUnitChestParams = t.Object({ id: UUID, unitId: UUID })
 
 const ISO_DATE = t.String({ minLength: 10, maxLength: 10, pattern: '^\\d{4}-\\d{2}-\\d{2}$' })
 /** Corpo de `PUT /members/gamification/vacation` — janela (ou null/null p/ limpar). */
@@ -399,6 +446,9 @@ export const GrantWebhookBody = t.Object({
   ),
   accessPeriodMonths: t.Optional(t.Integer({ minimum: 1, maximum: 120 })),
   accessPolicy: t.Optional(PurchasedAccessPolicyBody),
+  // Lote 15: a renovação antecipada dos 6 meses (o período novo começa no fim do atual). Sem
+  // declarar aqui, o Elysia descarta o campo.
+  stackOnActiveSameOffer: t.Optional(t.Boolean()),
 })
 
 /**
@@ -462,6 +512,11 @@ export const GrantManualWebhookBody = t.Union([
 export const AccessCheckBody = t.Object({
   userId: UUID,
   courseRefs: t.Array(t.String({ minLength: 1, maxLength: 200 }), { maxItems: 200 }),
+  /**
+   * Lote 17: o perfil da criança em sessão Kids. Com ele, a resposta traz `clube` (a chave dos
+   * pais do Clube dos Criadores daquele perfil).
+   */
+  profileId: t.Optional(UUID),
 })
 
 /**
@@ -503,16 +558,59 @@ export function parseAccessRefs(csv: string): string[] {
   return splitRequestedRefs(csv).filter(isValidAccessRef)
 }
 
-/**
- * Query de `GET /members/parents/children-stats` (aluno, via gateway): resumo de
- * progresso dos filhos da CONTA. A conta vem do header confiável (`x-auth-user-id`),
- * NÃO do cliente. `profileIds` = CSV de uuids dos perfis (vindos do auth; o members
- * ainda filtra por `account_id`). `audience` ausente → `kids`.
- */
+/** Resumo parental atual: IDs selecionam alvos, read_progress é conferido por perfil e SID. */
 export const ChildrenStatsQuery = t.Object({
-  profileIds: t.Optional(t.String({ maxLength: 2000 })),
+  profileIds: t.Optional(t.String({ maxLength: 3700 })),
   audience: t.Optional(AUDIENCE),
 })
+
+/** `/members/parents/children/:profileId/controls`: o perfil da criança. */
+export const ParentChildParams = t.Object({ profileId: UUID })
+
+/**
+ * Corpo de `PUT /members/parents/children/:profileId/controls` (chaves dos pais). Só as chaves
+ * conhecidas e pelo menos uma; o serviço confere de novo pela régua do core.
+ */
+export const ParentControlsBody = t.Object(
+  {
+    aiChat: t.Optional(t.Boolean()),
+    streak: t.Optional(t.Boolean()),
+    clube: t.Optional(t.Boolean()),
+    /** `null` devolve o ranking ao padrão da faixa (trilhas por faixa, G1). */
+    ranking: t.Optional(t.Union([t.Null(), t.Boolean()])),
+    dailyLimitMinutes: t.Optional(
+      t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
+    ),
+    limitWarning: t.Optional(t.Boolean()),
+    /** E6 (Sistema Zero Escola): "Feita antes", desligado por padrão. */
+    shareJourneyCompletionsWithSchool: t.Optional(t.Boolean()),
+    liveVoice: t.Optional(t.Boolean()),
+    liveChat: t.Optional(t.Boolean()),
+    /** Trilhas por faixa (U2): falas gravadas (Cena Viva), desligada por padrão. */
+    recordedVoices: t.Optional(t.Boolean()),
+    /** Multiplayer (Etapa 5.2): entrar em salas de outras pessoas e abrir salas dos próprios jogos. */
+    multiplayerParticipate: t.Optional(t.Boolean()),
+    multiplayerHost: t.Optional(t.Boolean()),
+    /** Criações na área do responsável (16/12/2026): o tamanho da folha nova do Pinta. */
+    pintaPaperSize: t.Optional(
+      t.Union([t.Literal('pequena'), t.Literal('media'), t.Literal('grande')]),
+    ),
+  },
+  { additionalProperties: false, minProperties: 1 },
+)
+
+/**
+ * Corpo de `POST /members/usage/heartbeat` (tempo de uso da área da criança, lote 4 de Famílias e
+ * Escolas): `beat` a cada 15 s com a área visível, `pause` quando ela some.
+ */
+export const UsageHeartbeatBody = t.Object(
+  {
+    action: t.Union([t.Literal('beat'), t.Literal('pause')]),
+    /** Uma por página aberta: só a pausa da aba que bateu por último para o relógio. */
+    tabId: t.String({ pattern: '^[A-Za-z0-9-]{1,64}$' }),
+  },
+  { additionalProperties: false },
+)
 
 /** Corpo de `PUT /members/parents/report-prefs` — opt-out do resumo semanal. */
 export const ParentReportPrefsBody = t.Object({
@@ -577,18 +675,47 @@ export const SubscriptionWebhookBody = t.Object({
 })
 
 /**
+ * Corpo de `POST /members/webhooks/refund` (decisão 5): estorno TOTAL de um pagamento do fluxo
+ * antigo. `subscriptionId` + `period`: o ciclo da assinatura estornado (o período conferido pelo
+ * Payments; sem ele, a assinatura vai para conferência).
+ */
+export const RefundWebhookBody = t.Object(
+  {
+    paymentId: t.String({ minLength: 1, maxLength: 100 }),
+    subscriptionId: t.Optional(t.Union([t.String({ minLength: 1, maxLength: 100 }), t.Null()])),
+    period: t.Optional(
+      t.Union([
+        t.Object(
+          {
+            startsAt: t.String({ format: 'date-time', maxLength: 40 }),
+            endsAt: t.String({ format: 'date-time', maxLength: 40 }),
+          },
+          { additionalProperties: false },
+        ),
+        t.Null(),
+      ]),
+    ),
+  },
+  { additionalProperties: false },
+)
+
+/**
  * Corpo de `POST /members/webhooks/showcase` — o HUB avisa que o aluno PUBLICOU o
  * projeto de um curso no Mural dos Criadores. Grava o marco `course_showcased`
  * (sourceId = courseId) no ledger — combinado com `course_complete` define o curso
  * "qualificado" p/ o NÍVEL DO ALUNO. `accountId` vem do hub (a conta dona do perfil,
  * usada só se o perfil de gamificação ainda não existir — o marco é amount 0).
  */
-export const ShowcaseWebhookBody = t.Object({
-  userId: UUID,
-  accountId: UUID,
-  courseId: UUID,
-  audience: AUDIENCE,
-})
+export const ShowcaseWebhookBody = t.Union([
+  t.Object({ userId: UUID, accountId: UUID, courseId: UUID, audience: AUDIENCE }),
+  t.Object({
+    userId: UUID,
+    accountId: t.Union([UUID, t.Null()]),
+    courseId: UUID,
+    audience: AUDIENCE,
+    publication: t.Unknown(),
+  }),
+])
 
 /**
  * Corpo de `POST /members/webhooks/challenge` — o HUB avisa que o aluno publicou no
@@ -736,12 +863,16 @@ export const CourseRatingBody = t.Object({
  * questionId → choiceIds marcados. Score é calculado NO SERVIDOR.
  */
 export const QuizAttemptBody = t.Object({
+  operationId: t.String({ format: 'uuid' }),
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   questionId: t.Optional(t.String({ minLength: 1, maxLength: 64 })),
   answers: t.Record(
     t.String({ minLength: 1, maxLength: 64 }),
     t.Array(t.String({ minLength: 1, maxLength: 64 }), { maxItems: 20 }),
     { maxProperties: 100 },
   ),
+  // "Explique em uma frase" (Arquiteto): guardada com a tentativa, fora da nota.
+  explanation: t.Optional(t.String({ maxLength: 600 })),
 })
 
 // ── Pensa (planejamento guiado — rotas /members/pensa/*) ────────────────────
@@ -831,7 +962,7 @@ export const ManageEntitlementBody = t.Object({
 
 const COURSE_STATUS = t.Union([t.Literal('draft'), t.Literal('published'), t.Literal('archived')])
 // Nível (dificuldade) do curso — espelha o enum `course_level` do schema.
-// `lenda` = categoria fora da jornada (bônus da formatura, sempre careerSlot null).
+// `lenda` = categoria à parte (bônus da formatura).
 const COURSE_LEVEL = t.Union([
   t.Literal('primeiros-passos'),
   t.Literal('iniciante'),
@@ -866,6 +997,17 @@ const CourseBodyProperties = {
   subtitle: NULLABLE_TEXT,
   description: NULLABLE_TEXT,
   coverImageUrl: NULLABLE_URL,
+  trailBadge: t.Optional(
+    t.Union([t.String({ maxLength: 200, pattern: TRAIL_BADGE_PATTERN }), t.Null()]),
+  ),
+  // Quem apresenta o curso (Mesa da família, lote 4): o nome (até 80, aparado e com os espaços
+  // juntos na rota; vazio limpa) e a foto (a régua da capa). AUSENTE PRESERVA no PATCH (build
+  // antigo do Admin não apaga), `null` limpa. ⚠️ Declarados aqui: o `normalize` do Elysia descarta
+  // campo que o schema não conhece.
+  presenterName: t.Optional(
+    t.Union([t.String({ maxLength: MAX_COURSE_PRESENTER_NAME_LENGTH }), t.Null()]),
+  ),
+  presenterPhotoUrl: NULLABLE_URL,
   // Página de vendas (funil): vira `metadata.salesPageUrl` — é para onde o
   // cadeado do catálogo "Todos os cursos" leva quem não tem acesso.
   salesPageUrl: NULLABLE_URL,
@@ -877,6 +1019,13 @@ const CourseBodyProperties = {
       t.String({ maxLength: 140, pattern: '^$|^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$' }),
       t.Null(),
     ]),
+  ),
+  // "Você vai entregar" (proposta visual do Arquiteto): vira `metadata.deliverable`. AUSENTE
+  // PRESERVA, `null`/vazio limpa.
+  deliverable: t.Optional(t.Union([t.String({ maxLength: 400 }), t.Null()])),
+  // "Situações e mudanças" (o curso usado como desafio): vira `metadata.situations`.
+  situations: t.Optional(
+    t.Union([t.Array(t.String({ maxLength: 200 }), { maxItems: 12 }), t.Null()]),
   ),
   status: COURSE_STATUS,
   // Plataforma do curso. AUSENTE: create → `adult`; update → PRESERVA a atual
@@ -898,12 +1047,8 @@ const CourseBodyProperties = {
   level: t.Optional(t.Union([COURSE_LEVEL, t.Null()])),
   // Eixo 2D/3D. AUSENTE: create → `2d`; update → PRESERVA o atual (mesma régua).
   track: t.Optional(t.Union([COURSE_TRACK, t.Null()])),
-  // Slot da Jornada do Criador: 1 = curso-base; null = bônus/fora da jornada.
-  // Máx 8 por degrau (reforma 07/2026); a faixa fina por etapa é validada no domínio.
-  careerSlot: t.Optional(t.Union([t.Integer({ minimum: 1, maximum: 8 }), t.Null()])),
-  journeyRole: t.Optional(
-    t.Union([t.Literal('positioned'), t.Literal('reward'), t.Literal('extra')]),
-  ),
+  // Lote FC1 (07/12/2026): `careerSlot`/`journeyRole` (a posição na Jornada) saíram. O Admin
+  // anterior que ainda os mande tem os dois descartados pelo `normalize` do Elysia.
   // Gravado ou ao vivo. AUSENTE: create → `recorded`; update → PRESERVA a atual (régua do
   // audience). ⚠️ Declarado aqui de propósito: o `normalize` do Elysia descarta campo que o
   // schema não conhece, e a modalidade nunca chegaria ao serviço.
@@ -911,6 +1056,16 @@ const CourseBodyProperties = {
   // Para quem (14/11/2026): criança ou pais. AUSENTE: create → `child`; update → PRESERVA.
   // ⚠️ Declarado aqui pelo mesmo motivo da modalidade (o `normalize` do Elysia).
   learner: t.Optional(t.Union([COURSE_LEARNER, t.Null()])),
+  // Jornada única (J6): curso da Jornada compartilhada ou específico de um app. AUSENTE: create →
+  // regra do público; update → PRESERVA. ⚠️ Declarado pelo mesmo motivo da modalidade.
+  distribution: t.Optional(
+    t.Union([
+      t.Literal('shared_journey'),
+      t.Literal('kids'),
+      t.Literal('familia'),
+      t.Literal('escola'),
+    ]),
+  ),
   // Blocos que este curso LIBERA no Estúdio livre ao satisfazer o critério atual:
   // bônus Kids e Adult exigem conclusão; curso Kids com posição exige também Mural.
   // Mesmo formato do `allowBlocks` da aula, só que no CURSO. Vira
@@ -930,6 +1085,9 @@ const CourseBodyProperties = {
       t.Null(),
     ]),
   ),
+  // Curso GRAVADO que pode ser usado em turma ao vivo (`metadata.liveCohortEligible`). Ausente
+  // preserva; num curso ao vivo é ignorado (ele já é de turma).
+  liveCohortEligible: t.Optional(t.Boolean()),
 }
 export const CourseBody = t.Object(CourseBodyProperties)
 /** PATCH exige a versão lida para impedir que uma aba antiga sobrescreva outra edição. */
@@ -1093,7 +1251,27 @@ const QuizBlockSchema = t.Object({
           t.Literal('arma-placar'),
           // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
           ...JEITO_PREDICTION_SCENE_IDS.map((scene) => t.Literal(scene)),
+          // ⭐ A Cena Viva (Explorador, 11/12/2026): o palco vem do `predictionStage`.
+          t.Literal(CENA_VIVA_PREDICTION_SCENE),
         ]),
+      ),
+      // O palco parado da Cena Viva antes da previsão (core `scene/cena-viva-previsao.ts`). Sem
+      // declará-lo, o normalize do Elysia o apagaria. A régua inteira (um de cada personagem, uma
+      // figura por casa, só com a cena `cena-viva`) é a do core, no `validateQuizAuthoring`.
+      predictionStage: t.Optional(
+        t.Object({
+          cenario: t.UnionEnum(CENA_VIVA_PREVISAO_CENARIOS),
+          elenco: t.Array(
+            t.Object({
+              quem: t.UnionEnum(CENA_VIVA_PREVISAO_PERSONAGENS),
+              coluna: t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_COLUNAS - 1 }),
+              linha: t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_LINHAS - 1 }),
+            }),
+            { minItems: 1, maxItems: CENA_VIVA_PREVISAO_MAX_ELENCO },
+          ),
+          estrelas: t.Optional(t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_MAX_ESTRELAS })),
+          escuro: t.Optional(t.Literal(true)),
+        }),
       ),
       prompt: t.String({ minLength: 1, maxLength: 5000 }),
       choices: t.Array(
@@ -1110,6 +1288,14 @@ const QuizBlockSchema = t.Object({
         t.Object({
           question: t.Optional(ZappySpeechOverrideSchema),
           explanation: t.Optional(ZappySpeechOverrideSchema),
+        }),
+      ),
+      // As habilidades da questão (Mapa de habilidades, lote 5); a criança nunca recebe.
+      skills: t.Optional(
+        t.Array(t.UnionEnum(SKILL_IDS), {
+          minItems: 1,
+          maxItems: SKILL_IDS.length,
+          uniqueItems: true,
         }),
       ),
     }),
@@ -1196,6 +1382,26 @@ const ArtSlotNameSchema = t.String({
   maxLength: ART_SLOT_NAME_MAX_CHARS,
   pattern: ART_SLOT_NAME_PATTERN.source,
 })
+/**
+ * A Proposta da parte (Visionário, 18/12/2026; `LessonBrief` em `core/src/learning/lesson-brief.ts`)
+ * nos blocos do Pinta e do Molda. Estrita aqui; a régua inteira (aparado, sem repetir, `pedirTeste`
+ * só `true`) é o `lessonBriefIssue` do core, no `assertBlockCoherent`. ⚠️ Sem declarar, o `normalize`
+ * do Elysia APAGARIA o campo em silêncio. O members com este esquema sobe antes de o Admin gravar.
+ */
+const LessonBriefSchema = t.Object(
+  {
+    publico: t.Optional(t.String({ minLength: 1, maxLength: LESSON_BRIEF_LIMITS.publico })),
+    criterios: t.Optional(
+      t.Array(t.String({ minLength: 1, maxLength: LESSON_BRIEF_LIMITS.criterio }), {
+        minItems: 1,
+        maxItems: LESSON_BRIEF_LIMITS.criterios,
+      }),
+    ),
+    pedirTeste: t.Optional(t.Literal(true)),
+  },
+  { additionalProperties: false },
+)
+
 /** Bloco Estúdio: editor pré-configurado embutido na aula (ver domain/course/lesson-block.ts). */
 const StudioBlockSchema = t.Object({
   // Retain only so legacy writers reject explicitly instead of silently stripping the field.
@@ -1276,6 +1482,8 @@ const PintaBlockSchema = t.Object({
   artSlot: t.Optional(
     t.Object({ name: ArtSlotNameSchema, replaces: t.Optional(ArtSlotNameSchema) }),
   ),
+  /** A Proposta da parte (Visionário): ver `LessonBriefSchema`. */
+  brief: t.Optional(LessonBriefSchema),
 })
 
 /**
@@ -1283,6 +1491,12 @@ const PintaBlockSchema = t.Object({
  * documento autorado: só como começa, o nome do modelo e a curadoria. A régua inteira (chaves
  * desconhecidas, vaga com exploração) é o `moldaLessonBlockIssue` do core, no `assertBlockCoherent`.
  */
+const PensaBlockSchema = t.Object({
+  kind: t.Literal('pensa'),
+  initialBoard: t.Union([t.Object({}, { additionalProperties: true }), t.Null()]),
+  purpose: t.Optional(t.Union([t.Literal('experiment'), t.Literal('submission')])),
+})
+
 const MoldaBlockSchema = t.Object({
   kind: t.Literal('molda'),
   start: t.Union([
@@ -1299,6 +1513,8 @@ const MoldaBlockSchema = t.Object({
   maxTriangles: t.Optional(t.Integer({ minimum: 1, maximum: MOLDA_LESSON_MAX_TRIANGLES })),
   /** A vaga de arte que o modelo 3D preenche (só o nome: entra nos materiais do jogo). */
   artSlot: t.Optional(t.Object({ name: ArtSlotNameSchema })),
+  /** A Proposta da parte (Visionário): ver `LessonBriefSchema`. */
+  brief: t.Optional(LessonBriefSchema),
 })
 
 /**
@@ -1334,6 +1550,18 @@ const CertificateBlockSchema = t.Object({
  * aluno não vê os demais blocos/anexos e não conclui a aula — ver `toLessonDetailView`
  * e o gate do `mark-lesson-complete`.
  */
+/**
+ * Conheça a aula (11/12/2026): só o tema. A régua (e o aviso de parte sem o controle) é a do
+ * core (`conheca.ts`); o jeito vem da faixa de quem joga.
+ */
+const ConhecaBlockSchema = t.Object(
+  {
+    kind: t.Literal('conheca'),
+    tema: t.Union(CONHECA_TEMAS.map((tema) => t.Literal(tema))),
+  },
+  { additionalProperties: false },
+)
+
 const ComingSoonBlockSchema = t.Object({
   kind: t.Literal('coming_soon'),
   message: t.Optional(t.String({ maxLength: 500 })),
@@ -1435,6 +1663,8 @@ export const LessonBlockContentSchema = t.Union([
   StudioBlockSchema,
   PintaBlockSchema,
   MoldaBlockSchema,
+  PensaBlockSchema,
+  ConhecaBlockSchema,
   CertificateBlockSchema,
   ComingSoonBlockSchema,
   MaterialsBlockSchema,
@@ -1465,6 +1695,8 @@ export const ReviewSubmissionBody = t.Object({ reviewed: t.Boolean() })
 
 /** Corpo de `POST /members/lessons/:lessonId/blocks/:blockId/studio-submission` (aluno). */
 export const StudioSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   project: StudioProjectSchema,
   /** Recado OPCIONAL do aluno ao professor (modal de envio). Vazio → sem recado. */
   message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
@@ -1485,6 +1717,8 @@ export const StudioSubmissionBody = t.Object({
  * Sem `results`: não há auto-correção de desenho.
  */
 export const PintaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   asset: PintaAssetSchema,
   /** Recado OPCIONAL da criança ao professor. Vazio → sem recado. */
   message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
@@ -1502,7 +1736,18 @@ export const PintaSubmissionBody = t.Object({
  * modelo 3D da geração 2 (`sceneToJson` de `@sistemazero/molda/scene-document`): forma OPACA aqui,
  * validada inteira pelo leitor do Molda no service (o TypeBox só confere o envelope).
  */
+export const PensaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
+  board: t.Object({}, { additionalProperties: true }),
+  message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
+  messageSpoken: t.Optional(t.Boolean()),
+  fingerprint: t.Optional(t.String({ pattern: '^v1:[a-f0-9]{64}$' })),
+})
+
 export const MoldaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   // `formatVersion` só INTEIRO aqui: a geração é decidida pelo leitor no service, para que um
   // modelo de outra geração (uma futura, aba velha) receba a frase "Atualize a página…" e não um
   // 400 de transporte sem mensagem.
@@ -1662,6 +1907,7 @@ const LESSON_CREATION_TOOL = t.Union([
   t.Literal('lesson-studio'),
   t.Literal('lesson-pinta'),
   t.Literal('lesson-molda'),
+  t.Literal('lesson-pensa'),
 ])
 export const CREATION_TOOL = t.Union([PRODUCT_CREATION_TOOL, LESSON_CREATION_TOOL])
 export const CreationToolParams = t.Object({ tool: CREATION_TOOL })
@@ -1763,6 +2009,7 @@ const HELP_SLUG = t.String({
 const HELP_COLLECTION_ICON = t.Union(HELP_COLLECTION_ICONS.map((icon) => t.Literal(icon)))
 const HELP_COLLECTION_TONE = t.Union(HELP_COLLECTION_TONES.map((tone) => t.Literal(tone)))
 const HELP_TOOL_REF = t.Union(HELP_TOOL_REFS.map((tool) => t.Literal(tool)))
+const HELP_TUTORIAL_KIND = t.Union(HELP_TUTORIAL_KINDS.map((kind) => t.Literal(kind)))
 const HELP_VIDEO_PROVIDER = t.Union(HELP_VIDEO_PROVIDERS.map((provider) => t.Literal(provider)))
 const HELP_STATUS = t.Union(HELP_TUTORIAL_STATUSES.map((status) => t.Literal(status)))
 const HELP_URL = t.String({ minLength: 1, maxLength: 2000, pattern: HTTP_URL_PATTERN })
@@ -1796,6 +2043,8 @@ export const HelpDocumentSchema = t.Object(
     ),
     steps: t.Array(HelpStepSchema, { maxItems: 60 }),
     related: t.Optional(t.Array(HELP_SLUG, { maxItems: 20 })),
+    // Lote 6 (16/12/2026): passo a passo ou pergunta. Ausente = passo a passo.
+    kind: t.Optional(HELP_TUTORIAL_KIND),
   },
   { additionalProperties: false },
 )
@@ -1872,3 +2121,50 @@ export const HelpAdminListQuery = t.Object({
   q: t.Optional(t.String({ maxLength: 200 })),
 })
 export const HelpSlugParams = t.Object({ slug: HELP_SLUG })
+
+// ── Conjuntos de aulas e evidências (Famílias e Escolas, lote 18) ───────────
+// Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2.6 e 3. Os corpos
+// declaram os campos (o `normalize` do Elysia apaga o que não está aqui), mas a régua de verdade é
+// a do core (`parseLessonSetInput`, `parseLessonEvidenceRequest`): com `t.Unknown()` o tipo torto
+// chega a ela e volta com a frase dela (400 `LESSON_SET_INVALID` / `LESSON_EVIDENCE_INVALID`).
+
+/** ⚠️ União de literais, nunca `t.Optional(t.UnionEnum(...))`: na QUERY o Elysia preencheria o
+ * UnionEnum ausente com o primeiro valor (achado do Lote 17). */
+const LESSON_SET_STATUS = t.Union(LESSON_SET_STATUSES.map((status) => t.Literal(status)))
+
+export const LessonSetListQuery = t.Object({
+  courseId: t.Optional(UUID),
+  status: t.Optional(LESSON_SET_STATUS),
+})
+
+export const LessonSetCreateBody = t.Object({
+  courseId: t.Optional(t.Unknown()),
+  title: t.Optional(t.Unknown()),
+  description: t.Optional(t.Unknown()),
+  meetings: t.Optional(t.Unknown()),
+  lessonIds: t.Optional(t.Unknown()),
+})
+
+export const LessonSetUpdateBody = t.Object({
+  title: t.Optional(t.Unknown()),
+  description: t.Optional(t.Unknown()),
+  meetings: t.Optional(t.Unknown()),
+  lessonIds: t.Optional(t.Unknown()),
+  status: t.Optional(t.Unknown()),
+})
+
+/**
+ * Corpo de `POST /members/internal/lesson-evidence` (`LessonEvidenceRequest` do core). ⚠️ Lote 19:
+ * `timelineSince` e `skillsSince` PRECISAM estar declarados aqui: campo não declarado o Elysia apaga
+ * em silêncio (lição do lote 5), e a régua do core nunca os veria.
+ */
+export const LessonEvidenceBody = t.Object({
+  institutionId: t.Optional(t.Unknown()),
+  lessonIds: t.Optional(t.Unknown()),
+  profileIds: t.Optional(t.Unknown()),
+  until: t.Optional(t.Unknown()),
+  timelineSince: t.Optional(t.Unknown()),
+  skillsSince: t.Optional(t.Unknown()),
+  // E6 ("Feita antes"): quando cada aluno recebeu a atividade da escola.
+  assignedSince: t.Optional(t.Unknown()),
+})

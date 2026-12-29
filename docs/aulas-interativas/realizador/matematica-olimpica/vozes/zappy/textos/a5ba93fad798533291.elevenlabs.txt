@@ -1,0 +1,1 @@
+[engaging, conversational voice] Quatro bairros vão ser ligados por cabos. As ligações possíveis custam: A–B 5, A–C 4, B–C 3, B–D 6 e C–D 2. Qual é o menor custo para ligar todos?

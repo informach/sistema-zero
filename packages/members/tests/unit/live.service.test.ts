@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { LIVE_RECORDING_TERMS_VERSION } from '@sistemazero/core/live'
 import { LiveService } from '../../src/application/live/live.service'
 import {
   LiveAccessError,
@@ -7,8 +8,11 @@ import {
   LiveNotFoundError,
   LiveUnavailableError,
 } from '../../src/domain/live/live.errors'
+import { admitLiveRecording } from '../../src/domain/live/recording-admission'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
+import { liveCurrentActorsFixture, liveReplayActor } from '../fakes/live-current-actors'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
+import { liveParentActor, liveParentAuthorityFixture } from '../fakes/live-parent-authority'
 
 const teacher: LiveActor = {
   id: randomUUID(),
@@ -57,7 +61,17 @@ async function fixture(capacity = 8, mediaReady = true) {
   }
   const courses = new InMemoryLiveCourses()
   const { course, lessons } = courses.add({ lessons: 2, title: 'Cadê todo mundo?' })
-  const service = new LiveService(repository, () => now, profiles, { mediaReady, courses })
+  const parent = liveParentActor(learner.accountId, randomUUID(), now)
+  const service = new LiveService(repository, () => now, profiles, {
+    mediaReady,
+    courses,
+    parentAuthority: liveParentAuthorityFixture(
+      () => now,
+      new Map([[parent.id, parent.sessionId!]]),
+      new Map([[parent.id, new Set([learner.id])]]),
+    ),
+    currentActors: liveCurrentActorsFixture(() => now, new Map([[teacher.id, 'professor']])),
+  })
   const { cohort, sessions } = await service.createCohort(teacher, course.id, {
     title: 'Turma A',
     timeZone: 'America/Sao_Paulo',
@@ -88,6 +102,7 @@ async function fixture(capacity = 8, mediaReady = true) {
   }
   return {
     repository,
+    parent,
     service,
     courses,
     course,
@@ -221,19 +236,49 @@ describe('Oficinas: supervisão e participação', () => {
   })
 
   test('professora revisa antes de publicar, criança só recebe replay publicado dentro do grant', async () => {
-    const { service, session, setTime } = await fixture()
+    const { service, session, setTime, parent, enrollment, repository, cohort } = await fixture()
+    const policy = { purpose: 'cohort_replay' as const, retentionDays: 30 }
+    await service.updateCohort({ ...teacher, admin: true }, cohort.id, { recordingPolicy: policy })
+    await service.decideRecordingConsent(parent, enrollment.id, {
+      granted: true,
+      termsVersion: LIVE_RECORDING_TERMS_VERSION,
+      policy,
+    })
+    await repository.roomTransaction({ sessionId: session.id }, (aggregate) =>
+      admitLiveRecording(aggregate, session.occurrenceId, new Date(startsAt)),
+    )
     const storageKey = `live/recordings/${session.occurrenceId}/replay.mp4`
     const recording = await service.setRecordingState(session.occurrenceId, {
       state: 'review',
       storageKey,
     })
-    await expect(service.recording(learner, session.id)).rejects.toBeInstanceOf(LiveNotFoundError)
-    expect((await service.recording(teacher, session.id)).storageKey).toBe(storageKey)
+    await expect(
+      service.recording(liveReplayActor(learner, 'learner_profile'), session.id),
+    ).rejects.toBeInstanceOf(LiveNotFoundError)
+    expect(
+      (await service.recording(liveReplayActor(teacher, 'adult_account'), session.id)).storageKey,
+    ).toBe(storageKey)
     const published = await service.publishRecording(teacher, session.id, recording.version, true)
     expect(published.occurrence?.recording.storageKey).toBeNull()
-    expect((await service.recording(learner, session.id)).expiresAt).toBe(
-      '2026-12-07T17:00:00.000Z',
-    )
+    const childActor = liveReplayActor(learner, 'learner_profile')
+    const replay = await service.recording(childActor, session.id)
+    expect(replay.expiresAt).toBe('2026-12-07T17:00:00.000Z')
+    expect(replay.admissionCheckedAt).toBe(startsAt)
+    expect(replay.retentionExpiresAt).toBe('2026-12-07T18:00:00.000Z')
+    expect(
+      Date.parse(replay.admissionUntil) - Date.parse(replay.admissionCheckedAt),
+    ).toBeLessThanOrEqual(2000)
+    const expectedSessionId =
+      childActor.deliveryActor?.kind === 'learner_profile'
+        ? childActor.deliveryActor.actor.sessionId
+        : null
+    expect(replay.actorSessionId === expectedSessionId).toBe(true)
+    await expect(
+      service.recording(
+        liveReplayActor({ ...learner, accountId: learner.id }, 'adult_account'),
+        session.id,
+      ),
+    ).rejects.toBeInstanceOf(LiveNotFoundError)
     const version = published.occurrence!.recording.version
     await service.saveReplayPosition(learner, session.id, version, 123.4)
     expect((await service.replayPosition(learner, session.id, version)).positionSeconds).toBe(123)
@@ -247,7 +292,9 @@ describe('Oficinas: supervisão e participação', () => {
       service.setRecordingState(session.occurrenceId, { state: 'failed' }),
     ).rejects.toBeInstanceOf(LiveConflictError)
     setTime('2026-12-07T17:00:00Z')
-    await expect(service.recording(learner, session.id)).rejects.toBeInstanceOf(LiveAccessError)
+    await expect(
+      service.recording(liveReplayActor(learner, 'learner_profile'), session.id),
+    ).rejects.toBeInstanceOf(LiveAccessError)
   })
   test('não inicia turma com infraestrutura ainda não validada', async () => {
     const { service, session } = await fixture(8, false)
@@ -479,4 +526,30 @@ describe('Oficinas: quem chegou na sala', () => {
     const future = await f.service.room(learner, f.sessions[1]!.id)
     expect(future.presentCount).toBeUndefined()
   })
+})
+
+test('a família vê a evidência de cada vaga: esteve no encontro e partes conduzidas (Etapa 4)', async () => {
+  const f = await fixture()
+  const before = await f.service.catalog(f.parent, 'parents')
+  expect(before.evidence).toEqual([])
+  await f.start()
+  f.setTime('2026-11-07T17:20:00Z')
+  const second = f.lessons[0]!.sectionIds[1]!
+  await f.service.control(teacher, f.session.id, undefined, {
+    kind: 'open-section',
+    sectionId: second,
+  })
+  const catalog = await f.service.catalog(f.parent, 'parents')
+  expect(catalog.evidence).toEqual([
+    {
+      enrollmentId: f.enrollment.id,
+      sessionId: f.session.id,
+      occurrenceId: f.session.occurrenceId,
+      attended: true,
+      // A primeira parte abriu no mesmo instante em que ela entrou; a segunda, depois.
+      mediatedSectionIds: expect.arrayContaining([second]),
+    },
+  ])
+  // A criança e a equipe não recebem a evidência da família pela vitrine delas.
+  expect((await f.service.catalog(learner)).evidence).toBeUndefined()
 })

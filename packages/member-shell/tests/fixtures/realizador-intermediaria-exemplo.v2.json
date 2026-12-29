@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-realizador-intermediaria-exemplo",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-realizador-intermediaria-exemplo",
+    "title": "Avaliação reservada · Prova intermediária (exemplo) · Realizador",
+    "description": "A prova intermediária do Realizador: comparar e decidir (custos, escalas, gráficos, chances e crescimento). 20 questões em 4 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.realizador.intermediaria.exemplo",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · Prova intermediária",
+        "description": "A prova intermediária do Realizador: comparar e decidir (custos, escalas, gráficos, chances e crescimento). 20 questões em 4 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": ["questao-01", "questao-17", "questao-19"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Preço por quilo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Juros sobre juros.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Acréscimo fixo ou por fator.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 20 questões, em 4 trechos com uma pausa entre eles. Antes de começar, escolha o seu plano: na ordem ou em duas voltas, se quer uma meta de tempo (sem meta é o padrão) e quanto fazer hoje. A calculadora e a consulta ficam no topo e usar não tira ponto. \"Ler em partes\" separa o que você sabe do que a pergunta pede. Estime antes da calculadora, risque as alternativas que descartar e diga como conferiu; se pular, diga por quê. Sem pressa: o tempo não entra no resultado. O resumo é seu: no fim, você decide se gera um link para alguém.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Prova intermediária",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 90,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No mercado, o arroz vem em pacote de 1 kg por R$ 6,50 ou de 5 kg por R$ 29,00. Quanto o quilo sai mais barato no pacote de 5 kg?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 3,50"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 5,80"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 0,70"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 22,50"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 1,30"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 1", "R$ 1 a R$ 5", "mais de R$ 5"]
+                      },
+                      "readingParts": {
+                        "know": ["Pacote de 1 kg: R$ 6,50.", "Pacote de 5 kg: R$ 29,00."],
+                        "asks": "Quanto o quilo do pacote de 5 kg custa a menos que o do pacote de 1 kg."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Comparou 5 pacotes de 1 kg (R$ 32,50) com o de 5 kg: essa é a economia no pacote todo.",
+                        "b": "R$ 5,80 é o preço do quilo no pacote grande, não a diferença.",
+                        "d": "Subtraiu os preços de pacotes de tamanhos diferentes.",
+                        "e": "Dividiu por 5 o preço do pacote de 1 kg."
+                      },
+                      "explanation": "No pacote de 5 kg, cada quilo sai 29,00 ÷ 5 = R$ 5,80. No de 1 kg, R$ 6,50. A diferença por quilo é 6,50 − 5,80 = R$ 0,70.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "question",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo pacote todo",
+                        "text": "5 kg em pacotes de 1 kg custam 5 × 6,50 = R$ 32,50. O pacote grande economiza 32,50 − 29,00 = R$ 3,50 em 5 kg: 3,50 ÷ 5 = R$ 0,70 por quilo."
+                      },
+                      "variation": {
+                        "prompt": "E se o pacote de 5 kg custasse R$ 33,00?",
+                        "answer": "O quilo sairia R$ 6,60: R$ 0,10 mais caro que no pacote de 1 kg."
+                      },
+                      "estimateBand": 0,
+                      "whereItAppears": "Ao comparar o preço por quilo de embalagens de tamanhos diferentes na prateleira do mercado."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Preço por quilo",
+                      "description": "Dois pacotes de arroz: 1 kg por R$ 6,50 e 5 kg por R$ 29,00; a pergunta é quanto o quilo sai a menos no pacote grande.",
+                      "desenho": "ri-01-preco-por-quilo",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-49",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida de R$ 2.000 no cheque especial cresce 7% ao mês sobre o total, sem pagamentos. Em que mês ela passa a ser mais que o dobro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "No 10º mês"
+                        },
+                        {
+                          "id": "b",
+                          "label": "No 15º mês"
+                        },
+                        {
+                          "id": "c",
+                          "label": "No 11º mês"
+                        },
+                        {
+                          "id": "d",
+                          "label": "No 29º mês"
+                        },
+                        {
+                          "id": "e",
+                          "label": "No 12º mês"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 6 meses", "6 a 12 meses", "mais de 12 meses"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A dívida começa em R$ 2.000.",
+                          "Cresce 7% ao mês sobre o total.",
+                          "Não há pagamentos."
+                        ],
+                        "asks": "O primeiro mês em que a dívida passa de R$ 4.000."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "No 10º mês a dívida é R$ 3.934: ainda não passou de R$ 4.000.",
+                        "b": "Usou juros simples: R$ 140 por mês sobre os R$ 2.000 iniciais.",
+                        "d": "Dividiu 2 por 0,07. Os juros se somam ao total a cada mês.",
+                        "e": "Contou o mês de hoje como o 1º."
+                      },
+                      "explanation": "Mês a mês, × 1,07: 2.140, 2.290, 2.450, 2.622, 2.805, 3.001, 3.212, 3.436, 3.677, 3.934, 4.210. No 10º ainda faltam R$ 66; no 11º passa de R$ 4.000.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "b": "relation",
+                        "d": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "pela regra dos 72",
+                        "text": "A regra prática dá 72 ÷ 7 ≈ 10,3 meses para dobrar: passa no 11º mês. A conta confirma: R$ 3.934 no 10º e R$ 4.210 no 11º."
+                      },
+                      "variation": {
+                        "prompt": "E se fossem 8% ao mês, o teto do cheque especial?",
+                        "answer": "No 10º mês: no 9º a dívida chega a R$ 3.998, a R$ 2 do dobro."
+                      },
+                      "estimateBand": 1,
+                      "investigate": {
+                        "kind": "compound-doubling",
+                        "label": "taxa ao mês (%)",
+                        "min": 1,
+                        "max": 20,
+                        "value": 7,
+                        "params": {
+                          "ruleOf": 72
+                        },
+                        "thousands": "dot"
+                      },
+                      "whereItAppears": "Ao comparar o cheque especial com outras dívidas: parado, ele passa do dobro em menos de um ano."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Juros sobre juros",
+                      "description": "Colunas de uma dívida que começa em R$ 2.000 e cresce 7% ao mês: 2.140 e 2.290; uma linha marca o dobro, R$ 4.000.",
+                      "desenho": "ri-17-juros-sobre-juros",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-62",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um negócio tem 200 clientes. No plano A, ganha 70 clientes por mês. No B, cresce 20% ao mês sobre o total. Em que mês o B passa o A?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Nunca: 70 é mais que 20% de 200"
+                        },
+                        {
+                          "id": "b",
+                          "label": "No 6º mês"
+                        },
+                        {
+                          "id": "c",
+                          "label": "No 4º mês"
+                        },
+                        {
+                          "id": "d",
+                          "label": "No 7º mês"
+                        },
+                        {
+                          "id": "e",
+                          "label": "No 8º mês"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["até o 5º mês", "do 6º ao 12º mês", "depois do 12º mês"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "Hoje: 200 clientes.",
+                          "Plano A: mais 70 clientes por mês.",
+                          "Plano B: mais 20% ao mês sobre o total."
+                        ],
+                        "asks": "O primeiro mês em que o plano B tem mais clientes que o A."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Os 20% são do total de cada mês, que cresce. No 7º mês, 20% já passam de 100 clientes.",
+                        "b": "No 6º mês, o B tem 597 e o A tem 620: ainda não passou.",
+                        "c": "Dividiu 70 por 20 (3,5) e arredondou. As duas regras precisam ser testadas mês a mês.",
+                        "e": "Contou um mês a mais: no 7º o B já tem 717, mais que os 690 do A."
+                      },
+                      "explanation": "Mês a mês, A: 270, 340, 410, 480, 550, 620, 690. B: 240, 288, 346, 415, 498, 597, 717. No 6º mês o B ainda perde (597 contra 620); no 7º passa (717 contra 690). Nenhum negócio cresce 20% ao mês por muito tempo: o modelo serve para alguns meses, não para sempre.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "c": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "A = 200 + 70n e B = 200 · 1,2ⁿ. Em n = 6: 620 contra 597,2. Em n = 7: 690 contra 716,6."
+                      },
+                      "variation": {
+                        "prompt": "E se o plano A ganhasse 100 clientes por mês?",
+                        "answer": "O B só passaria no 10º mês: 1.238 contra 1.200. No 9º, ainda 1.032 contra 1.100."
+                      },
+                      "estimateBand": 1,
+                      "investigate": {
+                        "kind": "linear-vs-factor",
+                        "label": "meses",
+                        "min": 0,
+                        "max": 24,
+                        "value": 6,
+                        "params": {
+                          "start": 200,
+                          "add": 70,
+                          "ratePercent": 20,
+                          "names": ["plano A", "plano B"]
+                        },
+                        "thousands": "dot"
+                      },
+                      "whereItAppears": "Ao comparar um reajuste fixo em reais com um reajuste em porcentagem (salário, aluguel, mensalidade)."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Acréscimo fixo ou por fator",
+                      "description": "Dois planos: A soma 70 clientes por mês; B cresce 20% ao mês sobre o total. Hoje são 200 clientes.",
+                      "desenho": "ri-19-acrescimo-fixo-ou",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-26",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Funcao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prova própria do Realizador (adultos, 18 anos ou mais); dificuldade ainda sem calibração com estudantes.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.realizador.intermediaria",
+          "sourceKind": "assessment-bank",
+          "skillKeys": ["realizador-aula-26", "realizador-aula-49", "realizador-aula-62"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

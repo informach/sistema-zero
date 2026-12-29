@@ -9,6 +9,7 @@ import {
   opcoesPadrao,
   PAINEL_EMBAIXADOR,
 } from '../content/embaixador'
+import { cursosParaIndicar } from '../content/indicacoes-familia'
 import { ApiError, apiPost } from '../lib/api-fetch'
 
 /**
@@ -40,6 +41,7 @@ export interface EmbaixadorPainelProps {
   offers?: OfertaDoEmbaixador[]
   /** Quantas assinaturas viraram bônus (os itens visíveis da seção Bônus). */
   bonusCount?: number
+  familia?: boolean
 }
 
 const T = PAINEL_EMBAIXADOR
@@ -116,12 +118,15 @@ export default function EmbaixadorPainel({
   stats,
   offers,
   bonusCount = 0,
+  familia = false,
 }: EmbaixadorPainelProps) {
   const uid = useId()
   const links = linksDoEmbaixador(shareUrl, shareUrls)
-  const opcoes = opcoesDoPainel(offers, links)
+  const opcoes = familia
+    ? { oferta: cursosParaIndicar(offers), presente: [] }
+    : opcoesDoPainel(offers, links)
   const temOfertas = opcoes.oferta.length > 0
-  const [modo, setModo] = useState<ModoEmbaixador>('presente')
+  const [modo, setModo] = useState<ModoEmbaixador>(familia ? 'oferta' : 'presente')
   const [escolha, setEscolha] = useState<Record<ModoEmbaixador, string | null>>(() => ({
     presente: opcoes.presente[0]?.id ?? null,
     oferta: opcoes.oferta[0]?.id ?? null,
@@ -141,8 +146,15 @@ export default function EmbaixadorPainel({
   const sel = lista.find((o) => o.id === escolha[modo]) ?? lista[0]
   const link = linkDaEscolha(sel, destino)
   const chaveMensagem = sel ? `${sel.id}:${modo === 'oferta' ? destino : 'pagina'}` : ''
+  const modelo =
+    familia && destino === 'pagamento' && sel?.checkoutLink
+      ? 'Oi! Como combinamos, este é o meu link de indicação para comprar o curso ' +
+        sel.titulo +
+        ' do Sistema Zero Família. É uma compra avulsa, sem renovação automática. {{link}}'
+      : sel?.mensagem
   const mensagem =
-    mensagens[chaveMensagem] ?? (sel && link ? sel.mensagem.replace('{{link}}', link) : '')
+    mensagens[chaveMensagem] ?? (modelo && link ? modelo.replace('{{link}}', link) : '')
+  const semLink = familia && link && !mensagem.includes(link)
   const novidades = typeof stats.people === 'number'
 
   function limpar() {
@@ -206,7 +218,7 @@ export default function EmbaixadorPainel({
     : ''
 
   return (
-    <div className="emb-painel">
+    <div className={familia ? 'emb-painel emb-familia' : 'emb-painel'}>
       <div className="emb-numeros">
         <section className="emb-cartao emb-numero" aria-labelledby={`${uid}-pessoas`}>
           <h2 id={`${uid}-pessoas`} className="emb-numero__titulo">
@@ -217,7 +229,7 @@ export default function EmbaixadorPainel({
           </p>
           {novidades && typeof stats.gifts === 'number' && typeof stats.purchases === 'number' && (
             <p className="emb-ajuda">
-              {plural(stats.gifts, T.numeros.pessoas.presentes)} e{' '}
+              {stats.gifts > 0 && plural(stats.gifts, T.numeros.pessoas.presentes) + ' e '}
               {plural(stats.purchases, T.numeros.pessoas.compras)}.
             </p>
           )}
@@ -245,44 +257,45 @@ export default function EmbaixadorPainel({
       </div>
       <p className="emb-ajuda">{T.numeros.nota}</p>
 
-      <section className="emb-passo" aria-labelledby={`${uid}-passo1`}>
-        <h2 id={`${uid}-passo1`} className="emb-passo__titulo">
-          <span className="emb-passo__numero" aria-hidden="true">
-            1
-          </span>
-          {T.passo1.titulo}
-        </h2>
-        <fieldset className="emb-segmento">
-          <legend className="emb-sr">{T.passo1.titulo}</legend>
-          {(['presente', 'oferta'] as const)
-            .filter((m) => m === 'presente' || temOfertas)
-            .map((m) => (
-              <label key={m} className={`emb-segmento__opcao${modo === m ? ' is-marcado' : ''}`}>
-                <input
-                  type="radio"
-                  name={`${uid}-modo`}
-                  value={m}
-                  checked={modo === m}
-                  disabled={sending}
-                  onChange={() => {
-                    setModo(m)
-                    limpar()
-                  }}
-                  className="emb-segmento__radio"
-                />
-                {m === 'presente' ? T.passo1.presente : T.passo1.oferta}
-              </label>
-            ))}
-        </fieldset>
-        <p className="emb-ajuda">{T.passo1.explica[modo]}</p>
-      </section>
-
+      {!familia && (
+        <section className="emb-passo" aria-labelledby={`${uid}-passo1`}>
+          <h2 id={`${uid}-passo1`} className="emb-passo__titulo">
+            <span className="emb-passo__numero" aria-hidden="true">
+              1
+            </span>
+            {T.passo1.titulo}
+          </h2>
+          <fieldset className="emb-segmento">
+            <legend className="emb-sr">{T.passo1.titulo}</legend>
+            {(['presente', 'oferta'] as const)
+              .filter((m) => m === 'presente' || temOfertas)
+              .map((m) => (
+                <label key={m} className={`emb-segmento__opcao${modo === m ? ' is-marcado' : ''}`}>
+                  <input
+                    type="radio"
+                    name={`${uid}-modo`}
+                    value={m}
+                    checked={modo === m}
+                    disabled={sending}
+                    onChange={() => {
+                      setModo(m)
+                      limpar()
+                    }}
+                    className="emb-segmento__radio"
+                  />
+                  {m === 'presente' ? T.passo1.presente : T.passo1.oferta}
+                </label>
+              ))}
+          </fieldset>
+          <p className="emb-ajuda">{T.passo1.explica[modo]}</p>
+        </section>
+      )}
       <section className="emb-passo" aria-labelledby={`${uid}-passo2`}>
         <h2 id={`${uid}-passo2`} className="emb-passo__titulo">
           <span className="emb-passo__numero" aria-hidden="true">
-            2
+            {familia ? 1 : 2}
           </span>
-          {T.passo2.titulo[modo]}
+          {familia ? 'Escolha o curso para indicar' : T.passo2.titulo[modo]}
         </h2>
         {lista.length === 0 ? (
           <p className="emb-aviso-link" role="status">
@@ -290,7 +303,9 @@ export default function EmbaixadorPainel({
           </p>
         ) : (
           <fieldset className="emb-opcoes">
-            <legend className="emb-sr">{T.passo2.titulo[modo]}</legend>
+            <legend className="emb-sr">
+              {familia ? 'Escolha o curso para indicar' : T.passo2.titulo[modo]}
+            </legend>
             {lista.map((opcao) => {
               const marcada = opcao.id === sel?.id
               return (
@@ -305,6 +320,7 @@ export default function EmbaixadorPainel({
                     checked={marcada}
                     disabled={sending}
                     onChange={() => {
+                      setDestino('pagina')
                       setEscolha((atual) => ({ ...atual, [modo]: opcao.id }))
                       limpar()
                     }}
@@ -351,9 +367,9 @@ export default function EmbaixadorPainel({
         <section className="emb-passo" aria-labelledby={`${uid}-passo3`}>
           <h2 id={`${uid}-passo3`} className="emb-passo__titulo">
             <span className="emb-passo__numero" aria-hidden="true">
-              3
+              {familia ? 2 : 3}
             </span>
-            {T.passo3.titulo}
+            {familia ? 'Compartilhe seu link de indicação' : T.passo3.titulo}
           </h2>
           <div className="emb-grade">
             <section className="emb-cartao emb-cartao--link" aria-labelledby={`${uid}-link-titulo`}>
@@ -455,6 +471,23 @@ export default function EmbaixadorPainel({
                       {copied === 'message' ? T.passo3.mensagemCopiada : T.passo3.copiarMensagem}
                     </button>
                   </div>
+                  {semLink && (
+                    <p className="emb-aviso-link" role="status">
+                      O link escolhido saiu da mensagem. Sem ele, a compra pode ficar sem indicação.{' '}
+                      <button
+                        type="button"
+                        className="emb-link"
+                        onClick={() =>
+                          setMensagens((prev) => ({
+                            ...prev,
+                            [chaveMensagem]: mensagem.trim() + ' ' + link,
+                          }))
+                        }
+                      >
+                        Recolocar link
+                      </button>
+                    </p>
+                  )}
                   <p className="emb-ajuda">{T.passo3.nota}</p>
                   {manualCopy && (
                     <div role="status" className="emb-manual">
@@ -492,7 +525,9 @@ export default function EmbaixadorPainel({
               <p className="emb-ajuda">
                 {T.convite.antes}
                 <strong>{sel.convite}</strong>
-                {T.convite.depois}
+                {familia
+                  ? ', com seu nome e o link da página do curso. Envie apenas para quem aceitou receber. O texto que você edita é exclusivo do WhatsApp.'
+                  : T.convite.depois}
               </p>
               <label className="emb-rotulo" htmlFor={`${uid}-nome`}>
                 {T.convite.nome}

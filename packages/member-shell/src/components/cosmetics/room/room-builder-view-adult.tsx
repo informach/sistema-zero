@@ -1,12 +1,29 @@
 'use client'
 import { Check, Loader2 } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { AdultCoins } from '../adult-ui'
 import { ADULT_ROOM_COPY as copy } from '../skin'
-import type { MoradaRoomViewProps } from './morada-room-view'
-import { ROOM_BUILDER_TABS } from './room-builder-model'
+import { ROOM_BUILDER_TABS, type RoomBuilderTab } from './room-builder-model'
+
+/** A tela recebe os pedaços prontos, sem conhecer o formato da casa nem as regras dela. */
+export interface AdultRoomBuilderViewProps {
+  header?: ReactNode
+  wallet: { balance: number; unlimited: boolean } | null
+  saving: boolean
+  ready: boolean
+  onSave(): void
+  tab: RoomBuilderTab
+  onTab(tab: RoomBuilderTab): void
+  stage: ReactNode
+  actions: ReactNode
+  pieces: ReactNode
+  extras: ReactNode
+  tray: ReactNode
+  notice: ReactNode
+}
 
 /** Mesma prancha adulta, com seus tokens, tipografia, abas e painel lateral. */
-export function AdultRoomBuilderView(props: MoradaRoomViewProps) {
+export function AdultRoomBuilderView(props: AdultRoomBuilderViewProps) {
   return (
     <div className="sz-cos-room-wrap">
       <div className="sz-cos-room">

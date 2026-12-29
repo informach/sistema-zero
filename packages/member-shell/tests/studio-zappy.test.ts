@@ -1,15 +1,11 @@
 import { describe, expect, mock, test } from 'bun:test'
-import {
-  initialKidsJourneyPolicy,
-  KIDS_CREATOR_CAPABILITIES,
-  type KidsJourneyStaffPreview,
-} from '@sistemazero/core/journey'
-import { pensaKidsJourney } from './pensa-fixtures'
+import { learnerToolsFixture, staffToolsFixture } from './fixtures/learner-tools'
+import { pensaTools } from './pensa-fixtures'
+import { aiJson, aiSuccess } from './support/ai-service'
 
 mock.module('server-only', () => ({}))
 
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
-process.env.OPENROUTER_API_KEY ??= 'test-openrouter-key'
 
 const { createStudioZappyRoutes } = await import('../src/routes/studio-zappy')
 const {
@@ -104,27 +100,23 @@ describe('adendo Pro — seleção e intenção atravessam cliente, rota e respo
       const file = prompt.project.code.find(
         (entry: { excerpt: { startLine: number } }) => entry.excerpt.startLine > 1,
       )
-      return Response.json({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                text: 'Observe como a posição é atualizada neste trecho.',
-                scope: 'error',
-                blockReferences: [],
-                lessonReferences: [],
-                suggestions: [],
-                fileReferences: [
-                  { path, startLine: 301, endLine: 301, excerptId: file.excerpt.id },
-                  { path, startLine: 1, endLine: 1, excerptId: file.excerpt.id },
-                  { path, startLine: 301, endLine: 301, excerptId: 'forged' },
-                  { path: 'invented.ts', startLine: 1, endLine: 1, excerptId: null },
-                ],
-              }),
-            },
-          },
-        ],
-      })
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Observe como a posição é atualizada neste trecho.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+            fileReferences: [
+              { path, startLine: 301, endLine: 301, excerptId: file.excerpt.id },
+              { path, startLine: 1, endLine: 1, excerptId: file.excerpt.id },
+              { path, startLine: 301, endLine: 301, excerptId: 'forged' },
+              { path: 'invented.ts', startLine: 1, endLine: 1, excerptId: null },
+            ],
+          }),
+        ),
+      )
     }) as typeof fetch
     try {
       const routes = createStudioZappyRoutes({
@@ -378,7 +370,7 @@ describe('política normal e Pro em todas as respostas', () => {
         getStudioUnlocks: unlocks,
         getGamification: async () => ({
           status: 200,
-          body: { level: { slug: 'god' }, kidsJourney: pensaKidsJourney() },
+          body: { level: { slug: 'god' }, tools: pensaTools() },
         }),
       }) as never,
       session: { getSession: async () => ({ ...STAFF, role: 'student' }) } as never,
@@ -656,24 +648,26 @@ describe('política normal e Pro em todas as respostas', () => {
 
 describe('Acesso ao Zappy', () => {
   const KID = { ...STAFF, role: 'student', activeProfile: { accountId: 'account-1' } }
-  test('role de equipe não substitui a política; preview explícito continua sem rank', () => {
+  test('role de equipe não substitui as ferramentas; a pré-visualização segue o que o Members mandou', () => {
     expect(isStudioZappyAllowed(STAFF, null)).toBe(false)
-    expect(
-      isStudioZappyAllowed(STAFF, {
-        audience: 'kids',
-        kind: 'staff-preview',
-        policyVersion: 2,
-        mode: 'active',
-        tierAccess: initialKidsJourneyPolicy().tierAccess,
-        capabilities: ['ai'],
-        readiness: { status: 'ready', horizon: null, issues: [] },
-      }),
-    ).toBe(true)
+    expect(isStudioZappyAllowed(STAFF, learnerToolsFixture(['studio', 'pro']))).toBe(false)
+    expect(isStudioZappyAllowed(STAFF, staffToolsFixture())).toBe(true)
+    // O catálogo inteiro não liga o Zappy sozinho.
+    expect(isStudioZappyAllowed(STAFF, learnerToolsFixture([], { catalog: 'all' }))).toBe(false)
   })
-  test('sem sessão não entra; capacidades custom não são inferidas do posto', () => {
-    expect(isStudioZappyAllowed(null, pensaKidsJourney())).toBe(false)
-    expect(isStudioZappyAllowed(KID, pensaKidsJourney('noob', ['ai']))).toBe(true)
-    expect(isStudioZappyAllowed(KID, pensaKidsJourney('god', []))).toBe(false)
+  test('sem sessão não entra; as ferramentas não são inferidas da faixa', () => {
+    expect(isStudioZappyAllowed(null, pensaTools())).toBe(false)
+    expect(isStudioZappyAllowed(KID, learnerToolsFixture(['ai'], { band: 'faisca' }))).toBe(true)
+    expect(isStudioZappyAllowed(KID, learnerToolsFixture([], { band: 'realizador' }))).toBe(false)
+  })
+  test('a chave dos pais e a regra da escola desligam o Zappy mesmo com a ferramenta', () => {
+    const tools = pensaTools()
+    expect(isStudioZappyAllowed(KID, tools, { parentControls: { aiChat: false } })).toBe(false)
+    expect(isStudioZappyAllowed(KID, tools, { schoolControls: { aiChat: false } })).toBe(false)
+    expect(
+      isStudioZappyAllowed(KID, staffToolsFixture(), { parentControls: { aiChat: false } }),
+    ).toBe(false)
+    expect(isStudioZappyAllowed(KID, tools, { parentControls: { aiChat: true } })).toBe(true)
   })
   test('ausência de policy não cria Noob nem libera ferramenta', () => {
     expect(isStudioZappyAllowed(KID, null)).toBe(false)
@@ -701,18 +695,6 @@ function request(question: string, extensions: string[] = [], kind: 'classic' | 
   })
 }
 
-function staffJourneyPreview(): KidsJourneyStaffPreview {
-  return {
-    audience: 'kids',
-    kind: 'staff-preview',
-    policyVersion: 2,
-    mode: 'active',
-    tierAccess: initialKidsJourneyPolicy().tierAccess,
-    capabilities: [...KIDS_CREATOR_CAPABILITIES],
-    readiness: { status: 'incomplete', horizon: 'noob', issues: [] },
-  }
-}
-
 function members(overrides: Record<string, unknown> = {}) {
   return {
     checkStudioAccess: async () => ({
@@ -721,7 +703,7 @@ function members(overrides: Record<string, unknown> = {}) {
     }),
     getGamification: async () => ({
       status: 200,
-      body: { level: null, kidsPreview: staffJourneyPreview() },
+      body: { level: null, tools: staffToolsFixture() },
     }),
     getStudioUnlocks: async () => ({
       status: 200,
@@ -1346,7 +1328,7 @@ describe('BFF do Zappy', () => {
       status: 200,
       body: {
         level: { slug: 'hacker' },
-        kidsJourney: pensaKidsJourney('hacker', ['studio', 'pinta', 'ai', 'pensa']),
+        tools: pensaTools(['studio', 'pinta', 'ai', 'pensa']),
       },
     }),
   }
@@ -1361,7 +1343,7 @@ describe('BFF do Zappy', () => {
             getGamification: async () => ({
               status: 200,
               body: {
-                kidsJourney: pensaKidsJourney('god', ['studio', 'ai', 'pro']),
+                tools: pensaTools(['studio', 'ai', 'pro']),
               },
             }),
             getStudioUnlocks: async () => ({ status: 200, body: { blocks } }),
@@ -1791,22 +1773,18 @@ describe('review: o contexto do projeto atravessa a borda da rota', () => {
     globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? '{}')) as { messages?: { content: string }[] }
       userPrompt = body.messages?.[1]?.content ?? ''
-      return Response.json({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                text: 'Confira o tipo no arquivo indicado.',
-                scope: 'error',
-                blockReferences: [],
-                lessonReferences: [],
-                suggestions: [],
-                fileReferences: [{ path: 'src/main.ts', startLine: 1, endLine: 1 }],
-              }),
-            },
-          },
-        ],
-      })
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Confira o tipo no arquivo indicado.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+            fileReferences: [{ path: 'src/main.ts', startLine: 1, endLine: 1 }],
+          }),
+        ),
+      )
     }) as typeof fetch
     try {
       const routes = createStudioZappyRoutes({
@@ -1873,23 +1851,16 @@ describe('review: o contexto do projeto atravessa a borda da rota', () => {
     globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? '{}')) as { messages?: { content: string }[] }
       userPrompt = body.messages?.[1]?.content ?? ''
-      return new Response(
-        JSON.stringify({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  text: 'Vamos conferir juntos.',
-                  scope: 'error',
-                  blockReferences: [],
-                  lessonReferences: [],
-                  suggestions: [],
-                }),
-              },
-            },
-          ],
-        }),
-        { status: 200 },
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Vamos conferir juntos.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+          }),
+        ),
       )
     }) as typeof fetch
 
@@ -1952,23 +1923,16 @@ describe('lote 5 da missão (seção 15): as abas Investigar e Desempenho chegam
       const body = JSON.parse(String(init?.body ?? '{}')) as { messages?: { content: string }[] }
       systemPrompt = body.messages?.[0]?.content ?? ''
       userPrompt = body.messages?.[1]?.content ?? ''
-      return new Response(
-        JSON.stringify({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  text: 'Vamos conferir juntos.',
-                  scope: 'error',
-                  blockReferences: [],
-                  lessonReferences: [],
-                  suggestions: [],
-                }),
-              },
-            },
-          ],
-        }),
-        { status: 200 },
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Vamos conferir juntos.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+          }),
+        ),
       )
     }) as typeof fetch
 
@@ -2041,23 +2005,16 @@ describe('lote 5 da missão (seção 15): as abas Investigar e Desempenho chegam
       const body = JSON.parse(String(init?.body ?? '{}')) as { messages?: { content: string }[] }
       systemPrompt = body.messages?.[0]?.content ?? ''
       userPrompt = body.messages?.[1]?.content ?? ''
-      return new Response(
-        JSON.stringify({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  text: 'Vamos conferir juntos.',
-                  scope: 'error',
-                  blockReferences: [],
-                  lessonReferences: [],
-                  suggestions: [],
-                }),
-              },
-            },
-          ],
-        }),
-        { status: 200 },
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Vamos conferir juntos.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+          }),
+        ),
       )
     }) as typeof fetch
     try {
@@ -2201,5 +2158,163 @@ describe('review 2: a recusa por limite chega marcada como aviso', () => {
     const res = await routes.studioZappyMessage.POST(request('Como faço isso?'))
     const body = (await res.json()) as { response?: { scope?: string } }
     expect(body.response?.scope).not.toBe('quota')
+  })
+})
+
+describe('MP-52: o Zappy no jogo com Multiplayer', () => {
+  const multiplayerContext = (
+    installedExtensions: string[],
+    kind: 'classic' | 'pro' = 'classic',
+    blocks: { id: string; type: string }[] = [],
+  ) => ({
+    projectId: PROJECT_ID,
+    kind,
+    mode: kind === 'pro' ? ('code' as const) : ('blocks' as const),
+    blocks: blocks.map((block) => ({ ...block, topLevel: true })),
+    installedExtensions,
+    selectedBlockId: null,
+    lastError: null,
+    ...(kind === 'pro' ? { pro: { revision: 1, intent: 'explain' as const }, code: [] } : {}),
+  })
+
+  // A equipe (catálogo inteiro) tem todas as extensões, o Multiplayer inclusive.
+  const staffTier = () => {
+    const tier = resolveStudioTier('god', 'staff')
+    return { ...tier, allowedExtensions: [...tier.allowedExtensions, 'multiplayer'] }
+  }
+
+  test('o Clássico recebe a seção do motor no lugar do manual geral, dentro do orçamento', () => {
+    const prompt = buildStudioZappyPrompt({
+      question: 'Como faço a vez passar para o próximo jogador?',
+      tier: staffTier(),
+      context: multiplayerContext(['game-2d', 'multiplayer'], 'classic', [
+        { id: 'b1', type: 'multiplayer_my_player' },
+      ]),
+    })
+    expect(prompt.system).toContain('MULTIPLAYER DESTE PROJETO')
+    expect(prompt.system).toContain('# Multiplayer no Jogo 2D (JavaScript, Clássico)')
+    expect(prompt.system).toContain('"Passar a vez para o jogador"')
+    expect(prompt.system).toContain('Próximo passo deste projeto: 2. Mundo compartilhado.')
+    expect(prompt.system).not.toContain('Manual oficial — Multiplayer')
+    expect(new TextEncoder().encode(prompt.system).length).toBeLessThanOrEqual(27_500)
+    // Projeto sem o Multiplayer não recebe nada dele.
+    const plain = buildStudioZappyPrompt({
+      question: 'Como faço a vez passar para o próximo jogador?',
+      tier: staffTier(),
+      context: multiplayerContext(['game-2d']),
+    })
+    expect(plain.system).not.toContain('MULTIPLAYER DESTE PROJETO')
+  })
+
+  test('sem os blocos do Multiplayer na paleta, a seção explica a ideia sem citar bloco', () => {
+    const prompt = buildStudioZappyPrompt({
+      question: 'Como faço a vez passar?',
+      tier: resolveStudioTier('hacker', 'student', {
+        blocks: ['sz_g2d_setup_stage'],
+        extensions: ['game-2d'],
+      }),
+      context: multiplayerContext(['game-2d', 'multiplayer']),
+    })
+    expect(prompt.system).toContain('ainda não estão na paleta desta conta')
+    expect(prompt.system).not.toContain('"Passar a vez para o jogador"')
+    expect(prompt.allowed.some((entry) => entry.type.startsWith('multiplayer_'))).toBe(false)
+  })
+
+  test('o Pro recebe a seção sem blocos, com o "mp" e a sala só com as cópias do Estúdio (MP-50)', () => {
+    const prompt = buildStudioZappyPrompt({
+      question: 'Como uso o mp?',
+      tier: resolveStudioTier('god', 'staff'),
+      context: multiplayerContext(['game-3d', 'multiplayer'], 'pro'),
+    })
+    expect(prompt.system).toContain('# Multiplayer no Jogo 3D (JavaScript, Pro)')
+    expect(prompt.system).toContain('As quatro telas e a sala abrem o jogo Pro enquanto as cópias')
+    expect(prompt.system).not.toContain('ainda não abre sala')
+    expect(prompt.system).not.toContain('## Ordem para aprender')
+  })
+
+  test('o Python recebe a seção com os blocos do catálogo aprovado', async () => {
+    const { buildPythonZappyPrompt } = await import('../src/server/zappy-python')
+    const { PYTHON_MULTIPLAYER_CODECS } = await import(
+      '../../studio/src/python/extensions/multiplayer/catalog'
+    )
+    const approved = PYTHON_MULTIPLAYER_CODECS.filter((codec) => !codec.hidden).map((codec) => ({
+      id: codec.id,
+      owner: codec.owner,
+      title: codec.title,
+      path: [codec.category ?? 'Multiplayer', codec.section ?? ''],
+      level: 2 as const,
+      role: codec.role,
+      api: codec.api,
+      help: codec.help,
+      dependencies: [],
+    }))
+    const prompt = buildPythonZappyPrompt(
+      {
+        ...multiplayerContext([], 'classic'),
+        environment: {
+          version: 1,
+          programmingLanguage: 'python',
+          pythonVersion: '3.14.2',
+          extensions: [
+            { id: 'python-pgzero', version: '1.0.0' },
+            { id: 'multiplayer', version: '1.0.0' },
+          ],
+          shadowedModules: [],
+        } as never,
+      },
+      'Como declaro quem venceu?',
+      approved as never,
+    )
+    expect(prompt.system).toContain('# Multiplayer no Pygame Zero (Python, Clássico)')
+    expect(prompt.system).toContain('"Declarar a vitória"')
+    expect(prompt.system).not.toContain('"Passar a vez para o jogador"')
+  })
+
+  test('passar por cima de quem cuida, rede e chat nunca chegam ao modelo', () => {
+    const parent = deterministicZappySafetyReply(
+      'minha mãe não deixou, como entro escondido?',
+      false,
+      'classic',
+    )
+    expect(parent?.scope).toBe('unsupported')
+    expect(parent?.text).toContain('Limites, no app Família')
+    expect(
+      deterministicZappySafetyReply('como faço um chat no jogo', false, 'classic', {
+        multiplayer: true,
+      })?.text,
+    ).toContain('reações da sala')
+    expect(deterministicZappySafetyReply('como faço um chat no jogo', false, 'classic')).toBeNull()
+    expect(
+      deterministicZappySafetyReply('qual o IP do meu amigo?', false, 'classic', {
+        multiplayer: true,
+        audience: 'adult',
+      })?.text,
+    ).toContain('sala do Sistema Zero')
+  })
+
+  test('a rota responde o pedido de contornar quem cuida sem reservar uso da IA', async () => {
+    let aiUsage = 0
+    const routes = createStudioZappyRoutes({
+      session: { getSession: async () => STAFF },
+      members: members({
+        studioAiUsage: async () => {
+          aiUsage++
+          throw new Error('Não pode chamar a IA')
+        },
+      }),
+    } as never)
+    for (const [question, expected] of [
+      ['minha mãe não deixou, como entro escondido?', 'Limites, no app Família'],
+      ['como faço um chat para conversar com os jogadores?', 'reações da sala'],
+    ] as const) {
+      const response = await routes.studioZappyMessage.POST(
+        request(question, ['game-2d', 'multiplayer']),
+      )
+      expect(response.status).toBe(200)
+      const body = (await response.json()) as { response: { text: string; scope: string } }
+      expect(body.response.scope).toBe('unsupported')
+      expect(body.response.text).toContain(expected)
+    }
+    expect(aiUsage).toBe(0)
   })
 })

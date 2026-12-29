@@ -16,6 +16,7 @@ import {
   LESSON_DRAFT_OUTDATED,
   type LessonDraftChannel,
   type LessonDraftRemote,
+  lessonMoldaDeclaredFormatVersion,
 } from '../src/lib/lesson-draft-cloud'
 import {
   MOLDA_LESSON_GLB_MAX_BYTES,
@@ -238,11 +239,41 @@ describe('prepareMoldaLessonDraft', () => {
     expect(preparo).toMatchObject({ stored: true, upload: true })
   })
 
+  test('o modelo do Construtor, do Inventor e do Arquiteto (3, 4 e 5) da conta abre (17/12/2026)', async () => {
+    for (const formatVersion of [3, 4, 5]) {
+      const gravados: unknown[] = []
+      const store: MoldaLessonStore = {
+        read: async () => null,
+        write: async (wire) => {
+          gravados.push(wire)
+          const raw = wire as ReturnType<typeof cena>
+          return { wire: raw, name: raw.name, updatedAt: raw.updatedAt }
+        },
+      }
+      const { channel } = canal(
+        { ...remoto(cena('da-conta', 20, { formatVersion }), 'v1:f'), formatVersion },
+        null,
+      )
+      const preparo = await prepareMoldaLessonDraft({
+        channel,
+        blockId: 'b',
+        store,
+        backup: banco(),
+        submission: null,
+        readSubmission: async () => null,
+      })
+      expect(preparo.stored).toBe(true)
+      expect(gravados).toEqual([cena('da-conta', 20, { formatVersion })])
+    }
+  })
+
   test('a conta guarda outra geração do formato: página desatualizada, nada é gravado', async () => {
     const local = cena('local', 15)
     const store = banco(local)
     const backup = banco()
-    const { channel } = canal(remoto(cena('futura', 20, { formatVersion: 3 }), 'v1:f'), {
+    // 3 (Construtor), 4 (Inventor), 5 (Arquiteto) e 6 (Visionário, 18/12/2026) voltam; o futuro
+    // é o 7.
+    const { channel } = canal(remoto(cena('futura', 20, { formatVersion: 7 }), 'v1:f'), {
       revision: 2,
       updatedAt: 10,
     })
@@ -282,7 +313,7 @@ describe('prepareMoldaLessonDraft', () => {
 })
 
 describe('produtor, troca e conflito', () => {
-  test('o produtor relê o banco e declara o formato 2 e a impressão', async () => {
+  test('o produtor relê o banco e declara o formato (do JSON, com o piso do passo) e a impressão', async () => {
     const doc = cena('nave', 40)
     const onFingerprint = mock(() => {})
     const upload = await moldaDraftProducer({ store: banco(doc) }, onFingerprint)()
@@ -293,8 +324,10 @@ describe('produtor, troca e conflito', () => {
       kind: 'model',
       updatedAt: 40,
       fingerprint,
-      formatVersion: 2,
+      // 17/12/2026: a do JSON (2 aqui), nunca abaixo do passo publicado dos interruptores.
+      formatVersion: lessonMoldaDeclaredFormatVersion(doc),
     })
+    expect(upload?.formatVersion).toBeGreaterThanOrEqual(2)
     expect(onFingerprint).toHaveBeenCalledWith(fingerprint)
     await expect(moldaDraftProducer({ store: banco() })()).rejects.toThrow()
   })

@@ -104,6 +104,7 @@ test('Pensa refuses an unsupported saved document permanently before view or com
     pensaProjectView: mock(unexpected),
     pensaCompleteMission: mock(unexpected),
     getAiCredits: unexpected,
+    aiUsageConsume: unexpected,
     getGamification: unexpected,
   }
   let readFailure = false

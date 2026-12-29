@@ -4,6 +4,7 @@ import { CampaignCouponService } from '../../src/application/campaign-coupon/cam
 import { CreateCouponService } from '../../src/application/create-coupon/create-coupon.service'
 import { CreateOfferService } from '../../src/application/create-offer/create-offer.service'
 import { CreateProductService } from '../../src/application/create-product/create-product.service'
+import { FamilyPricingService } from '../../src/application/family-pricing/family-pricing.service'
 import { GetOfferService } from '../../src/application/get-offer/get-offer.service'
 import { GetProductService } from '../../src/application/get-product/get-product.service'
 import { ListCouponsService } from '../../src/application/list-coupons/list-coupons.service'
@@ -15,6 +16,7 @@ import { ResolveOfferEntitlementsService } from '../../src/application/resolve-o
 import { UpdateCouponService } from '../../src/application/update-coupon/update-coupon.service'
 import { UpdateOfferService } from '../../src/application/update-offer/update-offer.service'
 import { UpdateProductService } from '../../src/application/update-product/update-product.service'
+import type { FamilyPricingRepository } from '../../src/domain/ports/family-pricing-repository.port'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { createServer } from '../../src/interfaces/http/server'
 import {
@@ -32,6 +34,25 @@ const env = loadEnv({
 
 function build(opts: { env?: typeof env; readinessOk?: boolean } = {}) {
   const activeEnv = opts.env ?? env
+  const sqlOnlyOperation = async (): Promise<never> => {
+    throw new Error('Use tests/db/family-pricing.test.ts para o catálogo familiar persistido.')
+  }
+  const familyPricing: FamilyPricingRepository = {
+    searchLibraries: sqlOnlyOperation,
+    librarySource: sqlOnlyOperation,
+    prepareCatalog: sqlOnlyOperation,
+    createDraft: sqlOnlyOperation,
+    state: sqlOnlyOperation,
+    registerApproval: sqlOnlyOperation,
+    revokeApproval: sqlOnlyOperation,
+    publish: sqlOnlyOperation,
+    withdraw: sqlOnlyOperation,
+    quote: sqlOnlyOperation,
+    claim: sqlOnlyOperation,
+    scope: sqlOnlyOperation,
+    libraryOffers: sqlOnlyOperation,
+    libraryOffer: sqlOnlyOperation,
+  }
   const readinessOk = opts.readinessOk ?? true
   const products = new InMemoryProductRepository()
   const offers = new InMemoryOfferRepository()
@@ -51,6 +72,7 @@ function build(opts: { env?: typeof env; readinessOk?: boolean } = {}) {
   const createCoupon = new CreateCouponService(coupons, offers, products, logger)
   const updateCoupon = new UpdateCouponService(coupons, offers, products, logger)
   const app = createServer({
+    familyPricing: new FamilyPricingService(familyPricing, () => new Date(), false),
     env: activeEnv,
     logger,
     readiness: async () => ({
@@ -189,6 +211,118 @@ describe('catalog HTTP', () => {
     expect(res.status).toBe(200)
     const pub = await app.handle(req('GET', '/catalog/offers/marca-pagina-6m'))
     expect(await pub.json()).toMatchObject({ content: { pageSellable: true } })
+  })
+
+  // Lote 13 (Famílias e Escolas): meio de pagamento limitado e o perfil extra que SOMA ao teto.
+  describe('lote 13: meios de pagamento e perfil extra na oferta', () => {
+    async function productWith(built: ReturnType<typeof build>) {
+      return built.createProduct.execute({
+        audience: 'kids',
+        kind: 'ebook',
+        status: 'active',
+        sku: 'meios-pagamento',
+        slug: 'meios-pagamento',
+        name: 'Plano',
+        fulfillment: { accessType: 'all_kids_courses' },
+      })
+    }
+    const offerBody = (productId: string, over: Record<string, unknown> = {}) => ({
+      productId,
+      code: 'meios-6m',
+      slug: 'meios-6m',
+      name: 'Plano 6 meses',
+      priceCents: 39900,
+      pricingMode: 'one_time',
+      accessMode: 'fixed',
+      accessDurationValue: 6,
+      accessDurationUnit: 'months',
+      status: 'active',
+      ...over,
+    })
+
+    it('o campo sobrevive ao DTO e volta na leitura pública; meio desconhecido é 400', async () => {
+      const built = build()
+      const product = await productWith(built)
+      const created = await built.app.handle(
+        req('POST', '/catalog/offers', {
+          headers: ADMIN,
+          body: offerBody(product.id, { content: { paymentMethods: ['pix'], maxProfiles: 2 } }),
+        }),
+      )
+      expect(created.status).toBe(201)
+      const pub = await built.app.handle(req('GET', '/catalog/offers/meios-6m'))
+      expect(await pub.json()).toMatchObject({
+        content: { paymentMethods: ['pix'], maxProfiles: 2 },
+      })
+      for (const paymentMethods of [['dinheiro'], [], ['pix', 'pix']]) {
+        const bad = await built.app.handle(
+          req('POST', '/catalog/offers', {
+            headers: ADMIN,
+            body: offerBody(product.id, {
+              code: 'meios-x',
+              slug: 'meios-x',
+              content: { paymentMethods },
+            }),
+          }),
+        )
+        expect(bad.status).toBe(400)
+      }
+    })
+
+    it('assinatura mensal sem o cartão na lista é recusada (ninguém conseguiria pagar)', async () => {
+      const built = build()
+      const product = await productWith(built)
+      const res = await built.app.handle(
+        req('POST', '/catalog/offers', {
+          headers: ADMIN,
+          body: {
+            productId: product.id,
+            code: 'meios-mensal',
+            slug: 'meios-mensal',
+            name: 'Mensal',
+            priceCents: 6990,
+            pricingMode: 'subscription',
+            billingIntervalMonths: 1,
+            status: 'active',
+            content: { paymentMethods: ['pix'] },
+          },
+        }),
+      )
+      expect(res.status).toBe(400)
+    })
+
+    it('extraProfiles vai ao fulfillment do primário; junto do maxProfiles é recusado', async () => {
+      const built = build()
+      const product = await productWith(built)
+      const ok = await built.app.handle(
+        req('POST', '/catalog/offers', {
+          headers: ADMIN,
+          body: offerBody(product.id, { content: { extraProfiles: 1 } }),
+        }),
+      )
+      expect(ok.status).toBe(201)
+      const ent = await built.app.handle(req('GET', '/catalog/offers/meios-6m/entitlements'))
+      const { items } = (await ent.json()) as {
+        items: {
+          isPrimary: boolean
+          fulfillment: { extraProfiles?: number; maxProfiles?: number }
+        }[]
+      }
+      const primary = items.find((i) => i.isPrimary)
+      expect(primary?.fulfillment.extraProfiles).toBe(1)
+      expect(primary?.fulfillment.maxProfiles).toBeUndefined()
+      const both = await built.app.handle(
+        req('POST', '/catalog/offers', {
+          headers: ADMIN,
+          body: offerBody(product.id, {
+            code: 'meios-ambos',
+            slug: 'meios-ambos',
+            content: { extraProfiles: 1, maxProfiles: 2 },
+          }),
+        }),
+      )
+      expect(both.status).toBe(400)
+    })
   })
 
   it('cards do Início respeitam público, disponibilidade, publicação e local configurado', async () => {
@@ -426,7 +560,7 @@ describe('catalog HTTP', () => {
   })
 
   describe('coerência de oferta ativa', () => {
-    it('mantém o novo Desafio em rascunho com o contrato completo de 30 dias', async () => {
+    it('mantém o novo Desafio em rascunho com o contrato completo de 6 meses', async () => {
       const built = build()
       const product = await built.createProduct.execute({
         audience: 'kids',
@@ -442,12 +576,12 @@ describe('catalog HTTP', () => {
         productId: product.id,
         code: 'desafio-30-dias',
         slug: 'desafio-primeiro-jogo-30-dias',
-        name: 'Desafio do Primeiro Jogo — 30 dias',
+        name: 'Desafio do Primeiro Jogo — 6 meses',
         priceCents: 6700,
         pricingMode: 'one_time',
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
         guaranteeDays: 7,
         status: 'draft',
         content: { allowsCoupon: true },
@@ -459,8 +593,8 @@ describe('catalog HTTP', () => {
         priceCents: 6700,
         pricingMode: 'one_time',
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
         guaranteeDays: 7,
         content: { allowsCoupon: true },
       })
@@ -488,12 +622,12 @@ describe('catalog HTTP', () => {
             productId: product.id,
             code: 'fixed-of',
             slug: 'fixed-of',
-            name: 'Oferta por 30 dias',
+            name: 'Oferta por 6 meses',
             priceCents: 6700,
             pricingMode: 'one_time',
             accessMode: 'fixed',
-            accessDurationValue: 30,
-            accessDurationUnit: 'days',
+            accessDurationValue: 6,
+            accessDurationUnit: 'months',
             status: 'active',
           },
         }),
@@ -507,8 +641,8 @@ describe('catalog HTTP', () => {
       }
       expect(offer).toMatchObject({
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
       })
 
       const updated = await built.app.handle(
@@ -521,9 +655,54 @@ describe('catalog HTTP', () => {
       expect(await updated.json()).toMatchObject({
         priceCents: 9700,
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
       })
+    })
+
+    it('o padrão de curso é 6 meses e não se pode publicar ou trocar para vitalício ou 180 dias', async () => {
+      const built = build()
+      const product = await built.createProduct.execute({
+        audience: 'kids',
+        sku: 'por-seis',
+        slug: 'por-seis',
+        name: 'Curso',
+        kind: 'course',
+        status: 'active',
+        fulfillment: { accessType: 'course', courseRef: 'por-seis' },
+      })
+      const input = {
+        productId: product.id,
+        code: 'por-seis',
+        slug: 'por-seis',
+        name: 'Curso',
+        priceCents: 6700,
+        status: 'active' as const,
+      }
+      const permanent = {
+        accessMode: 'lifetime',
+        accessDurationValue: null,
+        accessDurationUnit: null,
+      }
+      const days = { accessMode: 'fixed', accessDurationValue: 180, accessDurationUnit: 'days' }
+      for (const policy of [permanent, days]) {
+        const response = await built.app.handle(
+          req('POST', '/catalog/offers', { headers: ADMIN, body: { ...input, ...policy } }),
+        )
+        expect(response.status).toBe(400)
+      }
+      const sale = await built.createOffer.execute(input)
+      expect(sale).toMatchObject({
+        accessMode: 'fixed',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
+      })
+      for (const policy of [permanent, days]) {
+        const response = await built.app.handle(
+          req('PATCH', `/catalog/offers/${sale.id}`, { headers: ADMIN, body: policy }),
+        )
+        expect(response.status).toBe(400)
+      }
     })
 
     it('recusa ativar prazo fixo sem duração', async () => {

@@ -12,11 +12,15 @@ import type {
   ListCreationsService,
   ReserveCreationUploadService,
 } from '../../../application/creations/creations.service'
+import { isLessonCreationTool } from '../../../domain/creations/creation'
+import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import {
   assertInternalCaller,
   isPrivilegedActor,
   resolveAccountId,
   resolveAdultLearnerId,
+  resolveCourseSession,
+  resolveLearnerSubjectKind,
   resolveUserId,
 } from '../auth'
 import {
@@ -68,6 +72,12 @@ export interface CreationsRoutesDeps {
   compactTombstones: CompactCreationTombstonesService
   /** Token interno do gateway (defesa em profundidade). Vazio em dev → checagem desligada. */
   internalToken?: string
+  /**
+   * Virada, lote V6: a fonte global, só para dizer ao cliente onde as criações dele moram. A lista e
+   * a baixa levam `creationSource` fora do `legacy`; em `legacy` (ou sem a porta, ou com a leitura
+   * falhando) a resposta é a de sempre.
+   */
+  source?: CreationSourceModeReader
   adult?: Pick<
     CreationsRoutesDeps,
     'list' | 'reserveUpload' | 'commitUpload' | 'getDownload' | 'remove'
@@ -87,11 +97,48 @@ export interface CreationsRoutesDeps {
  * pela CONTA. Listar, baixar e apagar o que é seu não exige assinatura ativa — a
  * criança sempre consegue trazer de volta o que já guardou.
  */
+/**
+ * Virada, lote V6: a leitura de agora mais a fonte do sujeito, lida junto (uma leitura curta da
+ * linha de controle, sem trava). `migrating` na pausa e `canonical_subject` depois da virada: o
+ * cliente troca para o transporte canônico antes de usar o que o V1 devolveu. Em `legacy`, nada.
+ *
+ * `explicit` (Multiplayer 6.4, só a baixa com `studioReader`): `legacy` também vem dito, para quem
+ * lê distinguir a cópia V1 que é a última da leitura do modo que falhou (sem fonte, e quem precisa
+ * da certeza fecha). Os outros leitores seguem como antes.
+ */
+export async function withCreationSource<T>(
+  source: CreationSourceModeReader | undefined,
+  read: Promise<T>,
+  options: { readonly explicit?: boolean } = {},
+): Promise<T> {
+  const [result, mode] = await Promise.all([
+    read,
+    source ? source.mode().catch(() => null) : Promise.resolve(null),
+  ])
+  const creationSource =
+    mode === 'canonical'
+      ? 'canonical_subject'
+      : mode === 'frozen'
+        ? 'migrating'
+        : mode === 'legacy' && options.explicit
+          ? 'legacy'
+          : null
+  return creationSource && result && typeof result === 'object'
+    ? ({ ...result, creationSource } as T)
+    : result
+}
+
 export function creationsRoutes(deps: CreationsRoutesDeps) {
   function services(
     audience: 'adult' | 'kids' | undefined,
     headers: Record<string, string | undefined>,
+    tool: Parameters<typeof isLessonCreationTool>[0],
   ) {
+    if (
+      isLessonCreationTool(tool) &&
+      (audience === 'adult' || resolveLearnerSubjectKind(headers) === 'adult_account')
+    )
+      throw new ForbiddenError('Use o transporte atual dos rascunhos adultos.')
     if (audience !== 'adult') return deps
     resolveAdultLearnerId(headers)
     if (!deps.adult) throw new ForbiddenError('Biblioteca adulta indisponível.')
@@ -106,10 +153,17 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .get(
         '/:tool',
         async ({ headers, params, query }) =>
-          services(query.audience, headers).list.execute(resolveUserId(headers), params.tool, {
-            ...(query.cursor ? { cursor: query.cursor } : {}),
-            ...(query.limit !== undefined ? { limit: query.limit } : {}),
-          }),
+          withCreationSource(
+            deps.source,
+            services(query.audience, headers, params.tool).list.execute(
+              resolveUserId(headers),
+              params.tool,
+              {
+                ...(query.cursor ? { cursor: query.cursor } : {}),
+                ...(query.limit !== undefined ? { limit: query.limit } : {}),
+              },
+            ),
+          ),
         { params: CreationToolParams, query: CreationListQuery },
       )
       // Chamado pelo cron autenticado: remove no máximo um lote de lápides fora da retenção.
@@ -118,10 +172,13 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .post(
         '/:tool/:itemId/upload',
         async ({ headers, params, body, query }) =>
-          services(query.audience, headers).reserveUpload.execute({
+          services(query.audience, headers, params.tool).reserveUpload.execute({
             userId: resolveUserId(headers),
             accountId: resolveAccountId(headers),
             privileged: isPrivilegedActor(headers),
+            // Jornada única (J7): o rascunho de fase do adulto no curso da Jornada.
+            subjectKind: resolveLearnerSubjectKind(headers),
+            session: resolveCourseSession(headers),
             tool: params.tool,
             itemId: params.itemId,
             name: body.name,
@@ -142,7 +199,7 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .post(
         '/:tool/:itemId/commit',
         async ({ headers, params, body, query }) =>
-          services(query.audience, headers).commitUpload.execute({
+          services(query.audience, headers, params.tool).commitUpload.execute({
             userId: resolveUserId(headers),
             tool: params.tool,
             itemId: params.itemId,
@@ -159,13 +216,20 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .get(
         '/:tool/:itemId/download',
         async ({ headers, params, query }) =>
-          services(query.audience, headers).getDownload.execute(
-            resolveUserId(headers),
-            params.tool,
-            params.itemId,
-            query.studioReader
-              ? { reader: query.studioReader, accountId: resolveAccountId(headers) }
-              : undefined,
+          withCreationSource(
+            deps.source,
+            services(query.audience, headers, params.tool).getDownload.execute(
+              resolveUserId(headers),
+              params.tool,
+              params.itemId,
+              query.studioReader
+                ? { reader: query.studioReader, accountId: resolveAccountId(headers) }
+                : undefined,
+              // MP-11 (Passo 2): a pessoa abrindo o próprio projeto do Estúdio (até T + 90 dias).
+              { accountId: resolveAccountId(headers), privileged: isPrivilegedActor(headers) },
+            ),
+            // O leitor selado de agora (o da sala online do Multiplayer) recebe a fonte sempre.
+            { explicit: query.studioReader === STUDIO_SEALED_STORAGE_READER },
           ),
         { query: CreationDownloadQuery, params: CreationItemParams },
       )
@@ -173,7 +237,7 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .delete(
         '/:tool/:itemId',
         async ({ headers, params, body, query }) =>
-          services(query.audience, headers).remove.execute(
+          services(query.audience, headers, params.tool).remove.execute(
             resolveUserId(headers),
             params.tool,
             params.itemId,

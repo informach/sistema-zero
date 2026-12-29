@@ -13,3 +13,10 @@ export type AuthStrategyKind = (typeof AUTH_STRATEGY_KINDS)[number]
 
 /** Como o gateway autentica a chamada de SAÍDA ao upstream. */
 export type UpstreamAuthMode = 'passthrough' | 'resign'
+
+/**
+ * Rotas de WebSocket (MP-20): upgrade real, separado do Forwarder HTTP. Cada tipo tem a sua
+ * autorização de upgrade; não existe socket genérico de proxy.
+ */
+export const SOCKET_ROUTE_KINDS = ['multiplayer'] as const
+export type SocketRouteKind = (typeof SOCKET_ROUTE_KINDS)[number]

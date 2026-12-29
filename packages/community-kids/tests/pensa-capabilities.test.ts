@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { canOpenPensaStudioTask } from '../src/lib/pensa-capabilities'
-import { kidsStaffPreview, kidsView } from './kids-journey-fixtures'
+import { kidsTools, staffTools } from './learner-tools-fixtures'
 
 const COM_BLOCO = { status: 200, body: { blocks: ['sz_g2d_setup_stage'] } }
 const SEM_BLOCO = { status: 200, body: { blocks: [] } }
@@ -10,21 +10,21 @@ describe('capability Pensa → Estúdio', () => {
     expect(
       canOpenPensaStudioTask({
         studioProductOwned: true,
-        journey: kidsView([]),
+        tools: kidsTools([]),
         unlocks: COM_BLOCO,
       }),
     ).toBe(false)
     expect(
       canOpenPensaStudioTask({
         studioProductOwned: false,
-        journey: kidsView(['studio'], 'god'),
+        tools: kidsTools(['studio']),
         unlocks: COM_BLOCO,
       }),
     ).toBe(false)
     expect(
       canOpenPensaStudioTask({
         studioProductOwned: true,
-        journey: kidsView(['studio'], 'god'),
+        tools: kidsTools(['studio']),
         unlocks: COM_BLOCO,
       }),
     ).toBe(true)
@@ -32,7 +32,7 @@ describe('capability Pensa → Estúdio', () => {
     expect(
       canOpenPensaStudioTask({
         studioProductOwned: true,
-        journey: kidsView(['studio'], 'god'),
+        tools: kidsTools(['studio']),
         unlocks: SEM_BLOCO,
       }),
     ).toBe(false)
@@ -42,14 +42,14 @@ describe('capability Pensa → Estúdio', () => {
     expect(
       canOpenPensaStudioTask({
         studioProductOwned: true,
-        journey: null,
+        tools: null,
         unlocks: COM_BLOCO,
       }),
     ).toBe(false)
     expect(
       canOpenPensaStudioTask({
         studioProductOwned: true,
-        journey: kidsStaffPreview,
+        tools: staffTools,
         unlocks: SEM_BLOCO,
       }),
     ).toBe(true)

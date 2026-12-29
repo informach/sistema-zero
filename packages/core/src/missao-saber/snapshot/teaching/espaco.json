@@ -1,0 +1,1411 @@
+[
+  {
+    "id": "espaco-1",
+    "version": 1,
+    "title": "Vértices, arestas e faces",
+    "skillId": "espaco",
+    "objective": "Contar elementos de poliedros e usar a relação de Euler V − A + F = 2.",
+    "introduction": "Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2. Contar arestas pelas faces ajuda: cada aresta pertence a exatamente duas faces.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "espaco-1-1",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Quantas arestas tem um cubo?",
+        "explanation": "8 − A + 6 = 2 dá A = 12; ou 6 faces × 4 arestas ÷ 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2.",
+          "Confira cada etapa. 8 − A + 6 = 2 dá A = 12; ou 6 faces × 4 arestas ÷ 2."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "24 conta cada aresta duas vezes, uma por face."
+          }
+        ]
+      },
+      {
+        "id": "espaco-1-2",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Um poliedro convexo tem 12 faces, todas pentagonais. Quantas arestas ele tem?",
+        "explanation": "12 × 5 ÷ 2 = 30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2.",
+          "Confira cada etapa. 12 × 5 ÷ 2 = 30."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["60", "30", "20"],
+        "answer": "30",
+        "misconceptions": {
+          "20": "20 é o número de vértices (V = 2 + A − F). 12 × 5 ÷ 2 = 30.",
+          "60": "60 esquece que cada aresta está em duas faces. 12 × 5 ÷ 2 = 30."
+        }
+      },
+      {
+        "id": "espaco-1-3",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Um prisma de base hexagonal tem quantas faces?",
+        "explanation": "6 faces laterais + 2 bases.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2.",
+          "Confira cada etapa. 6 faces laterais + 2 bases."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Esqueceu as duas bases."
+          }
+        ]
+      },
+      {
+        "id": "espaco-1-4",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Uma pirâmide de base quadrada tem:",
+        "explanation": "4 vértices da base + o topo; 4 arestas da base + 4 laterais; 4 laterais + base. 5 − 8 + 5 = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2.",
+          "Confira cada etapa. 4 vértices da base + o topo; 4 arestas da base + 4 laterais; 4 laterais + base. 5 − 8 + 5 = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "5 vértices, 8 arestas e 5 faces",
+          "5 vértices, 4 arestas e 5 faces",
+          "4 vértices, 8 arestas e 5 faces"
+        ],
+        "answer": "5 vértices, 8 arestas e 5 faces",
+        "misconceptions": {
+          "4 vértices, 8 arestas e 5 faces": "Falta o vértice do topo. 4 vértices da base + o topo; 4 arestas da base + 4 laterais; 4 laterais + base. 5 − 8 + 5 = 2.",
+          "5 vértices, 4 arestas e 5 faces": "Faltam as quatro arestas laterais. 4 vértices da base + o topo; 4 arestas da base + 4 laterais; 4 laterais + base. 5 − 8 + 5 = 2."
+        }
+      },
+      {
+        "id": "espaco-1-5",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Um poliedro convexo tem 20 vértices e 12 faces. Quantas arestas ele tem?",
+        "explanation": "20 − A + 12 = 2 dá A = 30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2.",
+          "Confira cada etapa. 20 − A + 12 = 2 dá A = 30."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 34,
+            "feedback": "O sinal: V − A + F = 2 dá A = V + F − 2."
+          }
+        ]
+      },
+      {
+        "id": "espaco-1-6",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Um plano corta as três arestas de um vértice de um cubo perto dele, sem passar por outros vértices, e o canto é retirado. O novo sólido tem:",
+        "explanation": "Sai 1 vértice e entram 3; entram 3 arestas; entra 1 face. 10 − 15 + 7 = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2.",
+          "Confira cada etapa. Sai 1 vértice e entram 3; entram 3 arestas; entra 1 face. 10 − 15 + 7 = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "8 vértices, 12 arestas e 6 faces",
+          "10 vértices, 15 arestas e 7 faces",
+          "7 vértices, 12 arestas e 7 faces"
+        ],
+        "answer": "10 vértices, 15 arestas e 7 faces",
+        "misconceptions": {
+          "7 vértices, 12 arestas e 7 faces": "O corte cria três vértices novos no lugar de um. Sai 1 vértice e entram 3; entram 3 arestas; entra 1 face. 10 − 15 + 7 = 2.",
+          "8 vértices, 12 arestas e 6 faces": "Essa é a contagem do cubo original. Sai 1 vértice e entram 3; entram 3 arestas; entra 1 face. 10 − 15 + 7 = 2."
+        }
+      },
+      {
+        "id": "espaco-1-7",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Quantas diagonais espaciais (que passam pelo interior) tem um cubo?",
+        "explanation": "Cada vértice liga ao oposto: 8 ÷ 2 = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2.",
+          "Confira cada etapa. Cada vértice liga ao oposto: 8 ÷ 2 = 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 são as diagonais das faces."
+          }
+        ]
+      },
+      {
+        "id": "espaco-1-8",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Existe um poliedro convexo com 7 arestas?",
+        "explanation": "O tetraedro, com 6 arestas, é o menor, mas 7 não dá: A tem que satisfazer 3F ≤ 2A e 3V ≤ 2A; com A = 7 não há solução de Euler.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em todo poliedro convexo, vértices menos arestas mais faces é igual a 2.",
+          "Confira cada etapa. O tetraedro, com 6 arestas, é o menor, mas 7 não dá: A tem que satisfazer 3F ≤ 2A e 3V ≤ 2A; com A = 7 não há solução de Euler."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Não, nenhum poliedro convexo tem 7 arestas",
+          "Sim, uma pirâmide de base triangular",
+          "Sim, um prisma de base triangular"
+        ],
+        "answer": "Não, nenhum poliedro convexo tem 7 arestas",
+        "misconceptions": {
+          "Sim, uma pirâmide de base triangular": "A pirâmide de base triangular é o tetraedro, com 6 arestas: 3 na base e 3 laterais. O tetraedro, com 6 arestas, é o menor, mas 7 não dá: A tem que satisfazer 3F ≤ 2A e 3V ≤ 2A; com A = 7 não há solução de Euler.",
+          "Sim, um prisma de base triangular": "O prisma de base triangular tem 9 arestas: 3 em cada base e 3 laterais. O tetraedro, com 6 arestas, é o menor, mas 7 não dá: A tem que satisfazer 3F ≤ 2A e 3V ≤ 2A; com A = 7 não há solução de Euler."
+        }
+      }
+    ]
+  },
+  {
+    "id": "espaco-2",
+    "version": 2,
+    "title": "Planificações e áreas",
+    "skillId": "espaco",
+    "objective": "Reconhecer planificações e calcular áreas de superfícies de prismas, cilindros, pirâmides e cones.",
+    "introduction": "Planificar é abrir a superfície no plano. A área total é a soma das faces: retângulos e bases no prisma, retângulo e dois círculos no cilindro, setor circular e círculo no cone.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["espaco-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "espaco-2-1",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:area-superficie",
+        "prompt": "Qual é a área total de um cubo de aresta 5?",
+        "explanation": "6 × 25 = 150.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Planificar é abrir a superfície no plano.",
+          "Confira cada etapa. 6 × 25 = 150."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 150,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 125,
+            "feedback": "125 é o volume."
+          }
+        ]
+      },
+      {
+        "id": "espaco-2-2",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:area-superficie",
+        "prompt": "A planificação de um cilindro é formada por:",
+        "explanation": "A superfície lateral desenrola num retângulo de largura igual ao comprimento da circunferência da base.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Planificar é abrir a superfície no plano.",
+          "Confira cada etapa. A superfície lateral desenrola num retângulo de largura igual ao comprimento da circunferência da base."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Três retângulos",
+          "Um setor circular e um círculo",
+          "Um retângulo e dois círculos"
+        ],
+        "answer": "Um retângulo e dois círculos",
+        "misconceptions": {
+          "Três retângulos": "Três retângulos formariam parte de um prisma. A superfície lateral desenrola num retângulo de largura igual ao comprimento da circunferência da base.",
+          "Um setor circular e um círculo": "Setor e círculo formam um cone. A superfície lateral desenrola num retângulo de largura igual ao comprimento da circunferência da base."
+        }
+      },
+      {
+        "id": "espaco-2-3",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:area-superficie",
+        "prompt": "Um paralelepípedo tem arestas 2, 3 e 4. Qual é a sua área total?",
+        "explanation": "2 × (6 + 8 + 12) = 52.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Planificar é abrir a superfície no plano.",
+          "Confira cada etapa. 2 × (6 + 8 + 12) = 52."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 52,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "24 é o volume."
+          }
+        ]
+      },
+      {
+        "id": "espaco-2-4",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:area-superficie",
+        "prompt": "A área lateral de um cilindro de raio 3 e altura 10 é:",
+        "explanation": "2π × 3 × 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Planificar é abrir a superfície no plano.",
+          "Confira cada etapa. 2π × 3 × 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["60π", "90π", "30π"],
+        "answer": "60π",
+        "misconceptions": {
+          "90π": "90π é o volume. 2π × 3 × 10.",
+          "30π": "30π esquece o fator 2 do comprimento da circunferência. 2π × 3 × 10."
+        }
+      },
+      {
+        "id": "espaco-2-5",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:area-superficie",
+        "prompt": "Uma pirâmide de base quadrada de lado 6 tem faces laterais triangulares com altura 5. Qual é a área total?",
+        "explanation": "Base 36 + 4 × (6 × 5 ÷ 2) = 36 + 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Planificar é abrir a superfície no plano.",
+          "Confira cada etapa. Base 36 + 4 × (6 × 5 ÷ 2) = 36 + 60."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 96,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é só a área lateral; falta a base."
+          }
+        ]
+      },
+      {
+        "id": "espaco-2-6",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:area-superficie",
+        "prompt": "Qual arranjo pode ser dobrado nas linhas internas para formar um cubo fechado, sem cortar, sobrepor ou esticar faces?",
+        "explanation": "Em A, o quadrado central recebe quatro faces vizinhas e a extensão fecha a face oposta. Os seis quadrados ocupam faces diferentes.",
+        "hints": [
+          "Imagine um quadrado como a base e levante seus vizinhos.",
+          "As faces dobradas precisam apontar em seis direções diferentes.",
+          "A cruz A tem quatro vizinhos ao redor do centro e mais um quadrado para fechar a face oposta."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "figure": {
+          "kind": "nets",
+          "title": "Três arranjos de seis quadrados",
+          "description": "Todos os quadrados têm o mesmo tamanho e são ligados por lados inteiros. As linhas internas são dobras. Compare os arranjos A, B e C.",
+          "nets": [
+            {
+              "label": "A",
+              "cells": [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [1, 3]]
+            },
+            {
+              "label": "B",
+              "cells": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]]
+            },
+            {
+              "label": "C",
+              "cells": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]
+            }
+          ]
+        },
+        "type": "choice",
+        "options": ["B", "C", "A"],
+        "answer": "A",
+        "misconceptions": {
+          "B": "Em B, o bloco de quatro quadrados impede as dobras sem sobreposição. Em A, o quadrado central recebe quatro faces vizinhas e a extensão fecha a face oposta. Os seis quadrados ocupam faces diferentes.",
+          "C": "Em C, quatro quadrados já contornam o cubo; os seguintes se sobrepõem e não fecham as tampas. Em A, o quadrado central recebe quatro faces vizinhas e a extensão fecha a face oposta. Os seis quadrados ocupam faces diferentes."
+        }
+      },
+      {
+        "id": "espaco-2-7",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:area-superficie",
+        "prompt": "Qual é a área de uma esfera de raio 3, em termos de π? Responda o coeficiente de π.",
+        "explanation": "4π × 9 = 36π.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Planificar é abrir a superfície no plano.",
+          "Confira cada etapa. 4π × 9 = 36π."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 36,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9π é a área de um círculo máximo; a esfera tem 4 vezes."
+          }
+        ]
+      },
+      {
+        "id": "espaco-2-8",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:area-superficie",
+        "prompt": "Dobrando todas as arestas de um cubo, a área total:",
+        "explanation": "Áreas escalam pelo quadrado do fator.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Planificar é abrir a superfície no plano.",
+          "Confira cada etapa. Áreas escalam pelo quadrado do fator."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Fica 8 vezes maior", "Dobra", "Quadruplica"],
+        "answer": "Quadruplica",
+        "misconceptions": {
+          "Dobra": "Dobrar o lado dobra comprimentos, não áreas. Áreas escalam pelo quadrado do fator.",
+          "Fica 8 vezes maior": "8 vezes é o fator do volume. Áreas escalam pelo quadrado do fator."
+        }
+      }
+    ]
+  },
+  {
+    "id": "espaco-3",
+    "version": 1,
+    "title": "Volumes",
+    "skillId": "espaco",
+    "objective": "Calcular volumes de prismas, cilindros, pirâmides, cones e esferas e compará-los.",
+    "introduction": "Prisma e cilindro: área da base × altura. Pirâmide e cone: um terço disso. Esfera: (4/3)πr³. Ao ampliar um sólido por um fator k, o volume multiplica por k³.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["espaco-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "espaco-3-1",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Qual é o volume de um cilindro de raio 2 e altura 5, em termos de π? Responda o coeficiente de π.",
+        "explanation": "π × 4 × 5 = 20π.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Prisma e cilindro: área da base × altura.",
+          "Confira cada etapa. π × 4 × 5 = 20π."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10π usa o raio sem elevar ao quadrado."
+          }
+        ]
+      },
+      {
+        "id": "espaco-3-2",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Um cone e um cilindro têm a mesma base e a mesma altura. O volume do cone é:",
+        "explanation": "Pirâmides e cones têm ⅓ × base × altura.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Prisma e cilindro: área da base × altura.",
+          "Confira cada etapa. Pirâmides e cones têm ⅓ × base × altura."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Igual ao volume do cilindro",
+          "Um terço do volume do cilindro",
+          "Metade do volume do cilindro"
+        ],
+        "answer": "Um terço do volume do cilindro",
+        "misconceptions": {
+          "Metade do volume do cilindro": "Metade é um palpite comum, mas cones e pirâmides têm um terço: são precisos três cones cheios para encher o cilindro. Pirâmides e cones têm ⅓ × base × altura.",
+          "Igual ao volume do cilindro": "O cone é mais estreito em cima. Pirâmides e cones têm ⅓ × base × altura."
+        }
+      },
+      {
+        "id": "espaco-3-3",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Uma pirâmide de base quadrada de lado 6 tem altura 10. Qual é o seu volume?",
+        "explanation": "⅓ × 36 × 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Prisma e cilindro: área da base × altura.",
+          "Confira cada etapa. ⅓ × 36 × 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 360,
+            "feedback": "360 é o volume do prisma de mesma base e altura."
+          }
+        ]
+      },
+      {
+        "id": "espaco-3-4",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Dobrando o raio de uma esfera, o volume:",
+        "explanation": "(2r)³ = 8r³.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Prisma e cilindro: área da base × altura.",
+          "Confira cada etapa. (2r)³ = 8r³."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Dobra", "Quadruplica", "Fica 8 vezes maior"],
+        "answer": "Fica 8 vezes maior",
+        "misconceptions": {
+          "Dobra": "Dobrar é o fator de comprimentos. (2r)³ = 8r³.",
+          "Quadruplica": "Quadruplicar é o fator de áreas. (2r)³ = 8r³."
+        }
+      },
+      {
+        "id": "espaco-3-5",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Uma caixa-d'água tem 2 m × 1,5 m × 1 m. Quantos metros cúbicos ela comporta?",
+        "explanation": "2 × 1,5 × 1 = 3 m³, ou 3.000 litros.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Prisma e cilindro: área da base × altura.",
+          "Confira cada etapa. 2 × 1,5 × 1 = 3 m³, ou 3.000 litros."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3000,
+            "feedback": "3.000 é o volume em litros; a pergunta pede metros cúbicos."
+          }
+        ]
+      },
+      {
+        "id": "espaco-3-6",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Qual tem mais volume: uma esfera de raio 3 ou um cubo de aresta 5?",
+        "explanation": "(4/3)π × 27 = 36π ≈ 113,1, menos que os 125 do cubo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Prisma e cilindro: área da base × altura.",
+          "Confira cada etapa. (4/3)π × 27 = 36π ≈ 113,1, menos que os 125 do cubo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "A esfera: cerca de 339 contra 125",
+          "O cubo: 125 contra cerca de 113",
+          "Empatam, com cerca de 125 cada"
+        ],
+        "answer": "O cubo: 125 contra cerca de 113",
+        "misconceptions": {
+          "A esfera: cerca de 339 contra 125": "339 vem de 4π × 27, esquecendo o 1/3 da fórmula; o volume da esfera é (4/3)π × 27 = 36π ≈ 113. (4/3)π × 27 = 36π ≈ 113,1, menos que os 125 do cubo.",
+          "Empatam, com cerca de 125 cada": "O volume da esfera é 36π ≈ 113,1, não 125; o cubo tem cerca de 12 unidades a mais. (4/3)π × 27 = 36π ≈ 113,1, menos que os 125 do cubo."
+        }
+      },
+      {
+        "id": "espaco-3-7",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Um cubo de aresta 10 cm é derretido e refeito em cubinhos de aresta 2 cm. Quantos cubinhos saem?",
+        "explanation": "1.000 ÷ 8 = 125.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Prisma e cilindro: área da base × altura.",
+          "Confira cada etapa. 1.000 ÷ 8 = 125."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 125,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é quantos cabem numa aresta; em volume são 5³."
+          }
+        ]
+      },
+      {
+        "id": "espaco-3-8",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Um cone de altura 12 tem água até a metade da altura, com o vértice para baixo. A fração do volume ocupada é:",
+        "explanation": "O cone de água é semelhante com fator 1/2: volume (1/2)³.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Prisma e cilindro: área da base × altura.",
+          "Confira cada etapa. O cone de água é semelhante com fator 1/2: volume (1/2)³."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["1/8", "1/4", "1/2"],
+        "answer": "1/8",
+        "misconceptions": {
+          "1/2": "Metade da altura não é metade do volume. O cone de água é semelhante com fator 1/2: volume (1/2)³.",
+          "1/4": "1/4 é a razão das áreas das bases. O cone de água é semelhante com fator 1/2: volume (1/2)³."
+        }
+      },
+      {
+        "id": "espaco-3-9",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:metodo-organizado",
+        "prompt": "Organize os passos para achar o menor caminho de uma formiga sobre a superfície de uma caixa.",
+        "explanation": "Na planificação o caminho mais curto é reto; testar as combinações de faces garante o mínimo.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Escolher as faces que o caminho atravessa → Planificar essas faces lado a lado no plano → Traçar o segmento reto entre os pontos na planificação → Comparar com as outras escolhas de faces e ficar com o menor."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Planificar essas faces lado a lado no plano"
+          },
+          {
+            "id": "solve",
+            "label": "Traçar o segmento reto entre os pontos na planificação"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com as outras escolhas de faces e ficar com o menor"
+          },
+          {
+            "id": "understand",
+            "label": "Escolher as faces que o caminho atravessa"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "espaco-3-10",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:argumentacao-1",
+        "prompt": "Explique por que um cubo tem 12 arestas usando só as faces.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: planificar para medir.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O cubo tem 6 faces quadradas, cada uma com 4 arestas: 24 lados de faces. Mas cada aresta é o encontro de exatamente duas faces, então foi contada duas vezes. 24 ÷ 2 = 12. Pela relação de Euler, 8 − 12 + 6 = 2, o que confere."
+      }
+    ]
+  },
+  {
+    "id": "espaco-4",
+    "version": 1,
+    "title": "Seções e sombras",
+    "skillId": "espaco",
+    "objective": "Imaginar cortes planos de sólidos, vistas e projeções.",
+    "introduction": "Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono. Vistas de frente, de lado e de cima ajudam a reconstruir o sólido.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["espaco-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "espaco-4-1",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:secoes",
+        "prompt": "Qual destas figuras NÃO pode ser seção plana de um cubo?",
+        "explanation": "O cubo tem 6 faces; a seção tem no máximo 6 lados.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono.",
+          "Confira cada etapa. O cubo tem 6 faces; a seção tem no máximo 6 lados."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Um triângulo equilátero", "Um hexágono regular", "Um heptágono"],
+        "answer": "Um heptágono",
+        "misconceptions": {
+          "Um hexágono regular": "O plano perpendicular a uma diagonal pelo centro dá um hexágono regular. O cubo tem 6 faces; a seção tem no máximo 6 lados.",
+          "Um triângulo equilátero": "Cortar três arestas vizinhas de um vértice a igual distância dá um triângulo equilátero. O cubo tem 6 faces; a seção tem no máximo 6 lados."
+        }
+      },
+      {
+        "id": "espaco-4-2",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:secoes",
+        "prompt": "Cortando um cilindro por um plano paralelo à base, a seção é:",
+        "explanation": "Paralelo à base reproduz a base.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono.",
+          "Confira cada etapa. Paralelo à base reproduz a base."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Um retângulo", "Um círculo", "Uma elipse"],
+        "answer": "Um círculo",
+        "misconceptions": {
+          "Uma elipse": "A elipse aparece com um corte inclinado. Paralelo à base reproduz a base.",
+          "Um retângulo": "O retângulo aparece com corte pelo eixo. Paralelo à base reproduz a base."
+        }
+      },
+      {
+        "id": "espaco-4-3",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:secoes",
+        "prompt": "Um cubo de aresta 4 é cortado por um plano que passa por duas arestas opostas, que não estão numa mesma face. A área da seção é k√2. Quanto vale k?",
+        "explanation": "É um retângulo de lados 4 e 4√2 (a diagonal de uma face): área 16√2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono.",
+          "Confira cada etapa. É um retângulo de lados 4 e 4√2 (a diagonal de uma face): área 16√2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "8 usaria a metade da diagonal da face; o lado da seção é a diagonal inteira, 4√2."
+          }
+        ]
+      },
+      {
+        "id": "espaco-4-4",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:secoes",
+        "prompt": "Um sólido tem vista de frente triangular, vista lateral triangular e vista de cima quadrada. Ele pode ser:",
+        "explanation": "O cone teria vista de cima circular; o prisma teria vista de cima retangular e uma das laterais retangular.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono.",
+          "Confira cada etapa. O cone teria vista de cima circular; o prisma teria vista de cima retangular e uma das laterais retangular."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Uma pirâmide de base quadrada", "Um prisma triangular", "Um cone"],
+        "answer": "Uma pirâmide de base quadrada",
+        "misconceptions": {
+          "Um cone": "Vista de cima do cone é círculo. O cone teria vista de cima circular; o prisma teria vista de cima retangular e uma das laterais retangular.",
+          "Um prisma triangular": "Um prisma triangular deitado tem uma das vistas retangular. O cone teria vista de cima circular; o prisma teria vista de cima retangular e uma das laterais retangular."
+        }
+      },
+      {
+        "id": "espaco-4-5",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:secoes",
+        "prompt": "Uma esfera de raio 5 é cortada por um plano a 3 unidades do centro. Qual é o raio da seção circular?",
+        "explanation": "√(25 − 9) = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono.",
+          "Confira cada etapa. √(25 − 9) = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é 5 − 3; o raio sai de Pitágoras."
+          }
+        ]
+      },
+      {
+        "id": "espaco-4-6",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:secoes",
+        "prompt": "Cortando um cone por um plano que passa pelo vértice e pelo centro da base, a seção é:",
+        "explanation": "Duas geratrizes e um diâmetro.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono.",
+          "Confira cada etapa. Duas geratrizes e um diâmetro."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Uma parábola", "Um triângulo isósceles", "Um círculo"],
+        "answer": "Um triângulo isósceles",
+        "misconceptions": {
+          "Um círculo": "O círculo vem de corte paralelo à base. Duas geratrizes e um diâmetro.",
+          "Uma parábola": "A parábola vem de corte paralelo a uma geratriz, sem passar pelo vértice. Duas geratrizes e um diâmetro."
+        }
+      },
+      {
+        "id": "espaco-4-7",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:secoes",
+        "prompt": "Um cubo 3 × 3 × 3 formado por cubinhos é pintado nas seis faces. Quantos cubinhos ficam sem nenhuma face pintada?",
+        "explanation": "Só o cubinho central.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono.",
+          "Confira cada etapa. Só o cubinho central."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "8 são os cubinhos de canto, com três faces pintadas."
+          }
+        ]
+      },
+      {
+        "id": "espaco-4-8",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:secoes",
+        "prompt": "Pintando a superfície de um cubo 4 × 4 × 4 formado por cubinhos, quantos cubinhos têm exatamente uma face pintada?",
+        "explanation": "Cada face tem 2 × 2 = 4 centrais: 6 × 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cortar um sólido por um plano revela uma figura plana: um cubo pode dar triângulo, quadrado, retângulo, pentágono ou hexágono.",
+          "Confira cada etapa. Cada face tem 2 × 2 = 4 centrais: 6 × 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["8", "16", "24"],
+        "answer": "24",
+        "misconceptions": {
+          "8": "8 são os cubinhos internos, sem face pintada. Cada face tem 2 × 2 = 4 centrais: 6 × 4.",
+          "16": "16 conta todos de uma face. Cada face tem 2 × 2 = 4 centrais: 6 × 4."
+        }
+      },
+      {
+        "id": "espaco-4-9",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Seções e sombras”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "espaco-4-10",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:argumentacao-2",
+        "prompt": "Explique por que um cone tem um terço do volume do cilindro de mesma base e altura, usando uma comparação de recipientes.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: planificar para medir.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Um experimento clássico: enchendo um cone com água e despejando num cilindro de mesma base e altura, são necessários três cones cheios para encher o cilindro. A fórmula ⅓ × base × altura resume isso. A mesma razão vale para pirâmides e prismas."
+      }
+    ]
+  },
+  {
+    "id": "espaco-5",
+    "version": 1,
+    "title": "Coordenadas e decisões no espaço",
+    "skillId": "espaco",
+    "objective": "Usar coordenadas no espaço para distâncias e resolver problemas de capacidade e embalagem.",
+    "introduction": "No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²). A diagonal de uma caixa a × b × c mede √(a² + b² + c²). Problemas de embalagem pedem volume, mas também formato.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["espaco-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "espaco-5-1",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Qual é a diagonal de uma caixa de 2 × 3 × 6?",
+        "explanation": "√(4 + 9 + 36) = √49.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²).",
+          "Confira cada etapa. √(4 + 9 + 36) = √49."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11,
+            "feedback": "11 é a soma das arestas; a diagonal usa Pitágoras duas vezes."
+          }
+        ]
+      },
+      {
+        "id": "espaco-5-2",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "A distância entre (1, 2, 3) e (4, 6, 3) é:",
+        "explanation": "√(9 + 16 + 0).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²).",
+          "Confira cada etapa. √(9 + 16 + 0)."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["5", "√34", "7"],
+        "answer": "5",
+        "misconceptions": {
+          "7": "7 soma as diferenças. √(9 + 16 + 0).",
+          "√34": "√34 usou z = 3 como diferença, mas as terceiras coordenadas são iguais: Δz = 0. √(9 + 16 + 0)."
+        }
+      },
+      {
+        "id": "espaco-5-3",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Qual é o comprimento da diagonal de um cubo de aresta 3? Responda com duas casas decimais, usando √3 ≈ 1,732.",
+        "explanation": "3√3 ≈ 5,196 ≈ 5,20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²).",
+          "Confira cada etapa. 3√3 ≈ 5,196 ≈ 5,20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5.2,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 4.24,
+            "feedback": "4,24 é a diagonal de uma face (3√2)."
+          }
+        ]
+      },
+      {
+        "id": "espaco-5-4",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Uma lata cilíndrica de raio 5 cm e altura 10 cm é embalada numa caixa cúbica justa de aresta 10 cm. A fração da caixa ocupada pela lata é:",
+        "explanation": "250π ÷ 1.000 = π/4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²).",
+          "Confira cada etapa. 250π ÷ 1.000 = π/4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["π/6", "π/4, cerca de 79%", "100%"],
+        "answer": "π/4, cerca de 79%",
+        "misconceptions": {
+          "100%": "Os cantos da caixa ficam vazios. 250π ÷ 1.000 = π/4.",
+          "π/6": "π/6 é a fração ocupada por uma esfera inscrita na caixa. 250π ÷ 1.000 = π/4."
+        }
+      },
+      {
+        "id": "espaco-5-5",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Quantas caixas de 10 × 20 × 30 cm cabem, sem cortar, num contêiner de 1 m × 1 m × 1 m, alinhadas da mesma forma?",
+        "explanation": "10 × 5 × 3 = 150, com as medidas alinhadas a 100/10, 100/20 e a parte inteira de 100/30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²).",
+          "Confira cada etapa. 10 × 5 × 3 = 150, com as medidas alinhadas a 100/10, 100/20 e a parte inteira de 100/30."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 150,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 166,
+            "feedback": "166 divide volumes, mas 100 não é múltiplo de 30 e sobra espaço."
+          }
+        ]
+      },
+      {
+        "id": "espaco-5-6",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Para embalar a maior quantidade de líquido com a menor área de material, entre um cubo e uma esfera de mesmo volume, é melhor:",
+        "explanation": "Entre todos os sólidos de mesmo volume, a esfera tem a menor superfície.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²).",
+          "Confira cada etapa. Entre todos os sólidos de mesmo volume, a esfera tem a menor superfície."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Tanto faz, a área é a mesma",
+          "O cubo, porque não deixa espaços vazios",
+          "A esfera, porque tem a menor área para um dado volume"
+        ],
+        "answer": "A esfera, porque tem a menor área para um dado volume",
+        "misconceptions": {
+          "O cubo, porque não deixa espaços vazios": "Cubos se encaixam sem vãos numa caixa, mas a pergunta é o material de cada embalagem, e a esfera gasta menos área. Entre todos os sólidos de mesmo volume, a esfera tem a menor superfície.",
+          "Tanto faz, a área é a mesma": "Mesmo volume não significa mesma área: a esfera tem área menor que o cubo de mesmo volume. Entre todos os sólidos de mesmo volume, a esfera tem a menor superfície."
+        }
+      },
+      {
+        "id": "espaco-5-7",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Uma formiga anda na superfície de um cubo de aresta 1, de um vértice ao vértice oposto. Qual é o menor caminho? Responda com duas casas decimais, usando √5 ≈ 2,236.",
+        "explanation": "Planificando duas faces vizinhas, o caminho é a diagonal de um retângulo 1 × 2: √5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²).",
+          "Confira cada etapa. Planificando duas faces vizinhas, o caminho é a diagonal de um retângulo 1 × 2: √5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2.24,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 1.73,
+            "feedback": "1,73 é a diagonal pelo interior, que a formiga não pode usar."
+          }
+        ]
+      },
+      {
+        "id": "espaco-5-8",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Ao comparar duas embalagens de mesmo volume, qual informação decide o gasto de material?",
+        "explanation": "O material cobre a superfície.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No espaço, um ponto tem três coordenadas e a distância é √(Δx² + Δy² + Δz²).",
+          "Confira cada etapa. O material cobre a superfície."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["O volume", "A área da superfície", "A altura"],
+        "answer": "A área da superfície",
+        "misconceptions": {
+          "O volume": "O volume é igual nas duas. O material cobre a superfície.",
+          "A altura": "Altura sozinha não determina a área. O material cobre a superfície."
+        }
+      },
+      {
+        "id": "espaco-5-9",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Coordenadas e decisões no espaço”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "espaco-5-10",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:argumentacao-3",
+        "prompt": "Explique por que o menor caminho sobre a superfície de um cubo de aresta 1, entre vértices opostos, mede √5 e não √3.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: planificar para medir.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "√3 é o comprimento da diagonal que passa por dentro do cubo, e a formiga não pode atravessar o interior. Andando na superfície, ela passa por duas faces vizinhas. Abrindo essas faces no plano, formam um retângulo 1 × 2, e o caminho reto entre os vértices mede √(1 + 4) = √5."
+      }
+    ]
+  },
+  {
+    "id": "espaco-recuperacao-1",
+    "version": 1,
+    "title": "Geometria espacial: novo encontro 1",
+    "skillId": "espaco",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "espaco-recuperacao-1-1",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Um poliedro convexo tem 14 vértices e 9 faces. Quantas arestas tem?",
+        "explanation": "A = V + F − 2 = 14 + 9 − 2 = 21.",
+        "hints": [
+          "Para poliedros convexos, vértices, arestas e faces se relacionam.",
+          "Use V − A + F = 2.",
+          "A = V + F − 2 = 14 + 9 − 2 = 21."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "espaco-recuperacao-1-2",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Um prisma reto tem base triangular de área 18 cm² e altura 7 cm. Qual é seu volume em cm³?",
+        "explanation": "18 × 7 = 126 cm³.",
+        "hints": [
+          "O volume de um prisma é área da base vezes altura.",
+          "Na pirâmide, divida por três o prisma de mesma base e altura.",
+          "18 × 7 = 126 cm³."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 126,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "espaco-recuperacao-1-3",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Qual é a distância entre (0, 0, 0) e (2, 3, 6)?",
+        "explanation": "√(4 + 9 + 36) = √49 = 7.",
+        "hints": [
+          "As três direções perpendiculares entram no cálculo da distância.",
+          "Some os quadrados das diferenças em x, y e z.",
+          "√(4 + 9 + 36) = √49 = 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "espaco-recuperacao-2",
+    "version": 1,
+    "title": "Geometria espacial: novo encontro 2",
+    "skillId": "espaco",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "espaco-recuperacao-2-1",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:euler",
+        "prompt": "Um prisma tem bases pentagonais. Quantas arestas possui?",
+        "explanation": "Há 5 em cada base e 5 ligando as bases: 15.",
+        "hints": [
+          "Para poliedros convexos, vértices, arestas e faces se relacionam.",
+          "Use V − A + F = 2.",
+          "Há 5 em cada base e 5 ligando as bases: 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "espaco-recuperacao-2-2",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:volume",
+        "prompt": "Uma pirâmide tem base quadrada de lado 9 cm e altura 8 cm. Qual é seu volume em cm³?",
+        "explanation": "9² × 8/3 = 216 cm³.",
+        "hints": [
+          "O volume de um prisma é área da base vezes altura.",
+          "Na pirâmide, divida por três o prisma de mesma base e altura.",
+          "9² × 8/3 = 216 cm³."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 216,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "espaco-recuperacao-2-3",
+        "skillId": "espaco",
+        "familyId": "espaco:learn:coordenadas-espaco",
+        "prompt": "Uma caixa retangular tem arestas 4, 4 e 7 cm. Quanto mede a diagonal interna em cm?",
+        "explanation": "√(16 + 16 + 49) = 9 cm.",
+        "hints": [
+          "As três direções perpendiculares entram no cálculo da distância.",
+          "Some os quadrados das diferenças em x, y e z.",
+          "√(16 + 16 + 49) = 9 cm."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

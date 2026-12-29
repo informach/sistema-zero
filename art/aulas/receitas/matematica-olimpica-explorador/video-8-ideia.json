@@ -1,0 +1,354 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 144,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1663,
+      "y": 225,
+      "escala": 1.09,
+      "de": "uma pesquisa"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-escolha-bicho",
+      "id": "preferido",
+      "x": 519,
+      "y": 306,
+      "escala": 1,
+      "de": "uma pesquisa",
+      "ate": "ela desenhou"
+    },
+    {
+      "arte": "clube-detetive-pesquisa",
+      "id": "grafico",
+      "x": 535,
+      "y": 242,
+      "escala": 1,
+      "de": "ela desenhou",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bicho-0",
+      "id": "cachorro",
+      "x": 578,
+      "y": 703,
+      "escala": 1,
+      "de": "ela desenhou",
+      "pulsar": [
+        {
+          "fala": "cachorro",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-votos-0",
+      "id": "coluna-cachorro",
+      "x": 648,
+      "y": 277,
+      "escala": 1,
+      "de": {
+        "fala": "cachorro",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["quatro mais"]
+    },
+    {
+      "arte": "clube-detetive-bicho-1",
+      "id": "gato",
+      "x": 833,
+      "y": 703,
+      "escala": 1,
+      "de": "ela desenhou",
+      "pulsar": [
+        {
+          "fala": "gato",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-votos-1",
+      "id": "coluna-gato",
+      "x": 903,
+      "y": 485,
+      "escala": 1,
+      "de": {
+        "fala": "gato",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["mais dois"]
+    },
+    {
+      "arte": "clube-detetive-bicho-2",
+      "id": "peixe",
+      "x": 1088,
+      "y": 703,
+      "escala": 1,
+      "de": "ela desenhou",
+      "pulsar": [
+        {
+          "fala": "peixe",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-votos-2",
+      "id": "coluna-peixe",
+      "x": 1158,
+      "y": 589,
+      "escala": 1,
+      "de": {
+        "fala": "peixe",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["mais um"]
+    },
+    {
+      "arte": "clube-detetive-voto-0",
+      "id": "primeiro-voto",
+      "x": 648,
+      "y": 589,
+      "escala": 1,
+      "de": "ela desenhou",
+      "ate": {
+        "fala": "cachorro",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "pulsar": ["uma pessoa"]
+    },
+    {
+      "arte": "clube-detetive-lupa-nome",
+      "id": "nome-0",
+      "x": 585,
+      "y": 867,
+      "escala": 1,
+      "de": "leio o nome",
+      "ate": "então junto"
+    },
+    {
+      "arte": "clube-detetive-lupa-nome",
+      "id": "nome-1",
+      "x": 840,
+      "y": 867,
+      "escala": 1,
+      "de": "para saber",
+      "ate": "então junto"
+    },
+    {
+      "arte": "clube-detetive-lupa-nome",
+      "id": "nome-2",
+      "x": 1095,
+      "y": 867,
+      "escala": 1,
+      "de": "cada barra conta",
+      "ate": "então junto"
+    },
+    {
+      "arte": "clube-detetive-votos-conta-0",
+      "id": "calculo-0",
+      "x": 706,
+      "y": 107,
+      "escala": 1,
+      "de": "quatro mais",
+      "ate": "mais dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-votos-conta-1",
+      "id": "calculo-1",
+      "x": 706,
+      "y": 107,
+      "escala": 1,
+      "de": "mais dois",
+      "ate": "seis mais",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-votos-conta-2",
+      "id": "calculo-2",
+      "x": 706,
+      "y": 107,
+      "escala": 1,
+      "de": "seis mais",
+      "ate": "mais um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-votos-conta-3",
+      "id": "calculo-3",
+      "x": 706,
+      "y": 107,
+      "escala": 1,
+      "de": "mais um",
+      "ate": "sete sete",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-votos-conta-4",
+      "id": "calculo-4",
+      "x": 706,
+      "y": 107,
+      "escala": 1,
+      "de": "sete sete",
+      "ate": "aponte para",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-seta-cao",
+      "id": "marca-cao",
+      "x": 765,
+      "y": 320,
+      "escala": 1,
+      "de": {
+        "fala": "ela conta",
+        "offset": 0.55,
+        "vez": 2,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-lupa-nome",
+      "id": "acerto",
+      "x": 585,
+      "y": 867,
+      "escala": 1,
+      "de": {
+        "fala": "a do cachorro",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "uma pesquisa",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "grafico",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 956,
+      "centroY": 555,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "ela desenhou",
+      "ate": "então junto",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "qual é o seu",
+      "pose": "pensar",
+      "segundos": 2.57
+    },
+    {
+      "ator": "helena",
+      "em": "cada pessoa escolheu",
+      "pose": "apresentar",
+      "segundos": 1.82,
+      "alvo": "preferido"
+    },
+    {
+      "ator": "helena",
+      "em": "sete pessoas",
+      "pose": "apresentar",
+      "segundos": 1.82,
+      "alvo": "grafico"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "ela conta",
+        "offset": 0.14,
+        "vez": 2,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 3.32,
+      "junto": true,
+      "alvo": "coluna-cachorro"
+    },
+    {
+      "ator": "helena",
+      "em": "aponte para",
+      "pose": "escuta",
+      "segundos": 4.56,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma escolha de animal por pessoa.",
+      "ilustracao": "preferido"
+    },
+    {
+      "acao": "Debinha conta os votos usando um quadradinho por pessoa.",
+      "ilustracao": "grafico"
+    },
+    {
+      "acao": "Os dois primeiros grupos têm seis votos. Com o voto do peixe são sete.",
+      "ilustracao": "calculo-4"
+    },
+    {
+      "acao": "Debinha aponta para a barra mais alta.",
+      "ilustracao": "coluna-cachorro"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

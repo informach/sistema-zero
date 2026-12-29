@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-13",
+  "title": "O laboratório de luz",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A chuva no modelo\n\nModelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que o modelo não mostra\n\nModelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um modelo percorre a lista e decide em cada item se soma, como o modelo da horta, que soma 5 litros só nos dias de chuva.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule a energia dos quatro períodos do modelo.",
+                "hints": [
+                  "Conte os períodos com luz.",
+                  "O último período também entra no cálculo."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "medir",
+                  "historia": "A turma quer saber quanta água de chuva a horta da escola consegue guardar numa semana. Medir de verdade demora, então a equipe montou um modelo: uma versão simplificada, com números inventados para testar a ideia. No modelo, cada dia de chuva junta 5 litros no tambor, e dia seco junta zero. A semana virou uma lista: chuva, seco, seco, chuva, chuva. O programa percorre a lista, olha cada dia e, se for de chuva, soma 5 no total. Quantos dias de chuva tem na lista? Mostre com os dedos. Três, então o modelo prevê 15 litros. “E se eu somar 5 todo dia, sem nem olhar a lista?” Boa pergunta, Zappy! Que resultado essa versão daria, e por que ele não serve para a pergunta da turma? Guarde essa ideia, porque daqui a pouco é você quem vai calcular a energia de um painel num modelo de luz e sombra.",
+                  "titulo": "A chuva no modelo",
+                  "quadro": "Luz, sombra, luz, luz. Cada período iluminado rende 2.",
+                  "previsao": {
+                    "nome": "Qual é a energia ao final?",
+                    "opcoes": ["4", "6", "8"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Somar quando",
+                      "opcoes": ["Sempre", "Há luz", "Há sombra"]
+                    },
+                    {
+                      "nome": "Valor por período",
+                      "opcoes": ["1 unidade", "2 unidades", "4 unidades"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "medir",
+                  "planos": [[1, 1]],
+                  "ajuste": "Depois do teste, olhe o período de sombra: ele rendeu energia?",
+                  "tente": "A condição está certa. Agora o valor: quanto rende cada período com luz?",
+                  "explanation": "Três períodos iluminados renderam seis unidades no modelo simulado."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Com a mesma regra, outros dados dão outro resultado. Diga sempre que os números vieram do modelo e o que ele deixa de fora, como no cartaz da horta da Debinha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare a nova série e assine a fonte dos dados.",
+                "hints": [
+                  "Use o mesmo valor por período.",
+                  "Como os números foram obtidos nesta aula?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modelo",
+                  "historia": "Na semana seguinte, a lista teve um dia de chuva só. Com a mesma regra, a previsão cai. A regra não mudou; mudaram os dados. Quantos litros a menos que na primeira semana? Diga em voz alta. Dez a menos: 5 litros contra 15. “Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.” Só que essa frase parece uma medição de verdade, e não é. Os números foram inventados, e o modelo deixa coisas de fora: uma chuva forte e uma garoa contam igual, e a água que evapora nem aparece. Quem lê precisa saber de onde vieram os dados. Que outra coisa do mundo real o modelo deixa de fora? E como a Debinha poderia reescrever a frase? Agora é a sua vez: calcule a energia no modelo de luz e sombra e, depois, compare duas séries e diga de onde vieram os dados.",
+                  "titulo": "O que o modelo não mostra",
+                  "quadro": "Série A • 3 períodos de luz. Série B • 2. Cada período rende 2.",
+                  "grupos": [
+                    {
+                      "nome": "Produção de B",
+                      "opcoes": ["2 unidades", "4 unidades", "6 unidades"]
+                    },
+                    {
+                      "nome": "Comparação com A",
+                      "opcoes": ["2 a menos", "2 a mais"]
+                    },
+                    {
+                      "nome": "Fonte",
+                      "opcoes": ["Medição real na Lua", "Simulação escolar"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modelo",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Quantos períodos de luz tem a série B? E quanto rende cada um?",
+                  "tente": "A produção de B está certa. Agora compare com A e veja de onde vieram os números.",
+                  "explanation": "A segunda série produziu duas unidades a menos. A conclusão vale para este modelo escolar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A chuva no modelo",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que o modelo não mostra",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

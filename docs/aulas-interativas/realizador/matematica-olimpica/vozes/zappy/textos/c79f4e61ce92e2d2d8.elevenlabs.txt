@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma reta é (x,y,z) é igual a (1,0,0) mais t(1,1,0). Ela encontra o plano z é igual a 2? Justifique e explique o que aconteceria com o plano z é igual a 0.

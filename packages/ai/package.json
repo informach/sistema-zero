@@ -1,0 +1,40 @@
+{
+  "name": "@sistemazero/ai",
+  "version": "0.1.0",
+  "description": "Serviço de IA: único lugar que chama OpenAI, Anthropic e OpenRouter, com fila por uso, preços, contador central e teto mensal por fornecedor — DDD + Hexagonal",
+  "type": "module",
+  "private": true,
+  "module": "src/index.ts",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "lint": "biome lint ."
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.107",
+    "@ai-sdk/openai": "4.0.122",
+    "@openrouter/ai-sdk-provider": "3.1.0",
+    "@sentry/bun": "^10.56.0",
+    "@sistemazero/ai-contracts": "workspace:*",
+    "@sistemazero/core": "workspace:*",
+    "ai": "7.0.179",
+    "drizzle-orm": "^0.45.2",
+    "elysia": "^1.4.9",
+    "postgres": "^3.4.7",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.3",
+    "drizzle-kit": "^0.31.5"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

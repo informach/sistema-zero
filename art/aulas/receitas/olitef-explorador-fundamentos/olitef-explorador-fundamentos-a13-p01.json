@@ -1,0 +1,791 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 211,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1664,
+      "y": 189,
+      "escala": 1.07,
+      "de": "A avó de Debinha",
+      "ate": "O CDI costuma"
+    },
+    {
+      "id": "zappy",
+      "x": 1210,
+      "y": 167,
+      "escala": 0.77,
+      "de": {
+        "fala": "Oba o dinheiro",
+        "offset": -0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Cem por cento do CDI quer"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-contrato-1",
+      "id": "contrato-1",
+      "x": 684,
+      "y": 214,
+      "escala": 1.2,
+      "ate": "Os bancos também"
+    },
+    {
+      "arte": "clube-vila-sigla-cdi",
+      "id": "sigla-cdi",
+      "x": 1104,
+      "y": 330,
+      "escala": 1,
+      "de": "o CDI Você",
+      "ate": "Os bancos também"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "empresta",
+      "x": 475,
+      "y": 329,
+      "escala": 2.5,
+      "de": "Os bancos também",
+      "ate": "A avó de Debinha"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "recebe",
+      "x": 1183,
+      "y": 329,
+      "escala": 2.5,
+      "de": "Os bancos também",
+      "ate": "A avó de Debinha"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "coin",
+      "x": 654,
+      "y": 371,
+      "escala": 1.2,
+      "de": "emprestam dinheiro uns",
+      "ate": "e devolve",
+      "mover": [
+        {
+          "em": "uns para os outros",
+          "x": 1214,
+          "y": 384,
+          "duracao": 1.45,
+          "arco": 127
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-dinheiro-volta",
+      "id": "dinheiro-volta",
+      "x": 1214,
+      "y": 384,
+      "escala": 1,
+      "de": "e devolve",
+      "ate": "A avó de Debinha",
+      "mover": [
+        {
+          "em": "um pouco a mais",
+          "x": 667,
+          "y": 391,
+          "duracao": 1.23,
+          "arco": 127
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-sigla-cdi",
+      "id": "taxa",
+      "x": 801,
+      "y": 155,
+      "escala": 1,
+      "de": "A média desses",
+      "ate": "A avó de Debinha"
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "avo",
+      "x": 459,
+      "y": 261,
+      "escala": 1.38,
+      "de": "A avó de Debinha",
+      "ate": "Cem por cento do CDI quer"
+    },
+    {
+      "arte": "clube-vila-taxa-cartaz",
+      "id": "taxa-cartaz",
+      "x": 734,
+      "y": 476,
+      "escala": 0.93,
+      "de": "A avó de Debinha",
+      "ate": "Cem por cento do CDI quer"
+    },
+    {
+      "arte": "clube-vila-sigla-cdi",
+      "id": "direita",
+      "x": 501,
+      "y": 269,
+      "escala": 1.2,
+      "de": "Cem por cento do CDI quer",
+      "ate": "Vamos fazer"
+    },
+    {
+      "arte": "clube-vila-taxa-cartaz",
+      "id": "esquerda",
+      "x": 482,
+      "y": 424,
+      "escala": 0.8,
+      "de": "Cem por cento do CDI quer",
+      "ate": "Vamos fazer"
+    },
+    {
+      "arte": "clube-vila-amigo",
+      "id": "amigo",
+      "x": 1071,
+      "y": 318,
+      "escala": 1.11,
+      "de": "como quem anda",
+      "ate": "Vamos fazer",
+      "mover": [
+        {
+          "em": "lado a lado",
+          "x": 1250,
+          "y": 319,
+          "duracao": 0.98,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-combinar-dia",
+      "id": "combinar-dia",
+      "x": 732,
+      "y": 160,
+      "escala": 1,
+      "de": "Vamos fazer",
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-taxa-pista-100",
+      "id": "taxa-pista",
+      "x": 410,
+      "y": 318,
+      "escala": 1,
+      "de": "Vamos fazer",
+      "ate": "E cinquenta",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-taxa-pista-50",
+      "id": "taxa-cinquenta",
+      "x": 410,
+      "y": 318,
+      "escala": 1,
+      "de": "E cinquenta",
+      "ate": "O CDI costuma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-0",
+      "x": 681,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-0",
+      "x": 681,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "metade-0",
+      "x": 681,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "Cinco a metade",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-1",
+      "x": 758,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.079,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-1",
+      "x": 758,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.079,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "metade-1",
+      "x": 758,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "Cinco a metade",
+        "offset": 0.36300000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-2",
+      "x": 835,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.158,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-2",
+      "x": 835,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.158,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "metade-2",
+      "x": 835,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "Cinco a metade",
+        "offset": 0.44600000000000006,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-3",
+      "x": 912,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.237,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-3",
+      "x": 912,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.237,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "metade-3",
+      "x": 912,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "Cinco a metade",
+        "offset": 0.529,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-4",
+      "x": 989,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.316,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-4",
+      "x": 989,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.316,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "metade-4",
+      "x": 989,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "Cinco a metade",
+        "offset": 0.6120000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-5",
+      "x": 1066,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.395,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-5",
+      "x": 1066,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.395,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-6",
+      "x": 1143,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.474,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-6",
+      "x": 1143,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.474,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-7",
+      "x": 1220,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.553,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-7",
+      "x": 1220,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.553,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-8",
+      "x": 1297,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.632,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-8",
+      "x": 1297,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.632,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "referencia-9",
+      "x": 1374,
+      "y": 388,
+      "escala": 0.62,
+      "de": {
+        "fala": "Se o CDI rendeu",
+        "offset": 0.711,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "todo-9",
+      "x": 1374,
+      "y": 585,
+      "escala": 0.62,
+      "de": {
+        "fala": "o combinado também",
+        "offset": 0.711,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E cinquenta"
+    },
+    {
+      "arte": "clube-vila-sinal-metade",
+      "id": "sinal-metade",
+      "x": 782,
+      "y": 156,
+      "escala": 1,
+      "de": {
+        "fala": "Cinco a metade",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O CDI costuma"
+    },
+    {
+      "arte": "clube-vila-sigla-cdi",
+      "id": "rotulo-curva-0",
+      "x": 532,
+      "y": 581,
+      "escala": 1,
+      "de": "O CDI costuma",
+      "ate": "Então num cartaz"
+    },
+    {
+      "arte": "clube-vila-sobem-0",
+      "id": "sobem-0",
+      "x": 475,
+      "y": 297,
+      "escala": 1,
+      "de": "O CDI costuma",
+      "ate": "Então num cartaz",
+      "mover": [
+        {
+          "em": {
+            "fala": "Quando uma sobe",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 475,
+          "y": 195,
+          "duracao": 0.92,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-selic",
+      "id": "rotulo-curva-1",
+      "x": 1066,
+      "y": 581,
+      "escala": 1,
+      "de": "perto da Selic",
+      "ate": "Então num cartaz"
+    },
+    {
+      "arte": "clube-vila-sobem-1",
+      "id": "sobem-1",
+      "x": 1009,
+      "y": 297,
+      "escala": 1,
+      "de": "perto da Selic",
+      "ate": "Então num cartaz",
+      "mover": [
+        {
+          "em": {
+            "fala": "Quando uma sobe",
+            "offset": 0.27,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1009,
+          "y": 195,
+          "duracao": 0.92,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-taxa-cartaz",
+      "id": "rever-cartaz",
+      "x": 672,
+      "y": 155,
+      "escala": 1,
+      "de": "Então num cartaz"
+    },
+    {
+      "arte": "clube-vila-duvida-cdi",
+      "id": "duvida-cdi",
+      "x": 788,
+      "y": 496,
+      "escala": 1,
+      "de": "falta saber mais"
+    },
+    {
+      "arte": "clube-vila-taxa-ganhos",
+      "id": "taxa-ganhos",
+      "x": 679,
+      "y": 686,
+      "escala": 1,
+      "de": "quanto o CDI rendeu"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "empresta",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 959,
+      "centroY": 453,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Um banco recebe",
+      "ate": "A avó de Debinha",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "precisa de um número",
+      "pose": "apresentar",
+      "segundos": 2.23
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "rende cem por cento",
+      "pose": "apresentar",
+      "segundos": 2,
+      "alvo": "taxa-cartaz"
+    },
+    {
+      "ator": "helena",
+      "em": "Não é isso",
+      "pose": "mao-pare",
+      "segundos": 1.48
+    },
+    {
+      "ator": "helena",
+      "em": "quantas fichas rendem",
+      "pose": "escuta",
+      "segundos": 4.18,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantas fichas rendem",
+      "pose": "pensar",
+      "segundos": 4.12,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Cinco a metade",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mao-pare",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": "Então num cartaz",
+      "pose": "apresentar",
+      "segundos": 1.91
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um banco empresta a outro por um dia útil.",
+      "ilustracao": "recebe"
+    },
+    {
+      "acao": "O valor volta com juros.",
+      "ilustracao": "dinheiro-volta"
+    },
+    {
+      "acao": "A avó lê a taxa e Zappy se engana.",
+      "ilustracao": "taxa-cartaz"
+    },
+    {
+      "acao": "Dez fichas em cada linha antes da pergunta.",
+      "ilustracao": "taxa-pista"
+    },
+    {
+      "acao": "Cinco aparecem depois da pausa.",
+      "ilustracao": "metade-4"
+    },
+    {
+      "acao": "As duas taxas podem andar próximas.",
+      "ilustracao": "sobem-1"
+    },
+    {
+      "acao": "Falta descobrir o rendimento no período.",
+      "ilustracao": "duvida-cdi"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Oba, o dinheiro dela vai dobrar!",
+      "tomada": "fala-zappy-exp-fin-13",
+      "retiming": [
+        [0, 0],
+        [0.4, 0.11],
+        [0.51, 0.79],
+        [0.9, 0.89],
+        [1.54, 1.59],
+        [2.02, 2.15],
+        [2.34, 2.22],
+        [2.73, 2.86],
+        [2.96, 2.96]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "79e58c002b5857acb92deea4fbb60ba4d07f7e31babb1d21bb0f83f4993d7a18",
+    "tempos": [
+      [28.02, 28.02],
+      [28.9, 28.34],
+      [28.96, 28.89],
+      [29.38, 29.38],
+      [30.3, 30.49],
+      [30.82, 30.82],
+      [50.98, 51.09],
+      [51.35, 51.52],
+      [51.94, 52.02],
+      [52.89, 52.89]
+    ]
+  }
+}

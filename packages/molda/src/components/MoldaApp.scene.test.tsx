@@ -39,14 +39,14 @@ test('gallery imports a Molda project as an editable copy while 3D models stay i
   const source = { ...animatedScene(), name: 'carrinho' }
   const view = render(<MoldaApp persistence={createMemoryPersistence()} />)
   try {
-    await screen.findByRole('button', { name: 'Importar projeto' })
+    await screen.findByRole('button', { name: COPY.gallery.importJson })
     expect(screen.queryByRole('button', { name: 'Importar modelo' })).toBe(null)
     fireEvent.change(screen.getByLabelText(COPY.gallery.importJson), {
       target: {
         files: [new File([JSON.stringify(sceneToJson(source))], 'carrinho.molda.json')],
       },
     })
-    await screen.findByRole('button', { name: COPY.a11y.assetCard('carrinho', 'Modelo') })
+    await screen.findByRole('button', { name: 'Abrir carrinho' })
     const persistence = createScenePersistence(db.store)
     const summaries = (await persistence.listSummaries()).summaries
     expect(summaries).toHaveLength(2)
@@ -74,10 +74,10 @@ test('project recovery in the gallery remains available without the 3D model imp
     <MoldaApp persistence={createMemoryPersistence()} adapter={{ toolAccess: { allow: [] } }} />,
   )
   try {
-    await screen.findByRole('button', { name: COPY.a11y.assetCard('nave', 'Modelo') })
+    await screen.findByRole('button', { name: 'Abrir nave' })
     expect(screen.queryByRole('button', { name: 'Importar modelo' })).toBe(null)
-    expect(screen.getByRole('button', { name: 'Importar projeto' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: COPY.gallery.create })).toBeTruthy()
+    expect(screen.getByRole('button', { name: COPY.gallery.importJson })).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: /^Criar novo/ })[0]).toBeTruthy()
   } finally {
     view.unmount()
     db.close()
@@ -89,10 +89,8 @@ test('a galeria padrão mostra modelos dos dois formatos numa lista só', async 
   const legacy = { ...makeModel(), id: 'antigo', name: 'carro', updatedAt: 1 }
   const view = render(<MoldaApp persistence={createMemoryPersistence([legacy])} />)
   try {
-    const card = await screen.findByRole('button', { name: COPY.a11y.assetCard('nave', 'Modelo') })
-    expect(
-      screen.getByRole('button', { name: COPY.a11y.assetCard('carro', 'Modelo') }) !== null,
-    ).toBe(true)
+    const card = await screen.findByRole('button', { name: 'Abrir nave' })
+    expect(screen.getByRole('button', { name: 'Abrir carro' }) !== null).toBe(true)
     // Abrir a criação da geração seguinte monta a OFICINA, não o editor antigo.
     fireEvent.click(card)
     await screen.findByRole('region', { name: COPY.scene.title })
@@ -130,7 +128,7 @@ test('um modelo no formato atual abre na mesma oficina sem configuração adicio
   const { db } = await withGeneration()
   const view = render(<MoldaApp persistence={createMemoryPersistence([])} />)
   try {
-    const card = await screen.findByRole('button', { name: COPY.a11y.assetCard('nave', 'Modelo') })
+    const card = await screen.findByRole('button', { name: 'Abrir nave' })
     fireEvent.click(card)
     await screen.findByRole('region', { name: COPY.scene.title })
     await settle()
@@ -147,7 +145,7 @@ test('abrir um modelo antigo converte a criação e abre na oficina padrão', as
   await db.seed(`${DOCUMENT_KEY_PREFIX}${legacy.id}`, { ...legacy, formatVersion: 1 })
   const view = render(<MoldaApp persistence={createMemoryPersistence([legacy])} />)
   try {
-    const card = await screen.findByRole('button', { name: COPY.a11y.assetCard('carro', 'Modelo') })
+    const card = await screen.findByRole('button', { name: 'Abrir carro' })
     fireEvent.click(card)
     await screen.findByRole('region', { name: COPY.scene.title })
     await settle()
@@ -174,7 +172,7 @@ test('textura usa seu editor de pintura 2D', async () => {
   const texture = { ...makeTexture(), id: 'folha', name: 'pele', updatedAt: 5 }
   const view = render(<MoldaApp persistence={createMemoryPersistence([texture])} />)
   try {
-    const card = await screen.findByRole('button', { name: COPY.a11y.assetCard('pele', 'Textura') })
+    const card = await screen.findByRole('button', { name: 'Abrir pele' })
     fireEvent.click(card)
     await waitFor(() =>
       expect(screen.queryByRole('heading', { level: 1 })?.textContent).toBe('pele'),
@@ -192,7 +190,7 @@ test('o pacote "Baixar tudo" leva a criação da oficina nova no arquivo nativo 
   const legacy = { ...makeModel(), id: 'antigo', name: 'carro', updatedAt: 1 }
   const view = render(<MoldaApp persistence={createMemoryPersistence([legacy])} />)
   try {
-    await screen.findByRole('button', { name: COPY.a11y.assetCard('nave', 'Modelo') })
+    await screen.findByRole('button', { name: 'Abrir nave' })
     fireEvent.click(screen.getByRole('button', { name: COPY.gallery.downloadAll }))
     // Nada ficou de fora: o pacote inclui o arquivo nativo da geração seguinte.
     await waitFor(

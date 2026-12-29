@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um robô vai em linha reta do ponto (4, 1) até o ponto (4, 9). Quantas casas ele anda?

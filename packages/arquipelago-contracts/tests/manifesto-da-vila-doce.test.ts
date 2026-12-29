@@ -8,10 +8,10 @@ const manifesto = ManifestoDeDesafiosSchema.parse(
   ).json(),
 )
 const cursos = [
-  'faisca/desafio-primeiro-jogo',
-  'faisca/a-ilha-do-farol',
-  'faisca/o-jardim-secreto',
-  'construtor/nave-contra-asteroides',
+  'arquivados/desafio-primeiro-jogo',
+  'arquivados/a-ilha-do-farol',
+  'arquivados/o-jardim-secreto',
+  'arquivados/nave-contra-asteroides',
   'inventor/corre-dino',
 ]
 const blocos = new Set<string>()
@@ -19,7 +19,7 @@ for (const curso of cursos) {
   const lista = await Bun.file(
     new URL(`../../../docs/aulas-interativas/${curso}/blocos.json`, import.meta.url),
   ).json()
-  for (const tipo of lista.blocks ?? lista['2d'] ?? []) blocos.add(tipo)
+  for (const tipo of lista.allowBlocks ?? lista.blocks ?? lista['2d'] ?? []) blocos.add(tipo)
 }
 function tipos(value: unknown): string[] {
   if (!value || typeof value !== 'object') return []

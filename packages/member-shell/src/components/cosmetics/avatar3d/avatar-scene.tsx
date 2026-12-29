@@ -59,8 +59,11 @@ function SnapshotBridge({
   canCapture,
   charRef,
   completeRef,
+  photoBackground,
 }: {
   onReady: (capture: CaptureFn) => void
+  /** O fundo só da foto, quando a tela mostra outro. */
+  photoBackground?: string
   canCapture: boolean
   charRef: RefObject<THREE.Group | null>
   /** Todas as peças mostradas estão na cena (o rig atualiza a cada quadro). */
@@ -72,6 +75,8 @@ function SnapshotBridge({
   // ref com o estado MAIS RECENTE — a captura espera a cena assentar sem travar a UI nem nagar.
   const canCaptureRef = useRef(canCapture)
   canCaptureRef.current = canCapture
+  const photoBackgroundRef = useRef(photoBackground)
+  photoBackgroundRef.current = photoBackground
   // Câmera de RETRATO (rosto, DE FRENTE) reusada — "Salvar" sai sempre com a cara boa,
   // independente do enquadramento de corpo inteiro / da órbita que estiver na tela.
   // O "perto" da câmera decide a precisão da profundidade: com 0,01 a roupa (1 a 2 mm acima da
@@ -125,7 +130,10 @@ function SnapshotBridge({
           cam = portraitCam.current
         }
       }
+      const naTela = scene.background
+      if (photoBackgroundRef.current) scene.background = new THREE.Color(photoBackgroundRef.current)
       gl.render(scene, cam)
+      scene.background = naTela
       const src = gl.domElement
       const size = Math.min(src.width, src.height)
       const sx = (src.width - size) / 2
@@ -203,6 +211,8 @@ function SceneContents({
   dark,
   onReady,
   framing,
+  background,
+  photoBackground,
 }: {
   slots: Slots
   pose: string
@@ -211,6 +221,8 @@ function SceneContents({
   dark: boolean
   onReady: (c: CaptureFn) => void
   framing?: PhotoFraming
+  background?: string
+  photoBackground?: string
 }) {
   const charRef = useRef<THREE.Group>(null)
   const completeRef = useRef(false)
@@ -220,7 +232,7 @@ function SceneContents({
 
   return (
     <>
-      <color attach="background" args={[dark ? '#0d1117' : '#eaf4f7']} />
+      <color attach="background" args={[background ?? (dark ? '#0d1117' : '#eaf4f7')]} />
       <ambientLight intensity={0.75} />
       {/* A sombra do boneco no pódio e a de um braço no corpo. A caixa da sombra é do tamanho do
           pódio com o boneco (não os 10 m de fábrica: cada ponto do mapa cobria 1 cm e as peças
@@ -281,6 +293,7 @@ function SceneContents({
         canCapture={canCapture}
         charRef={charRef}
         completeRef={completeRef}
+        photoBackground={photoBackground}
       />
     </>
   )
@@ -299,6 +312,8 @@ export function AvatarScene({
   pose = PACK_IDLE_POSE,
   poseTake,
   framing,
+  background,
+  photoBackground,
 }: {
   slots: Slots
   onReady: (c: CaptureFn) => void
@@ -309,6 +324,10 @@ export function AvatarScene({
   poseTake?: number
   /** Cabine: o enquadramento escolhido, que a prévia mostra antes da foto. */
   framing?: PhotoFraming
+  /** A cor atrás do personagem. */
+  background?: string
+  /** O fundo da foto, quando não é o que está na tela. */
+  photoBackground?: string
 }) {
   return (
     <Canvas
@@ -328,6 +347,8 @@ export function AvatarScene({
         dark={dark}
         onReady={onReady}
         framing={framing}
+        background={background}
+        photoBackground={photoBackground}
       />
     </Canvas>
   )

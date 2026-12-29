@@ -4,6 +4,7 @@ import type { StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { getEnv } from '../lib/env'
+import { parentSessionOf } from '../lib/parent-session'
 import { RequestBodyTooLargeError, readBoundedJson } from '../lib/read-bounded-json'
 import type { MembersClient } from '../server/clients'
 import type { SessionModule } from '../server/session'
@@ -15,7 +16,16 @@ export function createStudioOpenRouterRoutes(deps: {
   session: SessionModule
   cookieBase: string
   getCookies?: typeof cookies
+  /**
+   * Onde o OpenRouter devolve a pessoa e para onde ela volta. Ausente = a Conta do Família (#32),
+   * o único app que monta estas rotas; os caminhos da área dos pais do Kids saíram no corte.
+   */
+  paths?: { callback: string; returnTo: string }
 }) {
+  const paths = deps.paths ?? {
+    callback: '/api/familia/openrouter/callback',
+    returnTo: '/conta',
+  }
   const getCookies = deps.getCookies ?? cookies
   const cookieName = `${process.env.NODE_ENV === 'production' ? '__Host-' : ''}${deps.cookieBase}_openrouter`
   const cookieOptions = {
@@ -26,11 +36,11 @@ export function createStudioOpenRouterRoutes(deps: {
     maxAge: 600,
   }
   async function parent() {
-    const user = await deps.session.getSession()
-    if (user?.kids?.kind !== 'parent' || user.activeProfile || user.act) return null
+    const parent = parentSessionOf(await deps.session.getSession())
+    if (!parent) return null
     return {
-      actor: { accountId: user.id, userId: user.id, parent: true as const },
-      sessionId: user.kids.sessionId,
+      actor: { accountId: parent.userId, userId: parent.userId, parent: true as const },
+      sessionId: parent.sessionId,
     }
   }
   function sessionBinding(token: string, sessionId: string) {
@@ -119,7 +129,7 @@ export function createStudioOpenRouterRoutes(deps: {
         const response = await deps.members.studioAiAccount(actor, {
           operation: 'start',
           binding: sessionBinding(binding, context.sessionId),
-          callbackUrl: `${base}/api/parents/openrouter/callback`,
+          callbackUrl: `${base}${paths.callback}`,
         })
         if (
           response.status !== 200 ||
@@ -161,7 +171,7 @@ export function createStudioOpenRouterRoutes(deps: {
           jar.set(cookieName, '', { ...cookieOptions, maxAge: 0 })
         }
         const response = NextResponse.redirect(
-          `${origin(req)}/pais/conta?openrouter=${connected ? 'connected' : 'failed'}`,
+          `${origin(req)}${paths.returnTo}?openrouter=${connected ? 'connected' : 'failed'}`,
           303,
         )
         response.headers.set('Cache-Control', 'no-store')

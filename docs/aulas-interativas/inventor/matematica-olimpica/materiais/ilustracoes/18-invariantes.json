@@ -1,0 +1,262 @@
+{
+  "kind": "illustration",
+  "title": "A regra de cada passo",
+  "description": "Tabuleiro quatro por quatro, alternando peças marcadas A e B. Uma seta liga casas vizinhas de cores diferentes: cada passo horizontal ou vertical troca o tipo de casa.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [210, 70],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [233, 115],
+      "text": "A",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [280, 70],
+      "width": 70,
+      "height": 70,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [303, 115],
+      "text": "B",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [350, 70],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [373, 115],
+      "text": "A",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [420, 70],
+      "width": 70,
+      "height": 70,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [443, 115],
+      "text": "B",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 140],
+      "width": 70,
+      "height": 70,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [233, 185],
+      "text": "B",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [280, 140],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [303, 185],
+      "text": "A",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [350, 140],
+      "width": 70,
+      "height": 70,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [373, 185],
+      "text": "B",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [420, 140],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [443, 185],
+      "text": "A",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 210],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [233, 255],
+      "text": "A",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [280, 210],
+      "width": 70,
+      "height": 70,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [303, 255],
+      "text": "B",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [350, 210],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [373, 255],
+      "text": "A",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [420, 210],
+      "width": 70,
+      "height": 70,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [443, 255],
+      "text": "B",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 280],
+      "width": 70,
+      "height": 70,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [233, 325],
+      "text": "B",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [280, 280],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [303, 325],
+      "text": "A",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [350, 280],
+      "width": 70,
+      "height": 70,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [373, 325],
+      "text": "B",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [420, 280],
+      "width": 70,
+      "height": 70,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [443, 325],
+      "text": "A",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[245, 105], [315, 105], [315, 175], [385, 175]],
+      "color": "red",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [100, 410],
+      "text": "Cada passo troca o tipo de casa.",
+      "size": 27,
+      "color": "ink"
+    }
+  ]
+}

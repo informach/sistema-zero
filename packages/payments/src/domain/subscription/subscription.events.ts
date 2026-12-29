@@ -103,9 +103,13 @@ export class SubscriptionChargePaidEvent extends DomainEvent {
 export class SubscriptionCanceledEvent extends DomainEvent {
   readonly eventName = 'subscription.canceled'
 
+  /**
+   * `cancellationOrigin`: quem pediu o encerramento (o registro confirmado). O funil usa para tirar
+   * a carência da família quando foi pedido de uma pessoa (proposta Família).
+   */
   constructor(
     aggregateId: string,
-    private readonly data: { consumerId: string },
+    private readonly data: { consumerId: string; cancellationOrigin: string },
   ) {
     super(aggregateId)
   }

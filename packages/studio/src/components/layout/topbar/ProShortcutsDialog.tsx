@@ -84,16 +84,7 @@ export function ProShortcutsDialog({
   if (!open) return null
   const apple = isApple()
   return (
-    <Modal
-      open
-      onClose={onClose}
-      title={t('topbar.shortcuts')}
-      footer={
-        <button type="button" className="sz-pro-btn" onClick={onClose}>
-          {t('pro.backToCode')}
-        </button>
-      }
-    >
+    <Modal open onClose={onClose} title={t('topbar.shortcuts')} closeLabel={t('pro.backToCode')}>
       <div className="flex flex-col gap-4">
         {visibleShortcutGroups({ python, zappy }).map((group) => (
           <section key={group.titleKey}>

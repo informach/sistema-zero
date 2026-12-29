@@ -30,9 +30,9 @@ beforeEach(() => {
 
 async function abrir(nome: string): Promise<HTMLElement> {
   await waitFor(() => {
-    expect(screen.getByRole('button', { name: new RegExp(`Abrir ${nome} \\(`) })).toBeTruthy()
+    expect(screen.getByRole('button', { name: `Abrir ${nome}` })).toBeTruthy()
   })
-  fireEvent.click(screen.getByRole('button', { name: new RegExp(`Abrir ${nome} \\(`) }))
+  fireEvent.click(screen.getByRole('button', { name: `Abrir ${nome}` }))
   await waitFor(() => {
     expect(screen.getByRole('button', { name: COPY.editor.back })).toBeTruthy()
   })

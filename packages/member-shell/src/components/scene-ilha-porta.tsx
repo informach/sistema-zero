@@ -1,4 +1,6 @@
 'use client'
+import { useEffect, useRef, useState } from 'react'
+import type * as THREE from 'three'
 /**
  * O palco da porta com o não (Ilha do Farol, aula 3) NA ILHA 3D DO JOGO DO CURSO (08/11/2026).
  *
@@ -15,8 +17,7 @@
  * aqui o assunto é o "não", e procurar a chave escondida é a aula 1. As setas andam em relação a
  * esta câmera, com a mesma conta do runtime do Jogo 3D (`controlWithKeys`).
  */
-import { useEffect, useRef, useState } from 'react'
-import type * as THREE from 'three'
+import { EsperaDaFaixa } from './estados/estados-da-faixa'
 import { carregarIlhaDoJogo } from './scene-ilha-glb'
 import { useMovimentoContinuo } from './scene-movement'
 
@@ -319,7 +320,9 @@ export function IlhaDoJogo({
           {balao.texto}
         </span>
       ) : null}
-      {status === 'loading' && <p role="status">Preparando a ilha…</p>}
+      {status === 'loading' && (
+        <EsperaDaFaixa ferramenta="pecas" lugar="linha" frase="Preparando a ilha" />
+      )}
       {status === 'error' && (
         <div role="alert" className="sz-discovery-livre-ilha-erro">
           <p>Não foi possível abrir a ilha.</p>

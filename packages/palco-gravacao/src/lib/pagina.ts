@@ -16,6 +16,9 @@ export interface Rolagem {
   falta?: true
 }
 
+/** O estado de uma categoria na caixa de categorias (ver `PaginaDoPalco.categoria`). */
+export type EstadoDaCategoria = 'aberta' | 'fechada' | 'marcada'
+
 export interface PaginaDoPalco {
   /** O tamanho da pré-visualização do jogo no Estúdio, ou nulo quando ela não está na tela. */
   previa(): { width: number; height: number } | null
@@ -49,9 +52,11 @@ export interface PaginaDoPalco {
   temBotao(texto: string): boolean
   /**
    * Uma categoria da caixa de categorias pelo nome (sem o emoji): aberta (a de dentro à mostra,
-   * ou a folha escolhida, com a paleta dela aberta), fechada, ou nula quando não está à vista.
+   * ou a folha escolhida, com a paleta dela aberta), marcada (a folha ainda escolhida depois que a
+   * paleta fechou, num encaixe: um clique nela só a desmarca), fechada, ou nula quando não está à
+   * vista.
    */
-  categoria(nome: string): 'aberta' | 'fechada' | null
+  categoria(nome: string): EstadoDaCategoria | null
   /**
    * As categorias de um caminho ("Jogo 3D > Encostar > Encostar"), do começo até a última que
    * está à vista: a primeira em qualquer nível (a mais de fora), cada uma das outras dentro da
@@ -60,7 +65,7 @@ export interface PaginaDoPalco {
    */
   categoriaNoCaminho(
     caminho: readonly string[],
-  ): { estado: 'aberta' | 'fechada'; alvo: Alvo; repetida: boolean }[]
+  ): { estado: EstadoDaCategoria; alvo: Alvo; repetida: boolean }[]
   /**
    * Um bloco pelo começo do texto dele, como aparece na tela ("Deixar o sprite" acha "Deixar o
    * sprite jogador com 50% de visibilidade"): na paleta, pego pela borda esquerda, ou na área de
@@ -69,6 +74,11 @@ export interface PaginaDoPalco {
   bloco(texto: string, area: 'paleta' | 'area'): Alvo | null
   /** O ponto logo abaixo de um bloco da área de trabalho, onde outro bloco encaixa embaixo dele. */
   abaixo(bloco: string): Alvo | null
+  /**
+   * O arrasto do fundo que traz para a vista o fim do bloco e o lugar logo abaixo dele; `'visivel'`
+   * quando já estão à vista, sem nada por cima. Nulo sem o bloco.
+   */
+  rolagemDoAbaixo(bloco: string): Rolagem | 'visivel' | null
   /**
    * Um ponto do fundo da área de código ao lado de um bloco, sem bloco nenhum embaixo: a mão
    * parada em cima de um bloco faz o Blockly mostrar a dica dele.
@@ -542,6 +552,8 @@ function lugarSemBlocos(doc: Document): DOMRect | null {
 
 /** A folga das bordas que os blocos conferidos precisam ter para contarem como bem à vista. */
 const MARGEM_A_VISTA = 24
+/** A altura do lugar logo abaixo de um bloco que o "apontar abaixo de" precisa à vista. */
+const LUGAR_ABAIXO = 50
 /** Quanto da altura da área à vista um bloco pode estar fora do meio e ainda contar como centrado. */
 const CENTRADA = 0.15
 
@@ -553,12 +565,92 @@ const CENTRADA = 0.15
 /** Quanto do arrasto pedido pode ficar de fora sem outro arrasto depois. */
 const FALTA = 24
 
+/** Onde o cabeçalho da área chega no primeiro arrasto: perto do alto, com um respiro em cima. */
+const CABECALHO_NO_ALTO = 0.12
+
+/**
+ * A área (a pilha de fora, como o Enquanto estiver rodando) cujo cabeçalho a criança viu por
+ * último em cada página: enquanto ela trabalha na mesma área, o cabeçalho não volta à toa.
+ */
+const areaVista = new WeakMap<Document, Element>()
+
+/** O bloco de cima da pilha de `el`: a área em que ele está. */
+function areaDe(el: Element): Element | null {
+  let raiz: Element | null = el.closest('.blocklyDraggable')
+  let acima = raiz?.parentElement?.closest('.blocklyDraggable') ?? null
+  while (acima) {
+    raiz = acima
+    acima = acima.parentElement?.closest('.blocklyDraggable') ?? null
+  }
+  return raiz
+}
+
+/** O cabeçalho de uma área: a primeira linha do bloco de cima, do começo dele ao fim do texto. */
+function cabecalhoDe(raiz: Element): DOMRect {
+  const r = raiz.getBoundingClientRect()
+  const t = rotuloDe(raiz)?.getBoundingClientRect()
+  if (!t) return new DOMRect(r.left, r.top, Math.min(r.width, 300), 48)
+  return new DOMRect(r.left, r.top, Math.max(t.right - r.left, 40), t.bottom - r.top + 8)
+}
+
+/**
+ * Trazer um bloco de dentro de uma área (Helena, 28/11/2026): primeiro o cabeçalho da área chega
+ * ao alto, para a criança ver em que área está ("Enquanto estiver rodando"); depois o lugar da
+ * mudança vem para o meio, sem tirar o cabeçalho da tela quando os dois cabem juntos. Vale para
+ * procurar a área e para pôr um bloco dentro de outro. Já com o cabeçalho visto, só o segundo.
+ */
+function rolagemNaArea(
+  doc: Document,
+  bloco: Element,
+  alvo: Element | DOMRect,
+  descoberto = false,
+  centrar = false,
+  margem = 0,
+): Rolagem | 'visivel' | null {
+  const area = areaDeTrabalho(doc)
+  const raiz = areaDe(bloco)
+  if (!area || !raiz) return rolagemDe(doc, alvo, descoberto, centrar, margem)
+  const view = areaVisivel(doc, area)
+  const cab = cabecalhoDe(raiz)
+  const m = MARGEM_A_VISTA
+  const cabecalhoAVista =
+    cab.top >= view.top + m / 2 &&
+    cab.bottom <= view.bottom - m &&
+    cab.left >= view.left &&
+    cab.right <= view.right
+  if (cabecalhoAVista || raiz === bloco) areaVista.set(doc, raiz)
+  // O próprio bloco de cima: centrado, o cabeçalho dele já fica à vista.
+  if (raiz === bloco) return rolagemDe(doc, alvo, descoberto, centrar, margem)
+  if (!cabecalhoAVista && areaVista.get(doc) !== raiz) {
+    const dy = view.top + view.height * CABECALHO_NO_ALTO - cab.top
+    const dx =
+      cab.left >= view.left + m && cab.right <= view.right - m
+        ? 0
+        : view.left + view.width * 0.08 - cab.left
+    const arrasto = arrastoDoFundo(doc, area, view, dx, dy)
+    // Depois do cabeçalho, a página é perguntada de novo para centrar o lugar da mudança.
+    return arrasto && { ...arrasto, falta: true }
+  }
+  const b = alvo instanceof DOMRect ? alvo : alvo.getBoundingClientRect()
+  const juntos = b.bottom - cab.top <= view.height - 2 * m
+  return rolagemDe(
+    doc,
+    alvo,
+    descoberto,
+    centrar,
+    margem,
+    juntos ? view.top + m - cab.top : undefined,
+  )
+}
+
 function rolagemDe(
   doc: Document,
   el: Element | DOMRect,
   descoberto = false,
   centrar = false,
   margem = 0,
+  // O menor deslocamento para baixo: com ele, o cabeçalho da área não sai pelo alto.
+  dyMinimo?: number,
 ): Rolagem | 'visivel' | null {
   const area = areaDeTrabalho(doc)
   if (!area) return null
@@ -575,12 +667,30 @@ function rolagemDe(
   // Para trabalhar numa área (centrar), ela vem para o meio da altura mesmo já à vista; de lado,
   // só anda se não couber inteira, para as outras áreas não saírem do lugar à toa.
   const dx = centrar && dentroX ? 0 : centro(b.left - view.left, b.width, view.width)
-  const dy = centro(b.top - view.top, b.height, view.height)
+  const dyCentral = centro(b.top - view.top, b.height, view.height)
+  // O cabeçalho só fica se o alvo continuar perto do meio. Prendê-lo no alto pode deixar o
+  // fim da pilha encostado na borda, sem o lugar livre que o próximo gesto precisa abaixo.
+  const minimo =
+    centrar && dyMinimo !== undefined && dyMinimo - dyCentral > view.height * CENTRADA
+      ? -Infinity
+      : (dyMinimo ?? -Infinity)
+  const dy = Math.max(dyCentral, minimo)
   // Um campo também precisa estar descoberto: com outra coisa por cima (a paleta aberta, um
   // painel), vai para o centro. Um bloco tem os de dentro por cima, e isso não conta.
   const topo = descoberto ? doc.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) : null
   const livre = !topo || el instanceof DOMRect || el.contains(topo) || topo.contains(el)
   if (centrar ? inside && Math.abs(dy) <= view.height * CENTRADA : inside && livre) return 'visivel'
+  return arrastoDoFundo(doc, area, view, dx, dy)
+}
+
+/** O arrasto de um ponto do fundo da área que desloca os blocos de (dx, dy), até onde alcança. */
+function arrastoDoFundo(
+  doc: Document,
+  area: Element,
+  view: DOMRect,
+  dx: number,
+  dy: number,
+): Rolagem | null {
   // Um ponto do fundo, sem bloco em cima, de onde arrastar.
   const fundo = (x: number, y: number) =>
     doc.elementFromPoint(x, y)?.classList.contains('blocklyMainBackground') === true
@@ -691,13 +801,18 @@ export function paginaDe(doc: Document): PaginaDoPalco {
 
     rolagem(bloco) {
       const block = blocosCom(doc, bloco)[0]
-      // Para trabalhar nele: o bloco vem para o meio da área, mesmo já à vista.
-      return block ? rolagemDe(doc, block, false, true) : null
+      if (!block) return null
+      // Para trabalhar nele: o bloco vem para o meio da área, mesmo já à vista (antes, o cabeçalho
+      // da área em que ele está). O bloco de dentro conta só pelo próprio desenho: no Blockly, a
+      // caixa dele leva junto todos os blocos encaixados abaixo, e o "Desenhar o cenário" parecia
+      // do tamanho da área inteira, subia até o alto e tirava o cabeçalho (Farol A1P4, 28/11/2026).
+      const alvo = areaDe(block) === block ? block : caixaPropria(block)
+      return rolagemNaArea(doc, block, alvo, false, true)
     },
 
     rolagemDoCampo(valor, bloco) {
       const field = campoDe(doc, valor, bloco)
-      return field ? rolagemDe(doc, field, true) : null
+      return field ? rolagemNaArea(doc, donoDe(field) ?? field, field, true) : null
     },
 
     bloco(texto, onde) {
@@ -732,6 +847,23 @@ export function paginaDe(doc: Document): PaginaDoPalco {
       return pontoEm(area, r.left + 12, r.bottom + 10)
     },
 
+    rolagemDoAbaixo(texto) {
+      const block = blocosCom(doc, texto)[0]
+      if (!block) return null
+      const path = [...block.querySelectorAll('path.blocklyPath')].find(
+        (p) => p.closest('.blocklyDraggable') === block,
+      )
+      const r = (path ?? block).getBoundingClientRect()
+      // Só o fim do bloco e o lugar de baixo: um bloco mais alto que a área à vista ainda cabe.
+      const lugar = new DOMRect(r.left, r.bottom - 40, Math.min(r.width, 200), 40 + LUGAR_ABAIXO)
+      const rolagem = rolagemNaArea(doc, block, lugar, false, false, MARGEM_A_VISTA)
+      if (rolagem !== 'visivel') return rolagem
+      // À vista, mas com outra coisa por cima do ponto (um painel, a paleta aberta): também vem.
+      const hit = doc.elementFromPoint(r.left + 12, r.bottom + 10)
+      const area = areaDeTrabalho(doc)
+      return !hit || !area || area.contains(hit) ? 'visivel' : rolagemDe(doc, lugar, false, true)
+    },
+
     async organizar() {
       const area = areaDeTrabalho(doc)
       if (!area) return false
@@ -744,8 +876,14 @@ export function paginaDe(doc: Document): PaginaDoPalco {
           if (!ponto && doc.elementFromPoint(x, y)?.classList.contains('blocklyMainBackground'))
             ponto = { x, y }
         }
-      const fundo = ponto && doc.elementFromPoint(ponto.x, ponto.y)
-      if (!ponto || !fundo) return false
+      // Pilhas cobrindo a área inteira, sem fundo à vista (Moedas A1P4, 29/11/2026: o Estúdio abria com as áreas
+      // umas por cima das outras e nunca era organizado): o menu abre no próprio fundo da área, no meio da vista.
+      // O Blockly abre o menu da área de trabalho pelo alvo do evento, não pelo que está desenhado no ponto.
+      const fundo = ponto
+        ? doc.elementFromPoint(ponto.x, ponto.y)
+        : area.querySelector('.blocklyMainBackground')
+      ponto ??= { x: view.left + view.width / 2, y: view.top + view.height / 2 }
+      if (!fundo) return false
       const evento = (x: number, y: number) =>
         ({
           bubbles: true,
@@ -897,7 +1035,8 @@ export function paginaDe(doc: Document): PaginaDoPalco {
     },
 
     lixeira() {
-      const lixo = doc.querySelector('.blocklyTrash')
+      // No Explorador a lixeira é um botão do design system; nas outras faixas, a do Blockly.
+      const lixo = doc.querySelector('[data-sz-lixeira]') ?? doc.querySelector('.blocklyTrash')
       if (!lixo || !visivel(lixo)) return null
       const r = lixo.getBoundingClientRect()
       // O corpo da lixeira, abaixo da tampa: é ali que o bloco solto cai dentro.
@@ -1142,7 +1281,7 @@ export function paginaDe(doc: Document): PaginaDoPalco {
       const rotulos = [...caixa.querySelectorAll('.blocklyToolboxCategoryLabel,.blocklyTreeLabel')]
       const nomes = new Map<string, number>()
       for (const r of rotulos) nomes.set(fold(texto(r)), (nomes.get(fold(texto(r))) ?? 0) + 1)
-      const niveis: { estado: 'aberta' | 'fechada'; alvo: Alvo; repetida: boolean }[] = []
+      const niveis: { estado: EstadoDaCategoria; alvo: Alvo; repetida: boolean }[] = []
       let pai: Element | null = null
       for (const [i, nome] of caminho.entries()) {
         const wanted = fold(nome)
@@ -1172,13 +1311,24 @@ export function paginaDe(doc: Document): PaginaDoPalco {
   }
 }
 
-/** Uma categoria com outras dentro mostra o ícone aberto ou fechado (Blockly 12). */
-function estadoDaCategoria(linha: Element): 'aberta' | 'fechada' {
+/**
+ * Uma categoria com outras dentro mostra o ícone aberto ou fechado (Blockly 12). A folha está
+ * aberta quando está escolhida e a paleta dela está à mostra. Escolhida com a paleta fechada (a
+ * paleta fecha sozinha num encaixe e a linha pode continuar marcada) é "marcada": apontar não
+ * reabre a paleta, e o bloco seguinte não era achado (Ilha A3P4, 29/11/2026: o segundo "Lógica &
+ * Se" seguido, para pegar o não, só apontava a categoria).
+ */
+function estadoDaCategoria(linha: Element): EstadoDaCategoria {
   const icone = linha.querySelector('.blocklyToolboxCategoryIcon')
   if (icone?.classList.contains('blocklyToolboxCategoryIconOpen')) return 'aberta'
   if (icone?.classList.contains('blocklyToolboxCategoryIconClosed')) return 'fechada'
-  return linha.classList.contains('blocklyToolboxSelected') ? 'aberta' : 'fechada'
+  if (!linha.classList.contains('blocklyToolboxSelected')) return 'fechada'
+  return paletaAberta(linha.ownerDocument) ? 'aberta' : 'marcada'
 }
+
+/** A paleta (flyout) do Blockly à mostra. */
+const paletaAberta = (doc: Document): boolean =>
+  [...doc.querySelectorAll('.blocklyFlyout')].some((paleta) => visivel(paleta))
 
 /** A caixa da categoria (a linha dela e as categorias de dentro). */
 const categoriaDe = (el: Element | null): Element | null =>

@@ -1,0 +1,47 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+test('Novo dia para o CDI e a cesta de preços', async ({ page }, info) => {
+  await page.goto('/faca-voce?manifesto=explorador/educacao-financeira/13')
+  const btn = (name: string) => page.getByRole('button', { name, exact: true })
+  const tap = (name: string) => btn(name).tap()
+  const mesa = page.locator('.ex-fin')
+  const cards = mesa.locator('.ex-cartoes button')
+  const shot = async (nome: string) => {
+    await mesa.screenshot({ path: info.outputPath(`${nome}.png`), animations: 'disabled' })
+  }
+  const par = async (i: number, grupo: string) => {
+    await cards.nth(i).tap()
+    await tap(grupo)
+  }
+
+  const vals = mesa.locator('tbody td')
+  await expect(vals).toHaveText(['10', '?', '10', '?'])
+  await shot('taxas')
+  await tap('Combinado')
+  await expect(vals).toHaveText(['10', '10', '10', '5'])
+  await shot('dez')
+  await tap('100% do CDI')
+  await expect(btn('100% do CDI')).toHaveAttribute('data-erro', 'true')
+  await tap('50% do CDI')
+  await expect(vals).toHaveText(['20', '?', '20', '?'])
+  await shot('vinte')
+  await tap('100 fichas')
+  await expect(btn('100 fichas')).toHaveAttribute('data-erro', 'true')
+  await tap('20 fichas')
+  await tap('Agora outro caso')
+  await expect(cards.locator('img')).toHaveCount(4)
+  await shot('quatro')
+  await par(0, 'Juros')
+  await par(1, 'Preços')
+  await par(2, 'Juros')
+  await par(3, 'Juros')
+  await tap('Conferir')
+  await expect(cards.nth(2)).toHaveAttribute('data-erro', 'true')
+  await par(2, 'Preços')
+  await tap('Conferir')
+  await tap('A Selic')
+  await expect(btn('A Selic')).toHaveAttribute('data-erro', 'true')
+  await tap('O IPCA')
+  await expect(page.getByText(/O IPCA acompanha uma cesta/).first()).toBeVisible()
+})

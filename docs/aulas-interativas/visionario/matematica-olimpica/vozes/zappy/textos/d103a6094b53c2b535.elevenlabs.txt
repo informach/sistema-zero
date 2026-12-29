@@ -1,0 +1,1 @@
+[engaging, conversational voice] Com 0, 4 e 5, forme números de três algarismos. Os algarismos podem repetir. Quantos existem?

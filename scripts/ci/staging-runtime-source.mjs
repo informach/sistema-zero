@@ -3,13 +3,16 @@ import { pathToFileURL } from 'node:url'
 import { githubPages } from './github-promoted-pr.mjs'
 import { productionCiJobs } from './production-release.mjs'
 
+// Sem nome repetido: `multiplayer-kernel` já vem das provas de produção (MP-60).
 export const stagingRuntimeCiJobs = Object.freeze([
-  ...productionCiJobs,
-  'arquipelago',
-  'studio-python-extensions',
-  'members-image',
-  'molda-cenarios-e2e',
-  'multiplayer-kernel',
+  ...new Set([
+    ...productionCiJobs,
+    'arquipelago',
+    'studio-python-extensions',
+    'members-image',
+    'molda-cenarios-e2e',
+    'multiplayer-kernel',
+  ]),
 ])
 
 /** Manual staging accepts a fully qualified internal candidate before the app wave.
@@ -24,7 +27,21 @@ export async function resolveStagingRuntimeSource(sha, ref, get) {
   const staging = await get('/commits/staging')
   assert(/^[a-f0-9]{40}$/.test(staging.sha ?? ''))
   const comparison = await get(`/compare/${staging.sha}...${sha}`)
-  assert(['ahead', 'identical'].includes(comparison.status), 'Candidate omits current staging')
+  // A staging recebe push o tempo todo e cada push cancela o CI anterior: a candidata com CI
+  // completo verde costuma ficar para trás da staging antes do deploy. Atrás só vale quando
+  // ela inclui a origem do último runtime publicado na staging: assim o deploy nunca desfaz o
+  // que já está no ar (o runtime só sai por este fluxo, nunca pelo push da staging).
+  let deployedRuntime = null
+  if (comparison.status === 'behind') {
+    deployedRuntime = await lastStagingRuntimeSource(get)
+    assert(deployedRuntime, 'Candidate omits current staging')
+    const included = await get(`/compare/${deployedRuntime}...${sha}`)
+    assert(
+      ['ahead', 'identical'].includes(included.status),
+      'Candidate omits the runtime already deployed to staging',
+    )
+  } else
+    assert(['ahead', 'identical'].includes(comparison.status), 'Candidate omits current staging')
   const runs = await githubPages(
     get,
     `/actions/workflows/ci.yml/runs?head_sha=${sha}`,
@@ -53,7 +70,36 @@ export async function resolveStagingRuntimeSource(sha, ref, get) {
       `CI not approved: ${name}`,
     )
   }
-  return { sha, branch, staging: staging.sha, ciRun: run.id, ciAttempt: run.run_attempt }
+  return {
+    sha,
+    branch,
+    staging: staging.sha,
+    deployedRuntime,
+    ciRun: run.id,
+    ciAttempt: run.run_attempt,
+  }
+}
+
+/** Origem do último deploy bem-sucedido do runtime fora da main (staging). Um run de outra
+ * finalidade que também tenha passado só deixa a regra mais estrita, nunca mais frouxa. */
+export async function lastStagingRuntimeSource(get) {
+  const runs = await githubPages(
+    get,
+    '/actions/workflows/deploy-qualified-runtime.yml/runs?status=success',
+    'workflow_runs',
+  )
+  const last = runs
+    .filter(
+      (item) =>
+        item.path === '.github/workflows/deploy-qualified-runtime.yml' &&
+        item.event === 'workflow_dispatch' &&
+        item.conclusion === 'success' &&
+        item.head_branch !== 'main' &&
+        Number.isSafeInteger(item.id) &&
+        /^[a-f0-9]{40}$/.test(item.head_sha ?? ''),
+    )
+    .sort((x, y) => y.id - x.id)[0]
+  return last ? last.head_sha : null
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1,0 +1,346 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-28T00:59:21.256Z",
+  "libraries": [
+    {
+      "id": "7624225d-d74a-5402-bf15-0573b3faedf0",
+      "slug": "matematica-faisca-avancado",
+      "title": "Matemática · Faísca · Avançado",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/7624225d-d74a-5402-bf15-0573b3faedf0/testar",
+      "files": [
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-avancado-02.json"
+      ],
+      "items": [
+        {
+          "key": "mo.faisca.jogo.advanced.01",
+          "activityId": "79309aac-0c25-50ba-b035-44a619c5ad29",
+          "draftId": "f1fb869d-25b2-5fd4-bffa-2a610b8b6f57",
+          "draftVersion": 3,
+          "revisionId": "782e6a5d-5a24-4096-aa04-745d906b2c4f"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.02",
+          "activityId": "87f7a982-500d-5b9f-89dd-8d1b67bd0002",
+          "draftId": "1bfd3f9f-a9ec-5845-9691-d31ec1a116c0",
+          "draftVersion": 2,
+          "revisionId": "7adb16df-ed17-4c9b-b91c-954f60dca790"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.03",
+          "activityId": "91fcd62e-19f6-51c6-b709-b2ba6f9b4874",
+          "draftId": "d4b3e48a-cc00-5a45-8e37-e773075d7952",
+          "draftVersion": 2,
+          "revisionId": "02aa3814-f184-40c8-864c-efd03bb1eff4"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.04",
+          "activityId": "f939b743-bda0-5e22-9f58-b901737794be",
+          "draftId": "7ad30845-7997-56c3-b082-ee779e480a92",
+          "draftVersion": 2,
+          "revisionId": "70d8e5b2-9334-4d25-bd34-d1cde536ad21"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.05",
+          "activityId": "f1d1ec11-a207-53e7-867b-115978f92918",
+          "draftId": "fabdf5ec-ed3e-59c4-a271-4137c842bde9",
+          "draftVersion": 2,
+          "revisionId": "37c4e7a9-04f7-489e-9ef2-4e747a69af07"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.06",
+          "activityId": "6ef0e1dd-328d-5a0b-876e-2104388fa6cf",
+          "draftId": "3b536b2b-1864-5e2c-810d-74773fc3bd26",
+          "draftVersion": 3,
+          "revisionId": "de702afd-8d13-49aa-9937-96fbbc0a1a82"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.07",
+          "activityId": "940e7c4a-5801-5e87-895a-08b48b549a12",
+          "draftId": "275b628b-ccdc-5de5-90fa-1ea4b46c0c23",
+          "draftVersion": 3,
+          "revisionId": "e8734555-c51c-4acd-b8bd-f0a1155f41aa"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.08",
+          "activityId": "396289e5-b4c4-5887-a9ef-467bb1b02d0f",
+          "draftId": "9bca654c-9732-55e1-b036-6afcf3a3c4c6",
+          "draftVersion": 3,
+          "revisionId": "ad367164-2173-4504-a4f9-f65e05655187"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.09",
+          "activityId": "a55b2010-9924-5f35-8b4a-ff6fbce7a5dc",
+          "draftId": "7d27c836-3ef5-5fbd-83a7-3805d3920b63",
+          "draftVersion": 2,
+          "revisionId": "5be19c51-48fd-44a2-bf18-ca9d7ce5dcd0"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.10",
+          "activityId": "589e8b4a-7345-53d0-90b9-97d91c0584d7",
+          "draftId": "114a1b9f-c8ce-5564-9def-296c6fc88d20",
+          "draftVersion": 3,
+          "revisionId": "2e90eb82-d931-481e-b80e-0a1b91209c74"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.11",
+          "activityId": "ac65c1ba-2e7f-5178-99bd-7343d0385ec2",
+          "draftId": "ee48a9fe-15f6-5194-bba5-5409345ab3e0",
+          "draftVersion": 2,
+          "revisionId": "28e96c38-acfa-4e8b-ba45-0af9f1546028"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.12",
+          "activityId": "2c9cd797-960e-5bce-bf0f-bf856386dc8d",
+          "draftId": "2bb8dd29-7c0f-5976-8a1e-fb2623289a85",
+          "draftVersion": 3,
+          "revisionId": "242c54b5-da72-4b95-9461-3cfc15b76bca"
+        },
+        {
+          "key": "mo.faisca.jogo.advanced.13",
+          "activityId": "727b9419-0a9a-5f97-a73a-524db19bbee9",
+          "draftId": "7d430bac-6165-544a-baec-1512287cc8e5",
+          "draftVersion": 1,
+          "revisionId": "62267bd4-ba5d-4c67-9001-1ee999f7a3b3"
+        }
+      ]
+    },
+    {
+      "id": "fda490ac-6249-5dcd-bdbb-7949e62a3c0d",
+      "slug": "matematica-faisca-basico",
+      "title": "Matemática · Faísca · Básico",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/fda490ac-6249-5dcd-bdbb-7949e62a3c0d/testar",
+      "files": [
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-basico-02.json"
+      ],
+      "items": [
+        {
+          "key": "mo.faisca.jogo.basic.01",
+          "activityId": "1866cd33-7aad-50d9-aa98-b675be9f089c",
+          "draftId": "a15b04ad-83a0-5e61-805a-9c549cbbd95d",
+          "draftVersion": 2,
+          "revisionId": "9cf4695e-e4c6-4eec-ac09-28492537ad5d"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.02",
+          "activityId": "b39e92ad-08d8-598a-9402-91d858d4ece1",
+          "draftId": "7888a356-a8d4-5bed-9aab-0d59ae82384f",
+          "draftVersion": 3,
+          "revisionId": "497edd30-7e38-4e20-9632-b9b0a2499660"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.03",
+          "activityId": "be04f6cd-0c1d-5804-8c15-e5c46c5dd6b8",
+          "draftId": "d52c33ac-023e-581e-83d2-699d2cb3476f",
+          "draftVersion": 3,
+          "revisionId": "a2d8f6e2-cd18-407b-8c05-d6e94aa12675"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.04",
+          "activityId": "393393ff-e007-56c0-b35b-be9ffd7617b9",
+          "draftId": "f3392da6-6140-5f8d-89ed-9449d839ee33",
+          "draftVersion": 3,
+          "revisionId": "d3359654-101c-4d8e-83d8-e4c7bfd42e58"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.05",
+          "activityId": "146e477f-1f34-5991-a8fe-1875e46db4ef",
+          "draftId": "0b2acc01-9c1e-5666-8c78-ed8178fb1b29",
+          "draftVersion": 4,
+          "revisionId": "abf50bb8-f3c8-4b71-9598-7623f445770a"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.06",
+          "activityId": "6023dbf1-8873-54fe-8276-62ab091dd30e",
+          "draftId": "e571ce6a-2cc4-5b14-ad81-8638292fd205",
+          "draftVersion": 2,
+          "revisionId": "5d983354-3d1b-43d2-b1de-372b6449b31e"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.07",
+          "activityId": "524430fb-0e84-5a8d-81bd-1a4ecf5424b3",
+          "draftId": "34d03634-f9af-5327-ac44-399c72363d7c",
+          "draftVersion": 3,
+          "revisionId": "341f2397-f74b-4518-a18d-bf7d26c1c952"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.08",
+          "activityId": "b31bdde8-29e5-56ae-a68b-6d0aaab77aa6",
+          "draftId": "08e3b34a-785c-5111-b6ad-7135ef11d417",
+          "draftVersion": 4,
+          "revisionId": "4643ddb0-b6b5-481c-9942-36c51655e24c"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.09",
+          "activityId": "4604e1f1-9fca-51ac-8a96-e87d42692eb5",
+          "draftId": "7d9f1ad1-8424-50c5-8063-5dbeade1875d",
+          "draftVersion": 3,
+          "revisionId": "b8aa49ed-7513-4146-ab74-1edd01888ec3"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.10",
+          "activityId": "c8836315-c2eb-5c52-9d3f-348c6a48a99f",
+          "draftId": "510f20d6-1cf7-5a5f-bf06-c8f09dab9b22",
+          "draftVersion": 2,
+          "revisionId": "1cd1ed92-c085-4385-8247-81f43f429a6e"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.11",
+          "activityId": "52cee165-2957-58c2-a3b8-3eda5255898f",
+          "draftId": "8cc85d87-8be7-5392-887b-12bb3af07651",
+          "draftVersion": 4,
+          "revisionId": "7dac332a-3a07-4bba-97b5-fea52db6d01f"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.12",
+          "activityId": "e5d22ea0-a6ad-57dd-bb31-61b0fcada055",
+          "draftId": "52ca59e8-6005-596e-a67a-f0fe0698ee95",
+          "draftVersion": 3,
+          "revisionId": "8cbc56e3-676d-46ec-8b60-c9e72542fee4"
+        },
+        {
+          "key": "mo.faisca.jogo.basic.13",
+          "activityId": "181c5997-3072-5ddf-b2ab-6e9c3a1bdc4f",
+          "draftId": "90db9feb-a995-5300-8b7c-b0b423f2420b",
+          "draftVersion": 4,
+          "revisionId": "63411c3a-efb3-460c-9f2c-287f741f04f3"
+        }
+      ]
+    },
+    {
+      "id": "0ca87dac-986b-59fb-8030-bdd49a04d9b4",
+      "slug": "matematica-faisca-intermediario",
+      "title": "Matemática · Faísca · Intermediário",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0ca87dac-986b-59fb-8030-bdd49a04d9b4/testar",
+      "files": [
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-intermediario-02.json"
+      ],
+      "items": [
+        {
+          "key": "mo.faisca.jogo.intermediate.01",
+          "activityId": "e807484d-67a3-5d4c-b55a-68c68e586094",
+          "draftId": "29b14939-1c2e-518c-8def-7b0c73cf2d29",
+          "draftVersion": 3,
+          "revisionId": "c720e458-3af8-4a30-bf1b-9e739c42b535"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.02",
+          "activityId": "07c24d97-0d38-5343-baa3-b19928732347",
+          "draftId": "8dccee02-9571-556a-8d41-590b2d5ae1c4",
+          "draftVersion": 3,
+          "revisionId": "00e26849-75a7-40ca-9f7f-c29584f352b8"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.03",
+          "activityId": "2f03d8e9-8134-5f4d-8de5-38a597ad582a",
+          "draftId": "3c074482-4a1f-5baa-a0ae-406a7dd76e70",
+          "draftVersion": 3,
+          "revisionId": "23f548f7-9da0-4cc2-a2c2-e6cfe4da4ba3"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.04",
+          "activityId": "ee651771-9ea1-5781-9ab8-17341a98d172",
+          "draftId": "a0711861-06dd-5436-af7f-a6ef16a3273f",
+          "draftVersion": 3,
+          "revisionId": "07bf55bd-5eab-477e-bf6a-89788122ea20"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.05",
+          "activityId": "368c880a-ec21-5895-ac15-c718a276062b",
+          "draftId": "6af1a1b2-8ead-5314-88eb-07e15555b1ba",
+          "draftVersion": 3,
+          "revisionId": "cd238c2f-5531-4c52-bf15-caf17d15ed3a"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.06",
+          "activityId": "8bf627ca-61af-5b73-8de5-2c01f32efab3",
+          "draftId": "1c517c5a-2f7a-5c52-8a93-ac5c39f9d9e3",
+          "draftVersion": 3,
+          "revisionId": "770fa328-e2e0-4f1e-90a9-54421d7c5032"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.07",
+          "activityId": "c3a2f63e-2c35-5421-a52d-f006690c2c25",
+          "draftId": "2f98a2c5-7763-558b-b913-9bd39ef656ea",
+          "draftVersion": 3,
+          "revisionId": "717fb6bd-5762-4188-bc90-6b1bced6b9bc"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.08",
+          "activityId": "dc9e7d54-5403-5a81-9a75-1db1f5d67d7e",
+          "draftId": "91c72b77-5f40-5a4c-9b62-1097a2ecd9d7",
+          "draftVersion": 3,
+          "revisionId": "11d609f6-d64d-43ca-bb1f-7f5dde9dfaa7"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.09",
+          "activityId": "96f5cf15-8788-5334-b20b-4eecbd86166b",
+          "draftId": "333c8cc8-2e8b-57b8-9603-c68ff2e440f8",
+          "draftVersion": 3,
+          "revisionId": "887b2b8a-27f8-44f3-a121-10308e1ad30a"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.10",
+          "activityId": "b8c9ba04-a843-5c05-9feb-c4da78b3d87f",
+          "draftId": "5884b77f-c7d1-53fc-a44d-c7848bba02a0",
+          "draftVersion": 3,
+          "revisionId": "c3379f60-1a52-40e2-8caf-600401653777"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.11",
+          "activityId": "b06e810f-2c9f-5b34-b7c1-4099fc2c2c59",
+          "draftId": "01c472ca-f673-5c13-beeb-805209998105",
+          "draftVersion": 3,
+          "revisionId": "09d08969-00d0-41ef-b850-c3b30f2a214d"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.12",
+          "activityId": "85b5d5e5-7226-5517-a85a-08676dfd657f",
+          "draftId": "877a8949-d403-5d27-a344-9f265386e8cd",
+          "draftVersion": 3,
+          "revisionId": "4b642f0b-aaf2-49e8-ad89-fbbadff5d459"
+        },
+        {
+          "key": "mo.faisca.jogo.intermediate.13",
+          "activityId": "7a47500a-f8e6-5521-8054-87a52b0a880f",
+          "draftId": "ac99cac9-81f1-500f-8770-46600a89119f",
+          "draftVersion": 3,
+          "revisionId": "64a86f67-d976-4007-8a5c-96e8af26ea29"
+        }
+      ]
+    },
+    {
+      "id": "69cf80bc-3574-5436-ae97-baba93890f17",
+      "slug": "matematica-faisca-desafio-final",
+      "title": "Matemática · Faísca · Desafio final",
+      "profile": "faisca",
+      "kind": "desafios",
+      "state": "published",
+      "version": 4,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/69cf80bc-3574-5436-ae97-baba93890f17/testar",
+      "files": [
+        "docs/aulas-interativas/faisca/matematica-olimpica/desafios/importacao/matematica-faisca-desafio-final.json"
+      ],
+      "items": [
+        {
+          "key": "matematica-faisca-desafio-final",
+          "activityId": "b4099122-1c9e-5d63-a272-df842f59c0ab",
+          "draftId": "08b8e08e-a8a4-5f8e-b54c-ba49792b3f7c",
+          "draftVersion": 3,
+          "revisionId": "a9d3986a-5744-471c-8932-93d500722cc9"
+        }
+      ]
+    }
+  ]
+}

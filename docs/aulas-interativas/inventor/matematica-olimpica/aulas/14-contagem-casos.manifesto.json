@@ -1,0 +1,241 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-14-contagem-casos",
+  "title": "Contagem em etapas e por casos",
+  "blocks": [
+    {
+      "key": "video-14-ideia",
+      "plannedVideo": "Título: Uniformes numa tabela\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-14-ideia-1",
+      "plannedVideo": "Título: A lista e a tabela\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: conte todos os pares numa tabela e depois tire o proibido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.",
+                "hints": ["Toque num símbolo: ele testa cada moldura. Depois troque o símbolo."],
+                "config": {
+                  "mechanic": "aula_con_tabela",
+                  "momento": 1,
+                  "simbolos": ["estrela", "lua", "coracao", "gota", "raio"],
+                  "molduras": ["circulo", "quadrado", "triangulo", "losango"],
+                  "proibido": [4, 1],
+                  "contas": ["todos", "podem"],
+                  "registro": [2, 2],
+                  "plano": ["Todos os pares", "Tirar o proibido", "Contar"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "5 símbolos e 4 molduras: há mais de 9 pares?",
+                    "opcoes": ["Mais de 9", "Até 9"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 5 × 4 − 1?",
+                    "itens": [
+                      "Cada símbolo vai com 4 molduras; depois sai o par proibido.",
+                      "Porque 5 + 4 = 9 pares.",
+                      "Tira 1 de cada símbolo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tabela",
+                  "lacunas": [
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "5 mais 4 conta as peças, não os pares. Cada linha tem 4 casas."
+                        },
+                        {
+                          "valor": 19,
+                          "fala": "19 deixa o proibido de fora. Aqui conte todas as casas, até a do cadeado."
+                        }
+                      ],
+                      "outro": "Conte as casas: 5 linhas de 4."
+                    },
+                    {
+                      "certo": 19,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 conta o proibido também. Tire ele."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Só um par é proibido. Tire só ele."
+                        }
+                      ],
+                      "outro": "Confira: 20 menos o par proibido."
+                    }
+                  ],
+                  "proximos": ["Isso, 20 pares ao todo. Agora tire o proibido."],
+                  "explanation": "Isso! 20 pares ao todo, menos 1 proibido: 19.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 20 pares ao todo, menos 1 proibido: 19.",
+                      "Somar conta as peças, não os pares.",
+                      "Só um par é proibido, não um por símbolo."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: só um par é proibido, então só uma casa sai da tabela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora outra tabela, também com um par proibido. Toque num símbolo para testar.",
+                "hints": ["Conte a tabela toda e tire só o proibido."],
+                "config": {
+                  "mechanic": "aula_con_tabela",
+                  "momento": 2,
+                  "simbolos": ["estrela", "lua", "coracao"],
+                  "molduras": ["circulo", "quadrado", "triangulo", "losango", "hexagono"],
+                  "proibido": [0, 3],
+                  "contas": ["podem"],
+                  "registro": [2],
+                  "plano": ["Todos os pares", "Tirar o proibido", "Contar"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "3 símbolos, 5 molduras, 1 proibido. Passa de 12?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 14?",
+                    "itens": [
+                      "Porque 3 × 5 − 3.",
+                      "Porque 8 peças dão 14 pares.",
+                      "3 × 5 = 15 pares, e só um é proibido."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tabela",
+                  "lacunas": [
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "15 é a tabela toda. Um par é proibido."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "3 mais 5 conta as peças, não os pares."
+                        }
+                      ],
+                      "outro": "Conte os pares de cada linha e some."
+                    }
+                  ],
+                  "explanation": "Isso! 15 pares na tabela, menos o proibido: 14.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "Só um par é proibido: tira 1.",
+                      "8 é o total de peças. Pares são símbolo com moldura: 3 × 5.",
+                      "Isso! 15 pares na tabela, menos o proibido: 14."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-14-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: somar não faz pares\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Uniformes numa tabela",
+      "objective": "Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A lista e a tabela",
+      "objective": "Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: somar não faz pares",
+      "objective": "Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-14-ideia-2",
+    "video-14-ideia-3",
+    "video-14-ideia-4",
+    "video-14-ideia-5"
+  ]
+}

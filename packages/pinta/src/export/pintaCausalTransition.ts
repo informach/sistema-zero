@@ -54,6 +54,7 @@ function sheetDefinition(sheet: AnyTilesetAsset) {
     updatedAt: _time,
     schema: _schema,
     name: _name,
+    title: _title,
     projectRef: _project,
     sourceRef: _source,
     ...definition

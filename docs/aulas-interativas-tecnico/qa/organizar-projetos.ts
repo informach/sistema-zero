@@ -176,7 +176,7 @@ if (import.meta.main) {
   const args = process.argv.slice(2)
   const conferir = args.includes('--conferir')
   const caminhos = args.filter((a) => !a.startsWith('--'))
-  const alvos = caminhos.length ? caminhos : [join(PASTA_CURSOS, 'faisca')]
+  const alvos = caminhos.length ? caminhos : [join(PASTA_CURSOS, 'arquivados')]
   const mudaram = organizarManifestos(
     alvos.filter((a) => existsSync(a) && (statSync(a).isDirectory() || a.endsWith('.json'))),
     { conferir },

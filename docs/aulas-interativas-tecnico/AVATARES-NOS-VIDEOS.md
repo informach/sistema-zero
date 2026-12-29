@@ -12,6 +12,6 @@ Direção atual, 21/10/2026: a professora grava uma aula completa e contínua, c
 
 No adulto, usar o master integral. Exemplo: “Talvez você esteja pensando: ‘No meu jogo ainda não funcionou.’ Se aconteceu com você…”. No kids, apenas a frase citada passa para o personagem.
 
-As aparições precisam ajudar na compreensão, sem interromper encaixes ou impor uma cota. Um personagem por aula; ambos podem descobrir, perguntar e corrigir. A professora não se dirige a eles pelo nome no master. Zappy orienta na página e não integra esse áudio.
+As aparições precisam ajudar na compreensão, sem interromper encaixes ou impor uma cota. Um personagem por aula; ambos podem descobrir, perguntar e corrigir. A professora não se dirige a eles pelo nome no master. Zappy orienta na página e não integra esse áudio. A exceção são as aulas animadas em flat 2D, em que ele aparece e diz uma frase curta com a própria voz, pelo [contrato de storyboard](../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 Veja o [contrato de voz](DIRETRIZES-VOZ-ELEVENLABS.md). Arquivos locais preparados não comprovam que as vozes foram geradas, escutadas, montadas ou publicadas.

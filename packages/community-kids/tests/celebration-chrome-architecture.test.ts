@@ -14,11 +14,15 @@ describe('chrome global de comemoração', () => {
   })
 })
 
-describe('Molda and journey observation remain separate from curriculum payloads', () => {
-  test('the chrome passes the canonical view and product state without a rank-derived band promise', () => {
-    expect(layoutSource).toContain('journey=')
-    expect(layoutSource).toContain('ownsMolda=')
+describe('a festa segue as trilhas por faixa, sem a Jornada', () => {
+  // Trilhas por faixa (U1): saíram a vista da Jornada e o ganho de faixa do Molda pelo posto; a festa
+  // é da faixa nova, da trilha completa e do desafio, que vêm do servidor.
+  test('the chrome passes the band and track rewards, never the journey view nor a rank-derived promise', () => {
+    expect(layoutSource).not.toContain('journey=')
+    expect(layoutSource).not.toContain('ownsMolda=')
     expect(layoutSource).not.toContain('moldaLevelGain')
+    expect(layoutSource).toContain('bandCelebration=')
+    expect(layoutSource).toContain('trackRewards=')
     expect(layoutSource).toContain('key={session.id}')
   })
 })

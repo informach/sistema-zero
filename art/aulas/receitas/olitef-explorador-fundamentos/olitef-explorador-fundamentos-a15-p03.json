@@ -1,0 +1,635 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1664,
+      "y": 181,
+      "escala": 1.06,
+      "de": "São as mesmas",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-site-tesouro",
+      "id": "site-tesouro",
+      "x": 521,
+      "y": 199,
+      "escala": 1,
+      "de": "a loja dos títulos",
+      "ate": "A família vai esperar"
+    },
+    {
+      "arte": "clube-vila-calendar",
+      "id": "calendar",
+      "x": 806,
+      "y": 213,
+      "escala": 2.42,
+      "de": "A família vai esperar",
+      "ate": "Lá tem mais"
+    },
+    {
+      "arte": "clube-vila-data-fim",
+      "id": "data-fim",
+      "x": 733,
+      "y": 576,
+      "escala": 1,
+      "de": "A família vai esperar",
+      "ate": "Lá tem mais"
+    },
+    {
+      "arte": "clube-vila-site-tesouro",
+      "id": "vitrine-regras",
+      "x": 521,
+      "y": 199,
+      "escala": 1,
+      "de": "Lá tem mais",
+      "ate": "São as mesmas"
+    },
+    {
+      "arte": "clube-vila-contrato-0",
+      "id": "antigo-0",
+      "x": 424,
+      "y": 252,
+      "escala": 1,
+      "de": "São as mesmas",
+      "ate": "O primeiro é"
+    },
+    {
+      "arte": "clube-vila-contrato-1",
+      "id": "antigo-1",
+      "x": 790,
+      "y": 252,
+      "escala": 1,
+      "de": "São as mesmas",
+      "ate": "O primeiro é"
+    },
+    {
+      "arte": "clube-vila-contrato-2",
+      "id": "antigo-2",
+      "x": 1156,
+      "y": 252,
+      "escala": 1,
+      "de": "São as mesmas",
+      "ate": "O primeiro é"
+    },
+    {
+      "arte": "clube-vila-nome-publico-0",
+      "id": "nome-publico-0",
+      "x": 504,
+      "y": 212,
+      "escala": 1.29,
+      "de": "O primeiro é",
+      "ate": "O segundo é"
+    },
+    {
+      "arte": "clube-vila-nome-publico-1",
+      "id": "nome-publico-1",
+      "x": 504,
+      "y": 212,
+      "escala": 1.29,
+      "de": "O segundo é",
+      "ate": "O terceiro mistura"
+    },
+    {
+      "arte": "clube-vila-nome-publico-2",
+      "id": "nome-publico-2",
+      "x": 504,
+      "y": 212,
+      "escala": 1.29,
+      "de": "O terceiro mistura",
+      "ate": "A avó de Dedé"
+    },
+    {
+      "arte": "clube-vila-previla",
+      "id": "travado",
+      "x": 1118,
+      "y": 229,
+      "escala": 1.92,
+      "de": "O primeiro é",
+      "ate": "O segundo é"
+    },
+    {
+      "arte": "clube-vila-valor-fixo",
+      "id": "valor-fixo",
+      "x": 993,
+      "y": 545,
+      "escala": 1,
+      "de": "a taxa já",
+      "ate": "O segundo é"
+    },
+    {
+      "arte": "clube-vila-maestro-1",
+      "id": "maestro-1",
+      "x": 1028,
+      "y": 216,
+      "escala": 0.98,
+      "de": "O segundo é",
+      "ate": "O terceiro mistura"
+    },
+    {
+      "arte": "clube-vila-selic",
+      "id": "selic",
+      "x": 1066,
+      "y": 571,
+      "escala": 1,
+      "de": "acompanha a Selic",
+      "ate": "O terceiro mistura"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "cestavila",
+      "x": 1019,
+      "y": 206,
+      "escala": 0.95,
+      "de": "O terceiro mistura",
+      "ate": "A avó de Dedé"
+    },
+    {
+      "arte": "clube-vila-mais-taxas",
+      "id": "mais-taxas",
+      "x": 1162,
+      "y": 445,
+      "escala": 0.91,
+      "de": "e soma uma",
+      "ate": "A avó de Dedé"
+    },
+    {
+      "arte": "clube-vila-valor-fixo",
+      "id": "parte-fixa",
+      "x": 990,
+      "y": 561,
+      "escala": 1,
+      "de": "e soma uma",
+      "ate": "A avó de Dedé"
+    },
+    {
+      "arte": "clube-vila-nome-publico-0",
+      "id": "qual-0",
+      "x": 420,
+      "y": 255,
+      "escala": 1,
+      "de": "A avó de Dedé",
+      "ate": "Primeiro acompanhe"
+    },
+    {
+      "arte": "clube-vila-nome-publico-1",
+      "id": "qual-1",
+      "x": 788,
+      "y": 255,
+      "escala": 1,
+      "de": "A avó de Dedé",
+      "ate": "Primeiro acompanhe"
+    },
+    {
+      "arte": "clube-vila-nome-publico-2",
+      "id": "qual-2",
+      "x": 1156,
+      "y": 255,
+      "escala": 1,
+      "de": "A avó de Dedé",
+      "ate": "Primeiro acompanhe"
+    },
+    {
+      "arte": "clube-vila-cerca-prefixado",
+      "id": "cerca-prefixado",
+      "x": 400,
+      "y": 235,
+      "escala": 1,
+      "de": {
+        "fala": "O Prefixado O nome",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-mesada-0",
+      "id": "mesada-0",
+      "x": 575,
+      "y": 209,
+      "escala": 1,
+      "de": "Primeiro acompanhe",
+      "ate": "e depois no botão",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-mesada-1",
+      "id": "mesada-1",
+      "x": 575,
+      "y": 209,
+      "escala": 1,
+      "de": "e depois no botão",
+      "ate": {
+        "fala": "que diz Depois",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-mesada-2",
+      "id": "mesada-2",
+      "x": 575,
+      "y": 209,
+      "escala": 1,
+      "de": {
+        "fala": "que diz Depois",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "No jogo das setas",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-setas-cdb",
+      "id": "setas-cdb",
+      "x": 574,
+      "y": 143,
+      "escala": 1,
+      "de": {
+        "fala": "No jogo das setas",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-regras-publicas",
+      "id": "regras-publicas",
+      "x": 574,
+      "y": 131,
+      "escala": 1,
+      "de": "E no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-cerca-etapa",
+      "id": "abrir-anos",
+      "x": 751,
+      "y": 609,
+      "escala": 0.94,
+      "de": "toque em cinco anos",
+      "ate": "e depois no botão"
+    },
+    {
+      "arte": "clube-vila-cerca-etapa",
+      "id": "abrir-depois",
+      "x": 751,
+      "y": 524,
+      "escala": 0.94,
+      "de": {
+        "fala": "e depois no botão",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "que diz Depois",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "grupos-tres",
+      "x": 589,
+      "y": 154,
+      "escala": 0.99,
+      "de": {
+        "fala": "No jogo das setas",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e em quem"
+    },
+    {
+      "arte": "clube-vila-cerca-taxas",
+      "id": "cerca-taxas",
+      "x": 597,
+      "y": 443,
+      "escala": 1,
+      "de": "e em quem",
+      "ate": "E no último desafio"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "opcoes",
+      "x": 589,
+      "y": 143,
+      "escala": 0.99,
+      "de": "E no último desafio",
+      "ate": "e depois no nome"
+    },
+    {
+      "arte": "clube-vila-cerca-tres-lugares",
+      "id": "cerca-tres-lugares",
+      "x": 598,
+      "y": 433,
+      "escala": 1,
+      "de": "e depois no nome",
+      "ate": "Quando terminar cada"
+    },
+    {
+      "arte": "clube-vila-cerca-confirma",
+      "id": "cerca-confirma",
+      "x": 807,
+      "y": 749,
+      "escala": 1,
+      "de": "Quando terminar cada"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a loja dos títulos",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "nome-publico-0",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 951,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O primeiro é",
+      "ate": "O segundo é",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "nome-publico-1",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 951,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O segundo é",
+      "ate": "O terceiro mistura",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "nome-publico-2",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 951,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O terceiro mistura",
+      "ate": "A avó de Dedé",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mesada-0",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro acompanhe",
+      "ate": "e depois no botão",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mesada-1",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "e depois no botão",
+      "ate": {
+        "fala": "que diz Depois",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mesada-2",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "que diz Depois",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "No jogo das setas",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "setas-cdb",
+      "plano": "detalhe",
+      "zoom": 1.2,
+      "centroX": 960,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No jogo das setas",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E no último desafio",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "regras-publicas",
+      "plano": "detalhe",
+      "zoom": 1.14,
+      "centroX": 960,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E no último desafio",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "o nome de cada",
+      "pose": "apresentar",
+      "segundos": 1.84
+    },
+    {
+      "ator": "helena",
+      "em": "Qual dos três",
+      "pose": "escuta",
+      "segundos": 5.21,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Qual dos três",
+      "pose": "pensar",
+      "segundos": 5.09,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O Prefixado O nome",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.42,
+      "alvo": "qual-0"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O Prefixado O nome",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.02
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Há vários títulos na vitrine.",
+      "ilustracao": "vitrine-regras"
+    },
+    {
+      "acao": "Os desenhos retomam os bilhetes do time.",
+      "ilustracao": "antigo-0"
+    },
+    {
+      "acao": "A taxa do Prefixado é definida na compra.",
+      "ilustracao": "travado"
+    },
+    {
+      "acao": "O segundo título segue a Selic.",
+      "ilustracao": "maestro-1"
+    },
+    {
+      "acao": "O IPCA se combina com uma taxa fixa.",
+      "ilustracao": "parte-fixa"
+    },
+    {
+      "acao": "O primeiro título só recebe destaque na resposta.",
+      "ilustracao": "qual-0"
+    },
+    {
+      "acao": "A primeira coluna abre o período de cinco anos.",
+      "ilustracao": "mesada-0"
+    },
+    {
+      "acao": "Os cartões indicam quem recebeu o empréstimo.",
+      "ilustracao": "setas-cdb"
+    },
+    {
+      "acao": "Cada regra vai para o nome de um título.",
+      "ilustracao": "regras-publicas"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

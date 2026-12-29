@@ -1,0 +1,787 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1655,
+      "y": 182,
+      "escala": 1.06,
+      "de": "Dedé vai precisar",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-pig",
+      "id": "pig",
+      "x": 533,
+      "y": 317,
+      "escala": 2.33,
+      "de": "E esse depois",
+      "ate": "Ele guardou"
+    },
+    {
+      "arte": "clube-vila-bilhete-dia",
+      "id": "bilhete-dia",
+      "x": 881,
+      "y": 290,
+      "escala": 1,
+      "de": "E esse depois",
+      "ate": "Ele guardou"
+    },
+    {
+      "arte": "clube-vila-onibus",
+      "id": "onibus",
+      "x": 947,
+      "y": 327,
+      "escala": 1.22,
+      "de": "E esse depois",
+      "ate": "Ele guardou"
+    },
+    {
+      "arte": "clube-vila-caixa-livre",
+      "id": "caixa-livre",
+      "x": 482,
+      "y": 348,
+      "escala": 1,
+      "de": "Ele guardou",
+      "ate": "Lembra a água"
+    },
+    {
+      "arte": "clube-vila-caixa-fechada",
+      "id": "caixa-fechada",
+      "x": 1029,
+      "y": 348,
+      "escala": 1,
+      "de": "Ele guardou",
+      "ate": "Lembra a água"
+    },
+    {
+      "arte": "clube-vila-prazo-dia-0",
+      "id": "prazo-dia-0",
+      "x": 507,
+      "y": 151,
+      "escala": 1,
+      "de": "O passeio é",
+      "ate": "Então amanhã"
+    },
+    {
+      "arte": "clube-vila-prazo-dia-1",
+      "id": "prazo-dia-1",
+      "x": 507,
+      "y": 151,
+      "escala": 1,
+      "de": "Então amanhã",
+      "ate": "Quando dá para usar",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-caixa-agora",
+      "id": "caixa-agora",
+      "x": 532,
+      "y": 720,
+      "escala": 1,
+      "de": "A caixa A abre",
+      "ate": "Quando dá para usar"
+    },
+    {
+      "arte": "clube-vila-chave-dia",
+      "id": "chave-dia",
+      "x": 1080,
+      "y": 720,
+      "escala": 1,
+      "de": "só abre no dia",
+      "ate": "Quando dá para usar"
+    },
+    {
+      "arte": "clube-vila-cerca-caixa",
+      "id": "abre-ja",
+      "x": 458,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "A caixa A porque",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "As fichas da caixa"
+    },
+    {
+      "arte": "clube-vila-cerca-caixa",
+      "id": "a-espera",
+      "x": 1005,
+      "y": 329,
+      "escala": 1,
+      "de": "As fichas da caixa",
+      "ate": "Quando dá para usar"
+    },
+    {
+      "arte": "clube-vila-liquido",
+      "id": "liquido",
+      "x": 746,
+      "y": 173,
+      "escala": 1,
+      "de": "a gente diz",
+      "ate": "Por isso antes"
+    },
+    {
+      "arte": "clube-vila-pingo",
+      "id": "agua",
+      "x": 873,
+      "y": 310,
+      "escala": 2,
+      "de": "Lembra a água",
+      "ate": "A caixa A tem mais",
+      "mover": [
+        {
+          "em": "um líquido",
+          "x": 873,
+          "y": 563,
+          "duracao": 0.93,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-caixa-livre",
+      "id": "livre-de-novo",
+      "x": 482,
+      "y": 348,
+      "escala": 1,
+      "de": "A caixa A tem mais",
+      "ate": "E se o telhado"
+    },
+    {
+      "arte": "clube-vila-caixa-fechada",
+      "id": "trancada-de-novo",
+      "x": 1029,
+      "y": 348,
+      "escala": 1,
+      "de": "A caixa A tem mais",
+      "ate": "E se o telhado"
+    },
+    {
+      "arte": "clube-vila-cerca-caixa",
+      "id": "maior",
+      "x": 458,
+      "y": 329,
+      "escala": 1,
+      "de": "A caixa A tem mais",
+      "ate": "Por isso antes"
+    },
+    {
+      "arte": "clube-vila-prazo-dia-1",
+      "id": "dia-do-passeio",
+      "x": 507,
+      "y": 151,
+      "escala": 1,
+      "de": "Por isso antes",
+      "ate": "E se o telhado"
+    },
+    {
+      "arte": "clube-vila-telhado",
+      "id": "telhado",
+      "x": 694,
+      "y": 184,
+      "escala": 1.63,
+      "de": "E se o telhado",
+      "ate": "O dinheiro guardado"
+    },
+    {
+      "arte": "clube-vila-pingo",
+      "id": "gota-0",
+      "x": 1002,
+      "y": 394,
+      "escala": 1,
+      "de": {
+        "fala": "começa a pingar",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "começa a pingar",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "começa a pingar",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1002,
+          "y": 581,
+          "duracao": 0.61,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-pingo",
+      "id": "gota-1",
+      "x": 1002,
+      "y": 394,
+      "escala": 1,
+      "de": {
+        "fala": "começa a pingar",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "começa a pingar",
+        "offset": 1.3599999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "começa a pingar",
+            "offset": 0.72,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1002,
+          "y": 581,
+          "duracao": 0.61,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-pingo",
+      "id": "gota-2",
+      "x": 1002,
+      "y": 394,
+      "escala": 1,
+      "de": {
+        "fala": "começa a pingar",
+        "offset": 1.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "começa a pingar",
+        "offset": 2.08,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "começa a pingar",
+            "offset": 1.44,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1002,
+          "y": 581,
+          "duracao": 0.61,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-goteiravila",
+      "id": "goteiravila",
+      "x": 567,
+      "y": 341,
+      "escala": 1.23,
+      "de": "O dinheiro guardado",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-caixa-livre",
+      "id": "emergencia",
+      "x": 1009,
+      "y": 329,
+      "escala": 1,
+      "de": "O dinheiro guardado",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-imprevisto",
+      "id": "imprevisto",
+      "x": 529,
+      "y": 149,
+      "escala": 1,
+      "de": "se chama reserva",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-ref-cofre",
+      "id": "ref-cofre",
+      "x": 599,
+      "y": 146,
+      "escala": 1,
+      "de": "Primeiro a tela",
+      "ate": "Nas caixas do Dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-quadro-dia-0",
+      "id": "quadro-dia-0",
+      "x": 588,
+      "y": 197,
+      "escala": 1,
+      "de": "Nas caixas do Dedé",
+      "ate": "depois em Dia cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-quadro-dia-1",
+      "id": "quadro-dia-1",
+      "x": 588,
+      "y": 197,
+      "escala": 1,
+      "de": "depois em Dia cinco",
+      "ate": "Veja quando",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-quadro-dia-2",
+      "id": "quadro-dia-2",
+      "x": 588,
+      "y": 197,
+      "escala": 1,
+      "de": "Veja quando",
+      "ate": "Por fim toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-planos-casos",
+      "id": "planos-casos",
+      "x": 583,
+      "y": 155,
+      "escala": 1,
+      "de": "Por fim toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "juntas-0",
+      "x": 690,
+      "y": 325,
+      "escala": 0.58,
+      "de": "Primeiro a tela",
+      "ate": "Nas caixas do Dedé",
+      "mover": [],
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "juntas-1",
+      "x": 782,
+      "y": 325,
+      "escala": 0.58,
+      "de": "Primeiro a tela",
+      "ate": "Nas caixas do Dedé",
+      "mover": [],
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "juntas-2",
+      "x": 690,
+      "y": 401,
+      "escala": 0.58,
+      "de": "Primeiro a tela",
+      "ate": "Nas caixas do Dedé",
+      "mover": [],
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "juntas-3",
+      "x": 782,
+      "y": 401,
+      "escala": 0.58,
+      "de": "Primeiro a tela",
+      "ate": "Nas caixas do Dedé",
+      "mover": [
+        {
+          "em": {
+            "fala": "Elas passam",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1026,
+          "y": 325,
+          "duracao": 0.68,
+          "arco": 25
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "juntas-4",
+      "x": 741,
+      "y": 478,
+      "escala": 0.58,
+      "de": "Primeiro a tela",
+      "ate": "Nas caixas do Dedé",
+      "mover": [
+        {
+          "em": {
+            "fala": "Elas passam",
+            "offset": 0.19,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1118,
+          "y": 325,
+          "duracao": 0.68,
+          "arco": 25
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-saldo-guardou",
+      "id": "saldo-guardou",
+      "x": 731,
+      "y": 247,
+      "escala": 1,
+      "de": {
+        "fala": "Elas passam",
+        "offset": 0.84,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Nas caixas do Dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-cerca-botao",
+      "id": "cerca-botao",
+      "x": 779,
+      "y": 599,
+      "escala": 1,
+      "de": "Toque em Conferir",
+      "ate": "Nas caixas do Dedé"
+    },
+    {
+      "arte": "clube-vila-cerca-botao",
+      "id": "amanha",
+      "x": 790,
+      "y": 591,
+      "escala": 1,
+      "de": "toque em Amanhã",
+      "ate": "depois em Dia cinco"
+    },
+    {
+      "arte": "clube-vila-cerca-botao",
+      "id": "quinto",
+      "x": 790,
+      "y": 591,
+      "escala": 1,
+      "de": {
+        "fala": "depois em Dia cinco",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Veja quando"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "selecao",
+      "x": 592,
+      "y": 163,
+      "escala": 1,
+      "de": "Por fim toque",
+      "ate": "e no grupo"
+    },
+    {
+      "arte": "clube-vila-regiao-grupos",
+      "id": "regiao-grupos",
+      "x": 597,
+      "y": 440,
+      "escala": 1,
+      "de": "e no grupo"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "E esse depois",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "a-espera",
+      "plano": "detalhe",
+      "zoom": 1.3,
+      "centroX": 965,
+      "centroY": 484,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "As fichas da caixa",
+      "ate": "Quando dá para usar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "ref-cofre",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro a tela",
+      "ate": "Nas caixas do Dedé",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "quadro-dia-0",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Nas caixas do Dedé",
+      "ate": "depois em Dia cinco",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "quadro-dia-1",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "depois em Dia cinco",
+      "ate": "Veja quando",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "quadro-dia-2",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Veja quando",
+      "ate": "Por fim toque",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "planos-casos",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por fim toque",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "Oba amanhã",
+      "pose": "comemorar",
+      "segundos": 1.78
+    },
+    {
+      "ator": "helena",
+      "em": "A caixa A abre",
+      "pose": "apresentar",
+      "segundos": 2.15,
+      "alvo": "caixa-livre"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "A caixa B tem",
+      "pose": "apresentar",
+      "segundos": 2.04,
+      "alvo": "caixa-fechada"
+    },
+    {
+      "ator": "helena",
+      "em": "qual caixa ajuda",
+      "pose": "escuta",
+      "segundos": 4.22,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "qual caixa ajuda",
+      "pose": "pensar",
+      "segundos": 4.18,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "A caixa A porque",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.1
+    },
+    {
+      "ator": "helena",
+      "em": "Por isso antes",
+      "pose": "pensar",
+      "segundos": 2.2
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Esse gasto",
+      "pose": "e-agora",
+      "segundos": 1.24
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.3
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O passeio de Dedé acontece amanhã.",
+      "ilustracao": "onibus"
+    },
+    {
+      "acao": "O calendário avança do primeiro ao segundo dia.",
+      "ilustracao": "prazo-dia-1"
+    },
+    {
+      "acao": "A só fica destacada depois da espera.",
+      "ilustracao": "abre-ja"
+    },
+    {
+      "acao": "B guarda fichas mas ainda não abre.",
+      "ilustracao": "a-espera"
+    },
+    {
+      "acao": "A gota lembra a palavra liquidez.",
+      "ilustracao": "agua"
+    },
+    {
+      "acao": "A goteira chega sem avisar.",
+      "ilustracao": "gota-1"
+    },
+    {
+      "acao": "A reserva precisa estar ao alcance.",
+      "ilustracao": "emergencia"
+    },
+    {
+      "acao": "O novo depósito sai do total.",
+      "ilustracao": "ref-cofre"
+    },
+    {
+      "acao": "Amanhã é o primeiro botão da tabela.",
+      "ilustracao": "quadro-dia-0"
+    },
+    {
+      "acao": "A escolha começa pelo cartão e termina no grupo.",
+      "ilustracao": "planos-casos"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Oba, amanhã tem passeio!",
+      "tomada": "fala-dede-exp-fin-11",
+      "retiming": [
+        [0, 0],
+        [0.42, 0.7],
+        [0.87, 0.81],
+        [1.3, 1.27],
+        [1.5, 1.52],
+        [2.38, 2.49],
+        [2.71, 2.71]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "82362e9c5d435dfe8a727c21d8642b8fa5c9bdcf43d5b18c9f7305fe08e63e23",
+    "tempos": [
+      [7.92, 7.92],
+      [8.47, 8.72],
+      [8.54, 9.13],
+      [9.1, 9.38],
+      [9.9, 9.9],
+      [10.86, 10.88],
+      [11.38, 11.38]
+    ]
+  }
+}

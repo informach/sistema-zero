@@ -1,0 +1,120 @@
+{
+  "id": "obmep-2-fase-2",
+  "titulo": "OBMEP 2 · 2ª fase",
+  "band": "arquiteto",
+  "questoes": 6,
+  "minutos": 180,
+  "discursivo": true,
+  "items": [
+    {
+      "topic": "equacao",
+      "prompt": "Dois números reais não negativos x e y têm soma 12.\n\na) Encontre x e y quando x−y=6.\n\nb) Qual é o maior produto xy? Mostre um par que o atinge.\n\nc) Se a soma fosse S, com S>0, prove que o produto não poderia ultrapassar S²/4.",
+      "answer": "a) Somando as equações, 2x=18; x=9 e y=3.\n\nb) O máximo é 36, em x=y=6. Como (x−y)²≥0, 144−4xy≥0.\n\nc) De (x−y)²=(x+y)²−4xy≥0 segue xy≤S²/4. A igualdade ocorre em x=y=S/2, um par admissível.",
+      "kind": "justification",
+      "solution": "a) Somando as equações, 2x=18; x=9 e y=3.\n\nb) O máximo é 36, em x=y=6. Como (x−y)²≥0, 144−4xy≥0.\n\nc) De (x−y)²=(x+y)²−4xy≥0 segue xy≤S²/4. A igualdade ocorre em x=y=S/2, um par admissível.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-2-fase-2.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "pitagoras",
+      "prompt": "Um retângulo tem lados 6 cm e 8 cm. Uma segunda figura é um retângulo com lados 12 cm e 8 cm.\n\na) Calcule a diagonal do primeiro.\n\nb) Calcule a área e a diagonal do segundo.\n\nc) O segundo retângulo é semelhante ao primeiro? Justifique usando razões de lados correspondentes e explique por que dobrar apenas um lado não dobra necessariamente a diagonal.",
+      "answer": "a) Pela relação de Pitágoras, a diagonal é 10 cm.\n\nb) Área 96 cm²; diagonal √208=4√13 cm.\n\nc) Não: as razões dos lados são 2 e 1. A diagonal depende da soma dos quadrados dos dois lados, e só um deles dobrou.",
+      "kind": "justification",
+      "solution": "a) Pela relação de Pitágoras, a diagonal é 10 cm.\n\nb) Área 96 cm²; diagonal √208=4√13 cm.\n\nc) Não: as razões dos lados são 2 e 1. A diagonal depende da soma dos quadrados dos dois lados, e só um deles dobrou.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-2-fase-2.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "semelhanca",
+      "prompt": "Um triângulo tem base 12 cm e altura perpendicular 8 cm. Um segmento paralelo à base une os pontos médios dos outros dois lados.\n\na) Calcule a área do triângulo inteiro.\n\nb) Calcule a área do triângulo menor e a da região entre o segmento e a base.\n\nc) Se o triângulo menor tivesse razão linear t em relação ao inteiro, com 0<t<1, qual seria sua razão de áreas? Explique a relação entre base e altura.",
+      "answer": "a) 12×8/2=48 cm².\n\nb) A razão linear é 1/2; a área menor é 12 cm² e a região restante tem 36 cm².\n\nc) A razão é t²: base e altura perpendicular são ambas multiplicadas por t; a expressão base×altura/2 ganha o fator t².",
+      "kind": "justification",
+      "solution": "a) 12×8/2=48 cm².\n\nb) A razão linear é 1/2; a área menor é 12 cm² e a região restante tem 36 cm².\n\nc) A razão é t²: base e altura perpendicular são ambas multiplicadas por t; a expressão base×altura/2 ganha o fator t².",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-2-fase-2.3",
+      "number": 3,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "caminhos",
+      "prompt": "Numa malha, parta de (0,0) até (3,2), usando somente passos unitários para a direita ou para cima.\n\na) Quantos caminhos há ao todo?\n\nb) Quantos passam por (1,1)? Explique como juntar as partes do caminho.\n\nc) Quantos evitam (1,1)? Justifique por que sua subtração não perde nem repete caminhos.",
+      "answer": "a) São C(5,2)=10: escolher as duas posições dos passos para cima.\n\nb) Há 2 maneiras de chegar a (1,1) e 3 de ir dali a (3,2). São 6 caminhos.\n\nc) São 10−6=4. Todo caminho ou passa pelo ponto ou o evita; as duas classes são disjuntas e esgotam os caminhos.",
+      "kind": "justification",
+      "solution": "a) São C(5,2)=10: escolher as duas posições dos passos para cima.\n\nb) Há 2 maneiras de chegar a (1,1) e 3 de ir dali a (3,2). São 6 caminhos.\n\nc) São 10−6=4. Todo caminho ou passa pelo ponto ou o evita; as duas classes são disjuntas e esgotam os caminhos.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-2-fase-2.4",
+      "number": 4,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem duas peças vermelhas e três azuis. Cada peça tem a mesma chance em cada retirada. Retiram-se duas sem reposição.\n\na) Qual é a chance de a primeira ser vermelha?\n\nb) Qual é a chance de as duas serem vermelhas?\n\nc) Qual é a chance de sair uma de cada cor, em qualquer ordem? Mostre os dois casos disjuntos.",
+      "answer": "a) 2/5.\n\nb) (2/5)×(1/4)=1/10.\n\nc) VA tem chance (2/5)×(3/4)=3/10; AV tem (3/5)×(2/4)=3/10. A soma é 3/5.",
+      "kind": "justification",
+      "solution": "a) 2/5.\n\nb) (2/5)×(1/4)=1/10.\n\nc) VA tem chance (2/5)×(3/4)=3/10; AV tem (3/5)×(2/4)=3/10. A soma é 3/5.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-2-fase-2.5",
+      "number": 5,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "invariante",
+      "prompt": "Há duas caixas com 4 e 10 peças. Uma jogada transfere uma peça de uma caixa não vazia para a outra. Caixas vazias são permitidas.\n\na) Mostre como obter 7 peças em cada caixa.\n\nb) É possível obter 8 em cada uma? Apresente uma razão que valha para qualquer quantidade de jogadas.\n\nc) Descreva todos os pares de quantidades alcançáveis e prove que cada par descrito pode ser obtido.",
+      "answer": "a) Transfira três peças da segunda para a primeira.\n\nb) Não: toda jogada conserva a soma 14, mas 8+8=16.\n\nc) São (k,14−k), para inteiros 0≤k≤14. Para k≥4, transfira k−4 da segunda para a primeira; para k<4, transfira 4−k no sentido contrário. Há peças suficientes em cada caso.",
+      "kind": "justification",
+      "solution": "a) Transfira três peças da segunda para a primeira.\n\nb) Não: toda jogada conserva a soma 14, mas 8+8=16.\n\nc) São (k,14−k), para inteiros 0≤k≤14. Para k≥4, transfira k−4 da segunda para a primeira; para k<4, transfira 4−k no sentido contrário. Há peças suficientes em cada caso.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-2-fase-2.6",
+      "number": 6,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 20
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos."
+}

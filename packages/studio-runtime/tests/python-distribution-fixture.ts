@@ -47,6 +47,7 @@ export async function pythonDistributionFixture(
     spriteProbes?: boolean
     spriteFrames?: boolean
     capabilities?: readonly StudioProjectCapability[]
+    extraFiles?: ReadonlyMap<string, Uint8Array<ArrayBuffer>>
   } = {},
 ) {
   const contents = new Map<string, Uint8Array<ArrayBuffer>>()
@@ -73,6 +74,10 @@ export async function pythonDistributionFixture(
   // Synthetic storage-contract fixture, never native launcher qualification.
   if (options.standalone)
     contents.set('standalone.mjs', new TextEncoder().encode('fixture:standalone:host-audio-v1'))
+  for (const [path, bytes] of options.extraFiles ?? []) {
+    if (contents.has(path)) throw new Error('Duplicate synthetic SDK file')
+    contents.set(path, bytes)
+  }
   const httpRepresentations: { path: string; encoding: 'gzip'; artifactPath: string }[] = []
   if (options.compressed) {
     const bytes = new Uint8Array(gzipSync(contents.get('frame.mjs')!))

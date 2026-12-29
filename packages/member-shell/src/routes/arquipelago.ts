@@ -18,6 +18,7 @@ import {
 import { NextResponse } from 'next/server'
 import { getEnv } from '../lib/env'
 import type { ProfilesClient } from '../server/clients'
+import type { FamilyLearnerList } from '../server/family-learner-list'
 import { clientForwardHeaders, type GatewayModule, type GatewayResponse } from '../server/gateway'
 import { readJsonBodyWithLimit } from '../server/read-json-body'
 import {
@@ -82,6 +83,24 @@ function nomeDoPerfil(perfil: { name?: unknown }): string {
   return nome || 'Criança'
 }
 
+/** O PUT das permissões pode trazer de volta a lista `porCrianca` lida (até 20 crianças). */
+const CORPO_DAS_PERMISSOES = 8 * 1024
+
+/** `?porCrianca=1` do pedido do app segue ao serviço do jogo; nada mais da URL. */
+function porCriancaDoPedido(req?: Request): { query?: Record<string, string> } {
+  if (!req) return {}
+  return new URL(req.url).searchParams.get('porCrianca') === '1'
+    ? { query: { porCrianca: '1' } }
+    : {}
+}
+
+/** Tira o `porCrianca` de um corpo de objeto (o serviço o ignora); o resto segue como veio. */
+function semPorCrianca(corpo: unknown): unknown {
+  if (corpo === null || typeof corpo !== 'object' || Array.isArray(corpo)) return corpo
+  const { porCrianca: _ignorado, ...resto } = corpo as Record<string, unknown>
+  return resto
+}
+
 const invalido = () =>
   NextResponse.json(
     { error: { code: 'VALIDATION_ERROR', message: 'Requisição inválida' } },
@@ -109,6 +128,11 @@ const privado = (resposta: NextResponse) => {
 export function createArquipelagoRoutes(deps: {
   gateway: GatewayModule
   profiles: Pick<ProfilesClient, 'list' | 'siblings'>
+  /**
+   * As crianças da família nos dois formatos (`createFamilyLearnerList`). Sem ela, a lista antiga
+   * da conta, que não traz a criança convertida para a guarda nova (07/12/2026).
+   */
+  learners?: FamilyLearnerList
 }) {
   const { gateway } = deps
   const chamar = (
@@ -156,8 +180,13 @@ export function createArquipelagoRoutes(deps: {
   const perfisProntos = async (): Promise<
     { ok: true; perfis: { id: string; name?: unknown }[] } | { ok: false; resposta: NextResponse }
   > => {
-    const lista = await deps.profiles.list()
-    if (lista.status !== 200 || !Array.isArray(lista.body?.profiles)) {
+    const lista = deps.learners ? await deps.learners() : await deps.profiles.list()
+    if (
+      lista.status !== 200 ||
+      !lista.body ||
+      !('profiles' in lista.body) ||
+      !Array.isArray(lista.body.profiles)
+    ) {
       return {
         ok: false,
         resposta: repasse({ ...lista, body: lista.status === 200 ? null : lista.body }),
@@ -603,10 +632,23 @@ export function createArquipelagoRoutes(deps: {
         return id ? chamar(`/amigos/${id}/casa`, 'GET') : invalido()
       },
     },
-    /** As permissões de visita da família. */
+    /**
+     * As permissões de visita da família e, desde 16/12/2026 (Mesa da família, lote 3), de cada
+     * criança: `?porCrianca=1` segue ao serviço (a resposta traz `porCrianca`; sem ele, só os três
+     * campos que as telas de antes leem com o esquema estrito) e o `perfilId` do corpo grava só
+     * aquela criança (o serviço confere que ela é da família). O `porCrianca` devolvido no corpo
+     * sai aqui: o serviço o ignora e o gateway aceita só 1 KB.
+     */
     arquipelagoPermissoesDaFamilia: {
-      GET: () => chamar('/familia/permissoes', 'GET'),
-      PUT: comCorpo('/familia/permissoes', 'PUT', CORPO_PEQUENO),
+      GET: (req?: Request) =>
+        chamar('/familia/permissoes', 'GET', undefined, porCriancaDoPedido(req)),
+      PUT: async (req: Request) => {
+        const lido = await corpoJson(req, CORPO_DAS_PERMISSOES)
+        if (!lido.ok) return invalido()
+        const corpo = semPorCrianca(lido.corpo)
+        if (JSON.stringify(corpo).length > CORPO_PEQUENO) return invalido()
+        return chamar('/familia/permissoes', 'PUT', corpo, porCriancaDoPedido(req))
+      },
     },
     arquipelagoCliente: {
       async GET(_req: Request, ctx: { params: Promise<{ arquivo: string }> }) {

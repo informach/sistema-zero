@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a11",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a11",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a11",
+          "personagem": "Dedé",
+          "falaPrincipal": "Está no aplicativo do banco, então quem paga é o banco.",
+          "falaPersonagem": "Está no aplicativo do banco, então quem paga é o banco.",
+          "ancoraAntes": "O Dedé apontou para a aplicação.",
+          "ancoraDepois": "Essa é a ideia da aula: seguir o dinheiro até quem deve.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

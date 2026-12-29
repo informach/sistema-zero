@@ -1,6 +1,6 @@
 import { inArray, sql } from 'drizzle-orm'
 import type { Database } from './db'
-import { messages, outbox } from './schema'
+import { messages, outbox, whatsappInstances } from './schema'
 
 export interface MetricsSnapshot {
   /** Eventos de domínio ainda não publicados (lag do outbox). */
@@ -25,6 +25,19 @@ export interface MetricsSnapshot {
 /** Contadores leves para monitoramento (lag/backlog). Exposto em GET /metrics. */
 export class DrizzleMetricsRepository {
   constructor(private readonly db: Database) {}
+
+  // Estado local informado pelos webhooks. Não garante entrega ou capacidade imediata.
+  async getWhatsAppInstances() {
+    const [row] = await this.db
+      .select({
+        registered: sql<number>`count(*)::int`,
+        enabled: sql<number>`(count(*) filter (where ${whatsappInstances.enabled}))::int`,
+        connected: sql<number>`(count(*) filter (where ${whatsappInstances.enabled} and ${whatsappInstances.status} = 'CONNECTED'))::int`,
+      })
+      .from(whatsappInstances)
+    if (!row) throw new Error('Contagem de instâncias indisponível')
+    return row
+  }
 
   async getMetrics(): Promise<MetricsSnapshot> {
     // 1 query por tabela com `count(*) FILTER`; os WHERE preservam os índices.

@@ -6,7 +6,7 @@ const valor = (regra: Regra | undefined, chave: string) =>
   regra?.headers.find((header) => header.key === chave)?.value
 
 test('jogo isola a sua página e ninguém a embute; o Pro vem num quadro da própria origem', async () => {
-  for (const path of ['../next.config', '../../community/next.config']) {
+  for (const path of ['../next.config', '../../familia/next.config']) {
     const config = (await import(path)).default
     const rules: Regra[] = await config.headers()
     const game = rules.find((rule) => rule.source === '/arquipelago/:path*')
@@ -33,7 +33,7 @@ test('jogo isola a sua página e ninguém a embute; o Pro vem num quadro da pró
 })
 
 test('a regra do jogo é a dele (A27): o que o jogo e o Pro precisam, sem os vídeos das aulas', async () => {
-  for (const path of ['../next.config', '../../community/next.config']) {
+  for (const path of ['../next.config', '../../familia/next.config']) {
     const config = (await import(path)).default
     const rules: Regra[] = await config.headers()
     const game = valor(

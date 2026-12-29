@@ -1,0 +1,654 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-sala",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 190,
+      "y": 126,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1730,
+      "y": 267,
+      "escala": 0.96,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      }
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1030,
+      "y": 240,
+      "escala": 0.98,
+      "de": "Até dá para formar",
+      "ate": "como esses dois carrinhos"
+    },
+    {
+      "id": "zappy",
+      "x": 1488,
+      "y": 276,
+      "escala": 0.88,
+      "de": "Olhe só",
+      "ate": "como esses dois carrinhos"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E eu fiquei sem par!",
+      "tomada": "fala-zappy-matematica-3"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "azul",
+      "arte": "faisca-mat-garagem-azul",
+      "x": 405,
+      "y": 168,
+      "escala": 1,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "amarela",
+      "arte": "faisca-mat-garagem-amarela",
+      "x": 1095,
+      "y": 168,
+      "escala": 1,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "foco-2",
+      "arte": "faisca-mat-foco",
+      "x": 472,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "São esses dois",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": "Será que dá pra deixar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "foco-3",
+      "arte": "faisca-mat-foco",
+      "x": 472,
+      "y": 736,
+      "escala": 1,
+      "de": {
+        "fala": "São esses dois",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": "Será que dá pra deixar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "carro-verde",
+      "arte": "faisca-mat-carro-verde",
+      "x": 495,
+      "y": 299,
+      "escala": 1,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "um daqui",
+            "offset": 0.04,
+            "vez": 1
+          },
+          "x": 495,
+          "y": 299,
+          "duracao": 0.53,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "id": "carro-roxo",
+      "arte": "faisca-mat-carro-roxo",
+      "x": 495,
+      "y": 447,
+      "escala": 1,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "mais um da azul",
+            "offset": 0.04,
+            "vez": 1
+          },
+          "x": 495,
+          "y": 447,
+          "duracao": 0.53,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "id": "carro-laranja",
+      "arte": "faisca-mat-carro-laranja",
+      "x": 495,
+      "y": 595,
+      "escala": 1,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "carro-vermelho",
+      "arte": "faisca-mat-carro-vermelho",
+      "x": 495,
+      "y": 743,
+      "escala": 1,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
+      "id": "carro-rosa",
+      "arte": "faisca-mat-carro-rosa",
+      "x": 1185,
+      "y": 299,
+      "escala": 1,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "outro de lá",
+            "offset": 0.04,
+            "vez": 1
+          },
+          "x": 1185,
+          "y": 299,
+          "duracao": 0.53,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "id": "carro-turquesa",
+      "arte": "faisca-mat-carro-turquesa",
+      "x": 1185,
+      "y": 447,
+      "escala": 1,
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "com um da amarela",
+            "offset": 0.04,
+            "vez": 1
+          },
+          "x": 1185,
+          "y": 447,
+          "duracao": 0.53,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "id": "linha-0",
+      "arte": "faisca-mat-par",
+      "x": 727,
+      "y": 341,
+      "escala": 1,
+      "de": "pronto um par",
+      "entrada": "crescer"
+    },
+    {
+      "id": "linha-1",
+      "arte": "faisca-mat-par",
+      "x": 727,
+      "y": 489,
+      "escala": 1,
+      "de": "temos dois pares",
+      "entrada": "crescer"
+    },
+    {
+      "id": "dupla",
+      "arte": "faisca-mat-dupla",
+      "x": 625,
+      "y": 643,
+      "escala": 1,
+      "de": {
+        "fala": "formaram um par",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "ate": "como esses dois carrinhos",
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.31,
+      "pose": "aceno",
+      "segundos": 1.48
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Uma azul",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.52
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Qual garagem tem",
+        "offset": 0.36,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Já usamos todos",
+        "offset": 0.27,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.77
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Até dá para formar",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "pose": "aceno",
+      "segundos": 1.7
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "o Dedé e a Debinha",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "pose": "aceno",
+      "segundos": 1.26
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "como esses dois carrinhos",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "segundos": 1.35,
+      "alvo": "carro-laranja"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "zoom": 2.16,
+      "centroX": 960,
+      "centroY": 307,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 770,
+          "dy": -52
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "Ele guardou os",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Vamos descobrir fazendo",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carro-verde",
+      "de": {
+        "fala": "Vamos descobrir fazendo",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "um daqui",
+      "zoom": 1.3,
+      "centroX": 960,
+      "centroY": 534,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carro-verde",
+      "de": "um daqui",
+      "ate": "e agora aponte",
+      "zoom": 1.36,
+      "centroX": 960,
+      "centroY": 544,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "azul",
+      "de": "e agora aponte",
+      "ate": {
+        "fala": "São esses dois",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "zoom": 1.32,
+      "centroX": 960,
+      "centroY": 543,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "carro-laranja",
+      "de": {
+        "fala": "São esses dois",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": "Já usamos todos",
+      "zoom": 1.42,
+      "centroX": 939,
+      "centroY": 605,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "Já usamos todos",
+      "ate": "Até dá para formar",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": "Até dá para formar",
+      "ate": {
+        "fala": "E eu fiquei",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "zoom": 1.24,
+      "centroX": 975,
+      "centroY": 544,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "carro-verde",
+            "carro-roxo",
+            "carro-laranja",
+            "carro-vermelho",
+            "carro-rosa",
+            "carro-turquesa",
+            "azul",
+            "amarela",
+            "linha-0",
+            "linha-1",
+            "foco-2",
+            "foco-3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -1220,
+          "dy": -58
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "zappy",
+      "de": {
+        "fala": "E eu fiquei",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": "como esses dois carrinhos",
+      "zoom": 1.29,
+      "centroX": 1045,
+      "centroY": 505,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "carro-verde",
+            "carro-roxo",
+            "carro-laranja",
+            "carro-vermelho",
+            "carro-rosa",
+            "carro-turquesa",
+            "azul",
+            "amarela",
+            "linha-0",
+            "linha-1",
+            "foco-2",
+            "foco-3"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -1220,
+          "dy": -58
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "como esses dois carrinhos",
+      "ate": "Será que dá pra deixar",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "azul",
+      "de": "Será que dá pra deixar",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 545,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Ele guardou os",
+          "offset": 0.3,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.37
+      },
+      {
+        "em": "um daqui",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": "outro de lá",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": "pronto um par",
+        "efeito": "sinal",
+        "volume": 0.29
+      },
+      {
+        "em": "mais um da azul",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": "com um da amarela",
+        "efeito": "clique",
+        "volume": 0.27
+      },
+      {
+        "em": "temos dois pares",
+        "efeito": "sinal",
+        "volume": 0.29
+      },
+      {
+        "em": {
+          "fala": "São esses dois",
+          "offset": 0.39,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.28
+      },
+      {
+        "em": {
+          "fala": "formaram um par",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.32
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Um carrinho de cada garagem em cada par",
+      "ilustracao": "linha-1"
+    },
+    {
+      "acao": "Dois carros da azul sem par",
+      "ilustracao": "carro-laranja"
+    },
+    {
+      "acao": "Dedé e Debinha formam um par",
+      "ilustracao": "dupla"
+    }
+  ]
+}

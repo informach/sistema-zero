@@ -142,7 +142,11 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
         let processed = 0
         for (const item of items) {
           const d = asRecord(item)
-          const keyId = str(asRecord(d.key).id) ?? str(d.keyId)
+          const key = asRecord(d.key)
+          // A Evolution também avisa quando o aparelho lê mensagens recebidas.
+          // Só os envios da instância podem ter um comprovante nosso.
+          if ((key.fromMe ?? d.fromMe) === false) continue
+          const keyId = str(key.id) ?? str(d.keyId)
           const status = d.status ?? asRecord(d.update).status
           if (!keyId) continue
           await deps.applyStatus.execute({

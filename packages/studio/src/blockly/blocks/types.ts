@@ -22,8 +22,6 @@ export type StatementContext =
   | 'derived-constructor-body'
   | 'derived-method-body'
   | 'class-member'
-  /** Recognized placement metadata does not install or expose an extension. */
-  | 'multiplayer-rule'
   | 'draw-world'
   | 'draw-hud'
   | 'map-draw'
@@ -42,6 +40,12 @@ export type StatementContext =
    * IR é o `eventBody` de `ir/lifecycle.ts`, que sempre tratou esses corpos como evento.
    */
   | 'game-event-body'
+  /**
+   * Corpo de "Regra da ação" do Multiplayer: só efeitos de regra do servidor cabem aqui, e o
+   * conteúdo não vira código local (vai para `mp.rules.action`). Não entra nos contextos
+   * comuns de corpo, para nenhum comando local encaixar numa regra.
+   */
+  | 'multiplayer-rule'
 
 export interface BlockPlacement {
   root: readonly BehaviorArea[]
@@ -146,7 +150,10 @@ interface BlockDefinitionBase {
   eventObject?: EventObjectCapability
 }
 
-export type ProjectAreaBlockType = ProjectAreaFrame
+/** Moldura de área trazida por uma extensão (`sz_frame_<prefixo>_<área>`). */
+export type ExtensionAreaFrameType = `sz_frame_${string}_${string}`
+
+export type ProjectAreaBlockType = ProjectAreaFrame | ExtensionAreaFrameType
 
 type ContentStatementCheck = 'HTMLNode' | 'CSSEntry' | 'CSSDecl' | 'KeyframeStep'
 
@@ -156,6 +163,18 @@ export type BlockDefinition = BlockDefinitionBase &
         type: ProjectAreaBlockType
         previousStatement?: never
         nextStatement?: never
+        output?: never
+        placement?: never
+        migration?: never
+      }
+    | {
+        /**
+         * Chapéu de extensão (`HatExtensionAreaSet`, os "Quando…" da Cena Viva): uma raiz como as
+         * áreas, mas com os comandos encaixados EMBAIXO e sem nada em cima.
+         */
+        type: ExtensionAreaFrameType
+        previousStatement?: never
+        nextStatement: string | string[]
         output?: never
         placement?: never
         migration?: never

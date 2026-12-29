@@ -83,6 +83,9 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
     counted: false,
     mutate: async () => {},
     wrongDecision: false,
+    /** MP-26: a resposta da regra comum (`playable` como antes; `dormant` = guardado). */
+    hosted: 'playable' as 'playable' | 'dormant',
+    hostedAsked: [] as unknown[],
   }
   const route = createStudioPublicRuntimeRoute({
     hub: {
@@ -92,6 +95,50 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
       },
     },
     members: {
+      async authorizeHostedPlay(request) {
+        state.hostedAsked.push(request)
+        const binding = {
+          playId: request.playId,
+          audience: request.audience,
+          revision: request.revision,
+          authorId: crypto.randomUUID(),
+          accountId: crypto.randomUUID(),
+          ownership: 'verified' as const,
+        }
+        const execution = {
+          mode: 'individual' as const,
+          state: state.hosted === 'dormant' ? ('dormant' as const) : ('covered' as const),
+          rule: 'enforced' as const,
+          rightsEnd: null,
+          singlePlayerEnd: null,
+          recheckAt: new Date(Date.now() + 15_000).toISOString(),
+          policyVersion: 7 as const,
+          rightsEpoch: 0,
+        }
+        return {
+          status: 200,
+          body:
+            state.hosted === 'dormant'
+              ? {
+                  version: 1,
+                  allowed: false,
+                  displayState: 'dormant',
+                  binding,
+                  execution,
+                  artifactAccess: null,
+                }
+              : {
+                  version: 1,
+                  allowed: true,
+                  displayState: 'playable',
+                  binding,
+                  execution,
+                  artifactAccess: request.revision
+                    ? { revision: request.revision, expiresAt: Date.now() + 20_000 }
+                    : null,
+                },
+        }
+      },
       async authorizePublicRuntime(candidate) {
         state.authorizations++
         const decision = await runtime.execute(candidate)
@@ -136,6 +183,27 @@ for (const kind of ['classic', 'pro'] as const)
     expect(f.state.authorizations).toBe(1)
     expect(f.state.counted).toBe(false)
   })
+
+test('MP-26: jogo guardado não recebe o ambiente que executa', async () => {
+  const f = await setup()
+  f.state.hosted = 'dormant'
+  const response = await f.call()
+  expect(response.status).toBe(403)
+  const body = (await response.json()) as { error: { code: string; message: string } }
+  expect(body.error.code).toBe('STUDIO_PLAY_DORMANT')
+  expect(body.error.message).toContain('guardado')
+  // A regra vem antes do Members do ambiente: nenhuma autorização de execução sai.
+  expect(f.state.authorizations).toBe(0)
+  expect(f.state.hostedAsked).toEqual([
+    {
+      version: 1,
+      playId: f.publication.playId,
+      audience: 'kids',
+      revision: f.publication.activeRevision,
+      surface: 'python-runtime',
+    },
+  ])
+})
 
 test('public BFF rejects forged authority, malformed/encoded/oversized bodies before reading publication', async () => {
   const f = await setup()

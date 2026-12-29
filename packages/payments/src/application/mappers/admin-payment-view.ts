@@ -1,5 +1,11 @@
+import type {
+  CourseCreditClaim,
+  CourseCreditRefundAcknowledgment,
+} from '../../domain/payment/course-credit-claim'
+import { partialRefundSettledCents } from '../../domain/payment/partial-refund'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import type { PeriodConfirmationAudit } from '../../domain/payment/period-confirmation'
+import type { RefundOperation } from '../../domain/payment/refund-operation'
 import { type PaymentView, toPaymentView } from './payment-view'
 
 /**
@@ -25,6 +31,28 @@ export interface AdminPaymentView extends PaymentView {
   /** Estorno (guardado em `metadata` — sem migração de schema). */
   refundedAt: string | null
   providerRefundId: string | null
+  refundOperation: RefundOperation | null
+  /** Soma das devoluções PARCIAIS liquidadas (prova do provedor), em centavos; "0" sem nenhuma. */
+  partialRefundedAmountInCents: string
+  planChangeCredit: {
+    changeId: string
+    targetSubscriptionId: string
+    amountInCents: string
+    state: 'RESERVED' | 'EXECUTING' | 'UNKNOWN' | 'APPLIED' | 'RELEASED'
+  } | null
+  /**
+   * Crédito deste curso avulso num pedido da família (proposta Família). APPLIED = já abateu a
+   * assinatura: o estorno pede a conferência do pedido ligado (`refundAcknowledgment` depois).
+   */
+  courseCredit: {
+    id: string
+    orderId: string
+    familyId: string
+    buyerAccountId: string
+    amountInCents: string
+    state: CourseCreditClaim['state']
+    refundAcknowledgment: CourseCreditRefundAcknowledgment | null
+  } | null
 }
 
 export function toAdminPaymentView(payment: PaymentAggregate): AdminPaymentView {
@@ -53,5 +81,31 @@ export function toAdminPaymentView(payment: PaymentAggregate): AdminPaymentView 
       : null,
     refundedAt: typeof meta.refundedAt === 'string' ? meta.refundedAt : null,
     providerRefundId: typeof meta.providerRefundId === 'string' ? meta.providerRefundId : null,
+    refundOperation: payment.refundOperation,
+    partialRefundedAmountInCents: partialRefundSettledCents(payment.partialRefunds).toString(),
+    planChangeCredit: payment.planChangeCredit
+      ? {
+          changeId: payment.planChangeCredit.changeId,
+          targetSubscriptionId: payment.planChangeCredit.targetSubscriptionId,
+          amountInCents: payment.planChangeCredit.amountInCents,
+          state: payment.planChangeCredit.state,
+        }
+      : null,
+    courseCredit: courseCreditView(payment),
+  }
+}
+
+function courseCreditView(payment: PaymentAggregate): AdminPaymentView['courseCredit'] {
+  const claim = payment.courseCredit
+  if (!claim) return null
+  const acknowledgment = payment.courseCreditRefundAcknowledgment
+  return {
+    id: claim.id,
+    orderId: claim.orderId,
+    familyId: claim.familyId,
+    buyerAccountId: claim.buyerAccountId,
+    amountInCents: claim.amountInCents,
+    state: claim.state,
+    refundAcknowledgment: acknowledgment?.claimId === claim.id ? acknowledgment : null,
   }
 }

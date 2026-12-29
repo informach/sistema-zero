@@ -90,8 +90,8 @@ describe('copy do curso da Vivianne', () => {
     expect(semPrazo).not.toMatch(/\d+ meses|1 ano/)
     expect(venda.oferta.garantia).toContain('7 dias de garantia')
     expect(comPreco(cursoAutismoVenda(null), 'R$ 67').oferta.garantia).toBeNull()
-    // A assinatura Kids inclui os cursos para pais.
-    expect(venda.duvidas.itens.at(-1)?.resposta).toContain('inclui os cursos para pais')
+    // Quem já assina consegue entrar sem comprar de novo.
+    expect(venda.duvidas.itens.at(-1)?.resposta).toContain('abra o curso em Aprender')
   })
 
   test('o modo presente não fala de preço', () => {
@@ -121,7 +121,7 @@ describe('copy do curso da Vivianne', () => {
 })
 
 describe('funil do curso da Vivianne', () => {
-  test('registrado com a página pública, prazo em meses do catálogo, Termo próprio e apelido', () => {
+  test('registrado com a página pública, acesso avulso por 6 meses, Termo próprio e apelido', () => {
     expect(getFunnelByKey('kids/como-ajudar-seu-filho-autista-nas-frustracoes')).toBe(
       AUTISMO_FRUSTRACOES,
     )
@@ -130,9 +130,8 @@ describe('funil do curso da Vivianne', () => {
     expect(AUTISMO_FRUSTRACOES.offerContract).toMatchObject({
       pricingMode: 'one_time',
       accessMode: 'fixed',
-      accessDurationValue: null,
+      accessDurationValue: 6,
       accessDurationUnit: 'months',
-      anyDuration: true,
     })
     expect(AUTISMO_FRUSTRACOES.lifetimeAccess).toBe(false)
     expect(funnelsByApelido('frustracoes')).toEqual([AUTISMO_FRUSTRACOES])
@@ -142,14 +141,14 @@ describe('funil do curso da Vivianne', () => {
     expect(funnelForGiftCourse(CURSO_PAIS_AUTISMO_SLUG, 'adult')).toBeNull()
   })
 
-  test('o Termo é do curso, diz 6 meses e que não substitui o acompanhamento', () => {
+  test('o Termo é do curso, diz acesso por 6 meses e que não substitui o acompanhamento', () => {
     const termo = JSON.stringify(AUTISMO_FRUSTRACOES.legal.termos)
     expect(AUTISMO_FRUSTRACOES.legal.termos.titulo).toContain('Como ajudar seu filho autista')
-    expect(termo).toContain('6 (seis) meses')
+    expect(termo).toContain('6 meses na compra avulsa')
     expect(termo).not.toContain('1 (um) ano')
     expect(termo).toContain('não substitui o acompanhamento da criança')
     expect(termo).not.toMatch(/vitalíc|sem prazo|\bguia\b|vilão/i)
-    expect(AUTISMO_FRUSTRACOES.legal.termsVersion).toBe('curso-autismo-2026-11-26')
+    expect(AUTISMO_FRUSTRACOES.legal.termsVersion).toBe('curso-autismo-2026-12-26')
   })
 
   test('a oferta despacha o corpo próprio e a página pública usa o funil', async () => {

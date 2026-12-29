@@ -71,7 +71,7 @@ describe('Idempotência (escopo por consumidor + estados)', () => {
     expect(gateway.createdCount).toBe(0)
   })
 
-  test('falha na Efí deixa IN_FLIGHT (lockout do retry imediato); pós-TTL o retry recria', async () => {
+  test('resultado incerto continua cercado após TTL e limpeza; não cria outra cobrança', async () => {
     gateway.failCreate = true
     await expect(service.execute(cmd)).rejects.toThrow('falha simulada na criação da cobrança')
 
@@ -82,12 +82,20 @@ describe('Idempotência (escopo por consumidor + estados)', () => {
     await expect(service.execute(cmd)).rejects.toBeInstanceOf(IdempotencyInFlightError)
     expect(gateway.createdCount).toBe(0)
 
-    // Expirado o TTL curto, a reserva é reciclada → o retry processa normalmente.
-    // (Contrato que permite encurtar o TTL p/ 60s sem prender o comprador.)
+    // Tempo não comprova que a cobrança deixou de existir no provedor.
     store.clockSkewMs = 121_000
-    const view = await service.execute(cmd)
-    expect(view.status).toBe('PENDING')
-    expect(gateway.createdCount).toBe(1)
+    await store.cleanupExpired()
+    await expect(service.execute(cmd)).rejects.toBeInstanceOf(IdempotencyInFlightError)
+    expect(gateway.createdCount).toBe(0)
+    expect(gateway.createCalls).toBe(1)
+  })
+
+  test('recibo financeiro concluído não é apagado por TTL nem processado de novo', async () => {
+    const first = await service.execute(cmd)
+    store.clockSkewMs = 3_601_000
+    await store.cleanupExpired()
+    expect(await service.execute(cmd)).toEqual(first)
+    expect(gateway.createCalls).toBe(1)
   })
 
   test('reserva IN_FLIGHT expirada (crash) é reciclada → processa normalmente', async () => {

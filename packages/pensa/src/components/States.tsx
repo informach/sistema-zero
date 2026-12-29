@@ -126,39 +126,6 @@ export function LoadError({
   )
 }
 
-/** Os cartões fantasmas têm o formato dos cartões de verdade: a página não pula. */
-export function ListSkeleton() {
-  return (
-    <section className="pz-skeleton" aria-busy="true" aria-labelledby="pz-skeleton-title">
-      <h2 id="pz-skeleton-title" className="pz-sr-only">
-        Abrindo os seus jogos
-      </h2>
-      <div className="pz-skeleton__head" aria-hidden="true">
-        <div className="pz-bone" style={{ width: 56, height: 56, borderRadius: 16 }} />
-        <div className="pz-skeleton__lines">
-          <div className="pz-bone" style={{ height: 14, width: '40%' }} />
-          <div className="pz-bone" style={{ height: 30, width: '60%' }} />
-        </div>
-      </div>
-      <div className="pz-games" aria-hidden="true">
-        {[0, 1, 2].map((item) => (
-          <div key={item} className="pz-card pz-skeleton__card">
-            <div className="pz-bone" style={{ height: 92, borderRadius: 0 }} />
-            <div className="pz-skeleton__lines">
-              <div className="pz-bone" style={{ height: 22, width: '60%' }} />
-              <div className="pz-bone" style={{ height: 14, width: '85%' }} />
-              <div className="pz-bone" style={{ height: 10, width: '100%', borderRadius: 999 }} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="pz-sr-only" role="status">
-        Abrindo os seus jogos
-      </p>
-    </section>
-  )
-}
-
 export function ProjectSkeleton() {
   return (
     <section className="pz-skeleton pz-skeleton--project" aria-busy="true">

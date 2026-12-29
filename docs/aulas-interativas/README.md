@@ -1,33 +1,52 @@
 # Aulas interativas
 
-Uma fonte editorial para as comunidades adulta e infantojuvenil, organizada em **posto → curso → materiais**. Cada curso reúne aulas, manifestos, roteiros de produção, falas prontas para ElevenLabs v4 e o **Passo a passo do projeto**. A professora grava a fala integral; a edição kids pode substituir frases exatas por Dedé ou Debinha, conforme a tabela do roteiro.
+As [formações de Computação para famílias e educadores](../aulas-interativas-tecnico/computacao/formacoes.md) têm percursos próprios, oficinas por etapa escolar e simulados de mediação.
 
-| Posto | Cursos e propostas nesta pasta |
+A [conferência de staging de 20/12/2026](../qa/2026-12-20-catalogos-kids-familia.md) distingue as revisões publicadas das etapas nas trilhas e das aulas que ainda aguardam gravação.
+
+O preparatório de **educação financeira** tem [índice de revisão](../aulas-interativas-tecnico/educacao-financeira/index.html) e [projeto e materiais](../aulas-interativas-tecnico/educacao-financeira/README.md). Reúne cursos em vídeo por faixa, roteiros de gravação, apostilas ilustradas em HTML/PDF/Word, bibliotecas básica, intermediária e avançada, experiências e avaliações. O perfil Realizador atende estudantes de 18 anos ou mais. Responsáveis e educadores têm pastas próprias. OLITEF é a referência interna do preparatório. A autoria revisada e o estado da integração estão no [relatório de revisão](../aulas-interativas-tecnico/educacao-financeira/revisao/REVISAO-COMPLETA.md). Os vídeos aguardam definição do apresentador e gravação.
+
+O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](../aulas-interativas-tecnico/matematica-olimpica/README.md).
+
+Cada curso fica na pasta da sua faixa. São sete faixas, mais os pais e os professores.
+
+```text
+faisca/ · explorador/ · construtor/ · inventor/ · arquiteto/ · visionario/ · realizador/ · pais/ · professores/
+  <curso ou área>/      roteiros, manifestos e materiais do curso
+  bibliotecas/<área>/   as atividades de treino da faixa
+arquivados/             cursos do processo anterior
+```
+
+| Pasta | Cursos |
 | --- | --- |
-| [Faísca](faisca/README.md) | A Chave do Farol (trilha 2D), A Ilha do Farol (trilha 3D), Cadê Todo Mundo? (extra) e missão O Jardim Secreto (2D e 3D) |
-| [Construtor(a)](construtor/README.md) | Nave Contra Asteroides (trilha 2D), O Jogo do Meu Jeito (extra) |
-| [Inventor(a)](inventor/README.md) | Corre, Dino! (trilha 2D) |
-| [Explorador(a) de Mundos](explorador/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
-| [Mestre dos Jogos](mestre/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
-| [Arquiteto(a) de Mundos](arquiteto/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
-| [Gênio da Criação](genio/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
-| [Lenda](lenda/README.md) | Especialização e participação; sem nova missão obrigatória |
-| [Para pais](pais/README.md) | Cursos para os responsáveis, na área dos pais: Transformando o vilão em aliado (voz no ElevenLabs e avatar da Helena) e o bônus Como ajudar seu filho autista a lidar com frustrações e evitar crises (avatar da Vivianne Lima) |
+| [Faísca](faisca/README.md) | Computação, Matemática olímpica, Educação financeira e [Criação de Jogos](faisca/criacao-de-jogos/README.md) |
+| [Explorador](explorador/README.md) | Computação, Matemática olímpica, Educação financeira e [Criação de Jogos](explorador/criacao-de-jogos/README.md) |
+| [Construtor](construtor/README.md) | Computação, Matemática olímpica e Educação financeira. [Jogos arquivados](arquivados/README.md#os-cursos-que-estavam-no-construtor) |
+| [Inventor](inventor/README.md) | Computação, Matemática olímpica, Educação financeira e Corre, Dino! |
+| [Arquiteto](arquiteto/README.md) | Computação, Matemática olímpica e Educação financeira |
+| [Visionário](visionario/README.md) | Computação, Matemática olímpica e Educação financeira |
+| [Realizador](realizador/README.md) | Computação, Matemática olímpica e Educação financeira |
+| [Pais](pais/README.md) | Educação financeira, Computação, Matemática e os cursos para pais |
+| [Professores](professores/README.md) | Educação financeira, Computação e Matemática olímpica |
+| [Arquivados](arquivados/README.md) | Cursos do processo anterior que estavam na Faísca e níveis que não existem mais |
 
-Os papéis seguem a [Jornada do Criador](../jornada-do-criador.md). Pastas e propostas não significam curso publicado. Fontes geradoras e orientações comuns continuam em `docs/aulas-interativas-tecnico/`; o acervo histórico continua em `docs/aulas-interativas-legado/`. Preservam-se slugs, nomes dos arquivos, IDs das aulas, certificados e conteúdo dos projetos.
+Curso novo entra na pasta da faixa dele; nada fica solto aqui. O que serve a várias faixas ao mesmo tempo (geradores, pesquisa, catálogos, conferências e a biblioteca de peças) fica em `docs/aulas-interativas-tecnico/`. O acervo histórico continua em `docs/aulas-interativas-legado/`. Os nomes dos arquivos e os endereços dos cursos na plataforma não mudam com a pasta.
 
 | Curso | Aulas | Materiais e roteiros | Passo a passo do projeto |
 | --- | --- | --- | --- |
-| Cadê Todo Mundo? | 3 | [Abrir](faisca/cade-todo-mundo/README.md) | [PDF](faisca/cade-todo-mundo/passo-a-passo-do-projeto.pdf) |
-| A Chave do Farol | 4 | [Abrir](faisca/desafio-primeiro-jogo/README.md) | [PDF](faisca/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf) |
-| A Ilha do Farol | 3 | [Abrir](faisca/a-ilha-do-farol/README.md) | [PDF](faisca/a-ilha-do-farol/passo-a-passo-do-projeto.pdf) |
-| Nave Contra Asteroides | 9 | [Abrir](construtor/nave-contra-asteroides/README.md) | [PDF](construtor/nave-contra-asteroides/passo-a-passo-do-projeto.pdf) |
+| Cadê Todo Mundo? | 3 | [Abrir](arquivados/cade-todo-mundo/README.md) | [PDF](arquivados/cade-todo-mundo/passo-a-passo-do-projeto.pdf) |
+| A Chave do Farol | 4 | [Abrir](arquivados/desafio-primeiro-jogo/README.md) | [PDF](arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf) |
+| A Ilha do Farol | 3 | [Abrir](arquivados/a-ilha-do-farol/README.md) | [PDF](arquivados/a-ilha-do-farol/passo-a-passo-do-projeto.pdf) |
+| Nave Contra Asteroides (arquivo) | 9 | [Abrir](arquivados/nave-contra-asteroides/README.md) | [PDF](arquivados/nave-contra-asteroides/passo-a-passo-do-projeto.pdf) |
+| Patrulha Espacial (arquivo) | 5 | [Abrir](arquivados/patrulha-espacial/README.md) | [PDF](arquivados/patrulha-espacial/passo-a-passo-do-projeto.pdf) |
+| A Estação de Reciclagem (missão do Construtor) (arquivo) | 2 | [Abrir](arquivados/estacao-de-reciclagem/README.md) | [PDF](arquivados/estacao-de-reciclagem/passo-a-passo-do-projeto.pdf) |
 | Corre, Dino! | 13 | [Abrir](inventor/corre-dino/README.md) | [PDF](inventor/corre-dino/passo-a-passo-do-projeto.pdf) |
-| O Jogo do Meu Jeito | 8 | [Abrir](construtor/o-jogo-do-meu-jeito/README.md) | [PDF](construtor/o-jogo-do-meu-jeito/passo-a-passo-do-projeto.pdf) |
+| O Jogo do Meu Jeito (arquivo) | 8 | [Abrir](arquivados/o-jogo-do-meu-jeito/README.md) | [PDF](arquivados/o-jogo-do-meu-jeito/passo-a-passo-do-projeto.pdf) |
 | Transformando o vilão em aliado (para pais) | 7 | [Abrir](pais/transformando-o-vilao-em-aliado/README.md) | [Apostila](pais/transformando-o-vilao-em-aliado/apostila.pdf) |
 | Como ajudar seu filho autista a lidar com frustrações e evitar crises (para pais, bônus) | 5 | [Abrir](pais/como-ajudar-seu-filho-autista-nas-frustracoes/README.md) | [Apostila](pais/como-ajudar-seu-filho-autista-nas-frustracoes/apostila.pdf) |
+| Tecnologia para aprender a vida toda (para pais) | 8 | [Abrir](pais/tecnologia-para-aprender-a-vida-toda/README.md) | [Apostila](pais/tecnologia-para-aprender-a-vida-toda/apostila.pdf) |
 
-Em cada aula:
+Nos cursos de criação da tabela acima, cada aula inclui os seguintes itens.
 
 - `.md`: proposta e orientações pedagógicas.
 - `.manifesto.json`: conteúdo para importar no Admin.

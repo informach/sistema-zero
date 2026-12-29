@@ -14,6 +14,8 @@ export interface StudioSubmissionRecord {
   id: string
   /** Quem entregou (perfil da criança no kids; a conta no adulto). */
   userId: string
+  /** Dono qualificado (Jornada única): perfil e adulto de UUID igual não dividem a entrega. */
+  subjectKind: 'learner_profile' | 'adult_account'
   /** Conta responsável; ausente em registros legados, obrigatória em novas gravações. */
   accountId?: string | null
   blockId: string

@@ -1,0 +1,260 @@
+{
+  "scope": "Seleção de execuções focadas locais. Não é a suíte global nem soma de testes únicos.",
+  "runtime": "Bun 1.3.11",
+  "logDirectory": "C:\\Users\\tocha\\projects\\sistema-zero\\.tmp\\review-19-lotes\\testes",
+  "sqlEnvironment": "PostgreSQL 16 descartável, exclusivo da revisão; nenhum banco de produção.",
+  "runs": [
+    {
+      "log": "green-identity-auth-sql.log",
+      "sha256": "e04dcfb454954381a403d5abb3b55b7f538cdf2a2a89957055f1a967fbb188c4",
+      "pass": 9,
+      "fail": 0,
+      "assertions": 45
+    },
+    {
+      "log": "final-identity-sql-afterarea.log",
+      "sha256": "6d9ddfaaebc814e6c986f3891be363d1c69de164c6873aefeb08102a90d08ce7",
+      "pass": 49,
+      "fail": 0,
+      "assertions": 452
+    },
+    {
+      "log": "final-identity-enrollment-afterarea.log",
+      "sha256": "106b8f54793469b533739f700b5a99dc6d6b8abaee740229c384edbf7dbf1f39",
+      "pass": 41,
+      "fail": 0,
+      "assertions": 196
+    },
+    {
+      "log": "green-identity-area-versioned.log",
+      "sha256": "7d3585e87d94673e4bc2ec832221128a0d2c7e2210511b1443ca6a79fac33b7e",
+      "pass": 13,
+      "fail": 0,
+      "assertions": 128
+    },
+    {
+      "log": "final-004-006-postgres.log",
+      "sha256": "1caa8f55eb33baf40596f4e1218f4f89dfc32fea79e4021148f9f9da084131b1",
+      "pass": 6,
+      "fail": 0,
+      "assertions": 23
+    },
+    {
+      "log": "final-types-ed7-members-sql.log",
+      "sha256": "b6365fb210a260f52999ec69c9d38507803a095aad25917b986eed5cd22a2292",
+      "pass": 7,
+      "fail": 0,
+      "assertions": 62
+    },
+    {
+      "log": "final-002-003-011-funnel.log",
+      "sha256": "b824aab1a2fb0af7caa017e25b18afca0813cac074a8dc6fa229abd52b4405bb",
+      "pass": 40,
+      "fail": 0,
+      "assertions": 281
+    },
+    {
+      "log": "final-011-all.log",
+      "sha256": "9531b2e14e9c87c428724af474a268c9fd960a135966a20f7ef4a57f35492286",
+      "pass": 21,
+      "fail": 0,
+      "assertions": 70
+    },
+    {
+      "log": "final-009-after011.log",
+      "sha256": "912d8e9daa610db6bb79ebfe9fba51e51297b10a9c5155fe53caad51a2ebf130",
+      "pass": 10,
+      "fail": 0,
+      "assertions": 33
+    },
+    {
+      "log": "final-first-charge-after011.log",
+      "sha256": "70bfac7105a5b036282facc6da8cf15913da20380199dfbe6583a83f612454d9",
+      "pass": 8,
+      "fail": 0,
+      "assertions": 54
+    },
+    {
+      "log": "final-009-011-admin-closed.log",
+      "sha256": "1c724aebcffac748cedd4c3e87c4178ab0ecefd5a99d12990c2365c2153bf5c4",
+      "pass": 2,
+      "fail": 0,
+      "assertions": 12
+    },
+    {
+      "log": "final-financial-sql-all.log",
+      "sha256": "ed0059a1e8ead991314d80f63e62c8f37be58b55b929c20c73203d5c46bb6a73",
+      "pass": 16,
+      "fail": 0,
+      "assertions": 70
+    },
+    {
+      "log": "final-fin-http.log",
+      "sha256": "53de88561a5068ddfc527587f716e1eb5f7e64942e8066528a529ebed0c37cc3",
+      "pass": 93,
+      "fail": 0,
+      "assertions": 337
+    },
+    {
+      "log": "final-fin-subscription.log",
+      "sha256": "901f61fa3d7b56f34129d56b04ce60ec11fe9b617d271f25c61413fa30783dbd",
+      "pass": 27,
+      "fail": 0,
+      "assertions": 82
+    },
+    {
+      "log": "final-fin-aggregate.log",
+      "sha256": "1e1e31e72edcf6eac500553b3bc9073cf6d1cf21beda26a707434647b2f0f9ca",
+      "pass": 27,
+      "fail": 0,
+      "assertions": 74
+    },
+    {
+      "log": "final-009-efi-gateway.test.log",
+      "sha256": "097e07c93e28eb7970cdd4e017eff235e827b7d7c32b8da044ccf4d2556c58aa",
+      "pass": 21,
+      "fail": 0,
+      "assertions": 41
+    },
+    {
+      "log": "final-009-efi-client.test.log",
+      "sha256": "fd20107f6c730b9cba996e84077821b1d280e2cc077976cff86e00f11f1781dc",
+      "pass": 15,
+      "fail": 0,
+      "assertions": 31
+    },
+    {
+      "log": "green-hub-institution-moderation.test.log",
+      "sha256": "1f60df84a56e2cdbf2dd153d024f82612024e53ac57c8e33149df055bee4f253",
+      "pass": 7,
+      "fail": 0,
+      "assertions": 41
+    },
+    {
+      "log": "green-hub-showcase-one-wall.test.log",
+      "sha256": "21b6c102b0c5f816eb185c74bdc7b5d985decaa63a03242f0293aa4da94b7717",
+      "pass": 11,
+      "fail": 0,
+      "assertions": 62
+    },
+    {
+      "log": "green-hub-moderation-feedback.test.log",
+      "sha256": "1db3873dc29968cfef2c752d3d52e3bcefe02ca78623410791ca6c6e531a5b1e",
+      "pass": 6,
+      "fail": 0,
+      "assertions": 43
+    },
+    {
+      "log": "green-hub-institution-walls-clinic.test.log",
+      "sha256": "aabb4208b5135b0fdd44ffca7bb73aeffc163ae5e449b9f2baa79b0d02252390",
+      "pass": 5,
+      "fail": 0,
+      "assertions": 23
+    },
+    {
+      "log": "green-hub-clube-parent-control.test.log",
+      "sha256": "6ecd47e1768a4dcc5bf863a26a25c7344543ce8edb88a8bcac250ad71ac55afb",
+      "pass": 5,
+      "fail": 0,
+      "assertions": 23
+    },
+    {
+      "log": "green-hub-institution-walls-repository.test.log",
+      "sha256": "d355b2b5cf863fb67692cf6f01528226478cdf22b4f6c2b7283bfb3f4da713c3",
+      "pass": 6,
+      "fail": 0,
+      "assertions": 50
+    },
+    {
+      "log": "green-hub-showcase-source-repository.test.log",
+      "sha256": "71f92176c35ebaf8afbfcb591778af8d8575b3e7942fa792d825a16afda8aaf5",
+      "pass": 2,
+      "fail": 0,
+      "assertions": 11
+    },
+    {
+      "log": "green-hub-moderation-repository.test.log",
+      "sha256": "779121b1911a0ba9c9a73dba41c3741ec03aac062224682d170c9b8e2a662391",
+      "pass": 6,
+      "fail": 0,
+      "assertions": 62
+    },
+    {
+      "log": "C:/Users/tocha/projects/sistema-zero-review-fase1-20261129/.tmp/ci-fix011-subscription-billing.log",
+      "sha256": "ea6ccb9a14f909d77d7aa2f0e081bced002d496c7c71d9e24c4aa53c4c6b56a6",
+      "pass": 9,
+      "fail": 0,
+      "assertions": 21
+    },
+    {
+      "log": "C:\\Users\\tocha\\projects\\sistema-zero\\.tmp\\review-19-lotes\\testes\\green-native-autodeploy-guard.log",
+      "sha256": "664e90b2aee5f80a73e79626f8b6f1e463bd117940333c52c75ddc3ae9a0dbe7",
+      "pass": 15,
+      "fail": 0,
+      "assertions": 80
+    },
+    {
+      "log": "C:\\Users\\tocha\\projects\\sistema-zero\\.tmp\\review-19-lotes\\testes\\green-native-autodeploy-workflow.log",
+      "sha256": "d2322eedb208a6c664387910816dde8732bef5451b02d3c4a39f287bcc07ae7c",
+      "pass": 22,
+      "fail": 0,
+      "assertions": 144
+    },
+    {
+      "log": "C:\\Users\\tocha\\projects\\sistema-zero\\.tmp\\review-19-lotes\\testes\\green-native-autodeploy-source.log",
+      "sha256": "bbffc2ba4f6bb266e2b9fba00185c26d2e337f7d804488c55a0bc4a4e4d23213",
+      "pass": 36,
+      "fail": 0,
+      "assertions": 232
+    },
+    {
+      "log": "D:\\sistema-zero-review-fase1-20261129-evidencias\\vocabulario-013\\green-root-coordenado.log",
+      "sha256": "472d10badec9ba63b701e9aa0891757cef07b16652e3fa17ebb9e95c528e7c00",
+      "pass": 5,
+      "fail": 0,
+      "assertions": 242839
+    },
+    {
+      "log": "D:\\sistema-zero-review-fase1-20261129-evidencias\\review001-clock-full49.log",
+      "sha256": "24dda0794a7f75bfc6423bf716b58bfcfd641e36dae2b54ec48b890f4cf646b0",
+      "pass": 49,
+      "fail": 0,
+      "assertions": 454
+    }
+  ],
+  "ci": {
+    "kidsE2EBeforeFinancialChanges": "https://github.com/informach/sistema-zero/actions/runs/46301850494",
+    "canonicalFinancial": "https://github.com/informach/sistema-zero/actions/runs/46304683598",
+    "contractTypes": {
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46306415376",
+      "sha": "dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b",
+      "conclusion": "success",
+      "groups": 4,
+      "packages": 14
+    },
+    "statusAtPublication": "Tipos aprovados. Consultar o CI canônico da staging para aprovação global e implantação; resultados locais não substituem esse gate.",
+    "canonicalStaging": "https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging",
+    "precedingFinalRun": {
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46310549900",
+      "conclusion": "failure",
+      "reason": "Timeout do scanner de texto público; corrigido no achado013. Novo CI também deve conter a guarda do achado012."
+    }
+  },
+  "nativeAutodeploy": {
+    "scope": "staging-only",
+    "before": true,
+    "after": false,
+    "confirmedServices": 21,
+    "iacPlanChanges": 0,
+    "iacSourceTree": "cbc97f4ea41936975f58a5e08ecc33e4d78b9846",
+    "productionChanged": false
+  },
+  "clockFixtureCorrection": {
+    "scope": "Somente fixture SQL; produção inalterada",
+    "futureBoundaryMicroseconds": 500,
+    "provedFutureExcluded": true,
+    "provedExactInstantEligible": true,
+    "cycles": 1,
+    "sameSourceAndVersionEndConfirmed": true
+  }
+}

@@ -1,0 +1,101 @@
+[engaging, energetic, conversational voice] Seu laser precisa seguir para cima. Num elevador, subir e descer são sentidos diferentes, mesmo quando o tamanho de cada passo é parecido.
+
+[engaging, energetic, conversational voice] Na tela 2D, o y cresce de cima para baixo. A velocidade vertical diz quanto esse y muda em cada passinho. O sinal do número participa dessa direção.
+
+[curious] Um número negativo deixa o laser mais fraco?
+
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
+
+[upbeat, encouraging voice] Agora você vai explorar essa ideia na experiência. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece o jogo e dispare. O laser aparece, mas continua parado. A experiência da parte anterior mostrou o sinal que faz o y diminuir. Agora dê essa velocidade aos lasers e faça o grupo se mover em cada quadro.
+
+[confident, clear, unhurried voice] Encontre a área Quando acontecer. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
+
+[short pause]
+
+[confident, clear, unhurried voice] No bloco que cria o laser, encontre o último número, logo depois de vy. Troque esse zero por menos 7. Deixe vx em zero, porque o laser não deve andar para os lados.
+
+[short pause]
+
+[confident, clear, unhurried voice] Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
+
+[short pause]
+
+[confident, clear, unhurried voice] Dentro de A cada quadro do jogo, encontre Se jogando e deixe o encaixe depois do limite da nave à vista.
+
+[short pause]
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Grupos e depois Movimento. Pegue Mover os sprites do grupo usando suas velocidades e encaixe nesse lugar.
+
+[short pause]
+
+[confident, clear, unhurried voice] O grupo chega como asteroides. Clique nesse nome e escolha tiros.
+
+[short pause]
+
+[upbeat, encouraging voice] Comece o jogo e toque em Espaço. O laser deve subir. Segure Espaço por um instante: esse toque cria um laser, sem uma rajada automática. Solte e toque novamente para criar outro.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: o laser tem vx zero e vy menos 7, o movimento do grupo usa tiros e fica dentro de Se jogando. Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Os lasers já atravessam a tela. Lembra da experiência Objetos que entram e saem? Sumir da janela não retirava um objeto do grupo. Agora acrescente a retirada de quem terminou o caminho.
+
+[confident, clear, unhurried voice] Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
+
+[short pause]
+
+[confident, clear, unhurried voice] Dentro de Se jogando, deixe à vista o encaixe depois de Mover os sprites do grupo tiros.
+
+[short pause]
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Grupos e depois Participação e limpeza. Pegue Tirar do grupo quem sair da tela e encaixe nesse lugar.
+
+[short pause]
+
+[confident, clear, unhurried voice] Troque o grupo asteroides por tiros. No nome depois de chamado, escreva foraDaTela.
+
+[short pause]
+
+[confident, clear, unhurried voice] Deixe o fazer desse bloco vazio. Retirar já é a ação do bloco; não há outra resposta para executar quando um laser sai.
+
+[short pause]
+
+[upbeat, encouraging voice] Comece o jogo, dispare alguns lasers e espere eles atravessarem a tela. O voo continua igual. A retirada do grupo acontece nos bastidores e será conferida em Verificar projeto.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: a retirada usa o grupo tiros, está depois de mover esse grupo e tem o fazer vazio. Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Seu disparo já tem momento, origem e caminho. Faça uma sequência curta para conferir essas três coisas juntas.
+
+[confident, clear, unhurried voice] Clique em Rodar de novo para começar o teste na abertura.
+
+[short pause]
+
+[upbeat, encouraging voice] Antes de Enter, toque em Espaço. Nenhum laser deve nascer. Pressione Enter e dispare uma vez no centro.
+
+[upbeat, encouraging voice] Mova para a esquerda e dispare. Depois vá para a direita e dispare novamente. Os novos lasers devem sair da nave e subir.
+
+[upbeat, encouraging voice] Espere os lasers saírem da tela e confira o bloco que os retira do grupo. A verificação também vai acompanhar essa retirada.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: Espaço tem a guarda jogando, a origem lê a nave, vy é negativo, o grupo é movido, desenhado e tem retirada fora da tela. Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Você programou lasers que saem da sua nave, voam e deixam a partida ao terminar o caminho!
+
+[engaging, energetic, conversational voice] Quando aparecer Projeto enviado!, clique em Concluir aula.

@@ -1,0 +1,30 @@
+{
+  "video-9-ideia": {
+    "Oi! Chegou a hora do lanche!": "Helena acena junto à mesa do lanche. Verificar a mão inteira e o prato.",
+    "Antes de comer, o Dedé vai lavar as mãos.": "Na pia, deixar o sabão à vista e o Dedé do lado direito.",
+    "E se a gente usar a toalha primeiro e a água depois?": "Ouvir o Zappy com a voz dele e mostrar toalha antes da água, na direção da seta.",
+    "Como é que as mãos vão ficar no fim? Secas ou molhadas?": "Esperar três segundos com as duas figuras na tela. Deixar o resultado escondido.",
+    "Molhadas, Zappy!": "Mostrar as mãos molhadas com duas quedas de gotas.",
+    "Algumas coisas têm uma ordem certa": "Apresentar os três lugares vazios com as setas na mesma direção.",
+    "Vamos acompanhar o Dedé?": "Voltar ao Dedé junto à pia antes de aproximar a câmera.",
+    "Ele molha as mãos.": "Molhar as mãos antes do sabão. Fazer as mãos deslizarem em sentidos opostos sob as bolhas.",
+    "Pra tirar a espuma, ele usa a água ou a toalha?": "Mostrar água e toalha com o mesmo destaque. Deixar a espuma no centro por quatro segundos.",
+    "A água! Ele enxágua as mãos": "Manter o jato até a espuma sair. Só então mover a toalha.",
+    "Vamos lembrar a ordem?": "Revelar sabão e água na fala. Deixar o terceiro lugar vazio por quatro segundos para o gesto. Completar com a toalha e voltar ao lanche."
+  },
+  "video-9-exemplo": {
+    "O Dedé lavou as mãos e depois secou.": "Retomar as três figuras ao lado da Helena para quem abre a parte em outro dia.",
+    "Uma manhã, lá no jardim,": "Deixar o Dedé e o casulo visíveis no jardim.",
+    "Olha, eu achei um casulo!": "Reservar a fala da descoberta ao Dedé, com a folha à esquerda.",
+    "Lá dentro, uma borboleta já estava quase pronta.": "Mostrar o casulo já formado. O tempo observado começa no achado.",
+    "O Dedé marcou no calendário": "Localizar o achado no primeiro dia e manter o espaço das marcas em branco.",
+    "Na manhã do dia três, a borboleta saiu!": "A borboleta sai no terceiro dia. Conferir a trajetória até a direita e a casca no galho.",
+    "Desde a manhã em que o Dedé achou o casulo, quantos dias passaram?": "Mostrar os três dias inteiros, sem marcas. Esperar quatro segundos para a estimativa.",
+    "Vamos contar juntos?": "Contornar o número do dia inicial. Não marcar um xis nesse dia.",
+    "Do dia um até o dia dois, passou um dia.": "Levar o ponto do primeiro para o segundo dia. Marcar o primeiro xis, aguardar três segundos na pergunta seguinte e só depois avançar para o terceiro dia.",
+    "Conte os dois xis comigo.": "Realçar um xis de cada vez sem cobrir a borboleta. Voltar à fileira completa.",
+    "Agora tem outra história no jardim.": "Retornar à Helena antes de apresentar o novo problema.",
+    "As figuras estão misturadas.": "Manter a ordem da bandeja do jogo, com broto, plantio e rega. Esperar quatro segundos sem indicar a resposta.",
+    "Agora é a sua vez!": "Mostrar a bandeja e depois o calendário. Destacar o plantio sem xis, a seta para o primeiro toque, o efeito de tocar e o dia de parar. Voltar à borboleta para associar cada xis a uma bolinha. Encerrar com o calendário da semente em branco."
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-01-contar-e-comparar",
+  "title": "Contar, comparar e transformar quantidades",
+  "blocks": [
+    {
+      "key": "video-1-ideia",
+      "plannedVideo": "Título: Uma regra para quaisquer cartas\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-1-ideia-1",
+      "plannedVideo": "Título: A carta que aumenta um\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a troca só aumenta o número quando o algarismo maior sobe para a casa mais alta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Forme o maior número com os três cartões. Comece pela centena.",
+                "hints": [
+                  "A casa da esquerda vale dez vezes a do meio: comece pela centena, com o maior cartão.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 1,
+                  "cartas": [6, 0, 8],
+                  "lacunas": [3],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Com 0, 6 e 8, o maior número passa de 850?",
+                    "opcoes": ["Passa de 850", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Para o menor número de três algarismos, basta pôr os cartões em ordem crescente.",
+                    "casos": ["3, 5 e 9", "Só dois cartões: 4 e 7", "0, 6 e 8"],
+                    "pergunta": "Para a afirmação valer, o que precisa estar nos dados?",
+                    "condicoes": [
+                      "Os três cartões são pares.",
+                      "Nenhum cartão é zero.",
+                      "O maior cartão passa de 5."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 860,
+                  "registro": [
+                    {
+                      "certo": 860,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Isso soma os algarismos. Cada um vale pela casa em que está: o da centena vale cem vezes ele."
+                        },
+                        {
+                          "valor": 806,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 680,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 608,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 86,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 68,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        }
+                      ],
+                      "outro": "Leia o número que você montou, casa por casa, da esquerda para a direita."
+                    }
+                  ],
+                  "explanation": "Isso! 8 × 100 + 6 × 10 + 0 = 860, o maior número com 0, 6 e 8.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "3, 5 e 9 em ordem crescente dá 359, o menor. Este caso só confirma.",
+                      "Com dois cartões não se forma número de três algarismos: nem testa a afirmação.",
+                      "Em ordem crescente dá 068, que não tem três algarismos. O menor é 608. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "0, 6 e 8 são pares, e a ordem crescente dá 068.",
+                      "Isso! 8 × 100 + 6 × 10 + 0 = 860, o maior número com 0, 6 e 8.",
+                      "Em 0, 6 e 8 o maior passa de 5, e 068 nem tem três algarismos."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cada unidade a mais na centena vale cem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem registro: forme o maior número com estes cartões.",
+                "hints": [
+                  "Mudou um cartão só. Veja em que casa ele fica e quanto essa casa vale.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 2,
+                  "cartas": [0, 9, 6],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Agora o 8 vira 9. Quanto o maior número aumenta?",
+                    "opcoes": ["Aumenta 1", "Aumenta 10", "Aumenta 100"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Aumentar um cartão em 1 sempre aumenta o maior número em 100.",
+                    "casos": [
+                      "O 8 vira 9: de 0, 6 e 8 para 0, 6 e 9",
+                      "O 6 vira 7: de 0, 6 e 8 para 0, 7 e 8",
+                      "Só a ordem muda: 8, 6 e 0"
+                    ],
+                    "pergunta": "Quando aumentar um cartão em 1 aumenta o maior número em 100?",
+                    "condicoes": [
+                      "Quando o cartão que aumenta é o maior de todos.",
+                      "Quando o número tem um zero.",
+                      "Quando o cartão que aumenta é par."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 960,
+                  "explanation": "960 é o maior. O 8 da centena virou 9, e o número subiu 100: a centena vale 100.",
+                  "previsao": 2,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "860 vira 960: aumenta 100. Este caso só confirma.",
+                      "860 vira 870: aumenta só 10, porque o 7 fica na dezena. A afirmação cai!",
+                      "Nenhum cartão aumentou: o maior segue 860. Nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "960 é o maior. O 8 da centena virou 9, e o número subiu 100: a centena vale 100.",
+                      "860 tem zero, e o 6 virar 7 dá só 870.",
+                      "O 6 é par, mas fica na dezena: virar 7 soma só 10."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-1-conferir",
+      "plannedVideo": "Título: Prova ou contraexemplo: o maior número par\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Uma regra para quaisquer cartas",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade, provar pela diferença de uma troca que nenhuma troca o aumenta e prever quanto ele muda quando um cartão aumenta em um.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A carta que aumenta um",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade, provar pela diferença de uma troca que nenhuma troca o aumenta e prever quanto ele muda quando um cartão aumenta em um.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade, provar pela diferença de uma troca que nenhuma troca o aumenta e prever quanto ele muda quando um cartão aumenta em um.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Prova ou contraexemplo: o maior número par",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade, provar pela diferença de uma troca que nenhuma troca o aumenta e prever quanto ele muda quando um cartão aumenta em um.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-1-ideia-2",
+    "video-1-ideia-3",
+    "video-1-ideia-4",
+    "video-1-ideia-5"
+  ]
+}

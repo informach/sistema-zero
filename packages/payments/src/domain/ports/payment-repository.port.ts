@@ -37,4 +37,6 @@ export interface PaymentRepository {
    * capturar webhooks perdidos).
    */
   findStalePendingCharges(limit: number, olderThanMs: number): Promise<PaymentAggregate[]>
+  /** Somente operações já executadas: o worker consulta a fonte e nunca reenvia o efeito. */
+  findPendingRefundIds(limit: number, olderThanMs: number, afterId?: string): Promise<string[]>
 }

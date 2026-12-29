@@ -52,4 +52,10 @@ describe('isRateLimitedGetPath', () => {
     expect(isRateLimitedGetPath('/politica-de-privacidade')).toBe(false)
     expect(isRateLimitedGetPath('/api/events')).toBe(false)
   })
+
+  test('a página pública do código da instituição saiu (03/12/2026): /codigo não é mais limitado', () => {
+    expect(isRateLimitedGetPath('/codigo')).toBe(false)
+    expect(isRateLimitedGetPath('/codigo/GIRASSOL-CRIAR')).toBe(false)
+    expect(isRateLimitedGetPath('/termos/plano-pelo-codigo')).toBe(false)
+  })
 })

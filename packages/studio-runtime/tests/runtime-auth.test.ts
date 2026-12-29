@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { createPublicationAuthorizer } from '../src/publications'
 import { fetchWithRuntimeTokens, isRuntimeAuthorized, runtimeTokens } from '../src/runtime-auth'
+import { publicPlay } from './helpers/artifact-decisions'
 
 test('rollover admits both exact keys and removing the old key revokes it', () => {
   const old = new Request('https://runtime.test', {
@@ -70,7 +71,7 @@ test('publication remains visible through mixed-version callback hosts without b
     },
     'new-private',
   )
-  expect(await authorize(crypto.randomUUID())).toBe(true)
+  expect((await authorize(publicPlay(crypto.randomUUID()))).allowed).toBe(true)
   const denied = createPublicationAuthorizer(
     'https://new.test',
     'old-private',
@@ -80,5 +81,5 @@ test('publication remains visible through mixed-version callback hosts without b
         : new Response(null, { status: 401 }),
     'new-private',
   )
-  expect(await denied(crypto.randomUUID())).toBe(false)
+  expect((await denied(publicPlay(crypto.randomUUID()))).allowed).toBe(false)
 })

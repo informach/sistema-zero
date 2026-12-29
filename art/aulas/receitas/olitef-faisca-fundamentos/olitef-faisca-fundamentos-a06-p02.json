@@ -1,0 +1,1193 @@
+{
+  "versao": 1,
+  "cenario": "faisca-loja",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 960,
+      "y": 96,
+      "escala": 1.31
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 390,
+      "y": 159,
+      "escala": 1.29
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1526,
+      "y": 117,
+      "escala": 1.29
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Eu quero vender o meu cartão!",
+      "tomada": "fala-debinha-financas-6-2"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.7,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "A laranja E a feira",
+          "offset": 0.89,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.17
+      },
+      {
+        "em": {
+          "fala": "Agora imagine",
+          "offset": 0.28,
+          "vez": 1
+        },
+        "efeito": "trilha",
+        "volume": 0.103
+      },
+      {
+        "em": {
+          "fala": "O Dedé quer comprar",
+          "offset": 0.22,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.112
+      },
+      {
+        "em": {
+          "fala": "O cartão com a estrela Agora",
+          "offset": 0.24,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "A feira É lá",
+          "offset": 0.24,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.11
+      }
+    ]
+  },
+  "pecas": [
+    {
+      "id": "rua",
+      "arte": "faisca-fin-dia",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": "O cartão com a estrela mostra",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "aoar",
+      "arte": "faisca-fin-dia",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Olha as barracas",
+      "ate": "Aqui estão",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "barraca",
+      "arte": "faisca-fin-limonaria",
+      "x": 663,
+      "y": 211,
+      "escala": 1.48,
+      "ate": "O cartão com a estrela mostra",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lembrar",
+      "arte": "faisca-fin-estrela",
+      "x": 970,
+      "y": 287,
+      "escala": 1.36,
+      "de": "O cartão com a estrela mostra",
+      "ate": "Mas onde",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "onde",
+      "arte": "faisca-fin-duvida",
+      "x": 1117,
+      "y": 268,
+      "escala": 1.42,
+      "de": "Mas onde",
+      "ate": "Olha as barracas",
+      "frente": false
+    },
+    {
+      "id": "horta",
+      "arte": "faisca-fin-horta",
+      "x": 201,
+      "y": 174,
+      "escala": 1.16,
+      "de": "Olha as barracas",
+      "ate": "Agora imagine",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "bolsa",
+      "arte": "faisca-fin-sacola",
+      "x": 1310,
+      "y": 426,
+      "escala": 1.38,
+      "de": "Se eu comprar",
+      "ate": "Agora imagine",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "fruta",
+      "arte": "faisca-fin-fruta",
+      "x": 613,
+      "y": 474,
+      "escala": 1.42,
+      "de": "Tem uma cheia",
+      "ate": "Agora imagine",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "A laranja E a feira",
+          "x": 1413,
+          "y": 467,
+          "duracao": 0.94,
+          "arco": 338
+        }
+      ]
+    },
+    {
+      "id": "papel",
+      "arte": "faisca-fin-sacola-frente",
+      "x": 1310,
+      "y": 426,
+      "escala": 1.38,
+      "de": "Se eu comprar",
+      "ate": "Agora imagine",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "feirac",
+      "arte": "faisca-fin-feira",
+      "x": 521,
+      "y": 258,
+      "escala": 1.02,
+      "de": "Agora imagine",
+      "ate": "Aqui estão",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "vende",
+      "arte": "faisca-fin-estrela",
+      "x": 244,
+      "y": 502,
+      "escala": 0.68,
+      "de": "A Debinha leva",
+      "ate": "Aqui estão",
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "id": "opfundo0",
+      "arte": "faisca-fin-painel-sol",
+      "x": 116,
+      "y": 258,
+      "escala": 1,
+      "de": "Aqui estão",
+      "ate": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "opfundo1",
+      "arte": "faisca-fin-amarelo",
+      "x": 1014,
+      "y": 258,
+      "escala": 1,
+      "de": "Aqui estão",
+      "ate": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "opcard",
+      "arte": "faisca-fin-estrela",
+      "x": 230,
+      "y": 322,
+      "escala": 1.4,
+      "de": "Aqui estão",
+      "ate": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "opmercado",
+      "arte": "faisca-fin-feira",
+      "x": 1073,
+      "y": 277,
+      "escala": 0.78,
+      "de": "Aqui estão",
+      "ate": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "vendido",
+      "arte": "faisca-fin-marca",
+      "x": 116,
+      "y": 258,
+      "escala": 1,
+      "de": {
+        "fala": "O cartão com a estrela Agora",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "Agora mostre",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "lugar",
+      "arte": "faisca-fin-marca",
+      "x": 1014,
+      "y": 258,
+      "escala": 1,
+      "de": {
+        "fala": "A feira É lá",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "Sua vez de brincar",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogofundo0",
+      "arte": "faisca-fin-painel-sol",
+      "x": 116,
+      "y": 400,
+      "escala": 1,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogofundo1",
+      "arte": "faisca-fin-amarelo",
+      "x": 1014,
+      "y": 400,
+      "escala": 1,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogoa",
+      "arte": "faisca-fin-saldo",
+      "x": 490,
+      "y": 99,
+      "escala": 1,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogocartao",
+      "arte": "faisca-fin-estrela",
+      "x": 542,
+      "y": 138,
+      "escala": 0.69,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogohoje0",
+      "arte": "faisca-ficha",
+      "x": 822.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogohoje1",
+      "arte": "faisca-ficha",
+      "x": 934.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogohoje2",
+      "arte": "faisca-ficha",
+      "x": 1046.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogohoje3",
+      "arte": "faisca-ficha",
+      "x": 1158.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogohoje4",
+      "arte": "faisca-ficha",
+      "x": 1270.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogotempo0",
+      "arte": "faisca-fin-solzinho",
+      "x": 379,
+      "y": 441,
+      "escala": 0.83,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo00",
+      "arte": "faisca-ficha",
+      "x": 175.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo01",
+      "arte": "faisca-ficha",
+      "x": 287.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo02",
+      "arte": "faisca-ficha",
+      "x": 399.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo03",
+      "arte": "faisca-ficha",
+      "x": 511.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo04",
+      "arte": "faisca-ficha",
+      "x": 623.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo05",
+      "arte": "faisca-ficha",
+      "x": 735.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogotempo1",
+      "arte": "faisca-fin-chuvinha",
+      "x": 1277,
+      "y": 441,
+      "escala": 0.83,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo10",
+      "arte": "faisca-ficha",
+      "x": 1185.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo11",
+      "arte": "faisca-ficha",
+      "x": 1297.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo12",
+      "arte": "faisca-ficha",
+      "x": 1409.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "jogogrupo13",
+      "arte": "faisca-ficha",
+      "x": 1521.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Quando vir",
+      "ate": "Quando aparecerem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciofundo0",
+      "arte": "faisca-fin-painel-sol",
+      "x": 116,
+      "y": 400,
+      "escala": 1,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciofundo1",
+      "arte": "faisca-fin-amarelo",
+      "x": 1014,
+      "y": 400,
+      "escala": 1,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "inicioa",
+      "arte": "faisca-fin-saldo",
+      "x": 490,
+      "y": 99,
+      "escala": 1,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciocartao",
+      "arte": "faisca-fin-estrela",
+      "x": 542,
+      "y": 138,
+      "escala": 0.69,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciohoje0",
+      "arte": "faisca-ficha",
+      "x": 822.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciohoje1",
+      "arte": "faisca-ficha",
+      "x": 934.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciohoje2",
+      "arte": "faisca-ficha",
+      "x": 1046.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciohoje3",
+      "arte": "faisca-ficha",
+      "x": 1158.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciohoje4",
+      "arte": "faisca-ficha",
+      "x": 1270.0,
+      "y": 172,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciotempo0",
+      "arte": "faisca-fin-solzinho",
+      "x": 379,
+      "y": 441,
+      "escala": 0.83,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo00",
+      "arte": "faisca-ficha",
+      "x": 175.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo01",
+      "arte": "faisca-ficha",
+      "x": 287.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo02",
+      "arte": "faisca-ficha",
+      "x": 399.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo03",
+      "arte": "faisca-ficha",
+      "x": 511.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo04",
+      "arte": "faisca-ficha",
+      "x": 623.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo05",
+      "arte": "faisca-ficha",
+      "x": 735.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciotempo1",
+      "arte": "faisca-fin-chuvinha",
+      "x": 1277,
+      "y": 441,
+      "escala": 0.83,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo10",
+      "arte": "faisca-ficha",
+      "x": 1185.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo11",
+      "arte": "faisca-ficha",
+      "x": 1297.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo12",
+      "arte": "faisca-ficha",
+      "x": 1409.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    },
+    {
+      "id": "iniciogrupo13",
+      "arte": "faisca-ficha",
+      "x": 1521.0,
+      "y": 697,
+      "escala": 0.56,
+      "de": "Vamos começar pelas",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "seca": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": 0.43,
+      "pose": "olhar",
+      "segundos": 1.3,
+      "alvo": "debinha-crianca"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O cartão com a estrela mostra",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "segundos": 1.32,
+      "alvo": "lembrar"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Eu quero vender",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.51
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mas onde",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "A Debinha leva",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "segundos": 1.7,
+      "alvo": "feirac"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "O Dedé quer comprar",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "segundos": 1.41,
+      "alvo": "debinha-crianca"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Sua vez de brincar",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "pose": "aceno",
+      "segundos": 1.13
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "barraca",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "O cartão com a estrela mostra"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 1.26,
+      "centroX": 960,
+      "centroY": 441,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O cartão com a estrela mostra",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 227,
+          "dy": -53,
+          "escala": 1
+        }
+      ],
+      "ate": "Eu quero vender"
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 1.37,
+      "centroX": 969,
+      "centroY": 407,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Eu quero vender",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 283,
+          "dy": -40,
+          "escala": 1
+        }
+      ],
+      "ate": "Mas onde"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.45,
+      "centroX": 960,
+      "centroY": 386,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Mas onde",
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -290,
+          "dy": 26,
+          "escala": 1
+        }
+      ],
+      "ate": "Olha as barracas"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "horta",
+      "zoom": 1.13,
+      "centroX": 850,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha as barracas",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Tem uma cheia"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "fruta",
+      "zoom": 2.26,
+      "centroX": 696,
+      "centroY": 528,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Tem uma cheia",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Se eu comprar"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "horta",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Se eu comprar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Agora imagine"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "feirac",
+      "zoom": 1.15,
+      "centroX": 960,
+      "centroY": 543,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora imagine",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "A Debinha leva"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1.025,
+      "centroX": 960,
+      "centroY": 533,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A Debinha leva",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "O Dedé quer comprar"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "zoom": 1.025,
+      "centroX": 960,
+      "centroY": 533,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O Dedé quer comprar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Aqui estão"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "opcard",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Aqui estão",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Sua vez de brincar"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.82,
+      "centroX": 960,
+      "centroY": 346,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Sua vez de brincar",
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "dede-crianca", "opfundo0", "opfundo1", "opcard", "opmercado"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Quando vir"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "jogoa",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Quando vir",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["opfundo0", "opfundo1", "opcard", "opmercado"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Quando aparecerem"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "opcard",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Quando aparecerem",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Vamos começar pelas"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "inicioa",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Vamos começar pelas",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ]
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Relacionar o cartão à barraca de limonada",
+      "ilustracao": "barraca"
+    },
+    {
+      "acao": "Distinguir a feira do cartão",
+      "ilustracao": "feirac"
+    }
+  ]
+}

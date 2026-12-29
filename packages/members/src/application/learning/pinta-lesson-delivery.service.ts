@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { DomainError, ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
@@ -12,18 +11,20 @@ import {
 } from '@sistemazero/core/learning'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
+import { pintaLessonSourceKey } from '../../domain/creations/pinta-lesson-seal'
 import { gallerySubmissionReceipt } from '../../domain/learning/gallery-receipt'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { lessonFactAudience } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { GalleryCopyRepository } from '../../domain/ports/gallery-copy-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
 import { stableJson } from '../../domain/shared/stable-json'
-import type { CheckAccessService } from '../access/check-access.service'
 import { assertLessonUnlocked } from '../lesson-locking/lesson-locking'
 import type { SubmitStudioProjectService } from '../submit-studio-project/submit-studio-project.service'
 import type { LearningActor } from './learning.service'
+import type { LessonDeliveryCourseAccess } from './lesson-delivery-protocol'
 import type { PintaLessonSourceService } from './pinta-lesson-source.service'
 import type { SectionProgressionService } from './section-progression.service'
 
@@ -36,15 +37,16 @@ class PintaAlreadyCommitted extends DomainError {
 }
 
 /** The existing generation/retention protocol, for a drawing made inside its lesson. */
+
 export class PintaLessonDeliveryService {
   constructor(
     private readonly courses: CourseRepository,
-    private readonly access: CheckAccessService,
-    private readonly progress: ProgressRepository,
-    private readonly sections: SectionProgressionService,
-    private readonly creations: CreationsRepository,
-    private readonly submissions: StudioSubmissionRepository,
-    private readonly submit: SubmitStudioProjectService,
+    private readonly access: LessonDeliveryCourseAccess,
+    private readonly progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,
+    private readonly sections: Pick<SectionProgressionService, 'assertBlock'>,
+    private readonly creations: Pick<CreationsRepository, 'get'>,
+    private readonly submissions: Pick<StudioSubmissionRepository, 'getOne'>,
+    private readonly submit: Pick<SubmitStudioProjectService, 'execute'>,
     private readonly copies: Pick<GalleryCopyRepository, 'reserve' | 'assertActive'>,
     private readonly source: Pick<PintaLessonSourceService, 'load'>,
   ) {}
@@ -72,6 +74,7 @@ export class PintaLessonDeliveryService {
         lessonId,
       }),
     )
+    const ownerAudience = lessonFactAudience(owner.subjectKind)
     await owned(() =>
       assertLessonUnlocked(
         this.courses,
@@ -105,7 +108,7 @@ export class PintaLessonDeliveryService {
       return { completed: true, result: gallerySubmissionReceipt(previous!) }
     }
     const creation = await owned(() =>
-      this.creations.get(owner.userId, 'lesson-pinta', blockId, course.audience),
+      this.creations.get(owner.userId, 'lesson-pinta', blockId, ownerAudience),
     )
     if (
       !creation ||
@@ -113,15 +116,20 @@ export class PintaLessonDeliveryService {
       creation.accountId !== owner.accountId ||
       creation.tool !== 'lesson-pinta' ||
       creation.itemId !== blockId ||
-      creation.audience !== course.audience ||
+      creation.audience !== ownerAudience ||
       creation.deletedAt ||
       !creation.storageRef ||
       creation.revision !== delivery.sourceRevision ||
       creation.formatVersion !== 8 ||
       creation.parts.length !== 0 ||
       creation.studioSealReceipt ||
-      creation.storageRef !==
-        pintaLessonDraftSealedKey(owner.userId, blockId, creation.revision, course.audience)
+      !pintaLessonSourceKey(
+        creation.storageRef,
+        owner.userId,
+        blockId,
+        creation.revision,
+        ownerAudience,
+      )
     )
       throw new ValidationError(
         'Guarde o desenho completo na sua conta antes de enviar. Se ele mudou, confira a versão e tente novamente.',

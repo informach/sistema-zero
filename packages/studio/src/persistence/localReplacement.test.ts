@@ -1,17 +1,29 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { createRequire } from 'node:module'
+import { AGE_BANDS } from '@sistemazero/core/age-bands'
+import { creatorStorageNamespace } from '@sistemazero/core/creations/storage-namespace'
 import { IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb'
 import { scene4Fixture } from '../../../core/tests/fixtures/pinta-region-scene'
+import {
+  cenaVivaEditorSetup,
+  cenaVivaModeForBand,
+} from '../../../member-shell/src/lib/cena-viva-band'
 import { embedPintaRegionImage } from '../../../pinta/src/export/regionImage'
 import { encodeAssetBase64 } from '../core/assetBinary'
 import { admitPintaRegionalMaterial } from '../core/pintaRegionalMaterial'
 import { createEmptyProject } from '../core/project'
+import { cenaVivaStarterAssets, cenaVivaStarterIR } from '../official-extensions/cena-viva/starter'
 import { loadProjectSnapshotForCloud } from '../projects/importSnapshot'
+import { buildProjectFromIR } from '../projects/projectFromIR'
 import { createGameStorageSession } from '../state/gameStorage'
 import { readAllKeys, readValues } from '../state/idbTransaction'
 import { getProjectStorageScope } from '../state/projectStorageRuntime'
 import { retainedProjectKey } from '../state/retainedProjectStore'
-import { readLocalProjectForReplacement, replaceLocalProject } from './local'
+import {
+  createLocalPersistenceAdapter,
+  readLocalProjectForReplacement,
+  replaceLocalProject,
+} from './local'
 import { replaceLocalProjects } from './localReplacement'
 
 const { createCanvas } = createRequire(new URL('../../../pinta/package.json', import.meta.url))(
@@ -159,3 +171,34 @@ test('um PNG regional adulterado impede a troca inteira antes de criar registros
   await expect(replaceLocalProjects(f.rows, f.storage)).rejects.toThrow()
   expect(await physical(f)).toEqual(before)
 })
+
+for (const palco of ['2d', '3d'] as const) {
+  test(`a Cena Viva ${palco} mantém o palco, os blocos e os materiais no perfil em todas as faixas`, async () => {
+    const profile = `perfil-cena-${palco}`
+    const open = () =>
+      createLocalPersistenceAdapter({ namespace: creatorStorageNamespace(profile, 'kids') })
+    const project = buildProjectFromIR('Primeira criação', cenaVivaStarterIR(palco), {
+      assets: cenaVivaStarterAssets(palco),
+    })
+    await open().save(project)
+    for (const band of AGE_BANDS) {
+      const store = open()
+      const shell = await store.load(project.id)
+      if (!shell || shell.programmingLanguage === 'python' || !store.loadBlocksState)
+        throw Error('Não foi possível reabrir a cena')
+      const setup = cenaVivaEditorSetup(cenaVivaModeForBand(band), shell)
+      expect(setup.blocksOnly).toBe(band === 'faisca')
+      expect(setup.explorador).toBe(band === 'explorador')
+      const blocksState = await store.loadBlocksState(shell)
+      expect(blocksState).toEqual(project.blocksState)
+      expect(shell.installedExtensions).toEqual(project.installedExtensions)
+      expect(shell.assets).toEqual(project.assets)
+      expect(shell.files).toEqual(project.files)
+      await store.save({ ...shell, blocksState, name: `Projeto ${band}` })
+    }
+    const adult = createLocalPersistenceAdapter({
+      namespace: creatorStorageNamespace(profile, 'adult'),
+    })
+    expect(await adult.load(project.id)).toBeNull()
+  })
+}

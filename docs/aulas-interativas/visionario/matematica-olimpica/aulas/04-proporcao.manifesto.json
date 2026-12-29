@@ -1,0 +1,315 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-04-proporcao",
+  "title": "Razões, proporcionalidade e situações que não são proporcionais",
+  "blocks": [
+    {
+      "key": "video-4-ideia",
+      "plannedVideo": "Título: A escala como razão\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-4-ideia-1",
+      "plannedVideo": "Título: Dois mapas, o mesmo segmento\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a distância real é o comprimento no mapa vezes o número da escala.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve a régua até o começo do segmento, ou toque nela.",
+                "hints": [
+                  "Ponha o 0 da régua no começo do segmento.",
+                  "Cada cm do mapa vale 7500 cm de verdade. E 100 cm = 1 m."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 1,
+                  "escala": 7500,
+                  "cm": 4,
+                  "cartas": [3, 4, 5],
+                  "lacunas": [5, 5],
+                  "plano": ["Medir no mapa", "Cada cm vale 7500", "Passar a metros"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Na escala 1 : 7500, o segmento do mapa dá mais ou menos que meio quilômetro na rua?",
+                    "opcoes": ["Mais de meio km", "Menos de meio km"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Na escala 1 : 7500, toda medida do mapa vira 7500 vezes a de verdade.",
+                    "casos": [
+                      "A cor da rua no mapa",
+                      "O ângulo de 90° de uma esquina",
+                      "O contorno de uma quadra: 10 cm"
+                    ],
+                    "pergunta": "Quando o fator 7500 vale de verdade?",
+                    "condicoes": [
+                      "Quando a figura é um quadrado.",
+                      "Quando a medida passa de 1 cm.",
+                      "Quando a medida é um comprimento."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 4,
+                    "erros": [
+                      {
+                        "valor": 3,
+                        "fala": "O segmento passa do 3. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 5,
+                        "fala": "O segmento termina antes do 5. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 30000,
+                      "erros": [
+                        {
+                          "valor": 3000,
+                          "fala": "Faltou um zero? Confira quanto vale cada um dos cm do segmento."
+                        }
+                      ],
+                      "outro": "Olhe o contador: quatro cm de 7500 cm cada."
+                    },
+                    {
+                      "certo": 300,
+                      "erros": [
+                        {
+                          "valor": 30000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 3000,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Divida os centímetros por 100."
+                    }
+                  ],
+                  "falas": [
+                    "Leve a régua até o começo do segmento, ou toque nela.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 4 cm. Cada cm do mapa vale 7500 cm de verdade. Toque em cada cm.",
+                    "Quatro cm: complete o registro. 4 × 7500 é igual a quanto?",
+                    "Isso: 30000 cm. Agora passe para metros: 100 cm = 1 m."
+                  ],
+                  "explanation": "Isso! 4 × 7500 cm = 30000 cm, que são 300 m.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Cor não é medida: nem testa a afirmação.",
+                      "A esquina tem 90° no mapa e 90° na rua: o ângulo não vira 7500 vezes. A afirmação cai!",
+                      "Contorno é comprimento: 10 cm viram 75000 cm, 750 m. Este caso só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "A esquina de uma quadra quadrada tem 90° no mapa e na rua.",
+                      "Um ângulo nem se mede em cm, e o de 90° continua 90° na rua.",
+                      "Isso! 4 × 7500 cm = 30000 cm, que são 300 m."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: com o mesmo segmento, a distância real acompanha o número da escala.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a escala é 1 : 4500. Meça o segmento com a régua.",
+                "hints": [
+                  "Meça, conte os cm e passe para metros: 100 cm = 1 m.",
+                  "Com 1 : 4500, cada cm do mapa vale 4500 cm de verdade."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 2,
+                  "escala": 4500,
+                  "cm": 4,
+                  "cartas": [3, 4, 5],
+                  "lacunas": [5],
+                  "plano": ["Medir no mapa", "Cada cm vale 4500", "Passar a metros"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "De 1 : 7500 para 1 : 4500, no mesmo segmento: a distância fica com que fração dos 300 m?",
+                    "opcoes": ["Três quintos", "Metade", "Cinco terços"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Quando o número da escala cai, a distância real cai na mesma razão.",
+                    "casos": [
+                      "Mesmo segmento: 1 : 7500 → 1 : 4500",
+                      "Outro mapa: 1 : 4500 e um segmento de 8 cm",
+                      "A mesma escala, outro dia"
+                    ],
+                    "pergunta": "Quando a distância real acompanha a escala?",
+                    "condicoes": [
+                      "Quando o segmento medido é o mesmo.",
+                      "Quando as escalas são múltiplas de 100.",
+                      "Quando a escala nova é menor que a antiga."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 4,
+                    "erros": [
+                      {
+                        "valor": 3,
+                        "fala": "O segmento passa do 3. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 5,
+                        "fala": "O segmento termina antes do 5. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 180,
+                      "erros": [
+                        {
+                          "valor": 18000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 1800,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        },
+                        {
+                          "valor": 300,
+                          "fala": "Essa é a distância da escala de antes. Confira quanto vale cada cm agora."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Divida os centímetros por 100."
+                    }
+                  ],
+                  "falas": [
+                    "Agora a escala é 1 : 4500. Meça o segmento com a régua.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 4 cm. Cada cm do mapa vale 4500 cm de verdade. Toque em cada cm.",
+                    "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
+                  ],
+                  "explanation": "Isso! 4 × 4500 cm = 18000 cm, que são 180 m: três quintos dos 300 m, como 4500 é três quintos de 7500.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "300 m viram 180 m: três quintos, como a escala. Este caso só confirma.",
+                      "8 × 4500 cm = 36000 cm = 360 m: a escala caiu e a distância subiu. A afirmação cai!",
+                      "A escala não mudou: nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 4 × 4500 cm = 18000 cm, que são 180 m: três quintos dos 300 m, como 4500 é três quintos de 7500.",
+                      "7500 e 4500 são múltiplos de 100, e com 8 cm dá 360 m, mais que os 300.",
+                      "4500 é menor que 7500, e com 8 cm a distância sobe para 360 m."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-4-conferir",
+      "plannedVideo": "Título: Prova ou contraexemplo: a corrida que dobra\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A escala como razão",
+      "objective": "Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Dois mapas, o mesmo segmento",
+      "objective": "Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Prova ou contraexemplo: a corrida que dobra",
+      "objective": "Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-4-ideia-2",
+    "video-4-ideia-3",
+    "video-4-ideia-4",
+    "video-4-ideia-5"
+  ]
+}

@@ -8,5 +8,5 @@ import { EmbeddedAppLoading } from '@/components/kids/embedded-app-loading'
  * troca entre elas aparece como um piscar. Não duplique as classes aqui.
  */
 export default function PensaLoading() {
-  return <EmbeddedAppLoading label="Carregando o Pensa…" />
+  return <EmbeddedAppLoading label="Carregando o Pensa…" ferramenta="pensa" />
 }

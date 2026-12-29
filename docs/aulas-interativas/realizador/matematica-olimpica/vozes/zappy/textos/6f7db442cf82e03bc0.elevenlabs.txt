@@ -1,0 +1,1 @@
+[engaging, conversational voice] Na linha de baixo é sempre 1. No (2, 1) chegam 0 da esquerda e 1 de baixo. Siga.

@@ -17,7 +17,7 @@ import { classicShellUrlFromEnv } from '@sistemazero/core/studio/classic-shell'
 const RUNTIME = 'https://sistemazero-studio-runtime-staging.example.workers.dev'
 const CONFIGS = [
   path.join(import.meta.dir, '..', 'next.config.ts'),
-  path.join(import.meta.dir, '..', '..', 'community', 'next.config.ts'),
+  path.join(import.meta.dir, '..', '..', 'familia', 'next.config.ts'),
 ]
 
 async function frameSrcs(config: string, env: Record<string, string>): Promise<string[]> {

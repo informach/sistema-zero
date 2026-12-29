@@ -1,0 +1,1199 @@
+/**
+ * O desenho em PIXEL de cada faixa (`FAIXA_NO_PIXEL`, 17/12/2026, plano §3): a casca da Faísca ao
+ * Arquiteto para o personagem (`pixel-sprite`) e o cenário (`pixel-background`) de pixel. Mapas e
+ * peças seguem no editor comum. Decisão dela: o Admin cria o bloco de aula do Pinta em pixel por
+ * padrão, e os blocos usam a tela da faixa de quem estuda; então esta casca vale FORA e DENTRO da
+ * aula (com `FAIXA_NA_AULA.liga`, pelo `useFaixaNaAula`).
+ *
+ * ⭐ Uma casca, o MESMO motor: por dentro é o `PixelCanvas` de sempre (o palco, a seleção com a
+ * barra do pedaço, o desfazer e o autosave do editor comum), e as ações são as das stores de sessão
+ * e de editor que o editor comum já usa. Cada ação é UM commit (um Desfazer). As partes de cada
+ * faixa moram em arquivos próprios: `PixelQuadros` (quadros e Estados), `PixelCamadas`,
+ * `PixelPaineis` (Plano e Conferir no jogo) e `PixelArquiteto` (contextos, decisões, cores com nome).
+ *
+ * O que cada faixa tem (ferramentas pelo dicionário comum, `pixelFaixa.ts`):
+ * - Faísca: Lápis grosso, Apagar, Balde; 9 cores; grade; "Pronto!".
+ * - Explorador: + Linha, Retângulo, Círculo, Pegar cor, Espelho; quadros curtos com "Ver mexer".
+ * - Construtor: + Escolher (e mover); camadas com nome; quadros; Plano.
+ * - Inventor: + Trocar cor, girar e espelhar (o pedaço escolhido ou, sem pedaço, o quadro); 12
+ *   quadros com papel de seda; Conferir no jogo.
+ * - Arquiteto: o do Inventor + Contextos com critérios, Comparar A|B, cores com nome, Decisões,
+ *   Estados, Arquivo (PNG e `.pinta.json`) e "Usar no jogo" no Conferir no jogo (18/12/2026).
+ * - Visionário (18/12/2026): o do Arquiteto + Proposta, Testar (Contextos, Pessoas, Custo), Entrega
+ *   (no lugar do Arquivo, com os mesmos arquivos e o "Usar no jogo"), os Apoios dele, a intenção
+ *   nos Estados, Protótipo | Arte final (4 cinzas da paleta; passar para a arte guarda a versão
+ *   "Protótipo"), Versões dentro do desenho (`core/pixelVersions.ts`, painel `PixelVersoes.tsx`),
+ *   os estudos do "Começar por aqui", o "Trazer de volta" e o Zappy só com "Pedir uma dica". Os
+ *   painéis são os do vetor (`VisionarioPaineis`, `VisionarioTarefas`); o do pixel mora em
+ *   `PixelVisionario.tsx`.
+ *
+ * Na aula: some a ferramenta que a professora não liberou (nunca com cadeado), o Voltar some
+ * (`onBack` nulo), o Arquivo do Arquiteto só aparece com `podeExportar`, sem "Usar no jogo" nem
+ * redimensionar, e o "Pronto!" envia o bloco
+ * (`useProntoDaFaixa`) e mostra a festa sem "Meus desenhos".
+ */
+
+import { INVENTOR_CHECK_IDS, inventorCheckState } from '@sistemazero/core/creations/inventor-work'
+import { resumoDosTestes } from '@sistemazero/core/creations/visionario-work'
+import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
+import {
+  Ajuste,
+  Ajustes,
+  type CorDeFuncao,
+  CoresDaFerramenta,
+  type IdDoPainel,
+  Instrumento,
+  Instrumentos,
+  LadoDaFerramenta,
+} from '@sistemazero/ui/kids'
+import { RodapeDaFerramenta, ZappyDaFerramenta } from '@sistemazero/ui/kids/galeria'
+import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { activeBitmapOf, withActiveCels } from '../../../../core/assetEdit'
+import { colorNameFor } from '../../../../core/colorName'
+import { COPY } from '../../../../core/copy'
+import { newId } from '../../../../core/id'
+import { restorePixelVersion, savePixelVersion } from '../../../../core/pixelVersions'
+import {
+  isPixelLayeredKind,
+  type PixelLayeredAsset,
+  resolveAssetPalette,
+} from '../../../../core/project'
+import { triggerDownload } from '../../../../export/download'
+import { bitmapToPngDataUrl, dataUrlToBlob } from '../../../../export/png'
+import { buildStudioMapBundle } from '../../../../export/studioMapBundle'
+import { hasLockedLayer } from '../../../../pixel/layers'
+import { flipHorizontal, flipVertical, rotate90 } from '../../../../pixel/ops'
+import { type PintaSessionTool, ZOOM_LEVELS } from '../../../../state/sessionStore'
+import { usePintaApp } from '../../../appContext'
+import { usePintaHostChrome } from '../../../hostChrome'
+import {
+  Circle,
+  Eraser,
+  FlipHorizontal,
+  FlipHorizontal2,
+  FlipVertical2,
+  Grid3x3,
+  type LucideIcon,
+  PaintBucket,
+  PaintRoller,
+  Pencil,
+  Pipette,
+  Replace,
+  RotateCw,
+  Slash,
+  Square,
+  SquareDashed,
+} from '../../../ui/icons'
+import { useToast } from '../../../ui/Toast'
+import { BarraDoPinta } from '../../BarraDoPinta'
+import { useEditor, useEditorStores, useSession } from '../../editorContext'
+import { MedidaDoQuadro } from '../../MedidaDoQuadro'
+import { PixelCanvas, type PixelSelectionControl, type PixelSelectionKind } from '../../PixelCanvas'
+import { TelaDoPinta } from '../../TelaDoPinta'
+import { useStudioResync } from '../../useStudioResync'
+import { toolShortcutMap, useToolShortcuts } from '../../useToolShortcuts'
+import { ARQUITETO_COPY as A } from '../arquitetoCopy'
+import type { FaixaDoEditor } from '../faiscaEditor'
+import { useFaixaNaAula } from '../faixaNaAula'
+import { Festa, useProntoDaFaixa } from '../ProntoDaFaixa'
+import { proporcaoDaFolha } from '../proporcaoDaFolha'
+import { useTrazerDeVolta } from '../useTrazerDeVolta'
+import {
+  type ApoiosDoVisionario,
+  PainelApoiosDoVisionario,
+  PainelEntrega,
+  PainelProposta,
+} from '../VisionarioPaineis'
+import {
+  type EstadoDoMostrar,
+  FaseDoDesenhoBloco,
+  IntencaoDoEstado,
+  type SubDoTestar,
+} from '../VisionarioTarefas'
+import {
+  comCriteriosDaParte,
+  comIntencao,
+  decisaoDosTestes,
+  estadosEmPalavras,
+  type FaseDoDesenho,
+  faseDe,
+  kbEmTexto,
+  MOSTRAR_POR,
+  metaDePeso,
+  novoCriterioNaProposta,
+  propostaDe,
+  trabalhoDoVisionario,
+  voltarAoPrototipo,
+} from '../visionario'
+import { VISIONARIO_COPY as V } from '../visionarioCopy'
+import {
+  CorComNome,
+  PainelApoiosDoArquiteto,
+  PainelContextos,
+  PainelDecisoes,
+} from './PixelArquiteto'
+import { PixelCamadas } from './PixelCamadas'
+import { PainelArquivoDoPixel, PainelComparar } from './PixelComparar'
+import { PixelImagem } from './PixelImagem'
+import { PainelConferirDoPixel, PainelPlanoDoPixel } from './PixelPaineis'
+import { PixelEstados, PixelQuadros, PixelTocador } from './PixelQuadros'
+import { PainelVersoesDoPixel } from './PixelVersoes'
+import { PainelTestarDoPixel } from './PixelVisionario'
+import {
+  type AjusteDoPixel,
+  ajustesDoPixel,
+  cinzasDaPaleta,
+  coresDaFaixa,
+  desenhoDoQuadro,
+  FAISCA_PIXEL_GROSSURA,
+  type FaixaDoPixel,
+  faixaChega,
+  ferramentasDoPixel,
+  impressaoDoPixel,
+  nomesDasCores,
+  type PixelToolDaFaixa,
+  pesoDoPixel,
+  quadrosMaxDoPixel,
+} from './pixelFaixa'
+import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
+import { abrirEstudoNoPixel, passarParaArteNoPixel, sairDoEstudoNoPixel } from './versoesDoPixel'
+
+/** O ícone e o ladrilho de cada ferramenta (as cores da paleta da plataforma). */
+const VISUAL: Record<PixelToolDaFaixa['id'], { icone: LucideIcon; cor: CorDeFuncao }> = {
+  pencil: { icone: Pencil, cor: 'laranja' },
+  eraser: { icone: Eraser, cor: 'vermelho' },
+  fill: { icone: PaintBucket, cor: 'verde' },
+  recolor: { icone: Replace, cor: 'teal' },
+  select: { icone: SquareDashed, cor: 'azul' },
+  line: { icone: Slash, cor: 'teal' },
+  rect: { icone: Square, cor: 'roxo' },
+  ellipse: { icone: Circle, cor: 'roxo' },
+  picker: { icone: Pipette, cor: 'rosa' },
+}
+
+/** As ferramentas que têm grossura (a régua da sessão vai de 1 a 3). */
+const COM_GROSSURA: ReadonlySet<string> = new Set(['pencil', 'eraser', 'line', 'rect', 'ellipse'])
+
+/** As classes da raiz: a régua de cada faixa é a das cascas de vetor (`.pin-faisca--*`). */
+type PainelDoPixel =
+  | 'plano'
+  | 'no-jogo'
+  | 'contextos'
+  | 'comparar'
+  | 'decisoes'
+  | 'arquivo'
+  | 'apoios'
+  | 'testar'
+  | 'proposta'
+  | 'entrega'
+  | 'versoes'
+
+/** Os apoios do Visionário que valem no pixel (sem números, graus, original nem atalhos). */
+const CHAVES_DO_VISIONARIO: readonly (keyof ApoiosDoVisionario)[] = [
+  'zappySoQuandoPedir',
+  'ouvir',
+  'menosMovimento',
+  'tritanopia',
+]
+
+/** O desenho em pixel na faixa: só monta quando o asset aberto é de pixel. */
+export function FaiscaPixelEditor({
+  onBack,
+  closing,
+  band,
+}: {
+  /** Salva e volta para a galeria (o Voltar do editor comum). `null` numa aula. */
+  onBack: (() => void) | null
+  closing: boolean
+  /** A faixa EXATA (o `EditorScreen` compara pelo nome). */
+  band: FaixaDoEditor
+}): JSX.Element | null {
+  const kind = useEditor((state) => state.asset.kind)
+  if (kind !== 'pixel-sprite' && kind !== 'pixel-background') return null
+  return <CascaDoPixel onBack={onBack} closing={closing} band={band} />
+}
+
+function CascaDoPixel({
+  onBack,
+  closing,
+  band,
+}: {
+  onBack: (() => void) | null
+  closing: boolean
+  band: FaixaDoPixel
+}): JSX.Element {
+  const { editor, session } = useEditorStores()
+  const { adapter, gallery } = usePintaApp()
+  const { showToast } = useToast()
+  const aula = useFaixaNaAula()
+  const hostChrome = usePintaHostChrome()
+  const askHelp = hostChrome?.askHelp ?? null
+  const askGuidance = hostChrome?.askGuidance ?? null
+  const asset = useEditor((state) => state.asset) as PixelLayeredAsset
+  const savedAsset = useEditor((state) => state.savedAsset)
+  const tool = useSession((state) => state.tool)
+  const color = useSession((state) => state.color)
+  const brushSize = useSession((state) => state.brushSize)
+  const showGrid = useSession((state) => state.showGrid)
+  const mirrorX = useSession((state) => state.mirrorX)
+  const filled = useSession((state) => state.filled)
+  const onion = useSession((state) => state.onion)
+  const animationId = useSession((state) => state.animationId)
+  const frameIndex = useSession((state) => state.frameIndex)
+  const layerId = useSession((state) => state.layerId)
+  const pronto = useProntoDaFaixa(band, onBack)
+  const [recado, setRecadoDaTela] = useState<string | null>(null)
+  // O recado tem texto da pessoa (`fixa: false`)? Então o Ouvir lê a frase da ferramenta.
+  const [recadoFixo, setRecadoFixo] = useState(true)
+  const [painel, setPainel] = useState<PainelDoPixel | null>(null)
+  const [tocando, setTocando] = useState(false)
+  const [tritanopia, setTritanopia] = useState(false)
+  const [usando, setUsando] = useState(false)
+  const [ocupado, setOcupado] = useState(false)
+  // O pedaço escolhido no palco: com ele, girar e espelhar valem só para o pedaço.
+  const pedacoRef = useRef<PixelSelectionControl | null>(null)
+  const [selecao, setSelecao] = useState<PixelSelectionKind>('none')
+  const folhaRef = useRef<HTMLDivElement>(null)
+  // Visionário: o Testar (a aba, as confirmações e o "Mostrar por 5 s", só da tela), a dica pedida
+  // e os apoios dele. Nada disso vai ao documento.
+  const [sub, setSub] = useState<SubDoTestar>('contextos')
+  const [preparo, setPreparo] = useState({ topou: false, parar: false })
+  const [mostrar, setMostrar] = useState<EstadoDoMostrar>('pronto')
+  const esconder = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [dicaAberta, setDicaAberta] = useState(false)
+  const [apoiosDoVisionario, setApoiosDoVisionario] = useState({
+    zappySoQuandoPedir: true,
+    ouvir: true,
+    menosMovimento: false,
+  })
+  const [emDia, setEmDia] = useState(false)
+  // O estudo aberto (Começar por aqui): a versão temporária e o nome dele. Nunca na aula.
+  const [estudo, setEstudo] = useState<{ id: string; titulo: string } | null>(null)
+  const trazerDeVolta = useTrazerDeVolta()
+
+  /** A fala da tela. `fixa: false` = tem texto da pessoa (nunca vai à voz). */
+  function setRecado(texto: string | null, fixa = true): void {
+    setRecadoDaTela(texto)
+    setRecadoFixo(fixa)
+  }
+
+  const colors = useMemo(() => resolveAssetPalette(asset), [asset])
+  const personagem = asset.kind === 'pixel-sprite'
+  const ferramentas = ferramentasDoPixel(band, aula.liberada)
+  const ajustes = ajustesDoPixel(band, aula.liberada)
+  const temAjuste = (id: AjusteDoPixel) => ajustes.includes(id)
+  const idsDasFerramentas = ferramentas.map((item) => item.id).join(',')
+  const quadrosMax = quadrosMaxDoPixel(band)
+  // O Visionário leva o Arquiteto inteiro por baixo.
+  const arquiteto = faixaChega(band, 'arquiteto')
+  const visionario = band === 'visionario'
+  const trabalho = trabalhoDoVisionario(asset)
+  // Na aula, os critérios da parte entram no documento (Proposta e Arquiteto, ids `parte-N`) na
+  // primeira gravação da Proposta ou de um teste, como no vetor e no Molda.
+  const parteDaAula = visionario && aula.naAula ? aula.proposta?.criterios : undefined
+  const assetDaProposta = useMemo(
+    () => comCriteriosDaParte(asset, parteDaAula),
+    [asset, parteDaAula],
+  )
+  const fase: FaseDoDesenho = faseDe(trabalho)
+  const prototipo = visionario && fase === 'prototipo'
+  const cinzas = useMemo(() => cinzasDaPaleta(colors), [colors])
+  const ref = { animationId, frameIndex, layerId }
+  const desenho = desenhoDoQuadro(asset, ref)
+
+  // O reenvio ao Estúdio depois de salvar: a casca não monta o `EditorTopbar`, onde ele mora. Na
+  // aula nunca (o desenho é do bloco, como nas cascas de vetor).
+  useStudioResync({
+    asset: savedAsset,
+    animationId,
+    frameIndex,
+    gallery,
+    send: aula.naAula ? undefined : adapter.resyncToStudio,
+    onFailure: (message) => showToast(message ?? COPY.editor.studioSyncFailed),
+  })
+
+  // A Faísca pinta com o "Lápis grosso" (a régua da sessão vai de 1 a 3).
+  const armado = useRef(false)
+  useLayoutEffect(() => {
+    if (armado.current) return
+    armado.current = true
+    if (band === 'faisca') session.getState().setBrushSize(FAISCA_PIXEL_GROSSURA)
+  }, [band, session])
+
+  // A ferramenta na mão está sempre no trilho: uma que a faixa não tem (ou que a aula não
+  // liberou) volta para a primeira do trilho.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `idsDasFerramentas` resume a lista
+  useEffect(() => {
+    const primeira = ferramentas[0]
+    if (primeira && !ferramentas.some((item) => item.id === tool))
+      session.getState().setTool(primeira.id as PintaSessionTool)
+  }, [tool, idsDasFerramentas, session])
+
+  // A folha inteira à vista: o maior degrau de zoom em que o desenho cabe no palco.
+  useLayoutEffect(() => {
+    const folha = folhaRef.current
+    if (!folha) return
+    const largura = desenho?.width ?? 0
+    const altura = desenho?.height ?? 0
+    function caber(): void {
+      if (!folha || !largura || !altura) return
+      const w = folha.clientWidth - 32
+      const h = folha.clientHeight - 32
+      if (w <= 0 || h <= 0) return
+      const cabem = ZOOM_LEVELS.filter((nivel) => largura * nivel <= w && altura * nivel <= h)
+      session.getState().setZoom(cabem.length ? Math.max(...cabem) : Math.min(...ZOOM_LEVELS))
+    }
+    caber()
+    if (typeof ResizeObserver === 'undefined') return
+    const observador = new ResizeObserver(caber)
+    observador.observe(folha)
+    return () => observador.disconnect()
+  }, [desenho?.width, desenho?.height, session])
+
+  // As letras do dicionário comum, só das ferramentas que aparecem. A lista muda só quando os ids
+  // mudam (`idsDasFerramentas`); sem o memo o atalho se registraria de novo a cada render.
+  const atalhos = useMemo(
+    () =>
+      toolShortcutMap(
+        idsDasFerramentas
+          .split(',')
+          .filter(Boolean)
+          .map((id) => ({
+            id: id as PixelToolDaFaixa['id'],
+            shortcut: PINTA_PIXEL_TOOL_NAMES[id as PixelToolDaFaixa['id']].tecla,
+          })),
+      ),
+    [idsDasFerramentas],
+  )
+  useToolShortcuts(atalhos, (id) => escolherFerramenta(id))
+
+  function escolherFerramenta(id: PixelToolDaFaixa['id']): void {
+    session.getState().setTool(id as PintaSessionTool)
+    setRecado(null)
+  }
+
+  function escolherCor(index: number): void {
+    const s = session.getState()
+    s.setColor(index)
+    // Com a Borracha ou o Pegar cor na mão, a cor nova pede o Lápis (se ele estiver no trilho).
+    if ((s.tool === 'eraser' || s.tool === 'picker') && ferramentas.some((f) => f.id === 'pencil'))
+      s.setTool('pencil')
+    setRecado(P.falaCor)
+  }
+
+  /**
+   * Espelhar ou girar: com um pedaço escolhido, SÓ o pedaço (levantado, como o espelhar da barra do
+   * palco; assenta num commit ao sair do Escolher ou tocar fora). Sem pedaço, o QUADRO inteiro
+   * (todas as camadas juntas), num commit.
+   */
+  function girarOuEspelhar(op: 'flipH' | 'flipV' | 'rotate'): void {
+    const pedaco = pedacoRef.current
+    if (selecao !== 'none' && pedaco) {
+      const resultado = op === 'rotate' ? pedaco.rotate() : pedaco.flip(op === 'flipH' ? 'h' : 'v')
+      if (resultado === 'ok') {
+        setRecado(op === 'rotate' ? P.falaGirouPedaco : P.falaEspelhouPedaco)
+        return
+      }
+      if (resultado === 'travada') {
+        setRecado(P.pedacoTravado)
+        return
+      }
+      if (resultado === 'naoCabe') {
+        setRecado(P.pedacoNaoCabe)
+        return
+      }
+    }
+    const state = editor.getState()
+    const atual = state.asset
+    if (!isPixelLayeredKind(atual)) return
+    if (hasLockedLayer(atual)) {
+      setRecado(P.giroTravado)
+      return
+    }
+    const transform = op === 'flipH' ? flipHorizontal : op === 'flipV' ? flipVertical : rotate90
+    const next = withActiveCels(atual, ref, transform)
+    if (next !== atual && state.commit(next))
+      setRecado(op === 'rotate' ? P.falaGirou : P.falaEspelhou)
+  }
+
+  function trocarPainel(next: PainelDoPixel): void {
+    setPainel((atual) => (atual === next ? null : next))
+  }
+
+  /**
+   * "Usar no jogo" (Arquiteto), como o Inventor faz: só com as três conferências do Conferir no
+   * jogo em dia; grava (flush) e manda pelo `sendToStudio` do host. O botão só existe fora da aula,
+   * com `projectRef` e `sendToStudio`.
+   */
+  async function usarNoJogo(): Promise<void> {
+    if (usando) return
+    const atual = editor.getState().asset
+    if (!isPixelLayeredKind(atual)) return
+    const agora = await impressaoDoPixel(atual)
+    const faltam = INVENTOR_CHECK_IDS.filter(
+      (id) => inventorCheckState(atual.checks, id, agora) !== 'conferido',
+    )
+    if (faltam.length > 0) {
+      const nomes = faltam.map((id) => COPY.inventor.faltaNomes[id])
+      setRecado(
+        COPY.inventor.falta(
+          nomes.length < 2 ? nomes.join('') : `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}`,
+        ),
+      )
+      return
+    }
+    if (!adapter.sendToStudio || !atual.projectRef) {
+      setRecado(COPY.inventor.semJogo)
+      return
+    }
+    setUsando(true)
+    try {
+      const flushed = await editor.getState().flush()
+      if (!flushed.ok) {
+        showToast(flushed.error)
+        return
+      }
+      const payload = await buildStudioMapBundle(
+        editor.getState().asset,
+        gallery.getState().assets,
+        { animationId, frameIndex },
+      )
+      if (!payload) {
+        showToast(COPY.sendToStudio.error)
+        return
+      }
+      const result = await adapter.sendToStudio(payload)
+      if (!result.ok) {
+        showToast(result.error ?? COPY.sendToStudio.error)
+        return
+      }
+      setRecado(COPY.inventor.foiParaOJogo)
+    } catch {
+      showToast(COPY.sendToStudio.error)
+    } finally {
+      setUsando(false)
+    }
+  }
+
+  /** O `.pinta.json` editável (o mesmo caminho do Arquivo do Inventor). */
+  async function baixarEditavel(): Promise<void> {
+    if (ocupado) return
+    setOcupado(true)
+    try {
+      const atual = editor.getState().asset
+      const { workshopAssetBundleToJson } = await import('../../../../export/workshopDocument')
+      const result = await workshopAssetBundleToJson(atual, gallery.getState().assets)
+      if (!result.ok) {
+        showToast(COPY.exportDialog.editableFailed)
+        return
+      }
+      triggerDownload(
+        new Blob([result.json], { type: 'application/json' }),
+        `${atual.name}.pinta.json`,
+      )
+      // Sem o nome do desenho (texto da criança): a fala vai ao Ouvir.
+      setRecado(P.falaBaixado)
+    } catch {
+      showToast(COPY.exportDialog.editableFailed)
+    } finally {
+      setOcupado(false)
+    }
+  }
+
+  /** O PNG do quadro de agora (as camadas visíveis achatadas, 1:1). */
+  function exportarImagem(): void {
+    if (ocupado) return
+    const atual = editor.getState().asset
+    if (!isPixelLayeredKind(atual)) return
+    try {
+      const quadro = desenhoDoQuadro(atual, ref)
+      const dataUrl = quadro ? bitmapToPngDataUrl(quadro, resolveAssetPalette(atual)) : null
+      const blob = dataUrl ? dataUrlToBlob(dataUrl) : null
+      if (!quadro || !blob) {
+        showToast(COPY.toast.downloadError)
+        return
+      }
+      triggerDownload(blob, `${atual.name}.png`)
+      try {
+        adapter.onImageExported?.({ id: atual.id, name: atual.name }, 'png')
+      } catch {
+        // O registro na conta é um extra: a imagem já foi baixada.
+      }
+      setRecado(P.falaImagem(COPY.inventor.dimensao(quadro.width, quadro.height)))
+    } catch {
+      showToast(COPY.toast.downloadError)
+    }
+  }
+
+  // ── Visionário ─────────────────────────────────────────────────────────────
+
+  /** Um commit do documento (um Desfazer). O mesmo desenho não vira entrada. */
+  function commitDoc(next: PixelLayeredAsset): boolean {
+    const state = editor.getState()
+    if (next === state.asset) return false
+    return state.commit(next)
+  }
+
+  function atual(): PixelLayeredAsset | null {
+    const agora = editor.getState().asset
+    return isPixelLayeredKind(agora) ? agora : null
+  }
+
+  const proposta = propostaDe(trabalho)
+  const testes = trabalho.testes ?? []
+  const resumo = resumoDosTestes(testes)
+  // Na aula, os critérios da parte também entram no documento (`parte-N`): um nome aparece uma vez.
+  const nomesDosCriterios = [
+    ...new Set([
+      ...(aula.proposta?.criterios ?? []),
+      ...proposta.criterios.map((item) => item.nome),
+    ]),
+  ]
+  const subs: readonly SubDoTestar[] =
+    aula.naAula && !aula.proposta?.pedirTeste
+      ? ['contextos', 'custo']
+      : ['contextos', 'pessoas', 'custo']
+
+  /**
+   * Protótipo | Arte final, num commit. Para a arte, guarda a versão "Protótipo" e escreve
+   * `fase`/`prototipoVersao` juntos (como o `passarParaArte` do vetor); de volta, só a fase.
+   */
+  function trocarFase(proxima: FaseDoDesenho): void {
+    const agora = atual()
+    if (!agora || proxima === fase) return
+    if (proxima === 'arte') {
+      const feito = passarParaArteNoPixel(agora, { now: Date.now(), id: newId() })
+      if (!feito || !commitDoc(feito)) {
+        setRecado(V.prototipoNaoCoube)
+        return
+      }
+      setRecado(P.falaArte)
+      return
+    }
+    if (commitDoc(voltarAoPrototipo(agora))) setRecado(V.voltouAoPrototipo)
+  }
+
+  /** Depois de trocar o desenho por um retrato: o quadro, a animação e a camada existem. */
+  function ajustarSessao(next: PixelLayeredAsset): void {
+    const s = session.getState()
+    if (next.kind === 'pixel-sprite' && !next.animations.some((a) => a.id === s.animationId)) {
+      const primeira = next.animations[0]
+      if (primeira) s.selectAnimation(primeira.id)
+    }
+    if (s.layerId !== null && !next.layers.some((layer) => layer.id === s.layerId))
+      s.selectLayer(null)
+    s.selectFrame(0)
+  }
+
+  // ── Versões (dentro do desenho) e estudos ─────────────────────────────────
+
+  function guardarVersao(nome: string, porque: string): boolean {
+    const limpo = nome.trim()
+    if (!limpo) {
+      setRecado(COPY.inventor.versaoSemNome)
+      return false
+    }
+    const agora = atual()
+    if (!agora) return false
+    const next = savePixelVersion(agora, { name: limpo, now: Date.now(), id: newId(), why: porque })
+    if (!next) {
+      setRecado(COPY.inventor.versaoGrande)
+      return false
+    }
+    if (!commitDoc(next)) return false
+    // O nome é texto da pessoa: a frase não vai à voz.
+    setRecado(COPY.inventor.versaoGuardada(limpo), false)
+    return true
+  }
+
+  function voltarAVersao(id: string): void {
+    const agora = atual()
+    if (!agora) return
+    const nome = agora.versions?.find((versao) => versao.id === id)?.name ?? ''
+    const next = restorePixelVersion(agora, id, { now: Date.now(), newId: newId() })
+    if (!next || !commitDoc(next)) {
+      setRecado(COPY.inventor.naoVoltou)
+      return
+    }
+    ajustarSessao(next)
+    setPainel(null)
+    setRecado(COPY.inventor.voltou(nome), false)
+  }
+
+  /** Abrir um estudo: uma versão temporária guarda o desenho de agora (um commit). */
+  function abrirUmEstudo(titulo: string): boolean {
+    if (aula.naAula || estudo) return false
+    const agora = atual()
+    const id = newId()
+    const next = agora ? abrirEstudoNoPixel(agora, titulo, { now: Date.now(), id }) : null
+    if (!next || !commitDoc(next)) {
+      setRecado(A.estudoNaoAbriu)
+      return false
+    }
+    setEstudo({ id, titulo })
+    return true
+  }
+
+  /** "Voltar ao desenho": o desenho volta e o estudo fica em Versões com o nome dele. */
+  function sairDoEstudoAgora(): void {
+    if (!estudo) return
+    const agora = atual()
+    const next = agora
+      ? sairDoEstudoNoPixel(agora, estudo.id, estudo.titulo, { now: Date.now(), newId: newId() })
+      : null
+    setEstudo(null)
+    if (!next || !commitDoc(next)) {
+      setRecado(COPY.inventor.naoVoltou)
+      return
+    }
+    ajustarSessao(next)
+    setRecado(A.estudoSaiu)
+  }
+
+  // No protótipo a cor na mão é uma das cinzas (a paleta mostrada).
+  useEffect(() => {
+    const primeira = cinzas[0]
+    if (!prototipo || primeira === undefined || cinzas.includes(color)) return
+    session.getState().setColor(primeira)
+  }, [prototipo, cinzas, color, session])
+
+  function abrirTestar(proxima: SubDoTestar): void {
+    setSub(subs.includes(proxima) ? proxima : 'contextos')
+    setPainel('testar')
+    setRecado(V.subFala[subs.includes(proxima) ? proxima : 'contextos'])
+  }
+
+  function mostrarAgora(): void {
+    if (!preparo.topou || !preparo.parar) {
+      setRecado(V.mostrarAntes)
+      return
+    }
+    if (mostrar === 'mostrando') return
+    if (esconder.current) clearTimeout(esconder.current)
+    setMostrar('mostrando')
+    setRecado(V.mostrando)
+    esconder.current = setTimeout(() => {
+      esconder.current = null
+      setMostrar('escondido')
+      setRecado(V.escondido)
+    }, MOSTRAR_POR.ms)
+  }
+  useEffect(
+    () => () => {
+      if (esconder.current) clearTimeout(esconder.current)
+    },
+    [],
+  )
+
+  function guardarIntencao(texto: string): void {
+    const agora = atual()
+    if (agora && commitDoc(comIntencao(agora, agora.id, texto))) setRecado(V.intencaoGuardada)
+  }
+
+  function virarDecisao(): void {
+    const agora = atual()
+    if (!agora) return
+    if (testes.length === 0) {
+      setRecado(V.viraDecisaoSemTestes)
+      return
+    }
+    const next = decisaoDosTestes(agora, resumo, new Date().toISOString())
+    if (!next) {
+      setRecado(V.viraDecisaoSemCriterio)
+      return
+    }
+    if (!commitDoc(next)) return
+    setPainel('decisoes')
+    setRecado(V.virouDecisao)
+  }
+
+  /** Um critério novo vai para a Proposta (e para os Contextos e o Comparar), num commit. */
+  function criterioNovo(nome: string): boolean {
+    const agora = atual()
+    const next = agora
+      ? novoCriterioNaProposta(comCriteriosDaParte(agora, parteDaAula), nome, null)
+      : null
+    if (!next) {
+      setRecado(nome.trim() ? V.criteriosCheios : V.criterioSemNome)
+      return false
+    }
+    return commitDoc(next)
+  }
+
+  // A Entrega libera o "Usar no jogo" com as três conferências do Conferir no jogo em dia.
+  useEffect(() => {
+    if (!visionario || painel !== 'entrega') return
+    let vivo = true
+    void impressaoDoPixel(asset).then((agora) => {
+      if (vivo)
+        setEmDia(
+          INVENTOR_CHECK_IDS.every(
+            (id) => inventorCheckState(asset.checks, id, agora) === 'conferido',
+          ),
+        )
+    })
+    return () => {
+      vivo = false
+    }
+  }, [visionario, painel, asset])
+
+  const apoiosVisionario: ApoiosDoVisionario = {
+    ...apoiosDoVisionario,
+    tritanopia,
+    numeros: false,
+    graus: false,
+    original: false,
+    atalhos: false,
+  }
+
+  const ativo = activeBitmapOf(asset, ref)
+  const comPedaco = selecao !== 'none'
+  // O quadro do personagem não quadrado não gira; o pedaço escolhido gira (preso no quadro).
+  const podeGirar = ativo !== null && (comPedaco || !personagem || ativo.width === ativo.height)
+  const podeUsar =
+    arquiteto && !aula.naAula && !!adapter.sendToStudio && asset.projectRef !== undefined
+  const podeBaixar = arquiteto && aula.podeExportar
+  const ferramenta = ferramentas.find((item) => item.id === tool) ?? null
+  const falaDaFerramenta = ferramenta
+    ? P.fala[ferramenta.id]
+    : ((ferramentas[0] && P.fala[ferramentas[0].id]) ?? '')
+  const fala = recado ?? falaDaFerramenta
+  // A voz só lê frase da plataforma: com texto da pessoa no recado, lê a da ferramenta.
+  const falaDoOuvir = recado !== null && !recadoFixo ? falaDaFerramenta : fala
+  const nomes = arquiteto ? nomesDasCores(asset) : null
+  const corAtual = colors[color] || null
+  const pedeDica = visionario && apoiosDoVisionario.zappySoQuandoPedir
+  const zappyNoRodape = faixaChega(band, 'inventor')
+  const seda = personagem
+    ? {
+        id: 'seda',
+        nome: P.apoioSeda.nome,
+        frase: P.apoioSeda.texto,
+        ligado: onion,
+        trocar: () => session.getState().toggleOnion(),
+      }
+    : null
+  const paineis = [
+    visionario && 'proposta',
+    faixaChega(band, 'construtor') && 'plano',
+    faixaChega(band, 'inventor') && 'no-jogo',
+    arquiteto && !visionario && 'contextos',
+    visionario && 'testar',
+    arquiteto && 'comparar',
+    arquiteto && 'decisoes',
+    visionario && 'versoes',
+    podeBaixar && !visionario && 'arquivo',
+    visionario && 'entrega',
+    arquiteto && 'apoios',
+  ].filter((id): id is IdDoPainel => Boolean(id))
+
+  const carta = (() => {
+    const partes: JSX.Element[] = []
+    if (band !== 'faisca' && COM_GROSSURA.has(tool)) {
+      partes.push(
+        <Ajustes key="grossura" nome={P.grossura} colunas="linha">
+          {([1, 2, 3] as const).map((size) => (
+            <Ajuste
+              key={size}
+              nome={P.grossuras[size]}
+              escolhido={brushSize === size}
+              onClick={() => session.getState().setBrushSize(size)}
+            />
+          ))}
+        </Ajustes>,
+      )
+    }
+    if ((tool === 'rect' || tool === 'ellipse') && temAjuste('filled')) {
+      partes.push(
+        <Ajuste
+          key="cheia"
+          nome={P.cheia}
+          desenho={<PaintRoller />}
+          escolhido={filled}
+          onClick={() => session.getState().toggleFilled()}
+        />,
+      )
+    }
+    if (tool === 'select') {
+      partes.push(
+        <p key="dica" className="pin-construtor-dica pin-pixel-dica">
+          {P.escolherDica}
+        </p>,
+      )
+      if (temAjuste('flipH') || temAjuste('flipV') || temAjuste('rotate'))
+        partes.push(
+          <p key="giros-dica" className="pin-construtor-dica pin-pixel-dica">
+            {P.girosDica}
+          </p>,
+        )
+      const giros = (
+        [
+          { id: 'flipH', rotulo: P.espelharLado, icon: FlipHorizontal2 },
+          { id: 'flipV', rotulo: P.espelharCima, icon: FlipVertical2 },
+          { id: 'rotate', rotulo: P.girar, icon: RotateCw },
+        ] as const
+      ).filter((item) => temAjuste(item.id))
+      if (giros.length)
+        partes.push(
+          <Ajustes
+            key="giros"
+            nome={comPedaco ? P.girosPedaco : P.giros}
+            colunas="linha"
+            // Tocar aqui não desfaz a escolha do pedaço (o palco carimbaria antes do clique):
+            // o atributo é o `PIXEL_KEEP_SELECTION_ATTR` do `PixelCanvas`.
+            data-pin-mantem-selecao=""
+          >
+            {giros.map((item) => (
+              <Ajuste
+                key={item.id}
+                nome={item.rotulo}
+                desenho={<item.icon />}
+                disabled={item.id === 'rotate' && !podeGirar}
+                onClick={() => girarOuEspelhar(item.id)}
+              />
+            ))}
+          </Ajustes>,
+        )
+    }
+    return partes.length ? (
+      <div className="pin-pixel-carta" data-pin-carta={tool}>
+        {partes}
+      </div>
+    ) : null
+  })()
+
+  const zappy = zappyNoRodape ? null : <ZappyDaFerramenta texto={fala} />
+  // A dica pedida no rodapé do Visionário: a do painel aberto (frases fixas da plataforma).
+  const dicaDoVisionario =
+    painel === 'testar'
+      ? V.dicas.testar
+      : painel === 'comparar'
+        ? V.dicas.comparar
+        : V.dicas.desenhar
+
+  return (
+    <TelaDoPinta
+      faixa={band}
+      pixel
+      style={proporcaoDaFolha(desenho?.width ?? 1, desenho?.height ?? 1, 32)}
+      barra={
+        <BarraDoPinta
+          onBack={onBack}
+          closing={closing}
+          miniatura={
+            <PixelImagem
+              face={asset.kind === 'pixel-sprite' ? asset.carinha : undefined}
+              bitmap={desenho}
+              colors={colors}
+            />
+          }
+          paineis={{ ids: paineis, aberto: painel, trocar: trocarPainel }}
+          pronto={pronto}
+        />
+      }
+      rodape={
+        <>
+          {personagem && quadrosMax > 0 ? (
+            <PixelQuadros
+              max={quadrosMax}
+              seda={faixaChega(band, 'inventor')}
+              tocando={tocando}
+              onTocando={setTocando}
+              onFala={setRecado}
+            />
+          ) : null}
+          {zappyNoRodape ? (
+            <RodapeDaFerramenta
+              dica={dicaAberta ? dicaDoVisionario : fala}
+              ouvir={
+                !pedeDica || apoiosDoVisionario.ouvir
+                  ? dicaAberta
+                    ? dicaDoVisionario
+                    : falaDoOuvir
+                  : null
+              }
+              zappy={!pedeDica || dicaAberta}
+              pedirDica={
+                pedeDica
+                  ? { aberta: dicaAberta, onClick: () => setDicaAberta(!dicaAberta) }
+                  : undefined
+              }
+            />
+          ) : null}
+        </>
+      }
+      janelas={<Festa pronto={pronto} obra={<PixelImagem bitmap={desenho} colors={colors} />} />}
+    >
+      <Instrumentos rotulo={P.ferramentas} colunas={faixaChega(band, 'inventor') ? 2 : 1}>
+        {ferramentas.map((item) => {
+          const { icone: Icone, cor } = VISUAL[item.id]
+          return (
+            <Instrumento
+              key={item.id}
+              nome={item.nome}
+              cor={cor}
+              desenho={<Icone />}
+              escolhido={tool === item.id}
+              tecla={faixaChega(band, 'inventor') ? item.tecla : null}
+              aria-keyshortcuts={item.tecla}
+              title={`${item.nome} (${item.tecla})`}
+              onClick={() => escolherFerramenta(item.id)}
+            />
+          )
+        })}
+        {temAjuste('grid') || temAjuste('mirror') ? (
+          <Ajustes nome={P.ajustes} className="pin-pixel-ajustes">
+            {temAjuste('grid') ? (
+              <Ajuste
+                nome={P.grade}
+                desenho={<Grid3x3 />}
+                escolhido={showGrid}
+                onClick={() => {
+                  session.getState().toggleGrid()
+                  setRecado(P.falaGrade(!showGrid))
+                }}
+              />
+            ) : null}
+            {temAjuste('mirror') ? (
+              <Ajuste
+                nome={P.espelho}
+                desenho={<FlipHorizontal />}
+                escolhido={mirrorX}
+                onClick={() => {
+                  session.getState().toggleMirror()
+                  setRecado(P.falaEspelho(!mirrorX))
+                }}
+              />
+            ) : null}
+          </Ajustes>
+        ) : null}
+      </Instrumentos>
+      <div className="pin-faisca-centro">
+        <div className="pin-faisca-opcoes">{carta}</div>
+        {desenho && faixaChega(band, 'explorador') ? (
+          <MedidaDoQuadro width={desenho.width} height={desenho.height} />
+        ) : null}
+        {estudo ? (
+          <div className="pin-arquiteto-estudo" role="status">
+            <span>{A.estudoFaixa(estudo.titulo)}</span>
+            <Ajuste onClick={sairDoEstudoAgora}>{A.voltarAoDesenho}</Ajuste>
+          </div>
+        ) : null}
+        <div ref={folhaRef} className="pin-faisca-folha pin-pixel-folha">
+          <PixelCanvas control={pedacoRef} onSelectionChange={setSelecao} />
+          {tocando ? <PixelTocador /> : null}
+        </div>
+      </div>
+      <LadoDaFerramenta>
+        {visionario ? (
+          <FaseDoDesenhoBloco
+            fase={fase}
+            criterios={nomesDosCriterios}
+            resumo={resumo}
+            onFase={trocarFase}
+            onVerTestes={() => abrirTestar('pessoas')}
+          />
+        ) : null}
+        <CoresDaFerramenta
+          nome={P.cores}
+          escrito={band === 'faisca' ? undefined : P.cores}
+          cores={(prototipo ? cinzas : coresDaFaixa(colors, band)).map((index) => {
+            const hex = colors[index] ?? ''
+            return {
+              id: String(index),
+              nome: nomes?.get(hex.toLowerCase()) ?? colorNameFor(hex),
+              hex,
+            }
+          })}
+          escolhida={String(color)}
+          onCor={(id) => escolherCor(Number(id))}
+        />
+        {prototipo ? <p className="pin-construtor-dica">{P.cinzasNota}</p> : null}
+        {arquiteto ? <CorComNome asset={asset} hex={corAtual} onFala={setRecado} /> : null}
+        {faixaChega(band, 'construtor') ? <PixelCamadas onFala={setRecado} /> : null}
+        {arquiteto && personagem ? <PixelEstados onFala={setRecado} /> : null}
+        {visionario && asset.kind === 'pixel-sprite' ? (
+          <IntencaoDoEstado asset={asset} onCommit={commitDoc} onFala={setRecado} />
+        ) : null}
+        {zappy}
+      </LadoDaFerramenta>
+      {painel === 'plano' ? (
+        <PainelPlanoDoPixel asset={asset} onFala={setRecado} onFechar={() => setPainel(null)} />
+      ) : null}
+      {painel === 'no-jogo' ? (
+        <PainelConferirDoPixel
+          asset={asset}
+          bitmap={desenho}
+          colors={colors}
+          usando={usando}
+          {...(podeUsar ? { onUsar: () => void usarNoJogo() } : {})}
+          onFala={setRecado}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'contextos' ? (
+        <PainelContextos
+          asset={asset}
+          bitmap={desenho}
+          colors={colors}
+          tritanopia={tritanopia}
+          onFala={setRecado}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'comparar' ? (
+        <PainelComparar
+          asset={asset}
+          bitmap={desenho}
+          colors={colors}
+          quadro={ref}
+          onFala={setRecado}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'arquivo' && podeBaixar && !visionario ? (
+        <PainelArquivoDoPixel
+          asset={asset}
+          dimensao={COPY.inventor.dimensao(desenho?.width ?? 0, desenho?.height ?? 0)}
+          ocupado={ocupado}
+          onBaixar={() => void baixarEditavel()}
+          onImagem={exportarImagem}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'decisoes' ? (
+        <PainelDecisoes asset={asset} onFala={setRecado} onFechar={() => setPainel(null)} />
+      ) : null}
+      {painel === 'testar' && visionario ? (
+        <PainelTestarDoPixel
+          asset={asset}
+          bitmap={desenho}
+          colors={colors}
+          tritanopia={tritanopia}
+          sub={sub}
+          subs={subs}
+          onSub={(proxima) => {
+            setSub(proxima)
+            setRecado(V.subFala[proxima])
+          }}
+          pessoas={{
+            intencao: trabalho.intencoes?.[asset.id] ?? '',
+            preparo,
+            mostrar,
+            menosMovimento: apoiosDoVisionario.menosMovimento,
+            onPreparo: (id) => setPreparo((agora) => ({ ...agora, [id]: !agora[id] })),
+            onMostrar: mostrarAgora,
+            onIntencao: guardarIntencao,
+            onVirarDecisao: virarDecisao,
+            asset: assetDaProposta,
+          }}
+          meta={metaDePeso(nomesDosCriterios)?.bytes ?? null}
+          onCommit={commitDoc}
+          onFala={setRecado}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'proposta' && visionario ? (
+        <PainelProposta
+          asset={assetDaProposta}
+          daAula={aula.naAula ? aula.proposta : undefined}
+          onCommit={commitDoc}
+          onFala={setRecado}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'versoes' && visionario ? (
+        <PainelVersoesDoPixel
+          versoes={asset.versions ?? []}
+          agora={Date.now()}
+          onGuardar={guardarVersao}
+          onVoltar={voltarAVersao}
+          onFechar={() => setPainel(null)}
+          nota={<p className="pin-construtor-dica">{V.versoesNota}</p>}
+        />
+      ) : null}
+      {painel === 'entrega' && visionario ? (
+        <PainelEntrega
+          asset={asset}
+          publico={aula.proposta?.publico || proposta.publico}
+          comoUsar={
+            asset.kind === 'pixel-sprite'
+              ? V.comoUsarTexto(
+                  COPY.inventor.dimensao(desenho?.width ?? 0, desenho?.height ?? 0),
+                  estadosEmPalavras(asset.animations.map((item) => item.name)),
+                  asset.animations[0]?.fps ?? null,
+                )
+              : V.comoUsarTexto(
+                  COPY.inventor.dimensao(desenho?.width ?? 0, desenho?.height ?? 0),
+                  '',
+                  null,
+                )
+          }
+          tamanho={(() => {
+            const peso = pesoDoPixel(asset)
+            return peso === null ? '?' : kbEmTexto(peso)
+          })()}
+          dimensao={COPY.inventor.dimensao(desenho?.width ?? 0, desenho?.height ?? 0)}
+          ocupado={ocupado}
+          // Na aula: sem arquivos sem exportar; nunca o "Usar no jogo".
+          {...(aula.podeExportar
+            ? { onBaixar: () => void baixarEditavel(), onImagem: exportarImagem }
+            : {})}
+          {...(podeUsar
+            ? { usar: { liberado: emDia, usando, onUsar: () => void usarNoJogo() } }
+            : {})}
+          // Fora da aula: o "Trazer de volta" da galeria (na aula trocaria o desenho do bloco).
+          {...(aula.naAula ? {} : { onTrazer: (file: File) => void trazerDeVolta(file) })}
+          onCommit={commitDoc}
+          onFala={setRecado}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'apoios' && visionario ? (
+        <PainelApoiosDoVisionario
+          asset={asset}
+          apoios={apoiosVisionario}
+          askHelp={askHelp}
+          askGuidance={askGuidance}
+          chaves={CHAVES_DO_VISIONARIO}
+          // Começar por aqui: estudos numa versão temporária. Nunca na aula.
+          {...(aula.naAula
+            ? {}
+            : {
+                onEstudo: (nome: string) => {
+                  if (abrirUmEstudo(nome)) {
+                    setPainel(null)
+                    setRecado(A.estudoAberto)
+                  }
+                },
+              })}
+          onDesafio={(nome) => {
+            if (criterioNovo(nome)) setRecado(V.desafioEntrou)
+          }}
+          onTrocar={(id) => {
+            if (id === 'tritanopia') {
+              setTritanopia((ligada) => !ligada)
+              return
+            }
+            if (id !== 'zappySoQuandoPedir' && id !== 'ouvir' && id !== 'menosMovimento') return
+            if (id === 'zappySoQuandoPedir') setDicaAberta(false)
+            const chave = id
+            setApoiosDoVisionario((agora) => ({ ...agora, [chave]: !agora[chave] }))
+          }}
+          onCommit={commitDoc}
+          onFala={setRecado}
+          onFechar={() => setPainel(null)}
+          {...(seda ? { maisUm: seda } : {})}
+        />
+      ) : null}
+      {painel === 'apoios' && !visionario ? (
+        <PainelApoiosDoArquiteto
+          tritanopia={tritanopia}
+          seda={seda}
+          onTritanopia={() => setTritanopia((ligada) => !ligada)}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+    </TelaDoPinta>
+  )
+}

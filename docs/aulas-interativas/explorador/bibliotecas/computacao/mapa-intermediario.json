@@ -1,0 +1,82 @@
+{
+  "biblioteca": "computacao-explorador-intermediario",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-explorador-intermediario-trem",
+      "titulo": "O trem dos carimbos",
+      "bncc": ["EF02CO02"],
+      "rodadas": [
+        "Um par para o vagão",
+        "Três vagões, três carimbos",
+        "O último vagão é diferente"
+      ],
+      "evidencias": [
+        "Organiza a estrela e a lua na ordem do modelo.",
+        "Monta um grupo de três carimbos e o repete três vezes.",
+        "Separa o que se repete do que é diferente e planeja as duas partes."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-explorador-intermediario-danca",
+      "titulo": "O passo da dança",
+      "bncc": ["EF02CO02"],
+      "rodadas": ["A dança do robô", "O robô se atrapalhou!", "Crie sua dança"],
+      "evidencias": [
+        "Faz o robô bater palma e depois pular.",
+        "Corrige a ordem invertida e confere as duas voltas.",
+        "Cria uma dança com três movimentos diferentes e a executa duas vezes."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-explorador-intermediario-caixa",
+      "titulo": "A caixa e a bola",
+      "bncc": ["EF03CO01"],
+      "rodadas": ["Olhe dentro da caixa", "Faça a frase contrária", "E se entrar mais uma bola?"],
+      "evidencias": [
+        "Julga a frase diante da caixa vazia.",
+        "Inclui a negação e avalia a nova frase diante da bola.",
+        "Conta as bolas e compara a frase com a sua negação antes e depois de guardar mais uma."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-explorador-intermediario-sons",
+      "titulo": "A mesa dos sons",
+      "bncc": ["EF03CO06"],
+      "rodadas": ["Uma tecla, uma nota", "O assobio da estação", "Cadê o som?"],
+      "evidencias": [
+        "Escolhe o teclado musical para produzir uma nota.",
+        "Liga o microfone e o alto-falante para ouvir o assobio.",
+        "Restabelece o som mantendo a entrada do teclado musical."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-explorador-intermediario-convite",
+      "titulo": "Um convite para todos",
+      "bncc": ["EF03CO08"],
+      "rodadas": ["Escolha a festa", "Dê seu toque ao convite", "Convide também com a voz"],
+      "evidencias": [
+        "Escolhe o evento e o representa com um carimbo.",
+        "Combina o desenho com uma frase e cria a decoração.",
+        "Compara dois recados, por áudio ou leitura, e escolhe a versão que anuncia o mesmo evento."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-explorador-intermediario-tablet",
+      "titulo": "O tablet da turma",
+      "bncc": ["EF02CO06"],
+      "rodadas": ["É a vez de outra pessoa", "Um prêmio quer a senha", "Cuide do tablet"],
+      "evidencias": [
+        "Distingue fechar uma janela de sair da conta.",
+        "Mantém a senha em segredo, inteira ou em parte, e pede ajuda.",
+        "Reconhece o que pode estragar o aparelho ou machucar e deixa o que protege."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "unit": "P1-02 G1/G2 — persona própria factual",
+  "status": "qualified-working-tree-awaiting-root-review-and-integrated-cutover",
+  "newFiles": [
+    {
+      "path": "packages/members/src/application/persona/native-own-persona.service.ts",
+      "sha256": "41b4406fa52e95f59608c0f28225a5abb3308f34b3bcb6badf7f9d342c72c898"
+    },
+    {
+      "path": "packages/members/src/domain/gamification/persona-awards.ts",
+      "sha256": "04cd7860932174378c869dde10d44b21bb9c058429a139c7523fe4b96ff735f0"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/native-own-persona.repository.ts",
+      "sha256": "a88f77cce208f698981b1ba4e764f624b51210e37660350c2e88ec7dce08a996"
+    },
+    {
+      "path": "packages/members/src/interfaces/http/own-persona-actor.ts",
+      "sha256": "0aeeb274ef0020d9bb9131830f60e00b03a9cdd319691f5536cb07bc4d0960d5"
+    },
+    {
+      "path": "packages/members/src/native-own-persona.composition.ts",
+      "sha256": "571e9883b6251201f53bacdb9e987ee6aa65de420d9af55675cb8fea7146f705"
+    },
+    {
+      "path": "packages/members/tests/db/native-own-persona.test.ts",
+      "sha256": "58a0d191869d21d0785d58262b54596ac5c49b3e46e29a6b6ed0a5efb18433ee"
+    },
+    {
+      "path": "packages/members/tests/integration/native-own-persona.test.ts",
+      "sha256": "853911eaa0e583e4b30b63ec5dac9194a614bbf027c050305f391bb5803df3f4"
+    },
+    {
+      "path": "packages/members/tests/fakes/native-own-persona-fixture.ts",
+      "sha256": "bb2f2a89c685985479341b8219a7ee0257d68ef63c5d21dd34bab36bd17a714f"
+    },
+    {
+      "path": "packages/auth/tests/proposta/p1-02-own-persona.test.ts",
+      "sha256": "f2d8cb420a67e20850281fbce2c3edd268bfbd74fa3f8039ddbdf9ab83072029"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-persona-propria-por-sujeito.md",
+      "sha256": "e2839c3dee580b7b3c52a90337d01f7e85fd9f28075772cacf30bb6bef09a3d0"
+    }
+  ],
+  "partialFiles": [
+    {
+      "path": "packages/members/src/application/avatar/get-avatar.service.ts",
+      "sha256": "25c456e0bb89f43b80d731e43599a6b70c5b69669a7eae2a73ed07a30346b865",
+      "partialOnly": true,
+      "scope": "Tipo coins estreitado para getBalance; regras e projeção idênticas."
+    },
+    {
+      "path": "packages/members/src/application/avatar/buy-avatar-part.service.ts",
+      "sha256": "a8e0d839b96235f541f0732cb2973cb47d22023de83cb9ec6a5ddc48ba8ac02f",
+      "partialOnly": true,
+      "scope": "Tipos coins/rewards estreitados; mesma regra de compra."
+    },
+    {
+      "path": "packages/members/src/application/room/get-room.service.ts",
+      "sha256": "46c2936c3f70e9485595b9e8d5624c5e5a726ea1a9877db3b856ab2df54aeaa6",
+      "partialOnly": true,
+      "scope": "Tipo coins estreitado; projeção/regra idênticas."
+    },
+    {
+      "path": "packages/members/src/application/room/buy-room-item.service.ts",
+      "sha256": "40b6ee4b947d5d88958f4b961043efb99e0637ed914c3fc154da94c4d2f80e41",
+      "partialOnly": true,
+      "scope": "Tipos coins/rewards estreitados; mesma regra de compra."
+    },
+    {
+      "path": "packages/members/src/application/room/buy-morada-piece.service.ts",
+      "sha256": "dfbd116922150f465237764f5fa54db03c4277575b3ef14349a484dcb9df61c1",
+      "partialOnly": true,
+      "scope": "Tipos coins/rewards estreitados; mesma regra de compra."
+    },
+    {
+      "path": "packages/members/src/application/gamification/award-gamification.service.ts",
+      "sha256": "709d7c113e5a0a16dfc6fa3d5ad2d5bbcd7378b09a23d450beaf8c074fae4d6e",
+      "partialOnly": true,
+      "scope": "Somente dois marcos room/avatar usam funções puras extraídas literalmente e imports correspondentes."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/gamification.repository.ts",
+      "sha256": "ee0cb0498fc0c6803d83a4c461362a36b963c5c031c98f8cf0e21bf914df3285",
+      "partialOnly": true,
+      "scope": "Somente spendCoinsInTransaction: beforeSql opcional com default noop e chamada antes de cada SQL. Demais WIP/hunks anteriores não pertencem a esta unidade."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/avatar.repository.ts",
+      "sha256": "d846543471869e0e3c4279e4860f41b3a049770892c188ddb8dc87d929da05ee",
+      "partialOnly": true,
+      "scope": "Database estrutural select/insert e beforeSql opcional, default legado preservado."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/room.repository.ts",
+      "sha256": "4eb30ad853420fa1b725246b4728be7233e588024736f7cebe522040dc0341c1",
+      "partialOnly": true,
+      "scope": "Database estrutural select/insert e beforeSql opcional, default legado preservado."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/morada-house.repository.ts",
+      "sha256": "f9f2935a1f2e28bbb61a1e7328d90ebfac05e1d34a0b8c9646823618986da107",
+      "partialOnly": true,
+      "scope": "Database estrutural select/insert/update e beforeSql opcional; CAS legado idêntico. Nativo só passa A após qualificação."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/appearance-store.ts",
+      "sha256": "71ee1dcaffffb94c2b42fde8a8a567e79a7819e28519c6672d85c7513d120945",
+      "partialOnly": true,
+      "scope": "beforeSql opcional antes dos três leitores, defaults preservados."
+    },
+    {
+      "path": "packages/members/src/interfaces/http/routes/members.routes.ts",
+      "sha256": "e3f15460126997263d01f5d596202cb1c727d9a749e8193731fdaa963579a928",
+      "partialOnly": true,
+      "scope": "Somente import/deps.persona, helper de indisponibilidade, no-store scoped e dez handlers persona próprios. G4 de outro agente preservado."
+    },
+    {
+      "path": "packages/members/src/composition-root.ts",
+      "sha256": "50b494f75fb02c51a3dd3a222f1374589a55a5f9fd5b648fd33885bd66ba146f",
+      "partialOnly": true,
+      "scope": "Somente import e deps.persona=createNativeOwnPersona próximo aos serviços Avatar. Demais WIP não pertence à unidade."
+    },
+    {
+      "path": "packages/members/tests/helpers.ts",
+      "sha256": "77b405559f802d1935732d97a5ba027a4f951c93e15452dba6b52853cd68b438",
+      "partialOnly": true,
+      "scope": "Somente import/opção personaAuthority e deps.persona, próximo getAvatar; G4 e outras montagens preservadas."
+    },
+    {
+      "path": "packages/members/tests/support/learning-creation-context-fixture.ts",
+      "sha256": "a301c319d46e91e6af19e599c44cb4fba829cf1e809d7509a639499dbccc0631",
+      "partialOnly": true,
+      "scope": "Extrai currentLearningActorFixture do mesmo capturador; wrapper anterior intacto; permite deliveryActor explícito para eco SID real de fixture."
+    },
+    {
+      "path": "packages/members/tests/integration/avatar.test.ts",
+      "sha256": "e8b74cd607d680798795689d7a6e6d47fca9a95a3f535f6da31a6adaba86d59f",
+      "partialOnly": true,
+      "scope": "Headers Study explícitos, não adulto por userId isolado."
+    },
+    {
+      "path": "packages/members/tests/integration/room.test.ts",
+      "sha256": "64c080a6b8706d385307433d468f5e70457c6a1a65b34025b734039206609329",
+      "partialOnly": true,
+      "scope": "Headers Study explícitos, não adulto por userId isolado."
+    },
+    {
+      "path": "packages/members/tests/integration/morada-house.test.ts",
+      "sha256": "d038e640a1fd9e2acf78cc0917a9aaea775027fc2aaf9eb97e6768db2bb30450",
+      "partialOnly": true,
+      "scope": "Headers Study explícitos no caso antigo; pedido adult com Study agora espera403, em vez de ler outro namespace."
+    }
+  ],
+  "production": "CurrentLearningActor antes da TX, namespace factual, origem A, geração222, lifecycle e janela original até SQL/finalguard; mesmos stores e regras; débito/posse/marco/CAS atômicos; sem licença financeira para persona básica.",
+  "noDdl": true,
+  "noCommitPushDeployEnvironment": true,
+  "verification": [
+    {
+      "kind": "PostgreSQL real; fatos Auth sintéticos declarados",
+      "log": ".tmp/native-own-persona-sql-green.log",
+      "tests": 11,
+      "assertions": 50,
+      "coverage": [
+        "P=A com A cercado/B atual/Cnull",
+        "RR sem materialização",
+        "geração/origem e histórico sem adoção",
+        "CAS concorrente",
+        "compra+marco/replay/rollback",
+        "equipe regular adulta em Kids",
+        "INSERT observado e TTL",
+        "duas ordens writer/cerca por pg_blocking_pids",
+        "TTL esperando lock"
+      ]
+    },
+    {
+      "kind": "HTTP real Elysia; autoridades/DAOs de protocolo declarados",
+      "log": ".tmp/native-own-persona-http-green.log",
+      "tests": 23,
+      "assertions": 137,
+      "coverage": [
+        "4 novos focais",
+        "19 regressões avatar/quarto/Morada",
+        "Study recusa adult em dez operações",
+        "parent/suporte/semSID recusam",
+        "origem A e projeção sem dados privados",
+        "regular Kids não herda Kids porUUID"
+      ]
+    },
+    {
+      "kind": "Auth HTTP + Study/RF e Members HTTP/SQL reais; três bancos GUID",
+      "log": ".tmp/native-own-persona-auth-first.log",
+      "tests": 1,
+      "assertions": 23,
+      "coverage": [
+        "A fisicamente apagado/B atual/Cnull",
+        "sem matrícula avatar/house",
+        "SID revogado403",
+        "papel atual prevalece sobre claimstaff",
+        "cerca adulta com RF vivo não ressuscita",
+        "Auth parado503"
+      ]
+    },
+    {
+      "kind": "RED comportamental controlado",
+      "log": ".tmp/native-own-persona-namespace-red.log",
+      "tests": 1,
+      "passes": 0,
+      "failure": "Expected saldo adulto0, Received saldo Kids100",
+      "restoration": ".tmp/native-own-persona-namespace-restoration.json"
+    },
+    {
+      "kind": "Biome escopo próprio",
+      "log": ".tmp/native-own-persona-biome.log",
+      "files": 22
+    }
+  ],
+  "qualifiedDistinctTotal": {
+    "tests": 35,
+    "assertions": 210
+  },
+  "failedAttemptsPreserved": [
+    ".tmp/native-own-persona-first.log: fixtures carteira sem createdAt e matcher async Bun não drenado; não é RED produtivo.",
+    ".tmp/native-own-persona-http-first.log: erro de sintaxe transitório em fixture, corrigido antes de repetir; não é prova comportamental.",
+    ".tmp/native-own-persona-http-second.log: ligação equivocada do próprio handler house detectada por regressão, corrigida com validação/CAS e prova23/137.",
+    ".tmp/native-own-persona-guards-first.log: relógio da fixture diferente do relógio do app; guard recusou corretamente.",
+    ".tmp/native-own-persona-sql-final.log: novos witnesses com Date sem ISO na fixture SQL e expectativa do constructor Core incorreta; corrigidos sem regra produtiva relaxada."
+  ],
+  "openIntegrationGates": [
+    "Persona histórica sem âncora222 ou metadado accountId divergente/null exige classificação explícita; novo handler recusa409 e não adota. Não autoriza corte integral com histórico não qualificado.",
+    "Avatar foto BFF member-shell/routes/index.ts usa namespace visual e realiza PUT R2 antes da fonte Members. Root precisa qualificar namespace/exato upload antes do corte da foto; backend permite somente prefixo factual correto, mas isso não desfaz PUT prévio.",
+    "XP events possuem chave histórica sem audiência: conflito foreign_reward_namespace de compra é409 com rollback, não reatribuição; continua sob política de classificação existente.",
+    "Peer/public/device-avatar, Arquipélago/visitas, G3 gamificação externa/claims/férias/baú, cron e G4/G5 não são fechados por esta unidade.",
+    "Não qualifica bytes/uploadR2, CORS, browser, tipos globais remotos ou implantação."
+  ]
+}

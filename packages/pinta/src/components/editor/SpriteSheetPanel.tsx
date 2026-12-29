@@ -18,8 +18,13 @@
  * animação é um cartão branco (a escolhida com a borda azul), os quadros têm cantos redondos e o
  * anel azul no escolhido, e as ações são os quadrados claros.
  */
+
+import type { CharacterFace } from '@sistemazero/core/character-face'
+import { creatorBandIsInventor } from '@sistemazero/core/creator-tools'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, ReactNode } from 'react'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { mudancaDoQuadroPixel, mudancaDoQuadroVetorial } from '../../animation/frameChanges'
 import {
   addAnimation,
   addFrame,
@@ -42,7 +47,7 @@ import {
 } from '../../core/project'
 import { shortcut } from '../../core/shortcuts'
 import { flattenCels } from '../../pixel/layers'
-import { paintBitmap } from '../../pixel/render'
+import { paintCharacter } from '../../pixel/render'
 import { VectorFrameSvg } from '../../vector/VectorFrameSvg'
 import { Button } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
@@ -64,18 +69,20 @@ import { useEditor, useEditorStores, useSession } from './editorContext'
 import { useActionShortcuts } from './useActionShortcuts'
 
 function PixelFrameThumb({
+  face,
   bitmap,
   colors,
 }: {
   /** Já ACHATADO (camadas visíveis); null = quadro sem nada visível. */
+  face?: CharacterFace | undefined
   bitmap: PintaBitmap | null
   colors: readonly string[]
 }): JSX.Element {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = canvasRef.current
-    if (canvas && bitmap) paintBitmap(canvas, bitmap, colors)
-  }, [bitmap, colors])
+    if (canvas && bitmap) return paintCharacter(canvas, bitmap, colors, face)
+  }, [bitmap, colors, face])
   return (
     <canvas
       ref={canvasRef}
@@ -143,6 +150,8 @@ export function SpriteSheetPanel({
   const onion = useSession((state) => state.onion)
   const [renaming, setRenaming] = useState<string | null>(null)
   const [renameValue, setRenameValue] = useState('')
+  // O Inventor vê "o que muda" do quadro escolhido em relação ao anterior (prancha F6).
+  const inventor = creatorBandIsInventor(useCreatorPresentation()?.band)
   const [timelineExpanded, setTimelineExpanded] = useState(false)
   const [timelineCanExpand, setTimelineCanExpand] = useState(false)
   const timelineId = useId()
@@ -373,11 +382,13 @@ export function SpriteSheetPanel({
                     >
                       {asset.kind === 'pixel-sprite' ? (
                         <PixelFrameThumb
+                          face={asset.carinha}
                           bitmap={flattenCels(frame as PintaPixelFrame, asset.layers)}
                           colors={colors}
                         />
                       ) : (
                         <VectorFrameSvg
+                          face={asset.carinha}
                           width={asset.frameWidth}
                           height={asset.frameHeight}
                           shapes={frame as VectorFrame}
@@ -389,6 +400,24 @@ export function SpriteSheetPanel({
                 })}
               </div>
 
+              {selected && inventor ? (
+                <p
+                  data-pin-o-que-muda=""
+                  className="order-last w-full rounded-lg bg-pin-border/30 px-2 py-1 text-xs text-pin-text"
+                >
+                  <span className="font-bold">Quadro {selectedFrame + 1} · o que muda: </span>
+                  {
+                    (asset.kind === 'pixel-sprite'
+                      ? mudancaDoQuadroPixel(
+                          animation.frames as PintaPixelFrame[],
+                          asset.layers,
+                          selectedFrame,
+                        )
+                      : mudancaDoQuadroVetorial(animation.frames as VectorFrame[], selectedFrame)
+                    )?.frase
+                  }
+                </p>
+              ) : null}
               {selected ? (
                 <div className="flex shrink-0 items-center gap-1">
                   {/* Ações de QUADRO (sobre o quadro selecionado). */}

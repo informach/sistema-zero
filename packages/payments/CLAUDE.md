@@ -1,5 +1,394 @@
 # CLAUDE.md — @sistemazero/payments
 
+## `payment.refunded` diz qual ciclo foi estornado (decisão 5, 24/12/2026)
+
+O evento do estorno TOTAL leva, além de `paymentId` e `consumerId`, `subscriptionId` (ou `null`),
+`refundedAt` e, quando o pagamento tem, o `cycleAccess` conferido do ciclo. O funil usa isso para
+revogar só o que aquele pagamento concedeu (`tests/application/refund-event-payload.test.ts`).
+Chargeback: a Efí manda `contested` (contestação em andamento) e o mapeador trata como `FAILED`,
+que num pagamento já `PAID` não muda nada (`cobrancas.notification.no_op`); o estorno feito direto
+no painel da Efí (status `refunded` num pagamento `PAID` sem operação nossa) também é só registrado.
+Nenhum dos dois gera `payment.refunded` hoje: o estorno que revoga é o feito pelo Admin.
+
+## A cobrança da família (16/12/2026, Mesa da família, lote 6)
+
+Qualquer adulto CONFIRMADO e ATUAL vê a assinatura do pacote e o histórico e pausa ou cancela a
+RENOVAÇÃO; trocar o cartão e cobrança nova seguem só com quem paga (`manage_billing`). A família
+vem SEMPRE do Auth (`billing_view_scope`, cliente `infrastructure/gateways/family-billing.client.ts`
+pela borda, HMAC `payments`), nunca do corpo nem da query. Serviço:
+`application/family-billing/family-billing.service.ts`; domínio `domain/family-billing/`.
+- **Rotas** (antes do `/:id`; sessão própria do adulto: perfil, suporte, desktop e Kids = 403;
+  `x-auth-user-id` uuid): `GET /payments/my/family-subscriptions` → `{items (MySubscriptionView +
+  payerFirstName, isMine, canManageCard), adults[{firstName, isYou}], principalFirstName,
+  callerCanManageBilling}`; `POST …/:id/pause` `{reminderDays: 30|60}`; `DELETE …/:id`
+  `{reason?}`; `GET /payments/my/family-payments` (`limit`, `offset`, `kind`). Outra família ou
+  assinatura comum = 404; ex-membro = 403 `FAMILY_BILLING_SCOPE_REQUIRED`; Auth fora = 503
+  `FAMILY_BILLING_UNAVAILABLE`. Na borda, as duas leituras têm 30 por minuto por usuário. Os
+  serviços de sempre ganharam `executeForFamily` (o registro guarda a conta real do adulto,
+  origem `CUSTOMER`).
+- **Quem paga saiu da família:** a assinatura com `metadata.familyId` da família continua visível e
+  pausável/cancelável, mas com `card: null` e `payerFirstName: null` (o pagador precisa ser adulto
+  ATUAL, conferido pelos contatos do Auth).
+- **Uma ação só** (migration `0043_friendly_the_professor`, tabela `family_subscription_actions`,
+  PK na assinatura, CHECK pause/cancel, `reminder_days` e `notices_enqueued_at`): a primeira ação
+  aceita vence (`INSERT … ON CONFLICT DO NOTHING`); a outra recebe 409
+  `FAMILY_SUBSCRIPTION_ACTION_TAKEN`, a mesma repete idempotente. A trava sai se o pedido falhar
+  antes de ser gravado. Vale também nas rotas `my` antigas quando a assinatura é do pedido
+  familiar (`guardMyAction`).
+- **Aviso aos adultos, durável** (tabela `family_subscription_notices`, um registro por
+  assinatura + conta, estados PENDING/SENT/SKIPPED/FAILED, tentativas, próximo horário e posse):
+  depois do aceite, o pedido grava um aviso por adulto atual (`enqueue`, só para a ação gravada na
+  trava) e acorda o `FamilySubscriptionNoticeWorker` (60 s, lote 20, posse 60 s, `FOR UPDATE SKIP
+  LOCKED`). O `FamilySubscriptionNoticeService.process` lê e-mail e primeiro nome no Auth na hora
+  (`/auth/internal/users/emails`) e manda os modelos `family-subscription-paused`/`-canceled` com a
+  chave `<modelo>:<assinatura>:<conta>` (reenviar não duplica), `quem` = "Você" ou o primeiro nome
+  de quem pediu primeiro. Falha espera 1 min, 5 min, 15 min, 1 h, 6 h, 24 h e então FAILED (log
+  ERROR `family_subscription.notice_failed`, só ids); conta sem e-mail = SKIPPED. Se a gravação
+  falhar no pedido (Auth ou banco fora), a varredura (`FamilySubscriptionNoticeSweeper`) grava
+  depois de 2 min a ação aceita sem aviso (até 30 dias), com os adultos atuais da família de quem
+  pediu (outra família: sem aviso). Liga com `GATEWAY_URL`, `PAYMENTS_HMAC_SECRET` e
+  `RECOVERY_ADULT_BILLING_URL` (o link); sem eles, aviso no boot e nada sai.
+- **Login recente** (`interfaces/http/recent-guardian.ts`): pausar e cancelar (família e `my`), `POST
+  card-intents` e `POST retry-intents` pedem `x-auth-regular-session-id` + `x-auth-session-auth-time`
+  dos últimos 15 min; sem isso, 403 `PARENT_REAUTH_REQUIRED` com `maxAgeSeconds: 900` no envelope.
+  Pela família vale também a hora do AUTH: a leitura do escopo leva o `regularSessionId` e o Auth
+  devolve `session.authenticatedAt` da sessão viva desta conta (morta, de outra conta, 0 ou mais
+  de 15 min = o mesmo 403). As rotas `my` antigas seguem só com o cabeçalho.
+- **Histórico da família** (`listPayments` → `ListMyPaymentsService.executeForFamily`,
+  `DrizzlePaymentMyReadRepository.listForFamily`): as compras de quem vê (e-mail da sessão) vêm
+  completas, como em "minhas compras", com `kind`, `payerFirstName` e `isMine: true`; as do OUTRO
+  adulto atual só quando são da família (`metadata.familyId` desta família, ou o ciclo/pedido de
+  uma assinatura do pacote desta família por `subscription_id` ou `familyOrderId`) e na visão
+  mínima `{id, status, method, amountInCents, createdAt, paidAt, kind, payerFirstName, offerId,
+  isMine: false}`: nada de Pix, boleto, cartão, descrição nem metadata. Compra pessoal do outro
+  adulto não aparece. `GET /payments/my` aceita `kind` e todo item ganhou `kind`
+  (`paymentKindOf`, repetido no SQL `paymentKindSql`); `scope` não existe mais ali.
+- **Cache curto** (`cacheFamilyBillingReads`, 5 s, 1000 entradas): escopo por conta e contatos por
+  conjunto de contas, para as leituras da tela não esgotarem o balde do consumidor `payments` no
+  Gateway. Leitura com a sessão regular (pausar, cancelar) nunca usa o cache; erro não fica
+  guardado. A varredura dos avisos lê sem cache.
+- **Índices de tabela grande** (`payments_customer_email_created_idx` em `(lower(customer->>'email'),
+  created_at)` e o parcial `subscriptions_family_order_family_idx`): estão no `schema.ts` e no
+  snapshot, mas NÃO no SQL da 0043. O `db:migrate` agora é `scripts/migrate.ts` (molde do Auth:
+  trava de implantação `payments-deployment-migrations-v1`, migrations do Drizzle no mesmo journal
+  e depois `scripts/online-indexes.ts`, com `CREATE INDEX CONCURRENTLY IF NOT EXISTS` fora de
+  transação; índice inválido é apagado e refeito, mesmo nome com outra definição para o deploy).
+  Índice novo de tabela grande: tirar do SQL gerado e pôr na lista `PAYMENTS_ONLINE_INDEXES`.
+- Rollout: Auth e Gateway antes do Payments; Messaging (seed) antes de ligar os avisos; o Família
+  depois (a tela precisa tratar `card: null` e o item mínimo do histórico). Testes:
+  `tests/application/family-billing.test.ts`, `tests/unit/family-billing-client.test.ts`,
+  `tests/unit/payment-kind.test.ts`, o caso "login recente" em `tests/integration/http-server.test.ts`
+  e `tests/db/family-billing.test.ts` (banco real: migration, índices online, escopo, corrida da
+  trava, avisos com posse, histórico da família e `kind` do SQL).
+
+## Valor recorrente da base mensal: a extra entra na mensalidade (proposta Família, 04/12/2026)
+
+`POST /payments/subscriptions/:id/recurring-amount` `{key, amountCents, itemName}` (só o funil pela
+borda, `payments-subscription-recurring-amount`): muda o valor das PRÓXIMAS cobranças da base
+mensal ("No mensal, o próximo período cobra R$ 297 e os extras ativos pelo preço previamente
+aceito"). Domínio em `domain/subscription/recurring-amount.ts`, serviço em
+`application/subscription/recurring-amount.service.ts`.
+- Cada mudança fica em `metadata.recurringAmountChanges` da assinatura (chave reservada: o
+  reembolso recusa, o ciclo não copia, a visão não mostra). Leitor estrito: 10 campos exatos,
+  chave única por consumidor, no máximo UMA aberta (`REQUESTED` ou `REVIEW`), 60 no histórico.
+- Fluxo: confere operação ativa (cartão/nova tentativa/cancelamento), lê a assinatura na Efí
+  (ativa, mesmo valor do agregado, próxima cobrança depois de amanhã em São Paulo, nenhuma
+  PENDING, última não FAILED), grava `REQUESTED` com as cobranças conhecidas, troca os itens
+  (`updateSubscriptionAmount`, estado absoluto: repetir é seguro) e lê de novo. Só confirma quando
+  a Efí mostra o valor novo; aí `amount` do agregado muda e a conferência do ciclo
+  (`chargeAmount`) passa a esperar o valor novo.
+- Repetir a chave nunca cria outra: devolve o estado ou retoma a conferência. Mesma chave com
+  outro valor/nome é 409 `RECURRING_AMOUNT_CONFLICT`; fora das condições, 409
+  `RECURRING_AMOUNT_UNAVAILABLE` sem gravar nada.
+- `ABANDONED` exige prova original NOT_SENT. Valor anterior observado ou tempo não provam não
+  envio. `REVIEW` preserva executor UNKNOWN/ACK e impede outra mudança concorrente; mesmo valor
+  sem execução nasce `CONFIRMED`. Sem prova terminal, manter conferência e acionar operação.
+- Rollout: Payments antes do Funil. Testes: `tests/application/recurring-amount.test.ts`,
+  `tests/unit/recurring-amount.test.ts` e o bloco "valor recorrente da base" em
+  `tests/integration/http-server.test.ts`.
+
+## A equipe fecha a mensalidade em revisão (proposta Família, 04/12/2026)
+
+A mudança em `REVIEW` não se resolve sozinha. `RecurringAmountReviewService`
+(`application/subscription/recurring-amount-review.service.ts`) + rotas
+`recurring-amount-review.routes.ts` (contratos `RecurringAmountReview*` e
+`RecurringAmountTeamResolutionRequestSchema` no core `commerce/family-order`):
+- `GET /payments/admin/recurring-amount-review?limit=50&cursor=...` (equipe regular atual):
+  páginas de até100 assinaturas em `REVIEW`, com `nextCursor` (`DrizzleRecurringAmountReviewRepository`,
+  containment do jsonb; cada agregado passa pelo leitor estrito). `GET …/:id`: a mudança e a Efí lida AGORA (valor, próxima execução,
+  cobranças fora das conhecidas) com `canConfirm`/`canRestore`.
+- `POST …/:id/resolve` `{consumerId, key, resolution: new_amount|previous_amount, note 10..500}`
+  (`requireAdminWrite`, acesso assistido e conta de responsável recusados, ator = uuid do
+  `x-auth-user-id`, nunca do corpo): lê a Efí de novo e só aceita o que ela já mostra
+  (`new_amount` com ACK original e Efí no valor novo; `previous_amount` com NOT_SENT original e
+  Efí no anterior) e com o agregado ainda no valor anterior. UNKNOWN nunca é promovido por preço. Nenhuma escrita na Efí. Grava `TEAM_CONFIRMED` (o `amount` passa ao
+  novo) ou `TEAM_RESTORED`, com `resolvedBy` e a nota da equipe; repetir a mesma resolução devolve
+  o estado sem ler a Efí; a outra é 409. Efí fora → 409 `RECURRING_AMOUNT_UNAVAILABLE`.
+- O recibo do funil continua com quatro estados: `TEAM_CONFIRMED` → `confirmed`,
+  `TEAM_RESTORED` → `abandoned` (o funil pede de novo com outra chave).
+- Leitor: os estados da equipe têm 12 campos (`resolvedBy` uuid, nota obrigatória, execução
+  `ACKNOWLEDGED` para TEAM_CONFIRMED ou `NOT_SENT` para TEAM_RESTORED); recibos históricos
+  incompatíveis exigem inventário e disposição operacional protegida, sem backfill inventado.
+- ⚠️ Rollout: **Payments antes de qualquer leitor novo** e sem voltar a versão depois que a equipe
+  fechar uma revisão: um Payments antigo recusa o registro de 12 campos (falha fechado na assinatura
+  inteira). Borda: `payments-admin-recurring-amount-review[-detail|-resolve]`.
+- Testes: `tests/application/recurring-amount-review.test.ts`, os casos da equipe em
+  `tests/unit/recurring-amount.test.ts` e "mensalidade em revisão" em
+  `tests/integration/http-server.test.ts`.
+
+## Revisão Família — crédito e pausa (04/12/2026)
+
+- Payments0040/0041 projetam apenas chaves imutáveis de claim/operação→pagamento, na MESMA TX
+  do CAS/outbox. Recibo/estado/valor ficam no agregado; consultar também o histórico. Backfill
+  ambíguo aborta e writer antigo sem projeção falha no COMMIT. Não apagar chave para liberar crédito.
+- Ausência de cobrança, qualquer que seja a idade, e FAILED recuperável de assinatura não
+  liberam reserva. A primeira mensalidade exige fonte PAID sem estorno ativo em cada rechecagem;
+  assinatura já criada mantém replay. Fonte do curso estornada após APPLIED exige conferência
+  do pedido ligado; não gera dívida/estorno da base automaticamente.
+- A primeira cobrança com crédito usa o consumidor FINANCEIRO autenticado (inclusive Gateway
+  re-assinante), não o nome lógico `funnel`. Ownership/exato pedido/charge/key/valor/prazo vêm
+  da reserva iniciada. O Gateway continua limitando as rotas do crédito ao Funnel na borda.
+- Devoluções parciais não recusadas impedem oferecer/reservar crédito integral do curso ou
+  troca de plano. PAID sozinho não comprova dinheiro disponível. Rechecagens mantêm a cerca.
+- Retomada da devolução parcial compara valor E motivo mesmo após perder CAS; chave do
+  vencedor não autoriza outro comando. Repetição exata consulta, nunca reenvia o PUT.
+- O histórico interno de compras expõe `hasFamilyBase` factual sem offerId fiscal genérico.
+  Campo ausente/legado ou histórico truncado não é prova de primeira assinatura.
+- Retry da pausa mantém `pausedFrom` original; trocar30/60 usa a mesma âncora. A revisão do
+  retorno factual (FAM-24) consulta a família/pedidos/funding; email+assinatura avulsa não é base.
+
+
+## Devolução parcial por componente (proposta Família, 04/12/2026)
+
+"Na saída antecipada do anual, encerrar os componentes vinculados e devolver individualmente a
+parcela cabível." `POST /payments/partial-refunds` (só o funil, `PartialRefundCommandSchema`:
+`paymentId`, `key`, `amountCents`, `reason`) devolve PARTE de um pagamento Pix pago. Cada
+devolução mora no próprio pagamento (`metadata.partialRefunds`, chave reservada; leitor estrito
+`readPartialRefunds` com 15 campos) e segue a disciplina do estorno integral: execução
+identificada durável ANTES do PUT, 2xx só prova a solicitação, liquidação pela consulta da
+devolução pelo id com o valor conferido (`getPixRefund`), resposta perdida fica `UNKNOWN` e a
+mesma chave nunca reenvia (consulta). Regras do agregado (`requestPartialRefund`): mesma chave
+com outro valor/motivo → 409; só PAID, só Pix com txid (cartão → 422
+`PARTIAL_REFUND_NOT_SUPPORTED`: a consulta disponível só mostra a cobrança inteira, sem prova
+do valor devolvido); uma em andamento por vez; até 20; a soma das não recusadas nunca passa do
+pago; não convive com estorno integral em andamento nem com crédito (troca de plano ou curso)
+vivo. Depois de qualquer devolução parcial, o estorno integral recusa
+(`PARTIAL_REFUND_CONFLICT`): devolveria de novo o que já saiu.
+
+**Evento `payment.partially_refunded` (05/12/2026).** Quando uma devolução parcial LIQUIDA
+(`observePartialRefund` → `SUCCEEDED`), o agregado emite `PaymentPartiallyRefundedEvent` no outbox
+da mesma transação: `{paymentId, consumerId, partialRefundId, amountInCents (desta devolução),
+settledRefundedInCents (soma liquidada), paidAmountInCents, completedAt}`, valores em string. O
+fan-out (`registerPaymentEventHandlers`) usa o dedup `<paymentId>:partial:<refundId>` (uma entrega
+por devolução e consumidor) e envia a quem assina `payment.partially_refunded` **ou**
+`payment.refunded` (`alsoSubscribedTo`): os consumidores já registrados com `payment.refunded`
+(fiscal, referrals, funil) recebem sem rodar de novo o seed, que rotacionaria o segredo. Quem não
+trata o evento responde ok. A leitura interna e a do Admin trazem
+`partialRefundedAmountInCents` (soma liquidada, string); os consumidores leem o total dali, nunca
+somam payloads, então ordem e repetição não importam. Quem consome: referrals (bônus proporcional)
+e fiscal (nota pelo valor líquido). As leituras de negócio já descontam a parcial liquidada
+(`settledRefundsSql`). ⚠️ Deploy: Payments ANTES de referrals e fiscal (os dois leem o campo novo;
+ausente vale zero).
+
+## Crédito do curso avulso: reserva no pagamento do curso (proposta Família, 04/12/2026)
+
+A reserva mora no PRÓPRIO pagamento do curso, em `metadata.courseCredit` (+ `courseCreditHistory`
+com as devolvidas), como a da troca de plano: reservar, iniciar, aplicar, devolver e estornar
+disputam o mesmo CAS da linha. Domínio `domain/payment/course-credit-claim.ts` (leitor estrito,
+estados RESERVED → EXECUTING → APPLIED | RELEASED), métodos no `PaymentAggregate`, serviço
+`application/course-credit/course-credit.service.ts`, porta `course-credit-lookup.port.ts` e
+`DrizzleCourseCreditLookup`. Contrato no core (`CourseCredit*Schema`, `family-commerce`).
+- **Rotas** (só o consumidor autenticado, pela borda só o `funnel`; `private, no-store`; corpo
+  fora do contrato → 400): `POST /payments/course-credits/sources` (fatos de até 50 pagamentos
+  do próprio consumidor e das contas pedidas: titular, valor pago, liquidado, estornado e a
+  reserva viva), `POST /payments/course-credits` (reservar; 201 criou, 200 repetição da mesma
+  operação), `POST …/:id/start` (`targets` = chave de idempotência + `chargeId` das cobranças do
+  pedido), `POST …/:id/apply` (`zeroCharge`), `POST …/:id/release`.
+- **O que o Payments confere**: pagamento PAID, sem estorno ativo, não é de assinatura, titular em
+  `metadata.accountUserId` (sem ele: recusa, pendência das compras antigas), valor até o pago e
+  sem reserva de troca de plano viva (e vice-versa). Prazo do curso, adultos, primeira assinatura
+  e base cotada são do funil (Members, Auth, cotação).
+- **Aplicar**: sem cobrança, `zeroCharge: true` direto da reserva; com cobrança, só EXECUTING e
+  cada chave com pagamento PAID deste pedido (`metadata.familyOrderId` e `chargeId` conferidos).
+- **Devolver**: da reserva, `BEFORE_TARGET_EXECUTION`; depois de iniciar, só com prova
+  (`TARGETS_UNPAID`): cada cobrança terminal sem pagamento (FAILED avulsa, EXPIRED ou CANCELED).
+  Ausente, PENDING ou FAILED de assinatura recuperável → 503 `COURSE_CREDIT_RELEASE_PENDING`;
+  paga → 409. Tempo decorrido não é prova de não execução: nunca liberar pela idade da tentativa.
+  Aplicado nunca volta por aqui.
+- **Primeira mensalidade com o crédito** (passo 6): `POST /subscriptions` aceita `courseCreditId`
+  (uuid). `CourseCreditFirstChargeGuard` (`application/create-subscription/course-credit-first-charge.ts`)
+  roda ANTES de qualquer efeito: num pedido da família (`metadata.familyOrderId`), primeira
+  cobrança reduzida sem `planChangeCredit` exige o `courseCreditId` (400); com ele, só o consumidor
+  `funnel`, com `orderId`/`chargeId` na metadata e `firstChargeAmountInCents`. A reserva precisa
+  estar EXECUTING, do mesmo consumidor e pedido, com `{idempotencyKey, chargeId}` desta assinatura
+  entre os alvos, crédito exato (`amountInCents − firstChargeAmountInCents`) e dentro de
+  `COURSE_CREDIT_CHARGE_AUTHORITY_MS` (60 s; o funil despacha logo depois de iniciar) desde
+  o início (`courseCreditAuthorizesCharge`, domínio). Fora disso → 409 `COURSE_CREDIT_CONFLICT`,
+  "Nenhuma cobrança foi feita". A mesma conferência é o `assertAuthority` do
+  `FirstChargeSetupService` (antes de preparar e antes de ativar na Efí). As seguintes cobram o
+  preço cheio (fluxo do cupom na primeira cobrança).
+- **Aplicar/devolver com assinatura**: `CourseCreditService.targetPayment` cai, sem pagamento pela
+  chave do pedido, na assinatura da chave de idempotência (`metadata.familyOrderId` e `chargeId`
+  conferidos, divergência → conflito) e acha a primeira cobrança pela chave sintética
+  `sub:<id>:charge:<chargeId da origem confirmada>`. Teste: `tests/application/course-credit-first-charge.test.ts`.
+- Rollout: **Payments antes de Funnel**. O corpo de `POST /subscriptions` não é estrito: um Payments
+  antigo descartaria o `courseCreditId` e cobraria a primeira mensalidade reduzida sem conferir a reserva.
+- **Estorno do curso** ("Estorno do avulso invalida crédito ainda não usado. Se já houve uso,
+  vincular os pedidos para conciliação… sem criar cobrança automática de surpresa"): reserva não
+  usada é devolvida no mesmo CAS (`SOURCE_REFUNDED`); iniciada (pedido em andamento) →
+  `COURSE_CREDIT_IN_USE` (409, espera). **Aplicada** (passo 8) só com a conferência da equipe:
+  `POST /payments/admin/payments/:id/refund` aceita o corpo OPCIONAL e estrito
+  `{courseCreditAcknowledgment: {claimId, orderId}}` (sem corpo = o estorno de sempre; corpo fora
+  do contrato → 400). Sem ela → 409 `COURSE_CREDIT_REFUND_ACK_REQUIRED`; reserva ou pedido
+  diferentes do que a tela mostrou (ou conferência sem crédito aplicado) → 409
+  `COURSE_CREDIT_CONFLICT`. O ator vem do `x-auth-user-id` e acesso assistido
+  (`x-auth-impersonator-id`) é recusado (403). `PaymentAggregate.requestRefund(now, ack)` grava
+  `metadata.courseCreditRefundAcknowledgment` `{claimId, orderId, familyId, amountInCents,
+  actorId, acknowledgedAt}` NO MESMO CAS da operação de estorno, conferido pelo leitor estrito
+  ANTES de gravar (ator fora do registro → 400, nada gravado). A reserva continua APPLIED (o
+  desconto aconteceu) e nenhuma cobrança nasce daqui: o pedido ligado fica para a conciliação.
+  `AdminPaymentView.courseCredit` (`id`, `orderId`, `familyId`, `buyerAccountId`,
+  `amountInCents`, `state`, `refundAcknowledgment`) leva isso ao Admin. Borda:
+  `payments-admin-refund` ganhou `maxBodyBytes: 1024`.
+- **Banco** (migration `0039_bizarre_abomination`, só três índices únicos parciais em `payments`):
+  id da reserva, (consumidor, operação) e **uma reserva viva por família** (`state <> 'RELEASED'`).
+  A recusa do índice da família vira `COURSE_CREDIT_FAMILY_TAKEN` (409).
+- `courseCredit*` (incl. `courseCreditRefundAcknowledgment`) é reservado ao sistema
+  (`assertRefundMetadataNotSupplied`) e sai das leituras públicas (`payment-view.ts`).
+- Provas: `tests/application/course-credit.test.ts` (inclui o estorno do curso já usado: sem
+  conferência, tela velha, ator inválido e a conferência gravada), `tests/db/course-credit.test.ts`
+  (duas abas no mesmo curso, uma família um crédito, repetição pelo índice) e o bloco "crédito do
+  curso avulso" de `tests/integration/http-server.test.ts` (rota do estorno com e sem corpo,
+  corpo extra, acesso assistido, sem ator, tela velha).
+
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+"Pausa mensal: cancelar a próxima renovação e oferecer lembrete em 30 ou 60 dias, sem reativação
+automática." Não existe estado PAUSED: a pausa é o MESMO `CancelSubscriptionService.executeForEmail`
+(origem `CUSTOMER`, o acesso segue até o fim pago) mais um lembrete guardado.
+- **Rota** `POST /payments/my/subscriptions/:id/pause` `{reminderDays: 30|60}` (estrito; borda
+  `payments-my-subscription-pause`, 1 KB). Exige `x-auth-user-id` (o ator do lembrete). Resposta
+  `{subscription, reminder: {days, remindAt}}`. 409 `SUBSCRIPTION_PAUSE_UNAVAILABLE` fora do mensal
+  familiar ativo (`isPausableSubscription`: ciclo mensal + origem familiar + base canônica);
+  409 `SUBSCRIPTION_CANCELLATION_PENDING` quando a operadora ainda não confirmou (o lembrete JÁ
+  ficou guardado). Pausa sem lembrete é o cancelamento comum.
+- **`PauseSubscriptionService`** (`application/subscription-pause`): escopa pelo e-mail, cancela,
+  lê o fim pago (`billing.readForSubscriptions(...).paidPeriod.endsAt`) e grava o lembrete por
+  `familyPauseReminderAt` (core). Só grava depois de o cancelamento ser aceito (concluído ou
+  pendente na operadora). `MySubscriptionView.pause = {available, reminder}` (a lista lê os
+  lembretes PENDING em lote: `ListMySubscriptionsService`, 5º argumento opcional).
+- **Tabela** `subscription_pause_reminders` (migration gerada `0038_overrated_newton_destine`: só a
+  tabela, a FK em cascata e o índice parcial `next_attempt_at` where PENDING). Uma linha por
+  assinatura; pedir de novo só troca os dias enquanto PENDING, sem tentativas e sem posse viva.
+  CHECKs de dias, estado, motivo, datas, tentativas e resolução.
+- **Envio** (`SendPauseReminderService` + `PauseReminderWorker`, 300 s, lote 10, posse 120 s,
+  `FOR UPDATE SKIP LOCKED`): só manda com a assinatura CANCELED/EXPIRED e prova privada atual de
+  ausência de outra base financiada da MESMA família. Inclui anual à vista, mês por crédito,
+  entrega pendente e cortes antecipados; assinatura avulsa de biblioteca não é base. Inventário
+  completo, família qualificada e janela original de2s são obrigatórios; legado sem familyId
+  ou fonte incerta fica WAIT. `not_active` de saída não comprova corte de acesso.
+  Cancelamento ainda pendente espera 1 h sem contar
+  tentativa; falhas 15 min / 1 h / 6 h / 24 h e então FAILED. Messaging `family-pause-reminder`
+  (`nome`, `dias`, `link`), idempotência `pause-reminder:<assinatura>`. O link reusa
+  `RECOVERY_ADULT_BILLING_URL` (validado no construtor); sem Messaging ou sem essa URL o worker
+  não sobe (aviso no boot) e os lembretes esperam. Resultado gravado só com a posse
+  (`ConcurrencyConflictError` `pause-reminder:<id>`).
+- Testes: `tests/unit/subscription-pause.test.ts` e o opt-in `tests/db/subscription-pause-reminders.test.ts`
+  (`DATABASE_URL` local; rodado num Postgres 16 descartável em 04/12/2026).
+
+## `subscription.canceled` diz quem pediu (proposta Família, 04/12/2026)
+
+`SubscriptionCanceledEvent` leva `cancellationOrigin` (a origem do registro confirmado: `CUSTOMER`,
+`ADMIN`, `CONSUMER`, `PLAN_CHANGE`, `NONPAYMENT`, `EXTERNAL`). O funil tira a carência da família
+só nas origens de pedido (`subscriptionEndedByRequest`, Core): "Cancelar o mensal: acesso até o fim
+do período pago". Teste: "o cancelamento diz de onde veio o pedido" em
+`tests/unit/subscription-aggregate.test.ts`; o contrato com o funil é conferido em
+`funnel/tests/integration/family-order-payments-contract.test.ts`.
+
+## Carência da assinatura familiar na regularização (proposta Família, 04/12/2026)
+
+- A assinatura com `metadata.billingAudienceSource = FAMILY_ORDER_BILLING_SOURCE` e um
+  `familyOrderId` uuid (`isFamilyOrderSubscription`, `billing-audience.ts`) é do adulto
+  responsável (`verifiedBillingAudience` = `adult`; o SQL da fila de revisão faz o mesmo).
+- `recoveryPolicyForSubscription` (`recovery-policy.ts`) é a régua única das duas entradas
+  (admissão automática e revisão histórica): na assinatura familiar o caso congela
+  `familyRecoveryPolicy` (janela = carência 7, lembrete no dia 3, `program: 'family'`, versão da
+  política vigente). D0 = aviso inicial, D3 = lembrete, D7 = releitura da operadora antes de
+  cancelar. A revisão (`reviewed-admission.repository.ts`) compara o retrato com a mesma derivação.
+- ⚠️ Não existe tentativa automática no cartão: a Efí pede `payment_token` novo e o token nunca é
+  guardado. Cada tentativa é a regularização que a família confirma; resultado desconhecido é
+  conciliado antes (regras da regularização, abaixo).
+- Avisos: `recoveryNoticeTemplateKey` dá `recovery-family-*` quando o caso tem `program: 'family'`
+  (o link continua o do público adulto). Os modelos estão no seed do Messaging.
+- Teste: `tests/unit/family-recovery-policy.test.ts`.
+
+## Leituras financeiras do Admin (revisão, 04/12/2026)
+
+`ListPaymentsQuery.customerEmail` é igualdade normalizada antes de COUNT/LIMIT; `q` permanece
+busca textual. A ficha da família usa o filtro exato, sem selecionar depois de paginar.
+
+Conversão de avulso respeita consumidor e exclusões tanto na compra quanto na assinatura alvo.
+`usedCredit` só atribui crédito ao curso com a ligação factual da compra à assinatura, validada
+pelos parsers financeiros existentes. Carteira aplicada no pedido não prova qual compra gerou
+seu saldo. Evidência insuficiente retorna null, mostrado como atribuição não qualificada;
+nunca contar aplicação de outro pedido da mesma conta. Este recorte não altera cobranças ou razão.
+
+## Execução financeira durável, revisão045/001 (01/12/2026)
+
+IdempotencyStore.claimExecution CAS por consumidor/chave/hash/dono/lease válida
+é obrigatório antes de processar Pay/Sub. execution_phase0032: nova reserva
+unstarted; claim started; NULL legado é desconhecido. Só unstartedIN_FLIGHT
+recicla/expira; COMPLETED e started duráveis. Release apenas nos ramos sem
+efeito comprovado. Histórico positivo sem recibo não autoriza nova criação nem
+inventar hash. Lookup histórico anterior ao claim evita marcar SELECT falho.
+App56/162 +regressão30/87; SQL9/38; review independente limpo. Guia
+cerca-execucao-financeira.md tem operação/corte obrigatório: não conviver com
+cleanup do binário antigo em produção. Sem cobrança/produção neste recorte;
+outras045 e reconciliação completa permanecem abertas.
+
+## Crédito mínimo P1-05: emissão e saldo coerentes (01/12/2026)
+
+Emissão da mesma referência compara valor sob a trava da conta: valor diferente
+conflita; repetição legítima conserva o lançamento. `available` usa um único
+SELECT para razão/reservas no mesmo snapshot, inclusive na leitura pública do
+saldo, e valida centavos seguros. Dois SELECTs em READ COMMITTED misturavam o
+razão anterior com reservas posteriores à aplicação, exibindo saldo inexistente.
+SQL real RED3/2→GREEN5/19, com bloqueio de tabela/pg_blocking_pids e aplicação
+atômica concorrente. Revisão independente limpa; reviews042. Sem DDL, emissão
+por rota ou integração Efí. Razão completo/reembolsos futuros não estão aceitos.
+
+## Estorno integral durável (revisão 001, 29/11/2026)
+
+- A correção é de um risco herdado: o antigo bump de versão não reservava o pagamento durante o
+  efeito. `PaymentAggregate.requestRefund` agora cria operação E execução na mesma gravação CAS,
+  antes do POST/PUT. Não existe estado READY persistido nem engine/tabela financeira paralela.
+  `metadata.refundOperation` guarda fonte, valor integral, IDs e estado; preserva o resto do
+  metadata. `refundOperationHistory` conserva tentativas recusadas de forma comprovada.
+- Os dois campos são reservados: entradas de pagamento/assinatura e o agregado recusam injeção;
+  dado persistido malformado ou com fonte/valor alterado falha fechado, nunca vira ausência.
+  `UNKNOWN` e `PENDING` conservam reserva. Só `NAO_REALIZADO` confirmado admite novo pedido
+  explícito de Pix. Cartão incerto nunca tem POST reenviado automaticamente.
+- Resposta de solicitação em processamento não é liquidação. Pix consulta a devolução de ID
+  exato, com valor exato e `DEVOLVIDO`; cartão usa `getCardRefund` com parser estrito próprio:
+  `charge_id` explícito, total inteiro, mesmo ID/valor e `REFUNDED`. O parser legado de cartão
+  continua nas leituras normais, nunca serve como prova de estorno. Fonte confirmada atualiza
+  operação + pagamento + `payment.refunded` no mesmo save/outbox.
+- `RefundReconciliationWorker` só consulta. Usa IDs paginados por cursor estável: uma linha
+  corrompida não bloqueia as seguintes, mesmo com batch 1. Reinício repete leituras, não efeitos.
+  Reutiliza `RECONCILE_INTERVAL_MS/BATCH_SIZE`. Migration `0030_bright_gideon` adiciona somente
+  índice parcial de operações pendentes, sem varredura de todas as vendas pagas.
+- O Admin recebe a operação em listagem/detalhe/retorno do pedido; `toPaymentView` omite os dois
+  JSONs reservados nas leituras públicas/self-service. O painel consulta o estado depois de
+  erro/timeout e acompanha a confirmação; PAID sem operação em GET anterior ao commit não prova
+  ausência de efeito. Não apagar reserva UNKNOWN para permitir nova tentativa: primeiro obter
+  prova na fonte e registrar a correção auditada.
+- Documentação Efí conferida: `https://dev.efipay.com.br/docs/api-cobrancas/cartao/`,
+  `https://dev.efipay.com.br/docs/api-cobrancas/status/`,
+  `https://dev.efipay.com.br/docs/api-pix/gestao-de-pix/` e `/docs/api-pix/status/`.
+- Regressões `review009`: `tests/application/refund-operation-review009.test.ts`, casos de
+  injeção em `process-payment.test.ts`/`subscription.test.ts`, `tests/unit/refund-observation.test.ts`
+  e casos SQL em `tests/db/outbox-atomicity.test.ts`. Nenhuma API financeira real nos testes.
+
 > **⚠️ Antes de QUALQUER mudança, consulte a doc ATUALIZADA via MCP do Context7**
 > (`resolve-library-id` → `query-docs`) para toda lib/framework/API/CLI (Elysia, Drizzle, Zod, jose,
 > Bun, SDKs de pagamento, etc.) — não confie só na memória; APIs mudam. Para **pesquisa, exploração e
@@ -11,6 +400,42 @@
 > **https://dev.efipay.com.br/docs/api-pix/credenciais/** (e as seções relacionadas da mesma doc).
 
 Guia operacional para trabalhar neste package. Leia antes de editar.
+
+## Troca de plano da família (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 8.2 e 11.3).
+- **Origem `PLAN_CHANGE`** (`cancellation-record.ts`): o funil cancela a assinatura antiga da
+  família na troca de plano (depois de a nova ser paga, ou no pedido guardado). É um PEDIDO
+  (`requestedAt` obrigatório) e o autor é o id da CONTA (uuid; o `restore` recusa outro formato).
+  Pedido da própria família já em andamento não é trocado (o `requestCancellation` de sempre).
+- **Migration `0029_plan_change_cancellation_origin`** (gerada pelo `db:generate`, `when`
+  1795943637529): só o drop e add do `subscription_cancellation_audit_origin_check`, mais largo
+  (as linhas antigas passam). Os outros CHECKs do audit já tratam qualquer origem fora de
+  `EXTERNAL`/`SCHEDULE_COMPLETED`/`NONPAYMENT` como pedido com autor.
+- **`POST /subscriptions/:id/cancel`** `{origin: 'PLAN_CHANGE', accountId, planChangeId}`
+  (consumidor HMAC; na borda só o `funnel`, rota `member-checkout-subscription-cancel`):
+  `CancelSubscriptionService.executeForPlanChange`, escopado pelo consumidor (404 de outro), log
+  `subscription.cancellation.plan_change` com o id da troca, a conta e a assinatura (sem dado
+  pessoal). Idempotente (já cancelada devolve a view); operadora sem confirmação → 409
+  `SUBSCRIPTION_CANCELLATION_PENDING` (o worker de cancelamento termina). Qualquer falha sai também
+  como ERROR `subscription.cancellation.plan_change_failed` (só ids e o `code`; o espelho do
+  Sentry alerta: a antiga que não fecha pode renovar).
+- **`GET /subscriptions/:id`** (`GetSubscriptionService`) anexa `billing` (o
+  `SubscriptionBillingRepository.readForSubscriptions`) e `pendingOperation` (troca de cartão,
+  nova tentativa ou cancelamento em andamento). `billing.paidCycle {paymentId, amountInCents,
+  paidAt}` = a cobrança PAID com período verificado do ciclo em curso (a mesma linha do
+  `paidPeriod`): o funil usa o valor PAGO no crédito da troca e o `paymentId` para notar a
+  renovação no meio (`PLAN_CHANGE_STALE`). Vale também no `MySubscriptionView.billing`. Campos
+  opcionais na `SubscriptionView` (a criação e o cancelamento não os trazem).
+- **Assinatura agendada (melhoria possível, não usada):** o port NÃO usa `trial_days`. A Efí aceita
+  `trial_days` na assinatura no cartão ("período de teste gratuito", só `credit_card`,
+  https://dev.efipay.com.br/docs/api-cobrancas/assinatura; a página não dá tipo nem limites). Fica
+  como possível "assinatura agendada" futura no lugar do pedido guardado, decisão da dona; mexeria
+  na primeira cobrança inteira (`FirstChargeSetupService`, confirmação de 24 h, reconciliação).
+- Testes: `tests/application/cancel-plan-change.test.ts`, o bloco "lote 15" em
+  `tests/integration/http-server.test.ts`, `tests/unit/cancellation-record.test.ts` e, no Postgres
+  (`TEST_DATABASE_URL`), `tests/db/subscription-cancellation-audit.test.ts` (o CHECK) e
+  `tests/db/subscription-billing.test.ts` (o `paidCycle`).
 
 ## Entrega das renovações pagas (21/11/2026)
 
@@ -362,13 +787,12 @@ ligado por `SENTRY_DSN` (ausente = no-op; projeto `sistema-zero-payments` na org
   marca via `PaymentAggregate.refund({providerRefundId,refundedAt})` (grava em `metadata`, **sem
   coluna nova**) e emite `payment.refunded` (outbox → entrega ao consumidor revogar acesso).
   Métodos no port/adapter: `refundPixCharge`/`refundCardCharge`.
-  ⚠️ **O refund de cartão NÃO é idempotente na Efí** (doc oficial: chamadas repetidas podem
-  duplicar a devolução). Por isso o serviço faz um **claim otimista** (save que incrementa a
-  `version`) ANTES de chamar o provedor: estornos concorrentes (duplo-clique) disputam o UPDATE
-  e só o vencedor chama a Efí; o perdedor recebe **409 `REFUND_IN_PROGRESS`** (ou a view, se o
-  vencedor já concluiu). Pix é idempotente no provedor (id de devolução determinístico).
+  A operação + execução são persistidas no agregado via CAS antes do efeito (revisão 001, acima).
+  Uma segunda leitura da versão nova ainda encontra a reserva, não autoriza outro POST. Retorno
+  desconhecido exige consulta; processamento não marca REFUNDED. O worker só consulta a fonte,
+  com identidade/valor exatos. Pix usa ID de devolução durável; cartão não é reenviado às cegas.
 
-## Minhas compras (app @sistemazero/community — self-service do comprador)
+## Minhas compras (app @sistemazero/familia — self-service do comprador)
 
 Rotas de leitura sob `/payments/my*` para o COMPRADOR ver as próprias compras
 (`GET /payments/my` paginada + `GET /payments/my/:id`). A auth real é do **gateway**
@@ -580,3 +1004,77 @@ GET o preço integral após atualizar os itens. `FirstChargeSetupWorker` retoma 
 com lease PostgreSQL e cancela a recorrência após 24 horas sem confirmação. A primeira
 cobrança é validada por identidade e valor próprio; demais ciclos exigem o preço integral.
 Nenhum token é persistido. A migração 0028 é aditiva e não reescreve assinaturas existentes.
+
+
+## Conservação da captura em estorno e troca (revisão 011)
+
+`POST /subscriptions` aceita `planChangeCredit` somente do consumidor Funnel. O comando
+congela pagamento de origem, conta autenticada, e-mail da conta (não contato de cobrança),
+troca, lead de destino e centavos. Payments reserva a própria captura por CAS: `RESERVED`
+ainda não autoriza RPC e pode ser preemptido pelo estorno no mesmo save; `EXECUTING`,
+`UNKNOWN` e `APPLIED` bloqueiam devolução integral da origem. A geração é o UUID imutável
+do destino, e a execução tem UUID próprio: executor antigo não inicia, observa ou libera
+a geração seguinte, mesmo com o mesmo `changeId`.
+
+O destino local existe antes de autorizar efeito. Preparação e ativação conferem a autoridade
+da geração; repetição recupera o mesmo destino e nunca reenvia ativação desconhecida.
+Workers de primeira cobrança exigem vínculo à mesma fonte durável para uma troca.
+`fundingBusy` é projeção para a interface, preservando prazo e valor históricos; não substitui CAS.
+Metadata reservada de crédito/estorno é rejeitada na entrada e omitida da view pública.
+
+Para desfazer crédito já executado, encerrar o destino e comprovar sua devolução integral,
+ou seu encerramento financeiro sem débito. `UNPAID`, tempo decorrido e cancelamento apenas
+da assinatura não provam isso. Identidades e valores do destino são conferidos na fonte;
+a liberação e a reserva de estorno da origem compartilham o mesmo CAS. Reverter cadeias do
+último destino para a origem. Resultado desconhecido preserva reserva e requer conciliação;
+nunca liberar por timeout nem conceder crédito usando preço de tabela como substituto.
+
+
+Rollout deste contrato de captura: **Payments antes de Funnel**. O produtor novo rejeita troca
+com primeira cobrança reduzida e `planChangeId` sem fonte, preservando segurança durante
+a atualização do consumidor. Não colocar Funnel novo diante de Payments antigo que ignore
+`planChangeCredit`. Essa ordem específica não reutiliza a nota histórica de rollout do período.
+
+
+Rascunho de troca sem provider/charge/ciclos só é encerrado localmente com prova durável
+RELEASED/BEFORE_TARGET_EXECUTION da sua geração. O worker existente seleciona esse caso
+específico, inclusive prova histórica, e o helper revalida antes do CAS. Não selecionar
+rascunhos RESERVED/EXECUTING/UNKNOWN só porque providerId é null. O registro de encerramento
+é CONSUMER/system:plan-change-not-created, nunca observação EXTERNAL fictícia.
+
+## Aplicação mínima de crédito (P1-05, 01/12/2026)
+
+Guia: `docs/implantacao/fase-1/checkout-entrega.md`. Migration 0031: `credit_ledger_entries`
+(razão só de acréscimo: `issued`, `applied`, `reversed`) e `credit_applications` (única por
+consumer e `operationId`).
+
+- `DrizzleCreditApplicationRepository`: reservar com trava advisory por conta (saldo = emitido −
+  aplicado − reservado), aplicar e liberar, tudo idempotente por `operationId`.
+- `issue()` não tem rota: é a porta que a P1-06/P1-07 vão usar para emitir crédito. Hoje ninguém
+  tem crédito na staging.
+- Liberar uma aplicação já aplicada é recusado (o estorno em crédito é da P1-06/P1-07).
+- Rotas `GET /payments/credit-applications/balance`, `POST /payments/credit-applications`,
+  `POST .../:id/apply`, `POST .../:id/release`, só pelo Gateway para o consumer `funnel`. Erros:
+  saldo insuficiente 422, outro comando com a mesma operação 409, aplicação inexistente 404.
+- Nada aqui cria `payment.paid` nem cobrança de valor zero.
+- Prova: `tests/db/credit-applications.test.ts` (corrida pelo último saldo, retry, liberar depois de
+  aplicar).
+
+
+## Revisão da composição Família (05/12/2026)
+
+Conciliação manual exige fonte própria regular Auth atual (`RecurringReviewAuthorityClient`),
+ator/SID/JWT originais e papel atual (TEAM para ler, ADMIN para resolver), até a transação final.
+UNKNOWN/EXECUTING não viram prova por preço observado. Confirmar requer ACK original; restaurar
+requer NOT_SENT original; sem novoPUT. As constraints diferidas executam antes da guarda final.
+
+Lista74: `GET /payments/admin/recurring-amount-review?limit=50&cursor=...` responde `{items,nextCursor}`.
+`RecurringAmountReviewListQuerySchema` no Core normaliza consulta estrita (máximo100). Cursor
+opaco/canônico por created_at/id imutáveis, com6dígitos de microssegundo do Postgres. Leitura
+singleRR, sem N+1 e com o orçamento original de2s; cada página exige autoridade atual vinculada
+à sua consulta. O Admin precisa consumir nextCursor, não descartar os casos depois de100.
+
+Consulta66: `POST /payments/subscriptions/:id/recurring-amount/receipt`, HMAC do consumidor dono e
+comando original inteiro. É somente leitura, com janela2s desdeonRequest (Auth/pool/SQL incluídos).
+Retorna missing ou recibo+executor originais; não chama request/reconcile, operadora ou writer.
+Missing não prova que um request anterior não está em voo; consumidor deve manter conferência.

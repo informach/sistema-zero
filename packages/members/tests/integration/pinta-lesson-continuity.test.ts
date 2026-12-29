@@ -70,6 +70,7 @@ function fixture() {
   const row: StudioSubmissionRecord = {
     id: randomUUID(),
     userId,
+    subjectKind: 'adult_account',
     accountId: userId,
     blockId: sourceId,
     lessonId: firstId,

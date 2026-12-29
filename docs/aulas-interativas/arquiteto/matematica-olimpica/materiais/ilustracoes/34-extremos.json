@@ -1,0 +1,318 @@
+{
+  "kind": "illustration",
+  "title": "Comparar todas as possibilidades permitidas",
+  "description": "Três retângulos de área doze: um por doze, dois por seis e três por quatro. As áreas são iguais e os contornos diferem.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [75, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [117, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [159, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [201, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [243, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [285, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [327, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [369, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [411, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [453, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [495, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [537, 55],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [635, 95],
+      "text": "12 × 1",
+      "size": 28,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [75, 180],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [117, 180],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [159, 180],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [201, 180],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [243, 180],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [285, 180],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [75, 222],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [117, 222],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [159, 222],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [201, 222],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [243, 222],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [285, 222],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [635, 220],
+      "text": "6 × 2",
+      "size": 28,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [75, 305],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [117, 305],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [159, 305],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [201, 305],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [75, 347],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [117, 347],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [159, 347],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [201, 347],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [75, 389],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [117, 389],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [159, 389],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [201, 389],
+      "width": 42,
+      "height": 42,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [635, 345],
+      "text": "4 × 3",
+      "size": 28,
+      "color": "ink"
+    }
+  ]
+}

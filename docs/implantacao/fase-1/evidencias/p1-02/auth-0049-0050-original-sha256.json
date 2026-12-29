@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "b6b74f23361c4941f89429d696ec9461a5906db8",
+  "scope": "Original generated artifacts, archived byte-for-byte before official drop/generate; never applied in observed staging/production",
+  "sha256": {
+    "0049_cold_forgotten_one.sql": "e598748fe70a7ad784d05be063624634f5c8c4a1687c46f072dfa4bd43bd5a5a",
+    "0049_snapshot.json.raw": "180b0c283f5df939b6eab030aae73f07c45369a7689ab14e63cf6597e230cf10",
+    "0050_snapshot.json.raw": "0ccaf9ed7bffa78f24fa8d85620c19683f3f7389a61eae74d9fd575cc7f8982b",
+    "0050_stale_bulldozer.sql": "ed4deb558e7fcbe44a4c628cd295b36dd07cbd8e3d1986593d82cbe70ead51f3",
+    "_journal.json.raw": "30178ebf245fd2529db109613dc2ddf2d2b7539791d9ffd9129cd576efb8bbeb"
+  }
+}

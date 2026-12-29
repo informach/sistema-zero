@@ -1,0 +1,9 @@
+# MP-13: preparação financeira de Members
+
+Continuação do checkpoint 4, em 01/12/2026. O serviço de preparação captura e valida o corpo antes de esperar qualquer porta, exige o contexto autenticado separado do corpo, confere a conta atual em Auth e só depois atualiza a fonte pela porta financeira existente. Essa porta obriga o Funil a conferir a compra aceita e seu comprador antes de usar a credencial de Payments. A observação retornada passa novamente pelas validações de identidade, revisão, versão, hash, contrato comercial, caixa exato e lease original.
+
+O contrato de entrega de Members deriva dos produtos, termos e política originais; seu hash permanece distinto do fingerprint comercial de Payments. Data e período entregues são substituídos pelos fatos conferidos na nova observação, sem confiar em avisos antigos. Nem uma captura posterior assume o papel inicial, nem a espera por Auth renova o relógio da prova. O serviço não recebe portas de escrita, catálogo ou criação de conta.
+
+Revisão: 85 testes de commerce, preparação e conta passaram, zero falhas, 456 verificações em dez arquivos; tipos completos de Members e Biome passaram. A matriz cobre compra avulsa/recorrente, fonte nova, estorno durante Auth, valor divergente, ausência de identidade nativa/inicial/período/ledger, indisponibilidade, versão anterior, hash adulterado, lease vencido, titularidade/contexto e mutação do chamador durante a espera. São portas controladas com fatos financeiros e hashes reais do Core, além dos testes HTTP dos adaptadores registrados nos checkpoints anteriores; não são uma homologação de produção.
+
+A preparação ainda não está ligada à rota pública. A recepção permanece em 503 até existir a aplicação atômica completa do próximo bloco, incluindo a repetição do lease durante o commit. Nenhuma publicação ou concessão real ocorreu; MP-13 permanece aberto.

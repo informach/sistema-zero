@@ -1,11 +1,15 @@
 // Shim: client do members do @sistemazero/member-shell — a vitrine deste app é `kids` (configurada no shell.ts`; o kids usa `kids`).
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 export const {
   listMyCourses,
+  listOwnCertificates,
+  exportOwnCertificate,
   listCatalog,
-  listParentCourses,
-  listParentCatalog,
+  // Trilhas por faixa (U1): as trilhas de quem está na sessão e as faixas como as telas mostram.
+  bandTracksReadonly,
+  bandTrackReadonly,
+  ageBandsReadonly,
   getSaleOfferReadonly,
   checkStudioAccessReadonly,
   checkChallengeAccessReadonly,
@@ -16,6 +20,7 @@ export const {
   checkCreativeToolsAccessReadonly,
   getProfileAllowanceReadonly,
   getMyCourse,
+  getMyCourseReadonly,
   getLesson,
   openLessonStudio,
   resolveAttachment,
@@ -26,6 +31,7 @@ export const {
   submitQuizAttempt,
   getGamification,
   getGamificationReadonly,
+  getUsageTodayReadonly,
   getStudioUnlocksReadonly,
   studioFreeOptionsReadonly,
   getChallengeReadonly,

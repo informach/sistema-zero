@@ -50,7 +50,7 @@ export function createRateLimitStage(deps: RateLimitDeps): Stage {
           : actorIdentity
             ? `${principalIdentity}:${JSON.stringify(actorIdentity)}`
             : principalIdentity
-      const key = `rl:${ctx.route.route.id}:${identity}`
+      const key = `rl:${rule?.bucketId ?? ctx.route.route.id}:${identity}`
 
       let decision: Awaited<ReturnType<typeof deps.rateLimiter.check>>
       try {

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meus certificados</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a class="on" href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+<header style="background:var(--aprender-50);border-radius:var(--r-lg);padding:26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+  <div class="row" style="gap:16px;align-items:flex-start;max-width:720px">
+    <span class="ico" style="background:var(--aprender);color:#fff;width:48px;height:48px;border-radius:14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span>
+    <div class="col" style="gap:6px"><span class="kicker" style="color:var(--aprender)">Aprender</span><h1>Meus certificados</h1><p class="muted">Cada curso concluído gera um certificado com o seu nome completo e um link para qualquer pessoa conferir.</p></div>
+  </div>
+  
+</header>
+<nav class="tabs" aria-label="Partes de Aprender"><a href="Aprender.dc.html">Cursos e trilhas</a><a href="Bibliotecas.dc.html">Bibliotecas de atividades</a><a href="Oficinas.dc.html">Oficinas ao vivo</a><a class="on" aria-current="page" href="Certificados.dc.html">Certificados</a><a href="Percurso.dc.html">Seu percurso</a></nav>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:24px;align-items:start">
+  <section class="card col" style="gap:12px" aria-labelledby="lista">
+    <h3 id="lista">Concluídos</h3>
+    <div class="col" style="gap:12px;padding:16px;border-radius:14px;background:var(--blue-50)">
+      <div class="col" style="gap:2px"><b>Como ajudar seu filho autista a lidar com frustrações e evitar crises</b><span class="xs muted">com Vivianne Lima · 5 aulas · concluído em 28/11/2026 · série <span style="font-family:ui-monospace,monospace">[SÉRIE]</span></span></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-s btn-sm" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 4v12M6 11l6 6 6-6"/><path d="M5 20h14"/></svg>Baixar PDF</a><button class="btn btn-q btn-sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copiar link de validação</button></div>
+    </div>
+    <div class="flat col" style="gap:6px"><b>Em andamento</b><div class="row small" style="gap:10px"><span style="flex:1">Transformando o vilão em aliado</span><div class="bar" style="width:120px"><i style="width:57%"></i></div><span class="muted">4 de 7</span></div><div class="row small" style="gap:10px"><span style="flex:1">Tecnologia para aprender a vida toda</span><div class="bar" style="width:120px"><i style="width:13%"></i></div><span class="muted">1 de 8</span></div><p class="xs muted">O certificado aparece aqui quando você concluir todas as aulas.</p></div>
+    <p class="xs muted">O certificado confirma que você concluiu o curso. Ele não mede capacidade nem substitui formação profissional.</p>
+  </section>
+  <figure style="margin:0" class="col">
+    <div style="background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);aspect-ratio:1.414/1;padding:30px 34px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0 auto 0 0;width:14px;background:var(--navy)"></div>
+      <div class="row" style="justify-content:space-between"><img src="../logo-claro.svg" alt="Sistema Zero Família" style="height:18px;width:auto"><span style="color:var(--star)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:30px;height:30px;fill:var(--star)"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span></div>
+      <div class="col" style="gap:6px"><span class="kicker">Certificado de conclusão</span><span style="font-size:26px;font-weight:900;line-height:1.1">[Nome completo da Mariana]</span><span class="small">concluiu o curso</span><b style="font-size:17px">Como ajudar seu filho autista a lidar com frustrações e evitar crises</b><span class="small muted">5 aulas, com Vivianne Lima · 28 de novembro de 2026</span></div>
+      <div class="row xs muted" style="justify-content:space-between"><span>Série [SÉRIE]</span><span>Confira em /validar/[SÉRIE]</span></div>
+    </div>
+    <figcaption class="xs muted" style="padding:8px 4px">Prévia do PDF. O nome completo vai no certificado; nas publicações aparece só o apelido.</figcaption>
+  </figure>
+</div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

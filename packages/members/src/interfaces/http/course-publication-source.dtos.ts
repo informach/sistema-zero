@@ -77,8 +77,14 @@ export const PublicationSourceSchema = z
       learner: z.enum(['child', 'parents']).default('child'),
       level: z.enum(COURSE_LEVELS),
       track: z.enum(COURSE_TRACKS),
-      careerSlot: z.number().int().positive().nullable(),
-      journeyRole: z.enum(['positioned', 'reward', 'extra']),
+      // Lote FC1 (07/12/2026): a posição na Jornada saiu do curso. A captura ainda traz os dois
+      // campos por uma versão (o ambiente anterior ao FC1 os exige; este manda o neutro). Aceitos
+      // como vieram, SEM transformar: a impressão (`sourceHash`) é calculada sobre o que chegou e
+      // precisa bater com a de quem mandou. O plano os descarta ao montar o curso
+      // (`withoutLegacyPosition`), então nada grava posição. ⚠️ Saem do contrato na versão
+      // seguinte, quando nenhum ambiente anterior ao FC1 estiver no ar.
+      careerSlot: z.number().int().positive().nullable().optional(),
+      journeyRole: z.enum(['positioned', 'reward', 'extra']).optional(),
       sequentialLock: z.boolean(),
       videoBeforeActivity: z.boolean(),
       // Capturas de um ambiente anterior à carga horária (30/11/2026) chegam sem o campo.

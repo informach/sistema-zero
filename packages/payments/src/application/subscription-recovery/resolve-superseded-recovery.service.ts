@@ -8,7 +8,7 @@ import {
   type RecoveryResolutionRepository,
   readRecoveryResolution,
 } from '../../domain/subscription-recovery/recovery-resolution.port'
-import { subscriptionCycleAccess } from './subscription-period'
+import { ResolveSubscriptionPeriodService } from './resolve-subscription-period.service'
 
 /** Reviews a later receipt; never debits, ingests synthetic payment, or alters the failed cycle. */
 export class ResolveSupersededRecoveryService {
@@ -20,6 +20,12 @@ export class ResolveSupersededRecoveryService {
     private readonly operations: SubscriptionOperationRepository,
     private readonly gateway: PaymentGateway,
     private readonly clock: () => Date = () => new Date(),
+    private readonly periods: ResolveSubscriptionPeriodService = new ResolveSubscriptionPeriodService(
+      subscriptions,
+      gateway,
+      undefined,
+      clock,
+    ),
   ) {}
 
   async execute(input: {
@@ -108,13 +114,11 @@ export class ResolveSupersededRecoveryService {
     const oldCharge = await this.gateway.getCardCharge(item.providerPaymentId)
     const paidCharge = await this.gateway.getCardCharge(later.chargeId)
     const paid = await this.payments.findByProviderPaymentId(this.gateway.provider, later.chargeId)
-    const access = subscriptionCycleAccess({
-      providerSubscription: source,
-      providerSubscriptionId: item.providerSubscriptionId,
-      providerPaymentId: later.chargeId,
-      intervalMonths: subscription.intervalMonths,
+    const evidence = await this.periods.resolveEvidence(subscription, later.chargeId, {
+      source,
       observedAt,
     })
+    const access = evidence.access
     if (
       oldCharge.providerPaymentId !== item.providerPaymentId ||
       oldCharge.status !== 'FAILED' ||
@@ -138,13 +142,27 @@ export class ResolveSupersededRecoveryService {
       throw new ValidationError(
         'O recibo posterior e seu período precisam estar conciliados antes desta resolução',
       )
+    const current = await this.subscriptions.findById(subscription.id)
+    if (
+      current?.status !== 'ACTIVE' ||
+      current.version !== evidence.subscriptionVersion ||
+      current.cancelRequestedAt ||
+      current.consumerId !== subscription.consumerId ||
+      current.provider !== subscription.provider ||
+      current.providerSubscriptionId !== subscription.providerSubscriptionId ||
+      current.providerPlanId !== subscription.providerPlanId ||
+      current.intervalMonths !== subscription.intervalMonths ||
+      current.amount.amountInCents !== subscription.amount.amountInCents ||
+      current.amount.currency !== subscription.amount.currency
+    )
+      throw new ValidationError('A assinatura mudou durante a conferência do recibo posterior')
     const audit = readRecoveryResolution({
       caseId: item.id,
       actorId,
       requestId,
       paymentId: paid.id,
       paymentVersion: paid.toSnapshot().version,
-      subscriptionVersion: subscription.toSnapshot().version,
+      subscriptionVersion: current.toSnapshot().version,
       originalPaymentVersion: original.toSnapshot().version,
       providerPaymentId: later.chargeId,
       originalChargeCreatedAt: originalDate,

@@ -1,0 +1,935 @@
+.notebook,
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.notebook svg {
+  width: clamp(80px, 14vw, 153px);
+}
+.notebook > div,
+.ord {
+  display: grid;
+  gap: 10px;
+}
+.field {
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #c3d3e2;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.field input {
+  font: inherit;
+  color: inherit;
+  width: 6em;
+  padding: 6px;
+  border-radius: 8px;
+  border: 2px solid #95b8cf;
+}
+.ord button {
+  text-align: left;
+}
+#board .lattice > * {
+  min-width: 0;
+  padding: 0;
+}
+@media (max-width: 600px) {
+  .notebook {
+    gap: 4px;
+  }
+  .notebook > div {
+    gap: 6px;
+  }
+  .notebook button {
+    padding: 5px !important;
+  }
+  .field {
+    flex-wrap: wrap;
+  }
+}
+.meter {
+  width: 95%;
+  height: 18px;
+  background: #e5e9f3;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1px auto;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+}
+.readout {
+  display: inline-block;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.25;
+}
+.readout b {
+  color: var(--berry);
+  background: white;
+  padding: 0 5px;
+  border-radius: 6px;
+}
+.prod {
+  width: 100%;
+  max-width: 390px;
+  display: grid;
+  grid-template-columns: minmax(32%, var(--x)) minmax(32%, var(--y));
+  grid-template-rows: minmax(31%, var(--h)) minmax(31%, var(--k));
+  height: clamp(145px, 25vh, 240px);
+  gap: 6px;
+}
+#board .prod button {
+  min-width: 0;
+  font-size: clamp(15px, 1.6vw, 24px);
+  padding: 3px;
+}
+#board .lattice[style="--n:9"] {
+  max-width: min(100%, 310px);
+  gap: 3px;
+}
+#board .lattice[style="--n:9"] button {
+  font-size: 13px;
+  min-height: 26px;
+  box-shadow: none;
+  border-radius: 7px;
+}
+#board .field {
+  gap: 5px;
+  padding: 4px;
+}
+#board .field input {
+  max-width: 5em;
+  font-size: 16px;
+}
+.field:focus-within {
+  outline: 2px solid var(--berry);
+}
+@media (max-width: 740px) {
+  #board .viz {
+    gap: 7px;
+  }
+  #board .viz > .flex {
+    margin: 1px 0;
+    gap: 6px;
+  }
+  #board .field input {
+    max-width: 4.5em;
+    padding: 4px;
+  }
+  #board .field {
+    font-size: 14px;
+  }
+  .readout {
+    font-size: 15px;
+  }
+  .meter {
+    height: 13px;
+  }
+  #board .lattice[style="--n:6"] {
+    max-width: 204px;
+  }
+}
+@media (max-width: 740px) {
+  #board .viz {
+    padding: 9px;
+  }
+  #board .formula {
+    font-size: 22px;
+  }
+  #board .viz:has(.lattice[style="--n:9"]) {
+    padding: 5px;
+  }
+  #board .lattice[style="--n:9"] {
+    max-width: 265px;
+  }
+}
+#play.dense #board .viz {
+  gap: 5px;
+  padding-block: 7px;
+}
+@media (max-width: 740px) {
+  #play.dense #board .cap {
+    font-size: 16px;
+  }
+  #play.dense #board .model {
+    max-height: 14dvh;
+  }
+  #play.dense #board .bead {
+    width: 22px;
+    height: 22px;
+  }
+  #play.dense .notebook > div {
+    gap: 4px;
+  }
+  #play.dense #board .lattice[style="--n:6"] {
+    max-width: 180px;
+  }
+  #play.dense .ord {
+    gap: 6px;
+  }
+  #play.dense #board .ord button {
+    font-size: 15px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 370px) {
+  #play.dense #board .viz {
+    padding: 6px;
+    gap: 4px;
+  }
+  #play.dense #board .notebook button {
+    min-height: 34px;
+    font-size: 14px;
+  }
+  #play.dense #board .notebook svg {
+    width: 72px;
+  }
+  #play.dense #board .field {
+    font-size: 13px;
+  }
+}
+#board:has(.layer) > .flex button {
+  font-size: 15px;
+  padding: 5px 9px;
+}
+@media (max-width: 740px) {
+  #board:has(.layer) > .flex button {
+    font-size: 14px;
+    padding: 4px 7px;
+  }
+  #board:has(.layer) .model {
+    max-height: 13dvh;
+  }
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(calc(var(--cols) + 1), minmax(0, 1fr));
+  width: min(100%, calc(58px * (var(--cols) + 1)));
+  align-items: center;
+  gap: 6px 4px;
+}
+#board .matrix button {
+  font-size: clamp(12px, 1.2vw, 17px);
+  padding: 0;
+  min-width: 0;
+  min-height: 36px;
+  border-radius: 10px;
+}
+#board .matrix button[aria-label] {
+  background: var(--ground);
+  color: var(--dark);
+}
+.matrix span {
+  opacity: 0.5;
+}
+.bins {
+  display: flex;
+  gap: 3px;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+.bins > div {
+  min-width: 24px;
+  flex: 1;
+  max-width: 54px;
+  background: #fff;
+  border-radius: 9px;
+  padding: 4px 3px;
+  font-weight: 800;
+  font-size: 15px;
+}
+.bins > div > div {
+  background: repeating-linear-gradient(#288eaa 0px 8px, transparent 8px 10px);
+  border-radius: 3px;
+}
+.mix {
+  display: flex;
+  color: white;
+  width: 96%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.mix i {
+  background: #186fa5;
+  padding: 6px;
+  font-style: normal;
+  font-weight: 900;
+}
+.mix i + i {
+  background: #aa245c;
+}
+.self {
+  font-size: 16px;
+  text-align: left;
+}
+.self label {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  margin: 8px 0;
+}
+.self input[type="checkbox"] {
+  width: 19px;
+  min-height: 19px;
+  height: 19px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--berry);
+}
+#board .formula {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  #board .matrix button {
+    min-height: 30px;
+    font-size: 12px;
+  }
+  .matrix {
+    gap: 5px 2px;
+  }
+  .bins > div {
+    min-width: 21px;
+    font-size: 13px;
+  }
+}
+#play #answer .self label {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: start;
+  gap: 6px;
+  margin: 4px 0;
+  cursor: pointer;
+  padding: 4px 0;
+  font:
+    700 16px / 1.25 Nunito,
+    sans-serif;
+  text-align: left;
+}
+#play #answer .self input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  justify-self: center;
+  appearance: auto;
+}
+.self .example {
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--edge);
+  line-height: 1.32;
+}
+.self .example p {
+  margin: 3px 0;
+}
+.self .flex {
+  margin: 10px auto 4px;
+}
+.twotests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.twotests section {
+  border: 2px solid var(--edge);
+  border-radius: 15px;
+  background: var(--paper);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.twotests section b {
+  color: var(--dark);
+}
+.twotests .trace {
+  font:
+    800 16px / 1.35 Nunito,
+    sans-serif;
+  white-space: pre-line;
+  margin: 10px 0;
+}
+.twotests button {
+  margin: 8px auto 3px;
+}
+.slider {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  gap: 3px;
+}
+.slider input {
+  width: 90%;
+  accent-color: var(--berry);
+  min-height: 28px;
+}
+.tree {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+#board .tree button {
+  display: grid;
+  gap: 3px;
+  min-height: 64px;
+  font-size: 18px;
+}
+#board .tree small {
+  font-size: 16px;
+  color: inherit;
+}
+#board .matrix button {
+  touch-action: manipulation;
+}
+#play.assembling #board .model {
+  height: 16dvh;
+}
+#play.assembling #board .viz {
+  padding: 8px;
+  gap: 6px;
+}
+@media (max-width: 720px) {
+  #play.assembling #board .model {
+    height: 12dvh;
+  }
+  .twotests {
+    gap: 6px;
+  }
+  .twotests section {
+    padding: 7px;
+  }
+  .twotests section small {
+    font-size: 13px;
+  }
+  #play #answer .self label,
+  .self .example {
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .twotests {
+    grid-template-columns: 1fr;
+  }
+}
+#play #answer .self .flex button {
+  font-size: 16px;
+  min-height: 35px;
+  padding: 5px 8px;
+}
+@media (max-width: 720px) {
+  #play.assembling #board > .viz > .flex:first-of-type {
+    gap: 4px;
+  }
+  #play.assembling #board > .viz > .flex:nth-child(2) {
+    gap: 4px;
+  }
+  #play.assembling #board > .viz > .flex:nth-child(2) button {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+}
+@media (min-width: 900px) {
+  #play.dense #board .matrix button {
+    min-height: 33px;
+  }
+  #play.dense #board .viz {
+    padding-block: 8px;
+  }
+}
+@media (max-width: 720px) {
+  #play.dense #board .viz {
+    gap: 6px;
+    padding-block: 7px;
+  }
+  #play.dense #board .matrix button {
+    min-height: 28px;
+  }
+  #play.dense #board .mix i {
+    padding: 3px;
+  }
+  #play.dense #board .viz .flex:has(button) {
+    gap: 6px;
+  }
+}
+@media (max-width: 720px) {
+  #play #board.studyPairs > .viz > .flex:nth-child(2),
+  #play #board.studyPairs > .viz > .flex:nth-child(4) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    gap: 6px;
+  }
+  #play #board.studyPairs > .viz > .flex button {
+    font-size: 15px;
+    min-height: 32px;
+    padding: 4px;
+  }
+}
+body #board .viz {
+  border-radius: 14px;
+}
+body #board .tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border: 1.5px solid var(--edge);
+  border-radius: 9px;
+  color: #0f1a33;
+  min-width: 35px;
+}
+body .places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 450px);
+  gap: 9px;
+  margin: 8px auto 14px;
+}
+body .places button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: clamp(13px, 1.3vw, 18px);
+  padding: 8px 3px;
+}
+body .places strong {
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1;
+}
+body #board .lattice .tile {
+  padding: 4px;
+  min-width: 0;
+}
+body #board .layer .lattice {
+  grid-template-columns: repeat(3, 1fr);
+}
+body #board .matrix {
+  max-width: 100%;
+}
+body #board .matrix button {
+  min-width: 0;
+  padding-inline: 1px;
+}
+body #board .model text {
+  font-size: 15px;
+}
+@media (max-width: 600px) {
+  body #board .matrix button {
+    font-size: 12px;
+  }
+  body .places {
+    gap: 5px;
+  }
+}
+body #board .tile {
+  width: auto;
+  height: auto;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+body #board .lattice .tile {
+  min-height: 35px;
+  min-width: 34px;
+}
+#play #answer #num {
+  width: min(100%, 235px);
+  max-width: 235px;
+}
+body #board .matrix button {
+  font-size: clamp(13px, 1.22vw, 18px);
+}
+body #board .layer .lattice {
+  margin-inline: auto;
+}
+body #board .viz:has(.layer) .model {
+  max-height: 95px;
+}
+body #board .viz:has(.layer) .layer {
+  margin-inline: 4px;
+}
+@media (min-width: 900px) {
+  body #play #board .viz {
+    padding: clamp(12px, 2.5vh, 26px);
+  }
+  body #play #board .viz:has(.layer) {
+    padding: 6px;
+  }
+  body #board .places {
+    width: min(100%, 510px);
+  }
+  body #board .places button {
+    min-height: clamp(100px, 18vh, 165px);
+  }
+  body #board .viz .flex button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  body #board .viz:has(.layer) .flex button {
+    min-height: 36px;
+    min-width: 0;
+  }
+}
+@media (max-width: 600px) {
+  body #play #board .matrix button {
+    font-size: 12px;
+    padding-inline: 0;
+    min-width: 0;
+  }
+  body #play #board .matrix {
+    gap: 5px 2px;
+  }
+  body #play #board .viz:has(.matrix) {
+    padding-inline: 4px;
+  }
+  body #play #board .viz:has(.layer) .layer {
+    margin-inline: 0;
+  }
+}
+#play #board .places button:focus-visible {
+  outline: 3px solid #0f1a33;
+}
+#play #board .places strong {
+  font-variant-numeric: tabular-nums;
+}
+#play #board .model {
+  overflow: visible;
+}
+#board .viz .meter span {
+  transition: width 0.18s ease;
+}
+@media (max-width: 600px) {
+  body #play.assembling #board .viz:has(.layer) .model {
+    height: 72px;
+  }
+  body #play.dense #board:has(.matrix) .formula {
+    font-size: 17px;
+  }
+  body #play.dense article:has(.matrix),
+  body #play.dense article:has(.lattice) {
+    padding-block: 5px;
+  }
+}
+
+#play .factors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+#board .factors b {
+  display: grid;
+  place-items: center;
+  padding: 8px 10px;
+  color: #fff;
+  background: var(--dark);
+  border-radius: 10px;
+}
+#board .factors button {
+  min-width: 39px;
+  padding-inline: 7px;
+}
+.mtx {
+  width: min(100%, 430px);
+  display: grid;
+  gap: 6px;
+}
+.mtx > div {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+body #board .mtx button {
+  min-width: 0;
+  padding-inline: 0;
+}
+#board .weeks {
+  width: min(100%, 375px);
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  font-size: 0.94em;
+}
+.weeks span {
+  padding: 4px;
+  border-radius: 5px;
+  background: white;
+  border: 1px solid var(--edge);
+}
+.weeks .done {
+  color: var(--dark);
+  background: var(--edge);
+}
+.weeks .finish {
+  background: #ffdc74;
+}
+.weeks .here {
+  background: var(--berry);
+  color: white;
+}
+#play .slider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.slider input {
+  max-width: 40vw;
+  accent-color: var(--berry);
+  height: 34px;
+}
+.slider output {
+  width: 3em;
+  font-variant-numeric: tabular-nums;
+}
+#transferNote {
+  display: block;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1.5px solid var(--edge);
+  border-radius: 14px;
+  margin-block: 10px;
+}
+#transferNote p {
+  margin: 6px 0;
+  color: var(--ink);
+  line-height: 1.35;
+}
+#transferNote label {
+  color: var(--dark);
+  font:
+    900 18px Nunito,
+    sans-serif;
+  margin: 0;
+}
+body #board .viz .model {
+  max-width: 100%;
+}
+#play #answer button.on {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+@media (min-width: 900px) and (min-height: 680px) {
+  body #play #board .viz:has(.model) .model {
+    height: clamp(174px, 26dvh, 290px);
+  }
+  body #play #board .viz:has(.layer) .model {
+    height: 85px;
+  }
+  body #play #board:has(.layer) .viz {
+    gap: 5px;
+  }
+  body #play #board .viz:has(.model) {
+    padding-block: 10px;
+  }
+  body #play.dense #board .viz:has(.model):not(:has(.layer)) .model {
+    height: clamp(138px, 22dvh, 230px);
+  }
+}
+@media (max-width: 600px) {
+  body #board .factors button {
+    min-width: 33px;
+    padding-inline: 2px;
+  }
+  body #board .factors {
+    gap: 7px 4px;
+  }
+  body #board .weeks span {
+    padding: 3px 1px;
+  }
+  body #board .mtx > div {
+    gap: 3px;
+  }
+  body #board .slider {
+    gap: 4px;
+  }
+  body #play.dense #board .flex .tile {
+    font-size: 13px;
+    padding: 5px 6px;
+  }
+  body #play.dense #board .viz:has(.model):not(:has(.layer)) .model {
+    max-height: 135px;
+  }
+}
+@media (max-height: 500px) and (min-width: 630px) {
+  body #play #board .viz {
+    padding: 5px;
+    gap: 5px;
+  }
+  body #play #board .viz .cap {
+    font-size: 15px;
+  }
+  body #play #board .model {
+    height: 95px;
+  }
+  body #play #board .viz .flex button {
+    min-height: 30px;
+    min-width: 30px;
+  }
+  body #play #board .places button {
+    min-height: 63px;
+    gap: 1px;
+    font-size: 13px;
+  }
+  body #play #board .places strong {
+    font-size: 22px;
+  }
+  body #play #board .places {
+    margin-block: 0 4px;
+  }
+  body #play #board .formula {
+    font-size: 16px;
+  }
+}
+#play .interactivePlot {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#play .plotNote {
+  display: block;
+  font:
+    800 14px Nunito,
+    sans-serif;
+  color: var(--dark);
+  margin-top: 2px;
+}
+@media (max-width: 600px) {
+  body #play.dense:is([data-topic="7"], [data-topic="8"]) #board .viz .model {
+    height: 98px;
+  }
+  body #play.dense[data-topic="1"] #board .viz .model {
+    height: 114px;
+  }
+  body #play.dense #board .viz:has(.interactivePlot) {
+    padding-block: 4px;
+  }
+  body #play.dense #board .interactivePlot {
+    height: 119px;
+  }
+  body #play.dense #board .plotNote {
+    font-size: 12px;
+  }
+}
+@media (max-width: 359px), (max-height: 740px) and (max-width: 600px) {
+  body #play.dense #board .plotNote {
+    display: none;
+  }
+  body #play.dense #board .viz {
+    padding-block: 5px;
+    gap: 5px;
+  }
+  body #play.dense #board .viz .model {
+    height: 106px;
+  }
+  body #play.dense #board .places button {
+    gap: 1px;
+    padding-block: 4px;
+  }
+  body #play.dense #board .places {
+    margin-block: 1px 5px;
+  }
+  body #play.dense #board .places strong {
+    font-size: 23px;
+  }
+  body #play.dense #board .formula {
+    font-size: 17px;
+  }
+}
+@media (max-height: 500px) and (min-width: 630px) {
+  body #play.dense #board .plotNote {
+    display: none;
+  }
+  body #play.dense #board:has(.model):not(:has(.layer)) .viz {
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 7px;
+  }
+  body #play.dense #board .viz .model {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    height: 108px;
+  }
+  body #play.dense #board .viz:has(.model) .cap {
+    grid-column: 2;
+  }
+  body #play.dense #board .viz:has(.layer) {
+    display: flex;
+    flex-direction: column;
+  }
+  body #play.dense #board .viz:has(.model) .tile {
+    padding-block: 3px;
+  }
+  body #play.dense #board .viz:has(.model) .flex {
+    gap: 3px;
+  }
+  body #play.dense #board .viz:has(.model) .formula {
+    font-size: 15px;
+  }
+  body #play.dense #board .viz:has(.model) .flex {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  body #play.dense[data-topic="1"] #board .viz .model {
+    height: 102px;
+  }
+}
+@media (min-width: 900px) and (max-height: 745px) {
+  body #play.dense #board .matrix button {
+    min-height: 32px;
+    height: 32px;
+    padding-block: 2px;
+  }
+  body #play.dense #board .matrix {
+    row-gap: 5px;
+  }
+  body #play.assembling #board .viz:has(.layer) .model {
+    height: 77px;
+  }
+}
+body #play #board:has(.layer)[inert] > .flex,
+body #play #board:has(.layer)[inert] > button {
+  display: none;
+}
+body #play #board[inert] .plotNote {
+  display: none;
+}
+body #play #board .viz .model text {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  body #play[data-topic="1"] article {
+    padding-block: 4px;
+  }
+  body #play[data-topic="1"] #inside {
+    gap: 5px;
+  }
+  body #play[data-topic="1"] #board {
+    gap: 6px;
+  }
+}
+@media (min-width: 900px) and (max-height: 745px) {
+  body #play article:has(.matrix) {
+    padding-block: 6px;
+  }
+  body #play #board:has(.matrix) {
+    gap: 6px;
+  }
+}
+
+#tray:has(button + button) {
+  gap: 8px;
+}

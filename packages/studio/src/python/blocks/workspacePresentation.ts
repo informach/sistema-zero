@@ -1,7 +1,7 @@
 import * as Blockly from 'blockly/core'
 import type { PythonNode } from '../language/types'
 import { executablePythonAreaFrames, isLegacyPythonRoots } from './areaFrames'
-import type { PythonBlockCodec } from './contract'
+import { type PythonBlockCodec, pythonBlockTooltip } from './contract'
 import { type PythonVisualNode, pythonASTToVisual } from './projection'
 import type { PythonWorkspaceOrigins } from './provenance'
 import type { PythonProjectModules } from './scope'
@@ -76,7 +76,7 @@ export function updatePythonWorkspacePresentation(
         )
       block.setTooltip(
         qualified
-          ? `${codec.help}\nPython: ${codec.api}`
+          ? pythonBlockTooltip(codec)
           : 'Este comando continua no código. Como esse nome ou objeto mudou, confira no modo fonte o que ele faz.',
       )
     }

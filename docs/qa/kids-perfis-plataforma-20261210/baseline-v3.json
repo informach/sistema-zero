@@ -1,0 +1,357 @@
+{
+  "capturedAt": "2026-12-10T22:57:37.179Z",
+  "viewport": {
+    "width": 1441,
+    "height": 936
+  },
+  "conditions": "New browser context copies existing authorized session in memory; fresh browser cache for first pass; shared cache for warm pass; no configured CPU/network throttling. mainAndFontsMs requires visible main + document.fonts.ready; quiet waits networkidle before Paint/CLS capture. Single sample per route/pass; not p95. No user content recorded. The first pass starts with empty cache; later routes may reuse assets from earlier routes. Main visible and fonts loaded do not prove every downstream action ready.",
+  "rows": [
+    {
+      "pass": "fresh-context",
+      "path": "/",
+      "status": 200,
+      "mainAndFontsMs": 2011,
+      "quiet": true,
+      "finalPath": "/",
+      "ttfbMs": 1007,
+      "domReadyMs": 1860,
+      "loadMs": 2386,
+      "fcpMs": 1484,
+      "lcpMs": 2400,
+      "cls": 0,
+      "resources": 50,
+      "transferBytes": 1066249,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/trilhas",
+      "status": 200,
+      "mainAndFontsMs": 641,
+      "quiet": true,
+      "finalPath": "/trilhas",
+      "ttfbMs": 275,
+      "domReadyMs": 607,
+      "loadMs": 748,
+      "fcpMs": 416,
+      "lcpMs": 416,
+      "cls": 0,
+      "resources": 35,
+      "transferBytes": 7621,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/criar",
+      "status": 200,
+      "mainAndFontsMs": 674,
+      "quiet": true,
+      "finalPath": "/criar",
+      "ttfbMs": 317,
+      "domReadyMs": 638,
+      "loadMs": 745,
+      "fcpMs": 616,
+      "lcpMs": 916,
+      "cls": 0,
+      "resources": 31,
+      "transferBytes": 5891,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/perfil",
+      "status": 200,
+      "mainAndFontsMs": 1076,
+      "quiet": true,
+      "finalPath": "/perfil",
+      "ttfbMs": 337,
+      "domReadyMs": 1011,
+      "loadMs": 1018,
+      "fcpMs": 1096,
+      "lcpMs": 1096,
+      "cls": 0,
+      "resources": 34,
+      "transferBytes": 17833,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/ranking",
+      "status": 200,
+      "mainAndFontsMs": 658,
+      "quiet": true,
+      "finalPath": "/ranking",
+      "ttfbMs": 289,
+      "domReadyMs": 639,
+      "loadMs": 764,
+      "fcpMs": 572,
+      "lcpMs": 572,
+      "cls": 0,
+      "resources": 30,
+      "transferBytes": 7975,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/mural-dos-criadores",
+      "status": 200,
+      "mainAndFontsMs": 636,
+      "quiet": true,
+      "finalPath": "/mural-dos-criadores",
+      "ttfbMs": 273,
+      "domReadyMs": 619,
+      "loadMs": 782,
+      "fcpMs": 976,
+      "lcpMs": 2476,
+      "cls": 0.22994792134595918,
+      "resources": 57,
+      "transferBytes": 75968,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/clube-dos-criadores",
+      "status": 200,
+      "mainAndFontsMs": 646,
+      "quiet": true,
+      "finalPath": "/clube-dos-criadores",
+      "ttfbMs": 290,
+      "domReadyMs": 629,
+      "loadMs": 791,
+      "fcpMs": 972,
+      "lcpMs": 1356,
+      "cls": 0,
+      "resources": 42,
+      "transferBytes": 6934,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/",
+      "status": 200,
+      "mainAndFontsMs": 1156,
+      "quiet": true,
+      "finalPath": "/",
+      "ttfbMs": 274,
+      "domReadyMs": 1064,
+      "loadMs": 1124,
+      "fcpMs": 988,
+      "lcpMs": 1188,
+      "cls": 0,
+      "resources": 50,
+      "transferBytes": 10333,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/trilhas",
+      "status": 200,
+      "mainAndFontsMs": 635,
+      "quiet": true,
+      "finalPath": "/trilhas",
+      "ttfbMs": 261,
+      "domReadyMs": 618,
+      "loadMs": 912,
+      "fcpMs": 384,
+      "lcpMs": 384,
+      "cls": 0,
+      "resources": 35,
+      "transferBytes": 7627,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/criar",
+      "status": 200,
+      "mainAndFontsMs": 610,
+      "quiet": true,
+      "finalPath": "/criar",
+      "ttfbMs": 283,
+      "domReadyMs": 594,
+      "loadMs": 691,
+      "fcpMs": 560,
+      "lcpMs": 860,
+      "cls": 0,
+      "resources": 31,
+      "transferBytes": 2653,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/perfil",
+      "status": 200,
+      "mainAndFontsMs": 646,
+      "quiet": true,
+      "finalPath": "/perfil",
+      "ttfbMs": 253,
+      "domReadyMs": 608,
+      "loadMs": 736,
+      "fcpMs": 660,
+      "lcpMs": 660,
+      "cls": 0,
+      "resources": 34,
+      "transferBytes": 5169,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/ranking",
+      "status": 200,
+      "mainAndFontsMs": 611,
+      "quiet": true,
+      "finalPath": "/ranking",
+      "ttfbMs": 270,
+      "domReadyMs": 592,
+      "loadMs": 762,
+      "fcpMs": 564,
+      "lcpMs": 564,
+      "cls": 0,
+      "resources": 30,
+      "transferBytes": 2336,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/mural-dos-criadores",
+      "status": 200,
+      "mainAndFontsMs": 627,
+      "quiet": true,
+      "finalPath": "/mural-dos-criadores",
+      "ttfbMs": 276,
+      "domReadyMs": 610,
+      "loadMs": 737,
+      "fcpMs": 976,
+      "lcpMs": 2224,
+      "cls": 0.22994792134595918,
+      "resources": 57,
+      "transferBytes": 27225,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/clube-dos-criadores",
+      "status": 200,
+      "mainAndFontsMs": 612,
+      "quiet": true,
+      "finalPath": "/clube-dos-criadores",
+      "ttfbMs": 254,
+      "domReadyMs": 596,
+      "loadMs": 723,
+      "fcpMs": 940,
+      "lcpMs": 1424,
+      "cls": 0,
+      "resources": 42,
+      "transferBytes": 6934,
+      "hasMain": true
+    }
+  ],
+  "pageErrors": 0,
+  "failedRequests": [],
+  "kind": "authenticated-staging-baseline-v3",
+  "commit": "3adf1b9eb6edae1fc435754bf6518530100a6c7c",
+  "deployments": [
+    {
+      "name": "kids",
+      "deployments": [
+        {
+          "id": "fe88e4d5-e072-47a9-a300-27ee75d2e99d",
+          "status": "SUCCESS",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        },
+        {
+          "id": "b45d045b-d029-4e6a-98d5-2f08ae4a3e4b",
+          "status": "REMOVED",
+          "sha": "e363186c2e6b09956a72875aef67c56b7f70d41b"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "deployments": [
+        {
+          "id": "b76b00a4-cec8-40a8-808f-004fa5a9363c",
+          "status": "SUCCESS",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        },
+        {
+          "id": "732debb0-f1d3-46a9-a8cc-54d1794e767c",
+          "status": "REMOVED",
+          "sha": "e363186c2e6b09956a72875aef67c56b7f70d41b"
+        }
+      ]
+    },
+    {
+      "name": "members",
+      "deployments": [
+        {
+          "id": "d15cf361-f6b5-4e3f-bb6d-961f59cc6d6e",
+          "status": "SUCCESS",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        },
+        {
+          "id": "636145ff-cd1d-4f54-b9b3-d89340a473f5",
+          "status": "REMOVED",
+          "sha": "e363186c2e6b09956a72875aef67c56b7f70d41b"
+        }
+      ]
+    },
+    {
+      "name": "hub",
+      "deployments": [
+        {
+          "id": "2eb4a9d2-ed85-4bb2-9d6b-af2df44e2d5c",
+          "status": "SUCCESS",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        },
+        {
+          "id": "2bbbf81a-19c0-41f4-a621-4122da795915",
+          "status": "REMOVED",
+          "sha": "e363186c2e6b09956a72875aef67c56b7f70d41b"
+        }
+      ]
+    }
+  ],
+  "versionsAfterCapture": [
+    {
+      "name": "kids",
+      "deployments": [
+        {
+          "id": "fe88e4d5-e072-47a9-a300-27ee75d2e99d",
+          "status": "SUCCESS",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "deployments": [
+        {
+          "id": "b76b00a4-cec8-40a8-808f-004fa5a9363c",
+          "status": "SUCCESS",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    },
+    {
+      "name": "members",
+      "deployments": [
+        {
+          "id": "d15cf361-f6b5-4e3f-bb6d-961f59cc6d6e",
+          "status": "SUCCESS",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    },
+    {
+      "name": "hub",
+      "deployments": [
+        {
+          "id": "2eb4a9d2-ed85-4bb2-9d6b-af2df44e2d5c",
+          "status": "SUCCESS",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    }
+  ],
+  "versionParityConfirmed": true
+}

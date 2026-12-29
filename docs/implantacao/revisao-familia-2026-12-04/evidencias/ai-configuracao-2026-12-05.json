@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-05T14:58:16Z",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "aiServiceId": "f8d45a72-17da-4c04-aef5-ffa2baf2e770",
+  "gatewayServiceId": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+  "aiAuthorityVariablesPresent": true,
+  "gatewayAuthorityVariablesPresent": true,
+  "matchingHmacVerifiedOnlyInOperatorMemory": true,
+  "gatewaySourceConfigured": true,
+  "githubAiServiceVariableMatches": true,
+  "variablesRegisteredInCommit": "b92e67ed625242162eccd76ef16fcbc39aa267c2",
+  "configurationTriggeredDeployment": false,
+  "providerKeysChanged": false,
+  "providerCallsMade": false,
+  "aiHasDeploymentAtVerification": false,
+  "consumerStage2Integrated": false,
+  "boundary": "Staging variable presence and existing service verified through Railway; pairing/source checked without exporting values. This is not an AI runtime, provider or stage2 acceptance receipt.",
+  "databaseTargetMatchesKnownStagingMembers": true,
+  "databaseComparisonOnlyInOperatorMemory": true,
+  "databaseConnectionMadeForComparison": false
+}

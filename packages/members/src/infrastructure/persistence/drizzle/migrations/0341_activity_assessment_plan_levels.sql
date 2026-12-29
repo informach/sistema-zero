@@ -1,0 +1,4 @@
+ALTER TABLE "members"."activity_assessment_plans" ADD COLUMN "share_level" text;--> statement-breakpoint
+ALTER TABLE "members"."activity_assessment_plans" ADD COLUMN "today_sections" smallint;--> statement-breakpoint
+ALTER TABLE "members"."activity_assessment_plans" ADD CONSTRAINT "activity_assessment_plans_share_level_check" CHECK ("members"."activity_assessment_plans"."share_level" is null or "members"."activity_assessment_plans"."share_level" in ('done', 'scores', 'process'));--> statement-breakpoint
+ALTER TABLE "members"."activity_assessment_plans" ADD CONSTRAINT "activity_assessment_plans_today_check" CHECK ("members"."activity_assessment_plans"."today_sections" is null or "members"."activity_assessment_plans"."today_sections" in (1, 2));

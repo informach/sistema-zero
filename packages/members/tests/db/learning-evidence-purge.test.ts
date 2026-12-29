@@ -52,13 +52,17 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
     // O journal do drizzle mora no schema `drizzle`: sem apagá-lo junto, a volta
     // seguinte encontra `members_migrations` e recusa recriar a tabela.
     await sql.unsafe('drop schema if exists drizzle cascade')
+    // Uma transação por migration, como o migrador oficial: a 0285 trava as tabelas com
+    // `LOCK ... NOWAIT`, que o Postgres só aceita dentro de um bloco de transação.
     for (const migration of readMigrationFiles({
       migrationsFolder: resolve(
         import.meta.dir,
         '../../src/infrastructure/persistence/drizzle/migrations',
       ),
     }))
-      for (const statement of migration.sql) if (statement.trim()) await sql.unsafe(statement)
+      await sql.begin(async (tx) => {
+        for (const statement of migration.sql) if (statement.trim()) await tx.unsafe(statement)
+      })
   }, 60_000)
   afterAll(async () => {
     await connection?.close()
@@ -72,7 +76,11 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
       blockId = randomUUID(),
       sectionId = randomUUID(),
       revision = randomUUID()
-    const owner = { userId: randomUUID(), accountId: randomUUID() }
+    const owner = {
+      userId: randomUUID(),
+      accountId: randomUUID(),
+      subjectKind: 'learner_profile' as const,
+    }
     await db.insert(courses).values({
       id: courseId,
       slug: courseId,
@@ -343,12 +351,59 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
       project: snapshot,
       privateEvaluation: 'somente-no-detalhe-autorizado',
     })
+    const otherUser = randomUUID(),
+      otherBlock = randomUUID(),
+      foreign = {
+        ...snapshot,
+        source: {
+          ...snapshot.source,
+          storageKey: pintaLessonDeliveryKey(otherUser, f.blockId, requestId, copyGeneration),
+        },
+      }
+    for (const project of [
+      foreign,
+      {
+        ...snapshot,
+        source: {
+          ...snapshot.source,
+          itemId: otherBlock,
+          storageKey: pintaLessonDeliveryKey(f.owner.userId, otherBlock, requestId, copyGeneration),
+        },
+      },
+      { ...snapshot, version: 2 },
+      { ...snapshot, inlineDocument: 'conteudo-privado-que-nao-pode-aparecer' },
+      { kind: 'studio-project', inlineDocument: 'conteudo-privado-que-nao-pode-aparecer' },
+    ]) {
+      await db
+        .update(lessonEvidence)
+        .set({ payload: { project, privateEvaluation: 'somente-no-detalhe-autorizado' } })
+        .where(eq(lessonEvidence.id, id))
+      const history = await repo.listEvidence(f.owner, f.lessonId)
+      expect(history[0]?.payload).not.toHaveProperty('pintaDocument')
+      expect(JSON.stringify(history)).not.toContain('somente-no-detalhe-autorizado')
+      expect(JSON.stringify(history)).not.toContain('conteudo-privado-que-nao-pode-aparecer')
+    }
+    await db
+      .update(lessonEvidence)
+      .set({ payload: { project: snapshot } })
+      .where(eq(lessonEvidence.id, id))
     await db.delete(lessonBlocks).where(eq(lessonBlocks.id, f.blockId))
     expect((await repo.listEvidence(f.owner, f.lessonId))[0]?.payload).toMatchObject({
       pintaDocument: snapshot,
     })
+    await db
+      .update(lessonEvidence)
+      .set({ payload: { project: foreign } })
+      .where(eq(lessonEvidence.id, id))
+    expect((await repo.listEvidence(f.owner, f.lessonId))[0]?.payload).not.toHaveProperty(
+      'pintaDocument',
+    )
     expect(
-      await repo.getEvidence({ userId: randomUUID(), accountId: randomUUID() }, f.lessonId, id),
+      await repo.getEvidence(
+        { userId: randomUUID(), accountId: randomUUID(), subjectKind: 'learner_profile' as const },
+        f.lessonId,
+        id,
+      ),
     ).toBeNull()
   })
 
@@ -386,7 +441,7 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
     })
     expect(
       await repo.listEvidence(
-        { userId: randomUUID(), accountId: randomUUID() },
+        { userId: randomUUID(), accountId: randomUUID(), subjectKind: 'learner_profile' as const },
         f.lessonId,
         first.at(-1)?.id,
       ),

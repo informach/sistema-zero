@@ -1,22 +1,19 @@
 'use client'
 
-import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import {
-  remixRequirementFromSnapshot,
-  type StudioRemixCapability,
-  studioRemixCovered,
-} from '@sistemazero/member-shell/lib/studio-tier'
+  REMIX_ART_NOTICE,
+  REMIX_ART_UNAVAILABLE,
+  remixArtChanged,
+  remixSnapshotUrl,
+} from '@sistemazero/member-shell/lib/remix-snapshot'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { remixRequirementFromSnapshot } from '@sistemazero/member-shell/lib/studio-tier'
 import { useRouter } from 'next/navigation'
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { toast } from 'sonner'
 import { apiGet, apiSend } from '@/lib/api'
+import { type RemixTier, remixLockMessage, remixLockOf } from '@/lib/remix-lock'
 import type { HubThreadView } from '@/lib/types'
-
-const enc = encodeURIComponent
-
-/** As ferramentas vêm das aventuras concluídas: o recado aponta para elas, nunca para um nível. */
-const REMIX_BLOCKED_MESSAGE =
-  'Esse jogo usa ferramentas que você ainda vai conquistar nos cursos. 🚀'
 
 /** Owns remix admission, retirement and persistence for the current Kids viewer. */
 export function useKidsStudioRemix({
@@ -27,7 +24,7 @@ export function useKidsStudioRemix({
 }: {
   viewerId: string
   slug: string
-  remixTier: StudioRemixCapability | null
+  remixTier: RemixTier | null
   canRemix: boolean
 }) {
   const router = useRouter()
@@ -77,20 +74,27 @@ export function useKidsStudioRemix({
       const isCurrent = () => currentRemixOwner.current === authority && !signal.aborted
       try {
         // Selo do post já diz que falta ferramenta → recado gentil sem nem baixar o jogo.
-        if (remixTier && t.studioMeta && !studioRemixCovered(remixTier, t.studioMeta)) {
-          toast.info(REMIX_BLOCKED_MESSAGE)
+        const lock = remixTier && t.studioMeta ? remixLockOf(remixTier, t.studioMeta) : null
+        if (lock) {
+          toast.info(remixLockMessage(lock))
           return
         }
-        const res = await fetch(`/api/studio/play/${enc(t.playId)}`, { signal, cache: 'no-store' })
+        const res = await fetch(remixSnapshotUrl(t.playId), { signal, cache: 'no-store' })
+        if (res.status === 422) {
+          toast.info(REMIX_ART_UNAVAILABLE)
+          return
+        }
         if (!res.ok) throw new Error('play indisponível')
+        const substituted = remixArtChanged(res)
         let snapshot: unknown = await res.json()
         if (!isCurrent()) return
         // Checagem AUTORITATIVA (post antigo sem metadado / metadado divergente): as
         // ferramentas REAIS do snapshot precisam caber no degrau — senão o projeto
         // importado nem abriria no Estúdio (trava de conquista) e viraria beco sem saída.
         const requirement = remixRequirementFromSnapshot(snapshot)
-        if (remixTier && !studioRemixCovered(remixTier, requirement)) {
-          toast.info(REMIX_BLOCKED_MESSAGE)
+        const realLock = remixTier ? remixLockOf(remixTier, requirement) : null
+        if (realLock) {
+          toast.info(remixLockMessage(realLock))
           return
         }
         if (requirement.programmingLanguage === 'python') {
@@ -132,7 +136,9 @@ export function useKidsStudioRemix({
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ playId: t.playId }),
         }).catch(() => {})
-        toast.success('Sua versão foi criada! Abrindo o Estúdio... 🎮')
+        toast.success(
+          substituted ? REMIX_ART_NOTICE : 'Sua versão foi criada! Abrindo o Estúdio... 🎮',
+        )
         router.push('/estudio')
       } catch {
         if (isCurrent()) toast.error('Não consegui criar a sua versão agora. Tente de novo!')

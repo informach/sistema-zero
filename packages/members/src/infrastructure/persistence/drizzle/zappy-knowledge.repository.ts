@@ -516,6 +516,7 @@ export class DrizzleZappyKnowledgeRepository implements ZappyKnowledgeRepository
       this.db
         .select({
           courseId: courses.id,
+          ageBand: courses.ageBand,
           courseTitle: courses.title,
           lessonId: lessons.id,
           lessonTitle: lessons.title,
@@ -599,14 +600,14 @@ export class DrizzleZappyKnowledgeRepository implements ZappyKnowledgeRepository
         .map((source) => source.sourceRef),
     )
     const lessonsWithVideoWithoutTranscript = lessonsMissingVideoTranscript(
-      lessonRows,
+      lessonRows.map(({ ageBand: _ageBand, ...lesson }) => lesson),
       blockRows,
       readyVideoSourceRefs,
     )
     const courseMap = new Map(
       lessonRows.map((lesson) => [
         lesson.courseId,
-        { courseId: lesson.courseId, courseTitle: lesson.courseTitle },
+        { courseId: lesson.courseId, courseTitle: lesson.courseTitle, ageBand: lesson.ageBand },
       ]),
     )
     const publishedCourses = [...courseMap.values()]
@@ -624,7 +625,7 @@ export class DrizzleZappyKnowledgeRepository implements ZappyKnowledgeRepository
           courseId: notebook.courseId,
           zappyStudentNotebook: true,
         })),
-      ),
+      ).map(({ courseId, courseTitle }) => ({ courseId, courseTitle })),
       failedSources: effectiveSources.flatMap((source) =>
         (source.status === 'error' || source.status === 'empty') && source.error
           ? [

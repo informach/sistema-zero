@@ -1,0 +1,1225 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1666,
+      "y": 218,
+      "escala": 1.1,
+      "de": "a debinha"
+    },
+    {
+      "id": "zappy",
+      "x": 1124,
+      "y": 66,
+      "escala": 0.55,
+      "de": {
+        "fala": "o maior tem",
+        "offset": -0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "olha o que"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-planas-papel",
+      "id": "volta",
+      "x": 710,
+      "y": 258,
+      "escala": 1,
+      "de": "mesmo girando",
+      "ate": "a debinha",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 730.3854404986793,
+          "y": 239.15589263475675,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 4.5
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 0.151,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 752.1865311112733,
+          "y": 221.96929859115784,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 9.0
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 0.302,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 775.2688608645572,
+          "y": 206.54617893660452,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 13.5
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 0.453,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 799.4901195199484,
+          "y": 192.98162233247479,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 18.0
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 0.604,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 824.7009749634508,
+          "y": 181.35925878090586,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 22.5
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 0.755,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 850.7459938877947,
+          "y": 171.75074401802135,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 27.0
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 0.906,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 877.4646000904642,
+          "y": 164.21531773248978,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 31.499999999999996
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 1.057,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 904.6920644793814,
+          "y": 158.79943833314485,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 36.0
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 1.208,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 932.2605206825382,
+          "y": 155.53649651744638,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 40.5
+        },
+        {
+          "em": {
+            "fala": "ele continua",
+            "offset": 1.359,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 960.0,
+          "y": 154.44660940672622,
+          "duracao": 0.148,
+          "arco": 0,
+          "graus": 45.0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-planas-maior",
+      "id": "comparar-maior",
+      "x": 748,
+      "y": 332,
+      "escala": 1,
+      "de": "a debinha",
+      "ate": {
+        "fala": "no primeiro",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-maior",
+      "id": "meio",
+      "x": 748,
+      "y": 332,
+      "escala": 1,
+      "de": "o terceiro",
+      "ate": "no jogo",
+      "seca": true,
+      "mover": [
+        {
+          "em": "o papel do meio",
+          "x": 455,
+          "y": 332,
+          "duracao": 1.12,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-planas-pequeno",
+      "id": "primeiro",
+      "x": 455,
+      "y": 468,
+      "escala": 1,
+      "de": "a debinha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-planas-virado",
+      "id": "terceiro",
+      "x": 1245,
+      "y": 400,
+      "escala": 1,
+      "de": "a debinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1265.7724467120195,
+          "y": 382.56984762529476,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 10.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.05611111111111111,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1289.2560274793736,
+          "y": 369.0115959477265,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 20.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.11222222222222222,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1314.7372055837118,
+          "y": 359.7372055837118,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 30.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.16833333333333333,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1341.4417483224317,
+          "y": 355.0284741913931,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 40.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.22444444444444445,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1368.5582516775683,
+          "y": 355.0284741913931,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 50.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.28055555555555556,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1395.2627944162882,
+          "y": 359.7372055837117,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 60.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.33666666666666667,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1420.7439725206264,
+          "y": 369.0115959477265,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 70.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.3927777777777778,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1444.2275532879805,
+          "y": 382.56984762529476,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 80.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.4488888888888889,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1465.0,
+          "y": 400.0,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 90.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.505,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1482.4301523747051,
+          "y": 420.7724467120195,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 100.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.5611111111111111,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1495.9884040522734,
+          "y": 444.25602747937364,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 110.00000000000001
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.6172222222222222,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1505.2627944162882,
+          "y": 469.7372055837117,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 120.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.6733333333333333,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1509.9715258086069,
+          "y": 496.44174832243175,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 130.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.7294444444444445,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1509.9715258086069,
+          "y": 523.5582516775683,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 140.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.7855555555555556,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1505.2627944162882,
+          "y": 550.2627944162882,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 150.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.8416666666666667,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1495.9884040522734,
+          "y": 575.7439725206264,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 160.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.8977777777777778,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1482.4301523747051,
+          "y": 599.2275532879805,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 170.0
+        },
+        {
+          "em": {
+            "fala": "se eu girar",
+            "offset": 0.953888888888889,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1465.0,
+          "y": 620.0,
+          "duracao": 0.05311111111111111,
+          "arco": 0,
+          "graus": 180.0
+        },
+        {
+          "em": "vamos colocar",
+          "x": 675,
+          "y": 688,
+          "duracao": 1.43,
+          "arco": 50,
+          "graus": 180
+        },
+        {
+          "em": "mesmo formato e mesmo",
+          "x": 1465,
+          "y": 620,
+          "duracao": 1.21,
+          "arco": 53,
+          "graus": 180
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-planas-unidade-0",
+      "id": "unidade-0",
+      "x": 469,
+      "y": 614,
+      "escala": 1,
+      "de": "um dois três quadradinhos",
+      "ate": "o terceiro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-unidade-1",
+      "id": "unidade-1",
+      "x": 537,
+      "y": 614,
+      "escala": 1,
+      "de": "dois três quadradinhos",
+      "ate": "o terceiro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-unidade-2",
+      "id": "unidade-2",
+      "x": 605,
+      "y": 614,
+      "escala": 1,
+      "de": "três quadradinhos de",
+      "ate": "o terceiro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-unidade-3",
+      "id": "unidade-3",
+      "x": 397,
+      "y": 477,
+      "escala": 1,
+      "de": "e um dois",
+      "ate": "o terceiro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-unidade-4",
+      "id": "unidade-4",
+      "x": 397,
+      "y": 545,
+      "escala": 1,
+      "de": "dois de altura o",
+      "ate": "o terceiro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-iguais",
+      "id": "iguais",
+      "x": 710.5,
+      "y": 714,
+      "escala": 1,
+      "de": "dizemos que",
+      "ate": "olha o que"
+    },
+    {
+      "arte": "clube-detetive-planas-sobra",
+      "id": "sobra",
+      "x": 620.0,
+      "y": 682,
+      "escala": 1,
+      "de": "sobra dos lados",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-planas-jogo",
+      "id": "tela",
+      "x": 414,
+      "y": 179,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-planas-controles",
+      "id": "comparar",
+      "x": 419,
+      "y": 243,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "a pergunta é"
+    },
+    {
+      "arte": "clube-detetive-planas-grupo-0",
+      "id": "grupo-0",
+      "x": 453,
+      "y": 398,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-planas-grupo-1",
+      "id": "grupo-1",
+      "x": 977,
+      "y": 398,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-planas-forma-0",
+      "id": "forma-0",
+      "x": 614,
+      "y": 219,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada",
+      "mover": [
+        {
+          "em": "depois de separar",
+          "x": 1012,
+          "y": 479,
+          "duracao": 0.55,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-planas-forma-1",
+      "id": "forma-1",
+      "x": 757,
+      "y": 219,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada",
+      "mover": [
+        {
+          "em": {
+            "fala": "depois de separar",
+            "offset": 0.35,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 557,
+          "y": 479,
+          "duracao": 0.55,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-planas-forma-2",
+      "id": "forma-2",
+      "x": 900,
+      "y": 219,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada",
+      "mover": [
+        {
+          "em": {
+            "fala": "depois de separar",
+            "offset": 0.58,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1159,
+          "y": 479,
+          "duracao": 0.55,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-planas-forma-3",
+      "id": "forma-3",
+      "x": 1043,
+      "y": 219,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada",
+      "mover": [
+        {
+          "em": {
+            "fala": "depois de separar",
+            "offset": 0.81,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1306,
+          "y": 479,
+          "duracao": 0.55,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-planas-forma-4",
+      "id": "forma-4",
+      "x": 1186,
+      "y": 219,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada",
+      "mover": [
+        {
+          "em": "em três lados comece",
+          "x": 707,
+          "y": 479,
+          "duracao": 0.55,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-planas-virou",
+      "id": "virou",
+      "x": 1178,
+      "y": 209,
+      "escala": 1,
+      "de": "esse triângulo",
+      "ate": "em três lados comece"
+    },
+    {
+      "arte": "clube-detetive-planas-conta-0",
+      "id": "conta-0",
+      "x": 1186,
+      "y": 219,
+      "escala": 1,
+      "de": "um dois três lados",
+      "ate": "toco nele",
+      "tracarS": 0.46
+    },
+    {
+      "arte": "clube-detetive-planas-conta-1",
+      "id": "conta-1",
+      "x": 1186,
+      "y": 219,
+      "escala": 1,
+      "de": "dois três lados",
+      "ate": "toco nele",
+      "tracarS": 0.46
+    },
+    {
+      "arte": "clube-detetive-planas-conta-2",
+      "id": "conta-2",
+      "x": 1186,
+      "y": 219,
+      "escala": 1,
+      "de": "três lados toco",
+      "ate": "toco nele",
+      "tracarS": 0.46
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aqui",
+      "x": 1194,
+      "y": 279,
+      "escala": 1,
+      "de": "toco nele",
+      "ate": "e depois em três",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "ali",
+      "x": 630,
+      "y": 442,
+      "escala": 1,
+      "de": "e depois em três",
+      "ate": "comece a contar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segundo-contorno",
+      "x": 859,
+      "y": 229,
+      "escala": 1,
+      "de": "comece a contar",
+      "ate": "depois de separar",
+      "frente": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "comece a contar",
+            "offset": 0.49,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 909,
+          "y": 274,
+          "duracao": 0.55,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "comece a contar",
+            "offset": 1.06,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 860,
+          "y": 229,
+          "duracao": 0.55,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "comece a contar",
+            "offset": 1.63,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 806,
+          "y": 275,
+          "duracao": 0.55,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "comece a contar",
+            "offset": 2.2,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 859,
+          "y": 319,
+          "duracao": 0.55,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 988,
+      "y": 768,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "a pergunta é",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-opcao-0",
+      "id": "opcao-0",
+      "x": 433,
+      "y": 681,
+      "escala": 1,
+      "de": "a pergunta é",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-planas-opcao-1",
+      "id": "opcao-1",
+      "x": 755,
+      "y": 681,
+      "escala": 1,
+      "de": "a pergunta é",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-planas-opcao-2",
+      "id": "opcao-2",
+      "x": 1177,
+      "y": 681,
+      "escala": 1,
+      "de": "a pergunta é",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-planas-grid",
+      "id": "malha",
+      "x": 552,
+      "y": 287,
+      "escala": 1,
+      "de": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-planas-controles",
+      "id": "segundo-jogo",
+      "x": 419,
+      "y": 257,
+      "escala": 1,
+      "de": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-planas-direita",
+      "id": "direita",
+      "x": 771,
+      "y": 154,
+      "escala": 0.89,
+      "de": "quatro casas pra direita comece",
+      "ate": "agora olhe"
+    },
+    {
+      "arte": "clube-detetive-planas-azul",
+      "id": "azul",
+      "x": 655,
+      "y": 289,
+      "escala": 1,
+      "de": "comece no quadradinho",
+      "ate": "toque só"
+    },
+    {
+      "arte": "clube-detetive-planas-pulo-0",
+      "id": "pulo-0",
+      "x": 774,
+      "y": 307,
+      "escala": 1,
+      "de": "uma duas",
+      "ate": "nessa quarta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-pulo-1",
+      "id": "pulo-1",
+      "x": 875,
+      "y": 307,
+      "escala": 1,
+      "de": "duas três",
+      "ate": "nessa quarta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-pulo-2",
+      "id": "pulo-2",
+      "x": 976,
+      "y": 307,
+      "escala": 1,
+      "de": "três quatro toque",
+      "ate": "nessa quarta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-pulo-3",
+      "id": "pulo-3",
+      "x": 1077,
+      "y": 307,
+      "escala": 1,
+      "de": "quatro toque",
+      "ate": "nessa quarta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "acertou",
+      "x": 1054,
+      "y": 368,
+      "escala": 1,
+      "de": "toque só",
+      "ate": "se pintar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-pintura",
+      "id": "copia",
+      "x": 1064,
+      "y": 294,
+      "escala": 1,
+      "de": "nessa quarta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-pintura",
+      "id": "extra",
+      "x": 1165,
+      "y": 294,
+      "escala": 1,
+      "de": "no lugar errado",
+      "ate": "pra apagar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "apagar",
+      "x": 1158,
+      "y": 352,
+      "escala": 1,
+      "de": "toque de novo",
+      "ate": "pra apagar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-planas-proximo",
+      "id": "proximo",
+      "x": 656,
+      "y": 390,
+      "escala": 1,
+      "de": "agora olhe",
+      "ate": "faça isso"
+    },
+    {
+      "arte": "clube-detetive-planas-direita",
+      "id": "seguir",
+      "x": 767,
+      "y": 409,
+      "escala": 0.82,
+      "de": {
+        "fala": "conte quatro casas",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "faça isso"
+    },
+    {
+      "arte": "clube-detetive-planas-final",
+      "id": "final",
+      "x": 535.5,
+      "y": 149,
+      "escala": 1,
+      "de": "pense no nome"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "mesmo girando",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "primeiro",
+      "plano": "detalhe",
+      "zoom": 2.52,
+      "centroX": 547,
+      "centroY": 511,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "no primeiro",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o terceiro",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "terceiro",
+      "plano": "detalhe",
+      "zoom": 1.32,
+      "centroX": 960,
+      "centroY": 503,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o terceiro",
+      "ate": "mesmo formato e mesmo",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "primeiro",
+      "plano": "comparacao",
+      "zoom": 1.43,
+      "centroX": 942,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "olha o que",
+      "ate": "no jogo",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tela",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo",
+      "ate": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "malha",
+      "plano": "detalhe",
+      "zoom": 1.33,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na outra rodada",
+      "ate": "agora olhe",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "quais dois",
+      "pose": "pensar",
+      "segundos": 4.65,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "quais dois",
+      "pose": "escuta",
+      "segundos": 4.97,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "o maior tem",
+      "pose": "escuta",
+      "segundos": 2.56
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "o maior tem",
+      "pose": "pensar",
+      "segundos": 2.81
+    },
+    {
+      "ator": "helena",
+      "em": "agora olhe",
+      "pose": "escuta",
+      "segundos": 7.44,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "agora olhe",
+      "pose": "pensar",
+      "segundos": 7.36,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "faça isso",
+      "pose": "apresentar",
+      "segundos": 2.16,
+      "alvo": "malha"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Rever o quadrado de ponta.",
+      "ilustracao": "volta"
+    },
+    {
+      "acao": "Contar no papel quadriculado.",
+      "ilustracao": "primeiro"
+    },
+    {
+      "acao": "Girar e comparar por sobreposição.",
+      "ilustracao": "terceiro"
+    },
+    {
+      "acao": "Distinguir tamanho e formato.",
+      "ilustracao": "meio"
+    },
+    {
+      "acao": "Separar pelos lados.",
+      "ilustracao": "tela"
+    },
+    {
+      "acao": "Colocar o triângulo virado.",
+      "ilustracao": "ali"
+    },
+    {
+      "acao": "Comparar os pares de paralelos.",
+      "ilustracao": "opcao-0"
+    },
+    {
+      "acao": "Copiar uma casa sem contar a azul.",
+      "ilustracao": "malha"
+    },
+    {
+      "acao": "Convidar a completar a segunda linha.",
+      "ilustracao": "proximo"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "O maior tem o mesmo jeitinho. Ele também é?",
+      "tomada": "fala-zappy-exp-mat-26",
+      "retiming": [[0, 0], [1.42, 1.39], [1.74, 1.42], [2.15, 2.16], [3.5, 3.5]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "85735112db738e8a973df2b46d1d7e37f81bea3f7bebf30c9de5b0fd952cb462",
+    "tempos": [
+      [40.12, 40.12],
+      [41.05, 41.09],
+      [41.56, 41.44],
+      [42.23, 42.23],
+      [43.88, 43.88],
+      [44.32, 44.43],
+      [45.24, 44.83],
+      [45.34, 45.08],
+      [45.45, 45.32],
+      [45.76, 45.76]
+    ]
+  }
+}

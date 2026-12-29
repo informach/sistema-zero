@@ -1,0 +1,2732 @@
+{
+  "1.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Bia vende um livro por R$ 30 e não quer trocas. Você tem R$ 0. Na feira, cada jogo vale R$ 18 e cada gibi vale R$ 6.",
+      "goal": "Venda itens para pagar o livro sem sobrar dinheiro.",
+      "h": "Compare o valor de um jogo com o de três gibis. O que muda na quantidade vendida?",
+      "init": [0, 0],
+      "bounds": [[0, 2], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Jogos vendidos",
+            "values": [0, 1, 2],
+            "img": "gamepad",
+            "labels": ["0", "1", "2"]
+          },
+          {
+            "label": "Gibis vendidos",
+            "values": [0, 1, 2, 3, 4, 5],
+            "img": "book",
+            "labels": ["0", "1", "2", "3", "4", "5"]
+          }
+        ],
+        "start": 0,
+        "price": 30
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Vou vender um jogo. Acompanhe os dois lados da troca.",
+        "Entraram R$ 18. Agora vou vender um gibi.",
+        "O gibi acrescentou R$ 6 ao caixa. Vou desfazer só essa venda.",
+        "O gibi voltou e os R$ 6 saíram. A primeira venda continua no caixa."
+      ],
+      "speech": [
+        "Jogos vendidos. 0.",
+        "Gibis vendidos. 0.",
+        "Faltam R$ 30",
+        "0 itens vendidos  ·  Caixa antes da compra R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[0, 5], [1, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O dinheiro ligou a venda ao pagamento. Um jogo e dois gibis ou cinco gibis rendem R$ 30."
+    }
+  },
+  "1.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Bia vende um livro por R$ 36 e não quer trocas. Você tem R$ 6. Na feira, cada jogo vale R$ 18 e cada gibi vale R$ 6.",
+      "goal": "Venda até 3 itens, pague o livro e guarde pelo menos R$ 6.",
+      "h": "Três gibis valem um jogo. Compare quanto cada venda acrescenta.",
+      "init": [0, 0],
+      "bounds": [[0, 2], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Jogos vendidos",
+            "values": [0, 1, 2],
+            "img": "gamepad",
+            "labels": ["0", "1", "2"]
+          },
+          {
+            "label": "Gibis vendidos",
+            "values": [0, 1, 2, 3, 4, 5],
+            "img": "book",
+            "labels": ["0", "1", "2", "3", "4", "5"]
+          }
+        ],
+        "start": 6,
+        "price": 36
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Vou vender um jogo. Acompanhe os dois lados da troca.",
+        "Entraram R$ 18. Agora vou vender um gibi.",
+        "O gibi acrescentou R$ 6 ao caixa. Vou desfazer só essa venda.",
+        "O gibi voltou e os R$ 6 saíram. A primeira venda continua no caixa."
+      ],
+      "ask": "Se Bia não quer jogos nem gibis, por que a compra funciona?",
+      "proof": [
+        "Outras pessoas compraram os itens e Bia aceita o dinheiro.",
+        "Bia é obrigada a aceitar qualquer troca.",
+        "Cada objeto passou a valer o mesmo."
+      ],
+      "evidence": "Você transformou objetos em dinheiro, pagou o livro e preservou a reserva.",
+      "cue": "A venda e a compra podem acontecer com pessoas diferentes.",
+      "forecast": [
+        "Com os R$ 6 iniciais, vender dois jogos basta para comprar e reservar R$ 6?",
+        "Não",
+        "Sim"
+      ],
+      "speech": [
+        "Jogos vendidos. 0.",
+        "Gibis vendidos. 0.",
+        "Faltam R$ 30",
+        "0 itens vendidos  ·  Caixa antes da compra R$ 6"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 0], [2, 1]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "A venda e a compra podem acontecer com pessoas diferentes.",
+      "prediction": "Sim",
+      "detail": "A venda e a compra podem acontecer com pessoas diferentes."
+    }
+  },
+  "4.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Entraram R$ 1.520 e saíram R$ 760. Depois entrou mais R$ 5. O mês começou zerado.",
+      "goal": "Registre a saída e a entrada extra para fechar o saldo.",
+      "h": "Uma entrada soma e uma saída reduz o caixa.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 4]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Saída",
+            "values": [0, 350, 740, 760, 770, 800],
+            "img": "card",
+            "labels": ["R$ 0", "R$ 350", "R$ 740", "R$ 760", "R$ 770", "R$ 800"]
+          },
+          {
+            "label": "Entrada extra",
+            "values": [0, 5, 10, 15, 20],
+            "img": "coin",
+            "labels": ["R$ 0", "R$ 5", "R$ 10", "R$ 15", "R$ 20"]
+          }
+        ],
+        "opening": 1520
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Saldo · R$ 1.170.",
+        "Saída · R$ 740. Saldo · R$ 780.",
+        "Entrada extra · R$ 5. Saldo · R$ 785.",
+        "Retirei o valor extra. O saldo caiu R$ 5, sem mudar a saída."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Observe como cada saída ou entrada muda o saldo.",
+        "init": [1, 0]
+      },
+      "speech": [
+        "Saída. R$ 0.",
+        "Entrada extra. R$ 0.",
+        "Saldo · R$ 1.520",
+        "R$ 1.520 − R$ 0 + R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 1]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "R$ 1.520 menos R$ 760 mais R$ 5 deixam R$ 765."
+    }
+  },
+  "4.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Entraram R$ 1.540 e saíram R$ 770. Depois entrou mais R$ 10. O mês começou zerado.",
+      "goal": "Registre a saída e a entrada extra para fechar o saldo.",
+      "h": "Uma entrada soma e uma saída reduz o caixa.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 4]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Saída",
+            "values": [0, 350, 740, 760, 770, 800],
+            "img": "card",
+            "labels": ["R$ 0", "R$ 350", "R$ 740", "R$ 760", "R$ 770", "R$ 800"]
+          },
+          {
+            "label": "Entrada extra",
+            "values": [0, 5, 10, 15, 20],
+            "img": "coin",
+            "labels": ["R$ 0", "R$ 5", "R$ 10", "R$ 15", "R$ 20"]
+          }
+        ],
+        "opening": 1540
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Saldo · R$ 1.190.",
+        "Saída · R$ 740. Saldo · R$ 800.",
+        "Entrada extra · R$ 5. Saldo · R$ 805.",
+        "Retirei o valor extra. O saldo caiu R$ 5, sem mudar a saída."
+      ],
+      "ask": "Se os R$ 10 já estivessem incluídos nos R$ 1.540, quanto sobraria?",
+      "proof": ["R$ 770.", "R$ 780.", "R$ 760."],
+      "evidence": "Depois de R$ 1.540 de entrada, R$ 770 de saída e R$ 10 extras, ficam R$ 780.",
+      "cue": "Conte cada entrada uma única vez.",
+      "forecast": ["O saldo final vai passar de R$ 775?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. Observe como cada saída ou entrada muda o saldo.",
+        "init": [1, 0]
+      },
+      "speech": [
+        "Saída. R$ 0.",
+        "Entrada extra. R$ 0.",
+        "Saldo · R$ 1.540",
+        "R$ 1.540 − R$ 0 + R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 2]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "Conte cada entrada uma única vez.",
+      "prediction": "Sim",
+      "detail": "Conte cada entrada uma única vez."
+    }
+  },
+  "5.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "O fone custa R$ 35 em A, mais R$ 9 de entrega. Em B, custa R$ 46 com entrega incluída.",
+      "goal": "Ajuste o frete de A. Reduza o preço de B até empatar.",
+      "h": "Inclua a entrega de A uma só vez. O desconto em B deve compensar a diferença.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 6]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Frete A",
+            "values": [0, 5, 8, 9, 10, 12, 14],
+            "img": "car",
+            "labels": ["R$ 0", "R$ 5", "R$ 8", "R$ 9", "R$ 10", "R$ 12", "R$ 14"]
+          },
+          {
+            "label": "Desconto B",
+            "values": [0, 1, 2, 3, 4, 5, 6],
+            "img": "tag",
+            "labels": ["R$ 0", "R$ 1", "R$ 2", "R$ 3", "R$ 4", "R$ 5", "R$ 6"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. A economiza R$ 6.",
+        "Frete A · R$ 8. A economiza R$ 3.",
+        "Desconto B · R$ 1. A economiza R$ 2.",
+        "Sem desconto em B, aumentou a vantagem de A. O frete ficou igual."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Compare o gasto completo. Veja o efeito do frete e do desconto.",
+        "init": [1, 0]
+      },
+      "speech": [
+        "Frete A. R$ 0.",
+        "Desconto B. R$ 0.",
+        "A economiza R$ 11",
+        "A · R$ 35 + R$ 0   /   B · R$ 46 − R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Com frete, A custa R$ 44. Tirar R$ 2 de B iguala as ofertas."
+    }
+  },
+  "5.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "O fone custa R$ 40 em A, mais R$ 10 de entrega. Em B, custa R$ 52 com entrega incluída.",
+      "goal": "Ajuste o frete de A. Reduza o preço de B até empatar.",
+      "h": "Inclua a entrega de A uma só vez. O desconto em B deve compensar a diferença.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 6]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Frete A",
+            "values": [0, 5, 8, 9, 10, 12, 14],
+            "img": "car",
+            "labels": ["R$ 0", "R$ 5", "R$ 8", "R$ 9", "R$ 10", "R$ 12", "R$ 14"]
+          },
+          {
+            "label": "Desconto B",
+            "values": [0, 1, 2, 3, 4, 5, 6],
+            "img": "tag",
+            "labels": ["R$ 0", "R$ 1", "R$ 2", "R$ 3", "R$ 4", "R$ 5", "R$ 6"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. A economiza R$ 7.",
+        "Frete A · R$ 8. A economiza R$ 4.",
+        "Desconto B · R$ 1. A economiza R$ 3.",
+        "Sem desconto em B, aumentou a vantagem de A. O frete ficou igual."
+      ],
+      "ask": "Se a loja A cobrar mais R$ 3 pela entrega, qual oferta original vence?",
+      "proof": ["A por R$ 2.", "As duas empatam.", "B por R$ 1."],
+      "evidence": "Sem desconto, A custa R$ 50 e B custa R$ 52.",
+      "cue": "Compare os totais depois de cada alteração de frete.",
+      "forecast": ["Para empatar com A, o desconto em B precisa passar de R$ 5?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. Compare o gasto completo. Veja o efeito do frete e do desconto.",
+        "init": [1, 0]
+      },
+      "speech": [
+        "Frete A. R$ 0.",
+        "Desconto B. R$ 0.",
+        "A economiza R$ 12",
+        "A · R$ 40 + R$ 0   /   B · R$ 52 − R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 2]],
+      "reason": 2,
+      "explanation": "Montagem conferida.",
+      "lesson": "Compare os totais depois de cada alteração de frete.",
+      "prediction": "Não",
+      "detail": "Compare os totais depois de cada alteração de frete."
+    }
+  },
+  "6.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "A meta é R$ 100. Já há R$ 20 e cada rodada acrescenta R$ 20, sem juros.",
+      "goal": "Ajuste o aporte e encontre a primeira rodada que alcança a meta.",
+      "h": "Se atingir a meta, confira a rodada anterior.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Por rodada",
+            "values": [0, 5, 10, 15, 20, 25, 30],
+            "img": "jar",
+            "labels": ["R$ 0", "R$ 5", "R$ 10", "R$ 15", "R$ 20", "R$ 25", "R$ 30"]
+          },
+          {
+            "label": "Rodadas",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6", "7"]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Guardado · R$ 25.",
+        "Rodadas · 2. Guardado · R$ 30.",
+        "Por rodada · R$ 10. Guardado · R$ 40.",
+        "O valor por rodada caiu. O saldo inicial de R$ 20 continua lá."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Compare o que acontece quando muda o valor por rodada.",
+        "init": [1, 1]
+      },
+      "speech": ["Por rodada. R$ 0.", "Rodadas. 0.", "Guardado · R$ 20", "Faltam R$ 80"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 4]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Quatro depósitos de R$ 20 completam os R$ 100 com o saldo inicial."
+    }
+  },
+  "6.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "A meta é R$ 110. Já há R$ 20 e cada rodada acrescenta R$ 25, sem juros.",
+      "goal": "Ajuste o aporte e encontre a primeira rodada que alcança a meta.",
+      "h": "Se atingir a meta, confira a rodada anterior.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Por rodada",
+            "values": [0, 5, 10, 15, 20, 25, 30],
+            "img": "jar",
+            "labels": ["R$ 0", "R$ 5", "R$ 10", "R$ 15", "R$ 20", "R$ 25", "R$ 30"]
+          },
+          {
+            "label": "Rodadas",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6", "7"]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Guardado · R$ 25.",
+        "Rodadas · 2. Guardado · R$ 30.",
+        "Por rodada · R$ 10. Guardado · R$ 40.",
+        "O valor por rodada caiu. O saldo inicial de R$ 20 continua lá."
+      ],
+      "ask": "E se o grupo precisasse de R$ 125?",
+      "proof": [
+        "Bastariam três rodadas.",
+        "Seriam necessárias cinco rodadas.",
+        "Bastariam quatro rodadas."
+      ],
+      "evidence": "A quarta rodada leva o saldo de R$ 95 para R$ 120.",
+      "cue": "Contribuições inteiras podem ultrapassar a meta.",
+      "forecast": ["Com três rodadas de R$ 25, o grupo atinge os R$ 110?", "Sim", "Ainda falta"],
+      "training": {
+        "q": "Exemplo de treino. Compare o que acontece quando muda o valor por rodada.",
+        "init": [1, 1]
+      },
+      "speech": ["Por rodada. R$ 0.", "Rodadas. 0.", "Guardado · R$ 20", "Faltam R$ 90"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[5, 4]],
+      "reason": 1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Contribuições inteiras podem ultrapassar a meta.",
+      "prediction": "Ainda falta",
+      "detail": "Contribuições inteiras podem ultrapassar a meta."
+    }
+  },
+  "7.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "O clube recebeu 80 figurinhas. Metade vai para a oficina e o restante para o mural.",
+      "goal": "Ajuste a coleção e divida as peças em duas partes iguais.",
+      "h": "50% e 0,5 representam metade do mesmo total.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Coleção",
+            "values": [40, 60, 80, 100, 120, 140],
+            "img": "book",
+            "labels": ["40", "60", "80", "100", "120", "140"]
+          },
+          {
+            "label": "Oficina",
+            "values": [0, 20, 25, 40, 50, 60, 75, 100],
+            "img": "dial",
+            "labels": ["0%", "20%", "25%", "40%", "50%", "60%", "75%", "100%"]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Oficina · 8 peças.",
+        "Oficina · 25%. Oficina · 10 peças.",
+        "Coleção · 60. Oficina · 15 peças.",
+        "A fração ficou igual. Com menos peças na coleção, a oficina recebe menos."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Veja como muda a quantidade de peças quando a base aumenta.",
+        "init": [0, 1]
+      },
+      "speech": ["Coleção. 40.", "Oficina. 0%.", "Oficina · 0 peças", "0% de 40 = 0 × 40"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 4]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Metade de 80 equivale a 40 figurinhas."
+    }
+  },
+  "7.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "O clube recebeu 120 figurinhas. Metade vai para a oficina e o restante para o mural.",
+      "goal": "Ajuste a coleção e divida as peças em duas partes iguais.",
+      "h": "50% e 0,5 representam metade do mesmo total.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Coleção",
+            "values": [40, 60, 80, 100, 120, 140],
+            "img": "book",
+            "labels": ["40", "60", "80", "100", "120", "140"]
+          },
+          {
+            "label": "Oficina",
+            "values": [0, 20, 25, 40, 50, 60, 75, 100],
+            "img": "dial",
+            "labels": ["0%", "20%", "25%", "40%", "50%", "60%", "75%", "100%"]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Oficina · 8 peças.",
+        "Oficina · 25%. Oficina · 10 peças.",
+        "Coleção · 60. Oficina · 15 peças.",
+        "A fração ficou igual. Com menos peças na coleção, a oficina recebe menos."
+      ],
+      "ask": "Por que percentuais diferentes deram a mesma quantidade?",
+      "proof": [
+        "As bases eram diferentes.",
+        "75% sempre equivale a 50%.",
+        "A quantidade inicial não importa."
+      ],
+      "evidence": "Metade de 120 e 75% de 80 dão 60 peças.",
+      "cue": "Identifique o conjunto antes de comparar as porcentagens.",
+      "forecast": [
+        "Como a metade de 120 se compara a 75% de 80?",
+        "São iguais",
+        "A metade é maior"
+      ],
+      "training": {
+        "q": "Exemplo de treino. Veja como muda a quantidade de peças quando a base aumenta.",
+        "init": [0, 1]
+      },
+      "speech": ["Coleção. 40.", "Oficina. 0%.", "Oficina · 0 peças", "0% de 40 = 0 × 40"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 4]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "Identifique o conjunto antes de comparar as porcentagens.",
+      "prediction": "São iguais",
+      "detail": "Identifique o conjunto antes de comparar as porcentagens."
+    }
+  },
+  "8.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "O preço de R$ 100 sobe 10%. A loja dá 10% de desconto sobre o valor reajustado.",
+      "goal": "Reproduza as duas mudanças na ordem anunciada.",
+      "h": "Aplique o desconto ao valor que aparece depois do aumento.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 6]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Aumento",
+            "values": [0, 5, 10, 15, 20, 25, 30],
+            "img": "dial",
+            "labels": ["0%", "5%", "10%", "15%", "20%", "25%", "30%"]
+          },
+          {
+            "label": "Desconto",
+            "values": [0, 5, 10, 15, 20, 25, 30],
+            "img": "dial",
+            "labels": ["0%", "5%", "10%", "15%", "20%", "25%", "30%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Preço final · R$ 100.",
+        "Aumento · 5%. Preço final · R$ 105.",
+        "Desconto · 5%. Preço final · R$ 99,75.",
+        "Retirei o desconto. O aumento continua valendo."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Acompanhe o preço de cada etapa. Retirar o desconto preserva o aumento.",
+        "init": [0, 0]
+      },
+      "speech": [
+        "Aumento. 0%.",
+        "Desconto. 0%.",
+        "Preço final · R$ 100",
+        "Aumento de R$ 0  ·  Desconto de R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "A alta levou a R$ 110. Descontar R$ 11 resulta em R$ 99."
+    }
+  },
+  "8.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "O preço de R$ 200 sobe 10%. A loja dá 10% de desconto sobre o valor reajustado.",
+      "goal": "Reproduza as duas mudanças na ordem anunciada.",
+      "h": "Aplique o desconto ao valor que aparece depois do aumento.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 6]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Aumento",
+            "values": [0, 5, 10, 15, 20, 25, 30],
+            "img": "dial",
+            "labels": ["0%", "5%", "10%", "15%", "20%", "25%", "30%"]
+          },
+          {
+            "label": "Desconto",
+            "values": [0, 5, 10, 15, 20, 25, 30],
+            "img": "dial",
+            "labels": ["0%", "5%", "10%", "15%", "20%", "25%", "30%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Preço final · R$ 200.",
+        "Aumento · 5%. Preço final · R$ 210.",
+        "Desconto · 5%. Preço final · R$ 199,50.",
+        "Retirei o desconto. O aumento continua valendo."
+      ],
+      "ask": "Se a loja inverter a ordem, sem arredondamento intermediário, como termina?",
+      "proof": ["Em R$ 200.", "Em R$ 202.", "Nos mesmos R$ 198."],
+      "evidence": "O preço passou de R$ 200 para R$ 220 e depois para R$ 198.",
+      "cue": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99.",
+      "forecast": ["Como termina o preço em relação aos R$ 200?", "Ficará abaixo", "Voltará"],
+      "training": {
+        "q": "Exemplo de treino. Acompanhe o preço de cada etapa. Retirar o desconto preserva o aumento.",
+        "init": [0, 0]
+      },
+      "speech": [
+        "Aumento. 0%.",
+        "Desconto. 0%.",
+        "Preço final · R$ 200",
+        "Aumento de R$ 0  ·  Desconto de R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 2]],
+      "reason": 2,
+      "explanation": "Montagem conferida.",
+      "lesson": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99.",
+      "prediction": "Ficará abaixo",
+      "detail": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99."
+    }
+  },
+  "9.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Simule R$ 100 a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos.",
+      "goal": "Ajuste a taxa e o prazo para descobrir o montante.",
+      "h": "Cada mês usa o capital inicial. Confira a taxa mensal e quantas vezes ela atua.",
+      "init": [0, 0],
+      "bounds": [[0, 4], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Taxa mensal",
+            "values": [0, 5, 10, 15, 20],
+            "img": "dial",
+            "labels": ["0%", "5%", "10%", "15%", "20%"]
+          },
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5"]
+          }
+        ],
+        "series": true,
+        "capital": 100
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Montante · R$ 105.",
+        "Meses · 2. Montante · R$ 110.",
+        "Taxa mensal · 10%. Montante · R$ 120.",
+        "A taxa voltou a 5%. Nos dois meses, os juros usam o capital inicial."
+      ],
+      "training": {
+        "q": "Exemplo de treino. A taxa age sempre sobre o valor inicial. Compare o ganho de dois meses.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Taxa mensal. 0%.",
+        "Meses. 0.",
+        "Montante · R$ 100",
+        "A taxa só atua depois do primeiro período."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "A base ficou em R$ 100. Dois ganhos de R$ 10 levam a R$ 120."
+    }
+  },
+  "9.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Simule R$ 200 a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos.",
+      "goal": "Ajuste a taxa e o prazo para descobrir o montante.",
+      "h": "Cada mês usa o capital inicial. Confira a taxa mensal e quantas vezes ela atua.",
+      "init": [0, 0],
+      "bounds": [[0, 4], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Taxa mensal",
+            "values": [0, 5, 10, 15, 20],
+            "img": "dial",
+            "labels": ["0%", "5%", "10%", "15%", "20%"]
+          },
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5"]
+          }
+        ],
+        "series": true,
+        "capital": 200
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Montante · R$ 210.",
+        "Meses · 2. Montante · R$ 220.",
+        "Taxa mensal · 10%. Montante · R$ 240.",
+        "A taxa voltou a 5%. Nos dois meses, os juros usam o capital inicial."
+      ],
+      "ask": "Quanto corresponde apenas aos juros?",
+      "proof": ["R$ 20.", "R$ 40.", "R$ 240."],
+      "evidence": "O capital era R$ 200 e o saldo chegou a R$ 240.",
+      "cue": "O ganho é a diferença entre o montante e o capital.",
+      "forecast": [
+        "A segunda parcela de juros será maior que a primeira?",
+        "Será maior",
+        "Serão iguais"
+      ],
+      "training": {
+        "q": "Exemplo de treino. A taxa age sempre sobre o valor inicial. Compare o ganho de dois meses.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Taxa mensal. 0%.",
+        "Meses. 0.",
+        "Montante · R$ 200",
+        "A taxa só atua depois do primeiro período."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 2]],
+      "reason": 1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O ganho é a diferença entre o montante e o capital.",
+      "prediction": "Serão iguais",
+      "detail": "O ganho é a diferença entre o montante e o capital."
+    }
+  },
+  "10.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Simule R$ 100 a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos.",
+      "goal": "Ajuste a taxa e o prazo para descobrir o montante.",
+      "h": "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base.",
+      "init": [0, 0],
+      "bounds": [[0, 4], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Taxa mensal",
+            "values": [0, 5, 10, 15, 20],
+            "img": "dial",
+            "labels": ["0%", "5%", "10%", "15%", "20%"]
+          },
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5"]
+          }
+        ],
+        "series": true,
+        "capital": 100
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Montante · R$ 105.",
+        "Meses · 2. Montante · R$ 110,25.",
+        "Taxa mensal · 10%. Montante · R$ 121.",
+        "A taxa voltou a 5%. O segundo mês rende sobre o saldo do primeiro."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Na segunda virada de mês, os juros anteriores já fazem parte da base.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Taxa mensal. 0%.",
+        "Meses. 0.",
+        "Montante · R$ 100",
+        "A taxa só atua depois do primeiro período."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O segundo mês começou com R$ 110. Mais R$ 11 levam a R$ 121."
+    }
+  },
+  "10.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Simule R$ 200 a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos.",
+      "goal": "Ajuste a taxa e o prazo para descobrir o montante.",
+      "h": "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base.",
+      "init": [0, 0],
+      "bounds": [[0, 4], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Taxa mensal",
+            "values": [0, 5, 10, 15, 20],
+            "img": "dial",
+            "labels": ["0%", "5%", "10%", "15%", "20%"]
+          },
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5"]
+          }
+        ],
+        "series": true,
+        "capital": 200
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Montante · R$ 210.",
+        "Meses · 2. Montante · R$ 220,50.",
+        "Taxa mensal · 10%. Montante · R$ 242.",
+        "A taxa voltou a 5%. O segundo mês rende sobre o saldo do primeiro."
+      ],
+      "ask": "Por que há R$ 2 a mais do que no regime simples?",
+      "proof": [
+        "Os R$ 20 do primeiro mês também renderam 10%.",
+        "A taxa do segundo mês dobrou.",
+        "A aplicação recebeu R$ 2 de depósito."
+      ],
+      "evidence": "R$ 200 a 10% compostos chegaram a R$ 242.",
+      "cue": "Os juros acumulados passam a fazer parte do saldo.",
+      "forecast": ["O segundo mês rende mais que R$ 20?", "Sim", "Não"],
+      "training": {
+        "q": "Exemplo de treino. Na segunda virada de mês, os juros anteriores já fazem parte da base.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Taxa mensal. 0%.",
+        "Meses. 0.",
+        "Montante · R$ 200",
+        "A taxa só atua depois do primeiro período."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 2]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "Os juros acumulados passam a fazer parte do saldo.",
+      "prediction": "Sim",
+      "detail": "Os juros acumulados passam a fazer parte do saldo."
+    }
+  },
+  "11.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Um celular usado custa R$ 180 à vista ou quatro parcelas de R$ 50 sem entrada ou taxas extras.",
+      "goal": "Monte o parcelamento e compare o total com o preço à vista.",
+      "h": "Multiplique a parcela pela quantidade antes de comparar com o preço à vista.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 8]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Parcelas",
+            "values": [0, 1, 2, 3, 4, 5, 6],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6"]
+          },
+          {
+            "label": "Por parcela",
+            "values": [0, 10, 20, 30, 40, 50, 60, 70, 80],
+            "img": "card",
+            "labels": [
+              "R$ 0",
+              "R$ 10",
+              "R$ 20",
+              "R$ 30",
+              "R$ 40",
+              "R$ 50",
+              "R$ 60",
+              "R$ 70",
+              "R$ 80"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Total · R$ 30.",
+        "Por parcela · R$ 40. Total · R$ 40.",
+        "Parcelas · 2. Total · R$ 80.",
+        "Retirei uma parcela. O valor de cada parcela ficou igual."
+      ],
+      "training": {
+        "q": "Exemplo de treino. A parcela e o prazo mudam o total do contrato.",
+        "init": [1, 3]
+      },
+      "speech": [
+        "Parcelas. 0.",
+        "Por parcela. R$ 0.",
+        "Total · R$ 0",
+        "Abaixo do preço à vista · R$ 180"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 5]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Quatro parcelas de R$ 50 somam R$ 200, R$ 20 a mais que à vista."
+    }
+  },
+  "11.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Um celular usado custa R$ 200 à vista ou quatro parcelas de R$ 60 sem entrada ou taxas extras.",
+      "goal": "Monte o parcelamento e compare o total com o preço à vista.",
+      "h": "Multiplique a parcela pela quantidade antes de comparar com o preço à vista.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 8]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Parcelas",
+            "values": [0, 1, 2, 3, 4, 5, 6],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6"]
+          },
+          {
+            "label": "Por parcela",
+            "values": [0, 10, 20, 30, 40, 50, 60, 70, 80],
+            "img": "card",
+            "labels": [
+              "R$ 0",
+              "R$ 10",
+              "R$ 20",
+              "R$ 30",
+              "R$ 40",
+              "R$ 50",
+              "R$ 60",
+              "R$ 70",
+              "R$ 80"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Total · R$ 30.",
+        "Por parcela · R$ 40. Total · R$ 40.",
+        "Parcelas · 2. Total · R$ 80.",
+        "Retirei uma parcela. O valor de cada parcela ficou igual."
+      ],
+      "ask": "O total extra revela quanto de cada parcela é juro?",
+      "proof": [
+        "Sim, são sempre R$ 10 por parcela.",
+        "Sim, tudo é amortização.",
+        "Não. É preciso conhecer a composição das parcelas."
+      ],
+      "evidence": "Quatro parcelas de R$ 60 somam R$ 240. À vista são R$ 200.",
+      "cue": "O acréscimo nominal de R$ 40 não revela o cronograma da dívida.",
+      "forecast": ["O acréscimo nominal será maior que R$ 30?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. A parcela e o prazo mudam o total do contrato.",
+        "init": [1, 3]
+      },
+      "speech": [
+        "Parcelas. 0.",
+        "Por parcela. R$ 0.",
+        "Total · R$ 0",
+        "Abaixo do preço à vista · R$ 200"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 6]],
+      "reason": 2,
+      "explanation": "Montagem conferida.",
+      "lesson": "O acréscimo nominal de R$ 40 não revela o cronograma da dívida.",
+      "prediction": "Sim",
+      "detail": "O acréscimo nominal de R$ 40 não revela o cronograma da dívida."
+    }
+  },
+  "12.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Saldo e cesta começam em R$ 100 cada. O saldo cresce 10% e a cesta, 5%. Sem custos.",
+      "goal": "Ajuste as altas e compare o saldo disponível com a cesta.",
+      "h": "Divida o saldo depois dos custos pelo preço atualizado da cesta.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Saldo bruto",
+            "values": [0, 5, 6, 8, 10, 12, 15],
+            "img": "dial",
+            "labels": ["0%", "5%", "6%", "8%", "10%", "12%", "15%"]
+          },
+          {
+            "label": "Cesta",
+            "values": [0, 3, 5, 6, 8, 10, 12, 15],
+            "img": "dial",
+            "labels": ["0%", "3%", "5%", "6%", "8%", "10%", "12%", "15%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Poder de compra · maior.",
+        "Saldo bruto · 6%. Poder de compra · maior.",
+        "Cesta · 3%. Poder de compra · maior.",
+        "O preço da cesta voltou à base inicial. O saldo continua maior."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Compare o saldo com o valor da cesta no mesmo período.",
+        "init": [1, 0]
+      },
+      "speech": [
+        "Saldo bruto. 0%.",
+        "Cesta. 0%.",
+        "Poder de compra · igual",
+        "Saldo bruto R$ 100  /  Tarifa R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Com R$ 110 para uma cesta de R$ 105, o poder de compra aumenta cerca de 4,76%."
+    }
+  },
+  "12.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Saldo e cesta começam em R$ 100 cada. O saldo cresce 12% e a cesta, 6%. Sem custos.",
+      "goal": "Ajuste as altas e compare o saldo disponível com a cesta.",
+      "h": "Divida o saldo depois dos custos pelo preço atualizado da cesta.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Saldo bruto",
+            "values": [0, 5, 6, 8, 10, 12, 15],
+            "img": "dial",
+            "labels": ["0%", "5%", "6%", "8%", "10%", "12%", "15%"]
+          },
+          {
+            "label": "Cesta",
+            "values": [0, 3, 5, 6, 8, 10, 12, 15],
+            "img": "dial",
+            "labels": ["0%", "3%", "5%", "6%", "8%", "10%", "12%", "15%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Poder de compra · maior.",
+        "Saldo bruto · 6%. Poder de compra · maior.",
+        "Cesta · 3%. Poder de compra · maior.",
+        "O preço da cesta voltou à base inicial. O saldo continua maior."
+      ],
+      "ask": "O que podemos dizer sobre um único item da cesta?",
+      "proof": [
+        "Ele subiu exatamente 12%.",
+        "É preciso ver o preço desse item.",
+        "Ele subiu exatamente 6%."
+      ],
+      "evidence": "O saldo é R$ 112 e a cesta custa R$ 106.",
+      "cue": "A variação da cesta não determina a de cada produto.",
+      "forecast": ["A mesma quantia inicial permitirá comprar mais de uma cesta?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. Compare o saldo com o valor da cesta no mesmo período.",
+        "init": [1, 0]
+      },
+      "speech": [
+        "Saldo bruto. 0%.",
+        "Cesta. 0%.",
+        "Poder de compra · igual",
+        "Saldo bruto R$ 100  /  Tarifa R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[5, 3]],
+      "reason": 1,
+      "explanation": "Montagem conferida.",
+      "lesson": "A variação da cesta não determina a de cada produto.",
+      "prediction": "Sim",
+      "detail": "A variação da cesta não determina a de cada produto."
+    }
+  },
+  "18.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Neste modelo de um período, o CDI ficou em 8%. O contrato paga 100% dessa referência.",
+      "goal": "Ajuste o CDI e o percentual contratado. Use a regra proporcional.",
+      "h": "100% da referência equivale à própria referência. 110% é 1,1 vez essa taxa.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "CDI",
+            "values": [4, 5, 6, 8, 10, 12],
+            "img": "dial",
+            "labels": ["4%", "5%", "6%", "8%", "10%", "12%"]
+          },
+          {
+            "label": "Fração do CDI",
+            "values": [70, 80, 90, 100, 110, 120],
+            "img": "dial",
+            "labels": ["70%", "80%", "90%", "100%", "110%", "120%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Taxa do contrato · 4%.",
+        "CDI · 6%. Taxa do contrato · 4,8%.",
+        "Fração do CDI · 90%. Taxa do contrato · 5,4%.",
+        "A referência ficou em 6%. O contrato paga só uma fração dela."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Acompanhe o efeito de uma nova referência na taxa do contrato.",
+        "init": [1, 1]
+      },
+      "speech": ["CDI. 4%.", "Fração do CDI. 70%.", "Taxa do contrato · 2,8%", "4% × 0,7"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 3]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "100% de uma taxa de 8% equivalem a 8%."
+    }
+  },
+  "18.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Neste modelo de um período, o CDI ficou em 10%. O contrato paga 110% dessa referência.",
+      "goal": "Ajuste o CDI e o percentual contratado. Use a regra proporcional.",
+      "h": "100% da referência equivale à própria referência. 110% é 1,1 vez essa taxa.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "CDI",
+            "values": [4, 5, 6, 8, 10, 12],
+            "img": "dial",
+            "labels": ["4%", "5%", "6%", "8%", "10%", "12%"]
+          },
+          {
+            "label": "Fração do CDI",
+            "values": [70, 80, 90, 100, 110, 120],
+            "img": "dial",
+            "labels": ["70%", "80%", "90%", "100%", "110%", "120%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Taxa do contrato · 4%.",
+        "CDI · 6%. Taxa do contrato · 4,8%.",
+        "Fração do CDI · 90%. Taxa do contrato · 5,4%.",
+        "A referência ficou em 6%. O contrato paga só uma fração dela."
+      ],
+      "ask": "Isso garante 11% em qualquer período seguinte?",
+      "proof": [
+        "Sim, o CDI nunca varia.",
+        "Não. A referência pode mudar.",
+        "Sim, o multiplicador é fixo."
+      ],
+      "evidence": "No modelo, 110% de 10% equivalem a 11%.",
+      "cue": "A multiplicação é um modelo simplificado de um único período.",
+      "forecast": ["O contrato rende mais de 10% no modelo?", "Sim", "Não"],
+      "training": {
+        "q": "Exemplo de treino. Acompanhe o efeito de uma nova referência na taxa do contrato.",
+        "init": [1, 1]
+      },
+      "speech": ["CDI. 4%.", "Fração do CDI. 70%.", "Taxa do contrato · 2,8%", "4% × 0,7"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 4]],
+      "reason": 1,
+      "explanation": "Montagem conferida.",
+      "lesson": "A multiplicação é um modelo simplificado de um único período.",
+      "prediction": "Sim",
+      "detail": "A multiplicação é um modelo simplificado de um único período."
+    }
+  },
+  "23.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Compra por R$ 50, venda por R$ 46 e distribuição de R$ 6. Sem custos.",
+      "goal": "Reconstitua os dois recebimentos e confira o resultado bruto.",
+      "h": "Registre a venda e a distribuição separadamente. Subtraia o custo só uma vez.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 10]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Venda",
+            "values": [40, 42, 44, 46, 48, 50, 52],
+            "img": "tag",
+            "labels": ["R$ 40", "R$ 42", "R$ 44", "R$ 46", "R$ 48", "R$ 50", "R$ 52"]
+          },
+          {
+            "label": "Distribuição",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "img": "coin",
+            "labels": [
+              "R$ 0",
+              "R$ 1",
+              "R$ 2",
+              "R$ 3",
+              "R$ 4",
+              "R$ 5",
+              "R$ 6",
+              "R$ 7",
+              "R$ 8",
+              "R$ 9",
+              "R$ 10"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Resultado bruto · -R$ 7.",
+        "Distribuição · R$ 2. Resultado bruto · -R$ 6.",
+        "Venda · R$ 44. Resultado bruto · -R$ 4.",
+        "A venda rendeu R$ 2 a menos. O repasse continuou igual."
+      ],
+      "training": {
+        "q": "Exemplo de treino. O preço de venda e a distribuição entram juntos no resultado.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Venda. R$ 40.",
+        "Distribuição. R$ 0.",
+        "Resultado bruto · -R$ 10",
+        "R$ 40 + R$ 0 − R$ 50"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 6]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "A venda perdeu R$ 4, mas a distribuição de R$ 6 levou o ganho a R$ 2."
+    }
+  },
+  "23.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Compra por R$ 60, venda por R$ 56 e distribuição de R$ 8. Sem custos.",
+      "goal": "Reconstitua os dois recebimentos e confira o resultado bruto.",
+      "h": "Registre a venda e a distribuição separadamente. Subtraia o custo só uma vez.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 10]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Venda",
+            "values": [50, 52, 54, 56, 58, 60, 62],
+            "img": "tag",
+            "labels": ["R$ 50", "R$ 52", "R$ 54", "R$ 56", "R$ 58", "R$ 60", "R$ 62"]
+          },
+          {
+            "label": "Distribuição",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "img": "coin",
+            "labels": [
+              "R$ 0",
+              "R$ 1",
+              "R$ 2",
+              "R$ 3",
+              "R$ 4",
+              "R$ 5",
+              "R$ 6",
+              "R$ 7",
+              "R$ 8",
+              "R$ 9",
+              "R$ 10"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Resultado bruto · -R$ 7.",
+        "Distribuição · R$ 2. Resultado bruto · -R$ 6.",
+        "Venda · R$ 54. Resultado bruto · -R$ 4.",
+        "A venda rendeu R$ 2 a menos. O repasse continuou igual."
+      ],
+      "ask": "Com uma tarifa total de R$ 4, qual seria o resultado líquido?",
+      "proof": ["Ganho de R$ 4.", "Ganho de R$ 3.", "Zero."],
+      "evidence": "Entraram R$ 64 para uma compra de R$ 60.",
+      "cue": "Desconte a tarifa do resultado bruto uma vez.",
+      "forecast": ["A distribuição supera a queda do preço?", "Sim", "Não"],
+      "training": {
+        "q": "Exemplo de treino. O preço de venda e a distribuição entram juntos no resultado.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Venda. R$ 50.",
+        "Distribuição. R$ 0.",
+        "Resultado bruto · -R$ 10",
+        "R$ 50 + R$ 0 − R$ 60"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 8]],
+      "reason": 2,
+      "explanation": "Montagem conferida.",
+      "lesson": "Desconte a tarifa do resultado bruto uma vez.",
+      "prediction": "Sim",
+      "detail": "Desconte a tarifa do resultado bruto uma vez."
+    }
+  },
+  "25.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Saldo e cesta começam em R$ 100 cada. O saldo cresce 10% e a cesta, 5%. Sem custos.",
+      "goal": "Ajuste as altas e compare o saldo disponível com a cesta.",
+      "h": "Divida o saldo depois dos custos pelo preço atualizado da cesta.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Saldo bruto",
+            "values": [0, 5, 6, 8, 10, 12, 15],
+            "img": "dial",
+            "labels": ["0%", "5%", "6%", "8%", "10%", "12%", "15%"]
+          },
+          {
+            "label": "Cesta",
+            "values": [0, 3, 5, 6, 8, 10, 12, 15],
+            "img": "dial",
+            "labels": ["0%", "3%", "5%", "6%", "8%", "10%", "12%", "15%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Variação real · 5%.",
+        "Saldo bruto · 6%. Variação real · 6%.",
+        "Cesta · 3%. Variação real · 2,91%.",
+        "Retirei a alta de preços. Confira o saldo depois de descontar a tarifa."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Observe o efeito dos preços sobre o que o saldo líquido compra.",
+        "init": [1, 0]
+      },
+      "speech": [
+        "Saldo bruto. 0%.",
+        "Cesta. 0%.",
+        "Variação real · 0%",
+        "Saldo bruto R$ 100  /  Tarifa R$ 0"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Com R$ 110 para uma cesta de R$ 105, o poder de compra aumenta cerca de 4,76%."
+    }
+  },
+  "25.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Saldo e cesta começam em R$ 100 cada. O saldo cresce 12% e a cesta, 6%. Depois, desconte R$ 6 de tarifa.",
+      "goal": "Ajuste as altas e compare o saldo disponível com a cesta.",
+      "h": "Divida o saldo depois dos custos pelo preço atualizado da cesta.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Saldo bruto",
+            "values": [0, 5, 6, 8, 10, 12, 15],
+            "img": "dial",
+            "labels": ["0%", "5%", "6%", "8%", "10%", "12%", "15%"]
+          },
+          {
+            "label": "Cesta",
+            "values": [0, 3, 5, 6, 8, 10, 12, 15],
+            "img": "dial",
+            "labels": ["0%", "3%", "5%", "6%", "8%", "10%", "12%", "15%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Variação real · -1%.",
+        "Saldo bruto · 6%. Variação real · 0%.",
+        "Cesta · 3%. Variação real · -2,91%.",
+        "Retirei a alta de preços. Confira o saldo depois de descontar a tarifa."
+      ],
+      "ask": "O que eliminou o ganho real neste caso?",
+      "proof": ["A tarifa consumiu toda a sobra.", "A inflação foi de 12%.", "O saldo bruto caiu."],
+      "evidence": "Antes da tarifa, R$ 112 cobrem uma cesta de R$ 106. Depois, restam R$ 106.",
+      "cue": "Compare o ganho líquido com a alta dos preços.",
+      "forecast": ["Quanto o saldo compra depois da tarifa?", "Mais de uma", "Exatamente uma"],
+      "training": {
+        "q": "Exemplo de treino. Observe o efeito dos preços sobre o que o saldo líquido compra.",
+        "init": [1, 0]
+      },
+      "speech": [
+        "Saldo bruto. 0%.",
+        "Cesta. 0%.",
+        "Variação real · -6%",
+        "Saldo bruto R$ 100  /  Tarifa R$ 6"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[5, 3]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "Compare o ganho líquido com a alta dos preços.",
+      "prediction": "Exatamente uma",
+      "detail": "Compare o ganho líquido com a alta dos preços."
+    }
+  },
+  "26.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Você precisa de R$ 121 em dois meses. Use 10% ao mês, com juros compostos e sem custos.",
+      "goal": "Leve o saldo até o mês 2. Encontre o depósito que chega ao valor exato.",
+      "h": "Na ida, multiplique por 1,10 em cada mês. Na volta, divida pelo mesmo fator.",
+      "init": [0, 0],
+      "bounds": [[0, 10], [0, 4]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Hoje",
+            "values": [50, 80, 90, 100, 110, 120, 150, 180, 200, 220, 250],
+            "img": "wallet",
+            "labels": [
+              "R$ 50",
+              "R$ 80",
+              "R$ 90",
+              "R$ 100",
+              "R$ 110",
+              "R$ 120",
+              "R$ 150",
+              "R$ 180",
+              "R$ 200",
+              "R$ 220",
+              "R$ 250"
+            ]
+          },
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4"]
+          }
+        ],
+        "series": true
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Na data · R$ 80.",
+        "Meses · 1. Na data · R$ 88.",
+        "Hoje · R$ 90. Na data · R$ 99.",
+        "Reduzi o depósito inicial. A taxa e o prazo ficaram iguais."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Siga o mesmo depósito ao longo do tempo. Depois, teste outro valor inicial.",
+        "init": [1, 0]
+      },
+      "speech": ["Hoje. R$ 50.", "Meses. 0.", "Na data · R$ 50", "Faltam R$ 71"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "R$ 100 passam a R$ 110 no primeiro mês e R$ 121 no segundo."
+    }
+  },
+  "26.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Você precisa de R$ 242 em dois meses. Use 10% ao mês, com juros compostos e sem custos.",
+      "goal": "Leve o saldo até o mês 2. Encontre o depósito que chega ao valor exato.",
+      "h": "Na ida, multiplique por 1,10 em cada mês. Na volta, divida pelo mesmo fator.",
+      "init": [0, 0],
+      "bounds": [[0, 10], [0, 4]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Hoje",
+            "values": [50, 80, 90, 100, 110, 120, 150, 180, 200, 220, 250],
+            "img": "wallet",
+            "labels": [
+              "R$ 50",
+              "R$ 80",
+              "R$ 90",
+              "R$ 100",
+              "R$ 110",
+              "R$ 120",
+              "R$ 150",
+              "R$ 180",
+              "R$ 200",
+              "R$ 220",
+              "R$ 250"
+            ]
+          },
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4"]
+          }
+        ],
+        "series": true
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Na data · R$ 80.",
+        "Meses · 1. Na data · R$ 88.",
+        "Hoje · R$ 90. Na data · R$ 99.",
+        "Reduzi o depósito inicial. A taxa e o prazo ficaram iguais."
+      ],
+      "ask": "Se o prazo fosse de um mês, qual seria o depósito?",
+      "proof": ["R$ 200.", "R$ 242.", "R$ 220."],
+      "evidence": "R$ 200 hoje chegam a R$ 242 em dois meses.",
+      "cue": "Para recuar só uma data, divida R$ 242 por 1,10.",
+      "forecast": ["Será preciso depositar mais de R$ 200?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. Siga o mesmo depósito ao longo do tempo. Depois, teste outro valor inicial.",
+        "init": [1, 0]
+      },
+      "speech": ["Hoje. R$ 50.", "Meses. 0.", "Na data · R$ 50", "Faltam R$ 192"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[8, 2]],
+      "reason": 2,
+      "explanation": "Montagem conferida.",
+      "lesson": "Para recuar só uma data, divida R$ 242 por 1,10.",
+      "prediction": "Não",
+      "detail": "Para recuar só uma data, divida R$ 242 por 1,10."
+    }
+  },
+  "28.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "O enunciado pede os juros. A resposta anotada foi R$ 224, que é o montante. O capital era R$ 200.",
+      "goal": "Reconstrua o saldo separando capital e juros. Sem outros movimentos.",
+      "h": "O saldo final inclui o dinheiro que já existia. Subtraia o capital.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 10]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Capital",
+            "values": [0, 100, 150, 200, 250, 300, 350],
+            "img": "wallet",
+            "labels": ["R$ 0", "R$ 100", "R$ 150", "R$ 200", "R$ 250", "R$ 300", "R$ 350"]
+          },
+          {
+            "label": "Juros",
+            "values": [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60],
+            "img": "coin",
+            "labels": [
+              "R$ 0",
+              "R$ 6",
+              "R$ 12",
+              "R$ 18",
+              "R$ 24",
+              "R$ 30",
+              "R$ 36",
+              "R$ 42",
+              "R$ 48",
+              "R$ 54",
+              "R$ 60"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Montante · R$ 156.",
+        "Capital · R$ 200. Montante · R$ 206.",
+        "Juros · R$ 12. Montante · R$ 212.",
+        "Retirei R$ 6 de juros. O capital continua em R$ 200."
+      ],
+      "training": {
+        "q": "Exemplo de treino. O ganho é só uma parte do saldo. Separe o capital dos juros.",
+        "init": [2, 1]
+      },
+      "speech": ["Capital. R$ 0.", "Juros. R$ 0.", "Montante · R$ 0", "Faltam R$ 224"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 4]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O montante é R$ 224, mas a questão pede apenas os R$ 24 de juros."
+    }
+  },
+  "28.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "O enunciado pede os juros. A resposta anotada foi R$ 336, que é o montante. O capital era R$ 300.",
+      "goal": "Reconstrua o saldo separando capital e juros. Sem outros movimentos.",
+      "h": "O saldo final inclui o dinheiro que já existia. Subtraia o capital.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 10]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Capital",
+            "values": [0, 100, 150, 200, 250, 300, 350],
+            "img": "wallet",
+            "labels": ["R$ 0", "R$ 100", "R$ 150", "R$ 200", "R$ 250", "R$ 300", "R$ 350"]
+          },
+          {
+            "label": "Juros",
+            "values": [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60],
+            "img": "coin",
+            "labels": [
+              "R$ 0",
+              "R$ 6",
+              "R$ 12",
+              "R$ 18",
+              "R$ 24",
+              "R$ 30",
+              "R$ 36",
+              "R$ 42",
+              "R$ 48",
+              "R$ 54",
+              "R$ 60"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Montante · R$ 156.",
+        "Capital · R$ 200. Montante · R$ 206.",
+        "Juros · R$ 12. Montante · R$ 212.",
+        "Retirei R$ 6 de juros. O capital continua em R$ 200."
+      ],
+      "ask": "Para qual pergunta a resposta original estaria certa?",
+      "proof": [
+        "Qual é o montante final?",
+        "Quanto foi ganho em juros?",
+        "Qual é a taxa percentual?"
+      ],
+      "evidence": "R$ 300 mais R$ 36 resultam em R$ 336.",
+      "cue": "Confira a grandeza e a unidade solicitadas.",
+      "forecast": ["Os juros são maiores que R$ 30?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. O ganho é só uma parte do saldo. Separe o capital dos juros.",
+        "init": [2, 1]
+      },
+      "speech": ["Capital. R$ 0.", "Juros. R$ 0.", "Montante · R$ 0", "Faltam R$ 336"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[5, 6]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "Confira a grandeza e a unidade solicitadas.",
+      "prediction": "Sim",
+      "detail": "Confira a grandeza e a unidade solicitadas."
+    }
+  },
+  "40.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Compra por R$ 40, venda por R$ 34 e distribuição de R$ 4. Sem custos.",
+      "goal": "Reconstitua os dois recebimentos e confira o resultado bruto.",
+      "h": "Registre a venda e a distribuição separadamente. Subtraia o custo só uma vez.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 10]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Venda",
+            "values": [30, 32, 34, 36, 38, 40, 42],
+            "img": "tag",
+            "labels": ["R$ 30", "R$ 32", "R$ 34", "R$ 36", "R$ 38", "R$ 40", "R$ 42"]
+          },
+          {
+            "label": "Distribuição",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "img": "coin",
+            "labels": [
+              "R$ 0",
+              "R$ 1",
+              "R$ 2",
+              "R$ 3",
+              "R$ 4",
+              "R$ 5",
+              "R$ 6",
+              "R$ 7",
+              "R$ 8",
+              "R$ 9",
+              "R$ 10"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Resultado bruto · -R$ 7.",
+        "Distribuição · R$ 2. Resultado bruto · -R$ 6.",
+        "Venda · R$ 34. Resultado bruto · -R$ 4.",
+        "A venda rendeu R$ 2 a menos. O repasse não mudou."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Uma distribuição pode cobrir parte da queda na venda.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Venda. R$ 30.",
+        "Distribuição. R$ 0.",
+        "Resultado bruto · -R$ 10",
+        "R$ 30 + R$ 0 − R$ 40"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 4]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "A distribuição de R$ 4 cobre apenas parte da queda de R$ 6."
+    }
+  },
+  "40.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Compra por R$ 80, venda por R$ 74 e distribuição de R$ 9. Sem custos.",
+      "goal": "Reconstitua os dois recebimentos e confira o resultado bruto.",
+      "h": "Registre a venda e a distribuição separadamente. Subtraia o custo só uma vez.",
+      "init": [0, 0],
+      "bounds": [[0, 6], [0, 10]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Venda",
+            "values": [70, 72, 74, 76, 78, 80, 82],
+            "img": "tag",
+            "labels": ["R$ 70", "R$ 72", "R$ 74", "R$ 76", "R$ 78", "R$ 80", "R$ 82"]
+          },
+          {
+            "label": "Distribuição",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "img": "coin",
+            "labels": [
+              "R$ 0",
+              "R$ 1",
+              "R$ 2",
+              "R$ 3",
+              "R$ 4",
+              "R$ 5",
+              "R$ 6",
+              "R$ 7",
+              "R$ 8",
+              "R$ 9",
+              "R$ 10"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Resultado bruto · -R$ 7.",
+        "Distribuição · R$ 2. Resultado bruto · -R$ 6.",
+        "Venda · R$ 74. Resultado bruto · -R$ 4.",
+        "A venda rendeu R$ 2 a menos. O repasse não mudou."
+      ],
+      "ask": "Com uma tarifa total de R$ 4, qual seria o resultado líquido?",
+      "proof": ["Perda de R$ 1.", "Ganho de R$ 4.", "Ganho de R$ 3."],
+      "evidence": "Entraram R$ 83 para uma compra de R$ 80.",
+      "cue": "Desconte a tarifa do resultado bruto uma vez.",
+      "forecast": ["A distribuição supera a queda do preço?", "Sim", "Não"],
+      "training": {
+        "q": "Exemplo de treino. Uma distribuição pode cobrir parte da queda na venda.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Venda. R$ 70.",
+        "Distribuição. R$ 0.",
+        "Resultado bruto · -R$ 10",
+        "R$ 70 + R$ 0 − R$ 80"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 9]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "Desconte a tarifa do resultado bruto uma vez.",
+      "prediction": "Sim",
+      "detail": "Desconte a tarifa do resultado bruto uma vez."
+    }
+  },
+  "41.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Depósito novo, meta Selic fictícia de 8% ao ano. Até 8,5%, use 70% da meta antes de mensalizar e incluir a TR.",
+      "goal": "Ajuste a meta e a fração para descobrir a referência anual.",
+      "h": "Use 0,70 vezes a taxa anual. Essa operação ainda não muda o período.",
+      "init": [0, 0],
+      "bounds": [[0, 4], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Selic anual",
+            "values": [6, 7, 7.5, 8, 8.5],
+            "img": "dial",
+            "labels": ["6%", "7%", "7,5%", "8%", "8,5%"]
+          },
+          {
+            "label": "Fração",
+            "values": [40, 50, 60, 70, 80, 100],
+            "img": "dial",
+            "labels": ["40%", "50%", "60%", "70%", "80%", "100%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Referência · 3,6% ao ano.",
+        "Selic anual · 7%. Referência · 4,2% ao ano.",
+        "Fração · 70%. Referência · 4,9% ao ano.",
+        "Reduzi a fração. O resultado ainda é anual e não inclui a TR."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Acompanhe a taxa anual antes da conversão para o mês.",
+        "init": [0, 2]
+      },
+      "speech": [
+        "Selic anual. 6%.",
+        "Fração. 40%.",
+        "Referência · 2,4% ao ano",
+        "Etapa anterior à conversão mensal e à TR."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 3]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O cálculo dá 5,6% ao ano, antes da mensalização e da TR."
+    }
+  },
+  "41.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Depósito novo, meta Selic fictícia de 8,5% ao ano. Até 8,5%, use 70% da meta antes de mensalizar e incluir a TR.",
+      "goal": "Ajuste a meta e a fração para descobrir a referência anual.",
+      "h": "Use 0,70 vezes a taxa anual. Essa operação ainda não muda o período.",
+      "init": [0, 0],
+      "bounds": [[0, 4], [0, 5]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Selic anual",
+            "values": [6, 7, 7.5, 8, 8.5],
+            "img": "dial",
+            "labels": ["6%", "7%", "7,5%", "8%", "8,5%"]
+          },
+          {
+            "label": "Fração",
+            "values": [40, 50, 60, 70, 80, 100],
+            "img": "dial",
+            "labels": ["40%", "50%", "60%", "70%", "80%", "100%"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Referência · 3,6% ao ano.",
+        "Selic anual · 7%. Referência · 4,2% ao ano.",
+        "Fração · 70%. Referência · 4,9% ao ano.",
+        "Reduzi a fração. O resultado ainda é anual e não inclui a TR."
+      ],
+      "ask": "E com meta de 8,6% ao ano?",
+      "proof": ["5,95% ao mês mais TR.", "70% da meta mais TR.", "0,5% ao mês mais TR."],
+      "evidence": "70% de 8,5% dão 5,95% ao ano. Para depósitos novos, acima de 8,5% vale o adicional de 0,5% ao mês.",
+      "cue": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está.",
+      "forecast": ["Com meta de 8,5%, a regra de 70% ainda vale?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. Acompanhe a taxa anual antes da conversão para o mês.",
+        "init": [0, 2]
+      },
+      "speech": [
+        "Selic anual. 6%.",
+        "Fração. 40%.",
+        "Referência · 2,4% ao ano",
+        "Etapa anterior à conversão mensal e à TR."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 3]],
+      "reason": 2,
+      "explanation": "Montagem conferida.",
+      "lesson": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está.",
+      "prediction": "Sim",
+      "detail": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está."
+    }
+  },
+  "42.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "CDB de R$ 180 mil e RDB de R$ 90 mil elegíveis no mesmo grupo. Teto por pessoa e grupo de R$ 250 mil. Janela global livre.",
+      "goal": "Inclua os dois saldos e confira a parte dentro dos limites.",
+      "h": "Some os créditos de uma pessoa no mesmo conglomerado. Aplique o menor dos limites disponíveis.",
+      "init": [0, 0],
+      "bounds": [[0, 4], [0, 4]],
+      "visual": {
+        "controls": [
+          {
+            "label": "CDB",
+            "values": [0, 90, 150, 180, 200],
+            "img": "bank",
+            "labels": ["R$ 0", "R$ 90 mil", "R$ 150 mil", "R$ 180 mil", "R$ 200 mil"]
+          },
+          {
+            "label": "RDB",
+            "values": [0, 60, 90, 120, 150],
+            "img": "paper",
+            "labels": ["R$ 0", "R$ 60 mil", "R$ 90 mil", "R$ 120 mil", "R$ 150 mil"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Dentro dos limites · R$ 210 mil.",
+        "CDB · R$ 180 mil. Dentro dos limites · R$ 240 mil.",
+        "RDB · R$ 90 mil. Dentro dos limites · R$ 250 mil.",
+        "Reduzi o RDB em R$ 30 mil. Compare o total com o limite disponível."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Veja o que ocorre quando dois créditos do grupo ultrapassam o limite.",
+        "init": [2, 1]
+      },
+      "speech": ["CDB. R$ 0.", "RDB. R$ 0.", "Dentro dos limites · R$ 0", "Excedente · R$ 0"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "De R$ 270 mil, o teto ordinário comporta R$ 250 mil. Sobram R$ 20 mil fora."
+    }
+  },
+  "42.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "CDB de R$ 180 mil e RDB de R$ 90 mil elegíveis no mesmo grupo. Teto por pessoa e grupo de R$ 250 mil. Restam R$ 200 mil na janela global.",
+      "goal": "Inclua os dois saldos e confira a parte dentro dos limites.",
+      "h": "Some os créditos de uma pessoa no mesmo conglomerado. Aplique o menor dos limites disponíveis.",
+      "init": [0, 0],
+      "bounds": [[0, 4], [0, 4]],
+      "visual": {
+        "controls": [
+          {
+            "label": "CDB",
+            "values": [0, 90, 150, 180, 200],
+            "img": "bank",
+            "labels": ["R$ 0", "R$ 90 mil", "R$ 150 mil", "R$ 180 mil", "R$ 200 mil"]
+          },
+          {
+            "label": "RDB",
+            "values": [0, 60, 90, 120, 150],
+            "img": "paper",
+            "labels": ["R$ 0", "R$ 60 mil", "R$ 90 mil", "R$ 120 mil", "R$ 150 mil"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Dentro dos limites · R$ 200 mil.",
+        "CDB · R$ 180 mil. Dentro dos limites · R$ 200 mil.",
+        "RDB · R$ 90 mil. Dentro dos limites · R$ 200 mil.",
+        "Reduzi o RDB em R$ 30 mil. Compare o total com o limite disponível."
+      ],
+      "ask": "Quanto dos R$ 270 mil fica fora?",
+      "proof": ["Nada.", "R$ 70 mil.", "R$ 20 mil."],
+      "evidence": "Neste modelo, o limite global do FGC é R$ 1 milhão em quatro anos. R$ 800 mil já foram usados na janela.",
+      "cue": "O teto por conglomerado e a janela global são aplicados em conjunto.",
+      "forecast": ["O limite global restante reduz a cobertura neste caso?", "Sim", "Não"],
+      "training": {
+        "q": "Exemplo de treino. Veja o que ocorre quando dois créditos do grupo ultrapassam o limite.",
+        "init": [2, 1]
+      },
+      "speech": ["CDB. R$ 0.", "RDB. R$ 0.", "Dentro dos limites · R$ 0", "Excedente · R$ 0"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 2]],
+      "reason": 1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O teto por conglomerado e a janela global são aplicados em conjunto.",
+      "prediction": "Sim",
+      "detail": "O teto por conglomerado e a janela global são aplicados em conjunto."
+    }
+  },
+  "43.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "O projeto já tem R$ 200. A meta é R$ 1.200 em 8 meses, sem rendimento.",
+      "goal": "Fixe o prazo e ajuste o menor aporte mensal que completa a meta.",
+      "h": "Retire o valor já guardado da meta. Divida a diferença pelo prazo. Se sobrar fração de centavo, arredonde para cima.",
+      "init": [0, 0],
+      "bounds": [[0, 12], [0, 13]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+          },
+          {
+            "label": "Aporte",
+            "values": [0, 50, 80, 100, 110, 120, 125, 130, 140, 150, 160, 170, 180, 200],
+            "img": "jar",
+            "labels": [
+              "R$ 0",
+              "R$ 50",
+              "R$ 80",
+              "R$ 100",
+              "R$ 110",
+              "R$ 120",
+              "R$ 125",
+              "R$ 130",
+              "R$ 140",
+              "R$ 150",
+              "R$ 160",
+              "R$ 170",
+              "R$ 180",
+              "R$ 200"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Acumulado · R$ 440.",
+        "Meses · 4. Acumulado · R$ 520.",
+        "Aporte · R$ 100. Acumulado · R$ 600.",
+        "Reduzi o aporte. O número de meses ficou igual."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Mude o prazo. Depois, veja o que um aporte maior faz pela meta.",
+        "init": [3, 2]
+      },
+      "speech": ["Meses. 0.", "Aporte. R$ 0.", "Acumulado · R$ 200", "Faltam R$ 1.000"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[8, 6]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Faltavam R$ 1.000. Em oito meses, guardar R$ 125 por mês completa o projeto."
+    }
+  },
+  "43.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "O projeto já tem R$ 200. A meta é R$ 1.800 em 10 meses, sem rendimento.",
+      "goal": "Fixe o prazo e ajuste o menor aporte mensal que completa a meta.",
+      "h": "Retire o valor já guardado da meta. Divida a diferença pelo prazo. Se sobrar fração de centavo, arredonde para cima.",
+      "init": [0, 0],
+      "bounds": [[0, 12], [0, 13]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+          },
+          {
+            "label": "Aporte",
+            "values": [0, 50, 80, 100, 110, 120, 125, 130, 140, 150, 160, 170, 180, 200],
+            "img": "jar",
+            "labels": [
+              "R$ 0",
+              "R$ 50",
+              "R$ 80",
+              "R$ 100",
+              "R$ 110",
+              "R$ 120",
+              "R$ 125",
+              "R$ 130",
+              "R$ 140",
+              "R$ 150",
+              "R$ 160",
+              "R$ 170",
+              "R$ 180",
+              "R$ 200"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Acumulado · R$ 440.",
+        "Meses · 4. Acumulado · R$ 520.",
+        "Aporte · R$ 100. Acumulado · R$ 600.",
+        "Reduzi o aporte. O número de meses ficou igual."
+      ],
+      "ask": "E se o grupo já tivesse R$ 300 e mantivesse os dez meses?",
+      "proof": ["R$ 150 por mês.", "R$ 160 por mês.", "R$ 180 por mês."],
+      "evidence": "Com R$ 200 iniciais, são precisos dez depósitos de R$ 160.",
+      "cue": "Cada R$ 100 a mais no início diminui em R$ 10 o aporte de cada um dos dez meses.",
+      "forecast": ["R$ 125 por mês bastam para o novo objetivo?", "Sim", "Não"],
+      "training": {
+        "q": "Exemplo de treino. Mude o prazo. Depois, veja o que um aporte maior faz pela meta.",
+        "init": [3, 2]
+      },
+      "speech": ["Meses. 0.", "Aporte. R$ 0.", "Acumulado · R$ 200", "Faltam R$ 1.600"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[10, 10]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "Cada R$ 100 a mais no início diminui em R$ 10 o aporte de cada um dos dez meses.",
+      "prediction": "Não",
+      "detail": "Cada R$ 100 a mais no início diminui em R$ 10 o aporte de cada um dos dez meses."
+    }
+  },
+  "44.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Simule R$ 1.000 a 1% ao mês por 6 meses, com juros compostos. Sem novos depósitos.",
+      "goal": "Ajuste a taxa e o prazo. Compare as bases de dois meses seguidos.",
+      "h": "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 10]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Taxa mensal",
+            "values": [0, 0.5, 1, 1.5, 2, 2.5],
+            "img": "dial",
+            "labels": ["0%", "0,5%", "1%", "1,5%", "2%", "2,5%"]
+          },
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+          }
+        ],
+        "series": true,
+        "capital": 1000
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Montante · R$ 1.005.",
+        "Meses · 2. Montante · R$ 1.010,03.",
+        "Taxa mensal · 1%. Montante · R$ 1.020,10.",
+        "A taxa caiu. Compare os juros recebidos no primeiro e no segundo mês."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Observe a base e o ganho a cada virada de mês.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Taxa mensal. 0%.",
+        "Meses. 0.",
+        "Montante · R$ 1.000",
+        "A taxa só atua depois do primeiro período."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 6]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Após seis meses o saldo é R$ 1.061,52. O segundo mês começou com R$ 1.010."
+    }
+  },
+  "44.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Simule R$ 1.500 a 1,5% ao mês por 9 meses, com juros compostos. Sem novos depósitos.",
+      "goal": "Ajuste a taxa e o prazo. Compare as bases de dois meses seguidos.",
+      "h": "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 10]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Taxa mensal",
+            "values": [0, 0.5, 1, 1.5, 2, 2.5],
+            "img": "dial",
+            "labels": ["0%", "0,5%", "1%", "1,5%", "2%", "2,5%"]
+          },
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+          }
+        ],
+        "series": true,
+        "capital": 1500
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Montante · R$ 1.507,50.",
+        "Meses · 2. Montante · R$ 1.515,04.",
+        "Taxa mensal · 1%. Montante · R$ 1.530,15.",
+        "A taxa caiu. Compare os juros recebidos no primeiro e no segundo mês."
+      ],
+      "ask": "Por que o segundo rende mais?",
+      "proof": [
+        "A taxa foi aumentada.",
+        "Houve um novo aporte.",
+        "A taxa atua sobre um saldo maior."
+      ],
+      "evidence": "O primeiro mês rende R$ 22,50. O segundo começa com R$ 1.522,50.",
+      "cue": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render.",
+      "forecast": [
+        "Com 1,5% sobre o saldo atualizado, o ganho mensal fica constante?",
+        "Fica constante",
+        "Cresce"
+      ],
+      "training": {
+        "q": "Exemplo de treino. Observe a base e o ganho a cada virada de mês.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Taxa mensal. 0%.",
+        "Meses. 0.",
+        "Montante · R$ 1.500",
+        "A taxa só atua depois do primeiro período."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 9]],
+      "reason": 2,
+      "explanation": "Montagem conferida.",
+      "lesson": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render.",
+      "prediction": "Cresce",
+      "detail": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render."
+    }
+  },
+  "45.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Por 6 meses, o saldo cresce 1% ao mês e os preços, 0,5% ao mês. Taxas compostas, sem custos.",
+      "goal": "Ajuste o prazo e a inflação mensal. Compare os dois fatores acumulados.",
+      "h": "Divida o fator do saldo pelo dos preços. Subtraia 1 e converta para porcentagem.",
+      "init": [0, 0],
+      "bounds": [[0, 10], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+          },
+          {
+            "label": "Inflação mensal",
+            "values": [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2],
+            "img": "dial",
+            "labels": ["0%", "0,25%", "0,5%", "0,75%", "1%", "1,25%", "1,5%", "2%"]
+          }
+        ],
+        "series": true
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Variação real · 1,5%.",
+        "Meses · 3. Variação real · 2,26%.",
+        "Inflação mensal · 0,5%. Variação real · 1,5%.",
+        "A inflação caiu. Com o mesmo saldo, o poder de compra aumentou."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Observe o que muda quando os preços acompanham o rendimento.",
+        "init": [2, 1]
+      },
+      "speech": [
+        "Meses. 0.",
+        "Inflação mensal. 0%.",
+        "Variação real · 0%",
+        "Base 100 · arredondamento só na exibição"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[6, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O ganho real é cerca de 3,02% após seis meses. A diferença simples entre taxas é uma aproximação."
+    }
+  },
+  "45.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Por 9 meses, o saldo cresce 1,5% ao mês e os preços, 0,75% ao mês. Taxas compostas, sem custos.",
+      "goal": "Ajuste o prazo e a inflação mensal. Compare os dois fatores acumulados.",
+      "h": "Divida o fator do saldo pelo dos preços. Subtraia 1 e converta para porcentagem.",
+      "init": [0, 0],
+      "bounds": [[0, 10], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Meses",
+            "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "img": "calendar",
+            "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+          },
+          {
+            "label": "Inflação mensal",
+            "values": [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2],
+            "img": "dial",
+            "labels": ["0%", "0,25%", "0,5%", "0,75%", "1%", "1,25%", "1,5%", "2%"]
+          }
+        ],
+        "series": true
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Variação real · 2,51%.",
+        "Meses · 3. Variação real · 3,79%.",
+        "Inflação mensal · 0,5%. Variação real · 3,01%.",
+        "A inflação caiu. Com o mesmo saldo, o poder de compra aumentou."
+      ],
+      "ask": "Qual operação compara o poder de compra sem usar uma aproximação?",
+      "proof": [
+        "Subtrair as taxas mensais e multiplicar por nove.",
+        "Dividir os fatores acumulados e subtrair 1.",
+        "Somar as duas taxas."
+      ],
+      "evidence": "O saldo e os preços crescem todo mês sobre suas próprias bases.",
+      "cue": "A razão mostra quantas cestas cabem no novo saldo em relação ao início.",
+      "forecast": [
+        "Se as duas taxas mensais forem iguais, qual é a variação real?",
+        "Zero",
+        "Positiva"
+      ],
+      "training": {
+        "q": "Exemplo de treino. Observe o que muda quando os preços acompanham o rendimento.",
+        "init": [2, 1]
+      },
+      "speech": [
+        "Meses. 0.",
+        "Inflação mensal. 0%.",
+        "Variação real · 0%",
+        "Base 100 · arredondamento só na exibição"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[9, 3]],
+      "reason": 1,
+      "explanation": "Montagem conferida.",
+      "lesson": "A razão mostra quantas cestas cabem no novo saldo em relação ao início.",
+      "prediction": "Zero",
+      "detail": "A razão mostra quantas cestas cabem no novo saldo em relação ao início."
+    }
+  },
+  "46.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "O dinheiro fica disponível no fim do mês 6. A conta vence no fim do mês 4. Considere crédito imediato após a carência.",
+      "goal": "Posicione a liberação e o vencimento na linha do tempo.",
+      "h": "O mês de liberação precisa ser anterior ou igual ao de uso. A data não elimina o risco de perda.",
+      "init": [0, 0],
+      "bounds": [[0, 11], [0, 11]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Liberação",
+            "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            "img": "clock",
+            "labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+          },
+          {
+            "label": "Vencimento",
+            "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            "img": "calendar",
+            "labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Chega a tempo.",
+        "Vencimento · 4. Chega a tempo.",
+        "Liberação · 4. Chega a tempo.",
+        "Antecipei a liberação. Compare a folga com a do passo anterior."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Compare a data de liberação e a data da conta.",
+        "init": [2, 2]
+      },
+      "speech": ["Liberação. 1.", "Vencimento. 1.", "Chega a tempo", "Mesmo dia"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[5, 3]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O dinheiro chega dois meses depois da conta. Nem uma taxa maior resolve essa diferença."
+    }
+  },
+  "46.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "O dinheiro fica disponível no fim do mês 8. A conta vence no fim do mês 9. Considere crédito imediato após a carência.",
+      "goal": "Posicione a liberação e o vencimento na linha do tempo.",
+      "h": "O mês de liberação precisa ser anterior ou igual ao de uso. A data não elimina o risco de perda.",
+      "init": [0, 0],
+      "bounds": [[0, 11], [0, 11]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Liberação",
+            "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            "img": "clock",
+            "labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+          },
+          {
+            "label": "Vencimento",
+            "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            "img": "calendar",
+            "labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+          }
+        ]
+      },
+      "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
+      "lines": [
+        "Veja os valores deste teste. Chega a tempo.",
+        "Vencimento · 4. Chega a tempo.",
+        "Liberação · 4. Chega a tempo.",
+        "Antecipei a liberação. Compare a folga com a do passo anterior."
+      ],
+      "ask": "Isso prova que o valor estará integralmente protegido?",
+      "proof": [
+        "Não. Ainda é preciso examinar os riscos.",
+        "Sim, a folga garante o capital.",
+        "Sim, o prazo elimina o risco de crédito."
+      ],
+      "evidence": "A liberação tem um mês de folga.",
+      "cue": "Uma conclusão sobre o prazo não resolve a análise de risco.",
+      "forecast": ["A liberação do mês 8 atende ao fim do mês 9?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. Compare a data de liberação e a data da conta.",
+        "init": [2, 2]
+      },
+      "speech": ["Liberação. 1.", "Vencimento. 1.", "Chega a tempo", "Mesmo dia"]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[7, 8]],
+      "reason": 0,
+      "explanation": "Montagem conferida.",
+      "lesson": "Uma conclusão sobre o prazo não resolve a análise de risco.",
+      "prediction": "Sim",
+      "detail": "Uma conclusão sobre o prazo não resolve a análise de risco."
+    }
+  },
+  "47.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "O evento precisa de 1.600 g. Cada pacote A tem 750 g por R$ 12. Frete único de R$ 4. Sem perdas.",
+      "goal": "Use o mínimo de pacotes inteiros e inclua a entrega uma vez.",
+      "h": "Um pacote aberto ainda custa o valor inteiro. Some o frete uma vez por pedido.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 4]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Pacotes A",
+            "values": [0, 1, 2, 3, 4, 5],
+            "img": "basket",
+            "labels": ["0", "1", "2", "3", "4", "5"]
+          },
+          {
+            "label": "Frete total",
+            "values": [0, 4, 8, 12, 16],
+            "img": "car",
+            "labels": ["R$ 0", "R$ 4", "R$ 8", "R$ 12", "R$ 16"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Pedido · R$ 16.",
+        "Pacotes A · 2. Pedido · R$ 28.",
+        "Frete total · R$ 8. Pedido · R$ 32.",
+        "Retirei a cobrança repetida de frete. A quantidade de pacotes ficou igual."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Aumente os pacotes. O frete só entra uma vez por pedido.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Pacotes A. 0.",
+        "Frete total. R$ 0.",
+        "Pedido · R$ 0",
+        "Sem pacotes, o frete ainda não é cobrado."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 1]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "Três pacotes somam 2.250 g. O custo é R$ 36 mais R$ 4."
+    }
+  },
+  "47.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "O evento precisa de 2.200 g. Cada pacote A tem 750 g por R$ 15. Frete único de R$ 4. Sem perdas.",
+      "goal": "Use o mínimo de pacotes inteiros e inclua a entrega uma vez.",
+      "h": "Um pacote aberto ainda custa o valor inteiro. Some o frete uma vez por pedido.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 4]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Pacotes A",
+            "values": [0, 1, 2, 3, 4, 5],
+            "img": "basket",
+            "labels": ["0", "1", "2", "3", "4", "5"]
+          },
+          {
+            "label": "Frete total",
+            "values": [0, 4, 8, 12, 16],
+            "img": "car",
+            "labels": ["R$ 0", "R$ 4", "R$ 8", "R$ 12", "R$ 16"]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Pedido · R$ 19.",
+        "Pacotes A · 2. Pedido · R$ 34.",
+        "Frete total · R$ 8. Pedido · R$ 38.",
+        "Retirei a cobrança repetida de frete. A quantidade de pacotes ficou igual."
+      ],
+      "ask": "E se a necessidade passar para 2.260 g, sem perdas?",
+      "proof": ["O total permanece R$ 49.", "O total sobe para R$ 68.", "O total sobe para R$ 64."],
+      "evidence": "Com três pacotes você recebe 2.250 g e paga R$ 49.",
+      "cue": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote.",
+      "forecast": ["O novo pedido precisa de mais de três pacotes?", "Não", "Sim"],
+      "training": {
+        "q": "Exemplo de treino. Aumente os pacotes. O frete só entra uma vez por pedido.",
+        "init": [1, 1]
+      },
+      "speech": [
+        "Pacotes A. 0.",
+        "Frete total. R$ 0.",
+        "Pedido · R$ 0",
+        "Sem pacotes, o frete ainda não é cobrado."
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[3, 1]],
+      "reason": 2,
+      "explanation": "Montagem conferida.",
+      "lesson": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote.",
+      "prediction": "Não",
+      "detail": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote."
+    }
+  },
+  "48.1": {
+    "cena": {
+      "kind": "lab",
+      "q": "Uma ação passou de R$ 1.000 para R$ 1.100. Não houve dividendos, impostos ou tarifas.",
+      "goal": "Reproduza os preços e relacione o ganho ao valor inicial.",
+      "h": "Use a variação em reais dividida pelo preço de compra, depois multiplique por 100.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Preço inicial",
+            "values": [800, 900, 1000, 1200, 1500, 1600],
+            "img": "paper",
+            "labels": ["R$ 800", "R$ 900", "R$ 1.000", "R$ 1.200", "R$ 1.500", "R$ 1.600"]
+          },
+          {
+            "label": "Preço final",
+            "values": [900, 1000, 1100, 1200, 1500, 1600, 1800, 2000],
+            "img": "graph",
+            "labels": [
+              "R$ 900",
+              "R$ 1.000",
+              "R$ 1.100",
+              "R$ 1.200",
+              "R$ 1.500",
+              "R$ 1.600",
+              "R$ 1.800",
+              "R$ 2.000"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Retorno · 25%.",
+        "Preço inicial · R$ 900. Retorno · 11,11%.",
+        "Preço final · R$ 1.100. Retorno · 22,22%.",
+        "O preço final caiu R$ 100. O retorno usa o mesmo preço inicial."
+      ],
+      "training": {
+        "q": "Exemplo de treino. Mude o preço de compra e veja como a base afeta o retorno.",
+        "init": [0, 1]
+      },
+      "speech": [
+        "Preço inicial. R$ 800.",
+        "Preço final. R$ 900.",
+        "Retorno · 12,5%",
+        "Variação em reais · R$ 100"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[2, 2]],
+      "reason": -1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O ganho de R$ 100 equivale a 10% dos R$ 1.000 de partida."
+    }
+  },
+  "48.2": {
+    "cena": {
+      "kind": "lab",
+      "q": "Uma ação passou de R$ 1.500 para R$ 1.800. Não houve dividendos, impostos ou tarifas.",
+      "goal": "Reproduza os preços e relacione o ganho ao valor inicial.",
+      "h": "Use a variação em reais dividida pelo preço de compra, depois multiplique por 100.",
+      "init": [0, 0],
+      "bounds": [[0, 5], [0, 7]],
+      "visual": {
+        "controls": [
+          {
+            "label": "Preço inicial",
+            "values": [800, 900, 1000, 1200, 1500, 1600],
+            "img": "paper",
+            "labels": ["R$ 800", "R$ 900", "R$ 1.000", "R$ 1.200", "R$ 1.500", "R$ 1.600"]
+          },
+          {
+            "label": "Preço final",
+            "values": [900, 1000, 1100, 1200, 1500, 1600, 1800, 2000],
+            "img": "graph",
+            "labels": [
+              "R$ 900",
+              "R$ 1.000",
+              "R$ 1.100",
+              "R$ 1.200",
+              "R$ 1.500",
+              "R$ 1.600",
+              "R$ 1.800",
+              "R$ 2.000"
+            ]
+          }
+        ]
+      },
+      "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+      "lines": [
+        "Veja os valores deste teste. Retorno · 25%.",
+        "Preço inicial · R$ 900. Retorno · 11,11%.",
+        "Preço final · R$ 1.100. Retorno · 22,22%.",
+        "O preço final caiu R$ 100. O retorno usa o mesmo preço inicial."
+      ],
+      "ask": "Se o preço de partida fosse R$ 1.000 e o ganho os mesmos R$ 300, qual seria a taxa?",
+      "proof": ["15%.", "30%.", "20%."],
+      "evidence": "O retorno foi 20% sobre R$ 1.500.",
+      "cue": "O mesmo ganho em reais representa uma fração maior de uma base menor.",
+      "forecast": ["Para ganhar R$ 300 sobre R$ 1.500, a alta deve passar de 15%?", "Sim", "Não"],
+      "training": {
+        "q": "Exemplo de treino. Mude o preço de compra e veja como a base afeta o retorno.",
+        "init": [0, 1]
+      },
+      "speech": [
+        "Preço inicial. R$ 800.",
+        "Preço final. R$ 900.",
+        "Retorno · 12,5%",
+        "Variação em reais · R$ 100"
+      ]
+    },
+    "gabarito": {
+      "mechanic": "fin_realizador",
+      "accepted": [[4, 6]],
+      "reason": 1,
+      "explanation": "Montagem conferida.",
+      "lesson": "O mesmo ganho em reais representa uma fração maior de uma base menor.",
+      "prediction": "Sim",
+      "detail": "O mesmo ganho em reais representa uma fração maior de uma base menor."
+    }
+  }
+}

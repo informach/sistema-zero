@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { PINTA_MAX_READ_FORMAT_VERSION } from '@sistemazero/core/creations'
 // O CSS do Pinta (tokens + @theme que GERA as utilitárias pin-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — mesmo gotcha do
@@ -11,26 +12,49 @@ import type {
   PintaInitialIntent,
 } from '@sistemazero/pinta'
 import type { PintaWorkshopAsset } from '@sistemazero/pinta/assets'
-import { RefreshCw } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { concluirPinta } from '../../lib/arquipelago-pinta'
-import { type CreationsCloud, createCreationsCloud } from '../../lib/creations-cloud'
+import {
+  creationSourceFromServer,
+  creationsCloudFor,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
+import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
+import { pensaIdeaBoardPath } from '../../lib/pensa-idea'
 import { navigatePensaMission } from '../../lib/pensa-next-mission'
+import {
+  openPensaSketchInPinta,
+  pintaReturnToPensaPlan,
+  readPensaPolishBoardId,
+} from '../../lib/pensa-pinta-sketch'
 import {
   createCloudMirroredPintaPersistence,
   type PintaPersistenceLike,
 } from '../../lib/pinta-cloud-persistence'
+import { recordPintaImageExport } from '../../lib/pinta-image-export'
 import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
+import { createStudioGameMarks, PINTA_DRAWING_MARKS_API } from '../../lib/studio-game-marks'
+import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
+import { ExploradorHostDaFerramenta } from './explorador-host'
+import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
-import { PensaMissionBlocked } from './pensa-mission-blocked'
+import { inventorVoiceInput } from './inventor-host'
+import {
+  enderecoDoPlano,
+  FerramentaNaoAbriu,
+  MissaoDeOutraPessoa,
+  MissaoNaoAbriu,
+} from './nao-abriu'
 import { usePintaAccount } from './pinta-account-scope'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
 import { sendPintaGameToStudio } from './send-pinta-game-to-studio'
+import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -38,6 +62,7 @@ import {
   usePensaMissionOutline,
   usePensaMissionSession,
 } from './use-pensa-mission-session'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 // O pacote é client-only (zustand/canvas/IndexedDB); carregamos DENTRO de um
 // effect (igual ao pensa-client) e o server renderiza só o placeholder.
@@ -50,6 +75,7 @@ type PintaLoad =
       mod: PintaModule
       cloud: CreationsCloud | null
       persistence: PintaPersistenceLike<PintaWorkshopAsset>
+      pensaDrawingId?: string
     }
   | { key: string; status: 'error' }
 
@@ -71,22 +97,98 @@ type PintaResyncResult =
 export function PintaClient({
   viewerId,
   audience = 'kids',
+  frame = null,
+  hostBack = true,
+  band,
+  creationSource,
   studioAvailable,
+  allowPensaSketch = false,
   narrationEnabled = false,
   onCompletionControlChange,
   initialCanvas,
+  allowTools,
+  recordImageExports = false,
+  newDrawingSize,
+  voiceInputEnabled = false,
+  authorNickname = null,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
+  /** `false` quando o host já mostra a seta de voltar por cima (o cabeçalho do Família). */
+  hostBack?: boolean
+  band?: AgeBand | null
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
   studioAvailable: boolean
+  /** O Kids oferece a cópia editável só na Faísca, na sessão com acesso ao Pinta. */
+  allowPensaSketch?: boolean
   narrationEnabled?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
   /** O molde de um objeto do Arquipélago: o Pinta abre (ou reabre) a planificação dele. */
   initialCanvas?: PintaInitialCanvas
+  /**
+   * Trilhas por faixa (T8): as ferramentas da caixa (o Pinta essencial, `pintaAllowToolsFromTools`).
+   * Ausente = o Pinta completo.
+   */
+  allowTools?: readonly string[]
+  /**
+   * O selo "Imagem" do Meu acervo do Construtor: a imagem baixada no "Baixar" é registrada na conta
+   * (`POST /api/pinta/exportacoes`, só o formato e a data). Só o Kids liga; best-effort.
+   */
+  recordImageExports?: boolean
+  /**
+   * O tamanho da folha nova que o responsável escolheu na aba "Criações" do Família
+   * (`newDrawingSizeFromGamification`) orienta a área do cenário. Na Faísca, a folha
+   * segue a proporção da Cena Viva e o tamanho padrão é 590 × 300.
+   */
+  newDrawingSize?: { width: number; height: number }
+  /**
+   * O "Falar" do Registro da tela do Inventor: a página do Kids liga com a mesma régua dos outros
+   * usos (a fala ligada pelos pais no próprio perfil, fora da sessão de suporte). Padrão desligado.
+   */
+  voiceInputEnabled?: boolean
+  /** O apelido público da sessão de perfil (autoria no Arquivo do Inventor); nunca o nome completo. */
+  authorNickname?: string | null
 }) {
+  // O servidor manda uma lista nova a cada render: pelo CONTEÚDO, o adapter só muda quando muda.
+  const allowToolsKey = allowTools ? JSON.stringify(allowTools) : null
+  const stableAllowTools = useMemo<readonly string[] | undefined>(
+    () => (allowToolsKey ? (JSON.parse(allowToolsKey) as string[]) : undefined),
+    [allowToolsKey],
+  )
+  const drawingWidth = newDrawingSize?.width
+  const drawingHeight = newDrawingSize?.height
+  const stableDrawingSize = useMemo(
+    () =>
+      drawingWidth && drawingHeight ? { width: drawingWidth, height: drawingHeight } : undefined,
+    [drawingWidth, drawingHeight],
+  )
+  // Os arquivos que o responsável mandou pela aba "Criações" do Família: a galeria importa como
+  // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
+  const guardianInbox = useMemo(
+    () => (audience === 'kids' && viewerId ? quietGuardianInbox('pinta', viewerId) : undefined),
+    [audience, viewerId],
+  )
+  // As marcas dos desenhos (galeria do Pinta da Faísca, 19/12/2026): o "Tirar daqui" esconde por
+  // 30 dias e o nome novo do responsável é aplicado aqui. Só o perfil da criança no Kids.
+  const drawingMarks = useMemo(
+    () =>
+      audience === 'kids' && viewerId
+        ? createStudioGameMarks({ viewerId, basePath: PINTA_DRAWING_MARKS_API })
+        : undefined,
+    [audience, viewerId],
+  )
   // A conta do Pinta (fila causal e paletas negociadas) vale para todo aluno desde 23/11/2026, sem
   // flag: o escopo vem do servidor (`PintaAccountSession`) e cobre também o Pinta do Arquipélago.
+  const { presentation, controls: presentationControls } = useCreatorPresentationState({
+    viewerId: viewerId ?? null,
+    tool: 'pinta',
+    band: band ?? (audience === 'adult' ? 'realizador' : null),
+  })
   const account = usePintaAccount(viewerId, audience)
+  const source = creationSourceFromServer(creationSource)
   const localNamespace = creatorStorageNamespace(viewerId, audience)
   const [attempt, setAttempt] = useState(0)
   const loadKey = JSON.stringify([viewerId, audience, attempt, account])
@@ -127,6 +229,21 @@ export function PintaClient({
   const syncing = persistence !== null && syncingSession === persistence
   const router = useRouter()
   const { setWorkspaceActive } = useFocusMode()
+  // A tela da Faísca: o "Me ajuda" na barra e, com o editor aberto, sem o menu do Kids.
+  const [workspaceOpen, setWorkspaceOpen] = useState(false)
+  const { askHelp, askGuidance, ajuda } = useAjudaAoLado(
+    'pinta',
+    presentation?.band,
+    workspaceOpen,
+    viewerId,
+  )
+  const onWorkspaceChange = useCallback(
+    (active: boolean) => {
+      setWorkspaceActive(active)
+      setWorkspaceOpen(active)
+    },
+    [setWorkspaceActive],
+  )
   // O Pinta SEGUE a plataforma (hoje só claro) — sem toggle próprio.
   // ⚠️ O tema escuro não existe nesta plataforma desde 11/09/2026: este valor era uma
   // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
@@ -146,13 +263,32 @@ export function PintaClient({
     update: updateHandoffProgress,
   } = usePensaMissionHandoff(taskId, 'pinta', viewerId)
   // "Continuar no Estúdio" quando a próxima missão é em outra oficina.
-  const [initialAssetId] = useState(() => searchParams.get('desenho'))
+  const [poseDrawingId] = useState(() =>
+    !taskId && searchParams.get('pose') === '1' ? searchParams.get('desenho') : null,
+  )
+  const [requestedDrawingId] = useState(() => searchParams.get('desenho'))
+  const [requestedPensaBoard] = useState(() =>
+    readPensaPolishBoardId(searchParams.get('caprichar')),
+  )
+  const pensaBoardId =
+    allowPensaSketch && audience === 'kids' && !taskId && !requestedDrawingId && !initialCanvas
+      ? requestedPensaBoard
+      : null
+  const initialAssetId = requestedDrawingId ?? session?.pensaDrawingId
+  const pensaPlanReturn = useMemo(
+    () =>
+      session?.pensaDrawingId && viewerId && pensaBoardId
+        ? pintaReturnToPensaPlan(viewerId, pensaBoardId, localNamespace, session.pensaDrawingId)
+        : undefined,
+    [session?.pensaDrawingId, viewerId, pensaBoardId, localNamespace],
+  )
   useEffect(() => {
-    if (initialAssetId && !taskId) router.replace('/pinta')
-  }, [initialAssetId, taskId, router])
+    if (requestedDrawingId && !taskId) router.replace('/pinta')
+  }, [requestedDrawingId, taskId, router])
 
   useEffect(() => {
     let retired = false
+    const request = new AbortController()
     let cloud: CreationsCloud | null = null
     let persistence: PintaPersistenceLike<PintaWorkshopAsset> | null = null
     async function loadWorkshop() {
@@ -171,7 +307,7 @@ export function PintaClient({
             nativeCeiling: PINTA_WORKSHOP_CAPABILITIES.nativeCeiling,
           })
         } else {
-          cloud = createCreationsCloud({
+          cloud = creationsCloudFor(source, {
             tool: 'pinta',
             maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION,
             viewerId,
@@ -218,7 +354,30 @@ export function PintaClient({
             })
           }
         }
-        setLoad({ key: loadKey, status: 'ready', mod: m, cloud, persistence })
+        const pensaDrawingId =
+          pensaBoardId && viewerId
+            ? await openPensaSketchInPinta({
+                boardId: pensaBoardId,
+                viewerId,
+                persistence,
+                signal: request.signal,
+                existsInAccount: async (id) => {
+                  if (persistence?.accountConfirmation)
+                    return Boolean(await persistence.accountConfirmation.download(id))
+                  if (!cloud?.supported) return false
+                  return Boolean(await cloud.peek(id, { signal: request.signal }))
+                },
+              })
+            : undefined
+        if (!retired)
+          setLoad({
+            key: loadKey,
+            status: 'ready',
+            mod: m,
+            cloud,
+            persistence,
+            ...(pensaDrawingId ? { pensaDrawingId } : {}),
+          })
       } catch {
         if (retired) return
         setLoad({ key: loadKey, status: 'error' })
@@ -227,11 +386,12 @@ export function PintaClient({
     void loadWorkshop()
     return () => {
       retired = true
+      request.abort()
       persistence?.dispose?.()
       // The old profile's documents and outbox stay in its database for the next session.
       cloud?.dispose({ abort: true })
     }
-  }, [audience, loadKey, localNamespace, account, viewerId])
+  }, [audience, loadKey, localNamespace, account, viewerId, source, pensaBoardId])
 
   // O selo acompanha a descida (a galeria já abriu com o local; os desenhos de outro aparelho
   // vão chegando). Ao trocar de persistência (perfil), a antiga desliga o que escutava por fora.
@@ -260,6 +420,17 @@ export function PintaClient({
     outline,
   })
 
+  // O Registro do Inventor: texto da criança, transcrito pela fala de sempre, nunca pela voz da
+  // plataforma. Só no Kids.
+  const renderVoiceInput = useMemo(
+    () =>
+      inventorVoiceInput(
+        viewerId,
+        audience === 'kids' && voiceInputEnabled,
+        'Pinta: registro do meu desenho',
+      ),
+    [viewerId, audience, voiceInputEnabled],
+  )
   const adapter = useMemo<PintaHostAdapter>(() => {
     const proProjectId = handoff?.studioAuthoring === 'code' ? handoff.studioProjectId : undefined
     const canSendDrawing = studioAvailable || Boolean(proProjectId)
@@ -282,8 +453,26 @@ export function PintaClient({
           }
         : undefined
     const taskSession = missionSession
+    const planParts = (missionSession?.assetSlots ?? [])
+      .filter((item) => ['sprite', 'background', 'tileset', 'tilemap'].includes(item.kind))
+      .map((item) => ({ id: item.id, name: item.name }))
     return {
       theme,
+      presentation,
+      presentationControls,
+      // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas do editor.
+      renderPlatformListen: renderZappyPlatformListen,
+      ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
+      ...(stableDrawingSize ? { newDrawingSize: stableDrawingSize } : {}),
+      ...(guardianInbox ? { guardianInbox } : {}),
+      ...(drawingMarks ? { drawingMarks } : {}),
+      // O Plano do Construtor (proposta de 17/12/2026): as partes de arte que a missão do Pensa
+      // pediu ao Pinta. Fora de uma missão, a criança cria a lista na própria tela.
+      ...(planParts.length ? { planParts } : {}),
+      // A tela do Inventor (17/12/2026): o "Falar" do Registro e a autoria pelo apelido.
+      ...(renderVoiceInput ? { renderVoiceInput } : {}),
+      ...(authorNickname ? { authorNickname } : {}),
+      ...(poseDrawingId && !handoff ? { poseDrawingId } : {}),
       studioOwned: canSendDrawing,
       // "Abrir o Estúdio" (link no sucesso da ponte).
       onOpenStudio: () =>
@@ -337,8 +526,10 @@ export function PintaClient({
               }),
           }
         : {}),
+      ...(recordImageExports ? { onImageExported: recordPintaImageExport } : {}),
       // Missão de arte do Pensa: abre a criação pré-configurada (1x no mount).
       ...(initialIntent ? { initialIntent } : {}),
+      ...(pensaPlanReturn ? { pensaPlanReturn } : {}),
       ...(initialCanvas ? { initialCanvas } : {}),
       ...(taskSession ? { taskSession } : {}),
       // Botão "Editar" do Estúdio: abre direto o desenho pedido (1x no mount).
@@ -351,20 +542,43 @@ export function PintaClient({
     }
     // ⚠️ `theme` saiu do dep array: virou constante (sem tema escuro nesta plataforma).
   }, [
+    stableAllowTools,
+    stableDrawingSize,
+    guardianInbox,
+    drawingMarks,
+    presentation,
+    presentationControls,
     studioAvailable,
     router,
     handoff,
     initialAssetId,
+    pensaPlanReturn,
+    poseDrawingId,
     missionSession,
     localNamespace,
     initialCanvas,
     gameOwner,
     navigate,
+    recordImageExports,
+    renderVoiceInput,
+    authorNickname,
   ])
 
   // O selo "Guardado na sua conta" fica na barra do Pinta. O menu lateral pertence
   // à alça do shell Kids; `hostChrome.menu` é null para não duplicar o botão.
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome: hostChrome, announcement } = useHostChrome({
+    cloud,
+    syncing,
+    askHelp,
+    askGuidance,
+    frame,
+    hostBack,
+    ...(pensaBoardId
+      ? {
+          resolveBack: () => ({ href: pensaIdeaBoardPath(pensaBoardId), label: 'Voltar ao Pensa' }),
+        }
+      : {}),
+  })
   // O "Preciso de ajuda" do aviso de recuperação da galeria: o canal de recados do aluno, ligado
   // só com a conta do Pinta dele (o aviso só existe com a nuvem da conta).
   const help = useMemo(() => pintaRecoveryHelpFor(account), [account])
@@ -377,62 +591,55 @@ export function PintaClient({
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
       {handoffStatus === 'error' ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">{handoffError}</p>
-            <button
-              type="button"
-              onClick={retryHandoff}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <MissaoNaoAbriu motivo={handoffError} tentarDeNovo={retryHandoff} />
       ) : handoff && !canOpenPensaMission(handoff) ? (
         // A missão é de quem programa (ou de outra artista que já começou): sem o brief e
         // sem concluir, com o caminho de volta ao plano.
-        <PensaMissionBlocked
-          reason={handoff.availability.message}
-          onBackToPlan={() => router.push(`/pensa?plano=${encodeURIComponent(handoff.project.id)}`)}
+        <MissaoDeOutraPessoa
+          motivo={handoff.availability.message}
+          aoVoltar={() => router.push(enderecoDoPlano(handoff.project.id))}
         />
       ) : current?.status === 'error' ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Pinta.</p>
-            <button
-              type="button"
-              onClick={() => setAttempt((value) => value + 1)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <FerramentaNaoAbriu
+          ferramenta="pinta"
+          {...(pensaBoardId
+            ? { titulo: 'Seu desenho não veio', detalhe: 'Seu desenho continua no Pensa.' }
+            : {})}
+          tentarDeNovo={() => setAttempt((value) => value + 1)}
+        />
       ) : // Espera do brief (deep link do Pensa) e espera do pacote viram UMA só:
       // os dois fetches correm em paralelo, e mostrar dois textos diferentes em
       // sequência fazia `/pinta?missao=` ter quatro telas.
       (handoffStatus === 'loading' && !handoff) || mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Pinta…" />
+        <EmbeddedAppLoadingBody label="Carregando o Pinta…" ferramenta="pinta" />
       ) : (
         <>
           {/* A região viva do selo fica no HOST (sempre montada; só offline/erro falam). */}
           <HostChromeAnnouncer text={announcement} />
           {/* O wrapper dá ao `h-full` do Pinta uma altura definida. */}
           <div className="flex min-h-0 flex-1 flex-col">
-            <mod.PintaHostChromeProvider value={pintaChrome}>
-              <mod.PintaApp
-                key={`${loadKey}:${handoff?.mission.id ?? 'free'}`}
-                adapter={adapter}
-                // Só a missão que conclui pela oficina (Arquipélago) pede o controle; sem ela, a
-                // galeria pode abrir o cenário grande pela janela focal.
-                {...(onCompletionControlChange
-                  ? { onCompletionControlChange: registrarControle }
-                  : {})}
-                onWorkspaceChange={setWorkspaceActive}
-                {...(persistence ? { persistence } : {})}
-              />
-            </mod.PintaHostChromeProvider>
+            <ExploradorHostDaFerramenta
+              viewerId={viewerId}
+              enabled={audience === 'kids'}
+              voice={voiceInputEnabled}
+              context="Pinta: o nome do meu desenho"
+            >
+              <ComAjudaAoLado ajuda={ajuda}>
+                <mod.PintaHostChromeProvider value={pintaChrome}>
+                  <mod.PintaApp
+                    key={`${loadKey}:${handoff?.mission.id ?? 'free'}`}
+                    adapter={adapter}
+                    // Só a missão que conclui pela oficina (Arquipélago) pede o controle; sem ela, a
+                    // galeria pode abrir o cenário grande pela janela focal.
+                    {...(onCompletionControlChange
+                      ? { onCompletionControlChange: registrarControle }
+                      : {})}
+                    onWorkspaceChange={onWorkspaceChange}
+                    {...(persistence ? { persistence } : {})}
+                  />
+                </mod.PintaHostChromeProvider>
+              </ComAjudaAoLado>
+            </ExploradorHostDaFerramenta>
           </div>
         </>
       )}

@@ -87,7 +87,8 @@ describe('fim do acesso e perfil que fez 18 anos (20/10/2026)', () => {
       'profile-turned-18': [
         "subject: '{{nome_perfil}} fez 18 anos'",
         'O perfil Kids continua com a sua assinatura, e agora existe também a área adulta.',
-        '{{nome_perfil}} fez 18 anos, e o perfil Kids continua funcionando enquanto a sua assinatura estiver ativa.',
+        '{{nome_perfil}} fez 18 anos e pode continuar no Kids até os 24 anos completos.',
+        'Aos 25, o acesso existente e os trabalhos continuam disponíveis',
         'Agora {{nome_perfil}} também pode ter uma conta própria na área adulta. Ela começa nova, usa o mesmo Estúdio, e os projetos continuam no perfil Kids.',
         'Conhecer a área adulta',
       ],

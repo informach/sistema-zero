@@ -1,54 +1,50 @@
-import { Elysia, t } from 'elysia'
-import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
-import {
-  assertInternalCaller,
-  assertMemberShellConsumer,
-  isPrivilegedActor,
-  resolveAccountId,
-  resolveUserId,
-} from '../auth'
+import { UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { PintaLessonDeliveryInputSchema } from '@sistemazero/core/learning'
+import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import { Elysia } from 'elysia'
+import { z } from 'zod'
+import type { LearningPintaDeliveryExecution } from '../../../application/learning/learning-gallery-execution'
+import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
+import type { LearnerSubjectFactory } from '../learner-subject'
+import { learningExecutionRequest } from '../learning-execution-request'
 
-const Id = t.String({ format: 'uuid' })
-const Params = t.Object({ lessonId: Id, blockId: Id })
-const Input = t.Object(
-  {
-    requestId: Id,
-    revision: t.String({ minLength: 1, maxLength: 32 }),
-    sourceRevision: t.Integer({ minimum: 1, maximum: Number.MAX_SAFE_INTEGER }),
-    message: t.Optional(t.String({ maxLength: 1000 })),
-    messageSpoken: t.Optional(t.Boolean()),
-  },
-  { additionalProperties: false },
-)
-
+const Params = z.strictObject({ lessonId: IdentityUuidSchema, blockId: IdentityUuidSchema })
 export function pintaLessonDeliveryRoutes(deps: {
-  pintaDelivery: PintaLessonDeliveryService
+  pintaDelivery: LearningPintaDeliveryExecution
+  learnerSubject: LearnerSubjectFactory
   internalToken?: string
 }) {
   return new Elysia({ name: 'pinta-lesson-delivery' })
-    .onTransform(({ headers }) =>
-      assertInternalCaller(headers['x-internal-token'], deps.internalToken),
-    )
+    .onRequest(({ set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+    })
+    .onTransform(({ headers }) => {
+      if (!deps.internalToken?.trim())
+        throw new UnauthorizedError('Origem interna não configurada.')
+      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+    })
     .post(
       '/lessons/:lessonId/blocks/:blockId/pinta-document-prepare',
       ({ headers, params, body, request }) =>
         deps.pintaDelivery.prepare(
-          {
-            userId: resolveUserId(headers),
-            accountId: resolveAccountId(headers),
-            privileged: isPrivilegedActor(headers),
-          },
+          learningExecutionRequest(headers, deps.learnerSubject),
           params.lessonId,
           params.blockId,
           body,
           { signal: request.signal },
         ),
-      { params: Params, body: Input },
+      { params: Params, body: PintaLessonDeliveryInputSchema },
     )
     .post(
       '/internal/lessons/:lessonId/blocks/:blockId/pinta-document-commit',
       ({ headers, params, body, request }) => {
         assertMemberShellConsumer(headers['x-consumer-id'])
+        if (
+          headers.authorization !== undefined ||
+          Object.keys(headers).some((key) => key.startsWith('x-auth-'))
+        )
+          throw new UnauthorizedError('Use somente a origem privada da entrega.')
         return deps.pintaDelivery.commit(
           body.actor,
           params.lessonId,
@@ -60,13 +56,13 @@ export function pintaLessonDeliveryRoutes(deps: {
       },
       {
         params: Params,
-        body: t.Object({
-          actor: t.Object({ userId: Id, accountId: Id, privileged: t.Boolean() }),
-          input: Input,
-          copyGeneration: Id,
-          source: t.Object({
-            storageKey: t.String({ minLength: 1, maxLength: 512 }),
-            url: t.String({ minLength: 1, maxLength: 8192 }),
+        body: z.strictObject({
+          actor: LearningDeliveryActorSchema,
+          input: PintaLessonDeliveryInputSchema,
+          copyGeneration: IdentityUuidSchema,
+          source: z.strictObject({
+            storageKey: z.string().min(1).max(512),
+            url: z.string().min(1).max(8192),
           }),
         }),
       },

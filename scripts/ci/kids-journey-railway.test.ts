@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { stagingJourney } from '../release/kids-journey-bootstrap.mjs'
-import { kidsJourneyTargets } from '../release/kids-journey-targets.mjs'
+import { kidsJourneyTargets, stagingJourney } from '../release/kids-journey-targets.mjs'
 import {
   createRailwayPorts,
   describeKidsJourneyRolloutFailure,
@@ -19,6 +18,7 @@ const adoption = { id: newId, commitSha: sha, imageDigest, previousIds: [oldId] 
 
 function transport(
   options: {
+    waitForStagingSwap?: boolean
     relayOnly?: boolean
     unversioned?: boolean
     target?: 'staging' | 'production'
@@ -57,6 +57,7 @@ function transport(
     },
     '/isolated/identity',
     {
+      waitForStagingSwap: options.waitForStagingSwap,
       ...(options.target ? { target: options.target } : {}),
       ...(options.adoption ? { adoptDeployments: { members: options.adoption } } : {}),
       exec(command: string, args: string[]) {
@@ -168,6 +169,39 @@ function transport(
 }
 
 describe('actual Railway boundary without remote I/O', () => {
+  const overlapping = (status = 'SUCCESS') =>
+    Response.json({
+      data: {
+        serviceInstance: {
+          activeDeployments: [
+            { id: oldId, status: 'SUCCESS', meta: { commitHash: oldSha } },
+            { id: newId, status, meta: { commitHash: sha } },
+          ],
+        },
+      },
+    })
+
+  test('o diagnóstico espera a troca no staging e só verifica a versão única', async () => {
+    const f = transport({
+      waitForStagingSwap: true,
+      reply: (_, call) => (call === 1 ? overlapping('BUILDING') : undefined),
+    })
+    await f.ports.preflight(60_000)
+    expect(f.elapsed()).toBe(10_000)
+    expect(f.commands.filter((call) => call[1] === 'ssh')).toHaveLength(2)
+    expect(f.queries.some((query) => query.startsWith('mutation'))).toBe(false)
+  })
+
+  test('duas versões persistentes bloqueiam a prova, sem escolher uma delas', async () => {
+    const f = transport({ waitForStagingSwap: true, reply: () => overlapping() })
+    await expect(f.ports.preflight(600_000)).rejects.toThrow('versionado')
+    expect(f.elapsed()).toBe(300_000)
+    expect(f.commands.some((call) => call[1] === 'ssh')).toBe(false)
+    const normal = transport({ reply: () => overlapping() })
+    await expect(normal.ports.preflight(60_000)).rejects.toThrow('versionado')
+    expect(normal.elapsed()).toBe(0)
+  })
+
   test('a silent SSH process timeout retries only the readonly identity probe', async () => {
     const f = transport({ probeFailures: 1, probeErrorCode: 'ETIMEDOUT' })
     await f.ports.preflight(60_000)
@@ -205,7 +239,7 @@ describe('actual Railway boundary without remote I/O', () => {
     expect(f.commands.filter((call) => call[1] === 'ssh')).toHaveLength(2)
     expect(f.queries.filter((query) => query.includes('deployment(id:'))).toHaveLength(2)
     expect(f.queries.some((query) => query.startsWith('mutation'))).toBe(false)
-    await expect(f.ports.remote('verify', 'active')).rejects.toThrow('versionado')
+    await expect(f.ports.verifyActive()).rejects.toThrow('versionado')
     expect(await f.ports.deploy('members')).toBe(newId)
   })
 
@@ -924,7 +958,7 @@ describe('actual Railway boundary without remote I/O', () => {
     }
     expect(() => validateBackendRolloutPlan(plan)).not.toThrow()
     expect(() => validateBackendRolloutPlan({ ...plan, environmentId: 'production' })).toThrow()
-    for (const service of ['auth', 'members', 'admin', 'community', 'community-kids'])
+    for (const service of ['auth', 'members', 'admin', 'community', 'community-kids', 'escola'])
       for (const field of ['build', 'deploy', 'source'])
         expect(() =>
           validateBackendRolloutPlan({

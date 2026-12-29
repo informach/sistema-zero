@@ -1,0 +1,2 @@
+ALTER TABLE "multiplayer"."admission_requests" ADD COLUMN "display_label" text;--> statement-breakpoint
+ALTER TABLE "multiplayer"."admission_requests" ADD CONSTRAINT "admission_label_length" CHECK (("multiplayer"."admission_requests"."display_label" is null or char_length("multiplayer"."admission_requests"."display_label") between 1 and 60) is true);

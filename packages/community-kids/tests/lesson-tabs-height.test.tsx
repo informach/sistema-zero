@@ -1,24 +1,21 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
 import { render } from '@testing-library/react'
 import { useRef } from 'react'
 import { readStylesheet } from '../../ui/scripts/read-stylesheet.mjs'
+import { fingirNavegacao } from './support/rota'
 
-// A barra de abas lê a rota (`usePathname`): fora do roteador do Next ela vem `null`. A mesma receita
-// dos outros mocks de `next/navigation` do pacote (o módulo real espalhado, só a rota trocada).
-const nav = await import('next/navigation')
-mock.module('next/navigation', () => ({ ...nav, usePathname: () => '/cursos/x/aulas/y' }))
-const { ParentShell } = await import('../src/app/pais/_components/parent-shell')
-const { MobileTabbar } = await import('../src/components/kids/mobile-nav')
+// A barra de abas lê a rota (`usePathname`): fora do roteador do Next ela vem `null`.
+await fingirNavegacao({ usePathname: () => '/cursos/x/aulas/y' })
+const { BarraDoCelular } = await import('../src/components/kids/moldura/menu-do-celular')
 
 /**
  * O rodapé fixo da aula (`.sz-lesson-nav-immersive`) fica com o `bottom` na altura da barra de abas
- * do celular (`--sz-lesson-tabs-height`). Relato de 25/11/2026: no celular ele FLUTUAVA. A aula dos
- * cursos para pais não tem barra de abas e não dizia isso, então o tema usava a reserva de 3.5rem e
- * o rodapé ficava 56px acima do pé da tela, com a aula passando por baixo; e a barra do Kids mede
- * ~65px, não 56, então lá o rodapé entrava 9px por baixo dela.
+ * do celular (`--sz-lesson-tabs-height`). Relato de 25/11/2026: no celular ele FLUTUAVA. A barra
+ * do Kids mede ~65px, não 56, então o rodapé entrava 9px por baixo dela. (A aula dos cursos para
+ * pais, sem barra de abas, saiu com a área dos pais para o Família.)
  */
 
 const PROP = '--sz-lesson-tabs-height'
@@ -114,46 +111,11 @@ describe('a barra de abas do Kids', () => {
       } as DOMRect
     }
     try {
-      render(<MobileTabbar />)
+      render(<BarraDoCelular />)
       expect(document.documentElement.style.getPropertyValue(PROP)).toBe('66px')
     } finally {
       HTMLElement.prototype.getBoundingClientRect = original
     }
-  })
-})
-
-describe('a aula dos cursos para pais', () => {
-  test('sem barra de abas, declara 0px e o rodapé vai ao pé da tela', () => {
-    globalThis.fetch = Object.assign(
-      mock(async () => Response.json({}, { status: 503 })),
-      { preconnect: () => {} },
-    ) as typeof fetch
-    const { container } = render(
-      <ParentShell active="cursos" variant="lesson">
-        <p>aula</p>
-      </ParentShell>,
-    )
-    const main = container.querySelector('main.kids-aula') as HTMLElement | null
-    expect(main === null).toBe(false)
-    expect(main?.style.getPropertyValue(PROP)).toBe('0px')
-    expect(container.querySelector('nav[aria-label="Seções da área dos pais"]') === null).toBe(true)
-  })
-
-  test('nas outras páginas dos pais a barra de baixo continua e nada é declarado', () => {
-    globalThis.fetch = Object.assign(
-      mock(async () => Response.json({}, { status: 503 })),
-      { preconnect: () => {} },
-    ) as typeof fetch
-    const { container } = render(
-      <ParentShell active="inicio">
-        <p>início</p>
-      </ParentShell>,
-    )
-    const main = container.querySelector('main') as HTMLElement | null
-    expect(main?.style.getPropertyValue(PROP)).toBe('')
-    expect(container.querySelector('nav[aria-label="Seções da área dos pais"]') === null).toBe(
-      false,
-    )
   })
 })
 
@@ -175,7 +137,7 @@ describe('o tema da aula lê a barra pela medida, nunca por um número cravado',
 
   test('a comunidade adulta usa a saída gerada do mesmo tema', () => {
     const adulto = readFileSync(
-      resolve(import.meta.dir, '../../community/src/app/globals.generated.css'),
+      resolve(import.meta.dir, '../../familia/src/app/globals.generated.css'),
       'utf8',
     ).replace(/\s+/g, ' ')
     expect(adulto).toContain(

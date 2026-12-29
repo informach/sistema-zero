@@ -1,19 +1,12 @@
-import { safeStudyDestination } from '@sistemazero/member-shell/lib/study-access'
-import { StudentEntry } from '@/components/kids/student-entry'
-import { shell } from '@/server/shell'
+import { type ConsultaDeEntrada, EntradaDoCriador } from '../entrada-do-criador'
 
 export const dynamic = 'force-dynamic'
+
+/** Também permite trocar de perfil quando já há um aluno com sessão neste aparelho. */
 export default async function StudentLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>
+  searchParams: Promise<ConsultaDeEntrada>
 }) {
-  const device = await shell.study.recognize()
-  return (
-    <StudentEntry
-      profiles={device.body.profiles}
-      unavailable={device.status !== 200}
-      destination={safeStudyDestination((await searchParams).next ?? null)}
-    />
-  )
+  return <EntradaDoCriador query={await searchParams} />
 }

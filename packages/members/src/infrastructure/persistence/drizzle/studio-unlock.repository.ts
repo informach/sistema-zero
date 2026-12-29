@@ -1,20 +1,126 @@
 import { randomUUID } from 'node:crypto'
-import { and, eq, sql } from 'drizzle-orm'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { and, eq, isNotNull, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
+import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import type { LearningOwner } from '../../../domain/ports/learning-repository.port'
 import type {
+  StudioBandGrant,
+  StudioBandGrantRepository,
   StudioBlockGrant,
   StudioUnlockRepository,
 } from '../../../domain/ports/studio-unlock-repository.port'
+import { qualifyCreationSubjectGeneration } from './creation-subject-generation'
 import type { Database } from './db'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { lockLearningOwner } from './learning-owner-lock'
-import { studioBlockGrants } from './schema'
+import { withLearningStorageWrite } from './learning-storage-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import { canonicalLearnerProfiles, studioBlockGrants } from './schema'
 
-export class DrizzleStudioUnlockRepository implements StudioUnlockRepository {
-  constructor(private readonly db: Pick<Database, 'select' | 'insert' | 'transaction'>) {}
+export class DrizzleStudioUnlockRepository
+  implements StudioUnlockRepository, StudioBandGrantRepository
+{
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  async listBandGrants(userId: string, audience: CourseAudience): Promise<StudioBandGrant[]> {
+    const rows = await this.db
+      .select({
+        band: studioBlockGrants.sourceBand,
+        version: studioBlockGrants.sourceVersion,
+        blocks: studioBlockGrants.blocks,
+      })
+      .from(studioBlockGrants)
+      .where(
+        and(
+          eq(studioBlockGrants.userId, userId),
+          eq(studioBlockGrants.audience, audience),
+          isNotNull(studioBlockGrants.sourceBand),
+        ),
+      )
+    return rows.flatMap((row) =>
+      row.band ? [{ band: row.band, version: row.version, blocks: row.blocks }] : [],
+    )
+  }
+
+  async freezeBandGrants(
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
+    audience: CourseAudience,
+    grants: readonly StudioBandGrant[],
+    context?: LearningCreationContext,
+  ): Promise<void> {
+    const captured = structuredClone({ owner, audience, grants })
+    if (!captured.grants.length) return
+    const save = async (tx: Pick<Database, 'insert'>) => {
+      await tx
+        .insert(studioBlockGrants)
+        .values(
+          captured.grants.map((grant) => ({
+            id: randomUUID(),
+            userId: captured.owner.userId,
+            audience: captured.audience,
+            courseId: null,
+            sourceBand: grant.band,
+            sourceVersion: grant.version,
+            blocks: grant.blocks,
+            grantedAt: new Date(),
+          })),
+        )
+        .onConflictDoUpdate({
+          target: [
+            studioBlockGrants.userId,
+            studioBlockGrants.audience,
+            studioBlockGrants.sourceBand,
+            studioBlockGrants.sourceVersion,
+          ],
+          set: {
+            blocks: sql<
+              string[]
+            >`(select coalesce(jsonb_agg(distinct value), '[]'::jsonb) from jsonb_array_elements_text(${studioBlockGrants.blocks} || excluded.blocks) as items(value))`,
+          },
+        })
+    }
+    if (captured.audience === 'adult') {
+      if (
+        context?.identity.kind !== 'adult_account' ||
+        context.identity.accountId !== captured.owner.userId ||
+        captured.owner.accountId !== captured.owner.userId
+      )
+        throw new ForbiddenError('Use a conta atual para receber os blocos.')
+      // A âncora e a primeira concessão nascem juntas. Histórico sem origem continua recusado.
+      return withPrivateLearningStorage(() =>
+        withLearningStorageWrite(
+          this.db,
+          context.storage,
+          this.clock,
+          async (tx, _identity, _at, budget) => {
+            await qualifyCreationSubjectGeneration(tx, context, true, budget, 'curriculum')
+            await budget()
+            await save(tx)
+            context.assertCurrent()
+          },
+        ),
+      )
+    }
+    await this.db.transaction(async (tx) => {
+      await lockLearningOwner(tx, { ...captured.owner, subjectKind: 'learner_profile' })
+      if (await hasLearnerProfileErasureFence(tx, captured.owner.userId))
+        throw new ForbiddenError('Este perfil foi excluído.')
+      const [canonical] = await tx
+        .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, captured.owner.userId))
+        .limit(1)
+      if (canonical?.deletedAt) throw new ForbiddenError('Este perfil foi excluído.')
+      await save(tx)
+    })
+  }
 
   async freezeGrants(
-    owner: LearningOwner,
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
     audience: CourseAudience,
     grants: readonly StudioBlockGrant[],
   ): Promise<void> {
@@ -36,11 +142,23 @@ export class DrizzleStudioUnlockRepository implements StudioUnlockRepository {
     const rows = await this.db
       .select({ courseId: studioBlockGrants.courseId, blocks: studioBlockGrants.blocks })
       .from(studioBlockGrants)
-      .where(and(eq(studioBlockGrants.userId, userId), eq(studioBlockGrants.audience, audience)))
-    return rows.map((row) => ({
-      courseId: row.courseId,
-      blocks: Array.isArray(row.blocks) ? row.blocks : [],
-    }))
+      .where(
+        and(
+          eq(studioBlockGrants.userId, userId),
+          eq(studioBlockGrants.audience, audience),
+          isNotNull(studioBlockGrants.courseId),
+        ),
+      )
+    return rows.flatMap((row) =>
+      row.courseId
+        ? [
+            {
+              courseId: row.courseId,
+              blocks: Array.isArray(row.blocks) ? row.blocks : [],
+            },
+          ]
+        : [],
+    )
   }
 
   async saveGrants(

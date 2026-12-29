@@ -1,0 +1,1215 @@
+[
+  {
+    "id": "padroes-1",
+    "version": 1,
+    "title": "Descobrir e verificar uma regra",
+    "skillId": "padroes",
+    "objective": "Explicite a regra e teste se ela explica todos os passos dados.",
+    "introduction": "Uma lista curta pode admitir mais de uma regra. Aqui a regra é informada ou delimitada; use-a para prever e depois confira a previsão com os termos anteriores.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "padroes-1-1",
+        "skillId": "padroes",
+        "familyId": "padroes:linear",
+        "prompt": "Uma sequência começa em 4 e aumenta sempre 3. Qual é o quinto termo?",
+        "explanation": "Os termos são 4, 7, 10, 13, 16. Do primeiro ao quinto são quatro aumentos.",
+        "hints": [
+          "Lembre a ideia: Uma lista curta pode admitir mais de uma regra. Aqui a regra é informada ou delimitada; use-a para prever e depois confira a previsão com os termos anteriores.",
+          "Aplicando a esta questão: Conte aumentos, não apenas posições.",
+          "Resolução guiada: Os termos são 4, 7, 10, 13, 16. Do primeiro ao quinto são quatro aumentos."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["16", "19", "15"],
+        "answer": "16",
+        "misconceptions": {
+          "15": "Multiplicar cinco por três ignora o valor inicial da sequência. Os termos são 4, 7, 10, 13, 16. Do primeiro ao quinto são quatro aumentos.",
+          "19": "Dezenove é o sexto termo; do primeiro ao quinto há só quatro aumentos. Os termos são 4, 7, 10, 13, 16. Do primeiro ao quinto são quatro aumentos."
+        }
+      },
+      {
+        "id": "padroes-1-2",
+        "skillId": "padroes",
+        "familyId": "padroes:funcao",
+        "prompt": "Uma máquina dobra o número recebido. Que número produz ao receber 13?",
+        "explanation": "Dobrar significa multiplicar por 2: 13 × 2 = 26.",
+        "hints": [
+          "Lembre a ideia: Uma lista curta pode admitir mais de uma regra. Aqui a regra é informada ou delimitada; use-a para prever e depois confira a previsão com os termos anteriores.",
+          "Aplicando a esta questão: Duas cópias da mesma quantidade.",
+          "Resolução guiada: Dobrar significa multiplicar por 2: 13 × 2 = 26."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["26", "15", "169"],
+        "answer": "26",
+        "misconceptions": {
+          "15": "Somar dois não é o mesmo que dobrar. Dobrar significa multiplicar por 2: 13 × 2 = 26.",
+          "169": "Multiplicar treze por ele mesmo calcula o quadrado, não o dobro. Dobrar significa multiplicar por 2: 13 × 2 = 26."
+        }
+      },
+      {
+        "id": "padroes-1-3",
+        "skillId": "padroes",
+        "familyId": "padroes:ciclo",
+        "prompt": "A sequência repete azul, verde, amarelo. Qual cor ocupa a posição 8, começando em 1?",
+        "explanation": "Os ciclos têm tamanho 3. A posição 8 é a segunda do terceiro ciclo, portanto verde.",
+        "hints": [
+          "Lembre a ideia: Uma lista curta pode admitir mais de uma regra. Aqui a regra é informada ou delimitada; use-a para prever e depois confira a previsão com os termos anteriores.",
+          "Aplicando a esta questão: Separe as oito posições em ciclos de três.",
+          "Resolução guiada: Os ciclos têm tamanho 3. A posição 8 é a segunda do terceiro ciclo, portanto verde."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Verde", "Amarelo", "Azul"],
+        "answer": "Verde",
+        "misconceptions": {
+          "Azul": "Azul ocupa a primeira posição de cada ciclo; oito deixa resto dois. Os ciclos têm tamanho 3. A posição 8 é a segunda do terceiro ciclo, portanto verde.",
+          "Amarelo": "Amarelo ocupa posições múltiplas de três. Os ciclos têm tamanho 3. A posição 8 é a segunda do terceiro ciclo, portanto verde."
+        }
+      },
+      {
+        "id": "padroes-1-4",
+        "skillId": "padroes",
+        "familyId": "padroes:crescimento",
+        "prompt": "Com palitos, uma fila de quadrados compartilha lados: 1 quadrado usa 4; cada novo acrescenta 3. Quantos palitos usam 5 quadrados?",
+        "explanation": "O primeiro usa 4 e os quatro seguintes acrescentam 12: 4 + 4 × 3 = 16.",
+        "hints": [
+          "Lembre a ideia: Uma lista curta pode admitir mais de uma regra. Aqui a regra é informada ou delimitada; use-a para prever e depois confira a previsão com os termos anteriores.",
+          "Aplicando a esta questão: O primeiro quadrado tem uma regra inicial diferente.",
+          "Resolução guiada: O primeiro usa 4 e os quatro seguintes acrescentam 12: 4 + 4 × 3 = 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "15", "16"],
+        "answer": "16",
+        "misconceptions": {
+          "15": "Quinze usa três palitos desde o primeiro, que precisa de quatro. O primeiro usa 4 e os quatro seguintes acrescentam 12: 4 + 4 × 3 = 16.",
+          "20": "Vinte trata os cinco quadrados como separados, sem lados compartilhados. O primeiro usa 4 e os quatro seguintes acrescentam 12: 4 + 4 × 3 = 16."
+        }
+      },
+      {
+        "id": "padroes-1-5",
+        "skillId": "padroes",
+        "familyId": "padroes:multiplicativo",
+        "prompt": "Uma sequência começa em 2 e dobra a cada passo. Qual é o quarto termo?",
+        "explanation": "Os termos são 2, 4, 8, 16. São três duplicações após o primeiro termo.",
+        "hints": [
+          "Lembre a ideia: Uma lista curta pode admitir mais de uma regra. Aqui a regra é informada ou delimitada; use-a para prever e depois confira a previsão com os termos anteriores.",
+          "Aplicando a esta questão: Escreva cada termo para acompanhar a posição.",
+          "Resolução guiada: Os termos são 2, 4, 8, 16. São três duplicações após o primeiro termo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["16", "8", "32"],
+        "answer": "16",
+        "misconceptions": {
+          "8": "Oito é o terceiro termo; ainda falta uma duplicação. Os termos são 2, 4, 8, 16. São três duplicações após o primeiro termo.",
+          "32": "Trinta e dois é o quinto termo; houve uma duplicação a mais. Os termos são 2, 4, 8, 16. São três duplicações após o primeiro termo."
+        }
+      },
+      {
+        "id": "padroes-1-6",
+        "skillId": "padroes",
+        "familyId": "padroes:inversa",
+        "prompt": "Uma máquina soma 5 ao número recebido. Sua saída foi 17. Qual era a entrada?",
+        "explanation": "Desfazemos a soma subtraindo: 17 − 5 = 12.",
+        "hints": [
+          "Lembre a ideia: Uma lista curta pode admitir mais de uma regra. Aqui a regra é informada ou delimitada; use-a para prever e depois confira a previsão com os termos anteriores.",
+          "Aplicando a esta questão: Qual operação desfaz somar cinco?",
+          "Resolução guiada: Desfazemos a soma subtraindo: 17 − 5 = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["22", "85", "12"],
+        "answer": "12",
+        "misconceptions": {
+          "22": "Somar cinco de novo não desfaz a operação da máquina. Desfazemos a soma subtraindo: 17 − 5 = 12.",
+          "85": "Multiplicar por cinco não desfaz uma soma de cinco. Desfazemos a soma subtraindo: 17 − 5 = 12."
+        }
+      }
+    ]
+  },
+  {
+    "id": "padroes-2",
+    "version": 1,
+    "title": "Do desenho à generalização",
+    "skillId": "padroes",
+    "objective": "Relacione a posição com a quantidade e confira casos pequenos.",
+    "introduction": "Uma regra geral precisa respeitar o início e o crescimento. Testar posições pequenas ajuda a detectar um deslocamento de uma unidade antes de usar números grandes.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["padroes-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "padroes-2-1",
+        "skillId": "padroes",
+        "familyId": "padroes:expressao",
+        "prompt": "A quantidade na posição n é 2n + 1. Qual é a quantidade na posição 10?",
+        "explanation": "Substituindo n por 10: 2 × 10 + 1 = 21.",
+        "hints": [
+          "Lembre a ideia: Uma regra geral precisa respeitar o início e o crescimento. Testar posições pequenas ajuda a detectar um deslocamento de uma unidade antes de usar números grandes.",
+          "Aplicando a esta questão: A posição entra no lugar da letra n.",
+          "Resolução guiada: Substituindo n por 10: 2 × 10 + 1 = 21."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["21", "23", "20"],
+        "answer": "21",
+        "misconceptions": {
+          "20": "Vinte calcula apenas duas vezes a posição, sem acrescentar um. Substituindo n por 10: 2 × 10 + 1 = 21.",
+          "23": "Vinte e três corresponde à posição onze, não dez. Substituindo n por 10: 2 × 10 + 1 = 21."
+        }
+      },
+      {
+        "id": "padroes-2-2",
+        "skillId": "padroes",
+        "familyId": "padroes:inversa",
+        "prompt": "Uma fila de n quadrados feitos com palitos usa 3n + 1 palitos. Quantos quadrados há numa fila com 31 palitos?",
+        "explanation": "Retire o palito extra: 31 − 1 = 30. Divida por 3: n = 10.",
+        "hints": [
+          "Lembre a ideia: Uma regra geral precisa respeitar o início e o crescimento. Testar posições pequenas ajuda a detectar um deslocamento de uma unidade antes de usar números grandes.",
+          "Aplicando a esta questão: Desfaça primeiro o acréscimo final de um.",
+          "Resolução guiada: Retire o palito extra: 31 − 1 = 30. Divida por 3: n = 10."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9", "11", "10"],
+        "answer": "10",
+        "misconceptions": {
+          "9": "Nove produziria vinte e oito palitos, abaixo da quantidade dada. Retire o palito extra: 31 − 1 = 30. Divida por 3: n = 10.",
+          "11": "Onze produziria trinta e quatro palitos pela regra dada. Retire o palito extra: 31 − 1 = 30. Divida por 3: n = 10."
+        }
+      },
+      {
+        "id": "padroes-2-3",
+        "skillId": "padroes",
+        "familyId": "padroes:ciclo",
+        "prompt": "Uma sequência alterna 7 e 9, começando em 7. Qual é o termo na posição 101?",
+        "explanation": "Posições ímpares têm 7; pares têm 9. Como 101 é ímpar, o termo é 7.",
+        "hints": [
+          "Lembre a ideia: Uma regra geral precisa respeitar o início e o crescimento. Testar posições pequenas ajuda a detectar um deslocamento de uma unidade antes de usar números grandes.",
+          "Aplicando a esta questão: A paridade da posição decide o termo.",
+          "Resolução guiada: Posições ímpares têm 7; pares têm 9. Como 101 é ímpar, o termo é 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7", "9", "101"],
+        "answer": "7",
+        "misconceptions": {
+          "9": "Nove aparece nas posições pares; cento e um é ímpar. Posições ímpares têm 7; pares têm 9. Como 101 é ímpar, o termo é 7.",
+          "101": "Cento e um é a posição, não o valor do termo. Posições ímpares têm 7; pares têm 9. Como 101 é ímpar, o termo é 7."
+        }
+      },
+      {
+        "id": "padroes-2-4",
+        "skillId": "padroes",
+        "familyId": "padroes:linear",
+        "prompt": "A primeira figura tem 3 pontos. Cada figura seguinte acrescenta 4. Quantos pontos tem a figura 20?",
+        "explanation": "Há 19 acréscimos depois da primeira: 3 + 19 × 4 = 79.",
+        "hints": [
+          "Lembre a ideia: Uma regra geral precisa respeitar o início e o crescimento. Testar posições pequenas ajuda a detectar um deslocamento de uma unidade antes de usar números grandes.",
+          "Aplicando a esta questão: Da figura 1 até a 20 há dezenove mudanças.",
+          "Resolução guiada: Há 19 acréscimos depois da primeira: 3 + 19 × 4 = 79."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["79", "83", "80"],
+        "answer": "79",
+        "misconceptions": {
+          "80": "Oitenta multiplica a posição por quatro e ignora o início em três. Há 19 acréscimos depois da primeira: 3 + 19 × 4 = 79.",
+          "83": "Oitenta e três conta vinte aumentos após a figura inicial, um a mais. Há 19 acréscimos depois da primeira: 3 + 19 × 4 = 79."
+        }
+      },
+      {
+        "id": "padroes-2-5",
+        "skillId": "padroes",
+        "familyId": "padroes:pareamento",
+        "prompt": "A soma de 1 até n pode ser escrita n(n+1)/2. Qual é a soma de 1 até 10?",
+        "explanation": "10 × 11 ÷ 2 = 55. Também podemos formar cinco pares de soma 11.",
+        "hints": [
+          "Lembre a ideia: Uma regra geral precisa respeitar o início e o crescimento. Testar posições pequenas ajuda a detectar um deslocamento de uma unidade antes de usar números grandes.",
+          "Aplicando a esta questão: Junte o menor e o maior número.",
+          "Resolução guiada: 10 × 11 ÷ 2 = 55. Também podemos formar cinco pares de soma 11."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["55", "110", "50"],
+        "answer": "55",
+        "misconceptions": {
+          "50": "Cinquenta supõe que cada par soma dez, mas os extremos somam onze. 10 × 11 ÷ 2 = 55. Também podemos formar cinco pares de soma 11.",
+          "110": "Cento e dez conta cada par duas vezes; a fórmula divide por dois. 10 × 11 ÷ 2 = 55. Também podemos formar cinco pares de soma 11."
+        }
+      },
+      {
+        "id": "padroes-2-6",
+        "skillId": "padroes",
+        "familyId": "padroes:diferencas",
+        "prompt": "Uma regra manda elevar a posição ao quadrado. Quanto o termo aumenta da posição 4 para a 5?",
+        "explanation": "Os termos são 16 e 25. O aumento é 25 − 16 = 9.",
+        "hints": [
+          "Lembre a ideia: Uma regra geral precisa respeitar o início e o crescimento. Testar posições pequenas ajuda a detectar um deslocamento de uma unidade antes de usar números grandes.",
+          "Aplicando a esta questão: Compare os valores dos termos, não apenas as posições.",
+          "Resolução guiada: Os termos são 16 e 25. O aumento é 25 − 16 = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9", "1", "5"],
+        "answer": "9",
+        "misconceptions": {
+          "1": "Um é o aumento da posição, não o aumento dos quadrados. Os termos são 16 e 25. O aumento é 25 − 16 = 9.",
+          "5": "Cinco é a posição final, não a diferença entre os termos. Os termos são 16 e 25. O aumento é 25 − 16 = 9."
+        }
+      }
+    ]
+  },
+  {
+    "id": "padroes-3",
+    "version": 1,
+    "title": "Da repetição à regra",
+    "skillId": "padroes",
+    "objective": "Descrever uma regularidade com palavras e exemplos.",
+    "introduction": "Um padrão útil informa o que muda, quanto muda e como prever o passo seguinte.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["padroes-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "padroes-3-1",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:sequencia-aritmetica",
+        "prompt": "A sequência começa em 4 e aumenta 3: 4, 7, 10, ... Qual é o sexto termo?",
+        "explanation": "Do primeiro ao sexto termo há cinco aumentos iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: sequencia aritmetica.",
+          "Confira cada etapa: Do primeiro ao sexto termo há cinco aumentos iguais."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["22", "19", "18"],
+        "answer": "19",
+        "misconceptions": {
+          "18": "Essa alternativa troca a relação pedida por outra. Do primeiro ao sexto termo há cinco aumentos iguais.",
+          "22": "Essa alternativa usa apenas parte dos dados. Do primeiro ao sexto termo há cinco aumentos iguais."
+        }
+      },
+      {
+        "id": "padroes-3-2",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:regra-por-posicao",
+        "prompt": "Qual expressão dá o termo da posição n na sequência 2, 5, 8, 11?",
+        "explanation": "A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: regra por posicao.",
+          "Confira cada etapa: A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3n + 2", "3n − 1", "2n + 1"],
+        "answer": "3n − 1",
+        "misconceptions": {
+          "3n + 2": "Essa alternativa usa apenas parte dos dados. A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência.",
+          "2n + 1": "Essa alternativa troca a relação pedida por outra. A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência."
+        }
+      },
+      {
+        "id": "padroes-3-3",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:padrao-figurativo",
+        "prompt": "Uma figura da posição n usa 2n + 1 peças. Quantas peças há na posição 6?",
+        "explanation": "Substituímos n pela posição pedida e respeitamos a ordem das operações.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: padrao figurativo.",
+          "Confira cada etapa: Substituímos n pela posição pedida e respeitamos a ordem das operações."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "15", "13"],
+        "answer": "13",
+        "misconceptions": {
+          "12": "Essa alternativa usa apenas parte dos dados. Substituímos n pela posição pedida e respeitamos a ordem das operações.",
+          "15": "Essa alternativa troca a relação pedida por outra. Substituímos n pela posição pedida e respeitamos a ordem das operações."
+        }
+      },
+      {
+        "id": "padroes-3-4",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:ciclo",
+        "prompt": "As cores repetem na ordem azul, verde, amarelo. Qual cor ocupa a posição 20?",
+        "explanation": "Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ciclo.",
+          "Confira cada etapa: Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["amarelo", "azul", "verde"],
+        "answer": "verde",
+        "misconceptions": {
+          "azul": "Essa alternativa usa apenas parte dos dados. Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição.",
+          "amarelo": "Essa alternativa troca a relação pedida por outra. Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição."
+        }
+      },
+      {
+        "id": "padroes-3-5",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:diferencas",
+        "prompt": "Observe 3, 6, 11, 18, 27. Qual é o próximo termo?",
+        "explanation": "As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: diferencas.",
+          "Confira cada etapa: As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["39", "38", "36"],
+        "answer": "38",
+        "misconceptions": {
+          "36": "Essa alternativa usa apenas parte dos dados. As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar.",
+          "39": "Essa alternativa troca a relação pedida por outra. As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar."
+        }
+      },
+      {
+        "id": "padroes-3-6",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:recorrencia",
+        "prompt": "Uma sequência começa com 1 e cada termo seguinte é o dobro do anterior mais 1. Qual é o quarto termo?",
+        "explanation": "Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: recorrencia.",
+          "Confira cada etapa: Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["15", "17", "12"],
+        "answer": "15",
+        "misconceptions": {
+          "12": "Essa alternativa usa apenas parte dos dados. Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo.",
+          "17": "Essa alternativa troca a relação pedida por outra. Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo."
+        }
+      },
+      {
+        "id": "padroes-3-7",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:soma-aritmetica",
+        "prompt": "Calcule a soma 2 + 5 + 8 + 11 + 14.",
+        "explanation": "Podemos parear termos das extremidades, que produzem a mesma soma.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: soma aritmetica.",
+          "Confira cada etapa: Podemos parear termos das extremidades, que produzem a mesma soma."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 40,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 26,
+            "feedback": "Parece que o último termo ficou fora da soma. Confira a lista até o fim."
+          }
+        ]
+      },
+      {
+        "id": "padroes-3-8",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:posicao-de-termo",
+        "prompt": "Na sequência que começa em 5 e aumenta 4, em qual posição aparece 41?",
+        "explanation": "Subtraímos o primeiro termo, dividimos pelo passo e somamos uma posição inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: posicao de termo.",
+          "Confira cada etapa: Subtraímos o primeiro termo, dividimos pelo passo e somamos uma posição inicial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Você contou quantos passos foram dados. A posição inclui também o primeiro termo da sequência."
+          }
+        ]
+      },
+      {
+        "id": "padroes-3-9",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:metodo-organizado",
+        "prompt": "Organize a investigação de uma sequência.",
+        "explanation": "Uma regra só é uma boa generalização depois de ser conferida em mais de uma posição.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Registrar termos e posições → Comparar diferenças ou transformações → Propor uma regra → Testar a regra em termos conhecidos e em um novo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Comparar diferenças ou transformações"
+          },
+          {
+            "id": "solve",
+            "label": "Propor uma regra"
+          },
+          {
+            "id": "verify",
+            "label": "Testar a regra em termos conhecidos e em um novo"
+          },
+          {
+            "id": "understand",
+            "label": "Registrar termos e posições"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "padroes-3-10",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:argumentacao-1",
+        "prompt": "Explique por que observar poucos termos não prova qualquer regra imaginada.",
+        "explanation": "Uma boa justificativa liga a ideia “Um padrão útil informa o que muda, quanto muda e como prever o passo seguinte.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente termos, posições e uma regra verificável.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Os termos 2, 4, 8 podem sugerir dobrar, mas também cabem em outras regras construídas para esses três pontos. Só novos termos ou uma descrição do processo distinguem as regras. Portanto, poucos exemplos apoiam uma hipótese, mas não provam sozinhos uma regra única."
+      }
+    ]
+  },
+  {
+    "id": "padroes-4",
+    "version": 1,
+    "title": "Posição e termo",
+    "skillId": "padroes",
+    "objective": "Relacionar a posição ao termo sem listar toda a sequência.",
+    "introduction": "A posição começa em um; confira a fórmula no primeiro e em outro termo conhecido.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["padroes-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "padroes-4-1",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:sequencia-aritmetica",
+        "prompt": "A sequência começa em 7 e aumenta 5: 7, 12, 17, ... Qual é o sexto termo?",
+        "explanation": "Do primeiro ao sexto termo há cinco aumentos iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: sequencia aritmetica.",
+          "Confira cada etapa: Do primeiro ao sexto termo há cinco aumentos iguais."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["32", "37", "30"],
+        "answer": "32",
+        "misconceptions": {
+          "30": "Essa alternativa troca a relação pedida por outra. Do primeiro ao sexto termo há cinco aumentos iguais.",
+          "37": "Essa alternativa usa apenas parte dos dados. Do primeiro ao sexto termo há cinco aumentos iguais."
+        }
+      },
+      {
+        "id": "padroes-4-2",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:regra-por-posicao",
+        "prompt": "Qual expressão dá o termo da posição n na sequência 4, 8, 12, 16?",
+        "explanation": "A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: regra por posicao.",
+          "Confira cada etapa: A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["n + 4", "4n + 4", "4n"],
+        "answer": "4n",
+        "misconceptions": {
+          "4n + 4": "Essa alternativa usa apenas parte dos dados. A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência.",
+          "n + 4": "Essa alternativa troca a relação pedida por outra. A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência."
+        }
+      },
+      {
+        "id": "padroes-4-3",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:padrao-figurativo",
+        "prompt": "Uma figura da posição n usa 3n + 2 peças. Quantas peças há na posição 8?",
+        "explanation": "Substituímos n pela posição pedida e respeitamos a ordem das operações.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: padrao figurativo.",
+          "Confira cada etapa: Substituímos n pela posição pedida e respeitamos a ordem das operações."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["26", "29", "24"],
+        "answer": "26",
+        "misconceptions": {
+          "24": "Essa alternativa usa apenas parte dos dados. Substituímos n pela posição pedida e respeitamos a ordem das operações.",
+          "29": "Essa alternativa troca a relação pedida por outra. Substituímos n pela posição pedida e respeitamos a ordem das operações."
+        }
+      },
+      {
+        "id": "padroes-4-4",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:ciclo",
+        "prompt": "As cores repetem na ordem roxo, laranja, azul, verde. Qual cor ocupa a posição 27?",
+        "explanation": "Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ciclo.",
+          "Confira cada etapa: Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["azul", "roxo", "verde"],
+        "answer": "azul",
+        "misconceptions": {
+          "roxo": "Essa alternativa usa apenas parte dos dados. Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição.",
+          "verde": "Essa alternativa troca a relação pedida por outra. Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição."
+        }
+      },
+      {
+        "id": "padroes-4-5",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:diferencas",
+        "prompt": "Observe 2, 6, 12, 20, 30. Qual é o próximo termo?",
+        "explanation": "As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: diferencas.",
+          "Confira cada etapa: As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["42", "40", "44"],
+        "answer": "42",
+        "misconceptions": {
+          "40": "Essa alternativa usa apenas parte dos dados. As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar.",
+          "44": "Essa alternativa troca a relação pedida por outra. As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar."
+        }
+      },
+      {
+        "id": "padroes-4-6",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:recorrencia",
+        "prompt": "Uma sequência começa com 2 e cada termo seguinte é o dobro do anterior mais 2. Qual é o quarto termo?",
+        "explanation": "Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: recorrencia.",
+          "Confira cada etapa: Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["30", "24", "32"],
+        "answer": "30",
+        "misconceptions": {
+          "24": "Essa alternativa usa apenas parte dos dados. Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo.",
+          "32": "Essa alternativa troca a relação pedida por outra. Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo."
+        }
+      },
+      {
+        "id": "padroes-4-7",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:soma-aritmetica",
+        "prompt": "Calcule a soma 3 + 7 + 11 + 15 + 19 + 23.",
+        "explanation": "Podemos parear termos das extremidades, que produzem a mesma soma.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: soma aritmetica.",
+          "Confira cada etapa: Podemos parear termos das extremidades, que produzem a mesma soma."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 78,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 55,
+            "feedback": "Parece que o último termo ficou fora da soma. Confira a lista até o fim."
+          }
+        ]
+      },
+      {
+        "id": "padroes-4-8",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:posicao-de-termo",
+        "prompt": "Na sequência que começa em 8 e aumenta 6, em qual posição aparece 62?",
+        "explanation": "Subtraímos o primeiro termo, dividimos pelo passo e somamos uma posição inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: posicao de termo.",
+          "Confira cada etapa: Subtraímos o primeiro termo, dividimos pelo passo e somamos uma posição inicial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Você contou quantos passos foram dados. A posição inclui também o primeiro termo da sequência."
+          }
+        ]
+      },
+      {
+        "id": "padroes-4-9",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize a investigação de uma sequência.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "padroes-4-10",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:argumentacao-2",
+        "prompt": "Justifique uma fórmula de termo geral testando posições.",
+        "explanation": "Uma boa justificativa liga a ideia “A posição começa em um; confira a fórmula no primeiro e em outro termo conhecido.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente termos, posições e uma regra verificável.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Na sequência 4, 7, 10, 13, proponho a_n=4+3(n−1). Para n=1 obtenho 4; para n=3, 10; e para n=5, prevejo 16. Como a fórmula acerta posições conhecidas e mantém diferença 3, ela representa a sequência aritmética descrita."
+      }
+    ]
+  },
+  {
+    "id": "padroes-5",
+    "version": 1,
+    "title": "Padrões de diferenças",
+    "skillId": "padroes",
+    "objective": "Investigar diferenças, ciclos e recorrências antes de generalizar.",
+    "introduction": "Quando os termos não têm diferença constante, observe as diferenças ou a regra que usa o termo anterior.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["padroes-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "padroes-5-1",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:sequencia-aritmetica",
+        "prompt": "A sequência começa em 11 e aumenta 7: 11, 18, 25, ... Qual é o sexto termo?",
+        "explanation": "Do primeiro ao sexto termo há cinco aumentos iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: sequencia aritmetica.",
+          "Confira cada etapa: Do primeiro ao sexto termo há cinco aumentos iguais."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["42", "53", "46"],
+        "answer": "46",
+        "misconceptions": {
+          "42": "Essa alternativa troca a relação pedida por outra. Do primeiro ao sexto termo há cinco aumentos iguais.",
+          "53": "Essa alternativa usa apenas parte dos dados. Do primeiro ao sexto termo há cinco aumentos iguais."
+        }
+      },
+      {
+        "id": "padroes-5-2",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:regra-por-posicao",
+        "prompt": "Qual expressão dá o termo da posição n na sequência 6, 11, 16, 21?",
+        "explanation": "A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: regra por posicao.",
+          "Confira cada etapa: A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5n − 1", "6n", "5n + 1"],
+        "answer": "5n + 1",
+        "misconceptions": {
+          "5n − 1": "Essa alternativa usa apenas parte dos dados. A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência.",
+          "6n": "Essa alternativa troca a relação pedida por outra. A expressão precisa produzir o primeiro termo quando n = 1 e manter a diferença da sequência."
+        }
+      },
+      {
+        "id": "padroes-5-3",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:padrao-figurativo",
+        "prompt": "Uma figura da posição n usa 4n − 1 peças. Quantas peças há na posição 10?",
+        "explanation": "Substituímos n pela posição pedida e respeitamos a ordem das operações.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: padrao figurativo.",
+          "Confira cada etapa: Substituímos n pela posição pedida e respeitamos a ordem das operações."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["40", "39", "36"],
+        "answer": "39",
+        "misconceptions": {
+          "36": "Essa alternativa troca a relação pedida por outra. Substituímos n pela posição pedida e respeitamos a ordem das operações.",
+          "40": "Essa alternativa usa apenas parte dos dados. Substituímos n pela posição pedida e respeitamos a ordem das operações."
+        }
+      },
+      {
+        "id": "padroes-5-4",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:ciclo",
+        "prompt": "As cores repetem na ordem vermelho, azul, verde, amarelo, roxo. Qual cor ocupa a posição 43?",
+        "explanation": "Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: ciclo.",
+          "Confira cada etapa: Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["amarelo", "verde", "roxo"],
+        "answer": "verde",
+        "misconceptions": {
+          "amarelo": "Essa alternativa usa apenas parte dos dados. Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição.",
+          "roxo": "Essa alternativa troca a relação pedida por outra. Dividimos a posição pelo tamanho do ciclo; o resto identifica a posição dentro da repetição."
+        }
+      },
+      {
+        "id": "padroes-5-5",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:diferencas",
+        "prompt": "Observe 5, 12, 21, 32, 45. Qual é o próximo termo?",
+        "explanation": "As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: diferencas.",
+          "Confira cada etapa: As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["60", "58", "62"],
+        "answer": "60",
+        "misconceptions": {
+          "58": "Essa alternativa usa apenas parte dos dados. As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar.",
+          "62": "Essa alternativa troca a relação pedida por outra. As diferenças crescem de dois em dois; prolongamos a sequência de diferenças antes de somar."
+        }
+      },
+      {
+        "id": "padroes-5-6",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:recorrencia",
+        "prompt": "Uma sequência começa com 3 e cada termo seguinte é o dobro do anterior mais 3. Qual é o quarto termo?",
+        "explanation": "Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: recorrencia.",
+          "Confira cada etapa: Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["48", "36", "45"],
+        "answer": "45",
+        "misconceptions": {
+          "36": "Essa alternativa usa apenas parte dos dados. Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo.",
+          "48": "Essa alternativa troca a relação pedida por outra. Aplicamos a mesma regra a cada passagem, sem pular diretamente do primeiro ao quarto termo."
+        }
+      },
+      {
+        "id": "padroes-5-7",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:soma-aritmetica",
+        "prompt": "Calcule a soma 5 + 10 + 15 + 20 + 25 + 30 + 35.",
+        "explanation": "Podemos parear termos das extremidades, que produzem a mesma soma.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: soma aritmetica.",
+          "Confira cada etapa: Podemos parear termos das extremidades, que produzem a mesma soma."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 140,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 105,
+            "feedback": "Parece que o último termo ficou fora da soma. Confira a lista até o fim."
+          }
+        ]
+      },
+      {
+        "id": "padroes-5-8",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:posicao-de-termo",
+        "prompt": "Na sequência que começa em 12 e aumenta 9, em qual posição aparece 102?",
+        "explanation": "Subtraímos o primeiro termo, dividimos pelo passo e somamos uma posição inicial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: posicao de termo.",
+          "Confira cada etapa: Subtraímos o primeiro termo, dividimos pelo passo e somamos uma posição inicial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "Você contou quantos passos foram dados. A posição inclui também o primeiro termo da sequência."
+          }
+        ]
+      },
+      {
+        "id": "padroes-5-9",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize a investigação de uma sequência.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "padroes-5-10",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:argumentacao-3",
+        "prompt": "Explique como diferenças sucessivas podem revelar uma regularidade.",
+        "explanation": "Uma boa justificativa liga a ideia “Quando os termos não têm diferença constante, observe as diferenças ou a regra que usa o termo anterior.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente termos, posições e uma regra verificável.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Na sequência 1, 4, 9, 16, as primeiras diferenças são 3, 5 e 7; as diferenças dessas diferenças são sempre 2. Essa regularidade constante de segunda ordem indica crescimento quadrático e ajuda a reconhecer a regra n²."
+      }
+    ]
+  },
+  {
+    "id": "padroes-recuperacao-1",
+    "version": 1,
+    "title": "Padrões e generalização: novo encontro 1",
+    "skillId": "padroes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "padroes-recuperacao-1-1",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:sequencia-aritmetica",
+        "prompt": "Uma sequência começa em 11 e aumenta 6 a cada passo. Qual é o 8º termo?",
+        "explanation": "Do primeiro ao oitavo há 7 aumentos: 11 + 7 × 6 = 53.",
+        "hints": [
+          "Compare termos vizinhos.",
+          "Uma diferença constante se repete a cada passo.",
+          "Do primeiro ao oitavo há 7 aumentos: 11 + 7 × 6 = 53."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 53,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "padroes-recuperacao-1-2",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:regra-por-posicao",
+        "prompt": "O número de peças da figura n é 4n + 3. Quantas peças há na figura 12?",
+        "explanation": "4 × 12 + 3 = 51.",
+        "hints": [
+          "A posição e a quantidade não são a mesma coisa.",
+          "Substitua a posição na regra dada.",
+          "4 × 12 + 3 = 51."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 51,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "padroes-recuperacao-1-3",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:ciclo",
+        "prompt": "Repete-se o bloco estrela, lua, lua, sol, sol. Quantas luas aparecem nos primeiros 35 símbolos?",
+        "explanation": "São 7 blocos de 5, cada um com 2 luas: 14.",
+        "hints": [
+          "Localize o bloco que se repete.",
+          "Retire blocos completos para encontrar a posição dentro do bloco.",
+          "São 7 blocos de 5, cada um com 2 luas: 14."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "padroes-recuperacao-2",
+    "version": 1,
+    "title": "Padrões e generalização: novo encontro 2",
+    "skillId": "padroes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "padroes-recuperacao-2-1",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:sequencia-aritmetica",
+        "prompt": "Um reservatório tem 14 litros e recebe 9 litros por minuto. Quantos litros terá após 5 minutos, sem perdas?",
+        "explanation": "14 + 5 × 9 = 59.",
+        "hints": [
+          "Compare termos vizinhos.",
+          "Uma diferença constante se repete a cada passo.",
+          "14 + 5 × 9 = 59."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 59,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "padroes-recuperacao-2-2",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:regra-por-posicao",
+        "prompt": "Uma máquina transforma a entrada n em 3n − 2. Que entrada produz 25?",
+        "explanation": "3n − 2 = 25: 3n = 27, n = 9.",
+        "hints": [
+          "A posição e a quantidade não são a mesma coisa.",
+          "Iguale a regra à saída informada e desfaça as operações para achar a entrada.",
+          "3n − 2 = 25: 3n = 27, n = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "padroes-recuperacao-2-3",
+        "skillId": "padroes",
+        "familyId": "padroes:learn:ciclo",
+        "prompt": "Repete-se A, A, B. Quantas letras A há nas primeiras 20 posições?",
+        "explanation": "Seis blocos completos dão 12 letras A; as posições 19 e 20 acrescentam duas.",
+        "hints": [
+          "Localize o bloco que se repete.",
+          "Retire blocos completos para encontrar a posição dentro do bloco.",
+          "Seis blocos completos dão 12 letras A; as posições 19 e 20 acrescentam duas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

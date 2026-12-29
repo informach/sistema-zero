@@ -17,6 +17,8 @@ export type ClassicDockTab =
   | 'investigate'
   | 'performance'
   | 'tests'
+  /** Laboratório do Multiplayer (só a equipe, `multiplayerLab`): as quatro telas do projeto. */
+  | 'multiplayer'
 /** As três abas da janela "Materiais do jogo" — e as três portas dela no menu ⋯. */
 /** `fonts` só aparece nos projetos Raylib (TTF/OTF), e não tem porta no menu ⋯. */
 export type AssetsTab = 'images' | 'sounds' | 'models3d' | 'fonts'
@@ -83,6 +85,65 @@ interface UIStore {
    * cada byte aqui entra no pacote de abertura do modo Blocos, que tem teto.
    */
   investigating: boolean
+  /**
+   * "Testar só esta parte" (o Inventor): a prévia roda só as pilhas de uma parte. Variante de
+   * sessão (nada vai ao projeto), escrita com `setState` pelas partes do Inventor.
+   */
+  trialRun: import('../preview/trialRun').TrialRun | null
+  /** As peças do teste, registradas pelo painel de blocos (que já carrega o gerador). */
+  testeDaParte: import('../preview/trialRun').TesteDaParte | null
+  /**
+   * Pedidos do palco da Cena Viva ao editor de blocos (a casa de um personagem, o escolhido, a cena
+   * do começo; `official-extensions/cena-viva/stageRequests.ts`), já conferidos pela prévia, em
+   * fila e com o projeto de cada um. O editor CONSOME a fila: aplica só os do projeto aberto, com
+   * os blocos carregados, e a esvazia. Escrito com `setState` pela prévia, como as chaves acima.
+   */
+  cenaStageRequests: readonly { projectId: string; request: unknown }[]
+  /**
+   * A arrumação pedida pelo painel do Estúdio embaixo da prévia (pôr e tirar personagem,
+   * `readCenaArrumacaoRequest`): nunca vem do documento do jogo. O editor de blocos consome a fila
+   * como a de cima.
+   */
+  cenaArrumacao: readonly { projectId: string; request: unknown }[]
+  /**
+   * "Ver os blocos" de um personagem (o cartão do escolhido no painel da Cena Viva): o editor de
+   * blocos rola até os programas que o citam e os destaca por um instante. `at` distingue dois
+   * pedidos seguidos do mesmo personagem.
+   */
+  cenaVerBlocos: { projectId: string; quem: string; at: number } | null
+  /** O botão de som da barra (Faísca): o jogo toca sem som. O `projectMuted` do host vence. */
+  soundOff: boolean
+  /** O editor de blocos está aberto para receber os pedidos do palco (sem ele, nada é guardado). */
+  cenaStageEditorOpen: boolean
+  /**
+   * Quantas vezes a criança apertou Rodar (a barra, o palco da Cena Viva, Rodar de novo) nesta
+   * instância: o "Uma mudança, um teste" do Explorador zera a contagem de mudanças a cada uma.
+   * Escrito com `setState` pela prévia.
+   */
+  cenaRodadas: number
+  /**
+   * O Rodar apertado com o jogo escondido (`useClassicStage`): a prévia da Cena Viva do Explorador,
+   * que abre parada, desta vez abre rodando e apaga a marca.
+   */
+  cenaRodarAoAbrir: boolean
+  /** As Versões do Explorador abertas (a barra de cima abre; o lembrete do palco também). */
+  versoesAbertas: boolean
+  /** O painel "Mais opções" da barra do design system está aberto, no lugar do jogo. */
+  maisOpcoes: boolean
+  /** A janela de Compartilhar aberta: pela barra ou, na aula, depois de enviar o projeto. */
+  compartilhando: boolean
+  /**
+   * Alguém de fora pediu para trazer arte de uma biblioteca (o + do palco da Cena Viva: o Pinta
+   * no palco 2D, o Molda no 3D): a janela dos materiais abre o diálogo dela e limpa o pedido.
+   * `pinta-cenario` (o + dos Cenários, 16/12/2026) abre o Pinta só com os fundos, e fechar a
+   * janela do Pinta fecha a dos materiais junto. Escrito com `setState`.
+   */
+  libraryImportPending: 'pinta' | 'pinta-cenario' | 'molda' | null
+  /**
+   * O gravador das falas da Cena Viva aberto pelo bloco "falar" (só com a autorização dos
+   * responsáveis): `onSaved` recebe o nome do som guardado. Escrito com `setState`.
+   */
+  speechRecorder: { onSaved: (name: string) => void } | null
   // O Console deriva do modo enquanto `null` (Blocos/Ponte oculto, Código
   // visível). A primeira ação manual grava um boolean que prevalece em qualquer
   // modo/projeto nesta instância. Terminal/IA continuam booleanos porque só
@@ -124,6 +185,20 @@ export function createUIStore(): StoreApi<UIStore> {
     setClassicDock: (classicDock) => set({ classicDock }),
     measuring: false,
     investigating: false,
+    trialRun: null,
+    testeDaParte: null,
+    cenaStageRequests: [],
+    cenaArrumacao: [],
+    cenaVerBlocos: null,
+    soundOff: false,
+    cenaStageEditorOpen: false,
+    cenaRodadas: 0,
+    cenaRodarAoAbrir: false,
+    versoesAbertas: false,
+    maisOpcoes: false,
+    compartilhando: false,
+    libraryImportPending: null,
+    speechRecorder: null,
     consoleVisibilityOverride: null,
     setConsoleVisibilityOverride: (consoleVisibilityOverride) => set({ consoleVisibilityOverride }),
     showTerminal: true,

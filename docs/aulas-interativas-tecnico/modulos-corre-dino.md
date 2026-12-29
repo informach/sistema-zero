@@ -14,7 +14,7 @@
 
 **Descrição:** Em 13 fases, prepare a tela, faça o Dino pular e coloque cactos na pista. Monte sons, telas de começo e fim, reinício e placar. Depois, varie os obstáculos e ajuste a dificuldade com um limite.
 
-Revisão local de 05/10/2026, com os vídeos de experiência reescritos como demonstração em 06/10/2026: **13 aulas, 81 seções, 76 vídeos planejados, 24 experiências e cinco quizzes**. Os 13 identificadores e os 13 programas originais foram preservados. O [Caderno do Aluno](../aulas-interativas/kids/corre-dino/mapa-da-aventura.pdf), que a criança vê como **Mapa da Aventura**, acompanha os roteiros; [fontes e reprodução](recursos/corre-dino/README.md).
+Revisão local de 05/10/2026, com os vídeos de experiência reescritos como demonstração em 06/10/2026: **13 aulas, 81 seções, 76 vídeos planejados, 24 experiências e cinco quizzes**. Os 13 identificadores e os 13 programas originais foram preservados. O [Passo a passo do projeto (versão atual)](../aulas-interativas/inventor/corre-dino/passo-a-passo-do-projeto.pdf), que a criança vê como **Mapa da Aventura**, acompanha os roteiros; [fontes e reprodução](recursos/corre-dino/README.md).
 
 **Revisão de 06/10/2026 (vocabulário da aventura).** O que a criança vê ou ouve fala de fase, parte, Mapa da Aventura e guia (Diretrizes, seção 6); chaves, slugs e arquivos não mudaram. Falas, Zappy e Mapa citam **Próxima parte**, **Verificar esta parte**, **Objetivo cumprido!**, **Enviar para o guia** e **Concluir fase**; a ponte da entrega virou conversa e as retomadas usam "Lembra da experiência da parte anterior?". A seção 2 da aula 1 virou **Seu Mapa da Aventura**, com o material **Mapa da Aventura: Corre, Dino!** e as escolhas como convite (ler aqui mesmo ou clicar em **Baixar** para guardar). Nas aulas 6 e 11, a comparação usa um bloquinho no lugar do caderno. O PDF foi gerado de novo, sem "Você não precisa baixar ou imprimir". A descrição do curso diz "Em 13 fases"; atualizar também no admin.
 
@@ -94,39 +94,39 @@ Pendente: gravar os 76 vídeos com as falas novas, gerar e conferir o PDF do Pas
 
 **O convite só com o conceito (02/11/2026, molde do Cadê).** Decisão da responsável: o vídeo da experiência guiava demais. Os 24 vídeos de experiência saíram do "Olha aqui: nesta experiência…" e seguem a ordem das Diretrizes: o conceito, a analogia, o conceito no jogo dela ("No seu jogo…"), a pergunta da Debinha ou do Dedé (uma só) com "O que você acha? Isso você vai testar na experiência." e um convite de uma frase com o fecho comum. Sem tour pelos controles, sem nomes de botão como gesto, sem sequência de testes. A nota de tela só amplia a experiência parada e mostra o Zappy; a instrução diz o que comparar e "O Zappy te mostra o que testar, e você pode repetir quando quiser."; a ponte virou "Sua vez! Investigue…". O Passo a passo imprime só a instrução na página da experiência (os pedidos, com os botões em sequência, ficam com o Zappy). Pistas, pedidos, montagens e retomadas não mudaram. O guarda está em `qa/corre-dino.test.ts` e em `qa/convite-da-experiencia.test.ts`. Na revisão seguinte, os convites passaram a começar por "Agora você vai investigar…", sem imperativo misturado. Também saíram os resultados que escapavam: o bate-bate (o para-choque respondia a pergunta) virou o combinado do pega-pega nas aulas 9 e 10, e a aula 10 perdeu a segunda pergunta. Saíram ainda o "até um limite" do volume (aula 13), a frase "a tela só mostra o que foi desenhado" (aula 2) e o "só combinar ou arrumar do zero" do tabuleiro (aula 9). A medida 480 por 270 foi para o conceito (aula 1), a pergunta da régua passou a ser apresentada (aula 12), e o convite e a instrução do placar passaram a dizer "com e sem a pergunta" (aula 11).
 
-## Módulo 1 — O Dino ganha vida
+## Módulo 1 · O Dino ganha vida
 
 **Resumo:** Prepare a tela e faça o Dino aparecer, cair e pular com som.
 
 | Aula | Resultado | Seções | Identificador |
 | --- | --- | ---: | --- |
-| 1. [Prepare a tela e crie o Dino](../aulas-interativas/kids/corre-dino/corre-dino-aula-01.md) | Tela 480 × 270, borda e Dino criado, ainda sem desenho. | 10 | `aula-01` |
-| 2. [Mostre o Dino e a floresta](../aulas-interativas/kids/corre-dino/corre-dino-aula-02.md) | Desenho por quadro, limpeza, floresta e descrição acessível. | 9 | `aula-02` |
-| 3. [Faça o Dino cair e pular](../aulas-interativas/kids/corre-dino/corre-dino-aula-03.md) | Gravidade e controles de pulo; primeira revisão. | 6 | `aula-03` |
-| 4. [Toque um som em cada pulo](../aulas-interativas/kids/corre-dino/corre-dino-aula-04.md) | Som ligado ao pulo que aconteceu. | 4 | `aula-04` |
+| 1. [Prepare a tela e crie o Dino](../aulas-interativas/inventor/corre-dino/corre-dino-aula-01.md) | Tela 480 × 270, borda e Dino criado, ainda sem desenho. | 10 | `aula-01` |
+| 2. [Mostre o Dino e a floresta](../aulas-interativas/inventor/corre-dino/corre-dino-aula-02.md) | Desenho por quadro, limpeza, floresta e descrição acessível. | 9 | `aula-02` |
+| 3. [Faça o Dino cair e pular](../aulas-interativas/inventor/corre-dino/corre-dino-aula-03.md) | Gravidade e controles de pulo; primeira revisão. | 6 | `aula-03` |
+| 4. [Toque um som em cada pulo](../aulas-interativas/inventor/corre-dino/corre-dino-aula-04.md) | Som ligado ao pulo que aconteceu. | 4 | `aula-04` |
 
-## Módulo 2 — Da corrida ao jogo inteiro
+## Módulo 2 · Da corrida ao jogo inteiro
 
 **Resumo:** Crie e mova os cactos, separe a abertura da partida e programe a derrota e o recomeço.
 
 | Aula | Resultado | Seções | Identificador |
 | --- | --- | ---: | --- |
-| 5. [Faça os cactos entrar na pista](../aulas-interativas/kids/corre-dino/corre-dino-aula-05.md) | Grupo, nascimento por intervalo, movimento e desenho. | 6 | `aula-05` |
-| 6. [Retire os cactos que saíram](../aulas-interativas/kids/corre-dino/corre-dino-aula-06.md) | Limpeza do grupo; revisão de som e obstáculos. | 4 | `aula-06` |
-| 7. [Separe a abertura da partida](../aulas-interativas/kids/corre-dino/corre-dino-aula-07.md) | Estados e condições no quadro e no relógio dos cactos. | 5 | `aula-07` |
-| 8. [Comece por tecla ou toque](../aulas-interativas/kids/corre-dino/corre-dino-aula-08.md) | Tela de início e entrada para começar a partida. | 4 | `aula-08` |
-| 9. [Termine e recomece a corrida](../aulas-interativas/kids/corre-dino/corre-dino-aula-09.md) | Batida, efeitos, tela de fim e reinício; revisão do ciclo. | 8 | `aula-09` |
+| 5. [Faça os cactos entrar na pista](../aulas-interativas/inventor/corre-dino/corre-dino-aula-05.md) | Grupo, nascimento por intervalo, movimento e desenho. | 6 | `aula-05` |
+| 6. [Retire os cactos que saíram](../aulas-interativas/inventor/corre-dino/corre-dino-aula-06.md) | Limpeza do grupo; revisão de som e obstáculos. | 4 | `aula-06` |
+| 7. [Separe a abertura da partida](../aulas-interativas/inventor/corre-dino/corre-dino-aula-07.md) | Estados e condições no quadro e no relógio dos cactos. | 5 | `aula-07` |
+| 8. [Comece por tecla ou toque](../aulas-interativas/inventor/corre-dino/corre-dino-aula-08.md) | Tela de início e entrada para começar a partida. | 4 | `aula-08` |
+| 9. [Termine e recomece a corrida](../aulas-interativas/inventor/corre-dino/corre-dino-aula-09.md) | Batida, efeitos, tela de fim e reinício; revisão do ciclo. | 8 | `aula-09` |
 
-## Módulo 3 — Pontos e dificuldade
+## Módulo 3 · Pontos e dificuldade
 
 **Resumo:** Ajuste a área da batida, conte pontos e varie o lugar e a velocidade dos cactos.
 
 | Aula | Resultado | Seções | Identificador |
 | --- | --- | ---: | --- |
-| 10. [Ajuste a área da batida](../aulas-interativas/kids/corre-dino/corre-dino-aula-10.md) | Área menor sem mudar o desenho; contorno de teste retirado. | 5 | `aula-10` |
-| 11. [Conte e mostre os pontos](../aulas-interativas/kids/corre-dino/corre-dino-aula-11.md) | Memória, placar, soma por tempo e resultado final; revisão. | 8 | `aula-11` |
-| 12. [Varie o lugar e a velocidade dos cactos](../aulas-interativas/kids/corre-dino/corre-dino-aula-12.md) | Sorteio de posição, régua dos números negativos e variação na velocidade. | 5 | `aula-12` |
-| 13. [Aumente a dificuldade com um limite](../aulas-interativas/kids/corre-dino/corre-dino-aula-13.md) | Velocidade base variável, condição de limite, descrição completa e revisão final. | 7 | `aula-13` |
+| 10. [Ajuste a área da batida](../aulas-interativas/inventor/corre-dino/corre-dino-aula-10.md) | Área menor sem mudar o desenho; contorno de teste retirado. | 5 | `aula-10` |
+| 11. [Conte e mostre os pontos](../aulas-interativas/inventor/corre-dino/corre-dino-aula-11.md) | Memória, placar, soma por tempo e resultado final; revisão. | 8 | `aula-11` |
+| 12. [Varie o lugar e a velocidade dos cactos](../aulas-interativas/inventor/corre-dino/corre-dino-aula-12.md) | Sorteio de posição, régua dos números negativos e variação na velocidade. | 5 | `aula-12` |
+| 13. [Aumente a dificuldade com um limite](../aulas-interativas/inventor/corre-dino/corre-dino-aula-13.md) | Velocidade base variável, condição de limite, descrição completa e revisão final. | 7 | `aula-13` |
 
 ## Aplicação das diretrizes
 

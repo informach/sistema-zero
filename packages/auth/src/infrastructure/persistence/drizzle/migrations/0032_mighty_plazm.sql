@@ -1,0 +1,5 @@
+ALTER TABLE "auth"."study_devices" ALTER COLUMN "token_hash" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "auth"."study_codes" ADD COLUMN "revoked_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "auth"."study_devices" ADD COLUMN "retired_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "auth"."study_devices" ADD COLUMN "active_grant_id" uuid;--> statement-breakpoint
+ALTER TABLE "auth"."study_devices" ADD CONSTRAINT "study_devices_credential_ck" CHECK (("auth"."study_devices"."token_hash" is not null and "auth"."study_devices"."retired_at" is null) or ("auth"."study_devices"."token_hash" is null and "auth"."study_devices"."retired_at" is not null and "auth"."study_devices"."active_session_id" is null and "auth"."study_devices"."active_grant_id" is null));

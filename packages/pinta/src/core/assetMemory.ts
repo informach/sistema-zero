@@ -105,11 +105,31 @@ export function rulebookSharedPart(book: object): SharedPart {
   }
   return { key: book, bytes }
 }
+/**
+ * As versões do pixel (Visionário, 18/12/2026): textos dos retratos (RLE em base64), contados pelo
+ * JSON. A lista é imutável e passa igual de um passo do histórico ao outro enquanto ninguém guarda
+ * ou volta versão: conta uma vez, como parte compartilhada.
+ */
+const pixelVersionSizes = new WeakMap<object, number>()
+function pixelVersionsPart(asset: PintaWorkshopAsset): SharedPart | undefined {
+  if (asset.kind !== 'pixel-sprite' && asset.kind !== 'pixel-background') return
+  const versions = asset.versions
+  if (!versions?.length) return
+  let bytes = pixelVersionSizes.get(versions)
+  if (bytes === undefined) {
+    bytes = JSON.stringify(versions).length * 2
+    pixelVersionSizes.set(versions, bytes)
+  }
+  return { key: versions, bytes }
+}
+
 export function retainedAssetBytes(asset: PintaWorkshopAsset, countSharedData = true): number {
   if (asset.kind === 'map-set') return retainedAssetBytes(asset.map, countSharedData)
   let bytes =
     assetBytes(asset, countSharedData) +
-    (countSharedData ? (authoredRulebook(asset)?.bytes ?? 0) : 0)
+    (countSharedData
+      ? (authoredRulebook(asset)?.bytes ?? 0) + (pixelVersionsPart(asset)?.bytes ?? 0)
+      : 0)
   if (asset.kind === 'tileset' || asset.kind === 'vector-tileset') {
     if (asset.animations || asset.terrains || asset.tileProperties)
       bytes +=
@@ -130,6 +150,8 @@ export function retainedAssetBytes(asset: PintaWorkshopAsset, countSharedData = 
 
 /** Every immutable chunk buffer is an independent shared part of history. */
 export function* sharedAssetParts(asset: PintaWorkshopAsset): Iterable<SharedPart> {
+  const versions = pixelVersionsPart(asset)
+  if (versions) yield versions
   if (asset.kind !== 'tilemap' && asset.kind !== 'map-set') return
   const book = authoredRulebook(asset)
   if (book) yield book

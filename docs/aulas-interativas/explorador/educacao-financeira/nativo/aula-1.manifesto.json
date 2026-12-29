@@ -1,0 +1,206 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-1",
+  "title": "Dinheiro, troca e Pix",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nPerceber que a troca direta pode travar, pagar com fichas e mostrar nos dedos o que ficou na carteira.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pix: o dinheiro muda de conta\n\nMostrar que o Pix tira dinheiro de uma conta e põe em outra, que o celular só leva a ordem e que o banco guarda o registro.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a01-p02"
+    },
+    {
+      "key": "consulta",
+      "content": {
+        "kind": "materials",
+        "title": "Apostila do curso",
+        "items": [],
+        "bookPreview": true
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Debinha pagou o livro com fichas, uma de cada vez. Toque numa ficha para mudar de lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque nas fichas para pagar o livro.",
+                "hints": [
+                  "Leve uma ficha por vez até a livraria.",
+                  "Conte só as fichas da carteira."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 1,
+                  "depois": "Agora Debinha quer o jogo de cartas, de 3 fichas. Dá para levar?",
+                  "leituras": [
+                    "Livro por 3 fichas. Debinha trouxe 5. De um lado, Carteira. Do outro, Livraria.",
+                    "Dá para comprar ou Falta 1 ficha ou Faltam 3 fichas."
+                  ],
+                  "figura": "book",
+                  "consulta": "Livro por 3 fichas. Debinha trouxe 5.",
+                  "painel": {
+                    "tipo": "moedas",
+                    "total": 5,
+                    "lados": ["Carteira", "Livraria"]
+                  },
+                  "respostas": ["Dá para comprar", "Falta 1 ficha", "Faltam 3 fichas"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 1,
+                  "inicio": [3],
+                  "fim": 1,
+                  "ajuste": "Compare as fichas da livraria com o preço do livro.",
+                  "tente": "As fichas do livro já ficaram na loja. Compare a carteira com o preço do jogo.",
+                  "explanation": "As cinco fichas continuam na cena. Três foram para a loja e duas ficaram com Debinha. Falta uma para o jogo."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O Pix tirou fichas da conta da família e pôs na conta da lanchonete. Toque numa ficha para mudar de lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pague o lanche de 4 reais com Pix.",
+                "hints": [
+                  "Cada ficha vale um real. Passe uma de cada vez.",
+                  "Conte só as fichas do lado da conta."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 2,
+                  "depois": "O celular desligou. Quanto ficou na conta do banco?",
+                  "leituras": [
+                    "Conta de brincadeira. Uma ficha vale um real. O Pix sai da conta. De um lado, Conta. Do outro, Pix enviado.",
+                    "4 reais ou 10 reais ou 6 reais."
+                  ],
+                  "figura": "phone",
+                  "consulta": "Conta de brincadeira. Uma ficha vale um real. O Pix sai da conta.",
+                  "painel": {
+                    "tipo": "moedas",
+                    "total": 10,
+                    "lados": ["Conta", "Pix enviado"]
+                  },
+                  "respostas": ["4 reais", "10 reais", "6 reais"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 2,
+                  "inicio": [4],
+                  "fim": 2,
+                  "ajuste": "Compare as fichas enviadas com o preço do lanche.",
+                  "tente": "Desligar o celular não desfaz o Pix. Olhe as fichas da conta.",
+                  "explanation": "O banco registra seis reais. O celular só ajudou a fazer o Pix."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "Debinha queria trocar a bola pelo livro, sem dinheiro. Isso é escambo. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe o escambo das trocas com dinheiro.",
+                "hints": [
+                  "Procure o cartão em que ninguém usa dinheiro.",
+                  "Pix também é dinheiro: ele muda de conta."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 39,
+                  "depois": "Dedé troca duas maçãs por um suco. Que nome isso tem?",
+                  "leituras": [
+                    "Escambo é trocar uma coisa por outra, sem dinheiro. Cartões. Bola por livro, Livro por 3 reais, Lanche no Pix. Grupos. Com dinheiro, Escambo.",
+                    "Pix ou Escambo ou Troco."
+                  ],
+                  "figura": "ball",
+                  "consulta": "Escambo é trocar uma coisa por outra, sem dinheiro.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Bola por livro", "Livro por 3 reais", "Lanche no Pix"],
+                    "destinos": ["Com dinheiro", "Escambo"],
+                    "figuras": ["bolaPorLivro", "livroPorFichas", "lanchePorPix"]
+                  },
+                  "respostas": ["Pix", "Escambo", "Troco"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 39,
+                  "inicio": [1, 0, 0],
+                  "fim": 1,
+                  "ajuste": "No escambo, uma coisa vai e outra coisa vem. Veja se aparece dinheiro.",
+                  "tente": "Foi maçã por suco. Alguém usou dinheiro?",
+                  "explanation": "Trocar uma coisa por outra, sem dinheiro, é escambo. Com fichas, cédulas ou Pix, tem dinheiro na troca."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Para que existe dinheiro?",
+      "objective": "Perceber que a troca direta pode travar, pagar com fichas e mostrar nos dedos o que ficou na carteira.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "consulta"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pix: o dinheiro muda de conta",
+      "objective": "Mostrar que o Pix tira dinheiro de uma conta e põe em outra, que o celular só leva a ordem e que o banco guarda o registro.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Acompanhe um pagamento e mostre o que ainda dá para comprar.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

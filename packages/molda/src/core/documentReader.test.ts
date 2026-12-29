@@ -15,8 +15,10 @@ import { sanitizeMoldaAsset } from './sanitize'
 describe('native document versions', () => {
   test('o leitor v1 e o escritor continuam em v1; ler a geração seguinte é de outro leitor', () => {
     // Capacidade do CLIENTE (v1 pelo leitor daqui, v2 pelo leitor de cena) e registro do
-    // leitor v1 são coisas distintas: só a segunda governa este despacho.
-    expect(MOLDA_MAX_READ_VERSION).toBe(2)
+    // leitor v1 são coisas distintas: só a segunda governa este despacho. (3 = a cena com as
+    // versões do Construtor, 4 = o trabalho do Inventor, 5 = o do Arquiteto e 6 = o do Visionário,
+    // também do leitor de cena.)
+    expect(MOLDA_MAX_READ_VERSION).toBe(6)
     expect(MOLDA_V1_MAX_READ_VERSION).toBe(1)
     expect(MOLDA_DOCUMENT_WRITE_VERSION).toBe(1)
     expect(MOLDA_DOCUMENT_VERSION).toBe(MOLDA_DOCUMENT_WRITE_VERSION)

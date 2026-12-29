@@ -1,5 +1,6 @@
 import 'server-only'
 import { PintaRecoveryHelpReportSchema } from '@sistemazero/core/creations/pinta-recovery-help'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { creatorStorageNamespace } from '../lib/creator-storage-namespace'
@@ -29,7 +30,11 @@ export function createPintaRecoveryHelpRoutes({
   gateway,
   session,
 }: {
-  gateway: Pick<GatewayModule, 'gatewayFetchHmac' | 'refreshSession'>
+  gateway: Pick<GatewayModule, 'refreshSession'> & {
+    gatewayFetch: (
+      ...args: Parameters<GatewayModule['gatewayFetch']>
+    ) => Promise<{ status: number; body: unknown }>
+  }
   session: PintaActorAuthorization['session']
 }) {
   return {
@@ -40,20 +45,20 @@ export function createPintaRecoveryHelpRoutes({
           if ('status' in verified)
             return failure(verified.status, verified.reason.toUpperCase().replaceAll('-', '_'))
           const { actor } = verified
-          const report = PintaRecoveryHelpReportSchema.safeParse(await req.json().catch(() => null))
-          if (!report.success) return failure(400, 'VALIDATION_ERROR')
-          if (report.data.profile !== creatorStorageNamespace(actor.userId, actor.audience))
+          const command = z
+            .strictObject({ id: IdentityUuidSchema, report: PintaRecoveryHelpReportSchema })
+            .safeParse(await req.json().catch(() => null))
+          if (!command.success) return failure(400, 'VALIDATION_ERROR')
+          const report = command.data.report
+          if (report.profile !== creatorStorageNamespace(actor.userId, actor.audience))
             return failure(403, 'PROFILE_MISMATCH')
-          const result = await gateway.gatewayFetchHmac(
-            '/members/internal/teacher-threads/pinta-recovery-help',
+          const result = await gateway.gatewayFetch(
+            '/members/teacher-threads/pinta-recovery-help',
             {
               method: 'POST',
-              body: {
-                userId: actor.userId,
-                accountId: actor.accountId,
-                audience: actor.audience,
-                payload: report.data,
-              },
+              query: { audience: actor.audience },
+              body: { id: command.data.id, report },
+              signal: req.signal,
             },
           )
           if (result.status !== 200) return failure(result.status, 'PINTA_HELP_UNAVAILABLE')

@@ -46,7 +46,7 @@ export function Generating({
       <ScreenHeader
         titleAs="strong"
         title={name}
-        back={{ label: 'Voltar aos meus jogos', onClick: onBack }}
+        back={{ label: 'Voltar para Meus planos de jogos', onClick: onBack }}
       />
       <div className="pz-column pz-column--860">
         {userText ? <YouSaid text={userText} /> : null}

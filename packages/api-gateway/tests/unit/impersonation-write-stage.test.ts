@@ -56,6 +56,19 @@ describe('impersonation write stage', () => {
     })
   })
 
+  test('nunca libera a confirmação de login recente (step-up) pela impersonação', async () => {
+    for (const id of ['auth-session-step-up', 'auth-session-step-up-request']) {
+      const ctx = makeContext({ method: 'POST' })
+      ctx.user = { ...IMPERSONATED, impersonationMode: 'write' }
+      setRoute(ctx, id)
+      const response = await createImpersonationWriteStage().run(ctx)
+      expect(response?.status).toBe(403)
+      expect(await response?.json()).toMatchObject({
+        error: { code: 'IMPERSONATION_CREDENTIALS_FORBIDDEN' },
+      })
+    }
+  })
+
   test('libera leitura, sessão normal e controles de troca/saída de perfil', async () => {
     const read = makeContext({ method: 'GET' })
     read.user = IMPERSONATED

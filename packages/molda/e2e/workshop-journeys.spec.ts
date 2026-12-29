@@ -3,6 +3,7 @@ import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { SCENE_PAINT_COPY } from '../src/core/scenePaintCopy'
 import type { MoldaSceneJson } from '../src/scene/documentJson'
+import { criarFolha, criarModelo, criarNovo } from './criar'
 
 test('criação rápida, montagem, pose de várias peças e telas menores', async ({
   browser,
@@ -18,8 +19,7 @@ test('criação rápida, montagem, pose de várias peças e telas menores', asyn
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto('/?nivel=explorer')
-    await page.getByRole('button', { name: 'Criar novo' }).click()
-    await page.getByRole('button', { name: 'Criar modelo' }).click()
+    await criarModelo(page)
     await page.getByRole('button', { name: 'Caixa', exact: true }).waitFor()
     await expect(page.getByRole('button', { name: 'Aproximar', exact: true })).toBeEnabled()
     await expect(page.getByRole('button', { name: 'Mover', exact: true })).toHaveAttribute(
@@ -122,8 +122,7 @@ test('pintura real, cor composta, movimento e recuperação da pose após recarr
   }
   try {
     await page.goto('/?nivel=explorer')
-    await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
-    await page.getByRole('button', { name: 'Criar modelo', exact: true }).click()
+    await criarModelo(page)
     await expect(page.getByRole('button', { name: 'Aproximar', exact: true })).toBeEnabled()
     await shot('modelar-ready')
     const initial = await snapshot()
@@ -185,7 +184,7 @@ test('pintura real, cor composta, movimento e recuperação da pose após recarr
     await page
       .getByRole('button', { name: 'Movimentos de uma peça (pular, balançar, girar)', exact: true })
       .click()
-    await page.getByRole('button', { name: 'Modelo inteiro', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir inteiro', exact: true }).click()
     const previewSource = await snapshot()
     expect(previewSource.nodes.filter((node) => node.kind === 'group')).toHaveLength(0)
     await page.getByRole('button', { name: 'Pular', exact: true }).click()
@@ -217,7 +216,7 @@ test('pintura real, cor composta, movimento e recuperação da pose após recarr
     await page.getByRole('button', { name: 'Marcar pose', exact: true }).click()
     checks.push('reload recovers a revision-owned pose without changing the saved model')
     await page.getByRole('button', { name: 'Meus projetos', exact: true }).click()
-    await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+    await expect(criarNovo(page)).toBeVisible()
     checks.push('saved exit returns directly to gallery')
     expect(errors).toEqual([])
     fs.writeFileSync(path.join(out, 'deep.json'), JSON.stringify({ checks, errors }, null, 2))
@@ -262,8 +261,7 @@ test('câmera, pivô, divisão e decisões antes de abandonar prévias', async (
   }
   try {
     await page.goto('/?nivel=god')
-    await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
-    await page.getByRole('button', { name: 'Criar modelo', exact: true }).click()
+    await criarModelo(page)
     await expect(page.getByRole('button', { name: 'Aproximar', exact: true })).toBeEnabled()
     const initial = await snapshot()
     await page.getByRole('button', { name: 'Olhar', exact: true }).click()
@@ -357,7 +355,7 @@ test('câmera, pivô, divisão e decisões antes de abandonar prévias', async (
     await page
       .getByRole('button', { name: 'Movimentos de uma peça (pular, balançar, girar)', exact: true })
       .click()
-    await page.getByRole('button', { name: 'Modelo inteiro', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir inteiro', exact: true }).click()
     await page.getByRole('button', { name: 'Pular', exact: true }).click()
     await page.getByRole('button', { name: 'Mais devagar', exact: true }).click()
     await page.getByRole('button', { name: 'Mais intenso', exact: true }).click()
@@ -458,17 +456,13 @@ test('textura e céu preservam pintura, ajustes e desfazer', async ({ browser },
   const errors: string[] = [],
     checks = []
   page.on('pageerror', (error) => errors.push(error.message))
-  async function create(kind: string, name: string) {
-    await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
-    await page.getByRole('dialog').getByRole('button').filter({ hasText: kind }).click()
-    await page.getByRole('button', { name: 'Continuar', exact: true }).click()
-    await page.getByRole('textbox', { name: 'Nome', exact: true }).fill(name)
-    await page.getByRole('button', { name: 'Criar', exact: true }).click()
+  async function create(kind: 'texture' | 'sky', name: string) {
+    await criarFolha(page, kind, name)
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
   }
   try {
     await page.goto('/?nivel=explorer')
-    await create('Textura', 'textura-teste')
+    await create('texture', 'textura-teste')
     await expect(page.getByRole('button', { name: /: Médio$/ })).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -486,7 +480,7 @@ test('textura e céu preservam pintura, ajustes e desfazer', async ({ browser },
     await expect(page.getByRole('button', { name: 'Refazer', exact: true })).toBeEnabled()
     await page.getByRole('button', { name: 'Voltar para a galeria', exact: true }).click()
     checks.push('texture uses named tools and medium brush; real stroke supports undo and return')
-    await create('Céu', 'ceu-teste')
+    await create('sky', 'ceu-teste')
     await page.getByRole('slider', { name: 'Altura do sol', exact: true }).focus()
     await page.keyboard.press('ArrowRight')
     await expect(page.getByRole('button', { name: 'Desfazer', exact: true })).toBeEnabled()

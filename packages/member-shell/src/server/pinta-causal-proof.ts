@@ -1,3 +1,4 @@
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import 'server-only'
 import { creationStorageKey, PINTA_INVENTORY_READER_VERSION } from '@sistemazero/core/creations'
 import {
@@ -136,6 +137,7 @@ export async function attestPintaMember(
   plan: PintaMemberPlan,
   loadRelated: (itemId: string) => Promise<PintaMemberPlan>,
   signal: AbortSignal,
+  onVerifiedContent?: (content: PedagogicalVerifiedContent) => void,
 ): Promise<PintaCausalAttestation> {
   const { binding, member } = plan
   if (!belongsToPintaActor(binding.namespace, actor) || Date.parse(binding.expiresAt) <= Date.now())
@@ -232,6 +234,7 @@ export async function attestPintaMember(
   }
 
   if (!existing) await seal(storage, sealedKey, proposed, expected, signal)
+  onVerifiedContent?.(proposed.pedagogicalContent)
   return { purpose: 'pinta-unit-content-v1', binding, manifest: proposed.manifest, transitions }
 }
 

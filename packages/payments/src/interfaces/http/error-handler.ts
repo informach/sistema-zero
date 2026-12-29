@@ -11,6 +11,7 @@ import {
 import type { Logger } from '@sistemazero/core/logging'
 import { ValidationError as ElysiaValidationError } from 'elysia'
 import { paymentWasNotCreated } from '../../application/payment-creation-outcome'
+import { ParentReauthRequiredError } from '../../domain/family-billing/family-billing'
 import { EfiGatewayError } from '../../infrastructure/gateways/efi/efi.errors'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
 
@@ -19,6 +20,9 @@ export type { ErrorEnvelope }
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
   VALIDATION_ERROR: 400,
+  // Melhoria do admin, Lote 12: contas de teste.
+  METRICS_EXCLUSION_CONFLICT: 409,
+  METRICS_EXCLUSION_NOT_FOUND: 404,
   INVALID_STATE_TRANSITION: 409,
   PAYMENT_NOT_FOUND: 404,
   IDEMPOTENCY_CONFLICT: 409,
@@ -31,9 +35,37 @@ const DOMAIN_STATUS: Record<string, number> = {
   PAYMENT_NOT_REFUNDABLE: 409,
   REFUND_NOT_SUPPORTED: 422,
   REFUND_IN_PROGRESS: 409,
+  CREDIT_SOURCE_BUSY: 409,
+  CREDIT_IN_USE: 409,
+  CREDIT_NOT_AVAILABLE: 422,
+  CREDIT_RESERVATION_REFUSED: 422,
+  CREDIT_APPLICATION_CONFLICT: 409,
+  CREDIT_APPLICATION_NOT_FOUND: 404,
+  COURSE_CREDIT_NOT_ELIGIBLE: 422,
+  COURSE_CREDIT_SOURCE_BUSY: 409,
+  COURSE_CREDIT_FAMILY_TAKEN: 409,
+  COURSE_CREDIT_CONFLICT: 409,
+  COURSE_CREDIT_NOT_FOUND: 404,
+  COURSE_CREDIT_IN_USE: 409,
+  COURSE_CREDIT_REFUND_ACK_REQUIRED: 409,
+  PARTIAL_REFUND_CONFLICT: 409,
+  PARTIAL_REFUND_NOT_SUPPORTED: 422,
+  // Mudança do valor recorrente (proposta Família): outra em andamento / agora não dá.
+  RECURRING_AMOUNT_CONFLICT: 409,
+  RECURRING_REVIEW_AUTHORITY_UNAVAILABLE: 503,
+  RECURRING_AMOUNT_UNAVAILABLE: 409,
+  RECURRING_AMOUNT_LOOKUP_UNAVAILABLE: 503,
+  // Ainda sem prova de que as cobranças não foram pagas: o funil repete, nunca libera às cegas.
+  COURSE_CREDIT_RELEASE_PENDING: 503,
   SUBSCRIPTION_OPERATION_IN_PROGRESS: 409,
   SUBSCRIPTION_CANCELLATION_PENDING: 409,
+  SUBSCRIPTION_PAUSE_UNAVAILABLE: 409,
   RECOVERY_CONFIGURATION_UNAVAILABLE: 409,
+  // Cobrança da família (Mesa da família, lote 6).
+  FAMILY_BILLING_SCOPE_REQUIRED: 403,
+  FAMILY_BILLING_UNAVAILABLE: 503,
+  FAMILY_SUBSCRIPTION_ACTION_TAKEN: 409,
+  PARENT_REAUTH_REQUIRED: 403,
 }
 
 /**
@@ -44,7 +76,13 @@ export function buildErrorResponse(input: {
   code: string | number
   error: unknown
   logger: Logger
-}): { status: number; body: ErrorEnvelope & { paymentCreation?: 'not_started' } } {
+}): {
+  status: number
+  body: ErrorEnvelope & {
+    error: ErrorEnvelope['error'] & { maxAgeSeconds?: number }
+    paymentCreation?: 'not_started'
+  }
+} {
   const { error, code } = input
 
   if (error instanceof UnauthorizedError)
@@ -57,6 +95,15 @@ export function buildErrorResponse(input: {
   if (error instanceof PayloadTooLargeError) {
     return { status: 413, body: envelope('PAYLOAD_TOO_LARGE', error.message) }
   }
+
+  // "Confirmar que é você": o Família lê o `maxAgeSeconds` junto do código (modelo do funil).
+  if (error instanceof ParentReauthRequiredError)
+    return {
+      status: 403,
+      body: {
+        error: { code: error.code, message: error.message, maxAgeSeconds: error.maxAgeSeconds },
+      },
+    }
 
   if (error instanceof DomainError) {
     return {

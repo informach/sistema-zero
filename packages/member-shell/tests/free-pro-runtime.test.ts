@@ -36,7 +36,7 @@ function project() {
           type: 'module',
           scripts: { dev: 'vite', build: 'vite build' },
           dependencies: { three: '0.184.0' },
-          devDependencies: { vite: '8.1.6', typescript: '5.9.3' },
+          devDependencies: { vite: '8.1.7', typescript: '5.9.3' },
         }),
       },
       'index.html': { kind: 'file' as const, content: '<canvas id="tela"></canvas>' },

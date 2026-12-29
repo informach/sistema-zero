@@ -1,9 +1,12 @@
+import { AvisoDeFalha, Botao } from '@sistemazero/ui/kids'
 import { PensaMissionPanel } from '@sistemazero/ui/pensa-mission-panel'
+import { Download } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { findExtensionConflict } from '../extensions/compatibility'
 import { useProjectStore, useProjectStoreApi } from '../state/projectStore'
 import { useStudioTutor } from './tutor'
 import type { StudioTaskSession } from './types'
+import { useLugarDasOpcoes } from './use-lugar-das-opcoes'
 
 export function TaskGuidePanel({ session }: { session: StudioTaskSession }) {
   const store = useProjectStoreApi()
@@ -17,8 +20,13 @@ export function TaskGuidePanel({ session }: { session: StudioTaskSession }) {
   const installed = required.every((id) =>
     project?.installedExtensions.some((extension) => extension.id === id),
   )
+  const lugar = useLugarDasOpcoes(!session.collapsed, (aberto) =>
+    session.onCollapsedChange(!aberto),
+  )
   const panelSession: StudioTaskSession = {
     ...session,
+    collapsed: !lugar.aberto,
+    onCollapsedChange: (fechado) => lugar.onMudar(!fechado),
     blockedReason:
       session.blockedReason ??
       (setup && !installed
@@ -71,7 +79,7 @@ export function TaskGuidePanel({ session }: { session: StudioTaskSession }) {
         }
       }
     } catch {
-      setError('Não consegui abrir as ferramentas agora. Tente novamente.')
+      setError('Não consegui abrir as ferramentas agora. Tente de novo.')
     } finally {
       installation.current = false
       setInstalling(false)
@@ -81,23 +89,25 @@ export function TaskGuidePanel({ session }: { session: StudioTaskSession }) {
     <PensaMissionPanel
       key={`${session.mission.id}:${session.mission.contentRevision}`}
       session={panelSession}
-      recovery={error ? <p role="alert">{error}</p> : null}
+      recovery={error ? <AvisoDeFalha>{error}</AvisoDeFalha> : null}
     >
       {setup ? (
-        <div className="sz-tool-mission-content__item">
-          {installed ? (
-            <p role="status">Já está preparada.</p>
-          ) : (
-            <button
-              type="button"
-              className="sz-tool-mission-panel__btn sz-tool-mission-panel__btn--small"
+        installed ? (
+          <p role="status" className="kz-apoio">
+            Já está preparada.
+          </p>
+        ) : (
+          <div className="kz-acoes">
+            <Botao
+              papel="outro"
+              icone={Download}
               disabled={Boolean(session.blockedReason) || installing}
               onClick={() => void install()}
             >
               Instalar ferramentas recomendadas
-            </button>
-          )}
-        </div>
+            </Botao>
+          </div>
+        )
       ) : null}
     </PensaMissionPanel>
   )

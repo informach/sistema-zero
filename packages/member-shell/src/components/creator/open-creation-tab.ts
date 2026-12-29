@@ -7,8 +7,8 @@
  * Safari do iPad bloqueia o `window.open` feito depois de um `await`, então a aba nasce no
  * gesto e aqui só recebe o endereço. Sem ela (ou já fechada), abre como sempre.
  */
-export function openDrawingInPinta(drawingId: string, tab?: Window | null): void {
-  openInNewTab(`/pinta?desenho=${encodeURIComponent(drawingId)}`, tab)
+export function openDrawingInPinta(drawingId: string, tab?: Window | null, pose?: boolean): void {
+  openInNewTab(`/pinta?desenho=${encodeURIComponent(drawingId)}${pose ? '&pose=1' : ''}`, tab)
 }
 
 export function openCreationInMolda(creationId: string): void {

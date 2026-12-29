@@ -1,0 +1,646 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-grupo-jardim",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 301,
+      "y": 136,
+      "escala": 1.16
+    }
+  ],
+  "retomada": {
+    "arte": "faisca-grupo-quarto",
+    "em": "aqui no jardim",
+    "duracao": 0.4
+  },
+  "pecas": [
+    {
+      "id": "prateleira",
+      "arte": "faisca-grupo-prateleira",
+      "x": 533,
+      "y": 643,
+      "escala": 1,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "fundo-carro",
+      "arte": "faisca-grupo-fundo-carro",
+      "x": 631,
+      "y": 396,
+      "escala": 1,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "carrinho-vermelho",
+      "arte": "faisca-grupo-carro-sol",
+      "x": 667,
+      "y": 207,
+      "escala": 1,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.02,
+            "vez": 1
+          },
+          "x": 666,
+          "y": 470,
+          "duracao": 0.6,
+          "arco": 45
+        }
+      ]
+    },
+    {
+      "id": "carrinho-azul",
+      "arte": "faisca-grupo-carro-mar",
+      "x": 871,
+      "y": 207,
+      "escala": 1,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "carrinhos",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 873,
+          "y": 470,
+          "duracao": 0.61,
+          "arco": 35
+        }
+      ]
+    },
+    {
+      "id": "cesto-carro",
+      "arte": "faisca-grupo-caixa-carro",
+      "x": 631,
+      "y": 396,
+      "escala": 1,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "tampa-carro",
+      "arte": "faisca-grupo-tampa-carro",
+      "x": 625,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "juntar",
+        "offset": -0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "fundo-bloco",
+      "arte": "faisca-grupo-fundo-bloco",
+      "x": 1165,
+      "y": 396,
+      "escala": 1,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "pilha",
+      "arte": "faisca-grupo-blocos",
+      "x": 1217,
+      "y": 184,
+      "escala": 0.98,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "bloquinhos",
+            "offset": 0.01,
+            "vez": 1
+          },
+          "x": 1215,
+          "y": 467,
+          "duracao": 0.58,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "id": "bloco",
+      "arte": "faisca-grupo-cubo",
+      "x": 1422,
+      "y": 225,
+      "escala": 1.23,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "bloquinhos",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 1421,
+          "y": 470,
+          "duracao": 0.6,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "id": "cesto-bloco",
+      "arte": "faisca-grupo-caixa-bloco",
+      "x": 1165,
+      "y": 396,
+      "escala": 1,
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "tampa-bloco",
+      "arte": "faisca-grupo-tampa-bloco",
+      "x": 1159,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "juntar",
+        "offset": -0.06999999999999998,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": 0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "casa-flor",
+      "arte": "faisca-grupo-casinha",
+      "x": 553,
+      "y": 218,
+      "escala": 1,
+      "de": "eu fiz"
+    },
+    {
+      "id": "casa-abelha",
+      "arte": "faisca-grupo-casinha",
+      "x": 1303,
+      "y": 218,
+      "escala": 1,
+      "de": {
+        "fala": "eu fiz",
+        "offset": 0.25,
+        "vez": 1
+      }
+    },
+    {
+      "id": "caule",
+      "arte": "faisca-grupo-caule",
+      "x": 712,
+      "y": 451,
+      "escala": 0.81,
+      "de": "mora a flor"
+    },
+    {
+      "id": "flor",
+      "arte": "flor",
+      "x": 705,
+      "y": 363,
+      "escala": 0.91,
+      "de": "mora a flor"
+    },
+    {
+      "id": "terra",
+      "arte": "faisca-grupo-solo",
+      "x": 651,
+      "y": 554,
+      "escala": 0.87,
+      "de": "ela cresce"
+    },
+    {
+      "id": "raizes",
+      "arte": "faisca-grupo-raiz",
+      "x": 651,
+      "y": 554,
+      "escala": 0.87,
+      "de": "presa na terra"
+    },
+    {
+      "id": "abelha",
+      "arte": "abelha",
+      "x": 1204,
+      "y": 285,
+      "escala": 1.04,
+      "de": "mora a abelha",
+      "mover": [
+        {
+          "em": "mora a abelha",
+          "x": 1444,
+          "y": 383,
+          "duracao": 0.87,
+          "arco": 45
+        },
+        {
+          "em": "ela se mexe",
+          "x": 1402,
+          "y": 361,
+          "duracao": 0.46,
+          "arco": 8
+        },
+        {
+          "em": "voa e vai",
+          "x": 1450,
+          "y": 346,
+          "duracao": 0.39,
+          "arco": 25
+        },
+        {
+          "em": "vai atrás",
+          "x": 1444,
+          "y": 383,
+          "duracao": 0.54,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "arvore",
+      "arte": "faisca-grupo-arvore",
+      "x": 1560,
+      "y": 655,
+      "escala": 0.85,
+      "de": "uma árvore",
+      "mover": [
+        {
+          "em": "uma árvore",
+          "x": 919,
+          "y": 655,
+          "duracao": 0.91,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "id": "peixe",
+      "arte": "faisca-grupo-aquario",
+      "x": 1639,
+      "y": 693,
+      "escala": 0.87,
+      "de": "um peixinho",
+      "mover": [
+        {
+          "em": "um peixinho",
+          "x": 1165,
+          "y": 693,
+          "duracao": 0.77,
+          "arco": 19
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": 0.42,
+      "segundos": 1.57
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "coloca os carrinhos",
+      "segundos": 1.09,
+      "alvo": "carrinho-vermelho"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "bloquinhos",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "segundos": 1,
+      "alvo": "pilha"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "juntar",
+        "offset": -0.2,
+        "vez": 1
+      },
+      "segundos": 0.64,
+      "alvo": "tampa-carro"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "aqui no jardim",
+        "offset": 0.43,
+        "vez": 1
+      },
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "na primeira",
+        "offset": 0.13,
+        "vez": 1
+      },
+      "segundos": 1.44,
+      "alvo": "casa-flor"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "na outra mora",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "segundos": 1.56,
+      "alvo": "casa-abelha"
+    },
+    {
+      "ator": "helena",
+      "pose": "surpresa",
+      "em": "olha quem",
+      "segundos": 0.96
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "uma árvore",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "segundos": 1.64
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "cada um vai",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "segundos": 1.19,
+      "alvo": "peixe"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": {
+        "fala": "aponte",
+        "offset": 0.3,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "segure esse",
+        "offset": 0.68,
+        "vez": 1
+      },
+      "segundos": 2.2
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": {
+        "fala": "juntar",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -134,
+          "dy": -96,
+          "escala": 1.42
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "cesto-carro",
+      "de": {
+        "fala": "juntar",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "aqui no jardim",
+        "offset": -0.5,
+        "vez": 1
+      },
+      "zoom": 1.5,
+      "centroX": 1115,
+      "centroY": 530,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0.4
+    },
+    {
+      "plano": "proximo",
+      "alvo": "casa-flor",
+      "de": {
+        "fala": "mora a flor",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na outra mora",
+        "offset": -0.35,
+        "vez": 1
+      },
+      "zoom": 1.91,
+      "centroX": 780,
+      "centroY": 466,
+      "compor": [
+        {
+          "ids": ["helena", "casa-abelha"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "casa-abelha",
+      "de": {
+        "fala": "mora a abelha",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha quem",
+        "offset": -0.76,
+        "vez": 1
+      },
+      "zoom": 1.8,
+      "centroX": 1385,
+      "centroY": 440,
+      "compor": [
+        {
+          "ids": ["helena", "casa-flor", "caule", "flor", "terra", "raizes"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "segure esse",
+        "offset": 0.11,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -146,
+          "dy": -171,
+          "escala": 1.82
+        },
+        {
+          "ids": [
+            "casa-flor",
+            "casa-abelha",
+            "caule",
+            "flor",
+            "terra",
+            "raizes",
+            "abelha",
+            "arvore",
+            "peixe"
+          ],
+          "dx": 230,
+          "dy": 14,
+          "escala": 0.9
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "abelha": 0.8,
+    "efeitos": [
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "carrinhos",
+          "offset": 0.59,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "bloquinhos",
+          "offset": 0.61,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "juntar",
+          "offset": 0.23,
+          "vez": 1
+        },
+        "volume": 0.54
+      },
+      {
+        "efeito": "jardim",
+        "em": {
+          "fala": "aqui no jardim",
+          "offset": 0.25,
+          "vez": 1
+        },
+        "volume": 0.8
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Guardar carrinhos na caixa com o mesmo desenho",
+      "ilustracao": "cesto-carro"
+    },
+    {
+      "acao": "Observar como a raiz prende a planta à terra",
+      "ilustracao": "raizes"
+    },
+    {
+      "acao": "Escolher uma casa para o peixe",
+      "ilustracao": "peixe"
+    }
+  ]
+}

@@ -22,6 +22,17 @@ export interface AuthTokens {
   refreshExpiresIn: number
 }
 
+/**
+ * Só o access novo da MESMA sessão (`POST /auth/session/step-up`): o Auth renova o `auth_time` sem
+ * consumir nem trocar o refresh, então não devolve `refreshToken`.
+ */
+export interface AuthSessionAccessToken {
+  accessToken: string
+  tokenType: 'Bearer'
+  expiresIn: number
+  refreshExpiresIn: number
+}
+
 // JWKS remoto (RS256 do auth em PRODUÇÃO, via gateway) — singleton por processo;
 // o jose cuida do cache/cooldown/rotação das chaves.
 let jwks: ReturnType<typeof createRemoteJWKSet> | undefined
@@ -58,6 +69,9 @@ function verifyOptions(): JWTVerifyOptions {
 }
 
 function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
+  // Revisão da 5.4: o token do convidado gratuito do Multiplayer (claim `guest`) só vale na borda,
+  // para o próprio perfil, o convite e a sala. Nunca vira sessão de app.
+  if (payload.guest !== undefined) return null
   // Pina o TIPO do token: só `typ: 'access'` autoriza (espelha o `toClaims` do
   // auth). Hoje o access JWT é o único assinado pela chave, mas um JWT futuro de
   // outro tipo (ex.: verificação de e-mail) assinado pela MESMA chave — com mesmo
@@ -140,14 +154,31 @@ export async function getRefreshToken(): Promise<string | null> {
   return (await cookies()).get(REFRESH_COOKIE)?.value ?? null
 }
 
+/** Os atributos de escrita dos cookies de sessão (o login, a rotação e a confirmação de identidade). */
+function sessionCookieBase() {
+  return { httpOnly: true, sameSite: 'lax' as const, secure: isProd(), path: '/' }
+}
+
 export async function setSessionCookies(tokens: AuthTokens, signal?: AbortSignal): Promise<void> {
   const store = signal ? await awaitWithSignal(cookies, signal) : await cookies()
   signal?.throwIfAborted()
-  const base = { httpOnly: true, sameSite: 'lax' as const, secure: isProd(), path: '/' }
+  const base = sessionCookieBase()
   // O access cookie persiste pela vida do refresh; o exp do JWT (curto) é o que
   // dispara o refresh-on-401 nas chamadas de dados.
   store.set(ACCESS_COOKIE, tokens.accessToken, { ...base, maxAge: tokens.refreshExpiresIn })
   store.set(REFRESH_COOKIE, tokens.refreshToken, { ...base, maxAge: tokens.refreshExpiresIn })
+}
+
+/**
+ * Regrava SÓ o access (a confirmação de identidade), com os mesmos atributos do login: o refresh
+ * vigente continua sendo a credencial da sessão, e o cookie dele fica como está.
+ */
+export async function setAccessCookie(tokens: AuthSessionAccessToken): Promise<void> {
+  const store = await cookies()
+  store.set(ACCESS_COOKIE, tokens.accessToken, {
+    ...sessionCookieBase(),
+    maxAge: tokens.refreshExpiresIn,
+  })
 }
 
 export async function clearSessionCookies(signal?: AbortSignal): Promise<void> {

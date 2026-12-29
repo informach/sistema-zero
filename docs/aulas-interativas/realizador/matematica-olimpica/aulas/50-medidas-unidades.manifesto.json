@@ -1,0 +1,288 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-50-medidas-unidades",
+  "title": "Comprimento, massa e capacidade: a unidade importa",
+  "blocks": [
+    {
+      "key": "video-50-ideia",
+      "plannedVideo": "Título: A caixa térmica da bicicleta\n\nFala integral e direção visual no roteiro 50-medidas-unidades.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-50-aplicar",
+      "plannedVideo": "Título: O galão do escritório\n\nFala integral e direção visual no roteiro 50-medidas-unidades.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: Antes de subtrair, as duas medidas vão para a mesma unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Primeiro, tudo em gramas: quantos gramas a caixa aguenta?",
+                "hints": [
+                  "Quilo para grama: cada 1 kg vale 1000 g.",
+                  "Depois ponha pesos até o ponteiro tocar a linha vermelha."
+                ],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 1,
+                  "kg": 7,
+                  "ja": 6140,
+                  "escala": 6000,
+                  "pesos": [200, 20],
+                  "conta": true,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "A caixa aguenta 7 kg e já tem 6140 g. Ainda cabe mais de meio quilo?",
+                    "opcoes": ["Mais de meio quilo", "Menos de meio quilo"]
+                  },
+                  "situacao": {
+                    "contexto": "A bagagem de um voo pode ter até 23 kg. A mala já pesa 21800 g. Quantos gramas ainda dá para colocar?",
+                    "metodos": [
+                      "Subtrair direto: 21800 − 23",
+                      "Ir colocando até a balança acusar",
+                      "Passar 23 kg para gramas e subtrair"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 1200 g?",
+                    "razoes": [
+                      "Porque 1200 g parece razoável para uma mala.",
+                      "As duas medidas estão em gramas antes da conta: 23 kg = 23000 g.",
+                      "Porque é só tirar o número menor do maior."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 7000,
+                      "erros": [
+                        {
+                          "valor": 70,
+                          "fala": "1 kg são 1000 g. 70 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 700,
+                          "fala": "1 kg são 1000 g. 700 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 860,
+                      "erros": [
+                        {
+                          "valor": 6133,
+                          "fala": "7 está em quilos e 6140 em gramas."
+                        },
+                        {
+                          "valor": 760,
+                          "fala": "Confira somando: 6140 + 760 não chega a 7000."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 7 kg são 7000 g, e 7000 − 6140 = 860. A caixa ainda recebe 860 g.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Isso mistura kg com g, e o resultado não tem sentido. Primeiro, 23 kg = 23000 g.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos gramas ainda cabem.",
+                      "É a mesma matemática da aula: 23000 − 21800 = 1200. Ainda cabem 1200 g."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Parecer não garante: com 22500 g na mala, caberiam só 500 g.",
+                      "Isso! 7 kg são 7000 g, e 7000 − 6140 = 860. A caixa ainda recebe 860 g.",
+                      "21800 − 23 também tira o menor do maior e dá 21777: unidades misturadas."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: Completar até o limite e subtrair dão o mesmo resultado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora outra caixa. Comece passando o limite para gramas.",
+                "hints": [
+                  "Passe os quilos para gramas antes de qualquer conta.",
+                  "Depois complete até a linha vermelha."
+                ],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 2,
+                  "kg": 9,
+                  "ja": 8655,
+                  "escala": 8000,
+                  "pesos": [100, 15],
+                  "conta": false,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "Agora aguenta 9 kg e já tem 8655 g. Cabe mais ou menos do que coube na primeira caixa?",
+                    "opcoes": ["Mais que na primeira", "Menos que na primeira"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma receita para vender na feira pede 2 L de leite. Você tem 3 caixas de 500 mL. Quantos mL faltam?",
+                    "metodos": [
+                      "Passar 2 L para 2000 mL e comparar",
+                      "Ver que 3 caixas passam de 2 litros",
+                      "Comprar mais uma caixa por garantia"
+                    ],
+                    "pergunta": "O que garante que faltam 500 mL?",
+                    "razoes": [
+                      "Porque uma caixa a mais sempre resolve.",
+                      "Porque litro e mililitro valem o mesmo.",
+                      "Tudo em mL: 2 L = 2000 mL e 3 × 500 = 1500 mL; a diferença é 500."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 9000,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "1 kg são 1000 g. 90 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 900,
+                          "fala": "1 kg são 1000 g. 900 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 345,
+                      "erros": [
+                        {
+                          "valor": 8646,
+                          "fala": "9 está em quilos e 8655 em gramas."
+                        },
+                        {
+                          "valor": 245,
+                          "fala": "Confira somando: 8655 + 245 não chega a 9000."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 9 kg são 9000 g, e 8655 + 345 = 9000. Cabem mais 345 g.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 3 × 500 = 1500 mL, e 2000 − 1500 = 500 mL faltam.",
+                      "3 é mais que 2, mas são caixas de 500 mL: 1500 mL ainda é menos que 2000 mL.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos mL faltam."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Comprar não é a conta: se a receita pedisse 3 L, faltariam 1500 mL.",
+                      "Não valem: 1 L tem 1000 mL. Sem converter, 2 e 1500 não se comparam.",
+                      "Isso! 9 kg são 9000 g, e 8655 + 345 = 9000. Cabem mais 345 g."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A caixa térmica da bicicleta",
+      "objective": "Converter quilogramas em gramas, metros em centímetros e litros em mililitros antes de comparar ou subtrair, calcular quanto ainda cabe até um limite completando ou subtraindo na mesma unidade e conferir somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-50-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-50-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O galão do escritório",
+      "objective": "Converter quilogramas em gramas, metros em centímetros e litros em mililitros antes de comparar ou subtrair, calcular quanto ainda cabe até um limite completando ou subtraindo na mesma unidade e conferir somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-50-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-50-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Converter quilogramas em gramas, metros em centímetros e litros em mililitros antes de comparar ou subtrair, calcular quanto ainda cabe até um limite completando ou subtraindo na mesma unidade e conferir somando.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+}

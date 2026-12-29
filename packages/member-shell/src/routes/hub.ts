@@ -1,5 +1,8 @@
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import 'server-only'
 import { randomUUID } from 'node:crypto'
+import { isInstitutionGrade } from '@sistemazero/core/institutions'
+import { ProtectedHubReportBodySchema } from '@sistemazero/helpdesk-contracts/protected-reports'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
@@ -27,8 +30,11 @@ import type { HubClient, MembersAudience, MembersClient } from '../server/client
 import type { GatewayResponse } from '../server/gateway'
 import { optimizeImage, optimizeUgcImage, UnsupportedImageError } from '../server/image-optimizer'
 import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '../server/media'
+import { capturePrivateReviewReadWindow } from '../server/pinta-lesson-read-view'
 import { r2PresignGetUgc, r2PresignPutUgc, r2PutObject, r2PutObjectUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
+import { createCommunityAgreementsRoutes } from './community-agreements'
+import { createFamilyShowcaseRoute } from './family-showcase'
 
 export type HubRoutes = ReturnType<typeof createHubRoutes>
 
@@ -41,6 +47,7 @@ const okRedacted = (r: GatewayResponse, viewerId: string | null) =>
 const BODY = z.string().min(1).max(50_000)
 const ATTACHMENT_IDS = z.array(z.string().uuid()).max(HUB_ATTACHMENT_LIMITS.maxPerPost).optional()
 const CreateThread = z.object({
+  targetAgeBand: AgeBandSchema.optional(),
   title: z.string().min(1).max(300),
   body: BODY,
   // Referência opcional a um jogo do Mural ("Mostrar meu jogo no Clube") — o hub valida
@@ -51,11 +58,15 @@ const CreateThread = z.object({
 const CreateComment = z.object({
   body: BODY,
   replyToId: z.string().uuid().nullish(),
+  // "Mostrar um jogo" na resposta do Clube: o hub confere que ele está no Mural.
+  playId: z.string().uuid().nullish(),
   attachmentIds: ATTACHMENT_IDS,
 })
 const EditBody = z.object({ body: BODY, version: z.number().int().nonnegative() })
 const ReactBody = z.object({ emoji: z.string().min(1).max(16) })
-const ReportBody = z.object({ reason: z.string().min(1).max(1000) })
+const ReportBody = ProtectedHubReportBodySchema
+/** Pedido de revisão (lote 7): o que a pessoa conta à equipe. */
+const AppealBody = z.object({ message: z.string().trim().min(1).max(1000) })
 
 const ATTACHMENT_KINDS = ['image', 'pdf', 'document', 'audio', 'video'] as const
 const PresignBody = z.object({
@@ -80,6 +91,25 @@ function num(raw: string | null): number | undefined {
   if (raw === null) return undefined
   const n = Number(raw)
   return Number.isFinite(n) ? n : undefined
+}
+
+/**
+ * Mesa da família, lote 5: "Mais recentes" (`order=desc` com o cursor `before`) e a resposta
+ * apagada pelo autor (`apagadas=1`). Valor fora do vocabulário é ignorado (a página de sempre); o
+ * Hub recusa a mistura de cursores.
+ */
+function commentOrder(params: URLSearchParams): {
+  order?: 'asc' | 'desc'
+  before?: string
+  apagadas?: boolean
+} {
+  const order = params.get('order')
+  const before = params.get('before')
+  return {
+    ...(order === 'asc' || order === 'desc' ? { order } : {}),
+    ...(before ? { before } : {}),
+    ...(params.get('apagadas') === '1' ? { apagadas: true } : {}),
+  }
 }
 
 async function readJson(req: Request): Promise<unknown> {
@@ -109,6 +139,7 @@ export function createHubRoutes(deps: {
   session: SessionModule
   /** Vitrine do app — `kids` liga rosto+aura+nome de TODOS os autores (ver `okRedactedWithAvatars`). */
   audience: MembersAudience
+  muralPedidos?: import('../server/mural-pedido-gate').MuralPedidoGate
 }) {
   const { hub, members, media, session, audience } = deps
   // Só o Clube/Mural KIDS mostra rosto+aura+nome de todos; no adulto, nome, foto e a etapa da
@@ -127,37 +158,39 @@ export function createHubRoutes(deps: {
     r: GatewayResponse,
     vid: string | null,
   ): Promise<NextResponse> => {
-    if (!revealAuthors) {
-      const ids = [...collectAuthorIds(r.body)]
-      const identities = new Map<string, AdultPublicIdentity>()
-      try {
-        for (let offset = 0; offset < ids.length; offset += 100) {
-          const response = await members.getAdultPublicIdentities(ids.slice(offset, offset + 100))
-          if (response.status === 200)
-            for (const { userId, ...identity } of response.body?.identities ?? [])
-              identities.set(userId, identity)
-        }
-      } catch {
-        /* Public identities fail closed; the forum remains readable. */
+    const adultIds = [...collectAuthorIds(r.body, new Set(), 'adult_account')],
+      identities = new Map<string, AdultPublicIdentity>()
+    try {
+      for (let offset = 0; offset < adultIds.length; offset += 100) {
+        const batch = adultIds.slice(offset, offset + 100),
+          response = await members.getAdultPublicIdentities(batch)
+        if (response.status === 200)
+          for (const { userId, ...identity } of response.body?.identities ?? [])
+            if (batch.includes(userId)) identities.set(userId, identity)
       }
-      return NextResponse.json(
-        redactAuthors(attachAdultPublicIdentities(r.body, identities), vid),
-        { status: r.status },
-      )
+    } catch {
+      /* Opt-in adulto indisponível: a projeção remove nome/foto/etapa anteriores. */
     }
-    const ids = [...collectAuthorIds(r.body)]
-    if (ids.length > 0) {
+    let projected = attachAdultPublicIdentities(r.body, identities)
+    const profileIds = [...collectAuthorIds(r.body, new Set(), 'learner_profile')]
+    if (revealAuthors && profileIds.length) {
       try {
-        const res = await members.listAvatarsByProfileIds(ids)
-        if (res.status === 200 && res.body?.avatars) {
-          const enriched = attachAuthorAvatars(r.body, res.body.avatars)
-          return NextResponse.json(redactAuthors(enriched, vid, true), { status: r.status })
-        }
+        const response = await members.listAvatarsByProfileIds(profileIds)
+        if (response.status === 200 && response.body?.avatars)
+          projected = attachAuthorAvatars(projected, response.body.avatars)
       } catch {
-        // best-effort — segue sem avatar (nunca derruba a carga do fórum).
+        /* Avatar público auxiliar indisponível. */
       }
     }
-    return NextResponse.json(redactAuthors(r.body, vid, true), { status: r.status })
+    return NextResponse.json(
+      redactAuthors(
+        projected,
+        vid,
+        revealAuthors,
+        revealAuthors ? 'learner_profile' : 'adult_account',
+      ),
+      { status: r.status },
+    )
   }
 
   const impersonationReadonly = () =>
@@ -201,12 +234,48 @@ export function createHubRoutes(deps: {
       // `sort` = filtros do Mural; valor fora da lista cai na ordem padrão (o hub
       // recusaria com 400, e um filtro não pode derrubar a página).
       const rawSort = url.searchParams.get('sort')
+      // Os filtros do mural da instituição (lote 17): o ano do autor (vocabulário do core) e "Os
+      // meus" (`mine=1`). Outro valor é pedido torto da própria tela: 400, nunca a lista inteira.
+      const rawGrade = url.searchParams.get('grade')
+      const rawMine = url.searchParams.get('mine')
+      // "Minha turma" (Arquiteto, prancha C1): só os autores da turma da oficina ao vivo.
+      const origin = url.searchParams.get('origin')
+      if (origin !== null && origin !== 'team' && origin !== 'community') return invalid()
+      const rawTurma = url.searchParams.get('turma')
+      if (rawGrade !== null && !isInstitutionGrade(rawGrade)) return invalid()
+      if (rawMine !== null && rawMine !== '1') return invalid()
+      if (rawTurma !== null && (rawTurma !== '1' || audience !== 'kids')) return invalid()
+      // "Minha turma": os autores da turma da oficina ao vivo vão ao hub, que filtra ANTES de
+      // paginar. Sem turma (ou sem resposta), lista vazia: a tela oferece "Toda a faixa".
+      const turma =
+        rawTurma === '1'
+          ? await Promise.all([members.getMyClass().catch(() => null), viewerId()]).then(
+              ([read, me]) => {
+                const classroom = read?.status === 200 ? read.body?.classroom : null
+                return classroom && me
+                  ? [me, ...classroom.classmates.map((mate) => mate.profileId)].slice(0, 60)
+                  : // Sem turma: um id que não existe, para o hub devolver a página vazia (um
+                    // parâmetro vazio poderia sumir no caminho e trazer a faixa inteira).
+                    ['00000000-0000-0000-0000-000000000000']
+              },
+            )
+          : null
       const [r, vid] = await Promise.all([
         hub.listThreads(id, {
+          ...(origin ? { origin } : {}),
+          ...(turma ? { authors: turma } : {}),
           cursor: url.searchParams.get('cursor') ?? undefined,
           limit: num(url.searchParams.get('limit')),
           challenge: /^m:\d{4}-\d{2}$/.test(rawChallenge) ? rawChallenge : undefined,
           sort: rawSort === 'recent' || rawSort === 'plays' ? rawSort : undefined,
+          ...(rawGrade !== null && isInstitutionGrade(rawGrade) ? { grade: rawGrade } : {}),
+          ...(rawMine === '1' ? { mine: true } : {}),
+          // O cartão do Mural do Construtor (só o pedido exato liga; outro valor é ignorado).
+          ...(url.searchParams.get('primeiroComentario') === '1'
+            ? { primeiroComentario: true }
+            : {}),
+          // "Sem resposta" (Comunidade do Família, lote 5): só o pedido exato liga.
+          ...(url.searchParams.get('semResposta') === '1' ? { semResposta: true } : {}),
         }),
         viewerId(),
       ])
@@ -221,6 +290,7 @@ export function createHubRoutes(deps: {
       if (!id) return invalid()
       const r = await hub.createThread(id, {
         title: parsed.data.title,
+        targetAgeBand: parsed.data.targetAgeBand,
         // Neutraliza imagem externa no corpo de UGC (pixel-rastreador) já na origem.
         body: stripImageMarkdown(parsed.data.body),
         // Referência a um jogo do Mural ("Mostrar meu jogo") — o hub valida a visibilidade.
@@ -228,6 +298,18 @@ export function createHubRoutes(deps: {
         attachmentIds: parsed.data.attachmentIds,
       })
       return okRedactedWithAvatars(r, await viewerId())
+    },
+  }
+
+  /**
+   * Os murais da criança (lote 17, `GET /api/hub/my-walls`): o que o menu mostra e onde o
+   * Compartilhar publica. Só no Kids (no adulto, 404); quem decide é o hub, pelo vínculo do token.
+   */
+  const hubMyWalls = {
+    GET: async () => {
+      if (audience !== 'kids')
+        return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+      return ok(await hub.myWalls())
     },
   }
 
@@ -265,6 +347,7 @@ export function createHubRoutes(deps: {
         hub.listComments(id, {
           after: url.searchParams.get('after') ?? undefined,
           limit: num(url.searchParams.get('limit')),
+          ...commentOrder(url.searchParams),
         }),
         viewerId(),
       ])
@@ -281,6 +364,7 @@ export function createHubRoutes(deps: {
         // Neutraliza imagem externa no corpo de UGC (pixel-rastreador) já na origem.
         body: stripImageMarkdown(parsed.data.body),
         replyToId: parsed.data.replyToId ?? null,
+        ...(parsed.data.playId ? { playId: parsed.data.playId } : {}),
         attachmentIds: parsed.data.attachmentIds,
       })
       return okRedacted(r, await viewerId())
@@ -297,6 +381,14 @@ export function createHubRoutes(deps: {
       if (!id) return invalid()
       const r = await hub.editComment(id, stripImageMarkdown(parsed.data.body), parsed.data.version)
       return okRedacted(r, await viewerId())
+    },
+    /** Mesa da família, lote 5: o autor apaga a própria resposta (o Hub confere a autoria). */
+    DELETE: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const id = await idFrom(ctx)
+      if (!id) return invalid()
+      return okRedacted(await hub.deleteComment(id), await viewerId())
     },
   }
 
@@ -362,7 +454,7 @@ export function createHubRoutes(deps: {
       if (!parsed.success) return invalid()
       const id = await idFrom(ctx)
       if (!id) return invalid()
-      return ok(await hub.report('thread', id, parsed.data.reason))
+      return ok(await hub.report('thread', id, parsed.data.reason, parsed.data.operationId))
     },
   }
 
@@ -374,9 +466,36 @@ export function createHubRoutes(deps: {
       if (!parsed.success) return invalid()
       const id = await idFrom(ctx)
       if (!id) return invalid()
-      return ok(await hub.report('comment', id, parsed.data.reason))
+      return ok(await hub.report('comment', id, parsed.data.reason, parsed.data.operationId))
     },
   }
+
+  // ── Retorno da moderação e pedido de revisão (Famílias e Escolas, lote 7) ──
+  const hubMyModeration = {
+    GET: async () => ok(await hub.myModeration()),
+  }
+
+  const hubMyModerationSeen = {
+    POST: async () => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      return ok(await hub.myModerationSeen())
+    },
+  }
+
+  const appealHandler = (target: 'thread' | 'comment') => ({
+    POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const parsed = AppealBody.safeParse(await readJson(req))
+      if (!parsed.success) return invalid()
+      const id = await idFrom(ctx)
+      if (!id) return invalid()
+      return ok(await hub.appeal(target, id, parsed.data.message))
+    },
+  })
+  const hubThreadAppeal = appealHandler('thread')
+  const hubCommentAppeal = appealHandler('comment')
 
   // ── Anexos (UGC) ───────────────────────────────────────────────────────────
 
@@ -567,6 +686,7 @@ export function createHubRoutes(deps: {
       if (user instanceof NextResponse) return user
 
       const { id } = await ctx.params
+      const started = Date.now()
       const resolved = await hub.resolveAttachment(id)
       if (resolved.status !== 200 || !resolved.body) {
         return NextResponse.json(
@@ -583,7 +703,35 @@ export function createHubRoutes(deps: {
         )
       }
 
+      const unavailable = () =>
+        NextResponse.json(
+          {
+            error: {
+              code: 'ACCESS_UNAVAILABLE',
+              message: 'Não foi possível conferir o acesso ao anexo.',
+            },
+          },
+          { status: 503, headers: { 'Cache-Control': 'private, no-store' } },
+        )
+      let window: ReturnType<typeof capturePrivateReviewReadWindow>
       try {
+        window = capturePrivateReviewReadWindow(
+          { checkedAt: resolved.body.checkedAt, validUntil: resolved.body.validUntil },
+          started,
+        )
+      } catch {
+        return unavailable()
+      }
+      const current = () => {
+        try {
+          window.assertCurrent()
+          return true
+        } catch {
+          return false
+        }
+      }
+      try {
+        if (!current()) return unavailable()
         const key = storageRef.slice(R2_UGC_PREFIX.length)
         const safeKind = isHubAttachmentKind(kind) ? kind : 'document'
         const base = sanitizeFilename(originalName)
@@ -596,7 +744,11 @@ export function createHubRoutes(deps: {
           responseContentDisposition: disposition,
           responseContentType: mime,
         })
-        return NextResponse.redirect(url, 302)
+        if (!current()) return unavailable()
+        return NextResponse.redirect(url, {
+          status: 302,
+          headers: { 'Cache-Control': 'private, no-store' },
+        })
       } catch (error) {
         return mediaErrorResponse(error)
       }
@@ -630,6 +782,26 @@ export function createHubRoutes(deps: {
       const blockId = String(form.get('blockId') ?? '')
       if (!UUID_RE.test(lessonId) || !UUID_RE.test(blockId)) return invalid()
 
+      // O envio antigo de imagem não identifica o jogo a aprovar. Use o fluxo da aula.
+      if (audience === 'kids' && deps.muralPedidos) {
+        try {
+          if (await deps.muralPedidos.exigePedido(sess.id, req.signal))
+            return NextResponse.json(
+              {
+                error: {
+                  code: 'MURAL_PEDIDO_NECESSARIO',
+                  message: 'Abra o projeto na aula e toque em Compartilhar para pedir a um adulto.',
+                },
+              },
+              { status: 403 },
+            )
+        } catch {
+          return NextResponse.json(
+            { error: { code: 'MURAL_PEDIDO_INDISPONIVEL' } },
+            { status: 503 },
+          )
+        }
+      }
       // 1. Conteúdo autoritativo + elegibilidade (o members confere acesso + entrega).
       const payload = await members.getShowcasePayload(lessonId, blockId)
       if (payload.status !== 200 || !payload.body) {
@@ -689,10 +861,13 @@ export function createHubRoutes(deps: {
   }
 
   return {
+    hubFamilyShowcase: createFamilyShowcaseRoute({ hub, session }),
+    hubCommunityAgreements: createCommunityAgreementsRoutes({ hub, requireWritableSession }),
     hubSpaces,
     hubSpace,
     hubChannels,
     hubChannelThreads,
+    hubMyWalls,
     hubMyThreads,
     hubThread,
     hubThreadComments,
@@ -704,6 +879,10 @@ export function createHubRoutes(deps: {
     hubChannelSeen,
     hubThreadReport,
     hubCommentReport,
+    hubMyModeration,
+    hubMyModerationSeen,
+    hubThreadAppeal,
+    hubCommentAppeal,
     hubShowcase,
     hubUploadPresign,
     hubUploadImage,

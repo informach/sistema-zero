@@ -1,5 +1,6 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { CourseAudience } from '../course/course'
-import type { QualifyingByTier } from '../gamification/levels'
 import type { MissionGoalType } from '../gamification/missions'
 
 /**
@@ -75,6 +76,19 @@ export type XpSourceType =
   // Objetivo EXTRA da parte cumprido pela primeira vez (18/10/2026): XP puro, sem moeda;
   // sourceId = uuid determinístico de aula + parte + objetivo.
   | 'objective_extra'
+  // Trilhas por faixa (G2, 07/12/2026), todas com XP real e moedas no teto diário:
+  // `activity_complete` = atividade da biblioteca concluída (sourceId = atividade; vale como uma
+  // aula); `track_complete` = trilha completa (sourceId = trilha; a da faixa atual, de faixas
+  // anteriores ou livre); `challenge_bonus` = o item feito como desafio (sourceId = o curso ou a
+  // atividade) rende de novo o XP e as moedas que rendeu. Detectados no próprio award.
+  | 'activity_complete'
+  | 'track_complete'
+  | 'challenge_bonus'
+  // O complemento do desafio: o conteúdo do curso feito como desafio pago DEPOIS da conclusão (o
+  // baú da última unidade, um quiz ou projeto aprovado depois) conta de novo; sourceId = a fonte.
+  | 'challenge_extra'
+  // Marco B (B5): o baú da unidade da trilha (sourceId = a unidade), aberto pela criança.
+  | 'track_chest'
 
 export interface XpEventInput {
   sourceType: XpSourceType
@@ -103,7 +117,7 @@ export interface AwardXpEventInput extends Omit<XpEventInput, 'sourceType'> {
 export interface GamificationProfileRecord {
   userId: string
   /** CONTA dona do perfil (elo da coorte do ranking) — usada p/ ranquear o perfil público. */
-  accountId: string
+  accountId: string | null
   xp: number
   streakCurrent: number
   streakBest: number
@@ -160,7 +174,7 @@ export interface AwardInput {
    * CONTA do responsável (sessão de perfil estilo Netflix). Em sessão normal = o
    * próprio `userId`. Snapshot no perfil — usado SÓ pela coorte do ranking.
    */
-  accountId: string
+  accountId: string | null
   /**
    * Vitrine da ação (audiência do CURSO que gerou o award) — TODA a
    * gamificação é segregada por audiência: perfil/streak/badges/contagens.
@@ -204,7 +218,7 @@ export interface GamificationRanking {
 /** Linha interna do ranking geral — ids ficam restritos ao Members/Admin. */
 export interface GamificationRankingEntry {
   userId: string
-  accountId: string
+  accountId: string | null
   /** Competition ranking: empates dividem a posição. */
   position: number
   xp: number
@@ -240,6 +254,16 @@ export interface ListGamificationRankingInput {
   userIds?: string[]
   /** Solicita a própria linha fora da paginação, sem inseri-la artificialmente. */
   viewerUserId?: string
+  /**
+   * Trilhas por faixa (G1): o XP do período (o ranking do mês), somado no ledger, no lugar do XP
+   * total do perfil. Ausente = o XP total (a lista do admin).
+   */
+  period?: { from: Date; to: Date }
+  /**
+   * Trilhas por faixa (G1): só os perfis Kids desta faixa no retrato guardado (`null` = sem faixa
+   * conhecida). Ausente = todos (o adulto e a lista do admin).
+   */
+  band?: AgeBand | null
 }
 
 /**
@@ -250,12 +274,6 @@ export interface ListGamificationRankingInput {
 export interface CourseMilestones {
   completed: boolean
   showcased: boolean
-}
-
-/** Estado de jornada derivado de uma única leitura consistente do ledger. */
-export interface JourneyCourseState {
-  qualified: QualifyingByTier
-  milestones: Map<string, CourseMilestones>
 }
 
 export interface GamificationRepository {
@@ -271,6 +289,8 @@ export interface GamificationRepository {
    * atividade que rende XP conta) — mas badges candidatas ainda concedem.
    */
   award(input: AwardInput): Promise<AwardResult>
+  /** Authenticated subject/provenance and original window; a creator's fence is not a child fence. */
+  awardForSubject(context: LearningStorageContext, input: AwardInput): Promise<AwardResult>
   /**
    * Debita moeda da carteira numa transação serializada POR ALUNO (mesmo advisory
    * lock do award). Fail-CLOSED em saldo insuficiente. Idempotente por
@@ -306,28 +326,6 @@ export interface GamificationRepository {
     userId: string,
     audience: CourseAudience,
   ): Promise<{ badgeSlug: string; unlockedAt: Date }[]>
-  /**
-   * Cursos "qualificados" do aluno por DEGRAU (dificuldade × eixo 2D/3D) —
-   * concluídos (`course_complete`) E publicados no Mural (`course_showcased`) —
-   * para derivar o NÍVEL do aluno. É a INTERSEÇÃO dos dois marcos no ledger da
-   * vitrine. A dificuldade/eixo vêm do SNAPSHOT (`source_level`/`source_track`)
-   * com fallback no `courses.level`/`courses.track` ao vivo (linhas legadas sem
-   * snapshot; track legado sem curso → `'2d'`). Curso sem ambos os marcos não
-   * conta; degrau ausente do resultado = 0.
-   */
-  listQualifyingJourneySlots(userId: string, audience: CourseAudience): Promise<QualifyingByTier>
-  /**
-   * Qualificação e marcos por curso calculados sobre o MESMO snapshot do ledger.
-   * Os marcos vêm separados (`completed`/`showcased`) para o selo e o contador;
-   * a qualificação cruza ambos para a trava da jornada.
-   *
-   * ⚠️ A fonte é o LEDGER, não `progress`: progresso ao vivo pode regredir quando
-   * uma aula nova é publicada, mas o marco é congelado. Curso sem marco não entra
-   * no mapa; marco órfão é inofensivo porque o chamador consulta pelos cursos que
-   * já tem em mãos. Um único contrato impede duas implementações da mesma
-   * derivação e evita misturar eventos de snapshots diferentes.
-   */
-  listJourneyCourseState(userId: string, audience: CourseAudience): Promise<JourneyCourseState>
   /** Raw ledger badges only; no qualification, rank or pedagogical gate. */
   listCourseMilestones(
     userId: string,
@@ -354,15 +352,22 @@ export interface GamificationRepository {
    */
   getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string>
   /**
-   * Versão em LOTE do `listQualifyingJourneySlots` — slots qualificados por
-   * degrau de VÁRIOS perfis numa query só (para o BFF derivar o nível/aura de
-   * cada autor do fórum kids sem N+1). Mapa id→qualificados; perfil sem marco algum
-   * some do mapa (o serviço trata como zero → nível Faísca/noob).
+   * Os dias civis de São Paulo (`YYYY-MM-DD`, sem repetição) em que o perfil ganhou XP entre
+   * `fromDate` e `toDate`, inclusive. É o mesmo critério do foguinho (atividade com XP), para a
+   * semana dos dias seguidos do Explorador mostrar quais dias foram feitos.
    */
-  listQualifyingJourneySlotsForProfiles(
-    profileIds: string[],
+  listActivityDates(
+    userId: string,
     audience: CourseAudience,
-  ): Promise<Map<string, QualifyingByTier>>
+    fromDate: string,
+    toDate: string,
+  ): Promise<string[]>
+  /**
+   * O XP que o perfil ganhou no dia civil de São Paulo `date` (`YYYY-MM-DD`): a soma dos eventos
+   * positivos do dia, o mesmo critério dos dias seguidos. É a meta do dia do Inventor (proposta
+   * visual de 11/12/2026, prancha P1).
+   */
+  sumXpOnDate(userId: string, audience: CourseAudience, date: string): Promise<number>
   /**
    * Colocação do PERFIL no ranking de XP da VITRINE. Coorte (estilo Netflix) =
    * PERFIS (linhas de `gamification_profiles`, `privileged=false`) cuja CONTA
@@ -383,10 +388,9 @@ export interface GamificationRepository {
    */
   listRanking(input: ListGamificationRankingInput): Promise<GamificationRankingPage>
   /**
-   * Colocação no ranking da vitrine para VÁRIOS perfis da MESMA conta numa só passada
-   * (área dos pais). A coorte/total da audiência é idêntica p/ todos os irmãos — só a
-   * posição varia por XP do perfil; resolver a coorte UMA vez evita o fan-out de N
-   * transações `getRanking`. Map vazio = conta sem matrícula na audiência (sem acesso).
+   * Colocação no ranking para VÁRIOS perfis da MESMA conta (área dos pais): a posição do mês
+   * na faixa de cada perfil (G1), uma leitura por faixa, não por perfil. Map vazio = conta
+   * sem matrícula na audiência (sem acesso); sem posição = fora do ranking ou sem XP no mês.
    * Competition ranking (mesma regra do `getRanking`).
    */
   rankProfiles(
@@ -395,8 +399,16 @@ export interface GamificationRepository {
     audience: CourseAudience,
     now: Date,
   ): Promise<Map<string, number>>
-  /** A conta tem matrícula ativa que libera a vitrine informada? */
-  hasActiveAudienceAccess(accountId: string, audience: CourseAudience, now: Date): Promise<boolean>
+  /**
+   * A conta tem matrícula ativa que libera a vitrine informada (com a trava do degrau da família,
+   * lote 12)? `ignoreFamilyTier`: a mesma pergunta sem a trava (só para escolher o motivo da recusa).
+   */
+  hasActiveAudienceAccess(
+    accountId: string,
+    audience: CourseAudience,
+    now: Date,
+    options?: { ignoreFamilyTier?: boolean },
+  ): Promise<boolean>
   /**
    * Perfis de gamificação da audiência que pertencem À CONTA (`account_id`) entre os
    * `userIds` pedidos — AUTORIZA + traz xp/streak num só passo (resumo dos filhos na
@@ -421,7 +433,7 @@ export interface GamificationRepository {
   countEventsInPeriod(
     userId: string,
     audience: CourseAudience,
-    sourceTypes: MissionGoalType[],
+    sourceTypes: XpSourceType[],
     from: Date,
     to: Date,
   ): Promise<number>
@@ -438,13 +450,12 @@ export interface GamificationRepository {
    */
   claimMission(input: ClaimMissionInput): Promise<ClaimMissionResult>
 
-  // ── Proteção de sequência (streak-freeze + férias) ────────────────────────
-  /** Compra 1 protetor de sequência com moedas (idempotente por chave; máx por aluno). */
-  buyStreakFreeze(input: BuyStreakFreezeInput): Promise<BuyStreakFreezeResult>
+  // ── Proteção de sequência (protetor grátis do mês + férias) ───────────────
+  // A compra com moedas saiu em 28/11/2026 (Famílias e Escolas, lote 3; a rota responde 410).
   /** Define (ou limpa, com `from=to=null`) a janela de férias do perfil. */
   setVacation(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     from: string | null,
     to: string | null,
@@ -458,6 +469,16 @@ export interface GamificationRepository {
     audience: CourseAudience,
     weekKey: string,
   ): Promise<LeagueMembershipRecord | null>
+  /**
+   * Trilhas por faixa (G1): a divisão (tier) da liga desta semana de vários perfis (a cor em volta do
+   * avatar). Quem ainda não entrou na liga da semana, ou está fora do ranking (a chave dos pais ou
+   * o padrão da faixa), fica fora do mapa: o avatar sem cor.
+   */
+  leagueTiersOf(
+    userIds: readonly string[],
+    audience: CourseAudience,
+    weekKey: string,
+  ): Promise<Map<string, string>>
   /** Membership MAIS RECENTE do perfil ANTES de `beforeWeekKey` (p/ resolver o tier). */
   getMostRecentLeagueMembership(
     userId: string,
@@ -472,13 +493,20 @@ export interface GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    /** Trilhas por faixa (G1): a faixa de quem entra na liga da semana (a coorte é por faixa). */
+    band?: AgeBand | null,
   ): Promise<void>
-  /** userIds da coorte (audiência, semana, tier), filtrando matrícula ativa da conta. */
+  /**
+   * userIds da coorte (audiência, semana, tier), filtrando matrícula ativa da conta. A chave dos
+   * pais do ranking (lote 12) só vale na semana corrente de `now`: a semana fechada não muda.
+   */
   listLeagueCohort(
     audience: CourseAudience,
     weekKey: string,
     tier: string,
     now: Date,
+    /** Trilhas por faixa (G1): só a coorte desta faixa (`null` = as semanas de antes das faixas). */
+    band?: AgeBand | null,
   ): Promise<string[]>
   /** Soma de XP por perfil na janela `[from, to)` (XP da semana, do ledger). */
   sumWeeklyXp(
@@ -506,6 +534,8 @@ export interface GamificationRepository {
 export interface LeagueMembershipRecord {
   weekKey: string
   tier: string
+  /** Trilhas por faixa (G1): a faixa da coorte; nula nas semanas de antes das faixas. */
+  band: AgeBand | null
 }
 
 export interface ClaimMissionInput {
@@ -528,14 +558,3 @@ export interface ClaimMissionResult {
 
 /** Teto de protetores acumuláveis (anti-hoarding) — espelha o plano. */
 export const MAX_STREAK_FREEZES = 5
-
-export interface BuyStreakFreezeInput {
-  userId: string
-  audience: CourseAudience
-  price: number
-  idempotencyKey: string
-  now: Date
-}
-export type BuyStreakFreezeResult =
-  | { ok: true; freezes: number; balance: number }
-  | { ok: false; code: 'INSUFFICIENT_BALANCE' | 'MAX_FREEZES'; freezes: number; balance: number }

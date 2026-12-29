@@ -7,7 +7,8 @@ import { createStudioRuntimeCatalog } from '@sistemazero/core/studio/runtime-cat
 import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, LEARNING_TEST_INTERNAL_TOKEN, seedSampleCourse } from '../helpers'
+import { InMemoryCreationsRepository } from './creations-in-memory'
 import { galleryPythonSourceFixture, PNG } from './gallery-python-source'
 import { controlledPythonValidation } from './python-execution-evidence'
 
@@ -83,7 +84,10 @@ export async function pythonGalleryFixture(
     pythonProjectChecker: inspector,
     galleryStudioSource: unavailable ? undefined : source.service,
   })
-  const course = seedSampleCourse(env.courses, 'curso-demo', 'published', 'kids')
+  // Quem entrega é a conta adulta (`adult_account`), então o curso é adulto: desde o lote FC1 das
+  // trilhas, o curso Kids só abre para um perfil Kids admitido na conta (o dublê antigo da Jornada
+  // aceitava a conta, o serviço real já recusava).
+  const course = seedSampleCourse(env.courses, 'curso-demo', 'published', 'adult')
   const lessonId = course.lessonIds[0],
     blockId = randomUUID(),
     revision = 'a'.repeat(32)
@@ -112,7 +116,10 @@ export async function pythonGalleryFixture(
   })
   grantLifetime(env.entitlements, { userId: GALLERY_TEST_USER, courseRef: course.slug })
   const limits = { maxItemBytes: 100_000_000, maxTotalBytes: 100_000_000, maxItemsPerTool: 100 }
-  const upload = await env.creations.reserveUpload({
+  // A entrega lê o trabalho no espaço de QUEM entrega (1f0585101c): a conta adulta guarda no
+  // espaço adulto. O dublê grava ali, nas mesmas linhas do repositório.
+  const ownerCreations = new InMemoryCreationsRepository('adult', env.creations.rows)
+  const upload = await ownerCreations.reserveUpload({
     userId: GALLERY_TEST_USER,
     accountId: GALLERY_TEST_USER,
     tool: 'studio',
@@ -130,7 +137,7 @@ export async function pythonGalleryFixture(
   if (!upload.ok) throw new Error('Creation reservation failed')
   expect(
     (
-      await env.creations.commit({
+      await ownerCreations.commit({
         userId: GALLERY_TEST_USER,
         tool: 'studio',
         itemId: source.project.id,
@@ -144,7 +151,20 @@ export async function pythonGalleryFixture(
       })
     ).ok,
   ).toBe(true)
-  const actor = { userId: GALLERY_TEST_USER, accountId: GALLERY_TEST_USER, privileged: false }
+  const actor = {
+    userId: GALLERY_TEST_USER,
+    accountId: GALLERY_TEST_USER,
+    subjectKind: 'adult_account' as const,
+    privileged: false,
+  }
+  // The private commit receives the authenticated BFF claims of the same owner, never a bare
+  // {userId, accountId}. Auth revalidation of this session is qualified by the SQL/Auth probes.
+  const deliveryActor = {
+    kind: 'adult_account' as const,
+    accountId: GALLERY_TEST_USER,
+    sessionId: '00000000-0000-4000-8000-0000000051d2',
+    sessionExpiresAt: new Date(env.clockRef.now.getTime() + 60_000).toISOString(),
+  }
   const input = {
     requestId: randomUUID(),
     revision,
@@ -159,9 +179,13 @@ export async function pythonGalleryFixture(
         `http://localhost/members/internal/lessons/${lessonId}/blocks/${blockId}/gallery-commit`,
         {
           method: 'POST',
-          headers: { 'content-type': 'application/json', 'x-consumer-id': 'member-shell' },
+          headers: {
+            'content-type': 'application/json',
+            'x-consumer-id': 'member-shell',
+            'x-internal-token': LEARNING_TEST_INTERNAL_TOKEN,
+          },
           body: JSON.stringify({
-            actor,
+            actor: deliveryActor,
             input,
             projectForChecks,
             copyGeneration: plan.copyGeneration,
@@ -173,6 +197,7 @@ export async function pythonGalleryFixture(
     ...env,
     source,
     actor,
+    deliveryActor,
     input,
     lessonId,
     blockId,

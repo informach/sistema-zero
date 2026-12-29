@@ -1,0 +1,1 @@
+[engaging, conversational voice] Teste com a é igual a 45 e b é igual a 18. Liste os divisores comuns dos dois. Depois faça o mesmo com 18 e o resto da divisão.

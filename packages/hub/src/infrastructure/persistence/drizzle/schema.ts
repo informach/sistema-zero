@@ -1,20 +1,94 @@
+import { AGE_BANDS } from '@sistemazero/core/age-bands'
+import type { ShowcasePublicationFact } from '@sistemazero/core/hub-showcase-delivery'
+import type { InstitutionalLearningProvenance } from '@sistemazero/core/learning-identity'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
+import { communityAgreementReceipts } from './community-agreements.schema'
+
+export { communityAgreementReceipts } from './community-agreements.schema'
+
+import { schoolWallPosts } from './school-wall.schema'
+
+export { schoolWallPosts } from './school-wall.schema'
+
+import { profileMergeReceipts } from './profile-merge.schema'
+
+export { profileMergeReceipts } from './profile-merge.schema'
+
+import {
+  attachmentObjectCleanups,
+  learnerAttachmentCleanups,
+  learnerRemovalPeerReceipts,
+} from './learner-removal-peer.schema'
+
+export {
+  attachmentObjectCleanups,
+  learnerAttachmentCleanups,
+  learnerRemovalPeerReceipts,
+} from './learner-removal-peer.schema'
+
+import {
+  generalContentSubjects,
+  generalModerationDecisions,
+  generalModerationOutbox,
+  generalModerationSeen,
+  generalSubjectColumns,
+  generalSubjectConstraint,
+} from './schema-general'
+
+export {
+  generalContentSubjects,
+  generalModerationDecisions,
+  generalModerationOutbox,
+  generalModerationSeen,
+} from './schema-general'
+
+import {
+  INSTITUTION_GRADES,
+  INSTITUTION_KINDS,
+  INSTITUTION_WALL_STATUSES,
+  type InstitutionGrade,
+  type InstitutionKind,
+  type InstitutionWallStatus,
+  WALL_KINDS,
+  WALL_MODERATION_SOURCES,
+  WALL_SEGMENTS,
+  type WallKind,
+  type WallModerationSource,
+  type WallSegment,
+} from '@sistemazero/core/institutions'
 import type { StudioReservationContext } from '@sistemazero/core/studio/publication-reservation'
-import { sql } from 'drizzle-orm'
+import { type SQL, sql } from 'drizzle-orm'
 import {
   bigint,
   boolean,
+  check,
   index,
   integer,
   jsonb,
   pgSchema,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
   uuid,
+  varchar,
 } from 'drizzle-orm/pg-core'
 import type { AccessConfig } from '../../../domain/access/access-config'
 import type { StudioPublicationEvent } from '../../../domain/ports/studio-event-repository.port'
-import type { ThreadStudioMeta } from '../../../domain/thread/thread'
+import {
+  COMMENT_MODERATION_SOURCES,
+  type CommentModerationSource,
+  type ThreadStudioMeta,
+} from '../../../domain/thread/thread'
+
+/**
+ * A lista de um vocabulário do core como literais SQL (`'a', 'b'`), para os CHECKs do texto com
+ * vocabulário (Famílias e Escolas: nada de `ALTER TYPE`). Os valores vêm de constantes do core
+ * (só letras, dígitos e hífen), então não há o que escapar; o teste do core trava as listas.
+ */
+function sqlLiterals(values: readonly string[]): SQL {
+  return sql.raw(values.map((value) => `'${value}'`).join(', '))
+}
 
 // Compartilha o MESMO Postgres do payments/auth/catalog/members/funnel, mas é dono
 // do schema `hub` (isolamento por `pgSchema`). Todo o DDL gerado fica em `hub.*`.
@@ -23,6 +97,8 @@ export const hub = pgSchema('hub')
 
 // ── Enums ────────────────────────────────────────────────────────────────────
 export const audienceEnum = hub.enum('audience', ['adult', 'kids'])
+// Coluna nova e nullable: o enum restringe valores sem CHECK que varra tópicos históricos.
+export const kidsPublicationBandEnum = hub.enum('kids_publication_band', AGE_BANDS)
 export const spaceStatusEnum = hub.enum('space_status', ['active', 'archived'])
 export const visibilityEnum = hub.enum('visibility', [
   'public',
@@ -87,12 +163,47 @@ export const spaces = hub.table(
     teaserWhenLocked: boolean('teaser_when_locked').notNull().default(false),
     sortOrder: integer('sort_order').notNull().default(0),
     status: spaceStatusEnum('status').notNull().default('active'),
+    // ── O mural (Famílias e Escolas, lote 17) ──
+    // A marca: o espaço É um mural (o Mural dos Criadores ou o de uma instituição). O destino da
+    // vitrine Kids exige a marca (era a lista `SHOWCASE_WALL_SLUGS`).
+    wallKind: text('wall_kind').$type<WallKind>(),
+    // A projeção da instituição (o `institutions` é a fonte da verdade e empurra o estado pela
+    // sincronização). Com `institution_id`, o acesso é a regra do vínculo, não o `accessConfig`.
+    institutionId: uuid('institution_id'),
+    institutionKind: text('institution_kind').$type<InstitutionKind>(),
+    institutionName: varchar('institution_name', { length: 160 }),
+    institutionStatus: text('institution_status').$type<InstitutionWallStatus>(),
+    // A clínica desligada fecha para os alunos; escola e parceira ficam sempre ligadas.
+    wallOpen: boolean('wall_open').notNull().default(true),
+    // A última sincronização aplicada (ms do pedido no `institutions`); versão menor é ignorada.
+    institutionSyncVersion: bigint('institution_sync_version', { mode: 'number' }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('spaces_slug_uq').on(t.slug),
     index('spaces_audience_sort_idx').on(t.audience, t.sortOrder),
+    // Um servidor por instituição.
+    uniqueIndex('spaces_institution_uq')
+      .on(t.institutionId)
+      .where(sql`${t.institutionId} is not null`),
+    check(
+      'spaces_wall_kind_check',
+      sql`${t.wallKind} is null or ${t.wallKind} in (${sqlLiterals(WALL_KINDS)})`,
+    ),
+    check(
+      'spaces_institution_kind_check',
+      sql`${t.institutionKind} is null or ${t.institutionKind} in (${sqlLiterals(INSTITUTION_KINDS)})`,
+    ),
+    check(
+      'spaces_institution_status_check',
+      sql`${t.institutionStatus} is null or ${t.institutionStatus} in (${sqlLiterals(INSTITUTION_WALL_STATUSES)})`,
+    ),
+    // O mural de instituição tem a instituição inteira; nenhum outro espaço tem instituição.
+    check(
+      'spaces_institution_wall_check',
+      sql`(coalesce(${t.wallKind}, '') = 'instituicao') = (${t.institutionId} is not null) and (${t.institutionId} is null or (${t.institutionKind} is not null and ${t.institutionName} is not null and ${t.institutionStatus} is not null and ${t.institutionSyncVersion} is not null))`,
+    ),
   ],
 )
 
@@ -115,12 +226,18 @@ export const channels = hub.table(
     requiresApproval: boolean('requires_approval'),
     sortOrder: integer('sort_order').notNull().default(0),
     status: spaceStatusEnum('status').notNull().default('active'),
+    // O segmento do canal no mural da escola (lote 17); nulo nos demais canais.
+    segment: text('segment').$type<WallSegment>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('channels_space_slug_uq').on(t.spaceId, t.slug),
     index('channels_space_sort_idx').on(t.spaceId, t.sortOrder),
+    check(
+      'channels_segment_check',
+      sql`${t.segment} is null or ${t.segment} in (${sqlLiterals(WALL_SEGMENTS)})`,
+    ),
   ],
 )
 
@@ -149,6 +266,7 @@ export const threads = hub.table(
     // ── Vitrine (Mural dos Criadores) ──
     // Post de PROJETO auto-publicado pela criança. O fórum redige o `authorId` de
     // terceiros (privacidade); a vitrine mostra o PRIMEIRO NOME via este snapshot.
+    publishedKidsBand: kidsPublicationBandEnum('published_kids_band'),
     isShowcase: boolean('is_showcase').notNull().default(false),
     authorDisplayName: text('author_display_name'),
     // Perfil do autor é PÚBLICO (opt-in dos pais, snapshot no create) — o BFF expõe o
@@ -172,11 +290,26 @@ export const threads = hub.table(
     // publish, COSMÉTICO (selo "remix a partir do nível X" no card). O gate real do
     // remix é do cliente (snapshot jogável) + do próprio Estúdio na abertura.
     studioMeta: jsonb('studio_meta').$type<ThreadStudioMeta>(),
+    // A autoria do projeto (Arquiteto, 11/12/2026): decisão, próximo teste, créditos e a ajuda do
+    // Zappy, escritos pela criança na publicação. Nulo = post sem o quadro.
+    authorship:
+      jsonb('authorship').$type<import('../../../domain/thread/thread').ThreadAuthorship>(),
+    // "De onde veio" dos recursos do projeto (Construtor, 11/12/2026): [{tipo, quantidade}] das
+    // chaves `share.origin.*`, já normalizado pelo service. `[]` = tudo feito no Estúdio; nulo =
+    // post antigo ou de outra faixa (o antigo tem a frase dentro do `body`). Cai com o post.
+    origem: jsonb('origem').$type<OrigemDoPost>(),
     // Identidade do PROJETO (hash autor+aula/oficina/projeto): republicar o mesmo
     // projeto ATUALIZA este post. Zerada quando o post é apagado/recusado.
     showcaseSourceKey: text('showcase_source_key'),
     // Última atualização do jogo pela criança (selo "Atualizado"); não mexe na ordem.
     gameUpdatedAt: timestamp('game_updated_at', { withTimezone: true }),
+    // Moderação (Famílias e Escolas, lote 7): quando a equipe tirou do ar e o motivo que o autor lê.
+    moderatedAt: timestamp('moderated_at', { withTimezone: true }),
+    moderationReason: text('moderation_reason'),
+    // Quem tirou do ar (lote 17): `equipe` ou `instituicao`; nulo = equipe (linhas antigas).
+    moderationSource: text('moderation_source').$type<WallModerationSource>(),
+    // O ano do vínculo do autor, gravado só no mural da escola (lote 17: filtro e "de Sofia · 6º ano").
+    authorGrade: text('author_grade').$type<InstitutionGrade>(),
     lastActivityAt: timestamp('last_activity_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     editedAt: timestamp('edited_at', { withTimezone: true }),
@@ -187,6 +320,20 @@ export const threads = hub.table(
     index('threads_channel_status_activity_idx').on(t.channelId, t.status, t.lastActivityAt),
     // Fila de aprovação por autor (ver os próprios pendentes).
     index('threads_author_status_idx').on(t.authorId, t.status),
+    index('threads_mural_band_page_idx').on(
+      t.channelId,
+      t.publishedKidsBand,
+      t.status,
+      t.lastActivityAt,
+      t.id,
+    ),
+    index('threads_public_portfolio_idx')
+      .on(t.authorId, t.createdAt, t.id)
+      .where(sql`${t.isShowcase} = true and ${t.status} = 'visible'`),
+    // "Suas publicações tiradas do ar" (lote 7): só o que a equipe moderou.
+    index('threads_author_moderated_idx')
+      .on(t.authorId, t.moderatedAt)
+      .where(sql`${t.moderatedAt} is not null`),
     // Dedupe da auto-publicação da vitrine (NULL = posts normais, distintos).
     uniqueIndex('threads_showcase_key_uq').on(t.showcaseIdempotencyKey),
     uniqueIndex('threads_showcase_source_uq')
@@ -213,6 +360,14 @@ export const threads = hub.table(
         t.id.desc().nullsFirst(),
       )
       .where(sql`${t.isShowcase} = true`),
+    check(
+      'threads_author_grade_check',
+      sql`${t.authorGrade} is null or ${t.authorGrade} in (${sqlLiterals(INSTITUTION_GRADES)})`,
+    ),
+    check(
+      'threads_moderation_source_check',
+      sql`${t.moderationSource} is null or ${t.moderationSource} in (${sqlLiterals(WALL_MODERATION_SOURCES)})`,
+    ),
   ],
 )
 
@@ -225,6 +380,12 @@ export const comments = hub.table(
     threadId: uuid('thread_id')
       .notNull()
       .references(() => threads.id, { onDelete: 'cascade' }),
+    // Legado sem prova mantém NULL; nunca deduzir a origem histórica pelo canal atual do post.
+    originChannelId: uuid('origin_channel_id').references(() => channels.id, {
+      onDelete: 'set null',
+    }),
+    // Independente da moderação; SET NULL da origem nunca apaga esta cerca de deslocamento.
+    movedAt: timestamp('moved_at', { withTimezone: true }),
     authorId: uuid('author_id').notNull(),
     // Conta do responsável (snapshot no create) — chave de coorte p/ a recompensa do
     // Clube dada na APROVAÇÃO (ver `threads.author_account_id`). Nullable: legado.
@@ -235,11 +396,48 @@ export const comments = hub.table(
     body: text('body').notNull(),
     status: contentStatusEnum('status').notNull().default('visible'),
     replyToId: uuid('reply_to_id'),
+    // "Mostrar um jogo" na resposta do Clube (24/12/2026): o jogo do Mural citado, validado no
+    // create como em `threads.play_id`. Sem FK: o jogo pode sair do ar, e aí a miniatura some.
+    playId: uuid('play_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     editedAt: timestamp('edited_at', { withTimezone: true }),
+    // Moderação (Famílias e Escolas, lote 7): quando a equipe tirou do ar e o motivo que o autor lê.
+    moderatedAt: timestamp('moderated_at', { withTimezone: true }),
+    moderationReason: text('moderation_reason'),
+    // Quem tirou do ar (lote 17): `equipe`, `instituicao` ou `troca` (a troca de mural do post,
+    // que não é moderação); nulo = equipe (linhas antigas).
+    moderationSource: text('moderation_source').$type<CommentModerationSource>(),
+    // Mesa da família, lote 5 (16/12/2026): o AUTOR apagou a própria resposta. A linha fica
+    // (`status = 'deleted'`, o texto preservado para denúncias e moderação); a leitura mostra só
+    // "Resposta apagada". Nulo = não foi o autor (a moderação apaga sem esta marca).
+    authorDeletedAt: timestamp('author_deleted_at', { withTimezone: true }),
   },
-  // Listagem cronológica por thread (cursor por created_at,id).
-  (t) => [index('comments_thread_status_created_idx').on(t.threadId, t.status, t.createdAt, t.id)],
+  (t) => [
+    // Listagem cronológica por thread (cursor por created_at,id).
+    index('comments_thread_status_created_idx').on(t.threadId, t.status, t.createdAt, t.id),
+    index('comments_author_moderated_idx')
+      .on(t.authorId, t.moderatedAt)
+      .where(sql`${t.moderatedAt} is not null`),
+    check(
+      'comments_moderation_source_check',
+      sql`${t.moderationSource} is null or ${t.moderationSource} in (${sqlLiterals(COMMENT_MODERATION_SOURCES)})`,
+    ),
+  ],
+)
+
+// ── Participantes do mural da clínica (lote 17) ──────────────────────────────
+// Projeção das autorizações das famílias (o `institutions` manda a lista inteira em cada
+// sincronização). Só a clínica tem linhas: na escola e na parceira o vínculo basta.
+export const wallParticipants = hub.table(
+  'wall_participants',
+  {
+    spaceId: uuid('space_id')
+      .notNull()
+      .references(() => spaces.id, { onDelete: 'cascade' }),
+    profileId: uuid('profile_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.spaceId, t.profileId] })],
 )
 
 // ── Anexos (UGC) ─────────────────────────────────────────────────────────────
@@ -280,11 +478,18 @@ export const reactions = hub.table(
     targetType: reactionTargetEnum('target_type').notNull(),
     targetId: uuid('target_id').notNull(),
     userId: uuid('user_id').notNull(),
+    ...generalSubjectColumns(),
     emoji: text('emoji').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    uniqueIndex('reactions_target_user_emoji_uq').on(t.targetType, t.targetId, t.userId, t.emoji),
+    uniqueIndex('reactions_target_user_emoji_uq')
+      .on(t.targetType, t.targetId, t.userId, t.emoji)
+      .where(sql`${t.subjectKind} is null`),
+    uniqueIndex('reactions_subject_target_emoji_uq')
+      .on(t.targetType, t.targetId, t.subjectKind, t.userId, t.emoji)
+      .where(sql`${t.subjectKind} is not null`),
+    generalSubjectConstraint('reactions_subject_ck', t, t.userId),
     index('reactions_target_idx').on(t.targetType, t.targetId),
   ],
 )
@@ -295,13 +500,22 @@ export const readState = hub.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
+    ...generalSubjectColumns(),
     channelId: uuid('channel_id')
       .notNull()
       .references(() => channels.id, { onDelete: 'cascade' }),
     lastSeenAt: timestamp('last_seen_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('read_state_user_channel_uq').on(t.userId, t.channelId)],
+  (t) => [
+    uniqueIndex('read_state_user_channel_uq')
+      .on(t.userId, t.channelId)
+      .where(sql`${t.subjectKind} is null`),
+    uniqueIndex('read_state_subject_channel_uq')
+      .on(t.subjectKind, t.userId, t.channelId)
+      .where(sql`${t.subjectKind} is not null`),
+    generalSubjectConstraint('read_state_subject_ck', t, t.userId),
+  ],
 )
 
 // ── Moderação: denúncias ─────────────────────────────────────────────────────
@@ -323,10 +537,55 @@ export const reports = hub.table(
     status: reportStatusEnum('status').notNull().default('open'),
     resolvedBy: uuid('resolved_by'),
     resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    // O que a equipe decidiu (lote 7): `removed` (tirou do ar), `handled` (cuidou sem tirar) ou
+    // `kept` (não vai contra as regras). Quem denunciou lê isto; null = denúncia antiga ou aberta.
+    outcome: text('outcome').$type<'removed' | 'handled' | 'kept'>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
-  (t) => [index('reports_space_status_created_idx').on(t.spaceId, t.status, t.createdAt)],
+  (t) => [
+    index('reports_space_status_created_idx').on(t.spaceId, t.status, t.createdAt),
+    check(
+      'reports_outcome_check',
+      sql`${t.outcome} is null or ${t.outcome} in ('removed', 'handled', 'kept')`,
+    ),
+    // "Suas denúncias" (lote 7): quem denunciou vê o desfecho.
+    index('reports_reporter_created_idx').on(t.reporterId, t.createdAt),
+  ],
 )
+
+// ── Moderação: recursos de quem teve a publicação tirada do ar (lote 7) ───────
+// Um recurso por publicação (aceito volta ao ar; negado é final). Texto com CHECK, sem enum novo.
+export const appeals = hub.table(
+  'appeals',
+  {
+    id: uuid('id').primaryKey(),
+    targetType: reportTargetEnum('target_type').notNull(),
+    targetId: uuid('target_id').notNull(),
+    spaceId: uuid('space_id').notNull(),
+    spaceAudience: audienceEnum('space_audience').notNull(),
+    authorId: uuid('author_id').notNull(),
+    authorAccountId: text('author_account_id'),
+    authorDisplayName: text('author_display_name'),
+    message: text('message').notNull(),
+    status: text('status').$type<'open' | 'accepted' | 'denied'>().notNull().default('open'),
+    resolvedBy: uuid('resolved_by'),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    resolutionNote: text('resolution_note'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('appeals_target_uq').on(t.targetType, t.targetId),
+    index('appeals_status_created_idx').on(t.status, t.createdAt),
+    index('appeals_author_created_idx').on(t.authorId, t.createdAt),
+    check('appeals_status_check', sql`${t.status} in ('open', 'accepted', 'denied')`),
+  ],
+)
+
+// ── Moderação: a última vez que a pessoa viu os avisos da equipe (lote 7) ─────
+export const moderationSeen = hub.table('moderation_seen', {
+  userId: uuid('user_id').primaryKey(),
+  seenAt: timestamp('seen_at', { withTimezone: true }).notNull(),
+})
 
 // ── Moderação: auditoria de ações ────────────────────────────────────────────
 export const moderationActions = hub.table(
@@ -352,6 +611,7 @@ export const mutesBans = hub.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
+    ...generalSubjectColumns(),
     spaceId: uuid('space_id').notNull(),
     // null = vale no servidor inteiro; preenchido = só no canal.
     channelId: uuid('channel_id'),
@@ -362,7 +622,11 @@ export const mutesBans = hub.table(
     createdBy: uuid('created_by').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
-  (t) => [index('mutes_bans_user_space_idx').on(t.userId, t.spaceId)],
+  (t) => [
+    index('mutes_bans_user_space_idx').on(t.userId, t.spaceId),
+    index('mutes_bans_subject_space_idx').on(t.subjectKind, t.userId, t.spaceId),
+    generalSubjectConstraint('mutes_bans_subject_ck', t, t.userId),
+  ],
 )
 
 // ── Deduplicação de webhooks de entrada ──────────────────────────────────────
@@ -382,6 +646,19 @@ export const accountDeletionFences = hub.table('account_deletion_fences', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+/** Recibo da remoção adulta V2 no Hub (P1-02), gravado na transação que apaga o namespace adulto. */
+export const adultRemovalPeerReceipts = hub.table('adult_removal_peer_receipts', {
+  operationId: uuid('operation_id').primaryKey(),
+  targetAccountId: uuid('target_account_id').notNull(),
+  purposeHash: text('purpose_hash').notNull(),
+  requestHash: text('request_hash').notNull(),
+  record: jsonb('record')
+    .$type<import('@sistemazero/core/account-removal/peer').AdultRemovalPeerRecord>()
+    .notNull(),
+  receiptHash: text('receipt_hash').notNull(),
+  completedAt: timestamp('completed_at', { withTimezone: true, precision: 6 }).notNull(),
+})
+
 /** At-least-once delivery; successful notifications remain as dedupe records. */
 export const showcaseDeliveries = hub.table(
   'showcase_deliveries',
@@ -390,7 +667,8 @@ export const showcaseDeliveries = hub.table(
       .primaryKey()
       .references(() => threads.id, { onDelete: 'cascade' }),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    publication: jsonb('publication').$type<ShowcasePublicationFact>(),
     courseId: uuid('course_id').notNull(),
     audience: audienceEnum('audience').notNull(),
     attempts: integer('attempts').notNull().default(0),
@@ -398,6 +676,10 @@ export const showcaseDeliveries = hub.table(
     deliveredAt: timestamp('delivered_at', { withTimezone: true }),
   },
   (t) => [
+    check(
+      'showcase_deliveries_origin_ck',
+      sql`(${t.accountId} is not null or (${t.publication} is not null and ${t.audience}='kids' and ${t.publication}->>'protocol'='hub-showcase-publication-v1' and ${t.publication}->>'threadId'=${t.threadId}::text and ${t.publication}->'subject'->>'subjectId'=${t.userId}::text and ${t.publication}->'subject'->'creatorAccountSnapshotId'='null'::jsonb and ${t.publication}->>'courseId'=${t.courseId}::text)) is true`,
+    ),
     index('showcase_deliveries_pending_idx')
       .on(t.nextAttemptAt)
       .where(sql`${t.deliveredAt} is null`),
@@ -497,7 +779,48 @@ export const studioReservationCleanups = hub.table(
   ],
 )
 
+/** Proveniência aceita na mesma TX da publicação; não guarda sessão nem concede acesso. */
+export const learningPublicationSubjects = hub.table(
+  'learning_publication_subjects',
+  {
+    targetKind: text('target_kind').$type<'thread' | 'reservation'>().notNull(),
+    targetId: uuid('target_id').notNull(),
+    subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    subjectProvenance: jsonb('subject_provenance').$type<InstitutionalLearningProvenance>(),
+    learnerProfileCreatedAt: text('learner_profile_created_at'),
+    courseId: uuid('course_id').notNull(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.targetKind, t.targetId] }),
+    index('learning_publication_subjects_owner_idx').on(t.subjectKind, t.subjectId),
+    check(
+      'learning_publication_subjects_target_ck',
+      sql`${t.targetKind} in ('thread','reservation')`,
+    ),
+    generalSubjectConstraint(
+      'learning_publication_subjects_owner_ck',
+      {
+        ...t,
+        subjectCreatedAt: t.learnerProfileCreatedAt,
+      },
+      t.subjectId,
+    ),
+  ],
+)
+
 export const schema = {
+  attachmentObjectCleanups,
+  learnerAttachmentCleanups,
+  learnerRemovalPeerReceipts,
+  communityAgreementReceipts,
+  generalContentSubjects,
+  generalModerationSeen,
+  generalModerationDecisions,
+  generalModerationOutbox,
+  learningPublicationSubjects,
   spaces,
   channels,
   threads,
@@ -515,6 +838,9 @@ export const schema = {
   studioPublicationReservations,
   studioPublicationEvents,
   studioReservationCleanups,
+  wallParticipants,
+  schoolWallPosts,
+  profileMergeReceipts,
 }
 
 export type SpaceRow = typeof spaces.$inferSelect

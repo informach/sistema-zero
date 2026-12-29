@@ -13,11 +13,12 @@
  */
 import { moldaContentFingerprint } from '@sistemazero/core/creations/molda-content-fingerprint'
 import {
-  LESSON_MOLDA_FORMAT_VERSION,
+  LESSON_MOLDA_MAX_READ_VERSION,
   type LessonDraftChannel,
   LessonDraftOutdatedError,
   type LessonDraftRemote,
   type LessonDraftUpload,
+  lessonMoldaDeclaredFormatVersion,
 } from '../../lib/lesson-draft-cloud'
 import { decideLessonDraftSeed } from '../../lib/lesson-draft-seed'
 import type { MoldaLessonModule } from './molda-loader'
@@ -83,14 +84,18 @@ const versao = (raw: unknown): number | null => {
   return typeof value === 'number' ? value : null
 }
 
-/** A cópia da conta, baixada e conferida: outra geração do formato é página desatualizada. */
+/**
+ * A cópia da conta, baixada e conferida: até o teto de leitura do Molda (3 do Construtor, 4 do
+ * Inventor, 5 do Arquiteto, 6 do Visionário) volta; acima dele é página desatualizada. Vale a versão declarada à
+ * conta e a do próprio JSON.
+ */
 async function baixarModelo(remote: LessonDraftRemote): Promise<unknown> {
   const declarada = (remote as { formatVersion?: unknown }).formatVersion
-  if (typeof declarada === 'number' && declarada > LESSON_MOLDA_FORMAT_VERSION)
+  if (typeof declarada === 'number' && declarada > LESSON_MOLDA_MAX_READ_VERSION)
     throw new LessonDraftOutdatedError()
   const raw = await remote.load()
   const lida = versao(raw)
-  if (lida !== null && lida > LESSON_MOLDA_FORMAT_VERSION) throw new LessonDraftOutdatedError()
+  if (lida !== null && lida > LESSON_MOLDA_MAX_READ_VERSION) throw new LessonDraftOutdatedError()
   return raw
 }
 
@@ -194,7 +199,8 @@ export function moldaDraftProducer(
       kind: 'model',
       updatedAt: model.updatedAt,
       fingerprint,
-      formatVersion: LESSON_MOLDA_FORMAT_VERSION,
+      // A geração do JSON, com o piso do passo publicado (`lessonMoldaDeclaredFormatVersion`).
+      formatVersion: lessonMoldaDeclaredFormatVersion(model.wire),
     }
   }
 }

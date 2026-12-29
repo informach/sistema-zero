@@ -127,6 +127,7 @@ export function LessonYoutubeVideo({ videoId }: { videoId: string }) {
               // 1 = tocando; 3 = carregando no meio do play, que para a criança ainda é tocar.
               if (data === 1) callbacks.current?.onVideoPlayingChange?.(true)
               else if (data !== 3) callbacks.current?.onVideoPlayingChange?.(false)
+              if (data === 0) callbacks.current?.onVideoEnded?.()
               if (data === 1) {
                 void requestLessonMediaFocus(audioOwner)
                 previous = { seconds: target.getCurrentTime(), at: performance.now() }

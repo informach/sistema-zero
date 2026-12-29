@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-6",
+  "title": "Trabalho em módulos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O vídeo da feira\n\nDecompor a entrega de uma amostra e reutilizar uma rotina parametrizada.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma rotina, duas turmas\n\nDecompor a entrega de uma amostra e reutilizar uma rotina parametrizada.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Módulos são partes que recebem alguma coisa e entregam outra. Cada um depende do que o anterior entregou, como o roteiro, a gravação e a edição do vídeo da feira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ordene os módulos para entregar uma amostra.",
+                "hints": [
+                  "Pergunte o que cada módulo precisa receber para funcionar.",
+                  "Qual módulo começa sem depender de nenhum outro? E quem precisa do que ele entrega?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modulos",
+                  "historia": "Para a feira de ciências, a equipe vai fazer um vídeo curto sobre o veículo lunar. Eles dividiram o trabalho em partes: escrever o roteiro, gravar e editar. Cada parte recebe alguma coisa e entrega outra: o roteiro vira a lista de cenas, a gravação vira os vídeos, e a edição junta tudo. Partes assim, feitas e testadas separadamente, se chamam módulos. “Eu começo pela edição, que é a parte legal.” Só que o Dedé abriu o editor antes de gravar e ficou olhando uma tela vazia: o módulo não recebeu nada. Qual módulo tem que começar primeiro? Aponte. O roteiro, porque ele entrega as cenas para a gravação. O vídeo ficou pronto, mas sem som. Em qual módulo você procuraria o problema primeiro, e por quê? Guarde essa ideia, porque daqui a pouco é você quem vai organizar a entrega de uma amostra.",
+                  "titulo": "O vídeo da feira",
+                  "quadro": "Cada módulo depende do resultado do anterior.",
+                  "grupos": [
+                    {
+                      "nome": "Início",
+                      "opcoes": ["Guardar", "Detectar", "Coletar"]
+                    },
+                    {
+                      "nome": "Depois",
+                      "opcoes": ["Guardar", "Detectar", "Coletar"]
+                    },
+                    {
+                      "nome": "Fim",
+                      "opcoes": ["Guardar", "Detectar", "Coletar"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modulos",
+                  "planos": [[1, 2, 0]],
+                  "ajuste": "A garra ainda não sabe onde a pedra está.",
+                  "tente": "O início está certo. Agora o módulo marcado: ele recebeu o que precisava do anterior?",
+                  "explanation": "O sensor passou a posição para a garra. A garra entregou a pedra ao depósito."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma rotina tem nome e recebe um número: cada chamada usa o número do seu caso, como a rotina montar kits da Debinha, chamada uma vez para cada turma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atenda Sul e Norte uma vez cada, em qualquer ordem.",
+                "hints": [
+                  "Confira o tamanho do lote da base escolhida.",
+                  "Depois do teste, cada base recebeu o seu lote inteiro, uma vez só?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "reuso",
+                  "historia": "Cada turma visitante ganha kits do laboratório, e montar um kit é sempre igual: pegar a caixa, pôr o manual, pôr as peças e fechar. A Debinha transformou isso numa rotina, um trecho com nome, montar kits, que recebe um número e repete os passos para cada kit. O sexto ano A pediu 3 kits, e o sexto B pediu 4. “Eu copiava a rotina e trocava o número!” Em vez de copiar, Zappy, ela chama a mesma rotina duas vezes, cada vez com o número da turma. Quantas chamadas da rotina atendem as duas turmas? Mostre com os dedos. Duas: uma com 3 e outra com 4. Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas, uma para cada turma? O que acontece quando o manual muda? Agora é a sua vez: ordene os módulos da entrega da amostra e, depois, use a mesma rotina para atender duas bases.",
+                  "titulo": "Uma rotina, duas turmas",
+                  "quadro": "Uma chamada entrega o lote informado. Sul tem 2, Norte tem 3.",
+                  "previsao": {
+                    "nome": "Qual será o total de viagens?",
+                    "opcoes": ["2", "3", "5"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Chamar primeiro",
+                      "opcoes": ["Sul (2)", "Norte (3)", "Norte (2)"]
+                    },
+                    {
+                      "nome": "Chamar depois",
+                      "opcoes": ["Sul (2)", "Norte (3)", "Norte (2)"]
+                    }
+                  ],
+                  "exemplo": [2, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "reuso",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "Confira no quadro o lote da Base Norte. O parâmetro da chamada bate com ele?",
+                  "tente": "A primeira chamada está certa. Agora a segunda: ela atende a outra base, com o lote inteiro?",
+                  "explanation": "Dois mais três. A rotina entregou cinco amostras com duas chamadas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O vídeo da feira",
+      "objective": "Decompor a entrega de uma amostra e reutilizar uma rotina parametrizada.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma rotina, duas turmas",
+      "objective": "Decompor a entrega de uma amostra e reutilizar uma rotina parametrizada.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Decompor a entrega de uma amostra e reutilizar uma rotina parametrizada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

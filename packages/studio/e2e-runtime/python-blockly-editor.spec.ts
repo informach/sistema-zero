@@ -78,7 +78,7 @@ test('transient parser failure can retry without publishing an empty workspace',
   })
   await expect(page.getByRole('alert')).toContainText('Falha de conexão')
   await page.evaluate(() => pythonBlocklyEditorProbe.setAnalysisUnavailable(false))
-  await page.getByRole('button', { name: 'Tentar novamente' }).click()
+  await page.getByRole('button', { name: 'Tentar de novo' }).click()
   await page.waitForFunction(() => pythonBlocklyEditorProbe.state().count > 0)
   await expect(page.getByRole('region', { name: 'Editor de blocos Python' })).not.toHaveAttribute(
     'inert',

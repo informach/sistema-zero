@@ -1,0 +1,2741 @@
+{
+  "id": "ebb7531a-231f-4b83-bfdf-df062c06545d",
+  "prevId": "668f3f80-73fd-4c80-8a7f-52664464f38d",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "multiplayer.admission_requests": {
+      "name": "admission_requests",
+      "schema": "multiplayer",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "invitation_id": {
+          "name": "invitation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "approved_by_account_id": {
+          "name": "approved_by_account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "consent_version": {
+          "name": "consent_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "consent_hash": {
+          "name": "consent_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decided_at": {
+          "name": "decided_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "admission_pending_profile_uq": {
+          "name": "admission_pending_profile_uq",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"multiplayer\".\"admission_requests\".\"status\" = 'pending'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "admission_profile_idx": {
+          "name": "admission_profile_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "admission_room_idx": {
+          "name": "admission_room_idx",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "admission_invitation_idx": {
+          "name": "admission_invitation_idx",
+          "columns": [
+            {
+              "expression": "invitation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "admission_expiry_idx": {
+          "name": "admission_expiry_idx",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "admission_requests_room_id_rooms_id_fk": {
+          "name": "admission_requests_room_id_rooms_id_fk",
+          "tableFrom": "admission_requests",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "admission_requests_invitation_id_room_invitations_id_fk": {
+          "name": "admission_requests_invitation_id_room_invitations_id_fk",
+          "tableFrom": "admission_requests",
+          "tableTo": "room_invitations",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "invitation_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "admission_status_allowed": {
+          "name": "admission_status_allowed",
+          "value": "(\"multiplayer\".\"admission_requests\".\"status\" in ('pending','approved','denied','revoked','expired')) is true"
+        },
+        "admission_consent_range": {
+          "name": "admission_consent_range",
+          "value": "(\"multiplayer\".\"admission_requests\".\"consent_version\" between 0 and 9007199254740991) is true"
+        },
+        "admission_approval_proof": {
+          "name": "admission_approval_proof",
+          "value": "(\"multiplayer\".\"admission_requests\".\"status\" <> 'approved' or (\"multiplayer\".\"admission_requests\".\"approved_by_account_id\" is not null and \"multiplayer\".\"admission_requests\".\"consent_version\" > 0 and \"multiplayer\".\"admission_requests\".\"consent_hash\" ~ '^[a-f0-9]{64}$' and \"multiplayer\".\"admission_requests\".\"decided_at\" is not null)) is true"
+        },
+        "admission_expiry_order": {
+          "name": "admission_expiry_order",
+          "value": "(\"multiplayer\".\"admission_requests\".\"expires_at\" > \"multiplayer\".\"admission_requests\".\"created_at\") is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.author_room_slots": {
+      "name": "author_room_slots",
+      "schema": "multiplayer",
+      "columns": {
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slot": {
+          "name": "slot",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "generation": {
+          "name": "generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "author_room_slot_room_uq": {
+          "name": "author_room_slot_room_uq",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"multiplayer\".\"author_room_slots\".\"room_id\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "author_room_slot_binding_fk": {
+          "name": "author_room_slot_binding_fk",
+          "tableFrom": "author_room_slots",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "profile_id",
+            "slot",
+            "room_id"
+          ],
+          "columnsTo": [
+            "author_profile_id",
+            "author_slot",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "author_room_slot_generation_fk": {
+          "name": "author_room_slot_generation_fk",
+          "tableFrom": "author_room_slots",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id",
+            "generation"
+          ],
+          "columnsTo": [
+            "id",
+            "generation"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "author_room_slots_profile_id_slot_pk": {
+          "name": "author_room_slots_profile_id_slot_pk",
+          "columns": [
+            "profile_id",
+            "slot"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "author_room_slot_range": {
+          "name": "author_room_slot_range",
+          "value": "(\"multiplayer\".\"author_room_slots\".\"slot\" between 1 and 3) is true"
+        },
+        "author_room_slot_generation_range": {
+          "name": "author_room_slot_generation_range",
+          "value": "(\"multiplayer\".\"author_room_slots\".\"generation\" between 0 and 4294967295) is true"
+        },
+        "author_room_slot_lease_shape": {
+          "name": "author_room_slot_lease_shape",
+          "value": "((\"multiplayer\".\"author_room_slots\".\"room_id\" is null) = (\"multiplayer\".\"author_room_slots\".\"lease_until\" is null)) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.event_inbox": {
+      "name": "event_inbox",
+      "schema": "multiplayer",
+      "columns": {
+        "event_id": {
+          "name": "event_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "aggregate_id": {
+          "name": "aggregate_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_version": {
+          "name": "source_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payload_hash": {
+          "name": "payload_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "received_at": {
+          "name": "received_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "processed_at": {
+          "name": "processed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "event_inbox_aggregate_idx": {
+          "name": "event_inbox_aggregate_idx",
+          "columns": [
+            {
+              "expression": "source",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "aggregate_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "event_inbox_pending_idx": {
+          "name": "event_inbox_pending_idx",
+          "columns": [
+            {
+              "expression": "received_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"multiplayer\".\"event_inbox\".\"processed_at\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "event_inbox_version_range": {
+          "name": "event_inbox_version_range",
+          "value": "(\"multiplayer\".\"event_inbox\".\"source_version\" between 1 and 9007199254740991) is true"
+        },
+        "event_inbox_hash_shape": {
+          "name": "event_inbox_hash_shape",
+          "value": "(\"multiplayer\".\"event_inbox\".\"payload_hash\" ~ '^[a-f0-9]{64}$') is true"
+        },
+        "event_inbox_source_shape": {
+          "name": "event_inbox_source_shape",
+          "value": "(\"multiplayer\".\"event_inbox\".\"source\" ~ '^[a-z][a-z0-9.-]{0,47}$') is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.host_room_leases": {
+      "name": "host_room_leases",
+      "schema": "multiplayer",
+      "columns": {
+        "host_profile_id": {
+          "name": "host_profile_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generation": {
+          "name": "generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "host_room_lease_expiry_idx": {
+          "name": "host_room_lease_expiry_idx",
+          "columns": [
+            {
+              "expression": "lease_until",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "host_room_lease_binding_fk": {
+          "name": "host_room_lease_binding_fk",
+          "tableFrom": "host_room_leases",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "host_profile_id",
+            "room_id"
+          ],
+          "columnsTo": [
+            "host_profile_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "host_room_lease_generation_fk": {
+          "name": "host_room_lease_generation_fk",
+          "tableFrom": "host_room_leases",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id",
+            "generation"
+          ],
+          "columnsTo": [
+            "id",
+            "generation"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "host_room_lease_room_uq": {
+          "name": "host_room_lease_room_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "room_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "host_room_lease_generation_range": {
+          "name": "host_room_lease_generation_range",
+          "value": "(\"multiplayer\".\"host_room_leases\".\"generation\" between 1 and 4294967295) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.idempotency_keys": {
+      "name": "idempotency_keys",
+      "schema": "multiplayer",
+      "columns": {
+        "actor_id": {
+          "name": "actor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation": {
+          "name": "operation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key_hash": {
+          "name": "key_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payload_hash": {
+          "name": "payload_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "result_room_id": {
+          "name": "result_room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "response_status": {
+          "name": "response_status",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "idempotency_expiry_idx": {
+          "name": "idempotency_expiry_idx",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idempotency_room_idx": {
+          "name": "idempotency_room_idx",
+          "columns": [
+            {
+              "expression": "result_room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "idempotency_keys_result_room_id_rooms_id_fk": {
+          "name": "idempotency_keys_result_room_id_rooms_id_fk",
+          "tableFrom": "idempotency_keys",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "result_room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "idempotency_keys_actor_id_operation_key_hash_pk": {
+          "name": "idempotency_keys_actor_id_operation_key_hash_pk",
+          "columns": [
+            "actor_id",
+            "operation",
+            "key_hash"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "idempotency_hashes_shape": {
+          "name": "idempotency_hashes_shape",
+          "value": "(\"multiplayer\".\"idempotency_keys\".\"key_hash\" ~ '^[a-f0-9]{64}$' and \"multiplayer\".\"idempotency_keys\".\"payload_hash\" ~ '^[a-f0-9]{64}$') is true"
+        },
+        "idempotency_operation_length": {
+          "name": "idempotency_operation_length",
+          "value": "(length(\"multiplayer\".\"idempotency_keys\".\"operation\") between 1 and 48) is true"
+        },
+        "idempotency_status_shape": {
+          "name": "idempotency_status_shape",
+          "value": "((\"multiplayer\".\"idempotency_keys\".\"status\" = 'pending' and \"multiplayer\".\"idempotency_keys\".\"response_status\" is null) or (\"multiplayer\".\"idempotency_keys\".\"status\" = 'complete' and \"multiplayer\".\"idempotency_keys\".\"response_status\" between 200 and 599)) is true"
+        },
+        "idempotency_expiry_order": {
+          "name": "idempotency_expiry_order",
+          "value": "(\"multiplayer\".\"idempotency_keys\".\"expires_at\" > \"multiplayer\".\"idempotency_keys\".\"created_at\") is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.outbox": {
+      "name": "outbox",
+      "schema": "multiplayer",
+      "columns": {
+        "event_id": {
+          "name": "event_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "aggregate_id": {
+          "name": "aggregate_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "aggregate_version": {
+          "name": "aggregate_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "private_payload_ref": {
+          "name": "private_payload_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payload_hash": {
+          "name": "payload_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "available_at": {
+          "name": "available_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "lease_owner": {
+          "name": "lease_owner",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "delivered_at": {
+          "name": "delivered_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "outbox_ready_idx": {
+          "name": "outbox_ready_idx",
+          "columns": [
+            {
+              "expression": "available_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"multiplayer\".\"outbox\".\"delivered_at\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "outbox_lease_idx": {
+          "name": "outbox_lease_idx",
+          "columns": [
+            {
+              "expression": "lease_until",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"multiplayer\".\"outbox\".\"delivered_at\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "outbox_aggregate_idx": {
+          "name": "outbox_aggregate_idx",
+          "columns": [
+            {
+              "expression": "aggregate_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "aggregate_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "outbox_version_range": {
+          "name": "outbox_version_range",
+          "value": "(\"multiplayer\".\"outbox\".\"aggregate_version\" between 1 and 9007199254740991) is true"
+        },
+        "outbox_payload_shape": {
+          "name": "outbox_payload_shape",
+          "value": "(\"multiplayer\".\"outbox\".\"payload_hash\" ~ '^[a-f0-9]{64}$' and length(\"multiplayer\".\"outbox\".\"private_payload_ref\") between 1 and 512) is true"
+        },
+        "outbox_kind_shape": {
+          "name": "outbox_kind_shape",
+          "value": "(\"multiplayer\".\"outbox\".\"kind\" ~ '^[a-z][a-z0-9.-]{0,95}$') is true"
+        },
+        "outbox_attempts_range": {
+          "name": "outbox_attempts_range",
+          "value": "(\"multiplayer\".\"outbox\".\"attempts\" between 0 and 2147483647) is true"
+        },
+        "outbox_lease_shape": {
+          "name": "outbox_lease_shape",
+          "value": "((\"multiplayer\".\"outbox\".\"lease_owner\" is null) = (\"multiplayer\".\"outbox\".\"lease_until\" is null)) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.reports": {
+      "name": "reports",
+      "schema": "multiplayer",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reporter_profile_id": {
+          "name": "reporter_profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anonymized_at": {
+          "name": "anonymized_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correlation_id": {
+          "name": "correlation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "closed_at": {
+          "name": "closed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "closed_by_account_id": {
+          "name": "closed_by_account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "report_open_time_idx": {
+          "name": "report_open_time_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"multiplayer\".\"reports\".\"status\" = 'open'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "report_room_idx": {
+          "name": "report_room_idx",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "report_reporter_idx": {
+          "name": "report_reporter_idx",
+          "columns": [
+            {
+              "expression": "reporter_profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "reports_room_id_rooms_id_fk": {
+          "name": "reports_room_id_rooms_id_fk",
+          "tableFrom": "reports",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "report_reason_allowed": {
+          "name": "report_reason_allowed",
+          "value": "(\"multiplayer\".\"reports\".\"reason\" in ('unsafe-content','unexpected-player','other')) is true"
+        },
+        "report_identity_shape": {
+          "name": "report_identity_shape",
+          "value": "(\"multiplayer\".\"reports\".\"reporter_profile_id\" is not null or \"multiplayer\".\"reports\".\"anonymized_at\" is not null) is true"
+        },
+        "report_close_shape": {
+          "name": "report_close_shape",
+          "value": "((\"multiplayer\".\"reports\".\"status\" = 'open' and \"multiplayer\".\"reports\".\"closed_at\" is null and \"multiplayer\".\"reports\".\"closed_by_account_id\" is null) or (\"multiplayer\".\"reports\".\"status\" = 'closed' and \"multiplayer\".\"reports\".\"closed_at\" is not null and \"multiplayer\".\"reports\".\"closed_by_account_id\" is not null)) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.room_checkpoints": {
+      "name": "room_checkpoints",
+      "schema": "multiplayer",
+      "columns": {
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generation": {
+          "name": "generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cursor": {
+          "name": "cursor",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tick": {
+          "name": "tick",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rules_hash": {
+          "name": "rules_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kernel_hash": {
+          "name": "kernel_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blob_ref": {
+          "name": "blob_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blob_hash": {
+          "name": "blob_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key_id": {
+          "name": "key_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nonce": {
+          "name": "nonce",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tag": {
+          "name": "tag",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "plain_bytes": {
+          "name": "plain_bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stored_bytes": {
+          "name": "stored_bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "room_checkpoint_created_idx": {
+          "name": "room_checkpoint_created_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_checkpoints_room_id_rooms_id_fk": {
+          "name": "room_checkpoints_room_id_rooms_id_fk",
+          "tableFrom": "room_checkpoints",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "room_checkpoint_artifact_fk": {
+          "name": "room_checkpoint_artifact_fk",
+          "tableFrom": "room_checkpoints",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id",
+            "rules_hash",
+            "kernel_hash"
+          ],
+          "columnsTo": [
+            "id",
+            "rules_hash",
+            "kernel_hash"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "room_checkpoints_room_id_generation_cursor_pk": {
+          "name": "room_checkpoints_room_id_generation_cursor_pk",
+          "columns": [
+            "room_id",
+            "generation",
+            "cursor"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "room_checkpoint_blob_uq": {
+          "name": "room_checkpoint_blob_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "blob_ref"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "room_checkpoint_counters": {
+          "name": "room_checkpoint_counters",
+          "value": "(\"multiplayer\".\"room_checkpoints\".\"generation\" between 1 and 4294967295 and \"multiplayer\".\"room_checkpoints\".\"cursor\" between 0 and 4294967295 and \"multiplayer\".\"room_checkpoints\".\"tick\" between 0 and 4294967295) is true"
+        },
+        "room_checkpoint_hashes": {
+          "name": "room_checkpoint_hashes",
+          "value": "(\"multiplayer\".\"room_checkpoints\".\"rules_hash\" ~ '^[a-f0-9]{64}$' and \"multiplayer\".\"room_checkpoints\".\"kernel_hash\" ~ '^[a-f0-9]{64}$') is true"
+        },
+        "room_checkpoint_blob_shape": {
+          "name": "room_checkpoint_blob_shape",
+          "value": "(length(\"multiplayer\".\"room_checkpoints\".\"blob_ref\") between 1 and 512 and \"multiplayer\".\"room_checkpoints\".\"blob_hash\" ~ '^[a-f0-9]{64}$' and length(\"multiplayer\".\"room_checkpoints\".\"key_id\") between 1 and 64 and \"multiplayer\".\"room_checkpoints\".\"nonce\" ~ '^[a-f0-9]{24}$' and \"multiplayer\".\"room_checkpoints\".\"tag\" ~ '^[a-f0-9]{32}$') is true"
+        },
+        "room_checkpoint_blob_sizes": {
+          "name": "room_checkpoint_blob_sizes",
+          "value": "(\"multiplayer\".\"room_checkpoints\".\"plain_bytes\" between 1 and 2097152 and \"multiplayer\".\"room_checkpoints\".\"stored_bytes\" between 1 and 2101248) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.room_commands": {
+      "name": "room_commands",
+      "schema": "multiplayer",
+      "columns": {
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generation": {
+          "name": "generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cursor": {
+          "name": "cursor",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "player_slot": {
+          "name": "player_slot",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seat_epoch": {
+          "name": "seat_epoch",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tick": {
+          "name": "tick",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payload_hash": {
+          "name": "payload_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "private_journal_ref": {
+          "name": "private_journal_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "room_command_profile_idx": {
+          "name": "room_command_profile_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_commands_room_id_rooms_id_fk": {
+          "name": "room_commands_room_id_rooms_id_fk",
+          "tableFrom": "room_commands",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "room_commands_room_id_generation_cursor_pk": {
+          "name": "room_commands_room_id_generation_cursor_pk",
+          "columns": [
+            "room_id",
+            "generation",
+            "cursor"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "room_command_operation_uq": {
+          "name": "room_command_operation_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "room_id",
+            "profile_id",
+            "operation_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "room_command_counters_range": {
+          "name": "room_command_counters_range",
+          "value": "(\"multiplayer\".\"room_commands\".\"generation\" between 1 and 4294967295 and \"multiplayer\".\"room_commands\".\"cursor\" between 1 and 4294967295 and \"multiplayer\".\"room_commands\".\"tick\" between 0 and 4294967295) is true"
+        },
+        "room_command_hash_shape": {
+          "name": "room_command_hash_shape",
+          "value": "(\"multiplayer\".\"room_commands\".\"payload_hash\" ~ '^[a-f0-9]{64}$') is true"
+        },
+        "room_command_seat_range": {
+          "name": "room_command_seat_range",
+          "value": "(\"multiplayer\".\"room_commands\".\"player_slot\" between 1 and 4 and \"multiplayer\".\"room_commands\".\"seat_epoch\" between 1 and 4294967295) is true"
+        },
+        "room_command_ref_length": {
+          "name": "room_command_ref_length",
+          "value": "(length(\"multiplayer\".\"room_commands\".\"private_journal_ref\") between 1 and 512) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.room_events": {
+      "name": "room_events",
+      "schema": "multiplayer",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generation": {
+          "name": "generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_profile_id": {
+          "name": "actor_profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "correlation_id": {
+          "name": "correlation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "private_details_ref": {
+          "name": "private_details_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "room_event_room_time_idx": {
+          "name": "room_event_room_time_idx",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "room_event_actor_idx": {
+          "name": "room_event_actor_idx",
+          "columns": [
+            {
+              "expression": "actor_profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "room_event_correlation_idx": {
+          "name": "room_event_correlation_idx",
+          "columns": [
+            {
+              "expression": "correlation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_events_room_id_rooms_id_fk": {
+          "name": "room_events_room_id_rooms_id_fk",
+          "tableFrom": "room_events",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "room_event_generation_range": {
+          "name": "room_event_generation_range",
+          "value": "(\"multiplayer\".\"room_events\".\"generation\" between 1 and 4294967295) is true"
+        },
+        "room_event_kind_shape": {
+          "name": "room_event_kind_shape",
+          "value": "(\"multiplayer\".\"room_events\".\"kind\" ~ '^[a-z][a-z0-9.-]{0,95}$') is true"
+        },
+        "room_event_details_length": {
+          "name": "room_event_details_length",
+          "value": "(\"multiplayer\".\"room_events\".\"private_details_ref\" is null or length(\"multiplayer\".\"room_events\".\"private_details_ref\") between 1 and 512) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.room_input_batches": {
+      "name": "room_input_batches",
+      "schema": "multiplayer",
+      "columns": {
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generation": {
+          "name": "generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "first_tick": {
+          "name": "first_tick",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_tick": {
+          "name": "last_tick",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "first_cursor": {
+          "name": "first_cursor",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_cursor": {
+          "name": "last_cursor",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blob_ref": {
+          "name": "blob_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blob_hash": {
+          "name": "blob_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key_id": {
+          "name": "key_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nonce": {
+          "name": "nonce",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tag": {
+          "name": "tag",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "plain_bytes": {
+          "name": "plain_bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stored_bytes": {
+          "name": "stored_bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "room_input_created_idx": {
+          "name": "room_input_created_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_input_batches_room_id_rooms_id_fk": {
+          "name": "room_input_batches_room_id_rooms_id_fk",
+          "tableFrom": "room_input_batches",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "room_input_batches_room_id_generation_first_tick_last_tick_pk": {
+          "name": "room_input_batches_room_id_generation_first_tick_last_tick_pk",
+          "columns": [
+            "room_id",
+            "generation",
+            "first_tick",
+            "last_tick"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "room_input_blob_uq": {
+          "name": "room_input_blob_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "blob_ref"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "room_input_tick_range": {
+          "name": "room_input_tick_range",
+          "value": "(\"multiplayer\".\"room_input_batches\".\"generation\" between 1 and 4294967295 and \"multiplayer\".\"room_input_batches\".\"first_tick\" between 0 and 4294967295 and \"multiplayer\".\"room_input_batches\".\"last_tick\" between \"multiplayer\".\"room_input_batches\".\"first_tick\" and 4294967295) is true"
+        },
+        "room_input_cursor_range": {
+          "name": "room_input_cursor_range",
+          "value": "(\"multiplayer\".\"room_input_batches\".\"first_cursor\" between 0 and 4294967295 and \"multiplayer\".\"room_input_batches\".\"last_cursor\" between \"multiplayer\".\"room_input_batches\".\"first_cursor\" and 4294967295) is true"
+        },
+        "room_input_blob_shape": {
+          "name": "room_input_blob_shape",
+          "value": "(length(\"multiplayer\".\"room_input_batches\".\"blob_ref\") between 1 and 512 and \"multiplayer\".\"room_input_batches\".\"blob_hash\" ~ '^[a-f0-9]{64}$' and length(\"multiplayer\".\"room_input_batches\".\"key_id\") between 1 and 64 and \"multiplayer\".\"room_input_batches\".\"nonce\" ~ '^[a-f0-9]{24}$' and \"multiplayer\".\"room_input_batches\".\"tag\" ~ '^[a-f0-9]{32}$') is true"
+        },
+        "room_input_blob_sizes": {
+          "name": "room_input_blob_sizes",
+          "value": "(\"multiplayer\".\"room_input_batches\".\"plain_bytes\" between 1 and 2097152 and \"multiplayer\".\"room_input_batches\".\"stored_bytes\" between 1 and 2101248) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.room_invitations": {
+      "name": "room_invitations",
+      "schema": "multiplayer",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "issuer_profile_id": {
+          "name": "issuer_profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recipient_profile_id": {
+          "name": "recipient_profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope_kind": {
+          "name": "scope_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scope_id": {
+          "name": "scope_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revoked_at": {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "room_invitation_room_idx": {
+          "name": "room_invitation_room_idx",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "room_invitation_expiry_idx": {
+          "name": "room_invitation_expiry_idx",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "room_invitation_issuer_idx": {
+          "name": "room_invitation_issuer_idx",
+          "columns": [
+            {
+              "expression": "issuer_profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_invitations_room_id_rooms_id_fk": {
+          "name": "room_invitations_room_id_rooms_id_fk",
+          "tableFrom": "room_invitations",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "room_invitation_token_uq": {
+          "name": "room_invitation_token_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token_hash"
+          ]
+        },
+        "room_invitation_id_room_uq": {
+          "name": "room_invitation_id_room_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "room_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "room_invitation_hash_shape": {
+          "name": "room_invitation_hash_shape",
+          "value": "(\"multiplayer\".\"room_invitations\".\"token_hash\" ~ '^[a-f0-9]{64}$') is true"
+        },
+        "room_invitation_scope_shape": {
+          "name": "room_invitation_scope_shape",
+          "value": "((\"multiplayer\".\"room_invitations\".\"scope_kind\" = 'closed' and \"multiplayer\".\"room_invitations\".\"scope_id\" is null) or (\"multiplayer\".\"room_invitations\".\"scope_kind\" in ('family','institution') and \"multiplayer\".\"room_invitations\".\"scope_id\" is not null)) is true"
+        },
+        "room_invitation_expiry_order": {
+          "name": "room_invitation_expiry_order",
+          "value": "(\"multiplayer\".\"room_invitations\".\"expires_at\" > \"multiplayer\".\"room_invitations\".\"created_at\") is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.room_participants": {
+      "name": "room_participants",
+      "schema": "multiplayer",
+      "columns": {
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slot": {
+          "name": "slot",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seat_epoch": {
+          "name": "seat_epoch",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reserved_seat_epoch": {
+          "name": "reserved_seat_epoch",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "joined_at": {
+          "name": "joined_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reconnect_until": {
+          "name": "reconnect_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "left_at": {
+          "name": "left_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "room_participant_active_slot_uq": {
+          "name": "room_participant_active_slot_uq",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "slot",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"multiplayer\".\"room_participants\".\"status\" <> 'left'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "room_participant_profile_idx": {
+          "name": "room_participant_profile_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_participants_room_id_rooms_id_fk": {
+          "name": "room_participants_room_id_rooms_id_fk",
+          "tableFrom": "room_participants",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "room_participant_current_seat_fk": {
+          "name": "room_participant_current_seat_fk",
+          "tableFrom": "room_participants",
+          "tableTo": "room_seats",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id",
+            "slot",
+            "reserved_seat_epoch"
+          ],
+          "columnsTo": [
+            "room_id",
+            "slot",
+            "seat_epoch"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "room_participants_room_id_profile_id_pk": {
+          "name": "room_participants_room_id_profile_id_pk",
+          "columns": [
+            "room_id",
+            "profile_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "room_participant_slot_range": {
+          "name": "room_participant_slot_range",
+          "value": "(\"multiplayer\".\"room_participants\".\"slot\" between 1 and 4) is true"
+        },
+        "room_participant_epoch_range": {
+          "name": "room_participant_epoch_range",
+          "value": "(\"multiplayer\".\"room_participants\".\"seat_epoch\" between 1 and 4294967295) is true"
+        },
+        "room_participant_status_allowed": {
+          "name": "room_participant_status_allowed",
+          "value": "(\"multiplayer\".\"room_participants\".\"status\" in ('reserved','connected','reconnecting','left')) is true"
+        },
+        "room_participant_epoch_shape": {
+          "name": "room_participant_epoch_shape",
+          "value": "((\"multiplayer\".\"room_participants\".\"status\" = 'left' and \"multiplayer\".\"room_participants\".\"reserved_seat_epoch\" is null and \"multiplayer\".\"room_participants\".\"left_at\" is not null) or (\"multiplayer\".\"room_participants\".\"status\" <> 'left' and \"multiplayer\".\"room_participants\".\"reserved_seat_epoch\" = \"multiplayer\".\"room_participants\".\"seat_epoch\" and \"multiplayer\".\"room_participants\".\"left_at\" is null)) is true"
+        },
+        "room_participant_reconnect_shape": {
+          "name": "room_participant_reconnect_shape",
+          "value": "((\"multiplayer\".\"room_participants\".\"status\" = 'reconnecting') = (\"multiplayer\".\"room_participants\".\"reconnect_until\" is not null)) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.room_seats": {
+      "name": "room_seats",
+      "schema": "multiplayer",
+      "columns": {
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slot": {
+          "name": "slot",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seat_epoch": {
+          "name": "seat_epoch",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "room_seats_room_id_rooms_id_fk": {
+          "name": "room_seats_room_id_rooms_id_fk",
+          "tableFrom": "room_seats",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "room_seats_room_id_slot_pk": {
+          "name": "room_seats_room_id_slot_pk",
+          "columns": [
+            "room_id",
+            "slot"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "room_seats_epoch_uq": {
+          "name": "room_seats_epoch_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "room_id",
+            "slot",
+            "seat_epoch"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "room_seat_slot_range": {
+          "name": "room_seat_slot_range",
+          "value": "(\"multiplayer\".\"room_seats\".\"slot\" between 1 and 4) is true"
+        },
+        "room_seat_epoch_range": {
+          "name": "room_seat_epoch_range",
+          "value": "(\"multiplayer\".\"room_seats\".\"seat_epoch\" between 1 and 4294967295) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.rooms": {
+      "name": "rooms",
+      "schema": "multiplayer",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "publication_id": {
+          "name": "publication_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision": {
+          "name": "revision",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_account_id": {
+          "name": "author_account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_profile_id": {
+          "name": "author_profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_slot": {
+          "name": "author_slot",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "audience": {
+          "name": "audience",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ownership_version": {
+          "name": "ownership_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ownership_receipt_hash": {
+          "name": "ownership_receipt_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "space_kind": {
+          "name": "space_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "space_id": {
+          "name": "space_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "host_profile_id": {
+          "name": "host_profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'reserved'"
+        },
+        "generation": {
+          "name": "generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "process_id": {
+          "name": "process_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "access_end": {
+          "name": "access_end",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rights_epoch": {
+          "name": "rights_epoch",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "policy_version": {
+          "name": "policy_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rules_hash": {
+          "name": "rules_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kernel_hash": {
+          "name": "kernel_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest": {
+          "name": "manifest",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "durable_tick": {
+          "name": "durable_tick",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "durable_cursor": {
+          "name": "durable_cursor",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "checkpoint_cursor": {
+          "name": "checkpoint_cursor",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "closed_at": {
+          "name": "closed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "close_reason": {
+          "name": "close_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "rooms_active_author_slot_uq": {
+          "name": "rooms_active_author_slot_uq",
+          "columns": [
+            {
+              "expression": "author_profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "author_slot",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"multiplayer\".\"rooms\".\"status\" <> 'closed'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "rooms_active_lease_idx": {
+          "name": "rooms_active_lease_idx",
+          "columns": [
+            {
+              "expression": "lease_until",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"multiplayer\".\"rooms\".\"status\" <> 'closed'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "rooms_publication_revision_idx": {
+          "name": "rooms_publication_revision_idx",
+          "columns": [
+            {
+              "expression": "publication_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "revision",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "rooms_author_history_idx": {
+          "name": "rooms_author_history_idx",
+          "columns": [
+            {
+              "expression": "author_profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "rooms_id_generation_uq": {
+          "name": "rooms_id_generation_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "generation"
+          ]
+        },
+        "rooms_artifact_hashes_uq": {
+          "name": "rooms_artifact_hashes_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "rules_hash",
+            "kernel_hash"
+          ]
+        },
+        "rooms_author_slot_id_uq": {
+          "name": "rooms_author_slot_id_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "author_profile_id",
+            "author_slot",
+            "id"
+          ]
+        },
+        "rooms_host_id_uq": {
+          "name": "rooms_host_id_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "host_profile_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "rooms_author_slot_range": {
+          "name": "rooms_author_slot_range",
+          "value": "(\"multiplayer\".\"rooms\".\"author_slot\" between 1 and 3) is true"
+        },
+        "rooms_generation_range": {
+          "name": "rooms_generation_range",
+          "value": "(\"multiplayer\".\"rooms\".\"generation\" between 1 and 4294967295) is true"
+        },
+        "rooms_versions_range": {
+          "name": "rooms_versions_range",
+          "value": "(\"multiplayer\".\"rooms\".\"ownership_version\" between 1 and 9007199254740991 and \"multiplayer\".\"rooms\".\"rights_epoch\" between 0 and 9007199254740991 and \"multiplayer\".\"rooms\".\"policy_version\" between 1 and 9007199254740991) is true"
+        },
+        "rooms_tick_cursor_range": {
+          "name": "rooms_tick_cursor_range",
+          "value": "(\"multiplayer\".\"rooms\".\"durable_tick\" between 0 and 4294967295 and \"multiplayer\".\"rooms\".\"durable_cursor\" between 0 and 4294967295 and \"multiplayer\".\"rooms\".\"checkpoint_cursor\" between 0 and \"multiplayer\".\"rooms\".\"durable_cursor\") is true"
+        },
+        "rooms_audience_allowed": {
+          "name": "rooms_audience_allowed",
+          "value": "(\"multiplayer\".\"rooms\".\"audience\" in ('kids','adult')) is true"
+        },
+        "rooms_status_allowed": {
+          "name": "rooms_status_allowed",
+          "value": "(\"multiplayer\".\"rooms\".\"status\" in ('reserved','lobby','running','recovering','draining','closed')) is true"
+        },
+        "rooms_space_shape": {
+          "name": "rooms_space_shape",
+          "value": "((\"multiplayer\".\"rooms\".\"space_kind\" = 'public' and \"multiplayer\".\"rooms\".\"space_id\" is null) or (\"multiplayer\".\"rooms\".\"space_kind\" in ('family','institution') and \"multiplayer\".\"rooms\".\"space_id\" is not null)) is true"
+        },
+        "rooms_revision_length": {
+          "name": "rooms_revision_length",
+          "value": "(length(\"multiplayer\".\"rooms\".\"revision\") between 1 and 160) is true"
+        },
+        "rooms_hashes_shape": {
+          "name": "rooms_hashes_shape",
+          "value": "(\"multiplayer\".\"rooms\".\"rules_hash\" ~ '^[a-f0-9]{64}$' and \"multiplayer\".\"rooms\".\"kernel_hash\" ~ '^[a-f0-9]{64}$' and \"multiplayer\".\"rooms\".\"ownership_receipt_hash\" ~ '^[a-f0-9]{64}$') is true"
+        },
+        "rooms_manifest_shape": {
+          "name": "rooms_manifest_shape",
+          "value": "(jsonb_typeof(\"multiplayer\".\"rooms\".\"manifest\") = 'object' and octet_length(\"multiplayer\".\"rooms\".\"manifest\"::text) <= 4096 and \"multiplayer\".\"rooms\".\"manifest\"->>'rulesHash' = \"multiplayer\".\"rooms\".\"rules_hash\" and \"multiplayer\".\"rooms\".\"manifest\"->>'kernelHash' = \"multiplayer\".\"rooms\".\"kernel_hash\" and \"multiplayer\".\"rooms\".\"manifest\"->>'protocolVersion' = '1') is true"
+        },
+        "rooms_closed_shape": {
+          "name": "rooms_closed_shape",
+          "value": "((\"multiplayer\".\"rooms\".\"status\" = 'closed' and \"multiplayer\".\"rooms\".\"closed_at\" is not null and \"multiplayer\".\"rooms\".\"close_reason\" ~ '^[a-z][a-z0-9.-]{0,95}$') or (\"multiplayer\".\"rooms\".\"status\" <> 'closed' and \"multiplayer\".\"rooms\".\"closed_at\" is null and \"multiplayer\".\"rooms\".\"close_reason\" is null)) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.trusted_play_links": {
+      "name": "trusted_play_links",
+      "schema": "multiplayer",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "issuer_profile_id": {
+          "name": "issuer_profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recipient_profile_id": {
+          "name": "recipient_profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope_kind": {
+          "name": "scope_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scope_id": {
+          "name": "scope_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consent_version": {
+          "name": "consent_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consent_hash": {
+          "name": "consent_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revoked_at": {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "trusted_play_issuer_idx": {
+          "name": "trusted_play_issuer_idx",
+          "columns": [
+            {
+              "expression": "issuer_profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "trusted_play_recipient_idx": {
+          "name": "trusted_play_recipient_idx",
+          "columns": [
+            {
+              "expression": "recipient_profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "trusted_play_room_idx": {
+          "name": "trusted_play_room_idx",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "trusted_play_expiry_idx": {
+          "name": "trusted_play_expiry_idx",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "trusted_play_links_room_id_rooms_id_fk": {
+          "name": "trusted_play_links_room_id_rooms_id_fk",
+          "tableFrom": "trusted_play_links",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "trusted_play_token_uq": {
+          "name": "trusted_play_token_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token_hash"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "trusted_play_hashes_shape": {
+          "name": "trusted_play_hashes_shape",
+          "value": "(\"multiplayer\".\"trusted_play_links\".\"token_hash\" ~ '^[a-f0-9]{64}$' and \"multiplayer\".\"trusted_play_links\".\"consent_hash\" ~ '^[a-f0-9]{64}$') is true"
+        },
+        "trusted_play_consent_range": {
+          "name": "trusted_play_consent_range",
+          "value": "(\"multiplayer\".\"trusted_play_links\".\"consent_version\" between 1 and 9007199254740991) is true"
+        },
+        "trusted_play_scope_shape": {
+          "name": "trusted_play_scope_shape",
+          "value": "((\"multiplayer\".\"trusted_play_links\".\"scope_kind\" = 'room' and \"multiplayer\".\"trusted_play_links\".\"room_id\" is not null and \"multiplayer\".\"trusted_play_links\".\"scope_id\" = \"multiplayer\".\"trusted_play_links\".\"room_id\") or (\"multiplayer\".\"trusted_play_links\".\"scope_kind\" in ('family','institution') and \"multiplayer\".\"trusted_play_links\".\"room_id\" is null)) is true"
+        },
+        "trusted_play_distinct_profiles": {
+          "name": "trusted_play_distinct_profiles",
+          "value": "(\"multiplayer\".\"trusted_play_links\".\"issuer_profile_id\" <> \"multiplayer\".\"trusted_play_links\".\"recipient_profile_id\") is true"
+        },
+        "trusted_play_expiry_order": {
+          "name": "trusted_play_expiry_order",
+          "value": "(\"multiplayer\".\"trusted_play_links\".\"expires_at\" > \"multiplayer\".\"trusted_play_links\".\"created_at\") is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "multiplayer.upgrade_ticket_uses": {
+      "name": "upgrade_ticket_uses",
+      "schema": "multiplayer",
+      "columns": {
+        "jti_hash": {
+          "name": "jti_hash",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "room_id": {
+          "name": "room_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generation": {
+          "name": "generation",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "process_id": {
+          "name": "process_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consumed_at": {
+          "name": "consumed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "upgrade_ticket_room_idx": {
+          "name": "upgrade_ticket_room_idx",
+          "columns": [
+            {
+              "expression": "room_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "upgrade_ticket_profile_idx": {
+          "name": "upgrade_ticket_profile_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "upgrade_ticket_expiry_idx": {
+          "name": "upgrade_ticket_expiry_idx",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "upgrade_ticket_uses_room_id_rooms_id_fk": {
+          "name": "upgrade_ticket_uses_room_id_rooms_id_fk",
+          "tableFrom": "upgrade_ticket_uses",
+          "tableTo": "rooms",
+          "schemaTo": "multiplayer",
+          "columnsFrom": [
+            "room_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "upgrade_ticket_hash_shape": {
+          "name": "upgrade_ticket_hash_shape",
+          "value": "(\"multiplayer\".\"upgrade_ticket_uses\".\"jti_hash\" ~ '^[a-f0-9]{64}$') is true"
+        },
+        "upgrade_ticket_generation_range": {
+          "name": "upgrade_ticket_generation_range",
+          "value": "(\"multiplayer\".\"upgrade_ticket_uses\".\"generation\" between 1 and 4294967295) is true"
+        },
+        "upgrade_ticket_expiry_order": {
+          "name": "upgrade_ticket_expiry_order",
+          "value": "(\"multiplayer\".\"upgrade_ticket_uses\".\"expires_at\" > \"multiplayer\".\"upgrade_ticket_uses\".\"consumed_at\") is true"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "multiplayer": "multiplayer"
+  },
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

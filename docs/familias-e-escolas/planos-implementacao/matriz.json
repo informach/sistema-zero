@@ -1,0 +1,2946 @@
+{
+  "version": "1.0",
+  "date": "2026-11-29",
+  "codeBaseline": {
+    "ref": "origin/main",
+    "commit": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+    "stagingAnalyzed": false,
+    "worktreeClean": true
+  },
+  "productionUnusedByUserStatement": ["live_workshops", "arquipelago_vagalume", "python"],
+  "tasks": [
+    {
+      "id": "P1-01",
+      "title": "Fixar baseline, contratos e decisões de transição",
+      "owner": "Liderança técnica + produto",
+      "deps": [],
+      "requirements": ["R55", "R56", "R57", "R59", "R60", "R76", "R93", "R96"],
+      "deliveries": ["E00"],
+      "acceptance": ["T01", "T13", "T20", "T34", "T37"],
+      "files": [
+        "docs/familias-e-escolas/proposta-tecnica/contratos.ts",
+        "packages/core/src/commerce/index.ts",
+        "packages/core/src/learning/index.ts",
+        "docs/implantacao/fase-1/baseline.md",
+        "docs/implantacao/fase-1/decisoes.md"
+      ],
+      "interface": "Exportar schemas de runtime correspondentes aos contratos propostos a partir de Core; consumidores não importam docs. Registrar commit, hash dos contratos, responsáveis e decisões comerciais.",
+      "work": "Atualizar origin/main e comparar com 7fe1073a8f918782aa55369b885a5bfe5d4441fe. Inventariar somente a main, ofertas e direitos efetivamente vigentes por leitura autorizada na execução. Separar plataforma familiar produtiva dos recursos sem uso informados pela direção: oficinas ao vivo, Arquipélago e Python. Nesses três recursos substituir estruturas e eliminar modelos antigos sem adaptadores artificiais, preservando apenas contratos compartilhados com funcionalidades em uso. Preparar decisão de retirada do aluno adulto na fase 2; não retirar responsáveis. Cada mudança de contrato terá consumidor, produtor, teste, erro e protocolo de retomada identificados. Inventariar também a identidade visual atual de Kids, pais e community: tokens, componentes, fontes, ícones, shells, estados e capturas. Registrar a referência visual fornecida pela direção, distinguindo orientação de layout das regras antigas.",
+      "cases": [
+        "Hash do plano corresponde ao SHA de origem/main consultado",
+        "Recurso sem uso não recebe trilha legada obrigatória",
+        "Direito familiar antigo não é reduzido pela classificação nova",
+        "Mudança na main desde o baseline é classificada antes de codificar",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "inspectBaseline(): Promise<{ref:string; stagingInspected:boolean; productionRightsInventoried:boolean}>",
+      "assertion": "const r = await sut.inspectBaseline(); expect(r.ref).toBe('origin/main'); expect(r.stagingInspected).toBe(false); expect(r.productionRightsInventoried).toBe(true);",
+      "data": "Artefatos versionados de inventário; nenhuma escrita em banco nesta tarefa. Dados de produção anonimizados e segregados dos documentos públicos."
+    },
+    {
+      "id": "P1-02",
+      "title": "Família durável, responsáveis e admissão por fonte",
+      "owner": "Auth + Members + experiência de responsáveis",
+      "deps": ["P1-01"],
+      "requirements": ["R19", "R20", "R23", "R28", "R31", "R55", "R59", "R77", "R80", "R95"],
+      "deliveries": ["E01", "E02"],
+      "acceptance": ["T01", "T02", "T03", "T04", "T27", "T36"],
+      "files": [
+        "packages/auth/src/domain/profile/profile.aggregate.ts",
+        "packages/auth/src/application/profiles/create-profile.service.ts",
+        "packages/auth/src/application/profiles/profile-admission.service.ts",
+        "packages/auth/src/infrastructure/persistence/drizzle/user.repository.ts",
+        "packages/auth/src/infrastructure/persistence/drizzle/schema.ts",
+        "packages/auth/src/domain/family/family-account.ts",
+        "packages/auth/src/application/guardians/guardian.service.ts",
+        "packages/core/src/family-identity/index.ts",
+        "packages/community-kids/src/app/pais/familia/page.tsx"
+      ],
+      "interface": "Auth publica LearnerIdentity, VerifiedActor e AgeAssuranceDecision; Members recebe a identidade durável e devolve admissão pending/ready por operationId. familyId do produto é distinto da cadeia de refresh tokens.",
+      "work": "Criar família, membros, guardiões por perfil e permissões separadas de consentir, acompanhar, administrar e pagar. Convites são opacos, de uso único, com expiração, reemissão e controle de concorrência. Alterar exclusão de conta para não apagar filhos de outros guardiões ou financiados por outras fontes. Reusar admissão durável existente, ampliando allowance para capacidade reservada por compra, bolsa ou ingresso oficial sem assinatura. Preparar união de vínculos e custódia futura no contrato, sem exigir Institutions para criar família. Aferição etária e autoridade do responsável são decisões por finalidade e risco; resultado inconclusivo limita ações e permite regularização.",
+      "cases": [
+        "Dois guardiões aceitam e um é revogado com sessão aberta",
+        "Excluir o comprador não exclui a criança com outro responsável",
+        "Dois pedidos concorrem pela última capacidade",
+        "Ingresso oficial admite perfil sem plano familiar",
+        "Suporte não liga consentimento de voz pela família"
+      ],
+      "probe": "revokeGuardianWithOpenSession(): Promise<{readAllowed:boolean; profilePreserved:boolean}>",
+      "assertion": "const r = await sut.revokeGuardianWithOpenSession(); expect(r.readAllowed).toBe(false); expect(r.profilePreserved).toBe(true);",
+      "data": "Auth: family_accounts, family_members, profile_guardians, guardian_invitations, assurance_decisions e ampliação de custódia. Backfill 1 proprietário→1 família/guardião com checkpoint; manter IDs e contas financeiras históricas. Não usar conta adulta fictícia."
+    },
+    {
+      "id": "P1-03",
+      "title": "Direitos positivos, contexto e recursos nativos",
+      "owner": "Members + Core + Gateway",
+      "deps": ["P1-01", "P1-02"],
+      "requirements": [
+        "R01",
+        "R06",
+        "R08",
+        "R19",
+        "R28",
+        "R29",
+        "R31",
+        "R33",
+        "R35",
+        "R39",
+        "R55",
+        "R59",
+        "R69",
+        "R77",
+        "R78",
+        "R80",
+        "R81"
+      ],
+      "deliveries": ["E01", "E08", "E19"],
+      "acceptance": ["T01", "T02", "T23", "T27", "T29"],
+      "files": [
+        "packages/core/src/access-rights/index.ts",
+        "packages/core/src/learning-context/index.ts",
+        "packages/members/src/domain/access-rights/access-decision.ts",
+        "packages/members/src/application/access-rights/access-decision.service.ts",
+        "packages/members/src/infrastructure/persistence/drizzle/schema.ts",
+        "packages/api-gateway/gateway.config.ts"
+      ],
+      "interface": "AccessDecisionPort.decide(actor, profileId, resource: ResourceRef, action: AccessAction): Promise<AccessDecision>. A decisão referencia as fontes e sua versão; não aceita autorização construída pelo browser.",
+      "work": "Implementar grants por fonte, beneficiário, recurso, ação e intervalo. União de fontes preserva direito comprado quando outra fonte termina. Ferramenta dentro de aula não equivale a criação livre; biblioteca não concede jogo nem XP. Avatar e quarto são recursos nativos de perfil admitido, sem SKU. Separar direito de uso, controle parental, liberação pedagógica e escopo de contexto. Continuidade permite editar/testar/jogar/salvar trabalho iniciado por 30 dias e consultar/exportar por 90, sem novos inícios após término. Preparar origem institucional nos schemas, mantendo provedores institucionais inativos até fase 2.",
+      "cases": [
+        "Fonte desconhecida é negada",
+        "Duas fontes para jogo, uma termina e outra continua",
+        "Expiração não apaga quarto ou criação",
+        "Ferramenta de aula não abre editor livre",
+        "Bordas exatas dos 30/90 dias, relógio controlado"
+      ],
+      "probe": "expireOneOfTwoSources(): Promise<{gameAllowed:boolean; nativeRoomAllowed:boolean; newLibraryStartAllowed:boolean}>",
+      "assertion": "const r = await sut.expireOneOfTwoSources(); expect(r.gameAllowed).toBe(true); expect(r.nativeRoomAllowed).toBe(true); expect(r.newLibraryStartAllowed).toBe(false);",
+      "data": "Members: access_grants, profile_allocations e access_decision_audit com índices de beneficiário/fonte/vigência. Direitos familiares existentes em sombra antes de trocar o guard; não existe migração de usuários de jogo que nunca foi usado."
+    },
+    {
+      "id": "P1-04",
+      "title": "Preço versionado, catálogo e cotações",
+      "owner": "Catalog + produto + financeiro",
+      "deps": ["P1-01"],
+      "requirements": ["R29", "R32", "R36", "R69", "R74", "R75", "R76", "R80", "R88", "R92"],
+      "deliveries": ["E20", "E08", "E19"],
+      "acceptance": ["T13", "T26", "T29", "T33", "T34"],
+      "files": [
+        "packages/catalog/src/domain/product/fulfillment.ts",
+        "packages/catalog/src/domain/offer/offer.aggregate.ts",
+        "packages/catalog/src/application/get-offer/get-offer.service.ts",
+        "packages/catalog/src/domain/pricing/pricing-table.ts",
+        "packages/catalog/src/application/quote/quote.service.ts",
+        "packages/catalog/scripts/catalog-seed-definitions.ts",
+        "packages/core/src/family-commerce/index.ts"
+      ],
+      "interface": "Catalog é autoridade de PricingQuoteSnapshot; cada quote identifica tabela/revisão, validade, componentes, unidade, quantidade, períodos, garantia e termos. Exportar schema em Core; UI não calcula cobrança soberana.",
+      "work": "Transportar configuração de precificacao.py para catálogo de runtime versionado com origem/hash, sem dependência Python em produção. Direta 97/mês ou 970/12 meses avulso, dois perfis, criação livre e jogo; extra 39,90/mês e valores antecipados da tabela; bibliotecas 19,90/mês ou 199/ano por biblioteca até dois perfis; jogo avulso 19,90/199 por perfil. Ferramentas livres só são ofertadas a quem não as possui. Cadastrar termos por componente, aquisição e renovação; biblioteca dinâmica inclui adições, sem limite seis. Preparar tabelas institucionais no modelo sem publicar oferta B2B na fase 1. Preços permanecem hipóteses até aceite de produto/financeiro e custo medido.",
+      "cases": [
+        "Editar catálogo depois da cotação não altera aceite já congelado",
+        "Biblioteca extra não aumenta perfil do plano",
+        "Plano direto não recomprará jogo ou ferramentas incluídos",
+        "Anual novo é compra única; assinatura anual antiga não é convertida",
+        "Alteração de parâmetros muda tabela e quote pelo mesmo valor"
+      ],
+      "probe": "quoteDirectAnnual(): Promise<{totalCents:number; autoRenew:boolean; profileCapacity:number; gameIncluded:boolean}>",
+      "assertion": "const r = await sut.quoteDirectAnnual(); expect(r).toEqual({totalCents:97000, autoRenew:false, profileCapacity:2, gameIncluded:true});",
+      "data": "Catalog: revisões de tabela/oferta e regras de cotação; novos registros/revisões não sobrescrevem obrigações já vendidas. Seed plan/status para inspeção; apply não substitui migração comercial."
+    },
+    {
+      "id": "P1-05",
+      "title": "Checkout misto, snapshot e entrega idempotente",
+      "owner": "Funnel + Catalog + Members + Payments",
+      "deps": ["P1-03", "P1-04"],
+      "requirements": ["R27", "R28", "R32", "R34", "R36", "R55", "R56", "R59", "R70", "R88"],
+      "deliveries": ["E08"],
+      "acceptance": ["T02", "T13", "T29", "T33"],
+      "files": [
+        "packages/funnel/src/server/purchased-offer-snapshot.ts",
+        "packages/funnel/src/server/members-grant.ts",
+        "packages/funnel/src/server/member-commerce-store.ts",
+        "packages/funnel/src/server/checkout-components.ts",
+        "packages/core/src/commerce/index.ts",
+        "packages/members/src/application/commerce/fulfill-purchased-components.service.ts"
+      ],
+      "interface": "PurchasedOfferSnapshotV2 e FundingAllocation são congelados por componente; checkoutOfferRef é entrada comercial. Payments confirma financiamento; Members materializa licença por order/component/source.",
+      "work": "Permitir plano mensal, biblioteca anual e encontro no mesmo pedido com períodos, termos e fonte de oferta independentes. Autorrenovação agrupa somente componentes compatíveis. Resolver perfis antes ou por escolha tardia segura; reserva impede ultrapassar capacidade. Manter parser V1 somente para compras efetivas antigas; snapshot inválido vai à operação, sem consultar catálogo atual como substituto. Webhooks duplicados e fora de ordem retomam a mesma operação; pedido pago sem entrega fica visível e recuperável. Compra protegida e financeiro funcionam antes de existir perfil infantil.",
+      "cases": [
+        "Mensal+anual+encontro não compartilham validade artificial",
+        "Reentrega de webhook produz uma licença",
+        "Escolha tardia não cobra novamente",
+        "Pagamento confirmado e Members indisponível recuperam",
+        "100% crédito entrega sem pagamento externo fictício"
+      ],
+      "probe": "deliverPaidOrderTwice(): Promise<{grantCount:number; sourceTermsPreserved:boolean; operationStatus:string}>",
+      "assertion": "const r = await sut.deliverPaidOrderTwice(); expect(r.grantCount).toBe(1); expect(r.sourceTermsPreserved).toBe(true); expect(r.operationStatus).toBe('completed');",
+      "data": "Funnel: purchased_components, component_acceptances, fulfillment_operations e inbox; snapshot append-only. Unicidade order/component/financiamento. Outbox/inbox existente ampliada, sem segundo barramento."
+    },
+    {
+      "id": "P1-06",
+      "title": "Assinatura familiar, extras, trocas e inadimplência",
+      "owner": "Payments + Funnel + área dos responsáveis",
+      "deps": ["P1-05"],
+      "requirements": ["R28", "R29", "R30", "R31", "R37", "R38", "R39", "R82", "R88"],
+      "deliveries": ["E09"],
+      "acceptance": ["T02", "T14", "T15", "T28", "T33"],
+      "files": [
+        "packages/payments/src/application/cancel-subscription/cancel-subscription.service.ts",
+        "packages/payments/src/domain/family-agreement/family-agreement.ts",
+        "packages/funnel/src/server/family-plan-change.ts",
+        "packages/community-kids/src/app/pais/conta/page.tsx",
+        "packages/member-shell/src/components/family/plan-components.tsx"
+      ],
+      "interface": "PlanChangeQuote e CancellationRequest; operações de mudança têm expectedVersion, quoteId e operationId. A resposta indica estado aceito/processando/concluído, data e valores, sem afirmar cancelamento ainda não confirmado.",
+      "work": "Alinhar extras ao aniversário da base e cobrar apenas fração inicial aceita; extra não amplia licença de biblioteca. Aplicar upgrade pela diferença proporcional, downgrade no ciclo futuro e lembretes do antecipado sem autorrenovação. Implementar carência de sete dias/retries por acordo, preservando fontes independentes e salvamento. Preparar perda futura de elegibilidade parceira sem aumento automático para 97; ativação do programa ocorre na fase 2. Painel mostra fonte, beneficiários, vigência, renovação, próximos valores e cancelamento por componente.",
+      "cases": [
+        "Upgrade 69,90→97 nos 15/30 dias gera 13,55",
+        "Extra entra no meio do ciclo com fração aceita",
+        "Falha de uma assinatura não revoga biblioteca avulsa",
+        "Antecipado vence sem cobrança automática",
+        "Cancelamento do provedor em estado desconhecido aparece pendente"
+      ],
+      "probe": "upgradeHalfCycle(): Promise<{chargeCents:number; anniversaryPreserved:boolean}>",
+      "assertion": "const r = await sut.upgradeHalfCycle(); expect(r.chargeCents).toBe(1355); expect(r.anniversaryPreserved).toBe(true);",
+      "data": "Payments: agreements, agreement_components, plan_change_quotes e lifecycle_operations. Aproveitar cancelamento durável; não criar assinatura única para carrinho de períodos incompatíveis."
+    },
+    {
+      "id": "P1-07",
+      "title": "Razão de crédito e estorno parcial durável",
+      "owner": "Payments + financeiro",
+      "deps": ["P1-05", "P1-06"],
+      "requirements": ["R38", "R40", "R56", "R82", "R89"],
+      "deliveries": ["E10"],
+      "acceptance": ["T15", "T28", "T33"],
+      "files": [
+        "packages/payments/src/application/refund-payment/refund-payment.service.ts",
+        "packages/payments/src/domain/ledger/funding-ledger.ts",
+        "packages/payments/src/application/refunds/refund-operation.service.ts",
+        "packages/payments/src/infrastructure/persistence/drizzle/outbox.repository.ts",
+        "packages/payments/src/infrastructure/persistence/drizzle/schema.ts"
+      ],
+      "interface": "RefundOperation, CreditApplication, FundingAllocation e OperationView; estorno solicitado, aceito pelo provedor e liquidado são estados distintos.",
+      "work": "Reservar saldo original antes do efeito externo, executar pela chave de operação, consultar resultado e confirmar ledger somente com prova. Soma de créditos aplicados/reservados e estornos confirmados/reservados nunca supera a captura elegível. Timeout conserva reserva e abre conciliação, sem repetir refund de cartão inseguro. Cancelamento de compra com crédito retorna às fontes originais; não mistura patrocinador e família. Disponibilizar extrato e fila de resultados incertos. Ajustes sem refund bancário publicam reconciliação fiscal; garantia do componente e preço líquido alocado governam restituição.",
+      "cases": [
+        "Dois estornos parciais disputam mesmo saldo",
+        "Provedor aceita e processo cai antes de persistir",
+        "Crédito+cartão volta a cada origem",
+        "Resultado desconhecido não é reenviado cegamente",
+        "Estorno parcial não cancela licença ou nota de outro componente"
+      ],
+      "probe": "raceRefundAndCredit(): Promise<{capturedCents:number; reservedAndSpentCents:number; duplicateProviderCalls:number}>",
+      "assertion": "const r = await sut.raceRefundAndCredit(); expect(r.reservedAndSpentCents).toBeLessThanOrEqual(r.capturedCents); expect(r.duplicateProviderCalls).toBe(0);",
+      "data": "Payments: ledger_entries append-only, refund_operations e funding_reservations; locks e constraints por captura/fonte. Reaproveitar outbox. Integração PostgreSQL e homologação do provedor obrigatórias; mocks não provam idempotência externa."
+    },
+    {
+      "id": "P1-08",
+      "title": "Obrigações fiscais por financiamento e tomador",
+      "owner": "Fiscal + Payments + financeiro",
+      "deps": ["P1-05", "P1-07"],
+      "requirements": ["R36", "R46", "R47", "R54", "R56", "R89"],
+      "deliveries": ["E10", "E15"],
+      "acceptance": ["T16", "T20", "T33"],
+      "files": [
+        "packages/fiscal/src/application/handle-payment-webhook/handle-payment-webhook.service.ts",
+        "packages/fiscal/src/domain/dps/dps-builder.ts",
+        "packages/fiscal/src/domain/fiscal-obligation/fiscal-obligation.ts",
+        "packages/fiscal/src/application/reconcile-funding/reconcile-funding.service.ts",
+        "packages/fiscal/src/infrastructure/persistence/drizzle/schema.ts"
+      ],
+      "interface": "FiscalObligation e FiscalRecipient; origem comercial única, snapshot e financiamento são autoridade, não apenas evento payment.paid. API consulta obrigação/documento/ajuste por operação.",
+      "work": "Separar tomador de pagador, usar garantia do snapshot e emitir após regra aplicável. Preparar contrato CPF/CNPJ nesta fase; emissão CNPJ completa pode ser homologada aqui e é bloqueio absoluto de fase 2. Homologar CPF, financiamento misto/100% crédito, ajuste e cancelamento parcial sem apagar documento integral indevidamente. Contingência manual exige caso e trava do executor automático antes do efeito; retorno reconcilia documento já emitido. Interface mostra pendente/emitida/entregue/conciliada e impede emissão duplicada.",
+      "cases": [
+        "Venda 100% crédito cria obrigação sem payment.paid fictício",
+        "Garantia editada no catálogo não move emissão antiga",
+        "Tomador diferente do titular do cartão",
+        "Webhook em contingência não emite segunda nota",
+        "Refund parcial cria ajuste correto e preserva documento histórico"
+      ],
+      "probe": "fundOnlyWithCredit(): Promise<{obligations:number; fakeExternalPayments:number; sourceSnapshotUsed:boolean}>",
+      "assertion": "const r = await sut.fundOnlyWithCredit(); expect(r.obligations).toBe(1); expect(r.fakeExternalPayments).toBe(0); expect(r.sourceSnapshotUsed).toBe(true);",
+      "data": "Fiscal: fiscal_obligations, funding_links e fiscal_adjustments; unicidade de origem comercial e modo manual/automático. Preservar notas emitidas; testar XML e integração em ambiente fiscal de homologação."
+    },
+    {
+      "id": "P1-09",
+      "title": "Bolsas próprias do Sistema Zero",
+      "owner": "Members + operação educacional",
+      "deps": ["P1-02", "P1-03", "P1-04"],
+      "requirements": ["R28", "R35", "R45", "R57", "R77"],
+      "deliveries": ["E12"],
+      "acceptance": ["T01", "T02", "T17"],
+      "files": [
+        "packages/members/src/domain/scholarships/scholarship-program.ts",
+        "packages/members/src/application/scholarships/scholarship.service.ts",
+        "packages/members/src/infrastructure/persistence/drizzle/schema.ts",
+        "packages/admin/src/app/scholarships/page.tsx",
+        "packages/core/src/scholarships/index.ts"
+      ],
+      "interface": "ScholarshipOwner = {kind:\"platform\"} | {kind:\"institution\"; institutionId:string}; Members é dono canônico de programa/orçamento/concessão. Instituições futuras são patrocinadoras, não pré-requisito do programa SZ.",
+      "work": "Criar orçamento em quantidade e/ou valor, critérios, aprovador, beneficiário, escopo, início/fim, renovação e motivo restrito. Reservar orçamento e conceder grant por prêmio/período idempotentes; bolsas não são receita, indicação ou família pagante. A fase 1 funciona sem tenant institucional. Reaproveitar transporte de grant manual/resgate quando adequado, mantendo a decisão educacional separada de campanhas Referrals. Comunicar concessão, vencimento e renovação; expiração preserva projetos e outras fontes. Painel financeiro não recebe justificativa sensível.",
+      "cases": [
+        "Duas aprovações concorrem pelo último lugar",
+        "Programa SZ funciona sem instituição",
+        "Revogar bolsa não revoga plano comprado",
+        "Replay não consome orçamento duas vezes",
+        "Bolsa não entra em volume de famílias pagantes"
+      ],
+      "probe": "awardLastPlaceConcurrently(): Promise<{awards:number; remainingPlaces:number; institutionRequired:boolean}>",
+      "assertion": "const r = await sut.awardLastPlaceConcurrently(); expect(r.awards).toBe(1); expect(r.remainingPlaces).toBe(0); expect(r.institutionRequired).toBe(false);",
+      "data": "Members: scholarship_programs, scholarship_budgets, scholarship_awards e budget_reservations. Dono platform não usa institutionId sentinela; constraint de união discriminada. Não emitir venda/pagamento fictício."
+    },
+    {
+      "id": "P1-10",
+      "title": "Autoria central e publicação das bibliotecas",
+      "owner": "Members + Admin + pedagogia",
+      "deps": ["P1-01", "P1-03"],
+      "requirements": ["R02", "R03", "R04", "R05", "R10", "R65", "R81", "R86"],
+      "deliveries": ["E05"],
+      "acceptance": ["T08", "T29", "T31"],
+      "files": [
+        "packages/members/src/domain/learning/published-lesson-revisions.ts",
+        "packages/members/src/application/course-publication/activity-publication.service.ts",
+        "packages/members/src/domain/activity-library/activity-revision.ts",
+        "packages/members/src/infrastructure/persistence/drizzle/schema.ts",
+        "packages/admin/src/app/activity-libraries/page.tsx",
+        "packages/core/src/activity-library/index.ts"
+      ],
+      "interface": "ActivityRevision, ActivityVariant, ActivityStep, MaterialRef, ObjectiveDefinition e CollectionEdition. Publicação fixa publicationFichaRef e learnerDocumentRef completos; rascunho tem expectedVersion.",
+      "work": "Reusar publicação durável, preview, aprovação e armazenamento versionado. Criar bibliotecas Escolar/Autonomia e Convivência, formatos construir/completar/adaptar e variantes doméstica/profissional/aparelho. Ficha contém objetivo, contribuição autoral, baseline, solução, critérios, partida, tempo, pré-requisitos, apoios, alternativas, guias e licenças. Impedir baseline que já cumpre todos os critérios, publicação sem solução/guia e ativo sem licença. Guias profissionais têm audiência/ACL própria; instituição nunca recebe papel de autor. Retirada bloqueia novos usos inseguros e conserva histórico/recuperação.",
+      "cases": [
+        "Baseline satisfaz todos os objetivos: publicação recusada",
+        "Duas aprovações concorrentes publicam uma revisão",
+        "Documento de etapa ausente bloqueia publicação",
+        "Guia profissional não sai na API infantil",
+        "Nova revisão não muda tentativa iniciada"
+      ],
+      "probe": "publishWithoutLearnerDocument(): Promise<{published:boolean; reason:string}>",
+      "assertion": "const r = await sut.publishWithoutLearnerDocument(); expect(r.published).toBe(false); expect(r.reason).toBe('LEARNER_DOCUMENT_REQUIRED');",
+      "data": "Members: libraries, activity_drafts, activity_revisions, variants, steps, editorial_reviews e materiais imutáveis por hash. Core só schemas puros; sem outro ORM ou motor de jogos."
+    },
+    {
+      "id": "P1-11",
+      "title": "Player de atividades e execução contextual da Jornada",
+      "owner": "Members + member-shell + Kids",
+      "deps": ["P1-03", "P1-10"],
+      "requirements": [
+        "R01",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R17",
+        "R18",
+        "R35",
+        "R83",
+        "R85",
+        "R96"
+      ],
+      "deliveries": ["E06"],
+      "acceptance": ["T09", "T10", "T11", "T19", "T30", "T31", "T37"],
+      "files": [
+        "packages/members/src/application/learning/section-progression.service.ts",
+        "packages/members/src/application/activity-attempts/activity-attempt.service.ts",
+        "packages/members/src/application/journey-executions/journey-execution.service.ts",
+        "packages/member-shell/src/components/activity-library/activity-player.tsx",
+        "packages/core/src/learning-context/index.ts"
+      ],
+      "interface": "ActivityAttemptPort.start/get/complete conforme contratos.ts; JourneyExecution fixa origin, coursePublicationRevisionId e execução canônica. Etapas usam avaliadores existentes, não flags de aprovação do cliente.",
+      "work": "Entregar selecionar variante, iniciar, pausar, retomar, reiniciar explicitamente e criar sucessora sem apagar anterior. Contexto próprio, oficina e futura atribuição mantêm projetos privados e fontes de evidência. Construir, testar, jogar e fechar são etapas distintas; conclusão exige as regras da variante. Ação adulta registra ajuda e autoria real; prática não certifica aquisição humana nem diagnóstico. Biblioteca não cria XP/posto/moedas; curso mantém deduplicação global de conclusão. Grace sem profissional disponível termina closed_pending_validation, completedAt nulo, sem prêmio automático. Projetos de dupla exigem contribuição individual identificada.",
+      "cases": [
+        "Jogar obrigatório ainda pendente impede concluir",
+        "Reinício preserva tentativa anterior",
+        "Variação não duplica XP de curso",
+        "Mesmo conteúdo em dois contextos não mistura projeto",
+        "Encerramento com validação profissional ausente não conclui sozinho",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "closeAfterMediatorRevocation(): Promise<{state:string; completedAt:string|null; awardedXp:number}>",
+      "assertion": "const r = await sut.closeAfterMediatorRevocation(); expect(r.state).toBe('closed_pending_validation'); expect(r.completedAt).toBeNull(); expect(r.awardedXp).toBe(0);",
+      "data": "Members: activity_attempts, attempt_steps, participation_evidence, journey_executions e shared_learning_sessions. Fixar publicação/variante/origem; preservar progresso de aulas já em uso por adaptador do contexto antigo."
+    },
+    {
+      "id": "P1-12",
+      "title": "Salvar, executar e importar projetos com consentimento",
+      "owner": "Members + ferramentas + segurança",
+      "deps": ["P1-02", "P1-03", "P1-11"],
+      "requirements": ["R05", "R06", "R07", "R09", "R18", "R35", "R54", "R55", "R59", "R83", "R85"],
+      "deliveries": ["E06", "E08"],
+      "acceptance": ["T09", "T10", "T19", "T30", "T31"],
+      "files": [
+        "packages/members/src/application/creations/lesson-draft-access.service.ts",
+        "packages/members/src/application/studio/authorize-lesson-runtime.service.ts",
+        "packages/members/src/application/projects/project-import.service.ts",
+        "packages/core/src/studio/runtime-authorization.ts",
+        "packages/member-shell/src/routes/studio-lesson-runtime.ts",
+        "packages/member-shell/src/components/projects/project-import-preview.tsx"
+      ],
+      "interface": "ProjectImportProposal fixa projeto/revisão/hash e destino autorizado; estados proposed/approved/consuming/consumed/declined/expired/revoked. Aprovação/consumo têm operationId e expectedVersion; janela de 24 horas.",
+      "work": "Reusar reserva/upload/commit, revisão otimista, hash, lease/epoch e runtime limitado ao contexto. Não duplicar workspace live em creations. Importação é cópia de fatia explicitamente autorizada pelo guardião, nunca leitura cruzada permanente; criança/profissional não aprovam pelo responsável. Destino já editado exige sucessora ou recusa. Queda entre banco e object storage retoma a mesma operação. Documentos mostram procedência e mediação; cópia não vira nova autoria nem comprova partida. Python sem uso pode ter interface/refatoração substituída e legado removido, preservando projetos produtivos de outras linguagens e o isolamento do executor.",
+      "cases": [
+        "Duas abas tentam gravar revisão antiga",
+        "Importação aprovada expira em 24h",
+        "Consumo concorre com revogação e não duplica destino",
+        "Guia profissional não aparece no export infantil",
+        "Executor falha sem perder revisão salva"
+      ],
+      "probe": "raceImportConsumptionAndRevocation(): Promise<{createdTargets:number; unauthorizedReads:number; provenancePreserved:boolean}>",
+      "assertion": "const r = await sut.raceImportConsumptionAndRevocation(); expect(r.createdTargets).toBeLessThanOrEqual(1); expect(r.unauthorizedReads).toBe(0); expect(r.provenancePreserved).toBe(true);",
+      "data": "Members: project_import_proposals, decisions e import_operations com unicidade de consumo. Blobs privados por revisão/hash; URLs curtas revalidadas. Não renomear massivamente blobs produtivos."
+    },
+    {
+      "id": "P1-13",
+      "title": "Ferramentas livres, Arquipélago e fronteiras do jogo",
+      "owner": "Members + ferramentas + Arquipélago",
+      "deps": ["P1-03", "P1-05", "P1-12"],
+      "requirements": ["R06", "R29", "R35", "R52", "R53", "R69", "R80", "R96"],
+      "deliveries": ["E19"],
+      "acceptance": ["T01", "T19", "T23", "T29", "T37"],
+      "files": [
+        "packages/member-shell/src/components/arquipelago-host.tsx",
+        "packages/arquipelago/src/entrada.tsx",
+        "packages/arquipelago/src/contrato-da-entrada.ts",
+        "packages/arquipelago-api/src/index.ts",
+        "packages/arquipelago-api/src/composition-root.ts",
+        "packages/arquipelago-contracts/src/plataforma.ts",
+        "packages/core/src/access-rights/index.ts",
+        "packages/members/src/application/access-rights/access-decision.service.ts"
+      ],
+      "interface": "Gate de ResourceRef arquipelago/vagalume em host, API e sessão do jogo; ferramentas usam a mesma decisão de recurso livre/local. Bundle separado por manifesto/CDN permanece.",
+      "work": "Entregar jogo incluído no plano direto e avulso fora dele por perfil, união de fontes, desconexão/revalidação e patrimônio preservado. Compra não salta pré-requisito pedagógico nem controles do responsável. Ferramentas livres são as existentes, com contexto uniforme; Pinta/Molda/Pensa/Estúdio não são reimplementados. Arquipélago nunca usado pode substituir autenticação/modelos internos antigos sem migração de jogadores fictícios. Manter contrato externo de bundle/host e dados compartilhados com avatar/quarto já produtivos. Validar quotas de IA/executor e conclusão sem IA.",
+      "cases": [
+        "URL direta de jogo sem grant é negada",
+        "Direta concede jogo nos dois perfis selecionados",
+        "Fim da base não apaga quarto",
+        "Vaga institucional futura sem adicional não recebe jogo",
+        "Pacote não importa UI/sessão interna da plataforma",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "openGameWithoutGrant(): Promise<{hostAllowed:boolean; apiAllowed:boolean; nativeAvatarAllowed:boolean}>",
+      "assertion": "const r = await sut.openGameWithoutGrant(); expect(r.hostAllowed).toBe(false); expect(r.apiAllowed).toBe(false); expect(r.nativeAvatarAllowed).toBe(true);",
+      "data": "Sem importação de base legada de jogadores. Grants no Members; jogo conserva apenas seu estado de domínio. Remover caminhos mortos, mantendo leitura segura de recursos nativos compartilhados."
+    },
+    {
+      "id": "P1-14",
+      "title": "Ajuda familiar, recados e moderação Sistema Zero",
+      "owner": "Members + Helpdesk + Hub + Messaging",
+      "deps": ["P1-02", "P1-03", "P1-11"],
+      "requirements": ["R12", "R50", "R51", "R54", "R57", "R78", "R79", "R94", "R95"],
+      "deliveries": ["E14", "E15"],
+      "acceptance": ["T12", "T19", "T27", "T36"],
+      "files": [
+        "packages/members/src/application/teacher-threads/teacher-threads.service.ts",
+        "packages/helpdesk/src/interfaces/http/routes/customer-tickets.routes.ts",
+        "packages/hub/src/interfaces/http/routes/moderation.routes.ts",
+        "packages/members/src/domain/support-routing/support-route.ts",
+        "packages/core/src/support-routing/index.ts",
+        "packages/community-kids/src/app/pais/ajuda/page.tsx"
+      ],
+      "interface": "SupportSubject, HelpRoute e HelpRoutingDecision: atividade→origem; geral sem vínculos→Sistema Zero; com vínculos e sem principal válida→route_pending privado. Regras institucionais são schemas/políticas testadas, ativadas na fase 2.",
+      "work": "Unificar entrada Preciso de ajuda com referência confiável de aula/atividade/oficina e responsável familiar visível. Atendimento formal adulto fica no Helpdesk; recado pedagógico contextual fica no Members; não criar terceira caixa de mensagens. Famílias diretas sem vínculos falam com SZ. Financeiro, privacidade e denúncia protegida independem de perfil/plano; denunciado não recebe denúncia por padrão. Moderar espaços próprios SZ com consentimento e alternativa privada para atividade que dispensar publicação. Preparar destino institucional sem gerar destinatário inexistente; prazo e responsável de triagem constam do runbook.",
+      "cases": [
+        "Financeiro disponível antes do primeiro perfil",
+        "Criança não altera destinatário no payload",
+        "Guardião autorizado lê ajuda pedagógica",
+        "Denúncia contra guardião não é enviada a ele",
+        "Thread privada não vira publicação de comunidade"
+      ],
+      "probe": "openProtectedTicketBeforeProfile(): Promise<{created:boolean; childProfileRequired:boolean; sentToAccused:boolean}>",
+      "assertion": "const r = await sut.openProtectedTicketBeforeProfile(); expect(r.created).toBe(true); expect(r.childProfileRequired).toBe(false); expect(r.sentToAccused).toBe(false);",
+      "data": "Ampliar threads com owner/contexto, histórico de roteamento e ACL de guardiões. Helpdesk conserva tickets formais e trilha protegida; Hub conserva moderação do espaço, não da instituição principal."
+    },
+    {
+      "id": "P1-15",
+      "title": "Montador e player de oficinas oficiais em dois modos",
+      "owner": "Members/live + Admin + member-shell",
+      "deps": ["P1-10", "P1-11", "P1-12"],
+      "requirements": [
+        "R04",
+        "R62",
+        "R63",
+        "R65",
+        "R66",
+        "R68",
+        "R70",
+        "R71",
+        "R72",
+        "R73",
+        "R83",
+        "R85",
+        "R87",
+        "R96"
+      ],
+      "deliveries": ["E17"],
+      "acceptance": ["T09", "T21", "T24", "T25", "T30", "T31", "T32", "T37"],
+      "files": [
+        "packages/core/src/live/contracts.ts",
+        "packages/members/src/application/live/live.service.ts",
+        "packages/members/src/application/live/live-workspace.service.ts",
+        "packages/members/src/application/live/workshop-content-plan.service.ts",
+        "packages/member-shell/src/components/live/live-classroom.tsx",
+        "packages/admin/src/lib/live-schedule.ts"
+      ],
+      "interface": "WorkshopOwner, WorkshopOffering, WorkshopPresentation, WorkshopEnrollment, WorkshopLearningUnit e WorkshopOccurrenceContentPlan; mesma matrícula/item conserva trabalho entre encontros.",
+      "work": "Substituir modelo que exige curso live por fonte de curso publicado ou atividade da biblioteca; não criar curso artificial por oficina. Mapear cada encontro para aulas/partes/etapas e requisitos de mídia convertidos por política aprovada. Online troca vídeo gravado por palco; presencial remove mídia e prioriza tablet com layout adaptativo conforme tarefa, sem obrigação de coluna única. Presencial não solicita câmera/microfone e inicia mesmo sem mediaReady. Ingresso abre somente o conteúdo dos encontros adquiridos, nunca o curso inteiro. Como live não teve uso, substituir tabelas/API internas obsoletas de forma coerente, sem leitor antigo paralelo.",
+      "cases": [
+        "Curso gravado vira oficina sem duplicação no catálogo",
+        "Ingresso de um encontro não abre outras aulas",
+        "Presencial inicia sem token de vídeo",
+        "Trabalho do encontro anterior retoma no mesmo item",
+        "Tablet retrato/paisagem e teclado virtual preservam atividade",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "startOnsiteWithoutMedia(): Promise<{started:boolean; mediaTokenCreated:boolean; sourceCourseDuplicated:boolean}>",
+      "assertion": "const r = await sut.startOnsiteWithoutMedia(); expect(r.started).toBe(true); expect(r.mediaTokenCreated).toBe(false); expect(r.sourceCourseDuplicated).toBe(false);",
+      "data": "Members/live: offerings, occurrences, occurrence_content_plans, enrollments e learning_units; autor único da agenda/workspace. Remover LiveProgram/caminhos mortos sem adaptar dados de uso inexistente."
+    },
+    {
+      "id": "P1-16",
+      "title": "Ingressos, confirmação e grupos exclusivos oficiais",
+      "owner": "Members + Auth + Funnel + Payments",
+      "deps": ["P1-02", "P1-05", "P1-07", "P1-15"],
+      "requirements": ["R19", "R20", "R27", "R35", "R36", "R40", "R70", "R83", "R84", "R87", "R88"],
+      "deliveries": ["E18", "E02", "E08", "E10"],
+      "acceptance": ["T03", "T04", "T13", "T15", "T22", "T30", "T32", "T33"],
+      "files": [
+        "packages/members/src/application/live/official-workshop-booking.service.ts",
+        "packages/members/src/domain/live/group-booking.ts",
+        "packages/auth/src/application/profiles/profile-admission.service.ts",
+        "packages/funnel/src/server/official-workshop-checkout.ts",
+        "packages/community-kids/src/app/pais/oficinas/page.tsx"
+      ],
+      "interface": "GroupBooking e GroupInvitation; claim reservado→admissão Auth pending→participação/licença Members→Auth ready, mesma operationId. Pagador financeiro não é guardião dos convidados.",
+      "work": "Oficial online 89,90/criança, 6–8; grupo exclusivo 699/grupo até oito, sem mínimo seis compradores; presencial referência 69,90, 12–20 e cotação local antes de pagar. Reservar capacidade por ocorrência e impedir venda individual nas mesmas vagas do grupo exclusivo. Confirmar até 72h antes; venda tardia só em turma já confirmada. Se não formar, devolução integral ou alternativa escolhida. Após confirmar, menor contagem não cancela os demais. Convite de convidado exige guardião próprio; uma única compra de grupo, sem multiplicar preço por criança. Substituições só antes do início do conjunto comprado. Cancelar futuro devolve preço líquido alocado sem reprecificar encontros passados; criança retirada não gera reembolso integral do grupo.",
+      "cases": [
+        "Dois aceites concorrem pela última vaga",
+        "Grupo de oito cobra 699 uma vez",
+        "Não formado devolve sem voucher obrigatório",
+        "Conjunto já iniciado não aceita troca entre encontros",
+        "Admissão sem assinatura recupera após queda",
+        "Grupo paga sem ganhar guarda de outra criança"
+      ],
+      "probe": "acceptInviteAfterSetStarted(): Promise<{accepted:boolean; chargedGroupCents:number; payerBecameGuardian:boolean}>",
+      "assertion": "const r = await sut.acceptInviteAfterSetStarted(); expect(r.accepted).toBe(false); expect(r.chargedGroupCents).toBe(69900); expect(r.payerBecameGuardian).toBe(false);",
+      "data": "Members: official_bookings, occurrence_slots, group_bookings, invitations e participant_operations; Auth só identidade/guarda. Convites opacos/hash, geração, expiração, claiming state; matrícula estabilizada sem dependência circular de compra."
+    },
+    {
+      "id": "P1-17",
+      "title": "Mídia oficial, supervisão, gravação e limites",
+      "owner": "Members/live + live-supervisor + live-recorder",
+      "deps": ["P1-15", "P1-16", "P1-14"],
+      "requirements": ["R35", "R52", "R53", "R54", "R63", "R68", "R73", "R84", "R87", "R96"],
+      "deliveries": ["E17", "E18", "E15"],
+      "acceptance": ["T19", "T20", "T21", "T25", "T30", "T32", "T37"],
+      "files": [
+        "packages/members/src/application/live/live.service.ts",
+        "packages/members/src/application/live/live-materials.service.ts",
+        "packages/live-supervisor/src/index.ts",
+        "packages/live-recorder/src/server.ts",
+        "packages/live-recorder/src/recording-job.ts",
+        "packages/member-shell/src/components/live/live-media-panel.tsx",
+        "packages/member-shell/src/components/live/live-recording-stage.tsx",
+        "packages/core/src/live/contracts.ts"
+      ],
+      "interface": "Autorização de mídia depende de ocorrência aberta, participação, guardião, política e sessão efetiva; revogação tem confirmação do provedor. Uma conexão de mídia de criança por ocorrência.",
+      "work": "Qualificar oficial online oito e presencial vinte, supervisão e até quatro educadores conforme operação. Handoff/rejoin revoga conexão antiga; salvar independe do término da mídia. Gravação começa desligada e exige consentimentos específicos; revogação remove a fonte ativa no SFU, não apenas token novo. Replay não está incluído por padrão. Materiais liberam após confirmação e continuidade conta 30/90 dias após último encontro comprado. Contabilizar tempo de preparo e transmissão em janela aceita; waiting/preflight não abre SFU ilimitado. Presencial jamais cria sala de vídeo. Adaptar Python/executor ao runtime alvo sem preservar protocolo que nunca serviu usuário.",
+      "cases": [
+        "Revogação remove publisher já conectado",
+        "Duas abas não mantêm duas conexões efetivas",
+        "Fim da mídia não perde autosave",
+        "Presencial não chama SFU",
+        "Sem consentimento não produz gravação",
+        "Replay não aparece como benefício automático",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "revokeConnectedParticipant(): Promise<{sfuStillConnected:boolean; projectSaved:boolean; replayGranted:boolean}>",
+      "assertion": "const r = await sut.revokeConnectedParticipant(); expect(r.sfuStillConnected).toBe(false); expect(r.projectSaved).toBe(true); expect(r.replayGranted).toBe(false);",
+      "data": "Estados de consentimento e mídia append-only por ocorrência; leases e checkpoints no workspace canônico. Homologação real de SFU/TURN/gravação, não apenas SDK mockado."
+    },
+    {
+      "id": "P1-18",
+      "title": "Oferta familiar, compra e área dos responsáveis completa",
+      "owner": "Funnel + Kids + design + produto",
+      "deps": ["P1-06", "P1-08", "P1-09", "P1-13", "P1-14", "P1-16", "P1-17"],
+      "requirements": [
+        "R20",
+        "R28",
+        "R29",
+        "R31",
+        "R32",
+        "R34",
+        "R35",
+        "R36",
+        "R38",
+        "R45",
+        "R57",
+        "R69",
+        "R70",
+        "R74",
+        "R80",
+        "R81",
+        "R88",
+        "R94",
+        "R96"
+      ],
+      "deliveries": ["E08", "E09", "E12", "E16", "E19", "E20"],
+      "acceptance": ["T02", "T13", "T14", "T16", "T23", "T26", "T29", "T34", "T36", "T37"],
+      "files": [
+        "packages/funnel/src/pages/familias/index.astro",
+        "packages/funnel/src/pages/bibliotecas/index.astro",
+        "packages/funnel/src/pages/oficinas/index.astro",
+        "packages/funnel/src/content/legal/termos-comunidade-kids.ts",
+        "packages/community-kids/src/app/pais/page.tsx",
+        "packages/community-kids/src/app/pais/acompanhamento/page.tsx",
+        "packages/community-kids/src/app/pais/conta/page.tsx",
+        "packages/member-shell/src/components/family/family-overview.tsx",
+        "packages/community-kids/src/app/pais/_components/parent-shell.tsx",
+        "packages/ui/src/tokens/palettes.ts",
+        "packages/ui/src/tokens/recipe.ts"
+      ],
+      "interface": "BFF do Kids resolve ator familiar e usa APIs dos donos. Cartões/preços são projeções da quote Catalog; CTA leva a componente/termos correspondentes. Responsáveis continuam no Kids /pais.",
+      "work": "Entregar páginas de venda, comparação incluído/avulso, checkout, confirmação, indicação de pendência, seleção de perfis, convites de guardiões, acompanhamento factual, ajuda, compras/notas, renovação, cancelamento e exportação. Explicar duas bibliotecas completas, jogo incluído no direto, oficinas separadas e avatar/quarto nativos. Recursos domésticos de orientação aos pais permanecem; área dos responsáveis não é área de aluno adulto. Jornada 5–17 informa apoio/adequação. Copy fala de criar e praticar, sem garantia de habilidade, diagnóstico ou encontro semanal obrigatório. Medir funil por eventos sem conteúdo privado de crianças. Aplicar o catálogo visual inventariado em P1-01 e V01–V12; cada tela Kids/pais herda a identidade de seu espaço, com acabamento e uso real aprovados antes do gate F1.",
+      "cases": [
+        "Valor do cartão coincide com checkout e contrato",
+        "Responsável sem perfil resolve financeiro",
+        "Terceiro perfil mostra extra antes de cobrar",
+        "Assinatura não aparenta incluir oficinas/bibliotecas",
+        "Navegação por teclado e leitor de tela em erro/pagamento pendente",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "completeFamilyPurchaseFromOffer(): Promise<{displayedCents:number; chargedCents:number; parentsAreaReachable:boolean}>",
+      "assertion": "const r = await sut.completeFamilyPurchaseFromOffer(); expect(r.displayedCents).toBe(r.chargedCents); expect(r.parentsAreaReachable).toBe(true);",
+      "data": "Estados da compra recuperados no servidor; frontend não armazena CPF ou conteúdo privado em analytics. Preferências/consentimentos versionados no Auth."
+    },
+    {
+      "id": "P1-19",
+      "title": "Produzir e publicar o conteúdo vendido às famílias",
+      "owner": "Pedagogia + produção + revisão + operação",
+      "deps": ["P1-10", "P1-11", "P1-15"],
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R10",
+        "R12",
+        "R58",
+        "R65",
+        "R73",
+        "R81",
+        "R86",
+        "R87"
+      ],
+      "deliveries": ["E05", "E16"],
+      "acceptance": ["T08", "T11", "T24", "T25", "T29", "T31"],
+      "files": [
+        "docs/familias-e-escolas/proposta-recomendada/bibliotecas.py",
+        "packages/members/scripts/publish-course.ts",
+        "docs/conteudo/fase-1/matriz-editorial.json",
+        "docs/conteudo/fase-1/aceites.md"
+      ],
+      "interface": "Cada brief ganha activityId/publicationRevisionId, variantes, materiais, ensaio e aprovação. Manifesto comercial usa apenas publicações aptas ao catálogo familiar; material profissional não é copiado ao doméstico.",
+      "work": "Transformar os doze briefs em conteúdo completo; liberar no catálogo doméstico apenas variantes e guias qualificados para a família. Produzir adequações/apoios para idades ofertadas, soluções, cenários, minijogos e alternativas sem IA ou social. Conferir completude da Jornada anunciada, fontes das oficinas que serão vendidas e materiais de orientação aos responsáveis. Cursos e bibliotecas podem ser construídos em paralelo à engenharia, com publicação antes da venda. Os doze exemplos não são teto da licença e não há frequência futura prometida. Uma faixa etária não pode ser anunciada sem cobertura/apoio editorial aprovados.",
+      "cases": [
+        "Cada atividade oferecida possui solução e partida real",
+        "Doméstica não depende de validação profissional indisponível",
+        "Roteiro de oficina funciona presencial e online",
+        "Tablet físico executa o baseline e a solução",
+        "Brief sem publicação não aparece como atividade disponível"
+      ],
+      "probe": "auditFamilyCatalog(): Promise<{soldWithoutPublishedContent:number; missingDomesticGuides:number; briefsReviewed:number}>",
+      "assertion": "const r = await sut.auditFamilyCatalog(); expect(r.soldWithoutPublishedContent).toBe(0); expect(r.missingDomesticGuides).toBe(0); expect(r.briefsReviewed).toBe(12);",
+      "data": "Manifesto editorial versionado e ativos privados/licenciados. Publicar pelo protocolo preview/view/approve/resume do Members, não seed direto em banco; registrar versão/hash/ambiente."
+    },
+    {
+      "id": "P1-20",
+      "title": "Migração familiar, controles, privacidade e operação",
+      "owner": "Engenharia + segurança + operação",
+      "deps": ["P1-03", "P1-06", "P1-07", "P1-08", "P1-09", "P1-12", "P1-14", "P1-17"],
+      "requirements": [
+        "R35",
+        "R39",
+        "R40",
+        "R46",
+        "R47",
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R59",
+        "R60",
+        "R93",
+        "R95",
+        "R96"
+      ],
+      "deliveries": ["E00", "E01", "E02", "E10", "E14", "E15"],
+      "acceptance": [
+        "T01",
+        "T03",
+        "T10",
+        "T13",
+        "T15",
+        "T16",
+        "T19",
+        "T20",
+        "T27",
+        "T34",
+        "T36",
+        "T37"
+      ],
+      "files": [
+        "packages/auth/src/infrastructure/persistence/drizzle/schema.ts",
+        "packages/members/src/infrastructure/persistence/drizzle/schema.ts",
+        "packages/api-gateway/gateway.config.ts",
+        ".github/workflows/ci.yml",
+        ".github/workflows/deploy-production.yml",
+        ".railway/variables.ts",
+        "docs/implantacao/fase-1/runbook.md",
+        "docs/implantacao/fase-1/dados-retencao.md"
+      ],
+      "interface": "Operations/outbox/inbox existentes, correlationId, auditActorId e versões de autorização. Gates por capacidade e audiência preservam autosave e direitos já comprados.",
+      "work": "Ensaiar expansão/backfill/troca/restrição para família produtiva com contagens, amostras e retomada. Definir retenção por categoria, exportação, exclusão e restauração com tombstones. Controle de tempo distingue aula/criação/jogo e sempre permite salvar; IA fica desligada sem política/quota configurada, negativa parental vence. Medir filas, pagamento sem direito, estorno desconhecido, obrigação fiscal, salvamento e custos. Estabelecer escalonamento, severidade, horário/prazo efetivamente ofertado e responsáveis. Testar queda de serviços/worker/R2/executor e backup real. Recursos sem uso recebem substituição limpa; não criar migração de usuário inexistente nem eliminar dados compartilhados produtivos.",
+      "cases": [
+        "Backfill repetido não muda IDs ou saldo",
+        "Restauração não ressuscita dado excluído",
+        "Flag de vendas desligada mantém exportação contratada",
+        "Tempo esgotado permite salvar",
+        "Nenhuma credencial real de produção aparece em teste",
+        "Suíte de banco ignorada bloqueia aceite de integração",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "restoreDeletedProfileBackup(): Promise<{profileResurrected:boolean; financialHistoryPreserved:boolean}>",
+      "assertion": "const r = await sut.restoreDeletedProfileBackup(); expect(r.profileResurrected).toBe(false); expect(r.financialHistoryPreserved).toBe(true);",
+      "data": "Migrações geradas por pacote/journal real, sem números futuros. Banco de teste isolado, dry run e checkpoint. Sem dual writer concorrente de concessão; reversão por compatibilidade de leitor e compensação, nunca DROP de dado produtivo."
+    },
+    {
+      "id": "P1-21",
+      "title": "Homologar e implantar a oferta familiar inteira",
+      "owner": "Direção + QA + engenharia + financeiro + pedagogia",
+      "deps": ["P1-18", "P1-19", "P1-20"],
+      "requirements": ["R04", "R57", "R58", "R59", "R60", "R74", "R76", "R93", "R96"],
+      "deliveries": ["E16"],
+      "acceptance": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T36",
+        "T37"
+      ],
+      "files": [
+        "docs/implantacao/fase-1/aceite.md",
+        "docs/implantacao/fase-1/publicacao.json",
+        "docs/implantacao/fase-1/rollback.md",
+        ".github/workflows/deploy-production.yml",
+        ".railway/services/members.json"
+      ],
+      "interface": "Gate F1 exige G0/G2/G3/G4/G5/G6/G7 nos recortes familiares. G1 e pacotes de organizador institucional não bloqueiam F1; não podem estar publicamente à venda como prontos.",
+      "work": "Executar jornada real oferta→compra→admissão→criação→ajuda→nota→troca/cancelamento→continuidade/exportação, com bolsa SZ, terceiro perfil, biblioteca independente, oficina individual/grupo e pagamento interno. Qualificar oficial online8/presencial20 e tablets físicos. Revisar preços por hipóteses e medição antes de publicar. Promover SHA main com CI e plano de deploy aprovados; Auth/Members na onda coordenada exigida; publicar conteúdo e bundle do jogo por canal próprio. Smoke público com contas sintéticas e verificação de negócio sem mensagens/cobranças reais não autorizadas. Reverter vendas/novos inícios por capacidade se necessário, preservando direito e projeto.",
+      "cases": [
+        "Todos os caminhos da família funcionam sem Institutions disponível",
+        "CPF automatizado e refund conciliado",
+        "Conteúdo e direitos correspondem à oferta pública",
+        "Modalidades oficiais têm capacidade própria comprovada",
+        "Registros de smoke identificam SHA, ambiente, versão, responsável e data",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "exerciseFamilyWithoutInstitutions(): Promise<{purchase:boolean; scholarship:boolean; workshop:boolean; help:boolean; export:boolean}>",
+      "assertion": "const r = await sut.exerciseFamilyWithoutInstitutions(); expect(Object.values(r).every(Boolean)).toBe(true);",
+      "data": "Registro de aceite com evidência real por cenário, sem testes skipped tratados como sucesso. Publicação de catálogo/ofertas só após os gates financeiros, editoriais e operacionais."
+    },
+    {
+      "id": "P2-01",
+      "title": "Criar o domínio institucional comum e isolamento real",
+      "owner": "Institutions + Core + infraestrutura",
+      "deps": ["P1-21"],
+      "requirements": ["R24", "R25", "R26", "R55", "R56", "R57", "R78"],
+      "deliveries": ["E03"],
+      "acceptance": ["T05", "T06", "T20", "T27"],
+      "files": [
+        "packages/institutions/package.json",
+        "packages/institutions/src/index.ts",
+        "packages/institutions/src/composition-root.ts",
+        "packages/institutions/src/domain/institution/institution.ts",
+        "packages/institutions/src/infrastructure/persistence/drizzle/schema.ts",
+        "packages/institutions/src/interfaces/http/institutions.routes.ts",
+        "packages/core/src/institutions/index.ts",
+        "packages/api-gateway/gateway.config.ts",
+        ".railway/services/institutions.json",
+        ".railway/variables.ts"
+      ],
+      "interface": "Institutions é dono de organização/unidade/turma/registro/designação/contrato; Auth de identidade/vínculos/consentimento; Members de aprendizagem/direitos/agenda. kind partner|school no mesmo domínio. HTTP /institutions e contratos Core versionados.",
+      "work": "Criar pacote inexistente na main com Bun/Elysia/Drizzle/PostgreSQL e padrões hexagonais dos demais serviços. Organização, unidade e turmas têm tenantId consistente, chaves compostas e RLS; papel SQL runtime não pode bypassar. Actor/contexto confiáveis entram por Gateway/BFF, nunca por header livre do browser. Pool limpa contexto e transações usam tenant efetivo. Configurar serviço Railway canônico, secrets por consumidor, readiness, métricas, deploy/CI e workers. Não criar segundo serviço para escolas ou consultar tabelas Auth/Members diretamente.",
+      "cases": [
+        "SELECT sem filtro não vê outro tenant",
+        "INSERT com FK cruzada é negado",
+        "Conexão devolvida ao pool não carrega tenant anterior",
+        "Export e views respeitam RLS",
+        "Gateway não aceita tenant forjado"
+      ],
+      "probe": "attemptCrossTenantReadWrite(): Promise<{rowsRead:number; writesCommitted:number; leakedPoolTenant:boolean}>",
+      "assertion": "const r = await sut.attemptCrossTenantReadWrite(); expect(r.rowsRead).toBe(0); expect(r.writesCommitted).toBe(0); expect(r.leakedPoolTenant).toBe(false);",
+      "data": "Novo schema/journal Institutions: institutions, units, classes, staff_assignments, operations/outbox/inbox. Adotar papel SQL sem bypass e migração com RLS ensaiada em PostgreSQL real."
+    },
+    {
+      "id": "P2-02",
+      "title": "Equipe, delegações e revogação de autoridade",
+      "owner": "Institutions + Auth + segurança",
+      "deps": ["P2-01", "P1-02"],
+      "requirements": ["R24", "R25", "R26", "R50", "R64", "R78", "R79"],
+      "deliveries": ["E03", "E04", "E17"],
+      "acceptance": ["T05", "T06", "T12", "T21", "T27"],
+      "files": [
+        "packages/institutions/src/domain/staff/institution-staff.ts",
+        "packages/institutions/src/application/staff/staff.service.ts",
+        "packages/auth/src/application/authorization/institution-authority.service.ts",
+        "packages/core/src/institutions/index.ts",
+        "packages/core/src/live/contracts.ts"
+      ],
+      "interface": "InstitutionPermission, InstitutionStaffGrant e EducatorDelegation; autoridade por instituição/unidade/turma/ação e authorizationVersion. staff global não é pré-requisito para professor/tutor/monitor.",
+      "work": "Entregar convite/aceite/remoção de gestor, coordenador, financeiro, professor, profissional, tutor e monitor. Separar gestão contratual de condução, leitura de relatório e publicação editorial. Substituição tem vigência e escopo, não conta compartilhada. Remoção revoga consulta/export/assistência e conexões ativas imediatamente, mesmo com JWT válido, e invalida cache de autoridade. Gestão/profissionais possuem canal SZ e support_escalate. Menor privilégio impede financeiro ler conteúdo pedagógico e professor contratar dívida sem poder financeiro.",
+      "cases": [
+        "Profissional removido com sessão aberta recebe negação",
+        "Substituto vê só turma designada",
+        "Financeiro não lê relato da criança",
+        "Educador externo conduz sem staff",
+        "Revogação não depende de expiração do JWT"
+      ],
+      "probe": "revokeStaffWithValidJwt(): Promise<{reportAllowed:boolean; mediaConnected:boolean; otherTeacherAllowed:boolean}>",
+      "assertion": "const r = await sut.revokeStaffWithValidJwt(); expect(r.reportAllowed).toBe(false); expect(r.mediaConnected).toBe(false); expect(r.otherTeacherAllowed).toBe(true);",
+      "data": "Institutions: staff_invitations e scoped_grants com histórico. Auth materializa versão de autorização; evento não reativa revogação mais nova por replay."
+    },
+    {
+      "id": "P2-03",
+      "title": "Vínculos simultâneos, matrícula e custódia",
+      "owner": "Institutions + Auth + Members",
+      "deps": ["P2-01", "P2-02", "P1-02", "P1-03"],
+      "requirements": [
+        "R08",
+        "R19",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R27",
+        "R33",
+        "R35",
+        "R77",
+        "R78",
+        "R94",
+        "R95"
+      ],
+      "deliveries": ["E02", "E04"],
+      "acceptance": ["T03", "T04", "T06", "T07", "T27", "T36"],
+      "files": [
+        "packages/institutions/src/application/enrollments/enrollment.service.ts",
+        "packages/institutions/src/application/registrations/registration-import.service.ts",
+        "packages/auth/src/application/affiliations/profile-affiliation.service.ts",
+        "packages/auth/src/application/profiles/profile-admission.service.ts",
+        "packages/core/src/institutions/index.ts",
+        "packages/community-kids/src/app/pais/familia/page.tsx"
+      ],
+      "interface": "ProfileAffiliation representa vínculo; principal por perfil só roteia ajuda geral. Registro→aprovação de pertença→aceite familiar/autoridade aplicável→fonte/capacidade→ativação durável. Código comercial, bilhete de claim e crachá são objetos distintos.",
+      "work": "Permitir perfil em clínica e futura escola simultaneamente; escolha de principal não move projeto, preço familiar ou consentimento. Convidar família existente sem duplicar conta/perfil. Importação tem dry run, chave externa, relatório de erros e reexecução; dados mínimos e deduplicação assistida, nunca merge de XP. Custódia provisória apenas com autorização institucional aplicável e escopo restrito; sem fakeemail/conta adulta. Claim preserva ID, evidências e fontes. Família pode retirar vínculo; profissional perde acesso no ato, histórico financeiro permanece. Com vínculos mas sem principal válida, ajuda geral fica route_pending privada.",
+      "cases": [
+        "Compra por código não prova pertença",
+        "Mesmo perfil mantém dois vínculos e dois recortes",
+        "Claim com duas contas não duplica criança",
+        "Saída de uma instituição preserva a outra",
+        "Replay antigo não reativa vínculo encerrado",
+        "Principal encerrada não escolhe destinatário arbitrário"
+      ],
+      "probe": "endOneOfTwoAffiliations(): Promise<{activeLinks:number; profileCount:number; closedInstitutionCanRead:boolean; generalRoute:string}>",
+      "assertion": "const r = await sut.endOneOfTwoAffiliations(); expect(r.activeLinks).toBe(1); expect(r.profileCount).toBe(1); expect(r.closedInstitutionCanRead).toBe(false); expect(r.generalRoute).toBe('route_pending');",
+      "data": "Institutions: registrations, enrollments, import_batches e recipient links operacionais; Auth: affiliations, principal_preferences, custody/claim proofs. Eventos só ativam após fonte compatível, sem ciclo de admissão."
+    },
+    {
+      "id": "P2-04",
+      "title": "Programa familiar parceiro e condição de preço",
+      "owner": "Institutions + Catalog + Payments + Funnel",
+      "deps": ["P2-03", "P1-04", "P1-06"],
+      "requirements": [
+        "R29",
+        "R30",
+        "R34",
+        "R37",
+        "R38",
+        "R39",
+        "R74",
+        "R75",
+        "R76",
+        "R78",
+        "R88",
+        "R92"
+      ],
+      "deliveries": ["E09", "E20"],
+      "acceptance": ["T14", "T15", "T26", "T27", "T33", "T34"],
+      "files": [
+        "packages/institutions/src/application/pricing-programs/pricing-program.service.ts",
+        "packages/catalog/src/domain/pricing/pricing-table.ts",
+        "packages/payments/src/domain/family-agreement/family-agreement.ts",
+        "packages/funnel/src/server/family-plan-change.ts",
+        "packages/community-kids/src/app/pais/conta/page.tsx"
+      ],
+      "interface": "pricing_program_id único por familyId/competência; snapshot de volume com cutoff/watermark em São Paulo. Elegibilidade e programa financeiro não são a preferência principal de ajuda.",
+      "work": "Aplicar mensal 89,90/79,90/69,90/59,90 e seis meses 499/449/399/349 nas faixas 1–9/10–29/30–99/100+. Programa novo com zero pagantes usa primeira faixa sem inventar família. Contar família uma vez, base com financiamento confirmado e cobertura paga no corte; antecipado ativo conta, bolsa/carência sem pagamento/addon isolado não contam. Corte considera último instante do mês anterior e snapshot no dia 1. Família escolhe um programa financeiro por competência, mesmo com irmãos e instituições diferentes. Parceira mantém Jornada/ferramentas livres; jogo avulso. Último vínculo encerra elegibilidade futura sem trocar cobrança automaticamente para 97.",
+      "cases": [
+        "Irmãos em duas instituições não contam duas famílias",
+        "Programa sem pagantes começa primeira faixa",
+        "Antecipado pago conta durante cobertura",
+        "Carência não paga não infla volume",
+        "Alterar principal não altera preço",
+        "Perda de vínculo não cria aumento sem aceite"
+      ],
+      "probe": "countFamilyWithTwoChildrenAndTwoLinks(): Promise<{paidFamilyCount:number; pricingPrograms:number; helpPrincipalAffectsPrice:boolean}>",
+      "assertion": "const r = await sut.countFamilyWithTwoChildrenAndTwoLinks(); expect(r.paidFamilyCount).toBe(1); expect(r.pricingPrograms).toBe(1); expect(r.helpPrincipalAffectsPrice).toBe(false);",
+      "data": "Institutions: pricing_programs e program_volume_snapshots; Payments guarda acordo/aceite. Fechamento de volume imutável com correção por ajuste auditado, sem reescrever compra."
+    },
+    {
+      "id": "P2-05",
+      "title": "Contratos B2B, vagas e expansão aceita",
+      "owner": "Institutions + financeiro",
+      "deps": ["P2-03", "P1-04", "P1-05"],
+      "requirements": ["R24", "R27", "R33", "R41", "R43", "R44", "R74", "R75", "R80", "R88"],
+      "deliveries": ["E11", "E20"],
+      "acceptance": ["T07", "T17", "T26", "T29", "T33"],
+      "files": [
+        "packages/institutions/src/domain/contracts/institutional-contract.ts",
+        "packages/institutions/src/application/contracts/contract.service.ts",
+        "packages/institutions/src/domain/seats/seat-occupancy.ts",
+        "packages/institutions/src/application/seats/seat-allocation.service.ts",
+        "packages/core/src/family-commerce/index.ts"
+      ],
+      "interface": "InstitutionalContractPolicy; quantidade contratada, reserva, ocupação, direito e quantidade faturável são conceitos separados. Contrato assinado origina obrigação e grant, não payment.paid fictício.",
+      "work": "Flex mínimo dez×49,90; reserva anual mínimo cinquenta com blocos marginais 39,90/34,90/29,90. Aceite congela escopo, vigência, tabela, mínimos, aviso e compensação. Capacidade financiadora existe antes do ingresso. Expansão exige cotação/aditivo pelo representante financeiro e obrigação proporcional antes de grant; professor/importação não contraem dívida. Parceira Flex reduz pagantes institucionais no próximo corte quando há plano familiar confirmado, preservando piso dez; reserva não reduz compromisso. Saída de vínculo não apaga ocupação financeira histórica. Não confundir capacidade de vagas com limite da sala de oficina.",
+      "cases": [
+        "Sem capacidade/aditivo, aluno fica pendente sem débito oculto",
+        "50/100/250 vagas custam 1995/3740/8225 por mês",
+        "Plano familiar reduz Flex parceira no próximo corte até piso",
+        "Reserva mantém quantidade comprometida",
+        "Troca de principal não altera contrato"
+      ],
+      "probe": "admitBeyondCapacityWithoutAcceptance(): Promise<{granted:boolean; createdDebtCents:number; pendingApproval:boolean}>",
+      "assertion": "const r = await sut.admitBeyondCapacityWithoutAcceptance(); expect(r.granted).toBe(false); expect(r.createdDebtCents).toBe(0); expect(r.pendingApproval).toBe(true);",
+      "data": "Institutions: contracts, contract_revisions, commercial_acceptances, seat_reservations e seat_occupancies. Constraints de intervalos/capacidade e aditivos; contrato/obrigação persistidos antes do pedido de licença."
+    },
+    {
+      "id": "P2-06",
+      "title": "Fechamento, Pix, CNPJ e encerramento contratual",
+      "owner": "Institutions + Payments + Fiscal",
+      "deps": ["P2-05", "P1-07", "P1-08"],
+      "requirements": [
+        "R40",
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R46",
+        "R47",
+        "R54",
+        "R56",
+        "R82",
+        "R88",
+        "R89"
+      ],
+      "deliveries": ["E10", "E11", "E15"],
+      "acceptance": ["T15", "T16", "T17", "T28", "T33"],
+      "files": [
+        "packages/institutions/src/application/billing/billing-closure.service.ts",
+        "packages/institutions/src/domain/billing/billing-segment.ts",
+        "packages/payments/src/application/obligations/payment-obligation.service.ts",
+        "packages/fiscal/src/domain/dps/dps-builder.ts",
+        "packages/fiscal/src/application/reconcile-funding/reconcile-funding.service.ts"
+      ],
+      "interface": "InstitutionalBillingSegment, InstitutionalInvoice, PaymentObligation e FiscalObligation. Chave única contrato/segmento/competência/fato comercial; reemissão Pix cria tentativa, não nova dívida.",
+      "work": "Competência civil São Paulo: corte dia 1, demonstrativo até 3, vencimento 10. Ativação/aditivo entre cortes geram pró-rata de intervalo real e vencimento dez dias corridos da emissão; inicial e ordinária disputam mesma unicidade. Fim conhecido limita segmento e impede 13ª mensalidade. Término natural anual reconcilia exatamente total aceito, incluindo fevereiro/bissexto/resíduo. Saída antecipada apura serviço e compensação máxima de uma mensalidade, com avisos Flex30/anual60 e renovação explícita. Recebimento Pix tardio/excedente vai ao ledger, saldo zero não cria pagamento. CNPJ automático homologado antes da liberação B2B; emitir/receber/reconciliar são estados próprios. Atraso avisa no dia após vencimento, caso financeiro no oitavo; suspensão administrativa comunicada preserva fontes familiares.",
+      "cases": [
+        "Ativação exatamente no corte não duplica segmento",
+        "Pix antigo pago após reemissão liquida uma vez",
+        "Ano bissexto termina no valor anual aceito",
+        "Saída antecipada não cobra saldo anual inteiro",
+        "CNPJ diferente do titular de cartão é emitido corretamente",
+        "Inadimplência não bloqueia automaticamente turma inteira"
+      ],
+      "probe": "closeNaturalAnnualInLeapYear(): Promise<{acceptedAnnualCents:number; finalDueCents:number; thirteenthFullMonth:boolean}>",
+      "assertion": "const r = await sut.closeNaturalAnnualInLeapYear(); expect(r.finalDueCents).toBe(r.acceptedAnnualCents); expect(r.thirteenthFullMonth).toBe(false);",
+      "data": "Institutions: billing_closures, immutable_invoice_lines, billing_segments e disputes. Payments ledger/attempts; Fiscal obrigação única por origem. Banco e relógio realista de calendário nos testes; efeitos externos só em homologação configurada."
+    },
+    {
+      "id": "P2-07",
+      "title": "Módulos opcionais e bibliotecas profissionais completas",
+      "owner": "Institutions + Members + Catalog",
+      "deps": ["P2-05", "P1-10", "P1-11"],
+      "requirements": [
+        "R02",
+        "R06",
+        "R15",
+        "R16",
+        "R28",
+        "R32",
+        "R33",
+        "R34",
+        "R35",
+        "R61",
+        "R65",
+        "R69",
+        "R74",
+        "R80",
+        "R81",
+        "R88"
+      ],
+      "deliveries": ["E04", "E07", "E08", "E18", "E19", "E20"],
+      "acceptance": ["T01", "T02", "T07", "T13", "T17", "T23", "T26", "T29", "T33"],
+      "files": [
+        "packages/institutions/src/application/modules/module-contract.service.ts",
+        "packages/members/src/application/activity-library/library-catalog.service.ts",
+        "packages/members/src/application/access-rights/access-decision.service.ts",
+        "packages/catalog/src/domain/pricing/pricing-table.ts"
+      ],
+      "interface": "LibraryLicense por perfil/audiência e módulos independentes. Base institucional = Jornada inteira publicada + ferramentas na aula + Mural/Clube local. Pacote organizador não financia licença dos participantes.",
+      "work": "Entregar contratação independente de Escolar/Autonomia, ferramentas livres, Arquipélago e organizador. Biblioteca por perfil 9,90/8,90/7,90, ferramentas14,90/12,90/10,90 e jogo19,90/17,90/14,90 nos blocos1–9/10–49/50+; anuais avulsos12 meses=10×total mensal graduado. Mínimo de addon um perfil; não herdar mínimo dez/cinquenta da base. Cancelamento mensal no fim do período pago sem aviso30 da base. Catálogo profissional completo atual+adições na vigência, com guia por papel. Sem biblioteca, profissional atribui cursos da Jornada; não fica sem ação. Direito familiar equivalente evita compra duplicada, mas não entrega guia profissional ou cobertura de irmão automaticamente.",
+      "cases": [
+        "Base nega biblioteca/jogo/editor livre e permite aula",
+        "Biblioteca inclui nova publicação durante vigência",
+        "Um perfil de addon pode ser comprado",
+        "Guia profissional exige designação atual",
+        "Fim de addon preserva base",
+        "Sem biblioteca atribuição de curso funciona"
+      ],
+      "probe": "inspectBaseInstitutionalRights(): Promise<{journey:boolean; lessonTool:boolean; freeTool:boolean; library:boolean; game:boolean; avatar:boolean}>",
+      "assertion": "const r = await sut.inspectBaseInstitutionalRights(); expect(r).toEqual({journey:true, lessonTool:true, freeTool:false, library:false, game:false, avatar:true});",
+      "data": "Institutions: module_agreements e beneficiários por período; Members grants/LibraryLicense. Coleção histórica fixa continua identificada, sem transformar catálogo dinâmico em lista congelada de seis."
+    },
+    {
+      "id": "P2-08",
+      "title": "Atribuições, plano combinado e relatórios factuais",
+      "owner": "Institutions + Members + profissionais",
+      "deps": ["P2-02", "P2-03", "P2-07", "P1-11", "P1-12"],
+      "requirements": [
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R24",
+        "R50",
+        "R83",
+        "R85",
+        "R86"
+      ],
+      "deliveries": ["E07"],
+      "acceptance": ["T07", "T09", "T11", "T12", "T30", "T31"],
+      "files": [
+        "packages/institutions/src/application/assignments/assignment.service.ts",
+        "packages/institutions/src/application/support-plans/support-plan.service.ts",
+        "packages/institutions/src/application/reports/participation-report.service.ts",
+        "packages/members/src/application/journey-executions/journey-execution.service.ts",
+        "packages/members/src/application/activity-attempts/activity-attempt.service.ts"
+      ],
+      "interface": "PublishAssignmentCommand fixa destinatários, ContentRef, variante, prazo e apoios; Members resolve origin/recipient e publica evidência. SupportPlan mistura cursos, atividades e partidas, sem campo clínico.",
+      "work": "Atribuir turma/indivíduo, alterar prazo e apoios por revisão e admitir aluno posterior com decisão explícita. Curso já concluído permite aproveitamento ou variação sem duplicar XP. Plano do profissional combina Jornada, construir/completar/adaptar e jogar com mediação; variar por criança sem trocar baseline silenciosamente. Relatórios paginados mostram fatos/prática/ajuda/versão e critérios, nunca score diagnóstico ou aquisição garantida. Relato do adulto mantém proveniência. Trabalho compartilhado identifica participantes e contribuições; profissional só lê seu recorte atual, não outros espaços da criança.",
+      "cases": [
+        "Mesma criança faz mesmo conteúdo em dois contextos separados",
+        "Atribuição verifica licença no publish e no start",
+        "Aluno novo após publish não herda tarefa silenciosamente",
+        "Curso concluído não gera XP repetido",
+        "Relatório não revela projeto de outra instituição",
+        "Troca de variante cria sucessora rastreada"
+      ],
+      "probe": "assignCompletedCourseWithVariation(): Promise<{newGlobalCompletions:number; variationResponseCreated:boolean; foreignContextVisible:boolean}>",
+      "assertion": "const r = await sut.assignCompletedCourseWithVariation(); expect(r.newGlobalCompletions).toBe(0); expect(r.variationResponseCreated).toBe(true); expect(r.foreignContextVisible).toBe(false);",
+      "data": "Institutions: assignments, assignment_revisions, recipients, support_plans e session_records. Members conserva tentativas/execuções/evidências e emite projeção mínima; não duplicar motor pedagógico em Institutions."
+    },
+    {
+      "id": "P2-09",
+      "title": "Roteamento institucional, recados e comunidades locais",
+      "owner": "Institutions + Members + Helpdesk + Hub",
+      "deps": ["P2-02", "P2-03", "P2-08", "P1-14"],
+      "requirements": ["R24", "R25", "R50", "R51", "R54", "R57", "R78", "R79", "R94", "R96"],
+      "deliveries": ["E14", "E15"],
+      "acceptance": ["T06", "T12", "T19", "T27", "T36", "T37"],
+      "files": [
+        "packages/institutions/src/application/support/support-routing.service.ts",
+        "packages/members/src/application/teacher-threads/teacher-threads.service.ts",
+        "packages/hub/src/application/spaces/institution-space.service.ts",
+        "packages/hub/src/interfaces/http/routes/moderation.routes.ts",
+        "packages/helpdesk/src/interfaces/http/routes/customer-tickets.routes.ts"
+      ],
+      "interface": "Atividade/oficina→educador/designação da origem; geral→principal escolhida; sem vínculos→SZ; vínculos sem principal válida→route_pending sem owner. Escalonamento SZ apenas por profissional/gestão ou canal protegido.",
+      "work": "Família vinculada usa responsável da turma/instituição, inclusive em compra própria quando pergunta geral; ingresso oficial mantém educador SZ daquela oficina. Biblioteca doméstica sem mediador usa rota geral e compartilhamento mínimo opcional, sem obrigar principal a comprar biblioteca ou ganhar guia. Coordenador só recebe origem/destino previamente resolvidos; não usar fallback amplo. Reatribuição conserva thread e histórico, corta profissional antigo e mantém guardião autorizado. Clube/Mural são espaços separados por owner; criança escolhe espaço permitido, principal não define postagem. Moderação local não ganha staff SZ nem vê denúncia contra si. Gestão/profissionais têm conversa direta SZ.",
+      "cases": [
+        "Família com escola+clínica pergunta da tarefa à origem",
+        "Principal pendente conserva mensagem privada",
+        "Comprar 97 não desvia ajuda para SZ se vínculo ativo",
+        "Moderador local não acessa outro espaço",
+        "Denúncia protegida não chega ao acusado",
+        "Responsável lê recado pedagógico permitido",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "routeGeneralWithLinksWithoutPrincipal(): Promise<{state:string; ownerId:string|null; broadcastCount:number}>",
+      "assertion": "const r = await sut.routeGeneralWithLinksWithoutPrincipal(); expect(r.state).toBe('route_pending'); expect(r.ownerId).toBeNull(); expect(r.broadcastCount).toBe(0);",
+      "data": "Destinos versionados e trilha de handoff no Members/Institutions; Hub dono das ACLs dos espaços; Helpdesk recebe somente ticket formal/escalonamento com recorte mínimo."
+    },
+    {
+      "id": "P2-10",
+      "title": "Laboratório e sessões em aparelhos institucionais",
+      "owner": "Auth + Institutions + member-shell",
+      "deps": ["P2-03", "P2-08", "P1-12"],
+      "requirements": ["R21", "R22", "R25", "R48", "R49", "R52", "R53", "R54", "R73", "R96"],
+      "deliveries": ["E13", "E14"],
+      "acceptance": ["T04", "T10", "T18", "T19", "T25", "T37"],
+      "files": [
+        "packages/auth/src/application/institution-devices/institution-device.service.ts",
+        "packages/auth/src/domain/study-access/institutional-study-session.ts",
+        "packages/institutions/src/application/devices/device-admission.service.ts",
+        "packages/member-shell/src/components/institutions/learner-switch.tsx",
+        "packages/core/src/learning-context/index.ts"
+      ],
+      "interface": "Credencial de aparelho institucional e crachá individual não são grants domésticos. Sessão restrita referencia tenant/coorte/perfil/origem e vigência atual, sem acesso à área de responsáveis ou financeiro.",
+      "work": "Admitir/revogar aparelhos e crachás, expirar sessão, trocar aluno e recuperar trabalho com segurança. Isolar caches, URLs assinadas, tokens, histórico de navegação, IA e uploads por contexto. Antes da troca, concluir envio ou selar fila privada recuperável ao proprietário; não descartar revisão e não expor ao seguinte. Tratar rede intermitente, aparelho perdido e retomada sem prometer plataforma inteira offline. Controle temporal permite salvar ao encerrar. Essa fundação já atende presencial em instituição e é reutilizada pela escola.",
+      "cases": [
+        "Crachá usado em aparelho não admitido é negado",
+        "Troca durante upload não mostra projeto anterior",
+        "Revogar dispositivo corta sessão ativa",
+        "Aluno não acessa /pais",
+        "Offline não publica fila privada para próximo aluno",
+        "Suspensão e rotação retomam projeto salvo",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "switchLearnerDuringUpload(): Promise<{previousProjectVisible:boolean; previousWorkRecoverable:boolean; parentAreaAllowed:boolean}>",
+      "assertion": "const r = await sut.switchLearnerDuringUpload(); expect(r.previousProjectVisible).toBe(false); expect(r.previousWorkRecoverable).toBe(true); expect(r.parentAreaAllowed).toBe(false);",
+      "data": "Auth: institution_devices, badges, scoped_sessions e revocation_versions. Armazenamento local segregado com chave/namespace de sessão; logout elimina autoridade e exposição, não apaga o único trabalho pendente."
+    },
+    {
+      "id": "P2-11",
+      "title": "Oficina institucional por seleção e delegação",
+      "owner": "Members/live + Institutions + portal",
+      "deps": ["P2-02", "P2-07", "P2-08", "P2-10", "P1-15", "P1-17"],
+      "requirements": [
+        "R24",
+        "R25",
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R68",
+        "R71",
+        "R72",
+        "R73",
+        "R83",
+        "R84",
+        "R87",
+        "R96"
+      ],
+      "deliveries": ["E17"],
+      "acceptance": ["T09", "T21", "T24", "T25", "T30", "T32", "T37"],
+      "files": [
+        "packages/members/src/application/live/live.service.ts",
+        "packages/members/src/application/live/workshop-content-plan.service.ts",
+        "packages/institutions/src/application/workshops/workshop-request.service.ts",
+        "packages/member-shell/src/components/institutions/workshop-builder.tsx",
+        "packages/community/src/app/instituicoes/[institutionId]/oficinas/page.tsx"
+      ],
+      "interface": "WorkshopOwner institutional e EducatorDelegation usam o mesmo motor oficial; Institutions solicita agenda segundo contrato, Members/live é autoridade de publicação/ocorrência/workspace.",
+      "work": "Portal permite selecionar curso ou atividade já publicados e permitidos, modo, formato, educadores e turma; nenhuma autoria de curso/atividade pela instituição. Verificar pacote organizador, direito institucional à fonte e licença compatível de cada participante. Falta de biblioteca não é resolvida por compra do pacote de oficinas. Presencial sem mídia e online com palco preservam partes/etapas e projetos. Assistência adulta tem lease/autor real; revogação fecha acesso e gravação ativa. Conteúdo por ocorrência e itens estáveis impedem ticket abrir curso inteiro ou duas oficinas compartilharem o mesmo projeto.",
+      "cases": [
+        "Professor sem staff cria agenda autorizada, não curso",
+        "Organizador sem licença do aluno nega início",
+        "Presencial não pede câmera",
+        "Fonte não licenciada é recusada na seleção/start",
+        "Substituto só assume delegação válida",
+        "Revogação corta assistência aberta",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "startOrganizerWithoutParticipantLicense(): Promise<{started:boolean; sourceCourseCreated:boolean; staffPromoted:boolean}>",
+      "assertion": "const r = await sut.startOrganizerWithoutParticipantLicense(); expect(r.started).toBe(false); expect(r.sourceCourseCreated).toBe(false); expect(r.staffPromoted).toBe(false);",
+      "data": "Reutilizar modelos de oficina fase 1; acrescentar owner/delegação/solicitação com FK de contrato e content plan. Não criar segunda agenda em Institutions."
+    },
+    {
+      "id": "P2-12",
+      "title": "Unidades, quota e capacidade institucional de quarenta",
+      "owner": "Members/live + Institutions + mídia + operação",
+      "deps": ["P2-06", "P2-11", "P1-04"],
+      "requirements": ["R57", "R61", "R67", "R68", "R74", "R75", "R84", "R87", "R90", "R91", "R92"],
+      "deliveries": ["E18", "E20", "E21"],
+      "acceptance": ["T20", "T22", "T26", "T30", "T32", "T34", "T35"],
+      "files": [
+        "packages/members/src/domain/live/workshop-quota.ts",
+        "packages/members/src/application/live/workshop-quota.service.ts",
+        "packages/members/src/application/live/classroom-floor.service.ts",
+        "packages/institutions/src/application/modules/module-contract.service.ts",
+        "packages/live-supervisor/src/index.ts",
+        "packages/member-shell/src/components/live/live-classroom.tsx"
+      ],
+      "interface": "WorkshopQuotaScope = componente/unidade/modalidade/formato/período; reserva→consumo/liberação idempotentes. WorkshopFloorGrant identifica aluno, ocorrência e expiresAt; revogação real no SFU.",
+      "work": "Unidade inclui quatro educadores, uma sala simultânea, oito encontros de até60min/mês. Presencial40:149/129/109 por unidades1–4/5–9/10+; online guided_group8:349/329/319; classroom40:1049/999/969. Blocos adicionais quatro encontros:49/129/459. Cálculo progressivo marginal nunca diminui total na fronteira. Quota não migra entre formatos ou competências, reposição conserva fonte. Agenda futura sem período financiado fica pendente, sem reservar serviço infinito após fim do plano. Classroom40 usa palco docente, câmera/mic dos alunos desligados, fila de mão e um turno de áudio por vez com expiração efetiva. Uma conexão infantil efetiva por ocorrência, atéquatro educadores. Medir preparação/espera/mídia e negar 41º; não extrapolar ensaio antigo de oito.",
+      "cases": [
+        "Reservas simultâneas não excedem quota/sala",
+        "Cancelamento libera uma vez",
+        "Bloco extra não serve outro formato",
+        "41º aluno recusado e guided_group recusa 9º",
+        "Turno expirado perde publisher ativo",
+        "40 alunos+4 educadores e quarenta inícios em dez segundos em rede representativa"
+      ],
+      "probe": "expireClassroomFloorGrant(): Promise<{activeStudentPublishers:number; fortyFirstAllowed:boolean; reservationsDuplicated:number}>",
+      "assertion": "const r = await sut.expireClassroomFloorGrant(); expect(r.activeStudentPublishers).toBe(0); expect(r.fortyFirstAllowed).toBe(false); expect(r.reservationsDuplicated).toBe(0);",
+      "data": "Members: quota_periods, quota_reservations, room_leases, floor_grants e consumption_ledger. Capacidade40 e orçamento SFU/TURN/executor/R2 medidos antes de vender formato; nenhum aceite por mock ou teste de cem sessões distribuídas apenas."
+    },
+    {
+      "id": "P2-13",
+      "title": "Converter community em portal e retirar aluno adulto",
+      "owner": "Community + Auth + produto + operação",
+      "deps": ["P2-02", "P2-03", "P2-05", "P2-08", "P2-09", "P2-11"],
+      "requirements": [
+        "R19",
+        "R20",
+        "R24",
+        "R25",
+        "R54",
+        "R57",
+        "R59",
+        "R60",
+        "R64",
+        "R78",
+        "R79",
+        "R96"
+      ],
+      "deliveries": ["E02", "E03", "E07", "E14", "E16", "E17"],
+      "acceptance": ["T03", "T04", "T06", "T12", "T19", "T20", "T21", "T27", "T37"],
+      "files": [
+        "packages/community/src/app/layout.tsx",
+        "packages/community/src/app/instituicoes/page.tsx",
+        "packages/community/src/app/instituicoes/[institutionId]/page.tsx",
+        "packages/community/src/app/instituicoes/[institutionId]/equipe/page.tsx",
+        "packages/community/src/app/instituicoes/[institutionId]/contrato/page.tsx",
+        "packages/member-shell/src/components/institutions/institution-shell.tsx",
+        "packages/community-kids/src/app/pais/page.tsx",
+        "docs/implantacao/fase-2/retirada-aluno-adulto.md"
+      ],
+      "interface": "Community passa a portal de gestores/profissionais e depois escolas; seleção de organização é contexto servidor, não fonte de privilégio. Kids /pais continua área central dos responsáveis e não é removida.",
+      "work": "Reaproveitar estrutura útil do aplicativo community e substituir navegação/rotas de aluno adulto por portal: equipes, turmas, planos, atribuições, biblioteca, oficinas, recados, relatórios, contratos/módulos e suporte conforme papel. No início da fase1 apenas levantar compradores adultos reais, oferta/validade/extensões, dependências e custo; número quatro e prazo30 dias são hipóteses da direção, não fatos bancários confirmados. Na fase2 cumprir acessos restantes até expirar ou registrar alternativa aceita individualmente antes de retirada antecipada. Não transferir compradores a instituição fictícia nem cortar direito unilateralmente. Encerrar vendas adultas antes de desativar; manter recibos/notas/export e URLs de orientação. Remover infraestrutura exclusiva adulta apenas após provar ausência de dependência Kids/parental/shared; responsáveis, guias para pais e ferramentas comuns permanecem.",
+      "cases": [
+        "Conta com papel responsável e professor chega às duas áreas corretas",
+        "Gestor não vira aluno adulto nem staff",
+        "Acesso adulto válido não é cortado sem acordo",
+        "Remover rota adulta não quebra /pais/cursos",
+        "Logout/selector não vaza tenant",
+        "Custo removido é medido, não presumido por número de usuários",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "retireAdultLearnerSurface(): Promise<{parentsAreaWorks:boolean; outstandingRightsLost:number; fakePartnerLinks:number}>",
+      "assertion": "const r = await sut.retireAdultLearnerSurface(); expect(r.parentsAreaWorks).toBe(true); expect(r.outstandingRightsLost).toBe(0); expect(r.fakePartnerLinks).toBe(0);",
+      "data": "Decisão de sunset por compra e data efetiva, acordos privados e mapa de dependências. Não apagar pessoas/pagamentos para retirar interface. Se houver direito ainda válido sem acordo, manter caminho mínimo temporário até cumpri-lo; portal institucional não depende de interrompê-lo."
+    },
+    {
+      "id": "P2-14",
+      "title": "Conteúdo profissional, formação, oferta e bolsas patrocinadas",
+      "owner": "Pedagogia + comercial + instituições + operação",
+      "deps": ["P2-07", "P2-08", "P2-09", "P2-11", "P2-12", "P2-13", "P1-09"],
+      "requirements": [
+        "R02",
+        "R03",
+        "R04",
+        "R12",
+        "R16",
+        "R45",
+        "R57",
+        "R58",
+        "R61",
+        "R65",
+        "R74",
+        "R76",
+        "R81",
+        "R86",
+        "R92",
+        "R96"
+      ],
+      "deliveries": ["E05", "E12", "E16", "E18", "E20"],
+      "acceptance": ["T08", "T12", "T17", "T21", "T22", "T26", "T29", "T34", "T37"],
+      "files": [
+        "packages/funnel/src/pages/instituicoes/index.astro",
+        "packages/community/src/app/instituicoes/[institutionId]/formacao/page.tsx",
+        "packages/institutions/src/application/scholarships/sponsorship.service.ts",
+        "packages/members/src/application/scholarships/scholarship.service.ts",
+        "docs/conteudo/fase-2/matriz-editorial.json",
+        "docs/implantacao/fase-2/formacao.md"
+      ],
+      "interface": "Institutions solicita patrocínio ao ScholarshipOwner institutional do Members; orçamento/aprovação/grant são os mesmos da bolsa SZ. Catálogo profissional publicado e habilitação de mediador têm evidência, versão e responsável.",
+      "work": "Produzir guias profissionais e variantes dos doze briefs, especialmente Autonomia/Convivência, com repertório, apoios, teste/partida e alternativas sem promessa terapêutica. Plano combinado pode usar a Biblioteca Escolar se módulo/guia/perfil cobertos. Formação de quatro horas inclui materiais, presença, ensaio real, plano validado e canal de gestão SZ; login não comprova habilitação. Comercial explica base versus módulos, quantidades/mínimos, fontes, suporte local e privacidade, sem comissão ou prontuário. Simulador e termo mostram preços/condições aprovados. Patrocínio não dá guarda nem permissão pedagógica adicional e não se confunde com bolsa dependente de vendas.",
+      "cases": [
+        "Guia profissional completo antes de vender biblioteca",
+        "Profissional realiza ensaio e recebe habilitação rastreada",
+        "Bolsa patrocinada não conta família pagante",
+        "Página/preço/contrato/quote coincidem",
+        "Alerta de tarefa não é promessa de resultado clínico",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "auditProfessionalLaunchCatalog(): Promise<{missingGuides:number; untrainedActiveMediators:number; salesLinkedScholarships:number}>",
+      "assertion": "const r = await sut.auditProfessionalLaunchCatalog(); expect(r.missingGuides).toBe(0); expect(r.untrainedActiveMediators).toBe(0); expect(r.salesLinkedScholarships).toBe(0);",
+      "data": "Manifesto profissional com publicações, direito de ativos, habilitações e patrocínios. Aprovação educacional não é automática por indicação/faturamento; finalidade clínica documental permanece fora da plataforma."
+    },
+    {
+      "id": "P2-15",
+      "title": "Homologar e implantar instituições parceiras completas",
+      "owner": "QA + direção + engenharia + financeiro + coordenação",
+      "deps": ["P2-04", "P2-06", "P2-09", "P2-10", "P2-12", "P2-13", "P2-14"],
+      "requirements": [
+        "R24",
+        "R25",
+        "R26",
+        "R44",
+        "R46",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R78",
+        "R79",
+        "R91",
+        "R93",
+        "R96"
+      ],
+      "deliveries": ["E15", "E16", "E21"],
+      "acceptance": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37"
+      ],
+      "files": [
+        "docs/implantacao/fase-2/aceite.md",
+        "docs/implantacao/fase-2/publicacao.json",
+        "docs/implantacao/fase-2/runbook.md",
+        ".github/workflows/ci.yml",
+        ".github/workflows/deploy-production.yml",
+        ".railway/services/institutions.json"
+      ],
+      "interface": "Gate F2 aplica G0–G7 ao público parceiro, incluindo 40 presencial/classroom, oito guided_group e CNPJ. F1 permanece operacional; escolas não são anunciadas como prontas.",
+      "work": "Executar contratação→CNPJ→equipe→família existente/provisória→vínculo→atividade→mediação→ajuda→oficina→saída/continuidade/exportação. Provar isolamento entre duas instituições e fontes familiares, cadastro sem biblioteca, programa parceiro, expansão aceita e término anual simulado. Homologar40 tablets e40 online+4educadores, rede e custos. Implantar serviço/configurações e portal nas ondas da infraestrutura canônica; publicar conteúdos/guias e treinar gestão antes de ativar contratos. Qualificação é completa, sem venda como piloto. Registrar regressão da família e comprovação de retirada adulta ou caminho temporário de direito ainda válido.",
+      "cases": [
+        "Um perfil em duas parceiras não expõe dados entre elas",
+        "Encerramento financeiro e pedagógico convergem sem apagar histórico",
+        "CNPJ automático passa em homologação",
+        "40+4 realmente sustentados",
+        "Família direta continua funcionando",
+        "Portal não contém rotas adultas sem propósito vigente",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "exercisePartnerEndToEnd(): Promise<{rls:boolean; cnpj:boolean; assignments:boolean; support:boolean; capacity40:boolean; familyRegression:boolean}>",
+      "assertion": "const r = await sut.exercisePartnerEndToEnd(); expect(Object.values(r).every(Boolean)).toBe(true);",
+      "data": "Aceite anexa relatório por cenário/ambiente, hashes de conteúdo, custo e SHA. Deploy com retorno compatível, backups e compensações testadas; sem restauração destrutiva para desfazer cobrança."
+    },
+    {
+      "id": "P3-01",
+      "title": "Especializar o domínio comum para escola e calendário",
+      "owner": "Institutions + Auth + coordenação escolar",
+      "deps": ["P2-15"],
+      "requirements": ["R21", "R22", "R24", "R26", "R41", "R43", "R44", "R52", "R78", "R95"],
+      "deliveries": ["E03", "E04", "E07", "E11", "E14"],
+      "acceptance": ["T04", "T05", "T06", "T07", "T17", "T19", "T27", "T36"],
+      "files": [
+        "packages/institutions/src/domain/schools/school-year.ts",
+        "packages/institutions/src/application/schools/school-setup.service.ts",
+        "packages/institutions/src/domain/contracts/institutional-contract.ts",
+        "packages/community/src/app/instituicoes/[institutionId]/calendario/page.tsx",
+        "packages/core/src/institutions/index.ts"
+      ],
+      "interface": "kind school usa contratos/equipe/turmas/vínculos/operations da fase2. schoolYearId, grade e período são dados educacionais; não nascem segundo tenant, identidade ou serviço de cobrança.",
+      "work": "Configurar unidades, ano/etapa/turmas/calendário, responsáveis financeiros/pedagógicos e políticas de ingresso/IA. Base mantém todos os cursos da Jornada e ferramentas nas aulas, Clube/Mural local; biblioteca e organizador continuam separados. Compra familiar não reduz vaga da grade ou reserva. Calendário escolar não altera validade financeira de módulo ou concede aula ao vivo incluída. Trabalhar inicialmente 3º–9º com cobertura por segmento; ensino médio exige conteúdo/política específicos antes de ofertar. Recesso, troca de turma e virada de ano têm estados e não apagam execução.",
+      "cases": [
+        "Escola usa mesmo tenant/contrato que parceira",
+        "Compra familiar não reduz grade",
+        "Turma pedagógica não é unidade de cobrança de oficina",
+        "Recesso não cancela acordo por inferência",
+        "Ano/etapa não se inferem da data de nascimento apenas"
+      ],
+      "probe": "applyFamilyPlanToSchoolReservation(): Promise<{committedSeatsBefore:number; committedSeatsAfter:number; duplicateInstitutionService:boolean}>",
+      "assertion": "const r = await sut.applyFamilyPlanToSchoolReservation(); expect(r.committedSeatsAfter).toBe(r.committedSeatsBefore); expect(r.duplicateInstitutionService).toBe(false);",
+      "data": "Institutions: school_years, school_terms e relação de turma/etapa. Estender schema comum; não copiar contratos, invoice engine ou programa de preço para uma pasta escola isolada."
+    },
+    {
+      "id": "P3-02",
+      "title": "Matrícula escolar em lote e aula antes do acesso doméstico",
+      "owner": "Institutions + Auth + secretaria escolar",
+      "deps": ["P3-01", "P2-03", "P2-05"],
+      "requirements": ["R19", "R21", "R22", "R23", "R25", "R27", "R33", "R48", "R49", "R59", "R95"],
+      "deliveries": ["E02", "E04", "E13"],
+      "acceptance": ["T04", "T06", "T07", "T18", "T36"],
+      "files": [
+        "packages/institutions/src/application/registrations/registration-import.service.ts",
+        "packages/institutions/src/application/enrollments/enrollment.service.ts",
+        "packages/auth/src/application/profiles/profile-admission.service.ts",
+        "packages/auth/src/application/affiliations/profile-affiliation.service.ts",
+        "packages/community/src/app/instituicoes/[institutionId]/matriculas/page.tsx"
+      ],
+      "interface": "Importação produz registros e pendências, nunca matrícula/licença irrestrita. Autoridade escolar aplicável permite custódia provisória restrita; claim familiar usa protocolo durável da fase2 e preserva profileId.",
+      "work": "Importar arquivo com schema/documentação, preview, limites, erros por linha e chave externa por escola/ano. Conferir capacidade contratada antes de ativar e solicitar aditivo aceito ao exceder. Gerar bilhetes/códigos de associação expiráveis/reemitíveis sem expor dados de outra criança. Recuperar operação interrompida e matrícula preexistente; homônimos exigem conciliação assistida. Aula em laboratório funciona antes de família entrar, respeitando consentimentos e restrições de social/IA/financeiro. Família com perfil já existente é vinculada ao mesmo ID. Saída/transferência guarda históricos e revoga profissionais.",
+      "cases": [
+        "Arquivo reimportado não duplica aluno",
+        "Homônimo não funde perfis",
+        "Capacidade excedida permanece pendente sem dívida oculta",
+        "Bilhete reemitido invalida o anterior",
+        "Claim preserva projeto produzido no laboratório",
+        "Provisório não acessa financeiro ou social doméstico"
+      ],
+      "probe": "reimportSchoolRosterAndClaim(): Promise<{profilesPerChild:number; projectPreserved:boolean; silentlyExpandedSeats:number}>",
+      "assertion": "const r = await sut.reimportSchoolRosterAndClaim(); expect(r.profilesPerChild).toBe(1); expect(r.projectPreserved).toBe(true); expect(r.silentlyExpandedSeats).toBe(0);",
+      "data": "Reutilizar import_batches/registrations/claim_operations e chaves externas; acrescentar ano escolar e relatório de conciliação, sem nova tabela de pessoa paralela."
+    },
+    {
+      "id": "P3-03",
+      "title": "Turmas, professores, substituições e plano anual",
+      "owner": "Institutions + coordenação + portal",
+      "deps": ["P3-01", "P3-02", "P2-08"],
+      "requirements": ["R15", "R17", "R18", "R24", "R25", "R44", "R50", "R58", "R65", "R85", "R96"],
+      "deliveries": ["E07", "E14", "E16"],
+      "acceptance": ["T06", "T07", "T09", "T11", "T12", "T31", "T37"],
+      "files": [
+        "packages/institutions/src/application/classes/class.service.ts",
+        "packages/institutions/src/application/assignments/assignment.service.ts",
+        "packages/institutions/src/application/schools/teaching-plan.service.ts",
+        "packages/community/src/app/instituicoes/[institutionId]/turmas/page.tsx",
+        "packages/community/src/app/instituicoes/[institutionId]/planejamento/page.tsx"
+      ],
+      "interface": "TeachingPlan referencia publicações e tarefas, não cria cursos. Designação docente com vigência por turma/disciplina/ação; destinatários de atribuição permanecem históricos após troca de turma.",
+      "work": "Entregar planejamento por segmento com calendário, 32 sessões como referência de capacidade editorial e combinação de Jornada/revisão/apresentação; não embutir oito atividades de biblioteca na base. Coordenador escolhe plano e professor atribui curso/atividade licenciada a turma/aluno com prazo e apoios. Reatribuir professor com handoff de tarefas/recados só no recorte autorizado. Novos alunos após publicação têm política de inclusão explícita; transferidos não recebem prazos impossíveis nem perdem trabalho. Atividade comum assíncrona não exige comprar organizador de oficinas.",
+      "cases": [
+        "Escola sem biblioteca planeja todos os cursos da Jornada",
+        "Professor substituto não lê clínica",
+        "Nova matrícula após prazo gera decisão explícita",
+        "Mudança de turma preserva tarefa/histórico",
+        "Atribuir curso comum não consome quota de oficina",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "assignJourneyWithoutLibraryOrOrganizer(): Promise<{assignmentPublished:boolean; workshopQuotaConsumed:number; libraryRequired:boolean}>",
+      "assertion": "const r = await sut.assignJourneyWithoutLibraryOrOrganizer(); expect(r.assignmentPublished).toBe(true); expect(r.workshopQuotaConsumed).toBe(0); expect(r.libraryRequired).toBe(false);",
+      "data": "Institutions: teaching_plans e plan_sessions referenciam publicações; classes/staff/assignments já existentes. Cada sessão com conteúdo/roteiro aprovado e alternativa acessível."
+    },
+    {
+      "id": "P3-04",
+      "title": "Biblioteca Escolar, referências curriculares e relatórios",
+      "owner": "Pedagogia + Institutions + Members",
+      "deps": ["P3-03", "P2-07", "P2-08"],
+      "requirements": [
+        "R02",
+        "R03",
+        "R04",
+        "R08",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15",
+        "R17",
+        "R18",
+        "R51",
+        "R81",
+        "R85",
+        "R86",
+        "R96"
+      ],
+      "deliveries": ["E05", "E06", "E07", "E14"],
+      "acceptance": ["T08", "T09", "T11", "T12", "T29", "T31", "T37"],
+      "files": [
+        "packages/institutions/src/application/reports/participation-report.service.ts",
+        "packages/members/src/domain/activity-library/activity-revision.ts",
+        "packages/community/src/app/instituicoes/[institutionId]/bibliotecas/page.tsx",
+        "packages/community/src/app/instituicoes/[institutionId]/relatorios/page.tsx",
+        "docs/conteudo/fase-3/mapeamento-curricular.json"
+      ],
+      "interface": "Tag curricular e referência BNCC são metadados versionados/editorialmente revisados, não certificado automático. Relatório consulta evidências permitidas no contexto da atribuição, com proveniência e data.",
+      "work": "Qualificar catálogo escolar por segmento, conteúdo curricular, repertório e aparelho: tabuada construída, separação silábica por regras e experimento de gravidade são exemplos de concepção a produzir com verificação real. Variantes construir/completar/adaptar precisam de contribuição relevante; preencher cor não vira habilidade inferida. Mapa de prática mostra tentativas, ajuda, testes e partidas, sem ranking clínico. Conclusão global da Jornada não duplica em atribuições. Exportação respeita professor/coordenador/guardião e não inclui trabalho da clínica. Biblioteca completa inclui publicações futuras da vigência, sem frequência prometida.",
+      "cases": [
+        "Etiqueta curricular tem fonte e revisão",
+        "Relatório escolar não inclui clínica",
+        "Partida não realizada aparece pendente",
+        "Mesma aula não concede XP duplicado",
+        "Guia exclusivo docente não sai no relatório infantil",
+        "Construção exige contribuição definida na ficha",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "exportSchoolReportForMultiLinkedChild(): Promise<{foreignInstitutionRows:number; diagnosticScores:number; sourceEvidencePreserved:boolean}>",
+      "assertion": "const r = await sut.exportSchoolReportForMultiLinkedChild(); expect(r.foreignInstitutionRows).toBe(0); expect(r.diagnosticScores).toBe(0); expect(r.sourceEvidencePreserved).toBe(true);",
+      "data": "Revisões de metadados curriculares e projeções de relatório com watermark; não gravar diagnósticos ou um segundo progresso global por escola."
+    },
+    {
+      "id": "P3-05",
+      "title": "Políticas escolares, coexistência e privacidade",
+      "owner": "Auth + Institutions + Members + Hub",
+      "deps": ["P3-02", "P3-03", "P3-04", "P2-09"],
+      "requirements": [
+        "R08",
+        "R24",
+        "R25",
+        "R26",
+        "R50",
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R77",
+        "R78",
+        "R79",
+        "R94",
+        "R95",
+        "R96"
+      ],
+      "deliveries": ["E03", "E07", "E14", "E15"],
+      "acceptance": ["T05", "T06", "T12", "T19", "T27", "T36", "T37"],
+      "files": [
+        "packages/members/src/domain/policies/school-ai-policy.ts",
+        "packages/auth/src/application/authorization/institution-authority.service.ts",
+        "packages/institutions/src/application/support/support-routing.service.ts",
+        "packages/hub/src/application/spaces/institution-space.service.ts",
+        "packages/core/src/learning-context/index.ts"
+      ],
+      "interface": "Política efetiva = interseção de contexto/etapa/idade/guardião/tempo/quota; negativa parental prevalece. Aula escolar feita em casa mantém origem e política escolar, sem inferir pelo dispositivo.",
+      "work": "Aplicar IA desligada até5º; 6º–9º só em janela mediada autorizada, quota real e alternativa sem IA. Não tratar isso como alegação genérica sobre toda mediação. Distinguir nascimento, ano escolar e decisão de autoridade. Um perfil escola+clínica+compra familiar tem projetos, ajuda, moderação, financiadores e profissionais independentes. Mensagem da tarefa chega ao professor responsável mesmo quando principal é clínica; geral segue principal; pendência fica privada. Publicação em espaço exige seleção/consentimento, não segue principal automaticamente. Dados protegidos/denúncia conservam canal separado.",
+      "cases": [
+        "Aluno 6º sem janela não usa IA",
+        "Negativa parental vence autorização docente",
+        "Tarefa escolar em casa mantém política",
+        "Pergunta escolar não chega à clínica principal",
+        "Saída escolar revoga professor, não fonte familiar",
+        "Moderador escolar não recebe denúncia contra si por padrão",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "openSchoolTaskAtHomeWithParentalAiDenial(): Promise<{aiAllowed:boolean; saveAllowed:boolean; helpOwner:string}>",
+      "assertion": "const r = await sut.openSchoolTaskAtHomeWithParentalAiDenial(); expect(r.aiAllowed).toBe(false); expect(r.saveAllowed).toBe(true); expect(r.helpOwner).toBe('school_teacher');",
+      "data": "Políticas e janelas com versão/expiração, decisão auditada sem prompt/conteúdo sensível nos logs. Sem cópia de dados clínicos para prontuário escolar."
+    },
+    {
+      "id": "P3-06",
+      "title": "Qualificação da aula escolar em quarenta tablets",
+      "owner": "QA + member-shell + ferramentas + mídia + escola",
+      "deps": ["P3-02", "P3-03", "P3-05", "P2-10", "P2-12"],
+      "requirements": [
+        "R48",
+        "R49",
+        "R52",
+        "R53",
+        "R57",
+        "R62",
+        "R63",
+        "R67",
+        "R68",
+        "R73",
+        "R84",
+        "R90",
+        "R91",
+        "R96"
+      ],
+      "deliveries": ["E13", "E17", "E18", "E21"],
+      "acceptance": [
+        "T10",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T24",
+        "T25",
+        "T30",
+        "T32",
+        "T35",
+        "T37"
+      ],
+      "files": [
+        "packages/member-shell/src/components/live/live-classroom.tsx",
+        "packages/member-shell/src/components/institutions/learner-switch.tsx",
+        "packages/community-kids/e2e/school-tablet-workshop.spec.ts",
+        "packages/members/tests/db/classroom-40-performance.test.ts",
+        "docs/implantacao/fase-3/qualificacao-tablets.md"
+      ],
+      "interface": "Reutilizar presencial40 e classroom40 da fase2; esta tarefa qualifica contexto escolar, turma/laboratório/rede. guided_group8, oficialonline8 e oficialpresencial20 continuam limites distintos.",
+      "work": "Ensaiar40 alunos e até4 educadores, quarenta inícios em10s, autosave/executor/R2/fanout/SFU/TURN e rede escolar medida. iPad/Android físicos com teclado virtual, touch/arraste/alternativa ao arraste, retrato/paisagem, safe areas, zoom, rolagem, suspensão, reconexão e troca de aluno. Presencial tablet principal, desktop secundário e celular terciário; online/gravado desktop principal com tablet adaptado. Comparar distribuição de instrução/editor/jogo e registrar decisão por tarefa, sem impor uma coluna. Classroom sem grade40câmeras, palco único, fila e turno de áudio real revogável. Medir tempos p95/erros/custo e aceitar somente orçamento/SLO assinados em pré-ensaio; não inventar limites de hardware depois de vender.",
+      "cases": [
+        "41º aluno é negado sem deslocar os quarenta",
+        "Rede cai durante autosave e trabalho retoma",
+        "Turno de áudio expirado é removido no provedor",
+        "Troca no tablet não vaza cache",
+        "Ferramenta é utilizável com toque e teclado virtual",
+        "Cem sessões distribuídas não substituem turma quarenta",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "qualifySchoolClassroomForty(): Promise<{acceptedLearners:number; educators:number; fortyFirstAllowed:boolean; lostProjects:number; crossLearnerLeaks:number}>",
+      "assertion": "const r = await sut.qualifySchoolClassroomForty(); expect(r.acceptedLearners).toBe(40); expect(r.educators).toBe(4); expect(r.fortyFirstAllowed).toBe(false); expect(r.lostProjects).toBe(0); expect(r.crossLearnerLeaks).toBe(0);",
+      "data": "Relatório com hardware/SO/navegador/rede/versões e métricas reais. Bancos/salas/contas sintéticos isolados; janela de ensaio não usa dados de crianças reais ou produção sem autorização específica."
+    },
+    {
+      "id": "P3-07",
+      "title": "Oferta escolar e ano financeiro completo",
+      "owner": "Comercial + Institutions + Fiscal + financeiro",
+      "deps": ["P3-01", "P3-03", "P3-06", "P2-06"],
+      "requirements": [
+        "R29",
+        "R33",
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R46",
+        "R47",
+        "R57",
+        "R61",
+        "R74",
+        "R75",
+        "R76",
+        "R80",
+        "R88",
+        "R89",
+        "R90",
+        "R92"
+      ],
+      "deliveries": ["E11", "E15", "E18", "E20"],
+      "acceptance": ["T16", "T17", "T22", "T26", "T28", "T29", "T32", "T33", "T34"],
+      "files": [
+        "packages/funnel/src/pages/escolas/index.astro",
+        "packages/community/src/app/instituicoes/[institutionId]/contrato/page.tsx",
+        "packages/community/src/app/instituicoes/[institutionId]/modulos/page.tsx",
+        "packages/institutions/src/application/billing/billing-closure.service.ts",
+        "docs/implantacao/fase-3/ano-financeiro.md"
+      ],
+      "interface": "Mesmas quotes, InstitutionalContractPolicy e módulos da fase2; school altera a regra educacional, não cria outra fórmula de dinheiro. Ofertas são aprovadas depois da qualificação do formato vendido.",
+      "work": "Apresentar base, mínimos10/50, blocos graduados, módulos por perfil, unidade/sala/educadores/encontros e extras. Explicitar alunos licenciados, conteúdos SZ, tablet, suporte pelo professor e ausência de encontro semanal embutido. Exercitar ano com entrada tardia, recesso, troca de turma, aditivo, atraso, contestação, fim natural e saída antecipada. Plano familiar não elimina vaga escolar; módulo anual12meses=10×mensal graduado e não autorrenova. Cancelamento de adicional mensal não herda aviso30/60 da base. Nota CNPJ, crédito e ajuste conciliam cada fonte.",
+      "cases": [
+        "Escola de40 alunos Flex não é forçada à reserva mínima50",
+        "Reserva50/100/250 usa totais aceitos",
+        "Fim anual não cobra13º mês",
+        "Família com plano próprio mantém vaga escolar",
+        "Cotação de oficina discrimina licenças compatíveis",
+        "Página e simulador usam configuração única"
+      ],
+      "probe": "quoteSchoolFlexForty(): Promise<{seatCount:number; baseCents:number; forcedAnnualReservation:boolean}>",
+      "assertion": "const r = await sut.quoteSchoolFlexForty(); expect(r.seatCount).toBe(40); expect(r.baseCents).toBe(199600); expect(r.forcedAnnualReservation).toBe(false);",
+      "data": "Sem nova engine B2B. Adicionar exemplos/fixtures escolares aos contratos comuns e evidência de fechamento anual/financiamento/fiscal."
+    },
+    {
+      "id": "P3-08",
+      "title": "Conteúdo por segmento e formação docente completa",
+      "owner": "Pedagogia + coordenação + produção",
+      "deps": ["P3-03", "P3-04", "P3-05", "P3-06"],
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R12",
+        "R15",
+        "R58",
+        "R65",
+        "R73",
+        "R81",
+        "R86",
+        "R87",
+        "R96"
+      ],
+      "deliveries": ["E05", "E16"],
+      "acceptance": ["T08", "T11", "T24", "T25", "T29", "T31", "T37"],
+      "files": [
+        "docs/conteudo/fase-3/matriz-editorial.json",
+        "docs/conteudo/fase-3/mapeamento-curricular.json",
+        "docs/conteudo/fase-3/planejamentos.json",
+        "packages/members/scripts/publish-course.ts",
+        "packages/community/src/app/instituicoes/[institutionId]/formacao/page.tsx"
+      ],
+      "interface": "Manifesto por segmento/ano/contrato referencia publicações completas; cada sessão fixa objetivo, tempo, pré-requisito, apoios, alternativa e fonte. Habilitação inclui ensaio aprovado, não somente vídeo assistido.",
+      "work": "Concluir cobertura dos segmentos3º–9º que serão ofertados, Jornada publicada e bibliotecas contratadas com variantes por repertório, aparelho e acessibilidade. Revisar doze briefs e ampliar conteúdo quando necessário para cumprir o calendário; doze não são quantidade anual suficiente por definição. Planejar32sessões quando esse calendário for vendido, combinando Jornada/revisão/apresentação sem pressupor biblioteca na base. Produzir guias de professor, troca de aluno, solução, ensaio, formação4h e comunicação familiar. Professores selecionam/adaptam condução, não autoram curso. Publicar antes da venda escolar correspondente; fase4 só expande além disso.",
+      "cases": [
+        "Cada sessão anual vendida tem fonte/roteiro aprovado",
+        "Segmento anunciado possui cobertura",
+        "Professor executa aula no tablet real",
+        "Falta de módulo biblioteca tem plano alternativo da Jornada",
+        "Curso de formação produz evidência de ensaio e habilitação",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "auditSoldSchoolYear(): Promise<{uncoveredSoldSessions:number; unpublishedSources:number; trainedTeachers:boolean}>",
+      "assertion": "const r = await sut.auditSoldSchoolYear(); expect(r.uncoveredSoldSessions).toBe(0); expect(r.unpublishedSources).toBe(0); expect(r.trainedTeachers).toBe(true);",
+      "data": "Versionar matriz/currículo/publicações e habilitações. Não publicar pacote fictício de exemplos como acervo pronto; novos materiais entram pela mesma revisão editorial."
+    },
+    {
+      "id": "P3-09",
+      "title": "Homologar e implantar escolas sem regressão dos outros públicos",
+      "owner": "QA + direção + escola + engenharia + operação",
+      "deps": ["P3-07", "P3-08", "P3-05", "P3-06"],
+      "requirements": [
+        "R19",
+        "R24",
+        "R25",
+        "R26",
+        "R54",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R78",
+        "R79",
+        "R91",
+        "R93",
+        "R96"
+      ],
+      "deliveries": ["E15", "E16", "E21"],
+      "acceptance": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37"
+      ],
+      "files": [
+        "docs/implantacao/fase-3/aceite.md",
+        "docs/implantacao/fase-3/publicacao.json",
+        "docs/implantacao/fase-3/runbook.md",
+        ".github/workflows/deploy-production.yml"
+      ],
+      "interface": "Gate F3 exige G0–G7 por público e modalidade; mantém regressão F1/F2. Escola usa portal community institucional e aluno/responsável usa Kids.",
+      "work": "Executar contratação→secretaria→importação→capacidade→professor→aula40tablets→ajuda→família claim→relatório→nota→substituição→transferência/encerramento→exportação. Repetir com criança em clínica+escola e compra doméstica, preferências distintas e escola principal pendente. Implantar modelos/leitores/serviços/portal/Kids, conteúdo e credenciais em ondas canônicas. Fazer smoke publicado, restauração e suspensão segura de novas vendas sem perder aula/projeto. Aceite escolar inclui coordenação, professor, secretaria, financeiro, responsáveis e operação; não é piloto ou checklist de tela apenas.",
+      "cases": [
+        "Turma completa funciona no ambiente publicado",
+        "Perfis e projetos preservados nos três contextos",
+        "Instituição parceira e família direta não regridem",
+        "Oferta/capacidade/custo batem com contrato",
+        "Coordenador resolve rotina sem insert manual",
+        "Exportação/saída/revogação comprovadas",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "exerciseSchoolAndClinicSameProfile(): Promise<{profileCount:number; schoolPrivate:boolean; clinicPrivate:boolean; familyWorks:boolean; classroom40:boolean}>",
+      "assertion": "const r = await sut.exerciseSchoolAndClinicSameProfile(); expect(r.profileCount).toBe(1); expect(r.schoolPrivate).toBe(true); expect(r.clinicPrivate).toBe(true); expect(r.familyWorks).toBe(true); expect(r.classroom40).toBe(true);",
+      "data": "Aceites com SHA, publicações, migrações, hardware/rede, custo e responsáveis. Reversão não remove registros/pagamentos; preservar janela de leitor compatível para dados produtivos."
+    },
+    {
+      "id": "P4-01",
+      "title": "Consolidar adoção, formação e operação dos três públicos",
+      "owner": "Operação + sucesso do cliente + direção",
+      "deps": ["P3-09"],
+      "requirements": ["R24", "R50", "R51", "R57", "R58", "R60", "R64", "R79", "R96"],
+      "deliveries": ["E14", "E15", "E16"],
+      "acceptance": ["T12", "T20", "T21", "T27", "T36", "T37"],
+      "files": [
+        "docs/implantacao/fase-4/plano-de-adocao.md",
+        "docs/implantacao/fase-4/matriz-operacional.md",
+        "packages/community/src/app/instituicoes/[institutionId]/formacao/page.tsx",
+        "packages/community-kids/src/app/pais/ajuda/page.tsx"
+      ],
+      "interface": "Operação mede ativação por público, treinamento por papel e fila por owner/origem. Cada conta tem responsável operacional; contratos não são alterados por indicador de adoção.",
+      "work": "Expandir implantação para novas organizações/famílias com checklist de admissão, perfil, direitos, calendário, equipamento e formação já prontos. Consolidar guias de rotina para famílias, gestores, professores, profissionais e moderadores, considerando o responsável também professor em outra organização. Reforçar treinamento e gestão de substituições, canais e triagem; atendimento SZ continua restrito ao modelo de vínculo e canais protegidos. Conteúdo/primeiro deploy e capacidade prometidos já foram entregues em F1–F3. Pendência indispensável de fase anterior volta ao gate correspondente e impede sua escala; não vira justificativa para serviço vendido incompleto.",
+      "cases": [
+        "Nova organização conclui onboarding sem insert manual",
+        "Profissional sabe distinguir suporte local/escalonamento",
+        "Responsável encontra ajuda e cancelamento",
+        "Mudança de equipe tem handoff e revogação",
+        "Implantação identifica responsável e evidência por capacidade",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "onboardNextOrganization(): Promise<{manualDatabaseWrites:number; trainingCompleted:boolean; supportOwnerAssigned:boolean}>",
+      "assertion": "const r = await sut.onboardNextOrganization(); expect(r.manualDatabaseWrites).toBe(0); expect(r.trainingCompleted).toBe(true); expect(r.supportOwnerAssigned).toBe(true);",
+      "data": "Registros operacionais mínimos, métricas agregadas e habilitação versionada. Não exportar conversas infantis para planilha comercial de adoção."
+    },
+    {
+      "id": "P4-02",
+      "title": "Expandir Jornada e acervos com o mesmo padrão editorial",
+      "owner": "Pedagogia + autoria + revisão + produção",
+      "deps": ["P4-01", "P1-10", "P3-08"],
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R10",
+        "R12",
+        "R58",
+        "R65",
+        "R73",
+        "R81",
+        "R86",
+        "R87",
+        "R96"
+      ],
+      "deliveries": ["E05", "E06", "E16"],
+      "acceptance": ["T08", "T09", "T10", "T11", "T24", "T25", "T29", "T31", "T32", "T37"],
+      "files": [
+        "docs/conteudo/fase-4/plano-editorial.json",
+        "packages/admin/src/app/activity-libraries/page.tsx",
+        "packages/members/src/application/course-publication/activity-publication.service.ts",
+        "packages/members/scripts/publish-course.ts"
+      ],
+      "interface": "Novas publicações entram no catálogo abrangido de licenças vigentes; tentativa iniciada continua fixada. Nova etapa/segmento precisa de política e cobertura editorial próprias.",
+      "work": "Planejar novas atividades e cursos por demanda documentada, repertório, segmento, objetivo, aparelho e custo de produção/manutenção. Usar construir/completar/adaptar com autoria relevante e jogar de verdade; não transformar biblioteca em coleção fixa por semestre. Cada lançamento passa ficha, solução, ativos, guia doméstico/profissional conforme audiência, variante acessível, revisão e ensaio. Publicar adições ao catálogo contratado durante vigência sem nova venda obrigatória. Retirada insegura bloqueia novos inícios e oferece sucessora/continuidade segura sem reescrever histórico. Novos segmentos não são vendidos antes de qualificação; não prometer frequência sem capacidade comprovada.",
+      "cases": [
+        "Licença vigente recebe nova atividade elegível",
+        "Tentativa antiga mantém revisão",
+        "Retirada preserva histórico/exportação",
+        "Nova faixa/segmento não aparece antes de cobertura",
+        "Atividade sem guia/salvamento/partida não publica",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "publishAdditionDuringLicense(): Promise<{newActivityAvailable:boolean; oldAttemptRevisionChanged:boolean; extraChargeRequired:boolean}>",
+      "assertion": "const r = await sut.publishAdditionDuringLicense(); expect(r.newActivityAvailable).toBe(true); expect(r.oldAttemptRevisionChanged).toBe(false); expect(r.extraChargeRequired).toBe(false);",
+      "data": "Usar catálogo e revisões existentes, sem segunda biblioteca de expansão. Manifesto editorial relaciona custo, qualidade, audiência e publicações."
+    },
+    {
+      "id": "P4-03",
+      "title": "Custos medidos, preços e reconciliação contínua",
+      "owner": "Financeiro + produto + operação + engenharia",
+      "deps": ["P4-01", "P2-06", "P3-07"],
+      "requirements": [
+        "R40",
+        "R42",
+        "R46",
+        "R47",
+        "R57",
+        "R74",
+        "R75",
+        "R76",
+        "R82",
+        "R88",
+        "R89",
+        "R90",
+        "R92"
+      ],
+      "deliveries": ["E10", "E11", "E15", "E18", "E20"],
+      "acceptance": ["T15", "T16", "T17", "T20", "T26", "T28", "T32", "T33", "T34"],
+      "files": [
+        "packages/catalog/src/domain/pricing/pricing-table.ts",
+        "packages/payments/src/domain/ledger/funding-ledger.ts",
+        "packages/fiscal/src/application/reconcile-funding/reconcile-funding.service.ts",
+        "docs/implantacao/fase-4/custos-conciliacao.md"
+      ],
+      "interface": "Comparar provedor financeiro × ledger × direitos/capacidades × fiscal pela mesma origem/componente. PricingQuoteSnapshot aceito permanece imutável; mudança de tabela só afeta novas aceitações.",
+      "work": "Substituir hipóteses por custo observado de SFU/TURN, executor, armazenamento, suporte, conteúdo, tributos/taxas e docentes. Mensurar contribuição por família/perfil/unidade/formato sem usar média que esconda classroom40 ou quatro educadores. Alertar pagamento sem direito, direito sem fonte elegível, fiscal pendente, saldo excedido e refund desconhecido. Simular blocos progressivos e limites antes de publicar revisão; renovar condições com comunicação e aceite aplicáveis, sem reprecificar compras antigas. Conciliação inclui 100%crédito, Pix tardio, bolsa sem receita e estorno parcial. Esta revisão contínua não adia o controle econômico mínimo dos lançamentos anteriores.",
+      "cases": [
+        "Todos os quatro livros conciliam por origem",
+        "Mudança de tabela não altera contrato ativo",
+        "Volume conta família uma vez",
+        "Quota não duplica consumo na reconciliação",
+        "Custo classroom inclui atéquatro educadores",
+        "Saldo/estorno incerto não desaparece no fechamento"
+      ],
+      "probe": "reconcileFourLedgers(): Promise<{unexplainedMoneyCents:number; unexplainedGrants:number; duplicateFiscalObligations:number}>",
+      "assertion": "const r = await sut.reconcileFourLedgers(); expect(r.unexplainedMoneyCents).toBe(0); expect(r.unexplainedGrants).toBe(0); expect(r.duplicateFiscalObligations).toBe(0);",
+      "data": "Projeções reconciliáveis e relatórios agregados; nenhuma correção direta de saldo. Ajuste exige operação/razão/auditoria e, quando cabível, reconciliação fiscal."
+    },
+    {
+      "id": "P4-04",
+      "title": "Capacidade, resiliência, privacidade e recuperação em escala",
+      "owner": "Plataforma + segurança + QA + operação",
+      "deps": ["P4-01", "P3-06", "P1-20"],
+      "requirements": [
+        "R25",
+        "R26",
+        "R35",
+        "R48",
+        "R49",
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R60",
+        "R84",
+        "R91",
+        "R95",
+        "R96"
+      ],
+      "deliveries": ["E13", "E14", "E15", "E21"],
+      "acceptance": [
+        "T05",
+        "T06",
+        "T10",
+        "T18",
+        "T19",
+        "T20",
+        "T25",
+        "T27",
+        "T30",
+        "T35",
+        "T36",
+        "T37"
+      ],
+      "files": [
+        "docs/implantacao/fase-4/slo-capacidade.md",
+        "docs/implantacao/fase-4/restauracao.md",
+        "packages/members/tests/db/classroom-40-performance.test.ts",
+        "packages/institutions/tests/db/tenant-isolation.test.ts",
+        ".github/workflows/ci.yml"
+      ],
+      "interface": "SLO/orçamento definidos e assinados antes de ampliar volume; turma40 mantém limite contratado e isolamento. Expansão de unidades não multiplica permissões por ausência de filtro.",
+      "work": "Ampliar número simultâneo de turmas/unidades e importações mantendo limites por sala, educador, participante, quota e período. Medir p95/erro, filas, fanout, cache e custo por perfil realista. Exercitar indisponibilidade de Auth/Payments/Members/Institutions/object storage/executor/SFU e recuperação de worker. Restaurar backup com tombstones, retenção legal por categoria e proteção de dados infantis/consentimentos. Testar expiração de turno e credencial em conexão aberta e mudança de rede/tablet suspenso. Usar perfil medido antes de otimizar; não reescrever plataforma ou introduzir infraestrutura sem evidência de gargalo.",
+      "cases": [
+        "Perda de um serviço falha fechada sem perder salvamento válido",
+        "Backup não ressuscita exclusão",
+        "Expansão simultânea preserva RLS",
+        "Mídia revogada não fica ativa",
+        "Carga adicional não excede limite aceito de sala",
+        "Relatório informa hardware/rede e percentis",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "recoverWithRevocationsAndTombstones(): Promise<{revokedAccessRestored:boolean; deletedDataRestored:boolean; committedProjectsLost:number}>",
+      "assertion": "const r = await sut.recoverWithRevocationsAndTombstones(); expect(r.revokedAccessRestored).toBe(false); expect(r.deletedDataRestored).toBe(false); expect(r.committedProjectsLost).toBe(0);",
+      "data": "Ensaios em ambiente isolado com migrações reais e armazenamento privado. Não usar endpoints reais de cobrança/criança como gerador de carga."
+    },
+    {
+      "id": "P4-05",
+      "title": "Ano seguinte, renovações e saída sem dependência",
+      "owner": "Institutions + Payments + Auth + operação",
+      "deps": ["P4-01", "P4-03", "P3-09"],
+      "requirements": [
+        "R19",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R30",
+        "R35",
+        "R38",
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R54",
+        "R58",
+        "R78",
+        "R79",
+        "R88"
+      ],
+      "deliveries": ["E04", "E07", "E08", "E09", "E11", "E15", "E16"],
+      "acceptance": ["T02", "T04", "T06", "T07", "T14", "T15", "T17", "T19", "T27", "T33"],
+      "files": [
+        "packages/institutions/src/application/schools/school-year-rollover.service.ts",
+        "packages/institutions/src/application/contracts/contract.service.ts",
+        "packages/payments/src/domain/family-agreement/family-agreement.ts",
+        "docs/implantacao/fase-4/ciclo-anual.md"
+      ],
+      "interface": "Nova turma/ano não altera profileId ou executionId histórico; renovação de contrato é nova aceitação versionada. Fechamento do período não estende permissão profissional.",
+      "work": "Automatizar passagem de ano/turma, arquivamento de atribuições, convites/substituições e renovação com proposta60dias antes do aniversário. Ensaiar próximo período com alunos que entram/saem e principal que perde validade; ajuda pendente continua privada. Antecipados e módulos anuais não autorrenovam, lembretes explicam datas. Transferência/saída preserva fontes independentes, continuidade30/90 e exportações por categoria, sem oferecer nova mediação profissional por simples grace. Duplicidade assistida não soma XP/certificados. Condições de saída já funcionavam antes; aqui se cobre repetição operacional em escala.",
+      "cases": [
+        "Ano novo preserva perfil e histórico",
+        "Reserva não renova sem aceite",
+        "Antecipado termina sem cobrança automática",
+        "Professor anterior perde leitura",
+        "Principal encerrada gera pendência privada",
+        "Término natural reconcilia valor anual sem13ªmensalidade"
+      ],
+      "probe": "rollSchoolYearWithoutRenewalAcceptance(): Promise<{profilePreserved:boolean; autoRenewed:boolean; formerTeacherCanRead:boolean}>",
+      "assertion": "const r = await sut.rollSchoolYearWithoutRenewalAcceptance(); expect(r.profilePreserved).toBe(true); expect(r.autoRenewed).toBe(false); expect(r.formerTeacherCanRead).toBe(false);",
+      "data": "Novos registros de ano/contrato apontam identidade estável; históricos são append-only e acesso passa por autorização atual. Retenção financeira não mantém leitura pedagógica."
+    },
+    {
+      "id": "P4-06",
+      "title": "Retirar transições esgotadas e consolidar arquitetura",
+      "owner": "Liderança técnica + donos dos domínios",
+      "deps": ["P4-04", "P4-05"],
+      "requirements": [
+        "R01",
+        "R19",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R59",
+        "R60",
+        "R65",
+        "R77",
+        "R93",
+        "R96"
+      ],
+      "deliveries": ["E00", "E01", "E02", "E08", "E15", "E16"],
+      "acceptance": ["T01", "T04", "T10", "T13", "T19", "T20", "T27", "T31", "T34", "T37"],
+      "files": [
+        "docs/implantacao/fase-4/retirada-legado.md",
+        "packages/funnel/src/server/purchased-offer-snapshot.ts",
+        "packages/members/src/application/access-rights/access-decision.service.ts",
+        "packages/community/src/app/layout.tsx",
+        ".railway/variables.ts"
+      ],
+      "interface": "Adaptadores de contratos familiares antigos só saem quando tráfego/dados/direitos e replays estiverem cobertos. Modelos sem uso de live/jogo/Python já foram substituídos nas fases correspondentes, não devem esperar esta tarefa.",
+      "work": "Revisar flags com dono/validade, adaptadores, rotas, jobs, variáveis, imagens e documentos de transição. Remover recurso morto somente após evidência de ausência de dependência e teste dos fluxos restantes. Não apagar parser necessário a auditoria/replay de compra V1 ainda legítima; pode migrar a biblioteca arquivística sem runtime duplicado. Confirmar retirada do aluno adulto, preservando recibos e área dos responsáveis Kids, cursos/ajuda para responsáveis e portal institucional. Consolidar autoridade única de agenda, bolsa, finanças, identidade e conteúdo. Evitar dois writers simultâneos de grant e nenhum bypass manual sobrevivente.",
+      "cases": [
+        "Tráfego legado zero medido e fontes antigas mapeadas",
+        "Replay financeiro ainda auditável",
+        "Kids /pais permanece íntegro",
+        "Portal escola/parceira preserva permissões",
+        "Flags expiradas não permanecem sem dono",
+        "Não há segunda agenda/ORM/motor pedagógico",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "auditLegacyRemoval(): Promise<{parentAreaBroken:boolean; activeDuplicateGrantWriters:number; unownedExpiredFlags:number}>",
+      "assertion": "const r = await sut.auditLegacyRemoval(); expect(r.parentAreaBroken).toBe(false); expect(r.activeDuplicateGrantWriters).toBe(0); expect(r.unownedExpiredFlags).toBe(0);",
+      "data": "Migrações de restrição/remoção só depois de leitores compatíveis e backfill provado; destruição de dados pessoais segue política própria, não limpeza de código."
+    },
+    {
+      "id": "P4-07",
+      "title": "Aceite final, documentação reproduzível e passagem para operação",
+      "owner": "Direção + produto + engenharia + financeiro + pedagogia + operação",
+      "deps": ["P4-02", "P4-03", "P4-04", "P4-05", "P4-06"],
+      "requirements": [
+        "R04",
+        "R46",
+        "R54",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R74",
+        "R76",
+        "R91",
+        "R92",
+        "R93",
+        "R96"
+      ],
+      "deliveries": ["E15", "E16", "E20", "E21"],
+      "acceptance": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37"
+      ],
+      "files": [
+        "docs/implantacao/fase-4/aceite-final.md",
+        "docs/implantacao/fase-4/registro-de-entrega.json",
+        "docs/familias-e-escolas/planos-implementacao/verificar.py",
+        "docs/familias-e-escolas/revisao-integrada/verificar.py"
+      ],
+      "interface": "Matriz R01–R96 liga requisito→tarefa→PR→teste→migração→conteúdo→ambiente→responsável. Evidência documental não é teste de aplicação; teste skip não é integração aprovada.",
+      "work": "Reconciliar proposta comercial, técnica e produto implantado; conferir todas as entregasE00–E21 e gruposT01–T37, inclusive regressões entre fases. Aceitar cobertura curricular, formação, capacidade/mídia/tablet, suporte, canais protegidos, cobrança/fiscal/saída e direitos históricos. Produzir documentos/HTML/PDF/pacotes com hashes e registro único; publicar guias operacionais internos/públicos adequados a cada papel. Registrar custos e SLAs efetivamente aprovados, donos de manutenção e calendário de exercícios/atualização de conteúdo. Encerrar trabalho de projeto somente com requisitos completos, sem confundir a fase com primeira liberação de públicos já entregues.",
+      "cases": [
+        "Todos os requisitos têm evidência de execução e dono",
+        "Documentos e pacote têm mesma revisão/hash",
+        "Nenhum P0/P1 de segurança/dinheiro/isolamento aberto",
+        "Operação executa runbooks sem autor do projeto",
+        "Preços públicos e contratos aceitos coincidem",
+        "Capacidade40 tem qualificação física real",
+        "V01–V12 aprovados para os espaços e aparelhos afetados, com comparação visual e revisão humana"
+      ],
+      "probe": "auditFinalEvidence(): Promise<{requirementsWithEvidence:number; acceptanceGroupsCovered:number; criticalOpenIssues:number; packageHashesMatch:boolean}>",
+      "assertion": "const r = await sut.auditFinalEvidence(); expect(r.requirementsWithEvidence).toBe(96); expect(r.acceptanceGroupsCovered).toBe(37); expect(r.criticalOpenIssues).toBe(0); expect(r.packageHashesMatch).toBe(true);",
+      "data": "Registro final versionado; evidências de produção restritas e anonimizadas quando anexadas a material compartilhável. Não declarar concluído apenas por documentação ou build verde."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R01",
+      "description": "Jornada é base; biblioteca não substitui postos ou seus requisitos",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E06",
+      "acceptance": "T11"
+    },
+    {
+      "id": "R02",
+      "description": "Bibliotecas Escolar e Autonomia têm autoria, revisão e catálogo próprios",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E05",
+      "acceptance": "T08"
+    },
+    {
+      "id": "R03",
+      "description": "Construir, completar e adaptar são formatos válidos e explícitos",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E05",
+      "acceptance": "T08/T11"
+    },
+    {
+      "id": "R04",
+      "description": "Ficha completa, baseline, referência, guias, tempo e alternativas antes da publicação",
+      "owner": "Members/Pedagogia",
+      "chapter": "03",
+      "deliveries": "E05/E16",
+      "acceptance": "T08"
+    },
+    {
+      "id": "R05",
+      "description": "Revisão e ativos de tentativa são imutáveis e recuperáveis",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E05/E06",
+      "acceptance": "T08/T10"
+    },
+    {
+      "id": "R06",
+      "description": "Atividade recebe pré-requisito mínimo e ferramentas locais, sem desbloqueio global",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E01/E06",
+      "acceptance": "T01/T10"
+    },
+    {
+      "id": "R07",
+      "description": "Projeto de cada tentativa é privado e separado do template",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E06",
+      "acceptance": "T09/T10"
+    },
+    {
+      "id": "R08",
+      "description": "Mesmo conteúdo em escola, instituição e família gera contextos separados",
+      "owner": "Members/Institutions",
+      "chapter": "02/03",
+      "deliveries": "E06/E07",
+      "acceptance": "T09/T12"
+    },
+    {
+      "id": "R09",
+      "description": "Retomar, pausar, recomeçar e trocar variante preservam histórico",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E06",
+      "acceptance": "T09/T10"
+    },
+    {
+      "id": "R10",
+      "description": "Autoria considera contribuição relevante, não percentual de código ou cliques",
+      "owner": "Members/Pedagogia",
+      "chapter": "03",
+      "deliveries": "E05/E06",
+      "acceptance": "T08/T11"
+    },
+    {
+      "id": "R11",
+      "description": "Testar, jogar e fechar possuem evidência de fonte identificada",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E06",
+      "acceptance": "T11"
+    },
+    {
+      "id": "R12",
+      "description": "Prática não infere aquisição de habilidade humana, diagnóstico ou score clínico",
+      "owner": "Members/Institutions",
+      "chapter": "03",
+      "deliveries": "E06/E07",
+      "acceptance": "T11/T12"
+    },
+    {
+      "id": "R13",
+      "description": "Biblioteca não concede XP, moedas, ranking, posto ou promoção",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E06",
+      "acceptance": "T11"
+    },
+    {
+      "id": "R14",
+      "description": "Mapa histórico usa marcação fixada e recorte autorizado",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E06/E07",
+      "acceptance": "T11/T12"
+    },
+    {
+      "id": "R15",
+      "description": "Professor atribui curso/atividade a turma ou aluno com prazo e apoios",
+      "owner": "Institutions",
+      "chapter": "02/05",
+      "deliveries": "E07",
+      "acceptance": "T07/T09"
+    },
+    {
+      "id": "R16",
+      "description": "Profissional combina Jornada/atividades/partidas em plano e revisa participação",
+      "owner": "Institutions",
+      "chapter": "02/05",
+      "deliveries": "E07",
+      "acceptance": "T09/T12"
+    },
+    {
+      "id": "R17",
+      "description": "Conteúdo concluído antes pode ter aproveitamento sem duplicar conclusão",
+      "owner": "Members/Institutions",
+      "chapter": "03",
+      "deliveries": "E07",
+      "acceptance": "T07/T11"
+    },
+    {
+      "id": "R18",
+      "description": "Dupla/grupo identifica participantes e contribuição sem fingir autoria integral",
+      "owner": "Members",
+      "chapter": "03",
+      "deliveries": "E06/E07",
+      "acceptance": "T09/T12"
+    },
+    {
+      "id": "R19",
+      "description": "Criança mantém identidade e projeto entre entradas, saídas e planos",
+      "owner": "Auth/Members",
+      "chapter": "02",
+      "deliveries": "E02/E04",
+      "acceptance": "T03/T04"
+    },
+    {
+      "id": "R20",
+      "description": "Segundo responsável tem login, permissões e revogação próprios",
+      "owner": "Auth",
+      "chapter": "02",
+      "deliveries": "E02",
+      "acceptance": "T03"
+    },
+    {
+      "id": "R21",
+      "description": "Escola funciona antes do acesso doméstico com perfil provisório restrito",
+      "owner": "Auth/Institutions",
+      "chapter": "02",
+      "deliveries": "E02/E04/E13",
+      "acceptance": "T04/T18"
+    },
+    {
+      "id": "R22",
+      "description": "Importação e bilhete são idempotentes, expiráveis e não revelam criança indevida",
+      "owner": "Institutions/Auth",
+      "chapter": "02",
+      "deliveries": "E04",
+      "acceptance": "T04/T07"
+    },
+    {
+      "id": "R23",
+      "description": "Perfil duplicado exige conciliação assistida; não soma pontos ou certificados",
+      "owner": "Auth/Members",
+      "chapter": "02",
+      "deliveries": "E02/E04",
+      "acceptance": "T04/T11"
+    },
+    {
+      "id": "R24",
+      "description": "Equipe, turmas, substituição e múltiplas instituições têm escopos explícitos",
+      "owner": "Institutions",
+      "chapter": "02",
+      "deliveries": "E03/E07",
+      "acceptance": "T05/T06"
+    },
+    {
+      "id": "R25",
+      "description": "Revogação profissional bloqueia leitura imediatamente, mesmo com JWT válido",
+      "owner": "Auth/Institutions",
+      "chapter": "02",
+      "deliveries": "E03/E04",
+      "acceptance": "T06/T12"
+    },
+    {
+      "id": "R26",
+      "description": "RLS isola tenant e aplicação isola turma/profissional/finalidade",
+      "owner": "Institutions",
+      "chapter": "02",
+      "deliveries": "E03",
+      "acceptance": "T05/T06"
+    },
+    {
+      "id": "R27",
+      "description": "Pagamento/código não substitui aprovação de matrícula nem consentimento",
+      "owner": "Institutions",
+      "chapter": "02/04",
+      "deliveries": "E04",
+      "acceptance": "T07/T13"
+    },
+    {
+      "id": "R28",
+      "description": "Dois perfis escolhidos; irmãos não herdam biblioteca institucional",
+      "owner": "Members",
+      "chapter": "02/04",
+      "deliveries": "E01/E08",
+      "acceptance": "T02"
+    },
+    {
+      "id": "R29",
+      "description": "Direta R$97 inclui Arquipélago; parceria mantém Jornada/criação livre, com jogo avulso; espaços e suporte seguem vínculos, sem encontro obrigatório",
+      "owner": "Members/Catalog",
+      "chapter": "02/04",
+      "deliveries": "E01/E09",
+      "acceptance": "T01/T14"
+    },
+    {
+      "id": "R30",
+      "description": "Último vínculo encerra elegibilidade futura do desconto sem subir cobrança para R$97 automaticamente",
+      "owner": "Payments/Funnel",
+      "chapter": "04",
+      "deliveries": "E09",
+      "acceptance": "T14/T15"
+    },
+    {
+      "id": "R31",
+      "description": "Extra familiar é componente alinhado e não amplia licença de biblioteca",
+      "owner": "Payments/Members",
+      "chapter": "02/04",
+      "deliveries": "E08/E09",
+      "acceptance": "T02/T14"
+    },
+    {
+      "id": "R32",
+      "description": "Biblioteca familiar independente: catálogo completo contratado e adições, dois perfis, mensal ou antecipado sem autorrenovação",
+      "owner": "Catalog/Members",
+      "chapter": "03/04/09",
+      "deliveries": "E08/E20",
+      "acceptance": "T02/T13/T29"
+    },
+    {
+      "id": "R33",
+      "description": "Vínculo inclui pacote contratado somente para crianças vinculadas",
+      "owner": "Institutions/Members",
+      "chapter": "02/04",
+      "deliveries": "E04/E08",
+      "acceptance": "T01/T02"
+    },
+    {
+      "id": "R34",
+      "description": "Compra de continuidade independente é explícita, evitando cobrança duplicada de inclusão",
+      "owner": "Funnel",
+      "chapter": "04",
+      "deliveries": "E08",
+      "acceptance": "T13"
+    },
+    {
+      "id": "R35",
+      "description": "Saída impede novos inícios, permite concluir por 30 dias e exportar por 90",
+      "owner": "Members",
+      "chapter": "02/03",
+      "deliveries": "E01/E08",
+      "acceptance": "T02/T19"
+    },
+    {
+      "id": "R36",
+      "description": "Snapshot congela entrega, preço, prazo, garantia, perfis e termos",
+      "owner": "Funnel/Catalog",
+      "chapter": "04",
+      "deliveries": "E08",
+      "acceptance": "T13/T16"
+    },
+    {
+      "id": "R37",
+      "description": "Upgrade para completo pode incluir jogo imediatamente com diferença proporcional; downgrade futuro e aniversário preservado",
+      "owner": "Payments/Funnel",
+      "chapter": "04",
+      "deliveries": "E09",
+      "acceptance": "T14/T15"
+    },
+    {
+      "id": "R38",
+      "description": "Antecipado é pagamento único, cancelamento usa saldo sobre valor pago e lembretes",
+      "owner": "Payments/Funnel",
+      "chapter": "04",
+      "deliveries": "E09/E10",
+      "acceptance": "T14/T15"
+    },
+    {
+      "id": "R39",
+      "description": "Carência de sete dias/retries não retira fontes independentes",
+      "owner": "Payments/Members",
+      "chapter": "04",
+      "deliveries": "E09",
+      "acceptance": "T02/T15"
+    },
+    {
+      "id": "R40",
+      "description": "Refund parcial tem reserva, confirmação, saldo e tratamento de resultado desconhecido",
+      "owner": "Payments",
+      "chapter": "04",
+      "deliveries": "E10",
+      "acceptance": "T15"
+    },
+    {
+      "id": "R41",
+      "description": "Flex mínimo dez para escola/parceira e reserva anual mínimo 50 com blocos são contratos versionados",
+      "owner": "Institutions",
+      "chapter": "04/09",
+      "deliveries": "E11/E20",
+      "acceptance": "T17/T26"
+    },
+    {
+      "id": "R42",
+      "description": "Corte dia 1, demonstrativo dia 3 e Pix dia 10 têm fechamento único auditável",
+      "owner": "Institutions/Payments",
+      "chapter": "04",
+      "deliveries": "E11",
+      "acceptance": "T17"
+    },
+    {
+      "id": "R43",
+      "description": "Plano familiar não elimina vaga da grade; parceira ajusta próximo corte mantendo piso",
+      "owner": "Institutions",
+      "chapter": "04",
+      "deliveries": "E11",
+      "acceptance": "T17"
+    },
+    {
+      "id": "R44",
+      "description": "Expansão, saída, aviso e renovação explícita respeitam o contrato aceito",
+      "owner": "Institutions",
+      "chapter": "04",
+      "deliveries": "E11",
+      "acceptance": "T17"
+    },
+    {
+      "id": "R45",
+      "description": "Bolsa tem orçamento/aprovação/período e não depende de vendas; SZ independente em F1 e patrocínio institucional em F2",
+      "owner": "Members/Institutions",
+      "chapter": "04",
+      "deliveries": "E12",
+      "acceptance": "T02/T17"
+    },
+    {
+      "id": "R46",
+      "description": "Nota CPF/CNPJ automatizada é homologada, com contingência sem duplicação",
+      "owner": "Fiscal/Institutions",
+      "chapter": "04",
+      "deliveries": "E11/E15",
+      "acceptance": "T16/T17"
+    },
+    {
+      "id": "R47",
+      "description": "Fiscal usa snapshot e estorno parcial não cancela nota integral automaticamente",
+      "owner": "Fiscal",
+      "chapter": "04",
+      "deliveries": "E10/E15",
+      "acceptance": "T16"
+    },
+    {
+      "id": "R48",
+      "description": "Dispositivo/crachá são institucionais, limitados e revogáveis",
+      "owner": "Auth",
+      "chapter": "02/05",
+      "deliveries": "E13",
+      "acceptance": "T18"
+    },
+    {
+      "id": "R49",
+      "description": "Troca de aluno limpa sessão/cache e protege upload pendente",
+      "owner": "Auth/member-shell",
+      "chapter": "02/05",
+      "deliveries": "E13",
+      "acceptance": "T10/T18"
+    },
+    {
+      "id": "R50",
+      "description": "Recado e ajuda pedagógica profissional-criança são visíveis ao responsável; não existe conversa clínica privada com a criança",
+      "owner": "Institutions",
+      "chapter": "05",
+      "deliveries": "E14",
+      "acceptance": "T12"
+    },
+    {
+      "id": "R51",
+      "description": "Mural por contexto, consentimento, moderação e entrega privada alternativa",
+      "owner": "Hub",
+      "chapter": "05",
+      "deliveries": "E14",
+      "acceptance": "T12/T19"
+    },
+    {
+      "id": "R52",
+      "description": "IA por etapa, janela de aula e regra parental mais restritiva; atividade funciona sem IA",
+      "owner": "Members",
+      "chapter": "05",
+      "deliveries": "E14",
+      "acceptance": "T19"
+    },
+    {
+      "id": "R53",
+      "description": "Tempo por perfil distingue aula/criação/jogo e sempre permite salvar",
+      "owner": "Members/Auth",
+      "chapter": "05",
+      "deliveries": "E14",
+      "acceptance": "T19"
+    },
+    {
+      "id": "R54",
+      "description": "Dados/retencão/exportação são por categoria/contexto, sem prontuário na plataforma",
+      "owner": "Todos",
+      "chapter": "05",
+      "deliveries": "E15",
+      "acceptance": "T12/T19/T20"
+    },
+    {
+      "id": "R55",
+      "description": "APIs/BFF/Gateway validam ator, escopo, versão e idempotência em cada efeito",
+      "owner": "Gateway/Todos",
+      "chapter": "05",
+      "deliveries": "E00/E03/E06",
+      "acceptance": "T01/T05/T13"
+    },
+    {
+      "id": "R56",
+      "description": "Eventos/operations/outbox/inbox recuperam falhas sem duplicar efeito",
+      "owner": "Todos",
+      "chapter": "05",
+      "deliveries": "E00/E08/E10/E11",
+      "acceptance": "T13/T15/T20"
+    },
+    {
+      "id": "R57",
+      "description": "Operação tem auditoria, métricas, filas, runbooks e suporte definido",
+      "owner": "Todos/Operação",
+      "chapter": "05/06",
+      "deliveries": "E15/E16",
+      "acceptance": "T20"
+    },
+    {
+      "id": "R58",
+      "description": "Conteúdo anual por segmento e formação de quatro horas antecedem venda correspondente",
+      "owner": "Pedagogia/Operação",
+      "chapter": "06",
+      "deliveries": "E16",
+      "acceptance": "T08/T20"
+    },
+    {
+      "id": "R59",
+      "description": "Direitos históricos, IDs e projetos da main são preservados na migração",
+      "owner": "Todos",
+      "chapter": "06",
+      "deliveries": "E00/E01/E02/E08",
+      "acceptance": "T01/T04/T13"
+    },
+    {
+      "id": "R60",
+      "description": "Produto completo exige evidência integrada de segurança, dinheiro, conteúdo e operação",
+      "owner": "Direção/Engenharia",
+      "chapter": "06",
+      "deliveries": "E16",
+      "acceptance": "T01–T37"
+    },
+    {
+      "id": "R61",
+      "description": "Oficina institucional é pacote separado do plano familiar e bibliotecas",
+      "owner": "Institutions/Catalog",
+      "chapter": "08",
+      "deliveries": "E18",
+      "acceptance": "T22"
+    },
+    {
+      "id": "R62",
+      "description": "Presencial usa atividade/ferramenta e inicia sem vídeo, câmera ou microfone",
+      "owner": "Members/live",
+      "chapter": "08",
+      "deliveries": "E17",
+      "acceptance": "T21"
+    },
+    {
+      "id": "R63",
+      "description": "Online reutiliza transmissão e supervisão, com gravação explicitamente autorizada",
+      "owner": "Members/live",
+      "chapter": "08",
+      "deliveries": "E17",
+      "acceptance": "T21"
+    },
+    {
+      "id": "R64",
+      "description": "Professor/tutor/monitor recebe delegação operacional sem staff global",
+      "owner": "Auth/Institutions",
+      "chapter": "08",
+      "deliveries": "E17",
+      "acceptance": "T21"
+    },
+    {
+      "id": "R65",
+      "description": "Sistema Zero cria/publica conteúdo; instituição somente seleciona, agenda e conduz",
+      "owner": "Members/Institutions",
+      "chapter": "08",
+      "deliveries": "E17",
+      "acceptance": "T21/T22"
+    },
+    {
+      "id": "R66",
+      "description": "Oficina fixa publicação e projeto contextual sem colidir com outro espaço",
+      "owner": "Members/live",
+      "chapter": "08",
+      "deliveries": "E17",
+      "acceptance": "T09/T22"
+    },
+    {
+      "id": "R67",
+      "description": "Members/live controla agenda/quota/reservas/reposição; Institutions solicita segundo o contrato e Payments confirma somente os efeitos financeiros",
+      "owner": "Members/live",
+      "chapter": "05/08",
+      "deliveries": "E18",
+      "acceptance": "T22"
+    },
+    {
+      "id": "R68",
+      "description": "Revogação, encerramento, ajuda e exportação das oficinas são completos",
+      "owner": "Members/Institutions",
+      "chapter": "08",
+      "deliveries": "E17/E18",
+      "acceptance": "T21/T22"
+    },
+    {
+      "id": "R69",
+      "description": "Arquipélago está incluído no completo direto e disponível avulso fora dele, com fontes independentes",
+      "owner": "Catalog/Members/Jogo",
+      "chapter": "04",
+      "deliveries": "E19",
+      "acceptance": "T23"
+    },
+    {
+      "id": "R70",
+      "description": "Oficina oficial Sistema Zero é vendida avulsa à família, com vaga/perfil e lotação próprios",
+      "owner": "Catalog/Payments/Members",
+      "chapter": "08",
+      "deliveries": "E18",
+      "acceptance": "T13/T22"
+    },
+    {
+      "id": "R71",
+      "description": "Oficina seleciona curso/atividade existente; online substitui vídeo por transmissão e presencial usa layout adaptativo sem vídeo, adequado ao tablet",
+      "owner": "Members/live",
+      "chapter": "08",
+      "deliveries": "E17",
+      "acceptance": "T24"
+    },
+    {
+      "id": "R72",
+      "description": "Admin/painel institucional montam oferta sem criar curso novo, com prévia e equivalência de requisitos de mídia",
+      "owner": "Members/Institutions",
+      "chapter": "08",
+      "deliveries": "E17/E18",
+      "acceptance": "T24"
+    },
+    {
+      "id": "R73",
+      "description": "Presencial prioriza tablet, desktop secundário e celular terciário; gravado/online priorizam desktop e adaptam tablet",
+      "owner": "member-shell/Ferramentas",
+      "chapter": "05/08",
+      "deliveries": "E06/E13/E17",
+      "acceptance": "T25"
+    },
+    {
+      "id": "R74",
+      "description": "Preços têm unidade, mínimo, volume, prazo e adicionais explícitos por comprador",
+      "owner": "Catalog/Comércio",
+      "chapter": "09",
+      "deliveries": "E20",
+      "acceptance": "T26"
+    },
+    {
+      "id": "R75",
+      "description": "Contagem de famílias é única por programa; vagas/unidades usam blocos progressivos e aceite de alterações",
+      "owner": "Members/Institutions",
+      "chapter": "09",
+      "deliveries": "E20",
+      "acceptance": "T26"
+    },
+    {
+      "id": "R76",
+      "description": "Valores propostos têm hipóteses de custo, contribuição e versão única compartilhada pelas apresentações",
+      "owner": "Direção/Catalog",
+      "chapter": "09",
+      "deliveries": "E20",
+      "acceptance": "T26"
+    },
+    {
+      "id": "R77",
+      "description": "Família tem identidade durável independente de login, pagador ou instituição",
+      "owner": "Auth",
+      "chapter": "02/05",
+      "deliveries": "E01/E02",
+      "acceptance": "T01/T27"
+    },
+    {
+      "id": "R78",
+      "description": "Mesmo perfil admite escola e instituição simultâneas; principal somente para ajuda geral",
+      "owner": "Auth/Institutions",
+      "chapter": "02/05",
+      "deliveries": "E01/E03",
+      "acceptance": "T27"
+    },
+    {
+      "id": "R79",
+      "description": "Ajuda, recados, escalonamento e moderação seguem origem e espaço, com canais protegidos",
+      "owner": "Institutions/Hub",
+      "chapter": "02/05",
+      "deliveries": "E03/E14",
+      "acceptance": "T27"
+    },
+    {
+      "id": "R80",
+      "description": "Avatar/quarto são nativos; base institucional e módulos adicionais têm direitos separados",
+      "owner": "Members/Catalog",
+      "chapter": "02/04/09",
+      "deliveries": "E02/E08/E20",
+      "acceptance": "T29"
+    },
+    {
+      "id": "R81",
+      "description": "Biblioteca é catálogo completo e novas publicações na vigência, por audiência e licença",
+      "owner": "Members",
+      "chapter": "03/04/09",
+      "deliveries": "E04/E05/E08",
+      "acceptance": "T29"
+    },
+    {
+      "id": "R82",
+      "description": "Crédito/reembolso conservam saldo da captura original e respeitam financiador",
+      "owner": "Payments/Orders",
+      "chapter": "04",
+      "deliveries": "E09/E10",
+      "acceptance": "T28"
+    },
+    {
+      "id": "R83",
+      "description": "Oficina conserva matrícula/item, fontes e variantes individuais, mesmo com mediação adulta",
+      "owner": "Members/Studio",
+      "chapter": "03/08",
+      "deliveries": "E06/E07/E17",
+      "acceptance": "T30"
+    },
+    {
+      "id": "R84",
+      "description": "Confirmação de turma, gravação e revogação de conexão ativa têm estados e compensação",
+      "owner": "Members/Auth",
+      "chapter": "05/08",
+      "deliveries": "E17/E18",
+      "acceptance": "T30"
+    },
+    {
+      "id": "R85",
+      "description": "Curso comum tem execução/origem por atribuição e estudo próprio, sem duplicar progresso global",
+      "owner": "Members/Auth",
+      "chapter": "02/03/05",
+      "deliveries": "E06/E07",
+      "acceptance": "T31"
+    },
+    {
+      "id": "R86",
+      "description": "Ficha e instruções de cada etapa são documentos imutáveis completos antes de publicar",
+      "owner": "Members/Pedagogia",
+      "chapter": "03",
+      "deliveries": "E05",
+      "acceptance": "T08/T31"
+    },
+    {
+      "id": "R87",
+      "description": "Oficina mapeia cada encontro para item/aula/partes e entrega somente encontros licenciados",
+      "owner": "Members",
+      "chapter": "08",
+      "deliveries": "E17/E18",
+      "acceptance": "T32"
+    },
+    {
+      "id": "R88",
+      "description": "Snapshot e contrato de adicional têm prazo, aquisição e renovação por componente",
+      "owner": "Catalog/Payments",
+      "chapter": "04/09",
+      "deliveries": "E08/E09/E20",
+      "acceptance": "T33"
+    },
+    {
+      "id": "R89",
+      "description": "Financiamento por crédito e ajuste sem refund bancário acionam reconciliação fiscal",
+      "owner": "Payments/Fiscal",
+      "chapter": "04/05",
+      "deliveries": "E10/E15",
+      "acceptance": "T33"
+    },
+    {
+      "id": "R90",
+      "description": "Quota de oficina identifica componente, unidade, modalidade/formato e período",
+      "owner": "Members/Institutions",
+      "chapter": "08/09",
+      "deliveries": "E18/E21",
+      "acceptance": "T32"
+    },
+    {
+      "id": "R91",
+      "description": "Presencial e classroom online suportam 40 alunos; guided_group e oficiais têm limites próprios",
+      "owner": "Members/live/Ferramentas",
+      "chapter": "05/08/09",
+      "deliveries": "E21",
+      "acceptance": "T35"
+    },
+    {
+      "id": "R92",
+      "description": "Preços, mínimos, blocos e cenários econômicos derivam da mesma configuração e são verificados",
+      "owner": "Catalog/Operação",
+      "chapter": "09",
+      "deliveries": "E20",
+      "acceptance": "T26/T34"
+    },
+    {
+      "id": "R93",
+      "description": "Arquivos finais, PDF, manifestos e pacotes têm revisão e evidências consistentes",
+      "owner": "Direção/Engenharia",
+      "chapter": "06",
+      "deliveries": "E00/E16",
+      "acceptance": "T34"
+    },
+    {
+      "id": "R94",
+      "description": "Ajuda sem mediador, principal pendente e canais anteriores ao perfil têm destinos privados explícitos",
+      "owner": "Auth/Institutions",
+      "chapter": "02/05",
+      "deliveries": "E14",
+      "acceptance": "T27/T36"
+    },
+    {
+      "id": "R95",
+      "description": "Etapa etária e autoridade familiar verificáveis são proporcionais ao risco, com regularização",
+      "owner": "Auth/Segurança",
+      "chapter": "02/05",
+      "deliveries": "E02/E14",
+      "acceptance": "T36"
+    },
+    {
+      "id": "R96",
+      "description": "Kids, responsáveis e portal institucional mantêm suas identidades visuais, componentes e tokens próprios; UX, acessibilidade e acabamento aprovados por espaço antes de cada liberação",
+      "owner": "Design/Frontend/QA",
+      "chapter": "05/06",
+      "deliveries": "E06/E07/E16/E17",
+      "acceptance": "T25/T37"
+    }
+  ],
+  "phases": {
+    "1": {
+      "name": "Famílias independentes completas",
+      "file": "2026-11-29-fase-1-familias.md"
+    },
+    "2": {
+      "name": "Instituições parceiras completas",
+      "file": "2026-11-29-fase-2-instituicoes.md"
+    },
+    "3": {
+      "name": "Escolas completas",
+      "file": "2026-11-29-fase-3-escolas.md"
+    },
+    "4": {
+      "name": "Consolidação, adoção e expansão",
+      "file": "2026-11-29-fase-4-consolidacao.md"
+    }
+  }
+}

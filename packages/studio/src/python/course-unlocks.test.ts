@@ -1,12 +1,15 @@
 import { expect, test } from 'bun:test'
+import { hasStudioLanguageAchievement } from '../core/courseLanguageAccess'
 import {
   isPythonCourseBlock,
+  opensPythonCreation,
   PYTHON_COURSE_BLOCKS,
   pythonCourseBlockClosure,
   pythonCourseExtensionsForBlocks,
   pythonCourseUnlockIssue,
   removePythonCourseBlocks,
 } from './course-unlocks'
+import { PYTHON_MULTIPLAYER_CODECS } from './extensions/multiplayer/catalog'
 import { PYTHON_PYGAME_CODECS } from './extensions/pygame/catalog'
 
 test('Pygame-ce course rewards recognize every codec and unlock only their extension', () => {
@@ -68,4 +71,24 @@ test('removing companions cascades only through their consumers and never grants
   expect(pythonCourseUnlockIssue(result)).toBeNull()
   expect(removePythonCourseBlocks(functionBlocks, [])).toEqual(functionBlocks)
   expect(() => removePythonCourseBlocks(selected, ['sz_py_unknown'])).toThrow('catálogo')
+})
+
+// MP-30 (adequação Família/Kids/Escola): uma aula ou biblioteca com blocos do Multiplayer não abre a
+// criação livre em Python. Os blocos ganhos continuam decidindo a extensão (a regra de sempre), mas o
+// complemento só entra ao lado de um motor e atrás do portão do Multiplayer; a criação livre abre
+// pelos blocos de programação ou de um motor.
+test('Multiplayer course rewards never open free Python creation on their own', () => {
+  const multiplayer = pythonCourseBlockClosure(PYTHON_MULTIPLAYER_CODECS.map(({ id }) => id))
+  expect(pythonCourseUnlockIssue(multiplayer)).toBeNull()
+  const onlyMultiplayer = multiplayer.filter((id) =>
+    PYTHON_MULTIPLAYER_CODECS.some((codec) => codec.id === id),
+  )
+  expect(onlyMultiplayer.length).toBeGreaterThan(0)
+  expect(pythonCourseExtensionsForBlocks(onlyMultiplayer)).toEqual(['multiplayer'])
+  expect(onlyMultiplayer.some(opensPythonCreation)).toBe(false)
+  expect(hasStudioLanguageAchievement('python', onlyMultiplayer)).toBe(false)
+  // Com um motor, a criação livre abre pelo motor.
+  const withEngine = [...onlyMultiplayer, ...PYTHON_PYGAME_CODECS.map(({ id }) => id)]
+  expect(pythonCourseExtensionsForBlocks(withEngine)).toEqual(['multiplayer', 'python-pygame'])
+  expect(hasStudioLanguageAchievement('python', withEngine)).toBe(true)
 })

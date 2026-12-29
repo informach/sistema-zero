@@ -9,6 +9,7 @@ import {
   StudioPythonPlaytestRecipeSchema,
   StudioPythonPlaytestReportSchema,
 } from '@sistemazero/core/studio/python-playtest'
+import { studioPythonLogicalFiles } from '@sistemazero/core/studio/python-runtime-distribution'
 import { sha256 } from '../src/artifacts'
 import {
   type PythonInspectionSandbox,
@@ -20,7 +21,13 @@ import {
 import { runIsolatedPythonValidation } from '../src/python-playtest'
 import { pythonDistributionFixture } from './python-distribution-fixture'
 
-async function fixture(fixtureOptions: { playtest?: boolean; compressed?: boolean } = {}) {
+async function fixture(
+  fixtureOptions: {
+    playtest?: boolean
+    compressed?: boolean
+    extraFiles?: ReadonlyMap<string, Uint8Array<ArrayBuffer>>
+  } = {},
+) {
   const runtime = await pythonDistributionFixture(fixtureOptions)
   const files = new Map([
     [
@@ -150,6 +157,150 @@ async function fixture(fixtureOptions: { playtest?: boolean; compressed?: boolea
     counts: () => ({ created, destroyed, executed }),
   }
 }
+
+test('bounded runtime transfers fit the transport round-trip budget without changing any bytes', async () => {
+  const f = await fixture()
+  const scheduled: (() => void)[] = []
+  const roundTrip = () => new Promise<void>((resolve) => scheduled.push(resolve))
+  let active = 0,
+    peak = 0,
+    rounds = 0,
+    settled = false
+  const read = f.input.readRuntime
+  const write = f.sandbox.writeFile
+  f.input.readRuntime = async (path) => {
+    active++
+    peak = Math.max(peak, active)
+    await roundTrip()
+    return read(path)
+  }
+  f.sandbox.writeFile = async (path, content, options) => {
+    await write(path, content, options)
+    if (path.includes('/runtime/')) {
+      await roundTrip()
+      active--
+    }
+  }
+  const work = runIsolatedPythonInspection(f.input)
+  void work.then(
+    () => {
+      settled = true
+    },
+    () => {
+      settled = true
+    },
+  )
+  // Discrete transport rounds, not wall-clock timing: crypto and stream scheduling
+  // can take any CPU time. Every scheduled network acknowledgement has one RTT.
+  for (let turns = 0; !settled && turns < 10_000; turns++) {
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    if (!scheduled.length) continue
+    if (++rounds > 18)
+      f.controller.abort(new Error('synthetic transport round-trip budget exceeded'))
+    for (const acknowledge of scheduled.splice(0)) acknowledge()
+  }
+  expect(settled).toBe(true)
+  expect(await work).toEqual(f.report)
+  expect(rounds).toBeLessThanOrEqual(18)
+  expect(peak).toBeGreaterThan(1)
+  expect(peak).toBeLessThanOrEqual(3)
+  expect(active).toBe(0)
+  for (const file of studioPythonLogicalFiles(f.runtime.deployment.distribution)) {
+    const stored = [...f.written].find(([path]) => path.endsWith(`/runtime/${file.path}`))
+    expect(stored?.[1]).toBe(Buffer.from(f.runtime.contents.get(file.path)!).toString('base64'))
+  }
+  expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 1 })
+})
+
+test('a failed runtime transfer drains the other owned writes before destroying its sandbox', async () => {
+  const f = await fixture()
+  const [heldFile, failedFile] = studioPythonLogicalFiles(f.runtime.deployment.distribution)
+  let entered!: () => void,
+    release!: () => void,
+    failedRead = false,
+    ran = false
+  const started = new Promise<void>((resolve) => {
+    entered = resolve
+  })
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  const failure = new Error('synthetic runtime transport failure')
+  const read = f.input.readRuntime
+  const write = f.sandbox.writeFile
+  f.input.readRuntime = async (path) => {
+    if (path === failedFile!.path) {
+      await started
+      failedRead = true
+      throw failure
+    }
+    return read(path)
+  }
+  f.sandbox.writeFile = async (path, content, options) => {
+    if (path.endsWith(`/runtime/${heldFile!.path}`)) {
+      entered()
+      await gate
+    }
+    return write(path, content, options)
+  }
+  const work = withIsolatedPythonProject(f.input, async () => {
+    ran = true
+  })
+  void work.catch(() => {})
+  await started
+  try {
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    expect(failedRead).toBe(true)
+    expect(f.counts().destroyed).toBe(0)
+  } finally {
+    release()
+  }
+  await expect(work).rejects.toBe(failure)
+  expect(pythonInspectionFailurePhase(failure)).toBe('read-runtime')
+  expect(ran).toBe(false)
+  expect(f.counts().destroyed).toBe(1)
+})
+
+test('an undefined transfer rejection can never become successful preparation', async () => {
+  const f = await fixture()
+  let ran = false
+  f.input.readRuntime = async () => Promise.reject(undefined)
+  await expect(
+    withIsolatedPythonProject(f.input, async () => {
+      ran = true
+    }),
+  ).rejects.toBeUndefined()
+  expect(ran).toBe(false)
+  expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 0 })
+})
+
+test('runtime transfers also bound the bytes in flight for larger admitted SDK files', async () => {
+  const data = new Uint8Array(8 * 1024 ** 2 + 1)
+  const f = await fixture({
+    extraFiles: new Map(['large-a.bin', 'large-b.bin', 'large-c.bin'].map((path) => [path, data])),
+  })
+  let inFlight = 0,
+    peak = 0
+  const read = f.input.readRuntime
+  const write = f.sandbox.writeFile
+  f.input.readRuntime = async (path) => {
+    inFlight += f.runtime.contents.get(path)!.byteLength
+    peak = Math.max(peak, inFlight)
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    return read(path)
+  }
+  f.sandbox.writeFile = async (path, content, options) => {
+    await write(path, content, options)
+    const separator = path.indexOf('/runtime/')
+    if (separator !== -1)
+      inFlight -= f.runtime.contents.get(path.slice(separator + '/runtime/'.length))!.byteLength
+  }
+  expect(await runIsolatedPythonInspection(f.input)).toEqual(f.report)
+  expect(peak).toBeGreaterThan(8 * 1024 ** 2)
+  expect(peak).toBeLessThanOrEqual(16 * 1024 ** 2)
+  expect(inFlight).toBe(0)
+  expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 1 })
+})
 
 test('operational failures identify the phase without logging private errors or source', async () => {
   const f = await fixture()
@@ -430,22 +581,25 @@ test('unresponsive cleanup is bounded and never publishes an inspection report',
 test('body ownership survives cancellation between read resolution and await continuation', async () => {
   const f = await fixture()
   let cancelled = 0
-  const body = new ReadableStream<Uint8Array>(
-    {
-      cancel() {
-        cancelled++
-      },
-    },
-    { highWaterMark: 0 },
-  )
+  const bodies: ReadableStream<Uint8Array>[] = []
   f.input.readRuntime = () => {
+    const body = new ReadableStream<Uint8Array>(
+      {
+        cancel() {
+          cancelled++
+        },
+      },
+      { highWaterMark: 0 },
+    )
+    bodies.push(body)
     const resolved = Promise.resolve(body)
     void resolved.then(() => queueMicrotask(() => f.controller.abort(new Error('actor changed'))))
     return resolved
   }
   await expect(runIsolatedPythonInspection(f.input)).rejects.toThrow('actor changed')
-  expect(cancelled).toBe(1)
-  expect(body.locked).toBe(false)
+  expect(bodies.length).toBeGreaterThan(0)
+  expect(cancelled).toBe(bodies.length)
+  expect(bodies.every((body) => !body.locked)).toBe(true)
   expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 0 })
 })
 
@@ -612,34 +766,38 @@ test('a noncooperative trusted phase cannot retain the job after its owner is ca
 
 test('a body arriving after cancelled read is reclaimed without starting a job', async () => {
   const f = await fixture()
-  let entered!: () => void, release!: (body: ReadableStream<Uint8Array>) => void
+  let entered!: () => void
   const started = new Promise<void>((resolve) => {
     entered = resolve
   })
-  const gate = new Promise<ReadableStream<Uint8Array>>((resolve) => {
-    release = resolve
-  })
+  const releases: ((body: ReadableStream<Uint8Array>) => void)[] = []
   let cancelled = 0
-  const body = new ReadableStream<Uint8Array>(
-    {
-      cancel() {
-        cancelled++
-      },
-    },
-    { highWaterMark: 0 },
-  )
   f.input.readRuntime = () => {
     entered()
-    return gate
+    return new Promise<ReadableStream<Uint8Array>>((resolve) => {
+      releases.push(resolve)
+    })
   }
   const result = runIsolatedPythonInspection(f.input)
   await started
   f.controller.abort(new Error('late input'))
   await expect(result).rejects.toThrow('late input')
-  release(body)
+  const bodies = releases.map((release) => {
+    const body = new ReadableStream<Uint8Array>(
+      {
+        cancel() {
+          cancelled++
+        },
+      },
+      { highWaterMark: 0 },
+    )
+    release(body)
+    return body
+  })
   await Promise.resolve()
   await Promise.resolve()
-  expect(cancelled).toBe(1)
-  expect(body.locked).toBe(false)
+  expect(bodies.length).toBeGreaterThan(0)
+  expect(cancelled).toBe(bodies.length)
+  expect(bodies.every((body) => !body.locked)).toBe(true)
   expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 0 })
 })

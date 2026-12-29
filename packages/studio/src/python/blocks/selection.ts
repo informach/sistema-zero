@@ -68,6 +68,8 @@ export interface PythonCatalogEntry {
   owner: PythonBlockCodec['owner']
   title: string
   path: readonly string[]
+  /** Seção da paleta dentro da categoria (`path[1]`); só apresentação. */
+  section?: string
   level: 1 | 2 | 3
   role: PythonBlockRole
   api: string
@@ -141,6 +143,7 @@ export function describePythonCatalog(
       owner: codec.owner,
       title: codec.title,
       path: Object.freeze([PYTHON_PALETTE_GROUPS[codec.owner].label, codec.category]),
+      ...(codec.section ? { section: codec.section } : {}),
       level: codec.level,
       role: codec.role,
       api: codec.api,
@@ -250,7 +253,9 @@ export function searchPythonPalette(selection: PythonPaletteSelection, query: st
       .toLocaleLowerCase('pt-BR')
   const terms = normalize(query.trim()).split(/\s+/).filter(Boolean)
   return selection.entries.filter((entry) => {
-    const text = normalize([entry.title, entry.api, ...entry.path].join(' '))
+    const text = normalize(
+      [entry.title, entry.api, ...entry.path, ...(entry.section ? [entry.section] : [])].join(' '),
+    )
     return terms.every((term) => text.includes(term))
   })
 }

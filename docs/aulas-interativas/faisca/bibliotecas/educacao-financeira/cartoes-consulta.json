@@ -1,0 +1,85 @@
+{
+  "profile": "faisca",
+  "cards": [
+    {
+      "key": "faisca-consulta-1",
+      "term": "Trocar",
+      "explanation": "Um recurso muda de mãos numa troca.",
+      "kind": "divida",
+      "spokenText": "Trocar. Um recurso muda de mãos numa troca.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-7e90a8fd233fe8e74d62"
+    },
+    {
+      "key": "faisca-consulta-2",
+      "term": "Usar",
+      "explanation": "O que foi usado não continua disponível para outra escolha.",
+      "kind": "referencia",
+      "spokenText": "Usar. O que foi usado não continua disponível para outra escolha.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-95ce0b39e7cc6e35765c"
+    },
+    {
+      "key": "faisca-consulta-3",
+      "term": "Guardar",
+      "explanation": "Deixar um recurso para depois; a caixa não fabrica fichas.",
+      "kind": "divida",
+      "spokenText": "Guardar. Deixar um recurso para depois; a caixa não fabrica fichas.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-126a738c8295498826fc"
+    },
+    {
+      "key": "faisca-consulta-4",
+      "term": "Escolher",
+      "explanation": "Olhar o que a personagem precisa fazer.",
+      "kind": "referencia",
+      "spokenText": "Escolher. Olhar o que a personagem precisa fazer.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-9d8d0b99c2d5f0291b44"
+    },
+    {
+      "key": "faisca-consulta-5",
+      "term": "Comparar",
+      "explanation": "Olhar a mesma quantidade e o custo completo.",
+      "kind": "referencia",
+      "spokenText": "Comparar. Olhar a mesma quantidade e o custo completo.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-be4c7e9d6b2d2631aeb8"
+    },
+    {
+      "key": "faisca-consulta-6",
+      "term": "Emprestar",
+      "explanation": "Conhecer o combinado de devolver.",
+      "kind": "divida",
+      "spokenText": "Emprestar. Conhecer o combinado de devolver.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-66e4cb50a52388fc418c"
+    },
+    {
+      "key": "faisca-consulta-7",
+      "term": "Participar",
+      "explanation": "O valor de um cartão de participação pode subir ou cair.",
+      "kind": "participacao",
+      "spokenText": "Participar. O valor de um cartão de participação pode subir ou cair.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-5b053c2ef406de90a0a9"
+    },
+    {
+      "key": "faisca-consulta-8",
+      "term": "Pedir apoio",
+      "explanation": "Você pode parar e pedir ajuda a uma pessoa de confiança.",
+      "kind": "protecao",
+      "spokenText": "Pedir apoio. Você pode parar e pedir ajuda a uma pessoa de confiança.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-b9fbc59a6dbafe36b49a"
+    }
+  ]
+}

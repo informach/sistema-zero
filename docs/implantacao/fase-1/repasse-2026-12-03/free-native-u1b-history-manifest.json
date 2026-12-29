@@ -1,0 +1,63 @@
+{
+  "unit": "P1-02 U1b histórico e pausa de criações: checkpoint preparado, sem DI e sem recuperação de bytes",
+  "status": "Preparado para revisãoRoot. Oito corpos SQL distintos passaram em execuções focais; nenhuma execuçãofull única deste arquivo. Não é corte/R2 pronto.",
+  "fullFiles": [
+    "packages/members/src/domain/creations/creation-history.ts",
+    "packages/members/src/domain/ports/creation-history-repository.port.ts",
+    "packages/members/src/application/creations/creation-history-admin.service.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-history-context.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-history-records.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-history-source.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-history-plan.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-history-classification.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-history-preview.reader.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-source-control.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-source.repository.ts",
+    "packages/members/tests/unit/creation-history.test.ts",
+    "packages/members/tests/unit/creation-history-admin.service.test.ts",
+    "packages/members/tests/db/creation-history.test.ts",
+    "packages/members/tests/db/creation-protocol-subjects.test.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0218_special_madame_hydra.sql",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0219_creation_source_guards.sql",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0220_creation_protocol_subject_guards.sql",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0218_snapshot.json",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0219_snapshot.json",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0220_snapshot.json"
+  ],
+  "partialOnly": [
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/schema.ts","scope":"Seis tabelas de metadados/controle218, quatro unique inline de alvoFK, FKforward216 e exports. Preservar stores217 e tabela221Root."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json","scope":"Append218/219/220 oficiais; prefixo<=217 intacto.221 é Root, não desta unidade."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/learning-creation-context.ts","scope":"Primitiva bindReviewedLearningCreation com mesma hashSQL U1a e FKexata, sem substituir vínculo; preservar guards/proveniência U1a/U1b."},
+    {"file":"docs/superpowers/plans/2026-12-02-criacoes-livres-por-sujeito.md","scope":"Histórico, retenção/SID e estratégia/prova220, incidente218 e limites U2; manter inventário anterior."}
+  ],
+  "evidence": [
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-218-fresh-fixed.log","result":"Fresh0–219+migrate2x+focal1/11, após UNIQUEinline antes de FK; GUIDclean."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-protocol-subject-red.log","result":"RED0/2 semtriggerscanônicos somente no GUID: epoch/piso ausentes e paleta alterável; arquivos220 intactos."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-protocol-subject-final.log","result":"GREEN4/18 fullfresh0–221, inclui ramo legado das cinco funções220 e 13triggers canônicos; GUIDclean."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-history-source-first.log","result":"GREEN3/20 fonte/pausa: lesson-*, paginação, SHAµs, replaynovaSID, prazo original/rollback; GUIDsclean."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-history-ledger-first.log","result":"GREEN3/20 captura/ACKimutávelvazio/recordHashraw/classificaçãoadultKids/bindingimutável; GUIDsclean."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-history-concurrency-first.log","result":"2pass/1fail: RRantigo e preview+nonceconcorrente verdes; primeiro witnesspg_try não observou query, sem prova bugproduto. Log preservado."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-history-mixed-order-diagnostic.log","result":"Focal posterior GREEN1/4, witness SQLreal de writer waitingquota+pg_try e conclusão dos doiswriters+freeze; GUIDclean. Mudou somente diagnóstico/cleanup do teste, não produto; não alegar reprodução determinística da primeira falha."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-history-unit-final.log","result":"GREEN8/24 em2arquivos; cópiaantesrede/echo/clock/window/validaçãodecontrato. Biome16arquivoslimpo."}
+  ],
+  "privacy": {
+    "sid": "SID administrativo próprio é auditoria privada da prova, sem JWT/refresh. Não compõe nonce, não restaura sessão e não é autoridade de jobs. ACK histórico exige operador atual próprio, sem sessão antiga viva. Hash/digest bastaria para correlação futura sob política explícita.",
+    "summary": "Chave física opaca, contagens, UUIDs de origem e SHA; sem nome, texto, thumbnail, payload ou endereço R2.",
+    "planRecord": "Comando, resumo/coorte e auditoria administrativa privada.",
+    "decisionRecord": "Comando com referência livre de revisão<=200+SHA (texto privado potencial); fatos mínimos HistoryIdentityRecord/status/datas/origem/intent; sujeito decidido e auditoria. Nenhuma licença ou aprovação de uso.",
+    "sourceOperationRecord": "Comando freeze, estados, datas e auditoria; sem dados de obra.",
+    "publicViews": "Não retornam audit/SID/referência livre; prévia privada de admin retorna fatos mínimos e hashes, sem payload da obra."
+  },
+  "limits": [
+    "Sem DI/rotas/cron/pausa real. Estado inicial legacy0; freeze só operação explícita. Schema não permite canonical por simples UPDATE: operação atual só frozen1, ativação futura precisa manifesto/protocolo próprio.",
+    "Fonte seis tabelas e todos lesson-*; captura integral por chave numa instruçãoSQL, UTC6. Coorte paginada não é manifesto de cobertura global.",
+    "Classificação exige fonte frozen, comando integral, snapshot/fatos atuais, decisão humana explícita, CAS/head global e fonte antes/depois. Nunca infere namespace por audiência/UUID/nome/papel atual, nem substitui binding imutável.",
+    "Decisão assigned é recoveryState not_verified. Não copia bytes, não publica ponteiro, não restaura obra, não cria perfil/custódia/Study/licença. Geração é a data factual Auth guardada, não canonicalLearnerProfiles.createdAt.",
+    "U2 ainda precisa recuperaçãoR2/cópia namespace novo/confirmar/retomar e corte conjunto de todos writers/readers, browsercache e protocolos sealed/causal. Nenhuma adoção emGET/commit.",
+    "Primitiva PZ003/PZ004 segura preparada, mas wrappers legados ainda precisam composição no corte. Não disponibilizar freeze operacional antes de mapear os consumidores e integrar erasure auditado.",
+    "Root reservou workers claim/complete/R2/retirement, políticaV4 e retainedCounts216–219. Track/retire selecionáveis não qualificam os workers antigos como canônicos.",
+    "220 altera funções por algoritmo compartilhado e whitelist TG_RELID, preserva prefixos publicados e não muda schema. Remover tabelas antigas futuramente exige nova migração da whitelist antes do DROP.",
+    "Fonte/Auth nos testesSQL é fixture identificada de protocolo. Não chamar de prova de emissão real Auth ou R2. Serviço usa HistoryIdentitySource real por porta; transporte/DI ainda não composto.",
+    "P102/046002/046003 seguem abertas, V2false. Sem commit/push/produção/env/globais/tsc/build/browser local."
+  ]
+}

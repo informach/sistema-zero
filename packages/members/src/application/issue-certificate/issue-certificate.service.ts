@@ -146,7 +146,12 @@ export class IssueCertificateService {
     // A primeira emissão respeita a revisão anterior da própria aula. Downloads de
     // certificados já emitidos seguem no caminho idempotente acima, sem novo requisito.
     await this.sections.assertBlock(
-      { userId: input.userId, accountId: input.accountId },
+      {
+        userId: input.userId,
+        accountId: input.accountId,
+        // Jornada única (J4c): o tipo do sujeito é o da sessão (classificação confiável).
+        subjectKind: certificateSubjectKind(input),
+      },
       lesson,
       input.blockId,
       input.privileged,
@@ -211,6 +216,7 @@ export class IssueCertificateService {
       input.lessonId,
       course.id,
       now,
+      certificateSubjectKind(input),
     )
 
     // Replay (re-baixar o PDF de um certificado JÁ emitido) com a aula já concluída: não há
@@ -247,4 +253,14 @@ export class IssueCertificateService {
       learner: course.learner,
     })
   }
+}
+
+/**
+ * Jornada única (J4c): o dono dos fatos do certificado é o da sessão, pela classificação confiável
+ * (o perfil antigo pode ter o mesmo UUID da conta). O curso canônico serve adulto e criança.
+ */
+function certificateSubjectKind(
+  input: Pick<IssueCertificateInput, 'profileSession'>,
+): 'learner_profile' | 'adult_account' {
+  return input.profileSession ? 'learner_profile' : 'adult_account'
 }

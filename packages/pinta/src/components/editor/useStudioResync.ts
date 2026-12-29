@@ -68,6 +68,8 @@ export function useStudioResync(options: {
   frameIndex: number
   gallery: PintaGalleryStore
   send?: ResyncToStudio
+  /** Aguarda a gravação na mesma fila antes de fechar a aba da pose. */
+  sendNow?: { current: (() => Promise<boolean>) | null }
   /**
    * Falha REAL da ponte: o host respondeu `reason: 'failed'` (com a mensagem dele,
    * se houver) ou a promise rejeitou. `not-linked`, `{updated:false}` seco e o que
@@ -76,6 +78,7 @@ export function useStudioResync(options: {
   onFailure?: (message?: string) => void
 }): boolean {
   const [resynced, setResynced] = useState(false)
+  const confirmed = useRef(false)
   const mountedRef = useRef(false)
   // Por ref: o host recria o callback a cada render e a fila é criada uma vez.
   const onFailureRef = useRef(options.onFailure)
@@ -87,13 +90,17 @@ export function useStudioResync(options: {
       // Só a versão MAIS ATUAL fala com a tela (a fila descarta as do meio): um
       // reenvio velho que falhou enquanto o novo já ia sair não assusta ninguém.
       onLatestSuccess: (result) => {
+        confirmed.current = result.updated
         if (result.updated) {
           if (mountedRef.current) setResynced(true)
           return
         }
         if (result.reason === 'failed') onFailureRef.current?.(result.error)
       },
-      onLatestError: () => onFailureRef.current?.(),
+      onLatestError: () => {
+        confirmed.current = false
+        onFailureRef.current?.()
+      },
     })
   }
   const queue = queueRef.current
@@ -159,6 +166,21 @@ export function useStudioResync(options: {
       void queue.flush()
     }
   }, [queue])
+
+  useEffect(() => {
+    const action = options.sendNow
+    if (!action || !options.send) return
+    action.current = async () => {
+      pendingRef.current = false
+      confirmed.current = false
+      enqueueCurrentRef.current()
+      await queue.flush()
+      return confirmed.current
+    }
+    return () => {
+      action.current = null
+    }
+  }, [options.sendNow, options.send, queue])
 
   return resynced
 }

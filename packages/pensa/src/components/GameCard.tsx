@@ -1,4 +1,5 @@
 import type { PensaGameDefinition, PensaPlan } from '@sistemazero/core/pensa'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type ReactNode, useId } from 'react'
 import { DESTINATION_NAMES } from '../core/copy'
 import { slotDestination } from '../core/planView'
@@ -23,6 +24,9 @@ export function GameCard({
 }) {
   const { copy } = usePensaUi()
   const titleId = useId()
+  // No Arquiteto a lista do que o jogo precisa ter é o critério de pronto do projeto (proposta
+  // visual de 11/12/2026, prancha G10): o guia pede critério explícito antes de começar.
+  const arquiteto = useCreatorPresentation()?.band === 'arquiteto'
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <article className="pz-card pz-carta" aria-labelledby={titleId}>
@@ -49,7 +53,9 @@ export function GameCard({
           </div>
         </div>
         <div className="pz-carta__group">
-          <strong>O que o jogo precisa ter</strong>
+          <strong>
+            {arquiteto ? 'Vale como pronto quando o jogo tem' : 'O que o jogo precisa ter'}
+          </strong>
           <ul className="pz-checklist">
             {definition.requirements.map((requirement) => (
               <li key={requirement.id}>

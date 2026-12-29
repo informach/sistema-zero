@@ -8,7 +8,7 @@ import { artesDoProjeto, Cena } from '../../../../scripts/cursos/lib/edisvg'
 
 export const curso = {
   slug: 'jornada-faisca-missao',
-  pasta: 'docs/aulas-interativas/faisca/o-jardim-secreto',
+  pasta: 'docs/aulas-interativas/arquivados/o-jardim-secreto',
 }
 
 export const animacoes = [

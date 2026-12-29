@@ -2,7 +2,7 @@ import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
-import { subscriptionCycleAccess } from './subscription-period'
+import { ResolveSubscriptionPeriodService } from './resolve-subscription-period.service'
 
 /** Re-observes an already paid cycle. No arbitrary dates, new debit or duplicate paid event. */
 export class ConfirmSubscriptionPeriodService {
@@ -11,6 +11,12 @@ export class ConfirmSubscriptionPeriodService {
     private readonly subscriptions: SubscriptionRepository,
     private readonly gateway: PaymentGateway,
     private readonly clock: () => Date = () => new Date(),
+    private readonly periods: ResolveSubscriptionPeriodService = new ResolveSubscriptionPeriodService(
+      subscriptions,
+      gateway,
+      undefined,
+      clock,
+    ),
   ) {}
 
   async execute(input: {
@@ -37,7 +43,7 @@ export class ConfirmSubscriptionPeriodService {
       payment.amount.currency !== 'BRL' ||
       !payment.subscriptionId ||
       !payment.providerPaymentId ||
-      payment.cycleAccess?.kind !== 'REVIEW_REQUIRED'
+      payment.cycleAccess?.kind === 'VERIFIED_PERIOD'
     )
       throw new ValidationError('O pagamento mudou ou não tem período pendente. Atualize a lista.')
     const subscription = await this.subscriptions.findById(payment.subscriptionId)
@@ -51,9 +57,8 @@ export class ConfirmSubscriptionPeriodService {
     )
       throw new ValidationError('A origem do período não corresponde à assinatura')
     const started = new Date(this.clock())
-    let proof: ReturnType<typeof subscriptionCycleAccess>
+    let proof: Awaited<ReturnType<ResolveSubscriptionPeriodService['resolve']>>
     try {
-      const source = await this.gateway.getSubscription(subscription.providerSubscriptionId)
       const charge = await this.gateway.getCardCharge(payment.providerPaymentId)
       if (
         charge.providerPaymentId !== payment.providerPaymentId ||
@@ -61,13 +66,7 @@ export class ConfirmSubscriptionPeriodService {
         charge.amountInCents !== payment.amount.amountInCents
       )
         throw new Error('Divergent source')
-      proof = subscriptionCycleAccess({
-        providerSubscription: source,
-        providerSubscriptionId: subscription.providerSubscriptionId,
-        providerPaymentId: payment.providerPaymentId,
-        intervalMonths: subscription.intervalMonths,
-        observedAt: this.clock(),
-      })
+      proof = await this.periods.resolve(subscription, payment.providerPaymentId)
     } catch {
       throw new ValidationError(
         'Não foi possível confirmar o período na operadora. Nenhuma concessão foi realizada.',
@@ -92,5 +91,23 @@ export class ConfirmSubscriptionPeriodService {
     })
     await this.payments.save(payment)
     return { paymentId: payment.id, version: snapshot.version + 1, confirmed: true as const }
+  }
+
+  /** Automatic read-only provider repair, including PAID/NULL from pre-cutover creation. */
+  async executeObserved(paymentId: string): Promise<boolean> {
+    const payment = await this.payments.findById(paymentId)
+    if (
+      payment?.status !== 'PAID' ||
+      !payment.subscriptionId ||
+      payment.cycleAccess?.kind === 'VERIFIED_PERIOD'
+    )
+      return false
+    await this.execute({
+      paymentId,
+      expectedVersion: payment.toSnapshot().version,
+      actorId: 'system:provider-calendar:EFI_CIVIL_SP_V1',
+      requestId: crypto.randomUUID(),
+    })
+    return true
   }
 }

@@ -56,6 +56,8 @@ export interface ProjectSpriteHitbox {
 export interface ProjectSpriteMeta {
   frameW: number
   frameH: number
+  /** Logical rows per expression bank (normal, feliz, triste, bravo, surpreso). */
+  faceRows?: number
   animations: ProjectSpriteAnim[]
   /** OMITIDA quando o desenho preenche o quadro (payload antigo byte-idêntico). */
   hitbox?: ProjectSpriteHitbox
@@ -166,6 +168,18 @@ export interface ProjectAsset {
    * o da vaga, e quem muda o desenho é o Pinta da aula.
    */
   source: 'upload' | 'library' | 'lesson-art'
+  /**
+   * `microphone` (07/12/2026): o som que a criança gravou no gravador do Estúdio (as falas da
+   * Cena Viva). Só em `kind: 'audio'`. A marca segue o som quando a criança o renomeia, e os
+   * servidores recusam tornar público um projeto com ela (`core/studio/recorded-voice`).
+   */
+  capture?: 'microphone'
+  /**
+   * O desenho é um FUNDO (16/12/2026, "trazer um cenário" da Cena Viva): um fundo do Pinta
+   * (papel `background`) ou o que a criança trouxe pelo + da fileira de Cenários. Só em imagem.
+   * A Cena Viva o lista entre os cenários, não entre os personagens.
+   */
+  background?: true
   /** Quando veio da biblioteca embutida (starter pack) ou da pessoal (`personal:<id>`). */
   libId?: string
   /**
@@ -381,9 +395,16 @@ export function sanitizeSpriteMeta(raw: unknown): ProjectSpriteMeta | undefined 
     seen.add(name)
     animations.push({ name, from, to, fps, loop: a.loop === true })
   }
-  if (animations.length === 0) return undefined
+  if (animations.length === 0 && !toPositiveInt(r.faceRows)) return undefined
   const hitbox = sanitizeSpriteHitbox(r.hitbox)
-  return { frameW, frameH, animations, ...(hitbox ? { hitbox } : {}) }
+  const faceRows = toPositiveInt(r.faceRows)
+  return {
+    frameW,
+    frameH,
+    animations,
+    ...(faceRows ? { faceRows } : {}),
+    ...(hitbox ? { hitbox } : {}),
+  }
 }
 
 /**
@@ -649,6 +670,9 @@ export function sanitizeProjectAssets(
       kind,
       dataUrl: a.dataUrl,
       source,
+      // A marca da fala gravada (só em som): é o único sinal da voz da criança que o servidor lê.
+      ...(kind === 'audio' && a.capture === 'microphone' ? { capture: 'microphone' as const } : {}),
+      ...(kind === 'image' && a.background === true ? { background: true as const } : {}),
       ...(pintaImage ? { pintaImage } : {}),
       ...(regional ? { regional } : {}),
     }
@@ -833,7 +857,7 @@ export function assetMetaManifest(
     if (a?.kind !== 'image' || typeof a.name !== 'string') continue
     const hitbox = a.sprite?.hitbox
     // Named animation is resolved by the engine, so its geometry travels with it.
-    const sprite = a.sprite?.animations.length ? a.sprite : undefined
+    const sprite = a.sprite?.animations.length || a.sprite?.faceRows ? a.sprite : undefined
     if (!a.tilemap && !a.scene && !hitbox && !sprite) continue
     out[a.name] = {
       ...(a.tilemap ? { tilemap: a.tilemap } : {}),

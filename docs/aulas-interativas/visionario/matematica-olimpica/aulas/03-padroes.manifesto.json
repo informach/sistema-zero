@@ -1,0 +1,264 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-03-padroes",
+  "title": "Do desenho à generalização",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: O cronograma que se repete\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-ideia-1",
+      "plannedVideo": "Título: O passo quarenta e quatro\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: blocos inteiros não mudam o símbolo; só o resto decide.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual símbolo fica na posição 47? Primeiro toque no bloco que se repete.",
+                "hints": [
+                  "Escreva a posição como blocos inteiros mais uma sobra: só a sobra decide o símbolo."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["circulo", "estrela", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 47,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "A posição 47 cai no começo, no meio ou no fim de um bloco?",
+                    "opcoes": ["Começo", "Meio", "Fim"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Duas posições ímpares sempre têm o mesmo símbolo.",
+                    "casos": ["47 e 53", "47 e 50", "47 e 49"],
+                    "pergunta": "Quando duas posições têm, de fato, o mesmo símbolo?",
+                    "condicoes": [
+                      "Quando as duas passam de 40.",
+                      "Quando as duas estão na mesma dezena.",
+                      "Quando a diferença entre elas é múltiplo de 3."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "estrela",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 48, depois do 47."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Com sobra 1, a posição seria a 46. Confira até onde chegam os blocos."
+                        }
+                      ],
+                      "outro": "Os blocos inteiros não passam da posição perguntada. Conte o que fica depois deles."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "circulo",
+                      "text": "O círculo abre o bloco: seria sobra 1. Confira a sobra do registro.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco: seria sobra zero. Confira a sobra do registro.",
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 47 = 3 × 15 + 2. Sobra 2: o 2º do bloco é a estrela.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "53 = 3 × 17 + 2: estrela, como o 47. Este caso só confirma.",
+                      "50 é par: nem testa uma afirmação sobre posições ímpares.",
+                      "49 = 3 × 16 + 1: círculo. O 47 é estrela. A afirmação cai!"
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "47 e 49 passam de 40 e têm símbolos diferentes.",
+                      "47 e 49 estão na mesma dezena: estrela e círculo.",
+                      "Isso! 47 = 3 × 15 + 2. Sobra 2: o 2º do bloco é a estrela."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: resto zero não é posição zero; é o último símbolo do bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 51. O bloco já está marcado: pule blocos até lá.",
+                "hints": [
+                  "Pule blocos até o 51 e veja se sobra alguma posição. Em que símbolo termina cada bloco?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["estrela", "quadrado", "circulo"],
+                  "mostra": 9,
+                  "posicao": 51,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Na posição 51, o resto da divisão por 3 vai ser zero?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Toda posição múltipla de 3 tem o último símbolo do bloco.",
+                    "casos": [
+                      "Posição 51, bloco de 3 símbolos",
+                      "Posição 52, bloco de 3 símbolos",
+                      "Posição 51, bloco de 4 símbolos"
+                    ],
+                    "pergunta": "Para a afirmação valer, o que precisa ser dito?",
+                    "condicoes": [
+                      "Que a posição é ímpar.",
+                      "Que o bloco tem exatamente 3 símbolos.",
+                      "Que a posição passa de 50."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "circulo",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "A estrela abre o bloco: seria sobra 1. Veja se sobra alguma posição depois dos blocos inteiros.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fica no meio do bloco. Veja onde termina o último bloco inteiro.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Círculo! 51 = 3 × 17 + 0: o 51 fecha o 17º bloco, e este bloco termina no círculo.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "51 = 3 × 17: fecha um bloco, é o último. Este caso só confirma.",
+                      "52 não é múltiplo de 3: nem testa a afirmação.",
+                      "51 = 4 × 12 + 3: é o 3º de 4 símbolos, não o último. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "51 é ímpar e, num bloco de 4, cai no 3º símbolo, não no último.",
+                      "Círculo! 51 = 3 × 17 + 0: o 51 fecha o 17º bloco, e este bloco termina no círculo.",
+                      "51 passa de 50 e, num bloco de 4, não é o último."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-3-conferir",
+      "plannedVideo": "Título: Prova ou contraexemplo: o aniversário que anda um dia\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O cronograma que se repete",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como n = 3q + r, provar que somar blocos inteiros não muda o símbolo e reconhecer que resto zero corresponde ao último símbolo do bloco.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O passo quarenta e quatro",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como n = 3q + r, provar que somar blocos inteiros não muda o símbolo e reconhecer que resto zero corresponde ao último símbolo do bloco.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como n = 3q + r, provar que somar blocos inteiros não muda o símbolo e reconhecer que resto zero corresponde ao último símbolo do bloco.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Prova ou contraexemplo: o aniversário que anda um dia",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como n = 3q + r, provar que somar blocos inteiros não muda o símbolo e reconhecer que resto zero corresponde ao último símbolo do bloco.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["video-3-ideia-2", "video-3-ideia-3", "video-3-ideia-4", "video-3-ideia-5"]
+}

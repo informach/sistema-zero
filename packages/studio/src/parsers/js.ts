@@ -18,6 +18,7 @@ import {
   storageRemoveCallToIR,
 } from '../codecs/web/nativeRuntimeParserCodec'
 import { isGuidedDomAttributeName, isGuidedDomElementTag, isGuidedDomProperty } from '../domSafety'
+import { cenaCallToIR } from '../official-extensions/cena-viva/codec'
 import { gameTwoDActionCallToIR } from '../official-extensions/game-2d/actionCodec'
 import { gameTwoDAudioCallToIR } from '../official-extensions/game-2d/audioCodec'
 import {
@@ -56,8 +57,10 @@ import {
   gameRulesExpressionCallToIR,
   gameRulesSimpleValue,
 } from '../official-extensions/game3dRules/codec'
+import * as multiplayer from '../official-extensions/multiplayer/classicCodec'
 import { isSceneExpression } from '../official-extensions/scene-2d/ir'
 import { isThreeKeyCode } from '../official-extensions/threeKeys'
+import * as Jt from '../official-extensions/training-game/codec'
 import {
   world3DDropdownIsValid,
   world3DNewCallToIR,
@@ -97,11 +100,18 @@ export function parseJS(source: string): JSStatement[] {
   return parseJSWithDiagnostics(source).statements
 }
 
-export function parseJSWithDiagnostics(source: string): ParseJSResult {
-  return executeProgrammingCodeToIR(source, parseJSWithDiagnosticsCore)
+/** `multiplayerTopLevel`: que parte da unidade é o nível principal do arquivo (Ponte). */
+export function parseJSWithDiagnostics(
+  source: string,
+  options: { multiplayerTopLevel?: multiplayer.MultiplayerTopLevelScope } = {},
+): ParseJSResult {
+  return executeProgrammingCodeToIR(source, (input) => parseJSWithDiagnosticsCore(input, options))
 }
 
-function parseJSWithDiagnosticsCore(source: string): ParseJSResult {
+function parseJSWithDiagnosticsCore(
+  source: string,
+  options: { multiplayerTopLevel?: multiplayer.MultiplayerTopLevelScope },
+): ParseJSResult {
   if (!source.trim()) return { statements: [], diagnostics: [] }
   const prepared = prepareCanvas3DSourceForParse(prepareCanvasImageSourceForParse(source))
   const parseSource = prepared.source
@@ -146,6 +156,11 @@ function parseJSWithDiagnosticsCore(source: string): ParseJSResult {
     instanceVars: new Set(),
     spriteVars: new Set(),
     eventParamAliases: [],
+    multiplayer: multiplayer.multiplayerParseContext(
+      ast.program.body,
+      (ast as { comments?: unknown[] }).comments,
+      options.multiplayerTopLevel,
+    ),
   }
   // A descida recursiva também precisa estar protegida: o Babel parseia
   // aninhamentos profundos sem reclamar e só a recursão do mapeamento estoura a
@@ -247,6 +262,8 @@ interface ParseCtx {
    * inseguro, o listener INTEIRO cai em rawJS verbatim.
    */
   eventParamAliases: string[]
+  /** Nível principal e constantes das regras do Multiplayer (declarações só valem no topo). */
+  multiplayer: ReturnType<typeof multiplayer.multiplayerParseContext>
 }
 
 const KNOWN_EVENT_KINDS: ReadonlySet<EventKind> = new Set([
@@ -435,6 +452,8 @@ function mapStatement(
   ctx: ParseCtx,
 ): JSStatement | JSStatement[] | null {
   if (!node) return null
+  const mp = multiplayer.multiplayerStatementToIR(node, multiplayerTools(source, ctx))
+  if (mp) return mp
   switch (node.type) {
     case 'VariableDeclaration':
       return mapVariable(node, source, ctx)
@@ -1966,6 +1985,11 @@ function mapExpressionStatement(
   // (setBackground, setCameraPosition, setPosition, setRotation). Idem: ANTES do
   // método genérico — senão viram memberCall.
   // Regras de jogo 3D (placar, vida, telas…) nos globais das extensões 3D ligadas.
+  // Duas checagens em vez de `??`: a união dos dois tipos de IR fica grande demais para o TS.
+  const trainingCall = Jt.trainingCallToIR(expr, platformTools(source, ctx))
+  if (trainingCall) return trainingCall
+  const cenaCall = cenaCallToIR(expr, platformTools(source, ctx))
+  if (cenaCall) return cenaCall
   const rulesCall = gameRulesCallToIR(expr, platformTools(source, ctx))
   if (rulesCall) return rulesCall
   const g3dCall = tryMatchGame3DCall(expr, source, ctx)
@@ -5011,6 +5035,16 @@ const platformTools = createPlatformTools({
   isSimpleValue,
   isInlineFunction: (n) => isInlineFunction(n as Node),
   bodyOfFn: (n, source, ctx) => bodyOfFn(n as Node, source, ctx as ParseCtx),
+})
+const multiplayerTools = (
+  source: string,
+  ctx: ParseCtx | undefined,
+): multiplayer.MultiplayerParserTools => ({
+  snippet: (n) => snippet(source, n as Node),
+  isTopLevel: (n) => ctx?.multiplayer?.topLevel.has(n) ?? false,
+  isNamespaceAvailable: (n) => ctx?.multiplayer?.isNamespaceAvailable(n) ?? false,
+  ruleConstants: ctx?.multiplayer?.ruleConstants ?? new Set<string>(),
+  ...platformTools(source, ctx),
 })
 function asSZGame3DCall(expr: Node): { method: string; args: Node[] } | null {
   if (expr?.type !== 'CallExpression') return null
@@ -12686,8 +12720,12 @@ function toExpr(node: Node | null | undefined, ctx?: ParseCtx): JSExpr | null {
       const g2dExpr = matchGame2DExpr(node, ctx)
       if (g2dExpr) return g2dExpr
       // SZGame3D.keyDown / collides / hitAny → perguntas 3D (booleanos).
-      const rulesExpr = gameRulesExpressionCallToIR(node, platformTools('', ctx))
+      const rulesExpr =
+        Jt.trainingExpressionCallToIR(node, platformTools('', ctx)) ??
+        gameRulesExpressionCallToIR(node, platformTools('', ctx))
       if (rulesExpr) return rulesExpr
+      const mpExpr = multiplayer.multiplayerExpressionToIR(node, multiplayerTools('', ctx))
+      if (mpExpr !== undefined) return mpExpr
       const g3dExpr = matchGame3DExpr(node, ctx)
       if (g3dExpr) return g3dExpr
       // SZGameKit.keyDown / touching / width / state… → valores do kit profissional.
@@ -12903,10 +12941,12 @@ function tryMatchHslTemplate(node: Babel.TemplateLiteral, ctx?: ParseCtx): JSExp
  */
 function isSimpleValue(expr: JSExpr | null): expr is JSExpr {
   if (!expr) return false
-  if (isSceneExpression(expr)) return expr.args.every(isSimpleValue)
+  if (isSceneExpression(expr) || expr.type === 'jt:value') return expr.args.every(isSimpleValue)
   // Os reporters do lote de plataforma do Jogo 3D vivem no codec da extensão.
   if (PLATFORM_SIMPLE_VALUE_TYPES.has(expr.type)) return true
-  const rulesSimple = gameRulesSimpleValue(expr, isSimpleValue)
+  const rulesSimple =
+    gameRulesSimpleValue(expr, isSimpleValue) ??
+    multiplayer.multiplayerSimpleValue(expr, isSimpleValue)
   if (rulesSimple !== undefined) return rulesSimple
   const gameplaySimple = gameKit3DGameplaySimpleValue(expr, isSimpleValue)
   if (gameplaySimple !== undefined) return gameplaySimple

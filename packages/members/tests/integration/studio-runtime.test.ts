@@ -16,6 +16,7 @@ const SIBLING = '22222222-2222-4222-8222-222222222222'
 async function setup(
   kind: 'classic' | 'pro' = 'pro',
   status: 'active' | 'retired' | 'revoked' = 'active',
+  parents = false,
 ) {
   const fixture = await authoringFixture('python', kind)
   fixture.configuration.releases[0]!.status = status
@@ -26,6 +27,11 @@ async function setup(
     studioRuntimePolicy: await createStudioRuntimePolicy(fixture.configuration, hosts),
   })
   const course = seedSampleCourse(env.courses, 'curso-demo', 'published', 'kids')
+  if (parents) {
+    const row = env.courses.courses.find((item) => item.id === course.courseId)
+    if (!row) throw new Error('Curso parental da fixture ausente.')
+    row.learner = 'parents'
+  }
   const lessonId = course.lessonIds[0]
   const blockId = randomUUID()
   const project = { ...fixture.project, id: lessonStudioProjectId(blockId, USER) }
@@ -43,11 +49,24 @@ async function setup(
   env.courses.blocks.push(block)
   const request = (suffix: string, body?: unknown, headers: Record<string, string> = {}) =>
     env.app.handle(
-      new Request(`http://localhost/members/lessons/${lessonId}/blocks/${blockId}/${suffix}`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-auth-user-id': USER, ...headers },
-        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-      }),
+      new Request(
+        `http://localhost/members/lessons/${lessonId}/blocks/${blockId}/${suffix}${parents ? '?audience=adult' : ''}`,
+        {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-auth-user-id': USER,
+            ...(!parents
+              ? {
+                  'x-auth-kids-context': 'student',
+                  'x-auth-account-id': headers['x-auth-user-id'] ?? USER,
+                }
+              : {}),
+            ...headers,
+          },
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        },
+      ),
     )
   const bind = async () => {
     const prepared = await request('studio-context')
@@ -72,6 +91,38 @@ async function setup(
   return { ...env, ...course, lessonId, blockId, project, block, request, bind }
 }
 
+test('curso parental abre contexto e runtime no namespace do adulto, sem admitir perfil infantil', async () => {
+  const env = await setup('classic', 'active', true)
+  grantLifetime(env.entitlements, { userId: USER, courseRef: env.slug })
+  const baselineId = await env.bind()
+  const body = {
+    baselineId,
+    operation: 'execute',
+    subject: studioRuntimeSubject(env.project),
+    revision: 'a'.repeat(64),
+  }
+  const runtime = await env.request('studio-runtime', body)
+  expect(runtime.status).toBe(200)
+  expect(StudioLessonRuntimeDecisionSchema.parse(await runtime.json()).actor).toEqual({
+    userId: USER,
+    accountId: USER,
+  })
+  for (const userId of [USER, SIBLING]) {
+    expect(
+      (
+        await env.request('studio-context', undefined, {
+          'x-auth-user-id': userId,
+          'x-auth-account-id': USER,
+          'x-auth-kids-context': 'student',
+        })
+      ).status,
+    ).toBe(403)
+  }
+  expect(
+    (await env.request('studio-context', undefined, { 'x-auth-user-id': SIBLING })).status,
+  ).toBe(403)
+})
+
 for (const kind of ['classic', 'pro'] as const)
   test(`analysis endpoint binds the real ${kind} lesson baseline and rechecks access without admitting work`, async () => {
     const f = await setup(kind)
@@ -89,7 +140,12 @@ for (const kind of ['classic', 'pro'] as const)
       f.app.handle(
         new Request('http://localhost/members/studio/python-analysis', {
           method: 'POST',
-          headers: { 'content-type': 'application/json', 'x-auth-user-id': USER },
+          headers: {
+            'content-type': 'application/json',
+            'x-auth-user-id': USER,
+            'x-auth-kids-context': 'student',
+            'x-auth-account-id': USER,
+          },
           body: JSON.stringify(input),
         }),
       )

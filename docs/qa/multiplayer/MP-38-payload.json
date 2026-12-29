@@ -1,0 +1,57 @@
+{
+  "tarefa": "MP-38",
+  "data": "2026-12-03",
+  "fonte": "678dd2a21fa8daf0beea006727709291081c3cfa",
+  "base": "23ed806b5 + 1c1877194 (revisão da MP-37, aplicada como 727911390)",
+  "medida": "texto que o loadBootstrapScript do Mundo 3D injeta; gzip por Bun.gzipSync",
+  "windows": {
+    "bun": "1.3.11",
+    "plataforma": "win32"
+  },
+  "linux": {
+    "imagem": "oven/bun:1.3.11",
+    "rede": "nenhuma",
+    "montagem": "somente leitura (/srv/medida-mp38r/payload)",
+    "observacao": "mede o compressor do Linux sobre os mesmos bytes; não é uma execução do mundo no Linux"
+  },
+  "variantes": {
+    "completo": {
+      "antes": {
+        "caracteres": 350369,
+        "gzipWindows": 103365,
+        "sha256": "289ac5ac990df8442c6be98ac19d10a07e6223f22017a0abb9c1311107c1cb4c"
+      },
+      "depois": {
+        "caracteres": 377537,
+        "gzipWindows": 110724,
+        "gzipLinux": 106479,
+        "sha256": "af50113aec3075d61f53ee400c2f35940a0dab838c3610eadb348d4f40666f39"
+      },
+      "tetos": {
+        "maxChars": 377650,
+        "maxGzipBytes": 106600,
+        "maxGzipBytesWindows": 110850
+      }
+    },
+    "sem-cenario": {
+      "contexto": "SZWorld3D.setup({ style: \"floresta\" })",
+      "antes": {
+        "caracteres": 342602,
+        "gzipWindows": 101147,
+        "sha256": "7671f8e9cc31e38086244dfd907d304aca5989fe7466d199d1b42e42a2599c84"
+      },
+      "depois": {
+        "caracteres": 369770,
+        "gzipWindows": 108563,
+        "gzipLinux": 104412,
+        "sha256": "2837a9789e41bb5cffff4c6a3e1da12166fe4d852862bf04ffda95ad11b67c21"
+      },
+      "tetos": {
+        "maxChars": 369850,
+        "maxGzipBytes": 104550,
+        "maxGzipBytesWindows": 108700
+      }
+    }
+  },
+  "justificativa": "contexto descartável da execução (o mesmo dos outros motores), APIs de quem hospeda (runtimeHost.ts) com o orçamento comum de apresentação, estado terminal, compositor descartado sem efeitos e teto dos corpos de avatar; os outros motores não mudam"
+}

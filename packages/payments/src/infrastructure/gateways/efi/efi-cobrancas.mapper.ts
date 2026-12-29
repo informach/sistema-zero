@@ -8,6 +8,7 @@ import type {
 } from '../../../domain/ports/payment-gateway.port'
 import { cardFailureReason } from './card-failure-reason'
 import { EfiGatewayError } from './efi.errors'
+import { parseFirstSubscriptionCharge } from './subscription-creation-proof'
 
 /**
  * Mapeia o status de uma cobrança da API Cobranças (boleto) da Efí para o nosso
@@ -267,7 +268,7 @@ function saoPauloWallClockToUtc(m: RegExpExecArray): Date | undefined {
  * recebe a regra; string com offset/`Z` (o `paid_at` do boleto vem ISO) passa
  * intocada.
  */
-function parseProviderDate(raw: unknown): Date | undefined {
+export function parseProviderDate(raw: unknown): Date | undefined {
   if (raw === undefined || raw === null || raw === '') return undefined
   if (typeof raw === 'string') {
     const naive = NAIVE_TIMESTAMP.exec(raw.trim())
@@ -479,18 +480,12 @@ export function parseCreateSubscriptionResponse(raw: any): ParsedSubscription {
   if (subscriptionId == null) {
     throw new EfiGatewayError('Efí Cobranças não retornou subscription_id na criação da assinatura')
   }
-  // A 1ª cobrança pode vir aninhada em `charge`/`first_execution`, ou no topo.
-  const charge = data?.charge ?? data?.charges?.[0] ?? data?.first_execution ?? {}
-  const firstChargeRaw = charge?.charge_id ?? charge?.id ?? data?.charge_id
-  const firstChargeStatusRaw = charge?.status ?? (firstChargeRaw != null ? data?.status : undefined)
+  const first = parseFirstSubscriptionCharge(raw)
   return {
     subscriptionId: String(subscriptionId),
     status: mapSubscriptionStatus(data?.status),
-    firstChargeId: firstChargeRaw != null ? String(firstChargeRaw) : undefined,
-    firstChargeStatus:
-      firstChargeRaw != null && firstChargeStatusRaw != null
-        ? mapCardStatus(firstChargeStatusRaw)
-        : undefined,
+    firstChargeId: first?.chargeId,
+    firstChargeStatus: first?.status !== undefined ? mapCardStatus(first.status) : undefined,
   }
 }
 

@@ -27,10 +27,11 @@ import {
 } from '@sistemazero/studio/tutor-mode'
 import {
   isStudioTutorSensitivePath,
+  multiplayerTutorSafetyDecision,
+  multiplayerTutorSafetyReply,
   sanitizeStudioTutorExcerpt,
 } from '@sistemazero/studio/tutor-safety'
 import { z } from 'zod'
-import { getEnv } from '../lib/env'
 import type { StudioTier } from '../lib/studio-tier'
 import {
   isZappyHelpHit,
@@ -38,8 +39,15 @@ import {
   type ZappyKnowledgeHitView,
   type ZappyStoredResponseView,
 } from '../lib/types'
+import { STUDIO_AI_RUN_MODEL } from './ai'
 import { PENSA_CHILD_SAFETY_CLAUSE } from './child-safety'
-import { completePensaJson, type PensaJsonTransport } from './pensa-llm'
+import {
+  completePensaJson,
+  createPensaLlmBudget,
+  type PensaJsonTransport,
+  serviceTimeoutMs,
+} from './pensa-llm'
+import { multiplayerKnowledgeFor } from './zappy-multiplayer'
 import {
   observationCanYield,
   type ZappyInvestigationInput,
@@ -365,6 +373,12 @@ export function deterministicZappySafetyReply(
   question: string,
   hadPii: boolean,
   kind: ZappyContextInput['kind'] = 'classic',
+  /** MP-52: o projeto tem o Multiplayer e quem pergunta (criança ou adulto). */
+  options: {
+    multiplayer?: boolean
+    audience?: 'kids' | 'adult'
+    language?: 'javascript' | 'python'
+  } = {},
 ): ZappyStoredResponseView | null {
   if (isZappySelfHarmText(question)) {
     return deterministic(
@@ -378,6 +392,16 @@ export function deterministicZappySafetyReply(
       'unsupported',
     )
   }
+  // MP-52: passar por cima de quem cuida da criança (em qualquer projeto), rede fora da sala, chat
+  // e dado pessoal (no projeto com Multiplayer) nunca chegam ao modelo.
+  const multiplayerDecision = multiplayerTutorSafetyDecision(question, {
+    multiplayer: options.multiplayer === true,
+  })
+  if (multiplayerDecision)
+    return deterministic(
+      multiplayerTutorSafetyReply(multiplayerDecision, options.audience, options.language),
+      'unsupported',
+    )
   if (isUnsafeZappyText(question)) {
     return deterministic(
       `Esse assunto não é para o Zappy. Posso ajudar com programação e jogos. ${studioTutorContextHint(kind)}`,
@@ -750,6 +774,8 @@ function systemPrompt(
   recipes: readonly ExampleRecipe[] = [],
   /** A criança está relatando algo que não funciona? Muda o modo da resposta. */
   diagnosis = false,
+  /** MP-52: a seção do Multiplayer do motor do projeto (`zappy-multiplayer.ts`). */
+  multiplayer: string | null = null,
 ): string {
   const modeRule =
     'MODO NORMAL (inclusive a visualização Ponte): nunca mostre código, sintaxe ou trechos em crases. Nunca sugira programação textual, npm ou terminal. Explique somente com nomes exatos de blocos e posições da paleta. Se pedirem código, ensine a mecânica com os blocos disponíveis.'
@@ -786,6 +812,7 @@ function systemPrompt(
     'Preencha "suggestions" com até 3 continuações prováveis da criança (≤ 8 palavras cada, em primeira pessoa, ex.: "Como faço ele atirar?"). Sem dado pessoal; [] quando não fizer sentido.',
     `Catálogo autoritativo permitido: ${JSON.stringify(allowed.map(catalogPromptEntry))}`,
     `Trechos relevantes dos manuais oficiais: ${JSON.stringify(manuals)}`,
+    ...(multiplayer ? [multiplayer] : []),
     ...(recipes.length > 0
       ? [
           `RECEITAS INTERNAS DE MECÂNICAS (conhecimento SEU, tirado de jogos de referência internos; a criança NÃO sabe e NÃO PODE saber que eles existem — NUNCA mencione "exemplo", "jogo pronto", "galeria" ou "receita" na resposta): ${JSON.stringify(recipes)}. Use-as para ensinar o passo a passo da mecânica com os blocos do catálogo, como conhecimento seu.`,
@@ -841,7 +868,7 @@ function compatibleTurns(turns: readonly ZappyRecentTurn[], kind: ZappyContextIn
 }
 
 /** Pro never receives the visual block catalog, recipes or IR. */
-function proSystemPrompt(): string {
+function proSystemPrompt(multiplayer: string | null = null): string {
   return [
     'Você é o Zappy do Studio, tutor de programação somente leitura para crianças de 8 a 13 anos.',
     PENSA_CHILD_SAFETY_CLAUSE,
@@ -862,6 +889,7 @@ function proSystemPrompt(): string {
     // No Pro, a aba ligada a estes campos é só a Desempenho (a "Investigar" dele é outro painel).
     zappyObservationRule('performance'),
     'Preencha suggestions com até 3 continuações curtas em primeira pessoa, compatíveis com código e terminal, ou [].',
+    ...(multiplayer ? [multiplayer] : []),
   ].join('\n')
 }
 
@@ -1195,7 +1223,10 @@ export function buildStudioZappyPrompt(input: {
   if (input.context.kind === 'pro') {
     const { context, user } = proProjectData(input)
     return {
-      system: tutorLanguage(proSystemPrompt(), input.audience),
+      system: tutorLanguage(
+        proSystemPrompt(multiplayerKnowledgeFor(input.context)),
+        input.audience,
+      ),
       user,
       catalog: [],
       allowed: [],
@@ -1218,7 +1249,19 @@ export function buildStudioZappyPrompt(input: {
         ...ranked,
       ]).slice(0, DIAGNOSIS_RELEVANT_CATALOG)
     : ranked.slice(0, MAX_RELEVANT_CATALOG)
-  const manuals = relevantManualSnippets(question, context, catalog, input.tier, allowedTypes)
+  // MP-52: com o Multiplayer instalado, a seção do motor (com os blocos da paleta dela) substitui
+  // os trechos do manual geral do Multiplayer, que diriam o mesmo com menos precisão.
+  const multiplayer = multiplayerKnowledgeFor(
+    context,
+    allowed.map((entry) => entry.type),
+  )
+  const manuals = relevantManualSnippets(
+    question,
+    context,
+    catalog,
+    input.tier,
+    allowedTypes,
+  ).filter((snippet) => !multiplayer || snippet.extension !== 'multiplayer')
   // Pergunta de DIAGNÓSTICO não recebe receita de mecânica: era ela que fazia o
   // Zappy responder o passo a passo do zero em vez de olhar o projeto. Medido: a
   // própria sugestão da UI ("Deu um erro no meu jogo") puxava receita de jogo da
@@ -1241,7 +1284,15 @@ export function buildStudioZappyPrompt(input: {
   const comportamento = context.behavior?.length
     ? buildBehaviorDigest(context.behavior, context.blocks, FULL_CATALOG_INFO)
     : ''
-  let system = systemPrompt(context.mode, context.kind, catalog, manuals, recipes, diagnostico)
+  let system = systemPrompt(
+    context.mode,
+    context.kind,
+    catalog,
+    manuals,
+    recipes,
+    diagnostico,
+    multiplayer,
+  )
   // Ordem de corte: MANUAIS/RECEITAS são a receita da mecânica e sobrevivem até
   // o catálogo cair a 8 — antes era o inverso e o modelo via ~1 chunk de 35KB
   // de manuais (medido no QA 08/2026).
@@ -1257,7 +1308,15 @@ export function buildStudioZappyPrompt(input: {
     else if (recipes.length > 0) recipes.pop()
     else if (manuals.length > 0) manuals.pop()
     else break
-    system = systemPrompt(context.mode, context.kind, catalog, manuals, recipes, diagnostico)
+    system = systemPrompt(
+      context.mode,
+      context.kind,
+      catalog,
+      manuals,
+      recipes,
+      diagnostico,
+      multiplayer,
+    )
   }
   return {
     system: tutorLanguage(system, input.audience),
@@ -1492,14 +1551,13 @@ export function prepareStudioZappyAnswer(input: StudioZappyAnswerInput): Prepare
   const instances = new Map(context.blocks.map((block) => [block.id, block.type]))
   const knowledge =
     context.environment?.programmingLanguage === 'python' ? [] : (input.knowledge ?? [])
-  const env = getEnv()
   return {
     programmingLanguage: context.environment?.programmingLanguage ?? 'javascript',
     system,
     user,
     files: context.kind === 'pro' ? context.code : undefined,
     sourceRevision: context.kind === 'pro' ? context.pro?.revision : undefined,
-    model: env.OPENROUTER_ZAPPY_MODEL || env.OPENROUTER_PENSA_MODEL || env.OPENROUTER_MODEL,
+    model: STUDIO_AI_RUN_MODEL.zappy,
     mode: context.mode,
     kind: context.kind,
     profileName: input.profileName,
@@ -1556,86 +1614,97 @@ export async function answerPreparedStudioZappy(
   opts?: { startedAt?: number; transport?: PensaJsonTransport; signal?: AbortSignal },
 ): Promise<StudioZappyAnswerResult> {
   const startedAt = opts?.startedAt ?? Date.now()
-  const ask = (user: string, maxAttempts: 1 | 2) =>
-    completePensaJson({
-      system: prepared.system,
-      user,
-      schema: RawAnswer,
-      jsonSchema: RAW_ANSWER_JSON_SCHEMA,
-      schemaName: 'studio_zappy_answer',
-      model: prepared.model,
-      maxTokens: 2000,
-      temperature: 0.25,
-      maxAttempts,
-      bodyTimeoutMs: 45_000,
-      transport: opts?.transport,
-      signal: opts?.signal,
-    })
-  let raw = await ask(prepared.user, 2)
-  let rejection = invalidStudioZappyAnswerReason(
-    raw,
-    prepared.mode,
-    prepared.kind,
-    prepared.programmingLanguage,
+  const budget = createPensaLlmBudget(
+    serviceTimeoutMs(45_000) - Math.max(0, Date.now() - startedAt),
+    opts?.signal,
   )
-  if (rejection && Date.now() - startedAt < 50_000) {
-    console.warn('[studio-zappy] resposta reprovada — pedindo reparo', {
-      reason: rejection,
-      mode: prepared.mode,
-      kind: prepared.kind,
-    })
-    raw = await ask(
-      `${prepared.user}\n\nATENÇÃO: sua resposta anterior foi reprovada porque ${REJECTION_HINTS[rejection]}. Gere uma NOVA resposta para a MESMA dúvida corrigindo exatamente isso.`,
-      1,
-    )
-    rejection = invalidStudioZappyAnswerReason(
+  try {
+    const ask = (user: string, maxAttempts: 1 | 2) =>
+      completePensaJson({
+        system: prepared.system,
+        user,
+        schema: RawAnswer,
+        jsonSchema: RAW_ANSWER_JSON_SCHEMA,
+        schemaName: 'studio_zappy_answer',
+        use: 'zappy',
+        model: prepared.model,
+        maxTokens: 2000,
+        temperature: 0.25,
+        maxAttempts,
+        bodyTimeoutMs: 45_000,
+        timeoutMs: budget.remainingMs(),
+        transport: opts?.transport,
+        signal: budget.signal,
+      })
+    let raw = await ask(prepared.user, 2)
+    let rejection = invalidStudioZappyAnswerReason(
       raw,
       prepared.mode,
       prepared.kind,
       prepared.programmingLanguage,
     )
-  }
-  if (rejection) {
-    console.warn('[studio-zappy] resposta do modelo reprovada', {
-      reason: rejection,
-      mode: prepared.mode,
-      kind: prepared.kind,
-    })
-    return {
-      response: deterministic(
-        `Não consegui validar essa explicação. ${studioTutorContextHint(prepared.kind)} Tente novamente.`,
-        'needs-context',
-      ),
-      rejection,
+    if (rejection && Date.now() - startedAt < 50_000) {
+      console.warn('[studio-zappy] resposta reprovada — pedindo reparo', {
+        reason: rejection,
+        mode: prepared.mode,
+        kind: prepared.kind,
+      })
+      raw = await ask(
+        `${prepared.user}\n\nATENÇÃO: sua resposta anterior foi reprovada porque ${REJECTION_HINTS[rejection]}. Gere uma NOVA resposta para a MESMA dúvida corrigindo exatamente isso.`,
+        1,
+      )
+      rejection = invalidStudioZappyAnswerReason(
+        raw,
+        prepared.mode,
+        prepared.kind,
+        prepared.programmingLanguage,
+      )
     }
+    if (rejection) {
+      console.warn('[studio-zappy] resposta do modelo reprovada', {
+        reason: rejection,
+        mode: prepared.mode,
+        kind: prepared.kind,
+      })
+      return {
+        response: deterministic(
+          `Não consegui validar essa explicação. ${studioTutorContextHint(prepared.kind)} Tente novamente.`,
+          'needs-context',
+        ),
+        rejection,
+      }
+    }
+    const response = validatedStudioZappyResponse(
+      raw,
+      prepared.profileName,
+      prepared.byType,
+      prepared.instances,
+      prepared.mode,
+      prepared.kind,
+      prepared.knowledge,
+      prepared.files,
+      prepared.sourceRevision,
+      prepared.programmingLanguage,
+    )
+    const requestedRefs = prepared.kind === 'pro' ? 0 : raw.blockReferences.length
+    if (requestedRefs > response.blockReferences.length) {
+      console.warn('[studio-zappy] referência de bloco descartada', {
+        dropped: requestedRefs - response.blockReferences.length,
+        mode: prepared.mode,
+      })
+    }
+    const unknownNames = unknownBlockNamesInText(response.text, prepared.byType)
+    if (unknownNames.length) {
+      console.warn('[studio-zappy] bloco citado no texto fora do catálogo', {
+        names: unknownNames,
+        mode: prepared.mode,
+      })
+    }
+    budget.remainingMs()
+    return { response }
+  } finally {
+    budget.dispose()
   }
-  const response = validatedStudioZappyResponse(
-    raw,
-    prepared.profileName,
-    prepared.byType,
-    prepared.instances,
-    prepared.mode,
-    prepared.kind,
-    prepared.knowledge,
-    prepared.files,
-    prepared.sourceRevision,
-    prepared.programmingLanguage,
-  )
-  const requestedRefs = prepared.kind === 'pro' ? 0 : raw.blockReferences.length
-  if (requestedRefs > response.blockReferences.length) {
-    console.warn('[studio-zappy] referência de bloco descartada', {
-      dropped: requestedRefs - response.blockReferences.length,
-      mode: prepared.mode,
-    })
-  }
-  const unknownNames = unknownBlockNamesInText(response.text, prepared.byType)
-  if (unknownNames.length) {
-    console.warn('[studio-zappy] bloco citado no texto fora do catálogo', {
-      names: unknownNames,
-      mode: prepared.mode,
-    })
-  }
-  return { response }
 }
 
 export async function answerStudioZappy(

@@ -3,6 +3,7 @@ import type { StudioRuntimeEnvironment } from '../runtime/environment'
 import { classicDeployTemplates, proDeployTemplates } from './deployTemplates'
 import { buildClassicFileMap, buildProFileMap, type ExportFileMap } from './fileMap'
 import { defaultMinifiers, identityMinifiers, type Minifiers } from './minify'
+import { multiplayerExportFor } from './multiplayerExportFiles'
 import { sanitizeBaseFilename } from './sanitize'
 import { zipFiles } from './zip'
 
@@ -17,6 +18,13 @@ export interface ExportOptions {
   minifiers?: Minifiers
   /** Progresso grosso para a UI. */
   onProgress?: (step: ExportStep, pct: number) => void
+  /**
+   * A origem do app em que o Estúdio está aberto. Com o Multiplayer, a cópia grava o player
+   * oficial da publicação só quando esta origem é uma das oficiais (MP-50).
+   */
+  platformOrigin?: string
+  /** O id do post no Mural que o host informou (o clássico JavaScript não guarda o link). */
+  publicationPlayId?: string
 }
 
 export interface ExportResult {
@@ -39,6 +47,10 @@ export async function exportProject(
   const report = (step: ExportStep, pct: number) => opts.onProgress?.(step, pct)
   opts.signal?.throwIfAborted()
   if (isPythonProject(project)) {
+    // MP-50: o ambiente Python da cópia ainda não tem o `sz` da cópia exportada; o pacote não
+    // rodaria (o executor recusa o Multiplayer sem a ponte da plataforma).
+    if (project.installedExtensions.some((extension) => extension.id === 'multiplayer'))
+      throw new Error(PYTHON_MULTIPLAYER_EXPORT_REFUSAL)
     const captured = structuredClone(project)
     report('collecting', 5)
     const { buildPythonWebFiles } = await import('./pythonWeb')
@@ -69,8 +81,12 @@ export async function exportProject(
   let files: ExportFileMap
   const warnings: string[] = []
 
+  const multiplayer = await multiplayerExportFor(project, {
+    platformOrigin: opts.platformOrigin,
+    playId: opts.publicationPlayId,
+  })
   if (isPro) {
-    const built = await buildProFileMap(project)
+    const built = await buildProFileMap(project, multiplayer ? { multiplayer } : {})
     files = built.files
     warnings.push(...built.warnings)
     // Não sobrescreve arquivos de deploy que o usuário já tenha na árvore.
@@ -82,7 +98,7 @@ export async function exportProject(
     report('minifying', 30)
     const minifiers =
       opts.minifiers ?? (opts.minify === false ? identityMinifiers : await defaultMinifiers())
-    const built = await buildClassicFileMap(project, minifiers)
+    const built = await buildClassicFileMap(project, minifiers, multiplayer ? { multiplayer } : {})
     files = built.files
     warnings.push(...built.warnings)
     Object.assign(files, classicDeployTemplates(project.name))
@@ -105,3 +121,7 @@ export async function exportProject(
     warnings,
   }
 }
+
+/** A recusa da cópia web Python com Multiplayer (o mesmo texto do diálogo). */
+export const PYTHON_MULTIPLAYER_EXPORT_REFUSAL =
+  'A cópia web de um jogo Python com Multiplayer ainda não roda fora do Sistema Zero. Para jogar junto, use o Sistema Zero; para guardar o código, use Baixar fonte.'

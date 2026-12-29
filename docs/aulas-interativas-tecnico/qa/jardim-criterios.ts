@@ -59,8 +59,12 @@ export function jardimChecks(d: JardimDimensao, part: JardimEtapa): SectionProje
   const movements: ExecutionStep[] = []
   const checkpoints: { afterStep: number; expect: ExecutionExpectation }[] = []
   for (const [i, key] of (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'] as const).entries()) {
+    // Em 3D por software, os dois sentidos às vezes ocupavam o mesmo número de
+    // quadros e a volta só chegava ao ponto inicial. Redistribua os mesmos 800 ms
+    // por eixo para cruzar a origem, mantendo as quatro comparações estritas.
+    const ida = three ? 200 : 300
     movements.push(
-      { action: 'press', key, holdMs: i % 2 === 0 ? 300 : 500 },
+      { action: 'press', key, holdMs: i % 2 === 0 ? ida : 800 - ida },
       { action: 'wait', ms: 70 },
     )
     checkpoints.push({

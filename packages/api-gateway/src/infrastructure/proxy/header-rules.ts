@@ -1,4 +1,18 @@
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
+import { PLANNED_PAUSE_HEADER } from '@sistemazero/core/http'
+import {
+  formatInstitutionLinksHeader,
+  INSTITUTION_LINKS_HEADER,
+  type InstitutionLinkClaim,
+} from '@sistemazero/core/institutions'
+import {
+  GUEST_IDENTITY_HEADERS,
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_AUTH_TIME_HEADER,
+  REGULAR_SESSION_HEADER,
+  SESSION_APP_HEADER,
+  SESSION_EXPIRATION_HEADER,
+  type SessionApp,
+} from '@sistemazero/core/security'
 
 /**
  * Headers hop-by-hop (RFC 7230 §6.1) — não devem ser repassados por um proxy.
@@ -82,18 +96,41 @@ export const IDENTITY_HEADERS = {
   // sessão (ex.: selecionar um perfil) — sem ele a impersonação seria "lavada" numa
   // sessão normal. De IDENTIDADE (auto-stripado da entrada + redigido no log).
   impersonatorId: 'x-auth-impersonator-id',
-  // Público da sessão do Kids (claim `kids`) e, só no responsável, a hora do login. O Auth
-  // os usa para exigir login recente nas ações sensíveis e recusar o fluxo antigo de perfis.
+  // Público da sessão do Kids (claim `kids`). A hora do login era só do responsável, que não tem
+  // mais sessão no Kids: o Gateway não a injeta, mas segue removendo-a da entrada.
   // De IDENTIDADE (auto-stripados da entrada + redigidos no log).
   kidsContext: KIDS_IDENTITY_HEADERS.context,
   desktopDeviceId: 'x-auth-desktop-device-id',
   kidsAuthTime: KIDS_IDENTITY_HEADERS.authTime,
+  kidsSessionId: KIDS_IDENTITY_HEADERS.sessionId,
+  // E5: a escola da sessão do crachá (claim `kids.school`). De IDENTIDADE: o que o navegador mandar
+  // é removido; o serviço das escolas lê o aluno por ela, nunca pela URL.
+  kidsInstitutionId: KIDS_IDENTITY_HEADERS.institutionId,
+  // 5.4: a sessão do convidado gratuito do Multiplayer (claim `guest`). De IDENTIDADE: o que o
+  // navegador mandar é removido; o Multiplayer e o Members reconhecem o convidado por ela.
+  guestSessionId: GUEST_IDENTITY_HEADERS.sessionId,
+  regularSessionId: REGULAR_SESSION_HEADER,
+  // Hora (segundos) da autenticação da sessão REGULAR (claim `auth_time`). Só acompanha o
+  // `x-auth-regular-session-id`; o Auth exige login recente do responsável por ela. De
+  // IDENTIDADE: o que o cliente mandar é removido antes da injeção (anti-spoof).
+  regularSessionAuthTime: REGULAR_SESSION_AUTH_TIME_HEADER,
+  sessionExpiresAt: SESSION_EXPIRATION_HEADER,
+  // Vínculos ATIVOS com instituições (claim `inst`, lote 10), no formato do core
+  // (`id:tipo:papel[:ano]` separados por vírgula). Presente só quando há algum, também no
+  // aluno do Kids. De IDENTIDADE: o que o navegador mandar é removido antes da injeção.
+  institutions: INSTITUTION_LINKS_HEADER,
+  // App da sessão (claim `app`, Jornada única J4b): kids, familia ou escola. O Members decide
+  // por ele onde vale um curso específico. De IDENTIDADE: o que o navegador mandar é removido.
+  app: SESSION_APP_HEADER,
 } as const
 
 const IDENTITY_HEADER_NAMES = Object.values(IDENTITY_HEADERS)
 
 /** Identidade resolvida a injetar (subset estrutural de AuthenticatedUser). */
 export interface IdentityHeaderInput {
+  regularSessionId?: string
+  regularSessionAuthTime?: number
+  sessionExpiresAt?: string
   id: string
   email: string
   firstName: string
@@ -106,9 +143,13 @@ export interface IdentityHeaderInput {
   profileName?: string
   profilePublic?: boolean
   impersonatorId?: string
-  kidsContext?: 'parent' | 'student'
+  kidsContext?: 'student' | 'school' | 'support'
+  kidsInstitutionId?: string
   desktopDeviceId?: string
-  kidsAuthTime?: number
+  kidsSessionId?: string
+  guestSessionId?: string
+  institutions?: readonly InstitutionLinkClaim[]
+  app?: SessionApp
 }
 
 /** Remove quaisquer headers de identidade da entrada (anti-spoof do cliente). */
@@ -124,7 +165,12 @@ export function stripIdentityHeaders(headers: Headers): void {
  * vazaria intacto nas rotas sem o inject — o contrato "este header só existe se
  * o gateway o pôs" quebraria em silêncio na primeira rota nova.
  */
-export const INTERNAL_TRUST_HEADERS = ['x-internal-token'] as const
+export const INTERNAL_TRUST_HEADERS = [
+  'x-internal-token',
+  // Virada, lote V1: o marcador da pausa planejada é do upstream (resposta); o cliente nunca o
+  // manda para o upstream.
+  PLANNED_PAUSE_HEADER,
+] as const
 
 /** Remove os headers de confiança interna da entrada (anti-spoof do cliente). */
 export function stripInternalTrustHeaders(headers: Headers): void {
@@ -172,10 +218,36 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   if (user.impersonatorId) {
     headers.set(IDENTITY_HEADERS.impersonatorId, headerSafeValue(user.impersonatorId))
   }
+  if (user.sessionExpiresAt) headers.set(IDENTITY_HEADERS.sessionExpiresAt, user.sessionExpiresAt)
   if (user.kidsContext) headers.set(IDENTITY_HEADERS.kidsContext, user.kidsContext)
+  if (
+    user.regularSessionId &&
+    !user.kidsContext &&
+    !user.desktopDeviceId &&
+    !user.impersonatorId &&
+    !user.accountId
+  ) {
+    headers.set(IDENTITY_HEADERS.regularSessionId, user.regularSessionId)
+    // Só ao lado do SID regular, e só um inteiro positivo de segundos.
+    if (
+      user.regularSessionAuthTime !== undefined &&
+      Number.isSafeInteger(user.regularSessionAuthTime) &&
+      user.regularSessionAuthTime > 0
+    )
+      headers.set(IDENTITY_HEADERS.regularSessionAuthTime, String(user.regularSessionAuthTime))
+  }
+  if (user.kidsContext && user.kidsSessionId)
+    headers.set(IDENTITY_HEADERS.kidsSessionId, user.kidsSessionId)
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)
-  if (user.kidsContext === 'parent' && user.kidsAuthTime !== undefined)
-    headers.set(IDENTITY_HEADERS.kidsAuthTime, String(user.kidsAuthTime))
+  // O convidado: só junto da conta do responsável e nunca com outro contexto de sessão.
+  if (user.guestSessionId && user.accountId && !user.kidsContext && !user.desktopDeviceId)
+    headers.set(IDENTITY_HEADERS.guestSessionId, user.guestSessionId)
+  if (user.kidsContext === 'school' && user.kidsInstitutionId)
+    headers.set(IDENTITY_HEADERS.kidsInstitutionId, user.kidsInstitutionId)
+  // Vínculos com instituições: só quando há algum (o formato do core já descarta o inválido).
+  const institutions = formatInstitutionLinksHeader(user.institutions ?? [])
+  if (institutions) headers.set(IDENTITY_HEADERS.institutions, institutions)
+  if (user.app) headers.set(IDENTITY_HEADERS.app, user.app)
 }
 
 /**

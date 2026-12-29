@@ -1,0 +1,50 @@
+name: Diagnóstico de memória da tipagem Members
+
+# Instrumentação escopada à alteração deste diagnóstico; também admite despacho após entrar na main.
+# A comparação mantém o mesmo heap; a terceira execução também qualifica a fixture de headers.
+# Não substitui nenhum check e não contém implantação.
+on:
+  push:
+    branches: [staging]
+    paths: ['.github/workflows/members-types-profile.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: members-types-profile-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências congeladas
+        run: bun install --frozen-lockfile
+      - name: Registrar compilação completa com heap e configurações atuais
+        shell: bash
+        run: |
+          ulimit -c 0
+          mkdir -p .cache/fase1-familias/members-types-profile
+          /usr/bin/time -v bun run --cwd packages/members typecheck \
+            --generateTrace "$GITHUB_WORKSPACE/.cache/fase1-familias/members-types-profile/trace" \
+            --extendedDiagnostics 2>&1 | tee .cache/fase1-familias/members-types-profile/compiler.log
+      - name: Guardar rastreio mesmo quando o compilador não concluir
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: members-types-profile-${{ github.sha }}
+          path: .cache/fase1-familias/members-types-profile
+          if-no-files-found: warn
+          retention-days: 3

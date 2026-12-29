@@ -1,0 +1,1636 @@
+[
+  {
+    "id": "funcoes-1",
+    "version": 1,
+    "title": "Uma regra, muitos valores",
+    "skillId": "funcoes",
+    "objective": "Avaliar funções, ler domínio e imagem e reconhecer quando uma relação é função.",
+    "introduction": "Uma função associa a cada entrada exatamente uma saída. Avaliar é substituir; o domínio é o conjunto das entradas permitidas e a imagem é o conjunto das saídas que de fato aparecem.",
+    "lab": null,
+    "free": true,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "funcoes-1-1",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:avaliar",
+        "prompt": "Se f(x) = 3x − 5, quanto vale f(4)?",
+        "explanation": "3 × 4 − 5 = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função associa a cada entrada exatamente uma saída.",
+          "Confira cada etapa. 3 × 4 − 5 = 7."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 17,
+            "feedback": "Somou 5 em vez de subtrair."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-1-2",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:avaliar",
+        "prompt": "Se g(x) = x² − 2x, então g(−3) vale:",
+        "explanation": "(−3)² − 2 × (−3) = 9 + 6 = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função associa a cada entrada exatamente uma saída.",
+          "Confira cada etapa. (−3)² − 2 × (−3) = 9 + 6 = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3", "−15", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "3": "3 usou (−3)² = 9 e −2 × 3 = −6 com sinal errado. (−3)² − 2 × (−3) = 9 + 6 = 15.",
+          "−15": "−15 errou dois sinais: usou (−3)² = −9 e −2 × (−3) = −6. (−3)² − 2 × (−3) = 9 + 6 = 15."
+        }
+      },
+      {
+        "id": "funcoes-1-3",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:avaliar",
+        "prompt": "Se f(x) = 2x + 1, para qual valor de x temos f(x) = 15?",
+        "explanation": "2x + 1 = 15 dá 2x = 14, x = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função associa a cada entrada exatamente uma saída.",
+          "Confira cada etapa. 2x + 1 = 15 dá 2x = 14, x = 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 31,
+            "feedback": "Calculou f(15) em vez de resolver f(x) = 15."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-1-4",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:funcao-ou-nao",
+        "prompt": "Qual destas relações NÃO é uma função de x?",
+        "explanation": "A relação y² = x associa a cada x os dois números y cujo quadrado é x. Para x = 4, dá y = 2 e y = −2: duas saídas para uma entrada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função associa a cada entrada exatamente uma saída.",
+          "Confira cada etapa. A relação y² = x associa a cada x os dois números y cujo quadrado é x. Para x = 4, dá y = 2 e y = −2: duas saídas para uma entrada."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["y = x², para x real", "y = √x, para x > 0", "y² = x, para x > 0"],
+        "answer": "y² = x, para x > 0",
+        "misconceptions": {
+          "y = x², para x real": "y = x² dá uma única saída para cada x. A relação y² = x associa a cada x os dois números y cujo quadrado é x. Para x = 4, dá y = 2 e y = −2: duas saídas para uma entrada.",
+          "y = √x, para x > 0": "√x é, por definição, a raiz não negativa: dá uma única saída para cada x. A relação y² = x associa a cada x os dois números y cujo quadrado é x. Para x = 4, dá y = 2 e y = −2: duas saídas para uma entrada."
+        }
+      },
+      {
+        "id": "funcoes-1-5",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:dominio-imagem",
+        "prompt": "Para f(x) = 1/(x − 3), qual é o único valor real que não pode ser entrada?",
+        "explanation": "O denominador não pode ser zero: x ≠ 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função associa a cada entrada exatamente uma saída.",
+          "Confira cada etapa. O denominador não pode ser zero: x ≠ 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 0,
+            "feedback": "0 é uma entrada válida: f(0) = −1/3. O problema é x = 3."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-1-6",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:dominio-imagem",
+        "prompt": "A imagem da função f(x) = x² + 1, com x real, é:",
+        "explanation": "x² ≥ 0, então x² + 1 ≥ 1, e 1 é atingido em x = 0.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função associa a cada entrada exatamente uma saída.",
+          "Confira cada etapa. x² ≥ 0, então x² + 1 ≥ 1, e 1 é atingido em x = 0."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Todos os reais",
+          "Todos os reais positivos",
+          "Todos os reais maiores ou iguais a 1"
+        ],
+        "answer": "Todos os reais maiores ou iguais a 1",
+        "misconceptions": {
+          "Todos os reais": "Valores abaixo de 1 nunca são atingidos. x² ≥ 0, então x² + 1 ≥ 1, e 1 é atingido em x = 0.",
+          "Todos os reais positivos": "Positivos entre 0 e 1 não são atingidos. x² ≥ 0, então x² + 1 ≥ 1, e 1 é atingido em x = 0."
+        }
+      },
+      {
+        "id": "funcoes-1-7",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:avaliar",
+        "prompt": "Se f(x) = x² e g(x) = x + 2, quanto vale f(g(1))?",
+        "explanation": "g(1) = 3; f(3) = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função associa a cada entrada exatamente uma saída.",
+          "Confira cada etapa. g(1) = 3; f(3) = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é g(f(1)) = 1 + 2; a ordem pedida é f depois de g."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-1-8",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:dominio-imagem",
+        "prompt": "Uma função f tem f(1) = 4, f(2) = 4 e f(3) = 5. É correto afirmar que:",
+        "explanation": "Repetir saída é permitido em função; injetora é que não pode.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função associa a cada entrada exatamente uma saída.",
+          "Confira cada etapa. Repetir saída é permitido em função; injetora é que não pode."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "f é injetora",
+          "f não é uma função, porque repete a saída 4",
+          "f não é injetora, porque duas entradas diferentes têm a mesma saída"
+        ],
+        "answer": "f não é injetora, porque duas entradas diferentes têm a mesma saída",
+        "misconceptions": {
+          "f não é uma função, porque repete a saída 4": "Função pode repetir saída; o que não pode é uma entrada ter duas saídas. Repetir saída é permitido em função; injetora é que não pode.",
+          "f é injetora": "Injetora exige saídas diferentes para entradas diferentes. Repetir saída é permitido em função; injetora é que não pode."
+        }
+      }
+    ]
+  },
+  {
+    "id": "funcoes-2",
+    "version": 1,
+    "title": "Retas e taxas",
+    "skillId": "funcoes",
+    "objective": "Trabalhar funções afins: coeficiente angular, intercepto, retas por dois pontos e crescimento.",
+    "introduction": "Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída. O b é o valor em x = 0. Dois pontos determinam a e b.",
+    "lab": null,
+    "free": true,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["funcoes-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "funcoes-2-1",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:afim",
+        "prompt": "Uma função afim tem f(0) = 3 e f(2) = 11. Qual é o coeficiente angular?",
+        "explanation": "(11 − 3) ÷ (2 − 0) = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída.",
+          "Confira cada etapa. (11 − 3) ÷ (2 − 0) = 4."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "8 é a variação de f; divida pela variação de x, que é 2."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-2-2",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:afim",
+        "prompt": "A reta que passa por (1, 5) e (3, 1) tem equação:",
+        "explanation": "a = (1 − 5) ÷ (3 − 1) = −2; 5 = −2 × 1 + b dá b = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída.",
+          "Confira cada etapa. a = (1 − 5) ÷ (3 − 1) = −2; 5 = −2 × 1 + b dá b = 7."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["y = −2x + 7", "y = 2x + 3", "y = −2x + 3"],
+        "answer": "y = −2x + 7",
+        "misconceptions": {
+          "y = 2x + 3": "Com a = 2 a reta seria crescente, mas y diminui quando x aumenta. a = (1 − 5) ÷ (3 − 1) = −2; 5 = −2 × 1 + b dá b = 7.",
+          "y = −2x + 3": "b = 3 não satisfaz (1, 5): −2 + 3 = 1. a = (1 − 5) ÷ (3 − 1) = −2; 5 = −2 × 1 + b dá b = 7."
+        }
+      },
+      {
+        "id": "funcoes-2-3",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:afim",
+        "prompt": "Um táxi cobra R$ 5 de bandeirada mais R$ 3 por quilômetro. Quantos quilômetros custam R$ 35?",
+        "explanation": "5 + 3k = 35 dá k = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída.",
+          "Confira cada etapa. 5 + 3k = 35 dá k = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11.67,
+            "feedback": "Dividiu 35 por 3 sem tirar a bandeirada."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-2-4",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:afim",
+        "prompt": "Se f(x) = ax + b é decrescente e f(0) = 2, então:",
+        "explanation": "Decrescente significa a negativo; f(0) = b = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída.",
+          "Confira cada etapa. Decrescente significa a negativo; f(0) = b = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["a > 0 e b = 2", "a < 0 e b = 0", "a < 0 e b = 2"],
+        "answer": "a < 0 e b = 2",
+        "misconceptions": {
+          "a > 0 e b = 2": "a > 0 daria função crescente. Decrescente significa a negativo; f(0) = b = 2.",
+          "a < 0 e b = 0": "f(0) = b, e f(0) = 2. Decrescente significa a negativo; f(0) = b = 2."
+        }
+      },
+      {
+        "id": "funcoes-2-5",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:afim",
+        "prompt": "A reta y = 2x − 6 corta o eixo x em qual valor de x?",
+        "explanation": "2x − 6 = 0 dá x = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída.",
+          "Confira cada etapa. 2x − 6 = 0 dá x = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -6,
+            "feedback": "−6 é onde a reta corta o eixo y (x = 0)."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-2-6",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:afim",
+        "prompt": "Duas retas: y = 3x + 1 e y = 3x − 4. Elas:",
+        "explanation": "Mesmo coeficiente angular (3) e interceptos diferentes (1 e −4): nunca se encontram.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída.",
+          "Confira cada etapa. Mesmo coeficiente angular (3) e interceptos diferentes (1 e −4): nunca se encontram."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Se cruzam em x = 5", "São a mesma reta", "São paralelas e distintas"],
+        "answer": "São paralelas e distintas",
+        "misconceptions": {
+          "Se cruzam em x = 5": "3x + 1 = 3x − 4 não tem solução. Mesmo coeficiente angular (3) e interceptos diferentes (1 e −4): nunca se encontram.",
+          "São a mesma reta": "Interceptos diferentes: retas diferentes. Mesmo coeficiente angular (3) e interceptos diferentes (1 e −4): nunca se encontram."
+        }
+      },
+      {
+        "id": "funcoes-2-7",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:afim",
+        "prompt": "Uma piscina tem 200 litros e perde 8 litros por hora. Em quantas horas fica com 40 litros?",
+        "explanation": "200 − 8t = 40 dá t = 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída.",
+          "Confira cada etapa. 200 − 8t = 40 dá t = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 25,
+            "feedback": "25 seria o tempo até esvaziar por completo."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-2-8",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:afim",
+        "prompt": "O ponto onde as retas y = x + 2 e y = −x + 6 se cruzam é:",
+        "explanation": "x + 2 = −x + 6 dá x = 2; y = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída.",
+          "Confira cada etapa. x + 2 = −x + 6 dá x = 2; y = 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["(2, 8)", "(4, 2)", "(2, 4)"],
+        "answer": "(2, 4)",
+        "misconceptions": {
+          "(4, 2)": "(4, 2) troca as coordenadas. x + 2 = −x + 6 dá x = 2; y = 4.",
+          "(2, 8)": "Em x = 2 as duas retas valem 4, não 8. x + 2 = −x + 6 dá x = 2; y = 4."
+        }
+      }
+    ]
+  },
+  {
+    "id": "funcoes-3",
+    "version": 1,
+    "title": "Parábolas",
+    "skillId": "funcoes",
+    "objective": "Trabalhar funções quadráticas: raízes, vértice, concavidade e valor máximo ou mínimo.",
+    "introduction": "f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0. O vértice fica em x = −b/(2a) e é o ponto de mínimo ou de máximo. As raízes, se existem, são simétricas em relação ao eixo da parábola, a reta vertical que passa pelo vértice.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["funcoes-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "funcoes-3-1",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "Qual é a abscissa (x) do vértice da parábola y = x² − 6x + 5?",
+        "explanation": "x = −b/(2a) = 6/2 = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0.",
+          "Confira cada etapa. x = −b/(2a) = 6/2 = 3."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -3,
+            "feedback": "O sinal: −b/(2a) = −(−6)/2 = 3."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-3-2",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "As raízes de x² − 6x + 5 = 0 são:",
+        "explanation": "Produto 5, soma 6: 1 e 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0.",
+          "Confira cada etapa. Produto 5, soma 6: 1 e 5."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1 e 5", "2 e 3", "−1 e −5"],
+        "answer": "1 e 5",
+        "misconceptions": {
+          "−1 e −5": "−1 e −5 têm soma −6; a soma deve ser 6. Produto 5, soma 6: 1 e 5.",
+          "2 e 3": "2 e 3 têm produto 6, não 5. Produto 5, soma 6: 1 e 5."
+        }
+      },
+      {
+        "id": "funcoes-3-3",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "Qual é o valor mínimo de f(x) = x² − 6x + 5?",
+        "explanation": "No vértice x = 3: f(3) = 9 − 18 + 5 = −4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0.",
+          "Confira cada etapa. No vértice x = 3: f(3) = 9 − 18 + 5 = −4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": -4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é onde o mínimo acontece; o valor mínimo é f(3) = −4."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-3-4",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "A parábola y = −2x² + 8x tem:",
+        "explanation": "a < 0: máximo. x = −8/(−4) = 2; y = −8 + 16 = 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0.",
+          "Confira cada etapa. a < 0: máximo. x = −8/(−4) = 2; y = −8 + 16 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Ponto de mínimo em x = 2",
+          "Ponto de máximo em x = 4",
+          "Ponto de máximo em x = 2, com valor 8"
+        ],
+        "answer": "Ponto de máximo em x = 2, com valor 8",
+        "misconceptions": {
+          "Ponto de mínimo em x = 2": "Com a negativo a parábola é para baixo: é máximo. a < 0: máximo. x = −8/(−4) = 2; y = −8 + 16 = 8.",
+          "Ponto de máximo em x = 4": "x = 4 é uma raiz, não o vértice. a < 0: máximo. x = −8/(−4) = 2; y = −8 + 16 = 8."
+        }
+      },
+      {
+        "id": "funcoes-3-5",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "Uma parábola tem raízes 2 e 8. Qual é a abscissa do vértice?",
+        "explanation": "O vértice fica no meio das raízes: (2 + 8) ÷ 2 = 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0.",
+          "Confira cada etapa. O vértice fica no meio das raízes: (2 + 8) ÷ 2 = 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 é a soma das raízes; o vértice fica na metade."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-3-6",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "Para que valores de k a equação x² + 4x + k = 0 tem duas raízes reais distintas?",
+        "explanation": "Discriminante 16 − 4k > 0 dá k < 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0.",
+          "Confira cada etapa. Discriminante 16 − 4k > 0 dá k < 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["k = 4", "k > 4", "k < 4"],
+        "answer": "k < 4",
+        "misconceptions": {
+          "k > 4": "k > 4 deixa o discriminante negativo: sem raízes reais. Discriminante 16 − 4k > 0 dá k < 4.",
+          "k = 4": "k = 4 dá uma raiz dupla. Discriminante 16 − 4k > 0 dá k < 4."
+        }
+      },
+      {
+        "id": "funcoes-3-7",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "Um retângulo tem perímetro 20. Qual é a maior área possível?",
+        "explanation": "Lados x e 10 − x; área x(10 − x) tem máximo em x = 5: 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0.",
+          "Confira cada etapa. Lados x e 10 − x; área x(10 − x) tem máximo em x = 5: 25."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 100,
+            "feedback": "100 = 10² usa o semiperímetro como lado; com perímetro 20 o quadrado tem lado 5 e área 25."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-3-8",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "Se f(x) = ax² + bx + c, com a ≠ 0, tem f(1) = f(5), então o vértice está em:",
+        "explanation": "Valores iguais em pontos simétricos: o vértice é o ponto médio, 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0.",
+          "Confira cada etapa. Valores iguais em pontos simétricos: o vértice é o ponto médio, 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["x = 3", "x = 6", "x = 4"],
+        "answer": "x = 3",
+        "misconceptions": {
+          "x = 6": "6 é a soma; o vértice é a média. Valores iguais em pontos simétricos: o vértice é o ponto médio, 3.",
+          "x = 4": "4 não é o ponto médio de 1 e 5. Valores iguais em pontos simétricos: o vértice é o ponto médio, 3."
+        }
+      },
+      {
+        "id": "funcoes-3-9",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:metodo-organizado",
+        "prompt": "Organize os passos para achar o valor máximo de uma função quadrática com a < 0.",
+        "explanation": "Sem conferir o sinal de a, o vértice pode ser um mínimo; a substituição dá o valor e o contexto dá o sentido.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Conferir que a é negativo, para a parábola ter máximo → Calcular a abscissa do vértice, x = −b/(2a) → Substituir esse x na função → Interpretar o valor no contexto do problema."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Calcular a abscissa do vértice, x = −b/(2a)"
+          },
+          {
+            "id": "solve",
+            "label": "Substituir esse x na função"
+          },
+          {
+            "id": "verify",
+            "label": "Interpretar o valor no contexto do problema"
+          },
+          {
+            "id": "understand",
+            "label": "Conferir que a é negativo, para a parábola ter máximo"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "funcoes-3-10",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:argumentacao-1",
+        "prompt": "Explique por que uma relação que dá duas saídas para a mesma entrada não é função, com um exemplo.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a leitura do modelo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Função é uma regra que, dada a entrada, devolve uma única saída. Se y² = x, para x = 9 temos y = 3 e y = −3: a mesma entrada 9 leva a duas saídas. Não dá para dizer 'o valor' da função em 9, então não é função."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-4",
+    "version": 2,
+    "title": "Ler o gráfico",
+    "skillId": "funcoes",
+    "objective": "Extrair informações de gráficos: crescimento, sinal, máximos, interseções e transformações.",
+    "introduction": "Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos. Transformações como f(x) + k ou f(x − h) deslocam a curva sem mudar sua forma.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["funcoes-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "funcoes-4-1",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:grafico",
+        "prompt": "Observe f (contínua) e g (tracejada). Como o gráfico de g foi obtido a partir de f?",
+        "explanation": "Somar fora da função move o gráfico na vertical.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos.",
+          "Confira cada etapa. Somar fora da função move o gráfico na vertical."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "figure": {
+          "kind": "graph",
+          "title": "Compare f e g",
+          "description": "Eixo x horizontal e eixo y vertical. A linha contínua representa a primeira série; a tracejada, quando presente, representa a segunda. A tabela apresenta as coordenadas desenhadas.",
+          "x": {
+            "label": "x",
+            "min": -3,
+            "max": 3,
+            "step": 1
+          },
+          "y": {
+            "label": "y",
+            "min": -1,
+            "max": 7,
+            "step": 1
+          },
+          "series": [
+            {
+              "label": "f",
+              "points": [[-3, 3], [-2, 2], [-1, 1], [0, 0], [1, 1], [2, 2], [3, 3]]
+            },
+            {
+              "label": "g",
+              "points": [[-3, 6], [-2, 5], [-1, 4], [0, 3], [1, 4], [2, 5], [3, 6]]
+            }
+          ]
+        },
+        "type": "choice",
+        "options": [
+          "Deslocado 3 unidades para cima",
+          "Deslocado 3 unidades para a direita",
+          "Esticado 3 vezes"
+        ],
+        "answer": "Deslocado 3 unidades para cima",
+        "misconceptions": {
+          "Deslocado 3 unidades para a direita": "Para a direita seria f(x − 3). Somar fora da função move o gráfico na vertical.",
+          "Esticado 3 vezes": "Esticar seria 3f(x). Somar fora da função move o gráfico na vertical."
+        }
+      },
+      {
+        "id": "funcoes-4-2",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:grafico",
+        "prompt": "Leia a reta desenhada: qual é o valor de f(−1)?",
+        "explanation": "a = (0 − 4)/2 = −2; f(x) = −2x + 4; f(−1) = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos.",
+          "Confira cada etapa. a = (0 − 4)/2 = −2; f(x) = −2x + 4; f(−1) = 6."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "figure": {
+          "kind": "graph",
+          "title": "Uma reta",
+          "description": "Eixo x horizontal e eixo y vertical. A linha contínua representa a primeira série; a tracejada, quando presente, representa a segunda. A tabela apresenta as coordenadas desenhadas.",
+          "x": {
+            "label": "x",
+            "min": -1,
+            "max": 3,
+            "step": 1
+          },
+          "y": {
+            "label": "y",
+            "min": -2,
+            "max": 6,
+            "step": 1
+          },
+          "series": [
+            {
+              "label": "f",
+              "points": [[-1, 6], [0, 4], [1, 2], [2, 0], [3, -2]]
+            }
+          ]
+        },
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é f(1); em x = −1 a reta sobe para 6."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-4-3",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:grafico",
+        "prompt": "Qual fórmula corresponde à reta desenhada? Observe o ponto onde ela cruza o eixo x e o sinal de cada lado.",
+        "explanation": "1 − x é positivo antes de 1 e negativo depois.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos.",
+          "Confira cada etapa. 1 − x é positivo antes de 1 e negativo depois."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "figure": {
+          "kind": "graph",
+          "title": "Sinal da função",
+          "description": "Eixo x horizontal e eixo y vertical. A linha contínua representa a primeira série; a tracejada, quando presente, representa a segunda. A tabela apresenta as coordenadas desenhadas.",
+          "x": {
+            "label": "x",
+            "min": -2,
+            "max": 4,
+            "step": 1
+          },
+          "y": {
+            "label": "y",
+            "min": -3,
+            "max": 3,
+            "step": 1
+          },
+          "series": [
+            {
+              "label": "f",
+              "points": [[-2, 3], [-1, 2], [0, 1], [1, 0], [2, -1], [3, -2], [4, -3]]
+            }
+          ]
+        },
+        "type": "choice",
+        "options": ["f(x) = (x − 1)²", "f(x) = 1 − x", "f(x) = x − 1"],
+        "answer": "f(x) = 1 − x",
+        "misconceptions": {
+          "f(x) = x − 1": "x − 1 é negativo antes de 1. 1 − x é positivo antes de 1 e negativo depois.",
+          "f(x) = (x − 1)²": "(x − 1)² nunca é negativo. 1 − x é positivo antes de 1 e negativo depois."
+        }
+      },
+      {
+        "id": "funcoes-4-4",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:grafico",
+        "prompt": "Compare os vértices de f (contínua) e g (tracejada). O gráfico de g está:",
+        "explanation": "f(x − 2) atinge em x o valor que f atingia em x − 2: a curva anda para a direita.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos.",
+          "Confira cada etapa. f(x − 2) atinge em x o valor que f atingia em x − 2: a curva anda para a direita."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "figure": {
+          "kind": "graph",
+          "title": "Compare os vértices de f e g",
+          "description": "Eixo x horizontal e eixo y vertical. A linha contínua representa a primeira série; a tracejada, quando presente, representa a segunda. A tabela apresenta as coordenadas desenhadas.",
+          "x": {
+            "label": "x",
+            "min": -2,
+            "max": 4,
+            "step": 1
+          },
+          "y": {
+            "label": "y",
+            "min": -1,
+            "max": 5,
+            "step": 1
+          },
+          "series": [
+            {
+              "label": "f",
+              "points": [[-2, 2], [-1, 1], [0, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+            },
+            {
+              "label": "g",
+              "points": [[-2, 4], [-1, 3], [0, 2], [1, 1], [2, 0], [3, 1], [4, 2]]
+            }
+          ]
+        },
+        "type": "choice",
+        "options": [
+          "Deslocado 2 unidades para a esquerda",
+          "Deslocado 2 unidades para baixo",
+          "Deslocado 2 unidades para a direita"
+        ],
+        "answer": "Deslocado 2 unidades para a direita",
+        "misconceptions": {
+          "Deslocado 2 unidades para a esquerda": "Para a esquerda seria f(x + 2). f(x − 2) atinge em x o valor que f atingia em x − 2: a curva anda para a direita.",
+          "Deslocado 2 unidades para baixo": "Para baixo seria f(x) − 2. f(x − 2) atinge em x o valor que f atingia em x − 2: a curva anda para a direita."
+        }
+      },
+      {
+        "id": "funcoes-4-5",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:grafico",
+        "prompt": "Observe a parábola. Qual é a distância, no eixo x, entre os dois pontos em que ela cruza esse eixo?",
+        "explanation": "Raízes −2 e 2: distância 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos.",
+          "Confira cada etapa. Raízes −2 e 2: distância 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "figure": {
+          "kind": "graph",
+          "title": "Interseções com o eixo x",
+          "description": "Eixo x horizontal e eixo y vertical. A linha contínua representa a primeira série; a tracejada, quando presente, representa a segunda. A tabela apresenta as coordenadas desenhadas.",
+          "x": {
+            "label": "x",
+            "min": -3,
+            "max": 3,
+            "step": 1
+          },
+          "y": {
+            "label": "y",
+            "min": -4,
+            "max": 5,
+            "step": 1
+          },
+          "series": [
+            {
+              "label": "f",
+              "points": [
+                [-3, 5],
+                [-2.75, 3.5625],
+                [-2.5, 2.25],
+                [-2.25, 1.0625],
+                [-2, 0],
+                [-1.75, -0.9375],
+                [-1.5, -1.75],
+                [-1.25, -2.4375],
+                [-1, -3],
+                [-0.75, -3.4375],
+                [-0.5, -3.75],
+                [-0.25, -3.9375],
+                [0, -4],
+                [0.25, -3.9375],
+                [0.5, -3.75],
+                [0.75, -3.4375],
+                [1, -3],
+                [1.25, -2.4375],
+                [1.5, -1.75],
+                [1.75, -0.9375],
+                [2, 0],
+                [2.25, 1.0625],
+                [2.5, 2.25],
+                [2.75, 3.5625],
+                [3, 5]
+              ]
+            }
+          ]
+        },
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é uma das raízes; a distância entre −2 e 2 é 4."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-4-6",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:grafico",
+        "prompt": "Compare as duas retas. Mantendo cada x e trocando o sinal de y, o gráfico de g (tracejada) é o de f (contínua):",
+        "explanation": "Trocar o sinal da saída vira o gráfico de cabeça para baixo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos.",
+          "Confira cada etapa. Trocar o sinal da saída vira o gráfico de cabeça para baixo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "figure": {
+          "kind": "graph",
+          "title": "Compare as ordenadas de f e g",
+          "description": "Eixo x horizontal e eixo y vertical. A linha contínua representa a primeira série; a tracejada, quando presente, representa a segunda. A tabela apresenta as coordenadas desenhadas.",
+          "x": {
+            "label": "x",
+            "min": -2,
+            "max": 2,
+            "step": 1
+          },
+          "y": {
+            "label": "y",
+            "min": -3,
+            "max": 3,
+            "step": 1
+          },
+          "series": [
+            {
+              "label": "f",
+              "points": [[-2, -1], [-1, 0], [0, 1], [1, 2], [2, 3]]
+            },
+            {
+              "label": "g",
+              "points": [[-2, 1], [-1, 0], [0, -1], [1, -2], [2, -3]]
+            }
+          ]
+        },
+        "type": "choice",
+        "options": [
+          "Refletido em relação ao eixo x",
+          "Deslocado para baixo",
+          "Refletido em relação ao eixo y"
+        ],
+        "answer": "Refletido em relação ao eixo x",
+        "misconceptions": {
+          "Refletido em relação ao eixo y": "Reflexão no eixo y seria f(−x). Trocar o sinal da saída vira o gráfico de cabeça para baixo.",
+          "Deslocado para baixo": "Deslocar seria somar constante. Trocar o sinal da saída vira o gráfico de cabeça para baixo."
+        }
+      },
+      {
+        "id": "funcoes-4-7",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:grafico",
+        "prompt": "Leia a parábola desenhada. Use sua simetria em relação a x = 2: qual é o valor de f(4)?",
+        "explanation": "4 é simétrico de 0 em relação a x = 2: f(4) = f(0) = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos.",
+          "Confira cada etapa. 4 é simétrico de 0 em relação a x = 2: f(4) = f(0) = 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "figure": {
+          "kind": "graph",
+          "title": "Uma parábola simétrica",
+          "description": "Eixo x horizontal e eixo y vertical. A linha contínua representa a primeira série; a tracejada, quando presente, representa a segunda. A tabela apresenta as coordenadas desenhadas.",
+          "x": {
+            "label": "x",
+            "min": 0,
+            "max": 4,
+            "step": 1
+          },
+          "y": {
+            "label": "y",
+            "min": -1,
+            "max": 4,
+            "step": 1
+          },
+          "series": [
+            {
+              "label": "f",
+              "points": [
+                [0, 3],
+                [0.25, 2.0625],
+                [0.5, 1.25],
+                [0.75, 0.5625],
+                [1, 0],
+                [1.25, -0.4375],
+                [1.5, -0.75],
+                [1.75, -0.9375],
+                [2, -1],
+                [2.25, -0.9375],
+                [2.5, -0.75],
+                [2.75, -0.4375],
+                [3, 0],
+                [3.25, 0.5625],
+                [3.5, 1.25],
+                [3.75, 2.0625],
+                [4, 3]
+              ]
+            }
+          ]
+        },
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -1,
+            "feedback": "−1 é o valor no vértice, em x = 2."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-4-8",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:grafico",
+        "prompt": "Observe as retas f e g. Prolongando-as em ambas as direções, quantas vezes elas se cruzam?",
+        "explanation": "Inclinações diferentes: um único ponto de encontro.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos.",
+          "Confira cada etapa. Inclinações diferentes: um único ponto de encontro."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "figure": {
+          "kind": "graph",
+          "title": "Encontro das retas",
+          "description": "Eixo x horizontal e eixo y vertical. A linha contínua representa a primeira série; a tracejada, quando presente, representa a segunda. A tabela apresenta as coordenadas desenhadas.",
+          "x": {
+            "label": "x",
+            "min": 0,
+            "max": 4,
+            "step": 1
+          },
+          "y": {
+            "label": "y",
+            "min": 0,
+            "max": 4,
+            "step": 1
+          },
+          "series": [
+            {
+              "label": "f",
+              "points": [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+            },
+            {
+              "label": "g",
+              "points": [[0, 4], [1, 3], [2, 2], [3, 1], [4, 0]]
+            }
+          ]
+        },
+        "type": "choice",
+        "options": ["Duas vezes", "Exatamente uma vez", "Nenhuma"],
+        "answer": "Exatamente uma vez",
+        "misconceptions": {
+          "Nenhuma": "Retas com inclinações diferentes sempre se cruzam. Inclinações diferentes: um único ponto de encontro.",
+          "Duas vezes": "Duas retas se cruzam no máximo uma vez. Inclinações diferentes: um único ponto de encontro."
+        }
+      },
+      {
+        "id": "funcoes-4-9",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Ler o gráfico”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "funcoes-4-10",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:argumentacao-2",
+        "prompt": "Explique por que o vértice de uma parábola fica no ponto médio das raízes.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a leitura do modelo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Uma parábola é simétrica em relação à reta vertical que passa pelo vértice. As raízes são pontos onde a função vale zero, e valores iguais aparecem em pontos simétricos. Então as duas raízes estão à mesma distância do eixo de simetria, e o vértice tem abscissa igual à média delas."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-5",
+    "version": 1,
+    "title": "Funções para modelar",
+    "skillId": "funcoes",
+    "objective": "Traduzir situações em funções, compor, inverter e decidir com o modelo.",
+    "introduction": "Modelar é escolher a função que descreve a situação e depois perguntar a ela. Compor funções encadeia processos; inverter responde 'que entrada dá esta saída'. O modelo tem limites, e vale dizer quais.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["funcoes-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "funcoes-5-1",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "Uma loja vende x unidades a R$ (50 − x) cada. Qual é a quantidade que maximiza a receita x(50 − x)?",
+        "explanation": "Parábola com raízes 0 e 50: vértice em 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Modelar é escolher a função que descreve a situação e depois perguntar a ela.",
+          "Confira cada etapa. Parábola com raízes 0 e 50: vértice em 25."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 50,
+            "feedback": "Em x = 50 o preço é zero e a receita também."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-5-2",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "Se f(x) = 2x + 3, a função inversa é:",
+        "explanation": "Trocando x e y: x = 2y + 3, y = (x − 3)/2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Modelar é escolher a função que descreve a situação e depois perguntar a ela.",
+          "Confira cada etapa. Trocando x e y: x = 2y + 3, y = (x − 3)/2."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["f⁻¹(x) = (x − 3)/2", "f⁻¹(x) = 1/(2x + 3)", "f⁻¹(x) = (x + 3)/2"],
+        "answer": "f⁻¹(x) = (x − 3)/2",
+        "misconceptions": {
+          "f⁻¹(x) = (x + 3)/2": "Teste: f(0) = 3, então f⁻¹(3) deve ser 0, e (3 + 3)/2 = 3. Trocando x e y: x = 2y + 3, y = (x − 3)/2.",
+          "f⁻¹(x) = 1/(2x + 3)": "1/f não é a inversa. Trocando x e y: x = 2y + 3, y = (x − 3)/2."
+        }
+      },
+      {
+        "id": "funcoes-5-3",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "Um plano de celular cobra R$ 30 fixos mais R$ 0,50 por minuto. Outro cobra R$ 0,80 por minuto sem taxa fixa. Com quantos minutos os dois planos custam o mesmo?",
+        "explanation": "30 + 0,5m = 0,8m dá m = 100; com mais minutos que isso, o primeiro fica mais barato.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Modelar é escolher a função que descreve a situação e depois perguntar a ela.",
+          "Confira cada etapa. 30 + 0,5m = 0,8m dá m = 100; com mais minutos que isso, o primeiro fica mais barato."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 100,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 = 30 ÷ 0,5 ignora que o segundo plano também cobra por minuto."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-5-4",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "Se f(x) = x + 1 e g(x) = 2x, então (g ∘ f)(x) = g(f(x)) é:",
+        "explanation": "g(f(x)) = 2(x + 1) = 2x + 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Modelar é escolher a função que descreve a situação e depois perguntar a ela.",
+          "Confira cada etapa. g(f(x)) = 2(x + 1) = 2x + 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["x + 2", "2x + 1", "2x + 2"],
+        "answer": "2x + 2",
+        "misconceptions": {
+          "2x + 1": "2x + 1 é f(g(x)). g(f(x)) = 2(x + 1) = 2x + 2.",
+          "x + 2": "x + 2 é f(f(x)); g nem foi aplicada. g(f(x)) = 2(x + 1) = 2x + 2."
+        }
+      },
+      {
+        "id": "funcoes-5-5",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "A temperatura em Fahrenheit é F = 1,8C + 32. Qual temperatura em Celsius corresponde a 212 °F?",
+        "explanation": "1,8C = 180 dá C = 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Modelar é escolher a função que descreve a situação e depois perguntar a ela.",
+          "Confira cada etapa. 1,8C = 180 dá C = 100."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 100,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 413.6,
+            "feedback": "Aplicou a fórmula no sentido errado: 1,8 × 212 + 32."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-5-6",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "Uma bola é lançada e sua altura é h(t) = −5t² + 20t. Em que instante ela volta ao chão?",
+        "explanation": "−5t² + 20t = 0 dá t = 0 ou t = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Modelar é escolher a função que descreve a situação e depois perguntar a ela.",
+          "Confira cada etapa. −5t² + 20t = 0 dá t = 0 ou t = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["t = 2", "t = 20", "t = 4"],
+        "answer": "t = 4",
+        "misconceptions": {
+          "t = 2": "t = 2 é o instante de altura máxima. −5t² + 20t = 0 dá t = 0 ou t = 4.",
+          "t = 20": "20 é o coeficiente, não um instante. −5t² + 20t = 0 dá t = 0 ou t = 4."
+        }
+      },
+      {
+        "id": "funcoes-5-7",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "Na mesma bola, h(t) = −5t² + 20t, qual é a altura máxima, em metros?",
+        "explanation": "Em t = 2: −20 + 40 = 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Modelar é escolher a função que descreve a situação e depois perguntar a ela.",
+          "Confira cada etapa. Em t = 2: −20 + 40 = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é o instante; a altura é h(2) = 20."
+          }
+        ]
+      },
+      {
+        "id": "funcoes-5-8",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "Um modelo linear prevê que uma planta cresce 2 cm por semana para sempre. Qual é a limitação mais importante?",
+        "explanation": "Todo modelo tem um intervalo de validade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Modelar é escolher a função que descreve a situação e depois perguntar a ela.",
+          "Confira cada etapa. Todo modelo tem um intervalo de validade."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Funções lineares não servem para plantas",
+          "Nenhuma planta cresce para sempre; o modelo vale por um período",
+          "Deveria ser um crescimento exponencial sem fim"
+        ],
+        "answer": "Nenhuma planta cresce para sempre; o modelo vale por um período",
+        "misconceptions": {
+          "Funções lineares não servem para plantas": "Lineares servem bem por um tempo; o problema é estender demais. Todo modelo tem um intervalo de validade.",
+          "Deveria ser um crescimento exponencial sem fim": "Trocar por um crescimento exponencial sem fim piora o problema: nenhum crescimento dura para sempre. Todo modelo tem um intervalo de validade."
+        }
+      },
+      {
+        "id": "funcoes-5-9",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Funções para modelar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "funcoes-5-10",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:argumentacao-3",
+        "prompt": "Duas empresas de aluguel: uma cobra taxa fixa mais um valor por dia, a outra só um valor maior por dia. Explique como decidir qual é melhor.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a leitura do modelo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Escrevo o custo de cada uma como função dos dias: C1 = F + a·d e C2 = b·d, com b > a. Igualo para achar o ponto de empate: d = F/(b − a). Para menos dias que isso, a segunda é mais barata; para mais dias, a primeira. A decisão depende de quantos dias serão usados."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-recuperacao-1",
+    "version": 1,
+    "title": "Funções e gráficos: novo encontro 1",
+    "skillId": "funcoes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": true,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "funcoes-recuperacao-1-1",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:dominio-imagem",
+        "prompt": "Para f(x) = √(x − 7), qual é a menor entrada real permitida?",
+        "explanation": "É necessário x − 7 ≥ 0, logo x ≥ 7.",
+        "hints": [
+          "Verifique quais operações limitam as entradas.",
+          "Uma raiz quadrada real exige radicando não negativo; denominador não pode zerar.",
+          "É necessário x − 7 ≥ 0, logo x ≥ 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "funcoes-recuperacao-1-2",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "Uma receita é modelada por R(x) = −x² + 14x, com 0 ≤ x ≤ 14. Qual é o maior valor de R?",
+        "explanation": "R(x) = 49 − (x − 7)², cujo máximo é 49.",
+        "hints": [
+          "O vértice é o ponto de máximo ou mínimo da parábola.",
+          "Complete o quadrado ou use x = −b/(2a).",
+          "R(x) = 49 − (x − 7)², cujo máximo é 49."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 49,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "funcoes-recuperacao-1-3",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "f(x) = x − 3 e g(x) = x² + 1. Quanto vale g(f(8))?",
+        "explanation": "f(8) = 5, depois g(5) = 26.",
+        "hints": [
+          "Compor aplica primeiro a função de dentro.",
+          "Calcule a função de dentro e use seu resultado como entrada da função de fora.",
+          "f(8) = 5, depois g(5) = 26."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 26,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "funcoes-recuperacao-2",
+    "version": 1,
+    "title": "Funções e gráficos: novo encontro 2",
+    "skillId": "funcoes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": true,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "funcoes-recuperacao-2-1",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:dominio-imagem",
+        "prompt": "Para g(x) = 5/(2x + 6), qual é a única entrada real proibida?",
+        "explanation": "2x + 6 = 0 em x = −3.",
+        "hints": [
+          "Verifique quais operações limitam as entradas.",
+          "Uma raiz quadrada real exige radicando não negativo; denominador não pode zerar.",
+          "2x + 6 = 0 em x = −3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": -3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "funcoes-recuperacao-2-2",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:quadratica",
+        "prompt": "Qual é o menor valor de f(x) = (x + 4)² + 6, para x real?",
+        "explanation": "O quadrado vale no mínimo zero, em x = −4; o mínimo é 6.",
+        "hints": [
+          "O vértice é o ponto de máximo ou mínimo da parábola.",
+          "Complete o quadrado ou use x = −b/(2a).",
+          "O quadrado vale no mínimo zero, em x = −4; o mínimo é 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "funcoes-recuperacao-2-3",
+        "skillId": "funcoes",
+        "familyId": "funcoes:learn:modelar",
+        "prompt": "Uma máquina faz y = 4x − 7. Qual entrada produz saída 45?",
+        "explanation": "4x = 52, então x = 13.",
+        "hints": [
+          "Compor aplica primeiro a função de dentro.",
+          "Na inversa, desfaça as operações na ordem contrária.",
+          "4x = 52, então x = 13."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

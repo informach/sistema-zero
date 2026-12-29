@@ -3,7 +3,7 @@ import { studioProDigest } from '@sistemazero/core/studio/pro-revision'
 import { buildProRuntimeBridgeScript } from '@sistemazero/core/studio/pro-runtime-bridge'
 import type { WebContainerProcess } from '@webcontainer/api'
 import { type JSX, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
-import { Button } from '#ui'
+import { AvisoDaArea, Button } from '#ui'
 import { ProStageState } from '../../components/preview/ProStageState'
 import { canBootWebContainer } from '../../components/terminal/webContainerClient'
 import { javaScriptProject } from '../../core/editableProject'
@@ -34,6 +34,7 @@ import { isProConsoleMessage, proPageLoadedAt } from './proConsoleBridge'
 import { useProPreviewDevtools } from './proPreviewDevtools'
 import { RemoteProPreview } from './RemoteProPreview'
 import { useProGameStorage } from './useProGameStorage'
+import { useProMultiplayerDocument } from './useProMultiplayerDocument'
 
 /**
  * `stopped` = a criança apertou Parar (redesenho de 11/2026): a cleanup do efeito matou install e
@@ -90,6 +91,8 @@ export function ProPreview(): JSX.Element {
           : null,
     [hostRuntime, regionalScope],
   )
+  // MP-50: o documento da partida (quatro telas e sala) sai daqui, com o compilador do editor.
+  useProMultiplayerDocument(hostRuntime)
   const { candidate: selection, mode, select, close, report } = useProCandidatePreview()
   const candidate = selection?.kind === 'python' ? null : selection
   const candidateActive = candidate !== null && mode === 'candidate'
@@ -227,30 +230,25 @@ function ProToolchainGate({ children, active }: { children: ReactNode; active: b
   if (!active) return null
   const error = issue ?? (failure?.project === project ? failure.message : null)
   return (
-    <div
-      role={error ? 'alert' : 'status'}
-      className="grid h-full place-content-center gap-3 p-4 text-center text-sm"
-    >
-      <p>
+    <div className="grid h-full place-content-center p-4">
+      <AvisoDaArea
+        urgente={Boolean(error)}
+        tentarDeNovo={
+          error
+            ? () => {
+                void studioProDigest(sourceKey).then((key) => {
+                  repaired.delete(key)
+                  setAttempt((value) => value + 1)
+                })
+              }
+            : undefined
+        }
+      >
         {error ??
           (editingAccess === 'author'
             ? 'Preparando a atualização segura do ambiente Pro…'
             : 'Aguarde a autoria para atualizar o ambiente Pro.')}
-      </p>
-      {error && (
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => {
-            void studioProDigest(sourceKey).then((key) => {
-              repaired.delete(key)
-              setAttempt((value) => value + 1)
-            })
-          }}
-        >
-          Tentar novamente
-        </Button>
-      )}
+      </AvisoDaArea>
     </div>
   )
 }

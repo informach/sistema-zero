@@ -1,0 +1,251 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-41-divisao-euclidiana",
+  "title": "Dividir em etapas e interpretar o resto",
+  "blocks": [
+    {
+      "key": "video-41-ideia",
+      "plannedVideo": "Título: Um resto só\n\nFala integral e direção visual no roteiro 41-divisao-euclidiana.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-41-aplicar",
+      "plannedVideo": "Título: Os grupos ou só o que sobra\n\nFala integral e direção visual no roteiro 41-divisao-euclidiana.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a é igual a b vezes q, mais r, com r maior ou igual a zero e menor que b.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é o resto de 6053 dividido por 9? Tire grupos de 9 do estoque.",
+                "hints": [
+                  "Comece pelos grupos grandes.",
+                  "Quando não couber, passe para os menores."
+                ],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 1,
+                  "dividendo": 6053,
+                  "divisor": 9,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "6053 ÷ 9: o número de grupos passa de 600?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "O resto da divisão por 9 é a soma dos algarismos do número.",
+                    "casos": ["6053 ÷ 9", "1203 ÷ 9", "6053 ÷ 7"],
+                    "pergunta": "Quando a soma dos algarismos é mesmo o resto por 9?",
+                    "condicoes": [
+                      "Quando o número tem 4 algarismos.",
+                      "Quando a soma dos algarismos é menor que 9.",
+                      "Quando o número é ímpar."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 672,
+                      "erros": [
+                        {
+                          "valor": 6048,
+                          "fala": "6048 é o que os grupos usaram. Aqui vai quantos grupos."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Cada toque vale 100, 10 ou 1 grupo, pelo tamanho. Confira as tiradas de cada tamanho."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é o tamanho do grupo. Aqui vai quantos grupos."
+                        }
+                      ],
+                      "outro": "Confira: some os grupos de cada etapa."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 é a soma dos algarismos de 6053. O resto tem de ser menor que 9."
+                        }
+                      ],
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 6053 = 9 × 672 + 5. Sobram 5: o resto é 5, menor que 9.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "6 + 0 + 5 + 3 = 14, mas o resto é 5: em 14 ainda cabe um grupo de 9. A afirmação cai!",
+                      "1 + 2 + 0 + 3 = 6, e 1203 = 9 × 133 + 6. Este caso só confirma.",
+                      "A afirmação fala da divisão por 9, não por 7: nem testa."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "6053 tem 4 algarismos, e a soma 14 não é o resto.",
+                      "Isso! 6053 = 9 × 672 + 5. Sobram 5: o resto é 5, menor que 9.",
+                      "6053 é ímpar, e a soma 14 passa do resto, 5."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: tire o que já é múltiplo de sete e olhe só o que sobra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 2026 dividido por 7. Tire os grupos de 7 do estoque.",
+                "hints": ["Tire 100 grupos de 7, depois grupos de 10, depois de 1. O que sobra?"],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 2,
+                  "dividendo": 2026,
+                  "divisor": 7,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "2026 ÷ 7: o resto pode passar de 6?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "O resto de uma soma por 7 é a soma dos restos das parcelas.",
+                    "casos": ["2026 + 2026", "2026 + 2029", "2026 ÷ 2"],
+                    "pergunta": "Quando o resto da soma é a soma dos restos?",
+                    "condicoes": [
+                      "Quando os dois números têm 4 algarismos.",
+                      "Quando os dois números passam de 7.",
+                      "Quando a soma dos restos é menor que 7."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 289,
+                          "fala": "289 são os grupos. A pergunta é o resto."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é o último algarismo de 2026, não o que sobra. Tire os grupos."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é a soma dos algarismos: essa conta serve para o 9, não para o 7."
+                        }
+                      ],
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 2026 = 7 × 289 + 3. O resto é 3, menor que 7.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Restos 3 e 3 somam 6, e 4052 = 7 × 578 + 6. Este caso só confirma.",
+                      "Restos 3 e 6 somam 9, mas 4055 = 7 × 579 + 2: em 9 ainda cabe um grupo de 7. A afirmação cai!",
+                      "Isso é uma divisão, não uma soma: nem testa a afirmação."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "2026 e 2029 têm 4 algarismos, e 3 + 6 = 9 não é um resto por 7.",
+                      "2026 e 2029 passam de 7, e o resto da soma é 2, não 9.",
+                      "Isso! 2026 = 7 × 289 + 3. O resto é 3, menor que 7."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Um resto só",
+      "objective": "Dividir em etapas, tirando grupos de cem, de dez e de um, escrever o resultado como a = bq + r com 0 ≤ r < b, explicar por que essa condição torna o quociente e o resto únicos e achar o resto olhando só o que passa de um múltiplo do divisor.",
+      "intent": "explanation",
+      "blockKeys": ["video-41-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-41-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Os grupos ou só o que sobra",
+      "objective": "Dividir em etapas, tirando grupos de cem, de dez e de um, escrever o resultado como a = bq + r com 0 ≤ r < b, explicar por que essa condição torna o quociente e o resto únicos e achar o resto olhando só o que passa de um múltiplo do divisor.",
+      "intent": "explanation",
+      "blockKeys": ["video-41-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-41-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dividir em etapas, tirando grupos de cem, de dez e de um, escrever o resultado como a = bq + r com 0 ≤ r < b, explicar por que essa condição torna o quociente e o resto únicos e achar o resto olhando só o que passa de um múltiplo do divisor.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

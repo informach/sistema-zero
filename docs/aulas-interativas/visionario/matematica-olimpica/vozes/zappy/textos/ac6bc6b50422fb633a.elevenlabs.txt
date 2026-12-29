@@ -1,0 +1,1 @@
+[engaging, conversational voice] Você escolhe números inteiros quaisquer. No mínimo, quantos garantem dois com diferença múltipla de 6?

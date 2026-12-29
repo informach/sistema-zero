@@ -10,7 +10,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params
   const payload = (await req.json().catch(() => null)) as Record<string, unknown> | null
 
+  if (payload?.adjustToNetPaid !== undefined && typeof payload.adjustToNetPaid !== 'boolean') {
+    return NextResponse.json(
+      { error: { code: 'INVALID_ADJUSTMENT', message: 'Confirme a opção de ajuste do valor.' } },
+      { status: 400 },
+    )
+  }
   const body: SubstituteInvoiceBody = {}
+  if (payload?.adjustToNetPaid === true) body.adjustToNetPaid = true
   const customerName = str(payload?.customerName)
   if (customerName) body.customerName = customerName
   const customerDocument = str(payload?.customerDocument)
@@ -23,7 +30,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       {
         error: {
           code: 'NO_FIELDS',
-          message: 'Informe ao menos um campo a corrigir na nota substituta.',
+          message: 'Informe um campo a corrigir ou confirme o ajuste do valor líquido.',
         },
       },
       { status: 400 },

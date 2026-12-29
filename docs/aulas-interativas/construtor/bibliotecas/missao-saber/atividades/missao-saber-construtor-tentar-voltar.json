@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber",
+  "key": "missao-saber-construtor-tentar-voltar",
+  "contentVersion": 3,
+  "content": {
+    "title": "Tentar, voltar e encontrar",
+    "description": "Encontre uma rota com bloqueios e revise só a parte que precisa mudar.",
+    "objectives": [
+      {
+        "key": "objetivo-principal",
+        "observableResult": "Testar uma sequência, localizar um bloqueio e revisar comandos para alcançar o destino.",
+        "criterionKeys": ["resolver-desafio"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resolver-desafio",
+        "statement": "Testar uma sequência, localizar um bloqueio e revisar comandos para alcançar o destino.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["passos", "testar"],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF01CO03",
+        "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+        "practice": "playing"
+      },
+      {
+        "framework": "BNCC",
+        "code": "EF04MA16",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
+    "startingInstructions": "Encontre uma passagem de A até B sem atravessar os bloqueios. Teste, desfaça e tente outra direção. Use as dicas se precisar. Você pode salvar e continuar depois.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Quando houver um bloqueio, pergunte qual comando encontrou o problema. Incentive a criança a desfazer só o trecho necessário.",
+      "Conversa opcional: Qual parte você mudou depois de encontrar um bloqueio?",
+      "Para criar depois, se quiser: Desenhe um pequeno labirinto e explique uma pista que ajude alguém sem entregar o caminho."
+    ],
+    "professionalGuidance": [
+      "Observe se a revisão se apoia no resultado da tentativa. Não penalize o uso de desfazer; ele é parte do processo de depuração.",
+      "Conversa opcional: Qual parte você mudou depois de encontrar um bloqueio?",
+      "Extensão de criação: Desenhe um pequeno labirinto e explique uma pista que ajude alguém sem entregar o caminho."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Explorar em família",
+        "modality": "interactive",
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 8,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "As casas bloqueadas não podem fazer parte da rota.",
+          "Observe o ponto em que a sequência encontrou o problema.",
+          "Você pode manter a parte que funcionou e refazer só o restante."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Monte o caminho",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Encontre uma passagem de A até B sem atravessar os bloqueios. Teste, desfaça e tente outra direção.",
+                "hints": [
+                  "As casas bloqueadas não podem fazer parte da rota.",
+                  "Observe o ponto em que a sequência encontrou o problema.",
+                  "Você pode manter a parte que funcionou e refazer só o restante."
+                ],
+                "kind": "grid_path",
+                "config": {
+                  "bounds": {
+                    "minX": 0,
+                    "maxX": 4,
+                    "minY": 0,
+                    "maxY": 4
+                  },
+                  "start": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "target": {
+                    "x": 3,
+                    "y": 2
+                  },
+                  "obstacles": [
+                    {
+                      "x": 1,
+                      "y": 0
+                    },
+                    {
+                      "x": 1,
+                      "y": 1
+                    },
+                    {
+                      "x": 2,
+                      "y": 3
+                    }
+                  ],
+                  "allowedCommands": ["N", "E", "S", "W"],
+                  "maxCommands": 24
+                },
+                "solution": {
+                  "goal": "reach",
+                  "explanation": "Você encontrou uma passagem válida. Guardar o trecho que funciona ajuda a revisar uma sequência sem começar tudo de novo."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                  "sourceActivityId": "L07.labirinto-e-retrocesso",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Explorar com mediação",
+        "modality": "interactive",
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 8,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "As casas bloqueadas não podem fazer parte da rota.",
+          "Observe o ponto em que a sequência encontrou o problema.",
+          "Você pode manter a parte que funcionou e refazer só o restante."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Monte o caminho",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Encontre uma passagem de A até B sem atravessar os bloqueios. Teste, desfaça e tente outra direção.",
+                "hints": [
+                  "As casas bloqueadas não podem fazer parte da rota.",
+                  "Observe o ponto em que a sequência encontrou o problema.",
+                  "Você pode manter a parte que funcionou e refazer só o restante."
+                ],
+                "kind": "grid_path",
+                "config": {
+                  "bounds": {
+                    "minX": 0,
+                    "maxX": 4,
+                    "minY": 0,
+                    "maxY": 4
+                  },
+                  "start": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "target": {
+                    "x": 3,
+                    "y": 2
+                  },
+                  "obstacles": [
+                    {
+                      "x": 1,
+                      "y": 0
+                    },
+                    {
+                      "x": 1,
+                      "y": 1
+                    },
+                    {
+                      "x": 2,
+                      "y": 3
+                    }
+                  ],
+                  "allowedCommands": ["N", "E", "S", "W"],
+                  "maxCommands": 24
+                },
+                "solution": {
+                  "goal": "reach",
+                  "explanation": "Você encontrou uma passagem válida. Guardar o trecho que funciona ajuda a revisar uma sequência sem começar tudo de novo."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                  "sourceActivityId": "L07.labirinto-e-retrocesso",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 3,
+        "to": 5
+      },
+      "suggestedAges": {
+        "from": 9,
+        "to": 10
+      },
+      "primaryArea": "pc-programacao-depuracao",
+      "secondaryAreas": ["ma-localizacao-caminhos"],
+      "ageBand": "construtor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "construtor",
+          "topic": "Algoritmos com restrições",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "É necessário coordenar o destino, a posição atual e restrições do mapa, escolhendo e revendo uma rota. Não se exige uma solução ótima nem um algoritmo geral para todos os mapas.",
+          "objective": "Produzir, testar e revisar uma sequência de deslocamentos que contorne bloqueios até o destino.",
+          "prerequisites": [
+            "Ler comandos direcionais numa malha.",
+            "Reconhecer que casas bloqueadas não podem ser atravessadas."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
+    }
+  }
+}

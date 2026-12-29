@@ -49,8 +49,8 @@ try {
   await page.getByRole('button', { name: 'Privacidade', exact: true }).click()
   await page.getByRole('button', { name: 'Ativar métricas' }).click()
   await page.waitForResponse((r) => r.url().endsWith('/api/analytics/events') && r.status() === 200)
-  // A bio (26/11/2026) leva ao presente do guia e às duas ofertas do Desafio com a atribuição.
-  await page.locator('[data-analytics-id="bio-desafio-kids"]').click()
+  // A bio (26/11/2026) leva ao presente do guia e à assinatura do Kids e ao Desafio adulto com a atribuição.
+  await page.locator('[data-analytics-id="bio-assinatura-kids"]').click()
   await page.waitForURL('**/kids/desafio-primeiro-jogo/oferta**')
   assert.equal(new URL(page.url()).searchParams.get('utm_source'), 'qa_analytics')
   await page.goto(`${origin}/kids/comunidade-dos-criadores/oferta?utm_source=qa_analytics`)

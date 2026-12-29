@@ -188,7 +188,7 @@ Um item `file` precisa do
 `attachmentId` de um arquivo realmente anexado à aula. O manifesto não contém bytes nem URL privada.
 No Dia 1 do Desafio e na primeira aula de Corre, Dino! e O Jogo do Meu Jeito, os blocos dos
 cadernos já são criados com `items: []`. Os PDFs precisam ser enviados e vinculados no admin;
-o PDF vigente do Farol está em `docs/aulas-interativas/faisca/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf`. Gravar os vídeos de apresentação
+o PDF vigente do Farol está em `docs/aulas-interativas/arquivados/desafio-primeiro-jogo/passo-a-passo-do-projeto.pdf`. Gravar os vídeos de apresentação
 depois de anexar os arquivos reais. O material atual do Desafio é somente o Caderno do Aluno;
 o antigo Mapa dos Pais não integra essa versão.
 
@@ -341,7 +341,7 @@ trabalham nele.
 }
 ```
 
-`blockIds` lista as chaves dos blocos que precisam ser concluídos (vídeo assistido a 90%, cena com
+`blockIds` lista as chaves dos blocos que precisam ser concluídos (vídeo assistido a 95%, cena com
 as metas caídas, quiz respondido). `projectChecks` são os **Objetivos** da seção, conferidos no
 servidor em **Verificar projeto** (até 20; [especificação](../plans/2026-10-18-objetivos-do-estudio.md)):
 
@@ -496,6 +496,8 @@ Seguir [Conceito, investigação e construção](DESCOBERTA-GUIADA.md). O Cadê 
 As falas internas do jardim vêm de `packages/core/src/learning/scene/garden.ts`; `zappy-etapas.json` é um derivado para consulta e produção. Cada etapa tem um slot `garden:<id da etapa>` em `zappySpeech`, separado de `instruction`, para ajustar sua pronúncia independentemente. O player resolve a fala e a ação principal a partir do mesmo estado, inclusive após desfazer e retomar. A orientação deve continuar realizável após reinício antecipado. A voz usa a chave do texto efetivo, sem aproveitar o áudio de uma instrução diferente.
 
 Uma pergunta de quiz pode declarar `predictionScene`: `garden-touch`, `garden-count` ou `garden-repeat`. Quando uma pergunta usa demonstração, todas as perguntas do bloco precisam de uma cena e de uma única alternativa correta; autoria, importação e manifesto rejeitam configurações mistas. O editor oferece o seletor de cena por pergunta. O curso usa as três situações para previsão, resultado da cena e correção imediata. O conteúdo público conserva esse descritor, mas remove gabarito, explicação e voz da explicação. A consulta por pergunta envia `questionId` e apenas a resposta daquela questão ao endpoint de tentativas; recebe somente sua correção e não persiste tentativa, aprovação ou XP. O rascunho local preserva posição e respostas por aluno, aula, bloco e conteúdo; a prévia usa seu contexto próprio. A correção é conferida novamente ao retomar. A submissão completa mantém a validação autoritativa e o registro existentes. Sem `passingScore`, a prévia também funciona como quiz de fixação.
+
+Desde 11/12/2026 a pergunta também pode usar `predictionScene: "cena-viva"` (a Cena Viva do Estúdio, faixas Faísca e Explorador). Ela exige `predictionStage`, o palco parado no momento antes da previsão: `{ "cenario": "praia" | "floresta" | "noite" | "lagoa", "elenco": [{ "quem": "gato" | "peixe" | "estrela" | "lampada" | "sapo" | "cachorro" | "passaro" | "robo" | "foguete", "coluna": 0–5, "linha": 0–3 }], "estrelas"?: 0–3, "escuro"?: true }` (`escuro` apaga a luz da cena e a lâmpada), com 1 a 6 personagens, um de cada, cada um numa casa (coluna 0 à esquerda, linha 0 em cima). Palco em outra cena, cena sem palco ou chave a mais são recusados pelo core, pelo members e pela importação do admin. O palco não tem gabarito e vai inteiro para a criança. Ele fica parado até a resposta. Se a alternativa certa for uma figura nossa da Cena Viva (`/api/lesson-visuals/previsao-cena-viva-*.svg`, desenhadas em `packages/member-shell/src/lib/figuras-cena-viva.ts`), ela roda no lugar do palco depois da correção, com o rótulo "Depois de rodar".
 
 Objetivos JavaScript de `type: behavior` podem incluir até oito `checkpoints`, cada um com `afterStep` (0 para o início ou o índice de um passo realizado) e `expect`. Todos os pontos e a expectativa final precisam passar. Uma observação ausente ou incompleta reprova. Essa extensão é para o executor JavaScript; não declarar checkpoints no executor Python nem em uma observação de movimento `idleBeforeAction`.
 

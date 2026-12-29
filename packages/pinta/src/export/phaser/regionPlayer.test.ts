@@ -13,6 +13,7 @@ import {
 import type { PintaProjectedSceneWire } from '@sistemazero/core/studio/pinta-projected-scene'
 import type { PintaRegionSceneWire } from '@sistemazero/core/studio/pinta-region-scene'
 import { nativeImageOf } from '../../../scripts/homologacao/generate'
+import { COPY } from '../../core/copy'
 import { regionVila } from '../../testing/regionVila'
 import { buildScenePackage } from '../scenePackage'
 import { createRegionPhaserPlayer, readRegionPhaserWorld } from './regionPlayer'
@@ -25,6 +26,8 @@ test('the runnable package keeps local Phaser, canonical sparse maps, resources 
   )
   expect(files['PHASER-LICENSE.txt']).toContain('MIT')
   expect(files['index.html']).toContain('<script src="main.js">')
+  // A size limit shared with Tiled must not pull the editor's translations into each export.
+  expect(String(files['main.js'])).not.toContain(COPY.scene.localImagesOnly)
   // The player composes the chunks of maps.json; Phaser never parses a Tiled map here.
   for (const call of ['tilemapTiledJSON', 'make.tilemap', 'mapa.json'])
     expect(String(files['main.js'])).not.toContain(call)

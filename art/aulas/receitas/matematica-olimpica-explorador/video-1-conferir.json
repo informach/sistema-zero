@@ -1,0 +1,458 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 124,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1661,
+      "y": 210,
+      "escala": 1.09
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-festa",
+      "id": "festa",
+      "x": 507,
+      "y": 48,
+      "escala": 0.98
+    },
+    {
+      "arte": "clube-detetive-mesa",
+      "id": "mesa",
+      "x": 424,
+      "y": 245,
+      "escala": 1
+    },
+    {
+      "arte": "clube-detetive-saquinho",
+      "id": "saco-0",
+      "x": 510,
+      "y": 315,
+      "escala": 1,
+      "de": {
+        "fala": "quatro pacotes",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "quatro conta pacotes",
+          "offset": 0.0,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "Dez vinte",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "Só nos pacotes",
+          "offset": 0.0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-saquinho",
+      "id": "saco-1",
+      "x": 687,
+      "y": 315,
+      "escala": 1,
+      "de": {
+        "fala": "quatro pacotes",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "quatro conta pacotes",
+          "offset": 0.28,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "vinte",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "Só nos pacotes",
+          "offset": 0.32,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-saquinho",
+      "id": "saco-2",
+      "x": 864,
+      "y": 315,
+      "escala": 1,
+      "de": {
+        "fala": "quatro pacotes",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "quatro conta pacotes",
+          "offset": 0.56,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "trinta",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "Só nos pacotes",
+          "offset": 0.64,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-saquinho",
+      "id": "saco-3",
+      "x": 1041,
+      "y": 315,
+      "escala": 1,
+      "de": {
+        "fala": "quatro pacotes",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "quatro conta pacotes",
+          "offset": 0.8400000000000001,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "quarenta e mais",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "Só nos pacotes",
+          "offset": 0.96,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bala",
+      "id": "doce-0",
+      "x": 1267,
+      "y": 334,
+      "escala": 1.55,
+      "de": {
+        "fala": "três balas soltas",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "três conta",
+          "offset": 0.0,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "quarenta e mais",
+          "offset": 0.77,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bala",
+      "id": "doce-1",
+      "x": 1267,
+      "y": 432,
+      "escala": 1.55,
+      "de": {
+        "fala": "três balas soltas",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "três conta",
+          "offset": 0.3,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "quarenta e mais",
+          "offset": 1.01,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bala",
+      "id": "doce-2",
+      "x": 1267,
+      "y": 530,
+      "escala": 1.55,
+      "de": {
+        "fala": "três balas soltas",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "três conta",
+          "offset": 0.6,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "quarenta e mais",
+          "offset": 1.25,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pensamento",
+      "id": "palpite",
+      "x": 1273,
+      "y": 48,
+      "escala": 0.97,
+      "de": "são sete sete",
+      "ate": {
+        "fala": "Ele juntou",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-valor-10",
+      "id": "contagem-10",
+      "x": 846,
+      "y": 657,
+      "escala": 1,
+      "de": "Dez vinte",
+      "ate": "vinte",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-valor-20",
+      "id": "contagem-20",
+      "x": 846,
+      "y": 657,
+      "escala": 1,
+      "de": "vinte",
+      "ate": "trinta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-valor-30",
+      "id": "contagem-30",
+      "x": 846,
+      "y": 657,
+      "escala": 1,
+      "de": "trinta",
+      "ate": "quarenta e mais",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-valor-40",
+      "id": "contagem-40",
+      "x": 846,
+      "y": 657,
+      "escala": 1,
+      "de": "quarenta e mais",
+      "ate": "quarenta e três balas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-valor-43",
+      "id": "contagem-43",
+      "x": 846,
+      "y": 657,
+      "escala": 1,
+      "de": "quarenta e três balas",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "saco-0",
+      "plano": "detalhe",
+      "zoom": 1.58,
+      "centroX": 960,
+      "centroY": 541,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "quatro conta pacotes",
+      "ate": "Então antes",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "arrumar a festa",
+      "pose": "apresentar",
+      "segundos": 1.82
+    },
+    {
+      "ator": "helena",
+      "em": "O que o Dedé",
+      "pose": "escuta",
+      "segundos": 2.33,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "O que o Dedé",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 2.6,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Ele juntou",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": "esse número",
+      "pose": "cara-curiosa",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "por que não são",
+      "pose": "escuta",
+      "segundos": 3.67,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "não são sete",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 2.55,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Distinguir pacotes de dez e balas soltas.",
+      "ilustracao": "saco-0"
+    },
+    {
+      "acao": "Dedé arrisca um palpite e espera a explicação.",
+      "ilustracao": "palpite"
+    },
+    {
+      "acao": "Contar por dezenas e juntar as três unidades.",
+      "ilustracao": "contagem-43"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Quatro e três são sete: sete balas!",
+      "tomada": "fala-dede-exp-mat-1",
+      "retiming": [
+        [0, 0],
+        [0.44, 0.47],
+        [0.74, 0.8],
+        [0.83, 1.02],
+        [0.88, 1.13],
+        [1.07, 1.22],
+        [1.22, 1.36],
+        [1.3, 1.46],
+        [1.33, 1.63],
+        [1.36, 1.94],
+        [1.39, 2.14],
+        [1.41, 2.19],
+        [1.51, 2.26],
+        [2.29, 2.29],
+        [2.7, 2.69],
+        [2.97, 2.85],
+        [3.04, 3.04]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "d76a8cfd594e57fcae6b555f50a8d1dfafc1cf5e6d3e24abe92fdbde6754ed16",
+    "tempos": [
+      [10.48, 10.48],
+      [10.86, 10.87],
+      [11.05, 11.11],
+      [11.68, 11.12],
+      [11.76, 11.51],
+      [12.28, 12.28],
+      [30.55, 30.55],
+      [31.95, 30.92],
+      [32.01, 31.19],
+      [32.13, 31.58],
+      [32.17, 31.89],
+      [32.2, 31.93],
+      [32.24, 32.19],
+      [32.61, 32.61]
+    ]
+  }
+}

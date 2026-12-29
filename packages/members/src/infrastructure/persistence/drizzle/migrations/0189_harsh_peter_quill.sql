@@ -1,0 +1,2 @@
+ALTER TABLE "members"."certificates_issued" ADD COLUMN "subject_kind" text;--> statement-breakpoint
+ALTER TABLE "members"."certificates_issued" ADD CONSTRAINT "certificates_issued_subject_kind_check" CHECK ("members"."certificates_issued"."subject_kind" is null or "members"."certificates_issued"."subject_kind" in ('adult_account','learner_profile'));

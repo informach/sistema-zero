@@ -1,4 +1,4 @@
-import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
 import { z } from 'zod'
 import { FonteDaCompilacaoSchema } from './compilar/fonte'
 import { LicencaDaBibliotecaSchema } from './compilar/licencas'

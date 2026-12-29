@@ -121,14 +121,43 @@ function PythonGameObjectives({
   )
 }
 
+/**
+ * Os objetivos do Estúdio de uma variante de atividade (P1-11 F3): o mesmo editor JavaScript do
+ * desafio, com a identificação à vista (o critério aponta para ela por `studio-objective:<id>`, e
+ * as variantes que conferem o mesmo critério repetem a identificação) e sem "desafio extra": na
+ * atividade quem decide se o objetivo conta é o critério.
+ */
+export function ActivityStudioObjectivesEditor({
+  value,
+  onChange,
+}: {
+  value: SectionJavaScriptProjectCheck[]
+  onChange(value: SectionJavaScriptProjectCheck[]): void
+}) {
+  return (
+    <JavaScriptGameObjectives value={value} onChange={onChange} gabarito={null} identification />
+  )
+}
+
+/** Primeira identificação `objetivo-N` ainda livre na lista. */
+function nextObjectiveId(value: readonly SectionJavaScriptProjectCheck[]): string {
+  const used = new Set(value.map((item) => item.id))
+  let n = value.length + 1
+  while (used.has(`objetivo-${n}`)) n += 1
+  return `objetivo-${n}`
+}
+
 function JavaScriptGameObjectives({
   value,
   onChange,
   gabarito,
+  identification = false,
 }: {
   value: SectionJavaScriptProjectCheck[]
   onChange(value: SectionJavaScriptProjectCheck[]): void
   gabarito: unknown
+  /** Atividade: identificação editável e sem "desafio extra". */
+  identification?: boolean
 }) {
   function update(index: number, patch: Partial<SectionJavaScriptProjectCheck>) {
     onChange(value.map((c, i) => (i === index ? { ...c, ...patch } : c)))
@@ -148,8 +177,22 @@ function JavaScriptGameObjectives({
         preserve a liberdade de cor, aparência e valores quando não forem essenciais.
       </p>
       {value.map((check, index) => (
-        <fieldset key={check.id} className="space-y-3 rounded-lg border border-border p-4">
+        <fieldset
+          // A identificação editável não pode ser a chave: cada letra remontaria o campo.
+          key={identification ? index : check.id}
+          className="space-y-3 rounded-lg border border-border p-4"
+        >
           <legend className="px-1 text-sm font-medium">Objetivo {index + 1}</legend>
+          {identification ? (
+            <label className="block text-sm">
+              Identificação (o critério aponta para ela)
+              <Input
+                value={check.id}
+                maxLength={64}
+                onChange={(e) => update(index, { id: e.target.value.replace(/\s/g, '') })}
+              />
+            </label>
+          ) : null}
           <label className="block text-sm">
             O que a pessoa vai ler
             <Input
@@ -220,14 +263,18 @@ function JavaScriptGameObjectives({
             </label>
           ) : null}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={!!check.optional}
-                onChange={(e) => update(index, { optional: e.target.checked ? true : undefined })}
-              />
-              Faz parte do desafio extra
-            </label>
+            {identification ? (
+              <span />
+            ) : (
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={!!check.optional}
+                  onChange={(e) => update(index, { optional: e.target.checked ? true : undefined })}
+                />
+                Faz parte do desafio extra
+              </label>
+            )}
             <Button
               type="button"
               variant="outline"
@@ -245,7 +292,11 @@ function JavaScriptGameObjectives({
         onClick={() =>
           onChange([
             ...value,
-            { id: crypto.randomUUID(), label: '', rule: challengeRule('usesBlock') },
+            {
+              id: identification ? nextObjectiveId(value) : crypto.randomUUID(),
+              label: '',
+              rule: challengeRule('usesBlock'),
+            },
           ])
         }
       >

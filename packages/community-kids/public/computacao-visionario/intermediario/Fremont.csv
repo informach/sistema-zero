@@ -1,0 +1,5 @@
+﻿Fonte;Data;Hora local;Norte;Sul;Total;Tratamento
+https://data.seattle.gov/d/65db-xm6k;2012-10-02;15:00;71;81;152;Original
+https://data.seattle.gov/d/65db-xm6k;2012-10-02;16:00;111;167;278;Original
+https://data.seattle.gov/d/65db-xm6k;2012-10-02;17:00;170;393;563;Remoção de duplicata inserida no exercício
+https://data.seattle.gov/d/65db-xm6k;2012-10-02;18:00;145;236;381;Original

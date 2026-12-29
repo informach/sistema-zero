@@ -1,0 +1,933 @@
+{
+  "kind": "local_schema_metadata_only",
+  "tables": [
+    {
+      "table": "learner_materialization_operations",
+      "columns": ["profile_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["profile_id"],
+          "target": "canonical_learner_profiles",
+          "foreignColumns": ["profile_id"]
+        }
+      ]
+    },
+    {
+      "table": "canonical_learner_profiles",
+      "columns": ["profile_id", "creator_account_snapshot_id"],
+      "primaryKey": ["profile_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "profile_allocations",
+      "columns": ["profile_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "profile_allocations_active_uq",
+          "columns": ["source_kind", "source_id", "profile_id"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["source_kind", "source_id", "beneficiary_kind", "beneficiary_id"],
+          "target": "access_grant_sources",
+          "foreignColumns": ["kind", "id", "beneficiary_kind", "beneficiary_id"]
+        }
+      ]
+    },
+    {
+      "table": "access_decision_audit",
+      "columns": ["profile_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "creator_journey_course_grants",
+      "columns": ["user_id", "account_id", "audience", "course_id"],
+      "primaryKey": ["user_id", "audience", "course_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "kids_journey_preparation_owners",
+      "columns": ["user_id", "account_id"],
+      "primaryKey": ["preparation_id", "user_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["preparation_id"],
+          "target": "kids_journey_preparations",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "kids_journey_earned",
+      "columns": ["user_id", "account_id"],
+      "primaryKey": ["user_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "adult_profiles",
+      "columns": ["user_id"],
+      "primaryKey": ["user_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "adult_journey_grants",
+      "columns": ["user_id"],
+      "primaryKey": ["user_id", "capability"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "adult_journey_reached",
+      "columns": ["user_id"],
+      "primaryKey": ["user_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "studio_builder_project_deletions",
+      "columns": ["account_id", "user_id"],
+      "primaryKey": ["account_id", "user_id", "project_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "adult_studio_builder_project_deletions",
+      "columns": ["account_id", "user_id"],
+      "primaryKey": ["account_id", "user_id", "project_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "studio_builder_jobs",
+      "columns": ["audience", "account_id", "user_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "studio_ai_runs",
+      "columns": ["audience", "account_id", "user_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["account_id"],
+          "target": "studio_ai_accounts",
+          "foreignColumns": ["account_id"]
+        }
+      ]
+    },
+    {
+      "table": "studio_ai_accounts",
+      "columns": ["account_id"],
+      "primaryKey": ["account_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "studio_ai_oauth_states",
+      "columns": ["account_id"],
+      "primaryKey": ["state_hash"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "studio_ai_oauth_account_idx",
+          "columns": ["account_id"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["account_id"],
+          "target": "studio_ai_accounts",
+          "foreignColumns": ["account_id"]
+        }
+      ]
+    },
+    {
+      "table": "live_learning_progress",
+      "columns": ["account_id"],
+      "primaryKey": ["session_id", "learner_id", "block_id", "revision"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["session_id"],
+          "target": "live_sessions",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "live_learning_attempts",
+      "columns": ["account_id"],
+      "primaryKey": ["session_id", "learner_id", "id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["session_id"],
+          "target": "live_sessions",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "live_enrollments",
+      "columns": ["account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "live_enrollments_active_learner_uq",
+          "columns": ["cohort_id", "learner_id"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["cohort_id"],
+          "target": "live_cohorts",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "live_workspaces",
+      "columns": ["account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "live_workspace_session_learner_uq",
+          "columns": ["session_id", "learner_id"]
+        },
+        {
+          "name": "live_workspace_learner_key_uq",
+          "columns": ["learner_id", "project_key"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["session_id"],
+          "target": "live_sessions",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "live_presence",
+      "columns": ["account_id"],
+      "primaryKey": ["occurrence_id", "actor_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["occurrence_id"],
+          "target": "live_occurrences",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "live_replay_positions",
+      "columns": ["account_id"],
+      "primaryKey": ["session_id", "learner_id", "version"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["session_id"],
+          "target": "live_sessions",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "teacher_broadcast_recipients",
+      "columns": ["profile_id", "account_id"],
+      "primaryKey": ["broadcast_id", "profile_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "teacher_delivery_thread_uq",
+          "columns": ["thread_id"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["broadcast_id"],
+          "target": "teacher_broadcasts",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "lesson_evidence",
+      "columns": ["user_id", "account_id", "lesson_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "mastery_submissions",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "mastery_submission_evidence_uq",
+          "columns": ["user_id", "audience", "mastery_id", "level", "evidence_id", "rubric_version"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "mastery_awards",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["user_id", "audience", "mastery_id", "level"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["submission_id"],
+          "target": "mastery_submissions",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["review_id"],
+          "target": "mastery_reviews",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "lesson_navigation",
+      "columns": ["user_id", "account_id", "lesson_id"],
+      "primaryKey": ["user_id", "lesson_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["lesson_id"],
+          "target": "lessons",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "lesson_section_progress",
+      "columns": ["user_id", "account_id", "lesson_id"],
+      "primaryKey": ["user_id", "lesson_id", "section_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["lesson_id"],
+          "target": "lessons",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "lesson_block_progress",
+      "columns": ["user_id", "account_id", "lesson_id"],
+      "primaryKey": ["user_id", "block_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["lesson_id"],
+          "target": "lessons",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["block_id"],
+          "target": "lesson_blocks",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "learning_attempts",
+      "columns": ["user_id", "account_id", "lesson_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "entitlements",
+      "columns": ["user_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "entitlements_idem_uq",
+          "columns": ["idempotency_key"]
+        },
+        {
+          "name": "entitlements_user_product_source_uq",
+          "columns": ["user_id", "product_id", "source_kind", "source_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "lesson_completions",
+      "columns": ["user_id", "lesson_id", "course_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "lesson_completions_user_lesson_uq",
+          "columns": ["user_id", "lesson_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "lesson_progress",
+      "columns": ["user_id", "lesson_id", "course_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "lesson_progress_user_lesson_uq",
+          "columns": ["user_id", "lesson_id"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["lesson_id"],
+          "target": "lessons",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["course_id"],
+          "target": "courses",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "quiz_attempts",
+      "columns": ["user_id", "lesson_id", "course_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["lesson_id"],
+          "target": "lessons",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["block_id"],
+          "target": "lesson_blocks",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["course_id"],
+          "target": "courses",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "studio_submissions",
+      "columns": ["user_id", "account_id", "lesson_id", "course_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "studio_submissions_user_block_uq",
+          "columns": ["user_id", "block_id"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["block_id"],
+          "target": "lesson_blocks",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["lesson_id"],
+          "target": "lessons",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["course_id"],
+          "target": "courses",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "studio_lesson_bindings",
+      "columns": ["user_id", "account_id"],
+      "primaryKey": ["user_id", "block_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["block_id"],
+          "target": "lesson_blocks",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["baseline_id"],
+          "target": "studio_lesson_baselines",
+          "foreignColumns": ["id"]
+        },
+        {
+          "columns": ["workspace_id"],
+          "target": "live_workspaces",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "course_ratings",
+      "columns": ["user_id", "course_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "course_ratings_user_course_uq",
+          "columns": ["user_id", "course_id"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["course_id"],
+          "target": "courses",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "gamification_profiles",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "gamification_profiles_user_audience_uq",
+          "columns": ["user_id", "audience"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "xp_events",
+      "columns": ["user_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "xp_events_user_source_uq",
+          "columns": ["user_id", "source_type", "source_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "user_badges",
+      "columns": ["user_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "user_badges_user_audience_badge_uq",
+          "columns": ["user_id", "audience", "badge_slug"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "coin_events",
+      "columns": ["user_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "coin_events_user_source_uq",
+          "columns": ["user_id", "audience", "source_type", "source_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "avatar_configs",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "avatar_configs_user_audience_uq",
+          "columns": ["user_id", "audience"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "profile_preferences",
+      "columns": ["user_id", "account_id"],
+      "primaryKey": ["user_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "avatar_inventory",
+      "columns": ["user_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "avatar_inventory_user_part_uq",
+          "columns": ["user_id", "audience", "part_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "mission_claims",
+      "columns": ["user_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "mission_claims_user_mission_period_uq",
+          "columns": ["user_id", "audience", "mission_slug", "period_key"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "league_membership",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "league_membership_user_week_uq",
+          "columns": ["user_id", "audience", "week_key"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "room_state",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "room_state_user_audience_uq",
+          "columns": ["user_id", "audience"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "morada_houses",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "morada_houses_user_audience_uq",
+          "columns": ["user_id", "audience"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "room_inventory",
+      "columns": ["user_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "room_inventory_user_item_uq",
+          "columns": ["user_id", "audience", "item_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "certificates_issued",
+      "columns": ["user_id", "account_id", "course_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "certificates_issued_user_course_uq",
+          "columns": ["user_id", "course_id"]
+        },
+        {
+          "name": "certificates_issued_serial_uq",
+          "columns": ["serial"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "pensa_projects",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "pensa_projects_share_code_uq",
+          "columns": ["share_code"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "pensa_project_messages",
+      "columns": ["profile_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["project_id"],
+          "target": "pensa_projects",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "pensa_execution_events",
+      "columns": ["profile_id", "account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "pensa_execution_events_request_uq",
+          "columns": ["request_id"]
+        },
+        {
+          "name": "pensa_execution_events_milestone_uq",
+          "columns": ["project_key", "kind"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["project_id"],
+          "target": "pensa_projects",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "pensa_operations",
+      "columns": ["profile_id", "account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["project_id"],
+          "target": "pensa_projects",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "pensa_checkpoints",
+      "columns": ["profile_id", "account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["project_id"],
+          "target": "pensa_projects",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "private_narrations",
+      "columns": ["profile_id", "account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "ai_usage_reservations",
+      "columns": ["account_id", "profile_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": [
+        {
+          "columns": ["project_id"],
+          "target": "pensa_projects",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "teacher_threads",
+      "columns": ["user_id", "account_id", "audience", "course_id", "lesson_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "teacher_threads_context_uq",
+          "columns": ["user_id", "context_type", "context_ref"]
+        }
+      ],
+      "references": [
+        {
+          "columns": ["broadcast_id"],
+          "target": "teacher_broadcasts",
+          "foreignColumns": ["id"]
+        }
+      ]
+    },
+    {
+      "table": "zappy_conversations",
+      "columns": ["user_id", "account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "zappy_conversations_profile_project_uq",
+          "columns": ["user_id", "project_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "ai_usage_daily",
+      "columns": ["account_id"],
+      "primaryKey": ["account_id", "day", "feature"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "creations",
+      "columns": ["audience", "user_id", "account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "creations_user_audience_tool_item_uq",
+          "columns": ["user_id", "audience", "tool", "item_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "creation_inventory_floors",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["user_id", "audience", "tool"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "pinta_causal_units",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["user_id", "audience", "op_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "pinta_causal_objects",
+      "columns": ["user_id", "account_id", "audience"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "pinta_causal_objects_key_uq",
+          "columns": ["object_key"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "account_deletion_fences",
+      "columns": ["account_id"],
+      "primaryKey": ["account_id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "creation_cleanup_jobs",
+      "columns": ["account_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [
+        {
+          "name": "creation_cleanup_jobs_account_uq",
+          "columns": ["account_id"]
+        }
+      ],
+      "references": []
+    },
+    {
+      "table": "gallery_copy_attempts",
+      "columns": ["account_id", "user_id"],
+      "primaryKey": ["generation"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "pensa_deletion_jobs",
+      "columns": ["account_id", "profile_id"],
+      "primaryKey": ["id"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    },
+    {
+      "table": "pensa_provider_usage",
+      "columns": ["account_id"],
+      "primaryKey": ["account_id", "day"],
+      "uniqueConstraints": [],
+      "uniqueIndexes": [],
+      "references": []
+    }
+  ],
+  "sourceCommit": "deb16c561a96f4af4a75a6da9ce6bdcc54f49c19",
+  "membersSchemaBlob": "0767ae09394ac1059e6228f909a26f450c94ab7d",
+  "method": "Drizzle getTableConfig; local source metadata, no database access"
+}

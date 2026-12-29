@@ -1,0 +1,1385 @@
+[
+  {
+    "id": "trigonometria-1",
+    "version": 1,
+    "title": "Razões no triângulo retângulo",
+    "skillId": "trigonometria",
+    "objective": "Usar seno, cosseno e tangente de um ângulo agudo em triângulos retângulos.",
+    "introduction": "Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente. Esses números dependem só do ângulo, não do tamanho do triângulo.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "trigonometria-1-1",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Num triângulo retângulo de catetos 3 e 4, o seno do ângulo oposto ao cateto 3 é:",
+        "explanation": "Hipotenusa 5; seno = oposto/hipotenusa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente.",
+          "Confira cada etapa. Hipotenusa 5; seno = oposto/hipotenusa."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["4/5", "3/5", "3/4"],
+        "answer": "3/5",
+        "misconceptions": {
+          "3/4": "3/4 é a tangente. Hipotenusa 5; seno = oposto/hipotenusa.",
+          "4/5": "4/5 é o cosseno desse ângulo. Hipotenusa 5; seno = oposto/hipotenusa."
+        }
+      },
+      {
+        "id": "trigonometria-1-2",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Num triângulo retângulo, a hipotenusa mede 10 e um ângulo agudo tem seno 0,6. Quanto mede o cateto oposto a esse ângulo?",
+        "explanation": "0,6 × 10 = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente.",
+          "Confira cada etapa. 0,6 × 10 = 6."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "8 é o outro cateto."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-1-3",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Para qualquer ângulo agudo θ, sen² θ + cos² θ vale:",
+        "explanation": "(o/h)² + (a/h)² = (o² + a²)/h² = 1 por Pitágoras.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente.",
+          "Confira cada etapa. (o/h)² + (a/h)² = (o² + a²)/h² = 1 por Pitágoras."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Depende do ângulo", "2", "1"],
+        "answer": "1",
+        "misconceptions": {
+          "2": "2 exigiria sen² θ = 1 e cos² θ = 1 ao mesmo tempo, o que não acontece: quando um cresce, o outro diminui. (o/h)² + (a/h)² = (o² + a²)/h² = 1 por Pitágoras.",
+          "Depende do ângulo": "Não depende: por Pitágoras, o² + a² = h², então a soma vale 1 para todo θ. (o/h)² + (a/h)² = (o² + a²)/h² = 1 por Pitágoras."
+        }
+      },
+      {
+        "id": "trigonometria-1-4",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Uma rampa sobe 1 metro a cada 8 metros na horizontal. Qual é a tangente do ângulo da rampa? Responda com três casas decimais.",
+        "explanation": "1/8 = 0,125.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente.",
+          "Confira cada etapa. 1/8 = 0,125."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 0.125,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "8 é o inverso: horizontal sobre vertical."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-1-5",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Se sen θ = 0,8 e θ é agudo, então cos θ é:",
+        "explanation": "√(1 − 0,64) = √0,36.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente.",
+          "Confira cada etapa. √(1 − 0,64) = √0,36."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["0,2", "0,8", "0,6"],
+        "answer": "0,6",
+        "misconceptions": {
+          "0,2": "0,2 é 1 − 0,8, mas a relação é entre os quadrados. √(1 − 0,64) = √0,36.",
+          "0,8": "Seno e cosseno só coincidem em 45°. √(1 − 0,64) = √0,36."
+        }
+      },
+      {
+        "id": "trigonometria-1-6",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Uma escada de 5 m está encostada num muro e forma com o chão um ângulo cujo cosseno é 0,6. A que distância do muro está o pé da escada, em metros?",
+        "explanation": "Cateto adjacente ao ângulo do chão: 5 × 0,6 = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente.",
+          "Confira cada etapa. Cateto adjacente ao ângulo do chão: 5 × 0,6 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é a altura que a escada alcança no muro."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-1-7",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Num triângulo retângulo, os ângulos agudos α e β somam 90°. Então:",
+        "explanation": "O cateto oposto a α é o adjacente a β.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente.",
+          "Confira cada etapa. O cateto oposto a α é o adjacente a β."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["sen α = sen β", "tg α = tg β", "sen α = cos β"],
+        "answer": "sen α = cos β",
+        "misconceptions": {
+          "sen α = sen β": "Só seria verdade com α = β = 45°. O cateto oposto a α é o adjacente a β.",
+          "tg α = tg β": "tg α = 1/tg β. O cateto oposto a α é o adjacente a β."
+        }
+      },
+      {
+        "id": "trigonometria-1-8",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "De um ponto no chão, vê-se o topo de uma torre sob um ângulo cuja tangente é 0,75. A torre está a 40 m. Qual é a altura da torre, em metros?",
+        "explanation": "0,75 × 40 = 30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente.",
+          "Confira cada etapa. 0,75 × 40 = 30."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 53.33,
+            "feedback": "Dividiu 40 por 0,75; a altura é o cateto oposto, tg × adjacente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trigonometria-2",
+    "version": 1,
+    "title": "Ângulos notáveis",
+    "skillId": "trigonometria",
+    "objective": "Conhecer seno, cosseno e tangente de 30°, 45° e 60° e deduzi-los geometricamente.",
+    "introduction": "O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2. O triângulo equilátero cortado pela altura dá 30° e 60°: sen 30° = 1/2, cos 30° = √3/2. Esses valores resolvem muitos problemas sem calculadora.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["trigonometria-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "trigonometria-2-1",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:notaveis",
+        "prompt": "sen 30° vale:",
+        "explanation": "Metade do lado do equilátero sobre o lado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2.",
+          "Confira cada etapa. Metade do lado do equilátero sobre o lado."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["1/2", "√3/2", "√2/2"],
+        "answer": "1/2",
+        "misconceptions": {
+          "√3/2": "√3/2 é sen 60°. Metade do lado do equilátero sobre o lado.",
+          "√2/2": "√2/2 é sen 45°. Metade do lado do equilátero sobre o lado."
+        }
+      },
+      {
+        "id": "trigonometria-2-2",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:notaveis",
+        "prompt": "Num triângulo retângulo com um ângulo de 30°, a hipotenusa mede 14. Quanto mede o cateto oposto ao ângulo de 30°?",
+        "explanation": "sen 30° = 1/2: 14 ÷ 2 = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2.",
+          "Confira cada etapa. sen 30° = 1/2: 14 ÷ 2 = 7."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12.12,
+            "feedback": "12,12 é o cateto oposto a 60°, 14 × √3/2."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-2-3",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:notaveis",
+        "prompt": "tg 45° vale:",
+        "explanation": "Catetos iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2.",
+          "Confira cada etapa. Catetos iguais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["1", "√2", "0"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "tg 0° = 0. Catetos iguais.",
+          "√2": "√2 é a razão diagonal/lado. Catetos iguais."
+        }
+      },
+      {
+        "id": "trigonometria-2-4",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:notaveis",
+        "prompt": "Um quadrado tem diagonal 10√2. Qual é o seu lado?",
+        "explanation": "Diagonal = lado × √2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2.",
+          "Confira cada etapa. Diagonal = lado × √2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "Multiplicou por √2 em vez de dividir: diagonal = lado × √2."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-2-5",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:notaveis",
+        "prompt": "A altura de um triângulo equilátero de lado 6 é:",
+        "explanation": "6 × sen 60° = 6 × √3/2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2.",
+          "Confira cada etapa. 6 × sen 60° = 6 × √3/2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["3", "3√3", "6√3"],
+        "answer": "3√3",
+        "misconceptions": {
+          "3": "3 é metade do lado. 6 × sen 60° = 6 × √3/2.",
+          "6√3": "6√3 esquece de dividir por 2. 6 × sen 60° = 6 × √3/2."
+        }
+      },
+      {
+        "id": "trigonometria-2-6",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:notaveis",
+        "prompt": "Qual é o valor de sen² 60° + cos² 60°?",
+        "explanation": "3/4 + 1/4 = 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2.",
+          "Confira cada etapa. 3/4 + 1/4 = 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 0.75,
+            "feedback": "0,75 é só sen² 60°."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-2-7",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:notaveis",
+        "prompt": "cos 60° vale:",
+        "explanation": "cos 60° = sen 30°.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2.",
+          "Confira cada etapa. cos 60° = sen 30°."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["1/2", "√3/2", "√3"],
+        "answer": "1/2",
+        "misconceptions": {
+          "√3/2": "√3/2 é cos 30°. cos 60° = sen 30°.",
+          "√3": "√3 é tg 60°. cos 60° = sen 30°."
+        }
+      },
+      {
+        "id": "trigonometria-2-8",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:notaveis",
+        "prompt": "Uma pipa está presa por uma linha esticada de 50 m que forma 30° com o chão. A que altura ela está, em metros?",
+        "explanation": "50 × sen 30° = 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2.",
+          "Confira cada etapa. 50 × sen 30° = 25."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 43.3,
+            "feedback": "43,3 usa cos 30°, que dá a distância horizontal."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trigonometria-3",
+    "version": 1,
+    "title": "Leis dos senos e dos cossenos",
+    "skillId": "trigonometria",
+    "objective": "Resolver triângulos quaisquer com a lei dos cossenos e a lei dos senos.",
+    "introduction": "Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras. Lei dos senos: a/sen A = b/sen B = c/sen C. A primeira serve com dois lados e o ângulo entre eles, ou com os três lados para achar um ângulo; a segunda, com dois ângulos e um lado.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["trigonometria-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "trigonometria-3-1",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Num triângulo, dois lados medem 5 e 8 e o ângulo entre eles é 60°. Quanto mede o terceiro lado?",
+        "explanation": "a² = 25 + 64 − 2 × 5 × 8 × 1/2 = 49.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras.",
+          "Confira cada etapa. a² = 25 + 64 − 2 × 5 × 8 × 1/2 = 49."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9.43,
+            "feedback": "9,43 é √89, que esquece o termo −2bc·cos A."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-3-2",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Com a lei dos cossenos, se o ângulo A é de 90°, a fórmula vira:",
+        "explanation": "O termo −2bc·cos A desaparece, porque cos 90° = 0: sobra o teorema de Pitágoras.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras.",
+          "Confira cada etapa. O termo −2bc·cos A desaparece, porque cos 90° = 0: sobra o teorema de Pitágoras."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["a² = b² + c²", "a² = b² + c² − 2bc", "a² = b² − c²"],
+        "answer": "a² = b² + c²",
+        "misconceptions": {
+          "a² = b² + c² − 2bc": "Isso usaria cos 90° = 1; como cos 90° = 0, o termo −2bc·cos A some inteiro. O termo −2bc·cos A desaparece, porque cos 90° = 0: sobra o teorema de Pitágoras.",
+          "a² = b² − c²": "É soma de quadrados, não diferença: a² = b² + c² − 2bc × 0. O termo −2bc·cos A desaparece, porque cos 90° = 0: sobra o teorema de Pitágoras."
+        }
+      },
+      {
+        "id": "trigonometria-3-3",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Num triângulo, o ângulo A mede 30°, o ângulo B mede 90° e o lado a (oposto a A) mede 4. Quanto mede b (oposto a B)?",
+        "explanation": "4/sen 30° = b/sen 90°: b = 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras.",
+          "Confira cada etapa. 4/sen 30° = b/sen 90°: b = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é 4 × sen 30°; pela lei dos senos b = 4 ÷ (1/2)."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-3-4",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Um triângulo tem lados 7, 8 e 13. O maior ângulo é:",
+        "explanation": "13² = 169 > 7² + 8² = 113: o cosseno do maior ângulo é negativo, então ele é obtuso.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras.",
+          "Confira cada etapa. 13² = 169 > 7² + 8² = 113: o cosseno do maior ângulo é negativo, então ele é obtuso."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Reto", "Agudo", "Obtuso"],
+        "answer": "Obtuso",
+        "misconceptions": {
+          "Reto": "Reto exigiria 13² = 7² + 8², isto é, 169 = 113. 13² = 169 > 7² + 8² = 113: o cosseno do maior ângulo é negativo, então ele é obtuso.",
+          "Agudo": "Agudo exigiria 13² < 7² + 8², isto é, 169 < 113. 13² = 169 > 7² + 8² = 113: o cosseno do maior ângulo é negativo, então ele é obtuso."
+        }
+      },
+      {
+        "id": "trigonometria-3-5",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Num triângulo de lados 3, 5 e 7, qual é o cosseno do ângulo oposto ao lado 7? Responda com uma casa decimal e sinal.",
+        "explanation": "49 = 9 + 25 − 30 cos C dá cos C = −1/2 (C = 120°).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras.",
+          "Confira cada etapa. 49 = 9 + 25 − 30 cos C dá cos C = −1/2 (C = 120°)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -0.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 0.5,
+            "feedback": "O sinal: 15 = −30 cos C dá cos C negativo."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-3-6",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Na lei dos senos, a razão a/sen A é igual a:",
+        "explanation": "a/sen A = 2R, em que R é o raio da circunferência circunscrita ao triângulo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras.",
+          "Confira cada etapa. a/sen A = 2R, em que R é o raio da circunferência circunscrita ao triângulo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "O diâmetro da circunferência circunscrita",
+          "O raio da circunferência inscrita",
+          "O raio da circunferência circunscrita"
+        ],
+        "answer": "O diâmetro da circunferência circunscrita",
+        "misconceptions": {
+          "O raio da circunferência circunscrita": "É o dobro do raio: a/sen A = 2R, o diâmetro da circunscrita. a/sen A = 2R, em que R é o raio da circunferência circunscrita ao triângulo.",
+          "O raio da circunferência inscrita": "A circunferência inscrita não aparece na lei dos senos; a razão é o diâmetro da circunscrita, 2R. a/sen A = 2R, em que R é o raio da circunferência circunscrita ao triângulo."
+        }
+      },
+      {
+        "id": "trigonometria-3-7",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Dois barcos saem do mesmo porto em direções que formam 60°. Um anda 3 km e o outro 8 km. Qual é a distância entre eles, em km?",
+        "explanation": "d² = 9 + 64 − 24 = 49.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras.",
+          "Confira cada etapa. d² = 9 + 64 − 24 = 49."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é 8 − 3, que valeria se fossem na mesma direção."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-3-8",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Conhecendo dois ângulos e um lado de um triângulo, a ferramenta mais direta é:",
+        "explanation": "Com dois ângulos, o terceiro sai de 180°, e os lados saem das razões.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Lei dos cossenos: a² = b² + c² − 2bc·cos A, uma extensão de Pitágoras.",
+          "Confira cada etapa. Com dois ângulos, o terceiro sai de 180°, e os lados saem das razões."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["A lei dos senos", "A lei dos cossenos", "O teorema de Pitágoras"],
+        "answer": "A lei dos senos",
+        "misconceptions": {
+          "A lei dos cossenos": "A lei dos cossenos precisa de dois lados. Com dois ângulos, o terceiro sai de 180°, e os lados saem das razões.",
+          "O teorema de Pitágoras": "Pitágoras só vale no triângulo retângulo. Com dois ângulos, o terceiro sai de 180°, e os lados saem das razões."
+        }
+      },
+      {
+        "id": "trigonometria-3-9",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:metodo-organizado",
+        "prompt": "Organize os passos para calcular a altura de um prédio a partir de um ângulo de visada.",
+        "explanation": "A tangente dá a altura acima dos olhos; a altura do observador completa a medida.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Desenhar o triângulo: olho do observador, topo e o ponto do prédio na altura do olho → Medir a distância horizontal até o prédio e o ângulo de visada até o topo → Multiplicar a distância pela tangente do ângulo → Somar a altura dos olhos do observador."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Medir a distância horizontal até o prédio e o ângulo de visada até o topo"
+          },
+          {
+            "id": "solve",
+            "label": "Multiplicar a distância pela tangente do ângulo"
+          },
+          {
+            "id": "verify",
+            "label": "Somar a altura dos olhos do observador"
+          },
+          {
+            "id": "understand",
+            "label": "Desenhar o triângulo: olho do observador, topo e o ponto do prédio na altura do olho"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "trigonometria-3-10",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:argumentacao-1",
+        "prompt": "Explique por que a lei dos cossenos vira o teorema de Pitágoras quando o ângulo é reto.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a escolha da razão ou da lei certa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A lei dos cossenos diz a² = b² + c² − 2bc·cos A. Se A = 90°, cos A = 0 e o último termo some: a² = b² + c². Esse é exatamente Pitágoras, com a como hipotenusa. A lei dos cossenos corrige Pitágoras quando o ângulo não é reto."
+      }
+    ]
+  },
+  {
+    "id": "trigonometria-4",
+    "version": 1,
+    "title": "Áreas com seno",
+    "skillId": "trigonometria",
+    "objective": "Calcular áreas de triângulos e polígonos com a fórmula ½·a·b·sen C.",
+    "introduction": "A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C. A altura relativa a a é b·sen C. Isso permite calcular áreas sem conhecer a altura diretamente.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["trigonometria-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "trigonometria-4-1",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "Um triângulo tem lados 6 e 10 com ângulo de 30° entre eles. Qual é a sua área?",
+        "explanation": "½ × 6 × 10 × ½ = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C.",
+          "Confira cada etapa. ½ × 6 × 10 × ½ = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 30,
+            "feedback": "30 esquece o ½ da fórmula."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-4-2",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "A área de um triângulo equilátero de lado 4 é:",
+        "explanation": "½ × 4 × 4 × sen 60° = 8 × √3/2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C.",
+          "Confira cada etapa. ½ × 4 × 4 × sen 60° = 8 × √3/2."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["16", "4√3", "8√3"],
+        "answer": "4√3",
+        "misconceptions": {
+          "16": "16 seria o quadrado de lado 4. ½ × 4 × 4 × sen 60° = 8 × √3/2.",
+          "8√3": "8√3 esquece metade. ½ × 4 × 4 × sen 60° = 8 × √3/2."
+        }
+      },
+      {
+        "id": "trigonometria-4-3",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "Um paralelogramo tem lados 8 e 5 e um ângulo de 30°. Qual é a sua área?",
+        "explanation": "8 × 5 × sen 30° = 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C.",
+          "Confira cada etapa. 8 × 5 × sen 30° = 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 40,
+            "feedback": "40 seria com ângulo reto."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-4-4",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "Mantendo dois lados de um triângulo fixos e variando o ângulo entre eles, a área é máxima quando o ângulo é:",
+        "explanation": "sen C é máximo em 90°.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C.",
+          "Confira cada etapa. sen C é máximo em 90°."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["180°", "60°", "90°"],
+        "answer": "90°",
+        "misconceptions": {
+          "60°": "sen 60° < sen 90°. sen C é máximo em 90°.",
+          "180°": "Com 180° o triângulo degenera e a área é zero. sen C é máximo em 90°."
+        }
+      },
+      {
+        "id": "trigonometria-4-5",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "Um hexágono regular de lado 2 é formado por 6 triângulos equiláteros. Qual é a sua área? Responda com duas casas decimais, usando √3 ≈ 1,732.",
+        "explanation": "6 × (√3/4) × 4 = 6√3 ≈ 10,39.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C.",
+          "Confira cada etapa. 6 × (√3/4) × 4 = 6√3 ≈ 10,39."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10.39,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 1.73,
+            "feedback": "1,73 é a área de um só triângulo."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-4-6",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "Dois triângulos têm lados 5 e 7 com ângulos entre eles de 30° e 150°. Suas áreas são:",
+        "explanation": "Ângulos suplementares têm o mesmo seno: sen 30° = sen 150° = 1/2, e as duas áreas valem ½ × 5 × 7 × ½ = 35/4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C.",
+          "Confira cada etapa. Ângulos suplementares têm o mesmo seno: sen 30° = sen 150° = 1/2, e as duas áreas valem ½ × 5 × 7 × ½ = 35/4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["A segunda é maior", "As duas são iguais", "A primeira é maior"],
+        "answer": "As duas são iguais",
+        "misconceptions": {
+          "A primeira é maior": "A primeira não é maior: sen 30° = sen 150° = 1/2, então as duas áreas valem ½ × 5 × 7 × ½. Ângulos suplementares têm o mesmo seno: sen 30° = sen 150° = 1/2, e as duas áreas valem ½ × 5 × 7 × ½ = 35/4.",
+          "A segunda é maior": "Um ângulo maior não dá área maior aqui: 30° e 150° são suplementares e têm o mesmo seno, 1/2. Ângulos suplementares têm o mesmo seno: sen 30° = sen 150° = 1/2, e as duas áreas valem ½ × 5 × 7 × ½ = 35/4."
+        }
+      },
+      {
+        "id": "trigonometria-4-7",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "Um terreno triangular tem lados 20 m e 30 m com ângulo de 45° entre eles. Qual é a área, em m², arredondada para o inteiro? Use √2 ≈ 1,414.",
+        "explanation": "½ × 20 × 30 × √2/2 = 150√2 ≈ 212.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C.",
+          "Confira cada etapa. ½ × 20 × 30 × √2/2 = 150√2 ≈ 212."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 212,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 300,
+            "feedback": "300 seria com ângulo reto."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-4-8",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "A fórmula ½·a·b·sen C vem de:",
+        "explanation": "A altura relativa ao lado a é o cateto oposto a C num triângulo de hipotenusa b: h = b·sen C, e a área é ½ × a × h.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo com lados a e b e ângulo C entre eles é ½·a·b·sen C.",
+          "Confira cada etapa. A altura relativa ao lado a é o cateto oposto a C num triângulo de hipotenusa b: h = b·sen C, e a área é ½ × a × h."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Do retângulo a × b cortado ao meio pela diagonal",
+          "Da lei dos cossenos, trocando cos C por sen C",
+          "Da área ½ × base × altura, com altura b·sen C"
+        ],
+        "answer": "Da área ½ × base × altura, com altura b·sen C",
+        "misconceptions": {
+          "Da lei dos cossenos, trocando cos C por sen C": "A lei dos cossenos relaciona lados e ângulo, não área; trocar cosseno por seno não é uma passagem válida. A altura relativa ao lado a é o cateto oposto a C num triângulo de hipotenusa b: h = b·sen C, e a área é ½ × a × h.",
+          "Do retângulo a × b cortado ao meio pela diagonal": "Isso só vale quando C é reto, pois sen 90° = 1; em geral a altura relativa ao lado a é b·sen C, não b. A altura relativa ao lado a é o cateto oposto a C num triângulo de hipotenusa b: h = b·sen C, e a área é ½ × a × h."
+        }
+      },
+      {
+        "id": "trigonometria-4-9",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Áreas com seno”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "trigonometria-4-10",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:argumentacao-2",
+        "prompt": "Explique por que dois triângulos com lados 5 e 7 e ângulos de 30° e de 150° entre eles têm a mesma área.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a escolha da razão ou da lei certa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A área é ½ × 5 × 7 × sen do ângulo entre os lados. sen 150° = sen(180° − 30°) = sen 30° = 1/2. Nos dois casos a área é ½ × 35 × ½ = 8,75. Os triângulos são diferentes, mas a altura relativa ao lado 5 é a mesma, 7 × ½."
+      }
+    ]
+  },
+  {
+    "id": "trigonometria-5",
+    "version": 1,
+    "title": "Medir sem alcançar",
+    "skillId": "trigonometria",
+    "objective": "Modelar problemas de altura, distância e navegação com trigonometria.",
+    "introduction": "Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos. O trabalho é desenhar o triângulo certo e escolher a razão ou a lei.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["trigonometria-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "trigonometria-5-1",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:medir",
+        "prompt": "De um ponto a 30 m de um prédio, o topo é visto sob 60°. Qual é a altura do prédio, em metros, arredondada para o inteiro? Use √3 ≈ 1,732.",
+        "explanation": "30 × tg 60° = 30√3 ≈ 51,96.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos.",
+          "Confira cada etapa. 30 × tg 60° = 30√3 ≈ 51,96."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 52,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 17,
+            "feedback": "17 usa tg 30°; o ângulo é 60°."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-5-2",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:medir",
+        "prompt": "Para medir a largura de um rio sem atravessar, uma pessoa parte do ponto bem em frente a uma árvore da outra margem, anda 50 m pela margem e mede o ângulo até a árvore. Ela está usando:",
+        "explanation": "Partindo do ponto em frente à árvore, o triângulo é retângulo nesse ponto: largura = 50 × tg(ângulo).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos.",
+          "Confira cada etapa. Partindo do ponto em frente à árvore, o triângulo é retângulo nesse ponto: largura = 50 × tg(ângulo)."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "A lei dos cossenos, porque o triângulo não é retângulo",
+          "O seno do ângulo medido, multiplicado por 50",
+          "A tangente do ângulo, num triângulo retângulo"
+        ],
+        "answer": "A tangente do ângulo, num triângulo retângulo",
+        "misconceptions": {
+          "A lei dos cossenos, porque o triângulo não é retângulo": "Partindo do ponto em frente à árvore, o triângulo é retângulo, e a tangente basta. Partindo do ponto em frente à árvore, o triângulo é retângulo nesse ponto: largura = 50 × tg(ângulo).",
+          "O seno do ângulo medido, multiplicado por 50": "O seno daria a razão com a hipotenusa, que não foi medida; a largura é o cateto oposto, e o adjacente é 50. Partindo do ponto em frente à árvore, o triângulo é retângulo nesse ponto: largura = 50 × tg(ângulo)."
+        }
+      },
+      {
+        "id": "trigonometria-5-3",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:medir",
+        "prompt": "Um avião decola com ângulo de subida de 30° e percorre 800 m em linha reta. Que altura ele atinge, em metros?",
+        "explanation": "800 × sen 30° = 400.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos.",
+          "Confira cada etapa. 800 × sen 30° = 400."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 400,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 692.8,
+            "feedback": "692,8 usa cos 30°, que dá a distância horizontal."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-5-4",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:medir",
+        "prompt": "Duas pessoas, a 100 m uma da outra, veem um balão entre elas sob ângulos de 45° e 45°. O balão está a que altura?",
+        "explanation": "Com 45° dos dois lados, o pé da altura é o ponto médio e altura = 50 × tg 45°.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos.",
+          "Confira cada etapa. Com 45° dos dois lados, o pé da altura é o ponto médio e altura = 50 × tg 45°."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["50 m", "70,7 m", "100 m"],
+        "answer": "50 m",
+        "misconceptions": {
+          "100 m": "100 m é a distância entre as pessoas. Com 45° dos dois lados, o pé da altura é o ponto médio e altura = 50 × tg 45°.",
+          "70,7 m": "70,7 m seria 100 × sen 45°, que não é a altura aqui. Com 45° dos dois lados, o pé da altura é o ponto médio e altura = 50 × tg 45°."
+        }
+      },
+      {
+        "id": "trigonometria-5-5",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:medir",
+        "prompt": "Um barco navega 6 km para o norte e depois 8 km para o leste. A que distância está do ponto de partida, em km?",
+        "explanation": "√(36 + 64) = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos.",
+          "Confira cada etapa. √(36 + 64) = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "14 é o caminho percorrido, não a distância em linha reta."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-5-6",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:medir",
+        "prompt": "No problema do barco (6 km norte, 8 km leste), o ângulo θ entre a direção norte e a linha até o barco tem tangente:",
+        "explanation": "Oposto a θ é o deslocamento leste, adjacente é o norte.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos.",
+          "Confira cada etapa. Oposto a θ é o deslocamento leste, adjacente é o norte."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["8/6", "6/10", "6/8"],
+        "answer": "8/6",
+        "misconceptions": {
+          "6/8": "6/8 é a tangente do ângulo com a direção leste. Oposto a θ é o deslocamento leste, adjacente é o norte.",
+          "6/10": "6/10 é o cosseno de θ. Oposto a θ é o deslocamento leste, adjacente é o norte."
+        }
+      },
+      {
+        "id": "trigonometria-5-7",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:medir",
+        "prompt": "Uma árvore projeta sombra de 12 m quando o Sol está a 45° acima do horizonte. Qual é a altura da árvore, em metros?",
+        "explanation": "tg 45° = 1: altura igual à sombra.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos.",
+          "Confira cada etapa. tg 45° = 1: altura igual à sombra."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8.49,
+            "feedback": "8,49 é 12 × sen 45°, que não é a altura."
+          }
+        ]
+      },
+      {
+        "id": "trigonometria-5-8",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:medir",
+        "prompt": "Num problema de medida indireta, a fonte de erro mais importante costuma ser:",
+        "explanation": "A tangente cresce muito perto de 90°: um erro pequeno na medida do ângulo gera um erro grande na distância calculada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Trigonometria mede o que não se alcança: a altura de um prédio pelo ângulo de visada, a largura de um rio sem atravessar, a distância entre barcos.",
+          "Confira cada etapa. A tangente cresce muito perto de 90°: um erro pequeno na medida do ângulo gera um erro grande na distância calculada."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "O arredondamento da tangente na calculadora",
+          "A medida do ângulo, sobretudo perto de 90°",
+          "A unidade escolhida para medir as distâncias"
+        ],
+        "answer": "A medida do ângulo, sobretudo perto de 90°",
+        "misconceptions": {
+          "O arredondamento da tangente na calculadora": "O arredondamento da calculadora afeta casas decimais distantes; o erro que pesa vem de medir o ângulo no campo. A tangente cresce muito perto de 90°: um erro pequeno na medida do ângulo gera um erro grande na distância calculada.",
+          "A unidade escolhida para medir as distâncias": "Trocar metros por centímetros não cria erro, só muda a escala dos números; o erro vem da medição. A tangente cresce muito perto de 90°: um erro pequeno na medida do ângulo gera um erro grande na distância calculada."
+        }
+      },
+      {
+        "id": "trigonometria-5-9",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Medir sem alcançar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "trigonometria-5-10",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:argumentacao-3",
+        "prompt": "Explique por que sen² θ + cos² θ = 1 para todo ângulo agudo.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a escolha da razão ou da lei certa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Num triângulo retângulo com catetos o e a e hipotenusa h, sen θ = o/h e cos θ = a/h. Então sen² θ + cos² θ = (o² + a²)/h². Por Pitágoras, o² + a² = h², e a fração vale 1, qualquer que seja o triângulo ou o ângulo."
+      }
+    ]
+  },
+  {
+    "id": "trigonometria-recuperacao-1",
+    "version": 1,
+    "title": "Trigonometria: novo encontro 1",
+    "skillId": "trigonometria",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "trigonometria-recuperacao-1-1",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Num triângulo retângulo, o cateto oposto a θ mede 8 e a hipotenusa mede 17. Quanto vale sen θ?",
+        "explanation": "sen θ = 8/17.",
+        "hints": [
+          "Identifique cateto oposto, adjacente e hipotenusa para o ângulo indicado.",
+          "Seno é oposto/hipotenusa; cosseno é adjacente/hipotenusa.",
+          "sen θ = 8/17."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 0.47058823529411764,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "trigonometria-recuperacao-1-2",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Dois lados de um triângulo medem 5 e 8 e formam ângulo de 60°. Qual é o lado oposto a esse ângulo?",
+        "explanation": "a² = 25 + 64 − 80 × 1/2 = 49; a = 7.",
+        "hints": [
+          "Quando o triângulo não é retângulo, use os dados de lados e ângulo entre eles.",
+          "A lei dos cossenos diz a² = b² + c² − 2bc cos A.",
+          "a² = 25 + 64 − 80 × 1/2 = 49; a = 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "trigonometria-recuperacao-1-3",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "Dois lados de um triângulo medem 9 e 14 cm e formam 30°. Qual é a área em cm²?",
+        "explanation": "9 × 14 × 1/2 ÷ 2 = 31,5.",
+        "hints": [
+          "A altura pode ser obtida com o seno do ângulo entre dois lados.",
+          "Use área = bc sen A/2.",
+          "9 × 14 × 1/2 ÷ 2 = 31,5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 31.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "trigonometria-recuperacao-2",
+    "version": 1,
+    "title": "Trigonometria: novo encontro 2",
+    "skillId": "trigonometria",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "trigonometria-recuperacao-2-1",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:razoes",
+        "prompt": "Num triângulo retângulo, cos θ = 12/13 e a hipotenusa mede 26 cm. Qual é o cateto adjacente a θ, em cm?",
+        "explanation": "Adjacente/26 = 12/13, então adjacente = 24.",
+        "hints": [
+          "Identifique cateto oposto, adjacente e hipotenusa para o ângulo indicado.",
+          "Seno é oposto/hipotenusa; cosseno é adjacente/hipotenusa.",
+          "Adjacente/26 = 12/13, então adjacente = 24."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "trigonometria-recuperacao-2-2",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:leis",
+        "prompt": "Dois lados de comprimento 4 formam ângulo de 120°. Qual é o quadrado do lado oposto?",
+        "explanation": "a² = 16 + 16 − 32 × (−1/2) = 48.",
+        "hints": [
+          "Quando o triângulo não é retângulo, use os dados de lados e ângulo entre eles.",
+          "A lei dos cossenos diz a² = b² + c² − 2bc cos A.",
+          "a² = 16 + 16 − 32 × (−1/2) = 48."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 48,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "trigonometria-recuperacao-2-3",
+        "skillId": "trigonometria",
+        "familyId": "trigonometria:learn:area-seno",
+        "prompt": "Dois lados medem 6 e 10 cm e a área é 15 cm². Quanto vale o seno do ângulo entre esses lados?",
+        "explanation": "15 = 6 × 10 × sen A/2; sen A = 1/2.",
+        "hints": [
+          "A altura pode ser obtida com o seno do ângulo entre dois lados.",
+          "Use área = bc sen A/2.",
+          "15 = 6 × 10 × sen A/2; sen A = 1/2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 0.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

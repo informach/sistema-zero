@@ -1,0 +1,85 @@
+{
+  "unit": "P1-02 U2 — orçamento original da fachada canônica",
+  "status": "budget_delivered_and_root_integration_verified",
+  "plan": "docs/superpowers/plans/2026-12-03-orcamento-fachada-criacoes-canonicas.md",
+  "productionPartialOnly": [
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts",
+      "scope": "Propagação LearningStorageSqlBudget local por read/inspect/write e callbacks finais; rearme antes de cada SQL direta dos dez métodos; repasse a helpers de piso/uso/registro, geração/protocolo/retirada/expire/bind. Assinaturas públicas e algoritmo preservados."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/learning-creation-context.ts",
+      "scope": "bindNewLearningCreation recebe budget opcional e rearma antes dos dois execute; demais proveniências têm uma SQL e caller rearma antes delas."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/pinta-palette-write-state.ts",
+      "scope": "budget explícito opcional em paletteGeneration, authorizePaletteTransaction e publishPaletteGeneration."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/studio-sealed-write-state.ts",
+      "scope": "budget explícito opcional em studioGeneration, authorizeStudioTransaction e publishStudioGeneration."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/pinta-causal-retirement.ts",
+      "scope": "budget antes da instrução de trackPaletteTicket e retirePintaPointer; nenhum claim/complete/fail alterado."
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/studio-sealed-retirement.ts",
+      "scope": "budget antes dos INSERTs de trackStudioSeal e retireStudioRevision; nenhum claim/complete/fail alterado."
+    }
+  ],
+  "reviewedUnchanged": [
+    "packages/members/src/infrastructure/persistence/drizzle/learning-creations.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/pinta-causal-leases.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/canonical-creation-object-state.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-subject-generation.ts"
+  ],
+  "newTests": [
+    "packages/members/tests/db/canonical-creations-budget.test.ts"
+  ],
+  "queryAudit": {
+    "listPage": "SELECT da página + assertIndividualPinta (uma consulta), ambos após budget.",
+    "get": "readCreationRecord rearma SELECT + conferência de Pinta separadamente.",
+    "usage": "usageWith rearma a agregação.",
+    "reserveUpload": "Locks, conferência individual/lifecycle, linha, geração de Studio/paleta, expirePintaUnits, piso, uso, raiseInventoryFloor, GUC de protocolo, registro de objetos, INSERT/UPDATE e bind de duas SQLs recebem budget. Proveniência inicial/final e geração 0222 já o conservam.",
+    "commit": "Locks, linha, conferências/generations/lifecycle, limpezas de pending, uso/piso, promoção segura, geração publicada, builder UPDATE efetivamente executado, retirada e raiseInventoryFloor recebem budget. ACK histórico permanece antes de restrictUntil do ticket pendente.",
+    "softDelete": "Quota condicional preservada, conferência, piso, linha, geração/lifecycle/GUC, expirePintaUnits, UPDATE, publicação de geração e retirada recebem budget.",
+    "getPaletteHead/getPaletteTicket": "Lock quota, lifecycle, linha e paletteGeneration recebem budget.",
+    "getStudioSealHead/getStudioSealTicket": "readStudioState propaga budget no lock quota, lifecycle, linha e studioGeneration.",
+    "callbacks": "Nenhum budget é guardado na instância; cada operação recebe closure original. Defaults noop somente preservam os chamadores legados. getDraftStates/list/compactTombstones também receberam o callback porque compartilham os mesmos wrappers; nenhum algoritmo foi alterado."
+  },
+  "review": {
+    "confirmed": "As consultas posteriores aos locks podiam manter o timeout anterior, embora o finalguard já revertesse estado ao expirar. Correção limita cada instrução ao restante original; não se afirma bypass anterior de persistência.",
+    "additional": "Nenhum novo bug material confirmado nos ajustes Root de geração, prefixos selados, promoção ou retiro. Os dois novos códigos de erro existentes e seus mapeamentos não foram alterados.",
+    "ack": "Branches de alreadyCommitted de paleta/Studio continuam antes do restrictUntil da intenção. Não houve reordenação do replay."
+  },
+  "verification": [
+    {
+      "scope": "RED PostgreSQL real",
+      "result": "0 pass / 2 fail. Fault temporário somente desconectou o callback write->work, equivalente à falta de propagação no caminho reserve. Restaurado em finally com SHA256 exato 5441661bd3d6b3de0931f634c3973f4efe27d18d573a2329a1e471b650266814.",
+      "log": "D:/sistema-zero-review-fase1-20261129-evidencias/canonical-creations-budget-red.log"
+    },
+    {
+      "scope": "GREEN PostgreSQL real",
+      "result": "2 pass / 6 asserts, 9,04 s. Barreira de linha real testemunhada via pg_blocking_pids, consumo de 400 ms e trigger que compara statement_timeout real ao deadline original no UPDATE da reserva e helper de geração da paleta.",
+      "log": "D:/sistema-zero-review-fase1-20261129-evidencias/canonical-creations-budget-green.log"
+    },
+    {
+      "scope": "Regressão existente da fachada canônica",
+      "result": "8 pass / 47 asserts / 0 fail, 5,79 s. Inclui adulto Kids/perfil UUID igual, A cercado/B atual, geração, quota, objeto reclamado, Studio selado/partes/ACK e rollback de prazo.",
+      "log": "D:/sistema-zero-review-fase1-20261129-evidencias/canonical-creations-budget-regression.log"
+    },
+    {
+      "scope": "Biome/import",
+      "result": "Sete arquivos verificados sem pendência; import real da fachada passou. Sem tsc/build/global."
+    },
+    {
+      "scope": "Rodada final integrada executada pela coordenação Root",
+      "result": "13 pass / 62 asserts / 0 fail, 25,03 s: fachada + budget, incluindo ACK após TTL, e policy. Migrations oficiais desde0 até225/226 aplicadas em todos os GUIDs; bancos/processos limpos. Root ligou guard V1 somente à reserva canônica e atualizou fixtures com matrículas V1 reais de C, sem bypass; SHARE conserva concessões atéCOMMIT.",
+      "log": ".tmp/canonical-free-license-integrated-first.log"
+    }
+  ],
+  "pendingVerification": null,
+  "rootIntegration": "Após o congelamento do budget, Root assumiu guard comercial na reserva e as fixtures correspondentes. Nenhuma edição adicional da revisora nesses arquivos. O ACK após TTL foi qualificado pela rodada integrada Root acima; a espera anterior pela revisão225/226 está encerrada.",
+  "notChanged": "Sem DI, FREE producer, rotas/BFF, R2, DDL, erro-handler, geração Auth ou estado mutável de budget por instância; não encerra U2/046002/P102."
+}

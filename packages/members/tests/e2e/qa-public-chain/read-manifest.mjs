@@ -24,8 +24,6 @@ export async function readQaPublicManifest(path, { requireReady = true } = {}) {
     value.version !== 1 ||
     !uuid.test(value.userId ?? '') ||
     !uuid.test(value.childId ?? '') ||
-    !Number.isSafeInteger(value.policyVersion) ||
-    value.policyVersion < 1 ||
     !(requireReady ? value.state === 'ready' : ['admitted', 'ready'].includes(value.state)) ||
     value.ports?.gateway !== 43100 ||
     value.ports?.auth !== 43102 ||
@@ -46,7 +44,6 @@ if (import.meta.main) {
       database: value.database,
       childId: value.childId,
       accountId: value.userId,
-      policyVersion: value.policyVersion,
     }),
   )
 }

@@ -8,7 +8,7 @@ import {
   platformCookieString,
 } from '../src/lib/platform'
 
-describe('platform — seletor global Kids × Adultos (puro)', () => {
+describe('platform — filtro global Kids × Família (puro)', () => {
   test('kids é o padrão e vem primeiro no alternador', () => {
     expect(DEFAULT_PLATFORM).toBe('kids')
     expect(PLATFORMS[0]).toBe('kids')
@@ -28,7 +28,7 @@ describe('platform — seletor global Kids × Adultos (puro)', () => {
     for (const platform of PLATFORMS) {
       expect(PLATFORM_LABELS[platform]).toBeTruthy()
     }
-    expect(PLATFORM_LABELS.adult).toBe('Adultos')
+    expect(PLATFORM_LABELS.adult).toBe('Família')
   })
 
   test('cookie string: preferência de 1 ano, SameSite=Lax, Secure só em https', () => {

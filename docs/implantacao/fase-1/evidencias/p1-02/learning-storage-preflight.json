@@ -1,0 +1,71 @@
+{
+  "classification": "read-only storage namespace inventory; aggregate counts only; no backfill, migration or account removal",
+  "observations": [
+    {
+      "environment": "staging",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "service": "members",
+      "commit": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "observedAt": "2026-12-01T01:36:08.247Z",
+      "mode": "read-only; aggregate counts only; no personal identifiers",
+      "result": {
+        "preferences": [
+          {
+            "total": 5,
+            "matching_profile_ids": 3,
+            "matching_adult_gamification": 1
+          }
+        ],
+        "namespacedResources": [
+          {
+            "audience": "adult",
+            "rows": 47
+          },
+          {
+            "audience": "kids",
+            "rows": 507
+          }
+        ],
+        "profileKeys": [
+          {
+            "total": 20,
+            "shared_profile_account_uuid": 0
+          }
+        ]
+      }
+    },
+    {
+      "environment": "production",
+      "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+      "service": "members",
+      "commit": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "observedAt": "2026-12-01T01:36:12.212Z",
+      "mode": "read-only; aggregate counts only; no personal identifiers",
+      "result": {
+        "preferences": [
+          {
+            "total": 0,
+            "matching_profile_ids": 0,
+            "matching_adult_gamification": 0
+          }
+        ],
+        "namespacedResources": [
+          {
+            "audience": "adult",
+            "rows": 3
+          },
+          {
+            "audience": "kids",
+            "rows": 86
+          }
+        ],
+        "profileKeys": [
+          {
+            "total": 14,
+            "shared_profile_account_uuid": 0
+          }
+        ]
+      }
+    }
+  ]
+}

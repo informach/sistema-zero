@@ -163,6 +163,9 @@ export const ROOM_ITEMS: readonly RoomItemDef[] = [
   trophy('trofeu-console', 1, 1), // 3 atividades do Estúdio aprovadas (studio-master-3 — bônus)
   trophy('trofeu-estrela-do-mural', 1, 1), // um jogo seu foi jogado 100× (plays-100 — universal)
   trophy('trofeu-oficina-completa', 1, 1), // um curso AO VIVO inteiro (live-course-complete — bônus)
+  // Trilhas por faixa (G2, 07/12/2026): a 1ª trilha completa e o 10º desafio feito.
+  trophy('trofeu-trilha', 1, 1), // track-complete
+  trophy('trofeu-foi-alem', 1, 1), // went-beyond-10
   // 🏆 ESTANTE DE TROFÉUS (24/07): móvel NÃO-comprável concedido junto com o 1º troféu
   // (o award insere no `room_inventory` na mesma tx). 6 nichos p/ exibir a coleção.
   {
@@ -197,7 +200,19 @@ export const TROPHY_FOR_BADGE: Readonly<Partial<Record<BadgeSlug, string>>> = {
   'studio-master-3': 'trofeu-console',
   'plays-100': 'trofeu-estrela-do-mural',
   'live-course-complete': 'trofeu-oficina-completa',
+  'track-complete': 'trofeu-trilha',
+  'went-beyond-10': 'trofeu-foi-alem',
 }
+
+/**
+ * Os troféus do catálogo (sem a estante): os ids que viram a peça Morada `trophy/<id>` na posse.
+ * Derivado dos `trophy(...)` acima, para um troféu novo entrar no quarto sem lista paralela.
+ */
+export const ROOM_TROPHY_IDS: ReadonlySet<string> = new Set(
+  ROOM_ITEMS.filter((item) => item.tier === 'trophy' && item.id !== TROPHY_SHELF_ITEM_ID).map(
+    (item) => item.id,
+  ),
+)
 
 /**
  * Troféus que só aparecem na bandeja DEPOIS de ganhos: os das conquistas que não se divulgam

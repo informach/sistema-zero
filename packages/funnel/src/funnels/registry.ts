@@ -24,6 +24,7 @@ import { COMUNIDADE_ADULTO } from './comunidade-adulto'
 import { COMUNIDADE_DOS_CRIADORES } from './comunidade-dos-criadores'
 import { DESAFIO_ADULTO } from './desafio-adulto'
 import { DESAFIO_PRIMEIRO_JOGO } from './desafio-primeiro-jogo'
+import { standaloneCourseFunnels } from './family-standalone-courses'
 import { VILAO_EM_ALIADO } from './vilao-em-aliado'
 
 export type Audience = 'pro' | 'kids'
@@ -233,7 +234,7 @@ export interface FunnelDef {
   /**
    * Nome da cobrança da oferta PRINCIPAL (descrição do pagamento e da assinatura), quando difere do
    * nome exibido. A Comunidade adulta cobra como "Comunidade dos Criadores (adultos)", o mesmo nome
-   * da oferta irmã no catálogo: é por ele que Compras e a área dos pais separam adulto de Kids.
+   * da oferta irmã no catálogo: é por ele que Compras e Minha família separam adulto de Kids.
    */
   chargeName?: string
   productSku: string
@@ -315,6 +316,7 @@ export const FUNNELS: Record<string, FunnelDef> = {
   [VILAO_EM_ALIADO.key]: VILAO_EM_ALIADO,
   // Curso para pais com a psicóloga Vivianne Lima (25/11/2026), também por último.
   [AUTISMO_FRUSTRACOES.key]: AUTISMO_FRUSTRACOES,
+  ...standaloneCourseFunnels,
 }
 
 /** Chaves válidas de funil (p/ validar `{ funnel }` recebido do cliente em /api/leads). */

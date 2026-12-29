@@ -1,0 +1,2547 @@
+{
+  "versao": 1,
+  "cenario": "jantar-casa",
+  "atores": [
+    {
+      "id": "julio",
+      "x": 292,
+      "y": 133,
+      "escala": 1.09,
+      "ate": {
+        "fala": "Peraí pai",
+        "offset": 2.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1614,
+      "y": 230,
+      "escala": 0.97,
+      "ate": {
+        "fala": "Peraí pai",
+        "offset": 2.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 100,
+      "escala": 1.22,
+      "de": "Reparou quando"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 899,
+      "y": 197,
+      "escala": 0.98,
+      "de": {
+        "fala": "Me dá dois",
+        "offset": -0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra parar de jogar",
+        "offset": 0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 1392,
+          "y": 193,
+          "escala": 1.03,
+          "de": "Na próxima aula",
+          "ate": "Agora pensa"
+        }
+      ]
+    },
+    {
+      "id": "zappy",
+      "x": 993,
+      "y": 57,
+      "escala": 0.92,
+      "de": {
+        "fala": "E depois do jantar",
+        "offset": -0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ficou Depois",
+        "offset": 0.19,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "jantar-cozinha",
+      "id": "balcaob",
+      "x": 69,
+      "y": 520,
+      "escala": 0.91,
+      "de": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Filho a gente",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-panela",
+      "id": "panelab",
+      "x": 154,
+      "y": 376,
+      "escala": 1.12,
+      "de": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Filho a gente",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-escorrer",
+      "id": "escorreb",
+      "x": 466,
+      "y": 465,
+      "escala": 0.79,
+      "de": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Filho a gente",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-vapor",
+      "id": "vaporb",
+      "x": 176,
+      "y": 367,
+      "escala": 0.55,
+      "de": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Filho a gente",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Vamos voltar",
+            "offset": 2.7,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 151,
+          "y": 339,
+          "duracao": 1.15,
+          "arco": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-sofa",
+      "id": "assentob",
+      "x": 1392,
+      "y": 373,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Dedé vou escorrer",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-manta",
+      "id": "mantab",
+      "x": 1392,
+      "y": 637,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Dedé vou escorrer",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "padb",
+      "x": 1509,
+      "y": 519,
+      "escala": 0.9,
+      "de": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Dedé vou escorrer",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-dedos-pad",
+      "id": "maosb",
+      "x": 1498,
+      "y": 553,
+      "escala": 0.91,
+      "de": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Dedé vou escorrer",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-quadro",
+      "id": "quadro",
+      "x": 440,
+      "y": 161,
+      "escala": 1,
+      "de": "Filho a gente",
+      "ate": "Então avisa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-massa",
+      "id": "prato-tempo",
+      "x": 501,
+      "y": 245,
+      "escala": 0.94,
+      "de": "Filho a gente",
+      "ate": "Então avisa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-dez",
+      "id": "dez",
+      "x": 727,
+      "y": 262,
+      "escala": 1,
+      "de": "dez minutos",
+      "ate": "Então avisa",
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "jogar-tempo",
+      "x": 486,
+      "y": 431,
+      "escala": 0.96,
+      "de": "Filho a gente",
+      "ate": "Então avisa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-quinze",
+      "id": "quinze",
+      "x": 727,
+      "y": 463,
+      "escala": 1,
+      "de": "Uns quinze",
+      "ate": "Então avisa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-tv",
+      "id": "tvconvite",
+      "x": 537,
+      "y": 215,
+      "escala": 0.81,
+      "de": "Então avisa",
+      "ate": "E dá pra eu",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-gramado",
+      "id": "gramaconvite",
+      "x": 561,
+      "y": 239,
+      "escala": 0.81,
+      "de": "Então avisa",
+      "ate": "E dá pra eu",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-menu-jogo",
+      "id": "menuconvite",
+      "x": 561,
+      "y": 239,
+      "escala": 0.81,
+      "de": "Então avisa",
+      "ate": "E dá pra eu",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-tv",
+      "id": "tvuniforme",
+      "x": 537,
+      "y": 215,
+      "escala": 0.81,
+      "de": "E dá pra eu",
+      "ate": "Dedé vou escorrer",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-uniformes",
+      "id": "uniformes",
+      "x": 561,
+      "y": 239,
+      "escala": 0.81,
+      "de": "E dá pra eu",
+      "ate": "Dedé vou escorrer",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-confirmar",
+      "id": "confirmar",
+      "x": 1125,
+      "y": 471,
+      "escala": 0.82,
+      "de": "combinado",
+      "ate": "Dedé vou escorrer",
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-tempo",
+      "id": "tempo",
+      "x": 558,
+      "y": 39,
+      "escala": 0.98,
+      "de": {
+        "fala": "Dedé vou escorrer",
+        "offset": -1.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Dedé vou escorrer",
+        "offset": 0.69,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mesa",
+      "id": "mesa-copos",
+      "x": 80,
+      "y": 568,
+      "escala": 1,
+      "de": "Dedé vou escorrer",
+      "ate": "Pra parar de jogar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-escorrer",
+      "id": "sinal",
+      "x": 184,
+      "y": 508,
+      "escala": 0.98,
+      "de": "Dedé vou escorrer",
+      "ate": "Pra parar de jogar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cesto",
+      "id": "cesta",
+      "x": 1442,
+      "y": 731,
+      "escala": 0.92,
+      "de": "Dedé vou escorrer",
+      "ate": "Pra parar de jogar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "pousa",
+      "x": 1498,
+      "y": 645,
+      "escala": 0.85,
+      "de": "Dedé vou escorrer",
+      "ate": "Pra parar de jogar",
+      "frente": true,
+      "mover": [
+        {
+          "em": "Dedé vou escorrer",
+          "x": 1490,
+          "y": 685,
+          "duracao": 0.56,
+          "arco": 12,
+          "proporcao": 0.91
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "ajuda0",
+      "x": 651,
+      "y": 535,
+      "escala": 0.69,
+      "de": "Dedé vou escorrer",
+      "ate": "Pra parar de jogar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "ajuda1",
+      "x": 746,
+      "y": 535,
+      "escala": 0.69,
+      "de": "Dedé vou escorrer",
+      "ate": "Pra parar de jogar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "ajuda2",
+      "x": 999,
+      "y": 535,
+      "escala": 0.69,
+      "de": "Dedé vou escorrer",
+      "ate": "Pra parar de jogar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "ajuda3",
+      "x": 1094,
+      "y": 535,
+      "escala": 0.69,
+      "de": "Dedé vou escorrer",
+      "ate": "Pra parar de jogar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-hora",
+      "id": "hora",
+      "x": 548,
+      "y": 87,
+      "escala": 1,
+      "de": {
+        "fala": "Pra parar de jogar",
+        "offset": 2.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E depois do jantar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-tv",
+      "id": "tvideia",
+      "x": 537,
+      "y": 215,
+      "escala": 0.81,
+      "de": {
+        "fala": "Pra parar de jogar",
+        "offset": 2.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E depois do jantar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-gramado",
+      "id": "ideia1",
+      "x": 561,
+      "y": 239,
+      "escala": 0.81,
+      "de": {
+        "fala": "Pra parar de jogar",
+        "offset": 2.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A camisa ele",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-bola",
+      "id": "bola-ideia",
+      "x": 879,
+      "y": 353,
+      "escala": 1.37,
+      "de": {
+        "fala": "Pra parar de jogar",
+        "offset": 2.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A camisa ele",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-minutos",
+      "id": "minutos",
+      "x": 545,
+      "y": 812,
+      "escala": 1,
+      "de": {
+        "fala": "Pra parar de jogar",
+        "offset": 2.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A camisa ele",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-uniformes",
+      "id": "ideia2",
+      "x": 561,
+      "y": 239,
+      "escala": 0.81,
+      "de": "A camisa ele",
+      "ate": "E depois do jantar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-confirmar",
+      "id": "confirmada",
+      "x": 1125,
+      "y": 471,
+      "escala": 0.82,
+      "de": "A camisa ele",
+      "ate": "E depois do jantar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-pausar",
+      "id": "pausar",
+      "x": 545,
+      "y": 812,
+      "escala": 1,
+      "de": "A camisa ele",
+      "ate": "E depois do jantar",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mesa",
+      "id": "mesa-limpa",
+      "x": 377,
+      "y": 558,
+      "escala": 0.91,
+      "de": "E depois do jantar",
+      "ate": "Ficou Depois",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cadeira",
+      "id": "lugar",
+      "x": 981,
+      "y": 333,
+      "escala": 0.95,
+      "de": "E depois do jantar",
+      "ate": "Ficou Depois",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-sofa",
+      "id": "assentofut",
+      "x": 1392,
+      "y": 373,
+      "escala": 1,
+      "de": {
+        "fala": "Ficou Depois",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os dois deixaram",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-manta",
+      "id": "mantafut",
+      "x": 1392,
+      "y": 637,
+      "escala": 1,
+      "de": {
+        "fala": "Ficou Depois",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "padfut",
+      "x": 1509,
+      "y": 519,
+      "escala": 0.9,
+      "de": {
+        "fala": "Ficou Depois",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-dedos-pad",
+      "id": "maosfut",
+      "x": 1498,
+      "y": 553,
+      "escala": 0.91,
+      "de": {
+        "fala": "Ficou Depois",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-sofa",
+      "id": "sofa-pai",
+      "x": 70,
+      "y": 337,
+      "escala": 1,
+      "de": {
+        "fala": "Ficou Depois",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os dois deixaram",
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-manta",
+      "id": "manta-pai",
+      "x": 70,
+      "y": 577,
+      "escala": 1,
+      "de": {
+        "fala": "Ficou Depois",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-fone",
+      "id": "arcofinal",
+      "x": 1507,
+      "y": 231,
+      "escala": 0.97,
+      "de": {
+        "fala": "Ficou Depois",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-tv",
+      "id": "tvcampo",
+      "x": 537,
+      "y": 215,
+      "escala": 0.81,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-gramado",
+      "id": "gramacampo",
+      "x": 561,
+      "y": 239,
+      "escala": 0.81,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-time",
+      "id": "campoatleta0",
+      "x": 758,
+      "y": 385,
+      "escala": 0.71,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-rival",
+      "id": "campoatleta1",
+      "x": 1086,
+      "y": 536,
+      "escala": 0.71,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-time",
+      "id": "campoatleta2",
+      "x": 751,
+      "y": 511,
+      "escala": 0.71,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-rival",
+      "id": "campoatleta3",
+      "x": 1144,
+      "y": 362,
+      "escala": 0.71,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-time",
+      "id": "campoatleta4",
+      "x": 880,
+      "y": 475,
+      "escala": 0.71,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-rival",
+      "id": "campoatleta5",
+      "x": 1006,
+      "y": 313,
+      "escala": 0.71,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-bola",
+      "id": "campopelota",
+      "x": 939,
+      "y": 393,
+      "escala": 0.55,
+      "de": "o Dedé entrou",
+      "ate": "Foi pros",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "o Dedé entrou",
+            "offset": 0.23,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 832,
+          "y": 381,
+          "duracao": 0.76,
+          "arco": 14,
+          "graus": 53
+        },
+        {
+          "em": {
+            "fala": "o Dedé entrou",
+            "offset": 1.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1022,
+          "y": 502,
+          "duracao": 0.87,
+          "arco": 9,
+          "graus": 130
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-empatou",
+      "id": "empatou",
+      "x": 803,
+      "y": 319,
+      "escala": 0.84,
+      "de": "terminou empatado",
+      "ate": "Foi pros",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-tv",
+      "id": "tv-penal",
+      "x": 537,
+      "y": 215,
+      "escala": 0.81,
+      "de": "Foi pros",
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-campo",
+      "id": "visor",
+      "x": 636,
+      "y": 237,
+      "escala": 0.62,
+      "de": "Foi pros",
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-penaltis",
+      "id": "penaltis",
+      "x": 732,
+      "y": 354,
+      "escala": 0.88,
+      "de": "Foi pros",
+      "ate": "Agora é o Dedé",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-goleiro",
+      "id": "goleiro",
+      "x": 907,
+      "y": 304,
+      "escala": 0.62,
+      "de": "Agora é o Dedé",
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "antes do chute",
+            "offset": 1.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 808,
+          "y": 304,
+          "duracao": 0.41,
+          "arco": 9
+        },
+        {
+          "em": "Olha pai",
+          "x": 907,
+          "y": 304,
+          "duracao": 0.42,
+          "arco": 0
+        },
+        {
+          "em": "Ele foi pra",
+          "x": 808,
+          "y": 304,
+          "duracao": 0.45,
+          "arco": 12
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-bola",
+      "id": "bola",
+      "x": 922,
+      "y": 519,
+      "escala": 0.62,
+      "de": "Agora é o Dedé",
+      "ate": "Os dois deixaram",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "antes do chute",
+            "offset": 1.79,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1082,
+          "y": 349,
+          "duracao": 0.49,
+          "arco": 33,
+          "proporcao": 0.76
+        },
+        {
+          "em": "Olha pai",
+          "x": 922,
+          "y": 519,
+          "duracao": 0.42,
+          "arco": 13,
+          "proporcao": 1
+        },
+        {
+          "em": "Aí eu chutei",
+          "x": 1082,
+          "y": 349,
+          "duracao": 0.52,
+          "arco": 32,
+          "proporcao": 0.76
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-adivinhar",
+      "id": "adivinhar",
+      "x": 507,
+      "y": 58,
+      "escala": 1,
+      "de": "Dá vontade",
+      "ate": "Agora escuta",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-observar",
+      "id": "observar",
+      "x": 475,
+      "y": 58,
+      "escala": 1,
+      "de": "Agora escuta",
+      "ate": "Olha pai",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-rever",
+      "id": "rever",
+      "x": 814,
+      "y": 171,
+      "escala": 0.62,
+      "de": "Olha pai",
+      "ate": "Agora o pai sabe",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-cesto",
+      "id": "guardar",
+      "x": 1442,
+      "y": 731,
+      "escala": 0.92,
+      "de": "Os dois deixaram",
+      "ate": "na mesa Os copos",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "guardado",
+      "x": 1498,
+      "y": 645,
+      "escala": 0.85,
+      "de": "Os dois deixaram",
+      "ate": "na mesa Os copos",
+      "frente": true,
+      "mover": [
+        {
+          "em": "Os dois deixaram",
+          "x": 1490,
+          "y": 685,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mesa",
+      "id": "nova-mesa",
+      "x": 344,
+      "y": 553,
+      "escala": 0.9,
+      "de": "Os dois deixaram",
+      "ate": "na mesa Os copos",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mesmajogada",
+      "id": "mesmajogada",
+      "x": 475,
+      "y": 181,
+      "escala": 1,
+      "de": "Os dois deixaram",
+      "ate": "na mesa Os copos",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-tabua",
+      "id": "tampoa",
+      "x": 440,
+      "y": 115,
+      "escala": 1,
+      "de": "na mesa Os copos",
+      "ate": "Reparou quando",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "travea0",
+      "x": 525,
+      "y": 240,
+      "escala": 1.17,
+      "de": "Os copos viraram",
+      "ate": "Reparou quando",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "travea1",
+      "x": 1255,
+      "y": 240,
+      "escala": 1.17,
+      "de": "Os copos viraram",
+      "ate": "Reparou quando",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-dedos",
+      "id": "maoa",
+      "x": 850,
+      "y": 176,
+      "escala": 1,
+      "de": "os dedos do Dedé",
+      "ate": "Reparou quando",
+      "frente": true,
+      "mover": [
+        {
+          "em": "mexeu os dedos primeiro",
+          "x": 690,
+          "y": 176,
+          "duracao": 0.57,
+          "arco": 9
+        },
+        {
+          "em": "Já sei",
+          "x": 850,
+          "y": 176,
+          "duracao": 0.66,
+          "arco": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-papel",
+      "id": "bolaa",
+      "x": 911,
+      "y": 645,
+      "escala": 0.82,
+      "de": "A bola é",
+      "ate": "Reparou quando",
+      "frente": true,
+      "mover": [
+        {
+          "em": "o espaço do outro",
+          "x": 1133,
+          "y": 339,
+          "duracao": 0.78,
+          "arco": 44,
+          "graus": 91
+        },
+        {
+          "em": "Já sei",
+          "x": 911,
+          "y": 645,
+          "duracao": 0.69,
+          "arco": 17,
+          "graus": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-estrela",
+      "id": "golzinho",
+      "x": 1082,
+      "y": 197,
+      "escala": 0.93,
+      "de": "e fez o gol",
+      "ate": "Já sei",
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-depois",
+      "id": "depois",
+      "x": 538,
+      "y": 50,
+      "escala": 1,
+      "de": "Só posso mexer",
+      "ate": "Reparou quando",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-campo",
+      "id": "ensino",
+      "x": 687,
+      "y": 223,
+      "escala": 1,
+      "de": {
+        "fala": "Reparou quando",
+        "offset": 2.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Na mesa foi",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-goleiro",
+      "id": "ensino-g",
+      "x": 1124,
+      "y": 331,
+      "escala": 1,
+      "de": {
+        "fala": "Reparou quando",
+        "offset": 2.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Na mesa foi",
+      "frente": true,
+      "mover": [
+        {
+          "em": "No videogame ele tava",
+          "x": 960,
+          "y": 331,
+          "duracao": 0.52,
+          "arco": 14
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-bola",
+      "id": "ensino-b",
+      "x": 1147,
+      "y": 656,
+      "escala": 1,
+      "de": {
+        "fala": "Reparou quando",
+        "offset": 2.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Na mesa foi",
+      "frente": true,
+      "mover": [
+        {
+          "em": "ele tava jogando",
+          "x": 1403,
+          "y": 408,
+          "duracao": 0.56,
+          "arco": 41,
+          "proporcao": 0.76
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-tabua",
+      "id": "tampob",
+      "x": 690,
+      "y": 106,
+      "escala": 1,
+      "de": "Na mesa foi",
+      "ate": "Me dá uma dica",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "traveb0",
+      "x": 775,
+      "y": 231,
+      "escala": 1.17,
+      "de": "Na mesa foi",
+      "ate": "Me dá uma dica",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "traveb1",
+      "x": 1505,
+      "y": 231,
+      "escala": 1.17,
+      "de": "Na mesa foi",
+      "ate": "Me dá uma dica",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-dedos",
+      "id": "mao-helena",
+      "x": 1100,
+      "y": 170,
+      "escala": 1,
+      "de": "Na mesa foi",
+      "ate": "Me dá uma dica",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-papel",
+      "id": "bola-helena",
+      "x": 1161,
+      "y": 636,
+      "escala": 0.82,
+      "de": "Na mesa foi",
+      "ate": "Me dá uma dica",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-tabua",
+      "id": "tampoc",
+      "x": 440,
+      "y": 115,
+      "escala": 1,
+      "de": "Me dá uma dica",
+      "ate": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "travec0",
+      "x": 525,
+      "y": 240,
+      "escala": 1.17,
+      "de": "Me dá uma dica",
+      "ate": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "travec1",
+      "x": 1255,
+      "y": 240,
+      "escala": 1.17,
+      "de": "Me dá uma dica",
+      "ate": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-dedos",
+      "id": "maoc",
+      "x": 850,
+      "y": 176,
+      "escala": 1,
+      "de": "Me dá uma dica",
+      "ate": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "mover": [],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-papel",
+      "id": "bolac",
+      "x": 911,
+      "y": 645,
+      "escala": 0.82,
+      "de": "Me dá uma dica",
+      "ate": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "acertou o copo",
+            "offset": -0.42,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1250,
+          "y": 393,
+          "duracao": 0.55,
+          "arco": 14,
+          "graus": 78
+        },
+        {
+          "em": {
+            "fala": "acertou o copo",
+            "offset": 0.14,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1095,
+          "y": 549,
+          "duracao": 0.37,
+          "arco": 9,
+          "graus": 27
+        },
+        {
+          "em": "Peraí pai",
+          "x": 911,
+          "y": 645,
+          "duracao": 0.73,
+          "arco": 26,
+          "graus": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-indicador",
+      "id": "indicador",
+      "x": 1088,
+      "y": 212,
+      "escala": 0.95,
+      "de": "espacinho aqui",
+      "ate": "O Júlio mirou",
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-estrela",
+      "id": "trave",
+      "x": 1211,
+      "y": 278,
+      "escala": 0.94,
+      "de": {
+        "fala": "acertou o copo",
+        "offset": 0.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Peraí pai",
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-tabua",
+      "id": "tampod",
+      "x": 690,
+      "y": 106,
+      "escala": 1,
+      "de": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A gente vai ver",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "traved0",
+      "x": 775,
+      "y": 231,
+      "escala": 1.17,
+      "de": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A gente vai ver",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-copo",
+      "id": "traved1",
+      "x": 1505,
+      "y": 231,
+      "escala": 1.17,
+      "de": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A gente vai ver",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-dedos-pai",
+      "id": "pai-vez",
+      "x": 1100,
+      "y": 170,
+      "escala": 1,
+      "de": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A gente vai ver",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Uma pergunta ajudou",
+            "offset": 0.68,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 936,
+          "y": 170,
+          "duracao": 0.55,
+          "arco": 12
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-papel",
+      "id": "filho-vez",
+      "x": 1161,
+      "y": 636,
+      "escala": 0.82,
+      "de": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A gente vai ver",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Uma pergunta ajudou",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1350,
+          "y": 312,
+          "duracao": 0.68,
+          "arco": 15,
+          "graus": 80
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-estrela",
+      "id": "oteste",
+      "x": 1303,
+      "y": 211,
+      "escala": 0.8,
+      "de": "ajudou o Dedé",
+      "ate": "A gente vai ver",
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-pergunta-pai",
+      "id": "pergunta-pai",
+      "x": 648,
+      "y": 275,
+      "escala": 1,
+      "de": "A gente vai ver",
+      "ate": "dar uma pista",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-robo",
+      "id": "robo",
+      "x": 825,
+      "y": 297,
+      "escala": 1.94,
+      "de": "dar uma pista",
+      "ate": "até criar",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "dar uma pista",
+            "offset": 0.65,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1034,
+          "y": 297,
+          "duracao": 0.88,
+          "arco": 17
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-seta",
+      "id": "seta",
+      "x": 1408,
+      "y": 361,
+      "escala": 1.24,
+      "de": "dar uma pista",
+      "ate": "até criar",
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-mapa",
+      "id": "mapa",
+      "x": 657,
+      "y": 188,
+      "escala": 1.38,
+      "de": "até criar",
+      "ate": "Na próxima aula",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-barco",
+      "id": "barco",
+      "x": 820,
+      "y": 561,
+      "escala": 1.29,
+      "de": "Vamos começar",
+      "ate": "Na próxima aula",
+      "frente": true,
+      "mover": [
+        {
+          "em": "com papel",
+          "x": 1063,
+          "y": 407,
+          "duracao": 1.33,
+          "arco": 27
+        },
+        {
+          "em": "mesmo sem saber",
+          "x": 1322,
+          "y": 545,
+          "duracao": 1.29,
+          "arco": 21
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mesa",
+      "id": "bancada-final",
+      "x": 424,
+      "y": 572,
+      "escala": 1.04,
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-livro00",
+      "id": "livro00",
+      "x": 534,
+      "y": 554,
+      "escala": 1,
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-livro01",
+      "id": "livro01",
+      "x": 534,
+      "y": 506,
+      "escala": 1,
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-livro02",
+      "id": "livro02",
+      "x": 534,
+      "y": 458,
+      "escala": 1,
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-livro10",
+      "id": "livro10",
+      "x": 1033,
+      "y": 554,
+      "escala": 1,
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-livro11",
+      "id": "livro11",
+      "x": 1033,
+      "y": 506,
+      "escala": 1,
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-livro12",
+      "id": "livro12",
+      "x": 1033,
+      "y": 458,
+      "escala": 1,
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-folha",
+      "id": "folha",
+      "x": 600,
+      "y": 276,
+      "escala": 0.93,
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "frente": true,
+      "mover": [
+        {
+          "em": "a mesma ponte",
+          "x": 600,
+          "y": 385,
+          "duracao": 0.95,
+          "arco": 0
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-mesa",
+      "id": "final-mesa",
+      "x": 516,
+      "y": 566,
+      "escala": 0.97,
+      "de": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-controle",
+      "id": "seu-controle",
+      "x": 768,
+      "y": 489,
+      "escala": 1.12,
+      "de": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-papel",
+      "id": "sua-bola",
+      "x": 1245,
+      "y": 538,
+      "escala": 1.13,
+      "de": "Agora pensa",
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-passagem-panela",
+      "id": "passagem-panela",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Vamos voltar",
+      "ate": {
+        "fala": "Vamos voltar",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "fundoIntegral": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-passagem-fone",
+      "id": "passagem-fone",
+      "x": 495,
+      "y": 42,
+      "escala": 1,
+      "de": "Então avisa",
+      "ate": {
+        "fala": "Então avisa",
+        "offset": 2.5,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer"
+    },
+    {
+      "arte": "jantar-passagem-escorrer",
+      "id": "passagem-escorrer",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Pra parar de jogar",
+      "ate": {
+        "fala": "Pra parar de jogar",
+        "offset": 2.1,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "fundoIntegral": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-passagem-gol",
+      "id": "passagem-gol",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Ficou Depois",
+      "ate": {
+        "fala": "Ficou Depois",
+        "offset": 1.9,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "fundoIntegral": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "jantar-passagem-gol-fim",
+      "id": "passagem-gol-fim",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Reparou quando",
+      "ate": {
+        "fala": "Reparou quando",
+        "offset": 2.8,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "fundoIntegral": true,
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "debinha-crianca",
+      "zoom": 1.41,
+      "centroX": 1097,
+      "centroY": 417,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "de": "Me dá dois",
+      "ate": "Pra parar de jogar"
+    },
+    {
+      "alvo": "zappy",
+      "zoom": 1.69,
+      "centroX": 1000,
+      "centroY": 360,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "de": "E depois do jantar",
+      "ate": "Ficou Depois",
+      "compor": [
+        {
+          "ids": ["dede-inventor", "julio"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "gramacampo",
+      "zoom": 1.75,
+      "centroX": 960,
+      "centroY": 479,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "detalhe",
+      "de": "Olha a TV",
+      "ate": "Foi pros"
+    },
+    {
+      "alvo": "visor",
+      "zoom": 1.91,
+      "centroX": 960,
+      "centroY": 461,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "detalhe",
+      "de": "Foi pros",
+      "ate": "Gol pai"
+    },
+    {
+      "alvo": "visor",
+      "zoom": 1.83,
+      "centroX": 960,
+      "centroY": 455,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "detalhe",
+      "de": "Olha pai",
+      "ate": "Agora o pai sabe"
+    },
+    {
+      "alvo": "tampoa",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 493,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "superior",
+      "de": "na mesa Os copos",
+      "ate": "Já sei",
+      "compor": [
+        {
+          "ids": ["dede-inventor", "julio"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.05,
+      "centroX": 921,
+      "centroY": 518,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "de": {
+        "fala": "Reparou quando",
+        "offset": 2.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Me dá uma dica",
+      "compor": [
+        {
+          "ids": ["dede-inventor", "julio"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "julio",
+      "zoom": 1.02,
+      "centroX": 956,
+      "centroY": 534,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "conjunto",
+      "de": "Me dá uma dica",
+      "ate": {
+        "fala": "Peraí pai",
+        "offset": 2.05,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "bancada-final",
+      "zoom": 1.05,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "conjunto",
+      "de": "Na próxima aula",
+      "ate": "Agora pensa",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.22,
+      "centroX": 788,
+      "centroY": 451,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "de": "Agora pensa"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "julio",
+      "em": "dez minutos",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Uns quinze",
+      "pose": "cara-curiosa",
+      "segundos": 1.48
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Então avisa",
+        "offset": 0.1,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.16
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "E dá pra eu",
+      "pose": "cara-curiosa",
+      "segundos": 1.28
+    },
+    {
+      "ator": "julio",
+      "em": "Quando eu for",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "julio",
+      "em": "Dedé vou escorrer",
+      "pose": "apresentar",
+      "segundos": 1.1
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Me dá dois",
+      "pose": "cara-feliz",
+      "segundos": 1.18
+    },
+    {
+      "ator": "julio",
+      "em": "O horário do jantar",
+      "pose": "pensar",
+      "segundos": 1.94
+    },
+    {
+      "ator": "julio",
+      "em": "e o Júlio sentou",
+      "pose": "olhar",
+      "segundos": 2.08,
+      "alvo": "tvcampo"
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Gol pai",
+      "pose": "cara-feliz",
+      "segundos": 1.45
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Dá vontade",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.55
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Aham pai",
+      "pose": "cara-feliz",
+      "segundos": 0.75
+    },
+    {
+      "ator": "julio",
+      "em": "vi que você",
+      "pose": "cara-curiosa",
+      "segundos": 1.41
+    },
+    {
+      "ator": "julio",
+      "em": "O que você tava",
+      "pose": "olhar",
+      "segundos": 1.16,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Agora o pai sabe",
+      "pose": "cara-feliz",
+      "segundos": 1.49
+    },
+    {
+      "ator": "julio",
+      "em": "E se o goleiro",
+      "pose": "cara-curiosa",
+      "segundos": 1.44
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Pega dois copos",
+      "pose": "cara-feliz",
+      "segundos": 1.67
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Já sei",
+      "pose": "cara-feliz",
+      "segundos": 1.45
+    },
+    {
+      "ator": "julio",
+      "em": "Dessa vez o Júlio",
+      "pose": "olhar",
+      "segundos": 1.8,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "E o Dedé ficou",
+      "pose": "olhar",
+      "segundos": 1.4,
+      "alvo": "julio"
+    },
+    {
+      "ator": "julio",
+      "em": "Ué pai",
+      "pose": "cara-feliz",
+      "segundos": 1.42
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Ué pai",
+      "pose": "cara-feliz",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": "No videogame ele tava",
+      "pose": "apresentar",
+      "segundos": 1.66
+    },
+    {
+      "ator": "helena",
+      "em": "foi ele",
+      "pose": "cara-feliz",
+      "segundos": 1.78
+    },
+    {
+      "ator": "julio",
+      "em": "Me dá uma dica",
+      "pose": "cara-curiosa",
+      "segundos": 1.37
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Tá vendo",
+      "pose": "apresentar",
+      "segundos": 1.36,
+      "alvo": "travec1"
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "acertou o copo",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 0.92
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Peraí pai",
+      "pose": "cara-feliz",
+      "segundos": 1.28
+    },
+    {
+      "ator": "helena",
+      "em": "A brincadeira",
+      "pose": "cara-feliz",
+      "segundos": 1.41
+    },
+    {
+      "ator": "helena",
+      "em": "A gente vai ver",
+      "pose": "pensar",
+      "segundos": 1.29
+    },
+    {
+      "ator": "helena",
+      "em": "dar uma pista",
+      "pose": "apresentar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "Dá pra participar",
+      "pose": "cara-feliz",
+      "segundos": 1.87
+    },
+    {
+      "ator": "helena",
+      "em": "Agora pensa",
+      "pose": "pensar",
+      "segundos": 1.55
+    },
+    {
+      "ator": "helena",
+      "em": "Quando ele te chamar",
+      "pose": "cara-curiosa",
+      "segundos": 1.26
+    },
+    {
+      "ator": "helena",
+      "em": "o que você pode",
+      "pose": "escuta",
+      "segundos": 2.25
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ver o que cabe antes do jantar",
+      "ilustracao": "dez"
+    },
+    {
+      "acao": "Escolher a camisa sem iniciar o jogo",
+      "ilustracao": "uniformes"
+    },
+    {
+      "acao": "Os dois irmãos põem os copos",
+      "ilustracao": "ajuda3"
+    },
+    {
+      "acao": "Futebol no videogame",
+      "ilustracao": "tvcampo"
+    },
+    {
+      "acao": "Empate no jogo leva aos pênaltis",
+      "ilustracao": "empatou"
+    },
+    {
+      "acao": "A confirmação encerra a conversa",
+      "ilustracao": "adivinhar"
+    },
+    {
+      "acao": "Observar e ouvir a escolha",
+      "ilustracao": "observar"
+    },
+    {
+      "acao": "Rever a jogada na TV",
+      "ilustracao": "tv-penal"
+    },
+    {
+      "acao": "Primeiro os dedos",
+      "ilustracao": "maoa"
+    },
+    {
+      "acao": "A nova regra",
+      "ilustracao": "depois"
+    },
+    {
+      "acao": "Bola na trave",
+      "ilustracao": "bolac"
+    },
+    {
+      "acao": "O filho testa uma solução",
+      "ilustracao": "filho-vez"
+    },
+    {
+      "acao": "Próximas ideias",
+      "ilustracao": "barco"
+    },
+    {
+      "acao": "Ponte de papel",
+      "ilustracao": "folha"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "julio",
+      "fala": "Filho, a gente vai jantar daqui a dez minutos. Quanto tempo demora essa aí?",
+      "tomada": "jogada-16-f4db52cf9e5c"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Uns quinze. Mas o pessoal já tá me esperando!",
+      "tomada": "jogada-17-51e70e72292a"
+    },
+    {
+      "ator": "julio",
+      "fala": "Então avisa que você entra depois do jantar.",
+      "tomada": "jogada-18-f467252916b6"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "E dá pra eu escolher a camisa do time?",
+      "tomada": "jogada-19-69d96494f7fa"
+    },
+    {
+      "ator": "julio",
+      "fala": "Dá. Quando eu for escorrer o macarrão, você vem pôr os copos, combinado?",
+      "tomada": "jogada-20-7c9af2038ac2"
+    },
+    {
+      "ator": "julio",
+      "fala": "Dedé, vou escorrer!",
+      "tomada": "jogada-21-ecabbdf0de7c"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Me dá dois que eu te ajudo!",
+      "tomada": "jogada-22-399d1a14dc3a"
+    },
+    {
+      "ator": "zappy",
+      "fala": "E depois do jantar, o Júlio ficou pra ver o jogo?",
+      "tomada": "jogada-24-dedc39b85eb6"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Gol, pai! Viu essa?",
+      "tomada": "jogada-26-b6a111e9c016"
+    },
+    {
+      "ator": "julio",
+      "fala": "Você esperou o goleiro se mexer, né?",
+      "tomada": "jogada-29-3ee3c92c77d7"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Aham, pai.",
+      "tomada": "jogada-30-d694bc8659a3"
+    },
+    {
+      "ator": "julio",
+      "fala": "Ô, filho, vi que você deu uma paradinha. O que você tava olhando?",
+      "tomada": "jogada-32-439f817942fe"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Olha, pai. Ele foi pra esquerda. Aí eu chutei pra direita.",
+      "tomada": "jogada-33-561427b09026"
+    },
+    {
+      "ator": "julio",
+      "fala": "E se o goleiro ficar parado?",
+      "tomada": "jogada-35-ec62ad1b27a0"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Pega dois copos aí, pai. Eu vou ser o goleiro!",
+      "tomada": "jogada-36-2b7205cd3949"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Já sei! Só posso mexer depois que você chutar.",
+      "tomada": "jogada-38-6ad6c437fab0"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Ué, pai, vai chutar ou não?",
+      "tomada": "jogada-40-b143c92f36e7"
+    },
+    {
+      "ator": "julio",
+      "fala": "Me dá uma dica, então. Onde é que eu chuto?",
+      "tomada": "jogada-42-f889754b53d7"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Tá vendo o espacinho aqui do lado do meu dedo?",
+      "tomada": "jogada-43-d419822fef7e"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Peraí, pai, deixa eu tentar.",
+      "tomada": "jogada-45-925a589f3a1d"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.74,
+    "abelha": 0.15,
+    "efeitos": [
+      {
+        "em": "combinado",
+        "efeito": "clique",
+        "volume": 0.08
+      },
+      {
+        "em": {
+          "fala": "antes do chute",
+          "offset": 1.81,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "toque-mesa",
+        "volume": 0.14
+      },
+      {
+        "em": "Aí eu chutei",
+        "efeito": "toque-mesa",
+        "volume": 0.14
+      },
+      {
+        "em": "o espaço do outro",
+        "efeito": "tecido",
+        "volume": 0.16
+      },
+      {
+        "em": {
+          "fala": "acertou o copo",
+          "offset": 0.14,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "toque-mesa",
+        "volume": 0.23
+      },
+      {
+        "em": "com papel",
+        "efeito": "tecido",
+        "volume": 0.16
+      }
+    ]
+  }
+}

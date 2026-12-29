@@ -1,0 +1,126 @@
+{
+  "biblioteca": "computacao-realizador-basico",
+  "versao": 1,
+  "paradas": [
+    {
+      "atividade": "computacao-realizador-basico-vagas",
+      "titulo": "Reservas sem duplicar",
+      "bncc": ["EM13CO01", "EM13CO02"],
+      "evidencias": [
+        "Ordenar as ações de Reservas sem duplicar e justificar a dependência.",
+        "O programa guarda um número com o nome VAGAS. A sala tem 12 lugares e 5 inscritos, então VAGAS começa em 7. Cada pedido novo é de um casal e tira 2. Quantos pedidos ainda cabem?",
+        "Justificar uma decisão no novo cenário. O programa rodou em outra sala, com 18 lugares e 14 inscritos, e mostrou −4 vagas. Qual é o erro?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-cadastro",
+      "titulo": "A lista de presença",
+      "bncc": ["EM13CO12", "EM13CO13"],
+      "evidencias": [
+        "Filtrar uma tabela para responder a uma pergunta.",
+        "Contar pessoas em registros com repetição.",
+        "Escolher um resumo que respeite os dados."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-contato",
+      "titulo": "O formulário mínimo",
+      "bncc": ["EM13CO08", "EM13CO26"],
+      "evidencias": [
+        "Ordenar as ações de O formulário mínimo e justificar a dependência.",
+        "O formulário tem 8 campos, que são os espaços para preencher. Para a lista de presença, bastam o código e o turno. Quantos campos tirar?",
+        "Justificar uma decisão no novo cenário. Chega por mensagem um boleto da cooperativa, com desconto só hoje. Quem recebe o dinheiro é uma pessoa que você não conhece. O que fazer?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-comunicado",
+      "titulo": "O aviso corrigido",
+      "bncc": ["EM13CO14", "EM13CO20"],
+      "evidencias": [
+        "Ordenar as ações de O aviso corrigido e justificar a dependência.",
+        "O aviso errado foi para 6 grupos e 2 já receberam a correção. Cada envio alcança 2 grupos. Quantos envios faltam?",
+        "Justificar uma decisão no novo cenário. Qual correção ajuda mais quem recebeu o aviso antigo?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-acesso",
+      "titulo": "Um painel para todos",
+      "bncc": ["EM13CO15", "EM13CO21"],
+      "evidencias": [
+        "Dizer que informação depende só da cor.",
+        "Escrever rótulos que funcionam sem a cor.",
+        "Descrever um gráfico em uma frase completa."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-pausa",
+      "titulo": "O grupo do turno",
+      "bncc": ["EM13CO23", "EM13CO24", "EM13CO25"],
+      "evidencias": [
+        "Ordenar as ações de O grupo do turno e justificar a dependência.",
+        "Júlio anotou o próprio sono em 5 noites com o celular tocando e em 5 noites com ele no silencioso. Quantas horas de sono ele ganhou nas 5 noites?",
+        "Justificar uma decisão no novo cenário. Zombaram de uma colega porque ela não responde à noite. O que protege essa pessoa?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-arquivo",
+      "titulo": "Onde está meu arquivo?",
+      "bncc": ["EM13CO07"],
+      "evidencias": [
+        "Separar o que está guardado no aparelho do que está na nuvem.",
+        "Prever quais arquivos abrem sem internet.",
+        "Achar um arquivo baixado pela data e explicar o nome repetido."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-portaria",
+      "titulo": "A rotina da portaria",
+      "bncc": ["EM13CO02"],
+      "evidencias": [
+        "Colocar as ordens de um programa na sequência que funciona.",
+        "Completar uma decisão e testá-la nos dois casos.",
+        "Escolher uma repetição que funcione com qualquer tamanho de fila."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-caixa",
+      "titulo": "O caixa do dia",
+      "bncc": ["EM13CO02", "EM13CO11"],
+      "evidencias": [
+        "Prever o valor guardado depois de cada passo.",
+        "Distinguir um valor que soma de um valor que conta.",
+        "Explicar um resultado errado pelo valor que ficou guardado."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-formatos",
+      "titulo": "Lista, ficha ou tabela?",
+      "bncc": ["EM13CO12", "EM13CO13"],
+      "evidencias": [
+        "Escolher lista, ficha ou tabela conforme os dados.",
+        "Localizar um dado pela linha e pela coluna.",
+        "Consultar uma tabela por linha e por coluna."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-troco",
+      "titulo": "O troco saiu errado",
+      "bncc": ["EM13CO02", "EM13CO01"],
+      "evidencias": [
+        "Seguir um programa e dizer o que ele mostra.",
+        "Achar o passo errado pelo valor que cada um guardou.",
+        "Corrigir a regra e testar com mais de um caso."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-golpe",
+      "titulo": "É golpe?",
+      "bncc": ["EM13CO08"],
+      "evidencias": [
+        "Reconhecer sinais de golpe em mensagens.",
+        "Conferir quem recebe antes de pagar um boleto.",
+        "Explicar o que a segunda etapa protege e quando ela falha."
+      ]
+    }
+  ]
+}

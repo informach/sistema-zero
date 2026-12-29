@@ -11,7 +11,6 @@ import {
 import { createLogger } from '@sistemazero/core/logging'
 import { z } from 'zod'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -128,13 +127,7 @@ function montar() {
     logger,
     servico: new ServicoDoJogo(new RepositorioEmMemoria(), politica, () => AGORA),
     cartas: new ServicoDasCartas(politica, leituras),
-    equipe: new ServicoDaEquipe(
-      new DesafiosEmMemoria(),
-      membros,
-      leituras,
-      new ConferenciaDoMapa(membros, logger),
-      () => AGORA,
-    ),
+    equipe: new ServicoDaEquipe(new DesafiosEmMemoria(), membros, leituras, () => AGORA),
     desafios: new ServicoDosDesafios({
       politica,
       modo,

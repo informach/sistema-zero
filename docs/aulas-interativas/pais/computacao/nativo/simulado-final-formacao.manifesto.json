@@ -1,0 +1,320 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-responsaveis",
+  "lessonSlug": "computacao-realizador-responsaveis-simulado-final",
+  "title": "Simulado final de Computação",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Escolha uma resposta por questão ou marque **Deixar em branco**. Revise suas escolhas antes de entregar. O resultado e os comentários aparecem após o envio. A conclusão pede sete acertos em dez questões."
+      }
+    },
+    {
+      "key": "simulado-final",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 70,
+        "questions": [
+          {
+            "id": "questao-1",
+            "prompt": "No varal, a criança alterna duas meias claras e uma escura. Que convite ajuda a investigar o padrão?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Quantas meias cabem no cesto vazio?"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Vamos separar todas as peças claras antes de continuar?"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Como ficaria o próximo grupo de meias?"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Você consegue copiar minha fileira sem olhar a sua?"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-3"],
+            "explanation": "Antecipar o próximo grupo exige identificar a parte que se repete."
+          },
+          {
+            "id": "questao-2",
+            "prompt": "Uma receita ditada pela criança manda fechar o pote antes de colocar a fruta. Como ajudá-la a encontrar o problema?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Encenar a ordem e perguntar onde parou."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Reescrever todos os passos para ela decorar."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Trocar a fruta por outra menor."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Repetir a instrução em voz alta várias vezes."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-1"],
+            "explanation": "Executar literalmente permite localizar o primeiro passo que impede continuar."
+          },
+          {
+            "id": "questao-3",
+            "prompt": "Uma criança monta o quebra-cabeça com uma moldura de apoio e quer tentar sozinha. Qual é uma boa retomada?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Guardar todas as peças de borda até o fim."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Apontar cada encaixe antes da primeira tentativa."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Cronometrar o tempo sem a moldura."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Deixar a moldura ao alcance se ela pedir."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-4"],
+            "explanation": "A pessoa decide se precisa de apoio e conserva o desafio de escolher o encaixe."
+          },
+          {
+            "id": "questao-4",
+            "prompt": "A playlist do ônibus está na conta, mas o trajeto não tem sinal. Como descobrir o que estará disponível?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Conferir os títulos na tela da conta."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Testar a reprodução em modo offline antes de sair."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Abrir a lista duas vezes enquanto a conexão está estável."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Salvar uma captura da capa do álbum."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-2"],
+            "explanation": "Um título visível pode ser apenas uma referência. O teste verifica se o conteúdo pode ser reproduzido."
+          },
+          {
+            "id": "questao-5",
+            "prompt": "Um jogo promete uma roupa rara se a criança enviar um código de login. Como agir primeiro?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Interromper a conversa e procurar ajuda oficial."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Pedir à criança que confirme o nome de quem enviou na mesma conversa."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Usar um código de outra conta da família."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Responder com uma foto parcial da mensagem."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-1"],
+            "explanation": "O código permite acesso. Preserve o segredo e use um canal independente."
+          },
+          {
+            "id": "questao-6",
+            "prompt": "Uma mensagem automática anuncia mudança na vacinação da escola. Não há data. O que investigar com a família?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Quantas pessoas curtiram a mensagem."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Se outro resumo automático repete a mesma informação."
+              },
+              {
+                "id": "opcao-3",
+                "label": "O comunicado atual da unidade responsável."
+              },
+              {
+                "id": "opcao-4",
+                "label": "A qualidade da imagem no cabeçalho."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-3"],
+            "explanation": "Uma decisão de saúde precisa de fonte responsável, atual e verificável."
+          },
+          {
+            "id": "questao-7",
+            "prompt": "A adolescente prefere mostrar seu programa depois de testar. Como oferecer apoio?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Pedir acesso ao histórico completo de edição antes do teste."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Combinar uma hora para ela mostrar o que quiser."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Refazer o trecho em segredo."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Solicitar uma captura a cada alteração."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-2"],
+            "explanation": "Uma combinação explícita preserva a autonomia e deixa a ajuda disponível."
+          },
+          {
+            "id": "questao-8",
+            "prompt": "O jogo concede um prêmio a quem tem pelo menos cinco pontos. Só foi testado com nove. Que casos sugerir?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Sete, oito e nove pontos em ordem crescente."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Dez, vinte e trinta pontos."
+              },
+              {
+                "id": "opcao-3",
+                "label": "A mesma partida com um avatar diferente."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Quatro, cinco e seis pontos."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-4"],
+            "explanation": "A comparação mostra o que acontece abaixo, no limite e acima dele."
+          },
+          {
+            "id": "questao-9",
+            "prompt": "Um áudio ridicularizando um colega circula entre amigos. Como orientar sem aumentar a exposição?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Guardar uma cópia em cada conversa para facilitar a apuração."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Encaminhar ao grupo dos vizinhos."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Evitar repasse e buscar um adulto de confiança."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Pedir uma explicação pública à pessoa atingida."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-3"],
+            "explanation": "Acolhimento reservado e encaminhamento protegido reduzem a circulação."
+          },
+          {
+            "id": "questao-10",
+            "prompt": "Uma regra de separar roupas por tamanho funcionou. Como saber se a criança consegue adaptá-la?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Pedir outro critério para organizar livros e ouvir a justificativa."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Marcar as prateleiras e distribuir todos os livros antes de chamar a criança."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Repetir a mesma pilha sem mudar nada."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Contar quantas camisetas foram dobradas."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-1"],
+            "explanation": "Aplicar a ideia de classificação em outro domínio exige escolher e explicar o novo atributo."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "simulado-final",
+      "title": "Simulado final",
+      "objective": "Escolher apoios que incentivem investigação, segurança e autonomia em família.",
+      "intent": "closing",
+      "blockKeys": ["orientacao", "simulado-final"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["simulado-final"]
+      }
+    }
+  ]
+}

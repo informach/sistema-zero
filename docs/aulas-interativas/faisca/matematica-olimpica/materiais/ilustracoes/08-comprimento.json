@@ -1,0 +1,142 @@
+{
+  "kind": "illustration",
+  "title": "Começos alinhados, unidade igual",
+  "description": "Duas fitas começam na mesma marca. A primeira cobre quatro unidades; a segunda, seis. A régua usa intervalos iguais.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [160, 100],
+      "width": 280,
+      "height": 55,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [160, 205],
+      "width": 420,
+      "height": 55,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[160, 75], [160, 340]],
+      "color": "violet",
+      "dashed": true
+    },
+    {
+      "shape": "line",
+      "points": [[160, 300], [160, 325]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [153, 360],
+      "text": "0",
+      "size": 22,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[230, 300], [230, 325]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [223, 360],
+      "text": "1",
+      "size": 22,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[300, 300], [300, 325]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [293, 360],
+      "text": "2",
+      "size": 22,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[370, 300], [370, 325]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [363, 360],
+      "text": "3",
+      "size": 22,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[440, 300], [440, 325]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [433, 360],
+      "text": "4",
+      "size": 22,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[510, 300], [510, 325]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [503, 360],
+      "text": "5",
+      "size": 22,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[580, 300], [580, 325]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [573, 360],
+      "text": "6",
+      "size": 22,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[650, 300], [650, 325]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [643, 360],
+      "text": "7",
+      "size": 22,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [90, 50],
+      "text": "Alinhe os começos.",
+      "size": 32,
+      "color": "ink"
+    }
+  ]
+}

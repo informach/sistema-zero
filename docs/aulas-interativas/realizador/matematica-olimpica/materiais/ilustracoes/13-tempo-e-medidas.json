@@ -1,0 +1,190 @@
+{
+  "kind": "illustration",
+  "title": "O tempo entre os acontecimentos",
+  "description": "Relógio às três horas. Ao lado, uma linha do tempo de três a quatro horas, dividida em quatro intervalos de quinze minutos.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "circle",
+      "center": [200, 205],
+      "radius": 125,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [239.5, 129.26348502534057],
+      "text": "1",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [275.7365149746594, 165.5],
+      "text": "2",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [289.0, 215.0],
+      "text": "3",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [275.7365149746594, 264.5],
+      "text": "4",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [239.5, 300.7365149746594],
+      "text": "5",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [190.0, 314.0],
+      "text": "6",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [140.50000000000003, 300.7365149746594],
+      "text": "7",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [104.26348502534059, 264.50000000000006],
+      "text": "8",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [91.0, 215.00000000000003],
+      "text": "9",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [104.26348502534059, 165.5],
+      "text": "10",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [140.49999999999994, 129.2634850253406],
+      "text": "11",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [189.99999999999997, 116.0],
+      "text": "12",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[200, 205], [200, 125]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[200, 205], [260, 205]],
+      "color": "amber",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[430, 200], [730, 200]],
+      "color": "teal",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[430, 190], [430, 212]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [414, 245],
+      "text": "3h",
+      "size": 17,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[505, 190], [505, 212]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [489, 245],
+      "text": "3h15",
+      "size": 17,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[580, 190], [580, 212]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [564, 245],
+      "text": "3h30",
+      "size": 17,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[655, 190], [655, 212]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [639, 245],
+      "text": "3h45",
+      "size": 17,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[730, 190], [730, 212]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [714, 245],
+      "text": "4h",
+      "size": 17,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [430, 310],
+      "text": "4 intervalos",
+      "size": 24,
+      "color": "ink"
+    }
+  ]
+}

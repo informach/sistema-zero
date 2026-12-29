@@ -31,7 +31,7 @@ import {
 } from '../../../packages/studio/src/official-extensions/game-2d/blocks'
 import { sanitizeImportedBlocksState } from '../../../packages/studio/src/state/projectValidation'
 
-const FAISCA = resolve(import.meta.dir, '../../aulas-interativas/faisca')
+const ARQUIVADOS = resolve(import.meta.dir, '../../aulas-interativas/arquivados')
 export const ARQUIVO_DA_MATRIZ = resolve(import.meta.dir, 'matriz-compatibilidade.json')
 export const ARQUIVO_LEGIVEL = resolve(import.meta.dir, 'matriz-compatibilidade.md')
 
@@ -66,14 +66,14 @@ const sha = (texto: string) => createHash('sha256').update(texto).digest('hex').
 
 export function manifestoDe(curso: CursoProtegido, aula: string): LearningManifest {
   const valor = JSON.parse(
-    ler(resolve(FAISCA, curso.pasta, `${curso.prefixo}-${aula}.manifesto.json`)),
+    ler(resolve(ARQUIVADOS, curso.pasta, `${curso.prefixo}-${aula}.manifesto.json`)),
   )
   if (!isLearningManifest(valor)) throw new Error(`Manifesto inválido: ${curso.id}/${aula}`)
   return valor
 }
 
 export function blocosDoCurso(curso: CursoProtegido): string[] {
-  return (JSON.parse(ler(resolve(FAISCA, curso.pasta, 'blocos.json'))) as { blocks: string[] })
+  return (JSON.parse(ler(resolve(ARQUIVADOS, curso.pasta, 'blocos.json'))) as { blocks: string[] })
     .blocks
 }
 
@@ -219,7 +219,7 @@ export function caminhosNaPaleta(nos: readonly NoDaPaleta[]): Map<string, string
 
 /** Os gestos entre colchetes do "Na tela" de cada clipe do roteiro, na ordem. */
 export function gestosDoRoteiro(curso: CursoProtegido, aula: string): Record<string, string[]> {
-  const texto = ler(resolve(FAISCA, curso.pasta, `${curso.prefixo}-${aula}.roteiro.md`))
+  const texto = ler(resolve(ARQUIVADOS, curso.pasta, `${curso.prefixo}-${aula}.roteiro.md`))
   const saida: Record<string, string[]> = {}
   let clipe: string | null = null
   for (const linha of texto.split('\n')) {
@@ -293,7 +293,7 @@ export function projetosDosCursos(): ProjetoDaAula[] {
       curso: curso.id,
       origem: 'projeto-final',
       projeto: JSON.parse(
-        ler(resolve(FAISCA, curso.pasta, 'projeto-final.szproject.json')),
+        ler(resolve(ARQUIVADOS, curso.pasta, 'projeto-final.szproject.json')),
       ) as ProjetoDaAula['projeto'],
     },
   ])

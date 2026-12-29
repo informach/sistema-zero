@@ -657,7 +657,29 @@ export const gameKit3DPhysicsRuntimeSource = `
 
   // ---- Física da entidade (arrasto exponencial + integração + i-frames) ----
 
+  // ---- Caminho online: a pose vem de quem hospeda e a física daqui NÃO roda ----
+  // Um objeto da camada de apresentação (runtimeHost.ts) nunca entra nos moldes vivos: sem
+  // gravidade, varredura, colisão, carona, zona, grade nem gancho de estado. A pose é escrita
+  // inteira, na hora em que chega (nunca corrigida no fim do quadro). O quaternion é validado:
+  // finito e não nulo; um unitário (até 1e-6) entra exato e os outros são normalizados, dividindo
+  // pela maior componente antes de medir, para um número grande não estourar em zero.
+  function placeHosted(obj, x, y, z, qx, qy, qz, qw) {
+    var v = [x, y, z, qx, qy, qz, qw];
+    for (var i = 0; i < 7; i++) if (typeof v[i] !== 'number' || !isFinite(v[i])) return false;
+    var span = Math.max(Math.abs(qx), Math.abs(qy), Math.abs(qz), Math.abs(qw));
+    if (!(span > 0)) return false;
+    var sx = qx / span, sy = qy / span, sz = qz / span, sw = qw / span;
+    var scaled = Math.sqrt(sx * sx + sy * sy + sz * sz + sw * sw);
+    if (!(span * scaled > 1e-9)) return false;
+    obj.position.set(x, y, z);
+    if (Math.abs(span * scaled - 1) <= 1e-6) obj.quaternion.set(qx, qy, qz, qw);
+    else obj.quaternion.set(sx / scaled, sy / scaled, sz / scaled, sw / scaled);
+    return true;
+  }
+
   function stepEntity(e, dt) {
+    // O que quem hospeda apresenta não é simulado aqui (placeHosted acima).
+    if (e._hosted) return;
     // 1. FSM: ganchos "enquanto estiver no estado" + transições por tempo.
     var perMold = fsmHooks[e._mold];
     if (perMold && e.state) {

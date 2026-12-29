@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { SECTION_PYTHON_PROJECT_TEST_BODY_BYTES } from '@sistemazero/core/learning'
 import { z } from 'zod'
 
@@ -119,7 +120,10 @@ const EnvSchema = z
     REDIS_URL: z.string().optional(),
 
     // Config declarativa do gateway: por caminho de arquivo OU inline (JSON).
-    GATEWAY_CONFIG_PATH: z.string().default('./gateway.config.ts'),
+    // O padrão pertence ao pacote; overrides relativos continuam seguindo o cwd.
+    GATEWAY_CONFIG_PATH: z
+      .string()
+      .default(fileURLToPath(new URL('../../../gateway.config.ts', import.meta.url))),
     GATEWAY_CONFIG_JSON: z.string().optional(),
 
     // Resolução de IP do cliente atrás de proxy/LB (Railway injeta X-Forwarded-For).
@@ -191,6 +195,11 @@ const EnvSchema = z
     // os lê DIRETO de process.env; aqui só validamos (≥16 chars; obrigatórios em
     // produção — vazio = injeção silenciosamente desligada, só aceitável em dev).
     MEMBERS_INTERNAL_TOKEN: optionalSecret,
+    MEMBERS_COMMERCE_DELIVERY_TOKEN: z
+      .string()
+      .min(32)
+      .regex(/^[!-~]+$/)
+      .optional(),
     CATALOG_INTERNAL_TOKEN: optionalSecret,
     MESSAGING_INTERNAL_TOKEN: optionalSecret,
     AUTH_INTERNAL_TOKEN: optionalSecret,
@@ -258,6 +267,10 @@ const EnvSchema = z
     MEMBER_SHELL_HMAC_SECRET: optionalSecret,
     MEMBER_SHELL_ALLOWED_CIDRS: z.string().optional(),
 
+    // Consumer HMAC do BFF do Admin (P1-10: confirmação de material da biblioteca).
+    ADMIN_HMAC_SECRET: optionalSecret,
+    ADMIN_ALLOWED_CIDRS: z.string().optional(),
+
     // Consumer HMAC do marketing (lembrete de publicação manual via /messaging/send).
     MARKETING_HMAC_SECRET: optionalSecret,
     MARKETING_ALLOWED_CIDRS: z.string().optional(),
@@ -268,11 +281,41 @@ const EnvSchema = z
     // existe e o boot do gateway não depende de um serviço que ainda não subiu.
     HELPDESK_HMAC_SECRET: optionalSecret,
     HELPDESK_ALLOWED_CIDRS: z.string().optional(),
+
+    // Instituições (@sistemazero/institutions), só no staging por enquanto. SEM default: sem a
+    // URL o serviço e as rotas não existem (gateway.config.ts). Fora do PROD_REQUIRED_SECRETS e do
+    // nonLoopbackProdUrls de propósito: a produção não tem o serviço nem as variáveis. O token tem
+    // o MESMO valor do INTERNAL_API_TOKEN do serviço; tamanho, URL e loopback são conferidos em
+    // `institutionsGatewayFromEnv`, que desliga só estas rotas (a borda nunca cai por elas).
+    INSTITUTIONS_URL: z.string().optional(),
+    INSTITUTIONS_INTERNAL_TOKEN: z.string().optional(),
+    // Lote 11: o consumidor HMAC `institutions` (vínculos no auth e e-mail do convite). O MESMO
+    // valor do INSTITUTIONS_HMAC_SECRET do serviço. Tamanho conferido em
+    // `institutionsGatewayFromEnv` (curto desliga só o consumidor, a borda nunca cai por ele).
+    INSTITUTIONS_HMAC_SECRET: z.string().optional(),
+    INSTITUTIONS_ALLOWED_CIDRS: z.string().optional(),
+
+    // Serviço de IA (@sistemazero/ai). SEM default e fora do PROD_REQUIRED_SECRETS: sem a URL o
+    // serviço e as rotas não existem (rollout à parte). URL, loopback e tamanho do token são
+    // conferidos em `aiGatewayFromEnv`, que desliga só estas rotas (a borda nunca cai por elas).
+    AI_URL: z.string().optional(),
+    AI_INTERNAL_TOKEN: z.string().optional(),
+    AI_HMAC_SECRET: optionalSecret,
+    AI_ALLOWED_CIDRS: z.string().optional(),
   })
   .refine((e) => e.STATE_BACKEND !== 'redis' || Boolean(e.REDIS_URL?.trim()), {
     message: 'REDIS_URL é obrigatória quando STATE_BACKEND=redis',
     path: ['REDIS_URL'],
   })
+  .refine(
+    (e) =>
+      !e.MEMBERS_COMMERCE_DELIVERY_TOKEN ||
+      e.MEMBERS_COMMERCE_DELIVERY_TOKEN !== e.MEMBERS_INTERNAL_TOKEN,
+    {
+      message: 'A credencial de entrega comercial deve ser exclusiva.',
+      path: ['MEMBERS_COMMERCE_DELIVERY_TOKEN'],
+    },
+  )
   .superRefine((e, ctx) => {
     if (e.NODE_ENV !== 'production') return
     for (const { key, why } of PROD_REQUIRED_SECRETS) {

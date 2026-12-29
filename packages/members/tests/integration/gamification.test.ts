@@ -2,14 +2,41 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { BADGE_SLUGS, HIDDEN_UNTIL_UNLOCKED_BADGES } from '../../src/domain/gamification/badges'
 import { DAILY_COIN_CAP } from '../../src/domain/gamification/coins'
-import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { buildApp, grantLifetime, seedSampleCourse, signedWebhookHeaders } from '../helpers'
+import type { InMemoryCourseRepository, InMemoryGamificationRepository } from '../fakes/in-memory'
+import {
+  buildApp,
+  grantLifetime,
+  quizRevisionForTest,
+  seedSampleCourse as seedCourse,
+  signedWebhookHeaders,
+} from '../helpers'
+import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
+const learnerAudiences = new Map<string, 'kids' | 'adult'>()
+const courseAudiences = new Map<string, 'kids' | 'adult'>()
+const studyHeaders = { ...authHeaders, 'x-auth-account-id': USER, 'x-auth-kids-context': 'student' }
+function seedSampleCourse(...args: Parameters<typeof seedCourse>) {
+  const course = seedCourse(...args)
+  courseAudiences.set(course.slug, args[3] ?? 'adult')
+  for (const lessonId of course.lessonIds) learnerAudiences.set(lessonId, args[3] ?? 'adult')
+  return course
+}
+
+/** A fixture escolhe Study explicitamente para o cenário infantil, inclusive com UUID igual.
+ * A fábrica produtiva nunca deriva identidade da audiência do catálogo. */
+function learningHeaders(lessonId: string, headers: Record<string, string>) {
+  if (learnerAudiences.get(lessonId) !== 'kids' || headers['x-auth-user-role']) return headers
+  return {
+    ...headers,
+    'x-auth-account-id': headers['x-auth-user-id'] ?? USER,
+    'x-auth-kids-context': 'student',
+  }
+}
 
 /**
  * O curso de ENTRADA da jornada: degrau `primeiros-passos-2d`, posição 1. Concluí-lo e
@@ -24,7 +51,6 @@ function seedJourneyCourse(courses: InMemoryCourseRepository) {
     false,
     'primeiros-passos',
     '2d',
-    1,
   )
   return sample
 }
@@ -33,7 +59,7 @@ const complete = (app: App, lessonId: string, headers: Record<string, string> = 
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/complete`, {
       method: 'POST',
-      headers,
+      headers: learningHeaders(lessonId, headers),
     }),
   )
 
@@ -47,16 +73,28 @@ const claimChest = (
   app.handle(
     new Request(`http://localhost/members/courses/${courseSlug}/units/${moduleId}/chest/claim`, {
       method: 'POST',
-      headers,
+      // Seleção explícita da sessão da fixture; não representa inferência produtiva.
+      headers:
+        courseAudiences.get(courseSlug) === 'kids' && !headers['x-auth-user-role']
+          ? {
+              ...headers,
+              'x-auth-account-id': headers['x-auth-user-id'] ?? USER,
+              'x-auth-kids-context': 'student',
+            }
+          : headers,
     }),
   )
 
-const submitQuiz = (app: App, lessonId: string, blockId: string, answers: unknown) =>
+const submitQuiz = async (app: App, lessonId: string, blockId: string, answers: unknown) =>
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/blocks/${blockId}/quiz-attempts`, {
       method: 'POST',
       headers: authHeaders,
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify({
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(app, blockId),
+        answers,
+      }),
     }),
   )
 
@@ -395,15 +433,18 @@ describe('Gamificação — GET /members/gamification/me', () => {
     expect(res.status).toBe(200)
     const body = await readJson(res)
     expect(body).toEqual({
+      // Trilhas por faixa (T4): o adulto é sempre Realizador.
+      ageBand: { band: 'realizador', source: 'adult', classEndsOn: null, stale: false },
+      platform: { presentationBand: 'realizador', state: 'ready' },
+      // Trilhas por faixa (T8): as ferramentas do Realizador.
+      tools: {
+        band: 'realizador',
+        capabilities: expect.arrayContaining(['studio', 'pinta-complete', 'pro', 'ai']),
+        upcoming: [],
+        catalog: 'earned',
+      },
       xp: 0,
       coins: { balance: 0 },
-      journey: {
-        audience: 'adult',
-        policyVersion: 0,
-        configured: false,
-        capabilities: [],
-        stages: [],
-      },
       streak: {
         current: 0,
         best: 0,
@@ -411,6 +452,8 @@ describe('Gamificação — GET /members/gamification/me', () => {
         freezesAvailable: 0,
         onVacation: false,
         vacationUntil: null,
+        // "Seu ritmo" do adulto (Mesa da família): os dias da semana com atividade.
+        weekDays: [false, false, false, false, false, false, false],
       },
       // Catálogo completo do domain, todo bloqueado (derivado — robusto a novos slugs), menos as
       // conquistas que só aparecem depois de ganhas (as das oficinas ao vivo, que não se divulgam).
@@ -418,23 +461,9 @@ describe('Gamificação — GET /members/gamification/me', () => {
         slug,
         unlockedAt: null,
       })),
-      // Sem cursos qualificados → Noob; falta 1 curso (concluído + publicado) p/ Coder,
-      // e ele mora no degrau de ENTRADA desde 14/08.
-      level: {
-        slug: 'noob',
-        next: 'coder',
-        remaining: {
-          any: 0,
-          'primeiros-passos-2d': 1,
-          'iniciante-2d': 0,
-          'iniciante-3d': 0,
-          'intermediario-2d': 0,
-          'intermediario-3d': 0,
-          'avancado-2d': 0,
-          'avancado-3d': 0,
-        },
-      },
     })
+    // Sem posto da Jornada (lotes FA e FK): a faixa vem em `ageBand` e `tools`.
+    expect(body).not.toHaveProperty('level')
   })
 
   test('com atividade → perfil mesclado; streak de exibição zera quando quebrado', async () => {
@@ -453,6 +482,8 @@ describe('Gamificação — GET /members/gamification/me', () => {
       freezesAvailable: 1,
       onVacation: false,
       vacationUntil: null,
+      // 2026-06-02 é terça: o dia da aula marca a semana do adulto.
+      weekDays: [false, true, false, false, false, false, false],
     })
     const first = active.badges.find((b: { slug: string }) => b.slug === 'first-lesson')
     expect(first.unlockedAt).not.toBeNull()
@@ -470,20 +501,25 @@ describe('Gamificação — GET /members/gamification/me', () => {
   })
 
   test('falha só na revisão do Estúdio degrada para desconhecido sem derrubar o perfil', async () => {
-    const { app, gamification } = buildApp()
+    const { app, gamification, kidsJourneySnapshots } = buildApp()
+    // O perfil Kids admitido (o registro do members).
+    kidsJourneySnapshots.owners.set(USER, USER)
     gamification.getStudioUnlockRevision = async () => {
       throw new Error('revisão indisponível')
     }
 
     const res = await app.handle(
       new Request('http://localhost/members/gamification/me?audience=kids', {
-        headers: authHeaders,
+        headers: studyHeaders,
       }),
     )
     expect(res.status).toBe(200)
     const body = await readJson(res)
-    expect(body.level.slug).toBe('noob')
+    expect(body).not.toHaveProperty('level')
     expect(body.studioUnlockRevision).toBeUndefined()
+    // Proteção do menor (07/12): o padrão do ranking vem pronto, pela faixa da IDADE; sem idade
+    // conhecida (sem retrato nem fontes), fora.
+    expect(body.rankingDefault).toBe(false)
   })
 
   test('sem identidade → 401', async () => {
@@ -510,7 +546,7 @@ describe('Gamificação — segregação por vitrine (?audience=)', () => {
     const kids = await readJson(
       await app.handle(
         new Request('http://localhost/members/gamification/me?audience=kids', {
-          headers: authHeaders,
+          headers: studyHeaders,
         }),
       ),
     )
@@ -530,11 +566,11 @@ describe('Gamificação — segregação por vitrine (?audience=)', () => {
   })
 })
 
-describe('Gamificação — ranking por vitrine (?audience= + ?ranking=true)', () => {
+describe('Motor histórico de ranking por audiência — não qualifica a coorte da API nativa', () => {
   const OTHER = '33333333-3333-3333-3333-333333333333'
 
   test('posição por XP na coorte da audiência; rankings adult/kids são SEPARADOS', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const kidsCourse = seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     const adultCourse = seedSampleCourse(courses, 'curso-adulto', 'published', 'adult')
     // USER e OTHER são alunos kids; só OTHER também é aluno adulto.
@@ -549,49 +585,53 @@ describe('Gamificação — ranking por vitrine (?audience= + ?ranking=true)', (
     await complete(app, adultCourse.lessonIds[0], { 'x-auth-user-id': OTHER })
 
     // Ranking kids: OTHER (20) na frente de USER (10) — 2 alunos na coorte.
-    const mine = await readJson(
-      await app.handle(
-        new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
-          headers: authHeaders,
-        }),
-      ),
-    )
+    const mine = {
+      ranking:
+        (await gamification.getRanking(USER, USER, 'kids', new Date('2026-06-02T12:00:00.000Z'))) ??
+        undefined,
+    }
     expect(mine.ranking).toEqual({ position: 2, totalStudents: 2 })
 
-    const others = await readJson(
-      await app.handle(
-        new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
-          headers: { 'x-auth-user-id': OTHER },
-        }),
-      ),
-    )
+    const others = {
+      ranking:
+        (await gamification.getRanking(
+          OTHER,
+          OTHER,
+          'kids',
+          new Date('2026-06-02T12:00:00.000Z'),
+        )) ?? undefined,
+    }
     expect(others.ranking).toEqual({ position: 1, totalStudents: 2 })
 
     // Ranking ADULT: só OTHER está na coorte (USER não tem matrícula adulta).
-    const adult = await readJson(
-      await app.handle(
-        new Request('http://localhost/members/gamification/me?audience=adult&ranking=true', {
-          headers: { 'x-auth-user-id': OTHER },
-        }),
-      ),
-    )
+    const adult = {
+      ranking:
+        (await gamification.getRanking(
+          OTHER,
+          OTHER,
+          'adult',
+          new Date('2026-06-02T12:00:00.000Z'),
+        )) ?? undefined,
+    }
     expect(adult.ranking).toEqual({ position: 1, totalStudents: 1 })
   })
 
   test('requester FORA da coorte (sem matrícula na audiência) → ranking omitido', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { courses, entitlements, gamification } = buildApp()
     const kidsCourse = seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     seedSampleCourse(courses, 'curso-adulto', 'published', 'adult')
     // USER só tem matrícula KIDS — não pertence à coorte ADULT.
     grantLifetime(entitlements, { userId: USER, courseRef: kidsCourse.slug })
 
-    const adult = await readJson(
-      await app.handle(
-        new Request('http://localhost/members/gamification/me?audience=adult&ranking=true', {
-          headers: authHeaders,
-        }),
-      ),
-    )
+    const adult = {
+      ranking:
+        (await gamification.getRanking(
+          USER,
+          USER,
+          'adult',
+          new Date('2026-06-02T12:00:00.000Z'),
+        )) ?? undefined,
+    }
     // Sem "1º de 0" nem ranqueado entre pares dos quais não faz parte.
     expect(adult.ranking).toBeUndefined()
   })
@@ -617,27 +657,27 @@ describe('Gamificação — ranking por vitrine (?audience= + ?ranking=true)', (
     })
     await complete(app, kidsCourse.lessonIds[0])
 
-    const mine = await readJson(
-      await app.handle(
-        new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
-          headers: authHeaders,
-        }),
-      ),
-    )
+    const mine = {
+      ranking:
+        (await gamification.getRanking(USER, USER, 'kids', new Date('2026-06-02T12:00:00.000Z'))) ??
+        undefined,
+    }
     expect(mine.ranking).toEqual({ position: 1, totalStudents: 1 })
 
-    const expired = await readJson(
-      await app.handle(
-        new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
-          headers: { 'x-auth-user-id': EXPIRED },
-        }),
-      ),
-    )
+    const expired = {
+      ranking:
+        (await gamification.getRanking(
+          EXPIRED,
+          EXPIRED,
+          'kids',
+          new Date('2026-06-02T12:00:00.000Z'),
+        )) ?? undefined,
+    }
     expect(expired.ranking).toBeUndefined()
   })
 
   test('equipe (admin/staff/superadmin) fica FORA do ranking — só cliente conta', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const kidsCourse = seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     const STAFF = '44444444-4444-4444-4444-444444444444'
     grantLifetime(entitlements, { userId: USER, courseRef: kidsCourse.slug })
@@ -654,18 +694,16 @@ describe('Gamificação — ranking por vitrine (?audience= + ?ranking=true)', (
     await complete(app, kidsCourse.lessonIds[0])
 
     // …e ainda assim o cliente é 1º: equipe não entra na coorte nem na frente.
-    const mine = await readJson(
-      await app.handle(
-        new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
-          headers: authHeaders,
-        }),
-      ),
-    )
+    const mine = {
+      ranking:
+        (await gamification.getRanking(USER, USER, 'kids', new Date('2026-06-02T12:00:00.000Z'))) ??
+        undefined,
+    }
     expect(mine.ranking).toEqual({ position: 1, totalStudents: 1 })
   })
 
   test('sem ?ranking → campo ausente; aluno sem XP ainda não participa do placar', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const kidsCourse = seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     grantLifetime(entitlements, { userId: USER, courseRef: kidsCourse.slug })
     grantLifetime(entitlements, { userId: OTHER, courseRef: kidsCourse.slug })
@@ -675,13 +713,11 @@ describe('Gamificação — ranking por vitrine (?audience= + ?ranking=true)', (
     expect(noRanking.ranking).toBeUndefined()
 
     // USER nunca pontuou: o diretório de alunos o cobre, mas o placar ainda o omite.
-    const ranked = await readJson(
-      await app.handle(
-        new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
-          headers: authHeaders,
-        }),
-      ),
-    )
+    const ranked = {
+      ranking:
+        (await gamification.getRanking(USER, USER, 'kids', new Date('2026-06-02T12:00:00.000Z'))) ??
+        undefined,
+    }
     expect(ranked.ranking).toBeUndefined()
 
     // Valor inválido → 400 na borda (TypeBox).
@@ -695,38 +731,36 @@ describe('Gamificação — ranking por vitrine (?audience= + ?ranking=true)', (
 })
 
 describe('Gamificação — resiliência e impersonação', () => {
-  test('FAIL-OPEN: gamificação fora do ar NÃO derruba o complete (gamification null)', async () => {
+  test('falha de prêmio não confirma conclusão parcial; retry conserva prêmio único', async () => {
     const { app, courses, entitlements, gamification } = buildApp()
     const course = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     gamification.failAlways = true
 
     const res = await complete(app, course.lessonIds[0])
-    expect(res.status).toBe(200)
-    const body = await readJson(res)
-    expect(body).toMatchObject({ completedLessons: 1, totalLessons: 2, percent: 50 })
-    expect(body.gamification).toBeNull()
+    expect(res.status).toBe(503)
+    expect(await readJson(res)).toMatchObject({ error: { code: 'LEARNING_STORAGE_UNAVAILABLE' } })
 
-    // Ledger se auto-cura: a próxima chamada do MESMO source premia.
+    // O rollback real de conclusão + prêmio é qualificado também em PostgreSQL.
     gamification.failAlways = false
     const retry = await readJson(await complete(app, course.lessonIds[0]))
     expect(retry.gamification).toMatchObject({ xpAwarded: 10, totalXp: 10 })
   })
 
-  test('ator privilegiado (equipe/impersonação): XP credita no usuário exibido', async () => {
-    const { app, courses } = buildApp()
+  test('prévia privilegiada não grava conclusão nem XP', async () => {
+    const { app, courses, progress, gamification } = buildApp()
     const course = seedSampleCourse(courses)
     const STAFF = '22222222-2222-2222-2222-222222222222'
 
-    // Staff sem matrícula completa via chave-mestra virtual → XP gravado nele.
+    // A staff session is a content preview, never a learner storage authority.
     const res = await complete(app, course.lessonIds[0], {
       'x-auth-user-id': STAFF,
       'x-auth-user-role': 'staff',
       'x-auth-user-status': 'active',
     })
-    expect(res.status).toBe(200)
-    const body = await readJson(res)
-    expect(body.gamification).toMatchObject({ xpAwarded: 10, streak: { current: 1 } })
+    expect(res.status).toBe(403)
+    expect(progress.completions).toHaveLength(0)
+    expect(await gamification.getProfile(STAFF, 'adult')).toBeNull()
   })
 })
 
@@ -839,6 +873,30 @@ describe('Gamificação — Zappy Coins (carteira)', () => {
     expect(await gamification.getBalance(USER, 'kids')).toBe(DAILY_COIN_CAP + 20)
   })
 
+  test('o baú entra inteiro com o limite do dia cheio, e o limite continua cheio', async () => {
+    const { gamification } = buildApp()
+    const award = (
+      sourceType: 'lesson_complete' | 'unit_complete' | 'track_chest',
+      coins: number,
+    ) =>
+      gamification.award({
+        userId: USER,
+        accountId: USER,
+        audience: 'kids',
+        events: [{ sourceType, sourceId: randomUUID(), amount: 10, coins }],
+        today: '2026-06-02',
+        now: new Date('2026-06-02T12:00:00.000Z'),
+        privileged: false,
+      })
+    expect((await award('track_chest', 60)).coinsAwarded).toBe(60)
+    // O baú não gastou o limite: as outras moedas do dia ainda cabem inteiras.
+    expect((await award('lesson_complete', DAILY_COIN_CAP)).coinsAwarded).toBe(DAILY_COIN_CAP)
+    const bau = await award('unit_complete', 15)
+    expect(bau).toMatchObject({ coinsAwarded: 15, coinsCapped: false })
+    expect((await award('lesson_complete', 5)).coinsAwarded).toBe(0)
+    expect(await gamification.getBalance(USER, 'kids')).toBe(DAILY_COIN_CAP + 75)
+  })
+
   test('marco de streak concede bônus de moeda EXEMPTO do teto', async () => {
     const { gamification } = buildApp()
     const awardDay = (day: string) =>
@@ -905,9 +963,15 @@ const seedCoins = (gamification: ReturnType<typeof buildApp>['gamification'], co
     privileged: false,
   })
 
+/**
+ * Um dia em que o sorteio diário do USER traz a missão de quiz (o sorteio é determinístico por
+ * pessoa e dia; o pool diário mudou com a missão de trilha, G2).
+ */
+const QUIZ_DAY = new Date('2026-06-04T12:00:00.000Z')
+
 describe('Missões — progresso derivado + claim', () => {
   test('passar 1 quiz conclui a missão diária de quiz; claim concede e é idempotente', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements } = buildApp({ now: QUIZ_DAY })
     const course = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
 
@@ -966,7 +1030,7 @@ describe('Missões — progresso derivado + claim', () => {
   })
 
   test('claim de missão que cruza lifetime coins destrava badge de poupador', async () => {
-    const { app, courses, entitlements, gamification } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp({ now: QUIZ_DAY })
     const course = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
 
@@ -1005,7 +1069,7 @@ describe('Missões — progresso derivado + claim', () => {
   })
 
   test('claim de missão NÃO concluída → 409; inexistente → 404', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements } = buildApp({ now: QUIZ_DAY })
     const course = seedSampleCourse(courses)
     seedQuizBlock(courses, course.lessonIds[0])
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
@@ -1015,52 +1079,19 @@ describe('Missões — progresso derivado + claim', () => {
 })
 
 describe('Streak-freeze + férias', () => {
-  test('1ª atividade do mês dá 1 freeze grátis; comprar debita 80 e +1; sem saldo → 402', async () => {
+  test('1ª atividade do mês dá 1 freeze grátis; a compra com moedas foi aposentada (410)', async () => {
     const { app, gamification } = buildApp()
     await seedCoins(gamification, 100)
     const me = await readJson(await getMe(app))
     expect(me.streak.freezesAvailable).toBe(1) // grátis do mês
 
-    const buy = await readJson(await buyFreeze(app))
-    expect(buy).toEqual({ freezes: 2, balance: 20 }) // 100 - 80
-
-    // saldo 20 < 80 → 402
-    expect((await buyFreeze(app)).status).toBe(402)
-  })
-
-  test('compra continua possível quando um protetor comprado é consumido', async () => {
-    const { app, gamification } = buildApp()
-    await seedCoins(gamification, 200)
-    const key = `${USER}:adult`
-    const seeded = gamification.profiles.get(key)
-    gamification.profiles.set(key, { ...(seeded as NonNullable<typeof seeded>), coinBalance: 200 })
-
-    const first = await readJson(await buyFreeze(app))
-    expect(first).toEqual({ freezes: 2, balance: 120 })
-
-    const profile = gamification.profiles.get(key)
-    expect(profile?.streakFreezes).toBe(2)
-    gamification.profiles.set(key, {
-      ...(profile as NonNullable<typeof profile>),
-      streakFreezes: 1,
-    })
-
-    const second = await readJson(await buyFreeze(app))
-    expect(second).toEqual({ freezes: 2, balance: 40 })
-  })
-
-  test('idempotency-key explícita evita cobrança duplicada no retry da compra de freeze', async () => {
-    const { app, gamification } = buildApp()
-    await seedCoins(gamification, 200)
-    const key = `${USER}:adult`
-    const seeded = gamification.profiles.get(key)
-    gamification.profiles.set(key, { ...(seeded as NonNullable<typeof seeded>), coinBalance: 200 })
-
-    const first = await readJson(await buyFreeze(app, 'buy-freeze-click-1'))
-    expect(first).toEqual({ freezes: 2, balance: 120 })
-
-    const retry = await readJson(await buyFreeze(app, 'buy-freeze-click-1'))
-    expect(retry).toEqual({ freezes: 2, balance: 120 })
+    // Famílias e Escolas, lote 3: sem mecanismo pago que force o retorno (ECA Digital).
+    const res = await buyFreeze(app)
+    expect(res.status).toBe(410)
+    expect((await readJson(res)).error.code).toBe('STREAK_FREEZE_RETIRED')
+    const after = await readJson(await getMe(app))
+    expect(after.streak.freezesAvailable).toBe(1)
+    expect(after.coins.balance).toBe(me.coins.balance)
   })
 
   test('agendar férias reflete em onVacation/vacationUntil; null limpa; inválida → 400', async () => {
@@ -1156,7 +1187,7 @@ describe('Gamificação — correções do full review (freeze/streak display/ra
     const me = await readJson(
       await app.handle(
         new Request('http://localhost/members/gamification/me?audience=kids', {
-          headers: authHeaders,
+          headers: studyHeaders,
         }),
       ),
     )
@@ -1164,7 +1195,22 @@ describe('Gamificação — correções do full review (freeze/streak display/ra
   })
 
   test('equipe COM matrícula real: pede o próprio ranking → omitido (equipe não ranqueia)', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({
+      ownGamificationAuthority: {
+        resolve: async (actor) => {
+          if (actor.kind !== 'adult_account')
+            throw new Error('Fixture espera conta regular da equipe.')
+          return currentLearningActorFixture({
+            kind: 'adult_account',
+            accountId: actor.accountId,
+            role: 'staff',
+            deliveryActor: actor,
+            clock: () => new Date('2026-06-02T12:00:00.000Z'),
+            authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+          })
+        },
+      },
+    })
     const { app, courses, entitlements } = ctx
     const kids = seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     const STAFF = '66666666-6666-6666-6666-666666666666'
@@ -1187,7 +1233,7 @@ describe('Gamificação — correções do full review (freeze/streak display/ra
   })
 })
 
-describe('Nível do aluno — webhook /showcase + derivação', () => {
+describe('Publicação no Mural — webhook /showcase', () => {
   const postShowcase = (app: App, body: object, deliveryId: string = randomUUID()) => {
     const raw = JSON.stringify(body)
     return app.handle(
@@ -1199,19 +1245,29 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     )
   }
 
+  // Lote FK: o posto da Jornada saiu (o adulto já não tinha desde o lote FA). O que o webhook grava
+  // é o marco `course_showcased` no ledger.
+  const showcasedMarks = (gamification: InMemoryGamificationRepository) =>
+    gamification.events.filter(
+      (event) =>
+        event.userId === USER &&
+        event.audience === 'adult' &&
+        event.sourceType === 'course_showcased',
+    ).length
+
   // Conclui o curso inteiro (todas as aulas publicadas) → marco course_complete.
   const completeCourse = async (app: App, lessonIds: readonly string[]) => {
     for (const id of lessonIds) await complete(app, id)
   }
 
-  test('concluir + publicar no Mural → curso qualificado → sobe p/ Coder', async () => {
-    const { app, courses, entitlements } = buildApp()
+  test('concluir + publicar no Mural grava o marco de publicação', async () => {
+    const { app, courses, entitlements, gamification } = buildApp()
     const course = seedJourneyCourse(courses) // curso-base Iniciante 2D
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     await completeCourse(app, course.lessonIds)
 
-    // Só concluiu (sem publicar) → ainda Noob.
-    expect((await readJson(await getMe(app))).level.slug).toBe('noob')
+    // Só concluiu (sem publicar) → sem marco de publicação.
+    expect(showcasedMarks(gamification)).toBe(0)
 
     const res = await postShowcase(app, {
       userId: USER,
@@ -1221,12 +1277,12 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     })
     expect(res.status).toBe(200)
 
-    const me = await readJson(await getMe(app))
-    expect(me.level.slug).toBe('coder')
+    expect(showcasedMarks(gamification)).toBe(1)
   })
 
   test('kids atualiza a revisão dos blocos ao concluir ou editar curso, sem depender do Mural', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, kidsJourneySnapshots } = buildApp()
+    kidsJourneySnapshots.owners.set(USER, USER)
     // Curso de ENTRADA: é o único que uma Faísca kids consegue abrir (o Iniciante 2D é
     // degrau futuro para ela desde 14/08, e a trava responderia 423 no complete).
     const course = seedSampleCourse(
@@ -1237,7 +1293,6 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
       false,
       'primeiros-passos',
       '2d',
-      1,
     )
     const row = courses.courses.find((item) => item.id === course.courseId)
     if (!row) throw new Error('curso de teste ausente')
@@ -1247,7 +1302,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     const kidsMe = () =>
       app.handle(
         new Request('http://localhost/members/gamification/me?audience=kids', {
-          headers: authHeaders,
+          headers: studyHeaders,
         }),
       )
 
@@ -1274,7 +1329,8 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
   })
 
   test('kids muda a revisão ao concluir ou editar um curso bônus, sem Mural', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, kidsJourneySnapshots } = buildApp()
+    kidsJourneySnapshots.owners.set(USER, USER)
     const course = seedSampleCourse(
       courses,
       'curso-kids-bonus-revisao',
@@ -1283,7 +1339,6 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
       false,
       'primeiros-passos',
       '2d',
-      null,
     )
     const row = courses.courses.find((item) => item.id === course.courseId)
     if (!row) throw new Error('curso de teste ausente')
@@ -1293,7 +1348,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     const kidsMe = () =>
       app.handle(
         new Request('http://localhost/members/gamification/me?audience=kids', {
-          headers: authHeaders,
+          headers: studyHeaders,
         }),
       )
 
@@ -1317,88 +1372,8 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     expect(edited.studioUnlockRevision).not.toBe(showcased.studioUnlockRevision)
   })
 
-  test('rank NÃO regride quando o curso é re-nivelado depois de qualificado', async () => {
-    const { app, courses, entitlements } = buildApp()
-    const course = seedJourneyCourse(courses) // curso-base Iniciante 2D
-    grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
-    await completeCourse(app, course.lessonIds)
-    await postShowcase(app, {
-      userId: USER,
-      accountId: USER,
-      courseId: course.courseId,
-      audience: 'adult',
-    })
-
-    // Qualificado o degrau de ENTRADA → Construtor(a); faltam as 8 do Iniciante 2D p/ Inventor(a).
-    const before = await readJson(await getMe(app))
-    expect(before.level.slug).toBe('coder')
-    expect(before.level.remaining['iniciante-2d']).toBe(8)
-
-    // O admin re-nivela o curso p/ avançado DEPOIS da qualificação.
-    const row = courses.courses.find((c) => c.id === course.courseId)
-    if (row) {
-      row.level = 'avancado'
-      row.careerSlot = 2
-    }
-
-    // O rank usa os SNAPSHOTS congelados no marco: continua no nível e slot originais.
-    // Se seguisse o `courses.level` AO VIVO, o marco mudaria de balde e o posto cairia.
-    const after = await readJson(await getMe(app))
-    expect(after.level.slug).toBe('coder')
-    expect(after.level.remaining['iniciante-2d']).toBe(8)
-  })
-
-  test('re-taggear o TRACK depois de qualificado também não move o balde (snapshot)', async () => {
-    const { app, courses, entitlements } = buildApp()
-    const course = seedJourneyCourse(courses) // curso-base Iniciante 2D
-    grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
-    await completeCourse(app, course.lessonIds)
-    await postShowcase(app, {
-      userId: USER,
-      accountId: USER,
-      courseId: course.courseId,
-      audience: 'adult',
-    })
-
-    // O admin re-tagueia o curso p/ 3D DEPOIS da qualificação: o marco tem
-    // snapshot de track ('2d'), então o balde NÃO muda — o curso segue contando
-    // no eixo original.
-    const row = courses.courses.find((c) => c.id === course.courseId)
-    if (row) row.track = '3d'
-    const after = await readJson(await getMe(app))
-    expect(after.level.slug).toBe('coder')
-    expect(after.level.remaining['iniciante-2d']).toBe(8)
-  })
-
-  test('marco LEGADO sem snapshot de track segue o courses.track VIVO (re-tag corrige)', async () => {
-    const { app, courses, entitlements, gamification } = buildApp()
-    const course = seedJourneyCourse(courses) // curso-base Iniciante 2D
-    grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
-    await completeCourse(app, course.lessonIds)
-    await postShowcase(app, {
-      userId: USER,
-      accountId: USER,
-      courseId: course.courseId,
-      audience: 'adult',
-    })
-
-    // Simula linhas ANTERIORES à migration 0044: snapshot de track NULO no ledger.
-    for (const e of gamification.events) {
-      if (e.sourceId === course.courseId) e.sourceTrack = null
-    }
-    // Sem snapshot, o coalesce cai no curso ao vivo: re-taggear p/ 3D MOVE o balde (é
-    // exatamente o mecanismo de correção retroativa da reforma). Aqui o par vira
-    // `primeiros-passos` + `3d`, que NÃO é degrau da jornada, então o marco simplesmente
-    // sai da contagem e o perfil volta a Faísca neste cenário histórico sem snapshot.
-    const row = courses.courses.find((c) => c.id === course.courseId)
-    if (row) row.track = '3d'
-    const after = await readJson(await getMe(app))
-    expect(after.level.slug).toBe('noob')
-    expect(after.level.remaining['primeiros-passos-2d']).toBe(1)
-  })
-
   test('webhook é idempotente por x-delivery-id (replay = no-op)', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const course = seedJourneyCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     await completeCourse(app, course.lessonIds)
@@ -1407,7 +1382,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     expect((await postShowcase(app, body, 'dup-1')).status).toBe(200)
     const replay = await readJson(await postShowcase(app, body, 'dup-1'))
     expect(replay.deduped).toBe(true)
-    expect((await readJson(await getMe(app))).level.slug).toBe('coder')
+    expect(showcasedMarks(gamification)).toBe(1)
   })
 
   test('falha ao registrar marco não deduplica a entrega', async () => {
@@ -1431,21 +1406,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     const retry = await postShowcase(app, body, 'retry-me')
     expect(retry.status).toBe(200)
     expect(await processed.isProcessed('retry-me')).toBe(true)
-    expect((await readJson(await getMe(app))).level.slug).toBe('coder')
-  })
-
-  test('publicar SEM concluir não qualifica (continua Noob)', async () => {
-    const { app, courses, entitlements } = buildApp()
-    const course = seedJourneyCourse(courses)
-    grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
-
-    await postShowcase(app, {
-      userId: USER,
-      accountId: USER,
-      courseId: course.courseId,
-      audience: 'adult',
-    })
-    expect((await readJson(await getMe(app))).level.slug).toBe('noob')
+    expect(showcasedMarks(gamification)).toBe(1)
   })
 
   test('assinatura HMAC inválida → 401', async () => {
@@ -1513,7 +1474,7 @@ describe('Desafio do mês (game jam) — webhook /challenge + rota do aluno', ()
     const me = await readJson(
       await app.handle(
         new Request('http://localhost/members/gamification/me?audience=kids', {
-          headers: authHeaders,
+          headers: studyHeaders,
         }),
       ),
     )
@@ -1530,7 +1491,7 @@ describe('Desafio do mês (game jam) — webhook /challenge + rota do aluno', ()
     const me = await readJson(
       await app.handle(
         new Request('http://localhost/members/gamification/me?audience=kids', {
-          headers: authHeaders,
+          headers: studyHeaders,
         }),
       ),
     )
@@ -1593,7 +1554,7 @@ describe('Clube dos Criadores — webhook /clube (recompensa por aprovação)', 
   const getMe = (app: App) =>
     app.handle(
       new Request('http://localhost/members/gamification/me?audience=kids', {
-        headers: authHeaders,
+        headers: studyHeaders,
       }),
     )
 

@@ -24,3 +24,12 @@ export interface ZappyFalaInfo {
 const ZappyFalaContext = createContext<ZappyFalaInfo | null>(null)
 export const ZappyFalaProvider = ZappyFalaContext.Provider
 export const useZappyFala = () => useContext(ZappyFalaContext)
+
+/**
+ * A fala mora dentro do console de uma cena (`ConsoleFala`). Ali o balão é o da moldura da cena
+ * (`scene-discovery-moldura.css`), medido para a experiência caber numa tela só, e não o balão da
+ * faixa. Vale também quando quem desenha a fala é o app (`renderInstruction`).
+ */
+const FalaNaCenaContext = createContext(false)
+export const FalaNaCenaProvider = FalaNaCenaContext.Provider
+export const useFalaNaCena = () => useContext(FalaNaCenaContext)

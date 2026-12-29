@@ -1,25 +1,44 @@
 'use client'
 
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
+import { Lembrete, Linha, Lista } from '@sistemazero/member-shell/components/kids'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
-import Link from 'next/link'
+import { TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { studyRequest } from '@/lib/study-access-client'
+import { CartaoDaPorta } from './entrada/porta'
 
 /** Seleção exclusiva do suporte; não cria códigos nem autorizações no navegador. */
 export function SupportProfileSelector({
   profiles,
+  familyChildren = [],
   actorName,
   familyName,
   mode,
 }: {
   profiles: { id: string; name: string }[]
+  /**
+   * Crianças da conta no modelo novo (suporte na área da criança): entram só para olhar, por até
+   * 30 minutos, quando a família ligou a autorização.
+   */
+  familyChildren?: { id: string; name: string; supportAllowed: boolean }[]
   actorName: string
   familyName: string
   mode: 'readonly' | 'write'
 }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  async function view(profileId: string) {
+    setBusy(true)
+    setError('')
+    try {
+      await studyRequest(`/api/support/children/${profileId}/view`, {})
+      window.location.assign('/')
+    } catch {
+      setError('Não foi possível abrir a área dessa criança. Tente novamente.')
+      setBusy(false)
+    }
+  }
   async function select(profileId: string) {
     setBusy(true)
     setError('')
@@ -32,49 +51,64 @@ export function SupportProfileSelector({
     }
   }
   return (
-    <section className="w-full space-y-6">
+    <CartaoDaPorta titulo="suporte-titulo">
       <ImpersonationBanner studentName={familyName} actorName={actorName} mode={mode} />
-      <h1 className="sz-display text-3xl">O que você quer conferir?</h1>
-      <p className="text-muted-foreground">
+      <h1 id="suporte-titulo" className="kz-secao">
+        O que você quer conferir?
+      </h1>
+      <p className="kz-texto">
         Você está em uma sessão de suporte. Escolher um perfil não autoriza este aparelho para a
         família.
       </p>
-      {mode === 'readonly' ? (
-        <Link
-          href="/pais"
-          className="kid-pop flex min-h-24 flex-col justify-center gap-2 rounded-2xl border-2 border-primary bg-primary/10 p-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          <strong className="sz-display text-xl">Área dos pais</strong>
-          <span>Conferir os cursos e o acesso da conta em modo de leitura.</span>
-        </Link>
-      ) : (
-        <p>Desative a edição na faixa de suporte para conferir a área dos pais.</p>
-      )}
-      {profiles.length === 0 ? (
-        <p>Esta família ainda não tem perfis de criança. A área dos pais continua disponível.</p>
-      ) : (
-        <h2 className="sz-display text-xl">Perfis das crianças</h2>
-      )}
-      <ul className="kids-grade-centrada [--grade-vao:0.75rem] sm:[--grade-colunas:2]">
-        {profiles.map((profile) => (
-          <li key={profile.id}>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void select(profile.id)}
-              className="kid-pop flex min-h-32 w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-border bg-card p-4 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              <UserAvatar firstName={profile.name} size="xl" />
-              <strong>{profile.name}</strong>
-            </button>
-          </li>
-        ))}
-      </ul>
-      {error ? (
-        <p role="alert" className="text-destructive">
-          {error}
-        </p>
+      {profiles.length === 0 && familyChildren.length === 0 ? (
+        <p className="kz-texto">Esta família ainda não tem perfis de criança.</p>
       ) : null}
-    </section>
+      {familyChildren.length > 0 ? (
+        <>
+          <h2 className="kz-nome">Área das crianças</h2>
+          <p className="kz-apoio">
+            Você só olha: nada muda para a criança. Cada entrada dura até 30 minutos e fica
+            registrada.
+          </p>
+          <Lista>
+            {familyChildren.map((child) => (
+              <Linha
+                key={child.id}
+                como="button"
+                disabled={busy || !child.supportAllowed}
+                onClick={() => void view(child.id)}
+                figura={<UserAvatar firstName={child.name} size="lg" />}
+                nome={child.name}
+                frase={
+                  child.supportAllowed ? null : 'A família ainda não ligou a ajuda do suporte.'
+                }
+              />
+            ))}
+          </Lista>
+        </>
+      ) : null}
+      {profiles.length > 0 ? (
+        <>
+          <h2 className="kz-nome">Perfis das crianças</h2>
+          <Lista>
+            {profiles.map((profile) => (
+              <Linha
+                key={profile.id}
+                como="button"
+                disabled={busy}
+                onClick={() => void select(profile.id)}
+                figura={<UserAvatar firstName={profile.name} size="lg" />}
+                nome={profile.name}
+              />
+            ))}
+          </Lista>
+        </>
+      ) : null}
+      {error ? (
+        <Lembrete icone={TriangleAlert} urgente>
+          {error}
+        </Lembrete>
+      ) : null}
+    </CartaoDaPorta>
   )
 }

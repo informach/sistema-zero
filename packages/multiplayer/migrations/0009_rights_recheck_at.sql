@@ -1,0 +1,1 @@
+ALTER TABLE "multiplayer"."rooms" ADD COLUMN "rights_recheck_at" timestamp with time zone;

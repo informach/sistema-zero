@@ -1,0 +1,1 @@
+[engaging, conversational voice] Por que o algoritmo de Euclides preserva o MDC ao trocar o par (a,b) por (b,r), com a é igual a qb mais r e b positivo?

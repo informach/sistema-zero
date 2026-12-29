@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-faisca-desafio-final",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-faisca-desafio-final",
+    "title": "Matemática · Faísca · Desafio final",
+    "description": "Usar o que você descobriu em Matemática para resolver seis brincadeiras da feira.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Feira das Brincadeiras",
+      "invitation": "Seis brincadeiras na feira para usar tudo o que você descobriu.",
+      "label": "Matemática · desafio final"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "matematica-faisca-desafio-final",
+      "contentVersion": 2,
+      "content": {
+        "title": "A feira das brincadeiras",
+        "description": "Usar o que você descobriu em Matemática para resolver seis brincadeiras da feira.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Usar o que você descobriu em Matemática para resolver seis brincadeiras da feira.",
+            "criterionKeys": ["contar", "comparar", "juntar", "padrao", "posicao", "completar"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "contar",
+            "statement": "O trenzinho da feira",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "comparar",
+            "statement": "A balança da feira",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "juntar",
+            "statement": "O caminho da pipoca",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "padrao",
+            "statement": "O dia da feira",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "posicao",
+            "statement": "O saquinho da sorte",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "completar",
+            "statement": "O lanche da feira",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Vamos à feira das brincadeiras! São seis histórias, uma de cada vez. Ouça, olhe o desenho e toque numa carta. Pode tentar quantas vezes quiser.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ouvir, apontar ou falar. Um adulto pode tocar na escolha indicada pela criança.",
+          "Abrir o Testar para mexer no brinquedo antes de escolher."
+        ],
+        "professionalGuidance": [
+          "Desafio de retomada sem nota nem limite de tempo. Convide a criança a mostrar como pensou, sem sugerir a alternativa."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "A feira das brincadeiras",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Mostrar a escolha e contar como pensou.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Ouvir, apontar ou falar. Um adulto pode tocar na escolha indicada pela criança.",
+              "Abrir o Testar para mexer no brinquedo antes de escolher."
+            ],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "contar",
+                "title": "O trenzinho da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Nove crianças vão passear. Cabem duas em cada carrinho. Quantos carrinhos levam todo mundo?",
+                    "hints": [
+                      "Conte de dois em dois. A criança que sobra também precisa de um carrinho."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "ninhos",
+                      "birds": 9,
+                      "nests": 6,
+                      "perNest": 2,
+                      "theme": "carrinhos",
+                      "question": "minimo",
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 5
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          }
+                        ],
+                        "toyPrompt": "Sente as nove crianças. Cabem duas em cada carrinho."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "ninhos",
+                      "answer": 5,
+                      "explanation": "Isso! Quatro carrinhos levam oito. O quinto leva quem sobrou.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Em quatro carrinhos cabem oito. Falta uma criança.",
+                          "",
+                          "Nove são as crianças. Cada carrinho leva duas."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-contar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-contar"
+                },
+                "criterionKeys": ["contar"],
+                "assets": []
+              },
+              {
+                "key": "comparar",
+                "title": "A balança da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um prato tem oito maçãs. O outro tem duas. Quantas maçãs passam para o outro prato para a balança ficar reta?",
+                    "hints": ["Passe uma maçã por vez e olhe os dois pratos."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "balanca",
+                      "left": 8,
+                      "right": 2,
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 2
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 3
+                          }
+                        ],
+                        "toyPrompt": "Passe maçãs de um prato para o outro até a balança ficar reta."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "balanca",
+                      "explanation": "Isso! Passam três. Cada prato fica com cinco maçãs.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Seis é o que um prato tem a mais. Se passar tudo, o outro lado fica pesado.",
+                          "Passando duas, fica seis de um lado e quatro do outro.",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-comparar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-comparar"
+                },
+                "criterionKeys": ["comparar"],
+                "assets": []
+              },
+              {
+                "key": "juntar",
+                "title": "O caminho da pipoca",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Zappy vai buscar pipoca. As setas dizem: cima, direita, direita, direita, cima. Onde está a pipoca?",
+                    "hints": ["Ponha o dedo no Zappy e ande uma casa para cada seta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "caminho",
+                      "columns": 6,
+                      "rows": 4,
+                      "start": {
+                        "x": 1,
+                        "y": 3
+                      },
+                      "rocks": [
+                        {
+                          "x": 2,
+                          "y": 3
+                        }
+                      ],
+                      "maxCommands": 5,
+                      "given": ["up", "right", "right", "right", "up"],
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "casa",
+                            "x": 4,
+                            "y": 1
+                          },
+                          {
+                            "kind": "casa",
+                            "x": 4,
+                            "y": 2
+                          },
+                          {
+                            "kind": "casa",
+                            "x": 3,
+                            "y": 1
+                          }
+                        ],
+                        "toyPrompt": "As setas já estão prontas. Aperte Voar e veja onde o Zappy para."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "caminho",
+                      "goal": "reach",
+                      "explanation": "Isso! Uma casa para cima, três para a direita e mais uma para cima.",
+                      "card": {
+                        "answer": 0,
+                        "reasons": [
+                          "",
+                          "Falta andar a última seta, para cima.",
+                          "São três setas para a direita. Você andou duas."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-juntar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-juntar"
+                },
+                "criterionKeys": ["juntar"],
+                "assets": []
+              },
+              {
+                "key": "padrao",
+                "title": "O dia da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje é quinta. A feira volta daqui a quatro dias. Em que dia ela volta?",
+                    "hints": ["Hoje não conta. Ande quatro dias, começando na sexta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "roda",
+                      "start": 4,
+                      "label": "hoje",
+                      "steps": 4,
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "dia",
+                            "day": 0
+                          },
+                          {
+                            "kind": "dia",
+                            "day": 1
+                          },
+                          {
+                            "kind": "dia",
+                            "day": 2
+                          }
+                        ],
+                        "toyPrompt": "O Zappy está na quinta. Ande quatro dias e toque no dia da feira."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "roda",
+                      "answer": 1,
+                      "explanation": "Isso! Sexta, sábado, domingo, segunda. A feira volta na segunda.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Domingo é daqui a três dias. Hoje não conta.",
+                          "",
+                          "Terça é daqui a cinco dias."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-padrao",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-padrao"
+                },
+                "criterionKeys": ["padrao"],
+                "assets": []
+              },
+              {
+                "key": "posicao",
+                "title": "O saquinho da sorte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Zappy vai tirar sem olhar. A estrela talvez saia. A lua nunca sai. Qual é o saquinho?",
+                    "hints": ["Se a lua nunca sai, ela não pode estar no saquinho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "estrela"
+                              }
+                            ],
+                            "selo": "talvez"
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "lua"
+                              }
+                            ],
+                            "selo": "nunca"
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Saquinho com estrelas e luas.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "estrela",
+                                "quantas": 2
+                              },
+                              {
+                                "figura": "lua",
+                                "quantas": 2
+                              }
+                            ],
+                            "saquinho": true
+                          }
+                        },
+                        {
+                          "fala": "Saquinho com estrelas e bolas.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "estrela",
+                                "quantas": 2
+                              },
+                              {
+                                "figura": "bola",
+                                "quantas": 2
+                              }
+                            ],
+                            "saquinho": true
+                          }
+                        },
+                        {
+                          "fala": "Saquinho só com bolas.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "bola",
+                                "quantas": 4
+                              }
+                            ],
+                            "saquinho": true
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Neste tem lua. Então ela pode sair.",
+                        "",
+                        "Neste não tem estrela. Então ela nunca sai."
+                      ],
+                      "explanation": "Isso! Tem estrela e tem bola: a estrela talvez saia. Não tem lua: ela nunca sai."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-posicao",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-posicao"
+                },
+                "criterionKeys": ["posicao"],
+                "assets": []
+              },
+              {
+                "key": "completar",
+                "title": "O lanche da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três bichos vão lanchar. O gato está no meio. O coelho não está perto da janela. Quem está perto da janela?",
+                    "hints": ["Ponha o gato no meio. Depois veja onde o coelho pode ficar."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "casas",
+                      "mode": "cadeiras",
+                      "items": ["coelho", "gato", "cachorro"],
+                      "clues": [
+                        {
+                          "item": "gato",
+                          "rule": "em",
+                          "slot": 1
+                        },
+                        {
+                          "item": "coelho",
+                          "rule": "nao_em",
+                          "slot": 0
+                        }
+                      ],
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "pessoas",
+                            "ids": ["gato"]
+                          },
+                          {
+                            "kind": "pessoas",
+                            "ids": ["coelho"]
+                          },
+                          {
+                            "kind": "pessoas",
+                            "ids": ["cachorro"]
+                          }
+                        ],
+                        "toyPrompt": "Ponha os três bichos nas cadeiras. Siga as pistas."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "casas",
+                      "slots": [2, 1, 0],
+                      "explanation": "Isso! O gato fica no meio e o coelho, longe da janela. Sobra o cachorro.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "O gato está no meio.",
+                          "A pista diz que o coelho não está perto da janela.",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-completar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-completar"
+                },
+                "criterionKeys": ["completar"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "A feira das brincadeiras",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Mostrar a escolha e contar como pensou.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Ouvir, apontar ou falar. Um adulto pode tocar na escolha indicada pela criança.",
+              "Abrir o Testar para mexer no brinquedo antes de escolher."
+            ],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "contar",
+                "title": "O trenzinho da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Nove crianças vão passear. Cabem duas em cada carrinho. Quantos carrinhos levam todo mundo?",
+                    "hints": [
+                      "Conte de dois em dois. A criança que sobra também precisa de um carrinho."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "ninhos",
+                      "birds": 9,
+                      "nests": 6,
+                      "perNest": 2,
+                      "theme": "carrinhos",
+                      "question": "minimo",
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 5
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          }
+                        ],
+                        "toyPrompt": "Sente as nove crianças. Cabem duas em cada carrinho."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "ninhos",
+                      "answer": 5,
+                      "explanation": "Isso! Quatro carrinhos levam oito. O quinto leva quem sobrou.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Em quatro carrinhos cabem oito. Falta uma criança.",
+                          "",
+                          "Nove são as crianças. Cada carrinho leva duas."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-contar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-contar"
+                },
+                "criterionKeys": ["contar"],
+                "assets": []
+              },
+              {
+                "key": "comparar",
+                "title": "A balança da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um prato tem oito maçãs. O outro tem duas. Quantas maçãs passam para o outro prato para a balança ficar reta?",
+                    "hints": ["Passe uma maçã por vez e olhe os dois pratos."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "balanca",
+                      "left": 8,
+                      "right": 2,
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 2
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 3
+                          }
+                        ],
+                        "toyPrompt": "Passe maçãs de um prato para o outro até a balança ficar reta."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "balanca",
+                      "explanation": "Isso! Passam três. Cada prato fica com cinco maçãs.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Seis é o que um prato tem a mais. Se passar tudo, o outro lado fica pesado.",
+                          "Passando duas, fica seis de um lado e quatro do outro.",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-comparar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-comparar"
+                },
+                "criterionKeys": ["comparar"],
+                "assets": []
+              },
+              {
+                "key": "juntar",
+                "title": "O caminho da pipoca",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Zappy vai buscar pipoca. As setas dizem: cima, direita, direita, direita, cima. Onde está a pipoca?",
+                    "hints": ["Ponha o dedo no Zappy e ande uma casa para cada seta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "caminho",
+                      "columns": 6,
+                      "rows": 4,
+                      "start": {
+                        "x": 1,
+                        "y": 3
+                      },
+                      "rocks": [
+                        {
+                          "x": 2,
+                          "y": 3
+                        }
+                      ],
+                      "maxCommands": 5,
+                      "given": ["up", "right", "right", "right", "up"],
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "casa",
+                            "x": 4,
+                            "y": 1
+                          },
+                          {
+                            "kind": "casa",
+                            "x": 4,
+                            "y": 2
+                          },
+                          {
+                            "kind": "casa",
+                            "x": 3,
+                            "y": 1
+                          }
+                        ],
+                        "toyPrompt": "As setas já estão prontas. Aperte Voar e veja onde o Zappy para."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "caminho",
+                      "goal": "reach",
+                      "explanation": "Isso! Uma casa para cima, três para a direita e mais uma para cima.",
+                      "card": {
+                        "answer": 0,
+                        "reasons": [
+                          "",
+                          "Falta andar a última seta, para cima.",
+                          "São três setas para a direita. Você andou duas."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-juntar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-juntar"
+                },
+                "criterionKeys": ["juntar"],
+                "assets": []
+              },
+              {
+                "key": "padrao",
+                "title": "O dia da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje é quinta. A feira volta daqui a quatro dias. Em que dia ela volta?",
+                    "hints": ["Hoje não conta. Ande quatro dias, começando na sexta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "roda",
+                      "start": 4,
+                      "label": "hoje",
+                      "steps": 4,
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "dia",
+                            "day": 0
+                          },
+                          {
+                            "kind": "dia",
+                            "day": 1
+                          },
+                          {
+                            "kind": "dia",
+                            "day": 2
+                          }
+                        ],
+                        "toyPrompt": "O Zappy está na quinta. Ande quatro dias e toque no dia da feira."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "roda",
+                      "answer": 1,
+                      "explanation": "Isso! Sexta, sábado, domingo, segunda. A feira volta na segunda.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Domingo é daqui a três dias. Hoje não conta.",
+                          "",
+                          "Terça é daqui a cinco dias."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-padrao",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-padrao"
+                },
+                "criterionKeys": ["padrao"],
+                "assets": []
+              },
+              {
+                "key": "posicao",
+                "title": "O saquinho da sorte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Zappy vai tirar sem olhar. A estrela talvez saia. A lua nunca sai. Qual é o saquinho?",
+                    "hints": ["Se a lua nunca sai, ela não pode estar no saquinho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "estrela"
+                              }
+                            ],
+                            "selo": "talvez"
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "lua"
+                              }
+                            ],
+                            "selo": "nunca"
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Saquinho com estrelas e luas.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "estrela",
+                                "quantas": 2
+                              },
+                              {
+                                "figura": "lua",
+                                "quantas": 2
+                              }
+                            ],
+                            "saquinho": true
+                          }
+                        },
+                        {
+                          "fala": "Saquinho com estrelas e bolas.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "estrela",
+                                "quantas": 2
+                              },
+                              {
+                                "figura": "bola",
+                                "quantas": 2
+                              }
+                            ],
+                            "saquinho": true
+                          }
+                        },
+                        {
+                          "fala": "Saquinho só com bolas.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "bola",
+                                "quantas": 4
+                              }
+                            ],
+                            "saquinho": true
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Neste tem lua. Então ela pode sair.",
+                        "",
+                        "Neste não tem estrela. Então ela nunca sai."
+                      ],
+                      "explanation": "Isso! Tem estrela e tem bola: a estrela talvez saia. Não tem lua: ela nunca sai."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-posicao",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-posicao"
+                },
+                "criterionKeys": ["posicao"],
+                "assets": []
+              },
+              {
+                "key": "completar",
+                "title": "O lanche da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três bichos vão lanchar. O gato está no meio. O coelho não está perto da janela. Quem está perto da janela?",
+                    "hints": ["Ponha o gato no meio. Depois veja onde o coelho pode ficar."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "casas",
+                      "mode": "cadeiras",
+                      "items": ["coelho", "gato", "cachorro"],
+                      "clues": [
+                        {
+                          "item": "gato",
+                          "rule": "em",
+                          "slot": 1
+                        },
+                        {
+                          "item": "coelho",
+                          "rule": "nao_em",
+                          "slot": 0
+                        }
+                      ],
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "pessoas",
+                            "ids": ["gato"]
+                          },
+                          {
+                            "kind": "pessoas",
+                            "ids": ["coelho"]
+                          },
+                          {
+                            "kind": "pessoas",
+                            "ids": ["cachorro"]
+                          }
+                        ],
+                        "toyPrompt": "Ponha os três bichos nas cadeiras. Siga as pistas."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "casas",
+                      "slots": [2, 1, 0],
+                      "explanation": "Isso! O gato fica no meio e o coelho, longe da janela. Sobra o cachorro.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "O gato está no meio.",
+                          "A pista diz que o coelho não está perto da janela.",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-completar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-completar"
+                },
+                "criterionKeys": ["completar"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": ["ma-localizacao-caminhos", "pc-logica-decisoes"],
+          "ageBand": "faisca",
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "matematica-faisca-desafio-final",
+          "sourceKind": "mission",
+          "skillKeys": ["f-contar", "f-operar", "f-caminho", "f-tempo", "f-chance", "f-pistas"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["matematica-olimpica-faisca"],
+          "stage": "practice"
+        }
+      }
+    }
+  ]
+}

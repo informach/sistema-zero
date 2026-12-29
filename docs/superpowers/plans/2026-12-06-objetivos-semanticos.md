@@ -15,40 +15,510 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, frame e acessos locais qualificados; integração pendente
+## Estado atual — 12/12, integração e implantação em staging concluídas
 
-**Ainda não integrar nem promover o motor completo.** A branch de implementação continua
-`feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
-acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
+- Código funcional `0c71fe7ff64049d02a7958e8dfd61db7965ac56e` integrado à staging local e
+  remota, incluindo integralmente a revisão anterior `65d760e07c` e o código de
+  produção `16a89d7913`. Sem alteração no trabalho aberto de outras frentes.
+- CI geral [48979370807](https://github.com/informach/sistema-zero/actions/runs/48979370807)
+  aprovado: 32 jobs, nenhuma falha. Qualificação focal
+  [48979284710](https://github.com/informach/sistema-zero/actions/runs/48979284710)
+  aprovada nos três jobs, incluindo os quatro fluxos de arte e os quatro testes
+  reais de investigação/pausa/avanço de quadro/desempenho.
+- Executor publicado e rollout verificado em
+  [48982725074](https://github.com/informach/sistema-zero/actions/runs/48982725074).
+  Worker `02f4eead-c82b-4dff-b0d4-656966a6cb3e`, com 100% do tráfego. Imagem
+  nativa qualificada `sha256:9b797e74d945357078196bc2dcd7ef000a9c224a2803d13e8d8df27272ea7661`,
+  digest imutável no registro
+  `sha256:01fe9f4814cf42e7ab52ea213749063872bf506085b97934da542dfe2710f8d9`.
+  As sete variáveis e todos os componentes existentes foram preservados;
+  adicionados somente os dois namespaces privados previstos.
+- Os dois coordenadores responderam no Cloudflare real: 401 antes de ler
+  metadados sem autenticação e 200 com retirada/limpeza confirmadas de escopos
+  sintéticos expirados. Nenhum projeto executado ou dado de aluno utilizado.
+  A credencial temporária do GitHub foi removida após o rollout.
+- Pipeline de staging
+  [48983563076](https://github.com/informach/sistema-zero/actions/runs/48983563076),
+  **concluído com sucesso: 32 jobs de qualificação e o job de implantação**.
+  Os 23 serviços selecionados estão `SUCCESS` na mesma revisão funcional,
+  os 23 predecessores registrados estão `REMOVED` e não há operação pendente
+  no Railway. A ordem gateway → produtor Arquipélago → Members/Auth → serviços
+  comerciais → aplicativos foi preservada. Produção não foi alterada.
+- Kids, área adulta e Admin responderam com HTTP 200/`status: ok` em seus
+  endpoints públicos de saúde após a ativação. Esta conferência é de liveness;
+  os fluxos autenticados reais são cobertos pela qualificação remota, sem
+  alegar novo aceite manual no Edge ou na conta de uma criança neste fechamento.
+- Backfill privado confirmado às 15:02 UTC: oito blocos, oito rascunhos e 80
+  associações. Conferência posterior confirmou os documentos esperados e a
+  preservação do conteúdo/revisão públicos. Auditoria geral de staging:
+  110 partes/658 critérios ativos e 110 partes/658 critérios em rascunhos,
+  **zero partes ou critérios sem referência privada em ambos os conjuntos**.
+  Nenhum dado de aluno lido ou alterado. Recibos de aplicação, conferência e
+  auditoria preservados junto ao backup anterior à operação. Auditoria repetida
+  após a implantação, às 15:29 UTC, confirmou novamente zero referências faltantes.
+- Limite de desempenho: a série nativa de 20 amostras corretas mediu mediana
+  de aproximadamente 30 s para os cinco objetivos 3D. O alvo de 15 s ainda não
+  foi atingido; não há alegação de latência hospedada ou Edge real qualificados.
 
-**Incremento mais recente qualificado:** acessos estruturais por parâmetros/raízes
-locais (35 casos nativos, 17 execuções), matriz completa 48601946676 (1169 funcionais)
-e imagem 48601946238 (12 cenários/252 observações). Recibos conferidos; SDK candidato
-37269654… preservado. Isso não encerra objetos runtime, julgamento, migração ou
-desempenho público. Próximo passo: conciliar a base com a staging e atualizar o
-inventário antes de ampliar capacidades ou integrar o motor completo.
+Recibos operacionais e backups sem credenciais em
+`D:/sistema-zero-backups/objectives-20261212`. O histórico abaixo registra as
+etapas anteriores; os estados deste quadro prevalecem sobre suas pendências.
+
+Recibos principais: `runtime-release-staging.json`,
+`backend-epoch-receipt.json`, `private-backfill-apply-receipt.json`,
+`private-backfill-verify-receipt.json`, `catalogue-reference-final.json`,
+`railway-completed-wave.json` e `interfaces-liveness.json`. O último reúne a
+resposta das três interfaces; o recibo Railway liga cada serviço ao deployment,
+à revisão funcional e à retirada do predecessor. A documentação final pode ter
+commit posterior, sem mudança dos artefatos funcionais qualificados.
+
+### Alcance e critérios de uso
+
+- O mecanismo compartilhado atende aulas, missões, bibliotecas e autoria,
+  Kids/adulto, em JavaScript e Python nos ambientes admitidos. Não contém uma
+  lista de nomes de cursos que limite a avaliação. Os manifestos, geradores e
+  validação de publicação preparam o mesmo contrato para conteúdo futuro.
+- A autoria continua definindo o comportamento e o conceito que deseja ensinar,
+  com exemplos privados associados à parte. O motor resolve os nomes escolhidos
+  pelo aluno por vínculo e papel. Contratos explícitos de APIs, mensagens e
+  recursos conservam seus valores; nomes de variáveis não viram contratos ocultos.
+- Ambiguidade, limite de análise, revisão alterada ou executor indisponível têm
+  resultado técnico identificável. Não contam como erro pedagógico nem autorizam
+  uma aprovação presumida. A ausência comprovada de uma peça obrigatória pode
+  produzir objetivo incompleto sem pagar uma execução desnecessária.
+- A auditoria editorial anterior à aplicação encontrou 110 partes e 658 critérios
+  nos blocos ativos, e a mesma quantidade nos rascunhos. Faltavam referências em
+  40 partes/152 critérios de cada conjunto. O plano de oito blocos/oito rascunhos
+  acrescenta as 80 associações de partes necessárias, sem republicar cursos.
+- Permanecem limites explícitos: a mediana nativa 3D de aproximadamente 30 s não
+  atinge a meta de 15 s; os ensaios não representam o Edge no computador da criança.
+  Esta entrega não constitui comprovação de equivalência de qualquer programa.
+
+### Proteções e provas acrescentadas na conciliação final
+
+- **Revisão privada:** a projeção SQL retorna `xmin` como versão opaca. Leitores JS
+  e leases Python conferem essa versão novamente antes do resultado/progresso.
+  Atualizar só o gabarito não reinicia o trabalho da criança. Contraprovas SQL e
+  HTTP Kids/Adultos recusam a avaliação anterior, sem gravação ou recompensa.
+- **Catálogo real:** leitura somente de conteúdo editorial: staging 304 cursos,
+  produção 297. Nenhum gabarito global legado nos blocos consultados. Produção tem
+  506 critérios com associação; staging tinha 658, dos quais 152 sem associação
+  nas edições cadastradas de Nave/Corre, Dino, antes do backfill de 12/12.
+  Após a aplicação, os 658 têm referência. Não se republica a edição reautorada
+  por cima delas. O plano privado cobre oito blocos e oito rascunhos, 80 associações;
+  backup, versão da tupla, revisão da estrutura e hash do documento impedem
+  sobrescrita concorrente. Publicação, mídia, critérios, iniciais e progresso ficam
+  fora da operação. A revisão do rascunho muda para invalidar a autoria aberta.
+- **Qualificação editorial:** os 13 manifestos de Corre, Dino recebem exemplos
+  privados por aula. A edição Nave já cadastrada usa os programas editoriais
+  correspondentes; o treino inicial tem seu próprio checkpoint (estrelas com
+  velocidade 6). A preparação exige que as soluções cumpram os critérios
+  estruturais reais. Ausência ou incompatibilidade bloqueia a atualização.
+- **Regressão de material:** o CI completo capturou Pinta → Estúdio com 424 ao
+  trocar a imagem da chave. O round trip transforma números abreviados em nós
+  literais da IR e recria IDs. O resolvedor normaliza somente literais equivalentes
+  e considera declarações de todos os snapshots privados da parte. Associações
+  repetidas não viram papéis duplicados; ambiguidade continua recusada. O fixture
+  preserva o caso sintético real, sem dados de alunos nem binários.
+- **Desempenho:** ensaio 48966973934 usa a mesma imagem dos SDKs reais. Os quatro
+  controles passaram (três amostras cada); as 20 amostras corretas passaram nos
+  cinco objetivos. Mediana 29.926 ms, P95 30.492 ms, intervalo 29.316–34.424 ms
+  dentro do container. A medição não comprova latência hospedada nem experiência
+  no Edge do aluno; o alvo de 15 s não foi atingido.
+  Falhas técnicas não são aceitas como reprovação pedagógica. Não há promessa de
+  equivalência universal de programas nem de latência hospedada já comprovada.
+- **Publicação:** o runtime de staging pode sair de candidata interna cujo SHA
+  inclui a staging remota atual e cuja mesma tentativa completa de CI passou.
+  Desde 24/12/2026 a candidata também pode estar atrás da staging (a staging anda a
+  cada push e cancela o CI anterior), desde que inclua a origem do último deploy
+  do runtime na staging (o run bem-sucedido mais novo deste fluxo fora da main):
+  assim nada do que já está no ar é desfeito. Divergente continua recusada.
+  Cada amostra é ligada ao ID da imagem qualificada. Produção conserva a guarda
+  main/PR/plano. Não há reconstrução de imagem nem atualização de variáveis no
+  deploy. Antes de publicar, conferir novamente a versão ativa do Worker e a
+  ausência de deriva de outras frentes.
+- **Migração do Worker:** a publicação 48982725074 acrescentou os namespaces
+  `PythonSourceAnalysisJobs` e `PythonSdkCurationJobs`. O plano operacional aceita
+  somente essas duas adições, com as migrações SQLite v5/v6 declaradas. Confere
+  namespace novo distinto e preservação exata de cada componente existente;
+  não exige igualdade integral de um conjunto que precisa crescer. Testes
+  recusam remoção, mudança de tipo/classe, duplicação e reutilização de namespace.
+- **Entrada ainda incompleta:** fonte completa sem candidato para um papel
+  privado comprova objetivo não cumprido; não é ambiguidade técnica. O preparo
+  não paga execução de uma regra cujo ator/alvo obrigatório está comprovadamente
+  ausente, e resultado fornecido posteriormente não pode sobrepor essa prova.
+  Obstáculo opcional ausente sai somente da lista de desvio. Vários candidatos
+  indistinguíveis, análise incompleta e limite excedido continuam inconclusivos.
+  A prova inclui a peça do Molda antes de sua criação e a proteção contra uma
+  variável local se passar pela raiz observável do jogo.
+- **Grupos recriados pelo Blockly:** a nave do Meu Jeito revelou que dois grupos
+  vazios não se distinguem pela declaração. Cabeçalhos de chamadas e callbacks,
+  com identidade léxica e demais papéis já resolvidos, selecionam o grupo usado.
+  Não usam posição da declaração, grafia, corpo do callback ou valor esperado
+  como prova de resultado. O caso sintético foi capturado do navegador em
+  48972928517; testes incluem a renomeação dos dois grupos. Qualificação aprovada
+  em 48979284710 e no CI geral 48979370807.
+- **Integração concorrente:** a candidata inclui a staging `65d760e07c`, com os
+  Marcos B/C das faixas. O único conflito dessa conciliação foi documental em
+  `packages/members/CLAUDE.md`; os dois registros foram preservados. A staging
+  local recebeu essa integração. A onda CI espera o produtor Arquipélago antes
+  do consumidor Members e preserva a barreira Members/Auth dos demais trabalhos.
+- **Revisão geral 48975532248:** a suíte do Estúdio passou em 6.167 testes e
+  revelou duas guardas que ainda procuravam texto no arquivo anterior à
+  centralização. Elas agora conferem os registros compartilhados reais, incluindo
+  o campo local ANAME. A rodada também identificou o player regional do Pinta
+  sem os novos contratos de evidência do Core após a conciliação. Regenerado e
+  homologado no GitHub com Bun 1.3.11 em 48978077828;
+  os oito artefatos do executor continuam idênticos à imagem qualificada.
+- **Regressão real de Investigar:** o shard Chromium 1 de 48975532248 mostrou
+  `ReferenceError` do leitor privado ao abrir a investigação 2D/3D. O componente
+  `PreviewIframe` instrumentava o código, mas não passava o mesmo `checkScope`
+  ao construtor do documento. O bootstrap confiável existente passa a ser
+  inicializado antes do jogo também nesse consumidor. Não se restaura o leitor
+  anterior. Os quatro cenários reais de pausa, avanço, valores e desempenho
+  passaram na qualificação focal 48979284710 e na suíte geral 48979370807.
+- **Credencial operacional:** secret temporário do GitHub configurado a partir
+  do acesso OAuth já autenticado, sem refresh token ou segredo no repositório.
+  `SZ_RUNTIME_EPHEMERAL_TOKEN` removido após o rollout; ausência conferida no
+  GitHub. Ensaio transacional 48973236300 repetido com ROLLBACK antes da
+  aplicação real de 12/12, 15:02 UTC: oito blocos e oito rascunhos, sem alteração
+  pública/dados de alunos. Backup e recibos preservados em
+  `D:/sistema-zero-backups/objectives-20261212`.
+
+Todos os testes, builds, geração Blockly e execuções de navegadores/containers
+continuam no GitHub. Nesta máquina ficam operações leves de Git, leitura de
+metadados, formatação pontual e transporte operacional; imagens de runtime não
+são baixadas nem executadas localmente.
+
+## Histórico das etapas anteriores — consultar o estado atual no início
+
+As descrições de pendências e próximos passos nesta seção registram a situação
+de cada revisão passada. Não substituem o quadro atual nem indicam trabalho
+aberto na candidata publicada.
+
+**Integração e deploy de staging autorizados até concluir, sem parada entre lotes.**
+Branch `feat/objectives-complete-20261206`, worktree `D:/sz-jornada-hotfix-20261206`.
+A candidata já inclui a staging `407bd1de5b`; a publicação depende da qualificação
+final e da ordem executor → produtor de missões → Members/Auth → aplicativos.
+Nenhuma autorização para sobrescrever o trabalho de outra frente é inferida disso.
+
+**Resumo da revisão anterior:** aulas, autoria, missões e bibliotecas usam referências privadas
+fixadas ao contexto autorizado. O grader Python nominal foi removido: há um único
+caminho público. Matriz 48964433760 APROVADA nos nove jobs, incluindo a proteção
+contra mudança privada sem alterar a revisão pública. Imagem conciliada
+48962284911 APROVADA, fonte `be7ad3dde5`, com SDKs, missões, namespace, observações
+e retirada real. Perfil atual `dcca23be27aad602412be2564433337f5b76604a6a9bb80a7f11341653428ca3`.
+Os registros antigos abaixo permanecem como histórico de evidência de cada fonte.
+
+**Fechamento previsto naquela revisão:** qualificar o conserto de reconhecimento de objetos após
+troca de material/round trip do Blockly, aplicar a migração privada com backup/CAS,
+concluir a matriz geral do monorepo e implantar/verificar o conjunto. O CI completo
+48965436921 encontrou esse caso real no Pinta → Estúdio e fixtures antigas do Admin
+e do BFF Python; não é um aceite. Correções e regressões correspondentes estão na
+candidata. Ainda não houve deploy deste motor nem alteração de dados de alunos.
+Os registros abaixo documentam os incrementos anteriores; as pendências descritas
+em cada baseline se referem àquela fonte. A evidência mais recente está no fim.
+
+**Lote concluído — aulas:** ligado `SectionProgressionService.checkProject` ao lease de
+referências privadas já qualificado. Capturar a associação da parte por revisão
+do bloco, estrutura, workspace e critérios; manter a autorização do baseline/sala
+e do perfil em cada atestado e antes de salvar progresso. Compor os serviços de
+fonte/namespace no servidor quando o executor estiver configurado, sem expor
+referências no HTTP da criança. A ausência de leitor/configuração ou associação
+inválida deve recusar a avaliação, sem retomar comparação nominal.
+
+Qualificação do lote: compartilhar o transporte controlado já usado no QA do
+namespace para os testes HTTP das aulas; manter snapshots, políticas, comprovantes,
+grader e controle de progresso reais. Acrescentar associação correta, ausência de
+vazamento, troca da referência durante execução, cancelamento e autoria inválida.
+Rodar regressões/tipos/banco exclusivamente no GitHub e atualizar este plano.
+Os lotes seguintes de missões e bibliotecas foram implementados e qualificados;
+migração, aceite hospedado e implantação permanecem no fechamento descrito acima.
+
+**Execução contínua autorizada em 12/12:** a Helena determinou seguir até concluir
+toda a implementação, integração nas stagings local/remota e publicação, sem
+paradas entre lotes. Preservar as outras frentes; executar testes/builds pesados
+apenas no GitHub; manter um único caminho público ao final do corte.
+
+**Aceite das aulas:** fonte de produção `eacea458c4`, QA final `30ad1b6f94`.
+Referências 48955413014 APROVADAS: contraprova histórica do HTTP 200 indevido com
+referência inválida, restauração da candidata, 96 contratos, 28 HTTP, cinco testes
+PostgreSQL e tipos Members. A primeira rodada foi rejeitada por alias de objetos
+no transporte de teste; `58458d450f` separa os fatos de cada fonte e acrescenta o
+controle de que o gabarito não fornece o laço que falta ao aluno. Cancelamento após
+admissão também aprovado, com retirada confirmada e sem execução/progresso.
+Matriz 48955457695 APROVADA nos nove jobs: 1297 funcionais/29 grupos, banco,
+inventário 157/1995, observador e tipos dos cinco pacotes+runtime.test. Focal
+48955413051 APROVADO nos cinco jobs. Core/runtime executável não mudou em relação
+à imagem 48907720295; sua prova não substitui o futuro aceite hospedado da integração.
+
+**Autoria implementada e qualificada:** o ensaio identifica a seção e lê somente seus exemplos
+no rascunho persistido da revisão autorizada. `referenceProject` deixa de ser fonte
+de autoridade do navegador. Compartilhar a projeção SQL com o leitor publicado;
+recusar seção/workspace/revisão incorretos e conservar os snapshots antes do próximo
+await. Qualificar SQL real, escopos/cópias/cancelamento e o ensaio HTTP com o mesmo
+grader, incluindo mudança de rascunho durante execução. Continuar em seguida com
+missões/bibliotecas e os demais gates, sem aguardar nova confirmação.
+
+Aceite da autoria: fonte `bf226ef7d9`, ajuste de QA `32489e512d`.
+Referências 48957528635 APROVADAS nos três jobs (contratos/histórico, sete casos
+PostgreSQL e tipos Members). Matriz 48957795175 APROVADA nos nove jobs; ensaio real
+do navegador 48957269295 aprovado. Geração remota 48957299992 aprovada: os oito
+arquivos resultantes são idênticos aos existentes, mantendo o perfil `cf3aa1f2…`.
+Não houve geração pesada local nem alteração de imagem executável neste lote.
+
+**Missões em implementação:** o produtor Arquipélago encaminha ao Members a revisão
+publicada fixada, o gabarito privado e a conta real do dono, além do sinal de
+cancelamento. O Members prende os snapshots privados à autoridade da chamada
+interna autenticada e limitada; essa autoridade não é uma nova prova de acesso do
+aluno. Antes de persistir tentativa/prêmio, o jogo relê publicação/disponibilidade.
+Uma revisão nova não invalida a publicação anterior já aberta, mas arquivamento e
+perda de disponibilidade impedem gravação. As referências também alimentam o
+avaliador JavaScript, preservando o programa original. Testes, tipos e banco
+continuam exclusivos do GitHub; nenhuma publicação foi feita neste lote.
+
+**Ordem obrigatória do corte dos serviços:** publicar o produtor Arquipélago com os
+campos internos novos antes de ativar o consumidor Members que os exige. A API
+pública e o navegador não recebem gabarito nem novos campos de autoridade. O teto
+privado S2S acomoda três projetos UTF-8; o teto público do aluno é preservado.
+
+**Bibliotecas em implementação:** a tentativa continua presa à revisão editorial e
+à variante publicadas. Ler os dois objetos privados por hash e audiência, conferir
+bytes/SHA-256 e encaminhar as referências ao mesmo avaliador JavaScript. Não ampliar
+a admissão da biblioteca para Python, que ainda não faz parte do seu contrato.
+Conferir todos os critérios da etapa em um lote, com resultados por critério, em vez
+de repetir a preparação/execução para cada critério. Preservar o controle de revisão
+do projeto salvo, a requalificação de sessão/acesso e a transação antes da evidência.
+Versão da evidência: `members-semantic-section-objectives-v2`. Leitor R2 usa as
+credenciais privadas já previstas; sem configuração ou material íntegro não há
+aprovação nominal. Cobrir nomes coerentes, um conceito ausente, material corrompido,
+retirada e autoridade no PostgreSQL remoto; nenhuma medição de teste simulado será
+apresentada como ganho real de latência pública.
+
+**Qualificação dos consumidores — atualização:** a candidata das bibliotecas
+`eb91196465` passou contratos e PostgreSQL em 48960601121: 36 testes de banco nas
+quatro suites (referências de aula, semântica das bibliotecas, tentativas e autoridade).
+A primeira rodada apontou a posição errada do argumento de referências no transporte
+de QA; `ffac8c5e6f` corrigiu o contrato sem afrouxar os resultados esperados. Tipos
+continuam em execução. Nas missões, os contratos passaram em 48959768369 e
+48960601116; o teste de perda de disponibilidade revelou uso do cache de apresentação
+de 30s na cerca final. `07589f104e` acrescentou leitura atual fora desse cache antes
+da persistência, mantendo o cache das telas. Tipos das fixtures ajustados em
+`eb91196465`, sem casts para simular documentos válidos.
+
+**Corte único em qualificação:** `PythonProjectCheckerService.grade` exige o lease
+privado e o serviço de namespace; ausência não retoma o avaliador nominal antigo.
+Retirar a extração estrutural duplicada da execução e o pedido nominal de missão:
+o compilador privado prova conceitos e o SDK original continua provando a execução
+saudável. Os antigos testes de borda passam pelo namespace real com transporte
+controlado, sem mock de veredito; as contraprovas históricas restauram também o
+grader antigo fixado e depois conferem a restauração exata da candidata. Ainda não
+publicar até concluir as qualificações, inventário/migração e aceite de desempenho.
+
+**Conciliação da base em 12/12:** preflight remoto 48961150564 apontou nove conflitos
+contra a staging `407bd1de5b1ad4d5d95e83808164ef6998403b5d` (1831 arquivos
+alterados desde a base anterior). Merge dessa fonte na candidata, com preservação
+das notas/desenhos/investigações, entregas Pensa, nova apresentação por faixa e
+regras de autorização atuais. `observado` continua na aula, limitado e vindo da
+execução real; o ensaio Admin remove esse campo do DTO estrito. A regressão da outra
+frente foi adaptada ao contexto privado persistido, não removida. Os arquivos
+gerados conflitantes ficam temporariamente nos bytes da candidata até serem
+regerados e conferidos no GitHub. Este merge não é implantação nem aceite final.
+Bibliotecas `eb91196465`: 48960601121 APROVADO nos três jobs, incluindo os tipos
+Members e os 36 testes PostgreSQL. Corte Python `dac1a7c5b5`: contratos, ciclo
+nativo e tipos Core aprovados no focal 48961127602; matriz funcional
+48961127550 aprovada (tipos/observador não fazem parte do push automático).
+
+Geração da fonte conciliada `fea251cc98`: 48961900616 APROVADA. Importados os dez
+arquivos dos artefatos sem geração local, com SHA-256 da origem e do destino iguais
+(`output/merged-fea251/import-receipt.json`). Mudaram o perfil e os três bundles
+Python; os seis restantes são idênticos. Perfil atual da conciliação:
+`dcca23be27aad602412be2564433337f5b76604a6a9bb80a7f11341653428ca3`.
+A guarda da rodada automática 48961862411 recusou corretamente o playtest antigo
+antes desta importação. Requalificar a matriz completa e a imagem exata; a imagem
+da base anterior não substitui essa prova. Nenhum deploy ou dado de aluno alterado.
+
+**Incremento qualificado — identidades de acessos/métodos por escopo:** a análise Core única
+passa a atender chamadas, acessos e bindings. Preserva o último lookup real de
+dicionário de módulo e recusa herdar uma identidade de prefixos opacos do SDK.
+Os leitores de identidades compõem método canônico/import aliases com contexto
+de revisão/SDK; o comparador de papéis pode receber identidade local explícita,
+conservando o vínculo léxico do receptor. O host prepara e sela seletores de acesso/
+binding em outra resposta declarativa, sem probes ou resultado de objetivo.
+Preparados 68 projetos nativos, pares local/global com nomes e aliases diferentes,
+contraprova com funções/receptores reordenados e testes de contexto, adulteração e
+espera. Native 48841402040 APROVADO nos três jobs. Focal 48839411234 APROVADO:
+234 contratos, sete casos nativos de classes SDK, dois ciclos RPC/SQLite e tipos.
+Matriz 48840700999 APROVADA nos nove jobs: 1273 funcionais e tipos dos cinco pacotes.
+Os callbacks ainda não foram ligados ao fluxo de composição dos leitores/conceitos.
+
+**Base anterior — candidatos privados vinculados ao SDK original:** o coordenador do
+host prepara a projeção declarativa, descobre os imports no mesmo fluxo de curadoria
+e sela candidatos com o contexto/captura SDK. A saída tem tag explícita e não pode
+conter lookups, probes ou papéis de execução. Não substitui o cache dos probes.
+O leitor de identidades de imports aceita escopos de função apenas com a origem
+deferred e o índice nativo coerentes. Ainda pendentes a composição de identidades
+de acesso/métodos/conceitos e os leitores públicos. Testes novos preparados para
+mutação, recaptura SDK, revogação/cancelamento, origem desconhecida e pedidos
+alterados durante espera. Focal 48829663727 APROVADO: 229 contratos, sete casos
+nativos de classes SDK, dois ciclos RPC/SQLite e tipos. Native 48829663433 APROVADO
+nos três jobs, incluindo 60 projetos compilados sem execução e as identidades
+deferred nos scopes nativos. Referências protegidas 48829663453 APROVADAS nos três
+jobs. Matriz 48830480040 APROVADA nos nove jobs: 1268 funcionais, banco, inventário,
+observador e tipos dos cinco pacotes.
+
+**Base anterior — imports dentro de funções:** projeção declarativa separada, reutilizando
+o mesmo carregador/member lookup/import dotted-as. Não cria globais com nomes locais
+nem altera uma projeção já preparada para probes. O consumidor passa a conservar a
+origem léxica de aliases opacos importados e a aplicar a mesma recusa de alterações
+no mecanismo de importação, inclusive após reexports/aliases locais. Native 48824236637
+APROVADO nos três jobs: 60 projetos nativos (os 38 anteriores mais 22), cinco testes
+do guard compartilhado e regressões/reconciliação. Focal 48824236697 APROVADO: 218
+contratos, sete casos nativos de classes SDK, dois ciclos RPC/SQLite e tipos.
+Matriz 48824975060 APROVADA nos nove jobs: 1257 funcionais, banco, inventário,
+observador e tipos dos cinco pacotes.
+Não representa execução/inicialização nem aprovação de objetivo. Ainda falta ligar
+essa projeção à curadoria privada do host e às identidades de imports/acessos que
+compõem os papéis/conceitos. Sem alteração dos leitores ou integração de saída.
+
+**Baseline anterior — candidatos a métodos de objetos:** consumidor Core cruza as
+origens nativas com os módulos/imports já projetados e a identidade de classe/método do
+SDK original. Inclui aliases de construtor, receptor e método, homônimos, arquivos próprios
+e invalidação conservadora de escritas/exclusões. Ainda NÃO é prova de tipo vivo, chamada
+executada, inicialização ou aprovação de objetivo. Imports locais/deferidos continuam
+inconclusivos até integração com o resolvedor compartilhado; não inferir pelo nome.
+Native 48805711776 APROVADO: 38 projetos CPython compilados sem execução, controle histórico
+do alias `mover = caneta.forward`, tipos e regressões nativas/reconciliação. Focal 48803642490
+APROVADO: 218 contratos, sete casos de classes SDK, dois ciclos RPC/SQLite e tipos.
+Matriz 48805800057 APROVADA nos nove jobs: 1257 funcionais, banco, inventário, observador
+e tipos dos cinco pacotes. Todos os processos pesados permaneceram no GitHub.
+
+**Base anterior — origens do compilador:** origens de valores e exclusões léxicas no
+compilador, fonte `6e3a36aae2`, contratos importados em `1a3766100b`. O produtor liga
+caminhos/chamadas às definições reais e conserva reatribuições, parâmetros, sombra,
+nonlocal e exclusões sem afirmar tipo/execução. Native48789778812 APROVADO:22 casos
+novos CPython e13 contratos Core; matriz48789785434 APROVADA nos nove jobs, com
+1256 funcionais/29 grupos. Imagem48789780816 APROVADA: quatro fluxos privados,
+51 missões,12 cenários/252 observações e seis curadorias. SDK candidato `e79c0df2…`,
+perfil `0e6d839d…`. Prova direta48795727178 APROVADA no mesmo SDK/imagem preservados:
+tipos runtime.test, análise privada, inspeção e caso de construtor/alias de método/
+exclusão sem executar os programas. Onze recibos conferidos. Naquele lote, alterações
+posteriores à imagem eram somente QA/CI/documentação. O consumidor que cruza esses
+fatos com o SDK foi qualificado depois; conceitos e leitores continuam pendentes.
+Nenhum leitor público foi ativado.
+
+**Métodos do SDK já qualificados:** identidade de métodos do SDK original na fonte canônica
+`415f91eaa8`, contratos gerados importados em `5d2a736643`, QA final `2f06faff92`.
+O inventário distingue aliases reais de homônimos, preserva herança e recusa lookup
+dinâmico/dicionários alterados sem executar descritores para descobrir métodos.
+Focal48779054760 APROVADO: sete CPython,217 contratos e dois ciclos RPC/SQLite,
+com tipos Core/Members/runtime. Matriz48779259090 APROVADA nos nove jobs, incluindo
+1243 funcionais/28 grupos. Imagem48779189625 APROVADA com quatro fluxos privados,
+51 missões,12 cenários/252 observações e seis curadorias. SDK candidato064809fb…
+e preservado57d920e5… qualificados separadamente; o segundo passou na rodada48778678581.
+Perfil `f8b1b490…`, gerado/conferido no GitHub. O relatório Turtle final tem11 classes,
+197010 bytes/257 páginas; não é medição de latência. O vínculo desses métodos à
+construção/aliases do aluno ainda está pendente, assim como os conceitos e destinos.
+Nenhum leitor público foi ativado e não houve integração/deploy do motor parcial.
+
+**Composição privada já qualificada:** execução na fonte `7fcc8e1c5f`. O namespace
+prepara um lote único de caminhos, incluindo membro de primeiro nível, e o mesmo grader
+executa o pedido canônico, reatesta os recibos e confirma a retirada das sessões antes
+de devolver um resultado. O contexto privado é host-only e ainda não foi ligado aos
+leitores públicos; critérios estruturais são recusados nesse contexto até seu vínculo
+léxico. Diagnóstico de sintaxe não é relabelado como execução no SDK original. O focal
+atual passou 212 contratos, incluindo os controles históricos e a captura tardia de
+sessão; tipos Core/Members/runtime aprovados. A matriz48757254279 também passou nos nove
+jobs, com 1243 funcionais/28 grupos e os gates de banco/inventário/observador/tipos.
+Imagem48759997304 APROVADA na fonte de QA `ba19f210cd`, com código executável igual a
+`7fcc8e1c5f`. Conferidos quatro casos integrados: nomes/arquivos diferentes com retorno
+correto, substituição da função com retorno errado, revogação após executar e sintaxe
+inválida. As sessões foram retiradas; revogação/sintaxe não devolveram um resultado.
+Também passaram 51 missões, 12 cenários/252 observações de namespace e seis curadorias.
+Perfil `eef1259c…` gerado/conferido no GitHub48755007597 e48755901901.
+Os leitores continuam inativos para esse contexto; nenhum deploy deste incremento.
+
+**Ponte canônica já qualificada:** ponte única entre a seleção verificada e o executor canônico
+Python, fonte `2c11d8c6a7`. O pedido mantém a identidade dos critérios privados e passa
+apenas ações, argumentos e endereços de módulos conferidos contra a revisão. A resposta
+traz prova de seleção, instâncias e pose; servidor refaz a normalização antes de julgar.
+Perfil `ed4f5bbc…` gerado e conferido no GitHub48744333626, importado sem geração local.
+Focal48744708406 APROVADO:28 testes e tipos Core/runtime.test. Matriz completa48744711951
+APROVADA nos nove jobs:1230 funcionais/28 grupos, cinco PostgreSQL, inventário157/1995,
+observador externo e tipos dos cinco pacotes+runtime.test. Nova imagem48744707169
+APROVADA:51 cenários de missão,18 com seleção resolvida, incluindo as três famílias
+gráficas, funções assíncronas/entrada, módulo já carregado e falhas reais do programa.
+Doze cenários de namespace/252 observações e seis curadorias do SDK também aprovados;
+recibos conferidos. Ainda falta compor a análise privada com o grader e os destinos.
+Nenhuma integração externa/deploy deste lote.
+
+Controle histórico adicional48747319999 APROVADO na fonte8c050ae1fb: confirmou a falha
+exata de captura na fonte anterior, restaurou o validador atual e passou novamente
+os28 contratos/tipos Core/runtime.test. Esse delta posterior contém somente QA/CI;
+o código executável permanece idêntico ao da imagem2c11d8c6a7 qualificada.
+
+**Contrato de dono já qualificado:** dono técnico comum entre grader público,
+referências, análise e namespace Python, incluindo perfil escolar sem conta familiar.
+Matriz48689807503 APROVADA na fonte `502a359a98`:1209 funcionais/27 grupos, banco,
+inventário, observador e tipos dos cinco pacotes. Focal48689809139:199 contratos,
+ciclo SQL/RPC e tipos aprovados; prova da divergência real na base anterior e restauração
+das fontes confirmada. Referências48689809280:57 contratos e cinco PostgreSQL aprovados.
+O contrato aceita null explícito, recusa ausência e conserva os hashes públicos atuais.
+Não altera progresso, chave de projeto do crachá, autorização ou catálogo. A ligação do
+namespace ao julgamento ainda está pendente.
+
+**Autoria já qualificada:** autoria com avaliador sob demanda. Matriz48679589612
+APROVADA na fonte `7c716617db`:1199 funcionais/27 grupos, banco/inventário,
+observador e tipos dos cinco pacotes. Chromium48680066371 APROVADO: quatro cenários
+com chunk atrasado, troca de projeto/parte e desmontagem; zero chamadas de execução,
+sem mutação e sem resultado tardio. Modelos do Admin:−14,96% Brotli; não é medição
+de latência. Gate de chunks48680704226 APROVADO, sem parser/gerador/verificador
+no carregamento inicial do componente de critérios. O custo
+da biblioteca completa permanece; foi retirado do carregamento não solicitado.
+
+**Base conciliada qualificada:** staging `a395dd944b` incorporada à branch
+isolada, preservando Multiplayer, extensões, crachá escolar e as regras novas da
+Jornada. Matriz completa48625471107 na fonte `fa757f87f5`:1182 funcionais/26 grupos,
+cinco PostgreSQL, observador e tipos dos cinco pacotes. Reconciliação48624964465:
+95 contratos JS,49 consumidores de prévia/laboratório/sala e66 contratos Python.
+Inventário atualizado:157 manifestos/1995 objetivos. Imagem48621650359, fonte
+executável `e4b7b3fd22`:12 cenários/252 observações, seis curadorias do SDK candidato
+57d920e5… e seis do SDK anterior d4db58ba…; recibos conferidos. O ajuste posterior
+de checkScope é de tipos/testes/CI, sem mudança executável da imagem.
+
+**Próxima entrega:** conectar o julgamento canônico e os consumidores concretos,
+confrontando os critérios com o inventário atualizado. Permanecem pendentes os
+casos de resolução necessários a esses critérios, a migração protegida e o aceite
+de desempenho público. A conciliação ocorreu da staging para a branch isolada;
+não houve integração do motor na staging, implantação ou alteração de alunos.
 
 
 | Entrega | Situação comprovada | O que ainda impede encerrar |
 |---|---|---|
-| Inventário |150 manifestos,1974 objetivos,64 fontes TS e zero falhas no inventário v3 | Confronto final com todos os cadastros/status e conteúdo local das outras frentes |
+| Inventário |157 manifestos,1995 objetivos; inventário48625471107 aprovado | Confronto final com todos os cadastros/status e conteúdo local das outras frentes |
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
-| Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
-| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus48600681375 e imagem48601946238 aprovados; módulos/instâncias e frame nas três famílias qualificadas | Objetos/SDK implícito e aceites no fluxo integrado |
-| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado e acessos locais estruturais;35 casos nativos/17 execuções, 168 contratos focais; matriz48601946676 com1169 funcionais aprovada | Objetos runtime/aliases gerais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
-| Sondas Python por instância | Ponte/frame qualificados em48601946238:12 cenários/252 observações em Turtle, Actor/pgzero e pygame Group; posição aplicada, cópia/dicionário, nomes renomeados e ciclo gráfico | Blit direto/LayeredDirty/grupos customizados, objetos/locais/injeções tardias e julgamento/destinos; pose não aprova por identidade |
-| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em SDKs preservados e candidato, com APIs/aliases, origens opacas e inventário limitado; curadoria candidata48601946238 e SDK anterior no job149305759166 aprovados | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
+| Referências de aula | Leitura privada por parte/revisão e lease conta/perfil ou perfil escolar; dono técnico comum em502a359a98;57 contratos e cinco PostgreSQL em48689809280 | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
+| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus48624964465 e imagem48621650359 aprovados na base conciliada; módulos/instâncias e frame nas três famílias qualificadas | Objetos/SDK implícito e aceites no fluxo integrado |
+| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado e acessos locais estruturais;35 casos nativos/17 execuções;199 contratos focais48689809139 e matriz1209 funcionais48689807503 aprovados | Objetos runtime/aliases gerais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
+| Sondas Python por instância | Ponte/frame qualificados em48621650359:12 cenários/252 observações em Turtle, Actor/pgzero e pygame Group; posição aplicada, cópia/dicionário, nomes renomeados e ciclo gráfico | Blit direto/LayeredDirty/grupos customizados, objetos/locais/injeções tardias e julgamento/destinos; pose não aprova por identidade |
+| Executor canônico Python | Requalificado em48759997304:51 cenários,18 seleções resolvidas; prova de endereço/instâncias/frame refeita no receptor; matriz1243 funcionais aprovada | Ativar os consumidores concretos e concluir critérios estruturais/objetos antes do corte geral |
+| Composição privada da execução Python | Imagem48759997304 aprovada: quatro casos integrados; seleção em lote, recibos vivos antes/depois e encerramento anterior ao resultado; focal212 e matriz1243 aprovados | Conceitos estruturais, objetos/SDK, mensagens dos elementos do aluno e ativação de todos os leitores; ainda não há corte público |
+| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção; cinco ambientes e topologia, com APIs/aliases, origens opacas e inventário limitado; candidata57d920e5… e SDK anterior d4db58ba… requalificados em48621650359 | Admissão/lease e consumidor qualificados; consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |168 contratos focais, identidades de acessos/sondas/frame e SDKs dos modelos selados; focal48600681918 e matriz48601946676 aprovados | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |212 contratos focais48757255538; dono escolar/família coerente; composição de execução no mesmo grader qualificada em48759997304 | Objetos/injeções tardias, fluxos/conceitos e ativação dos destinos; o contexto privado atual recusa critérios estruturais |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
-| Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
-| Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Latência pública e primeira verificação3D ainda sem aceite da meta de15s |
+| Autoria, fonte e observador | Autoria sob demanda na matriz48679589612:1199 funcionais e cinco pacotes tipados; quatro cenários Chromium48680066371; fronteira48680704226 aprovada; avaliador único | Aceite com loader Next final e demais consumidores/julgamento/migração |
+| Desempenho | Reuso SDK:6→2 capturas e26,9→9,4s controlados. Modelos Admin:−14,96% Brotli; gerador/parser fora da abertura de critérios; biblioteca completa ainda+23,83% | Latência pública e primeira verificação3D ainda sem aceite da meta de15s; custo do primeiro teste continua a medir |
 | Integração/publicação | Motor completo ainda não integrado às stagings nem publicado | Matching e fluxos restantes, consumidores/destinos, migração de critérios, desempenho e nova qualificação da fonte integrada |
 
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
 Core/Studio/Members. Ela não substitui a qualificação das alterações posteriores de autoria.
+
+As seções seguintes preservam a cronologia e as evidências de cada lote. Referências a
+"próximo passo", "pendente" ou distribuições anteriores dentro de um lote descrevem aquele
+momento; o estado e a próxima entrega atuais são os do quadro acima e do último aceite abaixo.
 
 ## Lote qualificado — serviço privado Python (07/12)
 
@@ -2792,3 +3262,1334 @@ cobrem merge limpo, conflito de conteúdo, modify/delete, nomes com tab/quebra d
 linha, status de conflito sem caminhos e limites de exportação. Tudo no GitHub,
 sem merge pesado, teste ou build local. Após conferir o relatório, resolver cada
 conflito preservando as regras novas e requalificar a fonte conciliada.
+
+
+**Conciliação preparada (10/12):** prévias48614739608 e48615924588.
+Os seis controles nativos Git passaram nas duas rodadas. A prévia identificou
+5815 arquivos alterados na staging,31 caminhos sobrepostos e16 conflitos. Onze
+fontes/documentos foram resolvidos preservando ambas as funcionalidades; cinco
+arquivos derivados conservam temporariamente os bytes da staging até a geração
+canônica no GitHub. Não editar bundles nem inventar fingerprint de validação.
+
+Preservados Multiplayer (hoisting de regras, dono único, revogação e preparação
+transacional), áreas das extensões, contexto de crachá escolar e o observador de
+módulos/frame dos objetivos. Imports antigos sem uso da Jornada foram retirados,
+sem restaurar slugs estáticos ou repositório de níveis antigo. Os testes das duas
+frentes foram conservados; o fixture de frame mantém seus argumentos anteriores.
+
+A árvore combinada é montada a partir da staging fixada e do delta Git calculado
+no executor remoto; cada novo blob é conferido pelo ID Git. O commit de mesclagem
+terá os dois pais e atualizará somente a branch de implementação, com compare-and-
+swap do SHA esperado e sem force. Não mudar staging, produção, catálogo ou dados.
+Após criar a candidata: regenerar contratos/perfil, conferir tipos e testes das
+duas frentes, atualizar inventário e só então considerar esta conciliação aceita.
+O aceite anterior ccb1a2b222 não qualifica a fonte conciliada.
+
+
+**Árvore conciliada criada:** commit50bac8c9d2b07309e3f2abb0b8a17c2b0a7eeb7f,
+pais f100bccf07827193ab31faac0cf59e3dde9985a4 e a395dd944bf2a063a5173c517fce477043789251.
+Atualização somente da branch de implementação, CAS sem force. Delta Git remoto de
+263 caminhos aplicado sobre a árvore inteira da staging;27 blobs novos conferidos
+por SHA. Históricos e mudanças não conflitantes preservados. Cópia local isolada
+avançada por fast-forward; nenhum cálculo de merge pesado ou teste/build local.
+
+Geração48618425947 APROVADA na fonte50bac8c9…; contratos copiados dos dois artefatos
+pequenos, sem geração local. Perfil3e421b3f7ee1262026e0563f24d32ba058dfa069dc78a3e25ff5109cfeceb15f.
+A tentativa manual duplicada48618427912 foi cancelada; não é outro aceite.
+
+Corpus48618435235: pygame-bridge passou; a etapa de tipos Core parou porque o
+checkout esparso antigo excluía scripts/missao-saber, agora importado pelos testes
+novos da staging. Os arquivos existem no commit fixado; não são ausência de código.
+O job passa a obter scripts/docs/experiments, como a matriz completa, sem excluir
+testes ou abafar tipos. Novo job de reconciliação verifica as regras globais e ida
+/volta Multiplayer JS, além do ciclo/portas/dono e revogação do Multiplayer Python.
+Ainda qualificar tipos, matriz, inventário, imagem/SDK e os fluxos conciliados.
+
+
+Qualificação da fonte add6605827: perfil48619872119 passou e o gate de perfil da
+matriz48619871693 confirmou os contratos importados. Banco/inventário passaram;
+a suite parou no import de scripts/multiplayer/qualified-kernel fora do checkout
+esparso antigo. O contrato de checkout foi alinhado nos jobs afetados das suites
+semântica e de serviço privado, mantendo todos os testes.
+
+Job reconciliation149414902360:94 testes Multiplayer JS passaram; o95º parou por
+.cache/multiplayer-sim/multiplayer_sim.wasm ausente. Não é justificativa para usar
+um kernel falso ou dispensar a checagem. Os jobs que executam os fixtures novos
+passam a preparar o kernel com o mesmo comando, cache e chave de fonte do CI
+principal, verificando fonte/reprodutibilidade/lock/hash/ABI em cada uso. Build
+frio roda em Docker só no GitHub, com prazo explícito para essa preparação.
+
+
+Fonte e4b7b3fd22: corpus/reconciliação48621452665 e serviço privado48621452677
+APROVADOS. Foram95 contratos Multiplayer JS e66 Python, além do corpus35/17 e
+175 contratos privados (27+57+52+21+18). A matriz48621650620 passou1181 funcionais,
+banco/inventário/observador e tipos Core/Members/runtime; tipos Studio/Admin
+apontaram checkScope obrigatório em prévias comuns do Multiplayer.
+
+Causa: PreviewDocumentRequest é compartilhado pelo laboratório/sala online, que
+não pedem observador de objetivos. O nonce não pertence a esses pedidos comuns.
+O contrato passa a ser opcional nessa fábrica geral; prepareClassicCheckDocument
+continua exigindo e validando seu escopo, e runStudentTest continua criando e
+enviando o nonce privado. Teste negativo novo cobre omissão/escopo vazio no
+verificador; os testes reais de gravação, laboratório, sala e revogação são incluídos
+na reconciliação. Sem criar nonce fictício, cast de tipo ou fallback de observação.
+A mudança no contrato da fábrica é apenas de tipos; não altera o código executável
+da imagem em qualificação48621650359. Revalidar os consumidores Studio/Admin.
+
+#### Aceite da base conciliada — 10/12
+
+Matriz completa [48625471107](https://github.com/informach/sistema-zero/actions/runs/48625471107),
+fonte `fa757f87f5e3e5173cefeb6b0339b774720dc892`, APROVADA nos nove jobs:
+1182 testes funcionais em26 grupos, cinco PostgreSQL reais, três testes de inventário,
+dez testes externos do observador/navegador/ciclo e tipos Core/Studio/Members/Admin/runtime,
+incluindo runtime.test. Os sete casos internos CDP não são somados novamente. Perfil
+`3e421b3f7ee1262026e0563f24d32ba058dfa069dc78a3e25ff5109cfeceb15f` verificado.
+Inventário:157 manifestos/1995 objetivos; artefato181213 bytes, digest ZIP GitHub
+`sha256:d1f73d50b7be3d710efad8ec1f000fdd4e2ba6cf61213808035d29edaf3079ca`.
+Esse inventário de arquivos não substitui o confronto com os cadastros vivos dos ambientes.
+
+Reconciliação [48624964465](https://github.com/informach/sistema-zero/actions/runs/48624964465)
+APROVADA na mesma fonte:95 testes de regras/compilação/ida e volta/projeto salvo Multiplayer JS,
+49 consumidores de prévia/gravação/laboratório/sala e66 contratos Multiplayer Python,
+com portas reais, SDK, kernel qualificado, dono e revogação. O corpus nativo continua
+cobrindo35 cenários/17 execuções/quatro veredictos e53 projetos/53 execuções do grafo.
+Focal privado48621452677 APROVADO na fonte executável `e4b7b3fd22`:175 contratos,
+ciclo e tipos Core/Members/runtime. Não somar suites sobrepostas como cobertura distinta.
+
+Imagem [48621650359](https://github.com/informach/sistema-zero/actions/runs/48621650359)
+APROVADA na fonte executável `e4b7b3fd2249b5b8cef986027b5b7ec2822439e8`, jobs
+149421258933 e149421258587. A mudança posterior da fábrica é apenas de tipos; o teste
+negativo do nonce e os consumidores foram qualificados pela matriz acima. Não afirmar
+que foi construída outra imagem do HEAD posterior. Não houve mudança de fonte executável
+do runtime, Core, SDK ou ponte após essa imagem.
+
+Recibos JSON conferidos, com identidades e controles explícitos:
+12 cenários/252 observações, três famílias por quatro combinações de grafia/erro;
+os controles de função/primeiro wrapper/membro incorretos são rejeitados, mantendo
+cópia real, segundo wrapper e API SDK. Posição pendente/aplicada, ocultação, retorno,
+remoção e encerramento dos compiladores/curadores/observadores comprovados. Isso não
+prova visibilidade de pixels em todos os renderizadores ou suporte a todo objeto runtime.
+
+Distribuição candidata exata:
+`57d920e596dff6376356b2c6f71dc3d7fc4db37bb9f3f0b4dbfb1c3de5fe10c4`.
+O SDK anterior `d4db58ba3300876c04c8953b4b4b11989e5dacaf06ed828153098d9a86c309ac`
+foi requalificado por reutilização do artefato remoto original48579891568, sem reconstrução.
+Seis curadorias por distribuição (cinco ambientes e topologia), encerradas. A candidata
+Turtle contém184653 bytes de metadados contra184333 do SDK anterior; módulos/páginas
+permanecem89/241. Os demais cinco resultados de módulos/páginas/bytes/valor coincidem.
+Não confundir essa diferença real com falha ou alegar SDKs idênticos.
+
+Artefatos pequenos da fonte e4b7b3fd22 conferidos em
+`output/objectives-integration-20261210/qualified-{namespace,candidate-sdk,original-sdk}`:
+
+- namespace-probes-receipts:8594 bytes; ZIP GitHub
+  `sha256:dc5fdaaa9c42de6cee72b1531250b0ed835c3919864ef9c68a0ef1743e0f3e1f`;
+- sdk-curation-receipts:232765 bytes; ZIP GitHub
+  `sha256:21e079ff7283ecc6f805baffceb25347705e7cf5e443beb54821466be3ea948c`;
+- sdk-original-curation:234703 bytes; ZIP GitHub
+  `sha256:a2e9b09021ba6fd29bf8307b377b5e17336411f2c1491ad2202cfe92587b1348`.
+
+Imagem pesada somente no GitHub: `studio-runtime-image-e4b7b3fd2249b5b8cef986027b5b7ec2822439e8`,
+512273604 bytes, ZIP GitHub
+`sha256:981fde3ff95c5a70fb5b5c0fad1f28731e04d116883ed7b94722eefcae03558e`.
+Digest do artefato ZIP, não imageId ou SHA do tar. Build, geração, tipos, kernel,
+banco e testes foram executados no GitHub. Localmente: Git, leitura de pequenos
+recibos/JSON e Biome em arquivos exatos. Nenhum teste/build pesado nem imagem baixada.
+
+**Limites e continuidade:** a staging fixada foi incorporada à branch isolada, nunca
+o contrário. Nenhuma implantação, alteração em catálogo/progresso, migração ou código
+de outra frente no worktree C. A verificação de integridade do merge confirmou os263
+caminhos revisados e zero caminhos inesperados; os cinco derivados foram depois
+regenerados pelo fluxo canônico remoto. Antes da promoção final, reconciliar novamente
+qualquer avanço posterior da staging e requalificar a fonte final efetivamente publicada.
+Priorizar agora o julgamento canônico/consumidores e os critérios do inventário; completar
+as lacunas de resolução exigidas por esses casos, migração com backup/CAS e desempenho
+integral. Não ampliar indefinidamente o resolvedor sem relação com os destinos/critério.
+
+**Diagnóstico de peso corrigido:**48624964514 não mediu os bundles. A comparação
+usava58af7ce9b5, anterior aos avanços da staging, e links de dependências para a candidata.
+O bloqueio de diferenças em Core gerou diff enorme/ENOBUFS; não era regressão de tamanho
+medida. A referência passa a ser a staging conciliada a395dd944b, com duas instalações
+congeladas independentes. Preservados os pins do lock/manifesto e dependências Core/Studio;
+as fontes/exports Core podem diferir, pois são parte da implementação medida. O script
+recusa resolução de Core fora da própria árvore e usa diff silencioso.
+
+Rodada [48627178072](https://github.com/informach/sistema-zero/actions/runs/48627178072)
+APROVADA, fonte `7e4dc6ec906cbf86df0df1808a7f369fbffb2422`, Bun1.3.11. As duas
+árvores resolveram seu próprio Core e conservaram os pins. Biblioteca completa
+exportada/minificada, referência→candidata:2332541→2929311 bytes; gzip578354→710548;
+Brotli425484→526862. Acréscimos:596770 bytes crus (+25,58%),132194 gzip (+22,86%)
+e101378 Brotli (+23,83%). O job não tem orçamento de tamanho: sucesso significa
+medição válida, não aprovação do acréscimo. Artefato917 bytes, ZIP GitHub
+`sha256:36bea57b036e92c846d7f893cd4450d9889556ca70dd28f3f978556d4c59b282`.
+
+**Achado de desempenho aberto:** a cadeia síncrona projectCheckAuthoring→
+initialProjectSymbols→projectSymbolSyntax traz geração JS e schema IR ao bundle
+da biblioteca. A participação exata de cada dependência ainda precisa de medição
+no GitHub; a inspeção de imports não quantifica a causa do acréscimo. Não remover
+validação de IR, recompilação necessária nem provas semânticas para baixar bytes.
+Medir os imports/caminhos realmente usados pelos consumidores antes de escolher
+a fronteira de carregamento. A medição não é chunk de página, tempo de abertura,
+CPU ou primeira verificação3D; esses aceites continuam pendentes. Sem ganho de
+desempenho ou meta pública declarados. Esse achado deve ser resolvido ou ter seu
+custo justificado por medidas do fluxo real antes da promoção final.
+
+Atribuição do compilador qualificada em
+[48628484602](https://github.com/informach/sistema-zero/actions/runs/48628484602), fonte
+`985b119af376d86aadc969cec11a694f748fe786`. Metafiles nativos do Bun1.3.11:
+449→545 entradas, um bundle por fonte. Tamanhos e SHA256 dos dois bundles idênticos
+aos da medição anterior; instrumentação não alterou o executável medido. O gerador
+JS contribui210719 bytes e o schema IR135783 bytes que não estavam no bundle da
+referência; physicsLiteRuntime adiciona33410 e expr19789. Isso confirma a principal
+cadeia identificada, sem atribuir bytes comprimidos por arquivo (não são aditivos).
+Metadados atribuem2331548/2332541 bytes da referência e2928279/2929311 da candidata;
+o restante é overhead de saída. Relatório/metafiles43193 bytes no artefato ZIP,
+digest `sha256:102666d7c1439ded52de48bf433569490f1a45c324e4e4dfa88161b79cecf8b5`.
+Próximo passo deste achado: medir os imports reais das telas de autoria/consumidores
+e definir a fronteira de carregamento sem tirar validação/compatibilidade. Não usar
+uma versão simplificada do verificador para fazer a medição diminuir.
+
+**Contrato a fechar antes de ligar o julgamento:** PythonProjectCheckerService.grade
+e a nova fachada LearnerProjectCheckService admitem perfis escolares com accountId=null.
+capturePythonObjectiveReferences, captureLessonPythonObjectiveReferences e
+PythonObjectiveSourceAnalysisService ainda recebem accountId:string e vinculam a
+tupla conta/perfil. Ampliar esse contrato com identidade autorizada explícita e provas
+de isolamento/revogação para perfis escolares; não inventar conta familiar, trocar o
+dono do projeto, dispensar autorização ou converter erro de infraestrutura em objetivo
+não cumprido. Conferir todos os destinos na mesma revisão, incluindo prévia administrativa,
+aula pública, sessão escolar/live, missão e biblioteca. A reconciliação de fonte não
+torna esses consumidores automaticamente integrados ao novo serviço de namespace.
+
+#### Próximo incremento — carregar a análise somente quando solicitada
+
+Desenho dentro do plano de desempenho aprovado: extrair o modelo de autoria
+(catálogo, encaixes, regras válidas e campos dos kits) para um módulo sem avaliador,
+mantendo uma única implementação e reexportando a API atual. Mover os leitores
+de referências e o transporte de testes do Admin para módulo independente; o
+relatório continua usando o mesmo avaliador completo. Na tela de critérios,
+carregar o avaliador ao testar/importar projeto, com estado de preparação, erro
+visível e nova tentativa. As referências/critério correntes continuam regendo o
+resultado; a importação tardia não autoriza progresso nem recupera um ACK antigo.
+
+Uma extração apenas dos seletores não basta se a tela continuar importando o
+avaliador pelo helper de relatórios. Remover essa ligação estática também.
+Conservar síncronas as APIs de servidor e manter gerador/validação para projetos
+sem fonte capturada; não criar um segundo verificador. Provar no GitHub a mesma
+autoria/relatórios e a ausência de gerador/schema/analisador no consumidor de
+modelos. Medir o peso desse consumidor real com o mesmo compilador/lock e registrar
+separadamente biblioteca completa, carregamento adiado e latência ainda não medida.
+
+Implementação candidata `346731c251`: modelo em projectCheckModel, fachada atual
+reexportada, leitores/transporte em objective-projects e relatório completo carregado
+sob demanda. Mesmas funções movidas, sem segunda implementação. Conferência textual
+de extração confirmou modelo, publicação, relatório e transporte inalterados (não é
+teste funcional). A fábrica dos seletores e os modelos de objetivos usam o subpath
+leve; a tela carrega o avaliador somente ao testar/simular JavaScript. Preparação e
+falha aparecem como estados próprios, com nova tentativa; nenhum deles vira resultado
+pedagógico. Papéis/autorização/revisões do servidor não foram alterados.
+
+Primeira matriz48678709308: banco/inventário/observador e tipos dos cinco pacotes
+passaram; o teste novo de carregamento falhou porque seu fixture tinha script.js
+com laço mas IR vazia. A regra existente corretamente ignora código gerado quando
+há IR. Fixture corrigido em7c716617db para rawJS e fonte coerentes; nova matriz
+48679589612 APROVADA nos nove jobs,1199 funcionais/27 grupos. Sem alterar o
+avaliador para fazer o teste passar.
+
+Medição48678710656 produziu relatório válido dos bundles antes de a etapa de grafo
+falhar. Modelos de objetivos do Admin:2249819→1953925 bytes; gzip550344→473638;
+Brotli403143→342836 (−14,96%). Gerador/schema/parser ausentes desse consumidor.
+Biblioteca COMPLETA:2929372 bytes, gzip710534/Brotli526888; a extração não elimina
+o custo de executar a nova análise, adia-o para quem a solicita. Não declarar ganho
+de tempo de página ou de verificação a partir desses bytes.
+
+O gate de fronteira anterior usava arestas de fonte do metafile, que no Bun1.3.11
+podem conservar specifiers de fachadas CommonJS removidas. Não reclassificar essas
+arestas como externas para obter verde. Em935a74e868, o gate percorre os CHUNKS
+emitidos e suas dependências estáticas reais, separa importação dinâmica e atribui
+as entradas com bytes emitidos. Controle negativo com o componente anterior deve
+falhar pelo verificador inicial, e a candidata deve manter a importação adiada.
+Qualificação48680066202 confirmou o controle negativo esperado, mas o shell não
+tinha rg para ler seu log; não chegou a executar o controle positivo. Conferência
+por string fixa usa o grep disponível, sem instalar outra dependência. Rodada
+48680704226 APROVADA nos controles negativo e positivo. Metafiles pequenos
+preservados no artefato.
+
+QA adicional em Chromium real: componente e avaliador reais compilados, sem mock
+do julgamento. Atrasar o chunk e testar mesma parte, projeto substituído, parte
+trocada e componente desmontado; zero chamadas pagas nos critérios estruturais,
+sem mutação dos modelos e sem resultado tardio do contexto anterior. Rodada
+48680066371 APROVADA nas quatro condições. O endereço do chunk é relativo à saída do compilador,
+ajustado na revisão935a74e868; não é uma mudança de comportamento do produto.
+Limite explícito: falha/retry de chunk precisa também do aceite com o loader Next
+efetivamente publicado. Bun/Chromium prova a fronteira e o ciclo, não aquele loader
+nem a latência integral. Nenhuma integração ou implantação deste incremento.
+
+Recibos do Chromium da fonte `935a74e868578cf40a45c1fc0179d61b4ac3f552`
+conferidos em output/objectives-deferred-authoring-20261210/browser-935a74e868:
+quatro combinações exatas (same/workspace/section/unmount), uma requisição do
+avaliador por ação, zero requisições de execução, originais inalterados e zero
+pageerrors. Artefato527 bytes, ZIP GitHub
+`sha256:6356e16eaa49bc9bacb90307ef948c098baf7b9f7ca83213aa4e1cb8623757a0`.
+Código de produto da matriz7c716617db e do browser935a74e868 é o mesmo; os commits
+intermediários alteram exclusivamente os scripts de QA. Perfil3e421b3f… permanece
+válido na matriz. Imagem e4b7b3fd22 segue como prova da distribuição de runtime;
+este lote não mudou os arquivos executáveis dessa distribuição, nem a regenerou.
+
+**Aceite da fronteira emitida:**
+[48680704226](https://github.com/informach/sistema-zero/actions/runs/48680704226),
+fonte `8a248791a1e3665a7c1548bb832f62e86a1c9371`, APROVADO. Controle anterior
+recusado pelo motivo exato, candidata com446 entradas em quatro chunks iniciais;
+zero entradas emitidas de parser Babel, gerador, schema IR e verificador nesses
+chunks. objectives-test está no chunk adiado, conservando o avaliador completo.
+As medidas/hashes da biblioteca e dos modelos são idênticas às da fonte346731c251:
+apenas QA mudou desde a implementação. Recibo/grafos149559 bytes ZIP GitHub,
+`sha256:d58d8bdcdfeb19312f81db680a76357226ef3492cad713bd0dce91fef4c55eba`.
+Artefatos pequenos conferidos em output/objectives-deferred-authoring-20261210.
+
+Este incremento de fronteira está qualificado isoladamente. Não é aceite de página
+Next, latência pública ou do motor semântico inteiro. Sem implantação, migração,
+alteração de catálogo/projetos/progresso e sem integração externa da branch. Próxima
+entrega continua sendo julgamento/consumidores com identidade autorizada de família
+e escola, seguido da migração protegida, orçamento integral e reconciliação final
+com as frentes. Não voltar a ampliar bibliotecas sem um critério/destino concreto.
+
+#### Ligação dos consumidores — dono técnico e perfil escolar
+
+Primeiro contrato a fechar: usar a mesma correlação de dono no verificador público,
+lease de referências, análise privada e curadoria do namespace. Preservar o hash
+atual conta/perfil e o hash atual de perfil escolar sem conta familiar; null é um
+estado explícito, nunca substituído por conta fictícia ou pelo ID da sessão. O ID
+do projeto do crachá continua vindo de lessonProjectViewerId e o progresso continua
+do perfil. A correlação não é autorização: conservar os callbacks de autorização
+atual, a revisão da parte e o principal completo da nova camada de aprendizagem.
+
+Alternativa descartada: tornar accountId opcional ou usar o perfil como conta,
+pois isso confunde ausência acidental com contexto escolar e pode trocar o dono.
+Concentrar a composição num helper, admitir string|null nos serviços privados e
+recusar identificador ausente/inválido antes de abrir trabalho. Qualificar o mesmo
+dono até os pedidos de curadoria, troca de perfil/conta, transferência para família,
+revogação e limpeza. Controle remoto deve demonstrar a divergência real da base
+anterior, sem mudar os modelos, julgamentos ou código do runtime.
+
+Este contrato prepara a integração; não ligar o namespace ao julgamento por fallback
+nem promover o motor parcial. Depois dele, compor os critérios e evidências reais
+no grader e nos destinos, com as autorizações da fachada nova de aprendizagem.
+
+**Contrato qualificado — 10/12:** fonte
+`502a359a9810284ef710e43dd93d1f5ebf528761`. `pythonCheckOwnerSha256` é a única
+composição compartilhada nos quatro consumidores. Não aceita campos omitidos
+ou strings vazias; null é explícito. O chamador deve selecionar os IDs no principal
+autorizado, nunca substituir o perfil pela chave de sessão. O perfil permanece
+dono dos fatos e a chave do editor escolar não mudou. Os callbacks de
+autorização/revisão seguem sendo a autoridade; o hash não concede acesso.
+
+Focal [48689809139](https://github.com/informach/sistema-zero/actions/runs/48689809139)
+APROVADO nos cinco jobs. Foram199 contratos em cinco grupos (27+57+76+21+18),
+RPC/SQLite real de análise/curadoria e tipos Core/Members/runtime+runtime.test.
+Os76 contratos Members incluem as referências/namespace, os três vetores/guardas
+de dono e o grader; não somar suites sobrepostas como cobertura distinta.
+Cobertos: dono igual no lease, pedido de análise e duas curadorias; outra criança,
+transferência para família e conta omitida recusadas antes de RPC; retirada da sessão,
+revogação das referências e cancelamento impedem aceite e encerram as três sessões.
+IDs, projetos/fontes e política permanecem inalterados. Fatos do compilador nesse
+teste são controlados; não é nova qualificação nativa do SDK nem aceite de login escolar.
+
+O job contracts149661981269 executou também o controle histórico na fonte fixada
+`5204e92ea0b32b5560127c91a91adab6b6eb8f2d`: a análise anterior produziu
+87235b30… para o perfil escolar, divergindo do dono público9a1a29ff…. O caso
+selecionado falhou exatamente por esse hash; não aceitamos falha de import/timeout
+como prova. O script restaura e confere os quatro arquivos e aguarda o processo
+encerrar antes de restaurá-los. Executado somente no GitHub, sem deploy/rollback
+ou segunda implementação persistida.
+
+Matriz completa [48689807503](https://github.com/informach/sistema-zero/actions/runs/48689807503)
+APROVADA nos nove jobs:1209 funcionais/27 grupos, cinco PostgreSQL, três de inventário,
+dez externos de observador/navegador/ciclo e tipos Core/Studio/Members/Admin/runtime,
+incluindo runtime.test. Sete casos internos CDP não somados novamente. Inventário
+157 manifestos/1995 objetivos, zero falhas. Perfil3e421b3f… conferido. O rerun
+automático48689809097 foi cancelado em favor dessa matriz completa; não é outro aceite.
+Referências [48689809280](https://github.com/informach/sistema-zero/actions/runs/48689809280)
+também APROVADAS:57 contratos, cinco PostgreSQL reais e tipos Members. A mudança é
+do Members; runtime/Core/SDK ficaram byte a byte fora do delta de código. Não foi
+necessário gerar outra imagem para este lote; a imagem e4b7b3fd22 continua a prova
+do executor, e o aceite da distribuição final integrada ainda é obrigatório.
+
+**Próximo corte concreto:** `pythonMissionRequest` e `PythonProjectExecutionRequestSchema`
+ainda admitem somente seletores antigos de valor/sprite por nome e função por
+nome/módulo. Já `StudioPythonMissionProbeSchema` admite os endereços verificados
+projectValue/projectSprite/projectFunctionReturns. Fechar a ponte host entre esses
+contratos e os verificadores/runner, mantendo o plano de comparações/valores esperados
+privado e a identidade de projeto/revisão/ambiente/objetivos. Os endereços devem vir
+da projeção atestada, nunca do corpo enviado pela criança. Conferir endereço,
+instâncias, frame, erro/encerramento e autorização antes/depois da execução; depois
+normalizar para o julgamento canônico. Não remover a validação estrita para aceitar
+mais campos e não serializar snapshots/gabaritos no retorno do aluno.
+
+Só então ligar o coordenador ao grader e aos leitores reais de aula/autoria/missão/
+biblioteca, com a mesma semântica para todos os status. Completar os conceitos por
+vínculo léxico e os casos exigidos pelo inventário, migrar critérios com backup/CAS,
+qualificar latência integral e reconciliar a staging final. Este lote não liga o
+namespace por fallback, não integra o motor parcial e não altera catálogo/progresso.
+
+#### Ponte de seleção verificada — desenho do incremento
+
+Estender o pedido canônico único com alvos internos projectValue/projectSpritePosition
+e chamadas projectFunctionReturns. Um construtor host exige o mapa completo dos
+objetivos não console e confere tipo, ID e argumentos; seleção ausente/incoerente
+falha, sem tentar o nome antigo. O plano privado de critérios/valores esperados
+permanece o mesmo. Os seletores literais continuam representando contratos públicos
+explícitos, dentro do mesmo executor; não criar outro grader ou outro formato de aluno.
+
+Cada execução resolvida devolve as observações brutas autenticadas por endereço,
+instâncias e frame, junto ao relatório de encerramento. Uma normalização compartilhada
+produz o formato canônico de comportamento/função; o receptor refaz e compara essa
+normalização, recusa prova faltante/trocada e confere hashes dos módulos contra o
+snapshot exato antes da execução. IDs de instância devem ser coerentes dentro do
+cenário. Resposta malformada/erro de identidade é técnico; exceção do programa ou
+tempo esgotado do código continua falha do programa, com encerramento comprovado.
+
+Qualificar contratos, controles negativos e a imagem real, incluindo nomes trocados,
+resposta errada, função ausente, módulo já carregado, posição aplicada e falha do
+programa. Regenerar contratos/perfil somente no GitHub. Não ligar ainda a composição
+de destinos ou migrar critérios antes desse aceite; nenhum deploy deste incremento.
+
+#### Aceite da ponte canônica — 11/12
+
+Código nos commits b96d4f0e73 e be5d72c9db; contratos/perfil e corpus remoto
+consolidados na fonte `2c11d8c6a7340f23ac23ae47220533c390a30479`. O pedido único
+admite projectValue/projectSpritePosition/projectFunctionReturns; o construtor host
+exige o mapa completo, preserva argumentos e identidade, e não tenta o nome antigo
+quando a seleção falta. Os contratos literais públicos continuam no mesmo executor.
+O receptor refaz a normalização das observações brutas e confere endereço, instâncias,
+casos e pose; todos os módulos devem pertencer à revisão exata. Autorização atual e
+atestação do namespace continuam responsabilidade da composição do grader, ainda aberta.
+
+O Node usa o programa original e distingue erro de identidade/protocolo de exceção
+ou tempo esgotado do programa. Há uma instância nova por cenário, com entrada limitada
+e encerramento conferido. Se a execução falha antes da observação, só o erro real e
+o encerramento podem ocupar esse lugar; prova ausente em execução saudável é falha
+técnica. Pedido, relatório e snapshot ficam capturados antes das esperas assíncronas.
+
+Focal [48744708406](https://github.com/informach/sistema-zero/actions/runs/48744708406)
+APROVADO:28 testes, tipos Core/runtime.test e sintaxe do runner. Matriz completa
+[48744711951](https://github.com/informach/sistema-zero/actions/runs/48744711951)
+APROVADA nos nove jobs:1230 funcionais/28 grupos, cinco PostgreSQL, três de inventário,
+dez externos de observador/navegador/ciclo e tipos Core/Studio/Members/Admin/runtime,
+incluindo runtime.test. Inventário157 manifestos/1995 objetivos, zero falhas. Não somar
+novamente os casos internos CDP. Perfil ed4f5bbc6f0838496f996ccd1bf3d8a4be39f41b17a8076decf2c29f875669a9
+gerado/conferido remotamente em48744333626 e reconferido em48744708427.
+
+Imagem [48744707169](https://github.com/informach/sistema-zero/actions/runs/48744707169)
+APROVADA na fonte2c11d8c6a7, ID
+`sha256:3c0361b39610d937559f294c04b0eeb5cfa2f7f23c998c892cfa309d17f94d7f`.
+Foram51 cenários no executor canônico,18 com seleção resolvida: valores/funções
+renomeados corretos e incorretos, função ausente, exceção de função, async, input,
+módulo já carregado uma única vez, erro do programa, laço travado e movimento
+Turtle/pgzero/pygame Group. Movimento autônomo e direção errada reprovados. Dezesseis
+seleções retornaram prova; somente os dois programas que falharam antes da observação
+retornaram o stub de erro/encerramento. Os51 recibos conferem resultado e parada.
+Também passaram12 cenários de namespace/252 observações e seis curadorias do SDK.
+Distribuição preservada57d920e596dff6376356b2c6f71dc3d7fc4db37bb9f3f0b4dbfb1c3de5fe10c4;
+não houve nova qualificação do SDK anterior d4db58ba neste lote. Seu aceite histórico
+48621650359 não é apresentado como outra execução agora.
+
+Recibos de missão:25450 bytes, digest ZIP GitHub
+`sha256:aa1861ba9c3ee44f7dc6e7a4b09099e6ce9fb2ff1ab0a04d53290c96332a1435`.
+Imagem512313193 bytes, ZIP GitHub
+`sha256:cf2086094e422c9552b99d67f69ad6d0a1a346e15dcd2ad659e57b830ff777f1`;
+esse digest não é o ID da imagem nem o SHA do tar. A imagem permaneceu no GitHub;
+somente recibos pequenos foram baixados para output/objectives-integration-20261211.
+
+**Próximo corte concreto:** compor PythonObjectiveNamespaceService com
+PythonProjectCheckerService e as referências privadas de aula/autoria/missão/biblioteca.
+Resolver símbolos/caminhos para o mapa completo do pedido, atestar os mesmos recibos
+antes/depois da execução e aposentar as leases em todos os caminhos. O construtor
+de seleções não é uma autorização nem uma prova de lógica correta. Não abrir um
+caminho alternativo por nome literal para seleção privada ambígua/ausente. Em seguida,
+concluir objetos/fluxos/conceitos exigidos pelo inventário, migrar critérios com backup/CAS,
+qualificar latência integral, reconciliar a staging atual e fazer o corte único.
+Sem integração do motor parcial, implantação ou alteração de catálogo/progresso neste lote.
+
+Controle histórico [48747319999](https://github.com/informach/sistema-zero/actions/runs/48747319999)
+APROVADO na fonte8c050ae1fb. Somente no runner GitHub, substituiu temporariamente o
+validador pela fonte b96d4f0e733b847d7b9ef9a50eb9d1141b6f9d38 e executou o caso
+de relatório com mutação durante a espera. A fonte antiga falhou exatamente com
+"O pacote não corresponde à revisão Python declarada."; import quebrado/timeout não
+são aceitos como prova. O script aguardou o processo encerrar e restaurou/conferiu
+os bytes atuais em finally. Depois,28 testes e tipos Core/runtime.test aprovados.
+Somente fixture/workflow mudaram depois da fonte da imagem; delta executável zero.
+O rerun automático48747320000 desse delta de QA foi cancelado em favor do focal;
+a matriz completa48744711951 continua o aceite da fonte executável.
+
+#### Composição privada da execução — desenho do próximo incremento
+
+Preparar valores, funções e sprites do mesmo plano em uma única resolução de caminhos
+do namespace, incluindo o membro de primeiro nível. Isso evita substituir uma lease do
+SDK entre lotes independentes de símbolos/caminhos. O namespace conserva a identidade
+privada dos snapshots e dos critérios; a preparação confere o plano, a revisão do aluno
+e o arquivo de referência, cria o pedido canônico e mantém os recibos exatos para a
+atestação anterior/posterior. O encerramento do namespace pertence ao grader.
+
+Ligar esse preparo ao mesmo PythonProjectCheckerService por contexto de referências
+fornecido exclusivamente pelo servidor. Não acrescentar campos ao contrato da criança,
+não instalar outro grader e não tentar seletores literais após falha semântica. Os
+contratos públicos explícitos atuais continuam na mesma implementação até o corte dos
+destinos. O contexto privado deste incremento admite somente execução; critérios
+estruturais aguardam o vínculo léxico e devem ser recusados tecnicamente nesse contexto,
+sem avaliação nominal silenciosa. Não ativar a composição nos leitores públicos ainda.
+
+Verificar captura anterior às esperas, autorização/revisão revogadas, pedido/prova
+alterados, seleção ausente/ambígua, SDK insuficiente, cancelamento, resposta tardia e
+limpeza que falha. Qualificar contratos e o consumidor real no GitHub; reconstituir o
+perfil/imagem quando o contrato do Core mudar. Continuam pendentes conceitos/objetos,
+leitores concretos, migração protegida e latência pública. Sem deploy deste incremento.
+
+**Escopo concreto do próximo corte, conferido nos manifestos:** os sete critérios
+estruturais Python do inventário estão nas duas aulas da Tartaruga: cinco chamadas
+(`t.dot`, `t.circle`, `t.forward`, `t.back`, com repetição de `t.dot`), um `usesLoop`
+e a definição `braco`. O receptor `t` e o nome da função pertencem ao papel privado;
+o método do SDK precisa conservar sua identidade pública. O aceite deve incluir
+receptor/função renomeados, aliases coerentes, sombra/local, mudança do objeto e
+escopo de arquivo. Caminhos de módulos próprios, sozinhos, não cobrem métodos de
+instâncias Turtle. Não ativar o contexto nos cursos enquanto esse limite permanecer.
+Revisar também as mensagens para apontar os elementos do aluno e concluir os casos
+de objetos/SDK exigidos pelos critérios de execução antes da migração geral.
+
+#### Aceite da composição privada de execução — 11/12
+
+Implementação em `acd123ec74`, diagnóstico de sintaxe em `fa03f1f598` e captura estável
+da preparação em `7fcc8e1c5f692ea767e72634997852b2265d003c`. O restante do delta até a
+fonte da imagem `ba19f210cd00058a8c91fe5e334ed2c259840875` é QA/CI. Não houve alteração
+de código executável depois de `7fcc8e1c5f`, conferida por Git nas árvores Core,
+Members, Studio e runtime. Continua um único executor e um único julgamento canônico.
+
+O namespace captura os critérios e prepara todos os caminhos de execução no mesmo
+lote, incluindo membros de primeiro nível. O plano precisa corresponder à análise e
+à revisão executada; um mapa privado incompleto/ambíguo não retorna ao nome literal.
+O grader recebe referências somente do servidor, confere autorização/recibos antes e
+depois, espera o encerramento e revalida a autorização antes de devolver o resultado.
+Sessão recebida após cancelamento também é retirada. Falha de encerramento impede
+aprovação. Sintaxe inválida gera orientação de correção, sem devolver um veredito nem
+rebatizar o compilador privado como se fosse o SDK original de execução.
+
+Focal [48757255538](https://github.com/informach/sistema-zero/actions/runs/48757255538)
+APROVADO na fonte de QA `2614f7e798`: 212 contratos, dois cenários de ciclo RPC/SQLite
+e tipos Core/Members/runtime, incluindo runtime.test. Controle histórico do membro
+de primeiro nível recusado na fonte anterior `f33478b0b2` confirmou exatamente a
+restrição de dois segmentos; arquivos atuais restaurados antes dos testes. A prova do
+dono escolar anterior também foi mantida. Import/timeout não contam como regressão.
+
+Matriz [48757254279](https://github.com/informach/sistema-zero/actions/runs/48757254279)
+APROVADA nos nove jobs: 1243 funcionais/28 grupos, cinco PostgreSQL, três de inventário,
+dez externos de observador/navegador/ciclo e tipos dos cinco pacotes+runtime.test.
+Inventário: 157 manifestos/1995 objetivos, zero falhas. Referências48757255347 também
+aprovadas. Não somar novamente os casos internos do harness de navegador.
+
+Imagem [48759997304](https://github.com/informach/sistema-zero/actions/runs/48759997304)
+APROVADA na fonte `ba19f210cd`, ID
+`sha256:759d28999ed6577ae11c555240f34ebcad3f47a511274c09f4a0e7178520c03c`.
+Perfil `eef1259c575a812c80f3948abf4041714f09a26a25a64bd018b825abf63b4a05`, gerado e
+conferido somente no GitHub. SDK preservado
+`57d920e596dff6376356b2c6f71dc3d7fc4db37bb9f3f0b4dbfb1c3de5fe10c4`.
+
+Conferidos quatro recibos do fluxo interno com compilação CPython, curadoria do SDK,
+namespace/grader Members e executor isolado reais. O projeto usa arquivo/função com
+nomes diferentes dos modelos. O caso correto aprovou; trocar a função no programa
+original por uma que retorna outro valor reprovou, mantendo o objetivo de console
+aprovado. Revogar a autoridade após executar impediu o resultado. Sintaxe inválida
+impediu SDK/execução e não devolveu um resultado. Cada caso retirou uma sessão de fonte;
+os três que executaram confirmaram parada/retirada e duas capturas de SDK encerradas.
+As referências permaneceram distintas do projeto executado. Autoridade, recibos de
+fonte e HTTP de SDK são portas controladas de QA; isso não qualifica ingresso
+hospedado/SQL, autenticação pública ou latência do aluno.
+
+A mesma imagem passou 51 missões (18 resolvidas), 12 cenários/252 observações de
+namespace e seis curadorias do SDK candidato. O SDK anterior d4db58ba não foi
+requalificado neste lote. Recibos pequenos conferidos em
+`output/objectives-integration-20261211/qualified-ba19f210cd/qualification-summary.json`.
+Artefato dos quatro recibos: 2677 bytes, digest ZIP GitHub
+`sha256:b0047fac6a130e66911a8071d8048cdf3503294173be70ba83173652b96b0a5d`.
+Artefato da imagem: 512287643 bytes, digest ZIP GitHub
+`sha256:d53765da756d3d53900ba775875571f0f5d6e7553bd1ece4904cf5935e65cc14`;
+não é o ID da imagem nem o SHA do tar. A imagem ficou somente no GitHub.
+
+A rodada48756523412 não foi aceite: o catálogo da fixture tinha kinds/modes mais amplos
+que o perfil, corrigidos restringindo a release do modo funcional a Pro/código. A
+coleta de fase passou a usar a fronteira de bytes do sandbox e retirada explícita em
+finally, preservando UID1000/mode0600. Novos casos ficaram no início do estágio nativo.
+48759836407 foi cancelada para incluir essa correção de coleta. Outros reruns próprios
+superados foram cancelados em favor da matriz/focal finais; não são novos aceites.
+
+**Próximo corte:** os conceitos estruturais e os objetos/SDK exigidos pelos manifestos,
+começando pelas duas aulas da Tartaruga descritas acima. Só depois ativar os leitores
+de aula, autoria, missão e biblioteca, migrar critérios com backup/CAS, conferir todos
+os status e a latência integral, reconciliar a staging atual e fazer o corte único.
+O contexto privado de agora recusa estrutura, e nenhum leitor público foi ativado.
+Sem integração do motor parcial, deploy, catálogo ou alteração de projetos/progresso.
+
+#### Conceitos Turtle — primeiro incremento de identidade do SDK, 11/12
+
+O receptor das duas aulas é construído explicitamente por `turtle.Turtle()`. Antes
+de resolver esse receptor no vínculo léxico, acrescentar ao mesmo contrato do SDK
+original um inventário opcional/versionado de classes e aliases de métodos.
+Capturar dicionários brutos da classe e da MRO no carregamento do módulo; revalidar
+essas identidades depois dos imports. Resolver a primeira entrada da MRO sem chamar
+descritores. Canonicalizar aliases pelo mesmo objeto função, usando o nome apenas
+para escolher a apresentação entre identidades já comprovadas.
+
+Metaclasses próprias, lookup dinâmico de instâncias e hierarquias/dicionários
+alterados não concedem evidência. Propriedades e descritores opacos bloqueiam o
+método herdado correspondente. Não instanciar Turtle nem outro objeto para curar
+o SDK. Contratos anteriores sem esse inventário continuam com métodos desconhecidos.
+O inventário não é comportamento, execução, autorização ou aprovação do aluno.
+Enviar somente classes expostas pelos módulos solicitados ou globals injetados;
+reexports conservam o dono canônico. As classes de dependências sem demanda não
+devem aumentar o transporte/paginação de cada verificação.
+
+Provas deste incremento: aliases reais/herança, homônimos distintos, descritores
+com erro caso executados, metaclass/lookup próprios, mutação de classe/base/MRO,
+donos/aliases inválidos e orçamento compartilhado. Rodar CPython/contratos/tipos no
+GitHub; conferir Turtle no SDK preservado por curadoria remota. Depois ligar fatos
+de construção/aliases do compilador aos conceitos. Guardar a recusa de estrutura
+na composição privada até o aceite completo.
+
+**Evidências do incremento:** fonte canônica `415f91eaa8`, contratos gerados no
+GitHub48778513044 e importados em `5d2a736643`; depois disso, somente a fixture de
+QA mudou em `2f06faff92`. Perfil atual
+`f8b1b49005d9fa16ebc36ca9a127bdaff05de29a7372f448e5eb2061ece1d73d`, conferido
+novamente pelo GitHub48778760907. Não houve geração/build/teste pesado local.
+
+Focal [48779054760](https://github.com/informach/sistema-zero/actions/runs/48779054760)
+APROVADO: sete cenários CPython3.14.2, cinco contratos de classes e 212 contratos
+existentes, dois cenários de ciclo RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+O reexport preserva o dono real; homônimos/metadata não inventam aliases. Os casos
+de metaclasse, lookup dinâmico, propriedade, construtor e descritor com erro não
+executaram esses mecanismos. Mutar método, adicionar propriedade, apagar método,
+alterar a base ou a MRO após o import não concede inventário.
+
+Curadoria [48778678581](https://github.com/informach/sistema-zero/actions/runs/48778678581)
+APROVADA nos seis cenários sobre a imagem preservada48759997304, SDK
+`57d920e596dff6376356b2c6f71dc3d7fc4db37bb9f3f0b4dbfb1c3de5fe10c4`.
+Conferidos os recibos: Turtle contém 11 classes demandadas, com os métodos `dot`,
+`circle`, `forward`, `back` e os aliases reais `fd`/`backward`. O inventário inicial
+sem filtro tinha 295 classes/238477 bytes/311 páginas; o final tem
+11 classes/197010 bytes/257 páginas. O relatório anterior sem classes tinha
+184653 bytes/241 páginas. Isso mede volume, não latência nem experiência pública.
+Métodos C, staticmethod/classmethod e metaclasses próprias continuam opacos para
+esta prova de métodos Python comuns; ausência não significa método inexistente.
+
+Artefato pequeno dessa curadoria:237904 bytes, digest ZIP GitHub
+`sha256:a32d57d3c2b3005e0b7ea593a15987cc464ecd05db1d560dbccd0047d4d19f5d`.
+Recibos em `output/objectives-integration-20261211/sdk-class-original-415f91eaa8/`.
+A imagem de512MB permaneceu no GitHub. O modo preservado qualifica o SDK/curador;
+o adaptador da imagem corrente foi qualificado separadamente na rodada abaixo.
+
+A primeira matriz852d249a8d recusou corretamente o perfil anterior, antes da
+importação dos contratos gerados. A prova inicial de reexport usava UserList,
+cuja ABCMeta está explicitamente fora deste contrato; a fixture passou a usar
+JSONDecoder, de metaclasse comum. A recusa de metaclasse própria permaneceu testada.
+Rodadas próprias superadas foram canceladas em favor das fontes finais.
+
+Matriz final [48779259090](https://github.com/informach/sistema-zero/actions/runs/48779259090)
+APROVADA nos nove jobs na fonte2f06faff92:1243 funcionais/28 grupos, cinco PostgreSQL,
+três de inventário, dez externos de observador/navegador/ciclo e tipos dos cinco
+pacotes+runtime.test. Inventário157 manifestos/1995 objetivos, sem falhas.
+Imagem [48779189625](https://github.com/informach/sistema-zero/actions/runs/48779189625)
+APROVADA na fonte2f06faff92, ID
+`sha256:2ae0924c0095da7defaf7685c15d4739feb534a1561f8ab5412f33cb1118ed35`.
+SDK candidato `064809fb0d1bf1ff753d9c22fc11a710197da3dd984a298c83955c7576c104c1`,
+distinto do SDK57d920e5… preservado na curadoria acima. Conferidos os quatro fluxos
+do grader privado: solução correta aprovada, função substituída reprovada com console
+aprovado, revogação e sintaxe sem resultado. Retirada de fonte/SDK e parada conferidas.
+Também conferidos51 recibos de missão,18 resolvidos,12 cenários/252 observações de
+namespace e seis curadorias do SDK candidato. Os controles `resolved-program-error`
+e `resolved-unresponsive` reprovam e encerram sem prova de seleção; não exigir prova
+desses dois controles negativos. Turtle manteve11 classes/197010 bytes/257 páginas no SDK novo.
+
+Recibos em `output/objectives-integration-20261211/qualified-sdk-classes-2f06faff92/`,
+com resumo em `qualification-summary.json`. A leitura local dos caminhos longos usou
+o prefixo de caminho estendido do Windows; não houve testes/builds locais. Artefato
+da imagem:512283590 bytes, digest ZIP GitHub
+`sha256:20b96c98519489d30c85a331a81c0860bfb5c8e71f08c248709cd2df9a28d774`.
+Quatro recibos privados:2676 bytes, digest ZIP GitHub
+`sha256:ffcab1bb85f57f302e19e8b7c83e15889bcd970f863c7823dd79e3327af49ffc`.
+O ZIP não é o ID da imagem nem o checksum do tar. A imagem continuou só no GitHub.
+
+O próximo corte
+continua sendo fatos de construção e aliases ligados às chamadas e bindings reais,
+incluindo sombra/redefinição/escopo e aliases de método. Só depois preparar os sete
+conceitos Turtle no mesmo grader e qualificar antes de remover a recusa privada
+de estrutura. Não ativar os leitores públicos, migrar critérios ou integrar o motor
+parcial. Projetos, progresso, catálogo e ambientes publicados não foram alterados.
+
+No próximo corte, incluir troca entre `import turtle as ...` e `from turtle import
+Turtle as ...`, além do nome do receptor e dos aliases de método. O shape isolado
+da atribuição não é prova suficiente do construtor; exigir ligação ao import/valor
+real do SDK e às escritas do binding no escopo do compilador. Funções que usam o
+receptor global antes de sua declaração textual precisam conservar a semântica
+léxica, sem confundir sombra local com o objeto de módulo. Nenhum desses fatos
+estáticos substitui a saúde/observação do programa original quando exigida pelo
+critério, nem autoriza executar os modelos para descobrir a resposta.
+
+**Conferência de conciliação, somente leitura:** em11/12 o remoto e origin/staging
+apontavam para `b4998a4700db85897146f7fa19e18898639dcd0a`, após a base já incorporada
+`a395dd944b`. O intervalo toca977 arquivos; nove também foram alterados nesta frente:
+package.json do Core/Studio; CLAUDE.md, composition-root.ts, error-handler.ts,
+learning.routes.ts, tests/helpers.ts, python-project-check-authoring.test.ts e
+section-objectives.test.ts do Members. Isso é interseção de caminhos, não conflitos
+de merge já comprovados. As frentes novas incluem acesso por faixa, aulas de encontros,
+adulto sem Jornada e reconferência de direito no Multiplayer. Preservar essas regras
+ao conciliar e requalificar a combinação antes de publicar. Nenhum merge de saída,
+checkout de staging ou atualização do diretório compartilhado C: nesta conferência.
+
+**Compatibilidade a conferir antes da ativação:** o aceite deste lote cobre o SDK
+candidato064809fb… e o preservado57d920e5…; não estendê-lo aos demais SDKs. O artefato remoto48579891568,
+`studio-runtime-image-1df2edd6cde148334276f1554354e2df9a451fd6`, contém o SDK anterior
+d4db58ba… e estava válido em11/12, com expiração em13/12/2026 15:36:56 UTC. Não foi
+baixado localmente nem recurado neste lote. Para o corte público, levantar as
+distribuições realmente aceitas pelo catálogo/política vigente e qualificá-las
+explicitamente; não inferir compatibilidade nem ampliar a matriz a todo candidato
+arquivado que já esteja fora desse catálogo.
+
+#### Construção e aliases no compilador — desenho do incremento seguinte
+
+Acrescentar `origins.version=1` ao mesmo relatório de bindings v2: cada definição
+de variável recebe um registro por identidade de binding e índice de definição.
+O valor descreve um caminho léxico, o índice da chamada AST que produziu o valor
+ou desconhecimento explícito. `origins.deletes` conserva separadamente exclusões
+de armazenamento e seu escopo, incluindo parâmetro/local/nonlocal. A chamada é
+ligada pelo nó AST, sem comparar grafia. Identidades de função nos testes nativos
+são obtidas pelos escopos reais, incluindo os escopos implícitos de anotação do
+CPython3.14, sem presumir que a primeira função seja s1.
+Importações, parâmetros e funções não recebem origem de construção inventada.
+
+Preservar separadamente todas as definições e escritas: reassignment, escrita por
+laço, deleção, parâmetro e sombra não viram um objeto estável pelo nome. Atribuições
+encadeadas a nomes conservam a chamada comum; desempacotamento e expressões sem uma
+origem direta ficam desconhecidos. O relatório não afirma execução, inicialização,
+identidade de instância viva, classe SDK ou aprovação. SDK anterior sem o campo
+continua desconhecido para esse consumidor, sem outra interpretação nominal.
+
+Validar completude/duplicações, índices, nomes, escopos, ligação de chamadas e acessos,
+orçamentos e ausência de campos de julgamento no Core. Provar o produtor CPython e
+a leitura separada do mesmo relatório no GitHub, com renomeações, imports alternativos,
+globais/nonlocal, sombra, aliases de método, reassignment e fonte que falharia se
+fosse executada. Regerar contratos/perfil remotamente após o schema. O vínculo com
+o inventário do SDK e a avaliação dos sete conceitos continuam sendo o corte seguinte;
+não remover a recusa de estrutura nem ativar os leitores neste incremento.
+
+O consumidor seguinte deve combinar esses fatos com namespace/inventário do SDK
+original da mesma revisão. Não tratar toda chamada como construtor nem usar o nome
+literal da API para preencher uma origem desconhecida. Conferir imports/aliases
+locais, objeto substituído, parâmetro homônimo, exclusão e escrita/remoção de métodos
+ou do construtor por aliases do módulo. Preservar a diferença entre identidade de
+um valor retido por alias e armazenamento posteriormente alterado. Índices e ordem
+AST não são ordem de execução de funções/condicionais; não escolher a última origem
+como se fosse uma instância observada. Resolver informação insuficiente como
+indisponibilidade técnica, sem fabricar aprovação/reprovação do aluno.
+
+#### Qualificação dos vínculos do compilador — 11/12
+
+Implementação inicial `1337f306db`, coerência de categoria/kind `718b7904ca`,
+exclusões léxicas `0f3ba352bc` e diagnóstico nativo preservado em `6e3a36aae2`.
+O relatório mantém bindings v2 e fornece `origins.version=1` com uma origem por
+definição de variável, ligação ao nó de chamada e exclusões separadas. Escritas
+por laço/atribuição aumentada não viram atribuições fictícias. Um parâmetro apagado
+conserva seu binding e não ganha uma origem de construtor. O campo continua sendo
+informação estática, sem afirmar tipo de retorno, execução ou correção.
+
+Native [48789778812](https://github.com/informach/sistema-zero/actions/runs/48789778812)
+APROVADO nos três jobs, fonte `6e3a36aae2`: 22 casos novos CPython3.14.2 e 13 contratos
+Core, com os22 relatórios lidos pelo leitor separado. Passaram também os testes
+anteriores de vínculos, namespace, módulos e reconciliação/Multiplayer. Os escopos
+de função são identificados pelo tipo/nome real, preservando os escopos implícitos
+de anotação do CPython. O diagnóstico de nome público excessivo foi mantido no
+produtor para conservar o contrato existente, incluindo a fronteira de limite.
+
+Focal [48788987087](https://github.com/informach/sistema-zero/actions/runs/48788987087)
+APROVADO na fonte `1a3766100b`:217 contratos, sete casos nativos de classes SDK,
+dois cenários RPC/SQLite e tipos Core/Members/runtime+runtime.test. O delta posterior
+nesses pacotes e módulos gerados é zero; a alteração posterior do produtor Python
+é o diagnóstico, qualificado pela rodada nativa final. Matriz final
+[48789785434](https://github.com/informach/sistema-zero/actions/runs/48789785434)
+APROVADA na fonte `6e3a36aae2`:1256 funcionais/29 grupos, cinco PostgreSQL, três de
+inventário, dez externos de observador/navegador/ciclo e tipos dos cinco pacotes+
+runtime.test. Inventário:157 manifestos/1995 objetivos, sem falhas.
+
+Contratos/perfil gerados no GitHub48788637318, importados em `1a3766100b` e
+reconferidos em48788983812. Perfil
+`0e6d839dad2985ff1be5c7dfcaf0c0394478d812fc939e24f13e428d929a0811`.
+Sem geração/build/teste pesado local. O artefato nativo tem108673 bytes, digest ZIP
+GitHub `sha256:dfb917acd0820cea684c30a7460479b95290f2aca74f701f46ef4b71a8eb72bf`.
+Os22 relatórios novos ocupam46321 bytes; quatro incluem exclusões de bindings. Dados
+conferidos em `output/origins-6e3a36/native/`, resumo em
+`output/origins-6e3a36/qualification-summary.json`.
+
+No corpus, o campo acrescenta3945 bytes ao JSON dos bindings (40987 com o campo,
+37042 retirando apenas esse campo). Os contratos Node de playtest e análise de
+fontes cresceram2135 bytes cada, para344588 e304248 bytes. Isso é contagem de dados
+e arquivos, sem nova medição de latência pública. As cotas de análise e prazos foram
+preservados. A nova imagem48789780816 foi aprovada; detalhes abaixo.
+
+A divisão de QA em `3d35be300d` conserva os12 comandos nativos na mesma ordem,
+com oito etapas visíveis. Gatilhos, permissões, concorrência e timeout permanecem
+iguais. Não altera o código executável da fonte da imagem `6e3a36aae2`; a rodada em
+curso ainda usa a apresentação anterior do workflow.
+
+O primeiro fixture TypeScript precisou declarar o tipo real do contrato; os testes
+nativos também deixaram de presumir IDs fixos de função. A imagem83b57a803e e a
+imagem1a3766100b foram canceladas para qualificar a fonte final após as correções.
+Rodadas intermediárias sem o perfil atualizado não são aceites. O consumidor de
+identidade SDK, os conceitos estruturais, os leitores e a migração continuam
+pendentes. A recusa de estrutura permanece no contexto privado; sem integração
+de saída/deploy, catálogo ou alteração de projetos/progresso neste lote.
+
+Imagem [48789780816](https://github.com/informach/sistema-zero/actions/runs/48789780816)
+APROVADA na fonte `6e3a36aae2`, ID
+`sha256:9803f3b605c3a012ab6093cbee0b7e3a3cad9a9772e1fecade0aed54977440ca`.
+SDK `e79c0df28d51a191d0409e1c405845677dcca5fccc6b5b684d258f926f455a84`.
+Conferidos quatro recibos do grader privado,51 missões (18 resolvidas),12 cenários/
+252 observações e seis curadorias. Respostas corretas/incorretas e controles de
+revogação/sintaxe preservados; sessões retiradas e execuções encerradas. Turtle:
+11 classes/197010 bytes/257 páginas, com os aliases públicos mantidos. A imagem
+ficou somente no GitHub:512356535 bytes, digest ZIP
+`sha256:dbdda9e5388c916526700ca8095f91943423fb122de868a71816c13413b5f9b8`.
+Quatro recibos privados:2663 bytes, digest ZIP
+`sha256:9a8deb64621d927ddb4c0d144565120f8d31ff60f474bc24deda3f8ecab6c68c`.
+
+Prova adicional [48795727178](https://github.com/informach/sistema-zero/actions/runs/48795727178)
+APROVADA na fonte de QA `96097d6042`, reutilizando a imagem/SDK acima por hash exato.
+Passaram tipos runtime.test, seis curadorias, cinco cenários de análise de fontes
+(três recibos e dois controles rejeitados antes da evidência) e oito inspeções.
+O caso novo confirmou chamada de criação, alias de receptor, alias de método e
+exclusão do parâmetro homônimo, sem executar o import/raise de controle. Os11 recibos
+confirmam parada; os oito da inspeção e o adaptador de fontes confirmam disposal.
+Nos dois ensaios diretos de fontes, `sourceRetired=false` indica que o adaptador não
+foi aberto: execução direta com `docker --rm`, sem lease de fonte a retirar.
+Não tratar esse flag como falha de limpeza nem como encerramento de uma lease SQL.
+Artefato dos11 recibos:5059 bytes, digest ZIP
+`sha256:2039d463fca5f6369b76357cf2e801d055573a18d8ebc328d92ac23f1cc7fab6`.
+Dados/resumo em `output/origins-6e3a36/`; nenhum build/teste pesado local.
+
+Antes do corte público, conferir a compatibilidade do relatório novo com os leitores
+em uso e com abas já abertas: leitores anteriores usam schema estrito. A publicação
+do SDK/consumidores precisa respeitar a admissão por versão/política e os gates do
+loader, conservando projeto/salvamento ao atualizar a sessão. A aceitação de SDKs
+anteriores pelo leitor novo não prova que um leitor antigo aceite o relatório novo.
+Esse gate pertence à ativação e ainda não foi qualificado neste lote.
+
+#### Consumidor de candidatos a métodos de objetos — 11/12
+
+Fonte inicial `0490eadc07`, contexto obrigatório em `e94c1d1079`, imports star já
+identificados pelo namespace em `476edab513`; QA/perfil em `eab5bebc66`.
+`prepareStudioPythonObjectMethods` cruza origens AST, armazenamento/escopos, imports
+retidos e o inventário de métodos do SDK original. A saída é um candidato declarado
+com dono/método canônico e sítio AST da construção. Não é identidade de instância,
+inicialização, tipo de retorno observado, execução ou resultado pedagógico.
+
+O namespace conserva como desconhecido o valor de um alias de membro de objeto,
+permitindo analisar o restante do módulo; consultas diretas a atributos de objetos
+continuam recusadas ali. O novo consumidor segue a origem nativa separadamente.
+Variáveis reatribuídas, exclusões, parâmetros, condicionais globais e mutações
+conhecidas não ganham uma classe pelo nome. Escritas desconhecidas e mutações do
+SDK impõem recusa conservadora. Uma alteração no lookup mágico pode ser recusada
+antes pelo namespace: é indisponibilidade técnica, sem reprovação do aluno.
+
+Native [48805711776](https://github.com/informach/sistema-zero/actions/runs/48805711776)
+APROVADO nos três jobs, fonte `eab5bebc66`: 38 projetos/42 arquivos, sendo 18 candidatos
+esperados, 18 inconclusivos e duas recusas técnicas. Compilação CPython 3.14.2 sem
+executar os projetos; leitor separado usa identidades SDK declaradas e não é uma
+prova adicional de execução no SDK. Cobertura de aliases de construtor/receptor/
+método, homônimos, locais, sombra, arquivos próprios, reatribuição, exclusão e
+mutações. Também passaram cópia dos dados, ausência de origins/classes, duplicações,
+contexto divergente e os testes anteriores de vínculos/namespace/reconciliação.
+O controle histórico comprova a falha específica de `follow()` no alias de objeto
+na fonte `743a0b4837`, restaura a candidata e passa nela. O caso star falhou na fonte
+`e94c1d1079` e passou após o uso do namespace já verificado, sem ignorar os demais
+problemas nativos. Artefatos pequenos em `output/methods-eab5/native/`.
+
+Focal [48803642490](https://github.com/informach/sistema-zero/actions/runs/48803642490)
+APROVADO na fonte de QA `0f38508161`: 218 contratos, sete nativos de classes SDK,
+dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test. Esse focal
+antecede apenas os guardas/QA do consumidor novo; a matriz e o native finais
+cobrem a candidata atual. Perfil `ac9ca08931957463332bd1a554a777be40ff94dc6f54b77c94547658a11d7534`
+gerado/conferido no GitHub 48804904334 e importado em `eab5bebc66`; os sete bundles
+gerados permaneceram idênticos. Não houve geração, build ou testes pesados locais.
+
+Matriz [48805800057](https://github.com/informach/sistema-zero/actions/runs/48805800057)
+APROVADA nos nove jobs, mesma fonte `eab5bebc66`: 1257 funcionais/29 grupos, cinco
+PostgreSQL, três de inventário, dez externos de observador/navegador/ciclo e tipos
+Core, Members, Studio, Admin, runtime e runtime.test. Inventário: 157 manifestos,
+1995 objetivos, sem falhas. Resumo em `output/methods-eab5/qualification-summary.json`.
+Esse aceite cobre candidatos estáticos e regressões; não qualifica uma nova imagem,
+o desempenho integral ou a aprovação pedagógica por esse consumidor isolado.
+
+**Próximo corte:** resolver imports locais/deferidos pelo mesmo carregador de
+módulos, com projeção declarativa separada da inicialização e sem alterar o grafo
+que já sustenta os probes atuais. Não derivar identidade pelo texto do import.
+Depois, ligar a identidade de acessos/candidatos aos contratos de conceitos e às provas no programa
+original, mantendo a recusa privada para estrutura até essa composição estar
+completa. Permanecem pendentes os leitores, a migração, a compatibilidade de abas/
+SDKs, o desempenho integral e o corte único em staging/produção. Nenhum leitor
+público foi ativado; sem integração de saída ou deploy deste motor parcial.
+
+#### Imports dentro de funções pelo carregador compartilhado — 11/12
+
+Core `f5e33a82f1`; perfil importado em `8d5fd0b1e6`. A API privada
+`prepareStudioPythonImportCandidates` prepara outra projeção declarativa com os
+imports de escopos de função. Reutiliza a mesma resolução de módulo, import
+relativo, membro de pacote e travessia dotted-as; não há outro importador Python.
+O namespace normal continua sem carregar esses imports e sem receber globais com
+nomes locais. Os 22 cenários novos conferem a independência das duas projeções.
+
+Os registros extras conservam arquivo/índice/binding nativos e indicam `deferred`.
+Na projeção declarativa, um membro importado cujo valor é opaco também pode
+conservar seu armazenamento léxico (`retained`), para seguir a origem nativa de
+um alias de método. Esse campo não contém tipo vivo, instância ou inicialização.
+Reatribuição, exclusão, múltiplas origens e dados insuficientes não são promovidos
+a uma identidade de SDK pela grafia. Os consumidores públicos não foram ligados.
+
+A recusa de alterações no mecanismo de importação foi extraída para uma política
+compartilhada. O consumidor cruza a origem canônica do SDK, inclusive reexports
+e aliases locais de `sys.path`, antes de devolver candidatos. Um módulo próprio
+chamado `sys` não recebe identidade SDK pelo nome. Raízes opacas de valores SDK
+são conservadas apenas para essa recusa, sem inferir atributos, construção ou tipo.
+
+Native [48824236637](https://github.com/informach/sistema-zero/actions/runs/48824236637)
+APROVADO nos três jobs: 60 projetos/77 arquivos CPython 3.14.2 compilados sem
+executar os programas; 31 candidatos esperados, 23 inconclusivos e seis recusas
+técnicas. Inclui aliases, imports relativos/dotted-as, sombra por arquivo próprio,
+prioridade de SDK preloaded, import reatribuído/apagado, parâmetros, funções com
+aliases iguais e lookup de filho de pacote sobrescrito. Passaram também os cinco
+testes do guard, tipos, controle histórico e regressões de namespace/reconciliação.
+Relatórios pequenos em `output/deferred-f5e33/native/`; identidade SDK nos casos
+é um fixture explícito, não uma nova prova de execução no SDK original.
+
+Perfil `d40423d2877c888368e207a87b334be9a48e232904431bab9ecda299ffa9da8f`
+gerado/conferido no GitHub 48824236640 e importado em `8d5fd0b1e6`; os sete bundles
+de runtime gerados ficaram idênticos. Nenhuma geração/build/teste pesado local.
+Focal [48824236697](https://github.com/informach/sistema-zero/actions/runs/48824236697)
+APROVADO na mesma fonte Core: 218 contratos, sete casos nativos de classes SDK,
+dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+Matriz [48824975060](https://github.com/informach/sistema-zero/actions/runs/48824975060)
+APROVADA nos nove jobs, fonte `8d5fd0b1e6`: 1257 funcionais/29 grupos, cinco
+PostgreSQL, três de inventário, dez externos de observador/navegador/ciclo e tipos
+dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos.
+Resumo em `output/deferred-f5e33/qualification-summary.json`.
+
+**Próximo corte:** integrar essa projeção à curadoria/leases privados e aos
+consumidores de identidades de imports/acessos por escopo, conservando a projeção
+atual dos probes e as invalidações por troca de captura. Depois compor conceitos
+no grader canônico e qualificar o programa original antes de retirar a recusa
+privada para estrutura. Não basta trocar o namespace usado pelos probes nem
+atribuir identidade de API por nome. Permanecem leitores/migração, compatibilidade,
+desempenho integral e corte único. Sem integração de saída ou deploy neste lote.
+
+#### Candidatos privados com vínculo à captura original do SDK — 11/12
+
+Fonte `2a80a4b7a4`; perfil importado em `8df41e7d56`. O coordenador privado oferece
+`resolveObjectMethods` para IDs nativos do relatório já conferido. Prepara a
+projeção declarativa e descobre os imports na curadoria existente, mantendo o SDK
+original de cada snapshot, distinto do SDK do compilador. Reatesta fonte, captura
+e autorização antes de emitir uma resposta selada pelo contexto e digest.
+
+A resposta tem `declarationImports: true`, `objectMethods` e lookups vazios. O
+leitor do recibo rejeita sua combinação com probes/papéis/dependências de execução.
+O selo cobre também os candidatos: alteração, remoção da tag ou relabelagem não
+ganha um recibo válido. Recapturar o SDK invalida as respostas anteriores daquele
+input, e retirada/cancelamento conserva o encerramento conjunto. A preparação
+declarativa não substitui o namespace que sustenta os probes. Não gera resultado
+pedagógico, não executa referências e não modifica projeto ou progresso.
+
+O leitor Core de identidades de imports aceita bindings de função apenas quando
+o índice/escopo nativos correspondem a uma aresta deferred da projeção apropriada.
+Não cria identidade a partir de nomes escritos. O escopo é indexado por ID, com
+consulta constante; o namespace normal continua sem nomes locais nos globais.
+Isso qualifica a peça Core, sem ainda ligá-la aos callbacks de acesso/método e à
+composição de conceitos do grader. Esses callbacks são o próximo corte.
+
+Focal [48829663727](https://github.com/informach/sistema-zero/actions/runs/48829663727)
+APROVADO nos cinco jobs: 229 contratos, sete CPython de classes SDK, dois ciclos
+RPC/SQLite e tipos Core/Members/runtime+runtime.test. São três novos contratos Core
+de origem deferred e oito de transporte/proveniência no host. Cobrem pedido
+alterado durante espera, SDK original diferente do compilador, origem inconclusiva,
+ausência de inventário, adulteração/relabelagem, recaptura e revogação de sessão,
+referências ou cancelamento. As curadorias desses testes usam transporte controlado;
+não contabilizá-las como execução adicional no SDK real.
+
+Native [48829663433](https://github.com/informach/sistema-zero/actions/runs/48829663433)
+APROVADO nos três jobs: os 60 projetos/77 arquivos compilados sem execução,
+conferência de identidades deferred em quatro formas de import nativas, cinco
+testes do guard, controle histórico, tipos e regressões/reconciliação. Referências
+protegidas [48829663453](https://github.com/informach/sistema-zero/actions/runs/48829663453)
+APROVADAS nos três jobs: 77 testes de contratos, fence do SDK original, cinco
+PostgreSQL e tipos Members.
+
+Matriz [48830480040](https://github.com/informach/sistema-zero/actions/runs/48830480040)
+APROVADA nos nove jobs, fonte `8df41e7d56`: 1268 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos dos
+cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos.
+Perfil `78316556c3e07a529ae2be62955987fae6fb1eb6a463c2d45108e46625e09c3f`
+gerado/conferido no GitHub 48829663396 e importado; sete bundles gerados idênticos.
+Resumo em `output/host-methods-2a80/qualification-summary.json`. Nenhum processo
+pesado local. Sem nova prova de imagem/SDK real, ativação de leitores ou deploy.
+
+**Próximo corte:** compor identidades canônicas de acessos/métodos por binding e
+escopo com esses candidatos/capturas, incluindo aliases em corpos de função. Depois
+preparar os conceitos no grader canônico, qualificar execução no programa original
+e retirar a recusa privada de estrutura apenas quando completa. Continuam
+pendentes leitores/migração, compatibilidade, latência integral, reconciliação do
+staging e corte público único. Sem integração de saída deste motor parcial.
+
+#### Identidades de acessos e métodos por escopo — 11/12
+
+Fonte executável `da50315746`, perfil importado em `8dd5147e19`, ajuste somente de
+QA em `d51e93cb3a`. `prepareStudioPythonObjectAnalysis` compartilha a mesma análise
+entre chamadas, acessos e bindings; o helper anterior de chamadas apenas delega
+ao mesmo motor. Métodos SDK usam dono/canônico e sítio AST declarado, sem afirmar
+instância viva. Leituras de módulo conservam apenas o último lookup real; um valor
+opaco do SDK perde a identidade do prefixo ao descer para outro atributo.
+
+Os leitores Core de identidades de acesso/import podem consumir a análise privada,
+conferindo revisão e SDK contra o namespace. Um acesso inconclusivo explícito não
+consulta um nome global como alternativa. O comparador de papéis recebe identidades
+locais canônicas por callback explícito e mantém o binding léxico do receptor nos
+tokens. Sem esse callback, conserva apenas a identidade estrutural local anterior,
+sem presumir SDK pelo nome. Falhas técnicas do callback não são ignoradas.
+
+O host oferece `resolveObjectIdentities` para IDs nativos de acesso/binding. A
+resposta é selada sob as mesmas fontes/capturas e a tag declarativa; o leitor exige
+um único payload de candidatos e proíbe misturá-lo com probes/papéis executáveis.
+Retorna candidatos de método e, quando existente, lookup de dicionário separado.
+SDK expandido, adulteração ou IDs inexistentes não liberam evidência válida.
+
+Native [48841402040](https://github.com/informach/sistema-zero/actions/runs/48841402040)
+APROVADO nos três jobs: 68 projetos/85 arquivos compilados sem execução, com
+38 candidatos esperados, 24 inconclusivos e seis recusas técnicas. Além dos casos
+anteriores, os pares local/global renomeiam função/receptor e trocam `forward` por
+`fd`; ambos mapeiam o papel correto. Duas funções com objetos reordenados mantêm
+dependências distintas e selecionam `correta`, sem usar o nome ou a posição para
+escolher. O acesso opaco `math.sqrt.extra` não herda identidade de `math.sqrt`.
+
+O primeiro controle de receptor tinha uma única função e esperava exceção. A regra
+existente permite a única função compatível como alvo de probe mesmo com algoritmo
+diferente: isso não é aprovação. A contraprova passou a usar duas funções e objetos
+em ordem invertida, comprovando a relação de dependências. Somente QA foi alterada
+em `d51e93cb3a`; não foi necessário alterar essa regra do motor para fazer o teste
+passar. Permanecem obrigatórias execução/observações antes de um resultado de aula.
+
+Focal [48839411234](https://github.com/informach/sistema-zero/actions/runs/48839411234)
+APROVADO nos cinco jobs: 234 contratos, sete CPython de classes SDK, dois ciclos
+RPC/SQLite e tipos Core/Members/runtime+runtime.test. Os cinco testes novos cobrem
+contextos de revisão/SDK, recusa de alternativa por nome, candidatos de acesso/
+binding selados, seletores inexistentes, adulteração e espera. Transporte do host
+controlado; inventário SDK dos projetos nativos explícito. Não são nova prova em
+imagem/SDK real. Referências protegidas 48839411270 APROVADAS nos três jobs.
+
+Matriz [48840700999](https://github.com/informach/sistema-zero/actions/runs/48840700999)
+APROVADA nos nove jobs, fonte `8dd5147e19`: 1273 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos dos
+cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos. O ajuste de QA
+posterior não alterou código executável; native final cobre esse ajuste e seus tipos.
+Perfil `139c12d6527fb23b54d62c0a6a08a4e3474ba4414fc8410ce695645a504cc529`
+gerado/conferido remotamente 48839411262 e importado; sete bundles gerados idênticos.
+Resumo em `output/access-d51e/qualification-summary.json`. Nenhum processo pesado
+local, ativação pública, integração de saída ou deploy deste motor parcial.
+
+**Próximo corte:** fornecer essas identidades/capturas aos callbacks da composição
+privada de papéis/objetivos, conservar o namespace dos probes e a invalidação por
+recaptura, e compor conceitos no grader canônico. Depois qualificar programa/SDK
+originais e leitores/migração, medir latência integral, conferir compatibilidade e
+reconciliar staging antes do corte público único. A recusa privada de estrutura
+permanece enquanto essa composição estiver incompleta.
+
+#### Composição privada de papéis por escopo — 11/12
+
+Fonte executável `960af0cc0e`; contraprova histórica e percurso de missão em
+`9b0b40466e`/`01a22e9467` (somente QA). O host prepara o namespace declarativo e
+uma análise de objetos por revisão/captura antes de comparar papéis que tenham
+imports/acessos nativos. Os callbacks de acesso e import recebem essa análise;
+a identidade local conserva a relação com seu binding léxico. Sem origens nativas
+explícitas, o host não infere tipos ou aliases de método pela grafia.
+
+O preparo declarativo compartilha análise entre lotes de até 1024 seletores. O
+cache é privado à sessão autorizada e vinculado ao recibo SDK atual; expansão da
+curadoria e encerramento removem suas entradas. Cada uso continua conferindo as
+fontes, autorização e captura vivas. Os namespaces normais dos probes continuam
+separados; a resposta final de execução não recebe a tag/payload declarativos.
+
+Quatro contratos novos usam duas funções de mesma forma, com nomes diferentes,
+ordem invertida e métodos `forward`/`fd`, `back`/`backward`. Conferem tanto a entrada
+por caminhos usada pelas missões quanto a composição direta, selos finais,
+SDK original, reutilização sem novas admissões SDK, ausência de reescrita/execução,
+limite de três capturas, retirada, falta de origens e invalidação após recaptura de
+uma referência. Fatos de compilação e transporte deste fixture são controlados;
+não representam nova prova em imagem/SDK reais nem medição de latência.
+
+A contraprova executa apenas o caso selecionado contra o host fixo `33e0388193`,
+exige a falha de identificação e restaura/verifica a fonte candidata antes dos
+contratos positivos. Executa exclusivamente no GitHub.
+
+Focal final [48848423702](https://github.com/informach/sistema-zero/actions/runs/48848423702)
+APROVADO nos cinco jobs: 238 contratos (5/27/64/103/21/18), sete CPython de
+curadoria de classes, dois ciclos RPC/SQLite e tipos Core/Members/runtime+
+runtime.test. A contraprova histórica foi confirmada e a candidata restaurada;
+o teste positivo final também passou pela entrada de caminhos das missões.
+
+Matriz [48847813322](https://github.com/informach/sistema-zero/actions/runs/48847813322)
+APROVADA nos nove jobs: 1277 funcionais/29 grupos, cinco PostgreSQL, três
+inventário, dez externos de observador/navegador/ciclo e tipos dos cinco pacotes+
+runtime.test. Inventário: 157 manifestos/1995 objetivos. Matriz executada em
+`960af0cc0e`; o código executável não mudou nos dois commits posteriores de QA.
+O percurso e a contraprova adicionados depois estão cobertos pelo focal final.
+
+Referências finais [48848423904](https://github.com/informach/sistema-zero/actions/runs/48848423904)
+APROVADAS nos três jobs: 84 contratos, cinco PostgreSQL, fence do SDK original e
+tipos Members. Nenhum processo pesado foi executado localmente.
+Perfil de runtime permanece o qualificado `139c12d6527fb23b54d62c0a6a08a4e3474ba4414fc8410ce695645a504cc529`;
+este incremento altera o host, sem geração local de bundles.
+Resumo verificável em `output/scoped-host-960/qualification-summary.json`.
+
+**Próximo corte:** conceitos pedagógicos no grader canônico, incluindo chamadas
+SDK, laços e função com papel resolvido. Identificar um alvo não aprova a lógica:
+execução/observações e saúde do programa original continuam necessárias. Manter a
+recusa privada de estrutura até a composição completa; depois qualificar imagem/
+SDK, leitores/migração, compatibilidade e latência integral, reconciliar staging
+atual e fazer o corte público único. Sem integração de saída ou deploy deste lote.
+
+#### Conceitos Python no grader canônico — implementação e qualificação
+
+Fonte inicial `75b5d2acec`, contratos mistos em `49b907b4ea`, tipagem Core em
+`1b5fb3561b`, perfil remoto/contraprova em `80efe87edc`, tipagem/captura do host
+em `576375454f`, otimização de conceitos puros em `1cc44e6e11`. O mesmo
+`PythonProjectCheckerService` admite conceitos no contexto privado autorizado.
+Prepara a análise uma vez, compõe conceitos e seletores e exige execução saudável
+no SDK original antes de qualquer aprovação. Sem referências privadas, o contrato
+público explícito continua até a migração/corte dos leitores; uma falha privada não
+entra nesse caminho. Ainda não ativar esta composição nos destinos públicos.
+
+O Core planeja os papéis dos critérios em lote e depois avalia presença estática:
+laços/condicionais pelos fatos nativos, variáveis/funções pelo binding mapeado,
+chamadas por declaração própria ou identidade do SDK. Métodos também conservam
+o sítio declarado de construção do receptor; chamar o mesmo método em outro
+objeto não basta. Aliases coerentes de função, import e método mantêm a origem.
+Ausência de prova, sombra, mutação ou ambiguidade não geram alternativa nominal.
+Os fatos e índices são copiados e limitados; símbolos/chamadas são indexados antes
+de comparar critérios, sem consulta ao host para cada chamada.
+
+O namespace devolve um preparo privado com consulta por ID admitido e atestação
+das fontes, autorização e capturas exatas. As respostas declarativas continuam
+distintas das provas de execução. Recapturar SDK de referência invalida o preparo;
+alterar o DTO original dos critérios não altera o preparo já capturado. O grader
+não pede uma segunda extração estrutural ao executor original: usa os fatos da
+compilação privada e mantém a comprovação de compilação/saúde no executor original.
+Laços/condicionais sem papel de arquivo ou nomes não abrem produtores SDK: o mesmo
+planejador usa somente os fatos atestados. Um contrato exige zero admissões SDK
+nesse caso. Isso comprova trabalho evitado, não a latência integral do aluno.
+
+Escopo: as sete regras atuais da Tartaruga e as formas gerais dos cinco tipos de
+conceito. Binding privado ainda exige papel de módulo; receptor exclusivamente
+local sem esse contrato é recusado tecnicamente, sem procurar um global homônimo.
+Não anunciar equivalência geral de algoritmos nem cobertura de objetos dinâmicos.
+Conceito sintático não garante que o trecho executou ou cumpriu o resultado de uma
+atividade; observações de comportamento continuam julgadas pelo mesmo grader.
+
+Doze contratos novos do host: quatro pares de métodos, nomes livres, laço e variável;
+operação errada/laço ausente; execução com erro; revogação; dois cenários mistos de
+conceito/retorno; captura de critérios/recaptura SDK; critério sem referência e
+conceitos puros sem produtores SDK.
+O transporte desses contratos é controlado. Qualificação nativa contém 74 projetos
+CPython sem executar seus programas/construtores e 12 casos novos de conceitos,
+incluindo receptor/dono errado, import/alias, sombra e mutação. Inventário SDK dos
+fixtures é explícito; não equivale a nova prova na imagem/SDK reais.
+
+A primeira rodada encontrou `TS2345`: o descritor de papel alargava `kind` para
+string. `1b5fb3561b` declara o tipo do objeto na origem, sem cast/supressão. O focal
+histórico exige que o grader `77fc57c3b4` recuse o cenário selecionado e restaura a
+candidata antes de executar os contratos positivos.
+Os tipos Members também detectaram a coleção `projects` sem tipo e a leitura de
+um opcional capturado durante await. `576375454f` tipa a coleção na origem e
+captura a referência em constante antes da espera, sem supressões.
+
+Native [48883338898](https://github.com/informach/sistema-zero/actions/runs/48883338898)
+APROVADO nos três jobs: 74 projetos/91 arquivos, 40 candidatos esperados,
+28 inconclusivos e seis recusas técnicas; 12 casos de conceitos, tipos Core/script
+e regressões/reconciliação. A fonte Core não mudou depois desse aceite. JSON:
+423288 bytes, SHA256 `777ef1a09c7dbfb7cfb3cc9d3be88e77264273b10d8bd25e5bcde7b48c88f541`.
+ZIP: 124795 bytes, digest GitHub
+`e9221d06e8ee30176ddc189035ea05ab2fa699bc675c86e0c17b6c6e8b81bd19`.
+
+Focal final [48885214199](https://github.com/informach/sistema-zero/actions/runs/48885214199)
+APROVADO nos cinco jobs: 250 contratos (5/27/64/115/21/18), sete CPython de classes
+SDK, dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test. Ambas as
+contraprovas históricas deste fluxo passaram e restauraram a candidata antes dos
+contratos positivos. Referências [48885214153](https://github.com/informach/sistema-zero/actions/runs/48885214153)
+APROVADAS nos três jobs: 96 contratos, cinco PostgreSQL, fence SDK e tipos Members.
+
+Matriz final [48885244999](https://github.com/informach/sistema-zero/actions/runs/48885244999)
+APROVADA nos nove jobs, fonte `1cc44e6e11`: 1289 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos dos
+cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos. As rodadas
+anteriores rejeitadas por tipos não são usadas como aceite da candidata.
+
+Perfil 48883339391 APROVADO, gerado em 48883049408 e importado:
+`13206f6a04ddcc5117270e1edc268ee2d82d35114e341ac98f7032cc1bf3b1d2`;
+sete bundles de execução idênticos. Nenhuma geração pesada local.
+Dados/resumo em `output/concepts-1b5f/qualification-summary.json`.
+
+Próximo: qualificar esta composição no programa/SDK originais, fechar papéis locais
+necessários e ligar os leitores/critério migrado de todos os destinos/status.
+Compatibilidade de abas/SDK, migração protegida, latência integral, reconciliação
+do staging e corte único permanecem obrigatórios antes da publicação.
+
+#### Prova dos conceitos na imagem e SDK reais — preparação e aceites
+
+QA em `6847d7361d`, tipos antes do build em `6c3c19ed02`. O roteiro
+`packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --concepts`
+compõe, no grader canônico, os sete critérios Turtle atuais mais variável e condição,
+retorno da função e saída de console. O modelo tem um entrypoint que lança
+`MODEL_MUST_NOT_EXECUTE`; só as fontes do aluno podem executar. Helper/entrypoint,
+função e receptor são renomeados, com `fd`/`forward` e `backward`/`back`.
+
+Quatro cenários adicionais na mesma imagem: correto, método errado com retorno
+correto, autorização revogada após a execução e sintaxe inválida antes de capturar
+SDK. O caso de método errado deve reprovar somente esse conceito e a conclusão
+agregada, mantendo os outros resultados corretos. Preservam-se os quatro cenários
+anteriores de execução sem conceitos. As provas exigem encerramento do executor,
+retirada das sessões e recibos vinculados à imagem/distribuição e revisões exatas.
+
+O workflow confere os tipos dos testes antes de construir a imagem. Uma imagem
+nova é necessária para o perfil atual; não se reclassifica a distribuição antiga
+como se tivesse a identidade nova. A imagem e a distribuição completas ficam no
+GitHub. Localmente, conferir somente recibos e metadados pequenos.
+
+48899519439 foi rejeitada no primeiro caso Turtle: o fixture importava a biblioteca
+sem declarar `python-turtle` no release/projeto. O intérprete instala o módulo via
+essa extensão; a curadoria recusou o cabeçalho antes de executar o aluno. Os quatro
+casos anteriores sem conceitos passaram na mesma imagem. `5d0e3ab631` habilita a
+extensão no release e nos snapshots do teste, como nas aulas e na prova de SDK
+existente; não altera critério nem aceita uma biblioteca indisponível.
+
+`be2c92d93f` conserva o cabeçalho nativo recusado em diagnóstico privado, sem
+reclassificar ou ignorar a falha. A porta Docker de QA copia esse diagnóstico antes
+da retirada e registra os imports/revisão/pin solicitados. Perfil remoto gerado
+48901135766 e importado em `261d78cf67`:
+`b2fd359d9eb202aa251ba25a8766afa4d727ff292e8210f78d70f59010ab90d0`.
+Sete bundles gerados idênticos; apenas o driver de diagnóstico/perfil mudaram.
+
+48901379386 confirmou a correção do ambiente: quatro capturas SDK, compilação e
+execução de dois probes concluídas, sem a recusa anterior de cabeçalho. Ainda foi
+REJEITADA: o cenário positivo retornou `passed:false`. Os arquivos de processo
+guardavam apenas status/contagem; não permitiam distinguir o conceito ou a
+observação que reprovou. `3556cbb1be` persiste `execution-report.json` e
+`grade-result.json` antes das asserções, sem alterar critérios nem a produção.
+
+48902960255 foi REJEITADA no marcador de console, e os relatórios detalhados
+identificaram a diferença: os nove conceitos passaram e os retornos foram 2/-1,
+na instância confirmada de `calculo.py`. Só `output` falhou: console vazio na
+janela de 250 ms. O marcador estava após a importação que executa animação Turtle;
+o programa permanecia saudável/em execução e ainda não o havia emitido. A sonda
+de função observou 1515 ms; a sonda de console terminou em 279 ms.
+
+`af2ab508cf` posiciona o marcador de início antes dessa importação e exige uma
+ocorrência por execução isolada. Não aumenta a janela, não relaxa a comparação e
+não altera a produção. A intenção desse marcador é comprovar entrada no programa,
+não término da animação. Os conceitos e retornos continuam idênticos.
+
+Imagem 48904564353 REJEITADA no cenário `--concepts --wrong`, antes da execução:
+`python-concepts.ts:238` recusou chamada desconhecida ao tentar provar ausência.
+O cenário correto anterior passou nos 11 critérios, incluindo console e ocorrência
+única do marcador por execução. Quatro cenários antigos também passaram. O fixture
+contém `range(1)`; a projeção de membros de módulo não aplica fallback léxico para
+builtins. Hipótese em reprodução menor `147f39e40f`, rodada nativa 48906475003:
+builtin capturado e função própria conhecida devem permitir resultado falso para
+o método ausente; sombra opaca e builtin não capturado continuam inconclusivos.
+Não retirar a recusa geral de chamadas desconhecidas nem ignorar nomes específicos.
+
+48906475003 foi rejeitada na preparação da reprodução: a tabela inicial de
+builtins era validada antes de incluir seu provedor no contrato SDK do teste.
+`dcd7e84076` corrige somente essa ordem. 48906912476 então reproduziu a falha
+exata em `concept-builtin-wrong-operation`, na mesma linha do planejador de
+conceitos; tipos e reconciliação passaram antes dessa recusa. Não é aceite.
+
+Correção `8b9f8cb714`: `lookupGlobal` compartilha o loader/fallback já usado pelos
+inicializadores, consultando globais do projeto e depois a tabela capturada do SDK.
+O resolvedor de objetos usa essa entrada apenas para referência léxica sem binding;
+`lookup`/membros continuam exatos. Não há lista nominal de builtins nem execução
+para descobrir identidades. Sombras locais/globais continuam nas origens nativas;
+chamadas desconhecidas e o guard de importação não foram removidos. Provas novas:
+sete projetos nativos (builtin, alias capturado/local, função própria, sombra opaca,
+nome não capturado e alias de `eval` recusado) e dois testes de namespace sobre
+precedência, contexto, cópias e ausência de fallback em membros SDK. Total previsto:
+81 projetos nativos/98 arquivos e 18 conceitos. Nativa 48907374401 APROVADA nos
+três jobs, incluindo tipos, guard, regressões e reconciliação. JSON: 457202 bytes,
+SHA256 `34e2fcb15531f013e51608818cc1531029ac10642ea40ffccc0bfeb8396cc5b4`.
+Artefato 16586194148, 125651 bytes, digest
+`39239859f2d82e0ad08a5bd43deffba4a19ff05a931d0a6b24d1efe2418ad479`.
+Focal 48907374455 APROVADO nos cinco jobs: 252 contratos (5/27/66/115/21/18),
+sete CPython SDK, dois RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+
+Perfil gerado em 48907374459 e importado em `8145782ad2`; conferência 48907657467
+APROVADA. Novo fingerprint:
+`cf3aa1f27195d5d4e0cd46b0f98ffe7dae7ce2b5e9336ebc1594c8b10a181ebe`;
+SHA256 do arquivo `7306c8c987548dc6b1b0f80295e6e5aa15ffa04797f68682fc21b5f3e3d2eb48`.
+Sete bundles idênticos. Matriz completa 48907681277 APROVADA nos nove jobs na fonte
+`8145782ad2419c591fa103cdb947a0692cabf60f`: 1291 funcionais/29 grupos, cinco
+PostgreSQL, três inventário e dez externos de observador/navegador/ciclo; tipos
+Core/Studio/Members/Admin/runtime e runtime.test aprovados. Inventário permanece
+157 manifestos/1995 objetivos. Imagem 48907720295 APROVADA; recibos conferidos abaixo.
+Automática 48907374449
+foi rejeitada no perfil anterior à importação; não é aceite. Automática duplicada
+48907657536 foi cancelada para liberar a matriz completa, que cobre seus gates.
+
+Baseline anterior à correção de builtins: matriz 48901573697 APROVADA nos nove jobs
+em `261d78cf67`, com 1289 funcionais/29 grupos,
+cinco PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e
+tipos dos cinco pacotes+runtime.test. Focal 48901135939 APROVADO nos cinco jobs:
+250 contratos, sete CPython SDK, dois ciclos RPC/SQLite e tipos. O delta imediatamente
+seguinte alterava somente o harness/artefatos. Essa evidência antecede `8b9f8cb714`;
+a correção Core posterior tem matriz/imagem próprias acima e abaixo.
+Contratos 48899429847 passaram (1289 funcionais/29 grupos, cinco PostgreSQL e
+inventário); são anteriores ao diagnóstico adicional, não substituem o aceite
+final. A primeira solicitação 48899428592 foi substituída pelo gate de tipos.
+As portas de autoridade/HTTP/recibo de QA continuam controladas; a execução usa
+CPython, SDK, curadoria, namespace, grader e executor reais. Não é prova de login,
+SQL de produção ou latência percebida pelo aluno.
+
+#### Aceite da composição privada na imagem real — fonte `8145782ad2`
+
+[48907720295](https://github.com/informach/sistema-zero/actions/runs/48907720295)
+APROVADA. Conferidos oito recibos privados na imagem
+`sha256:b97504e2a8f29705034461e6736cdb3842b7ce701db17360ae3ca4d2d81992be`,
+distribuição Python/SDK
+`e79c0df28d51a191d0409e1c405845677dcca5fccc6b5b684d258f926f455a84`.
+Perfil `cf3aa1f27195d5d4e0cd46b0f98ffe7dae7ce2b5e9336ebc1594c8b10a181ebe`.
+O programa e o SDK do aluno permaneceram originais; o modelo não executou.
+
+- Correto com conceitos: 11/11, incluindo funções/arquivos/receptor renomeados,
+  aliases Turtle, retornos 2/-1 e saída do programa.
+- Operação errada: somente `concept-0` falso; outros oito conceitos, função e
+  console verdadeiros. Nenhuma recusa técnica substituiu o resultado pedagógico.
+- Revogação depois de executar: nenhum veredito. Sintaxe inválida: nenhum veredito
+  nem captura SDK. As quatro provas anteriores sem conceitos também passaram.
+- Uma retirada de fontes por cenário; SDKs retirados, execuções encerradas e
+  sandboxes destruídos antes dos recibos. Cenários de sintaxe não executam.
+- Regressões reais: 51 missões (18 com seleção), 12 cenários/252 observações nos
+  renderizadores pgzero/pygame/turtle, seis curadorias (Turtle, pgzero, raylib 2D/3D,
+  stdlib e topologia), saúde/encerramento Python, cenas regionais e Three.
+
+Artefato dos oito recibos: 16587328024, 5524 bytes, digest
+`22ab8b3b1b97efd23d6a6c5f62ee65c3fec33b77dfa3dac7820b061deb366337`.
+Imagem/distribuição completas permanecem no GitHub: artefato 16587363088,
+512325265 bytes, digest
+`9c926b36d476262af8c7349733a830e209b743d9efd3dbea807ec912862afcf0`.
+Não foram baixadas nem executadas localmente. Recibos pequenos e índice SHA256:
+`output/concepts-builtin-8b9/image/receipt-file-index.json`; resumo de qualificação:
+`output/concepts-builtin-8b9/qualification-summary.json`.
+
+**Próximo corte:** fechar os papéis locais necessários e os consumidores concretos
+com referências privadas de cada destino/status; depois migração protegida,
+compatibilidade de SDK/abas e medição da latência integral. A matriz 1291 e a imagem
+qualificam esta composição privada, não o produto já integrado. Sem ativação de
+leitores públicos, integração de saída ou deploy do motor parcial. Reconciliar as
+outras frentes antes da promoção; manter um único caminho público após o corte.

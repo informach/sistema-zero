@@ -113,7 +113,7 @@ test('os meses viram cartões: o mês no ar é o escuro e o escolhido pela equip
 test('falha ao carregar mostra o aviso de erro com tentar de novo, nunca a lista vazia', async () => {
   fail = true
   const f = await mount()
-  expect(f.container.textContent).toContain('Não conseguimos carregar o desafio do mês')
+  expect(f.container.textContent).toContain('Não conseguimos carregar o tema do mês')
   const retry = [...f.container.querySelectorAll('button')].find(
     (b) => b.textContent?.trim() === 'Tentar de novo',
   )

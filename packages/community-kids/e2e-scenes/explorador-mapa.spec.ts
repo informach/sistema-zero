@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+test('O mapa do clube aceita as duas ordens, permite corrigir a pista e muda o destino', async ({
+  page,
+}) => {
+  test.setTimeout(55000)
+  page.setDefaultTimeout(10000)
+  await page.goto('/faca-voce?manifesto=explorador/computacao/1')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  const play = button('Testar')
+  await expect(play).toBeDisabled()
+  await button('Ponte').tap()
+  await button('Desfazer').tap()
+  await expect(button('Ponte')).toBeEnabled()
+  await button('Flor').tap()
+  await button('Barraca').tap()
+  await play.tap()
+  await expect(page.getByText(/A flor enfeita/).first()).toBeVisible()
+  await expect(page.locator('.ix-praca [stroke-dasharray]')).toHaveCount(0)
+  await button('Ponte').tap()
+  await play.tap()
+  await expect(page.getByText(/Ponte e barraca/).first()).toBeVisible()
+  await expect(page.locator('.ix-praca [stroke-dasharray]')).toHaveCount(1)
+  await button('Agora outro caso').tap()
+  await expect(page.getByText(/Agora o destino é a flor/).first()).toBeVisible()
+  await button('Ponte').tap()
+  await button('Flor').tap()
+  await play.tap()
+  await expect(page.getByText(/A ponte ficou/).first()).toBeVisible()
+  await button('Mais um caso').tap()
+  await button('Todos têm roda').tap()
+  await button('Avião').tap()
+  await expect(page.getByText('Aula concluída', { exact: true }).first()).toBeVisible()
+})

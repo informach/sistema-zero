@@ -3,7 +3,9 @@ import type { StudioRuntimeCatalog } from '@sistemazero/core/studio/runtime-cata
 import { isPythonProject, type EditableStudioProject as Project } from '../core/editableProject'
 import { buildClassicFileMap, buildProFileMap, type ExportFileMap } from './fileMap'
 import { identityMinifiers } from './minify'
+import { multiplayerExportFor } from './multiplayerExportFiles'
 import { proSourceInstructions } from './proSourceInstructions'
+import type { PythonMultiplayerExportPort } from './pythonMultiplayerLocal'
 import { sanitizeBaseFilename } from './sanitize'
 import { captureSourceExportCatalog } from './sourceRuntimeCatalog'
 import { zipFiles } from './zip'
@@ -24,6 +26,15 @@ export interface SourceExportOptions {
   signal?: AbortSignal
   /** Host-owned metadata only; absence must not prevent rescuing the source snapshot. */
   runtimeCatalog?: StudioRuntimeCatalog | null
+  /**
+   * MP-49: só o editor compila as regras e entrega o kernel para o pacote de rede de casa de um
+   * projeto Python com Multiplayer. Chamada apenas nesses projetos.
+   */
+  pythonMultiplayer?: () => Promise<PythonMultiplayerExportPort>
+  /** A origem do app do Estúdio: com o Multiplayer, grava o player oficial na cópia (MP-50). */
+  platformOrigin?: string
+  /** O id do post no Mural que o host informou. */
+  publicationPlayId?: string
 }
 
 /**
@@ -84,18 +95,32 @@ export async function buildSourceFiles(
     const captured = copyStudioProjectJson(project)
     const runtimeCatalog = captureSourceExportCatalog(options.runtimeCatalog)
     const { buildPythonSourceFiles } = await import('./pythonSource')
-    return buildPythonSourceFiles(captured, runtimeCatalog, { signal: options.signal })
+    return buildPythonSourceFiles(captured, runtimeCatalog, {
+      signal: options.signal,
+      multiplayer: options.pythonMultiplayer,
+    })
   }
   const isPro = project.kind === 'pro' && !!project.tree
   const warnings: string[] = []
   const files: ExportFileMap = {}
 
+  const multiplayer = await multiplayerExportFor(project, {
+    platformOrigin: options.platformOrigin,
+    playId: options.publicationPlayId,
+  })
   if (isPro) {
-    const built = await buildProFileMap(project, { purpose: 'source' })
+    const built = await buildProFileMap(project, {
+      purpose: 'source',
+      ...(multiplayer ? { multiplayer } : {}),
+    })
     warnings.push(...built.warnings)
     Object.assign(files, built.files)
   } else {
-    const built = await buildClassicFileMap(project, identityMinifiers)
+    const built = await buildClassicFileMap(
+      project,
+      identityMinifiers,
+      multiplayer ? { multiplayer } : {},
+    )
     warnings.push(...built.warnings)
     // Todas as saídas do builder clássico vêm sob `public/`; tiramos o prefixo
     // para que o ZIP abra direto numa pasta de projeto (sem um nível `public/`).

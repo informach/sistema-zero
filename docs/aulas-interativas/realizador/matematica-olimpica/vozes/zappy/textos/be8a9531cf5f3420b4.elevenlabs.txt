@@ -1,0 +1,1 @@
+[engaging, conversational voice] Dedé sai do ponto (0, 3), encosta num rio que é o eixo horizontal e vai até (8, 3). Qual é o comprimento do menor caminho?

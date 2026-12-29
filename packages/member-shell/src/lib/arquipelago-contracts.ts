@@ -15,8 +15,13 @@ export {
   type Minijogo,
   MinijogosSchema,
   PERMISSOES_PADRAO,
+  type PedidoDePermissoes,
+  type PermissoesDaCrianca,
   type PermissoesDaFamilia,
+  type PermissoesDaFamiliaPorCrianca,
+  PermissoesDaFamiliaPorCriancaSchema,
   PermissoesDaFamiliaSchema,
+  permissoesDaCrianca,
   type SemanaDaFamiliaParaOsPais,
   SemanaDaFamiliaParaOsPaisSchema,
 } from '@sistemazero/arquipelago-contracts'

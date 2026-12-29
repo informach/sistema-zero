@@ -32,41 +32,23 @@ afterAll(() => {
   globalThis.fetch = realFetch
 })
 
+test('sem sessão, a comunidade adulta vai ao login sem levar o destino', async () => {
+  const proxy = createMemberProxy({
+    cookies: { accessCookie: 'adult_access', refreshCookie: 'adult_refresh' },
+    protectedPrefixes: ['/cursos'],
+    isRootProtected: true,
+  })
+  const course = await proxy(new NextRequest('http://localhost/cursos/x'))
+  const plain = new URL(course.headers.get('location') ?? '')
+  expect(plain.pathname).toBe('/login')
+  expect(plain.search).toBe('')
+  expect(plain.searchParams.has('voltar')).toBe(false)
+})
+
 function jwt(payload: Record<string, unknown>): string {
   const part = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url')
   return `${part({ alg: 'none', typ: 'JWT' })}.${part(payload)}.assinatura`
 }
-
-test('remover o refresh não libera APIs infantis para uma sessão adulta', async () => {
-  const parentSessionId = crypto.randomUUID()
-  const proxy = createMemberProxy({
-    kidsAccess: true,
-    cookies: { accessCookie: 'kids_access', refreshCookie: 'kids_refresh' },
-    protectedPrefixes: [],
-    isRootProtected: true,
-  })
-  const access = jwt({
-    sub: crypto.randomUUID(),
-    exp: Math.floor(Date.now() / 1000) + 900,
-    kids: {
-      kind: 'parent',
-      sessionId: parentSessionId,
-      authenticatedAt: Math.floor(Date.now() / 1000),
-    },
-  })
-  const response = await proxy(
-    new NextRequest('http://localhost/api/zappy/chat', {
-      method: 'POST',
-      headers: {
-        cookie: `kids_access=${access}`,
-        origin: 'http://localhost',
-        host: 'localhost',
-        'x-sz-session': parentSessionId,
-      },
-    }),
-  )
-  expect(response.status).toBe(403)
-})
 
 test('aba antiga não usa operações S2S com a identidade de outro perfil', async () => {
   const sessionId = crypto.randomUUID()

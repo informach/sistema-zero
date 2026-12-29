@@ -1,0 +1,1215 @@
+[
+  {
+    "id": "probabilidade-1",
+    "version": 2,
+    "title": "Medir uma chance",
+    "skillId": "probabilidade",
+    "objective": "Conte resultados favoráveis dentro de resultados igualmente prováveis.",
+    "introduction": "Quando todos os resultados têm a mesma chance, a probabilidade é favoráveis dividido pelo total. Possível, provável e certo são ideias diferentes.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "probabilidade-1-1",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:razao",
+        "prompt": "Um saco tem 3 fichas verdes e 2 amarelas, iguais ao toque. Qual é a chance de sortear uma verde?",
+        "explanation": "São 3 fichas favoráveis entre 5 no total: 3/5.",
+        "hints": [
+          "Lembre a ideia: Quando todos os resultados têm a mesma chance, a probabilidade é favoráveis dividido pelo total. Possível, provável e certo são ideias diferentes.",
+          "Aplicando a esta questão: O denominador inclui fichas de todas as cores.",
+          "Resolução guiada: São 3 fichas favoráveis entre 5 no total: 3/5."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3/5", "3/2", "2/5"],
+        "answer": "3/5",
+        "misconceptions": {
+          "3/2": "O denominador precisa contar todas as fichas, não apenas as amarelas. São 3 fichas favoráveis entre 5 no total: 3/5.",
+          "2/5": "2/5 é a chance de amarela, não de verde. São 3 fichas favoráveis entre 5 no total: 3/5."
+        }
+      },
+      {
+        "id": "probabilidade-1-2",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:evento",
+        "prompt": "Um dado comum e equilibrado tem faces de 1 a 6. Qual é a chance de sair um número par?",
+        "explanation": "As faces pares são 2, 4 e 6: três entre seis, ou 1/2.",
+        "hints": [
+          "Lembre a ideia: Quando todos os resultados têm a mesma chance, a probabilidade é favoráveis dividido pelo total. Possível, provável e certo são ideias diferentes.",
+          "Aplicando a esta questão: Liste as faces pares.",
+          "Resolução guiada: As faces pares são 2, 4 e 6: três entre seis, ou 1/2."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/3", "2/3", "1/2"],
+        "answer": "1/2",
+        "misconceptions": {
+          "1/3": "Há três faces pares entre seis; não apenas duas faces favoráveis. As faces pares são 2, 4 e 6: três entre seis, ou 1/2.",
+          "2/3": "2/3 exigiria quatro faces favoráveis, e existem três. As faces pares são 2, 4 e 6: três entre seis, ou 1/2."
+        }
+      },
+      {
+        "id": "probabilidade-1-3",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:extremos",
+        "prompt": "Um dado comum e equilibrado tem faces numeradas de 1 a 6. Qual é a chance de sair um número maior que 6?",
+        "explanation": "Não existe face maior que 6. O evento é impossível e sua probabilidade é zero.",
+        "hints": [
+          "Lembre a ideia: Quando todos os resultados têm a mesma chance, a probabilidade é favoráveis dividido pelo total. Possível, provável e certo são ideias diferentes.",
+          "Aplicando a esta questão: Verifique quais faces existem.",
+          "Resolução guiada: Não existe face maior que 6. O evento é impossível e sua probabilidade é zero."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1", "1/6", "0"],
+        "answer": "0",
+        "misconceptions": {
+          "1": "1 significa certeza, mas o evento descrito é impossível. Não existe face maior que 6. O evento é impossível e sua probabilidade é zero.",
+          "1/6": "1/6 seria a chance de uma face existente; não há face maior que seis. Não existe face maior que 6. O evento é impossível e sua probabilidade é zero."
+        }
+      },
+      {
+        "id": "probabilidade-1-4",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:extremos",
+        "prompt": "Uma caixa só contém bolas azuis. Qual é a chance de uma bola sorteada ser azul?",
+        "explanation": "Todos os resultados possíveis são azuis. O evento é certo e sua probabilidade é 1, ou 100%.",
+        "hints": [
+          "Lembre a ideia: Quando todos os resultados têm a mesma chance, a probabilidade é favoráveis dividido pelo total. Possível, provável e certo são ideias diferentes.",
+          "Aplicando a esta questão: Existe alguma cor alternativa?",
+          "Resolução guiada: Todos os resultados possíveis são azuis. O evento é certo e sua probabilidade é 1, ou 100%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["0", "1/2", "1"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "Zero indicaria impossibilidade, e todas as bolas são azuis. Todos os resultados possíveis são azuis. O evento é certo e sua probabilidade é 1, ou 100%.",
+          "1/2": "Metade exigiria bolas de outra cor, ausentes nesta caixa. Todos os resultados possíveis são azuis. O evento é certo e sua probabilidade é 1, ou 100%."
+        }
+      },
+      {
+        "id": "probabilidade-1-5",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:complemento",
+        "prompt": "Uma roleta tem 8 setores de mesma área; 2 dão um prêmio. Qual é a chance de não ganhar?",
+        "explanation": "Seis dos oito setores não dão prêmio: 6/8 = 3/4.",
+        "hints": [
+          "Lembre a ideia: Quando todos os resultados têm a mesma chance, a probabilidade é favoráveis dividido pelo total. Possível, provável e certo são ideias diferentes.",
+          "Aplicando a esta questão: Conte os setores sem prêmio.",
+          "Resolução guiada: Seis dos oito setores não dão prêmio: 6/8 = 3/4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/4", "1/2", "3/4"],
+        "answer": "3/4",
+        "misconceptions": {
+          "1/4": "1/4 é a chance de ganhar; a pergunta pede o evento contrário. Seis dos oito setores não dão prêmio: 6/8 = 3/4.",
+          "1/2": "Metade dos setores seriam quatro; seis não dão prêmio. Seis dos oito setores não dão prêmio: 6/8 = 3/4."
+        }
+      },
+      {
+        "id": "probabilidade-1-6",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:comparacao",
+        "prompt": "Qual saco oferece maior chance de ficha vermelha: A com 2 vermelhas em 4, ou B com 3 vermelhas em 8?",
+        "explanation": "Em A a chance é 2/4 = 4/8. Em B é 3/8. A tem a maior proporção.",
+        "hints": [
+          "Lembre a ideia: Quando todos os resultados têm a mesma chance, a probabilidade é favoráveis dividido pelo total. Possível, provável e certo são ideias diferentes.",
+          "Aplicando a esta questão: Mais fichas vermelhas não implica maior proporção.",
+          "Resolução guiada: Em A a chance é 2/4 = 4/8. Em B é 3/8. A tem a maior proporção."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["A", "B", "Chances iguais"],
+        "answer": "A",
+        "misconceptions": {
+          "B": "B tem mais fichas vermelhas, mas uma proporção menor delas. Em A a chance é 2/4 = 4/8. Em B é 3/8. A tem a maior proporção.",
+          "Chances iguais": "As frações diferem quando escritas com denominador oito. Em A a chance é 2/4 = 4/8. Em B é 3/8. A tem a maior proporção."
+        }
+      }
+    ]
+  },
+  {
+    "id": "probabilidade-2",
+    "version": 1,
+    "title": "Duas escolhas, novos casos",
+    "skillId": "probabilidade",
+    "objective": "Construa o espaço de resultados respeitando reposição e ordem.",
+    "introduction": "Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["probabilidade-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "probabilidade-2-1",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:produto",
+        "prompt": "Uma moeda equilibrada é lançada duas vezes. Quantas sequências de resultados são possíveis?",
+        "explanation": "As sequências são cara-cara, cara-coroa, coroa-cara e coroa-coroa: quatro.",
+        "hints": [
+          "Lembre a ideia: Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
+          "Aplicando a esta questão: A ordem distingue cara-coroa de coroa-cara.",
+          "Resolução guiada: As sequências são cara-cara, cara-coroa, coroa-cara e coroa-coroa: quatro."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2", "4", "3"],
+        "answer": "4",
+        "misconceptions": {
+          "2": "2 são os resultados de um lançamento; dois lançamentos formam sequências. As sequências são cara-cara, cara-coroa, coroa-cara e coroa-coroa: quatro.",
+          "3": "3 reúne cara-coroa e coroa-cara como se a ordem não importasse. As sequências são cara-cara, cara-coroa, coroa-cara e coroa-coroa: quatro."
+        }
+      },
+      {
+        "id": "probabilidade-2-2",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:evento",
+        "prompt": "Em dois lançamentos de moeda equilibrada, qual é a chance de duas caras?",
+        "explanation": "Das quatro sequências igualmente prováveis, só cara-cara tem duas caras.",
+        "hints": [
+          "Lembre a ideia: Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
+          "Aplicando a esta questão: Conte quantas sequências atendem às duas exigências.",
+          "Resolução guiada: Das quatro sequências igualmente prováveis, só cara-cara tem duas caras."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3/4", "1/2", "1/4"],
+        "answer": "1/4",
+        "misconceptions": {
+          "1/2": "1/2 é a chance de uma cara em um lançamento, não duas em dois. Das quatro sequências igualmente prováveis, só cara-cara tem duas caras.",
+          "3/4": "3/4 é a chance de pelo menos uma cara, não de duas. Das quatro sequências igualmente prováveis, só cara-cara tem duas caras."
+        }
+      },
+      {
+        "id": "probabilidade-2-3",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:complemento",
+        "prompt": "Em dois lançamentos de moeda equilibrada, qual é a chance de pelo menos uma cara?",
+        "explanation": "Só coroa-coroa não tem cara. As outras três sequências, entre quatro, atendem à condição.",
+        "hints": [
+          "Lembre a ideia: Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
+          "Aplicando a esta questão: Pode ser mais fácil contar o único caso sem cara.",
+          "Resolução guiada: Só coroa-coroa não tem cara. As outras três sequências, entre quatro, atendem à condição."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/2", "3/4", "1/4"],
+        "answer": "3/4",
+        "misconceptions": {
+          "1/4": "1/4 é a chance de nenhuma cara ou de duas caras, eventos diferentes do pedido. Só coroa-coroa não tem cara. As outras três sequências, entre quatro, atendem à condição.",
+          "1/2": "1/2 conta as sequências com exatamente uma cara e esquece duas caras. Só coroa-coroa não tem cara. As outras três sequências, entre quatro, atendem à condição."
+        }
+      },
+      {
+        "id": "probabilidade-2-4",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:sem-reposicao",
+        "prompt": "Um saco tem 2 fichas azuis e 1 vermelha. Uma azul foi retirada e não voltou. Qual é a chance de a próxima ser vermelha?",
+        "explanation": "Restam uma azul e uma vermelha: uma favorável entre duas.",
+        "hints": [
+          "Lembre a ideia: Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
+          "Aplicando a esta questão: Atualize o saco após a retirada conhecida.",
+          "Resolução guiada: Restam uma azul e uma vermelha: uma favorável entre duas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/2", "2/3", "1/3"],
+        "answer": "1/2",
+        "misconceptions": {
+          "1/3": "1/3 mantém o total antigo, ignorando que uma ficha não voltou. Restam uma azul e uma vermelha: uma favorável entre duas.",
+          "2/3": "2/3 usa a quantidade antiga de azuis e responde sobre outra cor. Restam uma azul e uma vermelha: uma favorável entre duas."
+        }
+      },
+      {
+        "id": "probabilidade-2-5",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:com-reposicao",
+        "prompt": "No saco com 2 azuis e 1 vermelha, uma azul foi sorteada e devolvida. Qual é a chance de a próxima ser vermelha?",
+        "explanation": "A devolução restaura as três fichas. Continua havendo uma vermelha entre três.",
+        "hints": [
+          "Lembre a ideia: Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
+          "Aplicando a esta questão: A ficha devolvida volta a contar no total.",
+          "Resolução guiada: A devolução restaura as três fichas. Continua havendo uma vermelha entre três."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/2", "1/3", "2/3"],
+        "answer": "1/3",
+        "misconceptions": {
+          "1/2": "1/2 seria o caso sem reposição da ficha azul. A devolução restaura as três fichas. Continua havendo uma vermelha entre três.",
+          "2/3": "2/3 é a chance de azul, não de vermelha. A devolução restaura as três fichas. Continua havendo uma vermelha entre três."
+        }
+      },
+      {
+        "id": "probabilidade-2-6",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:independencia",
+        "prompt": "Um dado equilibrado saiu 6 nas últimas duas jogadas. Qual é a chance de sair 6 na próxima jogada independente?",
+        "explanation": "Jogadas independentes não guardam memória. Cada face continua com chance 1/6.",
+        "hints": [
+          "Lembre a ideia: Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
+          "Aplicando a esta questão: O dado não compensa resultados anteriores.",
+          "Resolução guiada: Jogadas independentes não guardam memória. Cada face continua com chance 1/6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/3", "0", "1/6"],
+        "answer": "1/6",
+        "misconceptions": {
+          "0": "O seis continua possível; o dado não evita repetições para compensar. Jogadas independentes não guardam memória. Cada face continua com chance 1/6.",
+          "1/3": "Resultados anteriores não aumentam a chance de uma face em jogadas independentes. Jogadas independentes não guardam memória. Cada face continua com chance 1/6."
+        }
+      }
+    ]
+  },
+  {
+    "id": "probabilidade-3",
+    "version": 1,
+    "title": "Casos favoráveis e possíveis",
+    "skillId": "probabilidade",
+    "objective": "Calcular e comparar chances em resultados equiprováveis.",
+    "introduction": "Quando os casos são igualmente prováveis, compare favoráveis com o total de resultados possíveis.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["probabilidade-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "probabilidade-3-1",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:casos-equiprovaveis",
+        "prompt": "Uma sacola tem 3 fichas azuis e 5 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul?",
+        "explanation": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: casos equiprovaveis.",
+          "Confira cada etapa: Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3/5", "5/8", "3/8"],
+        "answer": "3/8",
+        "misconceptions": {
+          "3/5": "Essa alternativa usa apenas parte dos dados. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+          "5/8": "Essa alternativa troca a relação pedida por outra. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
+        }
+      },
+      {
+        "id": "probabilidade-3-2",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:complemento",
+        "prompt": "A chance de chover em um modelo é 30%. Qual é a chance complementar de não chover?",
+        "explanation": "Um evento e seu complemento somam 100%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: complemento.",
+          "Confira cada etapa: Um evento e seu complemento somam 100%."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["30%", "70%", "60%"],
+        "answer": "70%",
+        "misconceptions": {
+          "30%": "Essa alternativa usa apenas parte dos dados. Um evento e seu complemento somam 100%.",
+          "60%": "Essa alternativa troca a relação pedida por outra. Um evento e seu complemento somam 100%."
+        }
+      },
+      {
+        "id": "probabilidade-3-3",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:comparacao-de-chances",
+        "prompt": "Qual situação oferece maior chance de obter uma ficha verde?",
+        "explanation": "Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: comparacao de chances.",
+          "Confira cada etapa: Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5 verdes em 15 fichas", "4 verdes em 10 fichas", "3 verdes em 9 fichas"],
+        "answer": "4 verdes em 10 fichas",
+        "misconceptions": {
+          "3 verdes em 9 fichas": "Essa alternativa usa apenas parte dos dados. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes.",
+          "5 verdes em 15 fichas": "Essa alternativa troca a relação pedida por outra. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
+        }
+      },
+      {
+        "id": "probabilidade-3-4",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:duas-etapas",
+        "prompt": "Uma moeda equilibrada é lançada 2 vezes. Qual é a probabilidade de sair cara em todos os lançamentos?",
+        "explanation": "Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: duas etapas.",
+          "Confira cada etapa: Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/2", "2/4", "1/4"],
+        "answer": "1/4",
+        "misconceptions": {
+          "1/2": "Essa alternativa usa apenas parte dos dados. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes.",
+          "2/4": "Essa alternativa troca a relação pedida por outra. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
+        }
+      },
+      {
+        "id": "probabilidade-3-5",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:sem-reposicao",
+        "prompt": "Uma caixa tem 4 fichas, apenas uma marcada. Após retirar uma ficha sem marca e não devolver, qual é a chance de tirar a marcada?",
+        "explanation": "Sem reposição, o total diminui, mas a única ficha marcada continua disponível.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: sem reposicao.",
+          "Confira cada etapa: Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/4", "2/3", "1/3"],
+        "answer": "1/3",
+        "misconceptions": {
+          "1/4": "Essa alternativa usa apenas parte dos dados. Sem reposição, o total diminui, mas a única ficha marcada continua disponível.",
+          "2/3": "Essa alternativa troca a relação pedida por outra. Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
+        }
+      },
+      {
+        "id": "probabilidade-3-6",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:frequencia-e-modelo",
+        "prompt": "Em 40 testes, um evento ocorreu 18 vezes. Qual é sua frequência relativa?",
+        "explanation": "Frequência relativa é ocorrências divididas pelo total observado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: frequencia e modelo.",
+          "Confira cada etapa: Frequência relativa é ocorrências divididas pelo total observado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["55%", "18%", "45%"],
+        "answer": "45%",
+        "misconceptions": {
+          "18%": "Essa alternativa usa apenas parte dos dados. Frequência relativa é ocorrências divididas pelo total observado.",
+          "55%": "Essa alternativa troca a relação pedida por outra. Frequência relativa é ocorrências divididas pelo total observado."
+        }
+      },
+      {
+        "id": "probabilidade-3-7",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:valor-esperado-contagem",
+        "prompt": "Um dado comum é lançado 24 vezes. Usando o modelo equiprovável, quantas ocorrências de um número específico são esperadas em média?",
+        "explanation": "A chance é 1/6; multiplicamos a quantidade de lançamentos por essa chance.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: valor esperado contagem.",
+          "Confira cada etapa: A chance é 1/6; multiplicamos a quantidade de lançamentos por essa chance."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "Esse é o total de lançamentos. A média esperada aplica a chance de 1/6 a esse total."
+          }
+        ]
+      },
+      {
+        "id": "probabilidade-3-8",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:espaco-amostral",
+        "prompt": "Uma roleta tem 4 setores e uma moeda tem 2 lados. Quantos resultados ordenados existem ao usar os dois?",
+        "explanation": "Cada setor pode ser combinado com cada um dos dois lados da moeda.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: espaco amostral.",
+          "Confira cada etapa: Cada setor pode ser combinado com cada um dos dois lados da moeda."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Você somou os setores e os lados da moeda. Cada setor combina com cada lado, então os números se multiplicam."
+          }
+        ]
+      },
+      {
+        "id": "probabilidade-3-9",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:metodo-organizado",
+        "prompt": "Organize o cálculo de uma probabilidade equiprovável.",
+        "explanation": "A razão favoráveis/total vale quando o espaço amostral está completo e equiprovável.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Definir o experimento e os resultados possíveis → Verificar se os casos têm a mesma chance → Contar casos favoráveis e totais → Formar a razão e verificar se está entre zero e um."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Verificar se os casos têm a mesma chance"
+          },
+          {
+            "id": "solve",
+            "label": "Contar casos favoráveis e totais"
+          },
+          {
+            "id": "verify",
+            "label": "Formar a razão e verificar se está entre zero e um"
+          },
+          {
+            "id": "understand",
+            "label": "Definir o experimento e os resultados possíveis"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "probabilidade-3-10",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:argumentacao-1",
+        "prompt": "Explique por que contar casos favoráveis exige casos igualmente prováveis.",
+        "explanation": "Uma boa justificativa liga a ideia “Quando os casos são igualmente prováveis, compare favoráveis com o total de resultados possíveis.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente casos possíveis, favoráveis e equiprobabilidade.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Num dado equilibrado, cada face tem a mesma chance, então obter número maior que 4 tem 2 casos favoráveis entre 6 e probabilidade 2/6. Num sorteio em que alguns resultados aparecem em mais fichas, contar apenas nomes diferentes seria incorreto. A razão favoráveis/total exige resultados equiprováveis."
+      }
+    ]
+  },
+  {
+    "id": "probabilidade-4",
+    "version": 1,
+    "title": "Eventos em sequência",
+    "skillId": "probabilidade",
+    "objective": "Analisar etapas com e sem reposição.",
+    "introduction": "Em várias etapas, atualize o espaço de possibilidades e observe se uma retirada é devolvida.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["probabilidade-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "probabilidade-4-1",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:casos-equiprovaveis",
+        "prompt": "Uma sacola tem 5 fichas azuis e 7 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul?",
+        "explanation": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: casos equiprovaveis.",
+          "Confira cada etapa: Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5/12", "5/7", "7/12"],
+        "answer": "5/12",
+        "misconceptions": {
+          "5/7": "Essa alternativa usa apenas parte dos dados. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+          "7/12": "Essa alternativa troca a relação pedida por outra. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
+        }
+      },
+      {
+        "id": "probabilidade-4-2",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:complemento",
+        "prompt": "A chance de chover em um modelo é 45%. Qual é a chance complementar de não chover?",
+        "explanation": "Um evento e seu complemento somam 100%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: complemento.",
+          "Confira cada etapa: Um evento e seu complemento somam 100%."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["45%", "90%", "55%"],
+        "answer": "55%",
+        "misconceptions": {
+          "45%": "Essa alternativa usa apenas parte dos dados. Um evento e seu complemento somam 100%.",
+          "90%": "Essa alternativa troca a relação pedida por outra. Um evento e seu complemento somam 100%."
+        }
+      },
+      {
+        "id": "probabilidade-4-3",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:comparacao-de-chances",
+        "prompt": "Qual situação oferece maior chance de obter uma ficha verde?",
+        "explanation": "Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: comparacao de chances.",
+          "Confira cada etapa: Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7 verdes em 15 fichas", "8 verdes em 20 fichas", "4 verdes em 10 fichas"],
+        "answer": "7 verdes em 15 fichas",
+        "misconceptions": {
+          "4 verdes em 10 fichas": "Essa alternativa usa apenas parte dos dados. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes.",
+          "8 verdes em 20 fichas": "Essa alternativa troca a relação pedida por outra. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
+        }
+      },
+      {
+        "id": "probabilidade-4-4",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:duas-etapas",
+        "prompt": "Uma moeda equilibrada é lançada 3 vezes. Qual é a probabilidade de sair cara em todos os lançamentos?",
+        "explanation": "Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: duas etapas.",
+          "Confira cada etapa: Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3/8", "1/3", "1/8"],
+        "answer": "1/8",
+        "misconceptions": {
+          "1/3": "Essa alternativa usa apenas parte dos dados. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes.",
+          "3/8": "Essa alternativa troca a relação pedida por outra. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
+        }
+      },
+      {
+        "id": "probabilidade-4-5",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:sem-reposicao",
+        "prompt": "Uma caixa tem 5 fichas, apenas uma marcada. Após retirar uma ficha sem marca e não devolver, qual é a chance de tirar a marcada?",
+        "explanation": "Sem reposição, o total diminui, mas a única ficha marcada continua disponível.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: sem reposicao.",
+          "Confira cada etapa: Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/4", "1/5", "2/4"],
+        "answer": "1/4",
+        "misconceptions": {
+          "1/5": "Essa alternativa usa apenas parte dos dados. Sem reposição, o total diminui, mas a única ficha marcada continua disponível.",
+          "2/4": "Essa alternativa troca a relação pedida por outra. Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
+        }
+      },
+      {
+        "id": "probabilidade-4-6",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:frequencia-e-modelo",
+        "prompt": "Em 80 testes, um evento ocorreu 38 vezes. Qual é sua frequência relativa?",
+        "explanation": "Frequência relativa é ocorrências divididas pelo total observado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: frequencia e modelo.",
+          "Confira cada etapa: Frequência relativa é ocorrências divididas pelo total observado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["38%", "52,5%", "47,5%"],
+        "answer": "47,5%",
+        "misconceptions": {
+          "38%": "Essa alternativa usa apenas parte dos dados. Frequência relativa é ocorrências divididas pelo total observado.",
+          "52,5%": "Essa alternativa troca a relação pedida por outra. Frequência relativa é ocorrências divididas pelo total observado."
+        }
+      },
+      {
+        "id": "probabilidade-4-7",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:valor-esperado-contagem",
+        "prompt": "Um dado comum é lançado 60 vezes. Usando o modelo equiprovável, quantas ocorrências de um número específico são esperadas em média?",
+        "explanation": "A chance é 1/6; multiplicamos a quantidade de lançamentos por essa chance.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: valor esperado contagem.",
+          "Confira cada etapa: A chance é 1/6; multiplicamos a quantidade de lançamentos por essa chance."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "Esse é o total de lançamentos. A média esperada aplica a chance de 1/6 a esse total."
+          }
+        ]
+      },
+      {
+        "id": "probabilidade-4-8",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:espaco-amostral",
+        "prompt": "Uma roleta tem 6 setores e uma moeda tem 2 lados. Quantos resultados ordenados existem ao usar os dois?",
+        "explanation": "Cada setor pode ser combinado com cada um dos dois lados da moeda.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: espaco amostral.",
+          "Confira cada etapa: Cada setor pode ser combinado com cada um dos dois lados da moeda."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Você somou os setores e os lados da moeda. Cada setor combina com cada lado, então os números se multiplicam."
+          }
+        ]
+      },
+      {
+        "id": "probabilidade-4-9",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize o cálculo de uma probabilidade equiprovável.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "probabilidade-4-10",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:argumentacao-2",
+        "prompt": "Justifique como a ausência de reposição muda a segunda chance.",
+        "explanation": "Uma boa justificativa liga a ideia “Em várias etapas, atualize o espaço de possibilidades e observe se uma retirada é devolvida.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente casos possíveis, favoráveis e equiprobabilidade.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Numa caixa com uma ficha marcada e quatro comuns, a chance inicial de tirar a marcada é 1/5. Se sai uma comum e ela não volta, restam quatro fichas e a marcada continua lá, então a segunda chance é 1/4. A ausência de reposição altera o total disponível."
+      }
+    ]
+  },
+  {
+    "id": "probabilidade-5",
+    "version": 1,
+    "title": "Modelo e frequência",
+    "skillId": "probabilidade",
+    "objective": "Distinguir probabilidade teórica de frequência observada.",
+    "introduction": "A frequência descreve o que ocorreu; o modelo descreve a chance prevista sob hipóteses explícitas.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["probabilidade-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "probabilidade-5-1",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:casos-equiprovaveis",
+        "prompt": "Uma sacola tem 7 fichas azuis e 9 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul?",
+        "explanation": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: casos equiprovaveis.",
+          "Confira cada etapa: Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7/9", "9/16", "7/16"],
+        "answer": "7/16",
+        "misconceptions": {
+          "7/9": "Essa alternativa usa apenas parte dos dados. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+          "9/16": "Essa alternativa troca a relação pedida por outra. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
+        }
+      },
+      {
+        "id": "probabilidade-5-2",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:complemento",
+        "prompt": "A chance de chover em um modelo é 65%. Qual é a chance complementar de não chover?",
+        "explanation": "Um evento e seu complemento somam 100%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: complemento.",
+          "Confira cada etapa: Um evento e seu complemento somam 100%."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["65%", "30%", "35%"],
+        "answer": "35%",
+        "misconceptions": {
+          "65%": "Essa alternativa usa apenas parte dos dados. Um evento e seu complemento somam 100%.",
+          "30%": "Essa alternativa troca a relação pedida por outra. Um evento e seu complemento somam 100%."
+        }
+      },
+      {
+        "id": "probabilidade-5-3",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:comparacao-de-chances",
+        "prompt": "Qual situação oferece maior chance de obter uma ficha verde?",
+        "explanation": "Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: comparacao de chances.",
+          "Confira cada etapa: Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4 verdes em 10 fichas", "9 verdes em 20 fichas", "8 verdes em 20 fichas"],
+        "answer": "9 verdes em 20 fichas",
+        "misconceptions": {
+          "4 verdes em 10 fichas": "Essa alternativa usa apenas parte dos dados. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes.",
+          "8 verdes em 20 fichas": "Essa alternativa troca a relação pedida por outra. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
+        }
+      },
+      {
+        "id": "probabilidade-5-4",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:duas-etapas",
+        "prompt": "Uma moeda equilibrada é lançada 4 vezes. Qual é a probabilidade de sair cara em todos os lançamentos?",
+        "explanation": "Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: duas etapas.",
+          "Confira cada etapa: Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/16", "1/4", "4/16"],
+        "answer": "1/16",
+        "misconceptions": {
+          "1/4": "Essa alternativa usa apenas parte dos dados. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes.",
+          "4/16": "Essa alternativa troca a relação pedida por outra. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
+        }
+      },
+      {
+        "id": "probabilidade-5-5",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:sem-reposicao",
+        "prompt": "Uma caixa tem 6 fichas, apenas uma marcada. Após retirar uma ficha sem marca e não devolver, qual é a chance de tirar a marcada?",
+        "explanation": "Sem reposição, o total diminui, mas a única ficha marcada continua disponível.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: sem reposicao.",
+          "Confira cada etapa: Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1/6", "1/5", "2/5"],
+        "answer": "1/5",
+        "misconceptions": {
+          "1/6": "Essa alternativa usa apenas parte dos dados. Sem reposição, o total diminui, mas a única ficha marcada continua disponível.",
+          "2/5": "Essa alternativa troca a relação pedida por outra. Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
+        }
+      },
+      {
+        "id": "probabilidade-5-6",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:frequencia-e-modelo",
+        "prompt": "Em 120 testes, um evento ocorreu 57 vezes. Qual é sua frequência relativa?",
+        "explanation": "Frequência relativa é ocorrências divididas pelo total observado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: frequencia e modelo.",
+          "Confira cada etapa: Frequência relativa é ocorrências divididas pelo total observado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["47,5%", "57%", "52,5%"],
+        "answer": "47,5%",
+        "misconceptions": {
+          "57%": "Essa alternativa usa apenas parte dos dados. Frequência relativa é ocorrências divididas pelo total observado.",
+          "52,5%": "Essa alternativa troca a relação pedida por outra. Frequência relativa é ocorrências divididas pelo total observado."
+        }
+      },
+      {
+        "id": "probabilidade-5-7",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:valor-esperado-contagem",
+        "prompt": "Um dado comum é lançado 90 vezes. Usando o modelo equiprovável, quantas ocorrências de um número específico são esperadas em média?",
+        "explanation": "A chance é 1/6; multiplicamos a quantidade de lançamentos por essa chance.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: valor esperado contagem.",
+          "Confira cada etapa: A chance é 1/6; multiplicamos a quantidade de lançamentos por essa chance."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 90,
+            "feedback": "Esse é o total de lançamentos. A média esperada aplica a chance de 1/6 a esse total."
+          }
+        ]
+      },
+      {
+        "id": "probabilidade-5-8",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:espaco-amostral",
+        "prompt": "Uma roleta tem 8 setores e uma moeda tem 2 lados. Quantos resultados ordenados existem ao usar os dois?",
+        "explanation": "Cada setor pode ser combinado com cada um dos dois lados da moeda.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: espaco amostral.",
+          "Confira cada etapa: Cada setor pode ser combinado com cada um dos dois lados da moeda."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "Você somou os setores e os lados da moeda. Cada setor combina com cada lado, então os números se multiplicam."
+          }
+        ]
+      },
+      {
+        "id": "probabilidade-5-9",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize o cálculo de uma probabilidade equiprovável.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "probabilidade-5-10",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:argumentacao-3",
+        "prompt": "Explique a diferença entre probabilidade de um modelo e frequência observada.",
+        "explanation": "Uma boa justificativa liga a ideia “A frequência descreve o que ocorreu; o modelo descreve a chance prevista sob hipóteses explícitas.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente casos possíveis, favoráveis e equiprobabilidade.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Uma moeda equilibrada tem probabilidade teórica 1/2 de cara, mas em 20 lançamentos podem aparecer 13 caras, frequência 13/20. O modelo descreve a chance antes do experimento; a frequência resume o que foi observado. Elas podem diferir numa amostra finita."
+      }
+    ]
+  },
+  {
+    "id": "probabilidade-recuperacao-1",
+    "version": 1,
+    "title": "Probabilidade: novo encontro 1",
+    "skillId": "probabilidade",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "probabilidade-recuperacao-1-1",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:casos-equiprovaveis",
+        "prompt": "Um sorteio usa 16 cartões iguais, dos quais 6 têm uma estrela. Qual é a probabilidade de tirar uma estrela?",
+        "explanation": "6/16 = 3/8 = 0,375.",
+        "hints": [
+          "Conte resultados favoráveis entre resultados igualmente prováveis.",
+          "A probabilidade é favoráveis divididos pelo total.",
+          "6/16 = 3/8 = 0,375."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 0.375,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "probabilidade-recuperacao-1-2",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:complemento",
+        "prompt": "A chance de uma peça sorteada ser defeituosa é 0,08. Qual é a chance de ela não ser defeituosa?",
+        "explanation": "1 − 0,08 = 0,92.",
+        "hints": [
+          "O evento e seu contrário cobrem todas as possibilidades.",
+          "Subtraia de 1 a probabilidade do evento contrário.",
+          "1 − 0,08 = 0,92."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 0.92,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "probabilidade-recuperacao-1-3",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:duas-etapas",
+        "prompt": "Uma moeda justa e uma roleta de 5 setores iguais são acionadas independentemente. Qual é a chance de cara e do setor 1?",
+        "explanation": "1/2 × 1/5 = 1/10.",
+        "hints": [
+          "Em escolhas independentes, um resultado não muda as chances do outro.",
+          "Multiplique as probabilidades das duas condições.",
+          "1/2 × 1/5 = 1/10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 0.1,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "probabilidade-recuperacao-2",
+    "version": 1,
+    "title": "Probabilidade: novo encontro 2",
+    "skillId": "probabilidade",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "probabilidade-recuperacao-2-1",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:casos-equiprovaveis",
+        "prompt": "Uma roleta tem 10 setores iguais numerados de 1 a 10. Qual é a probabilidade de sair um múltiplo de 3?",
+        "explanation": "Os favoráveis são 3, 6 e 9: 3/10.",
+        "hints": [
+          "Conte resultados favoráveis entre resultados igualmente prováveis.",
+          "A probabilidade é favoráveis divididos pelo total.",
+          "Os favoráveis são 3, 6 e 9: 3/10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 0.3,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "probabilidade-recuperacao-2-2",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:complemento",
+        "prompt": "Em uma caixa há 7 bolas amarelas e 13 verdes, equiprováveis no sorteio. Qual é a chance de não tirar amarela?",
+        "explanation": "13/20 = 0,65; também 1 − 7/20.",
+        "hints": [
+          "O evento e seu contrário cobrem todas as possibilidades.",
+          "Subtraia de 1 a probabilidade do evento contrário.",
+          "13/20 = 0,65; também 1 − 7/20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 0.65,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "probabilidade-recuperacao-2-3",
+        "skillId": "probabilidade",
+        "familyId": "probabilidade:learn:duas-etapas",
+        "prompt": "Uma caixa tem 3 bolas azuis e 2 brancas. Em dois sorteios independentes, com reposição e chances iguais para cada bola, qual é a chance de duas brancas?",
+        "explanation": "Com reposição, (2/5) × (2/5) = 4/25 = 0,16.",
+        "hints": [
+          "Em escolhas independentes, um resultado não muda as chances do outro.",
+          "Multiplique as probabilidades das duas condições.",
+          "Com reposição, (2/5) × (2/5) = 4/25 = 0,16."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 0.16,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

@@ -97,21 +97,6 @@ for (const [name, command] of Object.entries(manifest.scripts)) {
   if (path && name !== 'test:pensa-db')
     assert.ok(statSync(`/app/packages/members/${path}`).isFile())
 }
-// The operational curriculum belongs to the package, not the excluded docs tree.
-// The offline seed must resolve it in the actual read-only image without a database.
-const seed = Bun.spawn(
-  ['bun', '--no-env-file', 'scripts/seed-creator-journey.ts', 'plan', '--offline'],
-  { cwd: '/app/packages/members', stdout: 'pipe', stderr: 'pipe' },
-)
-const [seedCode, seedOutput, seedErrors] = await Promise.all([
-  seed.exited,
-  new Response(seed.stdout).text(),
-  new Response(seed.stderr).text(),
-])
-assert.equal(seedCode, 0, seedErrors)
-const seedPlan = JSON.parse(seedOutput)
-assert.equal(seedPlan.offline, true)
-assert.ok(seedPlan.totals.courses > 0)
 const migrationRoot = '/app/packages/members/src/infrastructure/persistence/drizzle/migrations'
 const journalBytes = readFileSync(`${migrationRoot}/meta/_journal.json`)
 const journal = JSON.parse(journalBytes.toString('utf8'))
@@ -140,6 +125,19 @@ await withPensaCutoverMigrations(migrationRoot, async (folder, tags) => {
 })
 assert.equal(existsSync(temporaryPensaFolder), false)
 // Verify packaged catalogs using the actual loader in the final read-only image.
+const { readHistoricalArchiveProofs } = await import(
+  '/app/packages/members/scripts/journal-historical-lineage.ts'
+)
+const { readJournal } = await import('/app/packages/members/scripts/journal-preflight.ts')
+assert.deepEqual(
+  readHistoricalArchiveProofs().map((row) => row.sha256),
+  [
+    'f53c45b632b72b800916840432781e6a1ddd6d1af76d5aec5f87fef2ae556519',
+    '5cc54dbe3b41a559b3d7674b6ef1064c92c3737717e4f342516fc83f63d387f9',
+    'cfd7250ab7e06d3e4c365f1034c3d8bd34b7f8f918fa2a7a21e4d4af8ebccdb3',
+  ],
+)
+assert.ok(readJournal().some((row) => row.tag === '0202_talented_loners'))
 const { loadStudioAuthoringPolicy, STUDIO_POLICY_DIRECTORY } = await import(
   '/app/packages/members/src/infrastructure/config/studio-authoring-policy.ts'
 )
@@ -153,6 +151,7 @@ for (const file of bundledCatalogs) {
   })
   assert.ok(policy.describe().releases.length > 0)
 }
+assert.ok(statSync('/app/packages/members/scripts/backfill-pedagogical-events.ts').isFile())
 const operations = readdirSync('/app/packages/members/scripts')
   .filter((name) => name.endsWith('.ts'))
   .map((name) => `/app/packages/members/scripts/${name}`)
@@ -161,7 +160,6 @@ const graph = await Bun.build({
   entrypoints: [
     '/app/packages/members/src/index.ts',
     '/app/scripts/release/start.mjs',
-    '/app/scripts/release/kids-journey-bootstrap.mjs',
     ...operations,
   ],
   target: 'bun',

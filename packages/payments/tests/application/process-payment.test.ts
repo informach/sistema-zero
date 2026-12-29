@@ -60,6 +60,14 @@ describe('ProcessPaymentService (Pix)', () => {
     expect(repo.byId.size).toBe(1)
     expect(repo.outbox.some((e) => e.eventName === 'payment.created')).toBe(true)
   })
+
+  test('review009: consumer não injeta operação de estorno antes de criar cobrança', async () => {
+    await expect(
+      service.execute({ ...baseCommand, metadata: { refundOperation: null } }),
+    ).rejects.toThrow('reservados')
+    expect(gateway.createdCount).toBe(0)
+    expect(repo.byId.size).toBe(0)
+  })
   test('sinaliza rejeição sem cobrança apenas antes dos efeitos externos', async () => {
     const before = await service
       .execute({ ...baseCommand, method: 'CREDIT_CARD' })

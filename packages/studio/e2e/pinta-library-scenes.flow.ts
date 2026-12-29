@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const directory = resolve(root, '.tmp/pinta-library-e2e')
@@ -43,16 +44,15 @@ test('biblioteca: arrastar arte real e conjunto, cancelar, desfazer e reabrir', 
   const cdp = await page.context().newCDPSession(page)
   const cpuSlowdown = Number(info.project.metadata.cpuSlowdown ?? 1)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown })
-  await page.goto(`/?namespace=library-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=library-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'biblioteca.pinta.json'))
-  await page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir vila-da-biblioteca', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   const preview = page.getByRole('img', { name: 'Prévia do desenho no cenário', exact: true })
   async function start(name: string) {
@@ -162,9 +162,9 @@ test('biblioteca: arrastar arte real e conjunto, cancelar, desfazer e reabrir', 
   expect(objects(final)).toHaveLength(3)
   expect(objects(final)[2]!.art?.assetId).toBe(final.find((a) => a.name === 'fantasma-da-vila')!.id)
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Novo projeto', exact: true })).toBeVisible()
   await page.reload()
-  await page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir vila-da-biblioteca', exact: true }).click()
   expect(objects(await backup(page))).toEqual(objects(final))
   await info.attach('ambiente', {
     body: JSON.stringify({ isMobile, cpuSlowdown, physicalPhones: false }),

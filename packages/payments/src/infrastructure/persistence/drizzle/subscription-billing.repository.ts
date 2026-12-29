@@ -1,6 +1,8 @@
 import { readBillingPeriod } from '@sistemazero/core/billing'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, desc, eq, inArray, or, sql } from 'drizzle-orm'
+import { readPlanChangeCredit } from '../../../domain/payment/plan-change-credit'
+import { readRefundOperation } from '../../../domain/payment/refund-operation'
 import { ValidationError } from '../../../domain/shared/errors'
 import {
   emptySubscriptionBilling,
@@ -49,11 +51,21 @@ export class DrizzleSubscriptionBillingRepository implements SubscriptionBilling
         status: subscriptions.status,
         cancelRequestedAt: subscriptions.cancelRequestedAt,
         observation: subscriptions.billingSchedule,
+        // A assinatura pode encerrar antes de a operadora responder. Usar o pagamento
+        // da mesma assinatura, consumidor e provedor, sem expor seu identificador.
+        firstChargePending: sql<boolean>`${subscriptions.cyclesCompleted}=0 and exists (
+          select 1 from ${payments} as charge
+          where charge.subscription_id=${subscriptions}.id
+            and charge.consumer_id=${subscriptions}.consumer_id
+            and charge.provider=${subscriptions}.provider
+            and charge.method='CREDIT_CARD' and charge.status='PENDING'
+        )`,
       })
       .from(subscriptions)
       .where(inArray(subscriptions.id, ids))
     for (const row of schedules) {
       const view = emptySubscriptionBilling()
+      if (row.firstChargePending) view.firstChargePending = true
       if (row.observation && row.status === 'ACTIVE' && !row.cancelRequestedAt) {
         const observation = readScheduleObservation(row.observation)
         const age = now.getTime() - new Date(observation.observedAt).getTime()
@@ -73,6 +85,11 @@ export class DrizzleSubscriptionBillingRepository implements SubscriptionBilling
       .selectDistinctOn([payments.subscriptionId], {
         subscriptionId: payments.subscriptionId,
         access: payments.cycleAccess,
+        // Lote 15: a cobrança desse ciclo (o valor PAGO entra no crédito da troca de plano).
+        paymentId: payments.id,
+        metadata: payments.metadata,
+        amountInCents: payments.amountInCents,
+        paidAt: payments.paidAt,
       })
       .from(payments)
       .innerJoin(
@@ -95,7 +112,16 @@ export class DrizzleSubscriptionBillingRepository implements SubscriptionBilling
     for (const row of paid) {
       const view = row.subscriptionId ? result.get(row.subscriptionId) : null
       if (view && row.access?.kind === 'VERIFIED_PERIOD') {
+        const refund = readRefundOperation(row.metadata.refundOperation)
+        const credit = readPlanChangeCredit(row.metadata.planChangeCredit)
+        view.fundingBusy =
+          (!!refund && refund.state !== 'REJECTED') || (!!credit && credit.state !== 'RELEASED')
         view.paidPeriod = readBillingPeriod(row.access.period)
+        view.paidCycle = {
+          paymentId: row.paymentId,
+          amountInCents: Number(row.amountInCents),
+          paidAt: row.paidAt?.toISOString() ?? null,
+        }
         // A calendar observed before a newly ingested payment must not advertise that cycle again.
         if (
           view.nextExecution &&

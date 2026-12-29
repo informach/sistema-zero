@@ -1,0 +1,69 @@
+# Integração da ajuda escolar e copy familiar
+
+Recebida a staging4cece7 sobre d109:63arquivos. Merge bfd7efddc2 conserva a correção F41 e o cabeçalho member-shell já qualificado em F37. A lista registra escopo, não aprovação integral.
+
+Leitura dos deltas de entrega da ajuda da oficina à escola, filtros da Caixa do Sistema Zero e descarte de WhatsApp antigo; conferência SQL/fluxos ainda necessária. Foram executados191testes focais locais em15arquivos (Members16, Messaging35, Funnel140),15915asserções, zero falhas. Nenhuma mensagem real foi enviada.
+
+- [ ] `docs/implantacao/fase-1/ajuda-recados-moderacao.md` — a conferir/qualificar na integração
+- [ ] `docs/marketing/kids/comunidade-dos-criadores/copy/pagina-9-a-17.md` — a conferir/qualificar na integração
+- [ ] `docs/marketing/kids/comunidade-dos-criadores/copy/pagina-e-continuidade.md` — a conferir/qualificar na integração
+- [ ] `docs/marketing/kids/desafio-primeiro-jogo/copy/pagina-9-a-17.md` — a conferir/qualificar na integração
+- [ ] `packages/auth/tests/proposta/p1-02-course-native.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/familia/src/app/(app)/minha-familia/recados/children-help.tsx` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/curso-pais-autismo.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/curso-pais-vilao.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/embaixador.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/legal/termos-curso-autismo.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/legal/termos-guia-pais.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/presente-curso.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/presente-resgate.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/presente.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/termos-perfil-extra.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/content/termos-plano-codigo.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/autismo-frustracoes/index.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/autismo-frustracoes/oferta.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/cade-todo-mundo/index.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/comunidade-dos-criadores/oferta/pagina-9a17.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/comunidade-dos-criadores/oferta/visuals.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/desafio-primeiro-jogo/oferta/pagina-9a17.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/desafio-primeiro-jogo/quiz/result-copy.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/registry.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/vilao-em-aliado/index.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/funnels/vilao-em-aliado/oferta.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/islands/BolsaResgate.tsx` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/pages/[audience]/[produto]/obrigado.astro` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/pages/kids/embaixadores.astro` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/pages/termos/perfil-extra.astro` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/pages/termos/plano-pelo-codigo.astro` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/server/referral-gift-page.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/src/server/welcome-email.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/browser/presente.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/unit/cade-oferta.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/unit/curso-pais-autismo.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/unit/curso-pais-vilao.test.tsx` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/unit/desafio-quiz.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/unit/member-commerce-origin.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/unit/message-templates-contract.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/unit/referral-gift-copy.test.tsx` — a conferir/qualificar na integração
+- [ ] `packages/funnel/tests/unit/welcome-email.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/CLAUDE.md` — a conferir/qualificar na integração
+- [ ] `packages/members/src/application/live/live.service.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/src/application/support-routing/help-request.service.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/src/domain/support-routing/support-route.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/src/infrastructure/persistence/drizzle/school-owned-help-conversation.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/src/infrastructure/persistence/drizzle/support-routing.repository.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/src/infrastructure/persistence/drizzle/system-team-conversation-read.repository.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/src/infrastructure/persistence/drizzle/system-team-conversation-target.reader.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/src/infrastructure/support-routing/help-conversation-writer.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/tests/db/support-routing.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/tests/unit/live-school-workshop.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/tests/unit/live-workshop-help-origin.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/members/tests/unit/support-route.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/messaging/scripts/seed-templates.ts` — a conferir/qualificar na integração
+- [ ] `packages/messaging/src/composition-root.ts` — a conferir/qualificar na integração
+- [ ] `packages/messaging/src/infrastructure/workers/send-worker.ts` — a conferir/qualificar na integração
+- [ ] `packages/messaging/tests/course-reminders-copy.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/messaging/tests/kids-access-copy.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/messaging/tests/parents-course-access-copy.test.ts` — a conferir/qualificar na integração
+- [ ] `packages/messaging/tests/unit/send-worker.test.ts` — a conferir/qualificar na integração

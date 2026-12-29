@@ -257,3 +257,45 @@ describe('seletor da galeria da aula', () => {
     expect(calls.map((call) => call.path)).toEqual(['/api/members/creations/studio?limit=100'])
   })
 })
+
+describe('virada, lote V6: o seletor pela fonte da leitura da aula', () => {
+  test('canonical: a lista e a leitura causal do armazenamento canônico, com a mesma régua', async () => {
+    const canonicalList = '/api/criacoes/livres/pinta?limit=100'
+    const canonicalCausal = '/api/criacoes/livres/pinta/causal/gallery'
+    const { get, calls } = server({
+      [canonicalList]: protocolRequired,
+      [canonicalCausal]: page([causalEntry('farol', 9)]),
+    })
+    const loaded = await loadGalleryChoices({ tool: 'pinta', viewerId, get, source: 'canonical' })
+    expect(calls.map((call) => call.path)).toEqual([canonicalList, canonicalCausal])
+    expect(loaded.mode).toBe('causal')
+    expect(loaded.items.map((item) => [item.itemId, item.causalSha256])).toEqual([
+      ['farol', sha(9)],
+    ])
+    // O Estúdio: a lista canônica, os mesmos ids e revisões.
+    const studio = server({
+      '/api/criacoes/livres/studio?limit=100': {
+        items: [{ ...legacyItem('jogo', 3), tool: 'studio', kind: 'classic' }],
+        nextCursor: null,
+      },
+    })
+    const games = await loadGalleryChoices({
+      tool: 'studio',
+      viewerId,
+      get: studio.get,
+      source: 'canonical',
+    })
+    expect(games.items.map((item) => [item.itemId, item.revision])).toEqual([['jogo', 3]])
+  })
+
+  test('legacy e migrating: as listas de sempre, nenhum endereço canônico', async () => {
+    for (const source of ['legacy', 'migrating', undefined] as const) {
+      const legacy = '/api/members/creations/pinta?limit=100'
+      const { get, calls } = server({
+        [legacy]: { items: [legacyItem('novo', 30)], nextCursor: null },
+      })
+      await loadGalleryChoices({ tool: 'pinta', viewerId, get, ...(source ? { source } : {}) })
+      expect({ source, paths: calls.map((call) => call.path) }).toEqual({ source, paths: [legacy] })
+    }
+  })
+})

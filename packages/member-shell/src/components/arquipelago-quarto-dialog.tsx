@@ -26,15 +26,6 @@ export function ArquipelagoQuartoDialog({
       if (foco?.isConnected) foco.focus()
     }
   }, [])
-  const voltar = (
-    <button
-      type="button"
-      onClick={onFinish}
-      className="rounded-full border border-border bg-card px-3 py-1 text-sm font-semibold"
-    >
-      Voltar ao jogo
-    </button>
-  )
   return (
     <dialog
       ref={ref}
@@ -47,9 +38,19 @@ export function ArquipelagoQuartoDialog({
     >
       <div className="flex h-dvh min-h-0 flex-col">
         {publico === 'kids' ? (
-          <RoomBuilder header={voltar} />
+          <RoomBuilder voltar="Voltar ao jogo" onSair={onFinish} />
         ) : (
-          <AdultRoomBuilder header={voltar} />
+          <AdultRoomBuilder
+            header={
+              <button
+                type="button"
+                onClick={onFinish}
+                className="rounded-full border border-border bg-card px-3 py-1 text-sm font-semibold"
+              >
+                Voltar ao jogo
+              </button>
+            }
+          />
         )}
       </div>
     </dialog>

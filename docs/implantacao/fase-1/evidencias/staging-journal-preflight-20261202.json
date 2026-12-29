@@ -1,0 +1,73 @@
+{
+  "environment": "staging",
+  "noMutation": true,
+  "sourceSha": "012d8a408e059ba03caff92317a89ed1a3bc6dff",
+  "observations": [
+    {
+      "service": "auth",
+      "commit": "d560c24ac392defef16cc81b2cf37235bad954d2",
+      "observedAt": "2026-12-02T05:07:07.721Z",
+      "readonly": true,
+      "appliedKnown": 45,
+      "watermark": 1796087390649,
+      "pending": [
+        "0045_flashy_fabian_cortez",
+        "0046_nappy_blue_blade",
+        "0047_damp_wild_pack",
+        "0048_magenta_jane_foster",
+        "0049_family_requests_and_removal_schedule"
+      ],
+      "wouldSkip": [],
+      "unknownAppliedCount": 0,
+      "unknownApplied": [],
+      "historicalMatches": [],
+      "ok": true
+    },
+    {
+      "service": "members",
+      "commit": "d560c24ac392defef16cc81b2cf37235bad954d2",
+      "observedAt": "2026-12-02T05:07:11.717Z",
+      "readonly": true,
+      "appliedKnown": 194,
+      "watermark": 1796122449484,
+      "pending": [
+        "0195_silky_toro",
+        "0196_wet_machine_man",
+        "0197_cuddly_mysterio",
+        "0198_orange_joshua_kane",
+        "0199_aromatic_whizzer",
+        "0200_clean_tomorrow_man",
+        "0201_watery_raider",
+        "0202_talented_loners"
+      ],
+      "wouldSkip": ["0059_amused_retro_girl"],
+      "unknownAppliedCount": 2,
+      "unknownApplied": [
+        {
+          "hash": "f53c45b632b72b800916840432781e6a1ddd6d1af76d5aec5f87fef2ae556519",
+          "createdAt": 1785800400000
+        },
+        {
+          "hash": "5cc54dbe3b41a559b3d7674b6ef1064c92c3737717e4f342516fc83f63d387f9",
+          "createdAt": 1789814273530
+        }
+      ],
+      "historicalMatches": [],
+      "ok": false
+    },
+    {
+      "service": "hub",
+      "commit": "d560c24ac392defef16cc81b2cf37235bad954d2",
+      "observedAt": "2026-12-02T05:07:25.156Z",
+      "readonly": true,
+      "appliedKnown": 30,
+      "watermark": 1795978317439,
+      "pending": ["0030_outstanding_ender_wiggin"],
+      "wouldSkip": [],
+      "unknownAppliedCount": 0,
+      "unknownApplied": [],
+      "historicalMatches": [],
+      "ok": true
+    }
+  ]
+}

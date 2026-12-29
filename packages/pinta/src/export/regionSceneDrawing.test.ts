@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createCanvas } from '@napi-rs/canvas'
+import { createCanvas, loadImage } from '@napi-rs/canvas'
 import type { PintaRegionScene } from '@sistemazero/core/studio/pinta-region-scene'
 import { readPintaRegionScene } from '@sistemazero/core/studio/pinta-region-scene'
 import type { PintaScene } from '@sistemazero/core/studio/pinta-scene'
@@ -54,7 +54,7 @@ function signed(map: TilemapAsset, offset: number): RegionTilemapAsset {
   }
 }
 
-function images(scene: PintaScene) {
+async function images(scene: PintaScene) {
   const result = new Map<string, CanvasImageSource>()
   for (const art of [
     ...scene.tilesets.map((sheet) => ({
@@ -71,7 +71,12 @@ function images(scene: PintaScene) {
         ctx.fillStyle = `rgba(${(x * 13 + y * 7) % 256},${(x * 3 + y * 17) % 256},${(x * 7 + y * 11) % 256},${(((x + y) % 4) + 1) / 4})`
         ctx.fillRect(x, y, 3, 3)
       }
-    result.set(art.id, canvas as unknown as CanvasImageSource)
+    // Como no player, cada origem é uma imagem pronta. Usar o próprio canvas em
+    // drawImage recriava uma cópia nativa a cada ladrilho da matriz de testes.
+    result.set(
+      art.id,
+      (await loadImage(canvas.toBuffer('image/png'))) as unknown as CanvasImageSource,
+    )
   }
   return result
 }
@@ -145,7 +150,7 @@ for (const rotation of [0, 90, 180, 270])
           (id) => assets.find((asset) => asset.id === id) ?? null,
           async () => 'png',
         )
-        const art = images(dense)
+        const art = await images(dense)
         // Signed conversion does not change this dense scene. Render each
         // reference once, then compare both origins against those same bytes.
         const expected = new Map<string, ReturnType<typeof pixels>>()

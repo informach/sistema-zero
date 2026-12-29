@@ -28,7 +28,7 @@ const RESPONSIVE_GROUPS = {
 
 async function createProject(page: Page): Promise<void> {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
 }

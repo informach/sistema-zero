@@ -1,13 +1,21 @@
+import { InstantSchema } from '@sistemazero/core/contracts'
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
+import { ValidationError } from '@sistemazero/core/errors'
+import { CourseHelpRequestSchema } from '@sistemazero/core/learning/course-help'
+import {
+  LearningCourseDeliveryActorSchema,
+  LearningOwnReadReceiptSchema,
+  MarkCourseIdeaDoneBodySchema,
+  PutCourseNextStepBodySchema,
+} from '@sistemazero/core/learning-identity'
 import { MoradaHouseSchema } from '@sistemazero/core/morada'
+import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import {
   StudioFreeRuntimeRequestSchema,
   StudioLessonRuntimeRequestSchema,
 } from '@sistemazero/core/studio/runtime-authorization'
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { ConsumeAiUsageService } from '../../../application/ai-usage/consume-ai-usage.service'
 import type { GetAiCreditsService } from '../../../application/ai-usage/get-ai-credits.service'
 import type { StudioAiAccountService } from '../../../application/ai-usage/studio-ai-account.service'
@@ -17,35 +25,38 @@ import type { EquipAvatarService } from '../../../application/avatar/equip-avata
 import type { GetAvatarService } from '../../../application/avatar/get-avatar.service'
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
-import type { GetChildrenStatsService } from '../../../application/children-stats/get-children-stats.service'
-import type { BuyStreakFreezeService } from '../../../application/gamification/buy-streak-freeze.service'
+import type { GetGuardianChildBandsService } from '../../../application/children-stats/get-guardian-child-bands.service'
+import type { GetGuardianChildrenStatsService } from '../../../application/children-stats/get-guardian-children-stats.service'
+import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
 import type { ClaimUnitChestService } from '../../../application/gamification/claim-unit-chest.service'
+import type { CurrentRankingService } from '../../../application/gamification/current-ranking.service'
 import type { GetChallengeService } from '../../../application/gamification/get-challenge.service'
 import type { GetGamificationService } from '../../../application/gamification/get-gamification.service'
 import type { GetLeagueService } from '../../../application/gamification/get-league.service'
 import type { GetMissionsService } from '../../../application/gamification/get-missions.service'
 import type { GetRankingLeaderboardService } from '../../../application/gamification/get-ranking-leaderboard.service'
+import type { NativeOwnGamificationService } from '../../../application/gamification/native-own-gamification.service'
 import type { RecordStudioActivityDayService } from '../../../application/gamification/record-studio-activity-day.service'
 import type { RecordStudioRemixService } from '../../../application/gamification/record-studio-remix.service'
 import type { SetVacationService } from '../../../application/gamification/set-vacation.service'
-import type { GetArtSlotsService } from '../../../application/get-art-slots/get-art-slots.service'
 import type { GetAttachmentDownloadService } from '../../../application/get-attachment-download/get-attachment-download.service'
 import type { RecordMaterialDownloadService } from '../../../application/get-attachment-download/record-material-download.service'
 import type { GetCertificateService } from '../../../application/get-certificate/get-certificate.service'
 import type { GetCourseProgressService } from '../../../application/get-course-progress/get-course-progress.service'
 import type { GetCourseRatingService } from '../../../application/get-course-rating/get-course-rating.service'
 import type { GetEbookDownloadService } from '../../../application/get-ebook-download/get-ebook-download.service'
-import type { GetLessonService } from '../../../application/get-lesson/get-lesson.service'
 import type { GetMyCourseService } from '../../../application/get-my-course/get-my-course.service'
-import type { GetOwnStudioSubmissionService } from '../../../application/get-own-studio-submission/get-own-studio-submission.service'
-import type { GetShowcasePayloadService } from '../../../application/get-showcase-payload/get-showcase-payload.service'
-import type { GetStudioCarryoverService } from '../../../application/get-studio-carryover/get-studio-carryover.service'
 import type { IssueCertificateService } from '../../../application/issue-certificate/issue-certificate.service'
+import type { CourseHelpService } from '../../../application/learning/course-help.service'
+import type { LearningCourseRequest } from '../../../application/learning/learning-course-authorization'
+import type { LearningExecutionService } from '../../../application/learning/learning-execution.service'
+import type { LessonTranscriptsService } from '../../../application/learning/lesson-transcripts.service'
 import type { ListCatalogService } from '../../../application/list-catalog/list-catalog.service'
 import type { ListMyCoursesService } from '../../../application/list-my-courses/list-my-courses.service'
-import type { MarkLessonCompleteService } from '../../../application/mark-lesson-complete/mark-lesson-complete.service'
+import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import type { ParentReportPrefsService } from '../../../application/parent-report/report-prefs.service'
+import type { NativeOwnPersonaService } from '../../../application/persona/native-own-persona.service'
 import type { GetProfileAllowanceService } from '../../../application/profile-allowance/get-profile-allowance.service'
 import type { GetPublicProfileService } from '../../../application/profiles/get-public-profile.service'
 import type { BuyMoradaPieceService } from '../../../application/room/buy-morada-piece.service'
@@ -57,30 +68,38 @@ import {
 } from '../../../application/room/morada-house.service'
 import type { SaveRoomService } from '../../../application/room/save-room.service'
 import type { SaveCourseRatingService } from '../../../application/save-course-rating/save-course-rating.service'
-import type { SaveVideoPositionService } from '../../../application/save-video-position/save-video-position.service'
 import type { AuthorizeFreeRuntimeService } from '../../../application/studio/authorize-free-runtime.service'
-import type { AuthorizeLessonRuntimeService } from '../../../application/studio/authorize-lesson-runtime.service'
-import type { OpenLessonStudioService } from '../../../application/studio/open-lesson-studio.service'
 import type { StudioStudentTestsService } from '../../../application/studio/studio-student-tests.service'
 import type { StudioBuilderService } from '../../../application/studio-pro/studio-builder.service'
 import type { GetStudioUnlocksService } from '../../../application/studio-unlocks/get-studio-unlocks.service'
-import type { SubmitQuizAttemptService } from '../../../application/submit-quiz-attempt/submit-quiz-attempt.service'
-import type { SubmitStudioProjectService } from '../../../application/submit-studio-project/submit-studio-project.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
+import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
+import type { FamilyTrialService } from '../../../domain/access-rights/family-trial'
+import { CourseMovedError } from '../../../domain/course/course.errors'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
+import { StreakFreezeRetiredError } from '../../../domain/gamification/gamification.errors'
+import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
+import { LEGACY_ADULT_SUFFIX } from '../../../domain/journey-unification/course-equivalence'
+import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import type { RoomState } from '../../../domain/room/room-catalog'
+import type { LearningCourseExecution } from '../../../learning-course-execution.composition'
 import {
   assertInternalCaller,
   assertMemberShellConsumer,
   isPrivilegedActor,
   resolveAccountId,
   resolveAdultLearnerId,
-  resolveKidsStaffPreviewActor,
+  resolveCourseSession,
+  resolveDeliveryCourseSession,
   resolveStudentName,
   resolveStudioFreeActor,
   resolveUserId,
+  studioAdultActor,
 } from '../auth'
 import {
   AccessQuery,
@@ -97,12 +116,14 @@ import {
   CourseRatingBody,
   EbookResolveParams,
   GamificationQuery,
-  IdParams,
   LessonIdParams,
   MaterialDownloadBody,
   MissionSlugParams,
   MoldaSubmissionBody,
+  ParentChildParams,
+  ParentControlsBody,
   ParentReportPrefsBody,
+  PensaSubmissionBody,
   PintaSubmissionBody,
   PublicProfileParams,
   parseAccessRefs,
@@ -121,10 +142,9 @@ import {
   StudioSubmissionBody,
   StudioSubmissionParams,
   splitRequestedRefs,
-  TeacherThreadPageQuery,
-  TeacherThreadReplyBody,
-  TeacherThreadsQuery,
+  TrackUnitChestParams,
   UnitChestParams,
+  UsageHeartbeatBody,
   VacationBody,
   VideoPositionBody,
   ZappyFeedbackBody,
@@ -133,15 +153,87 @@ import {
   ZappyInternalResponseBody,
   ZappyQuestionParams,
 } from '../dtos'
-
-function idempotencyKey(headers: Record<string, string | undefined>): string | undefined {
-  return (headers['idempotency-key'] ?? headers['x-idempotency-key'])?.trim() || undefined
-}
+import type { LearnerSubjectFactory } from '../learner-subject'
+import {
+  learningExecutionRequest,
+  nativeLearningExecutionRequest,
+  type SchoolLearningRequestFactory,
+} from '../learning-execution-request'
+import { ownPersonaActor, ownPersonaReadActor } from '../own-persona-actor'
+import { resolveParentActor as parentActor } from '../parent-actor'
+import { withCreationSource } from './creations.routes'
 
 export interface MembersRoutesDeps {
+  /**
+   * Virada, lote V6: a fonte global das criações. A resposta de `/members/access` (a leitura que
+   * toda página de ferramenta faz) leva `creationSource` fora do `legacy`; em `legacy`, a de sempre.
+   */
+  creationSource?: CreationSourceModeReader
+  /**
+   * Jornada única (J7): a cópia antiga `-adulto` que mudou para o canônico depois da conversão do
+   * histórico. Ausente (testes antigos), nada muda.
+   */
+  journeyCopies?: {
+    movedJourneyCopy(
+      slug: string,
+    ): Promise<{ courseSlug: string; lessons: Record<string, string> } | null>
+  }
+  currentRanking?: Pick<CurrentRankingService, 'monthly' | 'league' | 'publicPosition'>
+  ownGamification?: NativeOwnGamificationService
+  persona?: NativeOwnPersonaService
+  /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
+  learnerSubject: LearnerSubjectFactory
+  schoolLearningRequest?: SchoolLearningRequestFactory
+  execution: Pick<
+    LearningExecutionService,
+    | 'open'
+    | 'complete'
+    | 'position'
+    | 'quiz'
+    | 'ownSubmission'
+    | 'studioContext'
+    | 'submit'
+    | 'carryover'
+    | 'artSlots'
+    | 'showcase'
+    | 'lessonRuntime'
+  >
+  familyTrial?: FamilyTrialService
+  courseExecution: {
+    parentCatalog: Pick<LearningCourseExecution['parentCatalog'], 'list'>
+    collection: Pick<LearningCourseExecution['collection'], 'list'>
+    courses: Pick<
+      LearningCourseExecution['courses'],
+      'detail' | 'schoolDetail' | 'progress' | 'rating' | 'saveRating'
+    >
+    certificates: Pick<
+      LearningCourseExecution['certificates'],
+      'state' | 'issue' | 'list' | 'exported'
+    >
+    downloads: Pick<LearningCourseExecution['downloads'], 'attachment' | 'ebook' | 'material'>
+    /** "Minha lista" (Família 1.8): marcador privado, sem acesso nem progresso. */
+    saved: Pick<LearningCourseExecution['saved'], 'list' | 'save' | 'remove'>
+    /** O próximo passo do adulto num curso (redesenho do Família, 12/12/2026). */
+    nextStep?: Partial<Pick<LearningCourseExecution['nextStep'], 'list' | 'markIdeaDone'>> &
+      Pick<LearningCourseExecution['nextStep'], 'get' | 'put'>
+    materialActors: Pick<LearningCourseExecution['materialActors'], 'resolve'>
+    /** A dúvida sobre o curso inteiro (Mesa da família, lote 4); sem ela, a rota recusa. */
+    help?: Pick<CourseHelpService, 'ask'>
+  }
+  /** A transcrição dos vídeos da aula, sob demanda (Mesa da família, lote 4). */
+  lessonTranscripts?: Pick<LessonTranscriptsService, 'read'>
+  /** P1-03: comparação em sombra das ferramentas livres; nunca muda a resposta. */
+  accessShadow?: {
+    observeTools(profileId: string, legacy: Readonly<Record<string, boolean>>): void
+  }
+  /** Chaves dos pais por criança; sem elas (testes antigos), nada é desligado. */
+  parentControls?: ParentControlsService
+  /** Tempo de uso da área da criança (lote 4); sem ele, as rotas recusam. */
+  usageTime?: UsageTimeService
   moradaHouse?: MoradaHouseService
   buyMoradaPiece?: BuyMoradaPieceService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador ∪ o que a conta já tinha ganhado). */
+  adultTools?: AdultToolGate
   studioAiAccount?: StudioAiAccountService
   studioAiUsage?: StudioAiUsageService
   studioBuilder?: StudioBuilderService
@@ -149,25 +241,14 @@ export interface MembersRoutesDeps {
   listCatalog: ListCatalogService
   accessCheck: AccessCheckService
   getMyCourse: GetMyCourseService
-  getLesson: GetLessonService
   resolveAttachment: GetAttachmentDownloadService
   recordMaterialDownload: RecordMaterialDownloadService
   resolveEbook: GetEbookDownloadService
-  markComplete: MarkLessonCompleteService
   getProgress: GetCourseProgressService
-  savePosition: SaveVideoPositionService
-  submitQuiz: SubmitQuizAttemptService
-  submitStudio: SubmitStudioProjectService
-  getStudioCarryover: GetStudioCarryoverService
-  getArtSlots: GetArtSlotsService
-  openLessonStudio?: OpenLessonStudioService
-  authorizeLessonRuntime?: AuthorizeLessonRuntimeService
   authorizeFreeRuntime?: AuthorizeFreeRuntimeService
   /** "Meus testes" no Pro: os testes da criança no executor do servidor. */
   studioStudentTests?: StudioStudentTestsService
-  getOwnStudioSubmission: GetOwnStudioSubmissionService
   teacherThreads: TeacherThreadsService
-  getShowcasePayload: GetShowcasePayloadService
   profileAllowance: GetProfileAllowanceService
   consumeAiUsage: ConsumeAiUsageService
   aiCredits: GetAiCreditsService
@@ -185,17 +266,25 @@ export interface MembersRoutesDeps {
   claimUnitChest: ClaimUnitChestService
   recordRemix: RecordStudioRemixService
   recordStudioActivity: RecordStudioActivityDayService
-  buyStreakFreeze: BuyStreakFreezeService
   setVacation: SetVacationService
   getLeague: GetLeagueService
   getRankingLeaderboard: GetRankingLeaderboardService
-  childrenStats: GetChildrenStatsService
+  guardianChildrenStats?: GetGuardianChildrenStatsService
+  /** Mesa da família (15/12/2026): a faixa de cada criança para a moldura do Família. */
+  guardianChildBands?: GetGuardianChildBandsService
   parentReportPrefs: ParentReportPrefsService
   getAvatar: GetAvatarService
   buyAvatarPart: BuyAvatarPartService
   equipAvatar: EquipAvatarService
   setAvatarPhoto: SetAvatarPhotoService
   getAvatarsByProfiles: GetAvatarsByProfilesService
+  kidsPeerAccess?: import('../../../application/profiles/kids-peer-access.service').KidsPeerAccessService
+  publicPortfolio?: {
+    read(
+      profileId: string,
+      cursor?: string,
+    ): Promise<import('@sistemazero/core/hub-access').PublicPortfolioPage | null>
+  }
   getPublicProfile: GetPublicProfileService
   getRoom: GetRoomService
   saveRoom: SaveRoomService
@@ -216,7 +305,62 @@ export interface MembersRoutesDeps {
  * O `onTransform` confirma (em prod) que a chamada veio do gateway (token interno)
  * ANTES da validação do corpo/params — 401 antes de 422, espelhando o HMAC dos webhooks.
  */
+/**
+ * Jornada única (J7): no Família, o endereço da cópia antiga `-adulto` leva ao curso canônico
+ * depois da conversão do histórico (a aula pelo mapa da prova; sem par, o curso).
+ */
+async function assertCopyNotMoved(deps: MembersRoutesDeps, slug: string, lessonId?: string) {
+  // As cópias da Jornada têm o sufixo `-adulto` (seed e cópia para o adulto): os outros cursos não
+  // pagam a consulta.
+  if (!slug.endsWith(LEGACY_ADULT_SUFFIX)) return
+  const moved = await deps.journeyCopies?.movedJourneyCopy(slug)
+  if (!moved) return
+  const lesson = lessonId
+    ? Object.entries(moved.lessons).find(
+        ([legacy]) => legacy.toLowerCase() === lessonId.toLowerCase(),
+      )?.[1]
+    : undefined
+  throw new CourseMovedError(moved.courseSlug, lesson)
+}
+
 export function membersRoutes(deps: MembersRoutesDeps) {
+  const ownPersona = () => {
+    if (!deps.persona) throw new LearningIdentityUnavailableError()
+    return deps.persona
+  }
+  const ownGamification = () => {
+    if (!deps.ownGamification) throw new NativeOwnGamificationUnavailableError()
+    return deps.ownGamification
+  }
+  const gamificationActor = (
+    headers: Record<string, string | undefined>,
+    audience?: 'kids' | 'adult',
+    /** Só as leituras aceitam a sessão de suporte na área da criança (`ownPersonaReadActor`). */
+    use: 'read' | 'write' = 'write',
+  ) => {
+    resolveUserId(headers)
+    const actor = use === 'read' ? ownPersonaReadActor(headers) : ownPersonaActor(headers)
+    if (actor.kind === 'learner_profile' && audience === 'adult')
+      throw new AccessDeniedError('Use a gamificação do perfil de estudo.')
+    return actor
+  }
+  const learningRequest = (headers: Record<string, string | undefined>) =>
+    nativeLearningExecutionRequest(headers, deps.learnerSubject, deps.schoolLearningRequest)
+  const courseRequest = (headers: Record<string, string | undefined>): LearningCourseRequest => {
+    // A identidade vem primeiro: pedido sem `x-auth-user-id` é 401, não indisponibilidade (503).
+    const request = learningExecutionRequest(headers, deps.learnerSubject)
+    const expires = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
+    if (!expires.success) throw new LearningIdentityUnavailableError()
+    return {
+      ...request,
+      actor: {
+        ...request.actor,
+        sessionExpiresAt: expires.data,
+        // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.
+        session: resolveCourseSession(headers),
+      },
+    }
+  }
   const zappyAccess = async (
     headers: Record<string, string | undefined>,
     audience: 'kids' | 'adult' = 'kids',
@@ -234,7 +378,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
     }
     if (isPrivilegedActor(headers)) return
-    const access = await deps.accessCheck.execute(resolveAccountId(headers), ['estudio-completo'])
+    const access = await deps.accessCheck.execute(
+      resolveAccountId(headers),
+      ['estudio-completo'],
+      headers['x-auth-kids-context'] === 'student' ? resolveUserId(headers) : undefined,
+    )
     if (
       !access.grants.includes('estudio-completo') &&
       !access.communities.includes('estudio-completo')
@@ -259,6 +407,22 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       throw new AccessDeniedError('Impersonação não pode conversar com o Zappy')
     }
   }
+  const requireParentControls = () => {
+    if (!deps.parentControls)
+      throw new AccessDeniedError('As chaves dos pais ainda não estão disponíveis.')
+    return deps.parentControls
+  }
+  const requireUsageTime = () => {
+    if (!deps.usageTime) throw new AccessDeniedError('O tempo de uso ainda não está disponível.')
+    return deps.usageTime
+  }
+  // Só a criança na própria sessão conta tempo: a equipe (passe livre, inclusive no perfil da
+  // própria conta) e o suporte (`x-auth-impersonator-id`) olham sem contar nem ser fechados.
+  const usageActor = (headers: Record<string, string | undefined>) => ({
+    userId: resolveUserId(headers),
+    accountId: resolveAccountId(headers),
+    counted: headers['x-auth-kids-context'] === 'student' && !headers['x-auth-impersonator-id'],
+  })
   const zappyActorAccess = async (actor: {
     userId: string
     accountId: string
@@ -267,7 +431,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   }) => {
     if (actor.audience === 'adult') return assertAdultCreativeAccess(deps, actor, 'studio')
     if (actor.privileged) return
-    const access = await deps.accessCheck.execute(actor.accountId, ['estudio-completo'])
+    const access = await deps.accessCheck.execute(
+      actor.accountId,
+      ['estudio-completo'],
+      actor.userId,
+    )
     if (
       !access.grants.includes('estudio-completo') &&
       !access.communities.includes('estudio-completo')
@@ -277,8 +445,33 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   }
   return (
     new Elysia({ prefix: '/members' })
+      .onRequest(({ request, set }) => {
+        if (
+          /^\/members\/(?:avatar(?:\/photo|\/parts\/[^/]+\/buy)?|room(?:\/items\/[^/]+\/buy)?|house(?:\/buy)?)$/.test(
+            new URL(request.url).pathname,
+          )
+        )
+          set.headers['cache-control'] = 'private, no-store'
+      })
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
+      )
+      .get('/parents/family-trial', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.familyTrial?.(parentActor(headers), 'read') ?? { state: 'hidden' }
+      })
+      .post(
+        '/parents/family-trial',
+        ({ headers, set, body }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.familyTrial?.(parentActor(headers), body.action) ?? { state: 'hidden' }
+        },
+        {
+          body: t.Object(
+            { action: t.Union([t.Literal('show'), t.Literal('activate')]) },
+            { additionalProperties: false },
+          ),
+        },
       )
       // Listagens por VITRINE: `?audience=adult|kids` (ausente → adult; inválido → 400).
       .onBeforeHandle(({ headers, query }) => {
@@ -286,33 +479,30 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       })
       .get(
         '/courses',
-        async ({ headers, query }) => {
-          const userId = resolveUserId(headers)
-          const accountId = resolveAccountId(headers)
-          const learner = query.learner ?? 'child'
-          // Curso para pais é da CONTA do responsável: a sessão de perfil não lista os dele.
-          if (learner === 'parents' && accountId !== userId) return { courses: [] }
-          return {
-            courses: await deps.listMyCourses.execute(
-              userId,
-              isPrivilegedActor(headers),
-              query.audience ?? 'adult',
-              accountId,
-              learner,
-            ),
-          }
-        },
+        ({ headers, query }) =>
+          deps.courseExecution.collection.list(
+            courseRequest(headers),
+            query.audience ?? 'adult',
+            query.learner ?? 'child',
+          ),
         { query: CourseListQuery },
       )
       // Catálogo "Todos os cursos" (published da audiência + flag hasAccess do aluno).
       .get(
         '/catalog',
-        async ({ headers, query }) => {
+        async ({ headers, query, set }) => {
           const userId = resolveUserId(headers)
           const accountId = resolveAccountId(headers)
           const learner = query.learner ?? 'child'
           // Curso para pais é da CONTA do responsável: a sessão de perfil não lista os dele.
-          if (learner === 'parents' && accountId !== userId) return { courses: [] }
+          if (learner === 'parents') {
+            set.headers['cache-control'] = 'private, no-store'
+            if (accountId !== userId) return { courses: [] }
+            return deps.courseExecution.parentCatalog.list(
+              courseRequest(headers),
+              query.audience ?? 'adult',
+            )
+          }
           return {
             courses: await deps.listCatalog.execute(
               userId,
@@ -320,6 +510,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               query.audience ?? 'adult',
               accountId,
               learner,
+              resolveCourseSession(headers),
             ),
           }
         },
@@ -347,40 +538,62 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // JWT p/ o app do aluno consumir num Server Component.
       .get(
         '/access',
-        async ({ headers, query }) => {
-          // TODA ref pedida volta no mapa: as de formato inválido (que não vão à query)
-          // recebem `false` EXPLÍCITO — em vez de sumir e o chamador não distinguir
-          // "sem acesso" de "ref descartada".
-          const requested = splitRequestedRefs(query.refs)
-          // Passe livre da equipe (mesma régua dos cursos): superadmin/admin/staff acessam
-          // TODO produto vendável (ex.: o Estúdio Completo) sem matrícula — testar/verificar
-          // o Kids como um aluno comprador. O `x-auth-user-role` é confiável (gateway).
-          if (isPrivilegedActor(headers)) {
-            const access: Record<string, boolean> = {}
-            for (const ref of requested) access[ref] = true
-            return { access }
-          }
-          const valid = parseAccessRefs(query.refs)
-          const audience = query.audience ?? 'kids'
-          const result = await deps.accessCheck.execute(
-            resolveAccountId(headers),
-            valid.map((ref) => creativeToolAccessRef(ref, audience)),
-          )
-          const validSet = new Set(valid)
-          const access: Record<string, boolean> = {}
-          // ⚠️ A chave-mestra (`all_courses`/`all_kids_courses`) é SÓ para CURSOS (decisão
-          // do usuário). Esta rota gateia PRODUTOS NÃO-CURSO vendidos à parte (Estúdio,
-          // e refs de comunidade), que exigem o PRÓPRIO acesso (`community`/matrícula
-          // específica) — por isso NÃO aplicamos a chave-mestra aqui. (O acesso a curso
-          // continua honrando a chave-mestra, mas pelo caminho do curso, não por esta rota.)
-          for (const ref of requested) {
-            access[ref] =
-              validSet.has(ref) &&
-              (result.grants.includes(creativeToolAccessRef(ref, audience)) ||
-                result.communities.includes(creativeToolAccessRef(ref, audience)))
-          }
-          return { access }
-        },
+        async ({ headers, query }) =>
+          withCreationSource(
+            deps.creationSource,
+            (async (): Promise<{ access: Record<string, boolean> }> => {
+              // TODA ref pedida volta no mapa: as de formato inválido (que não vão à query)
+              // recebem `false` EXPLÍCITO — em vez de sumir e o chamador não distinguir
+              // "sem acesso" de "ref descartada".
+              const requested = splitRequestedRefs(query.refs)
+              // Passe livre da equipe (mesma régua dos cursos): superadmin/admin/staff acessam
+              // TODO produto vendável (ex.: o Estúdio Completo) sem matrícula — testar/verificar
+              // o Kids como um aluno comprador. O `x-auth-user-role` é confiável (gateway).
+              if (isPrivilegedActor(headers)) {
+                const access: Record<string, boolean> = {}
+                for (const ref of requested) access[ref] = true
+                return { access }
+              }
+              const valid = parseAccessRefs(query.refs)
+              const audience = query.audience ?? 'kids'
+              const result = await deps.accessCheck.execute(
+                resolveAccountId(headers),
+                valid.map((ref) => creativeToolAccessRef(ref, audience)),
+                audience === 'kids' && headers['x-auth-kids-context'] === 'student'
+                  ? resolveUserId(headers)
+                  : undefined,
+                {
+                  adultTools:
+                    audience === 'adult' &&
+                    !headers['x-auth-kids-context'] &&
+                    resolveUserId(headers) === resolveAccountId(headers),
+                },
+              )
+              const validSet = new Set(valid)
+              const access: Record<string, boolean> = {}
+              // A chave de cursos, sozinha, não libera ferramentas. O serviço já inclui
+              // nas comunidades as oficinas cobertas pela assinatura vigente do perfil.
+              for (const ref of requested) {
+                access[ref] =
+                  validSet.has(ref) &&
+                  (result.grants.includes(creativeToolAccessRef(ref, audience)) ||
+                    result.communities.includes(creativeToolAccessRef(ref, audience)))
+              }
+              // P1-03: sombra só na sessão da própria criança, depois de decidida a resposta antiga.
+              if (
+                audience === 'kids' &&
+                headers['x-auth-kids-context'] === 'student' &&
+                headers['x-auth-impersonator-id'] === undefined
+              ) {
+                try {
+                  deps.accessShadow?.observeTools(resolveUserId(headers), access)
+                } catch {
+                  // A sombra nunca muda a resposta antiga (identidade incompleta só não é observada).
+                }
+              }
+              return { access }
+            })(),
+          ),
         { query: AccessQuery },
       )
       // Teto de PERFIS (kids) da CONTA — o app dos pais usa p/ travar o botão
@@ -395,7 +608,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // irmãos da mesma conta kids dividem o teto (o custo é por cliente, não por
       // perfil). Recusa é DOMÍNIO (200 + `allowed:false` + `scope`), não erro —
       // o BFF decide a UX (recado gentil do Zappy / fallback manual). Equipe
-      // (`isPrivilegedActor`) nunca é recusada, mas o uso é gravado (custo visível).
+      // usa a mesma cota da família paga; a dispensa comercial não cria créditos virtuais.
       .post(
         '/ai-usage/consume',
         async ({ headers, body, query }) => {
@@ -411,11 +624,29 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               body.feature.startsWith('pensa') ? 'pensa' : 'studio',
             )
           }
-          return deps.consumeAiUsage.execute(
-            resolveAccountId(headers),
-            body.feature,
-            isPrivilegedActor(headers),
-          )
+          // Conversa com IA desligada pelos pais ou pela regra do Zappy da escola (E6): recusa de
+          // DOMÍNIO, como a cota (o BFF mostra o recado e não chama o provedor). Nada é consumido.
+          // O escopo diz quem desligou (`parent` ou `school`), e a frase vai junto.
+          const blocked =
+            query.audience !== 'adult' && deps.parentControls
+              ? await deps.parentControls.aiChatBlock({
+                  userId: resolveUserId(headers),
+                  accountId: resolveAccountId(headers),
+                  privileged: isPrivilegedActor(headers),
+                })
+              : null
+          if (blocked) {
+            const credits = await deps.aiCredits.execute(resolveAccountId(headers), false)
+            return {
+              allowed: false,
+              scope: blocked.by,
+              message: blocked.message,
+              usedDay: credits.dayLimit - credits.dayRemaining,
+              usedMonth: credits.monthLimit - credits.monthRemaining,
+              credits,
+            }
+          }
+          return deps.consumeAiUsage.execute(resolveAccountId(headers), body.feature, false)
         },
         { body: AiUsageConsumeBody, query: AudienceQuery },
       )
@@ -430,12 +661,12 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             if (
               headers['x-auth-kids-context'] ||
               resolveUserId(headers) !== resolveAccountId(headers) ||
-              !deps.adultJourney
+              !deps.adultTools
             )
               throw new AccessDeniedError('Use sua conta adulta.')
-            await deps.adultJourney.assert(resolveUserId(headers), 'ai', isPrivilegedActor(headers))
+            await deps.adultTools.assert(resolveUserId(headers), 'ai', isPrivilegedActor(headers))
           }
-          return deps.aiCredits.execute(resolveAccountId(headers), isPrivilegedActor(headers))
+          return deps.aiCredits.execute(resolveAccountId(headers), false)
         },
         { query: AudienceQuery },
       )
@@ -463,6 +694,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, body }) => {
           assertMemberShellConsumer(headers['x-consumer-id'])
           await zappyActorAccess(body.actor)
+          // Pergunta nova só com a conversa liberada pelos pais (completar a já aceita segue).
+          const refusal = deps.parentControls
+            ? await deps.parentControls.aiChatRefusal(body.actor)
+            : null
+          if (refusal) throw new AccessDeniedError(refusal)
           return zappy().reserve({
             userId: body.actor.userId,
             accountId: body.actor.accountId,
@@ -534,19 +770,19 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // usuário (sem CheckAccess: qualquer conta ativa; sem perfil → zeros).
       // É do PERFIL (userId) — não usa accountId; o XP é da criança, não da conta.
       // `?ranking=true` inclui a colocação no ranking de XP da mesma vitrine.
+      .get('/kids/platform-context', async ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return ownGamification().platformContext(gamificationActor(headers, 'kids', 'read'))
+      })
       .get(
         '/gamification/me',
-        async ({ headers, query }) => {
-          const userId = resolveUserId(headers)
-          if (query.audience === 'kids' && isPrivilegedActor(headers))
-            resolveKidsStaffPreviewActor(headers)
-          // XP/streak/badges pelo PERFIL (userId); a coorte do ranking pela CONTA.
-          return deps.getGamification.execute(userId, resolveAccountId(headers), {
-            audience: query.audience ?? 'adult',
-            withRanking: query.ranking === 'true',
-            // Equipe não ranqueia (só cliente conta) — o service omite o ranking.
-            privileged: isPrivilegedActor(headers),
-          })
+        async ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().me(
+            gamificationActor(headers, query.audience, 'read'),
+            query.audience,
+            query.ranking === 'true',
+          )
         },
         { query: GamificationQuery },
       )
@@ -558,12 +794,19 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/studio/unlocks',
         async ({ headers, query }) =>
-          deps.getStudioUnlocks.execute(
-            resolveUserId(headers),
-            query.audience ?? 'kids',
-            resolveAccountId(headers),
-          ),
-        { query: AudienceQuery },
+          query.source === 'course'
+            ? deps.getStudioUnlocks.read(resolveUserId(headers), query.audience ?? 'kids', {
+                source: 'course',
+              })
+            : deps.getStudioUnlocks.execute(
+                resolveUserId(headers),
+                query.audience ?? 'kids',
+                resolveAccountId(headers),
+                studioAdultActor(headers, query.audience),
+              ),
+        {
+          query: t.Object({ ...AudienceQuery.properties, source: t.Optional(t.Literal('course')) }),
+        },
       )
       .get(
         '/studio/free-options',
@@ -622,15 +865,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // (resolveAccountId); equipe (privileged) vê todas as missões gated.
       .get(
         '/gamification/missions/me',
-        async ({ headers, query }) => {
-          const audience = query.audience ?? 'kids'
-          if (audience === 'kids' && isPrivilegedActor(headers))
-            resolveKidsStaffPreviewActor(headers)
-          return deps.getMissions.execute(
-            resolveUserId(headers),
-            resolveAccountId(headers),
-            audience,
-            isPrivilegedActor(headers),
+        async ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().missions(
+            gamificationActor(headers, query.audience, 'read'),
+            query.audience,
           )
         },
         { query: AudienceQuery },
@@ -638,14 +877,14 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // Resgata o prêmio (XP+moedas) de uma missão concluída (idempotente; 409 se não concluiu).
       .post(
         '/gamification/missions/:slug/claim',
-        async ({ headers, params, query }) =>
-          deps.claimMission.execute(
-            resolveUserId(headers),
-            resolveAccountId(headers),
-            query.audience ?? 'kids',
+        async ({ headers, params, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().claimMission(
+            gamificationActor(headers, query.audience),
+            query.audience,
             params.slug,
-            isPrivilegedActor(headers),
-          ),
+          )
+        },
         { params: MissionSlugParams, query: AudienceQuery },
       )
       // Abre o BAÚ de fim de unidade e paga o prêmio (idempotente; 409 se a unidade
@@ -653,15 +892,31 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // aula — agora é a criança que abre.
       .post(
         '/courses/:slug/units/:moduleId/chest/claim',
-        async ({ headers, params }) =>
-          deps.claimUnitChest.execute(
-            resolveUserId(headers),
-            resolveAccountId(headers),
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().unitChest(
+            gamificationActor(headers),
             params.slug,
             params.moduleId,
-            isPrivilegedActor(headers),
-          ),
+          )
+        },
         { params: UnitChestParams },
+      )
+      // Marco B (B5): o baú no fim de uma unidade da trilha (só a criança; todos os itens da
+      // unidade feitos; abre os baús dos módulos dos cursos dela e grava um por unidade e perfil).
+      // Na trilha sem unidades, a "Unidade 1" implícita tem o id da trilha.
+      .post(
+        '/band-tracks/:id/units/:unitId/chest/claim',
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().trackUnitChest(
+            gamificationActor(headers, 'kids'),
+            resolveCourseSession(headers),
+            params.id,
+            params.unitId,
+          )
+        },
+        { params: TrackUnitChestParams },
       )
       // Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco de missão
       // gated por estudio-completo. O service valida posse + playId no hub + não-self.
@@ -704,97 +959,77 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: AudienceQuery },
       )
-      // Compra 1 protetor de sequência com moedas (idempotente; 402 sem saldo; 409 no máximo).
+      // O protetor de sequência não é mais vendido (Famílias e Escolas, lote 3): a rota fica para
+      // o app antigo receber uma recusa clara (410) em vez de 404. Os já guardados seguem valendo
+      // (o protetor grátis do mês e as férias continuam).
       .post(
         '/gamification/streak-freeze/buy',
-        async ({ headers, query }) =>
-          deps.buyStreakFreeze.execute(
-            resolveUserId(headers),
-            query.audience ?? 'kids',
-            idempotencyKey(headers),
-            isPrivilegedActor(headers),
-          ),
+        () => {
+          throw new StreakFreezeRetiredError()
+        },
         { query: AudienceQuery },
       )
       // Agenda/limpa as férias (pausa a sequência sem culpa). `from=to=null` limpa.
       .put(
         '/gamification/vacation',
-        async ({ headers, body, query }) =>
-          deps.setVacation.execute(
-            resolveUserId(headers),
-            resolveAccountId(headers),
-            query.audience ?? 'kids',
-            body.from,
-            body.to,
-          ),
+        async ({ headers, body, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().vacation(
+            gamificationActor(headers, query.audience),
+            query.audience,
+            body,
+          )
+        },
         { body: VacationBody, query: AudienceQuery },
       )
       // Liga semanal: tier (resolvido lazy) + board da coorte por XP da semana.
       .get(
         '/gamification/league/me',
-        async ({ headers, query }) =>
-          deps.getLeague.execute(
-            resolveUserId(headers),
-            resolveAccountId(headers),
-            query.audience ?? 'kids',
-            isPrivilegedActor(headers),
-          ),
+        async ({ headers, query }) => {
+          if (!deps.currentRanking) throw new LearningIdentityUnavailableError()
+          return deps.currentRanking.league(
+            gamificationActor(headers, query.audience),
+            query.audience,
+          )
+        },
         { query: AudienceQuery },
       )
       .get(
         '/gamification/ranking',
-        async ({ query, headers }) =>
-          deps.getRankingLeaderboard.execute(resolveUserId(headers), resolveAccountId(headers), {
-            audience: query.audience ?? 'adult',
+        async ({ query, headers }) => {
+          if (!deps.currentRanking) throw new LearningIdentityUnavailableError()
+          return deps.currentRanking.monthly(gamificationActor(headers, query.audience, 'read'), {
+            audience: query.audience,
             limit: query.limit ?? 20,
             cursor: query.cursor,
-            privileged: isPrivilegedActor(headers),
-          }),
+          })
+        },
         { query: RankingQuery },
       )
       // ── Avatar (guarda-roupa por camadas) — recurso do PRÓPRIO perfil ───────
       // Estado: equipado + catálogo (owned/locked/price) + saldo Zappy (a lojinha).
       .get(
         '/avatar',
-        async ({ headers, query }) => {
-          const userId = resolveUserId(headers)
-          return deps.getAvatar.execute(
-            userId,
-            query.audience ?? 'kids',
-            isPrivilegedActor(headers),
-          )
-        },
+        async ({ headers, query }) =>
+          ownPersona().avatar(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       // Compra uma peça PAGA com moedas (idempotente; já possuída → no-op; sem saldo → 402).
       .post(
         '/avatar/parts/:partId/buy',
-        async ({ headers, params, query }) => {
-          const userId = resolveUserId(headers)
-          return deps.buyAvatarPart.execute(
-            userId,
-            query.audience ?? 'kids',
-            params.partId,
-            isPrivilegedActor(headers),
-          )
-        },
+        async ({ headers, params, query }) =>
+          ownPersona().buyAvatar(ownPersonaActor(headers), query.audience, params.partId),
         { params: AvatarPartParams, query: AudienceQuery },
       )
       // Salva a config equipada (ESTRITO: toda peça grátis OU possuída → senão 403/400).
       .put(
         '/avatar',
         async ({ headers, body, query }) => {
-          const userId = resolveUserId(headers)
-          const equipped = await deps.equipAvatar.execute(
-            userId,
-            resolveAccountId(headers),
-            query.audience ?? 'kids',
-            {
-              slots: body.slots,
-              ...(body.filter ? { filter: body.filter } : {}),
-              ...(body.framing ? { framing: body.framing } : {}),
-            },
-          )
+          const equipped = await ownPersona().equip(ownPersonaActor(headers), query.audience, {
+            slots: body.slots,
+            ...(body.filter ? { filter: body.filter } : {}),
+            ...(body.framing ? { framing: body.framing } : {}),
+          })
           return {
             equipped: equipped.slots,
             style: equipped.style,
@@ -808,18 +1043,35 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .put(
         '/avatar/photo',
         async ({ headers, body, query }) =>
-          deps.setAvatarPhoto.execute(
-            resolveUserId(headers),
-            resolveAccountId(headers),
-            query.audience ?? 'kids',
-            body.photoUrl,
-          ),
+          ownPersona().photo(ownPersonaActor(headers), query.audience, body.photoUrl),
         { body: AvatarPhotoBody, query: AudienceQuery },
       )
       // Perfil PÚBLICO de OUTRA criança (peer-viewable: qualquer aluno ativo lê). NÃO usa
       // CheckAccess — é recurso público da comunidade; o alvo é o `:profileId` (não o
       // viewer). Só dado de jogo (XP/ranking/conquistas-que-tem/avatar/quarto); o nome é
       // juntado pelo BFF (auth) e a flag dos pais gateia lá (404 se off).
+      .get(
+        '/profiles/:profileId/public/portfolio',
+        async ({ params, query, headers }) => {
+          if (!deps.kidsPeerAccess || !deps.publicPortfolio)
+            throw new AccessDeniedError('Perfil indisponível.')
+          return deps.kidsPeerAccess.read(
+            ownPersonaReadActor(headers),
+            [params.profileId],
+            async (ids) => {
+              if (!ids.includes(params.profileId))
+                throw new AccessDeniedError('Perfil indisponível.')
+              const result = await deps.publicPortfolio!.read(params.profileId, query.cursor)
+              if (!result) throw new LearningIdentityUnavailableError()
+              return result
+            },
+          )
+        },
+        {
+          params: PublicProfileParams,
+          query: t.Object({ cursor: t.Optional(t.String({ minLength: 1, maxLength: 1024 })) }),
+        },
+      )
       .get(
         '/profiles/:profileId/public',
         async ({ params, query, headers }) => {
@@ -828,7 +1080,35 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             (resolveUserId(headers) !== resolveAccountId(headers) || headers['x-auth-kids-context'])
           )
             throw new AccessDeniedError('Use sua conta adulta.')
-          return deps.getPublicProfile.execute(params.profileId, query.audience ?? 'kids')
+          if ((query.audience ?? 'kids') === 'kids') {
+            if (!deps.kidsPeerAccess) throw new AccessDeniedError('Perfil indisponível.')
+            return deps.kidsPeerAccess.read(
+              ownPersonaReadActor(headers),
+              [params.profileId],
+              async (ids) => {
+                if (!ids.includes(params.profileId))
+                  throw new AccessDeniedError('Perfil indisponível.')
+                const profile = await deps.getPublicProfile.execute(
+                  params.profileId,
+                  'kids',
+                  resolveUserId(headers),
+                  null,
+                )
+                const ranking =
+                  (await deps.currentRanking?.publicPosition(
+                    ownPersonaReadActor(headers),
+                    params.profileId,
+                  )) ?? null
+                return { ...profile, ranking }
+              },
+            )
+          }
+          return deps.getPublicProfile.execute(
+            params.profileId,
+            query.audience ?? 'kids',
+            // Trilhas por faixa (G1): quem vê (a criança fora do ranking não vê a posição).
+            headers['x-auth-user-id'] ? resolveUserId(headers) : undefined,
+          )
         },
         { params: PublicProfileParams, query: AudienceQuery },
       )
@@ -843,9 +1123,15 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           const audience = query.audience ?? 'kids'
           const ids = parseProfileIds(query.ids)
           const viewerId = resolveUserId(headers)
+          if (audience === 'kids') {
+            if (!deps.kidsPeerAccess) throw new AccessDeniedError('Perfis indisponíveis.')
+            return deps.kidsPeerAccess.read(ownPersonaReadActor(headers), ids, async (allowed) => ({
+              avatars: await deps.getAvatarsByProfiles.execute([...allowed], audience),
+            }))
+          }
           return {
             avatars: await deps.getAvatarsByProfiles.execute(
-              audience === 'adult' ? ids.filter((id) => id === viewerId) : ids,
+              ids.filter((id) => id === viewerId),
               audience,
             ),
           }
@@ -868,22 +1154,13 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
       .get(
         '/house',
-        async ({ headers, query, set }) => {
-          if (!deps.moradaHouse) {
-            set.status = 503
-            return { code: 'MORADA_UNAVAILABLE', message: 'Casa indisponível.' }
-          }
-          return deps.moradaHouse.read(resolveUserId(headers), query.audience ?? 'kids')
-        },
+        async ({ headers, query }) =>
+          ownPersona().house(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       .put(
         '/house',
         async ({ headers, query, body, set }) => {
-          if (!deps.moradaHouse) {
-            set.status = 503
-            return { code: 'MORADA_UNAVAILABLE', message: 'Casa indisponível.' }
-          }
           const parsed = MoradaHouseSchema.safeParse(body.house)
           if (!parsed.success) {
             set.status = 400
@@ -894,12 +1171,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             }
           }
           try {
-            return await deps.moradaHouse.save(
-              resolveUserId(headers),
-              resolveAccountId(headers),
-              query.audience ?? 'kids',
-              { house: parsed.data, revision: body.revision, scope: body.scope },
-            )
+            return await ownPersona().saveHouse(ownPersonaActor(headers), query.audience, {
+              house: parsed.data,
+              revision: body.revision,
+              scope: body.scope,
+            })
           } catch (error) {
             if (error instanceof MoradaConflictError) {
               set.status = 409
@@ -921,18 +1197,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // tem barras (`moveis/sofas/…`): vai no corpo, não no caminho.
       .post(
         '/house/buy',
-        async ({ headers, query, body, set }) => {
-          if (!deps.buyMoradaPiece) {
-            set.status = 503
-            return { code: 'MORADA_UNAVAILABLE', message: 'Casa indisponível.' }
-          }
-          return deps.buyMoradaPiece.execute(
-            resolveUserId(headers),
-            query.audience ?? 'kids',
-            body.pieceId,
-            isPrivilegedActor(headers),
-          )
-        },
+        async ({ headers, query, body }) =>
+          ownPersona().buyHouse(ownPersonaActor(headers), query.audience, body.pieceId),
         {
           query: AudienceQuery,
           body: t.Object({ pieceId: t.String({ minLength: 1, maxLength: 200 }) }),
@@ -942,21 +1208,16 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/room',
         async ({ headers, query }) =>
-          deps.getRoom.execute(
-            resolveUserId(headers),
-            query.audience ?? 'kids',
-            isPrivilegedActor(headers),
-          ),
+          ownPersona().room(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       // Salva o quarto montado (canonicalizado contra o inventário; só itens possuídos).
       .put(
         '/room',
         async ({ headers, body, query }) =>
-          deps.saveRoom.execute(
-            resolveUserId(headers),
-            resolveAccountId(headers),
-            query.audience ?? 'kids',
+          ownPersona().saveRoom(
+            ownPersonaActor(headers),
+            query.audience,
             // `rot`/cores/piso/luz chegam frouxos (number/string) — `canonicalizeRoomState`
             // é o portão (normaliza rot, valida a paleta e a posse). Repassa o corpo inteiro.
             body as RoomState,
@@ -967,56 +1228,138 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .post(
         '/room/items/:itemId/buy',
         async ({ headers, params, query }) =>
-          deps.buyRoomItem.execute(
-            resolveUserId(headers),
-            query.audience ?? 'kids',
-            params.itemId,
-            isPrivilegedActor(headers),
-          ),
+          ownPersona().buyRoom(ownPersonaActor(headers), query.audience, params.itemId),
         { params: RoomItemParams, query: AudienceQuery },
       )
-      // Resumo de progresso dos FILHOS (área dos pais, kids). A conta vem do header
-      // confiável `x-auth-user-id` (resolveUserId) — NÃO de query nem de resolveAccountId:
-      // em sessão de PERFIL (criança) o userId é o perfil → não bate com nenhum
-      // `account_id` → volta vazio (uma criança não enxerga os irmãos). O BFF chama isto
-      // atrás do portão de senha; os `profileIds` vêm do auth e o members filtra por conta.
+      // URL mantida para clientes existentes; cada perfil exige read_progress atual no Auth.
       .get(
         '/parents/children-stats',
-        async ({ headers, query }) => {
-          const accountId = resolveUserId(headers)
-          return {
-            children: await deps.childrenStats.execute(
-              accountId,
-              parseProfileIds(query.profileIds),
-              {
-                audience: query.audience ?? 'kids',
-              },
-            ),
-          }
+        async ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const actor = parentActor(headers)
+          if (query.audience && query.audience !== 'kids')
+            throw new ValidationError('O acompanhamento parental usa somente a área infantil.')
+          if (!deps.guardianChildrenStats) throw new ParentAuthorityUnavailableError()
+          return deps.guardianChildrenStats.execute(
+            actor,
+            query.profileIds?.split(',').map((id) => id.trim()) ?? [],
+          )
         },
         { query: ChildrenStatsQuery },
       )
+      // Mesa da família (15/12/2026): só a faixa de cada criança, para a bolinha do menu do
+      // Família. Mesma régua do resumo: `read_progress` atual de cada perfil no Auth.
+      .get(
+        '/parents/children-bands',
+        async ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.guardianChildBands) throw new ParentAuthorityUnavailableError()
+          return deps.guardianChildBands.execute(
+            parentActor(headers),
+            query.profileIds?.split(',').map((id) => id.trim()) ?? [],
+          )
+        },
+        { query: ChildrenStatsQuery },
+      )
+      // Controles por criança: sessão parental atual e manage_consents revalidados no Auth. Lote F:
+      // com vaga numa escola, `school` traz a vaga e a regra do Zappy da escola (ausente sem vaga; a
+      // vaga que não deu para ler vem como `seatUnavailable`, nunca ausente).
+      .get(
+        '/parents/children/:profileId/controls',
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const parentControls = requireParentControls()
+          const { controls, school } = await parentControls.readWithSchool(
+            parentActor(headers),
+            params.profileId,
+          )
+          // Trilhas por faixa (G1): o padrão do ranking pela faixa da idade (`controls.ranking`
+          // nulo) e, desde 07/12/2026, se o Zappy está hoje nas ferramentas (só os booleanos).
+          const [rankingDefault, zappyInTools] = await Promise.all([
+            parentControls.rankingDefault(params.profileId),
+            parentControls.zappyInTools(params.profileId),
+          ])
+          return school
+            ? { controls, rankingDefault, zappyInTools, school }
+            : { controls, rankingDefault, zappyInTools }
+        },
+        { params: ParentChildParams },
+      )
+      .put(
+        '/parents/children/:profileId/controls',
+        async ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const parentControls = requireParentControls()
+          const controls = await parentControls.save(parentActor(headers), params.profileId, body)
+          return { controls, rankingDefault: await parentControls.rankingDefault(params.profileId) }
+        },
+        { params: ParentChildParams, body: ParentControlsBody },
+      )
+      // Tempo de uso para responsáveis com read_progress atual, sem depender de gestão financeira.
+      .get(
+        '/parents/children/:profileId/usage',
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const usageTime = requireUsageTime()
+          return { usage: await usageTime.childUsage(parentActor(headers), params.profileId) }
+        },
+        { params: ParentChildParams },
+      )
+      // Tempo de uso da área da criança (lote 4): o batimento soma e diz se o limite chegou; a
+      // leitura (layout) só lê. Quem não conta (equipe, suporte) recebe o estado neutro.
+      .post(
+        '/usage/heartbeat',
+        async ({ headers, body }) =>
+          requireUsageTime().heartbeat(usageActor(headers), body.action, body.tabId),
+        { body: UsageHeartbeatBody },
+      )
+      .get('/usage/today', async ({ headers }) => requireUsageTime().today(usageActor(headers)))
       // Preferência do REPORT SEMANAL dos pais (opt-out). Keyada na CONTA — em
       // sessão de perfil o userId é o perfil e não acha pref nenhuma (a criança
       // não desliga o report dos pais); o BFF gateia atrás do portão de senha.
-      .get('/parents/report-prefs', async ({ headers }) =>
-        deps.parentReportPrefs.get(resolveUserId(headers)),
-      )
+      .get('/parents/report-prefs', async ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        parentActor(headers)
+        return deps.parentReportPrefs.getForCurrentParent(courseRequest(headers))
+      })
       .put(
         '/parents/report-prefs',
-        async ({ headers, body }) =>
-          deps.parentReportPrefs.set(resolveUserId(headers), body.disabled),
+        async ({ headers, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          parentActor(headers)
+          return deps.parentReportPrefs.setForCurrentParent(courseRequest(headers), body.disabled)
+        },
         { body: ParentReportPrefsBody },
       )
+      // "Minha lista" (proposta Família 1.8): o literal `saved` vence o `:slug` no roteador.
+      .get('/courses/saved', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.courseExecution.saved.list(courseRequest(headers))
+      })
+      // "Onde parei" do Seu percurso (Mesa da família, lote 4): as anotações da conta adulta em
+      // todos os cursos. O literal `next-steps` vence o `:slug`, como o `saved`.
+      .get('/courses/next-steps', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        if (!deps.courseExecution.nextStep?.list) throw new LearningIdentityUnavailableError()
+        return deps.courseExecution.nextStep.list(courseRequest(headers))
+      })
       .get(
         '/courses/:slug',
         async ({ headers, params, query }) => {
-          const userId = resolveUserId(headers)
-          return deps.getMyCourse.execute(
-            userId,
+          // C2: the badge projects the course only through the school source (the institution
+          // contract seat), never through an account license. Adult audience is never school.
+          if (headers['x-auth-kids-context'] === 'school') {
+            if (query.audience === 'adult' || !deps.schoolLearningRequest)
+              throw new LearningIdentityUnavailableError()
+            return deps.courseExecution.courses.schoolDetail(
+              deps.schoolLearningRequest(headers),
+              params.slug,
+            )
+          }
+          if (query.audience === 'adult') await assertCopyNotMoved(deps, params.slug)
+          return deps.courseExecution.courses.detail(
+            courseRequest(headers),
             params.slug,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
             query.audience,
           )
         },
@@ -1024,98 +1367,163 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
       .get(
         '/courses/:slug/progress',
-        async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return deps.getProgress.execute(
-            userId,
-            params.slug,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
-          )
-        },
+        ({ headers, params }) =>
+          deps.courseExecution.courses.progress(courseRequest(headers), params.slug),
         { params: SlugParams },
       )
       // Classificação do curso (1 por aluno+curso; ver SaveCourseRatingService).
       .get(
         '/courses/:slug/rating',
-        async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return {
-            rating: await deps.getCourseRating.execute(
-              userId,
-              params.slug,
-              isPrivilegedActor(headers),
-              resolveAccountId(headers),
-            ),
-          }
-        },
+        ({ headers, params }) =>
+          deps.courseExecution.courses.rating(courseRequest(headers), params.slug),
         { params: SlugParams },
       )
       .put(
         '/courses/:slug/rating',
         async ({ headers, params, body }) => {
-          const userId = resolveUserId(headers)
-          return deps.saveCourseRating.execute(
-            userId,
-            params.slug,
-            {
-              // Conversão nota↔ratingHalf SÓ aqui (entrada) e no mapper (saída).
-              ratingHalf: body.rating * 2,
-              comment: body.comment ?? null,
-              feedbackAnswers: body.feedbackAnswers ?? null,
-            },
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
-          )
+          return deps.courseExecution.courses.saveRating(courseRequest(headers), params.slug, {
+            // Conversão nota↔ratingHalf SÓ aqui (entrada) e no mapper (saída).
+            ratingHalf: body.rating * 2,
+            comment: body.comment ?? null,
+            feedbackAnswers: body.feedbackAnswers ?? null,
+          })
         },
         { body: CourseRatingBody, params: SlugParams },
+      )
+      // Guardar/tirar da "Minha lista": sem corpo, idempotentes, mesma identidade da classificação.
+      .put(
+        '/courses/:slug/saved',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.courseExecution.saved.save(courseRequest(headers), params.slug)
+        },
+        { params: SlugParams },
+      )
+      .delete(
+        '/courses/:slug/saved',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.courseExecution.saved.remove(courseRequest(headers), params.slug)
+        },
+        { params: SlugParams },
+      )
+      // O próximo passo do adulto (Realizador, 12/12/2026): "Parar e anotar onde parei" e "Leve
+      // uma ideia para casa". Só a conta adulta; texto vazio apaga.
+      .get(
+        '/courses/:slug/next-step',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep) throw new LearningIdentityUnavailableError()
+          return deps.courseExecution.nextStep.get(courseRequest(headers), params.slug)
+        },
+        { params: SlugParams },
+      )
+      .put(
+        '/courses/:slug/next-step',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep) throw new LearningIdentityUnavailableError()
+          const parsed = PutCourseNextStepBodySchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Revise a frase do próximo passo.')
+          return deps.courseExecution.nextStep.put(courseRequest(headers), params.slug, parsed.data)
+        },
+        { params: SlugParams, body: t.Unknown() },
+      )
+      // "Marcar como feita" (e desfazer) da ideia para casa do curso (Mesa da família, lote 4).
+      .patch(
+        '/courses/:slug/next-step/idea',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep?.markIdeaDone)
+            throw new LearningIdentityUnavailableError()
+          const parsed = MarkCourseIdeaDoneBodySchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Diga se a ideia foi feita.')
+          return deps.courseExecution.nextStep.markIdeaDone(
+            courseRequest(headers),
+            params.slug,
+            parsed.data,
+          )
+        },
+        { params: SlugParams, body: t.Unknown() },
       )
       .get(
         '/courses/:slug/lessons/:lessonId',
         async ({ headers, params, query }) => {
-          const userId = resolveUserId(headers)
-          return deps.getLesson.execute(
-            userId,
+          if (query.audience === 'adult')
+            await assertCopyNotMoved(deps, params.slug, params.lessonId)
+          return deps.execution.open(
+            learningRequest(headers),
             params.slug,
             params.lessonId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
             query.audience,
           )
         },
         { params: SlugLessonParams, query: AudienceQuery },
       )
+      // "Ler a transcrição" (Mesa da família, lote 4): o texto limpo dos vídeos da aula, lido sob
+      // demanda com o MESMO acesso da leitura da aula. Lista vazia = sem transcrição.
+      .get(
+        '/courses/:slug/lessons/:lessonId/transcripts',
+        async ({ headers, params, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.lessonTranscripts) throw new LearningIdentityUnavailableError()
+          if (query.audience === 'adult')
+            await assertCopyNotMoved(deps, params.slug, params.lessonId)
+          return deps.lessonTranscripts.read(
+            learningRequest(headers),
+            params.slug,
+            params.lessonId,
+            query.audience,
+          )
+        },
+        { params: SlugLessonParams, query: AudienceQuery },
+      )
+      // A dúvida sobre o curso inteiro (Mesa da família, lote 4): vai a Recados como a da aula,
+      // com o curso e o título do curso, sem aula nem parte.
+      .post(
+        '/courses/:slug/course-help',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.help) throw new LearningIdentityUnavailableError()
+          const parsed = CourseHelpRequestSchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Escreva a sua dúvida.')
+          return deps.courseExecution.help.ask(courseRequest(headers), params.slug, parsed.data)
+        },
+        { params: SlugParams, body: t.Unknown() },
+      )
       // Resolução de download de anexo (consumida SÓ pelo servidor do community —
       // a `storageRef` devolvida nunca deve ser repassada ao browser).
       .get(
         '/courses/:slug/lessons/:lessonId/attachments/:attachmentId/resolve',
-        async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return deps.resolveAttachment.execute(
-            userId,
+        ({ headers, params }) =>
+          deps.courseExecution.downloads.attachment(
+            courseRequest(headers),
             params.slug,
             params.lessonId,
             params.attachmentId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
-          )
-        },
+          ),
         { params: AttachmentResolveParams },
       )
       .post(
         '/internal/material-downloads',
         async ({ headers, body }) => {
           assertMemberShellConsumer(headers['x-consumer-id'])
-          return deps.recordMaterialDownload.execute({
-            userId: body.actor.userId,
-            accountId: body.actor.accountId,
-            courseSlug: body.courseSlug,
-            lessonId: body.lessonId,
-            attachmentId: body.attachmentId,
-            blockId: body.blockId,
-            itemId: body.itemId,
-            expectedRevision: body.expectedRevision,
-            expectedStorageRefHash: body.expectedStorageRefHash,
+          const { actor, requesterAccountId, session, ...command } = body,
+            captured = LearningCourseDeliveryActorSchema.parse(actor)
+          if (
+            (captured.kind === 'learner_profile' ? captured.actor.userId : captured.accountId) !==
+            requesterAccountId
+          )
+            throw new AccessDeniedError()
+          // Revisão da A4: a sessão verificada pelo BFF decide onde o curso vale, como nos caminhos
+          // com os cabeçalhos da sessão (a trilha do Escola e o canônico da Jornada no Família).
+          const request = await deps.courseExecution.materialActors.resolve(
+            captured,
+            resolveDeliveryCourseSession(captured.kind, session),
+          )
+          return deps.courseExecution.downloads.material(request, {
+            ...command,
+            readReceipt: LearningOwnReadReceiptSchema.parse(command.readReceipt),
           })
         },
         { body: MaterialDownloadBody },
@@ -1124,43 +1532,30 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // consumida SÓ pelo servidor do community; storageRef nunca vai ao browser).
       .get(
         '/courses/:slug/lessons/:lessonId/blocks/:blockId/ebook/resolve',
-        async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return deps.resolveEbook.execute(
-            userId,
+        ({ headers, params }) =>
+          deps.courseExecution.downloads.ebook(
+            courseRequest(headers),
             params.slug,
             params.lessonId,
             params.blockId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
-          )
-        },
+          ),
         { params: EbookResolveParams },
       )
       .post(
         '/lessons/:lessonId/complete',
         async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return deps.markComplete.execute(
-            userId,
-            params.lessonId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
-          )
+          return deps.execution.complete(learningRequest(headers), params.lessonId)
         },
         { params: LessonIdParams },
       )
       .put(
         '/courses/:slug/lessons/:lessonId/position',
         async ({ headers, params, body }) => {
-          const userId = resolveUserId(headers)
-          return deps.savePosition.execute(
-            userId,
+          return deps.execution.position(
+            learningRequest(headers),
             params.slug,
             params.lessonId,
             body.positionSeconds,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
           )
         },
         { body: VideoPositionBody, params: SlugLessonParams },
@@ -1169,15 +1564,15 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .post(
         '/lessons/:lessonId/blocks/:blockId/quiz-attempts',
         async ({ headers, params, body }) => {
-          const userId = resolveUserId(headers)
-          return deps.submitQuiz.execute(
-            userId,
+          return deps.execution.quiz(
+            learningRequest(headers),
             params.lessonId,
             params.blockId,
             body.answers,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
+            body.operationId,
+            body.revision,
             body.questionId,
+            body.explanation,
           )
         },
         { body: QuizAttemptBody, params: QuizAttemptParams },
@@ -1187,17 +1582,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .post(
         '/lessons/:lessonId/blocks/:blockId/studio-submission',
         async ({ headers, params, body, request }) => {
-          const userId = resolveUserId(headers)
-          return deps.submitStudio.execute(userId, params.lessonId, params.blockId, body.project, {
-            message: body.message ?? null,
-            messageSpoken: body.messageSpoken,
-            privileged: isPrivilegedActor(headers),
-            accountId: resolveAccountId(headers),
-            authorName: resolveStudentName(headers) || null,
-            kind: 'studio',
-            fingerprint: body.fingerprint ?? null,
-            signal: request.signal,
-          })
+          return deps.execution.submit(
+            learningRequest(headers),
+            { ...body, ...params, kind: 'studio', project: body.project },
+            { signal: request.signal },
+          )
         },
         { body: StudioSubmissionBody, params: StudioSubmissionParams },
       )
@@ -1206,13 +1595,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/lessons/:lessonId/blocks/:blockId/studio-submission',
         async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return deps.getOwnStudioSubmission.execute(
-            userId,
+          return deps.execution.ownSubmission(
+            learningRequest(headers),
             params.lessonId,
             params.blockId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
           )
         },
         { params: StudioSubmissionParams },
@@ -1222,17 +1608,12 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // pede um ou outro, nunca "o que estiver lá".
       .post(
         '/lessons/:lessonId/blocks/:blockId/pinta-submission',
-        async ({ headers, params, body }) => {
-          const userId = resolveUserId(headers)
-          return deps.submitStudio.execute(userId, params.lessonId, params.blockId, body.asset, {
-            message: body.message ?? null,
-            messageSpoken: body.messageSpoken,
-            privileged: isPrivilegedActor(headers),
-            accountId: resolveAccountId(headers),
-            authorName: resolveStudentName(headers) || null,
-            kind: 'pinta',
-            fingerprint: body.fingerprint ?? null,
-          })
+        async ({ headers, params, body, request }) => {
+          return deps.execution.submit(
+            learningRequest(headers),
+            { ...body, ...params, kind: 'pinta', project: body.asset },
+            { signal: request.signal },
+          )
         },
         { body: PintaSubmissionBody, params: StudioSubmissionParams },
       )
@@ -1240,13 +1621,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/lessons/:lessonId/blocks/:blockId/pinta-submission',
         async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          const { project } = await deps.getOwnStudioSubmission.execute(
-            userId,
+          const { project } = await deps.execution.ownSubmission(
+            learningRequest(headers),
             params.lessonId,
             params.blockId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
             'pinta',
           )
           // O campo se chama `asset` aqui: quem consome é o bloco de DESENHO, e chamar de
@@ -1261,17 +1639,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .post(
         '/lessons/:lessonId/blocks/:blockId/molda-submission',
         async ({ headers, params, body, request }) => {
-          const userId = resolveUserId(headers)
-          return deps.submitStudio.execute(userId, params.lessonId, params.blockId, body.scene, {
-            message: body.message ?? null,
-            messageSpoken: body.messageSpoken,
-            privileged: isPrivilegedActor(headers),
-            accountId: resolveAccountId(headers),
-            authorName: resolveStudentName(headers) || null,
-            kind: 'molda',
-            fingerprint: body.fingerprint ?? null,
-            signal: request.signal,
-          })
+          return deps.execution.submit(
+            learningRequest(headers),
+            { ...body, ...params, kind: 'molda', project: body.scene },
+            { signal: request.signal },
+          )
         },
         { body: MoldaSubmissionBody, params: StudioSubmissionParams },
       )
@@ -1279,17 +1651,37 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/lessons/:lessonId/blocks/:blockId/molda-submission',
         async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          const { project } = await deps.getOwnStudioSubmission.execute(
-            userId,
+          const { project } = await deps.execution.ownSubmission(
+            learningRequest(headers),
             params.lessonId,
             params.blockId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
             'molda',
           )
           // `scene`, como no corpo do POST: o front do bloco 3D não traduz nome de ida e volta.
           return { scene: project }
+        },
+        { params: StudioSubmissionParams },
+      )
+      .post(
+        '/lessons/:lessonId/blocks/:blockId/pensa-submission',
+        ({ headers, params, body, request }) =>
+          deps.execution.submit(
+            learningRequest(headers),
+            { ...body, ...params, kind: 'pensa', project: body.board },
+            { signal: request.signal },
+          ),
+        { body: PensaSubmissionBody, params: StudioSubmissionParams },
+      )
+      .get(
+        '/lessons/:lessonId/blocks/:blockId/pensa-submission',
+        async ({ headers, params }) => {
+          const { project } = await deps.execution.ownSubmission(
+            learningRequest(headers),
+            params.lessonId,
+            params.blockId,
+            'pensa',
+          )
+          return { board: project }
         },
         { params: StudioSubmissionParams },
       )
@@ -1298,33 +1690,20 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // rascunho local. `{ project: null }` = 1ª da cadeia / não enviou / independente.
       .get(
         '/lessons/:lessonId/blocks/:blockId/studio-carryover',
-        async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return deps.getStudioCarryover.execute(
-            userId,
-            params.lessonId,
-            params.blockId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
-          )
-        },
+        ({ headers, params }) =>
+          deps.execution.carryover(learningRequest(headers), params.lessonId, params.blockId),
         { params: StudioCarryoverParams },
       )
       .post(
         '/lessons/:lessonId/blocks/:blockId/studio-context',
         async ({ headers, params, body, query }) => {
-          if (!deps.openLessonStudio) throw new Error('Contexto do Estúdio não configurado')
-          return deps.openLessonStudio.execute({
-            audience: query.audience ?? 'kids',
-            userId:
-              query.audience === 'adult' ? resolveAdultLearnerId(headers) : resolveUserId(headers),
-            accountId: resolveAccountId(headers),
-            privileged: isPrivilegedActor(headers),
-            lessonId: params.lessonId,
-            blockId: params.blockId,
-            readOnly: Boolean(headers['x-auth-impersonator-id']),
-            confirm: body?.confirm,
-          })
+          return deps.execution.studioContext(
+            learningRequest(headers),
+            params.lessonId,
+            params.blockId,
+            query.audience ?? 'kids',
+            body?.confirm,
+          )
         },
         { params: StudioCarryoverParams, body: StudioLessonContextBody, query: AudienceQuery },
       )
@@ -1332,20 +1711,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         '/lessons/:lessonId/blocks/:blockId/studio-runtime',
         ({ headers, params, body, query, set }) => {
           set.headers['cache-control'] = 'private, no-store'
-          if (!deps.authorizeLessonRuntime)
-            throw new AccessDeniedError('O ambiente de execução ainda não está disponível.')
-          return deps.authorizeLessonRuntime.execute(
-            {
-              audience: query.audience ?? 'kids',
-              userId:
-                query.audience === 'adult'
-                  ? resolveAdultLearnerId(headers)
-                  : resolveUserId(headers),
-              accountId: resolveAccountId(headers),
-              privileged: isPrivilegedActor(headers),
-              readOnly: Boolean(headers['x-auth-impersonator-id']),
-            },
-            params,
+          return deps.execution.lessonRuntime(
+            learningRequest(headers),
+            params.lessonId,
+            params.blockId,
+            query.audience ?? 'kids',
             body,
           )
         },
@@ -1360,13 +1730,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/lessons/:lessonId/blocks/:blockId/pinta-carryover',
         async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          const { project } = await deps.getStudioCarryover.execute(
-            userId,
+          const { project } = await deps.execution.carryover(
+            learningRequest(headers),
             params.lessonId,
             params.blockId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
             'pinta',
           )
           return { asset: project }
@@ -1378,14 +1745,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // o member-shell chama ao montar o projeto do bloco.
       .get(
         '/lessons/:lessonId/blocks/:blockId/art-slots',
-        async ({ headers, params }) =>
-          deps.getArtSlots.execute(
-            resolveUserId(headers),
-            params.lessonId,
-            params.blockId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
-          ),
+        ({ headers, params }) =>
+          deps.execution.artSlots(learningRequest(headers), params.lessonId, params.blockId),
         { params: StudioCarryoverParams },
       )
       // Payload AUTORITATIVO da vitrine (Mural): o BFF chama no clique "Publicar no
@@ -1393,123 +1754,60 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // `{ eligible:false }` = bloco não é vitrine / desabilitado / aluno não enviou.
       .get(
         '/lessons/:lessonId/blocks/:blockId/showcase-payload',
-        async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return deps.getShowcasePayload.execute(
-            userId,
-            params.lessonId,
-            params.blockId,
-            isPrivilegedActor(headers),
-            resolveAccountId(headers),
-          )
-        },
+        ({ headers, params }) =>
+          deps.execution.showcase(learningRequest(headers), params.lessonId, params.blockId),
         { params: ShowcasePayloadParams },
-      )
-      // ── Conversas com o professor (canal de retorno) ─────────────────────────
-      // Caixa de entrada do aluno + responder + marcar lido + contador do sino. O
-      // aluno só RESPONDE a conversas SUAS (posse checada → 404 sem vazar); INICIAR é
-      // do professor (Entregas/recado) ou do sistema (Mural). Segregado por vitrine.
-      // `unread-count` vem ANTES de `:id` (rota estática não pode cair no param).
-      .get(
-        '/teacher-threads',
-        async ({ headers, query }) => {
-          const userId = resolveUserId(headers)
-          const limit = query.limit ?? 30
-          const offset = query.offset ?? 0
-          const page = await deps.teacherThreads.listForStudent(
-            userId,
-            query.audience ?? 'adult',
-            limit + 1,
-            offset,
-          )
-          return {
-            threads: page.slice(0, limit),
-            nextOffset: page.length > limit ? offset + limit : null,
-          }
-        },
-        { query: TeacherThreadsQuery },
-      )
-      .get(
-        '/teacher-threads/unread-count',
-        async ({ headers, query }) => {
-          const userId = resolveUserId(headers)
-          return deps.teacherThreads.unreadCountForStudent(userId, query.audience ?? 'adult')
-        },
-        { query: AudienceQuery },
-      )
-      .get(
-        '/teacher-threads/:id',
-        async ({ headers, params, query }) => {
-          const userId = resolveUserId(headers)
-          return deps.teacherThreads.getForStudent(
-            userId,
-            query.audience ?? 'adult',
-            params.id,
-            query.before,
-          )
-        },
-        { params: IdParams, query: TeacherThreadPageQuery },
-      )
-      .post(
-        '/teacher-threads/:id/messages',
-        async ({ headers, params, query, body }) => {
-          const userId = resolveUserId(headers)
-          return deps.teacherThreads.studentReply(
-            userId,
-            query.audience ?? 'adult',
-            params.id,
-            body.body,
-            { spoken: body.spoken },
-          )
-        },
-        { params: IdParams, query: AudienceQuery, body: TeacherThreadReplyBody },
-      )
-      .post(
-        '/teacher-threads/:id/read',
-        async ({ headers, params, query }) => {
-          const userId = resolveUserId(headers)
-          return deps.teacherThreads.markReadByStudent(userId, query.audience ?? 'adult', params.id)
-        },
-        { params: IdParams, query: AudienceQuery },
       )
       // Estado do bloco certificado p/ a UI (emitir vs baixar): `eligible` (aulas
       // anteriores concluídas) + `issued`/serial/data se já emitido.
       .get(
         '/lessons/:lessonId/blocks/:blockId/certificate',
-        async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          return deps.getCertificate.execute({
-            userId,
-            accountId: resolveAccountId(headers),
-            lessonId: params.lessonId,
-            blockId: params.blockId,
-            privileged: isPrivilegedActor(headers),
-          })
-        },
+        ({ headers, params }) =>
+          deps.courseExecution.certificates.state(
+            courseRequest(headers),
+            params.lessonId,
+            params.blockId,
+          ),
         { params: CertificateParams },
       )
       // Emite o certificado (idempotente por aluno+curso). O nome do aluno vem dos
-      // headers CONFIÁVEIS do gateway (perfil kids / conta), NÃO do corpo. Devolve o
+      // Auth atual do perfil Kids ou dos headers confiáveis da conta adulta, nunca do corpo. Devolve o
       // registro + a config do bloco (o BFF monta o PDF). 409 se não elegível.
       .post(
         '/lessons/:lessonId/blocks/:blockId/certificate',
-        async ({ headers, params }) => {
-          const userId = resolveUserId(headers)
-          const accountId = resolveAccountId(headers)
-          return deps.issueCertificate.execute({
-            userId,
-            accountId,
-            profileSession:
-              headers['x-auth-kids-context'] === 'student' ||
-              headers['x-auth-profile-name'] !== undefined ||
-              userId !== accountId,
-            lessonId: params.lessonId,
-            blockId: params.blockId,
-            studentName: resolveStudentName(headers),
-            privileged: isPrivilegedActor(headers),
-          })
-        },
+        ({ headers, params }) =>
+          deps.courseExecution.certificates.issue(
+            courseRequest(headers),
+            params.lessonId,
+            params.blockId,
+            resolveStudentName(headers),
+          ),
         { params: CertificateParams },
+      )
+      .get(
+        '/certificates',
+        ({ headers, query }) => {
+          if (Boolean(query.afterIssuedAt) !== Boolean(query.afterId))
+            throw new ValidationError('Cursor de certificados incompleto.')
+          return deps.courseExecution.certificates.list(
+            courseRequest(headers),
+            query.afterIssuedAt && query.afterId
+              ? { after: { issuedAt: query.afterIssuedAt, id: query.afterId } }
+              : undefined,
+          )
+        },
+        {
+          query: t.Object({
+            afterIssuedAt: t.Optional(t.String()),
+            afterId: t.Optional(t.String({ format: 'uuid' })),
+          }),
+        },
+      )
+      .get(
+        '/certificates/:id/export',
+        ({ headers, params }) =>
+          deps.courseExecution.certificates.exported(courseRequest(headers), params.id),
+        { params: t.Object({ id: t.String({ format: 'uuid' }) }) },
       )
   )
 }

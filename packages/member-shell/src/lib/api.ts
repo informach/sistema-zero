@@ -20,19 +20,29 @@ export interface ApiError {
   /** Só em `QUIZ_COOLDOWN` (429): ISO de quando o aluno pode refazer o quiz. */
   retryAfterMs?: number
   retryAvailableAt?: string
+  /**
+   * Os detalhes do envelope, quando o servidor manda um objeto (lote 15: `nextSlot` do
+   * `EXTRA_PROFILE_SLOT_TAKEN`, `changeId` do `PLAN_CHANGE_OPEN`, `reason` do
+   * `PLAN_CHANGE_NOT_ALLOWED`). Ausente nas outras respostas.
+   */
+  details?: Record<string, unknown>
 }
 
 function extractError(status: number, body: unknown): ApiError {
   const envelope = body as {
-    error?: { code?: string; message?: string }
+    error?: { code?: string; message?: string; details?: unknown }
     retryAvailableAt?: string
   } | null
+  const details = envelope?.error?.details
   return {
     status,
     code: envelope?.error?.code ?? CODIGO_SEM_ENVELOPE,
     message: envelope?.error?.message ?? FRASE_SEM_ENVELOPE,
     ...(typeof envelope?.retryAvailableAt === 'string'
       ? { retryAvailableAt: envelope.retryAvailableAt }
+      : {}),
+    ...(typeof details === 'object' && details !== null && !Array.isArray(details)
+      ? { details: details as Record<string, unknown> }
       : {}),
   }
 }

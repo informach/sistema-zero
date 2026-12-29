@@ -8,7 +8,11 @@
 
 <!-- current-selected-code-promotion -->
 
-**Promoção em andamento — itens 3, 4 e 15 escolhidos pela usuária (SP05, SP06 e SP28).** Pinta, bloco de aula Molda e código das cenas/quizzes estão integrados na candidata b046991a2 ([PR309](https://github.com/informach/sistema-zero/pull/309)). Qualificação dirigida aprovada em12/12grupos, incluindo conta/entrega Molda→Estúdio, destinos JavaScript/Python, SQL, tipos e navegador. Os três erros de formato de recibos foram corrigidos com dados preservados; o lint integral no GitHub passou em 18.676 arquivos. A candidata com esse formato ainda precisa passar no CI oficial completo. Sem merge ou deploy de aplicativo. Configuração conciliada por mudança exclusiva de watchPatterns, com plano posterior vazio. Não publicar cursos; preservar campanhas, certificados, CT03 e a frente concorrente de Famílias/Escolas. [Plano detalhado](2026-12-01-pinta-molda-cenas-promocao.md).
+**Concluído em produção em 01/12/2026 — itens 3, 4 e 15 (SP05, SP06 e parte de código de SP28).** Pinta com colisão corrigida; bloco de aula Molda completo no escopo de autoria, rascunho/conta, reabertura, entrega/revisão e material do Estúdio; código das 13 cenas e quizzes integrado até a entrada HTTP. [PR 309](https://github.com/informach/sistema-zero/pull/309), produção `d31741126`, árvore idêntica à candidata `a530e0482`.
+
+[CI integral](https://github.com/informach/sistema-zero/actions/runs/46615033849): **13/13 grupos**, tentativa 1. [Qualificação dirigida](https://github.com/informach/sistema-zero/actions/runs/46615021231): **12/12**. Suíte completa Members, plano vazio e equivalência aprovados. As três ondas de [Gateway](https://github.com/informach/sistema-zero/actions/runs/46628073122), [Members/Auth/comunidades](https://github.com/informach/sistema-zero/actions/runs/46629119331) e [Admin](https://github.com/informach/sistema-zero/actions/runs/46632210057) passaram. Seis serviços saudáveis na fonte nova e seis instâncias anteriores removidas.
+
+Aceite final às 11:13 UTC: saúde pública 3/3; migração oficial 0178 confirmada por hash e enums; **297 cursos integralmente preservados** nos metadados comparados, Jornada 4 e campanhas mantidas. **Nenhum curso importado, editado ou publicado.** Provas funcionais com fixtures isoladas no GitHub; confirmação produtiva somente leitura. Conteúdo permanece separado, LG03 na fase final e LG10/Arquipélago por último. [Recibo e limites do aceite](../qa/2026-12-01-pinta-molda-cenas-producao.md) · [Plano de execução](2026-12-01-pinta-molda-cenas-promocao.md).
 
 <!-- /current-selected-code-promotion -->
 
@@ -39,7 +43,7 @@ Toda instalação, teste, build, geração e renderização pesada permanece no 
 Priorizar a integração, qualificação e implantação das entregas que dependem somente de código. Tudo o que exige elaboração de aulas, vídeos, atividades, arte, desenho de mundo, curadoria ou construção de conteúdo fica para a fase final. Essa dependência determina a ordem; o número do lote não determina o próximo trabalho.
 
 1. **Fila técnica CT01–CT05 concluída em produção.** Código integrado, provas, fontes implantadas e aceite reconciliados; fechamento confirmado em30/11, sem repetir implantações aprovadas. Os lotes LG01, LG02, LG04, LG05, LG06, LG07 e LG08 já constam como concluídos em produção, e LG09 como qualificada por simulação. Esses estados não significam que toda observação técnica residual esteja encerrada e não justificam repetir deploys já comprovados. A fila técnica foi reconstruída a partir das 21 frentes do levantamento original, da matriz ampliada e das implantações conferidas: [rastreio e execução CT01–CT05](2026-11-29-retomada-tecnica-do-levantamento.md).
-2. **Fila técnica ampliada da staging — próxima prioridade.** Preparar reconciliação de fontes, migrações e variáveis, preservando a produção atual. Priorizar correções financeiras SP01–03, moderação SP04, Pinta SP05 e bloco de aula Molda SP06; concluir os itens parciais familiares pela etapa ativa P1-02, com a outra frente, sem liberar oferta incompleta. [Inventário global com 33 itens e classificação de completude](../qa/2026-11-30-staging-versus-producao.md). Aprovação de uma candidata/CI e aceite em produção continuam obrigatórios; esta auditoria não autoriza merge integral de staging.
+2. **Fila técnica ampliada da staging — próxima prioridade.** Preparar reconciliação de fontes, migrações e variáveis, preservando a produção atual. SP05, SP06 e a parte de código de SP28 foram promovidos em 01/12. Priorizar agora correções financeiras SP01–03 e moderação SP04; concluir os itens parciais familiares pela etapa ativa P1-02, com a outra frente, sem liberar oferta incompleta. [Inventário global com 33 itens e classificação de completude](../qa/2026-11-30-staging-versus-producao.md). Aprovação de uma candidata/CI e aceite em produção continuam obrigatórios; esta auditoria não autoriza merge integral de staging.
 3. **Fase final: LG03 e demais entregas dependentes de conteúdo.** Aulas, vídeos, materiais, atividades, curadoria dos exemplos e seu encaixe na Jornada aguardam elaboração e prontidão. LG03 deixa de ser a próxima frente e não bloqueia o trabalho de código. A leitura de 30/11 atualizou o cadastro: Pinta permanece em rascunho nos dois ambientes/públicos; Moedas Kids está publicado 2/2 na staging e em rascunho 0/1 em produção.
 4. **Por último: LG10 — Arquipélago V2.** O mundo ainda não está pronto para integrar. Aguardar sua construção e validação pela frente responsável, além da conclusão das entregas anteriores, para integrar e estrear preservando progresso, casa e itens.
 
@@ -172,7 +176,7 @@ Entradas posteriores ao plano: o apelido infantil editável e a correção de ro
 
 Na primeira consulta de 23/11, **A Ilha do Farol** estava em rascunho com 0/3 aulas publicadas; **O Jardim Secreto**, com 0/2; **Meu primeiro desenho no Pinta** e **Moedas no caminho**, com 0/1 cada. Uma nova leitura de produção às 00:08 UTC de 24/11 (21:08 de 23/11 em São Paulo) confirmou **A Ilha do Farol publicada com 3/3 aulas em Kids e Adultos**, por outra frente. Members, Admin e Kids receberam o ajuste de 32 falas em `8d87bbff8`, já incorporado à LG01. **Transformando o vilão em aliado** já estava publicado com 7/7 aulas e não é uma publicação nova desta etapa.
 
-**Conferência de 27/11, 11:11 UTC (08:11 em São Paulo):** consulta GET ao Members de produção confirmou Ilha do Farol 3/3 e **Jardim Secreto 2/2 publicados nos dois públicos**. [Recibo de publicação do Jardim](../aulas-interativas/faisca/o-jardim-secreto/publicacao-production.json). Pinta e Moedas permanecem em rascunho, com 0/1 aula em cada público. Moedas tem duas aulas cadastradas em staging; seu [recibo](../aulas-interativas/faisca/poder-moedas-no-caminho/publicacao-staging.json) ainda registra vídeos provisórios, que não autorizam publicação em produção. Materiais e roteiros seguem o trabalho da LG03.
+**Conferência de 27/11, 11:11 UTC (08:11 em São Paulo):** consulta GET ao Members de produção confirmou Ilha do Farol 3/3 e **Jardim Secreto 2/2 publicados nos dois públicos**. [Recibo de publicação do Jardim](../aulas-interativas/arquivados/o-jardim-secreto/publicacao-production.json). Pinta e Moedas permanecem em rascunho, com 0/1 aula em cada público. Moedas tem duas aulas cadastradas em staging; seu [recibo](../aulas-interativas/arquivados/poder-moedas-no-caminho/publicacao-staging.json) ainda registra vídeos provisórios, que não autorizam publicação em produção. Materiais e roteiros seguem o trabalho da LG03.
 
 A proposta posterior do Construtor está no PR #287, em rascunho, com seis protótipos nativos e apoio de telas/reinício preparado. Sua receita Windows foi corrigida em `61de040ee`, preservando os projetos. Esse currículo segue revisão própria: importar e avaliar na interface/WebGL, concluir artes 3D e avaliação de aparelhos, fechar a matriz pedagógica e só então reescrever/publicar roteiros, manifestos e materiais. A prioridade dos cursos já listados na LG03 permanece. [Revisão e limites dos protótipos](../qa/2026-11-24-lg02-aquecimento-seguro.md).
 
@@ -421,22 +425,31 @@ Candidata final b046991a2, PR309. A qualificação dirigida46606368564 aprovou12
 
 Ainda sem merge/deploy de aplicação. A configuração está conciliada (plano anterior com delta zero). A referência para preservação dos cursos é a leitura SQL readonly completa de297ids únicos, fonte d726d4cd, migration0177. A paginação anterior do Admin tinha uma linha duplicada; os296registros únicos dela coincidem com a referência completa. Nenhum curso será publicado por esta entrega. Detalhes no [plano de execução](2026-12-01-pinta-molda-cenas-promocao.md).
 
+
+<!-- scene-manifest-cleanup-audit -->
+
+## Conferência para limpeza de cenas — 01/12/2026
+
+Conferência concluída dos **84 manifestos previstos na staging `984273ef`**, em23 pastas de cursos. O checkout local `da7d0d3f` tem80 manifestos e história divergente (54 commits exclusivos locais/297 remotos), além de trabalho em curso; a auditoria leu a revisão remota sem reset/merge ou sincronização do checkout. Quatro manifestos adicionais são de A Tartaruga e Minha primeira peça.
+
+**Meu Jeito usa somente as cenas novas:** oito cenas de atividade e24 previsões. Elas estão vinculadas aos manifestos remotos e não são órfãs. Catálogo produtivo:81 cenas de atividade e70 de quiz; os manifestos vigentes usam 50 e 67, respectivamente. **31 cenas de atividade e3 de quiz são candidatas por ausência de referência direta**, incluindo 13 que deixam de ser usadas após a reescrita de Meu Jeito. Não houve exclusão de código nem publicação de conteúdo. Antes da limpeza, conferir aulas cadastradas/revisões/retomadas reais e dependências compartilhadas. Testes pesados somente no GitHub.
+
+[Relatório, IDs e lista completa dos manifestos](../../.audits/architectural-analysis-2026-12-01-cenas-manifestos.md).
+
+<!-- /scene-manifest-cleanup-audit -->
+
 <!-- morada-release-checkpoint -->
 
-### Quarto, troféus e cenas — atualização da promoção
+### Quarto, troféus e cenas — concluído em produção
 
-R2 concluído nos dois buckets: 6.693 arquivos por bucket, dez novos enviados, catálogo idêntico e hashes verificados. Arte integrada à main de artes-3d; secrets temporários removidos.
+Publicado e aceito em 01ef34e39fa68cef78212fd37acbef079156cbd6, PR312. CI oficial46801183949:17/17; plano46801183956 vazio; ondas46807806621 e46808824002 aprovadas. Sete serviços saudáveis, predecessores retirados e Jornada4 preservada. Código já presente na staging; fechamento de histórico/recibos no PR317, com os avanços concorrentes preservados e nenhuma alteração funcional diante da staging. Seu deploy segue o CI.
 
-Quarto e Construir existentes publicados em63db485727 pelas ondas46753133796 e46755049086, com saúde e predecessores retirados. Jornada4 e10 casas/218 instâncias preservadas. O aceite Kids encontrou cache CORS entre aplicativos; a correção foi aprovada com R2 real e navegador em46764390386, mas ainda aguarda promoção.
+R2 concluído e verificado:6.693 arquivos em cada bucket privado, dez novos enviados por bucket, catálogo idêntico. Arte integrada à main de artes-3d e credenciais temporárias removidas.
 
-Limpeza candidata:29 cenas e3 quizzes sem uso retirados,50 comandos e6 conexões exclusivos removidos;52 cenas/67 previsões mantidas, incluindo as8 novas de Meu Jeito e suas24 previsões. Consulta readonly mais recente: zero referências aos32 IDs, cargas/metadados dos297/304 cursos preservados, nenhuma escrita. Nenhum curso publicado.
+Limpeza concluída:29 cenas e três quizzes retirados;52 cenas/67 previsões preservadas, incluindo Meu Jeito novo (oito/24). Fontes e derivados atuais sincronizados, geradores/prévia antigos retirados. Nenhum curso cadastrado alterado ou publicado.
 
-Kids qualificado em46768137826: tipos,1.723 testes e estilo. O CI46769361177 passou nos16 grupos especializados e nos testes web/serviços, mas encontrou uma expectativa antiga do Studio sobre Meu Jeito. A correção já existente na staging passou1.363 testes Blockly/41.417 asserções, tipos e estilo em46778584607.
+Aceite publicado Comunidade → Kids com cache normal: Casa guardada/Salvo, vitrine/modelos/texturas carregados, zero erros de console e46/82 GET R2 todos200. Sem compra, colocação de peça ou salvamento manual. Conferência posterior preservou10 casas/218 instâncias, fingerprint idêntico e nenhuma perda/alteração/escrita pelo probe.297/304 cursos, zero referências aos IDs retirados e cargas/metadados preservados.
 
-Autoria completa qualificada em46788204728:1.022 testes Docs,3.545 Core,1.369 Blockly, tipos Studio,51 manifestos sem avisos,305 clipes/63 aulas sem erros e estilo integral. Fontes/derivados novos sincronizados da staging, geração antiga e prévia Jardim retiradas. A retirada passou também1.232 testes na staging e foi integrada pelo PR315 em77c270ea9. Corpus produtivo63; nenhum curso publicado. Faltam CI oficial17/17, plano, promoção e aceite publicado da limpeza/CORS. Testes pesados somente no GitHub.
-
-Inventário de repertório atualizado e qualificado em46789418710:2.870 testes Arquipélago, tipos/build e ensaios reais de salvamento, duas abas, física e construção. Só a fonte Meu Jeito mudou;128 atividades preservadas, sem publicação. A candidata seguinte precisa CI oficial integral novo; a rodada anterior encontrou somente esse inventário até agora, com os quatro grupos de tipos e seis outros grupos já aprovados.
-
-Os quatro fixtures passaram em estilo, tipos e na suíte completa de banco Members em46799385324, após isolar três bancos e corrigir a posição de um bloco. O restante da prova SQL isolada será repetido com o Chromium exato do Pensa; o workflow oficial permanece inalterado. Fonte sem mudanças de runtime, asserções e proteção de clientes preservadas. Os16 grupos especializados e as suítes gerais anteriores ao banco já passaram99042dafc; a candidata final exige nova rodada oficial integral. Nenhum curso publicado ou processo pesado local.
+Testes pesados somente no GitHub. Checkout compartilhado54/WIP e Pinta original preservados; próxima integração pelo checkout limpo sistema-zero-staging-parity. Planos:2026-12-01-quarto-cenas-staging.md e2026-12-01-limpeza-de-cenas.md. LG03, LG10 e Arquipélago V2 continuam por último por dependerem de conteúdo.
 
 <!-- /morada-release-checkpoint -->

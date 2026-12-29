@@ -153,25 +153,34 @@ describe('Members HTTP — consumo do aluno', () => {
   test('fim do prazo preserva progresso e a chave-mestra kids mantém o curso acessível', async () => {
     const { app, courses, entitlements, clockRef } = buildApp()
     const course = seedSampleCourse(courses, 'desafio-temporario', 'published', 'kids')
+    // Curso Kids é estudado pelo PERFIL da criança (sessão de estudo); a matrícula é da CONTA.
+    const PROFILE = '11111111-1111-4111-8111-1111111111aa'
+    const kidHeaders = { 'x-auth-user-id': PROFILE, 'x-auth-account-id': USER }
     grantLifetime(entitlements, {
       userId: USER,
       courseRef: course.slug,
       expiresAt: new Date('2026-06-03T00:00:00.000Z'),
       key: 'payment:temporary',
     })
-    const completed = await app.handle(
-      new Request(`http://localhost/members/lessons/${course.lessonIds[0]}/complete`, {
-        method: 'POST',
-        headers: authHeaders(),
-      }),
-    )
+    const complete = (headers: Record<string, string>) =>
+      app.handle(
+        new Request(`http://localhost/members/lessons/${course.lessonIds[0]}/complete`, {
+          method: 'POST',
+          headers,
+        }),
+      )
+    // Com a matrícula vigente o perfil abre o curso; a conta adulta sozinha (sem o perfil) não
+    // vira aluna do curso Kids, mesmo sendo a dona da matrícula.
+    expect((await get(app, `/members/courses/${course.slug}`, kidHeaders)).status).toBe(200)
+    expect((await get(app, `/members/courses/${course.slug}`, authHeaders())).status).toBe(403)
+    const completed = await complete(kidHeaders)
     expect(completed.status).toBe(200)
 
     clockRef.now = new Date('2026-06-04T00:00:00.000Z')
-    expect((await get(app, `/members/courses/${course.slug}`, authHeaders())).status).toBe(403)
+    expect((await get(app, `/members/courses/${course.slug}`, kidHeaders)).status).toBe(403)
 
     grantAllKidsCourses(entitlements, { userId: USER, now: clockRef.now })
-    const detail = await get(app, `/members/courses/${course.slug}`, authHeaders())
+    const detail = await get(app, `/members/courses/${course.slug}`, kidHeaders)
     expect(detail.status).toBe(200)
     expect((await readJson(detail)).progress).toMatchObject({
       completedLessons: 1,
@@ -366,7 +375,7 @@ describe('Members HTTP — webhooks', () => {
   })
 
   test('compra do Desafio de 30 dias concede Mural pleno temporário e visitante permanente', async () => {
-    const { app, catalog, entitlements, hubCalls } = buildApp()
+    const { app, catalog, entitlements } = buildApp()
     const offerSlug = 'desafio-primeiro-jogo-30-dias'
     catalog.set(offerSlug, offerWithMural(offerSlug, 'desafio-primeiro-jogo'))
     const body = JSON.stringify({
@@ -396,11 +405,10 @@ describe('Members HTTP — webhooks', () => {
         (e) => e.courseRef,
       ),
     ).toEqual([MURAL_VISITOR_REF])
-    expect(hubCalls).toEqual([{ userId: USER, event: 'grant' }])
   })
 
   test('grant assinado concede acesso; reentrega (mesmo delivery) deduplica', async () => {
-    const { app, courses, catalog, hubCalls } = buildApp()
+    const { app, courses, catalog } = buildApp()
     const course = seedSampleCourse(courses)
     catalog.set('offer-x', offerWithCourse('offer-x', course.slug))
     const body = JSON.stringify({ userId: USER, offerRef: 'offer-x', paymentId: 'pay-1' })
@@ -428,7 +436,6 @@ describe('Members HTTP — webhooks', () => {
     expect((await readJson(r2)).deduped).toBe(true)
 
     // O hub é notificado UMA vez (no grant); a reentrega deduplicada sai antes do notify.
-    expect(hubCalls).toEqual([{ userId: USER, event: 'grant' }])
   })
 
   test('grant de oferta não resolvida → 502 e NÃO deduplica (retry re-tenta)', async () => {
@@ -516,7 +523,7 @@ describe('Members HTTP — webhooks', () => {
   })
 
   test('cancelamento de assinatura revoga o acesso do aluno', async () => {
-    const { app, courses, catalog, hubCalls } = buildApp()
+    const { app, courses, catalog } = buildApp()
     const course = seedSampleCourse(courses)
     catalog.set('offer-sub', offerWithCourse('offer-sub', course.slug))
 
@@ -547,6 +554,5 @@ describe('Members HTTP — webhooks', () => {
     expect((await readJson(cancel)).affected).toBe(1)
 
     expect((await get(app, `/members/courses/${course.slug}`, authHeaders())).status).toBe(403)
-    expect(hubCalls).toContainEqual({ userId: USER, event: 'canceled' })
   })
 })

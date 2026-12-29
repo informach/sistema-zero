@@ -1,0 +1,162 @@
+import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
+import { familyCourseSupplements } from '../../src/domain/access-rights/access-facts'
+import { TRIAL_MS } from '../../src/domain/access-rights/family-trial'
+import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import {
+  adultFamilyPackageUntilOn,
+  familyPackageIntervalsOn,
+  learnerFamilyPackageUntilOn,
+} from '../../src/infrastructure/persistence/drizzle/adult-family-package'
+import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
+import { createFamilyTrial } from '../../src/infrastructure/persistence/drizzle/family-trial'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+test.skipIf(!accessRightsDatabaseUrl)(
+  'convite e ativação únicos por família, licenças por perfil e fim do teste',
+  async () => {
+    const store = await openAccessRightsDatabase()
+    try {
+      const { db } = store.connection
+      let familyId = randomUUID()
+      const profileIds = [randomUUID(), randomUUID()],
+        accountId = randomUUID()
+      const actor = { userId: accountId, sessionId: randomUUID() }
+      let now = Date.now()
+      const proof = () => ({
+        accountId,
+        checkedAt: new Date(now).toISOString(),
+        validUntil: new Date(now + 1200).toISOString(),
+      })
+      let profiles = profileIds
+      let selected = profileIds.slice(0, 1)
+      const trial = createFamilyTrial(
+        db,
+        {
+          checkoutScope: async () => ({
+            op: 'checkout_scope',
+            ...proof(),
+            family: { familyId, familyVersion: 1, profileIds: profiles, legacyAccountIds: [] },
+          }),
+          selectionScope: async () => ({
+            op: 'selection_scope',
+            ...proof(),
+            familyId,
+            profileIds: selected,
+            allowed: true,
+          }),
+        },
+        {
+          read: async (request) => ({
+            state: 'resolved',
+            request,
+            ...proof(),
+            userVersion: 1,
+            role: 'customer',
+          }),
+        },
+        () => new Date(now),
+      )
+      expect(await trial(actor, 'activate')).toEqual({ state: 'hidden' })
+      selected = profileIds
+      expect(await trial(actor, 'read')).toEqual({ state: 'available', invite: true })
+      const shown = await Promise.all([trial(actor, 'show'), trial(actor, 'show')])
+      expect(shown.filter((s) => 'invite' in s && s.invite)).toHaveLength(1)
+      expect(await trial(actor, 'read')).toEqual({ state: 'available', invite: false })
+      now += 86400000
+      const [a, b] = await Promise.all([trial(actor, 'activate'), trial(actor, 'activate')])
+      expect(a).toEqual(b)
+      expect(a).toEqual({
+        state: 'active',
+        startedAt: new Date(now).toISOString(),
+        endsAt: new Date(now + TRIAL_MS).toISOString(),
+      })
+      const adultAccess = (ids: string[], at: number, lock = false) =>
+        db.transaction((tx) => adultFamilyPackageUntilOn(tx, ids, new Date(at).toISOString(), lock))
+      const learnerAccess = (profileId: string, at: number) =>
+        db.transaction((tx) =>
+          learnerFamilyPackageUntilOn(tx, familyId, profileId, new Date(at).toISOString()),
+        )
+      expect(await learnerAccess(randomUUID(), now)).toBeNull()
+      for (const id of profileIds) {
+        expect(await learnerAccess(id, now)).toBe(now + TRIAL_MS)
+        expect(await learnerAccess(id, now + TRIAL_MS)).toBeNull()
+      }
+      expect(await trial(actor, 'read')).toEqual(a)
+      expect(await adultAccess([familyId], now - 1)).toBeNull()
+      expect(await adultAccess([randomUUID()], now)).toBeNull()
+      expect(await adultAccess([familyId], now)).toBe(now + TRIAL_MS)
+      expect(await adultAccess([randomUUID(), familyId], now + TRIAL_MS - 1, true)).toBe(
+        now + TRIAL_MS,
+      )
+      expect(await adultAccess([familyId], now + TRIAL_MS)).toBeNull()
+      // MP-11 (Passo 2): o período do pacote entra no T do jogo do adulto, também depois do fim.
+      const trialPeriod = {
+        startsAt: new Date(now).toISOString(),
+        endsAt: new Date(now + TRIAL_MS).toISOString(),
+      }
+      expect(await familyPackageIntervalsOn(db, [familyId])).toMatchObject([trialPeriod])
+      expect(await familyPackageIntervalsOn(db, [randomUUID(), familyId])).toMatchObject([
+        trialPeriod,
+      ])
+      expect(await familyPackageIntervalsOn(db, [randomUUID()])).toEqual([])
+      expect(await familyPackageIntervalsOn(db, [])).toEqual([])
+      const rights = new DrizzleAccessRightsRepository(db)
+      for (const profileId of profileIds) {
+        const evidence = await rights.profileEvidence(profileId)
+        const selection = {
+          profileId,
+          action: 'read' as const,
+          resource: { kind: 'course' as const, courseId: randomUUID() },
+        }
+        expect(licenseCoverage(selection, evidence, new Date(now)).state).toBe('covered')
+        expect(
+          licenseCoverage(
+            selection,
+            familyCourseSupplements(evidence, profileId, familyId),
+            new Date(now),
+          ).state,
+        ).toBe('covered')
+        expect(familyCourseSupplements(evidence, profileId, randomUUID())).toHaveLength(0)
+        expect(licenseCoverage(selection, evidence, new Date(now + TRIAL_MS)).state).not.toBe(
+          'covered',
+        )
+        for (const tool of ['pinta', 'molda', 'pensa', 'studio'] as const) {
+          expect(
+            licenseCoverage(
+              { profileId, resource: { kind: 'free_tool', tool }, action: 'start' },
+              evidence,
+              new Date(now),
+            ).state,
+          ).toBe('covered')
+        }
+      }
+      now += TRIAL_MS
+      expect(await trial(actor, 'activate')).toEqual({ state: 'expired' })
+      familyId = randomUUID()
+      profiles = []
+      selected = []
+      const list = () =>
+        new DrizzleFamilyProfileSourcesReader(db).list(familyId, new Date(now), () => {}, {
+          cursor: null,
+          limit: 10,
+        })
+      expect((await list()).sources).toHaveLength(0)
+      expect((await trial(actor, 'activate')).state).toBe('active')
+      const available = (await list()).sources
+      expect(available).toHaveLength(1)
+      expect(available[0]).toMatchObject({
+        profileCapacity: 1,
+        allocated: 0,
+        endsAt: new Date(now + TRIAL_MS).toISOString(),
+      })
+      now += TRIAL_MS
+      expect((await list()).sources).toHaveLength(0)
+      expect((await trial(actor, 'activate')).state).toBe('expired')
+    } finally {
+      await store.close()
+    }
+  },
+  120000,
+)

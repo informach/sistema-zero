@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber",
+  "key": "missao-saber-inventor-passos-independentes",
+  "contentVersion": 3,
+  "content": {
+    "title": "Contar caminhos com passos independentes",
+    "description": "Organize uma solução respeitando as dependências entre os passos.",
+    "objectives": [
+      {
+        "key": "objetivo-principal",
+        "observableResult": "Distinguir passos independentes de passos que dependem de resultados anteriores.",
+        "criterionKeys": ["resolver-desafio"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resolver-desafio",
+        "statement": "Distinguir passos independentes de passos que dependem de resultados anteriores.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["dividir", "planejar"],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF01CO03",
+        "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+        "practice": "playing"
+      }
+    ],
+    "startingInstructions": "Você vai contar caminhos que passam por um ponto do meio. Organize os passos. Alguns podem trocar de lugar. Use as dicas se precisar. Você pode salvar e continuar depois.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Mais de uma ordem está correta. Peça uma justificativa para as dependências, sem impor uma sequência única.",
+      "Conversa opcional: Quais dois passos podem trocar de lugar sem mudar o método? Por quê?",
+      "Para criar depois, se quiser: Planeje uma pequena criação e encontre duas partes que podem ser preparadas em qualquer ordem."
+    ],
+    "professionalGuidance": [
+      "As contagens dos dois trechos são independentes. A multiplicação depende das duas, e a conferência vem depois. Preserve essa flexibilidade na discussão.",
+      "Conversa opcional: Quais dois passos podem trocar de lugar sem mudar o método? Por quê?",
+      "Extensão de criação: Planeje uma pequena criação e encontre duas partes que podem ser preparadas em qualquer ordem."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Explorar em família",
+        "modality": "interactive",
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 8,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "Para multiplicar as contagens, as duas precisam estar prontas.",
+          "Contar o primeiro trecho não depende de contar o segundo.",
+          "A conferência compara exemplos com o total calculado."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Organize os passos",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Você vai contar caminhos que passam por um ponto do meio. Organize os passos. Alguns podem trocar de lugar.",
+                "hints": [
+                  "Para multiplicar as contagens, as duas precisam estar prontas.",
+                  "Contar o primeiro trecho não depende de contar o segundo.",
+                  "A conferência compara exemplos com o total calculado."
+                ],
+                "kind": "ordering",
+                "config": {
+                  "steps": [
+                    {
+                      "id": "multiplicar",
+                      "label": "Multiplicar as duas contagens"
+                    },
+                    {
+                      "id": "fim",
+                      "label": "Contar os caminhos do ponto do meio até o fim"
+                    },
+                    {
+                      "id": "conferir",
+                      "label": "Conferir listando alguns caminhos"
+                    },
+                    {
+                      "id": "comeco",
+                      "label": "Contar os caminhos do começo até o ponto do meio"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mode": "precedence",
+                  "constraints": [
+                    ["comeco", "multiplicar"],
+                    ["fim", "multiplicar"],
+                    ["multiplicar", "conferir"]
+                  ],
+                  "explanation": "As duas contagens podem trocar de lugar. A multiplicação precisa de ambas, e a lista de conferência ajuda a encontrar caminhos esquecidos ou repetidos."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/content/skills/caminhos.ts",
+                  "sourceActivityId": "caminhos-3-9",
+                  "sourceVersion": 2,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Explorar com mediação",
+        "modality": "interactive",
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 8,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "Para multiplicar as contagens, as duas precisam estar prontas.",
+          "Contar o primeiro trecho não depende de contar o segundo.",
+          "A conferência compara exemplos com o total calculado."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Organize os passos",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Você vai contar caminhos que passam por um ponto do meio. Organize os passos. Alguns podem trocar de lugar.",
+                "hints": [
+                  "Para multiplicar as contagens, as duas precisam estar prontas.",
+                  "Contar o primeiro trecho não depende de contar o segundo.",
+                  "A conferência compara exemplos com o total calculado."
+                ],
+                "kind": "ordering",
+                "config": {
+                  "steps": [
+                    {
+                      "id": "multiplicar",
+                      "label": "Multiplicar as duas contagens"
+                    },
+                    {
+                      "id": "fim",
+                      "label": "Contar os caminhos do ponto do meio até o fim"
+                    },
+                    {
+                      "id": "conferir",
+                      "label": "Conferir listando alguns caminhos"
+                    },
+                    {
+                      "id": "comeco",
+                      "label": "Contar os caminhos do começo até o ponto do meio"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mode": "precedence",
+                  "constraints": [
+                    ["comeco", "multiplicar"],
+                    ["fim", "multiplicar"],
+                    ["multiplicar", "conferir"]
+                  ],
+                  "explanation": "As duas contagens podem trocar de lugar. A multiplicação precisa de ambas, e a lista de conferência ajuda a encontrar caminhos esquecidos ou repetidos."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/content/skills/caminhos.ts",
+                  "sourceActivityId": "caminhos-3-9",
+                  "sourceVersion": 2,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 4,
+        "to": 6
+      },
+      "suggestedAges": {
+        "from": 11,
+        "to": 12
+      },
+      "primaryArea": "pc-decomposicao-reuso",
+      "secondaryAreas": ["ma-localizacao-caminhos"],
+      "ageBand": "inventor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "inventor",
+          "topic": "Decomposição e dependência de passos",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "Há mais de uma ordem válida: as duas contagens independentes podem trocar de posição, mas a multiplicação depende de ambas. Reconhecer esse conjunto de precedências vai além de reproduzir uma única lista.",
+          "objective": "Organizar um método de contagem distinguindo etapas independentes e etapas que precisam dos dois resultados anteriores.",
+          "prerequisites": [
+            "Distinguir trechos de um percurso.",
+            "Compreender que combinar escolhas pode usar multiplicação."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
+    }
+  }
+}

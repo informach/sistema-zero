@@ -208,7 +208,50 @@ describe('Webhook de saída (enqueue no payment.paid)', () => {
     expect(deliveries.enqueued).toHaveLength(1)
   })
 
-  test('fan-out: falha no lookup de subscribers NÃO derruba a entrega ao dono', async () => {
+  test('devolução parcial: uma entrega por devolução, também a quem assina o estorno integral', async () => {
+    const deliveries = new InMemoryWebhookDeliveryRepository()
+    const publisher = new InProcessEventPublisher(silentLogger)
+    const consumers = new InMemoryConsumerRepository()
+      .add(subscriber('fiscal', ['payment.paid', 'payment.refunded']))
+      .add(subscriber('referrals', ['payment.refunded', 'payment.partially_refunded']))
+      .add(subscriber('outro', ['payment.paid']))
+    registerPaymentEventHandlers(publisher, deliveries, consumers, silentLogger)
+    const partial = (refundId: string) => ({
+      ...paidMessage,
+      id: `evt-${refundId}`,
+      eventName: 'payment.partially_refunded',
+      payload: { paymentId: 'pay-1', consumerId: 'sys-a', partialRefundId: refundId },
+    })
+
+    await publisher.publish(partial('r-1'))
+    await publisher.publish(partial('r-2'))
+    await publisher.publish(partial('r-1')) // republicação do outbox
+
+    // referrals assina os dois nomes e recebe uma vez só por devolução.
+    expect(deliveries.enqueued.map((d) => `${d.consumerId} ${d.dedupKey}`).sort()).toEqual([
+      'fiscal pay-1:partial:r-1',
+      'fiscal pay-1:partial:r-2',
+      'referrals pay-1:partial:r-1',
+      'referrals pay-1:partial:r-2',
+      'sys-a pay-1:partial:r-1',
+      'sys-a pay-1:partial:r-2',
+    ])
+  })
+
+  test('devolução parcial sem o id da devolução não é entregue', async () => {
+    const deliveries = new InMemoryWebhookDeliveryRepository()
+    const publisher = new InProcessEventPublisher(silentLogger)
+    registerPaymentEventHandlers(
+      publisher,
+      deliveries,
+      new InMemoryConsumerRepository(),
+      silentLogger,
+    )
+    await publisher.publish({ ...paidMessage, eventName: 'payment.partially_refunded' })
+    expect(deliveries.enqueued).toHaveLength(0)
+  })
+
+  test('fan-out: falha no lookup preserva o dono e exige nova entrega aos inscritos', async () => {
     const deliveries = new InMemoryWebhookDeliveryRepository()
     const publisher = new InProcessEventPublisher(silentLogger)
     const broken = {
@@ -219,7 +262,7 @@ describe('Webhook de saída (enqueue no payment.paid)', () => {
     }
     registerPaymentEventHandlers(publisher, deliveries, broken, silentLogger)
 
-    await publisher.publish(paidMessage)
+    await expect(publisher.publish(paidMessage)).rejects.toThrow('db down')
 
     expect(deliveries.enqueued).toHaveLength(1)
     expect(deliveries.enqueued[0]).toMatchObject({ consumerId: 'sys-a' })

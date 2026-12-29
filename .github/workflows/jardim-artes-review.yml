@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           git fetch --no-tags --depth=1 origin d022acfa0ce4a9a12477b763afe7045b36cafea4
-          git show d022acfa0ce4a9a12477b763afe7045b36cafea4:docs/aulas-interativas/faisca/o-jardim-secreto/jardim-2d.szproject.json > .cache/jardim-projeto-anterior.json
+          git show d022acfa0ce4a9a12477b763afe7045b36cafea4:docs/aulas-interativas/arquivados/o-jardim-secreto/jardim-2d.szproject.json > .cache/jardim-projeto-anterior.json
           export SZ_CHECK_CHROMIUM=$(bun -e "const p=Bun.resolveSync('playwright-core',import.meta.dir+'/packages/studio/node_modules/@playwright/test'); console.log((await import(p)).chromium.executablePath())")
           SZ_JARDIM_PROJECT=.cache/jardim-projeto-anterior.json bun --no-env-file docs/aulas-interativas-tecnico/qa/jardim-browser.ts 2d correto
       - name: Renderizar o PDF exato que será publicado
@@ -54,7 +54,7 @@ jobs:
           mkdir -p .cache/jardim-review/pdf
           python - <<'PY'
           import fitz, pathlib, json
-          src=pathlib.Path('docs/aulas-interativas/faisca/o-jardim-secreto/passo-a-passo-do-projeto.pdf')
+          src=pathlib.Path('docs/aulas-interativas/arquivados/o-jardim-secreto/passo-a-passo-do-projeto.pdf')
           doc=fitz.open(src)
           pages=[]
           for i,page in enumerate(doc):

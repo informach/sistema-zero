@@ -259,5 +259,11 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
       .join('\n')
     throw new Error(`Variáveis de ambiente inválidas:\n${issues}`)
   }
+  // A homologação da família no Railway nunca pode usar o provedor real.
+  if (
+    source.RAILWAY_ENVIRONMENT_ID === 'f634cff6-aafb-4804-8b69-172fad4e946e' &&
+    !parsed.data.EFI_SANDBOX
+  )
+    throw new Error('EFI_SANDBOX é obrigatório no staging do Sistema Zero.')
   return parsed.data
 }

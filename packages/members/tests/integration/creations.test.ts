@@ -12,7 +12,7 @@ import {
   PALETTE_LIBRARY_ITEM_ID,
   PALETTE_LIBRARY_KIND,
 } from '../../src/domain/creations/palette-library'
-import { buildApp, grantCommunity, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantCommunity, grantLifetime } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const ACCOUNT = '33333333-3333-3333-3333-333333333333'
@@ -79,30 +79,8 @@ const reserve = (ctx: Ctx, tool: string, itemId: string, over = {}) =>
 
 describe('biblioteca adulta e compatibilidade Kids', () => {
   test('licença Kids não libera adulto, cache é isolado e o mesmo item tem duas revisões independentes', async () => {
+    // O adulto é Realizador (lote FA): a ferramenta vem da faixa; a licença adulta decide.
     const ctx = buildWithTools()
-    const course = seedSampleCourse(ctx.courses)
-    await ctx.adultJourney.configure(
-      {
-        schemaVersion: 1,
-        stages: [
-          {
-            id: 'primeiro-jogo',
-            title: 'Primeiro jogo',
-            requirements: [{ courseId: course.courseId, milestone: 'complete' }],
-            capabilities: ['studio'],
-          },
-        ],
-      },
-      0,
-    )
-    ctx.gamification.events.push({
-      userId: ACCOUNT,
-      audience: 'adult',
-      sourceType: 'course_complete',
-      sourceId: course.courseId,
-      amount: 0,
-      createdAt: new Date(),
-    })
     const headers = { 'x-auth-user-id': ACCOUNT, 'content-type': 'application/json' }
     const path = '/members/creations/studio/same-game'
     const kids = await req(ctx.app, 'POST', `${path}/upload`, uploadBody(), headers)
@@ -600,6 +578,79 @@ describe('criações guardadas na conta — HTTP', () => {
     expect((await reserve(ctx, 'molda', 'modelo')).status).toBe(409)
     expect((await commit(ctx, 'molda', 'modelo', ticket.revision)).status).toBe(200)
     expect((await listOf(ctx, 'molda'))[0].formatVersion).toBe(2)
+  })
+
+  test('Inventor (17/12/2026): o vetor do Pinta em 3 e a cena do Molda em 4 entram; quem declara menos recebe a recusa de sempre', async () => {
+    const ctx = buildWithTools()
+    grantLifetime(ctx.entitlements, { userId: ACCOUNT, courseRef: 'molda' })
+    const vetor = await saveItem(ctx, 'pinta', 'heroi-vetor', {
+      kind: 'vector-sprite',
+      formatVersion: 3,
+    })
+    expect(vetor.item.formatVersion).toBe(3)
+    // O cliente do Construtor (declara 2 no vetor) não sobe por cima do desenho do Inventor.
+    const construtor = await reserve(ctx, 'pinta', 'heroi-vetor', {
+      kind: 'vector-sprite',
+      formatVersion: 2,
+      baseRevision: vetor.item.revision,
+    })
+    expect(construtor.status).toBe(409)
+    expect(await json(construtor)).toMatchObject({
+      error: { code: 'CREATION_CLIENT_OUTDATED' },
+      details: { requiredVersion: 3 },
+    })
+    const cena = await saveItem(ctx, 'molda', 'robo', { kind: 'model', formatVersion: 4 })
+    expect(cena.item.formatVersion).toBe(4)
+    const antiga = await reserve(ctx, 'molda', 'robo', {
+      kind: 'model',
+      formatVersion: 3,
+      baseRevision: cena.item.revision,
+    })
+    expect(antiga.status).toBe(409)
+    expect(await json(antiga)).toMatchObject({
+      error: { code: 'CREATION_CLIENT_OUTDATED' },
+      details: { requiredVersion: 4 },
+    })
+  })
+
+  test('Molda livre (18/12/2026): o JSON voltou a 2, a página declara o passo publicado e a subida entra', async () => {
+    // A criança apagou o trabalho do Inventor: o `sceneToJson` escreve 2, mas a página declara o
+    // piso do passo publicado (`moldaDeclaredFormatVersion`, 4 ou 5). A conta não vê o JSON: o
+    // que ela confere é a declarada, que nunca fica abaixo da do item.
+    const ctx = buildWithTools()
+    grantLifetime(ctx.entitlements, { userId: ACCOUNT, courseRef: 'molda' })
+    const cena = await saveItem(ctx, 'molda', 'castelo', { kind: 'model', formatVersion: 4 })
+    // Declarar só a do JSON (2) prendia a criança no "atualize a página".
+    const soJson = await reserve(ctx, 'molda', 'castelo', {
+      kind: 'model',
+      formatVersion: 2,
+      baseRevision: cena.item.revision,
+    })
+    expect(soJson.status).toBe(409)
+    expect(await json(soJson)).toMatchObject({ error: { code: 'CREATION_CLIENT_OUTDATED' } })
+    const piso = await saveItem(ctx, 'molda', 'castelo', {
+      kind: 'model',
+      formatVersion: 4,
+      baseRevision: cena.item.revision,
+    })
+    expect(piso.item).toMatchObject({ formatVersion: 4, revision: cena.item.revision + 1 })
+    // Com o Arquiteto publicado o piso é 5: a conta sobe o item, e quem só lê 4 não volta por cima.
+    const arquiteto = await saveItem(ctx, 'molda', 'castelo', {
+      kind: 'model',
+      formatVersion: 5,
+      baseRevision: piso.item.revision,
+    })
+    expect(arquiteto.item.formatVersion).toBe(5)
+    const leitor4 = await reserve(ctx, 'molda', 'castelo', {
+      kind: 'model',
+      formatVersion: 4,
+      baseRevision: arquiteto.item.revision,
+    })
+    expect(leitor4.status).toBe(409)
+    expect(await json(leitor4)).toMatchObject({
+      error: { code: 'CREATION_CLIENT_OUTDATED' },
+      details: { requiredVersion: 5 },
+    })
   })
 
   test('reserva nova invalida upload antigo sem permitir que ele volte por cima', async () => {
@@ -1144,7 +1195,7 @@ describe('criações guardadas na conta — HTTP', () => {
     expect((await reserve(ctx, 'blender', 'm-1')).status).not.toBe(200)
   })
 
-  test('a posse é CONSULTADA uma vez por minuto por (conta, ferramenta): reservas seguidas não batem nos entitlements; recusa não é guardada', async () => {
+  test('reserva infantil relê o perfil em cada operação e não reaproveita o cache de posse da conta', async () => {
     const ctx = buildWithTools()
     const original = ctx.entitlements.listActiveByUser.bind(ctx.entitlements)
     let lookups = 0
@@ -1155,9 +1206,9 @@ describe('criações guardadas na conta — HTTP', () => {
     expect((await reserve(ctx, 'pinta', 'd-1')).status).toBe(200)
     expect((await reserve(ctx, 'pinta', 'd-2')).status).toBe(200)
     expect((await reserve(ctx, 'pinta', 'd-3')).status).toBe(200)
-    // Ferramenta DIFERENTE = outra chave de cache (uma consulta a mais).
+    // Outra ferramenta também precisa da própria licença atual.
     expect((await reserve(ctx, 'studio', 'p-1')).status).toBe(200)
-    expect(lookups).toBe(2)
+    expect(lookups).toBe(4)
     // Sem posse: cada tentativa consulta de novo (a criança acabou de comprar e tenta outra vez).
     const denied = buildApp()
     const originalDenied = denied.entitlements.listActiveByUser.bind(denied.entitlements)
@@ -1179,7 +1230,7 @@ describe('criações guardadas na conta — HTTP', () => {
       subscriptionId: 'sub-1',
     })
     expect((await reserve(ctx, 'pinta', 'd-1')).status).toBe(200)
-    // Posse em cache: mesmo que os entitlements mudem por fora, a reserva passaria por 60 s…
+    // A revogação também conserva a invalidação do cache para os consumidores adultos.
     const { RevokeEntitlementService } = await import(
       '../../src/application/revoke-entitlement/revoke-entitlement.service'
     )
@@ -1484,4 +1535,20 @@ describe('criações guardadas na conta — HTTP', () => {
     const kept = await saveItem(ctx, 'pinta', 'd-1', { thumb: small })
     expect(kept.item.thumb).toBe(small)
   })
+})
+
+test('Pensa da aula nunca reserva ou confirma no escritor legado', async () => {
+  const ctx = buildWithTools(),
+    blockId = '99999999-9999-4999-8999-999999999999'
+  const reserved = await reserve(ctx, 'lesson-pensa', blockId, { kind: 'board' })
+  expect(reserved.status).toBe(409)
+  expect((await json(reserved)).error.code).toBe('CREATION_REOPEN_REQUIRED')
+  const confirmed = await req(
+    ctx.app,
+    'POST',
+    `/members/creations/lesson-pensa/${blockId}/commit`,
+    { revision: 1, verifiedFormatVersion: 1 },
+  )
+  expect(confirmed.status).toBe(409)
+  expect((await json(confirmed)).error.code).toBe('CREATION_REOPEN_REQUIRED')
 })

@@ -1,0 +1,1 @@
+ALTER TYPE "members"."teacher_thread_context" ADD VALUE 'workshop_occurrence';

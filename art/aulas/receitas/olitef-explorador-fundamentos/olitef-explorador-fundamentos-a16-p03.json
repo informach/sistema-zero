@@ -1,0 +1,387 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 210,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1650,
+      "y": 192,
+      "escala": 1.08,
+      "de": "mas tem outro nome",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-avo",
+      "id": "avo",
+      "x": 553,
+      "y": 235,
+      "escala": 1.31,
+      "ate": "Lá os donos"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 969,
+      "y": 328,
+      "escala": 2.27,
+      "ate": "mas tem outro nome"
+    },
+    {
+      "arte": "clube-vila-coopvila",
+      "id": "coopvila",
+      "x": 934,
+      "y": 280,
+      "escala": 2.45,
+      "de": "mas tem outro nome",
+      "ate": "Lá os donos"
+    },
+    {
+      "arte": "clube-vila-nome-coop",
+      "id": "nome-coop",
+      "x": 880,
+      "y": 660,
+      "escala": 1,
+      "de": "cooperativa de crédito Lá",
+      "ate": "Lá os donos"
+    },
+    {
+      "arte": "clube-vila-coopvila",
+      "id": "associados",
+      "x": 725,
+      "y": 230,
+      "escala": 2.99,
+      "de": "Lá os donos",
+      "ate": "O FGC cuida"
+    },
+    {
+      "arte": "clube-vila-garantia-1",
+      "id": "protege-coop",
+      "x": 1077,
+      "y": 142,
+      "escala": 1.08,
+      "de": "Ela tem um escudo",
+      "ate": "O FGC cuida"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "banco-cuidado",
+      "x": 560,
+      "y": 468,
+      "escala": 1.85,
+      "de": "O FGC cuida",
+      "ate": "Olhe e escute"
+    },
+    {
+      "arte": "clube-vila-coopvila",
+      "id": "coop-cuidada",
+      "x": 1089,
+      "y": 465,
+      "escala": 1.55,
+      "de": "O FGC cuida",
+      "ate": "Olhe e escute"
+    },
+    {
+      "arte": "clube-vila-garantia-0",
+      "id": "garantia-0",
+      "x": 535,
+      "y": 163,
+      "escala": 0.83,
+      "de": "O FGC cuida",
+      "ate": "Olhe e escute"
+    },
+    {
+      "arte": "clube-vila-garantia-1",
+      "id": "escudo-coop",
+      "x": 1083,
+      "y": 160,
+      "escala": 0.84,
+      "de": "e o FGCoop cuida",
+      "ate": "Olhe e escute"
+    },
+    {
+      "arte": "clube-vila-so-ate",
+      "id": "so-ate",
+      "x": 707,
+      "y": 736,
+      "escala": 1,
+      "de": "Os dois têm",
+      "ate": "Olhe e escute"
+    },
+    {
+      "arte": "clube-vila-escudo-pista",
+      "id": "escudo-pista",
+      "x": 673,
+      "y": 251,
+      "escala": 1.13,
+      "de": "Olhe e escute",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-pista-coop",
+      "id": "pista-coop",
+      "x": 597,
+      "y": 507,
+      "escala": 1,
+      "de": {
+        "fala": "Cooperativa Agora",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-jogo-escudo-0",
+      "id": "jogo-escudo-0",
+      "x": 574,
+      "y": 131,
+      "escala": 1,
+      "de": "Toque num cartão",
+      "ate": "Depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-jogo-escudo-1",
+      "id": "jogo-escudo-1",
+      "x": 574,
+      "y": 131,
+      "escala": 1,
+      "de": "Depois veja",
+      "ate": "E no último",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-jogo-escudo-2",
+      "id": "jogo-escudo-2",
+      "x": 574,
+      "y": 131,
+      "escala": 1,
+      "de": "E no último",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "grupos-tres",
+      "x": 589,
+      "y": 143,
+      "escala": 0.99,
+      "de": "Toque num cartão",
+      "ate": "e depois no grupo"
+    },
+    {
+      "arte": "clube-vila-cerca-taxas",
+      "id": "cerca-taxas",
+      "x": 600,
+      "y": 431,
+      "escala": 1,
+      "de": "e depois no grupo",
+      "ate": "Depois veja"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "vitrine-cartoes",
+      "x": 589,
+      "y": 143,
+      "escala": 0.99,
+      "de": "Depois veja",
+      "ate": "veja o que tem"
+    },
+    {
+      "arte": "clube-vila-cerca-taxas",
+      "id": "vitrine-destinos",
+      "x": 600,
+      "y": 431,
+      "escala": 1,
+      "de": "veja o que tem",
+      "ate": "E no último"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "tres-cartoes",
+      "x": 589,
+      "y": 143,
+      "escala": 0.99,
+      "de": "E no último",
+      "ate": "escolha o escudo"
+    },
+    {
+      "arte": "clube-vila-cerca-tres-lugares",
+      "id": "cerca-tres-lugares",
+      "x": 598,
+      "y": 431,
+      "escala": 1,
+      "de": "escolha o escudo",
+      "ate": "Quando separar"
+    },
+    {
+      "arte": "clube-vila-cerca-confirma",
+      "id": "cerca-confirma",
+      "x": 807,
+      "y": 748,
+      "escala": 1,
+      "de": "Quando separar"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "jogo-escudo-0",
+      "plano": "detalhe",
+      "zoom": 1.14,
+      "centroX": 960,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque num cartão",
+      "ate": "Depois veja",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo-escudo-1",
+      "plano": "detalhe",
+      "zoom": 1.14,
+      "centroX": 960,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois veja",
+      "ate": "E no último",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo-escudo-2",
+      "plano": "detalhe",
+      "zoom": 1.14,
+      "centroX": 960,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E no último",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "as pessoas",
+      "pose": "apresentar",
+      "segundos": 2.37
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "E se a cooperativa",
+      "pose": "e-agora",
+      "segundos": 2.04
+    },
+    {
+      "ator": "helena",
+      "em": "Ele lembra o começo",
+      "pose": "escuta",
+      "segundos": 5.12,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Ele lembra o começo",
+      "pose": "pensar",
+      "segundos": 5.03,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Cooperativa Agora",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.12
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Os associados são os donos da cooperativa.",
+      "ilustracao": "associados"
+    },
+    {
+      "acao": "A cooperativa tem outro fundo.",
+      "ilustracao": "protege-coop"
+    },
+    {
+      "acao": "Os dois têm regras e limites.",
+      "ilustracao": "so-ate"
+    },
+    {
+      "acao": "O fim da sigla dá uma pista.",
+      "ilustracao": "escudo-pista"
+    },
+    {
+      "acao": "A mesma cor destaca o começo da palavra depois da pausa.",
+      "ilustracao": "pista-coop"
+    },
+    {
+      "acao": "Ação e empréstimo.",
+      "ilustracao": "jogo-escudo-0"
+    },
+    {
+      "acao": "Com e sem o escudo.",
+      "ilustracao": "jogo-escudo-1"
+    },
+    {
+      "acao": "A última versão do painel traz os dois fundos.",
+      "ilustracao": "jogo-escudo-2"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "3e99911dd1347310b0ba2c36812c79b58072b50ab86bd0d741cfde615b5cba28",
+    "tempos": [
+      [33.96, 33.96],
+      [34.19, 34.98],
+      [34.39, 35.36],
+      [35.44, 35.44],
+      [41.94, 41.94],
+      [42.31, 42.32],
+      [42.98, 43.4],
+      [43.73, 43.73]
+    ]
+  }
+}

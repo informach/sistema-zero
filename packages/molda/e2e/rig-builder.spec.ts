@@ -27,7 +27,7 @@ async function openRig(page: Page) {
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Meu braço', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Meu braço', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Modelar', exact: true })).toBeVisible()
   const pieces = page.getByRole('tab', { name: 'Peças', exact: true })
   if (await pieces.isVisible()) await pieces.click()

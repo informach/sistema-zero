@@ -85,7 +85,7 @@ describe('a entrada adulta não chega ao Kids', () => {
   })
 
   test('a comunidade adulta entra pela entrada própria', () => {
-    const pagina = ler('../../community/src/app/arquipelago/page.tsx')
+    const pagina = ler('../../familia/src/app/arquipelago/page.tsx')
     expect(pagina).toContain("'@sistemazero/member-shell/components/arquipelago-host-adulto'")
     expect(pagina).not.toContain("components/arquipelago-host'")
     expect(ler('../src/components/arquipelago-host-adulto.tsx')).toContain('publico="adulto"')

@@ -40,6 +40,8 @@ export class SetUserPasswordService {
     private readonly hasher: PasswordHasher,
     private readonly opts: SetUserPasswordOptions,
     private readonly logger: Logger,
+    /** Multiplayer (5.5e): as sessões caíram; as salas da conta reconferem na hora. */
+    private readonly sessionsEnded?: (accountId: string) => void,
   ) {}
 
   async execute(command: SetUserPasswordCommand): Promise<{ ok: true }> {
@@ -62,6 +64,7 @@ export class SetUserPasswordService {
 
     // Senha trocada = sessões antigas não valem mais (mitiga conta comprometida).
     await this.refreshTokens.revokeAllForUser(user.id)
+    this.sessionsEnded?.(user.id)
     this.logger.info('admin.user.password_set', {
       userId: user.id,
       by: command.actor.id,

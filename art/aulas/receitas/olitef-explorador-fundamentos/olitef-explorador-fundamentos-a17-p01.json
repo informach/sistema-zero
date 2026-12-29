@@ -1,0 +1,414 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 212,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1664,
+      "y": 197,
+      "escala": 1.06
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-fatia-empresa",
+      "id": "fatia-empresa",
+      "x": 593,
+      "y": 265,
+      "escala": 1.93,
+      "ate": "Imagine que a sorveteria"
+    },
+    {
+      "arte": "clube-vila-nome-acao",
+      "id": "nome-acao",
+      "x": 885,
+      "y": 365,
+      "escala": 1.16,
+      "de": "um nome",
+      "ate": "Imagine que a sorveteria"
+    },
+    {
+      "arte": "clube-vila-lojagelada",
+      "id": "lojagelada",
+      "x": 642,
+      "y": 180,
+      "escala": 3.42,
+      "de": "Imagine que a sorveteria",
+      "ate": "Só que o preço",
+      "mover": [
+        {
+          "em": "foi dividida",
+          "x": 457,
+          "y": 217,
+          "duracao": 0.91,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-acao-gelada",
+      "id": "acao-gelada",
+      "x": 959,
+      "y": 310,
+      "escala": 0.94,
+      "de": "muitos pedacinhos",
+      "ate": "Só que o preço",
+      "mover": [
+        {
+          "em": "Debinha comprou",
+          "x": 1272,
+          "y": 348,
+          "duracao": 0.95,
+          "arco": 80
+        },
+        {
+          "em": "Dona de uma partezinha",
+          "x": 1128,
+          "y": 261,
+          "duracao": 0.82,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-preco-10",
+      "id": "preco-10",
+      "x": 881,
+      "y": 590,
+      "escala": 1.1,
+      "de": "Debinha comprou",
+      "ate": "Só que o preço"
+    },
+    {
+      "arte": "clube-vila-lugar-venda",
+      "id": "lugar-venda",
+      "x": 470,
+      "y": 190,
+      "escala": 1,
+      "de": "Só que o preço",
+      "ate": "Mas o frio",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-preco-10",
+      "id": "inicio-0",
+      "x": 740,
+      "y": 277,
+      "escala": 0.88,
+      "de": "Só que o preço",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-gorrofrio",
+      "id": "gorrofrio",
+      "x": 537,
+      "y": 239,
+      "escala": 1.53,
+      "de": "Se vem o frio",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-seta-cofre",
+      "id": "caminho-0",
+      "x": 1022,
+      "y": 299,
+      "escala": 0.73,
+      "de": "Se vem o frio",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-preco-8",
+      "id": "preco-8",
+      "x": 1143,
+      "y": 277,
+      "escala": 0.88,
+      "de": "passar para oito",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-preco-10",
+      "id": "inicio-1",
+      "x": 740,
+      "y": 539,
+      "escala": 0.88,
+      "de": "Só que o preço",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-solverao",
+      "id": "solverao",
+      "x": 537,
+      "y": 501,
+      "escala": 1.53,
+      "de": "Se chega o verão",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-seta-cofre",
+      "id": "caminho-1",
+      "x": 1022,
+      "y": 561,
+      "escala": 0.73,
+      "de": "Se chega o verão",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-preco-12",
+      "id": "preco-12",
+      "x": 1143,
+      "y": 539,
+      "escala": 0.88,
+      "de": "passar para doze",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-sorvetes-seis",
+      "id": "sorvetes-seis",
+      "x": 1141,
+      "y": 562,
+      "escala": 0.49,
+      "de": "sorveteria vende muito",
+      "ate": {
+        "fala": "ele pode passar",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-sorvete-so",
+      "id": "sorvete-so",
+      "x": 1227,
+      "y": 281,
+      "escala": 0.79,
+      "de": "ela vende pouco",
+      "ate": {
+        "fala": "ele pode passar",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-preco-caixa",
+      "id": "preco-caixa",
+      "x": 490,
+      "y": 219,
+      "escala": 1,
+      "de": "No caminho do frio",
+      "ate": "Mas o frio"
+    },
+    {
+      "arte": "clube-vila-duvida-valor",
+      "id": "duvida-valor",
+      "x": 863,
+      "y": 252,
+      "escala": 1.4,
+      "de": "Mas o frio",
+      "ate": "Amanhã"
+    },
+    {
+      "arte": "clube-vila-cota-sobe",
+      "id": "cota-sobe",
+      "x": 534,
+      "y": 309,
+      "escala": 1.26,
+      "de": "ele pode subir",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele pode subir",
+            "offset": 0.09,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 534,
+          "y": 182,
+          "duracao": 0.48,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-cota-desce",
+      "id": "cota-desce",
+      "x": 1149,
+      "y": 178,
+      "escala": 1.26,
+      "de": "cair ou até",
+      "mover": [
+        {
+          "em": {
+            "fala": "cair ou até",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1149,
+          "y": 350,
+          "duracao": 0.48,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-preco-igual",
+      "id": "preco-igual",
+      "x": 844,
+      "y": 265,
+      "escala": 1.2,
+      "de": "ficar igual"
+    },
+    {
+      "arte": "clube-vila-variavel",
+      "id": "variavel",
+      "x": 695,
+      "y": 647,
+      "escala": 1.03,
+      "de": "Por isso a ação"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "lugar-venda",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 958,
+      "centroY": 470,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Se vem o frio",
+      "ate": "Em qual dos dois",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Agora eu sou",
+      "pose": "comemorar",
+      "segundos": 1.85
+    },
+    {
+      "ator": "helena",
+      "em": "Dona de uma partezinha",
+      "pose": "apresentar",
+      "segundos": 1.65,
+      "alvo": "acao-gelada"
+    },
+    {
+      "ator": "helena",
+      "em": "Em qual dos dois",
+      "pose": "escuta",
+      "segundos": 5.22,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Em qual dos dois",
+      "pose": "pensar",
+      "segundos": 5.07,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "No caminho do frio",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2.4,
+      "alvo": "preco-8"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Quem compra",
+      "pose": "apresentar",
+      "segundos": 1.8,
+      "alvo": "cota-sobe"
+    },
+    {
+      "ator": "helena",
+      "em": "Esse é o risco",
+      "pose": "pensar",
+      "segundos": 1.88
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A fatia da aula anterior dá lugar a um cartão da sorveteria.",
+      "ilustracao": "fatia-empresa"
+    },
+    {
+      "acao": "Debinha comprou apenas uma parte.",
+      "ilustracao": "acao-gelada"
+    },
+    {
+      "acao": "Cada linha parte das mesmas dez fichas.",
+      "ilustracao": "lugar-venda"
+    },
+    {
+      "acao": "O gorro destaca a queda só após a pausa.",
+      "ilustracao": "preco-caixa"
+    },
+    {
+      "acao": "O preço também pode ficar igual.",
+      "ilustracao": "preco-igual"
+    },
+    {
+      "acao": "O resultado não é garantido.",
+      "ilustracao": "variavel"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Agora eu sou dona da sorveteria!",
+      "tomada": "fala-debinha-exp-fin-17",
+      "retiming": [
+        [0, 0],
+        [0.49, 0.02],
+        [0.57, 0.58],
+        [0.68, 0.72],
+        [0.93, 1.03],
+        [1.48, 1.11],
+        [1.57, 1.46],
+        [1.61, 1.65],
+        [1.97, 2.74],
+        [2.88, 2.88]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "987533fb495d4a0e33cb1cc085e621aed7697c7674de6d13c7f6b5bdcd036518",
+    "tempos": [
+      [9.97, 9.97],
+      [10.52, 10.48],
+      [11.1, 10.88],
+      [11.77, 11.77],
+      [13.2, 13.16],
+      [13.47, 13.48],
+      [13.88, 13.88]
+    ]
+  }
+}

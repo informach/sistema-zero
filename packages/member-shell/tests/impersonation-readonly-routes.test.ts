@@ -94,33 +94,42 @@ describe('sessao de impersonacao somente-leitura', () => {
   })
 
   test('modo write libera exatamente o reenvio mais recente do Estúdio', async () => {
-    const projects: unknown[] = []
-    const routes = createShellRoutes({
-      session: {
-        getSession: async () => ({
-          ...IMPERSONATED_USER,
-          act: { ...IMPERSONATED_USER.act, mode: 'write' as const },
-        }),
+    const sent: Array<{ path: string; body: unknown }> = []
+    const lessonId = '33333333-3333-4333-8333-333333333333'
+    const blockId = '44444444-4444-4444-8444-444444444444'
+    const session = (mode: 'readonly' | 'write') => ({
+      getSession: async () => ({ ...IMPERSONATED_USER, act: { ...IMPERSONATED_USER.act, mode } }),
+    })
+    const gateway = {
+      gatewayFetch: async (path: string, opts: { body?: unknown }) => {
+        sent.push({ path, body: opts.body })
+        return { status: 200, body: { submittedAt: '2026-08-21T12:00:00.000Z' } }
       },
-      members: {
-        submitStudioProject: async (_lessonId: string, _blockId: string, project: unknown) => {
-          projects.push(project)
-          return { status: 200, body: { submittedAt: '2026-08-21T12:00:00.000Z' } }
-        },
-      },
-    } as never)
-    const latestProject = { name: 'Dia 1', files: { 'main.js': 'codigo-mais-recente' } }
-
-    const res = await routes.studioSubmit.POST(
+    }
+    const command = {
+      operationId: '55555555-5555-4555-8555-555555555555',
+      revision: 'revisao-do-bloco',
+      project: { name: 'Dia 1', files: { 'main.js': 'codigo-mais-recente' } },
+    }
+    const request = () =>
       new Request('https://community.test/api', {
         method: 'POST',
-        body: JSON.stringify({ project: latestProject }),
-      }),
-      { params: Promise.resolve({ lessonId: 'lesson-1', blockId: 'studio-1' }) },
-    )
+        headers: { 'x-sz-viewer': IMPERSONATED_USER.id },
+        body: JSON.stringify(command),
+      })
+    const context = { params: Promise.resolve({ lessonId, blockId }) }
+
+    const readonly = createShellRoutes({ session: session('readonly'), gateway } as never)
+    await expectReadonly(await readonly.studioSubmit.POST(request(), context))
+    expect(sent).toEqual([])
+
+    const write = createShellRoutes({ session: session('write'), gateway } as never)
+    const res = await write.studioSubmit.POST(request(), context)
 
     expect(res.status).toBe(200)
-    expect(projects).toEqual([latestProject])
+    expect(sent).toEqual([
+      { path: `/members/lessons/${lessonId}/blocks/${blockId}/studio-submission`, body: command },
+    ])
   })
 
   test('troca de senha em write usa o erro específico de credenciais', async () => {

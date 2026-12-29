@@ -12,6 +12,7 @@ import { EmptyState } from '@/components/shared/empty-state'
 import {
   TicketCategoryBadge,
   TicketPriorityBadge,
+  TicketPurposeBadge,
   TicketSlaBadge,
   TicketSourceBadge,
   TicketStatusBadge,
@@ -28,7 +29,7 @@ const LIMIT = 50
 const SEARCH_DEBOUNCE_MS = 350
 
 type StatusFilter = TicketStatus | 'all'
-type QueueFilter = 'all' | 'attention' | 'unassigned'
+type QueueFilter = 'all' | 'attention' | 'unassigned' | 'protected'
 
 const FILTERS: { value: StatusFilter; label: string }[] = [
   { value: 'all', label: 'Todos' },
@@ -39,6 +40,8 @@ const QUEUE_FILTERS: { value: QueueFilter; label: string }[] = [
   { value: 'all', label: 'Fila completa' },
   { value: 'attention', label: 'Precisa de atenção' },
   { value: 'unassigned', label: 'Sem responsável' },
+  // P1-14: só admin e superadmin recebem casos protegidos do servidor; para os demais fica vazio.
+  { value: 'protected', label: 'Casos protegidos' },
 ]
 
 // A fila padrão é só atendimento; "Automáticos" mostra o que a triagem deixou
@@ -49,9 +52,9 @@ const TRIAGE_FILTERS: { value: TriageFilter; label: string }[] = [
 ]
 
 function requesterLabel(ticket: TicketView): string {
-  return ticket.requesterName
-    ? `${ticket.requesterName} <${ticket.requesterEmail}>`
-    : ticket.requesterEmail
+  if (ticket.requesterKind === 'learner_profile') return 'Relato da criança (sem e-mail)'
+  const email = ticket.requesterEmail ?? 'sem e-mail'
+  return ticket.requesterName ? `${ticket.requesterName} <${email}>` : email
 }
 
 function isTicketStatus(value: string | null): value is TicketStatus {
@@ -59,7 +62,7 @@ function isTicketStatus(value: string | null): value is TicketStatus {
 }
 
 function isQueueFilter(value: string | null): value is QueueFilter {
-  return value === 'attention' || value === 'unassigned'
+  return value === 'attention' || value === 'unassigned' || value === 'protected'
 }
 
 function apiListPath(
@@ -74,6 +77,7 @@ function apiListPath(
   if (status !== 'all') params.set('status', status)
   if (queue === 'attention') params.set('sla', 'attention')
   if (queue === 'unassigned') params.set('queue', 'unassigned')
+  if (queue === 'protected') params.set('protection', 'protected')
   // Ausente = atendimento (padrão do backend); só o "Automáticos" viaja na URL.
   if (triage === 'automated') params.set('triage', 'automated')
   if (handlingMode !== 'all') params.set('handlingMode', handlingMode)
@@ -342,6 +346,7 @@ export function TicketsClient() {
                       <TicketSlaBadge sla={ticket.sla} />
                       <TicketSourceBadge source={ticket.source} />
                       <TicketTriageBadge triage={ticket.triage} />
+                      <TicketPurposeBadge ticket={ticket} />
                       {ticket.handlingMode === 'assistant' ? (
                         <span className="text-xs text-muted-foreground">Assistente de IA</span>
                       ) : null}

@@ -1,0 +1,158 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-16-medidas-unidades",
+  "title": "Comprimento, massa e capacidade: a unidade importa",
+  "blocks": [
+    {
+      "key": "video-16-ideia",
+      "plannedVideo": "Título: Um quilo são mil gramas\n\nFala integral e direção visual no roteiro 16-medidas-unidades.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-16-aplicar",
+      "plannedVideo": "Título: Quanto ainda cabe\n\nFala integral e direção visual no roteiro 16-medidas-unidades.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: um quilo são mil gramas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quanto ainda cabe na caixa? Comece trocando os quilos por gramas.",
+                "hints": [
+                  "Um quilo são mil gramas.",
+                  "Ponha pesos até o ponteiro chegar na linha vermelha.",
+                  "Some só os pesos que você pôs."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_unidade",
+                  "momento": 1,
+                  "kg": 6,
+                  "ja": 5650,
+                  "escala": 5000,
+                  "cartasKg": [60, 600, 6000],
+                  "pesos": [100, 50],
+                  "cartas": [350, 450, 650]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_unidade",
+                  "gramas": 6000,
+                  "falta": 350,
+                  "whys": [
+                    {
+                      "value": 650,
+                      "text": "650 vem do saco que já estava lá. Some só os pesos que você pôs."
+                    },
+                    {
+                      "value": 450,
+                      "text": "Some de novo os pesos que você pôs."
+                    }
+                  ],
+                  "explanation": "Isso! 6000 menos 5650: a caixa ainda recebe 350 g."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: troque tudo para gramas e complete o que falta até o limite.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quanto ainda cabe nesta caixa? Troque os quilos por gramas primeiro.",
+                "hints": [
+                  "Um quilo são mil gramas.",
+                  "Depois ponha pesos até a linha.",
+                  "Some só os pesos que você pôs."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_unidade",
+                  "momento": 2,
+                  "kg": 2,
+                  "ja": 1700,
+                  "escala": 1000,
+                  "cartasKg": [20, 200, 2000],
+                  "pesos": [100, 50],
+                  "cartas": [300, 700, 1700]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_unidade",
+                  "gramas": 2000,
+                  "falta": 300,
+                  "whys": [
+                    {
+                      "value": 1700,
+                      "text": "1700 já estava na caixa. Some só os pesos que você pôs."
+                    },
+                    {
+                      "value": 700,
+                      "text": "700 vem do saco que já estava lá. Some só os pesos que você pôs."
+                    }
+                  ],
+                  "explanation": "Isso! 2000 menos 1700: cabem mais 300 g."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Um quilo são mil gramas",
+      "objective": "Trocar quilos por gramas antes de comparar e completar o que falta até o limite.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Quanto ainda cabe",
+      "objective": "Trocar quilos por gramas antes de comparar e completar o que falta até o limite.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Trocar quilos por gramas antes de comparar e completar o que falta até o limite.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

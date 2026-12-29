@@ -13,7 +13,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/referrals db:migrate"],
-    "startCommand": "bun run --filter @sistemazero/referrals start",
+    "startCommand": "bun packages/referrals/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

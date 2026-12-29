@@ -13,6 +13,7 @@ import { Select } from '@sistemazero/ui/select'
 import { useMemo } from 'react'
 import { ZodError } from 'zod'
 import { ExecutionRuleEditor, type PythonExecutionEditorEnvironment } from './execution-rule-editor'
+import { SectionSkillsField } from './section-skills-field'
 
 export function newPythonSectionRule(type: string): SectionPythonProjectCheck['rule'] {
   if (type === 'usesLoop' || type === 'usesConditional') return { type }
@@ -104,6 +105,11 @@ export function PythonSectionObjectives({
               />
               <span>Desafio extra: não tranca a parte e vale 5 XP uma vez.</span>
             </label>
+            <SectionSkillsField
+              label="Habilidades que este objetivo pratica"
+              value={check.skills ?? []}
+              onChange={(skills) => patch(check.id, { skills })}
+            />
             <label className="block space-y-1 text-sm">
               <span>Como conferir o objetivo</span>
               <Select

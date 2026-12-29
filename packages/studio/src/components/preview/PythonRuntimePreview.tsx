@@ -15,6 +15,7 @@ import {
   type PythonExecutionController,
   type PythonExecutionView,
 } from '../../runtime/python/controller'
+import type { PythonMultiplayerAdmission } from '../../runtime/python/multiplayer/admission'
 import type { StudioRuntimeEvent } from '../../runtime/types'
 import { useT } from '../../studio/i18n'
 import { useStudioExecution } from '../../studio/observation'
@@ -24,6 +25,8 @@ import { pythonExecuting, pythonPreviewIsStale, pythonRunState } from './pythonR
 export interface PythonRuntimePreviewProps {
   project: PythonProjectDocument
   environment: StudioRuntimeEnvironment | null
+  /** Admitted parent request, separate from the editable document. */
+  multiplayer?: PythonMultiplayerAdmission
   canExecute: boolean
   muted?: boolean
   canExecuteNow?(): boolean
@@ -127,6 +130,7 @@ export function PythonRuntimePreview(props: PythonRuntimePreviewProps) {
       canExecute: () => latest.current.canExecute && (latest.current.canExecuteNow?.() ?? true),
       writerEpoch: () => latest.current.writerEpoch ?? null,
       regionalScope: () => latestRegionalScope.current,
+      multiplayer: () => latest.current.multiplayer,
       audioMuted: () => latest.current.muted ?? false,
       observation: () => latest.current.observation === true,
       onEvent: (event) => latest.current.onEvent?.(event),
@@ -182,6 +186,7 @@ export function PythonRuntimePreview(props: PythonRuntimePreviewProps) {
     props.environment,
     props.canExecute,
     props.writerEpoch,
+    props.multiplayer,
     regionalScope,
   ])
 
@@ -214,6 +219,7 @@ export function PythonRuntimePreview(props: PythonRuntimePreviewProps) {
     props.canExecute,
     props.autoRun,
     props.writerEpoch,
+    props.multiplayer,
   ])
 
   useEffect(() => {

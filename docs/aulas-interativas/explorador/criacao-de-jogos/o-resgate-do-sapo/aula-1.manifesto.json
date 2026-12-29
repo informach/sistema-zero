@@ -1,0 +1,1273 @@
+{
+  "version": 5,
+  "courseSlug": "o-resgate-do-sapo",
+  "lessonSlug": "aula-1",
+  "title": "O coração que chama",
+  "blocks": [
+    {
+      "key": "video-parte-1",
+      "plannedVideo": "Título: O recado que chama\n\nOi! Eu sou a Helena. O Zappy está atento. Tem alguém precisando de ajuda! Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta. Vamos começar? A Debinha está de um lado do pátio, e o Dedé, do outro. Eles fizeram um combinado: quando o Dedé vir um coração, ele vai até ela. Olha: a Debinha levanta um coração de papel. O Dedé viu e foi! O Dedé voltou para o lugar dele. E se a Debinha levantar um sol, ele vai até ela? Não vai. O combinado era o coração. No jogo, um personagem também avisa o outro com uma figura. Toque na bandeira verde. Depois, toque só no sapo e veja o que o robô faz.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque na bandeira verde e toque no sapo. Você não tocou no robô. Por que será que ele foi?"
+      }
+    },
+    {
+      "key": "jogo-pronto",
+      "content": {
+        "kind": "interactive",
+        "title": "O pedido de ajuda",
+        "required": true,
+        "instructions": "Toque na bandeira verde e, depois, no sapo. O que o robô faz? Para onde os dois vão?",
+        "hints": [],
+        "activity": {
+          "type": "project-play",
+          "project": {
+            "formatVersion": 2,
+            "projectTools": [
+              "sz_cv_enviar_sinal",
+              "sz_cv_ir_ate",
+              "sz_cv_mudar_cena",
+              "sz_cv_pular",
+              "sz_cv_som",
+              "sz_frame_cv_cena",
+              "sz_frame_cv_encostar",
+              "sz_frame_cv_sinal",
+              "sz_frame_cv_tocar"
+            ],
+            "id": "o-resgate-do-sapo",
+            "name": "O resgate do sapo",
+            "createdAt": 1796644800000,
+            "updatedAt": 1796644800000,
+            "mode": "blocks",
+            "files": {
+              "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+              "style.css": "",
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:robo\",\n        com: [\"pronta:sapo\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.mudarCena(\"pronta:floresta\");\n        },\n      },\n      {\n        quando: \"cena\",\n        quem: \"pronta:sapo\",\n        com: [\"pronta:floresta\"],\n        fazer: function (eu) {\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            },
+            "extraFiles": [],
+            "assets": [],
+            "ir": {
+              "version": 2,
+              "html": [],
+              "css": [],
+              "behavior": {
+                "start": [
+                  {
+                    "type": "cv:scene",
+                    "stage": {
+                      "palco": "2d",
+                      "inicio": "pronta:lagoa",
+                      "elenco": [
+                        {
+                          "quem": "pronta:robo",
+                          "coluna": 5,
+                          "linha": 2
+                        },
+                        {
+                          "quem": "pronta:sapo",
+                          "coluna": 1,
+                          "linha": 2
+                        }
+                      ]
+                    },
+                    "scripts": [
+                      {
+                        "quando": "tocar",
+                        "quem": "pronta:sapo",
+                        "com": [],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "som",
+                            "args": ["bicho"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "enviarSinal",
+                            "args": ["coracao"]
+                          }
+                        ]
+                      },
+                      {
+                        "quando": "sinal",
+                        "quem": "pronta:robo",
+                        "com": ["coracao"],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "som",
+                            "args": ["sino"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "irAte",
+                            "args": ["pronta:sapo"]
+                          }
+                        ]
+                      },
+                      {
+                        "quando": "encostar",
+                        "quem": "pronta:robo",
+                        "com": ["pronta:sapo"],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "som",
+                            "args": ["palma"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "mudarCena",
+                            "args": ["pronta:floresta"]
+                          }
+                        ]
+                      },
+                      {
+                        "quando": "cena",
+                        "quem": "pronta:sapo",
+                        "com": ["pronta:floresta"],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "pular",
+                            "args": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "events": [],
+                "loops": []
+              },
+              "extensions": [
+                {
+                  "extensionId": "cena-viva"
+                }
+              ]
+            },
+            "blocksState": {
+              "szCenaViva": {
+                "palco": "2d",
+                "inicio": "pronta:lagoa",
+                "casas": [
+                  {
+                    "quem": "pronta:robo",
+                    "coluna": 5,
+                    "linha": 2
+                  },
+                  {
+                    "quem": "pronta:sapo",
+                    "coluna": 1,
+                    "linha": 2
+                  }
+                ]
+              },
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "sz_frame_cv_tocar",
+                    "fields": {
+                      "QUEM": "pronta:sapo"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_som",
+                        "fields": {
+                          "SOM": "bicho"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_cv_enviar_sinal",
+                            "fields": {
+                              "SINAL": "coracao"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 32
+                  },
+                  {
+                    "type": "sz_frame_cv_sinal",
+                    "fields": {
+                      "QUEM": "pronta:robo",
+                      "SINAL": "coracao"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_som",
+                        "fields": {
+                          "SOM": "sino"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_cv_ir_ate",
+                            "fields": {
+                              "ATE": "pronta:sapo"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 356
+                  },
+                  {
+                    "type": "sz_frame_cv_encostar",
+                    "fields": {
+                      "QUEM": "pronta:robo",
+                      "EM": "pronta:sapo"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_som",
+                        "fields": {
+                          "SOM": "palma"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_cv_mudar_cena",
+                            "fields": {
+                              "CENA": "pronta:floresta"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 680
+                  },
+                  {
+                    "type": "sz_frame_cv_cena",
+                    "fields": {
+                      "QUEM": "pronta:sapo",
+                      "CENA": "pronta:floresta"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_pular",
+                        "fields": {}
+                      }
+                    },
+                    "x": 32,
+                    "y": 1004
+                  }
+                ]
+              },
+              "szBehaviorAreasVersion": 7
+            },
+            "installedExtensions": [
+              {
+                "id": "cena-viva",
+                "version": "0.2.0",
+                "installedAt": 1796644800000
+              }
+            ]
+          },
+          "stage": {
+            "width": 960,
+            "height": 600
+          },
+          "completion": "participation",
+          "targets": []
+        }
+      }
+    },
+    {
+      "key": "video-parte-2",
+      "plannedVideo": "Título: O sapo pede ajuda\n\nVamos montar a nossa história! De um lado está o sapo. Do outro, o robô. Uma história grande a gente monta em pedaços. O primeiro é este: eu toco no sapo, e ele pede ajuda. Eu toco no sapo, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha. Primeiro, ele chama com um som. Eu abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Ele veio com a palma. Eu toco na palma e escolho o bichinho, para combinar com o sapo. Agora, o bloco novo, que manda o recado! Ele mora na gaveta verde, a da estrela. Este bloco, com uma seta saindo da caixinha, é o Enviar. Ele manda uma figura para os outros personagens, igual à Debinha com o papel. Eu toco no bloco, e ele encaixa embaixo do Som. Ele veio com o sol. Eu toco no sol, e aparecem três figuras: sol, lua e coração. Eu escolho o coração. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Toco no sapo. Escute o chamado! Olha o coração que apareceu em cima do palco! Olhe para o robô. Ele fez alguma coisa? Ainda não. Ele não tem nenhum bloco para receber o coração. Este é o próximo pedaço! Agora é a sua vez! Escolha o sapo, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Toque na palma do bloco. Escolha o som que você quiser: pode ser o bichinho, como o meu, ou outro. Abra a gaveta verde, a da estrela. Toque no Enviar, o da caixinha. Agora, toque no sol do bloco. Escolha o coração. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O sapo fez o som e mandou o coração? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha o sapo, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Ao tocar. Na gaveta rosa, a da música, toque no Som. Toque na palma e escolha o som. Na gaveta verde, a da estrela, toque no Enviar. Toque no sol do bloco e escolha o coração. Aperte Rodar. Toque no sapo do palco. Ele fez o som e mandou o coração? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-3",
+      "plannedVideo": "Título: O robô recebe o coração\n\nO nosso sapo já manda o coração. O segundo pedaço é o robô receber! Eu toco no robô, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Este bloco, com uma seta entrando na caixinha, é o Receber. Ele fica esperando uma figura chegar, igual ao Dedé, que esperava o coração. Eu toco no bloco, e ele vai para a mesa, com o robô dentro. O sapo manda um coração. Que figura o robô precisa esperar? O coração! As duas figuras precisam ser iguais. Então eu toco no sol do robô e escolho o coração. Para mostrar que recebeu, o robô vai tocar um sino. Eu abro a gaveta rosa, a da música. Toco no Som, o do alto-falante. Toco na palma e escolho o sino. Vou apertar Rodar e tocar só no sapo. O sapo chamou... e o robô respondeu com o sino! Agora é a sua vez! Escolha o robô, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Receber, o da caixinha. Toque no sol do bloco. Escolha o coração. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Toque na palma do bloco. Escolha o som do robô: pode ser o sino, como o meu, ou outro. Aperte Rodar, o botão verde. Depois, toque só no sapo, lá no palco. O robô respondeu com um som? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha o robô, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Receber. Toque no sol do bloco e escolha o coração. Na gaveta rosa, a da música, toque no Som. Toque na palma e escolha o som. Aperte Rodar. Toque só no sapo do palco. O robô respondeu? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "ponte-previsao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "O sapo envia um coração. O bloco do alvo, o Ir até, leva o personagem até alguém. Veja quem espera o coração e escolha uma figura."
+      }
+    },
+    {
+      "key": "previsao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "previsao-sinal",
+            "predictionScene": "cena-viva",
+            "predictionStage": {
+              "cenario": "lagoa",
+              "elenco": [
+                {
+                  "quem": "sapo",
+                  "coluna": 1,
+                  "linha": 2
+                },
+                {
+                  "quem": "robo",
+                  "coluna": 5,
+                  "linha": 2
+                }
+              ]
+            },
+            "prompt": "Você toca no sapo. Quem sai do lugar?\n\n![O programa do sapo: Ao tocar, Enviar coração. O programa do robô: Receber coração, Ir até o sapo. Você toca no sapo.](/api/lesson-visuals/previsao-cena-viva-sinal-programa-v1.svg)",
+            "choices": [
+              {
+                "id": "sapo-anda",
+                "label": "![O sapo vai até o robô](/api/lesson-visuals/previsao-cena-viva-sinal-sapo-anda-v1.svg)"
+              },
+              {
+                "id": "ninguem",
+                "label": "![Os dois ficam parados](/api/lesson-visuals/previsao-cena-viva-sinal-ninguem-v1.svg)"
+              },
+              {
+                "id": "robo-anda",
+                "label": "![O robô vai até o sapo](/api/lesson-visuals/previsao-cena-viva-sinal-robo-anda-v1.svg)"
+              }
+            ],
+            "correctChoiceIds": ["robo-anda"],
+            "explanation": "O sapo enviou o coração. O robô esperava um coração, recebeu e foi até o sapo."
+          }
+        ]
+      }
+    },
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: O robô vai até o sapo\n\nO nosso robô já sabe que o sapo chamou. Agora ele precisa ir até lá! Na mesa tem dois blocos de Som. O de cima é do sapo. O de baixo fica junto do robô. No meu jogo, é o sino. Eu toco no Som do robô para continuar o grupo dele. Abro a gaveta azul, a da seta. Este bloco, com um alvo, é o Ir até. Ele leva o personagem até outro. Não precisa contar as casas! Eu toco no bloco, e ele encaixa embaixo do Som. A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo. Vou apertar Rodar. Eu vou tocar no sapo. Quem vai sair do lugar? O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Olha os dois juntinhos! Agora é a sua vez! Toque no Som do robô, lá na mesa. Abra a gaveta azul, a da seta. Toque no Ir até, o do alvo. Toque na figura do Ir até. Escolha o sapo. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O robô foi até o sapo? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a06-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-resgate-do-sapo.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque no Som do robô, lá na mesa. Na gaveta azul, a da seta, toque no Ir até. Toque na figura dele e escolha o sapo. Aperte Rodar. Toque no sapo do palco. O robô foi até ele? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "experiment",
+        "chain": "o-resgate-do-sapo-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_cara",
+          "sz_cv_enviar_sinal",
+          "sz_cv_ir_ate",
+          "sz_cv_mudar_cena",
+          "sz_cv_pular",
+          "sz_cv_som",
+          "sz_frame_cv_cena",
+          "sz_frame_cv_encostar",
+          "sz_frame_cv_sinal",
+          "sz_frame_cv_tocar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "o-resgate-do-sapo-inicio",
+          "name": "O resgate do sapo",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:lagoa",
+                    "elenco": [
+                      {
+                        "quem": "pronta:robo",
+                        "coluna": 5,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:sapo",
+                        "coluna": 1,
+                        "linha": 2
+                      }
+                    ]
+                  },
+                  "scripts": []
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:lagoa",
+              "casas": [
+                {
+                  "quem": "pronta:robo",
+                  "coluna": 5,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:sapo",
+                  "coluna": 1,
+                  "linha": 2
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": []
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb20006-0000-4000-8000-000000000011": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "o-resgate-do-sapo-inicio",
+              "name": "O resgate do sapo",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:lagoa",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 5,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:sapo",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": []
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:lagoa",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 5,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:sapo",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": []
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb20006-0000-4000-8000-000000000012": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_enviar_sinal", "sz_cv_som", "sz_frame_cv_tocar"],
+              "id": "o-resgate-do-sapo-etapa-1",
+              "name": "O resgate do sapo",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:lagoa",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 5,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:sapo",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:sapo",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["bicho"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "enviarSinal",
+                              "args": ["coracao"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:lagoa",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 5,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:sapo",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:sapo"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "bicho"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_enviar_sinal",
+                              "fields": {
+                                "SINAL": "coracao"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb20006-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_enviar_sinal",
+                "sz_cv_som",
+                "sz_frame_cv_sinal",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "o-resgate-do-sapo-etapa-2",
+              "name": "O resgate do sapo",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:lagoa",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 5,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:sapo",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:sapo",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["bicho"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "enviarSinal",
+                              "args": ["coracao"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "sinal",
+                          "quem": "pronta:robo",
+                          "com": ["coracao"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["sino"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:lagoa",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 5,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:sapo",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:sapo"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "bicho"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_enviar_sinal",
+                              "fields": {
+                                "SINAL": "coracao"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_sinal",
+                      "fields": {
+                        "QUEM": "pronta:robo",
+                        "SINAL": "coracao"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "sino"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 356
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb20006-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_enviar_sinal",
+                "sz_cv_ir_ate",
+                "sz_cv_som",
+                "sz_frame_cv_sinal",
+                "sz_frame_cv_tocar"
+              ],
+              "id": "o-resgate-do-sapo-etapa-3",
+              "name": "O resgate do sapo",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O resgate do sapo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 5, linha: 2 },\n      { quem: \"pronta:sapo\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"tocar\",\n        quem: \"pronta:sapo\",\n        com: [],\n        fazer: function (eu) {\n          eu.som(\"bicho\");\n          eu.enviarSinal(\"coracao\");\n        },\n      },\n      {\n        quando: \"sinal\",\n        quem: \"pronta:robo\",\n        com: [\"coracao\"],\n        fazer: function (eu) {\n          eu.som(\"sino\");\n          eu.irAte(\"pronta:sapo\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:lagoa",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 5,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:sapo",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "tocar",
+                          "quem": "pronta:sapo",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["bicho"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "enviarSinal",
+                              "args": ["coracao"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "sinal",
+                          "quem": "pronta:robo",
+                          "com": ["coracao"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["sino"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "irAte",
+                              "args": ["pronta:sapo"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:lagoa",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 5,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:sapo",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_tocar",
+                      "fields": {
+                        "QUEM": "pronta:sapo"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "bicho"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_enviar_sinal",
+                              "fields": {
+                                "SINAL": "coracao"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_sinal",
+                      "fields": {
+                        "QUEM": "pronta:robo",
+                        "SINAL": "coracao"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "sino"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_ir_ate",
+                              "fields": {
+                                "ATE": "pronta:sapo"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 356
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-1": {
+              "entryExampleId": "ceb20006-0000-4000-8000-000000000011",
+              "solutionExampleId": "ceb20006-0000-4000-8000-000000000012"
+            },
+            "passo-2": {
+              "entryExampleId": "ceb20006-0000-4000-8000-000000000012",
+              "solutionExampleId": "ceb20006-0000-4000-8000-000000000013"
+            },
+            "passo-3": {
+              "entryExampleId": "ceb20006-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb20006-0000-4000-8000-000000000014"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "conheca-o-jogo",
+      "title": "O recado que chama",
+      "intent": "explanation",
+      "objective": "Conhecer o jogo e a ideia da aula. Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos.",
+      "blockKeys": ["video-parte-1", "ponte-parte-1", "jogo-pronto"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-1", "jogo-pronto"]
+      }
+    },
+    {
+      "key": "passo-1",
+      "title": "O sapo pede ajuda",
+      "intent": "application",
+      "objective": "Fazer o sapo soltar um som e enviar um coração.",
+      "blockKeys": ["video-parte-2", "ponte-parte-2"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-2"],
+        "projectChecks": [
+          {
+            "id": "sapo-chama",
+            "label": "O sapo faz um som quando você toca nele.",
+            "hint": "Escolha o sapo. Ponha o Ao tocar e, embaixo, o Som.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:sapo",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:sapo",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "sapo-envia-coracao",
+            "label": "O sapo envia um coração.",
+            "hint": "No Ao tocar do sapo, coloque o Enviar depois do Som. Toque no sol e escolha o coração.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:sapo"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforePattern": {
+                  "blockType": "sz_cv_enviar_sinal",
+                  "fields": {
+                    "SINAL": "coracao"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-2",
+      "title": "O robô recebe o coração",
+      "intent": "application",
+      "objective": "Fazer o robô responder com um som quando o coração chega.",
+      "blockKeys": ["video-parte-3", "ponte-parte-3"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-3"],
+        "projectChecks": [
+          {
+            "id": "sapo-chama-parte-3",
+            "label": "O sapo faz um som quando você toca nele.",
+            "hint": "Escolha o sapo. Ponha o Ao tocar e, embaixo, o Som.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:sapo",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:sapo",
+                    "when": "tocar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "sapo-envia-coracao-parte-3",
+            "label": "O sapo envia um coração.",
+            "hint": "No Ao tocar do sapo, coloque o Enviar depois do Som. Toque no sol e escolha o coração.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:sapo"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforePattern": {
+                  "blockType": "sz_cv_enviar_sinal",
+                  "fields": {
+                    "SINAL": "coracao"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "robo-responde",
+            "label": "O robô recebe o coração e faz um som.",
+            "hint": "Escolha o robô. No Receber dele, escolha o coração. Embaixo, ponha o Som.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:sapo",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:robo",
+                    "when": "sinal"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "antes-de-rodar",
+      "title": "Antes de montar: quem vai andar?",
+      "intent": "explanation",
+      "objective": "Prever o que o programa faz e comparar com o que acontece.",
+      "blockKeys": ["ponte-previsao", "previsao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["previsao"]
+      }
+    },
+    {
+      "key": "passo-3",
+      "title": "O robô vai até o sapo",
+      "intent": "application",
+      "objective": "Fazer o robô ir até o sapo depois de receber o coração.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4"],
+        "projectChecks": [
+          {
+            "id": "sapo-envia-coracao-parte-4",
+            "label": "O sapo envia um coração.",
+            "hint": "No Ao tocar do sapo, coloque o Enviar depois do Som. Toque no sol e escolha o coração.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:sapo"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforePattern": {
+                  "blockType": "sz_cv_enviar_sinal",
+                  "fields": {
+                    "SINAL": "coracao"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "robo-responde-parte-4",
+            "label": "O robô recebe o coração e faz um som.",
+            "hint": "Escolha o robô. No Receber dele, escolha o coração. Embaixo, ponha o Som.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:sapo",
+                "steps": [
+                  {
+                    "does": "sound",
+                    "who": "pronta:robo",
+                    "when": "sinal"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "robo-chega",
+            "label": "O robô recebe o coração e vai até o sapo.",
+            "hint": "Os dois precisam do coração: o Enviar do sapo e o Receber do robô. No Ir até, escolha o sapo.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "tap": {
+                "who": "pronta:sapo",
+                "steps": [
+                  {
+                    "does": "walk",
+                    "who": "pronta:robo",
+                    "when": "sinal"
+                  },
+                  {
+                    "does": "meet",
+                    "who": "pronta:robo",
+                    "near": "pronta:sapo"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

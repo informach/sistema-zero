@@ -8,6 +8,7 @@ import {
 } from '../core/pintaRegionalReference'
 import type { ProjectAsset } from '../core/projectAssets'
 import {
+  assertProjectMultiplayerFormat,
   CURRENT_PROJECT_FORMAT_VERSION,
   ProjectDocumentError,
   projectFormatVersion,
@@ -777,6 +778,7 @@ export async function renameProjectMeta(
             'head',
           ])
           if (!isRecord(saved.meta)) throw Error('Os metadados do projeto estão preservados.')
+          assertProjectMultiplayerFormat(saved.meta)
           const old = editor.retainedEditorHead(retained.manifest, saved.head)
           const stamp = liveProject && readLocalRevision(liveProject)
           if (stamp && stamp.lineage.durableToken !== old.token)

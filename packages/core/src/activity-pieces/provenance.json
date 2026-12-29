@@ -1,0 +1,16 @@
+{
+  "repository": "informach/informach-apps",
+  "commit": "e26917c48774e10cd3587b060056de831790f597",
+  "path": "apps/missao-saber/src/features/pecas",
+  "files": {
+    "catalogo/index.ts": "2917165bb9cb8dbe9fce7d491446c9aa45a2369ab36212dd5246826974447b51",
+    "catalogo/solucoes-malha.ts": "f0d59960cd73f10eb2da86c8cde71a659e677427bfdcb0d0a31a7a647b3c6541",
+    "esquema.ts": "ac537eafab5d72973d426c74c250fdea50fc5cfc933a5934a469bf83f571754a",
+    "geometria.ts": "d4f6fc8a5553e1ba926bd933198993daac166cfc8252d4999605aad9ce2a55c1",
+    "mesa-estado.ts": "9c4eb5a1e13dbdac493034837410c22c92ed10d433eb8c52d441a226d39be393",
+    "montagem.ts": "576641e17de109fe6bc1630b2998bdcc5585cb7b61e213f8c070c47f04090cc9",
+    "plano.ts": "eb6875df7a3ef93845929046d30bf1d50e65f4ca531f5404464e4292cef4efef",
+    "tipos.ts": "c62032059e6503c6279c7e0dff9d595378e2238ca07b2bd2388513e333bb9624",
+    "verificar.ts": "9520851dcdb9b70d353f04d457336006c063b9ec3904821af62b64ceeddb54af"
+  }
+}

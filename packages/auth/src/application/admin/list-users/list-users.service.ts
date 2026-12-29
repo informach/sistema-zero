@@ -23,6 +23,7 @@ export class ListUsersService {
 
     const { users, total } = await this.users.list({
       q: command.q?.trim() || undefined,
+      email: command.email?.trim().toLowerCase() || undefined,
       role: command.role,
       status: command.status,
       source: command.source?.trim() || undefined,

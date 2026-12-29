@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>As mecânicas do motor</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="jt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>body{margin:0;background:#eff3f9}</style>
+</helmet>
+<div class="app">
+<div class="mgrid">
+
+<div class="mcell"><h3>Tocar na resposta</h3><div class="mbox"><div class="trj">
+<div class="trj-awn"></div>
+<div class="trj-top"><span class="trj-pill">Rodada 3 de 10</span></div>
+<div class="trj-q"><span class="z">Z</span><span>3 cestas com 4 maçãs. Quantas ao todo?</span></div>
+<div class="trj-stage"><div class="trj-basket" style="width: 28%"><i class="trj-fruit"></i><i class="trj-fruit"></i><i class="trj-fruit"></i><i class="trj-fruit"></i></div><div class="trj-basket" style="width: 28%"><i class="trj-fruit"></i><i class="trj-fruit"></i><i class="trj-fruit"></i><i class="trj-fruit"></i></div><div class="trj-basket" style="width: 28%"><i class="trj-fruit"></i><i class="trj-fruit"></i><i class="trj-fruit"></i><i class="trj-fruit"></i></div></div>
+<div class="trj-ans two"><b>7</b><b>12</b><b>9</b><b>16</b></div>
+</div></div></div>
+
+<div class="mcell"><h3>Completar a sequência</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Rodada 2 de 8</span></div>
+<div class="trj-q"><span class="z">Z</span><span>Qual vagão vem agora?</span></div>
+<div class="trj-stage"><div class="trj-train"><div class="trj-loco" style="width: 50px; height: 50px"></div><div class="trj-car" style="width: 44px; height: 44px"><span class="trj-sh c trj-red"></span></div><div class="trj-car" style="width: 44px; height: 44px"><span class="trj-sh c trj-blue"></span></div><div class="trj-car" style="width: 44px; height: 44px"><span class="trj-sh c trj-red"></span></div><div class="trj-car" style="width: 44px; height: 44px"><span class="trj-sh c trj-blue"></span></div><div class="trj-car q" style="width: 44px; height: 44px">?</div></div></div>
+<div class="trj-opts"><b><span class="trj-sh c trj-red"></span></b><b><span class="trj-sh c trj-blue"></span></b><b><span class="trj-sh t trj-yel"></span></b></div>
+</div></div></div>
+
+<div class="mcell"><h3>Ordenar e conferir</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Rodada 1 de 6</span></div>
+<div class="trj-q"><span class="z">Z</span><span>Toque nos cocos do menor para o maior.</span></div>
+<div class="trj-stage"><span class="trj-coco">47</span><span class="trj-coco">9</span><span class="trj-coco">31</span></div>
+<div class="trj-sortrow"><span class="trj-slot f">5</span><span class="trj-slot f">12</span><span class="trj-slot"></span><span class="trj-slot"></span><span class="trj-slot"></span></div>
+<div class="trj-check" style="margin-top: 10px">Conferir</div>
+</div></div></div>
+
+<div class="mcell"><h3>Arrastar para a caixa</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Rodada 4 de 10</span></div>
+<div class="trj-q"><span class="z">Z</span><span>Separe: par ou ímpar?</span></div>
+<div class="trj-pile"><span class="trj-w">7</span><span class="trj-w">10</span><span class="trj-w">13</span></div>
+<div class="trj-boxes"><div class="trj-box"><h5>Par</h5><div><span class="trj-w">4</span><span class="trj-w">8</span></div></div><div class="trj-box"><h5>Ímpar</h5><div><span class="trj-w">5</span></div></div></div>
+<div class="trj-check">Conferir</div>
+</div></div></div>
+
+<div class="mcell"><h3>Pôr na reta</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Rodada 2 de 8</span></div>
+<div class="trj-q"><span class="z">Z</span><span>O sapo sai do 2 e pula de 2 em 2. Onde ele para depois de 2 pulos?</span></div>
+<div class="trj-stage" style="display: block; padding-top: 30px">
+<div class="trj-line">
+<i class="ax"></i>
+<i class="tk" style="left: 0%"></i><i class="tk" style="left: 20%"></i><i class="tk" style="left: 40%"></i><i class="tk" style="left: 60%"></i><i class="tk" style="left: 80%"></i><i class="tk" style="left: 100%"></i>
+<span class="nm" style="left: 0%">0</span><span class="nm" style="left: 20%">2</span><span class="nm" style="left: 40%">4</span><span class="nm" style="left: 60%">6</span><span class="nm" style="left: 80%">8</span><span class="nm" style="left: 100%">10</span>
+<i class="arc" style="left: 20%; width: 20%"></i><i class="frog" style="left: 40%"></i>
+</div>
+</div>
+<div class="trj-ans two"><b>4</b><b>6</b><b>8</b><b>10</b></div>
+</div></div></div>
+
+<div class="mcell"><h3>Montar com peças</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Lojinha da Bia</span></div>
+<div class="trj-q"><span class="z">Z</span><span>O suco custa R$ 3. A Bia pagou com R$ 5. Monte o troco.</span></div>
+<div class="trj-tray"><span class="trj-coin">R$1</span></div>
+<div class="trj-stage"><div class="trj-coins"><span class="trj-coin">R$1</span><span class="trj-coin" style="font-size: 12px">50¢</span><span class="trj-coin" style="font-size: 12px">25¢</span><span class="trj-note">R$ 2</span></div></div>
+<div class="trj-check">Conferir</div>
+</div></div></div>
+
+<div class="mcell"><h3>Programar o caminho</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Desafio 1 de 3</span></div>
+<div class="trj-q"><span class="z">Z</span><span>Leve o robô até o tesouro.</span></div>
+<div class="trj-stage"><div class="trj-grid" style="grid-template-columns: repeat(5, 34px)"><i class="s" style="width: 34px; height: 34px"><span class="trj-bot" style="width: 24px; height: 24px"></span></i><i style="width: 34px; height: 34px"></i><i class="w" style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i class="w" style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i style="width: 34px; height: 34px"></i><i class="w" style="width: 34px; height: 34px"></i><i class="p" style="width: 34px; height: 34px"><span class="trj-gem" style="width: 18px; height: 18px"></span></i></div></div>
+<div class="trj-cmds"><span class="trj-cmd">↓</span><span class="trj-cmd">↓</span><span class="trj-cmd">→</span><span class="trj-cmd">→</span><span class="trj-cmd ghost">+</span></div>
+<div class="trj-check ind">Rodar o robô</div>
+</div></div></div>
+
+<div class="mcell"><h3>Verdadeiro ou falso</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Rodada 6 de 10</span></div>
+<div class="trj-q"><span class="z">Z</span><span>A balança fica equilibrada?</span></div>
+<div class="trj-stage"><div class="trj-scale"><div class="beam" style="width: 260px; transform: none"></div><div class="pans" style="width: 280px"><div class="pan"><span class="trj-w">3 × 4</span></div><div class="pan" style="margin-top: 0"><span class="trj-w">4 × 3</span></div></div></div></div>
+<div class="trj-ans two"><b style="font-size: 24px">Verdadeiro</b><b style="font-size: 24px">Falso</b></div>
+</div></div></div>
+
+<div class="mcell"><h3>Digitar o número</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Rodada 5 de 20</span></div>
+<div class="trj-q"><span class="z">Z</span><span>7 + 8 =</span></div>
+<div class="trj-stage"><span class="trj-typed">15</span></div>
+<div class="trj-keys"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></div>
+<div class="trj-check">Conferir</div>
+</div></div></div>
+
+<div class="mcell"><h3>Escolher na história</h3><div class="mbox"><div class="trj" style="background: linear-gradient(#e8ecff,#f7f1ff)">
+<div class="trj-top"><span class="trj-pill">Cena 1 de 4</span></div>
+<div class="trj-story"><div class="sc" style="height: 96px"><div class="trj-kid" style="height: 50px"></div><div class="scr" style="height: 70px">Digite o endereço da sua casa</div></div><p style="margin: 0; font-weight: 800">Um site pede o seu endereço. O que você faz?</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 16px 14px"><div class="trj-choice">Escrevo o endereço</div><div class="trj-choice">Pergunto a um adulto antes</div><div class="trj-choice">Fecho o site e conto</div></div>
+</div></div></div>
+
+<div class="mcell"><h3>Pôr no plano</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Rodada 2 de 8</span></div>
+<div class="trj-q"><span class="z">Z</span><span>Ponha a estrela no ponto (3, 2).</span></div>
+<div class="trj-stage"><div class="trj-plane"><i class="tg" style="left: 30%; bottom: 25%"></i><i class="pt" style="left: 30%; bottom: 25%"></i></div></div>
+<div class="trj-check">Conferir</div>
+</div></div></div>
+
+<div class="mcell"><h3>Ler o gráfico</h3><div class="mbox"><div class="trj">
+<div class="trj-top"><span class="trj-pill">Pesquisa da turma</span></div>
+<div class="trj-q"><span class="z">Z</span><span>Qual fruta a turma mais escolheu?</span></div>
+<div class="trj-stage" style="display: block; padding-top: 18px"><div class="trj-bars"><div style="height: 55%; background: #e23b3b">5</div><div style="height: 90%; background: #f4b400">8</div><div style="height: 35%; background: #7a4dd8">3</div></div><div class="trj-blbl"><span>Maçã</span><span>Banana</span><span>Uva</span></div></div>
+<div class="trj-ans" style="grid-template-columns: repeat(3, 1fr)"><b style="font-size: 20px">Maçã</b><b style="font-size: 20px">Banana</b><b style="font-size: 20px">Uva</b></div>
+</div></div></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2379}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

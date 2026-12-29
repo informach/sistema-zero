@@ -44,6 +44,31 @@ export function extensionBootstrapVariantsKey(
     .join(',')
 }
 
+/**
+ * Os módulos ESM que o bootstrap desta extensão pede para ESTE código (os fixos e os da
+ * variante). `undefined` quando não pede nenhum: o bootstrap roda como script clássico.
+ */
+export function extensionEsmImports(
+  extension: ExtensionDefinition,
+  context?: ExtensionBootstrapContext,
+): Record<string, string> | undefined {
+  const runtime = extension.runtime
+  const byVariant = runtime.esmImportsByVariant?.[extensionBootstrapVariant(extension, context)]
+  if (!byVariant) return runtime.esmImports
+  return { ...runtime.esmImports, ...byVariant }
+}
+
+/** Os módulos ESM de todas as extensões para este código, num importmap só. */
+export function extensionsEsmImports(
+  extensions: readonly ExtensionDefinition[],
+  context?: ExtensionBootstrapContext,
+): Record<string, string> {
+  const imports: Record<string, string> = {}
+  for (const extension of uniqueExtensions(extensions))
+    Object.assign(imports, extensionEsmImports(extension, context))
+  return imports
+}
+
 /** Normaliza uma lista de ids na fronteira de execução, preservando a primeira ordem. */
 export function uniqueExtensionIds(ids: readonly string[]): string[] {
   const seen = new Set<string>()

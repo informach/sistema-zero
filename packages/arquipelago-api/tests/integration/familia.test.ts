@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import {
   criarSalvamentoInicial,
   PERMISSOES_PADRAO,
+  PermissoesDaFamiliaPorCriancaSchema,
   SemanaDaFamiliaSchema,
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDaFamilia } from '../../src/application/servico-da-familia'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
@@ -14,6 +14,7 @@ import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
 import type { ModoDosDesafios } from '../../src/application/servico-dos-desafios'
 import type { PoliticaDeAcesso } from '../../src/domain/acesso'
 import type { ConclusaoGuardada } from '../../src/domain/desafios.port'
+import type { Jogador } from '../../src/domain/jogador'
 import { MembrosIndisponiveisError, type PortaDosMembros } from '../../src/domain/membros.port'
 import { createServer } from '../../src/interfaces/http/server'
 import { DesafiosEmMemoria, desafiosDesligados } from '../fakes/desafios'
@@ -37,17 +38,28 @@ let membros: PortaDosMembros | null
 let conclusoes: Map<string, Pick<ConclusaoGuardada, 'concluidoEm' | 'ilha'>[]>
 let app: ReturnType<typeof createServer>
 
-function montar() {
+function montar(
+  cobertura?: ReadonlySet<string> | null,
+  /** O que o Members diria de "o perfil é deste responsável" (permissões por criança). */
+  daConta: (perfilId: string) => boolean | null = () => null,
+) {
   const logger = createLogger({ level: 'error' })
+  const direito =
+    cobertura === undefined
+      ? undefined
+      : {
+          comDireito: async (jogador: Jogador) => jogador,
+          daFamilia: async () => cobertura,
+          daConta: async (_r: unknown, perfilId: string) => daConta(perfilId),
+        }
   app = createServer({
     logger,
-    servico: new ServicoDoJogo(repo, politica, () => AGORA),
+    servico: new ServicoDoJogo(repo, politica, () => AGORA, undefined, undefined, direito),
     cartas: new ServicoDasCartas(politica, new LeiturasDosMembros(membros)),
     equipe: new ServicoDaEquipe(
       new DesafiosEmMemoria(),
       membros,
       new LeiturasDosMembros(membros),
-      new ConferenciaDoMapa(membros, logger),
       () => AGORA,
     ),
     desafios: desafiosDesligados(politica),
@@ -62,6 +74,7 @@ function montar() {
       leituras: new LeiturasDosMembros(membros),
       logger,
       agora: () => AGORA,
+      ...(direito ? { direito } : {}),
     }),
     cliente: { dir: '/nao-existe', servirMapas: false },
     tokenInterno: TOKEN,
@@ -90,7 +103,8 @@ const crianca = (id: string, conta = CONTA) => ({
 const responsavel = {
   'x-internal-token': TOKEN,
   'x-auth-user-id': CONTA,
-  'x-auth-kids-context': 'parent',
+  'x-auth-regular-session-id': '0d9a4d4e-8c1f-4c5e-9f6a-2b7c3d4e5f60',
+  'x-auth-session-auth-time': '1796300000',
   'x-auth-user-role': 'member',
   'x-auth-user-status': 'active',
 }
@@ -133,6 +147,13 @@ const semana = async (perfis: string) => {
 }
 
 describe('a semana da família', () => {
+  for (const path of ['semana', 'limite'])
+    test(`${path}: falha da cobertura responde424 sem afirmar que não existe licença`, async () => {
+      montar(null)
+      const result = await chamar('GET', `/arquipelago/familia/${path}?perfis=${LIA}`, responsavel)
+      expect(result.status).toBe(424)
+      expect(result.json).toMatchObject({ error: { code: 'DIREITO_INDISPONIVEL' } })
+    })
   test('quem jogou nesta conta tem a semana; quem vê e não jogou fica em "ainda sem jogo"', async () => {
     await jogar(LIA)
     await repo.somarTempo(LIA, '2026-10-27', 1200, AGORA)
@@ -280,6 +301,31 @@ describe('as permissões de visita', () => {
     )
   })
 
+  test('o responsável pela sessão regular própria (app Família) lê e muda; mistura com o Kids não', async () => {
+    const regular = {
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': CONTA,
+      'x-auth-regular-session-id': '99999999-9999-4999-8999-999999999999',
+      'x-auth-session-auth-time': '1796300000',
+      'x-auth-user-role': 'member',
+      'x-auth-user-status': 'active',
+    }
+    const escolha = { visitasDeIrmaos: true, visitasDeOutrasCriancas: false, fotosNoClube: false }
+    expect(await chamar('PUT', '/arquipelago/familia/permissoes', regular, escolha)).toEqual({
+      status: 200,
+      json: escolha,
+    })
+    expect((await chamar('GET', '/arquipelago/familia/permissoes', regular)).json).toEqual(escolha)
+    expect(
+      (
+        await chamar('GET', '/arquipelago/familia/permissoes', {
+          ...regular,
+          'x-auth-kids-context': 'student',
+        })
+      ).status,
+    ).toBe(403)
+  })
+
   test('corpo incompleto ou com chave a mais é recusado sem gravar', async () => {
     for (const corpo of [{ visitasDeIrmaos: false }, { ...PERMISSOES_PADRAO, chat: true }]) {
       expect(
@@ -289,7 +335,7 @@ describe('as permissões de visita', () => {
     expect(familia.permissoes.size).toBe(0)
   })
 
-  test('a criança não lê nem muda; sessão de suporte só lê', async () => {
+  test('a criança não lê nem muda; a sessão de suporte não entra pela sessão regular', async () => {
     expect((await chamar('GET', '/arquipelago/familia/permissoes', crianca(LIA))).status).toBe(403)
     expect(
       (await chamar('PUT', '/arquipelago/familia/permissoes', crianca(LIA), PERMISSOES_PADRAO))
@@ -299,11 +345,107 @@ describe('as permissões de visita', () => {
       ...responsavel,
       'x-auth-impersonator-id': '77777777-7777-4777-8777-777777777777',
     }
-    expect((await chamar('GET', '/arquipelago/familia/permissoes', suporte)).status).toBe(200)
+    expect((await chamar('GET', '/arquipelago/familia/permissoes', suporte)).status).toBe(403)
     expect(
       (await chamar('PUT', '/arquipelago/familia/permissoes', suporte, PERMISSOES_PADRAO)).status,
     ).toBe(403)
     expect(familia.permissoes.size).toBe(0)
+  })
+})
+
+describe('as permissões por criança (16/12/2026, Mesa da família, lote 3)', () => {
+  const PERMISSOES = '/arquipelago/familia/permissoes'
+  const LIGADAS = { visitasDeIrmaos: true, visitasDeOutrasCriancas: true, fotosNoClube: true }
+
+  test('sem ?porCrianca=1 a leitura continua só com os três campos (telas de antes)', async () => {
+    await jogar(LIA)
+    expect(
+      (await chamar('PUT', PERMISSOES, responsavel, { ...LIGADAS, perfilId: LIA })).status,
+    ).toBe(200)
+    expect((await chamar('GET', PERMISSOES, responsavel)).json).toEqual(PERMISSOES_PADRAO)
+    // A tela de antes devolve o que leu com um interruptor trocado: grava a família, sem perfil.
+    expect(
+      (await chamar('PUT', PERMISSOES, responsavel, { ...PERMISSOES_PADRAO, fotosNoClube: true }))
+        .json,
+    ).toEqual({ ...PERMISSOES_PADRAO, fotosNoClube: true })
+  })
+
+  test('a escrita com perfilId grava só a criança; a outra herda a da família', async () => {
+    await jogar(LIA)
+    await jogar(TOM)
+    const r = await chamar('PUT', PERMISSOES, responsavel, { ...LIGADAS, perfilId: LIA })
+    expect(r).toEqual({
+      status: 200,
+      json: { ...PERMISSOES_PADRAO, porCrianca: [{ perfilId: LIA, ...LIGADAS }] },
+    })
+    expect(PermissoesDaFamiliaPorCriancaSchema.safeParse(r.json).success).toBe(true)
+    expect((await chamar('GET', `${PERMISSOES}?porCrianca=1`, responsavel)).json).toEqual(r.json)
+    // A Lia tem a dela; o Tom segue a família (fotos desligadas).
+    const clube = async (id: string) =>
+      (await chamar('GET', '/arquipelago/clube', crianca(id))).json
+    expect(await clube(LIA)).toEqual({ versao: 1, fotosNoClube: true })
+    expect(await clube(TOM)).toEqual({ versao: 1, fotosNoClube: false })
+    // Mudar a família muda o Tom, não a Lia (que tem escolha própria).
+    const familiaToda = {
+      visitasDeIrmaos: false,
+      visitasDeOutrasCriancas: false,
+      fotosNoClube: true,
+    }
+    const g = await chamar('PUT', `${PERMISSOES}?porCrianca=1`, responsavel, {
+      ...familiaToda,
+      porCrianca: [{ perfilId: TOM, ...LIGADAS }],
+    })
+    // O `porCrianca` do corpo é ignorado: só a regra da família mudou.
+    expect(g.json).toEqual({ ...familiaToda, porCrianca: [{ perfilId: LIA, ...LIGADAS }] })
+    expect(await clube(TOM)).toEqual({ versao: 1, fotosNoClube: true })
+    const semFotos = { ...LIGADAS, fotosNoClube: false }
+    await chamar('PUT', PERMISSOES, responsavel, { ...semFotos, perfilId: LIA })
+    expect(await clube(LIA)).toEqual({ versao: 1, fotosNoClube: false })
+  })
+
+  test('perfil de outra família é recusado sem gravar', async () => {
+    await jogar(DE_OUTRA, OUTRA_CONTA)
+    // Sem o Members (dev e testes): só vale quem já jogou nesta conta.
+    const r = await chamar('PUT', PERMISSOES, responsavel, { ...LIGADAS, perfilId: DE_OUTRA })
+    expect(r.status).toBe(404)
+    expect(r.json).toMatchObject({ error: { code: 'CRIANCA_NAO_ENCONTRADA' } })
+    // Com o Members: `not_authorized` recusa; fora do ar, 424; perfil da família que ainda não
+    // jogou é aceito.
+    const NOVA = '99999999-9999-4999-8999-999999999990'
+    montar(new Set(), (id) => (id === NOVA ? true : id === LIA ? null : false))
+    expect(
+      (await chamar('PUT', PERMISSOES, responsavel, { ...LIGADAS, perfilId: DE_OUTRA })).status,
+    ).toBe(404)
+    expect(
+      (await chamar('PUT', PERMISSOES, responsavel, { ...LIGADAS, perfilId: LIA })).status,
+    ).toBe(424)
+    expect(familia.permissoesDasCriancas.size).toBe(0)
+    expect(
+      (await chamar('PUT', PERMISSOES, responsavel, { ...LIGADAS, perfilId: NOVA })).status,
+    ).toBe(200)
+    expect([...familia.permissoesDasCriancas.keys()]).toEqual([`${CONTA}|${NOVA}`])
+    // A criança da outra conta continua com a regra da conta dela.
+    expect(
+      (await chamar('GET', '/arquipelago/clube', crianca(DE_OUTRA, OUTRA_CONTA))).json,
+    ).toEqual({
+      versao: 1,
+      fotosNoClube: false,
+    })
+  })
+
+  test('suporte não grava por criança; perfil fora do formato é corpo inválido', async () => {
+    await jogar(LIA)
+    const suporte = {
+      ...responsavel,
+      'x-auth-impersonator-id': '77777777-7777-4777-8777-777777777777',
+    }
+    expect((await chamar('PUT', PERMISSOES, suporte, { ...LIGADAS, perfilId: LIA })).status).toBe(
+      403,
+    )
+    expect(
+      (await chamar('PUT', PERMISSOES, responsavel, { ...LIGADAS, perfilId: 'lia' })).status,
+    ).toBe(400)
+    expect(familia.permissoesDasCriancas.size).toBe(0)
   })
 })
 

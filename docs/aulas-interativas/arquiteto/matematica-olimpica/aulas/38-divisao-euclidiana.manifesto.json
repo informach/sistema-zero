@@ -1,0 +1,261 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-38-divisao-euclidiana",
+  "title": "Dividir em etapas e interpretar o resto",
+  "blocks": [
+    {
+      "key": "video-38-ideia",
+      "plannedVideo": "Título: O zero do quociente\n\nFala integral e direção visual no roteiro 38-divisao-euclidiana.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-38-aplicar",
+      "plannedVideo": "Título: O que a calculadora esconde\n\nFala integral e direção visual no roteiro 38-divisao-euclidiana.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quando um tamanho de grupo não cabe, a etapa vale zero, e o zero fica no quociente.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é o resto de 2130 dividido por 7? Tire grupos de 7 do estoque.",
+                "hints": [
+                  "Comece pelos grupos grandes.",
+                  "Quando não couber, passe para os menores."
+                ],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 1,
+                  "dividendo": 2130,
+                  "divisor": 7,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#b3261e",
+                  "previsao": {
+                    "pergunta": "2130 ÷ 7: quantos algarismos tem o número de grupos?",
+                    "opcoes": ["2", "3", "4"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 2130 ÷ 7",
+                    "linhas": [
+                      "300 grupos de 7 usam 2100. Restam 30.",
+                      "Grupos de 10 não cabem em 30; pulo essa etapa.",
+                      "4 grupos de 7 usam 28. Restam 2.",
+                      "Resposta: 2130 = 7 × 34 + 2."
+                    ],
+                    "pergunta": "O que está errado na linha 4?",
+                    "itens": [
+                      "Nada: 3 e 4 são os grupos que ele tirou.",
+                      "São 300 + 4 = 304 grupos: 2130 = 7 × 304 + 2.",
+                      "O resto está errado: deveria ser 30."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 304,
+                      "erros": [
+                        {
+                          "valor": 2128,
+                          "fala": "2128 é o que os grupos usaram. Aqui vai quantos grupos."
+                        },
+                        {
+                          "valor": 34,
+                          "fala": "Os 3 toques de 100 grupos valem 300. Confira as tiradas de cada tamanho."
+                        },
+                        {
+                          "valor": 340,
+                          "fala": "340 grupos de 7 usariam 2380, mais que 2130. Confira as tiradas de cada tamanho."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é o tamanho do grupo. Aqui vai quantos grupos."
+                        }
+                      ],
+                      "outro": "Confira: some os grupos de cada etapa."
+                    },
+                    {
+                      "certo": 2,
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 2130 = 7 × 304 + 2. Sobram 2: o resto é 2, menor que 7.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 3,
+                    "falasLinhas": [
+                      "Esta está certa: 7 × 300 = 2100, e 2130 − 2100 = 30.",
+                      "Esta está certa: 10 grupos de 7 usam 70, mais que 30.",
+                      "Esta está certa: 30 − 28 = 2.",
+                      ""
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "O 3 vale 300 grupos. Confira: 7 × 34 = 238, longe de 2130.",
+                      "Isso! 2130 = 7 × 304 + 2. Sobram 2: o resto é 2, menor que 7.",
+                      "Em 30 ainda cabem grupos de 7. O resto tem de ser menor que 7."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o resto é sempre menor que o divisor; se não for, ainda cabe mais um grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 862 dividido por 8. Tire os grupos e digite só o resto.",
+                "hints": ["Comece pelos grupos de 100, depois de 10, depois de 1. O que sobra?"],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 2,
+                  "dividendo": 862,
+                  "divisor": 8,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#b3261e",
+                  "previsao": {
+                    "pergunta": "862 ÷ 8: o resto pode passar de 7?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 862 ÷ 8",
+                    "linhas": [
+                      "862 ÷ 8: a pergunta é o resto.",
+                      "Na calculadora, 862 ÷ 8 = 107,75.",
+                      "O resto é o que vem depois da vírgula: 75.",
+                      "Resposta: o resto é 75."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Nada: o que vem depois da vírgula é o que sobra.",
+                      "0,75 é parte de um grupo: 0,75 × 8 = 6. Então 862 = 8 × 107 + 6.",
+                      "O resto é o 7 depois da vírgula."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 107,
+                          "fala": "107 são os grupos. A pergunta é o resto."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 é o último algarismo de 862, não o que sobra. Tire os grupos."
+                        },
+                        {
+                          "valor": 75,
+                          "fala": "O resto da divisão por 8 tem de ser menor que 8."
+                        }
+                      ],
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 862 = 8 × 107 + 6. O resto é 6, menor que 8.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados da divisão.",
+                      "Esta está certa: 8 × 107,75 = 862.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "O resto da divisão por 8 tem de ser menor que 8. 75 não pode ser.",
+                      "Isso! 862 = 8 × 107 + 6. O resto é 6, menor que 8.",
+                      "Os algarismos depois da vírgula são pedaços de grupo, não peças que sobram."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O zero do quociente",
+      "objective": "Dividir tirando grupos de cem, de dez e de um, escrever o dividendo como divisor vezes quociente mais resto, com o resto menor que o divisor, e dizer o que o resto significa na pergunta.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O que a calculadora esconde",
+      "objective": "Dividir tirando grupos de cem, de dez e de um, escrever o dividendo como divisor vezes quociente mais resto, com o resto menor que o divisor, e dizer o que o resto significa na pergunta.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dividir tirando grupos de cem, de dez e de um, escrever o dividendo como divisor vezes quociente mais resto, com o resto menor que o divisor, e dizer o que o resto significa na pergunta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

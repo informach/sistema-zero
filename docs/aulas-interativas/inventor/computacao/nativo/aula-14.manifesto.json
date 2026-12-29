@@ -1,0 +1,167 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-14",
+  "title": "Construa uma corrida",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O Pega-Pipoca\n\nProgramar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A fase mais longa\n\nProgramar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A regra de um jogo tem peças: quanto vale cada coisa, o placar que guarda os pontos e quando a partida termina. Teste a vitória e a partida sem pontos, como no Pega-Pipoca.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe a corrida como diz a descrição do jogo.",
+                "hints": [
+                  "Teste e olhe o placar a cada coluna: ele muda só quando deve?",
+                  "Imagine uma partida em que você só pega rochas. Com que placar ela deveria terminar?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "jogo",
+                  "historia": "A dupla programou um jogo, o Pega-Pipoca. A panela solta pipocas e milhos queimados, e você mexe o pote para pegar. A regra do jogo tem três peças: quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina. Na primeira versão, pipoca vale 1, milho queimado vale zero, e a partida termina quando o placar chega a 5. O placar é uma variável: ele começa em zero e muda a cada pipoca. Pipoca, pipoca, milho queimado, pipoca. Quantos pontos tem o placar? Mostre com os dedos. Três, porque o milho queimado não mudou nada. “Ganhei todas as partidas que testei, então o jogo está pronto!” Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma corrida por turnos.",
+                  "titulo": "O Pega-Pipoca",
+                  "quadro": "Descrição do jogo • só as estrelas fazem o placar andar, um ponto por estrela, e a corrida acaba na segunda estrela.",
+                  "grupos": [
+                    {
+                      "nome": "Ao tocar uma estrela",
+                      "opcoes": ["Somar 1", "Somar 2", "Não pontuar"]
+                    },
+                    {
+                      "nome": "Ao tocar uma rocha",
+                      "opcoes": ["Não pontuar", "Somar 1"]
+                    },
+                    {
+                      "nome": "Encerrar ao atingir",
+                      "opcoes": ["1 ponto", "2 pontos", "3 pontos"]
+                    }
+                  ],
+                  "exemplo": [1, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "jogo",
+                  "planos": [[0, 0, 1]],
+                  "ajuste": "Releia a descrição do jogo: quanto vale cada estrela?",
+                  "tente": "A estrela está certa. Agora olhe o placar na rocha e o momento em que a corrida para.",
+                  "explanation": "O placar distingue estrelas de rochas e a partida termina ao atingir dois pontos. Jogue outra rota."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Para mudar o jogo, reproduza o erro, ache a peça da regra que causa o problema e mude só ela, como a Debinha fez na fase dois do Pega-Pipoca.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Execute a fase montada e mude só a peça que impede a corrida mais longa.",
+                "hints": [
+                  "Execute a fase como está. Com quantos pontos ela termina?",
+                  "Das três peças da regra, qual decide quando a partida acaba? As outras já funcionavam?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ajustar",
+                  "historia": "A turma pediu uma fase mais difícil do Pega-Pipoca, que só termina com 8 pontos. O Dedé mudou o título para fase dois e chamou a turma. Só que a partida acabou de novo no quinto ponto. Antes de mudar tudo, a Debinha seguiu um método: reproduzir o erro, jogando até o quinto ponto, pensar em qual peça da regra fez a partida acabar antes, mudar só essa peça e testar de novo. “E se a pipoca valer 2, para chegar mais rápido?” Aí seria outro jogo, Zappy. Responda com o polegar: a peça que diz quanto vale a pipoca está errada? Não está: cada pipoca soma 1, como deveria. Então, qual peça da regra você mudaria, e como testaria se a fase dois termina na hora certa? Agora é a sua vez: programe a corrida com placar e meta e, depois, ajuste a regra para uma fase mais longa.",
+                  "titulo": "A fase mais longa",
+                  "quadro": "Pedido da turma • a mesma corrida, só que mais longa: vence quem pegar 3 estrelas.",
+                  "previsao": {
+                    "nome": "A fase inicial já permite obter 3 pontos?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Ao tocar uma estrela",
+                      "opcoes": ["Somar 1", "Somar 2", "Não pontuar"]
+                    },
+                    {
+                      "nome": "Ao tocar uma rocha",
+                      "opcoes": ["Não pontuar", "Somar 1"]
+                    },
+                    {
+                      "nome": "Encerrar ao atingir",
+                      "opcoes": ["1 ponto", "2 pontos", "3 pontos"]
+                    }
+                  ],
+                  "exemplo": [1, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ajustar",
+                  "planos": [[0, 0, 2]],
+                  "ajuste": "O valor da estrela já funcionava. Preserve a mesma pontuação.",
+                  "tente": "A estrela continua certa. Agora: a rocha muda o placar? E em quantos pontos a fase termina?",
+                  "explanation": "A mesma regra serve a duas fases. Alterar a meta mudou quando o jogo termina."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O Pega-Pipoca",
+      "objective": "Programar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A fase mais longa",
+      "objective": "Programar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Programar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

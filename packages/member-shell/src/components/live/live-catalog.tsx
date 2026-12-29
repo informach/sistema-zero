@@ -1,10 +1,11 @@
 'use client'
 
-import type {
-  LiveCatalogView,
-  LiveCohort,
-  LiveCourseSummary,
-  LiveSessionSummary,
+import {
+  type LiveCatalogView,
+  type LiveCohort,
+  type LiveCourseSummary,
+  type LiveSessionSummary,
+  liveFormationNotice,
 } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui'
 import {
@@ -21,6 +22,7 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from '
 import { liveDate, liveRequest } from '../../lib/live/client'
 import { devicesPassed } from '../../lib/live/device-check'
 import { isRescheduled, liveTimeline, reviewDeadlineLabel } from '../../lib/live/journey'
+import { PARENT_LIVE_ENROLLMENTS } from '../../lib/live/parent-endpoints'
 import {
   countdown,
   durationLabel,
@@ -29,6 +31,9 @@ import {
   type LiveScheduleState,
   liveScheduleState,
 } from '../../lib/live/schedule'
+import { EsqueletoDeLinhas } from '../estados/esqueletos-de-lista'
+import { LiveContentPlanParts } from './live-content-plan-notice'
+import { LiveHomeCopies } from './live-home-copies'
 import {
   AddToCalendarButton,
   LiveTimeline,
@@ -36,6 +41,7 @@ import {
   useDeviceCheck,
 } from './live-journey'
 import { LiveParentReservations } from './live-parent-reservations'
+import { LiveRecordingConsents } from './live-recording-consent'
 
 /**
  * A pele dos cartões: a carta do Kids ou o cartão sóbrio da comunidade adulta, que não carrega as
@@ -86,6 +92,57 @@ const STATE_LABEL: Record<LiveScheduleState, string> = {
   expired: 'Prazo encerrado',
 }
 
+/** Um encontro pronto para desenhar (as telas do Kids). */
+export interface LearnerMeeting {
+  id: string
+  title: string
+  /** "Hoje, às 16h". */
+  when: string
+  /** "Hoje" ou "13 de dezembro", para o cartão pequeno. */
+  day: string
+  /** "1h30". */
+  duration: string | null
+  teacher: string | null
+  state: LiveScheduleState
+  recordingPublished: boolean
+  /** "30 de janeiro": até quando dá para rever e continuar. */
+  until: string
+  /** "Faltam 5 dias para rever", só na última semana. */
+  deadline: string | null
+  /** A data mudou depois de marcada. */
+  rescheduled: boolean
+  /** Navegação completa (`<a>`): a sala libera a câmera pelos cabeçalhos dela. */
+  href: string
+}
+
+/** Uma oficina da criança: a turma e quanto dela já aconteceu. */
+export interface LearnerCourse {
+  id: string
+  title: string
+  description: string
+  coverImageUrl: string | null
+  /** "Turma Cometa". */
+  cohort: string
+  teacher: string | null
+  meetings: number
+  done: number
+  recordings: number
+}
+
+/** A agenda da criança para quem desenha a própria tela (`renderLearner`). */
+export interface LearnerCatalogView {
+  /** `null` enquanto nada chegou. */
+  meetings: readonly LearnerMeeting[] | null
+  courses: readonly LearnerCourse[]
+  /** As oficinas que ela ainda não faz. */
+  explore: readonly { id: string; title: string; description: string }[]
+  error: string | null
+  hasMore: boolean
+  loadingMore: boolean
+  reload: () => void
+  loadMore: () => void
+}
+
 /**
  * A agenda das oficinas ao vivo (redesenho do full review de 14/10/2026). Quem desenha o
  * cabeçalho é a página (Kids e área dos pais), com as peças de cada área.
@@ -95,6 +152,7 @@ export function LiveCatalog({
   empty,
   prepareHref,
   skin = 'kids',
+  renderLearner,
 }: {
   mode?: 'learner' | 'parent' | 'teacher'
   /** Estado vazio da área (com o Zappy, no Kids). */
@@ -103,29 +161,98 @@ export function LiveCatalog({
   prepareHref?: string
   /** A comunidade adulta não tem as classes do Kids. */
   skin?: 'kids' | 'adult'
+  /** Desenha a agenda da criança no lugar do desenho comum; a leitura continua daqui. */
+  renderLearner?: (view: LearnerCatalogView) => ReactNode
 }) {
   return (
     <SkinContext.Provider value={SKINS[skin]}>
-      <Catalog mode={mode} empty={empty} prepareHref={prepareHref} />
+      <Catalog mode={mode} empty={empty} prepareHref={prepareHref} renderLearner={renderLearner} />
     </SkinContext.Provider>
   )
+}
+
+function learnerMeetings(data: LiveCatalogView): LearnerMeeting[] {
+  return [...data.sessions].sort(sortByStart).map((session) => {
+    const cohort = data.cohorts.find((item) => item.id === session.cohortId)
+    const zone = cohort?.timeZone ?? 'America/Sao_Paulo'
+    const start = session.occurrenceStartsAt ?? session.startsAt
+    const when = friendlyWhen(start, zone)
+    return {
+      id: session.id,
+      title: session.title,
+      when,
+      day: /^(Hoje|Amanhã|Ontem),/.exec(when)?.[1] ?? friendlyDay(start, zone),
+      duration: durationLabel(start, session.occurrenceEndsAt ?? session.endsAt),
+      teacher: teacherOf(cohort),
+      state: liveScheduleState(session, zone),
+      recordingPublished: session.recordingPublished === true,
+      until: friendlyDay(session.accessEndsAt, zone),
+      deadline: reviewDeadlineLabel(session.accessEndsAt, zone),
+      rescheduled: isRescheduled(session),
+      href: roomHref('learner', session),
+    }
+  })
+}
+
+/** As oficinas em que a criança tem vaga: a mesma criança pode estar em duas turmas. */
+function coursesOf(data: LiveCatalogView) {
+  return (data.courses ?? [])
+    .map((course) => ({
+      course,
+      cohorts: data.cohorts.filter((cohort) => cohort.courseId === course.id),
+    }))
+    .filter((item) => item.cohorts.length > 0)
+}
+
+/** "Conheça as oficinas": só do roteiro antigo; curso ao vivo aparece para quem tem vaga. */
+function programsToExplore(data: LiveCatalogView) {
+  const enrolled = new Set(
+    data.cohorts
+      .filter((cohort) => data.enrollments.some((item) => item.cohortId === cohort.id))
+      .map((cohort) => cohort.programId),
+  )
+  return (data.programs ?? []).filter((program) => !enrolled.has(program.id))
+}
+
+function learnerCourses(data: LiveCatalogView): LearnerCourse[] {
+  return coursesOf(data).map(({ course, cohorts }) => {
+    const sessions = data.sessions.filter(({ cohortId }) =>
+      cohorts.some((cohort) => cohort.id === cohortId),
+    )
+    const zone = cohorts[0]?.timeZone ?? 'America/Sao_Paulo'
+    return {
+      id: course.id,
+      title: course.title,
+      description: course.description,
+      coverImageUrl: course.coverImageUrl,
+      cohort: cohorts.map((cohort) => cohort.title).join(' e '),
+      teacher: teacherOf(cohorts[0]),
+      meetings: sessions.length,
+      done: sessions.filter((session) =>
+        ['ended', 'expired'].includes(liveScheduleState(session, zone)),
+      ).length,
+      recordings: sessions.filter((session) => session.recordingPublished).length,
+    }
+  })
 }
 
 function Catalog({
   mode,
   empty,
   prepareHref,
+  renderLearner,
 }: {
   mode: 'learner' | 'parent' | 'teacher'
   empty?: ReactNode
   prepareHref?: string
+  renderLearner?: ((view: LearnerCatalogView) => ReactNode) | undefined
 }) {
   const { card: cardSkin } = useContext(SkinContext)
   const [data, setData] = useState<LiveCatalogView | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loadingMore, setLoadingMore] = useState(false)
   const [reload, setReload] = useState(0)
-  const endpoint = mode === 'parent' ? '/api/parents/live/enrollments' : '/api/live/catalog'
+  const endpoint = mode === 'parent' ? PARENT_LIVE_ENROLLMENTS : '/api/live/catalog'
   // biome-ignore lint/correctness/useExhaustiveDependencies: Retry and profile assignment explicitly invalidate this catalog.
   useEffect(() => {
     const controller = new AbortController()
@@ -163,6 +290,17 @@ function Catalog({
       setLoadingMore(false)
     }
   }
+  if (renderLearner)
+    return renderLearner({
+      meetings: data ? learnerMeetings(data) : null,
+      courses: data ? learnerCourses(data) : [],
+      explore: data ? programsToExplore(data) : [],
+      error,
+      hasMore: Boolean(data?.nextCursor),
+      loadingMore,
+      reload: () => setReload((value) => value + 1),
+      loadMore: () => void loadMore(),
+    })
   if (error && !data)
     return (
       <div role="alert" className={`${cardSkin} space-y-3 p-6`}>
@@ -172,12 +310,7 @@ function Catalog({
         </Button>
       </div>
     )
-  if (!data)
-    return (
-      <p role="status" className={`${cardSkin} p-6 font-semibold`}>
-        Buscando as oficinas…
-      </p>
-    )
+  if (!data) return <EsqueletoDeLinhas frase="Buscando as oficinas" />
   const cohortOf = (session: LiveSessionSummary) =>
     data.cohorts.find((item) => item.id === session.cohortId)
   const zoneOf = (session: LiveSessionSummary) => cohortOf(session)?.timeZone ?? 'America/Sao_Paulo'
@@ -192,24 +325,23 @@ function Catalog({
   const past = withState
     .filter(({ state }) => ['ended', 'cancelled', 'expired'].includes(state))
     .reverse()
-  const enrolledPrograms = new Set(
-    data.cohorts
-      .filter((cohort) => data.enrollments.some((item) => item.cohortId === cohort.id))
-      .map((cohort) => cohort.programId),
-  )
-  // "Conheça as oficinas" é do roteiro antigo: os cursos ao vivo só aparecem para quem tem vaga
-  // (nada de divulgação, decisão de 14/10/2026), então não há o que explorar entre eles.
-  const explore = (data.programs ?? []).filter((program) => !enrolledPrograms.has(program.id))
-  // As turmas de CURSO ao vivo da criança, uma por curso (a mesma criança pode estar em duas).
-  const myCourses = (data.courses ?? [])
-    .map((course) => ({
-      course,
-      cohorts: data.cohorts.filter((cohort) => cohort.courseId === course.id),
-    }))
-    .filter((item) => item.cohorts.length > 0)
+  const explore = programsToExplore(data)
+  const myCourses = coursesOf(data)
   const [next, ...upcoming] = ahead
   const parent = mode === 'parent'
   const unassigned = data.enrollments.some((item) => item.status === 'active' && !item.learnerId)
+  // A turma vendida com mínimo: a família vê se ela ainda está formando ou foi cancelada.
+  const formationNoticeOf = (session: LiveSessionSummary) => {
+    const cohort = cohortOf(session)
+    if (!parent || !cohort) return null
+    const first = sessions.find((item) => item.cohortId === cohort.id)
+    return liveFormationNotice({
+      minimumPaidSeats: cohort.sale?.minimumPaidSeats,
+      formation: cohort.formation,
+      firstStartsAt: first?.startsAt ?? null,
+      timeZone: cohort.timeZone,
+    })
+  }
   const card = (session: LiveSessionSummary, state: LiveScheduleState) => (
     <SessionCard
       key={session.id}
@@ -217,11 +349,24 @@ function Catalog({
       cohort={cohortOf(session)}
       state={state}
       mode={mode}
+      formationNotice={formationNoticeOf(session)}
       learnerNames={
         parent
           ? data.enrollments
               .filter((item) => item.cohortId === session.cohortId && item.status === 'active')
               .map((item) => item.learnerName || 'Vaga sem criança escolhida')
+          : []
+      }
+      attendedNames={
+        parent
+          ? (data.evidence ?? [])
+              .filter((item) => item.sessionId === session.id && item.attended)
+              .map(
+                (item) =>
+                  data.enrollments.find((enrollment) => enrollment.id === item.enrollmentId)
+                    ?.learnerName ?? '',
+              )
+              .filter(Boolean)
           : []
       }
     />
@@ -242,8 +387,20 @@ function Catalog({
         />
       ) : null}
       {parent ? (
-        <LiveParentReservations catalog={data} onAssigned={() => setReload((value) => value + 1)} />
+        <LiveParentReservations
+          catalog={data}
+          cardClassName={cardSkin}
+          onAssigned={() => setReload((value) => value + 1)}
+        />
       ) : null}
+      {parent ? (
+        <LiveRecordingConsents
+          catalog={data}
+          cardClassName={cardSkin}
+          onDecided={() => setReload((value) => value + 1)}
+        />
+      ) : null}
+      {parent ? <LiveHomeCopies catalog={data} cardClassName={cardSkin} /> : null}
       {next && !parent ? (
         <NextHero
           session={next.session}
@@ -514,12 +671,18 @@ function SessionCard({
   state,
   mode,
   learnerNames,
+  attendedNames = [],
+  formationNotice = null,
 }: {
   session: LiveSessionSummary
   cohort?: LiveCohort
   state: LiveScheduleState
   mode: 'learner' | 'parent' | 'teacher'
   learnerNames: string[]
+  /** A turma com mínimo ainda formando, ou cancelada por não formar (só a família vê). */
+  formationNotice?: string | null
+  /** Quem esteve no encontro (a evidência da vaga; só a família vê). */
+  attendedNames?: string[]
 }) {
   const zone = cohort?.timeZone ?? 'America/Sao_Paulo'
   const start = session.occurrenceStartsAt ?? session.startsAt
@@ -563,6 +726,15 @@ function SessionCard({
       {teacher ? <p className="font-medium text-muted-foreground text-sm">Com {teacher}</p> : null}
       {mode === 'parent' && learnerNames.length ? (
         <p className="font-semibold text-sm">Participa: {learnerNames.join(', ')}</p>
+      ) : null}
+      {mode === 'parent' && formationNotice ? (
+        <p className="font-semibold text-sm">{formationNotice}</p>
+      ) : null}
+      {mode === 'parent' && attendedNames.length ? (
+        <p className="text-sm">Esteve no encontro: {attendedNames.join(', ')}</p>
+      ) : null}
+      {mode === 'parent' && session.contentPlan ? (
+        <LiveContentPlanParts plan={session.contentPlan} />
       ) : null}
       {state === 'ended' ? (
         <p className="flex items-center gap-2 font-medium text-muted-foreground text-sm">

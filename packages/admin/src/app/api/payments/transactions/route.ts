@@ -7,6 +7,7 @@ export async function GET(req: Request) {
   const { status, body } = await listPaymentsWithGuarantee({
     audience: searchParams.get('audience') ?? undefined,
     q: searchParams.get('q') ?? undefined,
+    customerEmail: searchParams.get('customerEmail') ?? undefined,
     status: searchParams.get('status') ?? undefined,
     method: searchParams.get('method') ?? undefined,
     consumerId: searchParams.get('consumerId') ?? undefined,

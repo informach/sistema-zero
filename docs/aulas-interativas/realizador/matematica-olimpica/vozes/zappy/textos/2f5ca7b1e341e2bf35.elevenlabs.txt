@@ -1,0 +1,1 @@
+[engaging, conversational voice] O lado de um quadrado foi medido: 10 cm, com erro de até 0,1 cm. Entre que valores pode estar a área? Explique por que o erro da área é maior.

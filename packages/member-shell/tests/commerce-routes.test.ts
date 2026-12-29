@@ -2,7 +2,11 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { CommerceBlock, CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import type { CommerceAccess } from '../src/lib/commerce-eligibility'
 import type { SessionUser } from '../src/lib/types'
-import { type CommerceRouteDeps, createCommerceRoutes } from '../src/routes/commerce'
+import {
+  type CommerceRouteDeps,
+  createCommerceRoutes,
+  PLAN_GROUP_MANAGE_MESSAGE,
+} from '../src/routes/commerce'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 import { clearPrimaryOfferCache } from '../src/server/page-sellable'
 
@@ -19,7 +23,6 @@ const buyer: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId: 'parent-session', authenticatedAt: 123 },
 }
 const offer: CommerceCatalogOffer = {
   id: '40000000-0000-4000-8000-000000000001',
@@ -36,7 +39,7 @@ const offer: CommerceCatalogOffer = {
   accessDurationUnit: null,
   product: {
     id: '50000000-0000-4000-8000-000000000001',
-    audience: 'kids',
+    audience: 'adult',
     sku: 'COMUNIDADE',
     name: 'Comunidade',
     status: 'active',
@@ -67,6 +70,13 @@ function setup() {
   let accessStatus = 200
   let access: CommerceAccess[] = []
   let recovery: { status: number; body: unknown } = { status: 404, body: null }
+  // A resposta do funil às ações do checkout, quando o teste a troca.
+  let funnel: { status: number; body: unknown } | null = null
+  // Corte da área dos pais (camada 3): o responsável não tem mais sessão no Kids e só compra no
+  // Família (público adulto). No Kids nenhuma sessão compra (ver o último bloco).
+  let audience: 'kids' | 'adult' = 'adult'
+  // As ofertas dos cursos para pais (Família): `null` = o app não vende curso para pais.
+  let parentRefs: Set<string> | null = null
   const calls: { path: string; body: unknown }[] = []
   const reads: string[] = []
   const offers = new Map<string, CommerceCatalogOffer>()
@@ -75,7 +85,13 @@ function setup() {
     primaryOfferSlug: offer.slug,
   }
   const deps: CommerceRouteDeps = {
-    audience: 'kids',
+    get audience() {
+      return audience
+    },
+    get parentCourseOffer() {
+      const refs = parentRefs
+      return refs ? async (ref: string) => refs.has(ref) : undefined
+    },
     session: { getSession: async () => user },
     auth: { getMe: async () => reply({ user: buyer }, authStatus) },
     members: {
@@ -117,11 +133,34 @@ function setup() {
       async gatewayFetchHmac<T>(path: string, options?: CallOpts) {
         calls.push({ path, body: options?.body })
         if (path.endsWith('/pending'))
-          return reply<T>({
-            items: [
-              { checkoutId: '60000000-0000-4000-8000-000000000001', origin, title: offer.name },
-            ],
-          })
+          return reply<T>(
+            (options?.body as { account?: { audience?: string } } | undefined)?.account
+              ?.audience === 'kids'
+              ? {
+                  // As compras do público Kids: o curso para pais e uma que não é dele.
+                  items: [
+                    {
+                      checkoutId: '60000000-0000-4000-8000-000000000002',
+                      origin: { kind: 'offer', offerRef: 'curso-para-pais' },
+                      title: 'Curso para pais',
+                    },
+                    {
+                      checkoutId: '60000000-0000-4000-8000-000000000003',
+                      origin: { kind: 'offer', offerRef: 'outro-produto-kids' },
+                      title: 'Outro produto',
+                    },
+                  ],
+                }
+              : {
+                  items: [
+                    {
+                      checkoutId: '60000000-0000-4000-8000-000000000001',
+                      origin,
+                      title: offer.name,
+                    },
+                  ],
+                },
+          )
         if (path.endsWith('/recover')) return reply<T>(recovery.body, recovery.status)
         if (path.endsWith('/default-offer')) return reply<T>({ offer })
         if (path.endsWith('/quote'))
@@ -140,6 +179,7 @@ function setup() {
             state: 'active',
             kind: 'completed',
           })
+        if (funnel) return reply<T>(funnel.body, funnel.status)
         return reply<T>({ checkoutId: '60000000-0000-4000-8000-000000000001', status: 'READY' })
       },
     },
@@ -178,8 +218,79 @@ function setup() {
     setAccess: (value: CommerceAccess[]) => {
       access = value
     },
+    setFunnel: (status: number, body: unknown) => {
+      funnel = { status, body }
+    },
+    setAudience: (value: 'kids' | 'adult') => {
+      audience = value
+    },
+    setParentRefs: (value: string[] | null) => {
+      parentRefs = value ? new Set(value) : null
+    },
   }
 }
+
+describe('curso para pais vendido no Família (#32)', () => {
+  const course: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000009',
+    slug: 'vilao-em-aliado',
+    name: 'Transformando o vilão em aliado',
+    priceCents: 9700,
+    pricingMode: 'one_time',
+    billingIntervalMonths: null,
+    accessMode: 'fixed',
+    product: { ...offer.product, audience: 'kids', sku: 'VILAO-ALIADO', name: 'Vilão em aliado' },
+  }
+  const fromPage = { kind: 'offer', offerRef: course.slug }
+
+  test('o app adulto só vende o produto do Kids quando é a oferta de um curso para pais', async () => {
+    const q = setup()
+    q.setAudience('adult')
+    q.addOffer(course)
+    q.setProduct(200, course.slug)
+    const closed = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(closed.status).toBe(404)
+    q.calls.length = 0
+    q.setParentRefs([course.slug])
+    const open = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(open.status).toBe(200)
+    // A compra corre no público do produto (Kids), com a conta adulta própria.
+    const funnelCalls = q.calls.filter((call) => call.path.startsWith('/funnel/internal/commerce/'))
+    expect(funnelCalls.length).toBeGreaterThan(0)
+    for (const call of funnelCalls)
+      expect(
+        (call.body as { account: { audience: string; userId: string } }).account,
+      ).toMatchObject({ audience: 'kids', userId: accountId })
+  })
+
+  test('o curso para pais não troca para a oferta irmã do alternador', async () => {
+    const q = setup()
+    q.setAudience('adult')
+    q.addOffer({ ...course, content: { altOffer: { slug: 'vilao-mensal' } } })
+    q.addOffer({ ...course, id: '40000000-0000-4000-8000-000000000010', slug: 'vilao-mensal' })
+    q.setProduct(200, course.slug)
+    q.setParentRefs([course.slug])
+    expect(
+      (
+        await q.routes.commerce.POST(
+          request({ action: 'inspect', origin: fromPage, offerRef: 'vilao-mensal' }),
+        )
+      ).status,
+    ).toBe(404)
+  })
+
+  test('outra oferta do Kids continua fora do app adulto', async () => {
+    const q = setup()
+    q.setAudience('adult')
+    q.addOffer(course)
+    q.setProduct(200, course.slug)
+    q.setParentRefs(['outro-curso'])
+    expect(
+      (await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))).status,
+    ).toBe(404)
+  })
+})
 describe('blocos e cards comerciais autenticados', () => {
   test('benefício usa a matrícula servida pelo members e ignora a origem enviada pelo navegador', async () => {
     const q = setup()
@@ -219,10 +330,7 @@ describe('blocos e cards comerciais autenticados', () => {
     expect((await q.routes.commerce.POST(request({ action: 'redeem', origin }, true))).status).toBe(
       403,
     )
-    q.setUser({
-      ...buyer,
-      kids: { kind: 'student', sessionId: 'student', deviceId: 'device', grantId: 'grant' },
-    })
+    q.setUser({ ...buyer, activeProfile: { accountId } })
     expect((await q.routes.commerce.POST(request({ action: 'redeem', origin }))).status).toBe(403)
     q.setUser({ ...buyer, act: { sub: 'support', mode: 'readonly' } })
     expect((await q.routes.commerce.POST(request({ action: 'redeem', origin }))).status).toBe(403)
@@ -278,63 +386,6 @@ describe('blocos e cards comerciais autenticados', () => {
     expect((await result.json()).mode).toBe('manage')
     expect(q.calls.map((c) => c.path)).toEqual(['/funnel/internal/commerce/recover'])
   })
-  test('assinante Kids vê o curso incluído e não resgata uma bolsa', async () => {
-    const q = setup()
-    q.setAccess([
-      {
-        productId: 'comunidade',
-        offerId: null,
-        kind: 'paid',
-        expiresAt: null,
-        accessType: 'all_kids_courses',
-        courseRef: null,
-      },
-    ])
-    for (const action of ['inspect', 'redeem']) {
-      const response = await q.routes.commerce.POST(request({ action, origin }))
-      expect(response.status).toBe(200)
-      expect(await response.json()).toMatchObject({
-        mode: 'included',
-        courseTitle: 'Cadê',
-        continueUrl: '/pais/familia',
-      })
-    }
-    expect(
-      q.calls
-        .filter((c) => c.path.includes('member-gifts'))
-        .every((c) => (c.body as { action: string }).action === 'inspect'),
-    ).toBe(true)
-  })
-  test('chave adulta, comunidade e outro curso não substituem o presente Kids', async () => {
-    const q = setup()
-    q.setAccess([
-      {
-        productId: 'adulto',
-        offerId: null,
-        kind: 'paid',
-        expiresAt: null,
-        accessType: 'all_courses',
-      },
-      {
-        productId: 'comunidade',
-        offerId: null,
-        kind: 'paid',
-        expiresAt: null,
-        accessType: 'community',
-        courseRef: 'cade',
-      },
-      {
-        productId: 'outro',
-        offerId: null,
-        kind: 'manual',
-        expiresAt: null,
-        accessType: 'course',
-        courseRef: 'outro',
-      },
-    ])
-    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin }))
-    expect((await response.json()).mode).toBe('gift')
-  })
   test('presente existente continua resgatável; compra direta do curso é incluída', async () => {
     const q = setup()
     const course: CommerceAccess = {
@@ -389,6 +440,19 @@ describe('blocos e cards comerciais autenticados', () => {
     expect(q.calls.map((c) => c.path)).toEqual(['/funnel/internal/commerce/recover'])
     q.setRecovery(503, null)
     expect((await q.routes.commerce.POST(request({ action: 'inspect', origin }))).status).toBe(503)
+  })
+  test('no Família, as pendentes trazem também a compra do curso para pais (público Kids), só ela', async () => {
+    const q = setup()
+    q.setParentRefs(['curso-para-pais'])
+    const body = await (await q.routes.commercePending.GET()).json()
+    expect(body.items.map((item: { checkoutId: string }) => item.checkoutId)).toEqual([
+      '60000000-0000-4000-8000-000000000001',
+      '60000000-0000-4000-8000-000000000002',
+    ])
+    // Sem a venda do curso para pais, só as do próprio público.
+    q.setParentRefs(null)
+    const own = await (await q.routes.commercePending.GET()).json()
+    expect(own.items).toHaveLength(1)
   })
   test('R04: Minhas compras lista as próprias operações e inspeciona por ID sem depender da apresentação', async () => {
     const q = setup()
@@ -450,7 +514,7 @@ describe('mini checkout da área dos pais (Lote 5, 25/11/2026)', () => {
     expect(funnelCall(q, 'inspect')).toMatchObject({
       offerRef: guia.slug,
       origin: fromCourse,
-      place: 'pais-curso-fechado',
+      place: 'curso-fechado',
     })
     expect(q.reads).toContain('/catalog/products/by-sku/GUIA')
   })
@@ -477,18 +541,18 @@ describe('mini checkout da área dos pais (Lote 5, 25/11/2026)', () => {
     q.addOffer(guia)
     q.setProduct(200, guia.slug)
     await q.routes.commerce.POST(
-      request({ action: 'inspect', origin: fromCourse, place: 'pais-cursos' }),
+      request({ action: 'inspect', origin: fromCourse, place: 'cursos' }),
     )
-    expect(funnelCall(q, 'inspect')?.place).toBe('pais-cursos')
+    expect(funnelCall(q, 'inspect')?.place).toBe('cursos')
     q.calls.length = 0
     await q.routes.commerce.POST(request({ action: 'inspect', origin: fromCourse, place: 'admin' }))
-    expect(funnelCall(q, 'inspect')?.place).toBe('pais-curso-fechado')
+    expect(funnelCall(q, 'inspect')?.place).toBe('curso-fechado')
     q.calls.length = 0
     await q.routes.commerce.POST(request({ action: 'inspect', origin: { kind: 'community' } }))
-    expect(funnelCall(q, 'inspect')?.place).toBe('pais-inicio')
+    expect(funnelCall(q, 'inspect')?.place).toBe('inicio')
     q.calls.length = 0
     q.setBlock({ kind: 'purchase', offerRef: guia.slug })
-    await q.routes.commerce.POST(request({ action: 'inspect', origin, place: 'pais-inicio' }))
+    await q.routes.commerce.POST(request({ action: 'inspect', origin, place: 'inicio' }))
     expect(funnelCall(q, 'inspect')?.place).toBe('aula')
   })
   test('os dois planos voltam juntos e a troca só aceita a irmã do mesmo produto', async () => {
@@ -605,5 +669,165 @@ describe('mini checkout da área dos pais (Lote 5, 25/11/2026)', () => {
       data: { couponCode: 'PAIS10' },
     })
     expect(q.reads.some((r) => r.includes('/quote'))).toBe(false)
+  })
+})
+
+// Lote 13 (Famílias e Escolas, 29/11/2026): um plano da família por conta, conferido no BFF.
+describe('lote 13: grupo de planos no mini checkout da área dos pais', () => {
+  const codePlan: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000013',
+    slug: 'plano-familia-codigo-mensal',
+    name: 'Plano da família pelo código',
+    priceCents: 6990,
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000013',
+      sku: 'plano-familia-codigo',
+    },
+    content: { maxProfiles: 2, paymentMethods: ['card'] },
+  }
+  const community: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000014',
+    slug: 'comunidade-dos-criadores-mensal',
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000014',
+      sku: 'comunidade-dos-criadores',
+    },
+  }
+  const fromPage = { kind: 'offer', offerRef: codePlan.slug }
+  // A matrícula do combo leva o produto do componente (a chave-mestra) e o id da oferta comprada.
+  const componentAccess = (offerId: string): CommerceAccess => ({
+    productId: '50000000-0000-4000-8000-000000000099',
+    offerId,
+    kind: 'paid',
+    expiresAt: null,
+    accessType: 'all_kids_courses',
+  })
+  test('quem tem a Comunidade não abre a compra do plano pelo código: vai a Conta com o motivo', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.addOffer(community)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess(community.slug)])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({
+      mode: 'manage',
+      manageUrl: '/conta/compras',
+      message: PLAN_GROUP_MANAGE_MESSAGE,
+    })
+    expect(q.reads).toContain(`/catalog/offers/${community.slug}`)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(false)
+  })
+  test('um acesso de outra oferta (fora do grupo) não segura o plano; a compra segue ao funil', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess('curso-avulso')])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(true)
+  })
+  test('revisão: o acesso do MESMO plano não vira "os dois planos"; a compra do período seguinte segue ao funil', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess(codePlan.slug)])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    const body = await response.json()
+    expect(body.message).not.toBe(PLAN_GROUP_MANAGE_MESSAGE)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(true)
+  })
+  test('fora do grupo o BFF nem lê a oferta de cada acesso', async () => {
+    const q = setup()
+    q.addOffer(community)
+    q.setAccess([componentAccess('curso-avulso')])
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: { kind: 'community' } }),
+    )
+    expect(response.status).toBe(200)
+    expect(q.reads.some((r) => r === '/catalog/offers/curso-avulso')).toBe(false)
+  })
+})
+
+// Sem telas de instituição (03/12/2026): a origem continua no contrato do core, mas nada vende por ela.
+describe('a origem da inscrição de uma instituição não vende mais', () => {
+  const fromEnrollment = {
+    kind: 'institution-enrollment',
+    enrollmentId: '70000000-0000-4000-8000-000000000014',
+  }
+  test('404 antes de recuperar uma compra, de ler o serviço ou de ir ao funil', async () => {
+    for (const action of ['inspect', 'pay', 'status', 'restart', 'quote']) {
+      const q = setup()
+      const response = await q.routes.commerce.POST(
+        request({ action, origin: fromEnrollment, data: {} }),
+      )
+      expect(response.status).toBe(404)
+      expect(await response.json()).toEqual({
+        error: {
+          code: 'COMMERCE_UNAVAILABLE',
+          message: 'Esta oferta não está disponível neste local.',
+        },
+      })
+      expect(q.calls).toEqual([])
+      expect(q.reads).toEqual([])
+    }
+  })
+  test('o lugar antigo da inscrição não vale mais: o pedido cai no lugar padrão da origem', async () => {
+    const q = setup()
+    await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: { kind: 'community' }, place: 'pais-codigo' }),
+    )
+    const inspect = q.calls.find((c) => c.path === '/funnel/internal/commerce/inspect')?.body as
+      | Record<string, unknown>
+      | undefined
+    expect(inspect?.place).toBe('inicio')
+  })
+})
+
+// Lote 15 (Famílias e Escolas, 29/11/2026): as origens da tela Planos eram só do Kids. Com o corte
+// da área dos pais (camada 3) não há mais conta que compre no Kids, e o Família nunca as vendeu.
+describe('as origens da tela Planos não vendem mais', () => {
+  test('o Família recusa o plano e o perfil extra com 404, sem ler o catálogo nem ir ao funil', async () => {
+    for (const planos of [
+      { kind: 'family-plan', offerRef: offer.slug },
+      { kind: 'extra-profile', slot: 2 },
+    ]) {
+      const q = setup()
+      const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: planos }))
+      expect(response.status).toBe(404)
+      expect(q.calls).toEqual([])
+    }
+  })
+})
+
+describe('no Kids nenhuma sessão compra (corte da área dos pais, camada 3)', () => {
+  test('a conta própria e a claim antiga do responsável são recusadas antes do serviço', async () => {
+    for (const user of [
+      buyer,
+      {
+        ...buyer,
+        kids: { kind: 'parent', sessionId: 'parent-session', authenticatedAt: 123 },
+      } as unknown as SessionUser,
+    ]) {
+      const q = setup()
+      q.setAudience('kids')
+      q.setUser(user)
+      expect(
+        (
+          await q.routes.commerce.POST(
+            request({ action: 'inspect', origin: { kind: 'community' } }),
+          )
+        ).status,
+      ).toBe(403)
+      expect((await q.routes.commercePromotions.GET()).status).toBe(403)
+      expect((await q.routes.commercePending.GET()).status).toBe(403)
+      expect(q.calls).toEqual([])
+      expect(q.reads).toEqual([])
+    }
   })
 })

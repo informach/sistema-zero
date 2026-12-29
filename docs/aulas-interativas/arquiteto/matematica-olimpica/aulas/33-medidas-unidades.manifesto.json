@@ -1,0 +1,297 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-33-medidas-unidades",
+  "title": "Comprimento, massa e capacidade: a unidade importa",
+  "blocks": [
+    {
+      "key": "video-33-ideia",
+      "plannedVideo": "Título: Dois litros e mil trezentos e cinquenta\n\nFala integral e direção visual no roteiro 33-medidas-unidades.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-33-aplicar",
+      "plannedVideo": "Título: Tirar ou completar\n\nFala integral e direção visual no roteiro 33-medidas-unidades.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: antes de subtrair, as duas medidas precisam estar na mesma unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A caixa aguenta 7 kg e já tem 6280 g. Primeiro, tudo em gramas: 7 kg são quantos gramas?",
+                "hints": [
+                  "1 kg são 1000 g.",
+                  "Ponha pesos até o ponteiro chegar na linha vermelha."
+                ],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 1,
+                  "kg": 7,
+                  "ja": 6280,
+                  "escala": 6000,
+                  "pesos": [100, 20],
+                  "conta": true,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "A caixa aguenta 7 kg e já tem 6280 g. Ainda cabe mais de meio quilo?",
+                    "opcoes": ["Mais de meio quilo", "Menos de meio quilo"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para a caixa de 7 kg",
+                    "linhas": [
+                      "A caixa aguenta 7 kg e já tem 6280 g.",
+                      "Tudo em quilos: 6280 g são 62,8 kg.",
+                      "62,8 é mais que 7: já passou do limite.",
+                      "Resposta: não cabe mais nada."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Tudo em quilos: 1000 g são 1 kg, então 6280 g são 6,28 kg.",
+                      "Não precisa converter: 6280 − 7 = 6273.",
+                      "Tudo em quilos: 6280 g são 628 kg."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 7000,
+                      "erros": [
+                        {
+                          "valor": 70,
+                          "fala": "1 kg são 1000 g. 70 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 700,
+                          "fala": "1 kg são 1000 g. 700 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 720,
+                      "erros": [
+                        {
+                          "valor": 6993,
+                          "fala": "7 está em quilos e 6280 em gramas."
+                        },
+                        {
+                          "valor": 6273,
+                          "fala": "7 está em quilos e 6280 em gramas."
+                        },
+                        {
+                          "valor": 820,
+                          "fala": "Confira somando: 6280 + 820 passa de 7000."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 7 kg = 7000 g, e 7000 − 6280 = 720. A caixa ainda recebe 720 g.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados da caixa.",
+                      "",
+                      "62,8 é mais que 7, sim, mas o 62,8 veio do erro de antes.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 7 kg = 7000 g, e 7000 − 6280 = 720. A caixa ainda recebe 720 g.",
+                      "O 7 está em quilos e o 6280 em gramas: essa conta mistura unidades.",
+                      "Uma caixa com 628 kg? Confira a ordem de grandeza: 6280 g é pouco mais de 6 kg."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: complete até o limite em saltos redondos e confira somando.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora aguenta 5 kg e já tem 4325 g. Quantos gramas ainda cabem?",
+                "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 2,
+                  "kg": 5,
+                  "ja": 4325,
+                  "escala": 4000,
+                  "pesos": [100, 25],
+                  "conta": false,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Agora aguenta 5 kg e já tem 4325 g. Cabe mais ou menos que antes (720 g)?",
+                    "opcoes": ["Mais que antes", "Menos que antes"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para a caixa de 5 kg",
+                    "linhas": [
+                      "A caixa aguenta 5 kg e já tem 4325 g.",
+                      "Tudo em gramas: 5 kg são 5000 g.",
+                      "Falta 5000 − 4325 = 675.",
+                      "Resposta: ainda cabem 675 kg."
+                    ],
+                    "pergunta": "O que está errado na linha 4?",
+                    "itens": [
+                      "A conta: deveria ser 5000 + 4325.",
+                      "Nada: o número 675 está certo, a unidade tanto faz.",
+                      "A unidade: a conta foi em gramas, então cabem mais 675 g."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 5000,
+                      "erros": [
+                        {
+                          "valor": 50,
+                          "fala": "1 kg são 1000 g. 50 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 500,
+                          "fala": "1 kg são 1000 g. 500 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 675,
+                      "erros": [
+                        {
+                          "valor": 4995,
+                          "fala": "5 está em quilos e 4325 em gramas."
+                        },
+                        {
+                          "valor": 4320,
+                          "fala": "5 está em quilos e 4325 em gramas."
+                        },
+                        {
+                          "valor": 775,
+                          "fala": "Confira somando: 4325 + 775 passa de 5000."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 5 kg são 5000 g, e 4325 + 675 = 5000. Cabem mais 675 g.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 3,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados da caixa.",
+                      "Esta está certa: 1 kg são 1000 g.",
+                      "Esta está certa: 4325 + 675 = 5000.",
+                      ""
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Somar passaria do limite. Quanto falta é uma subtração.",
+                      "A caixa aguenta só 5 kg. 675 kg seria mais de cem vezes isso.",
+                      "Isso! 5 kg são 5000 g, e 4325 + 675 = 5000. Cabem mais 675 g."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dois litros e mil trezentos e cinquenta",
+      "objective": "Passar as duas medidas para a mesma unidade antes de subtrair, conferir a conversão pela ordem de grandeza e achar quanto ainda cabe completando até o limite e conferindo pela soma.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tirar ou completar",
+      "objective": "Passar as duas medidas para a mesma unidade antes de subtrair, conferir a conversão pela ordem de grandeza e achar quanto ainda cabe completando até o limite e conferindo pela soma.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Passar as duas medidas para a mesma unidade antes de subtrair, conferir a conversão pela ordem de grandeza e achar quanto ainda cabe completando até o limite e conferindo pela soma.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

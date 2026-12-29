@@ -1,11 +1,22 @@
 'use client'
 
+import type {
+  CreatorPedagogicalPresentation,
+  CreatorPresentationResolution,
+} from '@sistemazero/core/creator-tools'
+import {
+  creatorBandArquitetoMais,
+  creatorBandDeProjeto,
+  creatorBandIsInventor,
+} from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
   StudioMoldaLibraryAdapter,
+  StudioMultiplayerOnline,
+  StudioPensaIdea,
   StudioPintaLibraryAdapter,
   StudioShareAdapter,
   StudioTaskSession,
@@ -14,18 +25,21 @@ import type {
 } from '@sistemazero/studio'
 import { useStudioRuntimeAuthority } from '@sistemazero/studio/runtime-authority'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { cenaVivaEditorSetup } from '../../lib/cena-viva-band'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import {
   assertPensaJavaScriptProject,
   PensaProjectLanguageRefused,
 } from '../../lib/pensa-studio-link'
+import { studentTestRunReporter } from '../../lib/student-test-run-report'
 import { reportStudioError } from '../../lib/studio-error'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { StudioRuntimeNotice } from '../studio/studio-runtime-notice'
 import { useFocusMode } from './focus-mode'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
 import { useStudioActivity } from './use-studio-activity'
 
-type StudioModule = typeof import('@sistemazero/studio')
+type StudioModule = typeof import('./studio-gallery')
 // "Editar no Pinta/Molda": aba nova já na criação (ver `open-creation-tab.ts`).
 type EditorState =
   | { status: 'loading' }
@@ -44,9 +58,18 @@ export function StudioFullEditor({
   tutor,
   theme,
   tier,
+  extensionPresentation,
+  pedagogicalPresentation,
+  creatorBand = null,
+  presentationControls,
   showExamples,
+  multiplayerLab,
+  multiplayerRooms,
+  multiplayerOnline,
+  recordedSpeechAllowed = false,
   professional,
   taskSession,
+  pensaIdea,
   pintaLibrary,
   moldaLibrary,
   teamLibrary,
@@ -63,9 +86,29 @@ export function StudioFullEditor({
   tutor: StudioTutorConfig | undefined
   theme: 'light' | 'dark'
   tier: StudioTier
+  pedagogicalPresentation?: CreatorPedagogicalPresentation
+  /**
+   * A faixa de quem cria. Na Realizador não há apresentação (o Estúdio original), mas a janela
+   * "Trazer materiais" (13+, decisão de 16/12/2026) e o resumo dos testes seguem pela faixa.
+   */
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
+  extensionPresentation?: Pick<
+    CreatorPresentationResolution,
+    'offeredIds' | 'initialIds' | 'detail'
+  >
   showExamples: boolean
+  multiplayerLab?: boolean
+  /** MP-45: a aba "Jogar junto" da criança (só com o adaptador da sala online). */
+  multiplayerRooms?: 'child'
+  /** A sala online do laboratório (só com `multiplayerLab`): as rotas do BFF deste app. */
+  multiplayerOnline?: StudioMultiplayerOnline
+  /** O gravador das falas da Cena Viva (a chave dos pais, decidida no servidor do host). */
+  recordedSpeechAllowed?: boolean
   professional: boolean
   taskSession: StudioTaskSession | undefined
+  /** A faixa "Minha ideia" do Pensa Faísca (o projeto aberto por "Fazer no Estúdio"). */
+  pensaIdea?: StudioPensaIdea
   pintaLibrary: StudioPintaLibraryAdapter | undefined
   moldaLibrary: StudioMoldaLibraryAdapter | undefined
   /**
@@ -80,6 +123,11 @@ export function StudioFullEditor({
   /** Abre outro projeto da lista (a versão em blocos de um Pro convertido, proposta de 21/11). */
   onOpenProject?: (projectId: string) => void
 }) {
+  const reportTests = studentTestRunReporter({
+    kind: 'free',
+    viewerId,
+    band: pedagogicalPresentation?.band ?? creatorBand,
+  })
   const adapter = useMemo(() => mod.createLocalPersistenceAdapter(), [mod])
   const [state, setState] = useState<EditorState>({ status: 'loading' })
   const editorRef = useRef<StudioHandle>(null)
@@ -220,11 +268,7 @@ export function StudioFullEditor({
   }, [state, handlePromoteToPro])
 
   if (state.status === 'loading') {
-    return (
-      <div className="grid h-full place-items-center text-muted-foreground text-sm">
-        Carregando projeto…
-      </div>
-    )
+    return <EsperaDaFaixa ferramenta="estudio" frase="Abrindo o seu jogo" />
   }
   if (state.status === 'pensa-refused') {
     return (
@@ -244,12 +288,12 @@ export function StudioFullEditor({
     )
   }
   if (state.project.kind === 'pro') {
-    return (
-      <div className="grid h-full place-items-center text-muted-foreground text-sm">
-        Abrindo o modo Código…
-      </div>
-    )
+    return <EsperaDaFaixa ferramenta="estudio" frase="Abrindo o modo Código" />
   }
+
+  // A Cena Viva da faixa (C7b-a): o jeito da Faísca (só Blocos) num projeto da Cena Viva, as
+  // palavras do Explorador. O Estúdio fixa isso na montagem; o editor remonta a cada projeto.
+  const cena = cenaVivaEditorSetup(tier.cenaViva, state.project)
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -265,6 +309,10 @@ export function StudioFullEditor({
       <div className="min-h-0 flex-1" hidden={pythonUnavailable} inert={pythonUnavailable}>
         {mountEditor && (
           <mod.StudioEditor
+            pedagogicalPresentation={pedagogicalPresentation}
+            presentationControls={presentationControls}
+            // O resumo dos casos de teste (Arquiteto: "Para retomar" no Início).
+            {...(reportTests ? { onStudentTestsRun: reportTests } : {})}
             ref={editorRef}
             initialProject={state.project}
             persistence={adapter}
@@ -290,12 +338,27 @@ export function StudioFullEditor({
                 ? pythonAllowedExtensions
                 : tier.allowedExtensions
             }
+            extensionPresentation={
+              state.project.programmingLanguage === 'python' ? undefined : extensionPresentation
+            }
             editingAccess={pythonUnavailable ? 'observer' : undefined}
             runtimeEnvironment={pythonUnavailable ? undefined : runtime.environment}
-            allowedModes={tier.allowedModes}
+            allowedModes={cena.blocksOnly ? ['blocks'] : tier.allowedModes}
             allowLevelReveal={tier.allowLevelReveal}
-            // O passeio de primeiros passos (D6) é só daqui, do Estúdio livre: aula e oficina não.
-            features={{ professional, firstStepsTour: true }}
+            // O passeio de primeiros passos (D6) é só daqui, do Estúdio livre: aula e oficina não
+            // (o jeito da Faísca o desliga sozinho, ele é todo em texto).
+            features={{
+              professional,
+              firstStepsTour: true,
+              faisca: cena.faisca,
+              explorador: cena.explorador,
+              // O Construtor: valores do jogo, Começo, conferência, versões e o "De onde veio". O
+              // Inventor recebe o mesmo e o que é dele (partes do projeto, fichas, Ponte explicada).
+              construtor: creatorBandDeProjeto(pedagogicalPresentation?.band),
+              inventor: creatorBandIsInventor(pedagogicalPresentation?.band),
+              arquiteto: creatorBandArquitetoMais(pedagogicalPresentation?.band ?? creatorBand),
+              blockWords: pedagogicalPresentation?.supports.words ?? cena.blockWords,
+            }}
             onPromoteToPro={handlePromoteToPro}
             // Só com posse do Pinta e do Molda (produtos vendidos à parte): sem o adapter, sem botão.
             // Antes o "Editar o desenho" ia sempre e levava quem não tem o Pinta a uma tela bloqueada.
@@ -305,7 +368,12 @@ export function StudioFullEditor({
             moldaLibrary={moldaLibrary}
             teamLibrary={teamLibrary}
             showExamples={showExamples}
+            multiplayerLab={multiplayerLab}
+            multiplayerRooms={multiplayerRooms}
+            multiplayerOnline={multiplayerOnline}
+            recordedSpeechAllowed={recordedSpeechAllowed}
             taskSession={taskSession}
+            {...(pensaIdea ? { pensaIdea } : {})}
           />
         )}
       </div>

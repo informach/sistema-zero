@@ -21,6 +21,12 @@ export interface ProjectSummary {
    * (`proMeta.origin.projectId`). O cartão diz de onde ele veio (proposta aprovada em 21/11/2026).
    */
   originProjectId?: string
+  /**
+   * Quantas versões nomeadas dos blocos o projeto guarda (`blockVersions`, Explorador e
+   * Construtor). Só com versões: o portfólio do Visionário e a tabela do Realizador mostram o
+   * número SÓ quando ele existe (C3, 12/12/2026).
+   */
+  blockVersionCount?: number
 }
 
 /** O id da cópia em blocos de um Pro convertido, lido do meta (só a forma do id). */
@@ -66,6 +72,7 @@ export function toProjectSummary(id: string, value: unknown): ProjectSummary | n
     typeof raw.updatedAt === 'number' && Number.isFinite(raw.updatedAt) ? raw.updatedAt : createdAt
   const mode = IDE_MODES.includes(raw.mode as IDEMode) ? (raw.mode as IDEMode) : 'blocks'
   const originProjectId = originProjectIdOf(raw)
+  const blockVersionCount = Array.isArray(raw.blockVersions) ? raw.blockVersions.length : 0
   return {
     id,
     name,
@@ -74,5 +81,6 @@ export function toProjectSummary(id: string, value: unknown): ProjectSummary | n
     mode,
     ...projectEnvironmentSummary(raw),
     ...(originProjectId ? { originProjectId } : {}),
+    ...(blockVersionCount > 0 ? { blockVersionCount } : {}),
   }
 }

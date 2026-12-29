@@ -1,0 +1,73 @@
+{
+  "unit": "inventario-remocao-MembersV4-HubV3",
+  "baselineHead": "a682edca0e846ea7ee980eddb44b0cc69b9bd501",
+  "frozenRoot": "C:\\Users\\tocha\\projects\\sistema-zero-fase1-20261129\\.tmp\\removal-native-inventory-frozen",
+  "files": [
+    {
+      "path": "packages/core/src/account-removal/peer-destination.ts",
+      "sha256": "e669cf5047f8ac6f180caca6bf2762959f2fbf79521dd6be6261283567f23eca",
+      "bytes": 6673
+    },
+    {
+      "path": "packages/core/tests/adult-removal-destination.test.ts",
+      "sha256": "58e54316fe69e21582be28ffe093057ea3c8e940d5a02f1990bfe397c3cfff43",
+      "bytes": 6989
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/adult-removal-peer.repository.ts",
+      "sha256": "125f087c004b6fd1ed760850588e1e594123f8463e85311b7944105a61aee00e",
+      "bytes": 19417
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/adult-removal-creation-inventory.ts",
+      "sha256": "cc485fa184c416478b4e68dd4c14e8184b184f73b7dc1102715a3cc60fa44b0f",
+      "bytes": 4004
+    },
+    {
+      "path": "packages/members/tests/db/adult-removal-peer.test.ts",
+      "sha256": "7e0704d5e1c929ca3c38448cbb5ad817790c4aeeb8a14c1b80c71d69814897a4",
+      "bytes": 39291
+    },
+    {
+      "path": "packages/members/tests/db/adult-removal-native-inventory.test.ts",
+      "sha256": "cb2849dcbe6d8a95e2fdfdb0ca64f078e606e578fdf9538e66d8b4675c058bd0",
+      "bytes": 12988
+    },
+    {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/adult-removal-peer.repository.ts",
+      "sha256": "0560563ada5f5972652968f25580331642aca1f97733facbfdf29f64efdcfc23",
+      "bytes": 7412
+    },
+    {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/adult-removal-native-inventory.ts",
+      "sha256": "170bd30ca76602a438254159af90a3f7f2bddb2b7879626cdb11833c6cb786ee",
+      "bytes": 6553
+    },
+    {
+      "path": "packages/hub/tests/db/adult-removal-peer.test.ts",
+      "sha256": "53c04fbe9b4aa780fb7932b18a4ea25cbabc4ad44f65c0d8f058152966ae3eb7",
+      "bytes": 11927
+    },
+    {
+      "path": "packages/hub/tests/db/adult-removal-native-inventory.test.ts",
+      "sha256": "832ecc476a07d543dc5c97e4f40e2d61fae4cf4efebbdb0dab1194d6a32e0e3b",
+      "bytes": 7473
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-inventario-remocao-namespaces.md",
+      "sha256": "59c3f3356a52b1c8bc43367917065bdd3d1f06fe0d8303fc039c01a6f09aefdb",
+      "bytes": 3912
+    },
+    {
+      "path": "docs/implantacao/fase-1/inventario-remocao-namespaces.md",
+      "sha256": "c7cc8ccb5a7b1f1bbc001b42885c852d5f19820f56453f8eb55c022fd2204298",
+      "bytes": 4529
+    }
+  ],
+  "notes": [
+    "Arquivos existentes preservam WIP anterior da coordenacao; integrar com dependencias V3/conversas ja presentes, nao sobrepor HEAD antigo.",
+    "Leitura requer schema atual da coordenacao incluindo0221; esta unidade nao gerou DDL.",
+    "Nenhum worker, purga geral, schema ou migration editado por esta unidade.",
+    "Nao e aceite R2, remoto ou da etapa."
+  ]
+}

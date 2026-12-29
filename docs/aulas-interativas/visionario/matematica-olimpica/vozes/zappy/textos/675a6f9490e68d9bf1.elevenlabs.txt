@@ -1,0 +1,1 @@
+[engaging, conversational voice] A está em (0, 0) e B está em (18, 24). Qual é a distância de A até B?

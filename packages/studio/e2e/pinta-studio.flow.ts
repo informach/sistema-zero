@@ -5,6 +5,7 @@ import { QA_PROFILE } from '../playground/pinta-integration/profile'
 import type { PersonalAsset } from '../src/asset-library/personal'
 import type { Project } from '../src/core/project'
 import type { PythonClassicProjectDocument } from '../src/core/pythonProject'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const fixture = resolve(root, '.tmp/pinta-scenes-e2e/vila-e-floresta.pinta.json')
@@ -61,8 +62,8 @@ test('Jogar meu mapa cria e executa a plataforma de um conjunto com a física pr
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(platformFixture)
-  await page.getByRole('button', { name: 'Abrir plataformas-precisas (Mapa)', exact: true }).click()
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(platformFixture)
+  await page.getByRole('button', { name: 'Abrir plataformas-precisas', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   await page.getByRole('button', { name: 'Jogar meu mapa', exact: true }).click()
@@ -103,7 +104,7 @@ test('Jogar meu mapa cria e executa a plataforma de um conjunto com a física pr
   await edit.goto(`/pinta?desenho=${encodeURIComponent(asset.libId.slice('personal:'.length))}`)
   const editTip = edit.getByRole('button', { name: 'Entendi!', exact: true })
   if (await editTip.isVisible()) await editTip.click()
-  await edit.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(edit)
   await edit.getByRole('button', { name: 'Objetos', exact: true }).click()
   await edit.getByText('Deslocamento e distância', { exact: true }).click()
   await edit.getByLabel('Deslocar Y', { exact: true }).fill('8.25')
@@ -157,9 +158,9 @@ for (const language of ['javascript', 'python'] as const)
     const read = async (): Promise<Project | PythonClassicProjectDocument> =>
       JSON.parse((await page.getByTestId('qa-project').textContent())!)
     await page.goto('/pinta')
-    await page.locator('input[type=file]').first().setInputFiles(physicsFixture)
+    await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(physicsFixture)
     await expect(
-      page.getByRole('button', { name: 'Abrir contornos-do-cenario (Mapa)', exact: true }),
+      page.getByRole('button', { name: 'Abrir contornos-do-cenario', exact: true }),
     ).toBeVisible()
     await page.goto(`/estudio?novo=1${language === 'python' ? '&python=1' : ''}`)
     if (language === 'javascript') {
@@ -257,9 +258,9 @@ for (const language of ['javascript', 'python'] as const)
 
 test('o leitor de mundos anterior também recusa o PNG de contornos', async ({ page }) => {
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(physicsFixture)
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(physicsFixture)
   await expect(
-    page.getByRole('button', { name: 'Abrir contornos-do-cenario (Mapa)', exact: true }),
+    page.getByRole('button', { name: 'Abrir contornos-do-cenario', exact: true }),
   ).toBeVisible()
   await page.goto('/estudio?novo=1&python=1&leitor=mundo')
   await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
@@ -285,9 +286,9 @@ test('o catálogo com leitor anterior recusa os dados avançados e permite escol
 }, info) => {
   test.setTimeout(120000)
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(fixture)
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(fixture)
   await expect(
-    page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true }),
+    page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true }),
   ).toBeVisible()
   await page.goto('/estudio?novo=1&python=1&leitor=antigo')
   await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
@@ -336,9 +337,9 @@ test('Python traz o mundo pela interface e atualiza só o destino conservando o 
   const pythonSnapshot = async (): Promise<PythonClassicProjectDocument> =>
     JSON.parse((await page.getByTestId('qa-project').textContent()) ?? 'null')
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(fixture)
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(fixture)
   await expect(
-    page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true }),
+    page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true }),
   ).toBeVisible()
   await page.goto('/estudio?novo=1&python=1')
   await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
@@ -368,7 +369,7 @@ test('Python traz o mundo pela interface e atualiza só o destino conservando o 
   expect(first.files).toEqual(before.files)
   const edit = await context.newPage()
   await edit.goto('/pinta')
-  await edit.getByRole('button', { name: 'Abrir cabana (Mapa)', exact: true }).click()
+  await edit.getByRole('button', { name: 'Abrir cabana', exact: true }).click()
   await expect(edit.getByRole('button', { name: 'Chão', exact: true })).toBeVisible()
   const tip = edit.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
@@ -406,8 +407,8 @@ test('uma porta configurada depois acrescenta seu mapa ao jogo existente sem mud
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(worldFixture)
-  await page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true }).click()
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(worldFixture)
+  await page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   await page.getByRole('button', { name: 'Jogar meu mapa', exact: true }).click()
@@ -432,7 +433,7 @@ test('uma porta configurada depois acrescenta seu mapa ao jogo existente sem mud
   await edit.goto(`/pinta?desenho=${encodeURIComponent(map.libId!.slice('personal:'.length))}`)
   const editTip = edit.getByRole('button', { name: 'Entendi!', exact: true })
   if (await editTip.isVisible()) await editTip.click()
-  await edit.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(edit)
   await edit
     .getByRole('button')
     .filter({ has: edit.getByText('Lugares', { exact: true }) })
@@ -473,8 +474,8 @@ test('Pinta real cria jogo estruturado; atualização do cenário conserva a pro
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(fixture)
-  await page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true }).click()
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(fixture)
+  await page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   await page.getByRole('button', { name: 'Jogar meu mapa', exact: true }).click()
@@ -576,8 +577,8 @@ test('editar as peças atualiza os mapas vinculados sem abrir ou editar o mapa',
 }, info) => {
   test.setTimeout(90000)
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(fixture)
-  await page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true }).click()
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(fixture)
+  await page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   await page.getByRole('button', { name: 'Jogar meu mapa', exact: true }).click()
@@ -622,9 +623,9 @@ test('Trazer do Pinta importa a Vila e o destino da porta juntos, sem mudar o pr
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(fixture)
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(fixture)
   await expect(
-    page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true }),
+    page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true }),
   ).toBeVisible()
   await page.goto('/estudio?novo=1')
   await expect(page.locator('.blocklySvg').first()).toBeVisible()
@@ -671,10 +672,8 @@ test('Trazer do Pinta conserva o mapa nativo 6 autocontido e sua animação sem 
   page,
 }, info) => {
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(closedFixture)
-  await expect(
-    page.getByRole('button', { name: 'Abrir recursos-qa (Mapa)', exact: true }),
-  ).toBeVisible()
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(closedFixture)
+  await expect(page.getByRole('button', { name: 'Abrir recursos-qa', exact: true })).toBeVisible()
   await page.goto('/estudio?novo=1')
   await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
   await page.getByRole('menuitem', { name: 'Imagens', exact: true }).click()
@@ -700,9 +699,9 @@ test('falha síncrona no segundo put não deixa metade da Vila na biblioteca nem
   page,
 }) => {
   await page.goto('/pinta')
-  await page.locator('input[type=file]').first().setInputFiles(fixture)
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(fixture)
   await expect(
-    page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true }),
+    page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true }),
   ).toBeVisible()
   await page.goto('/estudio?novo=1')
   await page.evaluate((profile) => {

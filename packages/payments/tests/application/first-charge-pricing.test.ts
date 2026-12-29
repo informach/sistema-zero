@@ -83,16 +83,17 @@ function fixture(intervalMonths = 1) {
   }
 }
 
-test('recusa definitiva da ativação cancela a assinatura preparada sem aguardar 24 horas', async () => {
+test('HTTP400/422 da ativação conserva a assinatura preparada e não prova encerramento', async () => {
   const f = fixture()
   f.gateway.subscriptionStatus = 'PENDING'
   f.gateway.firstChargeStatus = 'PENDING'
+  f.gateway.cardStatus = 'PENDING'
   f.gateway.activateCardSubscription = async () => {
     throw new SubscriptionActivationRejectedError()
   }
   const view = await f.service.execute(f.command)
-  expect(view.status).toBe('CANCELED')
-  expect(f.gateway.canceledSubscriptionIds).toEqual([view.providerSubscriptionId!])
+  expect(view.status).toBe('PENDING')
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
   expect((await f.subscriptions.findById(view.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
     false,
   )
@@ -156,15 +157,18 @@ test('resposta perdida e atualização indisponível deixam trabalho durável, s
   expect(f.payments.byId.size).toBe(1)
 })
 
-test('falha persistente cancela a renovação e mantém verdadeiro o primeiro pagamento', async () => {
+test('falha persistente de configuração conserva pagamento e exige tratamento sem cancelar por prazo', async () => {
   const f = fixture()
   f.gateway.failUpdateSubscriptionAmount = true
   const view = await f.service.execute(f.command)
   f.advance()
-  await f.setup.resume(view.id)
-  expect((await f.subscriptions.findById(view.id))?.status).toBe('CANCELED')
+  await expect(f.setup.resume(view.id)).rejects.toThrow()
+  expect((await f.subscriptions.findById(view.id))?.status).toBe('ACTIVE')
   expect((await f.payments.findById(view.firstPayment!.id))?.status).toBe('PAID')
-  expect(f.gateway.canceledSubscriptionIds).toEqual([view.providerSubscriptionId!])
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+  expect((await f.subscriptions.findById(view.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
+    false,
+  )
 })
 
 test('valor inválido é recusado antes de plano, assinatura ou pagamento', async () => {
@@ -177,13 +181,19 @@ test('valor inválido é recusado antes de plano, assinatura ou pagamento', asyn
   expect(f.subscriptions.byId.size).toBe(0)
 })
 
-test('primeira cobrança recusada cancela a recorrência antes de permitir nova tentativa', async () => {
+test('primeira cobrança recusada conserva a recorrência e a mesma identidade recuperável', async () => {
   const f = fixture()
   f.gateway.cardStatus = 'FAILED'
   const view = await f.service.execute(f.command)
   expect(view.firstPayment?.status).toBe('FAILED')
-  expect(view.status).toBe('CANCELED')
-  expect(f.gateway.canceledSubscriptionIds).toEqual([view.providerSubscriptionId!])
+  expect(view.status).toBe('ACTIVE')
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+  f.advance()
+  await f.setup.resume(view.id)
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+  expect((await f.service.execute(f.command)).firstPayment?.id).toBe(view.firstPayment?.id)
+  expect(f.gateway.preparationCount).toBe(1)
+  expect(f.gateway.activationCount).toBe(1)
 })
 
 test('primeira cobrança em análise mantém reconciliação durável até a aprovação', async () => {
@@ -201,4 +211,135 @@ test('primeira cobrança em análise mantém reconciliação durável até a apr
     true,
   )
   expect((await f.payments.findById(view.firstPayment!.id))?.status).toBe('PAID')
+})
+
+test('PENDING além de24h permanece durável e captura tardia não reativa POST nem duplica recebimento', async () => {
+  const f = fixture()
+  f.gateway.cardStatus = 'PENDING'
+  const view = await f.service.execute(f.command)
+  f.advance()
+  await f.setup.resume(view.id)
+  expect((await f.subscriptions.findById(view.id))?.status).toBe('ACTIVE')
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+  f.gateway.cardStatus = 'PAID'
+  await f.setup.resume(view.id)
+  await f.setup.resume(view.id)
+  expect(f.payments.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(1)
+  expect(f.gateway.preparationCount).toBe(1)
+  expect(f.gateway.activationCount).toBe(1)
+})
+
+test('PUT de preço aplicado com ACK perdido é confirmado por GET sem cancelamento ou nova ativação', async () => {
+  const f = fixture()
+  const update = f.gateway.updateSubscriptionAmount.bind(f.gateway)
+  let calls = 0
+  f.gateway.updateSubscriptionAmount = async (id, amount) => {
+    calls++
+    await update(id, amount)
+    throw new Error('Synthetic lost update response')
+  }
+  const view = await f.service.execute(f.command)
+  expect((await f.subscriptions.findById(view.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
+    true,
+  )
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+  expect(calls).toBe(1)
+  expect(f.gateway.activationCount).toBe(1)
+})
+
+test('pedido explícito de cancelamento permanece com o executor e autor originais', async () => {
+  const f = fixture()
+  f.gateway.cardStatus = 'PENDING'
+  const view = await f.service.execute(f.command)
+  const parent = await f.subscriptions.findById(view.id)
+  if (!parent) throw new Error('Fixture inexistente')
+  parent.requestCancellation({ origin: 'ADMIN', actorId: 'qa-admin' })
+  await f.subscriptions.save(parent)
+  const before = parent.cancellationRecord
+  f.advance()
+  await f.setup.resume(view.id)
+  expect((await f.subscriptions.findById(view.id))?.cancellationRecord).toEqual(before)
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+})
+
+test('configuração indisponível não bloqueia recibo pago nem cria cancelamento', async () => {
+  const f = fixture()
+  f.gateway.getSubscription = async () => {
+    throw new Error('Synthetic configuration unavailable')
+  }
+  const view = await f.service.execute(f.command)
+  expect(view.firstPayment?.status).toBe('PAID')
+  expect(f.payments.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(1)
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+  expect((await f.subscriptions.findById(view.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
+    false,
+  )
+})
+
+test('cancelamento administrativo durante PUT preserva autoria e impede confirmação do setup', async () => {
+  const f = fixture()
+  const update = f.gateway.updateSubscriptionAmount.bind(f.gateway)
+  f.gateway.updateSubscriptionAmount = async (id, amount) => {
+    await update(id, amount)
+    const parent = [...f.subscriptions.byId.values()].find(
+      (item) => item.providerSubscriptionId === id,
+    )
+    if (!parent) throw new Error('Fixture inexistente')
+    const fresh = await f.subscriptions.findById(parent.id)
+    if (!fresh) throw new Error('Fixture inexistente')
+    fresh.requestCancellation({ origin: 'ADMIN', actorId: 'qa-during-put' })
+    await f.subscriptions.save(fresh)
+  }
+  const result = await f.service.execute(f.command)
+  const parent = await f.subscriptions.findById(result.id)
+  expect(parent?.cancellationRecord?.actorId).toBe('qa-during-put')
+  expect(parent?.cancellationRecord?.origin).toBe('ADMIN')
+  expect(parent?.firstChargePricing?.renewalPriceConfirmed).toBe(false)
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+  expect(f.gateway.activationCount).toBe(1)
+})
+
+test.each([
+  'absent',
+  'foreign',
+  'no-price',
+] as const)('projeção de configuração %s não permite confirmar preço ou cancelar', async (kind) => {
+  const f = fixture()
+  const read = f.gateway.getSubscription.bind(f.gateway)
+  f.gateway.getSubscription = async (id) => {
+    const source = await read(id)
+    if (kind === 'absent' || !source.configurationSource)
+      return { ...source, configurationSource: undefined }
+    return {
+      ...source,
+      configurationSource: {
+        ...source.configurationSource,
+        ...(kind === 'foreign'
+          ? { providerSubscriptionId: 'another' }
+          : { amountInCents: undefined }),
+      },
+    }
+  }
+  const view = await f.service.execute(f.command)
+  f.advance()
+  await expect(f.setup.resume(view.id)).rejects.toThrow()
+  expect((await f.subscriptions.findById(view.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
+    false,
+  )
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
+  expect(f.gateway.recurringAmounts.get(view.providerSubscriptionId ?? '')).toBe(4850n)
+})
+
+test('encerramento factual após PUT é observado sem fabricar pedido ou repetir cancelamento', async () => {
+  const f = fixture()
+  const update = f.gateway.updateSubscriptionAmount.bind(f.gateway)
+  f.gateway.updateSubscriptionAmount = async (id, amount) => {
+    await update(id, amount)
+    f.gateway.subscriptionStatus = 'CANCELED'
+  }
+  const view = await f.service.execute(f.command)
+  expect(view.status).toBe('CANCELED')
+  expect(view.firstPayment?.status).toBe('PAID')
+  expect((await f.subscriptions.findById(view.id))?.cancellationRecord?.origin).toBe('EXTERNAL')
+  expect(f.gateway.canceledSubscriptionIds).toEqual([])
 })

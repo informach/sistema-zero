@@ -1,3 +1,5 @@
+@import "@sistemazero/ui/styles/character-face.css";
+@import "./carinhas.css";
 /*
  * Tokens + estilos do componente <MoldaApp>. Este arquivo é exportado como
  * `@sistemazero/molda/styles.css` e deve ser importado DENTRO do pipeline
@@ -352,6 +354,37 @@
     border-radius: 12px;
     background: linear-gradient(to right, red, #ff0, #0f0, #0ff, #00f, #f0f, red);
     cursor: pointer;
+  }
+  /* O trilho conserva os 18 px de cor. O restante também recebe o dedo. */
+  [data-sz-faixa-plataforma] .mld-color-bar {
+    container-type: inline-size;
+  }
+  [data-sz-faixa-plataforma] .mld-color-more-panel {
+    width: min(18rem, 100cqi);
+    max-height: min(30rem, 55dvh);
+  }
+  [data-sz-faixa-plataforma] .mld-color-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @container (width < 17rem) {
+    [data-sz-faixa-plataforma] .mld-color-picker label {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    [data-sz-faixa-plataforma] .mld-color-picker .mld-color-sv {
+      height: clamp(5rem, 16dvh, 9rem);
+    }
+  }
+  [data-sz-faixa-plataforma] [data-molda-theme] .mld-color-picker input {
+    min-width: 0;
+    max-width: 100%;
+    min-height: max(44px, var(--fx-toque, 44px));
+    font-size: max(1rem, var(--fx-apoio, 1rem));
+  }
+  [data-sz-faixa-plataforma] [data-molda-theme] .mld-color-hue {
+    background-size: 100% 18px;
+    background-repeat: no-repeat;
+    background-position: center;
   }
   [data-molda-theme] .mld-color-hue::-webkit-slider-thumb {
     appearance: none;
@@ -817,6 +850,13 @@
       transform 0.12s ease,
       box-shadow 0.12s ease;
   }
+  [data-sz-faixa-plataforma] .mld-color-swatch {
+    width: max(44px, var(--fx-toque, 44px));
+    height: max(44px, var(--fx-toque, 44px));
+  }
+  [data-sz-faixa-plataforma] .mld-color-more-panel button {
+    min-height: max(44px, var(--fx-toque, 44px));
+  }
   .mld-color-swatch[data-light] {
     box-shadow: inset 0 0 0 1px color-mix(in oklab, #000 18%, transparent);
   }
@@ -1177,6 +1217,33 @@
   }
   .mld-stage-viewport:is([data-mode="animation"], [data-mode="paint"]) .mld-stage-card {
     max-width: 500px;
+  }
+  /* No palco estreito, a seleção de componentes e a câmera dividem uma
+     linha própria. Sobre o modelo, esses controles interceptavam o eixo Y. */
+  @container molda-viewport (width < 900px) or (height < 520px) {
+    .mld-stage-viewport[data-mode="model"] .mld-stage-toolbar {
+      position: static;
+      flex-wrap: nowrap;
+      pointer-events: auto;
+      overflow-x: auto;
+      padding-block: 4px;
+    }
+    .mld-stage-viewport[data-mode="model"] .mld-stage-toolbar > .mld-float {
+      flex-wrap: nowrap;
+      max-width: none;
+      white-space: nowrap;
+    }
+  }
+  @container molda-viewport (width < 420px) {
+    .mld-stage-viewport[data-mode="model"] .mld-zoom {
+      flex-direction: row;
+      top: 4px;
+      bottom: auto;
+    }
+    .mld-stage-viewport[data-mode="model"] .mld-zoom > button + button {
+      border-top: 0;
+      border-left: 1px solid var(--color-mld-border);
+    }
   }
   @container molda-viewport (width < 900px) {
     /* Narrow stages reserve a row for guidance, leaving camera/image controls on the canvas. */
@@ -3024,6 +3091,34 @@
 [data-molda-theme] .mld-rig-labels > span[hidden] {
   display: none;
 }
+/* As casas da mesa no Explorador e no Construtor (`SceneGroundLabels`): a letra da linha e o
+   número da coluna nas bordas do chão, em cima do canvas e fora das fotos. */
+[data-molda-theme] .mld-ground-casas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-molda-theme] .mld-ground-casas > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--color-mld-muted);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 0 3px var(--color-mld-surface),
+    0 0 3px var(--color-mld-surface);
+  font-variant-numeric: tabular-nums;
+}
+[data-molda-theme] .mld-ground-casas[hidden] {
+  display: none;
+}
+/* As casas da mesa presa do Explorador (17/12/2026): as letras e os números do canvas. */
+[data-molda-theme] .mld-ground-casas[data-mesa] > span {
+  color: #46536e;
+  font-size: 1.25rem;
+}
 [data-molda-theme] .mld-timeline {
   --mld-timeline-label-width: 180px;
   overflow: visible;
@@ -3510,4 +3605,1559 @@
   .mld-molde-checks li[data-ok="false"] svg {
     color: var(--color-mld-danger);
   }
+}
+
+/*
+ * ── A OFICINA NAS 7 FAIXAS (C4, 12/12/2026) ──────────────────────────────────────────────
+ * A proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas", lendo os tokens que a
+ * plataforma põe no <html> com o `data-band` (`--fx-toque`, `--fx-raio`, `--fx-relevo`,
+ * `--fx-contorno`, `--fx-letra`). Fora do kids (aula no admin, playground) só valem as receitas sem
+ * `[data-band]` (a lista "Mover para grupo" e o Interruptor desenhados aqui também).
+ * - Um padrão de botão secundário na barra (recolher, Apoios, Voltar, Desfazer, Refazer, ajuda,
+ *   Trazer 3D): a superfície com o contorno da faixa, no toque da faixa, com o mesmo raio. A única
+ *   ação colorida com relevo é o "Salvar e exportar".
+ * - Painéis flutuantes sem sombra (só o fio).
+ * - Títulos de seção sem caixa-alta até o Arquiteto; versalete discreto no VI e no RE.
+ * - Campos de número sem as setinhas do navegador.
+ */
+@layer components {
+  [data-band] [data-molda-theme] {
+    --mld-float-shadow: 0 0 0 1px var(--color-mld-border);
+    --mld-raio-btn: calc(var(--fx-raio, 0.625rem) * 0.75);
+  }
+  [data-band] [data-molda-theme] .mld-workshop-header {
+    min-height: calc(var(--fx-toque, 2.5rem) + 1.25rem);
+  }
+  [data-band]
+    [data-molda-theme]
+    .mld-workshop-header
+    :is(.sz-tool-btn-menu, .sz-tool-back, .sz-tool-icon-btn, .sz-tool-pill--outline) {
+    min-width: var(--fx-toque, 2.5rem);
+    min-height: var(--fx-toque, 2.5rem);
+    border: 0;
+    border-radius: var(--mld-raio-btn);
+    background: var(--color-mld-surface);
+    color: var(--color-mld-text);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px) var(--color-mld-border);
+    font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
+  }
+  [data-band] [data-molda-theme] .mld-workshop-header .sz-tool-pill--primary {
+    min-height: var(--fx-toque, 2.5rem);
+    border-radius: var(--mld-raio-btn);
+    box-shadow: 0 var(--fx-relevo, 0px) 0 var(--sz-tool-cta-degrau, var(--color-mld-accent));
+    font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
+  }
+  [data-band] [data-molda-theme] .mld-tile {
+    min-height: var(--fx-toque, 2.5rem);
+    border-radius: var(--mld-raio-btn);
+    box-shadow: none;
+  }
+  /* Faísca e Explorador: o trilho em duas colunas, para as formas caberem com o toque. */
+  :is([data-band="faisca"], [data-band="explorador"]) [data-molda-theme] .mld-tool-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-band] [data-molda-theme] .mld-kicker {
+    font-family: var(--sz-tool-font-display, inherit);
+    font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-mld-text);
+  }
+  [data-band] [data-molda-theme] .mld-workshop-rail .mld-kicker {
+    font-size: calc(var(--fx-letra, 1rem) - 0.25rem);
+    white-space: normal;
+  }
+  :is([data-band="visionario"], [data-band="realizador"]) [data-molda-theme] .mld-kicker {
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.05em;
+    color: var(--color-mld-muted);
+  }
+  [data-band] [data-molda-theme] input[type="number"] {
+    appearance: textfield;
+  }
+  [data-band] [data-molda-theme] input[type="number"]::-webkit-inner-spin-button,
+  [data-band] [data-molda-theme] input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+
+  /* "Mover para grupo": a lista da faixa (`ListaDaEscolha`) no lugar da lista nativa. */
+  [data-molda-theme] .mld-hierarchy-destino {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__botao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: min(var(--fx-toque, 2.5rem), 3.25rem);
+    padding: 0 0.625rem;
+    border: 0;
+    border-radius: calc(var(--fx-raio, 0.75rem) * 0.6);
+    background: var(--color-mld-surface);
+    color: var(--color-mld-text);
+    box-shadow: inset 0 0 0 1px var(--color-mld-border);
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: start;
+    cursor: pointer;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__botao:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__seta {
+    width: 1rem;
+    height: 1rem;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__opcoes {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    left: 0;
+    z-index: 60;
+    max-height: 16rem;
+    padding: 0.25rem;
+    overflow-y: auto;
+    border-radius: calc(var(--fx-raio, 0.75rem) * 0.6);
+    background: var(--color-mld-surface);
+    box-shadow:
+      0 0 0 1px var(--color-mld-border),
+      0 12px 28px -12px color-mix(in oklab, var(--color-mld-text) 35%, transparent);
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__opcao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: min(var(--fx-toque, 2.5rem), 3rem);
+    padding: 0 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__opcao[data-ativa="true"] {
+    background: color-mix(in oklab, var(--color-mld-accent) 12%, var(--color-mld-surface));
+  }
+}
+
+/* Na montagem da Faísca e do Explorador, a forma e o ajuste ativo ficam à mão.
+   Só o Modelar recebe o atributo. Pintar e Animar mantêm seus próprios trilhos. */
+.mld-workshop[data-mld-montar] {
+  --mld-rail-width: clamp(178px, 15vw, 220px);
+  --mld-montar-ink: color-mix(in oklab, var(--mld-shape-special) 68%, var(--color-mld-text));
+  --mld-montar-soft: color-mix(in oklab, var(--mld-shape-special) 10%, var(--color-mld-surface));
+}
+.mld-montar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--mld-montar-ink);
+}
+[data-mld-montar] .mld-shape-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+[data-mld-montar] .mld-workshop-rail {
+  padding: 16px 12px;
+  gap: 16px;
+}
+[data-mld-montar] .mld-workshop-rail .mld-tool-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+[data-mld-montar] .mld-workshop-rail .mld-kicker,
+[data-mld-montar] .mld-inspector-properties .mld-kicker {
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+[data-mld-montar] .mld-workshop-rail .mld-tile {
+  padding: 10px 3px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  min-height: var(--fx-toque, 60px);
+  border: 1.5px solid var(--color-mld-border);
+  box-shadow: 0 3px 0 var(--color-mld-border);
+}
+[data-mld-montar] .mld-workshop-rail .mld-tile[data-tint] {
+  border-color: color-mix(in oklab, var(--mld-tile-ink) 24%, var(--color-mld-surface));
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--mld-tile-ink) 28%, var(--color-mld-surface));
+}
+[data-mld-montar] .mld-workshop-rail .mld-tile[aria-pressed="true"] {
+  border-color: var(--color-mld-accent);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--color-mld-accent), var(--color-mld-text) 32%);
+}
+[data-mld-montar] .mld-workshop-rail .mld-tile:hover:not(:disabled) {
+  border-color: var(--color-mld-accent);
+}
+[data-mld-montar] .mld-tile > svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.3;
+}
+[data-mld-montar] .mld-tile > .mld-shape-icon {
+  width: 48px;
+  height: 48px;
+}
+[data-mld-montar] .mld-rail-more > summary,
+[data-mld-montar] .mld-workshop-rail button[aria-expanded] {
+  grid-column: 1 / -1;
+  flex-flow: row wrap;
+  gap: 5px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  min-height: 46px;
+  color: var(--mld-montar-ink);
+  background: var(--mld-montar-soft);
+  border: 0;
+  border-radius: 14px;
+  padding-inline: 4px;
+}
+[data-mld-montar] .mld-workshop-rail button[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+[data-mld-montar] .mld-rail-more .mld-selection-modes {
+  margin: 8px 0;
+  flex-direction: column;
+  align-items: stretch;
+  box-shadow: none;
+}
+[data-mld-montar] .mld-selection-modes button {
+  min-height: 44px;
+  white-space: normal;
+}
+[data-mld-montar] .mld-stage-toolbar {
+  justify-content: center;
+  padding-top: 14px;
+}
+[data-mld-montar] .mld-stage-toolbar > .mld-float:only-child {
+  margin-inline: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+/* Junto das vistas, o zoom não intercepta o arraste das alças da peça. */
+[data-mld-montar] .mld-stage-toolbar .mld-zoom {
+  position: static;
+  flex-direction: row;
+  flex: none;
+  box-shadow: none;
+}
+[data-mld-montar] .mld-stage-toolbar .mld-zoom > button + button {
+  border-top: 0;
+  border-left: 1px solid var(--color-mld-border);
+}
+[data-mld-montar] .mld-stage-toolbar .sz-tool-pill {
+  min-height: 44px;
+  font-size: 0.94rem;
+}
+/* A dica não encobre a peça recém-adicionada nem as alças na base do palco. */
+[data-mld-montar] .mld-stage-viewport .mld-stage-context[data-essential="false"] {
+  position: static;
+  min-height: 0;
+  padding-block: 0;
+}
+[data-mld-montar]
+  .mld-stage-viewport
+  .mld-stage-context[data-essential="false"]:has(.mld-stage-card) {
+  padding: 6px 8px;
+}
+[data-mld-montar] .mld-stage-context .mld-stage-card {
+  border-radius: 20px;
+  padding: 6px 12px;
+  border: 2px solid var(--color-mld-border);
+}
+[data-mld-montar] .mld-stage-context p {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+[data-mld-montar] .mld-zappy {
+  flex: none;
+  width: 58px;
+  height: 58px;
+}
+[data-mld-montar] .mld-inspector-sections [role="tablist"] {
+  background: var(--mld-montar-soft);
+}
+[data-mld-montar] .mld-inspector-sections [role="tab"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  font-size: 1rem;
+}
+[data-mld-montar] .mld-inspector-sections [role="tab"] svg {
+  width: 19px;
+  height: 19px;
+}
+[data-mld-montar] .mld-inspector-sections [role="tab"][aria-selected="true"] {
+  color: var(--mld-montar-ink);
+}
+[data-mld-montar] .mld-inspector-sections[data-activity="model"] .mld-inspector-pieces {
+  max-height: none;
+  flex: 1;
+}
+[data-mld-montar] .mld-piece-heading {
+  gap: 8px;
+  padding-block: 6px 14px;
+  border-bottom: 1px solid var(--color-mld-border);
+}
+[data-mld-montar] .mld-piece-heading .mld-display {
+  font-size: 1.35rem;
+}
+[data-mld-montar] .mld-piece-heading .mld-chip-btn {
+  min-height: 44px;
+  font-size: 0.94rem;
+  justify-content: center;
+  flex: 1;
+}
+[data-mld-montar] [data-step-axis="x"] {
+  --step-color: var(--mld-axis-x);
+}
+[data-mld-montar] [data-step-axis="y"] {
+  --step-color: var(--mld-axis-y);
+}
+[data-mld-montar] [data-step-axis="z"] {
+  --step-color: var(--mld-axis-z);
+}
+[data-mld-montar] [data-step-axis] > span {
+  font-size: 1rem;
+  font-weight: 800;
+}
+[data-mld-montar] [data-step-axis] > span::first-letter,
+[data-mld-montar] .mld-piece-heading .mld-display::first-letter {
+  text-transform: uppercase;
+}
+[data-mld-montar] [data-step-axis] .mld-step {
+  width: clamp(48px, 4vw, 64px);
+  height: 54px;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 16px;
+  border-color: color-mix(in oklab, var(--step-color) 36%, var(--color-mld-surface));
+  background: color-mix(in oklab, var(--step-color) 10%, var(--color-mld-surface));
+  color: color-mix(in oklab, var(--step-color) 75%, var(--color-mld-text));
+}
+[data-mld-montar] [data-step-axis] .mld-step:hover:not(:disabled) {
+  border-color: currentColor;
+}
+[data-mld-montar] [data-step-axis] .mld-step svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.8;
+}
+[data-mld-montar] .mld-paint-swatches {
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 9px;
+  justify-items: center;
+}
+[data-mld-montar] .mld-paint-swatches > .mld-paint-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+@media (max-width: 1240px) {
+  .mld-montar-title {
+    display: none;
+  }
+}
+@media (max-height: 800px) {
+  [data-mld-montar] .mld-workshop-rail {
+    gap: 10px;
+    padding-block: 10px;
+  }
+  [data-mld-montar] .mld-tile > .mld-shape-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 760px) {
+  [data-mld-montar] .mld-workshop-rail {
+    --mld-rail-width: 90px;
+    padding-inline: 6px;
+  }
+  [data-mld-montar] .mld-workshop-rail .mld-tool-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-mld-montar] .mld-workshop-rail .mld-kicker,
+  [data-mld-montar] .mld-workshop-rail .mld-tile {
+    font-size: 0.8rem;
+  }
+  [data-mld-montar] .mld-workshop-rail .mld-kicker {
+    overflow-wrap: anywhere;
+  }
+  [data-mld-montar] .mld-rail-more button {
+    padding-inline: 0;
+  }
+  [data-mld-montar] .mld-workshop-stage:has(canvas[data-mld-montar]) {
+    min-height: 472px;
+  }
+  [data-mld-montar] .mld-stage-toolbar {
+    padding: 4px;
+  }
+}
+
+@container molda-viewport (height < 720px) or (width < 900px) {
+  [data-mld-montar] .mld-stage-toolbar {
+    position: relative;
+    padding-block: 4px;
+  }
+  [data-mld-montar] .mld-zoom {
+    flex-direction: row;
+    bottom: 5px;
+    right: 5px;
+  }
+  [data-mld-montar] .mld-zoom > button {
+    width: 44px;
+    height: 44px;
+  }
+  [data-mld-montar] .mld-zoom > button + button {
+    border-top: 0;
+    border-left: 1px solid var(--color-mld-border);
+  }
+  [data-mld-montar] .mld-stage-surface > .sz-tool-icon-btn {
+    width: 46px;
+    height: 46px;
+    bottom: 5px;
+    left: 5px;
+  }
+  [data-mld-montar] .mld-stage-context p {
+    font-size: 0.88rem;
+  }
+  [data-mld-montar] .mld-zappy {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/*
+ * O Molda por dentro, da Faísca ao Visionário. A tela, os instrumentos, a coluna, os ajustes, as
+ * cores, os painéis e os botões são as peças do design system (`@sistemazero/ui/kids`); aqui fica só
+ * o que é do Molda: a mesa 3D com as vistas e o que aparece por cima dela, a lista de partes, as
+ * casas e as medidas. Tamanhos e cores vêm da régua da faixa (`--fx-*`, `--sz-*`).
+ */
+@layer components {
+  .mld-fx--explorador {
+    --kz-coluna: 23.25rem;
+  }
+
+  /* ── A mesa ── */
+  .mld-fx-stage {
+    position: relative;
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .mld-fx-stage__canvas,
+  .mld-fx-stage__duas {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .mld-fx-stage__duas {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .mld-fx-stage__canvas canvas:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: -3px;
+  }
+  .mld-fx-stage__status {
+    position: absolute;
+    inset: auto 1rem 1rem;
+    margin: 0;
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    text-align: center;
+  }
+  .mld-fx-stage__divisa {
+    flex: none;
+    width: 2px;
+    margin-block: 1rem;
+    background: var(--sz-line);
+  }
+  /* O que se faz agora, de onde se olha e o que ajuda a comparar. */
+  .mld-alto,
+  .mld-vistas {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-relevo) + 0.375rem) 0.5rem;
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.7);
+  }
+  .mld-vistas {
+    padding-top: 0.25rem;
+  }
+  .mld-cresce {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .mld-conta {
+    display: grid;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.25rem;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--kz-amarelo);
+    color: var(--sz-ink);
+    font-size: 0.875rem;
+    font-weight: 900;
+  }
+  .mld-fx-zappy {
+    flex: none;
+    max-width: 40rem;
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.8) 0;
+  }
+  .mld-fx-cards {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.6) var(--fx-vao);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.8);
+  }
+  .mld-fx-carta {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    margin: 0;
+    padding: calc(var(--fx-vao) * 0.45);
+    border: 0;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    box-shadow: var(--kz-papel);
+  }
+  .mld-fx-pontos {
+    display: flex;
+    gap: 0.5rem;
+    padding-inline: 0.25rem;
+  }
+  .mld-fx-ponto {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--sz-line);
+  }
+  .mld-fx-ponto[data-on] {
+    background: var(--sz-action);
+  }
+
+  /* ── Por cima da mesa ── */
+  .mld-fx-olhando {
+    position: absolute;
+    top: 0.25rem;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .mld-fx-tres,
+  .mld-fx-prever,
+  .mld-aviso-da-vista,
+  .mld-estudo,
+  .mld-abre__lista {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: calc(var(--fx-vao) * 0.5);
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-card);
+    box-shadow: var(--kz-papel);
+  }
+  .mld-fx-tres {
+    top: 0.375rem;
+    right: calc(var(--fx-vao) * 0.7);
+    max-height: calc(100% - 0.75rem);
+    overflow-y: auto;
+  }
+  .mld-fx-tres__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+  }
+  .mld-fx-tres__img {
+    border-radius: 0.625rem;
+    background: var(--sz-ground);
+  }
+  .mld-fx-tres__nome {
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .mld-fx-prever {
+    top: 0.25rem;
+    right: calc(var(--fx-vao) * 0.7);
+    width: min(22.5rem, calc(100% - 1.5rem));
+  }
+  .mld-fx-prever__alto {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: var(--fx-letra);
+    line-height: 1.3;
+  }
+  .mld-aviso-da-vista {
+    bottom: 0.625rem;
+    left: 0.625rem;
+    max-width: min(17rem, 55%);
+    gap: 0.25rem;
+  }
+  .mld-estudo {
+    top: 0.625rem;
+    left: 50%;
+    flex-direction: row;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+    translate: -50% 0;
+  }
+  .mld-guardia {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.625rem;
+    height: 35%;
+    max-width: 30%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+  }
+  .mld-abre {
+    position: relative;
+  }
+  .mld-abre__lista {
+    top: calc(100% + 0.625rem);
+    right: 0;
+    z-index: 5;
+    width: min(16rem, 80cqw);
+  }
+  .mld-inv-camada {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .mld-inv-esboco__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.3;
+    user-select: none;
+  }
+  .mld-inv-esboco__img[data-quad] {
+    inset: 0 0 auto auto;
+    width: calc(50% - 3px);
+    height: calc(50% - 3px);
+  }
+  .mld-inv-quatro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .mld-inv-quatro__nome {
+    align-self: start;
+    justify-self: start;
+    margin: 0.5rem 0 0 0.625rem;
+    padding: 3px 0.625rem;
+    border-radius: 999px;
+    background: var(--sz-card);
+    box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .mld-inv-nome-unico {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* ── O desenho 2D das duas vistas ── */
+  .mld-fx-mapa2d {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+  }
+  .mld-fx-mapa2d__svg {
+    flex: 1 1 0%;
+    width: 100%;
+    min-height: 0;
+  }
+  .mld-fx-mapa2d__rotulo {
+    fill: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: 0.8px;
+  }
+  .mld-fx-mapa2d__nome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* ── A peça escolhida ── */
+  .mld-peca {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.25rem calc(var(--fx-vao) * 0.6);
+  }
+  .mld-peca__cor {
+    grid-row: 1 / span 3;
+    align-self: start;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+    border-radius: var(--fx-raio);
+    box-shadow:
+      inset 0 0 0 2px rgb(15 26 51 / 0.12),
+      inset 0 -4px 0 rgb(15 26 51 / 0.12);
+  }
+  .mld-peca__nome {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 2.75rem;
+  }
+  .mld-peca__nome > .kz-nome {
+    flex: 1 1 0%;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--fx-texto);
+    overflow-wrap: anywhere;
+  }
+  .mld-peca__onde {
+    grid-column: 2;
+  }
+  .mld-peca:has(> .mld-peca__onde) > .mld-peca__nome {
+    min-height: 0;
+  }
+
+  /* ── Andar pela mesa, medir e girar ── */
+  .mld-fx-pad {
+    display: grid;
+    grid-template-columns: repeat(3, var(--fx-toque));
+    justify-content: center;
+    gap: calc(var(--fx-relevo) + 0.25rem) 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .mld-fx-pad > .kz-ajuste {
+    width: 100%;
+    height: var(--fx-toque);
+  }
+  .mld-fx-pad__casa {
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+  }
+  .mld-fx-mapa__casas {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    gap: 3px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 0.25rem;
+    border: 0;
+    overflow-x: auto;
+  }
+  .mld-fx-mapa__rotulo {
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: 0.875rem;
+  }
+  .mld-fx-casa {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.625rem;
+    background: var(--sz-ground);
+    box-shadow: inset 0 0 0 var(--fx-contorno) var(--sz-line);
+    cursor: pointer;
+  }
+  .mld-fx-casa[aria-pressed="true"] {
+    background: var(--sz-action);
+    box-shadow: inset 0 0 0 2px var(--sz-action-step);
+  }
+  .mld-fx-casa:focus-visible,
+  .mld-parte :focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  .mld-passo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    font-size: var(--fx-letra);
+  }
+  .mld-passo > svg {
+    flex: none;
+    color: var(--sz-ink-muted);
+  }
+  .mld-passo > b {
+    min-width: 2.25rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .mld-passo__nome {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .mld-passo:not(:has(> .mld-passo__nome)) > b {
+    flex: 1 1 0%;
+  }
+  .mld-frente {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .mld-frente > svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .mld-tecla {
+    display: inline-grid;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border-radius: 0.375rem;
+    background: var(--sz-ground);
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: 0.75rem;
+  }
+  .mld-corte > .kz-apoio {
+    display: flex;
+    justify-content: space-between;
+  }
+  .mld-corte > input {
+    width: 100%;
+    height: 2.75rem;
+    accent-color: var(--sz-action);
+  }
+  .mld-previsao.mld-previsao > svg {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+
+  /* ── Listas: partes, versões, plano, critérios, créditos ── */
+  .mld-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-weight: 700;
+    font-size: var(--fx-letra);
+    line-height: 1.35;
+    list-style: none;
+  }
+  .mld-lista .mld-lista {
+    margin-top: 0.5rem;
+  }
+  .mld-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.5rem;
+    min-width: 0;
+    min-height: 2.75rem;
+  }
+  .mld-item > .mld-cresce {
+    flex-basis: 7rem;
+  }
+  .mld-item .mld-cresce > :is(b, .kz-apoio) {
+    display: block;
+  }
+  .mld-caixa {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    font-size: var(--fx-letra);
+    line-height: 1.35;
+  }
+  .mld-caixa[data-atual] {
+    background: var(--kz-acao-suave);
+    box-shadow: inset 0 0 0 2px var(--sz-action);
+  }
+  .mld-parte {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  .mld-parte[data-dentro] {
+    margin-inline-start: 1rem;
+  }
+  .mld-parte[data-on] {
+    background: var(--kz-acao-suave);
+    box-shadow: inset 0 0 0 2px var(--sz-action);
+  }
+  .mld-parte > button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .mld-parte__nome {
+    display: flex;
+    flex: 1 1 0%;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    text-align: start;
+  }
+  .mld-parte > .mld-parte__nome {
+    padding-inline: 0.625rem;
+  }
+  .mld-parte__nome > b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .mld-parte__nome[data-escondida] {
+    opacity: 0.55;
+  }
+  .mld-parte__cor {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 0.375rem;
+    box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.14);
+  }
+  .mld-parte > .mld-parte__botao {
+    display: grid;
+    flex: none;
+    width: 2.75rem;
+    place-items: center;
+    color: var(--sz-ink-muted);
+  }
+  .mld-parte__botao[aria-pressed="true"] {
+    color: var(--sz-action);
+  }
+  .mld-parte__botao > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .mld-numero {
+    display: grid;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--sz-ink);
+    color: var(--sz-card);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .mld-cor-com-nome {
+    flex: 1 1 0%;
+    justify-content: flex-start;
+  }
+  .mld-trocar-cor {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-card);
+    box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+    cursor: pointer;
+  }
+  .mld-campo-curto {
+    width: 6rem;
+  }
+  .mld-estudo__botao {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  /* ── Duas coisas lado a lado, fichas e números ── */
+  .mld-dupla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.75rem;
+  }
+  .mld-figura {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .mld-inv-desenho {
+    width: 100%;
+    height: 7.5rem;
+    border-radius: 0.5rem;
+    background: var(--sz-ground);
+  }
+  .mld-ficha,
+  .mld-numeros {
+    display: grid;
+    gap: 0.375rem;
+    margin: 0;
+    font-size: var(--fx-letra);
+  }
+  .mld-ficha > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+  .mld-ficha dt,
+  .mld-numeros dt {
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .mld-ficha dd,
+  .mld-numeros dd {
+    margin: 0;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .mld-ficha dd > .kz-apoio {
+    display: block;
+  }
+  .mld-numeros {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mld-numeros > div {
+    display: grid;
+    justify-items: center;
+    padding: 0.375rem 0.25rem;
+    border-radius: 0.625rem;
+    background: var(--sz-ground);
+  }
+  /* As cores dos eixos são as mesmas das setas na mesa. */
+  .mld-numeros > [data-eixo="0"] dt {
+    color: #cf3f36;
+  }
+  .mld-numeros > [data-eixo="1"] dt {
+    color: #0b7a54;
+  }
+  .mld-numeros > [data-eixo="2"] dt {
+    color: var(--sz-action);
+  }
+
+  /* ── O plano do Construtor, em três colunas ── */
+  .mld-plano {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .mld-plano > section {
+    min-height: 9rem;
+    padding: 0.625rem;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  .mld-plano__ponto {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-inline-end: 0.375rem;
+    border-radius: 50%;
+    background: var(--sz-ink-muted);
+  }
+  [data-coluna="1"] > * > .mld-plano__ponto {
+    background: var(--kz-amarelo);
+  }
+  [data-coluna="2"] > * > .mld-plano__ponto {
+    background: var(--kz-verde);
+  }
+  .mld-plano__item.mld-plano__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 0.5rem 0.625rem;
+    text-align: start;
+  }
+  @container kz-painel (width < 30rem) {
+    .mld-plano {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mld-plano > section {
+      min-height: 0;
+    }
+  }
+
+  /* ── Tela menor: a mesa tem altura própria e o que ficava por cima dela encolhe ── */
+  @container kz-ferramenta (width < 56rem) {
+    .mld-fx-tres {
+      gap: 0.25rem;
+    }
+    .mld-fx-tres__img {
+      width: auto;
+      height: 3.75rem;
+    }
+  }
+  @container kz-ferramenta (width < 40rem) {
+    .mld-fx-stage {
+      flex: none;
+    }
+    .mld-fx-stage__canvas,
+    .mld-fx-stage__duas {
+      flex: none;
+      height: clamp(17rem, 46dvh, 34rem);
+    }
+    .mld-fx-stage__duas > .mld-fx-stage__canvas {
+      flex: 1 1 0%;
+      height: auto;
+    }
+    .mld-fx-zappy {
+      padding: 0.5rem 0.75rem 0;
+    }
+    .mld-fx-cards {
+      gap: 0.75rem;
+      padding: 0.5rem 0.5rem 0.75rem;
+    }
+    .mld-alto,
+    .mld-vistas {
+      padding: 0.625rem 0.75rem;
+    }
+  }
+}
+
+/*
+ * A moldura do Família (17/12/2026): o cabeçalho marinho, a barra branca e o rodapé são da ui
+ * (`.sz-ed-*` em `tool-chrome.css`, `@sistemazero/ui/editor-frame`); aqui só o encaixe no Molda.
+ * Só existe com `hostChrome.frame` (a conta adulta do Família). SEM camada de propósito: o menu
+ * da vista no rodapé precisa vencer as utilitárias `top-full`/`mt-2`/`left-0` do `SceneCanvas`
+ * (elas abrem para BAIXO, para fora da tela, quando o grupo mora no pé).
+ */
+[data-molda-theme] .sz-ed-bar,
+[data-molda-theme] .sz-ed-foot {
+  /* Alvos de 44px na barra e no rodapé (abas, ícones, pílulas e menus). */
+  --sz-tool-hit: 2.75rem;
+}
+/* As pílulas só de ícone (Olhar, grade, raio-X, Enquadrar) também ficam com 44px de largura. */
+[data-molda-theme] .sz-ed-bar .sz-tool-pill,
+[data-molda-theme] .sz-ed-foot .sz-tool-pill,
+[data-molda-theme] .sz-ed-foot summary {
+  min-width: 2.75rem;
+}
+/* As abas Modelar, Pintar e Animar na barra: na janela estreita ou com a letra ampliada o trilho
+   quebra em duas linhas em vez de levar a última aba para fora da tela. */
+[data-molda-theme] .sz-ed-bar .mld-seg {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  max-width: 100%;
+  border-radius: calc(var(--sz-tool-hit) / 2 + 0.25rem);
+}
+/* Os menus da barra (Salvar e exportar) descem por cima do palco; o seletor do cabeçalho (z 30)
+   segue por cima da barra. */
+.mld-workshop > .sz-ed-bar {
+  position: relative;
+  z-index: 29;
+}
+/* O selo da nuvem que pede atenção é a pílula clara da barra: no marinho ela ganha o fundo do
+   cartão para o texto continuar legível. */
+.mld-frame-status {
+  display: inline-flex;
+  border-radius: 9999px;
+  background: var(--sz-ed-card);
+}
+.mld-frame-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mld-frame-view .mld-drop {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  margin-top: 0;
+  max-height: min(28rem, 60vh);
+  overflow-y: auto;
+}
+
+/* Os rótulos das cotas por cima do canvas (HTML, fora das fotos e do .glb). */
+[data-molda-theme] .mld-cotas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-molda-theme] .mld-cotas[hidden] {
+  display: none;
+}
+[data-molda-theme] .mld-cotas > span {
+  position: absolute;
+  padding: 1px 0.375rem;
+  border-radius: 0.375rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px #a3271f;
+  color: #a3271f;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A criação na galeria, em pé na mesa clara do Molda. */
+[data-molda-theme] .mld-na-mesa,
+.kz-janela .mld-na-mesa {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #def3f4;
+}
+
+/* ── A oficina original no Kids: a tela, a barra e os instrumentos são as peças da plataforma; aqui
+   fica só como a mesa dela se arruma em volta (as colunas, o palco e as vistas no pé). ── */
+[data-molda-theme] .mld-original > .kz-ferramenta__mesa {
+  display: flex;
+  overflow: hidden;
+}
+[data-molda-theme] .mld-original__mesa {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+}
+[data-molda-theme] .mld-original__linha,
+[data-molda-theme] .mld-original__pe {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.5);
+  padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.6);
+  background: var(--sz-card);
+}
+[data-molda-theme] .mld-original__pe {
+  justify-content: center;
+  box-shadow: 0 -2px 0 var(--sz-line);
+}
+[data-molda-theme] .mld-original .mld-workshop-rail {
+  --mld-rail-width: 13rem;
+  --kz-lado: var(--fx-ladrilho);
+  gap: calc(var(--fx-vao) * 0.7);
+  padding-inline: 0.75rem;
+  background: var(--sz-card);
+}
+[data-molda-theme] .mld-original .mld-workshop-rail .mld-tool-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--fx-relevo) + 0.3rem) 0.6875rem;
+}
+[data-molda-theme] .mld-original .mld-kicker.mld-kicker {
+  color: var(--sz-ink);
+  font-size: max(0.875rem, var(--fx-apoio));
+  font-variant-caps: normal;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-molda-theme] .mld-original .mld-workshop-rail .mld-kicker.mld-kicker {
+  padding-inline: 0;
+  color: var(--sz-ink-muted);
+}
+/* As vistas do pé, os comandos do alto do palco e os da lista de peças: o botão branco com degrau
+   das outras telas (os que abrem dentro de um menu ficam como item do menu). */
+[data-molda-theme]
+  .mld-original
+  :is(
+    .mld-original__pe .sz-tool-pill,
+    .mld-original__linha button.min-h-11,
+    .mld-stage-context > button,
+    .mld-stage-context > * > button,
+    .mld-hierarchy-tools .mld-chip-btn,
+    .mld-hierarchy-tools .mld-tree-action
+  ):not(.mld-drop *) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: calc(var(--fx-raio) * 0.9);
+  background: var(--sz-card);
+  box-shadow: var(--kz-papel);
+  color: var(--sz-ink);
+  font-weight: 900;
+}
+[data-molda-theme]
+  .mld-original
+  :is(
+    .mld-original__pe .sz-tool-pill,
+    .mld-stage-context button,
+    .mld-hierarchy-tools .mld-tree-action
+  )[aria-pressed="true"]:not(.mld-drop *) {
+  background: var(--kz-acao-suave);
+  box-shadow: var(--kz-marcado);
+}
+[data-molda-theme] .mld-original .mld-original__pe {
+  gap: 0.75rem;
+}
+/* O último menu do pé (os ajustes do palco) abre para a esquerda e cabe na janela estreita. */
+[data-molda-theme] .mld-original__pe .mld-frame-view > :last-child .mld-drop {
+  right: 0;
+  left: auto;
+}
+[data-molda-theme] .mld-original .mld-hierarchy-tools {
+  gap: 0.75rem;
+  padding: 3px;
+}
+/* Cada peça da lista é uma linha com fundo e botões do tamanho do dedo. */
+[data-molda-theme] .mld-original .mld-hierarchy {
+  --mld-hierarchy-row-height: 2.75rem;
+}
+[data-molda-theme] .mld-original .mld-hierarchy-row {
+  margin-bottom: 0.375rem;
+  border-radius: calc(var(--fx-raio) * 0.8);
+  background: var(--sz-ground);
+}
+[data-molda-theme] .mld-original .mld-tree-action {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+[data-molda-theme] .mld-original .mld-dismiss-hint {
+  position: relative;
+}
+[data-molda-theme] .mld-original .mld-dismiss-hint::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  content: "";
+  translate: -50% -50%;
+}
+@media (width >= 1101px) {
+  [data-molda-theme] .mld-original .mld-inspector-pieces {
+    max-height: 62%;
+  }
+}
+[data-molda-theme] .mld-original .kz-ladrilho:has(> .mld-tile-dot) {
+  position: relative;
+}
+[data-molda-theme] .mld-original .kz-ladrilho > .mld-tile-dot {
+  top: -4px;
+  right: -4px;
+}
+[data-molda-theme] .mld-original .mld-workshop-stage {
+  background: var(--sz-ground);
+}
+@container kz-ferramenta (width < 68rem) {
+  [data-molda-theme] .mld-original .mld-workshop-rail {
+    --mld-rail-width: 7rem;
+  }
+  [data-molda-theme] .mld-original .mld-workshop-rail .mld-tool-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* No espaço dividido da aula, as quatro opções de seleção usam a rolagem horizontal
+   da barra. Empilhadas, ocupavam toda a altura e o modelo ficava sem área de desenho. */
+[data-molda-theme] .mld-stage-toolbar > .mld-escolher {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  max-width: none;
+}
+
+/* 16, 32 ou 64 células de lado, com a mesma proporção da pintura que se abre. */
+[data-molda-theme] .mld-folhas .kz-foto {
+  aspect-ratio: 1;
+}
+[data-molda-theme] :is(.mld-folhas, .mld-ceus) .kz-escolha {
+  text-align: center;
+}
+@media (width < 40rem) {
+  [data-molda-theme] .mld-ceus {
+    align-self: stretch;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-molda-theme] .mld-folhas:has(.kz-apoio) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-molda-theme] .mld-folhas .kz-escolha:has(.kz-apoio) {
+    flex-direction: row;
+    align-items: center;
+    text-align: start;
+    padding-right: var(--fx-toque);
+    overflow-wrap: anywhere;
+  }
+  [data-molda-theme] .mld-folhas .kz-escolha:has(.kz-apoio) .kz-foto {
+    flex: 0 0 24%;
+    width: 24%;
+  }
+  [data-molda-theme] .mld-folhas {
+    min-width: 0;
+    align-self: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--fx-vao) * 0.4);
+  }
+  [data-molda-theme] .mld-folhas .kz-escolha {
+    padding: 0.25rem;
+  }
+  [data-molda-theme] .mld-folhas .kz-nome {
+    font-size: min(var(--fx-apoio), 3.7vw);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* O painel de cor deve continuar acessível mesmo com a coluna de peças rolada. */
+@container kz-ferramenta (width < 40rem) {
+  [data-molda-theme] .mld-original .mld-color-more-panel {
+    position: fixed;
+    inset: auto 1rem 7.5rem auto;
+    width: min(18rem, 100vw - 2rem);
+    max-height: min(30rem, 100dvh - 10rem);
+    overscroll-behavior: contain;
+  }
+  [data-molda-theme] .mld-original .mld-width-seg:not([data-stack]) {
+    grid-template-columns: 1fr;
+  }
+  [data-molda-theme] .mld-original .mld-workspace-areas {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+}
+@container kz-ferramenta (width < 23rem) {
+  [data-molda-theme] .mld-original .mld-workspace-areas:has([data-area="sheet"]) {
+    padding-inline: 0.25rem;
+    gap: 0;
+  }
+  [data-molda-theme]
+    .mld-original
+    .mld-workspace-areas:has([data-area="sheet"])
+    .mld-toolbar-action {
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
+  }
+  [data-molda-theme] .mld-original .mld-workspace-areas [data-area="sheet"] svg {
+    display: none;
+  }
+  [data-molda-theme] .mld-original .mld-original__linha {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  [data-molda-theme] .mld-original .mld-original__linha > * {
+    flex: none;
+  }
+}
+
+/* O inspetor do editor completo também pode abrir num painel estreito. */
+[data-molda-theme] .mld-original .mld-inspector-properties {
+  --mld-alvo: max(44px, var(--fx-toque, 44px));
+}
+[data-molda-theme] .mld-original .mld-piece-heading .mld-chip-btn {
+  min-height: var(--mld-alvo, 44px);
+  flex: 1 1 max-content;
+  justify-content: center;
+}
+[data-molda-theme]
+  .mld-original
+  .mld-inspector-properties
+  :is(.mld-axis-fields, .mld-disclosure form .grid-cols-3) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+}
+[data-molda-theme]
+  .mld-original
+  .mld-inspector-properties
+  :is(.mld-axis-fields, .mld-disclosure form .grid-cols-3)
+  input {
+  min-width: var(--mld-alvo);
+  min-height: var(--mld-alvo);
+  font-size: 1rem;
+}
+[data-molda-theme] .mld-original .mld-inspector-properties .mld-paint-swatches {
+  grid-template-columns: repeat(auto-fit, minmax(var(--mld-alvo), 1fr));
+  justify-items: center;
+}
+[data-molda-theme] .mld-original .mld-inspector-properties .mld-paint-swatches > button {
+  width: var(--mld-alvo);
+  height: var(--mld-alvo);
+}
+
+/* Sem WebGL, a barra identifica o projeto e a mesa dá lugar ao aviso.
+ * O diálogo mantém o foco e a saída por Esc durante a recuperação. */
+:is(.mld-fx, .mld-original) .kz-ferramenta__mesa:has(.mld-sem-3d[open])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: var(--sz-ground);
+}
+:is(.mld-fx, .mld-original) .mld-sem-3d::backdrop {
+  background: transparent;
+}
+:is(.mld-fx, .mld-original) .mld-sem-3d {
+  width: min(53.75rem, 100vw - 1.75rem);
+  border: 2px solid var(--sz-line);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-line);
+}
+.mld-sem-3d__modelo {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  gap: var(--fx-vao);
+}
+.mld-sem-3d__modelo .kz-janela__foto {
+  width: min(16.25rem, 60%);
+  aspect-ratio: 5 / 4;
+}
+.mld-sem-3d__modelo .kz-janela__foto img {
+  object-fit: contain;
+}
+.mld-original:has(.mld-sem-3d[open]) > .mld-original__pe,
+.mld-fx:has(.mld-sem-3d[open]) > .kz-rodape-da-ferramenta {
+  display: none;
 }

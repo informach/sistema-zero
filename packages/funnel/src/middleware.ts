@@ -1,12 +1,21 @@
 import { defineMiddleware } from 'astro:middleware'
 import { clientIp } from './lib/client-ip'
 import { getEnv } from './lib/env'
+import { funnelLinkWithAttribution } from './lib/lead-attribution'
 import { ORIGIN_COOKIE, originCookieFor } from './lib/lead-origin'
+import { getLeadId } from './lib/lead-session'
 import { rateLimit } from './lib/rate-limit'
 import { isRateLimitedGetPath } from './lib/rate-limit-paths'
 import { captureError } from './lib/sentry'
 import { redirectCandidate } from './server/campaign-redirect'
+import {
+  commercialDestination,
+  commercialEnabled,
+  commercialLink,
+  existingOrderDestination,
+} from './server/commercial'
 import { getDeps } from './server/deps'
+import { familySalesDestination } from './server/kids-sales'
 
 // NOTA: TODAS as páginas são SSR (full review 06/2026: quiz/políticas deixaram o
 // prerender) — a middleware cobre o site inteiro com os security headers. Se uma
@@ -117,6 +126,40 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     }
   }
 
+  if ((method === 'GET' || method === 'HEAD') && !ctx.isPrerendered) {
+    const commercial = commercialEnabled()
+    let destination = commercial
+      ? commercialDestination(ctx.url)
+      : familySalesDestination(ctx.url.pathname)
+    if (commercial && /^\/(checkout|obrigado)\/?$/.test(ctx.url.pathname)) {
+      const id = getLeadId(ctx.request)
+      if (id && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)) {
+        try {
+          destination = existingOrderDestination(await getDeps().repo.getLead(id))
+        } catch (err) {
+          captureError(err)
+        }
+      }
+    }
+    if (destination && getEnv().FAMILY_COMMERCE_ENABLED) {
+      const response = new Response(null, {
+        status: 302,
+        headers: {
+          location: commercial
+            ? commercialLink(destination, ctx.url)
+            : funnelLinkWithAttribution(destination, ctx.url),
+          'cache-control': 'no-store',
+        },
+      })
+      if (commercial) {
+        const cookie = originCookieFor(ctx.url, getEnv().NODE_ENV === 'production')
+        if (cookie) response.headers.append('set-cookie', cookie)
+      }
+      applySecurityHeaders(response.headers)
+      return response
+    }
+  }
+
   // Endereço antigo de campanha (25/11/2026): leva ao link da campanha até a data do Admin.
   // Só caminhos que podem ser endereço antigo chegam a montar as dependências; erro abre a página.
   if (method === 'GET' && !ctx.isPrerendered && redirectCandidate(ctx.url)) {
@@ -146,6 +189,23 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     throw err
   }
   applySecurityHeaders(res.headers)
+  // A confirmação faz um POST explícito para o Família. Restrito às duas páginas de acesso.
+  if (
+    !ctx.isPrerendered &&
+    (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+      process.env.RAILWAY_ENVIRONMENT_NAME === 'production') &&
+    /^\/kids\/(vilao-em-aliado|como-ajudar-seu-filho-autista-nas-frustracoes)\/obrigado\/?$/.test(
+      ctx.url.pathname,
+    ) &&
+    getEnv().FAMILY_COMMERCE_ENABLED
+  ) {
+    const familia = new URL(getEnv().COMMUNITY_URL).origin
+    res.headers.set(
+      'content-security-policy',
+      CSP.replace("form-action 'self'", "form-action 'self' " + familia),
+    )
+    res.headers.set('referrer-policy', 'strict-origin-when-cross-origin')
+  }
   // `?indicacao=` ou `?lugar=` na página: a origem da próxima compra. O `/i/` grava a dele (e
   // nada sobrescreve um cookie de origem que a própria resposta já grava).
   if (

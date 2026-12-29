@@ -1,0 +1,195 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-responsaveis",
+  "lessonSlug": "computacao-realizador-responsaveis-aula-12",
+  "title": "Dividir a criação",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "O André levava uma hora para passar a limpo, numa planilha, os gastos e as vendas do mês. Agora a planilha importa o extrato do banco e separa tudo por tipo em 5 minutos, mas classificou como venda o Pix da irmã dele, que pagava um empréstimo. Conferir os casos estranhos leva mais 15 minutos, e o fechamento passa a levar 20. A automação mudou o trabalho: tirou a parte repetitiva e deixou com a pessoa a decisão que pede conhecer o caso. A associação de moradores escreve a ata das reuniões num documento online, aberto para qualquer pessoa com o link editar, e um parágrafo sumiu. A Débora, da diretoria, trabalha à noite, não vai às reuniões e precisa revisar a ata. Colaborar num documento é combinar quem pode editar, como cada pessoa deixa a sua revisão, mesmo em outro horário, e como voltar a uma versão anterior. O documento também precisa funcionar para todo mundo, inclusive para quem não usa mouse."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A automação muda o trabalho: tira a parte repetitiva, e a conferência continua com quem conhece o caso. A planilha do André importava o extrato em 5 minutos, mas classificou o Pix da irmã como venda, e a conferência levava mais 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a rotina dos dez pedidos dentro do prazo e diga quanto tempo ela leva.",
+                "hints": [
+                  "Quanto tempo leva cada etapa da sua rotina? Some todas.",
+                  "Se o lote trouxer uma duplicação, quem percebe e corrige?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "turno",
+                  "historia": "Todo mês, o André passa a limpo, numa planilha, os gastos e as vendas das marmitas. Levava uma hora. Agora o banco exporta o extrato, e a planilha importa tudo e separa por tipo em 5 minutos. “A planilha classificou sozinha, pode mandar para o contador assim.” Só que ela classificou como venda o Pix da irmã dele, que pagou um empréstimo. Conferir os casos estranhos leva mais 15 minutos. Com 5 minutos de importação e 15 de conferência, quanto leva o fechamento agora? Diga o número. Vinte minutos. A automação mudou o trabalho do André: tirou a parte repetitiva e deixou com ele o que pede conhecer a própria vida. Em que tipo de lançamento você não deixaria a planilha decidir sozinha? Guarde essa ideia, porque daqui a pouco é você quem vai redesenhar o registro de pedidos da oficina.",
+                  "titulo": "O que a automação muda no trabalho",
+                  "quadro": "Registro manual • 40 min. Importação • 10 min. Revisão dos casos duvidosos • 12 min. O lote pode trazer duplicações. Prazo • 30 min.",
+                  "grupos": [
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["Manual", "Importação"]
+                    },
+                    {
+                      "nome": "Conferência",
+                      "opcoes": ["Com correção humana", "Pular revisão"]
+                    },
+                    {
+                      "nome": "Tempo total",
+                      "opcoes": ["10 min", "22 min", "52 min"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "turno",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Compare no painel o tempo do registro com o prazo de 30 minutos.",
+                  "tente": "O registro está certo. Alguém confere as duplicações? Some as etapas da rotina que você montou.",
+                  "explanation": "A nova rotina leva 22 minutos. A decisão sobre duplicações continua com a equipe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Colaborar num documento é combinar quem pode editar, como cada pessoa deixa a revisão, mesmo em outro horário, e como voltar a uma versão anterior. Na ata da associação, o link aberto para editar fez sumir um parágrafo, e a Débora, que trabalha à noite, precisava revisar sem ir à reunião.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Combine como a equipe revisa a agenda.",
+                "hints": [
+                  "Quem precisa de permissão para editar?",
+                  "Como alguém que não pôde ir à reunião vê o que mudou e deixa a sua opinião?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acesso",
+                  "historia": "A associação de moradores escreve a ata das reuniões num documento online. A Débora, da diretoria, trabalha no turno da noite e não vai às reuniões, mas precisa revisar a ata. O documento estava com a opção qualquer pessoa com o link pode editar, e um parágrafo sumiu. Com essa opção, quem consegue mudar a ata? Pense e responda. Qualquer pessoa com o link, até quem não é da diretoria. Colaborar num documento é combinar três coisas: quem pode editar, como cada um deixa a sua revisão, mesmo em outro horário, e como voltar a uma versão anterior. E precisa funcionar para todo mundo, inclusive para quem não usa mouse. Como a Débora revisa a ata no turno dela, sem que ninguém perca o que ela sugeriu? Agora é a sua vez: redesenhe o registro de pedidos e, depois, a revisão da agenda da oficina.",
+                  "titulo": "Revisar sem estar na reunião",
+                  "quadro": "A agenda é da equipe de quatro pessoas. A revisão precisa ficar registrada. Uma das pessoas navega por teclado.",
+                  "grupos": [
+                    {
+                      "nome": "Permissão",
+                      "opcoes": ["Equipe autorizada", "Qualquer visitante"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Somente ao vivo", "Comentários e versões"]
+                    },
+                    {
+                      "nome": "Controle",
+                      "opcoes": ["Só arrastar", "Botões e teclado"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acesso",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "Com essa permissão, quem mais consegue mudar a agenda?",
+                  "tente": "A permissão está certa. Quem não foi à reunião consegue revisar? E quem usa só o teclado?",
+                  "explanation": "A agenda pode ser revisada em outro horário, com acesso restrito e alternativa ao mouse."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com crianças de 5 a 10 anos, num trabalho em dupla, combine papéis que se alternam: quem propõe e quem confere. Peça que quem parar deixe uma marca de onde a história parou. Assim, os dois decidem alguma coisa, e não só quem é mais rápido.\n\nCom quem tem de 11 a 17 anos, quando uma ferramenta automática fizer parte do trabalho, pergunte o que ela não tem como saber e quanto tempo levaria conferir. A automação tira a parte repetitiva; a decisão sobre o caso continua com a pessoa."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Dividir a criação",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["O que a importação faz depressa e o que ela não tem como saber?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Duas irmãs, de nove e de doze anos, montam uma história no computador. Só a mais velha consegue arrastar os quadros; a mais nova se vira melhor com o teclado.\",\"scene\":\"\",\"items\":[[\"Pedir que a mais nova só assista dessa vez.\",\"Ela perde a chance de decidir a ordem da história.\",\"\"],[\"Procurar juntas um jeito de ordenar os quadros pelo teclado e alternar quem revisa.\",\"As duas conseguem mudar e conferir a ordem, cada uma do seu jeito.\",\"\"],[\"Fazer você a parte da mais nova.\",\"A história anda, mas a decisão passa a ser sua.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Uma importação automática inverteu duas cenas da história. Que etapa vale manter?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Publicar assim que a importação terminar."
+            },
+            {
+              "id": "b",
+              "label": "Apagar a versão usada como referência."
+            },
+            {
+              "id": "c",
+              "label": "Conferir a ordem e permitir a correção."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "A revisão encontra erros que a rapidez da importação não mostra."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nUsem cartões numerados para montar uma história: uma pessoa dita a ordem, outra organiza, e depois trocam. Com os maiores, escolham uma tarefa automática da casa, como uma lista ou uma legenda, e combinem quem confere e quando.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Organizar o trabalho em conjunto",
+      "objective": "Distribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Em família · Dividir a criação",
+      "objective": "Usem cartões numerados para montar uma história: uma pessoa dita a ordem, outra organiza, e depois trocam. Com os maiores, escolham uma tarefa automática da casa, como uma lista ou uma legenda, e combinem quem confere e quando.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

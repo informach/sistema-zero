@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useMoldaToolAccess } from '../../toolAccess'
 import { Check, Slice, Undo2 } from '../../ui/icons'
 import { SceneCutPrecision } from './SceneCutPrecision'
@@ -21,17 +22,15 @@ export function SceneSolidCutBar({ workshop }: { workshop: ReturnType<typeof use
                 : 'Clique nas bordas para marcar o corte')}
       </span>
       {!cut.owner?.numericPlane && (
-        <label title="Ligado, cada ponto fica exatamente no meio da aresta. Desligado, escolha qualquer posição nela.">
-          <input
-            type="checkbox"
-            name="cutMidpoint"
-            className="mld-cut-switch"
-            checked={cut.midpoint}
-            disabled={cut.busy}
-            onChange={(event) => cut.setMidpoint(event.target.checked)}
-          />
+        <Caixinha
+          title="Ligado, cada ponto fica exatamente no meio da aresta. Desligado, escolha qualquer posição nela."
+          name="cutMidpoint"
+          checked={cut.midpoint}
+          disabled={cut.busy}
+          onChange={(event) => cut.setMidpoint(event.target.checked)}
+        >
           Grudar no meio
-        </label>
+        </Caixinha>
       )}
       {can('model.precise') && <SceneCutPrecision cut={cut} />}
       <button

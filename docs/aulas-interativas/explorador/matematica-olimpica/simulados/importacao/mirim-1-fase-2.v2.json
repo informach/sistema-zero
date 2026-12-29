@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-mirim-1-fase-2",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-mirim-1-fase-2",
+    "title": "Avaliação reservada · Mirim 1 · 2ª fase",
+    "description": "Simulado autoral no formato da prova Mirim 1 · 2ª fase: 15 questões com figura, em 3 trechos com pausa, lidas pelo Zappy. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP Mirim 1 · 2ª fase",
+      "invitation": "15 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 2º e 3º anos"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.mirim-1-fase-2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · Mirim 1 · 2ª fase",
+        "description": "Simulado autoral no formato da prova Mirim 1 · 2ª fase: 15 questões com figura, em 3 trechos com pausa, lidas pelo Zappy. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Maior número com cartas e zero.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Posição longe num padrão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: As figuras de 4 lados.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Fila com duas pistas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Troco completando até a nota.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: A metade e a terça parte.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Um número por três pistas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Tabela de duas entradas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Balança com troca.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Cada um com cada um.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Dobrar e furar o papel.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Figura que cresce.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Litros e mililitros.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Código com pistas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: A hora em que começou.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 15 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 45 minutos, com as pausas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Mirim 1 · 2ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 45,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com as três cartas 4, 0 e 7, usando todas, qual é o maior número que dá para formar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "704"
+                        },
+                        {
+                          "id": "b",
+                          "label": "740"
+                        },
+                        {
+                          "id": "c",
+                          "label": "470"
+                        },
+                        {
+                          "id": "d",
+                          "label": "407"
+                        },
+                        {
+                          "id": "e",
+                          "label": "74"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Pôs o zero no meio. O 4 vale mais nas dezenas.",
+                        "c": "Começou pelo 4. A maior carta, o 7, vai na frente.",
+                        "d": "Leu as cartas na ordem em que estão.",
+                        "e": "Deixou o zero de fora. São as três cartas."
+                      },
+                      "explanation": "A maior carta vai na frente: 7 centenas. Depois vem o 4 e, por último, o zero: 740."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As três cartas",
+                      "description": "Três cartas com os números 4, 0 e 7. Embaixo, três casas vazias com ponto de interrogação para o maior número.",
+                      "desenho": "cartas-numero",
+                      "valores": {
+                        "cartas": [4, 0, 7],
+                        "casas": 3
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-18",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-01",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As contas se repetem: estrela, lua, sol, coração. Qual é a conta número 18?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "estrela",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "estrela"
+                          }
+                        },
+                        {
+                          "id": "b",
+                          "label": "sol",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "sol"
+                          }
+                        },
+                        {
+                          "id": "c",
+                          "label": "coração",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "coracao"
+                          }
+                        },
+                        {
+                          "id": "d",
+                          "label": "lua",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "lua"
+                          }
+                        },
+                        {
+                          "id": "e",
+                          "label": "nuvem",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "nuvem"
+                          }
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "A 17ª é estrela. A 18ª vem logo depois.",
+                        "b": "O sol é a 19ª: passou uma.",
+                        "c": "O coração fecha o bloco: 4, 8, 12, 16, 20.",
+                        "e": "Nuvem não está no colar."
+                      },
+                      "explanation": "De 4 em 4: as contas 4, 8, 12 e 16 são corações. A 17ª é estrela e a 18ª é lua."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O colar",
+                      "description": "Seis contas numeradas de 1 a 6: estrela, lua, sol, coração, estrela, lua. Depois, reticências e a pergunta: conta número 18.",
+                      "desenho": "colar",
+                      "valores": {
+                        "ordem": ["estrela", "lua", "sol", "coracao"],
+                        "mostra": 6,
+                        "pergunta": 18
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-02",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-basico-02",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantas destas figuras têm 4 lados?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Contou só o quadrado e o retângulo. Figura inclinada também pode ter 4 lados.",
+                        "c": "Faltou uma. Passe o dedo em cada lado e conte.",
+                        "d": "Uma delas tem 5 lados: é o pentágono.",
+                        "e": "7 são todas as figuras. O círculo nem tem lado reto."
+                      },
+                      "explanation": "Têm 4 lados o retângulo, o trapézio, o paralelogramo e o quadrado. São 4 figuras."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As figuras do mural",
+                      "description": "Sete figuras: retângulo, triângulo, trapézio, círculo, paralelogramo, quadrado e pentágono.",
+                      "desenho": "ano-figuras-planas",
+                      "valores": {
+                        "figuras": [
+                          "retangulo",
+                          "triangulo",
+                          "trapezio",
+                          "circulo",
+                          "paralelogramo",
+                          "quadrado",
+                          "pentagono"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-26",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-basico-26",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na fila, Debinha é a 3ª da frente e Dedé é o 4º de trás. Entre os dois há 2 crianças. Quantas crianças há na fila?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 3 e 4 e esqueceu as 2 crianças do meio.",
+                        "b": "Faltou uma. Conte: 2, Debinha, 2, Dedé e mais 3.",
+                        "c": "Contou um dos dois duas vezes.",
+                        "d": "Contou Debinha e Dedé duas vezes."
+                      },
+                      "explanation": "Antes de Debinha há 2 crianças. Depois vêm Debinha, 2 crianças, Dedé e mais 3 atrás dele: 2 + 1 + 2 + 1 + 3 = 9."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A fila",
+                      "description": "Uma fila com a primeira criança, reticências, Debinha, duas crianças, Dedé, reticências e a última criança. Debinha é a 3ª da frente e Dedé é o 4º de trás.",
+                      "desenho": "fila-duas-pistas",
+                      "valores": {
+                        "nomeA": "Debinha",
+                        "nomeB": "Dedé",
+                        "frente": 3,
+                        "entre": 2,
+                        "tras": 4
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-04",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-04",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Debinha comprou um lanche de 28 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "20"
+                        },
+                        {
+                          "id": "c",
+                          "label": "22"
+                        },
+                        {
+                          "id": "d",
+                          "label": "32"
+                        },
+                        {
+                          "id": "e",
+                          "label": "78"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Só completou até 30. Ainda faltam 20 até 50.",
+                        "b": "Só contou do 30 ao 50. Faltou do 28 ao 30.",
+                        "d": "Contou uma dezena a mais. Do 30 ao 50 são só 20.",
+                        "e": "Somou o preço e a nota. Troco é o que falta do 28 até o 50."
+                      },
+                      "explanation": "Complete até a nota: do 28 ao 30 são 2, do 30 ao 50 são 20. O troco é 2 + 20 = 22 reais."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O preço e a nota",
+                      "description": "Uma etiqueta de preço com 28 reais e uma nota de 50 reais. Embaixo, a pergunta: troco.",
+                      "desenho": "troco-nota",
+                      "valores": {
+                        "preco": 28,
+                        "nota": 50
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-05",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-05",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Havia 18 uvas. Dedé comeu a metade. Depois, Debinha comeu a terça parte das que sobraram. Quantas uvas ficaram?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "15"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "3 é o que Debinha comeu.",
+                        "c": "9 é o que sobrou depois de Dedé. Falta tirar as de Debinha.",
+                        "d": "Tirou só as 3 de Debinha. Dedé também comeu.",
+                        "e": "Tirou a terça parte das 18 e esqueceu a metade de Dedé."
+                      },
+                      "explanation": "A metade de 18 é 9: sobraram 9. A terça parte de 9 é 3: 9 menos 3 são 6."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As uvas do começo",
+                      "description": "Dezoito uvas em três fileiras de seis.",
+                      "desenho": "ano-uvas",
+                      "valores": {
+                        "total": 18,
+                        "porFileira": 6
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-24",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-avancado-24",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O número é ímpar. Ele fica entre 20 e 30. A soma dos algarismos dele é 9. Que número é esse?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "18"
+                        },
+                        {
+                          "id": "b",
+                          "label": "29"
+                        },
+                        {
+                          "id": "c",
+                          "label": "36"
+                        },
+                        {
+                          "id": "d",
+                          "label": "27"
+                        },
+                        {
+                          "id": "e",
+                          "label": "25"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "1 + 8 = 9, mas 18 é par e fica antes do 20.",
+                        "b": "29 é ímpar, mas 2 + 9 = 11.",
+                        "c": "3 + 6 = 9, mas 36 é par e passa do 30.",
+                        "e": "25 é ímpar, mas 2 + 5 = 7."
+                      },
+                      "explanation": "Os ímpares entre 20 e 30 são 21, 23, 25, 27 e 29. Só o 27 tem soma 9: 2 + 7 = 9."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As três pistas",
+                      "description": "Três cartões de pista. 1: é ímpar. 2: fica entre 20 e 30. 3: a soma dos algarismos é 9.",
+                      "desenho": "ano-pistas",
+                      "valores": {
+                        "pistas": ["é ímpar", "fica entre 20 e 30", "a soma dos algarismos é 9"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-32",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-avancado-19",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A tabela mostra os votos da turma. Quantas crianças a mais escolheram cachorro do que gato?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "13"
+                        },
+                        {
+                          "id": "e",
+                          "label": "22"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Olhou só uma linha da tabela. Some meninos e meninas.",
+                        "c": "9 são os votos do gato.",
+                        "d": "13 são os votos do cachorro.",
+                        "e": "Somou gato e cachorro. A pergunta é quantos a mais."
+                      },
+                      "explanation": "Cachorro: 6 + 7 = 13. Gato: 4 + 5 = 9. Do 9 até o 13 são 4 a mais."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A tabela dos votos",
+                      "description": "Uma tabela com os votos da turma. Meninos: gato 4, cachorro 6, peixe 2. Meninas: gato 5, cachorro 7, peixe 3.",
+                      "desenho": "tabela-dupla",
+                      "valores": {
+                        "colunas": ["gato", "cachorro", "peixe"],
+                        "linhas": ["meninos", "meninas"],
+                        "numeros": [[4, 6, 2], [5, 7, 3]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-08",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-31",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma estrela pesa o mesmo que 3 bolas. Uma bola pesa o mesmo que 2 corações. Quantos corações pesam o mesmo que uma estrela?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "3 bolas pesam uma estrela. A pergunta é em corações.",
+                        "b": "Somou 3 e 2. Cada bola vale 2 corações.",
+                        "c": "2 corações pesam uma bola, não a estrela.",
+                        "d": "Trocou só duas bolas. São 3."
+                      },
+                      "explanation": "Troque cada bola por 2 corações: as 3 bolas viram 2 + 2 + 2 = 6 corações."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As duas balanças",
+                      "description": "Duas balanças em equilíbrio. Na primeira, uma estrela de um lado e 3 bolas do outro. Na segunda, uma bola de um lado e 2 corações do outro.",
+                      "desenho": "balancas-troca",
+                      "valores": {
+                        "esquerda": ["estrela", "bola"],
+                        "direita": ["bola", "coracao"],
+                        "quantos": [[1, 3], [1, 2]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-09",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-09",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cinco amigos se encontraram. Cada um deu um aperto de mão em cada um dos outros, uma vez só. Quantos apertos de mão foram?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "20"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Cinco são os amigos. Conte os pares que se cumprimentam.",
+                        "b": "Contou cada aperto duas vezes: Debinha com Dedé é o mesmo que Dedé com Debinha.",
+                        "d": "Faltaram pares. Conte um amigo de cada vez.",
+                        "e": "4 são só os apertos de Debinha."
+                      },
+                      "explanation": "Debinha aperta 4 mãos. Dedé ainda aperta 3, Zappy 2 e Helena 1. São 4 + 3 + 2 + 1 = 10."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os cinco amigos",
+                      "description": "Cinco amigos em fila: Debinha, Dedé, Zappy, Helena e Júlio.",
+                      "desenho": "ano-baloes",
+                      "valores": {
+                        "nomes": [],
+                        "falas": [],
+                        "calados": ["Debinha", "Dedé", "Zappy", "Helena", "Júlio"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-07",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-avancado-32",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 2 furos. Quantos furos aparecem quando abrimos a folha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Desfez uma dobra só. A folha tem 2 dobras.",
+                        "c": "2 são os furos na folha dobrada. Abra as dobras.",
+                        "d": "Dobrou uma vez a mais: 2 dobras fazem 4 camadas.",
+                        "e": "Somou 4 camadas e 2 furos. Cada furo atravessa as 4 camadas."
+                      },
+                      "explanation": "Duas dobras deixam 4 camadas de papel. Cada furo atravessa as 4. São 2 furos: 4 + 4 = 8."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dobrar e furar",
+                      "description": "Uma folha quadrada, dobrada ao meio e depois ao meio de novo. Na folha dobrada, 2 furos. Depois, a seta de abrir e um ponto de interrogação.",
+                      "desenho": "papel-dobrado",
+                      "valores": {
+                        "dobras": 2,
+                        "furos": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-27",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-27",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com palitos, a figura cresce assim: 1 triângulo, depois 2, depois 3, sempre lado a lado. Quantos palitos tem a figura com 6 triângulos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "18"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "11"
+                        },
+                        {
+                          "id": "d",
+                          "label": "15"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou 3 palitos por triângulo. Os vizinhos dividem um palito.",
+                        "b": "Faltou o primeiro palito: são 2 por triângulo e mais 1.",
+                        "c": "11 é a figura com 5 triângulos.",
+                        "d": "15 é a figura com 7 triângulos."
+                      },
+                      "explanation": "3, 5, 7: cada triângulo novo pede só 2 palitos. Continue: 9, 11, 13. Com 6 triângulos, 13 palitos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Triângulos de palito",
+                      "description": "Três figuras de palitos: 1 triângulo, 2 triângulos lado a lado e 3 triângulos lado a lado. Depois, reticências e a pergunta: 6 triângulos, quantos palitos?",
+                      "desenho": "palitos-triangulos",
+                      "valores": {
+                        "mostra": 3,
+                        "pergunta": 6
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-12",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-12",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A jarra tem 3 litros de suco. Cada copo leva 500 mililitros. Quantos copos cheios dá para servir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "3 são os litros, não os copos.",
+                        "b": "2 copos gastam só 1 litro. São 3 litros.",
+                        "c": "5 copos gastam 2 litros e meio. Ainda sobra suco.",
+                        "e": "12 copos pedem 6 litros."
+                      },
+                      "explanation": "1 litro são 1000 mililitros. Dá para 2 copos: 500 + 500 = 1000. Com 3 litros são 2 + 2 + 2 = 6 copos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A jarra e o copo",
+                      "description": "Uma jarra com a etiqueta 3 L e um copo com a etiqueta 500 mL.",
+                      "desenho": "ano-jarra",
+                      "valores": {
+                        "litros": 3,
+                        "copo": 500
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-29",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-29",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada figura vale um número. Estrela mais estrela dá 12. Estrela mais lua dá 11. Lua mais sol dá 9. Quanto vale o sol?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "5 é a lua.",
+                        "c": "6 é a estrela.",
+                        "d": "Usou a estrela no lugar da lua: 6 + 3 = 9.",
+                        "e": "9 é o total da última pista."
+                      },
+                      "explanation": "Estrela mais estrela dá 12: a estrela vale 6. A lua vale 5, porque 6 + 5 = 11. E o sol vale 4, porque 5 + 4 = 9."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As pistas do código",
+                      "description": "Três pistas: estrela mais estrela é igual a 12; estrela mais lua é igual a 11; lua mais sol é igual a 9. Ao lado, a pergunta: sol é igual a quanto?",
+                      "desenho": "codigo-pistas",
+                      "valores": {
+                        "pistas": ["estrela", "estrela", "estrela", "lua", "lua", "sol"],
+                        "totais": [12, 11, 9],
+                        "pergunta": "sol"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-14",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-basico-14",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O filme durou 50 minutos e acabou na hora do relógio, de tarde. A que horas ele começou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5:00"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3:50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3:20"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3:10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3:40"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Andou 50 minutos para a frente. O começo vem antes.",
+                        "b": "De 3:50 até 4:10 são só 20 minutos.",
+                        "d": "De 3:10 até 4:10 é uma hora inteira.",
+                        "e": "De 3:40 até 4:10 são só 30 minutos."
+                      },
+                      "explanation": "O relógio marca 4:10. Volte 10 minutos: 4:00. Faltam voltar 40: 3:20."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A hora em que o filme acabou",
+                      "description": "Um relógio de ponteiros. O ponteiro pequeno passou um pouco do 4. O ponteiro grande está no 2.",
+                      "desenho": "ano-relogio",
+                      "valores": {
+                        "h": 4,
+                        "m": 10
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-28",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-avancado-28",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-2.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.mirim-1-fase-2",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "explorador-aula-02",
+            "explorador-aula-04",
+            "explorador-aula-05",
+            "explorador-aula-07",
+            "explorador-aula-08",
+            "explorador-aula-09",
+            "explorador-aula-12",
+            "explorador-aula-14",
+            "explorador-aula-18",
+            "explorador-aula-24",
+            "explorador-aula-26",
+            "explorador-aula-27",
+            "explorador-aula-28",
+            "explorador-aula-29",
+            "explorador-aula-32"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

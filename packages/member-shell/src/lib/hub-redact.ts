@@ -1,8 +1,6 @@
 // Helper PURO (sem `server-only`) — privacidade do aluno na comunidade. Vive em
 // `lib/` p/ ser testável (o `routes/hub.ts` é `server-only` e não importa em teste).
 
-import type { AdultJourneyBadgeView } from './types'
-
 /**
  * Esconde o `authorId` CRU de TERCEIROS antes de a thread/comentário chegar ao browser
  * (o UUID opaco nunca sai do servidor para outras pessoas). O id do PRÓPRIO viewer é
@@ -24,7 +22,28 @@ import type { AdultJourneyBadgeView } from './types'
  * Estrutural e tolerante: trata página (`{ items: [...] }`), item único (com
  * `authorId`) e deixa intacto qualquer outra coisa (envelopes de erro, `null` etc.).
  */
-export function redactAuthors<T>(body: T, viewerId: string | null, revealNames = false): T {
+const COMENTARIO_DENTRO = 'primeiroComentario'
+
+/**
+ * O comentário que vem DENTRO do post (o primeiro comentário do cartão do Mural do Construtor,
+ * 11/12/2026) passa pela mesma régua de qualquer comentário: nome, link e foto do autor dele.
+ */
+function comComentarioDentro<T extends object>(
+  item: T,
+  aplicar: (comentario: unknown) => unknown,
+): T {
+  if (!(COMENTARIO_DENTRO in item)) return item
+  const comentario = item[COMENTARIO_DENTRO]
+  if (!comentario || typeof comentario !== 'object') return item
+  return { ...item, [COMENTARIO_DENTRO]: aplicar(comentario) }
+}
+
+export function redactAuthors<T>(
+  body: T,
+  viewerId: string | null,
+  revealNames = false,
+  publicLinkKind: 'adult_account' | 'learner_profile' = 'learner_profile',
+): T {
   if (!body || typeof body !== 'object') return body
 
   // Página por cursor: redige cada item.
@@ -32,21 +51,28 @@ export function redactAuthors<T>(body: T, viewerId: string | null, revealNames =
     const page = body as unknown as { items: unknown[] }
     return {
       ...page,
-      items: page.items.map((i) => redactAuthors(i, viewerId, revealNames)),
+      items: page.items.map((i) => redactAuthors(i, viewerId, revealNames, publicLinkKind)),
     } as unknown as T
   }
 
   // Thread/comentário: mantém só se for do próprio viewer.
   if ('authorId' in body) {
+    // O comentário de dentro é redigido ANTES de o post do próprio viewer voltar inteiro.
+    body = comComentarioDentro(body, (comentario) =>
+      redactAuthors(comentario, viewerId, revealNames, publicLinkKind),
+    )
     const item = body as unknown as {
       authorId: string | null
+      authorKind?: 'adult_account' | 'learner_profile' | 'unknown'
+      isOwn?: boolean
       authorPublic?: boolean
       authorDisplayName?: string | null
     }
-    if (viewerId !== null && item.authorId === viewerId) return body
+    if (item.isOwn === true && viewerId !== null && item.authorId === viewerId) return body
     // Terceiro: zera o id cru; expõe o alvo do link SÓ quando o perfil é público.
     const isPublic = item.authorPublic === true
-    const authorProfileId = isPublic && item.authorId ? item.authorId : null
+    const authorProfileId =
+      isPublic && item.authorKind === publicLinkKind && item.authorId ? item.authorId : null
     return {
       ...item,
       authorId: null,
@@ -60,19 +86,18 @@ export function redactAuthors<T>(body: T, viewerId: string | null, revealNames =
 }
 
 export interface AdultPublicIdentity {
-  displayName: string
+  /** Apelido qualificado pelo Auth, ausente/nulo com fonte antiga ou indisponível. */
+  nickname?: string | null
   /** A foto do avatar 3D (ausente sem foto). */
   photoUrl?: string
-  /** A etapa da jornada adulta, para o anel da cor (ausente sem jornada). */
-  journey?: AdultJourneyBadgeView
 }
 
 /**
  * Adult opt-in is live: a historical Hub snapshot cannot re-enable a private profile.
  *
- * Nome, foto e etapa de quem mostra o perfil (19/10/2026: o anel da cor da etapa no Mural e no
- * Clube). Quem NÃO mostra fica sem nada disso, inclusive uma foto que um registro antigo do Hub
- * trouxesse: a escolha da pessoa é lida agora, nunca do retrato.
+ * Nome e foto de quem mostra o perfil. Quem NÃO mostra fica sem nada disso, inclusive uma foto que
+ * um registro antigo do Hub trouxesse: a escolha da pessoa é lida agora, nunca do retrato. O adulto
+ * não tem mais etapa (lote FA, 07/12/2026).
  */
 export function attachAdultPublicIdentities(
   body: unknown,
@@ -85,45 +110,69 @@ export function attachAdultPublicIdentities(
       items: body.items.map((item) => attachAdultPublicIdentities(item, identities)),
     }
   if ('authorId' in body && typeof body.authorId === 'string') {
-    const identity = identities.get(body.authorId)
+    const item = comComentarioDentro(body, (comentario) =>
+      attachAdultPublicIdentities(comentario, identities),
+    )
+    if ('authorKind' in item && item.authorKind === 'learner_profile') return item
+    const identity =
+      'authorKind' in item &&
+      item.authorKind === 'adult_account' &&
+      typeof item.authorId === 'string'
+        ? identities.get(item.authorId)
+        : undefined
     if (!identity)
-      return { ...body, authorPublic: false, authorAvatarUrl: null, authorJourney: null }
+      return {
+        ...item,
+        authorPublic: false,
+        authorDisplayName: null,
+        authorAvatarUrl: null,
+      }
     return {
-      ...body,
+      ...item,
       authorPublic: true,
-      authorDisplayName: identity.displayName,
+      authorDisplayName: identity.nickname?.trim() || 'Criador(a)',
       authorAvatarUrl: identity.photoUrl ?? null,
-      authorJourney: identity.journey ?? null,
     }
   }
   return body
 }
 
-/** Avatar+nível de um autor (do members em lote) para o `attachAuthorAvatars`. */
+/** O avatar de um autor (do members em lote) para o `attachAuthorAvatars`. */
 export interface AuthorAvatarInfo {
   photoUrl: string | null
-  level: string | null
 }
 
 /**
  * Coleta os `authorId` CRUS (ANTES da redação, que os zera) de uma página/item — o BFF
  * usa a lista p/ buscar avatar+nível em LOTE no members. Tolerante (página/item/outro).
  */
-export function collectAuthorIds(body: unknown, into: Set<string> = new Set()): Set<string> {
+export function collectAuthorIds(
+  body: unknown,
+  into: Set<string> = new Set(),
+  kind?: 'adult_account' | 'learner_profile',
+): Set<string> {
   if (!body || typeof body !== 'object') return into
   if ('items' in body && Array.isArray((body as { items: unknown[] }).items)) {
-    for (const i of (body as { items: unknown[] }).items) collectAuthorIds(i, into)
+    for (const i of (body as { items: unknown[] }).items) collectAuthorIds(i, into, kind)
     return into
   }
   if ('authorId' in body) {
+    const comentario = (body as Record<string, unknown>)[COMENTARIO_DENTRO]
+    if (comentario && typeof comentario === 'object') collectAuthorIds(comentario, into, kind)
     const id = (body as { authorId: unknown }).authorId
-    if (typeof id === 'string' && id) into.add(id)
+    if (
+      typeof id === 'string' &&
+      id &&
+      (!kind || ('authorKind' in body && body.authorKind === kind))
+    )
+      into.add(id)
   }
   return into
 }
 
 /**
- * Anexa `authorAvatarUrl`/`authorLevel` a cada tópico/comentário pelo `authorId` CRU.
+ * Anexa `authorAvatarUrl` a cada tópico/comentário pelo `authorId` CRU (o posto da Jornada saiu no
+ * lote FK).
  * Roda ANTES do `redactAuthors` (que zera o id). Estrutural → os campos sobrevivem à
  * redação (que faz `...item`). Autor sem avatar no mapa → item intacto (boneco padrão).
  */
@@ -137,10 +186,12 @@ export function attachAuthorAvatars<T>(body: T, avatars: Record<string, AuthorAv
     } as unknown as T
   }
   if ('authorId' in body) {
-    const item = body as unknown as { authorId: string | null }
-    const info = item.authorId ? avatars[item.authorId] : undefined
-    if (!info) return body
-    return { ...item, authorAvatarUrl: info.photoUrl, authorLevel: info.level } as unknown as T
+    const item = comComentarioDentro(body, (comentario) => attachAuthorAvatars(comentario, avatars))
+    const id = typeof item.authorId === 'string' ? item.authorId : null
+    const info =
+      'authorKind' in item && item.authorKind === 'learner_profile' && id ? avatars[id] : undefined
+    if (!info) return item
+    return { ...item, authorAvatarUrl: info.photoUrl }
   }
   return body
 }

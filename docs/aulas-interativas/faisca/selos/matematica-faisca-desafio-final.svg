@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Feira das brincadeiras</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#eedbff"/>
+      <stop offset="1" stop-color="#b194ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(23 69)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g transform="translate(126 113)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g id="arte">
+    <g transform="translate(80 80) scale(0.96)">
+      <g transform="translate(-80 -80)">
+        <circle cx="80" cy="73" r="45" fill="#fff5d9" stroke="#20234e" stroke-width="6"/>
+        <g transform="translate(80 73)">
+          <path d="M0 -44V44" fill="none" stroke="#20234e" stroke-width="4"/>
+        </g>
+        <g transform="translate(80 73) rotate(60)">
+          <path d="M0 -44V44" fill="none" stroke="#20234e" stroke-width="4"/>
+        </g>
+        <g transform="translate(80 73) rotate(120)">
+          <path d="M0 -44V44" fill="none" stroke="#20234e" stroke-width="4"/>
+        </g>
+        <path d="M55 137L80 73L105 137" fill="none" stroke="#20234e" stroke-width="13"/>
+        <path d="M55 137L80 73L105 137" fill="none" stroke="#ff5565" stroke-width="5"/>
+        <g transform="translate(80 73)">
+          <g transform="translate(0 -45)">
+            <rect x="-13" y="-10" width="26" height="21" rx="8" fill="#ff5565" stroke="#20234e" stroke-width="4"/>
+            <path d="M-6 -3H5" fill="none" stroke="#fff" stroke-width="3.5"/>
+          </g>
+        </g>
+        <g transform="translate(80 73) rotate(60)">
+          <g transform="translate(0 -45) rotate(-60)">
+            <rect x="-13" y="-10" width="26" height="21" rx="8" fill="#ffce36" stroke="#20234e" stroke-width="4"/>
+            <path d="M-6 -3H5" fill="none" stroke="#fff" stroke-width="3.5"/>
+          </g>
+        </g>
+        <g transform="translate(80 73) rotate(120)">
+          <g transform="translate(0 -45) rotate(-120)">
+            <rect x="-13" y="-10" width="26" height="21" rx="8" fill="#18ceb1" stroke="#20234e" stroke-width="4"/>
+            <path d="M-6 -3H5" fill="none" stroke="#fff" stroke-width="3.5"/>
+          </g>
+        </g>
+        <g transform="translate(80 73) rotate(180)">
+          <g transform="translate(0 -45) rotate(-180)">
+            <rect x="-13" y="-10" width="26" height="21" rx="8" fill="#8764fa" stroke="#20234e" stroke-width="4"/>
+            <path d="M-6 -3H5" fill="none" stroke="#fff" stroke-width="3.5"/>
+          </g>
+        </g>
+        <g transform="translate(80 73) rotate(240)">
+          <g transform="translate(0 -45) rotate(-240)">
+            <rect x="-13" y="-10" width="26" height="21" rx="8" fill="#ff913c" stroke="#20234e" stroke-width="4"/>
+            <path d="M-6 -3H5" fill="none" stroke="#fff" stroke-width="3.5"/>
+          </g>
+        </g>
+        <g transform="translate(80 73) rotate(300)">
+          <g transform="translate(0 -45) rotate(-300)">
+            <rect x="-13" y="-10" width="26" height="21" rx="8" fill="#30b2ff" stroke="#20234e" stroke-width="4"/>
+            <path d="M-6 -3H5" fill="none" stroke="#fff" stroke-width="3.5"/>
+          </g>
+        </g>
+        <circle cx="80" cy="73" r="15" fill="#ffce36" stroke="#20234e" stroke-width="4.5"/>
+        <g transform="translate(80 72) scale(0.64)">
+          <ellipse cx="-9" cy="0" rx="4.1" ry="5.7" fill="#20234e"/>
+          <circle cx="-10" cy="-2" r="1.55" fill="#fff"/>
+          <ellipse cx="9" cy="0" rx="4.1" ry="5.7" fill="#20234e"/>
+          <circle cx="8" cy="-2" r="1.55" fill="#fff"/>
+        </g>
+        <g transform="translate(80 78) scale(0.57)">
+          <path d="M-6 0Q0 7 6 0" fill="none" stroke="#20234e" stroke-width="3.5"/>
+        </g>
+        <rect x="39" y="133" width="82" height="10" rx="4" fill="#ff5565" stroke="#20234e" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+</svg>

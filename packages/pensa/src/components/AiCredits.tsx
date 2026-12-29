@@ -8,10 +8,12 @@ export function usePensaCredits(
   operationStatus?: string,
   revisionId?: string,
   audience: 'kids' | 'adult' = 'kids',
+  enabled = true,
 ) {
   const [credits, setCredits] = useState<AiCreditsView | null>(null)
   // biome-ignore lint/correctness/useExhaustiveDependencies: Finished operations and accepted revisions invalidate the credit balance.
   useEffect(() => {
+    if (!enabled) return
     let active = true
     const read = () => {
       void transport
@@ -32,7 +34,10 @@ export function usePensaCredits(
       active = false
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [transport, operationStatus, revisionId])
+  }, [transport, operationStatus, revisionId, enabled])
   // O medidor entra no contexto do planner: um objeto novo a cada render desfaria o memo.
-  return useMemo(() => resolveAiCredits(credits, { audience }), [credits, audience])
+  return useMemo(
+    () => resolveAiCredits(enabled ? credits : null, { audience }),
+    [credits, audience, enabled],
+  )
 }

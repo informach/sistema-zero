@@ -18,6 +18,7 @@ function fixture() {
       if (spaces.has(definition.slug)) return false
       spaces.set(definition.slug, {
         ...structuredClone(definition),
+        institution: null,
         sortOrder:
           definition.sortOrder ??
           Math.max(
@@ -40,6 +41,7 @@ function fixture() {
       if (channels.has(key)) return 'exists'
       channels.set(key, {
         ...structuredClone(definition),
+        segment: null,
         sortOrder:
           definition.sortOrder ??
           Math.max(
@@ -80,7 +82,7 @@ test('Hub creates the exact approved structure once and repeats without mutation
   const f = fixture()
   const first = await runCommunitySeed('apply', f.ports)
   expect(first.outcome).toBe('defined-scope-complete')
-  expect(first.created).toHaveLength(10)
+  expect(first.created).toHaveLength(12)
   const adultClub = f.spaces.get('clube-dos-criadores-adulto')!
   expect(adultClub).toMatchObject({
     name: 'Clube dos Criadores',
@@ -89,7 +91,9 @@ test('Hub creates the exact approved structure once and repeats without mutation
     accessConfig: { visibility: 'community_gated', communities: ['adult-clube-dos-criadores'] },
   })
   expect(adultClub.id).not.toBe(f.spaces.get('clube-dos-criadores')!.id)
-  expect(f.channels.get(`${adultClub.id}/geral`)).toMatchObject({ postingPolicy: 'members' })
+  expect(f.channels.get(`${adultClub.id}/geral`)).toBeUndefined()
+  for (const slug of ['dia-a-dia-em-casa', 'telas-e-aparelhos', 'criando-jogos'])
+    expect(f.channels.get(`${adultClub.id}/${slug}`)).toMatchObject({ postingPolicy: 'members' })
   expect(f.channels.get(`${adultClub.id}/recados-da-equipe`)).toMatchObject({
     postingPolicy: 'staff_only',
   })
@@ -106,6 +110,15 @@ test('Hub creates the exact approved structure once and repeats without mutation
     accessConfig: { visibility: 'community_gated', communities: ['adult-mural-dos-criadores'] },
   })
   expect(JSON.stringify([...f.spaces.values()])).not.toContain('visitante')
+  // Lote 17: o seed grava a marca do mural nos dois Murais dos Criadores (e só neles).
+  expect(
+    Object.fromEntries([...f.spaces.values()].map((space) => [space.slug, space.wallKind])),
+  ).toEqual({
+    'clube-dos-criadores': null,
+    'mural-dos-criadores': 'criadores',
+    'mural-dos-criadores-adulto': 'criadores',
+    'clube-dos-criadores-adulto': null,
+  })
   expect(
     [...f.channels.values()].every(
       (channel) => channel.accessConfig === null && channel.requiresApproval === null,

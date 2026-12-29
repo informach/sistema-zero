@@ -1,0 +1,369 @@
+[engaging, energetic, conversational voice] Banco Central. Supervisiona seu campo financeiro; o Copom, no Banco Central, decide a meta da Selic.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CVM. Acompanha o mercado de valores mobiliários.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Susep. Atua com seguros e previdência complementar aberta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Previc. Atua com previdência complementar fechada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Selic. Referência de juros. Sua meta é decidida pelo Copom.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CDI. Referência ligada aos juros de operações entre instituições financeiras.
+
+[long pause]
+
+[engaging, energetic, conversational voice] IPCA. Índice de inflação: acompanha preços por uma metodologia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] IGP-M. Outro índice de inflação, com metodologia diferente da do IPCA.
+
+[long pause]
+
+[engaging, energetic, conversational voice] TR. Significa Taxa Referencial; aparece em regras como a da poupança.
+
+[long pause]
+
+[engaging, energetic, conversational voice] PIB. Produção final de bens e serviços em um território e período.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CDB. Dívida de um banco: conhecer emissor, regra, prazo e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDB. Recibo de Depósito Bancário. Não é a mesma sigla que RDC.
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDC. Recibo de Depósito Cooperativo, ligado à cooperativa de crédito.
+
+[long pause]
+
+[engaging, energetic, conversational voice] LCI. Letra de crédito ligada ao setor imobiliário; não é a propriedade de uma casa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] LCA. Letra de crédito ligada ao agronegócio; não é participação direta numa fazenda.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Debênture. Dívida da empresa emissora. O comprador é credor, não vira sócio por esse título.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Selic. Título público com referência ligada à Selic.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Prefixado. Título público com taxa definida na contratação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro IPCA+. Combina inflação e taxa real, conforme as regras do título.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Educa+. Organiza pagamentos mensais por cinco anos, a partir de uma data. Não garante matrícula.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro RendA+. Organiza pagamentos mensais por vinte anos, a partir de uma data. Não é renda eterna.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Reserva. Tem condições próprias de remuneração e acesso; não confundir com todos os demais títulos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Poupança. Produto com regra de remuneração e data de crédito de rendimento; diferente do hábito de poupar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FGC. Protege créditos e produtos elegíveis, dentro das condições e dos limites. Não cobre todo investimento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FGCoop. Mecanismo de proteção das cooperativas, com regras próprias. Não trocar pelo nome FGC.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ação. Participação numa empresa. Pode variar de preço e não promete ganho fixo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Dividendos. Distribuições de resultados quando realizadas; não são juro fixo mensal garantido.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FII. Fundo ligado a ativos imobiliários. Conhecer carteira, riscos e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Fiagro. Fundo ligado às cadeias do agronegócio. Conhecer carteira, riscos e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] ETF. Fundo que busca acompanhar um índice; há índices de ações e de renda fixa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] BDR. Certificado negociado no Brasil que representa ativo do exterior. Ler o que ele representa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] B3. Instituição que organiza ambientes de negociação. Não é o mesmo que o Ibovespa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ibovespa. Índice de uma carteira definida por metodologia; não é a própria bolsa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O adulto leu a pergunta, e a criança apontou a resposta. O apoio invalida a decisão?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. Registre leitura apoiada e decisão da criança; confira a compreensão em outra situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma idade maior permite retirar automaticamente os apoios visuais?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. A retirada depende de compreensão observada em outra situação, não só da idade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] É preciso estabelecer mesada para a criança aprender o curso?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. Valores e objetos fictícios ensinam as relações sem exigir uma prática financeira familiar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual dado precisa ficar visível em toda porcentagem?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: O todo usado como base; também é preciso dizer se o resultado é desconto, preço final ou outra grandeza.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comprar um investimento num aplicativo de banco garante cobertura do FGC?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. A cobertura depende do produto, da instituição e das condições, e não do aplicativo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um preço atraente dispensa conferir entrega e condições?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. Preço, custo completo, finalidade e condições precisam ser analisados juntos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Acertar uma afirmação no básico demonstra domínio de todo o tópico?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. É preciso observar aplicação e transferência em outra situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O que registrar além de certo ou errado?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A relação que faltou, o apoio usado e a compreensão numa nova tentativa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] É obrigatório usar uma duração fixa de estudo para toda criança da faixa?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. Combine condições e observe compreensão, acesso e necessidade de pausa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O familiar pode interpretar uma alternativa durante um simulado reservado?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Isso altera a condição da tentativa. A explicação deve ocorrer na correção ou ser registrada como apoio de ensino.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um acerto total numa lista repetida garante o mesmo desempenho na prova?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. A prontidão precisa incluir situações novas e condições de aplicação; não é garantia de resultado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Que evidência deve orientar a revisão?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A compreensão observada por tópico e numa situação nova, com o apoio utilizado registrado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Há oito fichas e três foram usadas. A criança aponta cinco como o que ficou, e você move as fichas conforme a indicação. O cálculo foi dela; a operação foi apoiada. Se você primeiro separar cinco e perguntar se está certo, a cena já oferece a resposta. Na próxima rodada, troque os valores e observe de novo. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Distinguir apoio de acesso e resposta financeira.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma estudante calcula oito menos três com objetos, mas não entende uma tabela de entradas e saídas. Você mantém os mesmos valores e liga cada linha a um movimento dos objetos. Depois oferece outro caso com a tabela. Assim a passagem de representação é ensinada, em vez de cobrada como algo já dominado. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Escolher apoios pelo perfil e pela resposta observada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem tem dez fichas e dois objetivos que custam oito cada. Não consegue realizar ambos agora. A criança pode escolher um, propor outro prazo ou pedir novos dados. O estudo é sobre a restrição do caso. Não precisamos perguntar quanto a família dela ganha nem dizer que querer os dois é um defeito. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Usar situações fictícias sem transferir responsabilidades adultas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma resposta diz que o desconto foi trinta num preço de quarenta com dez de abatimento. Peça para indicar o que saiu e o que será pago. Refaça a representação e ofereça outro caso, agora cinquenta com dez de desconto. O objetivo é distinguir as grandezas, não decorar a resposta anterior. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Mostrar base, movimento e resultado antes de pedir rapidez.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A criança diz que renda fixa nunca perde e que toda ação sempre sobe. Você apresenta dois cartões: um compromisso com regra conhecida, mas sujeito a condições, e uma participação com duas trajetórias de preço. O contraexemplo desfaz as duas certezas sem pedir nenhuma transação real. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Ajudar a distinguir função, regra e risco sem recomendar aplicações.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um anúncio promete um prêmio imediato e exige um código recebido no celular. A resposta segura na atividade é parar e buscar ajuda, sem informar o código. Compare depois com um anúncio fictício que informa total e condições, mas ainda precisa ser avaliado pelo objetivo e pelo orçamento. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Ensinar verificação de ofertas e proteção de informações.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A criança reconhece que o frete entra no total, mas escolhe a menor etiqueta num problema com duas lojas. Ela conhece a frase e ainda precisa aplicar a relação. Retome a soma dos custos e ofereça outra comparação. Mandar repetir toda a biblioteca básica não esclarece necessariamente essa dificuldade. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Distinguir reconhecer, aplicar e combinar uma ideia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No exemplo cem, cento e dez, cento e vinte e um, a criança diz que o segundo aumento foi dez. Você compara o saldo antes e depois e mostra onze. Em outro exemplo com saldos preparados, pergunta de qual valor saiu o novo acréscimo. Assim observa a mudança de base, sem exigir uma fórmula ainda não ensinada. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Transformar o erro em informação sobre o próximo estudo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A família dispõe de três momentos curtos na semana. No primeiro, assiste e conversa sobre um conceito. No segundo, pratica e identifica uma dúvida. No terceiro, retoma e tenta uma variação. Se uma semana mudar, reajusta o plano a partir do último registro, sem tratar a mudança como fracasso. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Construir um plano de estudo ajustável, sem sessões rígidas por idade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Durante um simulado, a criança pergunta se cem por cento do CDI significa ganhar cem por cento do dinheiro. Se você explicar a regra e ela mudar a resposta, registre que houve ensino durante a tentativa. Na correção, ensine a distinção e depois use outro item para verificar a aprendizagem. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Distinguir treino com ajuda e simulado com condições combinadas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um treino teve acerto total, mas todos os itens eram conhecidos. Antes de concluir que o assunto está dominado, ofereça uma situação nova. Se aparecer dúvida, o registro fica mais preciso: houve domínio daquele conjunto e ainda falta generalizar a relação. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Usar domínio como meta de treino sem prometer medalha.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No plano fictício, preços já foi aplicado bem, juros compostos ainda depende de copiar a tabela e liquidez foi compreendida com cartões de prazo. A semana seguinte retoma a mudança de base e mantém uma pequena variação de preços e liquidez, em vez de reiniciar todo o curso. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Integrar vídeos, atividades, registros e revisão final.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Há oito fichas e três foram usadas. A criança aponta cinco como o que ficou, e você move as fichas conforme a indicação. O cálculo foi dela; a operação foi apoiada. Se você primeiro separar cinco e perguntar se está certo, a cena já oferece a resposta. Na próxima rodada, troque os valores e observe de novo. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma estudante calcula oito menos três com objetos, mas não entende uma tabela de entradas e saídas. Você mantém os mesmos valores e liga cada linha a um movimento dos objetos. Depois oferece outro caso com a tabela. Assim a passagem de representação é ensinada, em vez de cobrada como algo já dominado. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem tem dez fichas e dois objetivos que custam oito cada. Não consegue realizar ambos agora. A criança pode escolher um, propor outro prazo ou pedir novos dados. O estudo é sobre a restrição do caso. Não precisamos perguntar quanto a família dela ganha nem dizer que querer os dois é um defeito. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma resposta diz que o desconto foi trinta num preço de quarenta com dez de abatimento. Peça para indicar o que saiu e o que será pago. Refaça a representação e ofereça outro caso, agora cinquenta com dez de desconto. O objetivo é distinguir as grandezas, não decorar a resposta anterior. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A criança diz que renda fixa nunca perde e que toda ação sempre sobe. Você apresenta dois cartões: um compromisso com regra conhecida, mas sujeito a condições, e uma participação com duas trajetórias de preço. O contraexemplo desfaz as duas certezas sem pedir nenhuma transação real. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um anúncio promete um prêmio imediato e exige um código recebido no celular. A resposta segura na atividade é parar e buscar ajuda, sem informar o código. Compare depois com um anúncio fictício que informa total e condições, mas ainda precisa ser avaliado pelo objetivo e pelo orçamento. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A criança reconhece que o frete entra no total, mas escolhe a menor etiqueta num problema com duas lojas. Ela conhece a frase e ainda precisa aplicar a relação. Retome a soma dos custos e ofereça outra comparação. Mandar repetir toda a biblioteca básica não esclarece necessariamente essa dificuldade. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No exemplo cem, cento e dez, cento e vinte e um, a criança diz que o segundo aumento foi dez. Você compara o saldo antes e depois e mostra onze. Em outro exemplo com saldos preparados, pergunta de qual valor saiu o novo acréscimo. Assim observa a mudança de base, sem exigir uma fórmula ainda não ensinada. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A família dispõe de três momentos curtos na semana. No primeiro, assiste e conversa sobre um conceito. No segundo, pratica e identifica uma dúvida. No terceiro, retoma e tenta uma variação. Se uma semana mudar, reajusta o plano a partir do último registro, sem tratar a mudança como fracasso. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Durante um simulado, a criança pergunta se cem por cento do CDI significa ganhar cem por cento do dinheiro. Se você explicar a regra e ela mudar a resposta, registre que houve ensino durante a tentativa. Na correção, ensine a distinção e depois use outro item para verificar a aprendizagem. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um treino teve acerto total, mas todos os itens eram conhecidos. Antes de concluir que o assunto está dominado, ofereça uma situação nova. Se aparecer dúvida, o registro fica mais preciso: houve domínio daquele conjunto e ainda falta generalizar a relação. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No plano fictício, preços já foi aplicado bem, juros compostos ainda depende de copiar a tabela e liquidez foi compreendida com cartões de prazo. A semana seguinte retoma a mudança de base e mantém uma pequena variação de preços e liquidez, em vez de reiniciar todo o curso. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.

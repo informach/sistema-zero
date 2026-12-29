@@ -8,6 +8,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleProcessedWebhookStore } from '../../src/infrastructure/persistence/drizzle/processed-webhook.store'
 import { DrizzleReferralRepository } from '../../src/infrastructure/persistence/drizzle/referral.repository'
+import { fixtureOperatorId, qualifiedBonusRepository } from '../support/qualified-bonus-repository'
 
 /**
  * Invariantes das CONVERSÕES que só o Postgres real prova:
@@ -126,62 +127,97 @@ describe.skipIf(!testDatabaseUrl)('Conversões — Postgres real', () => {
 
   test('re-entrega do MESMO payment (payment_id unique) → created false', async () => {
     const seed = await seedRedemption()
-    expect((await repo.insertConversion(conversionInput(seed, 'pay-1'))).created).toBe(true)
-    expect((await repo.insertConversion(conversionInput(seed, 'pay-1'))).created).toBe(false)
+    expect(
+      (await repo.insertConversion(conversionInput(seed, '00000000-0000-4000-8000-000000000801')))
+        .created,
+    ).toBe(true)
+    expect(
+      (await repo.insertConversion(conversionInput(seed, '00000000-0000-4000-8000-000000000801')))
+        .created,
+    ).toBe(false)
   })
 
   test('matureConversions promove SÓ as maduras; markConversionPaid só de eligible', async () => {
     const seed = await seedRedemption()
     await repo.insertConversion({
-      ...conversionInput(seed, 'pay-1'),
+      ...conversionInput(seed, '00000000-0000-4000-8000-000000000801'),
       maturesAt: new Date(Date.now() - 1000),
     })
-    expect(await repo.matureConversions(new Date(), 50)).toBe(1)
-    expect(await repo.matureConversions(new Date(), 50)).toBe(0) // idempotente
+    expect(await qualifiedBonusRepository(connection.db).matureConversions(new Date(), 50)).toBe(1)
+    expect(await qualifiedBonusRepository(connection.db).matureConversions(new Date(), 50)).toBe(0) // idempotente
 
     const { items } = await repo.listConversions({ limit: 10, offset: 0 })
     expect(items[0]!.status).toBe('eligible')
 
     // paid ANTES de eligible não vence; de eligible vence uma vez só.
-    expect(await repo.markConversionPaid(items[0]!.id, 'Helena', 'Pix 31/08')).toBe(true)
-    expect(await repo.markConversionPaid(items[0]!.id, 'Helena', null)).toBe(false)
+    expect(
+      await qualifiedBonusRepository(connection.db).markConversionPaid(
+        items[0]!.id,
+        'Helena',
+        'Pix 31/08',
+      ),
+    ).toBe(true)
+    expect(
+      await qualifiedBonusRepository(connection.db).markConversionPaid(
+        items[0]!.id,
+        'Helena',
+        null,
+      ),
+    ).toBe(false)
     const after = await repo.listConversions({ status: 'paid', limit: 10, offset: 0 })
-    expect(after.items[0]!.paidMarkedBy).toBe('Helena')
+    expect(after.items[0]!.paidMarkedBy).toBe(fixtureOperatorId)
     expect(after.items[0]!.note).toBe('Pix 31/08')
   })
 
   test('estorno: pending cancela; re-entrega devolve o STATUS; inexistente not_found', async () => {
     const seed = await seedRedemption()
-    await repo.insertConversion(conversionInput(seed, 'pay-1'))
-    expect(await repo.cancelPendingConversionByPayment('pay-1')).toEqual({ kind: 'canceled' })
-    expect(await repo.cancelPendingConversionByPayment('pay-1')).toEqual({
+    await repo.insertConversion(conversionInput(seed, '00000000-0000-4000-8000-000000000801'))
+    expect(
+      await repo.cancelPendingConversionByPayment('00000000-0000-4000-8000-000000000801'),
+    ).toEqual({ kind: 'canceled' })
+    expect(
+      await repo.cancelPendingConversionByPayment('00000000-0000-4000-8000-000000000801'),
+    ).toEqual({
       kind: 'not_pending',
       status: 'canceled',
     })
-    expect(await repo.cancelPendingConversionByPayment('pay-x')).toEqual({ kind: 'not_found' })
+    expect(
+      await repo.cancelPendingConversionByPayment('00000000-0000-4000-8000-000000000804'),
+    ).toEqual({ kind: 'not_found' })
   })
 
   test('UNIQUE parcial: canceled NÃO ocupa a vaga — nova assinatura volta a converter', async () => {
     const seed = await seedRedemption()
-    await repo.insertConversion(conversionInput(seed, 'pay-1'))
-    expect(await repo.cancelPendingConversionByPayment('pay-1')).toEqual({ kind: 'canceled' })
+    await repo.insertConversion(conversionInput(seed, '00000000-0000-4000-8000-000000000801'))
+    expect(
+      await repo.cancelPendingConversionByPayment('00000000-0000-4000-8000-000000000801'),
+    ).toEqual({ kind: 'canceled' })
     // Mesmo bolsista assina DE NOVO (pagamento novo): a canceled não bloqueia.
-    const again = await repo.insertConversion(conversionInput(seed, 'pay-2'))
+    const again = await repo.insertConversion(
+      conversionInput(seed, '00000000-0000-4000-8000-000000000802'),
+    )
     expect(again.created).toBe(true)
     // Com uma pending viva, a 3ª tentativa (ciclo/renovação) segue no-op.
-    const third = await repo.insertConversion(conversionInput(seed, 'pay-3'))
+    const third = await repo.insertConversion(
+      conversionInput(seed, '00000000-0000-4000-8000-000000000803'),
+    )
     expect(third.created).toBe(false)
   })
 
   test('setConversionMaturesNow antecipa a garantia (staging/e2e)', async () => {
     const seed = await seedRedemption()
     await repo.insertConversion({
-      ...conversionInput(seed, 'pay-1'),
+      ...conversionInput(seed, '00000000-0000-4000-8000-000000000801'),
       maturesAt: new Date(Date.now() + 7 * 24 * 3600_000),
     })
     const { items } = await repo.listConversions({ limit: 10, offset: 0 })
     expect(await repo.setConversionMaturesNow(items[0]!.id)).toBe(true)
-    expect(await repo.matureConversions(new Date(Date.now() + 1000), 50)).toBe(1)
+    expect(
+      await qualifiedBonusRepository(connection.db).matureConversions(
+        new Date(Date.now() + 1000),
+        50,
+      ),
+    ).toBe(1)
   })
 
   test('poda do dedupe: apaga processadas antigas E claims órfãos; preserva as recentes', async () => {

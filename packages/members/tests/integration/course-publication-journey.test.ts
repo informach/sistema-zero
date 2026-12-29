@@ -15,7 +15,6 @@ test('course detail exposes publication milestone and a reachable lesson, isolat
     true,
     'primeiros-passos',
     '2d',
-    1,
   )
   const [lesson1, lesson2] = seeded.lessonIds
   const cadernoId = randomUUID()
@@ -66,7 +65,7 @@ test('course detail exposes publication milestone and a reachable lesson, isolat
     showcaseLessonId: null,
     materialLessonIds: [lesson1],
   }) // Sequentially locked; first completion must still know publication is outstanding.
-  await progress.markComplete(student, lesson1, seeded.courseId, new Date())
+  await progress.markComplete(student, lesson1, seeded.courseId, new Date(), 'learner_profile')
   await gamification.award({
     userId: student,
     accountId: account,

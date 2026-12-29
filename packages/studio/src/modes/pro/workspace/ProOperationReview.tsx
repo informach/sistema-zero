@@ -1,5 +1,15 @@
+import { ArrowLeft, Eye, FolderOpen, History, Undo2 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Button, ConfirmDialog, Modal } from '#ui'
+import {
+  Abrindo,
+  Button,
+  ConfirmDialog,
+  LinhaDaJanela,
+  LinhasDaJanela,
+  ListaDaJanela,
+  Modal,
+  NotaDaJanela,
+} from '#ui'
 import type { ProjectTree } from '../../../core/proProject'
 import { useProjectStoreApi } from '../../../state/projectStore'
 import type { ProHistoryVersion } from '../../../state/proProjectHistory'
@@ -211,30 +221,23 @@ export function ProOperationReview({
                 {warning}
               </p>
             ))}
-            <label className="block">
-              Arquivo para conferir
-              <select
-                className="mt-1 block w-full rounded border border-sz-border bg-sz-bg p-2"
-                value={path}
-                onChange={(event) => setPath(event.target.value)}
-              >
-                {pending.affected.map((file) => (
-                  <option key={file} value={file}>
-                    {file}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <ListaDaJanela
+              rotulo="Arquivo para conferir"
+              value={path}
+              onChange={(event) => setPath(event.target.value)}
+            >
+              {pending.affected.map((file) => (
+                <option key={file} value={file}>
+                  {file}
+                </option>
+              ))}
+            </ListaDaJanela>
             {patch && (
-              <Suspense fallback={<p>Carregando diferenças…</p>}>
+              <Suspense fallback={<Abrindo>Carregando diferenças…</Abrindo>}>
                 <Diff path={path} before={pending.before[path] ?? ''} after={patch.content ?? ''} />
               </Suspense>
             )}
-            {operations.error && (
-              <p role="alert" className="text-sz-error">
-                {operations.error}
-              </p>
-            )}
+            {operations.error && <NotaDaJanela tom="falha">{operations.error}</NotaDaJanela>}
           </div>
         )}
       </ConfirmDialog>
@@ -242,11 +245,7 @@ export function ProOperationReview({
         open={operations.historyOpen}
         onClose={() => operations.setHistoryOpen(false)}
         title="Histórico do projeto"
-        footer={
-          <Button size="sm" onClick={() => operations.setHistoryOpen(false)}>
-            Fechar histórico
-          </Button>
-        }
+        closeLabel="Fechar histórico"
       >
         <p className="mb-3 text-sm">
           {versioned
@@ -265,21 +264,18 @@ export function ProOperationReview({
                 <p className="text-sm text-sz-fg-soft">
                   À esquerda, esta versão; à direita, o projeto agora.
                 </p>
-                <label className="block">
-                  Arquivo para comparar
-                  <select
-                    className="mt-1 block w-full rounded border border-sz-border bg-sz-bg p-2"
-                    value={comparing.path}
-                    onChange={(event) => setComparing({ ...comparing, path: event.target.value })}
-                  >
-                    {comparing.paths.map((file) => (
-                      <option key={file} value={file}>
-                        {file}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <Suspense fallback={<p>Carregando diferenças…</p>}>
+                <ListaDaJanela
+                  rotulo="Arquivo para comparar"
+                  value={comparing.path}
+                  onChange={(event) => setComparing({ ...comparing, path: event.target.value })}
+                >
+                  {comparing.paths.map((file) => (
+                    <option key={file} value={file}>
+                      {file}
+                    </option>
+                  ))}
+                </ListaDaJanela>
+                <Suspense fallback={<Abrindo>Carregando diferenças…</Abrindo>}>
                   <Diff
                     path={comparing.path}
                     before={textOf(comparing.then, comparing.path)}
@@ -289,11 +285,17 @@ export function ProOperationReview({
               </>
             )}
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="ghost" onClick={() => setComparing(null)}>
+              <Button
+                size="sm"
+                variant="ghost"
+                icone={ArrowLeft}
+                onClick={() => setComparing(null)}
+              >
                 Voltar à lista
               </Button>
               <Button
                 size="sm"
+                icone={Undo2}
                 disabled={busy || comparing.paths.length === 0}
                 onClick={() => void restore(comparing.version)}
               >
@@ -304,54 +306,60 @@ export function ProOperationReview({
         ) : (
           <>
             {!rows.length && <p>Ainda não há versões guardadas neste computador.</p>}
-            {rows.map((row) =>
-              row.kind === 'version' ? (
-                <div
-                  key={`version:${row.version.id}`}
-                  className="flex flex-wrap items-center gap-2 border-b border-sz-border py-2"
-                >
-                  <span className="min-w-0 flex-1 break-words text-sm">
-                    <b>{when(row.version.createdAt)}</b> · {versionTitle(row.version)} ·{' '}
-                    {changedText(row.version)}
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    disabled={busy}
-                    onClick={() => void compare(row.version)}
-                  >
-                    Ver mudanças
-                  </Button>
-                  <Button size="sm" disabled={busy} onClick={() => void restore(row.version)}>
-                    Voltar para esta versão
-                  </Button>
-                </div>
-              ) : (
-                <div
-                  key={`operation:${row.record.operationId}`}
-                  className="flex flex-wrap items-center gap-2 border-b border-sz-border py-2"
-                >
-                  <span className="min-w-0 flex-1 break-words text-sm">
-                    <b>{when(row.record.createdAt)}</b> ·{' '}
-                    {row.record.label ?? 'Organização dos arquivos'}
-                    {row.record.undoOf ? ' (recuperação)' : ''}
-                  </span>
-                  <Button
-                    size="sm"
-                    disabled={busy}
-                    onClick={() => void operations.recover(row.record.operationId)}
-                  >
-                    Recuperar
-                  </Button>
-                </div>
-              ),
-            )}
+            {rows.length ? (
+              <LinhasDaJanela>
+                {rows.map((row) =>
+                  row.kind === 'version' ? (
+                    <LinhaDaJanela
+                      key={`version:${row.version.id}`}
+                      icone={History}
+                      nome={when(row.version.createdAt)}
+                      frase={`${versionTitle(row.version)} · ${changedText(row.version)}`}
+                    >
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        icone={Eye}
+                        disabled={busy}
+                        onClick={() => void compare(row.version)}
+                      >
+                        Ver mudanças
+                      </Button>
+                      <Button
+                        size="sm"
+                        icone={Undo2}
+                        disabled={busy}
+                        onClick={() => void restore(row.version)}
+                      >
+                        Voltar para esta versão
+                      </Button>
+                    </LinhaDaJanela>
+                  ) : (
+                    <LinhaDaJanela
+                      key={`operation:${row.record.operationId}`}
+                      icone={FolderOpen}
+                      nome={when(row.record.createdAt)}
+                      frase={`${row.record.label ?? 'Organização dos arquivos'}${
+                        row.record.undoOf ? ' (recuperação)' : ''
+                      }`}
+                    >
+                      <Button
+                        size="sm"
+                        icone={Undo2}
+                        disabled={busy}
+                        onClick={() => void operations.recover(row.record.operationId)}
+                      >
+                        Recuperar
+                      </Button>
+                    </LinhaDaJanela>
+                  ),
+                )}
+              </LinhasDaJanela>
+            ) : null}
           </>
         )}
         {(historyError || operations.error) && (
-          <p role="alert" className="mt-3 text-sz-error">
-            {historyError ?? operations.error}
-          </p>
+          <NotaDaJanela tom="falha">{historyError ?? operations.error}</NotaDaJanela>
         )}
         {historyNotice && !historyError && !operations.error && (
           <p role="status" className="mt-3 text-sm">

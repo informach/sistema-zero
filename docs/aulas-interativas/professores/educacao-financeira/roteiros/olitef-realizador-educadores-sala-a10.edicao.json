@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a10",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a10",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a10",
+          "personagem": "Debinha",
+          "falaPrincipal": "Poupar é pôr dinheiro na poupança, né, professor?",
+          "falaPersonagem": "Poupar é pôr dinheiro na poupança, né, professor?",
+          "ancoraAntes": "Logo na primeira semana, a Debinha levantou a mão com uma dúvida.",
+          "ancoraDepois": "A turma mistura duas palavras parecidas.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

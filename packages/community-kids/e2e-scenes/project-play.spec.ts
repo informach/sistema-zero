@@ -24,6 +24,66 @@ for (const input of ['keyboard', 'pointer'] as const) {
   })
 }
 
+const JOGOS_PRONTOS = [
+  'oi-gato',
+  'toca-que-eu-pulo',
+  'o-caminho-da-estrela',
+  'de-novo-de-novo',
+  'acende-e-apaga',
+  'pega-tres-estrelas',
+  'meu-jogo-na-mesa-3d',
+  // A trilha do Explorador, com a tela da faixa dela.
+  'explorador=o-robo-explorador',
+  'explorador=cade-o-passaro',
+  'explorador=o-peixe-vai-e-volta',
+  'explorador=guarda-estrelas',
+  'explorador=decola-foguete',
+  'explorador=o-resgate-do-sapo',
+  'explorador=o-foguete-na-mesa-3d',
+  'explorador=meu-jogo-de-explorador',
+]
+for (const tela of ['computador', 'tablet'] as const)
+  test.describe(tela, () => {
+    if (tela === 'tablet') test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true })
+    for (const curso of JOGOS_PRONTOS)
+      test(`o jogo pronto só começa no toque da bandeira verde: ${curso} (${tela})`, async ({
+        page,
+      }) => {
+        await page.goto(`/project-play?${curso}`)
+        const jogo = page.frameLocator('iframe')
+        const bandeira = jogo.getByRole('button', { name: 'Rodar' })
+        await expect(bandeira).toBeVisible()
+        const parado = () =>
+          jogo
+            .locator('body')
+            .evaluate(
+              () => (window as unknown as { __szCenaVivaParado?: boolean }).__szCenaVivaParado,
+            )
+        const casas = () =>
+          jogo.locator('body').evaluate(() => {
+            const cena = (window as unknown as { SZCenaViva: { estado(): unknown } }).SZCenaViva
+            return JSON.stringify(cena.estado())
+          })
+        // A dica vale uma vez: o motor leu e abriu parado.
+        expect(await parado()).toBeUndefined()
+        const antes = await casas()
+        await page.waitForTimeout(1200)
+        expect(await casas()).toBe(antes)
+        await expect(page.getByRole('status', { name: 'Participação' })).toHaveText('Aguardando')
+        // A bandeira pulsa enquanto espera. O toque é no ponto da tela, como o dedo da criança: o
+        // `click()` do Playwright só aceita elemento parado.
+        const pulsando = () => bandeira.evaluate((b) => b.getAnimations().length)
+        expect(await pulsando()).toBe(1)
+        const lugar = (await bandeira.boundingBox())!
+        const [x, y] = [lugar.x + lugar.width / 2, lugar.y + lugar.height / 2]
+        if (tela === 'tablet') await page.touchscreen.tap(x, y)
+        else await page.mouse.click(x, y)
+        await expect(page.getByRole('status', { name: 'Participação' })).toHaveText('Jogou')
+        await expect.poll(pulsando).toBe(0)
+        if (curso === 'oi-gato') await expect.poll(casas).not.toBe(antes)
+      })
+  })
+
 test('as setas do jogo não rolam a página da aula no modo normal', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 600 })
   await page.goto('/project-play?completion=participation')
@@ -133,3 +193,18 @@ for (const viewport of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 }
+
+test.describe('setas da Faísca no celular', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+
+  test('só o toque real na seta registra participação na Ilha', async ({ page }) => {
+    await page.goto('/project-play?ilha')
+    const status = page.getByRole('status', { name: 'Participação' })
+    const direita = page.getByRole('button', { name: 'Mover para a direita' })
+    await expect(direita).toBeVisible({ timeout: 15000 })
+    await direita.dispatchEvent('click', { detail: 0 })
+    await expect(status).toHaveText('Aguardando')
+    await direita.tap()
+    await expect(status).toHaveText('Jogou')
+  })
+})

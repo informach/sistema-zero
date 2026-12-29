@@ -68,6 +68,7 @@ import { visibleShapes } from '../vector/model'
 import { vectorToPortableSvg } from '../vector/portableSvg'
 import { svgToPngDataUrl } from '../vector/rasterize'
 import { collectAssetBundle } from './assetJson'
+import { faceThumb } from './faceSheet'
 import { bitmapToPngDataUrl } from './png'
 import { mapAtlasSourceSize, spritesheetSourceSize, tilesetSourceSize } from './portableImageData'
 import { validateStudioPayloadSize } from './studioBridge'
@@ -79,9 +80,16 @@ import {
 } from './studioMapBundle'
 import { readPintaWorkshopBackup } from './workshopDocument'
 
-export { capturePintaAssetForImage, setPintaStorageNamespace } from '../state/persistence'
+export { holdPintaEditorLock, withClosedPintaEditors } from '../state/causalEditorLocks'
+export {
+  capturePintaAssetForImage,
+  createPintaPersistence,
+  isPintaAssetOpen,
+  setPintaStorageNamespace,
+} from '../state/persistence'
 export type { PintaPortableImage } from './portableImage'
 export type { PintaExportedAsset }
+export { createWorkshopPintaPersistence }
 
 /** Native fingerprints only. No canvas, export or imported artwork. Local authority may
  * migrate/recover existing records atomically. `selection` is the
@@ -523,6 +531,16 @@ export interface PintaGallerySummary {
   regionalWorld?: true
   /** Requested only by hosts choosing a portable image; omitted for historical JS callers. */
   imageSelection?: PintaImageSelectionSummary
+  /**
+   * Os números que o cartão mostra ("Personagem · 4 quadros", "Cenário · 1180 × 600"), lidos do
+   * registro sem desenhar nada (16/12/2026, janelas do Estúdio por faixa). Só os que se aplicam.
+   */
+  frames?: number
+  width?: number
+  height?: number
+  tiles?: number
+  cols?: number
+  rows?: number
 }
 
 export type ExportForStudioResult =
@@ -584,7 +602,7 @@ async function thumbFor(
     case 'pixel-sprite': {
       const frame = asset.animations[0]?.frames[0]
       const flat = frame ? flattenCels(frame, asset.layers) : null
-      return flat ? bitmapToPngDataUrl(flat, resolveAssetPalette(asset)) : null
+      return faceThumb(asset, flat ? bitmapToPngDataUrl(flat, resolveAssetPalette(asset)) : null)
     }
     case 'pixel-background': {
       const flat = flattenCels(asset.cels, asset.layers)
@@ -601,7 +619,7 @@ async function thumbFor(
         height: asset.frameHeight,
         shapes: frame,
       })
-      return svgThumb(svg, asset.frameWidth, asset.frameHeight)
+      return faceThumb(asset, await svgThumb(svg, asset.frameWidth, asset.frameHeight))
     }
     case 'vector-background': {
       const svg = await vectorToPortableSvg({
@@ -704,9 +722,39 @@ export async function listGalleryForStudio(
       ...(includeImageSelection && regionalWorldSource(asset, byId, dependencies)
         ? { regionalWorld: true as const }
         : {}),
+      ...galleryCardFacts(asset),
     })
   }
   return summaries
+}
+
+/** Os números do cartão, do próprio registro (nada é desenhado nem exportado). */
+function galleryCardFacts(
+  asset: PintaWorkshopAsset,
+): Pick<PintaGallerySummary, 'frames' | 'width' | 'height' | 'tiles' | 'cols' | 'rows'> {
+  if (isWorkshopRegion(asset) || !isLegacyWorkshopAsset(asset)) return {}
+  switch (asset.kind) {
+    case 'map-set':
+      return galleryCardFacts(asset.map)
+    case 'pixel-sprite':
+    case 'vector-sprite':
+      return {
+        frames: asset.animations.reduce((total, { frames }) => total + frames.length, 0),
+        width: asset.frameWidth,
+        height: asset.frameHeight,
+      }
+    case 'pixel-background': {
+      const first = asset.cels[0]
+      return first ? { width: first.width, height: first.height } : {}
+    }
+    case 'vector-background':
+      return { width: asset.width, height: asset.height }
+    case 'tileset':
+    case 'vector-tileset':
+      return { tiles: asset.tiles.length, width: asset.tileSize, height: asset.tileSize }
+    case 'tilemap':
+      return { cols: asset.cols, rows: asset.rows }
+  }
 }
 
 /**

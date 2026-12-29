@@ -1,0 +1,212 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-04-problemas-com-desenho",
+  "title": "O pedaço que falta",
+  "blocks": [
+    {
+      "key": "video-4-ideia",
+      "plannedVideo": "Título: O pedaço que falta\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-4-ideia-1",
+      "plannedVideo": "Título: Partes iguais e as soltas\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: repare no pedaço vazio no fim da barra de baixo. É ele que falta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na barra azul de 5 para encaixar no trilho.",
+                "hints": [
+                  "Ponha a barra de 5 no começo. Depois veja quanto falta até o fim.",
+                  "A barra que completa enche o trilho até o fim, sem passar."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_barras",
+                  "momento": 1,
+                  "total": 8,
+                  "parte": 5,
+                  "pecas": [2, 3, 4]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_barras",
+                  "resposta": 3,
+                  "whys": [
+                    {
+                      "value": 4,
+                      "text": "Passou do fim do trilho."
+                    },
+                    {
+                      "value": 2,
+                      "text": "Ficou espaço vazio."
+                    }
+                  ],
+                  "explanation": "Isso! 5 mais 3 é igual a 8. O número escondido é 3."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: primeiro eu tiro as três soltas. Dez repartido igual em dois: cinco e cinco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque no 4 azul para tirar as quatro unidades soltas.",
+                "hints": [
+                  "Depois de tirar o 4, olhe o espaço que sobra para as duas peças.",
+                  "As duas peças iguais enchem o que sobrou, sem passar e sem sobrar."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_barras",
+                  "momento": 2,
+                  "total": 12,
+                  "iguais": 2,
+                  "extra": 4,
+                  "cartas": [3, 4, 5]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_barras",
+                  "resposta": 4,
+                  "whys": [
+                    {
+                      "value": 5,
+                      "text": "Duas peças de 5 passam do fim do trilho."
+                    },
+                    {
+                      "value": 3,
+                      "text": "Duas peças de 3 deixam espaço vazio."
+                    }
+                  ],
+                  "explanation": "Cada peça vale 4: 4 + 4 + 4 = 12."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: do seis até o nove: sete, oito, nove.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A Debinha está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou.",
+                "hints": [
+                  "Do oitavo para o sétimo, o número diminui. Toque na seta para a esquerda.",
+                  "Cada risquinho vale um lugar. Volte um lugar para cada criança que a Debinha passou."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "reta",
+                    "min": 1,
+                    "max": 8,
+                    "marcas": 1,
+                    "inicio": 8,
+                    "alvo": 5,
+                    "saltos": [1],
+                    "mostraAlvo": false
+                  },
+                  "depois": "A Debinha ficou em 5º lugar. Quantas crianças ainda estão na frente dela?",
+                  "cartas": ["3", "4", "5"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 1,
+                  "porques": [
+                    "Três são as que ela passou. Olhe os lugares antes do 5º.",
+                    "",
+                    "O 5º lugar é o dela. Conte só quem está antes."
+                  ],
+                  "explanation": "Isso! Do oitavo ao quinto, a Debinha passou três crianças. Na frente dela ficaram quatro."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-4-conferir",
+      "plannedVideo": "Título: Olho no engano: o desenho que não mostra\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O pedaço que falta",
+      "objective": "Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Partes iguais e as soltas",
+      "objective": "Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: o desenho que não mostra",
+      "objective": "Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-4-ideia-2",
+    "video-4-ideia-3",
+    "video-4-ideia-4",
+    "video-4-ideia-5"
+  ]
+}

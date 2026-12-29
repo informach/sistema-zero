@@ -1,5 +1,9 @@
 import type { UseStore } from 'idb-keyval'
-import { checkMoldaDocumentVersion, MoldaUnsupportedVersionError } from '../core/documentVersion'
+import {
+  checkMoldaDocumentVersion,
+  MOLDA_MAX_READ_VERSION,
+  MoldaUnsupportedVersionError,
+} from '../core/documentVersion'
 import { isMoldaAssetId } from '../core/id'
 import { structuredBytes } from '../core/structuredBytes'
 import type { MoldaSceneDocument } from '../scene/document'
@@ -100,8 +104,9 @@ export async function mutateSceneBlobStorage(
   )
   if (input) {
     const version = checkMoldaDocumentVersion(input)
-    // Public registry still reads v1; this isolated writer also understands native v2.
-    if (version.status === 'unsupported' && version.version > 2)
+    // O registro legado só conhece v1. O armazenamento de cenas usa o leitor atual
+    // e continua recusando formatos futuros antes de qualquer alteração no aparelho.
+    if (version.status === 'unsupported' && version.version > MOLDA_MAX_READ_VERSION)
       throw new MoldaUnsupportedVersionError(version.version)
   }
   // prepare owns ALL input fields and pixels before its first await.

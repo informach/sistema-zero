@@ -1,0 +1,281 @@
+{
+  "version": 5,
+  "courseSlug": "jornada-construtor-extra-3",
+  "lessonSlug": "aula-1",
+  "title": "Conhecer o Molda e fazer a peça",
+  "blocks": [
+    {
+      "key": "video-abertura",
+      "plannedVideo": "Título: O Molda, a oficina 3D\n\nMaster integral da professora. Roteiro: minha-peca-aula-1.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Dá para fazer qualquer coisa no Molda?\",\"falaPersonagem\":\"Dá para fazer qualquer coisa no Molda?\",\"ancoraAntes\":\"no Molda só com formas simples: um cilindro no corpo, um cone na ponta, uma bola na janela e duas rampas nas aletas.\",\"ancoraDepois\":\"Dá para fazer muita coisa! Uma casa, um robô, uma árvore, um troféu. No Molda, toda criação começa com peças, como num\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]},{\"id\":\"video-abertura-K2\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E essa peça vai para um jogo?\",\"falaPersonagem\":\"E essa peça vai para um jogo?\",\"ancoraAntes\":\"todo modelo 3D é feito de triângulos bem pequenos. As formas redondas, como a bola, usam mais triângulos que a caixa.\",\"ancoraDepois\":\"Vai, sim! Nesta aula, você faz e envia a sua peça. Na próxima, ela entra num jogo 3D, ao lado de um herói. Quando\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+    },
+    {
+      "key": "ponte-abertura",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "No Molda, toda criação começa com peças: você escolhe a forma, muda o lugar, gira, muda o tamanho e dá uma cor. Quando terminar o vídeo, clique em Próxima parte."
+      }
+    },
+    {
+      "key": "video-material",
+      "plannedVideo": "Título: O seu Passo a passo do projeto\n\nMaster integral da professora. Roteiro: minha-peca-aula-1.roteiro.md, clipe video-material. Gravação pendente."
+    },
+    {
+      "key": "ponte-material",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Este é o seu Passo a passo do projeto! Quando precisar de um passo, você pode ler aqui mesmo ou baixar para guardar. Para continuar, clique em Próxima parte."
+      }
+    },
+    {
+      "key": "ponte-conhecer",
+      "content": {
+        "kind": "dialogue",
+        "pose": "thinking",
+        "text": "Antes de montar a sua peça, adivinhe o que cada ferramenta do Molda faz! Escolha uma resposta e clique em Responder. Leia a explicação. Você pode tentar de novo. Quando terminar, clique em Próxima parte."
+      }
+    },
+    {
+      "key": "quiz-conhecer",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "tamanho",
+            "prompt": "Você tem uma **Caixa** e usa **Tamanho** para puxar a alça de cima. O que acontece com a peça?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ela vira uma bola."
+              },
+              {
+                "id": "b",
+                "label": "Ela sobe e sai do lugar, do mesmo tamanho."
+              },
+              {
+                "id": "c",
+                "label": "Ela fica mais alta e continua sendo uma caixa."
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "Tamanho estica ou encolhe a peça. Ela fica mais alta, mas a forma continua a mesma: uma caixa alta ainda é uma caixa. Quem leva a peça para outro lugar é o Mover."
+          },
+          {
+            "id": "mover",
+            "prompt": "Duas peças estão uma do lado da outra. Você escolhe só a da direita e usa **Mover**. O que anda?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Só a peça da direita."
+              },
+              {
+                "id": "b",
+                "label": "As duas peças juntas."
+              },
+              {
+                "id": "c",
+                "label": "Nenhuma: o Mover só gira."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "As ferramentas mudam a peça escolhida. A outra fica onde estava. Para mexer nas duas, escolha as duas."
+          },
+          {
+            "id": "girar",
+            "prompt": "Uma **Rampa** sobe para a direita. Você usa **Girar** e dá meia volta. Para que lado ela sobe agora?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Para a direita, igual antes."
+              },
+              {
+                "id": "b",
+                "label": "Para a esquerda."
+              },
+              {
+                "id": "c",
+                "label": "Ela fica de cabeça para baixo e some."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Meia volta vira a peça para o lado oposto, sem sair do lugar. É assim que a segunda aleta do foguete fica espelhada."
+          },
+          {
+            "id": "triangulos",
+            "prompt": "A sua peça precisa caber no limite de triângulos. Qual forma usa **mais** triângulos?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "A Caixa."
+              },
+              {
+                "id": "b",
+                "label": "As duas usam o mesmo tanto."
+              },
+              {
+                "id": "c",
+                "label": "A Bola."
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "A caixa tem seis lados retos e poucos triângulos. A bola é redonda, e para parecer lisa ela precisa de muitos triângulos pequenos."
+          },
+          {
+            "id": "nome",
+            "prompt": "O modelo desta aula se chama **minha-peca**. Por que esse nome é importante para a próxima aula?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "É o nome que o jogo usa para achar a sua peça."
+              },
+              {
+                "id": "b",
+                "label": "É a cor da peça."
+              },
+              {
+                "id": "c",
+                "label": "Não importa: o nome some quando você envia."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Quando você envia, a peça vai para os materiais do jogo com o nome minha-peca. Na próxima aula, você escolhe esse nome no bloco que cria o objeto."
+          }
+        ]
+      }
+    },
+    {
+      "key": "video-fazer",
+      "plannedVideo": "Título: Faça a sua peça\n\nMaster integral da professora. Roteiro: minha-peca-aula-1.roteiro.md, clipe video-fazer. Substituições kids: [{\"id\":\"video-fazer-K1\",\"clipe\":\"video-fazer\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se a minha peça ficar torta?\",\"falaPersonagem\":\"E se a minha peça ficar torta?\",\"ancoraAntes\":\"clique em Girar e clique duas vezes no botão mais da altura: a cópia dá meia volta. Leve a cópia para o outro lado.\",\"ancoraDepois\":\"Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique na seta de voltar, o\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+    },
+    {
+      "key": "ponte-fazer",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Agora faça a sua peça! Clique em Expandir e junte formas com Adicionar, Mover, Girar, Tamanho e cor. O Molda guarda sozinho cada mudança. Quando terminar, clique em Reduzir. Clique em Enviar meu modelo e confirme em Enviar. Quando aparecer Modelo enviado!, clique em Concluir aula."
+      }
+    },
+    {
+      "key": "materiais",
+      "content": {
+        "kind": "materials",
+        "title": "Passo a passo do projeto: Minha primeira peça",
+        "bookPreview": true,
+        "items": [
+          {
+            "id": "texto-ajuda",
+            "kind": "text",
+            "markdown": "Precisa de ajuda com a plataforma? Abra um destes passo a passo do Como fazer."
+          },
+          {
+            "id": "como-estudio",
+            "kind": "link",
+            "label": "Como usar o Estúdio",
+            "url": "/como-fazer/estudio-achar-e-organizar-blocos"
+          },
+          {
+            "id": "plataforma-baixar-materiais",
+            "kind": "link",
+            "label": "Como abrir o Passo a passo do projeto e os materiais",
+            "url": "/como-fazer/plataforma-baixar-materiais"
+          },
+          {
+            "id": "plataforma-abrir-uma-aula",
+            "kind": "link",
+            "label": "Como abrir uma aula e trocar de parte",
+            "url": "/como-fazer/plataforma-abrir-uma-aula"
+          },
+          {
+            "id": "plataforma-ampliar-a-atividade",
+            "kind": "link",
+            "label": "Como dar mais espaço ao jogo e à experiência",
+            "url": "/como-fazer/plataforma-ampliar-a-atividade"
+          },
+          {
+            "id": "plataforma-pedir-ajuda",
+            "kind": "link",
+            "label": "Como pedir ajuda à equipe",
+            "url": "/como-fazer/plataforma-pedir-ajuda"
+          }
+        ]
+      }
+    },
+    {
+      "key": "peca",
+      "content": {
+        "kind": "molda",
+        "start": {
+          "kind": "empty"
+        },
+        "modelName": "minha-peca",
+        "purpose": "submission",
+        "allowTools": "basic",
+        "maxTriangles": 2000,
+        "artSlot": {
+          "name": "minha-peca"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "abertura",
+      "title": "O Molda, a oficina 3D",
+      "intent": "explanation",
+      "objective": "O Molda, a oficina 3D.",
+      "blockKeys": ["video-abertura", "ponte-abertura"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-abertura"]
+      }
+    },
+    {
+      "key": "material",
+      "title": "O seu Passo a passo do projeto",
+      "intent": "material",
+      "objective": "O seu Passo a passo do projeto.",
+      "blockKeys": ["video-material", "ponte-material", "materiais"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-material"]
+      }
+    },
+    {
+      "key": "conhecer",
+      "title": "Adivinhe o que cada ferramenta faz",
+      "intent": "explanation",
+      "objective": "Adivinhe o que cada ferramenta faz.",
+      "blockKeys": ["ponte-conhecer", "quiz-conhecer"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["quiz-conhecer"]
+      }
+    },
+    {
+      "key": "fazer",
+      "title": "Faça a sua peça",
+      "intent": "delivery",
+      "objective": "Faça a sua peça.",
+      "blockKeys": ["video-fazer", "ponte-fazer", "peca"],
+      "workspaceKey": "peca",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-fazer", "peca"],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

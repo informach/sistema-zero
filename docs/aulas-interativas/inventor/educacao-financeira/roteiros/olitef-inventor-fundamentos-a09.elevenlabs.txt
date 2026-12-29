@@ -1,0 +1,13 @@
+[upbeat, welcoming voice] Lembra do aluguel do dinheiro? Na renda fixa, quem aplica é quem empresta, e quem recebe o dinheiro combina desde o começo a regra dos juros. Por isso o nome: fixa é a regra de cálculo, e não o resultado. O simulador do clube mostra três contratos de exemplo.
+
+[engaging, energetic, conversational voice] O primeiro paga dez por cento ao ano. Esse número fica travado desde o primeiro dia, como um cadeado, e a regra se chama prefixada. O segundo paga noventa e cinco por cento do CDI, uma taxa que muda com o tempo, então o contrato acompanha esse ponteiro, que pode subir ou descer: é pós-fixada. O terceiro junta os dois, IPCA mais cinco por cento ao ano: um pedaço segue um ponteiro e o outro fica travado. Essa regra é híbrida. E saber a regra não garante receber, porque quem pegou o dinheiro ainda precisa conseguir pagar.
+
+[curious] Agora outros três contratos: oito por cento ao ano, cem por cento do CDI, e IPCA mais quatro por cento ao ano. Qual deles já deixa a taxa travada desde o primeiro dia, e o que ainda pode mudar nos outros dois?
+
+[long pause]
+
+[curious] Um anúncio diz: rende cento e cinquenta por cento do CDI! Cento e cinquenta por cento, meu dinheiro vai voar! Será que o dinheiro vai mais que dobrar? Calma, porque a pergunta que decide é: cento e cinquenta por cento de quê?
+
+[confident, clear, unhurried voice] Do CDI, que é uma taxa. Se o CDI do período foi doze por cento, cem por cento do CDI são doze por cento; cinquenta por cento do CDI são seis; e cento e cinquenta por cento do CDI são dezoito por cento. A porcentagem vale sobre a taxa, e não sobre o dinheiro aplicado. Essa é uma estimativa simples, de um período: contratos de verdade fazem a conta dia a dia e podem ter custos. E o IPCA, que mede preços, fica separado dessa conta.
+
+[thoughtful] Agora o CDI do período é dez por cento. Um contrato paga noventa por cento do CDI e outro, cento e dez por cento. O de cento e dez fica acima ou abaixo de dez por cento? E quanto fica cada um?

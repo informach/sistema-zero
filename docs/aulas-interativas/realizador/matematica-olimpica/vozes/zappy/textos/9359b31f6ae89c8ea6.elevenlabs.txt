@@ -1,0 +1,1 @@
+[engaging, conversational voice] Prove que a soma de três inteiros consecutivos é divisível por três. Depois diga se o produto deles também é divisível por três e por quê.

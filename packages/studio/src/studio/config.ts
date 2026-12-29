@@ -12,6 +12,7 @@ import { sanitizeFetchOrigins } from '../preview/csp'
 import { DEFAULT_HEARTBEAT_TIMEOUT_MS, DEFAULT_LOOP_BUDGET_MS } from '../preview/limits'
 import { type PythonLearningLevel, resolvePythonLearningLevel } from '../python/learning'
 import type { StudioLimits } from '../state/projectStore'
+import type { StudioExtensionPresentation } from './extension-presentation'
 
 /** @deprecated Compatibility only; configure StudioTutorConfig for the Studio assistant UI. */
 export interface StudioAIConfig {
@@ -62,6 +63,49 @@ export interface StudioFeatures {
    * aula nunca é apagado e as versões ocupariam espaço para sempre (revisão do lote 7).
    */
   projectHistory?: boolean
+  /**
+   * O editor no jeito da faixa Faísca (proposta Cena Viva, 06/12/2026), para quem ainda não lê:
+   * só as gavetas da extensão de blocos com figura, com ícone; sem Pesquisar, Áreas do projeto,
+   * Mais blocos, barra de baixo, Ponte e Zappy; encaixe mais fácil (raio 48), segurar para ouvir,
+   * tocar para encaixar e o aviso para deitar o tablet. Ficam Rodar, Parar, Desfazer e
+   * Compartilhar. Sem o passeio de primeiros passos (é todo em texto e aponta para as Áreas e a
+   * barra de baixo, que não existem aqui). Default: false. ⚠️ Fixado na montagem do editor de
+   * blocos (opções do Blockly). A plataforma liga junto `allowedModes: ['blocks']` e só num
+   * projeto da Cena Viva (`member-shell/lib/cena-viva-band.ts`).
+   */
+  faisca?: boolean
+  /**
+   * Palavras ao lado das figuras dos blocos com figura (faixa Explorador): a palavra acompanha a
+   * escolha ("feliz", "sumir"). Default: false.
+   */
+  blockWords?: boolean
+  /**
+   * O editor no jeito da faixa Explorador (proposta visual de 11/12/2026, prancha F1): as gavetas
+   * da Cena Viva viram quadrados coloridos com o ícone e o NOME embaixo, e o palco ganha o Começo e
+   * o número das estrelas. Só num projeto da Cena Viva. Default: false.
+   */
+  explorador?: boolean
+  /**
+   * O editor da faixa Construtor (proposta visual de 11/12/2026, pranchas F1 a F4 e P10): os
+   * valores do jogo à vista junto do palco, o Começo, a lista de conferência, o Guardar como versão,
+   * o Zappy que pede para testar e o "De onde veio" ao mostrar no Mural. Vale em projetos de
+   * blocos; a Faísca e o Explorador vencem. Default: false.
+   */
+  construtor?: boolean
+  /**
+   * O editor da faixa Inventor (proposta visual de 11/12/2026, pranchas F1 a F5): soma-se ao
+   * `construtor` (o host liga os dois) e acrescenta as partes do projeto, as fichas e coleções, a
+   * Ponte explicada e o Zappy que pede casos conhecidos. Default: false.
+   */
+  inventor?: boolean
+  /**
+   * Arquiteto, Visionário e Realizador (13 anos ou mais; canvas "Trazer do Pinta e do Molda:
+   * janelas por faixa", 16/12/2026): a janela única "Trazer materiais" (Pinta, Molda e Equipe,
+   * filtros, marcar vários) no lugar das três janelas de trazer. Desligada quando a Faísca, o
+   * Explorador ou o Construtor estão ligados. Adulto, aula sem faixa e Admin: desligada.
+   * Default: false.
+   */
+  arquiteto?: boolean
 }
 
 /** Timeout default de processos não-interativos do terminal/dev-server (ms). */
@@ -108,6 +152,8 @@ export interface LearningConfig {
   grantedBlockIds?: readonly string[]
   /** IDs de extensões que podem ser oferecidas para instalação. */
   allowExtensions?: readonly string[]
+  /** Oferta/apresentação JavaScript, sem alterar acesso ou conteúdo de projetos existentes. */
+  extensionPresentation?: StudioExtensionPresentation
   /** Nomes de categoria sempre visíveis. */
   allowCategories?: readonly string[]
   /** Se o aluno pode revelar o avançado (toggle nas configurações). */
@@ -121,6 +167,7 @@ export interface LearningConfigInput {
   allowBlocks?: readonly string[]
   grantedBlockIds?: readonly string[]
   allowExtensions?: readonly string[]
+  extensionPresentation?: StudioExtensionPresentation
   allowCategories?: readonly string[]
   allowLevelReveal?: boolean
 }
@@ -128,7 +175,7 @@ export interface LearningConfigInput {
 /**
  * Fronteira ÚNICA de normalização do nível: TODA prop `level` pública passa por
  * aqui (StudioEditor/StudioLesson/StudioCore chamam 1× por instância), então os
- * consumidores internos (toolbox, ExtensionsPanel, SettingsDrawer) leem
+ * consumidores internos (toolbox, ExtensionsPanel) leem
  * `config.learning.level` JÁ normalizado — não re-normalize lá.
  */
 export function resolveLearning(input?: LearningConfigInput): LearningConfig {
@@ -138,6 +185,7 @@ export function resolveLearning(input?: LearningConfigInput): LearningConfig {
     allowBlocks: input?.allowBlocks,
     grantedBlockIds: input?.grantedBlockIds,
     allowExtensions: input?.allowExtensions,
+    extensionPresentation: input?.extensionPresentation,
     allowCategories: input?.allowCategories,
     allowLevelReveal: input?.allowLevelReveal ?? true,
   }
@@ -159,6 +207,18 @@ export interface ResolvedStudioConfig {
   firstStepsTour: boolean
   /** O Histórico do projeto do Pro (ver `StudioFeatures.projectHistory`). */
   projectHistory: boolean
+  /** O editor no jeito da faixa Faísca (ver `StudioFeatures.faisca`). */
+  faisca: boolean
+  /** Palavras ao lado das figuras (ver `StudioFeatures.blockWords`). */
+  blockWords: boolean
+  /** O editor no jeito da faixa Explorador (ver `StudioFeatures.explorador`). */
+  explorador: boolean
+  /** O editor da faixa Construtor (ver `StudioFeatures.construtor`). */
+  construtor: boolean
+  /** O editor da faixa Inventor (ver `StudioFeatures.inventor`). */
+  inventor: boolean
+  /** A janela "Trazer materiais" do Arquiteto em diante (ver `StudioFeatures.arquiteto`). */
+  arquiteto: boolean
   aiConfig: { provider?: AIProvider; model?: string; allowUserKey: boolean }
   allowedModes: readonly IDEMode[]
   previewSecurity: PreviewSecurityPolicy
@@ -200,8 +260,25 @@ export function resolveStudioConfig(
     terminal: professional ? (features?.terminal ?? true) : (features?.terminal ?? false),
     ai: ai !== false,
     professional,
-    firstStepsTour: features?.firstStepsTour ?? false,
+    firstStepsTour: (features?.firstStepsTour ?? false) && !(features?.faisca ?? false),
     projectHistory: features?.projectHistory ?? true,
+    faisca: features?.faisca ?? false,
+    blockWords: features?.blockWords ?? false,
+    explorador: (features?.explorador ?? false) && !(features?.faisca ?? false),
+    construtor:
+      (features?.construtor ?? false) &&
+      !(features?.faisca ?? false) &&
+      !(features?.explorador ?? false),
+    inventor:
+      (features?.inventor ?? false) &&
+      !(features?.faisca ?? false) &&
+      !(features?.explorador ?? false),
+    arquiteto:
+      (features?.arquiteto ?? false) &&
+      !(features?.faisca ?? false) &&
+      !(features?.explorador ?? false) &&
+      !(features?.construtor ?? false) &&
+      !(features?.inventor ?? false),
     aiConfig: {
       provider: aiObject.provider,
       model: aiObject.model,
@@ -224,6 +301,12 @@ export const STANDALONE_CONFIG: ResolvedStudioConfig = {
   professional: false,
   firstStepsTour: false,
   projectHistory: false,
+  faisca: false,
+  blockWords: false,
+  explorador: false,
+  construtor: false,
+  inventor: false,
+  arquiteto: false,
   aiConfig: { allowUserKey: true },
   allowedModes: IDE_MODES,
   previewSecurity: DEFAULT_PREVIEW_SECURITY,

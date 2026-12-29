@@ -7,19 +7,30 @@ import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue
 import { useLessonPlayer } from '@sistemazero/member-shell/components/lesson-player-context'
 import { PredictionQuiz } from '@sistemazero/member-shell/components/prediction-quiz'
 import { renderInline, renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
+import { AvisoDeFalha, Botao, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Spinner } from '@sistemazero/ui/spinner'
-import { ArrowLeft, Check, Sparkles, Timer, Trophy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Sparkles, Timer, Trophy } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { type ApiError, apiSend } from '../../lib/api'
-import { badgeInfo } from '../../lib/badge-info'
+import { badgeInfo, isStreakBadge } from '../../lib/badge-info'
 import { cn } from '../../lib/cn'
+import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import type { QuizAttemptResultView, QuizBlock, QuizQuestion, QuizStateView } from '../../lib/types'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
+import {
+  AberturaDoQuiz,
+  AlternativasDoQuiz,
+  ContagemDoQuiz,
+  figurasDoQuiz,
+  PausaDoQuiz,
+  ResultadoDoQuiz,
+} from './quiz-do-kids'
 import { QuizReview, useQuizCooldown } from './quiz-review'
 
 interface Props {
   blockId: string
+  blockRevision?: string
   content: QuizBlock
   /** Estado das tentativas vindo do GET da aula (hidrata score/cooldown). */
   quizState: QuizStateView | null
@@ -34,6 +45,7 @@ interface Props {
  * Reprovou → cooldown curto (90s, valor do members) com countdown enquadrado como
  * "hora de revisar a correção"; `passingScore` segue bloqueando
  * o "Concluir aula" (gate do backend — aqui só refletimos o estado).
+ * No Kids, a abertura, o resultado e a pausa são as telas de `quiz-do-kids.tsx`.
  */
 export function LessonQuiz(props: Props) {
   const predictionError = validatePredictionQuiz(props.content.questions)
@@ -46,8 +58,19 @@ export function LessonQuiz(props: Props) {
     <ClassicLessonQuiz {...props} />
   )
 }
-function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
+function ClassicLessonQuiz(props: Props) {
   const player = useLessonPlayer()
+  return (
+    <LessonQuizSession
+      key={`${player?.viewerId ?? 'preview'}:${player?.lessonId ?? ''}:${props.blockId}:${JSON.stringify(props.content)}`}
+      {...props}
+    />
+  )
+}
+function LessonQuizSession({ blockId, blockRevision, content, quizState }: Props) {
+  const operation = useRef(new PendingLearningOperation())
+  const player = useLessonPlayer()
+  const noKids = usePecasDoKids()
   // Nos cursos para pais (`helpLinks: false`) o "Como fazer" vira texto: sem caminho de volta.
   const helpLinks = player?.helpLinks !== false
   const helpReturnPath =
@@ -101,11 +124,17 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
     setError(null)
     try {
       const body = Object.fromEntries(questions.map((q) => [q.id, [answers[q.id] ?? '']]))
+      const command = operation.current.capture(
+        `${player?.viewerId}:${player?.lessonId}:${blockId}`,
+        { revision: blockRevision, answers: body },
+      )
       const res = await apiSend<QuizAttemptResultView>(
         `/api/members/lessons/${encodeURIComponent(player?.lessonId ?? '')}/blocks/${encodeURIComponent(blockId)}/quiz-attempts`,
         'POST',
-        { answers: body },
+        command,
+        { 'x-sz-viewer': player?.viewerId ?? '' },
       )
+      operation.current.confirmed(command.operationId)
       setResult(res)
       if (res.passed) {
         // Aprovado destrava o "Concluir aula" (gate do backend) → re-render da página.
@@ -116,6 +145,10 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
       if (apiErr?.code === 'QUIZ_COOLDOWN') {
         if (apiErr.retryAvailableAt) setCooldownUntil(apiErr.retryAvailableAt)
         setError('Aguarde o tempo de espera para refazer o quiz.')
+      } else if (apiErr?.code === 'LEARNING_CONFLICT') {
+        setError(
+          'Esta revisão mudou. Atualize a página e inicie uma nova tentativa com as perguntas atuais.',
+        )
       } else {
         setError('Não foi possível enviar as respostas. Tente de novo.')
       }
@@ -132,6 +165,39 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
     setCooldownUntil(null)
     setError(null)
   }
+
+  if (noKids && (passed || result))
+    return (
+      <ResultadoDoQuiz
+        perguntas={questions}
+        respostas={answers}
+        resultado={result}
+        nota={lastScore}
+        passou={passed}
+        meta={passingScore}
+        espera={cooldownLeft}
+        linkDaAjuda={{ helpReturnPath, helpLinks }}
+        onDeNovo={retry}
+      />
+    )
+  if (noKids && cooldownLeft !== null)
+    return (
+      <PausaDoQuiz
+        total={questions.length}
+        nota={lastScore}
+        meta={passingScore}
+        espera={cooldownLeft}
+      />
+    )
+  if (noKids && phase === 'intro')
+    return (
+      <AberturaDoQuiz
+        total={questions.length}
+        meta={content.passingScore ?? null}
+        ultima={lastScore}
+        onComecar={() => setPhase('steps')}
+      />
+    )
 
   // ── Aprovado (nesta visita ou em tentativa anterior) ────────────────────────
   if (passed) {
@@ -171,7 +237,7 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
               ) : null}
               {result.gamification.badgesUnlocked.map((b) => {
                 const info = badgeInfo(b.slug)
-                if (!info) return null
+                if (!info || (player?.streakHidden && isStreakBadge(b.slug))) return null
                 const Icon = info.icon
                 return (
                   <span
@@ -351,24 +417,36 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-[1.25rem] bg-background p-5 md:p-6">
-      {/* Segmentos de progresso (um por pergunta, estilo Duolingo). */}
-      <div className="flex items-center gap-1.5" aria-hidden="true">
-        {questions.map((q, i) => (
-          <span
-            key={q.id}
-            className={cn(
-              'h-2 flex-1 rounded-full transition-colors',
-              i < step && 'bg-(--kids-lime)',
-              i === step && 'bg-primary',
-              i > step && 'bg-muted',
-            )}
-          />
-        ))}
-      </div>
-      <p className="text-muted-foreground text-xs">
-        Pergunta {step + 1} de {questions.length}
-      </p>
+    <div
+      className={
+        noKids
+          ? 'flex flex-col gap-[calc(var(--fx-vao)*0.7)]'
+          : 'flex flex-col gap-5 rounded-[1.25rem] bg-background p-5 md:p-6'
+      }
+    >
+      {noKids ? (
+        <ContagemDoQuiz passo={step} total={questions.length} />
+      ) : (
+        <>
+          {/* Segmentos de progresso (um por pergunta, estilo Duolingo). */}
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            {questions.map((q, i) => (
+              <span
+                key={q.id}
+                className={cn(
+                  'h-2 flex-1 rounded-full transition-colors',
+                  i < step && 'bg-(--kids-lime)',
+                  i === step && 'bg-primary',
+                  i > step && 'bg-muted',
+                )}
+              />
+            ))}
+          </div>
+          <p className="text-muted-foreground text-xs">
+            Pergunta {step + 1} de {questions.length}
+          </p>
+        </>
+      )}
 
       {/* ⭐ A pergunta é uma FALA do Zappy (07/10/2026): o balão tem o "Ouvir", que lê o
           enunciado e cada alternativa com a letra da carta ("Letra A: …"), para quem ainda não
@@ -393,89 +471,136 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
         }
       >
         {/* Enunciado em markdown (negrito/títulos/listas/imagens); sz-display dá a fonte da marca. */}
-        <div className="lesson-prose sz-display text-lg md:text-xl">{promptNode}</div>
+        <div className={cn('lesson-prose', !noKids && 'sz-display text-lg md:text-xl')}>
+          {promptNode}
+        </div>
       </DialogueBlockView>
 
-      <div
-        ref={groupRef}
-        role="radiogroup"
-        aria-label={question.prompt}
-        onKeyDown={onRadioKeyDown}
-        className="flex flex-col gap-3"
-      >
-        {question.choices.map((choice, ci) => {
-          const selected = chosen === choice.id
-          return (
-            <button
-              key={choice.id}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              tabIndex={ci === rovingIndex ? 0 : -1}
-              disabled={submitting}
-              onClick={() => setAnswers((a) => ({ ...a, [question.id]: choice.id }))}
-              // A carta de resposta tem o 3D do Brilliant (`.kids-3d`): a borda de baixo
-              // cinza, e na cor de ação quando escolhida. O ✓ e o quadradinho cheio da letra
-              // seguem sendo o sinal da escolha sem depender da cor (WCAG 1.4.1).
-              className={cn(
-                'kids-3d flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left font-semibold text-base',
-                selected
-                  ? 'kids-3d--acao border-primary bg-(--kids-cyan-tint) text-primary'
-                  : 'border-border bg-card hover:border-ring/60',
-              )}
-            >
-              <span
+      {noKids ? (
+        <AlternativasDoQuiz
+          rotulo={question.prompt}
+          opcoes={
+            (player?.creatorBand === 'faisca' ? figurasDoQuiz(question) : null) ??
+            question.choices.map((choice, ci) => ({ id: choice.id, texto: choiceNodes[ci] }))
+          }
+          escolhida={chosen}
+          desligadas={submitting}
+          onEscolher={(id) => setAnswers((a) => ({ ...a, [question.id]: id }))}
+        />
+      ) : (
+        <div
+          ref={groupRef}
+          role="radiogroup"
+          aria-label={question.prompt}
+          onKeyDown={onRadioKeyDown}
+          className="flex flex-col gap-3"
+        >
+          {question.choices.map((choice, ci) => {
+            const selected = chosen === choice.id
+            return (
+              <button
+                key={choice.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                tabIndex={ci === rovingIndex ? 0 : -1}
+                disabled={submitting}
+                onClick={() => setAnswers((a) => ({ ...a, [question.id]: choice.id }))}
+                // A carta de resposta tem o 3D do Brilliant (`.kids-3d`): a borda de baixo
+                // cinza, e na cor de ação quando escolhida. O ✓ e o quadradinho cheio da letra
+                // seguem sendo o sinal da escolha sem depender da cor (WCAG 1.4.1).
                 className={cn(
-                  'grid size-8 shrink-0 place-items-center rounded-xl border-2 font-bold text-sm [font-family:var(--font-display)]',
+                  'kids-3d flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left font-semibold text-base',
                   selected
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-border text-muted-foreground',
+                    ? 'kids-3d--acao border-primary bg-(--kids-cyan-tint) text-primary'
+                    : 'border-border bg-card hover:border-ring/60',
                 )}
               >
-                {letraDaAlternativa(ci)}
-              </span>
-              {/* Opção: markdown INLINE (negrito/itálico/código/imagens) — o <button>
-                  só aceita conteúdo inline; `plainLinks` evita aninhar <a> num <button>.
-                  Pré-renderizado e memoizado por pergunta (não re-parseia ao selecionar). */}
-              <span className="flex-1 [&_img]:my-1 [&_img]:max-h-40 [&_img]:rounded-lg [&_img]:align-middle">
-                {choiceNodes[ci]}
-              </span>
-              {selected ? <Check className="size-5 shrink-0" strokeWidth={3} /> : null}
+                <span
+                  className={cn(
+                    'grid size-8 shrink-0 place-items-center rounded-xl border-2 font-bold text-sm [font-family:var(--font-display)]',
+                    selected
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border text-muted-foreground',
+                  )}
+                >
+                  {letraDaAlternativa(ci)}
+                </span>
+                {/* Opção: markdown INLINE (negrito/itálico/código/imagens) — o <button>
+                    só aceita conteúdo inline; `plainLinks` evita aninhar <a> num <button>.
+                    Pré-renderizado e memoizado por pergunta (não re-parseia ao selecionar). */}
+                <span className="flex-1 [&_img]:my-1 [&_img]:max-h-40 [&_img]:rounded-lg [&_img]:align-middle">
+                  {choiceNodes[ci]}
+                </span>
+                {selected ? <Check className="size-5 shrink-0" strokeWidth={3} /> : null}
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {noKids ? (
+        <>
+          {error ? <AvisoDeFalha>{error}</AvisoDeFalha> : null}
+          <div className="kz-acoes justify-center">
+            <Botao
+              papel="terminar"
+              grande
+              icone={isLast ? Check : ArrowRight}
+              iconeNoFim={!isLast}
+              ocupado={submitting && 'Conferindo'}
+              disabled={!chosen}
+              onClick={() => (isLast ? void submit() : setStep((s) => s + 1))}
+            >
+              {isLast ? 'Responder' : 'Próxima pergunta'}
+            </Botao>
+            {step > 0 ? (
+              <Botao
+                papel="outro"
+                icone={ArrowLeft}
+                grande
+                disabled={submitting}
+                onClick={() => setStep((s) => s - 1)}
+              >
+                Voltar
+              </Botao>
+            ) : null}
+          </div>
+        </>
+      ) : (
+        <>
+          {error ? (
+            <p role="alert" className="text-destructive text-sm">
+              {error}
+            </p>
+          ) : null}
+
+          <div className="flex items-center justify-between gap-3">
+            {step > 0 ? (
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => setStep((s) => s - 1)}
+                className="inline-flex h-11 items-center gap-1.5 rounded-full border-2 border-border px-5 font-semibold text-muted-foreground text-sm transition-colors hover:text-foreground"
+              >
+                <ArrowLeft className="size-4" />
+                Voltar
+              </button>
+            ) : (
+              <span />
+            )}
+            <button
+              type="button"
+              disabled={!chosen || submitting}
+              onClick={() => (isLast ? void submit() : setStep((s) => s + 1))}
+              className="sz-btn-gradient h-11 px-7 disabled:pointer-events-none disabled:opacity-50"
+            >
+              {submitting ? <Spinner /> : null}
+              {isLast ? 'Responder' : 'Próxima pergunta'}
             </button>
-          )
-        })}
-      </div>
-
-      {error ? (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      ) : null}
-
-      <div className="flex items-center justify-between gap-3">
-        {step > 0 ? (
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => setStep((s) => s - 1)}
-            className="inline-flex h-11 items-center gap-1.5 rounded-full border-2 border-border px-5 font-semibold text-muted-foreground text-sm transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" />
-            Voltar
-          </button>
-        ) : (
-          <span />
-        )}
-        <button
-          type="button"
-          disabled={!chosen || submitting}
-          onClick={() => (isLast ? void submit() : setStep((s) => s + 1))}
-          className="sz-btn-gradient h-11 px-7 disabled:pointer-events-none disabled:opacity-50"
-        >
-          {submitting ? <Spinner /> : null}
-          {isLast ? 'Responder' : 'Próxima pergunta'}
-        </button>
-      </div>
+          </div>
+        </>
+      )}
     </div>
   )
 }

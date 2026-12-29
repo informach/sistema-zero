@@ -1,0 +1,13 @@
+/* ============================================================
+   A FERRAMENTA ABERTA (Pinta, Molda e Estúdio da Faísca e do Explorador): enquanto o editor está
+   aberto (`useFaiscaToolHost` marca o <html>), o menu do Kids sai. O aviso de tempo de uso, as
+   festas e a faixa do suporte continuam aparecendo. Fora de camada, para vencer as utilitárias do
+   `<main>`. Tela da plataforma não usa: nelas o menu fica sempre à vista no computador.
+   ============================================================ */
+html[data-faisca-tela-cheia] .kids-shell-row > :not(:has(> main)),
+html[data-faisca-tela-cheia] .kids-shell-row > :has(> main) > :not(main) {
+  display: none;
+}
+html[data-faisca-tela-cheia] #main-content {
+  padding-bottom: 0;
+}

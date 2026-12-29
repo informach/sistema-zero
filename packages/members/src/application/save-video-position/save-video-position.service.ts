@@ -1,4 +1,5 @@
 import { LessonNotFoundError } from '../../domain/course/course.errors'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { VideoPositionRepository } from '../../domain/ports/video-position-repository.port'
@@ -47,7 +48,14 @@ export class SaveVideoPositionService {
     await assertLessonUnlocked(this.courses, this.progress, course, lessonId, userId, privileged)
 
     const now = this.clock()
-    await this.positions.upsert(userId, lessonId, course.id, positionSeconds, now)
+    await this.positions.upsert(
+      userId,
+      lessonId,
+      course.id,
+      positionSeconds,
+      now,
+      legacyLessonFactKind(course),
+    )
     return { lessonId, positionSeconds, updatedAt: now.toISOString() }
   }
 }

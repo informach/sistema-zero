@@ -6,7 +6,6 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import type { JSX } from 'react'
 import { COPY } from '../core/copy'
-import { GALLERY_SHELL_COPY } from '../core/galleryShellCopy'
 import type { MoldaHostChrome, MoldaHostChromeStatus } from '../core/hostChrome'
 import { createMemoryPersistence } from '../state/memoryPersistence'
 import { resetMoldaPersistenceForTests } from '../state/persistence'
@@ -58,74 +57,36 @@ function app(value: MoldaHostChrome | null): JSX.Element {
 }
 
 describe('chrome do host na galeria', () => {
-  test('sem Provider nada aparece, e o cartão lilás fala do APARELHO', async () => {
+  test('sem Provider não há volta, e o fecho fala do APARELHO', async () => {
     render(app(null))
-    await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
-    expect(screen.queryByRole('button', { name: 'Esconder menu' })).toBeNull()
-    expect(screen.queryByRole('link', { name: 'Voltar para Criar' })).toBeNull()
-    expect(screen.getByRole('region', { name: GALLERY_SHELL_COPY.savedDevice(1) })).toBeDefined()
+    await screen.findByText('1 criação guardada neste aparelho')
+    expect(screen.queryByRole('link', { name: 'Voltar para Criar' }) === null).toBe(true)
   })
 
-  test('menu e seta ANTES do título; a conta em repouso vira a pílula e o lilás fala da CONTA', async () => {
-    const { value, calls } = chrome()
+  test('com a conta em dia, a volta fica no alto e o fecho fala da CONTA', async () => {
+    const { value } = chrome()
     render(app(value))
-    const heading = await screen.findByRole('heading', { level: 1, name: COPY.gallery.title })
-    const header = heading.closest('header')
-    if (!header) throw new Error('sem cabeçalho')
-    const menu = within(header).getByRole('button', { name: 'Esconder menu' })
-    expect(menu.className).toContain('sz-tool-btn-menu')
-    expect(menu.getAttribute('aria-pressed')).toBe('false')
-    expect(menu.getAttribute('data-tooltip')).toBe('Esconder menu')
-    // Sem `title`: com `aria-label` ele viraria descrição e o leitor repetiria o nome.
-    expect(menu.getAttribute('title')).toBeNull()
-    const back = within(header).getByRole('link', { name: 'Voltar para Criar' })
-    expect(back.className).toContain('sz-tool-back')
-    expect(back.getAttribute('href')).toBe('/criar')
-    expect(menu.compareDocumentPosition(back)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
-    expect(back.compareDocumentPosition(heading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
-
-    const pill = within(header).getByRole('status')
-    expect(pill.className).toContain('sz-tool-status--ok')
-    expect(pill.textContent).toBe('Guardado na sua conta')
-    expect(screen.getByRole('region', { name: GALLERY_SHELL_COPY.savedAccount(1) })).toBeDefined()
-
-    fireEvent.click(menu)
-    expect(calls.toggles).toBe(1)
+    await screen.findByText('1 criação guardada na sua conta')
+    expect(screen.getByRole('link', { name: 'Voltar para Criar' }).getAttribute('href')).toBe(
+      '/criar',
+    )
   })
 
-  test('a seta: clique simples navega pelo host; com Ctrl fica com o navegador', async () => {
+  test('a volta: o clique simples navega pela casa; com Ctrl fica com o navegador', async () => {
     const { value, calls } = chrome()
     render(app(value))
-    const back = await screen.findByRole('link', { name: 'Voltar para Criar' })
-    expect(fireEvent.click(back)).toBe(false) // o clique simples é cancelado (o host navega)
+    const volta = await screen.findByRole('link', { name: 'Voltar para Criar' })
+    expect(fireEvent.click(volta)).toBe(false)
     expect(calls.navigations).toBe(1)
-    expect(fireEvent.click(back, { ctrlKey: true })).toBe(true)
+    expect(fireEvent.click(volta, { ctrlKey: true })).toBe(true)
     expect(calls.navigations).toBe(1)
   })
 
-  test('o selo do host vence a conta: com algo acontecendo, a pílula diz o que é', async () => {
+  test('sem internet, o alto diz o que está acontecendo', async () => {
     const { value } = chrome({ status: WARN })
     render(app(value))
-    const heading = await screen.findByRole('heading', { level: 1, name: COPY.gallery.title })
-    const pill = within(heading.closest('header') as HTMLElement).getByRole('status')
-    expect(pill.className).toContain('sz-tool-status--warn')
-    expect(pill.textContent).toBe(WARN.text)
-  })
-
-  test('menu escondido é marcado por aria-pressed', async () => {
-    const { value } = chrome({
-      menu: { hidden: true, label: 'Mostrar menu', onToggle: () => {} },
-    })
-    render(app(value))
-    const menu = await screen.findByRole('button', { name: 'Mostrar menu' })
-    expect(menu.getAttribute('aria-pressed')).toBe('true')
-  })
-
-  test('a seta aparece mesmo sem o menu', async () => {
-    const { value } = chrome({ menu: null })
-    render(app(value))
-    expect(await screen.findByRole('link', { name: 'Voltar para Criar' })).toBeDefined()
-    expect(screen.queryByRole('button', { name: 'Esconder menu' })).toBeNull()
+    await screen.findByText('1 criação guardada neste aparelho')
+    expect(screen.queryByTitle(WARN.text) !== null).toBe(true)
   })
 })
 
@@ -135,7 +96,7 @@ describe('chrome do host na barra do editor', () => {
     render(app(value))
     fireEvent.click(
       await screen.findByRole('button', {
-        name: COPY.a11y.assetCard('fim-de-tarde', COPY.kinds.sky.title),
+        name: 'Abrir fim-de-tarde',
       }),
     )
     const heading = await screen.findByRole('heading', { level: 1, name: 'fim-de-tarde' })
@@ -159,7 +120,7 @@ describe('chrome do host na barra do editor', () => {
     render(app(value))
     fireEvent.click(
       await screen.findByRole('button', {
-        name: COPY.a11y.assetCard('fim-de-tarde', COPY.kinds.sky.title),
+        name: 'Abrir fim-de-tarde',
       }),
     )
     const heading = await screen.findByRole('heading', { level: 1, name: 'fim-de-tarde' })

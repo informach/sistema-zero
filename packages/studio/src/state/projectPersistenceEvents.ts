@@ -31,7 +31,7 @@ export function notifyProjectChanged(id: string, deleted = false): void {
 /**
  * "Guardado na sua conta" (18/08/2026): o HOST observa TODA escrita e apagamento
  * do armazenamento local por este gancho único — é por aqui que passam o autosave
- * (`PersistenceService`), renomear/duplicar/apagar do `ProjectCard`, o import e a
+ * (`PersistenceService`), renomear, copiar e tirar da galeria, o import e a
  * sincronia de desenhos do Pinta. O host relê o snapshot por `loadProjectById(id)`
  * na hora de subir (sempre o estado mais recente). Um só ponto: componentes não
  * sabem que a nuvem existe. `null` desliga (aula, playground, testes).

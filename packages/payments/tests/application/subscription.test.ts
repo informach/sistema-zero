@@ -20,6 +20,7 @@ import {
   InMemoryWebhookInbox,
   silentLogger,
 } from '../fakes/in-memory'
+import { InMemorySubscriptionBillingRepository } from '../fakes/subscription-billing-repository'
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 const customer = {
@@ -77,6 +78,16 @@ describe('CreateSubscriptionService', () => {
     payments = new InMemoryPaymentRepository()
     planRegistry = new InMemorySubscriptionPlanRegistry()
     gateway = new FakePixGateway()
+  })
+
+  test('review009: consumer não injeta operação na assinatura antes de qualquer efeito', async () => {
+    const service = buildService({ subscriptions, payments, planRegistry, gateway })
+    await expect(
+      service.execute({ ...baseCommand, metadata: { refundOperation: null } }),
+    ).rejects.toThrow('reservados')
+    expect(gateway.subscriptionCreatedCount).toBe(0)
+    expect(subscriptions.byId.size).toBe(0)
+    expect(payments.byId.size).toBe(0)
   })
 
   test('rejeição antes do efeito é distinguida de erro de domínio após envio ao provedor', async () => {
@@ -214,7 +225,7 @@ describe('CreateSubscriptionService', () => {
     ).rejects.toBeInstanceOf(IdempotencyInFlightError)
   })
 
-  test('falha após plano externo deixa IN_FLIGHT; retry imediato não cria 2ª assinatura', async () => {
+  test('falha externa deixa execução incerta; nem TTL nem limpeza autorizam outra assinatura', async () => {
     const idempotency = new InMemoryIdempotencyStore()
     const service = buildService({ subscriptions, payments, planRegistry, gateway, idempotency })
 
@@ -229,9 +240,9 @@ describe('CreateSubscriptionService', () => {
     expect(gateway.subscriptionCreatedCount).toBe(0)
 
     idempotency.clockSkewMs = 121_000
-    const view = await service.execute(baseCommand)
-    expect(view.status).toBe('ACTIVE')
-    expect(gateway.subscriptionCreatedCount).toBe(1)
+    await idempotency.cleanupExpired()
+    await expect(service.execute(baseCommand)).rejects.toBeInstanceOf(IdempotencyInFlightError)
+    expect(gateway.subscriptionCreatedCount).toBe(0)
   })
 })
 
@@ -329,7 +340,11 @@ describe('CancelSubscriptionService', () => {
   })
 
   test('GetSubscription é escopado por consumidor', async () => {
-    const get = new GetSubscriptionService(subscriptions)
+    const get = new GetSubscriptionService(
+      subscriptions,
+      new InMemorySubscriptionOperationRepository(),
+      new InMemorySubscriptionBillingRepository(),
+    )
     expect((await get.execute('sys-a', subId)).id).toBe(subId)
     await expect(get.execute('sys-b', subId)).rejects.toThrow()
   })

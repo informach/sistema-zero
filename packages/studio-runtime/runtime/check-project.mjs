@@ -44,7 +44,8 @@ if (
   !platformProofs ||
   typeof platformProofs !== 'object' ||
   Array.isArray(platformProofs) ||
-  Object.keys(platformProofs).length > 3
+  // Dois motores 2D, três motores 3D e public/sz-assets.js.
+  Object.keys(platformProofs).length > 6
 )
   throw new Error('Prova de arquivos da plataforma inválida.')
 const platformFiles = new Set()

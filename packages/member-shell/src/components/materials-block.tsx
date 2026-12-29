@@ -1,14 +1,17 @@
 'use client'
 
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { ArrowRight, Download, ExternalLink, Play } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { downloadLessonAttachment, lessonAttachmentUrl } from '../lib/attachment-download'
 import { formatBytes, friendlyFileType } from '../lib/format'
+import { useLearningRequestInstance } from '../lib/learning-request-instance'
 import { helpLinkHref, renderMarkdown } from '../lib/markdown'
 import type { MaterialItem, MaterialsBlock } from '../lib/types'
 import { videoEmbedUrl } from '../lib/video-embed'
+import { useLessonContentLocation } from './lesson-content-location'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 
@@ -52,11 +55,24 @@ export function MaterialsBlockView({
   content: MaterialsBlock
 }) {
   const player = useLessonPlayer()
+  const contentLocation = useLessonContentLocation(),
+    location = player ?? contentLocation
   // A aula também pode desligar (cursos para pais: a biblioteca é da área da criança).
   const helpLinks = helpLinksProp && player?.helpLinks !== false
   const { material, erroDoServidor } = useLessonCopy()
+  const kids = usePecasDoKids()
+  const paraSeguir = kids ? material.baixeParaSeguir : material.obrigatorio
   const [baixando, setBaixando] = useState<string | null>(null)
   const [baixados, setBaixados] = useState<Set<string>>(() => new Set())
+  const [sessionChanged, setSessionChanged] = useState(false)
+  const capture = useLearningRequestInstance(
+    `${player?.viewerId ?? 'preview'}:${location?.lessonId ?? ''}:${blockId}:${blockRevision ?? ''}`,
+    () => {
+      setBaixando(null)
+      setBaixados(new Set())
+      setSessionChanged(true)
+    },
+  )
   const downloadKey = (itemId: string) => `${blockRevision ?? ''}:${itemId}`
   const required =
     player?.materialRequiredItems?.find((entry) => entry.blockId === blockId)?.itemIds ?? []
@@ -68,41 +84,47 @@ export function MaterialsBlockView({
     : []
 
   async function baixar(item: Extract<MaterialItem, { kind: 'file' }>) {
-    if (baixando || !player) return
+    if (baixando || !location || sessionChanged) return
+    const isCurrent = capture()
     const url = lessonAttachmentUrl(
-      player.courseSlug,
-      player.lessonId,
+      location.courseSlug,
+      location.lessonId,
       item.attachmentId,
-      required.includes(item.id) && player.viewerId && blockRevision
+      // Só o material obrigatório leva o item: o registro (que conta a conclusão e quem baixou, na
+      // Saúde do curso) não pode travar o download de um material opcional.
+      required.includes(item.id) && player?.viewerId && blockRevision
         ? { blockId, itemId: item.id, viewerId: player.viewerId, blockRevision }
         : undefined,
     )
     setBaixando(item.id)
     try {
-      const r = await downloadLessonAttachment(url, item.label ?? 'material')
+      const r = await downloadLessonAttachment(url, item.label ?? 'material', isCurrent)
+      if (!isCurrent() || (!r.ok && r.reason === 'stale')) return
       if (r.ok) {
         setBaixados((ids) => new Set(ids).add(downloadKey(item.id)))
-        if (required.includes(item.id)) player.refreshAfterLearning?.()
+        if (required.includes(item.id)) player?.refreshAfterLearning?.()
       } else if (r.reason === 'refused')
         toast.error(erroDoServidor(r, 'Não foi possível baixar o material.'))
       else {
         toast.info('O material pode abrir em outra aba. Confira se o download começou.')
         if (required.includes(item.id))
-          window.setTimeout(() => player.refreshAfterLearning?.(), 1000)
+          window.setTimeout(() => player?.refreshAfterLearning?.(), 1000)
       }
     } finally {
-      setBaixando(null)
+      if (isCurrent()) setBaixando(null)
     }
   }
 
-  // ⚠️ Sem contexto de player não existe rota de anexo — é o caso da PRÉVIA de autoria do admin,
-  // que monta o bloco fora da aula. O arquivo continua à vista (a autora precisa conferir a lista),
-  // mas o botão nasce desligado e DIZ por quê: um clique mudo ali lê como defeito.
-  const podeBaixar = player !== null
+  // Autoria isolada não possui localização de aula. Na prévia autorizada, as referências só
+  // montam a URL: o BFF reconfere a autoridade real e nenhum marcador de aluno é enviado.
+  const podeBaixar = location !== null && !sessionChanged
 
   if (content.items.length === 0) return null
   return (
-    <div className="sz-lesson-materials">
+    <div className="sz-lesson-materials" data-kids={kids || undefined}>
+      {sessionChanged ? (
+        <p role="status">A sessão mudou. Atualize a página para abrir os materiais.</p>
+      ) : null}
       {content.title ? <h3 className="sz-lesson-materials-title">{content.title}</h3> : null}
       {/* ⚠️ Com título, o `<h3>` acima já nomeia a lista; sem ele, um leitor de tela anunciaria
           "lista de 3 itens" sem dizer de quê. Nomear nos DOIS casos faria o nome ser dito duas
@@ -124,8 +146,9 @@ export function MaterialsBlockView({
                     (required.includes(item.id) && (!blockRevision || !player?.viewerId))
                   }
                   className="sz-lesson-material-action"
-                  aria-label={`${baixando === item.id ? 'Preparando download de' : baixados.has(downloadKey(item.id)) || confirmed.includes(item.id) ? 'Baixar novamente' : 'Baixar'} ${item.label ?? 'material'}${required.includes(item.id) ? ', obrigatório para avançar' : ''}`}
+                  aria-label={`${baixando === item.id ? 'Preparando download de' : baixados.has(downloadKey(item.id)) || confirmed.includes(item.id) ? 'Baixar novamente' : 'Baixar'} ${item.label ?? 'material'}${required.includes(item.id) ? `, ${paraSeguir.toLowerCase()}` : ''}`}
                 >
+                  {kids ? <CapaDoMaterial tipo={item.kind} /> : null}
                   <span className="sz-lesson-material-icon" aria-hidden>
                     {baixando === item.id ? (
                       <Spinner className="size-4" />
@@ -136,7 +159,7 @@ export function MaterialsBlockView({
                   <span className="sz-lesson-material-copy">
                     <span className="sz-lesson-material-label">{item.label}</span>
                     {required.includes(item.id) && (
-                      <span className="sz-lesson-material-required">Obrigatório para avançar</span>
+                      <span className="sz-lesson-material-required">{paraSeguir}</span>
                     )}
                     <span className="sz-lesson-material-meta">
                       {podeBaixar ? descricaoDoArquivo(item) : material.baixaNaAula}
@@ -172,6 +195,7 @@ export function MaterialsBlockView({
                   className="sz-lesson-material-action"
                   {...(isHelpLink(item.url) ? { 'data-sz-help-link': '' } : {})}
                 >
+                  {kids ? <CapaDoMaterial tipo={item.kind} /> : null}
                   <span className="sz-lesson-material-icon" aria-hidden>
                     {isHelpLink(item.url) ? (
                       <ArrowRight className="size-4" />
@@ -180,6 +204,11 @@ export function MaterialsBlockView({
                     )}
                   </span>
                   <span className="sz-lesson-material-label">{item.label}</span>
+                  {kids ? (
+                    <span className="sz-lesson-material-cta" aria-hidden>
+                      Abrir
+                    </span>
+                  ) : null}
                   {/* ⚠️ SÓ para o leitor de tela. MEDIDO num celular de 390px: visível, "abre em outra
                       aba" ocupa 120px e o NOME do link fica com 108 — o aviso maior que a coisa. O
                       ícone de link externo já diz isso a quem enxerga. */}
@@ -255,6 +284,23 @@ function MaterialVideo({ item }: { item: Extract<MaterialItem, { kind: 'video' }
       </div>
       {item.label ? <figcaption>{item.label}</figcaption> : null}
     </figure>
+  )
+}
+
+/** A ficha representa um arquivo ou link, sem abrir uma URL externa para gerar uma miniatura. */
+function CapaDoMaterial({ tipo }: { tipo: 'file' | 'link' }) {
+  return (
+    <span className="kz-material-capa" aria-hidden>
+      {tipo === 'file' ? (
+        <>
+          <i />
+          <i />
+          <i />
+        </>
+      ) : (
+        <ExternalLink />
+      )}
+    </span>
   )
 }
 

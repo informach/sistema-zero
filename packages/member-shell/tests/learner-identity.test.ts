@@ -33,14 +33,19 @@ describe('learner identity across communities', () => {
     })
     expect(learnerIdentity(child, 'adult')).toBeNull()
   })
-  test('absent, inactive and parent sessions cannot become adult learners', () => {
+  test('absent, inactive and Kids-context sessions cannot become adult learners', () => {
     expect(learnerIdentity(null, 'adult')).toBeNull()
     expect(learnerIdentity({ ...account, status: 'blocked' }, 'adult')).toBeNull()
     expect(
       learnerIdentity(
         {
           ...account,
-          kids: { kind: 'parent', authenticatedAt: 1, sessionId: crypto.randomUUID() },
+          kids: {
+            kind: 'student',
+            sessionId: crypto.randomUUID(),
+            deviceId: crypto.randomUUID(),
+            grantId: crypto.randomUUID(),
+          },
         },
         'adult',
       ),

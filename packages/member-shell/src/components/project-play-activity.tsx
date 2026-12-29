@@ -5,16 +5,23 @@ import {
   type ProjectPlayActivity,
   projectPlayComplete,
 } from '@sistemazero/core/learning'
-import { StudioProjectPlayer } from '@sistemazero/studio/player'
+import {
+  projectUses3DArrows,
+  StudioProjectPlayer,
+  useTouchInput,
+  VirtualGamepad,
+} from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
-import { Button } from '@sistemazero/ui/button'
+import { Botao, BotaoComFigura, RotuloDaAtividade, usePecasDoKids } from '@sistemazero/ui/kids'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import { Expand, Minimize2, RotateCcw } from 'lucide-react'
+import { Check, Expand, Gamepad2, Minimize2, RotateCcw } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { inertOutside } from '../lib/inert-outside'
 import { useReportActivityExpanded } from '../lib/lesson-activity-expansion'
+import { BotaoDaBarra } from './atividade/botao'
 import { useLearningPresentation } from './learning-execution-context'
 import { useLessonCopy } from './lesson-copy-context'
+import { useLessonPlayer } from './lesson-player-context'
 import { EXPANDED_EXIT_ATTR, LESSON_FLOAT_ROOT_ATTR, LessonVideoToggle } from './lesson-video-float'
 
 export function clickedProjectPlayTarget(
@@ -54,6 +61,8 @@ export function ProjectPlayActivityView({
 }) {
   const { voltarDaAmpliacao } = useLessonCopy()
   const presentation = useLearningPresentation()
+  const faisca = useLessonPlayer()?.creatorBand === 'faisca'
+  const touch = useTouchInput()
   const iframe = useRef<HTMLIFrameElement>(null)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -80,6 +89,12 @@ export function ProjectPlayActivityView({
       return null
     }
   })
+  const placar =
+    usePecasDoKids() && activity.completion === 'participation' && project?.id === 'guarda-estrelas'
+  const [estrelas, contar] = useState(0)
+  const [conferiu, conferir] = useState(false)
+  const [dica, mostrarDica] = useState(false)
+  const [uses3DArrows] = useState(() => projectUses3DArrows(project?.ir ?? null))
   const sendPointer = useCallback(
     (target: ProjectPlayActivity['targets'][number]) => {
       iframe.current?.contentWindow?.postMessage(
@@ -96,23 +111,36 @@ export function ProjectPlayActivityView({
     [activity.stage.width, activity.stage.height],
   )
 
+  const recordParticipation = useCallback(() => {
+    if (
+      activity.completion !== 'participation' ||
+      projectPlayComplete(activity, current.current.answers)
+    )
+      return
+    const next = { ...current.current.answers, participated: true }
+    current.current.answers = next
+    current.current.onChange(next)
+  }, [activity])
+
   useEffect(() => {
     const receive = (event: MessageEvent<unknown>) => {
       if (!iframe.current?.contentWindow || event.source !== iframe.current.contentWindow) return
       if (typeof event.data !== 'object' || event.data === null || !('type' in event.data)) return
+      if (placar && event.data.type === 'sz:cena-viva-placar') {
+        const valor = 'estrelas' in event.data ? event.data.estrelas : null
+        if (typeof valor === 'number' && Number.isSafeInteger(valor) && valor >= 0 && valor <= 3) {
+          contar(valor)
+          conferir(false)
+          mostrarDica(false)
+        }
+        return
+      }
       if (event.data.type === 'sz:escape') {
         setInlineHeight(null)
         return
       }
       if (activity.completion === 'participation') {
-        if (
-          event.data.type !== 'sz:game-interaction' ||
-          projectPlayComplete(activity, current.current.answers)
-        )
-          return
-        const next = { ...current.current.answers, participated: true }
-        current.current.answers = next
-        current.current.onChange(next)
+        if (event.data.type === 'sz:game-interaction') recordParticipation()
         return
       }
       if (event.data.type === 'sz:g2d:ready') {
@@ -139,7 +167,7 @@ export function ProjectPlayActivityView({
     }
     window.addEventListener('message', receive)
     return () => window.removeEventListener('message', receive)
-  }, [activity, sendPointer, round])
+  }, [activity, sendPointer, round, recordParticipation, placar])
 
   useReportActivityExpanded(expanded)
   useEffect(() => {
@@ -151,6 +179,9 @@ export function ProjectPlayActivityView({
   }, [expanded, workspace])
 
   function restart() {
+    contar(0)
+    conferir(false)
+    mostrarDica(false)
     roundFound.current = []
     readyWindow.current = null
     setReady(false)
@@ -180,22 +211,29 @@ export function ProjectPlayActivityView({
         <div className="sz-activity-workspace-card sz-project-play-card">
           {/* Título e ações na MESMA linha, como na cena e no Estúdio; quebra só sem espaço. */}
           <div className="sz-project-play-header">
-            <div className="sz-project-play-heading">{header}</div>
+            <div className="sz-project-play-heading">
+              {placar ? (
+                <>
+                  <div aria-hidden="true">
+                    <RotuloDaAtividade icone={Gamepad2} cor="verde">
+                      Jogue
+                    </RotuloDaAtividade>
+                  </div>
+                  <div className="sr-only">{header}</div>
+                </>
+              ) : (
+                header
+              )}
+            </div>
             <div className="sz-project-play-actions">
               <LessonVideoToggle expanded={expanded} className="min-h-11" />
-              <Button
-                type="button"
-                variant="outline"
-                className="min-h-11"
-                disabled={!ready && !failed}
-                onClick={restart}
-              >
-                <RotateCcw className="size-4" aria-hidden />
-                Jogar de novo
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
+              {!placar && (
+                <BotaoDaBarra icone={RotateCcw} disabled={!ready && !failed} onClick={restart}>
+                  Jogar de novo
+                </BotaoDaBarra>
+              )}
+              <BotaoDaBarra
+                icone={expanded ? Minimize2 : Expand}
                 aria-expanded={expanded}
                 hidden={presentation.keepLessonVisible}
                 // O vídeo flutuante da aula começa abaixo da saída, nunca por cima dela.
@@ -204,15 +242,9 @@ export function ProjectPlayActivityView({
                   event.currentTarget.focus({ preventScroll: true })
                   setInlineHeight(expanded ? null : (workspace.current?.offsetHeight ?? 0))
                 }}
-                className="min-h-11"
               >
-                {expanded ? (
-                  <Minimize2 className="size-4" aria-hidden />
-                ) : (
-                  <Expand className="size-4" aria-hidden />
-                )}
                 {expanded ? voltarDaAmpliacao : 'Ampliar jogo'}
-              </Button>
+              </BotaoDaBarra>
             </div>
           </div>
           <div className="sz-project-play-stage-area">
@@ -232,15 +264,76 @@ export function ProjectPlayActivityView({
                 project={project}
                 originAdapter={presentation.projectOriginAdapter}
                 title={project.name}
+                // A aula manda tocar na bandeira verde: antes do toque, nada acontece.
+                waitForFlag
                 onError={() => setFailed(true)}
                 onReady={() => setReady(true)}
               />
             </div>
           </div>
+          {faisca && touch && uses3DArrows && ready && !failed && (
+            <VirtualGamepad
+              directionBar
+              onTrustedPress={recordParticipation}
+              onInput={(input) =>
+                iframe.current?.contentWindow?.postMessage({ type: 'sz:gamepad', ...input }, '*')
+              }
+            />
+          )}
           {failed && (
             <p role="alert">
               Não foi possível carregar o jogo. Aperte Jogar de novo para tentar novamente.
             </p>
+          )}
+          {placar && (
+            <div className="kz-experimento">
+              <p className="kz-nome text-center" aria-live="polite">
+                {['Toque na estrela.', 'Mais duas!', 'Só mais uma!', 'Placar cheio!'][estrelas]}
+              </p>
+              <div className="kz-experimento__acoes">
+                {estrelas < 3 && (
+                  <Botao papel="outro" aria-expanded={dica} onClick={() => mostrarDica(!dica)}>
+                    Dica
+                  </Botao>
+                )}
+                <BotaoComFigura acao="recomecar" disabled={!ready && !failed} onClick={restart} />
+                {!conferiu && estrelas < 3 && (
+                  <Botao papel="terminar" icone={Check} onClick={() => conferir(true)}>
+                    Conferir
+                  </Botao>
+                )}
+              </div>
+              {dica && (
+                <p className="kz-apoio">
+                  Toque na bandeira verde para começar. A estrela soma um ponto. O pássaro tira um.
+                </p>
+              )}
+              {(conferiu || estrelas === 3) && (
+                <div
+                  role="status"
+                  className="kz-experimento__resposta"
+                  data-acerto={estrelas === 3}
+                >
+                  {estrelas === 3 ? (
+                    <>
+                      <strong>Isso!</strong> Três estrelas no placar.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Quase!</strong>{' '}
+                      {
+                        ['Faltam três estrelas.', 'Faltam duas estrelas.', 'Falta uma estrela.'][
+                          estrelas
+                        ]
+                      }
+                      <Botao papel="denovo" onClick={() => conferir(false)}>
+                        Tentar de novo
+                      </Botao>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
           )}
           {children}
         </div>

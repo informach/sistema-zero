@@ -55,9 +55,11 @@ async function harness(
     resumeAuthorship: () => {},
     setMode: () => {},
     isDirty: () => false,
+    openShare: () => {},
   }
   const ref: { current: StudioHandle | null } = { current: handle }
   const received: unknown[] = []
+  const outcomes: unknown[] = []
   let refreshed = 0
   let player: LessonPlayerContextValue = {
     lessonId: 'lesson',
@@ -73,6 +75,9 @@ async function harness(
     },
     onSectionProgress: (progress) => {
       received.push(progress)
+    },
+    onProjectCheckResult: (outcome) => {
+      outcomes.push(outcome)
     },
     refreshAfterLearning: () => {
       refreshed++
@@ -97,10 +102,14 @@ async function harness(
       project = { ...project, files: { ...project.files, 'script.js': 'let changed = true' } }
       for (const listener of listeners) listener()
     })
-  const reply = (passed = true, sectionProgress?: unknown) =>
+  const reply = (passed = true, sectionProgress?: unknown, observado?: string) =>
     act(async () => {
       response.resolve(
-        Response.json({ passed, results: [{ id: 'loop', passed }], sectionProgress }),
+        Response.json({
+          passed,
+          results: [{ id: 'loop', passed, ...(observado ? { observado } : {}) }],
+          sectionProgress,
+        }),
       )
       await new Promise((resolve) => setTimeout(resolve, 20))
     })
@@ -125,7 +134,13 @@ async function harness(
       ref.current = { ...handle }
     },
     received,
+    outcomes,
     refreshed: () => refreshed,
+    /** A mesma faixa de objetivos noutra faixa etária. */
+    replaceBand: async (creatorBand: LessonPlayerContextValue['creatorBand']) => {
+      player = { ...player, creatorBand }
+      await render()
+    },
     replaceRevision: async () => {
       player = {
         ...player,
@@ -177,6 +192,33 @@ test('failed checks open the details and successful checks update the compact pr
       expect(toggle?.getAttribute('aria-expanded')).toBe(passed ? 'false' : 'true')
       expect(toggle?.textContent).toContain(passed ? '1 de 1 cumpridos' : '0 de 1 cumpridos')
       expect(h.host.querySelector('.sz-lesson-objectives-action')?.closest('[hidden]')).toBeNull()
+    } finally {
+      await h.close()
+    }
+  }
+})
+
+test('a página recebe o que o jogo mostrou em cada objetivo, quando a verificação leu', async () => {
+  for (const observado of ['3', undefined]) {
+    const h = await harness()
+    try {
+      await h.verify()
+      await h.entered.promise
+      await h.reply(false, undefined, observado)
+      expect(h.outcomes).toEqual([
+        {
+          passed: false,
+          objectives: [
+            {
+              label: 'Repita',
+              hint: null,
+              optional: false,
+              passed: false,
+              ...(observado ? { observado } : {}),
+            },
+          ],
+        },
+      ])
     } finally {
       await h.close()
     }
@@ -500,3 +542,35 @@ for (const variant of ['current', 'old-revision', 'failed', 'retired'] as const)
       await h.close()
     }
   })
+
+test('os objetivos têm Ouvir na Faísca e no Explorador, e só nelas', async () => {
+  // O botão só existe com alguma voz: aqui, a do aparelho.
+  const voz = {
+    speechSynthesis: {
+      getVoices: () => [{ lang: 'pt-BR', name: 'Voz do aparelho' }],
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      cancel: () => {},
+      speak: () => {},
+    },
+    SpeechSynthesisUtterance: class {},
+  }
+  Object.assign(window, voz)
+  const h = await harness()
+  const ouvir = () => h.host.querySelectorAll('[aria-label="Ouvir os objetivos do projeto"]').length
+  try {
+    expect(ouvir()).toBe(0)
+    for (const [faixa, botoes] of [
+      ['explorador', 1],
+      ['faisca', 1],
+      ['construtor', 0],
+      ['inventor', 0],
+    ] as const) {
+      await h.replaceBand(faixa)
+      expect(ouvir()).toBe(botoes)
+    }
+  } finally {
+    await h.close()
+    for (const nome of Object.keys(voz)) Reflect.deleteProperty(window, nome)
+  }
+})

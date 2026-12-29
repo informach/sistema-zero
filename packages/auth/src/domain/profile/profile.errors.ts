@@ -24,6 +24,20 @@ export class ProfileCreationConflictError extends DomainError {
   }
 }
 
+export class ProfileDetailsVersionConflictError extends DomainError {
+  readonly code = 'PROFILE_DETAILS_VERSION_CONFLICT'
+  constructor() {
+    super('O cadastro foi alterado. Atualize a página antes de salvar novamente.')
+  }
+}
+
+export class ProfileDetailsRequestConflictError extends DomainError {
+  readonly code = 'PROFILE_DETAILS_REQUEST_CONFLICT'
+  constructor() {
+    super('Esta tentativa de edição já foi usada com outros dados.')
+  }
+}
+
 /**
  * A equipe de suporte tentou LIGAR a fala da criança: só os responsáveis consentem. → 403.
  * Guarda do agregado (defesa em profundidade): a régua da aplicação já recusa antes, com
@@ -38,10 +52,10 @@ export class VoiceInputSupportCannotEnableError extends DomainError {
   }
 }
 
-/** Novo perfil com 18 anos completos ou mais não pertence à plataforma Kids. → 400 */
+/** Novo perfil com 25 anos completos ou mais não pertence à plataforma Kids. → 400 */
 export class ProfileAgeRestrictedError extends DomainError {
   readonly code = 'PROFILE_AGE_RESTRICTED'
   constructor() {
-    super('Esta comunidade é para crianças menores de 18 anos')
+    super('Novos alunos podem entrar no Kids até os 24 anos completos')
   }
 }

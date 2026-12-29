@@ -1,12 +1,14 @@
 import {
   isPythonCourseBlock,
+  opensPythonCreation,
   pythonCourseBlockClosure,
   pythonCourseExtensionsForBlocks,
   removePythonCourseBlocks,
 } from '@sistemazero/studio/python-course-unlocks'
 
+/** A Multiplayer block earned in a lesson or a library does not open free Python creation (MP-30). */
 export function hasPythonCourseAccess(earned: readonly string[] | null) {
-  return earned === null || earned.some(isPythonCourseBlock)
+  return earned === null || earned.some(opensPythonCreation)
 }
 
 /** The host approval is a ceiling; only an explicit staff preview has no earned-ID ceiling. */

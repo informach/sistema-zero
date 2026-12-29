@@ -1,7 +1,13 @@
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
+import {
+  appendStudioBlockVersion,
+  STUDIO_BLOCK_VERSION_NAME_MAX,
+} from '@sistemazero/core/studio/block-versions'
 import { isStudioPublicationId } from '@sistemazero/core/studio/project-format'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { encodeProjectJsonGraph } from '@sistemazero/core/studio/project-json-graph'
+import type { StudioProjectMultiplayer } from '@sistemazero/core/studio/project-multiplayer'
 import { STUDIO_PYTHON_MATERIAL_DATA_LIMITS } from '@sistemazero/core/studio/python-material-policy'
 import {
   type StudioStudentTest,
@@ -40,13 +46,14 @@ import {
   studioProBuildFileLimitError,
   type Translator,
 } from '#core'
-import type { SZIRInput } from '#ir'
+import type { SZIRInput, SZIRV2 } from '#ir'
 import { findExtension } from '#official-extensions'
 import { reconcileDrawingsFromRestoredProject } from '../asset-library/personalSync'
 import { createProProject as createProProjectFromTemplate } from '../components/code/pro-templates'
 import { pythonAssetFileExtension } from '../core/assetBinary'
 import {
   isPythonProject,
+  javaScriptProject,
   type EditableStudioProject as Project,
   type PythonProjectDocument,
   type PythonProProjectDocument,
@@ -69,6 +76,7 @@ import {
   assertProjectContentPreserved,
   CURRENT_PROJECT_FORMAT_VERSION,
   isDocumentRecord,
+  ProjectDocumentError,
   prepareProjectDocument,
   projectFormatVersion,
   retainProjectTools,
@@ -87,6 +95,7 @@ import {
 import { isPythonMaterialPath, isScene3DAssetKind } from '../core/scene3d/assets'
 import type { PlanoDeImportacaoDeCena3D } from '../core/scene3d/importar'
 import { cenasQueUsamAsset, scene3DResourceChangeIssue } from '../core/scene3d/referencias'
+import { multiplayerRemovalNeedsReview } from '../extensions/multiplayerReferences'
 import type { StudioPersistenceAdapter } from '../persistence/types'
 import {
   emptyPythonWorkspaceState,
@@ -207,6 +216,15 @@ interface ProjectStore {
   hydrateProjectState: (patch: ProjectStatePatch) => void
   unloadProject: () => void
   createProject: (name: string, initialExtensionIds?: readonly string[]) => Promise<Project>
+  /**
+   * Cria e persiste um projeto de blocos a partir de uma IR pronta (o mesmo caminho da galeria de
+   * exemplos): a nova criação da Cena Viva, que já nasce com o palco escolhido nos dados.
+   */
+  createProjectFromIR: (
+    name: string,
+    ir: SZIRV2,
+    options?: { isCurrent(): boolean; assets?: readonly ProjectAsset[] },
+  ) => Promise<Project>
   createPythonProject: (
     name: string,
     kind: 'classic' | 'pro',
@@ -219,7 +237,8 @@ interface ProjectStore {
     templateId: string,
     options?: { isCurrent(): boolean },
   ) => Promise<Project>
-  duplicateProject: (id: string) => Promise<Project | null>
+  /** `options.name`: o nome da cópia (a Faísca dá "Zappy na praia 2"); sem ele, "<nome> (cópia)". */
+  duplicateProject: (id: string, options?: { name?: string }) => Promise<Project | null>
   deleteProject: (id: string) => Promise<void>
   renameProject: (id: string, name: string) => Promise<void>
   importProjectFromJSON: (
@@ -336,6 +355,31 @@ interface ProjectStore {
    * a chave do projeto. Bumpa `updatedAt`, como qualquer edição. Devolve erro legível ou `null`.
    */
   setStudentTests: (tests: StudioStudentTest[]) => string | null
+  /**
+   * "Guardar esta versão" (Construtor e Explorador): guarda os blocos de AGORA no próprio projeto
+   * (`blockVersions`), com o nome e a data, tirando as mais antigas quando passa dos tetos. Só no
+   * clássico em JavaScript, com os blocos já carregados. Devolve erro legível ou `null`.
+   */
+  saveBlockVersion: (name: string, now?: number) => string | null
+  /**
+   * "Voltar a esta versão": guarda os blocos de agora como uma versão nova ("Antes de voltar…") e
+   * troca os blocos pelos da versão escolhida, numa edição só (o editor recarrega os blocos e
+   * refaz o código). Devolve erro legível ou `null`.
+   */
+  restoreBlockVersion: (versionId: string, now?: number) => string | null
+  /**
+   * Guarda ou apaga (`null`) o registro Multiplayer do projeto (formato 3), depois da conferência
+   * completa. Bumpa `updatedAt`: a conta sincroniza pela data. Remover a extensão NÃO apaga o
+   * registro, para o desfazer continuar funcionando. Devolve erro legível ou `null`.
+   */
+  setMultiplayer: (record: StudioProjectMultiplayer | null) => Promise<string | null>
+  /**
+   * MP-31: leva o registro Multiplayer ao motor que o projeto tem agora (depois de a loja trocar o
+   * motor), com o mapa explícito dos ids e a cópia do registro anterior; pôr o motor anterior de
+   * volta devolve o registro de antes. O código não muda. Devolve a frase da recusa (o lugar e o
+   * que trocar) ou `null`; na recusa, nada muda. Ver `core/multiplayerEngineSwitch.ts`.
+   */
+  switchMultiplayerEngine: () => Promise<string | null>
   // --- Modo profissional (project.kind === 'pro') ---
   /** Cria arquivo na árvore pro. Devolve mensagem de erro ou null se ok. */
   addProFile: (path: string) => string | null
@@ -387,6 +431,10 @@ export interface NewAssetInput {
   height?: number
   /** `lesson-art` só nasce do HOST (o desenho da vaga de arte); por aqui entra como `upload`. */
   source?: ProjectAsset['source']
+  /** `microphone`: o som saiu do gravador do Estúdio (a fala da criança). Só vale em `audio`. */
+  capture?: ProjectAsset['capture']
+  /** O desenho é um fundo (ver `ProjectAsset.background`). Só vale em imagem. */
+  background?: boolean
   libId?: string
   libRevision?: number
   /** Origem da criação quando `libId` é `personal:<id>` (ver `ProjectAsset.libOrigin`). */
@@ -440,6 +488,31 @@ export interface UpdateAssetImageInput {
   /** Revisão dos bytes na biblioteca pessoal. */
   libRevision?: number
   pintaImage?: unknown
+  /** Marca o desenho como fundo (nunca tira a marca; ver `ProjectAsset.background`). */
+  background?: true
+}
+
+/** As versões dos blocos valem no clássico em JavaScript, com os blocos carregados, para o autor. */
+function blockVersionsUnavailable(p: Project | null, access: 'author' | 'observer'): string | null {
+  if (!p) return 'Nenhum projeto carregado.'
+  if (access !== 'author') return 'Este projeto está em observação.'
+  if (p.kind === 'pro' || isPythonProject(p)) return 'As versões valem nos projetos de blocos.'
+  if (javaScriptProject(p)?.bridgeCodeAhead)
+    return 'Volte para os blocos antes de guardar uma versão.'
+  if (p.blocksState == null) return 'Espere os blocos carregarem e tente de novo.'
+  return null
+}
+
+function newBlockVersion(name: string, blocksState: unknown, now: number) {
+  const trimmed = name.trim().slice(0, STUDIO_BLOCK_VERSION_NAME_MAX)
+  const copy = copyStudioProjectJson(blocksState)
+  if (!trimmed || !copy || typeof copy !== 'object' || Array.isArray(copy)) return null
+  return {
+    id: ulid(),
+    name: trimmed,
+    createdAt: now,
+    blocksState: copy as Record<string, unknown>,
+  }
 }
 
 function bump<T extends Project>(p: T): T {
@@ -526,7 +599,7 @@ export function isBlockTypeKnown(type: string, installedExtensions: InstalledExt
 
 /**
  * O nome que a criança lê (Jogo 2D), nunca o id interno (game-2d); id desconhecido volta como
- * veio. Mora aqui porque o `ImportButton` já carrega esta store sob demanda: um `import()` próprio
+ * veio. Mora aqui porque trazer um arquivo já carrega esta store sob demanda: um `import()` próprio
  * do catálogo partiria o pacote da lista em mais um arquivo (`initialBundleBudget.test.ts`).
  */
 export function extensionDisplayName(id: string): string {
@@ -771,6 +844,15 @@ export function createProjectStore(
         assertProjectCreationScope(scope)
         return p
       },
+      createProjectFromIR: async (name, ir, options) => {
+        const scope = captureProjectStorageScope()
+        const { buildProjectFromIR } = await import('../projects/projectFromIR')
+        if (options && !options.isCurrent()) throw new Error('A criação foi cancelada.')
+        const p = buildProjectFromIR(sanitizeProjectName(name), ir, { assets: options?.assets })
+        await persistProject(p, {}, scope)
+        assertProjectCreationScope(scope)
+        return p
+      },
       createPythonProject: async (name, kind, context, options) => {
         const scope = captureProjectStorageScope()
         const assertCurrent = () => {
@@ -805,7 +887,7 @@ export function createProjectStore(
         assertCurrent()
         return p
       },
-      duplicateProject: async (id) => {
+      duplicateProject: async (id, options) => {
         const scope = captureProjectStorageScope()
         const source = await loadSanitizedProjectById(id, scope)
         if (!source) return null
@@ -813,7 +895,9 @@ export function createProjectStore(
         const copy: Project = {
           ...withoutProjectPublication(source),
           id: ulid(),
-          name: `${source.name.slice(0, 192)} (cópia)`,
+          name: options?.name
+            ? sanitizeProjectName(options.name)
+            : `${source.name.slice(0, 192)} (cópia)`,
           createdAt: now,
           updatedAt: now,
         }
@@ -1233,6 +1317,23 @@ export function createProjectStore(
         const p = get().project
         if (!p || isPythonProject(p)) return
         if (p.installedExtensions.some((e) => e.id === id)) return
+        const composition = inspectExtensionRoles([
+          ...p.installedExtensions.map((entry) => entry.id),
+          id,
+        ])
+        if (!composition.ok)
+          throw new ProjectDocumentError(
+            'invalid-document',
+            composition.diagnostics.map((issue) => issue.message).join(' '),
+            '$.installedExtensions',
+          )
+        const definition = findExtension(id)
+        if (!definition || definition.manifest.version !== version)
+          throw new ProjectDocumentError(
+            'migration-pending',
+            'Esta extensão ou versão ainda não está disponível. Seu projeto foi preservado.',
+            '$.installedExtensions',
+          )
         const entry: InstalledExtension = { id, version, installedAt: Date.now() }
         const ir = p.ir
           ? {
@@ -1251,6 +1352,22 @@ export function createProjectStore(
       removeExtension: (id) => {
         const p = get().project
         if (!p || isPythonProject(p)) return
+        if (!p.installedExtensions.some((entry) => entry.id === id)) return
+        const remaining = p.installedExtensions.filter((entry) => entry.id !== id)
+        const composition = inspectExtensionRoles(remaining.map((entry) => entry.id))
+        if (!composition.ok)
+          throw new ProjectDocumentError(
+            'invalid-document',
+            composition.diagnostics.map((issue) => issue.message).join(' '),
+            '$.installedExtensions',
+          )
+        if (id === 'multiplayer' && multiplayerRemovalNeedsReview(p)) {
+          throw new ProjectDocumentError(
+            'invalid-document',
+            'Confira o código e remova as referências de Multiplayer antes de retirar a extensão. Seu projeto foi preservado.',
+            '$.installedExtensions',
+          )
+        }
         set({
           project: bump({
             ...p,
@@ -1561,7 +1678,11 @@ export function createProjectStore(
           kind,
           dataUrl: input.dataUrl,
           source: input.source === 'library' ? 'library' : 'upload',
+          ...(kind === 'audio' && input.capture === 'microphone'
+            ? { capture: 'microphone' as const }
+            : {}),
           ...(license ? { license } : {}),
+          ...(isImage && input.background === true ? { background: true as const } : {}),
           ...(isImage && typeof input.width === 'number' && input.width > 0
             ? { width: input.width }
             : {}),
@@ -1741,6 +1862,7 @@ export function createProjectStore(
               canonicalJson(target.tilemapFront ?? null) ===
                 canonicalJson(image.tilemapFront ?? null)) &&
           (libRevision === undefined || target.libRevision === libRevision) &&
+          (image.background !== true || target.background === true || target.kind !== 'image') &&
           (pintaImage === undefined ||
             canonicalJson(target.pintaImage ?? null) === canonicalJson(pintaImage))
         ) {
@@ -1817,6 +1939,7 @@ export function createProjectStore(
         // nome na biblioteca de propósito (o "Adicionar ao projeto" sufixa `-2`).
         const next: ProjectAsset = {
           ...target,
+          ...(image.background === true && target.kind === 'image' ? { background: true } : {}),
           dataUrl: image.dataUrl,
           ...(width ? { width } : {}),
           ...(height ? { height } : {}),
@@ -1968,6 +2091,114 @@ export function createProjectStore(
         if (p.coverAssetName === target.name) return null
         set({
           project: bump({ ...p, coverAssetName: target.name }),
+          isDirty: true,
+          saveError: null,
+        })
+        return null
+      },
+      setMultiplayer: async (record) => {
+        const readOnly = () =>
+          get().editingAccess === 'author' ? null : 'Este projeto está aberto somente para leitura.'
+        const denied = readOnly()
+        if (denied) return denied
+        const id = get().project?.id
+        if (!id) return 'Nenhum projeto carregado.'
+        const scope = captureProjectStorageScope()
+        try {
+          const { assertMultiplayerRecord, projectWithMultiplayer } = await import(
+            '../core/multiplayerProject'
+          )
+          const checked = record === null ? null : await assertMultiplayerRecord(record)
+          assertProjectCreationScope(scope)
+          // A edição feita durante a conferência fica: o registro entra no projeto de AGORA.
+          const p = get().project
+          if (p?.id !== id) return 'O projeto aberto mudou. Nada foi guardado.'
+          const changed = readOnly()
+          if (changed) return changed
+          if (!checked && p.multiplayer === undefined) return null
+          if (isPythonProject(p)) return commitPython(projectWithMultiplayer(p, checked))
+          set({
+            project: bump(projectWithMultiplayer(p, checked)),
+            isDirty: true,
+            saveError: null,
+          })
+          return null
+        } catch (error) {
+          return error instanceof Error ? error.message : 'Não foi possível guardar o Multiplayer.'
+        }
+      },
+      switchMultiplayerEngine: async () => {
+        const readOnly = () =>
+          get().editingAccess === 'author' ? null : 'Este projeto está aberto somente para leitura.'
+        const denied = readOnly()
+        if (denied) return denied
+        const start = get().project
+        if (!start) return 'Nenhum projeto carregado.'
+        const scope = captureProjectStorageScope()
+        try {
+          const [{ planMultiplayerEngineSwitch }, { projectWithMultiplayer }] = await Promise.all([
+            import('../core/multiplayerEngineSwitch'),
+            import('../core/multiplayerProject'),
+          ])
+          const plan = await planMultiplayerEngineSwitch(start)
+          if (!plan.ok) return plan.problems.map((problem) => problem.message).join('\n')
+          assertProjectCreationScope(scope)
+          const p = get().project
+          if (p?.id !== start.id) return 'O projeto aberto mudou. Nada foi guardado.'
+          const changed = readOnly()
+          if (changed) return changed
+          // A troca vale para o motor e o registro que foram conferidos. Outra edição feita no
+          // meio (nome, código) fica; outra troca de motor no meio pede tentar de novo.
+          if (
+            p.installedExtensions !== start.installedExtensions ||
+            p.multiplayer !== start.multiplayer
+          )
+            return 'O motor do jogo mudou durante a troca. Tente de novo; nada mudou.'
+          if (plan.outcome === 'unchanged') return null
+          if (isPythonProject(p)) return commitPython(projectWithMultiplayer(p, plan.record))
+          set({
+            project: bump(projectWithMultiplayer(p, plan.record)),
+            isDirty: true,
+            saveError: null,
+          })
+          return null
+        } catch (error) {
+          return error instanceof Error
+            ? error.message
+            : 'Não foi possível levar o Multiplayer para o motor novo.'
+        }
+      },
+      saveBlockVersion: (name, now = Date.now()) => {
+        const error = blockVersionsUnavailable(get().project, get().editingAccess)
+        const p = javaScriptProject(get().project)
+        if (error || !p) return error ?? 'Nenhum projeto carregado.'
+        const version = newBlockVersion(name, p.blocksState, now)
+        if (!version) return 'Dê um nome curto para a versão.'
+        const versions = appendStudioBlockVersion(p.blockVersions ?? [], version)
+        if (!versions) return 'Este projeto está grande demais para guardar uma versão.'
+        set({ project: bump({ ...p, blockVersions: versions }), isDirty: true, saveError: null })
+        return null
+      },
+      restoreBlockVersion: (versionId, now = Date.now()) => {
+        const error = blockVersionsUnavailable(get().project, get().editingAccess)
+        const p = javaScriptProject(get().project)
+        if (error || !p) return error ?? 'Nenhum projeto carregado.'
+        const chosen = p.blockVersions?.find((version) => version.id === versionId)
+        if (!chosen) return 'Esta versão não está mais no projeto.'
+        // O de agora vira uma versão antes da troca: voltar nunca perde o que estava na bancada.
+        const before = newBlockVersion(`Antes de voltar a ${chosen.name}`, p.blocksState, now)
+        const versions = before
+          ? appendStudioBlockVersion(p.blockVersions ?? [], before)
+          : (p.blockVersions ?? [])
+        if (!versions) return 'Este projeto está grande demais para guardar a versão de agora.'
+        const blocksState = copyStudioProjectJson(chosen.blocksState) ?? null
+        set({
+          project: bump({
+            ...p,
+            blockVersions: versions,
+            blocksState,
+            projectTools: retainProjectTools(p.projectTools, blocksState),
+          }),
           isDirty: true,
           saveError: null,
         })

@@ -1,3 +1,4 @@
+import { CODE_PLAN_PRODUCT_SKU, isCodePlanOfferSlug } from '@sistemazero/core/family-tier'
 import { FUNNEL_KEYS, type FunnelDef, getFunnelByKey } from '../funnels/registry'
 import type { GatewayClient } from '../lib/gateway-client'
 import { type CatalogOfferView, getActiveOffer } from './catalog'
@@ -75,6 +76,17 @@ export class PageOfferUnavailableError extends Error {
   }
 }
 
+/**
+ * O plano pelo código NUNCA é vendido no checkout público (29/11/2026, Famílias e Escolas, lote 14):
+ * só no mini checkout da conta, com uma inscrição pagável de instituição. Hoje o produto não tem
+ * página no registry; a guarda impede que uma marcação no Admin (principal do produto,
+ * `pageSellable` ou irmã do alternador) abra a venda. Pelo slug (a convenção das ofertas do plano)
+ * ou pelo SKU do produto da oferta, quando ela já foi lida.
+ */
+function isCodePlan(slug: string, offer?: CatalogOfferView | null): boolean {
+  return isCodePlanOfferSlug(slug) || offer?.productSku === CODE_PLAN_PRODUCT_SKU
+}
+
 /** Oferta do mesmo produto, marcada para venda na página (`pageSellable`) e dentro do contrato. */
 function sellableOnPage(
   offer: CatalogOfferView | null,
@@ -82,6 +94,7 @@ function sellableOnPage(
 ): boolean {
   return Boolean(
     offer &&
+      !isCodePlan(offer.slug, offer) &&
       offer.productSku === f.productSku &&
       offer.pageSellable &&
       checkOfferContract(f.offerContract, offer).ok,
@@ -115,9 +128,10 @@ export async function resolvePageOffer(
   opts?: { log?: Log },
 ): Promise<PageOffer | null> {
   const primarySlug = await primaryOfferSlug(gateway, f.productSku, opts)
-  if (!primarySlug) return null
+  // Lote 14: o plano pelo código não tem página (sem oferta: a página fica indisponível).
+  if (!primarySlug || isCodePlan(primarySlug)) return null
   const wanted = requested?.trim().toLowerCase() ?? ''
-  if (wanted && wanted !== primarySlug && SLUG.test(wanted)) {
+  if (wanted && wanted !== primarySlug && SLUG.test(wanted) && !isCodePlan(wanted)) {
     const chosen = await getActiveOffer(gateway, wanted, { log: opts?.log })
     // Só oferta MARCADA para a página (`pageSellable`): oferta de presente nunca abre à venda.
     if (chosen && sellableOnPage(chosen, f)) {
@@ -128,6 +142,7 @@ export async function resolvePageOffer(
     }
   }
   const offer = await getActiveOffer(gateway, primarySlug, { log: opts?.log })
+  if (isCodePlan(primarySlug, offer)) return null
   return { slug: primarySlug, offer, primary: true, primarySlug }
 }
 
@@ -143,6 +158,8 @@ export async function isPageOffer(
   slug: string,
   opts?: { log?: Log },
 ): Promise<boolean> {
+  // Lote 14: o slug do plano pelo código nunca é cobrado no checkout público.
+  if (isCodePlan(slug)) return false
   const primarySlug = await primaryOfferSlug(gateway, f.productSku, opts)
   if (!primarySlug) return false
   if (slug === primarySlug) return true
@@ -164,8 +181,11 @@ export async function pageForOffer(
   opts?: { log?: Log },
 ): Promise<{ funnel: FunnelDef; primary: boolean; alt: boolean } | null> {
   if (!SLUG.test(slug) || (audience !== 'kids' && audience !== 'adult')) return null
+  // Lote 14: nenhuma página vende o plano pelo código (/cupom, /i/ e /renovar incluídos).
+  if (isCodePlan(slug)) return null
   const target = audience === 'adult' ? 'pro' : 'kids'
   const offer = await getActiveOffer(gateway, slug, { log: opts?.log })
+  if (isCodePlan(slug, offer)) return null
   const funnels = FUNNEL_KEYS.map((key) => getFunnelByKey(key)).filter(
     (f): f is FunnelDef => Boolean(f) && f?.audience === target,
   )

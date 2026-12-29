@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useRef, useState } from 'react'
 import { PAINT_TEXTURE_DENSITIES, type PaintTextureDensity } from '../../../core/limits'
 import { SCENE_PAINT_COPY } from '../../../core/scenePaintCopy'
@@ -183,16 +184,13 @@ export function ScenePaintTextureActions({
             16px = 1 pixel por unidade; 512px = 32 pixels por unidade.
             {mode === 'import' ? ' A imagem mantém seu tamanho e seus pixels originais.' : ''}
           </p>
-          <label className="flex min-h-11 items-center gap-2 text-sm">
-            <input
-              name="splitCrookedFaces"
-              type="checkbox"
-              className="size-5 accent-mld-accent"
-              checked={splitCrookedFaces}
-              onChange={(event) => setSplitCrookedFaces(event.target.checked)}
-            />
+          <Caixinha
+            name="splitCrookedFaces"
+            checked={splitCrookedFaces}
+            onChange={(event) => setSplitCrookedFaces(event.target.checked)}
+          >
             Dividir faces tortas, se necessário
-          </label>
+          </Caixinha>
           {error && (
             <p role="alert" className="text-sm text-mld-danger">
               {error}

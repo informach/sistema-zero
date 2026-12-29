@@ -1,0 +1,600 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-banda",
+      "id": "banda",
+      "x": 1030,
+      "y": 343,
+      "escala": 1,
+      "de": "Pense numa banda",
+      "ate": "E na Selic",
+      "mover": [
+        {
+          "em": {
+            "fala": "O maestro da banda",
+            "offset": 0.26,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1030,
+          "y": 343,
+          "duracao": 0.31,
+          "arco": 17
+        },
+        {
+          "em": {
+            "fala": "O maestro da banda",
+            "offset": 0.6799999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1030,
+          "y": 343,
+          "duracao": 0.31,
+          "arco": 17
+        },
+        {
+          "em": {
+            "fala": "O maestro da banda",
+            "offset": 1.1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1030,
+          "y": 343,
+          "duracao": 0.31,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-maestro-0",
+      "id": "regente-0",
+      "x": 517,
+      "y": 259,
+      "escala": 1.2,
+      "de": "Pense numa banda",
+      "ate": {
+        "fala": "O maestro da banda",
+        "offset": 0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-maestro-1",
+      "id": "regente-1",
+      "x": 517,
+      "y": 259,
+      "escala": 1.2,
+      "de": {
+        "fala": "O maestro da banda",
+        "offset": 0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O maestro da banda",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-maestro-0",
+      "id": "regente-2",
+      "x": 517,
+      "y": 259,
+      "escala": 1.2,
+      "de": {
+        "fala": "O maestro da banda",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O maestro da banda",
+        "offset": 1.1400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-maestro-1",
+      "id": "regente-3",
+      "x": 517,
+      "y": 259,
+      "escala": 1.2,
+      "de": {
+        "fala": "O maestro da banda",
+        "offset": 1.1400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E na Selic",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-dial",
+      "id": "dial",
+      "x": 757,
+      "y": 146,
+      "escala": 3.43,
+      "de": "E na Selic",
+      "ate": "O Brasil tem"
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "duvida",
+      "x": 931,
+      "y": 602,
+      "escala": 1.11,
+      "de": "E na Selic",
+      "ate": "O Brasil tem"
+    },
+    {
+      "arte": "clube-vila-bc",
+      "id": "bc",
+      "x": 701,
+      "y": 162,
+      "escala": 1,
+      "de": "O Brasil tem",
+      "ate": "um grupo chamado"
+    },
+    {
+      "arte": "clube-vila-pig",
+      "id": "pig",
+      "x": 1311,
+      "y": 389,
+      "escala": 1.63,
+      "de": "nem leva o cofrinho",
+      "ate": "Ele ajuda a cuidar"
+    },
+    {
+      "arte": "clube-vila-house",
+      "id": "house",
+      "x": 487,
+      "y": 678,
+      "escala": 1.43,
+      "de": {
+        "fala": "Ele ajuda a cuidar",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "um grupo chamado"
+    },
+    {
+      "arte": "clube-vila-shop",
+      "id": "shop",
+      "x": 867,
+      "y": 678,
+      "escala": 1.43,
+      "de": {
+        "fala": "Ele ajuda a cuidar",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "um grupo chamado"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 1247,
+      "y": 678,
+      "escala": 1.43,
+      "de": {
+        "fala": "Ele ajuda a cuidar",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "um grupo chamado"
+    },
+    {
+      "arte": "clube-vila-mesa-copom",
+      "id": "mesa-copom",
+      "x": 513,
+      "y": 302,
+      "escala": 1,
+      "de": "um grupo chamado",
+      "ate": "E o preço do pão"
+    },
+    {
+      "arte": "clube-vila-dial",
+      "id": "referencia",
+      "x": 1142,
+      "y": 136,
+      "escala": 2.36,
+      "de": "o grupo se reúne",
+      "ate": "Antes de decidir"
+    },
+    {
+      "arte": "clube-vila-selic",
+      "id": "selic",
+      "x": 1122,
+      "y": 400,
+      "escala": 1,
+      "de": "a meta da Selic",
+      "ate": "Antes de decidir"
+    },
+    {
+      "arte": "clube-vila-alta",
+      "id": "alta",
+      "x": 1072,
+      "y": 534,
+      "escala": 0.86,
+      "de": "sobe desce",
+      "ate": "Antes de decidir"
+    },
+    {
+      "arte": "clube-vila-baixa",
+      "id": "baixa",
+      "x": 1216,
+      "y": 534,
+      "escala": 0.86,
+      "de": "desce ou fica",
+      "ate": "Antes de decidir"
+    },
+    {
+      "arte": "clube-vila-mesma",
+      "id": "mesma",
+      "x": 1360,
+      "y": 534,
+      "escala": 0.86,
+      "de": "fica igual",
+      "ate": "Antes de decidir"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "cestavila",
+      "x": 1063,
+      "y": 335,
+      "escala": 1,
+      "de": "Antes de decidir",
+      "ate": "E o preço do pão"
+    },
+    {
+      "arte": "clube-vila-mesa-copom",
+      "id": "grupo-reunido",
+      "x": 492,
+      "y": 232,
+      "escala": 1,
+      "de": "E o preço do pão",
+      "ate": "Então são três"
+    },
+    {
+      "arte": "clube-vila-padoca",
+      "id": "padoca",
+      "x": 1111,
+      "y": 146,
+      "escala": 1,
+      "de": "E o preço do pão",
+      "ate": "Então são três"
+    },
+    {
+      "arte": "clube-vila-padoca-preco",
+      "id": "padoca-preco",
+      "x": 1212,
+      "y": 612,
+      "escala": 1,
+      "de": {
+        "fala": "A padaria",
+        "offset": 0.24,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Então são três"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "resumo-cestavila",
+      "x": 525,
+      "y": 290,
+      "escala": 0.69,
+      "de": {
+        "fala": "Então são três",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-ipca",
+      "id": "nome-ipca",
+      "x": 515,
+      "y": 575,
+      "escala": 1,
+      "de": "O IPCA mostra",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-dial",
+      "id": "resumo-dial",
+      "x": 932,
+      "y": 290,
+      "escala": 2.19,
+      "de": {
+        "fala": "Então são três",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-selic",
+      "id": "nome-selic",
+      "x": 897,
+      "y": 575,
+      "escala": 1,
+      "de": "a Selic é a taxa",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-people",
+      "id": "resumo-people",
+      "x": 1303,
+      "y": 290,
+      "escala": 2.23,
+      "de": {
+        "fala": "Então são três",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-copom",
+      "id": "nome-copom",
+      "x": 1279,
+      "y": 575,
+      "escala": 1,
+      "de": "e o Copom decide",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-noticia-1",
+      "id": "noticia-1",
+      "x": 577,
+      "y": 162,
+      "escala": 1,
+      "de": "Na primeira notícia",
+      "ate": "Na notícia da reunião"
+    },
+    {
+      "arte": "clube-vila-cerca-botao",
+      "id": "noticia-acao-0",
+      "x": 790,
+      "y": 592,
+      "escala": 1,
+      "de": "toque em Este",
+      "ate": "Na notícia da reunião"
+    },
+    {
+      "arte": "clube-vila-noticia-0",
+      "id": "noticia-0",
+      "x": 577,
+      "y": 162,
+      "escala": 1,
+      "de": "Na notícia da reunião",
+      "ate": "Por fim toque"
+    },
+    {
+      "arte": "clube-vila-cerca-botao",
+      "id": "noticia-acao-1",
+      "x": 790,
+      "y": 592,
+      "escala": 1,
+      "de": "toque em Depois",
+      "ate": "Por fim toque"
+    },
+    {
+      "arte": "clube-vila-tres-nomes",
+      "id": "tres-nomes",
+      "x": 578,
+      "y": 181,
+      "escala": 1,
+      "de": "Por fim toque"
+    },
+    {
+      "arte": "clube-vila-pistas-tres",
+      "id": "pistas-tres",
+      "x": 598,
+      "y": 194,
+      "escala": 1,
+      "de": "toque em cada",
+      "ate": "depois na frase"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "grupos-tres",
+      "x": 588,
+      "y": 410,
+      "escala": 1,
+      "de": "depois na frase"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Pense numa banda",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "mesa-copom",
+      "plano": "detalhe",
+      "zoom": 1.32,
+      "centroX": 1003,
+      "centroY": 464,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "um grupo chamado",
+      "ate": "Antes de decidir",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "noticia-1",
+      "plano": "detalhe",
+      "zoom": 1.51,
+      "centroX": 961,
+      "centroY": 477,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na primeira notícia",
+      "ate": "Na notícia da reunião",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "noticia-0",
+      "plano": "detalhe",
+      "zoom": 1.51,
+      "centroX": 961,
+      "centroY": 477,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na notícia da reunião",
+      "ate": "Por fim toque",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tres-nomes",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 961,
+      "centroY": 470,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por fim toque",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "o Banco Central",
+      "pose": "apontar-d",
+      "segundos": 1.69,
+      "alvo": "bc"
+    },
+    {
+      "ator": "helena",
+      "em": "Antes de decidir",
+      "pose": "apresentar",
+      "segundos": 1.85
+    },
+    {
+      "ator": "helena",
+      "em": "quem escolhe",
+      "pose": "escuta",
+      "segundos": 5.3,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A padaria",
+        "offset": 0.24,
+        "vez": 2,
+        "fim": false
+      },
+      "pose": "apontar-d",
+      "segundos": 1.01,
+      "alvo": "padoca"
+    },
+    {
+      "ator": "helena",
+      "em": "Então são três",
+      "pose": "mostrar-tres",
+      "segundos": 2.28
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.46
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O Banco Central ajuda a cuidar do dinheiro do país.",
+      "ilustracao": "bc"
+    },
+    {
+      "acao": "O grupo considera alta, queda ou manutenção da meta.",
+      "ilustracao": "mesa-copom"
+    },
+    {
+      "acao": "Quem decide o preço do pão é a padaria.",
+      "ilustracao": "padoca"
+    },
+    {
+      "acao": "O botão Este mês fica embaixo de Ver como.",
+      "ilustracao": "noticia-1"
+    },
+    {
+      "acao": "Ligue os cartões às explicações do jornal.",
+      "ilustracao": "tres-nomes"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

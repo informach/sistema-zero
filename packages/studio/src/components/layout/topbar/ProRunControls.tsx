@@ -15,14 +15,15 @@ import { useT } from '../../../studio/i18n'
 export function ProRunControls({ iconOnly }: { iconOnly: boolean }): JSX.Element {
   const t = useT()
   const api = useProRunApi()
-  const { phase, canRun, canStop } = useProRun(
+  const { phase, held, canRun, canStop } = useProRun(
     useShallow((s) => ({
       phase: s.state?.phase ?? null,
+      held: s.state?.held === true,
       canRun: Boolean(s.actions && s.state?.canRun),
       canStop: Boolean(s.actions && s.state?.canStop),
     })),
   )
-  const runKey = proRunLabelKey(phase ? { phase } : null)
+  const runKey = proRunLabelKey(phase ? { phase, held } : null)
   const runLabel = t(runKey)
   const stopLabel = t('run.stop')
   return (

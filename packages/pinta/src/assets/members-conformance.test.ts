@@ -48,7 +48,10 @@ describe('conformidade pinta × members', () => {
     // CLAUDE.md do members chama de "o único teste que alcança este SQL" — nunca
     // rodavam lá (eles se auto-pulam sem Postgres, então o passo geral parecia
     // cobri-los). Cobrar a pasta é ESTRITAMENTE mais forte do que cobrar um nome.
-    expect(workflow).toMatch(/cd packages\/members && bun test tests\/db[\s\S]*TEST_DATABASE_URL/)
+    // O passo pode entrar na pasta e rodar em linhas separadas (`cd` e `bun test`) ou com `&&`.
+    expect(workflow).toMatch(
+      /cd packages\/members(?: &&|\n)\s*bun test tests\/db[\s\S]*TEST_DATABASE_URL/,
+    )
     // E o contrato específico não pode sumir da pasta em silêncio.
     expect(
       existsSync(

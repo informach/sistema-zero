@@ -8,4 +8,7 @@ export interface Actor {
   displayName: string
   role: string | undefined
   status: string | undefined
+  /** SID e expiração verificados pelo Gateway; usados apenas para autoridade atual, nunca persistidos. */
+  regularSessionId?: string
+  sessionExpiresAt?: string
 }

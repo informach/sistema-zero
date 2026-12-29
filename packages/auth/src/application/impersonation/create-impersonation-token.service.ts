@@ -6,7 +6,10 @@ import {
   ImpersonationForbiddenError,
   TargetNotImpersonableError,
 } from '../../domain/impersonation/impersonation.errors'
-import { canImpersonate } from '../../domain/impersonation/impersonation.policy'
+import {
+  canImpersonate,
+  normalizeImpersonationReason,
+} from '../../domain/impersonation/impersonation.policy'
 import type { ImpersonationTokenRepository } from '../../domain/ports/impersonation-token-repository.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
 import { UserNotFoundError } from '../../domain/user/user.errors'
@@ -17,6 +20,8 @@ export interface CreateImpersonationTokenCommand {
   actorId: string
   actorRole: UserRole
   targetUserId: string
+  /** Motivo (opcional por enquanto): de 10 a 500 caracteres, aparado. Vai ao log do pedido. */
+  reason?: string | null
 }
 
 export interface CreateImpersonationTokenOptions {
@@ -44,6 +49,10 @@ export class CreateImpersonationTokenService {
     if (command.actorId === command.targetUserId) {
       throw new ValidationError('Não é possível impersonar a própria conta')
     }
+    const reason = normalizeImpersonationReason(command.reason)
+    if (reason === null) {
+      throw new ValidationError('O motivo precisa ter de 10 a 500 caracteres')
+    }
 
     const target = await this.users.findById(command.targetUserId)
     if (!target) throw new UserNotFoundError()
@@ -61,11 +70,14 @@ export class CreateImpersonationTokenService {
       expiresAt,
     })
 
-    // Trilha de auditoria: quem pediu para entrar como quem (ids, sem PII).
+    // Trilha de auditoria: quem pediu para entrar como quem (ids). O motivo NÃO vai ao log (a
+    // equipe costuma citar a família ou a criança, e os logs são sem PII): só o tamanho. Guardar
+    // o texto pede um lugar próprio na auditoria (lote 11, com o Admin mandando o campo).
     this.logger.info('auth.impersonation.requested', {
       actorId: command.actorId,
       actorRole: command.actorRole,
       targetUserId: command.targetUserId,
+      ...(reason ? { reasonLength: reason.length } : {}),
     })
 
     return { token, expiresAt }

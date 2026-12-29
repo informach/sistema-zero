@@ -23,12 +23,12 @@ async function fixture(audience: 'kids' | 'adult' = 'kids') {
   const resolver = new ResolveOfferEntitlementsService(products)
   const product = await new CreateProductService(products, logger).execute({
     audience,
-    sku: 'course-test',
+    sku: 'pensar-tambem-se-treina',
     slug: 'course-test',
     name: 'Curso',
     kind: 'course',
     status: 'active',
-    fulfillment: { accessType: 'course', courseRef: 'course-test' },
+    fulfillment: { accessType: 'course', courseRef: 'pensar-tambem-se-treina' },
   })
   const offer = await new CreateOfferService(offers, products, resolver, logger).execute({
     productId: product.id,
@@ -39,8 +39,8 @@ async function fixture(audience: 'kids' | 'adult' = 'kids') {
     status: 'active',
     content: { allowsCoupon: true },
     accessMode: 'fixed',
-    accessDurationValue: 30,
-    accessDurationUnit: 'days',
+    accessDurationValue: 6,
+    accessDurationUnit: 'months',
   })
   const create = new CreateCouponService(coupons, offers, products, logger)
   const coupon = await create.execute({
@@ -98,15 +98,15 @@ async function fixture(audience: 'kids' | 'adult' = 'kids') {
 
 describe('cupom opcional de campanha', () => {
   for (const audience of ['kids', 'adult'] as const)
-    test(`${audience}: 50% custa 33,50 e mantém 30 dias de curso, mesmo após o presente fechar`, async () => {
+    test(`${audience}: 50% custa 33,50 e mantém 6 meses de curso, mesmo após o presente fechar`, async () => {
       const f = await fixture(audience)
       expect(
         await f.quote.execute({ offerSlug: f.offer.slug, couponCode: f.coupon.code }),
       ).toMatchObject({
         finalPriceCents: 3350,
         accessMode: 'fixed',
-        accessDurationValue: 30,
-        accessDurationUnit: 'days',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
       })
       expect(
         await f.details.get({ couponId: f.coupon.id, offerId: f.offer.id, campaignId, audience }),

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "matematica-faisca-basico",
+    "faixa": "faisca",
+    "dificuldade": "basic",
+    "existentes": 0,
+    "novas": 13,
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.01"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.02"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.03"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.04"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.05"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.06"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.07"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.08"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.09"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.10"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.11"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.12"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.basic.13"
+      }
+    ],
+    "arquivos": ["matematica-faisca-basico-02.json"],
+    "experienciasNovas": 0,
+    "versaoDoConteudo": 2,
+    "substitui": {
+      "arquivo": "matematica-faisca-basico-01.json",
+      "atividades": 23,
+      "observacao": "As 23 atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam."
+    }
+  },
+  {
+    "id": "matematica-faisca-intermediario",
+    "faixa": "faisca",
+    "dificuldade": "intermediate",
+    "existentes": 0,
+    "novas": 13,
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.01"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.02"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.03"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.04"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.05"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.06"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.07"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.08"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.09"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.10"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.11"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.12"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.intermediate.13"
+      }
+    ],
+    "arquivos": ["matematica-faisca-intermediario-02.json"],
+    "experienciasNovas": 0,
+    "versaoDoConteudo": 2,
+    "substitui": {
+      "arquivo": "matematica-faisca-intermediario-01.json",
+      "atividades": 20,
+      "observacao": "As 20 atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam."
+    }
+  },
+  {
+    "id": "matematica-faisca-avancado",
+    "faixa": "faisca",
+    "dificuldade": "advanced",
+    "existentes": 0,
+    "novas": 13,
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.01"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.02"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.03"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.04"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.05"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.06"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.07"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.08"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.09"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.10"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.11"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.12"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.faisca.jogo.advanced.13"
+      }
+    ],
+    "arquivos": ["matematica-faisca-avancado-02.json"],
+    "experienciasNovas": 0,
+    "versaoDoConteudo": 2,
+    "substitui": {
+      "arquivo": "matematica-faisca-avancado-01.json",
+      "atividades": 17,
+      "observacao": "As 17 atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam."
+    }
+  }
+]

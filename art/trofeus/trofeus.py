@@ -6,7 +6,16 @@ dourado (`gold`) tem um brilho leve, para chamar o olho sem luz extra na cena.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib_q import *
-from decor import WALL_BACK, plate
+
+# O fundo da peça de parede encosta em y = +0.10 (a parede fica atrás); era do `decor.py` do quarto
+# antigo, que saiu na migração Morada.
+WALL_BACK = 0.10
+
+
+def plate(w, h, d, m, z=0.0, y=None, bevel=0.02, x=0.0):
+    """Placa de parede (frente para -Y), com o fundo encostado na parede."""
+    y = WALL_BACK - d / 2 if y is None else y
+    return box((w, d, h), (x, y, z), m, bevel=bevel)
 
 
 def pedestal(h=0.16, r=0.3, plaquinha=True):
@@ -161,3 +170,55 @@ def trofeu_oficina_completa():
         p.append(cyl(0.012, 0.2, (s * 0.1, 0, z + 0.74), 'gold', verts=6, rot=(0, math.radians(s * 25), 0)))
         p.append(sphere(0.03, (s * 0.145, 0, z + 0.83), 'gold', subdiv=1))
     export('trofeu-oficina-completa', p)
+
+
+def trofeu_trilha():
+    """Troféu da trilha (trilhas por faixa, 07/12/2026): a primeira trilha completa. Um morro
+    redondo com o caminho dourado em espiral até a bandeira no topo."""
+    reset()
+    p, z = pedestal()
+    raio, achata = 0.28, 0.85
+    p.append(sphere(raio, (0, 0, z), 'leaf', scale=(1, 1, achata), subdiv=3))
+    # O caminho: começa na frente (-Y), dá uma volta e meia e chega ao topo.
+    pts = []
+    n = 26
+    for i in range(n):
+        t = i / (n - 1)
+        a = math.radians(-90 + 400 * t)
+        el = math.radians(8 + 72 * t)
+        rr = raio * math.cos(el) + 0.012
+        pts.append((rr * math.cos(a), rr * math.sin(a), z + raio * achata * math.sin(el) + 0.006))
+    p.append(tube(pts, [0.03 * (1 - 0.35 * i / (n - 1)) for i in range(n)], 'gold', seg=8))
+    # A bandeira da chegada.
+    topo = z + raio * achata
+    p.append(cyl(0.016, 0.36, (0, 0, topo + 0.16), 'gold', verts=8))
+    p.append(sphere(0.03, (0, 0, topo + 0.35), 'gold', subdiv=1))
+    p.append(prism([(0, 0), (0.22, -0.065), (0, -0.14)], 0.016, (0.014, 0, topo + 0.33), 'red', bevel=0.004))
+    export('trofeu-trilha', p)
+
+
+def trofeu_foi_alem():
+    """Troféu Foi além (trilhas por faixa, 07/12/2026): dez desafios feitos. Dois picos com neve e a
+    seta grossa que sobe por cima deles até a estrela."""
+    reset()
+    p, z = pedestal()
+    for (x, y, r, h) in ((-0.08, 0.06, 0.25, 0.44), (0.14, 0.09, 0.18, 0.3)):
+        p.append(cone(r, h, (x, y, z + h / 2), 'gold', verts=28))
+        hn = h * 0.32
+        p.append(cone(r * 0.32 + 0.01, hn, (x, y, z + h - hn / 2 + 0.006), 'white', verts=28))
+    # A seta em arco, à frente dos picos, com a ponta virada para a estrela.
+    pts = []
+    n = 14
+    for i in range(n):
+        t = i / (n - 1)
+        pts.append((-0.26 + 0.4 * t, -0.24, z + 0.1 + 0.58 * t * t))
+    p.append(tube(pts, [0.042] * n, 'red', seg=12))
+    fim, antes = Vector(pts[-1]), Vector(pts[-2])
+    d = (fim - antes).normalized()
+    ponta = cone(0.085, 0.15, tuple(fim + d * 0.07), 'red', verts=16)
+    ponta.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    p.append(ponta)
+    estrela = fim + d * 0.26
+    p.append(prism(star_pts(0.085, 0.037), 0.03, (estrela.x, -0.24, estrela.z), 'yellow', bevel=0.005))
+    p.append(text('10', 0.1, (0, -0.25, z * 0.35), 'white', depth=0.01))
+    export('trofeu-foi-alem', p)

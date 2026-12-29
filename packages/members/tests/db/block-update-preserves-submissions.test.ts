@@ -67,6 +67,7 @@ describe.skipIf(!testDatabaseUrl)('updateBlock preserva as entregas (Postgres re
     )
     await conn.sql.unsafe(`create table if not exists members.studio_submissions (
       user_id uuid not null,
+      subject_kind text,
       account_id uuid,
       id uuid,
       block_id uuid,
@@ -83,6 +84,8 @@ describe.skipIf(!testDatabaseUrl)('updateBlock preserva as entregas (Postgres re
     )`)
     for (const col of [
       'id uuid',
+      // Jornada única (0241): o dono qualificado entra no insert e na chave.
+      'subject_kind text',
       'block_id uuid',
       'lesson_id uuid',
       'course_id uuid',
@@ -103,10 +106,11 @@ describe.skipIf(!testDatabaseUrl)('updateBlock preserva as entregas (Postgres re
     }
     await conn.sql.unsafe(`create table if not exists members.quiz_attempts (
       user_id uuid not null,
-      block_id uuid
+      block_id uuid,
+      subject_kind text
     )`)
     await conn.sql.unsafe(
-      'alter table members.quiz_attempts add column if not exists block_id uuid',
+      'alter table members.quiz_attempts add column if not exists block_id uuid, add column if not exists subject_kind text',
     )
     repo = new DrizzleContentAdminRepository(conn.db)
   })
@@ -144,8 +148,8 @@ describe.skipIf(!testDatabaseUrl)('updateBlock preserva as entregas (Postgres re
   const insereEntrega = async (blockId: string) => {
     await conn.sql.unsafe(
       `insert into members.studio_submissions
-        (id, user_id, block_id, lesson_id, course_id, project, submitted_at, score, results, checked_at, passed_at, message)
-       values ($1, $2, $3, $4, $5, $6, now(), 100, $7, now(), now(), $8)`,
+        (id, user_id, block_id, lesson_id, course_id, project, submitted_at, score, results, checked_at, passed_at, message, subject_kind)
+       values ($1, $2, $3, $4, $5, $6, now(), 100, $7, now(), now(), $8, 'learner_profile')`,
       [
         randomUUID(),
         aluno,
@@ -229,10 +233,10 @@ describe.skipIf(!testDatabaseUrl)('updateBlock preserva as entregas (Postgres re
       passingScore: 70,
     }
     const blockId = await insereBloco(quizV1, 'quiz')
-    await conn.sql.unsafe('insert into members.quiz_attempts (user_id, block_id) values ($1, $2)', [
-      aluno,
-      blockId,
-    ])
+    await conn.sql.unsafe(
+      'insert into members.quiz_attempts (user_id, block_id, subject_kind) values ($1, $2, $3)',
+      [aluno, blockId, 'learner_profile'],
+    )
 
     await repo.updateBlock(blockId, 'quiz', {
       ...quizV1,

@@ -1,8 +1,9 @@
-import { spawnSync } from 'node:child_process'
+import { execFile, spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { promisify } from 'node:util'
 
 const SHA = /^[a-f0-9]{40}$/
 const HASH = /^[a-f0-9]{64}$/
@@ -25,21 +26,99 @@ const failureCodes = new Set([
   'github-pagination',
 ])
 class StagingBaselineError extends Error {
-  constructor(message, code) {
+  constructor(message, code, diagnostic) {
     super(`staging baseline: ${message}`)
     this.code = code
+    this.diagnostic = safeDiagnostic(diagnostic)
   }
+}
+function safeDiagnostic(value) {
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    Array.isArray(value) ||
+    !['repository', 'workflow-run', 'workflow-runs', 'attempt-jobs'].includes(value.endpoint)
+  )
+    return null
+  const result = { endpoint: value.endpoint }
+  for (const key of ['requestCount', 'runId', 'attempt', 'page', 'readAttempt'])
+    if (Number.isSafeInteger(value[key]) && value[key] > 0) result[key] = value[key]
+  if (Number.isInteger(value.status) && value.status >= 100 && value.status <= 599)
+    result.status = value.status
+  for (const key of ['rateLimit', 'rateRemaining', 'rateReset'])
+    if (Number.isSafeInteger(value[key]) && value[key] >= 0) result[key] = value[key]
+  if (
+    [
+      'core',
+      'search',
+      'code_search',
+      'graphql',
+      'integration_manifest',
+      'actions_runner_registration',
+      'scim',
+    ].includes(value.rateResource)
+  )
+    result.rateResource = value.rateResource
+  if (
+    Number.isSafeInteger(value.retryAfterSeconds) &&
+    value.retryAfterSeconds >= 0 &&
+    value.retryAfterSeconds <= 86400
+  )
+    result.retryAfterSeconds = value.retryAfterSeconds
+  if (
+    typeof value.requestId === 'string' &&
+    /^[a-f\d]{1,16}(?::[a-f\d]{1,16}){2,7}$/i.test(value.requestId)
+  )
+    result.requestId = value.requestId
+  if (['timeout', 'connection', 'dns', 'other'].includes(value.transport))
+    result.transport = value.transport
+  return Object.freeze(result)
+}
+export function baselineFailureDiagnostic(error) {
+  return error instanceof StagingBaselineError ? safeDiagnostic(error.diagnostic) : null
 }
 export function baselineFailureCode(error) {
   return error instanceof StagingBaselineError && failureCodes.has(error.code)
     ? error.code
     : 'unexpected'
 }
-const fail = (message, code = 'validation') => {
-  throw new StagingBaselineError(message, code)
+const fail = (message, code = 'validation', diagnostic) => {
+  throw new StagingBaselineError(message, code, diagnostic)
 }
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const positive = (value) => Number.isSafeInteger(value) && value > 0
+
+// Node fetch wraps Undici/socket faults in TypeError.cause. These GETs read immutable
+// evidence; bounded recovery never covers TLS, redirects, cancellation or unknown errors.
+// https://github.com/nodejs/undici/blob/main/docs/docs/api/RetryHandler.md
+const retryableTransport = new Map([
+  ...[
+    'ETIMEDOUT',
+    'UND_ERR_CONNECT_TIMEOUT',
+    'UND_ERR_HEADERS_TIMEOUT',
+    'UND_ERR_BODY_TIMEOUT',
+  ].map((code) => [code, 'timeout']),
+  ...[
+    'ECONNRESET',
+    'ECONNREFUSED',
+    'EPIPE',
+    'UND_ERR_SOCKET',
+    'ENETDOWN',
+    'ENETUNREACH',
+    'EHOSTDOWN',
+    'EHOSTUNREACH',
+  ].map((code) => [code, 'connection']),
+  ...['EAI_AGAIN', 'ENOTFOUND'].map((code) => [code, 'dns']),
+])
+function transportKind(error) {
+  for (let depth = 0; depth < 3 && error !== null && typeof error === 'object'; depth++) {
+    if (error.name === 'TimeoutError') return 'timeout'
+    const kind = retryableTransport.get(error.code)
+    if (kind) return kind
+    error = error.cause
+  }
+  return null
+}
 
 export function configuredServiceIds(workflowText, env = {}) {
   const map = /declare -A SVC_ID=\(([\s\S]*?)\n\s*\)/.exec(workflowText)?.[1]
@@ -253,6 +332,27 @@ async function successfulJobs(run, deps) {
   return deploy[0]
 }
 
+/** Read-only history reads overlap; the caller reduces results and failures in the original order. */
+async function readHistory(items, read) {
+  const results = new Array(items.length)
+  let next = 0
+  let stopped = false
+  await Promise.all(
+    Array.from({ length: Math.min(4, items.length) }, async () => {
+      while (!stopped && next < items.length) {
+        const index = next++
+        try {
+          results[index] = { ok: true, value: await read(items[index]) }
+        } catch (error) {
+          results[index] = { ok: false, error }
+          stopped = true
+        }
+      }
+    }),
+  )
+  return results.slice(0, next)
+}
+
 export async function resolveBefore(context, deps) {
   if (context.eventName === 'workflow_dispatch') {
     if (context.beforeInput !== undefined && typeof context.beforeInput !== 'string')
@@ -297,7 +397,7 @@ export async function resolveBefore(context, deps) {
   }
   let completed = Date.parse(originalDeploy.completed_at)
   const runs = await pages('runs', deps.listRuns, 'runs')
-  for (const value of runs) {
+  const candidates = await readHistory(runs, async (value) => {
     const run = runRecord(value)
     if (
       run.id === context.currentRunId ||
@@ -307,15 +407,21 @@ export async function resolveBefore(context, deps) {
       run.status !== 'completed' ||
       run.conclusion !== 'success'
     )
-      continue
+      return null
     if (
       !(await ancestry(deps, run.head_sha, context.currentSha)) ||
       !(await ancestry(deps, context.activationSha, run.head_sha)) ||
       !(await ancestry(deps, bootstrap.headSha, run.head_sha))
     )
-      continue
+      return null
     const deploy = await successfulJobs(run, deps)
-    if (!deploy) continue
+    return deploy ? { run, deploy } : null
+  })
+  for (const outcome of candidates) {
+    if (!outcome.ok) throw outcome.error
+    const candidate = outcome.value
+    if (!candidate) continue
+    const { run, deploy } = candidate
     const time = Date.parse(deploy.completed_at)
     if (time === completed && run.head_sha !== best.before)
       fail('ambiguous successful wave ordering')
@@ -334,54 +440,148 @@ export async function resolveBefore(context, deps) {
   return best
 }
 
-export function createGitHubApi(repository, token, fetchImpl = fetch) {
+export function createGitHubApi(
+  repository,
+  token,
+  fetchImpl = fetch,
+  { sleep = (ms) => new Promise((done) => setTimeout(done, ms)) } = {},
+) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository) || typeof token !== 'string' || !token)
     fail('GitHub repository/read credential required')
   const repositoryUrl = `https://api.github.com/repos/${repository}`
   const base = `${repositoryUrl}/actions/`
-  async function requestJson(url) {
-    let response
-    try {
-      response = await fetchImpl(url, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28',
-        },
-        redirect: 'error',
-        signal: AbortSignal.timeout(15_000),
-      })
-    } catch {
-      fail('GitHub request unavailable', 'github-unavailable')
+  let requestCount = 0
+  let readStarts = Promise.resolve()
+  let lastReadStart = -Infinity
+  let rateLimitFailure
+  // At most ten GET starts/second, shared by pages, workers and retries. A rate-limit
+  // refusal cancels queued starts; immutable evidence never justifies hammering GitHub.
+  function readSlot() {
+    const granted = readStarts.then(async () => {
+      if (rateLimitFailure) throw rateLimitFailure
+      let wait = lastReadStart + 100 - performance.now()
+      while (wait > 0) {
+        await new Promise((done) => setTimeout(done, Math.ceil(wait)))
+        wait = lastReadStart + 100 - performance.now()
+      }
+      if (rateLimitFailure) throw rateLimitFailure
+      lastReadStart = performance.now()
+    })
+    readStarts = granted.catch(() => {})
+    return granted
+  }
+  function diagnostic(response, context) {
+    const number = (name) => {
+      const value = response.headers.get(name)
+      return value !== null && /^\d+$/.test(value) ? Number(value) : undefined
     }
-    if (!response.ok) fail(`GitHub request HTTP ${response.status}`, 'github-http')
-    let data
-    try {
-      data = await response.json()
-    } catch {
-      fail('GitHub response is not JSON', 'github-json')
+    return {
+      ...context,
+      requestCount,
+      status: response.status,
+      rateLimit: number('x-ratelimit-limit'),
+      rateRemaining: number('x-ratelimit-remaining'),
+      rateReset: number('x-ratelimit-reset'),
+      rateResource: response.headers.get('x-ratelimit-resource'),
+      retryAfterSeconds: number('retry-after'),
+      requestId: response.headers.get('x-github-request-id'),
     }
-    return { data, response }
+  }
+  async function requestJson(url, context) {
+    // These requests only read immutable run/attempt metadata. Retry the same
+    // URL on transient provider errors; evidence, pagination and auth still fail closed.
+    const delays = [250, 1000]
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await readSlot()
+      requestCount++
+      let response
+      try {
+        response = await fetchImpl(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+          },
+          redirect: 'error',
+          signal: AbortSignal.timeout(15_000),
+        })
+      } catch (cause) {
+        const transport = transportKind(cause)
+        if (transport && attempt < 2) {
+          await sleep(delays[attempt])
+          continue
+        }
+        fail('GitHub request unavailable', 'github-unavailable', {
+          ...context,
+          requestCount,
+          readAttempt: attempt + 1,
+          transport: transport ?? 'other',
+        })
+      }
+      if ([500, 502, 503, 504].includes(response.status) && attempt < 2) {
+        try {
+          await response.body?.cancel()
+        } catch {
+          fail(
+            'GitHub retry response unavailable',
+            'github-unavailable',
+            diagnostic(response, context),
+          )
+        }
+        await sleep(delays[attempt])
+        continue
+      }
+      if (!response.ok) {
+        const error = new StagingBaselineError(
+          `GitHub request HTTP ${response.status}`,
+          'github-http',
+          diagnostic(response, context),
+        )
+        if ([401, 403, 429].includes(response.status)) rateLimitFailure = error
+        throw error
+      }
+      let data
+      try {
+        data = await response.json()
+      } catch (cause) {
+        const transport = cause instanceof SyntaxError ? null : transportKind(cause)
+        if (transport && attempt < 2) {
+          await sleep(delays[attempt])
+          continue
+        }
+        if (transport)
+          fail('GitHub response interrupted', 'github-unavailable', {
+            ...diagnostic(response, context),
+            readAttempt: attempt + 1,
+            transport,
+          })
+        fail('GitHub response is not JSON', 'github-json', diagnostic(response, context))
+      }
+      return { data, response }
+    }
+    fail('GitHub read retry bound exhausted', 'github-unavailable', { ...context, requestCount })
   }
   // GitHub's Link header canonicalizes /repos/owner/name to /repositories/id.
   // Bind that ID to authenticated metadata for this exact repository once.
   let repositoryIdentity
   function canonicalBase() {
-    repositoryIdentity ??= requestJson(repositoryUrl).then(({ data }) => {
-      if (
-        !object(data) ||
-        !positive(data.id) ||
-        typeof data.full_name !== 'string' ||
-        data.full_name.toLowerCase() !== repository.toLowerCase()
-      )
-        fail('GitHub repository identity mismatch', 'github-repository')
-      return `https://api.github.com/repositories/${data.id}/actions/`
-    })
+    repositoryIdentity ??= requestJson(repositoryUrl, { endpoint: 'repository' }).then(
+      ({ data }) => {
+        if (
+          !object(data) ||
+          !positive(data.id) ||
+          typeof data.full_name !== 'string' ||
+          data.full_name.toLowerCase() !== repository.toLowerCase()
+        )
+          fail('GitHub repository identity mismatch', 'github-repository')
+        return `https://api.github.com/repositories/${data.id}/actions/`
+      },
+    )
     return repositoryIdentity
   }
-  async function request(path, field, page) {
+  async function request(path, field, page, context) {
     const canonical = await canonicalBase()
-    const { data, response } = await requestJson(base + path)
+    const { data, response } = await requestJson(base + path, context)
     if (!field) return data
     if (
       !object(data) ||
@@ -437,7 +637,8 @@ export function createGitHubApi(repository, token, fetchImpl = fetch) {
     }
   }
   return {
-    getRun: (id) => request(`runs/${id}`),
+    getRun: (id) =>
+      request(`runs/${id}`, undefined, undefined, { endpoint: 'workflow-run', runId: id }),
     listRuns: (page) =>
       request(
         // Only successful push runs can qualify below. GitHub caps filtered searches
@@ -445,9 +646,15 @@ export function createGitHubApi(repository, token, fetchImpl = fetch) {
         `workflows/ci.yml/runs?branch=staging&event=push&status=success&per_page=100&page=${page}`,
         'workflow_runs',
         page,
+        { endpoint: 'workflow-runs', page },
       ),
     listJobs: (id, attempt, page) =>
-      request(`runs/${id}/attempts/${attempt}/jobs?per_page=100&page=${page}`, 'jobs', page),
+      request(`runs/${id}/attempts/${attempt}/jobs?per_page=100&page=${page}`, 'jobs', page, {
+        endpoint: 'attempt-jobs',
+        runId: id,
+        attempt,
+        page,
+      }),
   }
 }
 
@@ -455,6 +662,23 @@ function gitRead(args) {
   const child = spawnSync('git', args, { encoding: 'utf8', timeout: 15_000, windowsHide: true })
   if (child.error || child.status !== 0) fail('Git read failed')
   return child.stdout
+}
+
+const executeFile = promisify(execFile)
+export async function readGitAncestry(older, newer, cwd = process.cwd()) {
+  if (!SHA.test(older) || !SHA.test(newer)) fail('Git ancestry read failed')
+  try {
+    // These reads overlap HTTP; a synchronous child would prevent socket/timer progress.
+    await executeFile('git', ['merge-base', '--is-ancestor', older, newer], {
+      cwd,
+      timeout: 15_000,
+      windowsHide: true,
+    })
+    return true
+  } catch (cause) {
+    if (cause?.code === 1 && cause.signal === null && !cause.killed) return false
+    fail('Git ancestry read failed')
+  }
 }
 
 export async function runCli(env = process.env) {
@@ -495,14 +719,7 @@ export async function runCli(env = process.env) {
     const api = createGitHubApi(env.GITHUB_REPOSITORY, env.GH_TOKEN ?? env.GITHUB_TOKEN)
     dependencies = {
       ...api,
-      isAncestor: (older, newer) => {
-        const child = spawnSync('git', ['merge-base', '--is-ancestor', older, newer], {
-          timeout: 15_000,
-          windowsHide: true,
-        })
-        if (child.error || ![0, 1].includes(child.status)) fail('Git ancestry read failed')
-        return child.status === 0
-      },
+      isAncestor: readGitAncestry,
     }
   }
   const result = await resolveBefore(context, dependencies)
@@ -519,8 +736,9 @@ export async function runCli(env = process.env) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   runCli().catch((error) => {
+    const diagnostic = baselineFailureDiagnostic(error)
     console.error(
-      `Staging baseline refused before provider access [${baselineFailureCode(error)}]; check bootstrap, Git history and GitHub read metadata.`,
+      `Staging baseline refused before provider access [${baselineFailureCode(error)}]${diagnostic ? ` diagnostics=${JSON.stringify(diagnostic)}` : ''}; check bootstrap, Git history and GitHub read metadata.`,
     )
     process.exitCode = 1
   })

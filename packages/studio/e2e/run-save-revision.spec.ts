@@ -4,7 +4,7 @@ test('Rodar confirms the current buffer before an immediate reload, with autosav
   page,
 }) => {
   await page.goto('/?autosave-ms=600000')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
   const stop = page.locator('[data-live-target="studio-stop"]')

@@ -1,0 +1,1419 @@
+[
+  {
+    "id": "inducao-1",
+    "version": 1,
+    "title": "Do caso pequeno à conjectura",
+    "skillId": "inducao",
+    "objective": "Calcular casos pequenos, organizar numa tabela e propor uma fórmula geral.",
+    "introduction": "Antes de provar, é preciso saber o que provar. Calcular casos pequenos e olhar as diferenças ou razões sugere a fórmula. A conjectura é uma hipótese: depois vem a prova.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "inducao-1-1",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:conjecturar",
+        "prompt": "A soma dos n primeiros números ímpares é 1, 4, 9, 16, ... Qual é a soma dos 20 primeiros ímpares?",
+        "explanation": "A soma dos n primeiros ímpares é n²: 20² = 400.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de provar, é preciso saber o que provar.",
+          "Confira cada etapa. A soma dos n primeiros ímpares é n²: 20² = 400."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 400,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 39,
+            "feedback": "39 é o 20º ímpar, não a soma dos 20 primeiros."
+          }
+        ]
+      },
+      {
+        "id": "inducao-1-2",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:conjecturar",
+        "prompt": "Cortando uma pizza com 0, 1, 2, 3 e 4 cortes retos, o número máximo de pedaços é 1, 2, 4, 7 e 11. Para n cortes, a fórmula é:",
+        "explanation": "As diferenças são 1, 2, 3, 4: cada corte novo acrescenta n pedaços.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de provar, é preciso saber o que provar.",
+          "Confira cada etapa. As diferenças são 1, 2, 3, 4: cada corte novo acrescenta n pedaços."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["n(n + 1)/2 + 1", "2ⁿ", "n²"],
+        "answer": "n(n + 1)/2 + 1",
+        "misconceptions": {
+          "2ⁿ": "2ⁿ bate até n = 2, mas para n = 3 dá 8 e o máximo é 7. As diferenças são 1, 2, 3, 4: cada corte novo acrescenta n pedaços.",
+          "n²": "n² dá 9 para n = 3. As diferenças são 1, 2, 3, 4: cada corte novo acrescenta n pedaços."
+        }
+      },
+      {
+        "id": "inducao-1-3",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:conjecturar",
+        "prompt": "Quantas diagonais tem um polígono convexo de n lados, para n = 6?",
+        "explanation": "n(n − 3)/2 = 6 × 3 ÷ 2 = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de provar, é preciso saber o que provar.",
+          "Confira cada etapa. n(n − 3)/2 = 6 × 3 ÷ 2 = 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 é C(6, 2), que inclui os 6 lados."
+          }
+        ]
+      },
+      {
+        "id": "inducao-1-4",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:conjecturar",
+        "prompt": "Os números 1, 3, 6, 10, 15, ... (triangulares) têm fórmula:",
+        "explanation": "Diferenças 2, 3, 4, 5: somas de 1 até n.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de provar, é preciso saber o que provar.",
+          "Confira cada etapa. Diferenças 2, 3, 4, 5: somas de 1 até n."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2n − 1", "n(n + 1)/2", "n²/2"],
+        "answer": "n(n + 1)/2",
+        "misconceptions": {
+          "n²/2": "n²/2 dá 4,5 para n = 3. Diferenças 2, 3, 4, 5: somas de 1 até n.",
+          "2n − 1": "2n − 1 são os ímpares. Diferenças 2, 3, 4, 5: somas de 1 até n."
+        }
+      },
+      {
+        "id": "inducao-1-5",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:conjecturar",
+        "prompt": "Numa festa, cada pessoa cumprimenta todas as outras. Com 2, 3, 4 pessoas há 1, 3, 6 cumprimentos. Quantos há com 10 pessoas?",
+        "explanation": "n(n − 1)/2 = 10 × 9 ÷ 2 = 45.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de provar, é preciso saber o que provar.",
+          "Confira cada etapa. n(n − 1)/2 = 10 × 9 ÷ 2 = 45."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 90,
+            "feedback": "90 conta cada cumprimento duas vezes."
+          }
+        ]
+      },
+      {
+        "id": "inducao-1-6",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:conjecturar",
+        "prompt": "A sequência 1, 2, 4, 8, 16 sugere 2ⁿ⁻¹. Em que casos a conjectura 'próximo termo é 32' pode falhar?",
+        "explanation": "Regras diferentes podem coincidir nos primeiros termos. O número máximo de regiões de um círculo com n pontos ligados dá 1, 2, 4, 8, 16 e depois 31.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de provar, é preciso saber o que provar.",
+          "Confira cada etapa. Regras diferentes podem coincidir nos primeiros termos. O número máximo de regiões de um círculo com n pontos ligados dá 1, 2, 4, 8, 16 e depois 31."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Só se algum dos cinco termos estiver errado",
+          "Quando outra regra também gera 1, 2, 4, 8, 16",
+          "Nunca; cinco termos já fixam a regra"
+        ],
+        "answer": "Quando outra regra também gera 1, 2, 4, 8, 16",
+        "misconceptions": {
+          "Nunca; cinco termos já fixam a regra": "Cinco casos não determinam a regra: as regiões de um círculo com n pontos ligados também começam 1, 2, 4, 8, 16 e seguem com 31. Regras diferentes podem coincidir nos primeiros termos. O número máximo de regiões de um círculo com n pontos ligados dá 1, 2, 4, 8, 16 e depois 31.",
+          "Só se algum dos cinco termos estiver errado": "Os cinco termos podem estar todos certos e o sexto ainda assim não ser 32; quem decide é a regra que gera a sequência. Regras diferentes podem coincidir nos primeiros termos. O número máximo de regiões de um círculo com n pontos ligados dá 1, 2, 4, 8, 16 e depois 31."
+        }
+      },
+      {
+        "id": "inducao-1-7",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:conjecturar",
+        "prompt": "A soma 1 + 2 + 4 + ... + 2ⁿ⁻¹ vale 1, 3, 7, 15, ... Quanto vale para n = 10?",
+        "explanation": "2ⁿ − 1 = 1.024 − 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de provar, é preciso saber o que provar.",
+          "Confira cada etapa. 2ⁿ − 1 = 1.024 − 1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 1023,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1024,
+            "feedback": "1.024 é 2¹⁰; a soma é um a menos."
+          }
+        ]
+      },
+      {
+        "id": "inducao-1-8",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:conjecturar",
+        "prompt": "Depois de conjecturar uma fórmula a partir de 5 casos, o próximo passo correto é:",
+        "explanation": "Casos sugerem; provas confirmam.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de provar, é preciso saber o que provar.",
+          "Confira cada etapa. Casos sugerem; provas confirmam."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Tentar provar para todo n, ou procurar um contraexemplo",
+          "Declarar a fórmula provada",
+          "Testar mais 5 casos e declarar provada"
+        ],
+        "answer": "Tentar provar para todo n, ou procurar um contraexemplo",
+        "misconceptions": {
+          "Declarar a fórmula provada": "Cinco casos não provam. Casos sugerem; provas confirmam.",
+          "Testar mais 5 casos e declarar provada": "Dez casos também não. Casos sugerem; provas confirmam."
+        }
+      }
+    ]
+  },
+  {
+    "id": "inducao-2",
+    "version": 2,
+    "title": "O passo que puxa o próximo",
+    "skillId": "inducao",
+    "objective": "Entender a estrutura da indução: base e passo indutivo.",
+    "introduction": "A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo). Como dominós em fila: o primeiro cai e cada um derruba o seguinte.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["inducao-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "inducao-2-1",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Numa prova por indução de que 1 + 2 + ... + n = n(n + 1)/2, a hipótese de indução é:",
+        "explanation": "Supõe-se o caso k para provar o caso k + 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo).",
+          "Confira cada etapa. Supõe-se o caso k para provar o caso k + 1."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "1 + 2 + ... + (k + 1) = (k + 1)(k + 2)/2",
+          "1 + 2 + ... + n = n(n + 1)/2 para todo n",
+          "1 + 2 + ... + k = k(k + 1)/2 para um certo k"
+        ],
+        "answer": "1 + 2 + ... + k = k(k + 1)/2 para um certo k",
+        "misconceptions": {
+          "1 + 2 + ... + n = n(n + 1)/2 para todo n": "Supor a fórmula para todo n seria supor exatamente o que se quer provar. Supõe-se o caso k para provar o caso k + 1.",
+          "1 + 2 + ... + (k + 1) = (k + 1)(k + 2)/2": "Esse é o caso k + 1, que o passo precisa provar; a hipótese é o caso k. Supõe-se o caso k para provar o caso k + 1."
+        }
+      },
+      {
+        "id": "inducao-2-2",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Na prova de 1 + 2 + ... + n = n(n + 1)/2, o passo indutivo soma (k + 1) aos dois lados. Se k = 9, que valor a hipótese fornece para a soma 1 + ... + 9?",
+        "explanation": "9 × 10 ÷ 2 = 45; somando 10 dá 55 = 10 × 11 ÷ 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo).",
+          "Confira cada etapa. 9 × 10 ÷ 2 = 45; somando 10 dá 55 = 10 × 11 ÷ 2."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 55,
+            "feedback": "55 é a soma até 10; a hipótese é sobre a soma até 9."
+          }
+        ]
+      },
+      {
+        "id": "inducao-2-3",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Uma prova por indução sem o caso base:",
+        "explanation": "O passo só transfere a verdade de k para k + 1; sem a base, nada garante que ela comece. Exemplo: 'n = n + 1' passa de k para k + 1 e é falso.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo).",
+          "Confira cada etapa. O passo só transfere a verdade de k para k + 1; sem a base, nada garante que ela comece. Exemplo: 'n = n + 1' passa de k para k + 1 e é falso."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Vale se o passo for feito duas vezes",
+          "Vale, porque o passo é o mais importante",
+          "Não prova nada, pois falta onde a cadeia começa"
+        ],
+        "answer": "Não prova nada, pois falta onde a cadeia começa",
+        "misconceptions": {
+          "Vale, porque o passo é o mais importante": "O passo sozinho só diz 'se vale para k, vale para k + 1'; sem a base, nada garante P(1), e a cadeia não começa. O passo só transfere a verdade de k para k + 1; sem a base, nada garante que ela comece. Exemplo: 'n = n + 1' passa de k para k + 1 e é falso.",
+          "Vale se o passo for feito duas vezes": "Repetir o passo continua transferindo uma verdade que ninguém garantiu; não cria a base. O passo só transfere a verdade de k para k + 1; sem a base, nada garante que ela comece. Exemplo: 'n = n + 1' passa de k para k + 1 e é falso."
+        }
+      },
+      {
+        "id": "inducao-2-4",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Para provar que 2ⁿ > n para todo n ≥ 1, o passo indutivo usa 2ᵏ⁺¹ = 2 × 2ᵏ > 2k e depois:",
+        "explanation": "2k ≥ k + 1 equivale a k ≥ 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo).",
+          "Confira cada etapa. 2k ≥ k + 1 equivale a k ≥ 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2k = k + 1", "2k ≥ k + 1 para k ≥ 1", "2k > k + 2 para k ≥ 1"],
+        "answer": "2k ≥ k + 1 para k ≥ 1",
+        "misconceptions": {
+          "2k = k + 1": "2k = k + 1 só vale em k = 1; o passo precisa de algo válido para todo k ≥ 1. 2k ≥ k + 1 equivale a k ≥ 1.",
+          "2k > k + 2 para k ≥ 1": "2k > k + 2 equivale a k > 2, então falha em k = 1 e k = 2; além disso, basta chegar a k + 1. 2k ≥ k + 1 equivale a k ≥ 1."
+        }
+      },
+      {
+        "id": "inducao-2-5",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Na prova por indução de que n³ − n é múltiplo de 6, escreve-se (k + 1)³ − (k + 1) = (k³ − k) + 3k² + 3k. Qual é o maior inteiro que divide 3k(k + 1) para todo k?",
+        "explanation": "k(k + 1) é par, então 3k(k + 1) é múltiplo de 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo).",
+          "Confira cada etapa. k(k + 1) é par, então 3k(k + 1) é múltiplo de 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 divide, mas k(k + 1) é par, então 6 divide."
+          }
+        ]
+      },
+      {
+        "id": "inducao-2-6",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Qual afirmação é provada corretamente por indução com base n = 4?",
+        "explanation": "Falha em n = 3 (8 < 9), vale a partir de 4 (16 = 16) e o passo funciona daí.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo).",
+          "Confira cada etapa. Falha em n = 3 (8 < 9), vale a partir de 4 (16 = 16) e o passo funciona daí."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2ⁿ ≥ n² para todo n ≥ 1", "n² ≥ 2ⁿ para n ≥ 4", "2ⁿ ≥ n² para n ≥ 4"],
+        "answer": "2ⁿ ≥ n² para n ≥ 4",
+        "misconceptions": {
+          "2ⁿ ≥ n² para todo n ≥ 1": "Falha em n = 3. Falha em n = 3 (8 < 9), vale a partir de 4 (16 = 16) e o passo funciona daí.",
+          "n² ≥ 2ⁿ para n ≥ 4": "A desigualdade está invertida. Falha em n = 3 (8 < 9), vale a partir de 4 (16 = 16) e o passo funciona daí."
+        }
+      },
+      {
+        "id": "inducao-2-7",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Um falso argumento diz que todo grupo de cavalos tem uma só cor. A base, um cavalo sozinho, vale. No passo, toma k + 1 cavalos e compara os primeiros k com os últimos k. Pela hipótese, cada subgrupo tem uma só cor; o argumento conclui que as cores são iguais porque os subgrupos têm cavalos em comum. Onde esse passo falha?",
+        "explanation": "O argumento supõe que os dois grupos de k cavalos se sobrepõem. De k = 1 para k = 2, cada grupo tem um cavalo só e não há cavalo em comum: a cadeia quebra no primeiro elo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo).",
+          "Confira cada etapa. O argumento supõe que os dois grupos de k cavalos se sobrepõem. De k = 1 para k = 2, cada grupo tem um cavalo só e não há cavalo em comum: a cadeia quebra no primeiro elo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Na base, com um cavalo só",
+          "Na passagem de k = 1 para k = 2",
+          "Na passagem de k = 100 para k = 101"
+        ],
+        "answer": "Na passagem de k = 1 para k = 2",
+        "misconceptions": {
+          "Na passagem de k = 100 para k = 101": "Para k grande a sobreposição entre os grupos existe; o furo está no início, de 1 para 2. O argumento supõe que os dois grupos de k cavalos se sobrepõem. De k = 1 para k = 2, cada grupo tem um cavalo só e não há cavalo em comum: a cadeia quebra no primeiro elo.",
+          "Na base, com um cavalo só": "A base é verdadeira: um cavalo sozinho tem, é claro, a mesma cor que ele mesmo. O argumento supõe que os dois grupos de k cavalos se sobrepõem. De k = 1 para k = 2, cada grupo tem um cavalo só e não há cavalo em comum: a cadeia quebra no primeiro elo."
+        }
+      },
+      {
+        "id": "inducao-2-8",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Para provar por indução que 3ⁿ ≥ 2n + 1 para n ≥ 1, verifica-se a base. Quanto vale 3¹ − (2 × 1 + 1)?",
+        "explanation": "3 − 3 = 0: a base vale com igualdade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A indução prova uma afirmação P(n) para todo n ≥ 1 em dois passos: P(1) vale (base) e, se P(k) vale, então P(k + 1) vale (passo).",
+          "Confira cada etapa. 3 − 3 = 0: a base vale com igualdade."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 0,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o lado esquerdo; a diferença com o direito é 0."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inducao-3",
+    "version": 1,
+    "title": "Somas e desigualdades",
+    "skillId": "inducao",
+    "objective": "Provar fórmulas de somas e desigualdades por indução, manipulando o passo.",
+    "introduction": "Para somas, o passo é 'somar o próximo termo e reorganizar'. Para desigualdades, é 'usar a hipótese e depois uma desigualdade simples'. O trabalho está em escrever o lado direito de P(k + 1) e chegar nele.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["inducao-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "inducao-3-1",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "A fórmula 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6 dá que valor para n = 5?",
+        "explanation": "5 × 6 × 11 ÷ 6 = 55. Conferindo: 1 + 4 + 9 + 16 + 25 = 55.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para somas, o passo é 'somar o próximo termo e reorganizar'.",
+          "Confira cada etapa. 5 × 6 × 11 ÷ 6 = 55. Conferindo: 1 + 4 + 9 + 16 + 25 = 55."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 55,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 30,
+            "feedback": "30 é a soma até 4."
+          }
+        ]
+      },
+      {
+        "id": "inducao-3-2",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "No passo indutivo de 1² + ... + n² = n(n + 1)(2n + 1)/6, soma-se (k + 1)² e deve-se chegar a:",
+        "explanation": "Substituindo n por k + 1: (k + 1)(k + 2)(2(k + 1) + 1)/6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para somas, o passo é 'somar o próximo termo e reorganizar'.",
+          "Confira cada etapa. Substituindo n por k + 1: (k + 1)(k + 2)(2(k + 1) + 1)/6."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(k + 1)(k + 2)(2k + 3)/6", "k(k + 1)(2k + 3)/6", "(k + 1)(k + 2)(2k + 1)/6"],
+        "answer": "(k + 1)(k + 2)(2k + 3)/6",
+        "misconceptions": {
+          "(k + 1)(k + 2)(2k + 1)/6": "2n + 1 com n = k + 1 dá 2k + 3. Substituindo n por k + 1: (k + 1)(k + 2)(2(k + 1) + 1)/6.",
+          "k(k + 1)(2k + 3)/6": "n(n + 1) com n = k + 1 dá (k + 1)(k + 2). Substituindo n por k + 1: (k + 1)(k + 2)(2(k + 1) + 1)/6."
+        }
+      },
+      {
+        "id": "inducao-3-3",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "Calcule 1 × 2 + 2 × 3 + 3 × 4 + 4 × 5 e confira com a fórmula n(n + 1)(n + 2)/3. Qual é o valor?",
+        "explanation": "2 + 6 + 12 + 20 = 40; fórmula: 4 × 5 × 6 ÷ 3 = 40.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para somas, o passo é 'somar o próximo termo e reorganizar'.",
+          "Confira cada etapa. 2 + 6 + 12 + 20 = 40; fórmula: 4 × 5 × 6 ÷ 3 = 40."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 40,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 é só o último termo."
+          }
+        ]
+      },
+      {
+        "id": "inducao-3-4",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "Para provar 1/(1×2) + 1/(2×3) + ... + 1/(n(n+1)) = n/(n + 1), o passo usa:",
+        "explanation": "Somando frações: (k(k + 2) + 1)/((k + 1)(k + 2)) = (k + 1)²/((k + 1)(k + 2)).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para somas, o passo é 'somar o próximo termo e reorganizar'.",
+          "Confira cada etapa. Somando frações: (k(k + 2) + 1)/((k + 1)(k + 2)) = (k + 1)²/((k + 1)(k + 2))."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "k/(k + 1) + 1/((k + 1)(k + 2)) = (k + 1)/(k + 2)",
+          "k/(k + 1) × 1/((k + 1)(k + 2))",
+          "k/(k + 1) + 1/(k + 2) = (k + 1)/(k + 2)"
+        ],
+        "answer": "k/(k + 1) + 1/((k + 1)(k + 2)) = (k + 1)/(k + 2)",
+        "misconceptions": {
+          "k/(k + 1) + 1/(k + 2) = (k + 1)/(k + 2)": "O termo novo é 1/((k + 1)(k + 2)), não 1/(k + 2). Somando frações: (k(k + 2) + 1)/((k + 1)(k + 2)) = (k + 1)²/((k + 1)(k + 2)).",
+          "k/(k + 1) × 1/((k + 1)(k + 2))": "O passo soma o próximo termo, não multiplica. Somando frações: (k(k + 2) + 1)/((k + 1)(k + 2)) = (k + 1)²/((k + 1)(k + 2))."
+        }
+      },
+      {
+        "id": "inducao-3-5",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "A desigualdade de Bernoulli diz (1 + x)ⁿ ≥ 1 + nx para x ≥ −1. Para x = 0,1 e n = 10, quanto vale o lado direito?",
+        "explanation": "1 + 10 × 0,1 = 2; o lado esquerdo é 1,1¹⁰ ≈ 2,59.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para somas, o passo é 'somar o próximo termo e reorganizar'.",
+          "Confira cada etapa. 1 + 10 × 0,1 = 2; o lado esquerdo é 1,1¹⁰ ≈ 2,59."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2.59,
+            "feedback": "2,59 é o lado esquerdo; a pergunta pede o lado direito."
+          }
+        ]
+      },
+      {
+        "id": "inducao-3-6",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "Para provar n! > 2ⁿ para n ≥ 4, o passo indutivo escreve (k + 1)! = (k + 1) × k! e usa:",
+        "explanation": "(k + 1) × k! > 2 × 2ᵏ = 2ᵏ⁺¹.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para somas, o passo é 'somar o próximo termo e reorganizar'.",
+          "Confira cada etapa. (k + 1) × k! > 2 × 2ᵏ = 2ᵏ⁺¹."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["k! > 2ᵏ e k + 1 = 2", "(k + 1)! = 2 × k!", "k! > 2ᵏ e k + 1 > 2"],
+        "answer": "k! > 2ᵏ e k + 1 > 2",
+        "misconceptions": {
+          "k! > 2ᵏ e k + 1 = 2": "k + 1 ≥ 5 > 2, não igual. (k + 1) × k! > 2 × 2ᵏ = 2ᵏ⁺¹.",
+          "(k + 1)! = 2 × k!": "(k + 1)! não é 2 × k!. (k + 1) × k! > 2 × 2ᵏ = 2ᵏ⁺¹."
+        }
+      },
+      {
+        "id": "inducao-3-7",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "Qual é o menor n para o qual n! > 2ⁿ?",
+        "explanation": "3! = 6 < 8; 4! = 24 > 16.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para somas, o passo é 'somar o próximo termo e reorganizar'.",
+          "Confira cada etapa. 3! = 6 < 8; 4! = 24 > 16."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3! = 6 < 2³ = 8."
+          }
+        ]
+      },
+      {
+        "id": "inducao-3-8",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "Numa prova por indução de uma desigualdade, depois de usar a hipótese costuma faltar:",
+        "explanation": "A hipótese dá o lado de k; para chegar ao lado de k + 1 costuma faltar uma desigualdade simples, como 2k ≥ k + 1 para k ≥ 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para somas, o passo é 'somar o próximo termo e reorganizar'.",
+          "Confira cada etapa. A hipótese dá o lado de k; para chegar ao lado de k + 1 costuma faltar uma desigualdade simples, como 2k ≥ k + 1 para k ≥ 1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Nada, pois a hipótese sozinha já fecha a prova",
+          "Uma desigualdade simples válida a partir da base",
+          "Outra indução completa dentro do passo"
+        ],
+        "answer": "Uma desigualdade simples válida a partir da base",
+        "misconceptions": {
+          "Nada, pois a hipótese sozinha já fecha a prova": "A hipótese dá o lado de k; ainda falta uma conta que leve ao lado de k + 1. A hipótese dá o lado de k; para chegar ao lado de k + 1 costuma faltar uma desigualdade simples, como 2k ≥ k + 1 para k ≥ 1.",
+          "Outra indução completa dentro do passo": "Raramente é preciso outra indução; em geral basta uma desigualdade simples, como 2k ≥ k + 1. A hipótese dá o lado de k; para chegar ao lado de k + 1 costuma faltar uma desigualdade simples, como 2k ≥ k + 1 para k ≥ 1."
+        }
+      },
+      {
+        "id": "inducao-3-9",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:metodo-organizado",
+        "prompt": "Organize os passos de uma prova por indução.",
+        "explanation": "Sem o enunciado preciso não se sabe o que supor; a base ancora e o passo propaga.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Enunciar claramente a afirmação P(n) e o n inicial → Verificar o caso base → Supor P(k) para um k qualquer a partir da base → Provar P(k + 1) usando a hipótese e concluir."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Verificar o caso base"
+          },
+          {
+            "id": "solve",
+            "label": "Supor P(k) para um k qualquer a partir da base"
+          },
+          {
+            "id": "verify",
+            "label": "Provar P(k + 1) usando a hipótese e concluir"
+          },
+          {
+            "id": "understand",
+            "label": "Enunciar claramente a afirmação P(n) e o n inicial"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "inducao-3-10",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:argumentacao-1",
+        "prompt": "Escreva o passo indutivo da prova de que 1 + 3 + 5 + ... + (2n − 1) = n².",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a estrutura de base e passo da indução.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Suponha que 1 + 3 + ... + (2k − 1) = k². Somando o próximo ímpar, 2k + 1, dos dois lados: 1 + 3 + ... + (2k − 1) + (2k + 1) = k² + 2k + 1 = (k + 1)². Isso é exatamente a fórmula para n = k + 1. Com a base 1 = 1², a fórmula vale para todo n."
+      }
+    ]
+  },
+  {
+    "id": "inducao-4",
+    "version": 1,
+    "title": "Processos que se repetem",
+    "skillId": "inducao",
+    "objective": "Aplicar indução a torres, tabuleiros, jogos e configurações.",
+    "introduction": "Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos. O passo indutivo costuma ser 'reduza o caso k + 1 a um caso k mais algo'.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["inducao-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "inducao-4-1",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "Na torre de Hanói com n discos, o número mínimo de movimentos é 2ⁿ − 1. Quantos movimentos para 6 discos?",
+        "explanation": "2⁶ − 1 = 63.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos.",
+          "Confira cada etapa. 2⁶ − 1 = 63."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 63,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 64,
+            "feedback": "64 é 2⁶; falta subtrair 1."
+          }
+        ]
+      },
+      {
+        "id": "inducao-4-2",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "A recorrência da torre de Hanói é Hₙ = 2Hₙ₋₁ + 1 porque:",
+        "explanation": "Para mover o maior disco, a torre de n − 1 discos sai de cima dele (Hₙ₋₁ movimentos), o maior se move (1) e a torre volta para cima dele (Hₙ₋₁): 2Hₙ₋₁ + 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos.",
+          "Confira cada etapa. Para mover o maior disco, a torre de n − 1 discos sai de cima dele (Hₙ₋₁ movimentos), o maior se move (1) e a torre volta para cima dele (Hₙ₋₁): 2Hₙ₋₁ + 1."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Cada disco se move duas vezes, mais um movimento extra",
+          "A torre de n − 1 muda de lugar duas vezes; o maior, uma",
+          "O maior disco se move n vezes e os demais, uma vez"
+        ],
+        "answer": "A torre de n − 1 muda de lugar duas vezes; o maior, uma",
+        "misconceptions": {
+          "Cada disco se move duas vezes, mais um movimento extra": "Os discos pequenos se movem muito mais que duas vezes; o menor se move 2ⁿ⁻¹ vezes. O 2 da fórmula conta a torre de n − 1 inteira, não cada disco. Para mover o maior disco, a torre de n − 1 discos sai de cima dele (Hₙ₋₁ movimentos), o maior se move (1) e a torre volta para cima dele (Hₙ₋₁): 2Hₙ₋₁ + 1.",
+          "O maior disco se move n vezes e os demais, uma vez": "É o contrário: o maior disco se move uma vez só, e os pequenos se movem muitas vezes. Para mover o maior disco, a torre de n − 1 discos sai de cima dele (Hₙ₋₁ movimentos), o maior se move (1) e a torre volta para cima dele (Hₙ₋₁): 2Hₙ₋₁ + 1."
+        }
+      },
+      {
+        "id": "inducao-4-3",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "Um tabuleiro 2ⁿ × 2ⁿ com uma casa removida pode ser coberto com peças em L de 3 casas. Para n = 3, quantas peças são usadas?",
+        "explanation": "(64 − 1) ÷ 3 = 21.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos.",
+          "Confira cada etapa. (64 − 1) ÷ 3 = 21."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 64,
+            "feedback": "64 é o número de casas; a pergunta pede peças."
+          }
+        ]
+      },
+      {
+        "id": "inducao-4-4",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "Na prova de que um tabuleiro 2ⁿ × 2ⁿ menos uma casa é coberto por L-triminós, o passo indutivo:",
+        "explanation": "O L no centro cobre uma casa de cada um dos 3 quadrantes sem a casa removida. Assim, cada quadrante fica com exatamente uma casa faltando e a hipótese vale para os quatro.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos.",
+          "Confira cada etapa. O L no centro cobre uma casa de cada um dos 3 quadrantes sem a casa removida. Assim, cada quadrante fica com exatamente uma casa faltando e a hipótese vale para os quatro."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Divide em 4 quadrantes e aplica a hipótese direto a cada um",
+          "Divide em 4 quadrantes, põe um L no centro e aplica a hipótese",
+          "Usa que 4ⁿ − 1 é múltiplo de 3 para contar as peças"
+        ],
+        "answer": "Divide em 4 quadrantes, põe um L no centro e aplica a hipótese",
+        "misconceptions": {
+          "Divide em 4 quadrantes e aplica a hipótese direto a cada um": "Só um quadrante tem a casa removida; os outros três estão completos e a hipótese não se aplica a eles. É o L no centro que tira uma casa de cada um. O L no centro cobre uma casa de cada um dos 3 quadrantes sem a casa removida. Assim, cada quadrante fica com exatamente uma casa faltando e a hipótese vale para os quatro.",
+          "Usa que 4ⁿ − 1 é múltiplo de 3 para contar as peças": "A divisibilidade garante que a conta de casas fecha, mas não constrói a cobertura. O L no centro cobre uma casa de cada um dos 3 quadrantes sem a casa removida. Assim, cada quadrante fica com exatamente uma casa faltando e a hipótese vale para os quatro."
+        }
+      },
+      {
+        "id": "inducao-4-5",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "n retas em posição geral (nenhuma paralela, três nunca concorrentes) dividem o plano em 1 + n(n + 1)/2 regiões. Quantas regiões com 6 retas?",
+        "explanation": "1 + 21 = 22.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos.",
+          "Confira cada etapa. 1 + 21 = 22."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 22,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 21,
+            "feedback": "21 é n(n + 1)/2; falta somar a região inicial."
+          }
+        ]
+      },
+      {
+        "id": "inducao-4-6",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "Por que a k-ésima reta nova acrescenta exatamente k regiões?",
+        "explanation": "A reta nova cruza as k − 1 anteriores em k − 1 pontos, que a dividem em k pedaços. Cada pedaço atravessa uma região e a corta em duas: k regiões novas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos.",
+          "Confira cada etapa. A reta nova cruza as k − 1 anteriores em k − 1 pontos, que a dividem em k pedaços. Cada pedaço atravessa uma região e a corta em duas: k regiões novas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Ela divide ao meio cada uma das regiões que já existiam",
+          "Ela fica cortada em k pedaços, e cada pedaço divide uma região",
+          "Cada cruzamento com uma reta anterior cria uma região nova"
+        ],
+        "answer": "Ela fica cortada em k pedaços, e cada pedaço divide uma região",
+        "misconceptions": {
+          "Ela divide ao meio cada uma das regiões que já existiam": "A reta nova só atravessa algumas regiões; se dividisse todas ao meio, o total dobraria, e 1, 2, 4, 7, 11 não dobra. A reta nova cruza as k − 1 anteriores em k − 1 pontos, que a dividem em k pedaços. Cada pedaço atravessa uma região e a corta em duas: k regiões novas.",
+          "Cada cruzamento com uma reta anterior cria uma região nova": "Os k − 1 cruzamentos dariam só k − 1 regiões novas; o que conta são os pedaços da reta, e k − 1 pontos a cortam em k pedaços. A reta nova cruza as k − 1 anteriores em k − 1 pontos, que a dividem em k pedaços. Cada pedaço atravessa uma região e a corta em duas: k regiões novas."
+        }
+      },
+      {
+        "id": "inducao-4-7",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "Num torneio em que cada par de n times joga uma vez, o número de jogos é n(n − 1)/2. Passando de 7 para 8 times, quantos jogos a mais?",
+        "explanation": "O time novo joga contra os 7 existentes; 28 − 21 = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos.",
+          "Confira cada etapa. O time novo joga contra os 7 existentes; 28 − 21 = 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "O time novo joga contra os outros 7, não contra si mesmo."
+          }
+        ]
+      },
+      {
+        "id": "inducao-4-8",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "A indução forte (usar todos os casos anteriores, não só o k) é o caminho natural para provar:",
+        "explanation": "Um número composto n = ab usa a hipótese para a e b, ambos menores que n.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Indução também prova propriedades de objetos construídos passo a passo: torres de Hanói, coberturas de tabuleiro, grafos e jogos.",
+          "Confira cada etapa. Um número composto n = ab usa a hipótese para a e b, ambos menores que n."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Que 1 + 2 + ... + n = n(n + 1)/2",
+          "Que todo inteiro maior que 1 é produto de primos",
+          "Que 2ⁿ > n"
+        ],
+        "answer": "Que todo inteiro maior que 1 é produto de primos",
+        "misconceptions": {
+          "Que 1 + 2 + ... + n = n(n + 1)/2": "Essa usa só o caso anterior. Um número composto n = ab usa a hipótese para a e b, ambos menores que n.",
+          "Que 2ⁿ > n": "Essa também usa só o anterior. Um número composto n = ab usa a hipótese para a e b, ambos menores que n."
+        }
+      },
+      {
+        "id": "inducao-4-9",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Processos que se repetem”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "inducao-4-10",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:argumentacao-2",
+        "prompt": "Explique com a imagem dos dominós por que base e passo juntos provam P(n) para todo n.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a estrutura de base e passo da indução.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Imagine uma fila infinita de dominós, um para cada n. O caso base derruba o primeiro. O passo indutivo garante que, sempre que um dominó cai, ele derruba o seguinte. Então o primeiro derruba o segundo, que derruba o terceiro, e assim por diante: nenhum fica em pé. Sem a base, nenhum cai; sem o passo, a queda para."
+      }
+    ]
+  },
+  {
+    "id": "inducao-5",
+    "version": 1,
+    "title": "Generalizar com cuidado",
+    "skillId": "inducao",
+    "objective": "Distinguir conjectura de teorema, reconhecer falsos padrões e escolher quando a indução é o método.",
+    "introduction": "Generalizar é poderoso e perigoso. Padrões que valem em muitos casos podem falhar; a indução é o remédio quando há uma estrutura de 'próximo passo'. Sem essa estrutura, procure outro método.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["inducao-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "inducao-5-1",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:generalizar",
+        "prompt": "Ligando n pontos num círculo com todas as cordas, o número máximo de regiões (sem três cordas passando pelo mesmo ponto interior) é 1, 2, 4, 8, 16 para n = 1 a 5. Para n = 6 é:",
+        "explanation": "A fórmula é C(n, 4) + C(n, 2) + 1 = 15 + 15 + 1 = 31.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Generalizar é poderoso e perigoso.",
+          "Confira cada etapa. A fórmula é C(n, 4) + C(n, 2) + 1 = 15 + 15 + 1 = 31."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["64", "31", "32"],
+        "answer": "31",
+        "misconceptions": {
+          "32": "32 é a conjectura ingênua 2ⁿ⁻¹, que falha aqui. A fórmula é C(n, 4) + C(n, 2) + 1 = 15 + 15 + 1 = 31.",
+          "64": "64 é 2⁶: segue o falso padrão e ainda erra o expoente. A fórmula é C(n, 4) + C(n, 2) + 1 = 15 + 15 + 1 = 31."
+        }
+      },
+      {
+        "id": "inducao-5-2",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:generalizar",
+        "prompt": "A expressão n² + n + 41 parece ser sempre prima: vale para n = 0, 1, 2, ... Qual é o menor n positivo para o qual ela é composta?",
+        "explanation": "40² + 40 + 41 = 41 × 41.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Generalizar é poderoso e perigoso.",
+          "Confira cada etapa. 40² + 40 + 41 = 41 × 41."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 40,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 41,
+            "feedback": "41 também dá composto, mas 40 é o menor."
+          }
+        ]
+      },
+      {
+        "id": "inducao-5-3",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:generalizar",
+        "prompt": "A frase 'a fórmula vale para n de 1 a 1.000, logo vale sempre' é:",
+        "explanation": "Exaustão só vale para conjuntos finitos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Generalizar é poderoso e perigoso.",
+          "Confira cada etapa. Exaustão só vale para conjuntos finitos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Uma prova por exaustão",
+          "Uma prova por indução",
+          "Uma conjectura forte, não uma prova"
+        ],
+        "answer": "Uma conjectura forte, não uma prova",
+        "misconceptions": {
+          "Uma prova por indução": "Indução exige o passo geral, não casos. Exaustão só vale para conjuntos finitos.",
+          "Uma prova por exaustão": "Exaustão cobriria todos os casos, e aqui são infinitos. Exaustão só vale para conjuntos finitos."
+        }
+      },
+      {
+        "id": "inducao-5-4",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:generalizar",
+        "prompt": "Para provar que toda quantia de 8 ou mais reais pode ser paga com notas de 3 e 5, usando o passo de n − 3 para n (acrescentando uma nota de 3), quais casos base são necessários?",
+        "explanation": "Com o passo de 3, cada valor n ≥ 11 vem de n − 3; os três primeiros valores precisam ser verificados diretamente.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Generalizar é poderoso e perigoso.",
+          "Confira cada etapa. Com o passo de 3, cada valor n ≥ 11 vem de n − 3; os três primeiros valores precisam ser verificados diretamente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Só 8 = 3 + 5",
+          "8 = 3 + 5 e 9 = 3 + 3 + 3",
+          "8 = 3 + 5, 9 = 3 + 3 + 3 e 10 = 5 + 5"
+        ],
+        "answer": "8 = 3 + 5, 9 = 3 + 3 + 3 e 10 = 5 + 5",
+        "misconceptions": {
+          "Só 8 = 3 + 5": "Partindo só do 8, o passo de 3 em 3 alcança 11, 14, 17, ...; o 9 e o 10 nunca seriam cobertos. Com o passo de 3, cada valor n ≥ 11 vem de n − 3; os três primeiros valores precisam ser verificados diretamente.",
+          "8 = 3 + 5 e 9 = 3 + 3 + 3": "Com 8 e 9, o passo de 3 em 3 alcança 11, 12, 14, 15, ..., mas nunca o 10 nem o 13; falta verificar 10 = 5 + 5. Com o passo de 3, cada valor n ≥ 11 vem de n − 3; os três primeiros valores precisam ser verificados diretamente."
+        }
+      },
+      {
+        "id": "inducao-5-5",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:generalizar",
+        "prompt": "Qual é o maior valor inteiro que NÃO pode ser pago com notas de 3 e 5?",
+        "explanation": "1, 2, 4, 7 não podem; a partir de 8 todos podem.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Generalizar é poderoso e perigoso.",
+          "Confira cada etapa. 1, 2, 4, 7 não podem; a partir de 8 todos podem."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 não pode, mas 7 também não e é maior."
+          }
+        ]
+      },
+      {
+        "id": "inducao-5-6",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:generalizar",
+        "prompt": "Quando a indução NÃO é o método natural?",
+        "explanation": "A indução pede uma afirmação sobre inteiros sucessivos, em que cada caso se apoia no anterior. Uma propriedade de todos os triângulos, por exemplo, não vem indexada por n.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Generalizar é poderoso e perigoso.",
+          "Confira cada etapa. A indução pede uma afirmação sobre inteiros sucessivos, em que cada caso se apoia no anterior. Uma propriedade de todos os triângulos, por exemplo, não vem indexada por n."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Quando a afirmação não tem estrutura de 'próximo passo'",
+          "Quando os valores de n envolvidos são muito grandes",
+          "Quando a afirmação é uma desigualdade, não uma igualdade"
+        ],
+        "answer": "Quando a afirmação não tem estrutura de 'próximo passo'",
+        "misconceptions": {
+          "Quando os valores de n envolvidos são muito grandes": "O tamanho de n não importa para a indução: a prova cobre todos os n de uma vez. A indução pede uma afirmação sobre inteiros sucessivos, em que cada caso se apoia no anterior. Uma propriedade de todos os triângulos, por exemplo, não vem indexada por n.",
+          "Quando a afirmação é uma desigualdade, não uma igualdade": "Desigualdades se provam bem por indução, como 2ⁿ > n e n! > 2ⁿ. A indução pede uma afirmação sobre inteiros sucessivos, em que cada caso se apoia no anterior. Uma propriedade de todos os triângulos, por exemplo, não vem indexada por n."
+        }
+      },
+      {
+        "id": "inducao-5-7",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:generalizar",
+        "prompt": "Fermat conjecturou que 2 elevado a 2ⁿ, mais 1, é sempre primo; vale para n = 0 a 4. Para n = 5 o número é 4.294.967.297 = 641 × 6.700.417. Quantos casos verdadeiros seguidos precederam o primeiro contraexemplo?",
+        "explanation": "n = 0, 1, 2, 3, 4: cinco casos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Generalizar é poderoso e perigoso.",
+          "Confira cada etapa. n = 0, 1, 2, 3, 4: cinco casos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "n começa em 0: são 5 casos."
+          }
+        ]
+      },
+      {
+        "id": "inducao-5-8",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:generalizar",
+        "prompt": "Depois de provar P(n) por indução, o que se pode afirmar?",
+        "explanation": "A indução é uma prova completa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Generalizar é poderoso e perigoso.",
+          "Confira cada etapa. A indução é uma prova completa."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "P(n) vale para todo n a partir da base, sem exceção",
+          "P(n) vale para n até onde testamos",
+          "P(n) provavelmente vale"
+        ],
+        "answer": "P(n) vale para todo n a partir da base, sem exceção",
+        "misconceptions": {
+          "P(n) vale para n até onde testamos": "A prova cobre todos os n, não só os testados. A indução é uma prova completa.",
+          "P(n) provavelmente vale": "Não é probabilidade; é certeza. A indução é uma prova completa."
+        }
+      },
+      {
+        "id": "inducao-5-9",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Generalizar com cuidado”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "inducao-5-10",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:argumentacao-3",
+        "prompt": "Explique por que 'vale para n de 1 a 5' não prova uma fórmula, usando o exemplo das regiões do círculo.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a estrutura de base e passo da indução.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Ligando n pontos de um círculo, o número máximo de regiões é 1, 2, 4, 8, 16 para n de 1 a 5, o que sugere 2ⁿ⁻¹. Mas para n = 6 o máximo é 31 regiões, não 32. Cinco casos formavam um padrão convincente e falso. Só uma prova, ou uma fórmula deduzida da estrutura, decide o caso geral."
+      }
+    ]
+  },
+  {
+    "id": "inducao-recuperacao-1",
+    "version": 1,
+    "title": "Indução e generalização: novo encontro 1",
+    "skillId": "inducao",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "inducao-recuperacao-1-1",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Para provar uma propriedade P(n) para todo inteiro n ≥ 4, qual deve ser o primeiro caso?",
+        "explanation": "A cadeia precisa começar em P(4).",
+        "hints": [
+          "A indução precisa de base e transmissão de um caso para o seguinte.",
+          "A hipótese serve para k; a conclusão a provar é o caso k + 1.",
+          "A cadeia precisa começar em P(4)."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "inducao-recuperacao-1-2",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "Na passagem de 1 + 3 + ... + (2k − 1) = k² para o caso k + 1, qual termo é acrescentado?",
+        "explanation": "O próximo ímpar é 2(k + 1) − 1 = 2k + 1.",
+        "hints": [
+          "No passo indutivo, separe a soma antiga do termo novo.",
+          "A diferença entre as fórmulas consecutivas deve ser o novo termo.",
+          "O próximo ímpar é 2(k + 1) − 1 = 2k + 1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2k + 1", "2k − 1", "k + 1"],
+        "answer": "2k + 1",
+        "misconceptions": {
+          "2k − 1": "Esta alternativa não corresponde às condições da pergunta. O próximo ímpar é 2(k + 1) − 1 = 2k + 1.",
+          "k + 1": "Confira esta alternativa usando a relação pedida. O próximo ímpar é 2(k + 1) − 1 = 2k + 1."
+        }
+      },
+      {
+        "id": "inducao-recuperacao-1-3",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "Uma torre começa com 3 blocos. Em cada etapa são acrescentados 2 blocos. Depois de 7 etapas, quantos blocos há?",
+        "explanation": "A base é 3; após 7 acréscimos de 2, são 3 + 14 = 17.",
+        "hints": [
+          "Verifique o que uma nova etapa acrescenta ao processo.",
+          "Conte as partes novas e evite recontar as antigas.",
+          "A base é 3; após 7 acréscimos de 2, são 3 + 14 = 17."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 17,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "inducao-recuperacao-2",
+    "version": 1,
+    "title": "Indução e generalização: novo encontro 2",
+    "skillId": "inducao",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "inducao-recuperacao-2-1",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:estrutura",
+        "prompt": "Uma prova verifica P(2) e mostra P(k) ⇒ P(k + 2) para k ≥ 2. Quais inteiros ficam garantidos?",
+        "explanation": "Os passos preservam a paridade: 2, 4, 6, ...; não alcançam os ímpares.",
+        "hints": [
+          "A indução precisa de base e transmissão de um caso para o seguinte.",
+          "Partindo da base 2 e avançando de 2 em 2, quais números são alcançados?",
+          "Os passos preservam a paridade: 2, 4, 6, ...; não alcançam os ímpares."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Os pares a partir de 2", "Só os ímpares a partir de 3", "Todos a partir de 2"],
+        "answer": "Os pares a partir de 2",
+        "misconceptions": {
+          "Todos a partir de 2": "Esta alternativa não corresponde às condições da pergunta. Os passos preservam a paridade: 2, 4, 6, ...; não alcançam os ímpares.",
+          "Só os ímpares a partir de 3": "Confira esta alternativa usando a relação pedida. Os passos preservam a paridade: 2, 4, 6, ...; não alcançam os ímpares."
+        }
+      },
+      {
+        "id": "inducao-recuperacao-2-2",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:somas",
+        "prompt": "A soma dos n primeiros múltiplos positivos de 5 é 5n(n + 1)/2. Quanto a soma aumenta de n = 8 para n = 9?",
+        "explanation": "Acrescenta-se apenas o nono múltiplo, 5 × 9 = 45.",
+        "hints": [
+          "No passo indutivo, separe a soma antiga do termo novo.",
+          "A diferença entre as fórmulas consecutivas deve ser o novo termo.",
+          "Acrescenta-se apenas o nono múltiplo, 5 × 9 = 45."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "inducao-recuperacao-2-3",
+        "skillId": "inducao",
+        "familyId": "inducao:learn:processos",
+        "prompt": "Uma árvore finita começa com um vértice e nenhuma aresta. Cada passo adiciona um vértice ligado por uma aresta a um vértice antigo. Com 15 vértices, quantas arestas terá?",
+        "explanation": "A cada passo, vértices e arestas crescem juntos; a diferença permanece 1.",
+        "hints": [
+          "Verifique o que uma nova etapa acrescenta ao processo.",
+          "Conte as partes novas e evite recontar as antigas.",
+          "A cada passo, vértices e arestas crescem juntos; a diferença permanece 1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

@@ -33,7 +33,7 @@ async function load(page: Page, source: MoldaSceneDocument, theme = 'light') {
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+  await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
 }
 async function snapshot(page: Page): Promise<MoldaSceneJson> {
   const menu = page.locator('summary').filter({ hasText: 'Salvar e exportar' })

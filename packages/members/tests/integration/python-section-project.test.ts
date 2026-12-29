@@ -28,7 +28,12 @@ test.each([
   'gallery',
 ] as const)('withdrawn %s cannot settle a section after a late authorization read', async (operation) => {
   const env = await setup()
-  const owner = { userId: USER, accountId: USER, privileged: false }
+  const owner = {
+    userId: USER,
+    accountId: USER,
+    subjectKind: 'adult_account' as const,
+    privileged: false,
+  }
   const sectionRevision = createHash('md5')
     .update(
       stableJson({
@@ -277,6 +282,7 @@ async function setup(
   const env = buildApp({
     pythonProjectChecker: options.unavailable ? undefined : inspector,
     sectionPythonLive: live?.workspace,
+    learningLiveProject: live?.learningProject,
     ...(live ? { now: new Date('2026-11-07T17:00:00Z') } : {}),
   })
   const seeded = seedSampleCourse(
@@ -373,7 +379,9 @@ async function setup(
           signal,
           headers: {
             'x-auth-user-id': userId,
-            'x-auth-account-id': accountId,
+            ...((options.audience ?? 'kids') === 'kids'
+              ? { 'x-auth-account-id': accountId, 'x-auth-kids-context': 'student' }
+              : {}),
             'content-type': 'application/json',
           },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -405,7 +413,11 @@ async function setup(
       { revision, project: override, ...(liveContext ? { liveContext } : {}) },
       signal,
     )
-  const saved = () => env.learningRepository.getSectionProgress({ userId, accountId }, lessonId)
+  const saved = () =>
+    env.learningRepository.getSectionProgress(
+      { userId, subjectKind: 'learner_profile' as const, accountId },
+      lessonId,
+    )
   return {
     ...env,
     privateTransport,
@@ -431,10 +443,14 @@ test.each([
     expect(response.status).toBe(200)
     expect(await response.json()).toMatchObject({
       passed: output === 'concluiu',
-      results: [{ id: 'loop', passed: output === 'concluiu' }],
+      // O que o programa mostrou vai na resposta, para a coluna "Aconteceu" do Construtor.
+      results: [{ id: 'loop', passed: output === 'concluiu', observado: output }],
     })
     expect(env.inspected()).toBe(1)
-    expect((await env.saved())[0]?.projectPassed).toBe(output === 'concluiu')
+    // O progresso guardado continua só com o veredito.
+    const salvo = (await env.saved())[0]
+    expect(salvo?.projectPassed).toBe(output === 'concluiu')
+    expect(JSON.stringify(salvo).includes('observado')).toBe(false)
   }
 })
 

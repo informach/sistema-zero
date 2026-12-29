@@ -5,6 +5,7 @@
     "watchPatterns": [
       "/packages/community-kids/**",
       "/packages/core/**",
+      "/packages/ai-contracts/**",
       "/packages/edisvg/**",
       "/packages/member-shell/**",
       "/packages/avatar-quarto/**",
@@ -14,6 +15,8 @@
       "/packages/molda-cenarios-core/**",
       "/packages/molda-cenarios/**",
       "/packages/molda-cenarios-motor/**",
+      "/packages/multiplayer-client/**",
+      "/packages/multiplayer-sim/**",
       "/packages/pensa/**",
       "/packages/pinta/**",
       "/packages/studio/**",

@@ -17,5 +17,17 @@ export function blockRevisionFingerprint(content: unknown): string {
     const { solutionProject: _solution, projectExamples: _examples, ...rest } = content
     return stableJson(rest)
   }
+  // As habilidades das questões (Mapa de habilidades) não mudam a pergunta: marcá-las não pode
+  // dar revisão nova ao bloco nem zerar o progresso da parte. Sem a marcação, o JSON é o de antes.
+  if (record(content) && content.kind === 'quiz' && Array.isArray(content.questions)) {
+    return stableJson({
+      ...content,
+      questions: content.questions.map((question) => {
+        if (!record(question) || !('skills' in question)) return question
+        const { skills: _skills, ...rest } = question
+        return rest
+      }),
+    })
+  }
   return stableJson(content)
 }

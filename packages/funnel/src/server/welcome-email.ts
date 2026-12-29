@@ -5,6 +5,7 @@ import {
   fixedAccessFromSnapshot,
   formatSaoPauloDateTime,
 } from '../lib/access-period'
+import { courseIntroduction } from '../lib/course-entry'
 import type { GatewayClient, SendMessageInput } from '../lib/gateway-client'
 import { splitName } from './fulfillment'
 import { parsePurchasedOfferSnapshot } from './purchased-offer-snapshot'
@@ -13,10 +14,14 @@ export interface WelcomeEmailDeps {
   gateway: GatewayClient
   /** Base do app do aluno ADULTO (link de definir senha) — funil `pro/*`. */
   communityUrl: string
-  /** Base do app KIDS — funil `kids/*`. Ausente → cai no `communityUrl` (compat). */
+  /**
+   * Base do app KIDS. Ignorada desde o corte da área dos pais (fase 2, 06/12/2026): o e-mail do
+   * funil kids vai ao responsável, no Família. Sai junto com os chamadores na limpeza.
+   */
   kidsCommunityUrl?: string
   /** One-shot atômico do welcome (claim) + liberação quando NADA foi emitido. */
-  repo: Pick<FunnelRepo, 'claimWelcome' | 'releaseWelcome' | 'paymentContext'>
+  repo: Pick<FunnelRepo, 'claimWelcome' | 'releaseWelcome' | 'paymentContext'> &
+    Partial<Pick<FunnelRepo, 'getLead'>>
   log?: (msg: string, meta?: Record<string, unknown>) => void
 }
 
@@ -28,8 +33,8 @@ export interface WelcomeEmailDeps {
  *   `…/redefinir-senha?token=` (token single-use; mesmo nos dois canais).
  * - **RECORRENTE** (`buyerIsNew === false`): já tem credenciais — NÃO recebe link
  *   de senha (seria confuso). Recebe um aviso de "novo acesso liberado" — template
- *   `new-access`, link `…/cursos` (sem token); no funil kids, `kids-new-access` com
- *   link `…/login/responsavel` (a criança entra pelo computador autorizado).
+ *   `new-access`, volta para Aprender (sem token); no funil kids, `kids-new-access` com
+ *   link `…/minha-familia` do Família (a criança entra pelo computador autorizado).
  * `buyerIsNew` nulo = comprador ainda não registrado no IdP → nada a notificar.
  * As chaves `kids-*` caem na chave antiga se o Messaging ainda não as tiver
  * (`LEGACY_TEMPLATE_KEYS`).
@@ -59,12 +64,25 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
     // Repetição barata (lead fresco do chamador) — a corrida real é do claim.
     if (lead.welcomeSentAt) return
     try {
+      const intro =
+        process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+        (process.env.RAILWAY_ENVIRONMENT_NAME === 'production' &&
+          process.env.FAMILY_COMMERCE_ENABLED === 'true')
+          ? courseIntroduction(parentsCourseOf(lead.funnel)?.slug)
+          : undefined
+      if (
+        intro &&
+        (!lead.paidAt ||
+          !(lead.membersGrantedAt || (await deps.repo.getLead?.(lead.id))?.membersGrantedAt))
+      )
+        return
       if (!(await deps.repo.claimWelcome(lead.id, new Date()))) return
 
       const { firstName } = splitName(lead.nome)
-      // Funil kids → app KIDS; senão o adulto. A chave do lead é `audience/produto`.
+      // A chave do lead é `audience/produto`. O e-mail do funil kids vai ao responsável, e a área
+      // dos pais mora no Família (corte, fase 2): os dois funis levam ao Família (`communityUrl`).
       const isKids = lead.funnel?.startsWith('kids/') === true
-      const baseUrl = isKids ? (deps.kidsCommunityUrl ?? deps.communityUrl) : deps.communityUrl
+      const baseUrl = deps.communityUrl.replace(/\/+$/, '')
       let challengeAccess: { expiresAtLabel: string } | null = null
       try {
         challengeAccess = await resolveChallengeAccess(deps.repo, lead)
@@ -86,17 +104,29 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
       let fallbackKey: string | undefined
       const parentsCourse = parentsCourseOf(lead.funnel)
       if (parentsCourse) {
-        // Curso PARA PAIS (10/12/2026): quem compra estuda na própria área dos pais, sem criança
+        // Curso PARA PAIS (10/12/2026): quem compra estuda no próprio Família (Para pais), sem criança
         // nem aparelho. Entra com o código do e-mail (a senha é opcional desde 15/11/2026), então
-        // não há token de senha, novo ou recorrente. O link abre o curso; sem sessão, o proxy leva
-        // à entrada dos responsáveis com `next` e o código devolve a pessoa ao curso. Antes saía o
-        // `kids-welcome` (Adicionar criança, Autorizar aparelho), que nem citava o curso.
+        // não há token de senha, novo ou recorrente. Antes saía o `kids-welcome` (Adicionar
+        // criança, Autorizar aparelho), que nem citava o curso. No Família o curso para pais é
+        // `/cursos/<slug>`; o link é a entrada com `next` (o proxy do Família não guarda o destino
+        // ao mandar para o login, e `/login` com sessão já vai direto ao `next`, ver `login-next`).
         templateKey = 'parents-course-access'
         keyPrefix = 'parents-course-access'
-        link = `${baseUrl}/pais/cursos/${encodeURIComponent(parentsCourse.slug)}`
+        link = `${baseUrl}/login?next=${encodeURIComponent(`/cursos/${parentsCourse.slug}`)}`
         variables = { nome: firstName, curso: parentsCourse.title, link }
         // Messaging ainda sem a chave nova (deploys fora de ordem): o aviso de acesso sem token.
-        fallbackKey = 'kids-new-access'
+        fallbackKey = 'new-access'
+        if (intro) {
+          templateKey = 'parents-course-start'
+          fallbackKey = 'parents-course-access'
+          variables = {
+            ...variables,
+            aula: intro.first,
+            pergunta: intro.question,
+            orientacao: intro.intro,
+            link: link + '%2Fcomecar',
+          }
+        }
       } else if (lead.buyerIsNew) {
         // Resolve o conteúdo por tipo de comprador. No NOVO, emite o token de senha
         // (e libera o claim se falhar — nada saiu). No RECORRENTE, não há token.
@@ -111,23 +141,24 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         templateKey = isKids ? 'kids-welcome' : 'welcome'
         link = `${baseUrl}/redefinir-senha?token=${encodeURIComponent(token)}`
         keyPrefix = 'welcome'
-        action = 'Criar senha da área dos pais'
-        // A conta nova nasce SEM perfil: primeiro "Adicionar criança", depois o aparelho.
+        action = 'Criar senha e entrar'
+        // A conta nova nasce SEM perfil: primeiro "Adicionar uma criança" (Minha família, no Família),
+        // depois o aparelho. O código gerado no Família é usado no Kids.
         guidance =
-          'Crie sua senha e entre como responsável. Na Área dos pais, clique em Adicionar criança, preencha os dados e clique em Salvar. Na página da criança, clique em Autorizar aparelho para liberar o computador dela. Nesse computador, se aparecer Quem vai entrar?, ela clica em Eu sou criador(a) e entra no próprio perfil.'
+          'Crie sua senha e entre no Sistema Zero Família. Em Minha família, clique em Adicionar uma criança, preencha os dados e clique em Criar o perfil. Na página da criança, abra Limites e aparelhos e clique em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em “Tenho um código”. Digite o código do aparelho e toque em “Entrar”. Depois disso ela entra pelo próprio perfil.'
         variables = { nome: firstName, link }
       } else {
         templateKey = isKids ? 'kids-new-access' : 'new-access'
-        link = `${baseUrl}${isKids ? '/login/responsavel' : '/cursos'}`
+        link = `${baseUrl}/login?next=${encodeURIComponent(isKids ? '/minha-familia' : '/aprender')}`
         keyPrefix = 'new-access'
-        action = 'Abrir a área dos pais'
+        action = 'Abrir Minha família'
         guidance =
-          'Entre como responsável com o código enviado ao seu e-mail ou com sua senha. Na Área dos pais, clique em Acesso nos aparelhos no cartão da criança (ou em Adicionar criança, se ela ainda não tem perfil) e confira se o computador dela está Liberado. No computador autorizado, se aparecer Quem vai entrar?, ela clica em Eu sou criador(a) e começa o Desafio.'
+          'Entre no Sistema Zero Família com o código enviado ao seu e-mail ou com sua senha. Em Minha família, abra o perfil da criança ou escolha Adicionar uma criança. Em Limites e aparelhos, confira se o computador dela está liberado. No computador autorizado, ela entra pelo próprio perfil e começa o Desafio.'
         variables = { nome: firstName, link }
       }
 
       // Reserva do Desafio adulto: a chave genérica do mesmo comprador (`welcome` com o link de
-      // senha, `new-access` com `/cursos`), se o Messaging ainda não tiver a chave nova.
+      // senha, `new-access` com retorno a Aprender), se o Messaging ainda não tiver a chave nova.
       if (challengeAccess && isKids) {
         templateKey = 'challenge-access-approved'
         keyPrefix = 'challenge-access-approved'
@@ -166,7 +197,7 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
             channel: 'whatsapp',
             templateKey,
             recipient: { name: firstName, phone },
-            variables,
+            variables: intro ? { nome: firstName, link, curso: variables.curso ?? '' } : variables,
           },
           `${keyPrefix}-wa-${lead.id}`,
           fallbackKey,

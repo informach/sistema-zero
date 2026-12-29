@@ -5,6 +5,25 @@ import {
   type SubscriptionBillingView,
 } from '../../domain/subscription/subscription-billing'
 import type { SubscriptionOperation } from '../../domain/subscription/subscription-operation'
+import { canRequestPause, type PauseReminder } from '../../domain/subscription-pause/pause-reminder'
+
+/** O lembrete da pausa que ainda vai sair (proposta Família). */
+export interface PauseReminderView {
+  days: PauseReminder['days']
+  remindAt: string
+}
+
+export function toPauseReminderView(reminder: PauseReminder | null): PauseReminderView | null {
+  return reminder?.state === 'PENDING'
+    ? { days: reminder.days, remindAt: reminder.remindAt.toISOString() }
+    : null
+}
+
+/** Pausa mensal da família: o botão "Pausar" e o lembrete agendado. */
+export interface SubscriptionPauseView {
+  available: boolean
+  reminder: PauseReminderView | null
+}
 
 /** Purchaser-facing status only: no provider IDs, financial proof, actor or execution details. */
 export interface PendingSubscriptionOperationView {
@@ -53,6 +72,17 @@ export interface SubscriptionView {
    * posteriores — os ciclos são consultáveis via `payment.paid`.
    */
   firstPayment?: { id: string; status: string; paidAt: string | null } | null
+  /**
+   * Lote 15: o período pago, a cobrança paga do ciclo em curso e a próxima cobrança observada
+   * (`GET /subscriptions/:id`; o funil lê o plano da família antes de cotar a troca). Ausente na
+   * criação e no cancelamento.
+   */
+  billing?: SubscriptionBillingView
+  /**
+   * Lote 15: troca de cartão ou nova tentativa de cobrança em andamento (`GET
+   * /subscriptions/:id`). Com ela, o funil não troca o plano (`busy`). Ausente na criação.
+   */
+  pendingOperation?: PendingSubscriptionOperationView | null
 }
 
 /**
@@ -76,6 +106,7 @@ export interface MySubscriptionView {
   createdAt: string
   pendingOperation: PendingSubscriptionOperationView | null
   billing: SubscriptionBillingView
+  pause: SubscriptionPauseView
 }
 
 export function toMySubscriptionView(subscription: SubscriptionAggregate): MySubscriptionView {
@@ -97,6 +128,17 @@ export function toMySubscriptionView(subscription: SubscriptionAggregate): MySub
     createdAt: subscription.createdAt.toISOString(),
     pendingOperation: null,
     billing: emptySubscriptionBilling(),
+    pause: { available: canRequestPause(subscription), reminder: null },
+  }
+}
+
+/** A visão da equipe: a mesma do consumidor, mais o e-mail de quem paga (conta de teste, Lote 12). */
+export function toAdminSubscriptionView(
+  subscription: SubscriptionAggregate,
+): SubscriptionView & { customerEmail: string | null } {
+  return {
+    ...toSubscriptionView(subscription),
+    customerEmail: subscription.customer?.email ?? null,
   }
 }
 
@@ -116,7 +158,11 @@ export function toSubscriptionView(
     cyclesCompleted: subscription.cyclesCompleted,
     lastChargeAt: subscription.lastChargeAt ? subscription.lastChargeAt.toISOString() : null,
     description: subscription.description,
-    metadata: subscription.metadata,
+    metadata: Object.fromEntries(
+      Object.entries(subscription.metadata).filter(
+        ([key]) => key !== 'planChangeCreditSource' && key !== 'recurringAmountChanges',
+      ),
+    ),
     providerSubscriptionId: subscription.providerSubscriptionId,
     cancelRequestedAt: subscription.cancelRequestedAt?.toISOString() ?? null,
     canceledAt: subscription.canceledAt ? subscription.canceledAt.toISOString() : null,

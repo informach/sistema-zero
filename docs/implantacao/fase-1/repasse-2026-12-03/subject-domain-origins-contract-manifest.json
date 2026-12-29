@@ -1,0 +1,47 @@
+{
+  "status": "auth_source_complete_members_schema_pending_review",
+  "mainSchemaExported": false,
+  "migrationGenerated": false,
+  "membersDependencyInjected": false,
+  "authOptionalDependencyInjected": true,
+  "files": [
+    "packages/core/src/guardian-subject-context/index.ts",
+    "packages/core/src/subject-domain-origin/index.ts",
+    "packages/core/tests/guardian-subject-context.test.ts",
+    "packages/core/tests/subject-domain-origin.test.ts",
+    "packages/members/src/domain/ports/guardian-subject-context-authority.port.ts",
+    "packages/members/src/domain/parent-controls/guardian-subject-context.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/subject-domain-origin.schema.ts",
+    "packages/members/tests/unit/guardian-subject-context.test.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/subject-domain-origin-records.ts",
+    "packages/members/tests/unit/subject-domain-origin-records.test.ts",
+    "packages/auth/src/domain/profile/guardian-subject-context.errors.ts",
+    "packages/auth/src/domain/ports/guardian-subject-context.port.ts",
+    "packages/auth/src/application/internal/read-guardian-subject-context.service.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/guardian-subject-context.repository.ts",
+    "packages/auth/src/interfaces/http/routes/guardian-subject-context.routes.ts",
+    "packages/auth/tests/db/guardian-subject-context.test.ts"
+  ],
+  "partialOnly": {
+    "packages/core/package.json": ["./guardian-subject-context", "./subject-domain-origin"],
+    "packages/auth/src/composition-root.ts": ["ReadGuardianSubjectContextService import", "DrizzleGuardianSubjectContextRepository import", "guardianSubjectContext instance"],
+    "packages/auth/src/interfaces/http/server.ts": ["ReadGuardianSubjectContextService import and optional dependency", "guardianSubjectContextRoutes import/mount"],
+    "packages/auth/src/interfaces/http/error-handler.ts": ["GUARDIAN_SUBJECT_CONTEXT_UNAVAILABLE: 503"]
+  },
+  "verification": {
+    "pureTests": { "passed": 20, "failed": 0, "assertions": 58 },
+    "schemaImport": "getTableConfig: origins FK4/FK10, UNIQUE1/7; review no FK, UNIQUE2/10",
+    "authSqlHttp": { "passed": 6, "failed": 0, "assertions": 28, "log": ".tmp/guardian-subject-context-third.log", "guidCleaned": true },
+    "membersSchemaSqlRun": false,
+    "initialFixtureFailures": [".tmp/guardian-subject-context-first.log", ".tmp/guardian-subject-context-second.log"],
+    "heavyChecksRun": false
+  },
+  "pending": [
+    "Root final review of reconstructible record JSONB, hash/correlations, purpose boundaries and finite dates before main/DDL",
+    "Members HTTP gateway for guardian source and control initialization in same TX after ledger approval",
+    "SQL ledger producer/reader, immutable guards, main schema and explicit ordinal authorization",
+    "Domain-specific historical review producer, complete snapshot/dispositions and namespace conflicts",
+    "OwnParent learning nominal context distinct from existing restricted OwnParentLessonCreationOrigin",
+    "Adult E1/E5/E7 initialization and consumer integration without weakening first-anchor guard"
+  ]
+}

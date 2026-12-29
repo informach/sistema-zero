@@ -1,0 +1,1 @@
+[engaging, conversational voice] A altura da maré é h(t) é igual a 3 mais 2 vezes sen( pi t/6), em metros, com t em horas. Qual é a maior altura?

@@ -1,0 +1,472 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 278,
+      "y": 125,
+      "escala": 1.12
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-telinhabolsa",
+      "id": "telinhabolsa",
+      "x": 701,
+      "y": 201,
+      "escala": 2.22,
+      "ate": "São muitas empresas"
+    },
+    {
+      "arte": "clube-vila-nome-b3",
+      "id": "nome-b3",
+      "x": 740,
+      "y": 613,
+      "escala": 1,
+      "ate": "São muitas empresas"
+    },
+    {
+      "arte": "clube-vila-time-empresas",
+      "id": "lojas-0",
+      "x": 464,
+      "y": 396,
+      "escala": 1,
+      "de": "São muitas empresas",
+      "ate": "Olha este placar"
+    },
+    {
+      "arte": "clube-vila-cota-sobe",
+      "id": "marca-loja-0-0",
+      "x": 662,
+      "y": 483,
+      "escala": 0.77,
+      "de": "cada preço",
+      "ate": "Olha este placar"
+    },
+    {
+      "arte": "clube-vila-cota-desce",
+      "id": "marca-loja-0-1",
+      "x": 969,
+      "y": 483,
+      "escala": 0.77,
+      "de": "cada preço",
+      "ate": "Olha este placar"
+    },
+    {
+      "arte": "clube-vila-cota-sobe",
+      "id": "marca-loja-0-2",
+      "x": 1276,
+      "y": 483,
+      "escala": 0.77,
+      "de": "cada preço",
+      "ate": "Olha este placar"
+    },
+    {
+      "arte": "clube-vila-time-empresas",
+      "id": "lojas-1",
+      "x": 464,
+      "y": 396,
+      "escala": 1,
+      "de": "Ele é um número",
+      "ate": "Então são duas"
+    },
+    {
+      "arte": "clube-vila-cota-sobe",
+      "id": "marca-loja-1-0",
+      "x": 662,
+      "y": 483,
+      "escala": 0.77,
+      "de": "Ele é um número",
+      "ate": "Então são duas"
+    },
+    {
+      "arte": "clube-vila-aviso-placar",
+      "id": "aviso-placar",
+      "x": 965,
+      "y": 472,
+      "escala": 0.74,
+      "de": "a ação de uma",
+      "ate": "Então são duas"
+    },
+    {
+      "arte": "clube-vila-cota-sobe",
+      "id": "marca-loja-1-2",
+      "x": 1276,
+      "y": 483,
+      "escala": 0.77,
+      "de": "Ele é um número",
+      "ate": "Então são duas"
+    },
+    {
+      "arte": "clube-vila-duvida-valor",
+      "id": "duvida-valor",
+      "x": 880,
+      "y": 153,
+      "escala": 1.18,
+      "de": "a bolsa usa",
+      "ate": "Olha este placar"
+    },
+    {
+      "arte": "clube-vila-placar-time",
+      "id": "placar-time",
+      "x": 728,
+      "y": 127,
+      "escala": 1.04,
+      "de": "o time fez três",
+      "ate": "O placar mais famoso"
+    },
+    {
+      "arte": "clube-vila-golvila",
+      "id": "golvila",
+      "x": 821,
+      "y": 401,
+      "escala": 2.46,
+      "de": "Olha este placar",
+      "ate": "Pode ter sido"
+    },
+    {
+      "arte": "clube-vila-bolavila",
+      "id": "gol-0",
+      "x": 621,
+      "y": 627,
+      "escala": 1.03,
+      "de": "marcou os três",
+      "ate": "O placar mais famoso"
+    },
+    {
+      "arte": "clube-vila-jogadora-7",
+      "id": "jogadora-7",
+      "x": 584,
+      "y": 379,
+      "escala": 1.37,
+      "de": "Ou três jogadoras",
+      "ate": "O placar mais famoso"
+    },
+    {
+      "arte": "clube-vila-bolavila",
+      "id": "gol-1",
+      "x": 893,
+      "y": 627,
+      "escala": 1.03,
+      "de": "marcou os três",
+      "ate": "O placar mais famoso"
+    },
+    {
+      "arte": "clube-vila-jogadora-9",
+      "id": "jogadora-9",
+      "x": 856,
+      "y": 379,
+      "escala": 1.37,
+      "de": "Pode ter sido",
+      "ate": "O placar mais famoso"
+    },
+    {
+      "arte": "clube-vila-bolavila",
+      "id": "gol-2",
+      "x": 1165,
+      "y": 627,
+      "escala": 1.03,
+      "de": "marcou os três",
+      "ate": "O placar mais famoso"
+    },
+    {
+      "arte": "clube-vila-jogadora-11",
+      "id": "jogadora-11",
+      "x": 1128,
+      "y": 379,
+      "escala": 1.37,
+      "de": "Ou três jogadoras",
+      "ate": "O placar mais famoso"
+    },
+    {
+      "arte": "clube-vila-ibov",
+      "id": "ibov",
+      "x": 741,
+      "y": 148,
+      "escala": 1.08,
+      "de": "O placar mais famoso",
+      "ate": "Se o Ibovespa subiu"
+    },
+    {
+      "arte": "clube-vila-grupo-sobe",
+      "id": "grupo-sobe",
+      "x": 696,
+      "y": 143,
+      "escala": 1.04,
+      "de": "Se o Ibovespa subiu",
+      "ate": "Então são duas",
+      "mover": [
+        {
+          "em": {
+            "fala": "Se o Ibovespa subiu",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 696,
+          "y": 97,
+          "duracao": 0.53,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-telinhabolsa",
+      "id": "mercado",
+      "x": 538,
+      "y": 209,
+      "escala": 1.72,
+      "de": "Então são duas",
+      "ate": "Toque num cartão"
+    },
+    {
+      "arte": "clube-vila-nome-b3",
+      "id": "nome-lugar",
+      "x": 524,
+      "y": 566,
+      "escala": 1,
+      "de": "Então são duas",
+      "ate": "Toque num cartão"
+    },
+    {
+      "arte": "clube-vila-exemplo-pontos",
+      "id": "exemplo-pontos",
+      "x": 1062,
+      "y": 92,
+      "escala": 0.91,
+      "de": "e o Ibovespa é",
+      "ate": "Toque num cartão"
+    },
+    {
+      "arte": "clube-vila-placarbolsa",
+      "id": "placarbolsa",
+      "x": 1035,
+      "y": 209,
+      "escala": 1.73,
+      "de": "e o Ibovespa é",
+      "ate": "Toque num cartão"
+    },
+    {
+      "arte": "clube-vila-ibov",
+      "id": "nome-numero",
+      "x": 1021,
+      "y": 566,
+      "escala": 1,
+      "de": "e o Ibovespa é",
+      "ate": "Toque num cartão"
+    },
+    {
+      "arte": "clube-vila-jogo-bolsa-0",
+      "id": "jogo-bolsa-0",
+      "x": 574,
+      "y": 131,
+      "escala": 1,
+      "de": "Toque num cartão",
+      "ate": "No outro desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-jogo-bolsa-1",
+      "id": "jogo-bolsa-1",
+      "x": 574,
+      "y": 131,
+      "escala": 1,
+      "de": "No outro desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "grupos-tres",
+      "x": 589,
+      "y": 143,
+      "escala": 0.99,
+      "de": "Toque num cartão",
+      "ate": "Depois, toque"
+    },
+    {
+      "arte": "clube-vila-cerca-taxas",
+      "id": "cerca-taxas",
+      "x": 600,
+      "y": 431,
+      "escala": 1,
+      "de": "Depois, toque",
+      "ate": "Separe os três"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "cartoes-tres",
+      "x": 589,
+      "y": 143,
+      "escala": 0.99,
+      "de": "Separe os três",
+      "ate": "e toque em Conferir"
+    },
+    {
+      "arte": "clube-vila-cerca-confirma",
+      "id": "cerca-confirma",
+      "x": 807,
+      "y": 748,
+      "escala": 1,
+      "de": "e toque em Conferir",
+      "ate": "No outro desafio"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "cartoes-dois",
+      "x": 589,
+      "y": 143,
+      "escala": 0.99,
+      "de": "No outro desafio",
+      "ate": "separe o lugar"
+    },
+    {
+      "arte": "clube-vila-cerca-taxas",
+      "id": "destinos-dois",
+      "x": 600,
+      "y": 431,
+      "escala": 1,
+      "de": "separe o lugar"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "placar-time",
+      "plano": "detalhe",
+      "zoom": 1.32,
+      "centroX": 955,
+      "centroY": 427,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Pode ter sido",
+      "ate": "O placar mais famoso",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo-bolsa-0",
+      "plano": "detalhe",
+      "zoom": 1.14,
+      "centroX": 960,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque num cartão",
+      "ate": "No outro desafio",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo-bolsa-1",
+      "plano": "detalhe",
+      "zoom": 1.14,
+      "centroX": 960,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No outro desafio",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "São muitas empresas",
+      "pose": "apresentar",
+      "segundos": 2.1,
+      "alvo": "lojas-0"
+    },
+    {
+      "ator": "helena",
+      "em": "Dá para saber",
+      "pose": "escuta",
+      "segundos": 4.65,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "a ação de uma",
+      "pose": "apresentar",
+      "segundos": 1.99,
+      "alvo": "aviso-placar"
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.24
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Cada loja tem um preço.",
+      "ilustracao": "lojas-0"
+    },
+    {
+      "acao": "O placar indica três gols.",
+      "ilustracao": "placar-time"
+    },
+    {
+      "acao": "Uma jogadora pode fazer três gols.",
+      "ilustracao": "jogadora-9"
+    },
+    {
+      "acao": "Ou cada uma das três jogadoras pode marcar um.",
+      "ilustracao": "jogadora-11"
+    },
+    {
+      "acao": "O conjunto subiu.",
+      "ilustracao": "grupo-sobe"
+    },
+    {
+      "acao": "A ação da fábrica caiu mesmo assim.",
+      "ilustracao": "aviso-placar"
+    },
+    {
+      "acao": "A tela é o lugar e o placar é o número.",
+      "ilustracao": "mercado"
+    },
+    {
+      "acao": "Toque no cartão e no grupo e confira.",
+      "ilustracao": "jogo-bolsa-0"
+    },
+    {
+      "acao": "Lugar ou número.",
+      "ilustracao": "jogo-bolsa-1"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "helena",
+      "fala": "Pense na feira e no placar.",
+      "tomada": "fala-helena-exp-fin-18-fim",
+      "regravacao": true
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "22e4243460cd4074d5c84a2c09738e3703ed303100b42e098f55bacb511eb37c",
+    "tempos": [[68.68, 68.68], [69.07, 69.24], [69.44, 69.44]]
+  }
+}

@@ -13,6 +13,11 @@ import {
 import { galleryToPintaJson, importPintaJson } from '../../pinta/src/export/projectJson'
 import { exportPintaScene } from '../../pinta/src/export/scene'
 import { objectBounds } from '../../pinta/src/tiles/objectGeometry'
+import {
+  expandPintaMapOptions,
+  expandPintaMapTools,
+  setPintaMapPanelsOpen,
+} from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..'),
   directory = resolve(root, '.tmp/pinta-level-design-e2e')
@@ -56,17 +61,16 @@ test('modelo girado: guardar pela oficina, reutilizar vinculado, desfazer e reab
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=level-design-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=level-design-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'biblioteca.pinta.json'))
-  const open = page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true })
+  const open = page.getByRole('button', { name: 'Abrir vila-da-biblioteca', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   const art = page.getByRole('button', { name: 'Pôr personagem-da-vila no mapa', exact: true })
   await art.focus()
@@ -142,7 +146,7 @@ test('modelo girado: guardar pela oficina, reutilizar vinculado, desfazer e reab
   await page.getByRole('button', { name: 'Refazer', exact: true }).click()
   expect(mapOf(await backup(page)).layers).toEqual(final.layers)
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Novo projeto', exact: true })).toBeVisible()
   await page.reload()
   await open.click()
   expect(mapOf(await backup(page)).layers).toEqual(final.layers)
@@ -158,23 +162,24 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=professional-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=professional-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'biblioteca-com-floresta.pinta.json'))
-  const open = page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true })
+  const open = page.getByRole('button', { name: 'Abrir vila-da-biblioteca', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   async function field(label: string, value: string) {
+    if (isMobile) await setPintaMapPanelsOpen(page, true)
     await page.getByLabel(label, { exact: true }).fill(value)
     await page.getByLabel(label, { exact: true }).press('Tab')
   }
   async function tap(x: number, y: number) {
+    if (isMobile) await setPintaMapPanelsOpen(page, false)
     const paper = await page.locator('.pin-paper').boundingBox()
     if (!paper) throw new Error('Papel esperado')
     const at = { x: paper.x + (paper.width * x) / 128, y: paper.y + (paper.height * y) / 96 }
@@ -187,6 +192,7 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
     await field(COPY.tiles.objectName, name)
     await page.getByLabel(COPY.tiles.objectRole, { exact: true }).selectOption(value)
   }
+  await expandPintaMapTools(page)
   await page.getByRole('button', { name: COPY.tiles.objectShapes.polyline, exact: true }).click()
   for (const [x, y] of [
     [16, 16],

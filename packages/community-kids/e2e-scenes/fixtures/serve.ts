@@ -1,6 +1,8 @@
 /** Player e CSS reais, isolados de login, backend e dados de alunos. */
+import { existsSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
+import { GET as figuraDaAula } from '@sistemazero/member-shell/server/lesson-visuals'
 import tailwind from '@tailwindcss/postcss'
 
 const app = resolve(import.meta.dir, '../..')
@@ -9,10 +11,13 @@ const cssPath = resolve(app, 'src/app/globals.css')
 const styles = await postcss([tailwind()]).process(await Bun.file(cssPath).text(), {
   from: cssPath,
 })
+// As entradas compartilham o player e podem carregar o Link do Next. No navegador
+// isolado não há process. Compile só o modo, sem incorporar variáveis do servidor.
+const define = { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' }
 const bundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define,
 })
 if (!bundle.success) throw new Error(bundle.logs.join('\n'))
 const script = bundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -20,7 +25,7 @@ if (!script) throw new Error('Bundle da experiência não foi gerado')
 const projectPlayBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'project-play-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define,
 })
 if (!projectPlayBundle.success) throw new Error(projectPlayBundle.logs.join('\n'))
 const projectPlayScript = projectPlayBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -28,7 +33,7 @@ if (!projectPlayScript) throw new Error('Bundle do jogo pronto não foi gerado')
 const authoringBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'project-play-authoring-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define,
 })
 if (!authoringBundle.success) throw new Error(authoringBundle.logs.join('\n'))
 const authoringScript = authoringBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -37,7 +42,7 @@ const authoringStyles = authoringBundle.outputs.find((output) => output.path.end
 const lessonVideoBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'lesson-video-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define,
 })
 if (!lessonVideoBundle.success) throw new Error(lessonVideoBundle.logs.join('\n'))
 const lessonVideoScript = lessonVideoBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -45,15 +50,12 @@ if (!lessonVideoScript) throw new Error('Bundle da aula com vídeo não foi gera
 const trailBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'trail-animation-client.tsx')],
   target: 'browser',
-  define: {
-    'process.env.NODE_ENV': JSON.stringify('production'),
-    'process.env': '{}',
-  },
+  define,
   plugins: [
     {
       name: 'server-component-fixture',
       setup(build) {
-        // CourseTrail roda no servidor no Next; neste ensaio isolado os dados são locais.
+        // A trilha do curso roda no servidor no Next; neste ensaio isolado os dados são locais.
         build.onLoad({ filter: /server-only[\\/]index\.js$/ }, () => ({
           contents: '',
           loader: 'js',
@@ -66,7 +68,7 @@ if (!trailBundle.success) throw new Error(trailBundle.logs.join('\n'))
 const quizBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'quiz-zappy-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' },
+  define,
 })
 if (!quizBundle.success) throw new Error(quizBundle.logs.join('\n'))
 const quizScript = quizBundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -74,13 +76,58 @@ if (!quizScript) throw new Error('Bundle do quiz não foi gerado')
 const mascotBundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'mascot-idle-client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' },
+  define,
 })
 if (!mascotBundle.success) throw new Error(mascotBundle.logs.join('\n'))
 const mascotScript = mascotBundle.outputs.find((output) => output.path.endsWith('.js'))
 if (!mascotScript) throw new Error('Bundle do mascote não foi gerado')
+const facaVoceBundle = await Bun.build({
+  entrypoints: [resolve(import.meta.dir, 'faca-voce-client.tsx')],
+  target: 'browser',
+  define,
+})
+if (!facaVoceBundle.success) throw new Error(facaVoceBundle.logs.join('\n'))
+const facaVoceScript = facaVoceBundle.outputs.find((output) => output.path.endsWith('.js'))
+if (!facaVoceScript) throw new Error('Bundle do Faça você não foi gerado')
 const trailScript = trailBundle.outputs.find((output) => output.path.endsWith('.js'))
 if (!trailScript) throw new Error('Bundle da trilha não foi gerado')
+
+/**
+ * O manifesto de uma aula, para o "Faça você" (`/faca-voce?manifesto=…`):
+ * `/manifesto/<faixa>/<curso>/<n>`, ou `/manifesto/<curso>/<n>` para a Faísca. Computação e
+ * Educação financeira ficam em `<faixa>/<curso>/nativo/aula-<n>.manifesto.json`; Matemática, em
+ * `<faixa>/matematica-olimpica/aulas/<nn>-<nome>.manifesto.json`. Só nomes desta lista e números.
+ */
+function manifestoDaAula(path: string): string | null {
+  const jogo = path.match(
+    /^\/manifesto\/(faisca|explorador)\/criacao-de-jogos\/([a-z0-9-]+)\/(\d{1,2})$/,
+  )
+  if (jogo) {
+    const [, faixa, curso, n] = jogo
+    const arquivo = resolve(
+      app,
+      `../../docs/aulas-interativas/${faixa}/criacao-de-jogos/${curso}/aula-${Number(n)}.manifesto.json`,
+    )
+    return existsSync(arquivo) ? arquivo : null
+  }
+  const achado = path.match(
+    /^\/manifesto\/(?:(faisca|explorador|construtor|inventor|arquiteto|visionario|realizador)\/)?(computacao|educacao-financeira|matematica-olimpica)\/(\d{1,2})$/,
+  )
+  if (!achado) return null
+  const [, faixa = 'faisca', curso, n] = achado
+  const pasta = resolve(app, `../../docs/aulas-interativas/${faixa}/${curso}`)
+  if (curso !== 'matematica-olimpica') {
+    const arquivo = resolve(pasta, `nativo/aula-${Number(n)}.manifesto.json`)
+    return existsSync(arquivo) ? arquivo : null
+  }
+  const aulas = resolve(pasta, 'aulas')
+  if (!existsSync(aulas)) return null
+  const prefixo = `${String(Number(n)).padStart(2, '0')}-`
+  const nome = readdirSync(aulas).find(
+    (arquivo) => arquivo.startsWith(prefixo) && arquivo.endsWith('.manifesto.json'),
+  )
+  return nome ? resolve(aulas, nome) : null
+}
 
 /** O progresso que a aula grava volta como o members devolveria (sem banco). */
 async function echoProgress(request: Request, path: string) {
@@ -148,12 +195,23 @@ Bun.serve({
     if (path === '/trail-animation.js') return new Response(trailScript)
     if (path === '/quiz-zappy.js') return new Response(quizScript)
     if (path === '/mascot-idle.js') return new Response(mascotScript)
+    if (path === '/faca-voce.js') return new Response(facaVoceScript)
+    const manifesto = manifestoDaAula(path)
+    if (manifesto) return new Response(Bun.file(manifesto))
+    if (path.startsWith('/manifesto/')) return new Response(null, { status: 404 })
+    if (path.startsWith('/api/lesson-visuals/'))
+      return figuraDaAula(request, {
+        params: Promise.resolve({ name: path.slice('/api/lesson-visuals/'.length) }),
+      })
     if (path === '/zappy/assista-ao-video-v1.mp3')
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // Only owned content-addressed generated artwork is served by this local fixture.
     if (/^\/edisvg\/[a-zA-Z]+\.[a-f0-9]{12}\.(?:edi-animation\.json|webp)$/.test(path))
       return new Response(Bun.file(resolve(app, '../edisvg/assets', path.slice('/edisvg/'.length))))
-    if (path === '/zappy/coin.webp') return new Response(Bun.file(resolve(app, `public${path}`)))
+    if (/^\/zappy\/(coin|happy|celebrating|speaking|thinking|sleeping)\.webp$/.test(path))
+      return new Response(Bun.file(resolve(app, `public${path}`)))
+    if (/^\/ilustra\/[a-z-]+\.webp$/.test(path))
+      return new Response(Bun.file(resolve(app, `public${path}`)))
     if (path === '/missing.edi-animation.json') return new Response(null, { status: 404 })
     if (request.method === 'POST' && path.endsWith('/learning-progress'))
       return echoProgress(request, path)
@@ -175,17 +233,19 @@ Bun.serve({
     const entrypoint =
       path === '/mascot-idle'
         ? '/mascot-idle.js'
-        : path === '/project-play-authoring'
-          ? '/project-play-authoring.js'
-          : path === '/project-play'
-            ? '/project-play.js'
-            : path === '/lesson-video'
-              ? '/lesson-video.js'
-              : path === '/trail-animation'
-                ? '/trail-animation.js'
-                : path === '/quiz-zappy'
-                  ? '/quiz-zappy.js'
-                  : '/client.js'
+        : path === '/faca-voce'
+          ? '/faca-voce.js'
+          : path === '/project-play-authoring'
+            ? '/project-play-authoring.js'
+            : path === '/project-play'
+              ? '/project-play.js'
+              : path === '/lesson-video'
+                ? '/lesson-video.js'
+                : path === '/trail-animation'
+                  ? '/trail-animation.js'
+                  : path === '/quiz-zappy'
+                    ? '/quiz-zappy.js'
+                    : '/client.js'
     const extraStyles =
       path === '/project-play-authoring'
         ? '<link rel="stylesheet" href="/project-play-authoring.css">'

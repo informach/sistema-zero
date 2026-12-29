@@ -4,6 +4,8 @@ import type {
   PasswordResetTokenRecord,
   PasswordResetTokenRepository,
 } from '../../../domain/ports/password-reset-token-repository.port'
+import { UserNotActiveError } from '../../../domain/user/user.errors'
+import { lockActiveAccounts } from './account-deletion-state'
 import type { Database } from './db'
 import { passwordResetTokens } from './schema'
 
@@ -17,11 +19,14 @@ export class DrizzlePasswordResetTokenRepository implements PasswordResetTokenRe
   constructor(private readonly db: Database) {}
 
   async create(input: CreatePasswordResetTokenInput): Promise<void> {
-    await this.db.insert(passwordResetTokens).values({
-      id: input.id,
-      userId: input.userId,
-      tokenHash: input.tokenHash,
-      expiresAt: input.expiresAt,
+    await this.db.transaction(async (tx) => {
+      if (!(await lockActiveAccounts(tx, [input.userId]))) throw new UserNotActiveError()
+      await tx.insert(passwordResetTokens).values({
+        id: input.id,
+        userId: input.userId,
+        tokenHash: input.tokenHash,
+        expiresAt: input.expiresAt,
+      })
     })
   }
 
@@ -31,6 +36,7 @@ export class DrizzlePasswordResetTokenRepository implements PasswordResetTokenRe
     cooldownSeconds = 0,
   ): Promise<boolean> {
     return await this.db.transaction(async (tx) => {
+      if (!(await lockActiveAccounts(tx, [input.userId]))) return false
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`password-reset:${input.userId}`}, 0))`,
       )

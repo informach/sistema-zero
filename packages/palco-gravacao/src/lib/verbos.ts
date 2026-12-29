@@ -106,6 +106,11 @@ export const VERBOS: Verbo[] = [
     descricao: 'Vira o livro: próxima, anterior, tela cheia ou sair da tela cheia.',
   },
   { verbo: 'apontar baixar', exemplo: 'apontar baixar', descricao: 'Aponta o Baixar do material.' },
+  {
+    verbo: 'apontar objetivo cumprido',
+    exemplo: 'apontar objetivo cumprido',
+    descricao: 'Aponta a mensagem Objetivo cumprido! no quadro dos objetivos do projeto.',
+  },
   { verbo: 'baixar', exemplo: 'baixar', descricao: 'Clica em Baixar no material.' },
   {
     verbo: 'tocar',
@@ -154,7 +159,7 @@ export const VERBOS: Verbo[] = [
     verbo: 'abrir categoria',
     exemplo: 'abrir categoria Jogo 2D > Movimento > Movimentos prontos',
     descricao:
-      'Abre as categorias da paleta, uma depois da outra, sem fechar nenhuma: a que já está aberta só é apontada. Para abrir de novo uma categoria que ficou aberta de um encaixe anterior. Com um nome repetido no caminho (Jogo 3D > Encostar > Encostar), cada categoria é achada dentro da anterior.',
+      'Abre as categorias da paleta, uma depois da outra, sem fechar nenhuma: a que já está aberta fica como está, e só a última, se já aberta, é apontada. Para abrir de novo uma categoria que ficou aberta de um encaixe anterior. Com um nome repetido no caminho (Jogo 3D > Encostar > Encostar), cada categoria é achada dentro da anterior.',
   },
   {
     verbo: 'segurar seta',
@@ -629,9 +634,28 @@ export function agir(acao: string, jogos: readonly JogoDaAula[], pagina?: Pagina
     if (!nome) throw new Error('No livro: próxima, anterior, tela cheia ou sair da tela cheia.')
     return [{ fazer: 'clicar', alvo: { rotulo: nome } }]
   }
+  // A mensagem do quadro dos objetivos, e não o aviso de mesmo nome que some logo depois do Verificar
+  // (Cadê A1P4, 27/11/2026: o "apontar \"Objetivo cumprido!\"" do EdiAula achava o aviso e a mão ia ao meio
+  // de baixo da tela, onde já não havia nada).
+  if (f === 'apontar objetivo cumprido')
+    // A mensagem ocupa a linha inteira do quadro e o texto fica no começo dela: a mão vai ao texto.
+    return [
+      {
+        fazer: 'apontar',
+        alvo: { seletor: '.sz-lesson-objectives-feedback[data-tone="ok"]', u: 0.035, v: 0.5 },
+        exato: true,
+      },
+    ]
+  // O material é um botão da linha inteira, com a palavra "Baixar" na ponta direita: a mão vai à palavra, que é
+  // o que a fala manda clicar (no meio da linha ela caía no nome do arquivo; Cadê A1P2, 27/11/2026).
   if (f === 'apontar baixar')
-    return [{ fazer: 'apontar', alvo: { seletor: '[aria-label^="Baixar"]' } }]
-  if (f === 'baixar') return [{ fazer: 'clicar', alvo: { seletor: '[aria-label^="Baixar"]' } }]
+    return [
+      { fazer: 'apontar', alvo: { seletor: '[aria-label^="Baixar"] .sz-lesson-material-cta' } },
+    ]
+  if (f === 'baixar')
+    return [
+      { fazer: 'clicar', alvo: { seletor: '[aria-label^="Baixar"] .sz-lesson-material-cta' } },
+    ]
 
   // "tocar prévia …" é o jogo do Estúdio, mais abaixo.
   const tocar = /^tocar (?!pr[eé]via\b)(.+)$/i.exec(texto)
@@ -651,11 +675,13 @@ export function agir(acao: string, jogos: readonly JogoDaAula[], pagina?: Pagina
     const caminho = [primeira, ...resto]
     const niveis = pagina?.categoriaNoCaminho(caminho) ?? []
     if (niveis.some((n) => n.repetida)) {
-      const fechada = niveis.findIndex((n) => n.estado === 'fechada')
+      const fechada = niveis.findIndex((n) => n.estado !== 'aberta')
       if (fechada >= 0)
         return [
           { fazer: 'clicar', alvo: niveis[fechada]!.alvo },
-          ...(fechada < caminho.length - 1
+          // Marcada (a folha escolhida com a paleta fechada), o clique pode só desmarcar: o caminho
+          // é perguntado de novo, e a próxima volta clica outra vez se ela continuar fechada.
+          ...(fechada < caminho.length - 1 || niveis[fechada]!.estado === 'marcada'
             ? [{ fazer: 'continuar' as const, acao: `abrir categoria ${caminho.join(' > ')}` }]
             : []),
         ]
@@ -671,8 +697,20 @@ export function agir(acao: string, jogos: readonly JogoDaAula[], pagina?: Pagina
     const depois = resto.length
       ? [{ fazer: 'continuar' as const, acao: `abrir categoria ${resto.join(' > ')}` }]
       : []
-    if (pagina?.categoria(primeira) === 'aberta')
-      return [{ fazer: 'apontar', alvo, exato: true }, ...depois]
+    // Aberta, com outra dentro: a mão vai direto à de dentro, como no caminho com nome repetido.
+    // Apontar a de fora antes custava uns 2 s, e o clique da de dentro caía depois da palavra
+    // dela (Moedas A2, 27/11/2026: "Abra Programação e depois Lógica e Se", 2 s atrasado).
+    const estado = pagina?.categoria(primeira)
+    if (estado === 'aberta')
+      return depois.length ? depois : [{ fazer: 'apontar', alvo, exato: true }]
+    // Marcada: a folha continua escolhida, mas a paleta fechou num encaixe anterior. O clique pode
+    // só desmarcar (no Blockly, clicar na escolhida a recolhe); a mesma ação é perguntada de novo, e
+    // aí ela está fechada e o clique seguinte abre a paleta (Ilha A3P4, 29/11/2026).
+    if (estado === 'marcada')
+      return [
+        { fazer: 'clicar', alvo },
+        { fazer: 'continuar', acao: `abrir categoria ${[primeira, ...resto].join(' > ')}` },
+      ]
     return [{ fazer: 'clicar', alvo }, ...depois]
   }
 
@@ -755,6 +793,15 @@ export function agir(acao: string, jogos: readonly JogoDaAula[], pagina?: Pagina
   }
   const apontarAbaixo = /^apontar abaixo de ["“]([^"”]+)["”]$/i.exec(texto)
   if (apontarAbaixo?.[1]) {
+    // O lugar fora da vista (o bloco perto da borda de baixo, debaixo do painel) vem antes, num
+    // arrasto do fundo; depois a página é perguntada de novo (Moedas A2P2, 27/11/2026: o ponto
+    // caía debaixo da barra de baixo do Estúdio e o Verificar plano dizia "coberto").
+    const rolagem = precisaDaPagina(pagina).rolagemDoAbaixo(apontarAbaixo[1])
+    if (rolagem && rolagem !== 'visivel')
+      return [
+        { fazer: 'arrastar', alvo: rolagem.de, para: rolagem.para },
+        { fazer: 'continuar', acao: texto },
+      ]
     const alvo = precisaDaPagina(pagina).abaixo(apontarAbaixo[1])
     if (!alvo) throw new Error(`Não achei o bloco "${apontarAbaixo[1]}" na área de trabalho.`)
     return [{ fazer: 'apontar', alvo, exato: true }]

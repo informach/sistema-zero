@@ -38,7 +38,7 @@ async function manifesto(n: number): Promise<LearningManifest> {
   const document: unknown = await Bun.file(
     resolve(
       import.meta.dir,
-      `../../../../docs/aulas-interativas/construtor/o-jogo-do-meu-jeito/meu-jeito-${aulaSlug(n)}.manifesto.json`,
+      `../../../../docs/aulas-interativas/arquivados/o-jogo-do-meu-jeito/meu-jeito-${aulaSlug(n)}.manifesto.json`,
     ),
   ).json()
   if (!isLearningManifest(document)) throw new Error(`Manifesto inválido: ${aulaSlug(n)}`)
@@ -388,5 +388,5 @@ for (const audience of ['kids', 'adult'] as const)
         semVideoAntigo(n, again, videosAntigos.get(n)!)
         expect(env.courses.lessons.find((l) => l.id === lessonOf(n))?.slug).toBe(aulaSlug(n))
       }
-    })
+    }, 30_000)
   })

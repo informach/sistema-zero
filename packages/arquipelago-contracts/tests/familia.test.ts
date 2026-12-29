@@ -8,7 +8,10 @@ import {
   IrmaosParaOJogoSchema,
   OBJETOS_DA_CASA,
   PERMISSOES_PADRAO,
+  PedidoDePermissoesSchema,
+  PermissoesDaFamiliaPorCriancaSchema,
   PermissoesDaFamiliaSchema,
+  permissoesDaCrianca,
   QuartoDosMembrosSchema,
   SemanaDaFamiliaParaOsPaisSchema,
   SemanaDaFamiliaSchema,
@@ -90,6 +93,66 @@ describe('as permissões de visita', () => {
     expect(PermissoesDaFamiliaSchema.safeParse({ ...PERMISSOES_PADRAO, chat: true }).success).toBe(
       false,
     )
+  })
+})
+
+describe('permissões por criança (16/12/2026, Mesa da família, lote 3)', () => {
+  const daA = {
+    perfilId: A,
+    visitasDeIrmaos: false,
+    visitasDeOutrasCriancas: true,
+    fotosNoClube: true,
+  }
+
+  test('a leitura traz a família e, opcional, as crianças com escolha própria', () => {
+    expect(PermissoesDaFamiliaPorCriancaSchema.safeParse(PERMISSOES_PADRAO).success).toBe(true)
+    expect(
+      PermissoesDaFamiliaPorCriancaSchema.safeParse({ ...PERMISSOES_PADRAO, porCrianca: [daA] })
+        .success,
+    ).toBe(true)
+    // A mesma criança duas vezes, perfil fora do formato ou campo a mais: recusa.
+    for (const porCrianca of [
+      [daA, { ...daA, perfilId: A.toUpperCase() }],
+      [{ ...daA, perfilId: 'lia' }],
+      [{ ...daA, chat: true }],
+      [{ perfilId: A, visitasDeIrmaos: true }],
+    ])
+      expect(
+        PermissoesDaFamiliaPorCriancaSchema.safeParse({ ...PERMISSOES_PADRAO, porCrianca }).success,
+      ).toBe(false)
+  })
+
+  test('as telas de antes continuam lendo só os três campos (estrito)', () => {
+    expect(
+      PermissoesDaFamiliaSchema.safeParse({ ...PERMISSOES_PADRAO, porCrianca: [daA] }).success,
+    ).toBe(false)
+  })
+
+  test('a escrita aceita o perfil opcional e ignora porCrianca devolvido', () => {
+    expect(PedidoDePermissoesSchema.safeParse(PERMISSOES_PADRAO).success).toBe(true)
+    expect(PedidoDePermissoesSchema.safeParse({ ...PERMISSOES_PADRAO, perfilId: B }).success).toBe(
+      true,
+    )
+    expect(
+      PedidoDePermissoesSchema.safeParse({ ...PERMISSOES_PADRAO, porCrianca: [daA] }).success,
+    ).toBe(true)
+    expect(
+      PedidoDePermissoesSchema.safeParse({ ...PERMISSOES_PADRAO, perfilId: 'lia' }).success,
+    ).toBe(false)
+    expect(PedidoDePermissoesSchema.safeParse({ perfilId: B, fotosNoClube: true }).success).toBe(
+      false,
+    )
+  })
+
+  test('a criança sem escolha própria herda a da família', () => {
+    const familia = { ...PERMISSOES_PADRAO, porCrianca: [daA] }
+    expect(permissoesDaCrianca(familia, A.toUpperCase())).toEqual({
+      visitasDeIrmaos: false,
+      visitasDeOutrasCriancas: true,
+      fotosNoClube: true,
+    })
+    expect(permissoesDaCrianca(familia, B)).toEqual({ ...PERMISSOES_PADRAO })
+    expect(permissoesDaCrianca(PERMISSOES_PADRAO, A)).toEqual({ ...PERMISSOES_PADRAO })
   })
 })
 

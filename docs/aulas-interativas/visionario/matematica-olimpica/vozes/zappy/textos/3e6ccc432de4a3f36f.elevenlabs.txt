@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um cadeado tem 3 rodas, de 0 a 9. Testar um código leva 1 segundo. Em quantos minutos dá para testar todos? Arredonde para cima.

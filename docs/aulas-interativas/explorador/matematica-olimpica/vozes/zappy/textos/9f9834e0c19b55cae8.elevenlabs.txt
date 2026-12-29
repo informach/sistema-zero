@@ -1,0 +1,1 @@
+[engaging, conversational voice] A posição 22 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 22, 23, 24, 25, 26, 27 aparece o mesmo símbolo? Justifique sem desenhar tudo.

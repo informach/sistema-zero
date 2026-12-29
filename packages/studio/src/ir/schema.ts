@@ -8,6 +8,7 @@ import { isCSSKeyframeSelector, isCSSKeyframesName } from '../css/keyframes'
 import { CSS_MEDIA_SIZE_FEATURES, type CSSMediaSizeFeature } from '../css/mediaQueries'
 import { isGuidedDomElementTag } from '../domSafety'
 import { HTML_TAGS, isHTMLElementChildAllowed } from '../html/catalog'
+import * as Cv from '../official-extensions/cena-viva/ir'
 import {
   GAME_TWO_D_ACTION_STATEMENTS,
   type GameTwoDActionExpression,
@@ -85,6 +86,12 @@ import {
   gameRulesStatementSchemas,
   gameRulesStatementTypesFor,
 } from '../official-extensions/game3dRules/ir'
+import {
+  type MultiplayerExpression,
+  type MultiplayerStatement,
+  multiplayerExpressionSchemas,
+  multiplayerStatementSchemas,
+} from '../official-extensions/multiplayer/classicIR'
 import { PERSISTENT_EXTENSION_STATEMENT_TYPES } from '../official-extensions/persistentResourceContract'
 import {
   type SceneExpression,
@@ -92,6 +99,7 @@ import {
   sceneExpressionSchemas,
   sceneStatementSchemas,
 } from '../official-extensions/scene-2d/ir'
+import * as Jt from '../official-extensions/training-game/ir'
 import {
   W3D_NEW_STATEMENT_TYPES,
   type World3DNewStatement,
@@ -285,6 +293,7 @@ export type JSExpr =
   // A largura e a altura LÓGICAS da tela; os tipos moram na extensão.
   | GameTwoDActionExpression
   | SceneExpression
+  | Jt.TrainingExpression
   | TextSpriteExpression
   | ClassicGameTwoDStageValue
   | (JSExprCommon & { type: 'g2d:touches'; aVar: string; bVar: string })
@@ -347,6 +356,7 @@ export type JSExpr =
   | PlatformGameThreeDExpr
   // Regras de jogo 3D (pontos, tempo, vida, sorteio): um membro por regra nos 3 prefixos.
   | GameRulesExpression
+  | MultiplayerExpression
   // Jogo 3D Avançado, lote 12 (mochila, progresso guardado, fase): `game-3d-advanced/gameplayIR.ts`.
   | GameKit3DGameplayExpression
   // Game 3D — Kit Travessia: bateu num veículo? e a linha (pontuação) atual.
@@ -777,6 +787,7 @@ export const JSExprSchema: z.ZodType<JSExpr> = z.lazy(() =>
     z.object({ type: z.literal('g2d:keyDown'), key: irText(), ...idField }),
     ...gameTwoDActionExpressionSchemas(irText, idField),
     ...sceneExpressionSchemas(JSExprSchema),
+    ...Jt.trainingExpressionSchemas(JSExprSchema),
     ...textSpriteExpressionSchemas(JSExprSchema, irText, idField),
     ...classicGameTwoDExpressionSchemas(JSExprSchema, irText, idField),
     z.object({
@@ -862,6 +873,7 @@ export const JSExprSchema: z.ZodType<JSExpr> = z.lazy(() =>
     ...platformGameThreeDExpressionSchemas(irText, idField),
     ...gameRulesExpressionSchemas(JSExprSchema, irText, idField),
     ...gameKit3DGameplayExpressionSchemas(JSExprSchema, irText, idField),
+    ...multiplayerExpressionSchemas(JSExprSchema, idField),
     z.object({ type: z.literal('g3d:collides'), aVar: irText(), bVar: irText(), ...idField }),
     z.object({ type: z.literal('g3d:hitAny'), objVar: irText(), groupVar: irText(), ...idField }),
     z.object({
@@ -2859,6 +2871,8 @@ export type JSStatement =
   // Desenho de texto/placar em pixel e o esmaecer: os tipos moram na extensão.
   | GameTwoDActionStatement
   | SceneStatement
+  | Jt.TrainingStatement
+  | Cv.CenaStatement
   | TextSpriteStatement
   | ClassicGameTwoDStatement
   | (JSStatementCommon & {
@@ -3348,6 +3362,8 @@ export type JSStatement =
   | SceneGameKit3DStatement
   // ---- Jogo 3D Avançado, lote 12 (patrulha, mochila, progresso, fases): `gameplayIR.ts` ----
   | GameKit3DGameplayStatement
+  // ---- Multiplayer (namespace `mp:`, 3 membros): `official-extensions/multiplayer/classicIR.ts` ----
+  | MultiplayerStatement
   // ---- Game 3D — câmera: olhar e FOV (o MODO mora em platformIR.ts) ----
   | (JSStatementCommon & { type: 'g3d:cameraLookAt'; worldVar: string; objVar: string })
   | (JSStatementCommon & { type: 'g3d:setFOV'; worldVar: string; deg: number | JSExpr })
@@ -6246,6 +6262,8 @@ export const JSStatementSchema: z.ZodType<JSStatement> = z.lazy(() =>
     }),
     ...gameTwoDActionStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     ...sceneStatementSchemas(JSExprSchema, JSStatementSchema),
+    ...Jt.trainingStatementSchemas(JSExprSchema, JSStatementSchema),
+    ...Cv.cenaStatementSchemas(JSStatementSchema),
     ...textSpriteStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     ...classicGameTwoDStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     z.object({
@@ -7756,6 +7774,7 @@ export const JSStatementSchema: z.ZodType<JSStatement> = z.lazy(() =>
     ...gameKit3DModelStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     ...sceneGameKit3DStatementSchemas(irText, idField),
     ...gameKit3DGameplayStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
+    ...multiplayerStatementSchemas(JSExprSchema, JSStatementSchema, idField),
     z.object({
       type: z.literal('g3d:cameraLookAt'),
       worldVar: irText(),
@@ -12676,10 +12695,13 @@ export const W3D_STATEMENT_TYPES = new Set([
 ])
 
 export function statementIsExtension(stmt: JSStatement, extensionId: string): boolean {
+  if (extensionId === 'multiplayer') return stmt.type.startsWith('mp:')
   if (extensionId === 'game-2d') return stmt.type.startsWith('g2d:')
   if (extensionId === 'game-3d') return stmt.type.startsWith('g3d:')
   if (extensionId === 'game-2d-advanced') return stmt.type.startsWith('gk:')
   if (extensionId === 'game-3d-advanced') return stmt.type.startsWith('g3k:')
   if (extensionId === 'world-3d') return stmt.type.startsWith('w3d:')
+  if (extensionId === 'jogo-de-treino') return stmt.type.startsWith('jt:')
+  if (extensionId === 'cena-viva') return stmt.type.startsWith('cv:')
   return false
 }

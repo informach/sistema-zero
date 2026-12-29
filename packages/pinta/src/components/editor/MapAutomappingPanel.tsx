@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useEffect, useRef, useState } from 'react'
 import { isWorkshopProjectedMap } from '../../core/assetMemory'
 import { COPY } from '../../core/copy'
@@ -319,30 +320,20 @@ function AutomappingControls<Grid extends AutomapMap>({
         <fieldset>
           <legend>{COPY.automap.layers}</legend>
           {layers.map((l) => (
-            <label key={l.id} className="flex min-h-11 items-center gap-2">
-              <input
-                type="checkbox"
-                className="size-5 accent-pin-accent"
-                checked={chosen.includes(l.id)}
-                onChange={(e) =>
-                  setChosen(
-                    e.target.checked ? [...chosen, l.id] : chosen.filter((id) => id !== l.id),
-                  )
-                }
-              />
+            <Caixinha
+              key={l.id}
+              checked={chosen.includes(l.id)}
+              onChange={(e) =>
+                setChosen(e.target.checked ? [...chosen, l.id] : chosen.filter((id) => id !== l.id))
+              }
+            >
               {l.name}
-            </label>
+            </Caixinha>
           ))}
         </fieldset>
-        <label className="flex min-h-11 items-center gap-2">
-          <input
-            type="checkbox"
-            className="size-5 accent-pin-accent"
-            checked={ignoreEmpty}
-            onChange={(e) => setIgnoreEmpty(e.target.checked)}
-          />
+        <Caixinha checked={ignoreEmpty} onChange={(e) => setIgnoreEmpty(e.target.checked)}>
           {COPY.automap.ignoreEmpty}
-        </label>
+        </Caixinha>
         <label>
           {COPY.automap.name}
           <input
@@ -404,18 +395,15 @@ function AutomappingControls<Grid extends AutomapMap>({
             >
               {COPY.automap.seed}
             </Button>
-            <label className="flex min-h-11 items-center gap-2">
-              <input
-                type="checkbox"
-                className="size-5 accent-pin-accent"
-                checked={armed}
-                onChange={(e) => {
-                  cancel()
-                  setArmed(e.target.checked)
-                }}
-              />
+            <Caixinha
+              checked={armed}
+              onChange={(e) => {
+                cancel()
+                setArmed(e.target.checked)
+              }}
+            >
               {COPY.automap.onPaint}
-            </label>
+            </Caixinha>
             <Button variant="barOutline" disabled={!sheetIndex} onClick={predict}>
               {COPY.automap.show}
             </Button>

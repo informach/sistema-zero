@@ -20,6 +20,12 @@ import {
   STUDIO_PRO_REMOTE_CAPABILITIES,
   type StudioProBuilderEvidence,
 } from '@sistemazero/core/studio'
+import {
+  STUDIO_ROOM_LEASE_PATH,
+  STUDIO_ROOM_SOURCE_PATH,
+  type StudioArtifactContext,
+  type StudioArtifactDecision,
+} from '@sistemazero/core/studio/artifact-authorization'
 import { studioPythonInspectionJobId } from '@sistemazero/core/studio/python-inspection-job'
 import { PYTHON_MISSION_LIMITS } from '@sistemazero/core/studio/python-mission-execution'
 import { STUDIO_PYTHON_VALIDATION_LIMITS } from '@sistemazero/core/studio/python-validation'
@@ -103,7 +109,22 @@ import {
   isPythonSourcePath,
   type PythonSourceJobNamespace,
 } from './python-source-requests'
+import { authorizeArtifact, pinRoomRevision, serveRoomLease, serveRoomSource } from './room-pins'
 import { fetchWithRuntimeTokens, isRuntimeAuthorized, runtimeTokens } from './runtime-auth'
+import {
+  parseWorld3dMapRequest,
+  readWorld3dMapReport,
+  sha256Hex,
+  signWorld3dMap,
+  WORLD3D_MAP_COMMAND,
+  WORLD3D_MAP_LIMITS,
+  WORLD3D_MAP_ROUTE,
+  World3dMapRequestError,
+  world3dMapFailed,
+  world3dMapJson,
+  world3dMapRefused,
+  world3dMapRequestToken,
+} from './world3d-map'
 
 export class ProBuildSandbox extends Sandbox {
   enableInternet = false
@@ -159,6 +180,11 @@ export interface Env {
   /** Origens do editor que podem embutir a casca da prévia do Clássico; vazio = rota desligada. */
   STUDIO_CLASSIC_SHELL_PARENT_ORIGINS?: string
   PYTHON_PREVIEWS?: PythonInputBucket & Pick<PythonInputGcBucket, 'list'>
+  /**
+   * Segredo PRÓPRIO da foto do Mundo 3D para a sala online (`MP_WORLD_MAP_SECRET` do serviço de
+   * salas). Sem ele, `/v1/multiplayer/world-3d-map` responde 503 e nada roda.
+   */
+  MULTIPLAYER_WORLD_MAP_SECRET?: string
 }
 
 const BUILD_ROOT = '/workspace/builds'
@@ -174,7 +200,7 @@ export function createStudioRuntimeHandler(
         endpointsKey: string
         token: string
         nextToken?: string
-        check: (playId: string) => Promise<boolean>
+        check: (context: StudioArtifactContext) => Promise<StudioArtifactDecision>
       }
     | undefined
   return {
@@ -539,6 +565,20 @@ export function createStudioRuntimeHandler(
           )
         }
       }
+      // MP-27: as capacidades da sala (assinadas por este Worker; sem token de quem chama).
+      if (
+        url.pathname.startsWith(STUDIO_ROOM_SOURCE_PATH) ||
+        url.pathname.startsWith(STUDIO_ROOM_LEASE_PATH)
+      ) {
+        const secrets = runtimeTokens(env.INTERNAL_TOKEN, env.INTERNAL_TOKEN_NEXT)
+        try {
+          return url.pathname.startsWith(STUDIO_ROOM_SOURCE_PATH)
+            ? await serveRoomSource(request, env.PRO_ARTIFACTS, { secrets, now: Date.now() })
+            : await serveRoomLease(request, env.PRO_ARTIFACTS, { secrets, now: Date.now() })
+        } catch {
+          return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
+        }
+      }
       if (url.pathname.startsWith('/v1/published/')) {
         const authorizationEndpoints = [
           env.PUBLICATION_AUTHORIZATION_URL,
@@ -563,8 +603,14 @@ export function createStudioRuntimeHandler(
             ),
           }
         }
+        const check = authorization.check
         try {
-          return await servePublishedArtifact(request, env.PRO_ARTIFACTS, authorization.check)
+          return await servePublishedArtifact(request, env.PRO_ARTIFACTS, (context) =>
+            authorizeArtifact(env.PRO_ARTIFACTS, context, {
+              now: Date.now(),
+              authorizePublic: check,
+            }),
+          )
         } catch {
           return unavailableArtifact()
         }
@@ -574,6 +620,8 @@ export function createStudioRuntimeHandler(
       if (request.method === 'GET' && url.pathname === '/healthz') {
         return Response.json({ ok: true })
       }
+      if (url.pathname === WORLD3D_MAP_ROUTE)
+        return await runWorld3dMap(request, env, sandboxFactory)
       if (
         request.method !== 'POST' ||
         ![
@@ -626,6 +674,21 @@ export function createStudioRuntimeHandler(
               }),
             )
           }
+          // MP-27: prender a revisão ativa a uma sala nova (o BFF, depois de conferir o autor).
+          if (
+            body &&
+            typeof body === 'object' &&
+            'operation' in body &&
+            body.operation === 'room-pin'
+          )
+            return Response.json(
+              await pinRoomRevision(env.PRO_ARTIFACTS, body, {
+                secret: env.INTERNAL_TOKEN,
+                origin: url.origin,
+                now: Date.now(),
+              }),
+              { headers: { 'Cache-Control': 'no-store' } },
+            )
           if (
             body &&
             typeof body === 'object' &&
@@ -1280,6 +1343,97 @@ async function warmProjectCheck(
     return checkFailed()
   } finally {
     await finishCheckSandbox(sandbox, undefined, reusable, reservation)
+  }
+}
+
+/**
+ * `POST /v1/multiplayer/world-3d-map` (`world3d-map.ts`): a foto do mundo do Mundo 3D no contêiner
+ * 3D do `/v1/check`, sem internet, assinada com a chave própria. O token do pedido é conferido
+ * antes de ler o corpo; o `INTERNAL_TOKEN` do Members não abre esta rota.
+ */
+async function runWorld3dMap(
+  request: Request,
+  env: Env,
+  sandboxFactory: typeof getSandbox,
+): Promise<Response> {
+  const started = Date.now()
+  const secret = env.MULTIPLAYER_WORLD_MAP_SECRET ?? ''
+  if (secret.length < 32)
+    return world3dMapJson(
+      { ok: false, code: 'UNAVAILABLE', message: 'A foto do mundo não está ligada.' },
+      503,
+    )
+  if (request.method !== 'POST')
+    return world3dMapJson({ ok: false, code: 'INVALID_REQUEST', message: 'Método inválido.' }, 405)
+  if (!isRuntimeAuthorized(request, await world3dMapRequestToken(secret)))
+    return world3dMapJson({ ok: false, code: 'INVALID_REQUEST', message: 'Não autorizado.' }, 401)
+  let input: ReturnType<typeof parseWorld3dMapRequest>
+  try {
+    input = parseWorld3dMapRequest(
+      await readJsonBodyWithLimit(request, WORLD3D_MAP_LIMITS.maxRequestBytes),
+    )
+  } catch (error) {
+    const message =
+      error instanceof World3dMapRequestError ? error.message : 'Pedido da foto do mundo inválido.'
+    return world3dMapJson({ ok: false, code: 'INVALID_REQUEST', message }, 400)
+  }
+  if (!(await env.BUILD_RATE_LIMITER.limit({ key: `mundo3d-${input.projectHash}` })).success)
+    return world3dMapJson(
+      { ok: false, code: 'RATE_LIMITED', message: 'Muitos pedidos em pouco tempo.' },
+      429,
+    )
+  const namespace = env.ThreeDCheckSandbox
+  if (!namespace) return world3dMapFailed()
+  const reservation =
+    env.STUDIO_CHECK_WARMING_ENABLED === '1'
+      ? await reserveCheckSandbox(env.CheckSandboxPools, input.requestId, true, 'check')
+      : { lease: freshCheckSandboxLease(false) }
+  if (!reservation) return world3dMapFailed()
+  const sandbox = sandboxFactory(namespace, reservation.lease.sandboxId, CHECK_SANDBOX_OPTIONS)
+  const cwd = `${BUILD_ROOT}/${crypto.randomUUID().replace(/-/g, '')}`
+  let reusable = false
+  try {
+    await sandbox.mkdir(cwd, { recursive: true })
+    const runTimeout = Math.min(
+      WORLD3D_MAP_LIMITS.runTimeoutMs,
+      WORLD3D_MAP_LIMITS.totalBudgetMs - (Date.now() - started),
+    )
+    if (runTimeout < WORLD3D_MAP_LIMITS.minRunMs) return world3dMapFailed()
+    await sandbox.writeFile(`${cwd}/world.html`, input.document)
+    await sandbox.writeFile(
+      `${cwd}/world3d-options.json`,
+      JSON.stringify({
+        nonce: input.nonce,
+        worldReadyMs: Math.min(WORLD3D_MAP_LIMITS.worldReadyMs, runTimeout - 10_000),
+        deadlineMs: runTimeout - 5_000,
+      }),
+    )
+    const ran = await sandbox.exec(WORLD3D_MAP_COMMAND, { cwd, timeout: runTimeout })
+    if (!ran.success) {
+      console.error('studio-runtime world3d map failed', capOutput(`${ran.stdout}\n${ran.stderr}`))
+      return world3dMapFailed()
+    }
+    const report = readWorld3dMapReport(
+      (await sandbox.readFile(`${cwd}/world3d-result.json`, { encoding: 'utf-8' })).content,
+    )
+    if (!report) return world3dMapFailed()
+    reusable = true
+    console.log('studio-runtime world3d map', { ok: report.ok, ms: Date.now() - started })
+    if (!report.ok) return world3dMapRefused(report.code)
+    return world3dMapJson(
+      await signWorld3dMap(secret, {
+        projectHash: input.projectHash,
+        documentSha256: await sha256Hex(input.document),
+        nonce: input.nonce,
+        map: report.map,
+        now: new Date(),
+      }),
+    )
+  } catch (error) {
+    console.error('studio-runtime world3d map failed', String(error))
+    return world3dMapFailed()
+  } finally {
+    await finishCheckSandbox(sandbox, cwd, reusable, reservation)
   }
 }
 

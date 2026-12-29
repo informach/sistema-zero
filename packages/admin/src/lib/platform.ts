@@ -1,5 +1,5 @@
 /**
- * Seletor GLOBAL de plataforma do painel (Kids × Adultos) — regras PURAS.
+ * Filtro GLOBAL de público do painel (Kids × Família): regras PURAS.
  * O estado vive num cookie de PREFERÊNCIA (`sz_admin_platform`): o layout lê no
  * server (SSR sem flash) e o client grava via `document.cookie` — NÃO é cookie
  * de sessão, então fica FORA de `lib/cookies.ts` (aquele arquivo é dos `__Host-*`
@@ -11,10 +11,13 @@ export type Platform = (typeof PLATFORMS)[number]
 export const DEFAULT_PLATFORM: Platform = 'kids'
 export const PLATFORM_COOKIE = 'sz_admin_platform'
 
-/** Rótulos da lente (plataformas, não audiência de curso — "Adultos" no plural). */
+/**
+ * Rótulos do filtro de público (proposta de melhoria do admin, 03/12/2026): a comunidade dos
+ * adultos é o Sistema Zero Família. São plataformas, não a audiência de um curso.
+ */
 export const PLATFORM_LABELS: Record<Platform, string> = {
   kids: 'Kids',
-  adult: 'Adultos',
+  adult: 'Família',
 }
 
 /**
@@ -26,8 +29,8 @@ export const COMMUNITY_NAMES: Record<Platform, string> = {
   adult: 'Comunidade Sistema Zero',
 }
 
-/** O selo das telas que mostram as duas comunidades (Infraestrutura, Clube e Comunidade, Auditoria). */
-export const BOTH_COMMUNITIES_LABEL = 'Kids e Adultos juntos'
+/** O selo das telas que mostram as duas comunidades (Clube e Comunidade, Auditoria). */
+export const BOTH_COMMUNITIES_LABEL = 'Família e Kids juntos'
 
 function isPlatform(value: unknown): value is Platform {
   return typeof value === 'string' && (PLATFORMS as readonly string[]).includes(value)

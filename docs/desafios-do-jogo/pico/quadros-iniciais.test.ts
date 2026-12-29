@@ -22,18 +22,18 @@ const blocos = (curso: string): string[] => {
   const dados = JSON.parse(
     readFileSync(new URL(`../../aulas-interativas/${curso}/blocos.json`, import.meta.url), 'utf8'),
   )
-  return dados.blocks ?? dados['2d']
+  return dados.allowBlocks ?? dados.blocks ?? dados['2d']
 }
 const faisca = new Set([
-  ...blocos('faisca/cade-todo-mundo'),
-  ...blocos('faisca/a-ilha-do-farol'),
-  ...blocos('faisca/desafio-primeiro-jogo'),
-  ...blocos('faisca/o-jardim-secreto'),
+  ...blocos('arquivados/cade-todo-mundo'),
+  ...blocos('arquivados/a-ilha-do-farol'),
+  ...blocos('arquivados/desafio-primeiro-jogo'),
+  ...blocos('arquivados/o-jardim-secreto'),
 ])
 const construtor = new Set([
   ...faisca,
-  ...blocos('construtor/nave-contra-asteroides'),
-  ...blocos('construtor/o-jogo-do-meu-jeito'),
+  ...blocos('arquivados/nave-contra-asteroides'),
+  ...blocos('arquivados/o-jogo-do-meu-jeito'),
 ])
 const inventor = new Set([...construtor, ...blocos('inventor/corre-dino')])
 

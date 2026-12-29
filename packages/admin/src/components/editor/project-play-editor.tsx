@@ -100,7 +100,11 @@ export function ProjectPlayEditor({
           criança no Estúdio.
         </p>
         <p className="break-words text-sm" role="status">
-          {project ? `Projeto carregado: ${project.name}` : 'Nenhum projeto carregado.'}
+          {busy
+            ? 'Conferindo o projeto…'
+            : project
+              ? `Projeto carregado: ${project.name}`
+              : 'Nenhum projeto carregado.'}
         </p>
       </div>
       <fieldset disabled={busy || editing !== null} className="min-w-0 space-y-3">
@@ -178,11 +182,6 @@ export function ProjectPlayEditor({
             </Button>
           </div>
         </div>
-      )}
-      {busy && (
-        <p role="status" className="text-sm">
-          Conferindo o projeto…
-        </p>
       )}
       {error && (
         <p role="alert" className="text-sm text-destructive">

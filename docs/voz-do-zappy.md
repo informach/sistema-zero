@@ -1,8 +1,52 @@
-# A voz do Zappy nas aulas
+# Voz do Zappy no Kids e no Família
 
-As falas do Zappy e as instruções das cenas saem na voz dele, gravada no ElevenLabs, em vez da voz
-do sistema operacional da criança. Este é o guia operacional: como ligar, quanto custa, o que fazer
-quando algo não fala.
+## Regra vigente desde 17/12/2026
+
+A narração automática da plataforma, das bibliotecas e dos cursos usa a voz oficial
+do Zappy no ElevenLabs. Os vídeos mantêm o áudio original. O identificador da voz,
+o modelo e o formato são definidos em `packages/core/src/learning/scene/voz-sintese.ts`.
+Os serviços usam esse identificador mesmo se houver uma configuração de voz antiga.
+
+O Admin gera a narração na autoria. O player confere a assinatura dos arquivos
+antes de aproveitá-los. Quando falta uma fala ou o arquivo é de outra voz, o player
+pede o áudio atual a `POST /api/voz-zappy/falas`. O servidor consulta o R2 antes de
+sintetizar. Os trechos de textos longos respeitam o limite de 300 caracteres e
+seguem a ordem da leitura. Os limites de geração valem por perfil e por processo.
+Uma falha mantém o texto disponível. Em produção a narração automática não
+troca para a voz do navegador.
+
+**Contingência temporária em staging** • Os layouts do Kids e do Família habilitam
+a voz em português do navegador quando a fila do Zappy está incompleta antes de
+começar a reprodução. Uma fila já iniciada não troca de voz. Depois da reposição
+da cota, desative a opção `fallbackNavegador` nos dois layouts e confira o cache
+e uma fala nova. A autorização de voz da sessão continua obrigatória.
+
+Em staging, Admin, Kids e Família precisam de `ELEVENLABS_API_KEY` e acesso ao
+mesmo armazenamento de mídia. Use referência protegida para a chave. Para validar,
+confira a assinatura do áudio, a reprodução, a interrupção e uma segunda leitura
+sem nova geração. Uma sessão de suporte não pode gerar fala.
+
+O Início do Kids e do Família usa um catálogo editorial de saudações com 24 primeiros
+nomes. O aplicativo escolhe a entrada a partir do primeiro nome, e a rota pública
+resolve a frase pela entrada fechada do catálogo. Cada combinação de nome e saudação
+é gerada somente quando pedida e reaproveitada no R2. Um nome fora da lista é lido
+pelo aparelho. O catálogo fica em `packages/member-shell/src/lib/zappy-greeting.ts`.
+
+O texto do quadro e das histórias do Pensa usa `POST /api/voice/narrate`. O botão
+salva o quadro antes de pedir a fala pela referência do cartão e sua revisão. O
+servidor relê o quadro no perfil autenticado, reserva os caracteres e guarda o MP3
+no R2 privado. Repetir a fala reaproveita o áudio mesmo após uma edição em outro
+cartão. Uma edição de texto só gera outro áudio quando ele for ouvido. Os limites
+da narração privada por conta também valem para o quadro. Os logs registram
+síntese, reaproveitamento, caracteres e tempo do servidor sem registrar o texto.
+Dados pessoais identificados e indisponibilidade mantêm a leitura pelo aparelho.
+Recados e ditado livre continuam na voz do aparelho.
+
+## Histórico de implementação até 16/12/2026
+
+Os registros abaixo documentam versões anteriores. As orientações antigas de
+substituir a voz pelo navegador ou trocar o narrador por variável de ambiente
+foram revogadas pela regra acima.
 
 Decidido em 17/09/2026; roteiro de pronúncia implementado em 18/09/2026; voz própria adotada em 08/10/2026.
 
@@ -25,13 +69,16 @@ O que isso compra:
   únicas e ~19 mil caracteres**; somando as perguntas herdadas do catálogo, algo perto de **31 mil**.
   A base inteira cabe com folga num mês do menor plano pago do ElevenLabs — e só se paga uma vez.
 - **Desempenho**: a criança espera o CDN da Cloudflare, não a síntese (que leva 1 a 2 segundos).
-- **Segurança**: a chave do ElevenLabs vive só no admin. O community e o kids não a conhecem.
+- **Segurança**: nas aulas, a chave do ElevenLabs vive só no admin. (O Kids também tem a chave,
+  para a narração do Pensa e do tutor e, desde 11/12/2026, para o "Ouvir" da plataforma: ver
+  "A voz do Zappy na plataforma", abaixo.)
 - **Resiliência**: o ElevenLabs fora do ar não derruba a aula. Nem o áudio faltando derruba: sem
   ele, o "Ouvir" volta para a voz do navegador, como sempre foi.
 
 ## Ligar (uma vez por ambiente)
 
-Duas envs no serviço **admin** — e só nele:
+Duas envs no serviço **admin** (para a voz das aulas; a voz da plataforma usa as do Kids, ver
+"A voz do Zappy na plataforma"):
 
 ```
 ELEVENLABS_API_KEY=<a chave>
@@ -201,6 +248,101 @@ procedimento estão em `aulas-interativas/raio-x-implantacao.md`.)
    retorno da resposta, instrução sem voz gravada) e nos balões em que a autora escolheu outra cara
    que não "falando". A voz rege só a boca da pose "falando".
 
+## A voz do Zappy na plataforma (11/12/2026)
+
+Os textos da PLATAFORMA do Kids (o cabeçalho de uma página, a fala da Faísca, o título da trilha
+e do curso, "Vamos continuar?") não passam pela autoria e não têm MP3 no dicionário. Até aqui o
+"Ouvir" deles lia na voz do navegador. Agora eles também saem na voz do Zappy, gerada sob demanda
+no BFF do Kids e guardada no mesmo cache das aulas.
+
+**Como funciona**
+
+1. A criança aperta **Ouvir** (`ZappyOuvirButton`). Se a fala tem MP3 no dicionário, toca como
+   sempre. Se não tem, o botão manda TODOS os trechos da fala numa chamada a
+   `POST /api/voz-zappy/falas` (`{ textos }`, até 8 por pedido; o botão divide acima disso) e
+   mostra **Carregando…** (um toque cancela).
+2. A rota devolve `{ audios }`: a URL pública do MP3 de cada texto, ou `null`.
+3. Com todas as URLs, o botão toca os MP3 em sequência. Com algum `null`, com a rota fora do ar ou
+   sem a chave, **a fala inteira** vai para a voz do navegador — a mesma regra das aulas: nunca
+   metade em cada voz.
+4. O que foi resolvido fica na memória da página: o próximo toque na mesma fala toca na hora.
+   Depois de uma falha da rota, o botão passa um minuto sem perguntar (vai direto ao navegador).
+
+**O iPhone.** O Safari só deixa tocar áudio dentro do gesto. Por isso o clique toca um silêncio de
+dois quadros no MESMO elemento de áudio que vai tocar a fala (`prepararAudio` no
+`useSceneVoice`) e só depois espera a rota. Se mesmo assim o aparelho recusar, o botão volta a
+"Ouvir" e o segundo toque toca na hora, já com a URL na memória. A voz do navegador depois da espera
+segue a mesma lógica.
+
+**Custo.** O MP3 vai para o bucket R2 **público**, em `aulas/voz/<hash>.mp3`, com a MESMA key da
+autoria: o hash de voz + modelo + versão do perfil de pronúncia + roteiro, montado pelas funções do
+core (`learning/scene/voz-sintese.ts`), que o admin também usa. Antes de gerar, a rota faz um HEAD:
+a fala que o admin (ou outra criança) já gerou não volta ao ElevenLabs. Mesma voz, modelo e formato
+do admin (`ELEVENLABS_VOICE_ID` ou a voz própria do Zappy, `eleven_multilingual_v2`,
+`mp3_44100_64`). Como o nome da criança sai antes (abaixo), a mesma frase serve a todas as
+crianças: depois dos primeiros dias, quase nada é gerado.
+
+**A cota.** Só a fala NOVA (gerada agora) conta: **40 por perfil por dia** e **400 por dia no
+serviço inteiro** (disjuntor de custo). Fala acima de **300 caracteres** ou depois da cota volta
+`null` e vai para a voz do navegador. A cota mora em memória no processo do Kids
+(`InMemoryRateLimiter` em `globalThis`, o mesmo padrão da fala da criança em `routes/voice.ts`):
+zera quando o serviço reinicia e não é dividida entre réplicas (o Kids tem uma). É um teto de
+gasto, não um extrato. A narração privada guarda a cota dela no members, mas lá cada áudio é
+privado, de um perfil e de um projeto; aqui o áudio é público e compartilhado. Os números são
+constantes no topo de `routes/voz-zappy-plataforma.ts`.
+
+**Privacidade (proteção do menor).** O texto vem do navegador, então a rota não confia nele:
+
+- **O nome da criança nunca vai ao ElevenLabs.** Antes de tudo, a rota tira o nome do perfil, o
+  primeiro nome e o nome completo da sessão (`semNomeDaCrianca`, em
+  `member-shell/src/lib/voz-zappy-plataforma.ts`): "Oi, Lia!" é gerado como "Oi!". O MP3 público
+  nunca diz o nome de ninguém.
+- Depois, a régua do tutor (`redactZappySensitiveText`: e-mail, telefone, documento, "meu nome
+  é…"). Se ela mudou o texto, é o texto LIMPO que é gerado.
+- Os logs levam só contagens e o nome do erro, nunca o texto.
+- **Texto livre não vai à rota.** O "Ouvir o que eu falei" (a fala da criança) e o "Ouvir o recado"
+  usam `textoLivre` e ficam na voz do navegador. Ao pôr um "Ouvir" novo em texto escrito por uma
+  pessoa (criança, família, equipe), passe `textoLivre`.
+
+**Quem pode.** Só a sessão Kids de perfil de criança, ou a equipe numa sessão própria. O suporte em
+leitura (`act`, `kids.support`) e o crachá da escola recebem 403; o Família e o Escola não têm a
+rota (fora do Kids ela responde 404) nem ligam a voz da plataforma. Sem `ELEVENLABS_API_KEY` no
+serviço do Kids, 503, e o layout nem liga a voz (o botão fica no navegador sem pedir nada).
+
+**O que não muda.** O balão do Zappy (`dialogue-block.tsx`) continua sem queda: sem MP3, sem botão.
+As aulas continuam gerando a voz pelo admin.
+
+**As falas da Cena Viva no Estúdio (16/12/2026).** Pedido dela: "As vozes tem que ser no Zappy do
+elevenlabs." As falas FIXAS da Cena Viva usam esta mesma rota: segurar um bloco ou uma gaveta,
+segurar um item do menu, o "Comece pela bandeira", "Qual cenário?", "Quem vai entrar?", a janela
+de novo projeto e o "Ouvir" do "Uma mudança, um teste". O Estúdio não conhece a rota: ele tem um
+encaixe (`setStudioZappyVoice`, em `packages/studio/src/core/deviceSpeech.ts`, subpath
+`@sistemazero/studio/zappy-voice`) e o Kids o liga com `VozDoZappyNoEstudio`
+(`member-shell/src/components/creator/studio-zappy-voice.tsx`), montado no Estúdio livre e no
+Estúdio da aula, só quando o provedor da plataforma está ligado. O resto é o que já vale aqui: a
+memória da página, um minuto sem perguntar depois de uma falha, a fala inteira na voz do aparelho
+quando falta um trecho (ou com a resposta passando de 4 s), e o silêncio tocado no gesto para o
+iPhone (`primeSpeech`).
+
+- **Fala que cita um nome do projeto fica INTEIRA na voz do aparelho.** O nome de um desenho ou de
+  um som (por exemplo "ceu-do-pinta") foi a criança que escreveu, e texto escrito por uma pessoa
+  nunca vai à rota. A régua: `cenaBlockSpeechIsFixed` (o bloco só é fixo quando todo valor da fala
+  é do catálogo: figura pronta, direção, número, pose), `isCenaPlatformWord` (o item do menu) e
+  `isCenaPlatformName` (a miniatura do painel de arrumação). O Zappy e as outras figuras prontas
+  vão para o Zappy.
+- Família, Escola, tablet, Arquipélago e o playground não têm o provedor: tudo segue na voz do
+  aparelho, como antes.
+- A cota é a mesma (40 falas NOVAS por perfil por dia). As frases da Cena Viva são poucas e iguais
+  para todas as crianças: depois da primeira vez, o HEAD acha o MP3 e nada é gerado.
+
+**Ligar no ambiente.** O serviço `community-kids` já declara `ELEVENLABS_API_KEY`,
+`ELEVENLABS_VOICE_ID` e as `R2_*` em `.railway/variables.ts` (Pensa v2 e avatar). Para funcionar,
+o painel precisa ter `ELEVENLABS_API_KEY` e as variáveis do bucket público (`R2_ACCOUNT_ID`,
+`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_PUBLIC_URL`) com os **mesmos valores
+do admin** (mesmo bucket, mesma URL pública) e a credencial do R2 com permissão de escrita. Para
+reaproveitar o que a autoria gerou, `ELEVENLABS_VOICE_ID` tem de ser igual nos dois serviços (ou
+ausente nos dois).
+
 ## Onde mora o quê
 
 | Peça | Arquivo |
@@ -216,6 +358,14 @@ procedimento estão em `aulas-interativas/raio-x-implantacao.md`.)
 | O balão que fala | `packages/member-shell/src/components/dialogue-block.tsx` |
 | A boca do Zappy (contexto) | `packages/member-shell/src/components/zappy-fala-context.tsx` |
 | O mascote animado | `packages/community-kids/src/components/kids/mascot-rive*.tsx` + `public/zappy/fala.riv` |
+| O pedido de síntese e a key do MP3 (admin e plataforma) | `packages/core/src/learning/scene/voz-sintese.ts` |
+| A rota da voz da plataforma (cota, nome, cache) | `packages/member-shell/src/routes/voz-zappy-plataforma.ts` |
+| Os tetos da plataforma e a retirada do nome | `packages/member-shell/src/lib/voz-zappy-plataforma.ts` |
+| O lado do navegador (memória, provedor) | `packages/member-shell/src/components/voz-zappy-plataforma.tsx` |
+| O atalho da rota no Kids | `packages/community-kids/src/app/api/voz-zappy/falas/route.ts` |
+| Onde o Kids liga a voz da plataforma | `packages/community-kids/src/app/(app)/layout.tsx` |
+| O encaixe da voz no Estúdio (falas fixas e livres, iPhone) | `packages/studio/src/core/deviceSpeech.ts` |
+| Quem liga o encaixe no Kids | `packages/member-shell/src/components/creator/studio-zappy-voice.tsx` |
 
 Os MP3 ficam no bucket R2 **público**, em `aulas/voz/<hash>.mp3`, com cache imutável. O hash cobre o
 roteiro efetivo, o perfil, a voz e o modelo: trocar qualquer um deles não quebra nada no ar — os

@@ -1,0 +1,158 @@
+name: Famílias e Escolas — interfaces
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'packages/admin/**'
+      - 'packages/ai/**'
+      - 'packages/ai-contracts/**'
+      - 'packages/catalog/**'
+      - 'packages/funnel/**'
+      - 'packages/core/**'
+      - 'packages/ui/**'
+      - 'packages/community-kids/**'
+      - 'packages/familia/**'
+      - 'packages/member-shell/**'
+      - 'scripts/ci/report-test-reachability*'
+      - '.github/workflows/familias-escolas-ui.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: familias-escolas-interfaces-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  catalogo-familias:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar fontes Ubuntu assinadas
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - name: Conferir tema gerado do Família antes das provas de navegador
+        run: >-
+          bun --no-env-file packages/ui/scripts/lesson-theme.mjs
+          packages/familia/src/app/globals.css
+          packages/familia/src/app/globals.generated.css --check
+      - name: Conferir alcance dos módulos críticos de Kids e Família
+        run: |
+          bun --no-env-file test scripts/ci/report-test-reachability.test.ts
+          bun --no-env-file scripts/ci/report-test-reachability.ts
+      - name: Instalar Chromium do consumidor
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Recuperação de análise e remoção adulta, confirmação e isolamento da sessão
+        run: node packages/admin/tests/adult-removal-browser.mjs
+      - name: Fornecedores de IA, revisão concorrente e formulário durante gravação
+        run: node packages/admin/tests/ai-providers-browser.mjs
+        timeout-minutes: 3
+      - name: Instalar Chromium da prova Pinta e Estúdio
+        working-directory: packages/community-kids
+        run: node node_modules/@playwright/test/cli.js install chromium
+      - name: Cadastro parental e autorizações com leitura de limites pendente (Família)
+        run: node packages/familia/tests/parent-profile-details-browser.mjs
+      - name: Exclusão do perfil, resposta perdida e troca de sessão (Família)
+        run: node packages/familia/tests/learner-removal-browser.mjs
+      - name: Navegação parental por guarda na Minha família (Família)
+        run: node packages/familia/tests/guarded-parent-browser.mjs
+      - name: Envio do desenho da aula, continuidade e uso real no jogo
+        working-directory: packages/community-kids
+        run: bun run e2e:art-slots
+      - name: Catálogo familiar responsivo e retomada de preparação
+        run: node packages/admin/tests/family-catalog-browser.mjs
+      - name: Direitos de acesso, concessão manual e retomada da operação
+        run: node packages/admin/tests/access-rights-browser.mjs
+      - name: Bolsas, orçamento, aprovação por outra pessoa e resumo financeiro
+        run: node packages/admin/tests/scholarships-browser.mjs
+      - name: Bibliotecas de atividades, prévia, revisão por outra pessoa e material
+        run: node packages/admin/tests/activity-library-browser.mjs
+      - name: Autorizações, revisão e retomada das operações
+        run: node packages/admin/tests/consent-policies-browser.mjs
+      - name: Verificação de idade, revisão das regras e retomada das operações
+        run: node packages/admin/tests/assurance-policies-browser.mjs
+      - name: Responsabilidade inicial, texto, permissões e versões
+        run: node packages/admin/tests/guardianship-policies-browser.mjs
+      - name: Autorizações da criança na Minha família (Família)
+        run: node packages/familia/tests/parent-consent-browser.mjs
+      - name: Ajuda da criança, pedido guardado e relato protegido (Kids)
+        run: node packages/community-kids/tests/help-routing-browser.mjs
+      - name: Recados do filho na Minha família (Família)
+        run: node packages/familia/tests/help-routing-browser.mjs
+      - name: Player de atividades (Kids)
+        run: node packages/community-kids/tests/activity-player-browser.mjs
+      - name: Conheça integrado aos controles reais do player em telas pequenas
+        run: node packages/community-kids/tests/conheca-player-browser.mjs
+      - name: Dupla de irmãos na Minha família (Família)
+        run: node packages/familia/tests/pairs-browser.mjs
+      - name: Entrega do aparelho à criança com duas abas abertas (Família)
+        run: node packages/familia/tests/device-handoff-browser.mjs
+      - name: Assinatura responsiva, aceite por cotação e recuperação da resposta
+        run: node packages/familia/tests/subscribe-browser.mjs
+      - name: Bibliotecas da família, guia e sugestão com sessão do documento em cinco larguras
+        run: node packages/familia/tests/library-browser.mjs
+      - name: Boas-vindas do adulto com apelido e "para quem é" (Família)
+        run: node packages/familia/tests/welcome-browser.mjs
+      - name: Gestão, convites e encerramento de responsáveis na Minha família (Família)
+        run: node packages/familia/tests/guardian-management-browser.mjs
+      - name: Criação familiar, recuperação de pedidos e escolha da família administrável (Família)
+        run: node packages/familia/tests/family-profile-creation-browser.mjs
+      - name: Autoedição na identidade visual Kids e retomada de conflitos
+        run: node packages/community-kids/tests/learner-profile-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogo-familias-${{ github.sha }}
+          path: |
+            .cache/fase1-familias
+            .cache/servico-ia/admin
+            packages/community-kids/.cache/art-slots-results
+            packages/community-kids/.cache/art-slots-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+          include-hidden-files: true
+
+  oferta-familia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar fontes Ubuntu assinadas
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências congeladas
+        run: bun install --frozen-lockfile
+      - name: Preparar Chromium do Funil
+        working-directory: packages/funnel
+        run: node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Compilar as páginas reais de oferta
+        working-directory: packages/funnel
+        run: bun --no-env-file run build
+        env:
+          DATABASE_URL: postgres://qa:qa@127.0.0.1:1/qa
+          GATEWAY_URL: http://127.0.0.1:1
+          FUNNEL_HMAC_SECRET: qa-isolated-local
+          FUNNEL_INTERNAL_TOKEN: qa-isolated-local
+          TRUST_PROXY: 'false'
+          FAMILY_COMMERCE_ENABLED: 'false'
+      - name: Mesmo pacote nas duas portas, preços e cinco larguras
+        working-directory: packages/funnel
+        run: node --import tsx tests/browser/familia-portas.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: familia-portas-${{ github.sha }}
+          path: tmp/familia-portas
+          if-no-files-found: ignore
+          retention-days: 7

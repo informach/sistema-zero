@@ -1,0 +1,1 @@
+ALTER TABLE "members"."mural_requests" ADD COLUMN "review" jsonb;

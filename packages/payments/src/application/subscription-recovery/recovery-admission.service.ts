@@ -8,6 +8,7 @@ import type {
   RecoveryAdmissionRepository,
 } from '../../domain/subscription-recovery/recovery-admission.port'
 import { SubscriptionRecoveryCase } from '../../domain/subscription-recovery/recovery-case'
+import { recoveryPolicyForSubscription } from '../../domain/subscription-recovery/recovery-policy'
 import type { SubscriptionRecoveryRepository } from '../../domain/subscription-recovery/recovery-repository.port'
 import type { ReviewedAdmissionRepository } from '../../domain/subscription-recovery/reviewed-admission.port'
 import type { RecoverySourceService } from './recovery-source.service'
@@ -89,7 +90,7 @@ export class RecoveryAdmissionService {
       providerPaymentId: payment.providerPaymentId,
       audience,
       amountInCents: payment.amount.amountInCents,
-      policy: lease.policy,
+      policy: recoveryPolicyForSubscription(lease.policy, subscription.metadata),
       firstFailureAt: payment.toSnapshot().updatedAt,
       now,
     })

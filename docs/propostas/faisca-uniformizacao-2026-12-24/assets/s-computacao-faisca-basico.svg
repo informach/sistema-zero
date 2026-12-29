@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Acenda o farol</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#536bde"/>
+      <stop offset="1" stop-color="#292284"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(38 95)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <circle cx="128" cy="106" r="2.5" fill="#fff"/>
+  <g id="arte">
+    <path d="M61 58L0 87V17L61 39M99 58L160 87V17L99 39" fill="#fff298"/>
+    <path d="M64 56H96L109 134H51Z" fill="#fff7ec" stroke="#20234e" stroke-width="4.5"/>
+    <path d="M62 73L99 59L103 79L58 96ZM56 110L104 93L107 113L53 131" fill="#ff5565"/>
+    <path d="M64 56H96L109 134H51Z" fill="none" stroke="#20234e" stroke-width="4.5"/>
+    <rect x="61" y="37" width="38" height="24" rx="3" fill="#ffce36" stroke="#20234e" stroke-width="4"/>
+    <path d="M80 19V28" fill="none" stroke="#20234e" stroke-width="5"/>
+    <path d="M52 38L80 19L108 38Z" fill="#ff5565" stroke="#20234e" stroke-width="4.5"/>
+    <circle cx="80" cy="48" r="7" fill="#fffad1"/>
+    <rect x="51" y="59" width="58" height="10" rx="4" fill="#ff5565" stroke="#20234e" stroke-width="4"/>
+    <rect x="72" y="105" width="16" height="28" rx="8" fill="#20234e"/>
+    <path d="M-5 124Q15 142 33 124Q55 142 78 124Q100 142 124 124Q143 142 166 124V167H-5Z" fill="#30b2ff" stroke="#20234e" stroke-width="4"/>
+    <path d="M30 138Q52 153 77 138Q97 152 118 138" fill="none" stroke="#fff" stroke-width="5"/>
+  </g>
+</svg>

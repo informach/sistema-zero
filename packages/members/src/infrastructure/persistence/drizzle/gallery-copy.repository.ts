@@ -1,18 +1,25 @@
-import { ValidationError } from '@sistemazero/core/errors'
-import { and, asc, count, eq, gt, isNotNull, isNull, lt, lte, or } from 'drizzle-orm'
+import { and, asc, eq, gt, isNotNull, isNull, lt, lte, or, sql } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
-import {
-  GALLERY_COPY_CLEANUP_DELAY_MS,
-  GALLERY_COPY_COMMIT_TTL_MS,
-  GALLERY_COPY_PENDING_LIMIT,
-  type GalleryCopyAttempt,
-  type GalleryCopyRepository,
+import type {
+  GalleryCopyAttempt,
+  GalleryCopyRepository,
 } from '../../../domain/ports/gallery-copy-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
 import type { Database } from './db'
+import { reserveGalleryCopy } from './gallery-copy-store'
 import { lockLearningOwner } from './learning-owner-lock'
 import { galleryCopyAttempts } from './schema'
+
+/** A pasta exata da cópia de uma entrega (a mesma da retirada abaixo e do apagamento do sujeito). */
+export function galleryCopyAttemptPrefix(row: {
+  userId: string
+  blockId: string
+  requestId: string
+  generation: string
+}): string {
+  return `creations/${row.userId}/lesson-submissions/${row.blockId}/${row.requestId}/${row.generation}/`
+}
 
 export class DrizzleGalleryCopyRepository implements GalleryCopyRepository {
   constructor(private readonly db: Database) {}
@@ -20,26 +27,7 @@ export class DrizzleGalleryCopyRepository implements GalleryCopyRepository {
   async reserve(attempt: GalleryCopyAttempt, now: Date): Promise<void> {
     await this.db.transaction(async (tx) => {
       await lockLearningOwner(tx, attempt)
-      const [pending] = await tx
-        .select({ total: count() })
-        .from(galleryCopyAttempts)
-        .where(
-          and(
-            eq(galleryCopyAttempts.userId, attempt.userId),
-            isNull(galleryCopyAttempts.retainedAt),
-            isNull(galleryCopyAttempts.completedAt),
-          ),
-        )
-      if ((pending?.total ?? 0) >= GALLERY_COPY_PENDING_LIMIT)
-        throw new ValidationError(
-          'Há muitos envios em andamento. Aguarde antes de tentar novamente.',
-        )
-      await tx.insert(galleryCopyAttempts).values({
-        ...attempt,
-        createdAt: now,
-        expiresAt: new Date(now.getTime() + GALLERY_COPY_COMMIT_TTL_MS),
-        notBefore: new Date(now.getTime() + GALLERY_COPY_CLEANUP_DELAY_MS),
-      })
+      return reserveGalleryCopy(tx, attempt, now, null)
     })
   }
 
@@ -50,7 +38,8 @@ export class DrizzleGalleryCopyRepository implements GalleryCopyRepository {
       .where(
         and(
           eq(galleryCopyAttempts.generation, attempt.generation),
-          eq(galleryCopyAttempts.accountId, attempt.accountId),
+          sql`${galleryCopyAttempts.accountId} is not distinct from ${attempt.accountId}::uuid`,
+          eq(galleryCopyAttempts.subjectKind, attempt.subjectKind),
           eq(galleryCopyAttempts.userId, attempt.userId),
           eq(galleryCopyAttempts.blockId, attempt.blockId),
           isNull(galleryCopyAttempts.retiredAt),
@@ -104,7 +93,12 @@ export class DrizzleGalleryCopyRepository implements GalleryCopyRepository {
           accountId: row.accountId,
           userIds: [row.userId],
           prefixes: [
-            `creations/${row.userId}/lesson-submissions/${row.blockId}/${row.snapshot.requestId}/${row.generation}/`,
+            galleryCopyAttemptPrefix({
+              userId: row.userId,
+              blockId: row.blockId,
+              requestId: row.snapshot.requestId,
+              generation: row.generation,
+            }),
           ],
           attempts: row.attempts + 1,
         }

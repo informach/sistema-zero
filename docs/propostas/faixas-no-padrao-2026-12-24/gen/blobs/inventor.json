@@ -1,0 +1,390 @@
+{
+"an-celebrating": {
+"id": "16b24db95f7c06cd857ca11a777e87ee",
+"sha": "78f71cae2424cdd928f946b03bba0a9a9d0f9af840a53e19e1ada490174054e4"
+},
+"an-chest": {
+"id": "3fc1f685f1815c3ec80db3f7ca81feb4",
+"sha": "9c51d080e36a47f3ce146d2a0022f8b4c1440211e95a19d62ec6c9e91f74bd0a"
+},
+"an-chestOpen": {
+"id": "98c7503117d87a0d0402da81ebe6dcc5",
+"sha": "217c94ebe6b8532045cf8653b66067bd29b511f12b9df1ab0f03fcf08f476a21"
+},
+"an-happy": {
+"id": "cfd50d25142228fabdf917db7f8490f4",
+"sha": "4b63120e7aaafc81724d2138504c2a9a7c4ba30cfe27eab884fea20e626adbf4"
+},
+"an-sleeping": {
+"id": "3cf0632eb7927bb77fea43aa414848ad",
+"sha": "76177c73a0a8834f9ab6ad5882803c78d2411ab68978fa06a17212c0eab70869"
+},
+"an-speaking": {
+"id": "304b67fd432df26eff2ec9ec59f6fed1",
+"sha": "f259f40b2521e29c2ce907c4f883a1d15ee029a6ba85ac297b37f63742f2fc98"
+},
+"an-thinking": {
+"id": "35cffa51b0785a6b1835aba168ec4b95",
+"sha": "402e4afe7319b0252635eafd26742e1d03f7db3f111c7b749d524ed7f89390b7"
+},
+"c-comp": {
+"id": "054cbecb313383c0778474209fe17859",
+"sha": "851dade11db85753e89f7aa249ea2809c5700f3db4caa0b68c0bf4ec49df00f4"
+},
+"c-decola": {
+"id": "bcaf44e0743fa6b731d79a7f8f454e76",
+"sha": "ee87c20262cee71a25dc1f9eb1f8fcc70003b3127f91d2967fea1e7f34125a03"
+},
+"c-estrelas": {
+"id": "6c8d55e55691acda2e1a261519cb37f8",
+"sha": "5016e83430d71a9d9be976d9968d77c0932139d6ac96d78f2ab248ef0daff1ce"
+},
+"c-gatopraia": {
+"id": "1e7aac7f8bfc2dbfdc58dab37de65291",
+"sha": "cb5afef936374611de52f602a99d411fb790afae6407c36e22c19aae4f376217"
+},
+"c-mat": {
+"id": "732b781a0fc79469be3f890128ea4e45",
+"sha": "5fd34b68c7c3cae9160df842c8c069ced46daa88debb6659440fc65f07af8f82"
+},
+"c-passaro": {
+"id": "31d2d700ea824ecfa48e130703071218",
+"sha": "258fcdb1dd4f83e3001f71564abac767b52e0e414cb3c62d8161fb8ee2435c97"
+},
+"c-peixe": {
+"id": "95d6f386bc869ed69344c83e8f4c1c94",
+"sha": "2e11d7dd96b1a4c33d932545e89659ce9068769bcf67741543f020287fd9c146"
+},
+"c-robo": {
+"id": "f96b6a055b720e09f35d75d92d8d49ac",
+"sha": "ac9521a9e3b045b72d96d768ca2ae4e3af3c98eaf69220188e18ef4f92e98fed"
+},
+"c-sapo": {
+"id": "8734d9128b2606ebfb8245aa7eeedc00",
+"sha": "dd0cf16bde4666323f3ab3b77f83425bbfd2a25db906b67f92a5236017f5a928"
+},
+"c-sapo2": {
+"id": "41e4dd947a1b785b07a4dd2963dbd397",
+"sha": "950491e4d9b65909966b9bffa99c2af137fd8dc719f8e4f3d24a77c863013eb1"
+},
+"c-sinos": {
+"id": "6b28619a4fa06730346e5f70279d1c8f",
+"sha": "13b5bf632d1b7929d5bd5646536732681913aa463a17e604c078727c9a3cbb8f"
+},
+"cena-adulto-inventor": {
+"id": "5fc011aa1bd659148354f775f9bf287f",
+"sha": "208f12ae30f7fab0778121c65376f253b34d3084c58780d8a85c5dd8fa4a8719"
+},
+"cena-brincar-inventor": {
+"id": "0b0c6cbecb12d61f9b19e4af5f0c34b9",
+"sha": "2978b5f10d9fbf358d7168cb2bf2e8b5a6c51c9ac30490163baeb4918f214cf7"
+},
+"cena-familia-inventor": {
+"id": "4a78198d112cf2943480385ef978c37d",
+"sha": "cb7c494cd9780473e068a48e148dc8732b2ff942ad3373babddde4099d7814bf"
+},
+"cena-ferias-inventor": {
+"id": "c023e38b520030a2312eb16fb11b8199",
+"sha": "6e5de55a231dbc6606649ba9539f535025ecfbaa00782066b5f521ee75fc240a"
+},
+"cena-julio": {
+"id": "45f8820e38567257e5eb31b4a28b6163",
+"sha": "fcf58919d3d1535096d849f2766a80e01dd5f2287fa26a7a27d9a5335cf2878d"
+},
+"cena-noite-inventor": {
+"id": "0e98bae581dd8160ce7cd921f047749e",
+"sha": "32d3a3963518d634eed0d0b2138227579bcbbc6f263fe13794d0ea9f02a63314"
+},
+"cena-premio-inventor": {
+"id": "47115f22a2f91fa8293b75b446548c31",
+"sha": "bfb894652f5094fd2a3dd261e66562e37843e6ff25aafdc711abb2ff99a58498"
+},
+"cena-recado": {
+"id": "b8a4cbd29059b59ad5a1fcfe94d3be9f",
+"sha": "e97ac8ba1681d7a8b9562e80aa88a722c2a55e31a260cfbc53a9513600c399df"
+},
+"corpo-inventor": {
+"id": "8f96f35c3cfdb16e50f636ccbb2b45a0",
+"sha": "716ea387b80d9b76c4e0bc2c2d363782986ac752776f0e539756c834a59aac89"
+},
+"cv-balde": {
+"id": "a2390e4cbe2505a8daf3043071fb2b54",
+"sha": "f747540fbb1a6094f0fa66d1e1097b54798aeefb309c49c88c98bbde447e139f"
+},
+"cv-balde-cor": {
+"id": "a55593dd92e8e6c8bb24ba416c995c28",
+"sha": "69f5ecbcf7372b8c12eeef2e45cd1de6b9050c5d0a8f95f1f9882a0929cacfad"
+},
+"cv-balde-toque": {
+"id": "b90e72070c82fff9bb7773a41a380c46",
+"sha": "e8c02c277820ea501b0f66949a0c0371d59be7bd65724d5c4b29f9af9810b0bc"
+},
+"cv-balde-um": {
+"id": "349cc88619af45fbaebf440d47bb7ae2",
+"sha": "0d63f1a71758619392260a7388e71b17a7815314a52e416ae09795bab5cd2721"
+},
+"d-castelo": {
+"id": "de7abe2f78446ad39486551846e589d4",
+"sha": "96e8dc65aa4a2f61bfff393d528e4db56fe393814e6365aa714f0ada3f45c045"
+},
+"d-ceu": {
+"id": "42974a4bf70c6ae51467aa4998f735f8",
+"sha": "f45bb1579b7cd362e67b6d65d7e83ccefd71a0281dffe5a2d062ad0787ad6e9a"
+},
+"d-dragao": {
+"id": "312e115b05e9ce79c02772b0351de80f",
+"sha": "d200b692fd5796a95219c4c3695b04805274537319724bac689f088fbbce628c"
+},
+"d-fantasma": {
+"id": "4941715a67896ae59ddc5053707e08a4",
+"sha": "54dc92e867d1e7e984fa23399c29ae814f19b4735800e85f11bfa0044bf0d70c"
+},
+"d-fase": {
+"id": "3324725be5a2875dfa1836eae6a5ab51",
+"sha": "72f502b7f8568784a0130408b54ce1bcbe8c64129ea98cb744aa93bc6e9f182f"
+},
+"d-flor": {
+"id": "8c790177490877b00a396aa6dd73f1a6",
+"sha": "9e9beb72108afc389074555d74fd543f57ccf626d6a937f96e615d8aea1dd086"
+},
+"d-gato": {
+"id": "152805d06550fc39b5351c82e5c71cad",
+"sha": "7e205df84f3a90871833333ec357be1c7e11db07a95926c86bce4fa2621d4b52"
+},
+"d-gatoheroi": {
+"id": "1fd9e4de3e840b247cde0fec83a503b3",
+"sha": "59fc10554dab75a444a8a68048d08616c07bb4f652c74d17fc77dd8f655894d0"
+},
+"d-heroi": {
+"id": "f3e2417244c171b11c2aeaab9b6344ec",
+"sha": "b2e37e84589233bf136a5588689d5f0e5f727ad7a9f14fd5c2c87b20cb2cc1f6"
+},
+"d-moeda": {
+"id": "70f935587b77a12d82dd188703808a4b",
+"sha": "963e5cc1bce0656bf4756dc7f9d10934296e5fc22c87adf62302607ac5180323"
+},
+"d-monstro": {
+"id": "b7d0d563e90801361e0c9099efcda78c",
+"sha": "c39df672c11de412cc1ec018dea16377e9ee5d32fe672d43c4a310ac796a3ce1"
+},
+"d-nave": {
+"id": "a344b770082ea00159c4d277f6ac6427",
+"sha": "034cd102708160539cbfacbcb08311317c8d087cc924a4c71058f66793959a6c"
+},
+"d-peixe": {
+"id": "35d7333f71dc318464b7d2dfd99df499",
+"sha": "acd74048f4d886bca35ef6bd1e6e98c8cb2de55ae8d4a7f92dee4f3fe36f229d"
+},
+"d-slime": {
+"id": "bd2e0086a81a251e4acb5034ba2e144f",
+"sha": "17c56e18505ac33e2ca7fa16be57698284503680cf374616166495ec176e45ee"
+},
+"dede-corpo-inventor": {
+"id": "996dc9e9379dbc2b5a5e2eea99cc8744",
+"sha": "3e75e9032eca3a989367a41c365a32b94ac0aeff907a712e1412978059aa2420"
+},
+"esp-corpo-verde-inventor": {
+"id": "4af4c35499df22585a988a89654d6f57",
+"sha": "378b0fbba86f3aec7b0921ca3a2de5bd3c7af196ec42e413535a57eeec869991"
+},
+"esp-ilha": {
+"id": "1406598397e5549fafb9aaa09f3299e3",
+"sha": "b452f1d06b18b66548bf1373a8ca9841aa58ea2471d9f43fbb4983134fa5fd54"
+},
+"esp-quarto-antes": {
+"id": "f0898bdabeae8b6646a3cd38632f7fca",
+"sha": "ece452aacd52454bfd4a9ddd888d2c9e0faa8c23a33f7792e03b346cfd266a44"
+},
+"feira": {
+"id": "084072e1ac81ef72464884bab74dff5d",
+"sha": "06fc01bbf5efccd43cbef349e66825f3bd619a7fb16302294815c6e2f81f79b1"
+},
+"h-festa": {
+"id": "09911d9843161a946e5aa6633eb48c22",
+"sha": "a335b304941b6ea27677d18ad86309c84bf522255c1fe98a787bb68fdc70bd1a"
+},
+"h-robo": {
+"id": "7487481d1ad0c514c90ed947b8fb2a1f",
+"sha": "c96ed48c3fa0ff69bff661820b6d5f6639c7ed30ae68aeb831d5567814cd945a"
+},
+"helena": {
+"id": "adf0597267009a3a4cc055c40a64d9fb",
+"sha": "47a42f619855b29cc0b64eb281187bd2f8a93930019d8deed869fa4c2dd7c09d"
+},
+"logo": {
+"id": "d0fc6bf18000dfa8e986379eb6eb9e8b",
+"sha": "59d97e7a510386e6e026801d3dc9267903f2dbdf226074cbffdace281c206496"
+},
+"m-arvore": {
+"id": "a7ef899552eed1e164a912c89af7f047",
+"sha": "32fde5df5823a063b8aa5142fdba3684e2b4ee0ec8c2b92ce0e3f3fb95a6c63e"
+},
+"m-cachorro": {
+"id": "ec9a4e958557fd8d10751efa19d2cef1",
+"sha": "5c632b6d03220e39c3f78530b70eef8163b1d23dfdd502d2d9b5f388a435f28f"
+},
+"m-carro": {
+"id": "fd46ba4892b10f463950f02797a0e128",
+"sha": "af60ec6ec7081773a8b60f36b080589bee78ad79319085fb8b9fe9ada2dbea0c"
+},
+"m-casa": {
+"id": "a6c34ce1cc05dcbe14a3fa5129c2a820",
+"sha": "5f8e1eba8b40e20b3245866262c567970b70d4e9eceb427fd149bd5a95aedbf5"
+},
+"m-castelo": {
+"id": "7eac84fc4a9baf4efbce0b99e90181ef",
+"sha": "abbd4b2d7fdfe1dace74c366bdf94f86b979e02747e054fb54e9570ea8de0c65"
+},
+"m-cristais": {
+"id": "c84188b05ef5bd548c3ece68975324c3",
+"sha": "0ac8ae893fa67cc29414f896cc4d61347490703bf7ff0a74266cb65e38a264ca"
+},
+"m-foguete": {
+"id": "cc0e6d7e7fd2808c296e98bb186c5416",
+"sha": "322746aae1e9a0fd91970d1f38725a5354cdce220712846b1aa8f544c0e4e97f"
+},
+"m-mesa3d": {
+"id": "c6d0cab3a29d4c25ab0e95b88c932180",
+"sha": "3f9384d755cd147e6c4ff0b11b795e3300a3c36298f3134a51e8b5b954582d78"
+},
+"m-pessoa": {
+"id": "c179874310afec9363c4c4dc2cf74863",
+"sha": "1c4f0b2549505e11f4410cfdee663848143db6f34eda559006bb67659938980e"
+},
+"m-robo3d": {
+"id": "2685b3446c4b66f34bc2982a91a188b5",
+"sha": "ac2daa9e0ae00123ad8dfd864de97909008f0e73556fb6e0f0b77c5730cfa879"
+},
+"marca-h": {
+"id": "182cae7c4b113c61079738934e20dac2",
+"sha": "13c362657de03a3ef9802badf54df666b9137631bad9e5f402b06f2bcd0447b0"
+},
+"moeda": {
+"id": "5ff7a77db331a6f83d5e4f5b529639a9",
+"sha": "f82916134e8b8a7e8b14523c9bdc124ec363a1721d21e39c3a1b421548a46f9f"
+},
+"p-cao": {
+"id": "3da8de6123c8442b56a75d9ef21ece68",
+"sha": "1b1a67abc218ba683bd56060928a0ba4edc5adda605a187262c77948a385da76"
+},
+"p-foguete": {
+"id": "6bb095ad652a45ac15931411ed093edf",
+"sha": "1c816fbe90f49b1fb0ebe73a9b1fc2125443e1e01097f42a8e9e3fe2135dc3cf"
+},
+"p-gato": {
+"id": "f1698c26b2f6dacdc93be1456551eb22",
+"sha": "b0b1c62b9ebb7165845e0b79e82d59d65109c76a188958731e6173495204d7ff"
+},
+"p-sapo": {
+"id": "36179c82a2470d589a5cfd79bb2a4d09",
+"sha": "94cefd302986b1a82e0289a992727e50d22f52e9c756215638db59ae0c8ba7bc"
+},
+"quarto": {
+"id": "b83fc1976156086c07db8c02436e23fc",
+"sha": "526690ab3dde08c0e4f71002ac5e8a0fcc3773d65b33b8b000b09638af00f7aa"
+},
+"rosto-colega-1-inventor": {
+"id": "5169a6636be4852040c9de93d62d7607",
+"sha": "6074a12a218bcecd01c729bf9ea603712869603c0e9b102e45857f23e631912b"
+},
+"rosto-colega-2-inventor": {
+"id": "824b76a39a85e26e95f4e52ab820eabc",
+"sha": "94c6408ce41f9d0c9c59a9644e8679b13688bfbd5b7d8a26534878d205c91235"
+},
+"rosto-colega-3-inventor": {
+"id": "887f597d921012fc1d8ae680e9ed1ecd",
+"sha": "3251f2a56e245320b6b58873b2c32d48fba3899ca13a3644821fe242ef773223"
+},
+"rosto-colega-4-inventor": {
+"id": "bc6cf4265d795049737d89fc89f084b1",
+"sha": "05923bd05fe59ac6015df4db2565792a4e3e5c624963eb279eb6c1944824a001"
+},
+"rosto-colega-5-inventor": {
+"id": "902be1c40ab8098f85c39c13ff2925aa",
+"sha": "523c4d2ab6bb1957638d1f7b9a8e07322b993cf3bac54d30f3e5db6df00ef5a1"
+},
+"rosto-colega-6-inventor": {
+"id": "109f4af56aaec6439cd51aa10d2dbe71",
+"sha": "ae5e4abd3eff9f0822380ec621a1eda98cc9db278a87c2f7581f4ed213680c7c"
+},
+"rosto-debinha-inventor": {
+"id": "c2d92f6850a9299f813eadc1cb6cd371",
+"sha": "f60cc697e785987bccedfadf70f8bb05b530eb7a5ade867dc6b1c252f104e5a8"
+},
+"rosto-dede-inventor": {
+"id": "6647bf759517e02dfb9814f9084e1a20",
+"sha": "7c25c5ffe8aa38f2aa26582e0184637614675e362a58b95a6304ade118bc2a64"
+},
+"rosto-helena": {
+"id": "db1f29144e889057468238c7ccced732",
+"sha": "9b78d257378f17a30955e8bbaab28c0ce1e1237ed971f5aa01f327de898bf714"
+},
+"rosto-julio": {
+"id": "4b04b6ba4dd95176a0cbd4717b6cf6dc",
+"sha": "8c0f274548afae73e94ba8eee904e670ae0259ae02a69482cee927f738ab2962"
+},
+"s-matematica-olimpica-faisca": {
+"id": "22ec23ed8a35e192050dfeb230d2e031",
+"sha": "e42ac6666253cf11900bce884e004a0ba7444c3ec050faef16df779fa71fb8ef"
+},
+"sx-capa-aurora": {
+"id": "b7af825b493d88339241c5e8856a94e5",
+"sha": "ba79bf8ca19e11f1513ae23d3f3b1ba4c9f2aac126cfdec40ded190cbde3702c"
+},
+"sx-capa-dino": {
+"id": "0b978a78c4ac4b8c08aaf1f27191744e",
+"sha": "fdce8c0934d357b6cafea73554b8ebdf56e54df9cbeab6ba8c4d109cdd3d2fbb"
+},
+"sx-capa-estacao": {
+"id": "3ec0a733621b2242cd20341b4407bcbc",
+"sha": "a4d0a7e26fbd8d3638becbea217dc73b74d9a1f664599ce5ef98009bdc20ac5b"
+},
+"sx-capa-fin": {
+"id": "651395fb234ec387e888545ce292f328",
+"sha": "d74cd364fcf9540b004a9c5f4c734671336f449082fd6f55182ad22b9e3376f8"
+},
+"sx-capa-mat": {
+"id": "f04e2d6f103cac7f5913958814d2e993",
+"sha": "3234c847136f836bf855561daf420cba3a639aebc4bfdd4169668997383c9fb6"
+},
+"t8-ideia-branco": {
+"id": "4769606e0992aba83125f0e83ec0cdc9",
+"sha": "601a322da9c95f0f2bed32017108da5fa6423309c36e50a271de353fe3ba9860"
+},
+"t8-ideia-luz": {
+"id": "7c995c122850377fc7df9811da9bec6d",
+"sha": "8da758b207fc17beb1ed51de4a24a1446681a9893e2211180e0d2804ee3ef09f"
+},
+"t8-ideia-noite": {
+"id": "c9786e7fe83ef5c32e29d891b2ed0c17",
+"sha": "e68e73a5fd64b63df81d748add2e9ccb85d1539ecc229a9d7e645607cbf8f28c"
+},
+"t8-ideia-passaro": {
+"id": "0169cf17014f771c71e0615e3ff7d0b6",
+"sha": "1daae952ef51373b9a34dfa9e9db116db9c46a69d709f92e540880858aac077b"
+},
+"t8-ideia-peixes": {
+"id": "6de7f4558533967a61852dd2f36dad75",
+"sha": "d934906cb281313b7fa2a6f879e966f7a17492db79046eb1194e632b888d0067"
+},
+"v-caminho": {
+"id": "1c389d7876d62a57380b3fd02050648a",
+"sha": "171cf5c5fc3504fa610906df1ed91031e188250fdb455a222060fc3665d39005"
+},
+"v-luz": {
+"id": "4b14be622848c255cbc3d7dd1a25f6b6",
+"sha": "a236616e380d8440948d64b6e82f948b2421a084afb678462aca2293c673d46e"
+},
+"v-palco": {
+"id": "14610223e969495e67d7a5ccf0f85e26",
+"sha": "515a7914ec43b3ee55d927980ab53ebbc82e0c26a9992db13ceeb06381f2bcd4"
+},
+"v-peixes": {
+"id": "c4823349a20bd33a10b811e20b20dc04",
+"sha": "b331776cfd5aa8ad1d9d783d96abaec1eb242b33a73e4f3c046fe1d5787d99ef"
+},
+"vila": {
+"id": "cf3dfef5d1961112cb158f8f61c12d0b",
+"sha": "72dc0c4b0097fe912e2158fe80aa8d256cc1a9361a188682497d3e09ddeaf776"
+}
+}

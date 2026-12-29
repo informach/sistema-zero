@@ -6,6 +6,67 @@ Direção comum desde 21/10/2026: uma fonte editorial para adultos e público in
 
 As decisões de experiência concreta, montagem completa e teste vieram dos ensaios anteriores e continuam. Os relatos datados são contexto histórico; a linguagem e a produção atuais seguem este documento.
 
+## Conteúdo do ano: a olimpíada e a BNCC mandam, direção de 24/12/2026
+
+Vale para os cursos e as bibliotecas de Matemática, de Educação financeira e de Computação, em todas as faixas.
+
+- **O que ensinar** vem da prova e da BNCC do ano da criança. O curso cobre **todo** o conteúdo da
+  olimpíada daquele ano (Canguru e OBMEP Mirim ou OBMEP em Matemática; OLITEF em Educação financeira) e
+  todas as habilidades da BNCC dos anos da faixa (em Computação, a BNCC Computação), e prepara de verdade para a prova. As bibliotecas
+  treinam esse mesmo conteúdo.
+- **Como ensinar** vem do Guia de Perfis Pedagógicos: história antes do nome, um termo por vez, figura,
+  fala curta, botão Ouvir, sem exigir leitura fluente. O Guia é o norte do jeito.
+- **A plataforma é digital: tudo o que a criança faz acontece na tela.** Nenhuma atividade obrigatória
+  pede papel, lápis, tesoura ou material de casa. Quando a BNCC pede desenhar, montar, medir ou inventar
+  um problema, isso vira um quadro que ela mexe na tela, e o jogo aceita toda resposta que serve.
+  Conferir também o que a BNCC pede **para o digital**: relógio digital, figuras com tecnologia, pesquisa
+  com e sem tecnologia, busca, formatos de arquivo e segurança (BNCC Computação). Ideia para fazer em
+  casa pode aparecer como sugestão à família, nunca como passo da aula.
+- **No Kids, a criança faz tudo sozinha.** Nenhum passo depende de um adulto ao lado, para ler, montar ou
+  conferir. "Pare e chame um adulto de confiança" continua sendo conteúdo de segurança, não ajuda para
+  terminar a aula.
+- **Citar não é ensinar.** Cada habilidade e cada nome da prova aparece numa cena, é praticado pela
+  criança na atividade e volta mais adiante.
+- **Quando os dois se chocam, o conteúdo da prova fica.** "Sem terminologia técnica" no Guia não é motivo
+  para tirar Selic, PIB, CDB, porcentagem ou outro nome cobrado: a criança conhece a ideia numa cena e
+  depois aprende o nome que a prova usa.
+- **Antes de revisar um curso**, listar o programa da prova e as habilidades da BNCC dos anos da faixa e
+  marcar a aula e a biblioteca de cada item. Item sem lugar é falta a corrigir, não uma linha em "fora do
+  curso". O mapa de cada faixa fica no `ALINHAMENTO.md` dela.
+- Quando a organização não publica o programa detalhado do ano, usar os temas confirmados no regulamento
+  e as provas do nível seguinte, e dizer isso no `ALINHAMENTO.md`.
+
+## O bloco "Conheça a aula" está fora dos cursos, direção de 24/12/2026
+
+Por enquanto, nenhum curso usa o bloco "Conheça a aula" (`kind: 'conheca'`). Ele continua existindo na
+plataforma e no Admin, mas fica fora dos manifestos: cada parte começa direto no vídeo. O que ele
+explicava entra na fala do vídeo ou do Zappy, na hora em que a criança usa.
+
+## Conferir tudo antes de gravar, e o ritmo do vídeo, direção de 24/12/2026
+
+Vale para todo curso, em todas as faixas, e para qualquer sessão que produza uma aula.
+
+### Antes da voz e do vídeo de CADA curso
+
+A conferência geral da trilha não substitui a do curso da vez. Confira tudo, ajuste na fonte e só então grave:
+
+1. **Artes:** personagens, cenários, figuras do quiz e peças do jogo, no tamanho em que aparecem na tela.
+2. **O jogo funciona:** monte e jogue de verdade, com um erro, uma nova tentativa, o desafio extra e o envio. O jogo pronto da abertura é o mesmo que a aula monta: mesmos lugares, direções e números.
+3. **O passo a passo bate com o jogo:** faça só o que a fala e o recado do Zappy mandam. Se faltar um toque, falta uma frase.
+4. **A didática é clara e coerente:** uma ideia por vez, bloco novo apresentado antes de ser usado, pergunta com resposta, e nenhuma promessa que o jogo não cumpre.
+5. **A criança entende sozinha:** palavras simples, todos os detalhes à vista e um passo por frase. Escolher o personagem, abrir a gaveta, tocar no bloco, apertar Rodar e tocar no palco são passos diferentes, na fala e no recado da página.
+
+### Ritmo de conversa e tempo para ver
+
+A Helena conversa com a criança. Cada ideia ganha uma explicação completa. Enquanto ela fala, a imagem mostra o lugar, a ação e a mudança. Uma nova frase pode continuar explicando o mesmo objeto.
+
+- Na gaveta azul, por exemplo, a mão já chega quando a professora diz “gaveta azul”. A gaveta abre e a mão indica o Andar ao falar das duas pegadas. A criança vê o bloco encaixar e ouve para que ele serve. A câmera permanece no encaixe.
+- Ao apertar Rodar, espere o jogo terminar o trajeto, mostre o resultado e explique por que chegou ali. Se a explicação já dá tempo de ver, siga conversando. Quando a imagem precisar de mais tempo, deixe o trecho necessário sem voz.
+- Em uma pergunta para prever, espere cerca de três segundos antes da pista ou resposta. Se convidar a fazer junto, demonstre o gesto e dê tempo de acompanhar. As pausas de corte entre vídeos continuam separadas.
+- Na edição, ouça uma sequência inteira, inclusive a vez da criança. Se parecer uma lista ditada, junte a explicação. Se a câmera já saiu quando o bloco chegou ou o jogo terminou, reveja a entrada da mão e o corte.
+
+No gerador, `ver` e `calma` marcam apenas esperas escolhidas. Use `junto: true` para deixar a ação terminar enquanto a voz espera. A troca de frase, por si só, não acrescenta silêncio.
+
 ## Como decidir o formato de um curso
 
 Antes de escrever aulas, registre na proposta do curso: o que a pessoa já sabe, o que vem preparado, o que ela construirá, ferramentas e paletas disponíveis, sequência das conquistas, conceitos que precisam de experiência, distribuição dos quizzes e critérios de conclusão. Mantenha título, descrição curta, descrição, nome e **resumo de cada módulo**, aulas e ordem em `modulos-*.md`.
@@ -37,7 +98,7 @@ Uma experiência pode ter sua própria fala do Zappy junto aos controles. Ela en
 
 Uma seção sem vídeo também precisa de contexto e orientação. No quiz, a fala vem **antes das perguntas** e diz o que será retomado, que haverá explicações e que é possível corrigir. Não inventar um vídeo para preencher o modelo.
 
-Ordem dos blocos não é regra de bloqueio do player. A opção de assistir antes da atividade pertence à configuração do curso (`videoBeforeActivity`). Se estiver ativada, o player libera após o limiar de visualização, e só no jogo pronto e na experiência: uma seção só com Estúdio, Pinta, materiais ou entrega pela galeria não tranca, porque ali a criança faz junto com o vídeo (uma seção mista, com editor e experiência, tranca o painel inteiro; evitar); se estiver desativada, a atividade fica disponível junto do vídeo. Seção de quiz não tem vídeo e não recebe essa espera. Não escrever instruções que contrariem a configuração usada.
+A opção **Trancar a atividade até o vídeo ser visto** (`videoBeforeActivity`) pertence ao curso. Quando ligada, o jogo pronto, a experiência e os editores (Estúdio, Pinta, Molda e Pensa) aguardam 95% do vídeo da parte, em qualquer faixa. Desligue para permitir praticar junto desde o início. Nos cursos do Faísca, mantenha a opção ligada. Evite misturar editor e experiência na mesma parte, pois a espera cobre o painel inteiro. Materiais de leitura e entregas pela galeria ficam livres. Quando a atividade está em uma parte separada, inclua os vídeos anteriores nos critérios de conclusão das respectivas partes. Confira o percurso com perfil de aluno.
 
 ## 2. Montagem guiada e conceito concreto
 
@@ -76,7 +137,7 @@ Pistas são ajuda adicional, nunca o único lugar com um passo obrigatório. Pal
 2. Lembrar o que a experiência mostrou, como a resposta para essa falta.
 3. Dizer o que a montagem vai fazer.
 
-No Cadê, por exemplo: "Aqui no seu jogo, toque num esconderijo. Tá vendo? Nada acontece, porque o toque ainda não tem nenhuma reação ligada a ele. Lembra da experiência da parte anterior? O toque só deixava o esconderijo invisível quando a reação estava ligada a ele. Agora a gente vai fazer isso com os esconderijos do seu jogo!" Como esta é a primeira montagem, antes de "Para começar, encontre a área Quando acontecer", apresentar brevemente os comandos como instruções que dizem ao jogo o que fazer, os bloquinhos e a paleta onde escolhê-los. Apontar a paleta sem pegar nenhum bloco: o destino do encaixe continua vindo antes de buscar a peça. Ajuste aprovado pelo responsável em 09/10/2026; a fala completa está no roteiro da Aula 1.
+No Cadê, por exemplo: "No Estúdio, aqui do lado da aula, deixe o seu jogo à vista. Agora, toque num esconderijo. Tá vendo? Nada acontece, porque o toque ainda não tem nenhuma reação ligada a ele. Lembra da experiência da parte anterior? O toque só deixava o esconderijo invisível quando a reação estava ligada a ele. Agora a gente vai fazer isso com os esconderijos do seu jogo!" Como esta é a primeira montagem, antes de "Para começar, encontre a área Quando acontecer", apresentar brevemente os comandos como instruções que dizem ao jogo o que fazer, os bloquinhos e a paleta onde escolhê-los. Apontar a paleta sem pegar nenhum bloco: o destino do encaixe continua vindo antes de buscar a peça. Ajuste aprovado pelo responsável em 09/10/2026; a fala completa está no roteiro da Aula 1.
 
 **Apresentar os blocos no primeiro contato.** A apresentação de comandos, bloquinhos e paleta também entra na primeira montagem do Desafio do Primeiro Jogo (Dia 1, seção 4), depois da retomada e antes de procurar **Ao iniciar**. O Desafio recebe quem nunca programou, sem exigir o Cadê como preparação. A apresentação cabe neste primeiro contato; nas montagens seguintes, a criança já conhece os blocos. Aplicação aprovada pelo responsável em 09/10/2026.
 
@@ -232,7 +293,7 @@ Exemplo: “Talvez você esteja pensando: ‘No meu jogo ainda não funcionou.�
 
 Registrar ID, clipe, personagem, frase exata, ocorrência e âncoras anterior/posterior no roteiro de produção. Não colocar essas notas no TXT de voz. Manter um personagem por aula e alternar quando fizer sentido; nenhuma cota de aparições ou intervenção em todo clipe. Os dois podem perguntar, descobrir e corrigir. Não transferir passos essenciais para uma faixa exclusiva do kids.
 
-O [contrato de voz](DIRETRIZES-VOZ-ELEVENLABS.md) define tags, pausas, arquivos e conferência da edição. Zappy permanece na página, separado da gravação.
+O [contrato de voz](DIRETRIZES-VOZ-ELEVENLABS.md) define tags, pausas, arquivos e conferência da edição. Nos cursos gravados, Zappy permanece na página, separado da gravação. Nas aulas animadas em flat 2D ele pode entrar na cena quando tiver função, com as regras do [contrato de storyboard](../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 ## 7. Como manter as decisões vivas
 
@@ -406,3 +467,47 @@ mensagem para disfarçar ou mexer no motor para ignorar o pedido repetido.
   Passo a passo). No 2D a troca de imagem para a mesma imagem não muda nada na tela, e o Jardim
   2D fica como está. Nos Poderes 3D (Moedas, Cabana, Ponte e Baú) o farol já vem com a guarda, e
   os gatilhos próprios deles ficam sem guarda, pela regra acima.
+
+## Faísca: vídeo de montagem no Estúdio, direção de 23/12/2026
+
+- **O vídeo para antes do resultado.** Ele mostra o gesto, pergunta o que vai acontecer e espera. A criança toca na bandeira verde e descobre. Motivo: ver o final antes tira dela a única parte que é descoberta.
+- **Um bloco novo por parte**, sempre com a cor da gaveta e o desenho do bloco na fala ("a gaveta azul", "o bloco com as pegadas"), porque ela ainda não lê.
+- **Toque primeiro.** Um toque escolhe e o bloco encaixa sozinho. Arrastar só entra quando a ideia da aula depende disso, como pôr um bloco dentro do Repetir.
+- **O objetivo confere a causa, não só o efeito.** "Quando tocar, pula" exige o Pular embaixo do Ao tocar. O mesmo bloco em outro "Quando" não cumpre.
+- **Cada botão é explicado na hora em que aparece pela primeira vez**, um por vez, porque a criança pequena não guarda uma instrução para usar depois. O bloco "Conheça a aula" está fora dos cursos por enquanto (24/12/2026).
+- **A tela do vídeo é a da atividade.** As peças saem do editor e o último plano mostra o que ela vai encontrar.
+
+## Explorador: trilha de jogos no Estúdio, direção de 23/12/2026
+
+- **Sempre pode chegar alguém que não sabe nada.** Vale para a trilha de qualquer faixa: mesa vazia, passo a passo e todo bloco apresentado na primeira vez.
+- **A trilha traz as ideias da faixa anterior e vai além delas.** Quem começa direto no Explorador não passou pela Faísca; quem passou precisa de novidade. Um ou dois cursos de primeiros passos no começo bastam. Do terceiro em diante, todo curso ensina algo que a faixa anterior não ensinou.
+- **O desafio extra é opcional e aparece separado.** Ele nunca segura a parte.
+- **O quiz é bem ilustrado.** O programa vem desenhado em blocos, cada resposta é uma figura e a cena roda depois da resposta. A palavra embaixo da figura é apoio, e o Ouvir lê a pergunta e as respostas.
+- **Ouvir em praticamente tudo:** recado, quiz, objetivos, janela de envio e, segurando, o próprio bloco.
+- **No Explorador as gavetas ficam à vista** (24/12/2026), com a cor, a figura e o nome embaixo, sempre no mesmo lugar. A fala diz a cor e a figura da gaveta e, depois, o desenho e o nome do bloco. Não existem a linha Cena Viva, Pesquisar, Áreas do projeto nem Blocos deste jogo. Categoria dentro de categoria começa no Construtor.
+- **Mudar um personagem de casa pede o jogo parado.** A fala manda tocar em Começo antes de arrastar.
+- **Teste a fala no Estúdio antes de gravar a voz.** `scripts/cursos/estudio/conferir-passos-explorador.ts` faz só os toques que a fala manda e confere os objetivos.
+
+### A receita para explicar um bloco, direção de 24/12/2026
+
+Ela assistiu a O robô explorador e reprovou: "não tá explicando nada, só tá fazendo as coisas e as coisas acontecendo. Aí você vai ali. Ali onde?". Os oito roteiros foram reescritos. A receita vale para o vídeo de montagem de **qualquer faixa**.
+
+Para cada bloco que entra na mesa, nesta ordem e um gesto por frase:
+
+1. **O que a gente quer que aconteça.** "O cachorro ainda está quietinho. Vamos fazer ele responder."
+2. **Onde o bloco mora:** a cor da gaveta e a figura dela. "Eu abro a gaveta amarela, a da bandeira."
+3. **Como ele é e como se chama.** "Este, com uma mãozinha, é o Ao tocar."
+4. **O que ele faz.** "Ele espera alguém tocar no cachorro."
+5. **O toque, e o que mudou na mesa.** "Toco nele, e ele vai para a mesa."
+6. **Cada figura ou número de dentro:** o que quer dizer e como se troca.
+7. **A pergunta, o tempo de pensar, o teste e o porquê.**
+
+- **"Agora é a sua vez!" repete tudo:** a cor, a figura da gaveta, o desenho do bloco. Nunca "ponha o Andar" nem "vai ali".
+- **No máximo um bloco nunca visto por parte.** A primeira montagem da trilha é a exceção: um programa precisa do Começar e de uma ação. Pediu dois blocos novos? São duas partes.
+- **Cada botão é explicado na primeira vez,** com o lugar dele na tela: "Verificar projeto, o botão lá embaixo, do lado direito".
+- **O exemplo anda um passo de cada vez.** Quem demonstra dá um passo, para, e só então vem o próximo. Uma frase nunca junta vários passos.
+- **A fala, a seta e o movimento dizem a mesma direção.** Na tela 2D existem para cima, para baixo, para a direita e para a esquerda. "Para o lado" e "para a frente" não dizem para onde a seta aponta. O exemplo da vida real faz o mesmo caminho que o personagem vai fazer no jogo.
+- **Cada faixa explica melhor que a anterior.** Antes de escrever, leia o curso equivalente da faixa de baixo e compare parte a parte. Ser mais velho muda o assunto e o desafio; não dispensa a explicação.
+- **O recado do Zappy na página diz o mesmo que a fala,** mais curto, com a cor e a figura da gaveta.
+
+As peças prontas para escrever assim estão em `qa/falas-explorador/gestos.ts` (`abre`, `mostra`, `faz`, `toca`, `muda`, `pensa`, `rodar`, `roda`). `qa/falas-explorador/receita-dos-blocos.test.ts` reprova o roteiro que pula um passo da receita, junta duas direções numa frase ou explica menos que a Faísca. O teste não mede capricho: leia em voz alta, parte por parte, no lugar de uma criança de 7 anos que nunca programou.

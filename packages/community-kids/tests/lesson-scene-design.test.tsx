@@ -6,6 +6,7 @@ import {
   packExperiment,
   SCENE_IDS,
   SCENE_MODELS,
+  SCENE_PORTS,
   SCENE_QUESTIONS,
   type SceneAction,
   type SceneId,
@@ -820,27 +821,6 @@ describe('as cinco cenas de desenho e a das vidas', () => {
     )
   }
 
-  /**
-   * ⚠️⚠️ Mudaram de propósito (lote 5 do Raio-X, G4): o ateliê foi REDESENHADO com o desenho e os
-   * nomes do Pinta (a nave 32 × 32, a Prévia, o fogo que cresce, os dois espelhos no meio da grade,
-   * uma lupa para as duas pedras, a largura do recorte). Os cinco testes antigos exercitavam a troca
-   * do Dino que andava, o passo do quadro 2, a coluna e a linha do eixo, a pedra escolhida e o pedaço
-   * de uma folha de 64 × 64: controles que não existem mais.
-   */
-  /**
-   * ⚠️⚠️ O relógio falso sai depois de cada teste (full review de 16/09/2026): sem o `afterEach`, o
-   * `requestAnimationFrame` deste `describe` sobrevivia ao arquivo, e o arquivo seguinte o guardava como
-   * "original" no carregamento (`lesson-scene-motor-3d`) e o "restaurava" para sempre.
-   */
-  const rafOriginal = window.requestAnimationFrame
-  const cafOriginal = window.cancelAnimationFrame
-  afterEach(() => {
-    window.requestAnimationFrame = rafOriginal
-    window.cancelAnimationFrame = cafOriginal
-  })
-
-  const medidor = () => screen.getByRole('meter').getAttribute('aria-valuenow')
-
   test('as vidas: os dois fios mudam contagens diferentes', async () => {
     montar('lives')
     const faixa = (await screen.findByText('vidas')).closest('dl')
@@ -1250,6 +1230,7 @@ describe('o vocabulário da bancada', () => {
       />,
     )
     expect(await screen.findByRole('button', { name: 'Aumentar x em 20' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Diminuir x em 20' })).toBeTruthy()
   })
 
   test('⚠️ fechado NÃO é escondido: o controle trancado fica na tela com o motivo', async () => {
@@ -1404,7 +1385,7 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
    * controle. As metas travavam em 1 de 2 para sempre, e os testes do core passavam porque chamam
    * `connect` direto — um caminho que a criança não tem.
    *
-   * O contrato, varrido nas 45 cenas a partir de `scenePorts` (nunca de uma lista escrita aqui):
+   * O contrato percorre o catálogo atual a partir de `scenePorts`:
    * 1. na ABERTURA, operando cada botão da bancada, a porta é ligada; ou
    * 2. o controle que a liga depois das descobertas JÁ ESTAVA na abertura, fechado e dizendo o
    *    motivo ao leitor de tela (`aria-describedby`). Fechado não é escondido.
@@ -1484,6 +1465,7 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
 
   test('⚠️⚠️ no catálogo atual, nenhuma porta fica sem controle', () => {
     const falhas: string[] = []
+    const tiposVarridos = new Set<ScenePort>()
     let portasVarridas = 0
     let abertasNaChegada = 0
     let fechadasComMotivo = 0
@@ -1494,6 +1476,7 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
       const depois = operar(scene, depoisDasDescobertas(scene))
       for (const port of portas) {
         portasVarridas++
+        tiposVarridos.add(port)
         if (chegada.portas.has(port)) {
           abertasNaChegada++
           continue
@@ -1516,6 +1499,7 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
     expect(falhas).toEqual([])
     // O catálogo mantido oferece 13 conexões, contando as repetidas entre cenas.
     // A varredura continua completa e passa pelos DOIS caminhos do contrato.
+    expect(tiposVarridos).toEqual(new Set(SCENE_PORTS))
     expect(portasVarridas).toBe(13)
     expect(abertasNaChegada).toBeGreaterThan(0)
     expect(fechadasComMotivo).toBeGreaterThan(0)
@@ -2067,59 +2051,6 @@ describe('⚠️⚠️ consertos do review do lote 4 (Raio-X): as cenas de quadr
 })
 
 describe('⚠️⚠️ consertos do review da onda B do lote 5 (G4): a prévia, o espelho e a bancada', () => {
-  const rafOriginal = window.requestAnimationFrame
-  const cafOriginal = window.cancelAnimationFrame
-  const matchMediaOriginal = window.matchMedia
-  const medirOriginal = Element.prototype.getBoundingClientRect
-  const escondidaOriginal = Object.getOwnPropertyDescriptor(document, 'hidden')
-  afterEach(() => {
-    window.requestAnimationFrame = rafOriginal
-    window.cancelAnimationFrame = cafOriginal
-    window.matchMedia = matchMediaOriginal
-    Element.prototype.getBoundingClientRect = medirOriginal
-    if (escondidaOriginal) Object.defineProperty(document, 'hidden', escondidaOriginal)
-    else Reflect.deleteProperty(document, 'hidden')
-  })
-  /**
-   * O relógio do navegador na mão, a 60 Hz: cada chamada toca os quadros pedidos. ⚠️ Com o
-   * `cancelAnimationFrame` de verdade: a fatia da prévia muda com a velocidade, o laço do relógio é
-   * refeito, e um cancelamento mudo deixaria DOIS laços andando o mesmo motor.
-   */
-  const relogioManual = () => {
-    let fila = new Map<number, FrameRequestCallback>()
-    let proximo = 0
-    window.requestAnimationFrame = (cb) => {
-      proximo += 1
-      fila.set(proximo, cb)
-      return proximo
-    }
-    window.cancelAnimationFrame = (id) => {
-      fila.delete(id)
-    }
-    let agora = 0
-    return async (quadros: number) => {
-      for (let i = 0; i < quadros; i++) {
-        agora += 1000 / 60
-        const chamados = [...fila.values()]
-        fila = new Map()
-        await act(async () => {
-          for (const cb of chamados) cb(agora)
-        })
-      }
-    }
-  }
-  const menosMovimento = () => {
-    window.matchMedia = ((query: string) => ({
-      matches: query.includes('prefers-reduced-motion'),
-      media: query,
-      onchange: null,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
-      dispatchEvent: () => false,
-    })) as unknown as typeof window.matchMedia
-  }
   const montar = (scene: SceneId) => {
     const c = content(scene)
     render(
@@ -2129,7 +2060,6 @@ describe('⚠️⚠️ consertos do review da onda B do lote 5 (G4): a prévia, 
       />,
     )
   }
-  const medidor = () => screen.getByRole('meter').getAttribute('aria-valuenow')
 
   test('as escolhas de NÚMERO (velocidade, recorte) têm 44 px de largura (M2)', async () => {
     montar('impulse')

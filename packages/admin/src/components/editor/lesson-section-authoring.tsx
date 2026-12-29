@@ -17,6 +17,7 @@ import {
 } from '@dnd-kit/sortable'
 import { liveLessonCompletionIssues } from '@sistemazero/core/course/modality'
 import {
+  conhecaParteIssue,
   hasSectionProgression,
   isGalleryBlock,
   LESSON_SECTION_TEMPLATES,
@@ -24,6 +25,7 @@ import {
   type LessonDraftDocument,
   type LessonDraftIssue,
   type LessonSection,
+  requiredProjectChecks,
   SECTION_INTENT_LABELS,
   SECTION_INTENTS,
   type StudioProjectExampleChange,
@@ -67,6 +69,7 @@ import type { BlockView, LessonBlockContent, LessonContentView } from '@/lib/typ
 import { LessonBlockKindBadge } from './lesson-block-kind'
 import { SectionCompletionEditor } from './section-completion-editor'
 import { SectionProjectExamples } from './section-project-examples'
+import { SectionSkillsField } from './section-skills-field'
 import { TeacherNotesField } from './teacher-notes-field'
 
 const rejectExampleChange = () => false
@@ -76,11 +79,13 @@ const rejectExampleChange = () => false
  * (`copyLessonContent`): cada vaga recebe uma criação só no curso. O Molda não tem projeto inicial
  * nem cadeia, só a configuração.
  */
-const DUPLICATE_MESSAGE: Record<'studio' | 'pinta' | 'molda', string> = {
+const DUPLICATE_MESSAGE: Record<'studio' | 'pinta' | 'molda' | 'pensa', string> = {
   studio:
     'A cópia mantém o projeto inicial e as configurações, com identidade própria e sem a cadeia entre aulas. Para continuar o mesmo trabalho, use “Onde a criança cria” na parte.',
   pinta:
     'A cópia mantém o desenho inicial e as configurações, com identidade própria, sem a cadeia entre aulas e sem a vaga de arte do jogo (cada vaga recebe um desenho só no curso). Para continuar o mesmo trabalho, use “Onde a criança cria” na parte.',
+  pensa:
+    'A cópia mantém o quadro inicial e as configurações, com um trabalho próprio para cada aluno e bloco. Para continuar o mesmo trabalho, use “Onde a criança cria” na parte.',
   molda:
     'A cópia mantém as configurações (como o modelo começa, ferramentas e limite de triângulos), com identidade própria e sem a vaga de arte do jogo (cada vaga recebe uma criação só no curso). Para continuar o mesmo trabalho, use “Onde a criança cria” na parte.',
 }
@@ -234,7 +239,7 @@ export function LessonSectionAuthoring({
   const blocks = new Map(lesson.blocks.map((b) => [b.id, b]))
   const tools = lesson.blocks.filter(
     (b) =>
-      (b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda') &&
+      (b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda' || b.kind === 'pensa') &&
       !isGalleryBlock(b.content),
   )
   const localIssues: LessonDraftIssue[] = sectionCompletionIssues(doc.sections, doc.blocks)
@@ -328,7 +333,12 @@ export function LessonSectionAuthoring({
           true,
         )
     }
-    if (block.kind === 'studio' || block.kind === 'pinta' || block.kind === 'molda')
+    if (
+      block.kind === 'studio' ||
+      block.kind === 'pinta' ||
+      block.kind === 'molda' ||
+      block.kind === 'pensa'
+    )
       confirm({
         title: 'Duplicar como projeto independente',
         message: DUPLICATE_MESSAGE[block.kind],
@@ -441,6 +451,22 @@ export function LessonSectionAuthoring({
                   Bloco de vídeo antigo: na aula ao vivo, a transmissão do encontro faz esse papel.
                 </p>
               )}
+              {block.content.kind === 'conheca' &&
+                (() => {
+                  // Só AVISA (não impede publicar): a experiência pula o que a parte não tem.
+                  // O espaço de trabalho da parte (Estúdio, Pinta, Molda) também é dela.
+                  const espaco = doc.sections.find((s) => s.id === location)?.workspaceBlockId
+                  const aviso = conhecaParteIssue(
+                    block.content.tema,
+                    [...ids, ...(espaco ? [espaco] : [])].flatMap((other) => {
+                      const b = blocks.get(other)
+                      return b ? [{ content: b.content }] : []
+                    }),
+                  )
+                  return aviso ? (
+                    <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{aviso}</p>
+                  ) : null
+                })()}
               {allIssues
                 .filter((issue) => issue.blockId === id)
                 .map((issue) => (
@@ -654,6 +680,10 @@ export function LessonSectionAuthoring({
                     }
                   />
                 )}
+                <SectionSkillsField
+                  value={editing.skills ?? []}
+                  onChange={(skills) => patch(editing.id, { skills }, true)}
+                />
                 <label className="block space-y-2 text-sm">
                   Onde a criança cria
                   <Select
@@ -751,7 +781,7 @@ export function LessonSectionAuthoring({
                     const suggestion = suggestedCompletion(doc, section)
                     const noCompletion =
                       !section.completion?.blockIds.length &&
-                      !section.completion?.projectChecks?.length &&
+                      !requiredProjectChecks(section.completion?.projectChecks).length &&
                       !section.completion?.platformAction &&
                       !section.completion?.submissionUpToDate
                     const workspace = blocks.get(section.workspaceBlockId ?? '')
@@ -1126,7 +1156,10 @@ export function LessonSectionAuthoring({
                     ...o,
                     project,
                     // Molda só começa um projeto novo: fora da aula volta ao Estúdio.
-                    tool: o.tool === 'molda' && project !== 'new' ? 'studio' : o.tool,
+                    tool:
+                      (o.tool === 'molda' || o.tool === 'pensa') && project !== 'new'
+                        ? 'studio'
+                        : o.tool,
                     workspaceBlockId: '',
                   }
                 })
@@ -1171,7 +1204,12 @@ export function LessonSectionAuthoring({
               >
                 <option value="studio">Estúdio</option>
                 <option value="pinta">Pinta</option>
-                {starterOptions.project === 'new' && <option value="molda">Molda</option>}
+                {starterOptions.project === 'new' && (
+                  <>
+                    <option value="molda">Molda</option>
+                    <option value="pensa">Pensa</option>
+                  </>
+                )}
               </Select>
             )}
             {starterIntent === 'delivery' && starterOptions.project === 'existing' && (

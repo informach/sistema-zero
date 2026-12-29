@@ -34,8 +34,9 @@ export async function openPensaTestDatabase(
   adminTarget.pathname = '/postgres'
   const admin = postgres(adminTarget.toString(), { max: 1, onnotice: () => {} })
   try {
-    const [clients] =
-      await admin`select count(*)::int as count from pg_stat_activity where datname = ${name}`
+    // Só conexão de cliente conta: o autovacuum não é outro uso e o DROP DATABASE o encerra sozinho.
+    const [clients] = await admin`select count(*)::int as count from pg_stat_activity
+      where datname = ${name} and backend_type = 'client backend'`
     if (Number(clients?.count ?? 0) > 0)
       throw new Error(`Refusing to reset disposable ${name}: another database client is connected`)
     // A client that connects after the check makes normal DROP fail. Never kill it.

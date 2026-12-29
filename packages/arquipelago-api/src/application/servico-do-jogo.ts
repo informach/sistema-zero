@@ -14,13 +14,20 @@ import {
   type SalvamentoGuardado,
   type TempoRegistrado,
 } from '@sistemazero/arquipelago-contracts'
-import { algumaCriancaVe, decidirAcesso, type PoliticaDeAcesso } from '../domain/acesso'
+import {
+  algumaCriancaVe,
+  type Decisao,
+  decidirAcesso,
+  type PoliticaDeAcesso,
+} from '../domain/acesso'
 import type { Jogador, Responsavel } from '../domain/jogador'
 import type { RepositorioDoJogo, SalvamentoNoBanco } from '../domain/repositorio.port'
 import type { RepositorioSessoesTempo } from '../domain/repositorio-sessoes-tempo.port'
+import type { DireitoAoJogo } from './direito-ao-jogo'
 import {
   AcessoBloqueadoError,
   AparenciaNaoCompradaError,
+  DireitoIndisponivelError,
   SalvamentoGrandeDemaisError,
   SalvamentoIlegivelError,
   SessaoTempoNaoPermitidaError,
@@ -42,10 +49,15 @@ export class ServicoDoJogo {
     private readonly sessoesTempo?: RepositorioSessoesTempo,
     /** As aparências da galeria já pagas (29/10/2026); sem ela, nenhuma da galeria é aceita. */
     private readonly aparenciasPagas?: (jogador: Jogador) => Promise<ReadonlySet<string>>,
+    /**
+     * O direito positivo ao jogo (P1-03): `/acesso` e o cartão dos pais leem aqui. As outras rotas
+     * do jogo passam pela porta da borda HTTP (`exigirDireito`, em `interfaces/http/direito.ts`).
+     */
+    private readonly direito?: Pick<DireitoAoJogo, 'comDireito' | 'daFamilia'>,
   ) {}
 
   async acesso(jogador: Jogador): Promise<Acesso> {
-    const decisao = decidirAcesso(this.politica, jogador)
+    const decisao = await this.decidirComDireito(jogador)
     const [limite, usado] = await Promise.all([
       this.limiteDe(jogador),
       this.repo.lerTempo(jogador.id, diaDeSaoPaulo(this.agora())),
@@ -151,14 +163,33 @@ export class ServicoDoJogo {
     perfis: readonly string[],
   ): Promise<LeituraDoLimiteDaFamilia> {
     const limite = (await this.repo.lerLimite(responsavel.contaId)) ?? LIMITE_DIARIO_PADRAO_MINUTOS
+    // Só a criança com direito ao jogo vê (P1-03); só pergunta com o jogo ligado.
+    const cobertos =
+      this.politica.modo !== 'desligado' && perfis.length > 0 && this.direito
+        ? await this.direito.daFamilia(responsavel, perfis)
+        : undefined
+    if (cobertos === null) throw new DireitoIndisponivelError()
     return {
       limiteDiarioMinutos: limite,
       algumaCriancaVe: algumaCriancaVe(this.politica, {
         contaId: responsavel.contaId,
         equipe: responsavel.equipe,
         perfis,
+        ...(cobertos === undefined ? {} : { cobertos }),
       }),
     }
+  }
+
+  /**
+   * A decisão com o direito positivo ao jogo: só pergunta ao Members quando o resto da política já
+   * liberou (jogo desligado ou fora da lista não gasta leitura). Indisponível nunca libera.
+   */
+  private async decidirComDireito(jogador: Jogador): Promise<Decisao> {
+    const decisao = decidirAcesso(this.politica, jogador)
+    if (!decisao.liberado || !this.direito) return decisao
+    const lido = await this.direito.comDireito(jogador)
+    if (lido.direito === 'indisponivel') throw new DireitoIndisponivelError()
+    return decidirAcesso(this.politica, lido)
   }
 
   async gravarLimiteDaFamilia(responsavel: Responsavel, minutos: number): Promise<number> {

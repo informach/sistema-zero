@@ -15,6 +15,8 @@ const PREFIXES: Readonly<Record<string, string>> = {
   studio: 'estudio',
   pinta: 'pinta',
   molda: 'molda',
+  pensa: 'pensa',
+  conheca: 'conheca',
   certificate: 'certificado',
   coming_soon: 'em-breve',
   materials: 'materiais',
@@ -178,6 +180,7 @@ export function projectLessonManifestDraft<T extends { kind: string }>(
     externalTool: section.externalTool,
     pendingMedia: [],
     ...(section.teacherNotes?.trim() ? { teacherNotes: section.teacherNotes } : {}),
+    ...(section.skills?.length ? { skills: [...section.skills] } : {}),
     ...(section.completion
       ? {
           completion: {

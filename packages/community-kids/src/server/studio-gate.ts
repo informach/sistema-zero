@@ -1,29 +1,31 @@
-import type { KidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
-import { kidsStudioTier } from '@sistemazero/member-shell/server/studio-unlocks'
+import { studioTierFromTools } from '@sistemazero/member-shell/server/studio-unlocks'
 import type { StudioUnlocksResult } from '@/lib/studio-cta'
 
-/** Distinguish the pedagogical capability from a missing curriculum palette. */
-export type StudioLockReason = 'level' | 'no-blocks'
+/** A ferramenta que falta na faixa (`band`) é diferente da paleta de cursos vazia (`no-blocks`). */
+export type StudioLockReason = 'band' | 'no-blocks'
 
 export type StudioGate =
   | { kind: 'unavailable' }
-  | { kind: 'journey-locked'; reason: StudioLockReason }
+  | { kind: 'locked'; reason: StudioLockReason }
   | { kind: 'open'; tier: StudioTier }
 
-/** Policy absence is unavailable; an actual missing capability is a journey lock.
- * Staff preview ignores curriculum, while a learner needs a successful known-block palette.
+/**
+ * Sem as ferramentas (leitura falhou) = indisponível; sem o Estúdio na faixa = trava da faixa
+ * (`band`). A equipe (`catalog: 'all'`) ignora o currículo; quem aprende precisa da paleta de
+ * blocos conquistados lida com sucesso.
  */
 export function studioGate(
-  journey: KidsJourneyAccess | null,
+  tools: LearnerToolsView | null,
   unlocks: StudioUnlocksResult | null,
 ): StudioGate {
-  if (!journey) return { kind: 'unavailable' }
-  const semLista = kidsStudioTier(journey, [])
-  if (!semLista.freeStudio) return { kind: 'journey-locked', reason: 'level' }
+  if (!tools) return { kind: 'unavailable' }
+  const semLista = studioTierFromTools(tools, [])
+  if (!semLista.freeStudio) return { kind: 'locked', reason: 'band' }
   if (!semLista.allowBlocks) return { kind: 'open', tier: semLista }
   if (unlocks?.status !== 200 || !unlocks.body) return { kind: 'unavailable' }
-  const tier = kidsStudioTier(journey, unlocks.body.blocks)
-  if (!tier.hasPalette) return { kind: 'journey-locked', reason: 'no-blocks' }
+  const tier = studioTierFromTools(tools, unlocks.body.blocks)
+  if (!tier.hasPalette) return { kind: 'locked', reason: 'no-blocks' }
   return { kind: 'open', tier }
 }

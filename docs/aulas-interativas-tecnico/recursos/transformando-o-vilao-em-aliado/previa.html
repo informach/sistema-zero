@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformando o vilão em aliado · Escola de Pais</title>
+<style>
+/*__FONT__*/
+*{box-sizing:border-box}
+body{margin:0;background:#eef3fa;color:#0f1a33;font:600 1rem/1.5 Nunito,sans-serif;overflow-wrap:anywhere}
+header{background:#012c73;color:white;padding:24px max(5%,calc((100% - 1100px)/2)) 46px}
+h1{font:800 clamp(1.9rem,4vw,2.9rem)/1.04 'Baloo 2',sans-serif;letter-spacing:-.025em;margin:14px 0}
+header img{display:block;width:154px;max-width:100%}header div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header b{color:#dce6fa;border-left:1px solid #9fb4de;padding-left:16px}
+p{margin:8px 0}header a{color:white;display:inline-flex;align-items:center;min-height:44px;margin-right:14px;text-underline-offset:4px}
+article{width:min(1100px,94%);display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;margin:-26px auto 36px;align-items:start}
+aside,iframe{background:white;border-radius:18px;box-shadow:0 1px 2px #0f1a3310,0 4px 14px #0f1a3310;border:1px solid #d9e1ee}
+aside{padding:12px}aside label{display:block;color:#46536e;margin:6px 10px 12px}
+nav a{padding:10px;min-height:48px;display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;font-weight:800;border-radius:12px;line-height:1.25}
+nav a:hover{background:#eef3fa}nav a[aria-current]{background:#e6f0ff;color:#012c73}span{font-weight:800;font-size:.9rem;width:32px;height:32px;display:grid;place-items:center;flex:none;background:#eef3fa;border-radius:50%;color:#46536e}
+nav a[aria-current] span{background:#0062d6;color:white}
+iframe{width:100%;display:block;min-height:240px}
+[hidden],select{display:none}footer{color:#46536e;font-size:.94rem;margin:14px}
+:focus-visible{outline:3px solid #b45b00;outline-offset:3px}
+@media(max-width:820px){article{grid-template-columns:minmax(0,1fr);gap:12px;width:96%}nav{display:none}select{display:block;min-height:48px;font:inherit;width:100%;color:#012c73;background:white;border:1.5px solid #8c9cb6;border-radius:12px;padding:0 6px}aside label{margin:0 0 4px;font-size:.9rem}header{padding-top:16px}header div{gap:10px}header b{padding:0;border:0}}
+.atalhos{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:14px 0}
+.atalhos a{min-height:46px;display:flex;align-items:center;justify-content:center;background:#fff;color:#012c73;font-weight:800;border-radius:12px;padding:8px 12px;text-align:center;flex:1 1 172px;line-height:1.25}
+.atalhos #proxima{background:#1b5cf3;color:#fff;text-decoration:none}
+.atalhos #proxima:hover{text-decoration:underline}
+header a:focus-visible,#proxima:focus-visible{outline-color:#ffc445}
+@media(max-width:580px){header a{margin-right:8px}footer{margin:12px 4px}}
+header .baixar{background:#ffdb75;color:#10284a;padding:8px 14px;border-radius:12px;font-weight:800;text-decoration:none}
+#materiais{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;padding:9px 13px;margin-bottom:12px;background:#fff;border-radius:16px}
+#materiais a{font-weight:800;min-height:44px;display:flex;align-items:center;color:#154fae}
+</style>
+<header><div><img src="__LOGO__" alt="Sistema Zero Família"><b>Escola de Pais</b></div>
+<h1>Transformando o vilão em aliado</h1>
+<p>Escolha uma situação para experimentar a sós ou em família. Tente quantas vezes quiser.</p>
+<a href="apostila.pdf" download target="_blank" rel="noopener" class="baixar">Baixar apostila em PDF</a><a href="producao-flat2d/percurso.html">Percurso</a><a href="guia.html" target="_blank" rel="noopener">Guia ilustrado</a><a href="apostila.html" target="_blank" rel="noopener">Caderno no celular</a><a href="leitura.html" target="_blank" rel="noopener">Ler as aulas</a></header>
+<article><aside><label for="trocar">Práticas do curso</label><select id="trocar" aria-label="Escolha uma prática"></select><nav aria-label="Práticas">__LINKS__</nav></aside>
+<div><div id="materiais"></div>__FRAMES__<div class="atalhos"><a id="ler" target="_blank" rel="noopener">Ler esta aula</a><a id="folha" target="_blank" rel="noopener">Abrir ficha da aula</a><a id="proxima">Próxima prática</a></div><footer>Prévia local. As escolhas ficam nesta página enquanto ela estiver aberta. O certificado é emitido na plataforma.</footer></div></article>
+<script>
+const frames=[...document.querySelectorAll('iframe')],links=[...document.querySelectorAll('nav a')],selector=document.querySelector('select')
+links.forEach((a,i)=>{selector.add(new Option((i+1)+'. '+a.lastChild.textContent,i))})
+selector.onchange=()=>location.hash=Number(selector.value)+1
+addEventListener('message',e=>{const f=frames.find(x=>x.contentWindow===e.source);if(f&&Number.isFinite(e.data?.h)){const height=Math.min(1600,Math.max(240,e.data.h+5));if(Number(f.height)!==height)f.height=height}})
+const fichas=__FICHAS__,porAula=__PAGINAS__
+function show(){
+ const n=/^#[1-8]$/.test(location.hash)?Number(location.hash.slice(1))-1:0
+ frames.forEach((f,i)=>{f.hidden=i!==n;links[i].removeAttribute('aria-current')})
+ links[n].setAttribute('aria-current','page')
+ selector.value=n
+ document.getElementById('ler').href='leitura.html#a'+(n+1)
+ document.getElementById('folha').href='apostila.html#'+fichas[porAula[n][0]].id
+ const material=document.getElementById('materiais')
+ material.innerHTML='<b>Apostila</b>'+porAula[n].map(p=>'<a target="_blank" rel="noopener" href="apostila.html#'+fichas[p].id+'">Pág. '+p+' • '+fichas[p].titulo+'</a>').join('')
+ const next=document.getElementById('proxima')
+ next.href=n===7?'apostila.html#plano':'#'+(n+2)
+ next.textContent=n===7?'Anotar meu combinado':'Próxima prática →'
+ next.target=n===7?'_blank':'_self'
+ next.rel='noopener'
+ next.onclick=()=>{if(n<7)requestAnimationFrame(()=>{frames[n+1].scrollIntoView({block:'start'});frames[n+1].focus({preventScroll:true})})}
+ requestAnimationFrame(()=>frames[n].contentWindow.postMessage('medir-pratica','*'))
+}
+addEventListener('load',show);addEventListener('hashchange',show);show()
+</script></html>

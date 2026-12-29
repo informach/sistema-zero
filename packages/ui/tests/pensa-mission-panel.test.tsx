@@ -5,7 +5,8 @@
  */
 import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { PensaMissionLayout, PensaMissionPanel } from '../src/components/ui/pensa-mission-panel'
+import { CreatorPresentationProvider } from '../src/components/ui/creator-presentation'
+import { PensaMissionPanel } from '../src/components/ui/pensa-mission-panel'
 import type { PensaMissionSession } from '../src/components/ui/pensa-mission-session'
 import { missionSessionFixture } from './mission-fixture'
 
@@ -21,63 +22,60 @@ const texto = (markup: string) =>
     .trim()
 
 describe('PensaMissionPanel', () => {
-  test('aberto: topo âmbar com o plano, a oficina, o brief e as ações', () => {
+  test('aberta: o estado, qual missão é, o que fazer, como conferir e as ações', () => {
     const session = { ...missionSessionFixture(), order: { index: 4, total: 9 } }
     const markup = html(session)
     const lido = texto(markup)
-    expect(markup).toContain('aria-label="Missão do Pensa"')
-    expect(markup).toContain('aria-expanded="true"')
-    expect(markup).toContain('title="Recolher a missão"')
-    // O botão controla um corpo que EXISTE.
-    const controla = /aria-controls="([^"]+)"/.exec(markup)?.[1]
-    expect(controla).toBeTruthy()
-    expect(markup).toContain(`id="${controla}"`)
-    expect(lido).toContain('Pensa · Bosque · missão 4 de 9')
+    expect(lido).toContain('Missão do plano')
+    expect(lido).toContain('Fazendo Missão 4 de 9 · Bosque')
     expect(lido).toContain('Desenhar a nave')
-    expect(markup).toContain('sz-tool-mission-panel__chip--pinta')
-    expect(lido).toContain('Pinta')
-    expect(lido).toContain('O que você vai criar')
-    expect(lido).toContain('Para esta missão')
+    expect(lido).toContain('Crie a nave do seu jogo.')
     expect(lido).toContain('Como deve ser')
     expect(lido).toContain('Como conferir')
     expect(lido).toContain('Pronto quando: Você reconhece a nave.')
     expect(lido).toContain('Conferi e está pronto')
     expect(lido).toContain('A missão fica pronta e a próxima aparece aqui.')
-    expect(lido).toContain('Preciso de ajuda')
+    expect(lido).toContain('Ajuda para esta missão')
     expect(lido).toContain('Voltar ao plano')
     expect(lido).toContain('Onde parei')
+    // Um botão de cor só: o de conferir.
+    expect(markup.match(/kz-botao--projeto/g)?.length).toBe(1)
   })
 
   test('sem o plano carregado, nada de número inventado', () => {
     const lido = texto(html(missionSessionFixture()))
-    expect(lido).toContain('Pensa · Bosque')
-    expect(lido).not.toMatch(/missão \d+ de \d+/)
+    expect(lido).toContain('Bosque')
+    expect(lido).not.toMatch(/missão \d+ de \d+/i)
   })
 
-  test('recolhido: o trilho "Ver missão" e a linha "Missão 4/9", sem o corpo', () => {
+  test('"Onde parei" começa no Construtor', () => {
+    const na = (band: 'explorador' | 'construtor') =>
+      texto(
+        renderToStaticMarkup(
+          <CreatorPresentationProvider value={{ band, tone: 'light', preferences: {} } as never}>
+            <PensaMissionPanel session={missionSessionFixture()} />
+          </CreatorPresentationProvider>,
+        ),
+      )
+    expect(na('explorador')).not.toContain('Onde parei')
+    expect(na('construtor')).toContain('Onde parei')
+  })
+
+  test('fechada: a linha com o estado, o nome e "Ver a missão", sem o corpo', () => {
     const session = {
       ...missionSessionFixture(),
       collapsed: true,
       order: { index: 4, total: 9 },
     }
-    const markup = html(session)
-    const lido = texto(markup)
-    expect(markup).toContain('aria-expanded="false"')
-    // Recolhido, nenhuma referência ARIA para um corpo que não existe.
-    expect(markup).not.toContain('aria-controls')
-    expect(markup).toContain('is-collapsed')
-    expect(lido).toContain('Ver missão · Desenhar a nave')
-    expect(lido).toContain('Missão 4/9 · Desenhar a nave')
-    expect(lido).not.toContain('O que você vai criar')
-    expect(lido).not.toContain('Conferi e está pronto')
-    expect(markup).not.toContain('has-alert')
+    const lido = texto(html(session))
+    expect(lido).toBe('Fazendo Desenhar a nave Missão 4 de 9 Ver a missão')
   })
 
-  test('recolhido com recado, o recado fica e o trilho dá lugar à linha', () => {
+  test('fechada com recado, o recado fica', () => {
     const session = { ...missionSessionFixture(), collapsed: true }
-    const markup = html(session, 'Este desenho não está neste aparelho.')
-    expect(markup).toContain('has-alert')
-    expect(texto(markup)).toContain('Este desenho não está neste aparelho.')
+    expect(texto(html(session, 'Este desenho não está neste aparelho.'))).toContain(
+      'Este desenho não está neste aparelho.',
+    )
   })
 
   test('jogo em equipe: a linha lilás diz quem programa e recebe a arte', () => {
@@ -158,43 +156,8 @@ describe('PensaMissionPanel', () => {
       { kind: 'help', id: 'b', title: 'Sem link', href: null },
     ]
     const markup = html(session)
-    expect(texto(markup)).toContain('Ajuda para esta missão')
+    expect(texto(markup)).toContain('Aulas e ajudas para rever')
     expect(markup).toContain('href="/cursos/x/aulas/y"')
     expect(texto(markup)).not.toContain('Sem link')
-  })
-})
-
-describe('PensaMissionLayout', () => {
-  test('a oficina vem primeiro e o painel depois, irmãos e nunca por cima', () => {
-    const markup = renderToStaticMarkup(
-      <PensaMissionLayout panel={<aside>painel</aside>}>
-        <main>oficina</main>
-      </PensaMissionLayout>,
-    )
-    expect(markup.indexOf('oficina')).toBeLessThan(markup.indexOf('painel'))
-    expect(markup).toContain('sz-tool-mission-layout__work')
-    expect(markup).not.toMatch(/position:\s*(absolute|fixed)/)
-  })
-
-  test('sem missão a árvore é a mesma, e o editor não remonta quando ela chega', () => {
-    const sem = renderToStaticMarkup(
-      <PensaMissionLayout panel={null}>
-        <main>oficina</main>
-      </PensaMissionLayout>,
-    )
-    const com = renderToStaticMarkup(
-      <PensaMissionLayout panel={<aside>painel</aside>}>
-        <main>oficina</main>
-      </PensaMissionLayout>,
-    )
-    // Só o estilo muda de dono (inline sem missão, folha com missão): os elementos são os mesmos.
-    const esqueleto = (markup: string) =>
-      markup
-        .replace('<aside>painel</aside>', '')
-        .replace(/ style="[^"]*"/g, '')
-        .replace(/ has-panel/g, '')
-    expect(esqueleto(com)).toBe(esqueleto(sem))
-    expect(sem).toContain('style=')
-    expect(com).not.toContain('style=')
   })
 })

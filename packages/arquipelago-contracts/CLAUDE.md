@@ -5,6 +5,27 @@ Estado canônico em [docs/arquipelago-estado-atual.md](../../docs/arquipelago-es
 Schemas históricos continuam imutáveis. Menções a V11, V18 e outras versões nas seções datadas
 explicam sua introdução, não a versão atual da resposta.
 
+## Permissões por criança (16/12/2026, Mesa da família, lote 3)
+
+`familia.ts`: `PermissoesDaFamiliaSchema` NÃO mudou (estrito, três campos: as telas de antes leem
+e devolvem com ele, e `keyof PermissoesDaFamilia` são só os interruptores). Novos:
+`PermissoesDaCriancaSchema` (os três e `perfilId`), `PermissoesDaFamiliaPorCriancaSchema` (a
+resposta de `?porCrianca=1`: a família e `porCrianca` opcional, até 20, sem repetir),
+`PedidoDePermissoesSchema` (o PUT: `perfilId` opcional; `porCrianca` aceito e ignorado) e
+`permissoesDaCrianca` (a da criança, ou a da família sem uma). Testes em `tests/familia.test.ts`.
+
+## O degrau da família (29/11/2026, Famílias e Escolas, lote 12)
+
+`DegrauDosMembrosSchema` (`membros.ts`): `{degrau, planoCompleto}` de
+`GET /members/internal/arquipelago/degrau`, lido só pelo serviço do jogo. ⚠️ É `z.object`, NÃO
+estrito, de propósito (diferente dos outros formatos do Members): o serviço do jogo falha ABERTO
+quando a leitura não passa no formato, então um campo novo do Members reabriria o jogo para todos.
+Campo a mais é ignorado. `MotivoDeBloqueioSchema`
+NÃO mudou: o jogo compilado valida o `/acesso` com o enum estrito e tem uma frase por motivo, então
+um motivo novo derrubaria o jogo aberto num navegador antigo e pediria frase nova para a criança. O
+serviço reaproveita `publico-desligado` para quem não tem o degrau completo; um motivo próprio
+(por exemplo `plano`) exige frase aprovada nas duas vozes e publicar o bundle junto.
+
 ## Avatar do pack (13/11/2026)
 
 `AvatarDoJogo.slots` é encaixe → id da peça do pack (antes `{asset, color}`; `SlotDoAvatar` saiu).
@@ -219,9 +240,9 @@ plataforma ↔ jogo ↔ serviço do jogo. Sem React, sem three, sem I/O.
 - `ilhas.ts`: as 8 ilhas (sua ilha no centro, 6 no anel, o farol), o POSTO que abre cada uma
   (`POSTOS_DA_JORNADA`; o ÚNICO lugar do mapa ilha → posto, 27/10/2026), a posição derivada dele,
   `ilhaDoPosto` e a conversão do posto Kids em posição.
-- `membros.ts`: formatos da conversa serviço do jogo ↔ Members (rotas internas) e
-  `conferirMapaDasIlhas` (o mapa contra a jornada publicada: postos do Kids iguais e na ordem;
-  no adulto, uma etapa por ilha antes do Farol, porque a ilha abre pela posição da etapa).
+- `membros.ts`: formatos da conversa serviço do jogo ↔ Members (rotas internas). A
+  conferência do mapa das ilhas contra a jornada publicada (`conferirMapaDasIlhas`,
+  `JornadaDosMembrosSchema`, `ProblemaDoMapaSchema`) saiu em 07/12/2026 (trilhas por faixa, T9).
 - `limites.ts`: limite diário do tempo livre (padrão 30 min, de 10 a 240, passo 5) e o dia de
   São Paulo.
 - `salvamento.ts`: formato atual `SalvamentoV18Schema`, estrito. `SalvamentoSchema` aceita

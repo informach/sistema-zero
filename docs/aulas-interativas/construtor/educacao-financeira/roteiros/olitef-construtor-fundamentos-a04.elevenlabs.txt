@@ -1,0 +1,15 @@
+[upbeat, welcoming voice] Dedé tem uma faixa de papel que representa quarenta reais da caixa da turma. Ele dobra a faixa ao meio, e cada lado vale vinte. Depois dobra de novo e abre. Quantas partes iguais apareceram, e quanto vale cada uma?
+
+[engaging, energetic, conversational voice] Apareceram quatro partes, e cada uma vale dez reais, porque quarenta dividido por quatro dá dez. Uma dessas partes é um quarto da faixa, e na etiqueta de uma loja um quarto aparece como vinte e cinco por cento. Então um quarto vale vinte e cinco reais? Não, Zappy: nesta faixa, cada quarto vale dez reais, e o vinte e cinco é por cento, uma parte de cem. Duas partes são a metade, cinquenta por cento, ou vinte reais. E a faixa inteira, com as quatro partes, é cem por cento.
+
+[curious] Agora imagine outra faixa do mesmo tamanho, só que valendo oitenta reais, dividida do mesmo jeito em quatro partes iguais. Um quarto continua sendo um quarto. Mas quanto vale essa parte agora?
+
+[long pause]
+
+[curious] Sabe quando a loja anuncia dez por cento de desconto? Dez por cento é a décima parte do preço: é como dividir a etiqueta em dez partes iguais e tirar uma. Numa bicicleta de duzentos reais, a décima parte é vinte, então ela passa a custar cento e oitenta.
+
+[thoughtful] Uma semana depois, a loja dá mais dez por cento de desconto na mesma bicicleta. Sobre qual preço ela calcula agora: os duzentos do começo ou os cento e oitenta da etiqueta nova? É sobre a etiqueta nova, porque é ela que está na loja. A décima parte de cento e oitenta é dezoito, e a bicicleta vai para cento e sessenta e dois.
+
+[upbeat, encouraging voice] Repare que o segundo desconto foi menor que o primeiro, porque a base encolheu. Agora pense noutro caso: um jogo de cem reais ganhou dois descontos seguidos de dez por cento. Qual é o preço depois do segundo desconto?
+
+[upbeat, encouraging voice] Comece pela faixa de quarenta reais. Encontre os valores de cada parte. Depois, refaça o preço do jogo, um desconto de cada vez.

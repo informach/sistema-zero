@@ -1,5 +1,6 @@
 import 'server-only'
 import { computeGuarantee } from '@/lib/guarantee'
+import type { CourseCreditRefundAcknowledgmentInput } from '@/lib/refund-request'
 import { buildStats, clampWindow, DAY_MS } from '@/lib/sales-series'
 import type {
   DailyPaymentBucket,
@@ -18,6 +19,7 @@ import { type GatewayResponse, gatewayFetch } from './gateway'
 export interface ListPaymentsParams {
   audience?: string
   q?: string
+  customerEmail?: string
   status?: string
   method?: string
   consumerId?: string
@@ -40,6 +42,7 @@ function paymentsQuery(p: ListPaymentsParams): Record<string, string | number | 
   return {
     audience: p.audience,
     q: p.q,
+    customerEmail: p.customerEmail,
     status: p.status,
     method: p.method,
     consumerId: p.consumerId,
@@ -61,9 +64,13 @@ export function getPayment(id: string, audience?: string): Promise<GatewayRespon
   return gatewayFetch(`/payments/admin/payments/${encodeURIComponent(id)}`, { query: { audience } })
 }
 
-export function refundPayment(id: string): Promise<GatewayResponse<PaymentView>> {
+export function refundPayment(
+  id: string,
+  acknowledgment?: CourseCreditRefundAcknowledgmentInput,
+): Promise<GatewayResponse<PaymentView>> {
   return gatewayFetch(`/payments/admin/payments/${encodeURIComponent(id)}/refund`, {
     method: 'POST',
+    ...(acknowledgment ? { body: acknowledgment } : {}),
   })
 }
 

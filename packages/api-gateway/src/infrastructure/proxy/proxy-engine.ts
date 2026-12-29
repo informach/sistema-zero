@@ -1,4 +1,4 @@
-import { awaitWithSignal } from '@sistemazero/core/http'
+import { awaitWithSignal, isPlannedPauseResponse } from '@sistemazero/core/http'
 import type { Logger } from '@sistemazero/core/logging'
 import type { LoadBalancer, UpstreamTarget } from '../../domain/load-balancing/load-balancer.port'
 import type { Forwarder } from '../../domain/proxy/forwarder.port'
@@ -13,6 +13,8 @@ import { idleTimeoutStream } from './stream-guards'
 import { type UpstreamErrorKind, upstreamErrorResponse } from './upstream-error'
 
 export interface ProxyInput {
+  /** Logger já qualificado pela política da rota; nunca vem do HTTP. */
+  logger?: Logger
   signal?: AbortSignal
   serviceId: string
   targets: readonly UpstreamTarget[]
@@ -59,6 +61,7 @@ export class ProxyEngine {
   constructor(private readonly deps: ProxyEngineDeps) {}
 
   async proxy(input: ProxyInput): Promise<ProxyResult> {
+    const logger = input.logger ?? this.deps.logger
     const observed: { attempts: number; targetId?: string } = { attempts: 0 }
     if (!input.signal) return this.proxyOwned(input, observed)
     try {
@@ -71,7 +74,7 @@ export class ProxyEngine {
       )
     } catch (error) {
       if (!input.signal.aborted) throw error
-      this.deps.logger.info('proxy.cancelled', { requestId: input.requestId, ...observed })
+      logger.info('proxy.cancelled', { requestId: input.requestId, ...observed })
       return { response: upstreamErrorResponse('client_closed', input.requestId), ...observed }
     }
   }
@@ -80,6 +83,7 @@ export class ProxyEngine {
     input: ProxyInput,
     observed: { attempts: number; targetId?: string },
   ): Promise<ProxyResult> {
+    const logger = input.logger ?? this.deps.logger
     const {
       serviceId,
       targets,
@@ -129,7 +133,7 @@ export class ProxyEngine {
       }
       if (!decision.allow) {
         lastError = 'open_circuit'
-        this.deps.logger.warn('proxy.attempt_failed', {
+        logger.warn('proxy.attempt_failed', {
           serviceId,
           requestId,
           target: target.id,
@@ -184,16 +188,20 @@ export class ProxyEngine {
         // Efeito: least-connections subconta streams longos (aceitável; hoje cada
         // serviço tem 1 instância e o corpo já está fluindo fora do hot path).
         finishStats()
-        const ok = upstream.status < 500
+        // Pausa planejada (o 503 com `x-sz-planned-pause` de um valor conhecido, ver o core): o
+        // upstream respondeu de propósito, então não é falha para o disjuntor nem para a saúde, e
+        // não se tenta de novo na hora (o cliente espera o `retry-after`). Outro 503 segue falha.
+        const plannedPause = isPlannedPauseResponse(upstream)
+        const ok = upstream.status < 500 || plannedPause
         if (ok) this.deps.health.recordSuccess(target.id)
         else this.deps.health.recordFailure(target.id)
         await this.deps.breaker.onResult(serviceId, target.id, ok, decision.token)
         input.signal?.throwIfAborted()
 
-        if (RETRYABLE_STATUSES.has(upstream.status) && attempt < maxAttempts - 1) {
+        if (RETRYABLE_STATUSES.has(upstream.status) && !plannedPause && attempt < maxAttempts - 1) {
           lastError = upstream.status === 504 ? 'timeout' : 'bad_gateway'
           if (await this.maybeBackoff(attempt, retry, start)) {
-            this.deps.logger.warn('proxy.attempt_failed', {
+            logger.warn('proxy.attempt_failed', {
               serviceId,
               requestId,
               target: target.id,
@@ -233,7 +241,7 @@ export class ProxyEngine {
         await this.deps.breaker.onResult(serviceId, target.id, false, decision.token)
         lastError = ctrl.signal.aborted ? 'timeout' : 'connect'
         if (attempt < maxAttempts - 1 && (await this.maybeBackoff(attempt, retry, start))) {
-          this.deps.logger.warn('proxy.attempt_failed', {
+          logger.warn('proxy.attempt_failed', {
             serviceId,
             requestId,
             target: target.id,
@@ -249,7 +257,7 @@ export class ProxyEngine {
       }
     }
 
-    this.deps.logger.warn('proxy.exhausted', {
+    logger.warn('proxy.exhausted', {
       serviceId,
       requestId,
       reason: lastError,

@@ -1,0 +1,1384 @@
+[
+  {
+    "id": "equacoes-em-1",
+    "version": 1,
+    "title": "Segundo grau e além",
+    "skillId": "equacoes-em",
+    "objective": "Resolver equações de 2º grau e equações redutíveis a elas por substituição.",
+    "introduction": "Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac. Equações como x⁴ − 5x² + 4 = 0 viram de 2º grau com a troca y = x².",
+    "lab": null,
+    "free": true,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "equacoes-em-1-1",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "Qual é a maior raiz de x² − 2x − 15 = 0?",
+        "explanation": "(x − 5)(x + 3) = 0: raízes 5 e −3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac.",
+          "Confira cada etapa. (x − 5)(x + 3) = 0: raízes 5 e −3."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Fatorou com os sinais trocados, (x + 5)(x − 3); o certo é (x − 5)(x + 3)."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-1-2",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "Quantas raízes reais tem x⁴ − 5x² + 4 = 0?",
+        "explanation": "y = x²: y² − 5y + 4 = 0 dá y = 1 ou 4; x = ±1 ou ±2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac.",
+          "Confira cada etapa. y = x²: y² − 5y + 4 = 0 dá y = 1 ou 4; x = ±1 ou ±2."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["4", "1", "2"],
+        "answer": "4",
+        "misconceptions": {
+          "1": "Há quatro raízes: ±1 e ±2. y = x²: y² − 5y + 4 = 0 dá y = 1 ou 4; x = ±1 ou ±2.",
+          "2": "2 conta só os valores de y; cada y positivo dá dois x. y = x²: y² − 5y + 4 = 0 dá y = 1 ou 4; x = ±1 ou ±2."
+        }
+      },
+      {
+        "id": "equacoes-em-1-3",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "Para que valor de k a equação x² − 6x + k = 0 tem uma única raiz real (dupla)?",
+        "explanation": "Δ = 36 − 4k = 0 dá k = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac.",
+          "Confira cada etapa. Δ = 36 − 4k = 0 dá k = 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 36,
+            "feedback": "36 é b²; o discriminante é 36 − 4k."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-1-4",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "A equação 2x² + 3x + 5 = 0 tem:",
+        "explanation": "Δ = 9 − 40 = −31 < 0: não há raiz real.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac.",
+          "Confira cada etapa. Δ = 9 − 40 = −31 < 0: não há raiz real."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Uma raiz real dupla", "Duas raízes reais distintas", "Nenhuma raiz real"],
+        "answer": "Nenhuma raiz real",
+        "misconceptions": {
+          "Duas raízes reais distintas": "Para duas raízes Δ deveria ser positivo. Δ = 9 − 40 = −31 < 0: não há raiz real.",
+          "Uma raiz real dupla": "Raiz dupla exige Δ = 0. Δ = 9 − 40 = −31 < 0: não há raiz real."
+        }
+      },
+      {
+        "id": "equacoes-em-1-5",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "Se x + 1/x = 3, qual é o valor de x² + 1/x²?",
+        "explanation": "(x + 1/x)² − 2 = 9 − 2 = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac.",
+          "Confira cada etapa. (x + 1/x)² − 2 = 9 − 2 = 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 é o quadrado de 3; falta subtrair o termo cruzado 2."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-1-6",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "A soma das raízes reais de (x² − 3x)² − 2(x² − 3x) − 8 = 0 é:",
+        "explanation": "y = x² − 3x: y = 4 ou y = −2. Cada equação x² − 3x − y = 0 tem soma 3 e ambas têm raízes reais: 3 + 3 = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac.",
+          "Confira cada etapa. y = x² − 3x: y = 4 ou y = −2. Cada equação x² − 3x − y = 0 tem soma 3 e ambas têm raízes reais: 3 + 3 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["−2", "3", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 é a soma para um só valor de y. y = x² − 3x: y = 4 ou y = −2. Cada equação x² − 3x − y = 0 tem soma 3 e ambas têm raízes reais: 3 + 3 = 6.",
+          "−2": "−2 é um valor de y, não uma soma de raízes. y = x² − 3x: y = 4 ou y = −2. Cada equação x² − 3x − y = 0 tem soma 3 e ambas têm raízes reais: 3 + 3 = 6."
+        }
+      },
+      {
+        "id": "equacoes-em-1-7",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "Um retângulo tem perímetro 26 e área 40. Qual é o seu lado maior?",
+        "explanation": "x + y = 13 e xy = 40: raízes de t² − 13t + 40 = 0, que são 5 e 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac.",
+          "Confira cada etapa. x + y = 13 e xy = 40: raízes de t² − 13t + 40 = 0, que são 5 e 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é o lado menor."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-1-8",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "Se r e s são raízes de x² − 4x + 1 = 0, então r/s + s/r vale:",
+        "explanation": "(r² + s²)/(rs) = ((r + s)² − 2rs)/rs = (16 − 2)/1 = 14.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação de 2º grau se resolve por fatoração, soma e produto ou pela fórmula com o discriminante Δ = b² − 4ac.",
+          "Confira cada etapa. (r² + s²)/(rs) = ((r + s)² − 2rs)/rs = (16 − 2)/1 = 14."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["16", "14", "4"],
+        "answer": "14",
+        "misconceptions": {
+          "4": "4 é a soma das raízes. (r² + s²)/(rs) = ((r + s)² − 2rs)/rs = (16 − 2)/1 = 14.",
+          "16": "16 esquece de subtrair 2rs. (r² + s²)/(rs) = ((r + s)² − 2rs)/rs = (16 − 2)/1 = 14."
+        }
+      }
+    ]
+  },
+  {
+    "id": "equacoes-em-2",
+    "version": 1,
+    "title": "Sistemas",
+    "skillId": "equacoes-em",
+    "objective": "Resolver sistemas lineares e não lineares e interpretar o número de soluções.",
+    "introduction": "Sistemas se resolvem por substituição ou eliminação. Sistemas não lineares costumam virar uma equação de 2º grau depois da substituição. O número de soluções tem leitura geométrica: interseções de retas, parábolas e circunferências.",
+    "lab": null,
+    "free": true,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equacoes-em-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "equacoes-em-2-1",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:sistemas",
+        "prompt": "No sistema 2x + 3y = 13 e x − y = −1, quanto vale x?",
+        "explanation": "x = y − 1; 2(y − 1) + 3y = 13 dá y = 3, x = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Sistemas se resolvem por substituição ou eliminação.",
+          "Confira cada etapa. x = y − 1; 2(y − 1) + 3y = 13 dá y = 3, x = 2."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o valor de y."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-2-2",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:sistemas",
+        "prompt": "O sistema x + y = 5 e xy = 6 tem como soluções:",
+        "explanation": "x e y são raízes de t² − 5t + 6 = 0; a ordem gera dois pares.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Sistemas se resolvem por substituição ou eliminação.",
+          "Confira cada etapa. x e y são raízes de t² − 5t + 6 = 0; a ordem gera dois pares."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(1, 6) e (6, 1)", "(2, 3) e (3, 2)", "Apenas (2, 3)"],
+        "answer": "(2, 3) e (3, 2)",
+        "misconceptions": {
+          "Apenas (2, 3)": "(3, 2) também satisfaz as duas equações. x e y são raízes de t² − 5t + 6 = 0; a ordem gera dois pares.",
+          "(1, 6) e (6, 1)": "1 + 6 = 7, não 5. x e y são raízes de t² − 5t + 6 = 0; a ordem gera dois pares."
+        }
+      },
+      {
+        "id": "equacoes-em-2-3",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:sistemas",
+        "prompt": "Quantos pontos têm em comum a reta y = x + 1 e a circunferência x² + y² = 25?",
+        "explanation": "x² + (x + 1)² = 25 dá x² + x − 12 = 0, com Δ > 0: dois pontos, (3, 4) e (−4, −3).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Sistemas se resolvem por substituição ou eliminação.",
+          "Confira cada etapa. x² + (x + 1)² = 25 dá x² + x − 12 = 0, com Δ > 0: dois pontos, (3, 4) e (−4, −3)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "A reta cruza a circunferência em dois pontos, não tangencia."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-2-4",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:sistemas",
+        "prompt": "O sistema x + 2y = 3 e 2x + 4y = 7 tem:",
+        "explanation": "Dobrando a primeira sai 2x + 4y = 6, não 7: as retas são paralelas e não se cruzam.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Sistemas se resolvem por substituição ou eliminação.",
+          "Confira cada etapa. Dobrando a primeira sai 2x + 4y = 6, não 7: as retas são paralelas e não se cruzam."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Uma solução", "Infinitas soluções", "Nenhuma solução"],
+        "answer": "Nenhuma solução",
+        "misconceptions": {
+          "Infinitas soluções": "Infinitas exigiria 2x + 4y = 6. Dobrando a primeira sai 2x + 4y = 6, não 7: as retas são paralelas e não se cruzam.",
+          "Uma solução": "Retas paralelas não se cruzam. Dobrando a primeira sai 2x + 4y = 6, não 7: as retas são paralelas e não se cruzam."
+        }
+      },
+      {
+        "id": "equacoes-em-2-5",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:sistemas",
+        "prompt": "Três números somam 12; o segundo é o dobro do primeiro e o terceiro é o triplo do primeiro. Qual é o maior?",
+        "explanation": "a + 2a + 3a = 12 dá a = 2; o maior é 3a = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Sistemas se resolvem por substituição ou eliminação.",
+          "Confira cada etapa. a + 2a + 3a = 12 dá a = 2; o maior é 3a = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é o primeiro número."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-2-6",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:sistemas",
+        "prompt": "Para que valor de k o sistema x + y = 2 e kx + 2y = 4 tem infinitas soluções?",
+        "explanation": "Com k = 2 a segunda é o dobro da primeira.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Sistemas se resolvem por substituição ou eliminação.",
+          "Confira cada etapa. Com k = 2 a segunda é o dobro da primeira."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["k = 4", "k = 2", "k = 0"],
+        "answer": "k = 2",
+        "misconceptions": {
+          "k = 4": "Com k = 4 as retas se cruzam num ponto. Com k = 2 a segunda é o dobro da primeira.",
+          "k = 0": "Com k = 0 a segunda dá y = 2 e há uma solução. Com k = 2 a segunda é o dobro da primeira."
+        }
+      },
+      {
+        "id": "equacoes-em-2-7",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:sistemas",
+        "prompt": "Se x² − y² = 21 e x − y = 3, quanto vale x?",
+        "explanation": "x + y = 7 e x − y = 3: x = 5, y = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Sistemas se resolvem por substituição ou eliminação.",
+          "Confira cada etapa. x + y = 7 e x − y = 3: x = 5, y = 2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "7 é x + y."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-2-8",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:sistemas",
+        "prompt": "A parábola y = x² e a reta y = 2x − 1:",
+        "explanation": "x² − 2x + 1 = 0 tem raiz dupla x = 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Sistemas se resolvem por substituição ou eliminação.",
+          "Confira cada etapa. x² − 2x + 1 = 0 tem raiz dupla x = 1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Não se encontram",
+          "Se cruzam em dois pontos",
+          "São tangentes no ponto (1, 1)"
+        ],
+        "answer": "São tangentes no ponto (1, 1)",
+        "misconceptions": {
+          "Se cruzam em dois pontos": "Δ = 0 indica um único ponto de contato. x² − 2x + 1 = 0 tem raiz dupla x = 1.",
+          "Não se encontram": "Há o ponto (1, 1). x² − 2x + 1 = 0 tem raiz dupla x = 1."
+        }
+      }
+    ]
+  },
+  {
+    "id": "equacoes-em-3",
+    "version": 1,
+    "title": "Módulos e raízes",
+    "skillId": "equacoes-em",
+    "objective": "Resolver equações com módulo e com radicais, conferindo soluções estranhas.",
+    "introduction": "Para b ≥ 0, |x − a| = b significa que x está a distância b de a. Em equações com raiz quadrada, elevar ao quadrado pode criar soluções falsas: toda resposta precisa ser conferida na equação original.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equacoes-em-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "equacoes-em-3-1",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "Qual é a soma das soluções de |x − 3| = 5?",
+        "explanation": "x = 8 ou x = −2; soma 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para b ≥ 0, |x − a| = b significa que x está a distância b de a.",
+          "Confira cada etapa. x = 8 ou x = −2; soma 6."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "8 é uma das soluções; a outra é −2."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-3-2",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "A equação √(x + 6) = x tem como solução:",
+        "explanation": "Elevando: x + 6 = x², x = 3 ou −2; mas √4 = 2 ≠ −2, então −2 é falsa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para b ≥ 0, |x − a| = b significa que x está a distância b de a.",
+          "Confira cada etapa. Elevando: x + 6 = x², x = 3 ou −2; mas √4 = 2 ≠ −2, então −2 é falsa."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Apenas x = 3", "x = 3 e x = −2", "Apenas x = −2"],
+        "answer": "Apenas x = 3",
+        "misconceptions": {
+          "x = 3 e x = −2": "−2 não satisfaz a original: a raiz não pode ser negativa. Elevando: x + 6 = x², x = 3 ou −2; mas √4 = 2 ≠ −2, então −2 é falsa.",
+          "Apenas x = −2": "−2 é a solução falsa. Elevando: x + 6 = x², x = 3 ou −2; mas √4 = 2 ≠ −2, então −2 é falsa."
+        }
+      },
+      {
+        "id": "equacoes-em-3-3",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "Quantas soluções reais tem |x| = −4?",
+        "explanation": "Módulo nunca é negativo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para b ≥ 0, |x − a| = b significa que x está a distância b de a.",
+          "Confira cada etapa. Módulo nunca é negativo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 0,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "|x| = 4 teria duas; com −4 não há nenhuma."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-3-4",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "O conjunto das soluções de |2x − 1| < 5 é:",
+        "explanation": "−5 < 2x − 1 < 5 dá −4 < 2x < 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para b ≥ 0, |x − a| = b significa que x está a distância b de a.",
+          "Confira cada etapa. −5 < 2x − 1 < 5 dá −4 < 2x < 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["x > −2", "x < 3", "−2 < x < 3"],
+        "answer": "−2 < x < 3",
+        "misconceptions": {
+          "x < 3": "Falta a restrição inferior. −5 < 2x − 1 < 5 dá −4 < 2x < 6.",
+          "x > −2": "Falta a restrição superior. −5 < 2x − 1 < 5 dá −4 < 2x < 6."
+        }
+      },
+      {
+        "id": "equacoes-em-3-5",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "Resolva √(2x + 1) = 5.",
+        "explanation": "2x + 1 = 25 dá x = 12; conferindo, √25 = 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para b ≥ 0, |x − a| = b significa que x está a distância b de a.",
+          "Confira cada etapa. 2x + 1 = 25 dá x = 12; conferindo, √25 = 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "Elevou só o lado esquerdo; 2x + 1 = 25."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-3-6",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "|x − 1| + |x − 5| tem valor mínimo:",
+        "explanation": "É a soma das distâncias de x a 1 e a 5; entre eles vale sempre 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para b ≥ 0, |x − a| = b significa que x está a distância b de a.",
+          "Confira cada etapa. É a soma das distâncias de x a 1 e a 5; entre eles vale sempre 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "4, para qualquer x entre 1 e 5",
+          "0, em x = 3, o ponto médio",
+          "6, o valor em x = 0"
+        ],
+        "answer": "4, para qualquer x entre 1 e 5",
+        "misconceptions": {
+          "0, em x = 3, o ponto médio": "Em x = 3 as distâncias valem 2 e 2, somando 4; as duas não se anulam ao mesmo tempo, porque x não pode estar em 1 e em 5. É a soma das distâncias de x a 1 e a 5; entre eles vale sempre 4.",
+          "6, o valor em x = 0": "6 é o valor em x = 0, mas não é o menor: em x = 3, por exemplo, a soma vale 2 + 2 = 4. É a soma das distâncias de x a 1 e a 5; entre eles vale sempre 4."
+        }
+      },
+      {
+        "id": "equacoes-em-3-7",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "Resolva x − √x − 6 = 0.",
+        "explanation": "t = √x: t² − t − 6 = 0, t = 3 (t = −2 é descartado); x = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para b ≥ 0, |x − a| = b significa que x está a distância b de a.",
+          "Confira cada etapa. t = √x: t² − t − 6 = 0, t = 3 (t = −2 é descartado); x = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é √x; x = 9."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-3-8",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "Por que é obrigatório conferir as soluções depois de elevar uma equação ao quadrado?",
+        "explanation": "a² = b² vale também quando a = −b, então elevar ao quadrado pode introduzir soluções que não satisfazem a original. A operação não é reversível.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para b ≥ 0, |x − a| = b significa que x está a distância b de a.",
+          "Confira cada etapa. a² = b² vale também quando a = −b, então elevar ao quadrado pode introduzir soluções que não satisfazem a original. A operação não é reversível."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Porque isso pode criar soluções que a original não tem",
+          "Porque elevar ao quadrado muda as raízes verdadeiras",
+          "Não é obrigatório, se as contas estiverem certas"
+        ],
+        "answer": "Porque isso pode criar soluções que a original não tem",
+        "misconceptions": {
+          "Porque elevar ao quadrado muda as raízes verdadeiras": "As raízes verdadeiras continuam valendo depois de elevar; o problema são as novas, que surgem de a = −b. a² = b² vale também quando a = −b, então elevar ao quadrado pode introduzir soluções que não satisfazem a original. A operação não é reversível.",
+          "Não é obrigatório, se as contas estiverem certas": "Mesmo com contas perfeitas, elevar ao quadrado pode criar soluções estranhas, como em √(x + 6) = x, que ganha x = −2. a² = b² vale também quando a = −b, então elevar ao quadrado pode introduzir soluções que não satisfazem a original. A operação não é reversível."
+        }
+      },
+      {
+        "id": "equacoes-em-3-9",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:metodo-organizado",
+        "prompt": "Organize os passos para resolver uma equação com raiz quadrada, como √(x + 6) = x.",
+        "explanation": "Elevar ao quadrado pode criar soluções falsas; só a conferência na original decide.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Isolar a raiz de um lado da equação → Elevar os dois lados ao quadrado → Resolver a equação obtida → Conferir cada solução na equação original e descartar as falsas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Elevar os dois lados ao quadrado"
+          },
+          {
+            "id": "solve",
+            "label": "Resolver a equação obtida"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir cada solução na equação original e descartar as falsas"
+          },
+          {
+            "id": "understand",
+            "label": "Isolar a raiz de um lado da equação"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equacoes-em-3-10",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:argumentacao-1",
+        "prompt": "Explique por que √(x + 6) = x tem só a solução 3, embora a equação elevada ao quadrado tenha duas.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: conferir as soluções.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Elevando ao quadrado, x + 6 = x², que dá x = 3 ou x = −2. Mas a raiz quadrada nunca é negativa, então o lado direito, x, precisa ser maior ou igual a zero. Conferindo: √9 = 3, certo; √4 = 2, que não é −2. A solução −2 apareceu porque (−2)² = 2², e a elevação não distingue os sinais."
+      }
+    ]
+  },
+  {
+    "id": "equacoes-em-4",
+    "version": 1,
+    "title": "Exponenciais e logaritmos",
+    "skillId": "equacoes-em",
+    "objective": "Resolver equações exponenciais e logarítmicas simples e usar propriedades dos logaritmos.",
+    "introduction": "Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5. O logaritmo é o expoente: log₂ 32 = 5. Propriedades, para a e b positivos: log(ab) = log a + log b, log(aⁿ) = n log a.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equacoes-em-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "equacoes-em-4-1",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "Resolva 3ˣ⁺¹ = 81.",
+        "explanation": "81 = 3⁴, então x + 1 = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5.",
+          "Confira cada etapa. 81 = 3⁴, então x + 1 = 4."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é x + 1; x = 3."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-4-2",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "log₂ 64 vale:",
+        "explanation": "2⁶ = 64.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5.",
+          "Confira cada etapa. 2⁶ = 64."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["6", "8", "32"],
+        "answer": "6",
+        "misconceptions": {
+          "8": "8 é √64. 2⁶ = 64.",
+          "32": "32 é 64 ÷ 2. 2⁶ = 64."
+        }
+      },
+      {
+        "id": "equacoes-em-4-3",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "Resolva 4ˣ = 8. Responda com uma casa decimal.",
+        "explanation": "2²ˣ = 2³ dá x = 3/2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5.",
+          "Confira cada etapa. 2²ˣ = 2³ dá x = 3/2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 1.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "4² = 16, não 8; escreva as duas bases como potências de 2."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-4-4",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "log 2 ≈ 0,301. Então log 8 vale aproximadamente:",
+        "explanation": "log 8 = 3 log 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5.",
+          "Confira cada etapa. log 8 = 3 log 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["0,903", "0,602", "2,408"],
+        "answer": "0,903",
+        "misconceptions": {
+          "2,408": "2,408 multiplica por 8 em vez de 3. log 8 = 3 log 2.",
+          "0,602": "0,602 é log 4. log 8 = 3 log 2."
+        }
+      },
+      {
+        "id": "equacoes-em-4-5",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "Uma cultura dobra a cada 3 horas. Quantas horas leva para ficar 32 vezes maior?",
+        "explanation": "32 = 2⁵: 5 dobras × 3 horas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5.",
+          "Confira cada etapa. 32 = 2⁵: 5 dobras × 3 horas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 96,
+            "feedback": "96 = 32 × 3; o fator 32 são 5 dobras."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-4-6",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "A equação log₃(x − 1) = 2 tem solução:",
+        "explanation": "x − 1 = 3² = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5.",
+          "Confira cada etapa. x − 1 = 3² = 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["x = 9", "x = 10", "x = 7"],
+        "answer": "x = 10",
+        "misconceptions": {
+          "x = 7": "7 usaria x − 1 = 6. x − 1 = 3² = 9.",
+          "x = 9": "9 é x − 1. x − 1 = 3² = 9."
+        }
+      },
+      {
+        "id": "equacoes-em-4-7",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "Se 2ᵃ = 5, quanto vale 2^(2a)?",
+        "explanation": "(2ᵃ)² = 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5.",
+          "Confira cada etapa. (2ᵃ)² = 25."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 dobraria o resultado; o expoente dobrado eleva ao quadrado."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-4-8",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "Qual igualdade não vale para todos a e b positivos?",
+        "explanation": "O logaritmo transforma produto em soma, não soma em soma.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5.",
+          "Confira cada etapa. O logaritmo transforma produto em soma, não soma em soma."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "log(a²) = 2 log a, para a > 0",
+          "log(ab) = log a + log b, para a, b > 0",
+          "log(a + b) = log a + log b"
+        ],
+        "answer": "log(a + b) = log a + log b",
+        "misconceptions": {
+          "log(ab) = log a + log b, para a, b > 0": "Essa é uma propriedade verdadeira. O logaritmo transforma produto em soma, não soma em soma.",
+          "log(a²) = 2 log a, para a > 0": "Essa é verdadeira para a positivo. O logaritmo transforma produto em soma, não soma em soma."
+        }
+      },
+      {
+        "id": "equacoes-em-4-9",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Exponenciais e logaritmos”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equacoes-em-4-10",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:argumentacao-2",
+        "prompt": "Explique por que x⁴ − 5x² + 4 = 0 tem quatro raízes reais.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: conferir as soluções.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Trocando y = x², a equação vira y² − 5y + 4 = 0, com raízes y = 1 e y = 4. Como os dois valores são positivos, cada um dá dois valores de x: x² = 1 dá ±1 e x² = 4 dá ±2. São quatro raízes reais."
+      }
+    ]
+  },
+  {
+    "id": "equacoes-em-5",
+    "version": 2,
+    "title": "Inequações e decisões",
+    "skillId": "equacoes-em",
+    "objective": "Resolver inequações de 1º e 2º grau, produto e quociente, e usá-las em problemas.",
+    "introduction": "Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula. Para 2º grau e produtos, estuda-se o sinal em cada intervalo entre as raízes. Multiplicar por negativo inverte o sentido.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["equacoes-em-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "equacoes-em-5-1",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:inequacoes",
+        "prompt": "O conjunto das soluções de x² − 5x + 6 < 0 é:",
+        "explanation": "Parábola para cima, negativa entre as raízes 2 e 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula.",
+          "Confira cada etapa. Parábola para cima, negativa entre as raízes 2 e 3."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2 < x < 3", "x < 6", "x < 2 ou x > 3"],
+        "answer": "2 < x < 3",
+        "misconceptions": {
+          "x < 2 ou x > 3": "Fora das raízes a expressão é positiva. Parábola para cima, negativa entre as raízes 2 e 3.",
+          "x < 6": "6 não é raiz. Parábola para cima, negativa entre as raízes 2 e 3."
+        }
+      },
+      {
+        "id": "equacoes-em-5-2",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:inequacoes",
+        "prompt": "Quantos inteiros satisfazem x² < 20?",
+        "explanation": "|x| ≤ 4: de −4 a 4, 9 inteiros.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula.",
+          "Confira cada etapa. |x| ≤ 4: de −4 a 4, 9 inteiros."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 conta só os positivos; há também os negativos e o zero."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-5-3",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:inequacoes",
+        "prompt": "A solução de −2x + 6 > 0 é:",
+        "explanation": "−2x > −6; dividindo por −2 o sentido inverte.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula.",
+          "Confira cada etapa. −2x > −6; dividindo por −2 o sentido inverte."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["x > 3", "x > −3", "x < 3"],
+        "answer": "x < 3",
+        "misconceptions": {
+          "x > 3": "Dividir por negativo inverte o sentido. −2x > −6; dividindo por −2 o sentido inverte.",
+          "x > −3": "Trocou o sinal do 3 e manteve o sentido; dividindo −2x > −6 por −2, o 3 fica positivo e o sentido inverte: x < 3. −2x > −6; dividindo por −2 o sentido inverte."
+        }
+      },
+      {
+        "id": "equacoes-em-5-4",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:inequacoes",
+        "prompt": "Um plano de celular custa R$ 40 por mês mais R$ 0,20 por minuto. Com orçamento de R$ 70, qual é o máximo de minutos por mês?",
+        "explanation": "40 + 0,2m ≤ 70 dá m ≤ 150.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula.",
+          "Confira cada etapa. 40 + 0,2m ≤ 70 dá m ≤ 150."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 150,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 350,
+            "feedback": "350 divide 70 por 0,2 sem tirar a mensalidade."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-5-5",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:inequacoes",
+        "prompt": "O conjunto das soluções de (x − 1)/(x + 2) ≥ 0 é:",
+        "explanation": "O quociente é positivo com sinais iguais ou zero com numerador nulo (x = 1); x = −2 anula o denominador e é excluído.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula.",
+          "Confira cada etapa. O quociente é positivo com sinais iguais ou zero com numerador nulo (x = 1); x = −2 anula o denominador e é excluído."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["x ≤ −2 ou x ≥ 1", "−2 < x ≤ 1", "x < −2 ou x ≥ 1"],
+        "answer": "x < −2 ou x ≥ 1",
+        "misconceptions": {
+          "x ≤ −2 ou x ≥ 1": "x = −2 zera o denominador e não pode entrar. O quociente é positivo com sinais iguais ou zero com numerador nulo (x = 1); x = −2 anula o denominador e é excluído.",
+          "−2 < x ≤ 1": "O quociente é negativo em −2 < x < 1; só x = 1, onde ele vale 0, entra. O quociente é positivo com sinais iguais ou zero com numerador nulo (x = 1); x = −2 anula o denominador e é excluído."
+        }
+      },
+      {
+        "id": "equacoes-em-5-6",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:inequacoes",
+        "prompt": "Qual é o maior inteiro que satisfaz 3x − 7 < 2x + 5?",
+        "explanation": "x < 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula.",
+          "Confira cada etapa. x < 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "A desigualdade é estrita: x < 12."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-em-5-7",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:inequacoes",
+        "prompt": "Para que valores de m a parábola y = x² + 2x + m fica sempre acima do eixo x?",
+        "explanation": "Δ = 4 − 4m < 0 dá m > 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula.",
+          "Confira cada etapa. Δ = 4 − 4m < 0 dá m > 1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["m > 0", "m > 1", "m < 1"],
+        "answer": "m > 1",
+        "misconceptions": {
+          "m < 1": "m < 1 dá raízes reais. Δ = 4 − 4m < 0 dá m > 1.",
+          "m > 0": "Com m entre 0 e 1 ainda há raízes. Δ = 4 − 4m < 0 dá m > 1."
+        }
+      },
+      {
+        "id": "equacoes-em-5-8",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:inequacoes",
+        "prompt": "Ao multiplicar os dois lados de uma inequação por uma expressão cujo sinal não se conhece, o que deve ser feito?",
+        "explanation": "Se o fator for positivo, o sentido se mantém; se for negativo, inverte. Se for zero, multiplicar apaga a informação dos dois lados, então esse caso precisa ser verificado na inequação original. Os três casos devem ser considerados.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inequações pedem o conjunto onde a expressão é positiva, negativa ou nula.",
+          "Confira cada etapa. Se o fator for positivo, o sentido se mantém; se for negativo, inverte. Se for zero, multiplicar apaga a informação dos dois lados, então esse caso precisa ser verificado na inequação original. Os três casos devem ser considerados."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Manter o sentido para fator positivo, negativo ou zero; a multiplicação preserva a inequação",
+          "Inverter o sentido para fator positivo, negativo ou zero; a multiplicação exige essa troca",
+          "Separar fator positivo, negativo e zero; no caso zero, conferir a inequação original"
+        ],
+        "answer": "Separar fator positivo, negativo e zero; no caso zero, conferir a inequação original",
+        "misconceptions": {
+          "Manter o sentido para fator positivo, negativo ou zero; a multiplicação preserva a inequação": "Se o fator for negativo, o sentido inverte. Se o fator for positivo, o sentido se mantém; se for negativo, inverte. Se for zero, multiplicar apaga a informação dos dois lados, então esse caso precisa ser verificado na inequação original. Os três casos devem ser considerados.",
+          "Inverter o sentido para fator positivo, negativo ou zero; a multiplicação exige essa troca": "Se o fator for positivo, o sentido se mantém. Se o fator for positivo, o sentido se mantém; se for negativo, inverte. Se for zero, multiplicar apaga a informação dos dois lados, então esse caso precisa ser verificado na inequação original. Os três casos devem ser considerados."
+        }
+      },
+      {
+        "id": "equacoes-em-5-9",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Inequações e decisões”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equacoes-em-5-10",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:argumentacao-3",
+        "prompt": "Explique por que ao dividir −2x > −6 por −2 o sentido da desigualdade inverte.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: conferir as soluções.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Multiplicar por um número negativo inverte a ordem da reta: 2 < 3, mas −2 > −3. Dividir por −2 é multiplicar por −1/2, então −2x > −6 vira x < 3. Um teste confirma: x = 0 satisfaz −2x > −6 (0 > −6) e também x < 3."
+      }
+    ]
+  },
+  {
+    "id": "equacoes-em-recuperacao-1",
+    "version": 1,
+    "title": "Equações e inequações: novo encontro 1",
+    "skillId": "equacoes-em",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": true,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "equacoes-em-recuperacao-1-1",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "Qual é a maior raiz de x² − 13x + 36 = 0?",
+        "explanation": "(x − 4)(x − 9) = 0; a maior raiz é 9.",
+        "hints": [
+          "Use fatoração, completar quadrados ou discriminante.",
+          "Depois de achar as raízes, confira a restrição do enunciado.",
+          "(x − 4)(x − 9) = 0; a maior raiz é 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equacoes-em-recuperacao-1-2",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "Resolva √(3x + 4) = 5. Qual é x?",
+        "explanation": "3x + 4 = 25 dá x = 7, que confere na raiz.",
+        "hints": [
+          "Raízes quadradas reais exigem radicando não negativo.",
+          "Ao elevar ao quadrado, verifique a solução na expressão original.",
+          "3x + 4 = 25 dá x = 7, que confere na raiz."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equacoes-em-recuperacao-1-3",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "Se 3^(x + 1) = 81, qual é x?",
+        "explanation": "81 = 3⁴; x + 1 = 4.",
+        "hints": [
+          "Reescreva os dois lados usando a mesma base.",
+          "Bases positivas diferentes de 1 permitem igualar os expoentes.",
+          "81 = 3⁴; x + 1 = 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "equacoes-em-recuperacao-2",
+    "version": 1,
+    "title": "Equações e inequações: novo encontro 2",
+    "skillId": "equacoes-em",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": true,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "equacoes-em-recuperacao-2-1",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:segundo-grau",
+        "prompt": "Para qual valor de k a equação x² − 10x + k = 0 tem uma raiz real dupla?",
+        "explanation": "O discriminante deve ser zero: 100 − 4k = 0.",
+        "hints": [
+          "Use fatoração, completar quadrados ou discriminante.",
+          "Depois de achar as raízes, confira a restrição do enunciado.",
+          "O discriminante deve ser zero: 100 − 4k = 0."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equacoes-em-recuperacao-2-2",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:modulo-raiz",
+        "prompt": "Qual é a soma das soluções reais de |2x − 3| = 7?",
+        "explanation": "2x − 3 = 7 ou −7; x = 5 ou −2, soma 3.",
+        "hints": [
+          "O módulo pode corresponder a uma expressão positiva ou negativa.",
+          "Resolva 2x − 3 = 7 e 2x − 3 = −7; some as duas soluções.",
+          "2x − 3 = 7 ou −7; x = 5 ou −2, soma 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equacoes-em-recuperacao-2-3",
+        "skillId": "equacoes-em",
+        "familyId": "equacoes-em:learn:exp-log",
+        "prompt": "Se log₂(x − 1) = 5, qual é x?",
+        "explanation": "x − 1 = 2⁵ = 32, logo x = 33.",
+        "hints": [
+          "Um logaritmo informa o expoente de uma potência.",
+          "Reescreva o logaritmo como x − 1 = 2⁵ e isole x.",
+          "x − 1 = 2⁵ = 32, logo x = 33."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 33,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

@@ -1,5 +1,0 @@
-[curious] E se o número não estiver na tela, ele continua mudando?
-
-[long pause]
-
-[curious] Onde eu coloco o bloco que soma?

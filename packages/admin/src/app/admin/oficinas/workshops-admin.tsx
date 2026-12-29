@@ -1,11 +1,23 @@
 'use client'
 
-import type {
-  LiveCatalogView,
-  LiveCohort,
-  LiveCourseSummary,
-  LiveCreateCohort,
-  LiveEnrollment,
+import {
+  LIVE_CAPACITY_LIMITS,
+  LIVE_DELIVERY_MODE_LABELS,
+  LIVE_DELIVERY_MODES,
+  LIVE_RECORDING_PURPOSE_LABELS,
+  LIVE_RECORDING_RETENTION_DAYS_MAX,
+  LIVE_RECORDING_RETENTION_DAYS_MIN,
+  type LiveCatalogView,
+  type LiveCohort,
+  type LiveCourseSummary,
+  type LiveCreateCohort,
+  type LiveDeliveryMode,
+  type LiveEducatorScope,
+  type LiveEnrollment,
+  type LiveRecordingPolicy,
+  liveDeliveryModeOf,
+  liveRecordingPolicyIssue,
+  liveRecordingPolicyOf,
 } from '@sistemazero/core/live'
 import { liveDate, liveRequest } from '@sistemazero/member-shell/lib/live/client'
 import { Badge, Button, Dialog, Input } from '@sistemazero/ui'
@@ -36,7 +48,17 @@ import {
 import { COMMUNITY_NAMES, type Platform } from '@/lib/platform'
 import type { CourseView } from '@/lib/types'
 import { CourseFormDialog } from '../membros/cursos/course-form-dialog'
+import { ContentPlanDialog } from './content-plan-dialog'
+import { EducatorScopesFields } from './educator-scopes-fields'
 import { EnrollmentPicker } from './enrollment-picker'
+import { GroupSlotsPanel } from './group-slots'
+import {
+  DEFAULT_OCCURRENCE_PRICE,
+  formationStatusText,
+  priceText,
+  SaleFields,
+  saleOf,
+} from './sale-fields'
 import { type StaffDirectory, TeacherPicker, useStaffUsers } from './teacher-picker'
 
 const field = 'flex flex-col gap-1.5 text-sm font-medium'
@@ -105,6 +127,7 @@ export function LiveAdmin({
   const [creatingFor, setCreatingFor] = useState<LiveCourseSummary | null>(null)
   const [settingsFor, setSettingsFor] = useState<LiveCohort | null>(null)
   const [enrollmentsFor, setEnrollmentsFor] = useState<LiveCohort | null>(null)
+  const [planFor, setPlanFor] = useState<{ sessionId: string; title: string } | null>(null)
   const [courseFormOpen, setCourseFormOpen] = useState(false)
   const [revision, setRevision] = useState(0)
   const staff = useStaffUsers(canWrite)
@@ -255,7 +278,8 @@ export function LiveAdmin({
               </Badge>
             </h3>
             <p className="text-xs text-muted-foreground">
-              Até {item.capacity} vagas · {item.accessDays} dias de acesso por encontro ·{' '}
+              {LIVE_DELIVERY_MODE_LABELS[liveDeliveryModeOf(item)]} · Até {item.capacity} vagas ·{' '}
+              {item.accessDays} dias de acesso por encontro ·{' '}
               {names
                 ? `Quem conduz: ${names}`
                 : item.teacherIds.length === 1
@@ -317,14 +341,23 @@ export function LiveAdmin({
                   {session.title} ·{' '}
                   {liveDate(session.occurrenceStartsAt ?? session.startsAt, item.timeZone)}
                 </span>
-                {/* ⚠️ `<a href>`, nunca `<Link>`: a sala precisa de navegação completa para
-                    receber os cabeçalhos dela (ver `roomHref`). */}
-                <a
-                  className="inline-flex min-h-10 items-center font-medium text-primary underline"
-                  href={roomHref(session.id)}
-                >
-                  Preparar encontro
-                </a>
+                <span className="flex flex-wrap items-center gap-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPlanFor({ sessionId: session.id, title: session.title })}
+                  >
+                    Plano do encontro
+                  </Button>
+                  {/* ⚠️ `<a href>`, nunca `<Link>`: a sala precisa de navegação completa para
+                      receber os cabeçalhos dela (ver `roomHref`). */}
+                  <a
+                    className="inline-flex min-h-10 items-center font-medium text-primary underline"
+                    href={roomHref(session.id)}
+                  >
+                    Preparar encontro
+                  </a>
+                </span>
               </li>
             ))}
         </ul>
@@ -404,11 +437,15 @@ export function LiveAdmin({
                   <div>
                     <h2 className="text-lg font-semibold">{course.title}</h2>
                     <p className="text-sm text-muted-foreground">
-                      {course.lessons.length === 0
-                        ? 'Nenhuma aula publicada ainda'
-                        : course.lessons.length === 1
-                          ? '1 aula publicada: 1 encontro por turma'
-                          : `${course.lessons.length} aulas publicadas: ${course.lessons.length} encontros por turma`}
+                      {course.cohortSource === 'recorded'
+                        ? course.lessons.length === 0
+                          ? 'Curso gravado, sem aula publicada ainda'
+                          : `Curso gravado com ${course.lessons.length} ${course.lessons.length === 1 ? 'aula publicada' : 'aulas publicadas'}: cada turma escolhe as aulas dos encontros`
+                        : course.lessons.length === 0
+                          ? 'Nenhuma aula publicada ainda'
+                          : course.lessons.length === 1
+                            ? '1 aula publicada: 1 encontro por turma'
+                            : `${course.lessons.length} aulas publicadas: ${course.lessons.length} encontros por turma`}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -498,6 +535,21 @@ export function LiveAdmin({
           }}
         />
       ) : null}
+      {planFor ? (
+        <ContentPlanDialog
+          key={planFor.sessionId}
+          sessionId={planFor.sessionId}
+          title={planFor.title}
+          canWrite={canWrite}
+          onClose={() => setPlanFor(null)}
+          onSaved={(message) => {
+            setPlanFor(null)
+            setNotice(message)
+            setCreatedCourse(null)
+            setRevision((value) => value + 1)
+          }}
+        />
+      ) : null}
       {enrollmentsFor ? (
         <EnrollmentDialog
           cohort={enrollmentsFor}
@@ -541,9 +593,23 @@ function CohortCreateDialog({
   const [teacherIds, setTeacherIds] = useState<string[]>(() =>
     currentUser.id ? [currentUser.id] : [],
   )
+  const [deliveryMode, setDeliveryMode] = useState<LiveDeliveryMode>('online_live')
+  const [recording, setRecording] = useState(false)
+  const [retentionDays, setRetentionDays] = useState(String(DEFAULT_RETENTION_DAYS))
+  const [selling, setSelling] = useState(false)
+  const [price, setPrice] = useState(DEFAULT_OCCURRENCE_PRICE)
+  const [groupPrice, setGroupPrice] = useState('')
+  const [minimum, setMinimum] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [created, setCreated] = useState<LiveCohort | null>(null)
+  // Curso gravado marcado "pode ser usado em turma ao vivo": a equipe escolhe as aulas dos
+  // encontros (a família recebe só essas). No curso ao vivo, cada aula publicada é um encontro.
+  const recordedSource = course.cohortSource === 'recorded'
+  const [pickedLessons, setPickedLessons] = useState<string[]>([])
+  const encounterLessons = recordedSource
+    ? course.lessons.filter((lesson) => pickedLessons.includes(lesson.id))
+    : course.lessons
   // Qual dos dois botões do formulário mandou: o clique marca antes de o `submit` disparar.
   const openAfterCreate = useRef(false)
 
@@ -586,8 +652,16 @@ function CohortCreateDialog({
       setError(selection.error)
       return
     }
+    if (encounterLessons.length === 0) {
+      setError('Escolha ao menos uma aula para os encontros da turma.')
+      return
+    }
+    if (encounterLessons.length > MAX_COHORT_ENCOUNTERS) {
+      setError(`Uma turma tem até ${MAX_COHORT_ENCOUNTERS} encontros.`)
+      return
+    }
     const schedule = buildSchedule(
-      course.lessons.map((_, index) => ({
+      encounterLessons.map((_, index) => ({
         start: String(data.get(`start-${index}`) ?? ''),
         end: String(data.get(`end-${index}`) ?? ''),
       })),
@@ -597,15 +671,35 @@ function CohortCreateDialog({
       setError(schedule.error)
       return
     }
+    const recordingPolicy =
+      recording && deliveryMode !== 'onsite' ? recordingPolicyOf(retentionDays) : null
+    if (recordingPolicy && !recordingPolicy.ok) {
+      setError(recordingPolicy.error)
+      return
+    }
+    const sale = saleOf(selling, price, groupPrice, minimum)
+    if (!sale.ok) {
+      setError(sale.error)
+      return
+    }
     // Corpo `LiveCreateCohort` SEM `courseId`: o curso vai na rota.
     const body: Omit<LiveCreateCohort, 'courseId'> = {
       title: String(data.get('title')),
       timeZone,
+      deliveryMode,
       capacity: Number(data.get('capacity')),
       accessDays: Number(data.get('days')),
       teacherIds: selection.teacherIds,
       teacherNames: selection.teacherNames,
-      schedule: schedule.schedule,
+      // No curso gravado, cada encontro diz a aula (na ordem do curso).
+      schedule: recordedSource
+        ? schedule.schedule.map((item, index) => ({
+            ...item,
+            lessonId: encounterLessons[index]!.id,
+          }))
+        : schedule.schedule,
+      ...(recordingPolicy ? { recordingPolicy: recordingPolicy.policy } : {}),
+      ...(sale.sale ? { sale: sale.sale } : {}),
     }
     setBusy(true)
     setError(null)
@@ -756,10 +850,39 @@ function CohortCreateDialog({
             As datas abaixo são lidas neste fuso.
           </span>
         </label>
+        <label className={field}>
+          Formato
+          <select
+            name="deliveryMode"
+            className="min-h-10 rounded-lg border bg-background p-2"
+            value={deliveryMode}
+            disabled={busy}
+            onChange={(event) => setDeliveryMode(event.target.value as LiveDeliveryMode)}
+          >
+            {LIVE_DELIVERY_MODES.map((mode) => (
+              <option key={mode} value={mode}>
+                {LIVE_DELIVERY_MODE_LABELS[mode]}
+              </option>
+            ))}
+          </select>
+          <span className="text-xs font-normal text-muted-foreground">
+            {deliveryMode === 'onsite'
+              ? 'Presencial não tem transmissão, câmera, microfone nem gravação. O encontro começa sem a verificação da transmissão.'
+              : 'Online ao vivo usa a transmissão da sala da oficina.'}
+          </span>
+        </label>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={field}>
-            Vagas
-            <Input name="capacity" type="number" min={1} max={8} defaultValue={8} required />
+            Vagas (até {LIVE_CAPACITY_LIMITS[deliveryMode]})
+            <Input
+              key={deliveryMode}
+              name="capacity"
+              type="number"
+              min={1}
+              max={LIVE_CAPACITY_LIMITS[deliveryMode]}
+              defaultValue={LIVE_CAPACITY_LIMITS[deliveryMode]}
+              required
+            />
           </label>
           <label className={field}>
             Dias de acesso por encontro
@@ -773,7 +896,57 @@ function CohortCreateDialog({
           currentUserId={currentUser.id}
           disabled={busy}
         />
-        {course.lessons.map((lesson, index) => (
+        {deliveryMode === 'onsite' ? null : (
+          <RecordingPolicyFields
+            enabled={recording}
+            days={retentionDays}
+            disabled={busy}
+            onEnabled={setRecording}
+            onDays={setRetentionDays}
+          />
+        )}
+        <SaleFields
+          enabled={selling}
+          price={price}
+          disabled={busy}
+          onEnabled={setSelling}
+          onPrice={setPrice}
+          groupPrice={groupPrice}
+          onGroupPrice={setGroupPrice}
+          minimum={minimum}
+          onMinimum={setMinimum}
+        />
+        {recordedSource ? (
+          <fieldset className="space-y-2 rounded-lg border p-3" disabled={busy}>
+            <legend className="px-2 text-sm font-medium">Aulas dos encontros</legend>
+            <p className="text-xs text-muted-foreground">
+              Este curso é gravado. Escolha as aulas que viram encontros, até{' '}
+              {MAX_COHORT_ENCOUNTERS}. A família da turma recebe só essas aulas, não o curso
+              inteiro.
+            </p>
+            {course.lessons.map((lesson) => (
+              <label key={lesson.id} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  name="encounter-lesson"
+                  data-encounter-lesson
+                  value={lesson.id}
+                  checked={pickedLessons.includes(lesson.id)}
+                  onChange={(event) =>
+                    setPickedLessons((current) =>
+                      event.target.checked
+                        ? [...current, lesson.id]
+                        : current.filter((id) => id !== lesson.id),
+                    )
+                  }
+                  className="size-4"
+                />
+                {lesson.title}
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
+        {encounterLessons.map((lesson, index) => (
           <fieldset
             key={lesson.id}
             className="grid gap-3 rounded-lg border p-3 sm:grid-cols-2"
@@ -797,6 +970,79 @@ function CohortCreateDialog({
   )
 }
 
+const DEFAULT_RETENTION_DAYS = 30
+/** O teto de encontros de uma turma (o members confere de novo). */
+const MAX_COHORT_ENCOUNTERS = 24
+
+/** A política que a tela manda, conferida pela régua do Core antes de sair. */
+function recordingPolicyOf(
+  days: string,
+): { ok: true; policy: LiveRecordingPolicy } | { ok: false; error: string } {
+  const policy = { purpose: 'cohort_replay', retentionDays: Number(days) } as const
+  const issue = liveRecordingPolicyIssue(policy)
+  return issue ? { ok: false, error: issue } : { ok: true, policy }
+}
+
+/**
+ * Gravação dos encontros online (proposta Família, Etapa 4): desligada por padrão. Ligada, a turma
+ * só grava com a autorização de cada família, no prazo escolhido aqui; quem confere é o members.
+ */
+function RecordingPolicyFields({
+  enabled,
+  days,
+  disabled,
+  onEnabled,
+  onDays,
+  note,
+}: {
+  enabled: boolean
+  days: string
+  disabled: boolean
+  onEnabled(value: boolean): void
+  onDays(value: string): void
+  note?: string
+}) {
+  return (
+    <fieldset className="min-w-0 space-y-3 rounded-lg border p-3" disabled={disabled}>
+      <legend className="px-2 text-sm font-medium">Gravação dos encontros</legend>
+      <label className="flex min-h-10 items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="size-4 accent-primary"
+          checked={enabled}
+          data-recording-toggle
+          onChange={(event) => onEnabled(event.target.checked)}
+        />
+        Gravar os encontros
+      </label>
+      {enabled ? (
+        <>
+          <p className="text-sm">Finalidade: {LIVE_RECORDING_PURPOSE_LABELS.cohort_replay}</p>
+          <label className={field}>
+            Dias que a gravação fica guardada
+            <Input
+              name="recordingDays"
+              type="number"
+              min={LIVE_RECORDING_RETENTION_DAYS_MIN}
+              max={LIVE_RECORDING_RETENTION_DAYS_MAX}
+              value={days}
+              onChange={(event) => onDays(event.target.value)}
+              required
+            />
+          </label>
+          <p className="text-xs text-muted-foreground">
+            Cada família autoriza no Família. Enquanto faltar uma autorização, os encontros não são
+            gravados.
+          </p>
+        </>
+      ) : (
+        <p className="text-xs text-muted-foreground">Sem gravação: ninguém revê os encontros.</p>
+      )}
+      {note ? <p className="text-xs text-muted-foreground">{note}</p> : null}
+    </fieldset>
+  )
+}
+
 function CohortSettingsDialog({
   cohort,
   currentUser,
@@ -814,6 +1060,25 @@ function CohortSettingsDialog({
   const formId = useId()
   const [status, setStatus] = useState<LiveCohort['status']>(cohort.status)
   const [teacherIds, setTeacherIds] = useState<string[]>(() => [...cohort.teacherIds])
+  const [scopes, setScopes] = useState<Record<string, LiveEducatorScope>>(() => ({
+    ...(cohort.educatorScopes ?? {}),
+  }))
+  const onsite = liveDeliveryModeOf(cohort) === 'onsite'
+  const currentPolicy = liveRecordingPolicyOf(cohort)
+  const [recording, setRecording] = useState(currentPolicy !== null)
+  const [selling, setSelling] = useState(Boolean(cohort.sale))
+  const [price, setPrice] = useState(
+    cohort.sale ? priceText(cohort.sale.occurrencePriceCents) : DEFAULT_OCCURRENCE_PRICE,
+  )
+  const [groupPrice, setGroupPrice] = useState(
+    cohort.sale?.groupOccurrencePriceCents ? priceText(cohort.sale.groupOccurrencePriceCents) : '',
+  )
+  const [minimum, setMinimum] = useState(
+    cohort.sale?.minimumPaidSeats ? String(cohort.sale.minimumPaidSeats) : '',
+  )
+  const [retentionDays, setRetentionDays] = useState(
+    String(currentPolicy?.retentionDays ?? DEFAULT_RETENTION_DAYS),
+  )
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const { confirm, confirmDialog } = useConfirm()
@@ -827,7 +1092,28 @@ function CohortSettingsDialog({
       setError(selection.error)
       return
     }
-    const body = cohortPatch(cohort, { status, selection })
+    // Presencial não grava: a tela nem mexe no campo (o members recusaria a política).
+    let recordingPolicy: LiveRecordingPolicy | null | undefined
+    if (!onsite) {
+      const policy = recording ? recordingPolicyOf(retentionDays) : null
+      if (policy && !policy.ok) {
+        setError(policy.error)
+        return
+      }
+      recordingPolicy = policy ? policy.policy : null
+    }
+    const sale = saleOf(selling, price, groupPrice, minimum)
+    if (!sale.ok) {
+      setError(sale.error)
+      return
+    }
+    const body = cohortPatch(cohort, {
+      status,
+      selection,
+      recordingPolicy,
+      educatorScopes: scopes,
+      sale: sale.sale,
+    })
     if (!body) {
       onClose()
       return
@@ -914,6 +1200,44 @@ function CohortSettingsDialog({
           currentUserId={currentUser.id}
           disabled={busy}
         />
+        <EducatorScopesFields
+          teacherIds={teacherIds}
+          names={{
+            ...cohort.teacherNames,
+            [currentUser.id]: currentUser.name,
+            ...Object.fromEntries(staff.users.map((user) => [user.id, teacherDisplayName(user)])),
+          }}
+          value={scopes}
+          onChange={setScopes}
+          disabled={busy || archived}
+        />
+        {onsite ? null : (
+          <RecordingPolicyFields
+            enabled={recording}
+            days={retentionDays}
+            disabled={busy || archived}
+            onEnabled={setRecording}
+            onDays={setRetentionDays}
+            note="Mudar o prazo ou ligar a gravação pede de novo a autorização de todas as famílias: até elas autorizarem, os encontros não são gravados."
+          />
+        )}
+        <SaleFields
+          enabled={selling}
+          price={price}
+          disabled={busy || archived}
+          onEnabled={setSelling}
+          onPrice={setPrice}
+          groupPrice={groupPrice}
+          onGroupPrice={setGroupPrice}
+          minimum={minimum}
+          onMinimum={setMinimum}
+        />
+        <GroupSlotsPanel cohort={cohort} disabled={busy || archived} onDone={onSaved} />
+        {formationStatusText(cohort) ? (
+          <p className="text-sm font-medium" data-formation-status>
+            {formationStatusText(cohort)}
+          </p>
+        ) : null}
       </form>
       {confirmDialog}
     </Dialog>
@@ -1027,9 +1351,13 @@ function EnrollmentDialog({
                       ·{' '}
                       {item.status === 'revoked'
                         ? 'Inscrição tirada'
-                        : item.learnerId
-                          ? 'Inscrição ativa'
-                          : 'Vaga reservada'}
+                        : item.status === 'held'
+                          ? 'Reservada na compra, aguardando o pagamento'
+                          : item.status === 'released'
+                            ? 'Reserva da compra não concluída'
+                            : item.learnerId
+                              ? 'Inscrição ativa'
+                              : 'Vaga reservada'}
                     </span>
                   </p>
                   <p className="truncate text-xs text-muted-foreground">

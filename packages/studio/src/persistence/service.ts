@@ -2,6 +2,7 @@
 // núcleo e não pode arrastar Blockly (workspaceState → buildIR → blockly/core).
 import { isBlocksStateEmpty } from '../blockly/blocksStateShape'
 import { isPythonProject, type EditableStudioProject as Project } from '../core/editableProject'
+import { withoutProjectSession } from '../core/projectSession'
 import {
   hasStaleJavaScriptBridgeBlocks,
   snapshotProjectWithCurrentAuthority,
@@ -322,7 +323,9 @@ export function createPersistenceService(
         throw new Error('O projeto mudou durante o salvamento. A conversão foi cancelada.')
       if (shouldStripBlocks(currentId))
         throw new Error('Aguarde os blocos originais terminarem de carregar antes de converter.')
-      await store.getState().convertToPro(async (original) => {
+      await store.getState().convertToPro(async (copy) => {
+        // A cópia em blocos vai ao host sem dados de uma sala (convite, tíquete, tokens).
+        const original = withoutProjectSession(copy)
         await runSerialized(original.id, async () => {
           if (adapter) await adapter.save(original)
           await service.handlers.onSave?.(original)
@@ -345,7 +348,7 @@ export function createPersistenceService(
   function emitChange(project: Project, reason: ChangeContext['reason']): void {
     if (suspended) return
     try {
-      service.handlers.onChange?.(project, { reason })
+      service.handlers.onChange?.(withoutProjectSession(project), { reason })
     } catch (err) {
       // Callback do host não pode derrubar o autosave.
       console.warn('[sz] onChange do host lançou:', err)

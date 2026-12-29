@@ -1,0 +1,142 @@
+{
+  "scope": "staging",
+  "source": {
+    "sourceSha256": "692d1e74aa46b2e641f1e1139ced9006a18669786f6213789902b0f6757a3e44",
+    "sourceVersion": "proposta-2026-12-03-v8",
+    "approvalState": "hypothesis",
+    "offers": [
+      {
+        "code": "familia-completa-mensal-v2",
+        "name": "Assinatura familiar — mensal",
+        "productKey": "familia-completa",
+        "productName": "Assinatura familiar",
+        "priceCents": 29700,
+        "unit": "family_contract",
+        "months": 1,
+        "pricingMode": "subscription",
+        "benefits": {
+          "familyProfileCapacity": 2,
+          "libraryProfileCapacity": 0,
+          "additionalProfileCapacity": 0,
+          "journey": true,
+          "globalCommunity": true,
+          "freeTools": true,
+          "game": true,
+          "library": null,
+          "includesNewLibraryPublications": false,
+          "digitalCatalog": true
+        }
+      },
+      {
+        "code": "familia-completa-12-meses-v2",
+        "name": "Assinatura familiar — 12 meses",
+        "productKey": "familia-completa",
+        "productName": "Assinatura familiar",
+        "priceCents": 319000,
+        "unit": "family_contract",
+        "months": 12,
+        "pricingMode": "one_time",
+        "benefits": {
+          "familyProfileCapacity": 2,
+          "libraryProfileCapacity": 0,
+          "additionalProfileCapacity": 0,
+          "journey": true,
+          "globalCommunity": true,
+          "freeTools": true,
+          "game": true,
+          "library": null,
+          "includesNewLibraryPublications": false,
+          "digitalCatalog": true
+        }
+      },
+      {
+        "code": "perfil-extra-mensal-v2",
+        "name": "Criança extra — mensal",
+        "productKey": "perfil-extra",
+        "productName": "Criança extra",
+        "priceCents": 4990,
+        "unit": "additional_profile",
+        "months": 1,
+        "pricingMode": "subscription",
+        "benefits": {
+          "familyProfileCapacity": 0,
+          "libraryProfileCapacity": 0,
+          "additionalProfileCapacity": 1,
+          "journey": false,
+          "globalCommunity": false,
+          "freeTools": false,
+          "game": false,
+          "library": null,
+          "includesNewLibraryPublications": false,
+          "digitalCatalog": false
+        }
+      },
+      {
+        "code": "perfil-extra-12-meses-v2",
+        "name": "Criança extra — 12 meses",
+        "productKey": "perfil-extra",
+        "productName": "Criança extra",
+        "priceCents": 53900,
+        "unit": "additional_profile",
+        "months": 12,
+        "pricingMode": "one_time",
+        "benefits": {
+          "familyProfileCapacity": 0,
+          "libraryProfileCapacity": 0,
+          "additionalProfileCapacity": 1,
+          "journey": false,
+          "globalCommunity": false,
+          "freeTools": false,
+          "game": false,
+          "library": null,
+          "includesNewLibraryPublications": false,
+          "digitalCatalog": false
+        }
+      }
+    ]
+  },
+  "preparation": {
+    "operationId": "25f68c0a-5c5d-437b-9e1a-a0370032ea0a",
+    "sourceSha256": "692d1e74aa46b2e641f1e1139ced9006a18669786f6213789902b0f6757a3e44",
+    "preparedAt": "2026-12-10T10:06:25.519Z",
+    "products": [
+      {
+        "id": "986e8ad3-f8b7-4ace-b7bc-9f2e7d4ef6bd",
+        "key": "familia-completa",
+        "created": true
+      },
+      {
+        "id": "fb8f66d0-2b92-4271-9b23-c91309b5a94d",
+        "key": "perfil-extra",
+        "created": true
+      }
+    ],
+    "offers": [
+      {
+        "id": "c9adbb0b-ab31-4730-92a3-5d0acd2e040a",
+        "productId": "986e8ad3-f8b7-4ace-b7bc-9f2e7d4ef6bd",
+        "code": "familia-completa-mensal-v2",
+        "created": true
+      },
+      {
+        "id": "a0b1bc68-f606-4162-a540-09cc8ccd1101",
+        "productId": "986e8ad3-f8b7-4ace-b7bc-9f2e7d4ef6bd",
+        "code": "familia-completa-12-meses-v2",
+        "created": true
+      },
+      {
+        "id": "a03ef923-5ad7-4489-aa6b-96a1f504236d",
+        "productId": "fb8f66d0-2b92-4271-9b23-c91309b5a94d",
+        "code": "perfil-extra-mensal-v2",
+        "created": true
+      },
+      {
+        "id": "1d5cf736-cfce-4f1c-9544-a5feee3c10a9",
+        "productId": "fb8f66d0-2b92-4271-9b23-c91309b5a94d",
+        "code": "perfil-extra-12-meses-v2",
+        "created": true
+      }
+    ]
+  },
+  "note": "Preparação em rascunho; não publica nem ativa venda ou registra aprovações."
+}

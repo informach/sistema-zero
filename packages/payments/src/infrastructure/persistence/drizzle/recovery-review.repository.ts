@@ -1,3 +1,4 @@
+import { FAMILY_ORDER_BILLING_SOURCE } from '@sistemazero/core/commerce/family-order'
 import { sql } from 'drizzle-orm'
 import type {
   RecoveryReviewItem,
@@ -17,7 +18,11 @@ export class DrizzleRecoveryReviewRepository implements RecoveryReviewRepository
   constructor(private readonly db: Database) {}
 
   async list(query: RecoveryReviewQuery): Promise<RecoveryReviewPage> {
-    const audience = sql`case when ((s.metadata->>'billingAudienceSource' = 'funnel-registry-v1'
+    // Espelha `verifiedBillingAudience`: a assinatura do pedido familiar é do adulto responsável.
+    const audience = sql`case when s.metadata->>'billingAudienceSource' = ${FAMILY_ORDER_BILLING_SOURCE}
+      and s.metadata->>'familyOrderId' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+      then 'adult'
+      when ((s.metadata->>'billingAudienceSource' = 'funnel-registry-v1'
       and jsonb_typeof(s.metadata->'billingFunnelKey') = 'string' and s.metadata->>'billingFunnelKey' <> '')
       or (s.metadata->>'billingAudienceSource' = 'member-commerce-v1'
       and s.metadata->>'accountUserId' ~* '^[0-9a-f-]{36}$' and coalesce(s.metadata->>'offerId','') <> ''))

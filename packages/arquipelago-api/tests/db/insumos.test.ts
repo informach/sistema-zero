@@ -8,7 +8,6 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -89,12 +88,7 @@ test.skipIf(!url)(
       tokenInterno: 'token-insumos-local',
       servico: new ServicoDoJogo(saves, politica),
       cartas: new ServicoDasCartas(politica, leituras),
-      equipe: new ServicoDaEquipe(
-        new DesafiosEmMemoria(),
-        null,
-        leituras,
-        new ConferenciaDoMapa(null, logger),
-      ),
+      equipe: new ServicoDaEquipe(new DesafiosEmMemoria(), null, leituras),
       desafios: desafiosDesligados(politica),
       insumos: new ServicoDosInsumos({
         repo,

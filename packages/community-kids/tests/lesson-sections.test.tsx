@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { SectionProgressView } from '@sistemazero/core/learning'
@@ -26,8 +26,9 @@ import {
   type LessonDraftCloud,
 } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
+import { RespostaDoProjeto } from '../src/components/kids/aula/resposta'
 import { KidsLessonCopy } from '../src/components/kids/kids-lesson-copy'
 
 import {
@@ -111,9 +112,14 @@ afterEach(() => {
 
 describe('aula por seções', () => {
   test.each([
-    false,
-    true,
-  ])('parte com envio em dia: o avanço espera o editor e a conta; falha impede o pedido: %s', async (fail) => {
+    { fail: false, feedback: false },
+    { fail: true, feedback: false },
+    { fail: false, feedback: true },
+    { fail: true, feedback: true },
+  ])('parte com envio em dia: avanço espera editor e conta; falha:$fail resposta:$feedback', async ({
+    fail,
+    feedback,
+  }) => {
     const local = Promise.withResolvers<void>()
     const remote = Promise.withResolvers<void>()
     let confirming = false
@@ -167,13 +173,35 @@ describe('aula por seções', () => {
     }
     render(
       <LessonPlayerProvider value={{ ...player, lessonDrafts: cloud }}>
-        <LessonSections lesson={marcada} renderBlocks={() => <Editor />} />
+        <LessonSections
+          lesson={marcada}
+          renderBlocks={() => <Editor />}
+          renderFeedback={
+            feedback
+              ? (forwardAction) => (
+                  <div data-testid="resposta-faixa">
+                    <RespostaDoProjeto
+                      resposta={{ passed: true, objectives: [] }}
+                      onFechar={() => {}}
+                      seguir={forwardAction}
+                    />
+                  </div>
+                )
+              : undefined
+          }
+        />
       </LessonPlayerProvider>,
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    fireEvent.click(
+      (feedback ? within(screen.getByTestId('resposta-faixa')) : screen).getByRole('button', {
+        name: 'Próxima parte',
+      }),
+    )
     expect(navigated).not.toContain('second')
     expect(confirming).toBe(false)
     expect(screen.getByTestId('editor').hasAttribute('inert')).toBe(true)
+    // A única espera ao avançar, e ela se explica no botão.
+    expect(screen.getAllByText('Guardando seu jogo…').length).toBeGreaterThan(0)
     await act(async () => {
       local.resolve()
     })
@@ -298,9 +326,9 @@ describe('aula por seções', () => {
         />
       </LessonPlayerProvider>,
     )
-    // A regra dos 90% saiu de baixo do vídeo (02/10/2026): a faixa do rodapé já diz, na voz
+    // A regra dos 95% saiu de baixo do vídeo (02/10/2026): a faixa do rodapé já diz, na voz
     // da criança, quanto falta ("Veja o vídeo até o fim (você já viu 0%)").
-    expect(screen.queryByText(/assistido|veja 90%|Você pode continuar/)).toBeNull()
+    expect(screen.queryByText(/assistido|veja 95%|Você pode continuar/)).toBeNull()
   })
   test.each([
     false,
@@ -728,6 +756,175 @@ describe('aula por seções', () => {
     for (const adulto of ['Índice da aula', 'Próxima seção', 'Enviar ao professor'])
       expect(screen.queryByText(adulto)).toBeNull()
   })
+  /** Três partes liberadas e um servidor que responde a navegação só quando o teste manda. */
+  function trocaLenta() {
+    const pedidos: Array<{ sectionId: string; responder: (r: Response) => void }> = []
+    globalThis.fetch = Object.assign(
+      (_url: unknown, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body))
+        if (body.opening) return Promise.resolve(Response.json({ ok: true }))
+        return new Promise<Response>((responder) =>
+          pedidos.push({ sectionId: body.sectionId, responder }),
+        )
+      },
+      { preconnect: () => {} },
+    )
+    const liberadas: LessonDetailView = {
+      ...lesson,
+      sectionProgress: {
+        revision: 'structure',
+        completed: 0,
+        total: 3,
+        percent: 0,
+        sections: ['first', 'second', 'third'].map((id) => ({
+          id,
+          title: id,
+          status: 'available' as const,
+          pending: [],
+          pendingItems: [],
+        })),
+      },
+    }
+    return { pedidos, liberadas }
+  }
+
+  test('trocar de parte é na hora: a tela muda antes de o servidor responder', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    render(
+      <LessonPlayerProvider value={player}>
+        <LessonSections lesson={liberadas} renderBlocks={() => null} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+    // O segundo toque não espera o primeiro pedido, e o servidor recebe um de cada vez, em ordem.
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    expect(screen.queryByRole('heading', { name: /Observar/ }) === null).toBe(true)
+    expect(pedidos.map((p) => p.sectionId)).toEqual(['second'])
+    await act(async () => pedidos[0]?.responder(Response.json({ ok: true })))
+    expect(pedidos.map((p) => p.sectionId)).toEqual(['second', 'third'])
+    await act(async () => pedidos[1]?.responder(Response.json({ ok: true })))
+    expect(screen.queryByRole('alert') === null).toBe(true)
+  })
+
+  test('parte recusada pelo servidor: a tela volta para a anterior com o aviso', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    const reler = mock(() => {})
+    render(
+      <LessonPlayerProvider value={{ ...player, refreshAfterLearning: reler }}>
+        <LessonSections lesson={liberadas} renderBlocks={() => null} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+    await act(async () =>
+      pedidos[0]?.responder(
+        Response.json({ error: { code: 'SECTION_LOCKED', message: 'x' } }, { status: 409 }),
+      ),
+    )
+    expect(screen.getByRole('heading', { name: /Preparar/ })).toBeTruthy()
+    expect(screen.getByRole('alert').textContent).toContain('confira o que falta nesta parte')
+    // Recusa não se repete sozinha.
+    expect(pedidos).toHaveLength(1)
+    expect(reler).toHaveBeenCalledTimes(1)
+  })
+
+  test('recusada depois de abrir por um link da parte: volta para a parte do link', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    window.location.hash = '#section=second'
+    try {
+      render(
+        <LessonPlayerProvider value={player}>
+          <LessonSections lesson={liberadas} renderBlocks={() => null} />
+        </LessonPlayerProvider>,
+      )
+      expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+      await act(async () =>
+        pedidos[0]?.responder(
+          Response.json({ error: { code: 'SECTION_LOCKED', message: 'x' } }, { status: 409 }),
+        ),
+      )
+      expect(screen.getByRole('heading', { name: /Observar/ })).toBeTruthy()
+    } finally {
+      window.location.hash = ''
+    }
+  })
+
+  test('recusada enquanto a parte seguinte guarda o jogo: volta para a última registrada', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    const recusar = () =>
+      Response.json({ error: { code: 'SECTION_LOCKED', message: 'x' } }, { status: 409 })
+    const comEnvioEmDia: LessonDetailView = {
+      ...liberadas,
+      sections: liberadas.sections?.map((s) =>
+        s.id === 'second'
+          ? {
+              ...s,
+              workspaceBlockId: 'project',
+              completion: { version: 1, blockIds: [], submissionUpToDate: true },
+            }
+          : s,
+      ),
+    }
+    const lessonDrafts = {
+      ...createLessonDraftCoordinator({} as LessonDraftCloud),
+    } as unknown as LessonDraftCloud
+    render(
+      <LessonPlayerProvider value={{ ...player, lessonDrafts }}>
+        <LessonSections lesson={comEnvioEmDia} renderBlocks={() => null} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    await waitFor(() => expect(pedidos).toHaveLength(1))
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    await act(async () => pedidos[0]?.responder(recusar()))
+    await waitFor(() => expect(pedidos).toHaveLength(2))
+    await act(async () => pedidos[1]?.responder(recusar()))
+    expect(screen.getByRole('heading', { name: /Preparar/ })).toBeTruthy()
+    expect(screen.getByRole('alert').textContent).toContain('confira o que falta nesta parte')
+  })
+
+  test('sem envio em dia, o editor continua editável enquanto o rascunho sobe', async () => {
+    const { pedidos, liberadas } = trocaLenta()
+    let salvou = 0
+    const channel: LessonDraftChannel = {
+      supported: true,
+      mark: () => null,
+      setMark: () => {},
+      peek: async () => null,
+      enqueue: () => {},
+      flush: () => new Promise(() => {}),
+      confirm: async () => {},
+      getState: () => ({ status: 'saving', message: null }),
+      subscribe: () => () => {},
+    }
+    const cloud: LessonDraftCloud = {
+      studio: channel,
+      pinta: channel,
+      flushAll: async () => {},
+      ...createLessonDraftCoordinator({ studio: channel, pinta: channel }),
+    }
+    function Editor() {
+      const busy = useLessonDraftEditor(cloud, lesson.id, 'studio', 'project', {
+        save: async () => {
+          salvou++
+        },
+        matchesSubmission: async () => false,
+      })
+      return <div data-testid="editor" inert={busy || undefined} />
+    }
+    render(
+      <LessonPlayerProvider value={{ ...player, lessonDrafts: cloud }}>
+        <LessonSections lesson={liberadas} renderBlocks={() => <Editor />} />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    expect(screen.getByTestId('editor').hasAttribute('inert')).toBe(false)
+    expect(pedidos).toHaveLength(1)
+    await waitFor(() => expect(salvou).toBe(1))
+  })
+
   test('falha de navegação mantém a parte atual; a nova tentativa preserva o projeto', async () => {
     let fail = true
     globalThis.fetch = Object.assign(
@@ -759,7 +956,7 @@ describe('aula por seções', () => {
     expect(screen.getByRole('heading', { name: /Preparar/ })).toBeTruthy()
     expect(screen.getByText('1 de 3 seções concluídas · 33,3%')).toBeTruthy()
     fail = false
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await screen.findByRole('heading', { name: 'Observar' })
     expect(input.isConnected).toBe(true)
     expect(screen.getByRole('button', { name: 'Próxima parte' }).hasAttribute('disabled')).toBe(
@@ -1052,6 +1249,30 @@ describe('aula por seções', () => {
     expect(input.isConnected).toBe(true)
   })
 
+  test('abrir uma aula ainda em gravação não grava retomada em uma seção provisória', () => {
+    const requests: string[] = []
+    globalThis.fetch = (async (url: RequestInfo | URL) => {
+      requests.push(String(url))
+      return Response.json({ ok: true })
+    }) as unknown as typeof fetch
+    render(
+      <LessonPlayerProvider value={player}>
+        <LessonSections
+          lesson={{
+            ...lesson,
+            sections: undefined,
+            blocks: [
+              { id: 'aviso', kind: 'coming_soon', sortOrder: 0, content: { kind: 'coming_soon' } },
+            ],
+          }}
+          renderBlocks={() => <p>Em gravação</p>}
+        />
+      </LessonPlayerProvider>,
+    )
+    expect(screen.getByText('Em gravação')).toBeTruthy()
+    expect(requests.filter((url) => url.endsWith('/navigation'))).toEqual([])
+  })
+
   test('trocar de perfil no meio da aula não oferece "tentar novamente"', async () => {
     // 409 VIEWER_CHANGED: aqui repetir NUNCA funciona, então o recado é o do
     // servidor e o botão some. Antes a criança lia "tentar novamente" para um
@@ -1069,7 +1290,7 @@ describe('aula por seções', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
     const aviso = await screen.findByRole('alert')
     expect(aviso.textContent).toContain('O perfil mudou. Abra a aula de novo.')
-    expect(screen.queryByRole('button', { name: 'Tentar novamente' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
   })
 
   test('a troca de seção sobrevive ao fechamento da aba', async () => {
@@ -1396,10 +1617,7 @@ describe('o cabeçalho da aula e da parte, numa linha só', () => {
 describe('os players entregam o título da aula ao cabeçalho, e não renderizam o seu', () => {
   const players = [
     ['kids', 'src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx'],
-    [
-      'adulto',
-      '../community/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
-    ],
+    ['adulto', '../familia/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx'],
   ] as const
 
   test.each(players)('o player do %s passa lessonTitle e não abre um <h1> próprio', (_, rel) => {
@@ -1499,6 +1717,7 @@ describe('a fala da criança no pedido de ajuda (14/10/2026)', () => {
     await parar()
     const caixa = screen.getByRole('textbox') as HTMLTextAreaElement
     expect(caixa.value).toBe('meu personagem não pula')
+    expect(microfone.envios[0]?.headers.get('x-sz-voice-team-message')).toBe('1')
     // O contexto da transcrição é a aula e a parte em que a criança está.
     expect(
       decodeURIComponent(microfone.envios[0]?.headers.get('x-sz-voice-context') ?? ''),
@@ -1519,4 +1738,97 @@ describe('a fala da criança no pedido de ajuda (14/10/2026)', () => {
     expect(escrita?.body).toBe('escrevi sozinha')
     expect(escrita?.spoken).not.toBe(true)
   })
+})
+
+describe('P1-14: ajuda da criança passa pelo roteamento', () => {
+  test('manda só a origem conferível e mostra o pedido guardado com a família', async () => {
+    const requests: Array<{ url: string; body: unknown }> = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push({ url: String(input), body: JSON.parse(String(init?.body)) })
+      if (String(input).endsWith('/api/members/help-requests'))
+        return Response.json({
+          state: 'route_pending',
+          requestId: 'r-1',
+          reason: 'principal_required',
+          version: 1,
+        })
+      return Response.json({ ok: true })
+    }) as unknown as typeof fetch
+    render(
+      <LessonPlayerProvider value={{ ...player, helpRouting: true }}>
+        <LessonSections
+          lesson={{ ...lesson, learningProgress: { sectionId: 'second', blocks: [] } }}
+          renderBlocks={() => null}
+        />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Por que ele cai?' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar para a equipe' }))
+    await screen.findByText(/Sua pergunta ficou guardada/)
+    const help = requests.find((item) => item.url === '/api/members/help-requests')
+    expect(help?.body).toEqual({
+      operationId: expect.any(String),
+      purpose: 'activity_help',
+      origin: { kind: 'lesson_section', lessonId: 'lesson', sectionId: 'second' },
+      body: 'Por que ele cai?',
+    })
+    // O caminho antigo da aula não é usado pela criança.
+    expect(requests.some((item) => item.url.endsWith('/section-help'))).toBe(false)
+  })
+
+  test('na sala da oficina, a dúvida vai à equipe do encontro (origem do encontro)', async () => {
+    const requests: Array<{ url: string; body: unknown }> = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push({ url: String(input), body: JSON.parse(String(init?.body)) })
+      return Response.json({ state: 'delivered', conversationId: 'c-1' })
+    }) as unknown as typeof fetch
+    const occurrenceId = '11111111-1111-4111-8111-111111111111'
+    render(
+      <LessonPlayerProvider
+        value={{
+          ...player,
+          helpRouting: true,
+          helpOrigin: { kind: 'workshop_occurrence', occurrenceId },
+        }}
+      >
+        <LessonSections
+          lesson={{ ...lesson, learningProgress: { sectionId: 'second', blocks: [] } }}
+          renderBlocks={() => null}
+        />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Travou o pulo' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar para a equipe' }))
+    await waitFor(() =>
+      expect(requests.some((item) => item.url === '/api/members/help-requests')).toBe(true),
+    )
+    const help = requests.find((item) => item.url === '/api/members/help-requests')
+    expect((help?.body as { origin: unknown }).origin).toEqual({
+      kind: 'workshop_occurrence',
+      occurrenceId,
+    })
+  })
+})
+
+test('presencial usa aviso compacto sem moldura de transmissão, e conserva a ferramenta', () => {
+  const view = render(
+    <LessonPlayerProvider value={player}>
+      <LessonSections
+        lesson={lesson}
+        stageLayout="compact"
+        stage={<p>Encontro presencial</p>}
+        renderBlocks={(blocks) =>
+          blocks.map((block) => <p key={block.id}>Ferramenta {block.id}</p>)
+        }
+      />
+    </LessonPlayerProvider>,
+  )
+  const stage = view.container.querySelector('.sz-lesson-stage')
+  expect(stage !== null).toBe(true)
+  expect(stage?.classList.contains('sticky')).toBe(false)
+  expect(stage?.querySelector('.sz-lesson-video-slot') === null).toBe(true)
+  expect(view.container.querySelector('.sz-lesson-stage-content') !== null).toBe(true)
+  expect(screen.queryAllByText('Ferramenta project').length > 0).toBe(true)
 })

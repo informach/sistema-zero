@@ -1,9 +1,12 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
 import type { StudioProjectPlayerProps } from '@sistemazero/studio/player'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { forwardRef } from 'react'
 import { pythonEnvironmentFixture } from '../../studio/src/state/fixtures/pythonEnvironment'
 
+// O `mock.module` do bun:test vale para o processo inteiro: sem devolver o player de verdade no
+// fim, os arquivos que rodam depois (o Mural da escola, que abre Python e Pro) recebem o falso.
+const realStudioPlayer = { ...(await import('@sistemazero/studio/player')) }
 let reportFailure: StudioProjectPlayerProps['onError']
 const MockPlayer = forwardRef<HTMLIFrameElement, Pick<StudioProjectPlayerProps, 'onError'>>(
   function MockPlayer(props, ref) {
@@ -12,6 +15,9 @@ const MockPlayer = forwardRef<HTMLIFrameElement, Pick<StudioProjectPlayerProps, 
   },
 )
 mock.module('@sistemazero/studio/player', () => ({ StudioProjectPlayer: MockPlayer }))
+afterAll(() => {
+  mock.module('@sistemazero/studio/player', () => realStudioPlayer)
+})
 
 const { PublicPlayer } = await import('../src/components/kids/public-player')
 const originalFetch = globalThis.fetch
@@ -256,5 +262,104 @@ describe('perfil publicado na página pública (R09)', () => {
     fakeCelular()
     const view = await renderPlayer()
     expect(view.container.querySelector('[data-runtime-profile]')).toBeNull()
+  })
+})
+
+describe('jogo guardado pela regra de hospedagem (MP-26)', () => {
+  const dormant = () =>
+    Response.json(
+      {
+        error: {
+          code: 'STUDIO_PLAY_DORMANT',
+          message: 'Este jogo está guardado.',
+          displayState: 'dormant',
+          singlePlayerEnd: '2026-01-01T00:00:00.000Z',
+        },
+      },
+      { status: 403 },
+    )
+
+  test('o /jogar guardado mostra o estado guardado, sem jogo e sem "não encontramos"', async () => {
+    fakeCelular()
+    globalThis.fetch = Object.assign(
+      mock(async () => dormant()),
+      { preconnect: originalFetch.preconnect },
+    )
+    const view = render(<PublicPlayer id="11111111-1111-4111-8111-111111111111" />)
+    expect(await screen.findByText('Este jogo está guardado.')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'O jogo e o link continuam salvos e voltam a abrir quando o acesso de quem criou voltar.',
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText('Não encontramos este jogo.') === null).toBe(true)
+    expect(view.container.querySelector('iframe') === null).toBe(true)
+    expect(view.container.querySelector('[data-hosting-state="dormant"]') !== null).toBe(true)
+  })
+
+  test('outra recusa 403 continua como erro comum', async () => {
+    fakeCelular()
+    globalThis.fetch = Object.assign(
+      mock(async () => Response.json({ error: { code: 'OUTRA' } }, { status: 403 })),
+      { preconnect: originalFetch.preconnect },
+    )
+    render(<PublicPlayer id="11111111-1111-4111-8111-111111111111" />)
+    expect(await screen.findByText('Não encontramos este jogo.')).toBeTruthy()
+    expect(screen.queryByText('Este jogo está guardado.') === null).toBe(true)
+  })
+
+  test('o player aberto reconfere no fim da cauda e mostra o guardado sem recarregar a página', async () => {
+    fakeCelular()
+    const until = new Date(Date.now() + 150).toISOString()
+    let calls = 0
+    globalThis.fetch = Object.assign(
+      mock(async () => {
+        calls++
+        return calls === 1
+          ? Response.json(
+              { name: 'Meu primeiro jogo' },
+              { headers: { 'X-Studio-Hosting-Until': until } },
+            )
+          : dormant()
+      }),
+      { preconnect: originalFetch.preconnect },
+    )
+    const view = render(<PublicPlayer id="11111111-1111-4111-8111-111111111111" />)
+    await screen.findByRole('button', { name: 'Ocultar controles' })
+    expect(await screen.findByText('Este jogo está guardado.', {}, { timeout: 3_000 })).toBeTruthy()
+    expect(calls).toBe(2)
+    expect(view.container.querySelector('iframe') === null).toBe(true)
+  })
+})
+
+describe('"Jogar junto" no jogo publicado (MP-45)', () => {
+  const ID = '11111111-1111-4111-8111-111111111111'
+  function jogo(project: Record<string, unknown>) {
+    fakeCelular()
+    globalThis.fetch = Object.assign(
+      mock(async () => Response.json(project)),
+      { preconnect: originalFetch.preconnect },
+    )
+  }
+
+  test('sem o endereço da sala (quem vê não é a criança autora), nada aparece', async () => {
+    jogo({ name: 'Pega-pega', installedExtensions: [{ id: 'multiplayer' }] })
+    render(<PublicPlayer id={ID} />)
+    await screen.findByRole('button', { name: 'Ocultar controles' })
+    expect(screen.queryByRole('link', { name: 'Jogar junto' }) === null).toBe(true)
+  })
+
+  test('jogo sem o Multiplayer não oferece a sala, mesmo para a autora', async () => {
+    jogo({ name: 'Pega-pega' })
+    render(<PublicPlayer id={ID} jogarJunto={`/jogar/${ID}/sala`} />)
+    await screen.findByRole('button', { name: 'Ocultar controles' })
+    expect(screen.queryByRole('link', { name: 'Jogar junto' }) === null).toBe(true)
+  })
+
+  test('a autora de um jogo com o Multiplayer vê "Jogar junto", que leva à sala do jogo', async () => {
+    jogo({ name: 'Pega-pega', installedExtensions: [{ id: 'multiplayer' }] })
+    render(<PublicPlayer id={ID} jogarJunto={`/jogar/${ID}/sala`} />)
+    const link = await screen.findByRole('link', { name: 'Jogar junto' })
+    expect(link.getAttribute('href')).toBe(`/jogar/${ID}/sala`)
   })
 })

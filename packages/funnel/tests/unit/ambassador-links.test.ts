@@ -20,7 +20,7 @@ const oferta = (o: Partial<OfertaDoEmbaixador>): OfertaDoEmbaixador => ({
 })
 
 describe('links curtos do painel do embaixador (25/11/2026)', () => {
-  test('apelido único por público, e as oito páginas têm apelido', () => {
+  test('apelido único por público, e as doze páginas têm apelido', () => {
     for (const audience of ['kids', 'pro']) {
       const apelidos = Object.values(FUNNELS)
         .filter((f) => f.audience === audience && f.apelido)
@@ -32,11 +32,15 @@ describe('links curtos do painel do embaixador (25/11/2026)', () => {
       .map((f) => `${f.audience}/${f.apelido}`)
       .sort()
     expect(todos).toEqual([
+      'kids/apoiar-a-preparacao-matematica',
       'kids/cade',
       'kids/comunidade',
       'kids/desafio',
+      'kids/educacao-financeira-realizador-responsaveis',
       'kids/frustracoes',
       'kids/guia',
+      'kids/pensar-tambem-se-treina',
+      'kids/tecnologia-para-aprender-a-vida-toda',
       'pro/cade',
       'pro/comunidade',
       'pro/desafio',

@@ -24,6 +24,29 @@ export function SceneProjectNameLock({
   )
 }
 
+/** O nome está travado (o bloco de aula em `readOnly`): a moldura do Família tira o lápis. */
+export function useSceneProjectNameLocked(): boolean {
+  return useContext(ProjectNameLockContext)
+}
+
+/**
+ * Renomeia a criação aberta (UM commit) ou devolve o recado de por que não deu. É a regra do
+ * formulário do nome, dividida com o lápis da moldura do Família.
+ */
+export function applySceneProjectName(
+  editor: EditorStore<MoldaSceneDocument>,
+  value: string,
+  assets?: ReadonlyArray<{ id: string; name: string }>,
+): string | null {
+  const state = editor.getState(),
+    normalized = normalizeAssetName(value)
+  if (!normalized) return 'Dê um nome com até 48 letras ou números.'
+  if (assets?.some((asset) => asset.id !== state.content.id && asset.name === normalized))
+    return 'Você já tem uma criação com esse nome. Experimente outro.'
+  if (state.content.name !== normalized) state.commit({ ...state.saveSnapshot(), name: normalized })
+  return null
+}
+
 export function SceneProjectName({
   name,
   editor,
@@ -86,22 +109,11 @@ export function SceneProjectName({
           event.preventDefault()
           const value = String(new FormData(event.currentTarget).get('name') ?? '')
           const rename = () => {
-            const state = editor.getState(),
-              normalized = normalizeAssetName(value)
-            if (!normalized) {
-              setError('Dê um nome com até 48 letras ou números.')
+            const failure = applySceneProjectName(editor, value, app?.gallery.getState().assets)
+            if (failure) {
+              setError(failure)
               return
             }
-            if (
-              app?.gallery
-                .getState()
-                .assets.some((asset) => asset.id !== state.content.id && asset.name === normalized)
-            ) {
-              setError('Você já tem uma criação com esse nome. Experimente outro.')
-              return
-            }
-            if (state.content.name !== normalized)
-              state.commit({ ...state.saveSnapshot(), name: normalized })
             setError(null)
             if (disclosure.current) {
               disclosure.current.open = false

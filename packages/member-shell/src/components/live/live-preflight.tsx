@@ -6,18 +6,8 @@ import { useEffect, useRef, useState } from 'react'
 import { recordDevicePassed } from '../../lib/live/device-check'
 import { canShareLiveTab, friendlyDeviceError } from '../../lib/live/device-errors'
 
-/**
- * Teste local: testar um aparelho nunca o envia à sala. `open` mostra o teste direto (encontro
- * marcado, porta da sala); sem ele, fica recolhido em "Preparar meu navegador".
- */
-export function LivePreflight({
-  open = false,
-  teacher = false,
-}: {
-  open?: boolean
-  /** Quem conduz lê o aviso da aba do jeito dela: é a demonstração que não dá para mostrar. */
-  teacher?: boolean
-}) {
+/** O teste local do microfone e da câmera: nada sai do computador, e sair da tela desliga tudo. */
+export function useLivePreflight() {
   const video = useRef<HTMLVideoElement>(null)
   const stream = useRef<MediaStream | null>(null)
   const generation = useRef(0)
@@ -27,7 +17,7 @@ export function LivePreflight({
   const [preview, setPreview] = useState(false)
   const [level, setLevel] = useState<number | null>(null)
   const [busy, setBusy] = useState(false)
-  const [tabSharing, setTabSharing] = useState<boolean | null>(null)
+  const [failed, setFailed] = useState<'microphone' | 'camera' | null>(null)
   const stop = () => {
     generation.current += 1
     for (const track of stream.current?.getTracks() ?? []) track.stop()
@@ -44,7 +34,6 @@ export function LivePreflight({
   }
   // biome-ignore lint/correctness/useExhaustiveDependencies: stop só mexe em refs; roda uma vez ao sair.
   useEffect(() => () => stop(), [])
-  useEffect(() => setTabSharing(canShareLiveTab()), [])
   /** Um medidor de volume: a criança vê o microfone ouvindo, sem nada sair do computador. */
   function listen(next: MediaStream) {
     try {
@@ -74,6 +63,7 @@ export function LivePreflight({
     stop()
     const attempt = ++generation.current
     setBusy(true)
+    setFailed(null)
     try {
       if (!navigator.mediaDevices?.getUserMedia)
         throw new Error('Abra num navegador atualizado, como o Chrome ou o Edge.')
@@ -97,12 +87,33 @@ export function LivePreflight({
           : 'Fale alguma coisa: a barrinha mexe quando o microfone ouve você. Nada vai para a turma.',
       )
     } catch (cause) {
-      if (attempt === generation.current)
-        setStatus(friendlyDeviceError(cause, kind === 'audio' ? 'microphone' : 'camera'))
+      if (attempt === generation.current) {
+        const device = kind === 'audio' ? 'microphone' : 'camera'
+        setFailed(device)
+        setStatus(friendlyDeviceError(cause, device))
+      }
     } finally {
       if (attempt === generation.current) setBusy(false)
     }
   }
+  return { video, status, setStatus, preview, level, busy, failed, stop, test }
+}
+
+/**
+ * Teste local: testar um aparelho nunca o envia à sala. `open` mostra o teste direto (encontro
+ * marcado, porta da sala); sem ele, fica recolhido em "Preparar meu navegador".
+ */
+export function LivePreflight({
+  open = false,
+  teacher = false,
+}: {
+  open?: boolean
+  /** Quem conduz lê o aviso da aba do jeito dela: é a demonstração que não dá para mostrar. */
+  teacher?: boolean
+}) {
+  const { video, status, setStatus, preview, level, busy, stop, test } = useLivePreflight()
+  const [tabSharing, setTabSharing] = useState<boolean | null>(null)
+  useEffect(() => setTabSharing(canShareLiveTab()), [])
   const body = (
     <div className={open ? 'space-y-3' : 'mt-4 space-y-3'}>
       {tabSharing === false ? (

@@ -27,6 +27,13 @@ export class CustomerTicketCursorInvalidError extends DomainError {
     super(message)
   }
 }
+/** Fila do cliente (lote 6) junto de `purpose`/`category` que apontam para outro lugar. */
+export class CustomerTicketQueueMismatchError extends DomainError {
+  readonly code = 'CUSTOMER_TICKET_QUEUE_MISMATCH'
+  constructor(message = 'O assunto escolhido não combina com o canal ou a categoria do chamado') {
+    super(message)
+  }
+}
 export class TicketCursorInvalidError extends DomainError {
   readonly code = 'TICKET_CURSOR_INVALID'
   constructor(message = 'Cursor da fila inválido; atualize a lista e tente novamente') {
@@ -50,6 +57,26 @@ export class ConcurrencyConflictError extends DomainError {
 export class ConnectionNotConnectedError extends DomainError {
   readonly code = 'CONNECTION_NOT_CONNECTED'
   constructor(message = 'A caixa do Gmail não está conectada — conecte em Configurações') {
+    super(message)
+  }
+}
+/** P1-14: caso protegido nunca passa pela IA (resumo, rascunho, classificação ou resposta). */
+export class TicketProtectedError extends DomainError {
+  readonly code = 'TICKET_PROTECTED'
+  constructor(message = 'Caso protegido: atendimento só por pessoas da equipe autorizada, sem IA') {
+    super(message)
+  }
+}
+/** Operação que não vale para o estado atual do chamado (ex.: afastar num caso comum). */
+export class InvalidTicketStateError extends DomainError {
+  readonly code = 'INVALID_TICKET_STATE'
+}
+/** P1-14: relato da criança não tem canal de resposta; a equipe registra notas internas. */
+export class LearnerReportReplyError extends DomainError {
+  readonly code = 'LEARNER_REPORT_NO_REPLY'
+  constructor(
+    message = 'Relato da criança: registre notas internas e siga o procedimento do caso protegido',
+  ) {
     super(message)
   }
 }
@@ -78,7 +105,33 @@ export class GmailNotConfiguredError extends DomainError {
 }
 export class AiNotConfiguredError extends DomainError {
   readonly code = 'AI_NOT_CONFIGURED'
-  constructor(message = 'IA não configurada (OPENROUTER_API_KEY)') {
+  constructor(message = 'IA não configurada') {
+    super(message)
+  }
+}
+
+// ── Operação da equipe (filas, ausências, "Passar para") ─────────────────────
+export class TeamInputInvalidError extends DomainError {
+  readonly code = 'TEAM_INPUT_INVALID'
+  constructor(message = 'Dados da equipe inválidos') {
+    super(message)
+  }
+}
+export class WeeklyReviewClosedError extends DomainError {
+  readonly code = 'WEEKLY_REVIEW_CLOSED'
+  constructor(message = 'Esta semana já foi fechada.') {
+    super(message)
+  }
+}
+export class WeeklyAgreementNotFoundError extends DomainError {
+  readonly code = 'WEEKLY_AGREEMENT_NOT_FOUND'
+  constructor(message = 'Combinado não encontrado.') {
+    super(message)
+  }
+}
+export class TeamAbsenceNotFoundError extends DomainError {
+  readonly code = 'TEAM_ABSENCE_NOT_FOUND'
+  constructor(message = 'Ausência não encontrada') {
     super(message)
   }
 }

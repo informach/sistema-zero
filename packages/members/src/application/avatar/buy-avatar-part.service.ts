@@ -36,8 +36,8 @@ export interface BuyAvatarPartResult {
 export class BuyAvatarPartService {
   constructor(
     private readonly avatar: AvatarRepository,
-    private readonly coins: GamificationRepository,
-    private readonly gamification: AwardGamificationService,
+    private readonly coins: Pick<GamificationRepository, 'getBalance' | 'spendCoins'>,
+    private readonly gamification: Pick<AwardGamificationService, 'awardAvatarPartBuy'>,
     private readonly clock: () => Date,
   ) {}
 

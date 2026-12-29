@@ -71,7 +71,7 @@ export const PRO_BUILD_LIMITS = STUDIO_PRO_BUILD_LIMITS
 export { InvalidBuildRequestError } from '@sistemazero/core/studio'
 
 /**
- * O pedido de `/v1/build` e `/v1/preflight`. A cópia do motor 2D de um jogo convertido para o Pro
+ * O pedido de `/v1/build` e `/v1/preflight`. A cópia do motor 2D ou 3D de um jogo convertido para o Pro
  * (`public/sz-ext/<id>.js`, perto de 400 mil caracteres) passa do teto de 256 mil por arquivo; uma
  * cópia publicada intacta (sha256 do inventário do core, no caminho dela) é da plataforma e fica
  * fora do orçamento do autor. O envelope continua limitado pelos bytes lidos do corpo.
@@ -217,7 +217,7 @@ export const normalizeBuildPath = normalizeStudioProBuildPath
 function trustedDependencies(templateId: ProTemplateId, resolved?: StudioProRemoteDependencies) {
   const template = studioProTemplate(templateId)
   const dependencies: Record<string, string> = {}
-  const devDependencies: Record<string, string> = { vite: '8.1.6' }
+  const devDependencies: Record<string, string> = { vite: '8.1.7' }
   if (templateId === 'vanilla-vite' || template?.kitVersion) devDependencies.typescript = '5.9.3'
   if (template?.engine === 'phaser') dependencies.phaser = '3.90.0'
   if (templateId === 'react-ts') {

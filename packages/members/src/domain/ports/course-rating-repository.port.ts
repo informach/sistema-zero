@@ -1,3 +1,4 @@
+import type { LessonFactKind } from '../learning/legacy-lesson-fact-kind'
 import type { CourseFeedbackAnswers, CourseRating } from '../rating/course-rating'
 
 export interface CourseRatingUpsert {
@@ -26,6 +27,8 @@ export interface CourseRatingRepository {
     courseId: string,
     fields: CourseRatingUpsert,
     now: Date,
+    /** Dono qualificado (Jornada única). */
+    subjectKind: LessonFactKind,
   ): Promise<CourseRating>
   /**
    * Classificações que um aluno deu, mais recentes primeiro, com o curso resolvido

@@ -1,0 +1,609 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 181,
+      "y": 132,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1414,
+      "y": 301,
+      "escala": 0.83
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1680,
+      "y": 253,
+      "escala": 0.92
+    },
+    {
+      "id": "zappy",
+      "x": 1124,
+      "y": 58,
+      "escala": 0.64,
+      "de": {
+        "fala": "Então a metade é",
+        "offset": -0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Olha esta outra mesa"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-lado-azul",
+      "id": "lado-azul",
+      "x": 430,
+      "y": 429,
+      "escala": 1
+    },
+    {
+      "arte": "clube-vila-lado-verde",
+      "id": "lado-verde",
+      "x": 884,
+      "y": 429,
+      "escala": 1
+    },
+    {
+      "arte": "clube-vila-grupo-8",
+      "id": "grupo-8",
+      "x": 752,
+      "y": 109,
+      "escala": 1,
+      "de": "oito fichas",
+      "ate": "Olha esta outra mesa"
+    },
+    {
+      "arte": "clube-vila-grupo-6",
+      "id": "grupo-6",
+      "x": 752,
+      "y": 109,
+      "escala": 1,
+      "de": "Olha esta outra mesa"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-8-0",
+      "x": 449,
+      "y": 264,
+      "escala": 0.77,
+      "ate": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "dar uma ficha",
+            "offset": 0.1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 459,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-8-1",
+      "x": 551,
+      "y": 264,
+      "escala": 0.77,
+      "ate": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "para cada lado",
+            "offset": 0.09,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 913,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-8-2",
+      "x": 653,
+      "y": 264,
+      "escala": 0.77,
+      "ate": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "de novo e de novo",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 545,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-8-3",
+      "x": 755,
+      "y": 264,
+      "escala": 0.77,
+      "ate": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "de novo e de novo",
+            "offset": 1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 999,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-8-4",
+      "x": 857,
+      "y": 264,
+      "escala": 0.77,
+      "ate": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma para a azul",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 631,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-8-5",
+      "x": 959,
+      "y": 264,
+      "escala": 0.77,
+      "ate": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma para a verde",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1085,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-8-6",
+      "x": 1061,
+      "y": 264,
+      "escala": 0.77,
+      "ate": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "assim por diante",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 717,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-8-7",
+      "x": 1163,
+      "y": 264,
+      "escala": 0.77,
+      "ate": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "assim por diante",
+            "offset": 0.68,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1171,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-grupo-4",
+      "id": "equipe-0-8",
+      "x": 532,
+      "y": 746,
+      "escala": 0.91,
+      "de": "Pronto quatro",
+      "ate": "Olha esta outra mesa"
+    },
+    {
+      "arte": "clube-vila-grupo-4",
+      "id": "equipe-1-8",
+      "x": 986,
+      "y": 746,
+      "escala": 0.91,
+      "de": "Pronto quatro",
+      "ate": "Olha esta outra mesa"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-6-0",
+      "x": 551,
+      "y": 264,
+      "escala": 0.77,
+      "de": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "Três para cada lado",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 501,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-6-1",
+      "x": 653,
+      "y": 264,
+      "escala": 0.77,
+      "de": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "Três para cada lado",
+            "offset": 0.35,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 955,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-6-2",
+      "x": 755,
+      "y": 264,
+      "escala": 0.77,
+      "de": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "Três para cada lado",
+            "offset": 0.7,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 587,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-6-3",
+      "x": 857,
+      "y": 264,
+      "escala": 0.77,
+      "de": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "Três para cada lado",
+            "offset": 1.0499999999999998,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1041,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-6-4",
+      "x": 959,
+      "y": 264,
+      "escala": 0.77,
+      "de": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "Três para cada lado",
+            "offset": 1.4,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 673,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "gincana-6-5",
+      "x": 1061,
+      "y": 264,
+      "escala": 0.77,
+      "de": "Olha esta outra mesa",
+      "mover": [
+        {
+          "em": {
+            "fala": "Três para cada lado",
+            "offset": 1.75,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1127,
+          "y": 581,
+          "duracao": 0.53,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-grupo-3",
+      "id": "equipe-0-6",
+      "x": 532,
+      "y": 746,
+      "escala": 0.91,
+      "de": "O todo mudou"
+    },
+    {
+      "arte": "clube-vila-grupo-3",
+      "id": "equipe-1-6",
+      "x": 986,
+      "y": 746,
+      "escala": 0.91,
+      "de": "O todo mudou"
+    },
+    {
+      "arte": "clube-vila-contorno-metade",
+      "id": "contorno-metade",
+      "x": 416,
+      "y": 421,
+      "escala": 1,
+      "de": "cada parte é a metade",
+      "ate": "depende de quantas"
+    },
+    {
+      "arte": "clube-vila-metade",
+      "id": "metade",
+      "x": 436,
+      "y": 295,
+      "escala": 1,
+      "de": "cada parte é a metade",
+      "ate": "depende de quantas"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "lado-azul",
+      "plano": "detalhe",
+      "zoom": 1.19,
+      "centroX": 862,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Um jeito bom",
+      "ate": "Quando a gente reparte",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.52,
+      "pose": "apresentar",
+      "segundos": 1.75
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "duas equipes",
+      "pose": "cara-curiosa",
+      "segundos": 2.45
+    },
+    {
+      "ator": "helena",
+      "em": "Como dá para dividir",
+      "pose": "escuta",
+      "segundos": 2.62,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Como dá para dividir",
+      "pose": "pensar",
+      "segundos": 3.37,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Como dá para dividir",
+      "pose": "cara-curiosa",
+      "segundos": 3.48,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "cada parte é a metade",
+      "pose": "apresentar",
+      "segundos": 1.67,
+      "alvo": "lado-azul"
+    },
+    {
+      "ator": "helena",
+      "em": "Nem sempre",
+      "pose": "cara-curiosa",
+      "segundos": 1.51
+    },
+    {
+      "ator": "helena",
+      "em": "Qual é a metade de seis",
+      "pose": "escuta",
+      "segundos": 4.23,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Três Três",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 2.96
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Qual é a metade de seis",
+      "pose": "pensar",
+      "segundos": 4.23,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Três Três",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 2.96
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Qual é a metade de seis",
+      "pose": "pensar",
+      "segundos": 4.23,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Três Três",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 2.96
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Contar as fichas da gincana.",
+      "ilustracao": "grupo-8"
+    },
+    {
+      "acao": "Reconhecer o círculo da equipe azul.",
+      "ilustracao": "lado-azul"
+    },
+    {
+      "acao": "Reconhecer o triângulo verde.",
+      "ilustracao": "lado-verde"
+    },
+    {
+      "acao": "Conferir as quantidades iguais.",
+      "ilustracao": "equipe-0-8"
+    },
+    {
+      "acao": "Nomear a metade.",
+      "ilustracao": "metade"
+    },
+    {
+      "acao": "Mudar o total e prever o resultado.",
+      "ilustracao": "grupo-6"
+    },
+    {
+      "acao": "Conferir a metade de seis.",
+      "ilustracao": "equipe-1-6"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então a metade é sempre quatro?",
+      "tomada": "fala-zappy-exp-fin-5"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "bc1988cdbe9b25467954a166923c30301ccb941241d2f4a58df3fa66c3157a8e",
+    "tempos": [
+      [12.95, 12.95],
+      [13.46, 13.38],
+      [13.69, 13.75],
+      [14.44, 14.13],
+      [14.47, 14.31],
+      [14.67, 14.67],
+      [42.92, 42.92],
+      [43.48, 43.34],
+      [43.8, 43.8]
+    ]
+  }
+}

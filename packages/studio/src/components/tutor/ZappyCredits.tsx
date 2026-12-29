@@ -1,4 +1,5 @@
 import { type AiCreditsView, resolveAiCredits } from '@sistemazero/core/ai-credits'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { cn } from '#ui'
 
@@ -19,10 +20,15 @@ export function ZappyCredits({
   credits?: AiCreditsView | null
   audience?: 'kids' | 'adult'
 }): JSX.Element | null {
+  const kids = usePecasDoKids()
   const adulto = audience === 'adult'
   if (credits?.studioSource === 'openrouter')
     return (
-      <div className="border-sz-border border-b px-4 py-1.5 text-xs text-sz-fg-mute">
+      <div
+        className={
+          kids ? 'sz-zappy__linha' : 'border-sz-border border-b px-4 py-1.5 text-xs text-sz-fg-mute'
+        }
+      >
         {adulto
           ? 'Fonte no Estúdio: a sua conexão OpenRouter. O Pensa usa os créditos da sua conta.'
           : 'Fonte no Estúdio: OpenRouter do responsável. O Pensa usa a franquia da família.'}
@@ -32,15 +38,22 @@ export function ZappyCredits({
   if (meter.state === 'unknown') return null
   const alerta = meter.state === 'low' || meter.state === 'exhausted'
   return (
-    <div className="border-sz-border border-b px-4 py-1.5">
+    <div className={kids ? 'sz-zappy__linha' : 'border-sz-border border-b px-4 py-1.5'}>
       <span
         // Âmbar, nunca vermelho: acabar a ajuda não é falha, é uma fronteira.
-        className={cn('text-xs', alerta ? 'font-bold text-sz-warn' : 'text-sz-fg-mute')}
+        className={
+          kids
+            ? cn('sz-zappy__conta', alerta && 'sz-zappy__conta--pouca')
+            : cn('text-xs', alerta ? 'font-bold text-sz-warn' : 'text-sz-fg-mute')
+        }
       >
         <span className="sr-only">{meter.ariaLabel}</span>
-        <span aria-hidden="true">{meter.inline}</span>
+        <span aria-hidden="true">
+          {/* O desenho do aviso já diz: no Kids, sem o emoji do começo. */}
+          {kids ? meter.inline.replace(/^[^\p{L}\p{N}]+/u, '') : meter.inline}
+        </span>
       </span>
-      <p className="text-xs text-sz-fg-mute">
+      <p className={kids ? undefined : 'text-xs text-sz-fg-mute'}>
         {adulto
           ? 'Vale para o Zappy e o Pensa.'
           : 'Franquia da família, compartilhada entre Pensa e Zappy no Estúdio.'}

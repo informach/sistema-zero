@@ -1,0 +1,39 @@
+{
+  "finding": "F13",
+  "environment": "staging",
+  "deployment": {
+    "service": "helpdesk",
+    "id": "278c30e4-49cf-430e-ac91-01af5e844196",
+    "sha": "be09bb420aa4fe57ba85e4535a7167381bbf6bee",
+    "status": "SUCCESS"
+  },
+  "before": [
+    {
+      "at": "2026-12-10T13:08:38.207519Z",
+      "calls": 8443498,
+      "totalMs": 79358921.3,
+      "activeJobs": 0
+    },
+    {
+      "at": "2026-12-10T13:08:47.177568Z",
+      "calls": 8443510,
+      "totalMs": 79361963.28,
+      "activeJobs": 0
+    }
+  ],
+  "after": [
+    {
+      "at": "2026-12-10T13:38:32.178472Z",
+      "calls": 8446900,
+      "totalMs": 79509513.61,
+      "activeJobs": 0
+    },
+    {
+      "at": "2026-12-10T13:38:45.614512Z",
+      "calls": 8446900,
+      "totalMs": 79509513.61,
+      "activeJobs": 0
+    }
+  ],
+  "note": "Contadores históricos da mesma instrução pg_stat_statements e fila vazia. Antes: 12 locks em 8,970049 s; depois: nenhum lock adicional em 13,436040 s. Sem reset de estatísticas nem carga induzida. Não são percentis de usuários. Caminho com trabalho coberto pela suíte SQL, não por envio real de mensagens."
+}

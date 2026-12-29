@@ -17,6 +17,7 @@ import {
   liveRecordingJobs,
   liveWorkspaces,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 import { ensureCourseTables } from './live-course-rows'
 import { prepareTestDatabase } from './test-database'
 
@@ -54,6 +55,7 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     audience?: 'adult' | 'kids'
     status?: 'draft' | 'published' | 'archived'
     title?: string
+    liveCohortEligible?: boolean
   }) {
     const id = randomUUID()
     created.courses.push(id)
@@ -64,7 +66,10 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
       values
         (${id}, 0, ${`curso-${id}`}, ${input.title ?? 'Oficina SQL'}, ${input.status ?? 'published'},
          ${input.audience ?? 'kids'}, 'iniciante', '2d', 'reward', false, false,
-         ${JSON.stringify({ modality: input.modality })}::jsonb, now(), now())`
+         ${JSON.stringify({
+           modality: input.modality,
+           ...(input.liveCohortEligible ? { liveCohortEligible: true } : {}),
+         })}::jsonb, now(), now())`
     // When the `modality` column exists (course side, migration 0113) it is the authority.
     const [column] = await connection.sql`
       select 1 from information_schema.columns
@@ -137,15 +142,20 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     const recorded = await course({ modality: 'recorded' })
     const adult = await course({ modality: 'live', audience: 'adult' })
     const archived = await course({ modality: 'live', status: 'archived' })
+    const marked = await course({ modality: 'recorded', liveCohortEligible: true })
     const found = (await repository.findCourse(live.id))!
     expect(found).toMatchObject({ modality: 'live', status: 'published', audience: 'kids' })
     expect(found.lessons.map((lesson) => lesson.id)).toEqual(live.lessons)
     expect((await repository.findCourse(recorded.id))?.modality).toBe('recorded')
     expect(await repository.findCourse(randomUUID())).toBeNull()
-    const ids = [live.id, recorded.id, adult.id, archived.id]
+    const ids = [live.id, recorded.id, adult.id, archived.id, marked.id]
+    // Cursos de turma: os ao vivo e o gravado marcado "pode ser usado em turma ao vivo".
     expect((await repository.listLiveCourses({ ids })).map((item) => item.id).sort()).toEqual(
-      [live.id, adult.id].sort(),
+      [live.id, adult.id, marked.id].sort(),
     )
+    expect((await repository.findCourse(marked.id))?.cohortSource).toBe('recorded')
+    expect((await repository.findCourse(recorded.id))?.cohortSource).toBeNull()
+    expect(found.cohortSource).toBe('live')
     expect(
       (await repository.listLiveCourses({ ids, audience: 'adult' })).map((item) => item.id),
     ).toEqual([adult.id])
@@ -153,15 +163,22 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     // Parts: the published structure, or the single default part (the lesson id).
     const sections: string[] = [randomUUID(), randomUUID()]
     await structure(live.lessons[0]!, sections)
+    const [stored] = await connection.sql<{ revision: string }[]>`
+      select revision from members.lesson_structures where lesson_id = ${live.lessons[0]!}`
+    const revision = stored?.revision ?? null
     expect(await repository.lessonSections(live.lessons[0]!)).toEqual({
       lessonId: live.lessons[0]!,
       courseId: live.id,
       published: true,
       sectionIds: sections,
+      // O plano de conteúdo do encontro fixa esta revisão e mostra os títulos.
+      structureRevision: revision,
+      sectionTitles: ['Parte', 'Parte'],
     })
-    expect((await repository.lessonSections(live.lessons[1]!))?.sectionIds).toEqual([
-      live.lessons[1]!,
-    ])
+    const single = await repository.lessonSections(live.lessons[1]!)
+    expect(single?.sectionIds).toEqual([live.lessons[1]!])
+    expect(single?.structureRevision).toBeNull()
+    expect(single?.sectionTitles).toHaveLength(1)
     expect((await repository.lessonSections(live.draft))?.published).toBe(false)
     expect(await repository.lessonSections(randomUUID())).toBeNull()
     // Studio blocks: seed, trimmed chain and curation; nothing else counts.
@@ -383,6 +400,7 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
       ...port,
       lessonSections: port.lessonSections.bind(port),
       studioBlock: port.studioBlock.bind(port),
+      studioBlocks: port.studioBlocks.bind(port),
       listLiveCourses: port.listLiveCourses.bind(port),
       findCourse: async (id: string) => {
         const found = await port.findCourse(id)
@@ -607,6 +625,11 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
         .where(eq(liveRecordingJobs.occurrenceId, session.occurrenceId))
       expect(job?.segments).toHaveLength(2)
       expect(JSON.stringify(job?.segments)).not.toContain('"key"')
+      await syntheticRecordingAdmission(
+        repository,
+        session.occurrenceId,
+        new Date('2026-11-07T17:00:00Z'),
+      )
       const recording = await service.setRecordingState(session.occurrenceId, {
         state: 'review',
         storageKey: `live/recordings/${session.occurrenceId}/${jobId}/1/replay.mp4`,

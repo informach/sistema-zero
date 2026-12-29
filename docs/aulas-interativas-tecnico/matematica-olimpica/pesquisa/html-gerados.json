@@ -1,0 +1,72 @@
+[
+  {
+    "band": "explorador",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "explorador",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "construtor",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "construtor",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "inventor",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "inventor",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "arquiteto",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "arquiteto",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "visionario",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "visionario",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.pdf"
+  }
+]

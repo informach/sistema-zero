@@ -163,6 +163,7 @@ const nextConfig: NextConfig = {
   // Pacotes workspace com TS cru (componentes/BFF compartilhados) — transpilar junto.
   // three: recomendação oficial do react-three-fiber p/ Next 13.1+ (livro 3D do e-book).
   transpilePackages: [
+    '@sistemazero/ai-contracts',
     '@sistemazero/ui',
     '@sistemazero/member-shell',
     '@sistemazero/arquipelago-contracts',
@@ -177,6 +178,11 @@ const nextConfig: NextConfig = {
     '@sistemazero/molda-cenarios-motor',
     'three',
   ],
+  // O acesso direto ao Estúdio em rede de alta latência esperava dezenas de
+  // arquivos em sequência. Agrupe os menores sem antecipar o editor ou os modos.
+  experimental: {
+    turbopackChunking: { minChunkSize: 220_000, maxMergeChunkSize: 700_000 },
+  },
   turbopack: {
     // Turbopack no Windows ainda não aceita um caminho absoluto `C:\...` no
     // alias; esta pasta é o link do workspace para a mesma raiz calculada acima.
@@ -205,6 +211,18 @@ const nextConfig: NextConfig = {
           {
             key: 'Permissions-Policy',
             value: 'camera=(self), microphone=(self), display-capture=(self), geolocation=()',
+          },
+        ],
+      },
+      // Lote K (K1): a câmera lê o QR do crachá na entrada do tablet da escola. Só nesta página, que
+      // o tablet sempre abre como documento novo (o adulto que prepara, o "Sair" e a saída sozinha
+      // carregam a página inteira de novo), como a regra acima.
+      {
+        source: '/escola/entrar',
+        headers: [
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(self), microphone=(self), geolocation=()',
           },
         ],
       },
@@ -288,6 +306,14 @@ const nextConfig: NextConfig = {
         // Every generated artwork URL includes its content hash.
         source: '/edisvg/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        // Ilustrações, marca e mapas também mudam sem mudar de nome. No dia, a tela usa o que já
+        // baixou; na semana seguinte, mostra a guardada e confere a nova por trás.
+        source: '/:pasta(ilustra|marca|mapas|jornada|kids)/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+        ],
       },
       {
         // Áudios e moeda da pasta pública mudam

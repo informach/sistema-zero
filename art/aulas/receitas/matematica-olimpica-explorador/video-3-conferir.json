@@ -1,0 +1,211 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 211,
+      "y": 145,
+      "escala": 1.13
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1643,
+      "y": 180,
+      "escala": 1.07
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-piso",
+      "id": "base",
+      "x": 733,
+      "y": 471,
+      "escala": 1.27
+    },
+    {
+      "arte": "clube-detetive-piso",
+      "id": "cobertura",
+      "x": 733,
+      "y": 344,
+      "escala": 1.27,
+      "mover": [
+        {
+          "em": "Tem um bloquinho",
+          "x": 733,
+          "y": 44,
+          "duracao": 0.84,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-7",
+      "id": "palpite",
+      "x": 1278,
+      "y": 155,
+      "escala": 1.15,
+      "de": "deu sete",
+      "ate": "contou só"
+    },
+    {
+      "arte": "clube-detetive-achado",
+      "id": "revelar",
+      "x": 733,
+      "y": 471,
+      "escala": 1.27,
+      "de": "lá atrás",
+      "ate": "Contando por"
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "piso-166",
+      "x": 524,
+      "y": 166,
+      "escala": 1.06,
+      "de": "quatro em cima",
+      "ate": "Então num bloco"
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "piso-624",
+      "x": 524,
+      "y": 624,
+      "escala": 1.06,
+      "de": "quatro embaixo",
+      "ate": "Então num bloco"
+    },
+    {
+      "arte": "clube-detetive-cubos-8",
+      "id": "soma",
+      "x": 1287,
+      "y": 415,
+      "escala": 1.41,
+      "de": "embaixo oito",
+      "ate": "Então num bloco"
+    },
+    {
+      "arte": "clube-detetive-achado",
+      "id": "escondido",
+      "x": 733,
+      "y": 471,
+      "escala": 1.27,
+      "de": {
+        "fala": "Lá no fundo",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-seta-achado",
+      "id": "onde",
+      "x": 712,
+      "y": 499,
+      "escala": 0.85,
+      "de": {
+        "fala": "Lá no fundo",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "montou um cubo",
+      "pose": "apresentar",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": "Será que são",
+      "pose": "escuta",
+      "segundos": 3.1,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Será que são",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 2.64,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Então num bloco",
+      "pose": "apresentar",
+      "segundos": 1.72
+    },
+    {
+      "ator": "helena",
+      "em": "o lugar do bloquinho",
+      "pose": "escuta",
+      "segundos": 3.4,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Aponte na",
+      "pose": "pensar",
+      "segundos": 2.76,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Contar os cubos visíveis pelo canto.",
+      "ilustracao": "base"
+    },
+    {
+      "acao": "Dedé chega a sete e dá tempo de conferir.",
+      "ilustracao": "palpite"
+    },
+    {
+      "acao": "Levantar a parte de cima para ver a de baixo.",
+      "ilustracao": "cobertura"
+    },
+    {
+      "acao": "Revelar o lugar do cubo escondido depois da participação.",
+      "ilustracao": "onde"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Eu contei e deu sete bloquinhos!",
+      "tomada": "fala-dede-exp-mat-3"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "b8b0c79a3572cb5cf0198325aa1092b53dd8046948ecbf6a7c2f0d8e62de1927",
+    "tempos": [
+      [5.83, 5.83],
+      [6.24, 6.34],
+      [6.27, 6.82],
+      [7.13, 6.98],
+      [7.38, 7.31],
+      [7.72, 7.72],
+      [8.28, 8.25],
+      [8.75, 8.48],
+      [9.17, 9.26],
+      [9.84, 9.45],
+      [9.92, 9.75],
+      [10.12, 10.12]
+    ]
+  }
+}

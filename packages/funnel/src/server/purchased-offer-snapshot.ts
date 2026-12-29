@@ -22,6 +22,17 @@ export interface PurchasedOfferSnapshotV1 {
   currency: 'BRL'
   guaranteeDays: number | null
   termsVersion: string
+  /**
+   * Lote 15 (troca na hora): o crédito do período já pago do plano trocado, descontado só da
+   * PRIMEIRA cobrança da assinatura nova (`chargedPriceCents = listPriceCents − discountCents −
+   * planChangeCreditCents`; a recorrência vem cheia). Ausente nas compras sem troca.
+   */
+  planChangeCreditCents?: number
+  /**
+   * Lote 15 (renovação antecipada dos 6 meses): o members ancora o período novo no fim do atual
+   * da MESMA oferta (`stackOnActiveSameOffer` no grant). Ausente = como sempre.
+   */
+  stackOnActiveSameOffer?: true
 }
 
 export class InvalidPurchasedOfferSnapshotError extends Error {
@@ -43,8 +54,16 @@ export function termsVersionForFunnel(funnel: string | null): string {
  */
 export function createPurchasedOfferSnapshot(
   charge: ResolvedCharge,
-  input: { termsVersion: string; annualUpfront?: boolean },
+  input: {
+    termsVersion: string
+    annualUpfront?: boolean
+    /** Lote 15: o crédito da troca na hora (só na assinatura, sem cupom). */
+    planChangeCreditCents?: number
+    /** Lote 15: a renovação antecipada (o período novo começa no fim do atual). */
+    stackOnActiveSameOffer?: boolean
+  },
 ): PurchasedOfferSnapshotV1 {
+  const credit = input.planChangeCreditCents ?? 0
   const snapshot: PurchasedOfferSnapshotV1 = input.annualUpfront
     ? {
         version: 1,
@@ -80,6 +99,11 @@ export function createPurchasedOfferSnapshot(
         guaranteeDays: charge.guaranteeDays,
         termsVersion: input.termsVersion,
       }
+  if (credit > 0) {
+    snapshot.planChangeCreditCents = credit
+    snapshot.chargedPriceCents = charge.amountInCents - credit
+  }
+  if (input.stackOnActiveSameOffer) snapshot.stackOnActiveSameOffer = true
 
   const parsed = parsePurchasedOfferSnapshot(snapshot)
   if (!parsed) throw new InvalidPurchasedOfferSnapshotError()
@@ -97,7 +121,16 @@ export function parsePurchasedOfferSnapshot(value: unknown): PurchasedOfferSnaps
   if (typeof s.termsVersion !== 'string' || !s.termsVersion) return null
   if (!positiveInteger(s.listPriceCents) || !positiveInteger(s.chargedPriceCents)) return null
   if (!nonNegativeInteger(s.discountCents)) return null
-  if ((s.listPriceCents as number) - (s.discountCents as number) !== s.chargedPriceCents) {
+  // Lote 15: o crédito da troca na hora só existe na assinatura, e é positivo quando presente.
+  const credit = s.planChangeCreditCents
+  if (credit !== undefined && (!positiveInteger(credit) || s.pricingMode !== 'subscription'))
+    return null
+  if (s.stackOnActiveSameOffer !== undefined && s.stackOnActiveSameOffer !== true) return null
+  const creditCents = typeof credit === 'number' ? credit : 0
+  if (
+    (s.listPriceCents as number) - (s.discountCents as number) - creditCents !==
+    s.chargedPriceCents
+  ) {
     return null
   }
   if (s.couponCode !== null && (typeof s.couponCode !== 'string' || !s.couponCode)) return null

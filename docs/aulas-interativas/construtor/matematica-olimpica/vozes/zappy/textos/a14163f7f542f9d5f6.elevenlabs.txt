@@ -1,0 +1,1 @@
+[engaging, conversational voice] O robô vai da casa C1 até a casa F4 e anda uma casa por vez. Quantos passos tem o caminho mais curto?

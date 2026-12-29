@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
+import { expandPintaMapOptions, setPintaMapPanelsOpen } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const directory = resolve(root, '.tmp/pinta-terrain-e2e')
@@ -76,30 +77,31 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   const cdp = await page.context().newCDPSession(page)
   const cpuSlowdown = Number(info.project.metadata.cpuSlowdown ?? 1)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown })
-  await page.goto(`/?namespace=terrain-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=terrain-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'terrenos.pinta.json'))
   const open = page.getByRole('button', {
-    name: 'Abrir terrenos-em-duas-folhas (Mapa)',
+    name: 'Abrir terrenos-em-duas-folhas',
     exact: true,
   })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   await page.getByLabel('Terreno', { exact: true }).selectOption({ label: 'Terra e grama' })
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   const tool = (name: string) => page.getByRole('button', { name, exact: true }).click()
   const chooseColor = async (color: string) => {
+    if (isMobile) await setPintaMapPanelsOpen(page, true)
     const input = page.getByLabel('Cor para pintar o terreno', { exact: true })
     if (!(await input.isVisible()))
       await page.getByText('Preparar as peças do terreno', { exact: true }).click()
     await input.selectOption(color)
   }
   const point = async (col: number, row: number) => {
+    if (isMobile) await setPintaMapPanelsOpen(page, false)
     await canvas.scrollIntoViewIfNeeded()
     const bounds = await canvas.boundingBox()
     if (!bounds) throw new Error('Grade visível esperada')
@@ -147,16 +149,19 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   await tool('Refazer')
   expect(map(await backup(page)).layers).toEqual(map(line).layers)
   await tool('Desfazer')
+  if (isMobile) await setPintaMapPanelsOpen(page, true)
   await page.getByLabel('Variação', { exact: true }).fill('37')
   await tool('Retângulo')
   await drag([1, 1], [6, 5])
   const rectangle = await backup(page)
   assertSeams(rectangle, 0)
   await tool('Desfazer')
+  if (isMobile) await setPintaMapPanelsOpen(page, true)
   await page.getByLabel('Variação', { exact: true }).fill('38')
   await drag([1, 1], [6, 5])
   expect(map(await backup(page)).layers).not.toEqual(map(rectangle).layers)
   await tool('Desfazer')
+  if (isMobile) await setPintaMapPanelsOpen(page, true)
   await page.getByLabel('Variação', { exact: true }).fill('37')
   await drag([1, 1], [6, 5])
   expect(map(await backup(page)).layers).toEqual(map(rectangle).layers)
@@ -189,6 +194,7 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   assertSeams(filled, 0)
   expect(map(filled).layers[0]!.cells.every((cell) => cell >= 0)).toBe(true)
   const land = map(filled).layers[0]
+  if (isMobile) await setPintaMapPanelsOpen(page, true)
   await tool('Lago')
   await page.getByLabel('Terreno', { exact: true }).selectOption({ label: 'Areia e água' })
   await chooseColor('2')
@@ -199,7 +205,7 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   expect(map(lake).layers[1]!.cells.some((cell) => cell >= 0)).toBe(true)
   assertSeams(lake, 1)
   await tool('Voltar')
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Novo projeto', exact: true })).toBeVisible()
   await page.reload()
   await open.click()
   expect(map(await backup(page)).layers).toEqual(map(lake).layers)
@@ -224,18 +230,15 @@ test('espalhar peças conserva a semente, a densidade e um desfazer por gesto', 
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=scatter-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=scatter-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'terrenos.pinta.json'))
-  await page
-    .getByRole('button', { name: 'Abrir terrenos-em-duas-folhas (Mapa)', exact: true })
-    .click()
+  await page.getByRole('button', { name: 'Abrir terrenos-em-duas-folhas', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('checkbox', { name: 'Espalhar com o pincel', exact: true }).check()
   const density = page.getByRole('slider', { name: /^Densidade/ })
   await density.focus()
@@ -301,18 +304,29 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
-  await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
-  await page.getByRole('button', { name: /Modelos prontos/ }).click()
-  await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
-  await page.getByRole('textbox', { name: 'Qual o nome?', exact: true }).fill('bosque-iniciante')
+  // Desde 16/12/2026 a Faísca só mostra modelos vetoriais no "Começar de um modelo" (o editor da
+  // faixa é o vetor): o bosque de pixel não aparece lá.
+  await page.goto(`/?faixa=faisca&namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
+  await page.getByRole('button', { name: /^Começar de um modelo/ }).click()
+  await expect(page.getByRole('button', { name: /Fantasminha/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Bosque com terrenos/ })).toHaveCount(0)
+  // O bosque pronto começa no Explorador, pela nova galeria de modelos.
+  await page.goto(
+    `/?faixa=explorador&namespace=prepared-terrain-${info.project.name}-${Date.now()}`,
+  )
+  await page.getByRole('button', { name: /^Mudar um pronto/ }).click()
+  await page.getByRole('button', { name: /^Bosque/ }).click()
+  await page.getByRole('button', { name: 'Usar este', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Ou do seu jeito', exact: true }).fill('bosque-iniciante')
   await page.getByRole('button', { name: 'Começar a desenhar', exact: true }).click()
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   await expect(canvas).toBeVisible()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveValue('start')
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   const initial = map(await backup(page), 'bosque-iniciante')
   const land = initial.layers[0]!
   const prepared = page.getByText('Preparar as peças do terreno', { exact: true })
@@ -365,7 +379,7 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   expect(sheets).toHaveLength(3)
   expect(sheets.every((s) => s.terrains?.length === 1)).toBe(true)
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  const gallery = page.getByRole('button', { name: 'Criar novo', exact: true })
+  const gallery = page.getByRole('heading', { name: 'Meus desenhos', exact: true })
   const closeConfirmedImmediately = await gallery.isVisible()
   // Voltar só fecha depois do flush; aguardar essa confirmação antes de recarregar.
   await expect(gallery).toBeVisible()
@@ -378,7 +392,7 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
     contentType: 'application/json',
   })
   await page.reload()
-  await page.getByRole('button', { name: 'Abrir bosque-iniciante (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: /^Abrir bosque[- ]iniciante$/i }).click()
   const reopened = await backup(page)
   await info.attach('apos-reabrir', {
     body: JSON.stringify(reopened),
@@ -387,4 +401,17 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   expect(map(reopened, 'bosque-iniciante').layers).toEqual(document.layers)
   await info.attach('modelo-bosque-ui', { body: await page.screenshot(), contentType: 'image/png' })
   await cdp.detach()
+})
+
+test('Faísca abre um modelo vetorial sem oferecer o mapa de terrenos', async ({ page }, info) => {
+  await page.goto(`/?faixa=faisca&namespace=vector-model-${info.project.name}-${Date.now()}`)
+  await page.getByRole('button', { name: /^Começar de um modelo/ }).click()
+  const dialog = page.getByRole('dialog')
+  const sky = dialog.getByRole('button', { name: /Céu com sol/ })
+  await expect(sky).toBeVisible()
+  await expect(dialog.getByRole('button', { name: /Bosque com terrenos/ })).toHaveCount(0)
+  await sky.click()
+  await dialog.getByRole('button', { name: 'Começar', exact: true }).click()
+  await expect(dialog).not.toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Instrumentos', exact: true })).toBeVisible()
 })

@@ -1,0 +1,137 @@
+import type { Logger } from '@sistemazero/core/logging'
+import type { accessDecisionAudit } from './schema'
+
+type Row = typeof accessDecisionAudit.$inferInsert
+type Pending = {
+  rows: Row[]
+  done: {
+    promise: Promise<void>
+    resolve: () => void
+    reject: (reason: unknown) => void
+  }
+  timer: ReturnType<typeof setTimeout>
+}
+
+// Uma página qualifica quatro bibliotecas em paralelo. Limitar também as rajadas de outras telas.
+const LIMIT = 4
+const WINDOW_MS = 2
+// Na listagem e nos clientes que pedem leitura e início em paralelo, as conferências
+// podem terminar alguns milissegundos à parte. O mapa combinado não tem esse par.
+const LIBRARY_WINDOW_MS = 20
+
+/** No mapa, não gastar o restante da janela depois que as duas decisões chegaram.
+ * Nas listagens as leituras são de bibliotecas distintas e podem completar o lote. */
+function mapPair(rows: Row[]) {
+  if (rows.length !== 2) return false
+  const [a, b] = rows
+  return (
+    a?.resource.kind === 'activity_library' &&
+    b?.resource.kind === 'activity_library' &&
+    a.resource.libraryId === b.resource.libraryId &&
+    a.resource.catalogAudience === b.resource.catalogAudience &&
+    ((a.action === 'read' && b.action === 'start') || (a.action === 'start' && b.action === 'read'))
+  )
+}
+
+/**
+ * Só agrupa a escrita de decisões já verificadas do mesmo ator e perfil. Uma linha e um id por
+ * decisão. A promessa de cada chamada só resolve depois que o PostgreSQL confirma o INSERT inteiro.
+ * Nunca compartilhar uma decisão, repetir um commit incerto ou deslocar a janela de autoridade.
+ */
+export class DecisionAuditWriter {
+  private readonly pending = new Map<string, Pending>()
+  private since = performance.now()
+  private rows = 0
+  private writes = 0
+  private slow = 0
+  private peak = 0
+  private libraryReads = 0
+  private slowLibraryReads = 0
+  private peakLibraryRead = 0
+  private mapReads = 0
+  private slowMapReads = 0
+  private peakMapRead = 0
+
+  constructor(
+    private readonly insert: (rows: Row[]) => Promise<void>,
+    private readonly logger?: Logger,
+  ) {}
+
+  append(row: Row, dispatch?: 'map_read'): Promise<void> {
+    // A tela aguarda uma única leitura. Não pagar 20 ms para formar um lote
+    // inexistente, nem fragmentar uma listagem que por acaso esteja em curso.
+    if (
+      dispatch === 'map_read' &&
+      row.resource.kind === 'activity_library' &&
+      row.action === 'read'
+    )
+      return this.persist([row], true)
+    const key = `${row.actorUserId}:${row.profileId}`
+    let batch = this.pending.get(key)
+    if (!batch) {
+      batch = {
+        rows: [],
+        done: Promise.withResolvers<void>(),
+        timer: setTimeout(
+          () => this.flush(key),
+          row.resource.kind === 'activity_library' ? LIBRARY_WINDOW_MS : WINDOW_MS,
+        ),
+      }
+      this.pending.set(key, batch)
+    }
+    batch.rows.push(row)
+    if (batch.rows.length === LIMIT || mapPair(batch.rows)) this.flush(key)
+    return batch.done.promise
+  }
+
+  private flush(key: string) {
+    const batch = this.pending.get(key)
+    if (!batch) return
+    this.pending.delete(key)
+    clearTimeout(batch.timer)
+    void this.persist(batch.rows).then(batch.done.resolve, batch.done.reject)
+  }
+
+  private async persist(rows: Row[], map = false) {
+    const start = performance.now()
+    await this.insert(rows)
+    if (!this.logger) return
+    // Somente medidas agregadas, sem ids, recursos ou dados de contas.
+    const end = performance.now()
+    const elapsed = end - start
+    if (map) {
+      this.mapReads++
+      if (elapsed >= 500) this.slowMapReads++
+      this.peakMapRead = Math.max(this.peakMapRead, elapsed)
+    }
+    this.rows += rows.length
+    this.writes++
+    if (elapsed >= 500) this.slow++
+    this.peak = Math.max(this.peak, elapsed)
+    // Distinguir o custo da leitura de bibliotecas dos demais INSERTs do serviço.
+    // Se o lote esperar pelo disco, a espera é a mesma para todas as suas decisões.
+    for (const row of rows) {
+      if (row.resource.kind !== 'activity_library' || row.action !== 'read') continue
+      this.libraryReads++
+      if (elapsed >= 500) this.slowLibraryReads++
+      this.peakLibraryRead = Math.max(this.peakLibraryRead, elapsed)
+    }
+    if (end - this.since < 60_000) return
+    this.logger.info('access.audit.writes', {
+      decisions: this.rows,
+      inserts: this.writes,
+      slowInserts: this.slow,
+      peakMs: Math.round(this.peak),
+      libraryReads: this.libraryReads,
+      slowLibraryReads: this.slowLibraryReads,
+      peakLibraryReadMs: Math.round(this.peakLibraryRead),
+      mapReads: this.mapReads,
+      slowMapReads: this.slowMapReads,
+      peakMapReadMs: Math.round(this.peakMapRead),
+    })
+    this.rows = this.writes = this.slow = this.peak = 0
+    this.libraryReads = this.slowLibraryReads = this.peakLibraryRead = 0
+    this.mapReads = this.slowMapReads = this.peakMapRead = 0
+    this.since = end
+  }
+}

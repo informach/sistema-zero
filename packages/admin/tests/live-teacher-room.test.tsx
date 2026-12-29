@@ -260,6 +260,18 @@ describe('cartões da turma', () => {
     expect(participantPrimaryAction(child('a')).kind).toBe('observe')
   })
 
+  test('no encontro presencial, a mão levantada não vira "Dar a vez de falar"', () => {
+    const raised = child('a', { handAt: SERVER_TIME })
+    expect(participantPrimaryAction(raised, true).kind).toBe('observe')
+    // Pedido de ajuda e recepção continuam iguais no presencial.
+    expect(participantPrimaryAction(child('a', { helpAt: SERVER_TIME }), true).kind).toBe(
+      'observe-help',
+    )
+    expect(participantPrimaryAction(child('a', { admission: 'waiting' }), true).label).toBe(
+      'Receber',
+    )
+  })
+
   test('o estado vem em texto, nunca só pela cor', () => {
     expect(
       participantSignals(

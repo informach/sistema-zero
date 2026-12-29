@@ -360,7 +360,7 @@ describe('Desafio v5: o resultado em conversa', () => {
     expect(cta(r)).toEqual({
       tipo: 'cta',
       texto:
-        'Na próxima página, você vê o jogo, as 3 etapas, como você acompanha pela Área dos pais e o que acontece depois dos 6 meses.',
+        'Na próxima página, você vê o jogo, as 3 etapas, como você acompanha pelo Sistema Zero Família e o que acontece depois dos 6 meses.',
       rotulo: 'Ver como a ideia vira jogo',
       href: '/kids/desafio-primeiro-jogo/oferta',
       nota: 'O preço aparece na próxima página.',

@@ -21,7 +21,7 @@ import {
   type PendingSubscriptionOperationView,
   pendingOperationView,
 } from '../mappers/subscription-view'
-import { subscriptionCycleAccess } from '../subscription-recovery/subscription-period'
+import { ResolveSubscriptionPeriodService } from '../subscription-recovery/resolve-subscription-period.service'
 import { SubscriptionOperationInProgressError } from './update-subscription-card.service'
 
 export interface RetrySubscriptionIntentView {
@@ -62,6 +62,12 @@ export class RetrySubscriptionChargeService {
     private readonly gateway: PaymentGateway,
     private readonly cycles: HandleSubscriptionNotificationService,
     private readonly clock: () => Date = () => new Date(),
+    private readonly periods: ResolveSubscriptionPeriodService = new ResolveSubscriptionPeriodService(
+      subscriptions,
+      gateway,
+      undefined,
+      clock,
+    ),
   ) {}
 
   async createIntent(
@@ -78,9 +84,10 @@ export class RetrySubscriptionChargeService {
       payment.provider !== this.gateway.provider ||
       payment.method.type !== 'CREDIT_CARD' ||
       payment.amount.currency !== 'BRL' ||
-      payment.amount.amountInCents !== subscription.amount.amountInCents ||
-      payment.status !== 'FAILED' ||
-      !payment.providerPaymentId
+      !payment.providerPaymentId ||
+      payment.amount.amountInCents !==
+        subscription.chargeAmount(payment.providerPaymentId).amountInCents ||
+      payment.status !== 'FAILED'
     )
       throw new ValidationError('Cobrança não permite regularização')
     const terms = await this.inspect(subscription, payment.providerPaymentId)
@@ -125,7 +132,10 @@ export class RetrySubscriptionChargeService {
         !blockedBy &&
         subscription.status === 'ACTIVE' &&
         !subscription.cancelRequestedAt &&
-        subscription.cyclesCompleted > 0,
+        // Discovery hint only; inspect still requires canonical period and provider facts.
+        (subscription.cyclesCompleted > 0 ||
+          Boolean(subscription.billingOrigin) ||
+          Boolean(subscription.firstChargePricing?.providerChargeId)),
     }
   }
 
@@ -170,7 +180,10 @@ export class RetrySubscriptionChargeService {
         !fresh ||
         this.active(fresh) !== operation.providerSubscriptionId ||
         fresh.consumerId !== operation.consumerId ||
-        fresh.amount.amountInCents !== operation.amountInCents ||
+        fresh.chargeAmount(operation.providerPaymentId).amountInCents !== operation.amountInCents ||
+        fresh.amount.amountInCents !== subscription.amount.amountInCents ||
+        fresh.providerPlanId !== subscription.providerPlanId ||
+        fresh.intervalMonths !== subscription.intervalMonths ||
         !fence ||
         fence.state !== 'EXECUTING' ||
         fence.executionId !== operation.executionId ||
@@ -256,7 +269,6 @@ export class RetrySubscriptionChargeService {
       subscription.cancelRequestedAt ||
       !subscription.providerSubscriptionId ||
       subscription.provider !== this.gateway.provider ||
-      subscription.cyclesCompleted < 1 ||
       subscription.amount.currency !== 'BRL'
     )
       throw new ValidationError('Assinatura não permite regularização')
@@ -270,20 +282,29 @@ export class RetrySubscriptionChargeService {
     const providerId = this.active(subscription)
     const started = this.clock()
     const source = await this.gateway.getSubscription(providerId)
+    if (subscription.firstChargePricing?.providerChargeId === chargeId) {
+      const configuration = source.configurationSource
+      if (
+        !configuration ||
+        configuration.providerSubscriptionId !== providerId ||
+        configuration.providerPlanId !== subscription.providerPlanId ||
+        configuration.intervalMonths !== subscription.intervalMonths ||
+        configuration.status !== 'ACTIVE' ||
+        configuration.amountInCents !== subscription.amount.amountInCents
+      )
+        throw new ValidationError('Preço da renovação ainda precisa de confirmação na fonte')
+    }
     const charge = await this.gateway.getCardCharge(chargeId)
-    const now = this.clock()
-    const proof = subscriptionCycleAccess({
-      providerSubscription: source,
-      providerSubscriptionId: providerId,
-      providerPaymentId: chargeId,
-      intervalMonths: subscription.intervalMonths,
-      observedAt: now,
+    const proof = await this.periods.resolve(subscription, chargeId, {
+      source,
+      observedAt: started,
     })
+    const now = this.clock()
     if (
       source.status !== 'ACTIVE' ||
       charge.providerPaymentId !== chargeId ||
       charge.status !== 'FAILED' ||
-      charge.amountInCents !== subscription.amount.amountInCents ||
+      charge.amountInCents !== subscription.chargeAmount(chargeId).amountInCents ||
       proof.kind !== 'VERIFIED_PERIOD' ||
       now < started ||
       now.getTime() - started.getTime() > 60_000 ||
@@ -298,6 +319,7 @@ export class RetrySubscriptionChargeService {
       throw new ValidationError('Cobrança exige conferência antes de regularizar')
     const terms = readRetryTerms({ period: proof.period, nextExecution: source.nextExecution })
     if (
+      Date.parse(terms.period.startsAt) > now.getTime() ||
       Date.parse(terms.period.endsAt) <= now.getTime() ||
       terms.nextExecution <= saoPauloDayKey(now) ||
       terms.nextExecution !== saoPauloDayKey(new Date(terms.period.endsAt))
@@ -312,9 +334,17 @@ export class RetrySubscriptionChargeService {
       this.active(fresh) !== providerId ||
       fresh.consumerId !== subscription.consumerId ||
       fresh.amount.amountInCents !== subscription.amount.amountInCents ||
+      fresh.providerPlanId !== subscription.providerPlanId ||
+      fresh.intervalMonths !== subscription.intervalMonths ||
+      fresh.chargeAmount(chargeId).amountInCents !==
+        subscription.chargeAmount(chargeId).amountInCents ||
       !local ||
       local.subscriptionId !== subscription.id ||
       local.consumerId !== subscription.consumerId ||
+      local.provider !== this.gateway.provider ||
+      local.method.type !== 'CREDIT_CARD' ||
+      local.amount.currency !== 'BRL' ||
+      local.amount.amountInCents !== fresh.chargeAmount(chargeId).amountInCents ||
       local.status !== 'FAILED'
     )
       throw new ValidationError('A cobrança mudou durante a conferência')

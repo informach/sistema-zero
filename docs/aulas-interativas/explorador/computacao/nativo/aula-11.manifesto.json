@@ -1,0 +1,180 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-11",
+  "title": "Detetives da pesquisa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: As palavras da busca\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O palpite da máquina\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Dois sites, lado a lado\n\nEscolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p03"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Junte o nome do bicho com o que você quer saber, e confira no guia de animais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pesquise o que o coelho come. Escolha as palavras da busca.",
+                "hints": [
+                  "Sua busca diz de qual bicho você quer saber?",
+                  "Qual das duas fontes é sobre animais?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "busca",
+                  "historia": "Oi! “Eu quero saber o que a tartaruga come!” O Dedé vai me ajudar. Aqui no clube, o lugar da pesquisa já está pronto, é de brincadeira. Primeiro o Dedé escreveu só tartaruga, e olha o que veio! Uma tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? Porque ele não conta o que o bicho come. A palavra tartaruga serve para tudo isso. Que palavras você juntaria? Tartaruga e comida! Agora dá para procurar a resposta numa página como o guia de animais. Sua vez! O que o coelho come? Toque nas palavras que ajudam a pesquisar. Depois, escolha o resultado que responde à pergunta.",
+                  "titulo": "As palavras da busca",
+                  "depois": "Qual resultado responde à pergunta?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "busca",
+                  "planos": [[1, 1]],
+                  "ajuste": "Só comida pode trazer qualquer comida. Falta dizer de quem.",
+                  "tente": "Uma receita de bolo responde o que o coelho come?",
+                  "explanation": "No guia, o feno aparece na alimentação do coelho. Você conferiu a fonte."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um palpite de máquina pode errar. Confira no livro combinado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O que cobre o corpo do coelho? Abra a parte certa do livro para conferir o palpite.",
+                "hints": [
+                  "Veja o nome do animal no índice.",
+                  "Leia o que o livro diz sobre o corpo do coelho."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sugestao",
+                  "historia": "Depois de pesquisar, a gente confere. A Debinha quis saber se o pinguim voa. Eu perguntei com ela para um programa de inteligência artificial, e olha só o palpite! Sim, o pinguim voa bem alto. Faça o joinha para cima se acha que está certo, ou para baixo se acha que não. “Mas a resposta veio com tanta certeza!” Pois é, Zappy. Mesmo assim o programa pode errar. A Debinha abriu o guia de animais, procurou pinguim no índice e achou a página. O pinguim tem asas, mas não voa. Ele nada muito bem! Joinha para baixo! Agora, o que cobre o corpo do coelho? A máquina deu um palpite. Toque na parte do livro sobre esse bicho. Depois escolha a resposta que o livro confirma.",
+                  "titulo": "O palpite da máquina",
+                  "depois": "Compare: qual resposta o livro confirma?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sugestao",
+                  "planos": [[0, 0]],
+                  "ajuste": "Esse capítulo é sobre aves. De qual bicho é a pergunta?",
+                  "tente": "O palpite diz uma coisa e o livro diz outra. Em qual você confia?",
+                  "explanation": "O palpite não servia. O livro ajudou a conferir a resposta."
+                }
+              }
+            },
+            {
+              "key": "mais-um-caso",
+              "title": "Mais um caso",
+              "rever": "Faça a mesma pesquisa em dois navegadores. Veja o que os sites dizem igual e quem escreveu cada um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça a pesquisa nos dois navegadores. O que os dois sites dizem igual?",
+                "hints": [
+                  "Procure o que aparece nas duas páginas.",
+                  "Veja embaixo de cada site quem escreveu."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sites",
+                  "historia": "O livro ajudou a conferir um palpite. E na internet? Navegador é o programa que abre os sites. Eu abri dois, e o Dedé pesquisou nos dois se a tartaruga sai do casco. Um site diz que o casco é duro e faz parte do corpo dela. O outro diz que o casco é duro e que ela sai dele para tomar banho. O que os dois sites dizem igual? Que o casco é duro! A gente olha quem escreveu: uma bióloga ou um contador de histórias? Em qual você confia para aprender sobre bichos? No da bióloga! O casco faz parte do corpo. Agora é a sua vez! Toque em Busca Lupa e em Busca Foguete. O que os dois sites dizem igual sobre o coelho? Escolha. Depois veja quem escreveu e toque no site em que você confia.",
+                  "titulo": "Dois sites, lado a lado",
+                  "depois": "Os sites discordam da cenoura. Em qual você confia?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sites",
+                  "planos": [[1, 0]],
+                  "ajuste": "Só um site diz isso. O que está escrito nos dois?",
+                  "tente": "Olhe quem escreveu cada site. Quem conhece coelhos de verdade?",
+                  "explanation": "Os dois sites falam do feno. Sobre a cenoura, vale a veterinária, que cuida de coelhos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "As palavras da busca",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O palpite da máquina",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Dois sites, lado a lado",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher termos de busca, pesquisar em dois navegadores e comparar sites e sugestões com um livro de quem estuda o assunto.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

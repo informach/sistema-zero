@@ -4,11 +4,13 @@ import { and, desc, eq, lt, or } from 'drizzle-orm'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { GetAiCreditsService } from '../../../application/ai-usage/get-ai-credits.service'
-import type { GetGamificationService } from '../../../application/gamification/get-gamification.service'
+import type { ToolAccessService } from '../../../application/creator-tools/tool-access.service'
+import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
+import type { PensaBoardService } from '../../../application/pensa/board.service'
 import type { PensaProjectService } from '../../../application/pensa/project.service'
 import type { PensaTeamService } from '../../../application/pensa/team.service'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { pensaError } from '../../../domain/pensa/project.errors'
 import {
@@ -39,8 +41,11 @@ import {
   resolveKidsStaffPreviewActor,
   resolveUserId,
 } from '../auth'
+import { ownPersonaActor } from '../own-persona-actor'
+import { pensaBoardRoutes } from './pensa-board.routes'
 
 export interface PensaRoutesDeps {
+  boards?: PensaBoardService
   projects: PensaProjectService
   store: DrizzlePensaProjectRepository
   team: PensaTeamService
@@ -49,9 +54,13 @@ export interface PensaRoutesDeps {
   narrations: DrizzlePensaNarrationsRepository
   rewards: DrizzlePensaRewardsRepository
   accessCheck: AccessCheckService
-  getGamification: GetGamificationService
+  /** Trilhas por faixa (T8): as ferramentas da criança (Pensa e Zappy chegam no Construtor). */
+  tools: Pick<ToolAccessService, 'capabilitiesOf'>
   credits: GetAiCreditsService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador). */
+  adultTools?: AdultToolGate
+  /** Chaves dos pais: com a conversa desligada, o Pensa da criança não gera nada. */
+  parentControls?: Pick<ParentControlsService, 'aiChatRefusal'>
   internalToken?: string
 }
 
@@ -80,28 +89,33 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
   }
   async function canGenerate(who: P.PensaActor) {
     if (audience === 'adult') {
-      if (who.profileId !== who.accountId || !deps.adultJourney)
+      if (who.profileId !== who.accountId || !deps.adultTools)
         throw new AccessDeniedError('Use sua conta adulta.')
-      await deps.adultJourney.assert(who.profileId, 'pensa', who.privileged)
-      await deps.adultJourney.assert(who.profileId, 'ai', who.privileged)
+      await deps.adultTools.assert(who.profileId, 'pensa', who.privileged)
+      await deps.adultTools.assert(who.profileId, 'ai', who.privileged)
       if (who.privileged) return
       const ref = creativeToolAccessRef('pensa', 'adult')
-      const access = await deps.accessCheck.execute(who.accountId, [ref])
+      const access = await deps.accessCheck.execute(who.accountId, [ref], undefined, {
+        adultTools: true,
+      })
       if (!access.grants.includes(ref) && !access.communities.includes(ref))
         throw new AccessDeniedError('O Pensa não está liberado para esta conta.')
       return
     }
-    const [access, progress] = await Promise.all([
-      deps.accessCheck.execute(who.accountId, ['pensa']),
-      deps.getGamification.execute(who.profileId, who.accountId, {
-        audience: 'kids',
-        privileged: who.privileged,
-      }),
+    // Os pais e, para a criança com vaga numa escola, a regra do Zappy da escola (E6).
+    const refusal = deps.parentControls
+      ? await deps.parentControls.aiChatRefusal({
+          userId: who.profileId,
+          accountId: who.accountId,
+          privileged: false,
+        })
+      : null
+    if (refusal) pensaError('RESOURCES_UNAVAILABLE', refusal)
+    const [access, capabilities] = await Promise.all([
+      deps.accessCheck.execute(who.accountId, ['pensa'], who.profileId),
+      // A equipe usa as ferramentas pedagógicas reais do próprio perfil.
+      deps.tools.capabilitiesOf({ kind: 'kids', profileId: who.profileId }),
     ])
-    const capabilities =
-      progress.kidsJourney?.earned.capabilities ?? progress.kidsPreview?.capabilities
-    if (!capabilities)
-      pensaError('RESOURCES_UNAVAILABLE', 'A jornada ainda não está disponível para este perfil.')
     if (
       !capabilities.includes('pensa') ||
       !capabilities.includes('ai') ||
@@ -116,11 +130,27 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       if (audience === 'adult') {
         if (headers['x-auth-kids-context']) throw new AccessDeniedError('Use sua conta adulta.')
-        if (request.method !== 'DELETE') await canGenerate(actor(headers))
+        const who = actor(headers)
+        if (who.profileId !== who.accountId) throw new AccessDeniedError('Use sua conta adulta.')
+        if (request.method !== 'GET' && request.method !== 'DELETE') await canGenerate(who)
       }
       if (request.method !== 'GET' && headers['x-auth-impersonator-id'])
         pensaError('NOT_YOUR_MISSION', 'A sessão de suporte permite somente consultar.')
     })
+    .post(
+      '/boards/:boardId/help-context',
+      async ({ headers, params, body }) => {
+        const who = actor(headers)
+        await canGenerate(who)
+        if (!deps.boards) pensaError('RESOURCES_UNAVAILABLE', 'O quadro não abriu agora.')
+        const board = await deps.boards.get(ownPersonaActor(headers), audience, params.boardId)
+        const node = board.document.nodes.find((item) => item.id === body.nodeId)
+        if (board.revision !== body.revision || !node)
+          pensaError('REVISION_CONFLICT', 'Guarde o quadro e escolha a ideia outra vez.')
+        return { text: node.text, role: node.role, labels: node.labels }
+      },
+      { params: z.strictObject({ boardId: id }), body: P.PensaBoardHelpRequestSchema },
+    )
     .get(
       '/projects',
       ({ headers, query }) => deps.projects.list(actor(headers), query.status ?? 'active'),
@@ -599,5 +629,10 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       { params: missionParams, body: bodySchema },
     )
   }
-  return new Elysia().use(publicRoutes).use(internal)
+  const routes = new Elysia().use(publicRoutes).use(internal)
+  if (deps.boards)
+    routes.use(
+      pensaBoardRoutes({ boards: deps.boards, internalToken: deps.internalToken }, audience),
+    )
+  return routes
 }

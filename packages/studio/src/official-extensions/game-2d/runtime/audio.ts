@@ -1,21 +1,26 @@
-export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) ----
+/**
+ * Retomada do áudio: só a indisponibilidade esperada é recuperável; preserve outros erros.
+ * O dispositivo pode recusar a retomada depois que o gesto terminou (WebKit).
+ * Observe a promessa sem desativar o contexto: outro gesto/efeito pode tentar de novo.
+ * O retorno false impede criar fontes após uma recusa síncrona. A mesma classificação
+ * assíncrona mantém um erro inesperado visível, fora dos catch genéricos dos efeitos.
+ * Esta explicação fica fora da string para não aumentar o runtime distribuído.
+ */
+const beforeEffects = `  // ---- Áudio (Web Audio, sem assets) ----
   var audioCtx = null;
   var _activeAudioSources = new Set();
   var _audioSuspendedForPause = false;
   var _audioResumeGeneration = 0;
-  function _trackAudioSource(source) {
-    if (!source) return source;
-    _activeAudioSources.add(source);
-    var release = function () { _activeAudioSources.delete(source); };
-    if (typeof source.addEventListener === 'function') {
-      source.addEventListener('ended', release, { once: true });
-    } else {
-      source.onended = release;
-    }
-    return source;
-  }
   function _startAudioSource(source, when) {
-    _trackAudioSource(source);
+    if (source) {
+      _activeAudioSources.add(source);
+      var release = function () { _activeAudioSources.delete(source); };
+      if (typeof source.addEventListener === 'function') {
+        source.addEventListener('ended', release, { once: true });
+      } else {
+        source.onended = release;
+      }
+    }
     try {
       if (when === undefined) source.start();
       else source.start(when);
@@ -38,7 +43,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
   // em vez de gerar warning e deixar o contexto suspenso.
   var audioGestureSeen = false;
   function ensureAudio() {
-    if (_paused) return null;
+    if (_paused/*__SZ_HOST_MUTE__*/) return null;
     if (audioCtx) return audioCtx;
     if (!audioGestureSeen) return null;
     try {
@@ -47,6 +52,22 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     } catch (e) {}
     return audioCtx;
   }
+  function _audioFailed(error) {
+    if (!error || (error.name !== 'InvalidStateError' && error.name !== 'NotAllowedError')) throw error;
+    warnOnce('audio-start', 'o navegador não conseguiu iniciar o som. Interaja com o jogo para tentar de novo.');
+  }
+  function _resumeCtx() {
+    var ctx = audioCtx;
+    if (_paused/*__SZ_HOST_MUTE__*/ || !ctx) return false;
+    if (ctx.state !== 'suspended' || typeof ctx.resume !== 'function') return true;
+    try {
+      Promise.resolve(ctx.resume()).catch(_audioFailed);
+    } catch (error) {
+      Promise.reject(error).catch(_audioFailed);
+      return false;
+    }
+    return true;
+  }
   function unlockAudio() {
     audioGestureSeen = true;
     // Solta os sons de ARQUIVO que ficaram esperando o gesto (o guard de _paused
@@ -54,9 +75,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     _releaseClips();
     if (_paused) return;
     var ctx = ensureAudio();
-    try {
-      if (ctx && ctx.state === 'suspended' && ctx.resume) ctx.resume();
-    } catch (e) {}
+    _resumeCtx();
     if (ctx && !_musicStop && _musicState && !_paused && _musicTimer === null) _musicNext();
   }
   if (window.addEventListener) {
@@ -69,7 +88,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_resumeCtx()) return;
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
       osc.type = 'square';
@@ -91,7 +110,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_resumeCtx()) return;
       var osc = ctx.createOscillator(), gain = ctx.createGain();
       var t = ctx.currentTime;
       osc.type = type || 'square';
@@ -113,7 +132,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_resumeCtx()) return;
       var t0 = ctx.currentTime;
       var pk = _finiteNumber(peak, 0.1);
       for (var i = 0; i < notes.length; i++) {
@@ -129,13 +148,15 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       }
     } catch (e) {}
   }
-  /**
+`
+const beforeCases = `  /**
    * Toca um efeito sonoro PRONTO pelo nome (sintetizado, sem arquivo). Reusa os
    * sons dos Kits quando combinam e tem receitas próprias para os demais.
    */
   function playFx(name) {
     switch (name) {
-      case 'coin': _fxSeq('square', [[988, 0, 0.08], [1319, 0.07, 0.14]], 0.08); return;
+`
+const sharedCases = `      case 'coin': _fxSeq('square', [[988, 0, 0.08], [1319, 0.07, 0.14]], 0.08); return;
       case 'gem': _fxSeq('triangle', [[1047, 0, 0.09], [1568, 0.08, 0.16]], 0.09); return;
       case 'heal': _fxSeq('sine', [[660, 0, 0.12], [880, 0.1, 0.2]], 0.1); return;
       case 'powerup': _fxBeep('square', 300, 1200, 0.35, 'exp', 0.09); return;
@@ -243,13 +264,14 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       warnOnce('audio-pause', 'o navegador não deixou pausar o áudio desta partida.');
     }
   }
+  function _resumeFailed() { warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.'); }
   function _resumeAudio() {
     _resumeClips();
     var ctx = audioCtx;
     var shouldResumeContext = _audioSuspendedForPause;
     _audioSuspendedForPause = false;
     var generation = ++_audioResumeGeneration;
-    if (!shouldResumeContext || !ctx || typeof ctx.resume !== 'function') {
+    if (!shouldResumeContext/*__SZ_HOST_MUTE__*/ || !ctx || typeof ctx.resume !== 'function') {
       _resumeMusic();
       return;
     }
@@ -258,15 +280,11 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       if (pending && typeof pending.then === 'function') {
         pending.then(function () {
           if (!_paused && generation === _audioResumeGeneration) _resumeMusic();
-        }, function () {
-          warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.');
-        });
+        }, _resumeFailed);
         return;
       }
       _resumeMusic();
-    } catch (error) {
-      warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.');
-    }
+    } catch (error) { _resumeFailed(); }
   }
   function stopMusic() {
     _musicStop = true;
@@ -461,3 +479,17 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
   });
 
 `
+
+/** As extensões injetam só os efeitos próprios, usando o contexto e o ciclo de vida comuns. */
+export function composeGameTwoDAudioRuntime(
+  setup = '',
+  cases = '',
+  options?: { respectHostMute: boolean },
+) {
+  // Não enfileirar efeitos durante o silêncio nem destravar um contexto suspenso pelo host.
+  const mute = options?.respectHostMute ? ' || window.__szAudioMuted' : ''
+  const withMute = (source: string) => source.replaceAll('/*__SZ_HOST_MUTE__*/', () => mute)
+  return withMute(beforeEffects) + setup + beforeCases + cases + withMute(sharedCases)
+}
+
+export const gameTwoDAudioRuntime = composeGameTwoDAudioRuntime()

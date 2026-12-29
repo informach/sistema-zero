@@ -1,0 +1,191 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-14",
+  "title": "Direitos e circulação",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "A Débora monta o cartaz de um bazar beneficente com uma foto encontrada numa busca de imagens e pensa em escrever imagem da internet embaixo. Crédito não é permissão: toda obra tem autor, e quem decide como ela pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, permitem o uso desde que se cite a obra, o autor e a licença; outras não permitem. Uma foto feita por alguém do bazar é de quem a fez. Um folheto da campanha de vacinação do bairro circulou com o endereço errado, rua das Flores, 120, quando o certo é 210, e quem o fez apagou a imagem só do grupo onde a tinha postado. Apagar não avisa quem já repassou. Uma boa correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos por onde o erro andou. Escrita em texto, e não só dentro da imagem, ela chega também a quem usa leitor de tela."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Crédito não é permissão: quem decide como uma obra pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, permitem o uso com o crédito da obra, do autor e da licença; outras não permitem. A foto do bazar da Débora vinha de uma busca, sem permissão conhecida.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma imagem para o aviso e dê o crédito dela.",
+                "hints": [
+                  "Qual material ainda não tem autorização de uso?",
+                  "A ficha de crédito descreve o mesmo material que você escolheu?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "autoria",
+                  "historia": "A Débora organiza um bazar beneficente na igreja e está montando o cartaz. Numa busca de imagens, encontrou uma foto linda de roupas penduradas. “Pego a foto da busca e escrevo imagem da internet embaixo.” Escrever o nome de quem fez a foto, ou de onde ela veio, já autoriza usar? Pense e responda. Não autoriza. Crédito não é permissão. Toda obra tem autor, e quem decide como ela pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, já dão permissão de uso, desde que você cite a obra, o autor e a licença. Outras não dão permissão nenhuma. E uma foto feita por alguém do bazar é de quem fez. Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela? Guarde essa ideia, porque daqui a pouco é você quem vai escolher o que entra no aviso da oficina.",
+                  "titulo": "Crédito não é permissão",
+                  "quadro": "O gráfico é da associação. O ícone Banco, de Iara, tem licença CC BY 4.0. A foto não tem autorização de uso.",
+                  "grupos": [
+                    {
+                      "nome": "Recurso",
+                      "opcoes": ["Foto dos visitantes", "Gráfico próprio", "Ícone Banco"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Associação", "Banco, Iara, fonte e CC BY 4.0", "Sem autoria"]
+                    }
+                  ],
+                  "exemplo": [0, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "autoria",
+                  "planos": [[1, 0], [2, 1]],
+                  "ajuste": "Quem aparece na foto autorizou o uso? Dar crédito resolve isso?",
+                  "tente": "O material pode ser usado. O crédito que você escolheu fala desse mesmo material?",
+                  "explanation": "O crédito corresponde ao material autorizado. Uma nova adaptação também precisa ser indicada."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Apagar um aviso errado não avisa quem já repassou. Uma correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos do erro, como no folheto da vacinação com o endereço trocado. Em texto, ela chega também a quem usa leitor de tela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Publique a correção do horário do evento.",
+                "hints": [
+                  "Qual documento diz o horário certo hoje?",
+                  "Quem não ouve áudio recebe a correção completa? E quem recebeu a primeira versão?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "boletim",
+                  "historia": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado: dizia rua das Flores, 120, e o certo é 210. Quem fez o folheto apagou a imagem do grupo onde postou. Apagar o folheto errado avisa quem já tinha repassado? Responda em voz alta. Não avisa. Quem repassou continua com o endereço errado. Uma boa correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos por onde o erro andou. E precisa chegar a todo mundo: o endereço escrito em texto, e não só dentro da imagem, chega também a quem usa leitor de tela, que lê o texto em voz alta. Que frase curta você mandaria para corrigir, sem deixar dúvida sobre qual endereço vale? Agora é a sua vez: monte o aviso com o material certo e, depois, publique a correção do horário da oficina.",
+                  "titulo": "Uma correção que chega a todos",
+                  "quadro": "A ata de hoje confirma 10 h. A versão de 9 h foi enviada em áudio ao grupo de inscritos, e uma das inscritas não ouve áudios. A autorização cobre só esse grupo.",
+                  "grupos": [
+                    {
+                      "nome": "Horário",
+                      "opcoes": ["9 h", "10 h"]
+                    },
+                    {
+                      "nome": "Formato",
+                      "opcoes": ["Voz e texto com fonte e data", "Só voz"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Rede aberta", "Grupo original"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "boletim",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O horário publicado é o da ata de hoje?",
+                  "tente": "O horário está certo. Agora confira quem a correção alcança e em que formato.",
+                  "explanation": "O grupo recebe a correção das dez horas, com texto, fonte e data. Esta é uma prévia local."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com turmas de 5 a 10 anos, quando a turma quiser usar uma imagem achada numa busca, explique que a busca encontra e quem fez decide. O erro comum é achar que escrever de onde veio a imagem dá permissão. Ofereça dois caminhos: um banco de imagens de licença livre, com o crédito completo, ou um desenho da própria turma, assinado. A evidência é a criança que pergunta quem fez antes de usar. No quinto ano, isso trabalha a EF05CO09: limites dos direitos autorais nas mídias digitais.\n\nCom turmas de 11 a 17 anos, quando um aviso da turma sair errado, peça uma correção que diga o que mudou, de quanto para quanto, e que vá em texto pelos mesmos caminhos do erro. O erro comum é apagar a publicação e achar que o problema sumiu. Lembre que um aviso só em imagem ou só em áudio não chega a todos. A evidência é a correção publicada pela própria equipe. No Ensino Médio, isso trabalha a EM13CO20: publicar avaliando as consequências da disseminação."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Direitos e circulação",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["O que alguém precisaria para encontrar a obra e conferir as condições de uso?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de oitavo ano, o grêmio faz um cartaz digital com uma ilustração encontrada numa busca, sem licença conhecida. A mudança de sala da reunião vai só num áudio no grupo.\",\"scene\":\"\",\"items\":[[\"Trocar a imagem e manter só o áudio.\",\"Parte da turma continua sem saber a sala nova.\",\"\"],[\"Pôr o nome do buscador como crédito.\",\"A permissão continua desconhecida, e o aviso segue só em áudio.\",\"\"],[\"Pedir que o grêmio procure a licença ou troque a imagem, e mande a mudança de sala também em texto, no mesmo grupo.\",\"A origem da imagem fica conferível, e o aviso chega também a quem não ouve o áudio.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "O grêmio achou uma ilustração com licença CC BY 4.0. O que precisa acompanhar a imagem no cartaz?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Autor, fonte, licença e indicação de alterações."
+            },
+            {
+              "id": "b",
+              "label": "Um recorte que esconda a marca do autor."
+            },
+            {
+              "id": "c",
+              "label": "A posição da imagem na página de busca."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "A atribuição acompanha a obra e permite consultar as condições de reutilização."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, montem um convite com um desenho da própria turma e uma ficha de autoria: quem desenhou e quando. Com os maiores, distribuam fichas de autoria e licença; cada grupo monta um crédito e reescreve em texto um aviso que só existia em imagem.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um aviso que pode circular",
+      "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Direitos e circulação",
+      "objective": "Com os menores, montem um convite com um desenho da própria turma e uma ficha de autoria: quem desenhou e quando. Com os maiores, distribuam fichas de autoria e licença; cada grupo monta um crédito e reescreve em texto um aviso que só existia em imagem.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

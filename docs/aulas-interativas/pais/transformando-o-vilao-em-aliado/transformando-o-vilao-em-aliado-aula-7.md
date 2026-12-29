@@ -1,15 +1,23 @@
-# Aula 7. Um presente para vocês experimentarem
+# Aula 7. O que a criança descobre quando alguém joga?
 
-**Objetivo:** Conhecer o ambiente seguro em que a criança cria e receber o presente: sete dias de Cadê Todo Mundo.
+Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.
 
-**Ideia central:** O responsável tem o controle. A criança experimenta, na prática, usar a tela para criar.
+[Percorrer as cenas](producao-flat2d/ensaio.html#7)
 
-| Parte | O que a explicação desenvolve |
-| --- | --- |
-| 1. Você no controle | Mostrar que o presente fica na mesma plataforma, nos dois lados dela (área dos pais e área da criança), o controle que o responsável tem, o nome completo privado e o apelido público da criança. |
-| 2. O que tem na área da criança | Mostrar o que existe na área da criança, cursos e ferramentas de criação, e o atendimento na área dos pais. |
-| 3. O presente: sete dias de Cadê Todo Mundo | Entregar o presente, o Cadê Todo Mundo por sete dias, com os três passos para quem já está na área dos pais (pegar o presente, criar ou usar o perfil do filho e autorizar o aparelho), fechar a reflexão sobre o futuro dos filhos e deixar a mensagem final. |
+| Parte | O que você vai experimentar |
+|---|---|
+| 1. A ideia nasceu de um interesse | Reconhecer por que alguém pode gostar de criar um jogo mesmo sem experiência técnica. |
+| 2. Mudar uma coisa e conferir | Contrastar acertar uma vez com testar se as pistas distinguem uma resposta. |
+| 3. O que a tela acrescenta? | Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar. |
 
-**Formato:** vídeos com a Helena. Único convite do curso: o presente do Cadê Todo Mundo por sete dias, pelo botão abaixo do vídeo. Sem quiz nem tarefa.
+Apostila para baixar na aula 1. Pág. 13 • O esconderijo do filhote
 
-**Conclusão:** assistir aos vídeos desta aula e emitir o certificado, que registra a conclusão do curso. O presente está disponível independentemente do certificado.
+### O esconderijo do filhote
+
+Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
+
+Escolha um esconderijo e teste duas pistas. Ouça por que o outro jogador escolheu aquela carta antes de mudar a regra.
+
+[Experimentar a prática](index.html#7) · [Roteiro](transformando-o-vilao-em-aliado-aula-7.roteiro.md) · [Apostila](apostila.pdf)
+
+Para concluir, assista aos vídeos. A prática é opcional.

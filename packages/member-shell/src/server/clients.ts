@@ -1,22 +1,50 @@
 import { createHash } from 'node:crypto'
+import { type AgeBandsCatalog, AgeBandsCatalogSchema } from '@sistemazero/core/band-authoring'
+import {
+  type LearnerTracksView,
+  LearnerTracksViewSchema,
+  type LearnerTrackView,
+  LearnerTrackViewSchema,
+} from '@sistemazero/core/band-tracks'
+import type { ExitReason } from '@sistemazero/core/business-metrics'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
+import type {
+  CommunityAgreementCommand,
+  CommunityAgreementState,
+} from '@sistemazero/core/community-agreements'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
+import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
+import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
+import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
+import type { CourseHelpReceipt, CourseHelpRequest } from '@sistemazero/core/learning/course-help'
+import type { LessonTranscripts } from '@sistemazero/core/learning/lesson-transcripts'
+import type {
+  CourseNextStepResponse,
+  CourseNextStepsResponse,
+  LearningCourseDeliveryActor,
+  MarkCourseIdeaDoneBody,
+  PutCourseNextStepBody,
+  SaveCourseResponse,
+  SavedCourseView,
+  UnsaveCourseResponse,
+} from '@sistemazero/core/learning-identity'
+import type { HostedPlayRequest } from '@sistemazero/core/multiplayer/hosted-play'
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
-import type { CreatorMasteriesResponse, CreatorMasteryEvidenceResponse } from '../lib/mastery'
 import 'server-only'
 import type { StudioAiAccountView, StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { StudioPublicProjectMetadata } from '@sistemazero/core/studio/public-metadata'
 import type { StudioPythonAnalysisAuthorization } from '@sistemazero/core/studio/python-language-authorization'
 import type {
   StudioFreeRuntimeRequest,
   StudioLessonRuntimeRequest,
   StudioLivePublicationRuntimeRequest,
+  StudioMultiplayerRoomRuntimeRequest,
   StudioPublicRuntimeRequest,
 } from '@sistemazero/core/studio/runtime-authorization'
 import { cache } from 'react'
 import { getEnv } from '../lib/env'
 import type {
-  AdultJourneyBadgeView,
   AiCreditsView,
   AiUsageConsumeView,
   AmbassadorEnrollmentView,
@@ -28,13 +56,14 @@ import type {
   AvatarStateView,
   AvatarsBatchView,
   CatalogCourseView,
+  CertificateExportView,
   CertificateIssueView,
   CertificateStateView,
   CertificateValidationView,
   ChallengeMeView,
-  ChildStatsView,
-  CourseDetailView,
   CourseFeedbackAnswers,
+  CourseProgressView,
+  CourseRatingStateView,
   CourseRatingView,
   CreationCommitResultView,
   CreationDeleteResultView,
@@ -43,6 +72,8 @@ import type {
   CreationToolView,
   CreationUploadTicketView,
   EbookDownloadView,
+  FamilyPaymentListItem,
+  FamilySubscriptionsView,
   GamificationDelta,
   GamificationMeView,
   HelpCollectionView,
@@ -51,10 +82,12 @@ import type {
   HubAttachmentKind,
   HubChannelView,
   HubCommentView,
+  HubMyModerationView,
   HubMyThreadView,
   HubPage,
   HubResolvedAttachment,
   HubSpaceView,
+  HubThreadPage,
   HubThreadSort,
   HubThreadView,
   LeagueMeView,
@@ -63,12 +96,16 @@ import type {
   MissionClaimResult,
   MissionsMeView,
   MoldaSubmissionResultView,
-  MyCourseView,
+  MyClassView,
   MySubscriptionView,
+  NativeCourseCollectionView,
+  NativeCourseDetailView,
+  OwnCertificateListView,
   OwnMoldaSubmissionView,
   OwnPintaSubmissionView,
   Paginated,
   ParentReportPrefsView,
+  PaymentKind,
   PaymentView,
   PintaSubmissionResultView,
   ProductAccessView,
@@ -81,11 +118,11 @@ import type {
   RoomEditorView,
   RoomStateView,
   ShowcasePayloadView,
-  StreakFreezeResult,
   StudioSubmissionResultView,
   StudioUnlocksView,
   SubscriptionCardConfigView,
   SubscriptionCardIntentView,
+  SubscriptionPauseReminderDays,
   SubscriptionRetryContextView,
   SubscriptionRetryIntentView,
   TeacherThreadSummaryView,
@@ -99,9 +136,15 @@ import type {
 import { clientForwardHeaders, type GatewayModule, type GatewayResponse } from './gateway'
 import { pageSellableStatus } from './page-sellable'
 import { createPensaClient } from './pensa-client'
+import { createPensaReadonlyClient } from './pensa-readonly'
 import type { AuthTokens } from './session'
 
 const enc = encodeURIComponent
+
+/** Leitura do curso e da aula: `parents` = curso para pais do catálogo Kids (ver `getMyCourse`). */
+export interface CourseReadOptions {
+  parents?: boolean
+}
 
 // Rotas públicas de auth são rápidas por contrato — gateway pendurado não pode
 // segurar a request do aluno.
@@ -114,14 +157,24 @@ export type StudioPublicationPreparation =
   | { state: 'reserved'; reservationId: string; playId: string; snapshotHash: string }
   | { state: 'finalized'; thread: HubThreadView; deduped: true }
   | { state: 'retired'; playId: string; thread: HubThreadView | null }
-  /** O projeto já tem post no Mural: a publicação ATUALIZA este (sem reserva). */
-  | { state: 'existing'; playId: string; thread: HubThreadView }
+  /**
+   * O projeto já tem post no Mural: a publicação ATUALIZA este (sem reserva). `wall` = o mural do
+   * post de agora (lote 17; ausente com o hub de antes, que só conhecia o Mural dos Criadores).
+   */
+  | { state: 'existing'; playId: string; thread: HubThreadView; wall?: { slug: string } }
 
 /** Resultado de atualizar o post do projeto (`previousCoverUrl` = capa substituída). */
 export type StudioPublicationUpdate = {
   thread: HubThreadView
   previousCoverUrl: string | null
   updated: true
+}
+
+/** A troca de mural (lote 17, `POST /hub/internal/showcase-move`): o post do próprio autor. */
+export type StudioShowcaseMove = {
+  moved: boolean
+  thread: HubThreadView
+  wall: { slug: string }
 }
 
 /** Qual projeto o botão Compartilhar consulta (o hub devolve só post do próprio ator). */
@@ -145,6 +198,8 @@ type StudioLessonPublicationPreparation = {
   clientIdempotencyKey: string
   snapshotHash: string
   studioMeta?: StudioPublicProjectMetadata | null
+  /** "De onde veio" (Construtor): `[]` = tudo feito no Estúdio; ausente = sem origem. */
+  origem?: OrigemDoPost | null
 }
 
 type StudioStandalonePublicationPreparation = {
@@ -155,6 +210,8 @@ type StudioStandalonePublicationPreparation = {
   clientIdempotencyKey: string
   snapshotHash: string
   studioMeta?: StudioPublicProjectMetadata | null
+  /** "De onde veio" (Construtor): `[]` = tudo feito no Estúdio; ausente = sem origem. */
+  origem?: OrigemDoPost | null
   challengeKey?: string | null
   liveWorkspace?: { id: string; revision: number; playId: string; publicationToken: string }
   /** Id do projeto no Estúdio livre: republicar o mesmo projeto atualiza o post. */
@@ -433,11 +490,19 @@ export function createAuthClient(gw: GatewayModule) {
  * community, `kids` no community-kids). Curso, criações, progressão e serviços
  * avançados validam também a identidade e o público no backend.
  */
-export function createMembersClient(gw: GatewayModule, opts: { audience: MembersAudience }) {
+export function createMembersClient(
+  gw: Pick<GatewayModule, 'gatewayFetch' | 'gatewayFetchReadonly' | 'gatewayFetchHmac'>,
+  opts: { audience: MembersAudience },
+) {
   const aiProject = (id: string) =>
     audience === 'adult' ? `adult-${createHash('sha256').update(id).digest('hex')}` : id
 
   const { audience } = opts
+  // Leituras auxiliares do Início não podem reter a navegação por 60 segundos.
+  const homeReadOptions = audience === 'kids' ? { timeoutMs: 1500 } : {}
+  /** A vitrine do curso: a do app, ou a do curso para pais (sem `?audience=`, o Members decide). */
+  const courseAudienceQuery = (options?: CourseReadOptions) =>
+    audience === 'adult' && !options?.parents ? { query: { audience } } : undefined
   async function adultAiReply<T>(
     request: Promise<GatewayResponse<T>>,
   ): Promise<GatewayResponse<T>> {
@@ -460,8 +525,22 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
   const gamificationReadonlyCached = cache(
     (withRanking: boolean): Promise<GatewayResponse<GamificationMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/me', {
+        ...homeReadOptions,
         query: { audience, ...(withRanking ? { ranking: 'true' } : {}) },
       }),
+  )
+  // Tempo de uso de hoje (o layout do Kids pergunta se o limite dos pais chegou). Request-scoped.
+  const usageTodayReadonlyCached = cache(
+    (): Promise<GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>> =>
+      gw.gatewayFetchReadonly('/members/usage/today'),
+  )
+  // Trilhas por faixa (U1): a página e o Início pedem no mesmo render. Request-scoped.
+  const bandTracksReadonlyCached = cache(
+    (): Promise<GatewayResponse<unknown>> =>
+      gw.gatewayFetchReadonly('/members/band-tracks', homeReadOptions),
+  )
+  const ageBandsReadonlyCached = cache(
+    (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/age-bands'),
   )
   const missionsReadonlyCached = cache(
     (): Promise<GatewayResponse<MissionsMeView>> =>
@@ -478,8 +557,11 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
   // conclusão + Mural). Rota à parte do `/gamification/me` de propósito: a lista pode ter
   // centenas de ids e o `me` é buscado em TODA página — aqui só o /estudio paga.
   const studioUnlocksReadonlyCached = cache(
-    (): Promise<GatewayResponse<StudioUnlocksView>> =>
-      gw.gatewayFetchReadonly('/members/studio/unlocks', { query: { audience } }),
+    (source?: 'course'): Promise<GatewayResponse<StudioUnlocksView>> =>
+      gw.gatewayFetchReadonly('/members/studio/unlocks', {
+        ...homeReadOptions,
+        query: { audience, ...(source ? { source } : {}) },
+      }),
   )
   const studioAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
@@ -493,14 +575,15 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
   const creativeToolsAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {
+        ...homeReadOptions,
         query: {
           refs: `${STUDIO_ACCESS_REF},${PINTA_ACCESS_REF},${MOLDA_ACCESS_REF},${PENSA_ACCESS_REF}`,
           audience,
         },
       }),
   )
-  // A página /molda e a comemoração do layout (nos postos em que o Molda ganha ferramentas)
-  // perguntam a mesma coisa no mesmo render: uma ida só.
+  // Quem pergunta pelo Molda e pelo Estúdio no mesmo render (a página /molda e o menu) faz uma
+  // ida só.
   const moldaAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {
@@ -534,7 +617,7 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
   // Recados (conversas com o professor) — caixa de entrada + contador do sino.
   const teacherThreadsReadonlyCached = cache(
     (): Promise<
-      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextOffset: number | null }>
+      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextCursor: string | null }>
     > => gw.gatewayFetchReadonly('/members/teacher-threads', { query: { audience } }),
   )
   const teacherThreadsUnreadReadonlyCached = cache(
@@ -542,8 +625,8 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       gw.gatewayFetchReadonly('/members/teacher-threads/unread-count', { query: { audience } }),
   )
   return {
-    /** Cursos com matrícula ativa do aluno logado (vitrine do app). */
-    listMyCourses(): Promise<GatewayResponse<{ courses: MyCourseView[] }>> {
+    /** Coleção nativa: estudo do sujeito atual ou metadados explícitos de prévia da equipe. */
+    listMyCourses(): Promise<GatewayResponse<NativeCourseCollectionView>> {
       return gw.gatewayFetch('/members/courses', { query: { audience } })
     },
 
@@ -553,16 +636,49 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
 
     /**
-     * Cursos para pais (14/11/2026), na sessão do responsável do Kids: os que a conta já pode
-     * fazer, com o progresso dela. O members só lista para a conta (perfil recebe lista vazia).
+     * Trilhas por faixa (U1): as trilhas de quem está na sessão (oficiais, desafio, livres, para
+     * todas as idades e para relembrar). A resposta passa pelo contrato do Core; falha = `null`.
      */
-    listParentCourses(): Promise<GatewayResponse<{ courses: MyCourseView[] }>> {
-      return gw.gatewayFetch('/members/courses', { query: { audience, learner: 'parents' } })
+    async bandTracksReadonly(): Promise<LearnerTracksView | null> {
+      const result = await bandTracksReadonlyCached()
+      if (result.status !== 200) return null
+      const parsed = LearnerTracksViewSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
+    },
+
+    /** Uma trilha que aparece para quem está na sessão; `'not-found'` quando não aparece. */
+    async bandTrackReadonly(id: string): Promise<LearnerTrackView | 'not-found' | null> {
+      const result = await gw.gatewayFetchReadonly(`/members/band-tracks/${encodeURIComponent(id)}`)
+      if (result.status === 404) return 'not-found'
+      if (result.status !== 200) return null
+      const parsed = LearnerTrackViewSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
+    },
+
+    /** As faixas como as telas mostram (nome e cor editáveis) e as áreas em uso. */
+    async ageBandsReadonly(): Promise<AgeBandsCatalog | null> {
+      const result = await ageBandsReadonlyCached()
+      if (result.status !== 200) return null
+      const parsed = AgeBandsCatalogSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
+    },
+
+    /**
+     * Coleção para pais na sessão própria do responsável; Members qualifica identidade e acesso.
+     * A prévia de equipe é discriminada e não contém progresso ou matrícula.
+     */
+    listParentCourses(): Promise<GatewayResponse<NativeCourseCollectionView>> {
+      // Curso para pais é sempre do catálogo Kids (`learner: parents`), também lido pelo Família.
+      return gw.gatewayFetch('/members/courses', {
+        query: { audience: 'kids', learner: 'parents' },
+      })
     },
 
     /** Todos os cursos para pais publicados, com `hasAccess` da conta (os fechados também). */
     listParentCatalog(): Promise<GatewayResponse<{ courses: CatalogCourseView[] }>> {
-      return gw.gatewayFetch('/members/catalog', { query: { audience, learner: 'parents' } })
+      return gw.gatewayFetch('/members/catalog', {
+        query: { audience: 'kids', learner: 'parents' },
+      })
     },
 
     /**
@@ -570,7 +686,11 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
      * o prazo e a garantia do cartão. `null` quando não existe, não está à venda ou é de outro
      * público: o cartão fica sem compra, nunca com preço inventado. Server Component.
      */
-    async getSaleOfferReadonly(ref: string): Promise<CommerceCatalogOffer | null> {
+    async getSaleOfferReadonly(
+      ref: string,
+      /** O público do PRODUTO; o Família lê a oferta do curso para pais, que é do Kids (#32). */
+      productAudience: 'kids' | 'adult' = audience,
+    ): Promise<CommerceCatalogOffer | null> {
       if (!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$/.test(ref)) return null
       const found = await gw
         .gatewayFetchReadonly(`/catalog/offers/${encodeURIComponent(ref)}`)
@@ -580,7 +700,7 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
         found?.status !== 200 ||
         !parsed.success ||
         !parsed.data.isAvailable ||
-        parsed.data.product.audience !== audience
+        parsed.data.product.audience !== productAudience
       )
         return null
       // A MESMA régua do mini checkout (origem `offer`): o cartão só mostra preço e compra quando
@@ -589,13 +709,6 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
         gw.gatewayFetchReadonly(`/catalog/products/by-sku/${encodeURIComponent(sku)}`),
       )
       return sellable === 'sellable' ? parsed.data : null
-    },
-
-    getCreatorMasteriesReadonly(): Promise<GatewayResponse<CreatorMasteriesResponse>> {
-      return gw.gatewayFetchReadonly('/members/journey/masteries', { query: { audience } })
-    },
-    getCreatorMasteryEvidenceReadonly(): Promise<GatewayResponse<CreatorMasteryEvidenceResponse>> {
-      return gw.gatewayFetchReadonly('/members/journey/masteries/evidence', { query: { audience } })
     },
 
     /**
@@ -631,25 +744,33 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       return gw.gatewayFetchReadonly('/members/profile-allowance')
     },
 
-    /** Detalhe do curso (módulos + aulas + progresso). */
-    getMyCourse(slug: string): Promise<GatewayResponse<CourseDetailView>> {
-      return gw.gatewayFetch(
-        `/members/courses/${enc(slug)}`,
-        audience === 'adult' ? { query: { audience } } : undefined,
-      )
+    /**
+     * Detalhe do curso (módulos + aulas + progresso). `parents: true` lê um curso para pais do
+     * catálogo Kids na sessão adulta própria (o Família): vai sem `?audience=adult`, e o Members
+     * só abre ali curso `learner: parents` (o resto da vitrine Kids continua recusado).
+     */
+    getMyCourse(
+      slug: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<NativeCourseDetailView>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}`, courseAudienceQuery(options))
     },
-    getMyCourseReadonly(slug: string): Promise<GatewayResponse<CourseDetailView>> {
-      return gw.gatewayFetchReadonly(
-        `/members/courses/${enc(slug)}`,
-        audience === 'adult' ? { query: { audience } } : undefined,
-      )
+    getMyCourseReadonly(
+      slug: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<NativeCourseDetailView>> {
+      return gw.gatewayFetchReadonly(`/members/courses/${enc(slug)}`, courseAudienceQuery(options))
     },
 
     /** Conteúdo da aula (blocos + anexos). Busca por ID da aula (não slug). */
-    getLesson(slug: string, lessonId: string): Promise<GatewayResponse<LessonDetailView>> {
+    getLesson(
+      slug: string,
+      lessonId: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<LessonDetailView>> {
       return gw.gatewayFetch(
         `/members/courses/${enc(slug)}/lessons/${enc(lessonId)}`,
-        audience === 'adult' ? { query: { audience } } : undefined,
+        courseAudienceQuery(options),
       )
     },
 
@@ -687,9 +808,13 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       )
     },
 
-    /** Evidência S2S: somente após a rota preparar uma entrega válida do arquivo. */
+    /**
+     * Evidência S2S: somente após a rota preparar uma entrega válida do arquivo. Revisão da A4: a
+     * `session` (o app e os vínculos do token verificado) deixa o Members decidir onde o curso vale.
+     */
     recordMaterialDownload(input: {
-      actor: { userId: string; accountId: string }
+      actor: LearningCourseDeliveryActor
+      readReceipt: import('@sistemazero/core/learning-identity').LearningOwnReadReceipt
       courseSlug: string
       lessonId: string
       attachmentId: string
@@ -697,10 +822,17 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       itemId: string
       expectedRevision: string
       expectedStorageRefHash: string
+      session?: import('./learning-course-delivery-session').LearningCourseDeliveryContext
     }): Promise<GatewayResponse<{ required: boolean }>> {
       return gw.gatewayFetchHmac('/members/internal/material-downloads', {
         method: 'POST',
-        body: input,
+        body: {
+          ...input,
+          requesterAccountId:
+            input.actor.kind === 'learner_profile'
+              ? input.actor.actor.userId
+              : input.actor.accountId,
+        },
       })
     },
 
@@ -753,12 +885,14 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
 
     /**
-     * Blocos que a criança conquistou nos cursos (paleta do Estúdio livre) —
-     * Server Component. Vazio = nenhum curso liberou nada ainda, e o Estúdio
-     * livre fica trancado (`StudioTier.hasPalette`).
+     * União de blocos de curso/faixa para o Estúdio livre — Server Component.
+     * A leitura `source: 'course'` é exclusiva da celebração dos ganhos de curso;
+     * a paleta e a lista de instalação continuam usando a união completa.
      */
-    getStudioUnlocksReadonly(): Promise<GatewayResponse<StudioUnlocksView>> {
-      return studioUnlocksReadonlyCached()
+    getStudioUnlocksReadonly(options?: {
+      source: 'course'
+    }): Promise<GatewayResponse<StudioUnlocksView>> {
+      return studioUnlocksReadonlyCached(options?.source)
     },
 
     /**
@@ -786,6 +920,42 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     /** Liga semanal do aluno (board + tier) — Server Component (sem refresh). */
     getLeagueReadonly(): Promise<GatewayResponse<LeagueMeView>> {
       return leagueReadonlyCached()
+    },
+    /** O resumo da última rodada dos casos de teste de um projeto (Arquiteto). */
+    saveStudentTestRun(
+      body: import('@sistemazero/core/studio/student-test-runs').StudentTestRunInput,
+    ): Promise<GatewayResponse<{ saved: boolean }>> {
+      return gw.gatewayFetch('/members/studio/student-test-runs', { method: 'PUT', body })
+    },
+    /** O último resultado dos testes de um projeto (o resumo no envio). */
+    getStudentTestRun(projectId: string): Promise<
+      GatewayResponse<{
+        run: import('@sistemazero/core/studio/student-test-runs').StudentTestRunView | null
+      }>
+    > {
+      return gw.gatewayFetch(
+        `/members/studio/student-test-runs/projects/${encodeURIComponent(projectId)}`,
+      )
+    },
+    /** Os projetos com teste falhando nos últimos dias ("Para retomar"), sem refresh. */
+    getFailingStudentTestRunsReadonly(): Promise<
+      GatewayResponse<import('@sistemazero/core/studio/student-test-runs').StudentTestRunView[]>
+    > {
+      return gw.gatewayFetchReadonly('/members/studio/student-test-runs/failing', {
+        timeoutMs: 1500,
+      })
+    },
+    /** "Nossa turma": a turma da oficina ao vivo e os colegas (Route Handler, com refresh). */
+    getMyClass(): Promise<GatewayResponse<MyClassView>> {
+      return gw.gatewayFetch('/members/live/my-class')
+    },
+    /** "Nossa turma" para Server Components (sem refresh). */
+    getMyClassReadonly(): Promise<GatewayResponse<MyClassView>> {
+      return gw.gatewayFetchReadonly('/members/live/my-class', { timeoutMs: 1500 })
+    },
+    /** Liga semanal — Route Handler (com refresh): a posição na festa do fim da aula. */
+    getLeague(): Promise<GatewayResponse<LeagueMeView>> {
+      return gw.gatewayFetch('/members/gamification/league/me', { query: { audience } })
     },
     /** Primeira página do ranking geral — segura em Server Components. */
     getRankingReadonly(opts: { limit: number }): Promise<GatewayResponse<RankingLeaderboardView>> {
@@ -821,6 +991,20 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       )
     },
     /**
+     * Marco B (B5): o baú no fim de uma unidade da trilha (o members confere a unidade feita, abre
+     * os baús dos módulos dos cursos dela e o ledger dedupa). Na "Unidade 1" implícita, `unitId`
+     * é o id da trilha.
+     */
+    claimTrackUnitChest(
+      trackId: string,
+      unitId: string,
+    ): Promise<GatewayResponse<GamificationDelta | null>> {
+      return gw.gatewayFetch(
+        `/members/band-tracks/${enc(trackId)}/units/${enc(unitId)}/chest/claim`,
+        { method: 'POST' },
+      )
+    },
+    /**
      * Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco da missão
      * gated por estudio-completo. O members valida posse + playId no hub + não-self.
      */
@@ -838,13 +1022,6 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
      */
     recordStudioActivityDay(): Promise<GatewayResponse<{ recorded: boolean }>> {
       return gw.gatewayFetch('/members/gamification/activity', {
-        method: 'POST',
-        query: { audience },
-      })
-    },
-    /** Compra 1 protetor de sequência com moedas (sem saldo → 402; máximo → 409). */
-    buyStreakFreeze(): Promise<GatewayResponse<StreakFreezeResult>> {
-      return gw.gatewayFetch('/members/gamification/streak-freeze/buy', {
         method: 'POST',
         query: { audience },
       })
@@ -905,9 +1082,8 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       GatewayResponse<{
         identities: {
           userId: string
-          displayName: string
+          nickname: string | null
           photoUrl?: string
-          journey?: AdultJourneyBadgeView
         }[]
       }>
     > {
@@ -937,6 +1113,17 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     listAvatarsByProfileIdsReadonly(ids: string[]): Promise<GatewayResponse<AvatarsBatchView>> {
       return gw.gatewayFetchReadonly('/members/avatars', {
         query: { ids: ids.join(','), audience },
+      })
+    },
+
+    /**
+     * A foto do avatar de cada CRIANÇA da família, sempre na vitrine Kids: a área dos pais do
+     * Família (vitrine adulta) mostra os perfis dos filhos, e na vitrine adulta o members só
+     * devolve a foto da própria conta.
+     */
+    listChildAvatarsReadonly(ids: string[]): Promise<GatewayResponse<AvatarsBatchView>> {
+      return gw.gatewayFetchReadonly('/members/avatars', {
+        query: { ids: ids.join(','), audience: 'kids' },
       })
     },
 
@@ -1011,10 +1198,11 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       return creativeToolsAccessReadonlyCached()
     },
     ...createPensaClient(gw, audience),
+    ...createPensaReadonlyClient(gw, audience),
     /**
      * Consome 1 crédito de IA da CONTA (quota diária + mensal, keyada no members
      * pelos headers confiáveis — irmãos da mesma conta kids dividem o teto).
-     * Chamado ANTES de cada ida ao OpenRouter (Pensa chat/sínteses, describe do
+     * Chamado ANTES de cada ida ao serviço de IA (Pensa chat/sínteses, describe do
      * Mural). Recusa é DOMÍNIO (200 + `allowed:false`), não erro de transporte.
      */
     aiUsageConsume(feature: string): Promise<GatewayResponse<AiUsageConsumeView>> {
@@ -1266,17 +1454,24 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       })
     },
 
-    /**
-     * Resumo de progresso dos FILHOS da conta (área dos pais, kids). `profileIds` = os
-     * perfis da conta (vindos do auth); a CONTA vem do header confiável no members (não
-     * do cliente — uma sessão de perfil volta vazio). Route Handler (atrás do portão de
-     * senha do responsável no app).
-     */
+    /** Relatório por perfil sob read_progress atual; sessão parental própria, sem posse financeira. */
     getChildrenStats(
       profileIds: string[],
-    ): Promise<GatewayResponse<{ children: ChildStatsView[] }>> {
+    ): Promise<GatewayResponse<{ children: ParentDashboard[]; pendingProfileIds?: string[] }>> {
       return gw.gatewayFetch('/members/parents/children-stats', {
-        query: { audience, profileIds: profileIds.join(',') },
+        // A experiência dos pais é adulta; os dados acompanhados são sempre das crianças.
+        query: { audience: 'kids', profileIds: profileIds.join(',') },
+      })
+    },
+
+    /**
+     * Mesa da família (15/12/2026): só a faixa de cada criança, para a moldura do Família. Leitura
+     * de Server Component (sem refresh nem cookie); a mesma régua `read_progress` do resumo.
+     */
+    getChildBandsReadonly(profileIds: string[]): Promise<GatewayResponse<unknown>> {
+      return gw.gatewayFetchReadonly('/members/parents/children-bands', {
+        query: { profileIds: profileIds.join(',') },
+        signal: AbortSignal.timeout(2500),
       })
     },
 
@@ -1287,7 +1482,7 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
 
     /**
      * Embaixador do presente (auto-cadastro). No Kids, atrás do portão dos pais; no adulto, só a
-     * sessão da própria conta (`community/src/server/own-account.ts`).
+     * sessão da própria conta (`familia/src/server/own-account.ts`).
      */
     getAmbassadorEnrollment(): Promise<GatewayResponse<AmbassadorEnrollmentView>> {
       return gw.gatewayFetch('/referrals/me/ambassador')
@@ -1298,6 +1493,53 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
     enrollAmbassador(): Promise<GatewayResponse<AmbassadorEnrollmentView>> {
       return gw.gatewayFetch('/referrals/me/ambassador', { method: 'POST', body: {} })
+    },
+    /** Tempo de uso de um filho para os pais (aba Limites): hoje e os últimos 7 dias. */
+    getChildUsage(
+      profileId: string,
+    ): Promise<GatewayResponse<{ usage: import('@sistemazero/core/usage-time').ChildUsageView }>> {
+      return gw.gatewayFetch(`/members/parents/children/${encodeURIComponent(profileId)}/usage`)
+    },
+    /**
+     * Batimento do tempo de uso da área da criança (lote 4 de Famílias e Escolas). Devolve se o
+     * limite dos pais chegou.
+     */
+    usageHeartbeat(
+      action: import('@sistemazero/core/usage-time').UsageBeatAction,
+      tabId: string,
+    ): Promise<GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>> {
+      return gw.gatewayFetch('/members/usage/heartbeat', {
+        method: 'POST',
+        body: { action, tabId },
+      })
+    },
+    /** O tempo de hoje e o limite, sem contar (Server Component: o layout da área da criança). */
+    getUsageTodayReadonly(): Promise<
+      GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>
+    > {
+      return usageTodayReadonlyCached()
+    },
+    /** Chaves dos pais de UM filho (aba Limites) — atrás do portão dos pais. */
+    getChildControls(
+      profileId: string,
+    ): Promise<
+      GatewayResponse<{ controls: import('@sistemazero/core/parent-controls').ParentControls }>
+    > {
+      return gw.gatewayFetch(`/members/parents/children/${encodeURIComponent(profileId)}/controls`)
+    },
+    setChildControls(
+      profileId: string,
+      patch: import('@sistemazero/core/parent-controls').ParentControlsPatch,
+    ): Promise<
+      GatewayResponse<{ controls: import('@sistemazero/core/parent-controls').ParentControls }>
+    > {
+      return gw.gatewayFetch(
+        `/members/parents/children/${encodeURIComponent(profileId)}/controls`,
+        {
+          method: 'PUT',
+          body: patch,
+        },
+      )
     },
     setParentReportPrefs(disabled: boolean): Promise<GatewayResponse<ParentReportPrefsView>> {
       return gw.gatewayFetch('/members/parents/report-prefs', {
@@ -1318,6 +1560,13 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       })
     },
 
+    getCourseProgress(slug: string): Promise<GatewayResponse<CourseProgressView>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/progress`)
+    },
+    getCourseRating(slug: string): Promise<GatewayResponse<CourseRatingStateView>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/rating`)
+    },
+
     /**
      * Salva a classificação do curso (upsert; 1 por aluno+curso). Cada passo do
      * fluxo de modais manda o estado ACUMULADO (a nota está sempre presente).
@@ -1333,16 +1582,103 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       return gw.gatewayFetch(`/members/courses/${enc(slug)}/rating`, { method: 'PUT', body })
     },
 
+    /**
+     * Minha lista (proposta Família 1.8): marcador privado do aluno. Guardar não
+     * matricula nem libera conteúdo; o members recusa suporte e prévia da equipe.
+     * `...Readonly` é para Server Components (sem refresh de cookie).
+     */
+    listSavedCoursesReadonly(): Promise<GatewayResponse<{ courses: SavedCourseView[] }>> {
+      return gw.gatewayFetchReadonly('/members/courses/saved')
+    },
+    listSavedCourses(): Promise<GatewayResponse<{ courses: SavedCourseView[] }>> {
+      return gw.gatewayFetch('/members/courses/saved')
+    },
+    /** Idempotente: repetir devolve o primeiro `savedAt`. */
+    saveCourse(slug: string): Promise<GatewayResponse<SaveCourseResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/saved`, { method: 'PUT' })
+    },
+    /** Idempotente: tirar o que não estava guardado também responde `{saved:false}`. */
+    unsaveCourse(slug: string): Promise<GatewayResponse<UnsaveCourseResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/saved`, { method: 'DELETE' })
+    },
+    /**
+     * O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador,
+     * 12/12/2026): a frase de retomada. Só a conta adulta; texto vazio apaga.
+     */
+    getCourseNextStepReadonly(slug: string): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetchReadonly(`/members/courses/${enc(slug)}/next-step`)
+    },
+    getCourseNextStep(slug: string): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`)
+    },
+    putCourseNextStep(
+      slug: string,
+      body: PutCourseNextStepBody,
+    ): Promise<GatewayResponse<CourseNextStepResponse>> {
+      // A primeira validação converte texto vazio em null. No HTTP, o Members espera a
+      // string vazia e valida novamente antes de remover a anotação.
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`, {
+        method: 'PUT',
+        body: { ...body, text: body.text ?? '' },
+      })
+    },
+    /**
+     * Onde parei e ideia para casa (Mesa da família, lote 4): as anotações da conta adulta em todos
+     * os cursos (o "Onde parei" do Seu percurso), as mais recentes primeiro.
+     */
+    listCourseNextStepsReadonly(): Promise<GatewayResponse<CourseNextStepsResponse>> {
+      return gw.gatewayFetchReadonly('/members/courses/next-steps')
+    },
+    listCourseNextSteps(): Promise<GatewayResponse<CourseNextStepsResponse>> {
+      return gw.gatewayFetch('/members/courses/next-steps')
+    },
+    /** "Marcar como feita" (`done: true`) e desfazer (`false`) da ideia para casa do curso. */
+    markCourseIdeaDone(
+      slug: string,
+      body: MarkCourseIdeaDoneBody,
+    ): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step/idea`, {
+        method: 'PATCH',
+        body,
+      })
+    },
+    /**
+     * A transcrição dos vídeos da aula (Mesa da família, lote 4): texto limpo em parágrafos, lido
+     * sob demanda (não pesa na leitura da aula). Lista vazia = a aula não tem transcrição.
+     */
+    getLessonTranscripts(
+      slug: string,
+      lessonId: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<LessonTranscripts>> {
+      return gw.gatewayFetch(
+        `/members/courses/${enc(slug)}/lessons/${enc(lessonId)}/transcripts`,
+        courseAudienceQuery(options),
+      )
+    },
+    /** A dúvida sobre o curso inteiro (sem parte): vira conversa nos Recados, com o curso. */
+    askCourseHelp(
+      slug: string,
+      body: CourseHelpRequest,
+    ): Promise<GatewayResponse<CourseHelpReceipt>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/course-help`, { method: 'POST', body })
+    },
+
     /** Submete o quiz (score no servidor; correções/gabarito só na resposta). */
     submitQuizAttempt(
       lessonId: string,
       blockId: string,
       answers: Record<string, string[]>,
+      operationId: string,
+      revision: string,
       questionId?: string,
     ): Promise<GatewayResponse<QuizAttemptResultView>> {
       return gw.gatewayFetch(
         `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/quiz-attempts`,
-        { method: 'POST', body: { answers, ...(questionId ? { questionId } : {}) } },
+        {
+          method: 'POST',
+          body: { operationId, revision, answers, ...(questionId ? { questionId } : {}) },
+        },
       )
     },
 
@@ -1464,6 +1800,22 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
         body: input,
       })
     },
+    /** MP-26: a regra comum de todo player hospedado do Mural (antes de entregar o que executa). */
+    authorizeHostedPlay(input: HostedPlayRequest): Promise<GatewayResponse<unknown>> {
+      return gw.gatewayFetchHmac('/members/internal/studio/hosted-play', {
+        method: 'POST',
+        body: input,
+      })
+    },
+    /** MP-45: o ambiente Python do jogo da sala de quem entra (o BFF atesta o jogo da sala). */
+    authorizeMultiplayerRoomRuntime(
+      input: StudioMultiplayerRoomRuntimeRequest,
+    ): Promise<GatewayResponse<unknown>> {
+      return gw.gatewayFetchHmac('/members/internal/studio/multiplayer-room-runtime', {
+        method: 'POST',
+        body: input,
+      })
+    },
 
     /** Projeto que o aluno ENVIOU NESTE bloco (save na nuvem). `null` se nunca enviou. */
     getOwnStudioSubmission(
@@ -1531,7 +1883,7 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       signal?: AbortSignal,
     ): Promise<GatewayResponse<{ model: unknown }>> {
       return gw.gatewayFetch(
-        '/members/lessons/' + enc(lessonId) + '/blocks/' + enc(blockId) + '/pinta-model',
+        `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/pinta-model`,
         { method: 'GET', signal },
       )
     },
@@ -1682,15 +2034,15 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     // ── Recados (conversas com o professor — canal de retorno) ────────────────
     /** Caixa de entrada do aluno (Route Handler). */
     listTeacherThreads(
-      params: { limit?: number; offset?: number } = {},
+      params: { limit?: number; before?: string } = {},
     ): Promise<
-      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextOffset: number | null }>
+      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextCursor: string | null }>
     > {
       return gw.gatewayFetch('/members/teacher-threads', { query: { audience, ...params } })
     },
     /** Caixa de entrada do aluno (Server Component). */
     listTeacherThreadsReadonly(): Promise<
-      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextOffset: number | null }>
+      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextCursor: string | null }>
     > {
       return teacherThreadsReadonlyCached()
     },
@@ -1716,12 +2068,13 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       threadId: string,
       body: string,
       /** O texto veio da fala transcrita (o Admin mostra o chip "falado"). */
-      spoken?: boolean,
-    ): Promise<GatewayResponse<TeacherThreadView>> {
+      spoken: boolean,
+      id: string,
+    ): Promise<GatewayResponse> {
       return gw.gatewayFetch(`/members/teacher-threads/${enc(threadId)}/messages`, {
         method: 'POST',
         query: { audience },
-        body: spoken ? { body, spoken: true } : { body },
+        body: { id, body, spoken },
       })
     },
     /** Marca a conversa como lida (zera o não-lido do aluno). */
@@ -1777,6 +2130,17 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
 
     // ── Certificado de conclusão ─────────────────────────────────────────────
+    listOwnCertificates(after?: {
+      issuedAt: string
+      id: string
+    }): Promise<GatewayResponse<OwnCertificateListView>> {
+      return gw.gatewayFetch('/members/certificates', {
+        query: after ? { afterIssuedAt: after.issuedAt, afterId: after.id } : undefined,
+      })
+    },
+    exportOwnCertificate(id: string): Promise<GatewayResponse<CertificateExportView>> {
+      return gw.gatewayFetch(`/members/certificates/${enc(id)}/export`)
+    },
     /** Estado do bloco certificado (elegível p/ emitir? já emitido?). */
     getCertificateState(
       lessonId: string,
@@ -1811,6 +2175,16 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
         `/members/internal/certificates/${enc(id)}/validate`,
       )
     },
+
+    /**
+     * O resumo do simulado do Realizador pelo link que a pessoa gerou (a página pública
+     * `/resumo/:token`, sem sessão). O token vai no CORPO (o log de acesso da borda grava o
+     * caminho): `POST /members/public/assessment-shares/lookup`. Quem chama confere a forma
+     * do token antes e nunca o registra. 404 igual para token ruim, vencido ou desfeito.
+     */
+    lookupAssessmentShare(token: string): Promise<GatewayResponse> {
+      return publicPost('/members/public/assessment-shares/lookup', { token })
+    },
   }
 }
 
@@ -1820,7 +2194,21 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
  */
 export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudience }) {
   const { audience } = opts
+  // O layout do Kids, a página do mural e a do curso perguntam no mesmo render: uma ida só, com
+  // o prazo curto do menu (1,5 s, como a entrada do Arquipélago): leitura lenta = o menu de hoje.
+  const myWallsReadonly = cache(
+    (): Promise<GatewayResponse<MyWallsView>> =>
+      gw.gatewayFetchReadonly('/hub/my-walls', { timeoutMs: 1500 }),
+  )
   return {
+    communityAgreementState(): Promise<GatewayResponse<CommunityAgreementState>> {
+      return gw.gatewayFetch('/hub/community-agreements')
+    },
+    acceptCommunityAgreement(
+      command: CommunityAgreementCommand,
+    ): Promise<GatewayResponse<CommunityAgreementState>> {
+      return gw.gatewayFetch('/hub/community-agreements', { method: 'POST', body: command })
+    },
     listSpaces(): Promise<GatewayResponse<{ items: HubSpaceView[] }>> {
       return gw.gatewayFetch('/hub/spaces', { query: { audience } })
     },
@@ -1845,8 +2233,19 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         challenge?: string
         /** Filtros do Mural: `recent` (Novidades) e `plays` (Mais jogados); ausente = padrão. */
         sort?: HubThreadSort
+        /** O ano do autor (só no mural da escola, lote 17). */
+        grade?: InstitutionGrade
+        /** Só os jogos do próprio autor ("Os meus", lote 17). */
+        mine?: boolean
+        /** "Minha turma" (Arquiteto): só estes autores; lista vazia = nenhum post. */
+        authors?: readonly string[]
+        /** O cartão do Mural do Construtor: o primeiro comentário visível de cada post (em lote). */
+        origin?: 'team' | 'community'
+        primeiroComentario?: boolean
+        /** "Sem resposta" (Comunidade do Família, lote 5): só os tópicos sem comentário. */
+        semResposta?: boolean
       } = {},
-    ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
+    ): Promise<GatewayResponse<HubThreadPage>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
         // `challenge` = prateleira do Desafio do mês (`m:YYYY-MM`) — só posts com a tag.
         query: {
@@ -1854,12 +2253,44 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           limit: params.limit,
           challenge: params.challenge,
           sort: params.sort,
+          grade: params.grade,
+          mine: params.mine ? '1' : undefined,
+          authors: params.authors ? params.authors.join(',') : undefined,
+          origin: params.origin,
+          primeiroComentario: params.primeiroComentario ? '1' : undefined,
+          semResposta: params.semResposta ? '1' : undefined,
         },
       })
+    },
+    /**
+     * Os murais da criança (lote 17, `GET /hub/my-walls`): o Mural dos Criadores e o de cada
+     * vínculo de aluno, e o padrão do Compartilhar. Só sessão de perfil Kids (o hub recusa o resto).
+     */
+    myWalls(): Promise<GatewayResponse<MyWallsView>> {
+      return gw.gatewayFetch('/hub/my-walls')
+    },
+    /** O mesmo para Server Component (sem refresh nem cookie), uma ida por requisição. */
+    myWallsReadonly,
+    /**
+     * Mural "Da minha família" (proposta Família): só a sessão REGULAR do adulto. Leitura para
+     * Server Component (sem refresh nem escrita de cookie); o Hub pede ao Auth quem é da família
+     * agora e devolve só jogos já publicados.
+     */
+    familyShowcaseReadonly(
+      query?: FamilyShowcaseQuery,
+    ): Promise<GatewayResponse<FamilyShowcaseView>> {
+      return gw.gatewayFetchReadonly('/hub/showcase/family', { query })
+    },
+    familyShowcase(
+      query: FamilyShowcaseQuery,
+      signal: AbortSignal,
+    ): Promise<GatewayResponse<FamilyShowcaseView>> {
+      return gw.gatewayFetch('/hub/showcase/family', { query, signal })
     },
     createThread(
       channelId: string,
       body: {
+        targetAgeBand?: import('@sistemazero/core/age-bands').AgeBand
         title: string
         body: string
         /** Referência opcional a um jogo do Mural ("Mostrar meu jogo no Clube"). */
@@ -1884,15 +2315,35 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     },
     listComments(
       threadId: string,
-      params: { after?: string; limit?: number } = {},
+      params: {
+        after?: string
+        limit?: number
+        /** Mesa da família, lote 5: `desc` = "Mais recentes", paginado por `before`. */
+        order?: 'asc' | 'desc'
+        before?: string
+        /** Mostra a resposta apagada pelo autor que ainda tem resposta (`deleted: true`). */
+        apagadas?: boolean
+      } = {},
     ): Promise<GatewayResponse<HubPage<HubCommentView>>> {
       return gw.gatewayFetch(`/hub/threads/${enc(threadId)}/comments`, {
-        query: { after: params.after, limit: params.limit },
+        query: {
+          after: params.after,
+          limit: params.limit,
+          order: params.order,
+          before: params.before,
+          apagadas: params.apagadas ? '1' : undefined,
+        },
       })
     },
     createComment(
       threadId: string,
-      body: { body: string; replyToId?: string | null; attachmentIds?: string[] },
+      body: {
+        body: string
+        replyToId?: string | null
+        /** O jogo do Mural citado na resposta do Clube. */
+        playId?: string | null
+        attachmentIds?: string[]
+      },
     ): Promise<GatewayResponse<HubCommentView>> {
       return gw.gatewayFetch(`/hub/threads/${enc(threadId)}/comments`, { method: 'POST', body })
     },
@@ -1905,6 +2356,10 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         method: 'PATCH',
         body: { body, version },
       })
+    },
+    /** Mesa da família, lote 5: o autor apaga a própria resposta (devolve a resposta apagada). */
+    deleteComment(id: string): Promise<GatewayResponse<HubCommentView>> {
+      return gw.gatewayFetch(`/hub/comments/${enc(id)}`, { method: 'DELETE' })
     },
     react(
       target: 'thread' | 'comment',
@@ -1995,6 +2450,9 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       clientIdempotencyKey: string
       /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix no card (cosmético). */
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio', { method: 'POST', body })
     },
@@ -2021,6 +2479,9 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       sourceProjectId?: string | null
       asNewPost?: boolean
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone', {
         method: 'POST',
@@ -2038,6 +2499,9 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       playId: string
       clientIdempotencyKey: string
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio/update', {
         method: 'POST',
@@ -2056,17 +2520,33 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       clientIdempotencyKey: string
       sourceProjectId?: string | null
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone/update', {
         method: 'POST',
         body,
       })
     },
-    /** O post que hoje representa o projeto do próprio ator (ou `null`). */
+    /**
+     * O post que hoje representa o projeto do próprio ator (ou `null`). `wall` = o mural do post
+     * (lote 17; ausente com o hub de antes).
+     */
     showcaseSource(
       body: StudioShowcaseSourceQuery,
-    ): Promise<GatewayResponse<{ thread: HubThreadView | null }>> {
+    ): Promise<GatewayResponse<{ thread: HubThreadView | null; wall?: { slug: string } | null }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-source', { method: 'POST', body })
+    },
+    /**
+     * Leva o post do próprio autor para outro mural (lote 17, regra adotada 64). O hub confere o
+     * destino como numa publicação (`WALL_CLOSED`, `SHOWCASE_MOVE_NOT_ALLOWED`...).
+     */
+    moveShowcase(body: {
+      playId: string
+      spaceSlug: string
+    }): Promise<GatewayResponse<StudioShowcaseMove>> {
+      return gw.gatewayFetchDual('/hub/internal/showcase-move', { method: 'POST', body })
     },
     /** Restaurar uma versão do jogo carimba o selo "Atualizado" do post. */
     touchShowcase(playId: string): Promise<GatewayResponse<{ touched: boolean }>> {
@@ -2125,18 +2605,34 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     ): Promise<GatewayResponse<{ state: 'none' | 'pending' | 'delivered' }>> {
       return gw.gatewayFetchReadonly(`/hub/my-showcase-delivery/${enc(courseId)}`)
     },
+    /** Retorno da moderação do PRÓPRIO aluno (lote 7). */
+    myModeration(): Promise<GatewayResponse<HubMyModerationView>> {
+      return gw.gatewayFetch('/hub/my-moderation')
+    },
+    myModerationSeen(): Promise<GatewayResponse<{ ok: true }>> {
+      return gw.gatewayFetch('/hub/my-moderation/seen', { method: 'POST', body: {} })
+    },
+    /** Pedido de revisão de uma publicação do próprio aluno tirada do ar. */
+    appeal(
+      target: 'thread' | 'comment',
+      id: string,
+      message: string,
+    ): Promise<GatewayResponse<{ ok: true }>> {
+      return gw.gatewayFetch(
+        `/hub/${target === 'thread' ? 'threads' : 'comments'}/${enc(id)}/appeal`,
+        { method: 'POST', body: { message } },
+      )
+    },
     report(
       target: 'thread' | 'comment',
       id: string,
       reason: string,
-    ): Promise<GatewayResponse<{ ok: true }>> {
-      return gw.gatewayFetch(
-        `/hub/${target === 'thread' ? 'threads' : 'comments'}/${enc(id)}/report`,
-        {
-          method: 'POST',
-          body: { reason },
-        },
-      )
+      operationId: string,
+    ): Promise<GatewayResponse<{ received: true }>> {
+      return gw.gatewayFetch('/helpdesk/protected-hub-reports', {
+        method: 'POST',
+        body: { operationId, target: { kind: target, id }, reason },
+      })
     },
   }
 }
@@ -2148,9 +2644,57 @@ export function createPaymentsClient(gw: GatewayModule) {
     listMyPayments(params: {
       limit?: number
       offset?: number
-    }): Promise<GatewayResponse<Paginated<PaymentView>>> {
-      return gw.gatewayFetch('/payments/my', {
-        query: { limit: params.limit, offset: params.offset },
+      /** Só um tipo (Mesa da família, lote 6). Ausente = todos (o comportamento de antes). */
+      kind?: PaymentKind
+      /**
+       * `family`: o histórico da família (rota própria `/payments/my/family-payments`, com limite
+       * mais baixo na borda): as compras de quem vê completas e as do outro adulto só quando são
+       * da família, na visão mínima (`FamilyPaymentSummaryView`).
+       */
+      scope?: 'family'
+    }): Promise<GatewayResponse<Paginated<PaymentView | FamilyPaymentListItem>>> {
+      return gw.gatewayFetch(
+        params.scope === 'family' ? '/payments/my/family-payments' : '/payments/my',
+        {
+          query: {
+            limit: params.limit,
+            offset: params.offset,
+            ...(params.kind ? { kind: params.kind } : {}),
+          },
+        },
+      )
+    },
+
+    /**
+     * A assinatura do pacote da família (Mesa da família, lote 6): qualquer adulto atual vê. A
+     * família vem do Auth pela conta da sessão, no payments; o BFF nunca manda qual é.
+     */
+    listFamilySubscriptions(): Promise<GatewayResponse<FamilySubscriptionsView>> {
+      return gw.gatewayFetch('/payments/my/family-subscriptions')
+    },
+    /** Qualquer adulto atual pausa a renovação do pacote (lembrete em 30 ou 60 dias). */
+    pauseFamilySubscription(
+      id: string,
+      reminderDays: SubscriptionPauseReminderDays,
+    ): Promise<
+      GatewayResponse<{
+        subscription: MySubscriptionView
+        reminder: { days: SubscriptionPauseReminderDays; remindAt: string }
+      }>
+    > {
+      return gw.gatewayFetch(`/payments/my/family-subscriptions/${enc(id)}/pause`, {
+        method: 'POST',
+        body: { reminderDays },
+      })
+    },
+    /** Qualquer adulto atual cancela a renovação do pacote (motivo opcional). */
+    cancelFamilySubscription(
+      id: string,
+      reason?: ExitReason,
+    ): Promise<GatewayResponse<MySubscriptionView>> {
+      return gw.gatewayFetch(`/payments/my/family-subscriptions/${enc(id)}`, {
+        method: 'DELETE',
+        body: reason ? { reason } : {},
       })
     },
 
@@ -2229,8 +2773,34 @@ export function createPaymentsClient(gw: GatewayModule) {
      * Cancela a PRÓPRIA assinatura (anti-IDOR no payments). O acesso segue até
      * o fim do ciclo pago + carência — o members expira sozinho.
      */
-    cancelMySubscription(id: string): Promise<GatewayResponse<MySubscriptionView>> {
-      return gw.gatewayFetch(`/payments/my/subscriptions/${enc(id)}`, { method: 'DELETE' })
+    cancelMySubscription(
+      id: string,
+      /** O motivo que a família escolheu (opcional; melhoria do admin, Lote 12). */
+      reason?: ExitReason,
+    ): Promise<GatewayResponse<MySubscriptionView>> {
+      return gw.gatewayFetch(`/payments/my/subscriptions/${enc(id)}`, {
+        method: 'DELETE',
+        body: reason ? { reason } : {},
+      })
+    },
+
+    /**
+     * Pausa mensal da família (proposta Família): cancela a próxima renovação (o acesso segue até
+     * o fim pago) e agenda o lembrete em 30 ou 60 dias. Nada volta a cobrar sozinho.
+     */
+    pauseMySubscription(
+      id: string,
+      reminderDays: SubscriptionPauseReminderDays,
+    ): Promise<
+      GatewayResponse<{
+        subscription: MySubscriptionView
+        reminder: { days: SubscriptionPauseReminderDays; remindAt: string }
+      }>
+    > {
+      return gw.gatewayFetch(`/payments/my/subscriptions/${enc(id)}/pause`, {
+        method: 'POST',
+        body: { reminderDays },
+      })
     },
   }
 }

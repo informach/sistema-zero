@@ -264,6 +264,108 @@ describe.skipIf(!testDatabaseUrl)('DrizzleRenewalReminderRepository no Postgres 
     expect(await list()).toHaveLength(0)
   })
 
+  test('lote 15: quem já renovou a mesma oferta não recebe o lembrete do período antigo', async () => {
+    const insert = (row: {
+      id: string
+      userId: string
+      offerSlug: string
+      expiresAt: string
+      status?: string
+      sourceKind?: string
+      subscriptionId?: string | null
+    }) => conn.sql`
+      insert into members.entitlements
+        (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at)
+      values (${row.id}, ${row.userId}, ${randomUUID()},
+        ${JSON.stringify({ offerSlug: row.offerSlug, name: 'Plano', accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' } })}::jsonb,
+        ${row.status ?? 'active'}, ${row.sourceKind ?? 'payment'}, ${row.subscriptionId ?? null}, ${row.expiresAt})
+    `
+    const c6 = 'plano-familia-codigo-6-meses'
+    const annual = 'comunidade-dos-criadores-anual'
+    const old = '2027-05-30T00:00:00Z'
+    const later = '2027-11-30T00:00:00Z'
+    const users = {
+      renewed: randomUUID(),
+      revokedRenewal: randomUUID(),
+      otherOffer: randomUUID(),
+      annualOnCard: randomUUID(),
+      bonus: randomUUID(),
+    }
+    const ids = {
+      renewedOld: randomUUID(),
+      renewedNew: randomUUID(),
+      revokedOld: randomUUID(),
+      revokedNew: randomUUID(),
+      otherOld: randomUUID(),
+      otherNew: randomUUID(),
+      annualPix: randomUUID(),
+      annualCard: randomUUID(),
+      bonusA: randomUUID(),
+      bonusB: randomUUID(),
+    }
+    // Fora da janela de limpeza do `beforeEach`: estas saem no fim do teste.
+    const outside = [ids.renewedNew, ids.revokedNew, ids.otherNew, ids.annualCard]
+    try {
+      // Renovou os 6 meses antes de vencer: o período novo vai mais longe → sem lembrete.
+      await insert({ id: ids.renewedOld, userId: users.renewed, offerSlug: c6, expiresAt: old })
+      await insert({ id: ids.renewedNew, userId: users.renewed, offerSlug: c6, expiresAt: later })
+      // A renovação estornada (revogada) não conta: o lembrete sai.
+      await insert({
+        id: ids.revokedOld,
+        userId: users.revokedRenewal,
+        offerSlug: c6,
+        expiresAt: old,
+      })
+      await insert({
+        id: ids.revokedNew,
+        userId: users.revokedRenewal,
+        offerSlug: c6,
+        expiresAt: later,
+        status: 'revoked',
+      })
+      // Outra oferta mais longa não é renovação desta.
+      await insert({ id: ids.otherOld, userId: users.otherOffer, offerSlug: c6, expiresAt: old })
+      await insert({
+        id: ids.otherNew,
+        userId: users.otherOffer,
+        offerSlug: annual,
+        expiresAt: later,
+      })
+      // A Comunidade anual no Pix com a anual no cartão já ativa (mesma oferta) → sem lembrete.
+      await insert({
+        id: ids.annualPix,
+        userId: users.annualOnCard,
+        offerSlug: annual,
+        expiresAt: old,
+      })
+      await insert({
+        id: ids.annualCard,
+        userId: users.annualOnCard,
+        offerSlug: annual,
+        expiresAt: later,
+        sourceKind: 'subscription',
+        subscriptionId: 'sub-anual',
+      })
+      // As matrículas irmãs da MESMA compra (mesmo fim) não se cortam.
+      await insert({ id: ids.bonusA, userId: users.bonus, offerSlug: c6, expiresAt: old })
+      await insert({ id: ids.bonusB, userId: users.bonus, offerSlug: c6, expiresAt: old })
+
+      const rows = await new DrizzleRenewalReminderRepository(conn.db).listExpiringTermEntitlements(
+        new Date('2027-05-25T00:00:00Z'),
+        new Date('2027-05-31T00:00:00Z'),
+        200,
+      )
+      const listed = new Set(rows.map((row) => row.id))
+      expect(listed.has(ids.renewedOld)).toBe(false)
+      expect(listed.has(ids.annualPix)).toBe(false)
+      expect(listed.has(ids.revokedOld)).toBe(true)
+      expect(listed.has(ids.otherOld)).toBe(true)
+      expect(listed.has(ids.bonusA) && listed.has(ids.bonusB)).toBe(true)
+    } finally {
+      await conn.sql`delete from members.entitlements where id in ${conn.sql(outside)}`
+    }
+  })
+
   test('duas compras com o mesmo vencimento elegem uma representante em vez de se anularem', async () => {
     const accountId = randomUUID()
     const ids = [randomUUID(), randomUUID()]

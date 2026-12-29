@@ -1,0 +1,55 @@
+@import "./faisca-aula-computacao.css";
+@import "./faisca-aula-exp-computacao.css";
+@import "./faisca-aula-rl-computacao.css";
+@import "./faisca-aula-vs-computacao.css";
+@import "./faisca-aula-aq-computacao.css";
+@import "./faisca-aula-iv-computacao.css";
+@import "./faisca-aula-ct-computacao.css";
+
+/* Mesma superfície de leitura nas simulações de árvore, saldo e limiar. */
+.ea .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"]) {
+  background: var(--sz-parte-aprender-suave, #eaf1ff);
+  color: var(--sz-ink, #0f1a33);
+  gap: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: none;
+}
+.ea
+  .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"])
+  :is(.ea-led, .ea-led span, .ea-leitura, .ea-leitura strong, .ea-leitura small) {
+  color: inherit;
+}
+.ea .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"]) .ea-mapa {
+  width: 100%;
+  max-height: min(32vh, 360px);
+}
+
+/* A largura mínima considera a palavra inteira. Se faltar espaço, a peça passa para a próxima linha. */
+.ea,
+.ix-clube button,
+.mt-estacao button {
+  overflow-wrap: break-word;
+}
+.ix-clube .ix-pecas {
+  flex-wrap: wrap;
+}
+
+@container (min-width: 660px) {
+  /* Sem escolhas ao lado (mapa, lista, pixels, peças), o painel tem os controles e fica maior. */
+  .mt-corpo:not(:has(.mt-grupos)) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  /* A coluna dos comandos fica estreita: um botão embaixo do outro, para o nome caber inteiro. */
+  .mt-corpo:not(:has(.mt-grupos)) .mt-comandos {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mt-corpo:not(:has(.mt-grupos)) .mt-comandos button {
+    flex: none;
+    width: 100%;
+  }
+  /* "Armazenamento" precisa caber em cada um dos quatro lugares do caminho. */
+  .mt-corpo:has(.mt-som) {
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+  }
+}

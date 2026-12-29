@@ -98,6 +98,16 @@ try {
         .map((bloco) => ({ ...bloco.getRelativeToSurfaceXY() })),
     }
     const segunda = { ok: await pagina.organizar(), organizacoes }
+    // Área toda coberta por pilhas, sem fundo à vista em nenhum ponto (Moedas A1P4, 29/11/2026): organiza mesmo assim.
+    const deVerdade = document.elementFromPoint.bind(document)
+    document.elementFromPoint = (x, y) => {
+      const el = deVerdade(x, y)
+      return el?.classList?.contains('blocklyMainBackground')
+        ? document.querySelector('.blocklyDraggable')
+        : el
+    }
+    const coberta = { ok: await pagina.organizar(), organizacoes }
+    document.elementFromPoint = deVerdade
     workspace.clear()
     Blockly.defineBlocksWithJsonArray([
       {
@@ -377,7 +387,7 @@ try {
         ],
       },
     })
-    return { primeira, segunda, semFrames, containment }
+    return { primeira, segunda, coberta, semFrames, containment }
   })
   await page.waitForSelector('.blocklyToolboxCategoryLabel')
   const noCaminho = () =>
@@ -413,7 +423,8 @@ try {
     { x: 32, y: 82 },
   ])
   assert.deepEqual(resultado.segunda, { ok: true, organizacoes: 2 })
-  assert.deepEqual(resultado.semFrames, { ok: false, organizacoes: 2 })
+  assert.deepEqual(resultado.coberta, { ok: true, organizacoes: 3 })
+  assert.deepEqual(resultado.semFrames, { ok: false, organizacoes: 3 })
   assert.deepEqual(resultado.containment, {
     outsideRejected: true,
     insideAccepted: true,

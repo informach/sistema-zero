@@ -1,4 +1,5 @@
 import { type BillingPeriod, readBillingPeriod } from '@sistemazero/core/billing'
+import { isCourseSale } from '@sistemazero/core/course/standalone'
 import type { Logger } from '@sistemazero/core/logging'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
@@ -13,6 +14,7 @@ import {
   MURAL_GIFT_ACCESS,
   type MuralAudience,
 } from '../../domain/entitlement/mural-visitor'
+import { computeFixedExpiry, paidCourseExpiry } from '../../domain/entitlement/purchase-expiry'
 import type {
   CatalogGateway,
   ResolvedOffer,
@@ -41,6 +43,13 @@ export interface GrantEntitlementCommand {
   accessPeriodMonths?: number | null
   /** Contrato imutável aceito na compra; ausente somente em eventos legados. */
   accessPolicy?: PurchasedAccessPolicy | null
+  /**
+   * Lote 15 (renovação antecipada dos 6 meses do plano pelo código): com política `fixed`, o
+   * período novo começa no FIM do atual da mesma oferta (a maior validade ativa de compra, nunca
+   * assinatura), e não na hora da compra. Nenhum dia pago se perde (regra 7). Sem compra ativa da
+   * mesma oferta, conta da compra, como sempre. Ignorado nas outras políticas.
+   */
+  stackOnActiveSameOffer?: boolean
 }
 
 export interface GrantEntitlementDeps {
@@ -49,6 +58,11 @@ export interface GrantEntitlementDeps {
   graceDays: number
   newId: () => string
   logger?: Logger
+  /**
+   * Decisão 5: a marca do estorno do pagamento. Conferida ANTES (pagamento já estornado não
+   * concede) e DEPOIS de gravar (o estorno que correu junto desfaz o que acabou de entrar).
+   */
+  refunds?: { reapplyIfRefunded(paymentId: string): Promise<boolean> }
 }
 
 export interface GrantResult {
@@ -58,6 +72,8 @@ export interface GrantResult {
   offerFound: boolean
   granted: number
   itemsResolved: number
+  /** O pagamento foi estornado (decisão 5): nada desta concessão vale. */
+  refunded?: boolean
 }
 
 /**
@@ -73,6 +89,10 @@ export class GrantEntitlementService {
     // nunca é reinterpretada por campos legados divergentes.
     const accessPolicy = resolvePurchasedAccessPolicy(cmd)
     const billingPeriod = cmd.subscription ? confirmedBillingPeriod(cmd.subscription) : null
+    if (await this.deps.refunds?.reapplyIfRefunded(cmd.paymentId)) {
+      this.deps.logger?.warn('grant.payment_refunded', { paymentId: cmd.paymentId })
+      return { offerFound: true, granted: 0, itemsResolved: 0, refunded: true }
+    }
     const offer = await this.deps.catalog.resolveOfferEntitlements(cmd.offerRef)
     if (!offer) {
       this.deps.logger?.warn('grant.offer_not_found', {
@@ -81,6 +101,15 @@ export class GrantEntitlementService {
       })
       return { offerFound: false, granted: 0, itemsResolved: 0 }
     }
+
+    // A âncora do período (lote 15): calculada UMA vez para todos os itens da compra, antes de
+    // gravar qualquer um (senão o segundo item empilharia sobre o primeiro). Sem pedido de
+    // empilhar, ou fora do prazo fixo, é a hora da compra, como sempre.
+    const startsAt = await this.periodStart(cmd, offer.offerSlug, accessPolicy)
+    const fixedExpiry =
+      accessPolicy.mode === 'fixed'
+        ? computeFixedExpiry(startsAt, accessPolicy.durationValue, accessPolicy.durationUnit)
+        : null
 
     let granted = 0
     for (const item of offer.items) {
@@ -97,17 +126,11 @@ export class GrantEntitlementService {
         resolvedAt: cmd.grantedAt.toISOString(),
         accessPolicy,
         // Prazo divulgado (25/11/2026): o e-mail dos dias a mais sai no fim dele.
-        ...advertisedDaysFor(
-          offer.advertisedAccessDays,
-          accessPolicy,
-          accessPolicy.mode === 'fixed'
-            ? computeFixedExpiry(
-                cmd.grantedAt,
-                accessPolicy.durationValue,
-                accessPolicy.durationUnit,
-              )
-            : null,
-        ),
+        ...advertisedDaysFor(offer.advertisedAccessDays, accessPolicy, fixedExpiry),
+        // Lote 15: o período começa no fim do atual da mesma oferta (renovação antecipada).
+        ...(cmd.stackOnActiveSameOffer && accessPolicy.mode === 'fixed'
+          ? { accessStartsAt: startsAt.toISOString() }
+          : {}),
       }
       let applied: boolean
       if (accessPolicy.mode === 'billing_cycle') {
@@ -116,7 +139,13 @@ export class GrantEntitlementService {
         if (!subscription) throw new InvalidPurchasedAccessPolicyError()
         applied = await this.grantSubscription(cmd, item, snapshot, subscription, billingPeriod)
       } else {
-        applied = await this.grantOneTime(cmd, item, snapshot, accessPolicy)
+        const expiresAt =
+          item.isPrimary &&
+          item.fulfillment?.accessType === 'course' &&
+          isCourseSale(item.kind, 'one_time', offer.offerSlug)
+            ? paidCourseExpiry(startsAt, fixedExpiry)
+            : fixedExpiry
+        applied = await this.grantOneTime(cmd, item, snapshot, expiresAt)
       }
       if (applied) granted += 1
     }
@@ -124,6 +153,11 @@ export class GrantEntitlementService {
     const visitor = permanentMuralVisitorGrant(offer, cmd, accessPolicy)
     if (visitor && (await this.grantPermanentMuralVisitor(cmd, offer, visitor))) granted += 1
 
+    // O estorno que correu junto com esta concessão já gravou a marca: o que entrou sai.
+    if (await this.deps.refunds?.reapplyIfRefunded(cmd.paymentId)) {
+      this.deps.logger?.warn('grant.payment_refunded_after', { paymentId: cmd.paymentId })
+      return { offerFound: true, granted: 0, itemsResolved: offer.items.length, refunded: true }
+    }
     this.deps.logger?.info('grant.done', {
       userId: cmd.userId,
       offerId: offer.offerId,
@@ -134,21 +168,37 @@ export class GrantEntitlementService {
   }
 
   /**
+   * Onde o período pago começa. Com `stackOnActiveSameOffer` e prazo fixo (lote 15):
+   * `max(grantedAt, maior validade ativa de compra da mesma oferta)`, sem contar as matrículas
+   * desta mesma compra (a reentrega não empilha sobre si mesma). Fora disso, a hora da compra.
+   */
+  private async periodStart(
+    cmd: GrantEntitlementCommand,
+    offerSlug: string,
+    accessPolicy: PurchasedAccessPolicy,
+  ): Promise<Date> {
+    if (!cmd.stackOnActiveSameOffer || accessPolicy.mode !== 'fixed') return cmd.grantedAt
+    const current = await this.deps.entitlements.latestActiveFixedExpiry(
+      cmd.userId,
+      offerSlug,
+      cmd.grantedAt,
+      cmd.paymentId,
+    )
+    return current && current.getTime() > cmd.grantedAt.getTime() ? current : cmd.grantedAt
+  }
+
+  /**
    * Compra única → matrícula VITALÍCIA (`expiresAt = null`) ou POR PERÍODO sem
    * carência de assinatura. Renovar é uma NOVA compra (paymentId novo → linha
-   * nova, sem tocar esta). Idempotente por pagamento+produto.
+   * nova, sem tocar esta). Idempotente por pagamento+produto. `expiresAt` já vem
+   * calculado da âncora do período (`execute`); vitalícia = `null`.
    */
   private async grantOneTime(
     cmd: GrantEntitlementCommand,
     item: ResolvedOfferItem,
     snapshot: EntitlementSnapshot,
-    accessPolicy: Exclude<PurchasedAccessPolicy, { mode: 'billing_cycle' }>,
+    expiresAt: Date | null,
   ): Promise<boolean> {
-    const expiresAt =
-      accessPolicy.mode === 'fixed'
-        ? computeFixedExpiry(cmd.grantedAt, accessPolicy.durationValue, accessPolicy.durationUnit)
-        : null
-
     const entitlement = EntitlementAggregate.grant({
       id: this.deps.newId(),
       userId: cmd.userId,
@@ -403,27 +453,6 @@ export function resolvePurchasedAccessPolicy(
     }
   }
   return { mode: 'lifetime', durationValue: null, durationUnit: null }
-}
-
-/**
- * Fim de uma compra única por prazo fixo. Dias são blocos exatos de 24h em UTC;
- * meses seguem o calendário e limitam o dia ao último dia do mês de destino.
- */
-export function computeFixedExpiry(
-  grantedAt: Date,
-  durationValue: number,
-  durationUnit: 'days' | 'months',
-): Date {
-  let expiresAt: Date
-  if (durationUnit === 'days') {
-    expiresAt = new Date(grantedAt.getTime() + durationValue * 86_400_000)
-  } else {
-    expiresAt = addUtcCalendarMonths(grantedAt, durationValue)
-  }
-  if (Number.isNaN(expiresAt.getTime())) {
-    throw new InvalidPurchasedAccessPolicyError('Prazo fixo excede o calendário suportado')
-  }
-  return expiresAt
 }
 
 /** Fim do ciclo recorrente: mês-calendário em UTC + carência configurada. */

@@ -1,0 +1,2174 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-explorador-avaliacao",
+  "contentVersion": 4,
+  "library": {
+    "slug": "educacao-financeira-explorador-avaliacao",
+    "title": "Educação financeira · Explorador · Simulado final",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado de Educação Financeira",
+      "invitation": "Mostre o que você já sabe e veja o que vale treinar de novo.",
+      "label": "Educação financeira · simulado"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "educacao-financeira-explorador-avaliacao",
+      "contentVersion": 4,
+      "content": {
+        "title": "Simulado de educação financeira",
+        "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2",
+              "criterio-3",
+              "criterio-4",
+              "criterio-5",
+              "criterio-6",
+              "criterio-7",
+              "criterio-8",
+              "criterio-9",
+              "criterio-10",
+              "criterio-11",
+              "criterio-12",
+              "criterio-13",
+              "criterio-14",
+              "criterio-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Troco com cédulas",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Senha e código são segredo",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-3",
+            "statement": "Quanto sobra",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-4",
+            "statement": "Preços que sobem",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-5",
+            "statement": "Desconto de 10%",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-6",
+            "statement": "O que a Selic faz",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-7",
+            "statement": "Semanas até a meta",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-8",
+            "statement": "Juro simples",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-9",
+            "statement": "Aniversário da poupança",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-10",
+            "statement": "Tesouro Direto",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-11",
+            "statement": "Taxa prefixada",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-12",
+            "statement": "Parte do CDI",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-13",
+            "statement": "O que o FGC protege",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-14",
+            "statement": "Dividendo",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-15",
+            "statement": "O que o Ibovespa mostra",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Escolha uma alternativa por questão. Você pode deixar uma em branco e voltar antes da entrega. Depois de entregar, confira a correção comentada.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "ageBand": "explorador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+              "objective": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "educacao-financeira-explorador-avaliacao",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "educacao-financeira-ma01",
+            "educacao-financeira-ma02",
+            "educacao-financeira-ma03"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-explorador"],
+          "stage": "assessment"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado de educação financeira",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 90,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé comprou um lanche de 13 reais e pagou com uma cédula de 20. Qual grupo vale o mesmo que o troco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Três cédulas de 2 reais."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma cédula de 5 e duas de 2 reais."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Uma cédula de 5 e uma de 2 reais."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Uma cédula de 2 e uma moeda de 1 real."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Uma cédula de 10 reais."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Três cédulas de 2 valem 6. Falta 1 real.",
+                        "opcao-2": "Uma de 5 e duas de 2 valem 9. Passou 2 reais.",
+                        "opcao-3": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
+                        "opcao-4": "Uma de 2 e uma moeda de 1 valem 3. Ainda falta.",
+                        "opcao-5": "Uma cédula de 10 passa do troco.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-1:peso-3:missao-01",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Enviar o código e depois apagar a mensagem."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Mandar só metade do código."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Abrir o link para ver se aparece um logotipo."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Deixar o código em segredo e pedir ajuda a um adulto de confiança."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Responder com o código, mas sem o nome."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "O código abre a sua conta. Quem pede código em troca de prêmio quer enganar.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Apagar a mensagem não apaga o código que já foi enviado.",
+                        "opcao-2": "Nenhuma parte do código pode ser enviada.",
+                        "opcao-3": "O desenho da empresa pode ser copiado. O link pode ser um golpe.",
+                        "opcao-4": "O código abre a sua conta. Quem pede código em troca de prêmio quer enganar.",
+                        "opcao-5": "O código já abre a sua conta. Não é preciso saber o nome.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-2:peso-3:missao-25",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé tinha 23 reais. Pagou 8 reais por papel e 6 reais por tinta. Quanto sobrou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 14,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 17,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 15,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 23,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 9,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "O papel e a tinta somam 14 reais. 23 menos 14 dá 9.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o total que Dedé gastou: 8 mais 6.",
+                        "opcao-2": "Você tirou só a tinta: 23 menos 6. Falta tirar o papel.",
+                        "opcao-3": "Você tirou só o papel: 23 menos 8. Falta tirar a tinta.",
+                        "opcao-4": "Esse é o dinheiro que ele tinha antes de comprar.",
+                        "opcao-5": "O papel e a tinta somam 14 reais. 23 menos 14 dá 9.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-3:peso-3:missao-04",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A cesta de compras das famílias ficou mais cara neste mês. Que número acompanha essa mudança nos preços?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A Selic."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O PIB."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Ibovespa."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O CDI."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O IPCA."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "O IPCA mede os preços do que as famílias compram. Quando eles sobem, é a inflação.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A Selic é a principal taxa de juros do Brasil.",
+                        "opcao-2": "O PIB é o valor de tudo o que o país produz em um ano.",
+                        "opcao-3": "O Ibovespa é o placar de um grupo de ações.",
+                        "opcao-4": "O CDI é a taxa de juros dos empréstimos entre bancos.",
+                        "opcao-5": "O IPCA mede os preços do que as famílias compram. Quando eles sobem, é a inflação.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-4:peso-3:missao-18",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um jogo custa 30 reais e está com 10% de desconto. Quanto se paga?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 27,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 3,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 20,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 33,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 30,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Reparta 30 em dez partes iguais. Cada parte vale 3 reais. 30 menos 3 dá 27.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Reparta 30 em dez partes iguais. Cada parte vale 3 reais. 30 menos 3 dá 27.",
+                        "opcao-2": "Esse é o desconto. A pergunta é quanto se paga.",
+                        "opcao-3": "Você tirou 10 reais. 10% é uma de dez partes iguais do preço.",
+                        "opcao-4": "Você juntou o desconto. Ele sai do preço.",
+                        "opcao-5": "Esse é o preço sem o desconto.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-5:peso-4:missao-08",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Copom, do Banco Central, aumentou a meta da Selic. O que costuma acontecer com quem vai pegar dinheiro emprestado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Todos os preços caem no mesmo dia."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O empréstimo deixa de ter juros."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Pegar emprestado costuma ficar mais caro."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O banco deixa de cobrar a dívida."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O dinheiro na carteira dobra."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A Selic é a principal taxa de juros do Brasil. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A Selic mexe primeiro nos juros. Os preços não caem todos de uma vez.",
+                        "opcao-2": "É o contrário. Quando a Selic sobe, os juros costumam subir também.",
+                        "opcao-3": "A Selic é a principal taxa de juros do Brasil. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                        "opcao-4": "A dívida continua. Quem pegou emprestado precisa devolver.",
+                        "opcao-5": "A Selic muda os juros. Ela não põe dinheiro na carteira.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-6:peso-4:missao-13",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas semanas faltam?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "7 semanas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "3 semanas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "5 semanas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "4 semanas"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "12 semanas"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "De 12 até 28 faltam 16 reais. Conte de 4 em 4: 4, 8, 12, 16. São 4 semanas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Em 7 semanas entram 28 reais. Mas Dedé já tinha 12.",
+                        "opcao-2": "Em 3 semanas entram 12 reais. Dedé chega a 24. Ainda falta.",
+                        "opcao-3": "Em 5 semanas entram 20 reais. Dedé chega a 32. Passou.",
+                        "opcao-4": "De 12 até 28 faltam 16 reais. Conte de 4 em 4: 4, 8, 12, 16. São 4 semanas.",
+                        "opcao-5": "O 12 é o dinheiro que ele já tem. A pergunta é quantas semanas.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-7"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-7:peso-5:missao-06",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um empréstimo de 100 reais tem juro simples de 10% ao mês. Ele será pago todo de uma vez, depois de 2 meses. Quanto será devolvido?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 110,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 121,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 102,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 20,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 120,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "10% de 100 é 10. São 10 reais em cada mês. 100 mais 10 mais 10 dá 120.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o total depois de 1 mês. São 2 meses.",
+                        "opcao-2": "No juro simples, os dois meses têm o mesmo juro: 10 e 10.",
+                        "opcao-3": "Você juntou o 2 dos meses. O juro é de 10 reais por mês.",
+                        "opcao-4": "Esse é só o juro dos 2 meses. Falta devolver os 100 reais.",
+                        "opcao-5": "10% de 100 é 10. São 10 reais em cada mês. 100 mais 10 mais 10 dá 120.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-8"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-8:peso-5:missao-09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A família guardou dinheiro na poupança no dia 5. No dia 20 do mesmo mês, tirou tudo. O que ela levou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só o que guardou."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O que guardou e o rendimento de um ano."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Só o rendimento."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O que guardou e o rendimento de um mês."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A metade do que guardou."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Na poupança, o rendimento entra no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Na poupança, o rendimento entra no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                        "opcao-2": "Passaram só 15 dias. Um ano tem 12 meses.",
+                        "opcao-3": "O rendimento ainda não tinha entrado. O dinheiro guardado é da família.",
+                        "opcao-4": "O mês ainda não tinha terminado. O rendimento entraria no dia 5 do outro mês.",
+                        "opcao-5": "Na poupança, dá para tirar todo o dinheiro guardado.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-9"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-9:peso-3:missao-29",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem compra um título público no Tesouro Direto empresta dinheiro para quem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Para um banco."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Para o governo."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Para uma cooperativa."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Para a bolsa de valores."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Para uma fábrica."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Quem empresta para um banco compra um CDB.",
+                        "opcao-2": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve.",
+                        "opcao-3": "O depósito na cooperativa se chama RDC.",
+                        "opcao-4": "Na bolsa se compram e vendem ações. Ela não é quem recebe esse empréstimo.",
+                        "opcao-5": "Quem empresta para uma empresa compra uma debênture.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-10"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-10:peso-3:missao-20",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual destes combinados de renda fixa é prefixado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Rende 50% do CDI."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Rende o mesmo que a Selic."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Rende 10% ao ano, já decidido no começo."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Rende o IPCA e mais 5% ao ano."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Rende 100% do CDI."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A metade do CDI também muda quando o CDI muda.",
+                        "opcao-2": "A Selic pode mudar. Esse combinado segue a Selic.",
+                        "opcao-3": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
+                        "opcao-4": "Os 5% estão decididos, mas o IPCA pode mudar. Esse é o híbrido.",
+                        "opcao-5": "O CDI pode mudar. Esse combinado segue o CDI.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-11"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-11:peso-3:missao-17",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Debinha e o Dedé aplicaram o mesmo valor. A Debinha ganhou 40 reais com 100% do CDI. O Dedé tem 50% do CDI. Quanto o Dedé ganhou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 10,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 20,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 90,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 40,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 50,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "50% é a metade. A metade de 40 é 20.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Você repartiu 40 em quatro partes. 50% é uma de duas partes iguais.",
+                        "opcao-2": "50% é a metade. A metade de 40 é 20.",
+                        "opcao-3": "Você juntou 40 e 50. O 50 é a porcentagem.",
+                        "opcao-4": "Esse é o ganho de Debinha, com 100% do CDI.",
+                        "opcao-5": "O 50 é a porcentagem. A pergunta é quantos reais.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-12"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-12:peso-4:missao-28",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma família tem poupança, CDB, debênture e ação. O que o FGC protege, até um limite?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A debênture e a ação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O CDB e a debênture."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A poupança e a ação."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A poupança e o CDB."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Os quatro."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Se o banco quebrar, o FGC devolve o dinheiro da poupança e do CDB, até um limite.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As duas são de empresas. O FGC protege dinheiro guardado em bancos.",
+                        "opcao-2": "O CDB tem proteção. A debênture é um empréstimo a uma empresa e fica de fora.",
+                        "opcao-3": "A poupança tem proteção. A ação é um pedacinho de uma empresa e fica de fora.",
+                        "opcao-4": "Se o banco quebrar, o FGC devolve o dinheiro da poupança e do CDB, até um limite.",
+                        "opcao-5": "A debênture e a ação não têm a proteção do FGC.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-13"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-13:peso-5:missao-22",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A sorveteria teve lucro e dividiu uma parte entre os donos. Debinha tem uma ação e recebeu 1 ficha. Que nome tem essa ficha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Desconto."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Dividendo."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Empréstimo."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Parcela."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Troco."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Quem tem uma ação é dono de um pedacinho da empresa. A parte do lucro que ele recebe se chama dividendo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Desconto é o que sai do preço de uma compra.",
+                        "opcao-2": "Quem tem uma ação é dono de um pedacinho da empresa. A parte do lucro que ele recebe se chama dividendo.",
+                        "opcao-3": "Empréstimo se devolve. Essa ficha é de Debinha.",
+                        "opcao-4": "Parcela é uma parte de um pagamento.",
+                        "opcao-5": "Troco é o que volta quando se paga a mais.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-14"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-14:peso-3:missao-23",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Ibovespa subiu hoje. O que essa notícia conta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Um grupo de ações da B3 subiu, no conjunto."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Todas as empresas tiveram lucro."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todas as ações da B3 subiram."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quem tem ação não perde mais dinheiro."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A cesta de compras ficou mais cara."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
+                        "opcao-2": "O Ibovespa mostra o preço das ações. Ele não conta o lucro de cada empresa.",
+                        "opcao-3": "O placar olha o grupo. Alguma ação pode ter caído.",
+                        "opcao-4": "O preço das ações pode cair amanhã.",
+                        "opcao-5": "Quem mede os preços das compras é o IPCA.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-15"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-15:peso-3:missao-24",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q15"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado de educação financeira",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 90,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé comprou um lanche de 13 reais e pagou com uma cédula de 20. Qual grupo vale o mesmo que o troco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Três cédulas de 2 reais."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma cédula de 5 e duas de 2 reais."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Uma cédula de 5 e uma de 2 reais."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Uma cédula de 2 e uma moeda de 1 real."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Uma cédula de 10 reais."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Três cédulas de 2 valem 6. Falta 1 real.",
+                        "opcao-2": "Uma de 5 e duas de 2 valem 9. Passou 2 reais.",
+                        "opcao-3": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
+                        "opcao-4": "Uma de 2 e uma moeda de 1 valem 3. Ainda falta.",
+                        "opcao-5": "Uma cédula de 10 passa do troco.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-1:peso-3:missao-01",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Enviar o código e depois apagar a mensagem."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Mandar só metade do código."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Abrir o link para ver se aparece um logotipo."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Deixar o código em segredo e pedir ajuda a um adulto de confiança."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Responder com o código, mas sem o nome."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "O código abre a sua conta. Quem pede código em troca de prêmio quer enganar.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Apagar a mensagem não apaga o código que já foi enviado.",
+                        "opcao-2": "Nenhuma parte do código pode ser enviada.",
+                        "opcao-3": "O desenho da empresa pode ser copiado. O link pode ser um golpe.",
+                        "opcao-4": "O código abre a sua conta. Quem pede código em troca de prêmio quer enganar.",
+                        "opcao-5": "O código já abre a sua conta. Não é preciso saber o nome.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-2:peso-3:missao-25",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé tinha 23 reais. Pagou 8 reais por papel e 6 reais por tinta. Quanto sobrou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 14,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 17,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 15,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 23,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 9,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "O papel e a tinta somam 14 reais. 23 menos 14 dá 9.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o total que Dedé gastou: 8 mais 6.",
+                        "opcao-2": "Você tirou só a tinta: 23 menos 6. Falta tirar o papel.",
+                        "opcao-3": "Você tirou só o papel: 23 menos 8. Falta tirar a tinta.",
+                        "opcao-4": "Esse é o dinheiro que ele tinha antes de comprar.",
+                        "opcao-5": "O papel e a tinta somam 14 reais. 23 menos 14 dá 9.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-3:peso-3:missao-04",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A cesta de compras das famílias ficou mais cara neste mês. Que número acompanha essa mudança nos preços?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A Selic."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O PIB."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Ibovespa."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O CDI."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O IPCA."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "O IPCA mede os preços do que as famílias compram. Quando eles sobem, é a inflação.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A Selic é a principal taxa de juros do Brasil.",
+                        "opcao-2": "O PIB é o valor de tudo o que o país produz em um ano.",
+                        "opcao-3": "O Ibovespa é o placar de um grupo de ações.",
+                        "opcao-4": "O CDI é a taxa de juros dos empréstimos entre bancos.",
+                        "opcao-5": "O IPCA mede os preços do que as famílias compram. Quando eles sobem, é a inflação.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-4:peso-3:missao-18",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um jogo custa 30 reais e está com 10% de desconto. Quanto se paga?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 27,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 3,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 20,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 33,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 30,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Reparta 30 em dez partes iguais. Cada parte vale 3 reais. 30 menos 3 dá 27.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Reparta 30 em dez partes iguais. Cada parte vale 3 reais. 30 menos 3 dá 27.",
+                        "opcao-2": "Esse é o desconto. A pergunta é quanto se paga.",
+                        "opcao-3": "Você tirou 10 reais. 10% é uma de dez partes iguais do preço.",
+                        "opcao-4": "Você juntou o desconto. Ele sai do preço.",
+                        "opcao-5": "Esse é o preço sem o desconto.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-5:peso-4:missao-08",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Copom, do Banco Central, aumentou a meta da Selic. O que costuma acontecer com quem vai pegar dinheiro emprestado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Todos os preços caem no mesmo dia."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O empréstimo deixa de ter juros."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Pegar emprestado costuma ficar mais caro."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O banco deixa de cobrar a dívida."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O dinheiro na carteira dobra."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A Selic é a principal taxa de juros do Brasil. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A Selic mexe primeiro nos juros. Os preços não caem todos de uma vez.",
+                        "opcao-2": "É o contrário. Quando a Selic sobe, os juros costumam subir também.",
+                        "opcao-3": "A Selic é a principal taxa de juros do Brasil. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                        "opcao-4": "A dívida continua. Quem pegou emprestado precisa devolver.",
+                        "opcao-5": "A Selic muda os juros. Ela não põe dinheiro na carteira.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-6:peso-4:missao-13",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana. Quantas semanas faltam?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "7 semanas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "3 semanas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "5 semanas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "4 semanas"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "12 semanas"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "De 12 até 28 faltam 16 reais. Conte de 4 em 4: 4, 8, 12, 16. São 4 semanas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Em 7 semanas entram 28 reais. Mas Dedé já tinha 12.",
+                        "opcao-2": "Em 3 semanas entram 12 reais. Dedé chega a 24. Ainda falta.",
+                        "opcao-3": "Em 5 semanas entram 20 reais. Dedé chega a 32. Passou.",
+                        "opcao-4": "De 12 até 28 faltam 16 reais. Conte de 4 em 4: 4, 8, 12, 16. São 4 semanas.",
+                        "opcao-5": "O 12 é o dinheiro que ele já tem. A pergunta é quantas semanas.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-7"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-7:peso-5:missao-06",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um empréstimo de 100 reais tem juro simples de 10% ao mês. Ele será pago todo de uma vez, depois de 2 meses. Quanto será devolvido?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 110,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 121,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 102,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 20,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 120,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "10% de 100 é 10. São 10 reais em cada mês. 100 mais 10 mais 10 dá 120.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o total depois de 1 mês. São 2 meses.",
+                        "opcao-2": "No juro simples, os dois meses têm o mesmo juro: 10 e 10.",
+                        "opcao-3": "Você juntou o 2 dos meses. O juro é de 10 reais por mês.",
+                        "opcao-4": "Esse é só o juro dos 2 meses. Falta devolver os 100 reais.",
+                        "opcao-5": "10% de 100 é 10. São 10 reais em cada mês. 100 mais 10 mais 10 dá 120.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-8"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-8:peso-5:missao-09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A família guardou dinheiro na poupança no dia 5. No dia 20 do mesmo mês, tirou tudo. O que ela levou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só o que guardou."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O que guardou e o rendimento de um ano."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Só o rendimento."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O que guardou e o rendimento de um mês."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A metade do que guardou."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Na poupança, o rendimento entra no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Na poupança, o rendimento entra no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                        "opcao-2": "Passaram só 15 dias. Um ano tem 12 meses.",
+                        "opcao-3": "O rendimento ainda não tinha entrado. O dinheiro guardado é da família.",
+                        "opcao-4": "O mês ainda não tinha terminado. O rendimento entraria no dia 5 do outro mês.",
+                        "opcao-5": "Na poupança, dá para tirar todo o dinheiro guardado.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-9"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-9:peso-3:missao-29",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem compra um título público no Tesouro Direto empresta dinheiro para quem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Para um banco."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Para o governo."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Para uma cooperativa."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Para a bolsa de valores."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Para uma fábrica."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Quem empresta para um banco compra um CDB.",
+                        "opcao-2": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve.",
+                        "opcao-3": "O depósito na cooperativa se chama RDC.",
+                        "opcao-4": "Na bolsa se compram e vendem ações. Ela não é quem recebe esse empréstimo.",
+                        "opcao-5": "Quem empresta para uma empresa compra uma debênture.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-10"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-10:peso-3:missao-20",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual destes combinados de renda fixa é prefixado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Rende 50% do CDI."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Rende o mesmo que a Selic."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Rende 10% ao ano, já decidido no começo."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Rende o IPCA e mais 5% ao ano."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Rende 100% do CDI."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A metade do CDI também muda quando o CDI muda.",
+                        "opcao-2": "A Selic pode mudar. Esse combinado segue a Selic.",
+                        "opcao-3": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
+                        "opcao-4": "Os 5% estão decididos, mas o IPCA pode mudar. Esse é o híbrido.",
+                        "opcao-5": "O CDI pode mudar. Esse combinado segue o CDI.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-11"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-11:peso-3:missao-17",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Debinha e o Dedé aplicaram o mesmo valor. A Debinha ganhou 40 reais com 100% do CDI. O Dedé tem 50% do CDI. Quanto o Dedé ganhou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 10,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 20,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 90,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 40,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 50,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "50% é a metade. A metade de 40 é 20.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Você repartiu 40 em quatro partes. 50% é uma de duas partes iguais.",
+                        "opcao-2": "50% é a metade. A metade de 40 é 20.",
+                        "opcao-3": "Você juntou 40 e 50. O 50 é a porcentagem.",
+                        "opcao-4": "Esse é o ganho de Debinha, com 100% do CDI.",
+                        "opcao-5": "O 50 é a porcentagem. A pergunta é quantos reais.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-12"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-12:peso-4:missao-28",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma família tem poupança, CDB, debênture e ação. O que o FGC protege, até um limite?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A debênture e a ação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O CDB e a debênture."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A poupança e a ação."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A poupança e o CDB."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Os quatro."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Se o banco quebrar, o FGC devolve o dinheiro da poupança e do CDB, até um limite.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As duas são de empresas. O FGC protege dinheiro guardado em bancos.",
+                        "opcao-2": "O CDB tem proteção. A debênture é um empréstimo a uma empresa e fica de fora.",
+                        "opcao-3": "A poupança tem proteção. A ação é um pedacinho de uma empresa e fica de fora.",
+                        "opcao-4": "Se o banco quebrar, o FGC devolve o dinheiro da poupança e do CDB, até um limite.",
+                        "opcao-5": "A debênture e a ação não têm a proteção do FGC.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-13"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-13:peso-5:missao-22",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A sorveteria teve lucro e dividiu uma parte entre os donos. Debinha tem uma ação e recebeu 1 ficha. Que nome tem essa ficha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Desconto."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Dividendo."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Empréstimo."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Parcela."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Troco."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Quem tem uma ação é dono de um pedacinho da empresa. A parte do lucro que ele recebe se chama dividendo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Desconto é o que sai do preço de uma compra.",
+                        "opcao-2": "Quem tem uma ação é dono de um pedacinho da empresa. A parte do lucro que ele recebe se chama dividendo.",
+                        "opcao-3": "Empréstimo se devolve. Essa ficha é de Debinha.",
+                        "opcao-4": "Parcela é uma parte de um pagamento.",
+                        "opcao-5": "Troco é o que volta quando se paga a mais.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-14"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-14:peso-3:missao-23",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Ibovespa subiu hoje. O que essa notícia conta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Um grupo de ações da B3 subiu, no conjunto."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Todas as empresas tiveram lucro."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todas as ações da B3 subiram."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quem tem ação não perde mais dinheiro."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A cesta de compras ficou mais cara."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
+                        "opcao-2": "O Ibovespa mostra o preço das ações. Ele não conta o lucro de cada empresa.",
+                        "opcao-3": "O placar olha o grupo. Alguma ação pode ter caído.",
+                        "opcao-4": "O preço das ações pode cair amanhã.",
+                        "opcao-5": "Quem mede os preços das compras é o IPCA.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-15"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-15:peso-3:missao-24",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q15"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

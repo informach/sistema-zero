@@ -1,0 +1,214 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-11-composicao-de-figuras",
+  "title": "Compor sem perder a geometria",
+  "blocks": [
+    {
+      "key": "video-11-ideia",
+      "plannedVideo": "Título: Girar a peça para caber\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-11-ideia-1",
+      "plannedVideo": "Título: Linha por linha\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa peça e depois num espaço vazio. Cubra todo o retângulo.",
+                "hints": [
+                  "Para virar a peça, toque nela e depois em Girar.",
+                  "Se precisar recomeçar, toque numa peça do retângulo e depois na bandeja."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_area",
+                  "momento": 1,
+                  "colunas": 3,
+                  "linhas": 4,
+                  "pecas": [
+                    {
+                      "w": 3,
+                      "h": 1,
+                      "cor": "azul"
+                    },
+                    {
+                      "w": 1,
+                      "h": 3,
+                      "cor": "laranja"
+                    },
+                    {
+                      "w": 3,
+                      "h": 2,
+                      "cor": "amarela"
+                    }
+                  ],
+                  "cartas": [7, 12, 14]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_area",
+                  "area": 12,
+                  "whys": [
+                    {
+                      "value": 14,
+                      "text": "14 é o contorno. A área conta os quadradinhos de dentro.",
+                      "marca": "contorno"
+                    },
+                    {
+                      "value": 7,
+                      "text": "Some todos os quadradinhos, não só uma linha e uma coluna.",
+                      "marca": "linha"
+                    }
+                  ],
+                  "explanation": "Isso! 4 linhas de 3: 12 quadradinhos. A área é 12."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: conte uma linha: cinco. Tirar um pedaço diminui o que sobra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos quadradinhos há ao todo, incluindo os laranjas?",
+                "hints": [
+                  "Conte os quadradinhos de uma linha. Quantas linhas iguais a ela há?",
+                  "Quando o laranja sair, conte só os quadradinhos que ficaram."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_area",
+                  "momento": 2,
+                  "colunas": 7,
+                  "linhas": 6,
+                  "pedaco": {
+                    "x": 4,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "cartas": [13, 42, 48],
+                  "cartasSobra": [36, 42, 48]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_area",
+                  "area": 42,
+                  "whys": [
+                    {
+                      "value": 13,
+                      "text": "7 mais 6 não conta os quadradinhos. Conte as linhas de 7.",
+                      "marca": "linhas"
+                    },
+                    {
+                      "value": 48,
+                      "text": "48 passou. Cada linha tem 7 quadradinhos: conte as linhas.",
+                      "marca": "linhas"
+                    }
+                  ],
+                  "proximo": "Isso, 42! Agora toque no pedaço laranja para tirar.",
+                  "sobra": 36,
+                  "whysSobra": [
+                    {
+                      "value": 42,
+                      "text": "42 era antes de tirar.",
+                      "marca": "buraco"
+                    },
+                    {
+                      "value": 48,
+                      "text": "Tirar diminui. O pedaço saiu do retângulo.",
+                      "marca": "buraco"
+                    }
+                  ],
+                  "explanation": "Isso! 42 menos 6: sobram 36 quadradinhos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-11-conferir",
+      "plannedVideo": "Título: Olho no engano: mesmo tanto, outra forma\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Girar a peça para caber",
+      "objective": "Cobrir uma figura sem buraco e sem passar da borda e contar os quadradinhos por linhas.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Linha por linha",
+      "objective": "Cobrir uma figura sem buraco e sem passar da borda e contar os quadradinhos por linhas.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Cobrir uma figura sem buraco e sem passar da borda e contar os quadradinhos por linhas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: mesmo tanto, outra forma",
+      "objective": "Cobrir uma figura sem buraco e sem passar da borda e contar os quadradinhos por linhas.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-11-ideia-2",
+    "video-11-ideia-3",
+    "video-11-ideia-4",
+    "video-11-ideia-5"
+  ]
+}

@@ -1,0 +1,121 @@
+/** Adaptado de informach-apps/apps/missao-saber reasoning/dice-component.tsx; fonte e26917c48774e10cd3587b060056de831790f597. Interface com componentes e tokens do Sistema Zero. */
+'use client'
+import { decimal, fraction } from '@sistemazero/core/activity-labs/client/reasoning/common'
+import {
+  diceMetrics,
+  diceOutcomes,
+  parseDice,
+} from '@sistemazero/core/activity-labs/client/reasoning/dice'
+import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
+import { Button } from '@sistemazero/ui/button'
+import { buttonClass, Controls, NumberField, panelClass, Stat } from './controls'
+export function DiceTool({ launch, state: raw, onChange, hideResults = false }: LabToolProps) {
+  const state = parseDice(launch, raw)
+  const metrics = diceMetrics(launch, state)
+  const outcomes = diceOutcomes(launch, state)
+  return (
+    <div className="grid gap-4">
+      <Controls>
+        <NumberField
+          label="Faces de cada dado, numeradas a partir de 1"
+          value={state.faces}
+          min={2}
+          max={8}
+          onChange={(faces) =>
+            onChange({
+              ...state,
+              faces,
+              sum: Math.min(state.sum, faces * 2),
+              face: Math.min(state.face, faces),
+            })
+          }
+        />
+        <NumberField
+          label={launch.mode === 'dados-condicional' ? 'Soma conhecida' : 'Soma investigada'}
+          value={state.sum}
+          min={2}
+          max={state.faces * 2}
+          onChange={(sum) => onChange({ ...state, sum })}
+        />
+        {launch.mode === 'dados-condicional' && (
+          <NumberField
+            label="Face em pelo menos um dos dados"
+            value={state.face}
+            min={1}
+            max={state.faces}
+            onChange={(face) => onChange({ ...state, face })}
+          />
+        )}
+      </Controls>
+      <p className="text-sm">
+        Um resultado é um par ordenado (primeiro dado, segundo dado). Todos os pares têm a mesma
+        chance antes de aplicar uma condição.
+      </p>
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+        {outcomes.map((outcome) => (
+          <div
+            className={`${panelClass} p-2 text-center text-xs ${!hideResults && outcome.eligible && outcome.favorable ? 'bg-muted/40' : ''}`}
+            key={outcome.id}
+          >
+            <strong>
+              ({outcome.first}, {outcome.second})
+            </strong>
+            {!hideResults && (
+              <>
+                <p>Soma {outcome.first + outcome.second}</p>
+                <p>
+                  {!outcome.eligible
+                    ? 'Fora da condição'
+                    : outcome.favorable
+                      ? 'Favorável'
+                      : 'Não favorável'}
+                </p>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+      {!hideResults && (
+        <Stat>
+          Modelo: {fraction(metrics.favorable, metrics.total)} ={' '}
+          {decimal(metrics.theoretical * 100)}
+          %. A condição define quais pares entram no denominador.
+        </Stat>
+      )}
+      <Controls>
+        <NumberField
+          label="Rodadas da amostra"
+          value={state.trials}
+          min={1}
+          max={1000}
+          onChange={(trials) => onChange({ ...state, trials })}
+        />
+        <Button
+          variant="outline"
+          className={buttonClass}
+          type="button"
+          onClick={() => onChange({ ...state, seed: (state.seed % 2147483645) + 1 })}
+        >
+          Gerar outra amostra com o mesmo tamanho
+        </Button>
+      </Controls>
+      <Stat>
+        A soma {state.sum} apareceu {metrics.observed} vezes em {state.trials} rodadas.
+        {!hideResults && (
+          <>
+            {' '}
+            Frequência {fraction(metrics.observed, state.trials)}. Quantidade média esperada para
+            essa soma:{' '}
+            {decimal(
+              (outcomes.filter((outcome) => outcome.first + outcome.second === state.sum).length /
+                outcomes.length) *
+                state.trials,
+              4,
+            )}
+            . A amostra não precisa atingir exatamente a média.
+          </>
+        )}
+      </Stat>
+    </div>
+  )
+}

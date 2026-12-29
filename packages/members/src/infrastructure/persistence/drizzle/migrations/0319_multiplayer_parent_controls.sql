@@ -1,0 +1,2 @@
+ALTER TABLE "members"."parent_controls" ADD COLUMN "multiplayer_participate" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."parent_controls" ADD COLUMN "multiplayer_host" boolean DEFAULT false NOT NULL;

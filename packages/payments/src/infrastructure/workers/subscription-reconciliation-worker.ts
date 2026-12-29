@@ -144,7 +144,13 @@ export class SubscriptionReconciliationWorker {
         )
         // A Efí pode liquidar a MESMA cobrança antes recusada após trocar cartão.
         // Não basta existir uma linha local: o estado pago precisa estar conciliado.
-        if (known && known.status !== 'FAILED' && known.status !== 'PENDING') continue
+        if (
+          known &&
+          known.status !== 'FAILED' &&
+          known.status !== 'PENDING' &&
+          !(known.status === 'PAID' && known.cycleAccess?.kind !== 'VERIFIED_PERIOD')
+        )
+          continue
 
         await this.cycles.handleCycle({ subscriptionId: providerId, chargeId: charge.chargeId })
 
@@ -165,6 +171,7 @@ export class SubscriptionReconciliationWorker {
           })
           continue
         }
+        if (known?.status === 'PAID') continue // Only period evidence was retried; no new money recovered.
 
         // ⚠️ ERROR de PROPÓSITO, não engano: a convenção do pacote é "log ERROR =
         // sinal alertável" (o espelho do Sentry transforma em issue). Recuperar um

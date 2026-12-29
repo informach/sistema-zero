@@ -8,7 +8,7 @@ async function assertClear(page: Page) {
     const problems = await unit.evaluate((body) => {
       const art = body.querySelector('[data-trail-art]')!.getBoundingClientRect()
       const bounds = body.getBoundingClientRect()
-      const collisions = [...body.querySelectorAll('[data-trail-obstacle], .kids-balloon')]
+      const collisions = [...body.querySelectorAll('[data-trail-obstacle], .kz-etapa-selo__balao')]
         .filter((el) => {
           const box = el.getBoundingClientRect()
           return (
@@ -158,7 +158,7 @@ test('atualiza os obstáculos e reage à largura da coluna sem resize da janela'
   await page.goto('/trail-animation?rows=5&controls')
   await assertClear(page)
   await page.getByRole('button', { name: 'Avançar aula' }).click()
-  await expect(page.locator('ol > li').nth(1).locator('.kids-balloon')).toBeVisible()
+  await expect(page.locator('ol > li').nth(1).locator('.kz-etapa-selo__balao')).toBeVisible()
   await page.locator('main').evaluate((el) => {
     el.style.width = '390px'
   })

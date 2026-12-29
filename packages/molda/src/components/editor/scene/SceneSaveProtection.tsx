@@ -1,3 +1,6 @@
+import { AvisoDaBarra, Botao } from '@sistemazero/ui/kids'
+import { JanelaDoZappy } from '@sistemazero/ui/kids/galeria'
+import { Download } from 'lucide-react'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../../core/copy'
@@ -10,8 +13,6 @@ import {
   type SceneRecoveryCandidate,
   type SceneRecoveryController,
 } from '../../../state/sceneRecoveryController'
-import { Button } from '../../ui/Button'
-import { Dialog } from '../../ui/Dialog'
 
 const emptySubscribe = () => () => {}
 const emptySnapshot = () => EMPTY_RECOVERY
@@ -85,35 +86,14 @@ export function SceneSaveProtection({
       setBusy(false)
     }
   }
-  const actions = (
-    <>
-      <Button
-        size="compact"
-        variant="primary"
-        onClick={() => {
-          if (backup()) setAcknowledged(failure)
-          else
-            setActionError(
-              'Não consegui baixar a cópia. Mantenha esta janela aberta e tente novamente.',
-            )
-        }}
-      >
-        Guardar uma cópia
-      </Button>
-      <Button
-        size="compact"
-        disabled={busy || saveState === 'saving'}
-        onClick={() =>
-          void act(async () => {
-            await recovery?.flush()
-            await editor.getState().flush()
-          })
-        }
-      >
-        Tentar salvar novamente
-      </Button>
-    </>
-  )
+  async function tentar() {
+    await recovery?.flush()
+    await editor.getState().flush()
+  }
+  function guardarCopia() {
+    if (backup()) setAcknowledged(failure)
+    else setActionError('Não consegui baixar a cópia. Deixe esta janela aberta e tente de novo.')
+  }
   const candidate = rescue.available
   const conflict = candidate?.conflict || contentRevision !== 0
   function downloadFound() {
@@ -128,140 +108,165 @@ export function SceneSaveProtection({
       )
         throw new Error('Download unavailable')
     } catch {
-      setActionError('Não consegui baixar a cópia encontrada. Tente novamente.')
+      setActionError('Não consegui baixar a cópia encontrada. Tente de novo.')
     }
   }
   return (
     <>
       {(failure || rescue.error || actionError) && (
-        <div
-          role="alert"
-          className="flex shrink-0 flex-wrap items-center gap-2 border-b border-mld-border bg-mld-surface px-3 py-2 text-sm"
+        <AvisoDaBarra
+          estado="falhou"
+          titulo={
+            actionError ??
+            (failure
+              ? protectedNow
+                ? 'Suas últimas mudanças ainda não foram para o projeto.'
+                : 'Ainda não guardei as últimas mudanças.'
+              : (rescue.error ?? ''))
+          }
+          acao={
+            <>
+              <Botao
+                papel="denovo"
+                disabled={busy || saveState === 'saving'}
+                onClick={() => void act(tentar)}
+              >
+                Tentar de novo
+              </Botao>
+              <Botao papel="outro" icone={Download} onClick={guardarCopia}>
+                Guardar uma cópia
+              </Botao>
+            </>
+          }
         >
-          <p className="min-w-0 flex-1">
-            {actionError ??
-              (failure
-                ? protectedNow
-                  ? 'Salvamento pendente. Suas últimas mudanças têm uma cópia de recuperação neste dispositivo.'
-                  : 'Não consegui guardar as últimas mudanças. Proteja sua criação antes de sair.'
-                : rescue.error)}
-          </p>
-          {actions}
-        </div>
+          {actionError
+            ? null
+            : protectedNow
+              ? 'Há uma cópia delas neste aparelho.'
+              : 'A sua criação continua aqui na tela.'}
+        </AvisoDaBarra>
       )}
       {candidate && closedRecovery === candidate && (
-        <div
-          role="status"
-          className="flex shrink-0 flex-wrap items-center gap-2 border-b border-mld-border bg-mld-surface px-3 py-2 text-sm"
-        >
-          <p className="min-w-0 flex-1">Sua cópia encontrada continua guardada.</p>
-          <Button size="compact" onClick={() => setClosedRecovery(null)}>
-            Ver cópia encontrada
-          </Button>
-        </div>
+        <AvisoDaBarra
+          estado="aqui"
+          titulo="A cópia que encontrei continua guardada."
+          acao={
+            <Botao papel="outro" icone={null} onClick={() => setClosedRecovery(null)}>
+              Ver a cópia
+            </Botao>
+          }
+        />
       )}
-      <Dialog
-        open={!!failure && acknowledged !== failure && !candidate}
-        title="Vamos proteger sua criação"
-        onClose={() => setAcknowledged(failure)}
-      >
-        <p className="text-sm">Não consegui guardar as últimas mudanças no projeto.</p>
-        <p className="mt-2 text-sm text-mld-text-soft">
-          {protectedNow
-            ? 'Uma cópia de recuperação já está guardada neste dispositivo. Você também pode baixar seu projeto.'
-            : 'Mantenha esta janela aberta e guarde uma cópia do projeto para proteger sua criação.'}
-        </p>
-        {actionError && (
-          <p role="alert" className="mt-2 text-sm text-mld-danger">
-            {actionError}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          {actions}
-          <Button size="compact" variant="ghost" onClick={() => setAcknowledged(failure)}>
-            Voltar à criação
-          </Button>
-        </div>
-      </Dialog>
-      <Dialog
-        open={!!candidate && closedRecovery !== candidate && !discarding}
-        title="Encontramos suas últimas mudanças"
-        onClose={() => setClosedRecovery(candidate)}
-      >
-        <p className="text-sm">
-          {conflict
-            ? 'Há outra versão desta criação. Guarde a cópia encontrada para manter as duas versões.'
-            : 'Há mudanças que não chegaram ao projeto salvo. Quer continuar de onde parou?'}
-        </p>
-        {candidate && (
-          <p className="mt-2 break-words text-sm font-bold">{candidate.document.name}</p>
-        )}
-        {(actionError || rescue.error) && (
-          <p role="alert" className="mt-2 text-sm text-mld-danger">
-            {actionError ?? rescue.error}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          {!conflict && (
-            <Button
-              size="compact"
-              variant="primary"
-              disabled={busy}
-              onClick={() =>
-                void act(async () => {
-                  if (!(await recovery?.restore()))
-                    setActionError(
-                      'Não consegui recuperar aqui. Baixe a cópia encontrada para guardá-la.',
-                    )
-                })
-              }
-            >
-              Continuar minha criação
-            </Button>
-          )}
-          <Button size="compact" onClick={downloadFound}>
-            Baixar cópia encontrada
-          </Button>
-          <Button
-            size="compact"
-            variant="ghost"
-            disabled={busy}
-            onClick={() => setDiscarding(candidate)}
-          >
-            Manter criação aberta
-          </Button>
-        </div>
-      </Dialog>
-      <Dialog open={!!discarding} title="Usar a versão salva?" onClose={() => setDiscarding(null)}>
-        <p className="text-sm">
-          Isso descarta as mudanças da cópia encontrada. Você pode baixá-la antes de escolher.
-        </p>
-        {actionError && (
-          <p role="alert" className="mt-2 text-sm text-mld-danger">
-            {actionError}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button size="compact" onClick={downloadFound}>
-            Baixar cópia encontrada
-          </Button>
-          <Button size="compact" disabled={busy} onClick={() => setDiscarding(null)}>
-            Voltar
-          </Button>
-          <Button
-            size="compact"
-            variant="danger"
-            disabled={busy}
-            onClick={() =>
-              void act(async () => {
-                if (await recovery?.keepCurrent(discarding)) setDiscarding(null)
-              })
-            }
-          >
-            Usar versão salva
-          </Button>
-        </div>
-      </Dialog>
+      {failure && acknowledged !== failure && !candidate ? (
+        <JanelaDoZappy
+          titulo="Vamos proteger sua criação"
+          frase={
+            actionError ??
+            (protectedNow
+              ? 'Não consegui guardar no projeto. Já há uma cópia das suas mudanças neste aparelho.'
+              : 'Não consegui guardar as suas mudanças. Deixe esta janela aberta e guarde uma cópia.')
+          }
+          alerta={actionError !== null}
+          onFechar={() => setAcknowledged(failure)}
+          acoes={
+            <>
+              <Botao papel="seguir" icone={Download} onClick={guardarCopia}>
+                Guardar uma cópia
+              </Botao>
+              <Botao
+                papel="denovo"
+                disabled={busy || saveState === 'saving'}
+                onClick={() => void act(tentar)}
+              >
+                Tentar de novo
+              </Botao>
+              <Botao papel="outro" icone={null} onClick={() => setAcknowledged(failure)}>
+                Voltar à criação
+              </Botao>
+            </>
+          }
+        />
+      ) : null}
+      {candidate && closedRecovery !== candidate && !discarding ? (
+        <JanelaDoZappy
+          titulo="Encontramos suas últimas mudanças"
+          frase={
+            actionError ??
+            rescue.error ??
+            (conflict
+              ? 'Há outra versão desta criação. Guarde a cópia encontrada para ficar com as duas.'
+              : 'Elas não chegaram ao projeto guardado. Quer continuar de onde parou?')
+          }
+          alerta={Boolean(actionError ?? rescue.error)}
+          onFechar={() => setClosedRecovery(candidate)}
+          acoes={
+            <>
+              {conflict ? null : (
+                <Botao
+                  papel="seguir"
+                  disabled={busy}
+                  onClick={() =>
+                    void act(async () => {
+                      if (!(await recovery?.restore()))
+                        setActionError(
+                          'Não consegui recuperar aqui. Baixe a cópia encontrada para guardá-la.',
+                        )
+                    })
+                  }
+                >
+                  Continuar minha criação
+                </Botao>
+              )}
+              <Botao papel="outro" icone={Download} onClick={downloadFound}>
+                Baixar cópia encontrada
+              </Botao>
+              <Botao
+                papel="outro"
+                icone={null}
+                disabled={busy}
+                onClick={() => setDiscarding(candidate)}
+              >
+                Manter criação aberta
+              </Botao>
+            </>
+          }
+        >
+          <p className="kz-nome">{candidate.document.name}</p>
+        </JanelaDoZappy>
+      ) : null}
+      {discarding ? (
+        <JanelaDoZappy
+          titulo="Usar a versão guardada?"
+          frase={
+            actionError ??
+            'As mudanças da cópia encontrada saem. Você pode baixar a cópia antes de escolher.'
+          }
+          alerta={actionError !== null}
+          onFechar={() => setDiscarding(null)}
+          acoes={
+            <>
+              <Botao papel="outro" icone={Download} onClick={downloadFound}>
+                Baixar cópia encontrada
+              </Botao>
+              <Botao papel="outro" icone={null} disabled={busy} onClick={() => setDiscarding(null)}>
+                Voltar
+              </Botao>
+              <Botao
+                papel="tirar"
+                icone={null}
+                disabled={busy}
+                onClick={() =>
+                  void act(async () => {
+                    if (await recovery?.keepCurrent(discarding)) setDiscarding(null)
+                  })
+                }
+              >
+                Usar versão guardada
+              </Botao>
+            </>
+          }
+        />
+      ) : null}
     </>
   )
 }

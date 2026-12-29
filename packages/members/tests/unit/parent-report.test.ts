@@ -1,10 +1,7 @@
 import { beforeEach, describe, expect, it } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { GetChildrenStatsService } from '../../src/application/children-stats/get-children-stats.service'
 import { AwardGamificationService } from '../../src/application/gamification/award-gamification.service'
-import { KidsJourneyProfilesService } from '../../src/application/kids-journey/kids-journey-profiles.service'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { SendParentReportsService } from '../../src/application/parent-report/send-parent-reports.service'
 import type { AccountIdentity, AuthGateway } from '../../src/domain/ports/auth-gateway.port'
 import type { HubGateway } from '../../src/domain/ports/hub-gateway.port'
@@ -47,35 +44,23 @@ function buildSender(now: Date) {
   })
   const award = new AwardGamificationService(gamification, clock, silentLogger)
   const hub: HubGateway = {
-    async notifyAccessChanged() {},
-    async listShowcaseByAuthors() {
-      return null
-    },
     async listShowcaseByAuthor() {
-      return null
-    },
-    async listActivityByAuthors() {
       return null
     },
     async checkPlay() {
       return null
     },
   }
-  const kidsSnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
+  const kidsSnapshots = new InMemoryKidsJourneySnapshots(gamification)
   kidsSnapshots.owners.set(CHILD, ACCOUNT)
-  const kidsProfiles = new KidsJourneyProfilesService(
-    kidsSnapshots,
-    new KidsJourneyQueryService(kidsSnapshots),
-  )
   const childrenStats = new GetChildrenStatsService(
     gamification,
     courses,
     progress,
     studio,
-    new AccessCheckService(new InMemoryEntitlementRepository(), clock),
     learning,
     clock,
-    kidsProfiles,
+    { owners: (ids) => kidsSnapshots.listOwners(ids) },
     hub,
   )
   const reports = new InMemoryParentReportRepository()
@@ -173,6 +158,7 @@ describe('SendParentReportsService.runCycle', () => {
       {
         accountId: ACCOUNT,
         userId: CHILD,
+        subjectKind: 'learner_profile' as const,
         audience: 'kids',
         updatedAt: new Date('2026-07-02T12:00:00Z'),
         summary: {
@@ -184,6 +170,7 @@ describe('SendParentReportsService.runCycle', () => {
       {
         accountId: randomUUID(),
         userId: randomUUID(),
+        subjectKind: 'adult_account',
         audience: 'adult',
         updatedAt: new Date('2026-07-02T12:00:00Z'),
         summary: { lessonId: randomUUID(), lessonTitle: 'Outra criança', topics: ['Tema privado'] },
@@ -205,6 +192,9 @@ describe('SendParentReportsService.runCycle', () => {
     expect(email?.variables.criancas).toBe('Lia')
     expect(email?.variables.resumo).toContain('Lia')
     expect(email?.variables.resumo).toContain('aula concluída')
+    expect(email?.variables.resumo).toContain(
+      'Os jogos desta semana não estão disponíveis neste resumo.',
+    )
     expect(email?.idempotencyKey).toBe(`weekly-report:${ACCOUNT}:w:2026-06-29`)
     // O resumo é do responsável: o botão abre a Família da Área dos pais, não a grade da criança.
     expect(email?.variables.link).toBe('https://kids.example.com/pais/familia')
@@ -236,5 +226,46 @@ describe('SendParentReportsService.runCycle', () => {
     ctx.authCalls.failAlways = false
     const retry = await ctx.sender.runCycle()
     expect(retry.sent).toBe(1)
+  })
+})
+
+describe('Mapa de habilidades no resumo da semana (lote 6)', () => {
+  it('diz o que a criança praticou, a habilidade da semana e como apoiar', async () => {
+    const ctx = buildSender(FRIDAY_17H_SP)
+    await seedWeekActivity(ctx)
+    const lessonId = randomUUID()
+    ctx.learning.lessonTitles.set(lessonId, 'Nave Contra Asteroides, aula 5')
+    ctx.learning.structures.set(lessonId, {
+      revision: 'r1',
+      sections: [
+        {
+          id: 's-nave',
+          completion: {
+            version: 1,
+            blockIds: [],
+            projectChecks: [{ id: 'nave', label: 'Faça a nave atirar', skills: ['testar'] }],
+          },
+        },
+      ] as never,
+    })
+    ctx.learning.evidence.set(
+      `${ACCOUNT}:${CHILD}:${lessonId}`,
+      [false, false, true].map((passed, n) => ({
+        id: randomUUID(),
+        kind: 'section_project' as const,
+        blockId: null,
+        sectionId: 's-nave',
+        revision: 'x',
+        createdAt: `2026-07-02T10:0${n}:00.000Z`,
+        payload: { results: [{ checkId: 'nave', passed }] },
+      })),
+    )
+    expect((await ctx.sender.runCycle()).sent).toBe(1)
+    const resumo = String(ctx.sentEmails[0]?.variables.resumo)
+    expect(resumo).toContain('• Praticou testar e corrigir.')
+    expect(resumo).toContain(
+      'Habilidade da semana: Testar e corrigir. Lia verificou o projeto 3 vezes até cumprir “Faça a nave atirar”, e conseguiu.',
+    )
+    expect(resumo).toContain('Como apoiar: Pergunte o que mudou entre uma tentativa e a outra.')
   })
 })

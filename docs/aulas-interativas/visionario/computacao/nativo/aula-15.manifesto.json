@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-15",
+  "title": "Pulso Verde em funcionamento",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma bateria para a viagem\n\nCriar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Sua entrega ao conselho\n\nCriar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a15-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Num projeto integrado, uma regra decide quem recebe, cada entrega desconta do saldo e a simulação mostra se a reserva fica de pé, como na bateria da viagem: só os celulares abaixo de 20% carregam, e sobram 5 mil, acima dos 2.500 guardados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe a rega do dia quente.",
+                "hints": [
+                  "Quais canteiros estão abaixo do limite da horta?",
+                  "Quanto você pode gastar sem baixar de 4 L? Quanto isso dá por canteiro seco?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "balanco",
+                  "historia": "Na viagem de estudos do terceiro ano, a turma leva uma bateria portátil de 10 mil miliampères-hora. A regra combinada é esta: só carrega quem está abaixo de 20%, cada carga gasta 2.500, e 2.500 ficam guardados para uma emergência. Às três da tarde, os celulares estão com 15%, 18%, 25% e 40%. A Debinha juntou tudo numa simulação: a regra decide quem carrega, cada carga desconta da bateria, e um gráfico mostra o saldo. Quais celulares recebem carga? Aponte. Os de 15 e de 18%. A bateria fica com 5 mil, acima da reserva. Se um terceiro celular cair para 19%, a reserva de emergência continua de pé? Como você conferiria isso antes da viagem, e não no meio da estrada? Guarde essa ideia, porque daqui a pouco é você quem vai regar a horta num dia quente.",
+                  "titulo": "Uma bateria para a viagem",
+                  "quadro": "A • 18%, B • 28%, C • 31%. Seco é abaixo de 30%. Tanque com 8 L. Cada canteiro seco recebe a mesma dose, de pelo menos 2 L, e o dia termina com 4 L ou mais.",
+                  "grupos": [
+                    {
+                      "nome": "Limite",
+                      "opcoes": ["20%", "30%", "35%"]
+                    },
+                    {
+                      "nome": "Dose",
+                      "opcoes": ["1 L", "2 L", "3 L"]
+                    }
+                  ],
+                  "exemplo": [2, 0],
+                  "previsao": {
+                    "nome": "Se B subisse a 30%, mantendo as regras da missão, quanto sobraria?",
+                    "opcoes": ["4 L", "6 L", "8 L"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "balanco",
+                  "planos": [[1, 1]],
+                  "ajuste": "Confirme quais leituras estão abaixo do limite combinado.",
+                  "tente": "O limite está certo. Agora a conta: 8 L menos as doses dos canteiros secos. Sobram 4 L?",
+                  "explanation": "A e B receberam 2 L cada, e sobraram 4 L. C, com 31%, ficou sem rega. Agora o painel precisa funcionar também num dia úmido."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um painel para outras pessoas decidirem mostra a regra, o teste em cada condição, o aviso de que os números vêm de uma simulação e o crédito do que foi reaproveitado, como o plano da bateria da dupla: o dia comum não garantia o dia de chuva.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie o painel de rega para os dois dias.",
+                "hints": [
+                  "Qual dos dois dias gasta mais água? Teste o seu plano primeiro nele.",
+                  "Quem abrir o painel vai saber que os números vêm de uma simulação, e o que ela não prevê?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "painel",
+                  "historia": "Antes da viagem, a dupla apresenta o plano da bateria à turma e à coordenação. “Um número grande no painel resolve: a bateria dá conta.” A Debinha propôs testar antes duas condições: um dia comum e um dia de chuva, em que todo mundo usa mais o celular. E o painel ganhou o que faltava: a regra explicada, o gráfico dos dois dias, o aviso de que os números vêm de uma simulação e o crédito da calculadora que eles reaproveitaram de outra turma. O plano passou no dia comum. Isso garante o dia de chuva? Polegar. Não garante. Cada condição precisa do próprio teste. Por que um painel feito para outras pessoas decidirem precisa dizer o que é simulação e o que foi reaproveitado? Agora é a sua vez: regue a horta no dia quente e, depois, crie o painel do Pulso Verde para o conselho.",
+                  "titulo": "Sua entrega ao conselho",
+                  "quadro": "Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios: quem lê precisa saber disso.",
+                  "grupos": [
+                    {
+                      "nome": "Início",
+                      "opcoes": ["5 L", "6 L", "8 L"]
+                    },
+                    {
+                      "nome": "Dose",
+                      "opcoes": ["1 L", "2 L", "3 L"]
+                    },
+                    {
+                      "nome": "Legenda",
+                      "opcoes": ["Só o resultado", "Dados simulados e limite do modelo"]
+                    }
+                  ],
+                  "exemplo": [0, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "painel",
+                  "planos": [[1, 1, 1], [2, 1, 1], [2, 2, 1]],
+                  "ajuste": "Mesmo a dose mínima deixaria menos de dois litros no dia quente.",
+                  "tente": "Esse início pode funcionar. Agora faça a conta do dia quente com a sua dose e confira se a legenda diz de onde vêm os números.",
+                  "explanation": "O painel passou nos dois cenários. Altere uma leitura, compare o resultado e compartilhe a versão com a dupla."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma bateria para a viagem",
+      "objective": "Criar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Sua entrega ao conselho",
+      "objective": "Criar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

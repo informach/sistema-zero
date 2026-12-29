@@ -130,7 +130,7 @@ describe('Terminal single-owner do FS clássico (#9)', () => {
 
     // Ao desmontar a primeira (libera o token), a segunda consegue carregar.
     a.unmount()
-    fireEvent.click(b.getByText('Tentar novamente'))
+    fireEvent.click(b.getByText('Tentar de novo'))
     await waitFor(() => expect(b.getByText('Travou? Reiniciar terminal')).toBeTruthy())
     expect(resetCalls).toBe(2)
   })
@@ -176,7 +176,7 @@ describe('Terminal precheck de cross-origin isolation', () => {
     await waitFor(() => expect(a.getByText(/não está disponível aqui ainda/i)).toBeTruthy())
     // Curto-circuitou ANTES do reset/mount do FS — nada foi tocado.
     expect(resetCalls).toBe(0)
-    // Sem "Tentar novamente": recarregar é o único remédio.
-    expect(a.queryByText('Tentar novamente')).toBeNull()
+    // Sem "Tentar de novo": recarregar é o único remédio.
+    expect(a.queryByText('Tentar de novo')).toBeNull()
   })
 })

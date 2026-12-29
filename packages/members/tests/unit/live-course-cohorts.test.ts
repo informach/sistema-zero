@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
+import { LIVE_RECORDING_TERMS_VERSION } from '@sistemazero/core/live'
 import { LiveService, type LiveServiceOptions } from '../../src/application/live/live.service'
 import { LiveWorkspaceService } from '../../src/application/live/live-workspace.service'
 import {
@@ -8,10 +9,12 @@ import {
   LiveConflictError,
   LiveNotFoundError,
 } from '../../src/domain/live/live.errors'
+import { admitLiveRecording } from '../../src/domain/live/recording-admission'
 import type { LiveRecordingSegmentTime } from '../../src/domain/live/recording-chapters'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
 import type { LiveRewardsPort } from '../../src/domain/ports/live-rewards.port'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
+import { liveParentActor, liveParentAuthorityFixture } from '../fakes/live-parent-authority'
 import { InMemoryLiveWorkspaceRepository } from '../fakes/live-workspace-in-memory'
 
 const admin: LiveActor = {
@@ -44,6 +47,7 @@ async function setup(options: LiveServiceOptions = {}) {
   const repository = new InMemoryLiveRepository()
   const courses = new InMemoryLiveCourses()
   const { course, lessons } = courses.add({ lessons: 2, sections: 3, audience: 'kids' })
+  const parents = [bia, caio].map((child) => liveParentActor(child.accountId, randomUUID(), now))
   const live = new LiveService(
     repository,
     () => now,
@@ -52,7 +56,19 @@ async function setup(options: LiveServiceOptions = {}) {
         name: learnerId === bia.id ? 'Bia' : 'Caio',
       }),
     },
-    { mediaReady: true, courses, ...options },
+    {
+      mediaReady: true,
+      courses,
+      parentAuthority: liveParentAuthorityFixture(
+        () => now,
+        new Map(parents.map((parent) => [parent.id, parent.sessionId!])),
+        new Map([
+          [bia.accountId, new Set([bia.id])],
+          [caio.accountId, new Set([caio.id])],
+        ]),
+      ),
+      ...options,
+    },
   )
   const { cohort, sessions } = await live.createCohort(admin, course.id, cohortInput)
   await live.updateCohort(admin, cohort.id, { status: 'open' })
@@ -64,6 +80,7 @@ async function setup(options: LiveServiceOptions = {}) {
     })
   return {
     live,
+    parents,
     repository,
     courses,
     course,
@@ -138,6 +155,54 @@ describe('turma de curso ao vivo', () => {
     )
   })
 
+  test('curso gravado marcado: os encontros escolhem aulas publicadas, em ordem, sem repetir', async () => {
+    const f = await setup()
+    const { course, lessons } = f.courses.add({
+      modality: 'recorded',
+      liveCohortEligible: true,
+      lessons: 4,
+    })
+    const pick = (...ids: (string | undefined)[]) => ({
+      ...cohortInput,
+      schedule: [
+        { startsAt, endsAt, lessonId: ids[0] },
+        { ...later, lessonId: ids[1] },
+      ],
+    })
+    const { cohort, sessions } = await f.live.createCohort(
+      admin,
+      course.id,
+      pick(lessons[1]!.id, lessons[3]!.id),
+    )
+    expect(cohort).toMatchObject({ courseId: course.id, courseSource: 'recorded' })
+    expect(sessions.map((session) => session.lessonId)).toEqual([lessons[1]!.id, lessons[3]!.id])
+    expect(sessions[0]!.plan.title).toBe('Encontro 2')
+    expect(sessions[1]!.contentPlan?.lessonId).toBe(lessons[3]!.id)
+    // Sem aula, aula de outro curso, fora de ordem ou repetida: recusado.
+    for (const bad of [
+      pick(lessons[0]!.id, undefined),
+      pick(lessons[0]!.id, f.lessons[0]!.id),
+      pick(lessons[2]!.id, lessons[1]!.id),
+      pick(lessons[2]!.id, lessons[2]!.id),
+    ])
+      await expect(f.live.createCohort(admin, course.id, bad)).rejects.toBeInstanceOf(
+        ValidationError,
+      )
+    // A turma de curso ao vivo segue sem `courseSource` e não aceita outra aula na posição.
+    expect(f.cohort).not.toHaveProperty('courseSource')
+    await expect(
+      f.live.createCohort(admin, f.course.id, pick(f.lessons[1]!.id, f.lessons[0]!.id)),
+    ).rejects.toBeInstanceOf(ValidationError)
+    const sameOrder = await f.live.createCohort(
+      admin,
+      f.course.id,
+      pick(f.lessons[0]!.id, f.lessons[1]!.id),
+    )
+    expect(sameOrder.sessions.map((session) => session.lessonId)).toEqual(
+      f.lessons.map((lesson) => lesson.id),
+    )
+  })
+
   test('a sala manda o endereço da aula (não o roteiro) e só dentro do prazo', async () => {
     const f = await setup()
     const room = await f.live.room(bia, f.session.id)
@@ -152,6 +217,35 @@ describe('turma de curso ao vivo', () => {
     expect((await f.live.room(ana, f.sessions[1]!.id)).lesson?.lessonId).toBe(f.lessons[1]!.id)
     f.setTime('2026-12-07T17:00:00Z')
     expect((await f.live.room(bia, f.session.id)).lesson).toBeNull()
+  })
+
+  test('catálogo: o gravado marcado entra com a origem; o gravado comum fica de fora', async () => {
+    const f = await setup()
+    const marked = f.courses.add({ modality: 'recorded', liveCohortEligible: true, lessons: 3 })
+    const plain = f.courses.add({ modality: 'recorded', lessons: 2 })
+    const listed = (await f.live.catalog(admin, 'admin')).courses
+    if (!listed) throw new Error('O catálogo do admin devia trazer os cursos.')
+    expect(listed.find((course) => course.id === marked.course.id)?.cohortSource).toBe('recorded')
+    expect(listed.find((course) => course.id === f.course.id)).not.toHaveProperty('cohortSource')
+    expect(listed.some((course) => course.id === plain.course.id)).toBe(false)
+    // A turma aberta do gravado marcado aparece para a criança, com a aula do encontro na sala.
+    const { cohort, sessions } = await f.live.createCohort(admin, marked.course.id, {
+      ...cohortInput,
+      schedule: [{ startsAt, endsAt, lessonId: marked.lessons[2]!.id }],
+    })
+    await f.live.updateCohort(admin, cohort.id, { status: 'open' })
+    await f.live.enroll(admin, cohort.id, {
+      accountId: bia.accountId,
+      learnerId: bia.id,
+      learnerName: bia.name,
+    })
+    const seen = await f.live.catalog(bia, 'learner')
+    expect(seen.cohorts.some((item) => item.id === cohort.id)).toBe(true)
+    expect((await f.live.room(bia, sessions[0]!.id)).lesson).toEqual({
+      courseId: marked.course.id,
+      courseSlug: marked.course.slug,
+      lessonId: marked.lessons[2]!.id,
+    })
   })
 
   test('turma antiga do roteiro (sem curso) é ignorada: fora do catálogo e sem sala', async () => {
@@ -256,22 +350,31 @@ describe('partes conduzidas pela professora', () => {
     ).rejects.toBeInstanceOf(LiveConflictError)
   })
 
-  test('aula sem estrutura publicada começa sem parte aberta; a professora lê a aula como está', async () => {
+  test('a sala segue o plano fixado: publicar de novo não muda o encontro e só a equipe é avisada', async () => {
     const f = await setup()
-    f.courses.sections.get(f.lessons[0]!.id)!.published = false
-    const started = await f.live.control(ana, f.session.id, undefined, { kind: 'start' })
-    expect(started.occurrence?.sections).toEqual({ openedIds: [], currentId: null })
-    expect(started.occurrence?.marks).toEqual([])
-    // Published again (a new part): open-section reads it fresh, never a stale cache.
-    const added = randomUUID()
+    const [first] = f.lessons[0]!.sectionIds as [string, string, string]
+    // A aula sai do ar e volta com uma parte nova depois de a turma existir.
     const lesson = f.courses.sections.get(f.lessons[0]!.id)!
+    lesson.published = false
+    const started = await f.live.control(ana, f.session.id, undefined, { kind: 'start' })
+    expect(started.occurrence?.sections).toEqual({ openedIds: [first], currentId: first })
+    const added = randomUUID()
     lesson.published = true
     lesson.sectionIds.push(added)
-    const opened = await f.live.control(ana, f.session.id, undefined, {
-      kind: 'open-section',
-      sectionId: added,
-    })
-    expect(opened.occurrence?.sections).toEqual({ openedIds: [added], currentId: added })
+    lesson.sectionTitles.push('Parte nova')
+    lesson.structureRevision = randomUUID()
+    // A parte nova não é do plano deste encontro.
+    await expect(
+      f.live.control(ana, f.session.id, undefined, { kind: 'open-section', sectionId: added }),
+    ).rejects.toBeInstanceOf(LiveNotFoundError)
+    f.setTime('2026-11-07T17:00:31.000Z')
+    expect((await f.live.room(ana, f.session.id)).contentPlanStale).toBe(true)
+    await enter(f, bia, biaDevice)
+    expect((await f.live.room(bia, f.session.id)).contentPlanStale).toBeUndefined()
+    // Com o encontro no ar, o plano não troca debaixo das crianças.
+    await expect(f.live.setContentPlan(admin, f.session.id, null)).rejects.toBeInstanceOf(
+      LiveConflictError,
+    )
   })
 
   test('o relato da criança: parte atual e concluídas, só da aula publicada, com cache curto', async () => {
@@ -307,9 +410,25 @@ describe('partes conduzidas pela professora', () => {
       await expect(f.live.heartbeat(bia, f.session.id, biaDevice, activity)).rejects.toBeInstanceOf(
         ValidationError,
       )
+    // Estado único de salvamento: pendente, sem conexão e conflito chegam distintos à professora.
+    for (const saveState of ['pending', 'offline', 'conflict'] as const) {
+      f.setTime(
+        `2026-11-07T17:0${['pending', 'offline', 'conflict'].indexOf(saveState) + 1}:00.000Z`,
+      )
+      await f.live.heartbeat(bia, f.session.id, biaDevice, { stepId: null, saveState })
+      expect(
+        (await f.live.room(ana, f.session.id)).occurrence?.participants[0]?.activity?.saveState,
+      ).toBe(saveState)
+    }
+    await expect(
+      f.live.heartbeat(bia, f.session.id, biaDevice, {
+        stepId: null,
+        saveState: 'enviado' as never,
+      }),
+    ).rejects.toBeInstanceOf(ValidationError)
     // Presence alone (no activity) never reads the lesson.
     const before = f.courses.sectionReads
-    f.setTime('2026-11-07T17:05:00.000Z')
+    f.setTime('2026-11-07T17:05:30.000Z')
     await f.live.heartbeat(bia, f.session.id, biaDevice)
     expect(f.courses.sectionReads).toBe(before)
   })
@@ -388,6 +507,20 @@ describe('gravação com Vimeo e capítulos', () => {
         return segments
       },
     })
+    const policy = { purpose: 'cohort_replay' as const, retentionDays: 30 }
+    await f.live.updateCohort(admin, f.cohort.id, { recordingPolicy: policy })
+    const aggregate = (await f.repository.findCohort(f.cohort.id))!
+    for (const parent of f.parents) {
+      const enrollment = aggregate.enrollments.find((item) => item.accountId === parent.id)!
+      await f.live.decideRecordingConsent(parent, enrollment.id, {
+        granted: true,
+        termsVersion: LIVE_RECORDING_TERMS_VERSION,
+        policy,
+      })
+    }
+    await f.repository.roomTransaction({ sessionId: f.session.id }, (current) =>
+      admitLiveRecording(current, f.session.occurrenceId, new Date(startsAt)),
+    )
     const [first, second, third] = f.lessons[0]!.sectionIds as [string, string, string]
     await f.live.control(ana, f.session.id, undefined, { kind: 'start' })
     f.setTime('2026-11-07T17:10:00.000Z')

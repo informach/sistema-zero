@@ -1,3 +1,4 @@
+import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 // Funil adulto "Cadê Todo Mundo" (`pro/cade-todo-mundo`, 25/11/2026): a página de venda da versão
 // adulta do curso, que também é o presente adulto do embaixador. Uma página por oferta: a mesma
 // oferta do catálogo serve de venda e de presente (`?presente=` abre o modo presente). O corpo é
@@ -89,12 +90,8 @@ export const CADE_ADULTO: FunnelDef = {
   lifetimeAccess: false,
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'fixed',
-    accessDurationValue: null,
-    // A venda é por 6 meses (decisão de 27/11/2026; antes, 1 ano); o presente é outra oferta, de dias.
-    accessDurationUnit: 'months',
+    ...STANDALONE_COURSE_ACCESS,
     guaranteeDays: null,
-    anyDuration: true,
     anyGuarantee: true,
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },

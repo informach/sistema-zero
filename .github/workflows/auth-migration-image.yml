@@ -1,0 +1,53 @@
+name: Auth — imagem e migração operacional
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'packages/auth/Dockerfile'
+      - 'packages/auth/package.json'
+      - 'packages/auth/scripts/migrate.ts'
+      - 'packages/auth/scripts/migration-operations.ts'
+      - 'packages/auth/src/infrastructure/persistence/drizzle/**'
+      - '.github/workflows/auth-migration-image.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: auth-migration-image-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  imagem-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: auth_image_qa
+        ports: ['15439:5432']
+        options: --health-cmd "pg_isready -U postgres -d auth_image_qa" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Construir a imagem real do Auth
+        run: docker build --progress=plain -f packages/auth/Dockerfile -t sz-auth-migration:qa .
+      - name: Executar preDeploy e repetição dentro da imagem
+        env:
+          PGPASSWORD: postgres
+        run: |
+          set -euo pipefail
+          docker run --rm --network host \
+            -e DATABASE_URL=postgres://postgres:postgres@127.0.0.1:15439/auth_image_qa \
+            sz-auth-migration:qa bun run --filter @sistemazero/auth db:migrate
+          before=$(psql -h 127.0.0.1 -p 15439 -U postgres -d auth_image_qa -At -v ON_ERROR_STOP=1 \
+            -c "SELECT md5(string_agg(hash || ':' || created_at::text, ',' ORDER BY id)) FROM drizzle.auth_migrations")
+          docker run --rm --network host \
+            -e DATABASE_URL=postgres://postgres:postgres@127.0.0.1:15439/auth_image_qa \
+            sz-auth-migration:qa bun run --filter @sistemazero/auth db:migrate
+          after=$(psql -h 127.0.0.1 -p 15439 -U postgres -d auth_image_qa -At -v ON_ERROR_STOP=1 \
+            -c "SELECT md5(string_agg(hash || ':' || created_at::text, ',' ORDER BY id)) FROM drizzle.auth_migrations")
+          test -n "$before" && test "$before" = "$after"
+          valid=$(psql -h 127.0.0.1 -p 15439 -U postgres -d auth_image_qa -At -v ON_ERROR_STOP=1 \
+            -c "SELECT count(*) FROM pg_index i JOIN pg_class c ON c.oid=i.indexrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='auth' AND c.relname IN ('profile_creation_intents_unacknowledged_idx','profile_admission_changes_unacknowledged_idx') AND i.indisvalid AND i.indisready")
+          test "$valid" = 2
+          echo 'Imagem real: migrations e dois índices válidos; repetição preservou o journal.'

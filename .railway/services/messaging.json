@@ -13,7 +13,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/messaging db:deploy"],
-    "startCommand": "bun run --filter @sistemazero/messaging start",
+    "startCommand": "bun packages/messaging/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

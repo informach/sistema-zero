@@ -11,6 +11,7 @@
  * As ações leem o estado VIVO das stores (`editor.getState()`), nunca o do
  * render — mesmo padrão do componente original (sem closures velhas).
  */
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { Dispatch, JSX, ReactNode, RefObject, SetStateAction } from 'react'
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -96,7 +97,7 @@ import { ALL_CORNERS, type RectCornerMask } from '../../../vector/rectCorners'
 import { DEFAULT_STROKE_WIDTH, DEFAULT_STYLE, type ShapeStyle } from '../../../vector/shapes'
 import { usePintaApp } from '../../appContext'
 import { useToast } from '../../ui/Toast'
-import { useEditor, useEditorStores, useSession } from '../editorContext'
+import { useEditor, useEditorStores, useSession, useToolCuration } from '../editorContext'
 import { isPintaModalOpen, useActionShortcuts } from '../useActionShortcuts'
 import { useToolShortcuts } from '../useToolShortcuts'
 import {
@@ -106,11 +107,13 @@ import {
   distributeSelectedUnits,
   expandToSelectionUnits,
   fitPastedShapes,
+  groupNewShapes,
   MAX_CUSTOM_COLORS,
   occupiedBoundsOf,
   offsetInsideDoc,
   selectedShapeUnits,
   TOOL_SHORTCUTS,
+  TOOL_SHORTCUTS_WITHOUT_FAISCA,
   type VectorPaletteChoice,
   type VectorTool,
   vectorPaletteSwatches,
@@ -271,10 +274,18 @@ export interface VectorEditorContextValue {
   ungroupSelected: () => void
   pathfinderSelected: (op: PathfinderOp) => void
   flipSelected: (axis: 'h' | 'v') => void
+  /** Move a seleção livre (sem as trancadas) num commit; o Mover do Construtor usa um passo fixo. */
+  nudgeSelected: (dx: number, dy: number) => void
   alignSelected: (edge: AlignEdge) => void
   canDistributeSelected: boolean
   distributeSelected: (axis: DistributionAxis) => void
   zoomToFit: () => void
+  /**
+   * O GRUPO em que as formas NOVAS nascem (as Partes do Explorador, 17/12/2026): com um id, toda
+   * forma que entra no documento sem grupo ganha esse `groupId` no MESMO commit (sem entrada de
+   * desfazer a mais). `null` (o padrão) = soltas, como sempre. Só o editor do Explorador liga.
+   */
+  setNewShapesGroupId: (groupId: string | null) => void
 }
 
 /**
@@ -344,7 +355,8 @@ export function useVectorEditor(): VectorEditorContextValue {
 }
 
 export function VectorEditorScope({ children }: { children: ReactNode }): JSX.Element | null {
-  const { editor, session, allowTools } = useEditorStores()
+  const { editor, session } = useEditorStores()
+  const allowTools = useToolCuration()
   const { showToast } = useToast()
   const asset = useEditor((state) => state.asset)
   const animationId = useSession((state) => state.animationId)
@@ -399,6 +411,14 @@ export function VectorEditorScope({ children }: { children: ReactNode }): JSX.El
   // Última estrutura de nós que nasceu de uma ação DESTE escopo. Se undo/redo
   // troca a quantidade por fora, nenhum índice escolhido pode atravessar.
   const expectedNodeStructureRef = useRef<string | null>(null)
+  // As Partes do Explorador: o grupo das formas novas (lido no `commitShapes`, sem render).
+  const newShapesGroupRef = useRef<string | null>(null)
+  const setNewShapesGroupId = useMemo(
+    () => (groupId: string | null) => {
+      newShapesGroupRef.current = groupId
+    },
+    [],
+  )
 
   // Trocar de quadro/tile é trocar de documento: a seleção não migra. (A prévia
   // e o gesto em andamento são resetados pelo VectorStage, dono deles.)
@@ -495,7 +515,10 @@ export function VectorEditorScope({ children }: { children: ReactNode }): JSX.El
   }, [selectedIds])
 
   // Arrow (não o `setTool` cru): amarra o genérico do hook ao id da ferramenta.
-  useToolShortcuts(TOOL_SHORTCUTS, (id) => setTool(id))
+  useToolShortcuts(
+    useCreatorPresentation()?.band === 'faisca' ? TOOL_SHORTCUTS : TOOL_SHORTCUTS_WITHOUT_FAISCA,
+    (id) => setTool(id),
+  )
 
   // Trocar de ferramenta no meio da captura (caixa, letra de atalho ou o
   // `toolFallback` da curadoria) cancela SEM restaurar: ela escolheu o que quer.
@@ -700,17 +723,19 @@ export function VectorEditorScope({ children }: { children: ReactNode }): JSX.El
     return activeShapesOf(state.asset, currentRef())?.shapes ?? []
   }
 
-  function commitShapes(next: VectorShape[], recordUndo = true): void {
+  function commitShapes(proposed: VectorShape[], recordUndo = true): void {
     const state = editor.getState()
     // Backstop do CADEADO: forma trancada não muda nem sai do documento (só
     // destrancar/esconder/reordenar). Os gates de UX filtram antes; qualquer
     // caminho esquecido morre aqui. Toast só no commit com undo — o replace
     // por-frame dos gestos rodaria isto 60×/s.
     const shapes = activeShapesOf(state.asset, currentRef())?.shapes ?? []
-    if (lockedShapesViolation(shapes, next)) {
+    if (lockedShapesViolation(shapes, proposed)) {
       if (recordUndo) showToast(COPY.layers.lockedShapeWarning)
       return
     }
+    const group = newShapesGroupRef.current
+    const next = group ? groupNewShapes(shapes, proposed, group) : proposed
     const updated = withActiveShapes(state.asset, currentRef(), next)
     if (updated === state.asset) return
     if (recordUndo) state.commit(updated)
@@ -1653,10 +1678,12 @@ export function VectorEditorScope({ children }: { children: ReactNode }): JSX.El
     ungroupSelected,
     pathfinderSelected,
     flipSelected,
+    nudgeSelected,
     alignSelected,
     canDistributeSelected,
     distributeSelected,
     zoomToFit,
+    setNewShapesGroupId,
   }
 
   return <VectorEditorContext.Provider value={value}>{children}</VectorEditorContext.Provider>

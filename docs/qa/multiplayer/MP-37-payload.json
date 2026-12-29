@@ -1,0 +1,37 @@
+{
+  "tarefa": "MP-37",
+  "data": "2026-12-03",
+  "fonte": "29d2a51ae6e97f6285048da5c2279f761e2c1644",
+  "medida": "texto que o loadBootstrapScript do Jogo 3D Avançado injeta; gzip por Bun.gzipSync",
+  "windows": { "bun": "1.3.11", "plataforma": "win32" },
+  "linux": {
+    "imagem": "oven/bun:1.3.11",
+    "rede": "nenhuma",
+    "montagem": "somente leitura (/srv/medida-mp37/payload)",
+    "observacao": "mede o compressor do Linux sobre os mesmos bytes; não é uma execução do jogo no Linux"
+  },
+  "variantes": {
+    "completo": {
+      "antes": { "caracteres": 217947, "gzipWindows": 63470 },
+      "depois": {
+        "caracteres": 232924,
+        "gzipWindows": 67821,
+        "gzipLinux": 65259,
+        "sha256": "3d5da5bf42177d86178639edb13a6c9a820a3d5b7ec0cb479edde673430560ea"
+      },
+      "tetos": { "maxChars": 233050, "maxGzipBytes": 65400, "maxGzipBytesWindows": 67950 }
+    },
+    "sem-cenario": {
+      "contexto": "SZGameKit3D.setup({ width: 640, height: 360 })",
+      "antes": { "caracteres": 210202, "gzipWindows": 61269 },
+      "depois": {
+        "caracteres": 225242,
+        "gzipWindows": 65581,
+        "gzipLinux": 63126,
+        "sha256": "817ef32e512489ad5e3c369e7ba39869e8342815f6ed876f8bf842cfe1934c93"
+      },
+      "tetos": { "maxChars": 225350, "maxGzipBytes": 63250, "maxGzipBytesWindows": 65700 }
+    }
+  },
+  "justificativa": "APIs de quem hospeda (runtimeHost.ts) e as guardas da revisão; os outros motores não mudam"
+}

@@ -1,0 +1,2174 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-construtor-avaliacao",
+  "contentVersion": 4,
+  "library": {
+    "slug": "educacao-financeira-construtor-avaliacao",
+    "title": "Educação financeira · Construtor · Simulado final",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado de Educação Financeira",
+      "invitation": "Mostre o que você já sabe e veja o que vale treinar de novo.",
+      "label": "Educação financeira · simulado"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "educacao-financeira-construtor-avaliacao",
+      "contentVersion": 4,
+      "content": {
+        "title": "Simulado de educação financeira",
+        "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2",
+              "criterio-3",
+              "criterio-4",
+              "criterio-5",
+              "criterio-6",
+              "criterio-7",
+              "criterio-8",
+              "criterio-9",
+              "criterio-10",
+              "criterio-11",
+              "criterio-12",
+              "criterio-13",
+              "criterio-14",
+              "criterio-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Escolher o que cabe no dinheiro",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir se o Pix entrou",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-3",
+            "statement": "Comparar avulsos e kit com entrega",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-4",
+            "statement": "Quanto o dinheiro ainda compra",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-5",
+            "statement": "Desconto e troco",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-6",
+            "statement": "À vista ou em parcelas",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-7",
+            "statement": "Quanto sobra depois da reserva",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-8",
+            "statement": "Juros simples",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-9",
+            "statement": "Título público e CDB",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-10",
+            "statement": "Sinais de golpe",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-11",
+            "statement": "Dia do rendimento da poupança",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-12",
+            "statement": "Taxa que já se conhece",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-13",
+            "statement": "Limite da proteção",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-14",
+            "statement": "O preço da ação pode cair",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-15",
+            "statement": "O índice é uma cesta de ações",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Escolha uma alternativa por questão. Você pode deixar uma em branco e voltar antes da entrega. Depois de entregar, confira a correção comentada.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Reler o caso e marcar a escolha na própria atividade.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "ageBand": "construtor",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+              "objective": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Reler o caso e marcar a escolha na própria atividade.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "educacao-financeira-construtor-avaliacao",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "educacao-financeira-ma01",
+            "educacao-financeira-ma02",
+            "educacao-financeira-ma03"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-construtor"],
+          "stage": "assessment"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado de educação financeira",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 90,
+            "prerequisites": [],
+            "supports": [
+              "Reler o caso e marcar a escolha na própria atividade.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha tem R$ 40. O material da escola custa R$ 28 e a capinha custa R$ 19. Qual plano cabe no dinheiro e garante o material?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Comprar os dois, pois cada um custa menos de R$ 40."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Comprar o material e guardar R$ 9."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Comprar o material e guardar R$ 12 para a capinha."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Comprar a capinha e guardar R$ 21."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Comprar os dois e ficar com R$ 7."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Os dois juntos custam 28 + 19 = R$ 47 e não cabem em R$ 40. Comprando o material, sobram 40 − 28 = R$ 12 para a capinha.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Separados, os dois cabem. Juntos, custam R$ 47 e passam dos R$ 40.",
+                        "opcao-2": "R$ 9 é a diferença entre os dois preços: 28 − 19. O que sobra é 40 − 28.",
+                        "opcao-3": "Os dois juntos custam 28 + 19 = R$ 47 e não cabem em R$ 40. Comprando o material, sobram 40 − 28 = R$ 12 para a capinha.",
+                        "opcao-4": "Com R$ 21 não dá para comprar o material, que custa R$ 28.",
+                        "opcao-5": "R$ 7 é o que falta para comprar os dois: 47 − 40. Não é o que sobra.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-1:peso-3:missao-03",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena vende uma pulseira na feira. A pessoa mostra a foto de um comprovante de Pix e quer levar na hora. O que confirma que o dinheiro entrou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O valor digitado no celular da pessoa."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A foto do comprovante."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Pix no extrato da conta de Helena."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O limite do cartão de crédito de Helena."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O nome do banco escrito no comprovante."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O extrato mostra tudo o que entrou e saiu da conta. Se o Pix não está lá, o dinheiro não chegou.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Digitar o valor não envia o Pix. O dinheiro ainda pode não ter saído.",
+                        "opcao-2": "Uma foto pode ser falsa. Também pode ser de um Pix marcado para outro dia.",
+                        "opcao-3": "O extrato mostra tudo o que entrou e saiu da conta. Se o Pix não está lá, o dinheiro não chegou.",
+                        "opcao-4": "O limite é quanto Helena pode gastar no crédito. Um Pix recebido não aparece ali.",
+                        "opcao-5": "O nome do banco só diz de onde o dinheiro viria. Não mostra que ele chegou.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-2:peso-3:missao-02",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quatro cadernos avulsos custam R$ 9 cada. O kit com quatro custa R$ 30, mais R$ 2 de entrega. Quanto se economiza com o kit?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 9"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 4"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 6"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 2"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 32"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Os avulsos custam 4 × 9 = R$ 36. O kit com a entrega custa 30 + 2 = R$ 32. A diferença é 36 − 32 = R$ 4.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 9 é o preço de um caderno avulso.",
+                        "opcao-2": "Os avulsos custam 4 × 9 = R$ 36. O kit com a entrega custa 30 + 2 = R$ 32. A diferença é 36 − 32 = R$ 4.",
+                        "opcao-3": "Você comparou R$ 36 com R$ 30. Faltou somar a entrega ao kit.",
+                        "opcao-4": "R$ 2 é só o preço da entrega.",
+                        "opcao-5": "Esse é o preço do kit com a entrega. Falta comparar com os avulsos.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-3:peso-3:missao-43",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No ano passado, R$ 60 compravam 12 cadernos. Hoje, cada caderno custa R$ 6. O que mudou para quem tem os mesmos R$ 60?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Compra 6 cadernos a menos."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Compra 10 cadernos a menos."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Compra a mesma quantidade."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Compra 2 cadernos a menos."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Compra 2 cadernos a mais."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Hoje, 60 ÷ 6 = 10 cadernos. Antes eram 12. Quando os preços sobem, o mesmo dinheiro compra menos coisas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Seis é o preço de hoje, em reais. Não é a quantidade que faltou.",
+                        "opcao-2": "Dez é quanto se compra hoje. Antes eram 12.",
+                        "opcao-3": "O dinheiro é o mesmo, mas cada caderno custava R$ 5 e agora custa R$ 6.",
+                        "opcao-4": "Hoje, 60 ÷ 6 = 10 cadernos. Antes eram 12. Quando os preços sobem, o mesmo dinheiro compra menos coisas.",
+                        "opcao-5": "A diferença é mesmo de 2 cadernos. Mas o preço subiu, e o mesmo dinheiro compra menos.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-4:peso-3:missao-41",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um jogo de R$ 36 teve desconto de R$ 7. Debinha pagou com uma nota de R$ 50. Qual foi o troco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 29"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 21"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 43"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 7"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 14"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Com o desconto, o jogo custa 36 − 7 = R$ 29. O troco é 50 − 29 = R$ 21.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o preço com o desconto. Falta tirar de R$ 50.",
+                        "opcao-2": "Com o desconto, o jogo custa 36 − 7 = R$ 29. O troco é 50 − 29 = R$ 21.",
+                        "opcao-3": "Você tirou 7 de 50. O 7 é o desconto, não o preço.",
+                        "opcao-4": "R$ 7 é só o desconto.",
+                        "opcao-5": "Você tirou 36 de 50. Faltou o desconto de R$ 7.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-5:peso-4:missao-01",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma bola custa R$ 90 à vista. A prazo, são R$ 15 de entrada e mais 4 parcelas de R$ 20. Quanto se paga a mais a prazo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 15"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 20"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 10"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 95"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "As parcelas somam 4 × 20 = R$ 80. Com a entrada, são 80 + 15 = R$ 95. A diferença é 95 − 90 = R$ 5.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 15 é só a entrada.",
+                        "opcao-2": "R$ 20 é só uma das parcelas.",
+                        "opcao-3": "Você comparou R$ 90 com as parcelas, que somam R$ 80. Faltou a entrada de R$ 15.",
+                        "opcao-4": "Esse é o total a prazo. Falta comparar com os R$ 90 à vista.",
+                        "opcao-5": "As parcelas somam 4 × 20 = R$ 80. Com a entrada, são 80 + 15 = R$ 95. A diferença é 95 − 90 = R$ 5.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-6:peso-4:missao-11",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A turma tem R$ 56 no caixa e separou R$ 18 para a tinta. Também vai comprar madeira por R$ 31, mais a entrega. Quanto a entrega pode custar, no máximo, sem mexer no dinheiro da tinta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 7"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 18"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 31"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 25"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 38"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Sem o dinheiro da tinta, restam 56 − 18 = R$ 38. Depois da madeira, 38 − 31 = R$ 7.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Sem o dinheiro da tinta, restam 56 − 18 = R$ 38. Depois da madeira, 38 − 31 = R$ 7.",
+                        "opcao-2": "R$ 18 é o dinheiro separado para a tinta.",
+                        "opcao-3": "R$ 31 é o preço da madeira.",
+                        "opcao-4": "Você tirou só a madeira. Os R$ 18 da tinta também não podem ser usados.",
+                        "opcao-5": "R$ 38 é o que resta depois da tinta. Falta pagar a madeira.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-7"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-7:peso-5:missao-15",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio emprestou R$ 200. Todo mês, ele recebe 5% de juros simples sobre esse valor. Quanto recebe só de juros em 3 meses?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 30"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 10"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 15"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 230"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 210"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "10% de R$ 200 são R$ 20. Então 5%, que é a metade, são R$ 10. Nos juros simples, o valor é igual todo mês: 3 × 10 = R$ 30.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "10% de R$ 200 são R$ 20. Então 5%, que é a metade, são R$ 10. Nos juros simples, o valor é igual todo mês: 3 × 10 = R$ 30.",
+                        "opcao-2": "R$ 10 são os juros de um mês. São 3 meses.",
+                        "opcao-3": "Você fez 3 × 5. Mas 5% de R$ 200 são R$ 10, não R$ 5.",
+                        "opcao-4": "Aqui entraram os R$ 200 emprestados. A pergunta pede só os juros.",
+                        "opcao-5": "Aqui estão os R$ 200 e os juros de um mês. A pergunta pede só os juros, de 3 meses.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-8"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-8:peso-5:missao-09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio tem um título do Tesouro e um CDB de um banco. Em qual deles o dinheiro emprestado vai para o governo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Nos dois, porque valem em reais."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "No título do Tesouro."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Em nenhum dos dois."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "No que tiver o prazo mais longo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "No CDB."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Quem compra um título do Tesouro empresta ao governo federal. Quem compra um CDB empresta ao banco.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os dois valem em reais, mas cada um empresta para alguém diferente.",
+                        "opcao-2": "Quem compra um título do Tesouro empresta ao governo federal. Quem compra um CDB empresta ao banco.",
+                        "opcao-3": "Um deles é um empréstimo ao governo federal: o que é do Tesouro.",
+                        "opcao-4": "O prazo diz quando o dinheiro volta. Não diz quem ficou com ele.",
+                        "opcao-5": "Quem compra um CDB empresta ao banco, não ao governo.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-9"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-9:peso-3:missao-20",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um anúncio promete dobrar o dinheiro até amanhã e pede segredo. O que fazer?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Pagar pouco, só para testar."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Pagar logo, antes que a oferta acabe."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Ver se o anúncio tem muitas curtidas."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Não pagar nada e contar para a família."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Aceitar, se aparecer o nome de um banco."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Ganho alto demais, pressa e segredo são sinais de golpe. Investimento de verdade não promete dobrar o dinheiro em um dia.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Quem paga pouco também perde. E o golpista costuma pedir mais depois.",
+                        "opcao-2": "A pressa faz parte do golpe: ela não deixa você pensar.",
+                        "opcao-3": "Curtidas podem ser compradas. Elas não provam que a oferta é verdadeira.",
+                        "opcao-4": "Ganho alto demais, pressa e segredo são sinais de golpe. Investimento de verdade não promete dobrar o dinheiro em um dia.",
+                        "opcao-5": "Qualquer pessoa pode copiar o nome e a marca de um banco.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-10"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-10:peso-3:missao-25",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena depositou R$ 100 na poupança no dia 5. No dia 2 do mês seguinte, tirou tudo. O que aconteceu com o rendimento desse mês?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não recebeu, pois faltou chegar ao dia 5."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Recebeu o rendimento inteiro."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Recebeu no dia em que tirou o dinheiro."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Vai receber no dia 5, mesmo sem saldo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Recebeu metade do rendimento."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "O rendimento da poupança entra no dia do aniversário do depósito. Aqui, é o dia 5. Helena tirou o dinheiro três dias antes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O rendimento da poupança entra no dia do aniversário do depósito. Aqui, é o dia 5. Helena tirou o dinheiro três dias antes.",
+                        "opcao-2": "O rendimento só entra quando o depósito completa um mês, no dia 5.",
+                        "opcao-3": "Tirar o dinheiro não faz o rendimento entrar. O que conta é chegar ao dia 5.",
+                        "opcao-4": "No dia 5, a conta já está vazia. Sem dinheiro na conta, não há rendimento.",
+                        "opcao-5": "A poupança não paga uma parte do mês. Antes do dia 5, não entra nada.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-11"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-11:peso-3:missao-29",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O investimento A rende 8% ao ano. O B rende 100% do CDI. O C rende o IPCA mais 3% ao ano. Em qual deles já se conhece a taxa inteira no dia da aplicação?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só no C."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "No A e no C."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Nos três."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Só no B."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Só no A."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "No A, os 8% já estão combinados: ele é prefixado. O B depende do CDI, e o C depende do IPCA. Os dois mudam com o tempo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os 3% já são conhecidos. Mas o IPCA, que mede os preços, ainda vai mudar.",
+                        "opcao-2": "No C, só uma parte é conhecida: os 3%. O IPCA ainda vai mudar.",
+                        "opcao-3": "O CDI e o IPCA mudam com o tempo. Só uma das três taxas já está pronta.",
+                        "opcao-4": "O CDI muda com o tempo. Hoje ninguém sabe quanto ele vai ser.",
+                        "opcao-5": "No A, os 8% já estão combinados: ele é prefixado. O B depende do CDI, e o C depende do IPCA. Os dois mudam com o tempo.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-12"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-12:peso-4:missao-17",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio tem R$ 200 mil em um CDB do Banco Sol e R$ 100 mil em outro CDB do mesmo banco. O FGC protege até R$ 250 mil de cada pessoa em cada grupo de bancos. Sem contar os juros, quanto fica de fora?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 100 mil"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 300 mil"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 0"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 50 mil"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 250 mil"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Os dois CDBs são do mesmo banco e se somam: 200 + 100 = R$ 300 mil. O FGC protege R$ 250 mil. Ficam de fora 300 − 250 = R$ 50 mil.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O segundo CDB não fica todo de fora. R$ 50 mil dele ainda cabem no limite.",
+                        "opcao-2": "Esse é o total dos dois CDBs. A maior parte está protegida.",
+                        "opcao-3": "Cada CDB cabe no limite. Mas os dois são do mesmo banco, e o limite vale para a soma.",
+                        "opcao-4": "Os dois CDBs são do mesmo banco e se somam: 200 + 100 = R$ 300 mil. O FGC protege R$ 250 mil. Ficam de fora 300 − 250 = R$ 50 mil.",
+                        "opcao-5": "Essa é a parte protegida. A pergunta pede o que fica de fora.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-13"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-13:peso-5:missao-22",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio comprou ações de uma loja. Agora a loja está perdendo muitos clientes. O que pode acontecer com o preço dessas ações?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não muda, pois a ação já foi comprada."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Fica igual ao preço de um produto da loja."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sobe, pois sobram mais produtos na loja."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Volta ao preço da compra, pois a loja garante."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Pode cair, pois a loja deve vender menos."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Quem compra ação vira sócio, dono de uma pequena parte. Se a loja vai mal, menos gente quer a ação, e o preço pode cair.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Comprar não prende o preço. Ele muda conforme as pessoas compram e vendem a ação.",
+                        "opcao-2": "O preço da ação não é o preço do que a loja vende. São coisas diferentes.",
+                        "opcao-3": "Produto parado não ajuda a loja. Vendendo menos, ela costuma ganhar menos.",
+                        "opcao-4": "A loja não garante o preço. Quem compra ação pode perder dinheiro.",
+                        "opcao-5": "Quem compra ação vira sócio, dono de uma pequena parte. Se a loja vai mal, menos gente quer a ação, e o preço pode cair.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-14"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-14:peso-3:missao-23",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Ibovespa mostra como anda um grupo de ações da bolsa. Hoje ele subiu, mas uma ação do grupo caiu. Como isso é possível?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O Ibovespa mede só a ação que mais subiu."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "É um engano, pois todas mudam juntas."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Outras ações do grupo subiram o bastante."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A ação que caiu saiu do grupo na hora."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O Ibovespa mede quanto cada loja vendeu."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O Ibovespa junta o resultado de muitas ações. Se as que subiram pesam mais que a que caiu, ele sobe.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ele junta muitas ações. Cada uma conta uma parte no resultado.",
+                        "opcao-2": "Cada ação tem o seu preço. No mesmo dia, umas sobem e outras caem.",
+                        "opcao-3": "O Ibovespa junta o resultado de muitas ações. Se as que subiram pesam mais que a que caiu, ele sobe.",
+                        "opcao-4": "O grupo só é revisto de tempos em tempos. Cair um dia não tira a ação dele.",
+                        "opcao-5": "Ele olha o preço das ações. Não olha as vendas das lojas.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-15"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-15:peso-3:missao-24",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q15"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado de educação financeira",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 90,
+            "prerequisites": [],
+            "supports": [
+              "Reler o caso e marcar a escolha na própria atividade.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Rever as informações do desafio e escolher uma resposta na tela."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha tem R$ 40. O material da escola custa R$ 28 e a capinha custa R$ 19. Qual plano cabe no dinheiro e garante o material?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Comprar os dois, pois cada um custa menos de R$ 40."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Comprar o material e guardar R$ 9."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Comprar o material e guardar R$ 12 para a capinha."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Comprar a capinha e guardar R$ 21."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Comprar os dois e ficar com R$ 7."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Os dois juntos custam 28 + 19 = R$ 47 e não cabem em R$ 40. Comprando o material, sobram 40 − 28 = R$ 12 para a capinha.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Separados, os dois cabem. Juntos, custam R$ 47 e passam dos R$ 40.",
+                        "opcao-2": "R$ 9 é a diferença entre os dois preços: 28 − 19. O que sobra é 40 − 28.",
+                        "opcao-3": "Os dois juntos custam 28 + 19 = R$ 47 e não cabem em R$ 40. Comprando o material, sobram 40 − 28 = R$ 12 para a capinha.",
+                        "opcao-4": "Com R$ 21 não dá para comprar o material, que custa R$ 28.",
+                        "opcao-5": "R$ 7 é o que falta para comprar os dois: 47 − 40. Não é o que sobra.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-1:peso-3:missao-03",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena vende uma pulseira na feira. A pessoa mostra a foto de um comprovante de Pix e quer levar na hora. O que confirma que o dinheiro entrou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O valor digitado no celular da pessoa."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A foto do comprovante."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Pix no extrato da conta de Helena."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O limite do cartão de crédito de Helena."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O nome do banco escrito no comprovante."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O extrato mostra tudo o que entrou e saiu da conta. Se o Pix não está lá, o dinheiro não chegou.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Digitar o valor não envia o Pix. O dinheiro ainda pode não ter saído.",
+                        "opcao-2": "Uma foto pode ser falsa. Também pode ser de um Pix marcado para outro dia.",
+                        "opcao-3": "O extrato mostra tudo o que entrou e saiu da conta. Se o Pix não está lá, o dinheiro não chegou.",
+                        "opcao-4": "O limite é quanto Helena pode gastar no crédito. Um Pix recebido não aparece ali.",
+                        "opcao-5": "O nome do banco só diz de onde o dinheiro viria. Não mostra que ele chegou.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-2:peso-3:missao-02",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quatro cadernos avulsos custam R$ 9 cada. O kit com quatro custa R$ 30, mais R$ 2 de entrega. Quanto se economiza com o kit?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 9"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 4"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 6"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 2"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 32"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Os avulsos custam 4 × 9 = R$ 36. O kit com a entrega custa 30 + 2 = R$ 32. A diferença é 36 − 32 = R$ 4.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 9 é o preço de um caderno avulso.",
+                        "opcao-2": "Os avulsos custam 4 × 9 = R$ 36. O kit com a entrega custa 30 + 2 = R$ 32. A diferença é 36 − 32 = R$ 4.",
+                        "opcao-3": "Você comparou R$ 36 com R$ 30. Faltou somar a entrega ao kit.",
+                        "opcao-4": "R$ 2 é só o preço da entrega.",
+                        "opcao-5": "Esse é o preço do kit com a entrega. Falta comparar com os avulsos.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-3:peso-3:missao-43",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No ano passado, R$ 60 compravam 12 cadernos. Hoje, cada caderno custa R$ 6. O que mudou para quem tem os mesmos R$ 60?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Compra 6 cadernos a menos."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Compra 10 cadernos a menos."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Compra a mesma quantidade."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Compra 2 cadernos a menos."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Compra 2 cadernos a mais."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Hoje, 60 ÷ 6 = 10 cadernos. Antes eram 12. Quando os preços sobem, o mesmo dinheiro compra menos coisas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Seis é o preço de hoje, em reais. Não é a quantidade que faltou.",
+                        "opcao-2": "Dez é quanto se compra hoje. Antes eram 12.",
+                        "opcao-3": "O dinheiro é o mesmo, mas cada caderno custava R$ 5 e agora custa R$ 6.",
+                        "opcao-4": "Hoje, 60 ÷ 6 = 10 cadernos. Antes eram 12. Quando os preços sobem, o mesmo dinheiro compra menos coisas.",
+                        "opcao-5": "A diferença é mesmo de 2 cadernos. Mas o preço subiu, e o mesmo dinheiro compra menos.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-4:peso-3:missao-41",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um jogo de R$ 36 teve desconto de R$ 7. Debinha pagou com uma nota de R$ 50. Qual foi o troco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 29"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 21"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 43"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 7"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 14"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Com o desconto, o jogo custa 36 − 7 = R$ 29. O troco é 50 − 29 = R$ 21.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o preço com o desconto. Falta tirar de R$ 50.",
+                        "opcao-2": "Com o desconto, o jogo custa 36 − 7 = R$ 29. O troco é 50 − 29 = R$ 21.",
+                        "opcao-3": "Você tirou 7 de 50. O 7 é o desconto, não o preço.",
+                        "opcao-4": "R$ 7 é só o desconto.",
+                        "opcao-5": "Você tirou 36 de 50. Faltou o desconto de R$ 7.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-5:peso-4:missao-01",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma bola custa R$ 90 à vista. A prazo, são R$ 15 de entrada e mais 4 parcelas de R$ 20. Quanto se paga a mais a prazo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 15"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 20"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 10"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 95"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "As parcelas somam 4 × 20 = R$ 80. Com a entrada, são 80 + 15 = R$ 95. A diferença é 95 − 90 = R$ 5.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 15 é só a entrada.",
+                        "opcao-2": "R$ 20 é só uma das parcelas.",
+                        "opcao-3": "Você comparou R$ 90 com as parcelas, que somam R$ 80. Faltou a entrada de R$ 15.",
+                        "opcao-4": "Esse é o total a prazo. Falta comparar com os R$ 90 à vista.",
+                        "opcao-5": "As parcelas somam 4 × 20 = R$ 80. Com a entrada, são 80 + 15 = R$ 95. A diferença é 95 − 90 = R$ 5.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-6:peso-4:missao-11",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A turma tem R$ 56 no caixa e separou R$ 18 para a tinta. Também vai comprar madeira por R$ 31, mais a entrega. Quanto a entrega pode custar, no máximo, sem mexer no dinheiro da tinta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 7"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 18"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 31"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 25"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 38"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Sem o dinheiro da tinta, restam 56 − 18 = R$ 38. Depois da madeira, 38 − 31 = R$ 7.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Sem o dinheiro da tinta, restam 56 − 18 = R$ 38. Depois da madeira, 38 − 31 = R$ 7.",
+                        "opcao-2": "R$ 18 é o dinheiro separado para a tinta.",
+                        "opcao-3": "R$ 31 é o preço da madeira.",
+                        "opcao-4": "Você tirou só a madeira. Os R$ 18 da tinta também não podem ser usados.",
+                        "opcao-5": "R$ 38 é o que resta depois da tinta. Falta pagar a madeira.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-7"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-7:peso-5:missao-15",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio emprestou R$ 200. Todo mês, ele recebe 5% de juros simples sobre esse valor. Quanto recebe só de juros em 3 meses?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 30"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 10"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 15"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 230"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 210"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "10% de R$ 200 são R$ 20. Então 5%, que é a metade, são R$ 10. Nos juros simples, o valor é igual todo mês: 3 × 10 = R$ 30.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "10% de R$ 200 são R$ 20. Então 5%, que é a metade, são R$ 10. Nos juros simples, o valor é igual todo mês: 3 × 10 = R$ 30.",
+                        "opcao-2": "R$ 10 são os juros de um mês. São 3 meses.",
+                        "opcao-3": "Você fez 3 × 5. Mas 5% de R$ 200 são R$ 10, não R$ 5.",
+                        "opcao-4": "Aqui entraram os R$ 200 emprestados. A pergunta pede só os juros.",
+                        "opcao-5": "Aqui estão os R$ 200 e os juros de um mês. A pergunta pede só os juros, de 3 meses.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-8"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-8:peso-5:missao-09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio tem um título do Tesouro e um CDB de um banco. Em qual deles o dinheiro emprestado vai para o governo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Nos dois, porque valem em reais."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "No título do Tesouro."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Em nenhum dos dois."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "No que tiver o prazo mais longo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "No CDB."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Quem compra um título do Tesouro empresta ao governo federal. Quem compra um CDB empresta ao banco.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os dois valem em reais, mas cada um empresta para alguém diferente.",
+                        "opcao-2": "Quem compra um título do Tesouro empresta ao governo federal. Quem compra um CDB empresta ao banco.",
+                        "opcao-3": "Um deles é um empréstimo ao governo federal: o que é do Tesouro.",
+                        "opcao-4": "O prazo diz quando o dinheiro volta. Não diz quem ficou com ele.",
+                        "opcao-5": "Quem compra um CDB empresta ao banco, não ao governo.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-9"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-9:peso-3:missao-20",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um anúncio promete dobrar o dinheiro até amanhã e pede segredo. O que fazer?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Pagar pouco, só para testar."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Pagar logo, antes que a oferta acabe."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Ver se o anúncio tem muitas curtidas."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Não pagar nada e contar para a família."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Aceitar, se aparecer o nome de um banco."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Ganho alto demais, pressa e segredo são sinais de golpe. Investimento de verdade não promete dobrar o dinheiro em um dia.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Quem paga pouco também perde. E o golpista costuma pedir mais depois.",
+                        "opcao-2": "A pressa faz parte do golpe: ela não deixa você pensar.",
+                        "opcao-3": "Curtidas podem ser compradas. Elas não provam que a oferta é verdadeira.",
+                        "opcao-4": "Ganho alto demais, pressa e segredo são sinais de golpe. Investimento de verdade não promete dobrar o dinheiro em um dia.",
+                        "opcao-5": "Qualquer pessoa pode copiar o nome e a marca de um banco.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-10"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-10:peso-3:missao-25",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Helena depositou R$ 100 na poupança no dia 5. No dia 2 do mês seguinte, tirou tudo. O que aconteceu com o rendimento desse mês?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não recebeu, pois faltou chegar ao dia 5."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Recebeu o rendimento inteiro."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Recebeu no dia em que tirou o dinheiro."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Vai receber no dia 5, mesmo sem saldo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Recebeu metade do rendimento."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "O rendimento da poupança entra no dia do aniversário do depósito. Aqui, é o dia 5. Helena tirou o dinheiro três dias antes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O rendimento da poupança entra no dia do aniversário do depósito. Aqui, é o dia 5. Helena tirou o dinheiro três dias antes.",
+                        "opcao-2": "O rendimento só entra quando o depósito completa um mês, no dia 5.",
+                        "opcao-3": "Tirar o dinheiro não faz o rendimento entrar. O que conta é chegar ao dia 5.",
+                        "opcao-4": "No dia 5, a conta já está vazia. Sem dinheiro na conta, não há rendimento.",
+                        "opcao-5": "A poupança não paga uma parte do mês. Antes do dia 5, não entra nada.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-11"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-11:peso-3:missao-29",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O investimento A rende 8% ao ano. O B rende 100% do CDI. O C rende o IPCA mais 3% ao ano. Em qual deles já se conhece a taxa inteira no dia da aplicação?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só no C."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "No A e no C."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Nos três."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Só no B."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Só no A."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "No A, os 8% já estão combinados: ele é prefixado. O B depende do CDI, e o C depende do IPCA. Os dois mudam com o tempo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os 3% já são conhecidos. Mas o IPCA, que mede os preços, ainda vai mudar.",
+                        "opcao-2": "No C, só uma parte é conhecida: os 3%. O IPCA ainda vai mudar.",
+                        "opcao-3": "O CDI e o IPCA mudam com o tempo. Só uma das três taxas já está pronta.",
+                        "opcao-4": "O CDI muda com o tempo. Hoje ninguém sabe quanto ele vai ser.",
+                        "opcao-5": "No A, os 8% já estão combinados: ele é prefixado. O B depende do CDI, e o C depende do IPCA. Os dois mudam com o tempo.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-12"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-12:peso-4:missao-17",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio tem R$ 200 mil em um CDB do Banco Sol e R$ 100 mil em outro CDB do mesmo banco. O FGC protege até R$ 250 mil de cada pessoa em cada grupo de bancos. Sem contar os juros, quanto fica de fora?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 100 mil"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 300 mil"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 0"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 50 mil"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 250 mil"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Os dois CDBs são do mesmo banco e se somam: 200 + 100 = R$ 300 mil. O FGC protege R$ 250 mil. Ficam de fora 300 − 250 = R$ 50 mil.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O segundo CDB não fica todo de fora. R$ 50 mil dele ainda cabem no limite.",
+                        "opcao-2": "Esse é o total dos dois CDBs. A maior parte está protegida.",
+                        "opcao-3": "Cada CDB cabe no limite. Mas os dois são do mesmo banco, e o limite vale para a soma.",
+                        "opcao-4": "Os dois CDBs são do mesmo banco e se somam: 200 + 100 = R$ 300 mil. O FGC protege R$ 250 mil. Ficam de fora 300 − 250 = R$ 50 mil.",
+                        "opcao-5": "Essa é a parte protegida. A pergunta pede o que fica de fora.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-13"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-13:peso-5:missao-22",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio comprou ações de uma loja. Agora a loja está perdendo muitos clientes. O que pode acontecer com o preço dessas ações?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não muda, pois a ação já foi comprada."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Fica igual ao preço de um produto da loja."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sobe, pois sobram mais produtos na loja."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Volta ao preço da compra, pois a loja garante."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Pode cair, pois a loja deve vender menos."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Quem compra ação vira sócio, dono de uma pequena parte. Se a loja vai mal, menos gente quer a ação, e o preço pode cair.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Comprar não prende o preço. Ele muda conforme as pessoas compram e vendem a ação.",
+                        "opcao-2": "O preço da ação não é o preço do que a loja vende. São coisas diferentes.",
+                        "opcao-3": "Produto parado não ajuda a loja. Vendendo menos, ela costuma ganhar menos.",
+                        "opcao-4": "A loja não garante o preço. Quem compra ação pode perder dinheiro.",
+                        "opcao-5": "Quem compra ação vira sócio, dono de uma pequena parte. Se a loja vai mal, menos gente quer a ação, e o preço pode cair.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-14"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-14:peso-3:missao-23",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Ibovespa mostra como anda um grupo de ações da bolsa. Hoje ele subiu, mas uma ação do grupo caiu. Como isso é possível?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O Ibovespa mede só a ação que mais subiu."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "É um engano, pois todas mudam juntas."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Outras ações do grupo subiram o bastante."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A ação que caiu saiu do grupo na hora."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O Ibovespa mede quanto cada loja vendeu."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O Ibovespa junta o resultado de muitas ações. Se as que subiram pesam mais que a que caiu, ele sobe.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ele junta muitas ações. Cada uma conta uma parte no resultado.",
+                        "opcao-2": "Cada ação tem o seu preço. No mesmo dia, umas sobem e outras caem.",
+                        "opcao-3": "O Ibovespa junta o resultado de muitas ações. Se as que subiram pesam mais que a que caiu, ele sobe.",
+                        "opcao-4": "O grupo só é revisto de tempos em tempos. Cair um dia não tira a ação dele.",
+                        "opcao-5": "Ele olha o preço das ações. Não olha as vendas das lojas.",
+                        "blank": "Ficou em branco."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-15"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-15:peso-3:missao-24",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q15"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-8",
+  "title": "Parcelas e preços que mudam",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Parcelas são um compromisso\n\nJuntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nVer que, quando o preço sobe, o mesmo dinheiro perde poder de compra e conhecer a palavra inflação.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Debinha juntou as parcelas no calendário, semana a semana. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na 2ª semana e depois na 3ª. Veja quanto já foi pago.",
+                "hints": [
+                  "A primeira linha acumula os pagamentos.",
+                  "Compare os dois números finais."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 15,
+                  "depois": "Quantas fichas a mais saem pagando em parcelas?",
+                  "leituras": [
+                    "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.",
+                    "3 ou 6 ou 9."
+                  ],
+                  "figura": "bicicletaVila",
+                  "consulta": "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["1ª", "2ª", "3ª"],
+                    "linhas": [["Já pagou", "3", "6", "9"], ["À vista", "6", "6", "6"]],
+                    "pergunta": "Quanto custam as parcelas juntas?",
+                    "opcoes": ["3 fichas", "6 fichas", "9 fichas"],
+                    "narracao": [
+                      "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Primeira semana. Já pagou 3 fichas. À vista, 6 fichas.",
+                      "Segunda semana. Já pagou 6 fichas. À vista, 6 fichas.",
+                      "Terceira semana. Já pagou 9 fichas. À vista, 6 fichas. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas."
+                    ]
+                  },
+                  "respostas": ["3", "6", "9"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 15,
+                  "inicio": [2],
+                  "fim": 0,
+                  "ajuste": "Avance até a última parcela e leia o que já foi pago.",
+                  "tente": "Compare o total das parcelas com o preço para pagar hoje.",
+                  "explanation": "Três parcelas de três dão nove. São três fichas a mais do que pagando hoje."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Com as mesmas dez fichas, Dedé separou um grupo de fichas para cada maçã. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em Hoje. Compare quantas maçãs as mesmas dez fichas compram.",
+                "hints": ["Leia a linha de baixo.", "Pense nos outros preços da feira."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 16,
+                  "depois": "O preço da maçã subiu. Isso já mostra que tem inflação na Vila?",
+                  "leituras": [
+                    "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
+                    "Sim, basta a maçã ou É preciso ver mais preços."
+                  ],
+                  "figura": "apple",
+                  "consulta": "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Antes", "Hoje"],
+                    "linhas": [["Cada maçã", "2", "5"], ["Pode levar", "5", "2"]],
+                    "pergunta": "Quando as dez fichas compravam mais maçãs?",
+                    "opcoes": ["Antes", "Hoje"],
+                    "narracao": [
+                      "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2. Pode levar, 5.",
+                      "Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje."
+                    ]
+                  },
+                  "respostas": ["Sim, basta a maçã", "É preciso ver mais preços"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 16,
+                  "inicio": [0],
+                  "fim": 1,
+                  "ajuste": "Leia a linha Pode levar nos dois dias.",
+                  "tente": "A maçã mostra o que aconteceu com uma fruta. E os outros preços?",
+                  "explanation": "As mesmas dez fichas compravam cinco maçãs, e hoje compram duas: elas perderam poder de compra. Para falar de inflação, a gente olha muitos preços, e não uma fruta só."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "À vista é tudo de uma vez. Em parcelas é um pouco por vez. No cartão, a conta chega depois. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque num cartão. Depois, toque no nome que combina com a pista.",
+                "hints": ["À vista é pagar tudo de uma vez.", "A fatura é a conta do cartão."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 42,
+                  "depois": "A avó comprou um livro no cartão de crédito. Quando ela paga?",
+                  "leituras": [
+                    "Qual nome combina com cada pista? Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.",
+                    "Nunca, o cartão paga ou Quando chega a fatura ou Só quando o livro acaba."
+                  ],
+                  "figura": "card",
+                  "consulta": "Qual nome combina com cada pista?",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Paga na fatura", "Tudo hoje, de uma vez", "Um pouco por mês"],
+                    "destinos": ["À vista", "Em parcelas", "No cartão de crédito"],
+                    "figuras": ["card", "coin", "calendar"]
+                  },
+                  "respostas": [
+                    "Nunca, o cartão paga",
+                    "Quando chega a fatura",
+                    "Só quando o livro acaba"
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 42,
+                  "inicio": [2, 0, 1],
+                  "fim": 1,
+                  "ajuste": "Olhe quando o dinheiro sai: hoje, aos poucos ou quando chega a conta.",
+                  "tente": "A loja já recebeu. O que chega depois para a família?",
+                  "explanation": "A loja recebe, e a família paga quando chega a fatura. O cartão não é dinheiro a mais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Parcelas são um compromisso",
+      "objective": "Juntar as parcelas, comparar o total com o preço para pagar hoje e reconhecer que parcelar é um compromisso com datas.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O mesmo dinheiro compra a mesma coisa?",
+      "objective": "Ver que, quando o preço sobe, o mesmo dinheiro perde poder de compra e conhecer a palavra inflação.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Junte parcelas e veja o que acontece com o poder de compra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

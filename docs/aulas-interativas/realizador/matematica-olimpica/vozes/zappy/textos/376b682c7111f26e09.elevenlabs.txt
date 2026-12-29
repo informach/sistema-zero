@@ -1,0 +1,1 @@
+[engaging, conversational voice] Base n é igual a 1: 1 é igual a 1·2 dividido por 2. Hipótese até k. Para k mais 1: k(k mais 1)/2 mais (k mais 1) é igual a (k mais 1)(k mais 2)/2. A indução conclui para todo n maior ou igual a 1.

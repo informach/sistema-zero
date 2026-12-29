@@ -245,7 +245,7 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
   })
 
   test('concede somente o curso kids publicado sem oferta e com procedência auditável', async () => {
-    const { app, courses, entitlements, hubCalls } = buildApp()
+    const { app, courses, entitlements } = buildApp()
     seedSampleCourse(courses, 'cade-todo-mundo', 'published', 'kids')
     const raw = JSON.stringify({
       userId: USER,
@@ -266,7 +266,6 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
       sourceId: 'scholarship:red-1',
       expiresAt: null,
     })
-    expect(hubCalls).toEqual([{ userId: USER, event: 'grant' }])
   })
 
   test('curso-presente vence exatamente em expiresAt sem afetar outra concessão', async () => {
@@ -301,7 +300,7 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
   })
 
   test('visita ao Mural é permanente, distinta do curso e idempotente', async () => {
-    const { app, courses, entitlements, hubCalls } = buildApp()
+    const { app, courses, entitlements } = buildApp()
     seedSampleCourse(courses, 'cade-todo-mundo', 'published', 'kids')
     const expiresAt = new Date(Date.now() + 7 * 86_400_000)
     const course = JSON.stringify({
@@ -330,11 +329,10 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
       sourceId: 'scholarship:red-visitor',
       expiresAt: null,
     })
-    expect(hubCalls).toHaveLength(3)
   })
 
   test('curso ainda em rascunho recusa o grant sem marcar a entrega', async () => {
-    const { app, courses, entitlements, hubCalls } = buildApp()
+    const { app, courses, entitlements } = buildApp()
     seedSampleCourse(courses, 'cade-todo-mundo', 'draft', 'kids')
     const raw = JSON.stringify({ userId: USER, mode: 'course', courseRef: 'cade-todo-mundo' })
 
@@ -345,11 +343,10 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
     expect(second.status).toBe(503)
     expect((await readJson(second)).deduped).toBeUndefined()
     expect(await entitlements.listActiveByUser(USER, new Date())).toHaveLength(0)
-    expect(hubCalls).toHaveLength(0)
   })
 
   test('concede a oferta completa vitalícia com sourceId auditável + notifica o hub', async () => {
-    const { app, courses, catalog, entitlements, hubCalls } = buildApp()
+    const { app, courses, catalog, entitlements } = buildApp()
     const course = seedSampleCourse(courses)
     catalog.set('desafio-primeiro-jogo', offerWithCourse('desafio-primeiro-jogo', course.slug))
 
@@ -370,7 +367,6 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
     expect(snap.sourceKind).toBe('manual') // enum INTOCADO
     expect(snap.sourceId).toBe('scholarship:red-1') // procedência auditável
     expect(snap.expiresAt).toBeNull() // vitalícia, como a compra
-    expect(hubCalls).toEqual([{ userId: USER, event: 'grant' }])
   })
 
   // Presente por OFERTA (15/11/2026): o prazo e a visita ao Mural vêm da própria oferta.

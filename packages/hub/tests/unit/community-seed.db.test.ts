@@ -42,7 +42,20 @@ describe.skipIf(!url)('Hub seed PostgreSQL adapter', () => {
       expect((await runCommunitySeed(mode, ports)).created).toEqual([])
     expect(await db.select().from(spaces)).toHaveLength(0)
     expect(await db.select().from(channels)).toHaveLength(0)
-    expect((await runCommunitySeed('apply', ports)).created).toHaveLength(10)
+    const expected = COMMUNITY_SEED_DEFINITIONS.flatMap(({ space, channels }) => [
+      space.slug,
+      ...channels.map((channel) => `${space.slug}/${channel.slug}`),
+    ]).sort()
+    expect((await runCommunitySeed('apply', ports)).created.sort()).toEqual(expected)
+    const persisted = await db.select().from(spaces)
+    const parents = new Map(persisted.map(({ id, slug }) => [id, slug]))
+    const children = await db.select().from(channels)
+    expect(
+      [
+        ...parents.values(),
+        ...children.map(({ spaceId, slug }) => `${parents.get(spaceId)}/${slug}`),
+      ].sort(),
+    ).toEqual(expected)
     expect((await runCommunitySeed('apply', ports)).created).toEqual([])
     const current = await ports.findSpace('clube-dos-criadores')
     if (!current) throw new Error('Missing seeded space')

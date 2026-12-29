@@ -1,0 +1,117 @@
+{
+  "observedAtUtc": "2026-11-29",
+  "historicalPlanMain": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+  "observedMain": "f45209fca800525e6e819ce1102ead68dc14278d",
+  "reviewedStaging": "2442ab49d0b0c6532f633c60f4036f1a1a6b245d",
+  "scope": "Consulta de divergência para P1-01; não integra LG07 nem modifica produção.",
+  "changedPaths": [
+    {
+      "path": ".railway/variables.ts",
+      "differsFromReviewedStaging": true
+    },
+    {
+      "path": "docs/estudio-evolucao/isolamento-da-previa.md",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "docs/plans/2026-11-23-plano-de-liberacao-gradual.md",
+      "differsFromReviewedStaging": true
+    },
+    {
+      "path": "docs/qa/2026-11-28-lg06-molda-cenarios.md",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "docs/qa/2026-11-29-lg07-previa-isolada.md",
+      "differsFromReviewedStaging": true
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-28-lg06-molda-cenarios.md",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-29-lg07-previa-isolada.md",
+      "differsFromReviewedStaging": true
+    },
+    {
+      "path": "packages/community-kids/next.config.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/community-kids/src/app/layout.tsx",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/community-kids/src/app/v1/classic-shell/1.html/route.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/community-kids/src/components/providers.tsx",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/community-kids/tests/classic-shell-csp.test.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/community/next.config.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/community/src/app/layout.tsx",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/community/src/app/v1/classic-shell/1.html/route.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/community/src/components/providers.tsx",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/member-shell/CLAUDE.md",
+      "differsFromReviewedStaging": true
+    },
+    {
+      "path": "packages/member-shell/src/lib/studio-classic-shell-host.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/member-shell/tests/studio-classic-shell-host.test.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/studio/CLAUDE.md",
+      "differsFromReviewedStaging": true
+    },
+    {
+      "path": "packages/studio/src/components/preview/PreviewIframe.regional.test.tsx",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/studio/src/components/preview/PreviewIframe.tsx",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/studio/src/studio/observation.tsx",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/studio/src/studio/preview-shell.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "packages/studio/src/studio/types.ts",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "scripts/ci/configure-ubuntu-apt.mjs",
+      "differsFromReviewedStaging": false
+    },
+    {
+      "path": "scripts/ci/configure-ubuntu-apt.test.ts",
+      "differsFromReviewedStaging": false
+    }
+  ]
+}

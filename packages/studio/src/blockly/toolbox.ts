@@ -40,6 +40,7 @@ import {
 import type { BlockDefinition } from './blocks/types'
 import { type SocketShadow, socketInputsFor } from './blocks/valueSockets'
 import { CATEGORY_DISPLAY_NAMES } from './categoryNames'
+import { isExtensionAreaFrame, offeredExtensionAreaFrames } from './extensionAreas'
 import { paletteEntryFor } from './paletteEntries'
 import {
   isEventProgrammingDefinition,
@@ -54,6 +55,7 @@ import {
 } from './programmingOfferability'
 import { PROJECT_AREA_DEFINITIONS } from './projectAreas'
 import { CATEGORY_COLORS } from './theme'
+import { PROJECT_AREAS_CATEGORY, PROJECT_BLOCKS_CATEGORY } from './toolboxNames'
 
 const blockCategories = new Map(SERVER_BLOCK_CATALOG.map(({ type, category }) => [type, category]))
 
@@ -101,13 +103,16 @@ export interface ToolboxBlockEntry {
   type: string
   /** Sombras dos slots de valor, para o bloco já vir "preenchido" da paleta. */
   inputs?: Record<string, ShadowInput>
+  /** Valores com que os campos nascem na paleta (ex.: quem faz, nos chapéus da Cena Viva). */
+  fields?: Record<string, string | number>
 }
 
 export interface ToolboxCategory {
   kind: 'category'
   name: string
   colour: string
-  cssconfig?: { label?: string }
+  /** `row` também: as gavetas com ícone da faixa Faísca (o nome fica escondido da vista). */
+  cssconfig?: { label?: string; row?: string }
   // Aceita blocos, sub-categorias aninhadas OU sub-categorias dinâmicas (custom,
   // ex.: Funções/Classes dentro de "Programação").
   contents: (ToolboxBlockEntry | ToolboxCategory | ToolboxCustomCategory)[]
@@ -166,6 +171,7 @@ const CATEGORY_ICONS: Readonly<Record<string, string>> = Object.freeze({
   'Jogo 3D': 'cube',
   'Jogo 3D Avançado': 'cube',
   'Mundo 3D': 'world',
+  Multiplayer: 'players',
   HTML: 'page',
   CSS: 'style',
   SVG: 'shapes',
@@ -383,6 +389,22 @@ function collectOfferedAreas(contents: readonly unknown[], into: Set<AreaKey>): 
   }
 }
 
+/**
+ * O bloco entra numa paleta com este perfil? A mesma régua da paleta comum: com a lista de blocos
+ * da aula (`allowBlocks`), só os listados, os concedidos e os de edição do projeto; sem ela, o
+ * nível. Usado pela paleta da faixa Faísca (`cena-viva/faisca.ts`), que monta as gavetas à parte.
+ */
+export function isPaletteBlockAllowed(type: string, profile: LearningProfile): boolean {
+  if ((profile.allowBlocks?.length ?? 0) > 0) {
+    const listed =
+      profile.allowBlocks?.includes(type) ||
+      profile.grantedBlockIds?.includes(type) ||
+      projectEditingBlockTypes(profile).includes(type)
+    if (!listed) return false
+  }
+  return isBlockTypeAllowed(type, resolveBlockLevel(type), profile)
+}
+
 export function buildCoreToolbox(
   extraCategories: ToolboxCategory[] = [],
   profile: LearningProfile = FULL_LEARNING_PROFILE,
@@ -417,7 +439,7 @@ export function buildCoreToolbox(
     // 🗂️ Áreas do projeto: os blocos-container. O CONTEÚDO é preenchido no fim
     // desta função — cada área entra somente quando a paleta montada oferece
     // algum bloco que mora nela. Cada frame carrega sua própria cor.
-    { kind: 'category', name: '🗂️ Áreas do projeto', colour: '#475569', contents: [] },
+    { kind: 'category', name: PROJECT_AREAS_CATEGORY, colour: '#475569', contents: [] },
   ]
   const projectAreas = contents[1] as ToolboxCategory
   // Áreas que os flyouts DINÂMICOS (Funções/Classes) oferecem: o conteúdo deles
@@ -694,7 +716,7 @@ export function buildCoreToolbox(
   if (projectEntries.length)
     contents.splice(2, 0, {
       kind: 'category',
-      name: '🧰 Blocos deste jogo',
+      name: PROJECT_BLOCKS_CATEGORY,
       colour: '#2563eb',
       contents: projectEntries,
     })
@@ -727,11 +749,26 @@ export function buildCoreToolbox(
     const node = c as { kind?: string; contents?: readonly unknown[]; custom?: string }
     return node.kind === 'category' && (node.custom !== undefined || offersAnyBlock(node.contents))
   })
-  if (offeredAreas.size === 0 && paletteHasBlocks) offeredAreas.add('start')
+  // Áreas de extensão (Jogo de Treino): entram quando a paleta oferece um bloco da extensão. Um
+  // jogo feito só com elas não precisa do piso ⚙️ Ao iniciar.
+  const offeredTypes = new Set<string>()
+  const collectTypes = (entries: readonly unknown[]): void => {
+    for (const entry of entries) {
+      const node = entry as { kind?: string; type?: string; contents?: readonly unknown[] }
+      if (node.kind === 'block' && node.type) offeredTypes.add(node.type)
+      else if (node.contents) collectTypes(node.contents)
+    }
+  }
+  collectTypes(contents)
+  const extensionFrames = offeredExtensionAreaFrames(offeredTypes)
+  // Os chapéus de extensão (Cena Viva) já são o começo do programa: dispensam o piso também.
+  const extensionRoots = extensionFrames.length > 0 || [...offeredTypes].some(isExtensionAreaFrame)
+  if (offeredAreas.size === 0 && paletteHasBlocks && !extensionRoots) offeredAreas.add('start')
 
   for (const { area, frame } of AREA_FRAMES) {
     if (offeredAreas.has(area)) projectAreas.contents.push({ kind: 'block', type: frame })
   }
+  for (const frame of extensionFrames) projectAreas.contents.push({ kind: 'block', type: frame })
 
   // Poda final: categoria/sub-categoria sem nenhum bloco some (garante o pedido — sem
   // categorias/sub-categorias vazias na paleta da aula).

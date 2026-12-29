@@ -1,0 +1,162 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-10",
+  "title": "O que um lugar produz",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O PIB: o que foi feito\n\nSeparar o que foi produzido no período, coisas e serviços, do que já existia e reconhecer o PIB como o número que soma essa produção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Três números do jornal\n\nLigar cada notícia ao número certo: IPCA para preços, Selic para juros e PIB para produção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em cada cartão e depois no grupo. No fim, toque em Conferir.",
+                "hints": [
+                  "Pergunte de cada cartão: isso foi feito hoje?",
+                  "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 19,
+                  "depois": "O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?",
+                  "leituras": [
+                    "O que a Vila fez hoje? Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Só mudou de dono.",
+                    "Sim, todas ganharam igual ou Não, o PIB não mostra isso."
+                  ],
+                  "figura": "village",
+                  "consulta": "O que a Vila fez hoje?",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
+                    "destinos": ["Entra no PIB de hoje", "Só mudou de dono"],
+                    "figuras": ["bread", "ball", "consertoVila"]
+                  },
+                  "respostas": ["Sim, todas ganharam igual", "Não, o PIB não mostra isso"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 19,
+                  "inicio": [0, 1, 0],
+                  "fim": 1,
+                  "ajuste": "A bicicleta já existia. E o conserto, foi feito quando? Procure também o que só trocou de dono.",
+                  "tente": "O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?",
+                  "explanation": "O pão e o conserto foram feitos hoje, e a bola já existia. O PIB conta o que foi produzido, mas não conta quanto cada família ganhou."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A cesta ficou com o IPCA, o maestro com a Selic e a padaria trabalhando com o PIB. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na notícia e depois na sigla que combina com ela.",
+                "hints": [
+                  "Preços, juros ou produção? Decida isso antes da sigla.",
+                  "O PIB fala de produção. A cesta fala de preços."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 20,
+                  "depois": "O PIB cresceu. Isso quer dizer que a cesta ficou mais barata?",
+                  "leituras": [
+                    "A notícia fala de juros, produção ou preços? Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
+                    "Não, são contas diferentes ou Sim, sempre."
+                  ],
+                  "figura": "paper",
+                  "consulta": "A notícia fala de juros, produção ou preços?",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": [
+                      "Os juros subiram",
+                      "A Vila produziu mais",
+                      "A cesta ficou mais cara"
+                    ],
+                    "destinos": ["IPCA", "Selic", "PIB"],
+                    "figuras": ["dial", "factory", "basket"]
+                  },
+                  "respostas": ["Não, são contas diferentes", "Sim, sempre"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 20,
+                  "inicio": [1, 2, 0],
+                  "fim": 0,
+                  "ajuste": "Procure a palavra que decide: juros, produziu ou cesta.",
+                  "tente": "Um número conta produção. O outro conta preços. Um responde pelo outro?",
+                  "explanation": "Cada número responde a uma pergunta. O PIB fala do que foi produzido, e quem acompanha a cesta de preços é o IPCA."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O PIB: o que foi feito",
+      "objective": "Separar o que foi produzido no período, coisas e serviços, do que já existia e reconhecer o PIB como o número que soma essa produção.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Três números do jornal",
+      "objective": "Ligar cada notícia ao número certo: IPCA para preços, Selic para juros e PIB para produção.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separe o que entra no PIB e ligue cada notícia ao número dela.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

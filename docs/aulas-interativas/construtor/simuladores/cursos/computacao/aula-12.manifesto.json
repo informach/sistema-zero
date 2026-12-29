@@ -1,0 +1,227 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-12",
+  "title": "O trabalho de quem observa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O caixa do mercado\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O drone da brigada\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p02\n\nDemonstração dentro da plataforma. Escreva uma vantagem e um cuidado de usar a câmera na trilha. Vantagem é o que ajuda. Cuidado é o que pede atenção. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Quando a tecnologia muda um trabalho, pense no que ela passou a fazer e no que ainda precisa de alguém olhando, como no caixa do mercado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte uma reportagem sobre o que mudou e o que ainda precisa de revisão.",
+                "hints": [
+                  "Pense em como se contava sem computador.",
+                  "Quem verifica se uma observação apareceu duas vezes?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "antes",
+                  "historia": "Quando a minha avó trabalhava no caixa do mercado, ela digitava e somava o preço de cada produto numa máquina. Hoje, o leitor lê o código de barras, e o computador soma sozinho, bem mais rápido. O trabalho mudou, mas a pessoa do caixa continua lá. Nas compras do lanche da expedição, a caixa de ovos passou certinho pelo leitor. “Ih, um ovo dessa caixa está quebrado!” A máquina percebeu? Faça o joinha. Não percebeu: ela só lê o código e soma. Quem percebe é a pessoa. Numa mudança assim, vale pensar em duas coisas: o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando. Identifique uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa. O computador soma. Quem confere os ovos é a pessoa.",
+                  "titulo": "O caixa do mercado",
+                  "quadro": "Ontem e hoje • Relato da equipe de campo",
+                  "grupos": [
+                    {
+                      "nome": "Antes",
+                      "opcoes": ["Marcas no papel", "Soma automática"]
+                    },
+                    {
+                      "nome": "Agora",
+                      "opcoes": ["Caderno faz a soma", "Planilha soma os dados"]
+                    },
+                    {
+                      "nome": "Cuidado",
+                      "opcoes": ["Ignorar cópias", "Conferir duplicações"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "antes",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "Pense em antes do computador: como a equipe contava as aves?",
+                  "tente": "O antes está certo. Agora: o que a planilha faz hoje? E o que a pessoa ainda precisa conferir?",
+                  "explanation": "A planilha acelerou a soma. A equipe ainda precisa conferir os registros."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "A câmera da trilha",
+              "rever": "Vantagem é o que ajuda. Cuidado é o que pede atenção.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escreva uma vantagem e um cuidado de usar a câmera na trilha.",
+                "hints": ["Vantagem é o que ajuda. Cuidado é o que pede atenção."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "ct-0-12-2",
+                  "band": "construtor",
+                  "title": "A câmera da trilha",
+                  "goal": "Escreva uma vantagem e um cuidado de usar a câmera na trilha.",
+                  "help": "Vantagem é o que ajuda. Cuidado é o que pede atenção.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Escrever a vantagem",
+                      "app": "Texto",
+                      "say": "Na primeira linha, escreva em que a câmera ajuda a equipe.",
+                      "tip": "Pense na mata à noite, quando ninguém da equipe está lá.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Escrever o cuidado",
+                      "app": "Texto",
+                      "say": "Na segunda linha, escreva um cuidado com as imagens.",
+                      "tip": "Uma pessoa pode ter aparecido sem querer. O que fazer antes de mostrar?",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Agora salve a nota com um nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        },
+                        {
+                          "key": "escreveu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Câmera da trilha",
+                    "lines": ["Vantagem: ", "Cuidado: "],
+                    "name": "Câmera da trilha"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "ct-0-12-2",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Falta escrever a vantagem, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "escreveu:1",
+                      "accept": ["sim"],
+                      "hint": "Falta escrever o cuidado, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "escreveu",
+                      "accept": ["sim"],
+                      "hint": "Falta salvar a nota com um nome."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "rascunho:Texto",
+                      "Vantagem: vê os bichos à noite.\nCuidado: revisar as imagens antes de mostrar."
+                    ],
+                    [
+                      "salvar:pc",
+                      "texto|Câmera da trilha|Vantagem: vê os bichos à noite.\nCuidado: revisar as imagens antes de mostrar."
+                    ]
+                  ],
+                  "explanation": "A câmera vê a mata à noite. As imagens ainda precisam que uma pessoa revise e proteja."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O caixa do mercado",
+      "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O drone da brigada",
+      "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -40,7 +40,7 @@ const packageAuthor = JSON.stringify({
   type: 'module',
   scripts: { dev: 'vite', build: 'vite build' },
   dependencies: { three: '0.184.0' },
-  devDependencies: { vite: '8.1.6' },
+  devDependencies: { vite: '8.1.7' },
 })
 await mkdir(pasta, { recursive: true })
 const comprovantes = []

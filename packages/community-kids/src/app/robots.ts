@@ -3,8 +3,9 @@ import type { MetadataRoute } from 'next'
 /**
  * Plataforma infantil: NADA aqui é conteúdo de marketing/indexável. A área do aluno
  * exige login (um bot só recebe o redirect p/ /login); as rotas anônimas são
- * `/jogar/<id>` (link de jogo compartilhado) e `/validar/<id>` (QR de
- * certificado), que NÃO devem ser indexadas.
+ * `/jogar/<id>` (link de jogo compartilhado), `/validar/<id>` (QR de
+ * certificado) e `/resumo/<token>` (o resumo do simulado que a pessoa compartilhou), que NÃO
+ * devem ser indexadas.
  *
  * ⚠️ Por que `Allow` nessas rotas e não `Disallow: /` puro? O que de fato MANTÉM uma URL
  * linkada de fora (ex.: colada numa rede social) FORA do índice é o `robots:{index:false}`
@@ -16,6 +17,6 @@ import type { MetadataRoute } from 'next'
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: ['/jogar/', '/validar/'], disallow: '/' },
+    rules: { userAgent: '*', allow: ['/jogar/', '/validar/', '/resumo/'], disallow: '/' },
   }
 }

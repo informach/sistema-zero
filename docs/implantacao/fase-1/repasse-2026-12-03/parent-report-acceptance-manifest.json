@@ -1,0 +1,209 @@
+{
+  "unit": "P1-02 — aceitação semanal no Messaging",
+  "state": "frozen_for_root_review",
+  "files": [
+    {
+      "path": "packages/core/package.json",
+      "sha256": "78bb665ab64b644b0131d25d06bc9beb4a2a68af4de12fbf983c890aa3499046",
+      "sharedWithRoot": true
+    },
+    {
+      "path": "packages/core/src/parent-report-delivery/acceptance.ts",
+      "sha256": "721264e49f95a7fed4252435a22450744fb652a6ac6376d030feeadd63e404a6",
+      "sharedWithRoot": true
+    },
+    {
+      "path": "packages/core/tests/fixtures/parent-report-acceptance.ts",
+      "sha256": "4edfd3e50f582b7919ac4ea01ad1e577bde1bf020e27fd739dfcd038b794d697",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/core/tests/parent-report-acceptance.test.ts",
+      "sha256": "2a293c98ce80e3b5d6a3768135a797d88faae6b645030a423718442eb3d1d751",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/CLAUDE.md",
+      "sha256": "6fdacee06e61382d133e9a733245e30b9d4ac0278bac7669a2c4e9ea168ea532",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/application/parent-report/accept-parent-report.service.ts",
+      "sha256": "1f1afa987dd16979f559767a7386739cae8cdd8f8b2e32cd713fc339bbf5008c",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/application/parent-report/parent-report-command.ts",
+      "sha256": "dc52472819a1efa341ce624cac26c75e9b975ed6a24637ad507e9e087abc78bb",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/application/parent-report/parent-report-window.ts",
+      "sha256": "b91d3b406070e55a72feaa9f818d7b05874ea863db7aa7e483461c90f19fafa1",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/application/send-message/send-message.service.ts",
+      "sha256": "d4e2937d7587ee26afcfd166e82fed2a28176bd29cda4626d2a7751239d100b5",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/application/suppress-message/suppress-message.service.ts",
+      "sha256": "3d0c9a262c9aee13c252177a3bd138fabfa3a63bead14bf4e47f3cc4316ee7a3",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/domain/parent-report/errors.ts",
+      "sha256": "a23e72b7cf4997fde1f99035d422f54237b5e29c3f372a804d71d41d3ad42a41",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/domain/ports/parent-report-authority.port.ts",
+      "sha256": "098e8ca0da4676624f5c4e62f36e05df076f24db972f23011e560176e021ad8b",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/domain/ports/parent-report-repository.port.ts",
+      "sha256": "a2e0af7c4fb47c9e7f28789b861676ce2dbeb4a0981395c8b09b6b72206181fc",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/infrastructure/persistence/drizzle/message.repository.ts",
+      "sha256": "983a3b8ba0403ed778a202d722250d846cb0a4a9650208aa7449bfa7f31b0853",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/infrastructure/persistence/drizzle/schema.ts",
+      "sha256": "7c6af4fedde2f4cf11172516c4c7ee4b2b8dcf85f63484d78c59d22b869fc23a",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/infrastructure/persistence/drizzle/migrations/0004_even_sabra.sql",
+      "sha256": "3a330c680e776d9c41e2ecb928e73235e72cbe15a823de0cc6d0aa773e93bc4d",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/infrastructure/persistence/drizzle/migrations/0005_weekly_parent_report_acceptance_guard.sql",
+      "sha256": "ebe87db5a3dde7625930cd0b8b78e8e8984a8052c19575a7e9550431843213af",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/infrastructure/persistence/drizzle/migrations/meta/0004_snapshot.json",
+      "sha256": "28e3498ff5d5d6ce146e45879643e6c3c75a11f0cfe1afd10ac29684a9ee3a8a",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/infrastructure/persistence/drizzle/migrations/meta/0005_snapshot.json",
+      "sha256": "5f6992e37ebe3fa3d76d129bcb81fd41851034a0a3c1a3ea3815deaaa6794916",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json",
+      "sha256": "44626cd8d0f55ed23ed162aab236b544c6d04c923e742c510870d39165d57beb",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/interfaces/http/error-handler.ts",
+      "sha256": "df24147f30befc40a00bfc88e00e46a35c100236739c1f86d53fde42c38f3935",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/interfaces/http/routes/parent-report.routes.ts",
+      "sha256": "fb31f83bce959ae5277407ff9800b92e2b1ee22e0b2e3346acc3b1cc934f4b18",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/src/interfaces/http/server.ts",
+      "sha256": "251944954c2665a798f9968f1e82200c8c9f8fe4721ebc0a4d3976a5bf32653b",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/tests/helpers.ts",
+      "sha256": "7cdd0ee177429118218701fa77e17d5a201158f7bd12cbfe8e467e1246216e6d",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/tests/support/parent-report-fixture.ts",
+      "sha256": "60009ede21b01df0b839ef4c172bb33cd82a4e8aad25f42953c694240d158e2e",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/tests/support/owned-parent-report-database.ts",
+      "sha256": "2eed7fd33336da29de7388bc933b3ed52f3a20dc5e1611426a356d67e2b0d5c7",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/tests/unit/parent-report-acceptance.test.ts",
+      "sha256": "66f4737c22c2d857b38304cea30033ed079cda4044394e69c28a1ce1242a8aef",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/tests/unit/weekly-report-generic.test.ts",
+      "sha256": "4260e5f27ffc6c5549412cffcf2efb16d156f5e235687ccc4c411edb53509754",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/tests/integration/parent-report-acceptance.test.ts",
+      "sha256": "86372590ce55dc15d828076380c21181773f30373760912c71ae6ec154cdf27c",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "packages/messaging/tests/db/parent-report-acceptance.test.ts",
+      "sha256": "ad18ae73f85d7dc86e43a2673bcdd16052fe85e0da5ff9aaeb659d0fe2f8e9a7",
+      "sharedWithRoot": false
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-aceitacao-relatorio-parental-messaging.md",
+      "sha256": "91adc54f2389d9eab5c77f605664e0afaa5e2f13f08a5fbe265af6960c0a3380",
+      "sharedWithRoot": false
+    }
+  ],
+  "excludedRootFiles": [
+    "packages/messaging/src/infrastructure/gateways/parent-report-authority.gateway.ts",
+    "packages/messaging/src/infrastructure/config/env.ts",
+    "packages/messaging/src/composition-root.ts",
+    "Members/Auth/Gateway/cron da coordenação"
+  ],
+  "sharedNotes": [
+    "Core/package.json contém outras mudanças Root: somente export acceptance pertence a esta unidade.",
+    "Core/acceptance.ts contém constantes de paths/cap adicionadas Root; preservadas e consumidas, não creditadas como código exclusivo."
+  ],
+  "proofs": [
+    {
+      "log": ".tmp/parent-report-acceptance-generic-red.log",
+      "result": "RED1pass1fail: generic enfileirava novo weekly-report"
+    },
+    {
+      "log": ".tmp/parent-report-acceptance-core.log",
+      "result": "Core5pass0fail18asserts"
+    },
+    {
+      "log": ".tmp/parent-report-acceptance-http-final.log",
+      "result": "HTTP/unit próprio12pass0fail76asserts"
+    },
+    {
+      "log": ".tmp/parent-report-acceptance-messaging-regression.log",
+      "result": "Regressão Messaging unit/integration158pass0fail473asserts; último teste adicional de status está na prova dirigida final"
+    },
+    {
+      "log": ".tmp/parent-report-acceptance-sql-final.log",
+      "result": "PostgreSQL real GUID0–5,6pass0fail27asserts,5.22s,limpo; autoridade explicitamente dublê"
+    },
+    {
+      "log": ".tmp/parent-report-acceptance-biome.log",
+      "result": "23files check sem fixes; último senderId mudou sóSQLcustom/testeSQL jáformatado"
+    },
+    {
+      "log": ".tmp/parent-report-max-body.log",
+      "result": "581698raw/517658normalizados,100filhos,cap1048576"
+    }
+  ],
+  "limits": [
+    "Nenhuma chamada a provedor real; ACK coberto é do intake/COMMIT, não exactly-once SMTP.",
+    "Produtor real Members/Auth, cron, HTTP/Gateway/env e integração end-to-end são responsabilidade Root e seguem pendentes de qualificação.",
+    "Sem typecheck/build global local ou qualificação remota; Root executará gates.",
+    "Sem publicação, commit, push, ambiente ou migração remota.",
+    "Generic novo weekly-report agora falha explicitamente; rollout deve integrar produtor/cron e não liberar V1.",
+    "Retenção finita: status histórico pode não estar disponível depois do fechamento/expurgo, nunca permite reenvio antigo."
+  ]
+}

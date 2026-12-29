@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Identidade da Família</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sw{border-radius:16px;height:96px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:800}
+.lbl{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.lbl b{font-size:15px}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;background:var(--paper);padding:64px 72px 72px;display:flex;flex-direction:column;gap:44px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:900px">
+    <span class="kicker">Identidade proposta · Mesa da família</span>
+    <h1 style="font-size:48px">Cor, letra e peças da área dos adultos</h1>
+    <p class="muted" style="font-size:18px">As cores partem da marca Família (marinho #012C73, azul #0074FD e estrela #FDB002) e das cores que as faixas já têm no Kids. Nenhuma cor nova foi inventada para criança. O verde, o laranja e o vermelho de estado são os da paleta da plataforma, só escurecidos onde o contraste pedia.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px">
+    <div class="card" style="display:flex;flex-direction:column;gap:16px">
+      <h3>Base: moldura e chão</h3>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+        <div class="col" style="gap:8px"><div class="sw" style="background:#012C73;color:#fff">#012C73</div><div class="lbl"><b>Marinho</b><span class="muted">Menu, topo do celular, títulos de destaque</span></div></div>
+        <div class="col" style="gap:8px"><div class="sw" style="background:#EEF3FA;border:1px solid var(--line)">#EEF3FA</div><div class="lbl"><b>Céu claro</b><span class="muted">Chão de todas as telas, azul-acinzentado (o Kids é branco, a Escola é verde)</span></div></div>
+        <div class="col" style="gap:8px"><div class="sw" style="background:#0062D6;color:#fff">#0062D6</div><div class="lbl"><b>Azul de ação</b><span class="muted">O azul da marca escurecido: 5,6:1 com texto branco</span></div></div>
+        <div class="col" style="gap:8px"><div class="sw" style="background:#FDB002;color:#012C73">#FDB002</div><div class="lbl"><b>Estrela</b><span class="muted">Só para o que é novo e para o não lido. Nunca para aviso.</span></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+        <div class="lbl"><b style="color:#0E1B3D">Tinta #0E1B3D</b><span class="muted">15:1 no chão</span></div>
+        <div class="lbl"><b style="color:#47526B">Tinta suave #47526B</b><span class="muted">6,9:1 no chão</span></div>
+        <div class="lbl"><b>Linha #D9E1EE</b><span class="muted">Borda de 1 px dos cartões</span></div>
+        <div class="lbl"><b>Cartão #FFFFFF</b><span class="muted">Sombra suave, raio de 20</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:16px">
+      <h3>Cada criança tem a cor da faixa dela</h3>
+      <p class="muted small">É a mesma cor que ela vê no Kids. No Família, aparece na bolinha do avatar, na faixa do cartão da semana, nos avisos e nos recados dela. Duas crianças na mesma faixa: a segunda usa o tom claro e um contorno.</p>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">
+        <div class="col" style="gap:6px;align-items:center"><span class="av" style="background:var(--faisca)">F</span><span class="xs" style="font-weight:800">Faísca</span><span class="xs muted">5–6</span></div>
+        <div class="col" style="gap:6px;align-items:center"><span class="av" style="background:var(--explorador)">T</span><span class="xs" style="font-weight:800">Explorador</span><span class="xs muted">7–8</span></div>
+        <div class="col" style="gap:6px;align-items:center"><span class="av" style="background:var(--construtor)">C</span><span class="xs" style="font-weight:800">Construtor</span><span class="xs muted">9–10</span></div>
+        <div class="col" style="gap:6px;align-items:center"><span class="av" style="background:var(--inventor)">S</span><span class="xs" style="font-weight:800">Inventor</span><span class="xs muted">11–12</span></div>
+        <div class="col" style="gap:6px;align-items:center"><span class="av" style="background:var(--arquiteto)">A</span><span class="xs" style="font-weight:800">Arquiteto</span><span class="xs muted">13–14</span></div>
+        <div class="col" style="gap:6px;align-items:center"><span class="av" style="background:var(--visionario)">V</span><span class="xs" style="font-weight:800">Visionário</span><span class="xs muted">15–17</span></div>
+      </div>
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <span class="tag" style="background:color-mix(in oklab,var(--explorador) 14%,white);color:var(--explorador)"><span style="width:8px;height:8px;border-radius:50%;background:var(--explorador)"></span>Theo</span>
+        <span class="tag" style="background:color-mix(in oklab,var(--inventor) 14%,white);color:var(--inventor)"><span style="width:8px;height:8px;border-radius:50%;background:var(--inventor)"></span>Sofia</span>
+        <span class="xs muted">Marcador de pessoa em avisos, recados e filtros</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="display:flex;flex-direction:column;gap:16px">
+    <h3>Cada parte da plataforma tem um tom</h3>
+    <p class="muted small">O tom aparece no ícone do menu ativo, no topo da página e nos ladrilhos. Assim, Aprender, Criar, Comunidade e Minha família não parecem a mesma tela com outro título.</p>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+      <div class="tile" style="background:var(--familia-50);min-height:120px"><span class="ico" style="background:var(--familia);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg></span><b>Minha família</b><span class="xs" style="color:var(--familia);font-weight:800">#A64B00 · terracota</span></div>
+      <div class="tile" style="background:var(--aprender-50);min-height:120px"><span class="ico" style="background:var(--aprender);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><b>Aprender</b><span class="xs" style="color:var(--aprender);font-weight:800">#0062D6 · azul</span></div>
+      <div class="tile" style="background:var(--criar-50);min-height:120px"><span class="ico" style="background:var(--criar);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><b>Criar</b><span class="xs" style="color:var(--criar);font-weight:800">#B4235F · framboesa</span></div>
+      <div class="tile" style="background:var(--comunidade-50);min-height:120px"><span class="ico" style="background:var(--comunidade);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></span><b>Comunidade</b><span class="xs" style="color:var(--comunidade);font-weight:800">#00727A · verde-mar</span></div>
+      <div class="tile" style="background:var(--conta-50);min-height:120px"><span class="ico" style="background:var(--conta);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><b>Recados, Conta e Ajuda</b><span class="xs" style="color:var(--conta);font-weight:800">#012C73 · marinho</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start">
+    <div class="card" style="display:flex;flex-direction:column;gap:14px">
+      <h3>Letra: Nunito em tudo, com mais peso e mais tamanho</h3>
+      <p class="muted small">Sai a Baloo 2, que é a letra do Kids. O texto corrido fica em 17 a 18 px, a régua de leitura de quem tem de 40 a 70 anos. Com “Texto maior” ligado, tudo sobe 12,5%.</p>
+      <div class="col" style="gap:10px">
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span style="font-size:40px;font-weight:900;letter-spacing:-.02em">Boa tarde, Mariana</span><span class="xs muted">Título 36–40 · 900</span></div>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span style="font-size:23px;font-weight:900">A semana das crianças</span><span class="xs muted">Seção 23 · 900</span></div>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span style="font-size:19px;font-weight:800">Transformando o vilão em aliado</span><span class="xs muted">Cartão 19 · 800</span></div>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:600">Theo contou o que mudou no jogo dele.</span><span class="xs muted">Texto 17 · 600</span></div>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span class="kicker">Precisa de você</span><span class="xs muted">Rótulo 12 · 800, versalete</span></div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:16px">
+      <h3>Peças</h3>
+      <div class="row" style="flex-wrap:wrap;gap:10px">
+        <a class="btn btn-p" href="#">Continuar a aula 5</a>
+        <a class="btn btn-s" href="#">Ver a semana</a>
+        <a class="btn btn-q" href="#">Agora não</a>
+        <a class="btn btn-d" href="#">Encerrar acesso</a>
+      </div>
+      <div class="row" style="flex-wrap:wrap;gap:8px">
+        <span class="chip on">Todos</span><span class="chip">Mariana</span><span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:var(--explorador)"></span>Theo</span><span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:var(--inventor)"></span>Sofia</span>
+      </div>
+      <div class="row" style="flex-wrap:wrap;gap:8px">
+        <span class="tag t-ok">Autorizado</span><span class="tag t-at">Vence em 3 dias</span><span class="tag t-er">Não deu para ler agora</span><span class="tag t-bl">Em andamento</span><span class="tag t-st">Novo</span>
+      </div>
+      <div class="flat row" style="justify-content:space-between;background:#fff;border:1px solid var(--line)">
+        <div class="col" style="gap:2px"><b>Deixar Theo conversar com o Zappy</b><span class="small muted">Ligado: ele pode pedir dicas ao Zappy nas aulas e no Estúdio.</span></div>
+        <button class="switch on" aria-label="Ligado"></button>
+      </div>
+      <div class="flat row" style="background:var(--familia-50);gap:14px">
+        <span class="av av-sm" style="background:var(--inventor)">S</span>
+        <p style="flex:1"><b>Sofia</b> pediu para mostrar “Noite no farol” no Mural.</p>
+        <a class="btn btn-s btn-sm" href="#">Ver o pedido</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+    <div class="col" style="gap:6px"><span class="kicker">Mascote</span><p class="small">O Zappy não aparece nas páginas do adulto. Fica como assistente no painel de ajuda e no Pensa, como pede a faixa Realizador.</p></div>
+    <div class="col" style="gap:6px"><span class="kicker">Imagens</span><p class="small">Curso do adulto: capa tipográfica com a cor do tema e foto de quem apresenta (Helena, Júlio, Vivianne). Curso da criança: a capa do Kids, dentro da moldura da criança.</p></div>
+    <div class="col" style="gap:6px"><span class="kicker">Avisos</span><p class="small">Decisão pendente em terracota, com texto escuro. Falha de leitura em vermelho suave e sempre com “Tentar de novo”. Nunca branco sobre fundo claro.</p></div>
+    <div class="col" style="gap:6px"><span class="kicker">Toque e densidade</span><p class="small">Alvos de 44 px. Densidade de produto: tabelas em Compras, Aparelhos e Recados, filtros em linha, ações secundárias em menu.</p></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

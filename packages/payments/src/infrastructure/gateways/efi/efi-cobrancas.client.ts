@@ -102,9 +102,9 @@ export class EfiCobrancasClient {
   private async request<T>(
     method: string,
     path: string,
-    opts: { body?: unknown; idempotent?: boolean } = {},
+    opts: { body?: unknown; idempotent?: boolean; singleAttempt?: boolean } = {},
   ): Promise<T> {
-    const idempotent = opts.idempotent ?? method !== 'POST'
+    const idempotent = !opts.singleAttempt && (opts.idempotent ?? method !== 'POST')
     return withRetry(`${method} ${path}`, idempotent, this.retryOpts, async () => {
       const buildInit = (token: string): RequestInit => ({
         method,
@@ -117,7 +117,7 @@ export class EfiCobrancasClient {
         buildInit(await this.authorize()),
         this.requestTimeoutMs,
       )
-      if (res.status === 401) {
+      if (res.status === 401 && !opts.singleAttempt) {
         this.token = null
         res = await fetchWithTimeout(
           `${this.baseUrl}${path}`,
@@ -201,10 +201,12 @@ export class EfiCobrancasClient {
   updateSubscriptionItems(
     id: string,
     items: { name: string; value: number; amount: number }[],
+    options?: Readonly<{ singleAttempt?: boolean }>,
   ): Promise<unknown> {
     return this.request('PUT', `/subscription/${encodeURIComponent(id)}`, {
       body: { items },
       idempotent: true,
+      singleAttempt: options?.singleAttempt,
     })
   }
 

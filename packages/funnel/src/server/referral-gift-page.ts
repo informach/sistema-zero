@@ -38,7 +38,7 @@ export function isCadeGift(gift: ReferralGiftOfferView): gift is CadeGiftOffer {
  * - `cade`: a página editorial do Cadê Todo Mundo (também sem `gift`, a leitura antiga), só com
  *   prazo em dias (`isCadeGift`);
  * - `pais`: curso PARA PAIS (`learner: 'parents'`) numa campanha Kids, variante enxuta para o pai
- *   ou a mãe (a área dos pais, `/pais/cursos/<slug>`, só existe no app Kids);
+ *   ou a mãe (`/pais/cursos/<slug>` no Kids, que leva ao curso no Sistema Zero Família);
  * - `curso`: outro curso (ou o Cadê sem prazo, ou curso para pais no público adulto), variante
  *   genérica com o nome e o prazo.
  */

@@ -28,7 +28,8 @@ const url = databaseTarget?.toString()
 let connection: DbConnection
 beforeAll(async () => {
   if (url) connection = await openKidsJourneyTestDatabase(url)
-})
+  // The owned database applies the complete migration history, like the other SQL suites.
+}, 120_000)
 afterAll(async () => {
   await connection?.close()
 })

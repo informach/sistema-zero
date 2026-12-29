@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pedido do Mural da Sofia</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ckl{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ckl svg{width:20px;height:20px;flex:none;color:var(--ok);margin-top:1px}
+</style>
+</helmet>
+<div style="width:1440px;height:960px;position:relative;overflow:hidden;background:var(--paper)">
+  <div aria-hidden="true" style="position:absolute;inset:0;display:flex">
+    <div style="width:248px;background:var(--navy)"></div>
+    <div style="flex:1;padding:40px;display:flex;flex-direction:column;gap:20px">
+      <div style="height:40px;width:360px;border-radius:10px;background:var(--line)"></div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px"><div style="height:300px;border-radius:20px;background:#fff"></div><div style="height:300px;border-radius:20px;background:#fff"></div></div>
+      <div style="height:360px;border-radius:20px;background:#fff"></div>
+    </div>
+    <div style="position:absolute;inset:0;background:rgb(14 27 61/.55)"></div>
+  </div>
+
+  <div role="dialog" aria-modal="true" aria-labelledby="dt" style="position:absolute;left:50%;top:48px;transform:translateX(-50%);width:880px;background:#fff;border-radius:24px;box-shadow:0 24px 60px rgb(14 27 61/.35);overflow:hidden">
+    <div style="background:color-mix(in oklab,var(--inventor) 12%,white);padding:20px 28px;display:flex;align-items:center;gap:14px">
+      <span class="av" style="background:var(--inventor)">S</span>
+      <div class="col" style="gap:2px;flex:1"><span class="kicker" style="color:var(--inventor)">Pedido da Sofia · hoje, 16h20</span><h2 id="dt">Sofia quer mostrar um jogo no Mural dos Criadores</h2></div>
+      <button class="btn btn-q" aria-label="Fechar" style="padding:0 10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div style="display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;padding:24px 28px">
+      <div class="col" style="gap:10px">
+        <div data-picture-slot style="width:100%;aspect-ratio:4 / 3;border-radius:16px;background:color-mix(in oklab,var(--inventor) 20%,white);color:var(--inventor);display:grid;place-items:center;font-weight:800;font-size:14px">Capa de “Noite no farol”</div>
+        <b>Noite no farol</b>
+        <span class="small muted">Feito no Estúdio · Desafio do Primeiro Jogo</span>
+        <a class="btn btn-s btn-sm" href="#" style="align-self:flex-start">Jogar antes de decidir</a>
+      </div>
+      <div class="col" style="gap:18px">
+        <div class="col" style="gap:8px">
+          <span class="kicker">O que fica público</span>
+          <p>O apelido <b>“Estrela Rosa”</b> e o jogo. Outras crianças podem jogar e reagir.</p>
+          <p class="small muted">Nunca aparecem o nome completo, a escola, uma foto ou onde ela mora.</p>
+        </div>
+        <div class="flat col" style="gap:10px">
+          <span class="kicker">Os três combinados que a Sofia marcou</span>
+          <div class="ckl"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Não mostra meu nome nem meu rosto.</span></div>
+          <div class="ckl"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Não fala da minha escola nem de onde eu moro.</span></div>
+          <div class="ckl"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Foi feito por mim, ou diz de quem é a ideia.</span></div>
+        </div>
+        <div class="field">
+          <label for="rec">Recado para a Sofia (opcional)</label>
+          <div class="input" id="rec" style="min-height:64px;align-items:flex-start;padding-top:12px;color:var(--ink-3)">Ex.: adorei o farol! Vamos ver juntas o texto do começo?</div>
+          <span class="xs muted">Curto. Ela lê no Kids, junto com a sua resposta.</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--paper)">
+      <div class="row" style="gap:12px;flex:1">
+        <span class="small muted" style="font-weight:800">Se você disser “Agora não”, ela vê:</span>
+        <span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink);height:32px">Não foi desta vez. O jogo continua salvo com você.</span>
+      </div>
+      <div class="row" style="gap:10px"><a class="btn btn-s" href="#">Agora não</a><a class="btn btn-p" href="#">Aprovar</a></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

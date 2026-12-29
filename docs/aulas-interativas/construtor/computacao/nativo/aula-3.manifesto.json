@@ -1,0 +1,155 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-3",
+  "title": "Um viveiro automático",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Fileiras de cadeiras\n\nCombinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Até a mesa do som\n\nCombinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A repetição de dentro faz uma fileira. A de fora repete a fileira inteira, como o Dedé com as cadeiras do pátio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Plante duas fileiras com três mudas em cada uma.",
+                "hints": [
+                  "Qual número diz quantas fileiras a máquina faz?",
+                  "E qual diz o que acontece dentro de cada fileira?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "viveiro",
+                  "historia": "Hoje à noite tem apresentação no pátio da estação, e o Dedé ficou de arrumar as cadeiras. Ele faz assim: põe uma cadeira, mais uma, mais uma, mais uma, até completar a fileira. Depois volta para o começo, uma fileira atrás, e repete tudo de novo. Repare que tem uma repetição dentro da outra: a de dentro põe as cadeiras de uma fileira, e a de fora começa uma fileira nova. Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma? Três fileiras de quatro cadeiras: doze ao todo. Agora pense: se ele fizesse quatro fileiras de três, ainda seriam doze cadeiras? E a plateia ficaria com o mesmo desenho? Ainda são doze! O que muda é o desenho das fileiras.",
+                  "titulo": "Fileiras de cadeiras",
+                  "quadro": "A máquina repete uma fileira de mudas. Você escolhe quantas fileiras e quantas mudas em cada uma.",
+                  "grupos": [
+                    {
+                      "nome": "Repetir a fileira",
+                      "opcoes": ["1 vez", "2 vezes", "3 vezes"]
+                    },
+                    {
+                      "nome": "Mudas por fileira",
+                      "opcoes": ["1", "2", "3", "4"]
+                    }
+                  ],
+                  "exemplo": [2, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "viveiro",
+                  "planos": [[1, 2]],
+                  "ajuste": "Depois do teste, conte as fileiras plantadas. São as que o pedido pede?",
+                  "tente": "As fileiras estão certas. Agora conte as mudas dentro de uma delas.",
+                  "explanation": "A repetição de fora criou duas fileiras. A de dentro plantou três mudas em cada uma."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma regra que olha antes de cada passo serve para qualquer tamanho, como a Debinha com as cadeiras. Uma contagem fixa só serve quando o tamanho não muda.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma regra que encha as duas fileiras sem tocar na cerca. Depois, preveja o total.",
+                "hints": [
+                  "Uma quantidade fixa serve para as duas fileiras?",
+                  "Conte as casas livres antes da cerca, em cada fileira."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "limite",
+                  "historia": "O Dedé ia pôr quatro cadeiras por fileira. Só que a mesa do som ocupa o último lugar da terceira fileira. “Ih, a última cadeira vai bater na mesa!” A Debinha inventou outra regra: antes de cada cadeira, olhar o próximo lugar. Se ainda tem espaço, põe a cadeira e anda; se chegou na mesa, para e começa a fileira seguinte. É como pôr livros numa prateleira: você não conta antes, vai pondo até encostar no fim. Nessa fileira, a mesa fica logo depois do terceiro lugar. Quantas cadeiras a regra da Debinha põe? Mostre com os dedos. Três, e ela para sozinha, sem ninguém contar antes. Por que essa regra serve para qualquer fileira, curta ou comprida, e a de sempre quatro não serve? Agora é a sua vez: plante o canteiro do viveiro e, depois, faça a máquina parar na cerca.",
+                  "titulo": "Até a mesa do som",
+                  "quadro": "As duas fileiras terminam numa cerca, cada uma num lugar.",
+                  "grupos": [
+                    {
+                      "nome": "Regra de cada linha",
+                      "opcoes": ["Sempre 3", "Até a cerca", "Sempre 2"]
+                    },
+                    {
+                      "nome": "Previsão",
+                      "opcoes": ["4 mudas", "5 mudas", "6 mudas"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "limite",
+                  "planos": [[1, 2]],
+                  "ajuste": "Olhe onde cada fileira termina. A cerca está no mesmo lugar nas duas?",
+                  "tente": "A regra está certa. Agora a previsão: conte as mudas de cada fileira e junte.",
+                  "explanation": "A mesma regra produziu duas e quatro mudas. O sensor decidiu quando parar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Fileiras de cadeiras",
+      "objective": "Combinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Até a mesa do som",
+      "objective": "Combinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Combinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

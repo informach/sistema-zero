@@ -1,0 +1,135 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-01-um-a-um",
+  "title": "Um lugar para cada peça",
+  "blocks": [
+    {
+      "key": "video-1-ideia",
+      "plannedVideo": "Título: Um ursinho em cada cadeira\n\nFala integral e direção visual no roteiro 01-um-a-um.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-1-exemplo",
+      "plannedVideo": "Título: Contar cada um uma vez\n\nFala integral e direção visual no roteiro 01-um-a-um.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: um em cada lugar mostra se sobra ou se falta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve uma peça para cada lugar.",
+                "hints": [
+                  "Leve uma peça para cada lugar. Depois procure o lugar vazio.",
+                  "Cada lugar recebe uma peça só."
+                ],
+                "config": {
+                  "mechanic": "aula_lugares",
+                  "momento": 1,
+                  "pecas": 3,
+                  "lugares": 4
+                },
+                "solution": {
+                  "mechanic": "aula_lugares",
+                  "explanation": "Isso! Falta uma peça para cada lugar ter a sua."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: espalhar não traz ursinho novo e não leva nenhum embora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em cada peça para contar. Uma vez cada uma.",
+                "hints": [
+                  "Toque em cada peça uma vez só. O último número diz quantas há.",
+                  "Espalhar não muda quantas peças há."
+                ],
+                "config": {
+                  "mechanic": "aula_lugares",
+                  "momento": 2,
+                  "pecas": 5,
+                  "cartas": [4, 5, 6]
+                },
+                "solution": {
+                  "mechanic": "aula_lugares",
+                  "resposta": 5,
+                  "whys": [
+                    {
+                      "value": 6,
+                      "text": "Espalhar não coloca peça nova. Ainda são as mesmas."
+                    },
+                    {
+                      "value": 4,
+                      "text": "Espalhar não tira peça. Nenhuma saiu."
+                    }
+                  ],
+                  "explanation": "Espalhar não muda a quantidade. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Um ursinho em cada cadeira",
+      "objective": "Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Contar cada um uma vez",
+      "objective": "Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

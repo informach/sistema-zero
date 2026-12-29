@@ -1,7 +1,7 @@
 import type * as Monaco from 'monaco-editor'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { cn, IconX, Modal } from '#ui'
+import { CampoDaJanela, cn, IconX, Modal } from '#ui'
 import { proFileBaseName } from '../../../components/code/proFileKinds'
 import { type ProExample, proCodeExamples } from '../../../core/proExamples'
 import type { ProjectTree } from '../../../core/proProject'
@@ -403,29 +403,25 @@ export function ProCodeTools({
         open={toolsOpen}
         onClose={() => setToolsOpen(false)}
         title={t('pro.commands')}
-        footer={
-          <button type="button" className="sz-pro-btn" onClick={() => setToolsOpen(false)}>
-            {t('pro.backToCode')}
-          </button>
-        }
+        closeLabel={t('pro.backToCode')}
       >
-        <label className="block">
-          {t('pro.palette.question')}
-          <input
-            type="search"
-            value={query}
-            maxLength={100}
-            onChange={(event) => setQuery(event.target.value)}
-            className="my-2 block min-h-10 w-full rounded-xl border-2 border-sz-border bg-sz-bg px-3"
-          />
-        </label>
-        <ul className="space-y-1">
+        <CampoDaJanela
+          rotulo={t('pro.palette.question')}
+          type="search"
+          value={query}
+          maxLength={100}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <ul className="m-0 list-none space-y-1 p-0">
           {findProCommands(paletteCommands, query).map((command) => (
             <li key={command.id}>
               <button
                 type="button"
                 disabled={!command.enabled}
-                className={cn(button, 'flex w-full items-center justify-between text-left')}
+                className={cn(
+                  button,
+                  'sz-pro-cmd flex w-full items-center justify-between text-left',
+                )}
                 onClick={() => {
                   setToolsOpen(false)
                   runProCommand(commands, command.id)
@@ -520,7 +516,10 @@ export function ProCodeTools({
                     <li key={`${symbol.start}:${symbol.name}`}>
                       <button
                         type="button"
-                        className={cn(button, 'flex w-full items-center justify-between text-left')}
+                        className={cn(
+                          button,
+                          'sz-pro-cmd flex w-full items-center justify-between text-left',
+                        )}
                         style={{ paddingLeft: `${8 + symbol.depth * 12}px` }}
                         onClick={() => navigate(path, target.line, target.column)}
                       >

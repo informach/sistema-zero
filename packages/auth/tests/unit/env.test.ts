@@ -21,6 +21,24 @@ const PROD_BASE: Record<string, string> = {
 }
 
 describe('loadEnv', () => {
+  test('credenciais dos pares não ativam remoção adulta V2 sem habilitação explícita', () => {
+    const peers = {
+      ...BASE,
+      HUB_BASE_URL: 'https://hub.example.com',
+      HUB_INTERNAL_TOKEN: 'hub-internal-token-for-tests',
+      MEMBERS_INTERNAL_TOKEN: 'members-internal-token-for-tests',
+    }
+    expect(loadEnv(peers).ADULT_REMOVAL_V2_ENABLED).toBe(false)
+    expect(loadEnv({ ...peers, ADULT_REMOVAL_V2_ENABLED: 'true' }).ADULT_REMOVAL_V2_ENABLED).toBe(
+      true,
+    )
+    expect(() => loadEnv({ ...BASE, ADULT_REMOVAL_V2_ENABLED: 'true' })).toThrow(
+      /ADULT_REMOVAL_V2_ENABLED/,
+    )
+    expect(() => loadEnv({ ...peers, ADULT_REMOVAL_V2_ENABLED: 'yes' })).toThrow(
+      /ADULT_REMOVAL_V2_ENABLED/,
+    )
+  })
   test('produção exige a credencial específica de admissão, além do token interno geral', () => {
     const { MEMBERS_PROFILE_ADMISSION_TOKEN: _omitted, ...rest } = PROD_BASE
     expect(() => loadEnv(rest)).toThrow(/MEMBERS_PROFILE_ADMISSION_TOKEN/)

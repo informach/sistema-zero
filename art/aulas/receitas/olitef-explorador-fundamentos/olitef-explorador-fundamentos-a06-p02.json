@@ -1,0 +1,754 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 208,
+      "y": 136,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1642,
+      "y": 199,
+      "escala": 1,
+      "de": "Dedé quer um jogo",
+      "ate": "Toque num cartão"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-paineltodo",
+      "id": "paineltodo",
+      "x": 510,
+      "y": 178,
+      "escala": 0.71,
+      "ate": "Dedé quer um jogo"
+    },
+    {
+      "arte": "clube-vila-percentual-100",
+      "id": "painel-inteiro",
+      "x": 552,
+      "y": 623,
+      "escala": 1,
+      "ate": "Dedé quer um jogo"
+    },
+    {
+      "arte": "clube-vila-painelmeio",
+      "id": "painelmeio",
+      "x": 986,
+      "y": 178,
+      "escala": 0.71,
+      "de": "e cinquenta por cento",
+      "ate": "Dedé quer um jogo"
+    },
+    {
+      "arte": "clube-vila-percentual-50",
+      "id": "percentual-50",
+      "x": 1020,
+      "y": 623,
+      "escala": 1,
+      "de": "e cinquenta por cento",
+      "ate": "Dedé quer um jogo"
+    },
+    {
+      "arte": "clube-vila-jogodemesa",
+      "id": "jogodemesa",
+      "x": 627,
+      "y": 225,
+      "escala": 1.49,
+      "de": "Dedé quer um jogo",
+      "ate": "Volte ao painel"
+    },
+    {
+      "arte": "clube-vila-dez-reais",
+      "id": "dez-reais",
+      "x": 688,
+      "y": 658,
+      "escala": 1,
+      "de": "custa dez reais",
+      "ate": "Se fosse assim"
+    },
+    {
+      "arte": "clube-vila-percentual-10",
+      "id": "oferta",
+      "x": 1112,
+      "y": 274,
+      "escala": 1,
+      "de": "cartaz da loja",
+      "ate": "Volte ao painel"
+    },
+    {
+      "arte": "clube-vila-oferta",
+      "id": "palavra",
+      "x": 1088,
+      "y": 419,
+      "escala": 0.73,
+      "de": "dez por cento de desconto",
+      "ate": "Volte ao painel"
+    },
+    {
+      "arte": "clube-vila-zero-reais",
+      "id": "zero-reais",
+      "x": 687,
+      "y": 658,
+      "escala": 1,
+      "de": "Se fosse assim",
+      "ate": "Volte ao painel"
+    },
+    {
+      "arte": "clube-vila-painel-cem",
+      "id": "painel-cem",
+      "x": 680,
+      "y": 155,
+      "escala": 1,
+      "de": "Volte ao painel",
+      "ate": "Com o preço"
+    },
+    {
+      "arte": "clube-vila-fileira",
+      "id": "fileira",
+      "x": 698,
+      "y": 173,
+      "escala": 1,
+      "de": "são dez de cada cem",
+      "ate": "Com o preço"
+    },
+    {
+      "arte": "clube-vila-percentual-10",
+      "id": "fileira-dez",
+      "x": 797,
+      "y": 736,
+      "escala": 1,
+      "de": "uma fileira",
+      "ate": "Com o preço"
+    },
+    {
+      "arte": "clube-vila-espaco-desconto",
+      "id": "espaco-desconto",
+      "x": 1013,
+      "y": 584,
+      "escala": 1,
+      "de": "Com o preço",
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-dez-reais",
+      "id": "preco-inicial",
+      "x": 556,
+      "y": 584,
+      "escala": 1,
+      "de": "Com o preço",
+      "ate": "Dedé paga nove"
+    },
+    {
+      "arte": "clube-vila-nove-reais",
+      "id": "nove-reais",
+      "x": 574,
+      "y": 584,
+      "escala": 1,
+      "de": "Dedé paga nove",
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-percentual-10",
+      "id": "parte",
+      "x": 795,
+      "y": 177,
+      "escala": 1,
+      "de": "Com o preço",
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-0",
+      "x": 450,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-1",
+      "x": 553,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 0.202,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-2",
+      "x": 656,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 0.404,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-3",
+      "x": 759,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 0.6060000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-4",
+      "x": 862,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 0.808,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-5",
+      "x": 965,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 1.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-6",
+      "x": 1068,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 1.2120000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-7",
+      "x": 1171,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 1.4140000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-8",
+      "x": 1274,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 1.616,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "real-9",
+      "x": 1377,
+      "y": 327,
+      "escala": 0.62,
+      "de": {
+        "fala": "Os dez reais viram",
+        "offset": 1.818,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então o número",
+      "mover": [
+        {
+          "em": {
+            "fala": "De um real",
+            "offset": 0.3,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1185,
+          "y": 676,
+          "duracao": 0.68,
+          "arco": 56
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-porcentagem",
+      "id": "porcentagem",
+      "x": 632,
+      "y": 251,
+      "escala": 1.25,
+      "de": "Então o número",
+      "ate": "Ele diz o tamanho"
+    },
+    {
+      "arte": "clube-vila-metal-1",
+      "id": "dinheiro",
+      "x": 1066,
+      "y": 217,
+      "escala": 1.4,
+      "de": "Então o número",
+      "ate": "Ele diz o tamanho"
+    },
+    {
+      "arte": "clube-vila-tamanho",
+      "id": "tamanho",
+      "x": 453,
+      "y": 219,
+      "escala": 1,
+      "de": "Ele diz o tamanho",
+      "ate": "Toque num cartão"
+    },
+    {
+      "arte": "clube-vila-associar",
+      "id": "associar",
+      "x": 405,
+      "y": 188,
+      "escala": 1,
+      "de": "Toque num cartão",
+      "ate": "E se a turma pintar"
+    },
+    {
+      "arte": "clube-vila-onde-tocar",
+      "id": "onde-tocar",
+      "x": 783,
+      "y": 188,
+      "escala": 1,
+      "de": "cartão do painel",
+      "ate": "E se a turma pintar"
+    },
+    {
+      "arte": "clube-vila-cursor",
+      "id": "toque-cartao",
+      "x": 1023,
+      "y": 387,
+      "escala": 0.71,
+      "de": "Toque num cartão",
+      "ate": "E se a turma pintar",
+      "mover": [
+        {
+          "em": {
+            "fala": "Depois toque",
+            "offset": 0.29,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1293,
+          "y": 634,
+          "duracao": 0.6,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-painelmeio",
+      "id": "azul",
+      "x": 679,
+      "y": 173,
+      "escala": 1,
+      "de": "E se a turma pintar",
+      "ate": "mais uma das quatro"
+    },
+    {
+      "arte": "clube-vila-painelsoma",
+      "id": "dois-tons",
+      "x": 679,
+      "y": 173,
+      "escala": 1,
+      "de": "mais uma das quatro",
+      "ate": "Depois vem o jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-jogodemesa",
+      "id": "volta-jogo",
+      "x": 689,
+      "y": 101,
+      "escala": 0.74,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-dez-reais",
+      "id": "volta-preco",
+      "x": 974,
+      "y": 136,
+      "escala": 1,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-area-pagar",
+      "id": "area-pagar",
+      "x": 484,
+      "y": 337,
+      "escala": 1,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-area-desconto",
+      "id": "area-desconto",
+      "x": 994,
+      "y": 337,
+      "escala": 1,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-0",
+      "x": 496,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-1",
+      "x": 585,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-2",
+      "x": 674,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-3",
+      "x": 763,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-4",
+      "x": 852,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-5",
+      "x": 496,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-6",
+      "x": 585,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-7",
+      "x": 674,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-8",
+      "x": 763,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-9",
+      "x": 852,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-selecionar",
+      "id": "onde",
+      "x": 980,
+      "y": 323,
+      "escala": 1,
+      "de": "Passe para o desconto",
+      "ate": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-vinte-preco",
+      "id": "vinte-preco",
+      "x": 795,
+      "y": 136,
+      "escala": 1,
+      "de": "E se o jogo custar"
+    },
+    {
+      "arte": "clube-vila-vintereais",
+      "id": "vintereais",
+      "x": 490,
+      "y": 305,
+      "escala": 1,
+      "de": "E se o jogo custar"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "painel-cem",
+      "plano": "detalhe",
+      "zoom": 1.19,
+      "centroX": 956,
+      "centroY": 487,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Volte ao painel",
+      "ate": "Com o preço",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "parte",
+      "plano": "detalhe",
+      "zoom": 1.21,
+      "centroX": 965,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Com o preço",
+      "ate": "De quantos reais",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "associar",
+      "plano": "detalhe",
+      "zoom": 1.22,
+      "centroX": 966,
+      "centroY": 481,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque num cartão",
+      "ate": "E se a turma pintar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "area-pagar",
+      "plano": "detalhe",
+      "zoom": 1.2,
+      "centroX": 962,
+      "centroY": 468,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois vem o jogo",
+      "ate": "E se o jogo custar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "vintereais",
+      "plano": "detalhe",
+      "zoom": 1.23,
+      "centroX": 967,
+      "centroY": 459,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E se o jogo custar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Agora vem uma parte",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Vou ganhar",
+      "pose": "comemorar",
+      "segundos": 1.62
+    },
+    {
+      "ator": "helena",
+      "em": "Se fosse assim",
+      "pose": "pensar",
+      "segundos": 2.06
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "o jogo sairia",
+      "pose": "cara-surpresa",
+      "segundos": 1.35
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "De quantos reais",
+      "pose": "pensar",
+      "segundos": 2.55,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "De quantos reais",
+      "pose": "escuta",
+      "segundos": 2.42,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Dedé paga nove",
+      "pose": "comemorar",
+      "segundos": 1.18
+    },
+    {
+      "ator": "helena",
+      "em": "Ele diz o tamanho",
+      "pose": "apresentar",
+      "segundos": 1.61
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Retomar o painel inteiro.",
+      "ilustracao": "paineltodo"
+    },
+    {
+      "acao": "Descobrir o preço do jogo.",
+      "ilustracao": "jogodemesa"
+    },
+    {
+      "acao": "Reconhecer dez por cento na loja.",
+      "ilustracao": "oferta"
+    },
+    {
+      "acao": "Marcar uma entre dez fileiras.",
+      "ilustracao": "fileira"
+    },
+    {
+      "acao": "Tirar uma das dez moedas.",
+      "ilustracao": "real-9"
+    },
+    {
+      "acao": "Comparar a mesma fração de preços diferentes.",
+      "ilustracao": "tamanho"
+    },
+    {
+      "acao": "Ligar cada área ao percentual.",
+      "ilustracao": "associar"
+    },
+    {
+      "acao": "Somar duas partes sem repetir quadrados.",
+      "ilustracao": "dois-tons"
+    },
+    {
+      "acao": "Encontrar o grupo do desconto.",
+      "ilustracao": "area-desconto"
+    },
+    {
+      "acao": "Dividir o novo preço em dez grupos iguais.",
+      "ilustracao": "vintereais"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Vou ganhar dez reais de desconto!",
+      "tomada": "fala-dede-exp-fin-6"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

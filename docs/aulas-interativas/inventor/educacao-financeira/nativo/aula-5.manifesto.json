@@ -1,0 +1,174 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-5",
+  "title": "O tempo e os juros",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e explicar que, nos juros simples, os juros de cada mês são calculados sobre o capital do começo, com taxa e prazo na mesma unidade.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando os juros entram na base\n\nComparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma simulação calcula juros simples sobre R$ 300 por três meses. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque os juros de um mês, os de três meses e o valor final.",
+                "hints": [
+                  "Comece por 1% de R$ 300. Depois pense em quanto entra em cada um dos meses.",
+                  "Observe a base da taxa e a unidade do prazo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Por que cada mês soma o mesmo valor?",
+                  "titulo": "Taxa por mês",
+                  "consulta": "Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Juro de 1 mês", "Juros de 3 meses", "Montante"],
+                    "itens": ["R$ 318", "R$ 18", "R$ 6", "R$ 306"]
+                  },
+                  "respostas": [
+                    "A taxa incide nos R$ 300 iniciais.",
+                    "O mês seguinte sempre rende mais.",
+                    "A taxa é anual."
+                  ],
+                  "leituras": [
+                    "Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras. Destinos. Juro de 1 mês, Juros de 3 meses, Montante. Peças. R$ 318, R$ 18, R$ 6, R$ 306.",
+                    "Opção 1. A taxa incide nos R$ 300 iniciais. Opção 2. O mês seguinte sempre rende mais. Opção 3. A taxa é anual."
+                  ],
+                  "previsao": {
+                    "pergunta": "Os juros totais passam de R$ 20?",
+                    "opcoes": ["Não", "Sim"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Comece por 1% de R$ 300. Depois pense em quanto entra em cada um dos meses.",
+                  "tente": "Teste a explicação. Observe a base da taxa e a unidade do prazo.",
+                  "explanation": "Cada mês soma R$ 6 porque o capital de referência permanece R$ 300. Três meses geram R$ 18 de juros e montante de R$ 318."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Duas simulações começam com R$ 200: uma com juros simples, outra juntando os juros ao saldo. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada saldo ao momento e ao caminho dele.",
+                "hints": [
+                  "Em cada caminho, ache a base do segundo período antes de somar.",
+                  "Subtraia os dois acréscimos do segundo período."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "depois": "De onde vem a diferença?",
+                  "titulo": "Base em movimento",
+                  "consulta": "Duas simulações partem de R$ 200 a 10% por período durante dois períodos. Uma usa juros simples e outra capitaliza os juros.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Após 1 período, ambas", "Final simples", "Final composto"],
+                    "itens": ["R$ 240", "R$ 242", "R$ 220", "R$ 244"]
+                  },
+                  "respostas": [
+                    "De um novo depósito.",
+                    "De uma mudança da taxa.",
+                    "De 10% sobre os R$ 20 de juros anteriores."
+                  ],
+                  "leituras": [
+                    "Duas simulações partem de R$ 200 a 10% por período durante dois períodos. Uma usa juros simples e outra capitaliza os juros. Destinos. Após 1 período, ambas, Final simples, Final composto. Peças. R$ 240, R$ 242, R$ 220, R$ 244.",
+                    "Opção 1. De um novo depósito. Opção 2. De uma mudança da taxa. Opção 3. De 10% sobre os R$ 20 de juros anteriores."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual é a diferença entre os dois no fim?",
+                    "opcoes": ["R$ 20", "R$ 2", "Nenhuma"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Em cada caminho, ache a base do segundo período antes de somar.",
+                  "tente": "Teste a explicação. Subtraia os dois acréscimos do segundo período.",
+                  "explanation": "Com juros simples, entram mais R$ 20. Com capitalização, 10% de R$ 220 são R$ 22. Os R$ 2 extras vêm dos juros já acumulados."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O valor inicial como referência",
+      "objective": "Distinguir capital, juros e montante e explicar que, nos juros simples, os juros de cada mês são calculados sobre o capital do começo, com taxa e prazo na mesma unidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando os juros entram na base",
+      "objective": "Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar juros simples e compostos em períodos de mesma duração.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

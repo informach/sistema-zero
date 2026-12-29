@@ -233,8 +233,8 @@ describe('criação — troca de perfil com commit já em voo', () => {
 
 async function openCreation(onOpenProject: (id: string) => void, pro = true) {
   const view = render(<ProjectList professional onOpenProject={onOpenProject} theme="light" />)
-  await screen.findByText(t('projects.empty'))
-  fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+  await screen.findByText('Você ainda não tem projetos')
+  fireEvent.click(screen.getAllByRole('button', { name: 'Novo projeto' })[0] as Element)
   const dialog = await screen.findByRole('dialog', { name: t('projects.newModal.title') })
   if (pro) fireEvent.click(within(dialog).getByRole('radio', { name: /^Com código/ }))
   return view
@@ -281,7 +281,7 @@ describe('ProjectList — conclusão assíncrona só navega na tela e no epoch o
       ).toBe(false)
     })
     expect(screen.getByRole('dialog')).toBeTruthy()
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.queryByRole('alertdialog') === null).toBe(true)
     expect(fakeIdbWrites()).toHaveLength(0)
     expect(onOpen).not.toHaveBeenCalled()
   })
@@ -348,41 +348,41 @@ describe('ProjectList — conclusão assíncrona só navega na tela e no epoch o
     }
   })
 
-  it('falha de quota mantém o modal; retry navega uma única vez após gravar', async () => {
+  it('falha de quota diz o que houve; tentar de novo navega uma única vez após gravar', async () => {
     const navigated = deferred<void>()
     const onOpen = mock((_id: string) => navigated.resolve())
     await openCreation(onOpen, false)
     failNextFakeIdbWrite(new DOMException('Sem espaço', 'QuotaExceededError'))
     fireEvent.click(screen.getByRole('button', { name: t('projects.newModal.create') }))
-    expect(await screen.findByRole('alert')).toBeTruthy()
+    expect(await screen.findByText('Não foi possível criar o projeto')).toBeTruthy()
     expect(onOpen).not.toHaveBeenCalled()
     expect(await listAllProjects()).toEqual([])
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: t('projects.newModal.create') }))
+      fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
       await navigated.promise
     })
     // Aguarda a atualização incremental do card, drenando a notificação da gravação.
-    await screen.findByRole('button', { name: /^Abrir projeto / })
+    await screen.findByRole('button', { name: /^Abrir / })
     expect(onOpen).toHaveBeenCalledTimes(1)
     const projects = await listAllProjects()
     expect(projects).toHaveLength(1)
     const savedProject = projects[0]
     if (!savedProject) throw new Error('O retry não persistiu o projeto')
     expect(onOpen).toHaveBeenCalledWith(savedProject.id)
-    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.queryByRole('dialog') === null).toBe(true)
   })
 })
 
 it('offers the complete Pro catalog without host release configuration', async () => {
   render(<ProjectList professional onOpenProject={() => {}} theme="light" />)
-  await screen.findByText(t('projects.empty'))
-  fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+  await screen.findByText('Você ainda não tem projetos')
+  fireEvent.click(screen.getAllByRole('button', { name: 'Novo projeto' })[0] as Element)
   fireEvent.click(screen.getByRole('radio', { name: /^Com código/ }))
-  expect(
-    within(screen.getByRole('dialog'))
-      .getAllByRole('option')
-      .map((element) => (element as HTMLOptionElement).value),
-  ).toEqual(STUDIO_PRO_TEMPLATE_IDS)
+  // A linguagem única já vem escolhida; os cartões são os modelos do catálogo, todos.
+  const modelos = within(screen.getByRole('dialog'))
+    .getAllByRole('button')
+    .filter((botao) => botao.hasAttribute('aria-pressed'))
+  expect(modelos).toHaveLength(STUDIO_PRO_TEMPLATE_IDS.length)
 })
 
 for (const outcome of ['denied', 'revoked', 'allowed'] as const) {
@@ -397,8 +397,8 @@ for (const outcome of ['denied', 'revoked', 'allowed'] as const) {
     })
     const props = { onOpenProject: onOpen, authorizeJavaScript: authorize, theme: 'light' as const }
     const view = render(<ProjectList {...props} />)
-    await screen.findByText(t('projects.empty'))
-    fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+    await screen.findByText('Você ainda não tem projetos')
+    fireEvent.click(screen.getAllByRole('button', { name: 'Novo projeto' })[0] as Element)
     fireEvent.click(screen.getByRole('button', { name: t('projects.newModal.create') }))
     await started.promise
     expect(fakeIdbWrites()).toHaveLength(0)
@@ -407,7 +407,7 @@ for (const outcome of ['denied', 'revoked', 'allowed'] as const) {
       if (outcome === 'denied') gate.reject(new Error('Conquista JavaScript revogada'))
       else gate.resolve()
     })
-    await waitFor(() => expect(screen.queryByText('Criando…') === null).toBe(true))
+    await waitFor(() => expect(screen.queryByText('Criando') === null).toBe(true))
     expect(authorize).toHaveBeenCalledTimes(1)
     expect(fakeIdbWrites()).toHaveLength(outcome === 'allowed' ? 1 : 0)
     expect(onOpen.mock.calls.length).toBe(outcome === 'allowed' ? 1 : 0)
@@ -418,14 +418,14 @@ it('revoking Pro access during a factory prevents persistence and navigation', a
   const loader = slowTemplate()
   const onOpen = mock((_id: string) => {})
   const view = render(<ProjectList professional onOpenProject={onOpen} theme="light" />)
-  await screen.findByText(t('projects.empty'))
-  fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+  await screen.findByText('Você ainda não tem projetos')
+  fireEvent.click(screen.getAllByRole('button', { name: 'Novo projeto' })[0] as Element)
   fireEvent.click(screen.getByRole('radio', { name: /^Com código/ }))
   fireEvent.click(screen.getByRole('button', { name: t('projects.newModal.create') }))
   await loader.started.promise
   view.rerender(<ProjectList professional={false} onOpenProject={onOpen} theme="light" />)
   await act(async () => loader.gate.resolve())
-  await waitFor(() => expect(screen.queryByText('Criando…')).toBeNull())
+  await waitFor(() => expect(screen.queryByText('Criando') === null).toBe(true))
   expect(screen.getByRole('dialog')).toBeTruthy()
   expect(fakeIdbWrites()).toHaveLength(0)
   expect(onOpen).not.toHaveBeenCalled()
@@ -466,8 +466,8 @@ for (const change of ['profile', 'environment', 'pro-access'] as const) {
         theme="light"
       />,
     )
-    await screen.findByText(t('projects.empty'))
-    fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+    await screen.findByText('Você ainda não tem projetos')
+    fireEvent.click(screen.getAllByRole('button', { name: 'Novo projeto' })[0] as Element)
     // Estado 1 do "Criar um jogo novo" (11/2026): primeiro a linguagem, depois o jeito.
     fireEvent.click(screen.getByRole('radio', { name: /^Python/ }))
     fireEvent.click(screen.getByRole('radio', { name: /^Com código/ }))
@@ -488,7 +488,7 @@ for (const change of ['profile', 'environment', 'pro-access'] as const) {
         />,
       )
     await act(async () => gate.resolve(context))
-    await waitFor(() => expect(screen.queryByText('Criando…')).toBeNull())
+    await waitFor(() => expect(screen.queryByText('Criando') === null).toBe(true))
     expect(screen.getByRole('dialog')).toBeTruthy()
     expect(fakeIdbWrites()).toHaveLength(0)
     expect(onOpen).not.toHaveBeenCalled()

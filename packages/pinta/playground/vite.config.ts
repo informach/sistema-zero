@@ -10,6 +10,7 @@ const r = (p: string) => resolve(here, p).replace(/\\/g, '/')
 
 export default defineConfig({
   root: here,
+  publicDir: r('../../community-kids/public'),
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

@@ -2,13 +2,13 @@ import { expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
 import { verifyStudioProPlatformFiles } from '@sistemazero/core/studio/pro-revision'
 import publishedBrowser from '../../../scripts/fixtures/project-run-context-browser-2026-11-28.json'
-import { createProjectRunContext } from '../../extensions/projectRunContext'
 import libraries from '../../monaco/pro/defaultLibraries.json'
 import { createProLanguageService } from '../../monaco/pro/languageService'
 import { mapTwoDBootstrap } from '../../official-extensions/map-2d/bootstrap'
 import { mapTwoDRegionalEngineBootstrap } from '../../official-extensions/map-2d/regionBootstrap'
+import { publishedBrowserEngineFixture } from '../../testing/publishedBrowserEngineFixture'
 import { proRegionalEngineCopy } from './pintaRegionalProRuntime'
-import { proEngineUpdatePlan } from './proEngineCopies'
+import { classifyProEngineCopy, proEngineUpdatePlan } from './proEngineCopies'
 import {
   proRuntimeDeclarations,
   withKnownProRuntimeDeclarations,
@@ -55,19 +55,23 @@ test('a declaration path already used by authored code is refused and preserved'
   expect(JSON.stringify(files)).toBe(before)
 })
 
-test('the intact browser-published engine is recognized without hiding authored errors', async () => {
+test('the historical browser-published engine retains declarations and requires an explicit update', async () => {
   const path = 'public/sz-ext/game-2d.js'
   const canonical = await mapTwoDBootstrap('g2d')
-  const engine = canonical.replace(
-    createProjectRunContext.toString(),
-    publishedBrowser.factorySource,
-  )
+  const engine = publishedBrowserEngineFixture()
   const digest = (text: string) => createHash('sha256').update(text).digest('hex')
   expect(digest(publishedBrowser.factorySource)).toBe(publishedBrowser.factorySha256)
   expect(digest(engine)).toBe(publishedBrowser.observedCopy.sha256)
   const tree = { [path]: { kind: 'file' as const, content: engine } }
-  expect(await proRegionalEngineCopy(tree, 'game-2d')).toBe('current')
-  expect(await proEngineUpdatePlan(tree)).toBeNull()
+  expect(await classifyProEngineCopy('game-2d', engine)).toEqual({
+    kind: 'known',
+    variant: 'completo',
+  })
+  expect(await proRegionalEngineCopy(tree, 'game-2d')).toBe('changed')
+  expect(await proEngineUpdatePlan(tree)).toEqual([
+    { path, extensionId: 'game-2d', variant: 'completo', before: engine, content: canonical },
+  ])
+  expect(tree[path].content).toBe(engine)
   const files = await withKnownProRuntimeDeclarations({
     [path]: engine,
     'public/script.js': '/** @type {number} */ const wrong = "bad";',

@@ -77,6 +77,8 @@ test('casa atravessa HTTP com revisão, conflito recuperável, isolamento e recu
   const headers = {
     'content-type': 'application/json',
     'x-auth-user-id': '11111111-1111-4111-8111-111111111111',
+    'x-auth-account-id': '11111111-1111-4111-8111-111111111111',
+    'x-auth-kids-context': 'student',
   }
   const initial = await app.handle(new Request('http://localhost/members/house', { headers }))
   expect(initial.status).toBe(200)
@@ -111,7 +113,7 @@ test('casa atravessa HTTP com revisão, conflito recuperável, isolamento e recu
   const adult = await app.handle(
     new Request('http://localhost/members/house?audience=adult', { headers }),
   )
-  expect(await adult.json()).toMatchObject({ revision: 0 })
+  expect(adult.status).toBe(403)
   const legacy = await app.handle(
     new Request('http://localhost/members/room', {
       method: 'PUT',

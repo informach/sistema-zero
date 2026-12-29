@@ -23,14 +23,14 @@ const blocos = (curso: string): string[] => {
   const dados = JSON.parse(
     readFileSync(new URL(`../../aulas-interativas/${curso}/blocos.json`, import.meta.url), 'utf8'),
   )
-  return dados.blocks ?? dados['2d']
+  return dados.allowBlocks ?? dados.blocks ?? dados['2d']
 }
 const faisca = new Set([
-  ...blocos('faisca/desafio-primeiro-jogo'),
-  ...blocos('faisca/o-jardim-secreto'),
+  ...blocos('arquivados/desafio-primeiro-jogo'),
+  ...blocos('arquivados/o-jardim-secreto'),
 ])
 // A42 (31/10/2026): os cinco quadros são a chuva de pinhas, com o repertório da Nave.
-const construtor = new Set([...faisca, ...blocos('construtor/nave-contra-asteroides')])
+const construtor = new Set([...faisca, ...blocos('arquivados/nave-contra-asteroides')])
 
 test('os cinco quadros são determinísticos, por público, e só usam o repertório até o Construtor', () => {
   for (const publico of ['kids', 'adulto'] as const) {

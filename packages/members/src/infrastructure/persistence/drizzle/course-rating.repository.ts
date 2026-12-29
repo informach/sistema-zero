@@ -1,11 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import { and, desc, eq } from 'drizzle-orm'
+import type { LessonFactKind } from '../../../domain/learning/legacy-lesson-fact-kind'
 import type {
   CourseRatingRepository,
   CourseRatingUpsert,
   MemberCourseRating,
 } from '../../../domain/ports/course-rating-repository.port'
 import type { CourseRating } from '../../../domain/rating/course-rating'
+import { fenceAdultAccountWrite } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import { courseRatings, courses } from './schema'
 
@@ -26,13 +28,37 @@ export class DrizzleCourseRatingRepository implements CourseRatingRepository {
     courseId: string,
     fields: CourseRatingUpsert,
     now: Date,
+    subjectKind: LessonFactKind,
   ): Promise<CourseRating> {
     // Overwrite puro (ver port): `createdAt` fica FORA do `set` (preserva o 1º registro).
-    const [row] = await this.db
+    return this.db.transaction(async (tx) => {
+      // A avaliação do sujeito adulto fecha com a remoção adulta concluída (002).
+      if (subjectKind === 'adult_account') await fenceAdultAccountWrite(tx, userId)
+      return this.write(tx, userId, courseId, fields, now, subjectKind)
+    })
+  }
+
+  private async write(
+    tx: Pick<Database, 'insert'>,
+    userId: string,
+    courseId: string,
+    fields: CourseRatingUpsert,
+    now: Date,
+    subjectKind: LessonFactKind,
+  ): Promise<CourseRating> {
+    const [row] = await tx
       .insert(courseRatings)
-      .values({ id: randomUUID(), userId, courseId, ...fields, createdAt: now, updatedAt: now })
+      .values({
+        id: randomUUID(),
+        userId,
+        subjectKind,
+        courseId,
+        ...fields,
+        createdAt: now,
+        updatedAt: now,
+      })
       .onConflictDoUpdate({
-        target: [courseRatings.userId, courseRatings.courseId],
+        target: [courseRatings.subjectKind, courseRatings.userId, courseRatings.courseId],
         set: { ...fields, updatedAt: now },
       })
       .returning()

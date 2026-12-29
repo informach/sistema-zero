@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'bun:test'
 import type { PintaCausalIntent } from '@sistemazero/core/creations/pinta-causal'
+import { creatorStorageNamespace } from '@sistemazero/core/creations/storage-namespace'
 import { pintaLocalRevisionOf, pintaResourceObservation } from '../core/localAssetOrigin'
 import type {
   MapSetAsset,
@@ -16,6 +17,7 @@ import {
   withPintaSchemaStamp,
 } from '../core/project'
 import { pintaDoorBindings } from '../core/sceneMapClosure'
+import { saveVectorVersion } from '../core/vectorVersions'
 import { galleryBackupByteLength, MAX_BACKUP_FILE_BYTES } from '../export/projectJson'
 import {
   clearIdbMock,
@@ -689,4 +691,40 @@ describe('carimbo `schema` na gravação (o que faz outro código recusar em vez
       structuredClone(idbMockDb('sistema-zero-pinta').get(`pinta:asset:${sprite.id}`)),
     ).toEqual(structuredClone(sprite))
   })
+})
+
+it('reabre o mesmo cenário após cada formato sem perder versões, créditos ou decisões', async () => {
+  const id = 'perfil-do-desenho'
+  const open = () => createPintaPersistence({ namespace: creatorStorageNamespace(id, 'kids') })
+  const base = createVectorBackgroundAsset({ name: 'vila', width: 64, height: 48, now: 1 })
+  const version = saveVectorVersion(base, { id: 'v1', name: 'Primeira', now: 2 })!
+  const inventor = {
+    ...version,
+    credits: [{ id: 'c1', kind: 'mim' as const, text: 'Desenhei a vila.' }],
+  }
+  const arquiteto = {
+    ...inventor,
+    arquiteto: {
+      criterios: [
+        {
+          id: 'k1',
+          nome: 'Aparece à noite',
+          contexto: 'noite' as const,
+          estado: 'hipotese' as const,
+          evidencia: '',
+          impressao: null,
+        },
+      ],
+    },
+  }
+  for (const step of [base, version, inventor, arquiteto, { ...arquiteto, name: 'vila-final' }]) {
+    const storage = open()
+    const previous = await storage.loadAssetById(base.id)
+    if (previous && previous.kind !== 'vector-background') throw Error('Tipo inesperado')
+    const asset = withPintaSchemaStamp({ ...previous, ...step })
+    await storage.persistAsset(asset)
+    expect(structuredClone(await open().loadAssetById(base.id))).toEqual(structuredClone(asset))
+  }
+  const adult = createPintaPersistence({ namespace: creatorStorageNamespace(id, 'adult') })
+  expect(await adult.loadAssetById(base.id)).toBeNull()
 })

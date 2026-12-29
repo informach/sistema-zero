@@ -51,6 +51,15 @@ describe('bloco de Molda', () => {
     ).not.toBeNull()
   })
 
+  it('aceita a Proposta da parte (brief) e recusa a torta', () => {
+    const brief = { publico: 'A turma do 6º ano', criterios: ['Cabe na porta'], pedirTeste: true }
+    expect(moldaLessonBlockIssue({ ...bloco, brief })).toBeNull()
+    expect(isMoldaLessonBlock({ ...bloco, brief: { pedirTeste: true } })).toBe(true)
+    expect(moldaLessonBlockIssue({ ...bloco, brief: {} })).toContain('vazia')
+    expect(moldaLessonBlockIssue({ ...bloco, brief: { objetivo: 'x' } })).toContain('desconhecidos')
+    expect(moldaLessonBlockIssue({ ...bloco, brief: { pedirTeste: false } })).not.toBeNull()
+  })
+
   it('entra no manifesto portátil como espaço de trabalho da entrega', () => {
     const manifest = {
       version: 5,

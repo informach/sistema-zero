@@ -1,5 +1,11 @@
 import { z } from 'zod'
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '../identity'
 import { parseStudioBuildSubmission, studioBuildSchema } from '../studio/build-contract'
+
+export * from './access-rights-authority'
+export * from './conversation-authority'
+export * from './learning-preview'
+export * from './recipient-directory'
 
 const id = z.string().uuid()
 const page = {
@@ -89,10 +95,10 @@ export const staffRequestSchema = z
 export function staffMutation(operation: StaffOperation) {
   return ['messages.send', 'helpdesk.reply', 'studio.build'].includes(operation.action)
 }
-export function staffRoles(operation: StaffOperation) {
-  return operation.action === 'messages.send'
-    ? ['superadmin', 'admin']
-    : ['superadmin', 'admin', 'staff']
+// `string[]` explícito: quem chama compara com o papel da conta (que inclui `customer`); o tipo
+// estreito das constantes do core quebraria o `.includes(user.role)` do auth.
+export function staffRoles(operation: StaffOperation): string[] {
+  return operation.action === 'messages.send' ? [...TEAM_ADMIN_ROLES] : [...TEAM_ROLES]
 }
 export function staffCanonical(value: unknown): string {
   if (value === null || typeof value !== 'object') return JSON.stringify(value)

@@ -13,7 +13,8 @@ export async function replaceBridgeScript(page: Page, code: string): Promise<voi
   const editor = page.locator('.monaco-editor').first()
   await editor.waitFor({ state: 'visible', timeout: 15_000 })
   const input = editor.getByRole('textbox', { name: 'Editor content' })
-  await editor.locator('.view-line').first().click()
+  // No meio do editor: num programa comprido, a primeira linha fica rolada para trás das abas.
+  await editor.click()
   // Monaco escolhe o SO pelo user-agent, inclusive no perfil Safari emulado.
   const modifier = await page.evaluate(() =>
     navigator.userAgent.includes('Macintosh') ? 'Meta' : 'Control',

@@ -1,0 +1,2 @@
+ALTER TABLE "members"."learning_history_decisions" ADD COLUMN "result_hash" varchar(64) NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."learning_history_decisions" ADD CONSTRAINT "learning_history_decisions_result_hash_check" CHECK ("members"."learning_history_decisions"."result_hash" ~ '^[a-f0-9]{64}$');

@@ -2,7 +2,7 @@
 
 Contrato implementado em 25/10/2026 para Kids e adultos. A política publicada continua sendo a autoridade; este documento não afirma que houve deploy ou ativação em produção.
 
-A proposta editorial aprovada está em [currículo completo](../packages/members/src/infrastructure/config/creator-journey-curriculum.json). Os comandos, os vínculos dos cursos e os cuidados de ativação estão em [seed e publicação](jornada-criador-seed.md).
+Esta proposta é histórica. Consulte as [trilhas por faixa](implantacao/trilhas-faixas/README.md) para a configuração atual e o [registro do cadastro](jornada-criador-seed.md) para a versão anterior.
 
 ## Como o aluno avança
 
@@ -28,6 +28,16 @@ Promoção = ambas as bases concluídas + missão completa nas partes 2D e 3D + 
 Extras, XP, sequência de dias e publicação no Mural são opcionais para a promoção. Não existe projeto autoral adicional obrigatório para chegar à Lenda. Um mesmo projeto pode reunir evidências de cursos e Maestrias.
 
 Cada curso concluído concede seus blocos ao Estúdio, sem esperar Mural ou promoção. Isso inclui cursos arquivados que continuam acessíveis ao aluno; rascunhos não geram novas concessões. Blocos já conquistados permanecem no ledger. A aula pode oferecer blocos curados antes do desbloqueio global. Licença comercial, capacidade global da ferramenta, linguagem/runtime e repertório de blocos continuam verificações distintas.
+
+### Autoria nas bases do Construtor e direção do Inventor
+
+Na reautoria de **Nave Contra Asteroides** e **Patrulha Espacial**, o projeto inicial já oferece abertura, telas de resultado, estado inicial, Enter e reinício. A criança constrói tiros, asteroides, contatos, pontos, vidas e as condições que acionam vitória ou derrota. Aplica a guarda da partida às novas regras e testa a restauração dos valores que criou. A personalização dessas bases limita-se à aparência, preservando regras e áreas de colisão.
+
+A Patrulha retoma os conceitos do curso 2D e oferece a montagem completa dos blocos, com experiências espaciais de eixos e contato. A continuidade 2D → 3D permanece a da jornada; nenhum Poder específico do Faísca é pré-requisito adicional. Os apoios preparados e a autoria de cada parte estão nos [materiais do Construtor](aulas-interativas/construtor/README.md).
+
+No **Inventor**, a direção futura é começar com um projeto sem blocos e construir também a organização completa do jogo: cena, atores, câmera quando necessária, apresentação, estados, transições e reinício. As regras aprendidas no Construtor serão retomadas junto de gravidade, pulo e ritmo. Essa direção ainda exige reautoria e validação dos cursos do Inventor; não declara que a nova versão já está implementada ou publicada.
+
+Os campos `authoredSource` do currículo apontam para os manifestos e títulos atuais das duas bases. Os arrays `lessons` anteriores permanecem como outline legado de identidade do seed, inclusive quando descrevem uma fronteira antiga de autoria. Conservá-los mantém seus hashes e as aulas reservadas; a autoria detalhada não recria IDs nem autoriza reaplicar o seed. Missão, Poderes e extras não foram reautorados nesta etapa.
 
 ## Cursos existentes e direitos comerciais
 

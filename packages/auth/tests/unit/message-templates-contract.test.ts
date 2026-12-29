@@ -13,7 +13,7 @@ const SEED = new URL('../../../messaging/scripts/seed-templates.ts', import.meta
 const SRC = fileURLToPath(new URL('../../src/', import.meta.url))
 
 /** Chaves com forma de template nos arquivos que chamam o Messaging. */
-const TEMPLATE_LITERAL = /'(welcome|otp|password-reset|profile-[a-z0-9-]+)'/g
+const TEMPLATE_LITERAL = /'(welcome|otp|password-reset|profile-[a-z0-9-]+|family-[a-z0-9-]+)'/g
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -65,8 +65,14 @@ const used = new Set(
 )
 
 describe('templates do Messaging usados pelo Auth', () => {
-  test('a varredura encontra reset, código, convite e o aviso de 18 anos', () => {
-    for (const key of ['password-reset', 'otp', 'welcome', 'profile-turned-18'])
+  test('a varredura encontra reset, código, convites e o aviso de 18 anos', () => {
+    for (const key of [
+      'password-reset',
+      'otp',
+      'welcome',
+      'profile-turned-18',
+      'family-adult-invitation',
+    ])
       expect(used).toContain(key)
   })
 

@@ -35,12 +35,13 @@ test.describe('organização por toque', () => {
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).tap()
+    await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).tap()
     await page.getByRole('tab', { name: 'Peças', exact: true }).tap()
     const tree = page.getByRole('region', { name: COPY.scene.hierarchy, exact: true })
     const tools = page.getByRole('group', { name: 'Organizar peças e grupos', exact: true })
     await tree.getByRole('button', { name: COPY.scene.select('asa'), exact: true }).tap()
-    await tools.getByRole('combobox', { name: 'Mover para grupo' }).selectOption('group:pasta')
+    await tools.getByRole('button', { name: /^Mover para grupo/ }).tap()
+    await tools.getByRole('option', { name: 'Pasta', exact: true }).tap()
     expect((await snapshot(page)).nodes.find((n) => n.id === 'wing')?.parentId).toBe('pasta')
     await tools.getByRole('button', { name: 'Agrupar', exact: true }).tap()
     const grouped = await snapshot(page)
@@ -70,7 +71,7 @@ for (const theme of ['light', 'dark']) {
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+    await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
     const tree = page.getByRole('region', { name: COPY.scene.hierarchy, exact: true })
     const tools = page.getByRole('group', { name: 'Organizar peças e grupos', exact: true })
     const choose = (name: string) =>
@@ -116,7 +117,8 @@ for (const theme of ['light', 'dark']) {
     await choose('root').dragTo(choose('wheel_right_front'))
     expect((await snapshot(page)).nodes).toEqual(nested.nodes)
     await choose('cylinder').click()
-    await tools.getByRole('combobox', { name: 'Mover para grupo' }).selectOption('root')
+    await tools.getByRole('button', { name: /^Mover para grupo/ }).click()
+    await tools.getByRole('option', { name: 'Fora dos grupos', exact: true }).click()
     expect((await snapshot(page)).nodes.find((n) => n.id === cylinder.id)?.parentId).toBeNull()
     await choose('cylinder').dragTo(choose('wheel_right_front'))
     await choose('cylinder').hover()
@@ -130,9 +132,8 @@ for (const theme of ['light', 'dark']) {
     await page.mouse.up()
     expect((await snapshot(page)).nodes.find((n) => n.id === cylinder.id)?.parentId).toBeNull()
     await choose('cylinder').click()
-    await tools
-      .getByRole('combobox', { name: 'Mover para grupo' })
-      .selectOption(`group:${target.id}`)
+    await tools.getByRole('button', { name: /^Mover para grupo/ }).click()
+    await tools.getByRole('option', { name: target.name, exact: true }).click()
     await choose('root').click()
     await tree.getByRole('button', { name: COPY.scene.hide('root'), exact: true }).click()
     await expect(choose('cylinder')).toBeHidden()
@@ -150,7 +151,7 @@ for (const theme of ['light', 'dark']) {
     expect((await snapshot(page)).nodes).toEqual(grouped.nodes)
     await expect(page.getByText('Salvo', { exact: true })).toBeVisible()
     await page.reload()
-    await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+    await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
     const restored = await snapshot(page)
     const canonical = readSceneDocument(grouped)
     if (canonical.status !== 'valid') throw new Error('Invalid saved project')

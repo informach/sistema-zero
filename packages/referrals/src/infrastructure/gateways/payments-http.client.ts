@@ -28,11 +28,11 @@ export class PaymentsHttpClient implements PaymentsClient {
     return createdAt
   }
 
-  async listPaidOfferIds(input: {
+  async readPaidHistory(input: {
     email: string
     before: Date
     excludePaymentId: string
-  }): Promise<string[]> {
+  }): Promise<{ offerIds: string[]; hasFamilyBase: boolean }> {
     const query = new URLSearchParams({
       email: input.email,
       before: input.before.toISOString(),
@@ -51,7 +51,9 @@ export class PaymentsHttpClient implements PaymentsClient {
     const body = (await res.json()) as Record<string, unknown>
     if (!Array.isArray(body.offerIds) || body.offerIds.some((id) => typeof id !== 'string'))
       throw new Error('payments: offerIds ausente/inválido na resposta')
-    return body.offerIds as string[]
+    if (typeof body.hasFamilyBase !== 'boolean')
+      throw new Error('payments: histórico da base familiar ausente/inválido')
+    return { offerIds: body.offerIds as string[], hasFamilyBase: body.hasFamilyBase }
   }
 
   async getPayment(paymentId: string): Promise<PaymentSnapshot | null> {

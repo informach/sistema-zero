@@ -1,0 +1,131 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-04-bloco",
+  "title": "A parte que recomeça",
+  "blocks": [
+    {
+      "key": "video-4-ideia",
+      "plannedVideo": "Título: O pedacinho que volta\n\nFala integral e direção visual no roteiro 04-bloco.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-4-exemplo",
+      "plannedVideo": "Título: Um ritmo com o corpo\n\nFala integral e direção visual no roteiro 04-bloco.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: falar e fazer junto ajuda a sentir o pedacinho que volta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Palma, mesa, palma, mesa... Qual gesto vem agora?",
+                "hints": [
+                  "Fale junto: palma, toque, palma, toque... e agora?",
+                  "Depois, toque nas duas figuras que recomeçam: palma e toque."
+                ],
+                "config": {
+                  "mechanic": "aula_bloco",
+                  "momento": 1,
+                  "fila": ["palma", "toque", "palma", "toque"],
+                  "bandeja": ["palma", "toque"]
+                },
+                "solution": {
+                  "mechanic": "aula_bloco",
+                  "certo": "palma",
+                  "bloco": 2,
+                  "proximo": "Isso, palma! Agora toque na parte que recomeça.",
+                  "explanation": "Palma e toque: é a parte que recomeça!"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Sol, lua, sol, lua, sol... Qual vem agora?",
+                "hints": [
+                  "Fale junto: sol, lua, sol, lua, sol... e agora?",
+                  "A parte que recomeça vai até antes de voltar o sol."
+                ],
+                "config": {
+                  "mechanic": "aula_bloco",
+                  "momento": 2,
+                  "fila": ["sol", "lua", "sol", "lua", "sol"],
+                  "bandeja": ["sol", "lua"],
+                  "cartas": [1, 2, 3]
+                },
+                "solution": {
+                  "mechanic": "aula_bloco",
+                  "certo": "lua",
+                  "bloco": 2,
+                  "proximo": "Isso, lua! Quantas figuras tem a parte que recomeça?",
+                  "explanation": "Sol e lua: duas figuras que recomeçam. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O pedacinho que volta",
+      "objective": "Encontrar a parte que recomeça numa sequência e dizer o que vem depois.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Um ritmo com o corpo",
+      "objective": "Encontrar a parte que recomeça numa sequência e dizer o que vem depois.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Encontrar a parte que recomeça numa sequência e dizer o que vem depois.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

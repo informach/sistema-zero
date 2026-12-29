@@ -1,0 +1,60 @@
+{
+  "biblioteca": "computacao-faisca-intermediario",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-faisca-intermediario-batida",
+      "titulo": "A batida que volta",
+      "ilha": 1,
+      "desafio": false,
+      "bncc": ["EI03CO01", "EI03CO04"],
+      "rodadas": ["Monte a batida", "Repita duas vezes", "Mude o primeiro som"]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-faisca-intermediario-luzes",
+      "titulo": "Luzes da festa",
+      "ilha": 1,
+      "desafio": false,
+      "bncc": ["EI03CO01"],
+      "rodadas": ["Complete a fila", "Descubra a luz que falta", "Monte as luzes da festa"]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-faisca-intermediario-campainha",
+      "titulo": "A campainha",
+      "ilha": 2,
+      "desafio": false,
+      "bncc": ["EI03CO08"],
+      "rodadas": ["Toque na porta", "Chame pela tela", "Encontre o botão novo"]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-faisca-intermediario-som",
+      "titulo": "Um som de dois jeitos",
+      "ilha": 2,
+      "desafio": false,
+      "bncc": ["EI03CO09"],
+      "rodadas": ["Toque na tela", "Aperte uma tecla", "Troque de aparelho"]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-faisca-intermediario-pausa",
+      "titulo": "Pausa combinada",
+      "ilha": 3,
+      "desafio": false,
+      "bncc": ["EI03CO11"],
+      "rodadas": ["Apoie os pés", "Arrume a tela", "Faça uma pausa"]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-faisca-intermediario-recado",
+      "titulo": "O recado viajou",
+      "ilha": 3,
+      "desafio": true,
+      "bncc": ["EF01CO04", "EI03CO01"],
+      "rodadas": ["Guarde o desenho", "Ache o recado", "Envie com sons"]
+    }
+  ]
+}

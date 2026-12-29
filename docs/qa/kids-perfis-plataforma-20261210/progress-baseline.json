@@ -1,0 +1,22 @@
+{
+  "kind": "authenticated-progress-baseline",
+  "capturedOn": "2026-12-10",
+  "commit": "3adf1b9eb6edae1fc435754bf6518530100a6c7c",
+  "scope": "Existing authorized learner, read-only UI; no names or identifiers recorded",
+  "status": 200,
+  "finalPath": "/perfil",
+  "values": [
+    {
+      "label": "XP desde o começo",
+      "value": "145"
+    },
+    {
+      "label": "moedas Zappy",
+      "value": "75"
+    },
+    {
+      "label": "trilhas completas",
+      "value": "0"
+    }
+  ]
+}

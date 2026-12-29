@@ -1,8 +1,10 @@
+import copies3D from './pro-3d-copies.generated.json' with { type: 'json' }
 import type { StudioProPlatformFiles } from './pro-build'
 import {
   STUDIO_PRO_ENGINE_COPIES,
   STUDIO_PRO_ENGINE_EQUIVALENT_COPIES,
 } from './pro-engine-copies.generated'
+import multiplayerLoaders from './pro-multiplayer-loaders.generated.json' with { type: 'json' }
 
 /**
  * As cópias do motor 2D que a conversão para o Pro escreve como arquivo do projeto
@@ -60,5 +62,32 @@ export function studioProEnginePlatformFiles(
   )
 }
 
-/** Os arquivos da plataforma que todo host reconhece num Pro JavaScript: as cópias publicadas do motor. */
-export const STUDIO_PRO_PLATFORM_FILES: StudioProPlatformFiles = studioProEnginePlatformFiles()
+/** Cópias 3D reconhecidas para o orçamento, sem habilitar a atualização de motores ou a partida online. */
+export const STUDIO_PRO_3D_PLATFORM_FILES = {
+  'src/converted/sz-ext/game-3d.js': copies3D['game-3d'],
+  'src/converted/sz-ext/game-3d-advanced.js': copies3D['game-3d-advanced'],
+  'src/converted/sz-ext/world-3d.js': copies3D['world-3d'],
+  'src/converted/sz-ext/molda-cenarios.js': copies3D['molda-cenarios'],
+} satisfies StudioProPlatformFiles
+
+/**
+ * MP-50: o carregador da partida do Pro (o bootstrap oficial e a variante do motor com a porta
+ * nativa) que a projeção do jogo da partida põe no caminho da cópia do motor, nunca gravado no
+ * projeto. É da plataforma: fica fora do orçamento do autor, como a cópia. Gerado por
+ * `gen:pro-engine-copies` no Estúdio, que monta o carregador; acumula.
+ */
+export const STUDIO_PRO_MULTIPLAYER_LOADERS: StudioProPlatformFiles = multiplayerLoaders
+
+function mergePlatformFiles(...tables: StudioProPlatformFiles[]): StudioProPlatformFiles {
+  const merged: Record<string, string[]> = {}
+  for (const table of tables)
+    for (const [path, digests] of Object.entries(table))
+      merged[path] = [...new Set([...(merged[path] ?? []), ...digests])]
+  return merged
+}
+
+export const STUDIO_PRO_PLATFORM_FILES: StudioProPlatformFiles = mergePlatformFiles(
+  studioProEnginePlatformFiles(),
+  STUDIO_PRO_3D_PLATFORM_FILES,
+  STUDIO_PRO_MULTIPLAYER_LOADERS,
+)

@@ -1,0 +1,299 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-20-probabilidade",
+  "title": "Contar chances sem supor igualdade indevida",
+  "blocks": [
+    {
+      "key": "video-20-ideia",
+      "plannedVideo": "Título: Dois anos, metade de chance?\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-20-ideia-1",
+      "plannedVideo": "Título: A tabela de pares ou a árvore\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a chance é casos favoráveis sobre casos possíveis, quando cada peça tem a mesma chance.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração.",
+                "hints": ["Em cima, quantas A; embaixo, quantas peças ao todo."],
+                "config": {
+                  "mechanic": "aula_inv_urna",
+                  "momento": 1,
+                  "urna": "BABBABA",
+                  "primeiraPronta": false,
+                  "plano": ["A 1ª retirada", "A 2ª retirada", "As duas"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Sem devolver a peça, duas A seguidas ficam mais ou menos prováveis do que com a peça devolvida?",
+                    "opcoes": ["Mais prováveis", "Igual", "Menos prováveis"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 3 A e 4 B",
+                    "linhas": [
+                      "A urna tem 3 A e 4 B: 7 peças.",
+                      "1ª ser A: 3 em 7, ou 3/7.",
+                      "A urna continua igual: 2ª ser A, também 3/7.",
+                      "As duas: 3/7 × 3/7 = 9/49."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "São 2 tipos, A e B: 2ª ser A, 1/2.",
+                      "A 1ª A saiu e não voltou: sobram 2 A em 6. 2ª ser A: 2/6.",
+                      "Sobram 6 peças, e ainda 3 A: 2ª ser A, 3/6."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_urna",
+                  "fracoes": [
+                    {
+                      "certo": [3, 7],
+                      "erros": [
+                        {
+                          "fracao": [3, 4],
+                          "fala": "O total são todas as peças, A e B juntas."
+                        },
+                        {
+                          "fracao": [1, 2],
+                          "igual": true,
+                          "fala": "A e B não têm a mesma chance: conte quantas há de cada."
+                        },
+                        {
+                          "fracao": [4, 7],
+                          "fala": "Essas são as B. Em cima vão as A."
+                        }
+                      ],
+                      "outro": "Em cima, quantas A. Embaixo, quantas peças ao todo."
+                    },
+                    {
+                      "certo": [2, 6],
+                      "erros": [
+                        {
+                          "fracao": [3, 7],
+                          "fala": "A A que saiu não voltou: conte de novo as peças da urna."
+                        },
+                        {
+                          "fracao": [3, 6],
+                          "fala": "Uma A saiu: conte as A que sobraram."
+                        },
+                        {
+                          "fracao": [2, 7],
+                          "fala": "A peça saiu: agora há menos peças na urna."
+                        }
+                      ],
+                      "outro": "Conte só o que ficou na urna: as A em cima, todas embaixo."
+                    },
+                    {
+                      "certo": [6, 42],
+                      "erros": [
+                        {
+                          "fracao": [9, 49],
+                          "igual": true,
+                          "fala": "A 2ª chance não é a mesma da 1ª: a urna mudou."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! 3/7 × 2/6 = 6/42, ou 1/7. Bem menos que tirar uma A só.",
+                  "previsao": 2,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: 3 A mais 4 B dão 7 peças.",
+                      "Esta está certa: são 3 A entre 7 peças.",
+                      "",
+                      "Multiplicar está certo. O 3/7 de novo vem do erro de antes: procure."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "São 2 tipos, mas não com a mesma chance: na urna há mais B que A.",
+                      "Isso! 3/7 × 2/6 = 6/42, ou 1/7. Bem menos que tirar uma A só.",
+                      "A 1ª peça que saiu foi uma A. Conte de novo as A que sobraram."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: depois da primeira retirada, conte de novo a urna que sobrou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 5 A e 5 B, e a chance da 1ª já está pronta. Tire uma A da urna.",
+                "hints": ["Tire uma A e conte de novo o que sobrou na urna."],
+                "config": {
+                  "mechanic": "aula_inv_urna",
+                  "momento": 2,
+                  "urna": "ABBABAABBA",
+                  "primeiraPronta": true,
+                  "plano": ["Tirar uma A", "A 2ª retirada", "As duas"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "5 A e 5 B, metade de cada. A chance de duas A é 1/4?",
+                    "opcoes": ["É 1/4", "Menos que 1/4"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 5 A e 5 B",
+                    "linhas": [
+                      "A urna tem 5 A e 5 B: 10 peças.",
+                      "Metade de cada, então cada retirada é 1/2.",
+                      "1ª ser A: 1/2. 2ª ser A: 1/2.",
+                      "As duas: 1/2 × 1/2 = 1/4."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Só a 1ª é 1/2. Depois de tirar uma A, sobram 4 A em 9: 4/9.",
+                      "Nada: com metade de cada, tanto faz a retirada.",
+                      "Testei 10 vezes e deu perto de 1/4: está certo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_urna",
+                  "fracoes": [
+                    {
+                      "certo": [5, 10]
+                    },
+                    {
+                      "certo": [4, 9],
+                      "erros": [
+                        {
+                          "fracao": [1, 2],
+                          "igual": true,
+                          "fala": "A A que saiu não voltou: não é mais metade."
+                        },
+                        {
+                          "fracao": [5, 9],
+                          "fala": "Uma A saiu: conte as A que sobraram."
+                        },
+                        {
+                          "fracao": [4, 10],
+                          "fala": "A peça saiu: agora há menos peças na urna."
+                        }
+                      ],
+                      "outro": "Conte só o que ficou na urna: as A em cima, todas embaixo."
+                    },
+                    {
+                      "certo": [20, 90],
+                      "erros": [
+                        {
+                          "fracao": [1, 4],
+                          "igual": true,
+                          "fala": "Na 2ª retirada não é mais metade: a urna mudou."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "5/10 × 4/9 = 20/90, ou 2/9. Menos que 1/4!",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: 5 A mais 5 B dão 10 peças.",
+                      "",
+                      "A 1ª, 5/10 = 1/2, está certa. A 2ª vem do erro de antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "5/10 × 4/9 = 20/90, ou 2/9. Menos que 1/4!",
+                      "Não tanto faz: depois da 1ª A, a urna tem 4 A e 5 B.",
+                      "Poucos testes variam. Conte a urna depois da 1ª A."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-20-conferir",
+      "plannedVideo": "Título: Revisão com critério: a urna que sobrou\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dois anos, metade de chance?",
+      "objective": "Calcular a chance de duas retiradas seguidas sem reposição como o produto da chance da primeira pela da segunda, contando de novo a urna depois da primeira, e explicar por que dois tipos de peça não querem dizer metade de chance para cada um.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A tabela de pares ou a árvore",
+      "objective": "Calcular a chance de duas retiradas seguidas sem reposição como o produto da chance da primeira pela da segunda, contando de novo a urna depois da primeira, e explicar por que dois tipos de peça não querem dizer metade de chance para cada um.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular a chance de duas retiradas seguidas sem reposição como o produto da chance da primeira pela da segunda, contando de novo a urna depois da primeira, e explicar por que dois tipos de peça não querem dizer metade de chance para cada um.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: a urna que sobrou",
+      "objective": "Calcular a chance de duas retiradas seguidas sem reposição como o produto da chance da primeira pela da segunda, contando de novo a urna depois da primeira, e explicar por que dois tipos de peça não querem dizer metade de chance para cada um.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-20-ideia-2",
+    "video-20-ideia-3",
+    "video-20-ideia-4",
+    "video-20-ideia-5"
+  ]
+}

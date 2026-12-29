@@ -1,0 +1,1936 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-rio",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "andou de casa",
+          "offset": 0.42,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "andou de casa",
+          "offset": 0.92,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "andou de casa",
+          "offset": 1.44,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "agora quem vai",
+          "offset": 0.22,
+          "vez": 1
+        },
+        "efeito": "jardim",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "é a debinha",
+          "offset": 0.64,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "pedra do começo",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "cada pezinho",
+          "offset": 0.3,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "cada pezinho",
+          "offset": 0.78,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "é um pulo",
+          "offset": 0.16,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "nesta aqui",
+          "offset": 0.14,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "primeiro pulo",
+          "offset": 0,
+          "vez": 1
+        },
+        "efeito": "trilha",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "um dois três três pulos",
+          "offset": 0.17,
+          "vez": 1
+        },
+        "efeito": "pedra",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "dois três três pulos",
+          "offset": 0.17,
+          "vez": 1
+        },
+        "efeito": "pedra",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "três três pulos",
+          "offset": 0.17,
+          "vez": 1
+        },
+        "efeito": "pedra",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "dar um pulo para a pedra",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "trilha",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "ela chegou",
+          "offset": 0.74,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "a placa mudou",
+          "offset": 0.44,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "dois pezinhos",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "dois pezinhos",
+          "offset": 0.6,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.42
+      }
+    ],
+    "ambiente": "nenhum"
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 430,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 620,
+      "y": 150,
+      "escala": 1.4
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Três pezinhos! Vou dar três pulos!",
+      "tomada": "fala-debinha-matematica-6"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ler na placa quantos pulos a Debinha vai dar",
+      "ilustracao": "placa-2"
+    },
+    {
+      "acao": "Contar cada chegada em uma pedra vizinha",
+      "ilustracao": "selo1-4"
+    },
+    {
+      "acao": "Avançar dois espaços a partir da bandeira",
+      "ilustracao": "menina-desafio"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-1",
+      "arte": "faisca-mat-atelie",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora quem vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "fundoIntegral": true
+    },
+    {
+      "id": "quadro-1",
+      "arte": "faisca-mat-trilha-quadro",
+      "x": 776.8,
+      "y": 213.4,
+      "escala": 0.58,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora quem vai",
+        "offset": 0.18,
+        "vez": 1
+      }
+    },
+    {
+      "id": "bandeira-1",
+      "arte": "faisca-mat-trilha-bandeira",
+      "x": 848.72,
+      "y": 470.92,
+      "escala": 0.58,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora quem vai",
+        "offset": 0.18,
+        "vez": 1
+      }
+    },
+    {
+      "id": "arco1-1",
+      "arte": "faisca-mat-trilha-arco-1",
+      "x": 903.24,
+      "y": 385.08,
+      "escala": 0.58,
+      "entrada": "fixa",
+      "de": {
+        "fala": "andou de casa",
+        "offset": 0.0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora quem vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "tracarS": 0.4
+    },
+    {
+      "id": "arco2-1",
+      "arte": "faisca-mat-trilha-arco-2",
+      "x": 1023.88,
+      "y": 349.12,
+      "escala": 0.58,
+      "entrada": "fixa",
+      "de": {
+        "fala": "andou de casa",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora quem vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "tracarS": 0.4
+    },
+    {
+      "id": "arco3-1",
+      "arte": "faisca-mat-trilha-arco-3",
+      "x": 1167.72,
+      "y": 349.12,
+      "escala": 0.58,
+      "entrada": "fixa",
+      "de": {
+        "fala": "andou de casa",
+        "offset": 1.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora quem vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "tracarS": 0.4
+    },
+    {
+      "id": "pino-1",
+      "arte": "faisca-mat-trilha-pino",
+      "x": 873.08,
+      "y": 476.72,
+      "escala": 0.58,
+      "entrada": "fixa",
+      "ate": {
+        "fala": "agora quem vai",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 893.19,
+          "y": 424.39,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.07,
+            "vez": 1
+          },
+          "x": 913.29,
+          "y": 386.73,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.14,
+            "vez": 1
+          },
+          "x": 933.4,
+          "y": 363.74,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.21,
+            "vez": 1
+          },
+          "x": 953.51,
+          "y": 355.41,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.28,
+            "vez": 1
+          },
+          "x": 973.61,
+          "y": 361.75,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.35,
+            "vez": 1
+          },
+          "x": 993.72,
+          "y": 382.76,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.5,
+            "vez": 1
+          },
+          "x": 1017.69,
+          "y": 340.1,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.57,
+            "vez": 1
+          },
+          "x": 1041.67,
+          "y": 312.11,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.64,
+            "vez": 1
+          },
+          "x": 1065.64,
+          "y": 298.78,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.71,
+            "vez": 1
+          },
+          "x": 1089.61,
+          "y": 300.12,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.78,
+            "vez": 1
+          },
+          "x": 1113.59,
+          "y": 316.13,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 0.85,
+            "vez": 1
+          },
+          "x": 1137.56,
+          "y": 346.8,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 1.02,
+            "vez": 1
+          },
+          "x": 1161.73,
+          "y": 314.58,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 1.09,
+            "vez": 1
+          },
+          "x": 1185.89,
+          "y": 297.03,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 1.16,
+            "vez": 1
+          },
+          "x": 1210.06,
+          "y": 294.14,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 1.23,
+            "vez": 1
+          },
+          "x": 1234.23,
+          "y": 305.92,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 1.3,
+            "vez": 1
+          },
+          "x": 1258.39,
+          "y": 332.37,
+          "duracao": 0.0692,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "andou de casa",
+            "offset": 1.37,
+            "vez": 1
+          },
+          "x": 1282.56,
+          "y": 373.48,
+          "duracao": 0.0692,
+          "arco": 0
+        }
+      ],
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "rio",
+      "arte": "faisca-mat-rio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "placa-2",
+      "arte": "faisca-mat-rio-placa-3",
+      "x": 70,
+      "y": 50,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "agora quem vai",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "três pezinhos vou dar",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "pedra0",
+      "arte": "faisca-mat-rio-pedra-comeco",
+      "x": 167,
+      "y": 700,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "pedra1",
+      "arte": "faisca-mat-rio-pedra",
+      "x": 437,
+      "y": 700,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "pedra2",
+      "arte": "faisca-mat-rio-pedra",
+      "x": 707,
+      "y": 700,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "pedra3",
+      "arte": "faisca-mat-rio-pedra",
+      "x": 977,
+      "y": 700,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "pedra4",
+      "arte": "faisca-mat-rio-pedra",
+      "x": 1247,
+      "y": 700,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "pedra5",
+      "arte": "faisca-mat-rio-pedra",
+      "x": 1517,
+      "y": 700,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "rio-bandeira",
+      "arte": "faisca-mat-rio-bandeira",
+      "x": 109,
+      "y": 446,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "bandeira",
+          "offset": 0.16,
+          "vez": 1
+        },
+        {
+          "fala": "na pedra do começo",
+          "offset": 0.3,
+          "vez": 2
+        }
+      ]
+    },
+    {
+      "id": "anel0-2",
+      "arte": "faisca-mat-rio-anel",
+      "x": 149,
+      "y": 688,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "pedra do começo",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "três pezinhos vou dar",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "pe1-2",
+      "arte": "faisca-mat-rio-pezinho",
+      "x": 210,
+      "y": 66,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "cada pezinho",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "três pezinhos vou dar",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "pe2-2",
+      "arte": "faisca-mat-rio-pezinho",
+      "x": 314,
+      "y": 66,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "cada pezinho",
+        "offset": 0.78,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "três pezinhos vou dar",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "pe3-2",
+      "arte": "faisca-mat-rio-pezinho",
+      "x": 418,
+      "y": 66,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "é um pulo",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "três pezinhos vou dar",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "placa-3",
+      "arte": "faisca-mat-rio-placa-3",
+      "x": 1040,
+      "y": 176,
+      "escala": 1.3,
+      "entrada": "fixa",
+      "de": {
+        "fala": "três pezinhos vou dar",
+        "offset": -0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "em que pedra",
+        "offset": 0.24,
+        "vez": 1
+      }
+    },
+    {
+      "id": "placa-4",
+      "arte": "faisca-mat-rio-placa-3",
+      "x": 70,
+      "y": 50,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "em que pedra",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "anel1-4",
+      "arte": "faisca-mat-rio-anel",
+      "x": 419,
+      "y": 688,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "nesta aqui",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na pedra do começo",
+        "offset": 0.02,
+        "vez": 2
+      },
+      "frente": true
+    },
+    {
+      "id": "mostra1-4",
+      "arte": "faisca-mat-rio-arco",
+      "x": 291,
+      "y": 486,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "primeiro pulo",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na pedra do começo",
+        "offset": 0.02,
+        "vez": 2
+      },
+      "frente": true,
+      "tracarS": 0.6
+    },
+    {
+      "id": "anel0-4",
+      "arte": "faisca-mat-rio-anel",
+      "x": 149,
+      "y": 688,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "na pedra do começo",
+        "offset": 0.24,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "conte com a debinha",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "chegada-4",
+      "arte": "faisca-mat-rio-pedra-chegada",
+      "x": 977,
+      "y": 700,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "três três pulos",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "arco1-4",
+      "arte": "faisca-mat-rio-arco",
+      "x": 291,
+      "y": 486,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "um dois três três pulos",
+        "offset": -0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "tracarS": 0.5
+    },
+    {
+      "id": "arco2-4",
+      "arte": "faisca-mat-rio-arco",
+      "x": 561,
+      "y": 486,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "dois três três pulos",
+        "offset": -0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "tracarS": 0.5
+    },
+    {
+      "id": "arco3-4",
+      "arte": "faisca-mat-rio-arco",
+      "x": 831,
+      "y": 486,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "três três pulos",
+        "offset": -0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "tracarS": 0.5
+    },
+    {
+      "id": "ouro3-4",
+      "arte": "faisca-mat-rio-arco-ouro",
+      "x": 831,
+      "y": 486,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "dar um pulo para a pedra",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true,
+      "tracarS": 1.0
+    },
+    {
+      "id": "velha-5",
+      "arte": "faisca-mat-rio-placa-3",
+      "x": 70,
+      "y": 50,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "a debinha voltou",
+        "offset": -0.42,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a placa mudou",
+        "offset": 0.54,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "placa-5",
+      "arte": "faisca-mat-rio-placa-2",
+      "x": 70,
+      "y": 50,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "a placa mudou",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "pe1-5",
+      "arte": "faisca-mat-rio-pezinho",
+      "x": 210,
+      "y": 66,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "dois pezinhos",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela vai avançar dois",
+        "offset": 0.85,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "pe2-5",
+      "arte": "faisca-mat-rio-pezinho",
+      "x": 314,
+      "y": 66,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "dois pezinhos",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela vai avançar dois",
+        "offset": 0.85,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "placa-6",
+      "arte": "faisca-mat-rio-placa-2",
+      "x": 886,
+      "y": 120,
+      "escala": 1.06,
+      "entrada": "fixa",
+      "de": {
+        "fala": "até onde ela",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "id": "selo1-4",
+      "arte": "faisca-mat-trilha-selo-1",
+      "x": 370.5,
+      "y": 442,
+      "escala": 0.66,
+      "entrada": "crescer",
+      "de": {
+        "fala": "um dois três três pulos",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "selo2-4",
+      "arte": "faisca-mat-trilha-selo-2",
+      "x": 640.5,
+      "y": 442,
+      "escala": 0.66,
+      "entrada": "crescer",
+      "de": {
+        "fala": "dois três três pulos",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "selo3-4",
+      "arte": "faisca-mat-trilha-selo-3",
+      "x": 910.5,
+      "y": 442,
+      "escala": 0.66,
+      "entrada": "crescer",
+      "de": {
+        "fala": "três três pulos",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "menina",
+      "arte": "faisca-mat-rio-debinha",
+      "x": 170.0,
+      "y": 404.5,
+      "escala": 0.5,
+      "entrada": "fixa",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "é a debinha",
+            "offset": 0.18,
+            "vez": 1
+          },
+          "x": 170.0,
+          "y": 370.21,
+          "duracao": 0.0649,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "é a debinha",
+            "offset": 0.2457,
+            "vez": 1
+          },
+          "x": 170.0,
+          "y": 347.36,
+          "duracao": 0.0649,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "é a debinha",
+            "offset": 0.3114,
+            "vez": 1
+          },
+          "x": 170.0,
+          "y": 335.93,
+          "duracao": 0.0649,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "é a debinha",
+            "offset": 0.3771,
+            "vez": 1
+          },
+          "x": 170.0,
+          "y": 335.93,
+          "duracao": 0.0649,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "é a debinha",
+            "offset": 0.4429,
+            "vez": 1
+          },
+          "x": 170.0,
+          "y": 347.36,
+          "duracao": 0.0649,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "é a debinha",
+            "offset": 0.5086,
+            "vez": 1
+          },
+          "x": 170.0,
+          "y": 370.21,
+          "duracao": 0.0649,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "é a debinha",
+            "offset": 0.5743,
+            "vez": 1
+          },
+          "x": 170.0,
+          "y": 404.5,
+          "duracao": 0.0649,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "conte com a debinha",
+            "offset": 1.14,
+            "vez": 1
+          },
+          "x": 203.75,
+          "y": 359.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "conte com a debinha",
+            "offset": 1.2025,
+            "vez": 1
+          },
+          "x": 237.5,
+          "y": 326.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "conte com a debinha",
+            "offset": 1.265,
+            "vez": 1
+          },
+          "x": 271.25,
+          "y": 307.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "conte com a debinha",
+            "offset": 1.3275,
+            "vez": 1
+          },
+          "x": 305.0,
+          "y": 300.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "conte com a debinha",
+            "offset": 1.39,
+            "vez": 1
+          },
+          "x": 338.75,
+          "y": 307.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "conte com a debinha",
+            "offset": 1.4525,
+            "vez": 1
+          },
+          "x": 372.5,
+          "y": 326.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "conte com a debinha",
+            "offset": 1.515,
+            "vez": 1
+          },
+          "x": 406.25,
+          "y": 359.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "conte com a debinha",
+            "offset": 1.5775,
+            "vez": 1
+          },
+          "x": 440.0,
+          "y": 404.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três três pulos",
+            "offset": 0.35,
+            "vez": 1
+          },
+          "x": 473.75,
+          "y": 359.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três três pulos",
+            "offset": 0.4125,
+            "vez": 1
+          },
+          "x": 507.5,
+          "y": 326.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três três pulos",
+            "offset": 0.475,
+            "vez": 1
+          },
+          "x": 541.25,
+          "y": 307.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três três pulos",
+            "offset": 0.5375,
+            "vez": 1
+          },
+          "x": 575.0,
+          "y": 300.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três três pulos",
+            "offset": 0.6,
+            "vez": 1
+          },
+          "x": 608.75,
+          "y": 307.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três três pulos",
+            "offset": 0.6625,
+            "vez": 1
+          },
+          "x": 642.5,
+          "y": 326.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três três pulos",
+            "offset": 0.725,
+            "vez": 1
+          },
+          "x": 676.25,
+          "y": 359.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três três pulos",
+            "offset": 0.7875,
+            "vez": 1
+          },
+          "x": 710.0,
+          "y": 404.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três três pulos",
+            "offset": 0.68,
+            "vez": 1
+          },
+          "x": 743.75,
+          "y": 359.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três três pulos",
+            "offset": 0.7425,
+            "vez": 1
+          },
+          "x": 777.5,
+          "y": 326.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três três pulos",
+            "offset": 0.805,
+            "vez": 1
+          },
+          "x": 811.25,
+          "y": 307.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três três pulos",
+            "offset": 0.8675,
+            "vez": 1
+          },
+          "x": 845.0,
+          "y": 300.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três três pulos",
+            "offset": 0.93,
+            "vez": 1
+          },
+          "x": 878.75,
+          "y": 307.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três três pulos",
+            "offset": 0.9925,
+            "vez": 1
+          },
+          "x": 912.5,
+          "y": 326.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três três pulos",
+            "offset": 1.055,
+            "vez": 1
+          },
+          "x": 946.25,
+          "y": 359.0,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três três pulos",
+            "offset": 1.1175,
+            "vez": 1
+          },
+          "x": 980.0,
+          "y": 404.5,
+          "duracao": 0.0617,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela chegou",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 980.0,
+          "y": 374.13,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela chegou",
+            "offset": 0.3629,
+            "vez": 1
+          },
+          "x": 980.0,
+          "y": 353.89,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela chegou",
+            "offset": 0.4257,
+            "vez": 1
+          },
+          "x": 980.0,
+          "y": 343.77,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela chegou",
+            "offset": 0.4886,
+            "vez": 1
+          },
+          "x": 980.0,
+          "y": 343.77,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela chegou",
+            "offset": 0.5514,
+            "vez": 1
+          },
+          "x": 980.0,
+          "y": 353.89,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela chegou",
+            "offset": 0.6143,
+            "vez": 1
+          },
+          "x": 980.0,
+          "y": 374.13,
+          "duracao": 0.0621,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "ela chegou",
+            "offset": 0.6771,
+            "vez": 1
+          },
+          "x": 980.0,
+          "y": 404.5,
+          "duracao": 0.0621,
+          "arco": 0
+        }
+      ],
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ajustarAoRitmoDaFala": true
+    },
+    {
+      "id": "menina-desafio",
+      "arte": "faisca-mat-rio-debinha-b",
+      "x": 170.0,
+      "y": 404.5,
+      "escala": 0.5,
+      "entrada": "fixa",
+      "frente": true,
+      "de": {
+        "fala": "a debinha voltou",
+        "offset": -0.42,
+        "vez": 1
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.34,
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "três pezinhos vou dar",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.1
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "vou dar três",
+        "offset": 0.42,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.1
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.25
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "leve a debinha",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.7
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "placa-2",
+            "anel0-2",
+            "pe1-2",
+            "pe2-2",
+            "pe3-2",
+            "debinha-crianca",
+            "rio",
+            "pedra0",
+            "pedra1",
+            "pedra2",
+            "pedra3",
+            "pedra4",
+            "pedra5",
+            "rio-bandeira",
+            "menina",
+            "menina-desafio"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -276.707,
+          "dy": -72.897,
+          "escala": 1.5086
+        }
+      ],
+      "ate": {
+        "fala": "agora quem vai",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "rio",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["fundo-1", "quadro-1", "bandeira-1", "arco1-1", "arco2-1", "arco3-1", "pino-1"],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "agora quem vai",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na pedra do começo",
+        "offset": -0.3,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pedra0",
+      "zoom": 1.75,
+      "centroX": 549,
+      "centroY": 600,
+      "entradaS": 0.5,
+      "saidaS": 0,
+      "compor": [],
+      "de": {
+        "fala": "na pedra do começo",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhe a placa",
+        "offset": -0.08,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "placa-2",
+      "zoom": 1.72,
+      "centroX": 559,
+      "centroY": 314,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["placa-3"],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "olhe a placa",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "três pezinhos vou dar",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "placa-2",
+            "anel0-2",
+            "pe1-2",
+            "pe2-2",
+            "pe3-2",
+            "placa-4",
+            "anel1-4",
+            "mostra1-4",
+            "anel0-4",
+            "chegada-4",
+            "menina",
+            "arco1-4",
+            "selo1-4",
+            "arco2-4",
+            "selo2-4",
+            "arco3-4",
+            "selo3-4",
+            "ouro3-4",
+            "helena",
+            "rio",
+            "pedra0",
+            "pedra1",
+            "pedra2",
+            "pedra3",
+            "pedra4",
+            "pedra5",
+            "rio-bandeira",
+            "menina-desafio"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -276.0,
+          "dy": -99.0,
+          "escala": 1.3
+        }
+      ],
+      "de": {
+        "fala": "três pezinhos vou dar",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "em que pedra",
+        "offset": -0.06,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "rio",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["placa-3"],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "em que pedra",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "é nesta aqui",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pedra1",
+      "zoom": 1.55,
+      "centroX": 620,
+      "centroY": 590,
+      "entradaS": 0.5,
+      "saidaS": 0.38,
+      "compor": [],
+      "de": {
+        "fala": "nesta aqui",
+        "offset": 0.52,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "conte com a debinha",
+        "offset": -0.2,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "rio",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [],
+      "de": {
+        "fala": "conte com a debinha",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "avançar um espaço",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pedra3",
+      "zoom": 1.6,
+      "centroX": 960,
+      "centroY": 600,
+      "entradaS": 0.5,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["velha-5", "placa-5", "pe1-5", "pe2-5", "menina-desafio"],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "avançar um espaço",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha voltou",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "rio",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "placa-4",
+            "anel1-4",
+            "mostra1-4",
+            "anel0-4",
+            "chegada-4",
+            "menina",
+            "arco1-4",
+            "selo1-4",
+            "arco2-4",
+            "selo2-4",
+            "arco3-4",
+            "selo3-4",
+            "ouro3-4"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "a debinha voltou",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora são dois",
+        "offset": -0.2,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "placa-5",
+      "zoom": 1.72,
+      "centroX": 559,
+      "centroY": 314,
+      "entradaS": 0.5,
+      "saidaS": 0.38,
+      "compor": [],
+      "de": {
+        "fala": "agora são dois",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela vai avançar dois",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "rio",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["placa-6"],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "ela vai avançar dois",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["velha-5", "placa-5", "pe1-5", "pe2-5", "debinha-crianca", "rio", "menina"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -326.707,
+          "dy": -72.897,
+          "escala": 1.5086
+        },
+        {
+          "ids": [
+            "pedra0",
+            "pedra1",
+            "pedra2",
+            "pedra3",
+            "pedra4",
+            "pedra5",
+            "rio-bandeira",
+            "menina-desafio"
+          ],
+          "dx": 716,
+          "dy": 316,
+          "escala": 0.66
+        }
+      ],
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.02,
+        "vez": 1
+      }
+    }
+  ]
+}

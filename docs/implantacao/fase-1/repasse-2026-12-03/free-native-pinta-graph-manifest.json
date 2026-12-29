@@ -1,0 +1,58 @@
+{
+  "unit":"P1-02 FREE-NATIVE: graph/units Pinta compartilhados por store, preparados sem DI",
+  "status":"Pronto para revisão Root. Não iniciar outra unidade automaticamente. Sem commit/push/produção/ativação.",
+  "fullFiles":[
+    "packages/members/src/domain/creations/learning-creation-context.ts",
+    "packages/members/src/domain/creations/creation-object-state.errors.ts",
+    "packages/members/src/domain/ports/learning-pinta-causal-repository.port.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-pinta-causal.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/pinta-causal-sql-runtime.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/canonical-creation-object-state.ts",
+    "packages/members/tests/support/learning-creation-context-fixture.ts",
+    "packages/members/tests/db/learning-pinta-causal.test.ts"
+  ],
+  "partialOnly":[
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/pinta-causal-store.ts","scope":"Seletor legado/canônico no algoritmo compartilhado, budget por SQL, contexto nominal, chaves canônicas e gate backfill. API antiga de dois argumentos preservada."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/pinta-causal-units.repository.ts","scope":"Mesmas seis operações/algoritmo do grafo por seletor, filtros kind+id+origem; novo caminho usa janela/geração/gate221. Status canônico RR é readonly e projeta expired sem UPDATE."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/pinta-causal-leases.ts","scope":"Seletor explícito e budget opcional propagados; jobs Root têm lease própria e preservam sua API."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/pinta-causal-retirement.ts","scope":"SOMENTE trackPaletteTicket/trackPintaObjects/retirePintaPointer selecionam store/chave canônica. claim/complete legados não alterados."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/creation-sql-store.ts","scope":"creationProtocolObjectKey usa canonicalCreationObjectKey factual para stores canônicos; demais primitivas do checkpoint217 preservadas."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/learning-storage-context.ts","scope":"Budget original explícito já entregue e passagem do4ºarg budget a lockCanonicalLearnerProfile Root. Não incluir outros arquivos Root de extração de locks."},
+    {"file":"packages/members/tests/db/learning-storage-budget.test.ts","scope":"Prova original de budget; fixture de escrita agora insere âncora222 explícita pelo helper."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/learning-creation-context.ts","scope":"Somente export/rename puro creationSubjectBindingHashSql solicitado pelo peer de usage. Implementação/hash igual; não alterar seu contrato histórico."},
+    {"file":"docs/superpowers/plans/2026-12-02-criacoes-livres-por-sujeito.md","scope":"Checkpoint preparado e limites operacionais desta unidade."}
+  ],
+  "contracts": {
+    "context":"LearningCreationContext.capture(CurrentLearningActorContext,clock), privado nominal com #fields; JSON.stringify não revela prova. Mantém origemA, StudyB, fontefinanceiraC e geração factual distintos. restrictUntil apenas reduz o prazo.",
+    "port":"LearningPintaCausalRepository: page/archivePage/galleryPage/item/archiveItem/galleryItem/backfillTicket/backfillAttest/reserve/status/member/attest/abort/commit. DTOs Core, sem import infra no domínio.",
+    "generation":"qualifyCreationSubjectGeneration valida geraçãoUTC6/origem/hash antes da operação; leitura vazia não materializa âncora ou perfil. Escrita INSERT-only nunca readota geração anterior.",
+    "promotable":"assertCanonicalCreationObjectsPromotable(tx,{identity,tool,objectKeys,beforeSql}), sob os mesmos locks quota da promoção/claim. Fila precisa existir sem lockedAt e sem recibo221 do hash/endereço/namespace. Nunca apagar fila/recibo ou limpar lockedAt para promover.",
+    "lease":"Nova operação restringe janela pelo TTL lido sob trava. Timeout statement+lock rearmado pelo mínimo restante; finalguard desfaz publicação/epoch/recibo. ACK committed histórico retorna antes da restrição da intenção antiga, mas continua exigindo sessão e lifecycle atuais.",
+    "legacy":"Construtor antigo continua no store físico antigo e usa o mesmo algoritmo. Não há fallback no construtor nativo; namespace vem do contexto e audience é apenas coordenada de protocolo derivada depois."
+  },
+  "evidence":[
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-pinta-causal-subject-red.log","result":"RED0/1 no algoritmo legado real: cerca do criadorA bloqueava criança atualB."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-pinta-causal-graph-first.log","result":"4pass/21: criançaA/B cercado; adulto/perfil mesmoUUID, endereços e ACK separados; GET sem materialização e UTC6 antirreuso; claim real+recibo221/fila recriada recusam promoção."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-pinta-causal-ttl-red.log","result":"RED0/1 real: pg_locks testemunhou UPDATE bloqueado; depois clock venceu intenção com Auth ainda válido e commit retornou indevidamente committed."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-pinta-causal-graph-green.log","result":"6pass/1fail,39asserts em6,59s. TTL corrigido passou com rollback dos efeitos; também projeções/abort/status passaram. Única falha foi expectativa de teste backfill: nonce alterado conservava época antiga e recebia epoch-changed antes de unverified-content."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-pinta-causal-backfill-final.log","result":"Focal corrigido1pass/3: nonce alterado com época atual recebe unverified-content; ACK do backfill original permanece idempotente. Nenhuma mudança produtiva para esta correção de fixture."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-pinta-causal-storage-budget-final.log","result":"Leitura bloqueada em lifecycle PostgreSQL passou, cancela2015ms sem liberar holder. Escrita falhou só por fixture sem âncora222 antes de atingir seu corpo útil; mantido log sem sobrescrever."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-pinta-causal-storage-budget-write-final.log","result":"Focal escrita1pass/3 após âncora222 explícita: INSERT executado é desfeito pelo novo SQL com timeout restante10ms. Nenhum ajuste produtivo para o FK da fixture."}
+  ],
+  "qualifications": [
+    "Sete corpos graph distintos têm prova GREEN em rodada de6+focal1; não houve uma única execuçãofinal7/0 após o ajuste da fixture.",
+    "Claim/confirm usaram DAO Root/Postgres reais. O teste antecipa notBefore deliberadamente como falha adversarial de calendário para exercitar gate antes do TTL, e não afirma delete realR2.",
+    "Frames da fixture são contratos sintéticos rotulados, validados pelo capturador Core real. Não é prova integrada AuthHTTP/licençaFREE.",
+    "SQL sempre serial/GUID local e teardownDROP; nenhum processo pendente. Biome dos16arquivos e import real da fachada passaram. Tipos pesados/global/build/browser não executados localmente. Snapshot remoto5 antecede esta extração."
+  ],
+  "openBeforeCut": [
+    "Fonte/licençaFREE real V1+sombra viaC e exceção atual da equipe: aplicação/composição seguem Root após revisão, não usar origem de curso como licença de editor.",
+    "Recibo privado/actor factual e janela até todas as assinaturas/PUT/GET/commit no MemberShell; nenhum desses endpoints foi ativado por esta unidade.",
+    "Promotable deve ser ligado por Root a Studio/Palette/copy sob mesmos locks; escritores numéricos/sealed paralelos ainda precisam corte conjunto. Chaves nativas não podem reutilizar fonte histórica.",
+    "Histórico captura/classificação/previsão está preparado; cópia/recuperação dos bytes e manifesto global ainda não foram implementados/qualificados. Source permanece legacy até operação explícita.",
+    "Primitivas plain creation/Studio/paleta anteriores222 ainda precisam geração/contexto factual, não fixtures automáticas, antes da DI.",
+    "Lote máximo2000 não foi medido com fonteAuth real e relógio real. Laços por item podem gastar o orçamento2s; não ativar antes de medição/batching qualificado. As provas atuais usam documentos representativos pequenos.",
+    "Inversas/remaps/concorrência de consumidores preservam algoritmo compartilhado mas não foram requalificadas neste novo store em banco real nesta unidade. Não confundir regressões anteriores pré-extração com essa qualificação.",
+    "PensaU3, aparência/gamificaçãoU4, terminais globais046002/003 e corte inteiroP102 continuam abertos. Esta unidade é preparada semDDLnovo além222/223, semDI e sem produção."
+  ]
+}

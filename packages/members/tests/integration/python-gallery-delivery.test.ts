@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { pythonGalleryFixture as setup } from '../fakes/python-gallery'
+import { LEARNING_TEST_INTERNAL_TOKEN } from '../helpers'
 
 test.each([
   'unknown',
@@ -32,6 +33,44 @@ test.each([
     expect(f.source.requests).toEqual([])
     expect(f.inspected()).toBe(0)
     expect(await f.saved()).toBeNull()
+  } finally {
+    f.source.close()
+  }
+})
+
+test('Python gallery commit refuses the former call: no internal origin, or a bare owner instead of the delivery actor', async () => {
+  const f = await setup('pro')
+  try {
+    const commit = (headers: Record<string, string>, actor: unknown) =>
+      f.app.handle(
+        new Request(
+          `http://localhost/members/internal/lessons/${f.lessonId}/blocks/${f.blockId}/gallery-commit`,
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify({
+              actor,
+              input: f.input,
+              projectForChecks: f.reference,
+              copyGeneration: f.plan.copyGeneration,
+            }),
+          },
+        ),
+      )
+    const origin = {
+      'x-consumer-id': 'member-shell',
+      'x-internal-token': LEARNING_TEST_INTERNAL_TOKEN,
+    }
+    expect((await commit({ 'x-consumer-id': 'member-shell' }, f.deliveryActor)).status).toBe(401)
+    expect(
+      (await commit({ 'x-internal-token': LEARNING_TEST_INTERNAL_TOKEN }, f.deliveryActor)).status,
+    ).toBe(401)
+    expect((await commit(origin, f.actor)).status).toBe(400)
+    expect(f.source.requests).toEqual([])
+    expect(f.inspected()).toBe(0)
+    expect(await f.saved()).toBeNull()
+    expect((await commit(origin, f.deliveryActor)).status).toBe(200)
+    expect(await f.saved()).not.toBeNull()
   } finally {
     f.source.close()
   }

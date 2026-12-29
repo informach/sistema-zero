@@ -18,13 +18,12 @@ import { toast } from 'sonner'
 import type { RankingListResponse, RankingListRow } from '@/app/api/admin/ranking/route'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
-import { AlunosTabs } from '@/components/admin/section-tabs'
+import { FamiliasTabs } from '@/components/admin/section-tabs'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { type ApiError, apiGet } from '@/lib/api'
 import { relativeCivilDayLabel } from '@/lib/format'
 import { createForegroundPriority, runLatestForeground } from '@/lib/latest-wins'
 import { COMMUNITY_NAMES, type Platform } from '@/lib/platform'
-import { STUDENT_RANK_LABELS } from '@/lib/student-rank'
 
 const LIMIT = 20
 
@@ -83,7 +82,7 @@ export function RankingContent({ platform }: { platform: Platform }) {
         title="Alunos"
         description={`Quem mais juntou XP na ${COMMUNITY_NAMES[platform]}, do primeiro lugar para baixo.`}
       />
-      <AlunosTabs />
+      <FamiliasTabs />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
@@ -119,23 +118,22 @@ export function RankingContent({ platform }: { platform: Platform }) {
             <TableRow>
               <TableHead className="w-24">Posição</TableHead>
               <TableHead>{platform === 'kids' ? 'Criança' : 'Aluno'}</TableHead>
-              <TableHead>Nível</TableHead>
               <TableHead>XP acumulado</TableHead>
               <TableHead>Última atividade</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableSkeletonRows columns={5} />
+              <TableSkeletonRows columns={4} />
             ) : loadFailed && items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5}>
+                <TableCell colSpan={4}>
                   <LoadError what="o ranking" onRetry={() => void load()} />
                 </TableCell>
               </TableRow>
             ) : items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5}>
+                <TableCell colSpan={4}>
                   {q.trim() ? (
                     <EmptyState
                       title="Ninguém com esse nome no ranking."
@@ -185,11 +183,6 @@ function RankingRow({ item, kids }: { item: RankingListRow; kids: boolean }) {
             </span>
           </span>
         </Link>
-      </TableCell>
-      <TableCell>
-        {item.levelSlug === null
-          ? 'Indisponível'
-          : (STUDENT_RANK_LABELS[item.levelSlug] ?? item.levelSlug)}
       </TableCell>
       <TableCell className="font-medium tabular-nums">
         {item.xp.toLocaleString('pt-BR')} XP

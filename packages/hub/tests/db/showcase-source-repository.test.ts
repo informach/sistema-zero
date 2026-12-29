@@ -92,6 +92,7 @@ describe.skipIf(!databaseUrl)('identidade do projeto no Mural (PostgreSQL)', () 
     expect((await repo.findShowcaseBySourceKey(key))?.id).toBe(second.id)
 
     const updated = await repo.updateShowcaseThread({
+      expectedChannelId: channelId,
       authorId: author,
       sourceKey: key,
       playId: second.playId!,
@@ -111,6 +112,7 @@ describe.skipIf(!databaseUrl)('identidade do projeto no Mural (PostgreSQL)', () 
     })
     expect(
       await repo.updateShowcaseThread({
+        expectedChannelId: channelId,
         authorId: randomUUID(),
         sourceKey: key,
         playId: second.playId!,
@@ -136,5 +138,27 @@ describe.skipIf(!databaseUrl)('identidade do projeto no Mural (PostgreSQL)', () 
     // A chave já é de outro post: o índice único não deixa dois posts representarem o projeto.
     expect((await repo.adoptShowcaseSource(author, other.playId!, key))?.id).toBe(legacy.id)
     expect(await repo.touchShowcaseGame(author, legacy.playId!, later)).toBe(true)
+  })
+
+  test('Meu acervo: as chaves do próprio autor numa consulta só, sem post apagado', async () => {
+    const { channelId, repo } = await wall()
+    const author = randomUUID(),
+      stranger = randomUUID()
+    const [k1, k2, k3, k4] = [1, 2, 3, 4].map(() => randomUUID().replaceAll('-', ''))
+    const mine = (await repo.createShowcaseThread(post(channelId, author, k1!))).thread
+    const gone = (await repo.createShowcaseThread(post(channelId, author, k2!))).thread
+    await repo.setThreadStatus(gone.id, 'deleted', ['visible'], later)
+    await repo.createShowcaseThread(post(channelId, stranger, k3!))
+    const rows = await repo.findShowcaseSourcesByKeys(author, [k1!, k2!, k3!, k4!])
+    expect(rows).toEqual([
+      {
+        sourceKey: k1!,
+        threadId: mine.id,
+        channelId,
+        playId: mine.playId,
+        status: mine.status,
+      },
+    ])
+    expect(await repo.findShowcaseSourcesByKeys(author, [])).toEqual([])
   })
 })

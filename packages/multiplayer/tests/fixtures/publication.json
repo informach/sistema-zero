@@ -1,0 +1,9 @@
+{
+  "publicationId": "847b710a-725e-4c5c-a1f0-000000000004",
+  "revision": "fixture-r1",
+  "accountId": "847b710a-725e-4c5c-a1f0-000000000001",
+  "profileId": "847b710a-725e-4c5c-a1f0-000000000002",
+  "audience": "kids",
+  "ownershipVersion": 1,
+  "space": { "kind": "public", "id": null }
+}

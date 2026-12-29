@@ -1,0 +1,57 @@
+---
+// Uma porta do pacote da família: o alto e as seções na ordem da porta, depois o quadro único.
+import { assinarHref, type FamiliaPorta, PORTAS } from '../../content/familia-portas'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Footer from '../Footer.astro'
+import QuadroDoPacote from './QuadroDoPacote.astro'
+
+interface Props {
+  porta: FamiliaPorta
+  communityUrl: string
+}
+const { porta, communityUrl } = Astro.props
+const t = PORTAS[porta]
+const links = {
+  mensal: assinarHref({ communityUrl, porta, plano: 'mensal' }),
+  anual: assinarHref({ communityUrl, porta, plano: 'anual' }),
+}
+---
+
+<BaseLayout title={t.tituloDaPagina} description={t.descricao} noindex htmlClass="theme-kids">
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-5xl items-center px-4 py-4">
+      <a href="/" class="inline-flex" aria-label="Sistema Zero">
+        <img
+          src="/img/logo-sistema-zero.svg"
+          alt="Sistema Zero"
+          class="h-3.5 w-auto sm:h-4"
+          decoding="async"
+        />
+      </a>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:pt-12" data-porta={porta}>
+    <p class="text-sm font-bold text-muted">{t.sobretitulo}</p>
+    <h1 class="mt-2 text-3xl font-extrabold leading-tight text-ink sm:text-5xl">{t.titulo}</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{t.texto}</p>
+    <a class="btn btn-primary mt-6 inline-flex" href="#pacote" data-analytics-id={`familia-${porta}-ver-pacote`}>
+      {t.botao}
+    </a>
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      {
+        t.secoes.map((secao) => (
+          <section aria-labelledby={`secao-${secao.id}`} class="rounded-2xl border border-line p-6">
+            <h2 id={`secao-${secao.id}`} class="text-xl font-extrabold text-ink">
+              {secao.titulo}
+            </h2>
+            <p class="mt-2 leading-relaxed text-muted">{secao.texto}</p>
+          </section>
+        ))
+      }
+    </div>
+    <div class="mt-12">
+      <QuadroDoPacote links={links} />
+    </div>
+  </main>
+  <Footer audience="kids" />
+</BaseLayout>

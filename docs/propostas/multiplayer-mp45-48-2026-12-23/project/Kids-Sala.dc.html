@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criança: na sala, esperando começar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:#0f1a33;background:#eef3fa}
+a{color:#1b5cf3}a:hover{color:#164cca}
+.card{border:1px solid #d6deea;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(15,26,51,.06),0 4px 14px rgba(15,26,51,.06)}
+.kicker{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#46536e}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid transparent;font:inherit;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap}
+.cta{background:#1b5cf3;color:#fff}.out{background:#fff;border-color:#c3cedf;color:#0f1a33}.perigo{background:#fff;border-color:#e6b3af;color:#b42f27}.quieto{background:transparent;color:#1b5cf3;padding:0 10px}
+.flat{border-radius:14px;background:#e3eaf4}.muted{color:#46536e}
+.sw{position:relative;flex:none;width:44px;height:26px;border-radius:99px;background:#c3cedf}.sw.on{background:#157a45}.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff}.sw.on i{left:21px}
+.kb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:16px;border:2px solid #c3cedf;background:#fff;color:#0f1a33;font:inherit;font-size:17px;font-weight:800;box-shadow:0 4px 0 #c3cedf;cursor:pointer;white-space:nowrap}
+.kb.cta{background:#1b5cf3;border-color:#1b5cf3;color:#fff;box-shadow:0 4px 0 #0f3fb0}
+.kb.perigo{border-color:#e6b3af;color:#b42f27;box-shadow:0 4px 0 #e6b3af}
+.sb{min-height:36px;padding:0 14px;border-radius:12px;border:2px solid #d6deea;background:#fff;color:#0f1a33;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.sb.cta{border-color:#1b5cf3;background:#1b5cf3;color:#fff}
+.campo{box-sizing:border-box;width:100%;min-height:52px;border-radius:14px;border:2px solid #c3cedf;background:#fff;padding:0 16px;font:inherit;font-size:16px;color:#0f1a33}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.cn{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+</style>
+</helmet>
+<div style="width:1024px;box-sizing:border-box;background:#e9eef6;display:flex;flex-direction:column">
+<header style="height:64px;flex:none;background:#012c73;color:#fff;display:flex;align-items:center;gap:12px;padding:0 24px"><strong style="font-size:19px;font-weight:900">Estúdio</strong><span style="color:#9fb4de;font-weight:700">Sala de jogo · Coleta na floresta</span><span style="flex:1"></span><button type="button" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:transparent;color:#dce6fa;font:inherit;font-size:15px;font-weight:800"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.6"/><path d="M12 17h.01"/></svg>Ajuda</button><button type="button" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #4d6aa6;background:#0a3a8c;color:#fff;font:inherit;font-size:15px;font-weight:800"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>Sair da sala</button></header>
+<main style="padding:40px 48px 48px;display:flex;flex-direction:column;gap:24px;align-items:center">
+<div style="text-align:center;display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-size:32px;font-weight:900;letter-spacing:-.015em">Você está na sala</h1><p style="margin:0;font-size:18px;color:#46536e">Quem abriu a sala começa a partida quando todo mundo estiver pronto.</p></div>
+<div style="width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="card" style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border-width:2px"><span aria-hidden="true" style="position:relative;flex:none;width:64px;height:64px;border-radius:18px;background:#1b5cf3;display:grid;place-items:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg><b style="position:absolute;right:-8px;bottom:-8px;width:27px;height:27px;border-radius:50%;background:#fff;border:2px solid #1b5cf3;color:#1b5cf3;display:grid;place-items:center;font-size:17px;font-weight:900;line-height:1">1</b></span><strong style="font-size:18px">Tigre Azul 12</strong><span class="muted" style="font-size:14px;min-height:20px">abriu a sala</span><span style="font-weight:900;font-size:15px;color:#157a45">Pronto</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border-width:2px"><span aria-hidden="true" style="position:relative;flex:none;width:64px;height:64px;border-radius:18px;background:#b4235f;display:grid;place-items:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><path d="M12 5l7 13H5z"/></svg><b style="position:absolute;right:-8px;bottom:-8px;width:27px;height:27px;border-radius:50%;background:#fff;border:2px solid #b4235f;color:#b4235f;display:grid;place-items:center;font-size:17px;font-weight:900;line-height:1">2</b></span><strong style="font-size:18px">Você</strong><span class="muted" style="font-size:14px;min-height:20px"></span><span style="font-weight:900;font-size:15px;color:#46536e">Ainda não está pronto</span></div>
+<div style="border:2px dashed #c3cedf;border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#46536e"><span style="width:64px;height:64px;border-radius:12px;border:2px dashed #c3cedf;display:grid;place-items:center;font-weight:900;font-size:22px">3</span><strong style="font-size:16px">Lugar livre</strong></div>
+<div style="border:2px dashed #c3cedf;border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#46536e"><span style="width:64px;height:64px;border-radius:12px;border:2px dashed #c3cedf;display:grid;place-items:center;font-weight:900;font-size:22px">4</span><strong style="font-size:16px">Lugar livre</strong></div>
+</div>
+<p role="status" style="margin:0;font-weight:800;font-size:17px">Na sala: 2 de 4. Prontos: 1.</p>
+<button type="button" class="kb cta" style="min-width:260px">Estou pronto</button>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1024,"height":570}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

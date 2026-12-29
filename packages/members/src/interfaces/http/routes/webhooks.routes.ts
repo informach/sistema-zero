@@ -1,9 +1,12 @@
 import { PayloadTooLargeError } from '@sistemazero/core/http'
+import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
 import type { Logger } from '@sistemazero/core/logging'
 import { Elysia, t } from 'elysia'
 import type { AwardGamificationService } from '../../../application/gamification/award-gamification.service'
 import type { GrantEntitlementService } from '../../../application/grant-entitlement/grant-entitlement.service'
 import type { GrantManualEntitlementService } from '../../../application/grant-manual-entitlement/grant-manual-entitlement.service'
+import type { ApplyShowcasePublicationService } from '../../../application/learning/apply-showcase-publication.service'
+import type { RefundPaymentService } from '../../../application/refund-payment/refund-payment.service'
 import type { RevokeEntitlementService } from '../../../application/revoke-entitlement/revoke-entitlement.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
@@ -15,6 +18,7 @@ import {
 } from '../../../domain/entitlement/entitlement.errors'
 import { currentChallengeKey } from '../../../domain/gamification/challenges'
 import { deterministicSourceId } from '../../../domain/gamification/source-id'
+import { ShowcasePublicationDeliveryUnavailableError } from '../../../domain/learning/showcase-publication-delivery'
 import type { HubGateway } from '../../../domain/ports/hub-gateway.port'
 import type { ProcessedWebhookRepository } from '../../../domain/ports/processed-webhook-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
@@ -27,6 +31,7 @@ import {
   MuralCommentWebhookBody,
   MuralMessageWebhookBody,
   PlaysMilestoneWebhookBody,
+  RefundWebhookBody,
   ShowcaseWebhookBody,
   StandaloneShowcaseWebhookBody,
   SubscriptionWebhookBody,
@@ -66,10 +71,13 @@ export interface WebhooksRoutesDeps {
   /** Concessão manual S2S: oferta legada ou curso específico da indicação. */
   grantManual: GrantManualEntitlementService
   revoke: RevokeEntitlementService
+  /** Decisão 5: estorno total de um pagamento do fluxo antigo (funil → gateway → members). */
+  refund?: Pick<RefundPaymentService, 'execute'>
   processed: ProcessedWebhookRepository
   /** Notifica o hub (comunidade) no grant → invalida o cache de acesso na hora. */
   hub: HubGateway
   /** Registra o marco `course_showcased` quando o hub avisa que o aluno publicou no Mural. */
+  showcasePublication?: Pick<ApplyShowcasePublicationService, 'execute'>
   award: AwardGamificationService
   /** Canal de retorno: o hub manda o motivo da moderação do Mural → mensagem ao aluno. */
   teacherThreads: TeacherThreadsService
@@ -127,7 +135,14 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
           subscription: body.subscription ?? null,
           accessPeriodMonths: body.accessPeriodMonths ?? null,
           accessPolicy: body.accessPolicy ?? null,
+          stackOnActiveSameOffer: body.stackOnActiveSameOffer === true,
         })
+
+        // Decisão 5: o pagamento foi estornado. Nada desta concessão vale; a entrega acabou.
+        if (result.refunded) {
+          if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant')
+          return { ok: true, granted: 0, refunded: true }
+        }
 
         // Oferta não resolvida no catálogo (404) → 502 SEM marcar a entrega: o
         // gateway/funil re-entrega (auto-cura uma corrida; uma divergência de slug
@@ -149,9 +164,6 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
         }
 
         if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant')
-        // Comunidade: avisa o hub p/ liberar espaços community_gated/course_gated NA
-        // HORA (best-effort — nunca lança; o TTL do cache de acesso do hub cobre se falhar).
-        await deps.hub.notifyAccessChanged(body.userId, 'grant')
         return { ok: true, granted: result.granted }
       },
       { body: GrantWebhookBody },
@@ -223,7 +235,6 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
                     },
           )
           if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant-manual')
-          await deps.hub.notifyAccessChanged(body.userId, 'grant')
           return { ok: true, granted: result.granted.length }
         } catch (error) {
           if (error instanceof CourseNotFoundError) {
@@ -275,12 +286,37 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
             : await deps.revoke.expire(body.subscriptionId)
 
         if (deliveryId) await deps.processed.markProcessed(deliveryId, `subscription.${body.event}`)
-        for (const userId of result.userIds) {
-          await deps.hub.notifyAccessChanged(userId, body.event)
-        }
         return { ok: true, affected: result.affected }
       },
       { body: SubscriptionWebhookBody },
+    )
+    .post(
+      // Decisão 5 (24/12/2026): estorno TOTAL de um pagamento do fluxo antigo. Revoga só o que o
+      // pagamento concedeu (compra única: as matrículas dele; ciclo: o período dele, quando é o
+      // último). Grava a marca primeiro: a concessão que chegar depois não vale. Idempotente.
+      '/refund',
+      async ({ headers, body, set }) => {
+        const deliveryId = resolveDeliveryId(headers)
+        if (deliveryId && (await deps.processed.isProcessed(deliveryId))) {
+          return { ok: true, deduped: true }
+        }
+        if (!deps.refund) {
+          set.status = 503
+          return { ok: false, error: 'REFUND_UNAVAILABLE' }
+        }
+        const startsAt = parseIsoDate('period.startsAt', body.period?.startsAt)
+        const endsAt = parseIsoDate('period.endsAt', body.period?.endsAt)
+        if (body.period && (!startsAt || !endsAt || endsAt.getTime() <= startsAt.getTime()))
+          throw new ValidationError('period inválido')
+        const plan = await deps.refund.execute({
+          paymentId: body.paymentId,
+          subscriptionId: body.subscriptionId ?? null,
+          period: startsAt && endsAt ? { startsAt, endsAt } : null,
+        })
+        if (deliveryId) await deps.processed.markProcessed(deliveryId, 'refund')
+        return { ok: true, outcome: plan.outcome, reason: plan.reason }
+      },
+      { body: RefundWebhookBody },
     )
     .post(
       // O hub avisa que o aluno PUBLICOU o projeto do curso no Mural dos Criadores.
@@ -290,14 +326,20 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
       '/showcase',
       async ({ headers, body, set }) => {
         const deliveryId = resolveDeliveryId(headers)
+        const notification = ShowcasePublicationNotificationSchema.parse(body)
+        if ('publication' in notification) {
+          if (!deps.showcasePublication) throw new ShowcasePublicationDeliveryUnavailableError()
+          const receipt = await deps.showcasePublication.execute(notification.publication)
+          return { ok: true, state: receipt.state }
+        }
         if (deliveryId && (await deps.processed.isProcessed(deliveryId))) {
           return { ok: true, deduped: true }
         }
         const awarded = await deps.award.awardCourseShowcased({
-          userId: body.userId,
-          accountId: body.accountId,
-          courseId: body.courseId,
-          audience: body.audience,
+          userId: notification.userId,
+          accountId: notification.accountId,
+          courseId: notification.courseId,
+          audience: notification.audience,
         })
         if (!awarded) {
           set.status = 502

@@ -1,0 +1,230 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-9",
+  "title": "Notícias de preços e de juros",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A cesta do IPCA\n\nPerceber que um preço sozinho não mostra a inflação e reconhecer o IPCA como o número que acompanha muitos preços.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A Selic e o empréstimo\n\nReconhecer a Selic como a taxa básica de juros do Brasil e prever o que acontece com um empréstimo quando ela sobe ou desce.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Quem decide a Selic\n\nDizer que a meta da Selic é decidida pelo Copom, um grupo do Banco Central, e separar isso do preço que cada loja escolhe.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p03"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um preço sozinho não mostra a inflação. A cesta junta muitos preços. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em Este mês. Compare as duas linhas.",
+                "hints": [
+                  "Um preço sozinho pode ficar parado. Olhe a outra linha.",
+                  "Qual deles olha muitos preços juntos?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 17,
+                  "depois": "No Brasil, que número acompanha uma cesta de muitos preços?",
+                  "leituras": [
+                    "A cesta junta vários preços. O pão é só um deles. Qual linha mostra a inflação? Pão ou Cesta inteira.",
+                    "Só o preço do sorvete ou Um preço de cada loja ou O IPCA."
+                  ],
+                  "figura": "cestaVila",
+                  "consulta": "A cesta junta vários preços. O pão é só um deles.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Mês passado", "Este mês"],
+                    "linhas": [
+                      ["Pão", "2 reais", "2 reais"],
+                      ["Cesta inteira", "100 reais", "105 reais"]
+                    ],
+                    "pergunta": "Qual linha mostra a inflação?",
+                    "opcoes": ["Pão", "Cesta inteira"],
+                    "narracao": [
+                      "A cesta junta vários preços. O pão é só um deles. Mês passado. Pão, 2 reais. Cesta inteira, 100 reais.",
+                      "Este mês. Pão, 2 reais. Cesta inteira, 105 reais. Qual linha mostra a inflação? Pão ou Cesta inteira."
+                    ]
+                  },
+                  "respostas": ["Só o preço do sorvete", "Um preço de cada loja", "O IPCA"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 17,
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "O pão é um preço só. Procure a linha que junta muitos preços.",
+                  "tente": "A inflação aparece quando a gente olha muitos preços juntos. Que sigla faz isso?",
+                  "explanation": "O pão ficou igual, mas a cesta passou de cem para cento e cinco reais. O IPCA é o número que acompanha uma cesta de muitos preços no Brasil."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A Selic marca o ritmo dos juros, como um maestro. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em Depois. O que mudou com a reunião?",
+                "hints": [
+                  "Olhe uma linha de cada vez. O número ficou igual?",
+                  "Se o juro fica maior, quem pede emprestado paga mais ou menos?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 18,
+                  "depois": "A meta da Selic subiu. Pegar dinheiro emprestado costuma ficar como?",
+                  "leituras": [
+                    "O Copom se reuniu na Vila. Compare os números antes e depois. O que a reunião mudou? A meta da Selic ou O preço do pão.",
+                    "Mais caro ou Mais barato ou De graça."
+                  ],
+                  "figura": "treasury",
+                  "consulta": "O Copom se reuniu na Vila. Compare os números antes e depois.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Antes", "Depois"],
+                    "linhas": [["Meta Selic", "10%", "12%"], ["Pão", "2 reais", "2 reais"]],
+                    "pergunta": "O que a reunião mudou?",
+                    "opcoes": ["A meta da Selic", "O preço do pão"],
+                    "narracao": [
+                      "O Copom se reuniu na Vila. Compare os números antes e depois. Antes. Meta da Selic, 10%. Pão, 2 reais.",
+                      "Depois. Meta da Selic, 12%. Pão, 2 reais. O que a reunião mudou? A meta da Selic ou O preço do pão."
+                    ]
+                  },
+                  "respostas": ["Mais caro", "Mais barato", "De graça"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 18,
+                  "inicio": [0],
+                  "fim": 0,
+                  "ajuste": "Compare antes e depois em cada linha. Só uma delas mudou.",
+                  "tente": "A Selic é a referência dos juros. Se ela sobe, para onde costumam ir os juros do empréstimo?",
+                  "explanation": "Quando a Selic sobe, os juros dos empréstimos costumam subir também. Quem decide a meta é o Copom, do Banco Central. O preço do pão quem escolhe é a padaria."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "O IPCA mostra os preços, a Selic é a taxa, e o Copom decide a meta dela. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque num nome do jornal e depois na frase que explica esse nome.",
+                "hints": [
+                  "O IPCA é o número da cesta.",
+                  "Quem se reúne para decidir é um grupo de pessoas."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 43,
+                  "depois": "A meta da Selic desceu. Pegar dinheiro emprestado costuma ficar…",
+                  "leituras": [
+                    "O que cada nome significa? Cartões. Copom, IPCA, Selic. Grupos. Cesta de preços, Taxa básica de juros, Grupo que decide.",
+                    "Mais barato ou Mais caro ou De graça."
+                  ],
+                  "figura": "jornalVila",
+                  "consulta": "O que cada nome significa?",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Copom", "IPCA", "Selic"],
+                    "destinos": ["Cesta de preços", "Taxa básica de juros", "Grupo que decide"],
+                    "figuras": ["people", "basket", "dial"]
+                  },
+                  "respostas": ["Mais barato", "Mais caro", "De graça"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 43,
+                  "inicio": [2, 0, 1],
+                  "fim": 0,
+                  "ajuste": "Um deles é gente reunida, outro é uma cesta e outro é uma taxa.",
+                  "tente": "Quando a Selic desce, os outros juros costumam ir para o mesmo lado.",
+                  "explanation": "Com a Selic mais baixa, o empréstimo costuma ficar mais barato. De graça ele não fica: ainda tem juro."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A cesta do IPCA",
+      "objective": "Perceber que um preço sozinho não mostra a inflação e reconhecer o IPCA como o número que acompanha muitos preços.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A Selic e o empréstimo",
+      "objective": "Reconhecer a Selic como a taxa básica de juros do Brasil e prever o que acontece com um empréstimo quando ela sobe ou desce.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Quem decide a Selic",
+      "objective": "Dizer que a meta da Selic é decidida pelo Copom, um grupo do Banco Central, e separar isso do preço que cada loja escolhe.",
+      "intent": "explanation",
+      "blockKeys": ["video-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Descubra o que a cesta de preços mostra e o que muda quando a Selic muda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

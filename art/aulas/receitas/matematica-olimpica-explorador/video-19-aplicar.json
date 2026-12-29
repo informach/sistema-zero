@@ -1,0 +1,2408 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1650,
+      "y": 209,
+      "escala": 1.11,
+      "de": "a debinha comparou",
+      "ate": "para comparar comece"
+    },
+    {
+      "id": "zappy",
+      "x": 1650,
+      "y": 267,
+      "escala": 0.87,
+      "de": {
+        "fala": "qual álbum",
+        "offset": 0.07,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para comparar comece"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1651,
+      "y": 209,
+      "escala": 1.11,
+      "de": "vamos ver outra",
+      "ate": "no jogo monte"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-milhar-caixa",
+      "id": "caixa",
+      "x": 494,
+      "y": 398,
+      "escala": 1,
+      "de": "uma caixa vale",
+      "ate": "a debinha comparou"
+    },
+    {
+      "arte": "clube-detetive-milhar-pacote",
+      "id": "um-pacote",
+      "x": 910,
+      "y": 433,
+      "escala": 1,
+      "de": "um pacote vale",
+      "ate": "a debinha comparou"
+    },
+    {
+      "arte": "clube-detetive-milhar-planeta",
+      "id": "uma-solta",
+      "x": 1230,
+      "y": 431,
+      "escala": 1,
+      "de": "uma figurinha solta",
+      "ate": "a debinha comparou"
+    },
+    {
+      "arte": "clube-detetive-milhar-azul",
+      "id": "azul",
+      "x": 576,
+      "y": 279,
+      "escala": 1,
+      "de": "a debinha comparou",
+      "ate": "para comparar comece"
+    },
+    {
+      "arte": "clube-detetive-milhar-valor-azul",
+      "id": "valor-azul",
+      "x": 591.0,
+      "y": 668,
+      "escala": 1,
+      "de": "um tem trezentas",
+      "ate": "para comparar comece"
+    },
+    {
+      "arte": "clube-detetive-milhar-rosa",
+      "id": "rosa",
+      "x": 1038,
+      "y": 279,
+      "escala": 1,
+      "de": "a debinha comparou",
+      "ate": "para comparar comece"
+    },
+    {
+      "arte": "clube-detetive-milhar-valor-rosa",
+      "id": "valor-rosa",
+      "x": 1053.0,
+      "y": 668,
+      "escala": 1,
+      "de": "e o outro",
+      "ate": "para comparar comece"
+    },
+    {
+      "arte": "clube-detetive-milhar-comparar-318",
+      "id": "comparar-318",
+      "x": 380,
+      "y": 220,
+      "escala": 1,
+      "de": "para comparar comece",
+      "ate": "agora imagine",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-comparar-381",
+      "id": "comparar-381",
+      "x": 380,
+      "y": 558,
+      "escala": 1,
+      "de": "para comparar comece",
+      "ate": "agora imagine",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-empate",
+      "id": "empate",
+      "x": 375,
+      "y": 211,
+      "escala": 1,
+      "de": "nas centenas",
+      "ate": "vamos para as dezenas"
+    },
+    {
+      "arte": "clube-detetive-milhar-diferenca",
+      "id": "diferenca",
+      "x": 718,
+      "y": 211,
+      "escala": 1,
+      "de": "vamos para as dezenas",
+      "ate": "aqui o oito"
+    },
+    {
+      "arte": "clube-detetive-milhar-oito-solto",
+      "id": "oito-solto",
+      "x": 1062,
+      "y": 215,
+      "escala": 1,
+      "de": "aqui o oito",
+      "ate": "no outro álbum"
+    },
+    {
+      "arte": "clube-detetive-milhar-soltos",
+      "id": "soltos",
+      "x": 1449.0,
+      "y": 316,
+      "escala": 1,
+      "de": "vale só oito",
+      "ate": "agora imagine"
+    },
+    {
+      "arte": "clube-detetive-milhar-oitenta",
+      "id": "oitenta",
+      "x": 717,
+      "y": 550,
+      "escala": 1,
+      "de": "no outro álbum",
+      "ate": "oito dezenas ganham"
+    },
+    {
+      "arte": "clube-detetive-milhar-pacotes",
+      "id": "pacotes",
+      "x": 1449.0,
+      "y": 646,
+      "escala": 1,
+      "de": "vale oito dezenas",
+      "ate": "agora imagine"
+    },
+    {
+      "arte": "clube-detetive-milhar-maior-dezena",
+      "id": "maior-dezena",
+      "x": 718,
+      "y": 211,
+      "escala": 1,
+      "de": "oito dezenas ganham",
+      "ate": "o álbum com"
+    },
+    {
+      "arte": "clube-detetive-milhar-maior",
+      "id": "maior",
+      "x": 370,
+      "y": 550,
+      "escala": 1,
+      "de": "o álbum com",
+      "ate": "agora imagine"
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "livro",
+      "x": 852,
+      "y": 363,
+      "escala": 1.29,
+      "de": "agora imagine",
+      "ate": "cem duzentas"
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-0",
+      "x": 449,
+      "y": 202,
+      "escala": 0.94,
+      "de": "cem duzentas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-0",
+      "id": "conta-0",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "cem duzentas",
+      "ate": "duzentas trezentas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-1",
+      "x": 659,
+      "y": 202,
+      "escala": 0.94,
+      "de": "duzentas trezentas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-1",
+      "id": "conta-1",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "duzentas trezentas",
+      "ate": "trezentas quatrocentas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-2",
+      "x": 869,
+      "y": 202,
+      "escala": 0.94,
+      "de": "trezentas quatrocentas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-2",
+      "id": "conta-2",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "trezentas quatrocentas",
+      "ate": "quatrocentas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-3",
+      "x": 1079,
+      "y": 202,
+      "escala": 0.94,
+      "de": "quatrocentas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-3",
+      "id": "conta-3",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "quatrocentas",
+      "ate": "quinhentas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-4",
+      "x": 1289,
+      "y": 202,
+      "escala": 0.94,
+      "de": "quinhentas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-4",
+      "id": "conta-4",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "quinhentas",
+      "ate": "seiscentas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-5",
+      "x": 449,
+      "y": 444,
+      "escala": 0.94,
+      "de": "seiscentas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-5",
+      "id": "conta-5",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "seiscentas",
+      "ate": "setecentas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-6",
+      "x": 659,
+      "y": 444,
+      "escala": 0.94,
+      "de": "setecentas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-6",
+      "id": "conta-6",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "setecentas",
+      "ate": "oitocentas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-7",
+      "x": 869,
+      "y": 444,
+      "escala": 0.94,
+      "de": "oitocentas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-7",
+      "id": "conta-7",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "oitocentas",
+      "ate": "novecentas mil",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-8",
+      "x": 1079,
+      "y": 444,
+      "escala": 0.94,
+      "de": "novecentas mil",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-8",
+      "id": "conta-8",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "novecentas mil",
+      "ate": "mil dez centenas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-livro",
+      "id": "album-9",
+      "x": 1289,
+      "y": 444,
+      "escala": 0.94,
+      "de": "mil dez centenas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-conta-9",
+      "id": "conta-9",
+      "x": 819.5,
+      "y": 734,
+      "escala": 1,
+      "de": "mil dez centenas",
+      "ate": "dez centenas formam",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-mil",
+      "id": "mil",
+      "x": 445,
+      "y": 297,
+      "escala": 1,
+      "de": "dez centenas formam",
+      "ate": "fico com mil",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-nova",
+      "id": "nova",
+      "x": 440,
+      "y": 287,
+      "escala": 1,
+      "de": "uma casa nova",
+      "ate": "e se eu juntar mais"
+    },
+    {
+      "arte": "clube-detetive-milhar-pacote",
+      "id": "extra-0",
+      "x": 697,
+      "y": 655,
+      "escala": 0.76,
+      "de": {
+        "fala": "quatro pacotes",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "fico com mil"
+    },
+    {
+      "arte": "clube-detetive-milhar-pacote",
+      "id": "extra-1",
+      "x": 836,
+      "y": 655,
+      "escala": 0.76,
+      "de": {
+        "fala": "quatro pacotes",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "fico com mil"
+    },
+    {
+      "arte": "clube-detetive-milhar-pacote",
+      "id": "extra-2",
+      "x": 975,
+      "y": 655,
+      "escala": 0.76,
+      "de": {
+        "fala": "quatro pacotes",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "fico com mil"
+    },
+    {
+      "arte": "clube-detetive-milhar-pacote",
+      "id": "extra-3",
+      "x": 1114,
+      "y": 655,
+      "escala": 0.76,
+      "de": {
+        "fala": "quatro pacotes",
+        "offset": 0.96,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "fico com mil"
+    },
+    {
+      "arte": "clube-detetive-milhar-mil-quarenta",
+      "id": "mil-quarenta",
+      "x": 445,
+      "y": 297,
+      "escala": 1,
+      "de": "fico com mil",
+      "ate": "vamos ver outra",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-valor-casa-0",
+      "id": "valor-casa-0",
+      "x": 440,
+      "y": 286,
+      "escala": 1,
+      "de": "um milhar nenhuma",
+      "ate": "nenhuma centena"
+    },
+    {
+      "arte": "clube-detetive-milhar-valor-casa-1",
+      "id": "valor-casa-1",
+      "x": 697,
+      "y": 286,
+      "escala": 1,
+      "de": "nenhuma centena",
+      "ate": "quatro dezenas"
+    },
+    {
+      "arte": "clube-detetive-milhar-valor-casa-2",
+      "id": "valor-casa-2",
+      "x": 954,
+      "y": 286,
+      "escala": 1,
+      "de": "quatro dezenas",
+      "ate": "nenhuma unidade"
+    },
+    {
+      "arte": "clube-detetive-milhar-valor-casa-3",
+      "id": "valor-casa-3",
+      "x": 1211,
+      "y": 286,
+      "escala": 1,
+      "de": "nenhuma unidade",
+      "ate": "o zero guarda"
+    },
+    {
+      "arte": "clube-detetive-milhar-vazia-1",
+      "id": "vazia-1",
+      "x": 697,
+      "y": 286,
+      "escala": 1,
+      "de": "o zero guarda",
+      "ate": "vamos ver outra"
+    },
+    {
+      "arte": "clube-detetive-milhar-vazia-3",
+      "id": "vazia-3",
+      "x": 1211,
+      "y": 286,
+      "escala": 1,
+      "de": "o zero guarda",
+      "ate": "vamos ver outra"
+    },
+    {
+      "arte": "clube-detetive-milhar-quarenta",
+      "id": "quarenta",
+      "x": 796.5,
+      "y": 676,
+      "escala": 1,
+      "de": "fico com mil",
+      "ate": "vamos ver outra"
+    },
+    {
+      "arte": "clube-detetive-milhar-caixa",
+      "id": "caixa-inicial",
+      "x": 459,
+      "y": 430,
+      "escala": 0.93,
+      "de": "vamos ver outra",
+      "ate": "no jogo monte"
+    },
+    {
+      "arte": "clube-detetive-milhar-valor-inicial",
+      "id": "valor-inicial",
+      "x": 810.0,
+      "y": 214,
+      "escala": 1,
+      "de": "cento e noventa",
+      "ate": "ele ganhou"
+    },
+    {
+      "arte": "clube-detetive-milhar-mais-uma",
+      "id": "mais-uma",
+      "x": 755.0,
+      "y": 214,
+      "escala": 1,
+      "de": "ele ganhou",
+      "ate": "agora são duas caixas"
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-0",
+      "x": 778,
+      "y": 414,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-0",
+      "x": 1257,
+      "y": 404,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.37,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-1",
+      "x": 865,
+      "y": 414,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.062,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-1",
+      "x": 1329,
+      "y": 404,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.417,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-2",
+      "x": 952,
+      "y": 414,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.124,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-2",
+      "x": 1401,
+      "y": 404,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.46399999999999997,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-3",
+      "x": 1039,
+      "y": 414,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.186,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-3",
+      "x": 1257,
+      "y": 491,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.511,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-4",
+      "x": 1126,
+      "y": 414,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.248,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-4",
+      "x": 1329,
+      "y": 491,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.558,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-5",
+      "x": 778,
+      "y": 546,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.31,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-5",
+      "x": 1401,
+      "y": 491,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.605,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-6",
+      "x": 865,
+      "y": 546,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.372,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-6",
+      "x": 1257,
+      "y": 578,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.652,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-7",
+      "x": 952,
+      "y": 546,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.434,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-7",
+      "x": 1329,
+      "y": 578,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.6990000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-8",
+      "x": 1039,
+      "y": 546,
+      "escala": 0.56,
+      "de": "vamos ver outra",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.496,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-8",
+      "x": 1401,
+      "y": 578,
+      "escala": 0.45,
+      "de": "vamos ver outra",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.746,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-envelope",
+      "id": "embrulho-9",
+      "x": 1126,
+      "y": 546,
+      "escala": 0.56,
+      "de": "fecham um pacote",
+      "ate": "agora são duas caixas",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cabe tudo",
+            "offset": 0.558,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 919,
+          "y": 454,
+          "duracao": 0.83,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-mini",
+      "id": "solta-9",
+      "x": 1257,
+      "y": 665,
+      "escala": 0.45,
+      "de": "ele ganhou",
+      "ate": "fecham um pacote",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "as nove soltas",
+            "offset": 0.7929999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1137,
+          "y": 564,
+          "duracao": 0.68,
+          "arco": 43
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-milhar-grupo",
+      "id": "grupo",
+      "x": 765,
+      "y": 389,
+      "escala": 1,
+      "de": "são dez pacotes",
+      "ate": "cabe tudo"
+    },
+    {
+      "arte": "clube-detetive-milhar-caixa",
+      "id": "caixa-dois",
+      "x": 968,
+      "y": 430,
+      "escala": 0.93,
+      "de": "agora são duas caixas",
+      "ate": "no jogo monte"
+    },
+    {
+      "arte": "clube-detetive-milhar-duzentos",
+      "id": "duzentos",
+      "x": 810.0,
+      "y": 214,
+      "escala": 1,
+      "de": "agora são duas caixas",
+      "ate": "no jogo monte"
+    },
+    {
+      "arte": "clube-detetive-milhar-painel",
+      "id": "painel",
+      "x": 460,
+      "y": 187,
+      "escala": 1,
+      "de": "no jogo monte",
+      "ate": "vai aparecer uma pergunta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-alvo",
+      "id": "alvo",
+      "x": 810.0,
+      "y": 57,
+      "escala": 1,
+      "de": "no jogo monte",
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-milhar-centena",
+      "id": "centena",
+      "x": 516,
+      "y": 259,
+      "escala": 1,
+      "de": "a placa rosa",
+      "ate": "toque duas vezes"
+    },
+    {
+      "arte": "clube-detetive-milhar-por",
+      "id": "por",
+      "x": 574,
+      "y": 433,
+      "escala": 1,
+      "de": "toque duas vezes",
+      "ate": "uma placa duas"
+    },
+    {
+      "arte": "clube-detetive-milhar-peca-cem",
+      "id": "placa-0",
+      "x": 556,
+      "y": 353,
+      "escala": 1,
+      "de": {
+        "fala": "uma placa duas",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dedo-primeiro-0",
+      "x": 576,
+      "y": 482,
+      "escala": 1,
+      "de": {
+        "fala": "uma placa duas",
+        "offset": 0.020000000000000018,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "uma placa duas",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-0",
+      "id": "mudou-0",
+      "x": 583,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "uma placa duas",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "duas placas",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-peca-cem",
+      "id": "placa-1",
+      "x": 631,
+      "y": 353,
+      "escala": 1,
+      "de": {
+        "fala": "duas placas",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dedo-primeiro-1",
+      "x": 576,
+      "y": 482,
+      "escala": 1,
+      "de": {
+        "fala": "duas placas",
+        "offset": 0.06,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "duas placas",
+        "offset": 0.6799999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-1",
+      "id": "mudou-1",
+      "x": 583,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "duas placas",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-indica-barra",
+      "id": "indica-barra",
+      "x": 870,
+      "y": 259,
+      "escala": 1,
+      "de": "a barrinha azul",
+      "ate": "use o mais"
+    },
+    {
+      "arte": "clube-detetive-milhar-indica-unidade",
+      "id": "indica-unidade",
+      "x": 1203,
+      "y": 259,
+      "escala": 1,
+      "de": "o quadradinho amarelo",
+      "ate": "use o mais"
+    },
+    {
+      "arte": "clube-detetive-milhar-barra",
+      "id": "barra-0",
+      "x": 911,
+      "y": 342,
+      "escala": 0.84,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 0.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-barra-0",
+      "id": "mudou-barra-0",
+      "x": 916,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 0.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a barrinha azul",
+        "offset": 0.84,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "por-barra-0",
+      "x": 908,
+      "y": 479,
+      "escala": 1,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a barrinha azul",
+        "offset": 0.5700000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-barra",
+      "id": "barra-1",
+      "x": 937,
+      "y": 342,
+      "escala": 0.84,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 0.8400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-barra-1",
+      "id": "mudou-barra-1",
+      "x": 916,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 0.8400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a barrinha azul",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "por-barra-1",
+      "x": 908,
+      "y": 479,
+      "escala": 1,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 0.7100000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a barrinha azul",
+        "offset": 0.9700000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-barra",
+      "id": "barra-2",
+      "x": 963,
+      "y": 342,
+      "escala": 0.84,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-barra-2",
+      "id": "mudou-barra-2",
+      "x": 916,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a barrinha azul",
+        "offset": 1.6400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "por-barra-2",
+      "x": 908,
+      "y": 479,
+      "escala": 1,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 1.1099999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a barrinha azul",
+        "offset": 1.37,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-barra",
+      "id": "barra-3",
+      "x": 989,
+      "y": 342,
+      "escala": 0.84,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 1.6400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-barra-3",
+      "id": "mudou-barra-3",
+      "x": 916,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 1.6400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "por-barra-3",
+      "x": 908,
+      "y": 479,
+      "escala": 1,
+      "de": {
+        "fala": "a barrinha azul",
+        "offset": 1.5100000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a barrinha azul",
+        "offset": 1.77,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "quadrado-0",
+      "x": 1219,
+      "y": 372,
+      "escala": 0.87,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-solta-0",
+      "id": "mudou-solta-0",
+      "x": 1249,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o quadradinho amarelo",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "por-um-0",
+      "x": 1241,
+      "y": 479,
+      "escala": 1,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 0.19999999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o quadradinho amarelo",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "quadrado-1",
+      "x": 1259,
+      "y": 372,
+      "escala": 0.87,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-solta-1",
+      "id": "mudou-solta-1",
+      "x": 1249,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o quadradinho amarelo",
+        "offset": 1.37,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "por-um-1",
+      "x": 1241,
+      "y": 479,
+      "escala": 1,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 0.71,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o quadradinho amarelo",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "quadrado-2",
+      "x": 1299,
+      "y": 372,
+      "escala": 0.87,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 1.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vai aparecer uma pergunta"
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-solta-2",
+      "id": "mudou-solta-2",
+      "x": 1249,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 1.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "use o mais",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "por-um-2",
+      "x": 1241,
+      "y": 479,
+      "escala": 1,
+      "de": {
+        "fala": "o quadradinho amarelo",
+        "offset": 1.2200000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o quadradinho amarelo",
+        "offset": 1.55,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "quadrado-3",
+      "x": 1339,
+      "y": 372,
+      "escala": 0.87,
+      "de": "use o mais",
+      "ate": "para tirar"
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-solta-3",
+      "id": "mudou-solta-3",
+      "x": 1249,
+      "y": 521,
+      "escala": 1,
+      "de": "use o mais",
+      "ate": "para tirar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-mudou-fim",
+      "id": "mudou-fim",
+      "x": 1249,
+      "y": 521,
+      "escala": 1,
+      "de": "para tirar",
+      "ate": "vai aparecer uma pergunta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "somar",
+      "x": 1241,
+      "y": 479,
+      "escala": 1,
+      "de": "use o mais",
+      "ate": "para colocar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirar",
+      "x": 1241,
+      "y": 603,
+      "escala": 1,
+      "de": "e o menos",
+      "ate": "quando terminar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 1018,
+      "y": 731,
+      "escala": 1,
+      "de": "toque em conferir vai",
+      "ate": "vai aparecer uma pergunta",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-pergunta",
+      "id": "pergunta",
+      "x": 460,
+      "y": 353,
+      "escala": 1,
+      "de": "vai aparecer uma pergunta",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-milhar-escolher",
+      "id": "escolher",
+      "x": 537,
+      "y": 464,
+      "escala": 1,
+      "de": "toque na resposta",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-milhar-ordem",
+      "id": "ordem",
+      "x": 460,
+      "y": 245,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "e pense no",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-par-1",
+      "id": "par-1",
+      "x": 778,
+      "y": 328,
+      "escala": 1,
+      "de": "comece pelas",
+      "ate": "se empatar"
+    },
+    {
+      "arte": "clube-detetive-milhar-decide-1",
+      "id": "decide-1",
+      "x": 822,
+      "y": 328,
+      "escala": 1,
+      "de": "se empatar",
+      "ate": "toque em conferir e pense"
+    },
+    {
+      "arte": "clube-detetive-milhar-par-3",
+      "id": "par-3",
+      "x": 1202,
+      "y": 328,
+      "escala": 1,
+      "de": "comece pelas",
+      "ate": "se empatar"
+    },
+    {
+      "arte": "clube-detetive-milhar-decide-3",
+      "id": "decide-3",
+      "x": 1246,
+      "y": 328,
+      "escala": 1,
+      "de": "se empatar",
+      "ate": "toque em conferir e pense"
+    },
+    {
+      "arte": "clube-detetive-milhar-primeiro",
+      "id": "primeiro",
+      "x": 814,
+      "y": 429,
+      "escala": 1,
+      "de": "compare as dezenas",
+      "ate": "e pense no"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "menor",
+      "x": 799,
+      "y": 389,
+      "escala": 1,
+      "de": "compare as dezenas",
+      "ate": {
+        "fala": "compare as dezenas",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-posicao-2",
+      "id": "posicao-2",
+      "x": 1238,
+      "y": 429,
+      "escala": 1,
+      "de": {
+        "fala": "compare as dezenas",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e pense no",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "ordena-2",
+      "x": 1222,
+      "y": 389,
+      "escala": 1,
+      "de": {
+        "fala": "compare as dezenas",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "compare as dezenas",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-posicao-3",
+      "id": "posicao-3",
+      "x": 1026,
+      "y": 429,
+      "escala": 1,
+      "de": {
+        "fala": "compare as dezenas",
+        "offset": 0.95,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e pense no",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "ordena-3",
+      "x": 1010,
+      "y": 389,
+      "escala": 1,
+      "de": {
+        "fala": "compare as dezenas",
+        "offset": 0.95,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "compare as dezenas",
+        "offset": 1.27,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-posicao-4",
+      "id": "posicao-4",
+      "x": 602,
+      "y": 429,
+      "escala": 1,
+      "de": {
+        "fala": "compare as dezenas",
+        "offset": 1.3900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e pense no",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "ordena-4",
+      "x": 586,
+      "y": 389,
+      "escala": 1,
+      "de": {
+        "fala": "compare as dezenas",
+        "offset": 1.3900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "compare as dezenas",
+        "offset": 1.7100000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-confira",
+      "id": "confira",
+      "x": 839,
+      "y": 617,
+      "escala": 1,
+      "de": "toque em conferir e pense",
+      "ate": "e pense no"
+    },
+    {
+      "arte": "clube-detetive-milhar-seguinte",
+      "id": "seguinte",
+      "x": 566.0,
+      "y": 462,
+      "escala": 1,
+      "de": "e pense no",
+      "ate": "no desafio"
+    },
+    {
+      "arte": "clube-detetive-milhar-desafio",
+      "id": "desafio",
+      "x": 460,
+      "y": 217,
+      "escala": 1,
+      "de": "no desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-cubo",
+      "id": "cubo",
+      "x": 538,
+      "y": 365,
+      "escala": 1,
+      "de": "um milhar três"
+    },
+    {
+      "arte": "clube-detetive-milhar-valor-roxo",
+      "id": "valor-roxo",
+      "x": 492,
+      "y": 293,
+      "escala": 1,
+      "de": "o cubo roxo",
+      "ate": "um milhar três"
+    },
+    {
+      "arte": "clube-detetive-milhar-milhar",
+      "id": "milhar",
+      "x": 541,
+      "y": 551,
+      "escala": 1,
+      "de": "um milhar três",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-peca-cem",
+      "id": "placa-desafio-0",
+      "x": 750,
+      "y": 379,
+      "escala": 0.79,
+      "de": {
+        "fala": "três centenas e cinco",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-milhar-peca-cem",
+      "id": "placa-desafio-1",
+      "x": 808,
+      "y": 379,
+      "escala": 0.79,
+      "de": {
+        "fala": "três centenas e cinco",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-milhar-peca-cem",
+      "id": "placa-desafio-2",
+      "x": 866,
+      "y": 379,
+      "escala": 0.79,
+      "de": {
+        "fala": "três centenas e cinco",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-milhar-centenas",
+      "id": "centenas",
+      "x": 791,
+      "y": 551,
+      "escala": 1,
+      "de": "três centenas e cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "solto-desafio-0",
+      "x": 1250,
+      "y": 389,
+      "escala": 0.76,
+      "de": {
+        "fala": "cinco unidades",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "solto-desafio-1",
+      "x": 1285,
+      "y": 389,
+      "escala": 0.76,
+      "de": {
+        "fala": "cinco unidades",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "solto-desafio-2",
+      "x": 1320,
+      "y": 389,
+      "escala": 0.76,
+      "de": {
+        "fala": "cinco unidades",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "solto-desafio-3",
+      "x": 1355,
+      "y": 389,
+      "escala": 0.76,
+      "de": {
+        "fala": "cinco unidades",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-milhar-unidade",
+      "id": "solto-desafio-4",
+      "x": 1390,
+      "y": 389,
+      "escala": 0.76,
+      "de": {
+        "fala": "cinco unidades",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-milhar-unidades",
+      "id": "unidades",
+      "x": 1291,
+      "y": 551,
+      "escala": 1,
+      "de": "cinco unidades",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-milhar-zero",
+      "id": "zero",
+      "x": 983,
+      "y": 242,
+      "escala": 1,
+      "de": {
+        "fala": "a das dezenas",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois de conferir"
+    },
+    {
+      "arte": "clube-detetive-milhar-verificar",
+      "id": "verificar",
+      "x": 838,
+      "y": 714,
+      "escala": 1,
+      "de": "depois de conferir"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "uma caixa vale",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "proximo",
+      "zoom": 1.07,
+      "centroX": 957,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "qual álbum",
+        "offset": 0.07,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para comparar comece",
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "comparar-318",
+      "plano": "detalhe",
+      "zoom": 1.28,
+      "centroX": 960,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "para comparar comece",
+      "ate": "agora imagine",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "album-0",
+      "plano": "detalhe",
+      "zoom": 1.16,
+      "centroX": 960,
+      "centroY": 521,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "cem duzentas",
+      "ate": "dez centenas formam",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mil-quarenta",
+      "plano": "detalhe",
+      "zoom": 1.45,
+      "centroX": 960,
+      "centroY": 508,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "fico com mil",
+      "ate": "vamos ver outra",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "painel",
+      "plano": "detalhe",
+      "zoom": 1.21,
+      "centroX": 960,
+      "centroY": 463,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo monte",
+      "ate": "vai aparecer uma pergunta",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "ordem",
+      "plano": "detalhe",
+      "zoom": 1.56,
+      "centroX": 960,
+      "centroY": 517,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na outra rodada",
+      "ate": "e pense no",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "desafio",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no desafio",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "uma caixa vale",
+      "pose": "apresentar",
+      "segundos": 1.53,
+      "alvo": "caixa"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "trezentas e dezoito",
+      "pose": "pensar",
+      "segundos": 3.45
+    },
+    {
+      "ator": "helena",
+      "em": "qual álbum",
+      "pose": "escuta",
+      "segundos": 4.7,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "boa pergunta",
+      "pose": "apresentar",
+      "segundos": 1.26
+    },
+    {
+      "ator": "helena",
+      "em": "agora imagine",
+      "pose": "apresentar",
+      "segundos": 2.51,
+      "alvo": "livro"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "ele ganhou",
+      "pose": "apresentar",
+      "segundos": 1.72,
+      "alvo": "solta-9"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "agora são duas caixas",
+      "pose": "comemorar",
+      "segundos": 3.01
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Comparar a coleção da Debinha.",
+      "ilustracao": "azul"
+    },
+    {
+      "acao": "As duas centenas são iguais.",
+      "ilustracao": "empate"
+    },
+    {
+      "acao": "Oito dezenas valem oitenta.",
+      "ilustracao": "oitenta"
+    },
+    {
+      "acao": "Cada álbum tem cem.",
+      "ilustracao": "livro"
+    },
+    {
+      "acao": "A casa que recebe as dez centenas.",
+      "ilustracao": "mil"
+    },
+    {
+      "acao": "O zero guarda as casas vazias.",
+      "ilustracao": "mil-quarenta"
+    },
+    {
+      "acao": "Uma figurinha fecha um pacote e mais uma caixa.",
+      "ilustracao": "mais-uma"
+    },
+    {
+      "acao": "Localizar o mais da centena.",
+      "ilustracao": "painel"
+    },
+    {
+      "acao": "Comparar os números e marcar o menor.",
+      "ilustracao": "ordem"
+    },
+    {
+      "acao": "Construir o número com quatro casas.",
+      "ilustracao": "desafio"
+    },
+    {
+      "acao": "A dezena fica vazia.",
+      "ilustracao": "zero"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "O trezentos e dezoito tem um oito no fim. Ele ganha?",
+      "tomada": "fala-zappy-exp-mat-19",
+      "retiming": [
+        [0, 0],
+        [0.56, 0.69],
+        [0.78, 0.73],
+        [0.85, 0.85],
+        [1.41, 1.5],
+        [1.59, 1.54],
+        [1.8, 1.8],
+        [3.26, 3.23],
+        [3.9, 3.53],
+        [4.02, 4.02],
+        [4.32, 4.32]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "uma placa duas",
+          "offset": 0.28,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.1
+      },
+      {
+        "em": {
+          "fala": "duas placas",
+          "offset": 0.32,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.1
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "3e1fde620d3daf65724efad89aab2163ad3d96c811224c82082b192db941fc41",
+    "tempos": [
+      [20.75, 20.75],
+      [21.38, 21.41],
+      [24.9, 24.91],
+      [25.2, 25.24],
+      [41.54, 41.67],
+      [41.88, 41.74],
+      [42.33, 42.33],
+      [42.98, 42.8],
+      [43.08, 43.09],
+      [46.64, 46.8],
+      [46.95, 46.84],
+      [47.6, 47.6],
+      [50.92, 51.07],
+      [51.38, 51.13],
+      [52.3, 52.3],
+      [69.33, 69.33],
+      [69.71, 69.55],
+      [70.17, 70.17],
+      [72.86, 73],
+      [73.21, 73.04],
+      [73.41, 73.41],
+      [74.9, 74.97],
+      [74.94, 75.39],
+      [74.98, 75.4],
+      [75.02, 75.53],
+      [75.25, 75.54],
+      [75.75, 75.75],
+      [79.5, 79.75],
+      [80.1, 80.1],
+      [150.23, 150.39],
+      [150.72, 150.72],
+      [157.05, 157.05]
+    ]
+  }
+}

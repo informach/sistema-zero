@@ -1,0 +1,171 @@
+{
+  "kind": "illustration",
+  "title": "Os dados têm escala e unidade",
+  "description": "Gráfico de colunas com três categorias A, B e C, de frequências 3, 5 e 8. A escala vertical começa em zero e avança de uma em uma unidade.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "line",
+      "points": [[100, 350], [700, 350]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 358],
+      "text": "0",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[100, 318], [700, 318]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 326],
+      "text": "1",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[100, 286], [700, 286]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 294],
+      "text": "2",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[100, 254], [700, 254]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 262],
+      "text": "3",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[100, 222], [700, 222]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 230],
+      "text": "4",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[100, 190], [700, 190]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 198],
+      "text": "5",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[100, 158], [700, 158]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 166],
+      "text": "6",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[100, 126], [700, 126]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 134],
+      "text": "7",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[100, 94], [700, 94]],
+      "color": "ink",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [58, 102],
+      "text": "8",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [155, 254],
+      "width": 100,
+      "height": 96,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [195, 390],
+      "text": "A",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [335, 190],
+      "width": 100,
+      "height": 160,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [375, 390],
+      "text": "B",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [515, 94],
+      "width": 100,
+      "height": 256,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [555, 390],
+      "text": "C",
+      "size": 27,
+      "color": "ink"
+    }
+  ]
+}

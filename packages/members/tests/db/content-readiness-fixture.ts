@@ -13,6 +13,8 @@ export async function prepareContentReadinessTables(conn: DbConnection): Promise
       'subtitle text',
       'description text',
       'cover_image_url text',
+      'presenter_name varchar(80)',
+      'presenter_photo_url text',
       "status text not null default 'draft'",
       "audience text not null default 'kids'",
       "level text not null default 'iniciante'",
@@ -66,7 +68,7 @@ export async function prepareContentReadinessTables(conn: DbConnection): Promise
       'revision uuid not null default gen_random_uuid()',
       "sections jsonb not null default '[]'::jsonb",
     ],
-    lesson_completions: ['user_id uuid', 'lesson_id uuid', 'course_id uuid'],
+    lesson_completions: ['user_id uuid', 'lesson_id uuid', 'course_id uuid', 'subject_kind text'],
   }
   for (const [table, columns] of Object.entries(definitions)) {
     await conn.sql.unsafe(`create table if not exists members.${table} (${columns.join(', ')})`)

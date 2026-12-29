@@ -158,6 +158,8 @@ export async function loadStartedWorld(
   // Troca peças do THREE de verdade (ex.: um PlaneGeometry que conta as construções).
   threeOverrides: Record<string, unknown> = {},
   wrapThree?: ThreeWrapper,
+  /** Outro corpo do runtime (a variante Multiplayer, por exemplo); sem ele, o completo. */
+  body: string = runtimeBody,
 ): Promise<{
   api: WorldApi
   renderers: FakeRenderer[]
@@ -165,7 +167,7 @@ export async function loadStartedWorld(
 }> {
   const { THREE, renderers } = makeFakeThree(threeOverrides, wrapThree)
   const win = globalThis.window as unknown as Record<string, unknown>
-  new Function('THREE', 'window', runtimeBody)(THREE, win)
+  new Function('THREE', 'window', body)(THREE, win)
   const api = win.SZWorld3D as WorldApi
   api.setup({ style: 'floresta', world: 120 })
   if (beforeStart) beforeStart(api)

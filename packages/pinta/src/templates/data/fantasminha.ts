@@ -4,12 +4,13 @@ import { buildVectorSprite } from '../builders'
 import type { PintaTemplate } from '../catalog'
 
 // Fantasma de formas, 32×32: corpo branco + 2 olhos pretos. 2 quadros = flutuar
-// (o corpo sobe e desce).
+// (o corpo sobe e desce 2). O corpo (y 6 a 28) cabe no quadro nos dois quadros, com o contorno:
+// ia até 30 e, descendo, o contorno passava da borda (a miniatura saía cortada embaixo).
 function frame(dy: number): VectorShape[] {
   const white = { fill: '#ffffff', stroke: { color: '#000000', width: 2 }, opacity: 1 }
   const black = { fill: '#000000', stroke: null, opacity: 1 }
   return [
-    makeEllipse({ x: 4, y: 6 + dy }, { x: 28, y: 30 + dy }, white),
+    makeEllipse({ x: 4, y: 6 + dy }, { x: 28, y: 28 + dy }, white),
     makeEllipse({ x: 10, y: 12 + dy }, { x: 15, y: 19 + dy }, black),
     makeEllipse({ x: 18, y: 12 + dy }, { x: 23, y: 19 + dy }, black),
   ]

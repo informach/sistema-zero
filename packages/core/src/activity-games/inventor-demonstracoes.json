@@ -1,0 +1,78 @@
+{
+  "payPix": [
+    "Envie R$ 2 para a loja.",
+    "Compare os saldos. Envie mais R$ 2.",
+    "Use a seta de volta para devolver R$ 2.",
+    "O que saiu de uma conta entrou na outra."
+  ],
+  "inspect": [
+    "Abra a primeira pista.",
+    "Abra a segunda. Cada pista traz um fato.",
+    "Falta a terceira.",
+    "As três pistas estão abertas. Junte os fatos e marque a resposta."
+  ],
+  "ledger": [
+    "Marque um valor.",
+    "Toque de novo para retirar.",
+    "Agora marque outro valor.",
+    "Veja como cada valor muda a conta."
+  ],
+  "shop": [
+    "Acrescente um pacote à loja A.",
+    "Agora veja a outra cesta.",
+    "Retire o caderno da loja B.",
+    "Compare as quantidades e os totais antes de marcar a loja."
+  ],
+  "weeks": [
+    "Avance uma semana.",
+    "Mais uma semana de economia.",
+    "Volte uma semana.",
+    "Observe o valor guardado e a meta."
+  ],
+  "fraction": [
+    "Marque uma parte.",
+    "Toque de novo para desmarcar.",
+    "Agora marque outra parte.",
+    "Observe quanto ficou marcado."
+  ],
+  "discount": [
+    "Aplique o aumento primeiro.",
+    "O preço subiu. Agora escolha sobre qual preço calcular o desconto."
+  ],
+  "growth": [
+    "Teste uma base.",
+    "Veja como os juros mudam com outra base.",
+    "Compare o valor inicial e o saldo atualizado.",
+    "Confira qual regra vale nesta rodada."
+  ],
+  "bill": [
+    "Inclua a primeira parcela.",
+    "Inclua outra parcela.",
+    "Retire uma parcela.",
+    "A entrada aparece só uma vez na conta."
+  ],
+  "power": [
+    "Acrescente um livro.",
+    "Veja o preço de dois.",
+    "Retire um livro.",
+    "Confira quanto ainda pode gastar."
+  ],
+  "result": [
+    "Abra o primeiro final.",
+    "Agora abra o segundo.",
+    "Teste um resultado abaixo de zero.",
+    "O sinal de menos mostra uma perda."
+  ],
+  "race": [
+    "Avance um mês nas duas aplicações.",
+    "Os dois saldos são iguais. Veja o segundo mês.",
+    "Surgiu uma diferença. Vou voltar ao primeiro mês.",
+    "A diferença sumiu. No mês seguinte, qual saldo volta a render?"
+  ],
+  "time": [
+    "Marque o plano A.",
+    "Marque também o plano B.",
+    "Desmarque o plano A.",
+    "Compare o início da faixa verde com o prazo em amarelo."
+  ]
+}

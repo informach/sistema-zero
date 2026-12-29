@@ -1,0 +1,281 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-04-proporcao",
+  "title": "Razões, proporcionalidade e situações que não são proporcionais",
+  "blocks": [
+    {
+      "key": "video-4-ideia",
+      "plannedVideo": "Título: Um centímetro no mapa\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-4-ideia-1",
+      "plannedVideo": "Título: Quando a escala muda\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o segundo número da escala diz quanto vale cada centímetro. Cem centímetros fazem um metro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escala 1 : 8000. Leve a régua até o começo do segmento, ou toque nela.",
+                "hints": [
+                  "Ponha o 0 da régua no começo do segmento.",
+                  "Cada cm do mapa vale 8000 cm de verdade. E 100 cm = 1 m."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 1,
+                  "escala": 8000,
+                  "cm": 3,
+                  "cartas": [2, 3, 4],
+                  "lacunas": [5, 5],
+                  "plano": ["Medir no mapa", "Cada cm vale 8000", "Passar a metros"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "3 cm no mapa: na rua dá mais ou menos que 100 m?",
+                    "opcoes": ["Mais de 100 m", "Menos de 100 m"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 24000 cm são 240 m?",
+                    "itens": [
+                      "1 m tem 100 cm: 24000 ÷ 100 = 240.",
+                      "Porque 1 m tem 1000 cm.",
+                      "É só tirar um zero."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 3,
+                    "erros": [
+                      {
+                        "valor": 2,
+                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 4,
+                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 24000,
+                      "outro": "Olhe o contador: quanto vale cada cm do mapa?"
+                    },
+                    {
+                      "certo": 240,
+                      "erros": [
+                        {
+                          "valor": 24000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 2400,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 24000?"
+                    }
+                  ],
+                  "falas": [
+                    "Escala 1 : 8000. Leve a régua até o começo do segmento, ou toque nela.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 3 cm. Cada cm do mapa vale 8000 cm de verdade. Toque em cada cm.",
+                    "Três cm: complete o registro. Quantos cm de verdade?",
+                    "Isso: 24000 cm. Agora passe para metros: 100 cm = 1 m."
+                  ],
+                  "explanation": "Isso! 3 × 8000 cm = 24000 cm, que são 240 m.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 3 × 8000 cm = 24000 cm, que são 240 m.",
+                      "1 m tem 100 cm. São 1000 m que fazem 1 km.",
+                      "Tirar um zero divide por 10. Para metros, divida por 100."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a escala é 1 : 1000. Meça o segmento com a régua.",
+                "hints": [
+                  "Meça, conte os cm e passe para metros: 100 cm = 1 m.",
+                  "Com 1 : 1000, cada cm do mapa vale 1000 cm de verdade."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 2,
+                  "escala": 1000,
+                  "cm": 3,
+                  "cartas": [2, 3, 4],
+                  "lacunas": [4],
+                  "plano": ["Medir no mapa", "Cada cm vale 1000", "Passar a metros"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "A escala passou de 1 : 8000 para 1 : 1000. E a distância de verdade?",
+                    "opcoes": ["Fica 8 vezes maior", "Fica igual", "Fica 8 vezes menor"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que a distância ficou 8 vezes menor?",
+                    "itens": [
+                      "Porque o segmento ficou menor no mapa.",
+                      "Cada cm do mapa passou a valer 1000 cm, a oitava parte de 8000.",
+                      "Porque subtrai: 8000 − 1000."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 3,
+                    "erros": [
+                      {
+                        "valor": 2,
+                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 4,
+                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 30,
+                      "erros": [
+                        {
+                          "valor": 3000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 300,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 3000?"
+                    }
+                  ],
+                  "falas": [
+                    "Agora a escala é 1 : 1000. Meça o segmento com a régua.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 3 cm. Cada cm do mapa vale 1000 cm de verdade. Toque em cada cm.",
+                    "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
+                  ],
+                  "explanation": "Isso! 3 × 1000 cm = 3000 cm, que são 30 m.",
+                  "previsao": 2,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "O segmento continua com 3 cm. Mudou a escala.",
+                      "Isso! 3 × 1000 cm = 3000 cm, que são 30 m.",
+                      "Não se subtrai: cada cm vale 1000, então multiplica por 3."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-4-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: um quarto do tamanho de uma piscina\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Um centímetro no mapa",
+      "objective": "Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Quando a escala muda",
+      "objective": "Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: um quarto do tamanho de uma piscina",
+      "objective": "Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-4-ideia-2",
+    "video-4-ideia-3",
+    "video-4-ideia-4",
+    "video-4-ideia-5"
+  ]
+}

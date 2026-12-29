@@ -14,14 +14,25 @@ import {
   pintaAssetFromWire,
   pintaAssetToWire,
 } from '@sistemazero/pinta/assets'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { canonicalizeBlockContent } from '../../src/application/content-admin/content-admin.service'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
 import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '33333333-3333-3333-3333-333333333333'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
+// Operador explícito da fixture HTTP das conversas; a fonte Auth real é qualificada no SQL/probe.
+const conversationHeaders = {
+  'x-auth-user-id': '55555555-5555-4555-8555-555555555555',
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+  'x-auth-regular-session-id': '66666666-6666-4666-8666-666666666666',
+}
+const conversationSubject = encodeURIComponent(
+  JSON.stringify({ kind: 'adult_account', accountId: USER }),
+)
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
@@ -74,14 +85,23 @@ function seedStudioBlock(
     sortOrder: 20,
     content: {
       kind: 'studio',
-      initialProject: { formatVersion: 2, name: 'p', files: { 'index.html': '' } },
+      // A base do bloco é um projeto de verdade do Estúdio (tipo, modo e os três arquivos): a
+      // entrega nativa confere a base publicada antes de aceitar o projeto da criança.
+      initialProject: {
+        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+        formatVersion: 2,
+        mode: 'blocks',
+        name: 'p',
+        files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      },
       ...content,
     },
   })
   return blockId
 }
 
-const enviar = (app: App, lessonId: string, blockId: string, body: unknown) =>
+/** O corpo cru, como o navegador o manda (sem completar o comando). */
+const enviarCru = (app: App, lessonId: string, blockId: string, body: unknown) =>
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/blocks/${blockId}/pinta-submission`, {
       method: 'POST',
@@ -89,6 +109,17 @@ const enviar = (app: App, lessonId: string, blockId: string, body: unknown) =>
       body: JSON.stringify(body),
     }),
   )
+
+/**
+ * A entrega como o bloco de desenho a faz hoje: o comando leva o nonce da operação e a revisão
+ * PUBLICADA do bloco (a mesma que o GET da aula devolve).
+ */
+const enviar = async (app: App, lessonId: string, blockId: string, body: Record<string, unknown>) =>
+  enviarCru(app, lessonId, blockId, {
+    operationId: randomUUID(),
+    revision: await lessonBlockRevisionForTest(app, blockId),
+    ...body,
+  })
 
 const carregar = (app: App, lessonId: string, blockId: string) =>
   app.handle(
@@ -151,11 +182,42 @@ describe('bloco Pinta — entrega', () => {
     expect(restored.animations[0]?.frames[0]?.[0]?.data[0]).toBe(7)
   })
 
+  test('o corpo antigo, sem o nonce da operação ou sem a revisão do bloco, é recusado (400) e nada é guardado', async () => {
+    const { app, courses, lessonId } = cenario()
+    const blockId = seedPintaBlock(courses, lessonId)
+    const revision = await lessonBlockRevisionForTest(app, blockId)
+
+    const antigo = await enviarCru(app, lessonId, blockId, { asset: DESENHO_DA_CRIANCA })
+    expect(antigo.status).toBe(400)
+    const semRevisao = await enviarCru(app, lessonId, blockId, {
+      operationId: randomUUID(),
+      asset: DESENHO_DA_CRIANCA,
+    })
+    expect(semRevisao.status).toBe(400)
+    const semNonce = await enviarCru(app, lessonId, blockId, {
+      revision,
+      asset: DESENHO_DA_CRIANCA,
+    })
+    expect(semNonce.status).toBe(400)
+
+    expect((await readJson(await carregar(app, lessonId, blockId))).asset).toBeNull()
+    const completion = await concluir(app, lessonId)
+    expect(completion.status).toBe(409)
+    expect((await readJson(completion)).error.code).toBe('PINTA_GATE_NOT_SUBMITTED')
+  })
+
   test('voz para texto: o recado FALADO do desenho chega marcado à equipe; sem o campo, digitado', async () => {
     const { app, courses, lessonId } = cenario()
     const blockId = seedPintaBlock(courses, lessonId)
-    const admin = (path: string) =>
-      app.handle(new Request(`http://localhost/members/admin${path}`)).then(readJson)
+    // As conversas da equipe exigem a sessão própria regular do operador (a fonte Auth real é
+    // qualificada no SQL e no probe) e o sujeito EXPLÍCITO: aqui, o adulto dono da entrega.
+    const adminRaw = (path: string) =>
+      app.handle(
+        new Request(`http://localhost/members/admin${path}`, {
+          headers: path.startsWith('/teacher-threads') ? conversationHeaders : undefined,
+        }),
+      )
+    const admin = (path: string) => adminRaw(path).then(readJson)
 
     const falado = await enviar(app, lessonId, blockId, {
       asset: DESENHO_DA_CRIANCA,
@@ -168,9 +230,17 @@ describe('bloco Pinta — entrega', () => {
       messageSpoken: true,
     })
     const { thread } = await admin(
-      `/teacher-threads/by-context?userId=${USER}&contextType=studio_submission&contextRef=${blockId}`,
+      `/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`,
     )
     expect(thread.messages[0]).toMatchObject({ body: 'desenhei um dragão', spoken: true })
+    // A consulta antiga por UUID solto (sem dizer se é adulto ou perfil) é recusada.
+    expect(
+      (
+        await adminRaw(
+          `/teacher-threads/by-context?userId=${USER}&contextType=studio_submission&contextRef=${blockId}`,
+        )
+      ).status,
+    ).toBe(400)
     const activity = await admin(`/members/${USER}/activity`)
     expect(
       activity.items.find((i: { kind: string }) => i.kind === 'pinta_submission'),
@@ -371,13 +441,22 @@ describe('bloco Pinta — cadeia entre aulas (carryover)', () => {
           method: 'POST',
           headers: authHeaders,
           body: JSON.stringify({
-            project: { formatVersion: 2, name: 'p', files: { 'index.html': '<p>oi</p>' } },
+            operationId: randomUUID(),
+            revision: await lessonBlockRevisionForTest(app, studioId),
+            // Um projeto de verdade do Estúdio: o envelope mínimo antigo (sem tipo e modo) é recusado.
+            project: {
+              ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+              formatVersion: 2,
+              mode: 'blocks',
+              name: 'p',
+              files: { 'index.html': '<p>oi</p>', 'style.css': '', 'script.js': '' },
+            },
           }),
         },
       ),
     )
     // ⚠️ Anti-vácuo: sem entrega gravada, o `null` abaixo não provaria nada.
-    expect(entregou.status).toBe(200)
+    expect(entregou.status, await entregou.clone().text()).toBe(200)
 
     expect((await readJson(await carryover(app, lessonId2, bloco2))).asset).toBeNull()
   })

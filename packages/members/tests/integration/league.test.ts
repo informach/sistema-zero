@@ -117,6 +117,7 @@ describe('Liga — board e resolução de tier', () => {
         audience: 'kids',
         weekKey: 'w:2026-05-25',
         tier: 'bronze',
+        band: null,
       })
     }
     // XP na janela da semana anterior — USER bem na frente.
@@ -150,6 +151,7 @@ describe('Liga — board e resolução de tier', () => {
         audience: 'kids',
         weekKey: 'w:2026-05-25',
         tier: 'ouro',
+        band: null,
       })
     }
     // USER com o MENOR XP da semana anterior → lanterna.
@@ -176,6 +178,7 @@ describe('Liga — board e resolução de tier', () => {
         audience: 'kids',
         weekKey: 'w:2026-06-01',
         tier: 'bronze',
+        band: null,
       })
     }
     // USER e O1 empatam em 50; O2 tem 10.
@@ -189,7 +192,7 @@ describe('Liga — board e resolução de tier', () => {
     expect(body.myPosition).toBe(1)
   })
 
-  test('vitrine kids: colega ganha foto + nível + 1º nome; link SÓ p/ perfil público', async () => {
+  test('vitrine kids: colega ganha foto + divisão + 1º nome; link SÓ p/ perfil público', async () => {
     const ctx = buildApp() // semana corrente w:2026-06-01
     const { app, gamification, avatar, authProfiles } = ctx
     const PUB = '22222222-2222-2222-2222-222222222222' // perfil público (opt-in)
@@ -202,6 +205,7 @@ describe('Liga — board e resolução de tier', () => {
         audience: 'kids',
         weekKey: 'w:2026-06-01',
         tier: 'bronze',
+        band: null,
       })
     }
     // USER 30 · PUB 20 · PRIV 10 → posições 1/2/3.
@@ -215,7 +219,7 @@ describe('Liga — board e resolução de tier', () => {
     const [me, pub, priv] = (await readJson(await getLeague(app))).entries
 
     expect(me.isMe).toBe(true)
-    // Colega público: foto + 1º nome + nível (aura) + profileId (habilita o link).
+    // Colega público: foto + 1º nome + divisão (aura) + profileId (habilita o link).
     expect(pub).toMatchObject({
       position: 2,
       isMe: false,
@@ -223,10 +227,39 @@ describe('Liga — board e resolução de tier', () => {
       photoUrl: 'https://cdn.example/pub.png',
       profileId: PUB,
     })
-    expect(typeof pub.levelSlug).toBe('string')
-    // Colega privado: 1º nome + nível, mas SEM profileId (não clicável).
+    // Lote FK: sem o posto da Jornada; a aura é a divisão.
+    expect(pub).not.toHaveProperty('levelSlug')
+    // Colega privado: 1º nome, mas SEM profileId (não clicável).
     expect(priv).toMatchObject({ position: 3, firstName: 'Theo' })
     expect(priv.profileId).toBeUndefined()
+  })
+
+  test('"só para mim": o colega aparece sem nome nem foto na mesma posição; ele mesmo se vê', async () => {
+    const ctx = buildApp()
+    const { app, gamification, avatar, authProfiles, rankingSelfOnlyIds } = ctx
+    const PUB = '22222222-2222-2222-2222-222222222222'
+    seedKidsAccess(ctx, [USER, PUB])
+    for (const u of [USER, PUB])
+      gamification.leagueMemberships.push({
+        userId: u,
+        accountId: u,
+        audience: 'kids',
+        weekKey: 'w:2026-06-01',
+        tier: 'bronze',
+        band: null,
+      })
+    seedXp(gamification, USER, 10, '2026-06-02T12:00:00.000Z')
+    seedXp(gamification, PUB, 20, '2026-06-02T12:00:00.000Z')
+    await avatar.setPhotoUrl(PUB, PUB, 'kids', 'https://cdn.example/pub.png', new Date())
+    authProfiles.set(PUB, { firstName: 'Bia', public: true })
+    rankingSelfOnlyIds.add(PUB)
+    rankingSelfOnlyIds.add(USER)
+    const body = await readJson(await getLeague(app))
+    const [colega, eu] = body.entries
+    expect(colega).toMatchObject({ position: 1, isMe: false, firstName: null, photoUrl: null })
+    expect(colega.profileId).toBeUndefined()
+    expect(eu).toMatchObject({ position: 2, isMe: true })
+    expect(body.myPosition).toBe(2)
   })
 
   test('sem auth configurado (dev): board degrada p/ base + avatar, sem nome/link', async () => {
@@ -243,26 +276,23 @@ describe('Liga — board e resolução de tier', () => {
 })
 
 describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
-  test('quem não mostra o perfil fica sem foto e sem etapa; a própria pessoa vê as dela', async () => {
-    const ctx = buildApp() // semana corrente w:2026-06-01
-    const { app, gamification, avatar, adultJourney } = ctx
+  test('quem não mostra o perfil fica sem foto; a própria pessoa vê a dela; ninguém tem etapa', async () => {
+    const ctx = buildApp({
+      authGateway: {
+        getAccountIdentities: async () => [],
+        getProfileNames: async () => new Map(),
+        getProfileIdentities: async () => new Map(),
+        getAdultPublicIdentities: async (ids) =>
+          new Map(ids.map((id) => [id, { nickname: 'Lua Criadora', moderated: false }])),
+      },
+    }) // semana corrente w:2026-06-01
+    const { app, gamification, avatar, rankingShownIds } = ctx
     const PUB = '22222222-2222-2222-2222-222222222222'
     const PRIV = '33333333-3333-3333-3333-333333333333'
+    // Os dois escolheram aparecer na liga (o adulto sem escolha não aparece, 16/12/2026).
+    rankingShownIds.add(PUB)
+    rankingShownIds.add(PRIV)
     const course = seedSampleCourse(ctx.courses, 'curso-adulto-liga', 'published', 'adult')
-    await adultJourney.configure(
-      {
-        schemaVersion: 1,
-        stages: [
-          {
-            id: 'aprendiz',
-            title: 'Aprendiz',
-            requirements: [{ courseId: course.courseId, milestone: 'complete' }],
-            capabilities: [],
-          },
-        ],
-      },
-      0,
-    )
     for (const [u, xp] of [
       [USER, 30],
       [PUB, 20],
@@ -275,6 +305,7 @@ describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
         audience: 'adult',
         weekKey: 'w:2026-06-01',
         tier: 'bronze',
+        band: null,
       })
       gamification.events.push({
         userId: u,
@@ -305,19 +336,15 @@ describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
     )
     expect(response.status).toBe(200)
     const [me, pub, priv] = (await readJson(response)).entries
-    const stage = { position: 1, total: 2, title: 'Aprendiz' }
-    expect(me).toMatchObject({
-      isMe: true,
-      photoUrl: `https://cdn.example/${USER}.png`,
-      journey: stage,
-    })
+    expect(me).toMatchObject({ isMe: true, photoUrl: `https://cdn.example/${USER}.png` })
     expect(pub).toMatchObject({
+      firstName: 'Lua Criadora',
       profileId: PUB,
       photoUrl: `https://cdn.example/${PUB}.png`,
-      journey: stage,
     })
     expect(priv.photoUrl).toBeNull()
     expect(priv.profileId).toBeUndefined()
-    expect(priv).not.toHaveProperty('journey')
+    // O adulto é Realizador (lote FA): nenhuma linha leva a etapa da Jornada adulta.
+    for (const entry of [me, pub, priv]) expect(entry).not.toHaveProperty('journey')
   })
 })

@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "task": "P1-01",
+  "environment": "production",
+  "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+  "mode": "read-only",
+  "transactionReadOnly": "on",
+  "observedAt": "2026-11-30 08:22:56.303615+00",
+  "method": "Railway SSH, Bun.SQL, ambiente explícito e transação READ ONLY conferida, statement_timeout8s; somente agregados e metadados.",
+  "queries": [
+    "select tool::text,kind,count(*)::int as records,count(*) filter (where revision>0)::int as committed from members.creations group by tool,kind order by tool,kind",
+    "select coalesce(project->>'language','unspecified') as language,coalesce(project->>'engine','unspecified') as engine,coalesce(project->>'kind','unspecified') as kind,count(*)::int as records from members.studio_submissions group by project->>'language',project->>'engine',project->>'kind' order by language,engine,kind",
+    "select s.publico,coalesce(u.role::text,'unresolved') as account_role,count(*)::int as records,min(s.criado_em)::text as first_created,max(s.atualizado_em)::text as last_updated from arquipelago.salvamentos s left join auth.profiles p on s.publico='kids' and p.id=s.jogador_id left join auth.users u on u.id=case when s.publico='adulto' then s.jogador_id else p.account_user_id end group by s.publico,u.role order by s.publico,account_role",
+    "select count(*)::int as records,count(*) filter (where project->>'programmingLanguage'='python' or project#>>'{project,programmingLanguage}'='python')::int as explicit_python,count(*) filter (where project ? 'python' or (project->'project') ? 'python')::int as python_configuration from members.studio_submissions"
+  ],
+  "resourceCounts": [
+    {
+      "schema": "arquipelago",
+      "table": "casas_de_amigos",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "compras_da_galeria",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "compras_de_insumos",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "controle_de_tempo",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "convites_adultos",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "convites_de_amigos",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "desafio_do_dia",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "desafio_progresso",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "desafio_publicacoes",
+      "records": 208
+    },
+    {
+      "schema": "arquipelago",
+      "table": "desafios",
+      "records": 240
+    },
+    {
+      "schema": "arquipelago",
+      "table": "desafios_concluidos",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "dias_de_jogo",
+      "records": 1
+    },
+    {
+      "schema": "arquipelago",
+      "table": "eventos_tempo",
+      "records": 11
+    },
+    {
+      "schema": "arquipelago",
+      "table": "fantasmas",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "limites_da_familia",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "minijogos",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "mudancas_de_aparencia",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "obras_estendidas",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "pedidos_remunerados",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "perfis_da_conta",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "permissoes_da_familia",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "revisoes_humanas",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "salvamentos",
+      "records": 2
+    },
+    {
+      "schema": "arquipelago",
+      "table": "sessoes_de_tempo",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "tempo_diario",
+      "records": 1
+    },
+    {
+      "schema": "arquipelago",
+      "table": "turnos_remunerados",
+      "records": 0
+    },
+    {
+      "schema": "arquipelago",
+      "table": "vendas_na_feira",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_access_grants",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_audit",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_cohorts",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_enrollments",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_learning_attempts",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_learning_progress",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_materials",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_media_connections",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_media_reconcile_leases",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_occurrences",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_presence",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_programs",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_project_templates",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_recording_jobs",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_replay_positions",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_sessions",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_workspace_revisions",
+      "records": 0
+    },
+    {
+      "schema": "members",
+      "table": "live_workspaces",
+      "records": 0
+    }
+  ],
+  "creationKinds": [
+    {
+      "tool": "lesson-studio",
+      "kind": "classic",
+      "records": 25,
+      "committed": 25
+    },
+    {
+      "tool": "pinta",
+      "kind": "pixel-sprite",
+      "records": 21,
+      "committed": 21
+    },
+    {
+      "tool": "pinta",
+      "kind": "tilemap",
+      "records": 2,
+      "committed": 2
+    },
+    {
+      "tool": "pinta",
+      "kind": "tileset",
+      "records": 5,
+      "committed": 5
+    },
+    {
+      "tool": "pinta",
+      "kind": "vector-sprite",
+      "records": 5,
+      "committed": 5
+    },
+    {
+      "tool": "studio",
+      "kind": "classic",
+      "records": 30,
+      "committed": 30
+    },
+    {
+      "tool": "studio",
+      "kind": "pro",
+      "records": 1,
+      "committed": 1
+    }
+  ],
+  "submissionLanguageCheck": [
+    {
+      "records": 63,
+      "explicit_python": 0,
+      "python_configuration": 0
+    }
+  ],
+  "arquipelagoSavesByAudienceAndAccountRole": [
+    {
+      "publico": "adulto",
+      "account_role": "superadmin",
+      "records": 1,
+      "first_created": "2026-11-14 20:10:14.504+00",
+      "last_updated": "2026-11-14 21:09:09.575+00"
+    },
+    {
+      "publico": "kids",
+      "account_role": "customer",
+      "records": 1,
+      "first_created": "2026-10-28 00:34:37.146+00",
+      "last_updated": "2026-10-28 01:17:31.153+00"
+    }
+  ],
+  "decisions": {
+    "live": "Todas as18tabelas live consultadas estão vazias; substituição sem adaptador legado de inscrições, preservando cursos e arquivos compartilhados.",
+    "arquipelago": "Substituição limpa autorizada no escopo da nova implementação: os dois saves e os demais registros de uso são testes da equipe, conforme confirmação da direção. A contagem e o papel customer permanecem como observações técnicas, sem presumir cliente real ou criar obrigação legada. Não criar adaptadores artificiais. Preservar componentes, contratos e dados compartilhados com módulos efetivamente produtivos; implantação e tratamento dos testes seguem as etapas próprias.",
+    "python": "A direção informou ausência de uso por clientes. As63entregas SQL não têm Python explícito. Leitura GET das56manifestações principais registradas:40JavaScript,0Python,16formatos não classificados,0ilegíveis e0hashes divergentes. Não se declara inspeção de arquivos locais ou órfãos. Substituição limpa do recurso Python sem adaptador legado; os projetos e o protocolo compartilhado, inclusive os16documentos ainda não classificados, continuam protegidos como dados dos módulos em uso.",
+    "shared": "Studio clássico, Pro e Pinta possuem dados confirmados; protocolo compartilhado, chaves, recibos e leitura/exportação são preservados."
+  },
+  "directionClarification": {
+    "date": "2026-11-30",
+    "source": "Confirmação expressa da direção nesta conversa após a consulta agregada",
+    "arquipelago": "Os registros existentes são testes da equipe admin, inclusive a conta tecnicamente customer. Não houve uso por clientes reais; não exigir compatibilidade ou preservação dos saves de teste no novo modelo."
+  },
+  "pythonObjectObservation": {
+    "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+    "mode": "read-only SQL and object GET",
+    "observedAt": "2026-11-30T08:29:40.964Z",
+    "registeredCommittedProjects": 56,
+    "counts": {
+      "javascript": 40,
+      "python": 0,
+      "unclassified": 16,
+      "unreadable": 0,
+      "hash_mismatch": 0
+    },
+    "scope": "Somente manifestações principais registradas; sem varrer arquivos pessoais não indexados ou executar programas. Nenhum projeto, chave, ID ou credencial é exportado neste resultado."
+  }
+}

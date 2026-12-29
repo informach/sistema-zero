@@ -1,0 +1,798 @@
+/* ============================================================
+   A TRILHA E O CURSO: o bloco verde, Caminho ou Lista, os selos, o caminho em "S", o baú e as aulas.
+   O desenho é o mesmo nas sete faixas; o tamanho vem da régua (`--fx-selo`, `--fx-selo-agora`, `--fx-trilha`).
+   ============================================================ */
+@layer components {
+  /* ── O bloco verde ── */
+  .kz-trilha-alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 1.2);
+    padding: calc(var(--fx-vao) * 0.9) calc(var(--fx-vao) * 1.1);
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-verde);
+    box-shadow: 0 calc(var(--fx-relevo) + 1px) 0 var(--kz-verde-degrau);
+    color: var(--kz-branco);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-trilha-alto__texto {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+    min-width: 0;
+  }
+  .kz-trilha-alto__texto > p {
+    max-width: 42rem;
+    margin: 0;
+  }
+  .kz-trilha-alto__rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.35em 1em;
+    border-radius: 999px;
+    background: var(--kz-vidro);
+    font-weight: 900;
+    font-size: max(0.8125rem, calc(var(--fx-apoio) * 0.8));
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .kz-trilha-alto__rotulo > svg {
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .kz-trilha-alto__nome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.875rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kz-trilha-alto__nome > h1 {
+    min-width: 0;
+    font-size: calc(var(--fx-titulo) * 0.82);
+    overflow-wrap: anywhere;
+  }
+  .kz-trilha-alto__conta {
+    display: flex;
+    flex: 0 1 14.375rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .kz-trilha-alto__conta[data-estrelas] {
+    --kz-estrela-vazia: var(--kz-vidro-estrela);
+    --kz-estrela-lado: 2.375rem;
+    flex: none;
+    align-items: flex-end;
+  }
+  .kz-trilha-alto .kz-progresso__trilho {
+    height: calc(var(--fx-ladrilho) * 0.4);
+    background: var(--kz-vidro-forte);
+  }
+  @media (width < 40rem) {
+    .kz-trilha-alto {
+      padding-inline: calc(var(--fx-vao) * 0.8);
+    }
+    .kz-trilha-alto__texto,
+    .kz-trilha-alto__conta {
+      flex-basis: 100%;
+    }
+    .kz-trilha-alto__conta[data-estrelas] {
+      --kz-estrela-lado: 2rem;
+      align-items: flex-start;
+    }
+  }
+
+  /* ── Caminho ou Lista: aqui o desenho ajuda em todas as faixas ── */
+  .kz-trilha-troca {
+    display: flex;
+    justify-content: center;
+  }
+  .kz-trilha-troca button {
+    min-width: min(calc(var(--fx-toque) * 2.6), 41vw);
+  }
+  :is(.kz-trilha-troca, .kz-troca-com-desenho) .kz-abas button > svg {
+    display: block;
+  }
+
+  /* ── O começo da unidade ── */
+  .kz-unidade {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.75);
+  }
+  .kz-unidade__conta {
+    margin: 0;
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: max(0.8125rem, calc(var(--fx-apoio) * 0.8));
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── O selo da etapa ── */
+  .kz-etapa-selo {
+    --kz-disco: var(--fx-selo);
+    --kz-aro: var(--kz-etapa-aro);
+    --kz-aro-degrau: var(--kz-por-ganhar);
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--kz-disco);
+    height: var(--kz-disco);
+    border-radius: 50%;
+    background: var(--kz-aro);
+    box-shadow: 0 max(4px, calc(var(--kz-disco) * 0.08)) 0 var(--kz-aro-degrau);
+  }
+  .kz-etapa-selo::before {
+    position: absolute;
+    inset: 7%;
+    border-radius: 50%;
+    background: var(--kz-branco);
+    content: "";
+  }
+  .kz-etapa-selo > :is(img, svg) {
+    position: relative;
+  }
+  .kz-etapa-selo > img.object-cover {
+    width: 86%;
+    height: 86%;
+  }
+  .kz-etapa-selo[data-estado="feita"] {
+    --kz-aro: var(--kz-amarelo);
+    --kz-aro-degrau: var(--kz-amarelo-degrau);
+  }
+  .kz-etapa-selo[data-estado="agora"] {
+    --kz-aro: var(--sz-action);
+    --kz-aro-degrau: var(--sz-action-step);
+  }
+  .kz-etapa-selo[data-estado="agora"][data-lugar="caminho"] {
+    --kz-disco: var(--fx-selo-agora);
+  }
+  .kz-etapa-selo[data-lugar="lista"] {
+    --kz-disco: calc(var(--fx-selo) * 0.8);
+  }
+  .kz-etapa-selo[data-lugar="janela"] {
+    --kz-disco: calc(var(--fx-selo) * 1.46);
+  }
+  .kz-etapa-selo[data-lugar="meta"] {
+    --kz-disco: calc(var(--fx-selo) * 0.6);
+    box-shadow: none;
+    background: none;
+  }
+  .kz-etapa-selo[data-lugar="bau"] {
+    --kz-disco: var(--kz-bau-selo, 4rem);
+  }
+  .kz-etapa-selo__anel {
+    position: absolute;
+    inset: calc(var(--kz-disco) * -0.12) calc(var(--kz-disco) * -0.12) calc(var(--kz-disco) * -0.19);
+    border: max(3px, calc(var(--kz-disco) * 0.028)) solid var(--sz-action);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .kz-etapa-selo__marca {
+    position: absolute;
+    right: -2%;
+    bottom: -5%;
+    display: grid;
+    place-items: center;
+    width: max(1.625rem, calc(var(--kz-disco) * 0.36));
+    height: max(1.625rem, calc(var(--kz-disco) * 0.36));
+    border: max(3px, calc(var(--kz-disco) * 0.034)) solid var(--kz-branco);
+    border-radius: 50%;
+    background: var(--kz-aro);
+    box-shadow: 0 3px 0 var(--kz-aro-degrau);
+    color: var(--kz-branco);
+  }
+  .kz-etapa-selo[data-estado="feita"] > .kz-etapa-selo__marca {
+    color: var(--kz-etapa-feita);
+  }
+  .kz-etapa-selo:not([data-estado]) > .kz-etapa-selo__marca {
+    background: var(--sz-ink-muted);
+  }
+  .kz-etapa-selo__marca > svg {
+    width: 62%;
+    height: 62%;
+  }
+  .kz-etapa-selo__balao {
+    position: absolute;
+    bottom: calc(100% + max(25px, calc(var(--fx-selo) * 0.32)));
+    left: 50%;
+    padding: 0.45em 1em;
+    border-radius: 1.1rem;
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 5px 0 2px var(--sz-card-step);
+    color: var(--sz-action);
+    font-weight: 900;
+    font-size: calc(var(--fx-texto) * 1.05);
+    line-height: 1.3;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  /* ── O caminho em "S" ── */
+  .kz-caminho-unidade {
+    width: 100%;
+    max-width: 45rem;
+    margin-inline: auto;
+  }
+  .kz-caminho {
+    position: relative;
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+  .kz-caminho__paradas {
+    /* Do centro até o selo: a mesma conta de `amplitudeDoCaminho`, em `lib/caminho.ts`. */
+    --kz-amplitude: clamp(64px, 22cqw, 150px);
+    --kz-passo: var(--fx-trilha);
+    --kz-folga: 0px;
+    --kz-ate-o-nome: calc(var(--fx-selo) * 0.18);
+    --kz-ate-o-agora: calc(var(--fx-selo) * 0.29);
+    position: relative;
+    z-index: 1;
+    height: calc(var(--kz-passo) * var(--kz-quantas) + var(--kz-folga));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* O balão "Começar" em cima da primeira etapa pede lugar. */
+  .kz-caminho__paradas[data-balao] {
+    --kz-folga: max(3.2rem, calc(var(--fx-selo) * 0.6));
+  }
+  @container (width < 31.25rem) {
+    .kz-caminho__paradas {
+      --kz-passo: calc(var(--fx-trilha) * 0.94);
+      --kz-ate-o-nome: 13px;
+      --kz-ate-o-agora: 22px;
+    }
+    [data-band="faisca"] .kz-caminho__paradas {
+      --fx-selo: 6rem;
+      --fx-selo-agora: 7.75rem;
+    }
+    [data-band="explorador"] .kz-caminho__paradas {
+      --fx-selo: 5.625rem;
+      --fx-selo-agora: 6.5rem;
+    }
+  }
+  .kz-parada-da-trilha {
+    position: absolute;
+    top: calc(var(--kz-folga) + var(--kz-passo) * (var(--kz-ordem) + 0.5));
+    left: calc(50% + var(--kz-amplitude));
+    transform: translate(-50%, -50%);
+  }
+  .kz-parada-da-trilha[data-lado="esquerda"] {
+    left: calc(50% - var(--kz-amplitude));
+  }
+  .kz-parada-toque {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    outline: none;
+  }
+  :is(a, button).kz-parada-toque {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :is(a, button).kz-parada-toque:focus-visible {
+    outline: 4px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+  @media (hover: hover) {
+    :is(a, button).kz-parada-toque:hover > :is(.kz-etapa-selo, .kz-bau-disco) {
+      filter: brightness(1.03);
+    }
+  }
+  :is(a, button).kz-parada-toque:active > :is(.kz-etapa-selo, .kz-bau-disco) {
+    translate: 0 3px;
+  }
+  /* O nome fica do lado do centro e nunca passa da borda do caminho. */
+  .kz-parada-nome {
+    --kz-distancia: calc(50% + var(--fx-selo) / 2 + var(--kz-ate-o-nome));
+    position: absolute;
+    top: 50%;
+    left: var(--kz-distancia);
+    width: max-content;
+    max-width: clamp(
+      5.75rem,
+      50cqw +
+      var(--kz-amplitude) -
+      var(--fx-selo) /
+      2 -
+      var(--kz-ate-o-nome) -
+      8px,
+      15rem
+    );
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: calc(var(--fx-texto) * 0.95);
+    line-height: 1.25;
+    text-align: left;
+    overflow-wrap: anywhere;
+    transform: translateY(-50%);
+  }
+  .kz-parada-nome[data-lado="esquerda"] {
+    right: var(--kz-distancia);
+    left: auto;
+    text-align: right;
+  }
+  .kz-parada-nome[data-agora] {
+    --kz-distancia: calc(50% + var(--fx-selo-agora) / 2 + var(--kz-ate-o-agora));
+    max-width: clamp(
+      5.75rem,
+      50cqw +
+      var(--kz-amplitude) -
+      var(--fx-selo-agora) /
+      2 -
+      var(--kz-ate-o-agora) -
+      8px,
+      15rem
+    );
+    padding: 0.5em 0.95em;
+    border-radius: 1rem;
+    background: var(--sz-card);
+    box-shadow: 0 3px 0 var(--kz-trilha-sombra);
+    color: var(--sz-ink);
+  }
+  .kz-parada-nome__linha {
+    display: block;
+    font-weight: 700;
+    font-size: max(0.875rem, 0.82em);
+  }
+  .kz-etapa-biblioteca {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 5px;
+    padding: 2px 0.75em;
+    border-radius: 999px;
+    background: var(--kz-roxo);
+    color: var(--kz-branco);
+    font-weight: 800;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .kz-parada-nome[data-lado="esquerda"] > .kz-etapa-biblioteca {
+    margin-left: auto;
+  }
+  .kz-etapa-biblioteca > svg {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+  }
+  @container (width < 31.25rem) {
+    .kz-parada-nome {
+      font-size: min(1.0625rem, var(--fx-texto));
+    }
+    .kz-parada-nome[data-agora] {
+      padding-inline: 0.7em;
+    }
+    .kz-etapa-biblioteca {
+      padding-inline: 0.6em;
+      font-size: 0.8125rem;
+    }
+  }
+  .kz-caminho__faixa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    fill: none;
+    stroke: var(--kz-trilha-traco);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .kz-caminho__faixa > path + path {
+    stroke: var(--kz-branco);
+  }
+
+  /* ── O baú, parada do caminho ou linha da lista ── */
+  .kz-bau-disco {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--kz-bau-lado, var(--fx-selo));
+    height: var(--kz-bau-lado, var(--fx-selo));
+    border: 2px dashed var(--sz-card-step);
+    border-radius: 50%;
+    background: var(--sz-card);
+    box-shadow: 0 3px 0 var(--sz-card-step);
+  }
+  .kz-bau-disco:is([data-estado="pronto"], [data-estado="aberto"]) {
+    border: 3px solid var(--kz-amarelo);
+  }
+  .kz-bau-disco[data-estado="pronto"] {
+    box-shadow:
+      0 6px 0 var(--kz-amarelo-degrau),
+      0 0 0 calc(var(--fx-selo) * 0.09) color-mix(in srgb, var(--kz-amarelo) 25%, transparent);
+  }
+  .kz-bau-arte {
+    position: relative;
+    display: block;
+    width: 72%;
+    height: 72%;
+    animation: kids-float 4s ease-in-out infinite;
+  }
+  .kz-bau-arte[data-parado] {
+    animation: none;
+  }
+  .kz-bau-arte[data-sacode] {
+    animation: kids-chest-shake 0.52s ease-in-out;
+  }
+
+  /* O "Abrir" ao lado do baú, no caminho: parece o botão, e quem recebe o toque é o baú inteiro. */
+  .kz-bau-abrir {
+    width: max-content;
+    margin-top: 6px;
+  }
+  .kz-bau-linha {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.7);
+    min-width: 0;
+    outline: none;
+  }
+  .kz-bau-linha__texto {
+    display: flex;
+    flex: 1 1 9rem;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* ── A lista ── */
+  .kz-etapas {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.45);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-etapa-linha {
+    --kz-bau-lado: calc(var(--fx-selo) * 0.8);
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.7);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.7);
+  }
+  .kz-etapa-linha > .kz-etapa-selo[data-estado="agora"] {
+    margin: calc(var(--fx-selo) * 0.08) calc(var(--fx-selo) * 0.08) calc(var(--fx-selo) * 0.13);
+  }
+  .kz-etapa-linha > svg {
+    flex: none;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  .kz-etapa-linha__texto {
+    display: flex;
+    flex: 1 1 9rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15em;
+    min-width: 0;
+  }
+  .kz-etapa-linha__frase {
+    margin: 0;
+  }
+  .kz-etapa-linha__toda {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-etapa-linha__toda::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--fx-raio-carta);
+    content: "";
+  }
+  .kz-etapa-linha__toda:focus-visible {
+    outline: none;
+  }
+  .kz-etapa-linha__toda:focus-visible::after {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  @media (width < 40rem) {
+    .kz-etapa-linha__frase {
+      display: none;
+    }
+    .kz-etapa-linha > .kz-botao {
+      flex: 1 1 auto;
+    }
+  }
+
+  /* ── A janela da etapa ── */
+  .kz-etapa-figura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding-top: calc(var(--fx-vao) * 0.2);
+  }
+  .kz-etapa-figura > .kz-etapa-selo[data-estado="agora"] {
+    margin-block: calc(var(--fx-selo) * 0.12) calc(var(--fx-selo) * 0.2);
+  }
+  .kz-etapa-tipo--curso {
+    background: var(--kz-guardado-suave);
+    color: var(--kz-guardado-texto);
+  }
+  .kz-etapa-tipo--biblioteca {
+    background: color-mix(in srgb, var(--kz-roxo) 14%, var(--kz-branco));
+    color: var(--kz-roxo-degrau);
+  }
+  .kz-etapa-tipo--desafio {
+    background: var(--kz-noite);
+    color: var(--kz-branco);
+  }
+  /* ── As aulas do curso ── */
+  @media (width >= 64rem) {
+    [data-band="faisca"] .kz-curso--medio .kz-titulo {
+      font-size: 2.75rem;
+    }
+    [data-band="faisca"] .kz-curso--longo .kz-titulo {
+      font-size: 2.25rem;
+    }
+    [data-band="faisca"] .kz-cabecalho:has(+ [data-lugar="curso"]) .kz-quadrado {
+      width: 4rem;
+      height: 4rem;
+    }
+    [data-band="faisca"] .kz-destaque[data-lugar="curso"] .kz-destaque__titulo {
+      line-height: 1.08;
+    }
+    :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+      .kz-destaque[data-lugar="curso"]
+      .kz-destaque__titulo {
+      font-size: calc(var(--fx-secao) * 1.15);
+    }
+    /* Na capa sem a saudação, fica o respiro antes do enunciado. */
+    .kz-destaque[data-lugar="curso"] .kz-destaque__texto > .kz-destaque__titulo:first-child {
+      margin-top: calc(var(--fx-vao) * 0.55);
+    }
+    [data-band="faisca"]
+      .kz-destaque[data-lugar="curso"]
+      .kz-destaque__texto
+      > .kz-destaque__titulo:first-child {
+      margin-top: 0;
+    }
+  }
+  .kz-foto.kz-aula-foto--verde {
+    background: color-mix(in srgb, var(--kz-verde) 14%, var(--sz-card));
+  }
+  .kz-foto.kz-aula-foto--roxo {
+    background: color-mix(in srgb, var(--kz-roxo) 14%, var(--sz-card));
+  }
+  .kz-foto.kz-aula-foto--azul {
+    background: color-mix(in srgb, var(--kz-azul) 14%, var(--sz-card));
+  }
+  .kz-cartaz > .kz-foto > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.35);
+  }
+  .kz-lista.kz-materiais-do-curso {
+    gap: 0;
+  }
+  .kz-materiais-do-curso .kz-item {
+    padding: 0.5em 0;
+    border-radius: 0;
+    box-shadow: none;
+    --kz-lado: calc(var(--fx-ladrilho) * 0.9);
+  }
+  .kz-materiais-do-curso .kz-item .kz-nome {
+    font: inherit;
+    line-height: 1.3;
+    font-weight: 900;
+  }
+  .kz-materiais-do-curso li + li {
+    border-top: 1px solid var(--sz-line);
+  }
+  .kz-aula-agora {
+    box-shadow:
+      0 0 0 3px var(--kz-verde),
+      0 calc(var(--fx-relevo) + 1px) 0 3px var(--kz-verde-degrau);
+  }
+  .kz-aula-numero {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+    border-radius: calc(var(--fx-raio) * 0.7);
+    background: var(--sz-ground-alt);
+    color: var(--sz-ink);
+    font-weight: 900;
+  }
+
+  .kz-etapa-janela .kz-acoes:has(> .kz-botao--cheio) {
+    align-self: stretch;
+  }
+}
+
+/* "Menos movimento": o baú fica parado e abre direto na pose aberta. */
+@media (prefers-reduced-motion: reduce) {
+  .kz-bau-arte {
+    animation: none;
+  }
+}
+[data-sz-reduced-motion="true"] .kz-bau-arte {
+  animation: none;
+}
+
+/* Desafio da Faísca. A legenda inteira faz parte da escolha. Ouvir, ao lado,
+   lê a carta sem trocar a seleção. */
+.kz-fim-desafio {
+  flex: 1;
+  min-height: 100dvh;
+}
+@media (width < 64rem) {
+  .kz-fim-desafio {
+    min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+    padding: 1rem;
+  }
+}
+.kz-fim-desafio .kz-vitoria {
+  width: min(23rem, 72vw);
+}
+.kz-jogo[data-historia] .fg-carta-historia > button {
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--sz-card);
+  color: var(--sz-ink);
+  border-radius: var(--fx-raio-carta);
+}
+.kz-jogo[data-historia] .fg-carta-historia > button[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  border-color: var(--sz-action);
+  box-shadow: 0 var(--fx-relevo) var(--sz-action);
+}
+.kz-jogo[data-historia] .fg-legenda-historia {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  padding-right: 3.75rem;
+  font-size: var(--fx-texto);
+  line-height: 1.16;
+  font-weight: 800;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.kz-jogo[data-historia] .fg-carta-historia > span {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+}
+@container kz-jogo (width < 56rem) {
+  .kz-jogo[data-historia] [data-cena] {
+    min-height: auto;
+    zoom: 0.7;
+  }
+  .kz-jogo[data-historia] .fg-desenho-historia {
+    display: flex;
+    justify-content: center;
+    zoom: 0.67;
+  }
+  .kz-jogo[data-historia] .fg-legenda-historia {
+    font-size: 1rem;
+    padding-right: 0;
+    justify-content: center;
+    text-align: center;
+  }
+  .kz-jogo[data-historia] .fg-carta-historia > span {
+    position: static;
+  }
+}
+@container kz-jogo (width < 40rem) {
+  .kz-jogo[data-historia] [data-cena] {
+    zoom: 0.52;
+  }
+  .kz-jogo[data-historia] [role="group"]:has(.fg-carta-historia) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kz-jogo[data-historia] .fg-carta-historia {
+    flex-direction: row;
+    scroll-margin-block: 4rem calc(var(--kids-barra) + 7rem);
+  }
+  .kz-jogo[data-historia] .fg-carta-historia > button {
+    flex-flow: row wrap;
+    justify-content: center;
+    min-height: 4rem;
+    padding: 0.35rem;
+  }
+  .kz-jogo[data-historia] .fg-desenho-historia {
+    zoom: 0.5;
+  }
+  .kz-jogo[data-historia] .fg-legenda-historia {
+    flex: 1 0 8rem;
+    min-height: auto;
+    text-align: left;
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] {
+    height: clamp(5.25rem, 13dvh, 7rem);
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] button[aria-pressed] {
+    min-width: 4.25rem;
+    min-height: 4.25rem;
+  }
+}
+
+/* O resultado toma o lugar da pergunta até a criança tentar de novo. */
+.kz-jogo[data-historia] .kz-balao__caixa:is([data-resposta="certa"], [data-resposta="quase"])
+  .kz-balao__texto
+  > p {
+  display: none;
+}
+.kz-jogo[data-historia] .kz-balao__resposta {
+  font-size: inherit;
+  line-height: inherit;
+}
+@media (width < 40rem) {
+  .kz-jogo[data-historia] .kz-balao__caixa {
+    font-size: 1rem;
+  }
+  .kz-jogo[data-historia] .kz-jogo__corpo {
+    padding: 0.5rem;
+  }
+  .kz-jogo[data-historia] .kz-palco__frente {
+    padding: 0.5rem;
+  }
+}
+
+/* Os mapas são capas decorativas. O link e a leitura pertencem a cada avaliação. */
+.kz-avaliacoes-faisca {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--fx-vao) * 0.8);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.kz-avaliacoes-faisca > .kz-carta {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.6);
+  padding: 1rem 1rem 1.375rem;
+}
+.kz-avaliacoes-faisca > li > img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--fx-raio);
+}
+.kz-avaliacoes-faisca .kz-botao {
+  margin-top: auto;
+}
+@media (width < 52rem) {
+  .kz-avaliacoes-faisca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

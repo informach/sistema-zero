@@ -1,0 +1,54 @@
+[
+  {
+    "id": "avaliacao-obmep-3-fase-1",
+    "faixa": "visionario",
+    "versaoDoConteudo": 2,
+    "arquivos": ["obmep-3-fase-1.v2.json"],
+    "substitui": ["obmep-3-fase-1.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.obmep-3-fase-1"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-obmep-3-fase-2",
+    "faixa": "visionario",
+    "versaoDoConteudo": 2,
+    "arquivos": ["obmep-3-fase-2.v2.json"],
+    "substitui": ["obmep-3-fase-2.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.obmep-3-fase-2"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-canguru-j",
+    "faixa": "visionario",
+    "versaoDoConteudo": 2,
+    "arquivos": ["canguru-j.v2.json"],
+    "substitui": ["canguru-j.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-j"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-canguru-s",
+    "faixa": "visionario",
+    "versaoDoConteudo": 2,
+    "arquivos": ["canguru-s.v2.json"],
+    "substitui": ["canguru-s.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-s"
+      }
+    ]
+  }
+]

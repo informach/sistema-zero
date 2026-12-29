@@ -9,6 +9,7 @@ import { PGZERO_UPSTREAM } from '../runtime/python/pgzero/contract'
 import { PYGAME_CE_VERSION, PYGAME_EXTENSION } from '../runtime/python/pygame/contract'
 import { RAYLIB_UPSTREAM } from '../runtime/python/raylib/contract'
 import type { ExportFileMap } from './fileMap'
+import type { PythonMultiplayerLocalPackage } from './pythonMultiplayerLocal'
 
 /** This describes a preserved snapshot, not a native execution or dependency certificate. */
 export async function buildPythonSourceMetadata(input: {
@@ -29,6 +30,11 @@ export async function buildPythonSourceMetadata(input: {
   raylib?: { requirementsPath: string; generated: readonly string[] } | null
   /** Pygame-ce projects: the learner module pinta.py and the fonts copied beside the game. */
   pygameFiles?: readonly string[]
+  /** MP-49: o pacote local do Multiplayer, ou o aviso de por que ele não entrou. */
+  multiplayer?: {
+    package: PythonMultiplayerLocalPackage | null
+    warning: string | null
+  } | null
 }): Promise<{ files: ExportFileMap; warnings: string[] }> {
   const { project, sourceFiles, assets } = input
   const pygame = project.installedExtensions.some(
@@ -40,6 +46,8 @@ export async function buildPythonSourceMetadata(input: {
   const occupied = [...input.occupiedFiles]
   const files: ExportFileMap = {}
   const warnings: string[] = [...(input.pgzero?.warnings ?? [])]
+  const local = input.multiplayer?.package ?? null
+  if (input.multiplayer?.warning) warnings.push(input.multiplayer.warning)
   const available = (path: string) => !studioPortableFileConflict([...occupied, path], directories)
   const allocate = (candidate: (index: number) => string) => {
     for (let index = 1; ; index++) {
@@ -173,6 +181,21 @@ dependencies = ${pygame ? `["pygame-ce==${PYGAME_CE_VERSION}"]` : '[]'}
     ...(pygame
       ? { pygameCe: { version: PYGAME_CE_VERSION, requirementsPath: pygameRequirementsPath } }
       : {}),
+    ...(local
+      ? {
+          multiplayerLocal: {
+            engine: local.manifest.engineId,
+            kernelSha256: local.manifest.kernelSha256,
+            rulesSha256: local.manifest.rulesSha256,
+            minimumPlayers: local.manifest.minimumPlayers,
+            maximumPlayers: 4,
+            requirementsPath: local.manifest.requirementsPath,
+            server: 'servidor_da_sala.py',
+            launcher: 'jogar_em_rede.py',
+            network: 'home-lan-only',
+          },
+        }
+      : {}),
     desktopExecution: 'not-observed',
     portabilityAnalysis: 'not-performed',
     knownLimits: [
@@ -199,6 +222,11 @@ dependencies = ${pygame ? `["pygame-ce==${PYGAME_CE_VERSION}"]` : '[]'}
           ]
         : []),
       ...(pngLimit ? [pngLimit] : []),
+      ...(local
+        ? [
+            'O jogo em rede de casa usa as regras que o Estúdio compilou desta fonte; mudar um arquivo .py exige baixar de novo pelo Estúdio.',
+          ]
+        : []),
     ],
     generatedFiles: [
       instructionsPath,
@@ -209,6 +237,7 @@ dependencies = ${pygame ? `["pygame-ce==${PYGAME_CE_VERSION}"]` : '[]'}
       ...(pygameRequirementsPath ? [pygameRequirementsPath] : []),
       ...(input.pygameFiles ?? []),
       ...(input.pintaSceneFiles ?? []),
+      ...(local?.generated ?? []),
     ].sort(),
     warnings,
   }
@@ -283,7 +312,7 @@ As imagens, sons, fontes e modelos já estão nas pastas que o jogo abre (images
 
 `
     : ''
-}${
+}${local ? multiplayerInstructions(local) : ''}${
   turtle
     ? `Turtle faz parte da biblioteca padrão do Python. Não instale um pacote chamado turtle pelo pip.
 
@@ -307,4 +336,36 @@ Esta exportação não executou seu projeto no computador nem certifica sua port
 O manifesto ${manifestPath} identifica fontes, materiais, licenças, versões e limites deste pacote.
 ${warnings.length ? `\nAvisos para revisar:\n${warnings.map((warning) => `- ${warning}`).join('\n')}\n` : ''}`
   return { files, warnings }
+}
+
+/** MP-49: como jogar em rede de casa, no LEIA-ME. */
+function multiplayerInstructions(local: PythonMultiplayerLocalPackage) {
+  return `Este jogo tem o Multiplayer: até quatro pessoas jogam juntas na MESMA rede de casa (o mesmo
+Wi-Fi ou o mesmo roteador). Ele não usa a internet nem a sua conta do Sistema Zero.
+Só "python ${String(local.game.entrada)}" não abre a partida: para jogar, use os comandos abaixo.
+
+Em cada computador que vai jogar, com o Python do ambiente do passo 4, na pasta principal da
+exportação, instale também a peça da partida em rede:
+   python -m pip install --require-hashes -r ${local.manifest.requirementsPath}
+
+1. Num computador, abra a sala:
+   python servidor_da_sala.py
+   Ele mostra o endereço da sala, por exemplo 192.168.0.12:47900.
+2. Em cada computador que vai jogar (inclusive neste, em outro terminal), entre na sala:
+   python jogar_em_rede.py 192.168.0.12:47900
+   (use o endereço que apareceu no passo 1)
+3. Quando todos entrarem, aperte Enter no terminal da sala para começar.
+   No terminal da sala: r + Enter recomeça a rodada, p + Enter pausa, s + Enter fecha a sala.
+
+As setas (ou W, A, S e D) movem o seu personagem; Espaço e E são as teclas de ação do jogo.
+A partida precisa de pelo menos ${local.manifest.minimumPlayers} pessoas. A quinta pessoa recebe a frase
+"A sala já tem quatro pessoas". Só computadores da rede de casa conseguem entrar.
+Se o sistema perguntar, permita o Python na rede privada (o firewall do computador que abriu a sala).
+
+As regras da partida foram preparadas pelo Estúdio. Se você mudar um arquivo .py, o jogo em rede
+não abre: faça a mudança no Estúdio e baixe de novo.
+O kernel da partida (a pasta sistemazero_multiplayer/kernel) é o mesmo da plataforma: a sala confere
+o código dele antes de abrir.
+
+`
 }

@@ -5,7 +5,15 @@ import { StudioGallerySourceService } from '../../src/application/learning/studi
 import { authoringFixture } from './studio-authoring-policy'
 export const PNG =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jH1QAAAAASUVORK5CYII='
-export async function galleryPythonSourceFixture(kind: 'classic' | 'pro' = 'pro', parts = true) {
+/**
+ * `sealed` (D3, revisão): the copy of a lesson's Studio draft chosen in the school's lesson gallery,
+ * which is the sealed parts manifest (v2) that the lesson drafts write, with its requirements.
+ */
+export async function galleryPythonSourceFixture(
+  kind: 'classic' | 'pro' = 'pro',
+  parts = true,
+  options: { sealed?: boolean } = {},
+) {
   const { project, configuration } = await authoringFixture('python', kind)
   if (project.programmingLanguage !== 'python') throw new Error('Expected Python')
   project.python.entrypoint = 'main.py'
@@ -39,7 +47,22 @@ export async function galleryPythonSourceFixture(kind: 'classic' | 'pro' = 'pro'
   const { assets: _assets, ...program } = project
   const main = Buffer.from(
     JSON.stringify(
-      parts ? { format: 'sz-studio-parts', version: 1, program, assets: [hash] } : project,
+      options.sealed
+        ? {
+            format: 'sz-studio-parts',
+            version: 2,
+            requirements: {
+              envelopeVersion: 2,
+              projectFormat: project.formatVersion,
+              materials: 'legacy',
+              programmingLanguage: 'python',
+            },
+            program: { ...program, assets: [] },
+            assets: parts ? [hash] : [],
+          }
+        : parts
+          ? { format: 'sz-studio-parts', version: 1, program, assets: [hash] }
+          : project,
     ),
   )
   const objects = new Map([

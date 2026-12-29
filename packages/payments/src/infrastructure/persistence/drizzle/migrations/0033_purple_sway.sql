@@ -1,0 +1,2 @@
+ALTER TABLE "payments"."credit_applications" DROP CONSTRAINT "credit_applications_state_check";--> statement-breakpoint
+ALTER TABLE "payments"."credit_applications" ADD CONSTRAINT "credit_applications_state_check" CHECK ("payments"."credit_applications"."state" in ('reserved', 'applied', 'released', 'reversed', 'refused'));

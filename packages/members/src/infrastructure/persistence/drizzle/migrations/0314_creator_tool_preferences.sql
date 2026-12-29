@@ -1,0 +1,1 @@
+ALTER TABLE "members"."learning_preferences" ADD COLUMN "creator_tool_preferences" jsonb DEFAULT '{"version":1,"tools":{}}'::jsonb NOT NULL;

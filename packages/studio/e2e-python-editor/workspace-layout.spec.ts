@@ -93,7 +93,7 @@ test('Pac-Man layout drag, undo, redo and reopen preserve the exact Python sourc
   await page.getByRole('menuitem', { name: 'Salvar', exact: true }).click()
   await expect.poll(source).toBe(original)
   await page.getByTitle('Voltar à lista de projetos', { exact: true }).click()
-  await page.getByRole('button', { name: 'Abrir projeto Pac-Man (Blocos)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Pac-Man (Blocos)', exact: true }).click()
   await expect(page.locator(`[data-id="${id}"]`)).toHaveAttribute('transform', moved!, {
     timeout: 45_000,
   })

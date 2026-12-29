@@ -55,20 +55,15 @@ COPY packages/molda-cenarios-motor/src ./packages/molda-cenarios-motor/src
 COPY packages/molda/package.json packages/molda/tsconfig.json ./packages/molda/
 COPY packages/molda/src ./packages/molda/src
 # Entradas operacionais existentes; não são executadas durante o build.
-COPY packages/members/scripts/bootstrap-kids-journey.ts \
-     packages/members/scripts/adopt-arquipelago-gallery.ts \
+COPY packages/members/scripts/adopt-arquipelago-gallery.ts \
      packages/members/scripts/production-schema-a.ts \
      packages/members/scripts/pensa-maintenance.ts \
      packages/members/scripts/pensa-cutover-migrations.ts \
-     packages/members/scripts/seed-adult-journey.ts \
-     packages/members/scripts/seed-creator-journey.ts \
-     packages/members/scripts/seed-adult-journey-production.ts \
-     packages/members/scripts/adult-journey-production-seed.ts \
-     packages/members/scripts/finalize-first-steps-rollout.ts \
      packages/members/scripts/rollout-molda-entitlements.ts \
      packages/members/scripts/audit-lost-studio-submissions.ts \
      packages/members/scripts/restore-studio-submissions.ts \
      packages/members/scripts/backfill-materials-block.ts \
+     packages/members/scripts/backfill-pedagogical-events.ts \
      packages/members/scripts/rebase-lesson-draft-revisions.ts \
      packages/members/scripts/reorganize-desafio-primeiro-jogo.ts \
      packages/members/scripts/migrate-studio-project-examples.ts \
@@ -76,10 +71,20 @@ COPY packages/members/scripts/bootstrap-kids-journey.ts \
      packages/members/scripts/swap-morada.ts \
      packages/members/scripts/conceder-morada.ts \
      packages/members/scripts/avatar-swap-bank.json ./packages/members/scripts/
+# Corte explícito das demos: executado pelo operador somente após os gates.
+COPY packages/members/scripts/initialize-activity-demo-private.ts \
+     packages/members/scripts/activity-demo-private-context.ts ./packages/members/scripts/
 COPY packages/members/scripts/publish-course.ts ./packages/members/scripts/
+# Prévia de hospedagem do Mural (MP-28) e plano/conferência da virada (MP-61), chamados
+# manualmente com as duas conexões em modo de leitura.
+COPY packages/members/scripts/preview-hosting-rule.ts packages/members/scripts/hosting-rule-sources.ts \
+     packages/members/scripts/hosting-rule-migration-cli.ts ./packages/members/scripts/
+COPY scripts/multiplayer/preview-hosting-rule.ts scripts/multiplayer/hosting-rule-migration.ts ./scripts/multiplayer/
+COPY packages/members/scripts/journal-preflight.ts packages/members/scripts/journal-state.ts \
+     packages/members/scripts/journal-historical-lineage.ts packages/members/scripts/journal-historical-facts.ts ./packages/members/scripts/
+COPY packages/members/scripts/journal-history ./packages/members/scripts/journal-history
 COPY packages/members/scripts/lib ./packages/members/scripts/lib
-COPY scripts/release/start.mjs scripts/release/kids-journey-bootstrap.mjs \
-     scripts/release/kids-journey-targets.mjs ./scripts/release/
+COPY scripts/release/start.mjs ./scripts/release/
 
 # Documental: o app escuta em env.PORT (o Railway injeta $PORT em runtime).
 EXPOSE 3004

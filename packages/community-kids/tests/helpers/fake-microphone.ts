@@ -173,8 +173,10 @@ export const esperar = (ms: number) => new Promise((resolve) => setTimeout(resol
 
 /** Aperta "Falar" e fala por `segundos` (no relógio de mentira). */
 export async function falar(segundos: number) {
+  // O botão entra depois da primeira pintura, quando o aparelho diz que tem microfone.
+  const botao = await screen.findByRole('button', { name: 'Falar em vez de escrever' })
   await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Falar em vez de escrever' }))
+    fireEvent.click(botao)
     await Promise.resolve()
   })
   await act(async () => {
@@ -186,9 +188,9 @@ export async function falar(segundos: number) {
 }
 
 /** Aperta "Parar" e espera a cauda de 300 ms e a transcrição. */
-export async function parar() {
+export async function parar(rotulo = 'Parar de gravar') {
   await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Parar de gravar' }))
+    fireEvent.click(screen.getByRole('button', { name: rotulo }))
   })
   await act(async () => {
     await esperar(360)

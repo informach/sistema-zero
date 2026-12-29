@@ -8,6 +8,17 @@ export class ImpersonationForbiddenError extends DomainError {
   }
 }
 
+/**
+ * Suporte na área da criança sem a autorização `support_access` vigente (ou a conta já não é
+ * responsável atual da criança). → 403
+ */
+export class SupportChildViewNotAllowedError extends DomainError {
+  readonly code = 'SUPPORT_CHILD_VIEW_NOT_ALLOWED'
+  constructor() {
+    super('A família não autorizou o suporte a ver a área desta criança.')
+  }
+}
+
 /** Alvo não pode receber sessão impersonada (conta inativa/suspensa/bloqueada). → 409 */
 export class TargetNotImpersonableError extends DomainError {
   readonly code = 'TARGET_NOT_IMPERSONABLE'

@@ -7,11 +7,11 @@ import { IDBFactory } from 'fake-indexeddb'
 import { type ReactNode, useState } from 'react'
 import { handoffFixture, PROFILE_ID } from '../../../pensa/src/components/pensa.fixture'
 import { missionSessionFixture } from '../../../ui/tests/mission-fixture'
+import { fingirNavegacao } from '../support/rota'
 
 // CÓPIAS das exportações, não os namespaces: o `mock.module` do Bun reescreve as exportações
 // vivas, e restaurar com o namespace guardado devolveria o falso aos arquivos seguintes (ver o
 // `pinta-client.test.tsx`).
-const actualNavigation = { ...(await import('next/navigation')) }
 const actualMolda = { ...(await import('@sistemazero/molda')) }
 const actualPinta = { ...(await import('@sistemazero/pinta')) }
 const originalCreatePaletteLibraryStore = actualPinta.createPaletteLibraryStore
@@ -22,11 +22,13 @@ let query = new URLSearchParams()
 let localAssets: MoldaAsset[] = []
 let failMoldaPersistence = false
 let paletteBridgeDetaches = 0
+let observePaletteWork: ((work: Promise<void>) => void) | undefined
 afterEach(() => {
   globalThis.fetch = originalFetch
   query = new URLSearchParams()
   localAssets = []
   failMoldaPersistence = false
+  observePaletteWork = undefined
 })
 /** O adapter que o host entregou ao último `<MoldaApp>` montado. */
 let lastAdapter: MoldaHostAdapter | undefined
@@ -96,12 +98,11 @@ function ObservedMoldaApp({
   )
 }
 
-mock.module('next/navigation', () => ({
-  ...actualNavigation,
+await fingirNavegacao({
   usePathname: () => '/molda',
   useRouter: () => router,
   useSearchParams: () => query,
-}))
+})
 
 mock.module('@sistemazero/molda', () => ({
   ...actualMolda,
@@ -122,9 +123,34 @@ mock.module('@sistemazero/pinta', () => ({
   createPaletteLibraryStore: (
     ...args: Parameters<typeof actualPinta.createPaletteLibraryStore>
   ) => {
+    const observe = observePaletteWork,
+      persistence = args[0]
+    if (
+      observe &&
+      persistence &&
+      'syncPaletteLibrary' in persistence &&
+      typeof persistence.syncPaletteLibrary === 'function'
+    ) {
+      const sync = persistence.syncPaletteLibrary
+      Object.assign(persistence, {
+        syncPaletteLibrary: () => {
+          const work = (async () => {
+            await sync.call(persistence)
+          })()
+          observe(work)
+          return work
+        },
+      })
+    }
     const store = originalCreatePaletteLibraryStore(...args)
     const attach = store.getState().attachPersistence
+    const load = store.getState().load
     store.setState({
+      load: () => {
+        const work = load()
+        observe?.(work)
+        return work
+      },
       attachPersistence: () => {
         const detach = attach()
         return () => {
@@ -223,7 +249,7 @@ test('falha após ligar a biblioteca solta a ponte antes de tentar novamente', a
   const before = paletteBridgeDetaches
   const view = render(<MoldaClient viewerId={null} studioAvailable={false} />)
   try {
-    await screen.findByText('Não consegui carregar o Molda.')
+    await screen.findByText('O Molda não abriu agora')
     expect(paletteBridgeDetaches).toBe(before + 1)
     failMoldaPersistence = false
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
@@ -234,7 +260,6 @@ test('falha após ligar a biblioteca solta a ponte antes de tentar novamente', a
 })
 
 afterAll(() => {
-  mock.module('next/navigation', () => actualNavigation)
   mock.module('@sistemazero/molda', () => actualMolda)
   mock.module('@sistemazero/pinta', () => actualPinta)
   mock.module('@sistemazero/studio/personal-assets', () => actualPersonal)
@@ -401,7 +426,7 @@ test('missão ocupada mostra a frase autorizada e volta ao plano sem montar o Mo
   ).not.toBeNull()
   expect(screen.queryByTestId('molda-opened')).toBeNull()
   router.push.mockClear()
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao plano' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para o plano' }))
   expect(router.push).toHaveBeenCalledWith(`/pensa?plano=${handoff.project.id}`)
 })
 
@@ -413,6 +438,12 @@ test('a biblioteca Pinta no editor negocia no perfil eleito e trocar a política
   // Quem leu sem o protocolo novo: no CI esta conferência falhou uma vez (23/11/2026) e não
   // reproduziu aqui. Se voltar a falhar, o recado mostra o caminho e o perfil de cada leitura.
   const legadas: string[] = []
+  const started = Promise.withResolvers<void>(),
+    response = Promise.withResolvers<void>(),
+    work: Promise<void>[] = []
+  observePaletteWork = (task) => {
+    work.push(task)
+  }
   const localSlots = () => namespaces.length
   globalThis.fetch = Object.assign(
     async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -421,6 +452,10 @@ test('a biblioteca Pinta no editor negocia no perfil eleito e trocar a política
         reads.push(path)
         if (!path.endsWith('?paletteWrite=palette-cas-v1'))
           legadas.push(`${path} (perfil ${new Headers(init?.headers).get('x-sz-viewer') ?? '?'})`)
+        if (path.endsWith('?paletteWrite=palette-cas-v1')) {
+          started.resolve()
+          await response.promise
+        }
         return Response.json(
           path.includes('paletteWrite=')
             ? {
@@ -448,9 +483,7 @@ test('a biblioteca Pinta no editor negocia no perfil eleito e trocar a política
   const view = render(renderHost(viewer))
   try {
     await screen.findByTestId('molda-opened')
-    await waitFor(() =>
-      expect(reads.some((path) => path.endsWith('?paletteWrite=palette-cas-v1'))).toBe(true),
-    )
+    await started.promise
     const mountedSlots = localSlots(),
       priorStore = lastAdapter?.paletteLibrary
     view.rerender(renderHost(null))
@@ -461,11 +494,17 @@ test('a biblioteca Pinta no editor negocia no perfil eleito e trocar a política
       colors: ['', '#abcdef', ...Array<string>(14).fill('')],
     })
     expect(color?.name).toBe('Offline após a troca')
+    response.resolve()
+    await Promise.allSettled(work)
+    await after?.getState().load()
+    expect(after?.getState().palettes.some((palette) => palette.id === color?.id)).toBe(true)
     expect(localSlots()).toBe(mountedSlots)
     expect(reads.length).toBeGreaterThan(0)
     expect(legadas).toEqual([])
   } finally {
+    response.resolve()
     view.unmount()
+    await Promise.allSettled(work)
     globalThis.indexedDB = originalIdb
   }
 })

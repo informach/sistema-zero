@@ -6,13 +6,17 @@ import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { eq, sql as query } from 'drizzle-orm'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { GetStudioUnlocksService } from '../../src/application/studio-unlocks/get-studio-unlocks.service'
-import { CourseModalityLockedError } from '../../src/domain/course/course.errors'
+import {
+  CourseCohortSourceLockedError,
+  CourseModalityLockedError,
+} from '../../src/domain/course/course.errors'
 import { studioUnlockRevision } from '../../src/domain/gamification/studio-unlock-revision'
 import type { AwardXpEventInput } from '../../src/domain/ports/gamification-repository.port'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLessonDraftRepository } from '../../src/infrastructure/persistence/drizzle/lesson-draft.repository'
 import { DrizzleLiveLessonAccessRepository } from '../../src/infrastructure/persistence/drizzle/live-lesson-access.repository'
 import {
@@ -38,7 +42,6 @@ import { eligibleStudioGrants } from '../../src/infrastructure/persistence/drizz
 import { DrizzleZappyKnowledgeRepository } from '../../src/infrastructure/persistence/drizzle/zappy-knowledge.repository'
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
 import { silentLogger } from '../fakes/in-memory'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 /**
  * Cursos AO VIVO (14/10/2026) no PostgreSQL REAL, com as migrations de verdade (inclusive a
@@ -80,8 +83,12 @@ describe.skipIf(!url)('Cursos ao vivo — PostgreSQL', () => {
     // arquivo que migra do zero começa limpando o que o anterior deixou.
     await sql.unsafe('drop schema if exists members cascade')
     await sql.unsafe('drop schema if exists drizzle cascade')
+    // Uma transação por migration, como o migrador oficial: a 0285 trava as tabelas com
+    // `LOCK ... NOWAIT`, que o Postgres só aceita dentro de um bloco de transação.
     for (const migration of readMigrationFiles({ migrationsFolder: MIGRATIONS }))
-      for (const statement of migration.sql) if (statement.trim()) await sql.unsafe(statement)
+      await sql.begin(async (tx) => {
+        for (const statement of migration.sql) if (statement.trim()) await tx.unsafe(statement)
+      })
   }, 60_000)
   afterAll(async () => {
     await connection?.close()
@@ -309,6 +316,35 @@ describe.skipIf(!url)('Cursos ao vivo — PostgreSQL', () => {
   )
 
   test(
+    'desmarcar "pode ser usado em turma ao vivo" só sem turma (mesma trava)',
+    async () => {
+      const content = new DrizzleContentAdminRepository(get().db)
+      const repo = new DrizzleCourseRepository(get().db)
+      const eligible = { liveCohortEligible: true }
+      const withCohort = await insertCourse({ metadata: eligible })
+      await insertCohort({ courseId: withCohort.id, lessonIds: withCohort.lessonIds })
+      const locked = await repo.findCourseById(withCohort.id)
+      if (!locked) throw new Error('curso ausente')
+      let error: unknown
+      try {
+        await content.updateCourse({ ...locked, metadata: null })
+      } catch (caught) {
+        error = caught
+      }
+      expect(error).toBeInstanceOf(CourseCohortSourceLockedError)
+      expect((await repo.findCourseById(withCohort.id))?.metadata).toEqual(eligible)
+      // Manter a marcação e mudar o resto segue livre com a turma.
+      expect(await content.updateCourse({ ...locked, title: 'Outro título' })).toBe(true)
+
+      const free = await insertCourse({ metadata: eligible })
+      const current = await repo.findCourseById(free.id)
+      if (!current) throw new Error('curso ausente')
+      expect(await content.updateCourse({ ...current, metadata: null })).toBe(true)
+    },
+    SLOW,
+  )
+
+  test(
     'a vaga abre só as aulas com grant ativo; professora atribuída; vaga ativa por vitrine',
     async () => {
       const access = new DrizzleLiveLessonAccessRepository(get().db)
@@ -410,7 +446,7 @@ describe.skipIf(!url)('Cursos ao vivo — PostgreSQL', () => {
       const recorded = await insertCourse()
       const userId = randomUUID()
       // Recorded milestones consume the canonical policy even in a mixed live-course batch.
-      const journey = await publishKidsSeedForTest(db)
+      const journey = new DrizzleKidsJourneyRepository(db)
       const accountId = randomUUID()
       await journey.initializeProfile({ userId, accountId })
       const award = (events: { sourceType: never; sourceId: string; amount: number }[]) =>

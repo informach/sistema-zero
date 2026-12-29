@@ -1,0 +1,120 @@
+import { AvisoCurto, BotaoDePainel } from '@sistemazero/ui/kids'
+import { History, TriangleAlert } from 'lucide-react'
+import { type JSX, useEffect, useState } from 'react'
+import { javaScriptProject } from '../../core/editableProject'
+import { flushProjectOperations } from '../../state/projectOperations'
+import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
+import { useStudioConfig } from '../../studio/config'
+import { useT } from '../../studio/i18n'
+
+/** Os cinco casos que a criança confere num jogo (o guia do Construtor: a lista de conferência). */
+export const CASOS_DA_CONFERENCIA = ['start', 'challenge', 'win', 'error', 'restart'] as const
+type Caso = (typeof CASOS_DA_CONFERENCIA)[number]
+
+/** A chave da lista de um projeto, neste aparelho. */
+export const chaveDaConferencia = (projectId: string) => `sz:estudio:conferencia:${projectId}`
+
+function ler(chave: string): Caso[] {
+  try {
+    const salvo = JSON.parse(window.localStorage.getItem(chave) ?? '[]')
+    return Array.isArray(salvo)
+      ? salvo.filter((caso): caso is Caso => CASOS_DA_CONFERENCIA.includes(caso))
+      : []
+  } catch {
+    return []
+  }
+}
+
+/**
+ * Embaixo do cabeçalho do jogo, no Construtor e no Inventor (prancha `EdEstudio` das duas faixas):
+ * a lista de conferência do jogo (começo, desafio, vitória, erro, reinício), marcada pela criança e
+ * guardada neste aparelho por projeto, e, no Estúdio livre, o "Guardar como versão", que guarda os
+ * blocos de agora DENTRO do projeto ("Versão N", `saveBlockVersion`); a janela "Versões" da barra
+ * de cima lista e volta a qualquer uma.
+ */
+export function ConstrutorConferencia(): JSX.Element | null {
+  return useStudioConfig().construtor ? <FaixaDoConstrutor /> : null
+}
+
+function FaixaDoConstrutor(): JSX.Element | null {
+  const t = useT()
+  const config = useStudioConfig()
+  const store = useProjectStoreApi()
+  const project = useProjectStore((s) => s.project)
+  const projectId = project?.id ?? null
+  const [marcados, setMarcados] = useState<Caso[]>([])
+  const [versao, setVersao] = useState<{
+    estado: 'guardando' | 'ok' | 'erro'
+    nome?: string
+  } | null>(null)
+  useEffect(() => {
+    setVersao(null)
+    setMarcados(projectId ? ler(chaveDaConferencia(projectId)) : [])
+  }, [projectId])
+  if (!projectId || !project) return null
+
+  const alternar = (caso: Caso) => {
+    const proximo = marcados.includes(caso)
+      ? marcados.filter((item) => item !== caso)
+      : [...marcados, caso]
+    setMarcados(proximo)
+    try {
+      window.localStorage.setItem(chaveDaConferencia(projectId), JSON.stringify(proximo))
+    } catch {
+      // Sem armazenamento: a lista vale só nesta tela.
+    }
+  }
+
+  const guardarVersao = async () => {
+    setVersao({ estado: 'guardando' })
+    // O que a criança acabou de encaixar entra na versão (as edições pendentes do editor).
+    await flushProjectOperations(store, projectId).catch(() => undefined)
+    const atuais = javaScriptProject(store.getState().project)?.blockVersions?.length ?? 0
+    const nome = t('construtor.version.name', { n: atuais + 1 })
+    const erro = store.getState().saveBlockVersion(nome)
+    setVersao(erro ? { estado: 'erro', nome: erro } : { estado: 'ok', nome })
+  }
+
+  return (
+    <section className="sz-conferir" data-sz-construtor-conferencia="">
+      <fieldset className="sz-conferir__casos">
+        <legend className="sr-only">{t('construtor.check.title')}</legend>
+        <p className="sz-conferir__alto">
+          <b aria-hidden>{t('construtor.check.title')}</b>
+          <span role="status">
+            {t('construtor.check.count', {
+              done: marcados.length,
+              total: CASOS_DA_CONFERENCIA.length,
+            })}
+          </span>
+        </p>
+        {CASOS_DA_CONFERENCIA.map((caso) => (
+          <label key={caso} className="sz-conferir__caso">
+            <input
+              type="checkbox"
+              checked={marcados.includes(caso)}
+              onChange={() => alternar(caso)}
+            />
+            <span>{t(`construtor.check.${caso}`)}</span>
+          </label>
+        ))}
+        {config.extensions ? (
+          <BotaoDePainel
+            icone={History}
+            disabled={versao?.estado === 'guardando'}
+            onClick={() => void guardarVersao()}
+          >
+            {t('construtor.version.save')}
+          </BotaoDePainel>
+        ) : null}
+      </fieldset>
+      {versao?.estado === 'ok' ? (
+        <AvisoCurto>{t('construtor.version.saved', { name: versao.nome ?? '' })}</AvisoCurto>
+      ) : versao?.estado === 'erro' ? (
+        <AvisoCurto icone={TriangleAlert}>
+          {versao.nome ?? t('construtor.version.error')}
+        </AvisoCurto>
+      ) : null}
+    </section>
+  )
+}

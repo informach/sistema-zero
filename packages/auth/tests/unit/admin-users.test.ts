@@ -75,6 +75,15 @@ describe('ListUsersService', () => {
     expect(page.offset).toBe(2)
   })
 
+  test('o e-mail exato é aplicado antes do limite, com normalização', async () => {
+    users.seed(makeUser({ email: 'ana@example.com' }))
+    for (let index = 0; index < 12; index++)
+      users.seed(makeUser({ email: `outra${index}-ana@example.com` }))
+    const result = await service.execute({ email: ' ANA@example.com ', limit: 1, offset: 0 })
+    expect(result.total).toBe(1)
+    expect(result.items.map((user) => user.email)).toEqual(['ana@example.com'])
+  })
+
   test('clampa limit fora de faixa para o default/máximo', async () => {
     const res = await service.execute({ limit: 9999, offset: 0 })
     expect(res.limit).toBe(100)
@@ -208,6 +217,19 @@ describe('UpdateUserService — guards hierárquicos', () => {
 
     const record = await refreshTokens.findByHash('hash-1')
     expect(record?.revokedAt).not.toBeNull()
+  })
+
+  test('Multiplayer 5.5c: suspender ou bloquear avisa as salas na hora; mudar o nome não', async () => {
+    const notices: string[] = []
+    const notifying = new UpdateUserService(users, refreshTokens, silentLogger, (id) =>
+      notices.push(id),
+    )
+    const target = makeUser({ role: 'customer', status: 'active' })
+    users.seed(target)
+    await notifying.execute({ targetId: target.id, actor: admin, changes: { firstName: 'Outro' } })
+    expect(notices).toEqual([])
+    await notifying.execute({ targetId: target.id, actor: admin, changes: { status: 'suspended' } })
+    expect(notices).toEqual([target.id])
   })
 
   test('version defasada → VersionConflictError (409)', async () => {

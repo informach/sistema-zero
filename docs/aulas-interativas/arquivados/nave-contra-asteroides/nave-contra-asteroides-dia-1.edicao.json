@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "modeloDeProducao": "ElevenLabs v4",
+  "master": "A professora grava toda a fala; a versão adulta conserva o master integral.",
+  "pausaEntrePartes": {
+    "tag": "[long pause]",
+    "alvoDeEdicaoSegundos": 3,
+    "duracaoGarantidaPelaTag": false
+  },
+  "clipes": [
+    "video-tecla-e-repeticao",
+    "video-criar-tiro",
+    "video-objetos-no-grupo",
+    "video-grupo-tiros",
+    "video-escrito-e-lido",
+    "video-tiro-da-nave",
+    "video-entrega"
+  ],
+  "intervencoes": [
+    {
+      "id": "video-tecla-e-repeticao-K1",
+      "clipe": "video-tecla-e-repeticao",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "Espaço também é um acontecimento. Isso é diferente de repetir algo em todos os quadros enquanto o jogo está rodando.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "Esperar já faz sair um tiro?",
+      "falaPersonagem": "Esperar já faz sair um tiro?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-objetos-no-grupo-K1",
+      "clipe": "video-objetos-no-grupo",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "a parte do espaço que você consegue ver. Estar fora dessa janela e deixar de participar do grupo são coisas diferentes.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "Se eu não vejo mais o laser, ele já saiu do grupo?",
+      "falaPersonagem": "Se eu não vejo mais o laser, ele já saiu do grupo?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-escrito-e-lido-K1",
+      "clipe": "video-escrito-e-lido",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "momento de cada disparo. A caixa da nave tem um centro e uma beirada de cima que ajudam a encontrar a saída do laser.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "O laser vai acompanhar a nave se eu escrever só um número?",
+      "falaPersonagem": "O laser vai acompanhar a nave se eu escrever só um número?",
+      "tags": ["[curious]"]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ export const POST: APIRoute = ({ request }) => {
   return startCard(request, {
     repo,
     gateway,
+    familyPackage: env.FAMILY_COMMERCE_ENABLED,
     resolveOffer: makeResolveOffer(gateway, log),
     fulfill: makeFulfill({ repo, gateway, log }),
     grantMembers: makeGrantMembers({

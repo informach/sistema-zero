@@ -28,7 +28,7 @@ export class GetMyCourseService {
   ): Promise<CourseDetailView> {
     if (audience === 'adult' && userId !== (accountId ?? userId)) throw new CourseNotFoundError()
     // Acesso pela CONTA (sessão de perfil → x-auth-account-id); progresso pelo userId.
-    const { course, entitlement, liveLessonIds, curriculum, accessReason } =
+    const { course, entitlement, liveLessonIds, accessReason } =
       await this.checkAccess.requireBySlug(
         accountId ?? userId,
         courseSlug,
@@ -47,6 +47,7 @@ export class GetMyCourseService {
       journeyState,
       showcaseLessonIds,
       materialLessonIds,
+      certificateBlock,
     ] = await Promise.all([
       this.courses.findOutline(course.id, { publishedOnly: true }),
       this.progress.listCompletedLessonIds(userId, course.id),
@@ -56,6 +57,7 @@ export class GetMyCourseService {
       course.audience === 'kids' ? this.gamification.listCourseMilestones(userId, 'kids') : null,
       course.audience === 'kids' ? this.courses.listShowcaseLessonIds(course.id) : [],
       this.courses.listMaterialLessonIds(course.id),
+      this.courses.findPublishedCertificateBlock(course.id),
     ])
     // Baú de fim de unidade: só a vitrine kids tem trilha. Depende dos ids do
     // outline, então vem depois dele. A linha `unit_complete` do ledger É o carimbo
@@ -98,14 +100,13 @@ export class GetMyCourseService {
     )
     return {
       ...view,
-      ...(curriculum ? { curriculum } : {}),
       ...(accessReason ? { accessReason } : {}),
-      careerLock: { locked: false },
       milestones: journeyState
         ? (journeyState.get(course.id) ?? { completed: false, showcased: false })
         : undefined,
       materialLessonIds: materialLessonIds.filter((id) => !lockedSet.has(id)),
       showcaseLessonId: showcaseLessonIds.find((id) => !lockedSet.has(id)) ?? null,
+      hasCertificate: certificateBlock !== null,
     }
   }
 }

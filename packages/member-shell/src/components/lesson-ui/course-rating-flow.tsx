@@ -4,20 +4,31 @@ import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Input } from '@sistemazero/ui/input'
+import { BotaoComFigura, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { StarRating, type StarRatingValue } from '@sistemazero/ui/star-rating'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { Share2, Star } from 'lucide-react'
+import { Link2, Share2, Star } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { apiSend } from '../../lib/api'
+import { copiar } from '../../lib/copiar'
+import { courseRatingErrorText } from '../../lib/course-view'
+import { useLearningRequestInstance } from '../../lib/learning-request-instance'
 import type {
   CourseFeedbackAnswer,
   CourseFeedbackAnswers,
   CourseFeedbackQuestionKey,
   CourseRatingView,
 } from '../../lib/types'
+import {
+  AvaliarCurso,
+  fraseDaNota,
+  PERGUNTAS_DO_CURSO,
+  RESPOSTAS_DO_CURSO,
+  type RespostaDaAvaliacao,
+} from './avaliar-curso'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
 
@@ -35,11 +46,15 @@ export interface RatingViewer {
 
 interface Props {
   courseSlug: string
+  classificationPending?: boolean
   /** Classificação já feita (servidor) — não-nula esconde o link. */
   initialRating: CourseRatingView | null
   /** URL da página de vendas (compartilhar) — `null` esconde o botão Compartilhar. */
   shareUrl: string | null
   viewer: RatingViewer
+  /** O nome e a capa do curso, na avaliação do Kids. */
+  courseTitle?: string
+  courseCover?: string | null
 }
 
 type Step = 1 | 2 | 3 | 4 | 5
@@ -52,63 +67,23 @@ const TITLES: Record<Step, string> = {
   5: 'Compartilhar este curso',
 }
 
-/** Perguntas fixas do passo opcional — chaves espelham o members (domain/rating). */
-const QUESTIONS: { key: CourseFeedbackQuestionKey; label: string }[] = [
-  { key: 'importantInfo', label: 'Você está aprendendo coisas importantes?' },
-  { key: 'clearExplanations', label: 'As explicações são fáceis de entender?' },
-  { key: 'engagingInstructor', label: 'Os vídeos são divertidos de assistir?' },
-  { key: 'enoughPractice', label: 'Dá para praticar bastante o que você aprende?' },
-  { key: 'meetsExpectations', label: 'O curso é do jeito que você esperava?' },
-  { key: 'knowledgeable', label: 'Quem ensina entende do assunto?' },
-]
-
-const ANSWER_OPTIONS: { value: CourseFeedbackAnswer; label: string }[] = [
-  { value: 'yes', label: 'Sim' },
-  { value: 'no', label: 'Não' },
-  { value: 'unsure', label: 'Não sei' },
-]
-
-/** Frase do passo 2, variando com a nota (estilo Udemy, em tom kids). */
-function ratingHeadline(rating: number): string {
-  if (rating <= 1.5) return 'Poxa, não curti'
-  if (rating <= 2.5) return 'Podia ser melhor'
-  if (rating <= 3.5) return 'Foi ok'
-  if (rating <= 4.5) return 'Gostei bastante!'
-  return 'Amei demais!'
-}
-
-async function copyToClipboard(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    // Fallback p/ contextos sem Clipboard API (ex.: http em dev na rede local).
-    try {
-      const el = document.createElement('textarea')
-      el.value = text
-      el.setAttribute('readonly', '')
-      el.style.position = 'fixed'
-      el.style.opacity = '0'
-      document.body.appendChild(el)
-      el.select()
-      const ok = document.execCommand('copy')
-      el.remove()
-      return ok
-    } catch {
-      return false
-    }
-  }
-}
-
 /**
- * Link "Avalie este curso" + fluxo de modais em 5 passos (porta KIDS do
- * course-rating-flow do community — mesma semântica): estrelas (meia estrela)
- * → justificativa → perguntas opcionais → agradecimento → compartilhar. CADA
- * passo persiste o estado ACUMULADO (fechar no meio não perde nada); assim
- * que a nota é salva, o aluno "já classificou" e o link some.
+ * "Avalie este curso" e a avaliação em passos. No Kids ela é a `AvaliarCurso`, com as peças do
+ * design system e o jeito de cada faixa; no Família e na Escola, a janela da casa: estrelas (meia
+ * estrela), justificativa, perguntas opcionais, agradecimento e compartilhar. CADA passo guarda o
+ * estado ACUMULADO (fechar no meio não perde nada); com a nota guardada, o botão some.
  */
-export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }: Props) {
+function CourseRatingForTarget({
+  courseSlug,
+  initialRating,
+  shareUrl,
+  viewer,
+  classificationPending = false,
+  courseTitle = 'Este curso',
+  courseCover = null,
+}: Props) {
   const router = useRouter()
+  const noKids = usePecasDoKids()
   const [hasRated, setHasRated] = useState(initialRating != null)
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState<Step>(1)
@@ -116,27 +91,37 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
   const [comment, setComment] = useState('')
   const [answers, setAnswers] = useState<CourseFeedbackAnswers>({})
   const [saving, setSaving] = useState(false)
+  const [falha, setFalha] = useState<string | null>(null)
+  const [sessionChanged, setSessionChanged] = useState(false)
+  const capture = useLearningRequestInstance(courseSlug, () => {
+    setOpen(false)
+    setSaving(false)
+    setSessionChanged(true)
+  })
 
   /** Sempre envia o estado ACUMULADO (overrides cobrem o setState assíncrono). */
-  async function persist(overrides?: {
-    rating?: number
-    answers?: CourseFeedbackAnswers
-  }): Promise<boolean> {
+  async function persist(overrides?: RespostaDaAvaliacao): Promise<boolean> {
+    if (sessionChanged) return false
+    const isCurrent = capture()
     const r = overrides?.rating ?? rating
     const a = overrides?.answers ?? answers
     setSaving(true)
+    setFalha(null)
     try {
       await apiSend(`/api/members/courses/${encodeURIComponent(courseSlug)}/rating`, 'PUT', {
         rating: r,
-        comment: comment.trim() || null,
+        comment: (overrides?.comment ?? comment).trim() || null,
         feedbackAnswers: Object.keys(a).length > 0 ? a : null,
       })
-      return true
-    } catch {
-      toast.error('Não foi possível salvar sua avaliação. Tente de novo.')
+      return isCurrent()
+    } catch (error) {
+      if (!isCurrent()) return false
+      // No Kids o motivo aparece dentro da janela, que fica por cima do aviso do canto.
+      if (noKids) setFalha(courseRatingErrorText(error))
+      else toast.error(courseRatingErrorText(error))
       return false
     } finally {
-      setSaving(false)
+      if (isCurrent()) setSaving(false)
     }
   }
 
@@ -147,6 +132,18 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
       setHasRated(true)
       setStep(2)
     }
+  }
+
+  /** Um passo do Kids: guarda e lembra o que a criança respondeu. */
+  async function guardar(resposta: RespostaDaAvaliacao): Promise<boolean> {
+    if (!(await persist(resposta))) return false
+    if (resposta.rating !== undefined) {
+      setRating(resposta.rating)
+      setHasRated(true)
+    }
+    if (resposta.comment !== undefined) setComment(resposta.comment)
+    if (resposta.answers !== undefined) setAnswers(resposta.answers)
+    return true
   }
 
   async function saveComment() {
@@ -174,8 +171,8 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
 
   async function copyShareUrl() {
     if (!shareUrl) return
-    const ok = await copyToClipboard(shareUrl)
-    if (ok) toast.success('Link copiado!')
+    const ok = await copiar(shareUrl)
+    if (ok) toast.success('Link copiado!', { icon: <Link2 aria-hidden /> })
     else toast.error('Não foi possível copiar o link.')
   }
 
@@ -205,6 +202,46 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
     ) : step === 4 ? (
       <Button onClick={close}>Salvar e sair</Button>
     ) : undefined
+
+  if (sessionChanged)
+    return (
+      <p role="status" className="mt-3 text-sm text-muted-foreground">
+        A sessão mudou. Atualize a página para avaliar o curso.
+      </p>
+    )
+  if (classificationPending)
+    return (
+      <p role="status" className="mt-3 text-sm text-muted-foreground">
+        Seu histórico de avaliações está em conferência. Uma nova opinião ficará disponível depois
+        da regularização.
+      </p>
+    )
+
+  if (noKids)
+    return (
+      <>
+        {hasRated ? null : (
+          <BotaoComFigura icone={Star} cor="amarelo" onClick={() => setOpen(true)}>
+            Avalie este curso
+          </BotaoComFigura>
+        )}
+        {open ? (
+          <AvaliarCurso
+            curso={courseTitle}
+            capa={courseCover}
+            nota={rating}
+            comentario={comment}
+            respostas={answers}
+            guardando={saving}
+            falha={falha}
+            quem={viewer}
+            link={shareUrl}
+            guardar={guardar}
+            onFechar={close}
+          />
+        ) : null}
+      </>
+    )
 
   return (
     <>
@@ -244,7 +281,7 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
 
         {step === 2 ? (
           <div className="flex flex-col items-center gap-4">
-            <p className="sz-display text-base">{ratingHeadline(rating)}</p>
+            <p className="sz-display text-base">{fraseDaNota(rating)}</p>
             <StarRating value={rating} onChange={(v) => setRating(v)} />
             <Textarea
               value={comment}
@@ -259,11 +296,11 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
 
         {step === 3 ? (
           <div className="flex flex-col gap-4">
-            {QUESTIONS.map((q) => (
+            {PERGUNTAS_DO_CURSO.map((q) => (
               <div key={q.key} className="flex flex-col gap-2">
                 <p className="font-medium text-sm">{q.label}</p>
                 <div className="flex gap-2">
-                  {ANSWER_OPTIONS.map((o) => (
+                  {RESPOSTAS_DO_CURSO.map((o) => (
                     <Button
                       key={o.value}
                       size="sm"
@@ -331,4 +368,9 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
       </Dialog>
     </>
   )
+}
+
+/** Cada curso tem seu próprio formulário; uma resposta antiga não avança o próximo alvo. */
+export function CourseRatingFlow(props: Props) {
+  return <CourseRatingForTarget key={props.courseSlug} {...props} />
 }

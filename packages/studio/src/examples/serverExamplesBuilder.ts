@@ -6,10 +6,12 @@
  */
 import { buildWorkspaceStateFromIR } from '../blockly/workspaceState'
 import type { ExtensionExample } from '../extensions/types'
+import { cenaVivaExamples } from '../official-extensions/cena-viva/examples'
 import { gameTwoDExamples } from '../official-extensions/game-2d/exampleCatalog'
 import { gameKitExamples } from '../official-extensions/game-2d-advanced/exampleCatalog'
 import { gameThreeDExamples } from '../official-extensions/game-3d/exampleCatalog'
 import { gameKit3DExamples } from '../official-extensions/game-3d-advanced/exampleCatalog'
+import { trainingGameExamples } from '../official-extensions/training-game/examples'
 import { world3DExamples } from '../official-extensions/world-3d/examples'
 import { CORE_EXAMPLES, type CoreExample } from './core'
 import { EXAMPLE_QA_CONTRACTS } from './qaContracts'
@@ -25,6 +27,8 @@ const CATALOGS: ReadonlyArray<{
   { extension: 'game-3d', examples: gameThreeDExamples },
   { extension: 'game-3d-advanced', examples: gameKit3DExamples },
   { extension: 'world-3d', examples: world3DExamples },
+  { extension: 'jogo-de-treino', examples: trainingGameExamples },
+  { extension: 'cena-viva', examples: cenaVivaExamples },
 ]
 
 function collectBlockTypes(node: unknown, out: Set<string>): void {

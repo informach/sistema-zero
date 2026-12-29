@@ -8,7 +8,8 @@ import {
   type SectionProgressView,
 } from '@sistemazero/core/learning'
 import { sceneSegmentAnswers } from '@sistemazero/core/learning/scene'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
+import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 type Payload = {
   blocks: { id: string }[]
@@ -20,9 +21,19 @@ const json = async (response: Promise<Response>): Promise<Payload> =>
   (await response).json() as Promise<Payload>
 
 const USER = '11111111-1111-1111-1111-111111111111'
+/** Um projeto de verdade do Estúdio (tipo, modo e os três arquivos), como o navegador o envia. */
+const studioProject = (name: string) => ({
+  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+  formatVersion: 2,
+  mode: 'blocks',
+  name,
+  files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+})
 const REVISION = '12345678901234567890123456789012'
 function setup() {
   const env = buildApp()
+  // A fixture usa a conta como perfil Kids admitido (o acesso ao curso Kids confere o registro).
+  env.kidsJourneySnapshots.owners.set(USER, USER)
   const course = seedSampleCourse(env.courses)
   const lessonId = course.lessonIds[0]
   grantLifetime(env.entitlements, { userId: USER, courseRef: course.slug })
@@ -111,7 +122,7 @@ describe('section gates across HTTP and persistence', () => {
     course.audience = 'kids'
     course.learner = 'parents'
     await ctx.learningRepository.saveNavigation(
-      { userId: USER, accountId: USER },
+      { userId: USER, subjectKind: 'adult_account' as const, accountId: USER },
       ctx.lessonId,
       first.id,
     )
@@ -147,7 +158,7 @@ describe('section gates across HTTP and persistence', () => {
       kind: 'studio',
       sortOrder: 4,
       contentRevision: REVISION,
-      content: { kind: 'studio', initialProject: { formatVersion: 2 } },
+      content: { kind: 'studio', initialProject: studioProject('Projeto da aula') as never },
     })
     const firstGoal: LessonSection = {
       ...defaultLessonSection(randomUUID(), 'Criar repetição', []),
@@ -233,9 +244,7 @@ describe('section gates across HTTP and persistence', () => {
       })
     }
     const project = {
-      formatVersion: 2,
-      name: 'Mesmo Dino',
-      files: {},
+      ...studioProject('Mesmo Dino'),
       ir: {
         version: 2,
         html: [],
@@ -256,6 +265,8 @@ describe('section gates across HTTP and persistence', () => {
       })
     const submit = (snapshot: unknown = project) =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${projectId}/studio-submission`, 'POST', {
+        operationId: randomUUID(),
+        revision: REVISION,
         project: snapshot,
       })
     expect((await discover(1)).status).toBe(423)
@@ -315,8 +326,10 @@ describe('section gates across HTTP and persistence', () => {
     })
     section.blockIds.push(quizId)
     section.completion.blockIds = [quizId]
-    const attempt = (answer: string) =>
+    const attempt = async (answer: string) =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`, 'POST', {
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
         answers: { q: [answer] },
       })
     const wrong = await attempt('no')
@@ -328,6 +341,58 @@ describe('section gates across HTTP and persistence', () => {
     expect(state.blocks.find((b) => b.id === quizId)?.quizState?.retryAvailableAt).toBeNull()
     expect((await attempt('yes')).status).toBe(200)
     expect((await json(ctx.read())).sectionProgress.completed).toBe(1)
+  })
+  test('"explique em uma frase" fica com a tentativa do quiz, aparada e fora da nota', async () => {
+    const ctx = setup(),
+      quizId = randomUUID()
+    ctx.courses.blocks.push({
+      id: quizId,
+      lessonId: ctx.lessonId,
+      kind: 'quiz',
+      sortOrder: 4,
+      contentRevision: REVISION,
+      content: {
+        kind: 'quiz',
+        passingScore: 100,
+        questions: [
+          {
+            id: 'q',
+            prompt: 'Qual critério decidiu?',
+            choices: [
+              { id: 'casos', label: 'Passa nos três casos' },
+              { id: 'menor', label: 'Código menor' },
+            ],
+            correctChoiceIds: ['casos'],
+          },
+        ],
+      },
+    })
+    ctx.sections[0]?.blockIds.push(quizId)
+    const res = await ctx.request(
+      `/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`,
+      'POST',
+      {
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
+        answers: { q: ['casos'] },
+        explanation: '  O pulo por tempo passou no teto baixo.  ',
+      },
+    )
+    expect(res.status).toBe(200)
+    expect((await res.json()).passed).toBe(true)
+    const saved = ctx.quizAttempts.attempts.find((attempt) => attempt.blockId === quizId)
+    expect(saved?.explanation).toBe('O pulo por tempo passou no teto baixo.')
+    const longa = await ctx.request(
+      `/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`,
+      'POST',
+      {
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
+        answers: { q: ['casos'] },
+        explanation: 'x'.repeat(601),
+      },
+    )
+    expect(longa.status).toBe(400)
   })
   test.each([
     'quiz',
@@ -380,6 +445,18 @@ describe('section gates across HTTP and persistence', () => {
     expect(itens.map((item) => item.text)).toContain(
       'A verificação desta seção precisa ser configurada pelo professor.',
     )
+  })
+  test('o objetivo escrito de cada parte chega a quem aprende, e o vazio não vai', async () => {
+    const ctx = setup()
+    const [first, second] = ctx.sections
+    if (!first || !second) throw new Error('Missing sections')
+    first.objective = '  Escolha o pulo que funciona nos três casos de teste.  '
+    second.objective = ''
+    const view = (await (await ctx.read()).json()) as {
+      sections: Array<{ objective?: string }>
+    }
+    expect(view.sections[0]?.objective).toBe('Escolha o pulo que funciona nos três casos de teste.')
+    expect(view.sections[1] && 'objective' in view.sections[1]).toBe(false)
   })
   test('hides future content and refuses navigation, draft saves and attempts there', async () => {
     const ctx = setup()
@@ -461,7 +538,7 @@ describe('section gates across HTTP and persistence', () => {
       sectionId: ctx.sections[0]?.id,
     })
     const saved = await ctx.learningRepository.getSectionProgress(
-      { userId: USER, accountId: USER },
+      { userId: USER, subjectKind: 'adult_account' as const, accountId: USER },
       ctx.lessonId,
     )
     expect(saved.filter((s) => s.completedAt)).toHaveLength(1)
@@ -480,7 +557,7 @@ describe('section gates across HTTP and persistence', () => {
   test('an old saved position cannot unlock a future section and profiles do not share evidence', async () => {
     const ctx = setup()
     await ctx.learningRepository.saveNavigation(
-      { userId: USER, accountId: USER },
+      { userId: USER, subjectKind: 'adult_account' as const, accountId: USER },
       ctx.lessonId,
       ctx.sections[2]!.id,
     )
@@ -495,13 +572,19 @@ describe('section gates across HTTP and persistence', () => {
   })
   test('completed legacy lessons remain reviewable without manufacturing section records', async () => {
     const ctx = setup()
-    await ctx.progress.markComplete(USER, ctx.lessonId, ctx.course.courseId, new Date())
+    await ctx.progress.markComplete(
+      USER,
+      ctx.lessonId,
+      ctx.course.courseId,
+      new Date(),
+      'adult_account',
+    )
     const view = await json(ctx.read())
     expect(view.sectionProgress.percent).toBe(100)
     expect(view.blocks).toHaveLength(3)
     expect(
       await ctx.learningRepository.getSectionProgress(
-        { userId: USER, accountId: USER },
+        { userId: USER, subjectKind: 'adult_account' as const, accountId: USER },
         ctx.lessonId,
       ),
     ).toHaveLength(0)
@@ -535,7 +618,11 @@ describe('section gates across HTTP and persistence', () => {
     const response = await ctx.request(
       `/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`,
       'POST',
-      { answers: { q: ['yes'] } },
+      {
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
+        answers: { q: ['yes'] },
+      },
     )
     expect(response.status).toBe(423)
     expect(await response.text()).not.toContain('correctChoiceIds')
@@ -574,8 +661,10 @@ describe('section gates across HTTP and persistence', () => {
       ),
     })
     expect((await json(ctx.read())).blocks.some((b) => b.id === quizId)).toBe(true)
-    const answer = () =>
+    const answer = async () =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`, 'POST', {
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
         answers: { q: ['prepare'] },
       })
     expect((await answer()).status).toBe(200)
@@ -604,7 +693,7 @@ describe('section gates across HTTP and persistence', () => {
       kind: 'studio',
       sortOrder: 4,
       contentRevision: REVISION,
-      content: { kind: 'studio', initialProject: { formatVersion: 2 } },
+      content: { kind: 'studio', initialProject: studioProject('Projeto da aula') as never },
     })
     const first = ctx.sections[0]
     if (!first) throw new Error('Missing fixture')
@@ -621,7 +710,9 @@ describe('section gates across HTTP and persistence', () => {
     })
     const submit = () =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${projectId}/studio-submission`, 'POST', {
-        project: { formatVersion: 2, name: 'Meu projeto', files: {} },
+        operationId: randomUUID(),
+        revision: REVISION,
+        project: studioProject('Meu projeto'),
       })
     expect((await submit()).status).toBe(423)
     expect(await ctx.studioSubmissions.getOne(USER, projectId)).toBeNull()
@@ -645,7 +736,7 @@ describe('section gates across HTTP and persistence', () => {
       kind: 'studio',
       sortOrder: 4,
       contentRevision: REVISION,
-      content: { kind: 'studio', initialProject: { formatVersion: 2 } },
+      content: { kind: 'studio', initialProject: studioProject('Projeto da aula') as never },
     })
     const first = ctx.sections[0],
       last = ctx.sections[2]
@@ -698,7 +789,11 @@ describe('section gates across HTTP and persistence', () => {
         await ctx.request(
           `/lessons/${ctx.lessonId}/blocks/${projectId}/studio-submission`,
           'POST',
-          { project: { name: 'Meu projeto', files: {} } },
+          {
+            operationId: randomUUID(),
+            revision: REVISION,
+            project: studioProject('Meu projeto'),
+          },
         )
       ).status,
     ).toBe(423)

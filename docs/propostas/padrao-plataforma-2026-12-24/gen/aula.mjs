@@ -1,0 +1,44 @@
+/** O pé da aula e os objetivos do projeto, desenhados como no app (`OQueFalta` e `ObjetivosDoProjeto`, de packages/ui/src/kids).
+    Uma peça só, para as fichas do design system e para os sete canvases. Quem chama passa o próprio `ic`.
+    As medidas saem da régua; o valor depois da vírgula é o da Faísca, que tem um canvas sem a régua. */
+import { readFileSync } from 'node:fs'
+const { blocos, artes } = JSON.parse(readFileSync(new URL('figuras.json', import.meta.url), 'utf8'))
+const V = (t, x) => `var(--fx-${t},${x}px)`
+const LAD = V('ladrilho', 52), VAO = V('vao', 30), APOIO = V('apoio', 18), RAIO = V('raio', 22)
+const HEX = { azul: ['#1b5cf3', '#1343b8'], verde: ['#0b7a54', '#005639'], laranja: ['#b55a00', '#7a3b00'], roxo: ['#6d3bf5', '#4a1fc4'], cinza: ['#dde5f0', '#b9c6d9'] }
+const lado = (s) => `flex:none;width:${s};height:${s}`
+const meio = 'display:grid;place-items:center'
+/** A ordem do caminho: o mesmo desenho, a mesma cor e a mesma palavra do bloco que está na tela. */
+const PASSO = { video: ['film', 'azul', 'Assista'], fazer: ['gamepad-2', 'verde', 'Jogue'], faca: ['hand', 'verde', 'Faça você'], quiz: ['list-checks', 'laranja', 'Responda'], objetivos: ['target', 'roxo', 'Objetivos'], enviar: ['send', 'azul', 'Envie'], livro: ['book-open', 'azul', 'Leia o livro'], certificado: ['award', 'laranja', 'Conquiste'] }
+export const FRASE = { video: 'Veja o vídeo até o fim.', fazer: 'Termine o experimento.', faca: 'Faça você no jogo.', quiz: 'Passe no quiz.', objetivos: 'Cumpra os objetivos e verifique o seu projeto.', enviar: 'Envie o seu projeto.', livro: 'Abra o livro.', certificado: 'Pegue seu certificado.' }
+/**
+ * passos: ['video', 'fazer']. Sem passos, sobra a frase com a figura dela: figura: ['clock', 'cinza']. agora: o passo da vez; sem ele, está tudo pronto. quanto: de 0 a 1, no vídeo.
+ * pequena: Faísca e Explorador, com a palavra embaixo do desenho, sem frase. jovem: do Arquiteto em diante.
+ */
+export function oQueFalta(ic, { passos = [], figura: so, agora, quanto = 0, pequena, jovem, conta, frase = agora ? FRASE[agora] : 'Tudo pronto nesta parte. Pode seguir!', ouvir = '', c }) {
+  if (so) return `<div style="display:flex;align-items:center;gap:calc(${VAO}*.45);min-width:0;font-weight:800;line-height:1.3"><span style="${meio};${lado(LAD)};border-radius:28%;background:${HEX[so[1]][0]};color:${so[1] === 'cinza' ? '#46536e' : '#fff'}">${ic(so[0], '58%')}</span><p style="margin:0;font-size:${V('texto', 20)}">${frase}</p>${pequena ? ouvir : ''}</div>`
+  const S = c ? `calc(${LAD}*.8)` : jovem ? `calc(${LAD}*.85)` : LAD, k = agora ? passos.indexOf(agora) : passos.length
+  const li = (p, i) => {
+    const [icone, cor, nome] = PASSO[p], e = i < k ? 'feito' : i === k ? 'agora' : 'depois', [a, b] = HEX[e === 'feito' ? 'verde' : e === 'agora' ? cor : 'cinza'], video = p === 'video'
+    const fig = `<span data-corta style="position:relative;display:block"><span style="${meio};${lado(S)};border-radius:28%;background:${a};color:${e === 'depois' ? '#46536e' : '#fff'};box-shadow:${e === 'depois' ? 'none' : `inset 0 -4px 0 ${b}`};${e === 'agora' ? 'outline:4px solid #ffc02e;outline-offset:1px' : ''}">${ic(icone, '58%')}</span>${e === 'feito' ? `<span style="${meio};position:absolute;right:-6px;bottom:-5px;width:46%;height:46%;border-radius:99px;background:#fff;color:#005639;box-shadow:0 0 0 2px #0b7a54">${ic('check', '68%', 4)}</span>` : ''}</span>`
+    const larg = `calc(${LAD}*${c ? (video ? .9 : .4) : video ? (passos.length < 2 ? 3.4 : 1.9) : .6})`
+    const trilho = i < passos.length - 1 || video ? `<span style="display:block;overflow:hidden;width:${larg};height:calc(${LAD}*.24);border-radius:99px;background:#dde5f0"><i style="display:block;height:100%;width:${e === 'feito' ? 100 : e === 'agora' ? quanto * 100 : 0}%;border-radius:99px;background:#2fbf71"></i></span>` : ''
+    return `<li style="flex:none;display:grid;grid-template-columns:auto auto;column-gap:6px;align-items:center;justify-items:center">${fig}${trilho}${pequena ? `<span style="grid-row:2;grid-column:1;margin-top:3px;font-size:calc(${APOIO}*.9);line-height:1.1;white-space:nowrap;color:${e === 'depois' ? '#46536e' : 'inherit'}">${nome}</span>` : ''}</li>`
+  }
+  return `<div style="display:flex;align-items:center;gap:calc(${VAO}*.45);min-width:0;font-weight:800;line-height:1.3;color:${agora ? '#0f1a33' : '#005639'}"><ol aria-label="O que falta para seguir" style="display:flex;flex:none;align-items:flex-start;gap:6px;margin:0;padding:5px;list-style:none">${passos.map(li).join('')}</ol>${pequena ? '' : `<p style="margin:0;min-width:9rem;font-size:${V('texto', 20)}">${frase}${conta ? ` <b style="font-weight:900">${conta}</b>` : ''}</p>`}${pequena && agora ? ouvir : ''}</div>`
+}
+/** O pé: o caminho à esquerda; a ajuda e o seguir juntos, à direita. No celular e no tablet, em duas linhas. */
+export const peDaAula = ({ anterior = '', caminho = '', ajuda, seguir, duas, pad = '16px' }) => `<footer style="background:#fff;box-shadow:0 -2px 0 #cfd9e8;padding:calc(${VAO}*.45) ${pad} calc(${VAO}*.6);display:flex;flex-wrap:wrap;align-items:center;gap:calc(${VAO}*.4)"><div style="display:flex;align-items:center;gap:calc(${VAO}*.5);min-width:0;flex:1 1 ${duas ? '100%' : '20rem'}">${anterior}${caminho}</div><div style="display:flex;align-items:center;gap:calc(${VAO}*.3);margin-left:auto">${ajuda}${seguir}</div></footer>`
+/** Um botão com a palavra embaixo do desenho, no celular. */
+export const emPe = (ic, icone, nome, amarelo) => `<button type="button" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:none;min-width:56px;min-height:${V('toque', 68)};padding:5px 8px;border:0;border-radius:${RAIO};background:#fff;box-shadow:0 0 0 2px #d6deea,0 4px 0 2px #b9c6d9;color:${amarelo ? '#0f1a33' : '#1b5cf3'};font:900 15px/1.1 Nunito,sans-serif;white-space:nowrap">${amarelo ? `<span style="${meio};width:30px;height:30px;border-radius:9px;background:#ffc02e;box-shadow:inset 0 -3px 0 #d99a00">${ic(icone, 19, 3)}</span>` : ic(icone, 24, 3)}${nome}</button>`
+
+/* ── os objetivos ── */
+/** Uma figura do objetivo: o personagem ("arte:robo") ou o bloco ("encostar"). */
+const figura = (n, s) => n.startsWith('arte:') ? `<span style="${meio};${lado(s)}">${artes[n.slice(5)].replace('<svg', '<svg aria-hidden="true" style="width:100%;height:100%"')}</span>`
+  : `<span style="${meio};${lado(s)};border-radius:28%;background:${blocos[n].cor};box-shadow:inset 0 -4px 0 rgb(0 0 0/.18)">${blocos[n].svg.replace('<svg', '<svg aria-hidden="true" style="width:74%;height:74%"')}</span>`
+const marca = (ic, e) => { const s = `calc(${LAD}*.55)`; return e === 'falta' ? `<span style="${lado(s)};border-radius:99px;background:#fff;box-shadow:inset 0 0 0 3px #b9c6d9"></span>` : `<span style="${meio};${lado(s)};border-radius:99px;background:${e === 'feito' ? '#0b7a54' : '#b55a00'};color:#fff">${ic(e === 'feito' ? 'check' : 'arrow-right', '62%', 3.4)}</span>` }
+/** itens: [[texto, 'feito' | 'quase' | 'falta', ['arte:robo', 'encostar'], dica]]. Com figuras, cada parte da barra mostra as do objetivo. */
+export const barraDosObjetivos = (ic, itens, comFiguras) => `<ul aria-hidden="true" style="display:flex;${comFiguras ? 'flex-wrap:wrap;gap:8px' : 'gap:6px'};margin:0;padding:0;list-style:none">${itens.map(([, e, figs]) => comFiguras
+  ? `<li style="display:flex;align-items:center;gap:4px;padding:5px 7px;border-radius:${RAIO};background:${e === 'feito' ? '#dff3ea' : e === 'quase' ? '#fff3c4' : '#fff'};box-shadow:inset 0 0 0 ${e === 'falta' ? '2px #b9c6d9' : e === 'feito' ? '3px #0b7a54' : '3px #ffc02e'}">${figs.map((x) => figura(x, `calc(${LAD}*.55)`)).join('')}${marca(ic, e)}</li>`
+  : `<li style="flex:1;height:calc(${LAD}*.45);border-radius:99px;background:${e === 'feito' ? '#2fbf71' : '#fff'};box-shadow:inset 0 ${e === 'feito' ? '-3px 0 rgb(0 0 0/.12)' : e === 'quase' ? '0 0 3px #ffc02e' : '0 0 2px #b9c6d9'}"></li>`).join('')}</ul>`
+export const listaDosObjetivos = (ic, itens, { comFiguras, ouvir = '', selo } = {}) => `<ul style="display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none">${itens.map(([t, e, figs, dica]) => `<li style="display:flex;align-items:center;gap:.6em;padding:.45em .6em;border-radius:${RAIO};background:${e === 'quase' ? '#fff3c4;box-shadow:inset 0 0 0 3px #ffc02e' : '#fff'}">${comFiguras ? `<span style="display:flex;flex:none;gap:4px;align-items:center">${figs.map((x) => figura(x, `max(28px,calc(${LAD}*.8))`)).join('')}</span>` : marca(ic, e)}<span style="flex:1;min-width:0;line-height:1.3"><b style="font-weight:900">${t}</b>${dica && e === 'quase' ? `<br><b style="font-weight:900">Dica:</b> ${dica}` : ''}</span>${comFiguras ? ouvir + marca(ic, e) : selo && e !== 'falta' ? selo(e === 'feito' ? 'Passou' : 'Ainda não', e === 'feito') : ''}</li>`).join('')}</ul>`

@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
+import { and, asc, eq, gt, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
 import { PaymentAggregate, type PaymentSnapshot } from '../../../domain/payment/payment.aggregate'
 import type {
   ClaimedCharge,
@@ -8,6 +8,7 @@ import { verifiedBillingAudience } from '../../../domain/subscription-recovery/b
 import type { Currency } from '../../../domain/value-objects/money'
 import { PG_CHANNELS } from './channels'
 import { ConcurrencyConflictError } from './concurrency.error'
+import { projectCourseCreditKeys } from './course-credit-keys'
 import type { Database } from './db'
 import { outbox, payments, subscriptions, toDomainPaymentStatus } from './schema'
 
@@ -87,6 +88,7 @@ export class DrizzlePaymentRepository implements PaymentRepository {
         if (updated.length === 0) throw new ConcurrencyConflictError(snap.id)
       }
 
+      await projectCourseCreditKeys(tx, snap)
       if (events.length > 0) {
         await tx.insert(outbox).values(
           events.map((event) => ({
@@ -106,6 +108,27 @@ export class DrizzlePaymentRepository implements PaymentRepository {
   async findById(id: string): Promise<PaymentAggregate | null> {
     const [row] = await this.db.select().from(payments).where(eq(payments.id, id)).limit(1)
     return row ? PaymentAggregate.restore(rowToSnapshot(row)) : null
+  }
+
+  async findPendingRefundIds(
+    limit: number,
+    olderThanMs: number,
+    afterId?: string,
+  ): Promise<string[]> {
+    const rows = await this.db
+      .select({ id: payments.id })
+      .from(payments)
+      .where(
+        and(
+          eq(payments.status, 'PAID'),
+          sql`${payments.metadata}->'refundOperation'->>'state' in ('EXECUTING', 'UNKNOWN', 'PENDING')`,
+          lt(payments.updatedAt, new Date(Date.now() - olderThanMs)),
+          afterId ? gt(payments.id, afterId) : undefined,
+        ),
+      )
+      .orderBy(asc(payments.id))
+      .limit(limit)
+    return rows.map((row) => row.id)
   }
 
   async findByIdempotencyKey(

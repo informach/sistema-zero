@@ -120,12 +120,15 @@ describe('TokenIssuer (HS256)', () => {
         throw databaseFailure
       },
     })
-    const { token } = await issuer.issueAccessToken(makeUser(), {
+    const user = makeUser()
+    const { token } = await issuer.issueAccessToken(user, {
       kids: {
-        kind: 'parent',
+        kind: 'student',
         sessionId: crypto.randomUUID(),
-        authenticatedAt: Math.floor(Date.now() / 1000),
+        deviceId: crypto.randomUUID(),
+        grantId: crypto.randomUUID(),
       },
+      profile: { profileId: crypto.randomUUID(), accountId: user.id },
     })
     const failure = await issuer.verifyAccessToken(token).then(
       () => null,

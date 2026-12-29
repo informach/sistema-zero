@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Início com uma criança</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.cover{border-radius:16px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+.ag{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ag:first-of-type{border-top:0}
+.dt{border-radius:14px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.05}
+.kc{flex:none;width:318px;scroll-snap-align:start}
+
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a class="on" href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família</a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids"><span class="kicker">Crianças</span><a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a></div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados</a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div class="top">
+      <div class="col" style="gap:6px">
+        <span class="kicker">Terça, 15 de dezembro</span>
+        <h1>Boa tarde, Mariana</h1>
+        <p class="muted">Nada esperando por você hoje. Theo estudou em 4 dias nesta semana.</p>
+      </div>
+      <a class="btn btn-s btn-sm" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Ouvir esta página</a>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.75fr) minmax(340px,1fr);gap:20px;align-items:stretch">
+      <section class="card" style="display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:stretch" aria-labelledby="cont">
+        <div class="cover" style="background:var(--navy-2);min-height:236px">
+          <div class="row" style="justify-content:space-between;align-items:flex-start">
+            <span class="kicker" style="color:var(--navy-ink)">Curso · 7 aulas</span>
+            <div data-picture-slot style="width:56px;height:56px;border-radius:50%;background:rgb(255 255 255/.18);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800">Helena</div>
+          </div>
+          <div class="col" style="gap:4px"><h3 style="color:#fff;font-size:22px">Transformando o vilão em aliado</h3><span class="small" style="color:var(--navy-ink)">com Helena · Aula 5 de 7</span></div>
+        </div>
+        <div class="col" style="gap:14px;justify-content:space-between">
+          <div class="row" style="justify-content:space-between"><h2 id="cont">Continue de onde parou</h2><span class="tag t-bl">Seu curso</span></div>
+          <div class="flat col" style="gap:4px">
+            <span class="kicker">Onde você parou</span>
+            <p style="font-size:18px">“Testar a frase de acolhimento antes do jantar e contar como foi.”</p>
+            <span class="xs muted">Sua anotação na aula 4, sexta-feira</span>
+          </div>
+          <div class="col" style="gap:6px"><div class="row small muted" style="justify-content:space-between"><span>4 de 7 aulas concluídas · a próxima tem 12 min</span><span>57%</span></div><div class="bar"><i style="width:57%"></i></div></div>
+          <div class="row" style="gap:10px"><a class="btn btn-p" href="Aula.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:#fff;stroke:none"><path d="M7 4.5v15l12-7.5z"/></svg>Continuar a aula 5</a><a class="btn btn-s" href="Curso.dc.html">Ver aulas</a></div>
+        </div>
+      </section>
+      <section class="card col" style="gap:6px" aria-labelledby="ag">
+        <div class="row" style="justify-content:space-between"><h2 id="ag" class="row" style="gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;color:var(--familia)"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Nos próximos dias</h2><a class="small" href="FazerJunto.dc.html">Ver agenda</a></div>
+        <div class="col" style="gap:0;margin-top:4px"><div class="ag"><div class="dt" style="background:color-mix(in oklab,var(--explorador) 13%,white);color:var(--explorador)"><span style="font-size:22px">18</span><span class="xs" style="font-weight:800">qui</span></div><div class="col" style="gap:2px"><p class="small"><b>Theo</b> · Cadê Todo Mundo? ao vivo</p><span class="xs muted">Quinta, 15h · encontro 2 de 4 · ele entra pela sala no Kids</span></div></div><div class="ag"><div class="dt" style="background:color-mix(in oklab,var(--aprender) 13%,white);color:var(--aprender)"><span style="font-size:22px">21</span><span class="xs" style="font-weight:800">seg</span></div><div class="col" style="gap:2px"><p class="small"><b>Resumo da semana</b> do Theo no seu e-mail</p><span class="xs muted">Toda segunda de manhã · <a href="CriancaSemana.dc.html">mudar</a></span></div></div></div>
+        <div class="row" style="gap:10px;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--ok-50,#E3F3EC);color:var(--ok,#0B7A54)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="small" style="font-weight:800">Nenhuma decisão esperando por você.</span></div>
+      </section>
+    </div>
+    <section class="col" style="gap:14px" aria-labelledby="sem">
+      <div class="row" style="justify-content:space-between"><h2 id="sem">A semana do Theo</h2><a href="CriancaSemana.dc.html">Abrir a página do Theo</a></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:stretch">
+        <article class="card" style="padding:0;overflow:hidden">
+          <div style="background:color-mix(in oklab,var(--explorador) 13%,white);padding:16px 20px;display:flex;align-items:center;gap:14px">
+            <span class="av" style="background:var(--explorador)">T</span>
+            <div class="col" style="gap:2px;flex:1"><h3>Theo</h3><span class="small" style="color:var(--explorador);font-weight:800">Explorador · 7 e 8 anos</span></div>
+            <a class="btn btn-s btn-sm" href="EntregarAparelho.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Abrir o Kids do Theo</a>
+          </div>
+          <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+            <div class="flat col" style="gap:6px">
+              <span class="kicker" style="color:var(--explorador)">Para conversar hoje</span>
+              <p style="font-size:18px">“Troquei a cor da chave porque ninguém achava ela.”</p>
+              <span class="xs muted">Theo contou na aula “A chave muda o curso”, de Cadê Todo Mundo?</span>
+              <p class="small"><b>Pergunte:</b> o que você testou depois de mudar a cor?</p>
+            </div>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><span class="small muted" style="font-weight:800">Praticou</span><span class="tag" style="background:color-mix(in oklab,var(--explorador) 12%,white);color:var(--explorador)">Planejar · 1 vez</span><span class="tag" style="background:color-mix(in oklab,var(--explorador) 12%,white);color:var(--explorador)">Testar e corrigir · 3 vezes</span><span class="tag t-st">Publicou 1 jogo</span></div>
+            <div class="col" style="gap:6px"><div class="row small" style="justify-content:space-between"><span><b>Cadê Todo Mundo?</b> · Aula 2 de 3</span><span class="muted">1 curso em andamento</span></div><div class="bar"><i style="width:40%;background:var(--explorador)"></i></div></div>
+            <hr class="hr">
+            <div class="row small" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="muted">Hoje 54 min de 1 h 30 · 4 de 7 dias na semana</span><a href="CriancaSemana.dc.html">Ver a semana do Theo</a></div>
+          </div>
+        </article>
+        <article class="card col" style="gap:14px">
+          <h3>Jogo que ele publicou</h3>
+          <div data-picture-slot style="height:150px;border-radius:14px;background:color-mix(in oklab,var(--explorador) 12%,white);display:grid;place-items:center;color:var(--explorador);font-weight:800" class="small">Capa de “Esconde-esconde no jardim”</div>
+          <div class="col" style="gap:2px"><b>Esconde-esconde no jardim</b><span class="small muted">Publicado na sexta, no Estúdio. Só a família vê.</span></div>
+          <div class="row" style="gap:10px"><a class="btn btn-s btn-sm" href="#">Jogar</a><a class="small" href="#">Imprimir o cartão do jogo</a></div>
+          <hr class="hr">
+          <div class="col" style="gap:4px"><span class="kicker" style="color:var(--explorador)">Para fazer junto</span><p class="small">Jogue uma partida com ele e peça para ele contar onde escondeu a chave.</p></div>
+        </article>
+      </div>
+    </section>
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px;align-items:start">
+      <section class="col" style="gap:14px" aria-labelledby="pv">
+        <div class="row" style="justify-content:space-between"><h2 id="pv">Para você</h2><a href="Aprender.dc.html">Ver todos os cursos</a></div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px"><a class="card" href="Curso.dc.html" style="padding:10px;display:flex;flex-direction:column;gap:10px;color:var(--ink)"><div class="cover" style="background:var(--comunidade)"><span class="kicker" style="color:#CFEDEB">8 aulas</span><h3 style="color:#fff">Tecnologia para aprender a vida toda</h3></div><span class="small muted" style="padding:0 6px 6px">com Júlio, pedagogo</span></a><a class="card" href="Curso.dc.html" style="padding:10px;display:flex;flex-direction:column;gap:10px;color:var(--ink)"><div class="cover" style="background:var(--criar)"><span class="kicker" style="color:#F8D3E2">5 aulas</span><h3 style="color:#fff">Como ajudar seu filho autista a lidar com frustrações</h3></div><span class="small muted" style="padding:0 6px 6px">com Vivianne Lima, psicóloga</span></a><a class="card" href="Curso.dc.html" style="padding:10px;display:flex;flex-direction:column;gap:10px;color:var(--ink)"><div class="cover" style="background:var(--arquiteto)"><span class="kicker" style="color:#CDEBD9">20 aulas</span><h3 style="color:#fff">Educação financeira</h3></div><span class="small muted" style="padding:0 6px 6px">Na sua lista</span></a></div>
+      </section>
+      <div class="col" style="gap:20px">
+        <section class="card col" style="gap:6px" aria-labelledby="rec">
+          <div class="row" style="justify-content:space-between"><h3 id="rec">Recados</h3><span class="xs muted">Nada novo</span></div>
+          <span class="small muted">O último foi da equipe, na sexta: “Sobre a aula do farol”.</span><a class="small" href="Recados.dc.html">Abrir recados</a>
+        </section>
+        <section class="card col" style="gap:8px;background:var(--comunidade-50);border-color:transparent;box-shadow:none" aria-labelledby="com">
+          <h3 id="com" style="color:var(--comunidade)">Na comunidade</h3>
+          <p class="small"><b>Telas e aparelhos</b> · 4 conversas novas desde sexta</p>
+          <a class="small" href="Comunidade.dc.html" style="color:var(--comunidade)">Ver as conversas</a>
+        </section>
+        <p class="small muted" style="padding:0 4px">Seu ritmo: você estudou em 2 dias nesta semana. <a href="Percurso.dc.html">Ver seu percurso</a></p>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1660}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

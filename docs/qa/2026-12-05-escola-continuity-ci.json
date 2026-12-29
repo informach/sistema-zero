@@ -1,0 +1,166 @@
+{
+  "conclusion": "success",
+  "headSha": "da635fcd7d899f0d8bd25201e7c0fcbc2e2fbfd0",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "name": "browser",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276332"
+    },
+    {
+      "conclusion": "success",
+      "name": "contracts",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276387"
+    },
+    {
+      "conclusion": "success",
+      "name": "hub-sql-regression (learning-publication-window)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276399"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (native-own-gamification)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276436"
+    },
+    {
+      "conclusion": "success",
+      "name": "legacy-regression",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276479"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (profile-hub-access)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276480"
+    },
+    {
+      "conclusion": "success",
+      "name": "hub-sql-regression (general-subjects)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276503"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (learning-pinta-causal)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276517"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (learning-course-ratings)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276532"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (learning-lesson-creations)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276548"
+    },
+    {
+      "conclusion": "success",
+      "name": "institutions-regression",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276549"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (escola)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276555"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (familia)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276602"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (members)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276607"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (member-shell)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276640"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (hub)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276685"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (core)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276717"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (institutions)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276745"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (auth)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276751"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (showcase-publication-delivery)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276755"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (admin-learning-history)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276788"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (api-gateway)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276835"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (school-content)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276839"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (activity-attempts)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276855"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (school-learning-admission)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276873"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (school-legacy-creation-fence)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276911"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (learning-canonical-creations)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276951"
+    },
+    {
+      "conclusion": "success",
+      "name": "types (community-kids)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276952"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (learning-course-collection)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276971"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (learning-storage-context)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738276994"
+    },
+    {
+      "conclusion": "success",
+      "name": "sql-regression (school-profile-provenance)",
+      "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550/job/145738277046"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/informach/sistema-zero/actions/runs/47540763550",
+  "recordedAtUTC": "2026-12-05T16:19:44.010091+00:00",
+  "scope": "Infrastructure slice for local staging; full School tablet, family claim continuity and mural release remain pending.",
+  "localFollowUp": "Documentation/evidence and nine UTF-8 comment repairs only; executable lines unchanged after tested SHA."
+}

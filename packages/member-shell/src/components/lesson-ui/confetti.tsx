@@ -1,7 +1,7 @@
 'use client'
 
 import { type CSSProperties, useEffect, useMemo, useState } from 'react'
-import { useReducedMotion } from '../cosmetics/room/use-reduced-motion'
+import { useMenosMovimento } from '../../lib/use-menos-movimento'
 
 const CONFETTI_COLORS = [
   'var(--kids-cyan)',
@@ -35,7 +35,7 @@ interface ConfettiPiece {
  */
 export function LessonConfetti({ sound = true }: { sound?: boolean }) {
   const [show, setShow] = useState(true)
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = useMenosMovimento()
 
   useEffect(() => {
     const t = setTimeout(() => setShow(false), CONFETTI_LIFETIME_MS)

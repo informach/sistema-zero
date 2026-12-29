@@ -1,8 +1,16 @@
+import { StudioProjectCurationSchema } from '@sistemazero/core/studio/project-capabilities'
+import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import type { StudioLiveRuntimeRequest } from '@sistemazero/core/studio/runtime-authorization'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { LiveService } from '../../src/application/live/live.service'
 import { LiveWorkspaceService } from '../../src/application/live/live-workspace.service'
 import { AuthorizeLiveRuntimeService } from '../../src/application/studio/authorize-live-runtime.service'
+import {
+  LiveAccessError,
+  LiveConflictError,
+  LiveNotFoundError,
+} from '../../src/domain/live/live.errors'
+import type { LearningLiveProjectReader } from '../../src/domain/ports/learning-live-project-reader.port'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
@@ -96,7 +104,71 @@ export async function studioLiveRuntimeFixture(
     revision: 'b'.repeat(64),
     subject: studioRuntimeSubject({ ...fixture.project, id: opened.id }),
   }
+  // Dublê do protocolo nativo para os testes HTTP; o leitor SQL tem suas próprias provas reais.
+  const learningProject: LearningLiveProjectReader = {
+    read: async (context, input) => {
+      if (context.kind !== 'learner_profile') throw new LiveAccessError()
+      const source = await records.readRuntimeContext(
+          input.live.context.workspaceId,
+          input.live.context.sessionId,
+          input.live.context.blockId,
+        ),
+        subject = context.scope.identity,
+        selected = input.live.context
+      if (!source?.cohort) throw new LiveNotFoundError()
+      const current = source.workspace,
+        binding = source.binding
+      if (
+        current.learnerId !== subject.profileId ||
+        current.accountId !== subject.creatorAccountSnapshotId
+      )
+        throw new LiveNotFoundError()
+      if (
+        !binding ||
+        binding.lessonId !== input.lessonId ||
+        selected.blockId !== block.blockId ||
+        selected.writerEpoch !== current.writerEpoch ||
+        selected.deviceId !== current.writerDeviceId ||
+        current.writerId !== subject.profileId ||
+        current.revision !== input.live.expectedWorkspaceRevision ||
+        Date.parse(current.leaseExpiresAt ?? '') <= now.getTime()
+      )
+        throw new LiveConflictError()
+      const enrollment = source.cohort.enrollments.find(
+          (row) => row.learnerId === subject.profileId && row.status === 'active',
+        ),
+        grant = source.cohort.grants.find(
+          (row) => row.enrollmentId === enrollment?.id && row.sessionId === selected.sessionId,
+        )
+      if (
+        !grant ||
+        grant.revokedAt ||
+        Date.parse(grant.startsAt) > now.getTime() ||
+        Date.parse(grant.endsAt) <= now.getTime()
+      )
+        throw new LiveAccessError()
+      if (
+        input.subject.id !== current.id ||
+        studioProjectContinuityIssue(input.subject, binding.environment)
+      )
+        throw new LiveConflictError()
+      return {
+        baselineId: binding.baselineId,
+        curation: StudioProjectCurationSchema.parse(binding.curation),
+        checkedAt: now.toISOString(),
+        validUntil: new Date(
+          Math.min(
+            now.getTime() + 2000,
+            Date.parse(grant.endsAt),
+            Date.parse(current.leaseExpiresAt ?? ''),
+            Date.parse(context.scope.validUntil),
+          ),
+        ).toISOString(),
+      }
+    },
+  }
   return {
+    learningProject,
     fixture,
     service,
     workspace,

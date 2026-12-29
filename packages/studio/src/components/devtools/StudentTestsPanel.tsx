@@ -19,7 +19,7 @@ import {
   usePythonTestHostSource,
 } from '../../state/studioStores'
 import { useUIStoreApi } from '../../state/uiStore'
-import { outcomePassed } from '../../studentTests/outcome'
+import { outcomePassed, studentTestsRunSummary } from '../../studentTests/outcome'
 import { runStudentTest, type StudentTestOutcome } from '../../studentTests/runner'
 import { useT } from '../../studio/i18n'
 import { useStudioExecution } from '../../studio/observation'
@@ -116,6 +116,7 @@ export function StudentTestsPanel(): JSX.Element {
   // O Pro em JavaScript roda os testes no executor do servidor (o host entrega o adaptador).
   const pro = javascript?.kind === 'pro' ? javascript : null
   const server = useContext(StudioStoresContext)?.studentTestsServer ?? null
+  const reportRun = useContext(StudioStoresContext)?.studentTestsRun ?? null
   const projectStore = useProjectStoreApi()
   const pendingEdits = usePendingEditorEdits()
   const [ranMs, setRanMs] = useState<number | null>(null)
@@ -187,6 +188,22 @@ export function StudentTestsPanel(): JSX.Element {
       done += batch.length
     }
     setRanMs(performance.now() - started)
+    if (current) report(current, tests, results.getState().outcomes)
+  }
+
+  // O resumo da rodada para o host (Arquiteto: "Para retomar" e o envio). Best-effort.
+  const report = (
+    current: { id: string; name: string },
+    ran: readonly StudioStudentTest[],
+    outcomes: Readonly<Record<string, StudentTestOutcome | undefined>>,
+  ) => {
+    const summary = reportRun ? studentTestsRunSummary(current, ran, outcomes) : null
+    if (!summary || !reportRun) return
+    try {
+      reportRun(summary)
+    } catch {
+      /* O resumo nunca derruba a aba. */
+    }
   }
 
   const runAll = async () => {
@@ -226,6 +243,7 @@ export function StudentTestsPanel(): JSX.Element {
         if (controller.signal.aborted) break
         results.setState((s) => ({ outcomes: { ...s.outcomes, [test.id]: outcome } }))
       }
+      if (!controller.signal.aborted) report(project, tests, results.getState().outcomes)
     } catch (error) {
       if (!controller.signal.aborted)
         setRunError(error instanceof Error && error.message ? error.message : t('tests.runError'))

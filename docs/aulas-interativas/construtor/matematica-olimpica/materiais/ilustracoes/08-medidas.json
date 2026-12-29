@@ -1,0 +1,228 @@
+{
+  "kind": "illustration",
+  "title": "Por dentro e pela borda",
+  "description": "Um retângulo de quatro colunas e três linhas tem doze quadradinhos unitários. O contorno externo está destacado. Ao lado, as mesmas doze unidades formam um retângulo de seis por dois.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [65, 120],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [125, 120],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [185, 120],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [245, 120],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [65, 180],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [125, 180],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [185, 180],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [245, 180],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [65, 240],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [125, 240],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [185, 240],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [245, 240],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [430, 150],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [475, 150],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [520, 150],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [565, 150],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [610, 150],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [655, 150],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [430, 195],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [475, 195],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [520, 195],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [565, 195],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [610, 195],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [655, 195],
+      "width": 45,
+      "height": 45,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "line",
+      "points": [[65, 120], [305, 120], [305, 300], [65, 300], [65, 120]],
+      "color": "red",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [65, 80],
+      "text": "Superfície",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [430, 80],
+      "text": "Outra montagem",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [70, 370],
+      "text": "Conte por dentro. Compare a borda.",
+      "size": 25,
+      "color": "ink"
+    }
+  ]
+}

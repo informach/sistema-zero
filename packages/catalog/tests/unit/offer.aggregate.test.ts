@@ -33,6 +33,60 @@ function makeOffer(
   })
 }
 
+// Lote 13 (Famílias e Escolas): meio de pagamento limitado e perfil extra, no estado consolidado.
+describe('meios de pagamento e perfil extra (content.paymentMethods/extraProfiles)', () => {
+  it('compra única só no Pix; a oferta sem o campo segue sem ele', () => {
+    const offer = makeOffer()
+    expect(offer.content?.paymentMethods).toBeUndefined()
+    offer.updateDetails({ content: { paymentMethods: ['pix'], maxProfiles: 2 } })
+    expect(offer.content?.paymentMethods).toEqual(['pix'])
+  })
+
+  it('a mensal só no Pix é recusada, também quando a compra única vira mensal depois', () => {
+    expect(() =>
+      makeOffer({
+        pricingMode: 'subscription',
+        billingIntervalMonths: 1,
+        status: 'draft',
+      }).updateDetails({ content: { paymentMethods: ['pix'] } }),
+    ).toThrow(ValidationError)
+    const pixOnly = makeOffer()
+    pixOnly.updateDetails({ content: { paymentMethods: ['pix'] } })
+    expect(() =>
+      pixOnly.updateDetails({ pricingMode: 'subscription', billingIntervalMonths: 1 }),
+    ).toThrow(ValidationError)
+    // A anual pode ser só no Pix (paga à vista, como hoje).
+    makeOffer({ pricingMode: 'subscription', billingIntervalMonths: 12 }).updateDetails({
+      content: { paymentMethods: ['pix'] },
+    })
+  })
+
+  it('só boleto é recusado (nenhuma tela paga no boleto); boleto junto do Pix ou do cartão passa', () => {
+    expect(() => makeOffer().updateDetails({ content: { paymentMethods: ['boleto'] } })).toThrow(
+      'inclua o Pix ou o cartão',
+    )
+    const withPix = makeOffer()
+    withPix.updateDetails({ content: { paymentMethods: ['boleto', 'pix'] } })
+    expect(withPix.content?.paymentMethods).toEqual(['boleto', 'pix'])
+    const withCard = makeOffer()
+    withCard.updateDetails({ content: { paymentMethods: ['card', 'boleto'] } })
+    expect(withCard.content?.paymentMethods).toEqual(['card', 'boleto'])
+  })
+
+  it('perfil extra: inteiro de 1 a 10 e nunca junto do teto de perfis', () => {
+    const ok = makeOffer()
+    ok.updateDetails({ content: { extraProfiles: 1 } })
+    expect(ok.content?.extraProfiles).toBe(1)
+    for (const extraProfiles of [0, 11, 1.5])
+      expect(() => makeOffer().updateDetails({ content: { extraProfiles } })).toThrow(
+        ValidationError,
+      )
+    expect(() =>
+      makeOffer().updateDetails({ content: { extraProfiles: 1, maxProfiles: 2 } }),
+    ).toThrow(ValidationError)
+  })
+})
+
 describe('prazo divulgado (content.advertisedAccessDays)', () => {
   const fixed15 = () =>
     makeOffer({ accessMode: 'fixed', accessDurationValue: 15, accessDurationUnit: 'days' })

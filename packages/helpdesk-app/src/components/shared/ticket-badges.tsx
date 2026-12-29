@@ -1,3 +1,4 @@
+import { TICKET_PURPOSE_LABELS } from '@sistemazero/helpdesk-contracts'
 import {
   CATEGORY_COLORS,
   CATEGORY_LABELS,
@@ -16,6 +17,7 @@ import type {
   TicketSlaView,
   TicketSource,
   TicketStatus,
+  TicketView,
   TriageKind,
 } from '@/lib/types'
 
@@ -104,6 +106,37 @@ export function TicketSourceBadge({
   return (
     <span className={cn(BASE, 'bg-muted text-muted-foreground', className)}>
       {source === 'portal' ? 'Portal' : 'E-mail'}
+    </span>
+  )
+}
+
+/**
+ * P1-14: canal próprio. Caso protegido (privacidade ou denúncia) tem destaque; cobrança mostra o
+ * canal; atendimento geral não ganha selo.
+ */
+export function TicketPurposeBadge({
+  ticket,
+  className,
+}: {
+  ticket: Pick<TicketView, 'purpose' | 'protection' | 'requesterKind'>
+  className?: string
+}) {
+  if (ticket.purpose === 'support') return null
+  const label =
+    ticket.requesterKind === 'learner_profile'
+      ? 'Relato da criança'
+      : TICKET_PURPOSE_LABELS[ticket.purpose]
+  return (
+    <span
+      className={cn(
+        BASE,
+        ticket.protection === 'protected'
+          ? 'bg-destructive/15 text-destructive'
+          : 'bg-chart-4/15 text-chart-4',
+        className,
+      )}
+    >
+      {ticket.protection === 'protected' ? `Protegido · ${label}` : label}
     </span>
   )
 }

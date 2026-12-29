@@ -8,6 +8,8 @@ export type TeacherThreadContext =
   | 'lesson_section'
   /** Ajuda do Pinta: o pedido do aviso de recuperação da galeria. Sem aula; uma por perfil. */
   | 'pinta_recovery'
+  /** Ajuda pedida numa oficina ao vivo: a equipe do encontro responde (Etapa 4). */
+  | 'workshop_occurrence'
 /** Quem escreveu o turno. */
 export type TeacherMessageRole = 'teacher' | 'student'
 export type TeacherWorkflowStatus = 'waiting_teacher' | 'waiting_student' | 'resolved'
@@ -185,6 +187,8 @@ export interface TeacherThreadRepository {
     userId: string,
     contextType: TeacherThreadContext,
     contextRef: string,
+    /** Jornada única (J2b-2b): o público separa adulto e perfil de UUID igual. */
+    audience?: CourseAudience,
   ): Promise<TeacherThreadRecord | null>
   /** Últimos turnos da conversa, paginados por cursor e devolvidos em ordem cronológica. */
   listMessages(threadId: string, before?: TeacherMessageCursor): Promise<TeacherMessagePage>

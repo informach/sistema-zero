@@ -23,7 +23,7 @@ export async function openPainting(
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+  await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
   await page.getByRole('button', { name: COPY.editor.model.views.frame, exact: true }).click()
   await page.getByRole('button', { name: paintCopy.tab, exact: true }).click()
   return source

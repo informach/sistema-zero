@@ -38,3 +38,34 @@ export const STUDENT_TEST_VIEWPORT = { width: 1024, height: 640 } as const
 export function outcomePassed(outcome: StudentTestOutcome | undefined): boolean {
   return outcome?.status === 'passed' || (outcome?.status === 'remote' && outcome.passed)
 }
+
+/**
+ * O resumo de uma rodada para o host (proposta visual do Arquiteto): só quando todos os testes
+ * chegaram a um resultado de verdade (passou, falhou, estourou o tempo ou a resposta do servidor).
+ * Uma rodada com a prévia carregando, o projeto sem gravar ou cancelada não vira "falhou".
+ */
+export function studentTestsRunSummary(
+  project: { id: string; name: string },
+  tests: readonly { id: string; name: string }[],
+  outcomes: Readonly<Record<string, StudentTestOutcome | undefined>>,
+): {
+  projectId: string
+  projectName: string
+  total: number
+  passed: number
+  firstFailed: string | null
+} | null {
+  const decided = tests.filter((test) => {
+    const status = outcomes[test.id]?.status
+    return status === 'passed' || status === 'failed' || status === 'timeout' || status === 'remote'
+  })
+  if (decided.length === 0 || decided.length !== tests.length) return null
+  const failed = decided.filter((test) => !outcomePassed(outcomes[test.id]))
+  return {
+    projectId: project.id,
+    projectName: project.name.slice(0, 120) || 'Meu jogo',
+    total: Math.min(decided.length, 20),
+    passed: Math.min(decided.length - failed.length, 20),
+    firstFailed: failed[0] ? failed[0].name.slice(0, 60) || 'Teste' : null,
+  }
+}

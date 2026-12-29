@@ -6,13 +6,19 @@ import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { preparePythonExecutionSnapshot } from '@sistemazero/studio/python-snapshot'
 import type { HubClient, MembersClient } from './clients'
+import {
+  authorizeHostedPlay,
+  HOSTED_PLAY_DORMANT_CODE,
+  HOSTED_PLAY_DORMANT_MESSAGE,
+} from './studio-hosted-play'
 import { callStudioPublication, StudioPublicationError } from './studio-publication'
 
 export async function authorizeStudioPublicPython(options: {
   playId: string
   publicationRevision: string
   hub: Pick<HubClient, 'resolveStudioPlay'>
-  members: Pick<MembersClient, 'authorizePublicRuntime'>
+  members: Pick<MembersClient, 'authorizePublicRuntime' | 'authorizeHostedPlay'>
+  audience: 'kids' | 'adult'
   signal: AbortSignal
 }) {
   const { playId, publicationRevision, hub, members, signal } = options
@@ -38,6 +44,18 @@ export async function authorizeStudioPublicPython(options: {
       409,
       'O conteúdo deste jogo não corresponde à revisão publicada.',
     )
+  signal.throwIfAborted()
+  // MP-26: a regra comum antes do ambiente que executa, na revisão exata desta página.
+  const hosted = await authorizeHostedPlay({
+    members,
+    playId,
+    audience: options.audience,
+    revision: publicationRevision,
+    surface: 'python-runtime',
+  })
+  if (hosted.kind === 'unavailable') throw new StudioPublicationError(404, 'Jogo não encontrado.')
+  if (hosted.kind === 'dormant')
+    throw new StudioPublicationError(403, HOSTED_PLAY_DORMANT_MESSAGE, HOSTED_PLAY_DORMANT_CODE)
   signal.throwIfAborted()
   const subject = studioRuntimeSubject(project)
   const context = { kind: 'public' as const, playId, publicationRevision }

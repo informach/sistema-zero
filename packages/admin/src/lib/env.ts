@@ -24,6 +24,9 @@ const EnvSchema = z
     GATEWAY_URL: z.string().url().default('http://localhost:3000'),
     FUNNEL_PUBLIC_URL: optionalAppUrl,
     MEMBER_SHELL_HMAC_SECRET: z.string().min(24).optional(),
+    // Segredo do consumidor HMAC `admin-bff` na borda (P1-10): confirmação de material das
+    // bibliotecas depois de o BFF reler o arquivo. Ausente = a confirmação responde 503.
+    ADMIN_HMAC_SECRET: z.string().min(24).optional(),
     COURSE_PUBLICATION_MEDIA_TOKEN: z.string().min(32).optional(),
     COURSE_PUBLICATION_ENVIRONMENT: z.enum(['local', 'staging', 'production']).optional(),
     COURSE_PUBLICATION_MEMBERS_URL: z.url().optional(),

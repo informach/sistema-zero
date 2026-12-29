@@ -1,0 +1,21 @@
+{
+  "name": "@sistemazero/multiplayer-python",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gerar": "bun scripts/gerar.ts",
+    "check": "bun scripts/gerar.ts --check",
+    "test": "bun test tests",
+    "test:nativo": "bun scripts/testar-nativo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sistemazero/core": "workspace:*",
+    "@sistemazero/multiplayer-client": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.11",
+    "typescript": "5.9.3"
+  }
+}

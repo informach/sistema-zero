@@ -9,6 +9,16 @@
 > em `spike/docs/` (XSD v1.01, manual, specs OpenAPI capturados com mTLS) + os achados validados na
 > Produção Restrita em `spike/notes.md`. Consulte-os antes de mexer na DPS/eventos.
 
+## Webhook: o id da entrega é o do corpo assinado (decisão 5, 24/12/2026)
+
+`POST /webhooks/payments` deduplica pelo `id` do corpo (o HMAC cobre o corpo). O cabeçalho
+`x-delivery-id` não é assinado: diferente do corpo, a rota responde 400 `DELIVERY_ID_MISMATCH` sem
+processar nem marcar nada (antes só registrava o aviso e seguia). Id com mais de 200 caracteres é
+recusado (400), em vez de cortado (cortar juntaria entregas diferentes). O cabeçalho sozinho só
+serve quando o corpo não traz `id` (dev sem HMAC). O mesmo ajuste do funil na MP-56. O estorno
+total já cancelava a nota (`payment.refunded`: agendada → `SKIPPED`; emitida → `CANCEL_PENDING`
+dentro da janela). Teste: `tests/integration/server.test.ts`.
+
 ## O que é
 
 **Serviço fiscal**: emite **NFS-e (padrão nacional)** automaticamente **após o período de garantia**
@@ -29,6 +39,36 @@ Runtime: **Bun**. Plano completo: `~/.claude/plans/agora-precisamos-come-ar-a-de
 > diário de expiração do certificado. O composition-root usa o gateway REAL quando há certificado
 > (env) e o FAKE só em dev/teste sem cert (RECUSA `producao`). **47 testes.**
 > **EM PRODUÇÃO (série 2)** — serviço Railway + seeds + envs feitos; deploy staging + produção concluídos.
+
+## Devolução parcial: nota pelo valor líquido (proposta Família, 05/12/2026)
+
+Regra da proposta: "conciliar tributos, taxas, bônus e pedidos ligados, sem duplicar devolução".
+A NFS-e não se cancela em parte. O valor líquido é `netPaidCents` (`domain/money.ts`): pago menos
+`partialRefundedInCents`, a soma liquidada lida no Payments. Campo ausente ou soma maior que o total é indisponibilidade, nunca zero ou estorno integral presumido.
+- `payment.paid` agenda pelo líquido. Líquido 0: não agenda (`fiscal.paid_fully_refunded_in_parts`).
+- `payment.partially_refunded` (o Payments entrega a quem assina `payment.refunded`):
+  - nota SCHEDULED livre: `reduceScheduledAmount` (UPDATE guardado: SCHEDULED, só para baixo,
+    claim nulo ou o próprio) + evento `AMOUNT_REDUCED` (ator `system:partial-refund`);
+  - nota reivindicada por outra réplica: retryable;
+  - nota EMITTED: não muda. Evento `PARTIAL_REFUND_RECONCILIATION_REQUIRED` + ERROR
+    `fiscal.partial_refund_after_emission`. A equipe decide com a contabilidade; a substituição
+    do Admin já usa o líquido;
+  - tudo devolvido: regra do estorno integral.
+- `EmitInvoiceService` relê o pagamento ao emitir. Com parcial liquidada e líquido menor: reduz
+  sob o próprio claim e emite pelo líquido. Líquido 0: SKIPPED.
+- Substituição e criação manual (`admin.routes.ts`) usam o líquido. Líquido 0: 409
+  `PAYMENT_NOT_PAID`.
+- Testes: `tests/application/handle-payment-webhook.test.ts` e `emit-invoice.test.ts` ("devolução
+  parcial"), `tests/unit/payments-http.client.test.ts`, `tests/db/invoice-repository.test.ts`.
+
+## FAM70–72: DPS durável, fonte estrita e ajuste explícito do líquido (05/12/2026)
+
+- Antes do primeiro POST, o XML **assinado** e a competência ficam gravados em `dps_xml`/`competence_date`, sob o claim atual. O callback do adapter termina essa escrita antes da rede; retry reaproveita os bytes, sem reconstruir/assinar outra DPS sob o mesmo ID.
+- Depois da numeração, `reduceScheduledAmount` recusa alterar o valor, mesmo para a dona do claim. Se a parcial só chegou após essa fronteira, a nota autorizada conserva o valor original e `PARTIAL_REFUND_RECONCILIATION_REQUIRED` é gravado atomicamente com a emissão (normal ou substituta). A equipe usa a substituição; não se inventa uma nota líquida com a chave da nota bruta.
+- Alocação legada sem XML durável só consulta `GET /dps/{id}`. Chave recuperada é preservada e a entrega automática fica em hold se faltam XML/competência; ausência/erro não prova não envio nem autoriza reconstruir a DPS. O Admin/contabilidade precisa conferir a nota original e resolver pelo fluxo existente.
+- `PaymentsHttpClient` exige `partialRefundedAmountInCents` explícito, inteiro e no intervalo0..total. Payments anterior já podia ter devolução parcial sem expor esse campo: no rollout, publique a nova leitura Payments antes do Fiscal; durante incompatibilidade a emissão falha fechado.
+- Substituição aceita `{adjustToNetPaid:true}` opcional: sem outros campos, exige parcial liquidada e líquido positivo **menor** que a nota original. O valor é sempre relido do Payments; não existe valor monetário do browser. `{}` sem flag continua400; flag desnecessária é409.
+- SemDDL. Quiesça os workers/versão antiga antes de ativar a nova fronteira: binário antigo não conhece o congelamento pré-POST. Não executar versões antigas que alterem valor de DPS numerada durante o rollout.
 
 ## Endurecimentos do 2º full review (13/06) — **102 testes** (incl. `tests/db/` real)
 

@@ -1,0 +1,750 @@
+{
+  "versao": 1,
+  "cenario": "faisca-ordem-cozinha",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 662,
+      "y": 294,
+      "escala": 1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1480,
+      "y": 200,
+      "escala": 1
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "A minha é a mais comprida!",
+      "tomada": "fala-debinha-matematica-8"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "bancada",
+      "arte": "faisca-mat-mesa-atelie",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "a debinha fez",
+      "ate": {
+        "fala": "a minha é",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "massinhas",
+      "arte": "faisca-mat-medir-potes",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "a debinha fez",
+      "ate": {
+        "fala": "a minha é",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "palpite",
+      "arte": "faisca-mat-medir-bandeja",
+      "x": 810,
+      "y": 400,
+      "escala": 1,
+      "de": {
+        "fala": "a minha é",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "ate": "será debinha",
+      "entrada": "fixa"
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "olhe as duas cobrinhas",
+      "ate": "já pensou se",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "rosa",
+      "arte": "faisca-mat-medir-rosa",
+      "x": 990,
+      "y": 245,
+      "escala": 1,
+      "de": "olhe as duas cobrinhas",
+      "ate": "já pensou se",
+      "entrada": "fixa"
+    },
+    {
+      "id": "azul",
+      "arte": "faisca-mat-medir-azul",
+      "x": 595,
+      "y": 602,
+      "escala": 1,
+      "de": "olhe as duas cobrinhas",
+      "ate": "já pensou se",
+      "entrada": "fixa"
+    },
+    {
+      "id": "cabeca",
+      "arte": "faisca-mat-medir-brilho",
+      "x": 1441,
+      "y": 200,
+      "escala": 1,
+      "de": {
+        "fala": "a cabeça da rosa",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "mas olhe onde",
+      "entrada": "crescer"
+    },
+    {
+      "id": "comeco-r",
+      "arte": "faisca-mat-medir-risco",
+      "x": 979,
+      "y": 197,
+      "escala": 1,
+      "de": {
+        "fala": "o rabinho da rosa já",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "já pensou se",
+      "entrada": "fixa"
+    },
+    {
+      "id": "comeco-a",
+      "arte": "faisca-mat-medir-risco",
+      "x": 584,
+      "y": 555,
+      "escala": 1,
+      "de": {
+        "fala": "o rabinho da rosa já",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "já pensou se",
+      "entrada": "fixa"
+    },
+    {
+      "id": "largada",
+      "arte": "faisca-mat-medir-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "já pensou se",
+      "ate": "vamos fazer assim",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "retorno",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "vamos fazer assim",
+      "ate": "para comparar as duas",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "linha",
+      "arte": "faisca-mat-medir-partida",
+      "x": 431,
+      "y": 133,
+      "escala": 1,
+      "de": "vamos fazer assim",
+      "ate": "para comparar as duas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "curta",
+      "arte": "faisca-mat-medir-rosa",
+      "x": 990,
+      "y": 245,
+      "escala": 1,
+      "de": "vamos fazer assim",
+      "ate": "para comparar as duas",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "agora a rosa",
+            "offset": 0.18,
+            "vez": 1
+          },
+          "x": 470,
+          "y": 245,
+          "duracao": 1.08,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "longa",
+      "arte": "faisca-mat-medir-azul",
+      "x": 595,
+      "y": 602,
+      "escala": 1,
+      "de": "vamos fazer assim",
+      "ate": "para comparar as duas",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "deslize a azul",
+            "offset": 0.53,
+            "vez": 1
+          },
+          "x": 470,
+          "y": 602,
+          "duracao": 1.05,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ponta",
+      "arte": "faisca-mat-medir-brilho",
+      "x": 1141,
+      "y": 557,
+      "escala": 1,
+      "de": {
+        "fala": "a azul a cobrinha",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": "para comparar as duas",
+      "entrada": "crescer"
+    },
+    {
+      "id": "lousa",
+      "arte": "faisca-mat-pipa-jogo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "para comparar as duas",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "partida",
+      "arte": "faisca-mat-medir-partida",
+      "x": 840,
+      "y": 157,
+      "escala": 0.96,
+      "de": "para comparar as duas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "menor",
+      "arte": "faisca-mat-medir-rosa",
+      "x": 877.44,
+      "y": 275,
+      "escala": 0.96,
+      "de": "para comparar as duas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "maior",
+      "arte": "faisca-mat-medir-azul",
+      "x": 877.44,
+      "y": 578,
+      "escala": 0.96,
+      "de": "para comparar as duas",
+      "entrada": "fixa"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": "a debinha fez",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "a debinha fez",
+      "ate": {
+        "fala": "a minha é",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "zoom": 1.06,
+      "centroX": 960,
+      "centroY": 511,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -78,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 54,
+          "dy": -38,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 34,
+          "dy": -54,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "a minha é",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "ate": "será debinha",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 502,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -704,
+          "dy": -405,
+          "escala": 1.83
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "será debinha",
+      "ate": "olhe as duas cobrinhas",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "rosa",
+      "de": "olhe as duas cobrinhas",
+      "ate": {
+        "fala": "a cabeça da rosa",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "zoom": 1.23,
+      "centroX": 1064,
+      "centroY": 507,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "cabeca",
+      "de": {
+        "fala": "a cabeça da rosa",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "mas olhe onde",
+      "zoom": 1.34,
+      "centroX": 1200,
+      "centroY": 493,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "azul",
+      "de": "mas olhe onde",
+      "ate": {
+        "fala": "o rabinho da rosa já",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "zoom": 1.26,
+      "centroX": 1029,
+      "centroY": 507,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "comeco-r",
+      "de": {
+        "fala": "o rabinho da rosa já",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "já pensou se",
+      "zoom": 1.3,
+      "centroX": 1000,
+      "centroY": 506,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": "já pensou se",
+      "ate": "pra ser justo",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -696,
+          "dy": 28,
+          "escala": 0.9
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 561,
+          "dy": 53,
+          "escala": 1.02
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": "pra ser justo",
+      "ate": "vamos fazer assim",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -696,
+          "dy": 28,
+          "escala": 0.9
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 657,
+          "dy": -96,
+          "escala": 0.94
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "linha",
+      "de": "vamos fazer assim",
+      "ate": "e agora qual cabeça",
+      "zoom": 1.24,
+      "centroX": 1036,
+      "centroY": 504,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "longa",
+      "de": "e agora qual cabeça",
+      "ate": {
+        "fala": "a azul a cobrinha",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "zoom": 1.39,
+      "centroX": 914,
+      "centroY": 505,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "ponta",
+      "de": {
+        "fala": "a azul a cobrinha",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": "para comparar as duas",
+      "zoom": 1.38,
+      "centroX": 937,
+      "centroY": 505,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "de": "para comparar as duas",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -239,
+          "dy": -82,
+          "escala": 1.59
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.42,
+      "pose": "aceno",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "a debinha fez",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.47
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "a minha é",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.31
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "para comparar as duas",
+        "offset": 0.39,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 2.03
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "a cabeça da rosa",
+          "offset": 0.21,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.38
+      },
+      {
+        "em": {
+          "fala": "o rabinho da rosa já",
+          "offset": 0.21,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.31
+      },
+      {
+        "em": {
+          "fala": "pra ser justo",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "passo",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "deslize a azul",
+          "offset": 0.61,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.42
+      },
+      {
+        "em": {
+          "fala": "deslize a azul",
+          "offset": 1.56,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.29
+      },
+      {
+        "em": {
+          "fala": "agora a rosa",
+          "offset": 0.28,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.43
+      },
+      {
+        "em": {
+          "fala": "agora a rosa",
+          "offset": 1.25,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.29
+      },
+      {
+        "em": {
+          "fala": "a azul a cobrinha",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.37
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Distinguir o palpite da Debinha do resultado da comparação",
+      "ilustracao": "palpite"
+    },
+    {
+      "acao": "Comparar os começos",
+      "ilustracao": "comeco-r"
+    },
+    {
+      "acao": "Entender por que os dois saem da mesma linha",
+      "ilustracao": "largada"
+    },
+    {
+      "acao": "Alinhar sem esticar a massinha",
+      "ilustracao": "longa"
+    }
+  ]
+}

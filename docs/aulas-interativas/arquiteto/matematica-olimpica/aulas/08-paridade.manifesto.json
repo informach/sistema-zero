@@ -1,0 +1,266 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-08-paridade",
+  "title": "Pares, ímpares e impossibilidades",
+  "blocks": [
+    {
+      "key": "video-8-ideia",
+      "plannedVideo": "Título: Duas sozinhas formam um par\n\nFala integral e direção visual no roteiro 08-paridade.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-8-ideia-1",
+      "plannedVideo": "Título: Tentar arrumações ou contar as casas\n\nFala integral e direção visual no roteiro 08-paridade.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: Cada ímpar é pares de bolinhas e uma sozinha. Duas sozinhas formam um par novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.",
+                "hints": [
+                  "Cada ímpar é 2k + 1: pares de bolinhas e uma sozinha. Junte e olhe as sozinhas."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 1,
+                  "trios": [[7, 9, 11], [1, 5, 13]],
+                  "plano": ["Juntar dois", "Juntar o terceiro", "Concluir"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Dá para escolher três números ímpares que somem um número par?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega: três ímpares",
+                    "linhas": [
+                      "Cada ímpar é um par mais 1: pares de bolinhas e 1 sozinha.",
+                      "Dois ímpares: as 2 sozinhas formam um par.",
+                      "O terceiro ímpar junta a sua sozinha a outra: par.",
+                      "Resposta: três ímpares podem somar par."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Testei 7 + 9 + 11 = 27: deu ímpar, então nunca dá par.",
+                      "O terceiro é par, então a soma fica par.",
+                      "A sozinha do terceiro fica sem par: 2(a + b + c + 1) + 1, ímpar."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 27,
+                  "registro": [
+                    {
+                      "certo": 27,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "18 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "20 é a soma de só dois cartões. Falta o terceiro."
+                        }
+                      ],
+                      "outro": "Some os três cartões: junte dois e depois o terceiro."
+                    }
+                  ],
+                  "explanation": "Isso! 7 + 9 + 11 = 27, ímpar. E 1 + 5 + 13 = 19, ímpar também.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: é isso que faz o número ser ímpar.",
+                      "Esta está certa: 7 + 9 = 16, par.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Um teste não prova para todos. A bolinha sozinha explica.",
+                      "Os três são ímpares. Nenhum deles é par.",
+                      "Isso! 7 + 9 + 11 = 27, ímpar. E 1 + 5 + 13 = 19, ímpar também."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: Dominós sempre cobrem um número par de casas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
+                "hints": ["Ponha dominós. Depois pense no total de casas: cada dominó cobre duas."],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 2,
+                  "lado": 3,
+                  "plano": ["Pôr dominós", "Contar as casas"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Dá para cobrir o tabuleiro 3×3 com dominós, sem sobrar casa?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução: o tabuleiro 3×3",
+                    "linhas": [
+                      "O tabuleiro 3×3 tem 9 casas.",
+                      "Cada dominó cobre 2 casas.",
+                      "4 dominós cobrem 8 casas, e sobra 1.",
+                      "Essa casa eu cubro com mais um dominó: dá!"
+                    ],
+                    "pergunta": "O que está errado na linha 4?",
+                    "itens": [
+                      "d dominós cobrem 2d casas, sempre um número par. 9 é ímpar: nunca dá.",
+                      "Tentei e não consegui, então não dá.",
+                      "Dá, se o dominó ficar meio para fora."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 1,
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "9 é ímpar: de 2 em 2, não fecha. Olhe a casa 9."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 são os dominós que cabem. A pergunta é quantas casas sobram."
+                        }
+                      ],
+                      "outro": "Se sobram {n}, ainda cabe mais um dominó."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 4,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Não dá: 9 casas, de 2 em 2, sempre sobra 1.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 3,
+                    "falasLinhas": [
+                      "Esta está certa: 3 × 3 = 9.",
+                      "Esta está certa: o dominó é 1×2.",
+                      "Esta está certa: 4 × 2 = 8, e 9 − 8 = 1.",
+                      ""
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Não dá: 9 casas, de 2 em 2, sempre sobra 1.",
+                      "Não conseguir não prova. A conta das casas prova.",
+                      "Sem sair do tabuleiro: cada dominó cobre 2 casas dentro dele."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-8-conferir",
+      "plannedVideo": "Título: Revisão com critério: conte as sozinhas\n\nFala integral e direção visual no roteiro 08-paridade.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Duas sozinhas formam um par",
+      "objective": "Justificar com 2k e 2k + 1, pelas bolinhas sozinhas, o que acontece ao somar números ímpares, e usar a paridade do número de casas para provar que um tabuleiro com número ímpar de casas não pode ser coberto por dominós.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Tentar arrumações ou contar as casas",
+      "objective": "Justificar com 2k e 2k + 1, pelas bolinhas sozinhas, o que acontece ao somar números ímpares, e usar a paridade do número de casas para provar que um tabuleiro com número ímpar de casas não pode ser coberto por dominós.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Justificar com 2k e 2k + 1, pelas bolinhas sozinhas, o que acontece ao somar números ímpares, e usar a paridade do número de casas para provar que um tabuleiro com número ímpar de casas não pode ser coberto por dominós.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: conte as sozinhas",
+      "objective": "Justificar com 2k e 2k + 1, pelas bolinhas sozinhas, o que acontece ao somar números ímpares, e usar a paridade do número de casas para provar que um tabuleiro com número ímpar de casas não pode ser coberto por dominós.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["video-8-ideia-2", "video-8-ideia-3", "video-8-ideia-4", "video-8-ideia-5"]
+}

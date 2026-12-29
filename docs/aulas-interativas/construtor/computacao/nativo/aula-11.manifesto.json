@@ -1,0 +1,159 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-11",
+  "title": "Dados e autoria",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Só o que a pergunta pede\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pode usar?\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Antes de pedir um dado, pergunte para que ele serve, como na ficha do sorvete. Depois decida onde guardar e o que mostrar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte uma ficha de contagem segura e escolha o que vai ao mural.",
+                "hints": [
+                  "A pergunta é sobre as aves.",
+                  "Confira quem pode abrir a ficha e qual parte vai ao mural."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "dados",
+                  "historia": "A turma vai escolher o sabor do sorvete da festa de encerramento. “Fiz uma ficha bem completa para a votação!” Cada colega preenche nome completo, endereço, foto, data de aniversário e sabor preferido. Olhe a ficha e aponte o que a votação realmente precisa saber. Só o sabor. O resto mostra quem é a pessoa e onde ela mora, e não ajuda em nada a escolher o sorvete. Por isso, antes de pedir um dado, a gente pergunta: para que ele serve? Depois que as fichas voltam preenchidas, ainda tem duas decisões: onde guardar e o que mostrar. Ficha com informação de pessoas fica num lugar que só quem cuida da votação abre. E no mural, para todo mundo ver, o que você colocaria: as fichas, ou outra coisa? No mural, basta o total de votos de cada sabor. Os nomes ficam de fora.",
+                  "titulo": "Só o que a pergunta pede",
+                  "quadro": "Objetivo • Contar aves sem identificar pessoas.",
+                  "grupos": [
+                    {
+                      "nome": "Coletar",
+                      "opcoes": ["Quantidade de aves", "Endereço de casa", "Foto do observador"]
+                    },
+                    {
+                      "nome": "Guardar",
+                      "opcoes": ["Pasta pública", "Pasta restrita da equipe"]
+                    },
+                    {
+                      "nome": "Mostrar",
+                      "opcoes": ["Ficha completa", "Somente o total"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "dados",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "Esse campo identifica uma pessoa e não ajuda na contagem.",
+                  "tente": "A coleta está certa. Agora: quem pode abrir a ficha? E o mural precisa de tudo ou só do resultado?",
+                  "explanation": "Você reduziu a coleta, protegeu a ficha e compartilhou só o resultado."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Estar disponível não é ter permissão: quem fez decide, como nas imagens do tucano da Debinha. Use o que foi autorizado e mostre quem fez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha um som permitido e assine com a autoria certa.",
+                "hints": [
+                  "Há dois arquivos autorizados.",
+                  "Confira se quem aparece no crédito fez o som escolhido."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "credito",
+                  "historia": "Para o cartaz do tucano, a Debinha encontrou três imagens. Uma é uma foto que ela achou numa página, sem dizer de quem é. Outra é uma foto que o tio dela tirou na viagem e deixou usar, desde que apareça o nome dele. E a terceira é um desenho que a própria Debinha fez. “Se está na internet, pode usar, né?” Não é bem assim, Zappy: estar disponível não é a mesma coisa que ter permissão: toda foto e todo desenho têm alguém que fez, e é essa pessoa que decide. Então, qual das três imagens a Debinha não deve usar? Aponte. A foto sem dono conhecido, porque ninguém autorizou. E se ela escolher a foto do tio, o que precisa aparecer embaixo da imagem no cartaz? Agora é a sua vez: em Mensagens, envie só o total de aves, sem os nomes. Depois, escolha um som e dê o crédito.",
+                  "titulo": "Pode usar?",
+                  "quadro": "Licenças simuladas para a apresentação da turma.",
+                  "grupos": [
+                    {
+                      "nome": "Som",
+                      "opcoes": ["Folhas da turma", "Música da Lia", "Áudio sem licença"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Som da Lia", "Som da turma", "Sem crédito"]
+                    }
+                  ],
+                  "exemplo": [2, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "credito",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "Não sabemos se esse arquivo pode ser usado. Procure uma autorização.",
+                  "tente": "Esse som pode ser usado. Agora o crédito: o nome é de quem fez esse som?",
+                  "explanation": "A obra escolhida tem autorização e a apresentação identifica a autoria."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Só o que a pergunta pede",
+      "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pode usar?",
+      "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

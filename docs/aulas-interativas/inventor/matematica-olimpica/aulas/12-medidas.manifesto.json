@@ -1,0 +1,255 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-12-medidas",
+  "title": "Área e perímetro são perguntas diferentes",
+  "blocks": [
+    {
+      "key": "video-12-ideia",
+      "plannedVideo": "Título: Menos palco, mais fita\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-12-ideia-1",
+      "plannedVideo": "Título: Dividir ou completar\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a área é a área toda menos o pedaço que saiu. Área e contorno são perguntas diferentes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos quadradinhos tem o retângulo todo, de 7 por 8? Complete o registro.",
+                "hints": ["Conte uma linha: 8. Quantas linhas de 8 há?"],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 1,
+                  "colunas": 8,
+                  "linhas": 7,
+                  "pedaco": {
+                    "x": 5,
+                    "y": 0,
+                    "w": 3,
+                    "h": 3
+                  },
+                  "contas": ["total", "sobra"],
+                  "registro": [2, 2],
+                  "contorno": true,
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#0b7a54",
+                  "previsao": {
+                    "pergunta": "Tirar o pedaço do canto diminui a área. E o contorno?",
+                    "opcoes": ["Diminui também", "Pode ficar igual"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que a área diminuiu e o contorno não?",
+                    "itens": [
+                      "Porque área e contorno são a mesma coisa.",
+                      "Tirar o canto tira quadradinhos, mas a borda só muda de lugar.",
+                      "Porque 56 − 9 = 47 vale para os dois."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 56,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "7 mais 8 não conta os quadradinhos. São 7 linhas de 8."
+                        }
+                      ],
+                      "outro": "Conte: são 7 linhas, cada uma com 8 quadradinhos."
+                    },
+                    {
+                      "certo": 47,
+                      "erros": [
+                        {
+                          "valor": 56,
+                          "fala": "56 era antes de tirar."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é o contorno. A área conta os quadradinhos."
+                        }
+                      ],
+                      "outro": "Confira: a área toda menos os quadradinhos do pedaço."
+                    }
+                  ],
+                  "proximos": ["Isso, 56! Agora tire o pedaço: arraste para fora ou toque nele."],
+                  "diminui": "Tirar diminui. O pedaço saiu do retângulo.",
+                  "explanation": "Isso! A área toda é 56. Tirando 9, sobram 47 quadradinhos.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Área conta quadradinhos; contorno mede a borda.",
+                      "Isso! A área toda é 56. Tirando 9, sobram 47 quadradinhos.",
+                      "47 é a área. O contorno continuou 30."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Tire o pedaço do canto. Quantos quadradinhos sobram?",
+                "hints": ["Primeiro a área toda, depois tire o pedaço."],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 2,
+                  "colunas": 10,
+                  "linhas": 6,
+                  "pedaco": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 4,
+                    "h": 2
+                  },
+                  "contas": ["sobra"],
+                  "registro": [2],
+                  "contorno": true,
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#0b7a54",
+                  "previsao": {
+                    "pergunta": "10 por 6 menos 4 por 2: a área fica acima de 50?",
+                    "opcoes": ["Acima", "Abaixo"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 52?",
+                    "itens": [
+                      "60 quadradinhos menos os 8 do pedaço.",
+                      "10 + 6 + 10 + 6 = 32.",
+                      "Porque 4 × 13 = 52."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 52,
+                      "erros": [
+                        {
+                          "valor": 60,
+                          "fala": "60 era antes de tirar."
+                        },
+                        {
+                          "valor": 32,
+                          "fala": "32 é o contorno. A área conta os quadradinhos."
+                        },
+                        {
+                          "valor": 68,
+                          "fala": "Tirar diminui."
+                        }
+                      ],
+                      "outro": "Confira: a área toda, 6 linhas de 10, menos o pedaço."
+                    }
+                  ],
+                  "diminui": "Tirar diminui.",
+                  "explanation": "Isso! 60 menos 8: sobram 52 quadradinhos.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 60 menos 8: sobram 52 quadradinhos.",
+                      "32 é o contorno. A área conta os quadradinhos.",
+                      "Conta que bate por acaso não prova. 60 − 8 = 52 explica."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-12-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: a borda que muda de lugar\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Menos palco, mais fita",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Dividir ou completar",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: a borda que muda de lugar",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-12-ideia-2",
+    "video-12-ideia-3",
+    "video-12-ideia-4",
+    "video-12-ideia-5"
+  ]
+}

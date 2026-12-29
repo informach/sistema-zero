@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa desenha uma figura fechada: repete 9 vezes “ande 5 e gire um pouco”, sempre o mesmo giro. Quantos graus tem cada giro?

@@ -1,11 +1,13 @@
 'use client'
 
 import type { MoldaAsset } from '@sistemazero/molda/assets'
-import { PensaMissionPanel } from '@sistemazero/ui/pensa-mission-panel'
+import { ArteDaMissao, PensaMissionPanel } from '@sistemazero/ui/pensa-mission-panel'
 import type { PensaMissionSession } from '@sistemazero/ui/pensa-mission-session'
+import { Box, FolderOpen } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import type { MoldaPersistenceLike } from '../../lib/molda-cloud-persistence'
 import { guideError } from '../../lib/pensa-guide-errors'
+import { AvisoDeFalha, Botao, Lista } from '../kids'
 
 type GuideAsset = Pick<MoldaAsset, 'id' | 'name' | 'kind'>
 export type MoldaGuidePersistence = Pick<MoldaPersistenceLike, 'load' | 'loadAll' | 'subscribe'> & {
@@ -37,7 +39,7 @@ export function MoldaMissionGuide({
     const reload = () => {
       if (alive)
         void load().catch(() => {
-          if (alive) setError('Não consegui consultar suas criações. Tente novamente.')
+          if (alive) setError('Não consegui consultar suas criações. Tente de novo.')
         })
     }
     reload()
@@ -73,60 +75,53 @@ export function MoldaMissionGuide({
     <PensaMissionPanel
       key={`${session.mission.id}:${session.mission.contentRevision}`}
       session={safeSession}
-      recovery={error ? <p role="alert">{error}</p> : null}
-      note="folded"
+      recovery={error ? <AvisoDeFalha>{error}</AvisoDeFalha> : null}
     >
-      {session.assetSlots.map((slot) => {
-        const creationId =
-          session.progress.deliveries.find((delivery) => delivery.assetSlotId === slot.id)?.creation
-            .creationId ?? ''
-        return (
-          <div key={slot.id} className="sz-tool-mission-content__item sz-tool-mission-panel__slot">
-            <span
-              aria-hidden="true"
-              className={`sz-tool-mission-panel__mark${creationId ? ' is-done' : ''}`}
-            >
-              {creationId ? <CheckMark /> : null}
-            </span>
-            <div className="sz-tool-mission-panel__slot-body">
-              <label>
-                <span>
-                  {slot.name}
-                  {creationId ? ' · criação escolhida' : null}
-                </span>
+      {session.assetSlots.length ? (
+        <Lista juntas>
+          {session.assetSlots.map((slot) => {
+            const creationId =
+              session.progress.deliveries.find((delivery) => delivery.assetSlotId === slot.id)
+                ?.creation.creationId ?? ''
+            const escolher = (chosenId: string) => {
+              if (!chosenId || busy) return
+              setBusy(true)
+              setError(null)
+              void (async () => {
+                if (await hasOpenCreation())
+                  throw guideError(
+                    'Guarde e feche a criação antes de escolher o resultado da missão.',
+                  )
+                const selected = await persistence.load(chosenId)
+                if (!selected || selected.kind !== slot.kind)
+                  throw guideError('Escolha uma criação guardada do tipo pedido nesta missão.')
+                await session.onBindCreation({ assetSlotId: slot.id, creationId: chosenId })
+              })()
+                .catch((cause: unknown) =>
+                  setError(
+                    cause instanceof Error ? cause.message : 'Não consegui guardar sua escolha.',
+                  ),
+                )
+                .finally(() => setBusy(false))
+            }
+            return (
+              <ArteDaMissao
+                key={slot.id}
+                icone={Box}
+                nome={slot.name}
+                frase={slot.description}
+                escolhida={Boolean(creationId)}
+              >
                 <select
+                  aria-label={`${slot.name}${creationId ? ', criação escolhida' : ''}`}
+                  className="kz-campo__caixa"
                   value={creationId}
                   disabled={
                     busy ||
                     Boolean(session.blockedReason) ||
                     session.progress.status === 'completed'
                   }
-                  onChange={(event) => {
-                    const chosenId = event.target.value
-                    if (!chosenId || busy) return
-                    setBusy(true)
-                    setError(null)
-                    void (async () => {
-                      if (await hasOpenCreation())
-                        throw guideError(
-                          'Guarde e feche a criação antes de escolher o resultado da missão.',
-                        )
-                      const selected = await persistence.load(chosenId)
-                      if (!selected || selected.kind !== slot.kind)
-                        throw guideError(
-                          'Escolha uma criação guardada do tipo pedido nesta missão.',
-                        )
-                      await session.onBindCreation({ assetSlotId: slot.id, creationId: chosenId })
-                    })()
-                      .catch((cause: unknown) =>
-                        setError(
-                          cause instanceof Error
-                            ? cause.message
-                            : 'Não consegui guardar sua escolha.',
-                        ),
-                      )
-                      .finally(() => setBusy(false))
-                  }}
+                  onChange={(event) => escolher(event.target.value)}
                 >
                   <option value="">Escolha uma criação guardada</option>
                   {assets
@@ -137,38 +132,16 @@ export function MoldaMissionGuide({
                       </option>
                     ))}
                 </select>
-              </label>
-              <p className="sz-tool-mission-panel__slot-note">{slot.description}</p>
-              {creationId ? (
-                <button
-                  type="button"
-                  className="sz-tool-mission-panel__btn sz-tool-mission-panel__btn--small"
-                  onClick={() => onOpenAsset(creationId)}
-                >
-                  Abrir {slot.name}
-                </button>
-              ) : null}
-            </div>
-          </div>
-        )
-      })}
+                {creationId ? (
+                  <Botao papel="outro" icone={FolderOpen} onClick={() => onOpenAsset(creationId)}>
+                    Abrir {slot.name}
+                  </Botao>
+                ) : null}
+              </ArteDaMissao>
+            )
+          })}
+        </Lista>
+      ) : null}
     </PensaMissionPanel>
-  )
-}
-
-function CheckMark() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
   )
 }

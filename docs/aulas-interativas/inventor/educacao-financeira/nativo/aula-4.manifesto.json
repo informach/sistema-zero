@@ -1,0 +1,174 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-4",
+  "title": "Partes e mudanças de preço",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma parte de qual total?\n\nRepresentar a mesma parte de um total como fração, valor em reais, número decimal e porcentagem, uma representação por vez.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O festival separou uma parte da verba para o som. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mostre a parte do som em reais e em porcentagem.",
+                "hints": [
+                  "Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
+                  "Um terço depende da verba inteira, assim como três oitavos."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "depois": "Qual conta confirma a comparação?",
+                  "titulo": "Verba do festival",
+                  "consulta": "O festival recebeu R$ 240. A equipe separou três oitavos para o som. Cada uma das oito partes tem o mesmo valor.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Um oitavo em reais", "Três oitavos em reais", "Três oitavos em %"],
+                    "itens": ["37,5%", "R$ 30", "R$ 90", "33,3%"]
+                  },
+                  "respostas": [
+                    "R$ 90 é menos que R$ 80.",
+                    "Três oitavos sempre valem R$ 90.",
+                    "R$ 90 supera um terço de R$ 240 em R$ 10."
+                  ],
+                  "leituras": [
+                    "O festival recebeu R$ 240. A equipe separou três oitavos para o som. Cada uma das oito partes tem o mesmo valor. Destinos. Um oitavo em reais, Três oitavos em reais, Três oitavos em %. Peças. 37,5%, R$ 30, R$ 90, 33,3%.",
+                    "Opção 1. R$ 90 é menos que R$ 80. Opção 2. Três oitavos sempre valem R$ 90. Opção 3. R$ 90 supera um terço de R$ 240 em R$ 10."
+                  ],
+                  "previsao": {
+                    "pergunta": "A parte do som supera um terço da verba?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
+                  "tente": "Teste a explicação. Um terço depende da verba inteira, assim como três oitavos.",
+                  "explanation": "Três oitavos equivalem a 0,375 ou 37,5%. Aqui são R$ 90, enquanto um terço da mesma verba são R$ 80."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma mesa ganhou duas etiquetas: primeiro um aumento, depois um desconto. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque o preço depois de cada mudança e o desconto em reais.",
+                "hints": [
+                  "Calcule um quinto do valor que aparece em cada etapa.",
+                  "Sobre qual preço foi calculado o aumento? E o desconto?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "depois": "Por que o preço final difere do original?",
+                  "titulo": "Duas etiquetas",
+                  "consulta": "Uma mesa de R$ 200 teve aumento de 20% e depois desconto de 20% sobre o preço aumentado.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Após o aumento", "Desconto em reais", "Preço final"],
+                    "itens": ["R$ 48", "R$ 192", "R$ 240", "R$ 40"]
+                  },
+                  "respostas": [
+                    "A segunda taxa é maior.",
+                    "O desconto usa R$ 240 como base.",
+                    "A base se mantém em R$ 200."
+                  ],
+                  "leituras": [
+                    "Uma mesa de R$ 200 teve aumento de 20% e depois desconto de 20% sobre o preço aumentado. Destinos. Após o aumento, Desconto em reais, Preço final. Peças. R$ 48, R$ 192, R$ 240, R$ 40.",
+                    "Opção 1. A segunda taxa é maior. Opção 2. O desconto usa R$ 240 como base. Opção 3. A base se mantém em R$ 200."
+                  ],
+                  "previsao": {
+                    "pergunta": "Onde fica o preço final em relação aos R$ 200?",
+                    "opcoes": ["Fica igual", "Fica abaixo", "Fica acima"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Calcule um quinto do valor que aparece em cada etapa.",
+                  "tente": "Teste a explicação. Sobre qual preço foi calculado o aumento? E o desconto?",
+                  "explanation": "O aumento foi de R$ 40. O desconto foi de R$ 48. A diferença de R$ 8 equivale a 4% do preço original."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma parte de qual total?",
+      "objective": "Representar a mesma parte de um total como fração, valor em reais, número decimal e porcentagem, uma representação por vez.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Desconto, aumento e nova base",
+      "objective": "Calcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Converter representações de uma fração e testar variações com bases sucessivas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

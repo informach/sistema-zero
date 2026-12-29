@@ -1,0 +1,128 @@
+{
+  "method": "Cena.svg → inspectSvgImport → parseProject → serializeProject",
+  "scope": "Importação e validação estática do projeto no EdiSVG.",
+  "assets": [
+    {
+      "id": "helena",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/helena.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/helena-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "julio",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/julio.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/julio-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "dede-crianca",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/dede-crianca.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/dede-crianca-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "debinha-crianca",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/debinha-crianca.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/debinha-crianca-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "dede-inventor",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/dede-inventor.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/dede-inventor-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "debinha-inventor",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/debinha-inventor.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/debinha-inventor-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "dede-arquiteto",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/dede-arquiteto.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/dede-arquiteto-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "debinha-arquiteto",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/debinha-arquiteto.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/debinha-arquiteto-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "dede-visionario",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/dede-visionario.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/dede-visionario-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "debinha-visionario",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/debinha-visionario.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/debinha-visionario-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "andre",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/andre.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/andre-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "debora",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/debora.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/debora-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "vivi",
+      "status": "importado-validado-e-descrito-pelo-renderer-EdiSVG",
+      "project": "art/aulas/flat-2d/edisvg/vivi.edisvg",
+      "preview": "art/aulas/flat-2d/edisvg/vivi-preview.svg",
+      "version": 29,
+      "artboards": 1,
+      "animation": "estatico; sem-sincronia-de-voz"
+    },
+    {
+      "id": "zappy",
+      "status": "fonte-oficial-preservada",
+      "project": "art/edisvg/derived/zappy-falando.edisvg"
+    }
+  ]
+}

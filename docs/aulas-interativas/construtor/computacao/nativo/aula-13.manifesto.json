@@ -1,0 +1,155 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-13",
+  "title": "Escolhas para cada lugar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O acampamento sem tomada\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quem pode mexer\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A ferramenta certa depende das condições: sinal, bateria e quem precisa ler depois, como no acampamento da clareira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça anotações sem rede e combine a ferramenta com o motivo.",
+                "hints": [
+                  "Há duas maneiras que funcionam sem sinal.",
+                  "Combine cada ferramenta com o lugar onde ela guarda a anotação."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "campo",
+                  "historia": "Na última noite, a turma acampou na clareira, e a equipe precisava anotar os sons dos bichos. Havia três jeitos: o caderno com lápis, o aplicativo de notas do tablet, que guarda tudo no próprio aparelho, e um formulário que só funciona com internet. Só que ali não tinha sinal. “Ah, não, a bateria do tablet acabou!” Qual desses três jeitos ainda funciona? Aponte. O caderno: ele não precisa de bateria nem de sinal. Repare que não existe uma ferramenta melhor para tudo. A escolha depende do lugar e do que você tem: sinal, bateria e quem vai ler depois. Agora imagine a escola, com internet, e a coordenação precisando ver as anotações na hora, lá da cidade. Qual jeito serve melhor? Por quê? O formulário envia as notas na hora, se houver conexão.",
+                  "titulo": "O acampamento sem tomada",
+                  "quadro": "Sem rede • Com lápis e tablet carregado",
+                  "grupos": [
+                    {
+                      "nome": "Ferramenta",
+                      "opcoes": ["Caderno", "Editor local", "Formulário só online"]
+                    },
+                    {
+                      "nome": "Motivo",
+                      "opcoes": ["Grava no aparelho", "Usa papel e lápis", "Envia na hora"]
+                    }
+                  ],
+                  "exemplo": [2, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "campo",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "Essa ferramenta precisa de sinal, e no vale não há.",
+                  "tente": "A ferramenta funciona sem sinal. Agora o motivo: onde ela guarda a anotação?",
+                  "explanation": "Sua escolha funciona nas condições do vale. Outra solução também serve se o motivo combinar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Para editar junto de longe, use um documento compartilhado e escolha quem edita, quem só vê e quem não abre, como no roteiro da peça.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As duas equipes vão mexer no mesmo mapa, cada uma de um lugar. Prepare o mapa.",
+                "hints": [
+                  "Procure a ferramenta que permite mudar o mesmo documento à distância.",
+                  "Quem precisa editar? Quem não precisa ter acesso?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "equipe",
+                  "historia": "De volta à escola, a Debinha e dois colegas vão escrever juntos o roteiro de uma peça, mas cada um mora longe. A primeira ideia foi tirar foto da folha e mandar no grupo. Só que numa foto ninguém consegue mudar o texto. Então eles abriram um documento compartilhado: um arquivo só, guardado na internet, que os três editam ao mesmo tempo, cada um da sua casa. “Deixa todo mundo mexer, assim fica mais rápido!” Calma, Zappy: dá para escolher quem edita, quem só vê e quem nem abre. A professora quer acompanhar o roteiro, mas sem mexer. Que permissão você daria para ela? Pense na resposta. Só para ver. E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê? Agora é a sua vez: sem internet, salve a nota em Este PC. Com sinal, libere a edição do mapa na Nuvem.",
+                  "titulo": "Quem pode mexer",
+                  "quadro": "Na escola • Com rede • Edição simultânea",
+                  "grupos": [
+                    {
+                      "nome": "Ferramenta",
+                      "opcoes": ["Foto do mapa", "Editor compartilhado", "Caderno na sala 1"]
+                    },
+                    {
+                      "nome": "Acesso",
+                      "opcoes": ["Público", "Só para ver", "Edição para as equipes"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "equipe",
+                  "planos": [[1, 2]],
+                  "ajuste": "Uma imagem ou um caderno separado não permite a edição simultânea.",
+                  "tente": "A ferramenta deixa editar junto. Agora o acesso: quem pode mudar o mapa?",
+                  "explanation": "A rede permite trabalhar em conjunto. A permissão limita quem pode mudar o mapa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O acampamento sem tomada",
+      "objective": "Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quem pode mexer",
+      "objective": "Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

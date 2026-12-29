@@ -1,0 +1,335 @@
+{
+  "profile": "realizador",
+  "cards": [
+    {
+      "key": "realizador-consulta-1",
+      "term": "Banco Central",
+      "explanation": "Supervisiona seu campo financeiro; o Copom, no Banco Central, decide a meta da Selic.",
+      "kind": "instituicao",
+      "spokenText": "Banco Central. Supervisiona seu campo financeiro; o Copom, no Banco Central, decide a meta da Selic.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-c67d13e38ef2cc0dd094"
+    },
+    {
+      "key": "realizador-consulta-2",
+      "term": "CVM",
+      "explanation": "Acompanha o mercado de valores mobiliários.",
+      "kind": "instituicao",
+      "spokenText": "CVM. Acompanha o mercado de valores mobiliários.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-b2882d06bc6856fa879e"
+    },
+    {
+      "key": "realizador-consulta-3",
+      "term": "Susep",
+      "explanation": "Atua com seguros e previdência complementar aberta.",
+      "kind": "instituicao",
+      "spokenText": "Susep. Atua com seguros e previdência complementar aberta.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-d321d69bc55af4c8fdf4"
+    },
+    {
+      "key": "realizador-consulta-4",
+      "term": "Previc",
+      "explanation": "Atua com previdência complementar fechada.",
+      "kind": "instituicao",
+      "spokenText": "Previc. Atua com previdência complementar fechada.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-d7a767515b4d67bd7c82"
+    },
+    {
+      "key": "realizador-consulta-5",
+      "term": "Selic",
+      "explanation": "Referência de juros. Sua meta é decidida pelo Copom.",
+      "kind": "referencia",
+      "spokenText": "Selic. Referência de juros. Sua meta é decidida pelo Copom.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-76178b1b50cb2f65b6b4"
+    },
+    {
+      "key": "realizador-consulta-6",
+      "term": "CDI",
+      "explanation": "Referência ligada aos juros de operações entre instituições financeiras.",
+      "kind": "referencia",
+      "spokenText": "CDI. Referência ligada aos juros de operações entre instituições financeiras.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-448e3951bd0636953cfa"
+    },
+    {
+      "key": "realizador-consulta-7",
+      "term": "IPCA",
+      "explanation": "Índice de inflação: acompanha preços por uma metodologia.",
+      "kind": "referencia",
+      "spokenText": "IPCA. Índice de inflação: acompanha preços por uma metodologia.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-757beffa85fc6e6911ba"
+    },
+    {
+      "key": "realizador-consulta-8",
+      "term": "IGP-M",
+      "explanation": "Outro índice de inflação, com metodologia diferente da do IPCA.",
+      "kind": "referencia",
+      "spokenText": "IGP-M. Outro índice de inflação, com metodologia diferente da do IPCA.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-6f5af58c101fed52de98"
+    },
+    {
+      "key": "realizador-consulta-9",
+      "term": "TR",
+      "explanation": "Significa Taxa Referencial; aparece em regras como a da poupança.",
+      "kind": "referencia",
+      "spokenText": "TR. Significa Taxa Referencial; aparece em regras como a da poupança.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-24ec2f5fbe716d1030ed"
+    },
+    {
+      "key": "realizador-consulta-10",
+      "term": "PIB",
+      "explanation": "Produção final de bens e serviços em um território e período.",
+      "kind": "referencia",
+      "spokenText": "PIB. Produção final de bens e serviços em um território e período.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-6a04322096f6ab55a216"
+    },
+    {
+      "key": "realizador-consulta-11",
+      "term": "CDB",
+      "explanation": "Dívida de um banco: conhecer emissor, regra, prazo e condições.",
+      "kind": "divida",
+      "spokenText": "CDB. Dívida de um banco: conhecer emissor, regra, prazo e condições.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-4d19d1a3de9242246e8b"
+    },
+    {
+      "key": "realizador-consulta-12",
+      "term": "RDB",
+      "explanation": "Recibo de Depósito Bancário. Não é a mesma sigla que RDC.",
+      "kind": "divida",
+      "spokenText": "RDB. Recibo de Depósito Bancário. Não é a mesma sigla que RDC.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-75abda450f525f2d5770"
+    },
+    {
+      "key": "realizador-consulta-13",
+      "term": "RDC",
+      "explanation": "Recibo de Depósito Cooperativo, ligado à cooperativa de crédito.",
+      "kind": "divida",
+      "spokenText": "RDC. Recibo de Depósito Cooperativo, ligado à cooperativa de crédito.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-776a8f9e4fd9081bac43"
+    },
+    {
+      "key": "realizador-consulta-14",
+      "term": "LCI",
+      "explanation": "Letra de crédito ligada ao setor imobiliário; não é a propriedade de uma casa.",
+      "kind": "divida",
+      "spokenText": "LCI. Letra de crédito ligada ao setor imobiliário; não é a propriedade de uma casa.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-dd62f9f1fc8f4c052103"
+    },
+    {
+      "key": "realizador-consulta-15",
+      "term": "LCA",
+      "explanation": "Letra de crédito ligada ao agronegócio; não é participação direta numa fazenda.",
+      "kind": "divida",
+      "spokenText": "LCA. Letra de crédito ligada ao agronegócio; não é participação direta numa fazenda.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-9e5f35b646addafeeeda"
+    },
+    {
+      "key": "realizador-consulta-16",
+      "term": "Debênture",
+      "explanation": "Dívida da empresa emissora. O comprador é credor, não vira sócio por esse título.",
+      "kind": "divida",
+      "spokenText": "Debênture. Dívida da empresa emissora. O comprador é credor, não vira sócio por esse título.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-3a9dded77d211827ff17"
+    },
+    {
+      "key": "realizador-consulta-17",
+      "term": "Tesouro Selic",
+      "explanation": "Título público com referência ligada à Selic.",
+      "kind": "divida",
+      "spokenText": "Tesouro Selic. Título público com referência ligada à Selic.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-66d8ee40a97431d9ce0c"
+    },
+    {
+      "key": "realizador-consulta-18",
+      "term": "Tesouro Prefixado",
+      "explanation": "Título público com taxa definida na contratação.",
+      "kind": "divida",
+      "spokenText": "Tesouro Prefixado. Título público com taxa definida na contratação.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-207b672fa4d4f802cecd"
+    },
+    {
+      "key": "realizador-consulta-19",
+      "term": "Tesouro IPCA+",
+      "explanation": "Combina inflação e taxa real, conforme as regras do título.",
+      "kind": "divida",
+      "spokenText": "Tesouro IPCA+. Combina inflação e taxa real, conforme as regras do título.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-d23adcc176e7d9b1e3df"
+    },
+    {
+      "key": "realizador-consulta-20",
+      "term": "Tesouro Educa+",
+      "explanation": "Organiza pagamentos mensais por cinco anos, a partir de uma data. Não garante matrícula.",
+      "kind": "divida",
+      "spokenText": "Tesouro Educa+. Organiza pagamentos mensais por cinco anos, a partir de uma data. Não garante matrícula.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-89ff26913760874e1186"
+    },
+    {
+      "key": "realizador-consulta-21",
+      "term": "Tesouro RendA+",
+      "explanation": "Organiza pagamentos mensais por vinte anos, a partir de uma data. Não é renda eterna.",
+      "kind": "divida",
+      "spokenText": "Tesouro RendA+. Organiza pagamentos mensais por vinte anos, a partir de uma data. Não é renda eterna.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-edce55f3239e0064acd3"
+    },
+    {
+      "key": "realizador-consulta-22",
+      "term": "Tesouro Reserva",
+      "explanation": "Tem condições próprias de remuneração e acesso; não confundir com todos os demais títulos.",
+      "kind": "divida",
+      "spokenText": "Tesouro Reserva. Tem condições próprias de remuneração e acesso; não confundir com todos os demais títulos.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-40df041d05ca3f93db05"
+    },
+    {
+      "key": "realizador-consulta-23",
+      "term": "Poupança",
+      "explanation": "Produto com regra de remuneração e data de crédito de rendimento; diferente do hábito de poupar.",
+      "kind": "divida",
+      "spokenText": "Poupança. Produto com regra de remuneração e data de crédito de rendimento; diferente do hábito de poupar.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-b69248f1265f6278a2d7"
+    },
+    {
+      "key": "realizador-consulta-24",
+      "term": "FGC",
+      "explanation": "Protege créditos e produtos elegíveis, dentro das condições e dos limites. Não cobre todo investimento.",
+      "kind": "protecao",
+      "spokenText": "FGC. Protege créditos e produtos elegíveis, dentro das condições e dos limites. Não cobre todo investimento.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-47a096b0c3744de973d6"
+    },
+    {
+      "key": "realizador-consulta-25",
+      "term": "FGCoop",
+      "explanation": "Mecanismo de proteção das cooperativas, com regras próprias. Não trocar pelo nome FGC.",
+      "kind": "protecao",
+      "spokenText": "FGCoop. Mecanismo de proteção das cooperativas, com regras próprias. Não trocar pelo nome FGC.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-d6e9de77fde8c1051d6f"
+    },
+    {
+      "key": "realizador-consulta-26",
+      "term": "Ação",
+      "explanation": "Participação numa empresa. Pode variar de preço e não promete ganho fixo.",
+      "kind": "participacao",
+      "spokenText": "Ação. Participação numa empresa. Pode variar de preço e não promete ganho fixo.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-50efeff2d7946f8e62fc"
+    },
+    {
+      "key": "realizador-consulta-27",
+      "term": "Dividendos",
+      "explanation": "Distribuições de resultados quando realizadas; não são juro fixo mensal garantido.",
+      "kind": "participacao",
+      "spokenText": "Dividendos. Distribuições de resultados quando realizadas; não são juro fixo mensal garantido.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-5312a4a6e62dc91bb057"
+    },
+    {
+      "key": "realizador-consulta-28",
+      "term": "FII",
+      "explanation": "Fundo ligado a ativos imobiliários. Conhecer carteira, riscos e condições.",
+      "kind": "participacao",
+      "spokenText": "FII. Fundo ligado a ativos imobiliários. Conhecer carteira, riscos e condições.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-575cf8e1b2ce5f7cc304"
+    },
+    {
+      "key": "realizador-consulta-29",
+      "term": "Fiagro",
+      "explanation": "Fundo ligado às cadeias do agronegócio. Conhecer carteira, riscos e condições.",
+      "kind": "participacao",
+      "spokenText": "Fiagro. Fundo ligado às cadeias do agronegócio. Conhecer carteira, riscos e condições.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-8259f2a0ee9e14e99086"
+    },
+    {
+      "key": "realizador-consulta-30",
+      "term": "ETF",
+      "explanation": "Fundo que busca acompanhar um índice; há índices de ações e de renda fixa.",
+      "kind": "participacao",
+      "spokenText": "ETF. Fundo que busca acompanhar um índice; há índices de ações e de renda fixa.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-d046494fa5ac6aa213a9"
+    },
+    {
+      "key": "realizador-consulta-31",
+      "term": "BDR",
+      "explanation": "Certificado negociado no Brasil que representa ativo do exterior. Ler o que ele representa.",
+      "kind": "participacao",
+      "spokenText": "BDR. Certificado negociado no Brasil que representa ativo do exterior. Ler o que ele representa.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-8f988f1dd32e40fdee50"
+    },
+    {
+      "key": "realizador-consulta-32",
+      "term": "B3",
+      "explanation": "Instituição que organiza ambientes de negociação. Não é o mesmo que o Ibovespa.",
+      "kind": "instituicao",
+      "spokenText": "B3. Instituição que organiza ambientes de negociação. Não é o mesmo que o Ibovespa.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-54db7c45b8fd3b4faf61"
+    },
+    {
+      "key": "realizador-consulta-33",
+      "term": "Ibovespa",
+      "explanation": "Índice de uma carteira definida por metodologia; não é a própria bolsa.",
+      "kind": "referencia",
+      "spokenText": "Ibovespa. Índice de uma carteira definida por metodologia; não é a própria bolsa.",
+      "readingRequired": false,
+      "state": "consulta-local-sem-audio-elevenlabs",
+      "voiceKey": "zappy-educacao-financeira-cf984c0c681edabc007a"
+    }
+  ]
+}

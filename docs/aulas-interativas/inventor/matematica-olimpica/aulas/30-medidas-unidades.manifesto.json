@@ -1,0 +1,261 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-30-medidas-unidades",
+  "title": "Comprimento, massa e capacidade: a unidade importa",
+  "blocks": [
+    {
+      "key": "video-30-ideia",
+      "plannedVideo": "Título: Quilos e gramas na mesma conta\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-30-aplicar",
+      "plannedVideo": "Título: Tirar ou completar\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: só dá para subtrair quando as duas medidas estão na mesma unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A caixa aguenta 8 kg e já tem 7350 g. Primeiro, tudo em gramas: 8 kg são quantos gramas?",
+                "hints": [
+                  "1 kg são 1000 g.",
+                  "Ponha pesos até o ponteiro chegar na linha vermelha."
+                ],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 1,
+                  "kg": 8,
+                  "ja": 7350,
+                  "escala": 7000,
+                  "pesos": [100, 50],
+                  "conta": true,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "A caixa aguenta 8 kg e já tem 7350 g. Ainda cabe mais de meio quilo?",
+                    "opcoes": ["Mais de meio quilo", "Menos de meio quilo"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que passar 8 kg para gramas?",
+                    "itens": [
+                      "Só dá para subtrair na mesma unidade: 8 kg = 8000 g.",
+                      "Porque 7350 − 8 = 7342.",
+                      "Porque 1 kg = 100 g."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 8000,
+                      "erros": [
+                        {
+                          "valor": 80,
+                          "fala": "1 kg são 1000 g. 80 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 800,
+                          "fala": "1 kg são 1000 g. 800 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 650,
+                      "erros": [
+                        {
+                          "valor": 7992,
+                          "fala": "8 está em quilos e 7350 em gramas."
+                        },
+                        {
+                          "valor": 7342,
+                          "fala": "8 está em quilos e 7350 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 8000 − 7350 = 650. A caixa ainda recebe 650 g.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 8000 − 7350 = 650. A caixa ainda recebe 650 g.",
+                      "O 8 está em quilos: essa conta mistura unidades.",
+                      "1 kg são 1000 g."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: complete até o limite e confira somando.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora aguenta 9 kg e já tem 8375 g. Quantos gramas ainda cabem?",
+                "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 2,
+                  "kg": 9,
+                  "ja": 8375,
+                  "escala": 8000,
+                  "pesos": [100, 25],
+                  "conta": false,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Agora aguenta 9 kg e já tem 8375 g. Cabe mais de 1 kg?",
+                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 625?",
+                    "itens": [
+                      "Porque 8375 − 9 = 8366.",
+                      "9 kg = 9000 g; 9000 − 8375 = 625.",
+                      "Porque 9000 − 8375 = 725."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 9000,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "1 kg são 1000 g. 90 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 900,
+                          "fala": "1 kg são 1000 g. 900 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 625,
+                      "erros": [
+                        {
+                          "valor": 8991,
+                          "fala": "9 está em quilos e 8375 em gramas."
+                        },
+                        {
+                          "valor": 8366,
+                          "fala": "9 está em quilos e 8375 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 9 kg são 9000 g. Cabem mais 625 g.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Unidades diferentes: passe 9 kg para gramas.",
+                      "Isso! 9 kg são 9000 g. Cabem mais 625 g.",
+                      "Confira: 8375 + 725 passa de 9000."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Quilos e gramas na mesma conta",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tirar ou completar",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

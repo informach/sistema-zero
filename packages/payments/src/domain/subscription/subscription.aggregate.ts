@@ -4,11 +4,26 @@ import { type Address, Customer } from '../value-objects/customer'
 import type { IdempotencyKey } from '../value-objects/idempotency-key'
 import { type Currency, Money } from '../value-objects/money'
 import {
+  type BillingOrigin,
+  type BillingOriginIdentity,
+  billingOriginIdentity,
+  readBillingOrigin,
+} from './billing-origin'
+import {
   type CancellationContext,
   CancellationRecord,
   type CancellationRecordSnapshot,
 } from './cancellation-record'
 import type { FirstChargePricing } from './first-charge-pricing'
+import {
+  planRecurringAmountChange,
+  RECURRING_AMOUNT_METADATA_KEY,
+  type RecurringAmountChange,
+  RecurringAmountConflictError,
+  type RecurringAmountTeamResolution,
+  RecurringAmountUnavailableError,
+  readRecurringAmountChanges,
+} from './recurring-amount'
 import {
   SubscriptionActivatedEvent,
   SubscriptionCanceledEvent,
@@ -37,6 +52,7 @@ interface CustomerSnapshot {
 
 /** Representação serializável do agregado, usada pela camada de persistência. */
 export interface SubscriptionSnapshot {
+  billingOrigin?: BillingOrigin | null
   firstChargePricing?: FirstChargePricing | null
   id: string
   version: number
@@ -67,6 +83,7 @@ export interface SubscriptionSnapshot {
 }
 
 interface SubscriptionState {
+  billingOrigin: BillingOrigin | null
   firstChargePricing: FirstChargePricing | null
   version: number
   consumerId: string
@@ -154,6 +171,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       id,
       {
         version: 0,
+        billingOrigin: null,
         firstChargePricing:
           input.firstChargeAmountInCents === undefined
             ? null
@@ -210,6 +228,21 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
    * já persistida ilegível/incancelável.
    */
   static restore(snapshot: SubscriptionSnapshot): SubscriptionAggregate {
+    const billingOrigin = readBillingOrigin(snapshot.billingOrigin, {
+      subscriptionId: snapshot.id,
+      consumerId: snapshot.consumerId,
+      provider: 'EFI',
+      providerSubscriptionId: snapshot.providerSubscriptionId ?? '',
+      providerPlanId: snapshot.providerPlanId,
+      intervalMonths: snapshot.intervalMonths,
+    })
+    if (
+      billingOrigin &&
+      (snapshot.provider !== 'EFI' ||
+        (snapshot.firstChargePricing?.providerChargeId &&
+          snapshot.firstChargePricing.providerChargeId !== billingOrigin.identity.chargeId))
+    )
+      throw new ValidationError('Origem do calendário diverge da assinatura')
     const amount = Money.fromCents(snapshot.amountInCents, snapshot.currency)
     const customer = snapshot.customer ? Customer.restore(snapshot.customer) : null
 
@@ -217,6 +250,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       snapshot.id,
       {
         version: snapshot.version,
+        billingOrigin,
         firstChargePricing: snapshot.firstChargePricing ? { ...snapshot.firstChargePricing } : null,
         consumerId: snapshot.consumerId,
         status: snapshot.status,
@@ -252,11 +286,65 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     return this.state.firstChargePricing ? { ...this.state.firstChargePricing } : null
   }
 
+  get billingOrigin(): BillingOrigin | null {
+    return structuredClone(this.state.billingOrigin)
+  }
+
+  registerBillingOrigin(identity: BillingOriginIdentity): void {
+    if (!this.state.providerSubscriptionId || this.state.provider !== 'EFI')
+      throw new ValidationError('A assinatura ainda não tem identidade do provedor')
+    const origin = billingOriginIdentity(
+      {
+        subscriptionId: this.id,
+        consumerId: this.consumerId,
+        provider: 'EFI',
+        providerSubscriptionId: this.state.providerSubscriptionId,
+        providerPlanId: this.state.providerPlanId,
+        intervalMonths: this.intervalMonths,
+      },
+      identity,
+    )
+    if (
+      this.state.firstChargePricing?.providerChargeId &&
+      this.state.firstChargePricing.providerChargeId !== origin.identity.chargeId
+    )
+      throw new ValidationError('Identidades da primeira cobrança divergem')
+    const prior = this.state.billingOrigin
+    if (prior) {
+      if (prior.identity.chargeId !== origin.identity.chargeId)
+        throw new ValidationError('A primeira cobrança já foi identificada')
+      return
+    }
+    this.state.billingOrigin = origin
+    this.touch()
+  }
+
+  confirmBillingCalendar(origin: BillingOrigin): void {
+    const prior = this.state.billingOrigin
+    if (!prior || !origin.calendar)
+      throw new ValidationError('Origem da primeira cobrança ainda não confirmada')
+    const checked = readBillingOrigin(origin, prior)
+    if (!checked || JSON.stringify(checked.identity) !== JSON.stringify(prior.identity))
+      throw new ValidationError('A identidade da origem não pode ser substituída')
+    if (prior.calendar) {
+      if (
+        prior.calendar.firstChargeCreatedAt !== checked.calendar?.firstChargeCreatedAt ||
+        prior.calendar.anchorDay !== checked.calendar?.anchorDay ||
+        prior.calendar.policy !== checked.calendar?.policy
+      )
+        throw new ValidationError('O calendário original não pode ser substituído')
+      return
+    }
+    this.state.billingOrigin = checked
+    this.touch()
+  }
+
   registerFirstCharge(chargeId: string): void {
     const pricing = this.state.firstChargePricing
     if (
       !pricing ||
       !chargeId ||
+      (this.state.billingOrigin && this.state.billingOrigin.identity.chargeId !== chargeId) ||
       (pricing.providerChargeId && pricing.providerChargeId !== chargeId)
     )
       throw new ValidationError('Identidade da primeira cobrança inválida')
@@ -271,6 +359,229 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     this.touch()
   }
 
+  /** Mudanças do valor recorrente (proposta Família); leitor estrito. */
+  get recurringAmountChanges(): RecurringAmountChange[] {
+    return readRecurringAmountChanges(this.state.metadata[RECURRING_AMOUNT_METADATA_KEY])
+  }
+
+  /**
+   * Pede a mudança do valor das PRÓXIMAS cobranças. Repetir a mesma chave devolve a mesma
+   * mudança, mesmo depois de a assinatura mudar de estado; mudança nova só com a assinatura
+   * ativa, sem cancelamento pedido e com a primeira cobrança já configurada.
+   */
+  requestRecurringAmount(
+    input: Readonly<{
+      consumerId: string
+      key: string
+      toCents: bigint
+      itemName: string
+      knownChargeIds: readonly string[]
+    }>,
+    now: Date,
+  ): { change: RecurringAmountChange; created: boolean } {
+    if (input.consumerId !== this.state.consumerId)
+      throw new ValidationError('Mudança de valor de outro consumidor')
+    const changes = this.recurringAmountChanges
+    const same = changes.find(
+      (item) => item.consumerId === input.consumerId && item.key === input.key,
+    )
+    if (!same) {
+      if (
+        this.state.status !== SubscriptionStatus.ACTIVE ||
+        this.state.cancelRequestedAt ||
+        !this.state.providerSubscriptionId
+      )
+        throw new RecurringAmountUnavailableError('A assinatura não está ativa para mudar o valor.')
+      const first = this.state.firstChargePricing
+      if (first && !first.renewalPriceConfirmed)
+        throw new RecurringAmountUnavailableError(
+          'A primeira cobrança da assinatura ainda está sendo configurada.',
+        )
+    }
+    const result = planRecurringAmountChange(changes, {
+      ...input,
+      currentCents: this.state.amount.amountInCents,
+      now,
+    })
+    if (!result.created) return result
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: [...changes, result.change],
+    }
+    this.touch()
+    return result
+  }
+
+  /** O CAS do agregado elege um executor. Uma execução existente jamais é tomada por tempo. */
+  claimRecurringAmountExecution(
+    key: string,
+    consumerId: string,
+    executionId: string,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges,
+      index = changes.findIndex((item) => item.key === key && item.consumerId === consumerId),
+      change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state !== 'REQUESTED' || change.execution) return false
+    changes[index] = {
+      ...change,
+      execution: {
+        id: executionId,
+        startedAt: now.toISOString(),
+        outcome: 'EXECUTING',
+        settledAt: null,
+      },
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(changes),
+    }
+    this.touch()
+    return true
+  }
+
+  /** ACK vem antes de GET. UNKNOWN bloqueia novas intenções; NOT_SENT prova nenhum PUT. */
+  settleRecurringAmountExecution(
+    key: string,
+    consumerId: string,
+    executionId: string,
+    outcome: 'ACKNOWLEDGED' | 'UNKNOWN' | 'NOT_SENT',
+    note: string | null,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges,
+      index = changes.findIndex((item) => item.key === key && item.consumerId === consumerId),
+      change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (
+      change.state !== 'REQUESTED' ||
+      change.execution?.id !== executionId ||
+      change.execution.outcome !== 'EXECUTING'
+    )
+      return false
+    changes[index] = {
+      ...change,
+      execution: { ...change.execution, outcome, settledAt: now.toISOString() },
+      state: outcome === 'UNKNOWN' ? 'REVIEW' : outcome === 'NOT_SENT' ? 'ABANDONED' : 'REQUESTED',
+      resolvedAt: outcome === 'ACKNOWLEDGED' ? null : now.toISOString(),
+      note: note ? note.slice(0, 500) : null,
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(changes),
+    }
+    this.touch()
+    return true
+  }
+
+  /**
+   * Resolve após a execução: CONFIRMED exige ACK e observação do valor; ABANDONED exige
+   * NOT_SENT comprovado. REVIEW conserva incerteza/cobrança nova para conciliação.
+   * Devolve `false` quando não há o que mudar (já resolvida).
+   */
+  resolveRecurringAmount(
+    key: string,
+    consumerId: string,
+    outcome: 'CONFIRMED' | 'ABANDONED' | 'REVIEW',
+    note: string | null,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges
+    const index = changes.findIndex((item) => item.consumerId === consumerId && item.key === key)
+    const change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state !== 'REQUESTED') return false
+    if (
+      !Number.isFinite(now.getTime()) ||
+      now.getTime() < Date.parse(change.execution?.settledAt ?? change.requestedAt)
+    )
+      throw new ValidationError('Relógio da resolução anterior à prova da execução')
+    if (outcome === 'CONFIRMED' && change.execution?.outcome !== 'ACKNOWLEDGED')
+      throw new ValidationError('A confirmação exige ACK da execução única')
+    if (outcome === 'ABANDONED' && change.execution?.outcome !== 'NOT_SENT')
+      throw new ValidationError('Só uma execução comprovadamente não enviada pode ser abandonada')
+    if (outcome === 'REVIEW' && (!change.execution || change.execution.outcome === 'EXECUTING'))
+      throw new ValidationError('Executor em voo ainda não pode ser resolvido')
+    if (outcome === 'CONFIRMED') {
+      if (BigInt(change.fromCents) !== this.state.amount.amountInCents)
+        throw new ValidationError('O valor recorrente mudou por outro caminho')
+      this.state.amount = Money.fromCents(BigInt(change.toCents), this.state.amount.currency)
+    }
+    const next = [...changes]
+    next[index] = {
+      ...change,
+      state: outcome,
+      resolvedAt: now.toISOString(),
+      note: note ? note.slice(0, 500) : null,
+    }
+    this.state.metadata = { ...this.state.metadata, [RECURRING_AMOUNT_METADATA_KEY]: next }
+    this.touch()
+    return true
+  }
+
+  /**
+   * A equipe fecha uma mudança em `REVIEW` depois de conferir a Efí de novo: `TEAM_CONFIRMED`
+   * (a Efí cobra o valor novo; o agregado passa a esperá-lo) ou `TEAM_RESTORED` (a Efí continua
+   * com o valor anterior). Quem confere a Efí é o serviço; aqui ficam as regras do agregado.
+   * Repetir a mesma resolução devolve `false`; outra resolução sobre a já fechada é conflito.
+   */
+  resolveRecurringAmountByTeam(
+    input: Readonly<{
+      key: string
+      consumerId: string
+      outcome: RecurringAmountTeamResolution
+      actorId: string
+      note: string
+    }>,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges
+    const index = changes.findIndex(
+      (item) => item.consumerId === input.consumerId && item.key === input.key,
+    )
+    const change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state === input.outcome) {
+      if (change.resolvedBy !== input.actorId || change.note !== input.note.trim())
+        throw new RecurringAmountConflictError('Resolução já gravada com outro corpo ou operador.')
+      return false
+    }
+    if (change.state !== 'REVIEW')
+      throw new RecurringAmountConflictError('Esta mudança não está em revisão.')
+    if (
+      !Number.isFinite(now.getTime()) ||
+      now.getTime() < Date.parse(change.resolvedAt ?? change.requestedAt)
+    )
+      throw new ValidationError('Relógio da resolução anterior à revisão')
+    if (BigInt(change.fromCents) !== this.state.amount.amountInCents)
+      throw new RecurringAmountConflictError('O valor recorrente mudou por outro caminho.')
+    if (
+      input.outcome === 'TEAM_CONFIRMED'
+        ? change.execution?.outcome !== 'ACKNOWLEDGED'
+        : change.execution?.outcome !== 'NOT_SENT'
+    )
+      throw new RecurringAmountConflictError(
+        'A execução original não tem a prova terminal necessária.',
+      )
+    if (input.outcome === 'TEAM_CONFIRMED')
+      this.state.amount = Money.fromCents(BigInt(change.toCents), this.state.amount.currency)
+    const next = [...changes]
+    next[index] = {
+      ...change,
+      state: input.outcome,
+      resolvedAt: now.toISOString(),
+      note: input.note.trim().slice(0, 500),
+      resolvedBy: input.actorId,
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(next),
+    }
+    this.touch()
+    return true
+  }
+
   chargeAmount(chargeId: string): Money {
     const first = this.state.firstChargePricing
     return first?.providerChargeId === chargeId
@@ -280,6 +591,13 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
 
   /** Enriquecimento após a Efí criar a assinatura (id externo). Não muda o status. */
   registerProviderSubscription(providerSubscriptionId: string): void {
+    if (
+      !providerSubscriptionId ||
+      providerSubscriptionId.length > 200 ||
+      (this.state.providerSubscriptionId &&
+        this.state.providerSubscriptionId !== providerSubscriptionId)
+    )
+      throw new ValidationError('Identidade da assinatura do provedor inválida ou já vinculada')
     if (this.state.status !== SubscriptionStatus.PENDING) {
       throw new InvalidStateTransitionError(
         `Não é possível anexar a assinatura do provedor a uma assinatura ${this.state.status}`,
@@ -404,6 +722,20 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     this.addEvent(new SubscriptionCardUpdatedEvent(this.id, { consumerId: this.state.consumerId }))
   }
 
+  /** Somente rascunho local: sem assinatura externa nem débito. O chamador comprova que a geração da fonte nunca executou. */
+  closeBeforeProviderCreation(now = new Date()): boolean {
+    if (
+      this.state.status !== 'PENDING' ||
+      this.state.providerSubscriptionId !== null ||
+      this.state.firstChargePricing?.providerChargeId ||
+      this.state.cyclesCompleted !== 0
+    )
+      return false
+    this.requestCancellation({ origin: 'CONSUMER', actorId: 'system:plan-change-not-created' }, now)
+    this.cancel(now)
+    return true
+  }
+
   /** Cancela a assinatura. Idempotente (cancelar uma já cancelada é no-op). */
   cancel(now = new Date()): void {
     if (this.state.status === SubscriptionStatus.CANCELED) return
@@ -416,7 +748,12 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     this.state.canceledAt = new Date(now)
     this.state.cancellationRecord = record
     this.recordCancellationEvidence()
-    this.addEvent(new SubscriptionCanceledEvent(this.id, { consumerId: this.state.consumerId }))
+    this.addEvent(
+      new SubscriptionCanceledEvent(this.id, {
+        consumerId: this.state.consumerId,
+        cancellationOrigin: record.origin,
+      }),
+    )
   }
 
   /** Expira a assinatura (fim das repetições ou sinal de expiração da Efí). */
@@ -545,6 +882,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
 
     return {
       id: this.id,
+      billingOrigin: this.billingOrigin,
       firstChargePricing: this.firstChargePricing,
       version: this.state.version,
       consumerId: this.state.consumerId,

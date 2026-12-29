@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import * as Blockly from 'blockly/core'
 import type { JSX } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -13,6 +14,7 @@ import {
   buildIRFromWorkspace,
   ensureBlocklyInitialized,
   HTMLConnectionChecker,
+  isPaletteBlockAllowed,
   type PasteTargetHandlers,
   registerClassesFlyout,
   registerFunctionsFlyout,
@@ -28,6 +30,7 @@ import { extensionMinLevel } from '#extensions'
 import { generateProjectFilesWithMap } from '#generators'
 import { deepEqualIR } from '#ir'
 import { findExtension } from '#official-extensions'
+import { onBlockMetadataChange, setWorkspaceAuthoring } from '../../blockly/authoring'
 import { SERVER_BLOCK_CATALOG } from '../../blockly/blockCatalog'
 import { isBlockInView } from '../../blockly/blockInView'
 import { isProgramStructureChange, isPureWorkspaceLayoutMove } from '../../blockly/changeSemantics'
@@ -35,6 +38,7 @@ import type { OrganizerWorkspace, ZappyOpenerWorkspace } from '../../blockly/con
 import { installCornerSpacer, showBlocksFromTop } from '../../blockly/cornerSpacer'
 import type { DeferredTailLoad } from '../../blockly/deferredTail'
 import { blocklyPortalsInside } from '../../blockly/dialogPortals'
+import { EXTENSION_DATA_CHANGE_EVENT } from '../../blockly/extensionWorkspaceData'
 import {
   attachAnimationNameWatcher,
   refreshAnimationNames,
@@ -43,8 +47,10 @@ import {
   attachSpriteThumbWatcher,
   refreshSpriteThumbs,
 } from '../../blockly/fields/FieldSpritePicker'
+import { comFichasDoInventor } from '../../blockly/inventorToolbox'
 import { jsonStringify } from '../../blockly/jsonPlainCopy'
 import { loadWorkspaceState } from '../../blockly/loadWorkspaceState'
+import { attachLockIcons } from '../../blockly/lockIcon'
 import { MORE_BLOCKS_KIND, type MoreBlocksWorkspace } from '../../blockly/moreBlocksItem'
 import type { OffscreenBodies } from '../../blockly/offscreenBodies'
 import {
@@ -55,6 +61,8 @@ import {
   WORKSPACE_SEARCH_MIN_BLOCKS,
 } from '../../blockly/offscreenThreshold'
 import { blockFontSpec, waitForOpeningFonts } from '../../blockly/openingRender'
+import { arrangeUnplacedLessonAreas } from '../../blockly/organize'
+import { acenderPilhas, pilhaEscolhida } from '../../blockly/pilhaDaParte'
 import {
   revealBlockInWorkspace,
   runtimeErrorBlockId,
@@ -62,14 +70,31 @@ import {
 } from '../../blockly/runtimeMark'
 import { saveWorkspaceState } from '../../blockly/savedWorkspaceState'
 import { SearchAwareHorizontalFlyout } from '../../blockly/searchHorizontalFlyout'
+import { attachTapToPlace } from '../../blockly/tapToPlace'
+import { TitledVerticalFlyout } from '../../blockly/titledFlyout'
 import {
   differsOnlyInStackPositions,
   forgetShownWhenTouched,
   isBumpWhileShowing,
 } from '../../blockly/transientExpansion'
+import { attachZappyMarks } from '../../blockly/zappyMark'
 import { projectBlockTypes } from '../../core/projectDocument'
 import { useCrossHighlight } from '../../hooks/useCrossHighlight'
 import { useHostAppearanceRevision } from '../../hooks/useHostAppearanceRevision'
+import {
+  cenaRegularCategory,
+  chosenActorOf,
+  ensureCenaDrawerStyle,
+  exploradorToolbox,
+  faiscaToolbox,
+  withCenaActor,
+} from '../../official-extensions/cena-viva/faisca'
+import {
+  applyCenaArrumacaoToWorkspace,
+  applyCenaStageRequestToWorkspace,
+  showCenaActorBlocks,
+} from '../../official-extensions/cena-viva/stageWorkspace'
+import { scriptDoTeste } from '../../preview/trialRun'
 import { blockGenerationInput } from '../../state/blockGenerationInput'
 import { getDisplayedSourceMap, primeCanonicalSourceMap } from '../../state/canonicalSourceMap'
 import { cssSourceCompatible } from '../../state/cssSourceCompatibility'
@@ -82,15 +107,32 @@ import { decideSavedSource, type SavedSourceDecision } from '../../state/savedSo
 import { useSettingsStore } from '../../state/settingsStore'
 import { useSourcemapStore } from '../../state/sourcemapStore'
 import { useEditorHistory, usePendingEditorEdits } from '../../state/studioStores'
-import { useUIStore } from '../../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
+import { useStudioGuided } from '../../studio/authoring'
 import { useStudioConfig } from '../../studio/config'
+import { useStudioEditDrawing } from '../../studio/edit-drawing'
 import { useT } from '../../studio/i18n'
+import { useStudioLayout } from '../../studio/layoutContext'
+import { useStudioExecution } from '../../studio/observation'
 import { useStudioPortalContainer } from '../../studio/portal-container'
+import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
+import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
+import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
+import {
+  attachCenaHold,
+  attachCenaTap,
+  attachExploradorEditor,
+  attachFaiscaEditor,
+  keepCenaDrawerOpen,
+  setCenaLitBlocks,
+} from './faiscaEditor'
+import { InventorQuemMaisUsa } from './InventorQuemMaisUsa'
 import { openTutorCategory } from './tutorCategory'
 
 ensureBlocklyInitialized()
@@ -102,6 +144,10 @@ function blocklyWorkspaceConfiguration(
   horizontalLayout: boolean,
   /** Container do canvas: de onde as cores do tema vigente são LIDAS. */
   root: Element | null,
+  largeControls = false,
+  /** Os controles do canto são os do Blockly; no Kids são os `BotoesDaMesa`. */
+  nativeControls = true,
+  embeddedLesson = false,
 ): Blockly.BlocklyOptions {
   return {
     media: BLOCKLY_MEDIA_PATH,
@@ -111,9 +157,17 @@ function blocklyWorkspaceConfiguration(
     // D8 (redesenho de 11/2026): zoom inicial 1,0 no computador, o tamanho em que os blocos foram
     // desenhados; no celular (a paleta em faixa) um pouco menor, para caber uma linha de bloco.
     zoom: {
-      controls: true,
+      controls: nativeControls,
       wheel: true,
-      startScale: horizontalLayout ? 0.8 : 1,
+      startScale: largeControls
+        ? horizontalLayout
+          ? 1
+          : 1.15
+        : embeddedLesson
+          ? 0.65
+          : horizontalLayout
+            ? 0.8
+            : 1,
       minScale: 0.4,
       maxScale: 1.8,
     },
@@ -128,6 +182,7 @@ function blocklyWorkspaceConfiguration(
     plugins: {
       connectionChecker: HTMLConnectionChecker,
       flyoutsHorizontalToolbox: SearchAwareHorizontalFlyout,
+      flyoutsVerticalToolbox: TitledVerticalFlyout,
     },
     // `sounds:false` DESLIGA o preload automático do Blockly, que — sem `media`
     // configurado — baixaria click/disconnect/delete .mp3 do servidor demo
@@ -343,8 +398,16 @@ export interface BlocklyPanelProps {
 
 // Procurar no programa: só em projeto grande, baixado sob demanda (fora do pacote de abertura).
 const WorkspaceSearch = lazy(() => import('./WorkspaceSearch'))
+const BotoesDaMesa = lazy(() => import('./BotoesDaMesa').then((m) => ({ default: m.BotoesDaMesa })))
+const AltoDaGaveta = lazy(() => import('./AltoDaGaveta').then((m) => ({ default: m.AltoDaGaveta })))
+const ZappyDicaDaFaixa = lazy(() =>
+  import('./ZappyDicaDaFaixa').then((m) => ({ default: m.ZappyDicaDaFaixa })),
+)
 
 export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps): JSX.Element {
+  const presentation = useCreatorPresentation()
+  const largeControlsRef = useRef(presentation?.supports.largeControls ?? false)
+  largeControlsRef.current = presentation?.supports.largeControls ?? false
   const { blocksState, installedExtensions, projectMode, blocksHydration, projectToolsKey } =
     useProjectStore(
       useShallow((s) => ({
@@ -359,6 +422,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const applyProjectState = useProjectStore((s) => s.applyProjectState)
   const hydrateProjectState = useProjectStore((s) => s.hydrateProjectState)
   const projectStoreApi = useProjectStoreApi()
+  const editDrawing = useStudioEditDrawing()
+  const editDrawingRef = useRef(editDrawing)
+  editDrawingRef.current = editDrawing
   const diagnosticsStoreApi = useDiagnosticsStoreApi()
   const pendingEditorEdits = usePendingEditorEdits()
   const editorHistory = useEditorHistory()
@@ -378,6 +444,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const highlightSource = useHighlightStore((s) => s.source)
   const runtimeMark = useHighlightStore((s) => s.runtimeMark)
   const revealRequest = useHighlightStore((s) => s.revealRequest)
+  const cenaRunningLines = useHighlightStore((s) => s.cenaRunningLines)
   const highlightApi = useHighlightStoreApi()
   // Um pedido de "Mostrar o bloco" feito ANTES de este editor montar não é para ele.
   const handledRevealRef = useRef(highlightApi.getState().revealRequest?.nonce ?? 0)
@@ -408,6 +475,14 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const onWorkspaceReadyRef = useRef(onWorkspaceReady)
   onWorkspaceReadyRef.current = onWorkspaceReady
   const [workspace, setWorkspace] = useState<Blockly.WorkspaceSvg | null>(null)
+  // Preference reads can finish after injection. Resize the same workspace; keep its blocks,
+  // undo history and the learner's voluntary zoom. Never reinject for a support change.
+  useEffect(() => {
+    if (!workspace || !presentation?.supports.largeControls) return
+    const horizontal = blocklyRef.current?.dataset.szToolboxLayout === 'horizontal'
+    const minimum = horizontal ? 1 : 1.15
+    if (workspace.scale < minimum) workspace.setScale(minimum)
+  }, [workspace, presentation?.supports.largeControls])
   // São dois invariantes diferentes. Um snapshot pode já estar aplicado/salvo
   // no workspace sem que a IR correspondente tenha sido reconstruída ainda.
   // Misturar os dois estados fazia um BLOCK_MOVE só-de-layout, entregue antes
@@ -507,6 +582,29 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // Perfil de aprendizado: o professor fixa o nível (config); o aluno pode
   // revelar o avançado (settings), se o professor permitir.
   const studioConfig = useStudioConfig()
+  const inventor = studioConfig.inventor
+  // O editor no jeito da faixa Faísca e as palavras do Explorador: fixados na montagem do editor
+  // (as opções do Blockly, como o raio de encaixe, só valem na injeção).
+  const faiscaRef = useRef(studioConfig.faisca)
+  const blockWordsRef = useRef(studioConfig.blockWords)
+  const exploradorRef = useRef(studioConfig.explorador)
+  const telaDoKids = useTelaDoKids()
+  const telaDoKidsRef = useRef(telaDoKids)
+  // O "toc" do encaixe da Faísca obedece ao som do Estúdio (lido na hora: o botão muda em uso).
+  const execution = useStudioExecution()
+  const mutedRef = useRef(execution.muted)
+  mutedRef.current = execution.muted
+  // A marca "veio do Zappy" só no editor do Construtor (fixada na montagem, como as outras faixas).
+  const construtorRef = useRef(studioConfig.construtor)
+  // O Inventor no toque: tocar no bloco da gaveta e depois no lugar (prancha T2).
+  const inventorRef = useRef(studioConfig.inventor)
+  const zappySuggestionRef = useRef(highlightApi)
+  // As falas gravadas da Cena Viva: a escolha dos pais, ao vivo (sem ela, nem gravador nem "falar"
+  // na paleta da faixa Faísca).
+  const recordedSpeech = useStudioRecordedSpeech()
+  // Atividade guiada (menu de autoria e montador por cartões), latchada por instância.
+  const guided = useStudioGuided()
+  const { isNarrow } = useStudioLayout()
   const learning = studioConfig.learning
   // "Mais blocos" no pé da paleta só onde o host oferece extensões (a aula pode não oferecer).
   const offersMoreBlocks = studioConfig.extensions
@@ -539,7 +637,44 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     [learning, revealAdvanced, projectTools, currentBlockTypesKey],
   )
 
-  const toolbox = useMemo(() => {
+  // Faísca: só as 6 gavetas da Cena Viva, com ícone. A paleta NÃO depende dos blocos do projeto
+  // (refazê-la fecharia a gaveta aberta a cada bloco novo); os chapéus nascem com o escolhido.
+  const cenaInstalled = installedIdsKey.split('\n').includes('cena-viva')
+  const chosenActor = useMemo(() => chosenActorOf(blocksState), [blocksState])
+  // Os blocos que a aula e o curso liberam, pela mesma régua da paleta comum. Sem os blocos já
+  // usados no projeto (`currentBlockTypes`): com eles, a paleta se refaria a cada bloco novo.
+  const faiscaProfile = useMemo<LearningProfile>(
+    () => ({
+      level: learning.level,
+      revealed: learning.allowLevelReveal,
+      allowBlocks: learning.allowBlocks,
+      grantedBlockIds: learning.grantedBlockIds,
+      projectTools,
+      allowCategories: learning.allowCategories,
+    }),
+    [learning, projectTools],
+  )
+  const faiscaPalette = useMemo(
+    () =>
+      faiscaRef.current && cenaInstalled
+        ? faiscaToolbox(chosenActor, {
+            recordedSpeech,
+            allowed: (type) => isPaletteBlockAllowed(type, faiscaProfile),
+          })
+        : null,
+    [cenaInstalled, chosenActor, recordedSpeech, faiscaProfile],
+  )
+  const exploradorActor = exploradorRef.current && cenaInstalled ? chosenActor : undefined
+  useEffect(() => {
+    if (!workspace || !exploradorRef.current || !cenaInstalled) return
+    const detachTap = attachCenaTap(workspace)
+    const detachHold = attachCenaHold(workspace, { keepTouchMenu: true })
+    return () => {
+      detachTap()
+      detachHold()
+    }
+  }, [workspace, cenaInstalled])
+  const regularToolbox = useMemo(() => {
     const ids = installedIdsKey === '' ? [] : installedIdsKey.split('\n')
     const extras = ids
       .map((id) => findExtension(id))
@@ -550,8 +685,20 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       .filter((e) =>
         isCategoryAllowed(e.blockly.toolboxCategory.name, extensionMinLevel(e), profile),
       )
-      .map((e) => e.blockly.toolboxCategory)
-    const core = buildCoreToolbox(extras, profile, ids)
+      // A Cena Viva sem a autorização dos responsáveis não oferece o "falar" (não há gravador).
+      .map((e) =>
+        e.manifest.id === 'cena-viva'
+          ? cenaRegularCategory({ recordedSpeech, gavetas: exploradorRef.current })
+          : e.blockly.toolboxCategory,
+      )
+    const montada = buildCoreToolbox(extras, profile, ids)
+    // O Explorador vê as gavetas da Cena Viva direto na coluna.
+    const comum = withCenaActor(
+      exploradorRef.current ? exploradorToolbox(montada) : montada,
+      exploradorActor,
+    )
+    // O Inventor chama os objetos de "Fichas e coleções" (prancha F2); os blocos são os mesmos.
+    const core = inventor ? comFichasDoInventor(comum, INVENTOR_COPY.fichas.categoria) : comum
     if (!offersMoreBlocks) return core
     return {
       ...core,
@@ -560,7 +707,17 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         { kind: MORE_BLOCKS_KIND, text: t('blocks.moreBlocks') },
       ] as typeof core.contents,
     }
-  }, [installedIdsKey, profile, offersMoreBlocks, t])
+  }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech, inventor, exploradorActor])
+  const toolbox = faiscaPalette ?? regularToolbox
+  // A primeira edição também atualiza as ferramentas do projeto. Comparar a paleta
+  // efetiva antes de entregá-la ao Blockly, que anota os blocos ao abrir cada gaveta.
+  // Vale também no Explorador: a paleta igual não se refaz, e a gaveta aberta continua aberta.
+  const faiscaKey = useMemo(
+    () => (faiscaPalette || exploradorRef.current ? JSON.stringify(toolbox) : null),
+    [faiscaPalette, toolbox],
+  )
+  const initialFaiscaKey = useRef(faiscaKey)
+  const appliedFaiscaKey = useRef<string | null>(null)
   initialToolboxRef.current ??= toolbox
 
   // Regenera arquivos/IR a partir dos blocos. Só deve ser chamada para edições
@@ -602,15 +759,22 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         )
           return
       }
-      const state = saveWorkspaceState(workspace)
-      const serialized = jsonStringify(state) ?? ''
-      if (!options.force && serialized === lastRegeneratedBlocksStateRef.current) return
+      const before = saveWorkspaceState(workspace)
+      const input = jsonStringify(before) ?? ''
+      if (!options.force && input === lastRegeneratedBlocksStateRef.current) return
+      // A leitura dos chapéus pode acrescentar ou retirar um personagem automático.
+      // A bandeja e o salvamento precisam do mesmo elenco que acabou de ir para a prévia.
+      let settled = false
+      const built = buildIRFromWorkspace(workspace, () => {
+        settled = true
+      })
+      const state = settled ? saveWorkspaceState(workspace) : before
+      const serialized = settled ? (jsonStringify(state) ?? '') : input
       lastAppliedBlocksStateRef.current = serialized
       lastAppliedBlocksStateObjectRef.current = state
       lastRegeneratedBlocksStateRef.current = serialized
       bumpSkippedRef.current = false
 
-      const built = buildIRFromWorkspace(workspace)
       // Lê o projeto mais recente do store (evita closure obsoleta) e preserva a
       // casca do documento (head/doctype) que os blocos não representam.
       const current = javaScriptProject(projectStoreApi.getState().project)
@@ -651,14 +815,13 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       // só abrir um jogo mudava o "Atualizado em" do card e o subia para a nuvem como
       // uma versão nova (a régua de "quem é mais novo" é esse `updatedAt`).
       const blocksUnchanged =
-        options.force === true &&
-        current !== null &&
-        jsonStringify(current.blocksState) === serialized
+        options.force === true && current !== null && jsonStringify(current.blocksState) === input
       // Comparação ESTRUTURAL do IR (uma só varredura) no lugar de
       // `JSON.stringify(a) === JSON.stringify(b)` (duas serializações O(N) do
       // projeto inteiro) — caminho de carga, mas sem desperdiçar duas strings.
       const hydrateDerivedIR = () => {
-        if (current && !deepEqualIR(current.ir, ir)) hydrateProjectState({ ir })
+        if (settled) hydrateProjectState({ ir, blocksState: state })
+        else if (current && !deepEqualIR(current.ir, ir)) hydrateProjectState({ ir })
       }
       // As mensagens já vêm escritas para a criança; publicá-las é o que permite
       // ao Zappy apontar "o nome X não existe" em vez de adivinhar.
@@ -862,6 +1025,18 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     scheduleBlocklyResize(workspace as Blockly.WorkspaceSvg)
   }, [workspace])
 
+  // Atividade guiada: o menu de autoria vale SÓ neste espaço de blocos (por instância). Trava e
+  // marca do montador mudam o bloco sem evento do Blockly: o aviso agenda a gravação.
+  useEffect(() => {
+    if (!workspace) return
+    setWorkspaceAuthoring(workspace, guided.authoring)
+    const stop = onBlockMetadataChange(workspace, () => scheduleRegenerateFromBlocks(workspace))
+    return () => {
+      stop()
+      setWorkspaceAuthoring(workspace, null)
+    }
+  }, [workspace, guided.authoring, scheduleRegenerateFromBlocks])
+
   // Categorias dinâmicas "Funções" e "Classes": registra os flyouts assim que o
   // workspace existe.
   useEffect(() => {
@@ -900,6 +1075,81 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       if (frame) cancelAnimationFrame(frame)
     }
   }, [workspace])
+
+  // Cena Viva: as falas gravadas (a escolha dos pais, ao vivo). Com a autorização, o bloco "falar"
+  // oferece "gravar uma fala", que abre o gravador; sem ela, a opção nem existe.
+  const uiStoreApi = useUIStoreApi()
+  // Lido pela montagem do Blockly (que roda uma vez): o teste da parte do Inventor é registrado nele.
+  const uiStoreRef = useRef(uiStoreApi)
+  useEffect(() => {
+    if (!workspace) return
+    const target = workspace as unknown as {
+      __szRecordSpeech?: (onSaved: (name: string) => void) => void
+    }
+    target.__szRecordSpeech = recordedSpeech
+      ? (onSaved) => uiStoreApi.setState({ speechRecorder: { onSaved } })
+      : undefined
+    return () => {
+      target.__szRecordSpeech = undefined
+      // Sem autorização, ao desmontar ou ao trocar de projeto, um gravador aberto não sobrevive
+      // (guardar levaria a fala para outro projeto, ou ele voltaria sem ninguém pedir).
+      uiStoreApi.setState({ speechRecorder: null })
+    }
+  }, [workspace, recordedSpeech, uiStoreApi])
+
+  // Cena Viva: o palco pede o que é do projeto (a casa de um personagem, o escolhido, a cena do
+  // começo). A prévia já conferiu o pedido; aqui ele vira dado do palco no workspace.
+  // A fila é CONSUMIDA: só os pedidos do projeto aberto, só com os blocos dele carregados (nunca
+  // durante uma carga ou com a hidratação pendente), e a fila esvazia. Um pedido de outro projeto
+  // é descartado, nunca aplicado aqui.
+  const cenaStageRequests = useUIStore((s) => s.cenaStageRequests)
+  // Sem o editor de blocos (modo Código), o palco não arruma o projeto: nada fica na fila.
+  useEffect(() => {
+    if (!workspace) return
+    uiStoreApi.setState({ cenaStageEditorOpen: true })
+    return () =>
+      uiStoreApi.setState({ cenaStageEditorOpen: false, cenaStageRequests: [], cenaArrumacao: [] })
+  }, [workspace, uiStoreApi])
+  useEffect(() => {
+    if (!workspace || cenaStageRequests.length === 0) return
+    if (isApplyingStateRef.current || loadPendingRef.current) return
+    if (blocksState == null && blocksHydration === 'pending') return
+    const projectId = projectStoreApi.getState().project?.id
+    uiStoreApi.setState({ cenaStageRequests: [] })
+    for (const entry of cenaStageRequests) {
+      if (entry.projectId !== projectId) continue
+      const changed = applyCenaStageRequestToWorkspace(workspace, entry.request)
+      // F7 (L4 do canvas): trocar o escolhido mostra os "Quando" dele por um instante, na Faísca e
+      // no Explorador ("o escolhido é o que aparece nos Quando").
+      const request = entry.request as { acao?: unknown; quem?: unknown }
+      if (
+        changed &&
+        request.acao === 'escolhido' &&
+        typeof request.quem === 'string' &&
+        (faiscaRef.current || exploradorRef.current)
+      )
+        showCenaActorBlocks(workspace, request.quem, { onlyHats: true })
+    }
+  }, [workspace, cenaStageRequests, blocksState, blocksHydration, projectStoreApi, uiStoreApi])
+  // A arrumação do painel do Estúdio (pôr e tirar personagem), com as mesmas cercas.
+  const cenaArrumacao = useUIStore((s) => s.cenaArrumacao)
+  useEffect(() => {
+    if (!workspace || cenaArrumacao.length === 0) return
+    if (isApplyingStateRef.current || loadPendingRef.current) return
+    if (blocksState == null && blocksHydration === 'pending') return
+    const projectId = projectStoreApi.getState().project?.id
+    uiStoreApi.setState({ cenaArrumacao: [] })
+    for (const entry of cenaArrumacao)
+      if (entry.projectId === projectId) applyCenaArrumacaoToWorkspace(workspace, entry.request)
+  }, [workspace, cenaArrumacao, blocksState, blocksHydration, projectStoreApi, uiStoreApi])
+  // "Ver os blocos" do cartão do escolhido: rola até os programas do personagem e os destaca.
+  const cenaVerBlocos = useUIStore((s) => s.cenaVerBlocos)
+  useEffect(() => {
+    if (!workspace || !cenaVerBlocos) return
+    uiStoreApi.setState({ cenaVerBlocos: null })
+    if (cenaVerBlocos.projectId !== projectStoreApi.getState().project?.id) return
+    showCenaActorBlocks(workspace, cenaVerBlocos.quem)
+  }, [workspace, cenaVerBlocos, projectStoreApi, uiStoreApi])
 
   // Pilhas executáveis fora das Áreas do projeto são preservadas como rascunho,
   // mas precisam ficar inequivocamente diferentes do código que entra no preview.
@@ -946,8 +1196,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       if (event.type === Blockly.Events.FINISHED_LOADING) {
         isApplyingStateRef.current = false
         // Se havia posições a preservar (recarregamento durante edição), as
-        // pilhas voltam para onde o aluno as deixou. Carregar um blocksState
-        // salvo nunca auto-organiza: x/y persistidos são a fonte da verdade.
+        // pilhas voltam para onde o aluno as deixou. Só na abertura de uma aula sem
+        // posições úteis as áreas recebem o arranjo inicial.
         const preserved = preservedPositionsRef.current
         preservedPositionsRef.current = null
         if (preserved && preserved.size > 0) {
@@ -993,6 +1243,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       }
       if (isApplyingStateRef.current || loadPendingRef.current || event.isUiEvent) return
       if (
+        event.type !== EXTENSION_DATA_CHANGE_EVENT &&
         event.type !== Blockly.Events.BLOCK_CREATE &&
         event.type !== Blockly.Events.BLOCK_DELETE &&
         event.type !== Blockly.Events.BLOCK_CHANGE &&
@@ -1000,9 +1251,13 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ) {
         return
       }
+      // Ao desfazer uma pilha inteira, o Blockly entrega o movimento antes da
+      // exclusão, mas a pilha já saiu do canvas. Gravar esse vazio como layout
+      // junto do programa anterior faria o modo Blocos recriar a pilha apagada.
       const layoutOnly =
         event.type === Blockly.Events.BLOCK_MOVE &&
-        isPureWorkspaceLayoutMove(event as Blockly.Events.BlockMove)
+        isPureWorkspaceLayoutMove(event as Blockly.Events.BlockMove) &&
+        !!workspace.getBlockById((event as Blockly.Events.BlockMove).blockId ?? '')
       // O afastamento automático causado por uma função aberta só para mostrar não é gravado.
       if (layoutOnly && isBumpWhileShowing(workspace, event)) {
         bumpSkippedRef.current = true
@@ -1103,10 +1358,14 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   useEffect(() => {
     if (!workspace) return
     if (appliedToolboxRef.current === toolbox) return
+    if (faiscaKey !== null && appliedFaiscaKey.current === faiscaKey) return
+    const restoreDrawer = exploradorRef.current ? keepCenaDrawerOpen(workspace) : undefined
     workspace.updateToolbox(toolbox)
+    restoreDrawer?.()
+    appliedFaiscaKey.current = faiscaKey
     appliedToolboxRef.current = toolbox
     scheduleBlocklyResize(workspace)
-  }, [workspace, toolbox])
+  }, [workspace, toolbox, faiscaKey])
 
   // Publica o perfil deste workspace para a busca de blocos filtrar a oferta por
   // nível (a categoria de busca é um registro GLOBAL e não conhece o perfil por
@@ -1196,6 +1455,21 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         : null
     setRuntimeErrorBlock(workspace as Blockly.WorkspaceSvg, id, runtimeMark?.message ?? '')
   }, [workspace, runtimeMark, cross])
+  // O bloco aceso do Explorador (L8) e da Faísca (L4 do canvas, F6): as linhas que a Cena Viva roda agora viram os blocos delas
+  // pelo mapa de origem, com a classe que o CSS das gavetas pinta (`cenaDrawerCss`).
+  const litBlocksRef = useRef<string[]>([])
+  useEffect(() => {
+    if (!workspace || !(exploradorRef.current || faiscaRef.current)) return
+    const ids = cenaRunningLines.flatMap((line) => {
+      const id = cross.lookupLine('script.js', line)
+      return id ? [id] : []
+    })
+    litBlocksRef.current = setCenaLitBlocks(
+      workspace as Blockly.WorkspaceSvg,
+      litBlocksRef.current,
+      ids,
+    )
+  }, [workspace, cenaRunningLines, cross])
   const markLookupRef = useRef({ runtimeMark, cross })
   markLookupRef.current = { runtimeMark, cross }
 
@@ -1355,6 +1629,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         scheduleBlocklyResize(workspace as Blockly.WorkspaceSvg)
         // D8: na PRIMEIRA carga deste editor, os blocos começam no alto (depois do resize).
         if (!initialViewDoneRef.current && workspace.getTopBlocks(false).length > 0) {
+          arrangeUnplacedLessonAreas(workspace, projectStoreApi.getState().project?.id)
           initialViewDoneRef.current = true
           const svgWorkspace = workspace as Blockly.WorkspaceSvg
           requestAnimationFrame(() => showBlocksFromTop(svgWorkspace))
@@ -1454,10 +1729,18 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     const horizontalToolbox = container.clientWidth < STUDIO_COMPACT_MAX_PX
     container.dataset.szToolboxLayout = horizontalToolbox ? 'horizontal' : 'vertical'
     const injected = Blockly.inject(container, {
-      ...blocklyWorkspaceConfiguration(studioThemeRef.current, horizontalToolbox, container),
+      ...blocklyWorkspaceConfiguration(
+        studioThemeRef.current,
+        horizontalToolbox,
+        container,
+        largeControlsRef.current,
+        !telaDoKidsRef.current,
+        Boolean(container.closest('.kz-estudio-na-aula')),
+      ),
       toolbox: initialToolbox,
     })
     appliedToolboxRef.current = initialToolbox
+    appliedFaiscaKey.current = initialFaiscaKey.current
     // Projeto muito grande: o corpo dos blocos longe da vista sai da página (`offscreenBodies.ts`).
     // O módulo só carrega quando o projeto passa do limiar (fora do pacote de abertura): até lá
     // um vigia barato olha só a carga terminada e os blocos criados.
@@ -1491,6 +1774,28 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // é estável (store desta instância), então o efeito segue rodando uma vez.
     ;(injected as unknown as { __szAssets?: () => unknown }).__szAssets = () =>
       javaScriptProject(projectStoreApi.getState().project)?.assets ?? []
+    // Cópia de uma arte pronta de extensão (Jogo de Treino) para a criança mudar no Pinta.
+    ;(
+      injected as unknown as { __szAddAsset?: (name: string, dataUrl: string) => string | null }
+    ).__szAddAsset = (name, dataUrl) => projectStoreApi.getState().addAsset({ name, dataUrl })
+    // As palavras ao lado das figuras (faixa Explorador): lidas pelos blocos ao nascer.
+    ;(injected as unknown as { __szBlockWords?: boolean }).__szBlockWords = blockWordsRef.current
+    // Os campos da Cena Viva em pílula branca (Faísca e Explorador, L3 da proposta do canvas).
+    ;(injected as unknown as { __szCenaPills?: boolean }).__szCenaPills =
+      faiscaRef.current || exploradorRef.current
+    Object.assign(injected, {
+      __szCenaExplorador: exploradorRef.current,
+      __szCenaEditPose: editDrawingRef.current
+        ? (id: string) => editDrawingRef.current?.(id, undefined, true)
+        : undefined,
+    })
+    // A palavra do Explorador no tamanho da prancha E9 (a regra é da página, fora do modo Faísca).
+    if (blockWordsRef.current || exploradorRef.current) ensureCenaDrawerStyle()
+    const detachFaisca = faiscaRef.current
+      ? attachFaiscaEditor(injected, { isMuted: () => mutedRef.current })
+      : exploradorRef.current
+        ? attachExploradorEditor(injected, { isMuted: () => mutedRef.current })
+        : () => {}
     // Miniaturas de sprite NO BLOCO: refresh automático quando um declarador de
     // sprite muda (watcher de eventos do workspace) e quando os ASSETS do projeto
     // mudam (renomear/trocar imagem na aba "Imagens" não gera evento Blockly —
@@ -1501,20 +1806,43 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // carga/reconstrução (senão a seleção "some" ao reabrir ou voltar da Ponte).
     const detachAnimNames = attachAnimationNameWatcher(injected)
     const detachProjectAreaGuard = attachProjectAreaGuard(injected)
+    // Cadeado nos blocos travados (atividade guiada): posto ao carregar e a cada bloco novo.
+    const detachLockIcons = attachLockIcons(injected)
+    // A marca "veio do Zappy" (Construtor): o bloco tirado da paleta depois de tocar na sugestão.
+    const detachZappyMarks = construtorRef.current
+      ? attachZappyMarks(injected, {
+          takeSuggestion: (type) => zappySuggestionRef.current.getState().takeZappySuggestion(type),
+        })
+      : () => {}
+    const detachTapToPlace =
+      inventorRef.current && window.matchMedia?.('(pointer: coarse)').matches
+        ? attachTapToPlace(injected)
+        : () => {}
+    // O teste da parte do Inventor: as peças ficam no uiStore para a prévia e as partes usarem sem
+    // pôr o gerador na abertura do modo Blocos (este painel já o carrega).
+    if (inventorRef.current)
+      uiStoreRef.current.setState({
+        testeDaParte: { script: scriptDoTeste, pilhaEscolhida, acender: acenderPilhas },
+      })
     let prevAssets = javaScriptProject(projectStoreApi.getState().project)?.assets
     const unsubscribeAssetsWatch = projectStoreApi.subscribe((state) => {
       const assets = javaScriptProject(state.project)?.assets
       if (assets === prevAssets) return
       prevAssets = assets
       refreshSpriteThumbs(injected)
+      if (faiscaRef.current || exploradorRef.current) {
+        for (const block of injected.getBlocksByType('sz_cv_desenho', false))
+          block.getField('QUADRO')?.forceRerender()
+      }
       // Assets chegam DEPOIS do blocksState (hidratação async): re-deriva os
       // nomes quando o metadado do Pinta aparecer/mudar.
       refreshAnimationNames(injected)
     })
     // Sons de encaixar/desconectar/descartar bloco, servidos pelo host (mesma origem).
     preloadBlockSounds(injected)
-    // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`).
-    installCornerSpacer(injected)
+    // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`). Faísca: os dois num cartão só (A6 da
+    // proposta do canvas dela), sem o "centralizar". No Kids são os `BotoesDaMesa`.
+    if (!telaDoKidsRef.current) installCornerSpacer(injected, { dock: faiscaRef.current })
     // Corrida de fonte web: o Blockly mede a geometria dos blocos com a fonte
     // vigente NO RENDER; se Baloo 2/Nunito ainda não aplicaram, o texto mede
     // errado e os blocos saem tortos/colapsados — e o load da fonte NÃO muda o
@@ -1579,7 +1907,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         pendingRegenerationWorkspaceRef.current = null
       }
       unsubscribeAssetsWatch()
+      detachFaisca()
       detachProjectAreaGuard()
+      detachLockIcons()
+      detachZappyMarks()
+      detachTapToPlace()
+      if (inventorRef.current) uiStoreRef.current.setState({ testeDaParte: null, trialRun: null })
       detachAnimNames()
       detachSpriteThumbs()
       unregisterPasteTarget(injected)
@@ -1631,7 +1964,31 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         }
       }}
     >
-      <div ref={blocklyRef} className="h-full w-full" />
+      {guided.assembler ? (
+        // Montador por cartões: ao lado da paleta (que fica à esquerda) ou, estreito, acima dela.
+        <div className={['flex h-full w-full', isNarrow ? 'flex-col' : 'flex-row'].join(' ')}>
+          {workspace && !restoreFailed ? (
+            <AssemblerPanel workspace={workspace} strip={isNarrow} />
+          ) : null}
+          <div ref={blocklyRef} className="relative min-h-0 min-w-0 flex-1" />
+        </div>
+      ) : (
+        <div ref={blocklyRef} className="h-full w-full" />
+      )}
+      {telaDoKids && workspace && !restoreFailed ? (
+        <Suspense fallback={null}>
+          <BotoesDaMesa workspace={workspace} />
+          {studioConfig.explorador ? (
+            <ZappyDicaDaFaixa workspace={workspace} />
+          ) : (
+            <AltoDaGaveta workspace={workspace} />
+          )}
+        </Suspense>
+      ) : null}
+      {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}
+      {inventor && workspace && !restoreFailed ? (
+        <InventorQuemMaisUsa workspace={workspace} />
+      ) : null}
       {searchAvailable && !restoreFailed && workspace && (
         <div
           className={[

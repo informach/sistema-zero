@@ -323,7 +323,7 @@ function normalizeOptional(value: string | null | undefined): string | null {
 export const BIRTH_DATE_REQUIRED_MESSAGE = 'Informe a data de nascimento da criança'
 
 /**
- * Data de nascimento: `YYYY-MM-DD` real, não-futura e com menos de 18 anos. A obrigatoriedade
+ * Data de nascimento: `YYYY-MM-DD` real, não-futura e com menos de 25 anos. A obrigatoriedade
  * (23/10/2026) é de quem chama (`create` e `setBirthDate`); `null` aqui só passa porque o perfil
  * antigo sem data continua válido. A autorização "só os pais" é da rota; aqui é só a sanidade.
  */
@@ -351,7 +351,7 @@ function assertBirthDate(value: string | null, now: Date): void {
     currentMonth > birthMonth || (currentMonth === birthMonth && currentDay >= birthDay)
   const age = currentYear - birthYear - (hadBirthday ? 0 : 1)
   // Sem piso: um filho mais novo também pode ter o perfil preparado pelos pais.
-  if (age >= 18) throw new ProfileAgeRestrictedError()
+  if (age >= 25) throw new ProfileAgeRestrictedError()
 }
 
 /** A foto é renderizada como `src` pelos apps — só http(s) (sem `javascript:`/`data:`). */

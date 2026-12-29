@@ -1,0 +1,456 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1651,
+      "y": 226,
+      "escala": 0.97,
+      "de": "a Debinha tirou",
+      "ate": "Se fosse"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 635,
+      "y": 203,
+      "escala": 1,
+      "de": {
+        "fala": "Dedé posso mandar",
+        "offset": -0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Se fosse"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-mur-dede",
+      "id": "retrato",
+      "x": 535,
+      "y": 278,
+      "escala": 1,
+      "de": "a Debinha tirou",
+      "ate": {
+        "fala": "Dedé posso mandar",
+        "offset": -0.38,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-grupo",
+      "id": "grupo",
+      "x": 1191,
+      "y": 365,
+      "escala": 1,
+      "de": "quis mandar",
+      "ate": {
+        "fala": "Dedé posso mandar",
+        "offset": -0.38,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-envio",
+      "id": "envio",
+      "x": 965,
+      "y": 408,
+      "escala": 0.77,
+      "de": "quis mandar",
+      "ate": "Mas a foto"
+    },
+    {
+      "arte": "clube-mur-dede",
+      "id": "copia-0",
+      "x": 706,
+      "y": 483,
+      "escala": 0.29,
+      "de": {
+        "fala": "a foto pode ser copiada",
+        "offset": 0.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Dedé posso mandar",
+        "offset": -0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "a foto pode ser copiada",
+            "offset": 0.54,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1043,
+          "y": 218,
+          "duracao": 0.88,
+          "arco": 76
+        }
+      ]
+    },
+    {
+      "arte": "clube-mur-dede",
+      "id": "copia-1",
+      "x": 706,
+      "y": 483,
+      "escala": 0.29,
+      "de": {
+        "fala": "a foto pode ser copiada",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Dedé posso mandar",
+        "offset": -0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "a foto pode ser copiada",
+            "offset": 0.93,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1186,
+          "y": 218,
+          "duracao": 0.88,
+          "arco": 76
+        }
+      ]
+    },
+    {
+      "arte": "clube-mur-dede",
+      "id": "copia-2",
+      "x": 706,
+      "y": 483,
+      "escala": 0.29,
+      "de": {
+        "fala": "a foto pode ser copiada",
+        "offset": 0.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Dedé posso mandar",
+        "offset": -0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "a foto pode ser copiada",
+            "offset": 1.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1329,
+          "y": 218,
+          "duracao": 0.88,
+          "arco": 76
+        }
+      ]
+    },
+    {
+      "arte": "clube-mur-pergunta",
+      "id": "pergunta",
+      "x": 938,
+      "y": 280,
+      "escala": 1,
+      "de": {
+        "fala": "Dedé posso mandar",
+        "offset": -0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O Dedé fez"
+    },
+    {
+      "arte": "clube-mur-nao",
+      "id": "nao",
+      "x": 938,
+      "y": 280,
+      "escala": 1,
+      "de": "O Dedé fez",
+      "ate": "A Debinha respeitou"
+    },
+    {
+      "arte": "clube-mur-pasta",
+      "id": "pasta",
+      "x": 884,
+      "y": 331,
+      "escala": 1,
+      "de": "A Debinha respeitou",
+      "ate": "Se fosse"
+    },
+    {
+      "arte": "clube-mur-dede",
+      "id": "guardar",
+      "x": 1010,
+      "y": 485,
+      "escala": 0.63,
+      "de": {
+        "fala": "Dedé posso mandar",
+        "offset": -0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Se fosse",
+      "mover": [
+        {
+          "em": "A Debinha respeitou",
+          "x": 1010,
+          "y": 228,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": "guardou a foto",
+          "x": 1010,
+          "y": 455,
+          "duracao": 0.77,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-mur-fechada",
+      "id": "fechada",
+      "x": 887,
+      "y": 467,
+      "escala": 1,
+      "de": "guardou a foto",
+      "ate": "Se fosse"
+    },
+    {
+      "arte": "clube-mur-cadeado",
+      "id": "privado",
+      "x": 828,
+      "y": 207,
+      "escala": 2.17,
+      "de": "Se fosse",
+      "ate": "O que ela pode"
+    },
+    {
+      "arte": "clube-mur-outra",
+      "id": "outra",
+      "x": 775,
+      "y": 321,
+      "escala": 1,
+      "de": "O que ela pode",
+      "ate": {
+        "fala": "Uma foto do bolo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-foto-bolo",
+      "id": "foto-bolo",
+      "x": 757,
+      "y": 187,
+      "escala": 1.23,
+      "de": {
+        "fala": "Uma foto do bolo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora sua colega"
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 554,
+      "y": 422,
+      "escala": 1,
+      "de": "Agora sua colega"
+    },
+    {
+      "arte": "clube-mur-colega",
+      "id": "colega",
+      "x": 1103,
+      "y": 349,
+      "escala": 1.69,
+      "de": "Agora sua colega"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a Debinha tirou",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "retrato",
+      "plano": "detalhe",
+      "zoom": 1.83,
+      "centroX": 737,
+      "centroY": 475,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "com a bochecha",
+      "ate": "quis mandar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "fechada",
+      "plano": "detalhe",
+      "zoom": 1.63,
+      "centroX": 1118,
+      "centroY": 504,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "e não mandou",
+      "ate": "Se fosse",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "foto-bolo",
+      "plano": "detalhe",
+      "zoom": 1.55,
+      "centroX": 999,
+      "centroY": 429,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Uma foto do bolo",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora sua colega",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.23,
+      "centroX": 785,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora sua colega"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "O Dedé fez",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mao-pare",
+      "segundos": 1.48
+    },
+    {
+      "ator": "helena",
+      "em": "você ia querer",
+      "pose": "escuta",
+      "segundos": 2.8,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "O que ela pode",
+      "pose": "pensar",
+      "segundos": 2.36,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora sua colega",
+      "pose": "apresentar",
+      "segundos": 1.7
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Reconhecer o Dedé na foto.",
+      "ilustracao": "retrato"
+    },
+    {
+      "acao": "Pensar em quem vê a imagem.",
+      "ilustracao": "grupo"
+    },
+    {
+      "acao": "Respeitar o sinal de não.",
+      "ilustracao": "nao"
+    },
+    {
+      "acao": "Guardar a foto.",
+      "ilustracao": "fechada"
+    },
+    {
+      "acao": "Sugerir uma foto sem pessoas.",
+      "ilustracao": "foto-bolo"
+    },
+    {
+      "acao": "Considerar a vontade da colega.",
+      "ilustracao": "colega"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Dedé, posso mandar essa foto para o grupo?",
+      "tomada": "fala-debinha-exp-comp-12"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

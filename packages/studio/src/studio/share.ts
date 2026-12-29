@@ -1,3 +1,4 @@
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { StudioPublication } from '@sistemazero/core/studio/python-publication'
 import { createContext, useContext } from 'react'
 import type { EditableStudioProject as Project } from '../core/editableProject'
@@ -25,7 +26,17 @@ import type { EditableStudioProject as Project } from '../core/editableProject'
 export interface StudioShareResult {
   publicationId?: string
   /** `true` quando a publicação ATUALIZOU o post que o projeto já tinha no Mural. */
+  /** Recebido pelo Mural, ainda sem link para jogar. */
+  awaitingModeration?: boolean
+  familyReview?: 'required' | 'requested'
   updated?: boolean
+  /** `true` quando a publicação levou o post de outro mural para o escolhido (lote 17). */
+  moved?: boolean
+  /**
+   * Um aviso do host para a tela de sucesso (lote 17): o jogo mudou de mural, mas a atualização do
+   * post não entrou. Frase pronta para a criança ler.
+   */
+  notice?: string
   /** Página do Mural onde o projeto aparece (fechado, só comunidade). Opcional. */
   muralUrl?: string
   /** Página PÚBLICA de jogar (sem login), só o jogo + título. Opcional. */
@@ -41,6 +52,8 @@ export interface StudioShareGenerateInput {
 
 /** Entrada de {@link StudioShareAdapter.publish}. */
 export interface StudioSharePublishInput {
+  /** Apenas pedir à família, sem publicar. */
+  familyRequest?: boolean
   /** Stable for an exact publish request, including a retry after a lost response. */
   requestId?: string
   project: Project
@@ -58,6 +71,12 @@ export interface StudioSharePublishInput {
   /** Descrição final, já revisada/editada pela criança. */
   description: string
   /**
+   * "De onde veio" dos recursos do projeto (faixa Construtor): `[{tipo, quantidade}]`, com o tipo
+   * igual ao sufixo das chaves `share.origin.*`. Vai como dado do post (o host manda em `origem`);
+   * a descrição não leva mais a frase. Ausente fora do Construtor; `[]` = tudo feito no Estúdio.
+   */
+  origem?: OrigemDoPost
+  /**
    * Tag do DESAFIO do mês (`m:YYYY-MM`) — presente quando a criança marcou o
    * checkbox "Participar do Desafio" (só aparece com `adapter.challenge`). O
    * gate REAL (posse + mês) é do servidor, com drop silencioso da tag.
@@ -67,14 +86,58 @@ export interface StudioSharePublishInput {
   keepCover?: boolean
   /** "Publicar como jogo novo": cria outro post em vez de atualizar o que o projeto tem. */
   asNewPost?: boolean
+  /**
+   * A autoria do projeto (proposta visual do Arquiteto, prancha G4): o que decidiu e por quê, o
+   * que ainda quer testar, os créditos e a ajuda do Zappy. Só vai quando a criança escreveu algo.
+   */
+  authorship?: StudioShareAuthorship | null
+  /**
+   * O mural escolhido (o `id` de um {@link StudioShareWall}), só quando o host passa
+   * `walls` e há escolha a fazer. Ausente = o mural de sempre do host (o Mural dos Criadores).
+   */
+  wall?: string
 }
+
+/**
+ * Um mural onde a criança pode publicar (Famílias e Escolas, lote 17). O host monta a lista;
+ * o Studio só mostra a escolha e devolve o `id` no {@link StudioSharePublishInput.wall}.
+ */
+export interface StudioShareWall {
+  /** O slug do mural no hub. */
+  id: string
+  /** 'Mural dos Criadores' | 'Mural da escola' | … */
+  name: string
+  /** Quem vê, numa frase curta. */
+  audience: string
+}
+
+export interface StudioShareWalls {
+  walls: StudioShareWall[]
+  defaultWall: string | null
+}
+
+/**
+ * O id do Mural dos Criadores Kids (espelho de `CREATOR_SHOWCASE_SLUGS.kids` do core; o teste
+ * do ShareDialog confere). Com só ele na lista, o diálogo é byte a byte o de antes.
+ */
+export const STUDIO_CREATORS_WALL_ID = 'mural-dos-criadores'
 
 /**
  * O que o host sabe do post do projeto no Mural. `unchanged` só vem quando o host
  * comparou o jogo (pedido com `compare`): `true` = nada mudou desde a última publicação.
  */
+/** A autoria do projeto no Mural (Arquiteto): decisão, próximo teste, créditos e ajuda do Zappy. */
+export interface StudioShareAuthorship {
+  decision?: string
+  nextTest?: string
+  credits?: string
+  zappy?: 'nenhuma' | 'ideias' | 'codigo'
+}
+
 export interface StudioShareStatus {
   published: boolean
+  /** A autoria do post de agora (o diálogo abre com ela). */
+  authorship?: StudioShareAuthorship | null
   playId?: string
   muralUrl?: string
   playUrl?: string
@@ -87,6 +150,8 @@ export interface StudioShareStatus {
   /** O link guarda versões (o histórico aparece no diálogo). */
   history?: boolean
   unchanged?: boolean
+  /** O mural do post de agora (o `id` de um {@link StudioShareWall}), quando o host sabe. */
+  wall?: string
 }
 
 /**
@@ -121,6 +186,12 @@ export interface StudioShareAdapter {
   /** Mostra a opção escondida "Publicar como jogo novo" (Estúdio Completo). */
   allowNewPost?: boolean
   /**
+   * Os murais em que a criança pode publicar (lote 17). Ausente = o diálogo de sempre (o adulto,
+   * a oficina ao vivo). Com dois ou mais, o diálogo mostra "Onde publicar"; com um só, usa o
+   * nome dele no título; leitura que falha = como sem `walls`.
+   */
+  walls?(signal?: AbortSignal): Promise<StudioShareWalls>
+  /**
    * Frase quando o jogo não mudou. Na aula o que vai ao Mural é o ENVIO, então a frase
    * pede para enviar a nova versão à equipe primeiro.
    */
@@ -151,6 +222,7 @@ export interface StudioShareAdapter {
    * preview. O HOST re-resolve a URL no servidor ao publicar (não confia no cliente).
    */
   presetCoverUrl?: string
+  apresentacaoDoModelo?: (nome: string) => string | null
   /**
    * Gera um rascunho CURTO (≤1 parágrafo, PT) via SERVIDOR (chave no servidor).
    * A política da família e a conexão opcional do responsável são resolvidas no servidor. Pode rejeitar/voltar vazio — o

@@ -107,6 +107,26 @@ describe('a janela da aba Investigar', () => {
     ])
   })
 
+  it('guarda o valor do começo de cada um (os Valores do jogo do Construtor)', () => {
+    const window = createInvestigationWindow()
+    window.getState().receive(reading([['pontos', '0']]))
+    window.getState().receive(
+      reading([
+        ['pontos', '30'],
+        ['chave', 'false'],
+      ]),
+    )
+    window.getState().receive(
+      reading([
+        ['pontos', '40'],
+        ['chave', 'true'],
+      ]),
+    )
+    expect(window.getState().starts).toEqual({ pontos: '0', chave: 'false' })
+    window.getState().clear()
+    expect(window.getState().starts).toEqual({})
+  })
+
   it('guarda o PRIMEIRO erro, com o quadro, as linhas e os valores daquele momento', () => {
     const window = createInvestigationWindow()
     window
@@ -133,5 +153,35 @@ describe('a janela da aba Investigar', () => {
     expect(sent).toEqual(['step'])
     forgetInvestigationWindow(instance)
     expect(investigationWindowFor(instance).getState().ready).toBe(false)
+  })
+})
+
+describe('a tabela da coleção (Inventor)', () => {
+  it('guarda a tabela anterior diferente e marca a lista como mudada', () => {
+    const janela = createInvestigationWindow()
+    const leitura = (vida: string) => ({
+      frame: 1,
+      paused: true,
+      canPause: true,
+      pauseLater: false,
+      error: null,
+      values: [
+        {
+          name: 'drones',
+          text: 'lista com 2 itens',
+          rows: { cols: ['vida'], items: [['3'], [vida]] },
+        },
+      ],
+    })
+    janela.getState().receive(leitura('3'))
+    expect(janela.getState().values[0]?.rowsBefore).toBeUndefined()
+    janela.getState().receive(leitura('0'))
+    const [drones] = janela.getState().values
+    expect(drones?.changed).toBe(true)
+    expect(drones?.rowsBefore?.items).toEqual([['3'], ['3']])
+    // Pausado, a mesma leitura chega de novo: a anterior diferente continua valendo.
+    janela.getState().receive(leitura('0'))
+    expect(janela.getState().values[0]?.changed).toBe(false)
+    expect(janela.getState().values[0]?.rowsBefore?.items).toEqual([['3'], ['3']])
   })
 })

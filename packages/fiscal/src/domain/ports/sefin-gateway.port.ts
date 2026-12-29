@@ -27,9 +27,16 @@ export type EmitResult =
    */
   | { kind: 'duplicate'; accessKey: string; dpsXml: string }
 
+export interface DpsDispatch {
+  /** Exact signed bytes durably recorded before an earlier attempt, if any. */
+  preparedXml?: string
+  /** Must commit before any network POST; false means the claim no longer authorizes sending. */
+  beforeSend(xml: string): Promise<boolean>
+}
+
 export interface SefinNacionalGateway {
   /** Monta, assina e envia a DPS (síncrono). Lança em erro de rede/5xx (re-tentável). */
-  emitDps(input: EmitDpsInput): Promise<EmitResult>
+  emitDps(input: EmitDpsInput, dispatch?: DpsDispatch): Promise<EmitResult>
   /** Recupera a chave da NFS-e gerada a partir do Id da DPS (resposta ambígua). */
   findNfseByDpsId(dpsId: string): Promise<{ accessKey: string } | null>
   /** Evento de cancelamento e101101. Lança em erro de rede/5xx. */

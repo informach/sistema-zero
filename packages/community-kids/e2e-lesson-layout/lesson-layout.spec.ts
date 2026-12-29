@@ -62,22 +62,41 @@ test('compact objectives preserve creation height and expanded overflow remains 
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   const tool = page.locator('[data-panel-id="lesson-tool"]')
-  const objectives = tool.locator('.sz-lesson-objectives')
+  const objectives = tool.locator('.kz-objetivos')
   const toggle = objectives.locator('button[aria-expanded]')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  expect((await objectives.boundingBox())!.height).toBeLessThan(110)
+  // Ao lado da aula, três linhas: o título com a conta, a barra do que já passou e o botão de verificar.
+  expect((await objectives.boundingBox())!.height).toBeLessThan(200)
   const viewport = tool.locator('.isolate.overflow-hidden').first()
+  // Com duas colunas a mesa acompanha a janela (26rem a 36rem). Ao expandir,
+  // o editor continua com o espaço de trabalho inteiro, mesmo com a lista aberta.
+  const blocos = viewport.locator('.blocklySvg').first()
+  await expect(blocos).toBeVisible({ timeout: 30_000 })
+  for (const [height, esperado] of [
+    [800, 416],
+    [1200, 576],
+    [900, 432],
+  ] as const) {
+    await page.setViewportSize({ width: 1440, height })
+    await expect.poll(async () => (await viewport.boundingBox())?.height).toBe(esperado)
+    await expect(blocos).toBeVisible()
+  }
   const normalHeight = (await viewport.boundingBox())!.height
-  expect(normalHeight).toBeGreaterThanOrEqual(576)
   await toggle.click()
-  await expect(objectives.getByText('Revele o personagem tocado.', { exact: true })).toBeVisible()
+  await expect(objectives.getByText('Revele o personagem tocado.')).toBeVisible()
   expect((await viewport.boundingBox())!.height).toBe(normalHeight)
   await toggle.click()
   await page.getByRole('button', { name: 'Expandir', exact: true }).click()
   const expandedHeight = (await viewport.boundingBox())!.height
   await page.screenshot({ path: testInfo.outputPath('expanded-compact.png') })
   await toggle.click()
-  expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(Math.min(384, 450))
+  expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(576)
+  await page.setViewportSize({ width: 1366, height: 840 })
+  expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(576)
+  expect(
+    (await objectives.locator('.kz-objetivos__miolo').boundingBox())!.height,
+  ).toBeLessThanOrEqual(120)
+  await page.setViewportSize({ width: 1440, height: 900 })
   await toggle.click()
   expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(expandedHeight - 1)
   await page.setViewportSize({ width: 844, height: 390 })
@@ -87,7 +106,12 @@ test('compact objectives preserve creation height and expanded overflow remains 
   expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(195)
   await objectives.locator('.sz-lesson-objectives-action').scrollIntoViewIfNeeded()
   await expect(objectives.locator('.sz-lesson-objectives-action')).toBeVisible()
+  // Numa linha só, a barra do que já passou cabe inteira na janela.
+  const progresso = (await objectives.locator('.kz-objetivos__barra').boundingBox())!
+  expect(progresso.x + progresso.width).toBeLessThanOrEqual(844)
   await page.screenshot({ path: testInfo.outputPath('expanded-low-window.png') })
+  // A lista abre por cima do trabalho: fechada, os botões do alto voltam a ficar livres.
+  await toggle.click()
   await page.getByRole('button', { name: 'Reduzir', exact: true }).click()
 })
 

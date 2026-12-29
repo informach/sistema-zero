@@ -1,0 +1,167 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-14",
+  "title": "Missão de encerramento",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: As figurinhas do álbum\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Antes de publicar\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O filtro faz as mesmas perguntas para cada item, e só entra quem responde sim a todas, como as figurinhas do Dedé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o filtro. Conte só as observações reais sem repetição.",
+                "hints": [
+                  "Faça as mesmas duas perguntas a cada ficha: é ave real? É a primeira vez?",
+                  "Ensaio e repetição ficam fora por motivos diferentes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "filtro",
+                  "historia": "No último dia, o Dedé abriu os pacotinhos de figurinhas do álbum da reserva. “Tomara que venha a onça!” Ele quer saber quantas vão para o álbum. Ele usa um filtro com duas perguntas, feitas para cada figurinha, uma de cada vez: ela é deste álbum? E eu ainda não tenho? Só entra quem responde sim às duas. São cinco figurinhas: a onça, que ele ainda não tem; o tucano, que já está colado; um jogador de futebol, de outro álbum; o sapo, novinho; e o tucano de novo. Vá com ele, uma por uma, e faça o joinha para cada figurinha que entra no álbum. Entram a onça e o sapo: duas figurinhas. Repare que o jogador e os tucanos ficaram de fora, mas por motivos diferentes. Qual é o motivo de cada um? O jogador é de outro álbum. O tucano já estava colado.",
+                  "titulo": "As figurinhas do álbum",
+                  "quadro": "Uma decisão para cada registro.",
+                  "grupos": [
+                    {
+                      "nome": "1 · Ave real, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "2 · Ensaio, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "3 · Ave real, repetida",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "4 · Ave real, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "filtro",
+                  "planos": [[1, 0, 0, 1]],
+                  "ajuste": "Faça as duas perguntas do filtro com o registro 1.",
+                  "tente": "O primeiro registro está certo. Na ficha marcada, pergunte: é ave real? Já apareceu antes?",
+                  "explanation": "O filtro deixou duas observações. Cada registro passou pelas mesmas perguntas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes de publicar, confira o número, a permissão da imagem e o crédito de quem fez, como na notícia da gincana.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o boletim final com a contagem revisada e uma imagem autorizada.",
+                "hints": [
+                  "Use o total que passou pelo filtro.",
+                  "Só uma das imagens tem autorização com autoria conhecida."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "boletim",
+                  "historia": "Para fechar a expedição, a turma vai publicar no mural da escola uma notícia da gincana. O rascunho ficou assim: a manchete diz que a turma achou trinta pegadas, mas essa conta incluiu as repetidas; a foto mostra o rosto de um visitante que ninguém consultou; e a ilustração do tatu não diz quem desenhou. “Ficou lindo, pode publicar!” Calma, Zappy: antes, vale fazer três conferências: o número passou pelo filtro? A imagem tem permissão? O crédito diz quem fez? Olhe o rascunho e aponte um problema. Agora pense: qual dos três problemas pode prejudicar uma pessoa de verdade? Por quê? Repare que um boletim bom não é só bonito: ele é conferido, respeita quem aparece e reconhece quem fez. Agora é a sua vez: confira a contagem. Leia os registros. Envie a imagem autorizada e dê o crédito.",
+                  "titulo": "Antes de publicar",
+                  "quadro": "Antes de publicar, confira o número, a imagem e o crédito.",
+                  "grupos": [
+                    {
+                      "nome": "Manchete",
+                      "opcoes": ["4 observações", "2 observações"]
+                    },
+                    {
+                      "nome": "Imagem",
+                      "opcoes": ["Desenho da turma", "Foto sem permissão"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Sem nome", "Arte da turma"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "boletim",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O boletim precisa usar o total revisado. Ensaio e duplicação não contam.",
+                  "tente": "A manchete usa o total revisado. Agora a imagem e o crédito: há permissão? Quem fez aparece?",
+                  "explanation": "Boletim pronto! Você organizou dados, testou uma regra e publicou no mural simulado com cuidado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "As figurinhas do álbum",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Antes de publicar",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

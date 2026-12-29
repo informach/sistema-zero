@@ -5,6 +5,8 @@ import type { UserStatus } from '../user/user.status'
 /** Filtros da listagem admin (paginada). `q` casa em e-mail/nome (case-insensitive). */
 export interface ListUsersFilter {
   q?: string
+  /** E-mail normalizado, por igualdade antes da paginação. */
+  email?: string
   role?: UserRole
   status?: UserStatus
   /** Origem do cadastro (funnel/web/mobile/admin) — match exato. */
@@ -37,6 +39,7 @@ export interface UserRepository {
    * Persiste alterações com concorrência otimista: só grava se a `version` no
    * banco ainda for `expectedVersion`. Retorna `false` quando nenhuma linha casou
    * (conflito) — a aplicação traduz em `VersionConflictError` (409).
+   * Intenção de exclusão já preparada lança `AccountDeletionInProgressError`.
    */
   update(user: UserAggregate, expectedVersion: number): Promise<boolean>
   /**
@@ -45,16 +48,24 @@ export interface UserRepository {
    */
   markFirstSignIn(userId: string, at: Date): Promise<void>
   /**
-   * Cerca uma exclusão: bloqueia a conta e devolve TODOS os perfis, inclusive
-   * arquivados. Usa o mesmo advisory lock da criação de perfil.
+   * Protocolo de cascata LEGADO: recusa família/custódia canônica antes de qualquer
+   * efeito externo. Registra intenção durável, bloqueia a conta e devolve o escopo
+   * imutável de perfis, inclusive arquivados. Usa a trava da criação de perfil.
+   * A edição comum não cancela a intenção nem reativa a conta.
    */
   prepareDeletion(id: string): Promise<{ profileIds: string[] } | null>
+  /**
+   * Virada, lote V3b: o que `prepareDeletion` faria, só lendo (sem trava, sem bloquear, sem gravar
+   * a intenção): a mesma recusa e a mesma lista de perfis, arquivados inclusive.
+   */
+  readDeletionEligibility(id: string): Promise<{ profileIds: string[] } | null>
   /**
    * Recibo durável de uma exclusão já concluída. Distingue retry legítimo de um
    * UUID que nunca existiu e preserva os donos enumerados antes da cascata.
    */
   findDeletionReceipt(id: string): Promise<{ profileIds: string[] } | null>
   /**
+   * Cascata LEGADA, recusada para identidade familiar canônica.
    * Exclui FÍSICA e definitivamente o usuário e os dados auth-owned keyados nele
    * (refresh tokens, tokens de reset/OTP, handoffs de impersonação, perfis), numa
    * única transação. A trilha de auditoria (`audit_logs`) é PRESERVADA (compliance —

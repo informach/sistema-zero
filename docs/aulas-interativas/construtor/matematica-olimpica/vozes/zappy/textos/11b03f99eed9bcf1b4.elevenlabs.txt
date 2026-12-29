@@ -1,0 +1,3 @@
+[engaging, conversational voice] O gráfico mostra os livros lidos: 6 em março, 9 em abril e 14 em maio.
+
+Quantos livros foram lidos a mais em maio do que em março?

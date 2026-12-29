@@ -5,6 +5,8 @@ import type {
   OtpCodeRepository,
   OtpPurpose,
 } from '../../../domain/ports/otp-code-repository.port'
+import { UserNotActiveError } from '../../../domain/user/user.errors'
+import { lockActiveAccounts } from './account-deletion-state'
 import type { Database } from './db'
 import { otpCodes } from './schema'
 
@@ -18,12 +20,15 @@ export class DrizzleOtpCodeRepository implements OtpCodeRepository {
   constructor(private readonly db: Database) {}
 
   async create(input: CreateOtpCodeInput): Promise<void> {
-    await this.db.insert(otpCodes).values({
-      id: input.id,
-      userId: input.userId,
-      purpose: input.purpose,
-      codeHash: input.codeHash,
-      expiresAt: input.expiresAt,
+    await this.db.transaction(async (tx) => {
+      if (!(await lockActiveAccounts(tx, [input.userId]))) throw new UserNotActiveError()
+      await tx.insert(otpCodes).values({
+        id: input.id,
+        userId: input.userId,
+        purpose: input.purpose,
+        codeHash: input.codeHash,
+        expiresAt: input.expiresAt,
+      })
     })
   }
 
@@ -33,6 +38,7 @@ export class DrizzleOtpCodeRepository implements OtpCodeRepository {
     cooldownSeconds = 0,
   ): Promise<boolean> {
     return await this.db.transaction(async (tx) => {
+      if (!(await lockActiveAccounts(tx, [input.userId]))) return false
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`otp:${input.userId}:${input.purpose}`}, 0))`,
       )

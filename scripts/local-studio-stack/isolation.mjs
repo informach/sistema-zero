@@ -10,7 +10,7 @@ export const SERVICE_DIRECTORIES = {
   hub: 'hub',
   gateway: 'api-gateway',
   admin: 'admin',
-  community: 'community',
+  community: 'familia',
   kids: 'community-kids',
   'studio-runtime': 'studio-runtime',
 }

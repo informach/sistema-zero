@@ -5,6 +5,8 @@ export interface PaymentSnapshot {
   id: string
   status: string
   amountInCents: bigint
+  /** Soma das devoluções PARCIAIS liquidadas (0 sem nenhuma): a nota sai pelo valor líquido. */
+  partialRefundedInCents: bigint
   paidAt: Date | null
   customer: { name: string; email: string; document?: string } | null
   metadata: Record<string, unknown>

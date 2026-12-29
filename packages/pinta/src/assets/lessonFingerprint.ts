@@ -6,7 +6,7 @@ import { pintaAssetToWire } from './wire'
 
 const record = (raw: unknown): raw is Record<string, unknown> =>
   raw !== null && typeof raw === 'object' && !Array.isArray(raw)
-const metadata = new Set(['name', 'createdAt', 'updatedAt'])
+const metadata = new Set(['name', 'title', 'createdAt', 'updatedAt'])
 
 /** Only known asset boundaries lose metadata. Object/layer/rule names remain authored data. */
 function content(item: Record<string, unknown>): Record<string, unknown> {

@@ -1,0 +1,391 @@
+[upbeat, welcoming voice] Oi! O jogo da Chave do Farol ganhou um laguinho! No meio da água tem uma pedra com um sino, e para chegar lá existe uma ponte levadiça, ao lado de uma alavanca. Só que essa ponte é apressada.
+
+[engaging, energetic, conversational voice] Para andar, segure uma das setas do canto de baixo do jogo. No computador, você também pode clicar no jogo e usar as setas do teclado.
+
+[interested, animated voice] Olha aqui: com a seta da direita, o personagem anda para a direita.
+
+[curious] E o que acontece quando ele encosta na alavanca?
+
+[engaging, energetic, conversational voice] Isso eu deixo para você descobrir. Repare também no aviso aqui em cima: ele diz o que fazer na partida.
+
+[engaging, energetic, conversational voice] O farol continua como antes: com a chave, ele acende. E, para começar outra partida, toque na tecla R.
+
+[upbeat, encouraging voice] Explore o laguinho. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Olha, aqui está o Passo a passo do projeto. Nele estão os passos para montar o seu jogo nas duas aulas, com os blocos que você vai usar e o lugar de cada um. Por isso, se você esquecer algum passo, é só voltar aqui e abrir o material.
+
+[upbeat, encouraging voice] Se quiser, você pode ler aqui mesmo. E, se preferir, também pode clicar em Baixar para guardar o material e consultar onde quiser.
+
+[confident, clear, unhurried voice] Agora clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um jogo também sabe esperar. Ele pode contar alguns segundos e, quando o tempo acaba, fazer alguma coisa sozinho, sem ninguém apertar nada. É como um relógio dentro do jogo.
+
+[engaging, energetic, conversational voice] Sabe quando você espera o semáforo de pedestre abrir? Ele conta um tempo e troca de cor sozinho, sem ninguém mexer nele.
+
+[engaging, energetic, conversational voice] No seu jogo, a ponte tem uma alavanca e um relógio que conta 4 segundos.
+
+[engaging, energetic, conversational voice] E o jogo precisa lembrar se a ponte está baixada, como quem anota num papelzinho. Ele guarda isso numa variável chamada ponteAberta: verdadeiro quando a ponte está baixada, falso quando ela está levantada.
+
+[curious] E quando é que o relógio da ponte começa a contar?
+
+[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+
+[upbeat, encouraging voice] Agora você vai investigar o que acontece com a ponte enquanto o relógio conta, quando ele começa na alavanca e quando começa junto com a partida. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Aqui no seu jogo, clique em Rodar de novo, no alto do Estúdio, e leve o personagem até a alavanca, na areia, ao lado da ponte. Tá vendo? Ele encosta na alavanca e nada acontece, porque o encontro com a alavanca ainda não tem nenhuma reação.
+
+[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? A alavanca baixava a ponte, e ponteAberta virava verdadeiro. Agora a gente vai fazer isso no seu jogo!
+
+[engaging, energetic, conversational voice] Primeiro, o jogo precisa de um lugar para lembrar se a ponte está baixada. É como anotar num papelzinho: verdadeiro quando a ponte está baixada, falso quando ela está levantada. Esse lugar é a variável ponteAberta, e ela nasce quando o jogo começa.
+
+[confident, clear, unhurried voice] Por isso, encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer. Deixe à vista o fim dela: o último bloco é o que cria o sprite alavanca.
+
+[confident, clear, unhurried voice] Abra Programação e depois Variáveis, e pegue o bloco Criar variável.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo do bloco que cria o sprite alavanca.
+
+[engaging, energetic, conversational voice] É este bloco que cria ponteAberta quando o jogo começa.
+
+[confident, clear, unhurried voice] Repare: ele chega com o nome contador. Clique em contador e escreva ponteAberta, tudo junto e com o A maiúsculo.
+
+[engaging, energetic, conversational voice] Agora o valor. Ele chega com o número 0, mas ponteAberta guarda verdadeiro ou falso.
+
+[confident, clear, unhurried voice] Abra Programação e depois Lógica e Se, e pegue o bloco verdadeiro.
+
+[confident, clear, unhurried voice] Solte em cima do 0. Depois clique em verdadeiro e escolha falso, porque toda partida começa com a ponte levantada.
+
+[engaging, energetic, conversational voice] Agora o encontro com a alavanca. Os encontros ficam na área Quando acontecer. Encontre essa área.
+
+[confident, clear, unhurried voice] Lá dentro, o último evento é o da tecla R, que recomeça a partida. O encontro novo vai logo abaixo dele, fora do fazer dele. Deixe esse espaço à vista.
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Colisões e depois Encostar e bloquear, e pegue o bloco Quando o sprite começar a encostar no sprite.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo do evento da tecla R. Não coloque um evento dentro do outro.
+
+[confident, clear, unhurried voice] Repare: o bloco chega com os nomes jogador e inimigo. Clique em jogador e escolha personagem.
+
+[confident, clear, unhurried voice] Depois clique em inimigo e escolha alavanca.
+
+[engaging, energetic, conversational voice] É este bloco que percebe quando o personagem chega à alavanca.
+
+[engaging, energetic, conversational voice] Agora a reação, que é o que você viu na experiência: a alavanca desce, a ponte baixa e ponteAberta vira verdadeiro. Ela vai no espaço ao lado da palavra fazer, dentro do encontro novo. Deixe esse espaço à vista.
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Sprites e depois Criar e trocar aparência, e pegue o bloco Trocar imagem do sprite.
+
+[confident, clear, unhurried voice] Arraste e solte no espaço ao lado de fazer.
+
+[engaging, energetic, conversational voice] É este bloco que troca a imagem da alavanca pela alavanca abaixada.
+
+[confident, clear, unhurried voice] Repare: ele chega com heroi em dois lugares. Clique no primeiro heroi e escolha alavanca.
+
+[confident, clear, unhurried voice] Depois clique no segundo heroi e escolha a imagem alavanca baixo.
+
+[engaging, energetic, conversational voice] Logo abaixo vai a troca da ponte.
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Sprites e depois Criar e trocar aparência, e pegue outro bloco Trocar imagem do sprite.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo da troca da alavanca.
+
+[confident, clear, unhurried voice] Clique no primeiro heroi e escolha ponte.
+
+[confident, clear, unhurried voice] Depois clique no segundo heroi e escolha a imagem ponte baixada.
+
+[engaging, energetic, conversational voice] Agora o papelzinho: ponteAberta vira verdadeiro. Esse bloco vai logo abaixo da troca da ponte.
+
+[confident, clear, unhurried voice] Abra Programação e depois Variáveis, e pegue o bloco Alterar variável para.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo da troca da ponte.
+
+[confident, clear, unhurried voice] Repare: ele chega com contador. Clique em contador e escolha ponteAberta.
+
+[engaging, energetic, conversational voice] É este bloco que anota no papelzinho que a ponte agora está baixada.
+
+[confident, clear, unhurried voice] Abra Programação e depois Lógica e Se, e pegue outro bloco verdadeiro.
+
+[confident, clear, unhurried voice] Solte em cima do 1 e deixe verdadeiro.
+
+[curious] Por que aqui fica verdadeiro, se lá em Ao iniciar ficou falso?
+
+[engaging, energetic, conversational voice] Porque cada um vale num momento. Em Ao iniciar, a partida começa com a ponte levantada. Aqui, o personagem acabou de puxar a alavanca, e a ponte baixou.
+
+[engaging, energetic, conversational voice] Por último, o aviso. Ele vai logo abaixo do bloco de ponteAberta, ainda dentro do encontro.
+
+[confident, clear, unhurried voice] Abra Programação e depois Variáveis, e pegue outro bloco Alterar variável para.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo do bloco de ponteAberta.
+
+[confident, clear, unhurried voice] Clique em contador e escolha aviso.
+
+[engaging, energetic, conversational voice] O valor vem com um número, mas o aviso é uma mensagem. Por isso, troque o número por um texto.
+
+[confident, clear, unhurried voice] Abra Programação e depois Valores, e pegue o bloco texto.
+
+[confident, clear, unhurried voice] Solte em cima do número.
+
+[confident, clear, unhurried voice] Repare: o texto chega com Olá. Clique em Olá, apague e escreva: A ponte baixou! Atravesse antes que ela suba.
+
+[upbeat, encouraging voice] Agora vamos testar! Clique em Rodar de novo mais uma vez e leve o personagem até a alavanca.
+
+[interested, animated voice] Olha só: a alavanca desce, a ponte baixa e o aviso muda!
+
+[engaging, energetic, conversational voice] A ponte ainda não sobe sozinha, e ainda não dá para atravessar. Isso vem nas próximas partes.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: no fim de Ao iniciar está Criar variável ponteAberta com valor falso, e no encontro do personagem com a alavanca estão as duas trocas de imagem, ponteAberta verdadeiro e o aviso novo.
+
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Aqui no seu jogo, clique em Rodar de novo, no alto do Estúdio, leve o personagem até a alavanca e espere. Tá vendo? A ponte baixa e fica baixada para sempre, porque nada no seu jogo conta o tempo para ela subir.
+
+[engaging, energetic, conversational voice] Lembra da experiência da terceira parte desta aula? O relógio contava 4 segundos desde a puxada, e aí a ponte subia sozinha. E, quando o relógio começava junto com a partida, ele contava uma vez só. Agora a gente vai montar esse relógio no seu jogo!
+
+[engaging, energetic, conversational voice] No Estúdio, o relógio é um bloco que sabe esperar: ele espera alguns segundos e só depois faz o que está dentro dele. Como o relógio tem que começar a cada puxada, ele vai dentro do encontro com a alavanca, logo abaixo do aviso.
+
+[confident, clear, unhurried voice] Encontre esse encontro na área Quando acontecer e deixe à vista o lugar logo abaixo do último bloco dele, o bloco que muda o aviso.
+
+[confident, clear, unhurried voice] Abra Programação e depois Repetições, e pegue o bloco depois de segundos.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo do bloco que muda o aviso, ainda dentro do encontro com a alavanca.
+
+[engaging, energetic, conversational voice] É este bloco que faz o papel do relógio da experiência.
+
+[confident, clear, unhurried voice] Repare: ele chega com o número 1. Clique no 1 e troque por 4.
+
+[engaging, energetic, conversational voice] Tudo o que ficar dentro do fazer desse bloco acontece só quando os 4 segundos acabam. E o que tem que acontecer é desfazer o que a alavanca fez: a alavanca volta para cima, a ponte sobe e ponteAberta volta a falso.
+
+[confident, clear, unhurried voice] Deixe à vista o espaço ao lado da palavra fazer, dentro do depois de 4 segundos.
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Sprites e depois Criar e trocar aparência, e pegue o bloco Trocar imagem do sprite.
+
+[confident, clear, unhurried voice] Arraste e solte no espaço ao lado de fazer, dentro do depois de 4 segundos.
+
+[confident, clear, unhurried voice] Clique no primeiro heroi e escolha alavanca.
+
+[confident, clear, unhurried voice] Depois clique no segundo heroi e escolha a imagem alavanca cima.
+
+[engaging, energetic, conversational voice] Logo abaixo, ainda dentro do depois de 4 segundos, vai a troca da ponte.
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Sprites e depois Criar e trocar aparência, e pegue outro bloco Trocar imagem do sprite.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo da troca da alavanca.
+
+[confident, clear, unhurried voice] Clique no primeiro heroi e escolha ponte.
+
+[confident, clear, unhurried voice] Depois clique no segundo heroi e escolha a imagem ponte levantada.
+
+[engaging, energetic, conversational voice] Agora o papelzinho volta a falso. O bloco vai logo abaixo da troca da ponte.
+
+[confident, clear, unhurried voice] Abra Programação e depois Variáveis, e pegue o bloco Alterar variável para.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo da troca da ponte.
+
+[confident, clear, unhurried voice] Clique em contador e escolha ponteAberta.
+
+[engaging, energetic, conversational voice] É este bloco que anota que a ponte voltou a ficar levantada.
+
+[confident, clear, unhurried voice] Abra Programação e depois Lógica e Se, e pegue o bloco verdadeiro.
+
+[confident, clear, unhurried voice] Solte em cima do 1. Depois clique em verdadeiro e escolha falso.
+
+[engaging, energetic, conversational voice] Por último, o aviso. Ele vai logo abaixo do bloco de ponteAberta, ainda dentro do depois de 4 segundos.
+
+[confident, clear, unhurried voice] Abra Programação e depois Variáveis, e pegue outro bloco Alterar variável para.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo do bloco de ponteAberta.
+
+[confident, clear, unhurried voice] Clique em contador e escolha aviso.
+
+[confident, clear, unhurried voice] Abra Programação e depois Valores, e pegue o bloco texto.
+
+[confident, clear, unhurried voice] Solte em cima do número.
+
+[confident, clear, unhurried voice] Clique em Olá, apague e escreva: A ponte subiu. Puxe a alavanca de novo.
+
+[upbeat, encouraging voice] Agora vamos testar! Clique em Rodar de novo mais uma vez e leve o personagem até a alavanca, na areia, ao lado da ponte.
+
+[engaging, energetic, conversational voice] A alavanca desceu e a ponte baixou. Agora espere, sem mexer em nada, e conte comigo: um, dois, três, quatro.
+
+[interested, animated voice] Olha só: a ponte sobe sozinha, a alavanca volta para cima e o aviso muda!
+
+[curious] E se eu encostar na alavanca de novo?
+
+[engaging, energetic, conversational voice] A ponte baixa outra vez, e o relógio começa a contar de novo, como na experiência.
+
+[upbeat, encouraging voice] Saia de cima da alavanca e encoste nela de novo. Repare: a ponte baixou outra vez.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: dentro do encontro com a alavanca, logo abaixo do aviso, está o depois de 4 segundos, e dentro dele estão as duas trocas de imagem de volta, ponteAberta falso e o aviso novo.
+
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Aqui no seu jogo, clique em Rodar de novo, no alto do Estúdio, leve o personagem até a alavanca e vá logo para a ponte. Tá vendo? Ele encosta na ponte baixada e nada acontece, porque o encontro com a ponte ainda não faz nenhuma pergunta.
+
+[engaging, energetic, conversational voice] Lembra da experiência da terceira parte desta aula? A ponte só deixava passar enquanto estava baixada. Por isso, na ponte, a pergunta é: ponteAberta é verdadeiro? Com o sim, o personagem atravessa e o sino toca. Com o não, o aviso pede para puxar a alavanca. Agora a gente vai montar essa pergunta no seu jogo!
+
+[engaging, energetic, conversational voice] Primeiro, o jogo precisa perceber quando o personagem chega à ponte. Chegar à ponte é um encontro, como chegar à alavanca.
+
+[confident, clear, unhurried voice] Encontre a área Quando acontecer. Lá dentro está o encontro com a alavanca. O encontro novo vai logo abaixo dele, fora do fazer dele. Deixe esse espaço à vista.
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Colisões e depois Encostar e bloquear, e pegue o bloco Quando o sprite começar a encostar no sprite.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo do encontro com a alavanca. Não coloque um encontro dentro do outro.
+
+[confident, clear, unhurried voice] Repare: o bloco chega com os nomes jogador e inimigo. Clique em jogador e escolha personagem.
+
+[confident, clear, unhurried voice] Depois clique em inimigo e escolha ponte.
+
+[engaging, energetic, conversational voice] É este bloco que percebe quando o personagem chega à ponte.
+
+[engaging, energetic, conversational voice] Agora, dentro desse encontro, a ponte vai fazer a pergunta. Ela vai no espaço ao lado da palavra fazer. Deixe esse espaço à vista.
+
+[engaging, energetic, conversational voice] Uma pergunta de sim ou não, que ajuda o jogo a decidir, se chama condição. Quem faz uma condição no seu jogo é o bloco Se.
+
+[confident, clear, unhurried voice] Abra Programação e depois Lógica e Se, e pegue o bloco Se.
+
+[confident, clear, unhurried voice] Arraste e solte no espaço ao lado de fazer.
+
+[engaging, energetic, conversational voice] É este bloco que faz a pergunta da ponte.
+
+[confident, clear, unhurried voice] Repare: o Se chega com uma pergunta pronta, x maior que 0. Não é isso que a ponte precisa perguntar.
+
+[confident, clear, unhurried voice] Por isso, segure essa pergunta pelo sinal de maior e arraste até a lixeira, no canto de baixo, à direita, do espaço dos blocos.
+
+[confident, clear, unhurried voice] Agora o lugar ao lado de Se ficou vazio. É ali que vai a pergunta certa.
+
+[engaging, energetic, conversational voice] A pergunta certa é sobre ponteAberta. O bloco que traz o que ponteAberta guarda se chama valor da variável.
+
+[confident, clear, unhurried voice] Abra Programação e depois Valores, e pegue o bloco valor da variável.
+
+[confident, clear, unhurried voice] Arraste e solte no lugar vazio ao lado de Se.
+
+[confident, clear, unhurried voice] Repare: esse bloco chega com x. Clique no x e escolha ponteAberta.
+
+[engaging, energetic, conversational voice] Pronto: agora o Se pergunta se ponteAberta é verdadeiro. Ou seja: a ponte está baixada?
+
+[engaging, energetic, conversational voice] No bloco Se, cada resposta tem o seu espaço. A resposta do sim fica no espaço do então.
+
+[engaging, energetic, conversational voice] Agora a resposta do sim, que roda quando a ponte está baixada: o personagem vai para cima da pedra. Ela vai no espaço do então. Deixe esse espaço à vista.
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Movimento e depois Posição e tamanho, e pegue o bloco Mudar a posição do sprite.
+
+[confident, clear, unhurried voice] Arraste e solte dentro do então.
+
+[engaging, energetic, conversational voice] É este bloco que leva o personagem para cima da pedra.
+
+[confident, clear, unhurried voice] Repare: ele chega com jogador. Clique em jogador e escolha personagem.
+
+[confident, clear, unhurried voice] Clique no 0 depois de x e troque por 96.
+
+[confident, clear, unhurried voice] Depois clique no 0 depois de y e troque por 240. Esse é o lugar em cima da pedra.
+
+[engaging, energetic, conversational voice] Logo abaixo, ainda dentro do então, vai a troca do sino.
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Sprites e depois Criar e trocar aparência, e pegue o bloco Trocar imagem do sprite.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo do bloco que muda a posição.
+
+[confident, clear, unhurried voice] Clique no primeiro heroi e escolha sino.
+
+[confident, clear, unhurried voice] Depois clique no segundo heroi e escolha a imagem pedra do sino tocando.
+
+[upbeat, encouraging voice] Agora vamos testar! Clique em Rodar de novo mais uma vez, puxe a alavanca e vá logo para a ponte.
+
+[interested, animated voice] Olha só: o personagem atravessa, e o sino toca!
+
+[upbeat, encouraging voice] Agora toque na tecla R, puxe a alavanca e espere a ponte subir antes de ir até ela.
+
+[engaging, energetic, conversational voice] Conte comigo, bem devagar: um, dois, três, quatro. A ponte subiu. Agora vá até a ponte.
+
+[interested, animated voice] Desta vez, ele fica na margem. Só que o aviso ainda não conta o que aconteceu, nem quando ele atravessa. Isso fica para a próxima parte.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: o encontro do personagem com a ponte tem o Se com ponteAberta, e dentro do então estão a mudança de posição e a troca do sino.
+
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Aqui no seu jogo, clique em Rodar de novo, no alto do Estúdio, e vá direto à ponte, sem puxar a alavanca. Tá vendo? O personagem fica na margem, mas o aviso continua igual, porque a pergunta da ponte ainda não tem a resposta do não. E, quando ele atravessa, o aviso também não comemora. Agora o aviso vai contar as duas respostas!
+
+[confident, clear, unhurried voice] Na área Quando acontecer, deixe à vista o encontro com a ponte e o Se que está dentro dele.
+
+[engaging, energetic, conversational voice] Primeiro, o aviso do sim. Ele vai logo abaixo da troca do sino, ainda dentro do então. Deixe esse lugar à vista.
+
+[confident, clear, unhurried voice] Abra Programação e depois Variáveis, e pegue o bloco Alterar variável para.
+
+[confident, clear, unhurried voice] Arraste e solte logo abaixo da troca do sino.
+
+[confident, clear, unhurried voice] Clique em contador e escolha aviso.
+
+[confident, clear, unhurried voice] Abra Programação e depois Valores, e pegue o bloco texto.
+
+[confident, clear, unhurried voice] Solte em cima do número.
+
+[confident, clear, unhurried voice] Clique em Olá, apague e escreva: Você atravessou e tocou o sino!
+
+[engaging, energetic, conversational voice] Para a resposta do não, o Se tem outro espaço, o senão. Só que o Se chega sem o senão, e você vai abrir esse espaço agora.
+
+[interested, animated voice] Olha aqui, na linha de baixo do bloco Se: tem dois sinais de mais. O primeiro fica antes de senão se, e o segundo fica antes da palavra senão, no fim da linha.
+
+[confident, clear, unhurried voice] Clique no segundo sinal de mais. Não clique no primeiro.
+
+[confident, clear, unhurried voice] Repare: apareceu o espaço do senão.
+
+[engaging, energetic, conversational voice] Agora a resposta do não, que roda quando a ponte está levantada. Ela vai no espaço do senão. Deixe esse espaço à vista.
+
+[confident, clear, unhurried voice] Abra Programação e depois Variáveis, e pegue outro bloco Alterar variável para.
+
+[confident, clear, unhurried voice] Arraste e solte dentro do senão.
+
+[confident, clear, unhurried voice] Clique em contador e escolha aviso.
+
+[confident, clear, unhurried voice] Abra Programação e depois Valores, e pegue outro bloco texto.
+
+[confident, clear, unhurried voice] Solte em cima do número.
+
+[confident, clear, unhurried voice] Clique em Olá, apague e escreva: A ponte está levantada. Puxe a alavanca primeiro.
+
+[upbeat, encouraging voice] Agora vamos testar três casos! Clique em Rodar de novo mais uma vez e vá direto à ponte, sem puxar a alavanca.
+
+[interested, animated voice] Repare: ele não atravessa, e o aviso pede para puxar a alavanca.
+
+[upbeat, encouraging voice] Toque na tecla R, puxe a alavanca e vá logo para a ponte.
+
+[interested, animated voice] Olha só: o personagem atravessa, e o sino toca!
+
+[upbeat, encouraging voice] Toque na tecla R de novo, puxe a alavanca e espere a ponte subir antes de ir até ela.
+
+[engaging, energetic, conversational voice] Conte comigo, bem devagar: um, dois, três, quatro. A ponte subiu. Agora vá até a ponte.
+
+[interested, animated voice] Desta vez, ele fica na margem, e o aviso diz que a ponte está levantada.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: o encontro do personagem com a ponte tem o Se com ponteAberta, dentro do então estão a mudança de posição, a troca do sino e o aviso de sucesso, e dentro do senão está o aviso da ponte levantada.
+
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Pronto, você programou uma ponte com relógio: ela baixa com a alavanca, espera 4 segundos, sobe sozinha e só deixa atravessar a tempo!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar na ponte. Quando aparecer Projeto enviado!, clique em Próxima parte.

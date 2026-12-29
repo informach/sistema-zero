@@ -1,0 +1,585 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 202,
+      "y": 136,
+      "escala": 1.11
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1688,
+      "y": 231,
+      "escala": 0.96
+    },
+    {
+      "id": "zappy",
+      "x": 432,
+      "y": 226,
+      "escala": 0.61,
+      "de": "Qual parece mais barata",
+      "ate": "tem mais um número"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-trio",
+      "id": "trio",
+      "x": 513,
+      "y": 234,
+      "escala": 1.18,
+      "ate": "Ela achou a mesma caixa"
+    },
+    {
+      "arte": "clube-vila-loja-a",
+      "id": "loja-a",
+      "x": 518,
+      "y": 122,
+      "escala": 1,
+      "de": "Ela achou a mesma caixa",
+      "ate": "Vamos juntar"
+    },
+    {
+      "arte": "clube-vila-custo-10",
+      "id": "custo-10",
+      "x": 594,
+      "y": 498,
+      "escala": 1,
+      "de": "Na loja A custa",
+      "ate": "Vamos juntar"
+    },
+    {
+      "arte": "clube-vila-frete-6",
+      "id": "frete-6",
+      "x": 531,
+      "y": 617,
+      "escala": 1,
+      "de": "tem mais um número",
+      "ate": "Vamos juntar",
+      "mover": [
+        {
+          "em": {
+            "fala": "tem mais um número",
+            "offset": 0.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 531,
+          "y": 602,
+          "duracao": 0.51,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-loja-a",
+      "id": "volta-a",
+      "x": 518,
+      "y": 102,
+      "escala": 1,
+      "de": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-custo-10",
+      "id": "custa-a",
+      "x": 594,
+      "y": 478,
+      "escala": 1,
+      "de": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-frete-6",
+      "id": "entrega-a",
+      "x": 531,
+      "y": 582,
+      "escala": 1,
+      "de": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-total-16",
+      "id": "final-a",
+      "x": 523,
+      "y": 749,
+      "escala": 1,
+      "de": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-loja-b",
+      "id": "loja-b",
+      "x": 1002,
+      "y": 122,
+      "escala": 1,
+      "de": "Ela achou a mesma caixa",
+      "ate": "Vamos juntar"
+    },
+    {
+      "arte": "clube-vila-custo-14",
+      "id": "custo-14",
+      "x": 1078,
+      "y": 498,
+      "escala": 1,
+      "de": "e na loja B custa",
+      "ate": "Vamos juntar"
+    },
+    {
+      "arte": "clube-vila-frete-0",
+      "id": "frete-0",
+      "x": 1015,
+      "y": 617,
+      "escala": 1,
+      "de": "a loja B entrega",
+      "ate": "Vamos juntar",
+      "mover": [
+        {
+          "em": {
+            "fala": "a loja B entrega",
+            "offset": 0.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1015,
+          "y": 602,
+          "duracao": 0.51,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-loja-b",
+      "id": "volta-b",
+      "x": 1002,
+      "y": 102,
+      "escala": 1,
+      "de": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-custo-14",
+      "id": "custa-b",
+      "x": 1078,
+      "y": 478,
+      "escala": 1,
+      "de": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-frete-0",
+      "id": "entrega-b",
+      "x": 1015,
+      "y": 582,
+      "escala": 1,
+      "de": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-total-14",
+      "id": "final-b",
+      "x": 1007,
+      "y": 749,
+      "escala": 1,
+      "de": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-lojas",
+      "id": "lojas",
+      "x": 449,
+      "y": 167,
+      "escala": 1,
+      "de": "Vamos juntar",
+      "ate": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-soma-6",
+      "id": "soma-6",
+      "x": 985,
+      "y": 331,
+      "escala": 1,
+      "de": "mais seis Conte",
+      "ate": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-soma-0",
+      "id": "soma-0",
+      "x": 985,
+      "y": 460,
+      "escala": 1,
+      "de": "A loja B continua",
+      "ate": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-pista-fichas",
+      "id": "pista-fichas",
+      "x": 532,
+      "y": 665,
+      "escala": 1,
+      "de": "Conte comigo",
+      "ate": "Agora com tudo junto"
+    },
+    {
+      "arte": "clube-vila-conta-10",
+      "id": "partida",
+      "x": 1251,
+      "y": 674,
+      "escala": 0.87,
+      "de": "Conte comigo",
+      "ate": "onze",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passo-0",
+      "x": 542,
+      "y": 677,
+      "escala": 0.97,
+      "de": "onze",
+      "ate": "Agora com tudo junto",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-conta-11",
+      "id": "contagem-0",
+      "x": 1251,
+      "y": 674,
+      "escala": 0.87,
+      "de": "onze",
+      "ate": "doze",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passo-1",
+      "x": 661,
+      "y": 677,
+      "escala": 0.97,
+      "de": "doze",
+      "ate": "Agora com tudo junto",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-conta-12",
+      "id": "contagem-1",
+      "x": 1251,
+      "y": 674,
+      "escala": 0.87,
+      "de": "doze",
+      "ate": "treze",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passo-2",
+      "x": 780,
+      "y": 677,
+      "escala": 0.97,
+      "de": "treze",
+      "ate": "Agora com tudo junto",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-conta-13",
+      "id": "contagem-2",
+      "x": 1251,
+      "y": 674,
+      "escala": 0.87,
+      "de": "treze",
+      "ate": "catorze quinze",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passo-3",
+      "x": 899,
+      "y": 677,
+      "escala": 0.97,
+      "de": "catorze quinze",
+      "ate": "Agora com tudo junto",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-conta-14",
+      "id": "contagem-3",
+      "x": 1251,
+      "y": 674,
+      "escala": 0.87,
+      "de": "catorze quinze",
+      "ate": "quinze",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passo-4",
+      "x": 1018,
+      "y": 677,
+      "escala": 0.97,
+      "de": "quinze",
+      "ate": "Agora com tudo junto",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-conta-15",
+      "id": "contagem-4",
+      "x": 1251,
+      "y": 674,
+      "escala": 0.87,
+      "de": "quinze",
+      "ate": "dezesseis",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passo-5",
+      "x": 1137,
+      "y": 677,
+      "escala": 0.97,
+      "de": "dezesseis",
+      "ate": "Agora com tudo junto",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-conta-16",
+      "id": "contagem-5",
+      "x": 1251,
+      "y": 674,
+      "escala": 0.87,
+      "de": "dezesseis",
+      "ate": "Agora com tudo junto",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-conta-16",
+      "id": "total-loja",
+      "x": 1200,
+      "y": 318,
+      "escala": 1,
+      "de": {
+        "fala": "dezesseis",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-conta-14",
+      "id": "outra-loja",
+      "x": 1200,
+      "y": 447,
+      "escala": 1,
+      "de": "continua em catorze",
+      "ate": "Antes de escolher"
+    },
+    {
+      "arte": "clube-vila-marca-total",
+      "id": "marca-total",
+      "x": 1205,
+      "y": 450,
+      "escala": 1,
+      "de": {
+        "fala": "A loja B Antes",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Antes de escolher"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "loja-a",
+      "plano": "detalhe",
+      "zoom": 1.68,
+      "centroX": 982,
+      "centroY": 374,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ela achou a mesma caixa",
+      "ate": "Qual parece mais barata",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "frete-6",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 961,
+      "centroY": 452,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a loja A cobra",
+      "ate": "A entrega também",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "lojas",
+      "plano": "detalhe",
+      "zoom": 1.47,
+      "centroX": 965,
+      "centroY": 485,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Conte comigo",
+      "ate": "Agora com tudo junto",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.38,
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": 1.35,
+      "pose": "cara-curiosa",
+      "segundos": 1.75
+    },
+    {
+      "ator": "helena",
+      "em": "Qual parece mais barata",
+      "pose": "escuta",
+      "segundos": 2.4,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Qual parece mais barata",
+      "pose": "pensar",
+      "segundos": 2.87,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Espera aí",
+      "pose": "cara-surpresa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "tem mais um número",
+      "pose": "apresentar",
+      "segundos": 1.53,
+      "alvo": "frete-6"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "A entrega também",
+      "pose": "cara-curiosa",
+      "segundos": 2.3
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos juntar",
+      "pose": "apresentar",
+      "segundos": 2.2
+    },
+    {
+      "ator": "helena",
+      "em": "Agora com tudo junto",
+      "pose": "escuta",
+      "segundos": 2.55,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Agora com tudo junto",
+      "pose": "pensar",
+      "segundos": 2.65,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A loja B Antes",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.35
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Reconhecer o suco do piquenique.",
+      "ilustracao": "trio"
+    },
+    {
+      "acao": "Comparar o mesmo produto.",
+      "ilustracao": "loja-a"
+    },
+    {
+      "acao": "Observar os dois preços.",
+      "ilustracao": "custo-14"
+    },
+    {
+      "acao": "Descobrir o custo de entrega.",
+      "ilustracao": "frete-6"
+    },
+    {
+      "acao": "Identificar a entrega grátis.",
+      "ilustracao": "frete-0"
+    },
+    {
+      "acao": "Juntar o frete ao preço.",
+      "ilustracao": "lojas"
+    },
+    {
+      "acao": "Contar do onze ao dezesseis.",
+      "ilustracao": "pista-fichas"
+    },
+    {
+      "acao": "Conferir o menor total depois da pausa.",
+      "ilustracao": "marca-total"
+    },
+    {
+      "acao": "Voltar às lojas com os totais.",
+      "ilustracao": "final-b"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Dez é menos que catorze, eu levo a da loja A!",
+      "tomada": "fala-zappy-exp-fin-4"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "ef988574b1f45310617105662ecf9c08258d719e7e0e4c8220c9798b2bb98dab",
+    "tempos": [
+      [16.16, 16.16],
+      [16.81, 17.12],
+      [16.87, 17.55],
+      [17.27, 18.15],
+      [18.18, 18.18],
+      [18.87, 18.87],
+      [41.4, 41.4],
+      [41.83, 41.56],
+      [42.16, 42.05],
+      [42.22, 42.22]
+    ]
+  }
+}

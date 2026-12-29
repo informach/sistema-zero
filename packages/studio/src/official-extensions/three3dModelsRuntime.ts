@@ -133,16 +133,38 @@ const THREE_MODELS_TEMPLATE = `
     }
 
     // A caixa do MOLDE, medida uma vez: cada cópia reusa (nada de Box3 por objeto).
+    // contact = a caixa de CONTATO, só das peças sem szSemContato nos extras do nó (o Molda do
+    // Inventor marca a bandeira, a antena): a colisão usa ela; o tamanho e a escala, a inteira.
+    // Sem peça marcada (ou com todas), é a própria caixa inteira.
+    function boxInfo(box) {
+      var size = new THREE.Vector3();
+      var center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      return { min: box.min.clone(), max: box.max.clone(), size: size, center: center };
+    }
     function measure(root) {
       if (!THREE.Box3 || !THREE.Vector3) return null;
       try {
         var box = new THREE.Box3().setFromObject(root);
         if (box.isEmpty && box.isEmpty()) return null;
-        var size = new THREE.Vector3();
-        var center = new THREE.Vector3();
-        box.getSize(size);
-        box.getCenter(center);
-        return { min: box.min.clone(), max: box.max.clone(), size: size, center: center };
+        var out = boxInfo(box);
+        var touch = new THREE.Box3();
+        var part = new THREE.Box3();
+        var marked = false;
+        var walk = function (o) {
+          if (o.userData && o.userData.szSemContato) { marked = true; return; }
+          var g = o.geometry;
+          if (g) {
+            if (o.boundingBox === null && o.computeBoundingBox) o.computeBoundingBox();
+            if (g.boundingBox === null) g.computeBoundingBox();
+            touch.union(part.copy(o.boundingBox || g.boundingBox).applyMatrix4(o.matrixWorld));
+          }
+          for (var i = 0; i < o.children.length; i++) walk(o.children[i]);
+        };
+        walk(root);
+        out.contact = marked && !touch.isEmpty() ? boxInfo(touch) : out;
+        return out;
       } catch (e) {
         return null;
       }
@@ -356,6 +378,7 @@ const THREE_MODELS_TEMPLATE = `
 
     // Encaixe: longest (lado maior = size), contain (cabe na caixa w×h×d sem esticar) ou
     // height (altura = height). Âncora center (centro da caixa na origem) ou floor (pé no 0).
+    // contact: as meias-medidas da caixa de contato e o centro dela (no espaço do pai da raiz).
     function fit(root, hit, opts) {
       var o = opts || {};
       var mode = o.mode === 'contain' || o.mode === 'height' ? o.mode : 'longest';
@@ -375,7 +398,10 @@ const THREE_MODELS_TEMPLATE = `
         var fh = mode === 'height' ? height : (mode === 'contain' ? bh : size);
         var fw = mode === 'contain' ? bw : fh;
         var fd = mode === 'contain' ? bd : fh;
-        return { scale: 1, hw: fw / 2, hh: fh / 2, hd: fd / 2, minY: floor ? 0 : -fh / 2 };
+        return {
+          scale: 1, hw: fw / 2, hh: fh / 2, hd: fd / 2, minY: floor ? 0 : -fh / 2,
+          contact: { hw: fw / 2, hh: fh / 2, hd: fd / 2, x: 0, y: floor ? fh / 2 : 0, z: 0 }
+        };
       }
       var s;
       if (mode === 'height') s = height / (sy > 0 ? sy : biggest);
@@ -385,19 +411,29 @@ const THREE_MODELS_TEMPLATE = `
         if (sy > 0) s = Math.min(s, bh / sy);
         if (sz > 0) s = Math.min(s, bd / sz);
       } else s = size / biggest;
+      var px = -b.center.x * s;
+      var py = floor ? -b.min.y * s : -b.center.y * s;
+      var pz = -b.center.z * s;
       try {
         if (root && root.scale && root.scale.setScalar) root.scale.setScalar(s);
-        if (root && root.position && root.position.set) {
-          root.position.set(-b.center.x * s, floor ? -b.min.y * s : -b.center.y * s, -b.center.z * s);
-        }
+        if (root && root.position && root.position.set) root.position.set(px, py, pz);
       } catch (e) {}
       var hh = Math.max(0.001, (sy * s) / 2);
+      var c = b.contact || b;
       return {
         scale: s,
         hw: Math.max(0.001, (sx * s) / 2),
         hh: hh,
         hd: Math.max(0.001, (sz * s) / 2),
-        minY: floor ? 0 : -hh
+        minY: floor ? 0 : -hh,
+        contact: {
+          hw: Math.max(0.001, (c.size.x * s) / 2),
+          hh: Math.max(0.001, (c.size.y * s) / 2),
+          hd: Math.max(0.001, (c.size.z * s) / 2),
+          x: c.center.x * s + px,
+          y: c.center.y * s + py,
+          z: c.center.z * s + pz
+        }
       };
     }
 

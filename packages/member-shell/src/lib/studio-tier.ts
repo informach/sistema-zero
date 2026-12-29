@@ -1,8 +1,11 @@
+import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 import {
   type StudioRuntimeSelection,
   StudioRuntimeSelectionSchema,
 } from '@sistemazero/core/studio/project-environment'
+import { STUDIO_UNRELEASED_EXTENSION_IDS } from '@sistemazero/core/studio/unreleased-extensions'
 import type { BlockLevel, IDEMode } from '@sistemazero/studio'
+import type { StudioCenaVivaMode } from './cena-viva-band'
 
 /** Capacidades do Estúdio Completo já conquistadas pelo aluno. */
 export interface StudioTier {
@@ -15,9 +18,22 @@ export interface StudioTier {
    */
   allowBlocks?: readonly string[]
   allowedExtensions: readonly string[]
+  /** Oferta/apresentação L0; nunca substitui os direitos em allowedExtensions. */
+  presentationPolicy?: Pick<LearnerToolsView, 'band' | 'catalog'>
   /** Há bloco para a criança usar? Sem nenhum curso concluído, o Estúdio livre fica trancado. */
   hasPalette: boolean
   initialExtensions: readonly string[]
+  /**
+   * A Cena Viva da faixa (C7b-a): Faísca e Explorador com a Cena Viva liberada pelos blocos dos
+   * cursos começam nela (é a `initialExtensions`, e a nova criação oferece o palco ou a mesa 3D).
+   * Ausente nas outras faixas. O jeito do editor sai de `cenaVivaEditorSetup` (`lib/cena-viva-band`).
+   */
+  cenaViva?: StudioCenaVivaMode
+  /**
+   * Com `cenaViva`: a criança tem blocos de outros jogos (os do núcleo ou de outra extensão, ou
+   * Python). A escolha do palco da Faísca oferece "Outro jogo" (nada liberado é retirado).
+   */
+  cenaVivaOtherGames?: boolean
   allowedModes: IDEMode[]
   allowLevelReveal: false
   bridge: boolean
@@ -65,6 +81,9 @@ export function studioRemixCovered(
   cap: StudioRemixCapability,
   req: StudioRemixRequirement,
 ): boolean {
+  // Extensão ainda em construção (Multiplayer, 06/12/2026): nenhuma capacidade cobre a cópia, nem
+  // a da equipe. O servidor também não entrega o snapshot (`studioPlay`).
+  if (req.extensions.some((id) => STUDIO_UNRELEASED_EXTENSION_IDS.includes(id))) return false
   if (req.pro && !cap.pro) return false
   if (req.programmingLanguage === 'python') {
     const runtime = req.runtime

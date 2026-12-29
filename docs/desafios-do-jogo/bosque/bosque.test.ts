@@ -28,16 +28,16 @@ test('a noite pede publicação opcional nos dois públicos sem conceder cor ou 
 })
 const raiz = new URL('../../aulas-interativas/', import.meta.url)
 const cursos = [
-  'faisca/cade-todo-mundo',
-  'faisca/desafio-primeiro-jogo',
-  'faisca/o-jardim-secreto',
-  'construtor/nave-contra-asteroides',
-  'construtor/o-jogo-do-meu-jeito',
+  'arquivados/cade-todo-mundo',
+  'arquivados/desafio-primeiro-jogo',
+  'arquivados/o-jardim-secreto',
+  'arquivados/nave-contra-asteroides',
+  'arquivados/o-jogo-do-meu-jeito',
 ]
 export const blocosDoPosto = new Set(
   cursos.flatMap((curso) => {
     const dados = JSON.parse(readFileSync(new URL(`${curso}/blocos.json`, raiz), 'utf8'))
-    return dados.blocks ?? dados['2d']
+    return dados.allowBlocks ?? dados.blocks ?? dados['2d']
   }),
 )
 export function tipos(value: unknown): string[] {

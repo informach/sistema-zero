@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pagar pelo picolé</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#9dfaff"/>
+      <stop offset="1" stop-color="#48c7ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(110 43) scale(1.25)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <circle cx="127" cy="60" r="2.5" fill="#fff"/>
+  <g transform="translate(27 102) scale(0.8)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g id="arte">
+    <g transform="translate(80 80) scale(0.95)">
+      <g transform="translate(-80 -80)">
+        <g transform="translate(65 76) rotate(-18)">
+          <rect x="-9" y="25" width="18" height="53" rx="8" fill="#f4ac57" stroke="#20234e" stroke-width="4.5"/>
+          <rect x="-32" y="-53" width="64" height="95" rx="26" fill="#ff5565" stroke="#20234e" stroke-width="4.5"/>
+          <path d="M-29 12H29V20Q26 40 7 40H-7Q-27 40 -29 20" fill="#ffce36"/>
+          <path d="M-32 -11V-25Q-32 -53 0 -53Q32 -53 32 -25V-7C32 8 15 8 15 -5C15 -14 2 -14 2 -1C2 16 -17 16 -17 -1C-17 -10 -26 0 -32 -11Z" fill="#ff91af" stroke="#20234e" stroke-width="3.5"/>
+          <path d="M-19 -28Q-16 -40 -4 -41" fill="none" stroke="#fff" stroke-width="6"/>
+        </g>
+        <g transform="translate(106 107) rotate(10) scale(1.03)">
+          <circle cx="0" cy="0" r="27" fill="#f79819" stroke="#20234e" stroke-width="4.563106796116505"/>
+          <circle cx="0" cy="-2" r="24" fill="#ffce36"/>
+          <circle cx="0" cy="-1" r="18" fill="#ffb122" stroke="#da7311" stroke-width="2.5"/>
+          <g transform="translate(0 -1) scale(0.3)">
+            <path d="M-6 -38Q0 -50 6 -38L16 -20L37 -17Q50 -15 41 -5L26 10L29 32Q30 44 19 39L0 29L-19 39Q-30 44 -29 32L-26 10L-41 -5Q-50 -15 -37 -17L-16 -20Z" fill="#fff69c"/>
+          </g>
+          <path d="M-19 -12Q-15 -20 -5 -22" fill="none" stroke="#fffde5" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

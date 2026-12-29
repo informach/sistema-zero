@@ -1,5 +1,6 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { isGalleryDeliveryConfig, type LessonDraftCommand } from '@sistemazero/core/learning'
+import { PensaLessonBlockSchema } from '@sistemazero/core/learning/pensa-block'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { getSchemaValidator, type TSchema, t } from 'elysia'
 import type { LessonBlockContent } from '../../domain/course/lesson-block'
@@ -137,6 +138,12 @@ export function parsePublishedLessonBlock(value: unknown): LessonBlockContent {
   )
   if (!result.success)
     throw new ValidationError('Preencha os campos obrigatórios deste bloco antes de publicar.')
+  if (result.data.kind === 'pensa') {
+    const pensa = PensaLessonBlockSchema.safeParse(result.data)
+    if (!pensa.success)
+      throw new ValidationError('Confira o quadro inicial do Pensa antes de publicar.')
+    return pensa.data
+  }
   return model ? ({ ...result.data, initialAsset: model } as LessonBlockContent) : result.data
 }
 

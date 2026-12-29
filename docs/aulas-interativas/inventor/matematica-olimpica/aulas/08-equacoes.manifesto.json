@@ -1,0 +1,282 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-08-equacoes",
+  "title": "Transformar relações em equações",
+  "blocks": [
+    {
+      "key": "video-8-ideia",
+      "plannedVideo": "Título: Tirar a diferença primeiro\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-8-ideia-1",
+      "plannedVideo": "Título: A tabela e as barras\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: tire a diferença, reparta o resto e devolva a diferença ao maior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 7,
+                  "diferenca": 3,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Soma 7, diferença 3. O maior passa da metade de 7?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que tirar o 3 primeiro?",
+                    "itens": [
+                      "Sem a diferença, as duas barras ficam iguais e dá para repartir.",
+                      "Porque 7 − 3 já dá o maior.",
+                      "Porque 3 é o menor."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 5,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Tirar o pedaço é subtrair, não somar."
+                        }
+                      ],
+                      "outro": "Tire o pedaço da soma. Quanto fica?"
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 são as duas barras iguais juntas."
+                        }
+                      ],
+                      "outro": "Reparta em 2 barras iguais."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é o menor. O maior tem o pedaço 3 a mais."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é só o pedaço. Some o menor e o pedaço."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Some o menor e o pedaço."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 2,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 3,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3.",
+                      "7 − 3 = 4 são as duas barras iguais juntas.",
+                      "3 é a diferença. O menor é a barra repartida: 2."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira as duas condições, a soma e a diferença.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 8 e a diferença é 0. Comece tirando a diferença.",
+                "hints": ["Sem diferença, as duas barras são iguais: reparta a soma."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 8,
+                  "diferenca": 0,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Diferença 0: os dois números são iguais?",
+                    "opcoes": ["Iguais", "Diferentes"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que o maior é 4?",
+                    "itens": [
+                      "O maior é sempre a metade da soma.",
+                      "Diferença 0 quer dizer números iguais: 8 ÷ 2 = 4.",
+                      "Porque 8 − 0 = 8 é o maior."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 4,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma dos dois."
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "0 é a diferença."
+                        }
+                      ],
+                      "outro": "Reparta a soma entre as duas barras iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 4: com diferença 0, os dois são iguais.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Só com diferença 0. Com soma 7 e diferença 3, deu 5.",
+                      "O maior é 4: com diferença 0, os dois são iguais.",
+                      "8 é a soma dos dois juntos."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-8-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: o que sobra depois de tirar\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Tirar a diferença primeiro",
+      "objective": "Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A tabela e as barras",
+      "objective": "Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: o que sobra depois de tirar",
+      "objective": "Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-8-ideia-2",
+    "video-8-ideia-3",
+    "video-8-ideia-4",
+    "video-8-ideia-5"
+  ]
+}

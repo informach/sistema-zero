@@ -14,7 +14,7 @@ import { COPY } from '../../../core/copy'
 import { normalizeSearchText } from '../../../core/searchText'
 import { insertableAssets, insertKindFor } from '../../../vector/insertAsset'
 import { usePintaGallery } from '../../appContext'
-import { AssetThumb } from '../../gallery/AssetCard'
+import { AssetThumb } from '../../gallery/miniatura'
 import { Dialog } from '../../ui/Dialog'
 import { useVectorEditor } from './VectorEditorScope'
 

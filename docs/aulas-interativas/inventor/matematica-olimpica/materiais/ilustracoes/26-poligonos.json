@@ -1,0 +1,40 @@
+{
+  "kind": "illustration",
+  "title": "De um vértice aos outros",
+  "description": "Um hexágono convexo dividido em quatro triângulos por diagonais a partir do mesmo vértice. Os triângulos não se sobrepõem.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "polygon",
+      "points": [
+        [400.0, 45.0],
+        [551.5544456622767, 132.5],
+        [551.5544456622767, 307.5],
+        [400.0, 395.0],
+        [248.44555433772325, 307.50000000000006],
+        [248.44555433772325, 132.5]
+      ],
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "line",
+      "points": [[400.0, 45.0], [551.5544456622767, 307.5]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[400.0, 45.0], [400.0, 395.0]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[400.0, 45.0], [248.44555433772325, 307.50000000000006]],
+      "color": "blue",
+      "dashed": false
+    }
+  ]
+}

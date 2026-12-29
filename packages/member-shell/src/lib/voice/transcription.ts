@@ -28,6 +28,16 @@ export const PENSA_SPOKEN_TEXT_MAX_CHARS = 4000
 /** O cabeçalho em que o formulário pede o teto maior (só `4000` vale; o resto é o padrão). */
 export const SPOKEN_MAX_CHARS_HEADER = 'x-sz-voice-max-chars'
 
+export const TEAM_MESSAGE_HEADER = 'x-sz-voice-team-message'
+
+/** O valor explícito, inclusive false, prevalece sobre a resposta do Auth antigo. */
+export function allowsVoiceMessage(profile: {
+  voiceMessagesEnabled?: boolean
+  voiceInputEnabled?: boolean
+}) {
+  return (profile.voiceMessagesEnabled ?? profile.voiceInputEnabled) === true
+}
+
 /** O teto pedido pelo formulário: o padrão, ou o do Pensa quando pedido EXATAMENTE. */
 export function spokenTextMaxChars(requested: string | null | undefined): number {
   return requested?.trim() === String(PENSA_SPOKEN_TEXT_MAX_CHARS)

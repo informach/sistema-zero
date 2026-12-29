@@ -12,20 +12,34 @@ import {
 import { getSuperName } from './blocks/extendsMutator'
 import { getParamNames } from './blocks/paramsMutator'
 import type { BehaviorArea, EventObjectCapability, StatementContext } from './blocks/types'
+import { isExtensionAreaFrame, isExtensionHatFrame } from './extensionAreas'
+
+/**
+ * O bloco que envolve este: o do encaixe em volta (`getSurroundParent`) ou, para uma pilha
+ * encaixada embaixo de um chapéu de extensão (os "Quando…" da Cena Viva), o próprio chapéu. Sem
+ * isto, um comando dentro do Repetir embaixo de um chapéu não enxergaria raiz nenhuma.
+ */
+function enclosingBlock(block: Blockly.Block): Blockly.Block | null {
+  const parent = block.getSurroundParent()
+  if (parent) return parent
+  const head = statementChainHead(block)
+  return head !== block && isExtensionHatFrame(head.type) ? head : null
+}
 
 function statementOwner(connection: Blockly.Connection): Blockly.Block | null {
   const source = connection.getSourceBlock()
   const ownsInput = source.inputList.some((input) => input.connection === connection)
-  if (ownsInput) return source
-  return source.getSurroundParent()
+  // Encaixar embaixo de um chapéu é entrar na raiz dele.
+  if (ownsInput || isExtensionHatFrame(source.type)) return source
+  return enclosingBlock(source)
 }
 
 function ancestorTypes(block: Blockly.Block): string[] {
   const types = [block.type]
-  let parent = block.getSurroundParent()
+  let parent = enclosingBlock(block)
   while (parent) {
     types.push(parent.type)
-    parent = parent.getSurroundParent()
+    parent = enclosingBlock(parent)
   }
   return types
 }
@@ -132,11 +146,11 @@ function prospectiveAncestors(
   destinationOwner: Blockly.Block,
 ): Blockly.Block[] {
   const ancestors: Blockly.Block[] = []
-  let parent = block.getSurroundParent()
+  let parent = enclosingBlock(block)
   while (parent) {
     ancestors.push(parent)
     if (parent === movedRoot) break
-    parent = parent.getSurroundParent()
+    parent = enclosingBlock(parent)
   }
 
   // ⭐ Alcança o `movedRoot` também pela PILHA, não só por aninhamento. Sem isto,
@@ -147,10 +161,10 @@ function prospectiveAncestors(
   const topo = ancestors.at(-1) ?? block
   if (statementChainHead(topo) === movedRoot) {
     ancestors.push(destinationOwner)
-    parent = destinationOwner.getSurroundParent()
+    parent = enclosingBlock(destinationOwner)
     while (parent) {
       ancestors.push(parent)
-      parent = parent.getSurroundParent()
+      parent = enclosingBlock(parent)
     }
   }
   return ancestors
@@ -283,7 +297,7 @@ function surroundingClass(block: Blockly.Block | null): Blockly.Block | null {
   let current = block
   while (current) {
     if (current.type === 'sz_js_class') return current
-    current = current.getSurroundParent()
+    current = enclosingBlock(current)
   }
   return null
 }
@@ -292,7 +306,7 @@ function isInsideBlock(block: Blockly.Block, expectedAncestor: Blockly.Block): b
   let current: Blockly.Block | null = block
   while (current) {
     if (current === expectedAncestor) return true
-    current = current.getSurroundParent()
+    current = enclosingBlock(current)
   }
   return false
 }
@@ -307,7 +321,7 @@ function constructorCardinalityFits(
   }
 
   const destinationClass = surroundingClass(destinationOwner)
-  if (!destinationClass || movedRoot.getSurroundParent() === destinationClass) return true
+  if (!destinationClass || enclosingBlock(movedRoot) === destinationClass) return true
   return directClassConstructors(destinationClass).length + constructorsInChain(movedRoot) <= 1
 }
 
@@ -466,6 +480,9 @@ function placementFits(destinationOwner: Blockly.Block, movedRoot: Blockly.Block
 
     const ancestors = prospectiveAncestors(block, movedRoot, destinationOwner)
     const areaIndex = ancestors.findIndex((ancestor) => isProjectAreaType(ancestor.type))
+    // Áreas de extensão (ex.: as três do Jogo de Treino) decidem o encaixe pelos próprios tipos de
+    // conexão (`JTLook`, `JTRule`, `JTRounds`): o mapa de posição das áreas do núcleo não vale lá.
+    if (areaIndex >= 0 && isExtensionAreaFrame(ancestors[areaIndex]?.type ?? '')) continue
     const containers = areaIndex >= 0 ? ancestors.slice(0, areaIndex) : ancestors
 
     if (containers.length === 0 && areaIndex >= 0) {
@@ -476,6 +493,11 @@ function placementFits(destinationOwner: Blockly.Block, movedRoot: Blockly.Block
 
     const contexts = nestedStatementContexts(containers)
     if (placement.forbiddenNested?.some((context) => contexts.has(context))) return false
+    // Dentro de uma regra do Multiplayer só entram efeitos de regra: nenhum comando local
+    // vira regra do servidor, nem escondido num "Para cada jogador" da regra.
+    if (contexts.has('multiplayer-rule') && !placement.nested.includes('multiplayer-rule')) {
+      return false
+    }
     const directContexts = nestedStatementContexts(containers.slice(0, 1))
     if (placement.forbiddenDirectNested?.some((context) => directContexts.has(context))) {
       return false

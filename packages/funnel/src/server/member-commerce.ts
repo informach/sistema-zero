@@ -2,8 +2,10 @@ import {
   type CheckoutTerms,
   type CommerceCatalogOffer,
   CommerceCatalogOfferSchema,
+  type CommerceOrigin,
   CommerceOriginSchema,
 } from '@sistemazero/core/commerce'
+import { isCodePlanOffer } from '@sistemazero/core/family-tier'
 import { sanitizeOriginPlace } from '@sistemazero/core/referrals'
 import { z } from 'zod'
 import type { FunnelRepo } from '../db/repo'
@@ -14,19 +16,73 @@ import { json, jsonError, safeJson } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
 import { resolveCharge } from './catalog'
 import type { CheckoutDeps } from './checkout'
+import {
+  type CodePlanEligibilitySource,
+  checkoutPlanChange,
+  type FamilyPlanDeps,
+  type FamilyPlanGuard,
+  familyPlanGuards,
+  handlePlanChange,
+  PlanChangeDataSchema,
+  planOptions,
+} from './family-plan'
 import { chargeMemberCheckout } from './member-commerce-charge'
 import { memberCheckoutState } from './member-commerce-state'
 import type { MemberCommerceStore } from './member-commerce-store'
 import { parsePurchasedOfferSnapshot } from './purchased-offer-snapshot'
 
+/**
+ * As frases das guardas do plano pelo código (o painel do member-shell mostra como vêm). E1 do
+ * Sistema Zero Escola (04/12/2026): a inscrição pelo código de instituição saiu; a origem
+ * `institution-enrollment` fica no vocabulário do core só como histórico (as chaves antigas dos
+ * checkouts) e é recusada.
+ */
+export const CODE_PLAN_COMMERCE_MESSAGES = {
+  CODE_PLAN_REQUIRES_INSTITUTION: 'Este plano não está à venda.',
+  INSTITUTION_ENROLLMENT_CLOSED: 'A inscrição pelo código de instituição não existe mais.',
+} as const
+
+/**
+ * A guarda do plano pelo código, ANTES da cotação, dos termos, do `prepare` e da trava. `null` =
+ * pode seguir.
+ * 1. a origem da inscrição pelo código (`institution-enrollment`, que saiu no E1) → 403;
+ * 2. o plano pelo código por origem que não é a tela Planos (`family-plan`) → 403 (fecha
+ *    `community`, `promotion`, `offer`, `lesson` e `extra-profile`, mesmo que alguém marque a
+ *    oferta no Admin). Na tela Planos, quem decide é a guarda dela, com a elegibilidade ao preço do
+ *    código, que no E1 é sempre "não" (não há mais instituição que venda pelo código).
+ */
+export function codePlanOriginGuard(input: {
+  origin: CommerceOrigin
+  offer: { slug: string; product: { sku: string } }
+}): Response | null {
+  if (input.origin.kind === 'institution-enrollment')
+    return jsonError(
+      CODE_PLAN_COMMERCE_MESSAGES.INSTITUTION_ENROLLMENT_CLOSED,
+      403,
+      'INSTITUTION_ENROLLMENT_CLOSED',
+    )
+  // E1 (Sistema Zero Escola): fora da tela Planos o plano pelo código não é vendido. Na tela Planos,
+  // quem já tem o plano renova e a troca já guardada conclui; compra nova é recusada pela
+  // elegibilidade, que sem a inscrição pelo código é sempre "não" (`familyPlanGuards`). Por isso o
+  // `codePlanEligibility` não pode ser ligado em produção.
+  if (isCodePlanOffer(input.offer) && input.origin.kind !== 'family-plan')
+    return jsonError(
+      CODE_PLAN_COMMERCE_MESSAGES.CODE_PLAN_REQUIRES_INSTITUTION,
+      403,
+      'CODE_PLAN_REQUIRES_INSTITUTION',
+    )
+  return null
+}
+
+const accountSchema = z.strictObject({
+  userId: z.uuid(),
+  email: z.email(),
+  name: z.string().min(1).max(200),
+  phone: z.string().max(30).optional(),
+  audience: z.enum(['kids', 'adult']),
+})
 const inputSchema = z.strictObject({
-  account: z.strictObject({
-    userId: z.uuid(),
-    email: z.email(),
-    name: z.string().min(1).max(200),
-    phone: z.string().max(30).optional(),
-    audience: z.enum(['kids', 'adult']),
-  }),
+  account: accountSchema,
   origin: CommerceOriginSchema,
   offerRef: z
     .string()
@@ -37,6 +93,9 @@ const inputSchema = z.strictObject({
   place: z.string().max(48).optional(),
   data: z.record(z.string(), z.unknown()).optional(),
 })
+/** Lote 15: as ações da tela Planos têm corpo próprio (sem origem nem oferta). */
+const planOptionsSchema = z.strictObject({ account: accountSchema })
+const planChangeSchema = z.strictObject({ account: accountSchema, data: PlanChangeDataSchema })
 export interface MemberCommerceDeps {
   internalToken: string
   repo: FunnelRepo
@@ -46,6 +105,53 @@ export interface MemberCommerceDeps {
   funnelUrl: string
   termsForOffer: (offer: CommerceCatalogOffer, audience: 'kids' | 'adult') => CheckoutTerms | null
   defaultOfferRef?: (audience: 'kids' | 'adult') => string | undefined | Promise<string | undefined>
+  /** Lote 15: falha de dinheiro da troca de plano (erro alertável, acerto 3). Sem ele, vai ao log. */
+  alert?: (event: string, meta?: Record<string, unknown>) => void
+  /** Lote 15: o relógio da régua da troca (testes). */
+  now?: () => Date
+  /** Lote 15: o prazo total da leitura do plano da família (testes). */
+  familyPlanDeadlineMs?: number
+  /**
+   * A fonte da elegibilidade ao preço do código. E1: a produção não tem (o `institutions` não
+   * responde mais) e ninguém é elegível; os testes da troca de plano passam uma.
+   */
+  codePlanEligibility?: CodePlanEligibilitySource
+}
+
+function familyPlanDeps(deps: MemberCommerceDeps): FamilyPlanDeps {
+  return {
+    gateway: deps.gateway,
+    repo: deps.repo,
+    store: deps.store,
+    log: deps.checkout.log,
+    alert: deps.alert,
+    now: deps.now,
+    deadlineMs: deps.familyPlanDeadlineMs,
+    codePlanEligibility: deps.codePlanEligibility,
+  }
+}
+
+/**
+ * As ações da tela Planos (lote 15, seção 11.3), antes do esquema genérico: `plan-options` (a
+ * leitura) e `plan-change` (guardar, mudar ou desistir do pedido). Só na conta Kids (adulto: 404).
+ */
+async function handlePlanAction(
+  request: Request,
+  action: 'plan-options' | 'plan-change',
+  deps: MemberCommerceDeps,
+): Promise<Response> {
+  const body = await safeJson(request)
+  if (action === 'plan-options') {
+    const parsed = planOptionsSchema.safeParse(body)
+    if (!parsed.success) return jsonError('Pedido inválido.', 400, 'BAD_REQUEST')
+    if (parsed.data.account.audience !== 'kids')
+      return jsonError('Ação inválida.', 404, 'NOT_FOUND')
+    return json(await planOptions(familyPlanDeps(deps), parsed.data.account))
+  }
+  const parsed = planChangeSchema.safeParse(body)
+  if (!parsed.success) return jsonError('Pedido inválido.', 400, 'BAD_REQUEST')
+  if (parsed.data.account.audience !== 'kids') return jsonError('Ação inválida.', 404, 'NOT_FOUND')
+  return handlePlanChange(familyPlanDeps(deps), parsed.data.account, parsed.data.data)
 }
 
 /** Entrada S2S: identidade e oferta vêm do BFF, depois de conferir sessão e origem publicada. */
@@ -67,9 +173,14 @@ export async function handleMemberCommerce(
       'restart',
       'default-offer',
       'quote',
+      // Lote 15: a tela Planos. (E1: o `enroll-existing-plan` do lote 14 saiu.)
+      'plan-options',
+      'plan-change',
     ].includes(action)
   )
     return jsonError('Ação inválida.', 404, 'NOT_FOUND')
+  if (action === 'plan-options' || action === 'plan-change')
+    return handlePlanAction(request, action, deps)
   const parsed = inputSchema.safeParse(await safeJson(request))
   if (!parsed.success) return jsonError('Pedido inválido.', 400, 'BAD_REQUEST')
   const input = parsed.data
@@ -134,6 +245,8 @@ export async function handleMemberCommerce(
       saved,
       checkoutDeps(checkout),
       deps.funnelUrl,
+      undefined,
+      await checkoutPlanChange(deps.store.planChanges, checkout),
     )
     // Poll/webhook podem concluir a entrega depois de uma falha local no despacho.
     // A confirmação completa permite remover o token sem reenviar a criação.
@@ -179,6 +292,26 @@ export async function handleMemberCommerce(
   const offer = offerParsed.data
   if (offer.product.audience !== input.account.audience || offer.product.status !== 'active')
     return jsonError('Oferta não disponível.', 404, 'OFFER_UNAVAILABLE')
+  // O plano pelo código só pela tela Planos, e a origem da inscrição pelo código (E1) é recusada.
+  // Tudo ANTES da cotação, dos termos, do `prepare` e da trava (`chargeMemberCheckout`): nenhuma
+  // chamada HTTP acontece lá dentro. O `pay` com `resume` (cobrança já despachada) e o `status` não
+  // passam aqui: o dinheiro já está em curso.
+  // Lote 15: as guardas da tela Planos e do perfil extra, também ANTES de tudo (leem o estado do
+  // plano da família, a elegibilidade e a cotação); a trava só grava o que elas decidiram.
+  let guard: FamilyPlanGuard | null = null
+  if (action !== 'status' && !(action === 'pay' && input.data?.resume === true)) {
+    const refused = codePlanOriginGuard({ origin: input.origin, offer })
+    if (refused) return refused
+    const outcome = await familyPlanGuards(familyPlanDeps(deps), {
+      action,
+      origin: input.origin,
+      offer,
+      account: input.account,
+      data: input.data,
+    })
+    if ('refused' in outcome) return outcome.refused
+    guard = outcome.guard
+  }
   if (action === 'quote') return quoteMemberOffer(deps, offer, input.data?.couponCode)
   const terms = offer.content?.checkoutTerms ?? deps.termsForOffer(offer, input.account.audience)
   if (!terms)
@@ -238,9 +371,15 @@ export async function handleMemberCommerce(
           'SUBSCRIPTION_EXISTS',
         )
     }
+    // Lote 15: o pagamento encerrado devolve a troca desta compra (na hora: `canceled`; o pedido
+    // guardado volta a `scheduled`), para a nova tentativa gravar a sua.
+    if (guard?.kind === 'family-plan') await deps.store.planChanges.releasePaying(previous.id)
     replace = true
   } else if (action === 'inspect' && previous?.paidAt && previous.membersGrantedAt) {
-    if (previous.subscriptionId) {
+    // Lote 15: a renovação antecipada dos 6 meses e a vaga seguinte do perfil extra trocam o
+    // checkout pago mesmo com o acesso dele ainda valendo (a guarda já conferiu).
+    if (guard?.replacePaidCheckout) replace = true
+    else if (previous.subscriptionId) {
       const sub = await deps.gateway.getSubscription(previous.subscriptionId)
       const state = z.object({ status: z.string() }).safeParse(sub.body)
       replace =
@@ -267,6 +406,7 @@ export async function handleMemberCommerce(
         termsVersion: terms.version,
       },
       replaceCheckoutId: checkout.id,
+      ...(guard?.resetOriginKeys ? { resetOriginKeys: true } : {}),
     })
   }
   if (action === 'pay')
@@ -280,7 +420,12 @@ export async function handleMemberCommerce(
       deps.store,
       deps.funnelUrl,
       place,
+      guard,
     )
+  // Lote 15: a troca na hora já gravada (pagamento em curso) vence a cotação de agora.
+  const planChange =
+    (await checkoutPlanChange(deps.store.planChanges, checkout)) ??
+    (guard?.planChange?.kind === 'now' ? guard.planChange.checkout : null)
   return memberCheckoutState(
     checkout,
     contact,
@@ -288,6 +433,7 @@ export async function handleMemberCommerce(
     checkoutDeps(checkout),
     deps.funnelUrl,
     checkout.pendingRequest ? checkout.presentation : presentation,
+    planChange,
   )
 }
 

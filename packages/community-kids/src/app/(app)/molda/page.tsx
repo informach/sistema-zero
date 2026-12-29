@@ -1,25 +1,33 @@
 import { getEnv } from '@sistemazero/member-shell/lib/env'
 import {
-  hasKidsCapability,
-  kidsJourneyAccess,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
-import { KidsJourneyLockedMolda } from '@/components/kids/kids-journey-locked-molda'
-import { KidsLockedMolda } from '@/components/kids/kids-locked-molda'
-import { KidsMoldaUnavailable } from '@/components/kids/kids-molda-unavailable'
+  hasTool,
+  learnerTools,
+  moldaToolAccessFromTools,
+} from '@sistemazero/member-shell/lib/learner-tools'
+import {
+  FerramentaDeOutraFaixa,
+  FerramentaForaDoAcesso,
+} from '@/components/kids/ferramenta-fechada'
 import { MoldaClient } from '@/components/kids/molda-client'
+import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
-import { moldaToolAccessFor } from '@/lib/molda-tool-access'
 import { canOpenPensaStudioTask } from '@/lib/pensa-capabilities'
-import { toolEarnedInJourney, toolOpensAtLevel } from '@/lib/tool-opens-at'
+import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
+import { inventorHostExtras } from '@/server/inventor-host'
 import {
   checkCenariosAccessReadonly,
   checkMoldaAccessReadonly,
+  checkPintaAccessReadonly,
   getGamificationReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getSession } from '@/server/session'
+import { vozDoNome } from '@/server/voz-do-nome'
 
 export const dynamic = 'force-dynamic'
+
+/** Não deu para conferir o acesso agora: é diferente de estar fechada para esta pessoa. */
+const NAO_ABRIU = <ToolRouteRecado screen={<FerramentaNaoAbriu ferramenta="molda" />} />
 
 /**
  * Molda — produto vendável (igual ao Pinta): a oficina 3D onde a criança monta
@@ -48,34 +56,59 @@ export default async function MoldaPage() {
     checkCenariosAccessReadonly().catch(() => null),
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).
-  if (res.status !== 200) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
+  if (res.status !== 200) return NAO_ABRIU
   const hasAccess = res.body?.access?.molda === true
   if (!hasAccess) {
-    const lockedJourney = gam?.status === 200 ? kidsJourneyAccess(gam.body) : null
-    const opensAt = toolOpensAtLevel('molda', lockedJourney)
-    const earned = toolEarnedInJourney('molda', lockedJourney)
-    return <ToolRouteRecado screen={<KidsLockedMolda opensAt={opensAt} earned={earned} />} />
+    const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
+    const opensAt = toolOpensAtBand('molda', lockedTools)
+    const earned = toolInBand('molda', lockedTools)
+    return (
+      <ToolRouteRecado
+        screen={<FerramentaForaDoAcesso ferramenta="molda" opensAt={opensAt} earned={earned} />}
+      />
+    )
   }
-  if (gam?.status !== 200) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
-  const journey = kidsJourneyAccess(gam.body)
-  if (!journey) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
-  if (!hasKidsCapability(journey, 'molda')) {
-    return <ToolRouteRecado screen={KidsJourneyLockedMolda} />
+  if (gam?.status !== 200) return NAO_ABRIU
+  // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
+  const tools = learnerTools(gam.body)
+  if (!tools) return NAO_ABRIU
+  if (!hasTool(tools, 'molda')) {
+    return (
+      <ToolRouteRecado
+        screen={
+          <FerramentaDeOutraFaixa ferramenta="molda" opensAt={toolOpensAtBand('molda', tools)} />
+        }
+      />
+    )
   }
   const studioAvailable = canOpenPensaStudioTask({
     studioProductOwned: res.body?.access?.['estudio-completo'] === true,
-    journey,
+    tools,
     unlocks: unlocksRes,
   })
-  const toolAccess = moldaToolAccessFor({ journey })
+  const toolAccess = moldaToolAccessFromTools(tools)
+  // A tela do Inventor: o "Falar" do Registro e a autoria pelo apelido (só na faixa Inventor).
+  // No Explorador, a mesma fala dá o nome, e o Pinta é a saída de quando o 3D não abre no aparelho.
+  const explorador = tools.band === 'explorador'
+  const [inventor, falaDoNome, pinta] = await Promise.all([
+    inventorHostExtras(tools.band, session),
+    vozDoNome(tools.band, session),
+    explorador && hasTool(tools, 'pinta') ? checkPintaAccessReadonly().catch(() => null) : null,
+  ])
   return (
     <MoldaClient
+      band={tools.band}
+      voiceInputEnabled={inventor.voiceInputEnabled || falaDoNome}
+      authorNickname={inventor.authorNickname}
       key={session?.id ?? 'local'}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}
+      pintaAvailable={pinta?.status === 200 && pinta.body?.access?.pinta === true}
       cenariosAvailable={cenarios?.status === 200 && cenarios.body?.aberto === true}
       toolAccess={toolAccess ?? null}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
+      // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
+      creationSource={res.body?.creationSource}
     />
   )
 }

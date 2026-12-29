@@ -1,0 +1,350 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 211,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1660,
+      "y": 181,
+      "escala": 1.07
+    },
+    {
+      "id": "zappy",
+      "x": 1276,
+      "y": 186,
+      "escala": 0.85,
+      "de": {
+        "fala": "Eu mando a senha",
+        "offset": -0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O certo é parar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-avo",
+      "id": "avo",
+      "x": 1117,
+      "y": 224,
+      "escala": 1.31,
+      "ate": "Um anúncio da loja"
+    },
+    {
+      "arte": "clube-vila-painel-venda",
+      "id": "painel-venda",
+      "x": 427,
+      "y": 219,
+      "escala": 0.77,
+      "ate": "Um anúncio da loja"
+    },
+    {
+      "arte": "clube-vila-mochila",
+      "id": "mochila",
+      "x": 646,
+      "y": 287,
+      "escala": 1.85,
+      "de": "uma mochila",
+      "ate": "Um anúncio da loja"
+    },
+    {
+      "arte": "clube-vila-loja-0",
+      "id": "loja-0",
+      "x": 499,
+      "y": 142,
+      "escala": 1.01,
+      "de": "Um anúncio da loja",
+      "ate": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-vila-pra-hoje",
+      "id": "pra-hoje",
+      "x": 552,
+      "y": 551,
+      "escala": 0.85,
+      "de": "só hoje",
+      "ate": "Na loja B"
+    },
+    {
+      "arte": "clube-vila-loja-1",
+      "id": "loja-1",
+      "x": 1000,
+      "y": 142,
+      "escala": 1.01,
+      "de": "Na loja B",
+      "ate": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-vila-preco-frete",
+      "id": "preco-frete",
+      "x": 796,
+      "y": 567,
+      "escala": 1,
+      "de": "O frete, que",
+      "ate": "A loja A cobra"
+    },
+    {
+      "arte": "clube-vila-caixasuco",
+      "id": "caixasuco",
+      "x": 874,
+      "y": 697,
+      "escala": 0.78,
+      "de": "Foi assim",
+      "ate": "A loja A cobra"
+    },
+    {
+      "arte": "clube-vila-mais-frete-0",
+      "id": "mais-frete-0",
+      "x": 501,
+      "y": 542,
+      "escala": 1,
+      "de": "mais quinze",
+      "ate": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-vila-mais-frete-1",
+      "id": "mais-frete-1",
+      "x": 1001,
+      "y": 542,
+      "escala": 1,
+      "de": "entrega sem cobrar",
+      "ate": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-vila-total-loja-0",
+      "id": "total-loja-0",
+      "x": 502,
+      "y": 675,
+      "escala": 1,
+      "de": "dão cinquenta e cinco",
+      "ate": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-vila-total-loja-1",
+      "id": "total-loja-1",
+      "x": 1001,
+      "y": 675,
+      "escala": 1,
+      "de": "Com tudo junto",
+      "ate": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-vila-destaca-total",
+      "id": "destaca-total",
+      "x": 988,
+      "y": 661,
+      "escala": 1,
+      "de": "a loja B sai",
+      "ate": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-vila-painel-venda",
+      "id": "tela-final",
+      "x": 432,
+      "y": 242,
+      "escala": 0.77,
+      "de": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-vila-mensagem",
+      "id": "mensagem",
+      "x": 484,
+      "y": 286,
+      "escala": 1.04,
+      "de": "chega uma mensagem",
+      "ate": {
+        "fala": "Muito bem",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "avo-ajuda",
+      "x": 1156,
+      "y": 236,
+      "escala": 1.31,
+      "de": "O certo é parar",
+      "mover": [
+        {
+          "em": "e chamar",
+          "x": 1203,
+          "y": 242,
+          "duracao": 0.89,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-mochila",
+      "id": "tela-segura",
+      "x": 662,
+      "y": 304,
+      "escala": 1.72,
+      "de": "Muito bem"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "loja-0",
+      "plano": "detalhe",
+      "zoom": 1.2,
+      "centroX": 954,
+      "centroY": 495,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Quarenta e quinze",
+      "ate": "A pressa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Antes de correr",
+      "pose": "escuta",
+      "segundos": 5.01,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Antes de correr",
+      "pose": "pensar",
+      "segundos": 5.12,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "A pressa",
+      "pose": "apresentar",
+      "segundos": 2.22,
+      "alvo": "total-loja-1"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "chega uma mensagem",
+      "pose": "surpresa",
+      "segundos": 1.82
+    },
+    {
+      "ator": "helena",
+      "em": "Não Zappy",
+      "pose": "mao-pare",
+      "segundos": 1.92
+    },
+    {
+      "ator": "helena",
+      "em": "e chamar",
+      "pose": "apresentar",
+      "segundos": 1.55,
+      "alvo": "avo-ajuda"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "mão aberta",
+      "pose": "mao-pare",
+      "segundos": 5.36,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "mão aberta",
+      "pose": "mao-pare",
+      "segundos": 5.35,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Muito bem",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.63
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A mesma mochila em duas lojas.",
+      "ilustracao": "mochila"
+    },
+    {
+      "acao": "O anúncio pede pressa.",
+      "ilustracao": "pra-hoje"
+    },
+    {
+      "acao": "A primeira loja cobra pela entrega.",
+      "ilustracao": "mais-frete-0"
+    },
+    {
+      "acao": "Comparação do preço com o frete.",
+      "ilustracao": "destaca-total"
+    },
+    {
+      "acao": "A mensagem não tem botão nem campo.",
+      "ilustracao": "mensagem"
+    },
+    {
+      "acao": "A avó se aproxima e Debinha faz o sinal de parar junto com a criança.",
+      "ilustracao": "avo-ajuda"
+    },
+    {
+      "acao": "A tela volta a mostrar a mochila.",
+      "ilustracao": "tela-segura"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu mando a senha e ganho o desconto?",
+      "tomada": "fala-zappy-exp-fin-19",
+      "retiming": [
+        [0, 0],
+        [0.18, 0.19],
+        [0.33, 0.48],
+        [0.34, 0.61],
+        [0.63, 0.65],
+        [1.2, 1.19],
+        [1.27, 1.39],
+        [1.51, 1.52],
+        [1.82, 1.95],
+        [2.27, 2.53],
+        [2.73, 2.73]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "78d483db252b41545c5ac07a1879c6fde8875a6ecf8c23afaffc8bfaed2e8779",
+    "tempos": [
+      [55.1, 55.1],
+      [55.94, 55.98],
+      [56.02, 56.12],
+      [56.33, 56.33],
+      [56.48, 56.42],
+      [56.76, 56.96],
+      [57.34, 57.34]
+    ]
+  }
+}

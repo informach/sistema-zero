@@ -1,14 +1,18 @@
 import { type CommerceBlock, CommerceBlockSchema } from '@sistemazero/core/commerce'
 import { isCertificateSignatureRole } from '@sistemazero/core/course/certificate'
-import { isMoldaLessonBlock } from '@sistemazero/core/learning'
+import {
+  conhecaBlockIssue,
+  isMoldaLessonBlock,
+  isPensaLessonBlock,
+} from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
-
 import type { Project } from '@sistemazero/studio'
 import type {
   AudioBlock,
   CertificateBlock,
   ComingSoonBlock,
+  ConhecaBlock,
   DialogueBlock,
   EbookBlock,
   EmbedBlock,
@@ -17,6 +21,7 @@ import type {
   MaterialItem,
   MaterialsBlock,
   MoldaBlock,
+  PensaBlock,
   PintaBlock,
   QuizBlock,
   RichTextBlock,
@@ -31,6 +36,7 @@ export type ParsedLessonBlock = {
     | AudioBlock
     | CertificateBlock
     | ComingSoonBlock
+    | ConhecaBlock
     | DialogueBlock
     | EbookBlock
     | EmbedBlock
@@ -39,6 +45,7 @@ export type ParsedLessonBlock = {
     | QuizBlock
     | PintaBlock
     | MoldaBlock
+    | PensaBlock
     | RichTextBlock
     | StudioBlock
     | VideoBlock
@@ -71,8 +78,8 @@ function optionalStringArray(record: Record<string, unknown>, key: string): bool
 /**
  * O projeto Python do Estúdio é o documento da versão 3 do core (o `main.py` do clássico ou a árvore
  * do Pro), sem os três arquivos do JavaScript. Sem este ramo, o bloco do Estúdio com Python sumia
- * da aula em silêncio (o parser devolvia `null`). O documento inteiro passa pela régua do core, a
- * mesma do Members.
+ * da aula em silêncio (o parser devolvia `null`), em casa e no tablet da escola (achado na prova de
+ * navegador do C2b). O documento inteiro passa pela régua do core, a mesma do Members.
  */
 function isPythonProjectDocument(value: Record<string, unknown>): boolean {
   return (
@@ -231,7 +238,7 @@ function isEbookBlock(value: unknown): value is EbookBlock {
   return isRecord(value) && value.kind === 'ebook' && optionalString(value, 'title')
 }
 
-function isCertificateBlock(value: unknown): value is CertificateBlock {
+export function isCertificateBlock(value: unknown): value is CertificateBlock {
   if (!isRecord(value) || value.kind !== 'certificate') return false
   const stringFields = [
     'baseImageUrl',
@@ -290,7 +297,8 @@ function isStudioBlock(value: unknown): value is StudioBlock {
  *
  * O modelo completo da professora (`pinta-lesson-model`, a forma que o Admin publica desde 30/11)
  * passa pela régua do core (`PintaLessonModelSchema`), a mesma do Members e do manifesto, e só
- * fora da galeria. Antes o modelo não tinha `id`/`name` no topo e o bloco sumia da aula.
+ * fora da galeria. Antes o modelo não tinha `id`/`name` no topo e o bloco sumia da aula em casa e
+ * no tablet (achado do aceite C5 da Escola).
  */
 function isPintaBlock(value: unknown): value is PintaBlock {
   if (!isRecord(value) || value.kind !== 'pinta' || !isRecord(value.initialAsset)) return false
@@ -404,10 +412,14 @@ export function parseLessonBlock(block: LessonBlockView): ParsedLessonBlock | nu
       return isStudioBlock(value) ? { block, content: value } : null
     case 'pinta':
       return isPintaBlock(value) ? { block, content: value } : null
+    case 'pensa':
+      return isPensaLessonBlock(value) ? { block, content: value } : null
     case 'molda':
       return isMoldaBlock(value) ? { block, content: value } : null
     case 'coming_soon':
       return isComingSoonBlock(value) ? { block, content: value } : null
+    case 'conheca':
+      return conhecaBlockIssue(value) === null ? { block, content: value as ConhecaBlock } : null
     case 'materials':
       return isMaterialsBlock(value)
         ? { block, content: { ...value, items: value.items.filter(isMaterialItem) } }

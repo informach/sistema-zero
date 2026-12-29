@@ -195,4 +195,18 @@ describe('blocos exigidos e cobertura', () => {
     ])
     expect(r[0]?.rotulo).toBe('Cedo')
   })
+
+  test('T9: curso sem lugar na trilha (sem posto) não fica "depois da ilha"', () => {
+    const semJornada: CurriculoDeBlocos = {
+      ...curriculo,
+      cursos: curriculo.cursos.map((curso) => ({ ...curso, posto: null, papel: null })),
+      cursosBase: [],
+    }
+    const r = coberturaDosBlocos(['cedo', 'tarde', 'orfao'], semJornada, 'noob')
+    expect(r.map((c) => [c.bloco, c.avisos])).toEqual([
+      ['cedo', []],
+      ['tarde', []],
+      ['orfao', ['sem-curso']],
+    ])
+  })
 })

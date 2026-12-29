@@ -1,0 +1,2209 @@
+{
+  "versao": 1,
+  "cenario": "faisca-loja",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 265,
+      "y": 122,
+      "escala": 1.18
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1560,
+      "y": 214,
+      "escala": 1.15,
+      "de": "Ela está desenhando",
+      "ate": "Pra desenhar o lápis"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 330,
+      "y": 176,
+      "escala": 1.15,
+      "de": "Agora a Debinha quer",
+      "ate": "Pra desenhar o lápis"
+    },
+    {
+      "id": "zappy",
+      "x": 1350,
+      "y": 195,
+      "escala": 0.93,
+      "de": {
+        "fala": "Ué",
+        "offset": -0.52,
+        "vez": 1
+      },
+      "ate": "Mas olha só"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ué, com a bola eu não consigo desenhar!",
+      "tomada": "fala-zappy-financas-2-1"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.7,
+    "efeitos": [
+      {
+        "em": "quebrou",
+        "efeito": "madeira",
+        "volume": 0.18
+      },
+      {
+        "em": "um dois três",
+        "efeito": "clique",
+        "volume": 0.105
+      },
+      {
+        "em": "dois três quatro",
+        "efeito": "clique",
+        "volume": 0.105
+      },
+      {
+        "em": "três quatro cinco",
+        "efeito": "clique",
+        "volume": 0.105
+      },
+      {
+        "em": "quatro cinco seis",
+        "efeito": "clique",
+        "volume": 0.105
+      },
+      {
+        "em": "cinco seis",
+        "efeito": "clique",
+        "volume": 0.105
+      },
+      {
+        "em": "seis são",
+        "efeito": "clique",
+        "volume": 0.105
+      },
+      {
+        "em": {
+          "fala": "paga três",
+          "offset": 1.21,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.135
+      },
+      {
+        "em": {
+          "fala": "paga três",
+          "offset": 0.8700000000000001,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.135
+      },
+      {
+        "em": {
+          "fala": "paga três",
+          "offset": 0.53,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.135
+      },
+      {
+        "em": "pronto",
+        "efeito": "sinal",
+        "volume": 0.105
+      },
+      {
+        "em": {
+          "fala": "o chute",
+          "offset": 0.06,
+          "vez": 1
+        },
+        "efeito": "toque-mesa",
+        "volume": 0.17
+      },
+      {
+        "em": "gol pra desenhar",
+        "efeito": "motivo-tres-notas",
+        "volume": 0.105
+      }
+    ]
+  },
+  "pecas": [
+    {
+      "id": "sala",
+      "arte": "faisca-mat-atelie",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": "Vamos até",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-atelie",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Com o lápis novo",
+      "ate": "Mas olha só",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "quintal",
+      "arte": "faisca-fin-campo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "Agora a Debinha quer",
+      "ate": "Na lojinha as",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "partida",
+      "arte": "faisca-fin-campo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Pra desenhar o lápis",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "folha",
+      "arte": "faisca-fin-casa",
+      "x": 516,
+      "y": 250,
+      "escala": 1.38,
+      "de": "Ela está desenhando",
+      "ate": "Vamos até",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lapiseira",
+      "arte": "faisca-fin-quebrado",
+      "x": 781,
+      "y": 278,
+      "escala": 1.31,
+      "de": "Ela está desenhando",
+      "ate": "Vamos até",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "grafite",
+      "arte": "faisca-fin-ponta",
+      "x": 781,
+      "y": 278,
+      "escala": 1.31,
+      "de": "Ela está desenhando",
+      "ate": "Vamos até",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "quebrou",
+          "x": 682,
+          "y": 452,
+          "duracao": 0.46,
+          "arco": 32
+        }
+      ]
+    },
+    {
+      "id": "bolso",
+      "arte": "faisca-fin-carteira",
+      "x": 805,
+      "y": 252,
+      "escala": 1,
+      "de": "A Debinha tem",
+      "ate": "Na loja tem",
+      "frente": false
+    },
+    {
+      "id": "saldo0",
+      "arte": "faisca-ficha",
+      "x": 829,
+      "y": 484,
+      "escala": 0.6,
+      "de": "A Debinha tem",
+      "ate": "Na loja tem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "saldo1",
+      "arte": "faisca-ficha",
+      "x": 944,
+      "y": 484,
+      "escala": 0.6,
+      "de": "A Debinha tem",
+      "ate": "Na loja tem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "saldo2",
+      "arte": "faisca-ficha",
+      "x": 1059,
+      "y": 484,
+      "escala": 0.6,
+      "de": "A Debinha tem",
+      "ate": "Na loja tem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "saldo3",
+      "arte": "faisca-ficha",
+      "x": 1174,
+      "y": 484,
+      "escala": 0.6,
+      "de": "A Debinha tem",
+      "ate": "Na loja tem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "saldo4",
+      "arte": "faisca-ficha",
+      "x": 1289,
+      "y": 484,
+      "escala": 0.6,
+      "de": "A Debinha tem",
+      "ate": "Na loja tem",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preplaca0",
+      "arte": "faisca-fin-preco",
+      "x": 538,
+      "y": 215,
+      "escala": 1.08,
+      "de": "Na loja tem",
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preobj0",
+      "arte": "faisca-lapis",
+      "x": 652,
+      "y": 240,
+      "escala": 1.12,
+      "de": "Na loja tem",
+      "ate": "Pra terminar o desenho",
+      "frente": false
+    },
+    {
+      "id": "fila0",
+      "arte": "faisca-ficha",
+      "x": 576,
+      "y": 673,
+      "escala": 0.6,
+      "de": {
+        "fala": "e só cinco",
+        "offset": 0.0,
+        "vez": 1
+      },
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preslot0",
+      "arte": "faisca-fin-lugar",
+      "x": 581,
+      "y": 484,
+      "escala": 1,
+      "de": "Na loja tem",
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "um dois três",
+          "x": 581,
+          "y": 455,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um dois três",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 581,
+          "y": 484,
+          "duracao": 0.23,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "fila1",
+      "arte": "faisca-ficha",
+      "x": 704,
+      "y": 673,
+      "escala": 0.6,
+      "de": {
+        "fala": "e só cinco",
+        "offset": 0.177,
+        "vez": 1
+      },
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preslot1",
+      "arte": "faisca-fin-lugar",
+      "x": 709,
+      "y": 484,
+      "escala": 1,
+      "de": "Na loja tem",
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "dois três quatro",
+          "x": 709,
+          "y": 455,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "dois três quatro",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 709,
+          "y": 484,
+          "duracao": 0.23,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "fila2",
+      "arte": "faisca-ficha",
+      "x": 832,
+      "y": 673,
+      "escala": 0.6,
+      "de": {
+        "fala": "e só cinco",
+        "offset": 0.354,
+        "vez": 1
+      },
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preslot2",
+      "arte": "faisca-fin-lugar",
+      "x": 837,
+      "y": 484,
+      "escala": 1,
+      "de": "Na loja tem",
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "três quatro cinco",
+          "x": 837,
+          "y": 455,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "três quatro cinco",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 837,
+          "y": 484,
+          "duracao": 0.23,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "preplaca1",
+      "arte": "faisca-fin-preco",
+      "x": 1034,
+      "y": 215,
+      "escala": 1.08,
+      "de": "e uma bola",
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preobj1",
+      "arte": "faisca-fin-bola",
+      "x": 1148,
+      "y": 240,
+      "escala": 1.12,
+      "de": "e uma bola",
+      "ate": "Pra terminar o desenho",
+      "frente": false
+    },
+    {
+      "id": "fila3",
+      "arte": "faisca-ficha",
+      "x": 1072,
+      "y": 673,
+      "escala": 0.6,
+      "de": {
+        "fala": "e só cinco",
+        "offset": 0.5309999999999999,
+        "vez": 1
+      },
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preslot3",
+      "arte": "faisca-fin-lugar",
+      "x": 1077,
+      "y": 484,
+      "escala": 1,
+      "de": "e uma bola",
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "quatro cinco seis",
+          "x": 1077,
+          "y": 455,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "quatro cinco seis",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 1077,
+          "y": 484,
+          "duracao": 0.23,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "fila4",
+      "arte": "faisca-ficha",
+      "x": 1200,
+      "y": 673,
+      "escala": 0.6,
+      "de": {
+        "fala": "e só cinco",
+        "offset": 0.708,
+        "vez": 1
+      },
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "preslot4",
+      "arte": "faisca-fin-lugar",
+      "x": 1205,
+      "y": 484,
+      "escala": 1,
+      "de": "e uma bola",
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "cinco seis",
+          "x": 1205,
+          "y": 455,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "cinco seis",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 1205,
+          "y": 484,
+          "duracao": 0.23,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "vazio",
+      "arte": "faisca-fin-falta",
+      "x": 1333,
+      "y": 672,
+      "escala": 1,
+      "de": "Faltou uma",
+      "ate": "Pra terminar o desenho",
+      "frente": false
+    },
+    {
+      "id": "preslot5",
+      "arte": "faisca-fin-lugar",
+      "x": 1333,
+      "y": 484,
+      "escala": 1,
+      "de": "e uma bola",
+      "ate": "Pra terminar o desenho",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": "seis são",
+          "x": 1333,
+          "y": 455,
+          "duracao": 0.13,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "seis são",
+            "offset": 0.13,
+            "vez": 1
+          },
+          "x": 1333,
+          "y": 484,
+          "duracao": 0.23,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "destarefa",
+      "arte": "faisca-fin-casa",
+      "x": 793,
+      "y": 115,
+      "escala": 1.25,
+      "de": "Pra terminar o desenho",
+      "ate": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "desbase0",
+      "arte": "faisca-fin-preco",
+      "x": 690,
+      "y": 614,
+      "escala": 0.78,
+      "de": "Pra terminar o desenho",
+      "ate": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "desopcao0",
+      "arte": "faisca-lapis",
+      "x": 737,
+      "y": 645,
+      "escala": 1.18,
+      "de": "Pra terminar o desenho",
+      "ate": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "desbase1",
+      "arte": "faisca-fin-preco",
+      "x": 1225,
+      "y": 614,
+      "escala": 0.78,
+      "de": "Pra terminar o desenho",
+      "ate": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "desopcao1",
+      "arte": "faisca-fin-bola",
+      "x": 1272,
+      "y": 645,
+      "escala": 1.18,
+      "de": "Pra terminar o desenho",
+      "ate": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "origem",
+      "arte": "faisca-fin-carteira",
+      "x": 347,
+      "y": 229,
+      "escala": 1,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false
+    },
+    {
+      "id": "loja",
+      "arte": "faisca-fin-loja",
+      "x": 1017,
+      "y": 229,
+      "escala": 1,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false
+    },
+    {
+      "id": "produto",
+      "arte": "faisca-lapis",
+      "x": 1213,
+      "y": 235,
+      "escala": 1.14,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false
+    },
+    {
+      "id": "vaga0",
+      "arte": "faisca-fin-lugar",
+      "x": 1146,
+      "y": 466,
+      "escala": 1,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "vaga1",
+      "arte": "faisca-fin-lugar",
+      "x": 1272,
+      "y": 466,
+      "escala": 1,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "vaga2",
+      "arte": "faisca-fin-lugar",
+      "x": 1398,
+      "y": 466,
+      "escala": 1,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "ficha0",
+      "arte": "faisca-ficha",
+      "x": 371,
+      "y": 461,
+      "escala": 0.6,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "ficha1",
+      "arte": "faisca-ficha",
+      "x": 486,
+      "y": 461,
+      "escala": 0.6,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "ficha2",
+      "arte": "faisca-ficha",
+      "x": 601,
+      "y": 461,
+      "escala": 0.6,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "paga três",
+            "offset": 0.68,
+            "vez": 1
+          },
+          "x": 1393,
+          "y": 461,
+          "duracao": 0.53,
+          "arco": 108
+        }
+      ]
+    },
+    {
+      "id": "ficha3",
+      "arte": "faisca-ficha",
+      "x": 716,
+      "y": 461,
+      "escala": 0.6,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "paga três",
+            "offset": 0.34,
+            "vez": 1
+          },
+          "x": 1267,
+          "y": 461,
+          "duracao": 0.53,
+          "arco": 108
+        }
+      ]
+    },
+    {
+      "id": "ficha4",
+      "arte": "faisca-ficha",
+      "x": 831,
+      "y": 461,
+      "escala": 0.6,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Com o lápis novo",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "paga três",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 1141,
+          "y": 461,
+          "duracao": 0.53,
+          "arco": 108
+        }
+      ]
+    },
+    {
+      "id": "casa",
+      "arte": "faisca-fin-casa",
+      "x": 459,
+      "y": 229,
+      "escala": 1.54,
+      "de": "Com o lápis novo",
+      "ate": "Ué",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "linha0",
+      "arte": "faisca-fin-telhado-0",
+      "x": 459,
+      "y": 229,
+      "escala": 1.54,
+      "de": "um traço",
+      "ate": "Ué",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "tracarS": 0.91
+    },
+    {
+      "id": "linha1",
+      "arte": "faisca-fin-telhado-1",
+      "x": 459,
+      "y": 229,
+      "escala": 1.54,
+      "de": "outro pra baixo",
+      "ate": "Ué",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "tracarS": 0.91
+    },
+    {
+      "id": "cor",
+      "arte": "faisca-lapis",
+      "x": 610,
+      "y": 355,
+      "escala": 0.91,
+      "de": "Com o lápis novo",
+      "ate": "Ué",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.014,
+            "vez": 1
+          },
+          "x": 623,
+          "y": 344,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.074,
+            "vez": 1
+          },
+          "x": 635,
+          "y": 333,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.134,
+            "vez": 1
+          },
+          "x": 648,
+          "y": 322,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.194,
+            "vez": 1
+          },
+          "x": 660,
+          "y": 311,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.254,
+            "vez": 1
+          },
+          "x": 673,
+          "y": 300,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.314,
+            "vez": 1
+          },
+          "x": 685,
+          "y": 289,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.374,
+            "vez": 1
+          },
+          "x": 698,
+          "y": 278,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.434,
+            "vez": 1
+          },
+          "x": 710,
+          "y": 267,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.494,
+            "vez": 1
+          },
+          "x": 723,
+          "y": 256,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.554,
+            "vez": 1
+          },
+          "x": 735,
+          "y": 245,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.614,
+            "vez": 1
+          },
+          "x": 748,
+          "y": 234,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.6739999999999999,
+            "vez": 1
+          },
+          "x": 760,
+          "y": 223,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.734,
+            "vez": 1
+          },
+          "x": 773,
+          "y": 212,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.794,
+            "vez": 1
+          },
+          "x": 785,
+          "y": 201,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um traço",
+            "offset": 0.854,
+            "vez": 1
+          },
+          "x": 798,
+          "y": 190,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.014,
+            "vez": 1
+          },
+          "x": 811,
+          "y": 201,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.074,
+            "vez": 1
+          },
+          "x": 823,
+          "y": 212,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.134,
+            "vez": 1
+          },
+          "x": 836,
+          "y": 223,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.194,
+            "vez": 1
+          },
+          "x": 848,
+          "y": 234,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.254,
+            "vez": 1
+          },
+          "x": 861,
+          "y": 245,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.314,
+            "vez": 1
+          },
+          "x": 873,
+          "y": 256,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.374,
+            "vez": 1
+          },
+          "x": 886,
+          "y": 267,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.434,
+            "vez": 1
+          },
+          "x": 898,
+          "y": 278,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.494,
+            "vez": 1
+          },
+          "x": 911,
+          "y": 289,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.554,
+            "vez": 1
+          },
+          "x": 923,
+          "y": 300,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.614,
+            "vez": 1
+          },
+          "x": 936,
+          "y": 311,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.6739999999999999,
+            "vez": 1
+          },
+          "x": 948,
+          "y": 322,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.734,
+            "vez": 1
+          },
+          "x": 961,
+          "y": 333,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.794,
+            "vez": 1
+          },
+          "x": 973,
+          "y": 344,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "outro pra baixo",
+            "offset": 0.854,
+            "vez": 1
+          },
+          "x": 986,
+          "y": 355,
+          "duracao": 0.059,
+          "arco": 0
+        },
+        {
+          "em": "e pronto",
+          "x": 1087,
+          "y": 480,
+          "duracao": 0.43,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "papel",
+      "arte": "faisca-fin-papel",
+      "x": 504,
+      "y": 241,
+      "escala": 1.16,
+      "de": "Ué",
+      "ate": "Mas olha só",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "sem-traco",
+      "arte": "faisca-fin-bola",
+      "x": 523,
+      "y": 420,
+      "escala": 0.91,
+      "de": "Ué",
+      "ate": "Mas olha só",
+      "frente": false,
+      "mover": [
+        {
+          "em": {
+            "fala": "Ué",
+            "offset": 0.48,
+            "vez": 1
+          },
+          "x": 865,
+          "y": 342,
+          "duracao": 1.04,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Ué",
+            "offset": 1.62,
+            "vez": 1
+          },
+          "x": 754,
+          "y": 413,
+          "duracao": 0.92,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "rede",
+      "arte": "faisca-fin-rede",
+      "x": 543,
+      "y": 219,
+      "escala": 1.67,
+      "de": "Agora a Debinha quer",
+      "ate": "Na lojinha as",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lojabplaca0",
+      "arte": "faisca-fin-preco",
+      "x": 538,
+      "y": 215,
+      "escala": 1.08,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lojabobj0",
+      "arte": "faisca-lapis",
+      "x": 652,
+      "y": 240,
+      "escala": 1.12,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false
+    },
+    {
+      "id": "lojabslot0",
+      "arte": "faisca-fin-lugar",
+      "x": 581,
+      "y": 484,
+      "escala": 1,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lojabslot1",
+      "arte": "faisca-fin-lugar",
+      "x": 709,
+      "y": 484,
+      "escala": 1,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lojabslot2",
+      "arte": "faisca-fin-lugar",
+      "x": 837,
+      "y": 484,
+      "escala": 1,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lojabplaca1",
+      "arte": "faisca-fin-preco",
+      "x": 1034,
+      "y": 215,
+      "escala": 1.08,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lojabobj1",
+      "arte": "faisca-fin-bola",
+      "x": 1148,
+      "y": 240,
+      "escala": 1.12,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false
+    },
+    {
+      "id": "lojabslot3",
+      "arte": "faisca-fin-lugar",
+      "x": 1077,
+      "y": 484,
+      "escala": 1,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lojabslot4",
+      "arte": "faisca-fin-lugar",
+      "x": 1205,
+      "y": 484,
+      "escala": 1,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "lojabslot5",
+      "arte": "faisca-fin-lugar",
+      "x": 1333,
+      "y": 484,
+      "escala": 1,
+      "de": "Na lojinha as",
+      "ate": "E agora o que",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "camtarefa",
+      "arte": "faisca-fin-gol",
+      "x": 793,
+      "y": 115,
+      "escala": 1.25,
+      "de": "E agora o que",
+      "ate": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "cambase0",
+      "arte": "faisca-fin-preco",
+      "x": 690,
+      "y": 614,
+      "escala": 0.78,
+      "de": "E agora o que",
+      "ate": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "camopcao0",
+      "arte": "faisca-lapis",
+      "x": 737,
+      "y": 645,
+      "escala": 1.18,
+      "de": "E agora o que",
+      "ate": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "cambase1",
+      "arte": "faisca-fin-preco",
+      "x": 1225,
+      "y": 614,
+      "escala": 0.78,
+      "de": "E agora o que",
+      "ate": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "camopcao1",
+      "arte": "faisca-fin-bola",
+      "x": 1272,
+      "y": 645,
+      "escala": 1.18,
+      "de": "E agora o que",
+      "ate": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "gol",
+      "arte": "faisca-fin-rede",
+      "x": 543,
+      "y": 219,
+      "escala": 1.67,
+      "de": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Pra desenhar o lápis",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "chute",
+      "arte": "faisca-fin-bola",
+      "x": 1342,
+      "y": 790,
+      "escala": 0.8,
+      "de": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "ate": "Pra desenhar o lápis",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "o chute",
+            "offset": 0.06,
+            "vez": 1
+          },
+          "x": 807,
+          "y": 473,
+          "duracao": 0.92,
+          "arco": 157
+        },
+        {
+          "em": {
+            "fala": "o chute",
+            "offset": 0.99,
+            "vez": 1
+          },
+          "x": 840,
+          "y": 601,
+          "duracao": 0.25,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "fimcasa",
+      "arte": "faisca-fin-casa",
+      "x": 565,
+      "y": 203,
+      "escala": 1.1,
+      "de": "Pra desenhar o lápis",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "fimrisco0",
+      "arte": "faisca-fin-telhado-0",
+      "x": 565,
+      "y": 203,
+      "escala": 1.1,
+      "de": "Pra desenhar o lápis",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "fimrisco1",
+      "arte": "faisca-fin-telhado-1",
+      "x": 565,
+      "y": 203,
+      "escala": 1.1,
+      "de": "Pra desenhar o lápis",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "fimlapis",
+      "arte": "faisca-lapis",
+      "x": 708,
+      "y": 608,
+      "escala": 1.17,
+      "de": "o lápis pra jogar",
+      "frente": false
+    },
+    {
+      "id": "fimgol",
+      "arte": "faisca-fin-gol",
+      "x": 1170,
+      "y": 203,
+      "escala": 1.1,
+      "de": "Pra jogar",
+      "frente": false,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "id": "fimbola",
+      "arte": "faisca-fin-bola",
+      "x": 1333,
+      "y": 608,
+      "escala": 1.17,
+      "de": "Pra jogar",
+      "frente": false
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.35,
+      "pose": "aceno",
+      "segundos": 1.48
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Ela está desenhando",
+        "offset": 0.36,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "segundos": 1.95,
+      "alvo": "folha"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Ih",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 1.64
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A Debinha tem",
+        "offset": 0.38,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.21
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na loja tem",
+        "offset": 0.48,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "segundos": 1.74,
+      "alvo": "preobj0"
+    },
+    {
+      "ator": "helena",
+      "em": "Será que dá",
+      "pose": "pensar",
+      "segundos": 1.38
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pra terminar o desenho",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.41
+    },
+    {
+      "ator": "helena",
+      "em": "Aponte com",
+      "pose": "escuta"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Olha o telhado",
+      "pose": "comemorar",
+      "segundos": 1.13
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mas olha só",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.53
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "com o Dedé Na",
+      "pose": "aceno",
+      "segundos": 0.78
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na lojinha as",
+        "offset": 0.54,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": "Aponte pra",
+      "pose": "escuta"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "gol pra desenhar",
+        "offset": -0.45,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 0.81
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "gol pra desenhar",
+        "offset": -0.45,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 0.81
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pra desenhar o lápis",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "segundos": 1.7,
+      "alvo": "fimcasa"
+    },
+    {
+      "ator": "helena",
+      "em": "mudou a brincadeira",
+      "pose": "comemorar",
+      "segundos": 1.84
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 2.28,
+      "centroX": 960,
+      "centroY": 310,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 695,
+          "dy": -62,
+          "escala": 1
+        }
+      ],
+      "ate": "Ela está desenhando"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "zoom": 1.29,
+      "centroX": 960,
+      "centroY": 441,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ela está desenhando",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -162,
+          "dy": -71,
+          "escala": 1
+        }
+      ],
+      "ate": "Ih"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "folha",
+      "zoom": 1.77,
+      "centroX": 861,
+      "centroY": 512,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ih",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Vamos até"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.36,
+      "centroX": 960,
+      "centroY": 418,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Vamos até",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 264,
+          "dy": -19,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Na loja tem"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.19,
+      "centroX": 891,
+      "centroY": 465,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na loja tem",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 41,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Conte os lugares"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "preplaca0",
+      "zoom": 1.49,
+      "centroX": 1015,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Conte os lugares",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Pra terminar o desenho"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "helena",
+      "zoom": 1.03,
+      "centroX": 938,
+      "centroY": 529,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Pra terminar o desenho",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 63,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "origem",
+      "zoom": 1.29,
+      "centroX": 963,
+      "centroY": 464,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "É o lápis",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Com o lápis novo"
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "casa",
+      "zoom": 1.22,
+      "centroX": 961,
+      "centroY": 518,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Com o lápis novo",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -83,
+          "dy": -22,
+          "escala": 1
+        },
+        {
+          "ids": ["zappy"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Ué"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "zoom": 1.42,
+      "centroX": 959,
+      "centroY": 458,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ué",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "É Zappy"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 533,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "É Zappy",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 24,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Mas olha só"
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "zoom": 1.95,
+      "centroX": 960,
+      "centroY": 346,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Mas olha só",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 695,
+          "dy": -40,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca", "zappy"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Agora a Debinha quer"
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "rede",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora a Debinha quer",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Na lojinha as"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "helena",
+      "zoom": 1.17,
+      "centroX": 907,
+      "centroY": 474,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na lojinha as",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 47,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": "E agora o que"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "helena",
+      "zoom": 1.03,
+      "centroX": 938,
+      "centroY": 529,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E agora o que",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 63,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "ate": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "gol",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A bola lá",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "ate": "Pra desenhar o lápis"
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "helena",
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Pra desenhar o lápis",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -53,
+          "dy": -50,
+          "escala": 1.29
+        },
+        {
+          "ids": ["debinha-crianca", "dede-crianca"],
+          "ocultar": true
+        }
+      ]
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mostrar as cinco unidades disponíveis e o que sai ao pagar",
+      "ilustracao": "origem"
+    },
+    {
+      "acao": "Relacionar o produto aos lugares que precisam ser preenchidos",
+      "ilustracao": "produto"
+    }
+  ]
+}

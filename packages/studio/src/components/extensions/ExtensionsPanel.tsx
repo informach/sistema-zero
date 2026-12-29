@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
-import { Modal } from '#ui'
+import { Abrindo, Modal } from '#ui'
 import { useProjectStore } from '../../state/projectStore'
+import { useT } from '../../studio/i18n'
 import type { ExtensionsPanelProps } from './JavaScriptExtensionsPanel'
 
 export type { ExtensionsPanelProps } from './JavaScriptExtensionsPanel'
@@ -14,14 +15,15 @@ const PythonPanel = lazy(() =>
 
 /** Language catalogs load independently; Python never registers JavaScript block definitions. */
 export function ExtensionsPanel(props: ExtensionsPanelProps) {
+  const t = useT()
   const language = useProjectStore((s) => s.project?.programmingLanguage ?? 'javascript')
   const projectId = useProjectStore((s) => s.project?.id)
   if (!props.open) return null
   return (
     <Suspense
       fallback={
-        <Modal {...props} title="Extensões">
-          Carregando extensões…
+        <Modal {...props} title={t('panel.extensions')}>
+          <Abrindo>Carregando extensões…</Abrindo>
         </Modal>
       }
     >

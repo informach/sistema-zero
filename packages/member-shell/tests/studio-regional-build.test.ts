@@ -4,10 +4,9 @@ import { createRequire } from 'node:module'
 import { buildProRuntimeBridgeScript, STUDIO_PRO_ARTIFACT_LIMITS } from '@sistemazero/core/studio'
 import { buildProAssetBundle } from '@sistemazero/studio/pro-assets'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
-import publishedBrowser from '../../studio/scripts/fixtures/project-run-context-browser-2026-11-28.json'
 import { registerExtensionBlocks } from '../../studio/src/blockly/blocks'
 import { ensureBlocklyInitialized } from '../../studio/src/blockly/setup'
-import portableFactorySource from '../../studio/src/extensions/projectRunContextFactory.generated.json'
+import { proEngineUpdatePlan } from '../../studio/src/modes/pro/proEngineCopies'
 import { gameTwoDBlocks } from '../../studio/src/official-extensions/game-2d/blocks'
 import { buildTilemapGameProject } from '../../studio/src/projects/tilemapGame'
 import { convertClassicToProTree } from '../../studio/src/state/convertToPro'
@@ -17,6 +16,7 @@ import {
   projectedSceneMaterial,
   regionalSceneMaterial,
 } from '../../studio/src/testing/pintaRegionalMaterialFixture'
+import { publishedBrowserEngineFixture } from '../../studio/src/testing/publishedBrowserEngineFixture'
 import validationProfile from '../../studio-runtime/runtime/validation-profile.json'
 import {
   readBuildRequest,
@@ -50,7 +50,7 @@ afterAll(() => {
   }
 })
 
-async function fixture(projection?: 'isometric' | 'hexagonal', browserPublishedEngine = false) {
+async function fixture(projection?: 'isometric' | 'hexagonal') {
   const asset = projection
     ? await projectedSceneMaterial(projection)
     : await regionalSceneMaterial()
@@ -60,20 +60,6 @@ async function fixture(projection?: 'isometric' | 'hexagonal', browserPublishedE
   )
   if (!original) throw new Error('O botão Jogar não montou o projeto regional.')
   const tree = await convertClassicToProTree(original)
-  if (browserPublishedEngine) {
-    const path = 'public/sz-ext/game-2d.js'
-    const node = tree[path]
-    if (node?.kind !== 'file') throw new Error('O projeto não contém o motor esperado.')
-    const canonicalSha = createHash('sha256').update(node.content).digest('hex')
-    const copy = publishedBrowser.copies.find(
-      (item) => item.extensionId === 'game-2d' && item.canonicalSha256 === canonicalSha,
-    )
-    if (!copy) throw new Error('A origem da cópia publicada não foi reconhecida.')
-    const content = node.content.replace(portableFactorySource, publishedBrowser.factorySource)
-    if (createHash('sha256').update(content).digest('hex') !== copy.browserSha256)
-      throw new Error('A cópia do navegador não corresponde ao motor publicado.')
-    tree[path] = { ...node, content }
-  }
   const pro = {
     ...original,
     kind: 'pro' as const,
@@ -111,8 +97,7 @@ async function fixture(projection?: 'isometric' | 'hexagonal', browserPublishedE
 }
 for (const projection of [undefined, 'isometric', 'hexagonal'] as const)
   test(`o pacote ${projection ?? 'ortogonal'} passa pelo BFF e pelo compilador sem alterar a árvore autoral`, async () => {
-    // The isometric case reopens a copy already emitted by the deployed browser build.
-    const { input, pro, asset } = await fixture(projection, projection === 'isometric')
+    const { input, pro, asset } = await fixture(projection)
     const before = JSON.stringify(pro),
       filesBefore = JSON.stringify(input.files)
     const files = await projectStudioRegionalBuild(input)
@@ -126,6 +111,32 @@ for (const projection of [undefined, 'isometric', 'hexagonal'] as const)
     expect(JSON.stringify(input.files)).toBe(filesBefore)
     expect(await projectStudioRegionalBuild({ ...input, files })).toEqual(files)
   })
+test('o motor histórico publicado é preservado e só recebe a projeção após atualização explícita', async () => {
+  const { input, pro } = await fixture('isometric')
+  const path = 'public/sz-ext/game-2d.js'
+  const engine = publishedBrowserEngineFixture()
+  const tree = { ...pro.tree, [path]: { kind: 'file' as const, content: engine } }
+  const historical = { ...input, files: { ...input.files, [path]: engine } }
+  const before = JSON.stringify(historical)
+  const treeBefore = JSON.stringify(tree)
+  await expect(projectStudioRegionalBuild(historical)).rejects.toThrow('O original foi preservado')
+  expect(JSON.stringify(historical)).toBe(before)
+  expect(JSON.stringify(tree)).toBe(treeBefore)
+
+  const plan = await proEngineUpdatePlan(tree)
+  expect(plan).toHaveLength(1)
+  const update = plan?.[0]
+  if (!update) throw new Error('A cópia publicada deve oferecer a atualização do motor.')
+  expect(update.path).toBe(path)
+  expect(update.before).toBe(engine)
+  // A atualização é uma decisão explícita; o BFF não a aplica à árvore recebida.
+  const updated = { ...historical, files: { ...historical.files, [path]: update.content } }
+  const files = await projectStudioRegionalBuild(updated)
+  const current = await projectStudioRegionalBuild(input)
+  expect(files[path]).toBe(current[path])
+  expect(JSON.stringify(historical)).toBe(before)
+  expect(JSON.stringify(tree)).toBe(treeBefore)
+})
 test('PNG ou motor trocado é recusado sem adotar a projeção', async () => {
   const { input } = await fixture()
   await expect(
@@ -159,7 +170,7 @@ for (const projection of [undefined, 'isometric', 'hexagonal'] as const)
     `o Pro ${projection ?? 'ortogonal'} compila na imagem real sem rede e conserva o PNG original`,
     async () => {
       if (!image) throw new Error('Informe a imagem qualificada da LG04.')
-      const { input } = await fixture(projection, projection === 'isometric')
+      const { input } = await fixture(projection)
       const files = await projectStudioRegionalBuild(input)
       const accepted = await readBuildRequest({ ...input, files })
       await verifyBuildBinaries(accepted.binaries)
@@ -252,7 +263,7 @@ try {
   )
 
 test('o Pro público envia a identidade do motor e preserva os PNGs no fallback hospedado real do BFF', async () => {
-  const { pro } = await fixture('isometric', true)
+  const { pro } = await fixture('isometric')
   const packageNode = pro.tree['package.json']
   if (packageNode?.kind !== 'file') throw Error('Manifesto ausente')
   const manifest = JSON.parse(packageNode.content)

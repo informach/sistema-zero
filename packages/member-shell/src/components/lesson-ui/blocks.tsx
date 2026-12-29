@@ -3,20 +3,18 @@
 import { CertificateBlockView } from '@sistemazero/member-shell/components/certificate-block'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import { EbookBlockView } from '@sistemazero/member-shell/components/ebook/ebook-block'
+import { Recado } from '@sistemazero/member-shell/components/kids'
 import { useLessonPlayer } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonVideo } from '@sistemazero/member-shell/components/lesson-video'
 import { MaterialsBlockView } from '@sistemazero/member-shell/components/materials-block'
-import { MoldaBlockView } from '@sistemazero/member-shell/components/molda/molda-block'
-import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
-import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
-import type { StudioShareResult } from '@sistemazero/studio'
+import { type CorDeFuncao, RotuloDaAtividade, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
   Award,
   Backpack,
+  Blocks,
   BookOpenText,
   Box,
   Clapperboard,
-  Code2,
   Gamepad2,
   Hammer,
   Headphones,
@@ -26,7 +24,7 @@ import {
   Palette,
 } from 'lucide-react'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { cn } from '../../lib/cn'
 import { parseLessonBlock } from '../../lib/lesson-block-content'
 import { isLessonPath } from '../../lib/lesson-path'
@@ -43,9 +41,12 @@ import type {
   VideoBlock,
 } from '../../lib/types'
 import { CommerceLessonBlock } from '../commerce/commerce-card'
+import { ConhecaBlockView } from '../conheca/conheca-block'
+import { MoldaBlockView, PintaBlockView, StudioBlockView } from '../lesson-editors'
+import { PensaBlockView } from '../pensa/pensa-block'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
-import { MuralCelebration } from './mural-celebration'
+import { MuralCelebration, type PublicacaoDaAula } from './mural-celebration'
 import { LessonQuiz } from './quiz'
 
 /**
@@ -74,20 +75,35 @@ export function CreatorLessonBlocks({
   )
 }
 
+type TemaDoRotulo = 'kids-unit-cyan' | 'kids-unit-lime' | 'kids-unit-verde' | 'kids-unit-muted'
+const COR_DO_TEMA: Partial<Record<TemaDoRotulo, CorDeFuncao>> = {
+  'kids-unit-cyan': 'azul',
+  'kids-unit-lime': 'laranja',
+  'kids-unit-verde': 'verde',
+}
+
 /**
- * Chip de atividade (cores da marca via temas de unidade — mapa literal). Desenho das
- * telas-modelo (11/09/2026): cor SÓLIDA por tipo de atividade (Assista azul, Responda
- * laranja, Crie verde), sem o gradiente que o "Crie" usava, e o rótulo em Nunito.
+ * O rótulo de cada atividade, na cor da função: Assista azul, Responda laranja, Crie roxo. No Kids é a
+ * peça do design system; no Família e na Escola, a pílula do tema da aula.
  */
 function BlockChip({
   icon: Icon,
   label,
   themeClass,
+  cor = COR_DO_TEMA[themeClass],
 }: {
   icon: LucideIcon
   label: string
-  themeClass: 'kids-unit-cyan' | 'kids-unit-lime' | 'kids-unit-verde' | 'kids-unit-muted'
+  themeClass: TemaDoRotulo
+  /** A cor no Kids, quando não é a do tema. */
+  cor?: CorDeFuncao
 }) {
+  if (usePecasDoKids())
+    return (
+      <RotuloDaAtividade icone={Icon} cor={cor}>
+        {label}
+      </RotuloDaAtividade>
+    )
   return (
     <span
       className={cn(
@@ -99,6 +115,31 @@ function BlockChip({
       <Icon className="size-3.5" aria-hidden />
       {label}
     </span>
+  )
+}
+
+/**
+ * Estúdio, Pinta e Molda dentro da aula. No Kids o rótulo da parte vai para a linha dos botões, que
+ * a própria atividade desenha; no Família e na Escola ele fica em cima.
+ */
+function AtividadeDeCriar({
+  icone,
+  nome,
+  className,
+  children,
+}: {
+  icone: LucideIcon
+  nome: string
+  className?: string
+  children: (rotulo: ReactNode) => ReactNode
+}) {
+  const kids = usePecasDoKids()
+  const chip = <BlockChip icon={icone} label={nome} themeClass="kids-unit-verde" cor="roxo" />
+  return (
+    <div className={cn('kids-unit-verde flex flex-col gap-3', className)}>
+      {kids ? null : chip}
+      {children(kids ? chip : null)}
+    </div>
   )
 }
 
@@ -149,7 +190,12 @@ function BlockRenderer({
       return (
         <div className="kids-unit-lime flex flex-col gap-3">
           <BlockChip icon={ListChecks} label="Responda" themeClass="kids-unit-lime" />
-          <LessonQuiz blockId={block.id} content={content} quizState={block.quizState ?? null} />
+          <LessonQuiz
+            blockId={block.id}
+            blockRevision={block.blockRevision}
+            content={content}
+            quizState={block.quizState ?? null}
+          />
         </div>
       )
     case 'embed':
@@ -172,29 +218,52 @@ function BlockRenderer({
       return <CreatorStudioBlock block={block} content={content} enableShare={enableStudioShare} />
     case 'pinta':
       return (
-        <div className="kids-unit-verde flex flex-col gap-3">
-          <BlockChip icon={Palette} label="Desenhe" themeClass="kids-unit-verde" />
-          <PintaBlockView
-            blockId={block.id}
-            blockRevision={block.blockRevision}
-            content={content}
-            pintaState={block.pintaState ?? null}
-          />
-        </div>
+        <AtividadeDeCriar icone={Palette} nome="Desenhe">
+          {(rotulo) => (
+            <PintaBlockView
+              rotulo={rotulo}
+              blockId={block.id}
+              blockRevision={block.blockRevision}
+              content={content}
+              pintaState={block.pintaState ?? null}
+            />
+          )}
+        </AtividadeDeCriar>
       )
     case 'molda':
       return (
+        <AtividadeDeCriar icone={Box} nome="Modele">
+          {(rotulo) => (
+            <MoldaBlockView
+              rotulo={rotulo}
+              blockId={block.id}
+              blockRevision={block.blockRevision}
+              content={content}
+              moldaState={block.moldaState ?? null}
+            />
+          )}
+        </AtividadeDeCriar>
+      )
+    case 'pensa':
+      return (
         <div className="kids-unit-verde flex flex-col gap-3">
-          <BlockChip icon={Box} label="Modele" themeClass="kids-unit-verde" />
-          <MoldaBlockView
+          <BlockChip
+            icon={MessageCircle}
+            label="Organize suas ideias"
+            themeClass="kids-unit-verde"
+          />
+          <PensaBlockView
             blockId={block.id}
+            blockRevision={block.blockRevision}
             content={content}
-            moldaState={block.moldaState ?? null}
+            pensaState={block.pensaState ?? null}
           />
         </div>
       )
     case 'coming_soon':
       return <ComingSoon content={content} />
+    case 'conheca':
+      return <ConhecaBlockView block={block} content={content} />
     case 'materials':
       return <Materials blockId={block.id} blockRevision={block.blockRevision} content={content} />
     default:
@@ -238,6 +307,21 @@ function Materials({
  * de verdade é o backend.
  */
 function ComingSoon({ content }: { content: ComingSoonBlock }) {
+  if (usePecasDoKids()) {
+    const titulo = 'Esta aula ainda está sendo preparada'
+    const frase = 'Volte daqui a pouquinho, que ela vai estar te esperando!'
+    const mensagem = content.message?.trim()
+    return (
+      <Recado
+        className="kz-aula-em-breve"
+        titulo={titulo}
+        figura={<img src="/ilustra/cenas/julio.webp" alt="" />}
+        ouvir={mensagem ? [titulo] : [titulo, frase]}
+      >
+        {mensagem || frase}
+      </Recado>
+    )
+  }
   return (
     <div className="kids-unit-muted flex flex-col gap-3">
       {/* Chip NEUTRO de propósito: os coloridos são de ATIVIDADE (Assista, Responda,
@@ -282,7 +366,7 @@ export function CreatorStudioBlock({
 }) {
   const router = useRouter()
   const player = useLessonPlayer()
-  const [shared, setShared] = useState<StudioShareResult | null>(null)
+  const [shared, setShared] = useState<PublicacaoDaAula | null>(null)
   // Ao fechar a celebração do Mural, REVALIDA os dados do servidor: publicar pode ter
   // feito o aluno SUBIR DE NÍVEL (marco course_showcased já gravado no members), e o
   // refresh re-busca a gamificação do layout → o LevelUpWatcher acende a festa do rank
@@ -290,22 +374,28 @@ export function CreatorStudioBlock({
   // Pelo agendador do player quando há um (junta pedidos e espera a atividade ampliada fechar).
   function closeShare() {
     setShared(null)
-    if (player?.refreshAfterStudio) player.refreshAfterStudio()
+    if (player?.refreshPage) player.refreshPage()
+    else if (player?.refreshAfterStudio) player.refreshAfterStudio()
     else router.refresh()
   }
   return (
-    <div className={cn('kids-unit-verde flex flex-col gap-3', fillHeight && 'min-h-0 flex-1')}>
-      <BlockChip icon={Code2} label="Crie" themeClass="kids-unit-verde" />
-      <StudioBlockView
-        blockId={block.id}
-        content={content}
-        studioState={block.studioState ?? null}
-        enableShare={enableShare && Boolean(content.showcase?.enabled)}
-        onShared={setShared}
-        fillHeight={fillHeight}
-      />
-      {shared ? <MuralCelebration result={shared} onClose={closeShare} /> : null}
-    </div>
+    <AtividadeDeCriar icone={Blocks} nome="Crie" className={cn(fillHeight && 'min-h-0 flex-1')}>
+      {(rotulo) => (
+        <>
+          <StudioBlockView
+            blockId={block.id}
+            blockRevision={block.blockRevision}
+            content={content}
+            studioState={block.studioState ?? null}
+            enableShare={enableShare && Boolean(content.showcase?.enabled)}
+            onShared={setShared}
+            fillHeight={fillHeight}
+            rotulo={rotulo}
+          />
+          {shared ? <MuralCelebration result={shared} onClose={closeShare} /> : null}
+        </>
+      )}
+    </AtividadeDeCriar>
   )
 }
 

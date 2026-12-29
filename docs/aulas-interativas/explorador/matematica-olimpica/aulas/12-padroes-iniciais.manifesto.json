@@ -1,0 +1,212 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-12-padroes-iniciais",
+  "title": "Padrões em números, tabelas e desenhos",
+  "blocks": [
+    {
+      "key": "video-12-ideia",
+      "plannedVideo": "Título: O que chega a cada figura\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-12-ideia-1",
+      "plannedVideo": "Título: Contar saltos sem desenhar tudo\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: eu pinto de laranja só os bloquinhos novos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a figura 4. Toque numa peça laranja e depois numa casa com tracinhos.",
+                "hints": [
+                  "Olhe o laranja das figuras: quantas peças chegam de uma para a outra?",
+                  "Toque numa peça e depois numa casa tracejada."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_crescer",
+                  "momento": 1,
+                  "base": [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1]],
+                  "chega": [[3, 0], [4, 0], [4, 1]],
+                  "anda": 2,
+                  "figuras": 3,
+                  "montinho": 5
+                },
+                "solution": {
+                  "mechanic": "aula_exp_crescer",
+                  "explanation": "Isso! A figura 3 tinha 11. Chegaram 3: a figura 4 tem 14 peças."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para uma figura distante, conte os saltos e o que cada salto traz.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A figura 1 tem 5 peças. Cada salto traz 3. Quantos saltos até a figura 10?",
+                "hints": [
+                  "Conte os saltos, não as figuras. Da 1 até a 4 são 3 saltos.",
+                  "Cada toque em +3 é um salto."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_crescer",
+                  "momento": 2,
+                  "inicio": 5,
+                  "passo": 3,
+                  "alvo": 10,
+                  "cartasSaltos": [9, 10],
+                  "cartas": [30, 32, 35]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_crescer",
+                  "saltos": 9,
+                  "whysSaltos": [
+                    {
+                      "value": 10,
+                      "text": "Da 1 até a 4 são 3 saltos, não 4. Conte os saltos, não as figuras.",
+                      "marca": "saltos"
+                    }
+                  ],
+                  "proximo": "Isso, 9 saltos! Toque em +3 para dar cada salto.",
+                  "resposta": 32,
+                  "whys": [
+                    {
+                      "value": 35,
+                      "text": "Você deu um salto a mais. Olhe a figura 9 e dê só mais um."
+                    },
+                    {
+                      "value": 30,
+                      "text": "Você somou só 1. Olhe a figura 9 e junte mais 3."
+                    }
+                  ],
+                  "explanation": "Isso! 9 saltos de 3 a partir do 5: a figura 10 tem 32 peças."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: uma fila também pode diminuir. Cada passo tira o mesmo tanto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Olhe a fila: 40, 36, 32, ?, 24. Leve o pino até o número que falta.",
+                "hints": [
+                  "De 40 para 36, quanto a fila mudou? E de 36 para 32?",
+                  "Os números estão diminuindo. Ande para o lado do 24."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "reta",
+                    "min": 20,
+                    "max": 40,
+                    "marcas": 4,
+                    "inicio": 32,
+                    "alvo": 28,
+                    "saltos": [4],
+                    "mostraAlvo": false
+                  },
+                  "depois": "Qual é a regra desta fila?",
+                  "cartas": ["juntar 4", "tirar 2", "tirar 4"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 2,
+                  "porques": [
+                    "Os números diminuem. A regra é de tirar.",
+                    "De 40 para 36 não são só 2. Conte de novo.",
+                    ""
+                  ],
+                  "explanation": "Isso! 40, 36, 32, 28, 24. Cada passo tira 4."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-12-conferir",
+      "plannedVideo": "Título: Olho no engano: número da figura não é quantidade\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O que chega a cada figura",
+      "objective": "Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Contar saltos sem desenhar tudo",
+      "objective": "Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: número da figura não é quantidade",
+      "objective": "Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "video-12-ideia-2",
+    "video-12-ideia-3",
+    "video-12-ideia-4",
+    "video-12-ideia-5"
+  ]
+}

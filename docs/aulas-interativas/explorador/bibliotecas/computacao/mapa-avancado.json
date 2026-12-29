@@ -1,0 +1,94 @@
+{
+  "biblioteca": "computacao-explorador-avancado",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-explorador-avancado-sino",
+      "titulo": "Pare no sino",
+      "bncc": ["EF03CO02", "EF03CO03"],
+      "rodadas": ["Qual é a parada?", "O sino mudou de lugar", "E se já chegou?"],
+      "evidencias": [
+        "Escolhe a figura que interrompe a caminhada.",
+        "Substitui uma contagem fixa por uma condição que funciona em outra distância.",
+        "Verifica a condição na partida, dá zero passos e toca uma vez."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-explorador-avancado-dupla",
+      "titulo": "Caminho e som",
+      "bncc": ["EF03CO03", "EF03CO02"],
+      "rodadas": ["Uma missão em quatro partes", "Junte os dois planos", "O sino mudou"],
+      "evidencias": [
+        "Divide a missão em quatro partes e põe as partes em ordem.",
+        "Testa a direção separadamente e programa o momento do toque.",
+        "Revê a direção e usa as duas partes em outra posição."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-explorador-avancado-tucano",
+      "titulo": "A história do tucano",
+      "bncc": ["EF03CO05"],
+      "rodadas": ["Qual arquivo guarda a fala?", "Crie três versões", "Abra sua história"],
+      "evidencias": [
+        "Abre arquivos diferentes e identifica o que reproduz a fala.",
+        "Representa a cena escolhida em áudio, imagem e texto.",
+        "Abre a imagem para ver a cor, altera o verbo no texto e compara o resultado com a gravação original."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-explorador-avancado-busca",
+      "titulo": "Busca no acervo",
+      "bncc": ["EF03CO07"],
+      "rodadas": ["O que o tucano come?", "Outra ferramenta", "Confirme em duas fontes"],
+      "evidencias": [
+        "Combina palavras-chave, abre uma página e localiza o dado.",
+        "Usa outro navegador, com a busca por assunto, para obter a mesma informação.",
+        "Compara o que os dois navegadores mostram, na mesma tela, para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-explorador-avancado-album",
+      "titulo": "Antes de compartilhar",
+      "bncc": ["EF03CO09"],
+      "rodadas": [
+        "Quem vai ver a foto?",
+        "O Dedé pediu para não aparecer",
+        "E se alguém repassar?"
+      ],
+      "evidencias": [
+        "Compara quem pode ver o álbum e limita o público.",
+        "Respeita a recusa de um colega e protege a foto do colega.",
+        "Protege o endereço e indica o que ainda pode ser visto se a foto sair da família."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-explorador-avancado-show",
+      "titulo": "O show das luzes",
+      "bncc": ["EF03CO02", "EF03CO03"],
+      "rodadas": ["Duas paradas", "As partes do show", "Uma parte falhou"],
+      "evidencias": [
+        "Coloca em ordem duas paradas, cada uma com a sua luz.",
+        "Escolhe as tarefas que fazem parte do show e deixa as outras de fora.",
+        "Testa o plano, encontra a parte que falhou e refaz só essa parte."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-explorador-avancado-ajudante",
+      "titulo": "O ajudante sugeriu",
+      "bncc": ["EF03CO01"],
+      "rodadas": ["Igual ao pedido?", "Qual figura serve?", "Monte o pedido"],
+      "evidencias": [
+        "Compara a figura com o pedido e responde sim ou não sobre a ave e sobre a fruta.",
+        "Escolhe, entre três figuras, a que tem a ave e a fruta do pedido.",
+        "Monta o pedido a partir da história e diz que parte da figura não serve."
+      ]
+    }
+  ]
+}

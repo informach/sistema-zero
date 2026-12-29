@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "modeloDeProducao": "ElevenLabs v4",
+  "master": "A professora grava toda a fala; a versão adulta conserva o master integral.",
+  "pausaEntrePartes": {
+    "tag": "[long pause]",
+    "alvoDeEdicaoSegundos": 3,
+    "duracaoGarantidaPelaTag": false
+  },
+  "clipes": ["video-caixa-de-pontos", "video-placar", "video-somar-acerto", "video-entrega"],
+  "intervencoes": [
+    {
+      "id": "video-caixa-de-pontos-K1",
+      "clipe": "video-caixa-de-pontos",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "essa contagem na tela são coisas diferentes, como anotar um resultado e levantar uma placa para todo mundo enxergar.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "Se o número mudou nos bastidores, ele aparece sozinho no placar?",
+      "falaPersonagem": "Se o número mudou nos bastidores, ele aparece sozinho no placar?",
+      "tags": ["[curious]"]
+    }
+  ]
+}

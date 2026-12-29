@@ -1,0 +1,726 @@
+{
+  "updatedAt": "2026-11-26T21:28:54.579Z",
+  "productionPublished": true,
+  "normalRegularizationComplete": true,
+  "source": {
+    "reviewed": true,
+    "pr": 295,
+    "sha": "2237b3ea61118badaf0494bfcfe2325c78cc50d2",
+    "tree": "ae05f99400f4694e627facd94cf927e9d50c1ef5",
+    "ciRun": 45883785338,
+    "planRun": 45883785199,
+    "services": "funnel",
+    "checks": {
+      "testsPassed": 766,
+      "testsFailed": 0,
+      "testsSkipped": 6,
+      "typeErrors": 0,
+      "build": "pass",
+      "browserWidths": [320, 390, 768, 1440],
+      "configurationChanges": 0
+    }
+  },
+  "sourceStagingCommits": ["841df0d59", "ce86a01d5", "6db1b97c0", "499ae7dc5"],
+  "deployments": [
+    {
+      "name": "funnel",
+      "id": "d709a4b8-55e2-4b62-baa6-cf2cf9de6a32"
+    }
+  ],
+  "manualCompletedAt": "2026-11-26T19:35:31.458Z",
+  "normal": {
+    "pr": 296,
+    "head": "fd8923232b6a73e925c176261664d5f652c0b891",
+    "ciRun": 45886332315,
+    "planRun": 45886332411,
+    "services": "members,auth,referrals,api-gateway,admin,community,community-kids,funnel",
+    "state": "OFFICIAL_DEPLOY_PASSED",
+    "startedAt": "2026-11-26T19:55:57.775Z",
+    "events": [
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:56:00.819Z",
+        "worker": "pending",
+        "ci": "in_progress",
+        "passed": 8,
+        "plan": "success",
+        "manual": "PREPARING"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T20:00:25.967Z",
+        "worker": "PASS",
+        "ci": "in_progress",
+        "passed": 8,
+        "plan": "success",
+        "manual": "PREPARING"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T20:01:32.454Z",
+        "worker": "REGRESSION_FAILED_REQUIRES_INSPECTION",
+        "ci": "in_progress",
+        "passed": 8,
+        "plan": "success",
+        "manual": "PREPARING"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T20:03:46.170Z",
+        "worker": "PASS",
+        "ci": "in_progress",
+        "passed": 8,
+        "plan": "success",
+        "manual": "PREPARING"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T20:06:31.565Z",
+        "worker": "PASS",
+        "ci": "in_progress",
+        "passed": 9,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T20:08:43.786Z",
+        "worker": "PASS",
+        "ci": "in_progress",
+        "passed": 10,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T20:13:08.710Z",
+        "worker": "PASS",
+        "ci": "in_progress",
+        "passed": 11,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T20:17:00.216Z",
+        "worker": "PASS",
+        "ci": "in_progress",
+        "passed": 12,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T21:00:08.589Z",
+        "worker": "PASS",
+        "ci": "completed",
+        "passed": 13,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      },
+      {
+        "state": "CI_PLAN_AND_MANUAL_PASSED",
+        "at": "2026-11-26T21:00:09.382Z"
+      },
+      {
+        "state": "MERGED_EXACT_TREE",
+        "at": "2026-11-26T21:00:16.734Z",
+        "mergeSha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+        "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4"
+      },
+      {
+        "state": "DISPATCHING_OFFICIAL_DEPLOY",
+        "at": "2026-11-26T21:00:18.166Z",
+        "dispatchAt": "2026-11-26T21:00:18.166Z"
+      },
+      {
+        "state": "DISPATCH_ACKNOWLEDGED",
+        "at": "2026-11-26T21:00:20.159Z"
+      },
+      {
+        "state": "OFFICIAL_DEPLOY_RUNNING",
+        "at": "2026-11-26T21:00:21.594Z",
+        "runId": 45895045759,
+        "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45895045759"
+      },
+      {
+        "state": "OFFICIAL_DEPLOY_PASSED",
+        "at": "2026-11-26T21:28:11.709Z",
+        "completedAt": "2026-11-26T21:28:11.709Z"
+      }
+    ],
+    "worker": "PASS",
+    "ci": "completed",
+    "passed": 13,
+    "plan": "success",
+    "manual": "PRODUCTION_WAVE_PASSED",
+    "mergeSha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+    "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4",
+    "dispatchAt": "2026-11-26T21:00:18.166Z",
+    "runId": 45895045759,
+    "runUrl": "https://github.com/informach/sistema-zero/actions/runs/45895045759",
+    "completedAt": "2026-11-26T21:28:11.709Z"
+  },
+  "originalNormal": {
+    "pr": 295,
+    "head": "2237b3ea61118badaf0494bfcfe2325c78cc50d2",
+    "ciRun": 45883785338,
+    "planRun": 45883785199,
+    "services": "funnel",
+    "state": "SUPERSEDED_BY_PR296",
+    "startedAt": "2026-11-26T19:33:08.213Z",
+    "events": [
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:33:11.571Z",
+        "ci": "in_progress",
+        "passed": 4,
+        "plan": "success",
+        "manual": "PREPARING"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:33:45.135Z",
+        "ci": "in_progress",
+        "passed": 5,
+        "plan": "success",
+        "manual": "PREPARING"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:34:51.622Z",
+        "ci": "in_progress",
+        "passed": 6,
+        "plan": "success",
+        "manual": "PREPARING"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:35:25.061Z",
+        "ci": "in_progress",
+        "passed": 7,
+        "plan": "success",
+        "manual": "PREPARING"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:35:58.299Z",
+        "ci": "in_progress",
+        "passed": 7,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:37:04.748Z",
+        "ci": "in_progress",
+        "passed": 8,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:43:09.817Z",
+        "ci": "in_progress",
+        "passed": 9,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      },
+      {
+        "state": "WAITING_MANUAL_AND_CI",
+        "at": "2026-11-26T19:47:39.661Z",
+        "ci": "in_progress",
+        "passed": 10,
+        "plan": "success",
+        "manual": "PRODUCTION_WAVE_PASSED"
+      }
+    ],
+    "ci": "in_progress",
+    "passed": 10,
+    "plan": "success",
+    "manual": "PRODUCTION_WAVE_PASSED",
+    "supersededBy": {
+      "pr": 296,
+      "head": "fd8923232b6a73e925c176261664d5f652c0b891",
+      "at": "2026-11-26T19:48:38.006Z",
+      "reason": "Promoção seletiva consolidada da árvore mais recente; impedir que publicações anteriores sobrescrevam os ajustes novos"
+    }
+  },
+  "official": {
+    "kind": "production-owned-release",
+    "source": {
+      "kind": "production-promoted-source",
+      "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+      "approvedHead": "fd8923232b6a73e925c176261664d5f652c0b891",
+      "tree": "66a1c5883ccaa9421e381c55e13f92ec2cb4fcb4",
+      "ci": {
+        "run": 45886332315,
+        "attempt": 1,
+        "passedJobs": 9
+      },
+      "planArtifact": {
+        "id": 15149038297,
+        "run": 45886332411
+      }
+    },
+    "state": "PRODUCTION_WAVE_PASSED",
+    "initialApplications": [],
+    "events": [
+      {
+        "stage": "preflight",
+        "at": "2026-11-26T21:01:30.992Z"
+      },
+      {
+        "stage": "members-deploy",
+        "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+        "at": "2026-11-26T21:01:32.782Z"
+      },
+      {
+        "stage": "members-active-refresh",
+        "at": "2026-11-26T21:01:32.938Z"
+      },
+      {
+        "stage": "members-deploy-mutation",
+        "mutationOutcome": "unknown",
+        "at": "2026-11-26T21:01:33.781Z"
+      },
+      {
+        "stage": "members-deploy-ack",
+        "deployment": "ff716dfb-2e46-4266-a7ef-a4922e1e91a9",
+        "mutationOutcome": "acknowledged",
+        "at": "2026-11-26T21:01:34.581Z"
+      },
+      {
+        "stage": "members-first-poll",
+        "deployment": "ff716dfb-2e46-4266-a7ef-a4922e1e91a9",
+        "at": "2026-11-26T21:01:34.582Z"
+      },
+      {
+        "stage": "members-migrate-initialize",
+        "deployment": "ff716dfb-2e46-4266-a7ef-a4922e1e91a9",
+        "at": "2026-11-26T21:03:56.949Z"
+      },
+      {
+        "stage": "auth-deploy-and-retire",
+        "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+        "at": "2026-11-26T21:03:59.526Z"
+      },
+      {
+        "stage": "auth-active-refresh",
+        "at": "2026-11-26T21:03:59.526Z"
+      },
+      {
+        "stage": "auth-deploy-mutation",
+        "mutationOutcome": "unknown",
+        "at": "2026-11-26T21:04:00.593Z"
+      },
+      {
+        "stage": "auth-deploy-ack",
+        "deployment": "2ddc63d4-a357-46dc-aa9e-333110699087",
+        "mutationOutcome": "acknowledged",
+        "at": "2026-11-26T21:04:01.326Z"
+      },
+      {
+        "stage": "auth-first-poll",
+        "deployment": "2ddc63d4-a357-46dc-aa9e-333110699087",
+        "at": "2026-11-26T21:04:01.327Z"
+      },
+      {
+        "stage": "BACKEND_BARRIER_PASSED",
+        "publishedVersion": 4,
+        "at": "2026-11-26T21:06:45.069Z"
+      },
+      {
+        "stage": "referrals-active-refresh",
+        "at": "2026-11-26T21:06:45.070Z"
+      },
+      {
+        "stage": "referrals-deploy-mutation",
+        "mutationOutcome": "unknown",
+        "at": "2026-11-26T21:06:45.915Z"
+      },
+      {
+        "stage": "referrals-deploy-ack",
+        "deployment": "bb74e01f-e334-41b4-89ed-6666b4a0a0ef",
+        "mutationOutcome": "acknowledged",
+        "at": "2026-11-26T21:06:47.104Z"
+      },
+      {
+        "stage": "referrals-first-poll",
+        "deployment": "bb74e01f-e334-41b4-89ed-6666b4a0a0ef",
+        "at": "2026-11-26T21:06:47.105Z"
+      },
+      {
+        "stage": "api-gateway-active-refresh",
+        "at": "2026-11-26T21:13:11.365Z"
+      },
+      {
+        "stage": "api-gateway-deploy-mutation",
+        "mutationOutcome": "unknown",
+        "at": "2026-11-26T21:13:12.261Z"
+      },
+      {
+        "stage": "api-gateway-deploy-ack",
+        "deployment": "711282d5-dd1f-45fc-a22d-1ad15579b89c",
+        "mutationOutcome": "acknowledged",
+        "at": "2026-11-26T21:13:13.098Z"
+      },
+      {
+        "stage": "admin-active-refresh",
+        "at": "2026-11-26T21:13:13.099Z"
+      },
+      {
+        "stage": "admin-deploy-mutation",
+        "mutationOutcome": "unknown",
+        "at": "2026-11-26T21:13:13.740Z"
+      },
+      {
+        "stage": "admin-deploy-ack",
+        "deployment": "99a45b49-4bb4-4855-832f-7f319e539f88",
+        "mutationOutcome": "acknowledged",
+        "at": "2026-11-26T21:13:14.821Z"
+      },
+      {
+        "stage": "community-active-refresh",
+        "at": "2026-11-26T21:13:14.822Z"
+      },
+      {
+        "stage": "community-deploy-mutation",
+        "mutationOutcome": "unknown",
+        "at": "2026-11-26T21:13:15.543Z"
+      },
+      {
+        "stage": "community-deploy-ack",
+        "deployment": "6b404b1f-db84-46c4-bfc3-ce4e87ab948c",
+        "mutationOutcome": "acknowledged",
+        "at": "2026-11-26T21:13:16.576Z"
+      },
+      {
+        "stage": "community-kids-active-refresh",
+        "at": "2026-11-26T21:13:16.577Z"
+      },
+      {
+        "stage": "community-kids-deploy-mutation",
+        "mutationOutcome": "unknown",
+        "at": "2026-11-26T21:13:17.295Z"
+      },
+      {
+        "stage": "community-kids-deploy-ack",
+        "deployment": "6ea154f3-0c9a-4e9e-b3c2-b8caf633c01f",
+        "mutationOutcome": "acknowledged",
+        "at": "2026-11-26T21:13:18.075Z"
+      },
+      {
+        "stage": "funnel-active-refresh",
+        "at": "2026-11-26T21:13:18.076Z"
+      },
+      {
+        "stage": "funnel-deploy-mutation",
+        "mutationOutcome": "unknown",
+        "at": "2026-11-26T21:13:18.761Z"
+      },
+      {
+        "stage": "funnel-deploy-ack",
+        "deployment": "1b4a8e63-a49c-4c3f-8199-fb7b07fded67",
+        "mutationOutcome": "acknowledged",
+        "at": "2026-11-26T21:13:19.601Z"
+      },
+      {
+        "stage": "api-gateway-first-poll",
+        "deployment": "711282d5-dd1f-45fc-a22d-1ad15579b89c",
+        "at": "2026-11-26T21:13:19.601Z"
+      },
+      {
+        "stage": "admin-first-poll",
+        "deployment": "99a45b49-4bb4-4855-832f-7f319e539f88",
+        "at": "2026-11-26T21:13:19.602Z"
+      },
+      {
+        "stage": "community-first-poll",
+        "deployment": "6b404b1f-db84-46c4-bfc3-ce4e87ab948c",
+        "at": "2026-11-26T21:13:19.602Z"
+      },
+      {
+        "stage": "community-kids-first-poll",
+        "deployment": "6ea154f3-0c9a-4e9e-b3c2-b8caf633c01f",
+        "at": "2026-11-26T21:13:19.603Z"
+      },
+      {
+        "stage": "funnel-first-poll",
+        "deployment": "1b4a8e63-a49c-4c3f-8199-fb7b07fded67",
+        "at": "2026-11-26T21:13:19.603Z"
+      }
+    ],
+    "sha": "61ba772a6d89062bb0a1b15c7aec3645f0199ce0",
+    "target": "production",
+    "environment": "19c212a5-85c0-493c-9630-a7a0569e8412",
+    "publishedVersion": 4,
+    "deployments": [
+      {
+        "name": "referrals",
+        "id": "bb74e01f-e334-41b4-89ed-6666b4a0a0ef"
+      },
+      {
+        "name": "api-gateway",
+        "id": "711282d5-dd1f-45fc-a22d-1ad15579b89c"
+      },
+      {
+        "name": "admin",
+        "id": "99a45b49-4bb4-4855-832f-7f319e539f88"
+      },
+      {
+        "name": "community",
+        "id": "6b404b1f-db84-46c4-bfc3-ce4e87ab948c"
+      },
+      {
+        "name": "community-kids",
+        "id": "6ea154f3-0c9a-4e9e-b3c2-b8caf633c01f"
+      },
+      {
+        "name": "funnel",
+        "id": "1b4a8e63-a49c-4c3f-8199-fb7b07fded67"
+      }
+    ]
+  },
+  "catalog": {
+    "offerId": "98049085-2891-4aa0-8fa4-28c61bf0b354",
+    "offerSlug": "como-ajudar-seu-filho-autista-nas-frustracoes-1-ano",
+    "previousMonths": 12,
+    "currentMonths": 6,
+    "durationUnit": "months",
+    "priceCents": 6700,
+    "guaranteeDays": 7,
+    "identifierPreserved": true,
+    "activatedAt": "2026-11-26T19:35:55.729Z",
+    "paymentRecordsChanged": false,
+    "existingAccessGrantsChanged": false
+  },
+  "verification": {
+    "state": "PASS",
+    "verifiedAt": "2026-11-26T21:28:44.872Z",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Helena e Júlio: criação de jogos para a família",
+        "image": "https://sistemazero.com.br/img/compartilhar.jpg"
+      },
+      {
+        "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta",
+        "status": 200,
+        "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+        "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg"
+      },
+      {
+        "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+        "status": 200,
+        "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+        "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg"
+      },
+      {
+        "path": "/kids/vilao-em-aliado/oferta",
+        "status": 200,
+        "title": "Workshop para pais: a tela que vira briga em casa pode ser sua aliada",
+        "image": "https://sistemazero.com.br/img/transformando-o-vilao-em-aliado/compartilhar.jpg"
+      },
+      {
+        "path": "/kids/vilao-em-aliado/checkout",
+        "status": 200,
+        "title": "Workshop para pais: a tela que vira briga em casa pode ser sua aliada",
+        "image": "https://sistemazero.com.br/img/transformando-o-vilao-em-aliado/compartilhar.jpg"
+      },
+      {
+        "path": "/kids/cade-todo-mundo/oferta",
+        "status": 200,
+        "title": "Cadê Todo Mundo: o primeiro jogo do seu filho",
+        "image": "https://sistemazero.com.br/img/cade-todo-mundo/compartilhar.jpg"
+      },
+      {
+        "path": "/pro/cade-todo-mundo/oferta",
+        "status": 200,
+        "title": "Cadê Todo Mundo: o seu primeiro jogo em duas aulas",
+        "image": "https://sistemazero.com.br/img/cade-todo-mundo/compartilhar.jpg"
+      },
+      {
+        "path": "/kids/desafio-primeiro-jogo/oferta",
+        "status": 200,
+        "title": "Desafio do Primeiro Jogo: seu filho cria o primeiro jogo dele em casa",
+        "image": "https://sistemazero.com.br/img/desafio-primeiro-jogo/compartilhar.jpg"
+      },
+      {
+        "path": "/pro/desafio-primeiro-jogo/oferta",
+        "status": 200,
+        "title": "Desafio do Primeiro Jogo: crie o seu primeiro jogo",
+        "image": "https://sistemazero.com.br/img/desafio-primeiro-jogo/compartilhar.jpg"
+      },
+      {
+        "path": "/kids/comunidade-dos-criadores/oferta",
+        "status": 200,
+        "title": "Comunidade dos Criadores: seu filho criando jogos com orientação",
+        "image": "https://sistemazero.com.br/img/comunidade-dos-criadores/compartilhar.jpg"
+      },
+      {
+        "path": "/pro/comunidade-dos-criadores/oferta",
+        "status": 200,
+        "title": "Comunidade dos Criadores: tire suas ideias de jogo do papel",
+        "image": "https://sistemazero.com.br/img/comunidade-adulto/compartilhar.jpg"
+      }
+    ],
+    "imagesVerified": 7,
+    "ambassadorOriginPreserved": true,
+    "browser": [
+      {
+        "step": "oferta",
+        "width": 390,
+        "sixMonths": true,
+        "price67": true,
+        "noOldDuration": true
+      },
+      {
+        "step": "checkout",
+        "width": 390,
+        "sixMonths": true,
+        "price67": true,
+        "noOldDuration": true
+      },
+      {
+        "step": "oferta",
+        "width": 1440,
+        "sixMonths": true,
+        "price67": true,
+        "noOldDuration": true
+      },
+      {
+        "step": "checkout",
+        "width": 1440,
+        "sixMonths": true,
+        "price67": true,
+        "noOldDuration": true
+      }
+    ],
+    "paymentSubmitted": false,
+    "testMessagesSent": false
+  },
+  "whatsapp": {
+    "crawlerChecks": {
+      "state": "PASS",
+      "verifiedAt": "2026-11-26T19:37:22.057Z",
+      "checks": [
+        {
+          "ua": "WhatsApp/2.26.20.80 A",
+          "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+          "status": 200,
+          "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+          "cacheControl": "no-store",
+          "age": null,
+          "cfCache": "DYNAMIC"
+        },
+        {
+          "ua": "WhatsApp/2.26.20.80 A",
+          "path": "/i/vivianne-e8ez/frustracoes",
+          "status": 200,
+          "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez",
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+          "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+          "age": null,
+          "cfCache": "DYNAMIC"
+        },
+        {
+          "ua": "WhatsApp/2.26.20.80 A",
+          "path": "/i/vivianne-e8ez/frustracoes?utm_content=whatsapp-20261126",
+          "status": 200,
+          "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez&utm_content=whatsapp-20261126",
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+          "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+          "age": null,
+          "cfCache": "DYNAMIC"
+        },
+        {
+          "ua": "facebookexternalhit/1.1",
+          "path": "/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+          "status": 200,
+          "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout",
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+          "cacheControl": "no-store",
+          "age": null,
+          "cfCache": "DYNAMIC"
+        },
+        {
+          "ua": "facebookexternalhit/1.1",
+          "path": "/i/vivianne-e8ez/frustracoes",
+          "status": 200,
+          "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez",
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+          "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+          "age": null,
+          "cfCache": "DYNAMIC"
+        },
+        {
+          "ua": "facebookexternalhit/1.1",
+          "path": "/i/vivianne-e8ez/frustracoes?utm_content=whatsapp-20261126",
+          "status": 200,
+          "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/oferta?indicacao=vivianne-e8ez&utm_content=whatsapp-20261126",
+          "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+          "description": "Workshop para pais com a psicóloga Vivianne Lima, da Laopa. Em aulas curtas, você entende o que pesa para o seu filho e aprende o que fazer antes, durante e depois de uma crise.",
+          "image": "https://sistemazero.com.br/img/como-ajudar-seu-filho-autista/compartilhar.jpg",
+          "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+          "age": null,
+          "cfCache": "DYNAMIC"
+        }
+      ]
+    },
+    "exactPaymentLink": {
+      "state": "PASS",
+      "verifiedAt": "2026-11-26T19:38:27.963Z",
+      "url": "https://sistemazero.com.br/i/vivianne-e8ez/frustracoes/pagamento?utm_content=whatsapp-20261126",
+      "final": "https://sistemazero.com.br/kids/como-ajudar-seu-filho-autista-nas-frustracoes/checkout?indicacao=vivianne-e8ez&utm_content=whatsapp-20261126",
+      "title": "Workshop sobre como ajudar seu filho autista a lidar com frustrações e evitar crises",
+      "status": 200,
+      "ambassadorOriginPreserved": true
+    },
+    "cacheInference": "A resposta atual com User-Agent do WhatsApp tem os textos novos; não houve observação direta do aplicativo. Prévia antiga é compatível com cache do WhatsApp.",
+    "versionedLinkRetainsCheckoutAndAttribution": true
+  },
+  "coordination": {
+    "previousPullRequest": 294,
+    "previousOfficialServices": [
+      "members",
+      "auth",
+      "referrals",
+      "api-gateway",
+      "admin",
+      "community",
+      "community-kids"
+    ],
+    "newOfficialServices": [
+      "members",
+      "auth",
+      "referrals",
+      "api-gateway",
+      "admin",
+      "community",
+      "community-kids",
+      "funnel"
+    ],
+    "consolidatedPullRequest": 296,
+    "previousServicesDoNotIncludeFunnel": true
+  },
+  "staging": {
+    "codeAlreadyOnLocalBranch": true,
+    "remoteCatalogActivationNotClaimed": true,
+    "publicationOwnedByOtherSession": true
+  },
+  "paymentSubmitted": false,
+  "testMessagesSent": false
+}

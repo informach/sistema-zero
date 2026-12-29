@@ -1,8 +1,9 @@
-import type {
-  StudioAiActor,
-  StudioAiReservation,
-  StudioAiRunRequest,
-  StudioAiSettlement,
+import {
+  type StudioAiActor,
+  type StudioAiReservation,
+  type StudioAiRunRequest,
+  type StudioAiSettlement,
+  studioAiProviderMetadataValid,
 } from '@sistemazero/core/ai-credits'
 import { ValidationError } from '@sistemazero/core/errors'
 import { computeAiCredits } from '../../domain/ai-usage/ai-credits'
@@ -95,6 +96,8 @@ export class StudioAiUsageService {
     }
   }
   settle(actor: StudioAiActor, runId: string, settlement: StudioAiSettlement) {
+    if (!studioAiProviderMetadataValid(settlement))
+      throw new ValidationError('Fornecedor/modelo do uso inválido.')
     if (
       settlement.status === 'confirmed' &&
       (!Number.isSafeInteger(settlement.actualMicroUsd) ||

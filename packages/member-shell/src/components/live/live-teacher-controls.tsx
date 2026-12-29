@@ -26,6 +26,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { useId, useState } from 'react'
+import { liveRoomIsOnsite } from '../../lib/live/onsite'
 import { nextSectionId } from '../../lib/live/sections'
 
 export const SPEAKING_MODES: readonly { value: LiveSpeakingMode; label: string; hint: string }[] = [
@@ -109,6 +110,17 @@ export const TEACHER_ROADMAP = [
   'Revisar a gravação',
 ] as const
 
+/** O presencial não tem gravação: o roteiro termina ao encerrar o encontro. */
+export function teacherRoadmapSteps(onsite: boolean): readonly string[] {
+  return onsite ? TEACHER_ROADMAP.slice(0, -1) : TEACHER_ROADMAP
+}
+
+/** O que muda no texto do estado quando o encontro é presencial (sem chamada nem gravação). */
+const ONSITE_STATE_DETAIL: Partial<Record<LiveOccurrenceState, string>> = {
+  live: 'Ao encerrar, o encontro termina para todos. Os desafios continuam disponíveis pelo prazo de cada criança.',
+  ended: 'O encontro terminou. Se precisar, agende uma reposição.',
+}
+
 /** Estados em que o encontro não deixou gravação nenhuma para revisar. */
 const NO_RECORDING: ReadonlySet<LiveRecordingState> = new Set([
   'not_started',
@@ -151,6 +163,7 @@ export function teacherRoadmapStep(
 export function LiveTeacherRoadmap({ room, joined }: { room: LiveRoomView; joined: boolean }) {
   const headingId = useId()
   const step = teacherRoadmapStep(room.occurrence?.state, joined, room.occurrence?.recording)
+  const steps = teacherRoadmapSteps(liveRoomIsOnsite(room))
   if (step === null) return null
   return (
     <section aria-labelledby={headingId} className="rounded-xl border bg-card p-4">
@@ -158,7 +171,7 @@ export function LiveTeacherRoadmap({ room, joined }: { room: LiveRoomView; joine
         Roteiro do encontro
       </h2>
       <ol className="flex flex-wrap gap-2">
-        {TEACHER_ROADMAP.map((label, index) => {
+        {steps.map((label, index) => {
           const done = index < step
           const current = index === step
           return (
@@ -219,7 +232,17 @@ export function LiveTeacherControls({
   const occurrence = room.occurrence
   if (!occurrence) return null
   const { state, waiting, hands } = teacherRoomSummary(room)
-  const text = STATE_TEXT[occurrence.state]
+  // Presencial: sem silenciar, mãos, modo de fala nem "Levantar a mão" (a turma está junta).
+  const onsite = liveRoomIsOnsite(room)
+  const text = {
+    ...STATE_TEXT[occurrence.state],
+    ...(onsite && ONSITE_STATE_DETAIL[occurrence.state]
+      ? { detail: ONSITE_STATE_DETAIL[occurrence.state] as string }
+      : {}),
+  }
+  const guideTargets = onsite
+    ? GUIDE_TARGETS.filter(([target]) => target !== 'room-hand')
+    : GUIDE_TARGETS
   const off = busy || stale
   const moderation = state === 'lobby' || state === 'live'
   const live = state === 'live'
@@ -297,56 +320,62 @@ export function LiveTeacherControls({
                 Receber todos ({waiting})
               </Button>
             ) : null}
-            <Button
-              className={big}
-              variant="outline"
-              disabled={off}
-              onClick={() => run({ kind: 'mute', learnerId: null })}
-            >
-              <VolumeX aria-hidden />
-              Silenciar todos agora
-            </Button>
-            <Button
-              className={big}
-              variant="outline"
-              disabled={off || hands === 0}
-              onClick={() => run(lowerHandsCommand(room))}
-            >
-              <Hand aria-hidden />
-              {hands > 0 ? `Abaixar todas as mãos (${hands})` : 'Abaixar todas as mãos'}
-            </Button>
-          </div>
-          <div className="space-y-2">
-            <p className="text-sm font-semibold" id={`${modeHintId}-label`}>
-              Como a turma fala
-            </p>
-            <div
-              role="group"
-              aria-labelledby={`${modeHintId}-label`}
-              aria-describedby={modeHintId}
-              className="flex flex-wrap gap-2"
-            >
-              {SPEAKING_MODES.map((item) => (
+            {onsite ? null : (
+              <>
                 <Button
-                  key={item.value}
                   className={big}
-                  variant={occurrence.speakingMode === item.value ? 'default' : 'outline'}
-                  aria-pressed={occurrence.speakingMode === item.value}
+                  variant="outline"
                   disabled={off}
-                  onClick={() => {
-                    if (occurrence.speakingMode !== item.value)
-                      run({ kind: 'speaking-mode', mode: item.value })
-                  }}
+                  onClick={() => run({ kind: 'mute', learnerId: null })}
                 >
-                  {item.label}
+                  <VolumeX aria-hidden />
+                  Silenciar todos agora
                 </Button>
-              ))}
-            </div>
-            <p id={modeHintId} className="text-sm text-muted-foreground">
-              {mode ? `${mode.label}: ${mode.hint} ` : ''}Liberar o microfone permite que a criança
-              o ligue. Não liga o aparelho por ela.
-            </p>
+                <Button
+                  className={big}
+                  variant="outline"
+                  disabled={off || hands === 0}
+                  onClick={() => run(lowerHandsCommand(room))}
+                >
+                  <Hand aria-hidden />
+                  {hands > 0 ? `Abaixar todas as mãos (${hands})` : 'Abaixar todas as mãos'}
+                </Button>
+              </>
+            )}
           </div>
+          {onsite ? null : (
+            <div className="space-y-2">
+              <p className="text-sm font-semibold" id={`${modeHintId}-label`}>
+                Como a turma fala
+              </p>
+              <div
+                role="group"
+                aria-labelledby={`${modeHintId}-label`}
+                aria-describedby={modeHintId}
+                className="flex flex-wrap gap-2"
+              >
+                {SPEAKING_MODES.map((item) => (
+                  <Button
+                    key={item.value}
+                    className={big}
+                    variant={occurrence.speakingMode === item.value ? 'default' : 'outline'}
+                    aria-pressed={occurrence.speakingMode === item.value}
+                    disabled={off}
+                    onClick={() => {
+                      if (occurrence.speakingMode !== item.value)
+                        run({ kind: 'speaking-mode', mode: item.value })
+                    }}
+                  >
+                    {item.label}
+                  </Button>
+                ))}
+              </div>
+              <p id={modeHintId} className="text-sm text-muted-foreground">
+                {mode ? `${mode.label}: ${mode.hint} ` : ''}Liberar o microfone permite que a
+                criança o ligue. Não liga o aparelho por ela.
+              </p>
+            </div>
+          )}
         </div>
       ) : null}
 
@@ -357,7 +386,7 @@ export function LiveTeacherControls({
             Apontar para a turma
           </p>
           <div className="flex flex-wrap gap-2">
-            {GUIDE_TARGETS.map(([target, label]) => (
+            {guideTargets.map(([target, label]) => (
               <Button
                 key={target}
                 className={big}

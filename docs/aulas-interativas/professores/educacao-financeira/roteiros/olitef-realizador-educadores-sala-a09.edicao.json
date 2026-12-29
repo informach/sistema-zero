@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a09",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a09",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a09",
+          "personagem": "Dedé",
+          "falaPrincipal": "Com cento e cinco por cento, o dinheiro mais que dobra!",
+          "falaPersonagem": "Com cento e cinco por cento, o dinheiro mais que dobra!",
+          "ancoraAntes": "O Dedé fez a conta de cabeça.",
+          "ancoraDepois": "Nesse anúncio, o por cento não é do dinheiro.",
+          "ocorrencia": 1,
+          "tags": ["[excited]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

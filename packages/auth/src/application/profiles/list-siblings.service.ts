@@ -15,8 +15,19 @@ export interface SiblingView {
 export class ListSiblingsService {
   constructor(private readonly profiles: ProfileRepository) {}
 
+  /**
+   * A criança da guarda nova entra pela sessão de estudo (o código do Família), sem conta: os
+   * irmãos são os outros perfis prontos da mesma família ativa (07/12/2026, depois da passagem das
+   * famílias legadas para o modelo novo).
+   */
+  async executeForStudent(ownProfileId: string): Promise<{ siblings: SiblingView[] }> {
+    return { siblings: await this.profiles.listFamilySiblings(ownProfileId) }
+  }
+
   async execute(accountUserId: string, ownProfileId: string): Promise<{ siblings: SiblingView[] }> {
-    const list = await this.profiles.listActiveByAccount(accountUserId)
+    if (!(await this.profiles.canUseLegacySession({ accountUserId, profileId: ownProfileId })))
+      return { siblings: [] }
+    const list = await this.profiles.listLegacyForSession(accountUserId, false)
     return {
       siblings: list
         .filter((p) => p.id !== ownProfileId)

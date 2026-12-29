@@ -138,7 +138,7 @@ export async function listGalleryForStudio(
   context.signal?.throwIfAborted()
   const namespace = context.namespace ?? getMoldaStorageNamespace(),
     persistence = context.persistence ?? getDefaultMoldaPersistence(namespace)
-  const generation = createMoldaSceneCloudSource(getMoldaGenerationStore(namespace))
+  const generation = studioSceneSource(namespace)
   const v1 = persistence.listSummaries
     ? await persistence.listSummaries()
     : (await persistence.loadAll()).map(summarizeAsset)
@@ -326,3 +326,9 @@ export async function exportAssetForStudio(
   if (!asset) return exportSceneForStudio(id, { ...context, namespace, persistence })
   return exportLoadedAssetForStudio(asset, { ...context, persistence, namespace })
 }
+
+/** A gaveta usa o namespace capturado, sem mudar a oficina ativa. */
+export function studioSceneSource(namespace: string) {
+  return createMoldaSceneCloudSource(getMoldaGenerationStore(namespace))
+}
+export { createMoldaPersistence, isMoldaAssetOpen } from '../state/persistence'

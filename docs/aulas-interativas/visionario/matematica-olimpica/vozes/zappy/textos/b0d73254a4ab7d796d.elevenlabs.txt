@@ -1,0 +1,1 @@
+[engaging, conversational voice] Numa planilha, a célula A2 tem 35 e a B2 tem 24. A célula C2 tem a fórmula é igual a A2 * B2. Que número aparece em C2?

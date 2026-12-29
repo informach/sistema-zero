@@ -1,0 +1,374 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1654,
+      "y": 182,
+      "escala": 1.07,
+      "de": "A avó de Debinha"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-caminho-tesouro",
+      "id": "caminho-tesouro",
+      "x": 543,
+      "y": 249,
+      "escala": 1.35,
+      "de": "quem pega emprestado",
+      "ate": "Mas um banco"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 787,
+      "y": 315,
+      "escala": 2.76,
+      "de": "Mas um banco",
+      "ate": "A avó de Debinha"
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "vovo-chega",
+      "x": 460,
+      "y": 245,
+      "escala": 1.34,
+      "de": "A avó de Debinha",
+      "ate": "O banco deu"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "recebe-dez",
+      "x": 1124,
+      "y": 293,
+      "escala": 2.46,
+      "de": "A avó de Debinha",
+      "ate": "O banco deu"
+    },
+    {
+      "arte": "clube-vila-dez-da-avo",
+      "id": "dez-na-mao",
+      "x": 690,
+      "y": 544,
+      "escala": 1,
+      "de": "entregou dez",
+      "ate": "O banco deu",
+      "mover": [
+        {
+          "em": "a um banco da Vila",
+          "x": 1042,
+          "y": 586,
+          "duracao": 0.95,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-calendar",
+      "id": "calendar",
+      "x": 807,
+      "y": 221,
+      "escala": 1.37,
+      "de": "O banco combinou",
+      "ate": "O banco deu"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "um-juro",
+      "x": 821,
+      "y": 483,
+      "escala": 1.26,
+      "de": "com um juro",
+      "ate": "O banco deu"
+    },
+    {
+      "arte": "clube-vila-certificado-banco",
+      "id": "certificado-banco",
+      "x": 613,
+      "y": 256,
+      "escala": 1.62,
+      "de": "O banco deu",
+      "ate": "Olha a seta"
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "vovo",
+      "x": 466,
+      "y": 228,
+      "escala": 1.36,
+      "de": "Olha a seta",
+      "ate": "No título público"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "emprestado",
+      "x": 1204,
+      "y": 303,
+      "escala": 2.49,
+      "de": "Olha a seta",
+      "ate": "No título público"
+    },
+    {
+      "arte": "clube-vila-seta-cofre",
+      "id": "seta-cofre",
+      "x": 772,
+      "y": 343,
+      "escala": 1.95,
+      "de": "Olha a seta",
+      "ate": {
+        "fala": "O banco Foi ele",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-nome-cdb",
+      "id": "nome-cdb",
+      "x": 799,
+      "y": 172,
+      "escala": 1,
+      "de": "Olha a seta",
+      "ate": "No título público"
+    },
+    {
+      "arte": "clube-vila-dez-da-avo",
+      "id": "ida-volta",
+      "x": 531,
+      "y": 666,
+      "escala": 0.86,
+      "de": "Olha a seta",
+      "ate": "No título público",
+      "mover": [
+        {
+          "em": "saem da avó",
+          "x": 1136,
+          "y": 664,
+          "duracao": 1.58,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Foi ele",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 539,
+          "y": 663,
+          "duracao": 1.03,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-via-volta",
+      "id": "via-volta",
+      "x": 733,
+      "y": 404,
+      "escala": 1.08,
+      "de": {
+        "fala": "O banco Foi ele",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No título público"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "volta-juro",
+      "x": 1300,
+      "y": 554,
+      "escala": 0.86,
+      "de": {
+        "fala": "O banco Foi ele",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No título público",
+      "mover": [
+        {
+          "em": {
+            "fala": "Foi ele",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 669,
+          "y": 544,
+          "duracao": 1.03,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-nome-cdb",
+      "id": "cdb",
+      "x": 575,
+      "y": 322,
+      "escala": 0.91,
+      "de": "No título público"
+    },
+    {
+      "arte": "clube-vila-bancovilacdb",
+      "id": "bancovilacdb",
+      "x": 1022,
+      "y": 263,
+      "escala": 1.27,
+      "de": "No título público"
+    },
+    {
+      "arte": "clube-vila-nome-titulo",
+      "id": "nome-titulo",
+      "x": 456,
+      "y": 563,
+      "escala": 1,
+      "de": "No título público"
+    },
+    {
+      "arte": "clube-vila-publicovila",
+      "id": "publicovila",
+      "x": 1022,
+      "y": 498,
+      "escala": 1.27,
+      "de": "No título público"
+    },
+    {
+      "arte": "clube-vila-regra-renda",
+      "id": "regra-renda",
+      "x": 731,
+      "y": 128,
+      "escala": 1,
+      "de": "Os dois são"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "quem pega emprestado",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "certificado-banco",
+      "plano": "detalhe",
+      "zoom": 1.6,
+      "centroX": 954,
+      "centroY": 477,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O banco deu",
+      "ate": "Olha a seta",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Olha a seta",
+      "pose": "apresentar",
+      "segundos": 2.87,
+      "alvo": "seta-cofre"
+    },
+    {
+      "ator": "helena",
+      "em": "Quem precisa devolver",
+      "pose": "escuta",
+      "segundos": 6.65,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "a avó ou o banco",
+      "pose": "pensar",
+      "segundos": 4.52,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O banco Foi ele",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.09
+    },
+    {
+      "ator": "helena",
+      "em": "quem devolve é o governo",
+      "pose": "apresentar",
+      "segundos": 1.75,
+      "alvo": "publicovila"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "o que muda",
+      "pose": "apresentar",
+      "segundos": 1.27,
+      "alvo": "bancovilacdb"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "As dez fichas da avó chegam ao banco.",
+      "ilustracao": "dez-na-mao"
+    },
+    {
+      "acao": "O CDB registra o combinado.",
+      "ilustracao": "certificado-banco"
+    },
+    {
+      "acao": "A seta volta após a pausa.",
+      "ilustracao": "via-volta"
+    },
+    {
+      "acao": "O banco devolve as fichas com um juro.",
+      "ilustracao": "volta-juro"
+    },
+    {
+      "acao": "O CDB é um empréstimo ao banco.",
+      "ilustracao": "bancovilacdb"
+    },
+    {
+      "acao": "No título público o governo recebe o dinheiro.",
+      "ilustracao": "publicovila"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

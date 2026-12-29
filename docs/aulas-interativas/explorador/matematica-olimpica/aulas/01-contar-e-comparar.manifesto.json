@@ -1,0 +1,149 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-01-contar-e-comparar",
+  "title": "Contar, comparar e transformar quantidades",
+  "blocks": [
+    {
+      "key": "video-1-ideia",
+      "plannedVideo": "Título: Dez soltas viram um pacote\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-1-ideia-1",
+      "plannedVideo": "Título: A casa da esquerda vale mais\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada placa vale cem, cada barra vale dez e cada cubinho vale um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Que número o material mostra? Leve cada cartão para a sua casa.",
+                "hints": [
+                  "Conte as placas: é o algarismo das centenas. Depois as barras e os cubinhos.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_casas",
+                  "momento": 1,
+                  "cartas": [2, 5, 3],
+                  "material": [5, 3, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_casas",
+                  "numero": 532,
+                  "explanation": "Isso! Cinco centenas, três dezenas e duas unidades: 532."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para fazer o maior número, o cartão maior vai para a casa que vale mais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem material. Forme o maior número com estes três cartões.",
+                "hints": [
+                  "A casa das centenas vale mais. Comece por ela.",
+                  "O zero não pode ficar na frente."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_casas",
+                  "momento": 2,
+                  "cartas": [4, 0, 5]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_casas",
+                  "numero": 540,
+                  "explanation": "540 é o maior. A maior casa ficou com o maior cartão."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-1-conferir",
+      "plannedVideo": "Título: Olho no engano: o que cada número conta\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dez soltas viram um pacote",
+      "objective": "Juntar de dez em dez e dizer quanto vale cada algarismo pela casa em que ele está.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A casa da esquerda vale mais",
+      "objective": "Juntar de dez em dez e dizer quanto vale cada algarismo pela casa em que ele está.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Juntar de dez em dez e dizer quanto vale cada algarismo pela casa em que ele está.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: o que cada número conta",
+      "objective": "Juntar de dez em dez e dizer quanto vale cada algarismo pela casa em que ele está.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-1-ideia-2",
+    "video-1-ideia-3",
+    "video-1-ideia-4",
+    "video-1-ideia-5"
+  ]
+}

@@ -94,9 +94,9 @@ no-op.
      Esse endpoint é o S3 local do Miniflare (SigV4, URLs pré-assinadas, CORS); a origem dele já
      está no CSP por ser origem de frame.
    - Admin: `STUDIO_PYTHON_FRAME_ORIGINS`.
-5. Sobe a pilha e publica a jornada Kids v1 com `bootstrap-kids-journey.ts`. Depois cria as
-   contas (`accounts.ts`) e o currículo (`curriculum.ts`), e leva os clientes ao Estúdio livre
-   (`kids-first-course.mjs`).
+5. Sobe a pilha, cria as contas (`accounts.ts`) e o currículo (`curriculum.ts`), e leva os
+   clientes ao Estúdio livre (`kids-first-course.mjs`). Desde o lote FC2 (07/12/2026) a admissão
+   Kids não depende da política da Jornada e não há bootstrap.
 
 ## Contas de QA
 

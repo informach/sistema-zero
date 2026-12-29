@@ -137,7 +137,7 @@ export function createGate(maxConcurrent: number): ConcurrencyGate {
  */
 const MAX_CONCURRENT_WATERMARKS = 1
 
-const GATE_KEY = Symbol.for('@sistemazero/community:watermark-gate')
+const GATE_KEY = Symbol.for('@sistemazero/familia:watermark-gate')
 
 /** Gate singleton do processo (ver nota do `globalThis` acima). */
 export function watermarkGate(): ConcurrencyGate {

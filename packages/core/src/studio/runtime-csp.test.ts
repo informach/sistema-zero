@@ -33,7 +33,7 @@ test('Pro CSP rejects unsafe origins and limits HTTP to local development', () =
 
 test.each([
   'admin',
-  'community',
+  'familia',
   'community-kids',
 ])('actual %s document and route CSPs admit only the configured Pro executor across client navigation', (app) => {
   const cwd = fileURLToPath(new URL('../../../../', import.meta.url))
@@ -128,7 +128,7 @@ test('runtime CSP accepts explicit public origins and rejects directive injectio
 
 test.each([
   'admin',
-  'community',
+  'familia',
   'community-kids',
 ])('actual %s headers admit configured Python frames and boot resources, without broadening scripts', (app) => {
   const cwd = fileURLToPath(new URL('../../../../', import.meta.url))

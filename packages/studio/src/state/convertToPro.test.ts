@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import { createEmptyProject, type Project } from '#core'
 import { javaScriptProject } from '../core/editableProject'
 import { buildProFileMap } from '../export/fileMap'
+import { resolveProMultiplayerDescriptor } from '../modes/pro/multiplayerDescriptor'
 import { THREE_VERSION } from '../three/threeRuntimeContract'
 import { convertClassicToProTree } from './convertToPro'
 import { sanitizeProjectForHost, useProjectStore } from './projectStore'
@@ -154,6 +156,73 @@ describe('sanitizeProjectForHost — coerção de modo (D2)', () => {
 
   it("básico em mode 'blocks' permanece 'blocks'", () => {
     expect(sanitizeProjectForHost(classicProject())?.mode).toBe('blocks')
+  })
+})
+
+describe('Multiplayer na conversão para o Pro (MP-44)', () => {
+  const withMultiplayer = (engine: string, script: string) =>
+    classicProject({
+      files: {
+        'index.html': '<canvas></canvas>',
+        'style.css': '',
+        'script.js': script,
+      },
+      installedExtensions: [
+        { id: engine, version: '1.4.2', installedAt: 1 },
+        { id: 'multiplayer', version: MULTIPLAYER_AUTHORING_VERSION, installedAt: 2 },
+      ],
+    })
+
+  it('preserva a declaração e a versão do motor: as cópias dão o descritor depois de virar Pro', async () => {
+    const source = withMultiplayer('game-3d', 'mp.rules.configure({ formatVersion: 1 })')
+    useProjectStore.setState({ project: source, isDirty: false })
+    try {
+      await useProjectStore.getState().convertToPro(async () => {})
+      const pro = javaScriptProject(useProjectStore.getState().project)!
+      expect(pro.kind).toBe('pro')
+      expect(pro.installedExtensions).toEqual(source.installedExtensions)
+      const descriptor = resolveProMultiplayerDescriptor(pro.tree, pro)
+      if (!descriptor.ok) throw new Error(JSON.stringify(descriptor.diagnostics))
+      expect(descriptor.value).toMatchObject({ engineId: 'game-3d', engineVersion: '1.4.2' })
+      expect(pro.tree?.['src/sz-platform/globals-multiplayer.d.ts']?.kind).toBe('file')
+    } finally {
+      useProjectStore.setState({ project: null, isDirty: false })
+    }
+  })
+
+  it('o Monaco do Pro conhece o mp tipado e aponta um método que não existe', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs')
+    const { dirname, join } = await import('node:path')
+    const { fileURLToPath } = await import('node:url')
+    const { createProLanguageService } = await import('../monaco/pro/languageService')
+    const libDir = dirname(fileURLToPath(import.meta.resolve('typescript')))
+    const libraries = Object.fromEntries(
+      readdirSync(libDir)
+        .filter((name) => /^lib\..*\.d\.ts$/.test(name))
+        .map((name) => [name, readFileSync(join(libDir, name), 'utf8')]),
+    )
+    const tree = await convertClassicToProTree(
+      withMultiplayer(
+        'game-2d',
+        [
+          'mp.rules.configure({ formatVersion: 1 })',
+          'const minhaVez = mp.isMyTurn()',
+          'mp.whenStarted(() => console.log(mp.myPlayer(), minhaVez))',
+          'mp.naoExiste()',
+        ].join('\n'),
+      ),
+    )
+    const service = createProLanguageService(libraries)
+    service.update(
+      Object.fromEntries(
+        Object.entries(tree).flatMap(([path, node]) =>
+          node.kind === 'file' ? [[path, node.content]] : [],
+        ),
+      ),
+    )
+    const problems = service.diagnostics('public/script.js')
+    expect(problems.map((problem) => problem.message).join('\n')).toContain('naoExiste')
+    expect(problems).toHaveLength(1)
   })
 })
 

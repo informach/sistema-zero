@@ -1,0 +1,16 @@
+FROM oven/bun@sha256:0733e50325078969732ebe3b15ce4c4be5082f18c4ac1a0f0ca4839c2e4e42a7
+
+USER root
+RUN apt-get update
+RUN apt-get install -y --no-install-recommends build-essential curl ca-certificates
+ENV CARGO_HOME=/opt/rust/cargo
+ENV RUSTUP_HOME=/opt/rust/rustup
+ENV PATH=/opt/rust/cargo/bin:${PATH}
+WORKDIR /tmp
+RUN curl --fail --silent --show-error --location https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init --output rustup-init
+RUN curl --fail --silent --show-error --location https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init.sha256 --output rustup-init.sha256
+RUN sha256sum --check rustup-init.sha256
+RUN chmod +x rustup-init
+RUN ./rustup-init -y --no-modify-path --profile minimal --default-toolchain 1.100.1 --target wasm32-unknown-unknown
+WORKDIR /workspace
+ENTRYPOINT ["cargo"]

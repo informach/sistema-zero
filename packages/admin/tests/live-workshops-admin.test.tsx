@@ -127,6 +127,7 @@ function server(catalog: (audience: string | null) => LiveCatalogView) {
       )
     if (url.pathname === '/api/admin/live/cohorts/k9')
       return Response.json({ id: 'k9', status: 'open' })
+    if (url.pathname === '/api/admin/live/cohorts/k1') return Response.json({ id: 'k1' })
     if (url.pathname === '/api/members/courses') return Response.json({ items: [], total: 0 })
     return Response.json({ error: { code: 'NOT_FOUND', message: path } }, { status: 404 })
   }) as typeof fetch
@@ -243,8 +244,16 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
         .map((legend) => legend.textContent ?? '')
         .filter((text) => text.startsWith('Encontro')),
     ).toEqual(['Encontro 1: Andar', 'Encontro 2: A chave'])
-    const boxes = [...dialog.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')]
+    const boxes = [
+      ...dialog.querySelectorAll<HTMLInputElement>(
+        'input[type="checkbox"]:not([data-recording-toggle]):not([data-sale-toggle])',
+      ),
+    ]
     expect(boxes.map((box) => box.checked)).toEqual([true, false])
+    // A gravação nasce desligada.
+    expect(dialog.querySelector<HTMLInputElement>('input[data-recording-toggle]')?.checked).toBe(
+      false,
+    )
     await act(async () => boxes[1]!.click())
     await act(async () =>
       choose(dialog.querySelector<HTMLSelectElement>('select[name="timeZone"]')!, 'America/Manaus'),
@@ -262,6 +271,7 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     expect(created?.body).toEqual({
       title: 'Turma nova',
       timeZone: 'America/Manaus',
+      deliveryMode: 'online_live',
       capacity: 8,
       accessDays: 30,
       teacherIds: ['t1', 't2'],
@@ -281,6 +291,152 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     expect(view.querySelector('[role="status"]')?.textContent).toContain(
       'Inscrições abertas na turma Turma nova',
     )
+  })
+
+  test('curso gravado marcado: a equipe escolhe as aulas dos encontros e cada uma vai no pedido', async () => {
+    setPlatform('kids')
+    const recorded: LiveCourseSummary = {
+      ...COURSE,
+      id: 'c3',
+      title: 'Farol gravado',
+      cohortSource: 'recorded',
+      lessons: [...COURSE.lessons, { id: 'l3', title: 'O farol' }],
+    }
+    const requests = server(() => catalogOf([recorded]))
+    const view = await mount(page())
+    await settle()
+    await act(async () => button(view, 'Nova turma').click())
+    await settle()
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    const encounters = () =>
+      [...dialog.querySelectorAll('legend')]
+        .map((legend) => legend.textContent ?? '')
+        .filter((text) => text.startsWith('Encontro'))
+    expect(encounters()).toEqual([])
+    expect(dialog.textContent).toContain('A família da turma recebe só essas aulas')
+    expect(view.textContent).toContain('cada turma escolhe as aulas dos encontros')
+    const picks = [...dialog.querySelectorAll<HTMLInputElement>('input[data-encounter-lesson]')]
+    expect(picks.map((pick) => pick.value)).toEqual(['l1', 'l2', 'l3'])
+    await act(async () => picks[2]!.click())
+    await act(async () => picks[1]!.click())
+    // Os encontros seguem a ordem do curso, não a ordem dos cliques.
+    expect(encounters()).toEqual(['Encontro 1: A chave', 'Encontro 2: O farol'])
+    const input = (name: string) => dialog.querySelector<HTMLInputElement>(`input[name="${name}"]`)!
+    await act(async () => type(input('title'), 'Turma do gravado'))
+    await act(async () => type(input('start-0'), '2026-10-17T15:00'))
+    await act(async () => type(input('end-0'), '2026-10-17T16:30'))
+    await act(async () => type(input('start-1'), '2026-10-24T15:00'))
+    await act(async () => type(input('end-1'), '2026-10-24T16:30'))
+    await act(async () => button(document.body, 'Salvar como rascunho').click())
+    await settle()
+    const created = requests.find((r) => r.path === '/api/admin/live/courses/c3/cohorts')
+    expect((created?.body as { schedule: unknown[] } | undefined)?.schedule).toEqual([
+      { startsAt: '2026-10-17T18:00:00.000Z', endsAt: '2026-10-17T19:30:00.000Z', lessonId: 'l2' },
+      { startsAt: '2026-10-24T18:00:00.000Z', endsAt: '2026-10-24T19:30:00.000Z', lessonId: 'l3' },
+    ])
+  })
+
+  test('turma presencial: o formato muda o teto das vagas e vai no pedido', async () => {
+    setPlatform('kids')
+    const requests = server(() => catalogOf([COURSE]))
+    const view = await mount(page())
+    await settle()
+    await act(async () => button(view, 'Nova turma').click())
+    await settle()
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    const input = (name: string) => dialog.querySelector<HTMLInputElement>(`input[name="${name}"]`)!
+    expect(input('capacity').max).toBe('8')
+    await act(async () =>
+      choose(dialog.querySelector<HTMLSelectElement>('select[name="deliveryMode"]')!, 'onsite'),
+    )
+    expect(input('capacity').max).toBe('20')
+    expect(input('capacity').value).toBe('20')
+    expect(dialog.textContent).toContain('Presencial não tem transmissão')
+    await act(async () => type(input('title'), 'Turma no local'))
+    await act(async () => type(input('start-0'), '2026-10-17T15:00'))
+    await act(async () => type(input('end-0'), '2026-10-17T16:30'))
+    await act(async () => type(input('start-1'), '2026-10-24T15:00'))
+    await act(async () => type(input('end-1'), '2026-10-24T16:30'))
+    await act(async () => button(document.body, 'Salvar como rascunho').click())
+    await settle()
+    const created = requests.find((r) => r.path === '/api/admin/live/courses/c1/cohorts')
+    expect(created?.body).toMatchObject({ deliveryMode: 'onsite', capacity: 20 })
+  })
+
+  test('gravar os encontros: desligada por padrão; ligada vai no pedido com o prazo', async () => {
+    setPlatform('kids')
+    const requests = server(() => catalogOf([COURSE]))
+    const view = await mount(page())
+    await settle()
+    await act(async () => button(view, 'Nova turma').click())
+    await settle()
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    const input = (name: string) => dialog.querySelector<HTMLInputElement>(`input[name="${name}"]`)!
+    const toggle = dialog.querySelector<HTMLInputElement>('input[data-recording-toggle]')!
+    expect(input('recordingDays') === null).toBe(true)
+    await act(async () => toggle.click())
+    expect(dialog.textContent).toContain('Finalidade: Rever o encontro, só a turma')
+    expect(input('recordingDays').value).toBe('30')
+    expect(input('recordingDays').max).toBe('90')
+    await act(async () => type(input('title'), 'Turma gravada'))
+    await act(async () => type(input('start-0'), '2026-10-17T15:00'))
+    await act(async () => type(input('end-0'), '2026-10-17T16:30'))
+    await act(async () => type(input('start-1'), '2026-10-24T15:00'))
+    await act(async () => type(input('end-1'), '2026-10-24T16:30'))
+    await act(async () => button(document.body, 'Salvar como rascunho').click())
+    await settle()
+    const created = requests.find((r) => r.path === '/api/admin/live/courses/c1/cohorts')
+    expect(created?.body?.recordingPolicy).toEqual({ purpose: 'cohort_replay', retentionDays: 30 })
+  })
+
+  test('presencial esconde a gravação e nunca manda política', async () => {
+    setPlatform('kids')
+    const requests = server(() => catalogOf([COURSE]))
+    const view = await mount(page())
+    await settle()
+    await act(async () => button(view, 'Nova turma').click())
+    await settle()
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    const input = (name: string) => dialog.querySelector<HTMLInputElement>(`input[name="${name}"]`)!
+    await act(async () =>
+      dialog.querySelector<HTMLInputElement>('input[data-recording-toggle]')!.click(),
+    )
+    await act(async () =>
+      choose(dialog.querySelector<HTMLSelectElement>('select[name="deliveryMode"]')!, 'onsite'),
+    )
+    expect(dialog.querySelector('input[data-recording-toggle]') === null).toBe(true)
+    await act(async () => type(input('title'), 'Turma no local'))
+    await act(async () => type(input('start-0'), '2026-10-17T15:00'))
+    await act(async () => type(input('end-0'), '2026-10-17T16:30'))
+    await act(async () => type(input('start-1'), '2026-10-24T15:00'))
+    await act(async () => type(input('end-1'), '2026-10-24T16:30'))
+    await act(async () => button(document.body, 'Salvar como rascunho').click())
+    await settle()
+    const created = requests.find((r) => r.path === '/api/admin/live/courses/c1/cohorts')
+    expect(created?.body !== null && 'recordingPolicy' in created!.body!).toBe(false)
+  })
+
+  test('editar turma: desligar a gravação manda null; sem mudança não manda o campo', async () => {
+    setPlatform('kids')
+    const recorded = {
+      ...COHORT,
+      recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
+    } as LiveCohort
+    const requests = server(() => catalogOf([COURSE], [recorded]))
+    const view = await mount(page())
+    await settle()
+    await act(async () => button(view, 'Editar turma').click())
+    await settle()
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    const toggle = dialog.querySelector<HTMLInputElement>('input[data-recording-toggle]')!
+    expect(toggle.checked).toBe(true)
+    expect(dialog.textContent).toContain('pede de novo a autorização de todas as famílias')
+    await act(async () => toggle.click())
+    await act(async () => button(document.body, 'Salvar turma').click())
+    await settle()
+    const patch = requests.find((r) => r.path === '/api/admin/live/cohorts/k1')
+    expect(patch?.method).toBe('PATCH')
+    expect(patch?.body).toEqual({ recordingPolicy: null })
   })
 
   test('nova turma salva como rascunho não abre as inscrições', async () => {
@@ -372,8 +528,8 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     await settle()
     expect(document.querySelector<HTMLSelectElement>('#cmodality')?.value).toBe('live')
     expect(document.querySelector<HTMLSelectElement>('#caudience')?.value).toBe('kids')
-    // Curso ao vivo não ocupa posição na Jornada.
-    expect(document.querySelector('#journey-slot') !== null).toBe(false)
+    // Curso ao vivo abre pela turma: sem a trava das aulas em ordem.
+    expect(document.querySelector('#csequentiallock') === null).toBe(true)
     expect(document.body.textContent).toContain(
       'Ao vivo: os encontros acontecem em turmas e o curso só aparece em Oficinas.',
     )

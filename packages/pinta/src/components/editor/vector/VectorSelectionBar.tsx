@@ -13,8 +13,11 @@
  * palco (VectorStage) — as duas nunca coexistem, por isso compartilham o mesmo
  * `aria-label` e os mesmos rótulos `sel*`.
  */
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, ReactNode } from 'react'
 import { COPY } from '../../../core/copy'
+import { boundsUnion, rotateShapesAround, scaleShape, shapeBounds } from '../../../vector/geometry'
 import { maskSourceIds } from '../../../vector/mask'
 import { ToolButton } from '../../ui/Button'
 import {
@@ -34,6 +37,9 @@ import {
   FlipHorizontal2,
   FlipVertical2,
   Group,
+  Minus,
+  Plus,
+  RotateCw,
   SendToBack,
   SquareDashed,
   SquarePen,
@@ -96,7 +102,75 @@ function SelectionBarPlaceholder({ hint }: { hint: string }): JSX.Element {
   )
 }
 
+/** Quanto o Maior e o Menor mudam a forma por toque (e o Girar, em graus). */
+export const FAISCA_SCALE_STEP = 1.2
+export const FAISCA_ROTATE_STEP = 15
+
+/**
+ * A barra da forma escolhida na Faísca (proposta visual de 11/12/2026, prancha F3): poucas ações,
+ * com nome, e Maior, Menor e Girar por toque, sem arrastar alça (o guia pede alternativa ao
+ * arrastar). Alinhar, distribuir, misturar e máscara ficam fora: continuam nas outras faixas.
+ */
+function FaiscaSelectionBar(): JSX.Element {
+  const {
+    selected,
+    updateSelected,
+    currentShapes,
+    commitShapes,
+    duplicateSelected,
+    moveOrder,
+    removeSelected,
+  } = useVectorEditor()
+  if (selected.length === 0)
+    return (
+      <SelectionBarPlaceholder hint="Toque numa forma para mudar o tamanho, girar ou copiar." />
+    )
+  const box = boundsUnion(selected.map(shapeBounds))
+  const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  const ids = selected.filter((shape) => shape.locked !== true).map((shape) => shape.id)
+  const acoes: Array<{ label: string; icon: typeof Plus; onClick: () => void }> = [
+    {
+      label: 'Maior',
+      icon: Plus,
+      onClick: () =>
+        updateSelected((shape) => scaleShape(shape, center, FAISCA_SCALE_STEP, FAISCA_SCALE_STEP)),
+    },
+    {
+      label: 'Menor',
+      icon: Minus,
+      onClick: () =>
+        updateSelected((shape) =>
+          scaleShape(shape, center, 1 / FAISCA_SCALE_STEP, 1 / FAISCA_SCALE_STEP),
+        ),
+    },
+    {
+      label: 'Girar',
+      icon: RotateCw,
+      onClick: () =>
+        commitShapes(rotateShapesAround(currentShapes(), ids, center, FAISCA_ROTATE_STEP)),
+    },
+    { label: 'Copiar', icon: Copy, onClick: duplicateSelected },
+    { label: 'Na frente', icon: BringToFront, onClick: () => moveOrder('front') },
+    { label: 'Atrás', icon: SendToBack, onClick: () => moveOrder('back') },
+    { label: 'Apagar', icon: Trash2, onClick: removeSelected },
+  ]
+  return (
+    <SelectionBarFrame toolbar={COPY.vector.selectionBar}>
+      {acoes.map((acao) => (
+        <ToolButton
+          key={acao.label}
+          instrument
+          icon={acao.icon}
+          label={acao.label}
+          onClick={acao.onClick}
+        />
+      ))}
+    </SelectionBarFrame>
+  )
+}
+
 export function VectorSelectionBar(): JSX.Element | null {
+  const presentation = useCreatorPresentation()
   const {
     tool,
     nodeTarget,
@@ -122,6 +196,8 @@ export function VectorSelectionBar(): JSX.Element | null {
   } = useVectorEditor()
 
   if (gradientAdjustShapeId || maskEditId) return null
+  // A Faísca e o Explorador usam a barra por toque (Maior, Menor, Girar, Copiar, Na frente, Atrás).
+  if (creatorBandLayout(presentation?.band) && tool !== 'reshape') return <FaiscaSelectionBar />
 
   // Com a ferramenta de PONTOS ligada a faixa troca de conteudo, no mesmo lugar
   // e na mesma altura: as acoes de forma inteira (alinhar/ordem/agrupar) nao

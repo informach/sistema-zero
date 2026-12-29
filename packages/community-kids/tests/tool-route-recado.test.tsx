@@ -40,11 +40,11 @@ describe('o recado das rotas de ferramenta rola por dentro', () => {
   })
 
   it('no celular a caixa desce por baixo da barra de abas, e a ÚLTIMA faixa devolve o espaço', () => {
-    // O par: a caixa reserva 96px (`pb-24`) e desce por baixo da barra (`-mb-24`); a última
-    // faixa devolve os 96px e os pinta (`last:-mb-24 last:pb-24`). Mexeu num lado, mexa no outro:
-    // sem ele sobram 96px de rolagem à toa, ou a faixa lilás termina antes da barra.
+    // O par: a caixa reserva a altura da barra (`--kids-barra`) e desce por baixo dela; a última
+    // faixa devolve essa altura e a pinta. Mexeu num lado, mexa no outro: sem ele sobra rolagem à
+    // toa, ou a faixa lilás termina antes da barra.
     const tokens = TOOL_ROUTE_RECADO.split(' ')
-    for (const token of ['-mb-24', 'pb-24', 'md:mb-0', 'md:pb-0']) {
+    for (const token of ['-mb-(--kids-barra)', 'pb-(--kids-barra)']) {
       expect(tokens).toContain(token)
     }
     const { container } = render(
@@ -53,7 +53,7 @@ describe('o recado das rotas de ferramenta rola por dentro', () => {
       </KidsBand>,
     )
     const faixa = (container.firstElementChild as HTMLElement).className.split(' ')
-    for (const token of ['last:-mb-24', 'last:pb-24', 'md:last:mb-0', 'md:last:pb-0']) {
+    for (const token of ['last:-mb-(--kids-barra)', 'last:pb-(--kids-barra)']) {
       expect(faixa).toContain(token)
     }
   })

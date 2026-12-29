@@ -1,0 +1,250 @@
+{
+  "scope": "Sequential local package-test collection after api-gateway, restricted to proposal-affected packages",
+  "initialHead": "6ea991d13",
+  "laterRootHead": "62e4d364e",
+  "snapshotLimit": "Root changed Gateway/Hub/Members fixtures and documentation during collection. No application source changes were reported. Results belong to the commands and loaded files, not a clean complete-CI qualification.",
+  "environment": {
+    "bun": "1.3.11",
+    "platform": "Windows",
+    "effectiveEnvFiles": [],
+    "databaseEnvironmentVariableNames": [],
+    "envExamplesOnly": true,
+    "databaseRuns": false,
+    "realProviders": false,
+    "buildOrTypecheckRuns": false,
+    "realBrowserRuns": false,
+    "testProcessConcurrency": 1
+  },
+  "packages": [
+    {
+      "package": "auth",
+      "command": "bun run --filter @sistemazero/auth test",
+      "pass": 511,
+      "skip": 759,
+      "fail": 0,
+      "assertions": 19007,
+      "seconds": 47.83,
+      "log": ".tmp/service-remainder-auth.log"
+    },
+    {
+      "package": "core",
+      "command": "bun run --filter @sistemazero/core test",
+      "pass": 4473,
+      "skip": 0,
+      "fail": 0,
+      "assertions": 241541,
+      "seconds": 34.57,
+      "log": ".tmp/service-remainder-core.log"
+    },
+    {
+      "package": "catalog",
+      "command": "bun run --filter @sistemazero/catalog test",
+      "pass": 234,
+      "skip": 85,
+      "fail": 0,
+      "assertions": 3887,
+      "seconds": 6.75,
+      "log": ".tmp/service-remainder-catalog.log"
+    },
+    {
+      "package": "funnel",
+      "command": "bun run --filter @sistemazero/funnel test",
+      "pass": 1145,
+      "skip": 198,
+      "fail": 0,
+      "assertions": 228515,
+      "seconds": 25.21,
+      "log": ".tmp/service-remainder-funnel.log"
+    },
+    {
+      "package": "payments",
+      "command": "bun run --filter @sistemazero/payments test",
+      "pass": 688,
+      "skip": 375,
+      "fail": 0,
+      "assertions": 2380,
+      "seconds": 7.84,
+      "log": ".tmp/service-remainder-payments.log"
+    },
+    {
+      "package": "referrals",
+      "command": "bun run --filter @sistemazero/referrals test",
+      "pass": 296,
+      "skip": 82,
+      "fail": 0,
+      "assertions": 1788,
+      "seconds": 4.14,
+      "log": ".tmp/service-remainder-referrals.log"
+    },
+    {
+      "package": "helpdesk",
+      "command": "bun run --filter @sistemazero/helpdesk test",
+      "pass": 278,
+      "skip": 136,
+      "fail": 0,
+      "assertions": 989,
+      "seconds": 4.73,
+      "log": ".tmp/service-remainder-helpdesk.log"
+    },
+    {
+      "package": "hub",
+      "command": "bun run --filter @sistemazero/hub test",
+      "pass": 332,
+      "skip": 162,
+      "fail": 1,
+      "assertions": 3018,
+      "seconds": 8.64,
+      "log": ".tmp/service-remainder-hub.log",
+      "failure": "tests/integration/seeded-clubs-access.test.ts:38 expected201, received409 COMMUNITY_AGREEMENT_REQUIRED; fixture omitted current community agreement acceptance"
+    },
+    {
+      "package": "members",
+      "command": "bun run --filter @sistemazero/members test",
+      "pass": 3504,
+      "skip": 1951,
+      "fail": 1,
+      "assertions": 26985,
+      "seconds": 192.82,
+      "log": ".tmp/service-remainder-members.log",
+      "failure": "tests/commerce-fulfillment-routes.test.ts:141 expected200, received400; fixture sends legacy bare command instead of AuthorizedLicenseEarlyEndV2. Valid delivery additionally requires qualified EarlyExitIntentReader."
+    },
+    {
+      "package": "member-shell",
+      "command": "bun run --filter @sistemazero/member-shell test",
+      "pass": 3357,
+      "skip": 11,
+      "fail": 0,
+      "assertions": 50317,
+      "seconds": 306.47,
+      "log": ".tmp/service-remainder-member-shell.log"
+    },
+    {
+      "package": "familia",
+      "command": "bun run --filter @sistemazero/familia test",
+      "pass": 441,
+      "skip": 0,
+      "fail": 3,
+      "assertions": 2344,
+      "seconds": 137.51,
+      "log": ".tmp/service-remainder-familia.log",
+      "failures": [
+        "tests/copy-sem-ia.test.ts: original5000ms timeout, elapsed10188ms",
+        "tests/mural-visitor.test.tsx: original5000ms timeout, elapsed5843ms",
+        "tests/subscribe-page-order.test.ts: original30000ms timeout, elapsed30016ms"
+      ],
+      "fullSuiteRemainsFailed": true
+    },
+    {
+      "package": "community-kids",
+      "command": "bun run --filter @sistemazero/community-kids test",
+      "status": "interrupted_incomplete",
+      "log": ".tmp/service-remainder-community-kids.log",
+      "reason": "Recursive happy-dom assertion dump at platform-renovation-notice.test.tsx:102 expanded the log without useful progress. Only this invocation's verified process tree was stopped. No final totals or package approval.",
+      "observedAssertionFailures": [
+        "back-button.test.tsx:14 and24: links lose accessible labels",
+        "guide association: aria-describedby expected child-start-guide, received null",
+        "course-trail.test.tsx:234: expected10 obstacles, received3",
+        "course-trail.test.tsx:248: expected top var(--trail-balloon-room), received undefined",
+        "journey-canonical-map-ui.test.tsx:18: accessible trail link missing",
+        "journey-map-counter.test.tsx:57: accessible progress link missing"
+      ],
+      "observedModuleLoadErrors": [
+        "next/navigation: usePathname export absent",
+        "next/navigation: redirect export absent",
+        "kids/mascot: ZAPPY_SRC export absent"
+      ],
+      "confirmedMockEvidence": "activity-catalogue-pagination.test.tsx:13-17 globally mocks next/link as href+children only, discarding ARIA/style/data/ref. Partial navigation and mascot mocks also remove exports, independently traced read-only by the learning agent. No product fix was made by this reviewer."
+    }
+  ],
+  "directedChecks": [
+    {
+      "command": "bun test ./.tmp/service-remainder-hub-diagnostic.test.ts",
+      "result": "HTTP409 body confirmed COMMUNITY_AGREEMENT_REQUIRED",
+      "log": ".tmp/service-remainder-hub-diagnostic.log",
+      "purpose": "Diagnosis using real in-memory buildApp and synthetic fixture, not Auth/PG qualification"
+    },
+    {
+      "command": "bun run --cwd packages/familia test tests/copy-sem-ia.test.ts tests/mural-visitor.test.tsx tests/subscribe-page-order.test.ts",
+      "pass": 8,
+      "fail": 1,
+      "assertions": 33,
+      "seconds": 35.3,
+      "log": ".tmp/service-remainder-familia-focal-original.log",
+      "limits": "Original test deadlines preserved. Mural and SSR pass; copy still times out."
+    },
+    {
+      "command": "bun run --cwd packages/familia test --timeout 30000 tests/copy-sem-ia.test.ts",
+      "pass": 3,
+      "fail": 0,
+      "assertions": 9,
+      "seconds": 2.82,
+      "log": ".tmp/service-remainder-familia-copy-diagnostic-30s.log",
+      "limits": "DIAGNOSTIC ONLY: CLI timeout enlarged; not original5000ms qualification"
+    },
+    {
+      "command": "bun run --cwd packages/familia test tests/copy-sem-ia.test.ts",
+      "pass": 3,
+      "fail": 0,
+      "assertions": 9,
+      "seconds": 2.98,
+      "log": ".tmp/service-remainder-familia-copy-final-original.log",
+      "limits": "Last isolated original5000ms run with no own competing tests; scanner2078ms. Does not replace failed full Familia suite."
+    }
+  ],
+  "copyScanner": {
+    "roots": [
+      "familia/src",
+      "member-shell/src/components",
+      "member-shell/src/lib",
+      "member-shell/src/routes",
+      "member-shell/src/server"
+    ],
+    "approximateFiles": 1324,
+    "approximateMiB": 7.4,
+    "algorithm": "Recursive synchronous readdir/stat; TS/TSX extension and instrumentation exclusion before file reads; test excludes test files; readFileSync and TypeScript createSourceFile/AST visitation per source, followed by visible-literal regex checks. No compiler/typecheck.",
+    "performanceLimit": "Variation observed; no profiling to distinguish dominant I/O versus parsing cost. No source or timeout changed."
+  },
+  "rootFollowupsReportedSeparately": [
+    "Root corrected Hub fixture with actual acceptance HTTP and retained409 negative:3tests39assertions green, reported by Root, not a rerun of the entire Hub suite here.",
+    "Root corrected Members fixture with synthetic canonical accepted source and strict negatives:4tests66assertions green plus focal semantic TSC exit0, reported by Root. No entire Members rerun here."
+  ],
+  "subsequentKidsQualification": {
+    "afterRootTestIsolation": true,
+    "fullSuite": {
+      "command": "bun run --filter @sistemazero/community-kids test",
+      "pass": 1848,
+      "fail": 1,
+      "assertions": 9948,
+      "seconds": 292.9,
+      "files": 239,
+      "exitCode": 1,
+      "log": ".tmp/kids-full-isolation-green.log",
+      "onlyFailure": "live-classroom-opening.test.ts: scheduled classroom opening through the real UI and domain; original15000ms timeout, elapsed15016ms",
+      "statusUnchangedByFocal": "FAILED; this full-suite run is not reclassified as passing"
+    },
+    "lastIsolatedFocal": {
+      "command": "bun test ./tests/live-classroom-opening.test.ts",
+      "cwd": "packages/community-kids",
+      "packagePreload": "Unchanged package bunfig/preload loaded from package cwd",
+      "originalTestDeadlineMs": 15000,
+      "deadlineOverride": false,
+      "pass": 1,
+      "fail": 0,
+      "assertions": 1,
+      "testMilliseconds": 844,
+      "runnerMilliseconds": 1316,
+      "exitCode": 0,
+      "log": ".tmp/kids-live-classroom-opening-focal-original.log",
+      "concurrency": "No other own tests or compilers",
+      "limit": "Isolated success at the original deadline only; does not replace or approve the failed full suite. No source or timeout change."
+    }
+  },
+  "otherLimits": [
+    "Arquipelago started before reprioritization and was interrupted without qualification; only its verified own process tree was stopped.",
+    "Admin and Gateway were not repeated, per task ownership and prior CI evidence.",
+    "No other remaining selector packages were run after priority narrowing. Studio/Molda/native/build suites were not started.",
+    "Database/real-provider/container/Linux integration skips are not passing integration evidence.",
+    "No application/test-source edits, commits, push, deploy or environment mutations. Writes limited to temporary logs, diagnostic copy and this report.",
+    "No claim of overall CI, deployment, full-review or sales approval."
+  ]
+}

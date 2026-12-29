@@ -1,19 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { AVATAR_CATALOG } from '@sistemazero/core/avatar'
+import type { CurrentLearningActorAuthority } from '../../src/domain/ports/current-learning-actor-authority.port'
 import { buildApp } from '../helpers'
+import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 
 /** Uma peça paga do avatar do pack. */
 const PECA_PAGA =
   Object.entries(AVATAR_CATALOG.parts).find(([, p]) => p.tier === 'coins' && !p.hidden)?.[0] ?? ''
 
-/**
- * Passe livre da EQUIPE no Kids (06/2026): superadmin/admin/staff acessam o Estúdio
- * Completo (produto vendável) SEM matrícula e têm Zappy Coins VIRTUAIS ilimitadas
- * (compras grátis que não debitam o saldo real; a UI mostra ∞). Mesma régua da
- * chave-mestra virtual dos cursos. Nada de seed de moedas DE PROPÓSITO — o passe
- * livre não depende de saldo. Numa sessão de perfil do Kids o token é da CONTA, então
- * o `x-auth-user-role` carrega o papel privilegiado (espelha privileged-access.test.ts).
- */
+/** A fonte factual da fixture declara a equipe atual. Claim de papel sozinho não concede saldo virtual. */
 const STAFF_USER = '55555555-5555-5555-5555-555555555555'
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (r: Response): Promise<any> => r.json()
@@ -30,6 +25,22 @@ const get = (app: App, path: string, headers: Record<string, string>) =>
   app.handle(new Request(`http://localhost${path}`, { headers }))
 const post = (app: App, path: string, headers: Record<string, string>) =>
   app.handle(new Request(`http://localhost${path}`, { method: 'POST', headers }))
+
+const staffAuthority: CurrentLearningActorAuthority = {
+  resolve: async (actor) => {
+    if (actor.kind !== 'adult_account') throw new Error('Fixture espera conta regular da equipe.')
+    return currentLearningActorFixture({
+      kind: 'adult_account',
+      accountId: actor.accountId,
+      role: 'admin',
+      deliveryActor: actor,
+      clock: () => new Date('2026-06-02T12:00:00.000Z'),
+      authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+    })
+  },
+}
+const buildStaffApp = () =>
+  buildApp({ personaAuthority: staffAuthority, ownGamificationAuthority: staffAuthority })
 
 describe('Equipe interna — Estúdio Completo (passe livre de produto)', () => {
   test.each([
@@ -57,52 +68,44 @@ describe('Equipe interna — Estúdio Completo (passe livre de produto)', () => 
   })
 })
 
-describe('Equipe interna — Zappy Coins ilimitadas (moedas virtuais)', () => {
-  test('GET /avatar, /room e /gamification/me marcam ilimitado (saldo real intocado)', async () => {
-    const { app } = buildApp()
+describe('Equipe interna — saldo real na experiência comum', () => {
+  test('GET /avatar, /room e /gamification/me mostram o saldo real', async () => {
+    const { app } = buildStaffApp()
     const h = roleHeaders('admin')
 
     const avatar = await readJson(await get(app, '/members/avatar', h))
-    expect(avatar.balanceUnlimited).toBe(true)
+    expect(avatar.balanceUnlimited).not.toBe(true)
     expect(avatar.balance).toBe(0) // saldo REAL intocado (nunca persiste moeda p/ equipe)
 
     const room = await readJson(await get(app, '/members/room', h))
-    expect(room.balanceUnlimited).toBe(true)
+    expect(room.balanceUnlimited).not.toBe(true)
 
     const me = await readJson(await get(app, '/members/gamification/me?audience=kids', h))
-    expect(me.coins).toEqual({ balance: 0, unlimited: true })
+    expect(me.coins).toEqual({ balance: 0 })
   })
 
-  test('compra peça PAGA do avatar sem saldo → sucesso grátis (unlimited) + posse', async () => {
-    const { app, gamification, avatar } = buildApp()
-    const h = roleHeaders('admin')
-
-    const buy = await readJson(await post(app, `/members/avatar/parts/${PECA_PAGA}/buy`, h))
-    expect(buy).toEqual({ alreadyOwned: false, balance: 0, unlimited: true })
-    expect(await avatar.listInventory(STAFF_USER, 'kids')).toContain(PECA_PAGA)
-    expect(await gamification.getBalance(STAFF_USER, 'kids')).toBe(0) // nada debitado
+  test('avatar pago exige moedas também para a equipe, sem fabricar posse', async () => {
+    const { app, gamification, avatar } = buildStaffApp()
+    const response = await post(app, `/members/avatar/parts/${PECA_PAGA}/buy`, roleHeaders('admin'))
+    expect(response.status).toBe(402)
+    expect(await avatar.listInventory(STAFF_USER, 'adult')).not.toContain(PECA_PAGA)
+    expect(await gamification.getBalance(STAFF_USER, 'adult')).toBe(0)
+  })
+  test('quarto pago exige moedas também para a equipe, sem fabricar posse', async () => {
+    const { app, room } = buildStaffApp()
+    const response = await post(app, '/members/room/items/floresta/buy', roleHeaders('staff'))
+    expect(response.status).toBe(402)
+    expect(await room.listInventory(STAFF_USER, 'adult')).not.toContain('floresta')
   })
 
-  test('compra item PAGO do quarto sem saldo → sucesso grátis (unlimited) + posse', async () => {
-    const { app, room } = buildApp()
-    const buy = await readJson(
-      await post(app, '/members/room/items/floresta/buy', roleHeaders('staff')),
-    ) // tema 200
-    expect(buy).toEqual({ alreadyOwned: false, balance: 0, unlimited: true })
-    expect(await room.listInventory(STAFF_USER, 'kids')).toContain('floresta')
-  })
-
-  test('compra protetor de sequência sem saldo → sucesso (unlimited)', async () => {
+  test('protetor de sequência não é mais vendido, nem para a equipe (410)', async () => {
     const { app } = buildApp()
-    const buy = await readJson(
-      await post(
-        app,
-        '/members/gamification/streak-freeze/buy?audience=kids',
-        roleHeaders('admin'),
-      ),
+    const res = await post(
+      app,
+      '/members/gamification/streak-freeze/buy?audience=kids',
+      roleHeaders('admin'),
     )
-    expect(buy.freezes).toBe(1)
-    expect(buy.unlimited).toBe(true)
+    expect(res.status).toBe(410)
   })
 
   test('customer sem saldo continua 402 (sem regressão)', async () => {

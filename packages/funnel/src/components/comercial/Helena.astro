@@ -1,0 +1,1367 @@
+---
+import { EMPRESA } from '../../content/legal'
+import { AVISO_LEGAL_KIDS } from '../../content/legal-kids'
+import { commercialLinks } from '../../server/commercial'
+import CommercialLayout from './CommercialLayout.astro'
+import css from './helena.css?url'
+
+interface Props {
+  price: string
+}
+const { price } = Astro.props
+const links = commercialLinks(Astro.url, 'helena')
+---
+
+<CommercialLayout page="helena" title="Transformando o vilão em aliado | Sistema Zero Família" css={css}>
+  <div id="vilaoSale" lang="pt-BR">
+    <header>
+      <div class="box">
+        <a data-analytics-id="helena-ver-index" href={links.index}>
+          <img
+            alt="Sistema Zero Família"
+            class="brand"
+            decoding="async"
+            src="/comercial/233e3fd112981a57.svg"
+          />
+        </a>
+        <nav id="vNav">
+          <a href="#aulas">Por dentro do curso</a>
+          <a href="#helena">Com a Helena</a>
+          <a href="#opcoes">Opções de acesso</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a class="login" data-analytics-id="helena-entrar" href={links.entrar}>
+            Entrar
+          </a>
+        </nav>
+        <a class="buy mini" data-analytics-id="helena-checkout" href={links.checkout}>
+          Curso · {price}{' '}
+          <svg
+            aria-hidden="true"
+            class="arr"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path d="M3 12h17m-7-7 7 7-7 7"></path>
+          </svg>
+        </a>
+        <button aria-controls="vNav" aria-expanded="false" aria-label="Menu" id="vMenu">
+          <svg
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="2.4"
+            viewBox="0 0 24 24"
+            width="23"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      {Astro.url.searchParams.get('campanha') === 'encerrada' && (
+        <aside class="encerrada">
+          A campanha de presente terminou. Você pode comprar o curso ou acessá-lo com a assinatura. Já
+          resgatou? <a href="/entrar">Entre no Família</a>.
+        </aside>
+      )}
+      <section id="topo">
+        <div class="box hero">
+          <div class="start">
+            <div class="ey">Curso para pais, responsáveis e cuidadores</div>
+            <h1>
+              Transformando
+              <br />o vilão <em>em aliado</em>
+            </h1>
+          </div>
+          <div class="heroArt">
+            <img
+              alt="Debinha joga no tablet. Na sombra, ela cria uma fase com blocos de programação."
+              data-enlarge=""
+              decoding="async"
+              role="button"
+              src="/comercial/40a17f65ba556395.svg"
+              tabindex="0"
+            />
+            <div class="credit">
+              <img alt="" decoding="async" src="/comercial/9b78d257378f17a3.webp" />
+              <div>
+                <b>Helena Oliveira</b>
+                <small>Mãe e engenheira de software</small>
+              </div>
+            </div>
+          </div>
+          <div class="pitch">
+            <p class="lead">Quando seu filho joga, a conversa acaba sempre na hora de desligar?</p>
+            <p>
+              Aprenda com a Helena a usar o interesse do seu filho pelos jogos para ajudá-lo a planejar,
+              testar ideias e tentar de novo. Vocês podem começar inventando uma fase juntos, sem aumentar o
+              tempo de tela.
+            </p>
+            <div class="row">
+              <a class="buy" data-analytics-id="helena-checkout" href={links.checkout}>
+                Quero o curso por {price}{' '}
+                <svg
+                  aria-hidden="true"
+                  class="arr"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a class="secondary" href="#atividade">
+                Experimentar o desafio
+              </a>
+              <b class="pay">Pagamento único · 6 meses de acesso · Sem renovação</b>
+            </div>
+            <div class="also">
+              O curso já está incluído na assinatura, junto com o Estúdio para criar jogos.{' '}
+              <a href="#opcoes">Comparar curso e assinatura</a>
+            </div>
+          </div>
+        </div>
+        <svg aria-hidden="true" class="wave" preserveAspectRatio="none" viewBox="0 0 1440 54">
+          <path d="M0 8Q270 79 704 28T1440 32V54H0Z" fill="white"></path>
+        </svg>
+      </section>
+      <div class="box stats">
+        <span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect height="16" rx="4" width="20" x="2" y="4"></rect>
+            <path d="M10 9v6l5-3z"></path>
+          </svg>
+          7 aulas em vídeo
+        </span>
+        <span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 6v7l4 2"></path>
+          </svg>
+          23 partes curtas
+        </span>
+        <span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 3q6-1 9 2 4-3 9-2v16q-5-1-9 2-3-3-9-2zM12 5v16"></path>
+          </svg>
+          Apostila para baixar
+        </span>
+        <span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="9" r="7"></circle>
+            <path d="M8 15l-2 7 6-3 6 3-2-7M9 9l2 2 4-4"></path>
+          </svg>
+          Certificado de conclusão
+        </span>
+      </div>
+      <section class="box pad grid story">
+        <div>
+          <div class="ey">Uma cena de casa</div>
+          <h2>“Só mais uma vez. Eu quase consegui!”</h2>
+          <p>
+            Você já avisou que o tempo acabou. Do sofá, seu filho tenta explicar que chegou bem perto de
+            passar de fase. Você olha para o relógio. Ele olha para a tela.
+          </p>
+          <p>
+            O horário combinado continua valendo. Mas dá para guardar um pedaço dessa conversa para mais
+            tarde. No jantar, experimente perguntar o que faltou para ele conseguir.
+          </p>
+        </div>
+        <aside>
+          <img alt="" decoding="async" loading="lazy" src="/comercial/4bdf60093e32b89e.webp" />
+          <h3>“E se você tivesse inventado essa fase, o que faria diferente?”</h3>
+          <p>
+            Talvez ele mude um obstáculo. Talvez diga que deixaria tudo igual e explique por quê. De um jeito
+            ou de outro, você começa a entender como ele pensa.
+          </p>
+          <p>
+            <b>É por aí que a Helena começa. Pelo que já desperta a curiosidade do seu filho.</b>
+          </p>
+        </aside>
+      </section>
+      <section class="sky" id="atividade">
+        <div class="box pad grid">
+          <div>
+            <div class="ey">Uma experiência da aula 7</div>
+            <h2>Uma ponte, uma moeda e uma ideia do seu filho.</h2>
+            <p>
+              Na aula, uma folha vira o mapa, a outra vira os obstáculos e uma moeda faz o papel do
+              personagem. Aqui, experimente levar a moeda até a bandeira.
+            </p>
+            <img
+              alt="Helena mostra a Dedé o mapa da ponte e da chave."
+              class="demoArt"
+              data-enlarge=""
+              decoding="async"
+              loading="lazy"
+              role="button"
+              src="/comercial/71001c507c76fc2c.svg"
+              tabindex="0"
+            />
+          </div>
+          <div class="activity" data-mode="0">
+            <h3>A travessia</h3>
+            <svg
+              aria-label="Mapa com uma moeda à esquerda, uma ponte sobre o rio e uma bandeira à direita."
+              class="gameMap"
+              height="320"
+              role="img"
+              viewBox="0 0 640 320"
+              width="640"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <g id="pine">
+                  <ellipse cy="4" fill="#237a64" opacity=".33" rx="36" ry="10"></ellipse>
+                  <rect fill="#8c5038" height="40" rx="5" width="12" x="-6" y="-37"></rect>
+                  <path
+                    d="M-4-99L-34-47Q-37-41-28-41H-22L-41-15Q-44-10-33-10H33Q44-10 41-15L22-41H30Q38-41 34-47L5-99Q0-109-4-99Z"
+                    fill="#258a68"
+                  ></path>
+                  <path d="M0-103L-31-49Q-34-44-18-44L-36-17Q-39-11-24-12L1-20Z" fill="#3fb970"></path>
+                  <path d="M-6-80l-10 19" stroke="#91d958" stroke-linecap="round" stroke-width="6"></path>
+                </g>
+                <g id="leaf">
+                  <path d="M0 0Q-12-22-1-9Q14-34 8-8Q26-14 14 0Z" fill="#579e40"></path>
+                </g>
+                <g id="stone">
+                  <ellipse cy="3" fill="#669a52" rx="18" ry="6"></ellipse>
+                  <path d="M-17 0L-11-13 7-15 16 0Z" fill="#789a9a"></path>
+                  <path d="M-17 0L-10-14 7-15 0-4Z" fill="#bdcdb1"></path>
+                </g>
+                <g id="key">
+                  <g stroke-linejoin="round" transform="rotate(-26)">
+                    <path d="M-3 0H40V12M24 0V10" fill="none" stroke="#9b5518" stroke-width="14"></path>
+                    <circle cx="-15" fill="none" r="16" stroke="#9b5518" stroke-width="14"></circle>
+                    <g fill="none" stroke="#ffc728" stroke-width="9" transform="translate(0 -2)">
+                      <path d="M-3 0H39V12M24 0V10"></path>
+                      <circle cx="-15" r="16"></circle>
+                    </g>
+                    <path
+                      d="M-27-5Q-26-15-15-15M3-5H38"
+                      fill="none"
+                      stroke="#fff6af"
+                      stroke-linecap="round"
+                      stroke-width="3"
+                    ></path>
+                  </g>
+                </g>
+              </defs>
+              <rect fill="#a9dc77" height="320" width="640"></rect>
+              <path
+                d="M0 44Q137 11 196 45T394 17Q480-1 640 20V0H0M0 273Q120 238 211 290T391 257Q533 200 640 251V320H0"
+                fill="#94d66c"
+              ></path>
+              <path d="M251-10C370 86 147 170 258 330H404C304 164 483 96 375-10Z" fill="#ffe294"></path>
+              <path d="M269-10C388 86 163 170 276 330H383C283 164 462 96 354-10Z" fill="#58d6ee"></path>
+              <path d="M286-10C399 86 185 170 295 330H367C269 164 447 96 338-10Z" fill="#20b6e8"></path>
+              <path
+                d="M323 20h20m-29 13h15m13 49h23m-49 11h30m-58 126h44m-58 16h18m12 43h40m-26 9h14"
+                stroke="#b2f8fa"
+                stroke-linecap="round"
+                stroke-width="6"
+              ></path>
+              <path
+                d="M0 156Q65 132 106 145T223 160M395 154Q495 138 537 167T674 156"
+                fill="none"
+                stroke="#ffe5a2"
+                stroke-width="73"
+              ></path>
+              <path
+                d="M2 154Q88 128 127 148T230 156M407 154Q489 142 541 167T650 164"
+                fill="none"
+                stroke="#d4a860"
+                stroke-dasharray="10 18"
+                stroke-linecap="round"
+                stroke-width="5"
+              ></path>
+              <use href="#pine" transform="translate(11 110) scale(0.91)"></use>
+              <use href="#pine" transform="translate(84 83) scale(1)"></use>
+              <use href="#pine" transform="translate(173 102) scale(0.73)"></use>
+              <use href="#pine" transform="translate(226 68) scale(0.6)"></use>
+              <use href="#pine" transform="translate(449 55) scale(0.82)"></use>
+              <use href="#pine" transform="translate(578 88) scale(0.96)"></use>
+              <use href="#pine" transform="translate(637 91) scale(0.64)"></use>
+              <use href="#pine" transform="translate(24 299) scale(1)"></use>
+              <use href="#pine" transform="translate(90 326) scale(1.13)"></use>
+              <use href="#pine" transform="translate(154 289) scale(0.65)"></use>
+              <use href="#pine" transform="translate(403 312) scale(0.68)"></use>
+              <use href="#pine" transform="translate(584 328) scale(1.21)"></use>
+              <use href="#pine" transform="translate(640 289) scale(1.1)"></use>
+              <use href="#leaf" x="37" y="76"></use>
+              <circle cx="41" cy="62" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="125" y="32"></use>
+              <circle cx="129" cy="18" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="119" y="224"></use>
+              <circle cx="123" cy="210" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="231" y="103"></use>
+              <circle cx="235" cy="89" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="217" y="248"></use>
+              <circle cx="221" cy="234" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="462" y="93"></use>
+              <circle cx="466" cy="79" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="521" y="263"></use>
+              <circle cx="525" cy="249" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="555" y="227"></use>
+              <circle cx="559" cy="213" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="602" y="134"></use>
+              <circle cx="606" cy="120" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="425" y="208"></use>
+              <circle cx="429" cy="194" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="470" y="302"></use>
+              <circle cx="474" cy="288" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="149" y="67"></use>
+              <circle cx="153" cy="53" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="84" y="95"></use>
+              <circle cx="88" cy="81" fill="#fff2cf" r="4"></circle>
+              <use href="#leaf" x="195" y="296"></use>
+              <circle cx="199" cy="282" fill="#fff2cf" r="4"></circle>
+              <use href="#stone" x="206" y="222"></use>
+              <use href="#stone" x="42" y="110"></use>
+              <use href="#stone" x="555" y="83"></use>
+              <use href="#stone" x="415" y="245"></use>
+              <rect fill="#995131" height="87" rx="8" width="192" x="219" y="117"></rect>
+              <path d="M223 106H407V121H223Z" fill="#8a452b"></path>
+              <rect fill="#ed9149" height="77" rx="4" width="19" x="221" y="115"></rect>
+              <path d="M228 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <rect fill="#ffbf64" height="77" rx="4" width="19" x="242" y="115"></rect>
+              <path d="M249 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <rect fill="#ed9149" height="77" rx="4" width="19" x="263" y="115"></rect>
+              <path d="M270 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <rect fill="#ffbf64" height="77" rx="4" width="19" x="284" y="115"></rect>
+              <path d="M291 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <rect fill="#ed9149" height="77" rx="4" width="19" x="305" y="115"></rect>
+              <path d="M312 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <rect fill="#ffbf64" height="77" rx="4" width="19" x="326" y="115"></rect>
+              <path d="M333 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <rect fill="#ed9149" height="77" rx="4" width="19" x="347" y="115"></rect>
+              <path d="M354 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <rect fill="#ffbf64" height="77" rx="4" width="19" x="368" y="115"></rect>
+              <path d="M375 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <rect fill="#ed9149" height="77" rx="4" width="19" x="389" y="115"></rect>
+              <path d="M396 127v17m6 10v23" stroke="#cf783a" stroke-linecap="round" stroke-width="3"></path>
+              <g transform="translate(212 89)">
+                <rect fill="#934a2f" height="40" rx="6" width="22"></rect>
+                <rect fill="#f8da90" height="9" width="22" y="15"></rect>
+                <ellipse cx="11" cy="4" fill="#ffc371" rx="11" ry="6"></ellipse>
+              </g>
+              <g transform="translate(212 171)">
+                <rect fill="#934a2f" height="40" rx="6" width="22"></rect>
+                <rect fill="#f8da90" height="9" width="22" y="15"></rect>
+                <ellipse cx="11" cy="4" fill="#ffc371" rx="11" ry="6"></ellipse>
+              </g>
+              <g transform="translate(394 89)">
+                <rect fill="#934a2f" height="40" rx="6" width="22"></rect>
+                <rect fill="#f8da90" height="9" width="22" y="15"></rect>
+                <ellipse cx="11" cy="4" fill="#ffc371" rx="11" ry="6"></ellipse>
+              </g>
+              <g transform="translate(394 171)">
+                <rect fill="#934a2f" height="40" rx="6" width="22"></rect>
+                <rect fill="#f8da90" height="9" width="22" y="15"></rect>
+                <ellipse cx="11" cy="4" fill="#ffc371" rx="11" ry="6"></ellipse>
+              </g>
+              <path d="M565 165V54" stroke="#183c62" stroke-linecap="round" stroke-width="8"></path>
+              <path
+                d="M563 56Q544 43 524 54T473 53L488 80 473 99Q500 110 524 100T563 100Z"
+                fill="#f45251"
+              ></path>
+              <path d="M530 59l6 10 12 2-9 8 3 13-12-6-12 6 3-13-9-8 12-2Z" fill="#fff"></path>
+              <g class="gate">
+                <path d="M242 109V193" stroke="white" stroke-width="12"></path>
+                <path d="M242 109V193" stroke="#e04c42" stroke-dasharray="12 10" stroke-width="12"></path>
+                <path d="M234 142v-15a14 14 0 0128 0v16" fill="none" stroke="#133960" stroke-width="8"></path>
+                <rect fill="#143a65" height="38" rx="8" width="48" x="224" y="135"></rect>
+                <path d="M248 149v13" stroke="#fff" stroke-width="6"></path>
+                <circle cx="248" cy="150" fill="white" r="6"></circle>
+              </g>
+              <g class="gKey">
+                <ellipse cx="471" cy="246" fill="#408650" opacity=".5" rx="41" ry="9"></ellipse>
+                <use href="#key" x="468" y="224"></use>
+              </g>
+              <g class="gCoin">
+                <ellipse cy="33" fill="#904b2266" rx="38" ry="8"></ellipse>
+                <circle cy="3" fill="#b86716" r="33"></circle>
+                <circle cy="-3" fill="#ffde43" r="32" stroke="#fff9b7" stroke-width="3"></circle>
+                <circle cy="-3" fill="#ffb729" r="24" stroke="#df861a" stroke-width="3"></circle>
+                <path d="M0-23L6-10 20-9 10 1 13 15 0 8-13 15-10 1-20-9-6-10Z" fill="#fff7ad"></path>
+              </g>
+            </svg>
+            <div aria-atomic="true" aria-live="polite">
+              <h4>Primeira tentativa</h4>
+              <p id="task">A ponte está livre. O que vai acontecer quando a moeda chegar até ela?</p>
+            </div>
+            <div class="mapActions">
+              <button class="buy" data-act="next">
+                Atravessar a ponte
+              </button>
+              <button class="alt" data-act="alt" hidden=""></button>
+            </div>
+            <button class="reset" data-act="reset" hidden="">
+              ↻ Recomeçar
+            </button>
+          </div>
+          <div class="afterDemo">
+            <p>
+              Em casa, deixe seu filho inventar a próxima regra. Antes de testar, pergunte o que ele acha que
+              vai acontecer. Depois, comparem a previsão com o resultado.
+            </p>
+            <p>Dá para brincar no papel, sem instalar nada ou criar uma conta para ele.</p>
+            <a class="more" href="#aulas">
+              Conhecer as sete aulas{' '}
+              <svg
+                aria-hidden="true"
+                class="arr"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="toFam" href="#familia">
+              Ver como a ponte pode virar um jogo na assinatura ↓
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="box pad">
+        <div class="center">
+          <div class="ey">O que você aprende a observar</div>
+          <h2>Enquanto ele inventa um jogo, o que está treinando?</h2>
+          <p>
+            Na mesma brincadeira, dá para perceber três momentos em que seu filho precisa parar e pensar. Cada
+            um pede um tipo de ajuda diferente.
+          </p>
+        </div>
+        <div class="moments">
+          <article>
+            <div class="timeIcon">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect height="16" rx="3" width="18" x="3" y="5"></rect>
+                <path d="M7 2v5m10-5v5M3 10h18M8 15l3 3 5-5"></path>
+              </svg>
+              Planejamento
+            </div>
+            <h3>“Por onde você quer começar?”</h3>
+            <p>
+              Antes de mover a moeda, ele imagina o caminho até a bandeira. Você pode pedir que mostre o
+              trajeto com o dedo. Até quem prefere apontar a explicar consegue dividir a ideia.
+            </p>
+          </article>
+          <article>
+            <div class="timeIcon">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 21S2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13Z"></path>
+              </svg>
+              Memória de trabalho
+            </div>
+            <h3>“O que abre essa ponte?”</h3>
+            <p>
+              Para decidir o próximo passo, ele precisa manter a regra em mente enquanto olha o mapa. Se forem
+              muitas informações, desenhem uma chave ao lado da ponte para servir de pista.
+            </p>
+          </article>
+          <article>
+            <div class="timeIcon">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 19l1-5 12-12 5 5-12 12-6 1ZM14 5l5 5m-7 11h10"></path>
+              </svg>
+              Flexibilidade
+            </div>
+            <h3>“O que vale testar agora?”</h3>
+            <p>
+              A primeira tentativa travou. Dê tempo para ele mudar uma coisa e observar o efeito. Quando ele
+              explicar por que a segunda ideia funcionou, você vai conhecer um pouco mais do raciocínio dele.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="pale" id="aulas">
+        <div class="box pad">
+          <div class="center">
+            <div class="ey">Por dentro do curso</div>
+            <h2>Da primeira pergunta ao primeiro jogo de vocês.</h2>
+            <p>Abra cada aula para conhecer os exemplos e ler um trecho da fala da Helena.</p>
+          </div>
+          <div class="study grid">
+            <div class="lessons">
+              <details open="">
+                <summary>
+                  <span class="num">1</span>
+                  <span>O vilão que não dá para tirar</span>
+                </summary>
+                <p>
+                  Pense numa atividade que seu filho adora fazer na tela e guarde essa cena. Você vai
+                  revisitá-la no fim do curso, com uma ideia para experimentar dentro do tempo que já
+                  combinaram.
+                </p>
+                <ol>
+                  <li>O maior vilão dos pais</li>
+                  <li>A pergunta que muda tudo</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">2</span>
+                  <span>Assistir, jogar ou criar</span>
+                </summary>
+                <p>
+                  Montar um brinquedo seguindo o manual ou inventar uma construção com as peças disponíveis? A
+                  Helena usa esse exemplo para mostrar como as decisões mudam quando a criança cria as
+                  próprias regras.
+                </p>
+                <ol>
+                  <li>Assistir, jogar ou criar</li>
+                  <li>Função executiva e o exemplo do Lego</li>
+                  <li>Criar em vez de só consumir</li>
+                  <li>Mais tempo de tela?</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">3</span>
+                  <span>De onde veio essa ideia e por onde começar</span>
+                </summary>
+                <p>
+                  Conheça a história do André e veja seis maneiras de encontrar um ponto de partida. O
+                  fascínio por dinossauros pode virar o tema de uma fase. O gosto por sequências pode virar a
+                  regra do jogo.
+                </p>
+                <ol>
+                  <li>De onde veio tudo isso</li>
+                  <li>Você reconhece o seu filho aqui?</li>
+                  <li>Entrar no mundo dele</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">4</span>
+                  <span>Programar não é um bicho de sete cabeças</span>
+                </summary>
+                <p>
+                  Uma porta que só abre com a chave e uma bolinha que precisa alcançar a estrela ajudam a
+                  entender a lógica dos blocos. Você aprende a olhar o resultado de cada comando e a descobrir
+                  em que passo a rota mudou.
+                </p>
+                <ol>
+                  <li>Programar não é um bicho de sete cabeças</li>
+                  <li>Um passo a passo para chegar a um objetivo</li>
+                  <li>O que esse vai e volta treina</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">5</span>
+                  <span>Será que meu filho consegue?</span>
+                </summary>
+                <p>
+                  Quanto ajudar quando seu filho diz que está difícil? Acompanhe a experiência da Isabela e
+                  veja quando demonstrar, fazer junto ou esperar. Descubra também como uma conta ganha sentido
+                  quando serve para chegar à estrela.
+                </p>
+                <ol>
+                  <li>"Será que ele vai ter foco?"</li>
+                  <li>"Será que não vai ser difícil?"</li>
+                  <li>Também ajuda na escola</li>
+                  <li>O que a gente mais deseja: que eles sejam felizes</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">6</span>
+                  <span>Como nasce um jogo</span>
+                </summary>
+                <p>
+                  No esconde-esconde da Helena, a moita desaparece, o bichinho aparece e o placar continua no
+                  zero. Veja por que contar o ponto exige outra regra e como essa descoberta pode virar
+                  assunto em casa.
+                </p>
+                <ol>
+                  <li>O ciclo de criação de um jogo</li>
+                  <li>Uma regra de cada vez</li>
+                  <li>Fui eu que causei isso</li>
+                  <li>O assunto que abre a conversa</li>
+                </ol>
+              </details>
+              <details>
+                <summary>
+                  <span class="num">7</span>
+                  <span>Um plano para criar juntos</span>
+                </summary>
+                <p>
+                  Retome a cena da primeira aula. Combinem o tempo, escolham uma ideia e testem duas versões
+                  no papel ou na ferramenta que preferirem. Se usarem o Kids, a Helena também mostra como
+                  cuidar das permissões e da privacidade.
+                </p>
+                <ol>
+                  <li>Você no controle</li>
+                  <li>O que tem na área da criança</li>
+                  <li>Uma regra, duas tentativas</li>
+                </ol>
+              </details>
+            </div>
+            <div class="scenePreview">
+              <div class="stage">
+                <div class="board">
+                  <div class="still">
+                    <strong>A cena que você vai guardar</strong>
+                    <img alt="" decoding="async" loading="lazy" src="/comercial/6520dfa0474b662e.webp" />
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>Com ou sem manual?</strong>
+                    <svg class="boardPic" viewBox="0 0 200 96">
+                      <g fill="#e7527a">
+                        <rect height="32" rx="4" width="92" x="24" y="47"></rect>
+                        <path d="M34 39h20v9H34zm27 0h20v9H61zm26 0h20v9H87z"></path>
+                      </g>
+                      <g fill="#1264d9" transform="translate(50 -33)">
+                        <rect height="32" rx="4" width="63" x="24" y="47"></rect>
+                        <path d="M34 39h20v9H34zm27 0h20v9H61z"></path>
+                      </g>
+                      <g fill="#ffb323" transform="translate(129 61) rotate(-24)">
+                        <rect height="31" rx="4" width="60" x="-6" y="-4"></rect>
+                        <path d="M1-13h18v10H1zm28 0h18v10H29z"></path>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>Do interesse à ideia</strong>
+                    <img alt="" decoding="async" loading="lazy" src="/comercial/42176476ed8c8581.webp" />
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>Como chegar à estrela?</strong>
+                    <svg class="boardPic" viewBox="0 0 200 96">
+                      <rect fill="#e1efff" height="86" rx="12" width="200" x="0" y="5"></rect>
+                      <path
+                        d="M29 70V28H163"
+                        fill="none"
+                        stroke="#125abc"
+                        stroke-dasharray="5 6"
+                        stroke-width="5"
+                      ></path>
+                      <circle cx="29" cy="70" fill="#eb557a" r="13"></circle>
+                      <path d="M165 4l7 14 17 3-12 12 2 17-14-8-16 8 4-17-13-12 17-3z" fill="#ffbd20"></path>
+                    </svg>
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>Quanto ajudar?</strong>
+                    <div class="bubble">“Deixa eu pensar.”</div>
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>E o ponto?</strong>
+                    <div class="picto">
+                      <img alt="" decoding="async" loading="lazy" src="/comercial/8efb75cb60287390.webp" />
+                      <b class="score">+1</b>
+                    </div>
+                  </div>
+                  <div class="still" hidden="">
+                    <strong>Uma regra, duas tentativas</strong>
+                    <img alt="" decoding="async" loading="lazy" src="/comercial/abfd2ed3b8aad2c4.webp" />
+                  </div>
+                </div>
+                <img
+                  alt="Helena em flat 2D"
+                  class="flat"
+                  decoding="async"
+                  loading="lazy"
+                  src="/comercial/182c1f2e46270e5d.webp"
+                />
+                <span>Helena · Sistema Zero Família</span>
+              </div>
+              <div aria-live="polite" class="excerpt">
+                <div>
+                  <small>Trecho do roteiro · Aula 1</small>
+                  <blockquote>
+                    “Antes de começar, lembra de uma coisa que o seu filho gosta muito de fazer na tela.”
+                  </blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 2</small>
+                  <blockquote>“Pois então: criar um jogo é o Lego sem manual.”</blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 3</small>
+                  <blockquote>
+                    “Porque quando eu entro no mundo dessa criança, ela abre a porta para vir para o meu.”
+                  </blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 4</small>
+                  <blockquote>
+                    “Eu sou a bolinha. E eu preciso programar essa bolinha para ela chegar até a estrela.”
+                  </blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 5</small>
+                  <blockquote>“Daqui a pouco você faz junto com ele.”</blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 6</small>
+                  <blockquote>
+                    “E o número não está contando. Por que será? Porque eu não programei essa regra.”
+                  </blockquote>
+                </div>
+                <div hidden="">
+                  <small>Trecho do roteiro · Aula 7</small>
+                  <blockquote>“O que você mudaria nessa fase se fosse você quem criou o jogo?”</blockquote>
+                </div>
+              </div>
+              <div class="sceneNav">
+                <button aria-label="Cena anterior" data-slide="-1">
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </button>
+                <span>1 / 7</span>
+                <button aria-label="Próxima cena" data-slide="1">
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="box grid schoolRow">
+            <div>
+              <h3>Uma parte por vez, no seu ritmo.</h3>
+              <p>
+                Entre no Sistema Zero Família com o e-mail da compra e abra Aprender. As sete aulas estão
+                divididas em 23 partes. Você pode parar, continuar de onde ficou e rever os exemplos durante o
+                acesso.
+              </p>
+            </div>
+            <div class="gallery school">
+              <div aria-label="Uma parte por vez, no seu ritmo." class="switch" role="group">
+                <button aria-pressed="true" data-tab="0">
+                  Curso
+                </button>
+                <button aria-pressed="false" data-tab="1">
+                  Apostila
+                </button>
+                <button aria-pressed="false" data-tab="2">
+                  Certificado
+                </button>
+              </div>
+              <div class="pane">
+                <button aria-label="Ampliar imagem · Suas aulas no Família" class="shot" data-zoom="">
+                  <img
+                    alt="Suas aulas no Família"
+                    decoding="async"
+                    loading="lazy"
+                    src="/comercial/e1a38e365283268d.webp"
+                  />
+                  <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <circle cx="10" cy="10" r="7"></circle>
+                      <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                    </svg>{' '}
+                    Ampliar imagem
+                  </span>
+                </button>
+                <div class="cap">
+                  <small>Área Aprender do Família · Exemplo de progresso nas aulas da Helena.</small>
+                </div>
+              </div>
+              <div class="pane" hidden="">
+                <button aria-label="Ampliar imagem · Apostila do curso" class="shot" data-zoom="">
+                  <img
+                    alt="Apostila do curso"
+                    decoding="async"
+                    loading="lazy"
+                    src="/comercial/cd88fae50d568cf1.webp"
+                  />
+                  <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <circle cx="10" cy="10" r="7"></circle>
+                      <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                    </svg>{' '}
+                    Ampliar imagem
+                  </span>
+                </button>
+                <div class="cap">
+                  <small>
+                    Baixe a apostila na primeira aula. Quando quiser retomar uma ideia em casa, consulte os
+                    pontos principais de cada aula. Prévia da capa.
+                  </small>
+                </div>
+              </div>
+              <div class="pane" hidden="">
+                <button aria-label="Ampliar imagem · Certificado de conclusão" class="shot" data-zoom="">
+                  <img
+                    alt="Certificado de conclusão"
+                    decoding="async"
+                    loading="lazy"
+                    src="/comercial/85548cead6cc1d15.webp"
+                  />
+                  <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <circle cx="10" cy="10" r="7"></circle>
+                      <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                    </svg>{' '}
+                    Ampliar imagem
+                  </span>
+                </button>
+                <div class="cap">
+                  <small>
+                    Na última parte, você pode emitir o certificado no seu nome. A edição atual tem carga
+                    horária certificada de 2 horas. Modelo ilustrativo.
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="center bottom">
+            <a class="buy" data-analytics-id="helena-checkout" href={links.checkout}>
+              Quero o curso por {price}{' '}
+              <svg
+                aria-hidden="true"
+                class="arr"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7"></path>
+              </svg>
+            </a>
+            <span class="pay">Pagamento único · 6 meses de acesso · Sem renovação</span>
+          </div>
+        </div>
+      </section>
+      <section class="box pad grid author" id="helena">
+        <div class="photo">
+          <img
+            alt="Helena e Júlio em casa, em frente ao computador."
+            decoding="async"
+            loading="lazy"
+            src="/comercial/1586c068bab4c2ed.webp"
+          />
+          <div>
+            Helena Oliveira<small>Mãe do André e da Débora · Engenheira de software</small>
+          </div>
+        </div>
+        <div>
+          <div class="ey">Com quem você vai aprender</div>
+          <h2>“Eu sou a Helena, e essa briga também acontecia aqui em casa.”</h2>
+          <small>Helena, cofundadora do Sistema Zero</small>
+          <p>
+            Mesmo trabalhando com tecnologia, a Helena e o Júlio tinham dificuldade na hora de desligar a tela
+            do André. Resolveram aproveitar o gosto dele pelos jogos para convidá-lo a criar um.
+          </p>
+          <p class="note">
+            Na terceira aula, a Helena conta como foi ver o filho que adorava jogar ensinar estudantes de uma
+            faculdade a criar jogos. Na sexta, ela volta a uma mudança que a família sentiu em casa. O André
+            tinha cada vez mais coisas para contar.
+          </p>
+        </div>
+      </section>
+      <section class="relato">
+        <div class="box grid">
+          <div>
+            <div class="ey">Uma conversa no fim do dia</div>
+            <h2>O que seu filho gostaria de mostrar quando você chegasse em casa?</h2>
+          </div>
+          <div>
+            <blockquote>
+              “Eu pergunto ele todo dia à tarde quando eu chego do serviço, ele me mostra os jogos que ele
+              criou.”
+            </blockquote>
+            <b>Harle, pai do Jeffrey</b>
+            <small>
+              Relato sobre a experiência do Jeffrey em um curso de criação de jogos do Sistema Zero.
+            </small>
+          </div>
+        </div>
+      </section>
+      <section class="mint" id="familia">
+        <div class="box pad grid">
+          <div>
+            <div class="ey">Sistema Zero Família</div>
+            <h2>E se a ponte de papel virasse a primeira fase do seu jogo?</h2>
+            <p>
+              No Estúdio, você monta um jogo com blocos. Decida o que acontece quando a moeda chega à ponte
+              sem a chave. Depois, peça a alguém que teste. Será que dá para passar por um caminho que você
+              nem imaginou?
+            </p>
+            <p>
+              <b>
+                Com a assinatura, você pode voltar ao projeto, criar novas fases e trocar ideias com outras
+                famílias. Tudo isso na sua conta de adulto, mesmo sem usar o Kids.
+              </b>
+            </p>
+            <div class="subActions">
+              <a class="buy green" href="#assinatura">
+                Ver planos da assinatura
+              </a>
+              <a class="more" data-analytics-id="helena-ver-familia" href={links.familia}>
+                Conhecer o Sistema Zero Família{' '}
+                <svg
+                  aria-hidden="true"
+                  class="arr"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="gallery tools">
+            <div aria-label="Exemplos de uso da assinatura" class="switch" role="group">
+              <button aria-pressed="true" data-tab="0">
+                Criar
+              </button>
+              <button aria-pressed="false" data-tab="1">
+                Aprender
+              </button>
+              <button aria-pressed="false" data-tab="2">
+                Comunidade
+              </button>
+            </div>
+            <div class="pane">
+              <button
+                aria-label="Ampliar imagem · Como ficaria a sua versão da ponte?"
+                class="shot"
+                data-zoom=""
+              >
+                <img
+                  alt="Como ficaria a sua versão da ponte?"
+                  decoding="async"
+                  loading="lazy"
+                  src="/comercial/6853576ed4a4d4f8.webp"
+                />
+                <span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                  </svg>{' '}
+                  Ampliar imagem
+                </span>
+              </button>
+              <div class="cap">
+                <h3>Como ficaria a sua versão da ponte?</h3>
+                <p>
+                  Desenhe o mapa no Pinta, crie uma peça em 3D no Molda ou monte um jogo no Estúdio. Pode ser
+                  uma ideia sua, um jeito de explicar algo ao seu filho ou um projeto dos dois.
+                </p>
+                <small>Estúdio do Família · Exemplo de jogo com blocos.</small>
+              </div>
+            </div>
+            <div class="pane" hidden="">
+              <button aria-label="Ampliar imagem · E quando é hora de parar?" class="shot" data-zoom="">
+                <img
+                  alt="E quando é hora de parar?"
+                  decoding="async"
+                  loading="lazy"
+                  src="/comercial/10695af776831d5f.webp"
+                />
+                <span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                  </svg>{' '}
+                  Ampliar imagem
+                </span>
+              </button>
+              <div class="cap">
+                <h3>E quando é hora de parar?</h3>
+                <p>
+                  No curso da Vivi sobre frustrações e crises no autismo, você aprende a antecipar uma mudança
+                  de atividade e a perceber o que pode estar difícil para seu filho. Os dois cursos estão
+                  incluídos.
+                </p>
+                <small>Aprender · Catálogo de demonstração.</small>
+                <a class="more" data-analytics-id="helena-ver-vivi" href={links.vivi}>
+                  Conhecer o curso da Vivi{' '}
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="pane" hidden="">
+              <button aria-label="Ampliar imagem · Como outras famílias fazem?" class="shot" data-zoom="">
+                <img
+                  alt="Como outras famílias fazem?"
+                  decoding="async"
+                  loading="lazy"
+                  src="/comercial/033ca2e2ba72beed.webp"
+                />
+                <span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15l7 7M6 10h8m-4-4v8"></path>
+                  </svg>{' '}
+                  Ampliar imagem
+                </span>
+              </button>
+              <div class="cap">
+                <h3>Como outras famílias fazem?</h3>
+                <p>
+                  Você pode perguntar como outras famílias combinam o tempo de tela com os adolescentes, ouvir
+                  como lidam com tentativas frustradas ou dividir uma brincadeira que funcionou na sua casa.
+                </p>
+                <small>Comunidade · Conversa de demonstração.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="box grid pad" id="kids">
+        <div class="kidsArt">
+          <img alt="Dedé e Debinha" decoding="async" loading="lazy" src="/comercial/88916e16ff00e9a6.webp" />
+        </div>
+        <div>
+          <div class="ey">Kids incluído na assinatura</div>
+          <h2>Quando seu filho quiser criar por conta própria.</h2>
+          <p>
+            No Kids, crianças, adolescentes e jovens de 5 a 24 anos encontram desafios adaptados à idade. Ao
+            criar jogos, desenhar e construir modelos em 3D, eles exercitam atenção, planejamento e
+            flexibilidade de pensamento.
+          </p>
+          <p>
+            Você escolhe quando criar o perfil dele. No Família, pode acompanhar o progresso, autorizar os
+            aparelhos e definir limites de uso.
+          </p>
+          <a class="more" data-analytics-id="helena-ver-kids" href={links.kids}>
+            Conhecer o Sistema Zero Kids{' '}
+            <svg
+              aria-hidden="true"
+              class="arr"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M3 12h17m-7-7 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+      <section class="sky" id="opcoes">
+        <div class="box pad">
+          <div class="center">
+            <div class="ey">Opções de acesso</div>
+            <h2>O curso da Helena ou a assinatura do Sistema Zero?</h2>
+            <p>
+              O curso é completo nas duas opções. Para brincar no papel, basta o avulso. Para continuar
+              criando jogos, conversar com outras famílias ou dar ao seu filho um espaço para criar por conta
+              própria, escolha a assinatura.
+            </p>
+          </div>
+          <div class="offers">
+            <article>
+              <div class="ey">Curso avulso</div>
+              <h3>Quero começar com a Helena</h3>
+              <p class="money">{price}</p>
+              <p class="renew">Pagamento único, sem renovação automática.</p>
+              <ul>
+                <li>6 meses de acesso a partir da liberação.</li>
+                <li>7 aulas em 23 partes, com a experiência da ponte para fazer em casa.</li>
+                <li>Apostila para baixar e certificado de conclusão.</li>
+              </ul>
+              <img
+                alt=""
+                class="orderArt"
+                decoding="async"
+                loading="lazy"
+                src="/comercial/40a17f65ba556395.svg"
+              />
+              <a class="buy" data-analytics-id="helena-checkout" href={links.checkout}>
+                Comprar o curso por {price}{' '}
+                <svg
+                  aria-hidden="true"
+                  class="arr"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+            </article>
+            <article id="assinatura">
+              <div class="ey">Assinatura do Sistema Zero</div>
+              <h3>Quero acesso à plataforma completa</h3>
+              <div aria-label="Período da assinatura" class="switch" role="group">
+                <button aria-pressed="true" data-plan="0">
+                  Mensal
+                </button>
+                <button aria-pressed="false" data-plan="1">
+                  Anual
+                </button>
+              </div>
+              <div data-period="0">
+                <p class="money">
+                  R$ 297 <small>por mês, por família</small>
+                </p>
+                <p class="renew">
+                  No cartão, com renovação automática mensal. Você pode cancelar a renovação quando quiser.
+                </p>
+              </div>
+              <div data-period="1" hidden="">
+                <p class="money">
+                  R$ 3.190 <small>por 12 meses, por família</small>
+                </p>
+                <p class="renew">
+                  Equivale a R$ 265,83 por mês. Economize R$ 374 em relação a 12 mensalidades. Pague com Pix
+                  ou cartão. No fim do período, você decide se quer renovar.
+                </p>
+              </div>
+              <ul>
+                <li>
+                  Os cursos da Helena e da Vivi, com apostilas e certificados, enquanto a assinatura estiver
+                  ativa.
+                </li>
+                <li>
+                  Pensa, Pinta, Molda e Estúdio para criar jogos, desenhos e modelos em 3D. Comunidade para
+                  conversar com outras famílias.
+                </li>
+                <li>
+                  Kids dos 5 aos 24 anos, com todos os cursos e acompanhamento pelo Família. Você decide
+                  quando ativar.
+                </li>
+                <li>Até dois responsáveis e dois alunos incluídos, cada um com seu acesso.</li>
+              </ul>
+              <div data-period="0">
+                <a class="buy green" data-analytics-id="helena-mensal" href={links.mensal}>
+                  Assinar por R$ 297 ao mês{' '}
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+              <div data-period="1" hidden="">
+                <a class="buy green" data-analytics-id="helena-anual" href={links.anual}>
+                  Assinar por R$ 3.190 ao ano{' '}
+                  <svg
+                    aria-hidden="true"
+                    class="arr"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="center info">
+            <b>Você tem 7 dias para pedir o reembolso em qualquer opção.</b>
+            <p>
+              Já tem acesso?{' '}
+              <a class="textLink login" data-analytics-id="helena-entrar" href={links.entrar}>
+                Entrar no Família
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="box grid pad faq" id="duvidas">
+        <div>
+          <div class="ey">Dúvidas frequentes</div>
+          <h2>Antes de começar</h2>
+          <img alt="" decoding="async" loading="lazy" src="/comercial/8efb75cb60287390.webp" />
+        </div>
+        <div>
+          <details>
+            <summary>O curso é para mim ou para o meu filho?</summary>
+            <p>
+              Para você. A Helena fala com pais, responsáveis e cuidadores de crianças e adolescentes de 5 a
+              17 anos. Qualquer adulto interessado pode estudar, mesmo sem cadastrar uma criança.
+            </p>
+          </details>
+          <details>
+            <summary>Quero diminuir o tempo de tela. Faz sentido para a minha família?</summary>
+            <p>
+              Sim. Você pode reservar parte do tempo que já existe para criar e manter a hora de parar. A
+              experiência da ponte também pode ser feita inteiramente no papel. O curso não prescreve um
+              limite de tempo nem promete acabar com as discussões.
+            </p>
+          </details>
+          <details>
+            <summary>Preciso saber programar ou jogar?</summary>
+            <p>
+              Não. A Helena explica as regras a partir de situações do cotidiano e mostra como os blocos
+              funcionam. Você aprende a acompanhar o raciocínio do seu filho mesmo sem conhecer o jogo dele.
+            </p>
+          </details>
+          <details>
+            <summary>E se meu filho preferir fazer sozinho?</summary>
+            <p>
+              Você pode perguntar se ele quer uma ajuda agora ou se prefere mostrar a ideia depois. Com
+              adolescentes, por exemplo, o convite pode ser para testar uma fase que eles mesmos inventaram. A
+              atividade é opcional.
+            </p>
+          </details>
+          <details>
+            <summary>Preciso assinar ou instalar algum aplicativo?</summary>
+            <p>
+              Não. Você pode fazer o curso pelo navegador do celular ou do computador. Duas folhas e uma moeda
+              bastam para a atividade em casa. As ferramentas digitais de criação, a comunidade e o Kids fazem
+              parte da assinatura.
+            </p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva? Tem prova?</summary>
+            <p>
+              A edição atual tem pouco mais de uma hora de vídeo, em 23 partes. Você assiste no seu ritmo, sem
+              prova nem tarefa obrigatória. Na última aula, pode emitir o certificado de conclusão com carga
+              horária de 2 horas.
+            </p>
+          </details>
+          <details>
+            <summary>Posso comprar outros cursos ou assinar só para mim?</summary>
+            <p>
+              Sim. Cada avulso do Família dá seis meses de acesso ao curso escolhido. A assinatura inclui os
+              cursos da Helena e da Vivi, as ferramentas de criação e a comunidade. Você pode usá-la sem
+              cadastrar um aluno.
+            </p>
+          </details>
+          <details>
+            <summary>E se eu já tiver acesso ao curso?</summary>
+            <p>
+              Entre com o e-mail que você usou e procure Transformando o vilão em aliado em Aprender, no
+              Família. Se o acesso estiver ativo, é só continuar de onde parou.
+            </p>
+          </details>
+          <details>
+            <summary>E se eu mudar de ideia?</summary>
+            <p>
+              Você pode solicitar o reembolso em até 7 dias após a compra. Consulte os termos de uso para
+              conferir as condições.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="final">
+        <div class="box pad center">
+          <div class="ey">Para começar</div>
+          <h2>Na próxima vez que ele disser “eu quase consegui”, você já tem uma pergunta.</h2>
+          <p>
+            “Me mostra o que faltou?” A partir daí, a Helena ajuda você a transformar a resposta dele numa
+            ideia para criar juntos.
+          </p>
+          <div class="row">
+            <a class="buy" data-analytics-id="helena-checkout" href={links.checkout}>
+              Quero começar por {price}{' '}
+              <svg
+                aria-hidden="true"
+                class="arr"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#opcoes">Comparar com a assinatura</a>
+          </div>
+          <span class="pay">Pagamento único · 6 meses de acesso · Sem renovação</span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="box">
+        <div class="frow">
+          <img
+            alt="Sistema Zero Família"
+            class="brand"
+            decoding="async"
+            loading="lazy"
+            src="/comercial/b988763da2026004.svg"
+          />
+          <div>
+            <a class="login" data-analytics-id="helena-entrar" href={links.entrar}>
+              Entrar
+            </a>
+            <a href="/privacidade">Política de Privacidade</a>
+            <a href="/termos">Termos de Uso</a>
+            <a href="#topo">Voltar ao topo</a>
+          </div>
+        </div>
+        <p>
+          {AVISO_LEGAL_KIDS}
+        </p>
+        <p>
+          © {new Date().getFullYear()} {EMPRESA.razaoSocial} · CNPJ {EMPRESA.cnpj} · Todos os direitos
+          reservados.
+        </p>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dlgName" id="vPop">
+      <button aria-label="Fechar" class="cross">
+        ×
+      </button>
+      <div class="body"></div>
+    </dialog>
+  </div>
+</CommercialLayout>
+<script>
+  import './helena.js'
+</script>

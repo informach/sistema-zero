@@ -1,36 +1,18 @@
-import {
-  creativeToolAccessRef,
-  isContentFingerprint,
-  PINTA_INVENTORY_READER_VERSION,
-} from '@sistemazero/core/creations'
+import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
-import {
-  PINTA_LESSON_STORAGE_PROTOCOL,
-  pintaLessonDraftSealedKey,
-} from '@sistemazero/core/creations/pinta-lesson-storage'
-import {
-  type PintaPaletteBase,
-  type PintaPaletteCommitProof,
-  type PintaPaletteHead,
-  type PintaPaletteTicket,
-  pintaPaletteBlobKey,
+import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
+import type {
+  PintaPaletteBase,
+  PintaPaletteCommitProof,
+  PintaPaletteHead,
 } from '@sistemazero/core/creations/pinta-palette-writer'
-import {
-  canReadStudioSealedStorage,
-  resolveCreationPartKey,
-  type StudioSealedReceipt,
-  studioSealedBlobKey,
-} from '@sistemazero/core/creations/studio-sealed-storage'
 import type {
   StudioSealedBase,
   StudioSealedCommitProof,
   StudioSealedHead,
-  StudioSealedTicket,
 } from '@sistemazero/core/creations/studio-sealed-writer'
-import {
-  STUDIO_PROJECT_FORMAT_VERSION,
-  STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION,
-} from '@sistemazero/core/studio'
+import type { RightsInterval } from '@sistemazero/core/multiplayer/hosted-play'
+import type { CourseSession } from '../../domain/course/course-distribution'
 /**
  * "Guardado na sua conta" — os casos de uso do ÍNDICE das criações (Estúdio
  * Completo e Pinta). O blob nunca passa por aqui: o BFF assina PUT/GET no R2 UGC
@@ -45,38 +27,51 @@ import {
  */
 import {
   CREATION_ACCESS_REF,
-  CREATION_LIMITS,
   CREATION_TOOL_NAMES,
-  type CreationPartRef,
   type CreationSummary,
   type CreationTool,
   creationStorageKey,
-  isCreationPartHash,
   isLessonCreationTool,
-  isStudioFormatTool,
   type ProductCreationTool,
   toCreationSummary,
 } from '../../domain/creations/creation'
 import {
-  CreationClientOutdatedError,
   CreationNotFoundError,
-  CreationPartMissingError,
-  CreationPartsNeedBytesError,
-  CreationQuotaExceededError,
-  CreationRevisionMismatchError,
-  CreationStaleBaseError,
-  StudioStorageProtocolError,
+  CreationReopenRequiredError,
+  CreationSourceMigratingError,
 } from '../../domain/creations/creation.errors'
-import { classifyPintaPaletteLibraryCreation } from '../../domain/creations/palette-library'
+import {
+  type StudioWorkWindow,
+  studioWorkWindow,
+} from '../../domain/creations/studio-work-continuity'
+import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import type { CanonicalCreationTombstonesRepository } from '../../domain/ports/canonical-creation-tombstones.port'
+import type { CanonicalPrecopyOrphansRepository } from '../../domain/ports/canonical-precopy-orphans.port'
 import type {
   CreationsRepository,
   CreationUploadInput,
-  StudioSealedCommitResult,
 } from '../../domain/ports/creations-repository.port'
-import { ValidationError } from '../../domain/shared/errors'
 import type { AccessCheckService } from '../access-check/access-check.service'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
+import {
+  assertCreationCommitResult,
+  CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS,
+  CREATION_TOMBSTONE_COMPACT_BATCH,
+  CREATION_TOMBSTONE_RETENTION_MS,
+  type CreationCommitOutcome,
+  type CreationDownloadTicket,
+  type CreationUploadTicket,
+  creationLimits,
+  prepareCreationCommit,
+  prepareCreationList,
+  prepareCreationUpload,
+  projectCreationCommit,
+  projectCreationDelete,
+  projectCreationDownload,
+  projectCreationList,
+  projectCreationReservation,
+  validateCreationDelete,
+} from './creation-application-rules'
 import type { LessonDraftAccessService } from './lesson-draft-access.service'
 import {
   rememberToolOwned,
@@ -84,53 +79,20 @@ import {
   toolOwnershipGeneration,
 } from './tool-ownership-cache'
 
+export type {
+  CreationCommitOutcome,
+  CreationDownloadTicket,
+  CreationPartTicket,
+  CreationUploadTicket,
+} from './creation-application-rules'
+export {
+  CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS,
+  CREATION_LIST_MAX_PAGE_SIZE,
+  CREATION_LIST_PAGE_SIZE,
+  CREATION_TOMBSTONE_COMPACT_BATCH,
+  CREATION_TOMBSTONE_RETENTION_MS,
+} from './creation-application-rules'
 export { invalidateToolOwnership, resetToolOwnershipCacheForTests } from './tool-ownership-cache'
-
-/** Uma parte a assinar/baixar: hash, bytes e a chave dela no R2. */
-export type CreationPartTicket = CreationPartRef & { storageKey: string }
-
-/** O que o `reserve` devolve ao BFF: a revisão, a chave que ele vai assinar e as partes FALTANTES. */
-export interface CreationUploadTicket {
-  pintaLessonStorage?: typeof PINTA_LESSON_STORAGE_PROTOCOL
-  revision: number
-  /** Native format validated and reserved, independent of the upload revision. */
-  formatVersion: number
-  maxReadFormatVersion?: number
-  inventoryFloor?: number
-  storageKey: string
-  /** Eco dos tetos, para o BFF assinar `Content-Length` = bytes e negar o resto. */
-  bytes: number
-  /** Só as partes que o item ainda não tem (cada uma ganha um PUT assinado). */
-  parts: CreationPartTicket[]
-  paletteTicket?: PintaPaletteTicket
-  studioSealTicket?: StudioSealedTicket
-}
-
-/**
- * O que o `commit` devolve: o resumo público + o que a revisão nova SOLTOU no R2 (o blob
- * principal anterior e as partes que ela não referencia mais) — o BFF apaga, best-effort.
- * `previousStorageKey` continua (BFF antigo no meio do deploy); `releasedStorageKeys` é o
- * conjunto completo.
- */
-export interface CreationCommitOutcome {
-  item: CreationSummary
-  /** Chave da revisão ANTERIOR no R2 (`null` = primeira revisão, ou retry idempotente). */
-  previousStorageKey: string | null
-  releasedStorageKeys: string[]
-  paletteHead?: PintaPaletteHead
-  studioSeal?: StudioSealedCommitResult
-}
-
-export interface CreationDownloadTicket {
-  pintaLessonStorage?: typeof PINTA_LESSON_STORAGE_PROTOCOL
-  storageKey: string
-  revision: number
-  bytes: number
-  summary: CreationSummary
-  /** As partes da revisão corrente, na ordem da linha (o BFF assina um GET para cada). */
-  parts: CreationPartTicket[]
-  studioSealReceipt?: StudioSealedReceipt
-}
 
 /**
  * Posse da FERRAMENTA pela CONTA (mesma leitura da rota `/members/access` e do gate
@@ -146,17 +108,21 @@ async function assertToolOwned(
   privileged: boolean,
   now: number = Date.now(),
   audience: 'adult' | 'kids' = 'kids',
+  profileId?: string,
 ): Promise<void> {
   if (privileged) return
   // Cache curto da posse (ver `tool-ownership-cache.ts`): quem rebaixa matrícula invalida.
-  if (toolOwnershipCached(accountId, tool, now, audience)) return
+  if (profileId === undefined && toolOwnershipCached(accountId, tool, now, audience)) return
   const since = toolOwnershipGeneration()
   const ref = creativeToolAccessRef(CREATION_ACCESS_REF[tool], audience)
-  const result = await accessCheck.execute(accountId, [ref])
+  const result = await accessCheck.execute(accountId, [ref], profileId, {
+    adultTools: audience === 'adult',
+  })
   if (!result.grants.includes(ref) && !result.communities.includes(ref)) {
     throw new AccessDeniedError(`Você não tem acesso ao ${CREATION_TOOL_NAMES[tool]}`)
   }
-  rememberToolOwned(accountId, tool, now, since, audience)
+  if (profileId === undefined && !result.familyTool)
+    rememberToolOwned(accountId, tool, now, since, audience)
 }
 
 export class ListCreationsService {
@@ -171,55 +137,8 @@ export class ListCreationsService {
     items: Array<CreationSummary | { itemId: string; revision: number; deletedAt: Date }>
     nextCursor: string | null
   }> {
-    const limit = options.limit ?? CREATION_LIST_PAGE_SIZE
-    if (!Number.isInteger(limit) || limit < 1 || limit > CREATION_LIST_MAX_PAGE_SIZE) {
-      throw new ValidationError('Limite de página inválido')
-    }
-    const cursor = options.cursor ? decodeCreationCursor(options.cursor) : undefined
-    const page = await this.creations.listPage(userId, tool, {
-      limit,
-      ...(cursor ? { cursor } : {}),
-    })
-    return {
-      ...(this.creations.audience === 'adult' ? { audience: 'adult' as const } : {}),
-      items: page.items.map((item) =>
-        item.deletedAt
-          ? { itemId: item.itemId, revision: item.revision, deletedAt: item.deletedAt }
-          : item,
-      ),
-      nextCursor: page.nextCursor ? encodeCreationCursor(page.nextCursor) : null,
-    }
-  }
-}
-
-export const CREATION_LIST_PAGE_SIZE = 250
-export const CREATION_LIST_MAX_PAGE_SIZE = 500
-export const CREATION_TOMBSTONE_RETENTION_MS = 90 * 24 * 60 * 60_000
-export const CREATION_TOMBSTONE_COMPACT_BATCH = 500
-
-function encodeCreationCursor(cursor: { itemUpdatedAt: Date; itemId: string }): string {
-  return Buffer.from(
-    JSON.stringify({ at: cursor.itemUpdatedAt.toISOString(), id: cursor.itemId }),
-  ).toString('base64url')
-}
-
-function decodeCreationCursor(value: string): { itemUpdatedAt: Date; itemId: string } {
-  try {
-    const decoded = JSON.parse(Buffer.from(value, 'base64url').toString('utf8')) as {
-      at?: unknown
-      id?: unknown
-    }
-    const itemUpdatedAt = typeof decoded.at === 'string' ? new Date(decoded.at) : new Date(NaN)
-    if (
-      !Number.isFinite(itemUpdatedAt.getTime()) ||
-      typeof decoded.id !== 'string' ||
-      !/^[A-Za-z0-9_-]{1,64}$/.test(decoded.id)
-    ) {
-      throw new Error('cursor inválido')
-    }
-    return { itemUpdatedAt, itemId: decoded.id }
-  } catch {
-    throw new ValidationError('Cursor de página inválido')
+    const page = await this.creations.listPage(userId, tool, prepareCreationList(options))
+    return projectCreationList(page, this.creations.audience ?? 'kids')
   }
 }
 
@@ -227,24 +146,128 @@ export class CompactCreationTombstonesService {
   constructor(
     private readonly creations: CreationsRepository,
     private readonly clock: () => Date = () => new Date(),
+    /**
+     * Virada, lote V8: a compactação das lápides canônicas (`learning_creations`). Sem ela, a fonte
+     * em `canonical` para quieta como antes.
+     */
+    private readonly canonical?: CanonicalCreationTombstonesRepository,
+    /**
+     * Virada, lote V8: a limpeza dos órfãos da pré-cópia da V4, no mesmo cron, só em `canonical` e
+     * depois da mesma folga. Sem ela, a resposta é só `compacted`.
+     */
+    private readonly precopyOrphans?: CanonicalPrecopyOrphansRepository,
   ) {}
 
-  execute(): Promise<{ compacted: number }> {
-    const cutoff = new Date(this.clock().getTime() - CREATION_TOMBSTONE_RETENTION_MS)
-    return this.creations
-      .compactTombstones(cutoff, CREATION_TOMBSTONE_COMPACT_BATCH)
-      .then((compacted) => ({ compacted }))
+  /**
+   * Virada, lote V1: fora do `legacy` a fonte antiga não aceita DELETE (gatilho 0219). A
+   * compactação para quieta (`compacted: 0`, 200) em vez de falhar a cada passada do cron; as
+   * lápides esperam a fonte voltar ou a virada levá-las.
+   *
+   * Virada, lote V8: em `legacy`, a compactação V1 como sempre, e só ela (a canônica nem é chamada).
+   * Em `frozen`, as duas quietas. Em `canonical`, o V1 recusa antes de qualquer trabalho com o 409 de
+   * reabrir, e a compactação canônica roda no lugar dele, com a mesma retenção e o mesmo lote; a
+   * resposta é a mesma (`compacted`, as lápides que saíram). Depois dela, os órfãos da pré-cópia
+   * vão para a fila de retirada canônica (`orphanedPrecopies`, só em `canonical`).
+   */
+  execute(): Promise<{ compacted: number; orphanedPrecopies?: number }> {
+    const now = this.clock().getTime(),
+      cutoff = new Date(now - CREATION_TOMBSTONE_RETENTION_MS)
+    return this.creations.compactTombstones(cutoff, CREATION_TOMBSTONE_COMPACT_BATCH).then(
+      (compacted): { compacted: number; orphanedPrecopies?: number } => ({ compacted }),
+      async (error: unknown) => {
+        if (error instanceof CreationReopenRequiredError) {
+          const compacted = await this.compactCanonical(now, cutoff)
+          if (!this.precopyOrphans) return { compacted }
+          return { compacted, orphanedPrecopies: await this.retirePrecopyOrphans(now) }
+        }
+        if (error instanceof CreationSourceMigratingError) return { compacted: 0 }
+        throw error
+      },
+    )
+  }
+
+  /** Lote V8: os órfãos da pré-cópia; a fonte que mudou no meio também para quieta. */
+  private async retirePrecopyOrphans(now: number): Promise<number> {
+    if (!this.precopyOrphans) return 0
+    try {
+      return await this.precopyOrphans.retire({
+        limit: CREATION_TOMBSTONE_COMPACT_BATCH,
+        activatedBefore: new Date(now - CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS),
+        at: new Date(now),
+      })
+    } catch (error) {
+      if (
+        error instanceof CreationSourceMigratingError ||
+        error instanceof CreationReopenRequiredError
+      )
+        return 0
+      throw error
+    }
+  }
+
+  /** Lote V8: a fonte que mudou no meio (a pausa ou a volta) também para quieta. */
+  private async compactCanonical(now: number, cutoff: Date): Promise<number> {
+    if (!this.canonical) return 0
+    try {
+      return await this.canonical.compact({
+        cutoff,
+        limit: CREATION_TOMBSTONE_COMPACT_BATCH,
+        activatedBefore: new Date(now - CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS),
+      })
+    } catch (error) {
+      if (
+        error instanceof CreationSourceMigratingError ||
+        error instanceof CreationReopenRequiredError
+      )
+        return 0
+      throw error
+    }
   }
 }
 
+/**
+ * MP-11 (Passo 2): as fontes do Estúdio Completo deste sujeito (o mesmo escopo do jogo hospedado,
+ * `HostedPlayService.intervalsOf`), para a continuidade do projeto depois do fim do direito.
+ */
+export interface StudioWorkContinuitySources {
+  intervalsOf(
+    audience: 'kids' | 'adult',
+    subjectId: string,
+    accountId: string,
+    now: Date,
+  ): Promise<readonly RightsInterval[]>
+}
+
+/** A janela do projeto do Estúdio já guardado (o que nasceu depois de T não tem continuidade). */
+async function studioWindowOf(
+  sources: StudioWorkContinuitySources,
+  audience: 'kids' | 'adult',
+  userId: string,
+  accountId: string,
+  workCreatedAt: Date,
+  now: Date,
+): Promise<StudioWorkWindow> {
+  const intervals = await sources.intervalsOf(audience, userId, accountId, now)
+  return studioWorkWindow({ intervals, now, workCreatedAt })
+}
+
+const STUDIO_CONSULT_ENDED = 'O prazo para abrir este projeto terminou.'
+
 export class ReserveCreationUploadService {
+  /** MP-11 (Passo 2): sem a porta, nenhuma continuidade (a posse de agora decide sozinha). */
+  private continuity?: StudioWorkContinuitySources
+  withStudioContinuity(sources: StudioWorkContinuitySources) {
+    this.continuity = sources
+    return this
+  }
   constructor(
     private readonly creations: CreationsRepository,
     private readonly accessCheck: AccessCheckService,
     private readonly clock: () => Date,
     /** O portão dos rascunhos da fase (`lesson-*`); sem ele, esses tipos são recusados. */
     private readonly lessonDraftAccess?: Pick<LessonDraftAccessService, 'assert'>,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'assert'>,
+    /** Lote FA: as ferramentas do adulto (a faixa Realizador ∪ o que a conta já tinha ganhado). */
+    private readonly adultTools?: AdultToolGate,
   ) {}
 
   async assertPersonalWrite(
@@ -252,19 +275,52 @@ export class ReserveCreationUploadService {
     userId: string,
     accountId: string,
     privileged: boolean,
+    /** O projeto que já existe (revisão conhecida > 0): só ele pode ter continuidade. */
+    existingItemId?: string,
   ) {
     if (this.creations.audience === 'adult') {
-      if (!this.adultJourney) throw new AccessDeniedError('Jornada adulta indisponível.')
-      await this.adultJourney.assert(userId, tool, privileged)
+      if (!this.adultTools || userId !== accountId)
+        throw new AccessDeniedError('Use sua conta adulta.')
+      await this.adultTools.assert(userId, tool, privileged)
     }
-    await assertToolOwned(
-      this.accessCheck,
-      accountId,
-      tool,
-      privileged,
-      this.clock().getTime(),
-      this.creations.audience ?? 'kids',
-    )
+    try {
+      await assertToolOwned(
+        this.accessCheck,
+        accountId,
+        tool,
+        privileged,
+        this.clock().getTime(),
+        this.creations.audience ?? 'kids',
+        this.creations.audience === 'adult' ? undefined : userId,
+      )
+    } catch (error) {
+      if (
+        !(error instanceof AccessDeniedError) ||
+        tool !== 'studio' ||
+        existingItemId === undefined ||
+        !this.continuity
+      )
+        throw error
+      // MP-11 (Passo 2): depois do fim do direito (T), editar o projeto do Estúdio que já existia
+      // vale até T + 30 dias. Trabalho novo nunca; depois dos 30 dias, só abrir e exportar.
+      const record = await this.creations.get(userId, 'studio', existingItemId)
+      if (!record || record.deletedAt) throw error
+      const now = this.clock()
+      const window = await studioWindowOf(
+        this.continuity,
+        this.creations.audience ?? 'kids',
+        userId,
+        accountId,
+        record.createdAt,
+        now,
+      )
+      if (window.state === 'closed') throw new AccessDeniedError(STUDIO_CONSULT_ENDED)
+      if (window.state === 'consult')
+        throw new AccessDeniedError(
+          'O prazo para editar este projeto terminou. Você ainda pode abrir e baixar uma cópia.',
+        )
+      if (window.state !== 'edit') throw error
+    }
   }
 
   async execute(input: {
@@ -288,7 +344,11 @@ export class ReserveCreationUploadService {
     parts?: CreationUploadInput['parts']
     /** Impressão digital do conteúdo (`v1:<sha256>`), opaca aqui. */
     fingerprint?: string | null
+    /** Jornada única (J7): o tipo do sujeito e a sessão atestada (rascunho de fase). */
+    subjectKind?: 'learner_profile' | 'adult_account'
+    session?: CourseSession
   }): Promise<CreationUploadTicket> {
+    if (input.tool === 'lesson-pensa') throw new CreationReopenRequiredError()
     if (isLessonCreationTool(input.tool)) {
       if (!this.lessonDraftAccess) throw new AccessDeniedError('Rascunho de fase indisponível')
       await this.lessonDraftAccess.assert({
@@ -298,200 +358,31 @@ export class ReserveCreationUploadService {
         privileged: input.privileged,
         tool: input.tool,
         blockId: input.itemId,
+        // Jornada única (J7): o adulto no curso da Jornada é decidido pela sessão dele.
+        subjectKind: input.subjectKind,
+        session: input.session,
       })
     } else {
-      await this.assertPersonalWrite(input.tool, input.userId, input.accountId, input.privileged)
-    }
-    if (
-      input.fingerprint !== undefined &&
-      input.fingerprint !== null &&
-      !isContentFingerprint(input.fingerprint)
-    ) {
-      throw new ValidationError('Impressão digital do conteúdo inválida')
-    }
-    if (
-      input.baseRevision !== undefined &&
-      (!Number.isInteger(input.baseRevision) || input.baseRevision < 0)
-    ) {
-      throw new ValidationError('Revisão-base inválida')
-    }
-    const formatVersion = input.formatVersion ?? 1
-    if (!Number.isInteger(formatVersion) || formatVersion < 1 || formatVersion > 65_535) {
-      throw new ValidationError('Versão de formato inválida')
-    }
-    const reader = input.maxReadFormatVersion
-    if (
-      reader !== undefined &&
-      ((input.tool !== 'pinta' && input.tool !== 'lesson-pinta') ||
-        !Number.isInteger(reader) ||
-        reader < 1 ||
-        reader > (input.tool === 'lesson-pinta' ? 8 : PINTA_INVENTORY_READER_VERSION) ||
-        reader < formatVersion)
-    ) {
-      throw new ValidationError(
-        'A capacidade de leitura declarada não é compatível com este formato',
+      await this.assertPersonalWrite(
+        input.tool,
+        input.userId,
+        input.accountId,
+        input.privileged,
+        input.baseRevision !== undefined && input.baseRevision > 0 ? input.itemId : undefined,
       )
     }
-    if (
-      input.tool === 'lesson-pinta' &&
-      formatVersion >= 8 &&
-      (formatVersion !== 8 || reader !== 8 || !input.fingerprint || (input.parts?.length ?? 0) > 0)
-    )
-      throw new ValidationError(
-        'O desenho completo precisa de impressão, leitor compatível e arquivo único.',
-      )
-    if (isStudioFormatTool(input.tool) && formatVersion < STUDIO_PROJECT_FORMAT_VERSION)
-      throw new CreationClientOutdatedError(STUDIO_PROJECT_FORMAT_VERSION)
-    if (isStudioFormatTool(input.tool) && formatVersion > STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION)
-      throw new ValidationError('Esta versão do servidor ainda não aceita esse formato de projeto')
-    if (!Number.isInteger(input.bytes) || input.bytes <= 0) {
-      throw new ValidationError('Tamanho do arquivo inválido')
-    }
-    if (input.bytes > CREATION_LIMITS.maxItemBytes) {
-      throw new CreationQuotaExceededError(
-        'Esse jogo ou desenho é grande demais para ser guardado na conta',
-      )
-    }
-    if (!Number.isFinite(input.itemUpdatedAt.getTime())) {
-      throw new ValidationError('Data de atualização inválida')
-    }
-    const parts = input.parts ?? []
-    if (parts.length > CREATION_LIMITS.maxPartsPerItem) {
-      throw new ValidationError('Partes demais para um item')
-    }
-    const seenHashes = new Set<string>()
-    for (const part of parts) {
-      if (!isCreationPartHash(part.hash)) throw new ValidationError('Hash de parte inválido')
-      if (seenHashes.has(part.hash)) throw new ValidationError('Hash de parte repetido')
-      seenHashes.add(part.hash)
-      if (
-        part.bytes !== undefined &&
-        (!Number.isInteger(part.bytes) ||
-          part.bytes <= 0 ||
-          part.bytes > CREATION_LIMITS.maxItemBytes)
-      ) {
-        throw new ValidationError('Tamanho de parte inválido')
-      }
-    }
-    // Corte por caractere (emoji na borda não vira meio par substituto).
-    const name = Array.from(input.name.trim()).slice(0, CREATION_LIMITS.maxNameChars).join('')
-    const kind = Array.from(input.kind.trim()).slice(0, CREATION_LIMITS.maxKindChars).join('')
-    if (!name || !kind) throw new ValidationError('Nome ou tipo da criação ausente')
-    if (
-      classifyPintaPaletteLibraryCreation({
-        tool: input.tool,
-        itemId: input.itemId,
-        kind,
-      }) === 'invalid-partial'
-    ) {
-      throw new ValidationError('Identidade reservada da biblioteca de paletas inválida')
-    }
-    // Miniatura grande demais é DESCARTADA (é enfeite da lista), nunca recusa o salvamento.
-    const thumb =
-      typeof input.thumb === 'string' &&
-      input.thumb.length > 0 &&
-      input.thumb.length <= CREATION_LIMITS.maxThumbChars &&
-      input.thumb.startsWith('data:image/')
-        ? input.thumb
-        : null
-
-    // Quota e reserva na MESMA transação (o repositório tranca a chave do item).
+    const prepared = prepareCreationUpload(input)
     const reservation = await this.creations.reserveUpload({
+      ...prepared,
       userId: input.userId,
       accountId: input.accountId,
-      tool: input.tool,
-      itemId: input.itemId,
-      name,
-      kind,
-      itemUpdatedAt: input.itemUpdatedAt,
-      bytes: input.bytes,
-      formatVersion,
-      maxReadFormatVersion: reader,
-      ...(input.paletteWrite ? { paletteWrite: input.paletteWrite } : {}),
-      ...(input.studioSeal ? { studioSeal: input.studioSeal } : {}),
-      thumb,
-      ...(input.baseRevision !== undefined ? { baseRevision: input.baseRevision } : {}),
-      ...(parts.length > 0 ? { parts } : {}),
-      contentFingerprint: input.fingerprint ?? null,
       now: this.clock(),
-      limits: {
-        maxItemBytes: CREATION_LIMITS.maxItemBytes,
-        maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
-        maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
-      },
     })
-    if (!reservation.ok && reservation.reason === 'client-outdated') {
-      throw new CreationClientOutdatedError(reservation.requiredVersion)
-    }
-    if (!reservation.ok && reservation.reason === 'stale-base') {
-      throw new CreationStaleBaseError(reservation.currentRevision)
-    }
-    if (!reservation.ok && reservation.reason === 'parts-need-bytes') {
-      throw new CreationPartsNeedBytesError(reservation.hashes)
-    }
-    if (!reservation.ok && reservation.reason === 'item-bytes') {
-      throw new CreationQuotaExceededError(
-        'Esse jogo ou desenho é grande demais para ser guardado na conta',
-      )
-    }
-    if (!reservation.ok && reservation.reason === 'account-deleting') {
-      throw new AccessDeniedError('A conta está sendo excluída e não aceita novos envios')
-    }
-    if (!reservation.ok && reservation.reason === 'palette-library-identity') {
-      throw new ValidationError('Identidade reservada da biblioteca de paletas inválida')
-    }
-    if (!reservation.ok) {
-      throw new CreationQuotaExceededError(
-        reservation.reason === 'items-per-tool'
-          ? 'Sua conta chegou ao limite de criações guardadas nesta ferramenta'
-          : undefined,
-      )
-    }
-    const studioTicket = reservation.studioSealTicket
-    return {
-      revision: reservation.revision,
-      ...(studioTicket ? { studioSealTicket: studioTicket } : {}),
-      ...(reservation.paletteTicket ? { paletteTicket: reservation.paletteTicket } : {}),
-      ...(reservation.inventoryFloor === undefined
-        ? {}
-        : { inventoryFloor: reservation.inventoryFloor }),
-      formatVersion,
-      ...(input.tool === 'lesson-pinta' && formatVersion === 8
-        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
-        : {}),
-      ...(reader === undefined ? {} : { maxReadFormatVersion: reader }),
-      storageKey: studioTicket
-        ? studioSealedBlobKey(studioTicket.scope, studioTicket.nonce, 'upload')
-        : reservation.paletteTicket
-          ? pintaPaletteBlobKey(
-              {
-                userId: input.userId,
-                audience: this.creations.audience ?? 'kids',
-              },
-              reservation.paletteTicket,
-              'upload',
-            )
-          : creationStorageKey(
-              input.userId,
-              input.tool,
-              input.itemId,
-              reservation.revision,
-              this.creations.audience ?? 'kids',
-            ),
-      bytes: input.bytes,
-      parts: reservation.missingParts.map((part) => ({
-        ...part,
-        storageKey: resolveCreationPartKey(
-          {
-            userId: input.userId,
-            tool: input.tool,
-            itemId: input.itemId,
-            audience: this.creations.audience ?? 'kids',
-          },
-          part,
-        ),
-      })),
-    }
+    return projectCreationReservation(
+      reservation,
+      prepared,
+      legacyCreationLocation(input.userId, this.creations.audience),
+    )
   }
 }
 
@@ -518,31 +409,8 @@ export class CommitCreationUploadService {
     studioProof?: StudioSealedCommitProof
     pintaLessonProof?: PintaLessonDraftSealProof
   }): Promise<CreationCommitOutcome> {
-    if (!Number.isInteger(input.revision) || input.revision <= 0) {
-      throw new ValidationError('Revisão inválida')
-    }
-    const uploadedParts = input.uploadedParts ?? []
-    if (
-      isStudioFormatTool(input.tool) &&
-      !input.studioProof &&
-      (!input.verifiedPartHashes || input.verifiedFormatVersion === undefined)
-    )
-      throw new ValidationError(
-        'O serviço precisa conferir o manifesto antes de confirmar o projeto',
-      )
-    if (
-      input.verifiedPartHashes &&
-      (input.verifiedPartHashes.length > CREATION_LIMITS.maxPartsPerItem ||
-        new Set(input.verifiedPartHashes).size !== input.verifiedPartHashes.length ||
-        input.verifiedPartHashes.some((hash) => !isCreationPartHash(hash)))
-    )
-      throw new ValidationError('Lista de recursos do manifesto inválida')
-    if (uploadedParts.length > CREATION_LIMITS.maxPartsPerItem) {
-      throw new ValidationError('Partes demais para um item')
-    }
-    for (const hash of uploadedParts) {
-      if (!isCreationPartHash(hash)) throw new ValidationError('Hash de parte inválido')
-    }
+    if (input.tool === 'lesson-pensa') throw new CreationReopenRequiredError()
+    const { uploadedParts } = prepareCreationCommit(input)
     const result = await this.creations.commit({
       userId: input.userId,
       tool: input.tool,
@@ -571,109 +439,87 @@ export class CommitCreationUploadService {
       ...(input.studioProof ? { studioProof: input.studioProof } : {}),
       ...(input.pintaLessonProof ? { pintaLessonProof: input.pintaLessonProof } : {}),
       now: this.clock(),
-      limits: {
-        maxItemBytes: CREATION_LIMITS.maxItemBytes,
-        maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
-        maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
-      },
+      limits: creationLimits(),
     })
-    if (!result.ok) {
-      if (result.reason === 'account-deleting')
-        throw new AccessDeniedError('A conta está em exclusão.')
-      if (result.reason === 'client-outdated') {
-        throw new CreationClientOutdatedError(result.requiredVersion)
-      }
-      if (result.reason === 'parts-missing') throw new CreationPartMissingError(result.hashes)
-      if (result.reason === 'manifest-mismatch')
-        throw new ValidationError('Os recursos do manifesto não correspondem à revisão reservada')
-      if (result.reason === 'palette-library-identity') {
-        throw new ValidationError('Identidade reservada da biblioteca de paletas inválida')
-      }
-      if (result.reason) {
-        throw new CreationQuotaExceededError(
-          result.reason === 'items-per-tool'
-            ? 'Sua conta chegou ao limite de criações guardadas nesta ferramenta'
-            : undefined,
-        )
-      }
-      throw new CreationRevisionMismatchError()
-    }
+    assertCreationCommitResult(result)
     const confirmed = result.studioSeal?.item ?? result.paletteItem
     const record = confirmed
       ? null
       : await this.creations.get(input.userId, input.tool, input.itemId)
     const item = confirmed ?? (record && toCreationSummary(record))
     if (!item) throw new CreationNotFoundError()
-    const releasedStorageKeys = [
-      ...(result.previousStorageRef ? [result.previousStorageRef] : []),
-      ...result.releasedPartRefs.map((part) =>
-        resolveCreationPartKey(
-          {
-            userId: input.userId,
-            tool: input.tool,
-            itemId: input.itemId,
-            audience: this.creations.audience ?? 'kids',
-          },
-          part,
-        ),
-      ),
-    ]
-    return {
+    return projectCreationCommit(
+      result,
       item,
-      previousStorageKey: result.previousStorageRef,
-      releasedStorageKeys,
-      ...(result.paletteHead ? { paletteHead: result.paletteHead } : {}),
-      ...(result.studioSeal ? { studioSeal: result.studioSeal } : {}),
-    }
+      input,
+      legacyCreationLocation(input.userId, this.creations.audience),
+    )
   }
 }
 
 export class GetCreationDownloadService {
-  constructor(private readonly creations: CreationsRepository) {}
+  constructor(
+    private readonly creations: CreationsRepository,
+    /**
+     * MP-11 (Passo 2): a consulta do PRÓPRIO projeto do Estúdio depois do fim do direito vai até
+     * T + 90 dias. Sem a porta (Pensa, leitura da sala), a baixa é a de sempre.
+     */
+    private readonly consult?: {
+      accessCheck: AccessCheckService
+      sources: StudioWorkContinuitySources
+      clock: () => Date
+    },
+  ) {}
 
   async execute(
     userId: string,
     tool: CreationTool,
     itemId: string,
     studioRead?: { reader: string; accountId: string },
+    /** A pessoa baixando o que é dela (a rota do "Guardado na sua conta"). */
+    owner?: { accountId: string; privileged: boolean },
   ): Promise<CreationDownloadTicket> {
     const record = await this.creations.get(userId, tool, itemId)
-    if (!record || record.deletedAt !== null || !record.storageRef) {
-      throw new CreationNotFoundError()
+    if (tool === 'studio' && owner && !owner.privileged && !studioRead && this.consult && record)
+      await this.assertConsult(userId, owner.accountId, record.createdAt)
+    return projectCreationDownload(
+      record,
+      tool,
+      itemId,
+      legacyCreationLocation(userId, this.creations.audience),
+      studioRead,
+    )
+  }
+
+  /** Consultar (abrir e exportar) o projeto do Estúdio: o direito de agora ou até T + 90 dias. */
+  private async assertConsult(userId: string, accountId: string, workCreatedAt: Date) {
+    const consult = this.consult
+    if (!consult) return
+    const audience = this.creations.audience ?? 'kids'
+    const now = consult.clock()
+    try {
+      await assertToolOwned(
+        consult.accessCheck,
+        accountId,
+        'studio',
+        false,
+        now.getTime(),
+        audience,
+        audience === 'adult' ? undefined : userId,
+      )
+      return
+    } catch (error) {
+      if (!(error instanceof AccessDeniedError)) throw error
     }
-    const receipt = record.studioSealReceipt
-    if (receipt) {
-      if (studioRead && record.accountId !== studioRead.accountId) throw new CreationNotFoundError()
-      if (!canReadStudioSealedStorage(studioRead?.reader, receipt.requirements)) {
-        throw new StudioStorageProtocolError()
-      }
-    }
-    return {
-      ...(tool === 'lesson-pinta' &&
-      record.formatVersion === 8 &&
-      record.parts.length === 0 &&
-      record.storageRef ===
-        pintaLessonDraftSealedKey(
-          userId,
-          itemId,
-          record.revision,
-          this.creations.audience ?? 'kids',
-        )
-        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
-        : {}),
-      storageKey: record.storageRef,
-      revision: record.revision,
-      bytes: record.bytes,
-      summary: toCreationSummary(record),
-      parts: record.parts.map((part) => ({
-        ...part,
-        storageKey: resolveCreationPartKey(
-          { userId, tool, itemId, audience: this.creations.audience ?? 'kids' },
-          part,
-        ),
-      })),
-      ...(receipt ? { studioSealReceipt: receipt } : {}),
-    }
+    const window = await studioWindowOf(
+      consult.sources,
+      audience,
+      userId,
+      accountId,
+      workCreatedAt,
+      now,
+    )
+    if (window.state === 'closed') throw new AccessDeniedError(STUDIO_CONSULT_ENDED)
   }
 }
 
@@ -704,12 +550,7 @@ export class DeleteCreationService {
     paletteHead?: PintaPaletteHead
     studioHead?: StudioSealedHead
   }> {
-    if (!Number.isInteger(baseRevision) || baseRevision < 0) {
-      throw new ValidationError('Revisão-base inválida')
-    }
-    if (!Number.isInteger(maxFormatVersion) || maxFormatVersion < 1 || maxFormatVersion > 65_535) {
-      throw new ValidationError('Capacidade de formato inválida')
-    }
+    validateCreationDelete(baseRevision, maxFormatVersion)
     const result = await this.creations.softDelete(
       userId,
       tool,
@@ -720,25 +561,15 @@ export class DeleteCreationService {
       paletteWrite,
       studioSeal,
     )
-    if (!result.ok && result.reason === 'client-outdated') {
-      throw new CreationClientOutdatedError(result.requiredVersion)
-    }
-    if (!result.ok) throw new CreationStaleBaseError(result.currentRevision)
-    return {
-      deleted: result.deleted,
-      storageKey: result.storageRef,
-      storageKeys: [
-        ...(result.storageRef ? [result.storageRef] : []),
-        ...result.partRefs.map((part) =>
-          resolveCreationPartKey(
-            { userId, tool, itemId, audience: this.creations.audience ?? 'kids' },
-            part,
-          ),
-        ),
-      ],
-      revision: result.revision,
-      ...(result.paletteHead ? { paletteHead: result.paletteHead } : {}),
-      ...(result.studioHead ? { studioHead: result.studioHead } : {}),
-    }
+    return projectCreationDelete(
+      result,
+      tool,
+      itemId,
+      legacyCreationLocation(userId, this.creations.audience),
+    )
   }
+}
+
+export function legacyCreationLocation(userId: string, audience: 'kids' | 'adult' = 'kids') {
+  return { userId, audience, physicalKey: (key: string) => key }
 }

@@ -1,0 +1,247 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-15-gavetas",
+  "title": "Garantir exige olhar o pior caso",
+  "blocks": [
+    {
+      "key": "video-15-ideia",
+      "plannedVideo": "Título: Meias no escuro\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-15-ideia-1",
+      "plannedVideo": "Título: Testar ou montar o pior caso\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantas peças garantem 3 numa caixa? Monte o pior caso: 2 em cada.",
+                "hints": [
+                  "Espalhe: ponha nas caixas por igual, sem deixar 3 numa.",
+                  "Toque numa caixa para pôr a próxima peça."
+                ],
+                "config": {
+                  "mechanic": "aula_con_caixas",
+                  "momento": 1,
+                  "caixas": 5,
+                  "limite": 2,
+                  "pecas": 12,
+                  "lacunas": [2, 2],
+                  "plano": ["Pior caso: 2 em cada", "Mais uma", "Contar"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Para garantir 3 numa caixa, com 5 caixas, bastam 3 peças?",
+                    "opcoes": ["Bastam", "Precisa mais"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 11?",
+                    "itens": [
+                      "Com sorte, 3 peças bastam.",
+                      "No pior caso ficam 2 em cada caixa; a 11ª peça faz 3.",
+                      "Porque 4 × 3 − 1."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_caixas",
+                  "espalhar": "Com 3 numa caixa ficou fácil. Espalhe.",
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "outro": "Conte as peças nas cinco caixas: 2 em cada."
+                    },
+                    {
+                      "certo": 11,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Com 10 dá para não ter 3. Conte a peça a mais."
+                        }
+                      ],
+                      "outro": "Conte também a peça que fez 3."
+                    }
+                  ],
+                  "falas": [
+                    "Quantas peças garantem 3 numa caixa? Monte o pior caso: 2 em cada.",
+                    "2 em cada: é o pior caso. Complete o registro: quantas peças até aqui?",
+                    "10 peças e ainda nenhuma caixa com 3. Ponha mais uma.",
+                    "Mais uma fez 3 numa caixa! Quantas peças garantem 3?"
+                  ],
+                  "explanation": "Isso! No pior caso, 2 em cada: 10. Mais uma garante 3: 11.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Garantir é no pior caso, não com sorte.",
+                      "Isso! No pior caso, 2 em cada: 10. Mais uma garante 3: 11.",
+                      "Conta que bate por acaso. O pior caso é 5 × 2, mais 1."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: no pior caso, todos os montes ficam com uma a menos do que o pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a meta é 4 numa caixa. Monte o pior caso: toque numa caixa para pôr.",
+                "hints": [
+                  "Encha todas as caixas por igual, uma de cada vez.",
+                  "Com todas com 3, o que faz a próxima peça?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_caixas",
+                  "momento": 2,
+                  "caixas": 5,
+                  "limite": 3,
+                  "pecas": 16,
+                  "lacunas": [2],
+                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Com 5 caixas e a meta de 4 numa, bastam 12 peças?",
+                    "opcoes": ["Bastam", "Precisa mais"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 16, e não 15?",
+                    "itens": [
+                      "Com 15 dá para ter 3 em cada caixa; a 16ª força uma caixa com 4.",
+                      "Porque 16 é par.",
+                      "Porque 4 × 4 = 16."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_caixas",
+                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
+                  "registro": [
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "Com 15 todas ficam com 3."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "20 é 4 em todas. Basta uma caixa com 4."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é numa caixa só, se tiver sorte. Garantir é no pior caso."
+                        }
+                      ],
+                      "outro": "Conte as peças postas: o pior caso e mais uma."
+                    }
+                  ],
+                  "falas": [
+                    "Agora a meta é 4 numa caixa. Monte o pior caso: toque numa caixa para pôr.",
+                    "Todas com 3: é o pior caso. E a próxima peça?",
+                    "Com mais uma, uma caixa ficou com 4! Quantas peças garantem 4?"
+                  ],
+                  "explanation": "Isso! Com 15, todas podem ficar com 3. Com 16, alguma fica com 4.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! Com 15, todas podem ficar com 3. Com 16, alguma fica com 4.",
+                      "Par não importa. Importa o pior caso: 3 em cada uma.",
+                      "Conta que bate por acaso. O pior caso é 5 × 3, mais 1."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-15-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: uma regra que bateu por acaso\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Meias no escuro",
+      "objective": "Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Testar ou montar o pior caso",
+      "objective": "Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: uma regra que bateu por acaso",
+      "objective": "Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-15-ideia-2",
+    "video-15-ideia-3",
+    "video-15-ideia-4",
+    "video-15-ideia-5"
+  ]
+}

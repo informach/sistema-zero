@@ -1,4 +1,6 @@
 import type { Logger } from '@sistemazero/core/logging'
+import { SKILLS, skillHighlightSentence, skillPracticeText } from '@sistemazero/core/skills'
+import { familiaLink } from '../../domain/familia-links'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
 import { weekBoundsUtc, weeklyPeriodKey } from '../../domain/gamification/missions'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
@@ -19,8 +21,10 @@ export interface ParentReportOptions {
   hour: number
   /** Teto de contas processadas por CICLO (o próximo ciclo continua o resto). */
   batchLimit?: number
-  /** URL pública do app kids (CTA do e-mail — Área dos pais). */
+  /** URL pública do app kids (endereço antigo do CTA, quando falta o Família). */
   kidsUrl?: string
+  /** O app Família (`COMMUNITY_URL`): o CTA do e-mail abre a família lá. */
+  familiaUrl?: string
 }
 
 const DEFAULT_BATCH_LIMIT = 200
@@ -58,13 +62,26 @@ function childSummary(name: string, stats: ChildStatsView): string {
   for (const lesson of stats.learningTopics) {
     lines.push(`   • Explorou em "${lesson.lessonTitle}": ${lesson.topics.join('; ')}`)
   }
+  const practiced = stats.skills ? skillPracticeText(stats.skills.week) : null
+  if (practiced) lines.push(`   • Praticou ${practiced}.`)
   for (const game of stats.games ?? []) {
     lines.push(`   • 🎮 Publicou o jogo "${game.title}" no Mural!`)
   }
-  if (lines.length === 1) lines.push('   • Semana tranquila, sem atividade registrada.')
-  if (stats.career?.pendingPublications.length) {
-    lines.push('   Próximo passo: publicar os projetos dos cursos já concluídos:')
-    for (const course of stats.career.pendingPublications) lines.push(`   • ${course.title}`)
+  if (lines.length === 1)
+    lines.push(
+      stats.games === null
+        ? '   • Não há outras atividades nos registros disponíveis desta semana.'
+        : '   • Semana tranquila, sem atividade registrada.',
+    )
+  if (stats.games === null)
+    lines.push('   • Os jogos desta semana não estão disponíveis neste resumo.')
+  const highlight = stats.skills?.highlight
+  if (highlight) {
+    const skill = SKILLS[highlight.skill]
+    lines.push(
+      `   Habilidade da semana: ${skill.title}. ${skillHighlightSentence(name, highlight)}`,
+    )
+    lines.push(`   Como apoiar: ${skill.support}`)
   }
   return lines.join('\n')
 }
@@ -187,10 +204,12 @@ export class SendParentReportsService {
             criancas,
             semana: weekLabel,
             resumo,
-            // O resumo é do responsável: o link abre a Família da Área dos pais, com os
-            // filhos e a página de cada um, onde também se desliga este e-mail (sem sessão de
-            // responsável, o Kids leva à entrada dos responsáveis e volta para cá depois).
-            link: `${this.opts.kidsUrl ?? ''}/pais/familia`,
+            // O resumo é do responsável: o link abre a família no Família, com os filhos e a
+            // página de cada um, onde também se desliga este e-mail.
+            link: familiaLink(this.opts.familiaUrl, '/minha-familia/criancas', {
+              kidsUrl: this.opts.kidsUrl,
+              path: '/pais/familia',
+            }),
           },
           // Dedupe do messaging: retry pós-crash entre enviar e marcar não duplica.
           idempotencyKey: `weekly-report:${accountId}:${weekKey}`,

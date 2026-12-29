@@ -1,0 +1,1 @@
+[engaging, conversational voice] (100a mais 10b mais c) menos (100c mais 10b mais a) é igual a 99a menos 99c é igual a 99 vezes (a menos c). O resultado é sempre 99 vezes um inteiro.

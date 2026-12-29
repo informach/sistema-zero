@@ -1,0 +1,1 @@
+[engaging, conversational voice] Nenhum quadrado perfeito deixa resto 2 ou 3 na divisão por 4. Mostre por quê e use isso para decidir se 2.027 é a soma de dois quadrados.

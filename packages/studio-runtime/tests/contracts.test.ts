@@ -173,7 +173,7 @@ describe('contrato do executor Pro', () => {
     expect(dockerfile).toContain('COPY runtime/package-lock.json')
     expect(dockerfile).toContain('npm ci --ignore-scripts')
     expect(lockfile.lockfileVersion).toBeGreaterThanOrEqual(3)
-    expect(lockfile.packages[''].dependencies.vite).toBe('8.1.6')
+    expect(lockfile.packages[''].dependencies.vite).toBe('8.1.7')
     expect(versionAtLeast(lockfile.packages['node_modules/nanoid'].version, '3.3.17')).toBe(true)
     expect(versionAtLeast(lockfile.packages['node_modules/postcss'].version, '8.5.23')).toBe(true)
   })

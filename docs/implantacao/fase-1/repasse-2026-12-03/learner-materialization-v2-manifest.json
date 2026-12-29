@@ -1,0 +1,128 @@
+{
+  "unit": "P102 materialization V2 original Auth generation",
+  "status": "frozen_for_root_review",
+  "frozenAt": "2026-12-03T12:24:23.663275+00:00",
+  "ddl": false,
+  "newFiles": [
+    "packages/core/src/profile-admission/materialization-v2.ts",
+    "packages/core/tests/learner-materialization-v2.test.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-subject-generation-sql.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learner-materialization-v2.ts",
+    "packages/members/tests/support/learner-materialization-v2-fixture.ts",
+    "packages/members/tests/db/learner-materialization-v2.test.ts",
+    "packages/auth/tests/proposta/p1-02-materialization-v2.test.ts"
+  ],
+  "changedFiles": [
+    "packages/auth/src/domain/profile/family-admission.ts",
+    "packages/auth/src/domain/ports/learner-materialization-gateway.port.ts",
+    "packages/auth/src/domain/ports/family-admission-repository.port.ts",
+    "packages/auth/src/infrastructure/gateways/members-learner-materialization.gateway.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/family-admission.repository.ts",
+    "packages/auth/tests/unit/learner-materialization-gateway.test.ts",
+    "packages/auth/tests/db/family-profile-creation.test.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-subject-generation.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/kids-journey.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/mastery-journey-facts.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/creator-journey-course-grants.ts",
+    "packages/members/src/domain/ports/kids-journey-repository.port.ts",
+    "packages/members/src/application/kids-journey/kids-profile-admission.service.ts",
+    "packages/members/src/interfaces/http/routes/kids-profile-admission.routes.ts",
+    "packages/members/tests/unit/kids-profile-admission.test.ts",
+    "packages/members/tests/db/canonical-learner-admission.test.ts"
+  ],
+  "partialOnly": [
+    {
+      "path": "packages/core/package.json",
+      "hunk": "Single profile-admission/materialization-v2 subpath export; preserve all other WIP exports."
+    }
+  ],
+  "fileHashes": {
+    "packages/core/src/profile-admission/materialization-v2.ts": "c2419154d3bdae5caa6602d47407831a8bd68f258cc0b2eef8f86a28561e17ff",
+    "packages/core/tests/learner-materialization-v2.test.ts": "f0bb70230f69ba0aa4ff9c4652b392187d2185c824a76e935a4cb56fed7b0f5c",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-subject-generation-sql.ts": "15181ffa2c6f6b10d5c66e8694e20044dac47b79577cab8ea7b14cfb2f81d051",
+    "packages/members/src/infrastructure/persistence/drizzle/learner-materialization-v2.ts": "cc581f48ac202782c2a3a3bbf2ce0599d793076ca4922d1a6b982a1fe11f0258",
+    "packages/members/tests/support/learner-materialization-v2-fixture.ts": "1c1c9f2cac7f223afb5a264314862fdff2f382b64169e06e469a3c2fa17eaa73",
+    "packages/members/tests/db/learner-materialization-v2.test.ts": "3960d7425c732cc3b3f4a45884f1026ec39092e000d46ebea1e85d3a6b3ee7d7",
+    "packages/auth/tests/proposta/p1-02-materialization-v2.test.ts": "f492448cb9a4afc6329586197445914457d0389fee8b6f9545c2111ba311b9c3",
+    "packages/auth/src/domain/profile/family-admission.ts": "184900442a532b5671f34745aff18c01c6d5f93108b8d61e1f906866c820e6da",
+    "packages/auth/src/domain/ports/learner-materialization-gateway.port.ts": "f65fe1c979e6e70b0dcdc9a1ef6625b96e87c68d4748b7b4dc724c8d64030b58",
+    "packages/auth/src/domain/ports/family-admission-repository.port.ts": "8124daca92f4b3f9839cb27b52b981a9eb34f2177275040e3352ff9fb4bb9813",
+    "packages/auth/src/infrastructure/gateways/members-learner-materialization.gateway.ts": "73610c4e001b995ce3c75052e7d006cac52c4e1f4589e9987416a41988612192",
+    "packages/auth/src/infrastructure/persistence/drizzle/family-admission.repository.ts": "b87a64c327c4f45744a77def4e399d28c1dbc41a0b374947e6aba31d2b441e4f",
+    "packages/auth/tests/unit/learner-materialization-gateway.test.ts": "05c9fd5e825ac42d1d306b418e5c974aaaa1dbd094ac5151713dcd8100990a19",
+    "packages/auth/tests/db/family-profile-creation.test.ts": "400571ada05baeda030d0aa76503a6e87b55493d7ef6683ea92e2e8d4615f02c",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-subject-generation.ts": "c4a734dc182f4cc103a98f8fa8cc28059f5dd1d873ef1370a4f1da433d844cce",
+    "packages/members/src/infrastructure/persistence/drizzle/kids-journey.repository.ts": "7094f815223bedfeef194bf009bbff115973b6fc5d5e21e9328a5f7abbf7f21e",
+    "packages/members/src/infrastructure/persistence/drizzle/mastery-journey-facts.ts": "c46f32e03ae6ca3eb15ff93d32d413ae1f915c5aac7f76375f3e28644e051650",
+    "packages/members/src/infrastructure/persistence/drizzle/creator-journey-course-grants.ts": "824259a7d6298632d6ba7cacf62c71645eb4451b9f8a761e7fc564939b516c84",
+    "packages/members/src/domain/ports/kids-journey-repository.port.ts": "1845c2dbe5ae6da9d25b7024b7f590dd9231b3162011e83d41ad50b42b3f0703",
+    "packages/members/src/application/kids-journey/kids-profile-admission.service.ts": "88531a7f7187445d495058981ad8c211c1a67454a9a4069134859d92b2c60219",
+    "packages/members/src/interfaces/http/routes/kids-profile-admission.routes.ts": "6b07c91c506e26c1e7e174ab41205b1b047bd6f2b71562f8ac363ba22092f0ff",
+    "packages/members/tests/unit/kids-profile-admission.test.ts": "7c316c0377dad53e1e0198a88f63b8f8acde1eff86fe6fd102674c7e58111aaf",
+    "packages/members/tests/db/canonical-learner-admission.test.ts": "a29f75814d7fcd025dfbf14e3554c010bdfabb087cd5ed317d35ba06febaa96e"
+  },
+  "proofs": [
+    {
+      "log": ".tmp/materialization-v2-generation-red.log",
+      "tests": "0 pass / 1 fail; old job wrongly selected after removing only original-generation correlation"
+    },
+    {
+      "log": ".tmp/materialization-v2-generation-restoration.json",
+      "exactRestore": true
+    },
+    {
+      "log": ".tmp/materialization-v2-core-transport-final.log",
+      "tests": "28 pass / 66 assertions"
+    },
+    {
+      "log": ".tmp/materialization-v2-auth-regression.log",
+      "tests": "65 pass / 312 assertions"
+    },
+    {
+      "log": ".tmp/materialization-v2-canonical-green.log",
+      "tests": "19 pass / 80 assertions"
+    },
+    {
+      "log": ".tmp/materialization-v2-members-regression.log",
+      "tests": "13 additional passing tests: generation 2 and persona 11. Initial old V1 HTTP assertion failed; exact scenario converted to V2 and qualified again in canonical-green."
+    },
+    {
+      "log": ".tmp/materialization-v2-actual-first.log",
+      "tests": "1 pass / 7 assertions; real Auth and Members; UTC6 123456, anchor before ready, readonly persona"
+    },
+    {
+      "log": ".tmp/materialization-v2-own-persona-actual.log",
+      "tests": "1 pass / 23 assertions; real Auth and Members; A deleted/B current/Cnull, current role/SID/terminal and unavailable negatives"
+    },
+    {
+      "log": ".tmp/materialization-v2-v1-schemas-proof.json",
+      "tests": "V1 Core index exact byte/SHA unchanged"
+    },
+    {
+      "log": ".tmp/materialization-v2-biome-final.log",
+      "tests": "21 files clean"
+    },
+    {
+      "log": ".tmp/materialization-v2-budget-helper-biome.log",
+      "tests": "creator helper LF normalization only; mastery already clean"
+    }
+  ],
+  "uniqueQualifiedTests": 127,
+  "initialFixtureFailures": ".tmp/materialization-v2-auth-first.log: expected lost instead of established unavailable for divergent receipt; Date passed to postgres raw parameter. Corrected fixtures, then all 65 Auth tests passed.",
+  "inventory": ".tmp/materialization-generation-staging-inventory.json",
+  "limits": [
+    "No production inventory in this unit; Root owns other environments and rollout.",
+    "Staging has 7 canonical rows without original generation proof; no adoption/backfill performed.",
+    "V1 Core schema and hash remain unchanged; V1 internal initializer reads completed exact receipts only. V1 canonical HTTP returns 202 without effects.",
+    "New effects only V2 and exact private Auth consumer with dedicated configured token. Hash is integrity/correlation, not a signature or Study.",
+    "Original-source creation/profile UTC6 correlation is durable. Members execution budget is a local monotonic 2s transaction budget; no user session is fabricated or renewed.",
+    "CurrentActor wrapper222 remains nominal and current; only its private SQL primitive is shared.",
+    "No new migrations, production actions, CI types/build or global suites run locally.",
+    "G3 remains prepared/open. This unit supplies generation for newly admitted profiles, not classification of historical state nor ranking/cohort qualification."
+  ],
+  "rootIntegration": [
+    "Add new Members DB file and Auth actual probe to explicit SQL workflow lists before next full CI.",
+    "Deploy Members V2 before dispatching Auth V2; do not add V1 fallback.",
+    "Preserve SourceV1/Core package exports from other WIP units when selecting partial package hunk."
+  ]
+}

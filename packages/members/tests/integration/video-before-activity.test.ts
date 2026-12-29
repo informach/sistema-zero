@@ -10,7 +10,11 @@ const readJson = (res: Response): Promise<any> => res.json()
 
 const STUDENT = '55555555-5555-5555-5555-555555555555'
 const student = { 'x-auth-user-id': STUDENT, 'x-auth-user-name': 'Ana' }
-const staff = { ...student, 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active' }
+const staff = {
+  ...student,
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+}
 
 const get = (app: App, path: string, headers: Record<string, string> = {}) =>
   app.handle(new Request(`http://localhost${path}`, { headers }))
@@ -80,15 +84,39 @@ describe('Vídeo antes da atividade — a opção do curso', () => {
 })
 
 describe('Vídeo antes da atividade — o que chega à aula', () => {
-  function lessonWithFlag(flag: boolean) {
+  function lessonWithFlag(flag: boolean, band: 'faisca' | 'explorador' | null = null) {
     const built = buildApp()
     const seeded = seedSampleCourse(built.courses, 'curso-guiado', 'published', 'kids')
     const course = built.courses.courses.find((c) => c.slug === seeded.slug)
     if (!course) throw new Error('curso semeado não encontrado')
     course.videoBeforeActivity = flag
+    course.ageBand = band
     grantLifetime(built.entitlements, { userId: STUDENT, courseRef: seeded.slug })
+    // A fixture usa a conta como perfil Kids admitido (o acesso ao curso Kids confere o registro).
+    built.kidsJourneySnapshots.owners.set(STUDENT, STUDENT)
     return { ...built, ...seeded }
   }
+
+  test('a opção vale em qualquer faixa e deixa a prévia da equipe livre', async () => {
+    for (const [band, flag, expected] of [
+      ['faisca', true, true],
+      ['faisca', false, false],
+      ['explorador', true, true],
+    ] as const) {
+      const {
+        app,
+        slug,
+        lessonIds: [lesson1],
+      } = lessonWithFlag(flag, band)
+      const path = `/members/courses/${slug}/lessons/${lesson1}`
+      const response = await get(app, path, student)
+      expect(response.status).toBe(200)
+      expect((await readJson(response)).videoBeforeActivity === true).toBe(expected)
+      const preview = await get(app, path, { ...staff, 'x-consumer-id': 'admin-bff' })
+      expect(preview.status).toBe(200)
+      expect((await readJson(preview)).videoBeforeActivity === true).toBe(false)
+    }
+  })
 
   test('o aluno recebe a opção ligada', async () => {
     const {
@@ -101,13 +129,27 @@ describe('Vídeo antes da atividade — o que chega à aula', () => {
     expect((await readJson(res)).videoBeforeActivity).toBe(true)
   })
 
-  test('a equipe nunca vê a trava', async () => {
+  test('a equipe em estudo respeita a mesma trava do vídeo', async () => {
     const {
       app,
       slug,
       lessonIds: [lesson1],
     } = lessonWithFlag(true)
     const res = await get(app, `/members/courses/${slug}/lessons/${lesson1}`, staff)
+    expect(res.status).toBe(200)
+    expect((await readJson(res)).videoBeforeActivity).toBe(true)
+  })
+
+  test('a prévia editorial explícita do Admin permite inspecionar a atividade', async () => {
+    const {
+      app,
+      slug,
+      lessonIds: [lesson1],
+    } = lessonWithFlag(true)
+    const res = await get(app, `/members/courses/${slug}/lessons/${lesson1}`, {
+      ...staff,
+      'x-consumer-id': 'admin-bff',
+    })
     expect(res.status).toBe(200)
     expect((await readJson(res)).videoBeforeActivity).toBe(false)
   })

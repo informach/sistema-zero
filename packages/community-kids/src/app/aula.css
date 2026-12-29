@@ -1,0 +1,2165 @@
+/*
+ * A aula nas sete faixas: o alto, o pé, a resposta de cada verificação e o fim. As peças vêm de
+ * `@sistemazero/ui/kids`; aqui fica só o lugar de cada uma, com as medidas da régua (`--fx-*`).
+ *
+ * Fora de `@layer` de propósito: os ganchos `sz-lesson-*` do tema da aula (`creator-theme.css`)
+ * também estão fora, e uma regra em camada perderia para eles.
+ */
+
+/* No Kids a aula não tem o alto do celular: o vídeo que acompanha a rolagem gruda no topo da tela. */
+.kids-aula {
+  --sz-lesson-stage-top: 0.75rem;
+  background: var(--sz-ground);
+}
+
+/* A preparação tem o mesmo alto da agenda. Ao entrar, a aula retoma suas margens. */
+.kids-aula:has([data-live-preparar]) {
+  padding-block-start: min(2.5rem, calc(var(--fx-margem) * 0.8));
+}
+@media (width >= 64rem) {
+  /* A lista de colegas ou avisos pode crescer sem deslocar a entrada. */
+  [data-live-preparar] [data-live-target="room-join"] {
+    align-self: flex-start;
+  }
+  [data-live-preparar] div:has(> video) {
+    min-height: 26.25rem;
+    gap: 1em;
+    padding: 1.5rem;
+  }
+  [data-live-preparar] video ~ :is(img, span) {
+    width: 9.375rem;
+    height: 9.375rem;
+  }
+  [data-live-preparar] .kz-lista,
+  [data-live-preparar] .kz-item {
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  [data-live-preparar] .kz-item {
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+}
+
+/* Com menu lateral e pouco espaço, reservar a coluna maior para os testes. */
+@media (64rem <= width < 85rem) {
+  [data-live-preparar] {
+    --fx-vao: 1.125rem;
+  }
+  [data-live-preparar] .kz-titulo {
+    font-size: min(var(--fx-titulo), clamp(2rem, 3.1vw, 2.5rem));
+  }
+  [data-live-preparar] > div:has(> section) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  [data-live-preparar] div:has(> video) {
+    min-height: 22rem;
+    padding: 1rem;
+  }
+  [data-live-preparar] .kz-secao {
+    font-size: min(var(--fx-secao), 1.5rem);
+  }
+  [data-live-preparar] .kz-item {
+    --fx-ladrilho: 2.5rem;
+    gap: 0.625rem;
+  }
+  [data-live-preparar] .kz-item > .kz-item__texto {
+    min-width: min(100%, 9rem);
+  }
+  :where([data-live-preparar] .kz-item) > .kz-botao {
+    padding-inline: 0.875rem;
+  }
+}
+
+/* Na revisão, o vídeo tem a largura da página. Dentro do projeto, volta a
+   dividir o espaço com a atividade e a lista fica abaixo da gravação. */
+.kids-aula:has(.kz-sala__corpo[data-revisao]) {
+  padding-block-start: min(2.5rem, calc(var(--fx-margem) * 0.8));
+}
+.kz-sala__corpo[data-revisao] {
+  container: revisao-oficina / inline-size;
+}
+.kz-oficina-fim.kz-carta {
+  gap: calc(var(--fx-vao) * 0.9);
+  padding: var(--fx-vao);
+}
+/* A primeira faixa reserva mais espaço para o botão de jogar. */
+:where([data-band="faisca"]) .kz-oficina-fim .kz-titulo {
+  font-size: var(--fx-secao);
+}
+.kz-gravacao ol {
+  gap: 0.375rem;
+}
+.kz-oficina-depois.kz-grade {
+  gap: calc(var(--fx-vao) * 0.8);
+}
+.kz-oficina-depois > .kz-carta {
+  padding: calc(var(--fx-vao) * 0.8);
+}
+.kz-oficina-depois .kz-ladrilho {
+  width: calc(var(--fx-ladrilho) * 1.3);
+  height: calc(var(--fx-ladrilho) * 1.3);
+}
+.kz-gravacao > .kz-carta {
+  min-width: 0;
+}
+@container revisao-oficina (width >= 46rem) {
+  .kz-gravacao:has(#as-partes) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@container revisao-oficina (width < 59rem) {
+  .kz-oficina-fim .kz-titulo {
+    font-size: var(--fx-secao);
+  }
+  .kz-oficina-fim .kz-figura {
+    max-width: var(--fx-zappy);
+    max-height: var(--fx-zappy);
+  }
+}
+@container revisao-oficina (width < 34rem) {
+  .kz-oficina-fim {
+    flex-direction: column;
+    text-align: center;
+  }
+  .kz-oficina-fim > div {
+    flex: none;
+    align-items: center;
+  }
+  .kz-oficina-fim .kz-botao {
+    width: 100%;
+  }
+}
+
+/* ── O alto ── */
+.kz-aula-alto {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.6);
+  width: 100%;
+  color: var(--sz-ink);
+}
+.kz-aula-alto__nome {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 34%;
+}
+.kz-aula-alto__nome:last-child {
+  max-width: none;
+}
+.kz-aula-alto .kz-numero {
+  color: var(--kz-quase-texto);
+  font-weight: 900;
+  font-size: var(--fx-texto);
+}
+.kz-aula-alto :is(.kz-botao, .kz-numero, .kz-estrelas) {
+  flex: none;
+}
+/* O fundo da aula é o cinza da trilha. */
+.kz-aula-alto .kz-progresso__trilho {
+  height: calc(var(--fx-ladrilho) * 0.45);
+  background: var(--sz-card);
+  box-shadow: inset 0 0 0 2px var(--sz-card-step);
+}
+/* Na Faísca a barra é contínua e divide o alto com as três estrelas. */
+.kz-aula-alto:has(> .kz-estrelas) {
+  max-width: 68.75rem;
+  margin-inline: auto;
+  & .kz-progresso__trilho {
+    height: 1.5rem;
+    background: var(--sz-ground-alt);
+  }
+  & .kz-progresso__trilho > i {
+    background: var(--kz-progresso);
+    box-shadow: var(--kz-relevo-progresso);
+  }
+}
+@media (width < 40rem) {
+  .kz-aula-alto__nome {
+    display: none;
+  }
+}
+/* No tablet quem encolhe é o nome, que quebra em duas linhas: a barra continua dizendo quanto falta. */
+@media (width >= 40rem) {
+  .kz-aula-alto > :is(.kz-barra-partes, .kz-progresso) {
+    flex: 1 1 10rem;
+    min-width: 9rem;
+  }
+}
+
+/* ── O texto com markdown dentro das peças: a letra é a da peça ── */
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+/* A letra da peça já é 800: o negrito do `.lesson-prose` (700) sairia mais fino que o resto. */
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose strong {
+  font-weight: 900;
+}
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose :is(p, ul, ol) {
+  margin-block: 0.35em;
+}
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose > :first-child:is(p, ul, ol, h1, h2, h3) {
+  margin-top: 0;
+}
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose > :last-child:is(p, ul, ol, h1, h2, h3) {
+  margin-bottom: 0;
+}
+
+/* ── O rótulo dos blocos interativos ──
+   Eles saem do member-shell sem passar pelos blocos da aula, então a pílula chega por aqui. */
+[data-band] .sz-lesson-sections .sz-lesson-chip[data-chip] {
+  --unit: var(--kz-verde);
+  gap: 0.45em;
+  padding: 0.45em 1em;
+  font-weight: 900;
+  font-size: var(--fx-apoio);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+[data-band] .sz-lesson-sections .sz-lesson-chip[data-chip="book"] {
+  --unit: var(--kz-azul);
+}
+[data-band] .sz-lesson-sections .sz-lesson-chip > svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+/* A faixa da aula é medida com o rodapé. Mesmo sem rede, Sair e os controles continuam disponíveis. */
+body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
+  display: none;
+}
+.sz-lesson-nav-immersive:has(.kz-internet--aula) {
+  background: var(--kz-quase-suave);
+}
+.sz-lesson-nav-immersive .kz-internet--aula {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (width < 40rem) {
+  .kz-internet--aula .kz-internet__texto > * {
+    font-size: var(--fx-apoio);
+    line-height: 1.25;
+  }
+  .kz-internet--aula > .kz-ladrilho {
+    display: none;
+  }
+}
+@media (width < 25rem) {
+  .sz-lesson-nav-inner:has(.kz-botao.sz-lesson-nav-next[aria-busy="true"]) {
+    flex-wrap: wrap;
+  }
+  .sz-lesson-nav-inner .sz-lesson-nav-next[aria-busy="true"] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* A capa fica inteira até o primeiro play, inclusive a legenda no rodapé. */
+.kz-aula-reproduzir {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border-radius: var(--fx-raio);
+  cursor: pointer;
+}
+.kz-aula-reproduzir__icone {
+  width: max(3rem, var(--fx-toque));
+  height: max(3rem, var(--fx-toque));
+  padding: 0.75rem;
+  border: 3px solid var(--sz-card);
+  border-radius: 50%;
+  background: var(--sz-ink);
+  color: var(--sz-card);
+}
+.kz-aula-reproduzir:is(:hover, :focus-visible) > .kz-aula-reproduzir__icone {
+  background: var(--sz-action);
+}
+
+/* Na aula o alto e a navegação usam as mesmas margens que a atividade.
+ * As medidas verticais vêm da faixa do curso, inclusive quando ela muda. */
+.kids-aula:has(.kz-aula-alto) {
+  --kids-lesson-gutter: 1rem;
+  padding-top: 0;
+  padding-inline: var(--kids-lesson-gutter);
+}
+.kids-aula :has(> .kz-aula-alto) {
+  row-gap: calc(var(--fx-vao) * 0.7);
+  padding-top: calc(var(--fx-vao) * 0.7);
+}
+.kids-aula :has(> .kz-aula-alto > .kz-estrelas) {
+  row-gap: 1.375rem;
+  padding-top: 1.625rem;
+}
+@media (width < 31.25rem) {
+  .kids-aula :has(> .kz-aula-alto > .kz-estrelas) {
+    row-gap: 0.875rem;
+    padding-top: 1rem;
+  }
+}
+@media (31.25rem <= width < 56.25rem) {
+  .kids-aula:has(.kz-aula-alto) {
+    --kids-lesson-gutter: 1.75rem;
+  }
+}
+@media (width >= 56.25rem) {
+  .kids-aula:has(.kz-aula-alto) {
+    --kids-lesson-gutter: 3.75rem;
+  }
+}
+/* O rótulo e a capa seguem a régua da faixa. */
+.kids-aula .kids-unit-cyan:has(> .kz-rotulo) {
+  gap: calc(var(--fx-vao) * 0.55);
+}
+.kids-aula .kids-unit-cyan > .kz-rotulo {
+  gap: 0.4em;
+  min-height: calc(var(--fx-ouvir) * 0.8);
+  padding: 0 0.9em;
+}
+
+/* No cartão da Faísca o rótulo tem 40 px e o espaço até a capa é de 16 px. */
+@media (width >= 56.25rem) {
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-block:has(.kids-unit-cyan > .kz-rotulo) {
+    padding: 1.125rem 1.25rem 1.375rem;
+  }
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .kids-unit-cyan:has(> .kz-rotulo) {
+    gap: 1rem;
+  }
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .kids-unit-cyan > .kz-rotulo {
+    min-height: 2.5rem;
+    padding-inline: 1.125rem;
+    gap: 0.5rem;
+    font-size: 1.0625rem;
+  }
+}
+
+/* O botão continua ocupando a capa inteira. Só o desenho sobe para
+ * deixar a legenda livre. Na Faísca o desenho é maior e centralizado. */
+.sz-lesson-video-slot .kz-aula-reproduzir__icone {
+  --kz-lado-reproduzir: calc(var(--fx-toque-g) * 1.2);
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: var(--kz-lado-reproduzir);
+  height: var(--kz-lado-reproduzir);
+  padding: calc(var(--kz-lado-reproduzir) * 0.27);
+  transform: translate(-50%, -50%);
+  border: 0;
+  box-shadow: 0 0 0 5px var(--sz-card);
+  stroke-width: 2.6;
+}
+.kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-video-slot .kz-aula-reproduzir__icone {
+  --kz-lado-reproduzir: 6.5rem;
+  top: 50%;
+  box-shadow: 0 0 0 6px var(--sz-card);
+}
+@media (23rem <= width < 40rem) {
+  .kids-aula:has(.kz-aula-alto)
+    :is(.kz-aula-alto, .sz-lesson-nav-inner)
+    .kz-botao--em-pe-no-celular {
+    gap: 3px;
+    min-width: 3.5rem;
+    padding: 5px 8px;
+    font-size: 0.9375rem;
+    line-height: 1.1;
+  }
+  .kids-aula:has(.kz-aula-alto)
+    :is(.kz-aula-alto, .sz-lesson-nav-inner)
+    .kz-botao--em-pe-no-celular
+    > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .kids-aula:has(.kz-aula-alto) .sz-lesson-nav-help > .kz-ladrilho {
+    --kz-lado: 1.875rem;
+    width: var(--kz-lado);
+    height: var(--kz-lado);
+  }
+}
+@media (width >= 80rem) {
+  /* Na Faísca, o ícone mantém as ações em uma linha. O texto do botão
+   * continua disponível para o leitor de tela e para a visita guiada. */
+  .sz-lesson-block:has(.kz-estudio-na-aula [data-sz-faisca]) :has(> [data-sz-ampliar-editor]) {
+    --fx-toque: 3.5rem;
+    --fx-icone: 1.5rem;
+    gap: 0.625rem;
+  }
+  :where(.sz-lesson-block:has(.kz-estudio-na-aula [data-sz-faisca]))
+    [data-sz-ampliar-editor]
+    ~ .kz-botao {
+    font-size: 1.25rem;
+  }
+  .sz-lesson-block:has(.kz-estudio-na-aula [data-sz-faisca]) [data-sz-ampliar-editor] {
+    width: var(--fx-toque);
+    padding-inline: 0;
+  }
+  :where(.sz-lesson-block:has(.kz-estudio-na-aula [data-sz-faisca]))
+    [data-sz-ampliar-editor]
+    > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* O Estúdio na coluna da atividade. O modo expandido tem sua própria altura. */
+.kz-estudio-na-aula {
+  height: clamp(24rem, 54dvh, 32rem);
+}
+@media (width >= 68rem) {
+  .kz-estudio-na-aula {
+    height: clamp(26rem, 48dvh, 36rem);
+  }
+
+  /* A mesa da atividade tem abas em linha, como a gaveta do Estúdio. */
+  .kz-estudio-na-aula .kz-abas-da-tela {
+    padding: 0 0.75rem;
+    background: var(--sz-ground);
+  }
+  .kz-estudio-na-aula .kz-abas-da-tela > .kz-abas {
+    grid-auto-columns: max-content;
+    gap: 0.375rem;
+  }
+  .kz-estudio-na-aula .kz-abas-da-tela > .kz-abas button[role="tab"] {
+    border-radius: 0;
+    border-bottom: 0.25rem solid transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--sz-ink);
+  }
+  .kz-estudio-na-aula .kz-abas-da-tela > .kz-abas button[aria-selected="true"] {
+    border-bottom-color: var(--sz-action);
+  }
+}
+
+/* ── O pé ── */
+.sz-lesson-sections .sz-lesson-nav-immersive:has(.kz-botao) {
+  border-top: 2px solid var(--sz-line);
+  padding: calc(var(--fx-vao) * 0.4) max(1rem, calc(var(--fx-vao) * 0.8));
+}
+.kids-aula:has(.kz-aula-alto) .sz-lesson-nav-immersive:has(.kz-botao) {
+  padding: calc(var(--fx-vao) * 0.45) var(--kids-lesson-gutter) calc(var(--fx-vao) * 0.6);
+}
+.kids-aula:has(.kz-aula-alto) .sz-lesson-nav-inner {
+  max-width: none;
+}
+.kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-nav-inner {
+  max-width: 80rem;
+}
+
+/* Na Faísca a figura da ajuda tem respiros diferentes dos da seta de avanço. */
+@media (width >= 40rem) {
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-nav-inner {
+    & :is(.sz-lesson-nav-help, .sz-lesson-nav-next) {
+      gap: calc(var(--fx-icone) * 12 / 28);
+    }
+    & .sz-lesson-nav-help {
+      padding-inline: calc(var(--fx-icone) / 2) calc(var(--fx-icone) * 24 / 28);
+    }
+    & .sz-lesson-nav-help > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-icone) * 44 / 28);
+    }
+    & .sz-lesson-nav-next {
+      padding-inline: var(--fx-icone);
+    }
+    & .sz-lesson-nav-next > .lucide-arrow-right {
+      width: calc(var(--fx-icone) * 27 / 28);
+      height: calc(var(--fx-icone) * 27 / 28);
+    }
+  }
+}
+
+.kids-aula:has(.kz-aula-alto) .sz-lesson-nav-inner > div:has(> .sz-lesson-nav-next) {
+  gap: calc(var(--fx-vao) * 0.3);
+}
+
+/* O caminho divide a linha com os botões. A frase quebra dentro dela; os desenhos não encolhem: sem
+   lugar para eles, os botões de seguir descem. */
+.sz-lesson-nav-inner:has(.kz-botao) > div:first-child:has(.kz-falta) {
+  flex: 1 1 20rem;
+}
+@media (width >= 40rem) {
+  .sz-lesson-nav-inner:has(.kz-botao) > div:first-child:has(.kz-falta) {
+    min-width: min-content;
+  }
+  .sz-lesson-nav-inner > div:first-child:has(.kz-falta__espera) {
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+}
+@media (width < 40rem) {
+  .sz-lesson-nav-inner:has(.kz-botao) .sz-lesson-nav-prev:disabled {
+    display: none;
+  }
+  /* Sem o aviso no meio, os três botões cabem numa linha: a "Próxima parte" quebra em duas. */
+  .sz-lesson-nav-inner:has(.kz-botao):not(:has(.kz-falta, .sz-lesson-live-wait)) {
+    flex-wrap: nowrap;
+  }
+  .sz-lesson-nav-inner:has(.kz-botao):not(:has(.kz-falta, .sz-lesson-live-wait)) > div:first-child {
+    flex: none;
+  }
+  .sz-lesson-nav-inner:has(.kz-botao) > div:last-child {
+    min-width: 0;
+  }
+}
+
+/* ── A missão do computador no pé da aula ──
+   O pé é o da aula, com os comandos da missão: Anterior, Dica, Recomeçar, Desfazer, a ajuda e o
+   Conferir. O verde é um só. A "Próxima parte" espera a missão passar; na parte que já estava feita ela
+   fica branca, para a criança seguir sem refazer. */
+.sz-lesson-nav-inner:has(> .kz-pe-da-missao) {
+  & > .kz-pe-da-missao,
+  & > div:nth-child(2) {
+    display: contents;
+  }
+  & > .kz-pe-da-missao > div {
+    order: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  & .sz-lesson-nav-help {
+    order: 2;
+    margin-inline-start: auto;
+  }
+  & > div:nth-child(2) > :not(.sz-lesson-nav-help) {
+    order: 3;
+  }
+  & > .kz-pe-da-missao > .kz-botao {
+    order: 4;
+  }
+  & .kz-falta,
+  & > div:first-child > .kz-apoio {
+    display: none;
+  }
+}
+.sz-lesson-nav-inner:has(> .kz-pe-da-missao > .kz-botao) {
+  & > div:nth-child(2) > :disabled {
+    display: none;
+  }
+  & .kz-botao--terminar.sz-lesson-nav-next {
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+    color: var(--sz-action);
+  }
+}
+@media (width < 40rem) {
+  .sz-lesson-nav-inner.sz-lesson-nav-inner:has(> .kz-pe-da-missao) {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    /* Uma linha de comandos e, embaixo, a ação da vez. */
+    & > .kz-pe-da-missao > .kz-botao,
+    & > div:nth-child(2) > :not(.sz-lesson-nav-help) {
+      flex: 1 1 8rem;
+    }
+  }
+}
+
+/* O desenho repete a instrução. Preserve o texto e a leitura em voz alta. */
+@media (width < 23rem) {
+  .sz-lesson-nav-inner .kz-falta:has(> .kz-ouvir) > .kz-ladrilho {
+    display: none;
+  }
+  .sz-lesson-nav-inner .kz-falta:has(> .kz-ouvir) > .kz-falta__texto {
+    font-size: var(--fx-apoio);
+  }
+  .kids-aula .sz-lesson-video-gate-card .kz-botao--grande {
+    padding-inline: 0.6em;
+  }
+}
+
+/* ── A resposta da verificação, no lugar do pé ── */
+.kz-aula-resposta {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--sz-lesson-tabs-height, calc(3.5rem + env(safe-area-inset-bottom)));
+  z-index: 45;
+  display: grid;
+  min-height: var(--sz-lesson-nav-height, 0);
+  outline: none;
+}
+.kz-aula-resposta > .kz-resposta {
+  padding-inline: max(1rem, calc(var(--fx-vao) * 0.8));
+  border-radius: 0;
+}
+body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
+  visibility: hidden;
+}
+@media (width >= 48rem) {
+  .kz-aula-resposta {
+    bottom: 0;
+  }
+  .kids-shell-row:has(aside.kids-menu:not([aria-hidden="true"])) .kz-aula-resposta {
+    left: var(--kids-menu-width);
+  }
+}
+@media (width >= 64rem) {
+  .kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .kz-aula-resposta {
+    right: var(--lesson-outline-width);
+  }
+}
+
+.kids-shell-row:has(.kz-galeria[data-band="faisca"]) {
+  --montar-alca-topo: calc(100dvh - 4.875rem - env(safe-area-inset-bottom));
+}
+
+/* A aula, o personagem e o quarto usam a mesma alça por faixa. */
+.kids-shell-row:has(
+  > [aria-controls="kids-lesson-outline"],
+  .kz-montar,
+  .kz-galeria[data-band="faisca"]
+) {
+  --aula-alca-altura: 3.5rem;
+  --aula-alca-raio: 1rem;
+  --aula-alca-menu: 1.875rem;
+  --aula-alca-lista: 2rem;
+  --aula-alca-icone: 1.25rem;
+}
+.kids-shell-row:has([data-band="faisca"] .kz-aula-alto),
+[data-band="faisca"] .kids-shell-row:has(.kz-montar),
+.kids-shell-row:has(.kz-galeria[data-band="faisca"]) {
+  --aula-alca-altura: 3.75rem;
+  --aula-alca-raio: 1.125rem;
+  --aula-alca-menu: 2.125rem;
+  --aula-alca-lista: 2.125rem;
+  --aula-alca-icone: 1.375rem;
+}
+.kids-shell-row:has(
+    > [aria-controls="kids-lesson-outline"],
+    .kz-montar,
+    .kz-galeria[data-band="faisca"]
+  )
+  > [data-side] {
+  top: var(--montar-alca-topo, 7.375rem);
+  height: var(--aula-alca-altura);
+  border: 0;
+  /* O desenho estreito não diminui a área de toque. */
+  &::after {
+    position: absolute;
+    inset-block: 0;
+    width: max(44px, 100%);
+    content: "";
+  }
+  & > svg {
+    width: var(--aula-alca-icone);
+    height: var(--aula-alca-icone);
+    stroke-width: 2.6;
+  }
+  &[data-side="left"] {
+    width: var(--aula-alca-menu);
+    border-radius: 0 var(--aula-alca-raio) var(--aula-alca-raio) 0;
+    color: var(--sz-on-action);
+    box-shadow: 0 0 0 2px var(--menu-2);
+    &::after {
+      left: 0;
+    }
+  }
+  &[data-side="right"] {
+    width: var(--aula-alca-lista);
+    border-radius: var(--aula-alca-raio) 0 0 var(--aula-alca-raio);
+    background: var(--sz-card);
+    color: var(--sz-ink);
+    box-shadow: 0 0 0 2px var(--sz-line);
+    &::after {
+      right: 0;
+    }
+  }
+  &:focus-visible {
+    outline: 3px solid var(--sz-action);
+    outline-offset: 2px;
+  }
+}
+
+[data-band]:not([data-band="faisca"]) .kids-shell-row:has(.kz-montar) {
+  --montar-alca-topo: 8rem;
+}
+
+/* ── A lista de aulas ──
+   A coluna, a alça e o rodapé leem a MESMA largura (`--lesson-outline-width`). */
+.kids-shell-row:has(#kids-lesson-outline) {
+  --lesson-outline-width: min(23.75rem, 92vw);
+}
+@media (width >= 64rem) {
+  .kids-shell-row:has(:is([data-band="faisca"], [data-band="explorador"]) #kids-lesson-outline) {
+    --lesson-outline-width: 26.25rem;
+  }
+}
+.kz-lista-de-aulas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.7);
+  min-height: 0;
+  padding: calc(var(--fx-vao) * 0.8);
+  overflow-y: auto;
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: var(--fx-texto);
+}
+.kz-lista-de-aulas__alto,
+.kz-lista-de-aulas li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.kz-lista-de-aulas :is(h2, h3) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.kz-lista-de-aulas nav {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.8);
+}
+.kz-lista-de-aulas ol {
+  display: grid;
+  gap: 0.4em;
+  margin: 0.6em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kz-lista-de-aulas li > :is(a, div) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.7em;
+  min-width: 0;
+  min-height: calc(var(--fx-toque) + 6px);
+  padding: 0.4em 0.6em;
+  border-radius: var(--fx-raio);
+  color: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.kz-lista-de-aulas li > a:hover {
+  background: var(--sz-ground);
+}
+.kz-lista-de-aulas li > a[aria-current] {
+  background: var(--kz-acao-suave);
+  box-shadow: inset 0 0 0 3px var(--sz-action);
+}
+.kz-lista-de-aulas li > a:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 2px;
+}
+.kz-lista-de-aulas :is(.kz-nome, .kz-apoio) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* A Faísca procura a aula pela imagem e pode ouvir o título sem abrir o link. */
+.kids-shell-row:has(#kids-lesson-outline.kz-lista-em-janela) {
+  --lesson-outline-width: 0px;
+}
+.kz-minhas-aulas > .kz-janela__miolo > .kz-janela__titulo {
+  flex-wrap: wrap;
+  padding-inline-start: 0;
+}
+.kz-minhas-aulas__avaliar {
+  margin-inline-start: auto;
+}
+.kz-minhas-aulas__avaliar:empty {
+  display: none;
+}
+.kz-minhas-aulas nav > ol {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kz-minhas-aulas nav li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto var(--fx-ladrilho);
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.6);
+  padding: calc(var(--fx-vao) * 0.5);
+  border: 2px solid var(--sz-line);
+  border-radius: var(--fx-raio-carta);
+  box-shadow: 0 4px 0 var(--sz-line);
+}
+.kz-minhas-aulas nav li:has([aria-current]) {
+  border-color: var(--sz-action);
+  box-shadow:
+    0 4px 0 var(--sz-action),
+    0 0 0 2px var(--sz-action);
+}
+.kz-minhas-aulas nav li > :is(a, div) {
+  display: grid;
+  grid-area: 1 / 1 / 2 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--fx-raio);
+}
+.kz-minhas-aulas nav li > button {
+  position: relative;
+  grid-area: 1 / 2;
+}
+.kz-minhas-aulas nav .kz-foto,
+.kz-minhas-aulas__nome {
+  grid-area: 1 / 1;
+}
+.kz-minhas-aulas nav .kz-foto {
+  width: min(10rem, 42%);
+  aspect-ratio: 16 / 10;
+}
+.kz-minhas-aulas__nome {
+  display: grid;
+  gap: 0.25em;
+  padding-inline-start: calc(min(10rem, 42%) + var(--fx-vao) * 0.6);
+  overflow-wrap: anywhere;
+}
+.kz-minhas-aulas nav li .kz-ladrilho {
+  grid-column: 3;
+}
+@media (width < 40rem) {
+  .kz-minhas-aulas > .kz-janela__miolo > .kz-janela__titulo:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(var(--fx-toque), auto) auto;
+    justify-items: start;
+    padding-inline: 0;
+  }
+  .kz-minhas-aulas > .kz-janela__miolo > .kz-janela__titulo > .kz-secao {
+    grid-row: 2;
+  }
+  .kz-minhas-aulas__avaliar {
+    grid-row: 3;
+    margin-inline-start: 0;
+  }
+  .kz-minhas-aulas nav li {
+    gap: 0.4rem;
+  }
+  .kz-minhas-aulas nav .kz-foto {
+    width: min(100%, 7rem);
+  }
+  .kz-minhas-aulas__nome {
+    grid-area: 2 / 1 / 3 / -1;
+    padding: 0;
+  }
+  .kz-minhas-aulas nav li .kz-ladrilho {
+    grid-row: 1;
+  }
+  .kz-minhas-aulas nav li > button {
+    align-self: start;
+  }
+}
+
+/* ── O fim ── */
+.kz-aula-fim[data-band="faisca"] {
+  background: var(--sz-card);
+}
+.kz-aula-fim__alto {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.7);
+  text-align: start;
+}
+.kz-aula-fim__alto > .kz-figura {
+  --kz-vezes: 1.4;
+}
+.kz-aula-fim[data-band="faisca"] .kz-aula-fim__alto {
+  display: grid;
+  grid-template-columns: auto auto;
+  row-gap: calc(var(--fx-vao) * 0.5);
+}
+.kz-aula-fim[data-band="faisca"] .kz-aula-fim__alto > .kz-figura {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.kz-aula-fim[data-band="faisca"] .kz-titulo {
+  color: var(--kz-quase-texto);
+}
+.kz-aula-fim[data-band="faisca"] .kz-feitos {
+  max-width: 40rem;
+}
+.kz-aula-fim__mural.kz-nota {
+  width: 100%;
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+.kz-aula-fim__mural > .kz-nota__texto {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--fx-vao) * 0.5);
+}
+.kz-conte {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.55);
+  width: 100%;
+}
+@media (width < 40rem) {
+  .kz-aula-fim__alto,
+  .kz-aula-fim[data-band="faisca"] .kz-aula-fim__alto {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* A orientação se adapta à divisória da aula, inclusive com a lista de aulas aberta. */
+.kz-quadro-aula {
+  container: plano / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.55);
+  padding: calc(var(--fx-vao) * 0.65);
+  overflow-wrap: anywhere;
+  font-size: var(--fx-texto);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.kz-quadro-aula h2 .kz-selo {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.kz-quadro-aula__colunas,
+.kz-quadro-aula__campos {
+  display: grid;
+  gap: 0.6em;
+}
+@container plano (width >= 26rem) {
+  .kz-quadro-aula__colunas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kz-quadro-aula__campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.kz-passo-projeto {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7em;
+  padding: 0.6em 0.7em;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+}
+.kz-passo-projeto[aria-current] {
+  background: var(--kz-quase-suave);
+  box-shadow: inset 0 0 0 3px var(--kz-amarelo);
+}
+.kz-passo-projeto__numero {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--fx-ladrilho);
+  aspect-ratio: 1;
+  border-radius: calc(var(--fx-ladrilho) * 0.3);
+  background: var(--sz-ground-alt);
+  color: var(--sz-ink);
+  font-weight: 900;
+}
+.kz-passo-projeto[aria-current] .kz-passo-projeto__numero {
+  background: var(--kz-amarelo);
+}
+.kz-rotulo-teste {
+  min-height: var(--fx-ouvir);
+  padding-inline: 0.8em;
+  font-size: var(--fx-apoio);
+}
+
+/* Cartões dos blocos que o player compartilha com outras áreas. */
+.kids-aula .sz-lesson-sections .sz-lesson-block,
+.kids-aula .sz-lesson-video-gate-card,
+[data-sz-pagina] .kids-carta {
+  --sz-activity-card-radius: var(--fx-raio-carta);
+  --sz-activity-card-padding: calc(var(--fx-vao) * 0.65);
+  border: 0;
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+}
+/* O aviso define a altura enquanto a atividade está bloqueada. O editor permanece
+   montado e recupera a altura natural quando o vídeo libera a atividade. */
+.kids-aula .sz-lesson-video-gate-host > [inert] {
+  contain: size;
+  overflow: clip;
+  min-height: 0;
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate {
+  align-items: center;
+  padding: calc(var(--fx-vao) * 0.8);
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-card {
+  max-width: 30rem;
+  padding: calc(var(--fx-vao) * 0.9);
+  gap: calc(var(--fx-vao) * 0.5);
+  color: var(--sz-ink);
+}
+.kids-aula .sz-lesson-video-gate-mascot > * {
+  width: calc(var(--fx-zappy) * 1.2);
+  height: calc(var(--fx-zappy) * 1.2);
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-title {
+  min-width: 0;
+  color: inherit;
+  font-size: var(--fx-secao);
+  font-weight: 900;
+  text-wrap: balance;
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-text {
+  max-width: none;
+  color: inherit;
+  font-size: var(--fx-texto);
+  line-height: 1.35;
+  font-weight: 800;
+}
+.kids-aula .sz-lesson-sections .sz-lesson-block {
+  padding: var(--sz-activity-card-padding);
+}
+.kids-aula
+  .sz-lesson-sections
+  .sz-lesson-block:has(.sz-lesson-materials[data-kids], .kz-aula-em-breve) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* A missão do computador: o balão e o computador já são os cartões. "Faça você" e "Atividade
+   obrigatória" ficam para o leitor de tela. */
+.kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-missao-na-aula) {
+  max-width: 69rem;
+}
+.kids-aula .sz-lesson-sections .sz-lesson-block:has(.kz-missao-na-aula) {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+
+  & .sz-lesson-requirement,
+  & .sz-lesson-activity > div:has(> .sz-lesson-chip) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  & .sz-lesson-activity > fieldset {
+    margin-top: 0;
+  }
+}
+
+/* A revisão já nomeia a etapa e apresenta a cena e as alternativas em cartões. */
+[data-band="explorador"] .sz-lesson-immersive:has([data-sz-previsao]) {
+  max-width: 65rem;
+}
+[data-band="explorador"] .sz-lesson-sections .sz-lesson-block:has([data-sz-previsao]) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+[data-band="explorador"] .kz-rotulo:has(~ [data-sz-previsao]) {
+  display: none;
+}
+
+.kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-aula-em-breve) {
+  max-width: 57.5rem;
+}
+.kids-aula .sz-lesson-sections[data-layout="reading"]:has(.sz-lesson-materials[data-kids]) {
+  max-width: 65rem;
+}
+.kids-aula .sz-lesson-block:has(.kz-aula-em-breve:only-child):only-child {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 2 * var(--fx-toque) - 7rem);
+}
+.kz-aula-em-breve {
+  width: 100%;
+}
+.kz-aula-em-breve > img {
+  width: min(100%, calc(var(--fx-zappy) * 2.8));
+  height: auto;
+  object-fit: contain;
+}
+@media (width >= 64rem) {
+  .kids-aula .sz-lesson-block:has(.kz-aula-em-breve:only-child):only-child {
+    /* O recado ocupa a coluna entre o alto e o pé, com o respiro inferior da proposta. */
+    justify-items: stretch;
+    min-height: calc(100dvh - 2 * var(--fx-toque) - 2.45 * var(--fx-vao) - 2rem);
+  }
+  .kz-aula-em-breve > img {
+    height: 16.25rem;
+    width: auto;
+    flex: none;
+  }
+}
+@media (width >= 72.5rem) {
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) {
+    & .sz-lesson-sections[data-layout="reading"]:has(.kz-aula-em-breve) {
+      max-width: 65rem;
+    }
+    & .sz-lesson-block:has(.kz-aula-em-breve:only-child):only-child {
+      min-height: 0;
+    }
+    & .kz-aula-em-breve {
+      padding: 2.5rem;
+      flex-direction: column;
+      gap: 1.625rem;
+      text-align: center;
+    }
+    & .kz-aula-em-breve > img {
+      height: 17.5rem;
+    }
+    & .kz-aula-em-breve .kz-recado__texto {
+      max-width: 100%;
+      align-items: center;
+      gap: 1.625rem;
+      font-size: 1.5625rem;
+    }
+    & .kz-aula-em-breve .kz-linha {
+      gap: 1rem;
+    }
+    & .kz-aula-em-breve .kz-secao {
+      font-size: 2.625rem;
+    }
+  }
+}
+.sz-lesson-materials[data-kids] {
+  container: materiais / inline-size;
+}
+.sz-lesson-materials[data-kids] .sz-lesson-materials-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fx-vao);
+}
+@container materiais (width >= 36rem) {
+  .sz-lesson-materials[data-kids] .sz-lesson-materials-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material {
+  min-width: 0;
+  border-radius: var(--fx-raio-carta);
+  padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.7);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-action {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--fx-vao) * 0.5);
+  align-items: center;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fx-raio);
+  box-shadow: none;
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-action:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 4px;
+}
+.kz-material-capa {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  aspect-ratio: 2;
+  padding: 5% 6%;
+  border-radius: calc(var(--fx-raio-carta) * 0.7);
+  background: var(--kz-acao-suave);
+  color: var(--sz-action);
+}
+.kz-material-capa > svg {
+  width: 28%;
+  height: 70%;
+}
+.kz-material-capa i {
+  width: 30%;
+  aspect-ratio: 0.9;
+  border: 0.45em solid var(--sz-card);
+  border-radius: calc(var(--fx-raio) * 0.55);
+  background: linear-gradient(
+    to bottom,
+    var(--sz-ground-alt) 63%,
+    var(--sz-card) 63% 70%,
+    var(--sz-card-step) 70% 76%,
+    var(--sz-card) 76% 83%,
+    var(--sz-card-step) 83% 89%,
+    var(--sz-card) 89%
+  );
+  box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-label,
+.sz-lesson-materials[data-kids] .sz-lesson-materials-title {
+  color: var(--sz-ink);
+  font: 800 var(--fx-cartao) / 1.1 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.sz-lesson-materials[data-kids]
+  :is(.sz-lesson-material-meta, .sz-lesson-material-required, .sz-lesson-material-note) {
+  font-size: var(--fx-apoio);
+  color: var(--sz-ink-muted);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-icon {
+  width: var(--fx-ladrilho);
+  height: var(--fx-ladrilho);
+  border-radius: calc(var(--fx-ladrilho) * 0.3);
+  background: var(--sz-action);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-action-step);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-icon svg {
+  width: var(--fx-icone);
+  height: var(--fx-icone);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-cta {
+  grid-column: 1 / -1;
+  align-self: end;
+  min-height: var(--fx-toque);
+  font-size: var(--fx-letra);
+  font-weight: 900;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  color: var(--sz-ink);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-action:active:not(:disabled) {
+  translate: 0;
+  box-shadow: none;
+}
+.sz-lesson-materials[data-kids]
+  .sz-lesson-material-action:active:not(:disabled)
+  .sz-lesson-material-cta {
+  translate: 0 var(--fx-relevo);
+  box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+}
+
+/* Faça você e jogo da biblioteca. O alvo do toque ocupa a casa inteira, inclusive vazia. */
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] {
+  gap: calc(var(--fx-vao) * 0.5);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] > :first-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--fx-vao) * 0.45);
+  width: 100%;
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado] {
+  position: relative;
+  justify-content: center;
+  height: clamp(6.5rem, 12vh, 8rem);
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-ground);
+  border: 3px dashed var(--sz-ink-muted);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado="true"] {
+  background: color-mix(in srgb, var(--kz-verde) 13%, var(--sz-card));
+  border: 4px solid var(--kz-verde);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado] > div {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  height: 62%;
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-fg-drop^="ninho-"] {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop^="ninho-"]
+  > svg {
+  width: min(95%, 7rem);
+  height: 65%;
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-fg-drop="chao"] {
+  background: var(--sz-ground);
+  gap: calc(var(--fx-vao) * 0.4);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop="chao"]
+  > button {
+  background: var(--sz-card);
+  border-radius: var(--fx-raio-carta);
+  box-shadow: 0 4px var(--sz-ink-muted);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop="chao"]
+  > button[aria-pressed="true"] {
+  outline: 4px solid var(--sz-action);
+}
+
+/* No jogo há espaço para quatro casas lado a lado quando o menu fica à esquerda.
+   A aula compartilha a tela com o vídeo, por isso conserva as duas colunas. */
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] > div {
+  pointer-events: none;
+}
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] > div > button {
+  pointer-events: auto;
+}
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-fg-drop="chao"] {
+  padding: clamp(8px, 1.4vh, 16px);
+  gap: clamp(8px, 1vw, 16px);
+}
+@media (min-width: 1024px) {
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] > :first-child {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] {
+    height: clamp(7rem, 19vh, 12rem);
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-fg-drop^="ninho-"] > svg {
+    width: min(95%, 11rem);
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] button[aria-pressed],
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] button[aria-pressed] > svg {
+    width: clamp(4rem, 10vh, 7rem);
+    height: clamp(4rem, 10vh, 7rem);
+  }
+}
+
+/* O resultado fica no lugar do Estúdio, com a capa do projeto se o aparelho a guardou. */
+.kz-resultado-do-projeto {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: var(--fx-vao);
+  padding: calc(var(--fx-toque) + var(--fx-vao)) var(--fx-vao) var(--fx-vao);
+  overflow-wrap: anywhere;
+}
+.kz-resultado-do-projeto > * {
+  min-width: 0;
+}
+/* Em telas curtas a miniatura não pode empurrar a ação para baixo da barra fixa. */
+@media (width < 40rem) and (height < 48rem) {
+  .kz-resultado-do-projeto > .kz-foto,
+  .kz-resultado-do-projeto .kz-janela__figura {
+    display: none;
+  }
+  .kz-resultado-do-projeto {
+    padding-inline: 0;
+  }
+}
+@media (width >= 68rem) {
+  .kids-aula .sz-lesson-immersive[data-layout="reading"]:has(.kz-resultado-do-projeto) {
+    max-width: 65rem;
+  }
+  .kz-resultado-do-projeto:has(> .kz-foto) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A escolha inteira continua visível quando a coluna da experiência encolhe. */
+.kz-colisao {
+  display: grid;
+  gap: var(--fx-vao);
+  container-type: inline-size;
+}
+.kz-colisao fieldset {
+  min-width: 0;
+}
+.kz-colisao legend {
+  font-weight: 800;
+  margin-block-end: 0.5rem;
+}
+.kz-colisao fieldset > div,
+.kz-colisao__acoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.kz-colisao button {
+  white-space: normal;
+  min-width: 0;
+  height: auto;
+  min-height: 2.75rem;
+}
+.kz-colisao [aria-pressed="true"] {
+  outline: 0.1875rem solid var(--sz-action);
+  outline-offset: 0.0625rem;
+}
+.kz-colisao [aria-pressed="true"]:focus-visible {
+  outline-color: var(--sz-ink);
+  outline-offset: 0.25rem;
+}
+@container (width < 23rem) {
+  .kz-colisao fieldset > div,
+  .kz-colisao__acoes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kz-quiz-revisao > .kz-revisao-ilustrada {
+  flex-direction: column;
+  align-items: stretch;
+  padding-inline: 0;
+}
+.kz-revisao-ilustrada .kz-quiz-porque {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.5);
+}
+.kz-quiz-revisao .kz-revisao-ilustrada .kz-quiz-porque > div {
+  flex: 1;
+  min-width: 0;
+}
+.kz-revisao-ilustrada .kz-quiz-porque > :first-child {
+  width: clamp(2.5rem, 9vw, 5rem);
+  flex: none;
+}
+.kz-revisao-ilustrada .kz-escolhas--foto img {
+  max-height: none;
+}
+
+.sz-lesson-sections:has(.kz-revisao-ilustrada) {
+  max-width: 75rem;
+}
+.kz-revisao-ilustrada .kz-quiz-porque[data-certa] {
+  background: color-mix(in srgb, var(--kz-verde) 12%, var(--sz-card));
+}
+.kz-revisao-ilustrada .kz-quiz-porque .lesson-prose {
+  color: var(--sz-ink);
+  font-size: var(--fx-texto);
+  font-weight: 800;
+}
+.kz-revisao-ilustrada .kz-quiz-porque .lesson-prose > p {
+  margin: 0;
+}
+.kz-revisao-ilustrada .kz-escolha__pe .kz-letra {
+  display: none;
+}
+.kz-revisao-ilustrada .kz-escolha__pe {
+  justify-content: center;
+}
+@media (width < 24rem) {
+  .kz-revisao-ilustrada .kz-quiz-porque {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+  .kz-revisao-ilustrada .kz-quiz-porque > :first-child {
+    justify-self: center;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .kz-quiz-revisao .kz-revisao-ilustrada .kz-quiz-porque > div:nth-child(2) {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  .kz-revisao-ilustrada .kz-quiz-porque > :last-child:not(:nth-child(2)) {
+    justify-self: center;
+  }
+}
+
+@media (width < 24rem) {
+  [data-band="faisca"] .kz-escolhas--foto .kz-escolha__pe {
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+  }
+}
+
+/* Na coluna da aula, o palco e os números precedem as escolhas. */
+.kz-experimento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--fx-vao) * 0.6);
+  container: experimento / inline-size;
+  font-size: var(--fx-texto);
+  color: var(--sz-ink);
+}
+.kz-experimento__cena {
+  width: 100%;
+  display: block;
+  border-radius: var(--fx-raio);
+}
+.kz-experimento__numeros,
+.kz-experimento__acoes,
+.kz-experimento__linha,
+.kz-experimento__resposta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--fx-vao) * 0.45);
+}
+.kz-experimento__numeros span {
+  background: var(--sz-ground);
+  font-weight: 800;
+  border-radius: var(--fx-raio);
+  padding: 0.45em 0.8em;
+}
+.kz-experimento__linha [aria-pressed="true"] {
+  outline: 3px solid var(--sz-action);
+  outline-offset: 1px;
+}
+.kz-experimento__linha [aria-pressed="true"]:focus-visible {
+  outline-color: var(--sz-ink);
+  outline-offset: 4px;
+}
+.kz-experimento .kz-botao {
+  white-space: normal;
+  min-height: max(44px, var(--fx-toque));
+  height: auto;
+  min-width: 0;
+  padding-inline: 0.8em;
+  max-width: 100%;
+}
+.kz-experimento__acoes {
+  justify-content: center;
+}
+.kz-experimento__resposta {
+  padding: var(--fx-vao);
+  border-radius: var(--fx-raio);
+  background: var(--kz-quase-suave);
+}
+.kz-experimento__resposta[data-acerto="true"] {
+  background: var(--kz-certo-suave);
+}
+.kz-experimento summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.kz-experimento .kz-colisao {
+  gap: calc(var(--fx-vao) * 0.55);
+}
+@container experimento (width >= 35rem) {
+  .kz-experimento .kz-colisao fieldset {
+    display: flow-root;
+  }
+  .kz-experimento .kz-colisao legend {
+    float: left;
+    width: 28%;
+    padding-block: 0.6em;
+  }
+}
+
+/* Na agenda, o verde claro indica que já dá para entrar na sala. */
+.kz-oficina-estado.kz-selo--feito {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+.kz-oficina-estado.kz-selo--neutro {
+  color: var(--sz-ink);
+}
+
+/* A próxima oficina. A foto segue as alturas das pranchas, o texto pode crescer. */
+.kz-proxima-oficina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+.kz-proxima-oficina__arte {
+  display: grid;
+  place-items: end center;
+  background: var(--kz-teal);
+  padding: 1.125rem 1.125rem 0;
+}
+.kz-proxima-oficina__arte > img {
+  width: auto;
+  height: min(11rem, 25dvh);
+  object-fit: contain;
+  object-position: bottom;
+}
+.kz-proxima-oficina__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 0.5);
+  min-width: 0;
+  padding: var(--fx-vao);
+  overflow-wrap: anywhere;
+}
+.kz-proxima-oficina__texto > .kz-linha,
+.kz-proxima-oficina__texto > .kz-acoes {
+  max-width: 100%;
+}
+.kz-proxima-oficina__dia {
+  margin: 0;
+}
+.kz-proxima-oficina__dia a {
+  border-radius: var(--fx-raio);
+  flex: none;
+}
+.kz-proxima-oficina__dia a:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 4px;
+}
+@media (width >= 48rem) {
+  .kz-proxima-oficina {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+  .kz-proxima-oficina__arte > img {
+    height: 13.25rem;
+  }
+  [data-band="inventor"] .kz-proxima-oficina__arte > img {
+    height: 15.75rem;
+  }
+  :is([data-band="explorador"], [data-band="construtor"]) .kz-proxima-oficina__arte > img {
+    height: 17.625rem;
+  }
+}
+/* Na Faísca a arte tem moldura branca e o calendário dá acesso ao encontro marcado. */
+[data-band="faisca"] .kz-proxima-oficina {
+  padding: 1.25rem;
+  gap: 1.375rem;
+}
+[data-band="faisca"] .kz-proxima-oficina__arte {
+  border-radius: var(--fx-raio);
+  padding: 1rem 1rem 0;
+}
+[data-band="faisca"] .kz-proxima-oficina__texto {
+  gap: 1.375rem;
+  padding: 0;
+}
+[data-band="faisca"] .kz-proxima-oficina .kz-titulo {
+  font-size: min(2.625rem, var(--fx-titulo));
+}
+@media (width >= 48rem) {
+  [data-band="faisca"] .kz-proxima-oficina {
+    grid-template-columns: min(30rem, 47.06%) minmax(0, 1fr);
+    gap: clamp(1rem, 2.25vw, 2rem);
+    align-items: center;
+  }
+  [data-band="faisca"] .kz-proxima-oficina__arte > img {
+    height: 17.875rem;
+  }
+  .kz-proxima-oficina__dia {
+    font-size: 1.6875rem;
+  }
+  .kz-proxima-oficina__dia .kz-ladrilho {
+    --kz-lado: var(--fx-toque);
+  }
+}
+
+/* Em telas curtas a figura cede altura antes que o botão encoste na barra do celular. */
+@media (width < 40rem) and (height <= 44rem) {
+  .kz-proxima-oficina__arte {
+    padding-top: 0.5rem;
+  }
+  .kz-proxima-oficina__arte > img {
+    height: 12dvh;
+  }
+  .kz-proxima-oficina__texto {
+    padding: 0.75rem;
+  }
+  .kz-proxima-oficina .kz-proxima-oficina__texto .kz-titulo {
+    font-size: max(var(--fx-cartao), 1.5rem);
+  }
+  [data-band="faisca"] .kz-proxima-oficina {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  [data-band="faisca"] .kz-proxima-oficina__texto {
+    gap: 0.75rem;
+  }
+}
+@media (width < 40rem) {
+  .kz-proxima-oficina .kz-acoes > .kz-botao--grande {
+    padding-inline: min(4vw, 1rem);
+  }
+}
+
+/* No celular pequeno o título já ocupa duas linhas. A apresentação continua no Ouvir. */
+@media (width < 24rem) and (height <= 44rem) {
+  .kz-cabecalho:has(+ .kz-proxima-oficina) .kz-cabecalho__frase {
+    display: none;
+  }
+}
+
+/* A ilustração da agenda vazia acompanha a escala de cada faixa. */
+.kz-oficinas-vazio > img {
+  width: auto;
+  height: min(calc(var(--fx-zappy) * 3.4), 33dvh);
+  object-fit: contain;
+}
+@media (width >= 64rem) {
+  .kz-recado.kz-oficinas-vazio {
+    --agenda-altura: 28.75rem;
+    min-height: min(var(--agenda-altura), 100dvh - 12rem);
+  }
+  [data-band="explorador"] .kz-oficinas-vazio {
+    --agenda-altura: 37.5rem;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-oficinas-vazio {
+    --agenda-altura: 35rem;
+  }
+  .kz-oficinas-vazio > img {
+    height: calc(var(--fx-zappy) * 3.4);
+  }
+  [data-band="faisca"] .kz-oficinas-vazio {
+    min-height: max(32.5rem, 100dvh - 11rem);
+    gap: 1.625rem;
+  }
+  [data-band="faisca"] .kz-oficinas-vazio > img {
+    height: min(21.125rem, 38dvh);
+  }
+}
+@media (width < 40rem) and (height < 50rem) {
+  .kz-recado.kz-oficinas-vazio {
+    min-height: 0;
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+  .kz-oficinas-vazio > img {
+    height: min(calc(var(--fx-zappy) * 3.4), clamp(4rem, 100dvh - 37rem, 33dvh));
+  }
+}
+@media (width < 40rem) and (height < 60rem) {
+  [data-band="construtor"] .kz-oficinas-vazio > img {
+    height: clamp(4rem, 100dvh - 42rem, 33dvh);
+  }
+}
+@media (width < 40rem) and (height < 48rem) {
+  /* Com pouco espaço, Helena divide a linha com o título. As ações ficam acima do menu. */
+  [data-band="construtor"] .kz-oficinas-vazio .kz-secao {
+    font-size: var(--fx-texto);
+  }
+  [data-band="construtor"] .kz-oficinas-vazio .kz-recado__texto > p {
+    font-size: var(--fx-apoio);
+    line-height: 1.25;
+  }
+  .kz-recado.kz-oficinas-vazio {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+  .kz-recado.kz-oficinas-vazio > img {
+    width: 100%;
+    height: 4.5rem;
+    max-width: none;
+  }
+  .kz-oficinas-vazio .kz-recado__texto {
+    display: contents;
+  }
+  .kz-oficinas-vazio :is(p, .kz-acoes) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  [data-band="faisca"] .kz-recado.kz-oficinas-vazio {
+    display: flex;
+  }
+  [data-band="faisca"] .kz-oficinas-vazio > img {
+    height: 22dvh;
+  }
+}
+
+/* O palco também pode estar flutuando sobre a atividade. Use a largura do vídeo
+   para reservar o canto do botão de ampliar e o da câmera durante a demonstração. */
+.sz-live-stage {
+  container: transmissao / inline-size;
+  --espaco-ampliar: 14rem;
+}
+/* Na recepção a frase pode ocupar mais linhas do que a altura do vídeo.
+   Só a espera cresce com o texto. Ao admitir, volta a proporção da câmera. */
+.sz-live-stage > .aspect-video:has(.kz-sala__espera):not(:has(.kz-sala__oscilou)) {
+  aspect-ratio: auto;
+}
+.sz-live-stage > .aspect-video > :has(> .kz-sala__espera) {
+  min-height: 56.25cqi;
+  height: auto;
+}
+.kz-sala__espera {
+  overflow-wrap: anywhere;
+}
+@container transmissao (width < 28rem) {
+  .sz-live-stage > .aspect-video > :has(> .kz-sala__espera) {
+    padding: 1.5rem 1rem 0.875rem;
+  }
+  .kz-sala__espera {
+    gap: 0.5rem;
+  }
+  .kz-sala__espera > :first-child {
+    max-width: 3.5rem;
+    max-height: 3.5rem;
+  }
+}
+/* No celular o aviso pode ser mais alto que o vídeo 16:9. O texto determina
+   a altura mínima da cena até a transmissão voltar. O vídeo continua montado. */
+.kz-selo.kz-sala__reconectando {
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+.sz-live-stage > div > :has(> .kz-sala__oscilou) {
+  background: var(--kz-cinza);
+  overflow: auto;
+}
+.sz-live-stage > .aspect-video:has(.kz-sala__oscilou) {
+  aspect-ratio: auto;
+}
+.sz-live-stage > .aspect-video:has(.kz-sala__oscilou) > :first-child {
+  position: absolute;
+  inset: 0;
+}
+.sz-live-stage > .aspect-video > :has(> .kz-sala__oscilou) {
+  position: relative;
+  min-height: 56.25cqi;
+}
+.sz-live-stage:has(.kz-sala__oscilou) .sz-live-stage-enlarge[aria-pressed="false"] {
+  visibility: hidden;
+}
+.sz-live-stage:has(.kz-sala__oscilou) .sz-live-stage-enlarge[aria-pressed="true"] {
+  z-index: 1;
+}
+@container transmissao (width < 28rem) {
+  .kz-sala__oscilou .kz-figura {
+    display: none;
+  }
+  .kz-sala__oscilou .kz-cartao {
+    text-align: center;
+    padding: 0.75rem;
+  }
+}
+/* Ao girar a tela, os cantos da transmissão precisam trocar de posição no mesmo
+   quadro. Mesmo 0,01 ms de transição pode deixar o nome sob o botão de ampliar. */
+.sz-live-stage
+:is(.sz-live-stage-labels, .sz-live-stage-camera, .sz-live-stage-enlarge, .sz-live-stage-peers) {
+  transition-property: none;
+}
+.sz-live-stage-labels {
+  right: var(--espaco-ampliar);
+}
+.sz-live-stage-labels > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sz-live-stage-camera ~ .sz-live-stage-peers {
+  max-width: calc(75% - 1.75rem);
+}
+/* Com a demonstração aberta, o cartão de quem conduz ocupa o alto à direita.
+   O botão de ampliar desce, no canto livre ao lado das câmeras da turma. */
+@container transmissao (width >= 42rem) {
+  /* Mesmo com a fonte ampliada, preservar a margem direita e a folga até o nome. */
+  .sz-live-stage-enlarge {
+    max-width: calc(var(--espaco-ampliar) - 0.75rem - 0.5rem);
+    white-space: normal;
+  }
+  .sz-live-stage-camera {
+    top: 0.875rem;
+    right: 0.875rem;
+    bottom: auto;
+    width: clamp(6rem, 13.5cqi, 8rem);
+    padding: 0.625rem;
+    color: white;
+    background: var(--menu);
+    border: none;
+    text-align: center;
+  }
+  .sz-live-stage-camera > video {
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .sz-live-stage-teacher {
+    display: block;
+    margin-top: 0.375rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 800;
+    font-size: 0.875rem;
+  }
+  .sz-live-stage-camera ~ .sz-live-stage-labels > span:first-child {
+    display: none;
+  }
+  .sz-live-stage-camera ~ .sz-live-stage-peers {
+    max-width: min(75% - 1.75rem, 100% - 15rem);
+  }
+  .sz-live-stage-camera ~ .sz-live-stage-enlarge {
+    top: auto;
+    bottom: 0.75rem;
+  }
+}
+@container transmissao (width < 42rem) {
+  .sz-live-stage-labels {
+    right: 4.25rem;
+    gap: 0.25rem;
+  }
+  .sz-live-stage-enlarge {
+    justify-content: center;
+    width: 2.75rem;
+  }
+  .sz-live-stage-enlarge > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sz-live-stage-camera {
+    min-width: 0;
+    bottom: 0.5rem;
+    right: 0.5rem;
+  }
+}
+@container transmissao (width < 28rem) {
+  .sz-live-stage-labels {
+    top: 0.375rem;
+    left: 0.5rem;
+  }
+  .sz-live-stage-labels > span {
+    padding: 0.125rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+  .sz-live-stage-peers {
+    padding: 0.25rem;
+    gap: 0.25rem;
+    scrollbar-width: thin;
+  }
+  .sz-live-stage-peers > li {
+    width: clamp(3.5rem, 23cqi, 5rem);
+  }
+}
+
+@media (width < 30rem) {
+  .kz-barra.kz-sala__barra {
+    padding: 0.375rem 0.75rem;
+    gap: 0.25rem 0.5rem;
+  }
+}
+
+/* Há uma única indicação da troca de parte. Quando o cabeçalho está à
+ * vista, destacar o próprio status sem cobrir o título nem mover os botões. */
+.kz-oficina:has([data-parte-visivel]) .sz-lesson-live-notice {
+  display: none;
+}
+.kz-oficina:has(.sz-lesson-live-notice:not(:empty)) .kz-sala__parte[data-parte-visivel] {
+  border-radius: var(--fx-raio);
+  background: var(--sz-action);
+  box-shadow: 0 0 0 0.25rem var(--sz-action);
+  color: var(--sz-card);
+}
+
+/* O rodapé da aula continua disponível durante a chamada. Reservar espaço para
+   as duas barras medidas, inclusive quando as ações mudam de tamanho. */
+@media (width < 48rem) {
+  .kz-barra.kz-sala__barra {
+    margin-top: -0.75rem;
+  }
+}
+@media (width >= 64rem) {
+  .kz-oficina:has(.sz-live-controls) .sz-lesson-sections > :has(> #lesson-tool) {
+    /* A navegação é fixa. O fim do projeto já tem espaço abaixo das duas barras. */
+    margin-block-end: 0;
+  }
+  .kz-oficina:has(.kz-sala__barra) {
+    padding-inline: 1.5rem;
+  }
+  .kz-oficina .kz-barra.kz-sala__barra {
+    margin-inline: -1.5rem;
+    padding: 0.875rem 1.5rem;
+    gap: 1rem;
+  }
+  .kz-oficina > div:has(> .kz-sala__barra),
+  .kz-oficina .kz-sala__corpo:has(.sz-live-controls) {
+    gap: 1.25rem;
+  }
+  .kz-sala__corpo .kz-sala__painel {
+    padding: 1.125rem;
+    gap: 0.875rem;
+  }
+}
+@media (width >= 64rem) and (height >= 48rem) {
+  .kz-oficina .sz-live-controls .kz-menu--barra {
+    padding: 0.875rem 1.5rem;
+    gap: 0.625rem;
+  }
+  .kz-oficina .sz-live-controls .kz-menu__item {
+    --fx-ladrilho: calc(var(--fx-toque) + 0.25rem);
+    flex: 0 1 auto;
+    min-width: 5.75rem;
+    max-width: none;
+    gap: 0.375rem;
+    padding: 0 0.375rem;
+    font-size: var(--fx-apoio);
+    line-height: 1.45;
+    font-weight: 900;
+  }
+  .kz-oficina .kz-sala__corpo:has(.sz-live-controls) .sz-lesson-stage {
+    --sala-livre: calc(
+      100dvh -
+      var(--kz-sala-alto, 7rem) -
+      var(--sz-live-bar-height, 7rem) -
+      var(--sz-lesson-nav-height, 5rem)
+    );
+    max-width: max(18rem, calc((var(--sala-livre) - 7.5rem) * 16 / 9));
+  }
+}
+
+@media (width < 40rem) {
+  .kz-oficina .sz-lesson-nav-inner:has(.sz-lesson-live-wait) {
+    gap: 0.375rem;
+  }
+  .kz-oficina .sz-lesson-nav-inner > div:last-child:has(.sz-lesson-live-wait) {
+    display: contents;
+  }
+  .kz-oficina .sz-lesson-nav-inner .sz-lesson-live-wait {
+    order: 1;
+    flex: 1 0 100%;
+    max-width: none;
+    text-align: center;
+  }
+  .kz-oficina .sz-lesson-nav-inner:has(.sz-lesson-live-wait) .sz-lesson-nav-next {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+}
+
+/* A conversa divide o espaço com a aula. A transmissão e o projeto continuam
+   montados quando alguém alterna entre a conversa e os materiais. */
+.kz-selo.kz-sala__ao-vivo {
+  background: var(--kz-vermelho);
+  color: white;
+}
+@media (width >= 75rem) and (height >= 42rem) {
+  .kz-sala__corpo:has(> .kz-sala__painel) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23.25rem;
+    align-items: start;
+  }
+  .kz-sala__corpo > :not(.kz-sala__painel) {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .kz-sala__corpo > .kz-sala__painel {
+    position: sticky;
+    grid-column: 2;
+    grid-row: 1;
+    inset: 1rem auto auto;
+    width: 100%;
+    height: max(10rem, calc(100dvh - var(--pe) - var(--kz-sala-alto, 10rem) - 1.5rem));
+    margin: 0;
+    gap: 0.625rem;
+    padding: 1rem;
+    border-radius: var(--fx-raio-carta);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-line);
+  }
+}
+.kz-sala__painel > ol {
+  min-height: 5.5rem;
+}
+.kz-sala__enviar {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.5);
+}
+@media (width < 48rem), (height < 48rem) {
+  .kz-sala__enviar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .kz-sala__enviar > .kz-lista {
+    grid-column: 1 / -1;
+  }
+  .kz-sala__enviar .kz-botao {
+    padding-inline: 0.625rem;
+  }
+}
+@media (height < 48rem) {
+  .kz-sala__painel:has(> ol) {
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .kz-sala__painel .kz-lembrete {
+    padding: 0.375rem 0.5rem;
+  }
+  .kz-sala__corpo .kz-sala__painel .kz-lembrete > p {
+    flex-basis: 9rem;
+  }
+  .kz-sala__enviar .kz-campo > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .kz-sala__enviar textarea.kz-campo__caixa {
+    font-size: 1rem;
+    padding: 0.35em 0.5em;
+  }
+}
+
+.kz-gravacao > .kz-carta:has(#as-partes) {
+  padding: calc(var(--fx-vao) * 0.7);
+  gap: 0.5em;
+  font-size: var(--fx-texto);
+}
+.kz-gravacao #as-partes + ol button {
+  font-size: inherit;
+  line-height: 1.35;
+}
+.kz-gravacao video {
+  display: block;
+  border-radius: var(--fx-raio);
+}
+.kz-gravacao .kz-aula-reproduzir .kz-aula-reproduzir__icone {
+  width: min(6rem, 35%);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 1rem;
+  color: var(--kz-noite);
+  background: var(--kz-amarelo);
+  border: 0;
+  border-radius: var(--fx-raio);
+  box-shadow: 0 var(--fx-relevo) var(--kz-amarelo-degrau);
+}
+.kz-gravacao .kz-aula-reproduzir:focus-visible {
+  outline: 3px solid var(--sz-action);
+}
+.kz-gravacao__tempo {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-icone) * 0.6);
+  margin-top: calc(var(--fx-vao) * 0.5);
+  padding: 0 0.4em 0.3em;
+  font-size: var(--fx-texto);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.kz-gravacao__tempo progress {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--fx-ladrilho) * 0.32);
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sz-ground-alt);
+}
+.kz-gravacao__tempo progress::-webkit-progress-bar {
+  border-radius: inherit;
+  background: var(--sz-ground-alt);
+}
+.kz-gravacao__tempo progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--kz-azul);
+}
+.kz-gravacao__tempo progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--kz-azul);
+}

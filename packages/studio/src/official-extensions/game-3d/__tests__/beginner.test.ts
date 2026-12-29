@@ -144,6 +144,40 @@ describe('percurso básico do Jogo 3D', () => {
     // Uma caixa só (de z -1 a 7) barraria; com um pedaço por vez, o vão entre eles fica livre.
     expect(player.position.x).toBeGreaterThan(5)
   })
+  test('a peça sem contato do Molda do Inventor (szSemContato) não barra nem conta no toque', () => {
+    const { api, fire } = loadRuntime({ realGeometry: true }),
+      world = call(api, 'createScene', 'tela'),
+      player = call(api, 'createBox', world, { size: 1 }),
+      // Um modelo montado: o cubo de reserva e, dentro, o corpo com a bandeira presa nele.
+      robo = call(api, 'createBox', world, { size: 2 }),
+      corpo = call(api, 'createBox', world, { size: 2 })
+    world._dt = 1 / 60
+    robo.add(corpo)
+    robo.userData.sz.modelRoot = corpo
+    call(api, 'setPosition', robo, 3, 0, 0)
+    const bandeira = corpo.clone(false)
+    bandeira.position.set(0, 0, 3)
+    bandeira.userData = { szSemContato: true }
+    corpo.add(bandeira)
+    call(api, 'setSolid', robo)
+    call(api, 'setPosition', player, 0, 0, 3)
+    fire('keydown', { code: 'ArrowRight', preventDefault() {} })
+    for (let i = 0; i < 120; i++) call(api, 'topDown', player, 4)
+    fire('keyup', { code: 'ArrowRight' })
+    // A bandeira está no caminho (z 3); só o corpo (z 0) barraria.
+    expect(player.position.x).toBeGreaterThan(5)
+    // Encostar na bandeira não é encostar; no corpo, é.
+    let toques = 0
+    call(api, 'onTouch', player, robo, () => toques++)
+    call(api, 'animate', world, () => {})
+    call(api, 'setPosition', player, 3, 0, 3)
+    world.renderer._loop(0)
+    world.renderer._loop(16)
+    expect(toques).toBe(0)
+    call(api, 'setPosition', player, 3, 0, 0)
+    world.renderer._loop(32)
+    expect(toques).toBe(1)
+  })
   test('um modelo sólido barra pelo modelo, não pelo cubo de reserva que o envolve', () => {
     const { api, fire } = loadRuntime({ realGeometry: true }),
       world = call(api, 'createScene', 'tela'),

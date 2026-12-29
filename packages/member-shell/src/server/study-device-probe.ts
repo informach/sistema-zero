@@ -5,9 +5,9 @@ const DEVICE_TOKEN = /^[A-Za-z0-9_-]{43}$/
 
 /**
  * Este navegador é de ALUNO com uma autorização VIVA? Usado pelo proxy só na raiz `/` sem
- * sessão, para decidir entre a escolha "Quem vai entrar?" e a entrada do aluno. O Auth só
+ * sessão, para selecionar a rota de entrada do aparelho. O Auth só
  * reconhece o navegador enquanto ele tem um acesso vivo (sem isso a lista vem vazia).
- * Qualquer falha responde `false`: na dúvida a pessoa vê a escolha, nunca uma lista.
+ * Qualquer falha responde `false` e usa a entrada padrão.
  */
 export async function hasLiveStudyDevice(
   deviceToken: string | undefined,

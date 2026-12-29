@@ -2,9 +2,11 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { StudioLiveProBuildRequestSchema } from '@sistemazero/core/studio/live-pro-runtime'
 import { StudioLiveRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { Elysia, t } from 'elysia'
+import type { LiveService } from '../../../application/live/live.service'
 import type { LiveWorkspaceService } from '../../../application/live/live-workspace.service'
 import type { AuthorizeLiveRuntimeService } from '../../../application/studio/authorize-live-runtime.service'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
+import { LiveAccessError } from '../../../domain/live/live.errors'
 import {
   assertInternalCaller,
   assertNoLiveSupportWrite,
@@ -14,6 +16,7 @@ import {
   resolveStudentName,
   resolveUserId,
 } from '../auth'
+import { resolveLiveActor } from './live.routes'
 
 const uuid = () => t.String({ format: 'uuid' })
 const Params = t.Object({ id: uuid() })
@@ -25,6 +28,34 @@ const Commit = t.Object({
   mutationId: uuid(),
   project: t.Record(t.String(), t.Unknown()),
 })
+/** O cursor da educadora no projeto da criança (a equipe e a educadora da escola). */
+const CursorBody = t.Object({
+  deviceId: uuid(),
+  writerEpoch: t.Integer({ minimum: 0 }),
+  x: t.Number({ minimum: 0, maximum: 1 }),
+  y: t.Number({ minimum: 0, maximum: 1 }),
+  revision: t.Optional(t.Integer({ minimum: 0 })),
+  target: t.Optional(
+    t.Union([
+      t.Null(),
+      t.Object({
+        kind: t.Union([t.Literal('control'), t.Literal('block')]),
+        id: t.String({ minLength: 1, maxLength: 128 }),
+      }),
+      t.Object(
+        {
+          kind: t.Literal('code'),
+          id: t.String({ minLength: 1, maxLength: 512 }),
+          start: t.Integer({ minimum: 0 }),
+          end: t.Integer({ minimum: 0 }),
+          modelVersion: t.Integer({ minimum: 1 }),
+          sourceSha256: t.String({ pattern: '^[a-f0-9]{64}$' }),
+        },
+        { additionalProperties: false },
+      ),
+    ]),
+  ),
+})
 const actor = (headers: Record<string, string | undefined>) => ({
   id: resolveUserId(headers),
   accountId: resolveAccountId(headers),
@@ -34,6 +65,8 @@ const actor = (headers: Record<string, string | undefined>) => ({
 
 export function liveWorkspaceRoutes(deps: {
   workspace: LiveWorkspaceService
+  /** Oficinas da escola E-7: a conferência da educadora do app Escola (a delegação de agora). */
+  live?: Pick<LiveService, 'qualifySchoolEducator'>
   runtime?: AuthorizeLiveRuntimeService
   internalToken?: string
   requireAdminEnabled: boolean
@@ -199,36 +232,7 @@ export function liveWorkspaceRoutes(deps: {
       '/workspaces/:id/cursor',
       ({ request, headers, params, body }) =>
         workspace(request).cursor(actor(headers), params.id, body),
-      {
-        params: Params,
-        body: t.Object({
-          deviceId: uuid(),
-          writerEpoch: t.Integer({ minimum: 0 }),
-          x: t.Number({ minimum: 0, maximum: 1 }),
-          y: t.Number({ minimum: 0, maximum: 1 }),
-          revision: t.Optional(t.Integer({ minimum: 0 })),
-          target: t.Optional(
-            t.Union([
-              t.Null(),
-              t.Object({
-                kind: t.Union([t.Literal('control'), t.Literal('block')]),
-                id: t.String({ minLength: 1, maxLength: 128 }),
-              }),
-              t.Object(
-                {
-                  kind: t.Literal('code'),
-                  id: t.String({ minLength: 1, maxLength: 512 }),
-                  start: t.Integer({ minimum: 0 }),
-                  end: t.Integer({ minimum: 0 }),
-                  modelVersion: t.Integer({ minimum: 1 }),
-                  sourceSha256: t.String({ pattern: '^[a-f0-9]{64}$' }),
-                },
-                { additionalProperties: false },
-              ),
-            ]),
-          ),
-        }),
-      },
+      { params: Params, body: CursorBody },
     )
     .post(
       '/workspaces/:id/return',
@@ -236,5 +240,57 @@ export function liveWorkspaceRoutes(deps: {
         workspace(request).returnAuthorship(actor(headers), params.id, body),
       { params: Params, body: Commit },
     )
-  return new Elysia({ name: 'live-workspaces' }).use(student).use(admin)
+  // Oficinas da escola E-7: a educadora do app Escola ajuda no projeto da criança da turma da
+  // escola, com a delegação `assist` conferida a cada pedido (o encontro vem em `?sessionId=`).
+  const schoolActor = async (headers: Record<string, string | undefined>, request: Request) => {
+    const sessionId = new URL(request.url).searchParams.get('sessionId')
+    if (!sessionId || !deps.live) throw new ValidationError('Informe o encontro do projeto.')
+    const qualified = await deps.live.qualifySchoolEducator(resolveLiveActor(headers), sessionId, [
+      'assist',
+    ])
+    if (!qualified.educator) throw new LiveAccessError('Esta pessoa não ajuda nesta turma agora.')
+    return qualified
+  }
+  const school = new Elysia({ prefix: '/members/live/school' })
+    .onBeforeHandle(guard)
+    .onBeforeHandle(support)
+    .post(
+      '/workspaces/:id/assistance',
+      async ({ request, headers, params }) =>
+        workspace(request).requestAssistance(await schoolActor(headers, request), params.id),
+      { params: Params },
+    )
+    .post(
+      '/workspaces/:id/cancel-assistance',
+      async ({ request, headers, params, body }) =>
+        workspace(request).cancelAssistance(
+          await schoolActor(headers, request),
+          params.id,
+          body.requestId,
+        ),
+      { params: Params, body: t.Object({ requestId: uuid() }) },
+    )
+    .post(
+      '/workspaces/:id/attach',
+      async ({ request, headers, params, body }) =>
+        workspace(request).attachTeacher(
+          await schoolActor(headers, request),
+          params.id,
+          body.deviceId,
+        ),
+      { params: Params, body: Device },
+    )
+    .post(
+      '/workspaces/:id/cursor',
+      async ({ request, headers, params, body }) =>
+        workspace(request).cursor(await schoolActor(headers, request), params.id, body),
+      { params: Params, body: CursorBody },
+    )
+    .post(
+      '/workspaces/:id/return',
+      async ({ request, headers, params, body }) =>
+        workspace(request).returnAuthorship(await schoolActor(headers, request), params.id, body),
+      { params: Params, body: Commit },
+    )
+  return new Elysia({ name: 'live-workspaces' }).use(student).use(admin).use(school)
 }

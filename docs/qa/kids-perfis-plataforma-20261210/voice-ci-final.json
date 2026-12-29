@@ -1,0 +1,206 @@
+{
+  "kind": "final-kids-voice-ci-qualification",
+  "capturedAt": "2026-12-11T04:49:18.763Z",
+  "run": 48707705613,
+  "attempt": 2,
+  "sha": "c3ff6c1527a4c2b06ee23e2d6d91abc664198649",
+  "mode": "feature",
+  "status": "completed",
+  "conclusion": "success",
+  "successfulJobs": 31,
+  "skippedJobs": 1,
+  "jobs": [
+    {
+      "name": "community-kids-e2e",
+      "id": 149737942060,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-python-extensions",
+      "id": 149737944265,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "multiplayer-kernel",
+      "id": 149737944583,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-webkit-1",
+      "id": 149737945311,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-pacotes",
+      "id": 149737945340,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-firefox-2",
+      "id": 149737945341,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-estudio",
+      "id": 149737945370,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "typecheck-2",
+      "id": 149737945407,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-multiplayer",
+      "id": 149737945627,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-firefox-1",
+      "id": 149737945673,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "members-image",
+      "id": 149737945849,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-chromium-1",
+      "id": 149737946005,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci",
+      "id": 149737946224,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-webkit-2",
+      "id": 149737946269,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-firefox",
+      "id": 149737946388,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-firefox-webgl",
+      "id": 149737946428,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-webkit-4",
+      "id": 149737946551,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-chromium-3",
+      "id": 149737946931,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-chromium-2",
+      "id": 149737946974,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-webkit-3",
+      "id": 149737947073,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "typecheck-0",
+      "id": 149737989034,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "typecheck-3",
+      "id": 149737995436,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-demais",
+      "id": 149737996693,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-storage-macos",
+      "id": 149737996884,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-banco",
+      "id": 149738000252,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "typecheck-1",
+      "id": 149738000708,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "virada-browser",
+      "id": 149738004962,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-sandbox",
+      "id": 149738005731,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "desktop-windows",
+      "id": 149738006691,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "molda-cenarios-e2e",
+      "id": 149738007702,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "arquipelago",
+      "id": 149738008473,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy-staging",
+      "id": 149750345683,
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ]
+}

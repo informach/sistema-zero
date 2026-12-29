@@ -1,5 +1,866 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## A sessão da conta conferida em cada etapa do pedido (MP-12, 28/12/2026)
+
+Na staging, o `subscribe-order` respondeu 503 `FAMILY_ACCOUNT_AUTHORITY_UNAVAILABLE` sem criar
+pedido: a conferência da sessão (`CurrentFamilyAccountAuthority`, `family-order/account-authority.ts`)
+vale 2 s, e o pedido inteiro (Auth, Catalog, Members, banco e Payments) cabia numa só.
+- **Cada etapa tem a sua conferência.** `renew(refresh?)` relê `own-regular-session` com o MESMO ator
+  (a ação e o hash do comando continuam os da captura) e abre uma janela nova de 2 s a partir dali,
+  nunca além do JWT. A releitura da família (`refresh`, o `buyerFamily` da mesma família) corre junto
+  e TROCA as restrições anteriores: quem já chamou `restrictBy` precisa passar `refresh`, senão a
+  capacidade fecha. O prazo de cada conferência não mudou; cada etapa continua tendo de terminar
+  dentro da sua (`assertCurrent` no fim dela).
+- **Recusas:** sessão negada pelo Auth fecha e continua `DENIED` (401) nas conferências seguintes;
+  resposta de outro ator, Auth fora do ar, relógio voltando ou leitura além da nova janela fecham com
+  `UNAVAILABLE`; capacidade fechada não renova. Família trocada devolve o erro da família (409) e não
+  abre janela nova.
+- **Onde renova** (`checkout-components.ts`: `stageFamily`, `renewStage`, `proceedFor`): no começo
+  das leituras (junto do primeiro `buyerFamily`, sem custo), antes da reserva no Catalog (`claim`) ou
+  no Members (vaga da oficina), antes do crédito do curso, antes de gravar (junto do `buyerFamily`
+  que já existia) e depois da cobrança, antes da vista: o `proceed` (Payments) não roda sob a
+  conferência da conta e pode passar de 2 s sozinho. Pela conta também: a cotação do pacote (antes de
+  gravar a cotação no Catalog e antes dos cursos dos adultos), a régua da criança extra (junto do
+  `buyerFamily`) e a autorização do crédito do curso (antes de gravar e antes da lista). Custo: uma
+  ida ao Auth a mais por etapa nova, em paralelo com a da família.
+- Testes: os casos "MP-12" de `tests/unit/family-account-authority.test.ts` e de
+  `tests/integration/family-account-subscribe-current-postgres.test.ts` (`FAMILY_IDENTITY_TEST_DATABASE_URL`).
+  O Auth sintético (`tests/fixtures/family-account-authority.ts`) conta as conferências e revoga a
+  sessão (`syntheticAccountSession`).
+
+## Estorno no webhook do dinheiro (decisão 5, 24/12/2026, migration 0043_jazzy_mongoose)
+
+`handlePaymentWebhook` com `refunds` (composto em `pages/api/webhooks/payments.ts`):
+- `payment.refunded` (estorno TOTAL): grava `funil.payment_refunds` (id = pagamento, `pending`)
+  ANTES de revogar; pedido familiar → `FamilyOrderService.handleRefund` (`store.refundTargets`:
+  operações com `cycle_payment_id` = pagamento, inclusive as extras na mensalidade de outros
+  pedidos, e as avulsas da cobrança paga por ele) → um `PurchaseRefundCommand` por entrega no
+  Members (`stableUuid(pagamento, operação, 'purchase-refund')`, período da operação, a conta do
+  pedido para o aviso ao Multiplayer); lead → `makeRevokeLeadRefund` (`/members/webhooks/refund`,
+  com a assinatura e o período do ciclo que o Payments mandou em `cycleAccess`). Desfecho em
+  `state`: `applied`, `review` (motivo do Members) ou `not_found` (pagamento que o funil não conhece,
+  como uma compra do Membros). Members fora → 502 (reentrega; tudo idempotente).
+- A marca segura a confirmação atrasada: `payment.paid`/`subscription_period_confirmed` de pagamento
+  estornado responde `{ok, refunded:true}` sem confirmar nem conceder; o pedido que confirmou junto
+  com o estorno roda o estorno de novo depois da confirmação (o estorno pode ter lido as entregas
+  antes de elas existirem).
+- `payment.partially_refunded`: não revoga; uma linha por devolução (`pagamento:partial:id`) em
+  `review`, com os valores. Consulta da equipe:
+  `select * from funil.payment_refunds where state = 'review' order by recorded_at`.
+- Testes: `tests/integration/api-webhook-refund.test.ts` (fluxo antigo, parcial, marca) e os casos
+  "decisão 5" de `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+
+## Oferta familiar única (24/12/2026)
+
+Com o comércio familiar ligado, os links de venda do Kids levam à assinatura em `/kids/familia`. O checkout antigo recusa nova cobrança. Os cursos avulsos do Família mantêm seus links e o prazo de seis meses. A venda separada de bibliotecas está encerrada. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
+
+## Criança extra depois de assinar, pela conta (16/12/2026, Mesa da família, lote 6)
+
+Ações `extra-quote` e `extra-order` da porta da conta (`family-order/account-extra.ts`,
+`createAccountExtra`, composta em `wiring.ts` por `familyAccountExtra`; a página
+`pages/api/internal/family-account/[action].ts` passa `extra`). As duas pedem login de até 15 min
+(403 `PARENT_REAUTH_REQUIRED`, "Confirme sua identidade para incluir uma criança extra.") e o
+`FAMILY_COMMERCE_ENABLED` (antes de qualquer chamada); o pedido aceita até 8 KiB.
+- **Cotação** (`{extras: 1..3}`, `FamilyAccountExtraQuoteRequestSchema`): `buyerFamily` sem
+  família pedida (conta que não paga a assinatura = `FAMILY_EXTRA_BILLING_ONLY`), `assertCurrent`,
+  cobertura do Members e `checkExtraBase` (régua pura): sem base vigente, base que acabou ou base
+  mensal com mais de uma cobrança candidata = `FAMILY_EXTRA_BASE_NOT_CURRENT`; extras ativas +
+  pedidas > 3 = `FAMILY_EXTRA_LIMIT`; na mensal, cobrança da base que não está `paid`, ciclo
+  esperando o período (`awaiting_period`) ou período pago vencido = `FAMILY_EXTRA_BASE_OVERDUE`;
+  dia (São Paulo) do fim pago até amanhã = `FAMILY_EXTRA_NEXT_CHARGE_TOO_CLOSE` (o espelho da recusa
+  do Payments a menos de 1 dia). Base anual ou mês zerado pelo crédito: a extra termina com a base
+  (`joinsMonthly: false`). O Catalog cota SÓ a oferta da extra da condição
+  (`FAMILY_PACKAGE_OFFER_CODES[plano].extra`), com `quantity = extras`; a volta precisa ter
+  `extras` componentes `additional_profile`, cada um com `coTerm` da licença da base (senão
+  dependência). Vista `FamilyAccountExtraQuoteViewSchema` (base, componentes com `remainingDays`/
+  `referenceDays` da `prorateByRemainingDays`, `monthlyCents` só na mensal).
+- **Leitor da mensalidade** (`account-extra-store.ts`, `createExtraBaseBillingStore`): o mesmo
+  candidato do `monthlyBase` das extras na mensalidade (geração 1 concluída cuja fonte é a licença),
+  dentro do `account.read` (janela de 2 s); devolve `none` (base sem assinatura mensal),
+  `ambiguous` ou `{chargeState, paidThrough, awaitingPeriod}`.
+- **Pedido** (`FamilyAccountExtraOrderRequestSchema`): `createExtraForAccount` (checkout-components)
+  só aceita o corpo autorizado (`assertFor('extra-order')`), cobrança única Pix ou cartão, sem
+  `recurringCard`, sem crédito do curso e sem oficina; o e-mail é o da conta. `createOrder` recebe
+  o formato da cotação (`AccountQuoteShape`): `no_coterm` no `subscribe-order` (cotação de extra
+  coterminal recusada ali) e `extra_only` aqui (só `additional_profile` coterminal da MESMA base,
+  quantidade 1, mesmo número de aceites; cotação vencida = `FAMILY_EXTRA_QUOTE_EXPIRED`, que também
+  vem do Catalog no `claim` como `FAMILY_QUOTE_EXPIRED`; limite de novo; meio fora da cotação =
+  422). A repetição pela mesma chave volta antes das conferências (mesmo pedido). O pedido sai
+  `existing_family_license`/`co_termed` (seção "criança extra numa base vigente") e, pago, a extra
+  da mensal entra na fila `recurring_riders` (`joining`); a da anual termina com a base.
+- **Recusas:** `FamilyExtraRefusedError` (`ports.ts`, frases em `FAMILY_EXTRA_REFUSAL_MESSAGES`) vira
+  409 com o código `FAMILY_EXTRA_*` do Core (`http-errors.ts`).
+- **Limite conhecido:** assinatura mensal cancelada mas ainda paga não é visível ao funil (a
+  cobrança segue `paid`): a extra seria cotada e a entrada na mensalidade cairia na conferência.
+- Ordem de deploy: Core/Funil → Gateway (rotas `extra-quote`/`extra-order`) → Família.
+- Testes: `tests/unit/family-account-extra.test.ts`, o bloco "criança extra depois de assinar" de
+  `family-account-http.test.ts` e "lote 6: criança extra depois de assinar…" em
+  `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+
+## As duas portas do pacote da família (proposta Família, 04/12/2026)
+
+"Um único pacote, vendido por duas portas"; "Conteúdo e ordem diferentes; o quadro do pacote e o
+preço são idênticos nas duas." `/familia` (porta dos pais: cursos em trilhas, dúvidas na aula,
+comunidade, criação de jogos incluída) e `/kids/familia` (porta do Kids: trilhas por faixa,
+ferramentas, aparelho autorizado e "E tem mais: o pacote também é para você").
+- **Fonte única:** `content/familia-portas.ts`. `QUADRO_DO_PACOTE` e `precoDoQuadro` são
+  reexportados do Core (`FAMILY_PACKAGE_BOARD_TEXT` e `familyPackagePrice`, montados de
+  `FAMILY_PACKAGE_BOARD`, conferido contra `family-pricing.source.json` num teste do Catalog; o
+  cadeado do app Família mostra o mesmo quadro);
+  `PORTAS.pais|kids` só têm o alto e as seções. Componentes `components/familia/PortaDaFamilia.astro`
+  e `QuadroDoPacote.astro` (recebe só os `links`, nenhum texto ou preço da porta).
+- **Botões:** "Assinar por mês"/"Assinar por 12 meses" → `COMMUNITY_URL/conta/assinar?plano=&porta=`
+  (`assinarHref`; a porta é só atribuição, o preço cobrado é a cotação do Catalog). ⚠️ Essa tela de
+  assinatura no Família é a compra da P1-18 e ainda não existe.
+- **Fechadas:** `FAMILY_COMMERCE_ENABLED` (env do funil, `'true'|'false'`, padrão `false`) → 404.
+  Ligar só depois dos cenários de aceite, com a tela de assinatura pronta e a variável criada no
+  serviço do funil no Railway (e então em `.railway/variables.ts`). Hoje `noindex` e fora do sitemap;
+  a página não chama a borda.
+- ⚠️ Fica para o trabalho editorial: "quem ensina" (a proposta põe na porta dos pais; depende do
+  acordo de imagem e autoria) e as imagens.
+- Testes: `tests/unit/familia-portas.test.ts` e `tests/browser/familia-portas.ts` (depois de
+  `bun run build`; o quadro com o mesmo HTML nas duas, links, âncora, 320 a 1440 px; capturas em
+  `tmp/familia-portas`).
+
+## Revisão Família — fronteiras comerciais (04/12/2026)
+
+- A assinatura ativa dá acesso às bibliotecas da família. A conta vende cursos avulsos
+  e assinatura. Uma biblioteca isolada não gera cotação ou pedido pela conta.
+
+- `familyState` inclui versões dos pedidos, efeitos e autorizações de crédito. Capturar ANTES
+  da cobertura; comparar sob a trava `family-order:<familyId>` antes de aceitar pedido novo.
+  Grant/revoke usam a mesma trava, e seus instantes efetivos são posteriores à espera e nunca
+  anteriores à concessão. Replay conhecido não é uma compra nova. Nenhum HTTP sob locks.
+- Avisos anuais: Funnel0035 guarda tentativas/leases por30/7. Seleção devida e base completa
+  precedem LIMIT; falhas são adiadas com justiça durável. Envio aceito+ACK no mesmo commit,
+  Messaging idempotente pela chave existente. Não marcar envio em falta de contato/erro.
+- O anual à vista leva `familyBasis` pelos12 meses; renovação explícita não recebe bônus.
+  O consumidor confere histórico factual do Payments, independente da ordem dos webhooks.
+
+
+## Criança extra acompanhando a mensalidade da base (proposta Família, 04/12/2026)
+
+"No mensal, o próximo período cobra R$ 297 e os extras ativos pelo preço previamente aceito";
+"Remover um extra interrompe a renovação daquele componente e mantém o período pago". A extra
+coterminal numa base MENSAL é cobrada uma vez pelos dias até o fim do mês; depois disso ela entra
+na assinatura da base e renova junto. Arquivos: `family-order/recurring-riders.ts` (regras, fila e
+ações), `recurring-rider-store.ts` (Postgres, tabela `funil.recurring_riders`, migration 0037) e o
+adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring-amount`).
+
+- **Linha da extra:** criada no `settle` do pedido da extra quando a geração 1 dela é entregue. A
+  base é a entrega concluída da geração 1 de OUTRO pedido da família cuja fonte
+  (`receipt.source.id`) é o `licenseId` da extra; precisa ser `billing_cycle` de 1 mês com cobrança
+  `subscription` paga. Base de 12 meses, mês zerado pelo crédito ou sem assinatura: sem linha (a
+  extra termina com o período). Estados `joining → active → leaving → ended`, mais `review`.
+- **Fila** (`family_order.recurring_rider_cycle`, `SKIP LOCKED` + lease de 2 min): `prepare` roda
+  sob a trava `family-order:<familyId>`. Uma mudança por assinatura de cada vez (outra extra com
+  mudança pendente ou em `review` adia 5 min). O valor pedido é ABSOLUTO: `amountCents` da cobrança
+  da base + o mensal de cada extra `active`/`leaving` ± esta. A chave
+  `rider:<pedido>:<componente>:<join|leave>:<seq>` é gravada ANTES da chamada e reaproveitada até o
+  desfecho; nenhum HTTP dentro de transação. Desfechos: `confirmed` (recibo da mesma chave,
+  assinatura, valor e mensalidade anterior) → `active`/`leaving` com `joined_at`, ou `ended` com
+  `left_at`, `seq+1`; `requested` ou sem resposta → mesma chave, 1 min dobrando até 30 min;
+  `abandoned` → chave nova em 6 h; `RECURRING_AMOUNT_UNAVAILABLE` → limpa a mudança, 1 h;
+  conflito, assinatura ausente, recibo divergente ou revisão do Payments → `review`.
+- **Renovação perdida:** se a base já tem um ciclo conferido começando no fim do período da extra
+  ou depois, enquanto ela ainda está `joining`, a extra termina com nota (o período pago fica).
+- **Gerações novas** (`planOperations` com `riders`, `planRider` em `plan.ts`): um ciclo conferido
+  da cobrança da base gera a próxima geração da extra quando foi pago DEPOIS do `joined_at` e
+  antes do `left_at`, e a entrega da base daquele ciclo já foi concluída (senão espera). O ciclo
+  precisa começar exatamente no fim do período já entregue da extra; senão o componente vai para a
+  equipe. `change(base)` re-deriva os pedidos das extras (trava família → base → extra).
+- **Entrega:** geração > 1 de extra `existing_family_license` usa `riderCycleComponent` (Core) com a
+  versão da base no MESMO ciclo (`riderBaseVersion`) e o fim do período do ciclo; o `fundedAt`
+  enviado é o início do período (coterminal começa no `fundedAt`, contrato do Core; o Members foi
+  provado assim). Sem a entrega da base conferida → revisão.
+- **Fim:** assinatura da base encerrada (`handleClosed`, evento de assinatura numa cobrança de
+  assinatura) → `endRecurringRiders` termina as extras da cobrança, inclusive as em `review` (sem a
+  assinatura da base não há mensalidade a conferir). Retirar (ação
+  `recurring-rider-leave`): `active` → `leaving`; `joining` com mudança pendente continua `joining`
+  com `leave_requested_at` (entra e sai em seguida); `joining` sem mudança → `ended` na hora;
+  `review` → 409. Listar: ação `recurring-riders`. As duas só para quem cuida da cobrança da
+  família (`buyerFamily` + `assertCurrent`; outra família = 404).
+- **Extra em conferência: a equipe (tela "Mensalidade da família" do Admin):**
+  `POST /api/internal/family-rider-reviews/:action` (`family-order/rider-review-http.ts`, página
+  `pages/api/internal/family-rider-reviews/[action].ts`), token interno + identidade da borda
+  (`x-auth-user-id|role|status`; inativo, impersonação e sessão de perfil = 403). `rider-reviews`
+  (equipe) lista até 100 extras em `review` com a direção derivada (com `joined_at` = saída, sem =
+  entrada) e a chave da mudança. `rider-review-retry` (administração, corpo `{orderId, componentId,
+  key}`) recalcula a MESMA mudança (mesma seq, mesmo valor: as irmãs ficam seguradas enquanto uma
+  está em review) e volta para `joining`/`leaving`; chave diferente da atual = 409 "A conferência
+  desta criança extra mudou…"; base sem assinatura ou irmã com mudança pendente = 409. Depois roda
+  a fila daquela extra e devolve o desfecho (`FamilyRiderReviewOutcomeSchema`); o Payments responde
+  pela chave (replay: confirmada vira `active`, restaurada vira `abandoned`; valor diferente =
+  conflito e volta para `review` com o motivo). `rider-review-end` (administração, `+ note` de 10 a
+  500) encerra SÓ a extra que nunca entrou na mensalidade (direção `join`): grava
+  `"Encerrada pela equipe: <nota>"`, `ended` e `left_at`; a que já está na mensalidade sai pela
+  conferência de novo (a Efí precisa parar de cobrar). O ator fica no log
+  (`family_order.recurring_rider_review_reopened|ended`) e na auditoria da borda; sem migration.
+  Fechar a revisão do Payments primeiro: a tela segura "Conferir de novo" enquanto a mesma chave
+  está lá. Testes: o bloco "criança extra em conferência: a equipe" em
+  `tests/unit/family-order-recurring-riders.test.ts` e "a equipe confere de novo ou encerra a extra
+  em conferência" e "base encerrada também termina a extra em conferência" em
+  `tests/integration/family-order-postgres.test.ts`.
+- **Porta da conta (a tela da Conta do Família):** `POST /api/internal/family-account/:action`
+  (`family-order/account-http.ts`, tabela `familyAccountActions`; página
+  `pages/api/internal/family-account/[action].ts`), ações `recurring-riders` e
+  `recurring-rider-leave` (mais as do crédito do curso, seção "Crédito do curso avulso", e a
+  `subscribe-quote` da assinatura, abaixo). A conta vem SÓ da borda (`x-auth-user-id`, status
+  `active`) e a família do Auth (`buyerFamily(accountId)` sem família pedida); o corpo nunca diz a
+  família. Exige a sessão regular própria (`guardianSessionFromGatewayHeaders` do Core, portador
+  `regular`): perfil, suporte, desktop e Kids recebem 403. Retirar pede login de até 15 min
+  (`isRecentGuardianAuth`), senão 403 `PARENT_REAUTH_REQUIRED` com `maxAgeSeconds`. Corpo até 2 KiB
+  (413), JSON inválido 400. `listForAccount` devolve `{managesBilling, riders}`: quem não cuida da
+  cobrança de uma família ativa (`FamilyOrderConflictError`) vê `managesBilling: false` e lista
+  vazia. Os erros do pedido familiar viram HTTP num lugar só, `family-order/http-errors.ts`
+  (`familyOrderErrorResponse`: validação 422, conflito 409, ausente 404, dependência 503 com
+  `retry-after: 30`), usado também por `http.ts` e `early-exit-http.ts`. Testes:
+  `tests/unit/family-account-http.test.ts` e "a porta da conta (Família)" em
+  `tests/unit/family-order-recurring-riders.test.ts`.
+- **Assinatura do pacote pela conta: a cotação (proposta Família, "Um único pacote, vendido por
+  duas portas"):** ação `subscribe-quote` da porta da conta (`family-order/account-subscribe.ts`,
+  composta em `wiring.ts` por `familyAccountSubscribe`). Corpo `{plano: 'mensal'|'anual', extras:
+  0..3}` (`FamilyAccountSubscribeQuoteRequestSchema` do Core); sem login recente (não cobra nada).
+  Ordem: `FAMILY_COMMERCE_ENABLED` desligado → 409 "A assinatura da família ainda não está
+  disponível." (`FAMILY_PACKAGE_UNAVAILABLE`, antes de qualquer chamada); `buyerFamily` +
+  `assertCurrent`; ids das ofertas pelos códigos do Core (`FAMILY_PACKAGE_OFFER_CODES`, slug
+  `familyOfferSlug`) com `gatewayFamilyPackageCatalog.offerId` (rota pública da oferta: rascunho
+  404 ou não ativa = 409 "ainda não disponível"; outro código ou outro modelo que não `family_v2` =
+  dependência); a extra só é procurada com `extras > 0`; cobertura do Members; cotação nova no
+  Catalog (`POST /catalog/internal/family-prices/quotes`, ids novos de cotação e de contexto,
+  conferidos na volta). A recusa `FAMILY_QUOTE_NOT_ELIGIBLE` chega com a frase do Catalog (422
+  `FAMILY_ORDER_INVALID`); `FAMILY_COMMERCE_DISABLED`/`FAMILY_PRICE_UNAVAILABLE` = 409 "ainda não
+  disponível". Vista `FamilyAccountSubscribeQuoteViewSchema`: componentes `base`/`extra` com os
+  valores da linha, termos, garantia, meios, `endsWithBase` (`coTerm`) e `renewal`
+  (`renewsLicense`); `paymentMethods` = os meios comuns a todos (a mensal é só cartão); o crédito do
+  curso é o mesmo `courseCreditOptions` sobre a base cotada, com `owner: 'self'|'other'` no lugar do
+  id do outro adulto. Componente que não foi pedido = dependência do Catalog. Testes:
+  `tests/unit/family-account-subscribe.test.ts` (ação e adaptador) e o bloco "cotação da
+  assinatura" de `family-account-http.test.ts`. As ofertas precisam estar preparadas, publicadas e
+  ATIVAS no Admin (e o `FAMILY_COMMERCE_ENABLED` do Catalog e do funil ligados) para cotar.
+- **Assinatura do pacote pela conta: o pedido e o estado:** ações `subscribe-order` e
+  `subscribe-status` (`orderForAccount`/`statusForAccount` em `account-subscribe.ts`). O pedido
+  (`FamilyAccountSubscribeOrderRequestSchema`, corpo até 8 KiB pelo `maxBodyBytes` da ação; as
+  outras seguem com 2 KiB) é o MESMO `FamilyOrderService.create` do pedido familiar, com a conta
+  da sessão, o e-mail da conta no pagador (`x-auth-user-email`, `session.email` de
+  `FamilyAccountAction.run`: a compra aparece em Minhas compras do Payments e a pausa acha a
+  assinatura; sem e-mail = 409) e o aceite carimbado pelo relógio do servidor. ⚠️ O hash do pedido
+  inclui o aceite: `orders.acceptedAt(conta, chave)` devolve o instante já gravado para a chave e a
+  repetição o reaproveita (mesmo pedido, nunca outro); duas abas ao mesmo tempo: a que perde recebe
+  o conflito da chave, relê o instante da vencedora e repete uma vez. Cartão = `recurringCard` e
+  `oneTimeMethod` cartão; Pix = só `oneTimeMethod` (a mensal recusa com "A assinatura mensal exige
+  cartão e dados do pagador."). Sem login recente (é a própria conta pagando). Fechado pelo
+  `FAMILY_COMMERCE_ENABLED` antes de qualquer chamada. O estado (`{orderId}`, só da própria conta;
+  outra = 404) vira `FamilyAccountSubscribeOrderViewSchema`: `paid`/`delivered`/`inReview` por
+  componente, `inReview` do pedido sem o motivo interno, e o Pix só da cobrança única `dispatched`
+  com `paymentId` (`gatewayPixCharges`, `GET /payments/:id`: só `PENDING` mostra o QR; outro id ou
+  Payments fora = 503, nunca "sem Pix"). Nenhum id de pagamento sai. Pedido de Pix aberto segura
+  outro pedido da família até expirar ou ser pago ("A família já tem um pedido aguardando
+  pagamento"): a tela guarda a chave e o `orderId`. Testes: o bloco "o pedido e o estado" e o
+  adaptador do Pix em `tests/unit/family-account-subscribe.test.ts`, o bloco "pedido e estado da
+  assinatura" de `family-account-http.test.ts` e "assinatura pela conta: o aceite gravado…" em
+  `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+- **Ingresso da oficina oficial pela conta (proposta Família, Etapa 4, 05/12/2026):** ações
+  `workshop-quote` (2 KiB) e `workshop-order` (8 KiB, sem login recente, como o `subscribe-order`)
+  em `family-order/account-subscribe.ts`; o estado é o `subscribe-status`. Fechadas pelo
+  `FAMILY_COMMERCE_ENABLED` ("A venda das oficinas ainda não está aberta.").
+  - **Cotar** (`{operationId, cohortId, profileId}`): `buyerFamily` + `canSelectProfiles` (criança
+    de outra família = 422) e a reserva no Members (`gatewayWorkshopHolds` →
+    `/members/internal/commerce/workshop-holds`, 60 min). Devolve título, fuso, encontros, preço,
+    total, garantia e o texto do ingresso com o hash (`workshopTicketTerms`). Reserva vencida ou
+    turma fora da venda = 409.
+  - **Pedir:** `createWorkshopForAccount` só aceita o corpo que a sessão autorizou
+    (`assertFor('workshop-order')` + reconstrução, como o `createForAccount`). Confere de novo a
+    criança, relê a MESMA reserva (mesma operação), confere versão e hash do texto ("O texto do
+    ingresso mudou. Leia de novo antes de pagar.") e monta o pedido só do ingresso
+    (`workshop-ticket.ts`: componente `workshop_occurrences` com uma
+    `official_workshop_participation` por encontro, `participantId` = a reserva, rateio e prazos
+    do Core; cotação sintética sem o Catalog). O resto é o `persistBuiltOrder` de sempre: Pix ou
+    cartão, idempotência pela chave, entrega ao Members no pagamento.
+  - **Turma exclusiva** (decisão preservada 9): `workshop-group-quote` (reserva a turma inteira
+    no Members, `holdGroup`, sem escolher criança) e `workshop-group-order` (8 KiB). O pedido é o
+    mesmo `createWorkshopOrder` com `exclusive: true` e `profileId: null`
+    (`createWorkshopGroupForAccount` confere o corpo autorizado), montado por
+    `buildWorkshopGroupTicket`: um recurso `official_workshop_group`, `profileCapacity` = a lotação,
+    preço do grupo por encontro e o texto `liveGroupTermsText`.
+  - **Turma cancelada por não formar (07/12/2026, técnica 08, seção 11):**
+    `workshop-cancellation.ts` + `workshop-cancellation-store.ts` (tabela
+    `workshop_cancellation_refunds`, migration `0042`, uma operação por componente). O ciclo
+    (`family_order.workshop_cancellation_cycle`) lê no Members as compras pagas das turmas
+    canceladas (`workshop-cancellations`), grava a operação de cada componente com pagamento
+    confirmado e devolve cada pagamento inteiro com a chave
+    `workshop-cancellation:<turma>:<componente>:<pagamento>` (repetir consulta). Recusa do Payments
+    ou pagamento sem id = `review` (a equipe); crédito aplicado não volta como dinheiro. ⚠️ O cartão
+    SEMPRE cai em `review`: o Payments não faz devolução parcial no cartão
+    (`PARTIAL_REFUND_NOT_SUPPORTED`), e o estorno integral é da equipe no Admin. Por isso o
+    `review` vai ao log (`family_order.workshop_cancellation_review`) e aparece no Admin › Família
+    (`workshopRefunds` da visão da saída antecipada, `workshop-refund-overview.ts`, que mostra
+    também as desistências da turma exclusiva). Members fora não para as operações já gravadas.
+    Teste: os casos da turma cancelada em `tests/integration/family-workshop-order-postgres.test.ts`.
+  - **Compra que fecha sem pagamento (07/12/2026):** com o pedido `canceled` (cobrança recusada,
+    vencida ou falha) ou `expired` (pedido parado), `releaseWorkshopHolds` em
+    `checkout-components.ts` devolve na hora a vaga (`release`, o `participantId`) ou a turma
+    (`releaseGroup`, o `offeringId`). A operação vem da linha da cotação
+    (`quantityBasis.operationId`, a mesma da reserva), porque o Members só libera com ela e só o
+    que ainda está `held`. Repetir pede a mesma liberação, e uma vaga confirmada nunca é desfeita.
+    Roda no `handleClosed`, no `proceed` e no `closeUncharged` do ciclo. Falha fica no log
+    `family_order.workshop_release_failed`, e a varredura do Members ainda libera a reserva no
+    prazo. Teste: `tests/integration/family-workshop-order-postgres.test.ts` (o Pix que vence).
+  - **Desistência da turma exclusiva (06/12/2026, CDC art. 49):** ação `workshop-group-withdraw`
+    (`{cohortId}`, login recente). `workshop-withdrawal.ts` acha a compra pelo pedido gravado
+    (`snapshot @> official_workshop_group`), grava a operação (`workshop_withdrawals`, migration
+    `0041`, uma por componente), pede ao Members a liberação (a régua do prazo é dele; recusa apaga a
+    operação e volta a frase) e devolve no Payments cada pagamento confirmado do componente, com a
+    chave `workshop-withdrawal:<operação>:<pagamento>` (repetir consulta). `refunded` só com a
+    confirmação do provedor; pendente ou Payments fora: a fila `family_order.workshop_withdrawal_cycle`
+    retoma com a mesma chave; recusa do Payments ou pagamento sem id: `review` (a equipe). Crédito
+    aplicado não volta como dinheiro. Testes: `tests/unit/family-workshop-withdrawal.test.ts` e o
+    fim do caso da turma exclusiva em `family-workshop-order-postgres.test.ts`.
+  - Testes: `tests/unit/family-account-workshop.test.ts`, `workshop-ticket.test.ts`, o bloco do
+    ingresso em `family-account-http.test.ts` e
+    `tests/integration/family-workshop-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+- **Limites conhecidos:** entrar ou sair a menos de 1 dia da cobrança só vale depois dela (o
+  Payments recusa como indisponível e a fila tenta depois); a renovação perdida encerra a extra; o
+  cliente HTTP do funil espera 10 s e a rota da borda 35 s, então resposta lenta é repetida pela
+  mesma chave. Ordem de deploy: Payments → Gateway → Funil para o valor recorrente; Members antes do
+  Funil para a entrega da extra renovada; Core/Funil → Gateway → Família para a porta da
+  conta.
+- Testes: `tests/unit/family-order-recurring-riders.test.ts` (regras, fila, ações, adaptador),
+  os casos de `planRider` em `family-order-plan.test.ts`, as ações em `family-order-http.test.ts`
+  e os dois cenários "proposta Família" da mensalidade em
+  `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodados num
+  Postgres local em 04/12/2026).
+- **O dinheiro do ciclo com extras (decisão de 05/12/2026):** a cobrança da renovação traz a base
+  e as extras juntas. O pedido guarda a parte de cada extra (`monthly_cents` da linha). O bônus do
+  embaixador não muda: renovação não converte (referrals) e a primeira cobrança da base nunca leva
+  extra, porque a extra só entra depois da cobrança proporcional dela. O Fiscal emite uma nota pelo
+  total pago no ciclo, com a descrição do pacote: é o mesmo serviço. Devolução de parte do ciclo
+  passa por `payment.partially_refunded` (Payments), que reduz bônus pendente e nota agendada.
+
+## Saída antecipada do anual com devolução por componente (proposta Família, 04/12/2026)
+
+`src/server/family-order/early-exit.ts` (regras e orquestração), `early-exit-store.ts`
+(Postgres, tabela `funil.component_early_exits`, migration 0036) e `early-exit-http.ts`
+(`POST /api/internal/family-early-exits/:action`, só pela borda com JWT da equipe: `early-exits`
+lê, `early-exit`/`early-exit-resume` são da administração; sessão de suporte e de perfil → 403).
+
+- Elegível (`earlyExitRole`): componente avulso pago e entregue, base de 12 meses ou criança
+  extra desse plano (12 meses no mesmo carrinho ou coterminal avulsa). Mensal, mês sem cobrança
+  do crédito do curso e bibliotecas ficam fora (o mensal só não renova). Renovação já paga da
+  família começando no fim do período → 409 (tratar a renovação antes).
+- A saída vale na hora do pedido (`endsAt` gravado no `begin`). O Members encerra
+  (`license-early-ends`, a base leva as extras vinculadas) e devolve, por fonte, o período
+  comprado. Cada fonte é ligada ao pedido pela entrega concluída (`receipt.source.id`) e o
+  dinheiro é a soma dos financiamentos `payment` confirmados do componente: crédito não é
+  dinheiro devolvido ("Não descontar crédito promocional como se fosse dinheiro"). A memória
+  é a de `refundUnusedDays`, limitada ao já devolvido por outras saídas do mesmo componente.
+- Sem exatamente um pedido e um pagamento conferíveis, a linha vai para a equipe
+  (`needs_review`), nunca se devolve valor não conferido. Cada linha pede
+  `/payments/partial-refunds` com a chave `early-exit:<operação>:<fonte>`; só `succeeded` conta
+  como devolvido. Recusa do Payments (cartão, saldo, outro estorno) → `needs_review`; sem
+  resposta → continua `pending` e o ciclo (`family_order.early_exit_cycle`, parada há 2 min)
+  consulta pela mesma chave. Repetir a mesma operação retoma, nunca duplica; outra operação
+  sobre o mesmo componente recebe `not_active` do Members.
+
+## Crédito do curso avulso no pedido familiar (proposta Família, 04/12/2026)
+
+O crédito do curso SUBSTITUIU o crédito de carteira (`credit_applications`) no pedido familiar. A
+regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e reserva no Payments.
+- **Entrada:** `CreateFamilyOrderInput.courseCredit = {sourcePaymentId, expectedCreditCents} | null`
+  (o `creditCents` saiu). `expectedCreditCents` é o ACEITE explícito do valor: diferente do que a
+  regra dá agora → 422 "O valor do crédito do curso mudou…".
+- **Resolução** (`family-order/course-credit.ts`, `resolveOrderCourseCredit`, antes de gravar o
+  pedido): adultos atuais pelo Auth (`FamilyAuthority.courseCreditAdults`, op `course_credit_scope`;
+  quem compra precisa estar entre eles), cursos pelo Members (`/members/internal/commerce/standalone-courses`)
+  e dinheiro/reserva pelo Payments (`/payments/course-credits/sources`, até 50), adaptador
+  `gatewayCourseCreditFacts`. Titular divergente entre Members e Payments, ou resposta de outra
+  conta, é indisponibilidade (nunca "sem curso"). Primeira assinatura = `activeFamilyPlan === null`
+  E nenhuma base FINANCIADA da família em outro pedido (`store.familyHadBase`, mesma régua
+  `baseComponentRow`; 200 ou mais componentes contam como base). A reserva do PRÓPRIO pedido não
+  conta como uso (retomada pela mesma chave).
+- **Plano de 12 meses e mensal (passos 6 e 9):** `creditableBase` exige base sem `coTerm` e sem
+  `renewsLicense`, e devolve `{componentId, base: {netCents, recurring}}`; o valor é o do Core
+  (`familyCourseCreditCents`): no anual, até a base inteira; no mensal (`pricingMode:
+  'subscription'`), a mensalidade inteira OU no máximo a base menos R$ 3
+  (`PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS`, o mínimo de cartão da Efí). Ex.: curso de R$ 197 →
+  primeira mensalidade de R$ 100; curso de R$ 297 ou mais → primeiro mês sem cobrança; curso de
+  R$ 295 → crédito de R$ 294 e o R$ 1 que sobra aparece como não usado antes do aceite (a opção
+  traz `coversFirstMonth`). Biblioteca sozinha ou renovação → "O crédito do curso vale na
+  assinatura familiar.". `buildFamilyOrder` recebe `courseCredit {baseComponentId, creditCents}`,
+  confere com `familyCourseCreditFitsBase` ("O crédito do curso passa do que a primeira
+  mensalidade comporta.") e aloca com `applyCourseCreditToBase`.
+  **Mês zerado (passo 9, "base R$ 0 ativa por benefício sem pagamento fictício"):** quando o
+  crédito cobre a mensalidade, a base e as extras do MESMO carrinho saem com `duration
+  calendar_months` (o intervalo da oferta, 1), `billingAgreementRef: null` e `autoRenew: false`.
+  Sem assinatura, não há cartão nem cobrança recorrente: sem extras o pedido aplica o crédito com
+  `zeroCharge` e entrega na hora (mesmo caminho do anual zerado); com extras, elas vão numa
+  cobrança única à parte. A vigência conta da confirmação e dura um mês (`componentPeriod`). Não
+  leva base de bônus (a cobrança não tem a base). Continuar é uma nova contratação da mensalidade
+  a partir do fim do mês (o Catalog recusa com a data enquanto ele vale; a Efí não tem como cobrar
+  depois sem um cartão guardado, e nenhum token é guardado). Ainda NÃO entra o
+  cupom (`couponCents: 0`). O estorno do curso já usado é do Payments + Admin (conferência do
+  pedido ligado, a reserva fica APPLIED e o pedido NÃO é cobrado de novo; ver o CLAUDE.md do
+  Payments).
+- **Autorização do titular** (passo 7, "Se quem contrata for o outro adulto, o titular autoriza o
+  uso do benefício"): tabela `course_credit_authorizations` (migration `0034`, tabela nova; uma
+  viva por família e curso pelo único parcial `revoked_at is null`; CHECK titular ≠ adulto;
+  revogar só marca `revoked_at`), porta `CourseCreditAuthorizations` e
+  `createCourseCreditAuthorizationStore` (dar/trocar sob a trava da família + curso). O
+  `ownerAuthorized` da regra é `courseCreditOwnerAuthorized` (Core): o próprio titular, ou a viva
+  exata (família, pagamento, titular e quem compra). Os dois seguem tendo de estar entre os adultos
+  atuais do Auth no pedido, então titular que saiu da família não leva crédito. Ações internas
+  (`/api/internal/family-orders/:action`, token do funil, conta do BFF):
+  `course-credit-authorizations` `{accountId}` → cursos do titular e as vivas;
+  `course-credit-authorize` `{accountId, familyId, sourcePaymentId, granteeAccountId}` (curso
+  avulso do próprio titular, não estornado, sem reserva; os dois adultos atuais lidos pela
+  autoridade de quem vai contratar, porque só quem cuida da cobrança contrata);
+  `course-credit-authorization-revoke` `{accountId, familyId, sourcePaymentId}` (pedido com o
+  crédito já reservado segue com o aceite dado). Logs `family_order.course_credit_authorized` /
+  `_authorization_revoked`, só ids. **Pela conta do Família** (porta da conta, `account-http.ts`):
+  `course-credits`, `course-credit-authorize` e `course-credit-authorization-revoke`
+  (`family-order/account-course-credit.ts`, `createAccountCourseCredit`). O corpo é só
+  `{sourcePaymentId}`; a família vem de `buyerFamily` + `assertCurrent` e o outro adulto de
+  `courseCreditAdults` (exatamente um outro adulto; sem ele, autorizar é 422 com a frase).
+  Autorizar e deixar de autorizar pedem login de até 15 min. A lista marca `authorized` só para a
+  viva desta família e deste outro adulto; sem família ativa, `otherAdult: false` e nada marcado.
+  Testes: `tests/unit/family-account-course-credit.test.ts` e o bloco do passo 7 em
+  `family-account-http.test.ts`.
+- **Primeira mensalidade reduzida:** `order_charges.first_charge_cents` (migration `0033`, CHECK:
+  nulo, ou cobrança `subscription` com ≥ 300 e < `amount_cents`) guarda a primeira cobrança
+  (preço cheio − crédito da base). O `dispatch` manda ao Payments `createSubscription({...,
+  courseCredit: {firstChargeCents, courseCreditId: order.creditApplicationId}})`, que vira
+  `firstChargeAmountInCents` + `courseCreditId` no `POST /subscriptions` (o Payments só aceita a
+  redução com a reserva iniciada para este pedido, esta cobrança e este valor). Sem reserva
+  guardada não despacha. `adoptPayment` compara o valor com `coalesce(first_charge_cents,
+  amount_cents)` (resposta perdida da primeira cobrança reduzida é adotada).
+- **Persistência:** `family_orders.credit_source_payment_id` (migration `0032`, CHECK só com
+  crédito > 0); `credit_application_id` guarda o id da reserva do curso.
+- **Ciclo da reserva** (`CreditsPort`, `gatewayCredits` em `/payments/course-credits*`): `reserve`
+  → `start(targets)` ANTES do `beginDispatch` (todas as cobranças do pedido, por id; falha nunca
+  deixa `attemptedAt` sem cobrança; recusa → `holdCredit` e log `family_order.credit_refused`
+  com `decision: 'start'`) → `apply(id, zeroCharge)` (`zeroCharge` = pedido sem cobrança, 100%
+  crédito) ou `release`. Recibo conferido por operação, comprador, pedido, família, origem e valor.
+  Recusa só por código canônico em 409/422 (`COURSE_CREDIT_NOT_ELIGIBLE|SOURCE_BUSY|FAMILY_TAKEN` →
+  `not_available`; `COURSE_CREDIT_CONFLICT` 409 e `NOT_FOUND` 404 → `conflict`); 503
+  `RELEASE_PENDING` e o resto são indisponibilidade.
+- **Tela:** ação interna `course-credit-options` (`{accountId, baseNetCents, baseRecurring}` → `{options}`: curso,
+  titular, prazo, pago, quanto abate, o que sobra e a recusa com a frase de
+  `COURSE_CREDIT_REFUSALS`). Sem rota no Gateway, como as outras ações do pedido familiar.
+- ⚠️ A base do plano de 12 meses é `fixed`, e `familyReferralBasisMetadata` só grava a base do bônus
+  pelo ciclo faturado ou pelos12 meses do anual à vista; renovação explícita fica fora do bônus.
+- Testes: `tests/unit/family-order-course-credit.test.ts` (recusas, aceite, primeira assinatura,
+  opções), `family-order-credit-gateway.test.ts` (contrato HTTP), `family-order-http.test.ts` e o
+  bloco "primeira base" e os casos de crédito de `tests/integration/family-order-postgres.test.ts`
+  (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodado num Postgres local em 04/12/2026).
+
+## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
+
+Fila extra do relógio do pedido familiar (`cycle-runner.ts` aceita filas extras com trava própria;
+`wiring.ts` a compõe; `deps.ts` passa `accountUrl` = `COMMUNITY_URL/conta`, a conta no Família onde
+a família renova). `family-order/annual-notices.ts` (`createAnnualRenewalNotices`): no máximo uma
+volta a cada 10 min por processo, só das 8 h às 21 h de São Paulo; o prazo devido vem do Core
+(`familyAnnualNoticeDue`); o contato é de quem comprou (`/auth/internal/users/emails` pelo Gateway,
+lotes de 100; contato ilegível fica sem aviso, Auth fora do ar interrompe a volta) e o envio é o
+modelo `family-annual-renewal-notice` do Messaging com a chave
+`annual-renewal:<pedido>:<componente>:<dias>`. Só depois do envio aceito grava
+`funil.annual_renewal_notices` (PK pedido+componente+prazo, prazo restrito a 30/7; migration
+`0031`). `annual-notice-store.ts`: base de 12 meses (`calendar_months` 12, espelho SQL de
+`isFamilyBaseDelivery`, conferido de novo no Core) com operação de entrega concluída, componente
+sem retenção, `period.endsAt` na janela, sem o aviso de 7 dias e sem renovação PAGA da mesma família
+(`renew_license` financiada começando no fim deste período). Reembolso por componente ainda não
+existe; quando existir, a fila precisa pular o componente devolvido. Testes:
+`tests/unit/family-order-annual-notices.test.ts`, a fila extra em `family-order-cycle.test.ts` e o
+SQL em `tests/integration/family-order-annual-notices-postgres.test.ts`
+(`FAMILY_ORDERS_TEST_DATABASE_URL`, também nos dois workflows de CI).
+
+## Pedido familiar: renovação do plano de 12 meses (proposta Família, 04/12/2026)
+
+`buildFamilyOrder` (`family-order/build-order.ts`, `acquisitionOf`): a base cotada com
+`renewsLicense` vira a aquisição `renew_license` (licença e versão renovadas, período novo da
+cotação) e cada criança extra da mesma cotação (sem `coTerm`) vira `scheduled_license` com o mesmo
+período; o resto continua `new_license`. Assim o pagamento antes do fim nunca adianta o período: o
+plano de entrega usa o período congelado. Os avisos de 30 e 7 dias estão na seção seguinte. Fixtures
+`ANNUAL_PLAN`/`ANNUAL_EXTRA`; teste: o caso "renovação do plano de 12 meses" em
+`tests/unit/family-order-plan.test.ts`.
+
+## Pedido familiar: assinatura paga cancelada a pedido (proposta Família, 04/12/2026)
+
+`handleClosed` (`checkout-components.ts`) recebe do webhook o `cancellationOrigin` do
+`subscription.canceled`. Cobrança de assinatura já PAGA e origem de pedido
+(`subscriptionEndedByRequest`, Core) → `members.endSubscription` para cada componente da cobrança
+(`operationId = stableUuid(assinatura, componente, 'subscription-end')`, reentrega repete a mesma
+operação; Members fora do ar → 502 e o Gateway reentrega). Falta de pagamento e sinal externo da
+operadora mantêm a carência. Porta `MembersDelivery.endSubscription`, adaptador
+`/members/internal/commerce/subscription-ends`. Testes: "cancelar o mensal a pedido" em
+`tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`) e o
+contrato do evento em `family-order-payments-contract.test.ts`.
+
+## Pedido familiar: origem da assinatura da base (proposta Família, 04/12/2026)
+
+`dispatch` (`checkout-components.ts`) grava `billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE` no
+`metadata` da ASSINATURA da base (junto de `familyOrderId` e `chargeId`). É o que faz o Payments
+abrir a regularização com a carência da família (7 dias, D0/D3/D7) e os avisos próprios. As
+cobranças únicas não levam a origem. Teste: a conferência da cobrança no caso "base paga e ainda não
+entregue" de `tests/integration/family-order-postgres.test.ts`.
+
+## Pedido familiar: criança extra numa base vigente (proposta Família, 04/12/2026)
+
+Quando a cotação traz `coTerm` (criança extra com a base da família em andamento),
+`buildFamilyOrder` (`family-order/build-order.ts`) monta o componente com pai
+`existing_family_license` (a licença e a versão cotadas), duração `co_termed` até o fim da base,
+`billingAgreementRef: null` e `autoRenew: false`, mesmo que a oferta da extra seja mensal: ela é
+cobrança ÚNICA proporcional (`fundingGroups` → `oneTime`; nada de assinatura nova nem exigência de
+cartão por recorrência; o crédito pode financiar). Na base MENSAL a extra passa depois a
+acompanhar a mensalidade (seção "Criança extra acompanhando a mensalidade da base"). A entrega manda `parentComponent: null`
+(o Members lê a base no banco). Teste: o caso "proposta Família" em
+`tests/unit/family-order-plan.test.ts`.
+
+## Pedido familiar: uma base por família (proposta Família, 04/12/2026)
+
+`createFamilyOrderStore().create` (`family-order/store.ts`), sob o mesmo advisory lock
+`family-order:<familyId>` da recusa de pedido aberto, recusa um pedido com plano principal
+(`isFamilyBaseDelivery` do Core, a mesma régua do `purchaseSourceTerm` do Members) quando outro
+pedido da família tem a base FINANCIADA e ainda não entregue (`paid_pending_fulfillment` ou
+`needs_review`, `funding_state = funded`, entrega diferente de `completed`):
+`FamilyOrderConflictError` "O plano da família já foi pago e está sendo liberado; aguarde antes de
+comprar outro." Biblioteca, extra e avulso passam. Snapshot ilegível conta como base (fecha); mais
+de 200 componentes pendentes também. Depois de entregue, a base vigente é coberta pela cotação
+(`activeFamilyPlan`), não por aqui. Teste: "proposta Família: base paga e ainda não entregue…" em
+`tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodado num
+Postgres 16 local descartável em 04/12/2026).
+
+## Pedido familiar: base do bônus do embaixador (proposta Família, 04/12/2026)
+
+`dispatch` (`checkout-components.ts`) acrescenta ao `metadata` da cobrança que leva o plano
+principal a base do bônus (`familyReferralBasisMetadata`, `family-order/referral-basis.ts`): oferta
+do componente, lista (`grossCents`), dinheiro novo da linha cotada e ciclo (1 ou 12). As outras
+cobranças não levam nada. O serviço de indicações paga o bônus proporcional a partir disso.
+Testes: `tests/unit/family-order-referral-basis.test.ts` e a conferência da cobrança no caso
+"base paga e ainda não entregue" de `tests/integration/family-order-postgres.test.ts`.
+
+## Pedido familiar: biblioteca publicada pelo Members (P1-10, 02/12/2026)
+
+`gatewayLibraryDirectory` (`family-order/gateway-adapters.ts`, ligado em `wiring.ts`) pergunta
+`POST /members/internal/activity-libraries/published {slug}` (HMAC `funnel`). `null` é resposta
+de verdade (biblioteca não publicada, o pedido recusa com a dependência); status ou corpo fora de
+`PublishedActivityLibraryAnswerSchema`, ou slug trocado, é indisponibilidade
+(`OrderDependencyUnavailableError`), nunca "não publicada". A porta pendente da P1-10 saiu; família
+(P1-02) e ingresso (P1-16) continuam pendentes. Teste: `tests/unit/family-order-library-directory.test.ts`.
+
+## Período recorrente exige prova explícita, inclusive no primeiro ciclo
+
+Não existe initialCyclePeriod/paidAt+interval no consumidor. Ciclo sem
+VERIFIED_PERIOD fica awaiting_period, dinheiro confirmado preservado e sem
+licença. period_confirmed atualiza o mesmo paymentId e planeja sem débito novo.
+Hash do snapshot compara JSON bruto persistido; não usar parsed.data após
+trim. SQL34/240, regras/contrato14/75 e probe2/30; review independente limpo.
+045004 permanece aberta no produtor Payments e na qualificação dos períodos
+anteriores. Não ativar oferta por esse avanço isolado.
+
+## Recusa e integridade antes do efeito financeiro (01/12/2026)
+
+Funnel0028 persiste initial_outcome; assinatura dispatched recusada ou de
+resultado legado desconhecido impede avulsos no retry até pagamento canônico.
+Não cancelar a assinatura recuperável. Snapshot inválido sempre vira revisão,
+inclusive antes de financiar: snapshot_invalid_at conserva a interrupção e
+retira o pedido da fila de crédito. settleCredit valida antes dos efeitos e
+beginDispatch reconfere sob o lock do pedido (sem HTTP). SQL34/231, RED dos dois
+sintomas e review independente limpo. Reviews045003/005 resolvidas;004 ainda
+aberta. A unidade não fecha o aceite comercial nem ativa ofertas.
+
+## P1-05: tentativa incerta não expira (01/12/2026)
+
+pending+attemptedAt pode ter criado cobrança mesmo sem recordDispatch. Tanto
+staleOrders quanto closeUncharged preservam essa intenção, crédito e bloqueio
+familiar. Só nunca tentada ou definitivamente encerrada pode fechar; não
+tratar24h como ausência de efeito. Compõe Payments0032: execução financeira
+iniciada/recibo não reciclam por TTL. SQL33/226 inclui pagamento tardio e
+expiração sem tentativa; review independente limpo. Reviews045002 resolvida;
+recusa retomada/período/hash e aceite P1-05 continuam pendentes.
+
+## Correções financeiras da revisão 001 (29/11/2026)
+
+- Troca guardada com `oldCancel: failed` não é autorização de nova recorrência. A guarda consulta
+  `fromSubscriptionId` mesmo se a matrícula venceu, exige a mesma identidade e `CANCELED`/`EXPIRED`
+  e persiste a confirmação condicional. `ACTIVE`, erro ou resposta desconhecida bloqueiam.
+- Perfil extra usa slot durável livre, nunca `ativos + 1`. `extra-profile-slots.ts` lê somente
+  `store.extraProfileClaims(accountId)` (três chaves e eventual fonte legada da oferta extra).
+  O lead identifica a fonte mesmo após rotação do checkout. Outra assinatura do mesmo produto
+  não impede liberar o slot encerrado. A prova é comparada ao claim atual sob o lock, sem HTTP.
+- Slot pedido comprovadamente ocupado dá `EXTRA_PROFILE_SLOT_TAKEN`, mesmo com outra fonte
+  desconhecida. UNKNOWN de qualquer slot suspende nova intenção enquanto não conciliado; o
+  processamento existente continua recuperável, sem abrir outra cobrança. Fontes legadas/manuais
+  ativas sem numeração continuam consumindo capacidade. Renovação usa o lead/subscriptionId original.
+- Regressões: `tests/integration/family-plan-change.test.ts` (`review002`/`review003`),
+  `tests/unit/extra-profile-slots.test.ts` e o teste SQL de slots na mesma revisão.
+
+## `/entrar`: Família e Kids (proposta Família, 03/12/2026)
+
+Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html` ("Três sistemas. Uma identidade
+por pessoa."). A página (`src/pages/entrar.astro`, `prerender = false`, `no-store`, `noindex`, tema
+Kids) tem dois cartões: **Sistema Zero Família** (adultos responsáveis: e-mail e senha ou código
+enviado ao e-mail) e **Sistema Zero Kids** (a criança, no aparelho autorizado pelo código de acesso).
+O Escola é etapa posterior e não aparece (nada de "em breve"). O cartão da instituição saiu.
+- Textos e links em `src/content/entrar.ts` (`ENTRAR_TEXTOS`, `entrarLinks({ kidsUrl })`).
+- O cartão do Família leva ao login do app Família (`COMMUNITY_URL/login`, desde a etapa 1.7). A
+  ajuda é uma só, a `/ajuda/entrar` do Kids, que cobre também o código do aparelho.
+- O rodapé do site (`Footer.astro`) leva a `/entrar`; a página não chama a borda (fora do teto de
+  GET por IP).
+- Teste: `tests/unit/entrar-page.test.ts` (textos, links, guardas de cópia, a página e o rodapé).
+
+## O plano de cortesia na leitura do plano (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 3.9 e 9.2). Só leitura:
+- O `accessSchema` e o `AccessItem` de `member-commerce-plan-group.ts` e o `accessSchema` de
+  `family-plan.ts` (com o mapeamento para `FamilyPlanAccessItem`) guardam `origin` (texto livre,
+  opcional: o members anterior não manda; um valor novo nunca derruba a leitura). O
+  `activeFamilyPlan` e o `resolveFamilyPlanCurrent` do core leem: a cortesia
+  (`institution-courtesy`) vira `{state: 'manual', sku: 'plano-familia-codigo', courtesy:
+  {accessUntil}}` na tela Planos (todo alvo `not-allowed`; com a elegibilidade `yes`, que a família
+  da cortesia tem, o motivo é `manual-plan`), e a vaga da escola sem oferta (`institution`) não é a
+  Comunidade manual.
+- `FAMILY_PLAN_ACTIVE` e o `enroll-existing-plan` já tratam a cortesia como plano pelo código ativo
+  (pelo SKU da oferta). ⚠️ A trava do grupo NÃO: `otherFamilyPlanInAccess` ignora o item com
+  `origin: 'institution-courtesy'` (a cortesia não é um plano pago e não segura a reivindicação de
+  uma compra antiga; quem decide se a conta pode comprar é a régua do core, que responde `purchase`
+  do último dia do mês liberado da cortesia até ela vencer, `courtesyPlanEnding`), e o zod do
+  `canReleaseProductClaim` (`member-commerce-claim.ts`) guarda a `origin`.
+- Testes: o bloco do lote 16 em `tests/integration/family-plan-change.test.ts` (inclui o último dia
+  da cortesia comprando a Comunidade e o plano pelo código com uma reivindicação antiga, provado
+  por mutação), os dois casos do lote 16 em `tests/integration/member-commerce-institution.test.ts`
+  e o caso da cortesia em `tests/unit/member-commerce-plan-group.test.ts`.
+
+## Conta e Planos: troca, pedido guardado, renovação e perfil extra (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 3, 4, 5, 6, 8.3, 9.4, 10 e
+os acertos da revisão). O funil DECIDE e COBRA; a régua é a do core (`@sistemazero/core/family-plan`:
+`resolveFamilyPlanCurrent`, `planTargetQuote`, `planChangeCredit`). ⚠️ Dinheiro: nenhuma chamada HTTP
+dentro da trava (`withProductLock`) nem dentro de transação. As guardas leem tudo ANTES; a trava só
+grava no banco. O ciclo reivindica em transação curta e chama fora.
+- **Tabela `funil.plan_changes`** (migration `0025_plan_changes`, por `db:generate`): uma linha por
+  pedido; vocabulário em texto com CHECK das listas do core (`PLAN_CHANGE_STATUSES`,
+  `PLAN_TARGET_REASONS`, `OLD_PLAN_CANCEL_STATES`, os SKUs do grupo: valor novo exige migration);
+  `first_charge_cents` só na troca na hora (com crédito: ≥ 300 e < preço); `available_on` só no
+  pedido guardado. Índice ÚNICO PARCIAL `plan_changes_open_uq (account_id) where status in
+  ('scheduling','scheduled','paying')`: um pedido aberto por conta (o `insert` usa `ON CONFLICT DO
+  NOTHING` e devolve `null`). A loja (`member-commerce-store.ts`) tem `store.planChanges` (fora da
+  trava: `open`, `get`, `byNewLead`, `transition` condicional `where status = …`,
+  `completeForLead` atômico, `releasePaying`, `claimForCycle`, `expireScheduled`) e
+  `unit.planChanges` (na trava: `open`, `insert`, `transition`). ⚠️ `transition` que só solta o
+  `lease_until` NÃO mexe em `updated_at` (é o relógio das esperas do ciclo).
+- **Leitura do estado** (`server/family-plan.ts`, `readFamilyPlanFacts`, prazo TOTAL de 3 s): os
+  acessos ativos do members (o zod guarda `productId`, `subscriptionId`, `expiresAt`, `grantedAt`),
+  o SKU e o resumo de cada oferta (catálogo), `GET /subscriptions/:id` de cada assinatura do grupo e
+  do perfil extra (precisa de `billing` com `paidPeriod`/`paidCycle` e de `pendingOperation`: sem os
+  dois, a assinatura conta como sem resposta) e `POST
+  /institutions/internal/families/code-plan-eligibility` em paralelo (`getCodePlanEligibility`; 404
+  genérico em produção = `unknown`). Leitura incompleta = `unknown` (503 com o código da fonte:
+  `CATALOG_UNAVAILABLE`, `PAYMENTS_UNAVAILABLE` ou `INSTITUTIONS_UNAVAILABLE`).
+- **Guardas do mini checkout** (`familyPlanGuards`, em `member-commerce.ts` logo depois do
+  `institutionOriginGuard`, nas mesmas ações): perfil extra por outra origem → 403
+  `EXTRA_PROFILE_REQUIRES_PLANOS`; origem `extra-profile` (`extraProfileOriginGuard`: oferta certa,
+  plano ativo ou manual, menos de 3 ativos, `slot` livre resolvido pela fonte → senão `ORIGIN_OFFER_MISMATCH`,
+  `FAMILY_PLAN_REQUIRED`, `EXTRA_PROFILE_LIMIT`, `EXTRA_PROFILE_SLOT_TAKEN`); origem `family-plan`
+  (`familyPlanOriginGuard`): `purchase` passa pelo preço cheio; `now` monta a troca (no `pay`, a
+  cotação de agora tem de bater com o `expectedPriceCents`, senão 409 `PLAN_CHANGE_STALE`);
+  `renew-early` (os 6 meses nos últimos 30 dias) liga `stackOnActiveSameOffer`; `scheduled` → 409
+  `PLAN_CHANGE_SCHEDULE_REQUIRED`; `not-allowed` → a recusa do motivo (seção 9.3). Com `changeId`:
+  a compra do pedido guardado (linha da conta, `scheduled` ou `paying` desta compra, alvo igual,
+  `available_on` ≤ hoje, elegibilidade de novo no código; a antiga ainda RENOVANDO segura a compra
+  com `PLAN_CHANGE_BUSY`; outro plano renovando, `PLAN_CHANGE_STALE`). ⚠️ A anual da Comunidade tem
+  duas cotações: a do catálogo é a do cartão; a do Pix é a mesma oferta com `paymentMethods:
+  ['pix']` (`familyPlanQuotes`); no `pay` o meio escolhe, sem o meio vale a que deixa seguir. O
+  `institutionOriginGuard` aceita o plano pelo código pela origem `family-plan`.
+- **Troca na hora** (`member-commerce-charge.ts`): a reivindicação do grupo é liberada se for da
+  compra do plano trocado (`canReleaseProductClaim(…, replacing)`: o lead pago e concedido, achado
+  pelo `findLeadBySubscription` ou pela oferta que ele comprou; só banco). Na trava: um pedido aberto
+  de outra compra → 409 `PLAN_CHANGE_OPEN`; `prepareSubscription` recebe `firstChargeCents` (recusa
+  cupom, compara com o `expectedPriceCents`, manda `firstChargeAmountInCents` só se < preço, põe
+  `metadata.planChangeId`) e a linha `paying` entra ANTES do `savePlan`, na mesma transação. A troca
+  na hora é só no cartão (409 `PAYMENT_METHOD_NOT_ALLOWED` no Pix). Recusa antes de criar a cobrança
+  (`rejectPlan` → `finish`) fecha a linha (`canceled`, `old_cancel = 'not-needed'`; o pedido
+  guardado volta a `scheduled`). O retrato da compra leva `planChangeCreditCents` (`chargedPriceCents
+  = lista − desconto − crédito`, só na assinatura) e o estado do checkout leva `planChange`
+  (`FamilyPlanCheckoutChange`: da cotação no `inspect`, da linha depois do `pay`; só com chave
+  `family-plan:`).
+- **`afterGrant`** = `composeAfterGrant(confirmInstitutionEnrollments, completePlanChanges)`
+  (`members-grant.ts`: todos rodam, o primeiro erro é relançado), em `[action].ts` e no webhook.
+  `makeCompletePlanChanges`: `completeForLead` (atômico) e, na troca na hora, cancela a antiga
+  (`POST /subscriptions/:id/cancel`, `cancelSubscriptionForPlanChange`, 35 s, corpo `{origin:
+  'PLAN_CHANGE', accountId, planChangeId}`): 200 `CANCELED`/`EXPIRED` → `confirmed` (e confere se a
+  antiga renovou no meio: `funnel.plan_change.old_renewed_after_switch`); 409
+  `SUBSCRIPTION_CANCELLATION_PENDING` → `requested`; rede/5xx/408/429 → `pending` com espera; 404 e
+  outros 4xx → `failed`. ⚠️ Falha ao cancelar NÃO lança (a família não fica presa); sai como erro
+  alertável (acerto 3) e o ciclo repete. Pagamento que chega depois de a troca ter sido devolvida
+  conclui pela compra do lead (`funnel.plan_change.late_payment`).
+- **Pedido guardado** (ação `plan-change`, `schedule`): a cotação (cartão OU Pix na anual) tem de
+  ser `scheduled`; na trava do grupo, a linha `scheduling` (409 `PLAN_CHANGE_OPEN` com
+  `details.changeId`); FORA da trava, a antiga que renova (ou com cobrança em aberto) é cancelada NA
+  HORA, e a linha vira `scheduled`. `retarget` troca o alvo e mantém o dia; `cancel` só em
+  `scheduled` e não chama o payments (desistir não religa a antiga). Em andamento → 409
+  `PLAN_CHANGE_BUSY`; encerrado ou de outra conta → 404 `PLAN_CHANGE_NOT_FOUND`.
+- **Ação `plan-options`**: `FamilyPlanOptionsView` (estado, elegibilidade, as cinco ofertas do
+  catálogo, uma cotação por oferta do grupo, o pedido aberto e os perfis extras com
+  `nextSlot`/`canBuy`/`reason`). As duas ações têm esquema próprio, antes do genérico; só a conta
+  Kids (adulto 404).
+- **Ciclo** (`server/plan-change-cycle.ts`, `startPlanChangeCycle` em `getDeps()`, a cada 10 min,
+  uma volta por vez no processo): `claimForCycle` com `FOR UPDATE SKIP LOCKED` + `lease_until`
+  (transação curta) e as chamadas fora; `scheduling` > 2 min repete o cancelamento; `old_cancel`
+  pendente repete com espera de 10 min dobrando até 2 h e vira `failed` depois de 48 h
+  (`funnel.plan_change.old_cancel_failed`); ⚠️ a troca na hora em `paying` NUNCA tem a antiga
+  cancelada; `paying` parado: concluída se paga e concedida, devolvida se o pagamento encerrou ou
+  passou de 26 h; o e-mail `plan-change-ready` (`nome`, `plano`, `data`, `link` =
+  `KIDS_COMMUNITY_URL/login/responsavel?next=%2Fpais%2Fconta%2Fplanos`, idempotência
+  `plan-change-ready:<id>:1` e `:2`) a partir das 8 h de São Paulo e 2 dias depois; o pedido vence
+  30 dias depois do dia.
+- **Perfil extra**: a reivindicação é por VAGA (`commerceClaimKey(produto, origem)` →
+  `extraProfileClaimKey(n)`, `00000000-0000-4000-8000-0000000e00<n em hex>`); a vaga seguinte troca o
+  checkout pago (`prepare` com `replaceCheckoutId` e `resetOriginKeys`: as chaves recomeçam só com
+  `extra-profile:<n>`). O perfil extra por outra origem antes do lote 15 segue com a chave do produto.
+- **Chaves de origem**: `family-plan:<offerRef>`, `family-plan:<offerRef>:<changeId>`,
+  `extra-profile:<n>` (antes do fallback `community`); o `store.recover` também casa o `offerRef` da
+  origem `family-plan`.
+- **Termos**: `/termos/perfil-extra` (`content/termos-perfil-extra.ts`,
+  `EXTRA_PROFILE_TERMS_VERSION = 'perfil-extra-2026-12-15'`, `extraProfileTermsFor` no
+  `termsForOffer`); o termo do plano pelo código subiu para `plano-codigo-2026-12-15` (compra e
+  renovação pela tela Planos com inscrição elegível, a troca a pedido com crédito proporcional, o
+  pedido guardado e a renovação antecipada). Textos para a Helena conferir.
+- **Página do código** (seção 9.4): E1 e B3 ganharam "Se preferir, pode trocar para o plano pelo
+  código, em Conta, na tela Planos. A troca acontece no fim do período pago." (a regra adotada 22
+  saiu).
+- `deps.ts` ganhou `alert` (stderr e Sentry SEMPRE, qualquer nome de evento; o `log` só espelha
+  `*_error`/`*_failed`).
+- **Consertos da revisão (code-review em high):** (1) a compra do pedido guardado também espera
+  (`PLAN_CHANGE_BUSY`) com o `old_cancel` da linha `pending`/`requested` ou a assinatura atual `busy`
+  (o `renewing` já fica falso só com o PEDIDO de cancelamento); (2) no `schedule`, falha DEFINITIVA
+  ao cancelar a antiga (404, 4xx) fecha a linha (`canceled`, `old_cancel_failed` com `closed`) e
+  responde 424 `PLAN_CHANGE_CANCEL_FAILED` (424 e não 502: todo 5xx do funil conta no disjuntor da borda); o `scheduling` parado no ciclo faz o mesmo; (3) dentro de
+  requisição (o `schedule` e o `afterGrant` do `pay`/`status`) o cancelar da troca usa
+  `PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS` (12 s, `cancelSubscriptionForPlanChange(id, corpo, {
+  timeoutMs })`) para caber nos 45 s da borda; estourou, fica `pending` e o ciclo termina com os 35 s;
+  (4) o `prepareCard` também grava `stackOnActiveSameOffer` no retrato (renovação antecipada no
+  cartão); (5) a própria linha `paying` reaproveitada na trava recebe a cotação de agora (crédito, 1ª
+  cobrança, preço e o ciclo pago).
+- Testes: `tests/integration/family-plan-change.test.ts`, `tests/unit/plan-change-cycle.test.ts`,
+  `tests/unit/family-plan-funnel.test.ts`, blocos do lote 15 em `member-commerce-origin.test.ts`,
+  `gateway-client.test.ts`, `message-templates-contract.test.ts` e
+  `member-commerce-postgres.test.ts` (opt-in: índice único parcial, CHECKs, transições, conclusão
+  atômica, SKIP LOCKED e lease, a troca na hora com pool de uma conexão). O gateway falso ganhou
+  `setCodePlanEligibilityResult`/`setPlanChangeCancelResult` (padrões: 404 genérico e 200
+  `CANCELED`) e a loja falsa, `createFakePlanChangeStore` (fiel à real).
+
+## O código da instituição e o plano pelo código (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seções 2, 3.2, 5, 7.1 a 7.3 e os
+acertos da revisão). O funil é QUEM RECUSA DE VERDADE: o plano pelo código só é cobrado com uma
+inscrição pagável de instituição.
+- **Guardas do mini checkout** (`server/institution-enrollment.ts`, `institutionOriginGuard`), no
+  `member-commerce.ts` logo depois de ler a oferta e ANTES do `quote`, dos termos, do `prepare` e da
+  trava (`chargeMemberCheckout`: nenhuma chamada HTTP lá dentro), nas ações `inspect`, `pay` sem
+  `resume`, `restart` e `quote` (o `pay` com `resume` e o `status` não passam: o dinheiro já está em
+  curso): 1) plano pelo código (`isCodePlanOffer` do core) por origem que não é
+  `institution-enrollment` → 403 `CODE_PLAN_REQUIRES_INSTITUTION`; 2) a origem nova com outra oferta
+  → 403 `ORIGIN_OFFER_MISMATCH`; 3) `POST /institutions/internal/enrollments/check` (404
+  `ENROLLMENT_NOT_FOUND` → 404 `NOT_FOUND`; `payable: false` → 409 `INSTITUTION_CODE_UNAVAILABLE`;
+  rede, 5xx, corpo torto ou o 404 GENÉRICO da borda, que é a rota ausente em produção → 503
+  `INSTITUTIONS_UNAVAILABLE`); 4) o plano da família ativo (`readFamilyPlan` =
+  `resolveAccessOfferSkus`, que agora devolve `{items, skus}`, + `activeFamilyPlan` do core): ativo
+  → 409 `FAMILY_PLAN_ACTIVE`, desconhecido → 503 `CATALOG_UNAVAILABLE`. As frases estão em
+  `INSTITUTION_COMMERCE_MESSAGES` (o painel do member-shell mostra como vêm). ⚠️ Os itens guardam
+  o `accessType` (revisão do lote 14): a Comunidade concedida à mão pela equipe vem do members SEM
+  oferta, com a chave-mestra `all_kids_courses`, e o core a conta como o plano completo (o zod
+  descartaria o campo não declarado).
+- Com o plano pelo código ativo, a origem da inscrição responde 409 `FAMILY_PLAN_ACTIVE` antes
+  da trava; renovar e voltar a assinar passam pela origem `family-plan` da tela Planos (lote 15,
+  acima).
+- **Chave da origem:** `commerceOriginKey` dá `institution-enrollment:<id>` ANTES do fallback
+  `'community'` (sem isso a compra do código recuperaria a da Comunidade). O `store.recover` casa
+  pela chave e pelo JSON, sem ramo novo.
+- **Ação `enroll-existing-plan`** (caso c, S2S do member-shell pela rota `member-commerce`): confere
+  a inscrição, lê o plano no servidor e confirma com `planSource: 'plano-existente'` e o SKU achado.
+  200 = a `InstitutionEnrollmentConfirmView` do serviço; 409 `FAMILY_PLAN_REQUIRED`, 409
+  `INSTITUTION_CODE_UNAVAILABLE`, 404 `NOT_FOUND`, 503 `CATALOG_UNAVAILABLE`/`INSTITUTIONS_UNAVAILABLE`;
+  origem errada 400; conta adulta 404. Inscrição que já não espera o pagamento segue para a
+  confirmação (idempotente no serviço).
+- **Confirmação depois do pagamento:** `GrantMembersDeps.afterGrant` (`members-grant.ts`), chamado
+  depois do 200/201 do members e ANTES de `setMembersGranted`; erro vira `GrantRetryError(502)`
+  (repetem a reentrega do webhook e a consulta da tela; o grant do members é idempotente). Só na 1ª
+  concessão, nunca no ciclo. O `afterGrant` é `makeConfirmInstitutionEnrollments`, ligado em
+  `pages/api/internal/commerce/[action].ts` e em `pages/api/webhooks/payments.ts`: as inscrições vêm
+  das `origin_keys` do checkout do lead (`store.institutionEnrollmentsForLead`, que devolve
+  `{enrollmentIds, productSku}`; o `prepare` junta as origens no mesmo checkout, então um Pix
+  confirma as duas inscrições que esperavam por ele); nenhuma → nada (uma consulta a mais por
+  concessão, sem índice em `member_checkouts.lead_id`: tabela pequena; o contrato veda migration
+  neste lote). ⚠️ Só segue se a oferta comprada é do plano pelo código pela MESMA régua das guardas
+  (`isCodePlanOffer`): o SKU do produto da oferta do checkout (`presentation.offer.product.sku`,
+  gravado no `prepare`), com o slug comprado (snapshot, `lead_payments.offer_ref` ou
+  `lead.offerRef`) só como reserva (revisão do lote 14: uma oferta do produto com slug sem o prefixo,
+  criada no Admin, era cobrada e a inscrição nunca confirmada). As inscrições são confirmadas EM
+  PARALELO (`Promise.all`, 15 s cada no cliente): o `status` cabe nos 45 s da rota
+  `member-commerce` da borda.
+  ⚠️ **Acerto 1:** só falha PASSAGEIRA (5xx, rede, tempo esgotado, 408, 429, ou 200 com corpo torto)
+  faz lançar, depois de tentar todas; 4xx é DEFINITIVO: registra
+  `funnel.institution_enrollment.confirm_rejected` (id da inscrição, lead, status e código, sem PII)
+  e segue, para a família que pagou não ficar presa em "processando".
+- **Checkout público:** `page-offer.ts` recusa o plano pelo código (`isPageOffer`, `resolvePageOffer`,
+  `sellableOnPage` e `pageForOffer`, pelo slug e, com a oferta lida, pelo SKU): uma marcação no
+  Admin não abre a venda.
+- **Termo:** `content/termos-plano-codigo.ts` (`TERMOS_PLANO_CODIGO`, `CODE_PLAN_TERMS_VERSION =
+  'plano-codigo-2026-12-01'`, `CODE_PLAN_TERMS_PATH = '/termos/plano-pelo-codigo'`), página
+  `pages/termos/plano-pelo-codigo.astro`; o `termsForOffer` do mini checkout passa por
+  `codePlanTermsFor` (SKU `plano-familia-codigo`, só Kids) antes de procurar a página do produto.
+  ⚠️ Acerto 2: o termo diz só o que existe (nada de "preço do código enquanto durar o vínculo",
+  fim do vínculo ou troca de plano). Texto para a Helena conferir antes da produção. Fora de
+  `/codigo/termos` porque `TERMOS` seria um código válido.
+- **Páginas `/codigo`: SAÍRAM em 03/12/2026** (proposta Família, sem produto de instituições):
+  `pages/codigo/*`, `pages/api/codigo.ts`, `components/codigo/*`, `server/codigo-page.ts` e o
+  teste. O preço mensal da Comunidade Kids usado pelo ciclo da troca de plano mudou para
+  `server/community-price.ts` (`readCommunityMonthlyCents`, `formatarPreco`). O termo do plano pelo
+  código e o comércio dele continuam (revistos na Etapa 2); o "Voltar" dos termos vai à página
+  inicial.
+- **Cliente da borda:** `checkInstitutionEnrollment` e `confirmInstitutionEnrollment` (15 s,
+  `INSTITUTION_CONFIRM_TIMEOUT_MS`), HMAC `funnel` (a consulta pública do código saiu com a
+  página). No fake: `setInstitutionCheckResult` (padrão: pagável, ecoando o id), `setInstitutionConfirmResult`
+  (padrão: `confirmada`) e `calls.institution*`. A loja falsa compartilhada é
+  `tests/fakes/fake-member-commerce-store.ts` (chaves pelo `commerceOriginKey`, como a real).
+- Testes: `tests/integration/member-commerce-institution.test.ts`,
+  `tests/unit/member-commerce-origin.test.ts`, blocos do lote 14 em `offer.test.ts`,
+  `rate-limit-paths.test.ts`, `gateway-client.test.ts` e `member-commerce-postgres.test.ts` (opt-in).
+  O bloco do lote 13 de `member-commerce.test.ts` passou a comprar o plano pelo código pela origem da
+  inscrição.
+
+## Meio de pagamento da oferta e trava por grupo de planos (29/11/2026, Famílias e Escolas, lote 13)
+
+- **Meio de pagamento conferido no servidor.** `CatalogOfferView.paymentMethods` (`server/catalog.ts`:
+  ausente = `null`, todos os meios; lista malformada = oferta recusada, falha fechada) e
+  `paymentMethodError(offer, meio, log)` (`server/checkout.ts`): 409 `PAYMENT_METHOD_NOT_ALLOWED`
+  ("Esta compra é paga só no Pix."), evento `checkout.payment_method_not_allowed`. Chamado em
+  `preparePix` (pix), `startBoleto` (boleto), `prepareCard` e `prepareSubscription` (card), antes de
+  cotar e cobrar. A página do funil e o mini checkout da conta passam pelos mesmos handlers; o
+  payments não conhece a oferta. A tela pública do checkout não esconde o meio recusado (o plano
+  pelo código não está em página nenhuma); a do mini checkout esconde.
+- **Trava por GRUPO de planos** (`server/member-commerce-plan-group.ts`): para os SKUs do grupo do
+  core (`familyPlanGroupOf`: Comunidade Kids e plano pelo código) o advisory lock e a
+  `member_product_claims` usam `FAMILY_PLAN_CLAIM_KEY` (uuid fixo) no lugar do id do produto
+  (`commerceClaimKey`): as duas réplicas que cobram os dois planos ao mesmo tempo despacham UMA
+  cobrança. A liberação da reivindicação (`canReleaseProductClaim`) também olha os acessos que vêm do
+  OUTRO plano do grupo (`otherFamilyPlanInAccess`; o mesmo plano segue a regra de antes, então o
+  período seguinte se compra antes de vencer). Revisão do lote 13:
+  - o SKU da oferta de cada matrícula é lido ANTES da trava (`resolveAccessOfferSkus`: members e
+    catálogo em paralelo, cada oferta uma vez, prazo total de 3 s); dentro da trava só o mapa decide.
+    Sem resposta a tempo, 503 `CATALOG_UNAVAILABLE` ("Não conseguimos conferir os planos…"): nada é
+    cobrado e a reivindicação fica;
+  - a compra que tem a vez só volta à tela (e junta as origens) quando é do MESMO produto; a do
+    outro plano dá 409 `PAYMENT_IN_PROGRESS` ("Já existe um pagamento de plano em andamento…");
+  - a reivindicação de um plano gravada antes do deploy (com o id do produto) ainda é lida sob a
+    chave do grupo (`legacyFamilyPlanClaim`, pelo SKU da compra que a gravou) e sai no `savePlan`
+    seguinte ou na recusa do despacho. ⚠️ O advisory lock antigo (pelo id do produto) não é tomado:
+    só uma réplica antiga no meio do deploy escaparia.
+  O checkout público da página não tem conta: lá não há trava de grupo.
+- Testes: `tests/integration/checkout-payment-methods.test.ts`, `tests/unit/member-commerce-plan-group.test.ts`,
+  o bloco do lote 13 de `tests/integration/member-commerce.test.ts` e o de
+  `member-commerce-postgres.test.ts` (opt-in, `MEMBER_COMMERCE_TEST_DATABASE_URL`).
+
 ## Prévia ao compartilhar (WhatsApp e redes, 26/11/2026)
 
 Regra única no `BaseLayout`: toda página manda `og:image` ABSOLUTA (sem `ogImage`, o cartão do site
@@ -298,7 +1159,9 @@ ao resgate); `/bolsa` só desenha corpo para curso sem página de venda. `prazoD
 
 ## Comunidade Kids: oferta única de 5 a 17 anos (19/11/2026)
 
-A dona confirmou a unificação da oferta Kids: `/kids/comunidade-dos-criadores/oferta` cobre 5 a 17 anos, com acompanhante abaixo de 9. A copy destaca habilidades cognitivas para a vida, funções executivas, escolhas com causa e consequência e tolerância à frustração, mantendo exemplos observáveis e apoio conforme a criança. `pagina-9a17.ts` e `Comunidade917Body` mantêm os nomes internos históricos; a continuidade compartilha a copy e muda somente a headline.
+A dona confirmou a unificação da oferta Kids: `/kids/comunidade-dos-criadores/oferta` cobre 5 a 17 anos, com acompanhante abaixo de 9. A copy destaca escolhas com causa e consequência e tolerância à frustração, mantendo exemplos observáveis e apoio conforme a criança.
+
+**Promessa nova da copy Kids (28/11/2026, Famílias e Escolas, lote 8):** "aprender a pensar criando jogos" (criar jogos é o meio; aprender a pensar é o fim). Cada jogo pede as seis habilidades do Mapa: Planejar, Dividir o problema, Pensar em passos, Testar e corrigir, Persistir, Criar e mostrar; a copy cita uma ou duas por frase, numa situação do jogo. A copy fala em praticar e em aprender a pensar, nunca em "habilidades cognitivas para a vida", "funções executivas", "treino cognitivo", "treinamento de habilidades" nem ganho garantido. Vale para a bio, o compartilhamento, as ofertas do Desafio e da Comunidade, o presente e a leitura do resultado do quiz (nos 58 resultados aprovados saiu todo "treinamento/treinar/treino": o título da seção virou "Aprender a pensar com escolhas, tentativas e orientação", o botão "Conhecer o Desafio" ou "Conhecer a Comunidade", e as frases do formato e do fim trocaram o "treinamento" pelo nome do produto; o resto de cada resultado ficou igual, e o fixture `kids-vida-approved.json` guarda os hashes novos). Guardas: `bio`, `comunidade-funnel` (SEO, o corpo inteiro da página e todos os textos de compartilhamento), `desafio-offer-copy`, `referral-gift-copy` e `kids-vida` (a leitura do resultado) reprovam a promessa antiga; os h1 das ofertas (autonomia, resolver problemas, escolhas) e a copy adulta não mudaram. Fonte: `docs/familias-e-escolas/especificacao/Main.txt` e `docs/marketing/kids/posicionamento.md`. `pagina-9a17.ts` e `Comunidade917Body` mantêm os nomes internos históricos; a continuidade compartilha a copy e muda somente a headline. **Revisto em 19/12/2026:** o posicionamento voltou a permitir "treino de habilidades", "treino cognitivo" e "funções executivas", tratados como treino (aumenta as chances, não garante resultado). A copy das páginas ainda não mudou e os guardas acima continuam reprovando esses termos: quem reescrever uma página com eles afrouxa o guarda daquela página na mesma mudança, mantendo a reprovação de garantia de resultado.
 
 `/oferta/criar-junto` é endereço antigo: 301 à principal, com a query intacta (cupom e atribuição). Saiu do sitemap, do despacho de corpos e dos novos destinos dos quizzes. O corpo, a copy tipada e o CSS separados foram retirados; o espelho anterior está em `docs/marketing/kids/comunidade-dos-criadores/copy/historico/2026-11-19-criar-junto/`. Os dois espelhos ativos são gerados por `bun scripts/espelho-copy-comunidade.ts`.
 
@@ -375,11 +1238,14 @@ A prévia do Admin (`/bolsa/previa`) não recebe a oferta e mostra a página do 
 Por decisão da dona, a faixa do presente Kids passou a ser **5 a 17 anos; abaixo de 9, com
 acompanhante**, sempre nessa ordem (nunca "menores também podem"). Vale para a página do presente,
 `/kids/embaixadores`, o painel do embaixador, a mensagem de WhatsApp, os cartões "Seja embaixador",
-o Admin e o e-mail de convite. As ofertas da Comunidade e do Desafio continuam 9 a 17. Na página do
-presente: o topo diz "7 dias de acesso ao curso e ao Mural" (sem "contados do cadastro"),
-"habilidades cognitivas para a vida", a frase das funções executivas nas habilidades e a das escolhas
-(causa e consequência, tolerância à frustração) no fim da seção da aula. Canvas da aprovação:
-https://claude.ai/artifact/VdLE8MeHMQk6yvf9m7GUH3.
+o Admin e o e-mail de convite. Na página do
+presente: o topo diz "7 dias de acesso ao curso e ao Mural" (sem "contados do cadastro") e a
+frase das escolhas (causa e consequência, tolerância à frustração) fica no fim da seção da aula.
+Canvas da aprovação: https://claude.ai/artifact/VdLE8MeHMQk6yvf9m7GUH3. Desde 28/11/2026
+(Famílias e Escolas, lote 8) a seção das habilidades diz "ele pratica um jeito de pensar que vocês
+podem retomar fora da tela" e "a criança aprende a pensar criando jogos", no lugar de "habilidades
+cognitivas para a vida" e da frase das funções executivas (ver a promessa nova na seção da
+Comunidade Kids de 19/11/2026).
 
 **Desafio Kids numa página só (13/11/2026, Canvas https://claude.ai/artifact/PswwnM7AETQC17mHf57hWk):**
 a `/kids/desafio-primeiro-jogo/oferta` passou a ser de 5 a 17 anos (abaixo de 9, com acompanhante) e a
@@ -1852,3 +2718,61 @@ posterior usa evento separado e encaminha `billingPeriod` ao Members sem repetir
 financeiro. Renovação de comprador já pago não refaz aquisição/boas-vindas. `paidAt` é
 preservado e o período antigo nunca é calculado a partir da data tardia do pagamento.
 Deploy consumidor primeiro: Members, depois Funnel, só então produtor Payments.
+
+## Tipos do retorno da trava de schedulePlanChange (integração LG07, 29/11/2026)
+
+O callback da trava declara Promise<{row: PlanChangeRow} | {conflict: string | null}>.
+A inferência dos objetos de retorno introduzia row opcional no ramo conflict: testar só a
+presença da chave não estreitava seu valor. A união explícita mantém o percurso e os erros
+existentes, sem casts, nova chamada ou alteração de cobrança. Qualificar Astro/typecheck e
+family-plan-change no GitHub; a candidata LG07 de produção não inclui este código comercial.
+
+
+Na troca imediata com crédito, o despacho `createSubscription` congela `planChangeCredit`
+com a captura efetivamente paga, conta/e-mail autenticados, troca, lead e valor. O contato
+editável do pagador não prova titularidade da captura. Payments arbitra estorno versus
+crédito no CAS da origem; `billing.fundingBusy` suspende novas cotações sem apagar prazo/
+recibo histórico. Somente `409 CREDIT_SOURCE_BUSY` com `paymentCreation=not_started`
+libera a intenção como rejeição comprovada; 409 incerto/timeout conserva o despacho.
+
+## Pedido familiar V2 com vários componentes (P1-05, 01/12/2026)
+
+Guia: `docs/implantacao/fase-1/checkout-entrega.md`. Nada disso libera venda: as portas da família
+(P1-02) e do ingresso (P1-16) recusam com 503 e o nome da
+dependência, e o Catalog não cota com `FAMILY_COMMERCE_ENABLED=false`.
+
+- **Código:** serviço em `src/server/checkout-components.ts`; em `src/server/family-order/`, as
+  regras puras (`plan.ts`), o snapshot e o hash (`snapshot.ts`), o store, as portas, os adaptadores
+  do Gateway, a DI e a rota. `payment-creation.ts` é a regra, comum ao checkout antigo, de quando o
+  Payments prova que nada foi criado. Rota interna
+  `POST /api/internal/family-orders/{create,status,select-profiles,attention}` com
+  `FUNNEL_INTERNAL_TOKEN` (a tela é da P1-18).
+- **Migration 0026:** `family_orders` (snapshot gravado uma vez, com sha), `purchased_components`,
+  `component_acceptances` (aceite por componente), `order_charges`, `order_fundings` e
+  `fulfillment_operations` (única por pedido, componente e geração; lease e recibo).
+  **0027:** `order_cycles` (um por cobrança paga da assinatura), `attempted_at`, `review_reason`,
+  `cycle_payment_id` e crédito `pending`.
+- **Webhook:** `handlePaymentWebhook` pergunta primeiro ao pedido (`handlePayment`; `handleClosed`
+  em recusa, vencimento ou fim da assinatura). `adoptPayment` só roda quando nem o pedido nem um
+  lead reconhecem o pagamento. Erro devolve 502 `FAMILY_ORDER_RETRY`. O resto segue o fluxo V1.
+- **Armadilhas:**
+  - **o Payments não manda `cycleAccess` no primeiro `payment.paid` da assinatura.** Não invente
+    campo em teste: use `paymentEvents` das fixtures, conferidos com as classes reais do Payments em
+    `family-order-payments-contract.test.ts`;
+  - toda escrita do pedido passa por `change()` no store (trava do pedido, efeito e `settle` na
+    mesma transação). Estado e operação são **derivados** do que está gravado; não grave à parte;
+  - a geração é a versão da fonte no Members: só nasce com vigência conhecida e só sai depois das
+    anteriores. `REVIEW_REQUIRED` fica em `order_cycles` e não gasta geração;
+  - `pending` com `attempted_at` é resposta perdida, nunca "não cobrada". `beginDispatch` abre a
+    tentativa sob a trava, antes de chamar o Payments;
+  - crédito: grava o pedido, reserva, cobra e só então aplica ou devolve. A decisão segue o
+    financiamento gravado, e pagamento atrasado nunca aplica crédito já encerrado;
+  - `awaiting_payment` vale enquanto houver financiamento em aberto, mesmo com entrega parcial. É
+    isso que impede compra paralela da família;
+  - nunca regravar o snapshot: V2 inválido ou com outro hash vai para `needs_review`;
+  - só 409/422 do Members viram revisão. Outros erros seguem em tentativa e aparecem em `attention`;
+  - o ciclo (30 s) sobe em `server/deps.ts`: crédito, compras vencidas e entregas em lotes de 5.
+- **Testes com banco:** `FAMILY_ORDERS_TEST_DATABASE_URL` (cria um banco novo por bateria) e, no
+  probe `tests/proposta/p1-05.test.ts`, também `ACCESS_RIGHTS_TEST_DATABASE_URL` (o probe sobe o
+  Members completo em outro processo). `FAMILY_ORDERS_TEST_REQUIRED=1` faz faltar a variável
+  reprovar em vez de pular.

@@ -19,7 +19,7 @@ test('timeline dragging, cancellation, collapse, resize and reopening preserve t
     ),
   })
   const open = async () => {
-    await page.getByRole('button', { name: 'Modelo Altura persistida', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir Altura persistida', exact: true }).click()
     await page.getByRole('button', { name: 'Animar', exact: true }).click()
   }
   await open()

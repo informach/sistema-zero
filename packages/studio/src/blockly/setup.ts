@@ -1,10 +1,12 @@
 import { registerFieldColour } from '@blockly/field-colour'
+import { registerAuthoringContextMenu } from './authoring'
 import { installDrawerOriginShortcut } from './openingRender'
 // Plugin oficial que adiciona uma categoria "Buscar" à toolbox com filtro ao
 // vivo dos blocos pelo texto (auto-registra a categoria `kind: 'search'`).
 import '@blockly/toolbox-search'
 import * as Blockly from 'blockly/core'
 import * as PtBr from 'blockly/msg/pt-br'
+import { registerCenaWordsExtension } from '../official-extensions/cena-viva/blocklyWords'
 import { hasClipboard, notifyWorkspace, runCopyBlocks, runPasteBlocks } from './blockClipboard'
 import { registerCoreBlocks } from './blocks'
 import { registerAddonModuleVisibilityExtension } from './blocks/addonModuleExtension'
@@ -21,6 +23,10 @@ import { registerSafeDomAttributeExtension } from './blocks/safeDomAttributeExte
 import { registerSafeDomElementExtensions } from './blocks/safeDomElementExtension'
 import { patchContextMenuWords } from './contextMenuWords'
 import { patchDeleteContextMenus } from './deleteContextMenu'
+import { registerDrawerCategory } from './drawerCategory'
+import { EXTENSION_SINGLE_AREA_FRAME_TYPES } from './extensionAreas'
+import { registerExtensionWorkspaceSerializers } from './extensionWorkspaceData'
+import { registerFieldActorPicker } from './fields/FieldActorPicker'
 import { registerFieldAddonPicker } from './fields/FieldAddonPicker'
 import { registerFieldAnimationPicker } from './fields/FieldAnimationPicker'
 import { registerFieldAssetPicker } from './fields/FieldAssetPicker'
@@ -226,8 +232,14 @@ function registerScreenshotContextMenu(): void {
   })
 }
 
-/** As áreas do projeto, inclusive a moldura legada, não são copiáveis. */
-const FRAME_TYPES = new Set<string>(PROJECT_AREA_FRAME_TYPES)
+/**
+ * As áreas do projeto, inclusive a moldura legada, não são copiáveis. Os chapéus de extensão são:
+ * copiar um "Quando…" leva a pilha dele, como qualquer outra.
+ */
+const FRAME_TYPES = new Set<string>([
+  ...PROJECT_AREA_FRAME_TYPES,
+  ...EXTENSION_SINGLE_AREA_FRAME_TYPES,
+])
 
 /**
  * "Copiar blocos" no menu de contexto de um BLOCO: guarda o bloco + tudo dentro
@@ -313,6 +325,12 @@ export function ensureBlocklyInitialized(): void {
   registerFieldJsonData()
   registerFieldSolidTilesPicker()
   registerFieldTileGrid()
+  // Campo de ATOR (quem faz, só a miniatura): a Cena Viva usa nos chapéus e no "ir até".
+  registerFieldActorPicker()
+  // Dados que extensões de chapéus guardam fora dos blocos (o palco da Cena Viva).
+  registerExtensionWorkspaceSerializers()
+  // A palavra ao lado da figura dos blocos da Cena Viva (faixa Explorador). Antes dos blocos.
+  registerCenaWordsExtension()
   // Campos de seleção do Canvas 3D (three.js): addon (import → caminho auto) e classe
   // three. Mesma exigência de ordem: registrados antes dos blocos que os usam.
   registerFieldAddonPicker()
@@ -341,6 +359,7 @@ export function ensureBlocklyInitialized(): void {
   registerCoreBlocks()
   // Sobrescreve os textos em inglês da categoria de busca por PT-BR.
   registerPtSearchCategory()
+  registerDrawerCategory()
   registerOrganizeContextMenu()
   registerScreenshotContextMenu()
   registerCopyBlocksContextMenu()
@@ -352,6 +371,9 @@ export function ensureBlocklyInitialized(): void {
   // Depois do copiar/colar do Estúdio: as palavras novas valem também para eles.
   patchContextMenuWords()
   registerMoreBlocksItem()
+  // Travar, virar lacuna, oferecer na paleta, objetivo e montador: só onde o Estúdio ligou a
+  // autoria (por workspace, ver authoring.ts).
+  registerAuthoringContextMenu()
   initialized = true
 }
 

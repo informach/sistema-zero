@@ -157,18 +157,12 @@ describe('Molda Cenários na borda', () => {
       deviceId: crypto.randomUUID(),
       grantId: crypto.randomUUID(),
     }
-    const responsavel: KidsSessionClaim = {
-      kind: 'parent',
-      sessionId: crypto.randomUUID(),
-      authenticatedAt: 1,
-    }
     for (const [metodo, caminho] of DA_OFICINA) {
       expect(kidsMayAccess(crianca, caminho, metodo, ID)).toBe(true)
-      expect(kidsMayAccess(responsavel, caminho, metodo, ID)).toBe(false)
     }
     expect(kidsMayAccess(crianca, '/members/internal/cenarios/modelos', 'POST', ID)).toBe(false)
-    // Voltar uma versão troca o que o jogo mostra: a criança e o responsável nunca chegam lá.
-    for (const sessao of [crianca, responsavel])
+    // Voltar uma versão troca o que o jogo mostra: a criança nunca chega lá.
+    for (const sessao of [crianca])
       expect(
         kidsMayAccess(sessao, '/members/internal/cenarios/publicacoes/voltar', 'POST', ID),
       ).toBe(false)

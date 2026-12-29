@@ -75,7 +75,11 @@ describe('Classificação do curso', () => {
     const course = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
 
-    expect(await readJson(await getRating(app, course.slug))).toEqual({ rating: null })
+    expect(await readJson(await getRating(app, course.slug))).toEqual({
+      rating: null,
+      legacyState: 'known',
+      classificationReasons: [],
+    })
 
     await putRating(app, course.slug, { rating: 5, comment: 'Incrível!' })
     const after = await readJson(await getRating(app, course.slug))

@@ -1,0 +1,1162 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-dias-painel",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 314,
+      "y": 104,
+      "escala": 1.16
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 662,
+      "y": 294,
+      "escala": 1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1480,
+      "y": 200,
+      "escala": 1
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "É uma coisa redonda!",
+      "tomada": "fala-debinha-matematica-10"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "sala",
+      "arte": "faisca-ordem-cozinha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": "tem um dado",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-mesa-atelie",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "a debinha escolheu",
+      "ate": "tem um dado",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "pequeno-dado",
+      "arte": "faisca-mat-pistas-dado",
+      "x": 483,
+      "y": 706,
+      "escala": 0.55,
+      "de": "a debinha escolheu",
+      "ate": "tem um dado",
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "pequeno-bola",
+      "arte": "faisca-mat-pistas-bola",
+      "x": 809,
+      "y": 706,
+      "escala": 0.55,
+      "de": "a debinha escolheu",
+      "ate": "tem um dado",
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "pequeno-livro",
+      "arte": "faisca-mat-pistas-livro",
+      "x": 1135,
+      "y": 706,
+      "escala": 0.55,
+      "de": "a debinha escolheu",
+      "ate": "tem um dado",
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "madeira",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "tem um dado",
+      "ate": {
+        "fala": "é uma coisa redonda",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "dadoa",
+      "arte": "faisca-mat-pistas-dado",
+      "x": 230,
+      "y": 300,
+      "escala": 1,
+      "de": "tem um dado",
+      "ate": {
+        "fala": "é uma coisa redonda",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "bolaa",
+      "arte": "faisca-mat-pistas-bola",
+      "x": 760,
+      "y": 300,
+      "escala": 1,
+      "de": "tem um dado",
+      "ate": {
+        "fala": "é uma coisa redonda",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "livroa",
+      "arte": "faisca-mat-pistas-livro",
+      "x": 1290,
+      "y": 300,
+      "escala": 1,
+      "de": "tem um dado",
+      "ate": {
+        "fala": "é uma coisa redonda",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "dica",
+      "arte": "faisca-mat-pistas-redondo",
+      "x": 1050,
+      "y": 285,
+      "escala": 2.28,
+      "de": {
+        "fala": "é uma coisa redonda",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": "qual dessas três",
+      "entrada": "fixa"
+    },
+    {
+      "id": "madeira-b",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "qual dessas três",
+      "ate": "agora eu vou",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "dadob",
+      "arte": "faisca-mat-pistas-dado",
+      "x": 230,
+      "y": 300,
+      "escala": 1,
+      "de": "qual dessas três",
+      "ate": "o dado tem",
+      "entrada": "fixa"
+    },
+    {
+      "id": "bolab",
+      "arte": "faisca-mat-pistas-bola",
+      "x": 760,
+      "y": 300,
+      "escala": 1,
+      "de": "qual dessas três",
+      "ate": "o dado tem",
+      "entrada": "fixa"
+    },
+    {
+      "id": "livrob",
+      "arte": "faisca-mat-pistas-livro",
+      "x": 1290,
+      "y": 300,
+      "escala": 1,
+      "de": "qual dessas três",
+      "ate": "o dado tem",
+      "entrada": "fixa"
+    },
+    {
+      "id": "dado-solo",
+      "arte": "faisca-mat-pistas-dado",
+      "x": 760,
+      "y": 300,
+      "escala": 1,
+      "de": "o dado tem",
+      "ate": "passe o dedo",
+      "entrada": "fixa"
+    },
+    {
+      "id": "quinas",
+      "arte": "faisca-mat-pistas-quinas",
+      "x": 760,
+      "y": 300,
+      "escala": 1,
+      "de": "cantos passe",
+      "ate": "passe o dedo",
+      "entrada": "fixa"
+    },
+    {
+      "id": "capa",
+      "arte": "faisca-mat-pistas-livro",
+      "x": 1090,
+      "y": 300,
+      "escala": 1,
+      "de": "passe o dedo",
+      "ate": {
+        "fala": "agora dê uma",
+        "offset": 0.46,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "seguir",
+      "arte": "faisca-mat-pistas-ponto",
+      "x": 1109,
+      "y": 281,
+      "escala": 1,
+      "de": "acompanhando a borda",
+      "ate": "tem cantos também",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "acompanhando a borda",
+            "offset": 0.02,
+            "vez": 1
+          },
+          "x": 1407,
+          "y": 281,
+          "duracao": 0.405,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "acompanhando a borda",
+            "offset": 0.435,
+            "vez": 1
+          },
+          "x": 1407,
+          "y": 655,
+          "duracao": 0.405,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "acompanhando a borda",
+            "offset": 0.85,
+            "vez": 1
+          },
+          "x": 1109,
+          "y": 655,
+          "duracao": 0.405,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "acompanhando a borda",
+            "offset": 1.265,
+            "vez": 1
+          },
+          "x": 1109,
+          "y": 281,
+          "duracao": 0.405,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "pontas",
+      "arte": "faisca-mat-pistas-cantos",
+      "x": 1090,
+      "y": 300,
+      "escala": 1,
+      "de": {
+        "fala": "tem agora dê",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora dê uma",
+        "offset": 0.46,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "redonda",
+      "arte": "faisca-mat-pistas-bola",
+      "x": 760,
+      "y": 300,
+      "escala": 1,
+      "de": {
+        "fala": "agora dê uma",
+        "offset": 0.46,
+        "vez": 1
+      },
+      "ate": "agora eu vou",
+      "entrada": "fixa"
+    },
+    {
+      "id": "girar",
+      "arte": "faisca-mat-pistas-ponto",
+      "x": 928,
+      "y": 285,
+      "escala": 1,
+      "de": "uma volta com",
+      "ate": "é a bola ela",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 0.03,
+            "vez": 1
+          },
+          "x": 998,
+          "y": 299,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 0.37,
+            "vez": 1
+          },
+          "x": 1057,
+          "y": 339,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 0.7100000000000001,
+            "vez": 1
+          },
+          "x": 1097,
+          "y": 398,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 1.05,
+            "vez": 1
+          },
+          "x": 1111,
+          "y": 468,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 1.3900000000000001,
+            "vez": 1
+          },
+          "x": 1097,
+          "y": 538,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 1.7300000000000002,
+            "vez": 1
+          },
+          "x": 1057,
+          "y": 597,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 2.07,
+            "vez": 1
+          },
+          "x": 998,
+          "y": 637,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 2.41,
+            "vez": 1
+          },
+          "x": 928,
+          "y": 651,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 2.75,
+            "vez": 1
+          },
+          "x": 858,
+          "y": 637,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 3.09,
+            "vez": 1
+          },
+          "x": 799,
+          "y": 597,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 3.43,
+            "vez": 1
+          },
+          "x": 759,
+          "y": 538,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 3.77,
+            "vez": 1
+          },
+          "x": 745,
+          "y": 468,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 4.11,
+            "vez": 1
+          },
+          "x": 759,
+          "y": 398,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 4.45,
+            "vez": 1
+          },
+          "x": 799,
+          "y": 339,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 4.790000000000001,
+            "vez": 1
+          },
+          "x": 858,
+          "y": 299,
+          "duracao": 0.335,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma volta com",
+            "offset": 5.130000000000001,
+            "vez": 1
+          },
+          "x": 928,
+          "y": 285,
+          "duracao": 0.335,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "acertou",
+      "arte": "faisca-mat-pistas-brilha",
+      "x": 690,
+      "y": 300,
+      "escala": 1,
+      "de": "é a bola ela",
+      "ate": "agora eu vou",
+      "entrada": "crescer"
+    },
+    {
+      "id": "prof",
+      "arte": "faisca-ordem-cozinha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "agora eu vou",
+      "ate": "minha pista é",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "volta",
+      "arte": "faisca-mat-medir-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "minha pista é",
+      "ate": "e se a debinha",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    },
+    {
+      "id": "dadoc",
+      "arte": "faisca-mat-pistas-dado",
+      "x": 230,
+      "y": 300,
+      "escala": 1,
+      "de": "minha pista é",
+      "ate": {
+        "fala": "o livro olha",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "bolac",
+      "arte": "faisca-mat-pistas-bola",
+      "x": 760,
+      "y": 300,
+      "escala": 1,
+      "de": "minha pista é",
+      "ate": {
+        "fala": "o livro olha",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "livroc",
+      "arte": "faisca-mat-pistas-livro",
+      "x": 1290,
+      "y": 300,
+      "escala": 1,
+      "de": "minha pista é",
+      "ate": {
+        "fala": "o livro olha",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "aberto",
+      "arte": "faisca-mat-pistas-aberto",
+      "x": 620,
+      "y": 286,
+      "escala": 1,
+      "de": {
+        "fala": "o livro olha",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": "página virando",
+      "entrada": "fixa"
+    },
+    {
+      "id": "virando",
+      "arte": "faisca-mat-pistas-virando",
+      "x": 620,
+      "y": 286,
+      "escala": 1,
+      "de": "página virando",
+      "ate": {
+        "fala": "página virando",
+        "offset": 0.39,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "foguete",
+      "arte": "faisca-mat-pistas-foguete",
+      "x": 620,
+      "y": 286,
+      "escala": 1,
+      "de": {
+        "fala": "página virando",
+        "offset": 0.39,
+        "vez": 1
+      },
+      "ate": "as coisas na mesa",
+      "entrada": "fixa"
+    },
+    {
+      "id": "dadod",
+      "arte": "faisca-mat-pistas-dado",
+      "x": 230,
+      "y": 300,
+      "escala": 1,
+      "de": "as coisas na mesa",
+      "ate": "e se a debinha",
+      "entrada": "fixa"
+    },
+    {
+      "id": "bolad",
+      "arte": "faisca-mat-pistas-bola",
+      "x": 760,
+      "y": 300,
+      "escala": 1,
+      "de": "as coisas na mesa",
+      "ate": "e se a debinha",
+      "entrada": "fixa"
+    },
+    {
+      "id": "livrod",
+      "arte": "faisca-mat-pistas-livro",
+      "x": 1290,
+      "y": 300,
+      "escala": 1,
+      "de": "as coisas na mesa",
+      "ate": "e se a debinha",
+      "entrada": "fixa"
+    },
+    {
+      "id": "sala-final",
+      "arte": "faisca-ordem-cozinha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "e se a debinha",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": false
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": "a debinha escolheu",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "a debinha escolheu",
+      "ate": "tem um dado",
+      "zoom": 1.05,
+      "centroX": 960,
+      "centroY": 520,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -78,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 54,
+          "dy": -38,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 34,
+          "dy": -54,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "dadoa",
+      "de": "tem um dado",
+      "ate": {
+        "fala": "é uma coisa redonda",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "zoom": 1.19,
+      "centroX": 960,
+      "centroY": 507,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "é uma coisa redonda",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": "qual dessas três",
+      "zoom": 1.1,
+      "centroX": 960,
+      "centroY": 505,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -704,
+          "dy": -405,
+          "escala": 1.83
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "bolab",
+      "de": "qual dessas três",
+      "ate": {
+        "fala": "vamos conferir",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "zoom": 1.21,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "dadob",
+      "de": {
+        "fala": "vamos conferir",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": "o dado tem",
+      "zoom": 1.15,
+      "centroX": 960,
+      "centroY": 507,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "dado-solo",
+      "de": "o dado tem",
+      "ate": "passe o dedo",
+      "zoom": 1.86,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "capa",
+      "de": "passe o dedo",
+      "ate": {
+        "fala": "agora dê uma",
+        "offset": 0.46,
+        "vez": 1
+      },
+      "zoom": 1.94,
+      "centroX": 1290,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "redonda",
+      "de": {
+        "fala": "agora dê uma",
+        "offset": 0.46,
+        "vez": 1
+      },
+      "ate": "é a bola ela",
+      "zoom": 1.87,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "redonda",
+      "de": "é a bola ela",
+      "ate": "agora eu vou",
+      "zoom": 1.58,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "agora eu vou",
+      "ate": "minha pista é",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "livroc",
+      "de": "minha pista é",
+      "ate": {
+        "fala": "o livro olha",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "zoom": 1.21,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "aberto",
+      "de": {
+        "fala": "o livro olha",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": "página virando",
+      "zoom": 1.93,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "virando",
+      "de": "página virando",
+      "ate": {
+        "fala": "página virando",
+        "offset": 0.39,
+        "vez": 1
+      },
+      "zoom": 1.93,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "foguete",
+      "de": {
+        "fala": "página virando",
+        "offset": 0.39,
+        "vez": 1
+      },
+      "ate": "as coisas na mesa",
+      "zoom": 1.93,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "bolad",
+      "de": "as coisas na mesa",
+      "ate": "e se a debinha",
+      "zoom": 1.14,
+      "centroX": 960,
+      "centroY": 500,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "e se a debinha",
+      "zoom": 1.97,
+      "centroX": 960,
+      "centroY": 324,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "debinha-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 646,
+          "dy": -51,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.17,
+      "pose": "aceno",
+      "segundos": 1.31
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "a debinha escolheu",
+        "offset": 0.27,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.36
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "é uma coisa redonda",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.27
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "agora eu vou",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.57
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "e se a debinha",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.49
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": "tem um dado",
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": "uma bola e",
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": "um livro como",
+        "efeito": "madeira",
+        "volume": 0.27
+      },
+      {
+        "em": "cantos passe",
+        "efeito": "clique",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "tem agora dê",
+          "offset": 0.18,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.34
+      },
+      {
+        "em": "é a bola ela",
+        "efeito": "sinal",
+        "volume": 0.28
+      },
+      {
+        "em": {
+          "fala": "o livro olha",
+          "offset": 0.19,
+          "vez": 1
+        },
+        "efeito": "tecido",
+        "volume": 0.44
+      },
+      {
+        "em": "página virando",
+        "efeito": "tecido",
+        "volume": 0.45
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Escolher em segredo",
+      "ilustracao": "pequeno-dado"
+    },
+    {
+      "acao": "Ouvir a pista da Debinha",
+      "ilustracao": "dica"
+    },
+    {
+      "acao": "Percorrer a borda da capa",
+      "ilustracao": "seguir"
+    },
+    {
+      "acao": "Contornar a bola",
+      "ilustracao": "girar"
+    },
+    {
+      "acao": "Virar uma página",
+      "ilustracao": "virando"
+    }
+  ]
+}

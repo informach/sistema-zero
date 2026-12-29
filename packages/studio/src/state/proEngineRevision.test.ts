@@ -128,7 +128,7 @@ describe('Pro convertido com o motor 2D intacto', () => {
       )
       expect(receipt?.status).toBe('saved')
       const updated = store.getState().project!
-      expect(JSON.parse(text(updated.tree, 'package.json')).devDependencies.vite).toBe('8.1.6')
+      expect(JSON.parse(text(updated.tree, 'package.json')).devDependencies.vite).toBe('8.1.7')
       expect(text(updated.tree, 'package-lock.json').length).toBeGreaterThan(0)
       for (const [file, node] of Object.entries(original.tree!))
         if (file !== 'package.json') expect(updated.tree![file]).toEqual(node)

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um robô anda 1 passo e gira 60° para a direita, sempre assim. Depois de quantos passos ele volta ao ponto de partida?

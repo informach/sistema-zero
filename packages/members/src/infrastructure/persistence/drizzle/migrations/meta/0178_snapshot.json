@@ -1,6 +1,6 @@
 {
-  "id": "d9736fe0-b483-4b23-90aa-f182110f8c27",
-  "prevId": "c5f60d0a-c93a-42ac-92c8-2fa13e58d1ce",
+  "id": "2d7cf6cb-5818-4eb5-81f2-784d6b2e2acd",
+  "prevId": "e1772036-0955-49b1-b132-6b20da0bb7c2",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -3257,12 +3257,6 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
-        },
-        "workload_hours": {
-          "name": "workload_hours",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -3307,12 +3301,7 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "certificates_issued_workload_hours_check": {
-          "name": "certificates_issued_workload_hours_check",
-          "value": "\"members\".\"certificates_issued\".\"workload_hours\" is null or \"members\".\"certificates_issued\".\"workload_hours\" between 1 and 200"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.challenge_custom_themes": {
@@ -4113,13 +4102,6 @@
           "notNull": true,
           "default": false
         },
-        "workload_hours": {
-          "name": "workload_hours",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 1
-        },
         "modality": {
           "name": "modality",
           "type": "text",
@@ -4220,10 +4202,6 @@
         "courses_modality_check": {
           "name": "courses_modality_check",
           "value": "\"members\".\"courses\".\"modality\" in ('recorded', 'live')"
-        },
-        "courses_workload_hours_check": {
-          "name": "courses_workload_hours_check",
-          "value": "\"members\".\"courses\".\"workload_hours\" between 1 and 200"
         },
         "courses_live_off_journey_check": {
           "name": "courses_live_off_journey_check",
@@ -10151,6 +10129,105 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "members.parent_controls": {
+      "name": "parent_controls",
+      "schema": "members",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ai_chat": {
+          "name": "ai_chat",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "streak": {
+          "name": "streak",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "clube": {
+          "name": "clube",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "ranking": {
+          "name": "ranking",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "daily_limit_minutes": {
+          "name": "daily_limit_minutes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "limit_warning": {
+          "name": "limit_warning",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "parent_controls_account_idx": {
+          "name": "parent_controls_account_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "parent_controls_daily_limit_check": {
+          "name": "parent_controls_daily_limit_check",
+          "value": "\"members\".\"parent_controls\".\"daily_limit_minutes\" is null or (\"members\".\"parent_controls\".\"daily_limit_minutes\" between 15 and 720 and \"members\".\"parent_controls\".\"daily_limit_minutes\" % 15 = 0)"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.parent_report_prefs": {
       "name": "parent_report_prefs",
       "schema": "members",
@@ -14640,6 +14717,138 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "members.usage_time_clocks": {
+      "name": "usage_time_clocks",
+      "schema": "members",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_beat_at": {
+          "name": "last_beat_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_tab_id": {
+          "name": "last_tab_id",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "usage_time_clocks_account_idx": {
+          "name": "usage_time_clocks_account_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "members.usage_time_days": {
+      "name": "usage_time_days",
+      "schema": "members",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seconds": {
+          "name": "seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "usage_time_days_account_idx": {
+          "name": "usage_time_days_account_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "usage_time_days_user_id_day_pk": {
+          "name": "usage_time_days_user_id_day_pk",
+          "columns": [
+            "user_id",
+            "day"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "usage_time_days_seconds_check": {
+          "name": "usage_time_days_seconds_check",
+          "value": "\"members\".\"usage_time_days\".\"seconds\" between 0 and 86400"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.user_badges": {
       "name": "user_badges",
       "schema": "members",
@@ -15582,8 +15791,7 @@
         "pinta",
         "molda",
         "lesson-studio",
-        "lesson-pinta",
-        "lesson-molda"
+        "lesson-pinta"
       ]
     },
     "members.entitlement_source_kind": {
@@ -15624,8 +15832,7 @@
         "dialogue",
         "materials",
         "gift",
-        "purchase",
-        "molda"
+        "purchase"
       ]
     },
     "members.pensa_project_kind": {

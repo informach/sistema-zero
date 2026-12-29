@@ -1,6 +1,10 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { InstitutionGrade } from '@sistemazero/core/institutions'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
+import type { PrimeiroComentarioDoPost } from '@sistemazero/core/mural/primeiro-comentario'
 import type { Attachment } from '../../domain/attachment/attachment'
 import type { ReactionSummaryItem } from '../../domain/ports/reaction-repository.port'
-import type { ThreadSort } from '../../domain/ports/thread-repository.port'
+import type { JogoCitado, ThreadSort } from '../../domain/ports/thread-repository.port'
 import type { Comment, ContentStatus, Thread, ThreadStudioMeta } from '../../domain/thread/thread'
 import { type CursorPos, encodeCursor } from '../cursor'
 
@@ -38,6 +42,10 @@ const attachmentsFor = (map: AttachmentMap | undefined, id: string): AttachmentV
   (map?.get(id) ?? []).map(toAttachmentView)
 
 export interface ThreadView {
+  isTeamGame?: true
+  gameOnly?: true
+  isOwn: boolean
+  authorKind: 'adult_account' | 'learner_profile' | 'unknown'
   id: string
   version: number
   channelId: string
@@ -67,8 +75,24 @@ export interface ThreadView {
   challengeKey: string | null
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix; `null` = post antigo. */
   studioMeta: ThreadStudioMeta | null
+  /** A autoria do projeto (decisão, próximo teste, créditos, ajuda do Zappy); `null` sem ela. */
+  authorship: import('../../domain/thread/thread').ThreadAuthorship | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor). Ausente = o post não guarda a origem
+   * (antigo ou de outra faixa); `[]` = tudo feito no Estúdio.
+   */
+  origem?: OrigemDoPost
+  /**
+   * O primeiro comentário visível do post (cartão do Mural do Construtor). Só quando a lista foi
+   * pedida com `primeiroComentario=1` e o post tem um comentário assim.
+   */
+  primeiroComentario?: PrimeiroComentarioDoPost
   /** Última atualização do jogo publicado (selo "Atualizado"); `null` = nunca atualizado. */
   gameUpdatedAt: string | null
+  /** O ano do autor no mural da escola (lote 17: "de Sofia · 6º ano"); `null` fora da escola. */
+  authorGrade: InstitutionGrade | null
+  /** Conversa do Clube que cita um jogo do Mural ainda no ar: a miniatura dele. */
+  jogo?: JogoCitado
   reactions: ReactionSummaryItem[]
   attachments: AttachmentView[]
   lastActivityAt: string
@@ -77,6 +101,8 @@ export interface ThreadView {
 }
 
 export interface CommentView {
+  isOwn: boolean
+  authorKind: 'adult_account' | 'learner_profile' | 'unknown'
   id: string
   version: number
   threadId: string
@@ -91,11 +117,19 @@ export interface CommentView {
   reactions: ReactionSummaryItem[]
   attachments: AttachmentView[]
   replyToId: string | null
+  /** O jogo do Mural citado na resposta, enquanto estiver no ar (24/12/2026). */
+  jogo?: JogoCitado
   createdAt: string
   editedAt: string | null
+  /**
+   * Mesa da família, lote 5: o AUTOR apagou esta resposta. Vem só na marca ("Resposta apagada"):
+   * `body` vazio, sem reações nem anexos. Ausente = resposta comum.
+   */
+  deleted?: true
 }
 
 export interface Page<T> {
+  audienceBand?: AgeBand
   items: T[]
   nextCursor: string | null
   hasMore: boolean
@@ -106,7 +140,11 @@ export function toThreadView(
   reactions: ReactionSummaryItem[] = [],
   attachments: AttachmentView[] = [],
 ): ThreadView {
+  const { teamGame, ...metadata } = t.studioMeta ?? {}
   return {
+    ...(teamGame && t.isShowcase && t.playId ? { isTeamGame: true as const } : {}),
+    isOwn: t.viewerOwns === true,
+    authorKind: t.authorSubject?.subjectKind ?? 'unknown',
     id: t.id,
     version: t.version,
     channelId: t.channelId,
@@ -126,8 +164,11 @@ export function toThreadView(
     playId: t.playId,
     playsCount: t.playsCount,
     challengeKey: t.challengeKey,
-    studioMeta: t.studioMeta,
+    studioMeta: t.studioMeta ? (metadata as ThreadStudioMeta) : null,
+    authorship: t.authorship ?? null,
+    ...(t.origem ? { origem: t.origem } : {}),
     gameUpdatedAt: t.gameUpdatedAt ? t.gameUpdatedAt.toISOString() : null,
+    authorGrade: t.authorGrade ?? null,
     reactions,
     attachments,
     lastActivityAt: t.lastActivityAt.toISOString(),
@@ -141,7 +182,31 @@ export function toCommentView(
   reactions: ReactionSummaryItem[] = [],
   attachments: AttachmentView[] = [],
 ): CommentView {
+  // Lote 5: a resposta que o autor apagou sai sem o texto, as reações e os anexos (o texto fica
+  // só na linha, para denúncias e moderação).
+  if (c.authorDeletedAt && c.status === 'deleted')
+    return {
+      isOwn: c.viewerOwns === true,
+      authorKind: c.authorSubject?.subjectKind ?? 'unknown',
+      id: c.id,
+      version: c.version,
+      threadId: c.threadId,
+      authorId: c.authorId,
+      authorDisplayName: c.authorDisplayName,
+      authorPublic: c.authorPublic,
+      body: '',
+      status: 'deleted',
+      pending: false,
+      reactions: [],
+      attachments: [],
+      replyToId: c.replyToId,
+      createdAt: c.createdAt.toISOString(),
+      editedAt: null,
+      deleted: true,
+    }
   return {
+    isOwn: c.viewerOwns === true,
+    authorKind: c.authorSubject?.subjectKind ?? 'unknown',
     id: c.id,
     version: c.version,
     threadId: c.threadId,
@@ -159,6 +224,23 @@ export function toCommentView(
   }
 }
 
+/**
+ * Junta às conversas e respostas a miniatura do jogo citado, numa leitura só. Jogo que saiu do
+ * Mural some da conversa (a leitura só devolve os que estão no ar).
+ */
+export function comJogosCitados<V extends { id: string; jogo?: JogoCitado }>(
+  views: V[],
+  citados: ReadonlyMap<string, string>,
+  jogos: readonly JogoCitado[],
+): V[] {
+  if (jogos.length === 0) return views
+  const porId = new Map(jogos.map((jogo) => [jogo.playId, jogo]))
+  return views.map((view) => {
+    const jogo = porId.get(citados.get(view.id) ?? '')
+    return jogo ? { ...view, jogo } : view
+  })
+}
+
 /** A posição do último item da página NA CHAVE da ordem pedida (ver `ThreadSort`). */
 function threadCursorFor(t: Thread, sort: ThreadSort): CursorPos {
   if (sort === 'recent') return { t: t.createdAt, id: t.id, s: 'recent' }
@@ -172,13 +254,21 @@ export function toThreadPage(
   reactions?: ReactionMap,
   attachments?: AttachmentMap,
   sort: ThreadSort = 'activity',
+  audienceBand?: AgeBand,
 ): Page<ThreadView> {
   const last = items[items.length - 1]
   return {
+    ...(audienceBand ? { audienceBand } : {}),
     items: items.map((t) =>
       toThreadView(t, reactionsFor(reactions, t.id), attachmentsFor(attachments, t.id)),
     ),
-    nextCursor: hasMore && last ? encodeCursor(threadCursorFor(last, sort)) : null,
+    nextCursor:
+      hasMore && last
+        ? encodeCursor({
+            ...threadCursorFor(last, sort),
+            ...(audienceBand ? { b: audienceBand } : {}),
+          })
+        : null,
     hasMore,
   }
 }

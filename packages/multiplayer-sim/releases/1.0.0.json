@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "localProtocolVersion": 1,
+  "acceptedProtocolVersions": {
+    "room": [
+      1
+    ],
+    "local": [
+      1
+    ]
+  },
+  "previous": null,
+  "kernelHashes": {
+    "current": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
+    "retained": []
+  },
+  "lock": {
+    "compatibilityLockSha256": "9fde520b79b65149d5442b0812f97ab709d0de156cb96e5906a5b020d4627696",
+    "wasmHash": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
+    "sdk": "0.18.10",
+    "transport": "0.18.5",
+    "wasmtime": "51.0.0",
+    "requirementsSha256": "0caec2ccb8993e8e688d5b52ebcde6e655360d60877bbb9524cd2b02a01589b2",
+    "cargoLockSha256": "761b153bc2dd18fb6fe5164c0b5cc5a1c5a2362c099f59ffc85ee6d8f3fb95cb"
+  },
+  "requirements": {
+    "python": {
+      "minimum": "3.14.2",
+      "qualified": [
+        "3.14.2"
+      ]
+    },
+    "systems": [
+      {
+        "runner": "ubuntu-24.04",
+        "os": "linux",
+        "arch": "x64",
+        "image": "Ubuntu 24.04.5 LTS (ubuntu-24.04 20261129.29.1)",
+        "limits": null
+      },
+      {
+        "runner": "windows-latest",
+        "os": "windows",
+        "arch": "x64",
+        "image": "Windows Server 2025 10.0.26100 (windows-2025-vs2026 20261213.340.1)",
+        "limits": null
+      },
+      {
+        "runner": "macos-latest",
+        "os": "macos",
+        "arch": "arm64",
+        "image": "macOS 26.7.3 (macos-26-arm64 20261215.0569.1)",
+        "limits": "Raylib 2D e 3D qualificados sem janela: o runner não tem placa de vídeo."
+      }
+    ],
+    "evidence": {
+      "run": "51532714873",
+      "commit": "704eb0b739df2c38bca7d95155ba333875e4dcbc"
+    }
+  },
+  "artifacts": [
+    {
+      "target": "navegador",
+      "url": "navegador/sistemazero-multiplayer-navegador-1.0.0.zip",
+      "sha256": "5f36943bb1dc12d3919cc5b9fe679be4c540aee5f912457f80cfca3ff17a49f7",
+      "bytes": 5750304
+    },
+    {
+      "target": "pacote-local",
+      "url": "pacote-local/sistemazero-multiplayer-pacote-local-1.0.0.zip",
+      "sha256": "1d0fb5d592cd3738e9e258b1d50753cc6c8b6c4cf7250218df4e3657e44b8853",
+      "bytes": 5333213
+    }
+  ]
+}

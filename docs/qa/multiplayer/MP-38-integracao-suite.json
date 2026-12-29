@@ -1,0 +1,3053 @@
+{
+  "files": 1073,
+  "groups": 337,
+  "singleCleanRun": false,
+  "pass": 13515,
+  "skip": 7,
+  "fail": 0,
+  "errors": 0,
+  "prefixGroups": 239,
+  "firstResumeGroups": 20,
+  "finalResumeGroups": 78,
+  "reason": "Compiler suites now own separate processes. Prefix production sources and cases unchanged; affected groups repeated. The stale world map-budget fixture was corrected to exercise the common compiler, and that entire file and its suffix were repeated.",
+  "logsSha256": {
+    "mp38-full-suite.log": "4ed93f484cf727eedf1ee40b2af8184218bcfb5fc861dc8e9ae56b411df394dd",
+    "mp38-full-suite-resumed.log": "ddec989adefe5fae5c3a83e8b3a6d82128f8ff4cb536088167bb98490ed4e5a1",
+    "mp38-full-suite-final-tail.log": "d64f3ff5cdaddcb0cb6114160ed2e9ccf4b6117a5d7783f5e2d0a165ea7b3214"
+  },
+  "processes": [
+    {
+      "name": "src/activity",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/ai",
+      "files": 4,
+      "pass": 44,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/arte",
+      "files": 7,
+      "pass": 90,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/asset-library",
+      "files": 6,
+      "pass": 36,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/addonModuleExtension.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/animLoopMutator.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/blockCatalog.test.ts",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/blockClipboard.test.ts",
+      "files": 1,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/blockContracts.test.ts",
+      "files": 1,
+      "pass": 29,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/blockInView.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/blockLevels.test.ts",
+      "files": 1,
+      "pass": 16,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/bosqueManifest.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/canvas3dAudit.test.ts",
+      "files": 1,
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/canvasAudit.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/canvasNewBlocks.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/canvasPipeline.test.ts",
+      "files": 1,
+      "pass": 69,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/changeSemantics.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/classMutators.test.ts",
+      "files": 1,
+      "pass": 20,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/codeIdeas.test.ts",
+      "files": 1,
+      "pass": 21,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/contextMenuWords.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/correDinoEditorial.test.ts",
+      "files": 1,
+      "pass": 24,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/cssBridgeHighlight.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/cssFidelityRoundtrip.test.ts",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/cssGameBlocks.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/cssLearning.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/cssPhase3.test.ts",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/deleteContextMenu.test.ts",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/domSafety.test.ts",
+      "files": 1,
+      "pass": 27,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/draftDiagnostics.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/frames.test.ts",
+      "files": 1,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/fullscreenRoundtrip.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/gameCtxRoundtrip.test.ts",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/gameExtensionVisualPolicy.test.ts",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/gameLoopBlocksRoundtrip.test.ts",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/grantedBlocks.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/htmlBlocksPedagogy.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/htmlSemantics.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/ifElseMutator.test.ts",
+      "files": 1,
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/jsPhase4.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/landingRoundtrip.test.ts",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/manifestStudioSnapshots.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/mediaQueryRoundtrip.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/memoryGameRoundtrip.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/meuJeitoEditorial.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/moldsArea.test.ts",
+      "files": 1,
+      "pass": 38,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/naveEditorial.test.ts",
+      "files": 1,
+      "pass": 29,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/nuvensManifest.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/objectsRoundtrip.test.ts",
+      "files": 1,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/omitEmptyFrames.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/organize.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/paramsFlyout.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/paramsSanitize.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/patrulhaEditorial.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/picoManifest.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/programmingAccessibility.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/programmingContract.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/programmingCopy.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/programmingPipeline.test.ts",
+      "files": 1,
+      "pass": 169,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/programmingSemantics.test.ts",
+      "files": 1,
+      "pass": 27,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/projectAreaGuard.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/projectAreas.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/projectAreaSafeDeleteLoad.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/projectCheckAuthoring.test.ts",
+      "files": 1,
+      "pass": 44,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/protectedCourses.test.ts",
+      "files": 1,
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/readingOrder.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/recifeManifest.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/restoreShadowLiterals.test.ts",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/revealBlock.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/savedWorkspaceState.test.ts",
+      "files": 1,
+      "pass": 24,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/screenshot.test.ts",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/searchCategory.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/searchFlyoutMetrics.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/searchGrouping.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/searchLevels.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/searchTerms.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/semanticDiagnostics.test.ts",
+      "files": 1,
+      "pass": 46,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/serverChecksDeploy.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/serverProjectChecks.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/shadowLevels.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/somAudit.test.ts",
+      "files": 1,
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/stackLayout.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/svgDynamicRoundtrip.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/svgPedagogy.test.ts",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/svgRoundtrip.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/svgTitleDupRepro.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/ternaryRoundtrip.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/themeColors.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/toolboxLevels.test.ts",
+      "files": 1,
+      "pass": 16,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/toolboxRestrict.test.ts",
+      "files": 1,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/valeManifest.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/valueFieldsMigration.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/valueSockets.test.ts",
+      "files": 1,
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/velocityMovementBlocks.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/vilaDoceManifest.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/workspaceSearch.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/__tests__/workspaceState.test.ts",
+      "files": 1,
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/blocks/__tests__/classIntrospection.test.ts",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/deferredTail.test.ts",
+      "files": 1,
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/applySuggestedSize.test.ts",
+      "files": 1,
+      "pass": 22,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/farolAssetSize.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/FieldAnimationPicker.test.ts",
+      "files": 1,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/FieldCampaignStage.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/FieldModelClipPicker.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/FieldNamePicker.test.ts",
+      "files": 1,
+      "pass": 106,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/FieldSceneRegionPicker.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/FieldSpritePicker.test.ts",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/FieldSvgPaint.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/FieldTileGrid.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/filterAssetsForPicker.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/modelClipResolution.test.ts",
+      "files": 1,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/sceneAssetPicker.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/spriteVisual.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/fields/__tests__/suggestedSpriteSize.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/loadWorkspaceState.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/media.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/openingRender.test.ts",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/paletteMap.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/publicTheme.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/blockly/transientExpansion.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/check",
+      "files": 2,
+      "pass": 12,
+      "fail": 0,
+      "skip": 4,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/codecs",
+      "files": 4,
+      "pass": 211,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/AssetsPanel.regional.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/AssetsPanel.test.tsx",
+      "files": 1,
+      "pass": 35,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/AssetsPanelEditDrawing.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/creationOrigin.test.ts",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/DrawingSyncWatcher.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/exampleDrawingLink.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/has3DConsumer.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/imageProcessing.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/MoldaImportDialog.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/pintaImageImport.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/pintaImageModes.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/pintaImageSelectionModel.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/PintaImportDialog.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/ProAssetPaths.test.tsx",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/skyPanorama.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/tabs/Models3DTab.thumbnail.test.tsx",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/TeamImportDialog.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/assets/tileSlicer.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/blocks/blocklyHistory.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/blocks/BlocksWorkspaceEditor.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/blocks/PythonBlocksHeader.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/blocks/tutorCategory.test.ts",
+      "files": 1,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/blocks/WorkspaceSearch.test.tsx",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/blocks/worldComposerModel.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/code/pro-templates/games/canvas-survival.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/code/pro-templates/games/shared-arena.test.ts",
+      "files": 1,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/code/pro-templates/games/sound.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/code/pro-templates/index.test.ts",
+      "files": 1,
+      "pass": 47,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/code/pro-templates/proLearningReferences.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/code/proFileKinds.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/code/ProFileTree.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/code/proTreeView.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/console/ConsolePanel.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/console/ConsolePanelPython.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/investigateBlocks.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/proInvestigation.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/pythonInvestigation.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/studentTestsNames.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/StudentTestsPanel.test.tsx",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/studentTestsPython.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/studentTestsText.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/useFreshInvestigationPerRun.test.tsx",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/devtools/zappyObservation.test.ts",
+      "files": 1,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/extensions/ExtensionsPanel.test.tsx",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/extensions/PythonExtensionsPanel.test.tsx",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/__tests__/menuLayout.test.tsx",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/BottomPanel.test.tsx",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/ClassicDock.test.tsx",
+      "files": 1,
+      "pass": 24,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/ErrorBoundary.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/ErrorViews.test.tsx",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/FirstStepsTour.test.tsx",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/layoutBreakpoints.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/lessonMarkdown.test.ts",
+      "files": 1,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/LoadingViews.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/NarrowPanels.test.tsx",
+      "files": 1,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/ProPublicationHistory.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/ShareDialog.test.tsx",
+      "files": 1,
+      "pass": 28,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/topbar/ProShortcutsDialog.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/Topbar.blocksVersion.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/layout/Topbar.test.tsx",
+      "files": 1,
+      "pass": 37,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/BuiltProPlayer.test.tsx",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/ClassicStage.fullscreen.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/mutationObserver.environment.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/prepareRun.test.ts",
+      "files": 1,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/previewBudget.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/PreviewIframe.regional.test.tsx",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/PreviewIframe.save.test.tsx",
+      "files": 1,
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/PreviewIframe.test.tsx",
+      "files": 1,
+      "pass": 50,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/PythonCandidatePreview.test.tsx",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/PythonProjectPlayer.test.tsx",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/PythonRuntimePreview.test.tsx",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/runTripwire.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/StudioProjectPlayer.test.tsx",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/preview/VirtualGamepad.test.tsx",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/projects/ImportButton.test.tsx",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/projects/NewProjectModal.test.tsx",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/projects/ProjectCard.test.tsx",
+      "files": 1,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/settings/SettingsDrawer.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/terminal/fileSystemError.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/terminal/Terminal.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/terminal/terminalProjectFiles.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/terminal/webContainerClient.token.test.ts",
+      "files": 1,
+      "pass": 22,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/ProAssistancePanel.test.tsx",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/ProBuilderPanel.python.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/ProBuilderPanel.recovery.test.tsx",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/ProBuilderPanel.test.tsx",
+      "files": 1,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/ProLearningRecipes.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/ProRevisionDiff.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/useTutorCredits.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/ZappyPanel.test.tsx",
+      "files": 1,
+      "pass": 36,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/components/tutor/ZappyPanelBoundary.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/controls",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/core",
+      "files": 34,
+      "pass": 302,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/cover",
+      "files": 9,
+      "pass": 66,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/examples",
+      "files": 16,
+      "pass": 601,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/export",
+      "files": 23,
+      "pass": 134,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/extensions",
+      "files": 9,
+      "pass": 57,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/generators",
+      "files": 12,
+      "pass": 205,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/hooks/useDebounced.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/hooks/useHostAppearanceRevision.test.tsx",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/html",
+      "files": 1,
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/ir",
+      "files": 11,
+      "pass": 103,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/medida",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/BlocksMode.test.tsx",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes",
+      "files": 17,
+      "pass": 111,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/ProCandidatePreview.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/ProPreview.test.tsx",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/RemoteProPreview.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/useWebContainerSync.test.tsx",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/workspace/ProCodeTools.test.tsx",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/workspace/ProDock.view.test.tsx",
+      "files": 1,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/workspace/ProEditorStrip.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/workspace/ProNavigator.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/workspace/ProWorkspaceLayout.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/workspace/useProEngineUpdate.test.tsx",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/modes/pro/workspace/useProWorkspace.test.tsx",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/monaco",
+      "files": 6,
+      "pass": 36,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/monaco/__tests__/MonacoTabs.test.tsx",
+      "files": 1,
+      "pass": 26,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions",
+      "files": 255,
+      "pass": 5742,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game2d.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game2dAdvanced.test.ts",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game2dAdvancedCycles.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game2dAdvancedPhysics.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game2dAdvancedRuntimeBridge.test.ts",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game2dRuntimeBridge.test.ts",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dAdvanced.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dAdvancedCycles.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dAdvancedKernel.test.ts",
+      "files": 1,
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dAdvancedPresentation.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dAdvancedRuntimeBridge.test.ts",
+      "files": 1,
+      "pass": 21,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dCycles.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dKernel.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dPresentation.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/game3dRuntimeBridge.test.ts",
+      "files": 1,
+      "pass": 28,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/replicaAdapter.test.ts",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/world3d.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/world3dCapacity.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/world3dCycles.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/world3dKernel.test.ts",
+      "files": 1,
+      "pass": 23,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/adapters/world3dRuntimeBridge.test.ts",
+      "files": 1,
+      "pass": 19,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/compiler/compiler.test.ts",
+      "files": 1,
+      "pass": 36,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/compiler/namespace-ownership.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/compiler/world3d.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/simulator/controller.test.ts",
+      "files": 1,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/simulator/integration-review.test.ts",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/simulator/panel.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/simulator/parity.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/simulator/roomClient.test.ts",
+      "files": 1,
+      "pass": 16,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/official-extensions/multiplayer/simulator/transport.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/parsers",
+      "files": 76,
+      "pass": 650,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/persistence",
+      "files": 3,
+      "pass": 40,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/preview",
+      "files": 25,
+      "pass": 288,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/project-migrations",
+      "files": 16,
+      "pass": 149,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/projects",
+      "files": 12,
+      "pass": 270,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/projects/KitGallery.offer.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/projects/ProjectList.creationScope.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/projects/ProjectList.hostChrome.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/projects/ProjectList.perf.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/projects/ProjectList.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/advancedSyntax.test.ts",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/areaConnectionChecker.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/areaFrames.test.ts",
+      "files": 1,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/areaGuards.test.ts",
+      "files": 1,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/areaOrganize.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/areas.catalog.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/areas.differential.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/areas.test.ts",
+      "files": 1,
+      "pass": 26,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/authoring.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/blockFoundation.test.ts",
+      "files": 1,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/blockly.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/classesAndLambda.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/commitWorkspace.test.ts",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/coreCatalog.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/projectModules.test.ts",
+      "files": 1,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/provenance.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/pythonCallLabels.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/readWorkspaceState.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/restoreWorkspace.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/selection.test.ts",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/workspaceDraft.test.ts",
+      "files": 1,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/workspaceDraftPersistence.test.ts",
+      "files": 1,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/workspaceHydration.test.ts",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/workspacePresentation.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/workspaceScratch.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python/blocks/workspaceState.test.ts",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/python",
+      "files": 39,
+      "pass": 264,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/runtime",
+      "files": 70,
+      "pass": 380,
+      "fail": 0,
+      "skip": 3,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/state",
+      "files": 82,
+      "pass": 583,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/state/proRun.test.tsx",
+      "files": 1,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/state/studioStores.persistence.test.tsx",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/state/studioStores.profile-review.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studentTests",
+      "files": 3,
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio",
+      "files": 9,
+      "pass": 89,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/i18n.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/legacy-ai.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/liveCursor.integration.test.tsx",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/pro-candidate-preview.test.tsx",
+      "files": 1,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/projectOpening.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/Studio.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/StudioEditor.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/StudioLesson.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/studio/TaskGuidePanel.test.tsx",
+      "files": 1,
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/styles",
+      "files": 2,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/testing",
+      "files": 2,
+      "pass": 21,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/three",
+      "files": 10,
+      "pass": 91,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/ui-internal/Button.test.tsx",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/ui-internal/Menu.portal.test.tsx",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "src/ui-internal/Modal.sheet.test.tsx",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "tests/multiplayer/adapter-cycles.test.ts",
+      "files": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "tests/multiplayer/adapter-harness.test.ts",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "tests/multiplayer/integration-review.test.ts",
+      "files": 1,
+      "pass": 16,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "tests/multiplayer/mp35-integration-review.test.ts",
+      "files": 1,
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "tests/multiplayer/mp36-integration-review.test.ts",
+      "files": 1,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "tests/multiplayer/mp37-presentation-capacity.test.ts",
+      "files": 1,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    },
+    {
+      "name": "tests/multiplayer/mp38-integration-review.test.ts",
+      "files": 1,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "errors": 0,
+      "completed": true
+    }
+  ]
+}

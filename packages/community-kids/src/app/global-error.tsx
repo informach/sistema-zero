@@ -41,9 +41,21 @@ export default function GlobalError({
         }}
       >
         <div>
-          <p style={{ fontSize: '3rem', margin: 0 }}>🌟</p>
-          <h1 style={{ fontSize: '1.5rem', margin: '0.5rem 0 0.25rem' }}>Ops! Algo deu errado</h1>
-          <p style={{ color: '#46536E', margin: '0 0 1.25rem' }}>Vamos tentar de novo?</p>
+          {/* O Zappy pensando, no lugar do emoji (estados da Faísca, 16/12/2026): a frase curta e um
+              botão grande servem a todas as faixas, e aqui não se sabe a faixa. */}
+          <img
+            src="/zappy/thinking.webp"
+            alt=""
+            width={144}
+            height={144}
+            style={{ width: 144, height: 144 }}
+          />
+          <h1 style={{ fontSize: '2.25rem', margin: '0.75rem 0 0.5rem' }}>Esta tela não abriu</h1>
+          <p
+            style={{ color: '#46536E', fontSize: '1.25rem', fontWeight: 700, margin: '0 0 1.5rem' }}
+          >
+            Vamos tentar de novo?
+          </p>
           <button
             type="button"
             onClick={() => reset()}
@@ -53,11 +65,12 @@ export default function GlobalError({
               background: '#1B5CF3',
               color: '#ffffff',
               border: 0,
-              borderRadius: '9999px',
-              boxShadow: '0 4px 0 #1343B8',
-              padding: '0.7rem 1.6rem',
-              fontWeight: 700,
-              fontSize: '1rem',
+              borderRadius: '1.375rem',
+              boxShadow: '0 6px 0 #1343B8',
+              minHeight: '4.25rem',
+              padding: '0.75rem 2.25rem',
+              fontWeight: 900,
+              fontSize: '1.4rem',
               cursor: 'pointer',
             }}
           >

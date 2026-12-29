@@ -1,4 +1,3 @@
-import { COURSE_MODEL_LOADERS } from './course-models/registry.generated'
 import type { ProjectAsset } from './project'
 
 /**
@@ -96,10 +95,13 @@ export function pendingCourseModels(
   return out
 }
 
-function load(sha: string): Promise<void> {
+function load(
+  sha: string,
+  loaders: typeof import('./course-models/registry.generated').COURSE_MODEL_LOADERS,
+): Promise<void> {
   const running = inFlight.get(sha)
   if (running) return running
-  const loader = COURSE_MODEL_LOADERS[sha]
+  const loader = loaders[sha]
   if (!loader)
     return Promise.reject(
       new Error(
@@ -135,7 +137,18 @@ export async function preloadCourseModels(
   assets: readonly ProjectAsset[] | null | undefined,
   code?: string,
 ): Promise<void> {
-  await Promise.all(pendingCourseModels(assets, code).map(load))
+  const pending = pendingCourseModels(assets, code)
+  if (!pending.length) return
+  // O índice cresce com cada personagem. Só projetos com uma malha pendente precisam dele.
+  const { COURSE_MODEL_LOADERS } = await import('./course-models/registry.generated').catch(
+    (cause: unknown) => {
+      throw new Error(
+        'Não consegui abrir a biblioteca de modelos. Confira sua conexão e tente de novo.',
+        { cause },
+      )
+    },
+  )
+  await Promise.all(pending.map((sha) => load(sha, COURSE_MODEL_LOADERS)))
 }
 
 /** Os assets com o GLB completo no lugar das referências (para quem grava arquivos, como o Pro). */
@@ -147,11 +160,6 @@ export async function resolveCourseModels(
     const dataUrl = courseModelDataUrl(asset)
     return dataUrl ? { ...asset, dataUrl } : asset
   })
-}
-
-/** O sha256 conhecido por esta versão do Estúdio (geração e testes). */
-export function knownCourseModels(): string[] {
-  return Object.keys(COURSE_MODEL_LOADERS)
 }
 
 /** Só para testes: esquece o que já foi carregado. */

@@ -121,7 +121,7 @@ describe('validação de conteúdo dos blocos de aula', () => {
   })
 })
 
-describe('o bloco do Estúdio com Python', () => {
+describe('o bloco do Estúdio com Python (achado na prova de navegador do C2b)', () => {
   it('aceita o documento Python da versão 3 (sem os arquivos do JavaScript) e recusa o torto', async () => {
     const { pythonEnvironmentFixture } = await import(
       '../../studio/src/state/fixtures/pythonEnvironment'

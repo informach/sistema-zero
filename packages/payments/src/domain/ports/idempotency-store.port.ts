@@ -25,20 +25,26 @@ export type ReserveResult =
   | { kind: 'existing'; record: IdempotencyRecord }
 
 export interface IdempotencyStore {
+  /** Fenced, durable claim before processing can reach any financial side effect. */
+  claimExecution(input: {
+    consumerId: string
+    key: string
+    requestHash: string
+    reservationId: string
+  }): Promise<boolean>
   /**
    * Tenta reservar a chave `(consumerId, key)` atomicamente.
    * - `{ kind: 'acquired', reservationId }` se reservou agora (siga com o trabalho).
    * - `{ kind: 'existing', record }` se a chave já existe (em andamento ou concluída).
    *
-   * Reservas `IN_FLIGHT` cujo `inFlightTtlSeconds` já expirou (request anterior
-   * morreu sem concluir/liberar) são recicladas automaticamente, evitando travar a
-   * chave até o TTL longo.
+   * Only explicitly unstarted expired reservations can be recycled. Started or
+   * historically unclassified execution must be reconciled, never retried by TTL.
    */
   reserve(input: {
     consumerId: string
     key: string
     requestHash: string
-    /** TTL curto da reserva em andamento; expirado → reciclável. */
+    /** Lease of an explicitly unstarted reservation; not proof of financial absence. */
     inFlightTtlSeconds: number
   }): Promise<ReserveResult>
 
@@ -63,6 +69,6 @@ export interface IdempotencyStore {
    */
   release(consumerId: string, key: string, reservationId: string): Promise<void>
 
-  /** Remove chaves expiradas. Roda em job periódico (fora do caminho da request). */
+  /** Removes only expired, explicitly unstarted IN_FLIGHT reservations. Receipts are durable. */
   cleanupExpired(): Promise<void>
 }

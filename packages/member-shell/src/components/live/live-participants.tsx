@@ -10,6 +10,7 @@ import { Button } from '@sistemazero/ui'
 import { ConfirmDialog } from '@sistemazero/ui/confirm-dialog'
 import { CheckCircle2, Ellipsis, Hand, LifeBuoy, Mic, MicOff, VideoOff } from 'lucide-react'
 import { type MouseEvent, useId, useState } from 'react'
+import { liveRoomIsOnsite } from '../../lib/live/onsite'
 import { orderedParticipants, participantStatus } from '../../lib/live/participants'
 
 export type ParticipantPrimaryAction =
@@ -19,12 +20,18 @@ export type ParticipantPrimaryAction =
   | { kind: 'grant-turn'; label: string }
   | { kind: 'observe'; label: string }
 
-/** Uma ação principal por cartão; o resto mora no menu "Mais ações". */
-export function participantPrimaryAction(participant: LiveParticipation): ParticipantPrimaryAction {
+/**
+ * Uma ação principal por cartão; o resto mora no menu "Mais ações". No presencial não existe a
+ * vez de falar (sem microfone): a mão levantada não vira ação.
+ */
+export function participantPrimaryAction(
+  participant: LiveParticipation,
+  onsite = false,
+): ParticipantPrimaryAction {
   if (participant.admission === 'waiting') return { kind: 'admit', label: 'Receber' }
   if (participant.admission === 'removed') return { kind: 'readmit', label: 'Permitir voltar' }
   if (participant.helpAt) return { kind: 'observe-help', label: 'Acompanhar pedido de ajuda' }
-  if (participant.handAt && !participant.turnGranted)
+  if (!onsite && participant.handAt && !participant.turnGranted)
     return { kind: 'grant-turn', label: 'Dar a vez de falar' }
   return { kind: 'observe', label: 'Acompanhar projeto' }
 }
@@ -89,8 +96,10 @@ export function LiveParticipants({
   const inRoom = participants.filter((item) => item.admission === 'admitted').length
   const waiting = participants.filter((item) => item.admission === 'waiting').length
   const send = (command: LiveControl) => void onControl(command)
+  // Presencial: sem voz e câmera, os controles deles nem aparecem (o Members também recusa).
+  const onsite = liveRoomIsOnsite(room)
   const primary = (participant: LiveParticipation) => {
-    const action = participantPrimaryAction(participant)
+    const action = participantPrimaryAction(participant, onsite)
     const learnerId = participant.learnerId
     switch (action.kind) {
       case 'admit':
@@ -208,78 +217,82 @@ export function LiveParticipants({
                         >
                           Ver projeto
                         </Button>
-                        <Button
-                          className="min-h-11 justify-start"
-                          variant="ghost"
-                          disabled={off}
-                          onClick={(event) => {
-                            closeMenu(event)
-                            send({
-                              kind: participant.turnGranted ? 'revoke-turn' : 'grant-turn',
-                              learnerId: participant.learnerId,
-                            })
-                          }}
-                        >
-                          {participant.turnGranted
-                            ? 'Encerrar a vez de falar'
-                            : 'Dar a vez de falar'}
-                        </Button>
-                        <Button
-                          className="min-h-11 justify-start"
-                          variant="ghost"
-                          disabled={off}
-                          onClick={(event) => {
-                            closeMenu(event)
-                            send({ kind: 'mute', learnerId: participant.learnerId })
-                          }}
-                        >
-                          Silenciar
-                        </Button>
-                        <Button
-                          className="min-h-11 justify-start"
-                          variant="ghost"
-                          disabled={off}
-                          onClick={(event) => {
-                            closeMenu(event)
-                            send({
-                              kind: participant.microphoneLocked
-                                ? 'unlock-microphone'
-                                : 'lock-microphone',
-                              learnerId: participant.learnerId,
-                            })
-                          }}
-                        >
-                          {participant.microphoneLocked
-                            ? 'Liberar microfone'
-                            : 'Bloquear microfone'}
-                        </Button>
-                        <Button
-                          className="min-h-11 justify-start"
-                          variant="ghost"
-                          disabled={off}
-                          onClick={(event) => {
-                            closeMenu(event)
-                            send({
-                              kind: participant.cameraLocked ? 'unlock-camera' : 'lock-camera',
-                              learnerId: participant.learnerId,
-                            })
-                          }}
-                        >
-                          {participant.cameraLocked ? 'Liberar câmera' : 'Pausar câmera'}
-                        </Button>
-                        {participant.handAt ? (
-                          <Button
-                            className="min-h-11 justify-start"
-                            variant="ghost"
-                            disabled={off}
-                            onClick={(event) => {
-                              closeMenu(event)
-                              send({ kind: 'lower-hands', learnerId: participant.learnerId })
-                            }}
-                          >
-                            Abaixar mão
-                          </Button>
-                        ) : null}
+                        {onsite ? null : (
+                          <>
+                            <Button
+                              className="min-h-11 justify-start"
+                              variant="ghost"
+                              disabled={off}
+                              onClick={(event) => {
+                                closeMenu(event)
+                                send({
+                                  kind: participant.turnGranted ? 'revoke-turn' : 'grant-turn',
+                                  learnerId: participant.learnerId,
+                                })
+                              }}
+                            >
+                              {participant.turnGranted
+                                ? 'Encerrar a vez de falar'
+                                : 'Dar a vez de falar'}
+                            </Button>
+                            <Button
+                              className="min-h-11 justify-start"
+                              variant="ghost"
+                              disabled={off}
+                              onClick={(event) => {
+                                closeMenu(event)
+                                send({ kind: 'mute', learnerId: participant.learnerId })
+                              }}
+                            >
+                              Silenciar
+                            </Button>
+                            <Button
+                              className="min-h-11 justify-start"
+                              variant="ghost"
+                              disabled={off}
+                              onClick={(event) => {
+                                closeMenu(event)
+                                send({
+                                  kind: participant.microphoneLocked
+                                    ? 'unlock-microphone'
+                                    : 'lock-microphone',
+                                  learnerId: participant.learnerId,
+                                })
+                              }}
+                            >
+                              {participant.microphoneLocked
+                                ? 'Liberar microfone'
+                                : 'Bloquear microfone'}
+                            </Button>
+                            <Button
+                              className="min-h-11 justify-start"
+                              variant="ghost"
+                              disabled={off}
+                              onClick={(event) => {
+                                closeMenu(event)
+                                send({
+                                  kind: participant.cameraLocked ? 'unlock-camera' : 'lock-camera',
+                                  learnerId: participant.learnerId,
+                                })
+                              }}
+                            >
+                              {participant.cameraLocked ? 'Liberar câmera' : 'Pausar câmera'}
+                            </Button>
+                            {participant.handAt ? (
+                              <Button
+                                className="min-h-11 justify-start"
+                                variant="ghost"
+                                disabled={off}
+                                onClick={(event) => {
+                                  closeMenu(event)
+                                  send({ kind: 'lower-hands', learnerId: participant.learnerId })
+                                }}
+                              >
+                                Abaixar mão
+                              </Button>
+                            ) : null}
+                          </>
+                        )}
                         <Button
                           className="min-h-11 justify-start text-destructive"
                           variant="ghost"

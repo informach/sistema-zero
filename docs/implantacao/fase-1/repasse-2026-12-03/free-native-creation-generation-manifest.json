@@ -1,0 +1,38 @@
+{
+  "unit": "P1-02 FREE-NATIVE U1b: geração factual imutável, preparada sem DI",
+  "status": "Pronto para revisão Root; não constitui corte operacional ou conclusão U2/P102/046002.",
+  "fullFiles": [
+    "packages/members/src/domain/creations/creation-subject-generation.errors.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0222_flashy_slipstream.sql",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0223_creation_generation_immutability.sql",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0222_snapshot.json",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0223_snapshot.json",
+    "packages/members/src/infrastructure/persistence/drizzle/creation-subject-generation.ts",
+    "packages/members/tests/db/creation-subject-generations.test.ts",
+    "packages/members/tests/support/creation-subject-generation-fixture.ts"
+  ],
+  "partialOnly": [
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/schema.ts","scope":"creationSubjectGenerations e seis FKs das tabelas canônicas217; não incluir outras regiões Root/peers."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json","scope":"Somente entradas222/223 geradas pelo CLI. Root é dono221/224; prefixos preservados."},
+    {"file":"docs/superpowers/plans/2026-12-02-criacoes-livres-por-sujeito.md","scope":"Desenho/checkpoint de geração factual e retenção; plano compartilhado das unidades desta frente."}
+  ],
+  "schema": {
+    "table":"members.creation_subject_generations",
+    "key":"subject_kind+subject_id",
+    "origin":"creator_account_snapshot_id real, separado do responsável e da origem financeira",
+    "generation":"auth_created_at UTC6, atestado por CurrentLearningActorAuthority; nunca canonicalLearnerProfiles.createdAt ou nascimento da criança",
+    "hash":"SHA256 PostgreSQL da projeção versionada kind/id/origem/UTC6; source_frame_sha256 só auditoria da captura",
+    "immutability":"223 bloqueia UPDATE/DELETE/TRUNCATE da relação registrada, sem GUC/bypass; INSERT conflitante nunca altera a geração",
+    "retention":"Tombstone mínimo permanente antirreuso; contém UUID/origem/data factual/hash, sem nomes/conteúdo/chavesR2/SID/JWT. Deve permanecer contabilizado em política de remoção; não é autorização durável."
+  },
+  "evidence": [
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-generation-fresh-222.log","result":"Fresh222 + migrador duas vezes; FK recusa store sem âncora e adulto/perfil do mesmo UUID mantêm gerações distintas."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-generation-fresh-223.log","result":"2pass/9asserts: geração vazia não adotada; UPDATE inclusive hash recalculado, DELETE e TRUNCATE conjunto recusados. Teardown por DROP do GUID."}
+  ],
+  "limits": [
+    "222 foi gerada oficialmente com tabela nova e seis FKs; 223 custom scaffoldCLI. 221Root e SQL<=221 intactos.",
+    "Fixtures devem inserir âncora explicitamente pelo helper; nenhum harness global cria/adota geração automaticamente.",
+    "Stores canônicos antigos preparados antes222 ainda precisam contexto/generation qualificados antes da DI. A existência da FK não substitui a validação atual da geração na aplicação.",
+    "A qualificação SQL atual está ligada ao novo Pinta causal preparado. Plain creation/Studio/paleta/histórico/R2 e licençaFREE não são declarados completos."
+  ]
+}

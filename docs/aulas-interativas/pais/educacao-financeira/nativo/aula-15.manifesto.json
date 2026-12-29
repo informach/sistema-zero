@@ -1,0 +1,142 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-responsaveis",
+  "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-15",
+  "title": "Dinheiro em casa, do tamanho de cada idade",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Falar de dinheiro sem pôr a criança nas contas\n\nConversar sobre dinheiro com valores inventados, sem expor a renda da família e sem passar à criança decisões de adulto.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a01-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que cabe em cada idade\n\nEscolher uma tarefa de dinheiro que cabe na idade e ajustar o apoio pelo que a criança mostra.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a01-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
+      }
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Na volta da escola, a criança conta que a família de um colega é pobre e pergunta se a sua também é. Como conduzir a conversa?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Mostrar quanto a sua família ganha para ela comparar com a do colega</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dizer que esse assunto não é para criança e encerrar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Dizer que dinheiro não mede o valor de ninguém e usar uma família inventada</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ela ouviu um comentário e ainda não sabe o que ele quer dizer. A renda da sua família não precisa entrar na conversa.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Na volta da escola, a criança conta que a família de um colega é pobre e pergunta se a sua também é. Como conduzir a conversa?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Mostrar quanto a sua família ganha para ela comparar com a do colega"
+            },
+            {
+              "id": "b",
+              "label": "Dizer que esse assunto não é para criança e encerrar"
+            },
+            {
+              "id": "c",
+              "label": "Dizer que dinheiro não mede o valor de ninguém e usar uma família inventada"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "A criança pode entender que as famílias têm recursos diferentes sem expor a renda da casa e sem rótulo para ninguém. A família inventada leva a conversa para as escolhas."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma criança identifica moedas, mas conta a mesma ficha duas vezes ao simular um pagamento. Qual ajuste cabe?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Criar um espaço para mover as fichas que já saíram</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Aumentar os valores para testar a memória</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Dar a resposta para liberar a atividade</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Ela reconhece os valores. O obstáculo apareceu ao acompanhar quais fichas já usou.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Uma criança identifica moedas, mas conta a mesma ficha duas vezes ao simular um pagamento. Qual ajuste cabe?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Criar um espaço para mover as fichas que já saíram"
+            },
+            {
+              "id": "b",
+              "label": "Aumentar os valores para testar a memória"
+            },
+            {
+              "id": "c",
+              "label": "Dar a resposta para liberar a atividade"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Mover cada ficha uma vez permite enxergar a saída e conserva o raciocínio da criança."
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Falar de dinheiro sem pôr a criança nas contas",
+      "objective": "Conversar sobre dinheiro com valores inventados, sem expor a renda da família e sem passar à criança decisões de adulto.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que cabe em cada idade",
+      "objective": "Escolher uma tarefa de dinheiro que cabe na idade e ajustar o apoio pelo que a criança mostra.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolha uma forma de acompanhar que ajude a criança a avançar com autonomia.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+      }
+    }
+  ]
+}

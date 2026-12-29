@@ -1,0 +1,164 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-13",
+  "title": "Os números que os combinados seguem",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que é cem por cento do CDI\n\nReconhecer o CDI como um número que muitos combinados pós-fixados seguem e entender 100% do CDI como render o mesmo que ele.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A cesta e a seta\n\nSeparar os números que acompanham preços, como o IPCA, dos que acompanham juros, como a Selic e o CDI.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Cem por cento do CDI é render o mesmo que ele, lado a lado. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance para ver quanto cada combinado rende.",
+                "hints": ["Cinquenta por cento é a metade.", "Cem por cento é igual ao CDI."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 25,
+                  "depois": "Em outro dia, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?",
+                  "leituras": [
+                    "No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.",
+                    "Agora o CDI rendeu vinte fichas. Cem fichas, uma ficha ou vinte fichas."
+                  ],
+                  "figura": "graph",
+                  "consulta": "No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["CDI", "Combinado"],
+                    "linhas": [["100% do CDI", "10", "10"], ["50% do CDI", "10", "5"]],
+                    "mudanca": {
+                      "consulta": "Novo dia. O CDI rendeu 20 fichas. Quanto vale o combinado de 100%?",
+                      "linhas": [["100% do CDI", "20", "?"], ["50% do CDI", "20", "?"]]
+                    },
+                    "pergunta": "Qual combinado rende a metade do CDI?",
+                    "opcoes": ["100% do CDI", "50% do CDI"],
+                    "narracao": [
+                      "No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos. CDI. 100% do CDI, 10. 50% do CDI, 10.",
+                      "Combinado. 100% do CDI, 10. 50% do CDI, 5. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI."
+                    ]
+                  },
+                  "respostas": ["100 fichas", "1 ficha", "20 fichas"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 25,
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "A metade de dez é cinco. Procure essa linha.",
+                  "tente": "Cem por cento do CDI anda lado a lado com ele. Quanto o CDI rendeu?",
+                  "explanation": "Cem por cento do CDI quer dizer render o mesmo que ele: se o CDI rendeu vinte fichas, o combinado também rende vinte. Não quer dizer ganhar cem."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A cesta fica com os números de preços, e a seta que vai e volta, com os de juros. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe os cartões em preços e juros.",
+                "hints": [
+                  "Pergunte de cada cartão: ele acompanha preços ou juros?",
+                  "A cesta de compras fala de preços."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 26,
+                  "depois": "Dedé quer saber se a cesta de compras ficou mais cara. Que número ele procura?",
+                  "leituras": [
+                    "Preço é quanto uma coisa custa. Juro é o que se paga por dinheiro emprestado. Cartões. CDI, Preço do pão, IPCA, Selic. Grupos. Preços, Juros.",
+                    "A Selic ou O CDI ou O IPCA."
+                  ],
+                  "figura": "basket",
+                  "consulta": "Preço é quanto uma coisa custa. Juro é o que se paga por dinheiro emprestado.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["CDI", "Preço do pão", "IPCA", "Selic"],
+                    "destinos": ["Preços", "Juros"],
+                    "figuras": ["bank", "bread", "basket", "dial"]
+                  },
+                  "respostas": ["A Selic", "O CDI", "O IPCA"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 26,
+                  "inicio": [1, 0, 0, 1],
+                  "fim": 2,
+                  "ajuste": "Cada grupo fica com dois cartões. A Selic é uma taxa de juros. O CDI vem dos juros entre bancos.",
+                  "tente": "A cesta tem pão, leite e fruta. Qual número acompanha preços?",
+                  "explanation": "O IPCA acompanha uma cesta de muitos preços. A Selic e o CDI contam juros."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que é cem por cento do CDI",
+      "objective": "Reconhecer o CDI como um número que muitos combinados pós-fixados seguem e entender 100% do CDI como render o mesmo que ele.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A cesta e a seta",
+      "objective": "Separar os números que acompanham preços, como o IPCA, dos que acompanham juros, como a Selic e o CDI.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcule uma parte do CDI e separe preços de juros.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

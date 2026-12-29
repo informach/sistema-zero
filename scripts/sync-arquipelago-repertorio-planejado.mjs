@@ -7,10 +7,10 @@ const output = new URL(
   root,
 )
 const sources = [
-  ['faisca/desafio-primeiro-jogo', 'noob', 'base2d'],
-  ['faisca/a-ilha-do-farol', 'noob', 'base3d'],
-  ['faisca/o-jardim-secreto', 'noob', 'mission'],
-  ['construtor/nave-contra-asteroides', 'coder', 'base2d'],
+  ['arquivados/desafio-primeiro-jogo', 'noob', 'base2d'],
+  ['arquivados/a-ilha-do-farol', 'noob', 'base3d'],
+  ['arquivados/o-jardim-secreto', 'noob', 'mission'],
+  ['arquivados/nave-contra-asteroides', 'coder', 'base2d'],
   ['inventor/corre-dino', 'hacker', 'base2d'],
 ]
 const canonical = (value) =>
@@ -27,7 +27,7 @@ const document = {
     const origem = `docs/aulas-interativas/${course}/blocos.json`
     const data = JSON.parse(readFileSync(new URL(origem, root), 'utf8'))
     const blocos = [
-      ...new Set([...(data.blocks ?? data['2d'] ?? []), ...(data['3d'] ?? [])]),
+      ...new Set([...(data.allowBlocks ?? data.blocks ?? data['2d'] ?? []), ...(data['3d'] ?? [])]),
     ].sort()
     if (
       !blocos.length ||

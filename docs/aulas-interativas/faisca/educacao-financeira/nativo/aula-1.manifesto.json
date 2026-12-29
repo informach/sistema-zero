@@ -1,0 +1,134 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-1",
+  "title": "O dinheiro nas trocas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dinheiro nas trocas\n\nReconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pagar pelo celular\n\nAcompanhar que pagar pelo celular também tira fichas de quem paga e que o celular não cria dinheiro.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a01-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Brinque com Debinha. Você pode tocar ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Debinha tinha cinco fichas. Entregou três e recebeu o lápis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O lápis custa três fichas. Toque nas fichas para pagar.",
+                "hints": [
+                  "Leve uma ficha para cada lugar na loja.",
+                  "Conte só as fichas que ficaram com Debinha."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "loja",
+                  "depois": "Pronto, o lápis é de Debinha! Quantas fichas ficaram na carteira?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "loja",
+                  "inicio": 3,
+                  "fim": [2],
+                  "ajuste": "Ainda falta. Veja os lugares vazios na loja.",
+                  "excesso": "Passou do preço. Toque nas fichas da loja para devolver.",
+                  "tente": "Conte do lado da carteira. A loja já recebeu as outras.",
+                  "explanation": "Três foram para a loja. Duas ficaram com Debinha."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Na tela havia cinco bolinhas. Duas foram para a loja.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O picolé custa duas fichas. Pague com as bolinhas do celular.",
+                "hints": [
+                  "Toque em uma bolinha por vez.",
+                  "Olhe o celular depois do pagamento. Quantas bolinhas ainda estão lá?"
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "celular",
+                  "depois": "O pagamento chegou! Quantas bolinhas ficaram no celular?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "celular",
+                  "inicio": 2,
+                  "fim": [3],
+                  "ajuste": "A loja precisa receber duas bolinhas. Mande mais uma.",
+                  "excesso": "Foram bolinhas demais. Toque na loja para trazer uma de volta.",
+                  "tente": "Você contou as que saíram? Conte as que ficaram na tela.",
+                  "explanation": "Ficaram três. O celular não fez bolinha nova, só levou duas para a loja."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dinheiro nas trocas",
+      "objective": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pagar pelo celular",
+      "objective": "Acompanhar que pagar pelo celular também tira fichas de quem paga e que o celular não cria dinheiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pagar com fichas e com bolinhas na tela e mostrar o que ficou disponível.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "consulta"]
+}

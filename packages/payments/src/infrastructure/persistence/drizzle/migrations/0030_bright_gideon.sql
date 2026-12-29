@@ -1,0 +1,1 @@
+CREATE INDEX "payments_pending_refunds_idx" ON "payments"."payments" USING btree ("updated_at") WHERE "payments"."payments"."status" = 'PAID' and "payments"."payments"."metadata"->'refundOperation'->>'state' in ('EXECUTING', 'UNKNOWN', 'PENDING');

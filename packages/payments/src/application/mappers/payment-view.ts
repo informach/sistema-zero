@@ -1,6 +1,7 @@
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import type { PaymentStatus } from '../../domain/payment/payment.status'
+import type { PaymentKind } from '../../domain/payment/payment-kind'
 import type { PaymentMethodType } from '../../domain/value-objects/payment-method'
 
 /** Representação de leitura de um pagamento, exposta na API (sem dados sensíveis). */
@@ -35,6 +36,10 @@ export interface PaymentView {
   metadata: Record<string, unknown>
   createdAt: string
   paidAt: string | null
+  /** Só no histórico (`GET /payments/my`): o tipo do pagamento (`paymentKindOf`, lote 6). */
+  kind?: PaymentKind
+  /** Só no histórico da família (`scope=family`): o primeiro nome de quem pagou. */
+  payerFirstName?: string | null
 }
 
 export function toPaymentView(payment: PaymentAggregate): PaymentView {
@@ -46,7 +51,24 @@ export function toPaymentView(payment: PaymentAggregate): PaymentView {
     amountInCents: payment.amount.amountInCents.toString(),
     currency: payment.amount.currency,
     description: payment.description,
-    metadata: payment.metadata,
+    // A operação financeira reservada é um DTO explícito somente no painel admin.
+    metadata: Object.fromEntries(
+      Object.entries(payment.metadata).filter(
+        ([key]) =>
+          ![
+            'refundOperation',
+            'refundOperationHistory',
+            'planChangeCredit',
+            'planChangeCreditHistory',
+            'planChangeCreditSource',
+            'courseCredit',
+            'courseCreditHistory',
+            'courseCreditRefundAcknowledgment',
+            'partialRefunds',
+            'familyCashAllocationV1',
+          ].includes(key),
+      ),
+    ),
     createdAt: payment.createdAt.toISOString(),
     paidAt: payment.paidAt ? payment.paidAt.toISOString() : null,
   }

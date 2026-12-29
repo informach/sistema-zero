@@ -1,0 +1,546 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1705,
+      "y": 255,
+      "escala": 0.92,
+      "de": "mas o Dedé",
+      "ate": "Depois a Debinha"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1705,
+      "y": 245,
+      "escala": 0.94,
+      "de": "Depois a Debinha",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-palquinho",
+      "id": "teatro",
+      "x": 420,
+      "y": 94,
+      "escala": 1,
+      "de": "A cena do sapo",
+      "ate": "entra a pista de gelo",
+      "seca": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "arte": "clube-lagoa",
+      "id": "teatro-fundo",
+      "x": 536,
+      "y": 170,
+      "escala": 0.885,
+      "de": "A cena do sapo",
+      "ate": "entra a pista de gelo",
+      "seca": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "arte": "clube-palquinho",
+      "id": "pista",
+      "x": 420,
+      "y": 94,
+      "escala": 1,
+      "de": "entra a pista de gelo",
+      "ate": "Agora é a sua vez",
+      "seca": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "arte": "clube-gelo",
+      "id": "pista-fundo",
+      "x": 536,
+      "y": 170,
+      "escala": 0.885,
+      "de": "entra a pista de gelo",
+      "ate": "Agora é a sua vez",
+      "seca": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "arte": "clube-sapo",
+      "id": "pulou",
+      "x": 648,
+      "y": 317,
+      "escala": 0.87,
+      "de": "A cena do sapo",
+      "ate": "o sapo agora",
+      "mover": [
+        {
+          "em": {
+            "fala": "A cena do sapo",
+            "offset": 0.27,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1057,
+          "y": 317,
+          "duracao": 0.88,
+          "arco": 132
+        },
+        {
+          "em": {
+            "fala": "Ele imaginou",
+            "offset": 0.64,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 648,
+          "y": 317,
+          "duracao": 0.88,
+          "arco": 132
+        }
+      ],
+      "seca": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "arte": "clube-parte-onde",
+      "id": "escolha-lugar",
+      "x": 644,
+      "y": 730,
+      "escala": 1.09,
+      "de": "A cena do sapo",
+      "ate": {
+        "fala": "Só o movimento",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-parte-como",
+      "id": "escolha-mov",
+      "x": 1019,
+      "y": 730,
+      "escala": 1.09,
+      "de": "A cena do sapo",
+      "ate": {
+        "fala": "Só o movimento",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-ideia-sono",
+      "id": "ideia-do-dede",
+      "x": 1303,
+      "y": 60,
+      "escala": 0.9,
+      "de": "Ele imaginou",
+      "ate": {
+        "fala": "Só o movimento",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-parte-onde",
+      "id": "repouso-lugar",
+      "x": 644,
+      "y": 730,
+      "escala": 1.09,
+      "de": {
+        "fala": "Só o movimento",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "As duas",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-parte-sono",
+      "id": "repouso-mov",
+      "x": 1019,
+      "y": 730,
+      "escala": 1.09,
+      "de": {
+        "fala": "Só o movimento",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "As duas",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-foco-parte",
+      "id": "mudanca",
+      "x": 1006,
+      "y": 717,
+      "escala": 1.1,
+      "de": {
+        "fala": "Só o movimento",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o sapo agora"
+    },
+    {
+      "arte": "clube-soneca",
+      "id": "dorme",
+      "x": 648,
+      "y": 317,
+      "escala": 0.87,
+      "de": "o sapo agora",
+      "ate": "O sapo acorda",
+      "seca": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "arte": "clube-sono",
+      "id": "ronco",
+      "x": 824,
+      "y": 302,
+      "escala": 0.68,
+      "de": "o sapo agora",
+      "ate": "entra a pista de gelo",
+      "mover": [
+        {
+          "em": "fecha os olhos",
+          "x": 913,
+          "y": 204,
+          "duracao": 1.66,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-ideia-gelo",
+      "id": "ideia-da-debinha",
+      "x": 1303,
+      "y": 65,
+      "escala": 0.91,
+      "de": "Depois a Debinha",
+      "ate": {
+        "fala": "As duas",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-parte-pista",
+      "id": "trocar-lugar",
+      "x": 644,
+      "y": 730,
+      "escala": 1.09,
+      "de": {
+        "fala": "As duas",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-parte-patinar",
+      "id": "trocar-mov",
+      "x": 1019,
+      "y": 730,
+      "escala": 1.09,
+      "de": {
+        "fala": "As duas",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-patins",
+      "id": "patina",
+      "x": 648,
+      "y": 302,
+      "escala": 0.87,
+      "de": "O sapo acorda",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "começa a patinar",
+          "x": 1100,
+          "y": 302,
+          "duracao": 1.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Com a cena em partes",
+            "offset": 0.75,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 646,
+          "y": 302,
+          "duracao": 1.46,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Com a cena em partes",
+            "offset": 2.68,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1064,
+          "y": 302,
+          "duracao": 1.71,
+          "arco": 0
+        }
+      ],
+      "seca": true,
+      "entrada": "fixa",
+      "silenciosa": true
+    },
+    {
+      "arte": "clube-barco-teatro",
+      "id": "barco-teatro",
+      "x": 555,
+      "y": 106,
+      "escala": 2.58,
+      "de": "Agora é a sua vez",
+      "ate": "Depois olhe a estrela"
+    },
+    {
+      "arte": "clube-acao-montanha",
+      "id": "esq-barco-teatro",
+      "x": 565,
+      "y": 676,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois olhe a estrela"
+    },
+    {
+      "arte": "clube-acao-mar",
+      "id": "dir-barco-teatro",
+      "x": 982,
+      "y": 676,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois olhe a estrela"
+    },
+    {
+      "arte": "clube-barco-estrela",
+      "id": "barco-estrela",
+      "x": 555,
+      "y": 106,
+      "escala": 2.58,
+      "de": "Depois olhe a estrela",
+      "ate": "Faça o mesmo com o balão"
+    },
+    {
+      "arte": "clube-acao-cruzar",
+      "id": "esq-barco-estrela",
+      "x": 565,
+      "y": 676,
+      "escala": 1,
+      "de": "Depois olhe a estrela",
+      "ate": "Faça o mesmo com o balão"
+    },
+    {
+      "arte": "clube-acao-subir",
+      "id": "dir-barco-estrela",
+      "x": 982,
+      "y": 676,
+      "escala": 1,
+      "de": "Depois olhe a estrela",
+      "ate": "Faça o mesmo com o balão"
+    },
+    {
+      "arte": "clube-viagem-balao",
+      "id": "viagem-balao",
+      "x": 555,
+      "y": 106,
+      "escala": 2.58,
+      "de": "Faça o mesmo com o balão"
+    },
+    {
+      "arte": "clube-acao-ceu",
+      "id": "esq-viagem-balao",
+      "x": 565,
+      "y": 676,
+      "escala": 1,
+      "de": "Faça o mesmo com o balão"
+    },
+    {
+      "arte": "clube-acao-mar",
+      "id": "dir-viagem-balao",
+      "x": 982,
+      "y": 676,
+      "escala": 1,
+      "de": "Faça o mesmo com o balão"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "A cena do sapo",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "pista",
+      "plano": "conjunto",
+      "zoom": 1.12,
+      "centroX": 956,
+      "centroY": 490,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Com a cena em partes",
+      "ate": "Agora é a sua vez",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "barco-estrela",
+      "plano": "superior",
+      "zoom": 1.22,
+      "centroX": 954,
+      "centroY": 479,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois olhe a estrela",
+      "ate": "Faça o mesmo com o balão",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "Ele imaginou",
+      "pose": "pensar",
+      "segundos": 2.4
+    },
+    {
+      "ator": "helena",
+      "em": "qual parte muda",
+      "pose": "escuta",
+      "segundos": 2.32,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Depois a Debinha",
+      "pose": "pensar",
+      "segundos": 2.15
+    },
+    {
+      "ator": "helena",
+      "em": "precisa trocar desta vez",
+      "pose": "escuta",
+      "segundos": 2.5,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "começa a patinar",
+      "pose": "comemorar",
+      "segundos": 1.61
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.89,
+      "alvo": "barco-teatro"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Rever o pulo na lagoa.",
+      "ilustracao": "pulou"
+    },
+    {
+      "acao": "Trocar apenas o movimento.",
+      "ilustracao": "dorme"
+    },
+    {
+      "acao": "Trocar o cenário e o movimento.",
+      "ilustracao": "patina"
+    },
+    {
+      "acao": "Escolher o lugar.",
+      "ilustracao": "barco-teatro"
+    },
+    {
+      "acao": "Usar o destino para decidir o movimento.",
+      "ilustracao": "barco-estrela"
+    },
+    {
+      "acao": "Planejar outra cena.",
+      "ilustracao": "viagem-balao"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "d86e3eb3344e48f50a764d7f54f1b42551f9f2f8596c159091479a3eb09b73f9",
+    "tempos": [
+      [28.63, 28.63],
+      [29.13, 28.97],
+      [30.11, 29.53],
+      [30.37, 29.8],
+      [30.44, 30.32],
+      [30.66, 30.66]
+    ]
+  }
+}

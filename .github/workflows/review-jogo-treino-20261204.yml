@@ -1,0 +1,70 @@
+name: Revisão Jogo de Treino
+on:
+  push:
+    branches: [review/jogo-treino-20261204]
+    paths:
+      - 'packages/studio/src/**'
+      - '.github/workflows/review-jogo-treino-20261204.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 8
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Conferir a origem da arte oficial
+        working-directory: packages/studio
+        run: bun scripts/gen-training-art.ts --check
+      - name: Provar a falha da revisão anterior com os testes atuais
+        working-directory: packages/studio
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 040f343f1d1a13c97c7ae288678dbeb5ac46ed91
+          paths=(src/official-extensions/training-game/runtime.ts src/official-extensions/training-game/runtimeMechanics.ts src/blockly/authoring.ts src/blockly/assembler.ts)
+          for path in "${paths[@]}"; do git show "040f343f1d1a13c97c7ae288678dbeb5ac46ed91:packages/studio/$path" > "$path"; done
+          set +e
+          bun test ./src/official-extensions/training-game/__tests__/review.test.ts > "$RUNNER_TEMP/treino-before.log" 2>&1
+          runtime_status=$?
+          bun test ./src/blockly/__tests__/authoringMenu.test.ts > "$RUNNER_TEMP/autoria-before.log" 2>&1
+          authoring_status=$?
+          bun test ./src/blockly/__tests__/assemblerAuthority.test.ts > "$RUNNER_TEMP/montador-before.log" 2>&1
+          assembler_status=$?
+          set -e
+          git restore --source=HEAD -- "${paths[@]}"
+          cat "$RUNNER_TEMP/treino-before.log" "$RUNNER_TEMP/autoria-before.log" "$RUNNER_TEMP/montador-before.log"
+          test "$runtime_status" -ne 0
+          test "$authoring_status" -ne 0
+          test "$assembler_status" -ne 0
+      - name: Reproduzir codec e motor reais
+        working-directory: packages/studio
+        run: bun test ./src/official-extensions/training-game/__tests__/codec.test.ts ./src/official-extensions/training-game/__tests__/review.test.ts
+      - name: Reproduzir histórico de autoria
+        working-directory: packages/studio
+        run: bun test ./src/blockly/__tests__/authoringMenu.test.ts
+      - name: Regressão das peças e dos recursos gerais
+        working-directory: packages/studio
+        run: |
+          bun test ./src/official-extensions/training-game/__tests__/runtime.test.ts ./src/official-extensions/training-game/__tests__/examples.test.ts
+          bun test ./src/blockly/__tests__/guidedMetadata.test.ts
+          bun test ./src/blockly/__tests__/assemblerAuthority.test.ts
+          bun test ./src/blockly/__tests__/gapBlock.test.ts
+          bun test ./src/blockly/__tests__/lockIcon.test.ts
+          bun test ./src/components/blocks/AssemblerPanel.test.tsx
+          bun test ./src/generators/__tests__/lifecycle.test.ts
+      - name: Tipos do Estúdio
+        run: bun run --filter @sistemazero/studio typecheck
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: treino-reproducao-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/treino-before.log
+            ${{ runner.temp }}/autoria-before.log
+            ${{ runner.temp }}/montador-before.log

@@ -1,8 +1,13 @@
+import { isAgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { setOnDemandMountingForTests } from '../src/blockly/offscreenThreshold'
 
 // A lista inicial carrega antes do editor. Guarde os parâmetros de demonstração
 // aqui para a importação tardia do editor não lê-los depois do pushState.
 const initialQuery = new URLSearchParams(window.location.search)
+const band = initialQuery.get('faixa')
+export const PLAYGROUND_PEDAGOGICAL_BAND = isAgeBand(band) ? band : null
+// A régua do design system vem da faixa da página, como no community-kids (`PlatformSupports`).
+if (PLAYGROUND_PEDAGOGICAL_BAND) document.documentElement.dataset.band = PLAYGROUND_PEDAGOGICAL_BAND
 
 // `&montagem=inteira` (lote 3, comparação de dois braços do `scripts/measure-classic-opening.mjs`):
 // o projeto grande abre pelo caminho dos pequenos, sem a abertura adiada nem a montagem sob
@@ -11,7 +16,18 @@ const initialQuery = new URLSearchParams(window.location.search)
 if (initialQuery.get('montagem') === 'inteira') setOnDemandMountingForTests(false)
 
 export const PLAYGROUND_DEMO_MISSION = initialQuery.get('missao')
+// `&blocos=todos`: a faixa sem o pacote essencial, com o catálogo inteiro da extensão (a foto de
+// todos os blocos para conferir). Sem o parâmetro, a faixa libera só o pacote essencial.
+export const PLAYGROUND_ALL_BLOCKS = initialQuery.get('blocos') === 'todos'
 export const E2E_AUTOSAVE_MS = Number(initialQuery.get('autosave-ms'))
+
+/** Reabrir uma criação de teste deve manter a faixa e o repertório escolhido. */
+export function playgroundBandUrl(path: string): string {
+  if (!PLAYGROUND_PEDAGOGICAL_BAND) return path
+  const params = new URLSearchParams({ faixa: PLAYGROUND_PEDAGOGICAL_BAND })
+  if (PLAYGROUND_ALL_BLOCKS) params.set('blocos', 'todos')
+  return `${path}?${params}`
+}
 
 // `/aula?aula=<curso>/<aula>&bloco=<chave>`: monta o Estúdio de uma aula dos cursos gravados
 // (ver `lessonHarness.tsx`). Sem o parâmetro, nada muda.
@@ -41,3 +57,32 @@ export const PLAYGROUND_PREVIEW_SHELL_URL =
   initialQuery.get('casca') === '1'
     ? `${window.location.protocol}//${outroHost}:${window.location.port}/v1/classic-shell/1.html`
     : undefined
+
+// `?multiplayer-lab=1`: o playground faz o papel do host da equipe e liga o laboratório do
+// Multiplayer (a loja oferece o complemento oculto e o editor abre as quatro telas). Sem o
+// parâmetro, o playground se comporta como o Estúdio dos alunos. Ver `src/studio/multiplayer-lab.ts`.
+export const PLAYGROUND_MULTIPLAYER_LAB = initialQuery.get('multiplayer-lab') === '1'
+
+// `?pro-local=1`: o Pro sem o WebContainer, como nos apps (a prévia monta no navegador o que dá e
+// recusa o resto, sem compilador do servidor). O ensaio do laboratório do Pro (MP-50) usa isto: o
+// `npm install` do WebContainer gravaria o package-lock.json no projeto no meio da partida.
+export const PLAYGROUND_PRO_LOCAL = initialQuery.get('pro-local') === '1'
+
+// `?multiplayer-online=http://127.0.0.1:<porta>&pessoa=a` (junto com o laboratório; a pessoa tem
+// uma ou duas letras): o ensaio da sala online no navegador liga o editor ao BFF de teste
+// (`multiplayer/tests/e2e/online-stack.ts`) no lugar das rotas do app, como uma pessoa da equipe.
+// Só endereços desta máquina.
+function playgroundMultiplayerOnline(): { readonly base: string; readonly person: string } | null {
+  const raw = initialQuery.get('multiplayer-online')
+  const person = initialQuery.get('pessoa') ?? ''
+  if (!PLAYGROUND_MULTIPLAYER_LAB || !raw || !/^[a-z]{1,2}$/.test(person)) return null
+  let url: URL
+  try {
+    url = new URL(raw)
+  } catch {
+    return null
+  }
+  if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(url.hostname)) return null
+  return { base: url.origin, person }
+}
+export const PLAYGROUND_MULTIPLAYER_ONLINE = playgroundMultiplayerOnline()

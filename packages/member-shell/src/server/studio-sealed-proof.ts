@@ -1,6 +1,7 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import { canonicalJson, creationPartStorageKey } from '@sistemazero/core/creations'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import {
   STUDIO_SEALED_STORAGE_PROTOCOL,
   StudioSealedManifestSchema,
@@ -12,12 +13,18 @@ import {
   type StudioSealedTicket,
   StudioSealedTicketSchema,
 } from '@sistemazero/core/creations/studio-sealed-writer'
+import {
+  type LearningStorageIdentity,
+  LearningStorageIdentitySchema,
+} from '@sistemazero/core/learning-identity'
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { admitRegionalProjectAssets } from '@sistemazero/studio/pinta-regional-admission'
 import { CREATION_BLOB_CONTENT_TYPE } from './creation-download'
+import { verifiedPedagogicalContent } from './pedagogical-content-facts'
 import { PintaCausalUnverifiedContent, readVerifiedCreationGzip } from './pinta-causal-content'
 import type { r2CreateObjectUgc, r2GetObjectUgc } from './r2'
 
@@ -61,12 +68,40 @@ function partSource(ticket: StudioSealedTicket, part: StudioSealedPlannedPart): 
  * then create immutable seals. No network copy can re-read a changed predecessor.
  */
 export async function proveStudioSealedWrite(options: {
+  onVerifiedContent?: (content: PedagogicalVerifiedContent) => void
   ticket: StudioSealedTicket
   storage: StudioSealedStorage
   signal: AbortSignal
+  /** Private accepted intent only. This projects addresses; it never authorizes the writer. */
+  canonicalSubject?: LearningStorageIdentity
 }): Promise<StudioSealedCommitProof> {
   const ticket = StudioSealedTicketSchema.parse(options.ticket)
-  const { storage, signal } = options
+  const { signal } = options
+  const identity =
+    options.canonicalSubject && LearningStorageIdentitySchema.parse(options.canonicalSubject)
+  if (identity) {
+    const id = identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
+      origin =
+        identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId,
+      audience = identity.kind === 'adult_account' ? 'adult' : 'kids'
+    if (
+      ticket.scope.userId !== id ||
+      ticket.scope.accountId !== origin ||
+      ticket.scope.audience !== audience
+    )
+      invalid('O tíquete não corresponde ao sujeito da intenção aceita.')
+  }
+  const storage: StudioSealedStorage = identity
+    ? {
+        open: (key, signal) =>
+          options.storage.open(canonicalCreationObjectKey(identity, key), signal),
+        create: (input, signal) =>
+          options.storage.create(
+            { ...input, key: canonicalCreationObjectKey(identity, input.key) },
+            signal,
+          ),
+      }
+    : options.storage
   async function storageCall<T>(run: () => Promise<T>): Promise<T> {
     try {
       return await run()
@@ -173,6 +208,7 @@ export async function proveStudioSealedWrite(options: {
       })
     }
     await seal(studioSealedBlobKey(ticket.scope, ticket.nonce, 'sealed'), manifest)
+    options.onVerifiedContent?.(verifiedPedagogicalContent('studio', project, manifest.text))
     signal.throwIfAborted()
     return {
       ticket,

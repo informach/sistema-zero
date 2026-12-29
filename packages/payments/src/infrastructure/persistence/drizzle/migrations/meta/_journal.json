@@ -204,6 +204,111 @@
       "when": 1793877999977,
       "tag": "0028_first-charge-pricing",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1795943637529,
+      "tag": "0029_plan_change_cancellation_origin",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1795979152882,
+      "tag": "0030_bright_gideon",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796153426414,
+      "tag": "0031_blushing_synch",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796158568847,
+      "tag": "0032_wild_vulcan",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796199663743,
+      "tag": "0033_purple_sway",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796210278493,
+      "tag": "0034_wide_wither",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796211468352,
+      "tag": "0035_cultured_epoch",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796350526214,
+      "tag": "0036_sleepy_shiva",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796357487655,
+      "tag": "0037_business_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796401007452,
+      "tag": "0038_overrated_newton_destine",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796408449712,
+      "tag": "0039_bizarre_abomination",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796411812620,
+      "tag": "0040_parched_gravity",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796411821564,
+      "tag": "0041_course_credit_keys_backfill_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796422008848,
+      "tag": "0042_family_refund_attribution_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1797457673628,
+      "tag": "0043_friendly_the_professor",
+      "breakpoints": true
     }
   ]
 }

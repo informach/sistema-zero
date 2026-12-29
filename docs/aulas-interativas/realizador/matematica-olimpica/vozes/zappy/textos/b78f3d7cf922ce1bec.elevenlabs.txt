@@ -1,0 +1,1 @@
+[engaging, conversational voice] Nos racionais, f(x mais y) é igual a f(x) mais f(y) e f(1) é igual a 3. Determine f(p/q), com p inteiro e q inteiro positivo, e justifique.

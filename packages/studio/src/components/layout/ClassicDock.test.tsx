@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, mock } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { createEmptyProject } from '#core'
+import { isPythonProject } from '../../core/editableProject'
+import type { Project } from '../../core/project'
 import type { PythonClassicProjectDocument } from '../../core/pythonProject'
 import { PGZERO_EXTENSION } from '../../runtime/python/pgzero/contract'
 import {
@@ -13,9 +15,22 @@ import {
 import { documentFixture } from '../../state/fixtures/projectDocuments'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { StudioLayoutProvider } from '../../studio/layoutContext'
+import {
+  StudioMultiplayerChildProvider,
+  StudioMultiplayerLabProvider,
+  StudioMultiplayerSchoolProvider,
+} from '../../studio/multiplayer-lab'
+import {
+  type StudioMultiplayerOnline,
+  StudioMultiplayerOnlineProvider,
+} from '../../studio/multiplayer-online'
 import { ClassicStage } from '../preview/ClassicStage'
 import { ClassicDock } from './ClassicDock'
+
+// Na primeira abertura o React carrega o módulo do painel sob demanda.
+const primeiraAbertura = { timeout: 4000 }
 
 /**
  * A gaveta do clássico e o caminho único do erro (redesenho de 11/2026, D4): a gaveta começa
@@ -52,6 +67,62 @@ const runtimeError = {
 afterEach(cleanup)
 
 describe('ClassicDock', () => {
+  it('no Arquiteto, com casos de teste no projeto, a aba Meus testes já abre junto do palco', async () => {
+    const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+    for (const [band, aberta] of [
+      ['arquiteto', true],
+      ['inventor', false],
+    ] as const) {
+      const { stores, wrap } = setup()
+      const project = stores.project.getState().project
+      if (!project) throw new Error('sem projeto')
+      stores.project.setState({
+        project: {
+          ...project,
+          studentTests: [
+            {
+              id: 'teto',
+              name: 'Teto baixo',
+              rule: { type: 'behavior', steps: [], expect: { kind: 'noError' } },
+            },
+          ],
+        } as never,
+      })
+      render(
+        <CreatorPresentationProvider value={{ band } as never}>
+          {wrap(<ClassicDock />)}
+        </CreatorPresentationProvider>,
+      )
+      expect(stores.ui.getState().classicDock === 'tests').toBe(aberta)
+      cleanup()
+    }
+  })
+
+  it('no Explorador some nos blocos, volta inteira na Ponte e guarda a aba de jogar junto', () => {
+    const abas = (mode: 'blocks' | 'bridge', school = false) => {
+      const { stores, wrap } = setup()
+      const project = stores.project.getState().project
+      if (!project) throw new Error('sem projeto')
+      stores.project.setState({ project: { ...project, mode } as never })
+      const { container } = render(
+        <StudioConfigProvider value={{ ...STANDALONE_CONFIG, explorador: true }}>
+          <StudioMultiplayerChildProvider value={school}>
+            <StudioMultiplayerSchoolProvider value={school}>
+              {wrap(<ClassicDock />)}
+            </StudioMultiplayerSchoolProvider>
+          </StudioMultiplayerChildProvider>
+        </StudioConfigProvider>,
+      )
+      const lidas = [...container.querySelectorAll('[role=tab]')].map((tab) => tab.textContent)
+      const barra = container.querySelector('.sz-classic-dock') !== null
+      cleanup()
+      return { barra, lidas }
+    }
+    expect(abas('blocks')).toEqual({ barra: false, lidas: [] })
+    expect(abas('bridge').lidas).toContain('Problemas')
+    expect(abas('blocks', true).lidas).toEqual(['Jogar com a turma'])
+  })
+
   it('começa fechada: Mensagens do jogo, Problemas, Investigar, Desempenho e Meus testes, sem corpo aberto', () => {
     const { wrap } = setup()
     render(wrap(<ClassicDock />))
@@ -162,13 +233,17 @@ describe('a aba Desempenho (proposta aprovada em 20/11/2026)', () => {
     )
     render(wrap(<ClassicDock />))
     fireEvent.click(screen.getByRole('tab', { name: 'Desempenho' }))
-    const medir = await screen.findByRole('switch', { name: 'Medir o desempenho' })
+    const medir = await screen.findByRole(
+      'switch',
+      { name: 'Medir o desempenho' },
+      primeiraAbertura,
+    )
     expect(medir.getAttribute('aria-checked')).toBe('false')
     fireEvent.click(medir)
     expect(stores.ui.getState().measuring).toBe(true)
     act(() => perfWindowFor(stores.ui).getState().push(fatia))
     const painel = screen.getByRole('tabpanel')
-    expect(within(painel).getByText('22')).toBeTruthy()
+    expect(await within(painel).findByText('22')).toBeTruthy()
     expect(within(painel).getByText('45')).toBeTruthy()
     // A memória do jogo o navegador não informa: sem leitura, marcada como indisponível.
     expect(within(painel).getAllByText('Sem leitura')).toHaveLength(1)
@@ -588,6 +663,8 @@ describe('Meus testes no Python (proposta aprovada em 20/11/2026)', () => {
     expect(
       await screen.findByText(
         'Nenhum teste ainda. Um teste chama uma função sua e confere se ela responde o que você queria.',
+        {},
+        primeiraAbertura,
       ),
     ).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '+ Novo teste' }))
@@ -660,5 +737,268 @@ describe('Meus testes no Python (proposta aprovada em 20/11/2026)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Editar' }))
     fireEvent.click(screen.getByRole('button', { name: 'Testar uma função' }))
     expect(screen.getByLabelText('A função')).toBeTruthy()
+  })
+})
+
+describe('a aba Quatro jogadores (laboratório do Multiplayer, só a equipe)', () => {
+  function withMultiplayer(stores: ReturnType<typeof setup>['stores']) {
+    const project = stores.project.getState().project
+    if (!project) throw new Error('Projeto ausente.')
+    stores.project.setState({
+      project: {
+        ...project,
+        installedExtensions: [
+          { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+          { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+        ],
+      },
+    })
+  }
+  const tabNames = () => screen.getAllByRole('tab').map((tab) => tab.textContent)
+
+  it('não aparece sem o laboratório, mesmo com o Multiplayer instalado', () => {
+    const { stores, wrap } = setup()
+    withMultiplayer(stores)
+    render(wrap(<ClassicDock />))
+    expect(tabNames().includes('Quatro jogadores')).toBe(false)
+  })
+
+  it('não aparece no laboratório quando o projeto não tem o Multiplayer', () => {
+    const { wrap } = setup()
+    render(
+      wrap(
+        <StudioMultiplayerLabProvider value>
+          <ClassicDock />
+        </StudioMultiplayerLabProvider>,
+      ),
+    )
+    expect(tabNames().includes('Quatro jogadores')).toBe(false)
+  })
+
+  it('no laboratório com o Multiplayer, abre o painel das quatro telas', async () => {
+    const { stores, wrap } = setup()
+    withMultiplayer(stores)
+    render(
+      wrap(
+        <StudioMultiplayerLabProvider value>
+          <ClassicDock />
+        </StudioMultiplayerLabProvider>,
+      ),
+    )
+    expect(tabNames().at(-1)).toBe('Quatro jogadores')
+    fireEvent.click(screen.getByRole('tab', { name: 'Quatro jogadores' }))
+    const open = await screen.findByRole(
+      'button',
+      { name: 'Abrir as quatro telas' },
+      primeiraAbertura,
+    )
+    expect(open.hasAttribute('disabled')).toBe(false)
+    expect(screen.getByText(/Só a equipe vê este teste/)).toBeTruthy()
+  })
+})
+
+describe('a aba Jogar junto da criança (MP-45)', () => {
+  const online = {} as StudioMultiplayerOnline
+  function withMultiplayer(stores: ReturnType<typeof setup>['stores']) {
+    const project = stores.project.getState().project
+    if (!project) throw new Error('Projeto ausente.')
+    stores.project.setState({
+      project: {
+        ...project,
+        installedExtensions: [
+          { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+          { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+        ],
+      },
+    })
+  }
+  const tabNames = () => screen.getAllByRole('tab').map((tab) => tab.textContent)
+
+  it('sem as salas da criança, nada aparece (projetos antigos e quem não usa: nada muda)', () => {
+    const { stores, wrap } = setup()
+    withMultiplayer(stores)
+    render(wrap(<ClassicDock />))
+    expect(tabNames().includes('Jogar junto')).toBe(false)
+  })
+
+  it('com as salas da criança, só aparece quando o projeto tem o Multiplayer', () => {
+    const { wrap } = setup()
+    render(
+      wrap(
+        <StudioMultiplayerChildProvider value>
+          <ClassicDock />
+        </StudioMultiplayerChildProvider>,
+      ),
+    )
+    expect(tabNames().includes('Jogar junto')).toBe(false)
+  })
+
+  it('a aba "Jogar junto" abre só a sala online, sem o laboratório das quatro telas', async () => {
+    const { stores, wrap } = setup()
+    withMultiplayer(stores)
+    render(
+      wrap(
+        <StudioMultiplayerChildProvider value>
+          <StudioMultiplayerOnlineProvider value={online}>
+            <ClassicDock />
+          </StudioMultiplayerOnlineProvider>
+        </StudioMultiplayerChildProvider>,
+      ),
+    )
+    expect(tabNames().at(-1)).toBe('Jogar junto')
+    expect(tabNames().includes('Quatro jogadores')).toBe(false)
+    fireEvent.click(screen.getByRole('tab', { name: 'Jogar junto' }))
+    expect(
+      await screen.findByRole('heading', { name: 'Jogar com amigos' }, primeiraAbertura),
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Abrir as quatro telas' }) === null).toBe(true)
+  })
+})
+
+describe('a aba Jogar com a turma do tablet da escola (Multiplayer na escola)', () => {
+  const online = { classroom: { className: '5º A' } } as StudioMultiplayerOnline
+  const tabNames = () => screen.getAllByRole('tab').map((tab) => tab.textContent)
+  const school = (node: ReactElement) => (
+    <StudioMultiplayerChildProvider value>
+      <StudioMultiplayerSchoolProvider value>
+        <StudioMultiplayerOnlineProvider value={online}>{node}</StudioMultiplayerOnlineProvider>
+      </StudioMultiplayerSchoolProvider>
+    </StudioMultiplayerChildProvider>
+  )
+  /** O jogo do formato 3 (com o ambiente JavaScript) ou do 2 (o que o Estúdio grava), com estes motores. */
+  function withEngine(
+    stores: ReturnType<typeof setup>['stores'],
+    extensions: { id: string; version: string; installedAt: number }[],
+    format: 2 | 3 = 3,
+  ) {
+    const project = stores.project.getState().project
+    if (!project || isPythonProject(project)) throw new Error('Projeto JavaScript ausente.')
+    const next: Project = {
+      ...project,
+      installedExtensions: extensions,
+      formatVersion: format,
+      ...(format === 3
+        ? {
+            programmingLanguage: 'javascript' as const,
+            runtime: {
+              profileId: 'javascript-web',
+              releaseId: 'javascript-web-1',
+              manifestSha256: 'a'.repeat(64),
+            },
+          }
+        : {}),
+    }
+    stores.project.setState({ project: next })
+  }
+
+  it('o jogo sem motor que abre a sala online diz isso e não oferece o Multiplayer', async () => {
+    const { wrap } = setup()
+    render(wrap(school(<ClassicDock />)))
+    expect(tabNames().at(-1)).toBe('Jogar com a turma')
+    fireEvent.click(screen.getByRole('tab', { name: 'Jogar com a turma' }))
+    // O painel é baixado só ao abrir a aba (a primeira importação demora no bun test).
+    expect(
+      await screen.findByText('Este motor ainda não abre a sala online.', {}, { timeout: 30_000 }),
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Pôr o Multiplayer' }) === null).toBe(true)
+  })
+
+  it('o jogo do formato 2 (o que o Estúdio grava no JavaScript) também ganha o Multiplayer', async () => {
+    // O compilador das regras lê o formato 2 (`compiler/document.ts`): a sala dele abre.
+    const { stores, wrap } = setup()
+    withEngine(stores, [{ id: 'game-2d', version: '2.1.0', installedAt: 1 }], 2)
+    render(wrap(school(<ClassicDock />)))
+    fireEvent.click(screen.getByRole('tab', { name: 'Jogar com a turma' }))
+    expect(
+      await screen.findByText(
+        'Para jogar com a turma, este jogo precisa do Multiplayer.',
+        {},
+        { timeout: 30_000 },
+      ),
+    ).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Pôr o Multiplayer' }))
+    const project = stores.project.getState().project
+    expect(project?.installedExtensions?.map((extension) => extension.id)).toEqual([
+      'game-2d',
+      'multiplayer',
+    ])
+    // Nada convertido: o jogo segue no formato 2.
+    expect(project?.formatVersion).toBe(2)
+    expect(await screen.findByRole('region', { name: 'Jogar com a turma' })).toBeTruthy()
+  })
+
+  it('sem a loja na aula, a aba põe o Multiplayer no jogo e então mostra a sala da turma', async () => {
+    const { stores, wrap } = setup()
+    withEngine(stores, [{ id: 'game-2d', version: '2.1.0', installedAt: 1 }])
+    render(wrap(school(<ClassicDock />)))
+    expect(tabNames().includes('Jogar junto')).toBe(false)
+    fireEvent.click(screen.getByRole('tab', { name: 'Jogar com a turma' }))
+    expect(
+      await screen.findByText('Para jogar com a turma, este jogo precisa do Multiplayer.'),
+    ).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Pôr o Multiplayer' }))
+    expect(
+      stores.project.getState().project?.installedExtensions?.map((extension) => extension.id),
+    ).toEqual(['game-2d', 'multiplayer'])
+    expect(await screen.findByRole('region', { name: 'Jogar com a turma' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Abrir a sala online' })).toBeTruthy()
+  })
+})
+
+describe('ClassicDock no Inventor', () => {
+  it('a coleção em tabela, o Onde está explicado e a câmera lenta que avança sozinha', async () => {
+    const { stores } = setup()
+    act(() =>
+      stores.proRun
+        .getState()
+        .publish(
+          { phase: 'running', canRun: true, canStop: true },
+          { run: () => {}, stop: () => {} },
+        ),
+    )
+    act(() => stores.ui.setState({ classicDock: 'investigate', investigating: true }))
+    const enviados: string[] = []
+    setDevtoolsSender(stores.ui, (cmd) => enviados.push(cmd))
+    render(
+      <StudioStoresContext.Provider value={stores}>
+        <StudioConfigProvider value={{ ...STANDALONE_CONFIG, construtor: true, inventor: true }}>
+          <StudioLayoutProvider value={{ width: 1440, isNarrow: false, isCompact: false }}>
+            <ClassicDock />
+          </StudioLayoutProvider>
+        </StudioConfigProvider>
+      </StudioStoresContext.Provider>,
+    )
+    await screen.findByRole('button', { name: 'Parar de investigar' })
+    const leitura = (vida: string) => ({
+      frame: 10,
+      paused: true,
+      canPause: true,
+      pauseLater: false,
+      topView: false,
+      error: null,
+      values: [
+        { name: 'drone', text: 'x 5 · y 1 · z 2' },
+        {
+          name: 'drones',
+          text: 'lista com 2 itens',
+          rows: { cols: ['vida'], items: [['3'], [vida]] },
+        },
+      ],
+    })
+    act(() => investigationWindowFor(stores.ui).getState().receive(leitura('3')))
+    act(() => investigationWindowFor(stores.ui).getState().receive(leitura('0')))
+    const painel = screen.getByRole('tabpanel')
+    expect(within(painel).getByText('Onde está drone agora')).toBeTruthy()
+    expect(within(painel).getByText(/é a altura/)).toBeTruthy()
+    expect(within(painel).getByText(/A mesa começa no 0/)).toBeTruthy()
+    expect(painel.querySelectorAll('[data-mudou]').length).toBe(1)
+    // A vista de cima: o motor 3D diz que tem (topView não nulo), e o botão manda o comando.
+    fireEvent.click(within(painel).getByRole('button', { name: 'Vista de cima' }))
+    expect(enviados).toEqual(['top-view'])
+    enviados.length = 0
+    fireEvent.click(within(painel).getByRole('button', { name: 'Câmera lenta' }))
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    fireEvent.click(within(painel).getByRole('button', { name: 'Parar a câmera lenta' }))
+    expect(enviados.length >= 2 && enviados.every((cmd) => cmd === 'step')).toBe(true)
   })
 })

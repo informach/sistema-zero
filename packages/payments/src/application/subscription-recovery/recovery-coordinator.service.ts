@@ -127,7 +127,7 @@ export class RecoveryCoordinatorService {
       const paid = await this.payments.findById(item.paymentId)
       if (
         paid?.status !== 'PAID' ||
-        paid.cycleAccess?.kind === 'REVIEW_REQUIRED' ||
+        paid.cycleAccess?.kind !== 'VERIFIED_PERIOD' ||
         paid.consumerId !== item.consumerId ||
         paid.subscriptionId !== item.subscriptionId
       ) {

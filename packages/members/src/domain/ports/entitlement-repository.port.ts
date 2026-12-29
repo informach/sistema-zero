@@ -72,6 +72,28 @@ export interface EntitlementRepository {
   ): Promise<EntitlementAggregate | null>
   /** Todas as matrículas ATIVAS do aluno (qualquer tipo). */
   listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]>
+  /**
+   * A âncora da renovação antecipada (lote 15, `stackOnActiveSameOffer`): o MAIOR `expiresAt` das
+   * matrículas ATIVAS (status e validade em `now`) da conta, de COMPRA (`sourceKind: 'payment'`,
+   * nunca assinatura), da mesma oferta (`snapshot.offerSlug`) e de prazo fixo
+   * (`snapshot.accessPolicy.mode = 'fixed'`). `excludeSourceId` tira as matrículas da própria
+   * compra (a reentrega do mesmo pagamento não empilha sobre si mesma). `null` = nenhuma.
+   */
+  latestActiveFixedExpiry(
+    userId: string,
+    offerSlug: string,
+    now: Date,
+    excludeSourceId?: string,
+  ): Promise<Date | null>
+  /**
+   * Lote 16 (a contagem das famílias pagantes pelo código, rota interna do `institutions`): o
+   * subconjunto de `accountIds` com uma matrícula ATIVA (status e validade em `now`) PAGA
+   * (`sourceKind` `payment` ou `subscription`) do plano pelo código (`snapshot.offerSlug` em
+   * TEXTO, `plano-familia-codigo` ou com o prefixo `plano-familia-codigo-`) e que não vem de
+   * instituição (`sourceId` sem `institution:`). Contas distintas. ⚠️ Espelho SQL do
+   * `isPaidCodePlanEntitlement` do core: mudou lá, mude aqui (e no falso em memória).
+   */
+  listCodePlanPayerAccounts(accountIds: readonly string[], now: Date): Promise<string[]>
   /** TODAS as matrículas do aluno (qualquer status), mais recentes primeiro (admin). */
   listByUserId(userId: string): Promise<EntitlementAggregate[]>
   /**

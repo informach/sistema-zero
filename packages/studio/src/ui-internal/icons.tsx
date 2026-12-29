@@ -400,6 +400,17 @@ export function IconCheck(p: IconProps): JSX.Element {
   )
 }
 
+/** As versões guardadas: o "history" do Lucide (o relógio que volta), diferente do Desfazer. */
+export function IconHistory(p: IconProps): JSX.Element {
+  return (
+    <Base {...p}>
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+      <path d="M12 7v5l4 2" />
+    </Base>
+  )
+}
+
 /** Desfazer e refazer da barra: o "undo-2" e o "redo-2" do Lucide. */
 export function IconUndo(p: IconProps): JSX.Element {
   return (

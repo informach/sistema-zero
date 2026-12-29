@@ -1,0 +1,160 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-9",
+  "title": "Conhecer a renda fixa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nClassificar regras de renda fixa em prefixada, pós-fixada e híbrida e reconhecer que conhecer a regra não garante receber.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Juros de um lado, preços do outro\n\nSeparar as referências de juros das referências de preços e reconhecer que cada contrato pede o dado da sua própria referência.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Nos contratos, um número fica travado como um cadeado e outro acompanha um ponteiro. Toque numa peça e depois no espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada contrato à regra que define o rendimento.",
+                "hints": [
+                  "Procure primeiro a regra que soma duas partes.",
+                  "Lembre qual pedaço da regra foi travado no começo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "Se a inflação mudar, qual contrato muda junto?",
+                  "titulo": "Contratos fictícios",
+                  "consulta": "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Prefixada", "Pós-fixada", "Híbrida"],
+                    "itens": ["IPCA + 4% ao ano", "9% ao ano", "100% do CDI"]
+                  },
+                  "respostas": ["9% ao ano", "100% do CDI", "IPCA + 4% ao ano"],
+                  "leituras": [
+                    "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
+                    "9% ao ano ou 100% do CDI ou IPCA + 4% ao ano."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "ajuste": "O número cem no CDI indica quanto da referência se usa. O CDI ainda pode variar.",
+                  "tente": "O CDI é referência de juros. A pergunta procura inflação.",
+                  "explanation": "O IPCA acompanha preços. A parte de quatro por cento foi combinada no início. Conhecer a regra não elimina os riscos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Umas siglas acompanham juros, como um ponteiro. Outras acompanham preços, como uma cesta. Toque numa peça e depois no espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leia as pistas e encaixe uma sigla em cada espaço. Uma sigla fica de fora.",
+                "hints": [
+                  "Leia cada descrição e procure a sigla que mede aquilo.",
+                  "Qual referência foi combinada?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Uma aplicação segue o CDI, e a inflação subiu. Dá para saber o ganho só com isso?",
+                  "titulo": "Guia de indicadores",
+                  "consulta": "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": [
+                      "Taxa básica de juros",
+                      "Preços ao consumidor · índice amplo",
+                      "Referência de depósitos entre bancos"
+                    ],
+                    "itens": ["CDI", "IPCA", "Selic", "IGP-M"]
+                  },
+                  "respostas": ["Não, falta saber o CDI", "Sim, basta usar a inflação"],
+                  "leituras": [
+                    "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
+                    "Não, falta saber o CDI ou Sim, basta usar a inflação."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 0,
+                  "ajuste": "O IPCA acompanha os preços para o consumidor. Procure essa pista antes de escolher entre os dois índices de preços.",
+                  "tente": "A notícia trata de preços. O contrato segue uma referência de juros.",
+                  "explanation": "Cada regra pede seu próprio dado. Saber a inflação não informa o valor do CDI."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que fica combinado na renda fixa?",
+      "objective": "Classificar regras de renda fixa em prefixada, pós-fixada e híbrida e reconhecer que conhecer a regra não garante receber.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Juros de um lado, preços do outro",
+      "objective": "Separar as referências de juros das referências de preços e reconhecer que cada contrato pede o dado da sua própria referência.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identifique a regra de remuneração e consulte as referências de juros e preços.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

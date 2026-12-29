@@ -146,12 +146,20 @@ describe('material and watching are distinct section criteria', () => {
         },
       ],
     })
-    const request = (path: string, method = 'GET', body?: unknown, actor = userId) =>
+    const request = (
+      path: string,
+      method = 'GET',
+      body?: unknown,
+      actor = userId,
+      account = actor,
+    ) =>
       env.app.handle(
         new Request(`http://localhost/members${path}`, {
           method,
           headers: {
             'x-auth-user-id': actor,
+            'x-auth-account-id': account,
+            'x-auth-kids-context': 'student',
             'x-consumer-id': 'member-shell',
             'content-type': 'application/json',
           },
@@ -164,7 +172,7 @@ describe('material and watching are distinct section criteria', () => {
           await request(`/courses/${course.slug}/lessons/${lessonId}`)
         ).json()) as LessonDetailView
       ).sectionProgress?.completed
-    const record = (
+    const record = async (
       itemId: string,
       attachmentId: string,
       actor = userId,
@@ -173,12 +181,31 @@ describe('material and watching are distinct section criteria', () => {
       expectedStorageRefHash = createHash('sha256')
         .update(attachmentId === optionalAttachmentId ? 'r2priv:outro.pdf' : 'r2priv:arquivo.pdf')
         .digest('hex'),
-    ) =>
-      request(
+    ) => {
+      const resolution = await request(
+        `/courses/${course.slug}/lessons/${lessonId}/attachments/${attachmentId}/resolve`,
+        'GET',
+        undefined,
+        actor,
+        account,
+      )
+      if (resolution.status !== 200) return resolution
+      const { readReceipt } = await resolution.json()
+      return request(
         '/internal/material-downloads',
         'POST',
         {
-          actor: { userId: actor, accountId: account },
+          actor: {
+            kind: 'learner_profile',
+            actor: {
+              userId: account,
+              profileId: actor,
+              sessionId: '00000000-0000-4000-8000-0000000051d1',
+            },
+            sessionExpiresAt: '2026-06-02T13:00:00.000Z',
+          },
+          requesterAccountId: account,
+          readReceipt,
           courseSlug: course.slug,
           lessonId,
           blockId: materialsId,
@@ -188,12 +215,17 @@ describe('material and watching are distinct section criteria', () => {
           expectedStorageRefHash,
         },
         actor,
+        account,
       )
+    }
     expect(await progress()).toBe(0)
     expect((await record(optionalId, optionalAttachmentId)).status).toBe(200)
     expect(
       (
-        await env.learningRepository.getProgress({ userId, accountId: userId }, lessonId)
+        await env.learningRepository.getProgress(
+          { userId, subjectKind: 'adult_account' as const, accountId: userId },
+          lessonId,
+        )
       ).blocks.find((block) => block.blockId === materialsId),
     ).toBeUndefined()
     expect(await progress()).toBe(0)
@@ -209,7 +241,10 @@ describe('material and watching are distinct section criteria', () => {
     expect((await record(requiredId, attachmentId, sibling, userId)).status).toBe(200)
     expect(
       (
-        await env.learningRepository.getProgress({ userId, accountId: userId }, lessonId)
+        await env.learningRepository.getProgress(
+          { userId, subjectKind: 'adult_account' as const, accountId: userId },
+          lessonId,
+        )
       ).blocks.find((block) => block.blockId === materialsId),
     ).toBeUndefined()
     expect((await record(requiredId, attachmentId)).status).toBe(200)
@@ -220,9 +255,9 @@ describe('material and watching are distinct section criteria', () => {
       'PUT',
       {
         revision,
-        answers: { videoDuration: 100, videoRanges: ['0:90'] },
+        answers: { videoDuration: 100, videoRanges: ['0:95'] },
         hintsUsed: 0,
-        positionSeconds: 90,
+        positionSeconds: 95,
       },
     )
     expect(watched.status).toBe(200)
@@ -243,12 +278,14 @@ describe('material and watching are distinct section criteria', () => {
       expect((await ctx.complete()).status).toBe(200)
     }
   })
-  test('a new isolated video requires 90% played, including after reopening', async () => {
+  test('a new isolated video requires 95% played, including after reopening', async () => {
     const ctx = setup(false)
     expect((await ctx.save({ videoDuration: 100, videoRanges: ['90:100'] })).status).toBe(200)
     expect((await ctx.read()).sectionProgress?.completed).toBe(0)
     expect((await ctx.complete()).status).not.toBe(200)
-    expect((await ctx.save({ videoDuration: 100, videoRanges: ['0:80'] })).status).toBe(200)
+    expect((await ctx.save({ videoDuration: 100, videoRanges: ['0:84'] })).status).toBe(200)
+    expect((await ctx.read()).sectionProgress?.completed).toBe(0)
+    expect((await ctx.save({ videoDuration: 100, videoRanges: ['84:85'] })).status).toBe(200)
     expect((await ctx.read()).sectionProgress?.completed).toBe(1)
     expect((await ctx.complete()).status).toBe(200)
   })

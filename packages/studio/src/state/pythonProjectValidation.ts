@@ -9,6 +9,7 @@ import { hasRegionalPintaReference } from '../core/pintaRegionalReference'
 import { isDocumentRecord } from '../core/projectDocument'
 import {
   assertProjectContentPreserved,
+  assertProjectMultiplayerFormat,
   ProjectDocumentError,
   ProjectTooLargeError,
 } from '../core/projectDocumentGuards'
@@ -40,6 +41,7 @@ export async function refinePythonProjectDocument(
     regionalMaterials?: PintaRegionalProjectAdmissions
   } = {},
 ): Promise<PythonProjectDocument> {
+  assertProjectMultiplayerFormat(raw)
   const document = StudioProjectDocumentSchema.parse(raw)
   if (document.programmingLanguage !== 'python' || (options.kind && document.kind !== options.kind))
     throw new ProjectDocumentError(
@@ -68,6 +70,10 @@ export async function refinePythonProjectDocument(
     )
   }
   await assertScene3DAssets(assets)
+  if (project.multiplayer) {
+    const { assertMultiplayerRecord } = await import('../core/multiplayerProject')
+    await assertMultiplayerRecord(project.multiplayer)
+  }
   const issue = pythonProjectLayoutIssue(project)
   if (issue?.code === 'too-large') throw new ProjectTooLargeError(issue.message)
   if (issue) throw new ProjectDocumentError(issue.code, issue.message)

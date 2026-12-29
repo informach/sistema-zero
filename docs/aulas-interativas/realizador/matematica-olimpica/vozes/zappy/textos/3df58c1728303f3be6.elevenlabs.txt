@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma balança de dois pratos tem três pesos: 1 kg, 3 kg e 9 kg. Eles podem ir nos dois pratos. Mostre que dá para medir qualquer número inteiro de quilos de 1 até 13.

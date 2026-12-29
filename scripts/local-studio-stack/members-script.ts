@@ -2,7 +2,7 @@
 import './preflight.mjs'
 /**
  * Roda um script canônico de packages/members/scripts com a env local do Members.
- *   bun --no-env-file scripts/local-studio-stack/members-script.ts bootstrap-kids-journey.ts initialize --confirm-rollout-order
+ *   bun --no-env-file scripts/local-studio-stack/members-script.ts publish-course.ts --help
  */
 import { join } from 'node:path'
 import { childEnv, ROOT, readSecrets, run, serviceEnv } from './lib'

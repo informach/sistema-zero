@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { PINTA_MAX_READ_FORMAT_VERSION } from '@sistemazero/core/creations'
 // O CSS do Molda (tokens + @theme que GERA as utilitárias mld-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — mesmo gotcha do
@@ -11,24 +12,43 @@ import type {
 } from '@sistemazero/molda'
 import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
-import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
-import { RefreshCw } from 'lucide-react'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { concluirMolda } from '../../lib/arquipelago-molda'
-import { type CreationsCloud, createCreationsCloud } from '../../lib/creations-cloud'
+import {
+  creationSourceFromServer,
+  creationsCloudFor,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
+import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
+import { createInventorPintaSketches } from '../../lib/inventor-pinta-sketches'
 import {
   createCloudMirroredMoldaPersistence,
   type MoldaPersistenceLike,
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
+import { createStudioGameMarks, MOLDA_MODEL_MARKS_API } from '../../lib/studio-game-marks'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
+import { ExploradorHostDaFerramenta } from './explorador-host'
+import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
+import { inventorVoiceInput } from './inventor-host'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
-import { PensaMissionBlocked } from './pensa-mission-blocked'
+import {
+  enderecoDoPlano,
+  FerramentaNaoAbriu,
+  MissaoDeOutraPessoa,
+  MissaoNaoAbriu,
+} from './nao-abriu'
 import { usePintaAccount } from './pinta-account-scope'
+import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -36,6 +56,7 @@ import {
   usePensaMissionOutline,
   usePensaMissionSession,
 } from './use-pensa-mission-session'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 // O pacote é client-only (zustand/WebGL/IndexedDB); carregamos DENTRO de um
 // effect (igual ao pinta-client) e o server renderiza só o placeholder.
@@ -58,15 +79,29 @@ const MOLDA_CLOUD_IDLE_MS = 5_000
 export function MoldaClient({
   viewerId,
   audience = 'kids',
+  frame = null,
+  hostBack = true,
+  band,
+  creationSource,
   studioAvailable,
   cenariosAvailable = false,
   toolAccess = null,
   narrationEnabled = false,
   onCompletionControlChange,
   initialModel,
+  voiceInputEnabled = false,
+  pintaAvailable = false,
+  authorNickname = null,
 }: {
   viewerId: string | null
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
+  /** `false` quando o host já mostra a seta de voltar por cima (o cabeçalho do Família). */
+  hostBack?: boolean
+  band?: AgeBand | null
   studioAvailable: boolean
   /** A oficina de cenários abre para esta pessoa (o members decide): a galeria ganha o atalho. */
   cenariosAvailable?: boolean
@@ -76,8 +111,22 @@ export function MoldaClient({
   toolAccess?: MoldaToolAccess | null
   narrationEnabled?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
+  /**
+   * O "Falar" do Registro da tela do Inventor: a página do Kids liga com a mesma régua dos outros
+   * usos (a fala ligada pelos pais no próprio perfil, fora da sessão de suporte). Padrão desligado.
+   */
+  voiceInputEnabled?: boolean
+  /** O Pinta abre para esta pessoa: a saída do Explorador quando o 3D não abre no aparelho. */
+  pintaAvailable?: boolean
+  /** O apelido público da sessão de perfil (autoria no Arquivo do Inventor); nunca o nome completo. */
+  authorNickname?: string | null
 }) {
   const paletteAccount = usePintaAccount(viewerId, audience)
+  const { presentation, controls: presentationControls } = useCreatorPresentationState({
+    viewerId: viewerId ?? null,
+    tool: 'molda',
+    band: band ?? (audience === 'adult' ? 'realizador' : null),
+  })
   const localNamespace = creatorStorageNamespace(viewerId, audience)
   const [mod, setMod] = useState<MoldaModule | null>(null)
   const [loadError, setLoadError] = useState(false)
@@ -114,6 +163,31 @@ export function MoldaClient({
   const loadRevision = useRef(0)
   const router = useRouter()
   const { setWorkspaceActive } = useFocusMode()
+  // A tela da Faísca: o "Me ajuda" na barra e, com a oficina aberta, sem o menu do Kids.
+  const [workspaceOpen, setWorkspaceOpen] = useState(false)
+  const { askHelp, ajuda } = useAjudaAoLado('molda', presentation?.band, workspaceOpen, viewerId)
+  // Os arquivos que o responsável mandou pela aba "Criações" do Família: a galeria importa como
+  // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
+  const guardianInbox = useMemo(
+    () => (audience === 'kids' && viewerId ? quietGuardianInbox('molda', viewerId) : undefined),
+    [audience, viewerId],
+  )
+  // As marcas dos modelos (galeria "Meus modelos" da Faísca, 19/12/2026): o "Tirar daqui" esconde
+  // por 30 dias e o nome novo do responsável é aplicado aqui. Só o perfil da criança no Kids.
+  const modelMarks = useMemo(
+    () =>
+      audience === 'kids' && viewerId
+        ? createStudioGameMarks({ viewerId, basePath: MOLDA_MODEL_MARKS_API })
+        : undefined,
+    [audience, viewerId],
+  )
+  const onWorkspaceChange = useCallback(
+    (active: boolean) => {
+      setWorkspaceActive(active)
+      setWorkspaceOpen(active)
+    },
+    [setWorkspaceActive],
+  )
   // O Molda SEGUE a plataforma (hoje só claro) — sem toggle próprio.
   // ⚠️ O tema escuro não existe nesta plataforma desde 11/09/2026: este valor era uma
   // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
@@ -164,6 +238,7 @@ export function MoldaClient({
     [accessKey],
   )
 
+  const source = creationSourceFromServer(creationSource)
   const loadMolda = useCallback(async () => {
     const revision = ++loadRevision.current
     const resetPaletteBridge = () => {
@@ -189,25 +264,28 @@ export function MoldaClient({
       const connectPalettes = (account: string | null) => {
         paletteBridgeCleanup.current?.()
         const pintaLocal = p.createPintaPersistence({ namespace: localNamespace })
-        const pintaCloud = viewerId
-          ? createCreationsCloud({
-              tool: 'pinta',
-              pintaPaletteWriteEnabled: !!account,
-              audience,
-              maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION,
-              viewerId,
-            })
-          : null
-        const mirroredPinta = pintaCloud
-          ? createCloudMirroredPintaPersistence({
-              local: pintaLocal,
-              cloud: pintaCloud,
-              viewerId: viewerId!,
-              localNamespace,
-              isAssetOpen: p.isPintaAssetOpen,
-              subscribeAssetOpenState: p.subscribePintaAssetOpenState,
-            })
-          : null
+        // An absent account scope means local use, never a downgrade to the legacy palette API.
+        const pintaCloud =
+          viewerId && account
+            ? creationsCloudFor(source, {
+                tool: 'pinta',
+                pintaPaletteWriteEnabled: true,
+                audience,
+                maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION,
+                viewerId,
+              })
+            : null
+        const mirroredPinta =
+          pintaCloud && viewerId
+            ? createCloudMirroredPintaPersistence({
+                local: pintaLocal,
+                cloud: pintaCloud,
+                viewerId,
+                localNamespace,
+                isAssetOpen: p.isPintaAssetOpen,
+                subscribeAssetOpenState: p.subscribePintaAssetOpenState,
+              })
+            : null
         const pintaPersistence = mirroredPinta ?? pintaLocal
         const sharedPalettes = p.createPaletteLibraryStore(pintaPersistence)
         const detachPalettes = sharedPalettes.getState().attachPersistence()
@@ -230,7 +308,7 @@ export function MoldaClient({
       if (viewerId) {
         // `viewerId` vai em toda chamada (`x-sz-viewer`): o BFF recusa se a sessão já
         // trocou de perfil (irmão que entrou no meio de um upload em voo).
-        const nextCloud = createCreationsCloud({
+        const nextCloud = creationsCloudFor(source, {
           tool: 'molda',
           maxFormatVersion: MOLDA_MAX_READ_VERSION,
           viewerId,
@@ -263,7 +341,7 @@ export function MoldaClient({
       resetPaletteBridge()
       setLoadError(true)
     }
-  }, [viewerId, localNamespace, audience])
+  }, [viewerId, localNamespace, audience, source])
 
   useEffect(() => {
     void loadMolda()
@@ -302,10 +380,50 @@ export function MoldaClient({
     }
   }, [persistence])
 
+  const planParts = useMemo(
+    () =>
+      (missionSession?.assetSlots ?? [])
+        .filter((item) => item.kind === 'model')
+        .map((item) => ({ id: item.id, name: item.name })),
+    [missionSession],
+  )
+  // A tela do Inventor (17/12/2026): o "Falar" do Registro (texto da criança, nunca a voz da
+  // plataforma) e o "Esboço do Pinta" (a galeria do Pinta do mesmo perfil). Só no Kids.
+  const renderVoiceInput = useMemo(
+    () =>
+      inventorVoiceInput(
+        viewerId,
+        audience === 'kids' && voiceInputEnabled,
+        'Molda: registro do meu modelo',
+      ),
+    [viewerId, audience, voiceInputEnabled],
+  )
+  const pintaSketches = useMemo(
+    () =>
+      audience === 'kids'
+        ? createInventorPintaSketches(localNamespace, {
+            // Os desenhos tirados da galeria do Pinta não aparecem (19/12/2026).
+            ...(viewerId ? { hidden: pintaHiddenDrawings(viewerId) } : {}),
+          })
+        : undefined,
+    [audience, localNamespace, viewerId],
+  )
   const adapter = useMemo<MoldaHostAdapter>(
     () => ({
       theme,
+      presentation,
+      presentationControls,
+      // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas da oficina.
+      renderPlatformListen: renderZappyPlatformListen,
       ...(paletteLibrary ? { paletteLibrary } : {}),
+      ...(guardianInbox ? { guardianInbox } : {}),
+      ...(modelMarks ? { modelMarks } : {}),
+      // O Plano do Construtor (proposta de 17/12/2026): os modelos que a missão do Pensa pediu ao
+      // Molda. Fora de uma missão, a criança cria a lista na própria tela.
+      ...(planParts.length ? { planParts } : {}),
+      ...(renderVoiceInput ? { renderVoiceInput } : {}),
+      ...(authorNickname ? { authorNickname } : {}),
+      ...(pintaSketches ? { pintaSketches } : {}),
       studioOwned: studioAvailable,
       onOpenStudio: () => router.push('/estudio'),
       ...(cenariosAvailable ? { onOpenCenarios: () => router.push('/molda/cenarios') } : {}),
@@ -355,7 +473,12 @@ export function MoldaClient({
     // ⚠️ `theme` saiu do dep array: ele virou constante quando o tema escuro deixou de existir
     // nesta plataforma (o hook que o calculava era código morto).
     [
+      guardianInbox,
+      modelMarks,
+      planParts,
       studioAvailable,
+      presentation,
+      presentationControls,
       cenariosAvailable,
       router,
       initialAssetId,
@@ -363,12 +486,21 @@ export function MoldaClient({
       stableAccess,
       localNamespace,
       paletteLibrary,
+      renderVoiceInput,
+      authorNickname,
+      pintaSketches,
     ],
   )
 
   // O selo "Guardado na sua conta", a seta da galeria e o sinal da conta ficam na
   // barra do Molda. O menu lateral é da alça do shell Kids (`hostChrome.menu` é null).
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome: hostChrome, announcement } = useHostChrome({
+    cloud,
+    syncing,
+    askHelp,
+    frame,
+    hostBack,
+  })
 
   return (
     // ⚠️ A moldura é COMPARTILHADA com o `loading.tsx` da rota (ver
@@ -377,83 +509,69 @@ export function MoldaClient({
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
       {loadError ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Molda.</p>
-            <button
-              type="button"
-              onClick={() => void loadMolda()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <FerramentaNaoAbriu ferramenta="molda" tentarDeNovo={() => void loadMolda()} />
       ) : mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Molda…" />
+        <EmbeddedAppLoadingBody label="Carregando o Molda…" ferramenta="molda" />
       ) : taskId && handoff.status !== 'success' ? (
-        <div className="grid flex-1 place-content-center gap-4 p-6">
-          <p role="status">{handoff.error ?? 'Buscando o Guia do Pensa…'}</p>
-          {handoff.status === 'error' ? (
-            <button
-              type="button"
-              onClick={handoff.retry}
-              className="min-h-11 rounded-xl border px-4 font-bold"
-            >
-              Tentar novamente
-            </button>
-          ) : null}
-        </div>
+        handoff.status === 'error' ? (
+          <MissaoNaoAbriu motivo={handoff.error} tentarDeNovo={handoff.retry} />
+        ) : (
+          <EsperaDaFaixa ferramenta="pensa" frase="Buscando o seu plano" />
+        )
       ) : handoff.data && !canOpenPensaMission(handoff.data) ? (
         // A missão é de quem programa (ou de outra artista que já começou): sem o guia e sem
         // concluir, com o caminho de volta ao plano.
-        <PensaMissionBlocked
-          reason={handoff.data.availability.message}
-          onBackToPlan={() =>
-            router.push(`/pensa?plano=${encodeURIComponent(handoff.data!.project.id)}`)
-          }
+        <MissaoDeOutraPessoa
+          motivo={handoff.data.availability.message}
+          aoVoltar={() => router.push(enderecoDoPlano(handoff.data?.project.id))}
         />
       ) : (
         <>
           {/* A região viva do selo fica no HOST (sempre montada; só offline/erro falam). */}
           <HostChromeAnnouncer text={announcement} />
-          {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou uma faixa embaixo, na tela
-              estreita): nunca cobre as ferramentas, o palco nem Peças e propriedades, que
-              encolhem juntos no espaço que sobra. */}
-          <PensaMissionLayout
-            panel={
-              missionSession && persistence ? (
-                <MoldaMissionGuide
-                  session={missionSession}
-                  persistence={persistence}
-                  onOpenAsset={(assetId) =>
-                    setOpenRequest((current) => ({ assetId, revision: current.revision + 1 }))
-                  }
-                  hasOpenCreation={async () => {
-                    const gallery: MoldaGuidePersistence = persistence
-                    const all = gallery.listSummaries
-                      ? await gallery.listSummaries()
-                      : await gallery.loadAll()
-                    return all.some((asset) => mod.isMoldaAssetOpen(asset.id))
-                  }}
-                />
-              ) : null
-            }
-          >
-            {/* O wrapper dá ao `h-full` do Molda uma altura definida. ⚠️ O Provider vem do MESMO
-                módulo do `import()` que montou o app: dois módulos seriam dois contextos. */}
-            <div className="flex min-h-0 flex-1 flex-col">
-              <mod.MoldaHostChromeProvider value={hostChrome}>
-                <mod.MoldaApp
-                  onCompletionControlChange={registerControl}
-                  key={openRequest.revision}
-                  adapter={adapter}
-                  onWorkspaceChange={setWorkspaceActive}
-                  {...(persistence ? { persistence } : {})}
-                />
-              </mod.MoldaHostChromeProvider>
-            </div>
-          </PensaMissionLayout>
+          {/* O wrapper dá ao `h-full` do Molda uma altura definida. ⚠️ O Provider vem do MESMO
+              módulo do `import()` que montou o app: dois módulos seriam dois contextos. */}
+          <div className="flex min-h-0 flex-1 flex-col">
+            <ExploradorHostDaFerramenta
+              viewerId={viewerId}
+              enabled={audience === 'kids'}
+              voice={voiceInputEnabled}
+              context="Molda: o nome do meu modelo"
+              pinta={pintaAvailable}
+            >
+              <ComAjudaAoLado ajuda={ajuda}>
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <mod.MoldaHostChromeProvider value={hostChrome}>
+                    <mod.MoldaApp
+                      onCompletionControlChange={registerControl}
+                      key={openRequest.revision}
+                      adapter={adapter}
+                      onWorkspaceChange={onWorkspaceChange}
+                      {...(persistence ? { persistence } : {})}
+                    />
+                  </mod.MoldaHostChromeProvider>
+                </div>
+                {missionSession && persistence ? (
+                  <CreatorPresentationProvider value={presentation ?? null}>
+                    <MoldaMissionGuide
+                      session={missionSession}
+                      persistence={persistence}
+                      onOpenAsset={(assetId) =>
+                        setOpenRequest((current) => ({ assetId, revision: current.revision + 1 }))
+                      }
+                      hasOpenCreation={async () => {
+                        const gallery: MoldaGuidePersistence = persistence
+                        const all = gallery.listSummaries
+                          ? await gallery.listSummaries()
+                          : await gallery.loadAll()
+                        return all.some((asset) => mod.isMoldaAssetOpen(asset.id))
+                      }}
+                    />
+                  </CreatorPresentationProvider>
+                ) : null}
+              </ComAjudaAoLado>
+            </ExploradorHostDaFerramenta>
+          </div>
         </>
       )}
     </div>

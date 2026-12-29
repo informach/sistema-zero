@@ -14,15 +14,15 @@ Você quer ver seu filho participando das próprias decisões: escolhendo por on
 
 Na hora de guardar os brinquedos, o começo ainda depende de você indicar a primeira parte. Escolher uma caixa ou um tipo de brinquedo já ajuda vocês a começar juntos. Escolher um material de desenho também costuma pedir sua decisão.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -37,7 +37,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ele participe das decisões.
 
@@ -45,9 +45,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -61,15 +61,15 @@ Você quer que uma tentativa difícil deixe espaço para sua filha continuar apr
 
 A queda de uma torre pode interromper uma brincadeira que ela estava fazendo. Uma pausa e ajuda para montar a base já abrem espaço para outra tentativa. A vontade de parar também aparece quando uma peça não encaixa de primeira.
 
-A ajuda por partes já abre espaço para ela participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
+A ajuda por partes já abre espaço para ela participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ela.
 
@@ -84,7 +84,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ela participe das decisões.
 
@@ -92,9 +92,9 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -108,15 +108,15 @@ Você quer que seu filho participe da busca por soluções: observe o que aconte
 
 Quando falta uma peça do modelo, continuar a montagem pede uma alternativa que ele ainda não encontra sozinho. Oferecer duas peças para experimentar já ajuda a encontrar uma possibilidade. Escolher outra cor para um desenho também costuma depender da sua ajuda.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A curiosidade sobre como as coisas funcionam oferece um ponto de partida: mudar uma instrução, observar o efeito e investigar por que aconteceu.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, uma regra liga duas coisas: estar com a chave e poder acender o farol. Seu filho monta essa condição com blocos e testa a aventura. O resultado aparece na tela, permitindo conferir quando a regra funciona e o que muda quando a condição não foi cumprida. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -131,7 +131,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ele participe das decisões.
 
@@ -139,9 +139,9 @@ O preço e as condições aparecem na próxima página para vocês conferirem se
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -155,15 +155,15 @@ Você quer dar mais espaço para sua filha mostrar o que pensa, explicar uma esc
 
 O pedido de ajuda na montagem chega antes de ela conseguir mostrar onde ficou difícil. Apontar a peça ou mostrar a tentativa já torna a ajuda mais fácil. Mostrar o que quer contar sobre um desenho também pede apoio.
 
-A ajuda por partes já abre espaço para ela participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
+A ajuda por partes já abre espaço para ela participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ela.
 
@@ -178,7 +178,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ela participe das decisões.
 
@@ -186,9 +186,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -202,15 +202,15 @@ Você quer que seu filho participe mais dos preparativos e combinados, entendend
 
 Na preparação para sair, cada etapa ainda costuma depender de um lembrete seu. Uma sequência curta já ajuda seu filho a participar de uma parte da preparação. Separar papel e lápis para desenhar também costuma pedir lembretes.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de fazer algo com você oferece um ponto de partida: compartilhar a criação e deixar escolhas com ele enquanto vocês acompanham o resultado.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Para acender o farol da aventura, o personagem precisa estar com a chave. Seu filho organiza e testa essa regra em blocos. Se o farol não acender, há uma condição para conferir antes de continuar: a chave já foi pega? O projeto dá um motivo concreto para checar uma etapa. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -225,7 +225,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ele participe das decisões.
 
@@ -233,9 +233,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -249,13 +249,13 @@ Há mais para conhecer na rotina de vocês antes de concentrar a atenção em um
 
 Um caminho guiado pode tornar as tentativas visíveis: o que ela quis fazer, o que experimentou e onde pediu ajuda. Assim, vocês têm algo concreto para acompanhar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 Como os interesses dela ainda estão sendo descobertos, vale olhar possibilidades juntos e ouvir o que teria vontade de experimentar. Essa escolha faz parte da decisão.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Um objetivo da Chave do Farol é levar o personagem até uma chave. Com a orientação da aula, vocês podem observar como ela participa ao montar e testar uma parte desse caminho. A própria tentativa mostra se quer escolher instruções, ver o resultado ou pedir ajuda. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ela.
 
@@ -270,7 +270,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ela participe das decisões.
 
@@ -278,9 +278,9 @@ Vale mostrar a aventura e os exemplos da próxima página a ela e ouvir o que te
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
+Conheça o Desafio e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -294,15 +294,15 @@ Você quer ver seu filho participando das próprias decisões: escolhendo por on
 
 Na hora do dever, começar ainda depende de você indicar uma questão. Escolher a primeira questão junto já ajuda a seguir por um tempo. O começo da arrumação do quarto também costuma depender da sua orientação.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir.
 
@@ -317,7 +317,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -325,9 +325,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -341,15 +341,15 @@ Você quer que uma tentativa difícil deixe espaço para sua filha continuar apr
 
 Quando a montagem não fica de pé, ela costuma largar as peças e querer parar. Uma pausa e ajuda para olhar a base abrem espaço para outra tentativa. Voltar a uma questão da escola depois de errar também costuma ser difícil.
 
-A ajuda por partes já abre espaço para ela participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
+A ajuda por partes já abre espaço para ela participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar.
 
@@ -364,7 +364,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -372,9 +372,9 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -388,15 +388,15 @@ Você quer que seu filho participe da busca por soluções: observe o que aconte
 
 Na escola, acompanhar um exemplo e usar a mesma ideia num exercício diferente ainda são passos que pedem ajudas diferentes. Vocês já encontraram uma pista útil: comparar o que mudou entre as questões. Procurar uma alternativa para um ingrediente que faltou também pede sua ajuda.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A curiosidade sobre como as coisas funcionam oferece um ponto de partida: mudar uma instrução, observar o efeito e investigar por que aconteceu.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, uma regra liga duas coisas: estar com a chave e poder acender o farol. Seu filho monta essa condição com blocos e testa a aventura. O resultado aparece na tela, permitindo conferir quando a regra funciona e o que muda quando a condição não foi cumprida.
 
@@ -411,7 +411,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -419,9 +419,9 @@ O preço e as condições aparecem na próxima página para vocês conferirem se
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -435,15 +435,15 @@ Você quer dar mais espaço para sua filha mostrar o que pensa, explicar uma esc
 
 Ao ensinar uma brincadeira, organizar a explicação das regras ainda pede sua participação. Demonstrar uma jogada ajuda sua filha a explicar a brincadeira. Mostrar onde ficou uma dúvida no dever também costuma pedir apoio.
 
-A ajuda por partes já abre espaço para ela participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
+A ajuda por partes já abre espaço para ela participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa.
 
@@ -458,7 +458,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -466,9 +466,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -482,15 +482,15 @@ Você quer que seu filho participe mais dos preparativos e combinados, entendend
 
 Conferir os materiais da mochila ainda depende de você lembrar o que vai ser usado. Uma lista curta ou uma conferência juntos ajuda a participação dele. A preparação para um passeio ou uma atividade escolhida também exige lembretes.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de fazer algo com você oferece um ponto de partida: compartilhar a criação e deixar escolhas com ele enquanto vocês acompanham o resultado.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Para acender o farol da aventura, o personagem precisa estar com a chave. Seu filho organiza e testa essa regra em blocos. Se o farol não acender, há uma condição para conferir antes de continuar: a chave já foi pega? O projeto dá um motivo concreto para checar uma etapa.
 
@@ -505,7 +505,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -513,9 +513,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -529,13 +529,13 @@ Há mais para conhecer na rotina de vocês antes de concentrar a atenção em um
 
 Um caminho guiado pode tornar as tentativas visíveis: o que ela quis fazer, o que experimentou e onde pediu ajuda. Assim, vocês têm algo concreto para acompanhar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 Como os interesses dela ainda estão sendo descobertos, vale olhar possibilidades juntos e ouvir o que teria vontade de experimentar. Essa escolha faz parte da decisão.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Um objetivo da Chave do Farol é levar o personagem até uma chave. Com a orientação da aula, vocês podem observar como ela participa ao montar e testar uma parte desse caminho. A própria tentativa mostra se quer escolher instruções, ver o resultado ou pedir ajuda.
 
@@ -550,7 +550,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -558,9 +558,9 @@ Vale mostrar a aventura e os exemplos da próxima página a ela e ouvir o que te
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
+Conheça o Desafio e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -574,15 +574,15 @@ Você quer ver seu filho participando das próprias decisões: escolhendo por on
 
 O trabalho da escola chega com um objetivo, mas escolher por onde começar ainda pede sua ajuda. Combinar a primeira etapa já ajuda seu filho a seguir por um tempo. Organizar o começo de um programa com amigos também costuma depender de outra pessoa.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir.
 
@@ -597,7 +597,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -605,9 +605,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -621,15 +621,15 @@ Você quer que uma tentativa difícil deixe espaço para sua filha continuar apr
 
 Quando o vídeo fica diferente do que imaginava, ela tende a deixar a edição de lado. Olhar um trecho curto e testar um ajuste ajuda a retomar o vídeo. Retomar um trabalho escolar depois de uma correção também pede apoio.
 
-A ajuda por partes já abre espaço para ela participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
+A ajuda por partes já abre espaço para ela participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar.
 
@@ -644,7 +644,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -652,9 +652,9 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -668,15 +668,15 @@ Você quer que seu filho participe da busca por soluções: observe o que aconte
 
 A resolução vista na aula ajuda, mas usar o raciocínio num problema com outros dados ainda pede apoio. Comparar o pedido do problema com o exemplo já ajuda a orientar a resolução. Comparar preço e quantidade numa compra também pede ajuda para organizar o raciocínio.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A curiosidade sobre como as coisas funcionam oferece um ponto de partida: mudar uma instrução, observar o efeito e investigar por que aconteceu.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, uma regra liga duas coisas: estar com a chave e poder acender o farol. Seu filho monta essa condição com blocos e testa a aventura. O resultado aparece na tela, permitindo conferir quando a regra funciona e o que muda quando a condição não foi cumprida.
 
@@ -691,7 +691,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -699,9 +699,9 @@ O preço e as condições aparecem na próxima página para vocês conferirem se
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -715,15 +715,15 @@ Você quer dar mais espaço para sua filha mostrar o que pensa, explicar uma esc
 
 Nas combinações em família, dizer que não gostou vem antes de conseguir explicar o que prefere. Mostrar uma opção e explicar o motivo já ajuda vocês a combinar o programa. Explicar uma proposta num trabalho em grupo também costuma pedir apoio.
 
-A ajuda por partes já abre espaço para ela participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
+A ajuda por partes já abre espaço para ela participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa.
 
@@ -738,7 +738,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -746,9 +746,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -762,15 +762,15 @@ Você quer que seu filho participe mais dos preparativos e combinados, entendend
 
 Preparar-se para uma atividade que ele escolheu ainda costuma depender de lembretes sobre horário e material. Anotar o horário e usar uma lista curta ajuda a participação dele. Acompanhar o prazo de um trabalho escolar também costuma depender de lembretes.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de fazer algo com você oferece um ponto de partida: compartilhar a criação e deixar escolhas com ele enquanto vocês acompanham o resultado.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Para acender o farol da aventura, o personagem precisa estar com a chave. Seu filho organiza e testa essa regra em blocos. Se o farol não acender, há uma condição para conferir antes de continuar: a chave já foi pega? O projeto dá um motivo concreto para checar uma etapa.
 
@@ -785,7 +785,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -793,9 +793,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -809,13 +809,13 @@ Há mais para conhecer na rotina de vocês antes de concentrar a atenção em um
 
 Um caminho guiado pode tornar as tentativas visíveis: o que ela quis fazer, o que experimentou e onde pediu ajuda. Assim, vocês têm algo concreto para acompanhar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 Como os interesses dela ainda estão sendo descobertos, vale olhar possibilidades juntos e ouvir o que teria vontade de experimentar. Essa escolha faz parte da decisão.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Um objetivo da Chave do Farol é levar o personagem até uma chave. Com a orientação da aula, vocês podem observar como ela participa ao montar e testar uma parte desse caminho. A própria tentativa mostra se quer escolher instruções, ver o resultado ou pedir ajuda.
 
@@ -830,7 +830,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -838,9 +838,9 @@ Vale mostrar a aventura e os exemplos da próxima página a ela e ouvir o que te
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
+Conheça o Desafio e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -856,13 +856,13 @@ Ela já participa bem das situações que vocês têm acompanhado. Há espaço p
 
 Ter um motivo que importa para ela já favorece a participação. Usar esse interesse para criar algo dá novas decisões para explorar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa.
 
@@ -877,7 +877,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -885,9 +885,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -901,15 +901,15 @@ Você quer que uma tentativa difícil deixe espaço para sua filha continuar apr
 
 Quando a montagem não fica de pé, ela costuma largar as peças e querer parar. Essa situação não costuma atrapalhar a rotina; a ideia é ampliar a participação que vocês desejam, sem transformá-la num problema. No dever consegue rever uma questão; isso aparece mais quando a montagem cai.
 
-A ajuda por partes já abre espaço para ela participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
+A ajuda por partes já abre espaço para ela participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar.
 
@@ -924,7 +924,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -932,9 +932,9 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -950,13 +950,13 @@ O trabalho da escola chega com um objetivo, mas escolher por onde começar ainda
 
 Ainda há espaço para observar que ajuda faz diferença. Começar por uma situação pequena, em que ele possa escolher e mostrar o que fez, oferece algo concreto para essa conversa.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir.
 
@@ -971,7 +971,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -979,9 +979,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -995,15 +995,15 @@ Você quer dar mais espaço para sua filha mostrar o que pensa, explicar uma esc
 
 Na escola, acompanhar um exemplo e usar a mesma ideia num exercício diferente ainda são passos que pedem ajudas diferentes. Você vê a conta sendo repetida, mas a explicação de por que usá-la ainda pede ajuda. Na receita ajuda a pensar numa alternativa; isso aparece mais nos exercícios. Para o próximo passo, podemos dar foco à comunicação em decisões que façam sentido para ela.
 
-Quando a orientação precisa ser repetida a cada vez, vale criar oportunidades de ela usar uma parte dela, observar o resultado e voltar a tentar com apoio. O treino precisa incluir essa participação.
+Quando a orientação precisa ser repetida a cada vez, vale criar oportunidades de ela usar uma parte dela, observar o resultado e voltar a tentar com apoio. A prática precisa incluir essa participação.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa.
 
@@ -1018,7 +1018,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1026,9 +1026,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -1042,15 +1042,15 @@ Você quer ver seu filho participando das próprias decisões: escolhendo por on
 
 Na hora de guardar os brinquedos, o começo ainda depende de você indicar a primeira parte. Você acaba guardando boa parte dos brinquedos. Em outros momentos, ele participa quando a ajuda é combinada e sobra uma parte para tentar.
 
-Assumir uma parte pode fazer a rotina andar naquele momento. Para treinar a habilidade, também precisamos reservar uma decisão ou tentativa que ele possa realizar, com a ajuda necessária.
+Assumir uma parte pode fazer a rotina andar naquele momento. Para praticar a habilidade, também precisamos reservar uma decisão ou tentativa que ele possa realizar, com a ajuda necessária.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -1065,7 +1065,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ele participe das decisões.
 
@@ -1073,9 +1073,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta
 
@@ -1089,15 +1089,15 @@ Você quer ver seu filho participando das próprias decisões: escolhendo por on
 
 Na hora de guardar os brinquedos, o começo ainda depende de você indicar a primeira parte. Você acaba guardando boa parte dos brinquedos. Escolher um material de desenho também costuma pedir sua decisão.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -1112,7 +1112,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, um responsável precisa permanecer ao lado, ler e acompanhar as orientações conforme necessário. Esse acompanhamento ainda precisa ser organizado na rotina de vocês antes da compra.
 
@@ -1120,7 +1120,7 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer o Desafio para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1136,15 +1136,15 @@ Você quer que uma tentativa difícil deixe espaço para sua filha continuar apr
 
 A queda de uma torre pode interromper uma brincadeira que ela estava fazendo. Uma pausa e ajuda para montar a base já abrem espaço para outra tentativa. A vontade de parar também aparece quando uma peça não encaixa de primeira.
 
-A ajuda por partes já abre espaço para ela participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
+A ajuda por partes já abre espaço para ela participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dela.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ela.
 
@@ -1159,7 +1159,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, um responsável precisa permanecer ao lado, ler e acompanhar as orientações conforme necessário. Esse acompanhamento ainda precisa ser organizado na rotina de vocês antes da compra.
 
@@ -1167,7 +1167,7 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer o Desafio para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1183,15 +1183,15 @@ Você quer que seu filho participe da busca por soluções: observe o que aconte
 
 A resolução vista na aula ajuda, mas usar o raciocínio num problema com outros dados ainda pede apoio. Comparar o pedido do problema com o exemplo já ajuda a orientar a resolução. Comparar preço e quantidade numa compra também pede ajuda para organizar o raciocínio.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A curiosidade sobre como as coisas funcionam oferece um ponto de partida: mudar uma instrução, observar o efeito e investigar por que aconteceu.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, uma regra liga duas coisas: estar com a chave e poder acender o farol. Seu filho monta essa condição com blocos e testa a aventura. O resultado aparece na tela, permitindo conferir quando a regra funciona e o que muda quando a condição não foi cumprida.
 
@@ -1206,7 +1206,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1214,7 +1214,7 @@ A necessidade de professor individual ao vivo que você procura não é atendida
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer o Desafio para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1230,15 +1230,15 @@ Você quer ver seu filho participando das próprias decisões: escolhendo por on
 
 Na hora do dever, começar ainda depende de você indicar uma questão. Escolher a primeira questão junto já ajuda a seguir por um tempo. O começo da arrumação do quarto também costuma depender da sua orientação.
 
-A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
+A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir.
 
@@ -1253,7 +1253,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1261,7 +1261,7 @@ O foco aqui é a prática de habilidades em projetos. A necessidade de correçã
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer o Desafio para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1279,13 +1279,13 @@ Preparar-se para uma atividade que ele escolheu ainda costuma depender de lembre
 
 Vocês já experimentaram ajudas diferentes. O próximo passo é observar qual delas permite que ele participe e quanto apoio precisa, usando tentativas pequenas que possam ser comparadas.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 Como os interesses dele ainda estão sendo descobertos, vale olhar possibilidades juntos e ouvir o que teria vontade de experimentar. Essa escolha faz parte da decisão.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Para acender o farol da aventura, o personagem precisa estar com a chave. Seu filho organiza e testa essa regra em blocos. Se o farol não acender, há uma condição para conferir antes de continuar: a chave já foi pega? O projeto dá um motivo concreto para checar uma etapa.
 
@@ -1300,7 +1300,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Ainda é preciso combinar quem poderá ajudar quando ele precisar. Organizar esse apoio faz parte da decisão.
 
@@ -1308,7 +1308,7 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer o Desafio para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1326,13 +1326,13 @@ Quando o vídeo fica diferente do que imaginava, ela tende a deixar a edição d
 
 Vocês já experimentaram ajudas diferentes. O próximo passo é observar qual delas permite que ela participe e quanto apoio precisa, usando tentativas pequenas que possam ser comparadas.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Sua filha cria A Chave do Farol em etapas guiadas, usando instruções em blocos.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar.
 
@@ -1347,7 +1347,7 @@ A mesma habilidade pode ser praticada nessas situações, retomando o raciocíni
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1355,8 +1355,8 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.
 
-Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
+Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer o Desafio
 
 Destino: /kids/desafio-primeiro-jogo/oferta

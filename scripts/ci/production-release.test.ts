@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import { kidsJourneyTargets, productionApplicationIds } from '../release/kids-journey-targets.mjs'
 import { createRailwayPorts, describeKidsJourneyRolloutFailure } from './kids-journey-rollout.mjs'
 import {
   productionCiJobs,
+  productionMultiplayerProofs,
+  qualifyProductionRelease,
   resolveProductionSource,
   runProductionRelease,
   selectInitialProductionApplications,
@@ -83,7 +86,7 @@ function github(
       }
     if (path.startsWith('/actions/runs/10/attempts/2/jobs?'))
       return {
-        total_count: 9,
+        total_count: productionCiJobs.length,
         jobs: productionCiJobs.map((name) => ({
           name,
           run_id: 10,
@@ -125,7 +128,7 @@ describe('approved promoted source, before provider access', () => {
       sha,
       approvedHead: headSha,
       tree,
-      ci: { run: 10, attempt: 2, passedJobs: 9 },
+      ci: { run: 10, attempt: 2, passedJobs: productionCiJobs.length },
       planArtifact: { id: 20, run: 30 },
     })
     expect(fixture.calls).toContain(
@@ -153,6 +156,9 @@ describe('approved promoted source, before provider access', () => {
   test.each([
     { differentTree: true },
     { failedJob: 'ci' },
+    { failedJob: 'studio-e2e-chromium-4' },
+    { failedJob: 'studio-e2e-firefox-1' },
+    { failedJob: 'studio-e2e-firefox-2' },
     { failedLatest: true },
     { wrongPlan: true },
   ])('closed-list discovery keeps all tree/CI/plan gates %j', async (options) => {
@@ -190,14 +196,14 @@ describe('approved promoted source, before provider access', () => {
       ),
     ).rejects.toThrow('Limite de paginação')
   })
-  test('binds all nine jobs to one successful CI attempt and the plan to the same internal PR', async () => {
+  test('binds every required job to one successful CI attempt and the plan to the same internal PR', async () => {
     const fixture = github()
     const result = await resolveProductionSource(sha, fixture.get)
     expect(result).toMatchObject({
       sha,
       approvedHead: headSha,
       tree,
-      ci: { run: 10, attempt: 2, passedJobs: 9 },
+      ci: { run: 10, attempt: 2, passedJobs: productionCiJobs.length },
       planArtifact: { id: 20, run: 30 },
     })
     expect(fixture.calls).toContain('/actions/runs/10/attempts/2/jobs?per_page=100&page=1')
@@ -272,13 +278,8 @@ function wave(
       order.push(`REMOVED-old-${service}`)
       if (options.failAuth && service === 'auth') throw new Error('old Auth still active')
     },
-    async remote(action: string) {
-      order.push(action)
-      return action === 'migrate'
-        ? { status: 'migrated' }
-        : action === 'initialize'
-          ? { status: 'already-published', version: 1 }
-          : { status: 'published', version: 1 }
+    async verifyActive() {
+      order.push('members-active')
     },
   }
   return {
@@ -549,16 +550,21 @@ describe('one production owner and canonical V1 barrier', () => {
     expect(inspected).toContain('arquipelago-api')
     expect(fixture.order).not.toContain('POST-api-gateway')
   })
-  test('Members/Auth retire and verify V1 before any app POST', async () => {
+  test('Members then Auth retire before any app POST, with no Kids bootstrap (lote FC2)', async () => {
     const fixture = wave()
     const result = await runProductionRelease(
       { sha, services: 'members,auth,admin', plan },
       fixture.ports,
     )
     expect(result.state).toBe('PRODUCTION_WAVE_PASSED')
+    expect(result.backendBarrier).toBe('deployed')
     expect(fixture.order.indexOf('native-off')).toBeLessThan(fixture.order.indexOf('iac-readonly'))
-    expect(fixture.order.indexOf('POST-members')).toBeLessThan(fixture.order.indexOf('initialize'))
-    expect(fixture.order.indexOf('REMOVED-old-auth')).toBeLessThan(fixture.order.indexOf('verify'))
+    expect(fixture.order.indexOf('REMOVED-old-members')).toBeLessThan(
+      fixture.order.indexOf('POST-auth'),
+    )
+    expect(fixture.order.indexOf('REMOVED-old-auth')).toBeLessThan(
+      fixture.order.indexOf('BACKEND_BARRIER_PASSED'),
+    )
     expect(fixture.order.indexOf('BACKEND_BARRIER_PASSED')).toBeLessThan(
       fixture.order.indexOf('POST-admin'),
     )
@@ -598,10 +604,16 @@ describe('one production owner and canonical V1 barrier', () => {
     ).rejects.toThrow()
     expect(fixture.order).not.toContain('POST-admin')
   })
-  test('app-only wave still verifies V1 without redeploying Members/Auth', async () => {
+  test('app-only wave still passes the readonly backend preflight without redeploying Members/Auth', async () => {
     const fixture = wave()
-    await runProductionRelease({ sha, services: 'admin', plan }, fixture.ports)
-    expect(fixture.order).toContain('verify')
+    const result = await runProductionRelease({ sha, services: 'admin', plan }, fixture.ports)
+    expect(result.backendBarrier).toBe('verified')
+    expect(fixture.order.indexOf('backend-ssh')).toBeLessThan(
+      fixture.order.indexOf('members-active'),
+    )
+    expect(fixture.order.indexOf('members-active')).toBeLessThan(
+      fixture.order.indexOf('BACKEND_BARRIER_PASSED'),
+    )
     expect(fixture.order).not.toContain('POST-members')
     expect(fixture.order).not.toContain('POST-auth')
   })
@@ -968,4 +980,202 @@ describe('apps reuse the real canonical deployment ports, without an SSH backend
     await expect(fixture.ports.deploy('admin')).rejects.toThrow('checkpoint')
     expect(fixture.mutations()).toBe(0)
   })
+})
+
+describe('MP-60: provas obrigatórias do Multiplayer na mesma tentativa', () => {
+  type Job = { name: string; run_id: number; status: string; conclusion: string | null }
+  const proofs = Object.keys(
+    productionMultiplayerProofs,
+  ) as (keyof typeof productionMultiplayerProofs)[]
+  function releaseFixture(
+    options: { missingProof?: keyof typeof productionMultiplayerProofs; job?: Partial<Job> } = {},
+  ) {
+    const missing = new Set<string>(
+      options.missingProof ? productionMultiplayerProofs[options.missingProof] : [],
+    )
+    return {
+      runId: 10,
+      jobs: productionCiJobs
+        .filter((name) => !missing.has(name))
+        .map((name) => ({ name, run_id: 10, status: 'completed', conclusion: 'success' }) as Job),
+    }
+  }
+
+  test('as sete provas do plano, cada uma com jobs reais do ci.yml', () => {
+    expect(proofs.sort()).toEqual(
+      [
+        'multiplayer-artifact-integrity',
+        'multiplayer-browser-matrix',
+        'multiplayer-contracts',
+        'multiplayer-kernel-parity',
+        'multiplayer-native-matrix',
+        'multiplayer-sql-rights',
+        'multiplayer-wss-recovery',
+      ].sort(),
+    )
+    const workflow = readFileSync(
+      new URL('../../.github/workflows/ci.yml', import.meta.url),
+      'utf8',
+    )
+    const localOs = /multiplayer-pacote-local:[\s\S]*?os: \[([^\]]+)\]/.exec(workflow)?.[1]
+    const localJobs = (localOs ?? '')
+      .split(',')
+      .map((os) => `multiplayer-pacote-local-${os.trim()}`)
+    for (const proof of proofs) {
+      expect(productionMultiplayerProofs[proof].length).toBeGreaterThan(0)
+      for (const job of productionMultiplayerProofs[proof]) {
+        expect(productionCiJobs).toContain(job)
+        const declared = workflow.includes(`\n    name: ${job}\n`) || localJobs.includes(job)
+        expect(declared).toBe(true)
+      }
+    }
+    // Os três sistemas do pacote local, nenhum a menos.
+    expect(localJobs).toHaveLength(3)
+    for (const job of localJobs) expect(productionCiJobs).toContain(job)
+  })
+
+  test('release com UI verde e paridade ausente não qualifica', () => {
+    expect(
+      qualifyProductionRelease(releaseFixture({ missingProof: 'multiplayer-kernel-parity' })),
+    ).toMatchObject({ allowed: false })
+  })
+
+  test('todas as provas verdes na mesma tentativa qualificam', () => {
+    expect(qualifyProductionRelease(releaseFixture())).toEqual({
+      allowed: true,
+      failedJobs: [],
+      missingProofs: [],
+    })
+  })
+
+  test.each(
+    proofs,
+  )('falha simulada da prova %s: ausente, reprovada, pulada, cancelada ou de outro run', (proof) => {
+    for (const job of productionMultiplayerProofs[proof]) {
+      const outcomes: ((entry: Job) => Job | null)[] = [
+        () => null,
+        (entry) => ({ ...entry, conclusion: 'failure' }),
+        (entry) => ({ ...entry, conclusion: 'skipped' }),
+        (entry) => ({ ...entry, conclusion: 'cancelled' }),
+        (entry) => ({ ...entry, status: 'in_progress', conclusion: null }),
+        (entry) => ({ ...entry, run_id: 11 }),
+      ]
+      for (const outcome of outcomes) {
+        const fixture = releaseFixture()
+        const jobs = fixture.jobs.flatMap((entry) => {
+          if (entry.name !== job) return [entry]
+          const changed = outcome(entry)
+          return changed ? [changed] : []
+        })
+        const result = qualifyProductionRelease({ runId: 10, jobs })
+        expect(result.allowed).toBe(false)
+        expect(result.failedJobs).toContain(job)
+        expect(result.missingProofs).toContain(proof)
+      }
+    }
+  })
+
+  test('job repetido no mesmo run não é prova', () => {
+    const fixture = releaseFixture()
+    const duplicated = fixture.jobs.find((entry) => entry.name === 'multiplayer-online-browser')
+    if (!duplicated) throw new Error('fixture')
+    expect(
+      qualifyProductionRelease({ runId: 10, jobs: [...fixture.jobs, duplicated] }),
+    ).toMatchObject({ allowed: false, missingProofs: ['multiplayer-browser-matrix'] })
+  })
+
+  test('o controller recusa a fonte com o nome da prova que falta', async () => {
+    await expect(
+      resolveProductionSource(sha, github({ failedJob: 'multiplayer-python-browser' }).get),
+    ).rejects.toThrow('multiplayer-browser-matrix')
+    await expect(
+      resolveProductionSource(
+        sha,
+        github({ failedJob: 'multiplayer-pacote-local-macos-latest' }).get,
+      ),
+    ).rejects.toThrow('multiplayer-native-matrix')
+  })
+})
+
+describe('MP-60: Multiplayer na lista fechada de produção, depois do Members', () => {
+  const multiplayerId = '33333333-3333-4333-8333-333333333333'
+
+  test('o id vem só da variável de repositório; ausente, o serviço fica fora da onda', () => {
+    expect(productionApplicationIds(env)).not.toHaveProperty('multiplayer')
+    expect(productionApplicationIds({ ...env, MULTIPLAYER_SERVICE_ID: '' })).not.toHaveProperty(
+      'multiplayer',
+    )
+    expect(
+      productionApplicationIds({ ...env, MULTIPLAYER_SERVICE_ID: multiplayerId }).multiplayer,
+    ).toBe(multiplayerId)
+    for (const wrong of ['nao-e-id', target.members])
+      expect(() => productionApplicationIds({ ...env, MULTIPLAYER_SERVICE_ID: wrong })).toThrow()
+    expect(() => selectProductionServices('multiplayer', ids)).toThrow('desconhecido')
+  })
+
+  test('Members e Auth retirados, depois o Multiplayer retirado, só então a borda e os apps', async () => {
+    const fixture = wave()
+    const withMultiplayer = productionApplicationIds({
+      ...env,
+      MULTIPLAYER_SERVICE_ID: multiplayerId,
+    })
+    const result = await runProductionRelease(
+      { sha, services: 'community-kids,api-gateway,multiplayer,members,auth', plan },
+      { ...fixture.ports, ids: withMultiplayer },
+    )
+    expect(result.state).toBe('PRODUCTION_WAVE_PASSED')
+    const at = (event: string) => fixture.order.indexOf(event)
+    expect(at('REMOVED-old-members')).toBeLessThan(at('POST-multiplayer'))
+    expect(at('BACKEND_BARRIER_PASSED')).toBeLessThan(at('POST-multiplayer'))
+    for (const app of ['api-gateway', 'community-kids'])
+      expect(at('REMOVED-old-multiplayer')).toBeLessThan(at(`POST-${app}`))
+    expect(fixture.order.filter((event) => event === 'POST-multiplayer')).toHaveLength(1)
+  })
+
+  test('Multiplayer que não se retira impede a borda e os apps', async () => {
+    const fixture = wave()
+    const retire = fixture.ports.backend.waitRetired
+    fixture.ports.backend.waitRetired = async (service) => {
+      await retire(service)
+      if (service === 'multiplayer') throw new Error('old multiplayer still active')
+    }
+    const withMultiplayer = productionApplicationIds({
+      ...env,
+      MULTIPLAYER_SERVICE_ID: multiplayerId,
+    })
+    await expect(
+      runProductionRelease(
+        { sha, services: 'members,auth,multiplayer,api-gateway', plan },
+        { ...fixture.ports, ids: withMultiplayer },
+      ),
+    ).rejects.toThrow('old multiplayer still active')
+    expect(fixture.order).not.toContain('POST-api-gateway')
+  })
+})
+
+test('a primeira publicação da plataforma exige ids de produção e seleção explícita', () => {
+  const id = 'b17a9c56-af5d-47d6-b931-b68270c9fd16'
+  const qualified = productionApplicationIds({
+    ...env,
+    PRODUCTION_PLATFORM_ID: id,
+    MULTIPLAYER_SERVICE_ID: id,
+  })
+  expect(() => productionApplicationIds({ ...env, PRODUCTION_PLATFORM_ID: id })).toThrow(
+    'divergente',
+  )
+  const services = selectProductionServices(
+    'members,auth,institutions,ai,multiplayer,escola',
+    qualified,
+  )
+  expect(selectInitialProductionApplications(false, services, false, true)).toEqual([
+    'institutions',
+    'ai',
+    'multiplayer',
+    'escola',
+  ])
+  expect(selectInitialProductionApplications(false, services, false, false)).toEqual([])
+  expect(() => selectInitialProductionApplications(false, ['community'], false, true)).toThrow(
+    'sem serviço',
+  )
+  expect(() => selectProductionServices('palco-gravacao', qualified)).toThrow('desconhecido')
 })

@@ -1,0 +1,2958 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-28T00:59:21.256Z",
+  "libraries": [
+    {
+      "id": "b44eacc8-6170-57f5-a4b4-0c3a91fc865a",
+      "slug": "matematica-construtor-avancado",
+      "title": "Matemática · Construtor · Avançado",
+      "profile": "construtor",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/b44eacc8-6170-57f5-a4b4-0c3a91fc865a/testar",
+      "files": [
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-01.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-02.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-03.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-04.json"
+      ],
+      "items": [
+        {
+          "key": "balancas-3",
+          "activityId": "4326cddb-c47a-58d7-a122-1787a2624eec",
+          "draftId": "551a9b41-c40d-51d8-bf2c-7ad80f75219b",
+          "draftVersion": 2,
+          "revisionId": "701bd68d-1a76-40e5-8393-ccfdfd8ba69b"
+        },
+        {
+          "key": "composicao-de-figuras-4",
+          "activityId": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+          "draftId": "c5bed0eb-cd7b-5eba-acc0-cba52a887780",
+          "draftVersion": 2,
+          "revisionId": "25f68dc6-e4f7-4f0d-868b-6be66dfbb3fe"
+        },
+        {
+          "key": "composicao-de-figuras-5",
+          "activityId": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+          "draftId": "becc1bc2-3a7a-597f-abf6-2e4d3b40c8e5",
+          "draftVersion": 2,
+          "revisionId": "44530417-79b1-4c19-b421-0bc19ab6b9b8"
+        },
+        {
+          "key": "contagem-inicial-5",
+          "activityId": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+          "draftId": "a482b283-389b-5c70-9a87-9c6c78450be7",
+          "draftVersion": 2,
+          "revisionId": "7ff0761c-5c24-4495-955e-deb356b5e39e"
+        },
+        {
+          "key": "investigacao.caminhos",
+          "activityId": "0705fce9-94a3-530d-aeaf-5801c75fca3e",
+          "draftId": "5a976eb1-c426-5302-b84f-f47fbe608470",
+          "draftVersion": 2,
+          "revisionId": "f239ec5d-98a6-4a53-9e99-ff81b00b4c66"
+        },
+        {
+          "key": "investigacao.composicao-de-figuras",
+          "activityId": "1833a256-1c66-52d7-b5b5-07686091894d",
+          "draftId": "87446934-0858-50a1-9398-ce2f744a9582",
+          "draftVersion": 2,
+          "revisionId": "eac504b4-553a-47c7-b137-712cc2f60e65"
+        },
+        {
+          "key": "investigacao.orientacao-espacial",
+          "activityId": "3cf5df91-88a3-5b5b-bf28-249ef28e1d86",
+          "draftId": "a84f4652-4c22-5f66-abc4-83c0d928069e",
+          "draftVersion": 3,
+          "revisionId": "82e0185e-3fd7-4fac-9fba-da9236c4ba48"
+        },
+        {
+          "key": "investigacao.padroes-iniciais",
+          "activityId": "aae18e84-f134-5ebf-bfc7-6f856db08437",
+          "draftId": "037c40d6-6458-5e6c-a53e-f566fb4e13ca",
+          "draftVersion": 3,
+          "revisionId": "aeda7f6c-ad05-4cfe-bfe0-8640afe4bfe9"
+        },
+        {
+          "key": "investigacao.tabelas",
+          "activityId": "8e8e38e9-626b-5688-b073-af30f68eb291",
+          "draftId": "23fc9374-538f-540d-93bb-02c7e4baa679",
+          "draftVersion": 2,
+          "revisionId": "13369534-31b4-4fe5-93a1-2a9ecd509e23"
+        },
+        {
+          "key": "orientacao-espacial-5",
+          "activityId": "a4caca11-fc22-5240-a311-492503dad973",
+          "draftId": "9249be68-b519-5ee1-ad0b-da6593c33dbb",
+          "draftVersion": 3,
+          "revisionId": "4046a165-be71-4c1f-ad19-324d7c866665"
+        },
+        {
+          "key": "padroes-iniciais-4",
+          "activityId": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+          "draftId": "202abcf0-452d-5579-98c2-128a57630065",
+          "draftVersion": 3,
+          "revisionId": "fd56bc75-9653-46c5-9d70-8adf046d49b7"
+        },
+        {
+          "key": "laboratorio.l05.contar-quadrados",
+          "activityId": "a619f04c-8cda-5d4b-b99c-ba1e7788934f",
+          "draftId": "048c3631-6099-5bd0-992f-63b34c8f4861",
+          "draftVersion": 1,
+          "revisionId": "44851cfa-42b6-47ed-a9e9-44e84779e4af"
+        },
+        {
+          "key": "laboratorio.l07.restricoes",
+          "activityId": "ac9fdde2-915d-566f-958b-16220c2758d2",
+          "draftId": "176a6951-8b49-570a-b0a4-8ae26ff2f6a7",
+          "draftVersion": 1,
+          "revisionId": "68303585-dd77-49ef-b1ab-48230547bc10"
+        },
+        {
+          "key": "laboratorio.l14.cruzar-e-julgar",
+          "activityId": "81cdd85c-9585-5955-ab1e-21019772666e",
+          "draftId": "d1ae1f26-c901-54a5-9674-8b1c2133e28d",
+          "draftVersion": 1,
+          "revisionId": "067943c9-dab9-41fd-9b96-71081af4da4f"
+        },
+        {
+          "key": "mo.construtor.decimal.advanced.1",
+          "activityId": "81b4a6e5-b203-5b86-91cc-8b081590c8b1",
+          "draftId": "8e5f6f6a-b8c9-52c6-a18b-c92ae83325a8",
+          "draftVersion": 3,
+          "revisionId": "d79b77a0-3478-4bdc-bef9-4cf6acf36544"
+        },
+        {
+          "key": "mo.construtor.decimal.advanced.2",
+          "activityId": "1221fe09-5c72-580b-8b27-7e546d04b13c",
+          "draftId": "d95731ab-aca4-5f6d-b7f3-c6ad3ba09d13",
+          "draftVersion": 3,
+          "revisionId": "4529f562-ab0e-449a-9285-6542485400e7"
+        },
+        {
+          "key": "mo.construtor.decimal.advanced.3",
+          "activityId": "37d9ab14-1afb-5ab3-a2fc-50b441a0c936",
+          "draftId": "905f0afc-846d-5b61-822b-8c5594f46c54",
+          "draftVersion": 3,
+          "revisionId": "f1986698-672b-4776-8897-55d984d7e6c4"
+        },
+        {
+          "key": "mo.construtor.decimal.advanced.4",
+          "activityId": "53f5e03d-baf1-5fc9-b6a5-5b0885c26165",
+          "draftId": "5449b4ca-eb75-5a9c-ab76-3963e515db26",
+          "draftVersion": 3,
+          "revisionId": "ccd34c30-ffbf-4009-9ffe-361a6ace4a74"
+        },
+        {
+          "key": "mo.construtor.igualdade.advanced.1",
+          "activityId": "04906368-f04b-5460-9fce-143e99b30c27",
+          "draftId": "024c1316-424e-55e3-88ad-cf95a25cd737",
+          "draftVersion": 3,
+          "revisionId": "71281dc6-9570-461b-acc7-d1848e2b34ae"
+        },
+        {
+          "key": "mo.construtor.igualdade.advanced.2",
+          "activityId": "b4cd9192-94e9-5548-b043-afe7e5624d29",
+          "draftId": "5927ae4d-2b7e-5d15-a42b-91668cb7d3be",
+          "draftVersion": 3,
+          "revisionId": "adf7f6ac-14eb-4c47-a92a-a0ef154cd3bc"
+        },
+        {
+          "key": "mo.construtor.igualdade.advanced.3",
+          "activityId": "2056473b-f4bb-584f-9f23-f71d2287067d",
+          "draftId": "1ce2e0b0-5075-5c29-a399-3842ae0c4a08",
+          "draftVersion": 3,
+          "revisionId": "d1df263b-3998-4b1c-aa97-47294334f7ba"
+        },
+        {
+          "key": "mo.construtor.igualdade.advanced.4",
+          "activityId": "61949b56-9ba5-53c3-8991-67d8ef68d424",
+          "draftId": "83adf370-6c4d-5229-aa5a-e17eb66aea44",
+          "draftVersion": 3,
+          "revisionId": "76148cab-66aa-4789-a5a0-c087b0133544"
+        },
+        {
+          "key": "mo.construtor.ciclo.advanced.1",
+          "activityId": "8e9607bc-5a27-571c-9169-a3c4f95f01a2",
+          "draftId": "ea918f0e-7b47-5cc8-8742-cb1a58c8b28f",
+          "draftVersion": 3,
+          "revisionId": "dac63e54-897b-483f-99a1-814ed7196259"
+        },
+        {
+          "key": "mo.construtor.ciclo.advanced.2",
+          "activityId": "b3005199-5341-5a71-bd26-890fb9403b78",
+          "draftId": "2196e2e0-edf4-5a57-adef-ca19cc5e45e7",
+          "draftVersion": 3,
+          "revisionId": "58f30f09-dd77-4767-9949-267543706f58"
+        },
+        {
+          "key": "mo.construtor.ciclo.advanced.3",
+          "activityId": "f0257f75-6da4-5ed4-8e5b-f44833591bd4",
+          "draftId": "f7ca3612-faee-50d8-acbd-ebf62bfd1a04",
+          "draftVersion": 3,
+          "revisionId": "4e822b21-bf9a-4784-b3a8-6a008be27aaa"
+        },
+        {
+          "key": "mo.construtor.ciclo.advanced.4",
+          "activityId": "7e7456bf-0c70-593f-9379-7a29fa94cf58",
+          "draftId": "086d7b9f-9c35-52f1-9eed-9d8c2fe2d9a9",
+          "draftVersion": 3,
+          "revisionId": "f6a63589-0887-45a9-bc62-d6f1cab353e9"
+        },
+        {
+          "key": "mo.construtor.fila.advanced.1",
+          "activityId": "4668040c-fe18-53d4-9f05-e3d58cd16f1f",
+          "draftId": "239fd60a-370d-55b5-8667-1016109ff547",
+          "draftVersion": 3,
+          "revisionId": "9e5e115f-d2f3-4c6a-adad-9703b102d579"
+        },
+        {
+          "key": "mo.construtor.relogio.advanced.1",
+          "activityId": "d6b023e2-1d85-5d03-b9b3-71960f48069b",
+          "draftId": "5c49fb9d-ba50-5e9b-a534-7744bfd6c8f1",
+          "draftVersion": 3,
+          "revisionId": "afbffae5-0a21-414b-942d-dcb15ba1d4cd"
+        },
+        {
+          "key": "mo.construtor.relogio.advanced.2",
+          "activityId": "698f21c1-d2c6-558b-9974-58322e917070",
+          "draftId": "ff053ed3-5428-5cd8-9cdd-905124edff36",
+          "draftVersion": 3,
+          "revisionId": "db514f83-6edd-4760-b31b-a3ea815721a4"
+        },
+        {
+          "key": "mo.construtor.relogio.advanced.3",
+          "activityId": "3e162558-f27c-5860-beb8-0de330895bf4",
+          "draftId": "5ddd89f3-a5ef-55b8-8fc0-29b33ec88e84",
+          "draftVersion": 3,
+          "revisionId": "557d9876-d9ed-4754-a543-77841608aed0"
+        },
+        {
+          "key": "mo.construtor.relogio.advanced.4",
+          "activityId": "e2cc3653-2562-522b-bbbe-69733554459f",
+          "draftId": "251070f2-cc84-57e4-9854-bb4310a4075f",
+          "draftVersion": 3,
+          "revisionId": "67ff0258-22de-451b-ae3c-520efef4e241"
+        },
+        {
+          "key": "mo.construtor.regua.advanced.1",
+          "activityId": "7aa5ba72-9efc-54b5-9353-3d55f96aa3e1",
+          "draftId": "15250730-6340-5a10-831d-def9bf2e849a",
+          "draftVersion": 3,
+          "revisionId": "3029056c-7461-40e8-aedb-6cae58d1e157"
+        },
+        {
+          "key": "mo.construtor.fracoes.advanced.1",
+          "activityId": "0e72997c-676c-5e5c-b327-35a357ae7e1c",
+          "draftId": "cb5dbe34-444d-5119-adb0-f9a7138f708e",
+          "draftVersion": 3,
+          "revisionId": "713b44cd-c846-4ff3-b2f4-2b6c762de98e"
+        },
+        {
+          "key": "mo.construtor.fracoes.advanced.2",
+          "activityId": "291c75c3-deba-59d7-8410-7594f89aa2cf",
+          "draftId": "94f4aafc-8557-50f8-bc45-92e99f69c320",
+          "draftVersion": 3,
+          "revisionId": "f87d3c3b-2042-4a9b-b3af-89ac7a3287f5"
+        },
+        {
+          "key": "mo.construtor.fracoes.advanced.3",
+          "activityId": "fa487069-c05b-5c5c-8710-0e3b83b939ed",
+          "draftId": "09b59b2a-acee-5ab2-8111-a6f8bdd3d1b7",
+          "draftVersion": 3,
+          "revisionId": "3ee4fc11-08c7-4359-813e-3f067d5775e6"
+        },
+        {
+          "key": "mo.construtor.fracoes.advanced.4",
+          "activityId": "65ffbfa2-3f01-5599-b4eb-4550654cd749",
+          "draftId": "17172d68-8f69-57bc-ac82-adfb48f863d5",
+          "draftVersion": 3,
+          "revisionId": "8cb060e3-10f5-4c97-9291-7e73455b2e0d"
+        },
+        {
+          "key": "mo.construtor.porcentagem.advanced.1",
+          "activityId": "3eed5f83-d0af-5fa0-a6bc-6148953fec74",
+          "draftId": "db992a03-44be-5473-b6fe-28983cbe5793",
+          "draftVersion": 3,
+          "revisionId": "0cf12519-8486-4135-9524-84064da9e969"
+        },
+        {
+          "key": "mo.construtor.proporcao.advanced.1",
+          "activityId": "0312e33e-bff8-54e0-8a84-0dc375692985",
+          "draftId": "622fd333-5cfb-5281-8479-38b075962bce",
+          "draftVersion": 3,
+          "revisionId": "a6a8dd5c-a88b-4454-852e-4f3d677e5d55"
+        },
+        {
+          "key": "mo.construtor.perimetro.advanced.1",
+          "activityId": "e6a3e5db-bbc0-5bc4-b20f-171177f7f671",
+          "draftId": "3665e250-3159-5249-a760-b90b68116b2e",
+          "draftVersion": 3,
+          "revisionId": "02172801-6241-4764-804f-d08053f4c713"
+        },
+        {
+          "key": "mo.construtor.perimetro.advanced.2",
+          "activityId": "b079235c-baa6-5159-adff-f80b7f1b2f66",
+          "draftId": "6808f910-72d5-5c14-a2da-4baa08adb85f",
+          "draftVersion": 3,
+          "revisionId": "fbf44b78-ffa6-4a65-a97d-e35b214f4bcd"
+        },
+        {
+          "key": "mo.construtor.perimetro.advanced.3",
+          "activityId": "26aa2e59-463f-5d25-87e7-4f21fb81f240",
+          "draftId": "6b48f711-57e4-5e5e-ba86-efc0bcbf9951",
+          "draftVersion": 3,
+          "revisionId": "6cd826ec-8e7b-45d3-9245-e0546eddacfd"
+        },
+        {
+          "key": "mo.construtor.perimetro.advanced.4",
+          "activityId": "c5a0f4d0-bd71-5239-bb20-4d5064537c9f",
+          "draftId": "dd44779f-b1aa-54cf-94f9-d7352505ba26",
+          "draftVersion": 3,
+          "revisionId": "fcd7a328-60b0-4841-a5bd-f9e5914fb144"
+        },
+        {
+          "key": "mo.construtor.area.advanced.1",
+          "activityId": "77cdd426-e73b-593b-96c1-50554f3ec6d5",
+          "draftId": "3afed5e9-26a8-5ece-9496-920fe00b93ff",
+          "draftVersion": 3,
+          "revisionId": "44a1a689-1802-4425-bd5a-943f9afe4a1b"
+        },
+        {
+          "key": "mo.construtor.cubos.advanced.1",
+          "activityId": "f55202d6-167e-532f-b8b8-02cf531d0dae",
+          "draftId": "e6b48970-a0d5-582c-86d0-e8c6fbd808a2",
+          "draftVersion": 3,
+          "revisionId": "623da90f-bdcb-4929-9c8e-8b5790687e68"
+        },
+        {
+          "key": "mo.construtor.transformacoes.advanced.1",
+          "activityId": "918b9010-85e9-5a7b-8d89-8aa70cac9be7",
+          "draftId": "71c61270-c7f8-5105-840c-85c2d134452d",
+          "draftVersion": 3,
+          "revisionId": "a7cb7423-3588-4ebd-98a9-26414952cd08"
+        },
+        {
+          "key": "mo.construtor.conjuntos.advanced.1",
+          "activityId": "d113a126-647a-5d83-9dc1-a6f9a64c367b",
+          "draftId": "101da317-a321-5e4d-8fbc-61012717c65f",
+          "draftVersion": 3,
+          "revisionId": "2755bb97-e4f1-4850-94bc-c1e2e9b2ac2c"
+        },
+        {
+          "key": "mo.construtor.conjuntos.advanced.2",
+          "activityId": "12857132-e72d-57be-a82c-ad5b8eea8efc",
+          "draftId": "5642e049-88b0-536a-a73f-59e43e13306a",
+          "draftVersion": 3,
+          "revisionId": "f517221b-0011-4410-b462-246ca2b68768"
+        },
+        {
+          "key": "mo.construtor.conjuntos.advanced.3",
+          "activityId": "f335d0f3-be29-5460-b9b9-6e5908b020fe",
+          "draftId": "ff368e3b-e2a5-5ee6-b29e-76da6466cdf2",
+          "draftVersion": 3,
+          "revisionId": "36a07031-e78c-4ffe-a316-c47b829359d9"
+        },
+        {
+          "key": "mo.construtor.conjuntos.advanced.4",
+          "activityId": "9d59897c-e7d0-5827-945e-b033b5f859ad",
+          "draftId": "1fefd602-e728-52ef-9308-54fe676a3d12",
+          "draftVersion": 3,
+          "revisionId": "7dfa362d-49f1-4f05-97f8-340486892c95"
+        },
+        {
+          "key": "mo.construtor.contagem.advanced.1",
+          "activityId": "19db8a58-ba74-520b-9782-b2e3a8e5e328",
+          "draftId": "59526163-62b9-5dd5-ad84-8ccc8cf7efc6",
+          "draftVersion": 3,
+          "revisionId": "d99920c1-3056-4186-9eb4-142433c835e6"
+        },
+        {
+          "key": "mo.construtor.contagem.advanced.2",
+          "activityId": "5f27683b-6ab4-582b-bda2-1f945a94f328",
+          "draftId": "b6358073-46cf-5e5d-a145-063d031bcf15",
+          "draftVersion": 3,
+          "revisionId": "e16d4ea1-790f-4614-a4fe-d4760484b9d5"
+        },
+        {
+          "key": "mo.construtor.contagem.advanced.3",
+          "activityId": "24258c46-c908-5cc2-9358-bfd8234b869f",
+          "draftId": "674740c6-25d9-538a-96f4-827287dcfb76",
+          "draftVersion": 3,
+          "revisionId": "340c6cea-980b-4a26-a734-ab635dcd9618"
+        },
+        {
+          "key": "mo.construtor.contagem.advanced.4",
+          "activityId": "69a84329-07a6-5db7-806c-e01830d61c4c",
+          "draftId": "e313ce13-97ff-5a33-ae31-56d5717f6115",
+          "draftVersion": 3,
+          "revisionId": "edad76bb-d7e0-4524-a541-c60117b92902"
+        },
+        {
+          "key": "mo.construtor.caminhos.advanced.1",
+          "activityId": "144993a8-973b-54d5-9cb4-320e0f2bef5f",
+          "draftId": "17596e5e-ec9b-54f1-a17f-08f71df8e56e",
+          "draftVersion": 3,
+          "revisionId": "a27c38c2-79cb-440c-ae24-39b5524bde00"
+        },
+        {
+          "key": "mo.construtor.caminhos.advanced.2",
+          "activityId": "e3dc4317-8dc5-5aa2-8e91-88760060fd7a",
+          "draftId": "ae94ae68-689e-5df3-ae0c-9155b852ec73",
+          "draftVersion": 3,
+          "revisionId": "2bb12f3f-9ea8-41d9-a61f-63e641df8893"
+        },
+        {
+          "key": "mo.construtor.caminhos.advanced.3",
+          "activityId": "08461f96-9a2e-5e2d-922f-38e47356117a",
+          "draftId": "187e16c0-967e-50a3-a9d4-f51ed7fc2482",
+          "draftVersion": 3,
+          "revisionId": "dbf0176e-11b8-4754-8e8a-63d5dcb59cf5"
+        },
+        {
+          "key": "mo.construtor.logica.advanced.1",
+          "activityId": "da33efd3-6a1e-57ee-9d7a-20426f49a245",
+          "draftId": "e04e47e1-8d26-5cfd-9aeb-e0b73d42af1f",
+          "draftVersion": 3,
+          "revisionId": "76ab44e5-ef23-4390-9d14-88bf6e9d813f"
+        },
+        {
+          "key": "mo.construtor.dados.advanced.1",
+          "activityId": "60a871c9-5eec-5de6-b4cf-bdc35c80ec51",
+          "draftId": "19e33917-4faf-541f-83d2-369fa0266f69",
+          "draftVersion": 3,
+          "revisionId": "436d1d83-c295-4c32-aa90-024a845f662a"
+        },
+        {
+          "key": "mo.construtor.dados.advanced.2",
+          "activityId": "d8d9f579-8f93-5fe5-9503-e913948b29c5",
+          "draftId": "ad21d42b-02c3-53a0-ae71-ac7c5dfb8d5e",
+          "draftVersion": 3,
+          "revisionId": "f6a1248c-1039-4fb4-989c-870ad5c11ce6"
+        },
+        {
+          "key": "mo.construtor.dados.advanced.3",
+          "activityId": "1d6abdf0-6a91-5da3-9a83-60ab6a222f2d",
+          "draftId": "1dc3a7d0-677f-50e2-b8c7-78c0b1eea46a",
+          "draftVersion": 3,
+          "revisionId": "d37a9c8b-21a3-425c-adb0-cec26b20b8fc"
+        },
+        {
+          "key": "mo.construtor.dados.advanced.4",
+          "activityId": "0a8ea2e5-15b4-5acb-9fd9-732da1c19140",
+          "draftId": "53fe6f6e-7778-5cc3-a24f-d0290cd2d3a0",
+          "draftVersion": 3,
+          "revisionId": "1e1a1c7b-4db7-4917-914a-b9bc5ba7601e"
+        },
+        {
+          "key": "mo.construtor.operacoes.advanced.1",
+          "activityId": "a70bc793-fb36-5ba4-9659-537d331d1f14",
+          "draftId": "cc957066-806e-5ed2-8e70-d1a4d29e5233",
+          "draftVersion": 3,
+          "revisionId": "55926b13-f52a-4705-93ca-66d7b37cbbe4"
+        },
+        {
+          "key": "mo.construtor.operacoes.advanced.2",
+          "activityId": "08c692b3-b00b-5d67-9d7d-4f297e469d26",
+          "draftId": "773680da-f417-5745-9db6-aa6996a6b824",
+          "draftVersion": 3,
+          "revisionId": "8c70b815-07db-4ae2-99e5-5342456b8aaf"
+        },
+        {
+          "key": "mo.construtor.operacoes.advanced.3",
+          "activityId": "49b0255c-8d04-529c-93af-ccfb725744ee",
+          "draftId": "c1c212e4-3d87-577e-b8bd-30cbb846c9b0",
+          "draftVersion": 3,
+          "revisionId": "3054ec71-2566-4408-93b0-2b76dee0614b"
+        },
+        {
+          "key": "mo.construtor.operacoes.advanced.4",
+          "activityId": "caad9567-3280-55ea-9278-65e112d0434f",
+          "draftId": "0a42afc8-4d3e-52cf-a785-8089e8a5c603",
+          "draftVersion": 3,
+          "revisionId": "919eb432-fe9e-45f8-8c60-1ebfde645d1a"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.advanced.1",
+          "activityId": "3fbd1aaf-de53-5cf5-b198-1fb296ee3332",
+          "draftId": "525e1640-5168-5798-a318-eb9f3a424bb9",
+          "draftVersion": 3,
+          "revisionId": "d4c601bb-b58f-421d-a50d-f669c0d444ad"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.advanced.1",
+          "activityId": "0259263b-f85f-54e8-81e7-ea9e96fd2b99",
+          "draftId": "15cdcf1d-f8d2-58da-bc26-2343565376b8",
+          "draftVersion": 3,
+          "revisionId": "2d8b8a87-fa14-496e-b1b4-ac9139a7b7c2"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.advanced.1",
+          "activityId": "99f42ade-3686-5564-af8e-36ff668ae0d9",
+          "draftId": "a7e8deb3-37ee-5894-8ca2-19a4a76cb5c0",
+          "draftVersion": 3,
+          "revisionId": "9922ff54-bf43-40e3-bc84-2a1b52ef829b"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.advanced.1",
+          "activityId": "c2f97bd5-0314-5aaf-8eec-30b1cfcef14c",
+          "draftId": "694bfff7-f7ba-53d4-b38d-7a126e4d776d",
+          "draftVersion": 3,
+          "revisionId": "b1fc8f20-75a5-438f-ae70-c713b1128a1b"
+        },
+        {
+          "key": "mo.construtor.calendario.advanced.1",
+          "activityId": "fdd0168d-b775-594e-b7fd-37566eece029",
+          "draftId": "f5d6755c-dba9-55c0-a008-27f74dcf5528",
+          "draftVersion": 3,
+          "revisionId": "641b21d5-b804-4d7a-9217-f380548e6e71"
+        },
+        {
+          "key": "mo.construtor.extremos.advanced.1",
+          "activityId": "db76e2b1-9772-58b8-aaa2-2fe152286a5f",
+          "draftId": "964804fd-a058-55c8-8cbe-7d54a5acbcd7",
+          "draftVersion": 3,
+          "revisionId": "e077d0f1-d289-47da-b255-e7a6ec236762"
+        },
+        {
+          "key": "mo.construtor.poligonos.advanced.1",
+          "activityId": "c45f65ec-debf-5aee-af0d-d95bd7754ed0",
+          "draftId": "bf74812c-cf0d-526b-921a-7fb2952476fc",
+          "draftVersion": 3,
+          "revisionId": "306defb7-86f6-468d-b40c-8c4170f15f33"
+        },
+        {
+          "key": "mo.construtor.gavetas.advanced.1",
+          "activityId": "91516c6b-231b-52dc-b822-e2e36ea947b1",
+          "draftId": "02989480-0ba2-5f2c-869a-e5bcc3d34db5",
+          "draftVersion": 3,
+          "revisionId": "7fb49053-dc12-4a15-894d-656cdf3cce1d"
+        },
+        {
+          "key": "mo.construtor.gavetas.advanced.2",
+          "activityId": "6b7932ed-48a7-5256-9956-0a194bd7eb5c",
+          "draftId": "7fcedee4-258e-5b53-9bce-b988d8131bc0",
+          "draftVersion": 3,
+          "revisionId": "b586abe9-315c-467a-bfbf-e102565eb082"
+        },
+        {
+          "key": "mo.construtor.gavetas.advanced.3",
+          "activityId": "7867de01-be6e-5518-8841-fb6107a72a0e",
+          "draftId": "fec9f5b3-67fc-5180-8045-ab30498aa00f",
+          "draftVersion": 3,
+          "revisionId": "b7329730-12ce-4dd9-9136-4ecf5421f3ed"
+        },
+        {
+          "key": "mo.construtor.gavetas.advanced.4",
+          "activityId": "b8709cc3-78ff-5878-af87-7ea8f24ec035",
+          "draftId": "c3204e4a-53e9-56f8-be1c-a3881510f8e0",
+          "draftVersion": 3,
+          "revisionId": "0e2920b1-6ab2-4988-8e80-d501424714a2"
+        },
+        {
+          "key": "mo.construtor.oficina-pecas.advanced",
+          "activityId": "1a4f427c-b32a-5cf9-9494-457403afa452",
+          "draftId": "a96c80bd-8426-5234-8039-c72cf71fafab",
+          "draftVersion": 3,
+          "revisionId": "e9e7d6b9-3709-41af-8da3-062a5c782559"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.26",
+          "activityId": "09c2887c-101b-5e45-8338-3bdfedd70a84",
+          "draftId": "c21817fd-f129-5bf1-80a1-08554b9fe11a",
+          "draftVersion": 1,
+          "revisionId": "5349ddb1-0c6d-4d08-a955-a92733b57747"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.27",
+          "activityId": "89b621bf-312b-5740-99c0-cc6808300961",
+          "draftId": "92f065bc-a62f-596d-91fe-61af83ef8fd2",
+          "draftVersion": 1,
+          "revisionId": "9592c26c-d422-4176-b292-5f24de97954c"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.28",
+          "activityId": "7778a159-4585-5d5d-9a08-7960c4b770f9",
+          "draftId": "1ed7f232-56bf-5530-b181-5b70a5c7fe40",
+          "draftVersion": 1,
+          "revisionId": "2f7b41b1-35fa-407d-b769-2daf9c75690d"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.29",
+          "activityId": "f34abec5-891f-5e04-bd41-51852a4f15ab",
+          "draftId": "3617d3c8-765f-54fd-aac6-c91b2045b59d",
+          "draftVersion": 1,
+          "revisionId": "102dc944-3887-4950-afca-90d64a36b862"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.30",
+          "activityId": "d54cd0da-3b84-570d-8482-e80ee1c1c5e3",
+          "draftId": "5209ffef-3dde-516e-a3ea-2adbf48f6d7e",
+          "draftVersion": 1,
+          "revisionId": "caf9b9a8-09e1-4573-8a53-28d45a18617b"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.31",
+          "activityId": "b337e7a8-8e08-5201-8621-8f78d2ddd1a7",
+          "draftId": "2517263f-8b07-5d0e-abe1-d6d2eb5378d1",
+          "draftVersion": 1,
+          "revisionId": "08e3a39b-4e64-41d0-bbf1-bcccda96ea24"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.32",
+          "activityId": "256af381-ae31-5add-b096-a51ae1b51287",
+          "draftId": "b5af14d6-6041-56e5-8334-efd6062a134a",
+          "draftVersion": 1,
+          "revisionId": "f351882e-283c-49c5-817e-fb7a4392823e"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.33",
+          "activityId": "aba9dcc6-36d0-57f2-8cdf-48f936a9dc7f",
+          "draftId": "82c671ca-37b0-5637-9388-42dac3b0d249",
+          "draftVersion": 1,
+          "revisionId": "f7334cf4-831c-4711-bbb0-da985b3f2941"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.34",
+          "activityId": "67fed6c9-eefd-5ea2-bab9-678f6a8fb75e",
+          "draftId": "c75e26d4-da3d-5248-8218-a669fe78d468",
+          "draftVersion": 1,
+          "revisionId": "6042758f-10b7-4ffb-a45f-3f94874057cd"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.35",
+          "activityId": "01a16c65-369f-565c-8601-92b74ac0a43b",
+          "draftId": "b3d1a1c8-4dbd-553f-9a00-f40512a4b576",
+          "draftVersion": 1,
+          "revisionId": "6b090403-fe50-498e-99f5-b99de8e4caf6"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.36",
+          "activityId": "ba339f63-4e86-5c32-bfc2-c266346a9f6e",
+          "draftId": "fb9a26f5-5ae6-55af-bc93-a5a233e6435e",
+          "draftVersion": 1,
+          "revisionId": "be16ae08-ba27-45c4-9383-003842c52d50"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.37",
+          "activityId": "7f74803a-8c14-5651-b167-258a21987494",
+          "draftId": "580591bd-57fa-58bf-a98f-fa7c12d1b006",
+          "draftVersion": 1,
+          "revisionId": "6fea92b0-4f51-4eda-8c43-e24006f1ec0d"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.38",
+          "activityId": "e401b038-b2e6-5ec8-a25b-21d540bddc9e",
+          "draftId": "bd3eb59c-5a60-54b6-868f-f7e94e9b9ccd",
+          "draftVersion": 1,
+          "revisionId": "c1b4106c-8de6-4c4c-84cf-6d751cd91016"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.39",
+          "activityId": "5e95eeef-301f-5266-87ef-6edbe04b5bea",
+          "draftId": "cceeb650-4df4-5967-aae5-b9249e6628a9",
+          "draftVersion": 1,
+          "revisionId": "2361cdcc-3866-490b-85e4-184a65991fa5"
+        }
+      ]
+    },
+    {
+      "id": "8efe0433-740e-5203-9c9e-fbc142356268",
+      "slug": "matematica-construtor-basico",
+      "title": "Matemática · Construtor · Básico",
+      "profile": "construtor",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/8efe0433-740e-5203-9c9e-fbc142356268/testar",
+      "files": [
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-01.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-02.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-03.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-04.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-05.json"
+      ],
+      "items": [
+        {
+          "key": "contagem-inicial-1",
+          "activityId": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
+          "draftId": "eb762385-a073-56bf-a3fa-549aac81185d",
+          "draftVersion": 2,
+          "revisionId": "6d9678ef-1ee4-426c-9a19-36828b64ee8b"
+        },
+        {
+          "key": "contagem-inicial-recuperacao-1",
+          "activityId": "835531f4-16ed-5f9f-aea4-3453a4db52a4",
+          "draftId": "a6f1ef9b-0552-5ed4-97ac-d690a55f692d",
+          "draftVersion": 2,
+          "revisionId": "8ad31054-d8b5-421a-92d1-98d234d2b760"
+        },
+        {
+          "key": "contagem-inicial-recuperacao-2",
+          "activityId": "244b2475-8d79-5d64-81e0-cc6cc791e497",
+          "draftId": "2f2011fb-77fd-5ea4-953d-fe5854634b97",
+          "draftVersion": 2,
+          "revisionId": "5b088d56-714a-4b2f-be03-c9ca18f5c816"
+        },
+        {
+          "key": "tabelas-recuperacao-1",
+          "activityId": "ee8a2951-a389-5f87-b788-27a7a0f05a16",
+          "draftId": "67ea2d05-4eed-554e-b3f1-2ee2617c6777",
+          "draftVersion": 2,
+          "revisionId": "89b44c3c-541a-4101-82bf-b8f3bfec80b7"
+        },
+        {
+          "key": "tabelas-recuperacao-2",
+          "activityId": "8a54c1de-7095-53f5-b7a5-382ac51f4679",
+          "draftId": "c60f720c-bac1-5748-b0cc-dce0264c51d3",
+          "draftVersion": 2,
+          "revisionId": "ec3d6831-d5ac-4191-a4ce-f072769b04c6"
+        },
+        {
+          "key": "laboratorio.l01.agrupar-e-contar",
+          "activityId": "ef84efee-ce6a-594a-9523-84980fffa4ed",
+          "draftId": "fe25f25e-f672-5dc8-b095-1e438738efdb",
+          "draftVersion": 1,
+          "revisionId": "742c797c-9efa-4ff0-aeb7-2260bd1d98c8"
+        },
+        {
+          "key": "laboratorio.l01.partilha",
+          "activityId": "099d747c-2f8f-5b5f-a621-1809e52c9eb7",
+          "draftId": "8227f0f7-d03f-5f80-9ac3-8745b53ce201",
+          "draftVersion": 1,
+          "revisionId": "a7d15a4c-96a0-4ad4-a949-6805b9ae580b"
+        },
+        {
+          "key": "laboratorio.l01.problemas-de-contagem",
+          "activityId": "83171aaa-3d19-5c1d-aed4-28dab95ed8f8",
+          "draftId": "f377346d-4ca7-5ac2-a9d4-87ff31db8065",
+          "draftVersion": 1,
+          "revisionId": "0f5c9303-3e14-4548-b555-a645cd37be94"
+        },
+        {
+          "key": "laboratorio.l01.pulos-na-reta",
+          "activityId": "3eb51485-166d-5052-948d-990f3d513079",
+          "draftId": "84beb630-c436-5548-bf66-398a4d627a2a",
+          "draftVersion": 1,
+          "revisionId": "fdad8c72-66a8-4fbd-b692-4c640fbfbfac"
+        },
+        {
+          "key": "laboratorio.l01.repartir-com-sobras",
+          "activityId": "94d2e9aa-8eaa-5d36-bb85-cb8efbb46667",
+          "draftId": "8a9ddf63-2780-5092-912f-69c72633f941",
+          "draftVersion": 1,
+          "revisionId": "299cee09-957d-4389-a8b7-b12b4a5dc4e6"
+        },
+        {
+          "key": "laboratorio.l04.escolher-unidade",
+          "activityId": "481f8872-b44e-5d8a-9fba-f7d6bc20c78d",
+          "draftId": "6809bf94-ccb9-5948-8632-7c076d635af7",
+          "draftVersion": 1,
+          "revisionId": "bbcf7da0-aba1-4397-a1ed-e9099826babd"
+        },
+        {
+          "key": "laboratorio.l04.massas-capacidades",
+          "activityId": "9354f8ba-a810-55b9-bff4-6c530e64c398",
+          "draftId": "1692735e-0b70-59e8-a678-99293d91e88f",
+          "draftVersion": 1,
+          "revisionId": "93e7aef4-fe8a-4018-9d77-fb58d8cba623"
+        },
+        {
+          "key": "laboratorio.l05.montar-com-pecas",
+          "activityId": "29284b7e-2731-51b6-b323-4c62d7c5234b",
+          "draftId": "9c773d7b-0a87-51ab-a9e9-68eaf46fcb16",
+          "draftVersion": 1,
+          "revisionId": "8a9c97b3-f72b-499f-a107-43f03f31937b"
+        },
+        {
+          "key": "laboratorio.l06.girar-ou-refletir",
+          "activityId": "2e41d252-1ea6-5198-bf86-da6d64e4b780",
+          "draftId": "ad9aaa91-f377-54da-8975-3959abe2c8c7",
+          "draftVersion": 1,
+          "revisionId": "103640b9-803a-4c57-b54d-c37cf5767fe7"
+        },
+        {
+          "key": "laboratorio.l07.posicoes",
+          "activityId": "2452cb79-b773-5067-96b3-97e4e56c6d6c",
+          "draftId": "2483a3a0-cf77-5816-8f37-d19c2b815194",
+          "draftVersion": 2,
+          "revisionId": "623bf79c-7b8f-4bcc-8146-96fd5a1786d3"
+        },
+        {
+          "key": "laboratorio.l08.comparar-pratos",
+          "activityId": "bc2f4cad-628a-536a-bd4d-faa5c1b9602d",
+          "draftId": "a4284470-3ff1-517c-829f-fe6565873a97",
+          "draftVersion": 1,
+          "revisionId": "303b24b5-31a6-4d95-b52b-224dc13a4b50"
+        },
+        {
+          "key": "laboratorio.l08.ordenar-pesos",
+          "activityId": "c349fb14-3f38-5daf-a2f9-f926e58f5f8b",
+          "draftId": "7236cb0b-7f2b-5fbf-a045-da90ba5f9fd7",
+          "draftVersion": 1,
+          "revisionId": "1ea2265e-0297-4e0c-b207-123d0686073c"
+        },
+        {
+          "key": "laboratorio.l14.linha-coluna",
+          "activityId": "b9e46974-6cd1-50ed-8ee2-d4dbe3709c24",
+          "draftId": "ed5a7f1e-61f0-551c-86a5-ec1981dc9498",
+          "draftVersion": 1,
+          "revisionId": "11c4c0ba-a0a9-4c97-8e8a-3f38e3b200e6"
+        },
+        {
+          "key": "mo.construtor.decimal.basic.1",
+          "activityId": "741bdd7b-8d7f-5bf4-9ee0-ede6db467844",
+          "draftId": "031bc270-d43c-5836-82e2-3e9137dd4062",
+          "draftVersion": 3,
+          "revisionId": "70a3d2dd-ef4a-4e15-b60f-b64153e7aebf"
+        },
+        {
+          "key": "mo.construtor.decimal.basic.2",
+          "activityId": "f3874fe4-93c8-59ba-b5f2-75b14edf4cc5",
+          "draftId": "eb8c35ad-3231-5d5c-937a-4113171b4167",
+          "draftVersion": 3,
+          "revisionId": "1729a015-c6cf-4716-8e31-4480794e855e"
+        },
+        {
+          "key": "mo.construtor.decimal.basic.3",
+          "activityId": "5f24ed14-650b-5d6e-82b6-2ae3178b9ac2",
+          "draftId": "9e4ffb37-78d4-5eee-9d65-eb9fa98b8204",
+          "draftVersion": 3,
+          "revisionId": "37b56313-b384-423c-ad3b-db7fea1799d6"
+        },
+        {
+          "key": "mo.construtor.decimal.basic.4",
+          "activityId": "5c58b35e-8fe8-5469-beee-938c4bbcbb31",
+          "draftId": "4cc45592-a0ae-54b0-845e-9e4396b43675",
+          "draftVersion": 3,
+          "revisionId": "129b55c6-4e4c-4053-bda6-2b7bbce4df0c"
+        },
+        {
+          "key": "mo.construtor.igualdade.basic.1",
+          "activityId": "82967940-96c6-5cc4-b918-e3f817e50ca7",
+          "draftId": "2c6b2764-5c94-5636-afbb-8fae8c5f929a",
+          "draftVersion": 3,
+          "revisionId": "63dbfd81-4995-4580-a511-3c6f9360ca94"
+        },
+        {
+          "key": "mo.construtor.igualdade.basic.2",
+          "activityId": "59951700-d71d-579f-b5a2-63cb3b750fa8",
+          "draftId": "61643c57-b1a0-58d0-8daa-75942b36624b",
+          "draftVersion": 3,
+          "revisionId": "6a5576f8-205c-4824-9713-eccbdb785414"
+        },
+        {
+          "key": "mo.construtor.igualdade.basic.3",
+          "activityId": "e5404075-a7ef-5ad7-bb77-b2ac57d6461c",
+          "draftId": "9acc8256-b848-5a6a-a8d2-b2f98cdbcab8",
+          "draftVersion": 3,
+          "revisionId": "842e1452-fcf6-435c-89e1-2853d49f3300"
+        },
+        {
+          "key": "mo.construtor.igualdade.basic.4",
+          "activityId": "5fe877ed-c42e-508c-b25c-3bcb7676c5e4",
+          "draftId": "ae8df0f4-7444-5cac-824e-5b919f115a7b",
+          "draftVersion": 3,
+          "revisionId": "9ed6626c-03ca-4510-837f-25c01be8c6ba"
+        },
+        {
+          "key": "mo.construtor.ciclo.basic.1",
+          "activityId": "6d563c03-02e8-54ec-bceb-52160a07c86b",
+          "draftId": "a1088a3d-866c-5881-b802-261fd0f1699a",
+          "draftVersion": 3,
+          "revisionId": "aa3de9d8-5ac1-4dc7-b26e-4e85187cd61f"
+        },
+        {
+          "key": "mo.construtor.ciclo.basic.2",
+          "activityId": "93096af9-0bd3-54e8-ad69-382ccf7ad0a9",
+          "draftId": "5c9b2bfd-a065-5a0f-b1e8-b0db2cebd12e",
+          "draftVersion": 3,
+          "revisionId": "e1980c5c-92f1-416e-86d7-a75ee91b31f2"
+        },
+        {
+          "key": "mo.construtor.ciclo.basic.3",
+          "activityId": "e5d718d1-beec-579f-9e80-b51582e6774e",
+          "draftId": "d64807c5-ebba-5859-8a77-0bae806c4a2d",
+          "draftVersion": 3,
+          "revisionId": "c9ccb0a8-661a-4257-835e-1e9f79fc59e2"
+        },
+        {
+          "key": "mo.construtor.ciclo.basic.4",
+          "activityId": "183ad15a-456c-5631-b1fe-803e82e920f3",
+          "draftId": "31f3d08b-69e3-5059-bdfe-46e510c674e9",
+          "draftVersion": 3,
+          "revisionId": "24d761d1-0783-4a3e-9155-87e272f5ddb1"
+        },
+        {
+          "key": "mo.construtor.fila.basic.1",
+          "activityId": "4b06013a-5973-5cab-a93a-b0f5bfd7fda1",
+          "draftId": "961778b8-d548-54db-a9eb-32d8932949ed",
+          "draftVersion": 3,
+          "revisionId": "ff1242cb-4f43-40f7-973f-c9b49540cfcf"
+        },
+        {
+          "key": "mo.construtor.fila.basic.2",
+          "activityId": "176783df-0814-5fdc-9b30-5026f3d4f302",
+          "draftId": "73e7c24f-406d-57de-9877-86eabd27ef36",
+          "draftVersion": 3,
+          "revisionId": "669d0599-ae07-4f1b-9a3e-32b1e0d06126"
+        },
+        {
+          "key": "mo.construtor.fila.basic.3",
+          "activityId": "5ede6de6-fd50-5fd7-bb40-848b0621b28a",
+          "draftId": "e3653ac7-6899-57cb-b485-4739048fa9de",
+          "draftVersion": 3,
+          "revisionId": "e19705be-d2cc-4601-b412-6862c0139f77"
+        },
+        {
+          "key": "mo.construtor.fila.basic.4",
+          "activityId": "027beb6e-4a61-58d5-81c7-157b6e48a2f0",
+          "draftId": "2f39819f-9803-50d6-80a4-c8f5646a14f3",
+          "draftVersion": 3,
+          "revisionId": "d6c120a0-d1fc-479f-8a80-a9bb58fac150"
+        },
+        {
+          "key": "mo.construtor.relogio.basic.1",
+          "activityId": "6eae556f-1cc3-5eb5-9e94-1bd44fbd30d6",
+          "draftId": "2a4788dd-e7c0-515e-83b2-b2e2ffad46c6",
+          "draftVersion": 3,
+          "revisionId": "6dab921c-7427-4cd5-b861-d36867c8b6a0"
+        },
+        {
+          "key": "mo.construtor.relogio.basic.2",
+          "activityId": "189dbaa9-a921-57ee-834b-fbb1df704477",
+          "draftId": "aaf70530-41d4-5833-9fde-0e8680c73a49",
+          "draftVersion": 3,
+          "revisionId": "f5ccf86c-0f01-487a-94cf-70a934410775"
+        },
+        {
+          "key": "mo.construtor.relogio.basic.3",
+          "activityId": "5233d2ad-30f4-5e8c-8bab-aaeb8a13525a",
+          "draftId": "81d5cf05-c3ee-51c3-94fe-7b1341d7efb2",
+          "draftVersion": 3,
+          "revisionId": "64853241-6cac-4a8b-b280-34f8f91ec073"
+        },
+        {
+          "key": "mo.construtor.relogio.basic.4",
+          "activityId": "77f449bd-657f-5844-af5c-2af4b6eb8132",
+          "draftId": "6e49d21b-9011-5d48-b23f-8d86adf4b548",
+          "draftVersion": 3,
+          "revisionId": "5da3f90a-f27f-4b00-8c41-96ed70e016b0"
+        },
+        {
+          "key": "mo.construtor.regua.basic.1",
+          "activityId": "3940339e-9a57-51ef-9867-2e2aa2fcc80b",
+          "draftId": "44e2adfe-73c3-5a98-a877-807753933b61",
+          "draftVersion": 3,
+          "revisionId": "7184a35c-337f-4d98-9119-6ccecb762d7e"
+        },
+        {
+          "key": "mo.construtor.regua.basic.2",
+          "activityId": "ffede77a-2945-598f-a3a9-5b0bda657d73",
+          "draftId": "73efbdbc-f5b8-59fe-8fbe-f94edd32ea34",
+          "draftVersion": 3,
+          "revisionId": "d8f7d124-333d-418d-866c-0dec634ecb3b"
+        },
+        {
+          "key": "mo.construtor.regua.basic.3",
+          "activityId": "b93bcecf-0fa4-5061-a3ae-9f8c09dd24c0",
+          "draftId": "7153dfe3-2e57-557e-af9b-42e6fa69c7fd",
+          "draftVersion": 3,
+          "revisionId": "f06d61c8-8c55-4d6d-a05a-31593c67e3d5"
+        },
+        {
+          "key": "mo.construtor.regua.basic.4",
+          "activityId": "0495408a-dbb3-5dbf-8bf9-703b04c0bb9c",
+          "draftId": "8e6f6b96-204e-5eac-9122-7902b62116b7",
+          "draftVersion": 3,
+          "revisionId": "74fc3267-3e1b-4990-bf9e-7cc146e967e0"
+        },
+        {
+          "key": "mo.construtor.fracoes.basic.1",
+          "activityId": "51581e29-32d3-556a-8f4d-632300990f5c",
+          "draftId": "e1b4bf6a-6bc3-5389-913e-dd8884095942",
+          "draftVersion": 3,
+          "revisionId": "68aa10ef-e3a7-4c19-9db9-ad4a1d0183ed"
+        },
+        {
+          "key": "mo.construtor.fracoes.basic.2",
+          "activityId": "c45eccf6-0727-5f95-be03-0fc079f09ee8",
+          "draftId": "9b7570fc-8360-56c5-9bc3-7b5607705530",
+          "draftVersion": 3,
+          "revisionId": "b4afab7b-fe46-4dbc-aa42-0d373a7744ab"
+        },
+        {
+          "key": "mo.construtor.fracoes.basic.3",
+          "activityId": "2c043f6c-9bb9-5d78-8a6d-f4a5d67746cc",
+          "draftId": "1fb5493f-ba6f-5761-892c-3cb5c56681ec",
+          "draftVersion": 3,
+          "revisionId": "acb89a8c-5894-4eb6-ad19-1e2f14e85d4c"
+        },
+        {
+          "key": "mo.construtor.fracoes.basic.4",
+          "activityId": "65210183-a1b6-5439-9cfa-e191888f14e4",
+          "draftId": "b135f527-b0c8-55ab-ab48-affa77e17392",
+          "draftVersion": 3,
+          "revisionId": "54f85746-f4a6-49e6-af41-c41a6a8f00fd"
+        },
+        {
+          "key": "mo.construtor.porcentagem.basic.1",
+          "activityId": "e8c3122e-79c8-50d5-b260-691b6fac0f39",
+          "draftId": "53dc33f6-0ef7-50ff-9459-41d5eb4a156d",
+          "draftVersion": 3,
+          "revisionId": "eaee1707-ef8a-4579-8342-a4ff325faabf"
+        },
+        {
+          "key": "mo.construtor.porcentagem.basic.2",
+          "activityId": "b19b81b5-41e6-5204-9e07-61fb59c69297",
+          "draftId": "a2e96156-8f67-50ea-89fb-0d4458d6b282",
+          "draftVersion": 3,
+          "revisionId": "2b838c8e-b961-46f6-a978-6391c98dce93"
+        },
+        {
+          "key": "mo.construtor.porcentagem.basic.3",
+          "activityId": "efe48420-0623-5e0b-98cd-d39d2170d176",
+          "draftId": "428fcc68-b1ff-56e1-9e70-ea31e88deb88",
+          "draftVersion": 3,
+          "revisionId": "991c4f62-25e2-4232-abc8-d310e6b1f467"
+        },
+        {
+          "key": "mo.construtor.porcentagem.basic.4",
+          "activityId": "79811499-6d37-52a0-96ba-1fc31348664b",
+          "draftId": "a2b8a25c-9bdc-5e6d-afa0-f9327309d941",
+          "draftVersion": 3,
+          "revisionId": "b2efa4e5-1da6-4327-8d88-326f56fb7098"
+        },
+        {
+          "key": "mo.construtor.proporcao.basic.1",
+          "activityId": "256d5fd2-568d-57e7-aa46-8e69e936e9fc",
+          "draftId": "bff53ad2-f763-57ff-a2c1-6e995a692eae",
+          "draftVersion": 3,
+          "revisionId": "abb45ebe-b98a-47c3-b616-ba3f7dbfa558"
+        },
+        {
+          "key": "mo.construtor.proporcao.basic.2",
+          "activityId": "47d1283d-71a9-5ce8-b69d-054d3327d7d7",
+          "draftId": "e1c4a233-f7f6-54f3-80ca-70631bda9611",
+          "draftVersion": 3,
+          "revisionId": "fba0b1c7-f2ce-4298-a30b-f8734617e153"
+        },
+        {
+          "key": "mo.construtor.proporcao.basic.3",
+          "activityId": "2abd3ff1-29ec-5634-a94d-b6cc0dd214be",
+          "draftId": "53fb16be-a1c1-503b-9b38-a4f5683f2d6a",
+          "draftVersion": 3,
+          "revisionId": "4233be31-2ffa-4749-8b4e-6d58633812ef"
+        },
+        {
+          "key": "mo.construtor.proporcao.basic.4",
+          "activityId": "8f44c252-665a-5215-84c7-24f391410e67",
+          "draftId": "ddeea273-7613-573f-a870-4752ed6887fe",
+          "draftVersion": 3,
+          "revisionId": "d08e06bd-3f1b-41af-9aec-347edde3274f"
+        },
+        {
+          "key": "mo.construtor.perimetro.basic.1",
+          "activityId": "3ac12942-8f29-5be8-acc0-9c4fc371bbe9",
+          "draftId": "e89e6306-a53e-5ec8-8c39-3d9bf10834e5",
+          "draftVersion": 3,
+          "revisionId": "f0f02f55-bd36-4e80-b27c-0d5749667815"
+        },
+        {
+          "key": "mo.construtor.perimetro.basic.2",
+          "activityId": "0dcb59b9-8091-5024-8943-71b41d9f9832",
+          "draftId": "d6349528-dff1-55ee-86b3-0073caecbb88",
+          "draftVersion": 3,
+          "revisionId": "ba753905-e044-4ed0-aca7-25878640babf"
+        },
+        {
+          "key": "mo.construtor.perimetro.basic.3",
+          "activityId": "b7b4575f-ebf2-5245-9146-ca8ceba12221",
+          "draftId": "c30c2364-c349-5359-bb90-2fb5804cd01b",
+          "draftVersion": 3,
+          "revisionId": "d0ae7dbd-c310-4f83-a018-bc09f882692c"
+        },
+        {
+          "key": "mo.construtor.perimetro.basic.4",
+          "activityId": "5bf2078a-ae84-54af-8783-c099f3570e99",
+          "draftId": "57dfecd6-5bf8-57c3-87dd-50c4cec68806",
+          "draftVersion": 3,
+          "revisionId": "8d077ccf-e628-4992-b7d6-4db52861bc38"
+        },
+        {
+          "key": "mo.construtor.area.basic.1",
+          "activityId": "0c6aebe0-b162-50a6-91cd-7966e2966a24",
+          "draftId": "cb9adb40-3ba2-5dd4-acfb-27e5660df4d7",
+          "draftVersion": 3,
+          "revisionId": "38699afd-6b76-4c9a-a16d-aa680bde84ff"
+        },
+        {
+          "key": "mo.construtor.area.basic.2",
+          "activityId": "ff61cca5-9825-592a-90e7-cd9cc1fb21da",
+          "draftId": "ab155b0f-e49a-51a5-94e4-1aa6a82a3d49",
+          "draftVersion": 3,
+          "revisionId": "20aeea8d-9977-489a-882f-ab8df3912d37"
+        },
+        {
+          "key": "mo.construtor.area.basic.3",
+          "activityId": "1c51d016-86b1-5655-b952-e6cc3d994db4",
+          "draftId": "00579297-16f1-559e-a43b-7b18373a346a",
+          "draftVersion": 3,
+          "revisionId": "0db5a32b-4772-43f0-8ef1-8a144de48083"
+        },
+        {
+          "key": "mo.construtor.area.basic.4",
+          "activityId": "1123bb96-1970-5744-9bdb-59789cb087cf",
+          "draftId": "072bcda2-8727-5712-b9f9-791173d77319",
+          "draftVersion": 3,
+          "revisionId": "771c6e84-cbbe-4ba4-8a09-abd526f5973e"
+        },
+        {
+          "key": "mo.construtor.cubos.basic.1",
+          "activityId": "2e8ae21f-426d-5cb6-855e-5ad697536a18",
+          "draftId": "3929fba0-5616-52c4-b884-78220d0aec96",
+          "draftVersion": 3,
+          "revisionId": "210ed6ba-7314-4ec4-a8f7-5f07b76e4842"
+        },
+        {
+          "key": "mo.construtor.cubos.basic.2",
+          "activityId": "84692c09-9d6a-547a-8000-7c28a440d6c0",
+          "draftId": "f168a13f-a090-5c23-9cbf-db8402f95722",
+          "draftVersion": 3,
+          "revisionId": "418ffcb3-2373-4e17-9fc7-5509eba5dfe7"
+        },
+        {
+          "key": "mo.construtor.cubos.basic.3",
+          "activityId": "917789fd-0786-5232-ae1d-697b203a3bf0",
+          "draftId": "a2213c92-7500-598d-859b-1f85f85a0afd",
+          "draftVersion": 3,
+          "revisionId": "4a1993eb-2b16-4630-8ee3-8ab259b1e84e"
+        },
+        {
+          "key": "mo.construtor.cubos.basic.4",
+          "activityId": "4c714b06-58ad-5500-a719-e6c6828580be",
+          "draftId": "95d791e5-3f2e-5e1d-a69d-f4b0f605d723",
+          "draftVersion": 3,
+          "revisionId": "a6427e15-3b67-48ea-929a-6d25a6ef4d75"
+        },
+        {
+          "key": "mo.construtor.transformacoes.basic.1",
+          "activityId": "3f06cf5d-d831-5a69-abf5-10fb9ff13552",
+          "draftId": "c1a04cb1-9567-5155-86bd-6c6576f24b22",
+          "draftVersion": 3,
+          "revisionId": "63f844c9-b5ad-4ace-bda9-8ba9426faa4b"
+        },
+        {
+          "key": "mo.construtor.conjuntos.basic.1",
+          "activityId": "d81893e7-d57b-567c-9168-9a4df5494b94",
+          "draftId": "4e333106-54ff-545f-a646-f69d37ec1fd1",
+          "draftVersion": 3,
+          "revisionId": "68783711-2e5c-487e-974f-00d962693e3e"
+        },
+        {
+          "key": "mo.construtor.conjuntos.basic.2",
+          "activityId": "f1ff2e81-9dfd-5b60-aa0b-33c0eaab1a75",
+          "draftId": "4c13a6ec-b963-5a56-bc6d-4a425716e633",
+          "draftVersion": 3,
+          "revisionId": "f4b2224a-1c61-412a-a4a5-537e490a6a41"
+        },
+        {
+          "key": "mo.construtor.conjuntos.basic.3",
+          "activityId": "40eb4b5f-cdc2-5daf-9462-c2cf17852a48",
+          "draftId": "a74f1118-7043-5300-b354-fce6ac291904",
+          "draftVersion": 3,
+          "revisionId": "59ebd0e6-5853-4011-9348-5da09bd7d258"
+        },
+        {
+          "key": "mo.construtor.conjuntos.basic.4",
+          "activityId": "090a4187-705f-5150-923d-9a85a31c8b8e",
+          "draftId": "2e71d7b3-09dc-531c-92d1-72c33c7609fc",
+          "draftVersion": 3,
+          "revisionId": "cd5c6f24-a65d-4628-a61b-57ce14153bfd"
+        },
+        {
+          "key": "mo.construtor.contagem.basic.1",
+          "activityId": "5b4124f8-814a-5efe-ac67-5dbebe79c96e",
+          "draftId": "d53bd1cc-2fe5-54dd-9212-3426ce473340",
+          "draftVersion": 3,
+          "revisionId": "8f4212c8-98b8-434b-b1a8-68da283cbb7b"
+        },
+        {
+          "key": "mo.construtor.contagem.basic.2",
+          "activityId": "9c969ac5-8529-5cd1-b89d-88e12c2bca9e",
+          "draftId": "7b2bb512-15a8-5662-bee8-4bfa6cb8445b",
+          "draftVersion": 3,
+          "revisionId": "ca371569-adb4-4a4f-a9d8-81f2811c15c5"
+        },
+        {
+          "key": "mo.construtor.contagem.basic.3",
+          "activityId": "06c598fa-cbf4-54ea-a89b-0779f9502a6c",
+          "draftId": "9f0f60c1-d740-5fd6-bac0-e260e12b28ed",
+          "draftVersion": 3,
+          "revisionId": "19fd9673-1771-4b1f-ab08-d384b202a46a"
+        },
+        {
+          "key": "mo.construtor.contagem.basic.4",
+          "activityId": "cae49479-ef95-50dd-a4ec-f21a21e838a5",
+          "draftId": "c1b28fba-0656-55c1-8c03-2d2794e663ea",
+          "draftVersion": 3,
+          "revisionId": "52d5c3ed-d0c8-405a-9075-e4486f7f21f4"
+        },
+        {
+          "key": "mo.construtor.caminhos.basic.1",
+          "activityId": "532e809e-44dd-521d-b985-a079bde6a205",
+          "draftId": "33bda8e5-67da-5efb-b492-2abd98cb65a4",
+          "draftVersion": 3,
+          "revisionId": "2db6cb36-92d9-428c-8d48-db4e293df2c0"
+        },
+        {
+          "key": "mo.construtor.caminhos.basic.2",
+          "activityId": "9d2cc7bb-f022-562f-9f23-47ae257e32d0",
+          "draftId": "e319317b-4fe2-560a-bd19-d0ab109e1fb2",
+          "draftVersion": 3,
+          "revisionId": "3047736c-ac06-4c70-bf29-d57a9d030adc"
+        },
+        {
+          "key": "mo.construtor.caminhos.basic.3",
+          "activityId": "904ff7d6-2dbc-587c-9150-e4151c1bea45",
+          "draftId": "ca3b1a54-3b4c-56d6-aa5f-a603f548855f",
+          "draftVersion": 3,
+          "revisionId": "c0379c84-a417-476d-a235-3a252c27b7fe"
+        },
+        {
+          "key": "mo.construtor.logica.basic.1",
+          "activityId": "f3b2bbb5-f436-5fb3-be50-6724c9a1a77d",
+          "draftId": "bab3b038-cb72-5d38-83cb-be93c778ad47",
+          "draftVersion": 3,
+          "revisionId": "d9cc74f2-696d-4b0c-b3a8-ca7c8fb7e2c0"
+        },
+        {
+          "key": "mo.construtor.dados.basic.1",
+          "activityId": "f497d28f-7880-561d-b68c-6f7fbeb3f7a1",
+          "draftId": "f6054eee-c286-59a8-87ad-87a8dcd5ae21",
+          "draftVersion": 3,
+          "revisionId": "6e3f6ce9-65ad-4569-b401-6d0e30c72f9e"
+        },
+        {
+          "key": "mo.construtor.dados.basic.2",
+          "activityId": "a2c7d20b-1fcd-504e-8210-c2db33a0b7d9",
+          "draftId": "87b90f3a-644b-563a-995c-e3125afc940f",
+          "draftVersion": 3,
+          "revisionId": "f20549c1-7c85-457f-8410-413cddef4450"
+        },
+        {
+          "key": "mo.construtor.dados.basic.3",
+          "activityId": "e18ab664-0f7b-57e0-8d03-dfb1e0a16edc",
+          "draftId": "69cddf4f-33a6-55b6-af2b-4129c103ea83",
+          "draftVersion": 3,
+          "revisionId": "1acec49a-c700-4471-bbfa-1305d734cfb8"
+        },
+        {
+          "key": "mo.construtor.dados.basic.4",
+          "activityId": "304c2e3f-fc42-50f1-a8c7-4f2379512341",
+          "draftId": "62c86c9b-7dc3-5d1a-af93-5ea9fd443b2f",
+          "draftVersion": 3,
+          "revisionId": "4b575bc8-0df1-43c5-9359-cd7766b6eff7"
+        },
+        {
+          "key": "mo.construtor.operacoes.basic.1",
+          "activityId": "52646d44-4851-5333-9419-be4e954decf5",
+          "draftId": "f3348f1b-78ce-59e7-be27-3f46eba783b7",
+          "draftVersion": 3,
+          "revisionId": "ab4cb22d-1bbd-4463-ac94-88187b71ad6e"
+        },
+        {
+          "key": "mo.construtor.operacoes.basic.2",
+          "activityId": "f8152d31-f02e-53a2-99d5-fe5b2e42b70e",
+          "draftId": "b62945c8-0a49-595e-83e4-d7730a31151b",
+          "draftVersion": 3,
+          "revisionId": "828da1aa-c6df-44f9-a1d9-7740da28b259"
+        },
+        {
+          "key": "mo.construtor.operacoes.basic.3",
+          "activityId": "9f89b891-f42b-5deb-8aea-2c5339300076",
+          "draftId": "6816a553-be42-5520-abf3-fa2bad8410a6",
+          "draftVersion": 3,
+          "revisionId": "c7e00da6-5c50-40a6-89d2-bab1112b452b"
+        },
+        {
+          "key": "mo.construtor.operacoes.basic.4",
+          "activityId": "ec8739c6-b3b8-5f5d-aa4f-3e334fd1511d",
+          "draftId": "52250cbf-f88d-58b6-b4ca-83ae3d8794db",
+          "draftVersion": 3,
+          "revisionId": "d4df90a5-b181-4123-8e69-fe2fd09ad30e"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.basic.1",
+          "activityId": "5437cbba-7400-522b-8533-ce9f8313b29f",
+          "draftId": "619e909d-fb99-5a06-ab4b-fd9d86eafbc8",
+          "draftVersion": 3,
+          "revisionId": "372138e1-c639-467e-b921-38bb7510c6f7"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.basic.2",
+          "activityId": "30574f47-14bd-5b64-8574-069a33d05dcf",
+          "draftId": "4572d435-904d-54df-ab19-3ff82ebf290f",
+          "draftVersion": 3,
+          "revisionId": "be11d692-1cd9-45d8-bdce-d6e628ea7922"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.basic.3",
+          "activityId": "f22023de-0885-58bf-96cc-2c66f5691e47",
+          "draftId": "d6a0aa35-7afe-5b88-9b44-43b780c6f2a3",
+          "draftVersion": 3,
+          "revisionId": "9da9ad1c-5741-42dc-a8e3-941af924baaf"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.basic.4",
+          "activityId": "724e759e-2524-5374-b61f-24c41fb62873",
+          "draftId": "bad3d310-aa47-53ef-9176-6669a4b311cf",
+          "draftVersion": 3,
+          "revisionId": "730dc22e-3fbb-457b-a119-9310d375cba8"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.basic.1",
+          "activityId": "ece75c8a-ee52-5457-9e57-9fa7e81d91ea",
+          "draftId": "8592e8ad-e64d-5a0e-a3e5-a1141d3cb3bd",
+          "draftVersion": 3,
+          "revisionId": "10c40ad1-336e-4bd8-b3fe-9d2bfddb2746"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.basic.2",
+          "activityId": "75fb0fde-ee49-5b88-9f9b-f2b703690d6a",
+          "draftId": "f9e2c5e2-220d-5f69-a119-695079ab4b7f",
+          "draftVersion": 3,
+          "revisionId": "42d91732-1aae-4847-97a0-1b97ed8eeb4a"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.basic.3",
+          "activityId": "6a6078f4-d378-5694-8e9c-df3a56aec4f5",
+          "draftId": "034f714e-e140-5549-8f57-bee13e85ce69",
+          "draftVersion": 3,
+          "revisionId": "862d95ec-5692-4321-8acb-2ed0aeb6a758"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.basic.4",
+          "activityId": "64aab6ab-244b-595e-be6d-bb31f1e1f955",
+          "draftId": "61678236-2146-512b-ab10-c07ec7f3266a",
+          "draftVersion": 3,
+          "revisionId": "c4c474d4-64ff-4a16-aaf1-b3044da43758"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.basic.1",
+          "activityId": "3cdca448-52d4-5829-9606-5423f706a5e8",
+          "draftId": "016f43fa-3009-5117-89e1-85536340bc9e",
+          "draftVersion": 3,
+          "revisionId": "f1fcd255-4d2f-4377-a78d-611e3aef3e04"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.basic.2",
+          "activityId": "3fed370a-8466-5336-b0c1-1278ef5b057d",
+          "draftId": "a8c721d2-1fce-530b-9046-3ff97bb274ca",
+          "draftVersion": 3,
+          "revisionId": "f0169230-f6ca-42d5-ab05-55c4c51937f4"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.basic.3",
+          "activityId": "51801730-0849-5a57-b7e4-193f8cbb3be4",
+          "draftId": "35d69b8a-8731-5472-9678-24cda9e18fa1",
+          "draftVersion": 3,
+          "revisionId": "4183a6d8-80c2-468f-a8f9-28524e5539f1"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.basic.4",
+          "activityId": "e79d64b1-3151-5a41-a878-bc8e0d304877",
+          "draftId": "6a206d2f-e7ca-5860-b497-a41147e6c080",
+          "draftVersion": 3,
+          "revisionId": "10ccb44f-7b2f-46b1-977f-84798596c9b7"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.basic.1",
+          "activityId": "4e1c3ab5-3596-5011-ac0b-2f879d435385",
+          "draftId": "f08d3567-4417-5ffd-9915-e9a4cf9f177c",
+          "draftVersion": 3,
+          "revisionId": "46e2bc40-979d-4abb-ae92-f946f669ab7e"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.basic.2",
+          "activityId": "64c6d8a3-3b81-5a24-9c9a-39c521384201",
+          "draftId": "7b16b568-601b-595b-aa2e-2d1f4970714f",
+          "draftVersion": 3,
+          "revisionId": "f3361903-a2cc-497a-baf1-ea041f79ddc6"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.basic.3",
+          "activityId": "0dac0cbf-9111-5e5c-8791-5d9dbc411b6a",
+          "draftId": "612516af-c362-52f1-ac1f-e35c7dddebca",
+          "draftVersion": 3,
+          "revisionId": "8d3d128b-e5bf-434e-86f8-4d4da5fd22ac"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.basic.4",
+          "activityId": "61665bc7-49b0-5366-9327-5a7f80ab636b",
+          "draftId": "be0e4b8a-8f0a-528f-a6c6-cbc0eb1da75d",
+          "draftVersion": 3,
+          "revisionId": "0452f766-5aa0-4f14-9528-42e8f2172a4a"
+        },
+        {
+          "key": "mo.construtor.calendario.basic.1",
+          "activityId": "44b4752b-d6d1-52ff-a052-04be12d6dce5",
+          "draftId": "2047aba0-dc89-5dc6-966e-33d44eae3a47",
+          "draftVersion": 3,
+          "revisionId": "e280912c-ed8b-463e-a7c6-a13de3de0aa1"
+        },
+        {
+          "key": "mo.construtor.calendario.basic.2",
+          "activityId": "048b743d-d07d-5322-b93c-82dea468741c",
+          "draftId": "39b6a7af-9139-544a-af59-89e7444dd821",
+          "draftVersion": 3,
+          "revisionId": "091fd26e-24a7-4119-8fe8-9d6723a05479"
+        },
+        {
+          "key": "mo.construtor.calendario.basic.3",
+          "activityId": "47859315-a456-523c-878d-1c82763330fb",
+          "draftId": "d3253194-0c64-5c89-888b-5ad6caa4c375",
+          "draftVersion": 3,
+          "revisionId": "ecd42d32-a7a8-431e-9533-3529cf2e6baf"
+        },
+        {
+          "key": "mo.construtor.calendario.basic.4",
+          "activityId": "8c00b702-fb32-5dcf-a644-6cbbcaff34df",
+          "draftId": "1b718f90-839f-5d1f-bf4b-a363a43db896",
+          "draftVersion": 3,
+          "revisionId": "8b970671-0ae9-40bf-9a33-6afe8284136d"
+        },
+        {
+          "key": "mo.construtor.extremos.basic.1",
+          "activityId": "d7cb4189-44cf-5393-a3ed-f62ad2a68425",
+          "draftId": "404120c2-1f32-5b3f-9386-974a6d5b1351",
+          "draftVersion": 3,
+          "revisionId": "83a175d6-d4fb-4288-943b-4c0d250109f3"
+        },
+        {
+          "key": "mo.construtor.extremos.basic.2",
+          "activityId": "8fb54538-9715-5d17-ae6c-22a4168760e0",
+          "draftId": "926ed800-0515-5211-ab58-87d98e135568",
+          "draftVersion": 3,
+          "revisionId": "9d4af559-5718-48f9-b002-b2de0ba3be69"
+        },
+        {
+          "key": "mo.construtor.extremos.basic.3",
+          "activityId": "88709853-8765-5926-bc47-ab5573be3d1b",
+          "draftId": "b56a3ebc-220d-52bb-852a-c20f5d291295",
+          "draftVersion": 3,
+          "revisionId": "26c8c708-b99b-4811-8f09-902f6952e816"
+        },
+        {
+          "key": "mo.construtor.extremos.basic.4",
+          "activityId": "f40b2242-89ee-53b6-bd06-e6a159bbf4a0",
+          "draftId": "9c6457f4-2788-5489-abaa-af8427a9a417",
+          "draftVersion": 3,
+          "revisionId": "d3c0ea23-9ee9-443b-9630-90c312a05e91"
+        },
+        {
+          "key": "mo.construtor.poligonos.basic.1",
+          "activityId": "0bac2028-922a-548e-88b2-419de1c02328",
+          "draftId": "ecd8b520-eb3d-5f81-a630-f81e9e4a92a5",
+          "draftVersion": 3,
+          "revisionId": "f8137b5d-42bb-4b1b-91fd-d28093a57ac2"
+        },
+        {
+          "key": "mo.construtor.poligonos.basic.2",
+          "activityId": "310fbd25-8f9b-5058-b1e7-b7c431dd5eb3",
+          "draftId": "c0153ca5-74d3-57c9-8968-1b409ad1fbbb",
+          "draftVersion": 3,
+          "revisionId": "a6cc39ab-c827-4a30-a285-78bfa9579067"
+        },
+        {
+          "key": "mo.construtor.poligonos.basic.3",
+          "activityId": "18cbbb93-df0a-56c4-ab98-25a7bc364a72",
+          "draftId": "04c4b427-79d9-57c1-aa49-e5f1e410fde9",
+          "draftVersion": 3,
+          "revisionId": "ff24d36a-6fe8-4b2a-8c0b-2bd88c23f311"
+        },
+        {
+          "key": "mo.construtor.poligonos.basic.4",
+          "activityId": "13c05638-1183-512b-b460-d272b6a44c5a",
+          "draftId": "cb778b0a-db75-5180-8ccd-716748a89202",
+          "draftVersion": 3,
+          "revisionId": "eef29e9c-3826-4b11-843c-5c7af1e4eb53"
+        },
+        {
+          "key": "mo.construtor.gavetas.basic.1",
+          "activityId": "0b4710cc-b8ac-56c3-99b8-beaf86f62e2d",
+          "draftId": "955d1e98-a5e9-5a05-baaf-2e59a36273f8",
+          "draftVersion": 3,
+          "revisionId": "dd8668f6-eaa9-49d5-b020-d0e2355eb687"
+        },
+        {
+          "key": "mo.construtor.gavetas.basic.2",
+          "activityId": "4d98f5ee-3f69-5e68-86cb-5989dacca9ad",
+          "draftId": "d448a1bb-2d36-51ac-914e-2eb2074a6d8e",
+          "draftVersion": 3,
+          "revisionId": "f1e52657-3085-4bf0-bb52-177757f4fd8a"
+        },
+        {
+          "key": "mo.construtor.gavetas.basic.3",
+          "activityId": "99eccb16-166d-53b9-b75e-e4c732095e4f",
+          "draftId": "9488fd24-8150-5902-8ab4-fe0a57dbffae",
+          "draftVersion": 3,
+          "revisionId": "ac18f32c-2d07-45fd-86e2-1563c3c3fab5"
+        },
+        {
+          "key": "mo.construtor.gavetas.basic.4",
+          "activityId": "27748342-b3fc-50da-b0dc-dc685c08e125",
+          "draftId": "f7c90cf8-2dd1-57c3-ba57-39712721ac30",
+          "draftVersion": 3,
+          "revisionId": "1b5f6f77-9293-4630-867a-679581f833e7"
+        },
+        {
+          "key": "mo.construtor.oficina-pecas.basic",
+          "activityId": "3da22434-6b7e-59ae-9f4d-c69165a4cf33",
+          "draftId": "f11c8213-2b2c-5a2f-b568-4d06fae9e57e",
+          "draftVersion": 3,
+          "revisionId": "d033f32f-7408-4f22-9567-7ff9c0488970"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.26",
+          "activityId": "cf06c6e0-b02c-5337-b621-e56d8f7bffac",
+          "draftId": "13aa1ec3-8c83-5857-ac73-3e63cd311a2a",
+          "draftVersion": 1,
+          "revisionId": "50e1a419-e6ce-4c9f-98fc-ab853d5e8cc1"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.27",
+          "activityId": "093be75d-5094-5d5e-8739-3a775248ddd1",
+          "draftId": "4dfaf83a-42fe-5db5-b379-b3c64a14dd6a",
+          "draftVersion": 1,
+          "revisionId": "50291959-d979-4e27-8bab-144899cf1bf3"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.28",
+          "activityId": "e5913b46-6299-5656-a6a4-29ad65dffabc",
+          "draftId": "aa586239-b03e-5123-b965-4ee4842b7194",
+          "draftVersion": 1,
+          "revisionId": "78bbae94-81a2-49fc-8a9f-7cfd5fd59326"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.29",
+          "activityId": "cd7f09b4-b616-5a10-9cf3-b20b4121a79d",
+          "draftId": "a59e16ea-a63a-53bb-8542-4e9135897310",
+          "draftVersion": 1,
+          "revisionId": "a9929e44-2c10-4eb8-a204-43291c5545fd"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.30",
+          "activityId": "c21ba82f-b433-5cae-a9c5-375a6d92f069",
+          "draftId": "a41c92ba-1003-5c85-92b6-aee06873ed5a",
+          "draftVersion": 1,
+          "revisionId": "caa327c2-b115-4b85-aa2d-41e52a02218a"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.31",
+          "activityId": "94dad844-9638-5643-a69c-b03bc9bb4c47",
+          "draftId": "39a48a35-4fc4-52c6-b233-4c89967ea4fb",
+          "draftVersion": 1,
+          "revisionId": "7b07020a-c94b-46a6-9944-240b5ac18b59"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.32",
+          "activityId": "151211de-28e7-591c-a29c-690b5c13428b",
+          "draftId": "4f141336-796d-5a69-af05-9bb652af9815",
+          "draftVersion": 1,
+          "revisionId": "9c43ca8e-5173-45a7-ae19-490b0467bfac"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.33",
+          "activityId": "65c4ccb3-1b24-5345-9484-969959c1c78a",
+          "draftId": "a1a28841-3d72-51ec-ac89-9c22e27b143f",
+          "draftVersion": 1,
+          "revisionId": "4560408d-5473-4289-a343-a0e07112f2bc"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.34",
+          "activityId": "da43854b-7088-5034-a186-726ed7bf0409",
+          "draftId": "649d9e90-b6cf-55e5-a3f1-e87bbc0568d3",
+          "draftVersion": 1,
+          "revisionId": "fda3558f-f501-4728-a54b-7218b9ab2cbe"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.35",
+          "activityId": "b48ab4ee-ade5-5180-bf41-a015f9f02246",
+          "draftId": "af75b2c0-3c81-5577-a585-16cf09ee410e",
+          "draftVersion": 2,
+          "revisionId": "9688313c-54d5-422a-9ac3-246b266de36d"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.36",
+          "activityId": "d2173c86-e46f-55cc-a851-343e015125e2",
+          "draftId": "3debe41a-dee3-5354-b6c0-4814c96b3ab0",
+          "draftVersion": 1,
+          "revisionId": "aeea08f0-bab7-4cdc-b200-5747de62f809"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.37",
+          "activityId": "1f898cbe-f24f-524b-ad6a-f4a763b33d9d",
+          "draftId": "4835d77f-a559-5ab3-9aef-d4a8f59505d6",
+          "draftVersion": 1,
+          "revisionId": "9c3de19e-e72e-4f1f-bd9b-22b3c4245613"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.38",
+          "activityId": "57ef209f-6e16-56b2-babd-9aaed672ae77",
+          "draftId": "92fa8834-123c-5a9d-bb9f-aa25b6ebec00",
+          "draftVersion": 1,
+          "revisionId": "f5d124b1-a034-4f0d-91ff-cee062c1b096"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.39",
+          "activityId": "38d2dc9b-9a10-5721-8327-0716e29d9775",
+          "draftId": "8416c527-b19c-5921-a81b-f217f6f70422",
+          "draftVersion": 1,
+          "revisionId": "d8b6d653-cdd7-4c5f-bf0d-a034c4cd6511"
+        }
+      ]
+    },
+    {
+      "id": "7bcfd623-cb4d-5045-9eb7-005b7bc9f3dc",
+      "slug": "matematica-construtor-intermediario",
+      "title": "Matemática · Construtor · Intermediário",
+      "profile": "construtor",
+      "kind": "bibliotecas",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/7bcfd623-cb4d-5045-9eb7-005b7bc9f3dc/testar",
+      "files": [
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-01.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-02.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-03.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-04.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-05.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-06.json"
+      ],
+      "items": [
+        {
+          "key": "balancas-2",
+          "activityId": "ca5e745a-c14f-538b-9796-6a5b2e68648e",
+          "draftId": "a15a9930-3d81-53bd-bafb-620940c0cacd",
+          "draftVersion": 2,
+          "revisionId": "07653e54-a2d8-4e21-851c-6d135e55831b"
+        },
+        {
+          "key": "balancas-4",
+          "activityId": "3d386ce1-007f-5f05-a045-150401392a1d",
+          "draftId": "8f92da23-1a12-57bf-bc8f-aadc5809b59d",
+          "draftVersion": 2,
+          "revisionId": "f87eb9b2-cd2c-4c83-b15a-e538c34d4175"
+        },
+        {
+          "key": "balancas-5",
+          "activityId": "04496291-7f09-5dfb-9048-cf3e815bfbe6",
+          "draftId": "f094e520-0230-5a91-a70b-7f8fafcf1651",
+          "draftVersion": 2,
+          "revisionId": "1793aa44-16ea-4366-ae45-d70766b3a094"
+        },
+        {
+          "key": "balancas-recuperacao-1",
+          "activityId": "caf01fbb-4d7e-58d2-9bd1-0c3af1dade12",
+          "draftId": "ce91adc8-4746-51cf-9c46-f03fb5496482",
+          "draftVersion": 2,
+          "revisionId": "4131eb69-f081-466f-bcaa-ebcbe219d538"
+        },
+        {
+          "key": "balancas-recuperacao-2",
+          "activityId": "b8209ddc-6473-551d-a621-5a68e106d44b",
+          "draftId": "3beb1921-0949-5890-a557-153fe47dd575",
+          "draftVersion": 2,
+          "revisionId": "bf63fb97-d7da-47de-921b-7d5fa0017ed3"
+        },
+        {
+          "key": "caminhos-1",
+          "activityId": "932f1036-c1e8-549d-a508-6f61ffdd4c85",
+          "draftId": "493998a9-a956-5c46-9e57-d50a3b8293a5",
+          "draftVersion": 2,
+          "revisionId": "fcceb3f5-491f-41ac-9e85-7ba760efb208"
+        },
+        {
+          "key": "caminhos-2",
+          "activityId": "292e8941-e207-5db7-a23f-2625bbd42ba0",
+          "draftId": "787b3f3b-6bcb-5927-93d0-8368f11a5de4",
+          "draftVersion": 2,
+          "revisionId": "de599860-1756-4a74-9179-85d2559e4ab9"
+        },
+        {
+          "key": "caminhos-3",
+          "activityId": "775a19e6-ea53-5e1a-af1a-c32db1fa799a",
+          "draftId": "ae6a72d0-5b41-568e-8798-4f15c46e68a8",
+          "draftVersion": 2,
+          "revisionId": "561cf258-03d3-40a5-affa-edaf2aa920bb"
+        },
+        {
+          "key": "caminhos-4",
+          "activityId": "4b1ccf0d-1b58-5a52-8a95-7a8207d78b73",
+          "draftId": "53b70786-f0c2-5ad5-8f1c-1ec1842aafb2",
+          "draftVersion": 2,
+          "revisionId": "7ad39d85-0077-4eaa-9a73-b421d5221913"
+        },
+        {
+          "key": "caminhos-5",
+          "activityId": "1ee7edf2-8d8f-584e-923c-ca45726bc8f0",
+          "draftId": "090710f8-0a7e-5a9f-a80f-7c46e4b57f1c",
+          "draftVersion": 2,
+          "revisionId": "9cc7f299-07b5-447e-9e51-6d63d796cf9f"
+        },
+        {
+          "key": "caminhos-recuperacao-1",
+          "activityId": "ac513fa0-1ec9-574a-afaa-5941d5a174de",
+          "draftId": "cbb6e944-1e6c-5e14-9924-82ba3c14ae39",
+          "draftVersion": 2,
+          "revisionId": "66927cb7-38ce-4d25-9d00-2baf1d5f7666"
+        },
+        {
+          "key": "caminhos-recuperacao-2",
+          "activityId": "71d098f3-9cff-5050-ae16-039aa42078da",
+          "draftId": "83ae3652-531e-592b-848d-b44e9868737d",
+          "draftVersion": 2,
+          "revisionId": "781f2528-1e00-4a8a-a6cf-7a2e8355113b"
+        },
+        {
+          "key": "composicao-de-figuras-2",
+          "activityId": "40eeafbe-a329-5733-968f-ba011f378d04",
+          "draftId": "0a309e5f-0999-5256-b914-f1f28e5739c3",
+          "draftVersion": 2,
+          "revisionId": "fd76c33f-8419-403c-bf56-dc1a5ac79d35"
+        },
+        {
+          "key": "composicao-de-figuras-3",
+          "activityId": "bc359594-6be9-530f-9de2-53c67ff28cc0",
+          "draftId": "0239c976-c8b2-5769-9d01-89c862b58cf6",
+          "draftVersion": 2,
+          "revisionId": "a7f5afd2-c2ad-47b2-95d9-0096075e416f"
+        },
+        {
+          "key": "composicao-de-figuras-recuperacao-1",
+          "activityId": "df68e482-ca31-5cbe-9ee8-1075e7b93716",
+          "draftId": "5d3ff6ab-8cc6-5fe5-90b8-11cffd66d853",
+          "draftVersion": 2,
+          "revisionId": "136b8b49-9f85-4a65-b1ad-b1756765899e"
+        },
+        {
+          "key": "composicao-de-figuras-recuperacao-2",
+          "activityId": "9913345a-e5f0-553c-9ccf-ced66d8258c3",
+          "draftId": "c6f9f44f-fe1b-55e5-8646-a019d7f22a9b",
+          "draftVersion": 2,
+          "revisionId": "b2e85497-3305-49a3-b8d6-bb388c179c4d"
+        },
+        {
+          "key": "contagem-inicial-2",
+          "activityId": "a84b22b5-df3b-5291-9ba1-7ca4efbb0924",
+          "draftId": "39b42269-d0e9-5fb3-b1e1-54bfd7dbfeda",
+          "draftVersion": 2,
+          "revisionId": "38b01f44-26d2-45a3-8734-e6688fed4337"
+        },
+        {
+          "key": "contagem-inicial-3",
+          "activityId": "61f2fe9f-1075-5928-bdc3-145b3c360b99",
+          "draftId": "c20cd010-bcf1-550f-b7a0-3ca7ddd12dc1",
+          "draftVersion": 2,
+          "revisionId": "25a8d857-1216-4027-849d-de01bb02c8ae"
+        },
+        {
+          "key": "investigacao.balancas",
+          "activityId": "847ef170-b69c-520e-8e3e-4a897903cd76",
+          "draftId": "1ec1da12-04d0-5c33-add0-8b462c38c587",
+          "draftVersion": 2,
+          "revisionId": "27abe571-2c6a-4478-81f2-86943f6d0c59"
+        },
+        {
+          "key": "investigacao.contagem-inicial",
+          "activityId": "f9af3a48-a400-518c-84fb-c9f6b21cb915",
+          "draftId": "11da8c45-be94-5ae9-9d2a-235c8ba039a0",
+          "draftVersion": 2,
+          "revisionId": "f355f642-4988-47e1-9f8d-b9cf02831c90"
+        },
+        {
+          "key": "investigacao.tempo-e-medidas",
+          "activityId": "85387bbf-2a6e-52c1-aee5-c53150185fd2",
+          "draftId": "4ffe85af-0054-5630-aba0-60b620c7fb88",
+          "draftVersion": 2,
+          "revisionId": "658420b7-c962-46b4-a93b-98bb6c7e274e"
+        },
+        {
+          "key": "orientacao-espacial-1",
+          "activityId": "5b176c11-7b14-5f90-8428-065783c4243e",
+          "draftId": "68f496ff-4df4-57cd-9f06-4ed18f492203",
+          "draftVersion": 3,
+          "revisionId": "df275d03-5e39-4f74-ac36-670d81866be8"
+        },
+        {
+          "key": "orientacao-espacial-2",
+          "activityId": "bfc4469a-36ee-5002-bf59-1206be43ba90",
+          "draftId": "47382ccd-dfa9-5127-9e7d-0864dfbcfacc",
+          "draftVersion": 3,
+          "revisionId": "8c16818e-9be3-4a6b-816c-3772a455f87f"
+        },
+        {
+          "key": "orientacao-espacial-3",
+          "activityId": "02de76f6-7970-5c96-9547-51a8da9dd50a",
+          "draftId": "f22ef552-ad94-54e9-b795-272907114940",
+          "draftVersion": 3,
+          "revisionId": "105b7777-3b75-4162-8ee2-34fc2b8c463f"
+        },
+        {
+          "key": "orientacao-espacial-recuperacao-1",
+          "activityId": "ddab3072-fef0-565a-8b82-90a5ca6a40d5",
+          "draftId": "2e019b4d-f31c-5ad9-8201-581a5f71149d",
+          "draftVersion": 3,
+          "revisionId": "8d32d435-4790-4370-b025-9828a7e10167"
+        },
+        {
+          "key": "orientacao-espacial-recuperacao-2",
+          "activityId": "82eb0550-92f9-52cf-9f30-7afcc1f164e8",
+          "draftId": "d51d20e9-eb96-5f62-ad49-f53ec3b38224",
+          "draftVersion": 3,
+          "revisionId": "1b72145e-b49e-4202-8c1e-241bd76841f2"
+        },
+        {
+          "key": "padroes-iniciais-3",
+          "activityId": "81c0afd4-093f-5f64-b2ed-a627f448b822",
+          "draftId": "812e6924-7138-5667-8459-a5323708bdad",
+          "draftVersion": 3,
+          "revisionId": "6dc2c6d8-e515-4cfd-af39-861eeab7312a"
+        },
+        {
+          "key": "padroes-iniciais-recuperacao-1",
+          "activityId": "e609df72-c4f0-53ce-a13e-6a41126398e8",
+          "draftId": "9131213b-4de5-5387-9b03-15163013c648",
+          "draftVersion": 3,
+          "revisionId": "0579676a-1872-4626-805b-ef71a6907917"
+        },
+        {
+          "key": "padroes-iniciais-recuperacao-2",
+          "activityId": "0b0319c1-b582-5280-8a18-d846dd5a5ddc",
+          "draftId": "db1daef1-91ea-57a1-a55c-0816a6ef9525",
+          "draftVersion": 3,
+          "revisionId": "a47300f9-35cd-4372-9d3b-14745775cec0"
+        },
+        {
+          "key": "tabelas-1",
+          "activityId": "bfe72e83-03e9-510c-9585-70b1b88437bd",
+          "draftId": "772c7861-a545-5b1f-a6b8-249bba5eb1c7",
+          "draftVersion": 2,
+          "revisionId": "fe45f0d3-aa70-4616-bb4b-8c478777a870"
+        },
+        {
+          "key": "tabelas-2",
+          "activityId": "a1eecac8-8b41-5f0a-bc75-3d415d3caec6",
+          "draftId": "d89e93b5-6460-518e-a99d-146fce0d138d",
+          "draftVersion": 2,
+          "revisionId": "6f2b574b-854d-4832-8a9b-627a078d42f7"
+        },
+        {
+          "key": "tabelas-4",
+          "activityId": "99fbb73a-4db3-5cbc-83dd-03fff63bd1bd",
+          "draftId": "6b2a288a-bd51-5f6c-b271-985a9cee4d42",
+          "draftVersion": 2,
+          "revisionId": "8fe49cbd-1123-49a9-a250-903db96e0102"
+        },
+        {
+          "key": "tabelas-5",
+          "activityId": "67355956-9acb-5757-90d8-fa8db64e6367",
+          "draftId": "f0c1e4b4-ab99-51ac-8e43-8900d3512200",
+          "draftVersion": 2,
+          "revisionId": "ac38132b-6917-4580-bdb0-cd2f576787d6"
+        },
+        {
+          "key": "tempo-e-medidas-1",
+          "activityId": "d1487c29-7d4b-5c17-ad96-625b447f247d",
+          "draftId": "ad25c3f4-46ae-581f-9d0e-38f4c49e96ab",
+          "draftVersion": 2,
+          "revisionId": "1647ad60-350c-4d8e-837f-2a077d066b8b"
+        },
+        {
+          "key": "tempo-e-medidas-2",
+          "activityId": "709c86e3-1d05-591b-a1b9-cff9d684d07e",
+          "draftId": "23571ea0-992c-5579-b1e3-dff7b654f817",
+          "draftVersion": 2,
+          "revisionId": "70a731ad-9aa9-4c1f-bba2-6cf7d6e2a31b"
+        },
+        {
+          "key": "tempo-e-medidas-3",
+          "activityId": "c489b148-c837-5bdf-9a8c-3dec9de0dc49",
+          "draftId": "7ec2b9f0-f974-5a3b-9b83-bec8f13ea8ee",
+          "draftVersion": 2,
+          "revisionId": "e30958e7-d129-4ae6-802c-040a6187f6d1"
+        },
+        {
+          "key": "tempo-e-medidas-4",
+          "activityId": "f48c33a1-b407-5669-96e5-07f0e270ec64",
+          "draftId": "efdbec94-1e21-562c-b7af-b4ba1be72085",
+          "draftVersion": 2,
+          "revisionId": "5b1d5001-bacb-46cd-ae8a-f5aa82de6f83"
+        },
+        {
+          "key": "tempo-e-medidas-5",
+          "activityId": "1b268860-87ca-5e13-a0b0-84f56d6fa05a",
+          "draftId": "7df83c07-bb8b-510c-a473-9289c4d30da0",
+          "draftVersion": 2,
+          "revisionId": "7c256ae1-6d62-4b3f-8dbd-3276dfb9648a"
+        },
+        {
+          "key": "tempo-e-medidas-recuperacao-1",
+          "activityId": "910c38d5-f1e0-51a6-ac22-4e41df215aef",
+          "draftId": "5086a2b8-a520-5bc2-8e86-de39415780b9",
+          "draftVersion": 2,
+          "revisionId": "6f3ee039-a175-43ab-938f-56499d002404"
+        },
+        {
+          "key": "tempo-e-medidas-recuperacao-2",
+          "activityId": "29d8b24a-2c23-5fd9-9074-04b58e3f3c63",
+          "draftId": "2abd157c-f6c7-5629-9030-a7f8f17058f1",
+          "draftVersion": 2,
+          "revisionId": "3255e407-57ea-4213-9263-4221c4502570"
+        },
+        {
+          "key": "laboratorio.l04.calendario",
+          "activityId": "d87926e3-6466-52eb-9d3f-3112229d3f91",
+          "draftId": "fc2c33ae-0f1c-552d-a4d2-3abfc7bec5bf",
+          "draftVersion": 1,
+          "revisionId": "27a479be-dbe9-4da1-9efc-d2c96548c322"
+        },
+        {
+          "key": "laboratorio.l04.capacidade",
+          "activityId": "82168b04-e4f5-51d1-9be2-2f8c5af226ea",
+          "draftId": "d8f52106-e21d-5cd7-94ed-4a4fe13f718d",
+          "draftVersion": 1,
+          "revisionId": "aebd1767-74f0-4f78-8f15-04b8b31d9fe1"
+        },
+        {
+          "key": "laboratorio.l04.regua-e-comprimentos",
+          "activityId": "96f4c5f3-0f68-50c7-b5cb-c6fd6ae1bada",
+          "draftId": "3eb63476-8278-5fcc-8606-eb0b040268a3",
+          "draftVersion": 1,
+          "revisionId": "18e3a8e8-4252-494a-9bda-b41c8e9d2636"
+        },
+        {
+          "key": "laboratorio.l04.relogio-e-duracao",
+          "activityId": "de278f6b-42fe-5a95-9e92-c766022fa3d1",
+          "draftId": "c9d5c79e-fc52-54d5-9d93-113625ccbcae",
+          "draftVersion": 1,
+          "revisionId": "f423296c-2bba-4b03-b22a-a58513b8290c"
+        },
+        {
+          "key": "laboratorio.l06.dobrar-cortar-abrir",
+          "activityId": "ecdc853f-306c-5fff-91ee-8504aba243de",
+          "draftId": "e0973e3e-ff7f-51c0-85f1-561b45a830a1",
+          "draftVersion": 1,
+          "revisionId": "d1067861-2dc1-415f-abe0-fea245e26cb2"
+        },
+        {
+          "key": "laboratorio.l07.distancia-total",
+          "activityId": "0b9752a1-f4d1-53c3-b58d-0678f31f1ecd",
+          "draftId": "2a3055a4-3da6-5505-a13b-658849467e29",
+          "draftVersion": 1,
+          "revisionId": "b1e3db43-af77-4428-853f-30d90bbcabea"
+        },
+        {
+          "key": "laboratorio.l07.instrucoes-malha",
+          "activityId": "56552ae0-1524-523f-bab8-b779e59f91de",
+          "draftId": "37483448-2804-5ad0-9a8f-f0a4c1bbedd1",
+          "draftVersion": 2,
+          "revisionId": "2fe00544-5335-444b-9bdb-22f6a8e73022"
+        },
+        {
+          "key": "laboratorio.l07.labirinto-e-retrocesso",
+          "activityId": "1e9cea5c-f7d1-5bc4-a0e1-5c341ae4683d",
+          "draftId": "da4067fe-3615-5393-a505-2dcf694e87e3",
+          "draftVersion": 1,
+          "revisionId": "9edf446c-b657-427e-a6f0-e12c72183021"
+        },
+        {
+          "key": "laboratorio.l07.multiplos-criterios",
+          "activityId": "882b2d3f-eac7-5c14-8227-94c2fba71bf9",
+          "draftId": "068c0304-a826-583f-8e2f-3ca5bad3773e",
+          "draftVersion": 1,
+          "revisionId": "31714c01-721d-4fda-bc7d-022d5a87a351"
+        },
+        {
+          "key": "laboratorio.l08.numero-escondido",
+          "activityId": "935532b3-6911-59ab-8549-3bbc3adaad89",
+          "draftId": "9f254ef0-f01c-5051-8e26-4090950ad7e9",
+          "draftVersion": 2,
+          "revisionId": "8c98b136-d53d-40ef-8a79-e4179ba8ff54"
+        },
+        {
+          "key": "laboratorio.l08.peso-desconhecido",
+          "activityId": "42367eaa-8be2-5741-888f-54d8fdfa3df9",
+          "draftId": "a3301dcf-c4da-554f-9242-cb52a8612e05",
+          "draftVersion": 1,
+          "revisionId": "778b6da7-8fb1-4d15-96ad-57d00728fbc3"
+        },
+        {
+          "key": "laboratorio.l09.crescer-diminuir",
+          "activityId": "bd581734-2bea-529b-b581-d327617bbc1e",
+          "draftId": "e10bac79-b45b-5ec2-bcdd-90377c8d73d7",
+          "draftVersion": 2,
+          "revisionId": "f81c1ec1-92bf-4158-81b4-2fefb45d361d"
+        },
+        {
+          "key": "laboratorio.l09.posicao-e-quantidade",
+          "activityId": "af52b5b2-3b7b-5c3c-9acc-f1a0e5a88785",
+          "draftId": "f65940c1-f99d-5c95-8d30-452ae3777a66",
+          "draftVersion": 1,
+          "revisionId": "e20f47c7-f8f6-45a2-9884-8bc8ee485332"
+        },
+        {
+          "key": "laboratorio.l09.prever-e-explicar",
+          "activityId": "f9473472-7884-5898-9321-49fb39d8f7b0",
+          "draftId": "34525cec-d0e1-520e-8c15-a205735dc541",
+          "draftVersion": 2,
+          "revisionId": "e09c8729-22c4-4743-96aa-54e55a82be02"
+        },
+        {
+          "key": "laboratorio.l09.quadros-e-figuras",
+          "activityId": "5c626a7b-7df1-5c3c-87e7-b1ea5540a405",
+          "draftId": "f20782c6-5726-526f-84ff-0019113eb829",
+          "draftVersion": 2,
+          "revisionId": "a910681f-56f0-4b1d-952f-531ac5f70392"
+        },
+        {
+          "key": "laboratorio.l09.repetir-e-crescer",
+          "activityId": "e6a51dca-16c2-5819-b5cd-3fdf451c5564",
+          "draftId": "3c6be9e6-937f-5602-82b3-1122553740fa",
+          "draftVersion": 2,
+          "revisionId": "70aacca7-4565-4cd1-bf8e-621661fa1623"
+        },
+        {
+          "key": "laboratorio.l14.completar-valores",
+          "activityId": "9cf93277-7649-5e2d-a7a3-44d4f7eaef46",
+          "draftId": "1499db6f-520b-5aa6-889d-9246bbfe81e2",
+          "draftVersion": 1,
+          "revisionId": "78e446c8-6ba0-42ba-887b-29bda5f0a231"
+        },
+        {
+          "key": "laboratorio.l14.tabela-barras",
+          "activityId": "738fc630-eee9-5a4e-8d1c-05dfe2e8a02c",
+          "draftId": "751d6ffb-138d-537b-9c54-e9aba0cecda2",
+          "draftVersion": 1,
+          "revisionId": "8a8ca615-7807-4126-bafa-984df4854e39"
+        },
+        {
+          "key": "laboratorio.l19.pecas-e-faces-ocultas",
+          "activityId": "d9af856f-1318-5c7b-a1da-ae1f65bb2fc3",
+          "draftId": "4dbdf5cf-4b38-5518-a5b4-451b7978452f",
+          "draftVersion": 1,
+          "revisionId": "85424d14-3fb2-4aa0-b6b8-1f3a5bf4b9bf"
+        },
+        {
+          "key": "laboratorio.l19.vistas",
+          "activityId": "cecb2080-a337-55ea-b106-f9f425890632",
+          "draftId": "30f4abf6-2e82-5bcf-b9cf-42e5ba8eefe7",
+          "draftVersion": 2,
+          "revisionId": "a1e43420-19e5-45d3-ab4a-3440b4700999"
+        },
+        {
+          "key": "mo.construtor.decimal.intermediate.1",
+          "activityId": "506c3da8-303a-5da0-bf14-94a769f7e701",
+          "draftId": "8cba6c5e-c16a-5074-9d93-7b2ceaa85921",
+          "draftVersion": 3,
+          "revisionId": "c36bccb9-e8cc-4e91-b308-834ba6663f74"
+        },
+        {
+          "key": "mo.construtor.decimal.intermediate.2",
+          "activityId": "db1c22c2-a54e-50a6-a426-4698597a36c7",
+          "draftId": "2224efff-a512-50f7-a1fa-ce9530e7ff3a",
+          "draftVersion": 3,
+          "revisionId": "d0e739b2-4d92-4bca-8c2d-529542cd7c96"
+        },
+        {
+          "key": "mo.construtor.decimal.intermediate.3",
+          "activityId": "61fa5268-7474-5cd1-b0cd-ff363940a367",
+          "draftId": "fe7fd65c-cc22-57dc-bedc-22f600b51943",
+          "draftVersion": 3,
+          "revisionId": "ae6ce811-bfc1-46ac-bb50-0fcbd8492431"
+        },
+        {
+          "key": "mo.construtor.decimal.intermediate.4",
+          "activityId": "e134fa03-98df-5ff8-a5dd-11783c8e532a",
+          "draftId": "f882a63d-83c8-52da-99ae-4ff24c9be29d",
+          "draftVersion": 3,
+          "revisionId": "194fadbd-5f25-42f3-ad40-33a81a3aad0c"
+        },
+        {
+          "key": "mo.construtor.igualdade.intermediate.1",
+          "activityId": "f1c9399e-b5e3-5e8e-9a4f-3a1c8b962a20",
+          "draftId": "6c7ba667-9e58-5e03-a9f9-a5b985db7d82",
+          "draftVersion": 3,
+          "revisionId": "b7774d0c-1883-4b27-a2c6-e11124ad6096"
+        },
+        {
+          "key": "mo.construtor.igualdade.intermediate.2",
+          "activityId": "3c0ef131-533f-52c9-b179-5b59bb6a05a7",
+          "draftId": "12d52e87-dfb4-5bc8-af58-071bbe6e176d",
+          "draftVersion": 3,
+          "revisionId": "b1947f97-fbf6-4369-89ac-47972a8eb3ab"
+        },
+        {
+          "key": "mo.construtor.igualdade.intermediate.3",
+          "activityId": "e57508ad-6593-534d-a25a-73eb2f3a89c7",
+          "draftId": "b30ca529-f70d-5412-9732-d2645f69b5f0",
+          "draftVersion": 3,
+          "revisionId": "ef746fd9-6f5b-41de-92e1-7d18a9f4868e"
+        },
+        {
+          "key": "mo.construtor.igualdade.intermediate.4",
+          "activityId": "527b7faf-e50d-59c8-bfb3-dd7cf49a23c7",
+          "draftId": "56a574de-7964-57d7-a490-b42c5ddd7447",
+          "draftVersion": 3,
+          "revisionId": "3981c7eb-3eff-4f33-9dd4-3f585cb96188"
+        },
+        {
+          "key": "mo.construtor.ciclo.intermediate.1",
+          "activityId": "66aaf03b-059b-5ef0-acb7-13502ddda00c",
+          "draftId": "ec91a455-3ec6-5526-82ed-00fbd75f2e1f",
+          "draftVersion": 3,
+          "revisionId": "2afdeda3-03c7-4e3b-ad90-388ed20f8d6c"
+        },
+        {
+          "key": "mo.construtor.ciclo.intermediate.2",
+          "activityId": "db72757a-a9ee-5a13-a8c3-0461bafcfd2f",
+          "draftId": "2dd4df3d-91bf-573a-a249-ad82dc0ba68a",
+          "draftVersion": 3,
+          "revisionId": "52211ebb-4bb2-422a-9faf-92a71d742d2f"
+        },
+        {
+          "key": "mo.construtor.ciclo.intermediate.3",
+          "activityId": "33f7a2da-a1a7-57ad-bbbd-52f426ff9b87",
+          "draftId": "5756f7f7-abbc-582e-a0af-15d575161405",
+          "draftVersion": 3,
+          "revisionId": "cf296298-f701-4268-a176-cfcdaa76d77c"
+        },
+        {
+          "key": "mo.construtor.ciclo.intermediate.4",
+          "activityId": "eebbc246-b7db-5f47-a088-086a4bcd7094",
+          "draftId": "946334dd-ce5f-5e8d-ae71-6c131698f6ad",
+          "draftVersion": 3,
+          "revisionId": "c93ba0cb-72ea-494d-8621-91c9f2ebd84b"
+        },
+        {
+          "key": "mo.construtor.fila.intermediate.1",
+          "activityId": "3467d07b-3194-511a-bc5a-904be64e1df6",
+          "draftId": "7bada872-01d5-5bec-901d-882549afbc8c",
+          "draftVersion": 3,
+          "revisionId": "2e3e697a-6ce9-4350-9829-24eda8f88fb4"
+        },
+        {
+          "key": "mo.construtor.fila.intermediate.2",
+          "activityId": "67fd947f-d20b-5403-b382-03a2a7a9f03c",
+          "draftId": "236770c6-a77c-508d-b1b6-1afc238f6844",
+          "draftVersion": 3,
+          "revisionId": "99016649-af8b-4718-9788-da2cb9ff3e12"
+        },
+        {
+          "key": "mo.construtor.fila.intermediate.3",
+          "activityId": "7cb1ca3d-9590-56b4-8be2-8fc1d5a4f61d",
+          "draftId": "9aa7ea4c-3a24-55ff-8b17-382edd10e041",
+          "draftVersion": 3,
+          "revisionId": "3fd2c157-f0df-4d09-a320-93f6e9d3df8b"
+        },
+        {
+          "key": "mo.construtor.fila.intermediate.4",
+          "activityId": "8948f92e-fcab-5a55-ad84-a671cbedacdc",
+          "draftId": "2099d9da-ed6e-5a0c-a0ca-becdc853dbc8",
+          "draftVersion": 3,
+          "revisionId": "bee8b20b-e25e-4333-b027-e22fb0efbbe5"
+        },
+        {
+          "key": "mo.construtor.relogio.intermediate.1",
+          "activityId": "d2f76b64-4e2f-5f15-ac08-417af1441f10",
+          "draftId": "43931347-83da-553b-a639-8455d209b78c",
+          "draftVersion": 3,
+          "revisionId": "791456df-4f90-46e3-bace-77771d07112f"
+        },
+        {
+          "key": "mo.construtor.relogio.intermediate.2",
+          "activityId": "1db61ccc-5aee-5a03-b2b3-12fd7582f070",
+          "draftId": "dd047afe-1608-5fd2-9e9c-ad496fc977d8",
+          "draftVersion": 3,
+          "revisionId": "335bdf50-5781-4e91-ab97-626375f72ed3"
+        },
+        {
+          "key": "mo.construtor.relogio.intermediate.3",
+          "activityId": "b34a8871-c15f-50bc-a3eb-1ccaef4072e6",
+          "draftId": "b01da2fa-b45e-5c9d-8f43-f0e604fc56c5",
+          "draftVersion": 3,
+          "revisionId": "1e62e17a-1509-48ae-a809-65c5f7d65a0e"
+        },
+        {
+          "key": "mo.construtor.relogio.intermediate.4",
+          "activityId": "bc51a541-e5cb-58c2-a92b-27b6b5d97a5f",
+          "draftId": "ea5e77da-ce3d-5dfb-991c-0046654f09cb",
+          "draftVersion": 3,
+          "revisionId": "f667fdce-c14a-430d-a057-4af0fe063603"
+        },
+        {
+          "key": "mo.construtor.regua.intermediate.1",
+          "activityId": "0dd18a66-86d3-5470-aaf0-38d8a1434039",
+          "draftId": "b079796a-3240-549b-b3f5-2ca0133cf5a5",
+          "draftVersion": 3,
+          "revisionId": "47005432-3fa8-4b20-80ac-025cebe7bd68"
+        },
+        {
+          "key": "mo.construtor.regua.intermediate.2",
+          "activityId": "db06159e-4f52-52b9-8caf-a1adab82a380",
+          "draftId": "965e902d-d69f-5cf2-b8d9-9d0b9a6a15dc",
+          "draftVersion": 3,
+          "revisionId": "c9783838-28b8-4c68-a072-f359e971dc6d"
+        },
+        {
+          "key": "mo.construtor.regua.intermediate.3",
+          "activityId": "2f4d0970-72f1-519d-9eda-e16f13e23846",
+          "draftId": "7e210a5a-b903-5e0d-93fa-2eb77a03edbd",
+          "draftVersion": 3,
+          "revisionId": "dd342a9e-5040-4ecd-9ae8-cdef7ecf0f9f"
+        },
+        {
+          "key": "mo.construtor.regua.intermediate.4",
+          "activityId": "8986340e-b66f-5d03-9930-5c63c98abddd",
+          "draftId": "6682157a-1f29-5c6b-9ed8-8a1aaaa60309",
+          "draftVersion": 3,
+          "revisionId": "92f7e91e-129d-4e39-9fb4-ed2ac7bf9a9b"
+        },
+        {
+          "key": "mo.construtor.fracoes.intermediate.1",
+          "activityId": "99bfab37-7e22-5fa2-85bc-fc4e60d1ce5d",
+          "draftId": "558547c8-3596-5d34-ac06-8831eb2fa0a1",
+          "draftVersion": 3,
+          "revisionId": "36f41723-44f3-44a7-8698-dbe8f36096b2"
+        },
+        {
+          "key": "mo.construtor.fracoes.intermediate.2",
+          "activityId": "1fa44f89-8b89-55c5-b51e-523892c2e617",
+          "draftId": "19ee3ae3-31a3-550b-9dbf-dab81657f6a8",
+          "draftVersion": 3,
+          "revisionId": "90f42e20-3ccb-43a7-95b3-b37d57511740"
+        },
+        {
+          "key": "mo.construtor.fracoes.intermediate.3",
+          "activityId": "a42cea56-e71d-5263-b313-dc0580004c87",
+          "draftId": "00937f37-b5ef-506f-b3f5-f0a32202944a",
+          "draftVersion": 3,
+          "revisionId": "f85725dd-dc5a-4e1a-aef2-653a742b9393"
+        },
+        {
+          "key": "mo.construtor.fracoes.intermediate.4",
+          "activityId": "39f9b964-cddd-5a26-b2a1-d73fe79618a0",
+          "draftId": "01fafabb-3132-5e6a-8788-605907ead24d",
+          "draftVersion": 3,
+          "revisionId": "fd52d6e9-eae2-4113-80c1-3aac991d108e"
+        },
+        {
+          "key": "mo.construtor.porcentagem.intermediate.1",
+          "activityId": "5b252613-170f-5584-8134-b83a04d6acb0",
+          "draftId": "359c6e54-a334-5007-b857-b4256942b184",
+          "draftVersion": 3,
+          "revisionId": "62758bc3-1b2f-4e70-ae35-f1a3b8b0dff1"
+        },
+        {
+          "key": "mo.construtor.porcentagem.intermediate.2",
+          "activityId": "aa386a1e-84a0-5469-8da6-8915b6170753",
+          "draftId": "f330b1c5-9e55-54a0-a956-d247427fc217",
+          "draftVersion": 3,
+          "revisionId": "89f485de-72b7-40e7-b6ae-c8221aba42aa"
+        },
+        {
+          "key": "mo.construtor.porcentagem.intermediate.3",
+          "activityId": "e692893e-da1b-51b0-ad49-0feea50c85f3",
+          "draftId": "bbbe08b4-648a-53c6-9f6c-9fcceac66b41",
+          "draftVersion": 3,
+          "revisionId": "86c94eb7-7ab5-4d79-b63c-b03186e93a83"
+        },
+        {
+          "key": "mo.construtor.porcentagem.intermediate.4",
+          "activityId": "f2b0297f-14b3-55d2-937b-5f75964ad1fc",
+          "draftId": "e157a77a-0148-5fd0-b2f8-582c77190e3a",
+          "draftVersion": 3,
+          "revisionId": "82eda2aa-bc42-4234-a41a-5731efd055f8"
+        },
+        {
+          "key": "mo.construtor.proporcao.intermediate.1",
+          "activityId": "dff9ba25-3de0-5cc3-a3af-290eaeb9139b",
+          "draftId": "8911b7da-b9d1-5eca-8796-e876256b3262",
+          "draftVersion": 3,
+          "revisionId": "97c332a5-384a-4a12-b392-1af3f0906a4e"
+        },
+        {
+          "key": "mo.construtor.proporcao.intermediate.2",
+          "activityId": "8529e862-8537-5b83-ae7a-3327c39fc908",
+          "draftId": "bc3fa6a5-f4e6-590b-a527-5dc2c0526c4a",
+          "draftVersion": 3,
+          "revisionId": "35184b6d-3a2e-46f0-aceb-00a3c7e98ee3"
+        },
+        {
+          "key": "mo.construtor.proporcao.intermediate.3",
+          "activityId": "36efaf8a-db90-56e3-8a93-b437acb225d6",
+          "draftId": "0ca9a03e-c99c-57bc-8de9-33b8ef85b3ab",
+          "draftVersion": 3,
+          "revisionId": "b1177795-def4-4e02-9abb-e51acf965215"
+        },
+        {
+          "key": "mo.construtor.proporcao.intermediate.4",
+          "activityId": "5ee7e477-8a3c-5dc9-9f0b-e9b2c91e332b",
+          "draftId": "bf7542ac-d7a6-569c-b8b2-8e0b726b7da4",
+          "draftVersion": 3,
+          "revisionId": "44d9973d-59fa-4919-9ae7-b2d2a3518ed6"
+        },
+        {
+          "key": "mo.construtor.perimetro.intermediate.1",
+          "activityId": "1ae20b5c-5a7f-55aa-86cc-71ce186e2d34",
+          "draftId": "a2625215-fad3-5b94-978f-11dc5df9c486",
+          "draftVersion": 3,
+          "revisionId": "ac9963fe-5940-4b77-8af2-63a0d4f1c7b5"
+        },
+        {
+          "key": "mo.construtor.perimetro.intermediate.2",
+          "activityId": "ca050ac9-646b-58a2-bd79-465151cd6990",
+          "draftId": "8fa9ecff-1380-5b52-b817-e8d24b8532ff",
+          "draftVersion": 3,
+          "revisionId": "ce85be2c-5e66-412c-a098-764da721cad5"
+        },
+        {
+          "key": "mo.construtor.perimetro.intermediate.3",
+          "activityId": "514c6133-226b-5ec0-9c5d-24b2b45fd48c",
+          "draftId": "a142b3f9-e90e-5552-8330-6e10b2c5208c",
+          "draftVersion": 3,
+          "revisionId": "91793626-0f2c-4c5d-a4a8-d037639b315d"
+        },
+        {
+          "key": "mo.construtor.perimetro.intermediate.4",
+          "activityId": "a131c265-950c-5ac1-b608-79ffc4ac81f7",
+          "draftId": "83b13eff-c643-57c5-9aee-e9621a0789f6",
+          "draftVersion": 3,
+          "revisionId": "4a75b3e9-6b70-4e6b-8b1e-a3690e4f15e2"
+        },
+        {
+          "key": "mo.construtor.area.intermediate.1",
+          "activityId": "197c9f41-5894-5e65-a5c0-0a4810eb383a",
+          "draftId": "53c6699c-df3a-5636-895e-4367d1b1847c",
+          "draftVersion": 3,
+          "revisionId": "984a65ca-c318-45c1-b411-23c0077be8cc"
+        },
+        {
+          "key": "mo.construtor.area.intermediate.2",
+          "activityId": "29cc7f06-a81b-515a-98b0-60e190ee4650",
+          "draftId": "2e421dd5-9acc-5cf1-adbd-34561e9d5ed4",
+          "draftVersion": 3,
+          "revisionId": "52e32387-b035-4319-81fb-de3277ac0a9a"
+        },
+        {
+          "key": "mo.construtor.area.intermediate.3",
+          "activityId": "630bdcc3-6c88-5d58-874b-11cb229c8c4f",
+          "draftId": "5f2b8d69-846d-54fd-9522-473d4e1d50c9",
+          "draftVersion": 3,
+          "revisionId": "40c44080-2e24-42f5-9847-c9e533b5c9d8"
+        },
+        {
+          "key": "mo.construtor.area.intermediate.4",
+          "activityId": "f4b610c2-a0c9-50d0-a9c2-c1ad73fadef2",
+          "draftId": "4a813429-4ba7-5735-b3e5-c4c6cbe1b0d7",
+          "draftVersion": 3,
+          "revisionId": "811c39aa-25e1-4422-8623-b2262c1ef6db"
+        },
+        {
+          "key": "mo.construtor.cubos.intermediate.1",
+          "activityId": "422787ca-8ce8-54e3-b9f1-949f8960d94d",
+          "draftId": "0982106c-ef27-5f0a-ad35-875062c499b8",
+          "draftVersion": 3,
+          "revisionId": "846bbdc2-986b-4b4d-bb88-2c12eb11ff57"
+        },
+        {
+          "key": "mo.construtor.cubos.intermediate.2",
+          "activityId": "288165d5-e398-580e-92dc-d1a7a07cc3f6",
+          "draftId": "a2948ad9-1f9b-5c2e-b7ee-128e81ebda12",
+          "draftVersion": 3,
+          "revisionId": "fb2993cb-1d49-4928-bc8b-43b5141ecc6c"
+        },
+        {
+          "key": "mo.construtor.cubos.intermediate.3",
+          "activityId": "0b5752e8-3448-5367-8b55-b92b98016d5a",
+          "draftId": "5070fdc7-5b14-5b7c-b3aa-5e37976ee229",
+          "draftVersion": 3,
+          "revisionId": "5d104af5-7ff5-4482-b297-aebfa828c9ac"
+        },
+        {
+          "key": "mo.construtor.cubos.intermediate.4",
+          "activityId": "28358ce9-c7c0-51c6-8ed4-5363bc6e0aac",
+          "draftId": "a53c29e2-7432-56e2-a925-f77c08644497",
+          "draftVersion": 3,
+          "revisionId": "a250dcd9-5cf7-4536-850f-b926a1fa79f9"
+        },
+        {
+          "key": "mo.construtor.transformacoes.intermediate.1",
+          "activityId": "016f03a3-0e48-5e80-977e-d0c3d42d3f2b",
+          "draftId": "25d15db3-851c-59c7-93fc-8400b0415e9f",
+          "draftVersion": 3,
+          "revisionId": "8453fa19-ad9f-438c-b8c4-8528ed929c89"
+        },
+        {
+          "key": "mo.construtor.transformacoes.intermediate.2",
+          "activityId": "c0923251-229b-57f4-8707-0f023807990a",
+          "draftId": "831ddda1-b848-5adc-ac7e-dc5ba1fa82a3",
+          "draftVersion": 3,
+          "revisionId": "3d58549b-fb3e-4179-8277-184040d1ab7b"
+        },
+        {
+          "key": "mo.construtor.transformacoes.intermediate.3",
+          "activityId": "0dbc9317-2df4-52f6-b516-2401158fce72",
+          "draftId": "fbfb1fbb-852f-581e-8d94-c482b2a0dd86",
+          "draftVersion": 3,
+          "revisionId": "13427c79-eaa4-4980-b90a-8556e8b4a714"
+        },
+        {
+          "key": "mo.construtor.transformacoes.intermediate.4",
+          "activityId": "fa9004cf-e87b-514a-8457-a4430fe687b5",
+          "draftId": "4cc450a1-389b-5871-a899-6c723b5f68bc",
+          "draftVersion": 3,
+          "revisionId": "6c6f8236-c4e3-46e4-9a9f-14bdb48f5684"
+        },
+        {
+          "key": "mo.construtor.conjuntos.intermediate.1",
+          "activityId": "5b33d6c1-4512-5856-9139-12ae1b6922c3",
+          "draftId": "120c991f-9c68-5e1a-bce5-9fdb9dc77580",
+          "draftVersion": 3,
+          "revisionId": "7a974330-0ccd-4a4f-8aa6-58f24356d083"
+        },
+        {
+          "key": "mo.construtor.conjuntos.intermediate.2",
+          "activityId": "be77f8f8-694c-52c6-a258-f18009b0419e",
+          "draftId": "b8410309-f2d6-531d-b125-e8824f242713",
+          "draftVersion": 3,
+          "revisionId": "f7dd4849-6d31-4bc1-a9bc-48922b70083c"
+        },
+        {
+          "key": "mo.construtor.conjuntos.intermediate.3",
+          "activityId": "8fcde953-a0da-5131-8a93-4d6f465e560d",
+          "draftId": "a153deed-a9ba-5ade-9fc3-5ba61dff74dc",
+          "draftVersion": 3,
+          "revisionId": "a0c2cd35-2875-47c5-a215-243d51971ad6"
+        },
+        {
+          "key": "mo.construtor.conjuntos.intermediate.4",
+          "activityId": "f7194c11-7e88-586e-acb1-6cb324be4c2e",
+          "draftId": "5bd487cb-0dbb-540e-ba6b-c9cce8fd9778",
+          "draftVersion": 3,
+          "revisionId": "99bd22f7-8945-484f-9a51-348703b248ce"
+        },
+        {
+          "key": "mo.construtor.contagem.intermediate.1",
+          "activityId": "ac4aff75-6936-579d-acd9-114d1474491e",
+          "draftId": "0784bb3c-5b48-5f7c-a4cb-a76b98f73069",
+          "draftVersion": 3,
+          "revisionId": "0170997a-65a5-4d01-b2b9-70b3f6a012f1"
+        },
+        {
+          "key": "mo.construtor.contagem.intermediate.2",
+          "activityId": "16443951-b519-5b12-9ae7-8293cf43df23",
+          "draftId": "efcd6796-a0d9-50c4-a734-a139aa676adc",
+          "draftVersion": 3,
+          "revisionId": "d20c48e6-20c4-48aa-819b-ca1ba8e13a8d"
+        },
+        {
+          "key": "mo.construtor.contagem.intermediate.3",
+          "activityId": "42338f08-5452-5a1b-9c48-8dbec5d56709",
+          "draftId": "a738bbb9-164c-520a-8198-6034d2f43960",
+          "draftVersion": 3,
+          "revisionId": "6104a353-2c61-484f-8352-6d38cffd27d4"
+        },
+        {
+          "key": "mo.construtor.contagem.intermediate.4",
+          "activityId": "c6693d30-f1c6-5b51-bbb3-039fa02bda94",
+          "draftId": "b014e5d4-fe19-57b8-94e1-36e1b48fc89a",
+          "draftVersion": 3,
+          "revisionId": "1d4d1a95-4fe2-4ad5-8c3f-0b795e8b5819"
+        },
+        {
+          "key": "mo.construtor.caminhos.intermediate.1",
+          "activityId": "4804911f-7bbd-5a8a-ab75-cedf6f80ef73",
+          "draftId": "98eb660b-0cfb-59a4-bdb5-ca0be6b9cc23",
+          "draftVersion": 3,
+          "revisionId": "3257879b-4273-43dd-8318-e8b01f17a5d8"
+        },
+        {
+          "key": "mo.construtor.caminhos.intermediate.2",
+          "activityId": "22ce80b7-80d4-5ef1-988b-fea47653c3e7",
+          "draftId": "a8f08c27-58b9-50e2-b4bf-55cc0345fe92",
+          "draftVersion": 3,
+          "revisionId": "78729b49-18bc-464a-a25c-883581ed9bc4"
+        },
+        {
+          "key": "mo.construtor.caminhos.intermediate.3",
+          "activityId": "8a0128cb-db2e-561c-aa7c-7a4ebf772463",
+          "draftId": "76592ec0-03ee-5d75-ab5a-7920fff097af",
+          "draftVersion": 3,
+          "revisionId": "ba90fa01-ed77-47c7-83f8-5995c225543f"
+        },
+        {
+          "key": "mo.construtor.logica.intermediate.1",
+          "activityId": "6a08cac9-2d47-5e2c-8544-9ef848e55f9b",
+          "draftId": "83098b7c-4c5e-5881-bb07-f5b89697c8ef",
+          "draftVersion": 3,
+          "revisionId": "25226af7-6382-4b5e-bd73-b4cf06087786"
+        },
+        {
+          "key": "mo.construtor.dados.intermediate.1",
+          "activityId": "0e95fc73-421e-5111-bfa2-ffe0f73bc8fd",
+          "draftId": "cae42a8e-ba2a-59f4-a764-9f488702db7c",
+          "draftVersion": 3,
+          "revisionId": "9439a198-05ae-48e5-958a-c9fef3c876a5"
+        },
+        {
+          "key": "mo.construtor.dados.intermediate.2",
+          "activityId": "1b96fe11-7100-5108-a016-07d8bee0c4a7",
+          "draftId": "d7b4923d-ac8e-5aa7-89ef-04205441d792",
+          "draftVersion": 3,
+          "revisionId": "ab6efae3-a79b-43ee-8e20-217f34169b7d"
+        },
+        {
+          "key": "mo.construtor.dados.intermediate.3",
+          "activityId": "067c23c3-0d65-506e-b765-efa1ddf40e88",
+          "draftId": "8ac1b0f8-10f8-56f5-8a16-ab8f55f0e1ff",
+          "draftVersion": 3,
+          "revisionId": "53ef7ecd-fd83-492b-acdc-19e61aba1359"
+        },
+        {
+          "key": "mo.construtor.dados.intermediate.4",
+          "activityId": "d9bc1f13-9ac8-57a7-9d52-d1ab8b69d396",
+          "draftId": "0da6eaea-6484-5b72-b85d-9d8c9a9aadc4",
+          "draftVersion": 3,
+          "revisionId": "b974328a-3bec-4309-805b-01ef6dfa06bd"
+        },
+        {
+          "key": "mo.construtor.operacoes.intermediate.1",
+          "activityId": "27796ca0-f8b1-5952-8181-0bb7c041300e",
+          "draftId": "e8bdd6e9-463f-533a-bb34-6507b4e9da3f",
+          "draftVersion": 3,
+          "revisionId": "47c2dc9c-7aa6-4686-8b98-4428543a3892"
+        },
+        {
+          "key": "mo.construtor.operacoes.intermediate.2",
+          "activityId": "10852738-f86b-5fa1-ab7a-bbe4e38ac564",
+          "draftId": "e008bf56-7bf4-571f-822d-ec594f6ffc27",
+          "draftVersion": 3,
+          "revisionId": "81a606b3-145a-4892-b095-19d213c09559"
+        },
+        {
+          "key": "mo.construtor.operacoes.intermediate.3",
+          "activityId": "98b374f6-a493-58b4-8e83-0fd7703dd55b",
+          "draftId": "07066915-d221-5007-ba94-0cb144b9b953",
+          "draftVersion": 3,
+          "revisionId": "bdd52ea9-fa08-4c3c-a367-718145528cfd"
+        },
+        {
+          "key": "mo.construtor.operacoes.intermediate.4",
+          "activityId": "f002bdbb-95c3-56bd-81aa-da3bafdc9de5",
+          "draftId": "f90ec34e-f7a3-56f5-855f-89086ebce298",
+          "draftVersion": 3,
+          "revisionId": "6ac9099b-386e-44d8-9d00-0e96fc1f4b8c"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.intermediate.1",
+          "activityId": "1b265df8-ecc9-5d01-9213-c8ceda0e75b9",
+          "draftId": "8dda1f12-13c8-5302-ab19-19cf11762200",
+          "draftVersion": 3,
+          "revisionId": "83d3f468-0a5e-455e-8e79-71404765ae9d"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.intermediate.2",
+          "activityId": "49ad7e69-296f-561b-ac90-a541d04cc08d",
+          "draftId": "2a15ba32-d595-52de-a656-c6b96a4fa5c1",
+          "draftVersion": 3,
+          "revisionId": "67a2df73-7265-493e-904c-c0f356b07c3e"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.intermediate.3",
+          "activityId": "a3d6411e-a983-53f1-9557-cfac2a12914b",
+          "draftId": "3a18e01d-09ba-51bd-86fa-efc6fbe1a387",
+          "draftVersion": 3,
+          "revisionId": "62907956-7520-4ff3-8780-2a0fb7a02fe3"
+        },
+        {
+          "key": "mo.construtor.trocas-posicionais.intermediate.4",
+          "activityId": "04109694-6b67-5b1b-8007-43c95606dad8",
+          "draftId": "c8694337-9a6d-53e3-93f7-25d494aa93b1",
+          "draftVersion": 3,
+          "revisionId": "301a2d8a-03f2-4966-a97d-25e6637cc833"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.intermediate.1",
+          "activityId": "cbefc7a9-1df9-5b03-a314-9d660549a743",
+          "draftId": "882b19ee-36ce-5c8e-9657-c9c5e1383c24",
+          "draftVersion": 3,
+          "revisionId": "f48a1fef-6d19-4253-921d-f8a911b0c48f"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.intermediate.2",
+          "activityId": "95081cdc-4a3e-5f63-8378-aedbfd168f64",
+          "draftId": "9095b292-62fb-5d2c-8b55-547a6a3abc92",
+          "draftVersion": 3,
+          "revisionId": "3136f6e2-186b-4726-804e-f4257d2c4dff"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.intermediate.3",
+          "activityId": "7acbb9eb-a8b1-58ed-98f7-c6ae475c8ca4",
+          "draftId": "1f7e9f2a-b8af-5e5f-968e-b6b9acabd379",
+          "draftVersion": 3,
+          "revisionId": "ce8b7660-90fc-4dab-9ca2-f8283450506a"
+        },
+        {
+          "key": "mo.construtor.multiplicar-decompor.intermediate.4",
+          "activityId": "26e05755-e38d-5950-a7e8-6fd3d5fabc75",
+          "draftId": "fd0dfca4-14a3-57e7-ad37-60e5aca0893b",
+          "draftVersion": 3,
+          "revisionId": "46c3dd67-ac28-4e65-94fe-ed5a95321e7b"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.intermediate.1",
+          "activityId": "d973b572-8b4e-536b-b78a-1dca5403d900",
+          "draftId": "95a4de5d-b4c9-5419-ba00-45458d02135c",
+          "draftVersion": 3,
+          "revisionId": "da660bee-0d57-4453-ba75-d8ba99df1173"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.intermediate.2",
+          "activityId": "cb07b0e9-0109-55f3-b8af-26e83882e1c4",
+          "draftId": "8d14e817-6a0a-5d4e-8798-91fd8ee9c994",
+          "draftVersion": 3,
+          "revisionId": "d84e0afd-aa62-4274-ba06-a086877c07fd"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.intermediate.3",
+          "activityId": "07ae7274-1fc2-52eb-9eee-30c24f8860b4",
+          "draftId": "516d0403-caf8-5d4e-a2b7-305f6b4a993a",
+          "draftVersion": 3,
+          "revisionId": "551b910f-3a52-45d1-afd1-466154d2e6be"
+        },
+        {
+          "key": "mo.construtor.divisao-euclidiana.intermediate.4",
+          "activityId": "d252f358-07a9-5cea-aeb8-45e738af23fb",
+          "draftId": "2fc15349-57fc-5089-97df-e0e839169482",
+          "draftVersion": 3,
+          "revisionId": "b5a84a44-4949-4df3-856f-9770e9bb7fd8"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.intermediate.1",
+          "activityId": "d689526c-b35f-5b51-bd0f-8ee2c96dbc9d",
+          "draftId": "dd12aa54-66b6-5229-b028-2f0bab603e6d",
+          "draftVersion": 3,
+          "revisionId": "0a2cd8dc-4423-4145-b033-f1313d7b20ac"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.intermediate.2",
+          "activityId": "11398d4c-828d-5459-b234-6e2b4f38c5d4",
+          "draftId": "d6be8f65-aed9-559a-9267-863f2943c699",
+          "draftVersion": 3,
+          "revisionId": "0b090e99-4e46-467e-9958-96f6d1a2d977"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.intermediate.3",
+          "activityId": "c6ec6ec9-6b91-5704-830d-de3c8653f8d2",
+          "draftId": "dd7aaf02-3601-5344-b801-75d921914b9b",
+          "draftVersion": 3,
+          "revisionId": "eb4ec460-c5bd-467c-a47f-52f2d876df4e"
+        },
+        {
+          "key": "mo.construtor.medidas-unidades.intermediate.4",
+          "activityId": "8aa21cef-6420-5f44-a351-a42564b181e4",
+          "draftId": "a130d716-8801-5a81-9afe-b06cbf299d63",
+          "draftVersion": 3,
+          "revisionId": "2099d2ba-ff33-45ec-b524-232be9077f5e"
+        },
+        {
+          "key": "mo.construtor.calendario.intermediate.1",
+          "activityId": "afcac001-c8f7-5ec2-9731-f25bbf63c4ae",
+          "draftId": "6cfd7b0d-e204-53b8-bc0d-34393ccb0bf5",
+          "draftVersion": 3,
+          "revisionId": "cbf3472c-d854-4f56-b211-f59619a867a8"
+        },
+        {
+          "key": "mo.construtor.calendario.intermediate.2",
+          "activityId": "2ba65380-e8c4-5384-959e-a2b4c613c915",
+          "draftId": "66a3dd4c-1e13-519c-b43b-f206e3c399d7",
+          "draftVersion": 3,
+          "revisionId": "b59ccc65-3134-4b9c-bd0d-46923f871c6a"
+        },
+        {
+          "key": "mo.construtor.calendario.intermediate.3",
+          "activityId": "faba73b7-0b3b-5f11-a71e-637bc0ae92ba",
+          "draftId": "c88f964d-007f-5d8c-bab8-3dc56b20bfaa",
+          "draftVersion": 3,
+          "revisionId": "699657d1-895e-4357-adb2-d38f02872dc8"
+        },
+        {
+          "key": "mo.construtor.calendario.intermediate.4",
+          "activityId": "51a5346c-1ecc-535e-a6e4-8d290805eb54",
+          "draftId": "e28c34b5-4d3b-565e-afe0-7baa3cb7687a",
+          "draftVersion": 3,
+          "revisionId": "f4ca6c06-8c3e-4af7-9d93-e13444bd3064"
+        },
+        {
+          "key": "mo.construtor.extremos.intermediate.1",
+          "activityId": "ed8db0cf-3544-5109-a319-36e851ff67d0",
+          "draftId": "8b8738cc-57da-5a7f-9db0-a9846787530b",
+          "draftVersion": 3,
+          "revisionId": "a746673c-d729-483a-8835-b59fe9e50fa1"
+        },
+        {
+          "key": "mo.construtor.poligonos.intermediate.1",
+          "activityId": "828c812b-c037-520f-a8c6-eb725109adaf",
+          "draftId": "e1c37b50-14f7-5929-b836-d73368f05e5c",
+          "draftVersion": 3,
+          "revisionId": "e8a33ca0-b0a9-4699-af64-238b62df98a1"
+        },
+        {
+          "key": "mo.construtor.poligonos.intermediate.2",
+          "activityId": "3a2bd381-f9c4-5367-a3cf-829c02dd3d8c",
+          "draftId": "fa116607-3730-538d-85b5-74b5df0a567b",
+          "draftVersion": 3,
+          "revisionId": "b0196a34-8dd6-44e4-a83c-31e8d6b12e4a"
+        },
+        {
+          "key": "mo.construtor.poligonos.intermediate.3",
+          "activityId": "63247105-8ce7-521c-93e6-dfbd185c2b34",
+          "draftId": "e738e3cc-7132-5d59-8af6-5cf3a26f19c1",
+          "draftVersion": 3,
+          "revisionId": "0387c498-17d3-4068-a09e-6285d15304e6"
+        },
+        {
+          "key": "mo.construtor.poligonos.intermediate.4",
+          "activityId": "5bc37072-17ef-50c6-9d00-b4f49a8abd96",
+          "draftId": "f3e57ba7-716c-5bbf-a333-8707877cc35a",
+          "draftVersion": 3,
+          "revisionId": "b1e81a43-dd11-4595-b48c-5efd4e414f96"
+        },
+        {
+          "key": "mo.construtor.gavetas.intermediate.1",
+          "activityId": "ce090af0-57f6-505a-af88-bebbeed6d695",
+          "draftId": "ce34e6c9-5127-55f3-a581-74590862b6c7",
+          "draftVersion": 3,
+          "revisionId": "ebb369a7-3738-42e5-9711-940708e50339"
+        },
+        {
+          "key": "mo.construtor.gavetas.intermediate.2",
+          "activityId": "e2e91052-04d3-5d44-8e3f-0d96bcf83fc2",
+          "draftId": "607eefe7-9f5d-5a95-b87c-e1cdbaada165",
+          "draftVersion": 3,
+          "revisionId": "8a84a6b3-bc33-42af-a1f4-05ab7f4cb8c8"
+        },
+        {
+          "key": "mo.construtor.gavetas.intermediate.3",
+          "activityId": "cba7fe96-11cf-5cc3-8855-a78aee9980e7",
+          "draftId": "f38f8a3f-25a1-5919-8f7a-c8b367f181e2",
+          "draftVersion": 3,
+          "revisionId": "dcd9b637-a885-4071-a35f-8ac865c5a2ac"
+        },
+        {
+          "key": "mo.construtor.gavetas.intermediate.4",
+          "activityId": "3fa4011c-9c47-578a-ab6f-bd06c6e706e8",
+          "draftId": "bf7c0050-daf4-511b-8c0d-7749c726e294",
+          "draftVersion": 3,
+          "revisionId": "e681dd93-ede6-498c-b32d-6e2158c47921"
+        },
+        {
+          "key": "mo.construtor.oficina-pecas.intermediate",
+          "activityId": "d1f91fee-1b5d-5880-ab07-0ff7d88fbcfd",
+          "draftId": "15bb0b54-4e7b-59fe-99b5-3b284228f656",
+          "draftVersion": 3,
+          "revisionId": "7068c6d2-d68e-4707-8d6a-d476fd4d6116"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.26",
+          "activityId": "d5052788-e1b6-57c5-bc3b-7ac8cdff5754",
+          "draftId": "f3a87438-11e7-5dbe-ad9f-8b38aaf7e2b4",
+          "draftVersion": 1,
+          "revisionId": "0ed6681a-0e1c-41b2-b351-aaaa2bb55c9f"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.27",
+          "activityId": "f4e24d35-6808-5a7e-8268-e68867f63b9e",
+          "draftId": "e858f65d-c862-5eb5-9f3f-f483f75fcc6b",
+          "draftVersion": 1,
+          "revisionId": "53e54fef-cba2-417e-ab43-882de0294095"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.28",
+          "activityId": "8418217b-6150-5bbe-aaed-a781fa4d2fdd",
+          "draftId": "86c45a94-5103-5c18-a0b6-95da0b9bc419",
+          "draftVersion": 1,
+          "revisionId": "3f34bfc7-7b5d-4d5d-aeb4-a2ad81395a5b"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.29",
+          "activityId": "4405bf90-e774-5d6a-89d3-d9e1fa0d5e5b",
+          "draftId": "9c6c8acf-99fe-5f6f-97ba-844f346fd1ab",
+          "draftVersion": 1,
+          "revisionId": "e84c8c97-76bb-407f-a0d4-4a71610c75cb"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.30",
+          "activityId": "c0bffefc-1d5a-50c9-b680-171b58ded274",
+          "draftId": "e9cb52de-8de3-558c-8ad5-5053d932db85",
+          "draftVersion": 1,
+          "revisionId": "f6e6dd16-1189-42e4-b5b9-e6539383e032"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.31",
+          "activityId": "b132db27-ffe1-56c8-be55-aee46d0b4f68",
+          "draftId": "304c34fa-202e-514c-8887-f5827a6cf4df",
+          "draftVersion": 1,
+          "revisionId": "1dc2cb44-a5b5-42f0-a742-1df9191c8b0c"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.32",
+          "activityId": "1ae45776-6a86-50b9-a6bb-95b638432110",
+          "draftId": "62ca4bce-0ddd-5695-a260-eee4326bc28e",
+          "draftVersion": 1,
+          "revisionId": "d5e1cb65-4299-4ae9-9758-62477518998d"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.33",
+          "activityId": "30bd9c0d-3252-58ad-a943-002da7826684",
+          "draftId": "4156519d-6b70-5b69-a53f-04fdbab7872e",
+          "draftVersion": 1,
+          "revisionId": "fae45501-d204-43cd-9065-7544538e4595"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.34",
+          "activityId": "132619ef-b475-5809-9663-031b57fa77ed",
+          "draftId": "1d0e30ea-1bc6-5c6e-8c5f-c63ccf7bab85",
+          "draftVersion": 1,
+          "revisionId": "e6bcbe20-2ffb-4162-bba2-f503cd6ea0c1"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.35",
+          "activityId": "f7233d2d-6131-5bcb-9efa-7e6c67e6ca53",
+          "draftId": "53094491-2321-5a37-a22c-a38186b528b8",
+          "draftVersion": 1,
+          "revisionId": "42ce39d0-bbfe-4ab9-b5bd-5e119360666a"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.36",
+          "activityId": "b363710f-b66a-5e51-b709-183aa5ff231b",
+          "draftId": "b4f2b2e8-4f28-51a6-8f83-ed851c00b237",
+          "draftVersion": 1,
+          "revisionId": "d45bb0f5-6c32-4ffb-add9-f894eadac003"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.37",
+          "activityId": "42ac7143-571b-5a78-9f4d-b750593ac2df",
+          "draftId": "21780ca6-ed75-536a-8901-89b55c2c302c",
+          "draftVersion": 1,
+          "revisionId": "15ddf934-abe9-4cf3-895d-0ea1d187b3cc"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.38",
+          "activityId": "a44cd9df-e485-5f45-b683-609a958f9e26",
+          "draftId": "abd48db7-e27d-552c-939c-cd936aefc6ea",
+          "draftVersion": 1,
+          "revisionId": "977bb637-7cd6-4199-a547-0d3eab5430c5"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.39",
+          "activityId": "09099c72-8666-5e81-a271-f52196106065",
+          "draftId": "4ddceb22-18ad-5652-9355-5b6ffbcec1d5",
+          "draftVersion": 1,
+          "revisionId": "13694262-6e98-403d-903e-d3d5773d8cfe"
+        }
+      ]
+    },
+    {
+      "id": "ca18494a-947c-53c1-b8c3-27950ddc45e0",
+      "slug": "avaliacao-canguru-e-construtor",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos · Construtor",
+      "profile": "construtor",
+      "kind": "simulados",
+      "state": "published",
+      "version": 4,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ca18494a-947c-53c1-b8c3-27950ddc45e0/testar",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v3.json"
+      ],
+      "items": [
+        {
+          "key": "exam.mo.canguru-e.construtor",
+          "activityId": "35e05f55-f9b2-59b2-a38a-ace12d7d3505",
+          "draftId": "4063f39b-97df-5307-81c6-affc2ba37757",
+          "draftVersion": 4,
+          "revisionId": "e72fca66-2476-4426-8902-15bc929ed220"
+        }
+      ]
+    },
+    {
+      "id": "7ba1a115-4612-599e-86b3-941e7d6f5ba1",
+      "slug": "avaliacao-canguru-p",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos",
+      "profile": "construtor",
+      "kind": "simulados",
+      "state": "published",
+      "version": 4,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/7ba1a115-4612-599e-86b3-941e7d6f5ba1/testar",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v3.json"
+      ],
+      "items": [
+        {
+          "key": "exam.mo.canguru-p",
+          "activityId": "b391d75f-d94b-5fa7-8ee9-623565320b3e",
+          "draftId": "22768137-d831-5294-afbb-b04a51d34e22",
+          "draftVersion": 5,
+          "revisionId": "d8e5c0c0-629b-4ed6-bb45-718931bfde76"
+        }
+      ]
+    },
+    {
+      "id": "fe50d6b8-6a8a-57af-a9d3-7fd52a69e2da",
+      "slug": "avaliacao-mirim-2-fase-1",
+      "title": "Avaliação reservada · Mirim 2 · 1ª fase",
+      "profile": "construtor",
+      "kind": "simulados",
+      "state": "published",
+      "version": 4,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/fe50d6b8-6a8a-57af-a9d3-7fd52a69e2da/testar",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v3.json"
+      ],
+      "items": [
+        {
+          "key": "exam.mo.mirim-2-fase-1",
+          "activityId": "2ccea7bb-f7e6-5270-8ab9-93ee1320e1ba",
+          "draftId": "395509cb-869a-5c42-b525-578d59fbdbfe",
+          "draftVersion": 5,
+          "revisionId": "196bb000-78fa-4e19-8ed5-2dc5bda79382"
+        }
+      ]
+    },
+    {
+      "id": "1cdd89e5-c57b-5d63-864c-2d30d553b0d9",
+      "slug": "avaliacao-mirim-2-fase-2",
+      "title": "Avaliação reservada · Mirim 2 · 2ª fase",
+      "profile": "construtor",
+      "kind": "simulados",
+      "state": "published",
+      "version": 5,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/1cdd89e5-c57b-5d63-864c-2d30d553b0d9/testar",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v4.json"
+      ],
+      "items": [
+        {
+          "key": "exam.mo.mirim-2-fase-2",
+          "activityId": "cd4ba607-02a2-5ed6-9bd6-1796ba1bc89d",
+          "draftId": "9e22e2e5-55b1-5ee2-b633-e6801de74f7d",
+          "draftVersion": 6,
+          "revisionId": "f2947128-e2bd-43ad-9d21-20cd771a706d"
+        }
+      ]
+    }
+  ]
+}

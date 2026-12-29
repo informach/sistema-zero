@@ -1,0 +1,196 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-3",
+  "title": "Comparar e planejar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Comparar o que realmente se compra\n\nFixar a mesma quantidade antes de comparar ofertas, calcular o preço por unidade e somar o custo completo da compra, com a entrega ou o deslocamento contados uma vez.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular o aporte que leva a uma meta pelo que falta e pelo número de depósitos, conferir somando e refazer o plano quando um depósito falha, contando só os depósitos que restam.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "São 2 kg de café. A vende pacotes de 250 g e cobra a entrega; B vende pacotes de 500 g com retirada. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o total de cada loja para os mesmos 2 kg.",
+                "hints": [
+                  "Dois quilos equivalem a 2.000 g. Divida pelo peso de cada pacote.",
+                  "Refaça B com o transporte e compare com o total de A, entrega incluída.",
+                  "O que mudou entre a primeira e a segunda comparação?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "depois": "Por que a escolha mudou?",
+                  "apoio": "Para comprar 1 kg em pacotes de 200 g, divida 1.000 por 200. São cinco pacotes. Multiplique o preço por cinco e some uma única entrega.",
+                  "titulo": "Café para um encontro",
+                  "consulta": "São necessários 2 kg de café. A vende pacotes de 250 g a R$ 9 e cobra R$ 6 pela entrega do pedido. B vende pacotes de 500 g a R$ 19 com retirada gratuita.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["4", "R$ 76", "8", "R$ 78", "R$ 72"],
+                    "alvos": ["Pacotes de A", "Total de A", "Pacotes de B", "Total de B"]
+                  },
+                  "respostas": [
+                    "A quantidade de café aumentou.",
+                    "O preço por pacote caiu.",
+                    "O deslocamento superou a vantagem inicial de B."
+                  ],
+                  "leituras": [
+                    "São necessários 2 kg de café. A vende pacotes de 250 g a R$ 9 e cobra R$ 6 pela entrega do pedido. B vende pacotes de 500 g a R$ 19 com retirada gratuita. Destinos. Pacotes de A, Total de A, Pacotes de B, Total de B. Peças. 4, R$ 76, 8, R$ 78, R$ 72.",
+                    "Opção 1. A quantidade de café aumentou. Opção 2. O preço por pacote caiu. Opção 3. O deslocamento superou a vantagem inicial de B."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual opção tem o menor custo informado?",
+                    "opcoes": ["A", "B", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a retirada em B exigir transporte de R$ 7,50 no total, quanto B custará a mais que A?",
+                    "unidade": "R$",
+                    "modelo": "Diferença = total de B + transporte − total de A."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "inicio": [[2, 3, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 550,
+                  "variacao": "Teste o seu valor: some-o ao total de A. Dá o total de B com o transporte?",
+                  "ajuste": "Confira as unidades: dois espaços pedem pacotes e dois pedem totais em reais.",
+                  "tente": "O que mudou entre a primeira e a segunda comparação?",
+                  "explanation": "A entrega leva A de R$ 72 para R$ 78. B custa R$ 76 antes do transporte e R$ 83,50 depois. A diferença final é de R$ 5,50 para a mesma quantidade."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Ferramenta de R$ 930, com R$ 210 guardados e seis depósitos iguais antes da compra. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Organize o plano de depósitos iguais.",
+                "hints": [
+                  "Quanto falta para a meta? Em quantos depósitos?",
+                  "Quanto já há depois de dois depósitos? Quantos depósitos ainda restam?",
+                  "O novo plano depende de quê para dar certo?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "depois": "Se o teto for R$ 120 por mês, que ajuste funciona sem crédito?",
+                  "apoio": "Uma meta de R$ 500 com R$ 200 guardados deixa R$ 300 por completar. Se houver cinco depósitos iguais, cada um será de R$ 60.",
+                  "titulo": "Ferramenta em seis meses",
+                  "consulta": "Uma ferramenta custa R$ 930. Já há R$ 210 guardados e cabem seis depósitos mensais antes da compra. Sem juros, retiradas ou mudança de preço.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 450", "R$ 720", "R$ 120", "R$ 660"],
+                    "alvos": [
+                      "Diferença inicial",
+                      "Depósito mensal exato",
+                      "Saldo após dois depósitos"
+                    ]
+                  },
+                  "respostas": [
+                    "Acrescentar um mês de depósito mantendo o preço.",
+                    "Contar o mês perdido duas vezes.",
+                    "Depositar R$ 100 por mais três meses."
+                  ],
+                  "leituras": [
+                    "Uma ferramenta custa R$ 930. Já há R$ 210 guardados e cabem seis depósitos mensais antes da compra. Sem juros, retiradas ou mudança de preço. Destinos. Diferença inicial, Depósito mensal exato, Saldo após dois depósitos. Peças. R$ 450, R$ 720, R$ 120, R$ 660.",
+                    "Opção 1. Acrescentar um mês de depósito mantendo o preço. Opção 2. Contar o mês perdido duas vezes. Opção 3. Depositar R$ 100 por mais três meses."
+                  ],
+                  "previsao": {
+                    "pergunta": "R$ 110 por mês bastam?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Depois dos dois depósitos exatos, o terceiro mês fica sem aporte. Quanto será preciso por mês nos três restantes?",
+                    "unidade": "R$",
+                    "modelo": "Aporte = (meta − saldo acumulado) ÷ depósitos restantes."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 16000,
+                  "variacao": "Teste o seu valor: o saldo após dois depósitos, mais três vezes o seu número, chega a R$ 930?",
+                  "ajuste": "Os espaços dependem um do outro. Teste o depósito escolhido: seis vezes ele cobre a diferença inicial?",
+                  "tente": "O novo plano depende de quê para dar certo?",
+                  "explanation": "Seis aportes de R$ 110 dariam saldo de R$ 870. Depois de dois de R$ 120, faltam R$ 480. São três aportes de R$ 160 ou quatro de R$ 120, se for possível adiar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Comparar o que realmente se compra",
+      "objective": "Fixar a mesma quantidade antes de comparar ofertas, calcular o preço por unidade e somar o custo completo da compra, com a entrega ou o deslocamento contados uma vez.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quanto falta e em quanto tempo?",
+      "objective": "Calcular o aporte que leva a uma meta pelo que falta e pelo número de depósitos, conferir somando e refazer o plano quando um depósito falha, contando só os depósitos que restam.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar custo por unidade e ajustar um plano de aportes a uma interrupção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
+}

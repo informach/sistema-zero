@@ -1,0 +1,2 @@
+ALTER TABLE "multiplayer"."room_input_batches" ADD COLUMN "inline_blob" "bytea";--> statement-breakpoint
+ALTER TABLE "multiplayer"."room_input_batches" ADD CONSTRAINT "room_input_inline_size" CHECK (("multiplayer"."room_input_batches"."inline_blob" is null or octet_length("multiplayer"."room_input_batches"."inline_blob") = "multiplayer"."room_input_batches"."stored_bytes") is true);

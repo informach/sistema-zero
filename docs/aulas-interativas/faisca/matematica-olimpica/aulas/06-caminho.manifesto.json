@@ -1,0 +1,128 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-06-caminho",
+  "title": "Do começo até o destino",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: A casa do começo não é passo\n\nFala integral e direção visual no roteiro 06-caminho.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-exemplo",
+      "plannedVideo": "Título: Pedra por pedra\n\nFala integral e direção visual no roteiro 06-caminho.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada pulo para a casa vizinha é um passo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance dois espaços: leve a Debinha até onde ela chega.",
+                "hints": [
+                  "A Debinha está no começo. Pule uma pedra de cada vez: um passo, dois passos.",
+                  "A pedra do começo não é passo."
+                ],
+                "config": {
+                  "mechanic": "aula_passos",
+                  "momento": 1,
+                  "pedras": 6,
+                  "inicio": 0,
+                  "passos": 2
+                },
+                "solution": {
+                  "mechanic": "aula_passos",
+                  "chegada": 2,
+                  "explanation": "Isso! Dois passos: ela chegou na terceira pedra."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a casa onde o pino está não conta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance cinco espaços: leve a Debinha até onde ela chega.",
+                "hints": [
+                  "Comece a contar no primeiro pulo, não na pedra do começo.",
+                  "Cada pulo para a pedra vizinha é um passo."
+                ],
+                "config": {
+                  "mechanic": "aula_passos",
+                  "momento": 2,
+                  "pedras": 7,
+                  "inicio": 0,
+                  "passos": 5
+                },
+                "solution": {
+                  "mechanic": "aula_passos",
+                  "chegada": 5,
+                  "explanation": "Cinco passos! A pedra do começo não conta. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A casa do começo não é passo",
+      "objective": "Avançar um número de passos sem contar o lugar do começo.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Pedra por pedra",
+      "objective": "Avançar um número de passos sem contar o lugar do começo.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Avançar um número de passos sem contar o lugar do começo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

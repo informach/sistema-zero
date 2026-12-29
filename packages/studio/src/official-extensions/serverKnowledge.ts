@@ -1,9 +1,22 @@
+import { cenaVivaPromptContext } from './cena-viva/ai'
 import { gameTwoDPromptSummary } from './game-2d/aiSummary'
 import { gameKitPromptSummary } from './game-2d-advanced/aiSummary'
 import { gameThreeDPromptSummary } from './game-3d/aiSummary'
 import { gameKit3DPromptContext } from './game-3d-advanced/ai'
 import { GAME_EXTENSION_VISUAL_GUIDANCE } from './gameVisualPolicy'
+import { multiplayerPromptContext } from './multiplayer/ai'
+import { trainingGamePromptContext } from './training-game/ai'
 import { world3DPromptContext } from './world-3d/ai'
+
+// MP-52: a seção do Multiplayer de cada motor (o member-shell a junta ao Zappy do projeto).
+export {
+  getMultiplayerKnowledge,
+  type KnowledgeSection,
+  MULTIPLAYER_OFFICIAL_BLOCK_IDS,
+  type MultiplayerKnowledgeCapabilities,
+  type MultiplayerKnowledgeInput,
+  multiplayerEngineOf,
+} from './multiplayer/knowledge'
 
 export interface ServerMechanicDocument {
   extension: string
@@ -29,6 +42,21 @@ const documents: readonly ServerMechanicDocument[] = [
     content: gameKit3DPromptContext,
   },
   { extension: 'world-3d', title: 'Manual oficial — Mundo 3D', content: world3DPromptContext },
+  {
+    extension: 'multiplayer',
+    title: 'Manual oficial — Multiplayer (complemento)',
+    content: multiplayerPromptContext,
+  },
+  {
+    extension: 'jogo-de-treino',
+    title: 'Manual oficial — Jogo de Treino',
+    content: trainingGamePromptContext,
+  },
+  {
+    extension: 'cena-viva',
+    title: 'Manual oficial — Cena Viva',
+    content: cenaVivaPromptContext,
+  },
 ]
 
 export const SERVER_MECHANIC_DOCUMENTS: readonly ServerMechanicDocument[] = documents.map(

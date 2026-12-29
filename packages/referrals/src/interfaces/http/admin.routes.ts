@@ -1,8 +1,20 @@
-import { envelope } from '@sistemazero/core/http'
+import { envelope, ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import {
+  BonusLegacyReviewCommandSchema,
+  BonusPaymentCommandSchema,
+  BonusSettlementCommandSchema,
+} from '@sistemazero/core/referrals/bonus-reconciliation'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { AcquisitionReportsService } from '../../application/acquisitions/acquisition-reports.service'
 import type { AmbassadorAdminService } from '../../application/ambassadors/ambassador-admin.service'
+import type { BonusReconciliationService } from '../../application/conversions/bonus-reconciliation.service'
+import { BonusUnavailableError } from '../../domain/bonus-reconciliation'
 import { EMAIL_PATTERN } from '../../domain/codes'
+import type {
+  BonusAdminAuthoritySource,
+  BonusAdminOperation,
+} from '../../domain/current-bonus-admin-authority'
 import type {
   ConversionListItem,
   ConversionRecord,
@@ -10,13 +22,7 @@ import type {
   ReferralRepository,
 } from '../../domain/ports/referral-repository.port'
 import { CONVERSION_STATUSES } from '../../domain/ports/referral-repository.port'
-import {
-  assertInternalCaller,
-  canSeeRevenue,
-  decodeIdentityHeader,
-  requireAdmin,
-  revenueFor,
-} from './auth'
+import { assertInternalCaller, canSeeRevenue, requireAdmin, revenueFor } from './auth'
 
 // String (não RegExp.source): o `pattern` do TypeBox compila SEM flags — um /i
 // perdido rejeitaria uuid maiúsculo com 422.
@@ -24,6 +30,8 @@ const audienceQuery = t.Optional(t.Union([t.Literal('kids'), t.Literal('adult')]
 const UUID_PATTERN = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
 
 export interface AdminRoutesDeps {
+  bonusAdminAuthority?: BonusAdminAuthoritySource
+  bonusReconciliation?: BonusReconciliationService
   ambassadors: AmbassadorAdminService
   repo: ReferralRepository
   requireAdminEnabled: boolean
@@ -88,6 +96,44 @@ export function adminRoutes(deps: AdminRoutesDeps) {
   const guard = (headers: Record<string, string | undefined>, write = false) => {
     assertInternalCaller(headers['x-internal-token'], deps.internalToken)
     requireAdmin(headers, deps.requireAdminEnabled, { write })
+  }
+  const financialGuard = async (
+    headers: Record<string, string | undefined>,
+    id: string,
+    kind: BonusAdminOperation,
+    body: unknown,
+  ) => {
+    if (!deps.internalToken) throw new BonusUnavailableError()
+    assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+    requireAdmin(headers, true, { write: true })
+    if (
+      headers['x-auth-account-id'] ||
+      headers['x-auth-profile-id'] ||
+      headers['x-auth-impersonator-id'] ||
+      headers['x-auth-context'] === 'parent' ||
+      headers['x-auth-context'] === 'study'
+    )
+      throw new ForbiddenError('Sessão regular necessária')
+    const actorId = headers['x-auth-user-id']?.toLowerCase()
+    if (!actorId || !new RegExp(UUID_PATTERN).test(actorId))
+      throw new UnauthorizedError('Identidade do operador necessária')
+    const sessionId = headers[REGULAR_SESSION_HEADER],
+      sessionExpiresAt = headers[SESSION_EXPIRATION_HEADER]
+    if (
+      !sessionId ||
+      !new RegExp(UUID_PATTERN).test(sessionId) ||
+      !sessionExpiresAt ||
+      !Number.isFinite(Date.parse(sessionExpiresAt))
+    )
+      throw new UnauthorizedError('Sessão regular necessária')
+    if (!deps.bonusReconciliation || !deps.bonusAdminAuthority) throw new BonusUnavailableError()
+    const authority = await deps.bonusAdminAuthority.capture(
+      { userId: actorId, sessionId, sessionExpiresAt },
+      id,
+      kind,
+      body,
+    )
+    return { actorId, bonus: deps.bonusReconciliation, authority }
   }
 
   return (
@@ -196,7 +242,14 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             limit: Math.min(query.limit ?? 25, 100),
             offset: query.offset ?? 0,
           })
-          return { items: items.map(toConversionView), total }
+          const views = await deps.bonusReconciliation?.views(items.map((i) => i.id))
+          return {
+            items: items.map((item) => ({
+              ...toConversionView(item),
+              reconciliation: views?.get(item.id) ?? null,
+            })),
+            total,
+          }
         },
         {
           query: t.Object({
@@ -210,29 +263,118 @@ export function adminRoutes(deps: AdminRoutesDeps) {
       .post(
         '/conversions/:id/mark-paid',
         async ({ params, body, headers, set }) => {
-          guard(headers, true)
-          // ⚠️ O NOME é editável pelo próprio operador (PATCH /auth/me), então
-          // sozinho não serve de trilha de quem liberou dinheiro. Grava nome +
-          // ID do ator (o id é imutável); o gateway audita à parte.
-          const actorName = decodeIdentityHeader(headers['x-auth-user-name'])
-          const actorId = headers['x-auth-user-id']
-          const by = [actorName, actorId && `#${actorId}`].filter(Boolean).join(' ') || 'admin'
-          const marked = await deps.repo.markConversionPaid(
-            params.id,
-            by.slice(0, 120),
-            body.note?.trim() || null,
-          )
-          if (!marked) {
-            // Só `eligible` vira `paid` — repetição/estado errado aflora como 409.
-            set.status = 409
-            return envelope('CONVERSION_NOT_ELIGIBLE', 'Este bônus não está aguardando pagamento')
+          const command = BonusPaymentCommandSchema.safeParse(body)
+          if (!command.success) {
+            set.status = 400
+            return envelope('VALIDATION_ERROR', 'Requisição inválida')
           }
-          return { ok: true }
+          const { actorId, bonus, authority } = await financialGuard(
+            headers,
+            params.id,
+            'payment',
+            command.data,
+          )
+          return {
+            ok: true,
+            reconciliation: await bonus.act(
+              params.id,
+              { kind: 'payment', actorId, command: command.data },
+              authority,
+            ),
+          }
         },
         {
           params: t.Object({ id: t.String({ pattern: UUID_PATTERN }) }),
-          body: t.Object({ note: t.Optional(t.String({ maxLength: 500 })) }),
+          body: t.Unknown(),
         },
+      )
+      .get(
+        '/conversions/:id/reconciliation',
+        async ({ params, headers }) => {
+          const { bonus, authority } = await financialGuard(headers, params.id, 'read', {})
+          const [views, history] = await Promise.all([
+            bonus.views([params.id]),
+            bonus.history(params.id),
+          ])
+          const latest = history.findLast((e) => e.data.kind === 'source')
+          authority.assertCurrent()
+          return {
+            reconciliation: views.get(params.id) ?? null,
+            unresolvedRefundIds:
+              latest?.data.kind === 'source'
+                ? latest.data.fact.partialRefunds
+                    .filter(
+                      (r) =>
+                        r.state === 'SUCCEEDED' && r.attribution?.qualification !== 'qualified',
+                    )
+                    .map((r) => r.id)
+                : [],
+            entries: history.map((e) => ({
+              sequence: e.sequence,
+              createdAt: e.createdAt.toISOString(),
+              ...(e.data.kind === 'source'
+                ? { kind: 'source', paymentVersion: e.data.fact.version, state: e.data.fact.status }
+                : e.data),
+            })),
+          }
+        },
+        { params: t.Object({ id: t.String({ pattern: UUID_PATTERN }) }) },
+      )
+      .post(
+        '/conversions/:id/reconciliation/refresh',
+        async ({ params, headers }) => {
+          const { bonus, authority } = await financialGuard(headers, params.id, 'refresh', {})
+          return { reconciliation: await bonus.refresh(params.id, authority) }
+        },
+        { params: t.Object({ id: t.String({ pattern: UUID_PATTERN }) }), body: t.Object({}) },
+      )
+      .post(
+        '/conversions/:id/reconciliation/settle',
+        async ({ params, body, headers, set }) => {
+          const command = BonusSettlementCommandSchema.safeParse(body)
+          if (!command.success) {
+            set.status = 400
+            return envelope('VALIDATION_ERROR', 'Requisição inválida')
+          }
+          const { actorId, bonus, authority } = await financialGuard(
+            headers,
+            params.id,
+            'settlement',
+            command.data,
+          )
+          return {
+            reconciliation: await bonus.act(
+              params.id,
+              { kind: 'settlement', actorId, command: command.data },
+              authority,
+            ),
+          }
+        },
+        { params: t.Object({ id: t.String({ pattern: UUID_PATTERN }) }), body: t.Unknown() },
+      )
+      .post(
+        '/conversions/:id/reconciliation/review',
+        async ({ params, body, headers, set }) => {
+          const command = BonusLegacyReviewCommandSchema.safeParse(body)
+          if (!command.success) {
+            set.status = 400
+            return envelope('VALIDATION_ERROR', 'Requisição inválida')
+          }
+          const { actorId, bonus, authority } = await financialGuard(
+            headers,
+            params.id,
+            'legacy_review',
+            command.data,
+          )
+          return {
+            reconciliation: await bonus.act(
+              params.id,
+              { kind: 'legacy_review', actorId, command: command.data },
+              authority,
+            ),
+          }
+        },
+        { params: t.Object({ id: t.String({ pattern: UUID_PATTERN }) }), body: t.Unknown() },
       )
       .post(
         // Ferramenta de STAGING/e2e: antecipa a garantia de uma conversão pending

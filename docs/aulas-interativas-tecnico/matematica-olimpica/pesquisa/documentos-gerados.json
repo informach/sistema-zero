@@ -1,0 +1,52 @@
+[
+  {
+    "course": "explorador",
+    "book": "cadernos-de-prova",
+    "pages": 19
+  },
+  {
+    "course": "explorador",
+    "book": "correcao-comentada",
+    "pages": 33
+  },
+  {
+    "course": "construtor",
+    "book": "cadernos-de-prova",
+    "pages": 32
+  },
+  {
+    "course": "construtor",
+    "book": "correcao-comentada",
+    "pages": 58
+  },
+  {
+    "course": "inventor",
+    "book": "cadernos-de-prova",
+    "pages": 32
+  },
+  {
+    "course": "inventor",
+    "book": "correcao-comentada",
+    "pages": 54
+  },
+  {
+    "course": "arquiteto",
+    "book": "cadernos-de-prova",
+    "pages": 51
+  },
+  {
+    "course": "arquiteto",
+    "book": "correcao-comentada",
+    "pages": 90
+  },
+  {
+    "course": "visionario",
+    "book": "cadernos-de-prova",
+    "pages": 51
+  },
+  {
+    "course": "visionario",
+    "book": "correcao-comentada",
+    "pages": 87
+  }
+]

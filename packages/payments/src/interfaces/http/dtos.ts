@@ -1,5 +1,9 @@
 import { t } from 'elysia'
 
+const UUID_STRING = t.String({
+  pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+})
+
 const AddressSchema = t.Object({
   street: t.String({ minLength: 1, maxLength: 200 }),
   number: t.String({ minLength: 1, maxLength: 20 }),
@@ -68,7 +72,22 @@ export const ProcessPaymentBody = t.Object({
  * aplicação (→ 422). `card` (sem parcelas — cada ciclo é uma cobrança) é obrigatório.
  */
 export const CreateSubscriptionBody = t.Object({
+  planChangeCredit: t.Optional(
+    t.Object({
+      sourcePaymentId: UUID_STRING,
+      changeId: UUID_STRING,
+      accountId: UUID_STRING,
+      targetLeadId: UUID_STRING,
+      accountEmail: t.String({
+        minLength: 3,
+        maxLength: 320,
+        pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$',
+      }),
+      creditCents: t.Integer({ minimum: 1, maximum: 1_000_000_000 }),
+    }),
+  ),
   firstChargeAmountInCents: t.Optional(t.Integer({ minimum: 300, maximum: 1_000_000_000 })),
+  courseCreditId: t.Optional(UUID_STRING),
   amountInCents: t.Integer({
     minimum: 1,
     maximum: 1_000_000_000,
@@ -99,6 +118,20 @@ export const CreateSubscriptionBody = t.Object({
   }),
   metadata: t.Optional(t.Record(t.String({ maxLength: 64 }), t.Unknown(), { maxProperties: 50 })),
 })
+
+/**
+ * Corpo de `POST /subscriptions/:id/cancel` (Famílias e Escolas, lote 15): a troca de plano da
+ * família cancela a assinatura antiga. Só a origem `PLAN_CHANGE` existe por aqui; `accountId` é o
+ * autor do pedido (a conta da família) e `planChangeId` o id da troca no funil (vai para o log).
+ */
+export const CancelSubscriptionForPlanChangeBody = t.Object(
+  {
+    origin: t.Literal('PLAN_CHANGE'),
+    accountId: UUID_STRING,
+    planChangeId: UUID_STRING,
+  },
+  { additionalProperties: false },
+)
 
 // ── Admin (painel @sistemazero/admin): leitura paginada + filtros. `t.Numeric`
 // coage a string da query para número; o handler ainda capa o `limit` (defesa).
@@ -131,6 +164,9 @@ const BUSINESS_AUDIENCE = t.Optional(
 export const ListPaymentsQuery = t.Object({
   audience: BUSINESS_AUDIENCE,
   q: ADMIN_Q,
+  customerEmail: t.Optional(
+    t.String({ minLength: 3, maxLength: 320, pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$' }),
+  ),
   status: t.Optional(PAYMENT_STATUS),
   method: t.Optional(PAYMENT_METHOD),
   consumerId: ADMIN_CONSUMER,
@@ -177,4 +213,16 @@ export const AdminIdParam = t.Object({
 export const MyPaymentsQuery = t.Object({
   limit: ADMIN_LIMIT,
   offset: ADMIN_OFFSET,
+  /**
+   * Mesa da família, lote 6: só um tipo (`paymentKindOf`). União de literais, sem default (o
+   * `t.UnionEnum` injetaria o primeiro valor num filtro opcional).
+   */
+  kind: t.Optional(
+    t.Union([
+      t.Literal('subscription'),
+      t.Literal('course'),
+      t.Literal('library'),
+      t.Literal('one_time'),
+    ]),
+  ),
 })

@@ -16,7 +16,7 @@ export function isLiveCourse(course: { modality?: string | null } | null | undef
 export function modalityChangeWarning(from: CourseModality, to: CourseModality): string | null {
   if (from === to) return null
   return to === 'live'
-    ? 'O curso passa a ser ao vivo: sai da trilha, da Jornada e do catálogo, e só aparece em Oficinas, para quem tem vaga numa turma.'
+    ? 'O curso passa a ser ao vivo: sai das trilhas e do catálogo, e só aparece em Oficinas, para quem tem vaga numa turma.'
     : 'O curso passa a ser gravado: sai de Oficinas e volta a aparecer na trilha e no catálogo da plataforma.'
 }
 

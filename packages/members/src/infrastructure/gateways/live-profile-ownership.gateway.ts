@@ -21,7 +21,8 @@ export class LiveProfileOwnershipGateway implements LiveProfileOwnershipPort {
           'content-type': 'application/json',
           'x-internal-token': this.options.internalToken,
         },
-        body: JSON.stringify({ accountId, profileId: learnerId }),
+        // A vaga da oficina também vale para o outro adulto da família (o segundo responsável).
+        body: JSON.stringify({ accountId, profileId: learnerId, familyAdult: true }),
         signal: AbortSignal.timeout(this.options.timeoutMs),
       },
     )

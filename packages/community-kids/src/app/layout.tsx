@@ -1,9 +1,8 @@
 import { renderedPalette } from '@sistemazero/core/palette'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
 import { derive } from '@sistemazero/ui/tokens'
-import { GeistMono } from 'geist/font/mono'
 import type { Metadata, Viewport } from 'next'
-import { Baloo_2, Nunito } from 'next/font/google'
+import { Baloo_2, Geist_Mono, Nunito } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import { Providers } from '@/components/providers'
 import { PALETTE_COOKIE } from '@/lib/cookies'
@@ -16,13 +15,23 @@ import { classicShellUrlForHost } from '@sistemazero/member-shell/lib/studio-cla
 const baloo = Baloo_2({ subsets: ['latin'], variable: '--font-baloo' })
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
 
+// Como as outras fontes, o Next hospeda esta no próprio Kids. Só uma página
+// com código precisa baixá-la. Nos mapas, deixar a banda livre para a arte.
+const mono = Geist_Mono({
+  variable: '--font-geist-mono',
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+})
+
 export const metadata: Metadata = {
   title: 'Sistema Zero Kids',
   description: 'Os cursos de criação do Sistema Zero para crianças',
-  // Favicons do PackLogo do kids (11/09/2026: o O com a estrela), gerados do favicon.svg
-  // do pacote; o favicon.ico em src/app/ é o do próprio pacote. A logo é a `KidsLogo`.
+  // Ícone oficial da área (marca de 03/12/2026). PNGs e o favicon.ico em src/app/ são gerados
+  // do mesmo SVG por `bun scripts/marca/gerar-icones.ts`; não edite à mão.
   icons: {
     icon: [
+      { url: '/marca/icon-kids.svg', type: 'image/svg+xml' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -54,7 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang="pt-BR"
       suppressHydrationWarning
       data-sz-palette={await paletteAtual()}
-      className={`${baloo.variable} ${nunito.variable} ${GeistMono.variable}`}
+      className={`${baloo.variable} ${nunito.variable} ${mono.variable}`}
     >
       <body
         suppressHydrationWarning

@@ -1,3 +1,4 @@
+import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
 import type { CourseAudience } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
@@ -5,6 +6,7 @@ import {
   DEFAULT_LEAGUE_TIER,
   isLeagueTier,
   type LeagueTier,
+  leaguePosition,
   promotionCount,
   relegationCount,
   resolveTier,
@@ -13,13 +15,24 @@ import { weekBoundsUtc, weeklyPeriodKey } from '../../domain/gamification/missio
 import type { AdultProfileRepository } from '../../domain/ports/adult-profile-repository.port'
 import type { AuthGateway, ProfileIdentity } from '../../domain/ports/auth-gateway.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
+import {
+  anonymizeSelfOnly,
+  type RankingSelfOnlyReader,
+  readSelfOnly,
+} from '../../domain/ports/ranking-self-only.port'
 import type {
   GetAvatarsByProfilesService,
   ProfileAvatarView,
 } from '../avatar/get-avatars-by-profiles.service'
 import type { LeagueEntryView, LeagueMeView } from '../mappers/views'
-import { adultJourneysFor, badgeOf } from './get-ranking-leaderboard.service'
+import { readPublicAdultNames } from '../profiles/public-adult-names'
+import {
+  assertShownInRanking,
+  type FamilyTierReader,
+  generalRankingRefusal,
+  type RankingBandReader,
+  type RankingVisibilityReader,
+} from './general-ranking-access'
 
 /**
  * Liga semanal do aluno. Resolve o tier da semana de forma LAZY (sem cron): se ainda
@@ -37,41 +50,64 @@ export class GetLeagueService {
     /** Nome/flag-público via auth S2S; `null` (dev/local sem envs) → sem nome/link. */
     private readonly auth: AuthGateway | null,
     private readonly adultProfiles?: AdultProfileRepository,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'positions'>,
+    /** O degrau da família (lote 12): só para dar o motivo próprio da recusa. */
+    private readonly familyTier?: FamilyTierReader,
+    /** As chaves dos pais (lote 12): "Deixar <nome> aparecer no ranking". */
+    private readonly parentControls?: RankingVisibilityReader,
+    /** Trilhas por faixa (G1): a faixa de quem joga; a liga da semana é dentro dela. */
+    private readonly bands?: RankingBandReader,
+    /** "Só para mim" (Arquiteto): quem aparece sem nome nem foto para os colegas. */
+    private readonly selfOnly?: RankingSelfOnlyReader,
   ) {}
 
   /** Colocação 1-based de `userId` na coorte por XP da semana (empate → competition rank). */
   private rankOf(userId: string, xpByUser: Map<string, number>): number {
-    const mine = xpByUser.get(userId) ?? 0
-    let ahead = 0
-    for (const [id, xp] of xpByUser) {
-      if (id !== userId && xp > mine) ahead++
-    }
-    return ahead + 1
+    return leaguePosition(userId, xpByUser)
   }
 
-  /** Resolve (criando se preciso) o tier da semana corrente — fechamento lazy. */
+  /**
+   * Resolve (criando se preciso) o tier e a faixa da semana corrente — fechamento lazy. A faixa é a
+   * de quando a pessoa entrou na liga da semana (trilhas por faixa, G1): mudar de faixa no meio da
+   * semana não troca a coorte; a semana seguinte já começa na faixa nova. A semana anterior fecha
+   * na coorte dela (a faixa guardada, nula nas semanas de antes das faixas).
+   */
   private async ensureTier(
     userId: string,
     accountId: string,
     audience: CourseAudience,
     weekKey: string,
     now: Date,
-  ): Promise<LeagueTier> {
+    band: AgeBand | null,
+  ): Promise<{ tier: LeagueTier; band: AgeBand | null }> {
     const existing = await this.repo.getLeagueMembership(userId, audience, weekKey)
-    if (existing) return isLeagueTier(existing.tier) ? existing.tier : DEFAULT_LEAGUE_TIER
+    if (existing)
+      return {
+        tier: isLeagueTier(existing.tier) ? existing.tier : DEFAULT_LEAGUE_TIER,
+        band: existing.band,
+      }
 
     const prev = await this.repo.getMostRecentLeagueMembership(userId, audience, weekKey)
     let tier: LeagueTier = DEFAULT_LEAGUE_TIER
     if (prev) {
       const prevTier = isLeagueTier(prev.tier) ? prev.tier : DEFAULT_LEAGUE_TIER
-      const cohort = await this.repo.listLeagueCohort(audience, prev.weekKey, prevTier, now)
+      const cohort = await this.repo.listLeagueCohort(
+        audience,
+        prev.weekKey,
+        prevTier,
+        now,
+        prev.band,
+      )
       const { from, to } = weekBoundsUtc(prev.weekKey)
       const xpByUser = await this.repo.sumWeeklyXp(audience, cohort, from, to)
       tier = resolveTier(prevTier, this.rankOf(userId, xpByUser), cohort.length)
     }
-    await this.repo.createLeagueMembership(userId, accountId, audience, weekKey, tier, now)
-    return tier
+    await this.repo.createLeagueMembership(userId, accountId, audience, weekKey, tier, now, band)
+    // Outra leitura pode ter criado a da semana antes: vale a que ficou gravada.
+    const created = await this.repo.getLeagueMembership(userId, audience, weekKey)
+    return {
+      tier: created && isLeagueTier(created.tier) ? created.tier : tier,
+      band: created ? created.band : band,
+    }
   }
 
   async execute(
@@ -81,14 +117,46 @@ export class GetLeagueService {
     privileged = false,
   ): Promise<LeagueMeView> {
     const now = this.clock()
-    if (privileged || !(await this.repo.hasActiveAudienceAccess(accountId, audience, now))) {
-      throw new AccessDeniedError('Você não tem matrícula ativa nesta vitrine')
+    if (privileged) throw new AccessDeniedError('Você não tem matrícula ativa nesta vitrine')
+    if (!(await this.repo.hasActiveAudienceAccess(accountId, audience, now))) {
+      throw await generalRankingRefusal({
+        familyTier: this.familyTier,
+        accountId,
+        wouldHaveAccess: () =>
+          this.repo.hasActiveAudienceAccess(accountId, audience, now, { ignoreFamilyTier: true }),
+      })
     }
+    // O adulto não tem coorte por faixa (é todo Realizador): a membership dele fica sem faixa, a
+    // mesma das semanas de antes, e a coorte adulta não se divide.
+    const bands =
+      audience === 'adult' ? null : ((await this.bands?.bandsOf(userId, audience)) ?? null)
+    const currentBand = bands?.band ?? null
+    // Antes do `ensureTier`: o perfil fora do ranking não ganha lugar na liga da semana. O padrão
+    // (os pais sem escolha) é o da faixa da idade; a coorte, a da faixa efetiva.
+    await assertShownInRanking(
+      this.parentControls,
+      userId,
+      audience,
+      audience === 'adult' ? ADULT_AGE_BAND : (bands?.ageBand ?? null),
+    )
     const today = localDateSaoPaulo(now)
     const weekKey = weeklyPeriodKey(today)
-    const tier = await this.ensureTier(userId, accountId, audience, weekKey, now)
+    const { tier, band } = await this.ensureTier(
+      userId,
+      accountId,
+      audience,
+      weekKey,
+      now,
+      currentBand,
+    )
 
-    const cohort = await this.repo.listLeagueCohort(audience, weekKey, tier, now)
+    const cohort = await this.repo.listLeagueCohort(
+      audience,
+      weekKey,
+      tier,
+      now,
+      audience === 'adult' ? undefined : band,
+    )
     const { from, to } = weekBoundsUtc(weekKey)
     const xpByUser = await this.repo.sumWeeklyXp(audience, cohort, from, to)
 
@@ -116,6 +184,7 @@ export class GetLeagueService {
       ...(audience === 'adult' ? { audience: 'adult' as const } : {}),
       tier,
       weekKey,
+      band,
       promotionCount: promotionCount(cohort.length),
       relegationCount: relegationCount(cohort.length),
       entries: await this.hydrate(rows, audience),
@@ -133,8 +202,16 @@ export class GetLeagueService {
   private async adultIdentities(ids: string[]) {
     const result = new Map<string, ProfileIdentity>()
     try {
-      for (const profile of (await this.adultProfiles?.listPublic(ids)) ?? [])
-        result.set(profile.userId, { firstName: profile.displayName, public: true })
+      const profiles = (await this.adultProfiles?.listPublic(ids)) ?? []
+      const names = await readPublicAdultNames(
+        this.auth,
+        profiles.map((profile) => profile.userId),
+      )
+      for (const profile of profiles)
+        result.set(profile.userId, {
+          firstName: names.get(profile.userId) ?? 'Criador(a)',
+          public: true,
+        })
     } catch {
       return new Map<string, ProfileIdentity>()
     }
@@ -146,38 +223,34 @@ export class GetLeagueService {
     audience: CourseAudience,
   ): Promise<LeagueEntryView[]> {
     const ids = rows.map((r) => r.id)
-    const [avatars, identities] = await Promise.all([
+    const [avatars, identities, hidden] = await Promise.all([
       this.avatars.execute(ids, audience).catch((): Record<string, ProfileAvatarView> => ({})),
       audience === 'adult'
         ? this.adultIdentities(ids)
         : this.auth
           ? this.auth.getProfileIdentities(ids).catch(() => new Map<string, ProfileIdentity>())
           : Promise.resolve(new Map<string, ProfileIdentity>()),
+      readSelfOnly(
+        this.selfOnly,
+        rows.filter((r) => !r.isMe).map((r) => r.id),
+        audience === 'adult' ? 'adult_account' : 'learner_profile',
+      ),
     ])
-    const journeys = await adultJourneysFor(
-      this.adultJourney,
-      audience,
-      rows.filter((r) => r.isMe || identities.get(r.id)?.public).map((r) => r.id),
-    )
     return rows.map((r) => {
       const avatar = avatars[r.id]
       const identity = identities.get(r.id)
-      const journey = journeys.get(r.id)
-      return {
+      const entry: LeagueEntryView = {
         position: r.position,
         weeklyXp: r.weeklyXp,
         isMe: r.isMe,
-        // Adulto: foto e etapa respeitam o perfil público; Kids mantém seu posto canônico.
+        // Adulto: a foto respeita o perfil público.
         photoUrl:
           audience !== 'adult' || r.isMe || identity?.public ? (avatar?.photoUrl ?? null) : null,
-        levelSlug: audience === 'kids' ? (avatar?.level ?? null) : avatar?.level,
-        ...(audience === 'kids' && (avatar?.journeyUnavailable || !avatar?.level)
-          ? { journeyUnavailable: true as const }
-          : {}),
+        division: avatar?.division ?? null,
         firstName: identity?.firstName ?? null,
         profileId: identity?.public ? r.id : undefined,
-        ...(journey ? { journey: badgeOf(journey) } : {}),
       }
+      return anonymizeSelfOnly(entry, hidden.has(r.id))
     })
   }
 }

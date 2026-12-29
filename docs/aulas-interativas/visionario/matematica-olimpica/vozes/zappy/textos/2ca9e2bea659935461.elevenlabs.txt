@@ -1,0 +1,1 @@
+[engaging, conversational voice] Prove que 1 mais 2 mais … mais n é igual a n(n mais 1)/2 para todo n. Mostre o primeiro caso e como se passa de k para k mais 1.

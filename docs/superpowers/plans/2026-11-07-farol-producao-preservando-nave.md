@@ -8,7 +8,7 @@
 
 **Tech Stack:** Bun, TypeScript, PostgreSQL/Drizzle, Railway, Vimeo e R2 existentes.
 
-**Spec:** Pedido da usuária nesta conversa; `docs/aulas-interativas/faisca/desafio-primeiro-jogo/modulos.md`, `blocos.json`, quatro manifestos atuais, e curso Kids staging já conferido. `docs/operations/publicar-cursos.md` rege as cópias de mídia. `packages/members/CLAUDE.md` rege autoria e preservação da jornada.
+**Spec:** Pedido da usuária nesta conversa; `docs/aulas-interativas/arquivados/desafio-primeiro-jogo/modulos.md`, `blocos.json`, quatro manifestos atuais, e curso Kids staging já conferido. `docs/operations/publicar-cursos.md` rege as cópias de mídia. `packages/members/CLAUDE.md` rege autoria e preservação da jornada.
 
 ## Restrições
 

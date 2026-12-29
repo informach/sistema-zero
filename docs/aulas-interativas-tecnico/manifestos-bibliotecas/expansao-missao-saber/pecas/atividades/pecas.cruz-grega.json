@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber.pecas",
+  "key": "pecas.cruz-grega",
+  "contentVersion": 3,
+  "content": {
+    "title": "A cruz de quatro peças iguais",
+    "description": "Junte as quatro peças iguais para formar a cruz.",
+    "objectives": [
+      {
+        "key": "montar",
+        "observableResult": "Combinar, girar e reposicionar as peças para preencher o alvo, revendo os encaixes.",
+        "criterionKeys": ["encaixe"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "encaixe",
+        "statement": "Montar o alvo com todas as peças sem sobreposição ou peças para fora.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF08MA18",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
+    "startingInstructions": "Junte as quatro peças iguais para formar a cruz.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Convide a criança a escolher uma peça de cada vez e dizer onde pretende colocá-la. Ajude na leitura e nos controles quando necessário.",
+      "Quando uma tentativa não encaixar, pergunte o que ela pode girar ou reposicionar. Registre o apoio sem transformá-lo em desconto.",
+      "Você pode explorar a mesma ideia com formas de papel ou blocos disponíveis em casa. A montagem salva permite fazer pausas."
+    ],
+    "professionalGuidance": [
+      "Observe as tentativas de decomposição, rotação e recomposição. O encaixe conferido descreve esta tarefa; não é um diagnóstico nem um retrato geral da criança.",
+      "A faixa e os anos são uma adaptação editorial das faixas a–d da fonte. A faixa d significa 8º ano em diante; revise mediação, linguagem e referências antes de publicar.",
+      "A correção aceita qualquer montagem geometricamente válida. A montagem de referência e a estratégia permanecem na autoria da equipe."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Montar em família",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Junte as quatro peças iguais para formar a cruz.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "cruz-grega",
+                    "nome": "A cruz de quatro peças iguais",
+                    "conhecidoComo": "Dissecção da cruz grega",
+                    "faixa": "d",
+                    "objetivo": "Junte as quatro peças iguais para formar a cruz.",
+                    "tipo": "livre-plano",
+                    "pecas": [
+                      {
+                        "id": "parte-1",
+                        "nome": "Peça 1",
+                        "cor": "#2FBF6B",
+                        "partes": [
+                          [
+                            [0.466667, -0.583333],
+                            [0.466667, -0.333333],
+                            [-0.283333, -0.333333],
+                            [-0.033333, -0.833333]
+                          ],
+                          [[0.966667, -0.333333], [0.466667, -0.333333], [0.466667, -0.583333]],
+                          [
+                            [-0.283333, -0.333333],
+                            [0.466667, -0.333333],
+                            [0.466667, 0.666667],
+                            [-0.533333, 0.666667],
+                            [-0.533333, 0.166667]
+                          ]
+                        ]
+                      },
+                      {
+                        "id": "parte-2",
+                        "nome": "Peça 2",
+                        "cor": "#8B5CF6",
+                        "partes": [
+                          [
+                            [0.833333, -0.033333],
+                            [0.583333, 0.466667],
+                            [0.333333, 0.466667],
+                            [0.333333, -0.283333]
+                          ],
+                          [
+                            [-0.666667, -0.533333],
+                            [-0.166667, -0.533333],
+                            [0.333333, -0.283333],
+                            [0.333333, 0.466667],
+                            [-0.666667, 0.466667]
+                          ],
+                          [[0.333333, 0.466667], [0.583333, 0.466667], [0.333333, 0.966667]]
+                        ]
+                      },
+                      {
+                        "id": "parte-3",
+                        "nome": "Peça 3",
+                        "cor": "#FFC23C",
+                        "partes": [
+                          [
+                            [-0.466667, 0.333333],
+                            [0.283333, 0.333333],
+                            [0.033333, 0.833333],
+                            [-0.466667, 0.583333]
+                          ],
+                          [[-0.966667, 0.333333], [-0.466667, 0.333333], [-0.466667, 0.583333]],
+                          [
+                            [-0.466667, -0.666667],
+                            [0.533333, -0.666667],
+                            [0.533333, -0.166667],
+                            [0.283333, 0.333333],
+                            [-0.466667, 0.333333]
+                          ]
+                        ]
+                      },
+                      {
+                        "id": "parte-4",
+                        "nome": "Peça 4",
+                        "cor": "#FF8A3D",
+                        "partes": [
+                          [
+                            [-0.583333, -0.466667],
+                            [-0.333333, -0.466667],
+                            [-0.333333, 0.283333],
+                            [-0.833333, 0.033333]
+                          ],
+                          [
+                            [-0.333333, -0.466667],
+                            [0.666667, -0.466667],
+                            [0.666667, 0.533333],
+                            [0.166667, 0.533333],
+                            [-0.333333, 0.283333]
+                          ],
+                          [[-0.333333, -0.966667], [-0.333333, -0.466667], [-0.583333, -0.466667]]
+                        ]
+                      }
+                    ],
+                    "alvo": [
+                      [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]],
+                      [[0.5, -0.5], [1.5, -0.5], [1.5, 0.5], [0.5, 0.5]],
+                      [[-1.5, -0.5], [-0.5, -0.5], [-0.5, 0.5], [-1.5, 0.5]],
+                      [[-0.5, 0.5], [0.5, 0.5], [0.5, 1.5], [-0.5, 1.5]],
+                      [[-0.5, -1.5], [0.5, -1.5], [0.5, -0.5], [-0.5, -0.5]]
+                    ],
+                    "modo": "cobrir",
+                    "giro": 90,
+                    "espelho": false
+                  },
+                  "initialArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "parte-4": {
+                        "x": -0.53,
+                        "y": -3.13,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "parte-2": {
+                        "x": 1.03,
+                        "y": -2.97,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "parte-1": {
+                        "x": 3.17,
+                        "y": -3.27,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "parte-3": {
+                        "x": -0.97,
+                        "y": -4.97,
+                        "angulo": 180,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "Todas as peças têm uma quina reta que vai para o centro. Os cortes inclinados se continuam de uma peça para a outra.",
+                  "referenceArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "parte-1": {
+                        "x": 0.033333,
+                        "y": 0.833333,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "parte-2": {
+                        "x": -0.833333,
+                        "y": 0.033333,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "parte-3": {
+                        "x": -0.033333,
+                        "y": -0.833333,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "parte-4": {
+                        "x": 0.833333,
+                        "y": -0.033333,
+                        "angulo": 0,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "cruz-grega",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:cruz-grega",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "cruz-grega"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Montar com mediação",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Junte as quatro peças iguais para formar a cruz.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "cruz-grega",
+                    "nome": "A cruz de quatro peças iguais",
+                    "conhecidoComo": "Dissecção da cruz grega",
+                    "faixa": "d",
+                    "objetivo": "Junte as quatro peças iguais para formar a cruz.",
+                    "tipo": "livre-plano",
+                    "pecas": [
+                      {
+                        "id": "parte-1",
+                        "nome": "Peça 1",
+                        "cor": "#2FBF6B",
+                        "partes": [
+                          [
+                            [0.466667, -0.583333],
+                            [0.466667, -0.333333],
+                            [-0.283333, -0.333333],
+                            [-0.033333, -0.833333]
+                          ],
+                          [[0.966667, -0.333333], [0.466667, -0.333333], [0.466667, -0.583333]],
+                          [
+                            [-0.283333, -0.333333],
+                            [0.466667, -0.333333],
+                            [0.466667, 0.666667],
+                            [-0.533333, 0.666667],
+                            [-0.533333, 0.166667]
+                          ]
+                        ]
+                      },
+                      {
+                        "id": "parte-2",
+                        "nome": "Peça 2",
+                        "cor": "#8B5CF6",
+                        "partes": [
+                          [
+                            [0.833333, -0.033333],
+                            [0.583333, 0.466667],
+                            [0.333333, 0.466667],
+                            [0.333333, -0.283333]
+                          ],
+                          [
+                            [-0.666667, -0.533333],
+                            [-0.166667, -0.533333],
+                            [0.333333, -0.283333],
+                            [0.333333, 0.466667],
+                            [-0.666667, 0.466667]
+                          ],
+                          [[0.333333, 0.466667], [0.583333, 0.466667], [0.333333, 0.966667]]
+                        ]
+                      },
+                      {
+                        "id": "parte-3",
+                        "nome": "Peça 3",
+                        "cor": "#FFC23C",
+                        "partes": [
+                          [
+                            [-0.466667, 0.333333],
+                            [0.283333, 0.333333],
+                            [0.033333, 0.833333],
+                            [-0.466667, 0.583333]
+                          ],
+                          [[-0.966667, 0.333333], [-0.466667, 0.333333], [-0.466667, 0.583333]],
+                          [
+                            [-0.466667, -0.666667],
+                            [0.533333, -0.666667],
+                            [0.533333, -0.166667],
+                            [0.283333, 0.333333],
+                            [-0.466667, 0.333333]
+                          ]
+                        ]
+                      },
+                      {
+                        "id": "parte-4",
+                        "nome": "Peça 4",
+                        "cor": "#FF8A3D",
+                        "partes": [
+                          [
+                            [-0.583333, -0.466667],
+                            [-0.333333, -0.466667],
+                            [-0.333333, 0.283333],
+                            [-0.833333, 0.033333]
+                          ],
+                          [
+                            [-0.333333, -0.466667],
+                            [0.666667, -0.466667],
+                            [0.666667, 0.533333],
+                            [0.166667, 0.533333],
+                            [-0.333333, 0.283333]
+                          ],
+                          [[-0.333333, -0.966667], [-0.333333, -0.466667], [-0.583333, -0.466667]]
+                        ]
+                      }
+                    ],
+                    "alvo": [
+                      [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]],
+                      [[0.5, -0.5], [1.5, -0.5], [1.5, 0.5], [0.5, 0.5]],
+                      [[-1.5, -0.5], [-0.5, -0.5], [-0.5, 0.5], [-1.5, 0.5]],
+                      [[-0.5, 0.5], [0.5, 0.5], [0.5, 1.5], [-0.5, 1.5]],
+                      [[-0.5, -1.5], [0.5, -1.5], [0.5, -0.5], [-0.5, -0.5]]
+                    ],
+                    "modo": "cobrir",
+                    "giro": 90,
+                    "espelho": false
+                  },
+                  "initialArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "parte-4": {
+                        "x": -0.53,
+                        "y": -3.13,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "parte-2": {
+                        "x": 1.03,
+                        "y": -2.97,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "parte-1": {
+                        "x": 3.17,
+                        "y": -3.27,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "parte-3": {
+                        "x": -0.97,
+                        "y": -4.97,
+                        "angulo": 180,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "Todas as peças têm uma quina reta que vai para o centro. Os cortes inclinados se continuam de uma peça para a outra.",
+                  "referenceArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "parte-1": {
+                        "x": 0.033333,
+                        "y": 0.833333,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "parte-2": {
+                        "x": -0.833333,
+                        "y": 0.033333,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "parte-3": {
+                        "x": -0.033333,
+                        "y": -0.833333,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "parte-4": {
+                        "x": 0.833333,
+                        "y": -0.033333,
+                        "angulo": 0,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "cruz-grega",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:cruz-grega",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "cruz-grega"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 8,
+        "to": 12
+      },
+      "suggestedAges": {
+        "from": 13,
+        "to": 17
+      },
+      "primaryArea": "ma-formas-transformacoes",
+      "secondaryAreas": [],
+      "ageBand": "arquiteto",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "arquiteto",
+          "topic": "Composição de figuras planas",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "Reconhecer correspondências entre recortes e orientar peças congruentes permite completar o alvo. A relação repetida entre as quatro partes sustenta uma estratégia, sem exigir otimização contínua.",
+          "objective": "Formar uma cruz por reposicionamento e rotação de quatro peças iguais.",
+          "prerequisites": [
+            "Distinguir peça, alvo, espaço vazio e sobreposição.",
+            "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+          ],
+          "supports": [
+            "Usar botões ou teclado como alternativa ao arrasto.",
+            "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+            "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+            "Salvar a montagem e fazer pausas."
+          ],
+          "rubricVersion": 1
+        }
+      ],
+      "learningArea": "matematica"
+    },
+    "learning": {
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "sourceKey": "pecas:cruz-grega",
+      "sourceKind": "pieces",
+      "skillKeys": ["composicao-de-figuras"],
+      "prerequisiteKeys": [],
+      "trackKeys": [],
+      "stage": "challenge",
+      "gradeRange": {
+        "from": 8,
+        "to": 12
+      }
+    }
+  }
+}

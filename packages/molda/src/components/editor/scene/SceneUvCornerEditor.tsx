@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useMemo } from 'react'
 import { COPY } from '../../../core/copy'
 import type { SceneMeshGeometry } from '../../../scene/document'
@@ -46,16 +47,13 @@ export function SceneUvCornerEditor({
     >
       <h4 className="text-sm font-bold">{copy.uvCorners}</h4>
       <p className="text-xs text-mld-muted">{copy.uvCornerHint}</p>
-      <label className="flex min-h-11 items-center gap-2 text-sm">
-        <input
-          name="uvCornerEditing"
-          type="checkbox"
-          checked={state.enabled}
-          className="size-5 accent-mld-accent"
-          onChange={(event) => onChange({ ...state, enabled: event.target.checked })}
-        />
+      <Caixinha
+        name="uvCornerEditing"
+        checked={state.enabled}
+        onChange={(event) => onChange({ ...state, enabled: event.target.checked })}
+      >
         {copy.uvCornerEnable}
-      </label>
+      </Caixinha>
       <label className="block space-y-1 text-sm">
         <span>{copy.uvCornerChoose}</span>
         <select

@@ -2,8 +2,7 @@
 // 26/11/2026: a página segue a estrutura das outras páginas de venda (topo com título, texto e botão,
 // sem cartão de compra; a cena da casa; o que muda; como funciona; quem conduz; dúvidas; a oferta;
 // o fechamento). Continua curta e desperta curiosidade: não resume aula nem conta o que o guia
-// ensina (as respostas, as cenas da casa e a história do André ficam nas aulas). O presente do fim é
-// surpresa: nada aqui diz o que ele é. Este texto, o do guia gratuito, é o do modo presente; a venda
+// ensina (as respostas, as cenas da casa e a história do André ficam nas aulas). Este texto, o do guia gratuito, é o do modo presente; a venda
 // troca o que falava de "gratuito" (`funnels/vilao-em-aliado/oferta.ts`).
 import type { EstadoPresente, ImagemPresente } from './presente'
 
@@ -77,7 +76,7 @@ export const CURSO_PAIS_VILAO = {
     cta: 'Quero assistir de graça',
     link: 'Ver o que muda em casa',
     figura: { rotulo: 'Transformando o vilão em aliado', imagem: ilustracao },
-    surpresa: 'Uma surpresa na última aula',
+    surpresa: '',
   },
   cena: {
     etiqueta: 'Na sua casa',
@@ -126,9 +125,8 @@ export const CURSO_PAIS_VILAO = {
           'Os pontos principais de cada aula num material para ler com calma, quando você quiser retomar uma ideia.',
       },
       {
-        titulo: 'Na área dos pais',
-        texto:
-          'O guia fica na sua conta do Sistema Zero Kids, no menu Cursos para pais, e termina com o certificado.',
+        titulo: 'No Sistema Zero Família',
+        texto: 'O guia fica no Sistema Zero Família, em Aprender, e termina com o certificado.',
       },
     ],
     imagem: apostila,
@@ -164,7 +162,7 @@ export const CURSO_PAIS_VILAO = {
       {
         pergunta: 'Onde eu assisto?',
         resposta:
-          'Na área dos pais da sua conta do Sistema Zero Kids, no menu Cursos para pais. Você entra com o e-mail da compra e um código que chega nesse e-mail. Não precisa criar senha. Dá para assistir no computador ou no celular.',
+          'No Sistema Zero Família, em Aprender. Você entra com o e-mail da compra e um código que chega nesse e-mail. Não precisa criar senha. Dá para assistir no computador ou no celular.',
       },
       {
         pergunta: 'Quanto tempo leva?',
@@ -172,9 +170,9 @@ export const CURSO_PAIS_VILAO = {
           'As 7 aulas somam pouco mais de uma hora de vídeo, em 23 partes de até 6 minutos. Você assiste no seu ritmo e pode voltar a qualquer parte.',
       },
       {
-        pergunta: 'Já tenho conta no Sistema Zero Kids. Preciso de outra?',
+        pergunta: 'Já tenho conta no Sistema Zero. Preciso de outra?',
         resposta:
-          'Use no cadastro o mesmo e-mail da sua conta, e o guia aparece na área dos pais que você já usa.',
+          'Use no cadastro o mesmo e-mail da sua conta. O guia aparece no Sistema Zero Família, em Aprender.',
       },
       {
         pergunta: 'Por quanto tempo fico com o guia?',

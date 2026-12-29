@@ -1,0 +1,144 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar",
+  "title": "Dar pistas graduais e diagnosticar sem adivinhar",
+  "blocks": [
+    {
+      "key": "video-5-ideia",
+      "plannedVideo": "Título: Tente de novo\n\nFala integral e direção visual no roteiro 05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-5-caso",
+      "plannedVideo": "Título: Quatro notas e três moedas\n\nFala integral e direção visual no roteiro 05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-5-aplicar",
+      "plannedVideo": "Título: Nesta semana: uma pergunta e três pistas no papel\n\nFala integral e direção visual no roteiro 05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Numa lista da Mirim, um aluno do 3º ano responde 7 para a pergunta: quantas rodas têm cinco bicicletas? Antes de corrigir, o que fazer?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Explicar que cada bicicleta tem duas rodas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Pedir que ele mostre como chegou ao sete</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Marcar o erro e pedir que tente outra vez</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O mesmo número errado pode vir de caminhos diferentes.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Numa lista da Mirim, um aluno do 3º ano responde 7 para a pergunta: quantas rodas têm cinco bicicletas? Antes de corrigir, o que fazer?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Explicar que cada bicicleta tem duas rodas"
+            },
+            {
+              "id": "b",
+              "label": "Pedir que ele mostre como chegou ao sete"
+            },
+            {
+              "id": "c",
+              "label": "Marcar o erro e pedir que tente outra vez"
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Sem ouvir o caminho, não dá para saber se ele somou cinco e dois, leu errado ou contou outra coisa. A pista certa depende disso."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Ele mostrou que juntou as cinco bicicletas com as duas rodas. A pista sobre a tarefa não bastou. Qual é o degrau seguinte?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Dizer que é preciso multiplicar cinco por dois</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Repetir a pergunta do problema mais devagar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir que desenhe as bicicletas com as rodas</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Depois da tarefa, vem a representação; a relação fica para o fim.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Ele mostrou que juntou as cinco bicicletas com as duas rodas. A pista sobre a tarefa não bastou. Qual é o degrau seguinte?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Dizer que é preciso multiplicar cinco por dois"
+            },
+            {
+              "id": "b",
+              "label": "Repetir a pergunta do problema mais devagar"
+            },
+            {
+              "id": "c",
+              "label": "Pedir que desenhe as bicicletas com as rodas"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "O desenho dá outra entrada e deixa a conta com ele. Dizer a multiplicação pula para o último degrau e resolve por ele."
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Tente de novo",
+      "objective": "Diante de uma resposta errada, perguntar como o aluno pensou antes de concluir a causa, dar pistas em degraus (sobre a tarefa, sobre a representação e só depois sobre a relação), registrar a ajuda usada e propor um caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Quatro notas e três moedas",
+      "objective": "Diante de uma resposta errada, perguntar como o aluno pensou antes de concluir a causa, dar pistas em degraus (sobre a tarefa, sobre a representação e só depois sobre a relação), registrar a ajuda usada e propor um caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Nesta semana: uma pergunta e três pistas no papel",
+      "objective": "Diante de uma resposta errada, perguntar como o aluno pensou antes de concluir a causa, dar pistas em degraus (sobre a tarefa, sobre a representação e só depois sobre a relação), registrar a ajuda usada e propor um caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a evidência de aprendizagem e justificar a próxima decisão didática.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+      }
+    }
+  ]
+}

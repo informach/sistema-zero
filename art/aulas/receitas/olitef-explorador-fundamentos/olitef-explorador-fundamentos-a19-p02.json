@@ -1,0 +1,1005 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 212,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1663,
+      "y": 181,
+      "escala": 1.08
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-pista-ouvido",
+      "id": "pista-ouvido",
+      "x": 876,
+      "y": 286,
+      "escala": 1.77,
+      "ate": "Na mesa de Dedé"
+    },
+    {
+      "arte": "clube-vila-mesa-lanche",
+      "id": "base-0",
+      "x": 481,
+      "y": 332,
+      "escala": 1,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-pao-loja",
+      "id": "lanche-0",
+      "x": 1201,
+      "y": 454,
+      "escala": 1.54,
+      "de": "três fichas saíram",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-0-0",
+      "x": 528,
+      "y": 424,
+      "escala": 0.76,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-0-1",
+      "x": 624,
+      "y": 424,
+      "escala": 0.76,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-0-2",
+      "x": 720,
+      "y": 424,
+      "escala": 0.76,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-0-3",
+      "x": 816,
+      "y": 424,
+      "escala": 0.76,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-0-4",
+      "x": 528,
+      "y": 556,
+      "escala": 0.76,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-0-5",
+      "x": 624,
+      "y": 556,
+      "escala": 0.76,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar",
+      "mover": [
+        {
+          "em": {
+            "fala": "três fichas saíram",
+            "offset": 1.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1016,
+          "y": 422,
+          "duracao": 0.59,
+          "arco": 44
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-0-6",
+      "x": 720,
+      "y": 556,
+      "escala": 0.76,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar",
+      "mover": [
+        {
+          "em": {
+            "fala": "três fichas saíram",
+            "offset": 0.66,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1117,
+          "y": 422,
+          "duracao": 0.59,
+          "arco": 44
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-0-7",
+      "x": 816,
+      "y": 556,
+      "escala": 0.76,
+      "de": "Na mesa de Dedé",
+      "ate": "A pergunta pode mudar",
+      "mover": [
+        {
+          "em": {
+            "fala": "três fichas saíram",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1016,
+          "y": 553,
+          "duracao": 0.59,
+          "arco": 44
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-mesa-lanche",
+      "id": "base-1",
+      "x": 481,
+      "y": 332,
+      "escala": 1,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-pao-loja",
+      "id": "lanche-1",
+      "x": 1201,
+      "y": 454,
+      "escala": 1.54,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-1-0",
+      "x": 528,
+      "y": 424,
+      "escala": 0.76,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-1-1",
+      "x": 624,
+      "y": 424,
+      "escala": 0.76,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-1-2",
+      "x": 720,
+      "y": 424,
+      "escala": 0.76,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-1-3",
+      "x": 816,
+      "y": 424,
+      "escala": 0.76,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-1-4",
+      "x": 528,
+      "y": 556,
+      "escala": 0.76,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-1-5",
+      "x": 1016,
+      "y": 422,
+      "escala": 0.76,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-1-6",
+      "x": 1117,
+      "y": 422,
+      "escala": 0.76,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "conta-1-7",
+      "x": 1016,
+      "y": 553,
+      "escala": 0.76,
+      "de": "Com estas mesmas",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-contar-0",
+      "id": "contar-0",
+      "x": 547,
+      "y": 164,
+      "escala": 1,
+      "de": "A pergunta quer saber",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-aro-saida",
+      "id": "aro-saida",
+      "x": 961,
+      "y": 351,
+      "escala": 1,
+      "de": "Do lado direito",
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-contando",
+      "id": "destacar-0",
+      "x": 1002,
+      "y": 404,
+      "escala": 1,
+      "de": "Uma duas três",
+      "ate": "duas três"
+    },
+    {
+      "arte": "clube-vila-contando",
+      "id": "destacar-1",
+      "x": 1103,
+      "y": 404,
+      "escala": 1,
+      "de": "duas três",
+      "ate": {
+        "fala": "três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-contando",
+      "id": "destacar-2",
+      "x": 1002,
+      "y": 535,
+      "escala": 1,
+      "de": {
+        "fala": "três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "A pergunta pode mudar"
+    },
+    {
+      "arte": "clube-vila-pista-ouvido",
+      "id": "ouvir",
+      "x": 503,
+      "y": 282,
+      "escala": 1.89,
+      "de": "A pergunta pode mudar",
+      "ate": "Com estas mesmas"
+    },
+    {
+      "arte": "clube-vila-pista-lupa",
+      "id": "pista-lupa",
+      "x": 849,
+      "y": 282,
+      "escala": 1.89,
+      "de": "achar a palavra",
+      "ate": "Com estas mesmas"
+    },
+    {
+      "arte": "clube-vila-pista-visto",
+      "id": "pista-visto",
+      "x": 1175,
+      "y": 282,
+      "escala": 1.89,
+      "de": "conferir se",
+      "ate": "Com estas mesmas"
+    },
+    {
+      "arte": "clube-vila-contar-1",
+      "id": "contar-1",
+      "x": 547,
+      "y": 164,
+      "escala": 1,
+      "de": "dá para perguntar",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-aro-saida",
+      "id": "lado-esquerdo",
+      "x": 498,
+      "y": 351,
+      "escala": 1,
+      "de": "o que muda",
+      "ate": "Chegou o último"
+    },
+    {
+      "arte": "clube-vila-desafio-loja-0",
+      "id": "desafio-loja-0",
+      "x": 497,
+      "y": 149,
+      "escala": 1,
+      "de": "Primeiro compare",
+      "ate": "e depois em Total",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-desafio-loja-1",
+      "id": "desafio-loja-1",
+      "x": 497,
+      "y": 149,
+      "escala": 1,
+      "de": "e depois em Total",
+      "ate": "Qual loja cobra",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-desafio-loja-2",
+      "id": "desafio-loja-2",
+      "x": 497,
+      "y": 149,
+      "escala": 1,
+      "de": "Qual loja cobra",
+      "ate": "E se aparecer",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-mensagem",
+      "id": "mensagem",
+      "x": 610,
+      "y": 295,
+      "escala": 1.31,
+      "de": "E se aparecer",
+      "ate": "Depois vem o lanche"
+    },
+    {
+      "arte": "clube-vila-lado-0",
+      "id": "pares-lanche-0",
+      "x": 520,
+      "y": 229,
+      "escala": 1,
+      "de": "Depois vem o lanche",
+      "ate": {
+        "fala": "Toque numa ficha",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-lado-1",
+      "id": "pares-lanche-1",
+      "x": 520,
+      "y": 229,
+      "escala": 1,
+      "de": {
+        "fala": "Toque numa ficha",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "como ela passa",
+        "offset": 0.11,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-lado-2",
+      "id": "pares-lanche-2",
+      "x": 520,
+      "y": 229,
+      "escala": 1,
+      "de": {
+        "fala": "como ela passa",
+        "offset": 0.11,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "lado Saíram",
+        "offset": 0.09,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-lado-3",
+      "id": "pares-lanche-3",
+      "x": 520,
+      "y": 229,
+      "escala": 1,
+      "de": {
+        "fala": "lado Saíram",
+        "offset": 0.09,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Se passar uma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-lado-4",
+      "id": "pares-lanche-4",
+      "x": 520,
+      "y": 229,
+      "escala": 1,
+      "de": "Se passar uma",
+      "ate": "toque nela de novo",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-lado-3",
+      "id": "pares-lanche-5",
+      "x": 520,
+      "y": 229,
+      "escala": 1,
+      "de": "toque nela de novo",
+      "ate": "A pergunta vai mudar",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-lado-fim",
+      "id": "pares-lanche-6",
+      "x": 520,
+      "y": 229,
+      "escala": 1,
+      "de": "A pergunta vai mudar",
+      "ate": "Você chegou até",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "pratica-0",
+      "x": 615,
+      "y": 353,
+      "escala": 0.66,
+      "de": "Depois vem o lanche",
+      "ate": "Você chegou até"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "pratica-1",
+      "x": 736,
+      "y": 353,
+      "escala": 0.66,
+      "de": "Depois vem o lanche",
+      "ate": "Você chegou até"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "pratica-2",
+      "x": 615,
+      "y": 435,
+      "escala": 0.66,
+      "de": "Depois vem o lanche",
+      "ate": "Você chegou até"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "pratica-3",
+      "x": 736,
+      "y": 435,
+      "escala": 0.66,
+      "de": "Depois vem o lanche",
+      "ate": "Você chegou até"
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "pratica-4",
+      "x": 615,
+      "y": 517,
+      "escala": 0.66,
+      "de": "Depois vem o lanche",
+      "ate": "Você chegou até",
+      "mover": [
+        {
+          "em": "Se passar uma",
+          "x": 1160,
+          "y": 435,
+          "duracao": 0.59,
+          "arco": 52
+        },
+        {
+          "em": "toque nela de novo",
+          "x": 615,
+          "y": 517,
+          "duracao": 0.58,
+          "arco": 58
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "pratica-5",
+      "x": 736,
+      "y": 517,
+      "escala": 0.66,
+      "de": "Depois vem o lanche",
+      "ate": "Você chegou até",
+      "mover": [
+        {
+          "em": {
+            "fala": "lado Saíram",
+            "offset": 0.09,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1039,
+          "y": 435,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "pratica-6",
+      "x": 615,
+      "y": 599,
+      "escala": 0.66,
+      "de": "Depois vem o lanche",
+      "ate": "Você chegou até",
+      "mover": [
+        {
+          "em": {
+            "fala": "como ela passa",
+            "offset": 0.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1160,
+          "y": 353,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-conta",
+      "id": "pratica-7",
+      "x": 736,
+      "y": 599,
+      "escala": 0.66,
+      "de": "Depois vem o lanche",
+      "ate": "Você chegou até",
+      "mover": [
+        {
+          "em": {
+            "fala": "Toque numa ficha",
+            "offset": 0.22,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1039,
+          "y": 353,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-toque-ficha",
+      "id": "toque-moeda-0",
+      "x": 726,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "Toque numa ficha",
+        "offset": -0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toque numa ficha",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-toque-ficha",
+      "id": "toque-moeda-1",
+      "x": 605,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "como ela passa",
+        "offset": -0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "como ela passa",
+        "offset": 0.14,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-toque-ficha",
+      "id": "toque-moeda-2",
+      "x": 726,
+      "y": 508,
+      "escala": 1,
+      "de": {
+        "fala": "lado Saíram",
+        "offset": -0.30000000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "lado Saíram",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-toque-ficha",
+      "id": "toque-moeda-3",
+      "x": 605,
+      "y": 508,
+      "escala": 1,
+      "de": {
+        "fala": "Se passar uma",
+        "offset": -0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se passar uma",
+        "offset": 0.03,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-toque-ficha",
+      "id": "toque-moeda-4",
+      "x": 1150,
+      "y": 425,
+      "escala": 1,
+      "de": {
+        "fala": "toque nela de novo",
+        "offset": -0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque nela de novo",
+        "offset": 0.03,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-modo-exemplo",
+      "id": "modo-exemplo",
+      "x": 812,
+      "y": 728,
+      "escala": 0.9,
+      "de": "Depois vem o lanche",
+      "ate": {
+        "fala": "Toque numa ficha",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-conferir-inativo",
+      "id": "conferir-inativo",
+      "x": 812,
+      "y": 817,
+      "escala": 0.9,
+      "de": "Depois vem o lanche",
+      "ate": {
+        "fala": "Toque numa ficha",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-botao-confira",
+      "id": "botao-confira",
+      "x": 800,
+      "y": 760,
+      "escala": 1,
+      "de": {
+        "fala": "Toque numa ficha",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A pergunta vai mudar"
+    },
+    {
+      "arte": "clube-vila-aro-confira",
+      "id": "aro-confira",
+      "x": 794,
+      "y": 750,
+      "escala": 1,
+      "de": "toque em Conferir",
+      "ate": "A pergunta vai mudar"
+    },
+    {
+      "arte": "clube-vila-aro-vez",
+      "id": "aro-vez",
+      "x": 536,
+      "y": 241,
+      "escala": 1,
+      "de": "Sem mexer",
+      "ate": "Você chegou até"
+    },
+    {
+      "arte": "clube-vila-opcoes-vez",
+      "id": "opcoes-vez",
+      "x": 662,
+      "y": 754,
+      "escala": 1,
+      "de": "A pergunta vai mudar",
+      "ate": "Você chegou até"
+    },
+    {
+      "arte": "clube-vila-pista-ouvido",
+      "id": "fecha-0",
+      "x": 536,
+      "y": 331,
+      "escala": 1.8,
+      "de": "Você chegou até"
+    },
+    {
+      "arte": "clube-vila-pista-lupa",
+      "id": "fecha-1",
+      "x": 844,
+      "y": 331,
+      "escala": 1.8,
+      "de": "olhar e conferir"
+    },
+    {
+      "arte": "clube-vila-pista-visto",
+      "id": "fecha-2",
+      "x": 1152,
+      "y": 331,
+      "escala": 1.8,
+      "de": {
+        "fala": "olhar e conferir",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "base-0",
+      "plano": "detalhe",
+      "zoom": 1.38,
+      "centroX": 962,
+      "centroY": 466,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Do lado direito",
+      "ate": "A pergunta pode mudar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "desafio-loja-0",
+      "plano": "detalhe",
+      "zoom": 1.19,
+      "centroX": 960,
+      "centroY": 493,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro compare",
+      "ate": "e depois em Total",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "desafio-loja-1",
+      "plano": "detalhe",
+      "zoom": 1.19,
+      "centroX": 960,
+      "centroY": 493,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "e depois em Total",
+      "ate": "Qual loja cobra",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "desafio-loja-2",
+      "plano": "detalhe",
+      "zoom": 1.19,
+      "centroX": 960,
+      "centroY": 493,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Qual loja cobra",
+      "ate": "E se aparecer",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "De que lado",
+      "pose": "escuta",
+      "segundos": 4.43,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "De que lado",
+      "pose": "pensar",
+      "segundos": 4.47,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "escutar a pergunta",
+      "pose": "apresentar",
+      "segundos": 1.58,
+      "alvo": "ouvir"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "procurar no desenho",
+      "pose": "apresentar",
+      "segundos": 1.98,
+      "alvo": "pista-lupa"
+    },
+    {
+      "ator": "helena",
+      "em": "o que muda",
+      "pose": "apresentar",
+      "segundos": 1.86,
+      "alvo": "lado-esquerdo"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Chegou o último",
+      "pose": "comemorar",
+      "segundos": 1.77
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.18
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "pedindo a senha",
+      "pose": "mao-pare",
+      "segundos": 2.13
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Você chegou até",
+      "pose": "comemorar",
+      "segundos": 2.59
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Oito fichas. Três viajam para o lanche.",
+      "ilustracao": "base-0"
+    },
+    {
+      "acao": "Só depois da pergunta, destaque o lado direito.",
+      "ilustracao": "aro-saida"
+    },
+    {
+      "acao": "Escute, procure e confira.",
+      "ilustracao": "pista-lupa"
+    },
+    {
+      "acao": "As fichas continuam no lugar e muda o lado que interessa.",
+      "ilustracao": "lado-esquerdo"
+    },
+    {
+      "acao": "Frete abre a segunda coluna.",
+      "ilustracao": "desafio-loja-0"
+    },
+    {
+      "acao": "Total abre a última coluna.",
+      "ilustracao": "desafio-loja-1"
+    },
+    {
+      "acao": "O que fazer com o pedido da senha?",
+      "ilustracao": "mensagem"
+    },
+    {
+      "acao": "Oito fichas do lado Ficaram.",
+      "ilustracao": "pares-lanche-0"
+    },
+    {
+      "acao": "Desfaça o toque a mais.",
+      "ilustracao": "pratica-4"
+    },
+    {
+      "acao": "O botão Conferir aparece embaixo das fichas.",
+      "ilustracao": "aro-confira"
+    },
+    {
+      "acao": "O olhar muda de lado sem mexer nas fichas.",
+      "ilustracao": "aro-vez"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

@@ -1,0 +1,780 @@
+{
+  "version": 5,
+  "courseSlug": "o-caminho-da-estrela",
+  "lessonSlug": "aula-2",
+  "title": "A festa da chegada",
+  "blocks": [
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: O som da estrela\n\nOi! Hoje vamos fazer uma festa quando o gato chegar à estrela! Vamos lembrar do caminho que você montou. Vou tocar na bandeira verde. Duas casas pra direita, uma pra cima. Chegou... e ficou tudo em silêncio. O Começar manda o gato andar. Mas eu quero ouvir uma palma só quando ele encostar na estrela. Abra a gaveta amarela. Toque em Encostar, o bloco com o gato e a estrela. Olha onde ele ficou! Separado do Começar. É aqui embaixo que vai a surpresa da chegada. Abra a gaveta rosa e toque em Som. Ele entra embaixo do Encostar. Já vem com a palma! Vamos testar na bandeira verde. Olha o gato e escuta bem. Aí! Quando você ouviu a palma? Agora é a sua vez! Na gaveta amarela, pegue o Encostar. Na rosa, pegue o Som. Toque na bandeira verde. Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na gaveta amarela, toque em Encostar. Confira o gato e a estrela. Na gaveta rosa, toque em Som e teste na bandeira verde. Funcionou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-5",
+      "plannedVideo": "Título: O sorriso do gato\n\nJá fizemos o gato bater palma quando encontra a estrela. Agora ele também vai sorrir! Olha os dois grupos. Aqui está o caminho. E aqui, o que acontece na chegada. Toque no bloco Som, embaixo do Encostar. Assim a próxima peça vai entrar logo depois do Som. Abra a gaveta roxa e toque em Carinha. Olha o sorriso que veio no bloco! Vamos testar na bandeira verde. Fica de olho no rostinho do gato. Lá vai ele! Chegou! Ouvi a palma e vi o sorriso! Se a gente quiser trocar o sorriso, em qual bloco mexe? Agora é a sua vez! Toque no Som. Na gaveta roxa, pegue a Carinha. Toque na bandeira verde. Quando estiver do seu jeito, toque em Enviar meu projeto. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.\n\nVídeo animado em flat 2D (criacao-de-jogos-faisca-a03-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/faisca/criacao-de-jogos/producao-flat2d/o-caminho-da-estrela.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-5",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque no Som. Na gaveta roxa, toque em Carinha. Teste na bandeira verde e veja o rosto do gato. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "chain": "o-caminho-da-estrela-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_andar",
+          "sz_cv_cara",
+          "sz_cv_som",
+          "sz_frame_cv_comecar",
+          "sz_frame_cv_encostar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
+          "id": "o-caminho-da-estrela-etapa-2",
+          "name": "O caminho da estrela",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.andar(\"cima\", 1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:floresta",
+                    "elenco": [
+                      {
+                        "quem": "pronta:gato",
+                        "coluna": 1,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:estrela",
+                        "coluna": 3,
+                        "linha": 1
+                      }
+                    ]
+                  },
+                  "scripts": [
+                    {
+                      "quando": "comecar",
+                      "quem": "pronta:gato",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "andar",
+                          "args": ["direita", "2"]
+                        },
+                        {
+                          "type": "cv:command",
+                          "method": "andar",
+                          "args": ["cima", "1"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:floresta",
+              "casas": [
+                {
+                  "quem": "pronta:gato",
+                  "coluna": 1,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:estrela",
+                  "coluna": 3,
+                  "linha": 1
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_cv_comecar",
+                  "fields": {
+                    "QUEM": "pronta:gato"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_andar",
+                      "fields": {
+                        "SETA": "direita",
+                        "CASAS": "2"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "cima",
+                            "CASAS": "1"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 32
+                }
+              ]
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "cea00004-0000-4000-8000-000000000023": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
+              "id": "o-caminho-da-estrela-etapa-2",
+              "name": "O caminho da estrela",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.andar(\"cima\", 1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "2"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "direita",
+                            "CASAS": "2"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "cima",
+                                "CASAS": "1"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00004-0000-4000-8000-000000000024": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_encostar"
+              ],
+              "id": "o-caminho-da-estrela-etapa-3",
+              "name": "O caminho da estrela",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.andar(\"cima\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "2"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:gato",
+                          "com": ["pronta:estrela"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "direita",
+                            "CASAS": "2"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "cima",
+                                "CASAS": "1"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "EM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "palma"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 356
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00004-0000-4000-8000-000000000025": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_cara",
+                "sz_cv_som",
+                "sz_frame_cv_comecar",
+                "sz_frame_cv_encostar"
+              ],
+              "id": "o-caminho-da-estrela-etapa-4",
+              "name": "O caminho da estrela",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O caminho da estrela</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 3, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.andar(\"cima\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:gato\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.som(\"palma\");\n          eu.cara(\"feliz\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:gato",
+                            "coluna": 1,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 3,
+                            "linha": 1
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:gato",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "2"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "encostar",
+                          "quem": "pronta:gato",
+                          "com": ["pronta:estrela"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "cara",
+                              "args": ["feliz"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:gato",
+                      "coluna": 1,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 3,
+                      "linha": 1
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:gato"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "direita",
+                            "CASAS": "2"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "cima",
+                                "CASAS": "1"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_encostar",
+                      "fields": {
+                        "QUEM": "pronta:gato",
+                        "EM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_som",
+                          "fields": {
+                            "SOM": "palma"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_cara",
+                              "fields": {
+                                "CARA": "feliz"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 356
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "som-na-chegada": {
+              "entryExampleId": "cea00004-0000-4000-8000-000000000023",
+              "solutionExampleId": "cea00004-0000-4000-8000-000000000024"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "cea00004-0000-4000-8000-000000000024",
+              "solutionExampleId": "cea00004-0000-4000-8000-000000000025"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "som-na-chegada",
+      "title": "O som da estrela",
+      "intent": "application",
+      "objective": "Criar o grupo Encostar e fazer o gato tocar um som quando chegar à estrela.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4"],
+        "projectChecks": [
+          {
+            "id": "chegou-na-estrela-de-novo",
+            "label": "O gato chegou à estrela.",
+            "hint": "Olhe onde o gato parou e onde está a estrela. Para que lado falta andar?",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela"
+                }
+              ]
+            }
+          },
+          {
+            "id": "som-na-chegada",
+            "label": "O gato fez um som ao chegar à estrela.",
+            "hint": "Na gaveta amarela, escolha Encostar com o gato e a estrela. Ponha o Som embaixo dele.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela"
+                },
+                {
+                  "does": "sound",
+                  "who": "pronta:gato",
+                  "when": "encostar"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "O sorriso do gato",
+      "intent": "delivery",
+      "objective": "Acrescentar uma carinha na chegada, testar o jogo e enviar o projeto.",
+      "blockKeys": ["video-parte-5", "ponte-parte-5", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-5", "projeto"],
+        "projectChecks": [
+          {
+            "id": "chegou-na-estrela-no-fim",
+            "label": "O gato chegou à estrela.",
+            "hint": "Olhe onde o gato parou e onde está a estrela. Para que lado falta andar?",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela"
+                }
+              ]
+            }
+          },
+          {
+            "id": "som-na-chegada-no-fim",
+            "label": "O gato fez um som ao chegar à estrela.",
+            "hint": "Na gaveta amarela, escolha Encostar com o gato e a estrela. Ponha o Som embaixo dele.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela"
+                },
+                {
+                  "does": "sound",
+                  "who": "pronta:gato",
+                  "when": "encostar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "carinha-na-chegada-no-fim",
+            "label": "O gato mudou de carinha ao encostar na estrela.",
+            "hint": "Toque no Som do grupo Encostar. Na gaveta roxa, toque em Carinha.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:gato",
+                  "near": "pronta:estrela"
+                },
+                {
+                  "does": "face",
+                  "who": "pronta:gato",
+                  "when": "encostar"
+                }
+              ]
+            }
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

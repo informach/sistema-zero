@@ -139,7 +139,8 @@ export interface StoredImage {
 /** Otimiza (WebP) e armazena no R2 sob `admin/<scope>/<uuid>.webp`. */
 export async function optimizeAndStoreImage(file: File, preset: ImagePreset): Promise<StoredImage> {
   const optimized = await optimizeImage(await file.arrayBuffer(), preset)
-  const scope = preset === 'course-thumb' ? 'courses' : 'blocks'
+  const scope =
+    preset === 'trail-badge' ? 'badges' : preset === 'course-thumb' ? 'courses' : 'blocks'
   const { url } = await r2PutObject({
     key: `admin/${scope}/${randomUUID()}.${optimized.extension}`,
     body: optimized.buffer,

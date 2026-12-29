@@ -1,0 +1,86 @@
+{
+  "kind": "illustration",
+  "title": "Um ponto de cada lado do espelho",
+  "description": "Uma linha vertical funciona como eixo. Uma peça em L e sua imagem refletida estão a distâncias iguais do eixo e com orientação invertida.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "line",
+      "points": [[400, 50], [400, 385]],
+      "color": "violet",
+      "dashed": true
+    },
+    {
+      "shape": "rect",
+      "origin": [160, 100],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [580, 100],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [160, 160],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [580, 160],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [160, 220],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [580, 220],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [220, 220],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [520, 220],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [110, 365],
+      "text": "Compare as distâncias ao eixo.",
+      "size": 25,
+      "color": "ink"
+    }
+  ]
+}

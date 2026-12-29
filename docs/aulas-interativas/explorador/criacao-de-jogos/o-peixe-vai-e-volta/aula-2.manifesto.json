@@ -1,0 +1,1143 @@
+{
+  "version": 5,
+  "courseSlug": "o-peixe-vai-e-volta",
+  "lessonSlug": "aula-2",
+  "title": "O nado e a música",
+  "blocks": [
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: A virada\n\nOi! Lembra do Repetir? A gente pôs dois blocos Andar dentro dele. Olhe o peixe indo e voltando! Olhe bem para a volta. O que está engraçado? Ele está nadando de ré! Isso! Antes de voltar, ele precisa olhar para o outro lado. Eu abro a gaveta roxa, a da carinha. Este bloco, com duas setas, uma para cada lado, é o Virar. Quando o peixe chega nele, ele se vira para o outro lado. Eu toco no bloco, e ele vai para o fim da fila, do lado de fora. O lugar dele é entre a ida e a volta. Eu levo com o dedo e solto embaixo do primeiro Andar. Agora está assim: vai, vira e volta. Vou testar. Repare no focinho do peixe quando ele voltar. Ele voltou de frente! Mas olhe só, ainda está olhando para a esquerda. Para ir de novo, ele precisa virar mais uma vez. Eu volto à gaveta roxa e toco em outro Virar. Levo este para dentro também, embaixo do segundo Andar. Vou apertar Rodar de novo. Vai, vira, volta e vira! Agora é a sua vez! Abra a gaveta roxa, a da carinha. Toque no Virar, o das duas setas. Leve o Virar com o dedo para baixo do primeiro Andar. Abra a gaveta roxa outra vez. Toque em mais um Virar. Leve este para baixo do segundo Andar. Aperte Rodar, o botão verde. O peixe se vira antes de voltar? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na gaveta roxa, a da carinha, toque no Virar. Leve o Virar com o dedo para baixo do primeiro Andar. Abra a gaveta roxa de novo e toque em outro Virar. Leve este para baixo do segundo Andar. Aperte Rodar. O peixe se vira antes de voltar? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-5",
+      "plannedVideo": "Título: A música do final\n\nO nosso peixe já sabe nadar. Falta a música do final! Para tocar uma música, eu abro a gaveta rosa, a da música. Este bloco, com a notinha e um sino, é o Tocar. Ele toca uma nota. Cada cor de sino tem uma nota diferente. Eu toco no bloco, e ele encaixa embaixo do Repetir, do lado de fora. Eu abro a gaveta rosa outra vez e toco em mais um. Agora são dois sinos. Os dois estão vermelhos: é a mesma nota duas vezes. Eu toco no segundo sino, e aparecem três: o vermelho, o amarelo e o azul. Vou escolher o azul. Ouça como os dois sons ficam diferentes! Os sinos ficaram do lado de fora do Repetir. Quantas vezes a música vai tocar? Vou apertar Rodar. Escute até o fim! Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim. Agora é a sua vez! Abra a gaveta rosa, a da música. Toque no Tocar, o da notinha com o sino. Agora, abra a gaveta rosa de novo. Toque em mais um Tocar. Toque no segundo sino. Escolha outra cor: pode ser o azul, como o meu, ou o amarelo. Aperte Rodar, o botão verde, e escute. A música tocou só no final? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-5",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na gaveta rosa, a da música, toque no Tocar. Abra a gaveta rosa de novo e toque em outro Tocar. Toque no segundo sino e escolha outra cor. Aperte Rodar. A música tocou só no final? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-6",
+      "plannedVideo": "Título: O nado do seu jeito\n\nO seu peixe vai, vira, volta e vira de novo. E a música só toca no fim! Agora você vai mudar o nado. Olhe primeiro como eu faço. Este é o número do Repetir. Ele está no dois. Eu toco nele e escolho o três. Com o três, o que vai mudar no nado? Vamos contar as voltas. Ele foi e voltou três vezes! E a música continua no final. Eu mudei uma coisa só. Assim, dá para ver o que cada mudança faz. No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino. E tem um desafio extra. Dá pra fazer o peixe mexer a cauda a cada volta! Na gaveta roxa, a da carinha, eu toco no Trocar pose. Toco no peixinho do bloco e escolho o segundo desenho. Veja a cauda! Levo esse bloco para baixo do primeiro Andar. Pego outro Trocar pose na gaveta roxa. Deixo o primeiro desenho e levo o bloco para baixo do segundo Andar. Olhe a cauda quando o peixe vira! Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Este nado quem criou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a03-p06). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-peixe-vai-e-volta.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-6",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha uma coisa para mudar: o número do Repetir, o número de um Andar ou a cor de um sino. Mude só ela. Aperte Rodar. O que ficou diferente? Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "chain": "o-peixe-vai-e-volta-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_andar",
+          "sz_cv_desenho",
+          "sz_cv_nota",
+          "sz_cv_repetir",
+          "sz_cv_virar",
+          "sz_frame_cv_comecar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": ["sz_cv_andar", "sz_cv_repetir", "sz_frame_cv_comecar"],
+          "id": "o-peixe-vai-e-volta-etapa-2",
+          "name": "O peixe vai e volta",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O peixe vai e volta</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.andar(\"direita\", 1);\n            eu.andar(\"esquerda\", 1);\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:lagoa",
+                    "elenco": [
+                      {
+                        "quem": "pronta:peixe",
+                        "coluna": 1,
+                        "linha": 2
+                      }
+                    ]
+                  },
+                  "scripts": [
+                    {
+                      "quando": "comecar",
+                      "quem": "pronta:peixe",
+                      "com": [],
+                      "body": [
+                        {
+                          "type": "cv:command",
+                          "method": "repetir",
+                          "args": ["2"],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["esquerda", "1"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:lagoa",
+              "casas": [
+                {
+                  "quem": "pronta:peixe",
+                  "coluna": 1,
+                  "linha": 2
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_cv_comecar",
+                  "fields": {
+                    "QUEM": "pronta:peixe"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_cv_repetir",
+                      "fields": {
+                        "VEZES": "2"
+                      },
+                      "inputs": {
+                        "FAZER": {
+                          "block": {
+                            "type": "sz_cv_andar",
+                            "fields": {
+                              "SETA": "direita",
+                              "CASAS": "1"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "esquerda",
+                                  "CASAS": "1"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 32,
+                  "y": 32
+                }
+              ]
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb00003-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_cv_repetir", "sz_frame_cv_comecar"],
+              "id": "o-peixe-vai-e-volta-etapa-2",
+              "name": "O peixe vai e volta",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O peixe vai e volta</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.andar(\"direita\", 1);\n            eu.andar(\"esquerda\", 1);\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:lagoa",
+                        "elenco": [
+                          {
+                            "quem": "pronta:peixe",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:peixe",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "repetir",
+                              "args": ["2"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["direita", "1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["esquerda", "1"]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:lagoa",
+                  "casas": [
+                    {
+                      "quem": "pronta:peixe",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:peixe"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_repetir",
+                          "fields": {
+                            "VEZES": "2"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "direita",
+                                  "CASAS": "1"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_cv_andar",
+                                    "fields": {
+                                      "SETA": "esquerda",
+                                      "CASAS": "1"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00003-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_repetir",
+                "sz_cv_virar",
+                "sz_frame_cv_comecar"
+              ],
+              "id": "o-peixe-vai-e-volta-etapa-3",
+              "name": "O peixe vai e volta",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O peixe vai e volta</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.andar(\"direita\", 1);\n            eu.virar();\n            eu.andar(\"esquerda\", 1);\n            eu.virar();\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:lagoa",
+                        "elenco": [
+                          {
+                            "quem": "pronta:peixe",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:peixe",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "repetir",
+                              "args": ["2"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["direita", "1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "virar",
+                                  "args": []
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["esquerda", "1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "virar",
+                                  "args": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:lagoa",
+                  "casas": [
+                    {
+                      "quem": "pronta:peixe",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:peixe"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_repetir",
+                          "fields": {
+                            "VEZES": "2"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "direita",
+                                  "CASAS": "1"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_cv_virar",
+                                    "fields": {},
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_cv_andar",
+                                        "fields": {
+                                          "SETA": "esquerda",
+                                          "CASAS": "1"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_cv_virar",
+                                            "fields": {}
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00003-0000-4000-8000-000000000015": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_nota",
+                "sz_cv_repetir",
+                "sz_cv_virar",
+                "sz_frame_cv_comecar"
+              ],
+              "id": "o-peixe-vai-e-volta-etapa-4",
+              "name": "O peixe vai e volta",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O peixe vai e volta</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.andar(\"direita\", 1);\n            eu.virar();\n            eu.andar(\"esquerda\", 1);\n            eu.virar();\n          });\n          eu.nota(\"do\");\n          eu.nota(\"sol\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:lagoa",
+                        "elenco": [
+                          {
+                            "quem": "pronta:peixe",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:peixe",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "repetir",
+                              "args": ["2"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["direita", "1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "virar",
+                                  "args": []
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["esquerda", "1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "virar",
+                                  "args": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "nota",
+                              "args": ["do"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "nota",
+                              "args": ["sol"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:lagoa",
+                  "casas": [
+                    {
+                      "quem": "pronta:peixe",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:peixe"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_repetir",
+                          "fields": {
+                            "VEZES": "2"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "direita",
+                                  "CASAS": "1"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_cv_virar",
+                                    "fields": {},
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_cv_andar",
+                                        "fields": {
+                                          "SETA": "esquerda",
+                                          "CASAS": "1"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_cv_virar",
+                                            "fields": {}
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_nota",
+                              "fields": {
+                                "NOTA": "do"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_nota",
+                                  "fields": {
+                                    "NOTA": "sol"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00003-0000-4000-8000-000000000016": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_desenho",
+                "sz_cv_nota",
+                "sz_cv_repetir",
+                "sz_cv_virar",
+                "sz_frame_cv_comecar"
+              ],
+              "id": "o-peixe-vai-e-volta-etapa-5",
+              "name": "O peixe vai e volta",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O peixe vai e volta</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:lagoa\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(3, function () {\n            eu.desenho(2);\n            eu.andar(\"direita\", 2);\n            eu.virar();\n            eu.desenho(1);\n            eu.andar(\"esquerda\", 2);\n            eu.virar();\n          });\n          eu.nota(\"do\");\n          eu.nota(\"sol\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:lagoa",
+                        "elenco": [
+                          {
+                            "quem": "pronta:peixe",
+                            "coluna": 1,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:peixe",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "repetir",
+                              "args": ["3"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "desenho",
+                                  "args": ["2"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["direita", "2"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "virar",
+                                  "args": []
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "desenho",
+                                  "args": ["1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["esquerda", "2"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "virar",
+                                  "args": []
+                                }
+                              ]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "nota",
+                              "args": ["do"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "nota",
+                              "args": ["sol"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:lagoa",
+                  "casas": [
+                    {
+                      "quem": "pronta:peixe",
+                      "coluna": 1,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:peixe"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_repetir",
+                          "fields": {
+                            "VEZES": "3"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_desenho",
+                                "fields": {
+                                  "QUADRO": "2"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_cv_andar",
+                                    "fields": {
+                                      "SETA": "direita",
+                                      "CASAS": "2"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_cv_virar",
+                                        "fields": {},
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_cv_desenho",
+                                            "fields": {
+                                              "QUADRO": "1"
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_cv_andar",
+                                                "fields": {
+                                                  "SETA": "esquerda",
+                                                  "CASAS": "2"
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_cv_virar",
+                                                    "fields": {}
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_nota",
+                              "fields": {
+                                "NOTA": "do"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_nota",
+                                  "fields": {
+                                    "NOTA": "sol"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-3": {
+              "entryExampleId": "ceb00003-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb00003-0000-4000-8000-000000000014"
+            },
+            "passo-4": {
+              "entryExampleId": "ceb00003-0000-4000-8000-000000000014",
+              "solutionExampleId": "ceb00003-0000-4000-8000-000000000015"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "ceb00003-0000-4000-8000-000000000015",
+              "solutionExampleId": "ceb00003-0000-4000-8000-000000000016"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "passo-3",
+      "title": "A virada",
+      "intent": "application",
+      "objective": "Pôr um Virar depois de cada Andar.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4"],
+        "projectChecks": [
+          {
+            "id": "andar-dentro-do-repetir-parte-4",
+            "label": "O Andar está dentro do Repetir.",
+            "hint": "Ponha o Começar, depois o Repetir e, por último, o Andar. O Andar entra sozinho no Repetir.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "withinBlock": "sz_cv_repetir"
+            }
+          },
+          {
+            "id": "vai-e-volta-parte-4",
+            "label": "A ida e a volta estão dentro do Repetir.",
+            "hint": "O segundo Andar ficou do lado de fora? Leve com o dedo para dentro do Repetir. A seta dele aponta para a esquerda.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "withinBlock": "sz_cv_repetir",
+              "fields": {
+                "SETA": "direita"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_andar",
+                "fields": {
+                  "SETA": "esquerda"
+                }
+              }
+            }
+          },
+          {
+            "id": "vira-antes-de-voltar",
+            "label": "O peixe vira antes de voltar.",
+            "hint": "Dentro do Repetir, a ordem é: Andar, Virar, Andar, Virar.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "withinBlock": "sz_cv_repetir",
+              "fields": {
+                "SETA": "direita"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_virar",
+                "beforePattern": {
+                  "blockType": "sz_cv_andar",
+                  "fields": {
+                    "SETA": "esquerda"
+                  },
+                  "beforePattern": {
+                    "blockType": "sz_cv_virar"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-4",
+      "title": "A música do final",
+      "intent": "application",
+      "objective": "Tocar duas notas depois que o Repetir termina.",
+      "blockKeys": ["video-parte-5", "ponte-parte-5"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-5"],
+        "projectChecks": [
+          {
+            "id": "vira-antes-de-voltar-parte-5",
+            "label": "O peixe vira antes de voltar.",
+            "hint": "Dentro do Repetir, a ordem é: Andar, Virar, Andar, Virar.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "withinBlock": "sz_cv_repetir",
+              "fields": {
+                "SETA": "direita"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_virar",
+                "beforePattern": {
+                  "blockType": "sz_cv_andar",
+                  "fields": {
+                    "SETA": "esquerda"
+                  },
+                  "beforePattern": {
+                    "blockType": "sz_cv_virar"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "musica-do-fim",
+            "label": "Os dois sinos tocam depois do Repetir.",
+            "hint": "Deixe os dois Tocar embaixo do Repetir, do lado de fora. Se faltar um, abra a gaveta rosa e toque no Tocar.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_repetir",
+              "withinBlock": "sz_frame_cv_comecar",
+              "beforePattern": {
+                "blockType": "sz_cv_nota",
+                "beforeBlock": "sz_cv_nota"
+              }
+            }
+          },
+          {
+            "id": "duas-notas",
+            "label": "A música tem duas notas.",
+            "hint": "Falta uma nota. Ponha outro Tocar no fim do programa e escolha outro sino.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "note",
+                  "who": "pronta:peixe",
+                  "when": "comecar",
+                  "times": 2
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "O nado do seu jeito",
+      "intent": "delivery",
+      "objective": "Mudar o tamanho do nado ou a música e enviar.",
+      "blockKeys": ["video-parte-6", "ponte-parte-6", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-6", "projeto"],
+        "projectChecks": [
+          {
+            "id": "vira-antes-de-voltar-parte-6",
+            "label": "O peixe vira antes de voltar.",
+            "hint": "Dentro do Repetir, a ordem é: Andar, Virar, Andar, Virar.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "withinBlock": "sz_cv_repetir",
+              "fields": {
+                "SETA": "direita"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_virar",
+                "beforePattern": {
+                  "blockType": "sz_cv_andar",
+                  "fields": {
+                    "SETA": "esquerda"
+                  },
+                  "beforePattern": {
+                    "blockType": "sz_cv_virar"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "musica-do-fim-parte-6",
+            "label": "Os dois sinos tocam depois do Repetir.",
+            "hint": "Deixe os dois Tocar embaixo do Repetir, do lado de fora. Se faltar um, abra a gaveta rosa e toque no Tocar.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_repetir",
+              "withinBlock": "sz_frame_cv_comecar",
+              "beforePattern": {
+                "blockType": "sz_cv_nota",
+                "beforeBlock": "sz_cv_nota"
+              }
+            }
+          },
+          {
+            "id": "duas-notas-parte-6",
+            "label": "A música tem duas notas.",
+            "hint": "Falta uma nota. Ponha outro Tocar no fim do programa e escolha outro sino.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "note",
+                  "who": "pronta:peixe",
+                  "when": "comecar",
+                  "times": 2
+                }
+              ]
+            }
+          },
+          {
+            "id": "troca-de-pose",
+            "label": "O peixe troca de pose enquanto nada.",
+            "hint": "O Trocar pose mora na gaveta roxa, a da carinha. Leve para dentro do Repetir e escolha o segundo desenho.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_desenho",
+              "withinBlock": "sz_cv_repetir",
+              "fields": {
+                "QUADRO": "2"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

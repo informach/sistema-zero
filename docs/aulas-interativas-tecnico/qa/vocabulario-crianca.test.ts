@@ -37,6 +37,9 @@ const INTERNOS = new Set([
   'retireBlockKeys',
   'initialProject',
   'project',
+  // Snapshots privados de entrada/solução: código, Blockly e ativos não são texto da tela.
+  // A mesma fronteira de `members/domain/course/block-revision.ts` e do QA do Meu Jeito.
+  'projectExamples',
   'allowBlocks',
   'chain',
   'scene',
@@ -101,8 +104,8 @@ test('quem recebe e responde é a equipe também nas notas e nos planos de víde
 })
 
 describe('linguagem comum nos cursos', () => {
-  test('as 51 aulas usam os mesmos rótulos de tela para os dois públicos', () => {
-    expect(manifestos.length).toBe(51)
+  test('as 70 aulas usam os mesmos rótulos de tela para os dois públicos', () => {
+    expect(manifestos.length).toBe(70)
     const antigos = manifestos.flatMap(({ nome, manifesto }) =>
       textosVisiveis(manifesto)
         .filter(({ texto }) => PALAVRAS_DA_ESCOLA.test(texto))
@@ -141,6 +144,17 @@ describe('linguagem comum nos cursos', () => {
     const textos = textosVisiveis({
       key: 'curso',
       initialProject: { name: 'Concluir fase' },
+      projectExamples: {
+        version: 1,
+        examples: {
+          exemplo: {
+            name: 'Próxima seção',
+            files: { 'script.js': 'const mensagem = "Enviar para o professor"' },
+            assets: [{ dataUrl: 'data:image/svg+xml;base64,Mapa da Aventura' }],
+          },
+        },
+        sections: { construir: { solutionExampleId: 'exemplo' } },
+      },
       title: 'Curso',
       completion: {
         blockIds: ['id'],

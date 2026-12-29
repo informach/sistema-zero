@@ -1,8 +1,10 @@
+import { type CharacterFace, expressions } from '@sistemazero/core/character-face'
 import { PINTA_STUDIO_LEGACY_LIMITS } from '@sistemazero/core/studio/pinta-limits'
 import { readPintaProjectedScene } from '@sistemazero/core/studio/pinta-projected-scene'
 import { readPintaRegionScene } from '@sistemazero/core/studio/pinta-region-scene'
 import { sceneFitsStudio } from '@sistemazero/core/studio/pinta-scene'
 import { tilemapNeedsV3 } from '../core/project'
+import { faceScale, faceSheet } from './faceSheet'
 import { exportPintaScene } from './scene'
 import { scenePng } from './sceneDrawing'
 /** A ponte "Usar no Estúdio": conserva SVG vetorial quando cabe no projeto. */
@@ -51,6 +53,30 @@ export interface StudioPayload {
    * folha embutida) — o Estúdio desenha por cima do jogador.
    */
   tilemapFront?: PintaTilemapMeta
+}
+
+/** A folha animada tem o mesmo contrato para desenhos vetoriais e de pixel. */
+async function spritePayload(
+  pack: ReturnType<typeof packSpritesheet> | ReturnType<typeof packVectorSpritesheet>,
+  base: string | null,
+  face: CharacterFace | undefined,
+  hitbox: PintaSpriteMeta['hitbox'] | null,
+): Promise<StudioPayload | null> {
+  if (!base) return null
+  const dataUrl = face ? await faceSheet(base, face, pack) : base
+  if (!dataUrl) return null
+  const scale = face ? faceScale(pack) : 1
+  const sprite = spriteMetaFromPack(pack)
+  sprite.frameW *= scale
+  sprite.frameH *= scale
+  if (face) sprite.faceRows = pack.rows
+  if (hitbox) sprite.hitbox = hitbox
+  return {
+    dataUrl,
+    width: pack.columns * sprite.frameW,
+    height: pack.rows * sprite.frameH * (face ? expressions.length : 1),
+    sprite,
+  }
 }
 
 /** Extrai as animações da geometria da folha (mesma p/ pixel e vetor). */
@@ -186,8 +212,7 @@ export async function buildStudioPayload(
   switch (asset.kind) {
     case 'pixel-sprite': {
       const pack = packSpritesheet(asset)
-      const dataUrl = spritesheetPngDataUrl(asset, pack)
-      if (!dataUrl) return null
+      const base = spritesheetPngDataUrl(asset, pack)
       // ⭐ A caixa de colisão sai do DESENHO: um quadro 128x128 com uma nave de
       // 128x32 tem 96px de vazio, e no Estúdio o vazio encostava sem encostar.
       const hitbox = pixelSpriteHitbox(
@@ -196,12 +221,7 @@ export async function buildStudioPayload(
         asset.frameWidth,
         asset.frameHeight,
       )
-      return {
-        dataUrl,
-        width: pack.columns * pack.frameWidth,
-        height: pack.rows * pack.frameHeight,
-        sprite: { ...spriteMetaFromPack(pack), ...(hitbox ? { hitbox } : {}) },
-      }
+      return spritePayload(pack, base, asset.carinha, hitbox)
     }
     case 'tileset': {
       const pack = packTileset(asset)
@@ -294,21 +314,15 @@ export async function buildStudioPayload(
     }
     case 'vector-sprite': {
       const pack = packVectorSpritesheet(asset)
-      const dataUrl =
+      const base =
         svgDataUrlWithinLimit(await vectorSheetPortableSvg(pack), STUDIO_MAX_ASSET_CHARS) ??
         (await vectorSheetPngDataUrl(pack))
-      if (!dataUrl) return null
       const hitbox = vectorSpriteHitbox(
         asset.animations.flatMap((a) => a.frames),
         asset.frameWidth,
         asset.frameHeight,
       )
-      return {
-        dataUrl,
-        width: pack.columns * pack.frameWidth,
-        height: pack.rows * pack.frameHeight,
-        sprite: { ...spriteMetaFromPack(pack), ...(hitbox ? { hitbox } : {}) },
-      }
+      return spritePayload(pack, base, asset.carinha, hitbox)
     }
     case 'vector-tileset': {
       const pack = packVectorTileset(asset)

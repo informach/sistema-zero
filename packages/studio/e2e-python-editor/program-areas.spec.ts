@@ -268,7 +268,7 @@ test('Pac-Man program areas reveal editable functions and persist non-executable
     .toEqual({ pending: false, areas: true })
   const savedLine = await page.evaluate(() => studioFreeProbe.firstAreaLineId())
   await page.getByTitle('Voltar à lista de projetos', { exact: true }).click()
-  await page.getByRole('button', { name: 'Abrir projeto Pac-Man (Blocos)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Pac-Man (Blocos)', exact: true }).click()
   // The same IDs prove the saved workspace was restored; a new projection would replace them.
   await expect(page.locator(`[data-id="${savedLine}"]`)).toBeVisible({ timeout: 45_000 })
   await expect.poll(async () => (await state()).mounted).toBe(overview)
@@ -316,7 +316,7 @@ test('Pac-Man program areas reveal editable functions and persist non-executable
   await expect.poll(source).toBe(undone)
   const total = (await state()).count
   await page.getByTitle('Voltar à lista de projetos', { exact: true }).click()
-  await page.getByRole('button', { name: 'Abrir projeto Pac-Man (Blocos)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Pac-Man (Blocos)', exact: true }).click()
   await expect(drafts(page, 1)).toBeEnabled({
     timeout: 45_000,
   })
@@ -336,7 +336,7 @@ test('Pac-Man program areas reveal editable functions and persist non-executable
     .toMatchObject({ baseSource: edited, scratchIds })
   await expect(drafts(page, 1)).toBeEnabled()
   await page.getByTitle('Voltar à lista de projetos', { exact: true }).click()
-  await page.getByRole('button', { name: 'Abrir projeto Pac-Man (Blocos)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Pac-Man (Blocos)', exact: true }).click()
   await expect(drafts(page, 1)).toBeEnabled({
     timeout: 45_000,
   })

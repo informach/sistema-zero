@@ -18,7 +18,9 @@ export function createFetchForwarder(): Forwarder {
         signal: req.signal,
         redirect: 'manual',
       }
-      // Corpo em stream exige duplex 'half' no fetch.
+      // Corpo em stream exige duplex 'half' no fetch. A stage de proxy não manda stream: no Bun
+      // 1.3.11 um corpo em stream respondido antes do fim estraga a conexão keep-alive (ver
+      // `request-body.ts`); o ramo fica para quem usar o forwarder fora da stage.
       if (req.body && typeof req.body !== 'string') init.duplex = 'half'
       return fetch(url, init)
     },

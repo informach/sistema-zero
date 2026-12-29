@@ -88,14 +88,14 @@ export function createGame(ui: GameUI, input: GameInput): GameController {
   const lifetime = new AbortController()
   renderer.domElement.addEventListener('webglcontextlost', () => { ui.pause(); ui.note('O desenho 3D foi interrompido. Aguarde o navegador recuperar a imagem.') }, { signal: lifetime.signal })
   renderer.domElement.addEventListener('webglcontextrestored', () => { ui.note('Imagem recuperada. Clique em Continuar.'); invalidate() }, { signal: lifetime.signal })
-  renderer.setPixelRatio(Math.min(config.maxDpr, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.domElement.tabIndex = 0; renderer.domElement.setAttribute('aria-label',config.title + '. Setas movem pelo jardim.')
   ui.stage.append(renderer.domElement)
   scene.add(new THREE.HemisphereLight(0xebfaff,0x658c57,2))
   const sun = new THREE.DirectionalLight(0xffffff,2.5); sun.position.set(6,12,5); scene.add(sun)
-  const land = new THREE.Mesh(new THREE.CylinderGeometry(config.radius,config.radius+1,1,40),new THREE.MeshStandardMaterial({ color: '#699f76', roughness: 1 }))
+  const land = new THREE.Mesh(new THREE.CylinderGeometry(config.radius,config.radius+1,1,40),new THREE.MeshLambertMaterial({ color: '#699f76' }))
   land.position.y = -.5; scene.add(land)
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({ color: '#669fbd', roughness: .5 })); water.rotation.x = -Math.PI/2; water.position.y = -.8; scene.add(water)
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshLambertMaterial({ color: '#669fbd' })); water.rotation.x = -Math.PI/2; water.position.y = -.8; scene.add(water)
   const player = new THREE.Group(), visual = new THREE.Group(); player.add(visual); scene.add(player)
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(.3,.7,3,8),new THREE.MeshStandardMaterial({ color: '#f6cf73' })); body.position.y = .65; visual.add(body)
   const nose = new THREE.Mesh(new THREE.ConeGeometry(.18,.4,5),new THREE.MeshStandardMaterial({ color: '#373652' })); nose.rotation.x = -Math.PI/2; nose.position.set(0,.9,-.35); visual.add(nose)
@@ -126,8 +126,28 @@ export function createGame(ui: GameUI, input: GameInput): GameController {
       : 'Não foi possível abrir o modelo. Confira o caminho em src/config.ts; o personagem inicial continua disponível.')
   })
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const resize = () => { const w = ui.stage.clientWidth, h = ui.stage.clientHeight; if (!w || !h) return; renderer.setPixelRatio(Math.min(ui.reducedQuality ? 1 : config.maxDpr,devicePixelRatio || 1)); renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); invalidate() }
-  const stopQuality = ui.onQuality(resize)
+  // Ajuste só a resolução interna quando vários quadros levarem mais de 40 ms.
+  // A câmera, as coordenadas do jogo e os controles continuam nas dimensões da tela.
+  let scale = 1, frames = 0, slow = 0
+  const resize = () => {
+    const w = ui.stage.clientWidth, h = ui.stage.clientHeight
+    if (!w || !h) return
+    const dpr = Math.min(ui.reducedQuality ? 1 : config.maxDpr, devicePixelRatio || 1)
+    renderer.setDrawingBufferSize(w, h, dpr * scale)
+    camera.aspect = w/h; camera.updateProjectionMatrix(); invalidate()
+  }
+  function sampleFrame(dt: number) {
+    if (dt <= 0 || scale <= .55) return
+    if (dt > .04) slow++
+    if (++frames < 16) return
+    if (slow >= 3) {
+      scale = Math.max(.55, scale * .73)
+      resize()
+    }
+    frames = slow = 0
+  }
+  // Ao mudar os efeitos, tente a resolução original do novo modo.
+  const stopQuality = ui.onQuality(() => { scale = 1; frames = slow = 0; resize() })
   const observer = new ResizeObserver(resize); observer.observe(ui.stage); resize()
   function reset() {
     player.position.set(0,0,2); visual.rotation.y = 0; facing.set(0,0,-1); score = 0; cooldown = 0
@@ -140,6 +160,7 @@ export function createGame(ui: GameUI, input: GameInput): GameController {
   const loop = frameLoop(dt => {
     input.poll()
     if (ui.phase === 'playing') {
+      sampleFrame(dt)
       cooldown -= dt
       direction.set(Number(input.down('right'))-Number(input.down('left')),0,Number(input.down('down'))-Number(input.down('up')))
       if (direction.lengthSq() > 0) { direction.normalize(); facing.copy(direction); player.position.addScaledVector(direction,dt*config.speed); visual.rotation.y = Math.atan2(-direction.x,-direction.z) }
@@ -170,7 +191,7 @@ export function createGame(ui: GameUI, input: GameInput): GameController {
   }, () => ui.phase === 'playing')
   invalidate = loop.request
   return {
-    inspect: () => ({ engine: 'three', phase: ui.phase, score, goal: config.goal, player: { x: player.position.x, y: player.position.y, z: player.position.z }, targets: targets.filter(target => target.visible).map(target => ({ x: target.position.x, y: target.position.y, z: target.position.z })), render: { drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures } }),
+    inspect: () => ({ engine: 'three', phase: ui.phase, score, goal: config.goal, player: { x: player.position.x, y: player.position.y, z: player.position.z }, targets: targets.filter(target => target.visible).map(target => ({ x: target.position.x, y: target.position.y, z: target.position.z })), render: { pixelRatio: renderer.getPixelRatio(), drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures } }),
     dispose() { if (disposed) return; disposed = true; lifetime.abort(); loop.dispose(); unsubscribe(); stopQuality(); observer.disconnect(); actor?.dispose(); library.dispose(); disposeObject(scene); renderer.dispose(); renderer.domElement.remove() },
   }
 }

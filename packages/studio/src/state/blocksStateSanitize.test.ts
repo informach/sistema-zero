@@ -5,7 +5,7 @@ import {
   BEHAVIOR_AREAS_STATE_KEY,
   BEHAVIOR_AREAS_STATE_VERSION,
 } from '../blockly/blocksStateVersion'
-import { importRefusalKey } from '../components/projects/importRefusal'
+import { importRefusal } from '../components/projects/importRefusal'
 import { ProjectDocumentError, ProjectTooLargeError } from '../core/projectDocument'
 import { invadersNaMaoExample } from '../examples/core'
 import {
@@ -272,7 +272,7 @@ describe('sanitizeImportedBlocksState — aceita estado gerado pela Ponte', () =
     }
     expect(refusal).toBeInstanceOf(ProjectTooLargeError)
     expect(refusal).not.toBeInstanceOf(ProjectDocumentError)
-    expect(importRefusalKey(refusal)).toBe('projects.importRefused.tooBig')
+    expect(importRefusal(refusal)).toBe('grande')
 
     expect(() =>
       sanitizeProjectForHost({

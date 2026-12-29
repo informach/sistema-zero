@@ -2,7 +2,7 @@
  * O padrão do Faísca nos cursos já revisados (levantado em 23/11/2026 a partir do Cadê Todo Mundo?,
  * da Chave do Farol e da Ilha do Farol). Cada curso entra em `CURSOS` quando a revisão dele fica
  * pronta; a Ilha é a referência. Os Poderes do Construtor seguem o mesmo padrão e entram aqui
- * também (com `posto: 'construtor'`). O teste confere, aula por aula:
+ * também (com `posto: 'arquivados'`). O teste confere, aula por aula:
  * - a Debinha (Aula 1) ou o Dedé (Aula 2) nas frases marcadas, na tabela do roteiro e na voz;
  * - nenhuma fala nem recado espera o "Salvo";
  * - o envio fecha a última construção, sem parte só de envio, e depois dele só vêm fechamentos;
@@ -17,10 +17,14 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { armaAulas } from './arma-conteudo'
 import { avatarDaAula } from './avatares-video'
 import { cabanaAulas } from './cabana-conteudo'
+import { chefaoAulas } from './chefao-conteudo'
+import { escudoAulas } from './escudo-conteudo'
 import { chaveDoVideo } from './gerar-meu-jeito'
 import { ilhaAulas } from './ilha-do-farol-conteudo'
+import { inimigoAulas } from './inimigo-conteudo'
 import { meuDesenhoAula } from './meu-desenho-conteudo'
 import { jeitoAulas1a4 } from './meu-jeito-conteudo-1-4'
 import { jeitoAulas5a8 } from './meu-jeito-conteudo-5-8'
@@ -28,6 +32,7 @@ import { moedasAulas } from './moedas-conteudo'
 import { ponteAulas } from './ponte-conteudo'
 import { extrairPartesElevenLabs } from './roteiro-elevenlabs'
 import { simbolosAulas } from './simbolos-conteudo'
+import { triploAulas } from './triplo-conteudo'
 
 type Trecho = {
   key: string
@@ -40,8 +45,8 @@ type Trecho = {
 }
 type Curso = {
   nome: string
-  /** A pasta do posto em docs/aulas-interativas (padrão: o Faísca). */
-  posto?: 'faisca' | 'construtor'
+  /** A pasta do posto em docs/aulas-interativas (padrão: os arquivados do Faísca). */
+  posto?: 'arquivados' | 'construtor'
   pasta: string
   /** O nome dos arquivos de uma aula, sem a extensão. */
   arquivo: (slug: string) => string
@@ -86,8 +91,43 @@ const CURSOS: Curso[] = [
     aulas: [meuDesenhoAula],
   },
   {
+    nome: 'Escudo temporário',
+    posto: 'arquivados',
+    pasta: 'poder-escudo-temporario',
+    arquivo: (s) => `escudo-${s}`,
+    aulas: escudoAulas(),
+  },
+  {
+    nome: 'Tiro triplo',
+    posto: 'arquivados',
+    pasta: 'poder-tiro-triplo',
+    arquivo: (s) => `triplo-${s}`,
+    aulas: triploAulas(),
+  },
+  {
+    nome: 'Inimigo que atira',
+    posto: 'arquivados',
+    pasta: 'poder-inimigo-que-atira',
+    arquivo: (s) => `inimigo-${s}`,
+    aulas: inimigoAulas(),
+  },
+  {
+    nome: 'Chefão com resistência',
+    posto: 'arquivados',
+    pasta: 'poder-chefao-com-resistencia',
+    arquivo: (s) => `chefao-${s}`,
+    aulas: chefaoAulas(),
+  },
+  {
+    nome: 'Troca de arma',
+    posto: 'arquivados',
+    pasta: 'poder-troca-de-arma',
+    arquivo: (s) => `arma-${s}`,
+    aulas: armaAulas(),
+  },
+  {
     nome: 'O Jogo do Meu Jeito',
-    posto: 'construtor',
+    posto: 'arquivados',
     pasta: 'o-jogo-do-meu-jeito',
     arquivo: (s) => `meu-jeito-${s}`,
     clipe: chaveDoVideo,
@@ -109,7 +149,7 @@ type Secao = {
 }
 
 for (const curso of CURSOS) {
-  const dir = resolve(AULAS, curso.posto ?? 'faisca', curso.pasta)
+  const dir = resolve(AULAS, curso.posto ?? 'arquivados', curso.pasta)
   describe(`${curso.nome}: padrão do Faísca`, () => {
     test.each(
       curso.aulas.map((aula, i) => [aula.slug, i] as const),

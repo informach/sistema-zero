@@ -1,18 +1,20 @@
 'use client'
 
+import { isSchoolTabletLessonEditor } from '@sistemazero/core/institutions'
 import {
   isGalleryBlock,
   isInteractiveBlock,
   isLegacyMaterialLesson,
   type LearningBlockProgress,
   type LessonLearningProgress,
+  type LessonObjectiveView,
   legacyLessonSections,
   lessonCompletionRequirements,
+  lessonObjectiveView,
   mergeVideoCoverage,
-  type ProjectObjectiveView,
-  projectObjectiveView,
   publicInteractiveBlock,
   readVideoCoverage,
+  type SectionPendingItem,
   type SectionProgressView,
   type SectionProjectCheck,
   VIDEO_WATCH_THRESHOLD,
@@ -21,7 +23,8 @@ import {
 } from '@sistemazero/core/learning'
 import type { LiveSectionControl } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui/button'
-import { ArrowLeft, ArrowRight, Check, ExternalLink, List, Lock, MessageCircle } from 'lucide-react'
+import { desde, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Check, ExternalLink, List, Lock } from 'lucide-react'
 import {
   createContext,
   type ReactNode,
@@ -38,9 +41,11 @@ import { apiSend } from '../lib/api'
 import { cn } from '../lib/cn'
 import { useAnyActivityExpanded } from '../lib/lesson-activity-expansion'
 import { LessonDraftSaveError, upToDateWorkspaceIds } from '../lib/lesson-draft-cloud'
+import { lessonGalleryWorks } from '../lib/lesson-gallery-works'
 import {
   ehEditorDeSecao,
   ehPreviaDeLivro,
+  KIDS_LESSON_CONTENT_SIZE,
   partirSecao,
   resolveLessonSplit,
   SPLIT_DEFAULT_SIZE,
@@ -48,6 +53,8 @@ import {
   type SplitBlock,
 } from '../lib/lesson-split'
 import { LIVE_FOLLOW_SECTION_EVENT } from '../lib/live/journey'
+import { contaPorAcertos, pendenciasEmAcertos } from '../lib/meta-do-quiz'
+import { passosDaParte } from '../lib/passos-da-parte'
 import { sessionFetch as fetch } from '../lib/session-fetch'
 import type { LessonBlockView, LessonDetailView, MaterialsBlock } from '../lib/types'
 import {
@@ -57,15 +64,22 @@ import {
   videoGateFor,
 } from '../lib/video-gate'
 import { MaterialsBookPreview } from './ebook/materials-book-preview'
-import { InteractiveLessonBlock } from './learning-activity'
 import { useLessonCopy } from './lesson-copy-context'
 import { LessonGalleryDelivery } from './lesson-gallery-delivery'
+import { LessonGalleryWorks } from './lesson-gallery-works'
+import { InteractiveLessonBlock } from './lesson-interactive'
 import {
   LessonPlayerProvider,
   type LessonVideoControls,
   useLessonPlayer,
 } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
+import {
+  AvisoDoEstudioOffline,
+  BotaoAnterior,
+  BotaoDeAjuda,
+  BotaoProxima,
+} from './lesson-section-nav'
 import { LessonSectionStatus, textoDoItem } from './lesson-section-status'
 import {
   LessonVideoFloatContext,
@@ -78,6 +92,7 @@ import {
 import { LessonVideoGate, LessonVideoGateDone } from './lesson-video-gate'
 import { LIVE_SECTION_COPY } from './live/live-section-copy'
 import { VoiceInputButton } from './voice-input/voice-input-button'
+import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /**
  * A ligação entre os vídeos da parte e o `LessonSectionsContent` (vídeo flutuante e aviso "assista
@@ -89,6 +104,8 @@ type LessonVideoBus = {
   setControls: (blockId: string, controls: LessonVideoControls | null) => void
   /** O quanto o player mediu (a tranca e a pílula de progresso, antes de o servidor confirmar). */
   setWatched: (blockId: string, revision: string, fraction: number) => void
+  /** Onde o vídeo está agora: a pergunta da parte leva o minuto em que a dúvida apareceu. */
+  setTime: (blockId: string, seconds: number) => void
   slotFor: (blockId: string) => VideoFloatSlot
 }
 const LessonVideoBusContext = createContext<LessonVideoBus | null>(null)
@@ -236,6 +253,7 @@ function BlockScope({
     }
   }, [save])
   if (!parent) return children
+  const videoSlot = videoBus?.slotFor(block.id)
   return (
     <LessonPlayerProvider
       value={{
@@ -262,11 +280,15 @@ function BlockScope({
             }
           : undefined,
         onVideoProgress: (position) => {
+          parent.onLearnerActivity?.()
           seconds.current = position
+          videoBus?.setTime(block.id, position)
           if (Date.now() - savedAt.current >= 10000) save(position)
         },
         onVideoFlush: (position) => {
+          parent.onLearnerActivity?.()
           seconds.current = position
+          videoBus?.setTime(block.id, position)
           save(position)
         },
         onVideoCoverage: (value) => {
@@ -285,23 +307,29 @@ function BlockScope({
           )
             save(seconds.current)
         },
-        onVideoPlayingChange: videoBus
-          ? (playing) => videoBus.setPlaying(block.id, playing)
-          : undefined,
+        onVideoPlayingChange:
+          videoBus || parent.onLearnerActivity
+            ? (playing) => {
+                if (playing) parent.onLearnerActivity?.()
+                videoBus?.setPlaying(block.id, playing)
+              }
+            : undefined,
+        // Libera os controles do jogo no fim. Pausar mantém o quadro de referência visível.
+        onVideoEnded: videoSlot?.mode === 'floating' ? videoSlot.onMinimize : undefined,
         registerVideoControls: videoBus
           ? (controls) => videoBus.setControls(block.id, controls)
           : undefined,
       }}
     >
-      {videoBus ? (
-        <LessonVideoFloatContext.Provider value={videoBus.slotFor(block.id)}>
+      {videoSlot ? (
+        <LessonVideoFloatContext.Provider value={videoSlot}>
           {children}
         </LessonVideoFloatContext.Provider>
       ) : (
         children
       )}
       {/* O que falta para seguir (inclusive o vídeo) mora na faixa do rodapé da aula, na voz
-          da criança. A linha "N% assistido · veja 90% para continuar" que ficava aqui repetia a
+          da criança. A linha "N% assistido · veja 95% para continuar" que ficava aqui repetia a
           faixa sem formatação e saiu a pedido dela (02/10/2026). O aviso de falha fica: ele
           pede uma ação que só existe aqui. */}
       {saveError && block.kind === 'video' && (
@@ -312,7 +340,7 @@ function BlockScope({
             className="min-h-11 underline"
             onClick={() => save(seconds.current)}
           >
-            Tentar novamente
+            Tentar de novo
           </button>
         </p>
       )}
@@ -320,14 +348,19 @@ function BlockScope({
   )
 }
 
+/** A pausa antes de repetir, uma vez, o registro da troca de parte que a rede derrubou. */
+const NOVA_TENTATIVA_MS = 500
+
 /** Chave do layout guardado. Mudou o `defaultSize` dos painéis? SUBA a versão. */
 const SPLIT_LAYOUT_KEY = 'sz:lesson-split:v4'
+const KIDS_SPLIT_LAYOUT_KEY = 'sz:kids:lesson-split:v5'
 
 /** Measure on attachment, including content mounted after a deferred child. The
  * observer follows sidebar and viewport changes; SSR starts in the compact mode. */
-function useLessonContentWidth() {
+function useLessonContentWidth(sectionId: string | undefined) {
   const [width, setWidth] = useState(0)
   const [handleWidth, setHandleWidth] = useState(SPLIT_HANDLE_WIDTH_PX)
+  const remeasure = useRef<(() => void) | null>(null)
   const container = useCallback((element: HTMLDivElement | null) => {
     if (!element) return
     const measure = () => {
@@ -337,14 +370,22 @@ function useLessonContentWidth() {
         setHandleWidth(Number.parseFloat(getComputedStyle(handle).width) || SPLIT_HANDLE_WIDTH_PX)
     }
     measure()
+    remeasure.current = measure
     const observer = new ResizeObserver(measure)
     observer.observe(element)
-    return () => observer.disconnect()
+    return () => {
+      remeasure.current = null
+      observer.disconnect()
+    }
   }, [])
+  // A parte com atividade é mais larga que a de texto, e o observador só avisa no quadro seguinte:
+  // a parte nascia numa coluna só e se dividia à vista (uma piscada). Medida aqui, antes de pintar.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a troca de parte é o gatilho
+  useLayoutEffect(() => remeasure.current?.(), [sectionId])
   return { container, width, handleWidth }
 }
 
-export function LessonSections(props: {
+export interface LessonSectionsProps {
   lesson: LessonDetailView
   renderBlocks: (blocks: LessonBlockView[]) => ReactNode
   kids?: boolean
@@ -359,19 +400,26 @@ export function LessonSections(props: {
   immersive?: boolean
   completionAction?: ReactNode
   completionMessage?: ReactNode
+  /** Plano ou investigação junto das instruções, sem remontar o editor ao trocar de parte. */
+  orientacaoDoProjeto?: ReactNode
+  /** Apresentação da resposta usa a mesma ação real de avanço/conclusão, com suas travas. */
+  renderFeedback?: (forwardAction: ReactNode) => ReactNode
   /**
    * Sala AO VIVO (14/10/2026): a transmissão (ou a gravação), FIXA no alto da coluna da esquerda e,
    * empilhado, fixa no alto da parte. Com uma atividade ampliada ela vira o flutuante (o mesmo do
    * vídeo da aula). Ausente: nada muda.
    */
   stage?: ReactNode
+  stageLayout?: 'video' | 'compact'
   /**
    * Partes conduzidas pela professora: a navegação vai só entre as ABERTAS (voltar pode, pular para
    * a frente não) e mudar `currentId` leva a tela junto, com o aviso "A turma está na parte N".
    * Ausente ou `null`: a navegação de sempre.
    */
   sectionControl?: LiveSectionControl | null
-}) {
+}
+
+export function LessonSections(props: LessonSectionsProps) {
   const player = useLessonPlayer()
   return <LessonSectionsContent key={`${player?.viewerId}:${props.lesson.id}`} {...props} />
 }
@@ -385,27 +433,12 @@ function LessonSectionsContent({
   immersive = false,
   completionAction,
   completionMessage,
+  renderFeedback,
+  orientacaoDoProjeto,
   stage,
+  stageLayout = 'video',
   sectionControl = null,
-}: {
-  lesson: LessonDetailView
-  renderBlocks: (blocks: LessonBlockView[]) => ReactNode
-  kids?: boolean
-  /**
-   * O título da AULA. Presente, o cabeçalho da parte vira o `<h1>` da página e
-   * identifica "aula · seção" para o leitor de tela. No player imersivo ele
-   * fica visualmente oculto; no ensaio mantém o título e o índice visíveis.
-   * Ausente (ensaio e pré-visualização do admin, onde o título já está em volta),
-   * o cabeçalho segue sendo o `<h2>` só com o nome da parte.
-   */
-  lessonTitle?: string
-  onSectionChange?: (posicao: { index: number; total: number; sectionId: string }) => void
-  immersive?: boolean
-  completionAction?: ReactNode
-  completionMessage?: ReactNode
-  stage?: ReactNode
-  sectionControl?: LiveSectionControl | null
-}) {
+}: LessonSectionsProps) {
   const player = useLessonPlayer()
   const copy = useLessonCopy()
   const rehearsal = useLessonPreview()
@@ -428,7 +461,8 @@ function LessonSectionsContent({
       )
     publicar()
     const observador = new ResizeObserver(publicar)
-    observador.observe(rodape)
+    // A rotação pode alterar apenas o preenchimento, sem mudar o conteúdo.
+    observador.observe(rodape, { box: 'border-box' })
     return () => {
       observador.disconnect()
       raiz.style.removeProperty('--sz-lesson-nav-height')
@@ -506,6 +540,11 @@ function LessonSectionsContent({
     ),
   )
   const section = sections[index]
+  // As trocas imediatas: a parte na tela, a última que o servidor confirmou e a que falta mandar.
+  const parteNaTela = useRef(selected)
+  const parteConfirmada = useRef(selected)
+  const trocaPendente = useRef<string | null>(null)
+  const enviandoTrocas = useRef<Promise<void> | null>(null)
   useEffect(() => {
     const hash = window.location.hash
     if (!hash.startsWith('#section=') || linkedSection.current === hash) return
@@ -515,8 +554,12 @@ function LessonSectionsContent({
       sections.some((s) => s.id === target) &&
       ((preview && !rehearsal) ||
         !state?.sections.some((s) => s.id === target && s.status === 'locked'))
-    )
+    ) {
+      // Uma troca recusada depois disto volta para cá, e não para a parte da abertura.
+      parteNaTela.current = target
+      parteConfirmada.current = target
       setSelected(target)
+    }
   }, [sections, state, preview, rehearsal])
   const [visited, setVisited] = useState<Set<string>>(
     () =>
@@ -530,14 +573,38 @@ function LessonSectionsContent({
   // Nem todo erro de navegação é repetível: ver o 409 no `catch` do `navigate`.
   const [retryable, setRetryable] = useState(true)
   const [helpOpen, setHelpOpen] = useState(false)
+  const helpPanel = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    const form = helpPanel.current
+    if (!helpOpen || player?.creatorBand !== 'faisca' || !form) return
+    // O microfone só entra depois que o navegador confirma o suporte. O texto
+    // transcrito também aumenta a altura. Manter os controles à vista sem abrir o teclado.
+    const mostrar = () => form.scrollIntoView({ block: 'nearest' })
+    mostrar()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(mostrar)
+    observer.observe(form)
+    return () => observer.disconnect()
+  }, [helpOpen, player?.creatorBand])
   const [help, setHelp] = useState('')
   const [helpStatus, setHelpStatus] = useState('')
   const [helpThreadId, setHelpThreadId] = useState<string | null>(null)
+  // O pedido desenhado pelo app (`renderHelpForm`): o que aconteceu com o último envio.
+  const [helpSent, setHelpSent] = useState<{ pending: boolean; threadId: string | null } | null>(
+    null,
+  )
+  const [helpFailed, setHelpFailed] = useState(false)
   // O pedido tem texto que veio da fala (o botão "Falar"): a equipe vê o chip "falado".
   const [helpSpoken, setHelpSpoken] = useState(false)
   // A fala ainda vira texto: o "Enviar" espera (senão a limpeza do envio apagava o que chegasse).
   const [helpVoiceBusy, setHelpVoiceBusy] = useState(false)
-  const helpRequest = useRef<{ body: string; sectionId: string; id: string } | null>(null)
+  const helpRequest = useRef<{
+    body: string
+    sectionId: string
+    id: string
+    /** O minuto do vídeo da parte quando a pessoa enviou pela primeira vez (Lote 10). */
+    videoSecond: number | null
+  } | null>(null)
   const [sending, setSending] = useState(false)
   const requirements = lessonCompletionRequirements({
     ...lesson,
@@ -563,10 +630,12 @@ function LessonSectionsContent({
   }, [destination])
   const navigationBusy = useRef(false)
   const lastNavigation = useRef<{ sectionId: string; blockId?: string } | null>(null)
-  const [navigating, setNavigating] = useState(false)
+  // Só a troca que espera a conta trava os botões (e diz o que está guardando).
+  const [navigating, setNavigating] = useState<'jogo' | 'trabalho' | null>(null)
+  const pecasDoKids = usePecasDoKids()
   // ⚠️ ANTES do return antecipado abaixo: hook chamado depois de um `return` roda
   // condicionalmente e desalinha a ordem dos hooks entre renders.
-  const { container, width: contentWidth, handleWidth } = useLessonContentWidth()
+  const { container, width: contentWidth, handleWidth } = useLessonContentWidth(section?.id)
   const registrouAbertura = useRef(false)
   // Abrir a aula REGISTRA a parte em que a criança entrou. A navegação só grava em
   // TRANSIÇÃO, então quem abre e fica na primeira seção nunca criava linha — e é o
@@ -576,6 +645,9 @@ function LessonSectionsContent({
   // biome-ignore lint/correctness/useExhaustiveDependencies: montagem, uma vez só
   useEffect(() => {
     if (registrouAbertura.current || preview || !selected) return
+    // A aula em preparação só exibe avisos. A seção provisória não aceita navegação
+    // e não deve substituir a última parte estudada na retomada do curso.
+    if (lesson.blocks.some((block) => block.kind === 'coming_soon')) return
     registrouAbertura.current = true
     void apiSend(
       `/api/members/lessons/${encodeURIComponent(lesson.id)}/navigation`,
@@ -623,6 +695,9 @@ function LessonSectionsContent({
         { 'x-sz-viewer': player?.viewerId ?? '' },
         { keepalive: true },
       ).catch(() => {})
+    trocaPendente.current = null
+    parteNaTela.current = proxima.id
+    parteConfirmada.current = proxima.id
     setSelected(proxima.id)
     setHelpOpen(false)
     setVisited(
@@ -688,6 +763,8 @@ function LessonSectionsContent({
   // devolução do foco. Sem player (prévia e ensaio do admin) nada flutua.
   // A sala ao vivo tem a TRANSMISSÃO no lugar do vídeo da parte: é ela que flutua (abaixo).
   const hasStage = stage !== undefined && stage !== null
+  const compactStage = stageLayout === 'compact'
+  const floatingStage = hasStage && !compactStage
   const floatMode: VideoFloatMode =
     player && anyExpanded && floatVideoId && !hasStage ? floatChoice : null
   // ⭐ A transmissão flutua sempre que uma atividade amplia (ela é ao vivo: não há "parada"); o
@@ -695,9 +772,9 @@ function LessonSectionsContent({
   // que não tem player.
   const [stageChoice, setStageChoice] = useState<VideoFloatMode>(null)
   useEffect(() => {
-    setStageChoice(hasStage && anyExpanded ? 'floating' : null)
-  }, [hasStage, anyExpanded])
-  const stageMode: VideoFloatMode = hasStage && anyExpanded ? stageChoice : null
+    setStageChoice(floatingStage && anyExpanded ? 'floating' : null)
+  }, [floatingStage, anyExpanded])
+  const stageMode: VideoFloatMode = floatingStage && anyExpanded ? stageChoice : null
   const setVideoPlaying = useCallback((blockId: string, playing: boolean) => {
     setPlayingVideoId((current) => (playing ? blockId : current === blockId ? null : current))
   }, [])
@@ -706,7 +783,7 @@ function LessonSectionsContent({
     else videoControls.current.delete(blockId)
   }, [])
   // O quanto foi visto, medido pelo player. Só re-renderiza a aula a cada 5 pontos ou ao cruzar
-  // os 90%: o player mede várias vezes por segundo.
+  // os 95%: o player mede várias vezes por segundo.
   const [localWatched, setLocalWatched] = useState<LocalWatched>({})
   const setVideoWatched = useCallback((blockId: string, revision: string, fraction: number) => {
     setLocalWatched((all) => {
@@ -717,19 +794,34 @@ function LessonSectionsContent({
       return { ...all, [blockId]: { revision, fraction } }
     })
   }, [])
+  // Onde cada vídeo está (sem re-renderizar a aula): a pergunta da parte lê o mais recente.
+  const videoTimes = useRef(new Map<string, { seconds: number; at: number }>())
+  const setVideoTime = useCallback((blockId: string, seconds: number) => {
+    if (Number.isFinite(seconds) && seconds >= 0)
+      videoTimes.current.set(blockId, { seconds, at: Date.now() })
+  }, [])
   const viewerId = player?.viewerId ?? null
   const videoBus = useMemo<LessonVideoBus>(
     () => ({
       setPlaying: setVideoPlaying,
       setControls: setVideoControls,
       setWatched: setVideoWatched,
+      setTime: setVideoTime,
       slotFor: (blockId) => ({
         mode: blockId === floatVideoId ? floatMode : null,
         viewerId,
         onMinimize: () => setFloatChoice('hidden'),
       }),
     }),
-    [setVideoPlaying, setVideoControls, setVideoWatched, floatVideoId, floatMode, viewerId],
+    [
+      setVideoPlaying,
+      setVideoControls,
+      setVideoWatched,
+      setVideoTime,
+      floatVideoId,
+      floatMode,
+      viewerId,
+    ],
   )
   // O interruptor da barra da atividade ampliada. Ligar abre o vídeo e dá play (o que a pílula
   // fazia); desligar o esconde, e ele segue tocando embaixo, como o Minimizar.
@@ -797,15 +889,18 @@ function LessonSectionsContent({
     blocks: ativos.map(paraSplit),
     // A ação da plataforma e o atalho da ferramenta moram no painel da ESQUERDA: uma parte
     // com eles tem conteúdo dos dois lados mesmo sem um bloco de texto. A transmissão também.
-    extraContent: Boolean(section.completion?.platformAction || section.externalTool || hasStage),
+    extraContent: Boolean(
+      section.completion?.platformAction || section.externalTool || floatingStage,
+    ),
   })
   // ⭐ Na sala ao vivo a coluna da esquerda é da TRANSMISSÃO, em todas as partes: uma parte sem
   // atividade leva o conteúdo dela para a direita, e a transmissão não muda de lugar nem de tamanho
   // quando a professora abre a parte seguinte (pedido dela: nada de pulo ao trocar de parte).
-  const semFerramenta = hasStage && partida.toolIds.length === 0
+  const semFerramenta = floatingStage && partida.toolIds.length === 0
   const contentIds = semFerramenta ? [] : partida.contentIds
   const toolIds = semFerramenta ? partida.contentIds : partida.toolIds
-  const podeDividir = hasStage ? toolIds.length > 0 : partida.podeDividir
+  const podeDividir =
+    floatingStage || orientacaoDoProjeto ? toolIds.length > 0 : partida.podeDividir
   const { arrastavel, contentMinimum, toolMinimum } = resolveLessonSplit({
     contentWidth,
     handleWidth,
@@ -813,8 +908,7 @@ function LessonSectionsContent({
   })
   const editorIds = new Set(editores.map((b) => b.id))
   const cenasAtivas = toolIds.filter((id) => !editorIds.has(id))
-  // "Assistir ao vídeo antes da atividade" (opção do curso, 03/10/2026). Sem player (prévia e
-  // ensaio do admin) nada tranca; a equipe recebe a opção desligada do members.
+  // Só a parte ativa controla o aviso, mesmo quando o editor continua montado entre partes.
   const videoGate = videoGateFor({
     blocks: ativos.map((b) => ({ ...paraSplit(b), blockRevision: b.blockRevision })),
     learningProgress: player?.learningProgress ?? lesson.learningProgress,
@@ -830,111 +924,228 @@ function LessonSectionsContent({
     setDestination(videoBlockId)
     videoControls.current.get(videoBlockId)?.play()
   }
+  // A tela vai para a parte. Vale para a ida e para a volta de uma troca que o servidor recusou.
+  function mostrarParte(next: (typeof sections)[number], blockId?: string) {
+    parteNaTela.current = next.id
+    setSelected(next.id)
+    setHelpOpen(false)
+    setHelp('')
+    setHelpSpoken(false)
+    setHelpStatus('')
+    setHelpThreadId(null)
+    setVisited(
+      (old) =>
+        new Set([
+          ...old,
+          ...next.blockIds,
+          ...(next.workspaceBlockId ? [next.workspaceBlockId] : []),
+        ]),
+    )
+    if (indexMenu.current) indexMenu.current.open = false
+    if (requirementsMenu.current) requirementsMenu.current.open = false
+    setDestination(blockId && blockId !== next.id ? blockId : 'heading')
+  }
+  function registrarParte(sectionId: string, confirm: readonly string[]) {
+    const send = () =>
+      apiSend(
+        `/api/members/lessons/${encodeURIComponent(lesson.id)}/navigation`,
+        'POST',
+        { sectionId },
+        { 'x-sz-viewer': player?.viewerId ?? '' },
+        // `keepalive`: trocar de seção e fechar a aba é comum, e sem isso o
+        // navegador cancela o pedido no unload.
+        { keepalive: true },
+      )
+    return player?.lessonDrafts
+      ? player.lessonDrafts.withSavedDrafts(
+          lesson.id,
+          send,
+          confirm.length > 0 ? { confirm } : { background: true },
+        )
+      : send()
+  }
+  function avisarErroDaTroca(e: unknown) {
+    // Trocar de perfil no meio da aula devolve 409 VIEWER_CHANGED: aqui repetir
+    // NUNCA funciona, então quem fala é o servidor e o botão some. Sem isto a
+    // criança lê "tente novamente" para um erro que só passa reabrindo a aula.
+    if (e instanceof LessonDraftSaveError) {
+      setError(e.viewerChanged ? copy.secoes.perfilMudou : e.message)
+      // Página desatualizada: repetir daria o mesmo erro; o "Atualizar" do editor resolve.
+      setRetryable(!e.viewerChanged && !e.outdated)
+    } else if ((e as { code?: string } | null)?.code === 'VIEWER_CHANGED') {
+      setError((e as { message?: string }).message ?? copy.secoes.perfilMudou)
+      setRetryable(false)
+    } else if ((e as { code?: string } | null)?.code === 'SECTION_LOCKED') {
+      // A parte de agora ainda pede algo (o projeto mudou depois do envio, por exemplo): a
+      // leitura nova traz o motivo para a faixa do rodapé.
+      setError(copy.secoes.confiraAntes)
+      setRetryable(false)
+      player?.refreshAfterLearning?.()
+    } else {
+      setError(copy.secoes.erroAoAbrir)
+      setRetryable(true)
+    }
+  }
+  /**
+   * Manda ao servidor as partes que a tela já abriu, uma por vez. Com vários toques seguidos só a
+   * última importa: o servidor fecha as anteriores ao registrá-la. Recusada, a tela volta para a
+   * última parte confirmada, com o aviso (a menos que a pessoa já tenha saído da recusada).
+   */
+  async function enviarTrocas() {
+    while (trocaPendente.current) {
+      const sectionId = trocaPendente.current
+      trocaPendente.current = null
+      try {
+        await registrarParte(sectionId, []).catch(async (e: unknown) => {
+          // Recusa do servidor (4xx) não muda repetindo. Rede ou servidor fora por um instante:
+          // tenta mais uma vez, calado, antes de tirar a pessoa da parte.
+          const status = (e as { status?: number } | null)?.status ?? 0
+          if ((status >= 400 && status < 500) || trocaPendente.current) throw e
+          await new Promise((resolve) => setTimeout(resolve, NOVA_TENTATIVA_MS))
+          if (trocaPendente.current) throw e
+          await registrarParte(sectionId, [])
+        })
+        parteConfirmada.current = sectionId
+      } catch (e) {
+        // Com uma ida esperando a conta (`navigationBusy`), quem decide é ela, que é mais nova.
+        if (trocaPendente.current || navigationBusy.current || parteNaTela.current !== sectionId)
+          continue
+        const anterior = sections.find((s) => s.id === parteConfirmada.current)
+        if (anterior) mostrarParte(anterior)
+        avisarErroDaTroca(e)
+      }
+    }
+  }
+  /**
+   * ⭐ Trocar de parte é IMEDIATO (24/12/2026): o botão só abre quando o servidor já liberou a
+   * parte, então a tela troca no toque e o registro vai atrás. A única espera é a da parte com
+   * "envio em dia" que esta ida fecha: a edição dela precisa chegar à conta antes do pedido
+   * (inclusive o que ainda está no debounce do editor). Voltar não fecha parte nenhuma.
+   */
   async function navigate(target: number, blockId?: string) {
     const next = sections[target]
     if (!next || locked(next.id) || navigationBusy.current) return
     lastNavigation.current = { sectionId: next.id, blockId }
-    navigationBusy.current = true
-    setNavigating(true)
     setError('')
-    try {
-      // Avançar fecha as partes com "envio em dia" antes do destino: a edição delas precisa
-      // chegar à conta antes deste pedido (inclusive o que ainda está no debounce do editor). O
-      // resto sobe em tentativa, como sempre; voltar não fecha parte nenhuma.
-      if (!preview) {
-        const sendNavigation = () =>
-          apiSend(
-            `/api/members/lessons/${encodeURIComponent(lesson.id)}/navigation`,
-            'POST',
-            { sectionId: next.id },
-            { 'x-sz-viewer': player?.viewerId ?? '' },
-            // `keepalive`: trocar de seção e fechar a aba é comum, e sem isso o
-            // navegador cancela o pedido no unload.
-            { keepalive: true },
+    const confirm = preview
+      ? []
+      : player?.lessonDrafts
+        ? upToDateWorkspaceIds(
+            sections,
+            sections.findIndex((s) => s.id === section?.id),
+            target,
           )
-        if (player?.lessonDrafts)
-          await player.lessonDrafts.withSavedDrafts(lesson.id, sendNavigation, {
-            confirm: upToDateWorkspaceIds(
-              sections,
-              sections.findIndex((s) => s.id === section?.id),
-              target,
-            ),
-          })
-        else await sendNavigation()
-      }
-      setSelected(next.id)
-      setHelpOpen(false)
-      setHelp('')
-      setHelpSpoken(false)
-      setHelpStatus('')
-      setHelpThreadId(null)
-      setVisited(
-        (old) =>
-          new Set([
-            ...old,
-            ...next.blockIds,
-            ...(next.workspaceBlockId ? [next.workspaceBlockId] : []),
-          ]),
-      )
-      if (indexMenu.current) indexMenu.current.open = false
-      if (requirementsMenu.current) requirementsMenu.current.open = false
-      setDestination(blockId && blockId !== next.id ? blockId : 'heading')
+        : []
+    if (confirm.length === 0) {
+      mostrarParte(next, blockId)
+      if (preview) return
+      trocaPendente.current = next.id
+      if (enviandoTrocas.current) return
+      const envio = enviarTrocas().finally(() => {
+        enviandoTrocas.current = null
+      })
+      enviandoTrocas.current = envio
+      return
+    }
+    navigationBusy.current = true
+    setNavigating(confirm.some((id) => blockById.get(id)?.kind === 'studio') ? 'jogo' : 'trabalho')
+    try {
+      // A troca de antes ainda pode estar a caminho: esta é a mais nova e chega por último.
+      if (enviandoTrocas.current) await enviandoTrocas.current
+      await registrarParte(next.id, confirm)
+      parteConfirmada.current = next.id
+      mostrarParte(next, blockId)
     } catch (e) {
-      // Trocar de perfil no meio da aula devolve 409 VIEWER_CHANGED: aqui repetir
-      // NUNCA funciona, então quem fala é o servidor e o botão some. Sem isto a
-      // criança lê "tente novamente" para um erro que só passa reabrindo a aula.
-      if (e instanceof LessonDraftSaveError) {
-        setError(e.viewerChanged ? copy.secoes.perfilMudou : e.message)
-        // Página desatualizada: repetir daria o mesmo erro; o "Atualizar" do editor resolve.
-        setRetryable(!e.viewerChanged && !e.outdated)
-      } else if ((e as { code?: string } | null)?.code === 'VIEWER_CHANGED') {
-        setError((e as { message?: string }).message ?? copy.secoes.perfilMudou)
-        setRetryable(false)
-      } else if ((e as { code?: string } | null)?.code === 'SECTION_LOCKED') {
-        // A parte de agora ainda pede algo (o projeto mudou depois do envio, por exemplo): a
-        // leitura nova traz o motivo para a faixa do rodapé.
-        setError(copy.secoes.confiraAntes)
-        setRetryable(false)
-        player?.refreshAfterLearning?.()
-      } else {
-        setError(copy.secoes.erroAoAbrir)
-        setRetryable(true)
+      // A troca de antes foi recusada durante a espera: a tela não fica numa parte sem registro.
+      if (parteNaTela.current !== parteConfirmada.current) {
+        const anterior = sections.find((s) => s.id === parteConfirmada.current)
+        if (anterior) mostrarParte(anterior)
       }
+      avisarErroDaTroca(e)
     } finally {
       navigationBusy.current = false
-      setNavigating(false)
+      setNavigating(null)
     }
   }
-  async function sendHelp() {
-    if (!section || !help.trim() || sending || helpVoiceBusy) return
-    if (
-      helpRequest.current?.body !== help.trim() ||
-      helpRequest.current?.sectionId !== section.id
-    ) {
-      helpRequest.current = { body: help.trim(), sectionId: section.id, id: crypto.randomUUID() }
+  async function sendHelp(texto = help) {
+    const body = texto.trim()
+    if (!section || !body || sending || helpVoiceBusy) return
+    if (helpRequest.current?.body !== body || helpRequest.current?.sectionId !== section.id) {
+      // O minuto entra junto com o id do pedido: tentar de novo manda o MESMO minuto (o servidor
+      // compara o pedido inteiro na repetição).
+      const times = section.blockIds
+        .map((id) => videoTimes.current.get(id))
+        .filter((time): time is { seconds: number; at: number } => time !== undefined)
+        .sort((a, b) => b.at - a.at)
+      helpRequest.current = {
+        body,
+        sectionId: section.id,
+        id: crypto.randomUUID(),
+        videoSecond: times[0] ? Math.min(86400, Math.floor(times[0].seconds)) : null,
+      }
     }
     setSending(true)
+    setHelpFailed(false)
     try {
-      const result = await apiSend<{ threadId: string }>(
-        `/api/members/lessons/${encodeURIComponent(lesson.id)}/section-help`,
-        'POST',
-        {
-          sectionId: section.id,
-          body: help.trim(),
-          requestId: helpRequest.current.id,
-          ...(helpSpoken ? { spoken: true } : {}),
-        },
-        { 'x-sz-viewer': player?.viewerId ?? '' },
-      )
+      let threadId: string | null
+      let pending = false
+      if (player?.helpRouting) {
+        // P1-14: o servidor decide quem responde a partir da aula e da parte conferidas.
+        const result = await apiSend<
+          | { state: 'delivered'; conversationId: string }
+          | { state: 'route_pending' }
+          | { state: 'canceled' }
+        >(
+          '/api/members/help-requests',
+          'POST',
+          {
+            operationId: helpRequest.current.id,
+            purpose: 'activity_help',
+            origin: player.helpOrigin ?? {
+              kind: 'lesson_section',
+              lessonId: lesson.id,
+              sectionId: section.id,
+            },
+            body,
+            ...(helpSpoken ? { spoken: true } : {}),
+          },
+          { 'x-sz-viewer': player.viewerId ?? '' },
+        )
+        threadId = result.state === 'delivered' ? result.conversationId : null
+        pending = result.state === 'route_pending'
+        if (pending)
+          setHelpStatus(
+            'Sua pergunta ficou guardada e ainda não foi enviada para ninguém. Um adulto da sua família consegue ver. Ela aparece nos seus recados.',
+          )
+      } else {
+        // O minuto do vídeo desta parte que a pessoa viu por último (a triagem agrupa por ele).
+        const videoSecond = helpRequest.current.videoSecond
+        const result = await apiSend<{ threadId: string }>(
+          `/api/members/lessons/${encodeURIComponent(lesson.id)}/section-help`,
+          'POST',
+          {
+            sectionId: section.id,
+            body,
+            requestId: helpRequest.current.id,
+            ...(helpSpoken ? { spoken: true } : {}),
+            ...(videoSecond !== null ? { videoSecond } : {}),
+          },
+          { 'x-sz-viewer': player?.viewerId ?? '' },
+        )
+        threadId = result.threadId
+      }
       setHelp('')
       setHelpSpoken(false)
-      setHelpStatus(
-        `Pedido enviado. A resposta aparecerá ${player?.helpThread?.label ?? 'nos seus recados'}.`,
-      )
-      setHelpThreadId(result.threadId)
+      if (!pending)
+        setHelpStatus(
+          `Pedido enviado. A resposta aparecerá ${player?.helpThread?.label ?? 'nos seus recados'}.`,
+        )
+      setHelpThreadId(threadId)
       helpRequest.current = null
-      setHelpOpen(false)
+      if (player?.renderHelpForm) setHelpSent({ pending, threadId })
+      else setHelpOpen(false)
     } catch {
+      setHelpFailed(true)
       setHelpStatus('Não foi possível enviar. Seu texto continua aqui para tentar novamente.')
     } finally {
       setSending(false)
@@ -962,7 +1173,26 @@ function LessonSectionsContent({
           </p>
         )}
         <BlockScope block={block} lesson={lesson}>
-          {isGalleryBlock(block.content) ? (
+          {isGalleryBlock(block.content) && player?.deliveryUnavailable?.gallery ? (
+            <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+              {player.deliveryUnavailable.gallery}
+            </p>
+          ) : player?.editorUnavailable && isSchoolTabletLessonEditor(block) ? (
+            <p
+              className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground"
+              data-editor-unavailable
+            >
+              {player.editorUnavailable}
+            </p>
+          ) : isGalleryBlock(block.content) && player?.lessonGallery ? (
+            // D3: na escola (tablet e casa do perfil que veio dela), os trabalhos desta aula.
+            <LessonGalleryWorks
+              block={block}
+              tool={block.content.kind}
+              config={block.content.gallery}
+              works={lessonGalleryWorks(lesson, block.content.kind)}
+            />
+          ) : isGalleryBlock(block.content) ? (
             <LessonGalleryDelivery
               block={block}
               tool={block.content.kind}
@@ -988,7 +1218,15 @@ function LessonSectionsContent({
               previewContent={block.content}
             />
           ) : block.kind === 'interactive' ? (
-            <InteractiveLessonBlock block={block} />
+            <InteractiveLessonBlock
+              block={block}
+              waitForVideo={
+                videoGate.locked &&
+                videoGate.watchedFraction === 0 &&
+                playingVideoId !== videoGate.videoBlockId &&
+                cenasAtivas.includes(block.id)
+              }
+            />
           ) : (
             renderBlocks([block])
           )}
@@ -1026,7 +1264,7 @@ function LessonSectionsContent({
           <button
             key={s.id}
             type="button"
-            disabled={navigating || locked(s.id)}
+            disabled={navigating !== null || locked(s.id)}
             aria-current={s.id === section.id ? 'step' : undefined}
             onClick={() => navigate(i)}
             className={cn(
@@ -1064,17 +1302,60 @@ function LessonSectionsContent({
       </nav>
     </details>
   )
-  const helpForm = helpOpen ? (
+  const ajudaFaisca = player?.creatorBand === 'faisca'
+  const perguntaAjuda = ajudaFaisca ? 'Onde você precisa de ajuda?' : copy.secoes.duvida
+  const appHelpForm = player?.renderHelpForm
+  const helpForm = !helpOpen ? null : appHelpForm ? (
+    appHelpForm({
+      text: help,
+      setText: (next) => {
+        setHelp(next)
+        if (!next.trim()) setHelpSpoken(false)
+      },
+      markSpoken: () => setHelpSpoken(true),
+      send: (body) => void sendHelp(body),
+      close: () => {
+        setHelpOpen(false)
+        setHelpSent(null)
+        setHelpFailed(false)
+      },
+      sending,
+      failed: helpFailed,
+      result: helpSent
+        ? {
+            pending: helpSent.pending,
+            href: helpSent.threadId
+              ? (player?.helpThread?.href(helpSent.threadId) ??
+                `/recados/${encodeURIComponent(helpSent.threadId)}`)
+              : null,
+          }
+        : null,
+      part: index + 1,
+      parts: sections.length,
+      voice: player?.voiceInput === true,
+      viewerId: player?.viewerId ?? null,
+      context: `${lesson.title} · ${section.title}`,
+    })
+  ) : (
     <form
+      ref={helpPanel}
       className={cn('space-y-3 rounded-xl border border-border bg-card p-4', immersive && 'mb-4')}
       onSubmit={(e) => {
         e.preventDefault()
         void sendHelp()
       }}
     >
-      <label htmlFor={`section-help-${lesson.id}`} className="block font-medium">
-        {copy.secoes.duvida}
-      </label>
+      <div className="flex items-center gap-2">
+        <label
+          htmlFor={`section-help-${lesson.id}`}
+          className={ajudaFaisca ? 'sz-display text-lg' : 'block font-medium'}
+        >
+          {perguntaAjuda}
+        </label>
+        {ajudaFaisca && !helpVoiceBusy ? (
+          <ZappyOuvirButton compacto textos={[perguntaAjuda]} rotulo="Ouvir a pergunta" />
+        ) : null}
+      </div>
       <textarea
         id={`section-help-${lesson.id}`}
         value={help}
@@ -1088,6 +1369,7 @@ function LessonSectionsContent({
       />
       {player?.voiceInput ? (
         <VoiceInputButton
+          teamMessage
           viewerId={player.viewerId}
           context={section ? `${lesson.title} · ${section.title}` : lesson.title}
           value={help}
@@ -1096,6 +1378,7 @@ function LessonSectionsContent({
           onSpoken={() => setHelpSpoken(true)}
           onBusyChange={setHelpVoiceBusy}
           textareaId={`section-help-${lesson.id}`}
+          destaque={ajudaFaisca}
           disabled={sending}
         />
       ) : null}
@@ -1103,22 +1386,24 @@ function LessonSectionsContent({
         {sending ? 'Enviando…' : copy.secoes.enviarAjuda}
       </Button>
     </form>
-  ) : null
-  const helpNotice = helpStatus ? (
-    <p role="status" className="text-sm">
-      {helpStatus}
-      {helpThreadId && (
-        <a
-          className="ml-2 underline"
-          href={
-            player?.helpThread?.href(helpThreadId) ?? `/recados/${encodeURIComponent(helpThreadId)}`
-          }
-        >
-          Ver conversa
-        </a>
-      )}
-    </p>
-  ) : null
+  )
+  const helpNotice =
+    helpStatus && !appHelpForm ? (
+      <p role="status" className="text-sm">
+        {helpStatus}
+        {helpThreadId && (
+          <a
+            className="ml-2 underline"
+            href={
+              player?.helpThread?.href(helpThreadId) ??
+              `/recados/${encodeURIComponent(helpThreadId)}`
+            }
+          >
+            Ver conversa
+          </a>
+        )}
+      </p>
+    ) : null
   const navigationError = error ? (
     <p role="alert" className="text-sm text-destructive">
       {error}{' '}
@@ -1135,36 +1420,28 @@ function LessonSectionsContent({
               )
           }}
         >
-          Tentar novamente
+          Tentar de novo
         </button>
       )}
     </p>
   ) : null
   const previousButton = (
-    <Button
-      variant="outline"
-      className="sz-lesson-nav-prev"
-      disabled={index === 0 || navigating}
+    <BotaoAnterior
+      parado={index === 0 || navigating !== null}
       onClick={() => navigate(index - 1)}
-    >
-      <ArrowLeft className="size-4" />
-      Anterior
-    </Button>
+    />
   )
   // Na sala ao vivo o pedido de ajuda é o da barra da chamada (a professora vê na hora): dois
-  // botões de ajuda na mesma tela confundiam.
-  const helpButton =
-    !preview && !controlled ? (
-      <Button
-        variant="ghost"
-        className="sz-lesson-nav-help"
-        onClick={() => setHelpOpen((open) => !open)}
-        aria-expanded={helpOpen}
-      >
-        <MessageCircle className="size-4" />
-        Preciso de ajuda
-      </Button>
-    ) : null
+  // botões de ajuda na mesma tela confundiam. O app sem Recados (`helpRequests: false`, o Escola)
+  // não oferece o pedido: a resposta não teria onde aparecer.
+  const offersHelp = !preview && !controlled && player?.helpRequests !== false
+  const helpButton = offersHelp ? (
+    <BotaoDeAjuda
+      faixa={player?.creatorBand}
+      aberta={helpOpen}
+      onClick={() => setHelpOpen((open) => !open)}
+    />
+  ) : null
   /**
    * A faixa do rodapé: os itens tipados da parte ATUAL (`pendingItems`, do members), o estado
    * "pronto" quando ela fechou e, sem itens (aula legada, conta de equipe), a razão de o "Concluir
@@ -1187,49 +1464,84 @@ function LessonSectionsContent({
   const secaoAtualPronta = secaoAtual?.status === 'completed'
   const esperaAProfessoraAgora =
     controlled !== null && index < sections.length - 1 && locked(sections[index + 1]?.id ?? '')
+  const pendencias = liveVideoPendingItems({
+    items: secaoAtual?.pendingItems ?? [],
+    videos: lesson.blocks.filter(
+      (b) => b.kind === 'video' && section.completion?.blockIds.includes(b.id) === true,
+    ),
+    learningProgress: player?.learningProgress ?? lesson.learningProgress,
+    localWatched,
+  })
+  const semPorcentagem = contaPorAcertos(player?.creatorBand)
+  const naFaixa = <T extends SectionPendingItem>(itens: readonly T[]) =>
+    semPorcentagem
+      ? pendenciasEmAcertos(
+          itens,
+          lesson.blocks.filter((b) => section.blockIds.includes(b.id)),
+        )
+      : itens
   // Aula CONCLUÍDA: toda seção está fechada e o botão já diz "Aula concluída"; a faixa verde em
   // cada parte seria ruído (review do lote 2, B3).
   // Esperando a professora abrir a próxima parte, o "Pode seguir!" contradiria o botão travado:
   // quem explica é o "A professora abre já já" ao lado dele.
+  const primeirasFaixas = player?.creatorBand === 'faisca' || player?.creatorBand === 'explorador'
   const statusDaSecao =
     lesson.completed || (esperaAProfessoraAgora && secaoAtualPronta) ? null : (
       <LessonSectionStatus
-        items={liveVideoPendingItems({
-          items: secaoAtual?.pendingItems ?? [],
-          videos: lesson.blocks.filter(
-            (b) => b.kind === 'video' && section.completion?.blockIds.includes(b.id) === true,
-          ),
+        items={naFaixa(pendencias)}
+        passos={passosDaParte({
+          steps: naFaixa(secaoAtual?.steps ?? []),
+          blocks: lesson.blocks,
           learningProgress: player?.learningProgress ?? lesson.learningProgress,
           localWatched,
         })}
+        comConta={!semPorcentagem}
         completed={secaoAtual?.status === 'completed'}
         fallback={index === sections.length - 1 ? completionMessage : undefined}
         preview={preview}
         className={immersive ? 'mx-auto w-full max-w-7xl' : undefined}
+        ouvir={primeirasFaixas && player?.creatorZappyVoice === true}
         ultima={index === sections.length - 1}
       />
     )
+  // No Kids, o que falta divide a linha com os botões.
+  const statusNaLinha = immersive && pecasDoKids
+  // A transmissão continua com a mesma divisão da sala ao vivo.
+  const colunasKids = statusNaLinha && !floatingStage
+  const chaveDaDivisao = colunasKids ? KIDS_SPLIT_LAYOUT_KEY : SPLIT_LAYOUT_KEY
+  const tamanhoDaOrientacao = colunasKids ? KIDS_LESSON_CONTENT_SIZE : SPLIT_DEFAULT_SIZE
   // A próxima parte ainda não foi aberta pela professora: o botão fica travado E diz por quê.
   const esperaAProfessora = esperaAProfessoraAgora
   const esperaId = `${lesson.id}-espera-professora`
+  const faixaDoEstudio =
+    statusNaLinha && player?.creatorBand !== 'faisca' ? player?.creatorBand : null
+  const blocosDoEstudio = ativos.filter((bloco) => bloco.kind === 'studio').map((bloco) => bloco.id)
   const nextButton = (
-    <Button
-      className="sz-lesson-nav-next"
-      disabled={
-        index === sections.length - 1 || navigating || locked(sections[index + 1]?.id ?? '')
+    <BotaoProxima
+      rotulo={copy.secoes.proxima}
+      guardando={
+        navigating === null
+          ? null
+          : navigating === 'jogo' && !(faixaDoEstudio && desde(faixaDoEstudio, 'arquiteto'))
+            ? copy.secoes.guardandoJogo
+            : copy.secoes.guardandoTrabalho
       }
-      aria-describedby={esperaAProfessora ? esperaId : undefined}
+      parado={
+        index === sections.length - 1 ||
+        navigating !== null ||
+        locked(sections[index + 1]?.id ?? '')
+      }
+      descritoPor={esperaAProfessora ? esperaId : undefined}
       onClick={() => navigate(index + 1)}
-    >
-      {copy.secoes.proxima}
-      <ArrowRight className="size-4" />
-    </Button>
+    />
   )
   const avisoDeEspera = esperaAProfessora ? (
     <span id={esperaId} className="sz-lesson-live-wait text-sm font-semibold text-muted-foreground">
       {LIVE_SECTION_COPY.esperaAProfessora}
     </span>
   ) : null
+  const forwardAction =
+    index === sections.length - 1 && completionAction ? completionAction : nextButton
   return (
     <LessonPlayerProvider
       value={
@@ -1297,8 +1609,8 @@ function LessonSectionsContent({
                       // A prévia do Admin e as aulas sem estrutura trazem a regra inteira; a criança
                       // só recebe a vista (a do members já vem assim). Nunca a regra na tela.
                       objectives: section.completion.projectChecks.map(
-                        (check: ProjectObjectiveView | SectionProjectCheck) =>
-                          'rule' in check ? projectObjectiveView(check) : check,
+                        (check: LessonObjectiveView | SectionProjectCheck) =>
+                          'rule' in check ? lessonObjectiveView(check) : check,
                       ),
                       savedResults: state?.sections.find((progress) => progress.id === section.id)
                         ?.objectives,
@@ -1352,7 +1664,9 @@ function LessonSectionsContent({
                           <button
                             key={r.blockId}
                             type="button"
-                            disabled={navigating || Boolean(r.sectionId && locked(r.sectionId))}
+                            disabled={
+                              navigating !== null || Boolean(r.sectionId && locked(r.sectionId))
+                            }
                             className="flex min-h-12 w-full flex-col gap-1 rounded-lg p-3 text-left hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
                             onClick={() => {
                               const target = sections.findIndex((s) => s.id === r.sectionId)
@@ -1444,9 +1758,8 @@ function LessonSectionsContent({
                 // e ele é gravado na MONTAGEM, sem ninguém arrastar (o estado nasce `[]`, o
                 // primeiro layout já difere e cai no autosave). Ou seja: o padrão anterior
                 // está no localStorage de todo mundo que abriu uma aula. Mudou o padrão?
-                // Suba a versão, senão o valor novo é letra morta. Os painéis nascem 50/50
-                // desde a `v4` (eram 30/70, e a parte com vídeo abria com o vídeo espremido).
-                autoSaveId={player?.viewerId ? `${SPLIT_LAYOUT_KEY}:${player.viewerId}` : null}
+                // Suba só a versão do ambiente que mudou. A aula do Kids tem sua própria chave.
+                autoSaveId={player?.viewerId ? `${chaveDaDivisao}:${player.viewerId}` : null}
                 className={cn(
                   // A lib injeta `display:flex; height:100%; overflow:hidden` INLINE. A página
                   // de aula é fluxo de documento (quem rola é a janela) e os painéis têm popover
@@ -1458,7 +1771,7 @@ function LessonSectionsContent({
                 <Panel
                   id="lesson-content"
                   order={1}
-                  defaultSize={SPLIT_DEFAULT_SIZE}
+                  defaultSize={tamanhoDaOrientacao}
                   minSize={contentMinimum}
                   maxSize={100 - toolMinimum}
                   className={cn(
@@ -1478,14 +1791,17 @@ function LessonSectionsContent({
                       // sticky enquanto flutua: com z-index ela viraria um contexto de
                       // empilhamento e prenderia o flutuante embaixo da atividade ampliada.
                       className={cn(
-                        'sz-lesson-stage mx-auto w-full max-w-[max(18rem,calc((100dvh-24rem)*16/9))]',
-                        stageMode === null &&
+                        compactStage
+                          ? 'sz-lesson-stage mx-auto w-full'
+                          : 'sz-lesson-stage mx-auto w-full max-w-[max(18rem,calc((100dvh-24rem)*16/9))]',
+                        !compactStage &&
+                          stageMode === null &&
                           (arrastavel || contentWidth < 768) &&
                           'sticky top-[var(--sz-lesson-stage-top,0.5rem)] z-20',
                       )}
                     >
                       <LessonVideoFloatContext.Provider value={stageSlot}>
-                        <LessonVideoFrame>{stage}</LessonVideoFrame>
+                        {compactStage ? stage : <LessonVideoFrame>{stage}</LessonVideoFrame>}
                       </LessonVideoFloatContext.Provider>
                     </div>
                   ) : null}
@@ -1496,6 +1812,7 @@ function LessonSectionsContent({
                           .map((id) => blockById.get(id))
                           .filter((b): b is LessonBlockView => Boolean(b))
                           .map(render)}
+                        {orientacaoDoProjeto}
                         {section.completion?.platformAction && (
                           <SectionPlatformAction
                             key={`${player?.viewerId}:${section.id}`}
@@ -1586,7 +1903,7 @@ function LessonSectionsContent({
                 <Panel
                   id="lesson-tool"
                   order={2}
-                  defaultSize={SPLIT_DEFAULT_SIZE}
+                  defaultSize={100 - tamanhoDaOrientacao}
                   minSize={toolMinimum}
                   maxSize={100 - contentMinimum}
                   className={cn(
@@ -1605,6 +1922,7 @@ function LessonSectionsContent({
                     kids={kids}
                     mascot={player?.videoGateMascot}
                     audioUrl={player?.videoGateAudioUrl}
+                    comConta={!semPorcentagem}
                     sectionId={section.id}
                     onWatch={watchVideo}
                   >
@@ -1663,6 +1981,15 @@ function LessonSectionsContent({
                     : 'flex flex-wrap items-center justify-between gap-3 pt-5',
                 )}
               >
+                {faixaDoEstudio &&
+                player?.lessonDrafts?.studio?.supported &&
+                blocosDoEstudio.length > 0 ? (
+                  <AvisoDoEstudioOffline
+                    faixa={faixaDoEstudio}
+                    canal={player.lessonDrafts.studio}
+                    blocos={blocosDoEstudio}
+                  />
+                ) : null}
                 {immersive && helpForm}
                 {immersive && (helpNotice || navigationError) ? (
                   <div className="mx-auto w-full max-w-7xl space-y-1 pb-2">
@@ -1670,21 +1997,28 @@ function LessonSectionsContent({
                     {navigationError}
                   </div>
                 ) : null}
-                {immersive && statusDaSecao}
+                {immersive && !statusNaLinha ? statusDaSecao : null}
                 {immersive ? (
                   <div className="sz-lesson-nav-inner mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       {previousButton}
-                      <span className="hidden max-w-64 truncate text-sm text-muted-foreground sm:block">
-                        {section.title}
-                      </span>
+                      {statusNaLinha && statusDaSecao ? (
+                        statusDaSecao
+                      ) : (
+                        <span
+                          className={cn(
+                            'hidden max-w-64 truncate sm:block',
+                            pecasDoKids ? 'kz-apoio' : 'text-sm text-muted-foreground',
+                          )}
+                        >
+                          {section.title}
+                        </span>
+                      )}
                     </div>
                     <div className="ml-auto flex items-center gap-2">
                       {avisoDeEspera}
                       {helpButton}
-                      {index === sections.length - 1 && completionAction
-                        ? completionAction
-                        : nextButton}
+                      {forwardAction}
                     </div>
                   </div>
                 ) : (
@@ -1703,6 +2037,7 @@ function LessonSectionsContent({
           </LessonSectionProvider>
         </LessonVideoToggleContext.Provider>
       </LessonVideoBusContext.Provider>
+      {renderFeedback?.(forwardAction)}
     </LessonPlayerProvider>
   )
 }

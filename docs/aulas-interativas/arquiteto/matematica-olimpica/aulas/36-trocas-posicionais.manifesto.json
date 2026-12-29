@@ -1,0 +1,258 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-36-trocas-posicionais",
+  "title": "Somar e subtrair entendendo as trocas",
+  "blocks": [
+    {
+      "key": "video-36-ideia",
+      "plannedVideo": "Título: A troca que desce em cadeia\n\nFala integral e direção visual no roteiro 36-trocas-posicionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-36-aplicar",
+      "plannedVideo": "Título: Trocar ou deslocar\n\nFala integral e direção visual no roteiro 36-trocas-posicionais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: com zeros no meio, a troca desce em cadeia, uma ordem por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule 6004 − 2738 no quadro, das unidades para a esquerda. Quando faltar, troque.",
+                "hints": [
+                  "Nas unidades, 4 − 8 não dá. Procure à esquerda a primeira ordem que tem o que trocar."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 1,
+                  "a": 6004,
+                  "b": 2738,
+                  "lacunas": [1, 1, 1, 1, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "6004 − 2738 dá menos de 3000, entre 3000 e 3500 ou mais de 3500?",
+                    "opcoes": ["Menos de 3000", "Entre 3000 e 3500", "Mais de 3500"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 6004 − 2738",
+                    "linhas": [
+                      "Unidades: 4 − 8 não dá, então faço 8 − 4 = 4.",
+                      "Dezenas: 0 − 3 não dá, então 3 − 0 = 3.",
+                      "Centenas: 0 − 7 não dá, então 7 − 0 = 7.",
+                      "Milhares: 6 − 2 = 4. Resposta: 4734."
+                    ],
+                    "pergunta": "Como fica a linha 1 certa?",
+                    "itens": [
+                      "Unidades: 4 − 8 = 0, porque não tem o bastante.",
+                      "Falta: o milhar desce em trocas até as unidades, que ficam com 14. Então 14 − 8 = 6.",
+                      "Unidades: troco 1 milhar direto por 10 unidades: 14 − 8 = 6."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 6
+                    },
+                    {
+                      "certo": 6
+                    },
+                    {
+                      "certo": 2
+                    },
+                    {
+                      "certo": 3
+                    },
+                    {
+                      "certo": 6004,
+                      "erros": [
+                        {
+                          "valor": 528,
+                          "fala": "Para conferir, some o resultado com o número de baixo."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 6004 − 2738 = 3266, e 3266 + 2738 volta a 6004.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 0,
+                    "falasLinhas": [
+                      "",
+                      "Esta repete o erro de antes. Procure onde ele começou.",
+                      "Esta também repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "De 4 não se tiram 8: falta. A troca traz 10 da ordem de cima.",
+                      "Isso! 6004 − 2738 = 3266, e 3266 + 2738 volta a 6004.",
+                      "A troca é com a ordem vizinha: 1 milhar vira 10 centenas, não 10 unidades."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: some o resultado com o que foi tirado; tem de voltar ao número de cima.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 9001 − 4386, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "hints": [
+                  "Nas unidades, 1 − 6 não dá. Procure à esquerda a primeira ordem que tem o que trocar."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 2,
+                  "a": 9001,
+                  "b": 4386,
+                  "lacunas": [4, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Em 9001 − 4386, quantas trocas o quadro vai precisar?",
+                    "opcoes": ["1", "2", "3"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 9001 − 4386",
+                    "linhas": [
+                      "1 − 6 falta, e não há centenas nem dezenas.",
+                      "Troco 1 milhar: 9 centenas, 9 dezenas, 11 unidades.",
+                      "Tiro: 11 − 6 = 5, 9 − 8 = 1, 9 − 3 = 6, 9 − 4 = 5.",
+                      "Resposta: 5615."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Nos milhares: depois da troca ficaram 8, e 8 − 4 = 4.",
+                      "Nas unidades: 11 − 6 dá 4.",
+                      "Nada: 5615 parece certo, é perto de 5000."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 4615,
+                      "erros": [
+                        {
+                          "valor": 5385,
+                          "fala": "Em cada ordem você tirou o menor do maior. Quando falta, troque."
+                        },
+                        {
+                          "valor": 4625,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 4715,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 5615,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        }
+                      ],
+                      "outro": "Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque."
+                    },
+                    {
+                      "certo": 9001,
+                      "erros": [
+                        {
+                          "valor": 229,
+                          "fala": "Para conferir, some o resultado com o número de baixo."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 9001 − 4386 = 4615, e 4615 + 4386 volta a 9001.",
+                  "previsao": 2,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: 9001 tem 0 centenas e 0 dezenas.",
+                      "Esta está certa: o milhar desce em trocas até as unidades.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 9001 − 4386 = 4615, e 4615 + 4386 volta a 9001.",
+                      "11 − 6 = 5 mesmo. Confira: 5 + 6 = 11.",
+                      "Parecer não confere. Some de volta: 5615 + 4386 = 10001, não 9001."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A troca que desce em cadeia",
+      "objective": "Subtrair pelo quadro de ordens trocando uma ficha por dez da ordem vizinha quando falta, inclusive em cadeia sobre zeros, e conferir somando o resultado com o que foi tirado.",
+      "intent": "explanation",
+      "blockKeys": ["video-36-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-36-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Trocar ou deslocar",
+      "objective": "Subtrair pelo quadro de ordens trocando uma ficha por dez da ordem vizinha quando falta, inclusive em cadeia sobre zeros, e conferir somando o resultado com o que foi tirado.",
+      "intent": "explanation",
+      "blockKeys": ["video-36-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-36-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Subtrair pelo quadro de ordens trocando uma ficha por dez da ordem vizinha quando falta, inclusive em cadeia sobre zeros, e conferir somando o resultado com o que foi tirado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

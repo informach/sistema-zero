@@ -1,6 +1,7 @@
 import type { LiveAssistanceView } from '@sistemazero/core/live'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import { and, desc, eq, getTableColumns, gt, inArray, ne, sql } from 'drizzle-orm'
+import { legacyLessonFactKind } from '../../../domain/learning/legacy-lesson-fact-kind'
 import {
   LiveAccessError,
   LiveConflictError,
@@ -18,6 +19,9 @@ import type { Database } from './db'
 import { loadLiveCohort, loadLiveRoom } from './live.repository'
 import {
   accountDeletionFences,
+  courses,
+  lessonBlocks,
+  lessons,
   liveSessions,
   liveWorkspaceRevisions,
   liveWorkspaces,
@@ -52,6 +56,7 @@ function record(row: typeof liveWorkspaces.$inferSelect): LiveWorkspaceRecord {
     leaseExpiresAt: row.leaseExpiresAt?.toISOString() ?? null,
     updatedAt: row.updatedAt.toISOString(),
     assistance: row.assistance as LiveAssistanceView | null,
+    assistanceLog: Array.isArray(row.assistanceLog) ? row.assistanceLog : [],
     lessonIds: Array.isArray(row.lessonIds) ? row.lessonIds : [],
   }
 }
@@ -134,8 +139,17 @@ export class DrizzleLiveWorkspaceRepository implements LiveWorkspaceRepository {
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
   }
-  findBinding(owner: StudioLessonOwner, blockId: string) {
-    return readStudioLessonBinding(this.db, owner, blockId)
+  async findBinding(owner: Pick<StudioLessonOwner, 'userId' | 'accountId'>, blockId: string) {
+    // Jornada única: o dono do vínculo é o do curso do bloco (Kids com criança = perfil; curso
+    // para pais e adulto = conta), a mesma regra do preenchimento da 0243.
+    const [course] = await this.db
+      .select({ audience: courses.audience, learner: courses.learner })
+      .from(lessonBlocks)
+      .innerJoin(lessons, eq(lessons.id, lessonBlocks.lessonId))
+      .innerJoin(courses, eq(courses.id, lessons.courseId))
+      .where(eq(lessonBlocks.id, blockId))
+    const subjectKind = legacyLessonFactKind(course ?? { audience: 'kids' })
+    return readStudioLessonBinding(this.db, { ...owner, subjectKind }, blockId)
   }
   async openBound(
     candidate: LiveWorkspaceRecord & { projectKey: string },
@@ -144,7 +158,16 @@ export class DrizzleLiveWorkspaceRepository implements LiveWorkspaceRepository {
   ) {
     return this.db.transaction(async (tx) => {
       await lockAccount(tx, candidate.accountId)
-      const owner = { userId: candidate.learnerId, accountId: candidate.accountId }
+      // O dono do vínculo pelo curso da aula (público e aluno), como em `findBinding`.
+      const [course] = await tx
+        .select({ audience: courses.audience, learner: courses.learner })
+        .from(courses)
+        .where(eq(courses.id, baseline.courseId))
+      const owner = {
+        userId: candidate.learnerId,
+        accountId: candidate.accountId,
+        subjectKind: legacyLessonFactKind(course ?? { audience: 'kids' }),
+      }
       const bound = await readStudioLessonBinding(tx, owner, baseline.blockId)
       if (bound && !bound.workspaceId)
         throw new LiveConflictError('Este projeto pertence a uma aula gravada.')
@@ -303,6 +326,7 @@ export class DrizzleLiveWorkspaceRepository implements LiveWorkspaceRepository {
       if (!row) throw new LiveNotFoundError()
       const workspace = record(row)
       const previousAssistance = JSON.stringify(workspace.assistance)
+      const previousLog = JSON.stringify(workspace.assistanceLog ?? [])
       const result = await action({
         workspace,
         findMutation: async (mutationId) => {
@@ -358,6 +382,8 @@ export class DrizzleLiveWorkspaceRepository implements LiveWorkspaceRepository {
       }
       if (JSON.stringify(workspace.assistance) !== previousAssistance)
         updates.assistance = workspace.assistance
+      if (JSON.stringify(workspace.assistanceLog ?? []) !== previousLog)
+        updates.assistanceLog = workspace.assistanceLog ?? []
       await tx.update(liveWorkspaces).set(updates).where(eq(liveWorkspaces.id, id))
       const retained = await tx
         .select({ revision: liveWorkspaceRevisions.revision })

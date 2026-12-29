@@ -1,3 +1,4 @@
+import { Box, Upload, Users } from 'lucide-react'
 import { type JSX, useEffect, useState } from 'react'
 import type { ProjectAsset } from '#core'
 import { Button } from '#ui'
@@ -6,13 +7,16 @@ import { useT } from '../../../studio/i18n'
 import { miniaturasDosModelos } from '../../../three/modelThumbnails'
 import type { EditTarget } from '../creationOrigin'
 import { EditInOriginButton } from '../EditInOriginButton'
+import { creation3DNoteKey } from '../has3DConsumer'
 import { Scene3DAssetRow } from '../Scene3DAssetRow'
+import { useImport3DGate } from '../useImport3DGate'
 import {
   AssetNameInput,
   AssetRow,
   type AssetsTabCommon,
   DeleteAssetButton,
   EmptyHint,
+  ParteDosMateriais,
 } from './common'
 
 export interface Models3DTabProps extends AssetsTabCommon {
@@ -131,13 +135,14 @@ export function Models3DTab({
   raylib = false,
   codeNameOf,
 }: Models3DTabProps): JSX.Element {
+  const gate = useImport3DGate(has3DExtension, raylib)
   const t = useT()
   return (
     <div className="flex flex-col gap-4">
       {onOpenMolda || onOpenTeam || (allowUpload && has3DExtension) ? (
         <div className="flex flex-wrap items-center gap-3">
           {onOpenMolda ? (
-            <Button variant="primary" size="sm" onClick={onOpenMolda}>
+            <Button variant="primary" papel="projeto" icone={Box} size="sm" onClick={onOpenMolda}>
               {t('moldaImport.button')}
             </Button>
           ) : null}
@@ -145,6 +150,7 @@ export function Models3DTab({
             <Button
               variant={onOpenMolda ? 'subtle' : 'primary'}
               size="sm"
+              icone={Users}
               className="min-h-11"
               onClick={onOpenTeam}
             >
@@ -155,6 +161,7 @@ export function Models3DTab({
             <Button
               variant={onOpenMolda || onOpenTeam ? 'subtle' : 'primary'}
               size="sm"
+              icone={Upload}
               disabled={busy}
               title={raylib ? t('models3d.raylibUploadTitle') : t('models3d.uploadTitle')}
               onClick={onUpload}
@@ -171,24 +178,19 @@ export function Models3DTab({
             : 'Aqui a textura do Molda entra como imagem. Para usar um modelo 3D, troque para a extensão Raylib 3D, em "Extensões".'}
         </p>
       ) : !has3DExtension ? (
-        <p className="text-xs text-sz-fg-mute">
-          Para USAR um modelo 3D, instale antes uma extensão que entenda 3D: Jogo 3D, Jogo 3D
-          Avançado ou Mundo 3D, em "Extensões". (O Canvas 3D já vem no Estúdio, não precisa
-          instalar.)
-        </p>
+        <p className="text-xs text-sz-fg-mute">{t(creation3DNoteKey(gate))}</p>
       ) : null}
 
-      <section>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-sz-fg-mute">
-          No projeto
-        </h3>
+      <ParteDosMateriais titulo="No projeto">
         {models3d.length === 0 ? (
           <EmptyHint>
-            {raylib && !has3DExtension
-              ? 'O Raylib 2D não usa modelos 3D. A textura do Molda entra como imagem, pelo "Trazer do Molda".'
-              : raylib
-                ? 'Nenhum modelo 3D ainda. Monte um no Molda e traga ele aqui, ou envie um .glb do computador. O céu 360° do Molda entra como imagem panorâmica.'
-                : 'Nenhum modelo 3D ainda. Monte um no Molda e traga ele aqui, ou envie um .glb do computador. O céu 360° é um arquivo .hdr.'}
+            {!raylib && !has3DExtension && !gate.full3DOffer
+              ? 'Nenhum modelo 3D neste projeto.'
+              : raylib && !has3DExtension
+                ? 'O Raylib 2D não usa modelos 3D. A textura do Molda entra como imagem, pelo "Trazer do Molda".'
+                : raylib
+                  ? 'Nenhum modelo 3D ainda. Monte um no Molda e traga ele aqui, ou envie um .glb do computador. O céu 360° do Molda entra como imagem panorâmica.'
+                  : 'Nenhum modelo 3D ainda. Monte um no Molda e traga ele aqui, ou envie um .glb do computador. O céu 360° é um arquivo .hdr.'}
           </EmptyHint>
         ) : (
           <>
@@ -250,7 +252,7 @@ export function Models3DTab({
             </ul>
           </>
         )}
-      </section>
+      </ParteDosMateriais>
       {dadosDeCenario.length > 0 && (
         <details className="rounded-md border border-sz-border p-3">
           <summary className="text-xs font-semibold text-sz-fg-soft">

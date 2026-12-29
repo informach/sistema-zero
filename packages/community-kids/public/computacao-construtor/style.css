@@ -1,0 +1,514 @@
+/* Feira das Invenções: os desenhos deste nível. As peças que se repetem moram em `pecas.css`. */
+.identity,
+.coord > div,
+.order li,
+.device button,
+.item,
+.tags,
+.tags b,
+.palette,
+.palette i,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.queue,
+.device,
+.ficha {
+  display: grid;
+  gap: min(2.6cqh, 0.75rem);
+}
+.stickers > * {
+  flex: 1;
+}
+.item > .ic {
+  color: var(--kz-azul);
+}
+/* O número de uma linha: a posição na fila, a função da cabine, o passo do guia. */
+:is(.item, .device button, .line, .step) > b,
+.order b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 50%;
+  background: var(--v);
+  color: #fff;
+}
+
+/* ── 1. A planta da feira ── */
+.gridMap {
+  display: grid;
+  grid-template-columns: 0.45fr repeat(4, 1fr);
+  grid-template-rows: 0.45fr repeat(4, 1fr);
+  align-self: center;
+  gap: 0.45rem;
+  width: min(100%, 88cqh);
+  height: min(72cqh, 24rem);
+}
+.gridMap > b {
+  display: grid;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: var(--soft);
+}
+.gridMap > .cross {
+  background: none;
+  color: var(--v);
+}
+.gridMap > .lit {
+  background: var(--kz-azul);
+  color: #fff;
+}
+.do-jogo .cell {
+  gap: 0.3rem;
+  padding: 0.15rem;
+}
+.cell .pic {
+  width: 48%;
+  height: 76%;
+}
+.cell i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--shade);
+}
+/* A faixa da linha e da coluna: a aparência comum da peça não pode apagar este fundo. */
+.cell.across:not(.on) {
+  background: var(--kz-acao-suave) !important;
+}
+.cell.guideCell:not(.bad) {
+  background: var(--kz-quase-suave) !important;
+}
+.axes {
+  text-align: center;
+  color: var(--sz-ink-muted);
+  font-size: 0.875rem;
+}
+.identity {
+  justify-content: center;
+  gap: 0.875rem;
+}
+.identity strong,
+.coord strong {
+  font-family: var(--font-display);
+  font-size: 1.6em;
+}
+.identity > b {
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.6rem;
+  background: var(--soft);
+}
+.coords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.coord {
+  padding: 0.6rem 0.4rem;
+  border-radius: 0.875rem;
+  background: var(--soft);
+  text-align: center;
+}
+.coord > div {
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+.coord strong {
+  min-width: 1.2em;
+  color: var(--kz-azul);
+}
+.coord button {
+  width: 2.875rem;
+  padding: 0;
+}
+.fixField {
+  background: var(--kz-quase-suave);
+}
+.fixField strong {
+  color: var(--kz-laranja);
+}
+
+/* ── 2. A lista muda ── */
+.do-jogo .item {
+  justify-content: flex-start;
+  min-height: min(4rem, 14cqh);
+  padding: 0.3rem 0.8rem;
+  text-align: left;
+}
+.item .pic {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.item > span {
+  flex: 1;
+}
+.item small {
+  display: block;
+  color: var(--sz-ink-muted);
+}
+.order {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.order li {
+  gap: 0.45rem;
+  padding: 0.5rem;
+  border-radius: 0.875rem;
+  background: var(--soft);
+}
+.order b {
+  background: var(--sz-ink);
+}
+.order .pic {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+/* ── 3. Por dentro da cabine ── */
+.do-jogo .function {
+  justify-content: flex-start;
+  min-height: min(4.5rem, 16cqh);
+  padding: 0.35rem 0.5rem 0.35rem 0.75rem;
+  text-align: left;
+}
+.function > span:nth-child(2) {
+  flex: 1;
+}
+.socket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 46%;
+  height: 3.4rem;
+  border: 2px dashed var(--sz-field);
+  border-radius: 0.75rem;
+}
+.socket.cheio {
+  border: 0;
+  background: #ede8fe;
+  color: #3b1a8f;
+}
+.socket .pic {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.pieces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.do-jogo .part {
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.part .pic {
+  width: min(4.75rem, 15cqh);
+  height: min(4.75rem, 15cqh);
+}
+.part em {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--kz-verde);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+/* ── 4. Cabine em teste ── */
+.pipe {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pipe > .ic,
+.circuit > .ic {
+  color: var(--kz-azul);
+}
+.do-jogo .step,
+.do-jogo .switch {
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.25rem;
+}
+.do-jogo .step {
+  height: min(8.5rem, 30cqh);
+}
+.step .pic,
+.switch .pic {
+  width: 90%;
+  height: min(3.75rem, 13cqh);
+}
+.circuit {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 0.32fr 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+.circuit > div {
+  display: grid;
+  gap: 0.75rem;
+}
+.branch {
+  width: 100%;
+  height: min(12rem, 34cqh);
+}
+.switch small {
+  color: var(--kz-verde);
+}
+.switch.on small {
+  color: var(--kz-laranja);
+}
+.switch.on .pic {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+/* ── 5. Quem publicou? ── */
+.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+}
+.page {
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: var(--contorno);
+}
+.page > header,
+.fonte > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.page > header {
+  padding: 0.6rem 0.8rem;
+  background: var(--kz-azul-degrau);
+  color: #fff;
+}
+.page1 > header {
+  background: var(--kz-roxo-degrau);
+}
+.page > header small,
+.fonte small {
+  margin-left: auto;
+}
+.paperbody {
+  display: grid;
+  justify-items: center;
+  gap: min(2.4cqh, 0.75rem);
+  padding: 0.875rem;
+  text-align: center;
+}
+.paperbody strong {
+  font-family: var(--font-display);
+  font-size: 1.15em;
+}
+.paperbody small {
+  color: var(--sz-ink-muted);
+}
+.plants {
+  width: 92%;
+  height: min(20cqh, 6.5rem);
+}
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.tags b {
+  flex: 1;
+  justify-content: center;
+  padding: 0.6rem;
+  border-radius: 0.875rem;
+  background: var(--soft);
+}
+.tags .ic {
+  color: var(--v);
+}
+.do-jogo .fonte {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  text-align: left;
+}
+.fonte b {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.fonte .ic {
+  color: var(--kz-azul);
+}
+.fonte small {
+  color: var(--sz-ink-muted);
+}
+.fonte > span:last-child {
+  font-weight: 700;
+}
+
+/* ── 6. Manual da feira ── */
+.guia {
+  --v: var(--theme);
+}
+/* O título é a capa do guia: a cor escolhida vale mais que a de botão. */
+.do-jogo .coverHeading {
+  background: var(--theme) !important;
+  color: #fff !important;
+  font-family: var(--font-display);
+}
+.coverHeading .pic {
+  width: 2rem;
+  height: 2rem;
+}
+.coverHeading span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.do-jogo .line {
+  justify-content: flex-start;
+  min-height: min(3.5rem, 12.5cqh);
+  padding: 0.25rem 0.8rem;
+  text-align: left;
+}
+/* O passo que recebe a figura. */
+.line.on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--sz-action);
+  border-radius: inherit;
+}
+.line .pic {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.line .ic.pic {
+  padding: 0.5rem;
+}
+.line .ic:last-child {
+  margin-left: auto;
+}
+.stickers {
+  display: flex;
+  gap: 0.6rem;
+}
+.do-jogo .stickers button {
+  padding: 0.4rem 0.2rem;
+}
+.stickers .pic {
+  width: 90%;
+  height: min(3.6rem, 13cqh);
+}
+.palette {
+  gap: 0.75rem;
+}
+.do-jogo .palette button {
+  width: 3.25rem;
+  padding: 0.35rem;
+}
+.palette i {
+  justify-content: center;
+  width: 100%;
+  height: 2.2rem;
+  border-radius: 0.6rem;
+  color: #fff;
+}
+
+/* ── As janelas ── */
+.do-jogo.lab,
+.coverFields {
+  font-weight: 800;
+}
+.capaEGuia {
+  display: grid;
+  gap: 1.25rem;
+}
+.capaEGuia.lado {
+  grid-template-columns: 42% 1fr;
+}
+.sample > svg:only-child {
+  display: block;
+  width: 100%;
+}
+.sampleHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  color: #fff;
+}
+.sampleHead small {
+  letter-spacing: 0.06em;
+}
+.sampleHead strong {
+  display: block;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+.sampleHead .pic {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.coverFields {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+/* No tablet em pé o plano desce, e o que ficava em pilha vai para o lado. */
+@media (max-aspect-ratio: 1 / 1) and (min-width: 40rem) {
+  .gridMap {
+    height: min(54cqh, 24rem);
+  }
+  .ficha {
+    grid-template-columns: 1fr 1.5fr;
+  }
+  .options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pieces {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  }
+  .do-jogo :is(.item, .function) {
+    min-height: 3.25rem;
+  }
+  .socket {
+    height: 2.75rem;
+  }
+}
+@media (max-width: 40rem) {
+  .gridMap {
+    width: 100%;
+    height: 19rem;
+  }
+  .dual,
+  .capaEGuia.lado {
+    grid-template-columns: 1fr;
+  }
+  .circuit {
+    grid-template-columns: 1fr 1rem 1.25fr 0.22fr 1fr;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+}

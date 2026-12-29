@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-5",
+  "title": "O robô da rega",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: As lanternas da trilha\n\nMontar e depurar um programa que percorre vasos, decide o que fazer e avança.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A sugestão do assistente\n\nMontar e depurar um programa que percorre vasos, decide o que fazer e avança.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Para cada item: olhe, decida o que fazer e passe para o próximo, como a Debinha com as lanternas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Regue só os vasos secos e visite todos.",
+                "hints": [
+                  "Olhe o primeiro vaso: seco ou úmido? O que o robô deve fazer com ele?",
+                  "Quantos vasos o robô precisa visitar até parar?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "rega",
+                  "historia": "Antes da trilha noturna, a Debinha confere as cinco lanternas da equipe, que ficam em fila na bancada. Para cada lanterna, ela faz sempre a mesma coisa: liga, olha a luz, decide e passa para a próxima. Se a luz está fraca, troca as pilhas; se está forte, deixa como está. Repare que tem uma decisão dentro de uma repetição: a repetição percorre a fila, e a decisão escolhe o que fazer com cada lanterna. A terceira lanterna acendeu bem forte. O que a Debinha faz com ela? Pense na resposta. Nada, só passa para a próxima: pilha boa não se troca. Agora pense: quando a Debinha pode parar de conferir? Só depois de conferir todas, até a última lanterna.",
+                  "titulo": "As lanternas da trilha",
+                  "quadro": "Vasos 1 e 3 secos • Vaso 2 úmido",
+                  "grupos": [
+                    {
+                      "nome": "Se o solo está seco",
+                      "opcoes": ["Regar", "Seguir sem regar"]
+                    },
+                    {
+                      "nome": "Se o solo está úmido",
+                      "opcoes": ["Regar", "Seguir sem regar"]
+                    },
+                    {
+                      "nome": "Quando parar",
+                      "opcoes": ["Após 2 vasos", "Após o último"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "rega",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "O primeiro vaso continuou seco. Confira a ação para solo seco.",
+                  "tente": "Os vasos secos recebem água. Agora siga o robô: ele poupou o úmido e chegou ao último vaso?",
+                  "explanation": "O robô tomou uma decisão a cada visita e regou os vasos 1 e 3."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma sugestão do computador é um palpite: teste em todos os casos, ache a primeira falha e conserte só a parte que errou, como a Debinha fez com as lanternas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste o programa que a ferramenta sugeriu e conserte só a parte que falhou.",
+                "hints": [
+                  "Teste sem mudar nada. Qual vaso ficou sem cuidado?",
+                  "Esse vaso é seco ou úmido? Ou o robô nem chegou até ele?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "reparo",
+                  "historia": "A Debinha pediu ajuda a um assistente de inteligência artificial, que sugeriu uma regra: se a luz está forte, troca as pilhas; se está fraca, deixa. “O computador sugeriu, então está certo, né?” Nem sempre, Zappy: uma sugestão do computador é um palpite, e palpite a gente testa. Ela seguiu a regra, lanterna por lanterna. Olha a fila e aponte a primeira lanterna em que a regra errou. Isso, logo a primeira: luz fraca, e ficou fraca. Repare: a parte que percorre a fila funcionou; o erro está só na decisão, que veio trocada. Ela não joga a regra fora: conserta essa parte e anota que a ideia veio do assistente e foi conferida. E por que vale testar até a última lanterna, e não só as primeiras? Agora é a sua vez: programe o robô da rega e, depois, teste a sugestão da ferramenta para ele.",
+                  "titulo": "A sugestão do assistente",
+                  "quadro": "Vaso 1 úmido • Vasos 2 e 3 secos",
+                  "grupos": [
+                    {
+                      "nome": "Se o solo está seco",
+                      "opcoes": ["Regar", "Seguir sem regar"]
+                    },
+                    {
+                      "nome": "Se o solo está úmido",
+                      "opcoes": ["Regar", "Seguir sem regar"]
+                    },
+                    {
+                      "nome": "Quando parar",
+                      "opcoes": ["Após 2 vasos", "Após o último"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "reparo",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "Depois do teste, olhe os vasos secos. Eles receberam água?",
+                  "tente": "A rega dos vasos secos está certa. Agora siga o robô até o fim da fila: algum vaso ficou sem visita?",
+                  "explanation": "A equipe revisou a sugestão da ferramenta. O terceiro vaso também recebeu água."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "As lanternas da trilha",
+      "objective": "Montar e depurar um programa que percorre vasos, decide o que fazer e avança.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A sugestão do assistente",
+      "objective": "Montar e depurar um programa que percorre vasos, decide o que fazer e avança.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar e depurar um programa que percorre vasos, decide o que fazer e avança.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "estrela": {
+    "kernel": [4, -4.5],
+    "jogo": [448, 384],
+    "cor": [250, 204, 21]
+  },
+  "final": {
+    "tick": 164,
+    "ships": {
+      "1": [-3.5074679851531982, 3.251434326171875],
+      "2": [6, 3],
+      "3": [-3.4997291564941406, -1.2277508974075317],
+      "4": [6, -3]
+    },
+    "turbo": {
+      "1": false,
+      "2": true,
+      "3": false,
+      "4": false
+    },
+    "stars": [[-3, 5], [4, -4.5], [0, 6]],
+    "progress": 0,
+    "sessions": {
+      "1": "running",
+      "2": "running",
+      "3": "running",
+      "4": "running"
+    },
+    "shown": {
+      "1": {
+        "replicas": 8,
+        "layer": 1,
+        "intents": 7
+      },
+      "2": {
+        "replicas": 8,
+        "layer": 2,
+        "intents": 1
+      },
+      "3": {
+        "replicas": 8,
+        "layer": 3,
+        "intents": 9
+      },
+      "4": {
+        "replicas": 8,
+        "layer": 4,
+        "intents": 0
+      }
+    },
+    "personal": {
+      "1": {
+        "camera": "quadro"
+      },
+      "2": {
+        "camera": "quadro"
+      },
+      "3": {
+        "camera": "quadro"
+      },
+      "4": {
+        "camera": "quadro"
+      }
+    },
+    "confirmations": {
+      "1": 163,
+      "2": 163,
+      "3": 163,
+      "4": 163
+    },
+    "errors": []
+  }
+}

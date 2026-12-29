@@ -1,0 +1,2125 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-canguru-e",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-canguru-e",
+    "title": "Avaliação reservada · Canguru E · 5º–6º anos",
+    "description": "Simulado autoral no formato do Canguru E, na linguagem do Inventor: 24 questões em 3 blocos, com figura, plano da prova e leitura pelo Zappy. Os pontos e a regra do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru E",
+      "invitation": "24 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 5º e 6º anos"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.canguru-e",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · Canguru E · 5º–6º anos",
+        "description": "Simulado autoral no formato do Canguru E, na linguagem do Inventor: 24 questões em 3 blocos, com figura, plano da prova e leitura pelo Zappy. Os pontos e a regra do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20",
+              "questao-21",
+              "questao-22",
+              "questao-23",
+              "questao-24"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Frações na reta numérica.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Troco com decimais.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Folha dobrada e furada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Intervalo de dias no calendário.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Simetria em relação a um eixo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Da vista de cima à vista de frente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Padrão de palitos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Ler um gráfico de colunas com escala.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Área por decomposição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Encaixar duas peças iguais.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Restos e ciclos num colar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Árvore de escolhas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Duas balanças em equilíbrio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Robô que repete a lista de ordens.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Escala de uma planta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: O cubo que tomba.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Garantir no pior caso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Verdade e mentira.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: O que não muda: o resto por 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Descobrir a regra da máquina e voltar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-21",
+            "statement": "Questão 21: Contar códigos pela soma dos algarismos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-22",
+            "statement": "Questão 22: Montagem pelas três vistas (mínimo).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-23",
+            "statement": "Questão 23: A menor diferença com cartões.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-24",
+            "statement": "Questão 24: Três caixas em barras.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 24 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão e a figura. Depois de responder, diga se conferiu ou se vai verificar depois. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. O relógio fica escondido, a não ser que você queira ver: a prova de verdade tem 100 minutos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Canguru E · 5º–6º anos",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na reta, cada inteiro está dividido em 4 partes iguais. O ponto P fica 3 marcas depois do 1. Que número P marca?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7/8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3/4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7/4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7/5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4/7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dividiu de 0 a 2 em 8 partes. O inteiro vai de 0 a 1: cada parte é 1/4.",
+                        "b": "Contou só as marcas depois do 1. Falta o inteiro que vai de 0 a 1.",
+                        "d": "Contou 5 tracinhos de 0 a 1, com as pontas. São 4 espaços: cada um vale 1/4.",
+                        "e": "Trocou as posições: são 7 partes andadas, cada uma de 1/4."
+                      },
+                      "explanation": "Cada inteiro tem 4 partes, então cada parte vale 1/4. Do 0 ao 1 são 4 quartos; mais 3 marcas depois do 1 dão 7 quartos: 7/4, que é 1 inteiro e 3/4."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O ponto P na reta",
+                      "description": "Uma reta numérica de 0 a 2. Entre 0 e 1 e entre 1 e 2 há 3 tracinhos, que dividem cada inteiro em 4 partes iguais. O ponto P está no 3º tracinho depois do 1.",
+                      "desenho": "ine-reta",
+                      "valores": {
+                        "partes": 4,
+                        "ate": 2,
+                        "depois": 3,
+                        "rotulo": "P"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-21",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-03:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 3,65"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 4,65"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 16,35"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 7,25"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 4,35"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Somou 75 e 60 centavos e esqueceu o vai-um: dão 1 real e 35 centavos.",
+                        "c": "R$ 16,35 é o que ele gastou. O troco é o que volta da nota.",
+                        "d": "Fez o troco só do caderno. Falta pagar a caneta.",
+                        "e": "Tirou 16 de 20 e copiou os 35 centavos. Os centavos também saem da nota."
+                      },
+                      "explanation": "Some por partes: 12 + 3 = 15 reais e 75 + 60 = 135 centavos, que são 1 real e 35 centavos. A compra deu R$ 16,35. De 16,35 até 17 faltam 65 centavos; de 17 até 20, mais 3 reais. Troco: R$ 3,65."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A compra e a nota",
+                      "description": "Duas etiquetas: caderno, R$ 12,75, e caneta, R$ 3,60. Ao lado, uma nota de 20 reais e a pergunta: troco?",
+                      "desenho": "ine-troco",
+                      "valores": {
+                        "itens": ["caderno", "caneta"],
+                        "precos": ["R$ 12,75", "R$ 3,60"],
+                        "nota": 20,
+                        "pergunta": "troco: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-23",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-06:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma folha foi dobrada ao meio duas vezes. Depois, a folha dobrada levou 2 furos. Quantos furos aparecem quando a folha é aberta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "16"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Esses são os furos da folha dobrada. Embaixo dela há outras camadas, também furadas.",
+                        "b": "Abriu uma dobra só. A folha tem 2 dobras.",
+                        "c": "Somou 2 furos a cada dobra aberta. Ao abrir, os furos dobram: 2, 4, 8.",
+                        "e": "16 furos pedem 3 dobras. A folha tem 2."
+                      },
+                      "explanation": "Abra uma dobra de cada vez. A dobra funciona como um espelho: cada furo aparece de novo do outro lado. Dobrada, a folha tem 2 furos. Aberta uma dobra, são 4. Aberta a outra, são 8. Confira pelas camadas: são 4 camadas com 2 furos cada, 4 × 2 = 8."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dobrar, dobrar e furar",
+                      "description": "Uma folha quadrada, dobrada ao meio e depois ao meio de novo. Na folha dobrada, 2 furos. Depois, a pergunta: ao abrir, quantos?",
+                      "desenho": "papel-dobrado",
+                      "valores": {
+                        "dobras": 2,
+                        "furos": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-10",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-11:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A feira de ciências vai de 27 de abril a 5 de maio, contando o primeiro e o último dia. Quantos dias dura a feira?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "22"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou os saltos de um dia para o outro. Contando o primeiro e o último dia, entra mais um.",
+                        "c": "Contou abril com 31 dias. Abril tem 30.",
+                        "d": "Fez 27 − 5. Os dias passam de um mês para o outro.",
+                        "e": "4 são só os dias de abril. Faltam os de maio."
+                      },
+                      "explanation": "Abril tem 30 dias. Em abril: 27, 28, 29 e 30, são 4 dias. Em maio: 1, 2, 3, 4 e 5, são 5 dias. A feira dura 4 + 5 = 9 dias."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O começo e o fim da feira",
+                      "description": "Duas folhas de calendário: 27 de abril, quando a feira começa, e 5 de maio, quando termina.",
+                      "desenho": "ine-feira",
+                      "valores": {
+                        "meses": ["abril", "maio"],
+                        "dias": [27, 5],
+                        "pergunta": "contando os dois dias: quantos dias?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-31",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-10:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na malha, a casinha é simétrica em relação à reta vertical tracejada, que passa pelo 5. Seu canto P está em (2, 4). Onde fica o canto correspondente?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "(7, 4)"
+                        },
+                        {
+                          "id": "b",
+                          "label": "(5, 4)"
+                        },
+                        {
+                          "id": "c",
+                          "label": "(11, 4)"
+                        },
+                        {
+                          "id": "d",
+                          "label": "(10, 4)"
+                        },
+                        {
+                          "id": "e",
+                          "label": "(8, 4)"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 5 ao 2. O canto fica tão longe da reta quanto P, do outro lado.",
+                        "b": "(5, 4) está em cima da reta. O canto fica do outro lado dela.",
+                        "c": "P está a 3 da reta; o canto também fica a 3 dela, não a 6.",
+                        "d": "Dobrou o 5. P não está no 0: está no 2, a 3 da reta."
+                      },
+                      "explanation": "P está no 2, a 3 casas da reta, que passa pelo 5. O canto correspondente fica a 3 casas do outro lado: 5 + 3 = 8. A altura não muda: (8, 4)."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A metade da casinha",
+                      "description": "Uma malha de 0 a 10 na horizontal e de 0 a 6 na vertical, com uma reta tracejada passando pelo 5. Só a metade esquerda da casinha está desenhada, com o canto P em (2, 4).",
+                      "desenho": "ine-espelho",
+                      "valores": {
+                        "eixo": 5,
+                        "metade": [[5, 1], [2, 1], [2, 4], [5, 6]],
+                        "ponto": [2, 4],
+                        "rotulo": "P"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-10",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-15:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na vista de cima, cada número diz quantos cubos há naquela pilha. Quantos quadrados aparecem na vista de frente da montagem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "12 são todos os cubos. De frente, uma pilha alta esconde a que está atrás dela.",
+                        "c": "Olhou só a fileira da frente. A de trás aparece onde é mais alta.",
+                        "d": "Olhou só a fileira de trás. A da frente aparece onde é mais alta.",
+                        "e": "Contou um quadrado por coluna. Cada coluna mostra a altura da sua pilha mais alta."
+                      },
+                      "explanation": "De frente, cada coluna mostra a sua pilha mais alta. 1ª coluna: 1 atrás e 3 na frente, aparecem 3. 2ª: 4 e 1, aparecem 4. 3ª: 2 e 1, aparecem 2. Total: 3 + 4 + 2 = 9."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A vista de cima com as alturas",
+                      "description": "Vista de cima com 3 colunas e 2 fileiras. Na fileira de trás, as pilhas têm 1, 4 e 2 cubos. Na fileira da frente, 3, 1 e 1. Uma seta mostra de onde se olha de frente.",
+                      "desenho": "ine-alturas",
+                      "valores": {
+                        "tras": [1, 4, 2],
+                        "frente": [3, 1, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-13",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-24:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com palitos, Dedé forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "80"
+                        },
+                        {
+                          "id": "b",
+                          "label": "64"
+                        },
+                        {
+                          "id": "c",
+                          "label": "70"
+                        },
+                        {
+                          "id": "d",
+                          "label": "61"
+                        },
+                        {
+                          "id": "e",
+                          "label": "40"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou 4 palitos para cada quadrado. Quadrados vizinhos dividem um palito.",
+                        "b": "Contou o primeiro quadrado duas vezes: com 4 + 3 × 20, são 21 quadrados.",
+                        "c": "Juntou 10 figuras de 2 quadrados, mas onde elas se encostam o palito é um só.",
+                        "e": "40 são só os palitos deitados. Faltam os 21 em pé."
+                      },
+                      "explanation": "Na tabela: 1 → 4, 2 → 7, 3 → 10. Cada quadrado novo pede mais 3 palitos. Comece com o palito em pé da ponta e some 3 por quadrado: 1 + 3 × 20 = 61. Conferindo com 3 quadrados: 1 + 9 = 10.\n\nEm símbolos: n quadrados: 3 × n + 1 palitos; 3 × 20 + 1 = 61"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Quadrados de palitos em fila",
+                      "description": "Três figuras de palitos: 1 quadrado com 4 palitos, 2 quadrados em fila com 7 e 3 quadrados em fila com 10.",
+                      "desenho": "ine-palitos",
+                      "valores": {
+                        "palitos": [4, 7, 10],
+                        "pergunta": "20 quadrados: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-09",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-11:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O gráfico mostra os pontos de quatro times numa gincana. Quantos pontos o time Azul fez a mais que o time Verde?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "44"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "28"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Contou as linhas da grade. Cada linha vale 4 pontos.",
+                        "c": "Somou os dois times. A pergunta é quanto um fez a mais.",
+                        "d": "Leu o Azul como 24, o número logo abaixo. Ele para no meio entre 24 e 32.",
+                        "e": "28 são os pontos do Azul. Falta tirar os do Verde."
+                      },
+                      "explanation": "Os números vão de 8 em 8 e cada linha vale 4. O Azul para no meio entre 24 e 32: 28. O Verde para no 16. A diferença é 28 − 16 = 12."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os pontos da gincana",
+                      "description": "Gráfico de colunas dos times Azul, Verde, Amarelo e Roxo. O eixo tem os números 0, 8, 16, 24 e 32, com uma linha a cada 4 pontos. Azul chega a 28, Verde a 16, Amarelo a 20 e Roxo a 24.",
+                      "desenho": "ine-colunas",
+                      "valores": {
+                        "nomes": ["Azul", "Verde", "Amarelo", "Roxo"],
+                        "pontos": [28, 16, 20, 24],
+                        "cores": ["azul", "verde", "amarela", "roxa"],
+                        "passo": 4,
+                        "rotulo": 8,
+                        "ate": 32,
+                        "legenda": "pontos"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-01",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-23:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O piso é um retângulo de 10 m por 8 m sem um canto de 4 m por 3 m. Qual é a área do piso?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "80 m²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "36 m²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "60 m²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "92 m²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "68 m²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "É a área do retângulo inteiro. O canto recortado não faz parte do piso.",
+                        "b": "36 m é o contorno, o perímetro. A área conta os quadrados de 1 m² de dentro.",
+                        "c": "Na parte da direita, usou 3 m de altura. Ela tem 8 − 3 = 5 m.",
+                        "d": "Somou o canto em vez de tirar."
+                      },
+                      "explanation": "Corte o piso em dois retângulos. O da esquerda tem 6 m por 8 m: 48 m². O da direita tem 4 m por 5 m: 20 m². Juntos: 68 m². Conferindo: o retângulo inteiro tem 80 m², e 80 − 12 = 68."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O piso em forma de L",
+                      "description": "Um retângulo de 10 metros de largura por 8 de altura, sem o canto de cima à direita, que mede 4 metros por 3. O canto recortado aparece tracejado.",
+                      "desenho": "ine-recorte",
+                      "valores": {
+                        "largura": 10,
+                        "altura": 8,
+                        "corte": [4, 3]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-26",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-17:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas peças iguais à da figura se encaixam, sem buraco e sem sobrepor, e formam um retângulo. Quantos quadradinhos medem os lados dele?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12 por 4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6 por 8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10 por 4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8 por 4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "20 por 2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Pôs as peças lado a lado sem encaixar. Sobram dois buracos nos cantos.",
+                        "b": "Empilhou as peças sem encaixar. 6 por 8 tem 48 quadradinhos, e as duas peças têm 40.",
+                        "d": "8 por 4 tem 32 quadradinhos. As duas peças juntas têm 40.",
+                        "e": "20 por 2 tem 40 quadradinhos, mas a peça tem 4 de altura: não cabe."
+                      },
+                      "explanation": "Conte uma peça: 6 × 4 = 24, menos o canto de 2 × 2 = 4, são 20. As duas têm 40 quadradinhos. Gire uma delas meia volta: a parte mais comprida de uma entra no canto vazio da outra. A altura continua 4, e o comprimento é 6 + 4 = 10. Confira: 10 × 4 = 40."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A peça",
+                      "description": "Uma peça de 6 quadradinhos de comprimento e 4 de altura, sem um canto de 2 por 2, em cima, à direita.",
+                      "desenho": "cp-recorte",
+                      "valores": {
+                        "colunas": 6,
+                        "linhas": 4,
+                        "corteColunas": 2,
+                        "corteLinhas": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-12",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-17:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um colar segue a ordem azul, azul, vermelha, amarela, verde, e repete. Quantas contas azuis há entre as 83 primeiras?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "34"
+                        },
+                        {
+                          "id": "b",
+                          "label": "32"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16"
+                        },
+                        {
+                          "id": "d",
+                          "label": "18"
+                        },
+                        {
+                          "id": "e",
+                          "label": "49"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Contou as 16 voltas inteiras e esqueceu as 3 contas que sobram: duas são azuis.",
+                        "c": "Contou uma azul por volta. Cada volta tem duas.",
+                        "d": "Contou uma azul por volta e as duas que sobram. Cada volta tem duas azuis.",
+                        "e": "49 são as contas que não são azuis."
+                      },
+                      "explanation": "Cada volta tem 5 contas, e 2 são azuis. 83 contas são 16 voltas inteiras (80 contas), e sobram 3: azul, azul, vermelha. Azuis: 16 × 2 + 2 = 34.\n\nEm símbolos: 83 = 16 × 5 + 3"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O começo do colar",
+                      "description": "As 10 primeiras contas do colar: azul, azul, vermelha, amarela, verde, e de novo azul, azul, vermelha, amarela, verde. Uma chave marca uma volta de 5 contas.",
+                      "desenho": "ine-colar",
+                      "valores": {
+                        "ordem": ["azul", "azul", "vermelha", "amarela", "verde"],
+                        "mostradas": 10,
+                        "pergunta": "azuis nas 83 primeiras: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-05",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-07:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma bandeira tem 3 listras. Há 4 cores, e duas listras vizinhas não podem ter a mesma cor. Quantas bandeiras diferentes dá para pintar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "64"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "36"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "64 conta também bandeiras com listras vizinhas da mesma cor.",
+                        "b": "Usou três cores diferentes. A 1ª e a 3ª podem ser iguais: não são vizinhas.",
+                        "c": "Pintou só duas listras. Falta a terceira.",
+                        "e": "Somou 4 + 3 + 3. Cada escolha se abre para todas as próximas: multiplica."
+                      },
+                      "explanation": "Faça a árvore. A 1ª listra tem 4 cores. Para cada uma, a do meio tem 3 (não repete a vizinha). Para cada uma dessas, a 3ª tem 3 (só não repete a do meio). 4 × 3 × 3 = 36."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A bandeira para pintar",
+                      "description": "Uma bandeira com 3 listras em branco, lado a lado. Ao lado, 4 cores: azul, amarela, verde e vermelha. Listras vizinhas têm cores diferentes.",
+                      "desenho": "ine-bandeira",
+                      "valores": {
+                        "listras": 3,
+                        "cores": ["azul", "amarela", "verde", "vermelha"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-14",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-05:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na balança 1, duas bolas e um cubo equilibram 48 g. Na balança 2, uma bola equilibra um cubo e mais 6 g. Quanto pesa uma bola?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12 g"
+                        },
+                        {
+                          "id": "b",
+                          "label": "18 g"
+                        },
+                        {
+                          "id": "c",
+                          "label": "24 g"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20 g"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6 g"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "12 g é o peso do cubo.",
+                        "c": "Dividiu 48 g pelas duas bolas e esqueceu o cubo.",
+                        "d": "Trocou as duas bolas, mas contou os 6 g uma vez só. Cada bola leva 6 g.",
+                        "e": "6 g é quanto a bola pesa a mais que o cubo."
+                      },
+                      "explanation": "Troque cada bola da balança 1 por um cubo e 6 g: ficam 3 cubos e 12 g, equilibrando 48 g. Então 3 cubos pesam 36 g, e cada cubo pesa 12 g. A bola pesa 12 + 6 = 18 g."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As duas balanças",
+                      "description": "Balança 1: duas bolas e um cubo de um lado, um peso de 48 gramas do outro. Balança 2: uma bola de um lado, um cubo e um peso de 6 gramas do outro.",
+                      "desenho": "ine-balancas",
+                      "valores": {
+                        "peso": 48,
+                        "extra": 6
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-08",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-12:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O robô segue as 3 ordens da lista e recomeça da primeira. Ele faz a lista inteira 7 vezes. Em que figura ele para?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "sol"
+                        },
+                        {
+                          "id": "b",
+                          "label": "lua"
+                        },
+                        {
+                          "id": "c",
+                          "label": "bola"
+                        },
+                        {
+                          "id": "d",
+                          "label": "nuvem"
+                        },
+                        {
+                          "id": "e",
+                          "label": "estrela"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "O sol é uma casa por onde ele passa no meio da 8ª lista. Ele para antes, no fim da 7ª.",
+                        "b": "Na lua ele está depois da 1ª lista, e de novo depois da 5ª. Faltam 2 listas.",
+                        "c": "Na bola ele está depois da 2ª lista, e de novo depois da 6ª. Falta mais uma.",
+                        "d": "Parou no meio da 7ª lista. Depois da nuvem, ele ainda vira e anda mais 1 casa."
+                      },
+                      "explanation": "Siga a lista e anote onde o robô para. Depois da 1ª vez, ele está na lua, olhando para baixo. Depois da 2ª, na bola, olhando para a esquerda. Depois da 3ª, na estrela, olhando para cima. Depois da 4ª, está de novo no começo, olhando para a direita. A cada 4 listas, tudo recomeça. 7 listas são 4 e mais 3: valem o mesmo que 3. Ele para na estrela.\n\nEm símbolos: 7 = 1 × 4 + 3"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O robô e a lista de ordens",
+                      "description": "Uma malha de 5 colunas e 3 fileiras. O robô está na 3ª coluna da fileira de cima e olha para a direita. O sol está na 2ª coluna da fileira de cima. Na fileira do meio, a estrela está na 2ª coluna e a lua, na 4ª. Na de baixo, a nuvem está na 2ª coluna e a bola, na 3ª. Ordens: 1, anda 1 casa; 2, vira à direita; 3, anda 1 casa.",
+                      "desenho": "robo-malha",
+                      "valores": {
+                        "colunas": 5,
+                        "linhas": 3,
+                        "robo": [2, 0],
+                        "olha": "direita",
+                        "formas": ["sol", "lua", "bola", "nuvem", "estrela"],
+                        "casas": [[1, 0], [3, 1], [2, 2], [1, 2], [1, 1]],
+                        "comandos": ["anda 1 casa", "vira à direita", "anda 1 casa"],
+                        "legenda": "o robô olha para a direita"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-28",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-16:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na planta, cada 2 cm valem 1 m. O quarto mede 8 cm por 6 cm na planta. Qual é a área do quarto de verdade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "48 m²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24 m²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12 m²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "96 m²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "14 m²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou as medidas da planta. Primeiro, passe cada lado para metros.",
+                        "b": "Dividiu a área por 2 uma vez só. Os dois lados ficam pela metade.",
+                        "d": "Multiplicou por 2. Na escala, 2 cm viram 1 m: o lado de verdade é a metade do número.",
+                        "e": "14 m é o contorno do quarto. A área multiplica os lados."
+                      },
+                      "explanation": "8 cm na planta são 4 m; 6 cm são 3 m. O quarto tem 4 m por 3 m: 4 × 3 = 12 m²."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A planta do quarto",
+                      "description": "A planta de um quarto retangular de 8 centímetros por 6 centímetros. Ao lado, a escala: 2 centímetros valem 1 metro.",
+                      "desenho": "ine-planta",
+                      "valores": {
+                        "largura": 8,
+                        "altura": 6,
+                        "escalaCm": 2,
+                        "escalaM": 1,
+                        "pergunta": "área real: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-04",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-intermediario-17:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A planificação vira um cubo, com a face A no chão. O cubo tomba 10 vezes, sempre para o mesmo lado. Que face fica no chão no fim?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "C"
+                        },
+                        {
+                          "id": "b",
+                          "label": "A"
+                        },
+                        {
+                          "id": "c",
+                          "label": "B"
+                        },
+                        {
+                          "id": "d",
+                          "label": "D"
+                        },
+                        {
+                          "id": "e",
+                          "label": "E"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "A face A volta ao chão a cada 4 tombos: 4, 8, 12. O 10 não está nessa lista.",
+                        "c": "B é vizinha da A no cubo. As vizinhas só vão ao chão com número ímpar de tombos.",
+                        "d": "D encosta na A quando o cubo fecha. Ela só pode ir ao chão com 9 ou 11 tombos, não com 10.",
+                        "e": "E também é vizinha da A quando o cubo fecha. Com 10 tombos, o chão não é uma vizinha."
+                      },
+                      "explanation": "Na fila A, B, C, D, a face oposta à A é a C: há uma face entre elas. Quando o cubo tomba para o mesmo lado, o chão é uma vizinha, depois a oposta, depois outra vizinha, e então a A de novo: um ciclo de 4. 10 tombos são 2 voltas de 4 e mais 2. Dois tombos depois da A, o chão é a C.\n\nEm símbolos: 10 = 2 × 4 + 2"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A planificação do cubo",
+                      "description": "Seis quadrados em cruz. Na fileira do meio, da esquerda para a direita: A, B, C e D. O E está em cima do B, e o F está embaixo do B.",
+                      "desenho": "cop-planificacao",
+                      "valores": {
+                        "casas": [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]],
+                        "numeros": ["E", "A", "B", "C", "D", "F"],
+                        "legenda": "dobre nas linhas e feche o cubo"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-13",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-25:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa caixa fechada há 5 lápis vermelhos, 7 azuis e 9 verdes. Sem olhar, quantos é preciso tirar, no mínimo, para garantir um de cada cor?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "21"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "17"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Com sorte, 3 bastam. Garantir é pensar no azar.",
+                        "b": "21 garante, mas dá com menos.",
+                        "c": "Com 10, podem sair 9 verdes e 1 azul: falta o vermelho.",
+                        "e": "Pensou no azar com as cores menores. O pior é sair antes 9 verdes e 7 azuis."
+                      },
+                      "explanation": "No pior caso, saem primeiro as cores com mais lápis: 9 verdes e 7 azuis, 16 lápis sem nenhum vermelho. O próximo só pode ser vermelho. Com 17 está garantido."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A caixa de lápis",
+                      "description": "Uma caixa fechada. Ao lado: 5 lápis vermelhos, 7 azuis e 9 verdes.",
+                      "desenho": "ine-caixa",
+                      "valores": {
+                        "nomes": ["vermelhos", "azuis", "verdes"],
+                        "cores": ["vermelha", "azul", "verde"],
+                        "quantos": [5, 7, 9],
+                        "pergunta": "um de cada cor: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-15",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-09:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na ilha, cada um sempre diz a verdade ou sempre mente. Debinha diz: “Dedé mente”. Dedé diz: “Júlio mente”. Júlio diz: “Debinha e Dedé mentem”. Quem diz a verdade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Só Debinha"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Só Dedé"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Só Júlio"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Debinha e Júlio"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Ninguém"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Se só Debinha dissesse a verdade, Júlio mentiria, e Dedé, ao dizer “Júlio mente”, diria a verdade.",
+                        "c": "Se só Júlio dissesse a verdade, Dedé mentiria, e Debinha, ao dizer “Dedé mente”, diria a verdade.",
+                        "d": "Júlio diz que Debinha mente. Os dois não podem dizer a verdade juntos.",
+                        "e": "Se todos mentissem, “Dedé mente” seria verdade, e Debinha não mentiria."
+                      },
+                      "explanation": "Teste Debinha. Se ela diz a verdade, Dedé mente; então Júlio diz a verdade, mas Júlio diz que Debinha mente: não dá. Então Debinha mente, Dedé diz a verdade e Júlio mente. Confira Júlio: não é verdade que Debinha e Dedé mentem, então ele mente mesmo. Só Dedé."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O que cada um diz",
+                      "description": "Três moradores da ilha. Debinha diz: Dedé mente. Dedé diz: Júlio mente. Júlio diz: Debinha e Dedé mentem.",
+                      "desenho": "ine-ilha",
+                      "valores": {
+                        "nomes": ["Debinha", "Dedé", "Júlio"],
+                        "falas": ["Dedé mente.", "Júlio mente.", "Debinha e Dedé mentem."]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-17",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-avancado-07:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "45"
+                        },
+                        {
+                          "id": "b",
+                          "label": "32"
+                        },
+                        {
+                          "id": "c",
+                          "label": "33"
+                        },
+                        {
+                          "id": "d",
+                          "label": "50"
+                        },
+                        {
+                          "id": "e",
+                          "label": "40"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Cada corte tira 1 pedaço e põe 4: são 3 a mais, não 4.",
+                        "b": "Contou 4 pedaços por corte, mas o pedaço cortado deixa de existir.",
+                        "c": "Contou 3 por corte e esqueceu a folha do começo: os totais são 1, 4, 7, 10…",
+                        "d": "Os totais vão de 3 em 3 a partir de 1: 49 e depois 52. O 50 fica de fora."
+                      },
+                      "explanation": "Conte os primeiros: 1 pedaço, depois 4, 7, 10… Cada corte some com 1 pedaço e cria 4: são 3 a mais. Então o total, dividido por 3, sempre deixa resto 1. 40 é 39 + 1 e dá certo: 13 cortes. Os outros não deixam resto 1.\n\nEm símbolos: pedaços = 1 + 3 × cortes; 40 = 1 + 3 × 13"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A folha cortada em 4",
+                      "description": "Uma folha inteira. Depois de 1 corte, ela vira 4 pedaços. No 2º corte, um desses pedaços vira 4.",
+                      "desenho": "ine-cortes",
+                      "valores": {
+                        "rotulos": ["começo", "1 corte", "2 cortes"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-18",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-08:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A máquina multiplica por um número e depois soma outro, sempre os mesmos. Veja a tabela. Que número entrou para sair 61?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "184"
+                        },
+                        {
+                          "id": "b",
+                          "label": "56"
+                        },
+                        {
+                          "id": "c",
+                          "label": "20"
+                        },
+                        {
+                          "id": "d",
+                          "label": "33"
+                        },
+                        {
+                          "id": "e",
+                          "label": "42"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Pôs o 61 para entrar: 3 × 61 + 1. O 61 é o número que saiu.",
+                        "b": "Viu o 2 virar 7 e achou que a máquina só soma 5. Com o 5 sairia 10, e saiu 16.",
+                        "d": "33 é quanto a saída subiu, de 28 para 61. Na entrada, isso vale 33 ÷ 3 = 11 a mais que 9.",
+                        "e": "Viu o 9 virar 28 e achou que a máquina só soma 19. Com o 2 sairia 21, e saiu 7."
+                      },
+                      "explanation": "Compare duas colunas: a entrada sobe de 2 para 5, 3 a mais; a saída sobe de 7 para 16, 9 a mais. Cada 1 na entrada vale 3 na saída: a máquina multiplica por 3. Com o 2, isso dá 6, e saiu 7: ela soma 1. Agora volte do 61: tire 1 e fica 60; divida por 3 e dá 20.\n\nEm símbolos: 3 × 20 + 1 = 61"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A máquina e a tabela",
+                      "description": "Uma máquina com uma entrada e uma saída. A tabela: entra 2, sai 7; entra 5, sai 16; entra 9, sai 28; entra um número desconhecido, sai 61.",
+                      "desenho": "arb-maquina",
+                      "valores": {
+                        "entradas": [2, 5, 9, "?"],
+                        "saidas": [7, 16, 28, 61]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-27",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-intermediario-12:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cadeado tem 3 rodas, cada uma de 0 a 9. Debinha só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "28"
+                        },
+                        {
+                          "id": "b",
+                          "label": "21"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7"
+                        },
+                        {
+                          "id": "d",
+                          "label": "18"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Deixou de fora os códigos que começam com 0, como 015. No cadeado eles valem.",
+                        "c": "Contou cada grupo de algarismos uma vez. 015 e 510 são códigos diferentes.",
+                        "d": "Contou só códigos com algarismos diferentes. 222 e 033 também somam 6.",
+                        "e": "Deixou de fora os códigos com algum zero, como 006 e 105."
+                      },
+                      "explanation": "Organize pelo 1º algarismo. Se é 0, os outros dois somam 6: 7 jeitos (06, 15, 24, 33, 42, 51, 60). Se é 1, somam 5: 6 jeitos. Depois vêm 5, 4, 3, 2 e 1 jeito. Total: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O cadeado de três rodas",
+                      "description": "Um cadeado com 3 rodas de algarismos, cada uma de 0 a 9, todas com um ponto de interrogação. Embaixo: soma 6.",
+                      "desenho": "ine-cadeado",
+                      "valores": {
+                        "rodas": 3,
+                        "soma": 6,
+                        "faixa": "0 a 9"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-19",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-05:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As três vistas mostram uma montagem de cubos iguais. A vista de cima tem 6 quadrados. No mínimo, quantos cubos a montagem tem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "11"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "14 é o máximo: o maior número de cubos que mostra as mesmas vistas.",
+                        "b": "8 são os quadrados da vista de frente. Cada casa da vista de cima tem pelo menos um cubo.",
+                        "c": "Repetiu a vista de frente nas duas fileiras. A da frente só chega a 2 de altura.",
+                        "d": "6 são as casas da vista de cima. A frente e o lado pedem pilhas mais altas."
+                      },
+                      "explanation": "Cada uma das 6 casas tem pelo menos 1 cubo. A fileira de trás precisa chegar a 3, e as colunas das pontas também: ponha 3 cubos atrás, nas duas pontas. A coluna do meio pede 2, e a fileira da frente também: ponha 2 na frente, no meio. O resto fica com 1: 3 + 3 + 2 + 1 + 1 + 1 = 11."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As três vistas da montagem",
+                      "description": "Vista de cima: 3 colunas e 2 fileiras, as 6 casas ocupadas. Vista de frente: colunas de 3, 2 e 3 cubos. Vista da direita: a fileira da frente com 2 cubos de altura e a de trás com 3.",
+                      "desenho": "ine-vistas",
+                      "valores": {
+                        "cima": [[1, 1, 1], [1, 1, 1]],
+                        "frente": [3, 2, 3],
+                        "direita": [2, 3]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-13",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-avancado-20:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.22"
+                },
+                "criterionKeys": ["questao-22"],
+                "assets": []
+              },
+              {
+                "key": "questao-23",
+                "title": "Questão 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Use quatro dos cinco cartões para formar dois números de dois algarismos. Qual é a menor diferença possível entre os dois números?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "13"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "5 é 41 − 36. Com o 8 no lugar do 6, o número menor cresce e chega mais perto.",
+                        "c": "13 é 61 − 48. As dezenas 6 e 4 estão longe. Procure duas dezenas vizinhas.",
+                        "d": "1 é a diferença entre os cartões 3 e 4. Falta olhar também as unidades.",
+                        "e": "8 é 46 − 38. Troque a unidade do número maior por uma menor."
+                      },
+                      "explanation": "Dois números ficam perto quando as dezenas são vizinhas. Aqui, só o 3 e o 4 são vizinhos. O número maior começa com 4 e deve ser o menor possível: 41. O número menor começa com 3 e deve ser o maior possível: 38. A diferença é 41 − 38 = 3."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os cinco cartões",
+                      "description": "Cinco cartões com os números 1, 3, 4, 6 e 8. Embaixo, quatro casas vazias. Legenda: dois números de dois algarismos.",
+                      "desenho": "cp-cartas",
+                      "valores": {
+                        "cartas": [1, 3, 4, 6, 8],
+                        "vazias": 4,
+                        "legenda": "dois números de dois algarismos"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-07",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-06:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.23"
+                },
+                "criterionKeys": ["questao-23"],
+                "assets": []
+              },
+              {
+                "key": "questao-24",
+                "title": "Questão 24",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 75 figurinhas. A segunda tem o dobro da primeira, e a terceira tem 5 a mais que a segunda. Quantas há na terceira?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "28"
+                        },
+                        {
+                          "id": "c",
+                          "label": "33"
+                        },
+                        {
+                          "id": "d",
+                          "label": "35"
+                        },
+                        {
+                          "id": "e",
+                          "label": "25"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "14 é a primeira caixa.",
+                        "b": "28 é a segunda caixa. A terceira tem 5 a mais.",
+                        "d": "Repartiu 75 em 5 barras sem tirar os 5 do pedaço a mais: cada barra vale 14, não 15.",
+                        "e": "Repartiu 75 em três partes iguais. As caixas são diferentes."
+                      },
+                      "explanation": "Nas barras, a 1ª caixa é 1 barra, a 2ª são 2 barras e a 3ª são 2 barras e mais 5. Tire os 5: sobram 70 para 5 barras iguais, 14 cada. A 3ª tem 14 + 14 + 5 = 33."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As três caixas em barras",
+                      "description": "Três linhas de barras iguais: a 1ª caixa com 1 barra, a 2ª com 2 e a 3ª com 2 barras e mais um pedaço de 5. Uma chave junta as três: 75.",
+                      "desenho": "ine-caixas",
+                      "valores": {
+                        "nomes": ["1ª", "2ª", "3ª"],
+                        "partes": [1, 2, 2],
+                        "extra": 5,
+                        "total": 75
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-08",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-12:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-e.v2.24"
+                },
+                "criterionKeys": ["questao-24"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.canguru-e",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "inventor-aula-01",
+            "inventor-aula-04",
+            "inventor-aula-05",
+            "inventor-aula-07",
+            "inventor-aula-08",
+            "inventor-aula-09",
+            "inventor-aula-10",
+            "inventor-aula-12",
+            "inventor-aula-13",
+            "inventor-aula-14",
+            "inventor-aula-15",
+            "inventor-aula-17",
+            "inventor-aula-18",
+            "inventor-aula-19",
+            "inventor-aula-21",
+            "inventor-aula-23",
+            "inventor-aula-26",
+            "inventor-aula-27",
+            "inventor-aula-28",
+            "inventor-aula-31"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    }
+  ]
+}

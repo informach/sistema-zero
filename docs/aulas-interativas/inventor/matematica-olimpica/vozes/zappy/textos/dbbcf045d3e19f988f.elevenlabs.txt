@@ -1,0 +1,1 @@
+[engaging, conversational voice] Numa base de 2 por 2, a vista de frente mostra alturas 2 e 2. A vista de lado também. Qual é o menor número de cubos que dá essas vistas?

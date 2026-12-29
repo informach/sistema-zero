@@ -1,0 +1,4 @@
+ALTER TABLE "members"."studio_game_marks" DROP CONSTRAINT "studio_game_marks_tool_check";--> statement-breakpoint
+ALTER TABLE "members"."studio_game_marks" DROP CONSTRAINT "studio_game_marks_name_check";--> statement-breakpoint
+ALTER TABLE "members"."studio_game_marks" ADD CONSTRAINT "studio_game_marks_tool_check" CHECK ("members"."studio_game_marks"."tool" in ('studio', 'pinta', 'molda', 'pensa'));--> statement-breakpoint
+ALTER TABLE "members"."studio_game_marks" ADD CONSTRAINT "studio_game_marks_name_check" CHECK (char_length("members"."studio_game_marks"."name") between 1 and 200 and ("members"."studio_game_marks"."kind" <> 'rename' or char_length("members"."studio_game_marks"."name") <= 120));

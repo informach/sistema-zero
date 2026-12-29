@@ -810,17 +810,13 @@ try {
     assert.doesNotMatch(await page.locator('body').innerText(), /Novos cadastros até/)
   }
 
-  // A página pública do programa é indexada e leva o adulto à seção Embaixador de Meu perfil.
+  // A página pública do programa é indexada e leva o adulto à seção Embaixador da Conta do Família.
   const programa = await page.goto(`${origin}/kids/embaixadores`)
   assert.equal(programa?.status(), 200, 'programa: status')
   assert.equal(await page.locator('meta[name="robots"]').count(), 0, 'programa: indexada')
   assert.equal(
-    await page.getByRole('link', { name: 'Entrar no app adulto' }).getAttribute('href'),
-    'https://comunidade.qa.local/perfil#embaixador',
-  )
-  assert.equal(
-    await page.getByRole('link', { name: 'Entrar na Área dos pais' }).getAttribute('href'),
-    'https://kids.qa.local/pais/conta#embaixador',
+    await page.getByRole('link', { name: 'Entrar no Sistema Zero Família' }).getAttribute('href'),
+    'https://comunidade.qa.local/conta#embaixador',
   )
 
   assert.deepEqual(errors, [], 'page errors')

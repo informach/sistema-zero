@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { kidsJourneyTestTarget } from '../db/kids-journey-database'
+import {
+  kidsJourneyTestTarget,
+  waitForKidsJourneyTestDatabaseDisconnect,
+} from '../db/kids-journey-database'
 
 describe('Kids journey disposable database contract', () => {
   test('accepts only explicit local PostgreSQL and a kids_journey_* name', () => {
@@ -20,5 +23,12 @@ describe('Kids journey disposable database contract', () => {
       '',
     ])
       expect(() => kidsJourneyTestTarget(target)).toThrow()
+  })
+  test('disconnect observation refuses remote or generic targets before connecting', async () => {
+    for (const target of [
+      'postgres://user:pass@example.com/kids_journey_review',
+      'postgres://user:pass@localhost/sistemazero',
+    ])
+      await expect(waitForKidsJourneyTestDatabaseDisconnect(target)).rejects.toThrow()
   })
 })

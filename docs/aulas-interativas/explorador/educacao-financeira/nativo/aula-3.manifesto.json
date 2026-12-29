@@ -1,0 +1,195 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-3",
+  "title": "Escolher e anotar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nEscolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que entrou e o que saiu\n\nFazer um orçamento simples: anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Na chuva, Debinha pensou no que protege agora e no que pode esperar. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Está chovendo. Leve cada cartão para o seu grupo.",
+                "hints": ["O que impede a roupa de molhar?", "Pense no que o time usa no treino."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 5,
+                  "depois": "Saiu o sol. O time vai treinar, e a bola furou. O que faz falta agora?",
+                  "leituras": [
+                    "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
+                    "Uma bola ou Uma capa."
+                  ],
+                  "figura": "rain",
+                  "consulta": "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Bola nova", "Capa de chuva"],
+                    "destinos": ["Protege da chuva", "Pode esperar"],
+                    "figuras": ["ball", "coat"]
+                  },
+                  "respostas": ["Uma bola", "Uma capa"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 5,
+                  "inicio": [1, 0],
+                  "fim": 0,
+                  "ajuste": "A promoção muda o preço. Veja se muda o que protege Debinha.",
+                  "tente": "A capa resolveu a chuva. O que mudou no treino?",
+                  "explanation": "Na chuva, a bola podia esperar. No treino, ela faz falta. O que vem primeiro muda quando a situação muda."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dedé anotou o que entrou e o que saiu. Toque numa ficha do saldo para passar aos gastos. Outro toque traz a ficha de volta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque nas fichas que pagam o lanche e o suco.",
+                "hints": [
+                  "Uma compra de cada vez. Leia o preço de cada uma.",
+                  "Compare o saldo com o preço do caderno."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 6,
+                  "depois": "Com o saldo, dá para comprar um caderno de 4 fichas?",
+                  "leituras": [
+                    "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do outro, Gastos.",
+                    "Sim, sobra 1 ou Não, falta 1."
+                  ],
+                  "figura": "wallet",
+                  "consulta": "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2.",
+                  "painel": {
+                    "tipo": "moedas",
+                    "total": 8,
+                    "lados": ["Saldo", "Gastos"]
+                  },
+                  "respostas": ["Sim, sobra 1", "Não, falta 1"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 6,
+                  "inicio": [5],
+                  "fim": 1,
+                  "ajuste": "As duas compras contam. Junte o lanche e o suco nos gastos.",
+                  "tente": "Os gastos já foram pagos. Compare o saldo com o preço do caderno.",
+                  "explanation": "Saíram cinco das oito fichas. Restaram três e o caderno custa quatro. Falta uma."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "Dedé anotou a receita, que é o que entra, e a despesa, que é o que sai. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dê o nome certo a cada coisa do passeio.",
+                "hints": [
+                  "O que entra é receita. O que sai é despesa.",
+                  "Saldo é o que fica na carteira."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 41,
+                  "depois": "Dedé já tem uma mochila boa e quer outra, com luzinha. Isso é…",
+                  "leituras": [
+                    "Receita é o que entra. Despesa é o que sai. Saldo é o que fica. Cartões. Fichas da avó, Lanche do passeio, O que ficou na carteira. Grupos. Saldo, Receita, Despesa.",
+                    "Um desejo ou Uma necessidade."
+                  ],
+                  "figura": "paper",
+                  "consulta": "Receita é o que entra. Despesa é o que sai. Saldo é o que fica.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Fichas da avó", "Lanche do passeio", "O que ficou na carteira"],
+                    "destinos": ["Saldo", "Receita", "Despesa"],
+                    "figuras": ["coin", "bread", "wallet"]
+                  },
+                  "respostas": ["Um desejo", "Uma necessidade"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 41,
+                  "inicio": [1, 2, 0],
+                  "fim": 0,
+                  "ajuste": "Pergunte de cada cartão: entrou, saiu ou ficou?",
+                  "tente": "A mochila dele ainda serve. A nova faz falta agora ou pode esperar?",
+                  "explanation": "A mochila nova é um desejo: dá para querer e esperar. Necessidade é o que faz falta agora."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que importa nesta escolha?",
+      "objective": "Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a escolha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que entrou e o que saiu",
+      "objective": "Fazer um orçamento simples: anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolha segundo a necessidade e confira as entradas e saídas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

@@ -61,9 +61,7 @@ for (const kind of ['box', 'cylinder'] as const) {
           mimeType: 'application/json',
           buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
         })
-        await page
-          .getByRole('button', { name: COPY.a11y.assetCard(source.name, 'Modelo'), exact: true })
-          .click()
+        await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
         const canvas = page.locator(
           `canvas[aria-label="${COPY.scene.viewport}"], canvas[aria-label="${COPY.scene.componentViewport}"]`,
         )

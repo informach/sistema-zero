@@ -8,7 +8,7 @@ Testes, builds, navegação automatizada e processamento pesado somente no GitHu
 
 ## Prioridade e estado
 
-1. **Salvamento adiado até concluir objetivos e desempenho, por decisão da dona em 05/12:**
+1. **Salvamento adiado até concluir objetivos e desempenho, por decisão da Helena em 05/12:**
    a saída pelo menu perdeu animação/mensagem e renomeação; a família já refez. Projeto atual e
    evidências preservados privadamente. Retomar a reprodução depois desta entrega. Lentidão
    contribuir para sair antes de salvar continua sendo hipótese, não causa confirmada.
@@ -43,14 +43,14 @@ Testes, builds, navegação automatizada e processamento pesado somente no GitHu
 
 ## Método e provas
 
-- [ ] Capturar a versão publicada de cada serviço/runtime antes de otimizar.
+- [x] Capturar a versão publicada de cada serviço/runtime antes de otimizar; recibos privados preservados.
 - [x] Perfil inicial executado no GitHub com projeto oficial sem dados do aluno, separando
   navegador, documento, jogo pronto e passos. Evidência:
   [47550560264](https://github.com/informach/sistema-zero/actions/runs/47550560264).
   O workflow temporário `Aulas — perfil de desempenho` e `jardim-perfil.ts` estão no ramo
   `diagnose/jardim-saida-20261205`, não em main. Para uma nova candidata, portar o ensaio para
   o ramo dessa candidata e executá-lo lá; não presumir um comando disponível em main.
-  A qualificação permanente da imagem está em preparação na PR 331 e ainda precisa ser integrada.
+  A qualificação exata da imagem foi integrada na PR 331 e publicada; ver o registro final abaixo.
 - [ ] Medir frio/quente e repetir o antes/depois no mesmo ambiente e cenário. Três amostras
   identificam fases; percentis de aceite precisam de amostra maior, no mínimo 20 execuções.
 - [ ] Medir clique → feedback, clique → editor/página utilizável, verificar → resposta e resposta
@@ -59,7 +59,8 @@ Testes, builds, navegação automatizada e processamento pesado somente no GitHu
   bytes, memória, tentativas/falhas e preservação de veredictos/arquivos. Uma causa por commit.
 - [ ] Incluir rede/CPU limitadas nos testes remotos, identificando a simulação; conferir com
   aparelhos atendidos quando disponíveis, sem apresentar emulação como prova de hardware real.
-- [ ] Publicar correções independentes após a qualificação; acompanhar logs, erros e latência.
+- [x] Publicar esta entrega independente após a qualificação; conferir recibos, objetivos e latência.
+  Acompanhar desempenho contínuo e os limites de primeira execução/abertura ainda abertos.
 
 ## Critério de aceite permanente
 
@@ -89,23 +90,69 @@ Uma etapa que não atingir a meta fica explicitamente aberta; não apagar valida
 Nenhuma otimização será declarada concluída apenas por análise estática ou troca de mensagens de
 carregamento. Preservação de dados e funcionalidade continua sendo condição do aceite.
 
-## Atualização operacional — 05/12, após a decisão de prioridade
+## Primeira entrega publicada — histórico de 05/12/2026
 
-- Relato de lentidão originou-se no computador de uma criança. Processos locais antigos não
-  explicam esse relato; sua limpeza não é evidência de correção de desempenho do produto.
-- Objetivos: Farol publicado e conferido nos quatro destinos; Jardim 3D publicado com CI completo
-  e ensaio oficial preservado 6/6. Nenhum progresso foi concluído pela manutenção.
-- Perfil GitHub: execução atual de cinco objetivos 3D leva aproximadamente 53–55 s;
-  início de browser quente ~0,12 s, cada mundo pronto ~3,3 s, restante em navegação e ações.
-- Experimento com três mundos foi recusado por reprovar projeto correto. Dois mundos com menor
-  rasterização mediram ~33–37 s, mas ainda dependem de qualificação exata antes de publicação.
-- A matriz identificou um caso `sem-guarda` que também passa no executor anterior. A testemunha
-  falha nos dois: não atribuir o comportamento à otimização nem alterar silenciosamente a régua.
-- Livro: amostra inicial controlada, PDF oficial de ~1,9 MB, primeira textura 6.516 ms vs. 5.833 ms
-  ao reduzir rasterização base; não é medição da rede real de uma família nem aceite de produção.
-- Navegação: o cliente descartava `sectionProgress` confirmado na resposta e aguardava refresh.
-  A candidata usa o recibo da mesma revisão e mesmas seções, conservando revisão nova, mudança de
-  perfil e abertura da professora. Testes específicos antes: falha testemunhada; após: aprovados.
-  A implantação dessa candidata ainda está pendente e não acelera por si só o executor 3D.
+- Relato veio do computador de uma criança: limpeza de processos locais não explica a lentidão remota.
+- PR 331 integrada; fonte de produção `c2daf84abfe12b1d2a76958e01c0cf344b55c596`. CI final
+  `47565720937`, imagem `47565222167`, livro `47565736087`, todos aprovados.
+- Onda `47571187667`: Members/Auth/Admin/Kids/Comunidade publicados e predecessores retirados.
+  Executor publicado primeiro em staging (`47571208371`) e depois produção (`47572211744`), mesma
+  imagem imutável e configurações Python/bindings preservados. Credencial temporária removida.
+- Objetivos em produção: Gamerzinho **6/6** duas vezes pela rota normal; Jeffrey **9/9**. Ensaios
+  administrativos não persistentes, sem substituir projetos ou conceder progresso/recompensas.
+- Cache: apenas salvar novamente causava outra execução. Antes, **55.811/50.242 ms**; depois,
+  **50.705/185 ms**, 6/6 em ambas. No projeto 2D de Jeffrey, **29.214/328 ms**, 9/9 em ambas.
+  Compilação validada e cópia capturada determinam a identidade;
+  código/regras/perfil continuam invalidando o resultado. Prazo de dez minutos, até 200 resultados.
+- Executor: uma cena por vez. Comparação final alternada, quatro pares: **48.028 → 44.851 ms**.
+  Vinte candidatas corretas: mediana **44.654,5 ms**, p95 **45.619 ms**. Concorrência de mundos foi
+  recusada; o caso `sem-guarda` já passa na régua anterior e permanece uma limitação separada.
+- Livro: base mais leve, alta resolução mantida; 18 leituras/viradas/tela cheia aprovadas nas três
+  simulações, incluindo as duas páginas novas a 3072 px em retina. Não é prova em aparelhos reais.
+- Navegação publicada: usa progresso já persistido da resposta, associado às props confirmadas pelo
+  React e à revisão/sequência atuais. A leitura posterior continua autoritativa e a professora
+  mantém a abertura das partes ao vivo.
+- Código nas duas stagings. A implantação dos aplicativos da staging segue dependente do CI da
+  outra frente; o backend ainda `61c448e4…` não recebeu esta entrega. Na rota da aula, o ensaio
+  privilegiado respondeu 500 antes da execução. O componente remoto foi conferido separadamente
+  com as regras publicadas e o projeto preservado: cinco objetivos nativos aprovados. Não confundir
+  essa prova com aceite integral do aplicativo da staging.
 
-Salvamento permanece documentado separadamente em `docs/qa/2026-12-05-jardim-3d.md`.
+## Segunda entrega publicada — estado atual
+
+- [x] PR 333 integrada em main `1425773742b0b7d21ace6f3e4cbb95f06803ac14`, árvore idêntica ao
+  head qualificado `8f64ea6e…`; CI completo `47582687355` e plano `47582687363` aprovados.
+- [x] Dois processos isolados somente no clássico sem captura com navegação 3D. Mesmos objetivos,
+  relógios e observações. Imagem `47580191294`: 20 corretos, três renomeados, nove negativos;
+  quatro pares, mediana **45.198 → 29.887,5 ms**. Outras doze execuções de Ilha/Moedas 3D passaram
+  em `47586937002`. O executor menor, 2D, Pro e capturas conservam suas políticas.
+- [x] Livro desenha sob demanda e repousa depois das animações. Edge/Windows remoto, duas escalas:
+  seis leituras completas e zero quadros em repouso na candidata (`47582682205`); cinco testemunhas
+  antigas completas e uma falha preservada. Câmera, luzes e virada reais conferidas em `47584295043`.
+- [x] Runtime qualificado publicado staging→produção (`47587767486`/`47588590129`), mesma imagem
+  imutável nas duas classes, rollout/variáveis/bindings conferidos. Credencial temporária removida.
+- [x] Admin/Kids/Comunidade publicados (`47589631694`), SUCCESS em `1425773742…`, predecessores
+  REMOVED. Members/Auth permanecem em `c2daf84a…`; esta segunda onda não mudou o backend.
+- [x] Rota normal de produção, ensaio administrativo sem persistência: Jardim **6/6**, primeira
+  **31.637 ms**, repetição **181 ms**; Jeffrey **9/9**, primeira **29.304 ms**, repetição **231 ms**.
+  Projetos preservados; nenhum progresso ou recompensa concedido pelo ensaio.
+- [x] Código integrado nas duas stagings preservando outras frentes: runtime `f7cac71985` local /
+  `eeb80f25ed` remota; livro `35cb8e0f37` local / `f519fa2b30` remota. Main é ancestral da remota
+  após `51b87d8aba`. Não confundir integração de código e runtime com implantação dos aplicativos
+  de staging da outra frente. Prova de componente de staging: **5/5**, **35.260 ms**.
+- [x] Documentação atualizada com medições e limites. Meta de primeira verificação, abertura
+  utilizável real e p95 continuam em aberto. Salvamento permanece adiado por decisão da Helena.
+
+## Próximas pendências de desempenho
+
+1. Reduzir as primeiras verificações: **31,6 s no 3D** ainda não atende à meta de 15 s;
+   a primeira conferência 2D de Moedas também custou **29,3 s**. Reaproveitamento não resolve esse custo.
+2. Medir e otimizar abertura utilizável do Estúdio, livro e interações com condições de rede/CPU
+   identificadas. Metas de 5/2 s e feedback de 150/300 ms ainda não estão comprovadas integralmente.
+3. Acompanhar p95 e falhas reais; manter a exigência de desempenho a cada promoção. Não extrapolar
+   amostras sintéticas pequenas para todos os aparelhos e redes das famílias.
+4. Retomar o salvamento somente na próxima avaliação combinada: a lentidão é hipótese contributiva,
+   não causa comprovada. Registro específico em `docs/qa/2026-12-05-jardim-3d.md`.
+
+Detalhes, limites e recibos em `docs/qa/2026-12-05-aulas-desempenho.md`. Os itens de medição acima
+continuam abertos deliberadamente; esta publicação não encerra toda a investigação de desempenho.

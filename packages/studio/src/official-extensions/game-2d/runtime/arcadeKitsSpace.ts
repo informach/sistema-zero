@@ -23,7 +23,8 @@ export const gameTwoDArcadeSpaceRuntime = `  // ---- Kit "Nave & Asteroides" (v0
     // referência) caber na largura da caixa — assim ela fica proporcional aos
     // outros objetos (não estoura a própria caixa) e a colisão bate com o visual.
     var s = (sprite.w || 54) / 96;
-    var oy = -17; // desloca o desenho de referência p/ centralizar na caixa
+    // desloca o desenho de referência p/ centralizar na caixa
+    var oy = -17;
     var flame = 22 + Math.sin(now() * 0.015) * 5;
     ctx.save();
     ctx.translate(cx, cy);
@@ -147,7 +148,7 @@ export const gameTwoDArcadeSpaceRuntime = `  // ---- Kit "Nave & Asteroides" (v0
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_resumeCtx()) return;
       var osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = 'square';
       var t = ctx.currentTime;
@@ -164,7 +165,7 @@ export const gameTwoDArcadeSpaceRuntime = `  // ---- Kit "Nave & Asteroides" (v0
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_resumeCtx()) return;
       var dur = 0.3;
       var rate = ctx.sampleRate || 44100;
       var len = Math.floor(rate * dur);

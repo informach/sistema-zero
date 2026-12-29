@@ -185,12 +185,12 @@ test('026: RAM4 real, promoção5, páginas fechadas e recuperação offline na 
   await old.close()
   await context.setOffline(false) // Only serves the local JS; no cloud is configured/imported.
   const reopened = await context.newPage()
-  await reopened.goto(`/?namespace=${namespace}`)
+  await reopened.goto(`/?faixa=construtor&namespace=${namespace}`)
   await expect(
-    reopened.getByRole('button', { name: 'Abrir rico-promovido (Mapa)', exact: true }),
+    reopened.getByRole('button', { name: 'Abrir rico-promovido', exact: true }),
   ).toBeVisible()
   await expect(
-    reopened.getByRole('button', { name: 'Abrir edicao-antiga-copia (Mapa)', exact: true }),
+    reopened.getByRole('button', { name: 'Abrir edicao-antiga-copia', exact: true }),
   ).toBeVisible()
   await expect(
     reopened.getByText(
@@ -383,8 +383,8 @@ test('editor adota a cópia confirmada e permite continuar, voltar e reabrir', a
     id = await seed(page, namespace)
   const other = await context.newPage()
   await proof(other)
-  await page.goto(`/?namespace=${namespace}`)
-  await page.getByRole('button', { name: 'Abrir vila (Mapa)', exact: true }).click()
+  await page.goto(`/?faixa=construtor&namespace=${namespace}`)
+  await page.getByRole('button', { name: 'Abrir vila', exact: true }).click()
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   await expect(canvas).toBeVisible()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
@@ -406,7 +406,11 @@ test('editor adota a cópia confirmada e permite continuar, voltar e reabrir', a
   await page.getByRole('button', { name: 'Borracha', exact: true }).click()
   await canvas.click({ position: { x: 8, y: 8 } })
   await expect(page.getByRole('status').filter({ hasText: 'Salvo' })).toBeVisible()
-  await expect(page.getByText('vila-copia', { exact: true }).first()).toBeVisible()
+  // A janela mostra os dois desenhos; o que segue aberto é o que foi feito aqui.
+  const doisDesenhos = page.getByRole('dialog')
+  await expect(doisDesenhos.getByRole('heading', { name: 'Vila copia', exact: true })).toBeVisible()
+  await doisDesenhos.getByRole('button', { name: 'Continuar aqui', exact: true }).click()
+  await expect(doisDesenhos).toBeHidden()
   await expect(page.getByRole('button', { name: 'Desfazer', exact: true })).toBeDisabled()
   const pencil = page.getByRole('button', { name: 'Lápis', exact: true })
   await pencil.click()
@@ -418,12 +422,8 @@ test('editor adota a cópia confirmada e permite continuar, voltar e reabrir', a
   // essa gravação com um reload antes de a galeria reaparecer.
   await expect(page.getByRole('heading', { name: 'Meus desenhos', exact: true })).toBeVisible()
   await page.reload()
-  await expect(
-    page.getByRole('button', { name: 'Abrir vila-copia (Mapa)', exact: true }),
-  ).toBeVisible()
-  await expect(
-    page.getByRole('button', { name: 'Abrir outra-aba (Mapa)', exact: true }),
-  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir vila-copia', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir outra-aba', exact: true })).toBeVisible()
   await page.screenshot({ path: info.outputPath('editor-recovered.png') })
   const contents = await other.evaluate(async (namespace) => {
     const assets = await window.pinta026.createPintaPersistence({ namespace }).listAllAssets()

@@ -12,6 +12,7 @@
  * o jeito normal de chegar.
  */
 import { expect, type Page, test } from '@playwright/test'
+import { criarModeloComNome, criarModeloNoExplorador } from './criar'
 
 const SIZES = [
   { width: 1366, height: 768 },
@@ -21,12 +22,7 @@ const SIZES = [
 ] as const
 
 async function createModel(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: 'Criar novo' }).click()
-  await page.getByText('Mais opções para começar', { exact: true }).click()
-  await page.getByRole('button', { name: 'Configurar modelo' }).click()
-  await page.getByRole('button', { name: 'Continuar' }).click()
-  await page.getByLabel('Nome', { exact: true }).fill(name)
-  await page.getByRole('button', { name: 'Criar', exact: true }).click()
+  await criarModeloComNome(page, name)
 }
 
 /** Os controles cujo centro, visível, cai em outro elemento. Nome e quem cobre, para o erro. */
@@ -346,4 +342,25 @@ test('o painel direito mantém peças acima do conteúdo de cada modo', async ({
   await expect(tabs).toHaveText(['Peças', 'Movimentos', 'Pose'])
   await expect(page.getByRole('tabpanel', { name: 'Peças' })).toBeVisible()
   await expect(page.getByRole('tabpanel', { name: 'Pose' })).toBeHidden()
+})
+
+test('a mesa do Explorador mantém as vistas e os ajustes acessíveis em retrato', async ({
+  page,
+}) => {
+  await page.goto('/?faixa=explorador&nivel=explorer')
+  await criarModeloNoExplorador(page)
+  await page.getByRole('button', { name: 'Rampa', exact: true }).click()
+  await page.getByRole('button', { name: 'Ver de 3 jeitos', exact: true }).click()
+  await checkEverySize(page, 'Explorador')
+  await page.setViewportSize({ width: 320, height: 568 })
+  const mesa = page.locator('.mld-fx-stage__canvas canvas').first()
+  await expect(mesa).toBeVisible()
+  expect((await mesa.boundingBox())?.width ?? 0).toBeGreaterThan(250)
+  const vistas = page.locator('.mld-fx-tres')
+  await expect(vistas).toBeVisible()
+  expect(await vistas.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  await page.getByRole('button', { name: 'Tamanho', exact: true }).click()
+  await page.getByRole('button', { name: 'Girar', exact: true }).click()
+  await page.getByRole('button', { name: 'Anel', exact: true }).click()
+  await expect(page.locator('.mld-peca__nome h2')).toHaveText('Anel')
 })

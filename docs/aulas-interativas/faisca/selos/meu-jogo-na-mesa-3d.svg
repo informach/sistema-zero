@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>O gato na mesa 3D</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#eedbff"/>
+      <stop offset="1" stop-color="#b194ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(94 27)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g transform="translate(22 61) scale(0.8)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g id="arte">
+    <path d="M14 85L80 54L146 85V105L80 139L14 105Z" fill="#8764fa" stroke="#20234e" stroke-width="4.5"/>
+    <path d="M80 88L144 85V104L80 136" fill="#5946bb"/>
+    <path d="M80 113V136" fill="none" stroke="#20234e" stroke-width="4"/>
+    <path d="M14 85L80 51L146 85L80 118Z" fill="#74ebac" stroke="#20234e" stroke-width="4.5"/>
+    <path d="M38 85L80 106L123 85" fill="none" stroke="#fff" stroke-width="5"/>
+    <ellipse cx="55" cy="87" rx="22" ry="7" fill="#2cb38c"/>
+    <g transform="translate(58 64) rotate(-3) scale(0.52)">
+      <path d="M-50 -6L-43 -49Q-42 -56 -35 -52L-12 -35Q0 -38 14 -35L37 -52Q45 -56 45 -47L50 -4C65 65 -69 65 -50 -6Z" fill="#ffae40" stroke="#20234e" stroke-width="5.2"/>
+      <path d="M-42 -19L-37 -41L-22 -30ZM42 -19L38 -41L24 -30Z" fill="#ff695c"/>
+      <path d="M-13 -32Q-7 -4 -4 -33L3 -33Q7 -11 12 -32Q0 -36 -13 -32" fill="#ed7327"/>
+      <ellipse cx="5" cy="19" rx="29" ry="18" fill="#ffdf9b"/>
+      <g transform="translate(5 0) scale(1.26)">
+        <ellipse cx="-16" cy="0" rx="4.1" ry="5.7" fill="#20234e"/>
+        <circle cx="-17" cy="-2" r="1.55" fill="#fff"/>
+        <ellipse cx="16" cy="0" rx="4.1" ry="5.7" fill="#20234e"/>
+        <circle cx="15" cy="-2" r="1.55" fill="#fff"/>
+      </g>
+      <ellipse cx="-27" cy="11" rx="7" ry="4" fill="#ff8060"/>
+      <ellipse cx="34" cy="11" rx="7" ry="4" fill="#ff8060"/>
+      <path d="M1 11H9L5 15Z" fill="#20234e" stroke="#20234e" stroke-width="2.5"/>
+      <path d="M5 15V18Q0 26 -6 19M5 18Q10 26 16 19" fill="none" stroke="#20234e" stroke-width="3.1"/>
+      <path d="M-34 6L-56 2M-34 15L-56 19M39 6L57 2M39 15L56 20" fill="none" stroke="#20234e" stroke-width="3.5"/>
+    </g>
+    <g transform="translate(111 64) rotate(10) scale(0.51)">
+      <path d="M-6 -38Q0 -50 6 -38L16 -20L37 -17Q50 -15 41 -5L26 10L29 32Q30 44 19 39L0 29L-19 39Q-30 44 -29 32L-26 10L-41 -5Q-50 -15 -37 -17L-16 -20Z" fill="#ffce36" stroke="#20234e" stroke-width="9.803921568627452"/>
+      <path d="M-26 10L-19 14L-21 30L1 20L21 30L26 10L29 32Q30 44 19 39L0 29L-19 39Q-30 44 -29 32Z" fill="#ff9925"/>
+      <path d="M-6 -38Q0 -50 6 -38L16 -20L37 -17Q50 -15 41 -5L26 10L29 32Q30 44 19 39L0 29L-19 39Q-30 44 -29 32L-26 10L-41 -5Q-50 -15 -37 -17L-16 -20Z" fill="none" stroke="#20234e" stroke-width="9.803921568627452"/>
+      <path d="M-28 -10L-14 -12L-5 -26" fill="none" stroke="#fffab5" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,243 @@
+Simulado de educação financeira
+
+Escute a situação e cada alternativa antes de escolher.
+
+Questão 1. O PIB de uma cidade cresceu 4% no ano. No mesmo ano, o rio que passa por ela ficou mais poluído. O que dá para concluir?
+
+Alternativa A. A poluição do rio fez o PIB crescer 4%.
+
+Alternativa B. O PIB está errado, porque o rio piorou.
+
+Alternativa C. A produção cresceu, mas o PIB não mede a saúde do rio.
+
+Alternativa D. A produção da cidade caiu por causa da poluição.
+
+Alternativa E. A vida de todas as famílias melhorou 4%.
+
+Questão 2. A equipe do torneio tem R$ 400. Dos R$ 130 previstos para materiais, metade foi paga hoje. Quanto há em caixa agora?
+
+Alternativa A. R$ 65
+
+Alternativa B. R$ 270
+
+Alternativa C. R$ 205
+
+Alternativa D. R$ 465
+
+Alternativa E. R$ 335
+
+Questão 3. O dinheiro guardado de Helena cresceu 5%, já sem os descontos. No mesmo período, a cesta de compras subiu 8%. O que mudou para ela?
+
+Alternativa A. A cesta de compras ficou 3% mais barata.
+
+Alternativa B. O dinheiro compra uma parte menor da cesta.
+
+Alternativa C. O dinheiro compra 5% a mais da cesta.
+
+Alternativa D. O dinheiro compra a mesma cesta de antes.
+
+Alternativa E. O saldo em reais diminuiu 3%.
+
+Questão 4. Um gráfico de barras mostra o preço de um tênis: R$ 100 em maio e R$ 110 em junho. O eixo começa em R$ 95, e não em zero. De quantos por cento foi a alta?
+
+Alternativa A. 110%
+
+Alternativa B. 10%
+
+Alternativa C. 200%
+
+Alternativa D. 15%
+
+Alternativa E. 9%
+
+Questão 5. O Copom subiu a meta da Selic de 9% para 10% ao ano. O que tende a acontecer com o crédito?
+
+Alternativa A. Os empréstimos novos ficam mais caros.
+
+Alternativa B. Os preços das lojas sobem 1%.
+
+Alternativa C. Todas as dívidas antigas passam a cobrar 10% ao ano.
+
+Alternativa D. Nada muda, porque a Selic só vale para o governo.
+
+Alternativa E. Os empréstimos novos ficam mais baratos.
+
+Questão 6. Uma dívida de R$ 400 cresce 15% ao mês, com juros compostos. De quanto ela fica depois de dois meses sem nenhum pagamento?
+
+Alternativa A. R$ 529
+
+Alternativa B. R$ 430
+
+Alternativa C. R$ 129
+
+Alternativa D. R$ 460
+
+Alternativa E. R$ 520
+
+Questão 7. Um celular custa R$ 1.200 à vista ou 10 parcelas de R$ 132. Quantos por cento o parcelado custa a mais que à vista?
+
+Alternativa A. 13,2%
+
+Alternativa B. 9%
+
+Alternativa C. 12%
+
+Alternativa D. 110%
+
+Alternativa E. 10%
+
+Questão 8. Um produto de R$ 80 subiu 15%. Depois, a loja deu 15% de desconto sobre o preço novo. Qual é o preço final?
+
+Alternativa A. R$ 92
+
+Alternativa B. R$ 68
+
+Alternativa C. R$ 80
+
+Alternativa D. R$ 78,20
+
+Alternativa E. R$ 104
+
+Questão 9. R$ 600 viraram R$ 672 em 4 meses, com juros simples. Qual foi a taxa ao mês?
+
+Alternativa A. 12%
+
+Alternativa B. 18%
+
+Alternativa C. 2,7%
+
+Alternativa D. 28%
+
+Alternativa E. 3%
+
+Questão 10. O saldo de uma aplicação cresceu 21%. No mesmo período, os preços subiram 10%. De quanto foi o ganho real?
+
+Alternativa A. 21%
+
+Alternativa B. 2,1%
+
+Alternativa C. 31%
+
+Alternativa D. 10%
+
+Alternativa E. 11%
+
+Questão 11. Um CDB paga 100% do CDI. Se o CDI cair, o que ocorre com o rendimento dos próximos dias?
+
+Alternativa A. Passa a ser pago em outra data.
+
+Alternativa B. Aumenta, para compensar a queda.
+
+Alternativa C. Diminui, acompanhando o CDI.
+
+Alternativa D. O que já rendeu é devolvido.
+
+Alternativa E. Continua igual até o vencimento.
+
+Questão 12. O dinheiro de um resgate cai na conta dois dias úteis depois do pedido. Ele precisa chegar até sexta-feira. Sem feriados, qual é o último dia para pedir?
+
+Alternativa A. Sexta-feira.
+
+Alternativa B. Quarta-feira.
+
+Alternativa C. Quinta-feira.
+
+Alternativa D. Segunda-feira da mesma semana.
+
+Alternativa E. Terça-feira.
+
+Questão 13. Uma empresa vende ações e debêntures comuns. Quem se torna credor dela, isto é, empresta dinheiro e tem a receber de volta?
+
+Alternativa A. Quem compra a debênture.
+
+Alternativa B. Quem compra a ação.
+
+Alternativa C. Quem vende a ação para outra pessoa.
+
+Alternativa D. Quem compra qualquer um dos dois papéis.
+
+Alternativa E. A corretora que vende os papéis.
+
+Questão 14. Helena tem dois CDBs, em dois bancos do mesmo grupo. Como conferir se eles cabem no limite do FGC, de R$ 250 mil por pessoa em cada grupo?
+
+Alternativa A. Somar os CDBs e as ações que ela tem no banco.
+
+Alternativa B. Comparar a soma com R$ 500 mil, porque são dois bancos.
+
+Alternativa C. Comparar cada CDB com R$ 250 mil.
+
+Alternativa D. Conferir só o CDB de maior valor.
+
+Alternativa E. Somar os dois CDBs e comparar com R$ 250 mil.
+
+Questão 15. Helena compara duas aplicações de R$ 1.000 pelo mesmo prazo. O CDB rende 10% e paga 20% de imposto sobre o ganho. A LCI rende 8,5% e não paga imposto. Qual deixa mais dinheiro?
+
+Alternativa A. As duas deixam o mesmo.
+
+Alternativa B. O CDB, com R$ 20 a mais.
+
+Alternativa C. A LCI, com R$ 5 a mais.
+
+Alternativa D. O CDB, com R$ 15 a mais.
+
+Alternativa E. A LCI, com R$ 205 a mais.
+
+Questão 16. Júlio depositou na poupança em 5 de maio e sacou tudo em 2 de junho. O que ele recebe de rendimento por esse período?
+
+Alternativa A. Nada, porque sacar cedo tem multa.
+
+Alternativa B. Metade do rendimento do mês.
+
+Alternativa C. Nada, porque o depósito não completou o mês.
+
+Alternativa D. O rendimento dos 28 dias em que o dinheiro ficou lá.
+
+Alternativa E. O rendimento de um mês inteiro.
+
+Questão 17. Júlio quer receber uma quantia todo mês, de 2030 a 2034, para pagar uma faculdade. Qual título do Tesouro combina com isso?
+
+Alternativa A. O RendA+ que começa a pagar em 2030.
+
+Alternativa B. O Educa+ que começa a pagar em 2030.
+
+Alternativa C. O Tesouro Selic, porque rende todo dia.
+
+Alternativa D. O Prefixado que vence em 2034.
+
+Alternativa E. O Educa+ que começa a pagar em 2034.
+
+Questão 18. Um título paga R$ 1.100 daqui a um ano. Júlio pagou R$ 1.030 por ele. Depois, os títulos novos iguais passaram a render 10% ao ano. Por quanto o dele deve ser vendido hoje?
+
+Alternativa A. R$ 1.030
+
+Alternativa B. R$ 1.133
+
+Alternativa C. R$ 1.100
+
+Alternativa D. R$ 1.000
+
+Alternativa E. R$ 990
+
+Questão 19. Um ETF, fundo que segue um índice, reúne ações de 20 empresas do mesmo setor. O que pode derrubar quase todas de uma vez?
+
+Alternativa A. A venda de algumas cotas do fundo.
+
+Alternativa B. A falência de uma só empresa.
+
+Alternativa C. A troca de corretora de quem investe.
+
+Alternativa D. Uma regra que encareça todo o setor.
+
+Alternativa E. A alta das ações de outro setor.
+
+Questão 20. Helena comprou uma ação por R$ 20. Recebeu R$ 1 de dividendo e vendeu a ação por R$ 23. Sem custos, qual foi o resultado?
+
+Alternativa A. Ganho de R$ 4.
+
+Alternativa B. Ganho de R$ 1.
+
+Alternativa C. Ganho de R$ 24.
+
+Alternativa D. Ganho de R$ 2.
+
+Alternativa E. Ganho de R$ 3.

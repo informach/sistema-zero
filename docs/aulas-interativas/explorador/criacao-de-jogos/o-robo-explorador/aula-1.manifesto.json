@@ -1,0 +1,1368 @@
+{
+  "version": 5,
+  "courseSlug": "o-robo-explorador",
+  "lessonSlug": "aula-1",
+  "title": "O robô explorador",
+  "blocks": [
+    {
+      "key": "video-parte-1",
+      "plannedVideo": "Título: O caminho mais esperto\n\nOi! Eu sou a Helena. Este é o Zappy, o vaga-lume. Hoje eu quero ajudar um robô! Você vai montar um jogo em que um robô atravessa a floresta e chega ao foguete. Vamos começar? Olha o Dedé: ele quer pegar a mochila, lá do outro lado. Só que tem uma poça bem no meio do caminho. Por onde ele passa para não molhar o tênis? Ele dá a volta na poça! Olhe um passo de cada vez. Primeiro, um passo para cima. Agora, para a direita: um... dois... três! E, no fim, um passo para baixo. Pegou a mochila, com o tênis sequinho! Olha as setas que ficaram no chão. Uma aponta para cima. Três apontam para a direita. E a última aponta para baixo. No jogo, quem está no meio do caminho do robô é um cachorro. Este jogo já está pronto, para você ver como vai ficar. Toque na bandeira verde. Siga o robô com o dedo e descubra por onde ele passa.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque na bandeira verde. Siga o robô com o dedo. Por onde ele passa?"
+      }
+    },
+    {
+      "key": "jogo-pronto",
+      "content": {
+        "kind": "interactive",
+        "title": "O caminho do robô",
+        "required": true,
+        "instructions": "Toque na bandeira verde. Por onde o robô passa para não esbarrar no cachorro?",
+        "hints": [],
+        "activity": {
+          "type": "project-play",
+          "project": {
+            "formatVersion": 2,
+            "projectTools": ["sz_cv_andar", "sz_cv_som", "sz_frame_cv_comecar"],
+            "id": "o-robo-explorador",
+            "name": "O robô explorador",
+            "createdAt": 1796644800000,
+            "updatedAt": 1796644800000,
+            "mode": "blocks",
+            "files": {
+              "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+              "style.css": "",
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"baixo\", 1);\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            },
+            "extraFiles": [],
+            "assets": [],
+            "ir": {
+              "version": 2,
+              "html": [],
+              "css": [],
+              "behavior": {
+                "start": [
+                  {
+                    "type": "cv:scene",
+                    "stage": {
+                      "palco": "2d",
+                      "inicio": "pronta:floresta",
+                      "elenco": [
+                        {
+                          "quem": "pronta:robo",
+                          "coluna": 0,
+                          "linha": 2
+                        },
+                        {
+                          "quem": "pronta:cachorro",
+                          "coluna": 2,
+                          "linha": 2
+                        },
+                        {
+                          "quem": "pronta:foguete",
+                          "coluna": 4,
+                          "linha": 2
+                        }
+                      ]
+                    },
+                    "scripts": [
+                      {
+                        "quando": "comecar",
+                        "quem": "pronta:robo",
+                        "com": [],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "andar",
+                            "args": ["cima", "1"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "andar",
+                            "args": ["direita", "4"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "andar",
+                            "args": ["baixo", "1"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "som",
+                            "args": ["palma"]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "events": [],
+                "loops": []
+              },
+              "extensions": [
+                {
+                  "extensionId": "cena-viva"
+                }
+              ]
+            },
+            "blocksState": {
+              "szCenaViva": {
+                "palco": "2d",
+                "inicio": "pronta:floresta",
+                "casas": [
+                  {
+                    "quem": "pronta:robo",
+                    "coluna": 0,
+                    "linha": 2
+                  },
+                  {
+                    "quem": "pronta:cachorro",
+                    "coluna": 2,
+                    "linha": 2
+                  },
+                  {
+                    "quem": "pronta:foguete",
+                    "coluna": 4,
+                    "linha": 2
+                  }
+                ]
+              },
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "sz_frame_cv_comecar",
+                    "fields": {
+                      "QUEM": "pronta:robo"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_andar",
+                        "fields": {
+                          "SETA": "cima",
+                          "CASAS": "1"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_cv_andar",
+                            "fields": {
+                              "SETA": "direita",
+                              "CASAS": "4"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "baixo",
+                                  "CASAS": "1"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_cv_som",
+                                    "fields": {
+                                      "SOM": "palma"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 32
+                  }
+                ]
+              },
+              "szBehaviorAreasVersion": 7
+            },
+            "installedExtensions": [
+              {
+                "id": "cena-viva",
+                "version": "0.2.0",
+                "installedAt": 1796644800000
+              }
+            ]
+          },
+          "stage": {
+            "width": 960,
+            "height": 600
+          },
+          "completion": "participation",
+          "targets": []
+        }
+      }
+    },
+    {
+      "key": "video-parte-2",
+      "plannedVideo": "Título: A primeira ordem\n\nOi! Lembra do robô que deu a volta no cachorro? Agora a gente vai montar esse jogo. Quem manda no robô é você! Este é o Estúdio. De um lado fica o jogo, com o robô, o cachorro e o foguete. No meio fica a mesa. Ela está vazia, porque a gente ainda não montou nada. E, do outro lado, ficam as gavetas. Os blocos moram dentro delas. Cada bloco é uma ordem para o robô. A primeira gaveta é a amarela, a da bandeira. Eu toco nela, e ela abre. Este bloco, com a bandeirinha verde, é o Começar. Eu toco no bloco, e ele vai para a mesa. O que ficar embaixo dele acontece quando o jogo começa. Olha o robô aqui dentro: as ordens são para ele. Agora falta a primeira ordem. O robô precisa andar! Para andar, a gaveta é a azul, a da seta. Este bloco, com as duas pegadas, é o Andar. Eu toco nele, e ele encaixa embaixo do Começar. A seta diz para que lado o robô anda. Esta aponta para a direita. E o número diz quantas casas. Cada quadradinho do jogo é uma casa. Se o robô for para a direita, quem está no caminho dele? O cachorro! Por isso, primeiro, o robô vai para cima. Para mudar a seta, eu toco nela. Aparecem quatro: direita, esquerda, cima e baixo. Eu toco na que aponta para cima. Olha: a seta do bloco mudou! Para ver se deu certo, eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. O robô subiu uma casa! Agora é a sua vez! Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta azul, a da seta. Toque no Andar, o das duas pegadas. Agora, toque na seta do bloco. Escolha a seta para cima. Aperte Rodar, o botão verde. O robô subiu uma casa? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta azul, a da seta, toque no Andar. Toque na seta do bloco e escolha a que aponta para cima. Aperte Rodar. O robô subiu uma casa? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "ponte-previsao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Olhe as setas e os números do programa. Siga o caminho com o dedo e escolha uma figura."
+      }
+    },
+    {
+      "key": "previsao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "previsao-robo",
+            "predictionScene": "cena-viva",
+            "predictionStage": {
+              "cenario": "floresta",
+              "elenco": [
+                {
+                  "quem": "robo",
+                  "coluna": 0,
+                  "linha": 2
+                },
+                {
+                  "quem": "cachorro",
+                  "coluna": 2,
+                  "linha": 2
+                },
+                {
+                  "quem": "foguete",
+                  "coluna": 4,
+                  "linha": 2
+                }
+              ]
+            },
+            "prompt": "O robô vai fazer este programa. Onde ele para?\n\n![O programa do robô: Começar. Andar uma casa para cima. Andar duas casas para a direita.](/api/lesson-visuals/previsao-cena-viva-robo-programa-v1.svg)",
+            "choices": [
+              {
+                "id": "antes",
+                "label": "![Uma casa para o lado](/api/lesson-visuals/previsao-cena-viva-robo-antes-v1.svg)"
+              },
+              {
+                "id": "em-cima-do-cachorro",
+                "label": "![Em cima do cachorro](/api/lesson-visuals/previsao-cena-viva-robo-em-cima-do-cachorro-v1.svg)"
+              },
+              {
+                "id": "no-foguete",
+                "label": "![Em cima do foguete](/api/lesson-visuals/previsao-cena-viva-robo-no-foguete-v1.svg)"
+              }
+            ],
+            "correctChoiceIds": ["em-cima-do-cachorro"],
+            "explanation": "Primeiro, uma casa para cima. Depois, duas casas para a direita. Ele parou em cima do cachorro."
+          }
+        ]
+      }
+    },
+    {
+      "key": "video-parte-3",
+      "plannedVideo": "Título: Por cima do cachorro\n\nOi! O nosso robô já sobe uma casa. Agora ele vai passar por cima do cachorro e parar bem em cima do foguete. Falta mais uma ordem de andar. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele encaixa embaixo do primeiro. O robô começa pelo bloco que está em cima. Primeiro, ele sobe. Depois, ele vai para a direita. O número deste bloco está no um. Se eu deixar no um, onde o robô vai parar? Ele andou uma casa só. O foguete ainda está longe! Para saber o número certo, a gente conta as casas. Conte comigo: uma... duas... três... e quatro! São quatro casas. Eu toco no número do bloco, e aparecem os números de um a cinco. Eu escolho o quatro. Vou apertar Rodar outra vez. Um, dois, três, quatro! Ele parou bem em cima do foguete! Olha as bolinhas brancas! Elas mostram por onde ele passou. Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Conte as casas até ficar em cima do foguete. Toque no número do segundo bloco. Escolha o quatro. Aperte Rodar, o botão verde. Ele parou em cima do foguete? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na gaveta azul, a da seta, toque no Andar. Conte as casas até ficar em cima do foguete: 1, 2, 3, 4. Toque no número do segundo bloco e escolha o 4. Aperte Rodar. Ele parou em cima do foguete? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: A chegada\n\nOi! O nosso robô já para bem em cima do foguete. Olhe onde o foguete está. Para que lado o robô precisa andar agora? Para baixo! Falta descer uma casa. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele encaixa no fim da fila. Ele sempre vem com a seta para a direita, e o robô ia passar do foguete. Então eu toco na seta e escolho a que aponta para baixo. É uma casa só, então o número continua no um. E, quando ele chegar, a gente vai comemorar com palmas! Os sons moram na gaveta rosa, a da música. Este bloco, com o alto-falante, é o Som. Ele toca o som desta figura. São duas mãos batendo palma. Eu toco no bloco, e ele encaixa embaixo de todos. Ele é o último, porque a gente só comemora depois de chegar. Vou apertar Rodar. Olhe a ordem! O robô sobe... vai para a direita... desce... e as palmas tocam! Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque na seta do último bloco. Escolha a seta para baixo. Abra a gaveta rosa, a da música. Toque no Som, o do alto-falante. Aperte Rodar, o botão verde. O robô chegou, e as palmas tocaram? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na gaveta azul, a da seta, toque no Andar. Toque na seta do último bloco e escolha a que aponta para baixo. Na gaveta rosa, a da música, toque no Som. Aperte Rodar. O robô chegou, e o som tocou? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-5",
+      "plannedVideo": "Título: O caminho do seu jeito\n\nOi! O seu robô já chega ao foguete! Agora é você quem vai escolher o lugar do foguete! Olhe primeiro como eu faço. Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão com a setinha que volta. Agora eu ponho o dedo no foguete, levo até outra casa e solto. Eu vou deixar nesta casa. Mas, no seu jogo, você pode escolher a casa que quiser! Os blocos continuam iguais. Será que o robô ainda chega? Ele passou do foguete! Errar faz parte. A gente conta de novo e conserta. Conte comigo: uma... duas... três! Agora são três casas. Eu toco no número do segundo Andar e escolho o três. Vou apertar Rodar para testar. Agora ele chegou! Agora é a sua vez! Toque em Começo, o botão com a setinha que volta. Leve o foguete com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar, o botão verde. Se ele não chegar, conte as casas até o foguete. Depois, mude o número do segundo Andar. Se o foguete ficou lá em cima, a seta do último Andar também precisa mudar. Rode de novo! Se quiser um desafio extra, faça o robô comemorar com um pulo. O pulo mora na gaveta azul, a da seta. Toque no Pular, o bloco da seta para cima com um risquinho embaixo. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar. Este caminho quem planejou foi você!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a01-p05). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-robo-explorador.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-5",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque em Começo. Arraste o foguete para outra casa livre. Para fazer como no vídeo, coloque o foguete logo à direita do cachorro. Aperte Rodar. Se o robô passar do foguete, diminua o número do segundo Andar. Teste de novo. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "chain": "o-robo-explorador-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": ["sz_cv_andar", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_comecar"],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "o-robo-explorador-inicio",
+          "name": "O robô explorador",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:floresta",
+                    "elenco": [
+                      {
+                        "quem": "pronta:robo",
+                        "coluna": 0,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:cachorro",
+                        "coluna": 2,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:foguete",
+                        "coluna": 4,
+                        "linha": 2
+                      }
+                    ]
+                  },
+                  "scripts": []
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:floresta",
+              "casas": [
+                {
+                  "quem": "pronta:robo",
+                  "coluna": 0,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:cachorro",
+                  "coluna": 2,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:foguete",
+                  "coluna": 4,
+                  "linha": 2
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": []
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb00001-0000-4000-8000-000000000011": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "o-robo-explorador-inicio",
+              "name": "O robô explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": []
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": []
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00001-0000-4000-8000-000000000012": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
+              "id": "o-robo-explorador-etapa-1",
+              "name": "O robô explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:robo",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:robo"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "cima",
+                            "CASAS": "1"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00001-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
+              "id": "o-robo-explorador-etapa-2",
+              "name": "O robô explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 4);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:robo",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "4"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:robo"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "cima",
+                            "CASAS": "1"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "4"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00001-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_cv_som", "sz_frame_cv_comecar"],
+              "id": "o-robo-explorador-etapa-3",
+              "name": "O robô explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"baixo\", 1);\n          eu.som(\"palma\");\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:robo",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "4"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["baixo", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:robo"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "cima",
+                            "CASAS": "1"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "4"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_andar",
+                                  "fields": {
+                                    "SETA": "baixo",
+                                    "CASAS": "1"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_cv_som",
+                                      "fields": {
+                                        "SOM": "palma"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb10001-0000-4000-8000-000000000015": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_cv_pular", "sz_cv_som", "sz_frame_cv_comecar"],
+              "id": "o-robo-explorador-etapa-4",
+              "name": "O robô explorador",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O robô explorador</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:robo\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:foguete\", coluna: 3, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:robo\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"cima\", 1);\n          eu.andar(\"direita\", 3);\n          eu.andar(\"baixo\", 1);\n          eu.som(\"palma\");\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:robo",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 3,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:robo",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["cima", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "3"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["baixo", "1"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "som",
+                              "args": ["palma"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "pular",
+                              "args": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:robo",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 3,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:robo"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "cima",
+                            "CASAS": "1"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "3"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_andar",
+                                  "fields": {
+                                    "SETA": "baixo",
+                                    "CASAS": "1"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_cv_som",
+                                      "fields": {
+                                        "SOM": "palma"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_cv_pular",
+                                          "fields": {}
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-1": {
+              "entryExampleId": "ceb00001-0000-4000-8000-000000000011",
+              "solutionExampleId": "ceb00001-0000-4000-8000-000000000012"
+            },
+            "passo-2": {
+              "entryExampleId": "ceb00001-0000-4000-8000-000000000012",
+              "solutionExampleId": "ceb00001-0000-4000-8000-000000000013"
+            },
+            "passo-3": {
+              "entryExampleId": "ceb00001-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb00001-0000-4000-8000-000000000014"
+            },
+            "do-seu-jeito": {
+              "entryExampleId": "ceb00001-0000-4000-8000-000000000014",
+              "solutionExampleId": "ceb10001-0000-4000-8000-000000000015"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "conheca-o-jogo",
+      "title": "O caminho mais esperto",
+      "intent": "explanation",
+      "objective": "Conhecer o jogo e a ideia da aula. Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo.",
+      "blockKeys": ["video-parte-1", "ponte-parte-1", "jogo-pronto"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-1", "jogo-pronto"]
+      }
+    },
+    {
+      "key": "passo-1",
+      "title": "A primeira ordem",
+      "intent": "application",
+      "objective": "Pôr o Começar e o Andar e fazer o robô subir uma casa.",
+      "blockKeys": ["video-parte-2", "ponte-parte-2"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-2"],
+        "projectChecks": [
+          {
+            "id": "sobe-primeiro",
+            "label": "O robô anda para cima.",
+            "hint": "Toque na seta do Andar e escolha a que aponta para cima.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fields": {
+                "SETA": "cima"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "antes-de-rodar",
+      "title": "Antes de rodar: onde o robô para?",
+      "intent": "explanation",
+      "objective": "Prever o que o programa faz e comparar com o que acontece.",
+      "blockKeys": ["ponte-previsao", "previsao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["previsao"]
+      }
+    },
+    {
+      "key": "passo-2",
+      "title": "Por cima do cachorro",
+      "intent": "application",
+      "objective": "Pôr outro Andar e escolher quantas casas faltam para ficar em cima do foguete.",
+      "blockKeys": ["video-parte-3", "ponte-parte-3"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-3"],
+        "projectChecks": [
+          {
+            "id": "sobe-primeiro-parte-3",
+            "label": "O robô anda para cima.",
+            "hint": "Toque na seta do Andar e escolha a que aponta para cima.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fields": {
+                "SETA": "cima"
+              }
+            }
+          },
+          {
+            "id": "em-cima-do-foguete",
+            "label": "O robô passou por cima do cachorro e parou em cima do foguete.",
+            "hint": "Conte as casas até ficar em cima do foguete: 1, 2, 3, 4. Depois, toque no número do segundo Andar e escolha o 4.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "stop",
+                  "who": "pronta:robo",
+                  "near": "pronta:foguete",
+                  "columns": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-3",
+      "title": "A chegada",
+      "intent": "application",
+      "objective": "Descer até o foguete e fazer um som na chegada.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4"],
+        "projectChecks": [
+          {
+            "id": "sobe-primeiro-parte-4",
+            "label": "O robô anda para cima.",
+            "hint": "Toque na seta do Andar e escolha a que aponta para cima.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_andar",
+              "withinBlock": "sz_frame_cv_comecar",
+              "fields": {
+                "SETA": "cima"
+              }
+            }
+          },
+          {
+            "id": "chega-ao-foguete",
+            "label": "O robô chegou ao foguete.",
+            "hint": "Olhe onde o robô parou. Para que lado falta andar? Confira a seta do último Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:robo",
+                  "near": "pronta:foguete"
+                }
+              ]
+            }
+          },
+          {
+            "id": "som-da-chegada",
+            "label": "A chegada faz um som.",
+            "hint": "O Som mora na gaveta rosa, a da música. Ele fica embaixo do último Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:robo",
+                  "near": "pronta:foguete"
+                },
+                {
+                  "does": "sound",
+                  "who": "pronta:robo",
+                  "when": "comecar"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "do-seu-jeito",
+      "title": "O caminho do seu jeito",
+      "intent": "delivery",
+      "objective": "Mudar o foguete de lugar, consertar o caminho e enviar.",
+      "blockKeys": ["video-parte-5", "ponte-parte-5", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-5", "projeto"],
+        "projectChecks": [
+          {
+            "id": "chega-na-casa-escolhida",
+            "label": "O robô chegou ao foguete.",
+            "hint": "Veja onde o robô parou. Falta subir ou descer? Mude a seta e o número do último Andar. Se travar, volte ao exemplo: foguete ao lado do cachorro, à direita. Suba 1, ande 3 para a direita e desça 1.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:robo",
+                  "near": "pronta:foguete"
+                }
+              ]
+            }
+          },
+          {
+            "id": "som-da-chegada-parte-5",
+            "label": "A chegada faz um som.",
+            "hint": "O Som mora na gaveta rosa, a da música. Ele fica embaixo do último Andar.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:robo",
+                  "near": "pronta:foguete"
+                },
+                {
+                  "does": "sound",
+                  "who": "pronta:robo",
+                  "when": "comecar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "pulo-da-chegada",
+            "label": "O robô comemora com um pulo.",
+            "hint": "O Pular mora na gaveta azul, a da seta. Ele fica no fim do programa.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:robo",
+                  "near": "pronta:foguete"
+                },
+                {
+                  "does": "jump",
+                  "who": "pronta:robo",
+                  "when": "comecar"
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

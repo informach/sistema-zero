@@ -7,6 +7,7 @@ import {
   type ProjectChangeSubscriber,
   SectionProjectCheck,
 } from '@sistemazero/member-shell/components/studio/section-project-check'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
 
@@ -31,6 +32,8 @@ function montar(opts: {
   updatedAt?: number
   objectives?: typeof OBJECTIVES
   save?: () => Promise<void>
+  cheia?: boolean
+  kids?: boolean
 }) {
   const value: LessonPlayerContextValue = {
     lessonId: 'aula',
@@ -53,17 +56,19 @@ function montar(opts: {
       save: opts.save ?? (async () => {}),
     } as never,
   }
-  return render(
+  const cartao = (
     <KidsLessonCopy>
       <LessonPlayerProvider value={value}>
         <SectionProjectCheck
           blockId="projeto"
           handleRef={handleRef}
           subscribeProjectChanges={opts.subscribe}
+          cheia={opts.cheia}
         />
       </LessonPlayerProvider>
-    </KidsLessonCopy>,
+    </KidsLessonCopy>
   )
+  return render(opts.kids ? <PecasDoKids>{cartao}</PecasDoKids> : cartao)
 }
 
 const estado = (label: string) =>
@@ -246,5 +251,49 @@ describe('Objetivos da parte', () => {
       </LessonPlayerProvider>,
     )
     expect(container.innerHTML).toBe('')
+  })
+})
+
+describe('Objetivos da parte com as peças do Kids', () => {
+  const noKids = (saved?: { id: string; passed: boolean }[], cheia = false) =>
+    montar({ saved, cheia, kids: true })
+
+  test('conta os cumpridos, abre a lista e diz quem passou e a dica de quem falta', () => {
+    const view = noKids([
+      { id: 'laco', passed: false },
+      { id: 'funcao', passed: true },
+    ])
+    const abrir = view.getByRole('button', { name: /Objetivos do projeto/ })
+    expect(abrir.textContent).toContain('0 de 1 cumpridos')
+    expect(abrir.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(abrir)
+    expect(abrir.getAttribute('aria-expanded')).toBe('true')
+    const [laco, funcao] = [...view.container.querySelectorAll('.kz-objetivo')]
+    expect(laco?.getAttribute('data-estado')).toBe('quase')
+    expect(laco?.textContent).toContain('Dica: Procure em Laços')
+    expect(laco?.textContent).toContain('Ainda não')
+    expect(funcao?.getAttribute('data-estado')).toBe('feito')
+    expect(funcao?.textContent).toContain('Passou')
+  })
+
+  test('verificar usa os ganchos que o palco de gravação procura', async () => {
+    globalThis.fetch = mock(async () =>
+      Response.json({ passed: true, results: OBJECTIVES.map(({ id }) => ({ id, passed: true })) }),
+    ) as unknown as typeof fetch
+    const view = noKids()
+    const botao = view.container.querySelector<HTMLButtonElement>('.sz-lesson-objectives-action')
+    expect(botao?.textContent).toBe('Verificar projeto')
+    await act(async () => {
+      fireEvent.click(botao as HTMLButtonElement)
+    })
+    expect(
+      view.container.querySelector('.sz-lesson-objectives-feedback[data-tone="ok"]')?.textContent,
+    ).toBe('Objetivo cumprido!')
+  })
+
+  test('na tela toda, a barra do pé tem Ver e Fechar', () => {
+    const view = noKids(undefined, true)
+    fireEvent.click(view.getByRole('button', { name: 'Ver os objetivos' }))
+    expect(view.getByRole('button', { name: 'Fechar os objetivos' }) !== null).toBe(true)
   })
 })

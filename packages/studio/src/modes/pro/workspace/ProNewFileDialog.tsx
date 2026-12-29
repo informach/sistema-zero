@@ -1,6 +1,19 @@
+import { Plus } from 'lucide-react'
 import { type JSX, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ProjectTree } from '#core'
-import { cn, IconFile, IconFolder, Modal } from '#ui'
+import {
+  BotaoDeDesistir,
+  Button,
+  CampoDaJanela,
+  IconFolder,
+  ListaDaJanela,
+  Modal,
+  NotaDaJanela,
+  PeDaJanela,
+  useRotuloDaJanela,
+} from '#ui'
+import { LadrilhoDoArquivo } from '../../../components/code/LadrilhoDoArquivo'
+import type { ProFileKind } from '../../../components/code/proFileKinds'
 import { useT } from '../../../studio/i18n'
 
 type NewKind = 'js' | 'ts' | 'py' | 'css' | 'html' | 'text' | 'dir'
@@ -13,7 +26,7 @@ const EXTENSION: Record<Exclude<NewKind, 'dir'>, string> = {
   html: 'html',
   text: 'txt',
 }
-const TILE: Record<NewKind, { tone: string; short: string }> = {
+const TILE: Record<NewKind, Pick<ProFileKind, 'tone' | 'short'>> = {
   js: { tone: 'js', short: 'JS' },
   ts: { tone: 'js', short: 'TS' },
   py: { tone: 'py', short: 'Py' },
@@ -83,6 +96,7 @@ export function ProNewFileDialog({
   const [base, setBase] = useState(initialBase ?? fallbackBase)
   const [error, setError] = useState<string | null>(null)
   const input = useRef<HTMLInputElement>(null)
+  const rotulo = useRotuloDaJanela()
   // Cada abertura começa limpa, na pasta pedida.
   // biome-ignore lint/correctness/useExhaustiveDependencies: reabrir é o gatilho; os outros valores são lidos na hora.
   useEffect(() => {
@@ -111,19 +125,21 @@ export function ProNewFileDialog({
       onClose={onClose}
       title={t('pro.files.newTitle')}
       footer={
-        <div className="flex flex-wrap justify-end gap-2">
-          <button type="button" className="sz-pro-btn" onClick={onClose}>
-            {t('pro.cancel')}
-          </button>
-          <button
-            type="submit"
-            form={`${id}-form`}
-            className="sz-pro-btn sz-pro-btn--primary"
-            disabled={!name.trim()}
-          >
-            {t('pro.newFile.create')}
-          </button>
-        </div>
+        <PeDaJanela
+          outra={<BotaoDeDesistir onClick={onClose} />}
+          principal={
+            <Button
+              variant="primary"
+              size="sm"
+              icone={Plus}
+              type="submit"
+              form={`${id}-form`}
+              disabled={!name.trim()}
+            >
+              {t('pro.newFile.create')}
+            </Button>
+          }
+        />
       }
     >
       <form
@@ -135,7 +151,7 @@ export function ProNewFileDialog({
         }}
       >
         <fieldset className="m-0 border-0 p-0">
-          <legend className="mb-2 text-sm font-bold">{t('pro.newFile.what')}</legend>
+          <legend className={rotulo}>{t('pro.newFile.what')}</legend>
           <div className="grid grid-cols-2 gap-2">
             {kinds.map((option) => {
               const tile = TILE[option]
@@ -147,39 +163,34 @@ export function ProNewFileDialog({
                   className="sz-pro-row sz-pro-row--card min-h-14"
                   onClick={() => setKind(option)}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn('sz-pro-tile', `sz-pro-tile--${tile.tone}`)}
-                  >
-                    {tile.short || (option === 'dir' ? <IconFolder /> : <IconFile />)}
-                  </span>
+                  <LadrilhoDoArquivo
+                    kind={tile}
+                    icone={option === 'dir' ? <IconFolder /> : undefined}
+                  />
                   <span className="sz-pro-row__name">{t(`pro.newFile.kind.${option}`)}</span>
                 </button>
               )
             })}
           </div>
         </fieldset>
-        <label className="flex flex-col gap-1 text-sm font-bold">
-          {t('pro.newFile.name')}
-          <input
-            ref={input}
-            name="new-pro-node"
-            aria-label={t('pro.newFile.nameField')}
-            autoComplete="off"
-            value={name}
-            maxLength={120}
-            onChange={(event) => {
-              setName(event.target.value)
-              setError(null)
-            }}
-            placeholder={
-              kind === 'dir'
-                ? t('pro.newFile.placeholderDir')
-                : t('pro.newFile.placeholderFile', { ext: EXTENSION[kind] })
-            }
-            className="min-h-11 rounded-xl border-2 border-sz-border bg-sz-bg px-3 font-mono font-normal text-sz-fg placeholder:text-sz-fg-mute"
-          />
-        </label>
+        <CampoDaJanela
+          rotulo={t('pro.newFile.name')}
+          ref={input}
+          name="new-pro-node"
+          aria-label={t('pro.newFile.nameField')}
+          autoComplete="off"
+          value={name}
+          maxLength={120}
+          onChange={(event) => {
+            setName(event.target.value)
+            setError(null)
+          }}
+          placeholder={
+            kind === 'dir'
+              ? t('pro.newFile.placeholderDir')
+              : t('pro.newFile.placeholderFile', { ext: EXTENSION[kind] })
+          }
+        />
         {suggestion !== name ? (
           <button
             type="button"
@@ -189,30 +200,23 @@ export function ProNewFileDialog({
             {t('pro.newFile.suggest', { name: suggestion })}
           </button>
         ) : null}
-        <label className="flex flex-col gap-1 text-sm font-bold">
-          {t('pro.newFile.where')}
-          <select
-            value={base}
-            onChange={(event) => setBase(event.target.value)}
-            className="min-h-11 rounded-xl border-2 border-sz-border bg-sz-bg px-3 font-normal text-sz-fg"
-          >
-            <option value="">{t('pro.newFile.root')}</option>
-            {folders.map((folder) => (
-              <option key={folder} value={folder}>
-                {folder}/
-              </option>
-            ))}
-          </select>
-        </label>
+        <ListaDaJanela
+          rotulo={t('pro.newFile.where')}
+          value={base}
+          onChange={(event) => setBase(event.target.value)}
+        >
+          <option value="">{t('pro.newFile.root')}</option>
+          {folders.map((folder) => (
+            <option key={folder} value={folder}>
+              {folder}/
+            </option>
+          ))}
+        </ListaDaJanela>
         <p className="m-0 text-sm text-sz-fg-soft">
           {t('pro.newFile.preview', { path: path || '…' })}
         </p>
         <p className="m-0 text-xs text-sz-fg-mute">{t('pro.newFile.hint')}</p>
-        {error ? (
-          <p role="alert" className="m-0 text-sm text-sz-error">
-            {error}
-          </p>
-        ) : null}
+        {error ? <NotaDaJanela tom="falha">{error}</NotaDaJanela> : null}
       </form>
     </Modal>
   )

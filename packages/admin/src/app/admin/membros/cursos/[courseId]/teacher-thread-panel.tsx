@@ -1,16 +1,18 @@
 'use client'
 
+import type { ConversationSubmissionTarget } from '@sistemazero/core/conversations'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
+import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
 import { MessagesSquare, Send } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { refreshProfessorCounts } from '@/components/admin/professor-counts-store'
 import { SpokenChip } from '@/components/admin/spoken-chip'
 import { RichTextEditor } from '@/components/editor/rich-text-editor'
 import { ReplyTemplatesMenu } from '@/components/professor/reply-templates'
-import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { apiGet, apiSend } from '@/lib/api'
 import type { TeacherThreadView } from '@/lib/types'
 
 /** Teto do corpo — espelha o DTO do members (`TeacherThreadReplyBody`, ≤8000). */
@@ -19,13 +21,15 @@ const MAX_BODY = 8000
 interface Props {
   userId: string
   blockId: string
-  /** Vitrine da conversa (a do CURSO) — o aluno só vê o recado na vitrine certa. */
-  audience: 'adult' | 'kids'
-  courseId: string
-  lessonId: string
-  /** Título p/ a caixa do aluno renderizar (a aula da entrega). */
-  title: string
   studentName: string
+}
+function messageOf(error: unknown, fallback: string) {
+  return error &&
+    typeof error === 'object' &&
+    'message' in error &&
+    typeof error.message === 'string'
+    ? error.message
+    : fallback
 }
 
 /**
@@ -33,89 +37,98 @@ interface Props {
  * histórico por contexto (Entrega) e deixa o professor responder — "seu erro está no
  * bloco X" / "já está resolvido". O aluno vê e responde no app dele (Recados).
  */
-export function TeacherThreadPanel({
-  userId,
-  blockId,
-  audience,
-  courseId,
-  lessonId,
-  title,
-  studentName,
-}: Props) {
+export function TeacherThreadPanel({ userId, blockId, studentName }: Props) {
   const [thread, setThread] = useState<TeacherThreadView | null>(null)
+  const [target, setTarget] = useState<ConversationSubmissionTarget | null>(null)
   const [loading, setLoading] = useState(true)
   const [reply, setReply] = useState('')
   const [sending, setSending] = useState(false)
   const [loadingOlder, setLoadingOlder] = useState(false)
-
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [reload, setReload] = useState(0)
+  const pending = useRef(new PendingLearningOperation())
+  const scope = `${userId}:${blockId}`,
+    activeScope = useRef(scope)
+  activeScope.current = scope
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reload explicitly repeats a failed contextual read.
   useEffect(() => {
-    let active = true
+    const controller = new AbortController()
+    setThread(null)
+    setTarget(null)
+    setReply('')
     setLoading(true)
-    apiGet<{ thread: TeacherThreadView | null }>(
-      `/api/members/teacher-threads/by-context?userId=${encodeURIComponent(userId)}&contextType=studio_submission&contextRef=${encodeURIComponent(blockId)}`,
-    )
-      .then((r) => {
-        if (active) setThread(r.thread)
-      })
-      .catch(() => {
-        // best-effort — o painel só não mostra o histórico se o members soluçar.
+    setLoadError(null)
+    setSending(false)
+    async function load() {
+      const selected = await apiGet<ConversationSubmissionTarget>(
+        `/api/members/teacher-threads/submission-target?userId=${encodeURIComponent(userId)}&blockId=${encodeURIComponent(blockId)}`,
+        { signal: controller.signal },
+      )
+      const page = await apiGet<{ thread: TeacherThreadView | null }>(
+        `/api/members/teacher-threads/by-context?subject=${encodeURIComponent(JSON.stringify(selected.subject))}&contextType=studio_submission&contextRef=${encodeURIComponent(blockId)}`,
+        { signal: controller.signal },
+      )
+      if (controller.signal.aborted) return
+      setTarget(selected)
+      setThread(page.thread)
+    }
+    void load()
+      .catch((error) => {
+        if (!controller.signal.aborted)
+          setLoadError(messageOf(error, 'Não conseguimos conferir o contexto desta entrega.'))
       })
       .finally(() => {
-        if (active) setLoading(false)
+        if (!controller.signal.aborted) setLoading(false)
       })
-    return () => {
-      active = false
-    }
-  }, [userId, blockId])
-
+    return () => controller.abort()
+  }, [userId, blockId, reload])
   const send = async () => {
     const body = reply.trim()
-    if (!body || sending) return
+    if (!body || sending || loading || loadError || !target) return
     if (body.length > MAX_BODY) {
       toast.error(`O recado passou de ${MAX_BODY} caracteres. Encurte um pouco e envie de novo.`)
       return
     }
+    const captured = scope,
+      operation = pending.current.capture(`submission:${scope}`, { body })
     setSending(true)
     try {
-      const updated = await apiSend<TeacherThreadView>('/api/members/teacher-threads', 'POST', {
-        userId,
-        audience,
-        contextType: 'studio_submission',
-        blockId,
-        courseId,
-        lessonId,
-        title,
-        body,
-      })
+      const updated = await apiSend<TeacherThreadView>(
+        '/api/members/teacher-threads/submission-messages',
+        'POST',
+        { id: operation.operationId, userId, blockId, body },
+      )
+      pending.current.confirmed(operation.operationId)
+      if (activeScope.current !== captured) return
       setThread(updated)
       setReply('')
-      // Responder muda a pendência da entrega → badge da sidebar re-busca já.
       refreshProfessorCounts()
-    } catch (err) {
-      toast.error((err as ApiError).message ?? 'O recado não foi enviado. Tente de novo.')
+    } catch (error) {
+      if (activeScope.current === captured)
+        toast.error(
+          messageOf(error, 'Não foi possível confirmar o envio. Tente de novo com o mesmo texto.'),
+        )
     } finally {
-      setSending(false)
+      if (activeScope.current === captured) setSending(false)
     }
   }
-
   const loadOlder = async () => {
-    if (!thread?.nextCursor || loadingOlder) return
+    if (!thread?.nextCursor || loadingOlder || !target) return
+    const captured = scope
     setLoadingOlder(true)
     try {
-      const older = await apiGet<{ thread: TeacherThreadView | null }>(
-        `/api/members/teacher-threads/by-context?userId=${encodeURIComponent(userId)}&contextType=studio_submission&contextRef=${encodeURIComponent(blockId)}&before=${encodeURIComponent(thread.nextCursor)}`,
+      const page = await apiGet<TeacherThreadView>(
+        `/api/members/teacher-threads/${thread.id}?before=${encodeURIComponent(thread.nextCursor)}`,
       )
-      const olderThread = older.thread
-      if (!olderThread) return
-      setThread((current) =>
-        current
-          ? { ...olderThread, messages: [...olderThread.messages, ...current.messages] }
-          : olderThread,
-      )
-    } catch (err) {
-      toast.error((err as ApiError).message ?? 'Não conseguimos carregar os recados anteriores.')
+      if (activeScope.current === captured)
+        setThread((current) =>
+          current ? { ...page, messages: [...page.messages, ...current.messages] } : page,
+        )
+    } catch (error) {
+      if (activeScope.current === captured)
+        toast.error(messageOf(error, 'Não conseguimos carregar os recados anteriores.'))
     } finally {
-      setLoadingOlder(false)
+      if (activeScope.current === captured) setLoadingOlder(false)
     }
   }
 
@@ -127,6 +140,15 @@ export function TeacherThreadPanel({
 
       {loading ? (
         <p className="text-muted-foreground text-xs">Carregando os recados…</p>
+      ) : loadError ? (
+        <div className="space-y-2">
+          <p role="alert" className="text-destructive text-sm">
+            {loadError}
+          </p>
+          <Button variant="outline" size="sm" onClick={() => setReload((value) => value + 1)}>
+            Tentar novamente
+          </Button>
+        </div>
       ) : thread && thread.messages.length > 0 ? (
         <ul className="flex max-h-64 flex-col gap-2 overflow-y-auto">
           {thread.nextCursor ? (
@@ -175,7 +197,11 @@ export function TeacherThreadPanel({
         <RichTextEditor content={reply} onChange={setReply} compact />
         <div className="flex items-center justify-between gap-2">
           <ReplyTemplatesMenu value={reply} onChange={setReply} />
-          <Button size="sm" onClick={send} disabled={!reply.trim() || sending}>
+          <Button
+            size="sm"
+            onClick={send}
+            disabled={!reply.trim() || sending || loading || Boolean(loadError) || target === null}
+          >
             <Send className="size-4" /> Enviar
           </Button>
         </div>

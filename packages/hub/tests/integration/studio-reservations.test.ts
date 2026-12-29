@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  approvePublishedThread,
   buildApp,
   jsonRequest,
   readStudioPreparation,
@@ -10,8 +11,14 @@ import {
   TEST_INTERNAL_API_TOKEN,
 } from '../helpers'
 
-async function fixture(kind: 'lesson' | 'free' | 'live' = 'free') {
-  const ctx = buildApp()
+async function fixture(
+  kind: 'lesson' | 'free' | 'live' = 'free',
+  consent?: () => Promise<'allowed' | 'denied'>,
+) {
+  const ctx = buildApp({
+    fixturePersonalBand: 'construtor',
+    ...(consent ? { publicationConsent: { current: consent } } : {}),
+  })
   const authorId = randomUUID(),
     accountId = randomUUID()
   const space = await ctx.repo.createSpace({
@@ -57,18 +64,50 @@ async function fixture(kind: 'lesson' | 'free' | 'live' = 'free') {
   }
   ctx.members.grantsByUser.set(accountId, new Set(['estudio-completo']))
   if (kind === 'live') ctx.members.liveEligibility = { eligible: true, title: 'QA live' }
-  const request = (suffix: string, value: unknown = body) =>
+  // Sessão de estudo qualificada (perfil + responsável + SID): a publicação da aula exige a prova
+  // de aprendizagem desta sessão; o Estúdio livre e a oficina seguem pela posse/vaga.
+  const request = (
+    suffix: string,
+    value: unknown = body,
+    extraHeaders: Record<string, string> = { 'x-auth-kids-context': 'student' },
+  ) =>
     ctx.app.handle(
       jsonRequest('POST', path + suffix, {
         headers: studentHeaders(authorId, {
           'x-auth-account-id': accountId,
           'x-auth-profile-name': 'QA',
+          ...extraHeaders,
         }),
         body: value,
       }),
     )
   return { ...ctx, body, path, request, authorId, accountId }
 }
+
+test('lesson prepare and finalize without the qualified study session are refused and reserve nothing', async () => {
+  const f = await fixture('lesson')
+  // Perfil sem o contexto de estudo (ex.: cabeçalhos antigos) e sessão dos pais no Kids.
+  const unqualified: Record<string, string>[] = [{}, { 'x-auth-kids-context': 'parent' }]
+  for (const headers of unqualified) {
+    const refused = await f.request('/prepare', f.body, headers)
+    expect(refused.status).toBe(403)
+    expect(await refused.json()).toEqual({
+      error: {
+        code: 'POSTING_NOT_ALLOWED',
+        message: 'Entre na sessão de estudo para compartilhar esta aula.',
+      },
+    })
+  }
+  expect(f.members.eligibilityCalls).toHaveLength(0)
+  expect(f.threadRepo.studioReservations.size).toBe(0)
+  // Uma reserva legítima também não é finalizável por quem perdeu a sessão de estudo.
+  const reservation = await readStudioReserved(await f.request('/prepare'))
+  const final = { ...f.body, reservationId: reservation.reservationId, playId: reservation.playId }
+  expect((await f.request('', final, {})).status).toBe(403)
+  expect(f.threadRepo.threads).toHaveLength(0)
+  expect(f.threadRepo.showcaseDeliveries.size).toBe(0)
+  expect(f.members.showcaseNotifications).toHaveLength(0)
+})
 
 test('prepare is private, idempotent and creates no thread, play reference, notification or delivery', async () => {
   const f = await fixture('lesson')
@@ -126,6 +165,8 @@ for (const status of ['hidden', 'deleted', 'rejected'] as const)
       playId: reservation.playId,
     }
     const published = await readStudioPublication(await f.request('', final))
+    expect(published.thread.status).toBe('pending')
+    await approvePublishedThread(f.app, published.thread.id)
     await f.threadRepo.setThreadStatus(published.thread.id, status, ['visible'], new Date())
     const notifyBefore = f.members.showcaseNotifications.length
     const replay = await readStudioPreparation(await f.request('/prepare'))
@@ -211,4 +252,64 @@ test('cover reconciliation retains an open reservation without adopting or compa
   )
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual({ status: 'pending', coverImageUrl: null })
+})
+
+test('piloto do Mural exige a decisão vigente e confere a apresentação final mesmo com modelo oficial', async () => {
+  const prev = [process.env.RAILWAY_ENVIRONMENT_ID, process.env.RAILWAY_PROJECT_ID]
+  try {
+    process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+    process.env.RAILWAY_PROJECT_ID = '415d5a1c-5f75-432c-8445-b395d0977ce3'
+    const { conviteDoJogo, modelosDoMural } = await import('@sistemazero/core/mural/triagem')
+    const [title, modelo] = modelosDoMural[0]
+    for (const tipo of ['modelo', 'familia', 'revogado', 'outro', 'semProva']) {
+      let liberado = true
+      const f = await fixture('free', async () => (liberado ? 'allowed' : 'denied'))
+      const body = {
+        ...f.body,
+        title,
+        description: conviteDoJogo,
+        sourceProjectId: 'meu_jogo',
+        studioMeta: { programmingLanguage: 'javascript', extensions: [], pro: false },
+        ...(tipo !== 'semProva'
+          ? {
+              triagem: {
+                versao: 'c'.repeat(64),
+                ...(tipo === 'familia' ? { pedido: randomUUID() } : { modelo }),
+              },
+            }
+          : {}),
+      }
+      if (tipo === 'familia') {
+        // A aprovação de uma versão no piloto anterior não vale como verificação do jogo.
+        expect((await f.request('/prepare', body)).status).toBe(403)
+        continue
+      }
+      if (tipo === 'outro') process.env.RAILWAY_ENVIRONMENT_ID = 'outro'
+      const reservation = await readStudioReserved(await f.request('/prepare', body))
+      const final = {
+        ...body,
+        playId: reservation.playId,
+        reservationId: reservation.reservationId,
+      }
+      if (tipo === 'modelo')
+        expect(
+          (await f.request('', { ...final, coverImageUrl: 'https://example.test/file.jpg' }))
+            .status,
+        ).toBe(403)
+      if (tipo === 'revogado') liberado = false
+      const response = await f.request('', final)
+      if (!liberado) expect(response.status).toBe(403)
+      else
+        expect((await readStudioPublication(response)).thread.status).toBe(
+          ['semProva', 'outro'].includes(tipo) ? 'pending' : 'visible',
+        )
+      process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+    }
+  } finally {
+    const keys = ['RAILWAY_ENVIRONMENT_ID', 'RAILWAY_PROJECT_ID']
+    keys.forEach((key, i) => {
+      if (prev[i]) process.env[key] = prev[i]
+      else delete process.env[key]
+    })
+  }
 })

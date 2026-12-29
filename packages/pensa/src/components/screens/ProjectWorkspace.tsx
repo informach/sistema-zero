@@ -1,3 +1,4 @@
+import { creatorBandIsInventor } from '@sistemazero/core/creator-tools'
 import {
   type PensaIdea,
   type PensaMission,
@@ -7,6 +8,10 @@ import {
   type PensaProjectView,
   pensaZeroPresentation,
 } from '@sistemazero/core/pensa'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { AbasDaTela, desde } from '@sistemazero/ui/kids'
+import { Dizer } from '@sistemazero/ui/kids/galeria'
+import { Gamepad2, Map as Mapa, MessageCircle } from 'lucide-react'
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from 'react'
 import { DESTINATION_NAMES, missionState, personName } from '../../core/copy'
 import { isFinalTest, missionNumber } from '../../core/planView'
@@ -15,15 +20,8 @@ import { ChatPanel, type Composer } from '../ChatPanel'
 import { usePensaUi } from '../context'
 import { GameCard, GameCardSummary } from '../GameCard'
 import { HostMenuButton, usePensaHostChrome } from '../hostChrome'
-import {
-  ArrowLeftIcon,
-  CardIcon,
-  ChatIcon,
-  LockIcon,
-  MapIcon,
-  PencilIcon,
-  PlayIcon,
-} from '../icons'
+import { InventorPlano } from '../InventorPlano'
+import { ArrowLeftIcon, LockIcon, PencilIcon, PlayIcon } from '../icons'
 import { MissionBrief, type RenderListen } from '../MissionBrief'
 import { MissionMap, MissionMapCompact } from '../MissionMap'
 import { Avatar, Chip, CreditsChip, DestinationChip, PensaMark, ZeroTrail } from '../ui'
@@ -32,11 +30,15 @@ import { Finished } from './Finished'
 
 export type ProjectTab = 'plano' | 'conversa' | 'carta'
 
-const TABS: Array<{ id: ProjectTab; label: string; icon: ReactNode }> = [
-  { id: 'plano', label: 'Plano', icon: <MapIcon size={20} /> },
-  { id: 'conversa', label: 'Conversa', icon: <ChatIcon size={20} /> },
-  { id: 'carta', label: 'Carta do jogo', icon: <CardIcon size={20} /> },
-]
+const ABAS = [
+  { id: 'plano', nome: 'Plano', icone: Mapa },
+  { id: 'conversa', nome: 'Conversa', icone: MessageCircle },
+  { id: 'carta', nome: 'Carta do jogo', icone: Gamepad2 },
+] as const
+/** Liga o desenho de cada aba ao que está lá, para quem ainda não lê. */
+const ONDE_FICA_CADA_PARTE =
+  'No mapa, você vê as missões. No balão, você conversa com o Zappy. No controle, você vê como é o seu jogo.'
+const idsDaAba = (id: ProjectTab) => ({ aba: `pz-tabbtn-${id}`, painel: `pz-panel-${id}` })
 
 export interface ProjectWorkspaceProps {
   view: PensaProjectView
@@ -81,10 +83,11 @@ export interface ProjectWorkspaceProps {
 /**
  * O projeto em andamento (Canvas "Projeto em andamento" e "No celular"): a próxima missão em
  * destaque, o mapa por etapa, a carta do jogo, as ideias para depois e a conversa ao lado. No
- * celular, Plano, Conversa e Carta do jogo viram abas no pé da tela.
+ * celular, Plano, Conversa e Carta do jogo viram abas.
  */
 export function ProjectWorkspace(props: ProjectWorkspaceProps) {
   const { view, revision, narrow, tab } = props
+  const band = useCreatorPresentation()?.band
   const zero = pensaZeroPresentation({
     revision,
     draft: view.draft,
@@ -108,6 +111,18 @@ export function ProjectWorkspace(props: ProjectWorkspaceProps) {
       <ProjectHeader {...props} />
       {narrow ? (
         <>
+          <AbasDaTela
+            rotulo="Partes do projeto"
+            abas={ABAS}
+            aberta={tab}
+            onAbrir={props.onTab}
+            ids={idsDaAba}
+            aoLado={
+              band && !desde(band, 'construtor') ? (
+                <Dizer frases={[ONDE_FICA_CADA_PARTE]} rotulo="Ouvir onde fica cada parte" />
+              ) : null
+            }
+          />
           <div
             className="pz-project__panel"
             role="tabpanel"
@@ -116,37 +131,6 @@ export function ProjectWorkspace(props: ProjectWorkspaceProps) {
           >
             {props.banners}
             {tab === 'plano' ? plan : tab === 'conversa' ? chat : carta}
-          </div>
-          <div className="pz-tabbar" role="tablist" aria-label="Partes do projeto">
-            {TABS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                id={`pz-tabbtn-${item.id}`}
-                aria-selected={tab === item.id}
-                aria-controls={tab === item.id ? `pz-panel-${item.id}` : undefined}
-                tabIndex={tab === item.id ? 0 : -1}
-                className="pz-tabbar__tab"
-                onClick={() => props.onTab(item.id)}
-                onKeyDown={(event) => {
-                  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
-                  event.preventDefault()
-                  const index = TABS.findIndex((entry) => entry.id === tab)
-                  const next =
-                    TABS[
-                      (index + (event.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length
-                    ]!
-                  props.onTab(next.id)
-                  requestAnimationFrame(() =>
-                    document.getElementById(`pz-tabbtn-${next.id}`)?.focus(),
-                  )
-                }}
-              >
-                {item.icon}
-                {item.label}
-              </button>
-            ))}
           </div>
         </>
       ) : (
@@ -196,13 +180,13 @@ function ProjectHeader(props: ProjectWorkspaceProps) {
         <button
           type="button"
           className="pz-btn pz-btn--card pz-btn--square"
-          aria-label="Voltar aos meus jogos"
+          aria-label="Voltar para Meus planos de jogos"
           disabled={props.composer.voiceBusy}
           onClick={onBack}
         >
           <ArrowLeftIcon size={20} />
         </button>
-        {narrow ? null : <PensaMark size="md" />}
+        {narrow ? null : <PensaMark />}
         <div className="pz-head__title">
           {renaming ? (
             <form
@@ -285,6 +269,8 @@ function PlanColumn(
   props: ProjectWorkspaceProps & { zero: ReturnType<typeof pensaZeroPresentation> },
 ) {
   const { view, revision, narrow, zero } = props
+  // O Inventor planeja por etapas, com "depende de" e a estimativa revista (prancha F9).
+  const inventor = creatorBandIsInventor(useCreatorPresentation()?.band)
   const next = view.nextAction
   const completed = next.type === 'completed'
   const applicable = revision.plan.missions.filter(
@@ -360,6 +346,15 @@ function PlanColumn(
         />
       ) : null}
       {narrow ? <MissionMapCompact {...mapProps} /> : <MissionMap {...mapProps} />}
+      {inventor ? (
+        <InventorPlano
+          projectId={view.project.id}
+          plan={revision.plan}
+          progress={view.progress}
+          availability={view.availability}
+          ideas={revision.definition.futureIdeas}
+        />
+      ) : null}
       {narrow ? null : (
         <div className="pz-project__pair">
           <GameCardSummary

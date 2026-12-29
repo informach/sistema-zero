@@ -5,15 +5,17 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import type { EditableStudioProject, Project, StudioProjectPlayerProps } from '@sistemazero/studio'
 import { describeProjectControls, type InternalPadMode } from '@sistemazero/studio/controls'
 import { BrandLogo } from '@sistemazero/ui/brand-logo'
+import { Botao, Voltar } from '@sistemazero/ui/kids'
 import {
   AlertCircle,
+  Archive,
   ArrowUpRight,
   Gamepad2,
   Keyboard,
-  Loader2,
   Maximize,
   Minimize,
   RotateCcw,
+  Users,
 } from 'lucide-react'
 import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -30,6 +32,8 @@ import {
   shouldRotateStage,
 } from '../../lib/stage-fit'
 import { KidsMascot } from '../cosmetics/presentation'
+import { Pontinhos } from '../estados/cartao-de-espera'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { PublicStage } from './public-stage'
 import { useFullscreen } from './use-fullscreen'
 
@@ -42,6 +46,41 @@ type PlayerComponent = ComponentType<
 // A "Sistema Zero Kids" no rodapé leva à oferta do Desafio do 1º jogo. Por ora,
 // a home do site (a usuária troca pela URL da oferta quando tiver).
 const SITE_URL = 'https://sistemazero.com.br'
+/** MP-26: o jogo guardado pela regra de hospedagem (o mesmo código da resposta do `/jogar`). */
+const DORMANT_CODE = 'STUDIO_PLAY_DORMANT'
+const DORMANT_TITLE = 'Este jogo está guardado.'
+const DORMANT_TEXT =
+  'O jogo e o link continuam salvos e voltam a abrir quando o acesso de quem criou voltar.'
+/** O maior atraso que o `setTimeout` aceita; prazos maiores são reagendados em etapas. */
+const MAX_TIMER_MS = 2_147_000_000
+
+/** O jogo que já está na página (a festa do fim da aula): não busca nada nem mostra autor. */
+export interface LocalPlayerGame {
+  project: EditableStudioProject
+  pythonRuntimeEnvironment?: StudioProjectPlayerProps['pythonRuntimeEnvironment']
+  proBuild?: StudioProjectPlayerProps['proBuild']
+}
+
+type PlayerStatus = 'loading' | 'ready' | 'error' | 'dormant'
+
+/** A resposta do servidor diz que o jogo está guardado (403 com o código da regra). */
+async function isDormantResponse(response: Response): Promise<boolean> {
+  if (response.status !== 403) return false
+  try {
+    const body: unknown = await response.clone().json()
+    return Boolean(
+      body &&
+        typeof body === 'object' &&
+        'error' in body &&
+        body.error &&
+        typeof body.error === 'object' &&
+        'code' in body.error &&
+        body.error.code === DORMANT_CODE,
+    )
+  } catch {
+    return false
+  }
+}
 
 // Ritmo com que perguntamos o formato do palco ao jogo. Rajada curta no começo
 // (o caso comum: o canvas nasce no "Ao iniciar", em menos de um segundo) e, se
@@ -98,6 +137,7 @@ export function PublicPlayer({
   brandLabel = 'Sistema Zero',
   skin = 'kids',
   embedded = false,
+  jogarJunto = null,
 }: {
   id: string
   brandLabel?: string
@@ -109,6 +149,11 @@ export function PublicPlayer({
   skin?: 'kids' | 'adult'
   /** Dentro de uma ferramenta, respeita a altura disponível do diálogo. */
   embedded?: boolean
+  /**
+   * MP-45: o endereço da sala do jogo (`/jogar/<id>/sala`), só para o autor (a página confere no
+   * servidor). O botão "Jogar junto" só aparece quando o jogo tem o Multiplayer.
+   */
+  jogarJunto?: string | null
 }) {
   // `id` identifica todo o recurso assíncrono e todo o estado de execução do
   // jogo. Uma key nova desmonta a instância anterior de forma atômica: autor,
@@ -120,6 +165,25 @@ export function PublicPlayer({
       brandLabel={brandLabel}
       skin={skin}
       embedded={embedded}
+      jogarJunto={jogarJunto}
+    />
+  )
+}
+
+/**
+ * O jogo da própria criança em tela cheia, com o mesmo palco da página de jogar (proporção do jogo,
+ * controles na tela do toque, foco no jogo). Sem link para fora: a saída é o Voltar.
+ */
+export function LocalGamePlayer({ game, onBack }: { game: LocalPlayerGame; onBack: () => void }) {
+  return (
+    <PublicPlayerForProject
+      id="local"
+      brandLabel=""
+      skin="kids"
+      embedded
+      jogarJunto={null}
+      local={game}
+      onBack={onBack}
     />
   )
 }
@@ -129,18 +193,26 @@ function PublicPlayerForProject({
   brandLabel,
   skin,
   embedded,
+  jogarJunto,
+  local,
+  onBack,
 }: {
   id: string
   brandLabel: string
   skin: 'kids' | 'adult'
   embedded: boolean
+  jogarJunto: string | null
+  local?: LocalPlayerGame
+  onBack?: () => void
 }) {
   const adult = skin === 'adult'
   const [Player, setPlayer] = useState<PlayerComponent | null>(null)
   const [project, setProject] = useState<EditableStudioProject | null>(null)
   const [published, setPublished] = useState<StudioProjectPlayerProps['published']>()
   const [author, setAuthor] = useState<string | null>(null)
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [status, setStatus] = useState<PlayerStatus>('loading')
+  // MP-26: até quando o jogo aberto roda sem perguntar de novo (fim da cauda dos 12 meses).
+  const [hostingUntil, setHostingUntil] = useState<number | null>(null)
   const [runtimeError, setRuntimeError] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
   const [muted, setMuted] = useState(false)
@@ -161,6 +233,10 @@ function PublicPlayerForProject({
         body: JSON.stringify(input),
         signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
       })
+      if (await isDormantResponse(response)) {
+        setStatus('dormant')
+        throw Object.assign(new Error(DORMANT_TITLE), { status: 403 })
+      }
       const body: unknown = await readJsonBodyWithLimit(response, 2_000_000)
       if (!response.ok)
         throw Object.assign(
@@ -180,6 +256,14 @@ function PublicPlayerForProject({
     setRuntimeError(null)
     void (async () => {
       try {
+        if (local) {
+          const mod = await import('@sistemazero/studio/player')
+          if (!active) return
+          setPlayer(() => mod.StudioProjectPlayer)
+          setProject(local.project)
+          setStatus('ready')
+          return
+        }
         const [mod, res] = await Promise.all([
           import('@sistemazero/studio/player'),
           fetch(`/api/studio/play/${encodeURIComponent(id)}?reload=${reloadKey}`, {
@@ -189,9 +273,11 @@ function PublicPlayerForProject({
         ])
         if (!active) return
         if (!res.ok) {
-          setStatus('error')
+          setStatus((await isDormantResponse(res)) ? 'dormant' : 'error')
           return
         }
+        const until = Date.parse(res.headers.get('X-Studio-Hosting-Until') ?? '')
+        setHostingUntil(Number.isFinite(until) ? until : null)
         const rawAuthor = res.headers.get('X-Author-Name')
         const raw: unknown = await res.json()
         let proj: EditableStudioProject
@@ -248,7 +334,25 @@ function PublicPlayerForProject({
       active = false
       controller.abort()
     }
-  }, [id, reloadKey])
+  }, [id, reloadKey, local])
+
+  // MP-26: o player já aberto pergunta de novo no fim da cauda dos 12 meses. Renovado, o jogo
+  // recomeça igual; sem renovação, a resposta é o estado guardado.
+  useEffect(() => {
+    if (status !== 'ready' || hostingUntil === null) return
+    let timer: ReturnType<typeof setTimeout>
+    const schedule = () => {
+      const wait = hostingUntil - Date.now()
+      if (wait <= 0) {
+        setStatus('loading')
+        setReloadKey((key) => key + 1)
+        return
+      }
+      timer = setTimeout(schedule, Math.min(wait, MAX_TIMER_MS))
+    }
+    schedule()
+    return () => clearTimeout(timer)
+  }, [status, hostingUntil])
 
   // ⚠️ No desktop o teclado É o controle, e ele não chegava ao jogo: o foco nasce
   // na página de fora, então a criança abria o link, apertava a seta e não
@@ -268,7 +372,8 @@ function PublicPlayerForProject({
     // ⚠️ Só se ninguém tiver o foco ainda: quem chegou de Tab e está no cabeçalho
     // não pode ser puxado para o jogo no meio da navegação.
     const atual = document.activeElement
-    if (atual && atual !== document.body && atual !== iframe) return
+    // O contêiner do jogo com o foco (o diálogo que acabou de abrir) não conta como alguém.
+    if (atual && atual !== document.body && !atual.contains(iframe)) return
     iframe.focus({ preventScroll: true })
   }, [])
 
@@ -355,13 +460,18 @@ function PublicPlayerForProject({
   const runtime = useMemo(() => (project ? publicRuntimeLabel(project) : null), [project])
   // Tela sensível ao toque OU janela estreita pedem o console. Medido AO VIVO: a
   // versão lida uma vez no mount ficava velha assim que o aparelho girava.
-  const automaticGamepad = viewport.coarse || (viewport.w > 0 && viewport.w < 768)
+  // A Cena Viva se joga tocando no palco e não lê tecla nenhuma: o console só tomaria a tela dela.
+  const semTeclas = project?.installedExtensions?.some(({ id }) => id === 'cena-viva') ?? false
+  const automaticGamepad = !semTeclas && (viewport.coarse || (viewport.w > 0 && viewport.w < 768))
   const gamepadVisible = resolveGamepadVisibility(automaticGamepad, gamepadOverride)
   const landscape = viewport.w > viewport.h
   // Sem os controles o palco pode girar para usar o lado comprido do aparelho.
   // Com eles não: o console em pé já preenche a tela, e girar deitaria o direcional.
   padDesejadoRef.current = gamepadVisible ? 'off' : (controls.ownPadMode ?? 'off')
+  // Na festa o cabeçalho fica fora do palco (ver embaixo), e a Cena Viva já cabe em pé: não giram.
   const rotated =
+    !local &&
+    !semTeclas &&
     !gamepadVisible &&
     shouldRotateStage({
       viewportW: viewport.w,
@@ -393,8 +503,17 @@ function PublicPlayerForProject({
     handleRestart()
   }
 
+  // MP-45: o caminho para a sala do jogo, só para o autor e só quando o jogo tem o Multiplayer.
+  const salaDoJogo =
+    jogarJunto &&
+    status === 'ready' &&
+    project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')
+      ? jogarJunto
+      : null
+
   const header = adult ? (
     <AdultHeader
+      jogarJunto={salaDoJogo}
       title={status === 'ready' ? title : null}
       runtime={status === 'ready' ? runtime : null}
       author={author}
@@ -406,13 +525,22 @@ function PublicPlayerForProject({
       fullscreen={telaCheia}
       onToggleFullscreen={alternarTelaCheia}
     />
+  ) : local ? (
+    <header className="relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 py-2 sm:px-6 sm:py-3">
+      <Voltar como="button" rotulo="Voltar" onClick={onBack} />
+      {status === 'ready' ? (
+        <Botao papel="denovo" emPeNoCelular onClick={handleRestart}>
+          Jogar de novo
+        </Botao>
+      ) : null}
+    </header>
   ) : (
     <header
-      className={`relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 ${
+      className={`relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 ${
         rotated ? 'py-0' : 'py-2 sm:px-6 sm:py-3'
       }`}
     >
-      <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex min-w-0 flex-1 basis-44 items-center gap-2.5">
         {/* Mascote sai quando a altura está disputada: console ou palco girado */}
         {!gamepadVisible && !rotated && (
           <KidsMascot expression="celebrating" className="size-9 shrink-0 kid-float" />
@@ -427,11 +555,25 @@ function PublicPlayerForProject({
           />
         ) : null}
       </div>
-      <div className="flex shrink-0 items-center gap-2">
-        <p className="text-muted-foreground text-xs sm:text-sm">
+      <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
+        {salaDoJogo ? (
+          <a
+            href={salaDoJogo}
+            data-jogar-junto=""
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-3 font-bold text-primary-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            <Users aria-hidden="true" className="size-4" />
+            Jogar junto
+          </a>
+        ) : null}
+        <p
+          className="flex min-w-0 max-w-full items-center gap-1 whitespace-nowrap text-muted-foreground text-xs sm:text-sm"
+          title={author ?? undefined}
+        >
           {author ? (
             <>
-              feito por <span className="font-bold text-foreground">{author}</span> ·{' '}
+              feito por{' '}
+              <span className="max-w-32 truncate font-bold text-foreground">{author}</span> ·
             </>
           ) : (
             'feito no '
@@ -493,6 +635,9 @@ function PublicPlayerForProject({
         />
       )}
 
+      {/* O Voltar da festa fica no mesmo lugar do carregando ao jogo: dentro do palco ele nascia de
+          novo quando o jogo abria, e um toque nesse instante se perdia. */}
+      {local ? header : null}
       {status === 'ready' && Player && project ? (
         <PublicStage
           rootRef={stageRootRef}
@@ -506,7 +651,7 @@ function PublicPlayerForProject({
           landscape={landscape}
           stageAspect={stageAspect}
           controls={controls}
-          header={header}
+          header={local ? null : header}
           frameClassName={adult ? 'rounded-2xl border-2 border-(--topo-borda) bg-black' : undefined}
         >
           <Player
@@ -516,6 +661,8 @@ function PublicPlayerForProject({
             muted={muted}
             published={published}
             pythonRuntimeRequest={pythonRuntimeRequest}
+            pythonRuntimeEnvironment={local?.pythonRuntimeEnvironment}
+            proBuild={local?.proBuild}
             onReady={focarJogo}
             onError={(error) => {
               setRuntimeError(
@@ -523,7 +670,8 @@ function PublicPlayerForProject({
                   ? error.message.slice(0, 2000)
                   : null,
               )
-              setStatus('error')
+              // O ambiente Python recusado pela regra já pôs o estado guardado.
+              setStatus((current) => (current === 'dormant' ? current : 'error'))
             }}
             title={title}
           />
@@ -535,14 +683,35 @@ function PublicPlayerForProject({
         </>
       ) : (
         <>
-          {header}
+          {local ? null : header}
           <div className="relative z-10 flex min-h-0 flex-1 flex-col">
             {status === 'loading' ? (
-              <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-                <KidsMascot expression="thinking" className="size-16 kid-float" />
-                <p className="font-bold [font-family:var(--font-display)] text-muted-foreground">
-                  Preparando o jogo…
+              <EsperaDaFaixa
+                ferramenta="jogo"
+                padrao={
+                  <div
+                    role="status"
+                    className="flex flex-1 flex-col items-center justify-center gap-3 text-center"
+                  >
+                    <KidsMascot expression="thinking" className="size-16 kid-float" />
+                    <p className="font-bold [font-family:var(--font-display)] text-muted-foreground">
+                      Preparando o jogo
+                    </p>
+                    <Pontinhos className="text-primary" />
+                  </div>
+                }
+              />
+            ) : status === 'dormant' ? (
+              <div
+                role="status"
+                data-hosting-state="dormant"
+                className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center"
+              >
+                <KidsMascot expression="sleeping" className="size-16" />
+                <p className="font-bold [font-family:var(--font-display)] text-lg">
+                  {DORMANT_TITLE}
                 </p>
+                <p className="max-w-xs text-muted-foreground text-sm">{DORMANT_TEXT}</p>
               </div>
             ) : (
               <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
@@ -550,10 +719,15 @@ function PublicPlayerForProject({
                 <p className="font-bold [font-family:var(--font-display)] text-lg">
                   {runtimeError
                     ? 'Não foi possível executar este jogo.'
-                    : 'Não encontramos este jogo.'}
+                    : local
+                      ? 'O jogo não abriu agora.'
+                      : 'Não encontramos este jogo.'}
                 </p>
                 <p className="max-w-xs text-muted-foreground text-sm">
-                  {runtimeError ?? 'O link pode estar errado ou o jogo não está mais disponível.'}
+                  {runtimeError ??
+                    (local
+                      ? 'Ele continua guardado na sua aula.'
+                      : 'O link pode estar errado ou o jogo não está mais disponível.')}
                 </p>
               </div>
             )}
@@ -609,6 +783,7 @@ function RuntimeBadge({
 
 /** O cabeçalho marinho da página pública na comunidade adulta. */
 function AdultHeader({
+  jogarJunto,
   title,
   runtime,
   author,
@@ -620,6 +795,8 @@ function AdultHeader({
   fullscreen,
   onToggleFullscreen,
 }: {
+  /** MP-45: a sala do jogo (só o autor, jogo com o Multiplayer). */
+  jogarJunto: string | null
   title: string | null
   runtime: ReturnType<typeof publicRuntimeLabel> | null
   author: string | null
@@ -678,6 +855,16 @@ function AdultHeader({
       </div>
       {ready ? (
         <div className="flex flex-wrap gap-2.5">
+          {jogarJunto ? (
+            <a
+              href={jogarJunto}
+              data-jogar-junto=""
+              className={`${ADULT_BUTTON} bg-primary text-primary-foreground hover:bg-(--primary-hover)`}
+            >
+              <Users aria-hidden="true" className="size-5" />
+              Jogar junto
+            </a>
+          ) : null}
           <button
             type="button"
             aria-pressed={gamepadVisible}
@@ -714,7 +901,7 @@ function AdultStatus({
   runtimeError,
   onReload,
 }: {
-  status: 'loading' | 'ready' | 'error'
+  status: PlayerStatus
   runtimeError: string | null
   onReload: () => void
 }) {
@@ -722,8 +909,18 @@ function AdultStatus({
     <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-6 text-center text-[17px]">
       {status === 'loading' ? (
         <div role="status" className="flex flex-col items-center gap-3">
-          <Loader2 aria-hidden="true" className="size-10 animate-spin" />
-          <p className="m-0 font-bold text-[20px] text-white">Preparando o jogo…</p>
+          <p className="m-0 font-bold text-[20px] text-white">Preparando o jogo</p>
+          <Pontinhos />
+        </div>
+      ) : status === 'dormant' ? (
+        <div
+          role="status"
+          data-hosting-state="dormant"
+          className="flex max-w-md flex-col items-center gap-3"
+        >
+          <Archive aria-hidden="true" className="size-10" />
+          <p className="m-0 font-bold text-[20px] text-white">{DORMANT_TITLE}</p>
+          <p className="m-0">{DORMANT_TEXT}</p>
         </div>
       ) : (
         <div role="alert" className="flex max-w-md flex-col items-center gap-3">

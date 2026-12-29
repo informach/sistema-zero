@@ -1,0 +1,249 @@
+{
+  "data": "2026-12-28",
+  "itens": [
+    {
+      "slug": "educacao-financeira-explorador",
+      "tipo": "course",
+      "trilha": "educacao-financeira",
+      "posicao": 0,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/c677b617-b70d-471d-88b2-b9d320269554.webp",
+      "sha256": "41aa99ac448b8cf2ee17e3224368312429c5bd0295e5de4a86b1f2f93f2f2c4e",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/educacao-financeira-explorador/120f619b7c3d99345868ba94edf13d224cd96e45e3753b179b0448db21409226.jpg",
+      "aulas": 19,
+      "partes": 42,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "educacao-financeira-explorador-basico",
+      "tipo": "library",
+      "trilha": "educacao-financeira",
+      "posicao": 1,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/5e278f36-d7e8-4bfd-8e5c-cc215563a906.webp",
+      "sha256": "e6cb2ae5db10d1486a886b0c46f2307b5209b8a3094ff8403c3bf9819a5a0682"
+    },
+    {
+      "slug": "educacao-financeira-explorador-intermediario",
+      "tipo": "library",
+      "trilha": "educacao-financeira",
+      "posicao": 2,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/b53d2604-ec2c-48da-8943-d433b6b5c80b.webp",
+      "sha256": "513c91b8bed656a8a31655b174a2e77ff69e25ef577ec6f6136f85d466dd2e20"
+    },
+    {
+      "slug": "educacao-financeira-explorador-avancado",
+      "tipo": "library",
+      "trilha": "educacao-financeira",
+      "posicao": 3,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/b8a9f899-dbde-4760-b954-6ab444603de8.webp",
+      "sha256": "7a7cd4abdf3494ee5b31d0aa8ec67bc523b5d94f2430648d77f827c465107c8d"
+    },
+    {
+      "slug": "educacao-financeira-explorador-avaliacao",
+      "tipo": "library",
+      "trilha": "educacao-financeira",
+      "posicao": 4,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/dd1df88b-9b4a-404c-89af-f5a4bd806420.webp",
+      "sha256": "4bdac25c51ce658d381524535354e1da329b43d7c77b58fbdddbb6a34d9265f2"
+    },
+    {
+      "slug": "matematica-olimpica-explorador",
+      "tipo": "course",
+      "trilha": "matematica",
+      "posicao": 0,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/ccef990e-6185-4078-9a37-71e06b442a0a.webp",
+      "sha256": "f27664f05c10b842619df6d85a831e14399892d17d3658ea263293a2f6b9ba30",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/matematica-olimpica-explorador/48d3bc36e19d9dc2d862a7850723c73245c1080fcd10b1a6212d2b7b95f70cb6.jpg",
+      "aulas": 32,
+      "partes": 79,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "matematica-explorador-basico",
+      "tipo": "library",
+      "trilha": "matematica",
+      "posicao": 1,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/b77b9dfc-214d-4044-873f-2b940cac6c5b.webp",
+      "sha256": "8972eef34d14afbd60225ce3ab2ead822c6db66f7d692dde3bbbd5e4d1bc347b"
+    },
+    {
+      "slug": "matematica-explorador-intermediario",
+      "tipo": "library",
+      "trilha": "matematica",
+      "posicao": 2,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/c45ed57e-36e7-4cda-8563-9cb9bc4a0da6.webp",
+      "sha256": "803cc8b17dc42c7a219a217ece6d32ff9aea7126eae66eb47471d412c3a83ed5"
+    },
+    {
+      "slug": "matematica-explorador-avancado",
+      "tipo": "library",
+      "trilha": "matematica",
+      "posicao": 3,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/e8c516ba-5858-40a2-af87-9b2d2037ff36.webp",
+      "sha256": "0c18e761e341282f40f095996f84147e7122473e8659a9f65139eb3553adad1f"
+    },
+    {
+      "slug": "avaliacao-mirim-1-fase-1",
+      "tipo": "library",
+      "trilha": "matematica",
+      "posicao": 4,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/9358dc59-f660-49d7-bcc5-87fe045ad291.webp",
+      "sha256": "5dc2cd4de4f7e98e265a1abbbf814ca026bfdab5a013426a494749ee0f8fc485"
+    },
+    {
+      "slug": "avaliacao-mirim-1-fase-2",
+      "tipo": "library",
+      "trilha": "matematica",
+      "posicao": 5,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/6ea7c079-9f78-46de-9308-671bc4fbc7c8.webp",
+      "sha256": "ec089856107a4c9030e661b01f99dc2e8fe17b87d1bda299508b871c7b6e0c53"
+    },
+    {
+      "slug": "avaliacao-canguru-p-explorador",
+      "tipo": "library",
+      "trilha": "matematica",
+      "posicao": 6,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/cc72bbc4-7c61-4a1f-b276-95a7d496459a.webp",
+      "sha256": "625472a6348e794c433138ade314e3c6ff119f1a2d74634548c6eec2b11d1bc2"
+    },
+    {
+      "slug": "computacao-explorador",
+      "tipo": "course",
+      "trilha": "computacao",
+      "posicao": 0,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/5714226f-156e-4ccf-8d47-260db6a4e6a8.webp",
+      "sha256": "9505d9ccfed3287193922f27bd34b51e1065eba7d433e243fec1078428f3ded5",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/computacao-explorador/c37983babf558264c7814caca2043c092cab0b12a1fdf35112ed80af38482448.jpg",
+      "aulas": 12,
+      "partes": 32,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "computacao-explorador-basico",
+      "tipo": "library",
+      "trilha": "computacao",
+      "posicao": 1,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/22bd334a-8fec-499a-ab2c-8a050826c4f2.webp",
+      "sha256": "7beb67f2eeeb715f1096e887e06a9b69c688f48499b1ca28fee346a502337f45"
+    },
+    {
+      "slug": "computacao-explorador-intermediario",
+      "tipo": "library",
+      "trilha": "computacao",
+      "posicao": 2,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/b355a55b-6f5b-412b-9bb1-7917f3fe313b.webp",
+      "sha256": "3602739921b1b3c71ba5fac4c678e97a184d35bab023309cbc34db83f5db0fac"
+    },
+    {
+      "slug": "computacao-explorador-avancado",
+      "tipo": "library",
+      "trilha": "computacao",
+      "posicao": 3,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/d341b991-a749-4ec3-b389-37a0d586ce29.webp",
+      "sha256": "24070c601549efd4c04c7c21deda43a5a8d4a608b4795db72837877294d04a89"
+    },
+    {
+      "slug": "computacao-explorador-simulado-final",
+      "tipo": "library",
+      "trilha": "computacao",
+      "posicao": 4,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/d895a937-99f3-4c38-82a1-cc2b1584c12d.webp",
+      "sha256": "92c27b82a7a048fc04b6e3583ac3d03e564addba58853b12e2d1a777cde2e3b6"
+    },
+    {
+      "slug": "o-robo-explorador",
+      "tipo": "course",
+      "trilha": "criacao-de-jogos",
+      "posicao": 0,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/32fd0ff1-7ed7-4c4e-a6de-139d9ee1080d.webp",
+      "sha256": "12a449ce5039d44b743276195ba10bee452892adbf7ad5b8e853a3e19a290641",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/o-robo-explorador/9c017f45c9969bdf8c423f2765794d585cefa2fd96c56519351a7fc46a6ed788.jpg",
+      "aulas": 1,
+      "partes": 5,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "cade-o-passaro",
+      "tipo": "course",
+      "trilha": "criacao-de-jogos",
+      "posicao": 1,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/7b2665a9-b28d-4f37-ae96-dd7993441261.webp",
+      "sha256": "a7feb8e66e6e54a592aeebe52b3a7305b5cdc6bd3b7abe23ea4dfc4cd3a14166",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/cade-o-passaro/d19ace0bcadb21657099dd404b1d9aada423443fcacccd9e14ce49847d1c0ee2.jpg",
+      "aulas": 2,
+      "partes": 6,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "o-peixe-vai-e-volta",
+      "tipo": "course",
+      "trilha": "criacao-de-jogos",
+      "posicao": 2,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/dd543be0-5212-409c-9548-07f25d06369f.webp",
+      "sha256": "e677d32a94fec19c0a14b749ab2ac522f25b7b472f17c6683b3816a9eb91b5f9",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/o-peixe-vai-e-volta/9bee68c6a5829ac88b594dfcc25d4c14323e3af188c98040a65533134729cf27.jpg",
+      "aulas": 2,
+      "partes": 6,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "guarda-estrelas",
+      "tipo": "course",
+      "trilha": "criacao-de-jogos",
+      "posicao": 3,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/2792fb47-d4c0-4703-ad7d-98230dc43565.webp",
+      "sha256": "7f5b56139edd5a9dd790305b838bca3e0b4a08e2f5ed6f3103b7023e58d73862",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/guarda-estrelas/0fe37f740f0e8a5d5adcca469efbab10d55f3436550a5d97f3f2356dac244d87.jpg",
+      "aulas": 2,
+      "partes": 7,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "decola-foguete",
+      "tipo": "course",
+      "trilha": "criacao-de-jogos",
+      "posicao": 4,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/e619a7be-e292-4622-9171-2c481b4520c3.webp",
+      "sha256": "b988222b405f10f1e13db58fcd5c2c89237a9141c3a43349e81d51677fd2bced",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/decola-foguete/41691583c716e163d196b8c6e2ec244121fa15e2d60b05daeaa873144cf9e828.jpg",
+      "aulas": 2,
+      "partes": 7,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "o-resgate-do-sapo",
+      "tipo": "course",
+      "trilha": "criacao-de-jogos",
+      "posicao": 5,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/90e0a12a-8fc9-46ef-8c3a-3d19cd3b5620.webp",
+      "sha256": "fb1d0e44c906d4b806dc3bd88488432ce358128f5bffeaded72eddfd8e59da13",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/o-resgate-do-sapo/d4009c2c676306144ee3ee135dbe03d9da54e1f85c3ecbc934984cda2e5ea468.jpg",
+      "aulas": 2,
+      "partes": 8,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "o-foguete-na-mesa-3d",
+      "tipo": "course",
+      "trilha": "criacao-de-jogos",
+      "posicao": 6,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/7d5aaf3f-f4bf-43be-9d4f-156cee68d735.webp",
+      "sha256": "119ac2d1d0ea09f71b58b6753c0bf5a5df4aa080f47e91adadfd4f1e31b96c69",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/o-foguete-na-mesa-3d/9c197e5becb0abbd3a45af935fc58a40bacf68a8af9a6b304d1ab70e88d9532d.jpg",
+      "aulas": 2,
+      "partes": 6,
+      "travaDeVideo": true
+    },
+    {
+      "slug": "meu-jogo-de-explorador",
+      "tipo": "course",
+      "trilha": "criacao-de-jogos",
+      "posicao": 7,
+      "selo": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/badges/7f97d288-ab55-4351-877c-80ab0b52117b.webp",
+      "sha256": "161f92834c4119e873d6fc2eb00305fb41e9a669a94fa5a0f8ea0dc5010a4bf4",
+      "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/meu-jogo-de-explorador/ffebe729274371c5cdbf455f67eab1576187fe9e771d2b6e9f962ad95723e418.jpg",
+      "aulas": 2,
+      "partes": 6,
+      "travaDeVideo": true
+    }
+  ]
+}

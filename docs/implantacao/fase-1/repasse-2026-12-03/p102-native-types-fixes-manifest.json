@@ -1,0 +1,65 @@
+{
+  "unit": "Correções do snapshot tipos de7c09ebb sem tsc local",
+  "files": [
+    {
+      "path": "packages/members/src/application/learning/learning-execution.service.ts",
+      "scope": "assertBlock blockId,false,{signal} na leitura de modelo Pinta"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/learning-studio-binding.repository.ts",
+      "scope": "assertStoredLearningStudioBinding após INSERT usa helper real já renomeado"
+    },
+    {
+      "path": "packages/members/src/composition-root.ts",
+      "scope": "removidas somente duas propriedades rewards mortas após atomicidade SQL"
+    },
+    {
+      "path": "packages/members/tests/fakes/native-learning-in-memory.ts",
+      "scope": "cooldown options não leva revision; revisão permanece no command/ledger separado"
+    },
+    {
+      "path": "packages/members/tests/db/learning-storage-context.test.ts",
+      "scope": "formato explicitamente seedado/asserted nativo; legado mantém projeção; galeria exige item antes seed; sourceProject narrowed object antes SQL/asserts"
+    },
+    {
+      "path": "packages/members/tests/db/staff-learning-review.test.ts",
+      "scope": "snapshot: PintaLessonDelivery explícito, sem cast"
+    },
+    {
+      "path": "packages/member-shell/src/routes/certificate.ts",
+      "scope": "somente chamada renderCertificatePdf recebe config ?? {}; hash/chave/comparação continuam config factual null, sem alterar igualdade"
+    },
+    {
+      "path": "packages/member-shell/src/server/pensa/context.ts",
+      "scope": "metadado preview sem locked mantém referências de conteúdo, não inventa estado"
+    },
+    {
+      "path": "packages/member-shell/tests/fixtures/zappy-python.ts",
+      "scope": "fixture chama domínio contextual de aula diretamente; AuthorizePythonAnalysisService não tem mais lesson"
+    },
+    {
+      "path": "packages/member-shell/tests/voice-spoken-forwarding.test.ts",
+      "scope": "nonce resposta+ACK e nova entrega operationId/revision via BFF nativo estrito"
+    },
+    {
+      "path": "packages/member-shell/tests/native-course-presentation.test.ts",
+      "scope": "tipo PublicOwnCertificateList explícito no fixture"
+    },
+    {
+      "path": "packages/member-shell/tests/certificate-owned-routes.test.ts",
+      "scope": "regressão null config + nova leitura factual; não renova recibo anterior"
+    }
+  ],
+  "evidence": {
+    "native-types-storage-fixtures-final.log": "SQL real5/35 GUID fechado",
+    "native-types-staff-pinta-fixture-final.log": "SQL real1/7 GUID fechado",
+    "native-types-shell-final.log": "24/179 sem SQL",
+    "native-types-certificate-bff-final.log": "25/88; PDF/rota própria, incluindo null config + autorização perto da entrega"
+  },
+  "notOwned": [
+    "Pinta recovery helper+seus testes transferidos ao peer após parse/nonnull inicial",
+    "Root: error-handler duplicado/Hub RequestInfo/ArqHTMLElement/hook storage",
+    "Comércio: attachment narrowing/course fakes/tuples/E6E7 tipos"
+  ],
+  "remaining": "tipos remotos precisam qualificar; não há claim de compilação verde"
+}

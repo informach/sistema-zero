@@ -1,0 +1,199 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-visionario",
+  "lessonSlug": "educacao-financeira-visionario-aula-10",
+  "title": "Poupança e títulos públicos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da caderneta de poupança, conhecer a regra de rendimento ligada à Selic e reconhecer que o rendimento de cada depósito é creditado no seu aniversário.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nReconhecer o título público como empréstimo ao governo, o Tesouro Direto como acesso e o preço antes do vencimento como variável, e comparar planos de parcelas mensais pela duração, pelo valor e pela data de cada parcela.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Depósitos de R$ 600 em 5 de maio e R$ 400 em 15 de maio, a 0,5% ao mês. Consulta em 10 de junho. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe os dois ciclos.",
+                "hints": [
+                  "Cada depósito tem o seu aniversário. Qual é a data de cada um?",
+                  "Quanto cada depósito rende no seu ciclo? Some os dois.",
+                  "Compare as duas datas de aniversário com a data da consulta."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "depois": "Por que o extrato de 10 de junho ainda não mostrava a soma inteira?",
+                  "titulo": "Dois aniversários",
+                  "consulta": "Pessoa física. Depósitos de R$ 600 em 5 de maio e R$ 400 em 15 de maio. Use 0,5% ao mês e TR zero. Não há saque até 10 de junho. Cada depósito tem seu aniversário.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["15 de junho", "R$ 3", "5 de junho", "R$ 5"],
+                    "alvos": [
+                      "Primeiro crédito",
+                      "Segundo crédito previsto",
+                      "Juro recebido até 10 de junho"
+                    ]
+                  },
+                  "respostas": [
+                    "A TR era negativa.",
+                    "O segundo ciclo ainda estava em curso.",
+                    "A taxa mensal vale apenas para o primeiro depósito."
+                  ],
+                  "leituras": [
+                    "Pessoa física. Depósitos de R$ 600 em 5 de maio e R$ 400 em 15 de maio. Use 0,5% ao mês e TR zero. Não há saque até 10 de junho. Cada depósito tem seu aniversário. Destinos. Primeiro crédito, Segundo crédito previsto, Juro recebido até 10 de junho. Peças. 15 de junho, R$ 3, 5 de junho, R$ 5.",
+                    "Opção 1. A TR era negativa. Opção 2. O segundo ciclo ainda estava em curso. Opção 3. A taxa mensal vale apenas para o primeiro depósito."
+                  ],
+                  "previsao": {
+                    "pergunta": "Em 10 de junho os dois depósitos já receberam juros?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se tudo ficar na conta até 15 de junho, qual será a soma dos dois primeiros créditos em reais?",
+                    "unidade": "R$",
+                    "modelo": "Crédito de cada ciclo = depósito mantido × taxa mensal decimal."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 500,
+                  "variacao": "Confira se você usou cada depósito no próprio ciclo, sem juntar os dois num só.",
+                  "ajuste": "Confira a peça em reais: ela conta só o que foi creditado até 10 de junho?",
+                  "tente": "Compare as duas datas de aniversário com a data da consulta.",
+                  "explanation": "O primeiro ciclo gera R$ 3 e o segundo, R$ 2. Até 10 de junho só houve o primeiro crédito. A regra do exemplo depende da data de cada depósito e da taxa adotada."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Educa+ paga R$ 600 por mês por 5 anos; RendA+, R$ 180 por mês por 20 anos. Toque numa peça e depois no espaço dela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Converta anos em meses e some os pagamentos.",
+                "hints": [
+                  "Multiplique cada prazo por doze e depois pelo pagamento correspondente.",
+                  "Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
+                  "Considere quando cada parcela fica disponível."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "depois": "Qual ressalva importa antes de chamar os fluxos de equivalentes?",
+                  "titulo": "Renda com data final",
+                  "consulta": "Na simulação em reais de hoje, Educa+ paga R$ 600 por mês por 5 anos e RendA+ paga R$ 180 por mês por 20 anos. Ignore o valor do dinheiro no tempo nesta primeira soma.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 43.200", "240", "60", "R$ 36.000"],
+                    "alvos": [
+                      "Meses no Educa+",
+                      "Meses no RendA+",
+                      "Soma no Educa+",
+                      "Soma no RendA+"
+                    ]
+                  },
+                  "respostas": [
+                    "Para comparar valor presente, precisamos das datas e de uma taxa de desconto.",
+                    "Somar parcelas sempre resolve qualquer comparação.",
+                    "Os pagamentos mensais são perpétuos."
+                  ],
+                  "leituras": [
+                    "Na simulação em reais de hoje, Educa+ paga R$ 600 por mês por 5 anos e RendA+ paga R$ 180 por mês por 20 anos. Ignore o valor do dinheiro no tempo nesta primeira soma. Destinos. Meses no Educa+, Meses no RendA+, Soma no Educa+, Soma no RendA+. Peças. R$ 43.200, 240, 60, R$ 36.000.",
+                    "Opção 1. Para comparar valor presente, precisamos das datas e de uma taxa de desconto. Opção 2. Somar parcelas sempre resolve qualquer comparação. Opção 3. Os pagamentos mensais são perpétuos."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual tem maior soma de parcelas?",
+                    "opcoes": ["Educa+", "RendA+", "São iguais"]
+                  },
+                  "revisao": {
+                    "pergunta": "Que parcela mensal do RendA+ igualaria a soma do Educa+ mantendo os 20 anos?",
+                    "unidade": "R$",
+                    "modelo": "Parcela mensal = soma desejada ÷ número de pagamentos."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "inicio": [[2, 1, 3, 0]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 15000,
+                  "variacao": "Teste a sua parcela: multiplique-a pelos meses do RendA+. Chega à soma do Educa+?",
+                  "ajuste": "Veja a unidade de cada espaço: dois pedem meses e dois pedem somas em reais.",
+                  "tente": "Considere quando cada parcela fica disponível.",
+                  "explanation": "R$ 150 por 240 meses e R$ 600 por 60 meses somam R$ 36 mil cada. A distribuição no tempo é diferente. O Tesouro é o emissor e o preço de venda antecipada pode variar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Poupar é uma ação; poupança é um produto",
+      "objective": "Distinguir o hábito de poupar da caderneta de poupança, conhecer a regra de rendimento ligada à Selic e reconhecer que o rendimento de cada depósito é creditado no seu aniversário.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Os títulos do Tesouro e seus objetivos",
+      "objective": "Reconhecer o título público como empréstimo ao governo, o Tesouro Direto como acesso e o preço antes do vencimento como variável, e comparar planos de parcelas mensais pela duração, pelo valor e pela data de cada parcela.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Analisar datas de crédito e duração de recebimentos sob hipóteses explícitas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

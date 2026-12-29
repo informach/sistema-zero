@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a14",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a14",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a14",
+          "personagem": "Dedé",
+          "falaPrincipal": "É só um código, professor, o que pode dar errado?",
+          "falaPersonagem": "É só um código, professor, o que pode dar errado?",
+          "ancoraAntes": "O Dedé achou que valia tentar.",
+          "ancoraDepois": "Aqui a regra é de segurança, e vale dizer sem rodeio: código e senha não se mandam para ninguém, nem para amigo, nem para quem diz ser do banco ou do jogo.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

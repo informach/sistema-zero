@@ -31,7 +31,7 @@ import {
   sincronizarRecadosNaPagina,
 } from './roteiro-elevenlabs'
 
-const dir = resolve(import.meta.dirname, '../../aulas-interativas/faisca/a-ilha-do-farol')
+const dir = resolve(import.meta.dirname, '../../aulas-interativas/arquivados/a-ilha-do-farol')
 mkdirSync(dir, { recursive: true })
 // Os JSON já saem no formato que a CI confere (biome ci), como nos geradores do Cadê e do Farol.
 // O projeto portátil passa do tamanho que o Biome lê (files.maxSize) e fica como o JSON.stringify.

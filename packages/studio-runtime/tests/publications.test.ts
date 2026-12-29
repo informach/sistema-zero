@@ -12,6 +12,7 @@ import {
   servePublishedArtifact,
 } from '../src/publications'
 import { memoryArtifactBucket } from './artifact-bucket'
+import { allowArtifact, denyArtifact, publicPlay } from './helpers/artifact-decisions'
 
 async function fixture() {
   const storage = memoryArtifactBucket()
@@ -74,7 +75,7 @@ test('promotion survives preview expiry/deletion, preserves exact source/art and
     [...f.objects.keys()].filter((key) => key.startsWith(artifactPrefix(f.artifact.id))),
   )
   const url = studioProPublicationUrl('https://runtime.test', state.playId, state.activeRevision)
-  const response = await servePublishedArtifact(new Request(url), f.bucket, async () => true)
+  const response = await servePublishedArtifact(new Request(url), f.bucket, allowArtifact)
   expect(response.status).toBe(200)
   expect(await response.text()).toContain('./main.js')
   expect(response.headers.get('content-security-policy')).toContain(
@@ -88,7 +89,7 @@ test('promotion survives preview expiry/deletion, preserves exact source/art and
         await servePublishedArtifact(
           new Request(url.replace('index.html', 'hero.png')),
           f.bucket,
-          async () => true,
+          allowArtifact,
         )
       ).arrayBuffer(),
     ),
@@ -351,9 +352,9 @@ test('idempotency, owner checks, concurrent CAS, rollback and disable preserve t
     initial.playId,
     current!.publication.activeRevision,
   )
-  expect(
-    (await servePublishedArtifact(new Request(oldUrl), f.bucket, async () => true)).status,
-  ).toBe(404)
+  expect((await servePublishedArtifact(new Request(oldUrl), f.bucket, allowArtifact)).status).toBe(
+    404,
+  )
   expect((await currentPublishedSource(f.bucket, initial.playId))?.source).toBe(f.input.source)
   await publicationCommand(f.bucket, {
     ...activation,
@@ -367,9 +368,7 @@ test('idempotency, owner checks, concurrent CAS, rollback and disable preserve t
     initial.playId,
     initial.activeRevision,
   )
-  expect((await servePublishedArtifact(new Request(url), f.bucket, async () => true)).status).toBe(
-    404,
-  )
+  expect((await servePublishedArtifact(new Request(url), f.bucket, allowArtifact)).status).toBe(404)
 })
 
 test('moderation gates HTML, materials and conditional reads; authorization failure closes access', async () => {
@@ -378,14 +377,14 @@ test('moderation gates HTML, materials and conditional reads; authorization fail
   const url = studioProPublicationUrl('https://runtime.test', state.playId, state.activeRevision)
   for (const path of ['index.html', 'hero.png']) {
     const request = new Request(url.replace('index.html', path))
-    const allowed = await servePublishedArtifact(request, f.bucket, async () => true)
+    const allowed = await servePublishedArtifact(request, f.bucket, allowArtifact)
     expect(allowed.status).toBe(200)
     expect(
       (
         await servePublishedArtifact(
           new Request(request, { headers: { 'If-None-Match': allowed.headers.get('etag')! } }),
           f.bucket,
-          async () => false,
+          denyArtifact,
         )
       ).status,
     ).toBe(404)
@@ -405,14 +404,16 @@ test('moderation gates HTML, materials and conditional reads; authorization fail
       return Response.json({ visible: calls === 1 })
     },
   )
-  const a = authorize(state.playId),
-    b = authorize(state.playId)
+  const a = authorize(publicPlay(state.playId)),
+    b = authorize(publicPlay(state.playId))
   release()
-  expect(await a).toBe(true)
-  expect(await b).toBe(true)
+  expect((await a).allowed).toBe(true)
+  expect((await b).allowed).toBe(true)
   expect(calls).toBe(1)
-  expect(await authorize(state.playId)).toBe(false)
-  expect(await createPublicationAuthorizer(undefined, 'private')(state.playId)).toBe(false)
+  expect((await authorize(publicPlay(state.playId))).allowed).toBe(false)
+  expect(
+    await createPublicationAuthorizer(undefined, 'private')(publicPlay(state.playId)),
+  ).toMatchObject({ allowed: false })
 })
 
 test('published artifacts authorize a visible adult or Kids post, never an absent post', async () => {
@@ -425,21 +426,21 @@ test('published artifacts authorize a visible adult or Kids post, never an absen
   const authorize = createPublicationAuthorizer(urls, 'private', async (url, init) => {
     seen.push(url)
     expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer private')
-    expect(JSON.parse(String(init?.body))).toEqual({ playId })
+    expect(JSON.parse(String(init?.body))).toEqual({ version: 1, context: publicPlay(playId) })
     return Response.json({ visible: url === urls[1] })
   })
-  expect(await authorize(playId)).toBe(true)
+  expect((await authorize(publicPlay(playId))).allowed).toBe(true)
   expect(seen).toEqual(urls)
 
   const absent = createPublicationAuthorizer(urls, 'private', async () =>
     Response.json({ visible: false }),
   )
-  expect(await absent(playId)).toBe(false)
+  expect((await absent(publicPlay(playId))).allowed).toBe(false)
   const kids = createPublicationAuthorizer(urls, 'private', async (url) => {
     if (url === urls[1]) throw new Error('adult host unavailable')
     return Response.json({ visible: true })
   })
-  expect(await kids(playId)).toBe(true)
+  expect((await kids(publicPlay(playId))).allowed).toBe(true)
 })
 
 test('adult visibility does not wait for a slow Kids authorization endpoint', async () => {
@@ -463,12 +464,14 @@ test('adult visibility does not wait for a slow Kids authorization endpoint', as
   )
   try {
     expect(
-      await Promise.race([
-        authorize(playId),
-        new Promise<boolean>((_, reject) =>
-          setTimeout(() => reject(new Error('Authorization waited for Kids')), 1000),
-        ),
-      ]),
+      (
+        await Promise.race([
+          authorize(publicPlay(playId)),
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error('Authorization waited for Kids')), 1000),
+          ),
+        ])
+      ).allowed,
     ).toBe(true)
     expect(kidsAborted).toBe(true)
   } finally {
@@ -490,7 +493,7 @@ test('publication visibility never follows a redirect or trusts its apparent suc
         )
       },
     )
-    expect(await authorize(crypto.randomUUID())).toBe(false)
+    expect((await authorize(publicPlay(crypto.randomUUID()))).allowed).toBe(false)
     expect(calls).toEqual([{ url: 'https://configured.test/authorize', redirect: 'manual' }])
   }
 })

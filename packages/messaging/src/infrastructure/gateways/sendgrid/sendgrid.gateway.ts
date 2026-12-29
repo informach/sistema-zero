@@ -82,6 +82,9 @@ export class SendGridEmailGateway implements EmailGateway {
       ],
       from: { email: input.from, name: input.fromName },
       ...(input.replyTo ? { reply_to: { email: input.replyTo } } : {}),
+      // Links transacionais devem chegar ao destino original, inclusive login e recuperação.
+      // Desabilita a reescrita do SendGrid mesmo quando a conta usa rastreamento por padrão.
+      tracking_settings: { click_tracking: { enable: false, enable_text: false } },
       subject: input.subject,
       content: [{ type: 'text/html', value: input.html }],
       ...(attachments.length > 0 ? { attachments } : {}),

@@ -1,0 +1,1336 @@
+{
+  "kind": "family-team-conversation-read-performance",
+  "environment": "disposable-postgresql16-github-runner",
+  "runtime": "bun1.3.11",
+  "scope": "repository mark: synthetic licensed-independent profiles; no staging traffic or real conversations modified",
+  "warmups": 3,
+  "measuredRunsPerSize": 10,
+  "casesPerBatch": [1, 10, 50],
+  "receiptHashesEqual": true,
+  "latencyLimit": "Different runner jobs; medians are descriptive, not a paired causal estimate or staging p95.",
+  "variants": [
+    {
+      "variant": "baseline",
+      "sha": "9aba6d265cd7168b2295026ed866f73ecb8b014d",
+      "run": "48741692614",
+      "results": [
+        {
+          "kind": "family-team-read-profile",
+          "size": 1,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 48.3056489999999,
+          "maxMs": 111.01677899999959,
+          "golden": "225a6fea2cc0b9be1ca01bb170df0931207b63739bb5cd64da8de2dcb3a957de",
+          "samples": [
+            {
+              "ms": 13.647406999999475,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 13.491836999999578,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 12.44373799999994,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 40.87777399999959,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 64.678226,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 93.85917400000017,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 94.30699299999924,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 48.3056489999999,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 111.01677899999959,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 49.32230799999979,
+              "queries": 18,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 7,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            }
+          ]
+        },
+        {
+          "kind": "family-team-read-profile",
+          "size": 10,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 55.30074800000057,
+          "maxMs": 60.16035000000011,
+          "golden": "af512967cc9d81dbd95adbecdecfa38b2d9896f667bce26e47a9d341abcd58ab",
+          "samples": [
+            {
+              "ms": 59.53783199999998,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 55.30074800000057,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 53.466451000000234,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 56.454232999999476,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 55.08704900000066,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 60.16035000000011,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 54.39103799999975,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 57.256532000000334,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 58.97572299999956,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 53.191735000000335,
+              "queries": 108,
+              "ownershipQueries": 10,
+              "groups": {
+                "other": 16,
+                "school_ownership": 10,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            }
+          ]
+        },
+        {
+          "kind": "family-team-read-profile",
+          "size": 50,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 246.521784999999,
+          "maxMs": 268.83973699999933,
+          "golden": "3f9a8cf5aafd9706a7e56afb74cce94f269805a415702e2969b48814e10ccf28",
+          "samples": [
+            {
+              "ms": 268.83973699999933,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 247.0097450000003,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 246.521784999999,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 258.13748300000043,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 242.07459500000004,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 243.24245900000096,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 250.88971700000002,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 254.19912000000113,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 242.30297500000052,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 244.9880630000007,
+              "queries": 508,
+              "ownershipQueries": 50,
+              "groups": {
+                "other": 56,
+                "school_ownership": 50,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "ownership_batch",
+      "sha": "de7c3401c16d7fd08585db521c2bd66fc7bffc13",
+      "run": "48742797422",
+      "results": [
+        {
+          "kind": "family-team-read-profile",
+          "size": 1,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 5.633626000000731,
+          "maxMs": 8.860091000000466,
+          "golden": "225a6fea2cc0b9be1ca01bb170df0931207b63739bb5cd64da8de2dcb3a957de",
+          "samples": [
+            {
+              "ms": 6.223963000000367,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 4.942933999998786,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 4.569794999999431,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 8.860091000000466,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 6.50526600000012,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 6.9427599999999074,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 5.633626000000731,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 8.245333999999275,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 4.738358000000517,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 5.001970999999685,
+              "queries": 17,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "message_cut": 1,
+                "previous_read": 1,
+                "read_upsert": 1
+              }
+            }
+          ]
+        },
+        {
+          "kind": "family-team-read-profile",
+          "size": 10,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 28.630623999999443,
+          "maxMs": 33.78758899999957,
+          "golden": "af512967cc9d81dbd95adbecdecfa38b2d9896f667bce26e47a9d341abcd58ab",
+          "samples": [
+            {
+              "ms": 28.630623999999443,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 29.10654600000089,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 31.05056700000023,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 33.78758899999957,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 29.89747499999976,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 25.03436099999999,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 26.686282000000574,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 29.94264700000167,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 23.46759800000109,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            },
+            {
+              "ms": 23.33538100000078,
+              "queries": 98,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "message_cut": 10,
+                "previous_read": 10,
+                "read_upsert": 10
+              }
+            }
+          ]
+        },
+        {
+          "kind": "family-team-read-profile",
+          "size": 50,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 130.16495099999884,
+          "maxMs": 146.91516600000068,
+          "golden": "3f9a8cf5aafd9706a7e56afb74cce94f269805a415702e2969b48814e10ccf28",
+          "samples": [
+            {
+              "ms": 116.28237199999967,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 135.1152600000005,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 146.91516600000068,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 107.9075929999999,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 139.21911200000068,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 130.16495099999884,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 114.9743759999983,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 132.41721300000063,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 137.92599399999926,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            },
+            {
+              "ms": 119.61429999999928,
+              "queries": 458,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "message_cut": 50,
+                "previous_read": 50,
+                "read_upsert": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "atomic_read_batch",
+      "sha": "6850478371e70af3dcae11fd5854aae793e3ab2a",
+      "run": "48745820203",
+      "results": [
+        {
+          "kind": "family-team-read-profile",
+          "size": 1,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 6.731304999999338,
+          "maxMs": 8.233385999999882,
+          "golden": "225a6fea2cc0b9be1ca01bb170df0931207b63739bb5cd64da8de2dcb3a957de",
+          "samples": [
+            {
+              "ms": 5.680442999999286,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 8.024045000000115,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 6.731304999999338,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 8.233385999999882,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 6.831444999999803,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 7.618698000000222,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 5.661624999998821,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 5.228219999999055,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 6.74190500000077,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 5.0772630000010395,
+              "queries": 15,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 6,
+                "school_ownership": 1,
+                "account_lock": 6,
+                "profile_lock": 1,
+                "read_upsert": 1
+              }
+            }
+          ]
+        },
+        {
+          "kind": "family-team-read-profile",
+          "size": 10,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 19.9381570000005,
+          "maxMs": 25.975137999999788,
+          "golden": "af512967cc9d81dbd95adbecdecfa38b2d9896f667bce26e47a9d341abcd58ab",
+          "samples": [
+            {
+              "ms": 21.46672899999976,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 17.81608899999992,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 19.577448000000004,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 25.975137999999788,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 19.9381570000005,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 20.802121000000625,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 21.658167999999932,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 20.352146999999604,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 19.02410299999974,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 18.23150600000008,
+              "queries": 69,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 15,
+                "school_ownership": 1,
+                "account_lock": 42,
+                "profile_lock": 10,
+                "read_upsert": 1
+              }
+            }
+          ]
+        },
+        {
+          "kind": "family-team-read-profile",
+          "size": 50,
+          "warmups": 3,
+          "runs": 10,
+          "medianMs": 75.86273099999926,
+          "maxMs": 90.38171899999907,
+          "golden": "3f9a8cf5aafd9706a7e56afb74cce94f269805a415702e2969b48814e10ccf28",
+          "samples": [
+            {
+              "ms": 75.86273099999926,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 80.32993299999907,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 79.62649199999942,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 73.14928099999997,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 72.31894300000022,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 73.58990099999937,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 73.37083499999972,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 90.38171899999907,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 81.11819800000012,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            },
+            {
+              "ms": 88.0876019999996,
+              "queries": 309,
+              "ownershipQueries": 1,
+              "groups": {
+                "other": 55,
+                "school_ownership": 1,
+                "account_lock": 202,
+                "profile_lock": 50,
+                "read_upsert": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "regressionRun": "48745820203",
+  "regressionTests": 41,
+  "regressionFailures": 0
+}

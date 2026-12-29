@@ -33,7 +33,7 @@ export type PoderDimensaoConstrutor = '2d' | '3d'
 
 const prototipos2D = resolve(
   import.meta.dirname,
-  '../../aulas-interativas/construtor/prototipos-base/2d',
+  '../../aulas-interativas/arquivados/prototipos-base/2d',
 )
 const naveInicial = JSON.parse(
   readFileSync(resolve(prototipos2D, 'nave-2d-inicial.szproject.json'), 'utf8'),

@@ -107,6 +107,8 @@ function load(
     dispatched,
     createAudio: () => new (win.Audio as typeof FakeAudio)(),
     createAudioContext: <T>() => new (win.AudioContext as new () => T)(),
+    pontos: (estrelas: unknown) =>
+      (win.__szCenaVivaReport as (info: unknown) => void)({ acao: 'placar', estrelas }),
     reportGroupClick: (x: number, y: number) =>
       (win.__szReportGroupClick as (x: number, y: number) => void)(x, y),
     reportGameReady: () => (win.__szReportGameReady as () => void)(),
@@ -294,6 +296,46 @@ describe('inputBridge — window.__szInput', () => {
     expect(input.x).toBe(100)
     expect(input.y).toBe(50)
   })
+
+  it('ignora o alvo que lança ao ser lido (Firefox: evento de uma extensão do navegador)', () => {
+    const canvas = {
+      isConnected: true,
+      getContext: () => ({}),
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+      width: 100,
+      height: 100,
+    }
+    const { input, fire } = load({ canvas })
+    const strange = {
+      clientX: 30,
+      clientY: 40,
+      get target(): never {
+        throw new Error('Permission denied to access property "target"')
+      },
+    }
+    expect(() => fire('pointermove', strange)).not.toThrow()
+    expect(() => fire('pointerdown', strange)).not.toThrow()
+    expect(input.x).toBe(30)
+    expect(input.y).toBe(40)
+    expect(input.down).toBe(true)
+  })
+
+  for (const prop of ['clientX', 'clientY']) {
+    it(`preserva o toque quando o Firefox bloqueia ${prop}`, () => {
+      const { input, fire } = load()
+      fire('pointermove', { clientX: 23, clientY: 31 })
+      const foreign = Object.defineProperty({ clientX: 99, clientY: 99 }, prop, {
+        get() {
+          throw new Error(`Permission denied to access property "${prop}"`)
+        },
+      })
+      fire('pointermove', foreign)
+      fire('pointerdown', foreign)
+      expect(input).toMatchObject({ x: 23, y: 31, down: false })
+      fire('pointerdown', { clientX: 7, clientY: 5 })
+      expect(input).toMatchObject({ x: 7, y: 5, down: true })
+    })
+  }
 
   it('limpa as teclas apertadas no blur (corrige tecla presa após alt-tab)', () => {
     const { input, fire } = load()
@@ -630,4 +672,16 @@ describe('inputBridge — ciclo de vida do áudio do host', () => {
     await Promise.resolve()
     expect(playing.resumptions).toBe(1)
   })
+})
+
+it('o placar da Cena Viva envia apenas a contagem após gesto, sem confirmar o exercício', () => {
+  const bridge = load({ runtime: buildInputBridgeRuntime('https://aula.example') })
+  bridge.pontos(1)
+  expect(bridge.sent).toEqual([])
+  bridge.fire('pointerup', { isTrusted: true })
+  for (const invalido of [-1, 1.5, NaN, '2', null]) bridge.pontos(invalido)
+  bridge.pontos(2)
+  expect(bridge.sent).toEqual([
+    { message: { type: 'sz:cena-viva-placar', estrelas: 2 }, targetOrigin: 'https://aula.example' },
+  ])
 })

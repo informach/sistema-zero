@@ -1,0 +1,731 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-tempo-parque",
+  "retomada": {
+    "arte": "faisca-tempo-rua",
+    "em": {
+      "fala": "o dedé vai",
+      "offset": -0.48,
+      "vez": 1
+    },
+    "duracao": 0.32
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 485,
+      "y": 154,
+      "escala": 1.09
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1024,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      }
+    },
+    {
+      "id": "zappy",
+      "x": 740,
+      "y": 350,
+      "escala": 0.76,
+      "de": "em cima da cabeça",
+      "ate": {
+        "fala": "por isso o dedé",
+        "offset": -0.13,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu já olhei o céu uma vez. Preciso olhar de novo?",
+      "tomada": "fala-zappy-f1ab248b27d337e4006e"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "poste",
+      "arte": "faisca-tempo-poste",
+      "x": 817,
+      "y": 104,
+      "escala": 1,
+      "ate": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "vermelho",
+      "arte": "faisca-tempo-pare",
+      "x": 861,
+      "y": 139,
+      "escala": 1,
+      "de": "a gente olha o sinal",
+      "ate": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "ceu",
+      "arte": "faisca-tempo-tempo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "ele olha o céu",
+      "ate": {
+        "fala": "cada vez que precisa",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "chuva",
+      "arte": "faisca-tempo-tempo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "e se as gotas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "sol",
+      "arte": "faisca-tempo-sol",
+      "x": 1263,
+      "y": 76,
+      "escala": 0.94,
+      "de": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele olha o céu",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "volta",
+      "arte": "faisca-tempo-sol",
+      "x": 1263,
+      "y": 76,
+      "escala": 0.94,
+      "de": {
+        "fala": "cada vez que precisa",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se as gotas",
+        "offset": 0.07,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "nuvem",
+      "arte": "faisca-tempo-nuvem",
+      "x": 1241,
+      "y": 104,
+      "escala": 1.05,
+      "de": "ele olha o céu",
+      "ate": {
+        "fala": "cada vez que precisa",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "nuvem-final",
+      "arte": "faisca-tempo-nuvem",
+      "x": 1241,
+      "y": 104,
+      "escala": 1.05,
+      "de": "e se as gotas",
+      "entrada": "fixa"
+    },
+    {
+      "id": "arvore",
+      "arte": "faisca-tempo-gramado",
+      "x": 363,
+      "y": 307,
+      "escala": 0.99,
+      "de": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "casinha",
+      "arte": "faisca-tempo-casinha",
+      "x": 1424,
+      "y": 342,
+      "escala": 0.99,
+      "de": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "gotas",
+      "arte": "faisca-tempo-gotas",
+      "x": 1206,
+      "y": 221,
+      "escala": 0.67,
+      "de": {
+        "fala": "ele olha o céu",
+        "offset": 0.07,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "cada vez que precisa",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele olha o céu",
+            "offset": 0.07,
+            "vez": 1
+          },
+          "x": 1189,
+          "y": 262,
+          "duracao": 1.18,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "mais-gotas",
+      "arte": "faisca-tempo-gotas",
+      "x": 1216,
+      "y": 229,
+      "escala": 0.74,
+      "de": "as gotas voltarem",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": "as gotas voltarem",
+          "x": 1199,
+          "y": 310,
+          "duracao": 1.18,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ensolarado",
+      "arte": "faisca-tempo-com-sol",
+      "x": 0,
+      "y": 240,
+      "escala": 0.35,
+      "de": "se tiver sol",
+      "entrada": "crescer"
+    },
+    {
+      "id": "chuvoso",
+      "arte": "faisca-tempo-com-chuva",
+      "x": 816,
+      "y": 41,
+      "escala": 0.98,
+      "de": "e se chover",
+      "entrada": "crescer"
+    },
+    {
+      "id": "cesta",
+      "arte": "faisca-tempo-cesta",
+      "x": 1060,
+      "y": 697,
+      "escala": 0.84,
+      "de": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "frente": true,
+      "pegada": {
+        "ator": "dede-crianca",
+        "x": 100,
+        "y": 32
+      },
+      "entrada": "fixa"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "a gente olha o sinal",
+        "offset": 0.44,
+        "vez": 1
+      },
+      "segundos": 1.68,
+      "alvo": "vermelho"
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": "e no piquenique",
+      "segundos": 1.89
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "vai fazer um",
+      "segundos": 1.2,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": "a toalha vai",
+      "segundos": 1.47,
+      "alvo": "ensolarado"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "a cesta vai",
+      "segundos": 1.62,
+      "alvo": "chuvoso"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "vamos fazer",
+      "segundos": 1.39
+    },
+    {
+      "ator": "helena",
+      "pose": "bracos-abertos",
+      "em": "braços bem"
+    },
+    {
+      "ator": "helena",
+      "pose": "repouso",
+      "em": {
+        "fala": "chuva faça",
+        "offset": 0.34,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "telhado",
+      "em": "com as mãos em"
+    },
+    {
+      "ator": "helena",
+      "pose": "repouso",
+      "em": {
+        "fala": "eu já olhei",
+        "offset": 0.72,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "olhei o céu uma",
+      "segundos": 2.1,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "precisa zappy",
+      "segundos": 1.25
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "ele olha o céu",
+      "segundos": 1.26,
+      "alvo": "ceu"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "olhar",
+      "em": "se tiver sol",
+      "segundos": 1.6,
+      "alvo": "sol"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "ele olha o céu",
+        "offset": 0.07,
+        "vez": 1
+      },
+      "segundos": 1.33,
+      "alvo": "nuvem"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "cada vez que precisa",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "segundos": 1.3,
+      "alvo": "volta"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "surpresa",
+      "em": {
+        "fala": "as gotas voltarem",
+        "offset": 0.44,
+        "vez": 1
+      },
+      "segundos": 1.22,
+      "alvo": "nuvem-final"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "as gotas voltarem"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.61,
+        "vez": 1
+      },
+      "segundos": 1.65
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "e o do dedé",
+      "segundos": 1.32,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "cada vez que o céu",
+      "segundos": 1.14
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -367.8,
+          "dy": -185,
+          "escala": 1.82
+        },
+        {
+          "ids": ["poste", "vermelho"],
+          "dx": 451,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "o dedé vai",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se tiver sol",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -240,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "helena",
+      "de": {
+        "fala": "se tiver sol",
+        "offset": -0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos fazer",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 91.39999999999998,
+          "dy": -181,
+          "escala": 1.79
+        },
+        {
+          "ids": ["ensolarado"],
+          "dx": 45,
+          "dy": -764,
+          "escala": 3.86
+        },
+        {
+          "ids": ["chuvoso"],
+          "dx": 223,
+          "dy": 109,
+          "escala": 1.38
+        },
+        {
+          "ids": ["dede-crianca", "cesta", "arvore", "casinha", "sol"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "vamos fazer",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu já olhei",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -276,
+          "dy": -234,
+          "escala": 1.95
+        },
+        {
+          "ids": ["ensolarado"],
+          "dx": 1139,
+          "dy": -382.32,
+          "escala": 2.548
+        },
+        {
+          "ids": ["chuvoso"],
+          "dx": 766,
+          "dy": 192,
+          "escala": 0.91
+        },
+        {
+          "ids": ["dede-crianca", "cesta", "arvore", "casinha", "sol", "zappy"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "eu já olhei",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["ensolarado"],
+          "dx": 410,
+          "dy": -631,
+          "escala": 2.8
+        },
+        {
+          "ids": ["helena"],
+          "dx": -240,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -582.5999999999999,
+          "dy": -213,
+          "escala": 1.94
+        },
+        {
+          "ids": ["ensolarado"],
+          "dx": 488.5,
+          "dy": -513.35,
+          "escala": 2.38
+        },
+        {
+          "ids": ["chuvoso"],
+          "dx": 140,
+          "dy": 23,
+          "escala": 0.85
+        },
+        {
+          "ids": ["arvore"],
+          "dx": 344,
+          "dy": 204,
+          "escala": 0.68
+        },
+        {
+          "ids": ["dede-crianca", "cesta"],
+          "dx": 146,
+          "dy": 74,
+          "escala": 0.94
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": [
+      {
+        "efeito": "sinal",
+        "em": "a gente olha o sinal",
+        "volume": 0.54
+      },
+      {
+        "efeito": "jardim",
+        "em": {
+          "fala": "o dedé vai",
+          "offset": -0.23,
+          "vez": 1
+        },
+        "volume": 0.66
+      },
+      {
+        "efeito": "sinal",
+        "em": "se tiver sol",
+        "volume": 0.63
+      },
+      {
+        "efeito": "sinal",
+        "em": "e se chover",
+        "volume": 0.63
+      },
+      {
+        "efeito": "tecido",
+        "em": "braços bem",
+        "volume": 0.64
+      },
+      {
+        "efeito": "tecido",
+        "em": "telhado com as",
+        "volume": 0.65
+      },
+      {
+        "efeito": "chuva",
+        "em": "ele olha o céu",
+        "volume": 0.6
+      },
+      {
+        "efeito": "passarinho",
+        "em": {
+          "fala": "cada vez que precisa",
+          "offset": 0.32,
+          "vez": 1
+        },
+        "volume": 0.53
+      },
+      {
+        "efeito": "chuva",
+        "em": "e se as gotas",
+        "volume": 0.78
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Retomar o sinal da rua antes do piquenique",
+      "ilustracao": "poste"
+    },
+    {
+      "acao": "Combinar o que fazer em cada tipo de tempo",
+      "ilustracao": "chuvoso"
+    },
+    {
+      "acao": "Comparar novamente o céu antes do lanche",
+      "ilustracao": "nuvem-final"
+    }
+  ]
+}

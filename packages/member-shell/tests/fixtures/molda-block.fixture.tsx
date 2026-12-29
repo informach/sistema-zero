@@ -140,6 +140,7 @@ mock.module('../../src/lib/molda-lesson-glb', () => ({
 
 const { LessonCopyProvider } = await import('../../src/components/lesson-copy-context')
 const { LessonPlayerProvider } = await import('../../src/components/lesson-player-context')
+const { LessonSectionProvider } = await import('../../src/components/lesson-section-context')
 const { MoldaBlockView } = await import('../../src/components/molda/molda-block')
 const { KIDS_LESSON_COPY } = await import('../../src/lib/lesson-copy-kids')
 const { moldaContentFingerprint } = await import(
@@ -158,7 +159,7 @@ const ROTA = `/api/members/lessons/${AULA}/blocks/${BLOCO}/molda-submission`
 
 type Pedido = { url: string; method: string; body: unknown }
 let pedidos: Pedido[] = []
-let respostas: Record<string, () => Response> = {}
+let respostas: Record<string, () => Response | Promise<Response>> = {}
 
 beforeEach(() => {
   bancos.clear()
@@ -177,6 +178,8 @@ beforeEach(() => {
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)
     const method = init?.method ?? 'GET'
+    if (url === '/api/members/preferences')
+      return Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
     pedidos.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : undefined })
     const resposta = respostas[`${method} ${url}`]
     return resposta ? resposta() : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
@@ -210,12 +213,14 @@ async function montar(options: {
   content?: Record<string, unknown>
   moldaState?: Record<string, unknown> | null
   player?: Record<string, unknown>
+  /** O título da parte em volta (o objetivo da Proposta do Visionário). */
+  secao?: string
 }) {
   const refresh = mock(() => {})
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
-  const player = {
+  let player = {
     lessonId: AULA,
     courseSlug: 'curso',
     viewerWatermark: null,
@@ -223,24 +228,35 @@ async function montar(options: {
     refreshAfterStudio: refresh,
     ...options.player,
   }
-  await act(async () => {
-    root.render(
-      <LessonCopyProvider value={KIDS_LESSON_COPY}>
-        <LessonPlayerProvider value={player as never}>
+  const render = () => (
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      <LessonPlayerProvider value={player as never}>
+        <LessonSectionProvider
+          value={options.secao ? { titulo: options.secao, temDialogo: false } : null}
+        >
           <MoldaBlockView
             blockId={BLOCO}
             content={(options.content ?? conteudo()) as never}
             moldaState={(options.moldaState ?? null) as never}
           />
-        </LessonPlayerProvider>
-      </LessonCopyProvider>,
-    )
+        </LessonSectionProvider>
+      </LessonPlayerProvider>
+    </LessonCopyProvider>
+  )
+  const updatePlayer = async (next: Record<string, unknown>) => {
+    player = { ...player, ...next }
+    await act(async () => {
+      root.render(render())
+    })
+  }
+  await act(async () => {
+    root.render(render())
   })
   cleanup = async () => {
     await act(async () => root.unmount())
     container.remove()
   }
-  return { container, refresh }
+  return { container, refresh, updatePlayer }
 }
 
 const oficina = (container: HTMLElement) =>
@@ -276,7 +292,7 @@ test('banco vazio e nada enviado: abre o começo do professor, com a identidade 
   expect(oficina(container)?.dataset.id).toBe(ID)
   expect(props?.namespace).toBe(NS)
   expect(props?.toolAccess === undefined).toBe(true)
-  expect(pedidos.length).toBe(0)
+  expect(pedidos.filter((pedido) => pedido.url !== '/api/members/preferences')).toHaveLength(0)
 })
 
 test('a faixa e o teto do professor chegam à oficina', async () => {
@@ -288,6 +304,31 @@ test('a faixa e o teto do professor chegam à oficina', async () => {
   expect(props?.maxTriangles).toBe(800)
 })
 
+test('a Proposta da parte chega à oficina: o título da parte e o brief do bloco', async () => {
+  const { container } = await montar({
+    secao: 'Monte a torre da praça',
+    content: conteudo({ brief: { publico: 'quem passa', criterios: ['Cabe no lote'] } }),
+  })
+  await esperar(() => oficina(container) !== null)
+  expect(props?.lessonBrief).toEqual({
+    objetivo: 'Monte a torre da praça',
+    publico: 'quem passa',
+    criterios: ['Cabe no lote'],
+    pedirTeste: false,
+  })
+})
+
+test('sem parte em volta nem brief, a Proposta é só o objetivo vazio', async () => {
+  const { container } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  expect(props?.lessonBrief).toEqual({
+    objetivo: '',
+    publico: '',
+    criterios: [],
+    pedirTeste: false,
+  })
+})
+
 test('o rascunho deste navegador vence a entrega e o começo (sem nem buscar a entrega)', async () => {
   bancos.set(NS, modelo('rascunho-local'))
   const { container } = await montar({
@@ -295,7 +336,7 @@ test('o rascunho deste navegador vence a entrega e o começo (sem nem buscar a e
   })
   await esperar(() => oficina(container) !== null)
   expect(oficina(container)?.dataset.name).toBe('rascunho-local')
-  expect(pedidos.filter((p) => p.method === 'GET').length).toBe(0)
+  expect(pedidos.filter((p) => p.method === 'GET' && p.url === ROTA)).toHaveLength(0)
 })
 
 test('banco vazio com entrega: abre o modelo enviado, com a identidade do bloco', async () => {
@@ -401,6 +442,52 @@ test('experimentação não tem botão de enviar', async () => {
   const { container } = await montar({ content: conteudo({ purpose: 'experiment' }) })
   await esperar(() => oficina(container) !== null)
   expect(botao(container, KIDS_LESSON_COPY.molda.enviar) === undefined).toBe(true)
+  // Sem envio, o "Pronto!" da tela da faixa não envia (só faz a festa).
+  expect(props?.onFinish === undefined).toBe(true)
+})
+
+// A tela da faixa no bloco (`FAIXA_NA_AULA`, 17/12/2026): o "Pronto!" chama o `onFinish`.
+const terminar = () => (props?.onFinish as (() => Promise<boolean>) | undefined)?.()
+
+test('o "Pronto!" da tela da faixa envia pelo mesmo caminho do bloco e devolve true', async () => {
+  bancos.set(NS, modelo('pronta-pela-faixa'))
+  respostas[`POST ${ROTA}`] = () => Response.json({ submittedAt: '2026-12-17T12:00:00.000Z' })
+  const { container, refresh } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  expect(typeof props?.onFinish).toBe('function')
+  let enviado: boolean | undefined
+  await act(async () => {
+    enviado = await terminar()
+  })
+  expect(enviado).toBe(true)
+  const post = pedidos.find((p) => p.method === 'POST')
+  const body = post?.body as { scene: Doc; fingerprint?: string }
+  expect(post?.url).toBe(ROTA)
+  expect(body.scene.name).toBe('pronta-pela-faixa')
+  expect(/^v1:[0-9a-f]{64}$/.test(body.fingerprint ?? '')).toBe(true)
+  await esperar(() => container.textContent?.includes('Modelo enviado!') === true)
+  expect(refresh).toHaveBeenCalledTimes(1)
+})
+
+test('o "Pronto!" que não envia devolve false e o bloco mostra o porquê', async () => {
+  flushResult = () => null
+  const { container } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  let enviado: boolean | undefined
+  await act(async () => {
+    enviado = await terminar()
+  })
+  expect(enviado).toBe(false)
+  expect(pedidos.some((p) => p.method === 'POST')).toBe(false)
+  await esperar(() => container.textContent?.includes(KIDS_LESSON_COPY.molda.naoSalvou) === true)
+})
+
+test('a voz do Zappy só vai à tela da faixa quando o player do Kids liga', async () => {
+  const sem = await montar({})
+  await esperar(() => oficina(sem.container) !== null)
+  expect(props?.renderPlatformListen === undefined).toBe(true)
+  await sem.updatePlayer({ creatorZappyVoice: true })
+  await esperar(() => typeof props?.renderPlatformListen === 'function')
 })
 
 type AoConflitar = (
@@ -783,4 +870,28 @@ test('modelo de uma versão mais nova: oferece atualizar a página primeiro e ex
     true,
   )
   expect(gravacoesForcadas).toBe(0)
+})
+
+test.each([
+  'alvo',
+  'sessão',
+] as const)('ACK tardio de entrega não altera a nova instância após troca de %s', async (change) => {
+  bancos.set(NS, modelo('modelo-da-criança-anterior'))
+  const response = Promise.withResolvers<Response>()
+  respostas[`POST ${ROTA}`] = () => response.promise
+  const { container, refresh, updatePlayer } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  await enviar(container)
+  await esperar(() => pedidos.some((item) => item.method === 'POST'))
+  if (change === 'alvo') await updatePlayer({ viewerId: 'outro-perfil' })
+  else
+    await act(async () => {
+      window.dispatchEvent(new Event('sz:session-changed'))
+    })
+  await act(async () => {
+    response.resolve(Response.json({ submittedAt: '2026-12-02T15:00:00Z' }))
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  })
+  expect(refresh).toHaveBeenCalledTimes(0)
+  expect(container.textContent?.includes('Modelo enviado!')).toBe(false)
 })

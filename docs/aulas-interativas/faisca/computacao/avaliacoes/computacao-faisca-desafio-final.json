@@ -1,0 +1,1338 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.computacao.avaliacoes",
+  "key": "computacao-faisca-desafio-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-faisca-desafio-final",
+    "title": "Computação · Faísca · Desafio final",
+    "description": "Resolver situações de passos, aparelhos, segredos e cuidado no uso de telas.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O Grande Dia do Farol",
+      "invitation": "Passos, aparelhos e cuidado: use tudo o que você descobriu.",
+      "label": "Computação · desafio final"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.computacao.avaliacoes",
+      "key": "computacao-faisca-desafio-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "Desafio final de Computação",
+        "description": "Resolver situações de passos, aparelhos, segredos e cuidado no uso de telas.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Resolver situações de passos, aparelhos, segredos e cuidado no uso de telas.",
+            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "q-1",
+            "statement": "A ordem dos passos · EF01CO03",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-2",
+            "statement": "O que se pode contar · EF01CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-3",
+            "statement": "Ligado e desligado · EI03CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-4",
+            "statement": "Dois jeitos de tocar · EI03CO09",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-5",
+            "statement": "A foto do colega · EI03CO10",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-6",
+            "statement": "Hora da pausa · EI03CO11",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF01CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          }
+        ],
+        "startingInstructions": "São seis histórias, uma de cada vez. Ouça, olhe o desenho e toque numa carta. Pode tentar quantas vezes quiser.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O Zappy lê a pergunta, cada carta e a dica. A criança toca na carta e já sabe se acertou."
+        ],
+        "professionalGuidance": [
+          "Prática sem nota e sem cronômetro. Convide a criança a mostrar como pensou."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Desafio final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "O Zappy lê a pergunta, cada carta e a dica. A criança toca na carta e já sabe se acertou."
+            ],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Estes são os passos para plantar uma flor. Eles estão fora de ordem. Qual carta arruma os passos?",
+                    "hints": ["A semente fica embaixo da terra. O que precisa estar pronto antes?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "terra"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "semente"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "buraco"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Pôr a semente, cobrir com terra, fazer o buraco",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "semente"
+                              },
+                              {
+                                "figura": "terra"
+                              },
+                              {
+                                "figura": "buraco"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Fazer o buraco, pôr a semente, cobrir com terra",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "buraco"
+                              },
+                              {
+                                "figura": "semente"
+                              },
+                              {
+                                "figura": "terra"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Cobrir com terra, fazer o buraco, pôr a semente",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "terra"
+                              },
+                              {
+                                "figura": "buraco"
+                              },
+                              {
+                                "figura": "semente"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Sem o buraco, a semente fica em cima da terra. O que vem antes dela?",
+                        "",
+                        "Assim a semente fica descoberta. Qual é o último passo?"
+                      ],
+                      "explanation": "Isso! Primeiro o buraco, depois a semente. A terra cobre no fim."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF01CO03",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-1",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num jogo, uma pessoa que você não conhece faz perguntas. O que você pode contar para ela?",
+                    "hints": [
+                      "Pense: com essa resposta, a pessoa acha você ou abre as suas coisas?"
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "desconhecido"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "A rua da sua casa",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "casa"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "A sua senha",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "senha"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "A cor de que você mais gosta",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "cores"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 2,
+                      "porques": [
+                        "Quem você não conhece não pode saber onde você mora.",
+                        "A senha abre as suas coisas. Ela é segredo.",
+                        ""
+                      ],
+                      "explanation": "Isso! A cor não diz quem você é nem onde você mora. A senha e a casa são segredo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF01CO07",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-2",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Debinha apertou o botão e a luz apagou. O que aconteceu com o brinquedo?",
+                    "hints": ["Olhe o brinquedo antes e depois. O que mudou nele?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "robo-aceso"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "dedo-no-botao"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "robo-apagado"
+                              }
+                            ]
+                          }
+                        ],
+                        "setas": true
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Ele ficou desligado",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "robo-apagado"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Ele virou outro brinquedo",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "carrinho"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "O botão dele sumiu",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "robo-sem-botao"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 0,
+                      "porques": [
+                        "",
+                        "É o mesmo brinquedo. Só a luz apagou.",
+                        "O botão continua lá. A Debinha acabou de apertar."
+                      ],
+                      "explanation": "Isso! É o mesmo brinquedo. Antes ele estava ligado. Agora está desligado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO07",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-3",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Este sino toca de dois jeitos: com o dedo ou com a tecla da estrela. A tela não sente o dedo. Como o sino toca agora?",
+                    "hints": ["O sino tem dois jeitos. O dedo não funciona. Qual é o outro?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "sino-na-tela"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "dedo-nao"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "tecla-estrela"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Balançando a mesa",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "mesa"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Esperando um pouco",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "esperar"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Apertando a tecla da estrela",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "tecla-estrela"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 2,
+                      "porques": [
+                        "O sino não sente a mesa. Ele só conhece dois jeitos.",
+                        "Esperar não toca o sino. Ele precisa de um dos dois jeitos.",
+                        ""
+                      ],
+                      "explanation": "Isso! Um jeito não funciona. O outro continua funcionando."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO09",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-4",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você tirou uma foto com um colega. Ele pediu para guardar a foto. O que você faz?",
+                    "hints": ["O colega também está na foto. O que ele pediu?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "foto"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Mostra a foto no mural",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "mural"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Guarda a foto no álbum",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "album"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Pede a outra pessoa para mostrar",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "mostrar"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "O colega pediu para guardar. A foto também é dele.",
+                        "",
+                        "Se outra pessoa mostrar, todo mundo vê a foto do mesmo jeito."
+                      ],
+                      "explanation": "Isso! O colega escolheu guardar. Você respeitou o pedido dele."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO10",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-5",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você brincou na tela. Agora os seus olhos estão cansados. O que ajuda?",
+                    "hints": [
+                      "Os olhos querem descansar da tela. Qual carta deixa a tela de lado?"
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "olhos-cansados"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Parar e olhar para longe",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "janela"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Chegar mais perto da tela",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "perto-da-tela"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Deixar a tela mais clara",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "luz-da-tela"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 0,
+                      "porques": [
+                        "",
+                        "Bem perto da tela, os olhos cansam mais.",
+                        "Com mais luz, os olhos continuam cansados. Eles pedem descanso."
+                      ],
+                      "explanation": "Isso! Olhar para longe descansa os olhos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO11",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-6",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Desafio final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "O Zappy lê a pergunta, cada carta e a dica. A criança toca na carta e já sabe se acertou."
+            ],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Estes são os passos para plantar uma flor. Eles estão fora de ordem. Qual carta arruma os passos?",
+                    "hints": ["A semente fica embaixo da terra. O que precisa estar pronto antes?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "terra"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "semente"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "buraco"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Pôr a semente, cobrir com terra, fazer o buraco",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "semente"
+                              },
+                              {
+                                "figura": "terra"
+                              },
+                              {
+                                "figura": "buraco"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Fazer o buraco, pôr a semente, cobrir com terra",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "buraco"
+                              },
+                              {
+                                "figura": "semente"
+                              },
+                              {
+                                "figura": "terra"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Cobrir com terra, fazer o buraco, pôr a semente",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "terra"
+                              },
+                              {
+                                "figura": "buraco"
+                              },
+                              {
+                                "figura": "semente"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Sem o buraco, a semente fica em cima da terra. O que vem antes dela?",
+                        "",
+                        "Assim a semente fica descoberta. Qual é o último passo?"
+                      ],
+                      "explanation": "Isso! Primeiro o buraco, depois a semente. A terra cobre no fim."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF01CO03",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-1",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num jogo, uma pessoa que você não conhece faz perguntas. O que você pode contar para ela?",
+                    "hints": [
+                      "Pense: com essa resposta, a pessoa acha você ou abre as suas coisas?"
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "desconhecido"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "A rua da sua casa",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "casa"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "A sua senha",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "senha"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "A cor de que você mais gosta",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "cores"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 2,
+                      "porques": [
+                        "Quem você não conhece não pode saber onde você mora.",
+                        "A senha abre as suas coisas. Ela é segredo.",
+                        ""
+                      ],
+                      "explanation": "Isso! A cor não diz quem você é nem onde você mora. A senha e a casa são segredo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF01CO07",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-2",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Debinha apertou o botão e a luz apagou. O que aconteceu com o brinquedo?",
+                    "hints": ["Olhe o brinquedo antes e depois. O que mudou nele?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "robo-aceso"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "dedo-no-botao"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "robo-apagado"
+                              }
+                            ]
+                          }
+                        ],
+                        "setas": true
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Ele ficou desligado",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "robo-apagado"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Ele virou outro brinquedo",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "carrinho"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "O botão dele sumiu",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "robo-sem-botao"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 0,
+                      "porques": [
+                        "",
+                        "É o mesmo brinquedo. Só a luz apagou.",
+                        "O botão continua lá. A Debinha acabou de apertar."
+                      ],
+                      "explanation": "Isso! É o mesmo brinquedo. Antes ele estava ligado. Agora está desligado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO07",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-3",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Este sino toca de dois jeitos: com o dedo ou com a tecla da estrela. A tela não sente o dedo. Como o sino toca agora?",
+                    "hints": ["O sino tem dois jeitos. O dedo não funciona. Qual é o outro?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "sino-na-tela"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "dedo-nao"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "tecla-estrela"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Balançando a mesa",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "mesa"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Esperando um pouco",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "esperar"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Apertando a tecla da estrela",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "tecla-estrela"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 2,
+                      "porques": [
+                        "O sino não sente a mesa. Ele só conhece dois jeitos.",
+                        "Esperar não toca o sino. Ele precisa de um dos dois jeitos.",
+                        ""
+                      ],
+                      "explanation": "Isso! Um jeito não funciona. O outro continua funcionando."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO09",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-4",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você tirou uma foto com um colega. Ele pediu para guardar a foto. O que você faz?",
+                    "hints": ["O colega também está na foto. O que ele pediu?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "foto"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Mostra a foto no mural",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "mural"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Guarda a foto no álbum",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "album"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Pede a outra pessoa para mostrar",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "mostrar"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "O colega pediu para guardar. A foto também é dele.",
+                        "",
+                        "Se outra pessoa mostrar, todo mundo vê a foto do mesmo jeito."
+                      ],
+                      "explanation": "Isso! O colega escolheu guardar. Você respeitou o pedido dele."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO10",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-5",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você brincou na tela. Agora os seus olhos estão cansados. O que ajuda?",
+                    "hints": [
+                      "Os olhos querem descansar da tela. Qual carta deixa a tela de lado?"
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "olhos-cansados"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Parar e olhar para longe",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "janela"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Chegar mais perto da tela",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "perto-da-tela"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Deixar a tela mais clara",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "luz-da-tela"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 0,
+                      "porques": [
+                        "",
+                        "Bem perto da tela, os olhos cansam mais.",
+                        "Com mais luz, os olhos continuam cansados. Eles pedem descanso."
+                      ],
+                      "explanation": "Isso! Olhar para longe descansa os olhos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO11",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-6",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["pc-logica-decisoes", "pc-dados-organizados"],
+          "ageBand": "faisca",
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.computacao.avaliacoes",
+          "sourceKey": "computacao-faisca-desafio-final",
+          "sourceKind": "mission",
+          "skillKeys": ["EF01CO03", "EF01CO07", "EI03CO07", "EI03CO09", "EI03CO10", "EI03CO11"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice"
+        }
+      }
+    }
+  ]
+}

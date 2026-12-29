@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type {
   InteractiveBlock,
   LearningAnswers,
@@ -12,6 +13,7 @@ import { createContext, useContext } from 'react'
 /** Only the admin's local rehearsal provides this context. It is deliberately separate from
  * LessonPlayerContext, so no profile, navigation endpoint or submission credential is available. */
 export interface LessonPreviewContextValue {
+  band?: AgeBand | null
   answers: Record<string, LearningAnswers>
   hintsUsed: Record<string, number>
   results: Record<string, LearningResult>

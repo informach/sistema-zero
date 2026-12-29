@@ -1,0 +1,327 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-09-equacoes",
+  "title": "Transformar relações em equações",
+  "blocks": [
+    {
+      "key": "video-9-ideia",
+      "plannedVideo": "Título: A barra vira equação\n\nFala integral e direção visual no roteiro 09-equacoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-9-ideia-1",
+      "plannedVideo": "Título: A tabela ou as duas equações\n\nFala integral e direção visual no roteiro 09-equacoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: Tirando a diferença, sobram duas barras iguais ao menor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 27; o maior tem o pedaço 11 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": [
+                  "Chame o menor de x: o maior é x + 11. Tire o pedaço e as duas barras ficam iguais a x."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 27,
+                  "diferenca": 11,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Soma 27, diferença 11. O maior passa da metade de 27?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para soma 27 e diferença 11",
+                    "linhas": [
+                      "O maior é o menor mais o pedaço: x + 11.",
+                      "Tiro o pedaço: 27 − 11 = 16. O maior é 16.",
+                      "O menor é 16 − 11 = 5.",
+                      "Resposta: o maior é 16."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Tiro o pedaço: 27 + 11 = 38.",
+                      "O maior é 27, que é o total.",
+                      "27 − 11 = 16 são as duas barras iguais: 2x = 16, o menor é 8."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 19,
+                  "registro": [
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 38,
+                          "fala": "Tire o pedaço: 27 menos 11, não mais."
+                        }
+                      ],
+                      "outro": "Tire a diferença da soma: o que sobra são duas barras iguais."
+                    },
+                    {
+                      "certo": 8,
+                      "outro": "Reparta em 2 barras iguais: cada uma é o menor."
+                    },
+                    {
+                      "certo": 19,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "Esse é o menor. O maior tem o pedaço 11 a mais."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é só o pedaço. O maior é o menor com o pedaço."
+                        },
+                        {
+                          "valor": 27,
+                          "fala": "27 é a soma dos dois."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Essas são as duas barras iguais juntas."
+                        }
+                      ],
+                      "outro": "O maior é o menor com o pedaço de volta."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 38,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 8,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 11,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 16,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! x + (x + 11) = 27 dá 2x = 16, x = 8; o maior é 19. Confere: 19 + 8 = 27 e 19 − 8 = 11.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: a diferença 11 é o pedaço a mais do maior.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Tirar o pedaço é menos, não mais: 27 − 11.",
+                      "27 é a soma dos dois juntos, não um número só.",
+                      "Isso! x + (x + 11) = 27 dá 2x = 16, x = 8; o maior é 19. Confere: 19 + 8 = 27 e 19 − 8 = 11."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: A resposta precisa valer nas duas condições do problema.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 35 e a diferença é 9. Tire o pedaço e descubra o maior.",
+                "hints": [
+                  "Monte as duas condições: x + y = 35 e x − y = 9. Tire o pedaço e reparta."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 35,
+                  "diferenca": 9,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Soma 35, diferença 9. O maior passa de 20?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para soma 35 e diferença 9",
+                    "linhas": [
+                      "Os dois somam 35 e a diferença é 9.",
+                      "Testo 28 e 7: 28 + 7 = 35.",
+                      "A soma confere, então o maior é 28."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "O maior é sempre a metade da soma.",
+                      "Falta a diferença: 28 − 7 = 21, não 9. As duas condições valem para 22 e 13.",
+                      "Devia testar 20 e 15: 20 + 15 = 35."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 22,
+                  "registro": [
+                    {
+                      "certo": 22,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "35 é a soma dos dois."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é a diferença."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "Esse é o menor. Devolva o pedaço ao maior."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 são as duas barras iguais juntas. Falta repartir."
+                        },
+                        {
+                          "valor": 44,
+                          "fala": "44 é 35 + 9: essa conta pega o maior duas vezes."
+                        }
+                      ],
+                      "outro": "Sem o pedaço, reparta; depois devolva o pedaço ao maior."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 13,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 22: 22 + 13 = 35 e 22 − 13 = 9, as duas condições.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são as duas condições, x + y = 35 e x − y = 9.",
+                      "Esta está certa: 28 + 7 dá 35 mesmo. Confira a próxima.",
+                      ""
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Só com diferença 0. Aqui a diferença é 9: os dois não são iguais.",
+                      "O maior é 22: 22 + 13 = 35 e 22 − 13 = 9, as duas condições.",
+                      "20 − 15 = 5, não 9. Teste as duas condições."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-9-conferir",
+      "plannedVideo": "Título: Revisão com critério: as duas barras não são o maior\n\nFala integral e direção visual no roteiro 09-equacoes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A barra vira equação",
+      "objective": "Representar dois números pela soma e pela diferença com duas barras e com as equações x + y = S e x − y = D, achar o maior tirando a diferença e repartindo, e conferir a solução nas duas condições do problema original.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A tabela ou as duas equações",
+      "objective": "Representar dois números pela soma e pela diferença com duas barras e com as equações x + y = S e x − y = D, achar o maior tirando a diferença e repartindo, e conferir a solução nas duas condições do problema original.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Representar dois números pela soma e pela diferença com duas barras e com as equações x + y = S e x − y = D, achar o maior tirando a diferença e repartindo, e conferir a solução nas duas condições do problema original.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: as duas barras não são o maior",
+      "objective": "Representar dois números pela soma e pela diferença com duas barras e com as equações x + y = S e x − y = D, achar o maior tirando a diferença e repartindo, e conferir a solução nas duas condições do problema original.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-9-ideia-2",
+    "video-9-ideia-3",
+    "video-9-ideia-4",
+    "video-9-ideia-5"
+  ]
+}

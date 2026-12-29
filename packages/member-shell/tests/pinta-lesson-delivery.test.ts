@@ -2,6 +2,7 @@ import { expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { type PintaLessonDeliveryPlan, pintaLessonDeliveryKey } from '@sistemazero/core/learning'
+import { learningDeliveryActor } from '../src/lib/learning-delivery-actor'
 import type { SessionUser } from '../src/lib/types'
 import type { CallOpts } from '../src/server/gateway'
 
@@ -15,6 +16,8 @@ const user: SessionUser = {
   role: 'customer',
   status: 'active',
   activeProfile: { accountId: randomUUID() },
+  kids: { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
+  sessionExpiresAt: new Date(Date.now() + 600_000).toISOString(),
 }
 const lessonId = randomUUID(),
   blockId = randomUUID(),
@@ -56,12 +59,17 @@ function fixture(current: SessionUser | null = user, gate: () => Promise<void> =
     storage: string[] = []
   let failed = false
   const route = createPintaLessonDeliveryRoutes(
-    { audience: 'kids', getSession: async () => current },
+    {
+      audience: 'kids',
+      getSession: async () => current,
+      verifyAccessToken: async () => ({ ok: false, expired: true }),
+    },
     {
       gatewayFetch: async (path, opts) => {
         calls.push({ path, opts })
         return { status: 200, body: plan }
       },
+      refreshSession: async () => ({ state: 'invalid' }),
       gatewayFetchHmac: async (path, opts) => {
         calls.push({ path, opts })
         return { status: 200, body: { submittedAt: 'now' } }
@@ -107,7 +115,7 @@ test('copia uma vez e confirma por HMAC uma referência pequena do dono da sess�
     '/members/internal/lessons/' + lessonId + '/blocks/' + blockId + '/pinta-document-commit',
   ])
   expect(f.calls[1]?.opts.body).toEqual({
-    actor: { userId: user.id, accountId: user.activeProfile!.accountId, privileged: false },
+    actor: learningDeliveryActor(user),
     input,
     copyGeneration: generation,
     source: {
@@ -206,5 +214,62 @@ test('cancelamento durante cópia encerra o pedido e impede assinatura/commit ta
     expect(f.storage).toHaveLength(1)
   } finally {
     release()
+  }
+})
+
+test('virada, lote V6: com a fonte canônica, copia do objeto canônico da aula do próprio dono', async () => {
+  const { canonicalLessonCreationObjectKey } = await import(
+    '@sistemazero/core/creations/lesson-creation-intent'
+  )
+  const { creationStorageKey } = await import('@sistemazero/core/creations')
+  // O perfil do teste nasceu de uma conta: o dono canônico é o da conta (sem proveniência).
+  const creatorAccountSnapshotId = user.activeProfile?.accountId
+  if (!creatorAccountSnapshotId) throw Error('O perfil do teste precisa da conta')
+  const identity = {
+    kind: 'learner_profile' as const,
+    profileId: user.id,
+    creatorAccountSnapshotId,
+  }
+  const birth = '2026-12-05T12:00:00.123456Z'
+  const f = fixture()
+  // O gravado no canônico (o numerado, pela função fixa do core) e o selado sob o mesmo prefixo
+  // canônico do dono, os dois aceitos pela mesma régua do Members.
+  for (const source of [
+    canonicalLessonCreationObjectKey(
+      identity,
+      birth,
+      creationStorageKey(user.id, 'lesson-pinta', blockId, 3, 'kids'),
+    ),
+    `subject-lesson-creations/v1/learner_profile/${birth}/${pintaLessonDraftSealedKey(user.id, blockId, 3, 'kids')}`,
+  ]) {
+    const plan = f.getPlan()
+    if (plan.completed) throw Error('Plano inesperado')
+    f.setPlan({ ...plan, copies: [{ source, destination: f.storageKey }] })
+    f.storage.length = 0
+    const response = await f.route.POST(request(), context)
+    expect(response.status).toBe(200)
+    expect(f.storage[0]).toBe(`copy:${source}:${f.storageKey}`)
+  }
+  // O objeto canônico de outro dono (ou de outra revisão) nunca é copiado.
+  const other = randomUUID()
+  for (const source of [
+    canonicalLessonCreationObjectKey(
+      { ...identity, profileId: other },
+      birth,
+      creationStorageKey(other, 'lesson-pinta', blockId, 3, 'kids'),
+    ),
+    canonicalLessonCreationObjectKey(
+      identity,
+      birth,
+      creationStorageKey(user.id, 'lesson-pinta', blockId, 4, 'kids'),
+    ),
+  ]) {
+    const plan = f.getPlan()
+    if (plan.completed) throw Error('Plano inesperado')
+    f.setPlan({ ...plan, copies: [{ source, destination: f.storageKey }] })
+    f.storage.length = 0
+    const refused = await f.route.POST(request(), context)
+    expect(refused.status).toBe(503)
+    expect(f.storage).toEqual([])
   }
 })

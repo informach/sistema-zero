@@ -102,6 +102,7 @@ mock.module('@sistemazero/studio', () => ({
             completionSaves++
           },
           isDirty: () => completionDirty,
+          openShare: () => {},
           getProject: () => props.initialProject ?? null,
         }) as never,
       [props.initialProject],
@@ -450,7 +451,7 @@ test('Python opening waits for authority and presents preparation errors without
   runtimeLoading = true
   const view = render(ui('classic', fixture.project.id))
   await act(async () => loads[0]?.gate.resolve(fixture.project))
-  expect(document.querySelector('[role="status"]')?.textContent).toContain('Preparando Python')
+  expect(document.querySelector('[role="status"]')?.textContent).toContain('Preparando o Python')
   expect(editorProps).toBeUndefined()
   expect(editorMounts).toBe(0)
   expect(isProjectOpening({ identity: namespace }, fixture.project.id)).toBe(true)
@@ -468,7 +469,7 @@ test('Python opening waits for authority and presents preparation errors without
   )
   expect(editorProps).toBeUndefined()
   const retry = [...document.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Tentar novamente',
+    (button) => button.textContent === 'Tentar de novo',
   )
   expect(retry).toBeTruthy()
   act(() => retry?.click())

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { defaultLessonSection } from '@sistemazero/core/learning'
 import type { LessonDetailView } from '../../src/application/mappers/views'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 function setup(studio = false, backfill = true) {
   const env = buildApp(),
@@ -86,8 +86,10 @@ function setup(studio = false, backfill = true) {
       positionSeconds,
       hintsUsed: 0,
     })
-  const quiz = (answer = 'a') =>
+  const quiz = async (answer = 'a') =>
     request(`/lessons/${lessonId}/blocks/${quizId}/quiz-attempts`, 'POST', {
+      operationId: randomUUID(),
+      revision: await quizRevisionForTest(env.app, quizId),
       answers: { q: [answer] },
     })
   return {
@@ -110,7 +112,7 @@ describe('legacy lessons with two sections', () => {
   test.each([
     true,
     false,
-  ])('90% of played intervals unlocks a video-only section, backfill=%s', async (backfill) => {
+  ])('95% of played intervals unlocks a video-only section, backfill=%s', async (backfill) => {
     const ctx = setup(false, backfill)
     expect((await ctx.read()).sections).toHaveLength(2)
     expect((await ctx.read()).blocks.map((b) => b.id)).toEqual([ctx.videoId])
@@ -121,14 +123,14 @@ describe('legacy lessons with two sections', () => {
     ).toBe(423)
     expect((await ctx.watch(['0:45', '90:100'])).status).toBe(200)
     expect((await ctx.read()).sectionProgress?.completed).toBe(0)
-    expect((await ctx.watch(['45:89'])).status).toBe(200)
+    expect((await ctx.watch(['45:85'])).status).toBe(200)
     expect((await ctx.read()).sectionProgress?.completed).toBe(1)
     expect((await ctx.request(`/lessons/${ctx.lessonId}/complete`, 'POST')).status).toBe(409)
     expect((await ctx.quiz()).status).toBe(200)
     expect((await ctx.request(`/lessons/${ctx.lessonId}/complete`, 'POST')).status).toBe(200)
     expect(
       await ctx.learningRepository.getSectionProgress(
-        { userId: ctx.userId, accountId: ctx.userId },
+        { userId: ctx.userId, subjectKind: 'adult_account' as const, accountId: ctx.userId },
         ctx.lessonId,
       ),
     ).toEqual([])
@@ -139,6 +141,7 @@ describe('legacy lessons with two sections', () => {
     await ctx.studioSubmissions.upsert({
       id: randomUUID(),
       userId: ctx.userId,
+      subjectKind: 'adult_account' as const,
       accountId: ctx.userId,
       lessonId: ctx.lessonId,
       courseId: ctx.course.courseId,
@@ -156,6 +159,7 @@ describe('legacy lessons with two sections', () => {
     const ctx = setup()
     await ctx.learningRepository.saveProgress({
       userId: ctx.userId,
+      subjectKind: 'adult_account' as const,
       accountId: ctx.userId,
       lessonId: ctx.lessonId,
       progress: {
@@ -170,7 +174,13 @@ describe('legacy lessons with two sections', () => {
       },
     })
     expect((await ctx.read()).sectionProgress?.completed).toBe(0)
-    await ctx.progress.markComplete(ctx.userId, ctx.lessonId, ctx.course.courseId, new Date())
+    await ctx.progress.markComplete(
+      ctx.userId,
+      ctx.lessonId,
+      ctx.course.courseId,
+      new Date(),
+      'adult_account',
+    )
     expect((await ctx.read()).sectionProgress?.percent).toBe(100)
     expect((await ctx.read()).blocks).toHaveLength(2)
   })

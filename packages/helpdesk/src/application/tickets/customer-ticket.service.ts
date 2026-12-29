@@ -1,6 +1,14 @@
-import type { CustomerTicketDetail } from '@sistemazero/helpdesk-contracts'
+import {
+  CUSTOMER_TICKET_QUEUE_CATEGORIES,
+  type CustomerTicketDetail,
+  type CustomerTicketQueue,
+  customerTicketQueueTarget,
+  isProtectedTicketPurpose,
+  type TicketPurpose,
+} from '@sistemazero/helpdesk-contracts'
 import {
   CustomerTicketCursorInvalidError,
+  CustomerTicketQueueMismatchError,
   SourceUnavailableError,
   TicketNotFoundError,
 } from '../../domain/helpdesk-errors'
@@ -20,6 +28,7 @@ import {
 } from '../views'
 import { decodeCustomerTicketCursor, encodeCustomerTicketCursor } from './customer-ticket-cursor'
 import { decodeMessageCursor, encodeMessageCursor } from './message-cursor'
+import { protectedTicketDraft } from './protected-ticket-draft'
 
 export interface CustomerRequester extends CustomerTicketOwner {
   name: string | null
@@ -32,10 +41,37 @@ export interface CreateCustomerTicketInput {
   category?: TicketCategory
   /** Qual app abriu o chamado — vem do BFF (config do app), nunca do cliente. */
   portal?: TicketPortal
+  /**
+   * P1-14: canal próprio escolhido pela pessoa (cobrança, privacidade, denúncia). O servidor
+   * classifica: privacidade e denúncia viram caso protegido; cobrança vira pagamento.
+   */
+  purpose?: TicketPurpose
+  /**
+   * Lote 6 (16/12/2026): a fila do cartão "Falar com a equipe". Vira `purpose` + `category`
+   * (`customerTicketQueueTarget`); `purpose`/`category` que apontem para outro lugar → 400.
+   */
+  queue?: CustomerTicketQueue
+}
+
+/** Relato protegido da criança (P1-14): só o texto e o tipo, nunca dados do acusado. */
+export interface CreateLearnerReportInput {
+  idempotencyKey: string
+  body: string
+  about?: 'adult' | 'child' | 'content' | 'other'
+}
+
+const LEARNER_REPORT_SUBJECT = 'Relato protegido da criança'
+const LEARNER_REPORT_ABOUT: Record<NonNullable<CreateLearnerReportInput['about']>, string> = {
+  adult: 'sobre uma pessoa adulta',
+  child: 'sobre outra criança',
+  content: 'sobre algo visto na plataforma',
+  other: 'sobre outra coisa',
 }
 
 export interface CustomerTicketListInput {
   status?: TicketStatus
+  /** Lote 6: só os chamados daquela fila (mesma régua de `queueOfTicket`). */
+  queue?: CustomerTicketQueue
   limit: number
   cursor?: string
 }
@@ -148,6 +184,13 @@ export class CustomerTicketService {
     const ticketId = this.idGen()
     const subject = input.subject.trim()
     const body = input.body.trim()
+    const routed = resolveQueue(input)
+    const purpose = routed.purpose ?? 'support'
+    const protectedCase = isProtectedTicketPurpose(purpose)
+    // Cobrança é tratada como pagamento: escolher o canal não abre suporte pedagógico direto.
+    const category =
+      routed.category ?? (purpose === 'financial' ? ('pagamento_reembolso' as const) : undefined)
+    const ai = this.config.aiEnabled && !protectedCase
     const ticket = {
       id: ticketId,
       version: 0,
@@ -157,9 +200,15 @@ export class CustomerTicketService {
       subject,
       status: 'new' as const,
       resolvedAt: null,
-      category: input.category ?? null,
-      categoryManual: input.category !== undefined,
-      priority: null,
+      category: category ?? null,
+      categoryManual: category !== undefined,
+      priority: purpose === 'safety' ? ('alta' as const) : null,
+      purpose,
+      protection: protectedCase ? ('protected' as const) : ('standard' as const),
+      subjectKind: 'account' as const,
+      subjectId: null,
+      requesterKind: 'adult_account' as const,
+      requesterProfileId: null,
       requesterName: requester.name,
       requesterEmail: requester.email,
       requesterAccountId: requester.accountId,
@@ -178,8 +227,9 @@ export class CustomerTicketService {
       aiClassification: null,
       ...initialHandling(),
       aiGeneration: 1,
-      aiStatus: this.config.aiEnabled ? ('pending' as const) : ('skipped' as const),
-      aiNextAttemptAt: this.config.aiEnabled ? at : null,
+      // Caso protegido nunca entra na IA (também barrado por CHECK no banco).
+      aiStatus: ai ? ('pending' as const) : ('skipped' as const),
+      aiNextAttemptAt: ai ? at : null,
       aiAttempts: 0,
       aiLastError: null,
       // Portal é sempre atendimento: pessoa autenticada escrevendo para a equipe.
@@ -194,14 +244,18 @@ export class CustomerTicketService {
       ticket,
       message,
       commandKey: input.idempotencyKey,
+      // `purpose` só entra no hash fora do padrão: replays antigos continuam iguais.
       commandHash: commandHash([
         'create',
         subject,
         body,
-        input.category ?? null,
+        routed.category ?? null,
         input.portal ?? null,
+        ...(purpose === 'support' ? [] : [purpose]),
+        // `queue` só entra quando veio: replays de antes do lote 6 continuam iguais.
+        ...(input.queue ? ['queue', input.queue] : []),
       ]),
-      aiEnabled: this.config.aiEnabled,
+      aiEnabled: ai,
     })
     return {
       ticket: toCustomerTicketView(saved.ticket),
@@ -238,6 +292,39 @@ export class CustomerTicketService {
       ticket: toCustomerTicketView(appended.ticket),
       message: toCustomerMessageView(appended.message),
     }
+  }
+
+  /**
+   * Relato protegido da criança (P1-14). Nasce caso protegido com sujeito `profile`, sem e-mail e
+   * sem conta dona: não aparece no portal do responsável (que pode ser o acusado), não vai para a
+   * IA e não tem resposta por canal comum. A criança recebe só o recibo; nada fica listado.
+   */
+  async createLearnerReport(
+    learner: { profileId: string },
+    input: CreateLearnerReportInput,
+  ): Promise<{ received: true }> {
+    const at = this.now()
+    const ticketId = this.idGen()
+    const body = input.body.trim()
+    const subject = input.about
+      ? `${LEARNER_REPORT_SUBJECT}: ${LEARNER_REPORT_ABOUT[input.about]}`
+      : LEARNER_REPORT_SUBJECT
+    const { ticket, message } = protectedTicketDraft({
+      requester: { kind: 'learner_profile', id: learner.profileId },
+      ticketId,
+      messageId: this.idGen(),
+      subject,
+      body,
+      at,
+    })
+    await this.tickets.createLearnerReport({
+      ticket,
+      message,
+      ownerKey: learner.profileId,
+      commandKey: input.idempotencyKey,
+      commandHash: commandHash(['learner-report', body, input.about ?? null]),
+    })
+    return { received: true }
   }
 
   private async requireOwnedTicket(requester: CustomerTicketOwner, id: string) {
@@ -284,4 +371,26 @@ export class CustomerTicketService {
       createdAt: input.at,
     }
   }
+}
+
+/**
+ * Lote 6: converte a fila em `purpose` + `category`. Sem `queue`, devolve o pedido como veio.
+ * Com `queue`, `purpose`/`category` explícitos precisam cair no mesmo par; senão é 400.
+ */
+function resolveQueue(input: CreateCustomerTicketInput): {
+  purpose?: TicketPurpose
+  category?: TicketCategory
+} {
+  const queue = input.queue
+  if (!queue) return { purpose: input.purpose, category: input.category }
+  // Sem categoria, `purpose` escolhe dentro da fila (acesso + `financial` = pagamento).
+  const candidates =
+    input.category !== undefined
+      ? [input.category]
+      : [undefined, ...CUSTOMER_TICKET_QUEUE_CATEGORIES[queue]]
+  const target = candidates
+    .map((category) => customerTicketQueueTarget(queue, category))
+    .find((item) => item && (input.purpose === undefined || item.purpose === input.purpose))
+  if (!target) throw new CustomerTicketQueueMismatchError()
+  return { purpose: target.purpose, category: target.category ?? undefined }
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 19,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__explorador__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 33,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__explorador__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 32,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__construtor__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 58,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__construtor__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 32,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__inventor__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 54,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__inventor__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 51,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__arquiteto__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 90,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__arquiteto__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 51,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 87,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  }
+]

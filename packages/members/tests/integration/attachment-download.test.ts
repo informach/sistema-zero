@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { LearningOwnReadReceiptSchema } from '@sistemazero/core/learning-identity'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
@@ -31,7 +32,18 @@ describe('Resolução de download de anexo (server↔server, BFF do community)',
       `/members/courses/${course.slug}/lessons/${lessonId}/attachments/${attachment.id}/resolve`,
     )
     expect(res.status).toBe(200)
-    expect(await readJson(res)).toEqual({
+    const { readReceipt, ...download } = await readJson(res)
+    expect(LearningOwnReadReceiptSchema.parse(readReceipt)).toEqual({
+      authority: {
+        actor: { userId: USER, sessionId: '00000000-0000-4000-8000-0000000051d2' },
+        subject: { kind: 'adult_account', accountId: USER },
+        sessionKind: 'regular',
+        jwtExpiresAt: '2026-06-02T13:00:00.000Z',
+      },
+      checkedAt: '2026-06-02T12:00:00.000Z',
+      validUntil: '2026-06-02T12:00:02.000Z',
+    })
+    expect(download).toEqual({
       label: attachment.label,
       fileType: attachment.fileType,
       sizeBytes: attachment.sizeBytes,

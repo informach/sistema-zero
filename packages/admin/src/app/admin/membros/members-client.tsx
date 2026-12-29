@@ -19,7 +19,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
-import { AlunosTabs } from '@/components/admin/section-tabs'
+import { FamiliasTabs } from '@/components/admin/section-tabs'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { type ApiError, apiGet } from '@/lib/api'
 import { formatDate } from '@/lib/format'
@@ -85,7 +85,7 @@ export function MembersClient({ parents = false }: { parents?: boolean }) {
             : 'Os alunos com acesso a algum curso. Abra a ficha para ver, liberar ou tirar um acesso.'
         }
       />
-      <AlunosTabs />
+      <FamiliasTabs />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">

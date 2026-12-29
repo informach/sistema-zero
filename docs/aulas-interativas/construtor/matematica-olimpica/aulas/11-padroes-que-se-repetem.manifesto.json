@@ -1,0 +1,246 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-11-padroes-que-se-repetem",
+  "title": "Padrões que se repetem",
+  "blocks": [
+    {
+      "key": "video-11-ideia",
+      "plannedVideo": "Título: Pular de bloco em bloco\n\nFala integral e direção visual no roteiro 11-padroes-que-se-repetem.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-11-ideia-1",
+      "plannedVideo": "Título: Quando não sobra nada\n\nFala integral e direção visual no roteiro 11-padroes-que-se-repetem.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: pule de bloco em bloco, sem desenhar todas as figuras.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Que figura fica na posição 23? Primeiro toque no bloco que se repete.",
+                "hints": [
+                  "Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 23,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "circulo",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 24."
+                        }
+                      ],
+                      "outro": "De 21 até 23 faltam quantas?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "A estrela abre o bloco. Conte a sobra a partir do começo do bloco.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco. Conte a sobra a partir do começo do bloco.",
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os lugares da mesma cor deixam a mesma sobra na divisão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As cores se repetem de 3 em 3. Marque todos os lugares da cor amarela.",
+                "hints": ["O amarelo aparece nos lugares 2 e 5. De quanto em quanto ele volta?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "marcar",
+                    "numeros": [
+                      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+                      23, 24
+                    ],
+                    "por": 3,
+                    "resto": 2,
+                    "cores": ["azul", "amarelo", "verde"]
+                  },
+                  "painel": {
+                    "titulo": "O bloco",
+                    "linhas": ["azul, amarelo, verde,", "azul, amarelo, verde…"]
+                  },
+                  "depois": {
+                    "pergunta": "O que todos os lugares amarelos têm em comum?",
+                    "cartas": [
+                      "São todos pares",
+                      "Sobra 2 na divisão por 3",
+                      "Terminam em 2 ou em 5"
+                    ]
+                  },
+                  "plano": ["Marcar os lugares", "Achar o segredo"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Todos os amarelos estão marcados.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "O 5 e o 11 estão marcados, e não são pares.",
+                      "",
+                      "O 8 e o 14 estão marcados também. Divida por 3 e veja a sobra."
+                    ]
+                  },
+                  "explanation": "Isso! 2, 5, 8, 11… Todos passam de um bloco inteiro e param no segundo lugar."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: quando não sobra nada, o lugar é o último do bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 30. O bloco já vem marcado: pule de bloco em bloco.",
+                "hints": ["Pule blocos sem passar do 30. Quanto sobra depois deles?"],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 30,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "A estrela abre um bloco novo. Sobra zero: o 30 ainda é do bloco de antes.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "O círculo fica no meio do bloco. Com sobra zero, onde o 30 cai?",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-11-conferir",
+      "plannedVideo": "Título: Olho no engano: sobra zero não é o começo\n\nFala integral e direção visual no roteiro 11-padroes-que-se-repetem.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Pular de bloco em bloco",
+      "objective": "Descobrir o que fica num lugar distante de uma fila que se repete, pulando blocos inteiros e olhando a sobra, inclusive quando não sobra nada.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Quando não sobra nada",
+      "objective": "Descobrir o que fica num lugar distante de uma fila que se repete, pulando blocos inteiros e olhando a sobra, inclusive quando não sobra nada.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Descobrir o que fica num lugar distante de uma fila que se repete, pulando blocos inteiros e olhando a sobra, inclusive quando não sobra nada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: sobra zero não é o começo",
+      "objective": "Descobrir o que fica num lugar distante de uma fila que se repete, pulando blocos inteiros e olhando a sobra, inclusive quando não sobra nada.",
+      "intent": "explanation",
+      "blockKeys": ["video-11-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-11-conferir"]
+      }
+    }
+  ]
+}

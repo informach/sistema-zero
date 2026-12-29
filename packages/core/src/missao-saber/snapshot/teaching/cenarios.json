@@ -1,0 +1,1440 @@
+[
+  {
+    "id": "cenarios-1",
+    "version": 2,
+    "title": "O que se sabe e o que se supõe",
+    "skillId": "cenarios",
+    "objective": "Separar dados de premissas numa situação financeira e reconhecer informação que falta.",
+    "introduction": "Toda análise mistura dados (o que se sabe) com premissas (o que se supõe). Um bom analista escreve as premissas com clareza e identifica que informação faltou, porque é ali que a conclusão pode falhar.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "cenarios-1-1",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Numa análise de 'guardar R$ 200 por mês por 5 anos a 0,8% ao mês', o que é premissa?",
+        "explanation": "A taxa futura é suposta; 60 depósitos e R$ 12.000 sem juros são contas feitas com os dados.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda análise mistura dados (o que se sabe) com premissas (o que se supõe).",
+          "Confira cada etapa. A taxa futura é suposta; 60 depósitos e R$ 12.000 sem juros são contas feitas com os dados."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Que serão feitos 60 depósitos",
+          "Que o total guardado sem juros será de R$ 12.000",
+          "Que a taxa de 0,8% ao mês se mantém pelos 5 anos"
+        ],
+        "answer": "Que a taxa de 0,8% ao mês se mantém pelos 5 anos",
+        "misconceptions": {
+          "Que o total guardado sem juros será de R$ 12.000": "200 × 60 = 12.000 é uma conta com os dados, não uma suposição. A taxa futura é suposta; 60 depósitos e R$ 12.000 sem juros são contas feitas com os dados.",
+          "Que serão feitos 60 depósitos": "12 depósitos por ano durante 5 anos é um fato de calendário. A taxa futura é suposta; 60 depósitos e R$ 12.000 sem juros são contas feitas com os dados."
+        }
+      },
+      {
+        "id": "cenarios-1-2",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Uma pessoa faz um depósito por mês durante 5 anos. Quantos depósitos serão feitos ao todo?",
+        "explanation": "12 × 5 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda análise mistura dados (o que se sabe) com premissas (o que se supõe).",
+          "Confira cada etapa. 12 × 5 = 60."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é o número de anos; os depósitos são mensais."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-1-3",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Uma pessoa quer saber quanto um financiamento realmente vai custar. Qual informação é indispensável e costuma aparecer só em letra miúda nos anúncios?",
+        "explanation": "O custo efetivo total inclui todas as taxas, tarifas e seguros; a taxa anunciada pode deixar de fora tarifas, impostos e seguros.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda análise mistura dados (o que se sabe) com premissas (o que se supõe).",
+          "Confira cada etapa. O custo efetivo total inclui todas as taxas, tarifas e seguros; a taxa anunciada pode deixar de fora tarifas, impostos e seguros."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O custo efetivo total, com tarifas e seguros",
+          "O valor da parcela, que mostra se cabe no mês",
+          "A taxa de juros nominal, ao mês e ao ano"
+        ],
+        "answer": "O custo efetivo total, com tarifas e seguros",
+        "misconceptions": {
+          "A taxa de juros nominal, ao mês e ao ano": "A taxa nominal não inclui tarifas, impostos e seguros cobrados junto. O custo efetivo total inclui todas as taxas, tarifas e seguros; a taxa anunciada pode deixar de fora tarifas, impostos e seguros.",
+          "O valor da parcela, que mostra se cabe no mês": "A parcela mostra se cabe no orçamento, mas não o total, que depende do número de parcelas e dos encargos. O custo efetivo total inclui todas as taxas, tarifas e seguros; a taxa anunciada pode deixar de fora tarifas, impostos e seguros."
+        }
+      },
+      {
+        "id": "cenarios-1-4",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Um financiamento anuncia parcela de R$ 450 por 24 meses. Qual é o total pago, em reais?",
+        "explanation": "450 × 24 = 10.800.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda análise mistura dados (o que se sabe) com premissas (o que se supõe).",
+          "Confira cada etapa. 450 × 24 = 10.800."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 10800,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 474,
+            "feedback": "474 soma 450 com 24 em vez de multiplicar."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-1-5",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Uma análise supõe 'renda de R$ 3.000 por mês pelos próximos 3 anos'. O maior risco dessa premissa é:",
+        "explanation": "Perder a renda muda tudo; os outros efeitos são pequenos, ou até favoráveis, perto disso.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda análise mistura dados (o que se sabe) com premissas (o que se supõe).",
+          "Confira cada etapa. Perder a renda muda tudo; os outros efeitos são pequenos, ou até favoráveis, perto disso."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A inflação reduzir um pouco o poder de compra da renda",
+          "A renda aumentar com um reajuste anual",
+          "A renda mudar por desemprego, doença ou mudança de trabalho"
+        ],
+        "answer": "A renda mudar por desemprego, doença ou mudança de trabalho",
+        "misconceptions": {
+          "A inflação reduzir um pouco o poder de compra da renda": "A inflação pesa, mas perder a renda de uma vez é um risco muito maior. Perder a renda muda tudo; os outros efeitos são pequenos, ou até favoráveis, perto disso.",
+          "A renda aumentar com um reajuste anual": "Um reajuste melhora o cenário; o risco que pesa é perder a renda. Perder a renda muda tudo; os outros efeitos são pequenos, ou até favoráveis, perto disso."
+        }
+      },
+      {
+        "id": "cenarios-1-6",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Uma família gasta R$ 2.800 por mês e recebe R$ 3.200. Se a renda cair 10%, qual passa a ser a sobra mensal, em reais?",
+        "explanation": "3.200 × 0,9 = 2.880; 2.880 − 2.800 = 80.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda análise mistura dados (o que se sabe) com premissas (o que se supõe).",
+          "Confira cada etapa. 3.200 × 0,9 = 2.880; 2.880 − 2.800 = 80."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 80,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 400,
+            "feedback": "400 é a sobra atual, antes da queda de renda."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-1-7",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Numa análise, escrever as premissas explicitamente serve para:",
+        "explanation": "Premissas explícitas tornam a análise conferível: quem lê sabe em que condições a conclusão vale e pode testar outras.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda análise mistura dados (o que se sabe) com premissas (o que se supõe).",
+          "Confira cada etapa. Premissas explícitas tornam a análise conferível: quem lê sabe em que condições a conclusão vale e pode testar outras."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Deixar claro quando a conclusão vale e permitir testar outras",
+          "Garantir que a conclusão vai se confirmar",
+          "Mostrar que a análise usou fórmulas avançadas"
+        ],
+        "answer": "Deixar claro quando a conclusão vale e permitir testar outras",
+        "misconceptions": {
+          "Garantir que a conclusão vai se confirmar": "Escrever premissas não garante que elas aconteçam. Premissas explícitas tornam a análise conferível: quem lê sabe em que condições a conclusão vale e pode testar outras.",
+          "Mostrar que a análise usou fórmulas avançadas": "O objetivo é clareza, não sofisticação. Premissas explícitas tornam a análise conferível: quem lê sabe em que condições a conclusão vale e pode testar outras."
+        }
+      },
+      {
+        "id": "cenarios-1-8",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Uma meta de R$ 9.000 será atingida guardando R$ 300 por mês, sem rendimento. Em quantos meses?",
+        "explanation": "9.000 ÷ 300 = 30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda análise mistura dados (o que se sabe) com premissas (o que se supõe).",
+          "Confira cada etapa. 9.000 ÷ 300 = 30."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 dividiria por 3.000; o depósito mensal é 300."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cenarios-2",
+    "version": 2,
+    "title": "E se mudar?",
+    "skillId": "cenarios",
+    "objective": "Medir como o resultado muda quando uma premissa muda (análise de sensibilidade).",
+    "introduction": "Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar. Mudar uma premissa de cada vez mostra quais pesam mais na conclusão.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["cenarios-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "cenarios-2-1",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "Uma meta de R$ 12.000 em 24 meses exige guardar R$ 500 por mês. Se o prazo aumentar para 30 meses, quanto por mês, em reais?",
+        "explanation": "12.000 ÷ 30 = 400.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar.",
+          "Confira cada etapa. 12.000 ÷ 30 = 400."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 400,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 625,
+            "feedback": "Aumentou a parcela na mesma proporção do prazo; prazo maior reduz a parcela."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-2-2",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "Um financiamento de R$ 20.000 em 1 parcela após 1 ano custa R$ 22.000 a 10% ao ano. A 15% ao ano, custaria:",
+        "explanation": "20.000 × 1,15 = 23.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar.",
+          "Confira cada etapa. 20.000 × 1,15 = 23.000."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 23.100", "R$ 30.000", "R$ 23.000"],
+        "answer": "R$ 23.000",
+        "misconceptions": {
+          "R$ 23.100": "23.100 aplica os 5 pontos a mais sobre os 22.000; a taxa incide sobre os 20.000. 20.000 × 1,15 = 23.000.",
+          "R$ 30.000": "30.000 multiplica por 1,5. 20.000 × 1,15 = 23.000."
+        }
+      },
+      {
+        "id": "cenarios-2-3",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "Um financiamento de R$ 20.000 será quitado em uma única parcela daqui a 1 ano. Quantos reais a mais ele custa quando a taxa anual sobe de 10% para 15%?",
+        "explanation": "23.000 − 22.000 = 1.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar.",
+          "Confira cada etapa. 23.000 − 22.000 = 1.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é a diferença de taxa em pontos; em reais, 5% de 20.000."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-2-4",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "Numa análise de guardar dinheiro por 30 anos, qual premissa costuma pesar mais no resultado final?",
+        "explanation": "Os juros compostos amplificam pequenas diferenças: em 30 anos, 1 ponto de taxa muda muito o total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar.",
+          "Confira cada etapa. Os juros compostos amplificam pequenas diferenças: em 30 anos, 1 ponto de taxa muda muito o total."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O valor do primeiro depósito, que rende mais tempo",
+          "O dia do mês em que cada depósito é feito",
+          "A taxa de rendimento suposta para os 30 anos"
+        ],
+        "answer": "A taxa de rendimento suposta para os 30 anos",
+        "misconceptions": {
+          "O valor do primeiro depósito, que rende mais tempo": "O primeiro depósito rende por mais tempo, mas é só 1 de 360; a taxa age sobre todos. Os juros compostos amplificam pequenas diferenças: em 30 anos, 1 ponto de taxa muda muito o total.",
+          "O dia do mês em que cada depósito é feito": "O dia do depósito quase não muda o total. Os juros compostos amplificam pequenas diferenças: em 30 anos, 1 ponto de taxa muda muito o total."
+        }
+      },
+      {
+        "id": "cenarios-2-5",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "R$ 1.000 a 6% ao ano por 12 anos viram cerca de R$ 2.012. A 8% ao ano, viram cerca de quanto? Arredonde para o inteiro, usando 1,08¹² ≈ 2,518.",
+        "explanation": "1.000 × 2,518 = 2.518.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar.",
+          "Confira cada etapa. 1.000 × 2,518 = 2.518."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 2518,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2012,
+            "feedback": "2.012 é o resultado a 6%."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-2-6",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "Para descobrir qual premissa mais influencia uma conclusão, o método é:",
+        "explanation": "Isolar cada efeito mostra seu peso.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar.",
+          "Confira cada etapa. Isolar cada efeito mostra seu peso."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Comparar o resultado com o de outra pessoa",
+          "Mudar uma premissa de cada vez, mantendo as outras, e ver o quanto o resultado muda",
+          "Mudar todas as premissas para o pior caso ao mesmo tempo"
+        ],
+        "answer": "Mudar uma premissa de cada vez, mantendo as outras, e ver o quanto o resultado muda",
+        "misconceptions": {
+          "Mudar todas as premissas para o pior caso ao mesmo tempo": "Mudando tudo junto não se sabe qual mudança causou o efeito. Isolar cada efeito mostra seu peso.",
+          "Comparar o resultado com o de outra pessoa": "Outra pessoa tem outras premissas; a comparação não isola nenhuma. Isolar cada efeito mostra seu peso."
+        }
+      },
+      {
+        "id": "cenarios-2-7",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "Numa loja, cada produto vendido deixa R$ 8 de margem (preço menos custo do produto), e o custo fixo é de R$ 2.400 por mês. Quantos produtos precisa vender para empatar?",
+        "explanation": "2.400 ÷ 8 = 300.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar.",
+          "Confira cada etapa. 2.400 ÷ 8 = 300."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 300,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3000,
+            "feedback": "3.000 divide por 0,8 em vez de por 8."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-2-8",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "Uma loja tem custo fixo mensal de R$ 2.400 e margem de R$ 8 por produto, empatando com 300 vendas. Se a margem cair para R$ 6, o ponto de empate:",
+        "explanation": "2.400 ÷ 6 = 400.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Análise de sensibilidade responde 'e se?': e se a taxa for outra, e se a renda cair, e se o prazo aumentar.",
+          "Confira cada etapa. 2.400 ÷ 6 = 400."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Sobe para 400 produtos", "Continua em 300 produtos", "Cai para 225 produtos"],
+        "answer": "Sobe para 400 produtos",
+        "misconceptions": {
+          "Cai para 225 produtos": "225 = 300 × 6 ÷ 8 usa a proporção ao contrário; margem menor exige vender mais. 2.400 ÷ 6 = 400.",
+          "Continua em 300 produtos": "O empate depende da margem por unidade. 2.400 ÷ 6 = 400."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cenarios-3",
+    "version": 2,
+    "title": "Três cenários",
+    "skillId": "cenarios",
+    "objective": "Construir cenários pessimista, base e otimista e calcular o resultado em cada um.",
+    "introduction": "Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista. O intervalo entre eles mostra o que pode acontecer e ajuda a planejar para o pior sem desistir do provável.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["cenarios-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "cenarios-3-1",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "Uma pequena empresa espera vender 1.000 unidades a R$ 20. No cenário pessimista vende 20% menos. Qual é a receita pessimista, em reais?",
+        "explanation": "800 × 20 = 16.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista.",
+          "Confira cada etapa. 800 × 20 = 16.000."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 16000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20000,
+            "feedback": "20.000 é a receita do cenário base."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-3-2",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "Uma loja vende 1.000 produtos a R$ 20 cada no cenário base. O cenário otimista tem 15% mais vendas, com o mesmo preço. A receita otimista é:",
+        "explanation": "1.150 × 20 = 23.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista.",
+          "Confira cada etapa. 1.150 × 20 = 23.000."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 23.000", "R$ 20.300", "R$ 3.000"],
+        "answer": "R$ 23.000",
+        "misconceptions": {
+          "R$ 20.300": "20.300 soma 15 unidades, não 15%. 1.150 × 20 = 23.000.",
+          "R$ 3.000": "3.000 é só o acréscimo de receita, 150 × 20. 1.150 × 20 = 23.000."
+        }
+      },
+      {
+        "id": "cenarios-3-3",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "Uma família monta cenários para as despesas do próximo ano: R$ 36.000 (otimista), R$ 40.000 (base), R$ 46.000 (pessimista). Qual é a diferença entre o pessimista e o otimista, em reais?",
+        "explanation": "46.000 − 36.000 = 10.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista.",
+          "Confira cada etapa. 46.000 − 36.000 = 10.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 10000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6000,
+            "feedback": "6.000 compara o pessimista com o base."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-3-4",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "Por que planejar a reserva de emergência pelo cenário pessimista?",
+        "explanation": "A reserva cobre imprevistos: existe justamente para os momentos em que as coisas saem pior do que o esperado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista.",
+          "Confira cada etapa. A reserva cobre imprevistos: existe justamente para os momentos em que as coisas saem pior do que o esperado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Porque o cenário base costuma ser otimista demais",
+          "Porque o cenário pessimista é o mais provável",
+          "Porque ela existe para quando as coisas saem pior"
+        ],
+        "answer": "Porque ela existe para quando as coisas saem pior",
+        "misconceptions": {
+          "Porque o cenário pessimista é o mais provável": "Nem sempre é o mais provável, mas é o caso para o qual a reserva serve. A reserva cobre imprevistos: existe justamente para os momentos em que as coisas saem pior do que o esperado.",
+          "Porque o cenário base costuma ser otimista demais": "O cenário base pode estar certo; a reserva serve para quando não está. A reserva cobre imprevistos: existe justamente para os momentos em que as coisas saem pior do que o esperado."
+        }
+      },
+      {
+        "id": "cenarios-3-5",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "Cenários com probabilidades: 20% de lucro R$ 2.000, 60% de lucro R$ 5.000 e 20% de lucro R$ 7.000. Qual é o lucro esperado, em reais?",
+        "explanation": "0,2 × 2.000 + 0,6 × 5.000 + 0,2 × 7.000 = 400 + 3.000 + 1.400 = 4.800.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista.",
+          "Confira cada etapa. 0,2 × 2.000 + 0,6 × 5.000 + 0,2 × 7.000 = 400 + 3.000 + 1.400 = 4.800."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 4800,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4666.67,
+            "feedback": "4.666,67 é a média simples, sem as probabilidades."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-3-6",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "Um bom cenário pessimista é aquele que:",
+        "explanation": "Cenários úteis são plausíveis.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista.",
+          "Confira cada etapa. Cenários úteis são plausíveis."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "É igual ao cenário base",
+          "Supõe o pior absoluto, por mais improvável que seja",
+          "É ruim, mas plausível, com premissas que podem de fato acontecer"
+        ],
+        "answer": "É ruim, mas plausível, com premissas que podem de fato acontecer",
+        "misconceptions": {
+          "Supõe o pior absoluto, por mais improvável que seja": "Um cenário catastrófico e improvável não ajuda a planejar. Cenários úteis são plausíveis.",
+          "É igual ao cenário base": "Seria inútil como cenário alternativo. Cenários úteis são plausíveis."
+        }
+      },
+      {
+        "id": "cenarios-3-7",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "Uma viagem custa R$ 5.000 no cenário base. Se o câmbio subir, o custo aumenta 12%. Qual é o custo nesse cenário, em reais?",
+        "explanation": "5.000 × 1,12 = 5.600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista.",
+          "Confira cada etapa. 5.000 × 1,12 = 5.600."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 5600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5012,
+            "feedback": "Somou 12 reais em vez de 12%."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-3-8",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "Ao apresentar três cenários a quem vai decidir, o mais útil é:",
+        "explanation": "Quem decide precisa ver o intervalo e o que teria de acontecer para cada cenário se realizar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em vez de apostar num único número, montam-se três cenários: pessimista, base e otimista.",
+          "Confira cada etapa. Quem decide precisa ver o intervalo e o que teria de acontecer para cada cenário se realizar."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Mostrar só o cenário base, que é o mais provável",
+          "Mostrar só a média dos três, para simplificar",
+          "Mostrar o resultado e as condições de cada cenário"
+        ],
+        "answer": "Mostrar o resultado e as condições de cada cenário",
+        "misconceptions": {
+          "Mostrar só o cenário base, que é o mais provável": "Sem o pessimista, quem decide não vê o risco. Quem decide precisa ver o intervalo e o que teria de acontecer para cada cenário se realizar.",
+          "Mostrar só a média dos três, para simplificar": "A média esconde a dispersão. Quem decide precisa ver o intervalo e o que teria de acontecer para cada cenário se realizar."
+        }
+      },
+      {
+        "id": "cenarios-3-9",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:metodo-organizado",
+        "prompt": "Organize os passos de uma análise de sensibilidade.",
+        "explanation": "Sem o cenário base não há referência; mudar uma premissa de cada vez isola o efeito de cada uma.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Fazer o cálculo com as premissas do cenário base → Escolher uma premissa e alterá-la, mantendo as outras → Refazer o cálculo e medir quanto o resultado mudou → Repetir com outras premissas e apontar a que mais pesa."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Escolher uma premissa e alterá-la, mantendo as outras"
+          },
+          {
+            "id": "solve",
+            "label": "Refazer o cálculo e medir quanto o resultado mudou"
+          },
+          {
+            "id": "verify",
+            "label": "Repetir com outras premissas e apontar a que mais pesa"
+          },
+          {
+            "id": "understand",
+            "label": "Fazer o cálculo com as premissas do cenário base"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "cenarios-3-10",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:argumentacao-1",
+        "prompt": "Explique a diferença entre um dado e uma premissa, com um exemplo de uma análise de poupança.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: premissas e limites da conclusão.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Dado é algo conhecido, como 'guardo R$ 200 por mês' ou 'um ano tem 12 meses'. Premissa é uma suposição sobre o futuro, como 'a taxa será de 0,8% ao mês pelos próximos 5 anos'. Os dados não mudam; as premissas podem falhar. Por isso a conclusão precisa dizer em quais premissas se apoia."
+      }
+    ]
+  },
+  {
+    "id": "cenarios-4",
+    "version": 2,
+    "title": "Comparar alternativas",
+    "skillId": "cenarios",
+    "objective": "Comparar alternativas financeiras com vários critérios e cenários.",
+    "introduction": "Alternativas raramente vencem em tudo. Uma pode ter custo menor e mais risco; outra, custo maior e mais flexibilidade. Comparar em vários cenários e critérios mostra onde cada uma é melhor.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["cenarios-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "cenarios-4-1",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:alternativas",
+        "prompt": "Alugar custa R$ 1.500 por mês. Comprar exige entrada de R$ 60.000 e parcela de R$ 1.800. Em 12 meses, quanto se desembolsa a mais comprando, sem contar a entrada, em reais?",
+        "explanation": "(1.800 − 1.500) × 12 = 3.600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Alternativas raramente vencem em tudo.",
+          "Confira cada etapa. (1.800 − 1.500) × 12 = 3.600."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 3600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 300,
+            "feedback": "300 é a diferença por mês; em 12 meses é 3.600."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-4-2",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:alternativas",
+        "prompt": "Na comparação entre alugar e comprar, um fator que a conta de parcelas não mostra é:",
+        "explanation": "Critérios não financeiros também contam, como a flexibilidade de mudar com facilidade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Alternativas raramente vencem em tudo.",
+          "Confira cada etapa. Critérios não financeiros também contam, como a flexibilidade de mudar com facilidade."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A diferença entre a parcela e o aluguel",
+          "A facilidade de mudar de casa ou de cidade",
+          "O total pago em parcelas ao longo de um ano"
+        ],
+        "answer": "A facilidade de mudar de casa ou de cidade",
+        "misconceptions": {
+          "A diferença entre a parcela e o aluguel": "A diferença entre parcela e aluguel sai direto da conta. Critérios não financeiros também contam, como a flexibilidade de mudar com facilidade.",
+          "O total pago em parcelas ao longo de um ano": "O total em parcelas é só multiplicar; ele já está na conta. Critérios não financeiros também contam, como a flexibilidade de mudar com facilidade."
+        }
+      },
+      {
+        "id": "cenarios-4-3",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:alternativas",
+        "prompt": "Um carro próprio custa R$ 1.200 por mês (parcela, seguro, combustível). Aplicativo de transporte custaria R$ 40 por dia útil, 22 dias por mês. Quanto se economiza por mês com o aplicativo, em reais?",
+        "explanation": "40 × 22 = 880; 1.200 − 880 = 320.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Alternativas raramente vencem em tudo.",
+          "Confira cada etapa. 40 × 22 = 880; 1.200 − 880 = 320."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 320,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 880,
+            "feedback": "880 é o custo do aplicativo, não a economia."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-4-4",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:alternativas",
+        "prompt": "Uma pessoa usa transporte por aplicativo a R$ 40 por dia em 22 dias úteis e mais 8 dias de fim de semana no mês. Um carro custaria R$ 1.200 no mesmo mês, já incluindo todos os gastos. A comparação:",
+        "explanation": "40 × 30 = 1.200, o mesmo custo do carro.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Alternativas raramente vencem em tudo.",
+          "Confira cada etapa. 40 × 30 = 1.200, o mesmo custo do carro."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Empata: os dois custam R$ 1.200",
+          "O aplicativo fica R$ 320 mais caro",
+          "O aplicativo continua R$ 320 mais barato"
+        ],
+        "answer": "Empata: os dois custam R$ 1.200",
+        "misconceptions": {
+          "O aplicativo continua R$ 320 mais barato": "A economia de 320 era para 22 dias. 40 × 30 = 1.200, o mesmo custo do carro.",
+          "O aplicativo fica R$ 320 mais caro": "Com 30 dias o aplicativo custa exatamente 1.200. 40 × 30 = 1.200, o mesmo custo do carro."
+        }
+      },
+      {
+        "id": "cenarios-4-5",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:alternativas",
+        "prompt": "Curso A: R$ 4.800 e aumento esperado de salário de R$ 300 por mês. Curso B: R$ 2.400 e aumento de R$ 200. Em quantos meses o curso A se paga?",
+        "explanation": "4.800 ÷ 300 = 16.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Alternativas raramente vencem em tudo.",
+          "Confira cada etapa. 4.800 ÷ 300 = 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 meses é o tempo do curso B (2.400 ÷ 200)."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-4-6",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:alternativas",
+        "prompt": "O curso A custa R$ 4.800 e gera um aumento de salário de R$ 300 por mês; o B custa R$ 2.400 e gera R$ 200 por mês. Supondo esses aumentos desde o primeiro mês, sem juros, depois de 24 meses qual curso deu mais retorno líquido (aumento acumulado menos custo)?",
+        "explanation": "A: 300 × 24 − 4.800 = 2.400. B: 200 × 24 − 2.400 = 2.400.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Alternativas raramente vencem em tudo.",
+          "Confira cada etapa. A: 300 × 24 − 4.800 = 2.400. B: 200 × 24 − 2.400 = 2.400."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["O curso B", "Empatam", "O curso A"],
+        "answer": "Empatam",
+        "misconceptions": {
+          "O curso A": "O aumento de A é maior, mas o custo também: empata em 24 meses. A: 300 × 24 − 4.800 = 2.400. B: 200 × 24 − 2.400 = 2.400.",
+          "O curso B": "B é mais barato, mas tem aumento menor: empata em 24 meses. A: 300 × 24 − 4.800 = 2.400. B: 200 × 24 − 2.400 = 2.400."
+        }
+      },
+      {
+        "id": "cenarios-4-7",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:alternativas",
+        "prompt": "O curso A custa R$ 4.800 e gera R$ 300 a mais por mês; o B custa R$ 2.400 e gera R$ 200 a mais por mês, ambos desde o primeiro mês. Sem juros, em qual mês o retorno líquido acumulado (aumentos menos custo) do curso A passa a ser maior que o do B?",
+        "explanation": "A − B = 100m − 2.400 > 0 quando m > 24: a partir do 25º mês.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Alternativas raramente vencem em tudo.",
+          "Confira cada etapa. A − B = 100m − 2.400 > 0 quando m > 24: a partir do 25º mês."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "No 24º mês eles empatam; A passa a ganhar depois."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-4-8",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:alternativas",
+        "prompt": "Uma comparação de cursos calcula o retorno subtraindo o custo do curso dos aumentos de salário esperados a cada mês. Qual premissa sobre a renda pode falhar nessa comparação?",
+        "explanation": "O cálculo supõe que os aumentos de salário acontecerão e continuarão durante o período; isso precisa ser verificado, não é garantido pelo curso.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Alternativas raramente vencem em tudo.",
+          "Confira cada etapa. O cálculo supõe que os aumentos de salário acontecerão e continuarão durante o período; isso precisa ser verificado, não é garantido pelo curso."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Supor que o aumento de salário esperado vai de fato acontecer e durar",
+          "Comparar cursos com preços diferentes",
+          "Não considerar o custo de oportunidade do dinheiro pago no curso"
+        ],
+        "answer": "Supor que o aumento de salário esperado vai de fato acontecer e durar",
+        "misconceptions": {
+          "Não considerar o custo de oportunidade do dinheiro pago no curso": "O custo de oportunidade também é um limite do modelo, mas a pergunta pede a premissa sobre a renda futura. O cálculo supõe que os aumentos de salário acontecerão e continuarão durante o período; isso precisa ser verificado, não é garantido pelo curso.",
+          "Comparar cursos com preços diferentes": "Comparar preços diferentes é justamente o objetivo. O cálculo supõe que os aumentos de salário acontecerão e continuarão durante o período; isso precisa ser verificado, não é garantido pelo curso."
+        }
+      },
+      {
+        "id": "cenarios-4-9",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Comparar alternativas”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "cenarios-4-10",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:argumentacao-2",
+        "prompt": "Explique por que planejar só pelo cenário otimista é arriscado, com um exemplo numérico.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: premissas e limites da conclusão.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se uma empresa planeja vender 1.150 unidades a R$ 20 (otimista) e gasta pensando nisso, mas vende 800 (pessimista), a receita cai de R$ 23.000 para R$ 16.000. Se os gastos foram feitos contando com os R$ 23.000, faltam R$ 7.000. Planejar pelo pessimista plausível protege; o otimista serve para saber até onde se pode ir."
+      }
+    ]
+  },
+  {
+    "id": "cenarios-5",
+    "version": 1,
+    "title": "Concluir com responsabilidade",
+    "skillId": "cenarios",
+    "objective": "Escrever conclusões que ligam cálculo, premissas e limites, sem prometer nem recomendar para outros.",
+    "introduction": "A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais. Ela informa quem decide; não decide por ninguém.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["cenarios-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "cenarios-5-1",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:concluir",
+        "prompt": "Qual conclusão é responsável?",
+        "explanation": "Liga o resultado às premissas (renda estável, taxa de 1% ao mês) e mostra a sensibilidade: com depósito 10% menor, o prazo sobe para cerca de 33 meses.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais.",
+          "Confira cada etapa. Liga o resultado às premissas (renda estável, taxa de 1% ao mês) e mostra a sensibilidade: com depósito 10% menor, o prazo sobe para cerca de 33 meses."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "'Com renda estável e 1% ao mês, a meta leva 30 meses; se o depósito cair 10%, cerca de 33'",
+          "'Com certeza a meta será atingida em 30 meses, como calculado'",
+          "'Todos deveriam guardar desse jeito para chegar lá em 30 meses'"
+        ],
+        "answer": "'Com renda estável e 1% ao mês, a meta leva 30 meses; se o depósito cair 10%, cerca de 33'",
+        "misconceptions": {
+          "'Com certeza a meta será atingida em 30 meses, como calculado'": "Esconde que o prazo depende de premissas, como renda estável e taxa de 1% ao mês. Liga o resultado às premissas (renda estável, taxa de 1% ao mês) e mostra a sensibilidade: com depósito 10% menor, o prazo sobe para cerca de 33 meses.",
+          "'Todos deveriam guardar desse jeito para chegar lá em 30 meses'": "Recomenda para todos sem conhecer a situação de ninguém. Liga o resultado às premissas (renda estável, taxa de 1% ao mês) e mostra a sensibilidade: com depósito 10% menor, o prazo sobe para cerca de 33 meses."
+        }
+      },
+      {
+        "id": "cenarios-5-2",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:concluir",
+        "prompt": "Uma análise diz: 'o investimento A rende R$ 1.200 a mais que B em 5 anos, supondo taxas constantes'. Por ano, em média, quantos reais a mais?",
+        "explanation": "1.200 ÷ 5 = 240.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais.",
+          "Confira cada etapa. 1.200 ÷ 5 = 240."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 240,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6000,
+            "feedback": "6.000 multiplica em vez de dividir."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-5-3",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:concluir",
+        "prompt": "Uma análise concluiu que parcelar custa R$ 480 a mais. Uma pessoa sem reserva, com a geladeira quebrada, decide parcelar. Essa decisão:",
+        "explanation": "O custo extra é conhecido e a necessidade é real: a análise informa o custo; a decisão pesa a situação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais.",
+          "Confira cada etapa. O custo extra é conhecido e a necessidade é real: a análise informa o custo; a decisão pesa a situação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "É errada, porque parcelar custa R$ 480 a mais",
+          "Pode ser razoável, pois a necessidade é real",
+          "Contradiz a análise, que mostrou o custo maior"
+        ],
+        "answer": "Pode ser razoável, pois a necessidade é real",
+        "misconceptions": {
+          "É errada, porque parcelar custa R$ 480 a mais": "O custo extra de R$ 480 pode valer a pena numa necessidade real. O custo extra é conhecido e a necessidade é real: a análise informa o custo; a decisão pesa a situação.",
+          "Contradiz a análise, que mostrou o custo maior": "A análise mostrou o custo, não proibiu a escolha. O custo extra é conhecido e a necessidade é real: a análise informa o custo; a decisão pesa a situação."
+        }
+      },
+      {
+        "id": "cenarios-5-4",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:concluir",
+        "prompt": "Numa análise, o cenário pessimista dá prejuízo de R$ 2.000 e o otimista dá lucro de R$ 6.000. Qual é a amplitude do intervalo de resultados, em reais?",
+        "explanation": "6.000 − (−2.000) = 8.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais.",
+          "Confira cada etapa. 6.000 − (−2.000) = 8.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 8000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4000,
+            "feedback": "4.000 subtrai 2.000 de 6.000, esquecendo que o pessimista é prejuízo."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-5-5",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:concluir",
+        "prompt": "O que uma análise financeira bem feita precisa ter?",
+        "explanation": "Cada parte sustenta a seguinte.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais.",
+          "Confira cada etapa. Cada parte sustenta a seguinte."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Dados e premissas, cálculo, limites e conclusão",
+          "Cálculo e conclusão, sem premissas para não confundir",
+          "Dados, cálculo e a indicação do melhor produto para quem lê"
+        ],
+        "answer": "Dados e premissas, cálculo, limites e conclusão",
+        "misconceptions": {
+          "Dados, cálculo e a indicação do melhor produto para quem lê": "Indicar o melhor produto para qualquer pessoa ignora a situação de cada um. Cada parte sustenta a seguinte.",
+          "Cálculo e conclusão, sem premissas para não confundir": "Sem premissas não se sabe quando a conclusão vale. Cada parte sustenta a seguinte."
+        }
+      },
+      {
+        "id": "cenarios-5-6",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:concluir",
+        "prompt": "Uma pessoa quer uma reserva de 6 meses de despesas de R$ 2.500 e já tem R$ 6.000. Guardando R$ 750 por mês, em quantos meses completa a reserva?",
+        "explanation": "Meta 15.000; faltam 9.000; 9.000 ÷ 750 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais.",
+          "Confira cada etapa. Meta 15.000; faltam 9.000; 9.000 ÷ 750 = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 divide a meta inteira, sem descontar os 6.000 que já tem."
+          }
+        ]
+      },
+      {
+        "id": "cenarios-5-7",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:concluir",
+        "prompt": "Uma análise responsável sobre investimentos para um trabalho escolar deve evitar:",
+        "explanation": "Recomendações pessoais dependem de cada situação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais.",
+          "Confira cada etapa. Recomendações pessoais dependem de cada situação."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Indicar um produto como 'o melhor' para todos",
+          "Mostrar o cenário pessimista junto com os outros",
+          "Comparar os rendimentos líquidos, não os brutos"
+        ],
+        "answer": "Indicar um produto como 'o melhor' para todos",
+        "misconceptions": {
+          "Comparar os rendimentos líquidos, não os brutos": "Comparar rendimentos líquidos é parte essencial da análise. Recomendações pessoais dependem de cada situação.",
+          "Mostrar o cenário pessimista junto com os outros": "O pessimista mostra o risco e ajuda quem decide. Recomendações pessoais dependem de cada situação."
+        }
+      },
+      {
+        "id": "cenarios-5-8",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:concluir",
+        "prompt": "Por que é importante dizer o que a análise não considerou?",
+        "explanation": "O que ficou de fora pode mudar a decisão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A conclusão de uma análise diz o que os números mostram sob as premissas adotadas, onde ela deixa de valer e o que ainda depende de escolhas pessoais.",
+          "Confira cada etapa. O que ficou de fora pode mudar a decisão."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Porque isso substitui a análise de sensibilidade",
+          "Porque quem decide precisa saber quais riscos e fatores ficaram de fora",
+          "Porque assim a análise fica completa, mesmo sem calcular esses fatores"
+        ],
+        "answer": "Porque quem decide precisa saber quais riscos e fatores ficaram de fora",
+        "misconceptions": {
+          "Porque assim a análise fica completa, mesmo sem calcular esses fatores": "Dizer o que faltou não a torna completa; só avisa do limite. O que ficou de fora pode mudar a decisão.",
+          "Porque isso substitui a análise de sensibilidade": "A sensibilidade mede premissas usadas; o que ficou de fora é outra coisa. O que ficou de fora pode mudar a decisão."
+        }
+      },
+      {
+        "id": "cenarios-5-9",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Concluir com responsabilidade”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "cenarios-5-10",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:argumentacao-3",
+        "prompt": "Escreva uma conclusão responsável para: 'o curso A custa R$ 4.800 e aumenta o salário em R$ 300 por mês'.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: premissas e limites da conclusão.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Supondo que o aumento de R$ 300 por mês aconteça logo após o curso e se mantenha, o curso se paga em 16 meses e, a partir daí, gera ganho. Se o aumento demorar ou for menor, o prazo cresce: com R$ 200 por mês, seriam 24 meses. A decisão depende da confiança nesse aumento e de a pessoa ter como pagar o curso sem se endividar."
+      }
+    ]
+  },
+  {
+    "id": "cenarios-recuperacao-1",
+    "version": 1,
+    "title": "Análise de cenários: novo encontro 1",
+    "skillId": "cenarios",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "cenarios-recuperacao-1-1",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "O custo de um evento é C = 350 + 12n reais, com n participantes. Quanto aumenta o custo se entram mais 15 participantes?",
+        "explanation": "A parte fixa não muda; o acréscimo é 12 × 15 = 180.",
+        "hints": [
+          "Mude uma variável por vez para observar seu efeito.",
+          "Use a taxa de variação do modelo mantendo os outros parâmetros constantes.",
+          "A parte fixa não muda; o acréscimo é 12 × 15 = 180."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 180,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "cenarios-recuperacao-1-2",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "O lucro é L = 9q − 270 reais. No cenário de q = 20 vendas, qual é L em reais, com sinal?",
+        "explanation": "9 × 20 − 270 = −90.",
+        "hints": [
+          "Cada cenário usa sua própria premissa de vendas.",
+          "Substitua a quantidade de cada cenário no mesmo modelo.",
+          "9 × 20 − 270 = −90."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": -90,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "cenarios-recuperacao-1-3",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Um modelo calcula receita como preço × 100 unidades. Ao aumentar o preço, projeta as mesmas 100 vendas. Qual hipótese exige verificação?",
+        "explanation": "A reação da demanda pode alterar o total vendido.",
+        "hints": [
+          "Uma projeção só vale nas condições assumidas.",
+          "Confira qual hipótese foi mantida ou violada.",
+          "A reação da demanda pode alterar o total vendido."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A quantidade vendida não muda com o preço",
+          "Toda receita vira lucro",
+          "A multiplicação deixa de valer"
+        ],
+        "answer": "A quantidade vendida não muda com o preço",
+        "misconceptions": {
+          "A multiplicação deixa de valer": "Esta alternativa não corresponde às condições da pergunta. A reação da demanda pode alterar o total vendido.",
+          "Toda receita vira lucro": "Confira esta alternativa usando a relação pedida. A reação da demanda pode alterar o total vendido."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cenarios-recuperacao-2",
+    "version": 1,
+    "title": "Análise de cenários: novo encontro 2",
+    "skillId": "cenarios",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "cenarios-recuperacao-2-1",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:sensibilidade",
+        "prompt": "O lucro é L = (p − 8) × 50 − 200, em reais, com quantidade vendida fixa em 50. Se p sobe R$ 3, quanto aumenta L?",
+        "explanation": "A alteração é 3 × 50 = 150, mantendo quantidade e custos fixos.",
+        "hints": [
+          "Mude uma variável por vez para observar seu efeito.",
+          "Use a taxa de variação do modelo mantendo os outros parâmetros constantes.",
+          "A alteração é 3 × 50 = 150, mantendo quantidade e custos fixos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 150,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "cenarios-recuperacao-2-2",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:tres-cenarios",
+        "prompt": "O saldo é S = 7q − 210 reais. Qual quantidade q produz saldo zero?",
+        "explanation": "7q = 210, logo q = 30.",
+        "hints": [
+          "Cada cenário usa sua própria premissa de vendas.",
+          "Iguale o saldo a zero e resolva a equação para q.",
+          "7q = 210, logo q = 30."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "cenarios-recuperacao-2-3",
+        "skillId": "cenarios",
+        "familyId": "cenarios:learn:premissas",
+        "prompt": "Uma projeção usa taxa mensal fixa de 2% por um ano. A taxa real passa a variar. O que fazer?",
+        "explanation": "A hipótese de taxa constante deixou de representar os dados.",
+        "hints": [
+          "Uma projeção só vale nas condições assumidas.",
+          "Confira qual hipótese foi mantida ou violada.",
+          "A hipótese de taxa constante deixou de representar os dados."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Recalcular com as taxas dos períodos",
+          "Somar 2 reais a cada mês",
+          "Manter o resultado como garantido"
+        ],
+        "answer": "Recalcular com as taxas dos períodos",
+        "misconceptions": {
+          "Manter o resultado como garantido": "Esta alternativa não corresponde às condições da pergunta. A hipótese de taxa constante deixou de representar os dados.",
+          "Somar 2 reais a cada mês": "Confira esta alternativa usando a relação pedida. A hipótese de taxa constante deixou de representar os dados."
+        }
+      }
+    ]
+  }
+]

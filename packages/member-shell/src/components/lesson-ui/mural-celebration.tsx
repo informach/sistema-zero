@@ -1,28 +1,25 @@
 'use client'
 
 import type { StudioShareResult } from '@sistemazero/studio'
-import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import { Gamepad2, Link2 } from 'lucide-react'
+import { FamiliaDaCasa } from '@sistemazero/ui/kids'
+import { Image, Link2, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { LessonConfetti } from './confetti'
-import { ZappyAnimated } from './mascot-animated'
+import { useFaixaDaAtividade } from '../atividade/faixa'
+import { Botao, Janela } from '../kids'
 
-/**
- * Celebração ao PUBLICAR o jogo no Mural — o clímax do projeto. Overlay com o Zappy comemorando,
- * confete e, como herói, o link público de JOGAR. Disparada pelo `onShared` do `StudioBlockView`
- * (o `ShareDialog` do editor fecha e entrega os links aqui), no lugar da tela de sucesso sóbria do
- * editor. Só no kids (o Estúdio Completo segue com a telinha padrão do `ShareDialog`).
- */
+/** A capa é local à aula. Só os endereços devolvidos pelo serviço podem ser compartilhados. */
+export type PublicacaoDaAula = StudioShareResult & { lessonCover?: string | null }
+
 export function MuralCelebration({
   result,
   onClose,
 }: {
-  result: StudioShareResult
+  result: PublicacaoDaAula
   onClose: () => void
 }) {
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
-  const cardRef = useModalA11y<HTMLDivElement>({ open: true, onClose })
+  const { faisca } = useFaixaDaAtividade()
   // Limpa o timer do "Link copiado!" se a criança fechar a celebração antes dos 2s.
   const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(copiedTimer.current), [])
@@ -43,81 +40,73 @@ export function MuralCelebration({
     }
   }
 
+  const titulo = 'Seu jogo está no Mural!'
+  const frase = 'Agora todo mundo pode jogar o que você criou.'
   return (
-    <div
-      className="sz-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-      onClick={onClose}
-      role="presentation"
-    >
-      <LessonConfetti />
-      <div
-        ref={cardRef}
-        tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Jogo publicado no Mural"
-        onClick={(e) => e.stopPropagation()}
-        className="sz-modal w-full max-w-md rounded-3xl bg-card p-6 text-center shadow-xl outline-none md:p-8"
-      >
-        <ZappyAnimated
-          expression="celebrating"
-          className="mx-auto size-24"
-          stillClassName="kid-wiggle"
-        />
-        <h2 className="sz-display mt-3 text-2xl">Seu jogo está no Mural! 🎉</h2>
-        <p className="mt-1 text-muted-foreground text-sm">
-          Agora todo mundo pode jogar o que você criou.
-        </p>
-
-        <div className="mt-7 flex flex-col items-stretch gap-3">
-          {result.playUrl ? (
-            <a
-              href={result.playUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sz-btn-gradient inline-flex h-12 items-center justify-center gap-2 text-base"
-            >
-              <Gamepad2 className="size-5" /> Jogar meu jogo
-            </a>
-          ) : null}
-          {result.playUrl ? (
-            <button
-              type="button"
-              onClick={() => void copyLink()}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border-2 border-border font-semibold text-sm transition-colors hover:bg-muted"
-            >
-              <Link2 className="size-4" />
+    <Janela
+      largura="larga"
+      aEsquerda={false}
+      className="kz-mural-da-aula"
+      onFechar={onClose}
+      titulo={titulo}
+      frase={faisca ? undefined : frase}
+      ouvir={faisca ? [titulo] : [titulo, frase]}
+      pose="celebrating"
+      figura={
+        faisca ? (
+          <FamiliaDaCasa cena="familia" />
+        ) : result.lessonCover ? (
+          <img className="kz-mural-da-aula__capa" src={result.lessonCover} alt="Capa do seu jogo" />
+        ) : undefined
+      }
+      acoes={(fechar) => (
+        <>
+          {faisca || !result.playUrl ? (
+            <Botao grande papel="seguir" icone={Play} onClick={fechar}>
+              Continuar
+            </Botao>
+          ) : (
+            <Botao grande papel="outro" icone={Link2} onClick={() => void copyLink()}>
               {copied ? 'Link copiado!' : 'Copiar link de jogar'}
-            </button>
-          ) : null}
-          {/* Anuncia o sucesso ao leitor de tela (a troca de rótulo no botão não é falada). */}
-          <span aria-live="polite" className="sr-only">
-            {copied ? 'Link copiado!' : ''}
-          </span>
-          {copyFailed ? (
-            <p role="status" className="text-muted-foreground text-xs">
-              Não consegui copiar agora. Toque em Jogar meu jogo para abrir o link.
-            </p>
-          ) : null}
+            </Botao>
+          )}
           {result.muralUrl ? (
-            <a
+            <Botao
+              grande
+              como="a"
+              papel="outro"
+              icone={Image}
               href={result.muralUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground text-sm transition-colors hover:text-foreground"
             >
-              Ver no Mural dos Criadores
-            </a>
+              Ver no Mural
+            </Botao>
           ) : null}
-          <button
-            type="button"
-            onClick={onClose}
-            className="text-muted-foreground text-sm transition-colors hover:text-foreground"
-          >
-            Fechar
-          </button>
-        </div>
-      </div>
-    </div>
+          {!faisca && result.playUrl ? (
+            <Botao
+              grande
+              como="a"
+              papel="seguir"
+              icone={Play}
+              href={result.playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Jogar meu jogo
+            </Botao>
+          ) : null}
+        </>
+      )}
+    >
+      <span aria-live="polite" className="sr-only">
+        {copied ? 'Link copiado!' : ''}
+      </span>
+      {copyFailed ? (
+        <p role="status" className="kz-apoio">
+          Não consegui copiar agora. Toque em Jogar meu jogo para abrir o link.
+        </p>
+      ) : null}
+    </Janela>
   )
 }

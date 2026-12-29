@@ -1,0 +1,2 @@
+ALTER TABLE "auth"."institution_learner_profiles" ADD COLUMN "ended_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "auth"."institution_learner_profiles" ADD CONSTRAINT "institution_learner_profiles_ended_ck" CHECK ("auth"."institution_learner_profiles"."ended_at" is null or "auth"."institution_learner_profiles"."ended_at" >= "auth"."institution_learner_profiles"."created_at");

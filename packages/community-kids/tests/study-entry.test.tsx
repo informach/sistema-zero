@@ -1,18 +1,18 @@
-import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
-import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
+import { afterEach, describe, expect, mock, setSystemTime, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { StudentEntry } from '../src/components/kids/student-entry'
-import { StudyDeviceManager } from '../src/components/kids/study-device-manager'
 import { SupportProfileSelector } from '../src/components/kids/support-profile-selector'
 import { CONNECTION_MESSAGE } from '../src/lib/study-access-client'
-import { accessEndPreviewPhrase } from '../src/lib/study-access-view'
+
+/**
+ * A entrada da criança no Kids. O painel de aparelhos da área dos pais mudou para o Família
+ * (`packages/familia/tests/study-device-manager.test.tsx`).
+ */
 
 const originalFetch = globalThis.fetch
 const profileId = '11111111-1111-4111-8111-111111111111'
 const siblingId = '22222222-2222-4222-8222-222222222222'
-const grantId = '33333333-3333-4333-8333-333333333333'
-const otherGrantId = '66666666-6666-4666-8666-666666666666'
-const DAY = 86_400_000
 function install(
   handler: (
     path: string,
@@ -31,43 +31,157 @@ function install(
     { preconnect: originalFetch.preconnect },
   )
 }
-function grant(over: Partial<StudyGrantView> = {}): StudyGrantView {
-  return {
-    id: grantId,
-    profileId,
-    label: 'Computador de casa',
-    expiresAt: new Date(Date.now() + 60 * DAY).toISOString(),
-    revokedAt: null,
-    lastUsedAt: null,
-    ...over,
-  }
-}
 const profiles = [
   { id: profileId, name: 'André', available: true, expiresAt: null, revoked: false },
   { id: siblingId, name: 'Débora', available: false, expiresAt: null, revoked: false },
 ]
 afterEach(() => {
+  setSystemTime()
   globalThis.fetch = originalFetch
 })
 
-async function renderManager(onGrants = mock(() => {})) {
-  render(
-    <StudyDeviceManager
-      profileId={profileId}
-      name="André"
-      accountId="parent"
-      onGrants={onGrants}
-    />,
-  )
-  await waitFor(() =>
-    expect(
-      screen.getByRole('button', { name: 'Autorizar aparelho' }).hasAttribute('disabled'),
-    ).toBe(false),
-  )
-  return onGrants
-}
-
 describe('entrada da criança', () => {
+  test('o prazo até meia-noite mostra o último dia de acesso no horário de São Paulo', async () => {
+    setSystemTime(new Date('2026-12-31T18:00:00Z'))
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(
+        <StudentEntry
+          profiles={profiles.map((profile) => ({
+            ...profile,
+            available: true,
+            expiresAt: profile.id === profileId ? '2027-01-01T03:00:00Z' : '2027-01-01T03:01:00Z',
+          }))}
+        />,
+      )
+    })
+    expect(screen.getByRole('button', { name: /André/ }).textContent).toContain(
+      'O acesso termina em 31/12, à meia-noite.',
+    )
+    expect(screen.getByRole('button', { name: /Débora/ }).textContent).toContain(
+      'O acesso termina em 01/01.',
+    )
+  })
+
+  test('perfil autorizado com PIN só envia a entrada após 4 ou 6 algarismos e limpa o campo em erro', async () => {
+    const submitted: unknown[] = []
+    install((path, body) => {
+      if (path.endsWith('prepare')) return Response.json({ ok: true })
+      submitted.push(body)
+      return Response.json({ error: { code: 'STUDY_PIN_INVALID' } }, { status: 403 })
+    })
+    await act(async () => {
+      render(<StudentEntry profiles={profiles.map((p) => ({ ...p, pinRequired: true }))} />)
+    })
+    fireEvent.click(screen.getByRole('button', { name: /André/ }))
+    const input = screen.getByLabelText('Seu número secreto') as HTMLInputElement
+    const button = screen.getByRole('button', { name: 'Entrar' })
+    fireEvent.change(input, { target: { value: '12345' } })
+    expect(button.hasAttribute('disabled')).toBe(true)
+    expect(submitted).toEqual([])
+    fireEvent.change(input, { target: { value: '012345' } })
+    expect(screen.getByRole('button', { name: 'Entrar' }).hasAttribute('disabled')).toBe(false)
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    // O número recusado para a tela: tentar de novo com calma, com o campo vazio, ou chamar um adulto.
+    expect((await screen.findByRole('alert')).textContent).toContain('Não foi esse número.')
+    expect(submitted).toEqual([{ profileId, pin: '012345' }])
+    expect(screen.getByRole('button', { name: /Chamar um adulto/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    expect((screen.getByLabelText('Seu número secreto') as HTMLInputElement).value).toBe('')
+  })
+  test('Voltar do PIN limpa os números e devolve o foco ao perfil sem trocar de página', async () => {
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(
+        <StudentEntry
+          profiles={profiles.map((p) => ({ ...p, pinRequired: true }))}
+          destination="/cursos/cade/aulas/1"
+          familia="https://familia.example/login"
+        />,
+      )
+    })
+    const perfil = () => screen.getByRole('button', { name: /André/ })
+    fireEvent.click(perfil())
+    fireEvent.click(screen.getByRole('button', { name: '1' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+    expect(document.activeElement).toBe(perfil())
+    expect(screen.getByRole('link', { name: /Sou responsável/ }).getAttribute('href')).toBe(
+      'https://familia.example/login',
+    )
+    fireEvent.click(perfil())
+    expect(
+      (screen.getByLabelText('Seu número secreto', { selector: 'input' }) as HTMLInputElement)
+        .value,
+    ).toBe('')
+  })
+
+  test('o teclado da tela digita e apaga, e tentativas demais pedem para esperar', async () => {
+    install((path) =>
+      path.endsWith('prepare')
+        ? Response.json({ ok: true })
+        : Response.json({ error: { code: 'TOO_MANY_ATTEMPTS' } }, { status: 429 }),
+    )
+    await act(async () => {
+      render(<StudentEntry profiles={profiles.map((p) => ({ ...p, pinRequired: true }))} />)
+    })
+    fireEvent.click(screen.getByRole('button', { name: /André/ }))
+    const campo = screen.getByLabelText('Seu número secreto') as HTMLInputElement
+    for (const tecla of ['1', '2', '3', '9'])
+      fireEvent.click(screen.getByRole('button', { name: tecla }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apagar' }))
+    fireEvent.click(screen.getByRole('button', { name: '4' }))
+    expect(campo.value).toBe('1234')
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    expect((await screen.findByRole('alert')).textContent).toContain('Vamos esperar um pouquinho.')
+  })
+  test('após resgatar o código uma vez, pede só o PIN', async () => {
+    install((path) => {
+      if (path.endsWith('enter'))
+        return Response.json({ error: { code: 'STUDY_PIN_REQUIRED' } }, { status: 403 })
+      return Response.json({ profileId })
+    })
+    await act(async () => {
+      render(<StudentEntry profiles={[]} />)
+    })
+    fireEvent.change(screen.getByLabelText('Código de acesso'), {
+      target: { value: 'ABCDE-FGHJK' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    expect(await screen.findByLabelText('Seu número secreto', { selector: 'input' })).toBeTruthy()
+    expect(screen.queryByLabelText('Código de acesso')).toBeNull()
+  })
+  test('a preparação só prepara o aparelho: não avisa as outras abas de troca de sessão', async () => {
+    // O responsável não tem mais sessão no Kids (corte da área dos pais, camada 3): o preparo não
+    // encerra sessão nenhuma.
+    const key = 'sz:kids:session-change'
+    const before = localStorage.getItem(key)
+    const paths: string[] = []
+    install((path) => {
+      paths.push(path)
+      return Response.json({ ok: true })
+    })
+    render(<StudentEntry profiles={profiles} />)
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /André/ }).hasAttribute('disabled')).toBe(false),
+    )
+    expect(paths).toEqual(['/api/study/prepare'])
+    expect(localStorage.getItem(key)).toBe(before)
+  })
+
+  test('preparação que falha mantém os perfis bloqueados para entrada', async () => {
+    const paths: string[] = []
+    install((path) => {
+      paths.push(path)
+      return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+    })
+    render(<StudentEntry profiles={profiles} />)
+    expect(await screen.findByText(/Não conseguimos preparar o acesso/)).toBeTruthy()
+    const card = screen.getByRole('button', { name: /André/ })
+    expect(card.hasAttribute('disabled')).toBe(true)
+    fireEvent.click(card)
+    expect(paths).toEqual(['/api/study/prepare'])
+  })
+
   test('o suporte escolhe o perfil sem preparar aparelho nem pedir código dos pais', async () => {
     const paths: string[] = []
     install((path) => {
@@ -88,6 +202,40 @@ describe('entrada da criança', () => {
     expect(Boolean(screen.queryByLabelText('Código de acesso'))).toBe(false)
   })
 
+  test('a entrada inicial só anuncia ações locais depois de ligar os cliques', () => {
+    for (const dados of [[], profiles]) {
+      const tela = document.createElement('div')
+      tela.innerHTML = renderToStaticMarkup(<StudentEntry profiles={dados} />)
+      const acoes = [...tela.querySelectorAll('button')].filter((botao) =>
+        /Chamar um adulto|Tenho um código/.test(botao.textContent ?? ''),
+      )
+      expect(acoes.length).toBe(dados.length ? 2 : 1)
+      for (const botao of acoes) expect(botao.disabled).toBe(true)
+    }
+  })
+
+  test('no aparelho novo, só aceita o código quando a entrada está pronta', async () => {
+    const preparo = Promise.withResolvers<Response>()
+    install(() => preparo.promise)
+    render(<StudentEntry profiles={[]} />)
+    // Chamar um adulto independe do servidor, mesmo com o preparo ainda pendente.
+    expect(screen.getByRole('button', { name: 'Chamar um adulto' }).hasAttribute('disabled')).toBe(
+      false,
+    )
+    const campo = screen.getByRole('textbox', { name: 'Código de acesso' })
+    const entrar = screen.getByRole('button', { name: 'Entrar' })
+    expect(campo.hasAttribute('disabled')).toBe(true)
+    expect(entrar.hasAttribute('disabled')).toBe(true)
+    await act(async () => {
+      preparo.resolve(Response.json({ ok: true }))
+    })
+    expect(campo.hasAttribute('disabled')).toBe(false)
+    expect(document.activeElement).toBe(campo)
+    expect(entrar.hasAttribute('disabled')).toBe(true)
+    fireEvent.change(campo, { target: { value: 'ABCDE-FGHJK' } })
+    expect(entrar.hasAttribute('disabled')).toBe(false)
+  })
+
   test('navegador novo pede o código de acesso, sem e-mail ou senha do responsável', async () => {
     install(() => Response.json({ ok: true }))
     await act(async () => {
@@ -96,9 +244,7 @@ describe('entrada da criança', () => {
     expect(screen.getByLabelText('Código de acesso')).toBeTruthy()
     expect(screen.queryByLabelText('E-mail')).toBeNull()
     expect(screen.queryByLabelText('Senha')).toBeNull()
-    expect(screen.getByRole('button', { name: 'Entrar para criar' }).hasAttribute('disabled')).toBe(
-      true,
-    )
+    expect(screen.getByRole('button', { name: 'Entrar' }).hasAttribute('disabled')).toBe(true)
   })
 
   test('escolher irmã sem autorização pede o código dela, com o erro preso ao campo', async () => {
@@ -117,7 +263,7 @@ describe('entrada da criança', () => {
     expect(screen.getByText(/Digite o código para entrar como Débora/)).toBeTruthy()
     const field = screen.getByLabelText('Código de acesso')
     fireEvent.change(field, { target: { value: 'ABCDE-FGHJK' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar para criar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
     const alert = await screen.findByRole('alert')
     expect(alert.id).toBe('study-code-error')
     expect(field.getAttribute('aria-invalid')).toBe('true')
@@ -186,7 +332,7 @@ describe('entrada da criança', () => {
     })
     const field = screen.getByLabelText('Código de acesso')
     fireEvent.change(field, { target: { value: 'ABCDE-FGHJK' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar para criar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
     expect((await screen.findByRole('alert')).textContent).toBe(CONNECTION_MESSAGE)
     expect(field.getAttribute('aria-invalid')).toBeNull()
   })
@@ -203,276 +349,47 @@ describe('entrada da criança', () => {
       expect(document.activeElement).toBe(screen.getByRole('button', { name: /Débora/ })),
     )
   })
-})
 
-describe('painel de aparelhos na área dos pais', () => {
-  test('autorizar o aparelho atual mostra a data antes, o resumo e a confirmação real', async () => {
-    let created = false
-    let submitted: Record<string, unknown> | undefined
-    const current = grant({
-      label: 'Notebook da sala',
-      expiresAt: '2099-10-10T12:00:00Z',
-      isCurrentDevice: true,
-    })
-    install((path, body) => {
-      if (path.includes('/grants?')) return Response.json({ grants: created ? [current] : [] })
-      if (path.endsWith('/grants')) {
-        created = true
-        submitted = body
-        return Response.json({ grant: current })
-      }
-      return Response.json({ ok: true })
-    })
-    const onGrants = await renderManager()
-    fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
-    fireEvent.click(screen.getByRole('radio', { name: /^Neste aparelho/ }))
-    fireEvent.change(screen.getByLabelText('Nome do aparelho'), {
-      target: { value: 'Notebook da sala' },
-    })
-    fireEvent.click(screen.getByRole('radio', { name: '7 dias' }))
-    // A data de término e o resumo aparecem ANTES de confirmar.
-    expect(screen.getByText(`Termina ${accessEndPreviewPhrase(7)}.`)).toBeTruthy()
-    const summary = screen.getByText('Resumo').parentElement as HTMLElement
-    expect(within(summary).getByText('André')).toBeTruthy()
-    expect(within(summary).getByText('Notebook da sala')).toBeTruthy()
-    expect(within(summary).getByText(/^7 dias, termina/)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Autorizar este aparelho' }))
-    expect(
-      await screen.findByText(/Este navegador está liberado para André até 10 de out\. de 2099/),
-    ).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Ir para a área da criança/ })).toBeTruthy()
-    expect(submitted).toEqual({
-      profileId,
-      label: 'Notebook da sala',
-      durationDays: 7,
-      mode: 'current',
-    })
-    expect(onGrants).toHaveBeenLastCalledWith(profileId, [current])
-  })
-
-  test('Cancelar descarta o rascunho: o formulário não volta sozinho', async () => {
-    const draftKey = `sz:access-draft:parent:${profileId}`
-    sessionStorage.setItem(
-      draftKey,
-      JSON.stringify({ mode: 'current', label: 'Notebook', duration: 7 }),
-    )
-    install((path) =>
-      path.includes('/grants?') ? Response.json({ grants: [] }) : Response.json({ ok: true }),
-    )
-    const view = render(
-      <StudyDeviceManager
-        profileId={profileId}
-        name="André"
-        accountId="parent"
-        onGrants={() => {}}
-      />,
-    )
-    expect(await screen.findByLabelText('Nome do aparelho')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
-    expect(sessionStorage.getItem(draftKey)).toBeNull()
-    view.unmount()
-    await renderManager()
-    expect(screen.queryByLabelText('Nome do aparelho')).toBeNull()
-  })
-
-  test('renovar mostra o que muda, tem Cancelar e não mexe no prazo do formulário', async () => {
-    const patches: Array<Record<string, unknown>> = []
-    install((path, body, method) => {
-      if (path.includes('/grants?')) return Response.json({ grants: [grant()] })
-      if (method === 'PATCH') {
-        patches.push(body)
-        return Response.json({ ok: true })
-      }
-      return Response.json({ ok: true })
-    })
-    await renderManager()
-    fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
-    fireEvent.click(screen.getByRole('radio', { name: '7 dias' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Renovar prazo' }))
-    const dialog = screen.getByRole('dialog', { name: 'Renovar prazo' })
-    expect(within(dialog).getByText('André')).toBeTruthy()
-    expect(within(dialog).getByText('Computador de casa')).toBeTruthy()
-    expect(within(dialog).getByText(/^Até /)).toBeTruthy()
-    fireEvent.change(within(dialog).getByLabelText('Novo prazo, a partir de hoje'), {
-      target: { value: '30' },
-    })
-    expect(
-      within(dialog).getByText(`Nova data: termina ${accessEndPreviewPhrase(30)}.`),
-    ).toBeTruthy()
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
-    expect(screen.queryByRole('dialog', { name: 'Renovar prazo' })).toBeNull()
-    expect((screen.getByRole('radio', { name: '7 dias' }) as HTMLInputElement).checked).toBe(true)
-    expect(patches).toEqual([])
-    // Reaberto, o diálogo nasce no prazo padrão e confirma só o que foi escolhido nele.
-    fireEvent.click(screen.getByRole('button', { name: 'Renovar prazo' }))
-    const again = screen.getByRole('dialog', { name: 'Renovar prazo' })
-    expect(
-      (within(again).getByLabelText('Novo prazo, a partir de hoje') as HTMLSelectElement).value,
-    ).toBe('90')
-    fireEvent.click(within(again).getByRole('button', { name: 'Confirmar novo prazo' }))
-    await waitFor(() => expect(patches).toEqual([{ action: 'renew', durationDays: 90 }]))
-    expect((screen.getByRole('radio', { name: '7 dias' }) as HTMLInputElement).checked).toBe(true)
-  })
-
-  test('o código vem com o endereço do ambiente e sai da tela quando a criança entra', async () => {
-    const happy = (window as unknown as { happyDOM?: { setURL(url: string): void } }).happyDOM
-    const previousUrl = window.location.href
-    happy?.setURL('https://kids.sistemazero.com.br/pais')
-    let joined = false
-    install((path) => {
-      if (path.includes('/grants?'))
-        return Response.json({
-          grants: joined ? [grant({ id: otherGrantId, label: 'PC da sala' })] : [],
-        })
-      if (path.endsWith('/grants'))
-        return Response.json({
-          code: 'ABCDE-FGHJK',
-          codeExpiresAt: new Date(Date.now() + 10 * 60_000).toISOString(),
-        })
-      return Response.json({ ok: true })
-    })
-    try {
-      await renderManager()
-      fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
-      fireEvent.click(screen.getByRole('button', { name: 'Gerar código' }))
-      expect(((await screen.findByLabelText('Código para copiar')) as HTMLInputElement).value).toBe(
-        'ABCDE-FGHJK',
-      )
-      expect(
-        ((await screen.findByLabelText('Endereço da plataforma')) as HTMLInputElement).value,
-      ).toBe('kids.sistemazero.com.br')
-      expect(screen.getByText(/Depois de usar o código, o acesso dura pelo prazo/)).toBeTruthy()
-      // Ainda não entrou: o painel diz e o código fica.
-      fireEvent.click(screen.getByRole('button', { name: 'Conferir se a criança já entrou' }))
-      expect(await screen.findByText(/Ainda não\./)).toBeTruthy()
-      joined = true
-      fireEvent.click(screen.getByRole('button', { name: 'Conferir se a criança já entrou' }))
-      expect(await screen.findByText(/Pronto! André já entrou em PC da sala/)).toBeTruthy()
-      expect(screen.queryByLabelText('Código para copiar')).toBeNull()
-    } finally {
-      happy?.setURL(previousUrl)
-    }
-  })
-
-  test('cada acesso mostra Vence em breve e Vencido, com alvos de 44px', async () => {
-    install((path) =>
-      path.includes('/grants?')
-        ? Response.json({
-            grants: [
-              grant({
-                label: 'Notebook da avó',
-                expiresAt: new Date(Date.now() + 2 * DAY).toISOString(),
-              }),
-              grant({
-                id: otherGrantId,
-                label: 'Tablet',
-                expiresAt: new Date(Date.now() - DAY).toISOString(),
-              }),
-            ],
-          })
-        : Response.json({ ok: true }),
-    )
-    await renderManager()
-    expect(screen.getByText('Vence em breve')).toBeTruthy()
-    expect(screen.getByText('Vencido')).toBeTruthy()
-    // Alvos de toque de 44px: o Renovar e o menu de cada aparelho.
-    for (const renew of screen.getAllByRole('button', { name: 'Renovar prazo' }))
-      expect(renew.className).toContain('h-11')
-    for (const more of screen.getAllByRole('button', { name: /^Mais opções de / }))
-      expect(more.className).toContain('min-h-11')
-  })
-
-  test('oferece nova tentativa quando a lista carrega mas a preparação do navegador falha', async () => {
-    let attempts = 0
-    install((path) => {
-      if (path.includes('/grants?')) return Response.json({ grants: [] })
-      attempts++
-      return attempts === 1 ? Response.json({}, { status: 503 }) : Response.json({ ok: true })
-    })
+  test('do Família com a criança escolhida e acesso em dia: o cartão dela vem primeiro e com o foco', async () => {
+    install(() => Response.json({ ok: true }))
     render(
-      <StudyDeviceManager
-        profileId={profileId}
-        name="André"
-        accountId="parent"
-        onGrants={() => {}}
+      <StudentEntry
+        profiles={[
+          { id: siblingId, name: 'Débora', available: true, expiresAt: null, revoked: false },
+          { id: profileId, name: 'André', available: true, expiresAt: null, revoked: false },
+        ]}
+        preferredProfileId={profileId}
       />,
     )
-    expect(await screen.findByRole('alert')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+    const cards = await screen.findAllByRole('button', { name: /André|Débora/ })
+    expect(cards[0]?.textContent).toContain('André')
     await waitFor(() =>
-      expect(
-        screen.getByRole('button', { name: 'Autorizar aparelho' }).hasAttribute('disabled'),
-      ).toBe(false),
+      expect(document.activeElement === screen.getByRole('button', { name: /André/ })).toBe(true),
     )
-    expect(attempts).toBe(2)
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(Boolean(screen.queryByLabelText('Código de acesso'))).toBe(false)
   })
 
-  test('uma autorização remota não afirma que o navegador atual está liberado', async () => {
-    install((path) =>
-      path.includes('/grants?')
-        ? Response.json({
-            grants: [grant({ label: 'Notebook da criança', isCurrentDevice: false })],
-          })
-        : Response.json({ ok: true }),
-    )
-    await renderManager()
-    expect(screen.getByText('Liberado')).toBeTruthy()
-    expect(Boolean(screen.queryByText(/próprio perfil neste aparelho/))).toBe(false)
-    expect(screen.getByText(/No aparelho autorizado/)).toBeTruthy()
-  })
-
-  test('o "Ir para a área da criança" da confirmação faz a troca segura', async () => {
-    const replace = spyOn(window.location, 'replace').mockImplementation(() => {})
-    const paths: string[] = []
-    const current = grant({ isCurrentDevice: true })
-    let created = false
-    install((path) => {
-      paths.push(path)
-      if (path.includes('/grants?')) return Response.json({ grants: created ? [current] : [] })
-      if (path.endsWith('/grants')) {
-        created = true
-        return Response.json({ grant: current })
-      }
-      return Response.json({ ok: true })
+  test('do Família com a criança sem acesso neste aparelho: abre o código dela', async () => {
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(<StudentEntry profiles={profiles} preferredProfileId={siblingId} />)
     })
-    try {
-      await renderManager()
-      fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
-      fireEvent.click(screen.getByRole('radio', { name: /^Neste aparelho/ }))
-      fireEvent.click(screen.getByRole('button', { name: 'Autorizar este aparelho' }))
-      fireEvent.click(await screen.findByRole('button', { name: /Ir para a área da criança/ }))
-      await waitFor(() => expect(replace).toHaveBeenCalledWith('/perfis'))
-      expect(paths).toContain('/api/study/leave')
-    } finally {
-      replace.mockRestore()
-    }
+    expect(screen.getByLabelText('Código de acesso')).toBeTruthy()
+    expect(screen.getByText(/Digite o código para entrar como Débora/)).toBeTruthy()
   })
-})
 
-describe('o painel percebe a criança que voltou a um navegador já conhecido', () => {
-  test('reautorizar o mesmo perfil no mesmo navegador conserva o id e ainda tira o código', async () => {
-    const expired = grant({ expiresAt: new Date(Date.now() - DAY).toISOString() })
-    let renewed = false
-    install((path) => {
-      if (path.includes('/grants?'))
-        return Response.json({
-          grants: [renewed ? { ...expired, expiresAt: grant().expiresAt } : expired],
-        })
-      if (path.endsWith('/grants'))
-        return Response.json({
-          code: 'ABCDE-FGHJK',
-          codeExpiresAt: new Date(Date.now() + 10 * 60_000).toISOString(),
-        })
-      return Response.json({ ok: true })
+  test('do Família com uma criança que o aparelho não conhece: o código, sem nome nenhum', async () => {
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(
+        <StudentEntry
+          profiles={profiles}
+          preferredProfileId="99999999-9999-4999-8999-999999999999"
+        />,
+      )
     })
-    await renderManager()
-    fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Gerar código' }))
-    expect(await screen.findByLabelText('Código para copiar')).toBeTruthy()
-    renewed = true
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir se a criança já entrou' }))
-    expect(await screen.findByText(/Pronto! André já entrou em Computador de casa/)).toBeTruthy()
-    expect(screen.queryByLabelText('Código para copiar')).toBeNull()
+    expect(screen.getByLabelText('Código de acesso')).toBeTruthy()
+    expect(screen.getByText(/Este aparelho ainda não está liberado para você/)).toBeTruthy()
+    expect(screen.queryByText(/entrar como/)).toBeNull()
   })
 })

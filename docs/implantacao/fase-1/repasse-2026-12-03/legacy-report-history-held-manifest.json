@@ -1,0 +1,200 @@
+{
+  "unit": "P1-14 containment of historical hub.reports",
+  "state": "frozen_for_root_review_not_phase_acceptance",
+  "baseHead": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+  "previousFrozenManifest": {
+    "path": ".tmp/protected-hub-intake-manifest.json",
+    "sha256": "3d6ddc38d7d22d67d9b679108a79600bdba99880acf16beb930218d84e2125b0",
+    "modified": false
+  },
+  "files": [
+    {
+      "path": "docs/superpowers/plans/2026-12-03-historico-denuncias-protegido-p1-14.md",
+      "sha256": "acad5932349910555768ab61988e3296ecaaf2d0cf878cc690a5aac0eb45037f",
+      "bytes": 6589
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-historico-denuncias-inventario.sql",
+      "sha256": "e6873f3dac630bbf12484a99869ff10d7187bce4d9cbfdfa571ae31c5925db7d",
+      "bytes": 1898
+    },
+    {
+      "path": "packages/hub/src/domain/moderation/legacy-report-history-held.ts",
+      "sha256": "527333aef4c60f09962b25dd7a3faeff2b1aca438aea83f6cab7a8c5af0f9007",
+      "bytes": 363
+    },
+    {
+      "path": "packages/hub/src/application/moderation/general-moderation.service.ts",
+      "sha256": "6386617b08c95bb5c9e3e5240b365090fa01e6ac2e969b87647d4bda61532797",
+      "bytes": 10353
+    },
+    {
+      "path": "packages/hub/src/application/moderation/feedback.service.ts",
+      "sha256": "f262e26ce6a2b2fd661236488f934810f6ab09bb73d5c3314201f5a1f59323a8",
+      "bytes": 7931
+    },
+    {
+      "path": "packages/hub/src/interfaces/http/error-handler.ts",
+      "sha256": "9f1271a899a602f9b68a4ddf4b92d53d27650cb157760067c95fdabee9a520d1",
+      "bytes": 3566
+    },
+    {
+      "path": "packages/hub/tests/integration/legacy-report-history-held.test.ts",
+      "sha256": "1b218d6480fd29cb1e0e81135b3e12af4a24934cac7a2f19a1305dd400495efc",
+      "bytes": 10089
+    },
+    {
+      "path": "packages/hub/tests/integration/moderation-feedback.test.ts",
+      "sha256": "ed03d0c59029fa460fcc79e8c9e82a27f403ac5dd8fec9d5058b6189a197c194",
+      "bytes": 16946
+    },
+    {
+      "path": "packages/hub/tests/integration/moderation.test.ts",
+      "sha256": "6b317c04a6059e6f4553c7b85d067fa87a410ffb01dabfbecc159040fc5a4104",
+      "bytes": 25252
+    },
+    {
+      "path": "packages/admin/src/lib/hub-legacy-reports.ts",
+      "sha256": "d671579b2c216f6e5533e3eb5c5947f02149a0466d9dff315c67db66ee74d2e5",
+      "bytes": 808
+    },
+    {
+      "path": "packages/admin/src/app/admin/comunidade/moderacao/moderation-client.tsx",
+      "sha256": "c084ee2c0f9c74fcb69be970471f19a89f5d101470bb3e325c4c7ffe48b4409b",
+      "bytes": 41836
+    },
+    {
+      "path": "packages/admin/tests/hub-legacy-reports.test.ts",
+      "sha256": "ea81d94bca3582954c1a5f4bbdc22ebce715fdb5c6fbcd800531aefbcd4a7737",
+      "bytes": 1196
+    },
+    {
+      "path": "packages/admin/tests/fixtures/moderation-appeals.fixture.tsx",
+      "sha256": "d10fe5c6a9a51da55760ab48d54f68279d21f612277e3394d7e94359c3b70adf",
+      "bytes": 8398
+    },
+    {
+      "path": "packages/member-shell/src/lib/types.ts",
+      "sha256": "92f70231e142c94bb96732c59040066b9e8fa17d1ffd997fc24944520262a94e",
+      "bytes": 76920
+    },
+    {
+      "path": "packages/member-shell/src/components/hub/moderation-notices.tsx",
+      "sha256": "113d1d7d95d779a607c8f35bcd479ec6a1acbd762ef90160554820427822df04",
+      "bytes": 8755
+    },
+    {
+      "path": "packages/member-shell/tests/hub-moderation-feedback-routes.test.ts",
+      "sha256": "25648f08bbb01fd23f93bd228cac48d0030f3bbf29136ac0a265fbd129816f09",
+      "bytes": 4993
+    },
+    {
+      "path": "packages/community-kids/tests/moderation-notices.test.tsx",
+      "sha256": "308422d161c74b429a19fa650280fc1bdde703c55c78ae72b1b4024e594d4ccf",
+      "bytes": 6244
+    },
+    {
+      "path": "packages/community-kids/tests/kids-space-content.test.tsx",
+      "sha256": "e46ac2a2c62b87217d21275243a2bf69ac9ff0a970116bf6238b5683cf507f74",
+      "bytes": 13266
+    },
+    {
+      "path": "packages/community-kids/tests/institution-wall-page.test.tsx",
+      "sha256": "e9e5b58c2b69c5cc9c80e75548577f4c92f6c32171b513470dfb0f830559229f",
+      "bytes": 11201
+    },
+    {
+      "path": "packages/hub/CLAUDE.md",
+      "sha256": "bbd7a19cc3872b88555747aa0c8e69cafba58a0d035874482427491b12d2f483",
+      "bytes": 70613
+    },
+    {
+      "path": "packages/admin/CLAUDE.md",
+      "sha256": "234c6b4f80dd7809622f7e8c79117893f1c2e787e852f3e9b184417468559e01",
+      "bytes": 218965
+    },
+    {
+      "path": "packages/member-shell/CLAUDE.md",
+      "sha256": "324223b653834fc51488af2abc7f4a27e138e25a5231d17991f716adc7efb14c",
+      "bytes": 444105
+    }
+  ],
+  "proofs": [
+    {
+      "command": "bun test tests/integration/legacy-report-history-held.test.ts",
+      "cwd": "packages/hub",
+      "result": "RED 0pass/3fail/7asserts",
+      "log": ".tmp/legacy-report-history-official-red.log"
+    },
+    {
+      "command": "bun test tests/integration/legacy-report-history-held.test.ts tests/integration/moderation-feedback.test.ts tests/integration/moderation.test.ts",
+      "cwd": "packages/hub",
+      "result": "GREEN 28pass/0fail/141asserts",
+      "log": ".tmp/legacy-report-history-hub-final.log",
+      "qualification": "Actual Elysia HTTP, explicit protocol doubles and in-memory repositories; no Auth/SQL acceptance"
+    },
+    {
+      "command": "bun test tests/hub-legacy-reports.test.ts tests/moderation-appeals.test.ts",
+      "cwd": "packages/admin",
+      "result": "GREEN 3pass/0fail/5asserts; child React fixture 3pass/21asserts",
+      "log": ".tmp/legacy-report-history-admin-final.log",
+      "qualification": "React real, transport explicitly simulated"
+    },
+    {
+      "command": "bun test tests/moderation-notices.test.tsx tests/kids-space-content.test.tsx tests/institution-wall-page.test.tsx",
+      "cwd": "packages/community-kids",
+      "result": "GREEN 28pass/0fail/90asserts; no act warnings",
+      "log": ".tmp/legacy-report-history-kids-final.log"
+    },
+    {
+      "command": "bun test tests/hub-moderation-feedback-routes.test.ts",
+      "cwd": "packages/member-shell",
+      "result": "GREEN 5pass/0fail/22asserts",
+      "log": ".tmp/legacy-report-history-bff-green.log"
+    },
+    {
+      "command": "bun node_modules/@biomejs/biome/bin/biome check [17 TS/TSX files of this manifest]",
+      "cwd": ".",
+      "result": "17files/0errors/no fixes",
+      "log": ".tmp/legacy-report-history-biome-final.log"
+    }
+  ],
+  "deployment": {
+    "joint": [
+      "Hub error+service+feedback contract",
+      "MemberShell types+notices and consuming Kids fixtures",
+      "Admin typed isolated tab"
+    ],
+    "requiresPriorOrJointUnit": "protected-hub-intake frozen manifest; new Helpdesk intake must remain routed independently",
+    "noEnvironmentOperation": true,
+    "noDDL": true,
+    "noLegacyImport": true
+  },
+  "limitations": [
+    "Historical inventory SQL is written but NOT EXECUTED",
+    "No source rows classified/imported/purged, no protected legacy importer/receipt implemented: Root must review design before DDL/migration",
+    "This is containment, not closure of historical cohort or P1-14",
+    "No local global typecheck/build/browser; remote gates mandatory",
+    "Previous intake known institutional fixture failures and remote gates are not qualified by these focused commands"
+  ],
+  "types8Followup": {
+    "scope": [
+      "packages/hub/tests/integration/legacy-report-history-held.test.ts"
+    ],
+    "change": "Fixture valida schema runtime estrito integral satisfeito pelo DTO real MyModerationView; remove campo outcome que não existe em ReportRecord; cercas explícitas para remoção/decisão nullable; nenhuma alteração de produto/cast/supressão",
+    "proofs": [
+      {
+        "command": "bun test tests/integration/legacy-report-history-held.test.ts tests/integration/moderation-feedback.test.ts tests/integration/moderation.test.ts",
+        "cwd": "packages/hub",
+        "result": "29pass/0fail/146asserts (inclui novo controle Root no arquivo compartilhado)",
+        "log": ".tmp/legacy-report-history-types8-green.log"
+      },
+      {
+        "command": "bun node_modules/@biomejs/biome/bin/biome check packages/hub/tests/integration/legacy-report-history-held.test.ts",
+        "result": "1file/0error",
+        "log": ".tmp/legacy-report-history-types8-biome.log"
+      }
+    ],
+    "remoteTypes": "pendente; não executado typecheck local"
+  }
+}

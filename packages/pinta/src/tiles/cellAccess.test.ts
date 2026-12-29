@@ -87,6 +87,8 @@ const CONFERIDOS: Record<string, string> = {
     'confere o valor cru de cada célula do modelo contra a quantidade de peças; modelo com peça virada reprova alto na montagem, não passa calado',
   // Os três abaixo têm `cells` de FOLHA de sprites (retângulos da imagem), não células de mapa.
   'export/png.ts': 'células da folha de sprites, não do mapa',
+  'export/faceSheet.ts':
+    'posições dos quadros da folha de expressões do personagem, sem acesso a mapas',
   'export/vectorSheet.ts': 'células da folha vetorial, não do mapa',
   'tiles/sheetCanvas.ts': 'células da folha de peças, não do mapa',
 }

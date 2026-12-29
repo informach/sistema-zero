@@ -2,6 +2,7 @@ import { describe, expect, mock, test } from 'bun:test'
 import { InMemoryRateLimiter } from '@sistemazero/core/security'
 import type { SessionUser } from '../src/lib/types'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
+import { learnerToolsFixture } from './fixtures/learner-tools'
 
 mock.module('server-only', () => ({}))
 const { createMembersClient } = await import('../src/server/clients')
@@ -116,7 +117,7 @@ test('adult voice reads own opt-in on every request and never queries a child pr
     },
     members: {
       getGamification: async () =>
-        ({ status: 200, body: { journey: { capabilities: advanced ? ['ai'] : [] } } }) as never,
+        ({ status: 200, body: { tools: learnerToolsFixture(advanced ? ['ai'] : []) } }) as never,
       getAdultProfileReadonly: async () =>
         ({ status: 200, body: { voiceEnabled: enabled } }) as never,
     },

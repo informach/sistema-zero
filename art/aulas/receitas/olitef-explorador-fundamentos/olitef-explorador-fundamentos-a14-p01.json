@@ -1,0 +1,342 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 211,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1655,
+      "y": 184,
+      "escala": 1.07,
+      "ate": "Olha a regra"
+    },
+    {
+      "id": "zappy",
+      "x": 1232,
+      "y": 182,
+      "escala": 0.86,
+      "de": {
+        "fala": "Então poupar",
+        "offset": -0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A poupança é um jeito"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1664,
+      "y": 181,
+      "escala": 1.07,
+      "de": "Olha a regra"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-pig",
+      "id": "pig",
+      "x": 556,
+      "y": 352,
+      "escala": 2.8,
+      "ate": "Olha a regra"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "coin",
+      "x": 664,
+      "y": 171,
+      "escala": 1,
+      "ate": "Então poupar",
+      "mover": [
+        {
+          "em": "Debinha faz",
+          "x": 666,
+          "y": 320,
+          "duracao": 0.78,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ato-poupar",
+      "id": "ato-poupar",
+      "x": 548,
+      "y": 713,
+      "escala": 1,
+      "de": "guardar uma parte",
+      "ate": "Olha a regra"
+    },
+    {
+      "arte": "clube-vila-ato-poupanca",
+      "id": "ato-poupanca",
+      "x": 976,
+      "y": 713,
+      "escala": 1,
+      "de": "Então poupar",
+      "ate": "Olha a regra"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 1054,
+      "y": 370,
+      "escala": 2.5,
+      "de": "A poupança é um jeito",
+      "ate": "Olha a regra"
+    },
+    {
+      "arte": "clube-vila-marco-cinco",
+      "id": "marco-cinco",
+      "x": 450,
+      "y": 248,
+      "escala": 1,
+      "de": "Olha a regra"
+    },
+    {
+      "arte": "clube-vila-marco-vinte",
+      "id": "marco-vinte",
+      "x": 809,
+      "y": 248,
+      "escala": 1,
+      "de": "Olha a regra"
+    },
+    {
+      "arte": "clube-vila-abril-cinco",
+      "id": "abril-cinco",
+      "x": 1168,
+      "y": 248,
+      "escala": 1,
+      "de": "Olha a regra"
+    },
+    {
+      "arte": "clube-vila-dia-inicial",
+      "id": "dia-inicial",
+      "x": 449,
+      "y": 590,
+      "escala": 0.91,
+      "de": "guardou dinheiro"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor",
+      "x": 552,
+      "y": 721,
+      "escala": 0.9,
+      "de": "guardou dinheiro"
+    },
+    {
+      "arte": "clube-vila-dia-cerca",
+      "id": "primeiro-dia",
+      "x": 431,
+      "y": 229,
+      "escala": 1,
+      "de": "guardou dinheiro",
+      "ate": "Só chega no dia"
+    },
+    {
+      "arte": "clube-vila-dia-cerca",
+      "id": "aniversario",
+      "x": 1149,
+      "y": 229,
+      "escala": 1,
+      "de": "Só chega no dia",
+      "ate": "Se a família tirar"
+    },
+    {
+      "arte": "clube-vila-dia-rende",
+      "id": "dia-rende",
+      "x": 1149,
+      "y": 590,
+      "escala": 0.91,
+      "de": "Só chega no dia"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "extra",
+      "x": 1268,
+      "y": 723,
+      "escala": 0.9,
+      "de": "É o dia cinco de abril"
+    },
+    {
+      "arte": "clube-vila-aniversario-cofre",
+      "id": "aniversario-cofre",
+      "x": 992,
+      "y": 104,
+      "escala": 1,
+      "de": "Esse dia",
+      "ate": "Se a família tirar"
+    },
+    {
+      "arte": "clube-vila-bem-cake",
+      "id": "bem-cake",
+      "x": 1387,
+      "y": 711,
+      "escala": 1,
+      "de": "Esse dia",
+      "ate": "Se a família tirar"
+    },
+    {
+      "arte": "clube-vila-dia-cerca",
+      "id": "sacar",
+      "x": 790,
+      "y": 229,
+      "escala": 1,
+      "de": "no dia vinte",
+      "ate": "São duas perguntas"
+    },
+    {
+      "arte": "clube-vila-dia-sacar",
+      "id": "dia-sacar",
+      "x": 801,
+      "y": 590,
+      "escala": 0.91,
+      "de": "Tirar pode"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 900,
+      "y": 712,
+      "escala": 1.14,
+      "de": "ela leva só o que guardou"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aniversario",
+      "plano": "detalhe",
+      "zoom": 1.21,
+      "centroX": 966,
+      "centroY": 469,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Só chega no dia",
+      "ate": "Se a família tirar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Então poupar",
+      "pose": "pensar",
+      "segundos": 3.05
+    },
+    {
+      "ator": "helena",
+      "em": "mas são coisas",
+      "pose": "mostrar-dois",
+      "segundos": 1.39
+    },
+    {
+      "ator": "helena",
+      "em": "ela leva o rendimento",
+      "pose": "escuta",
+      "segundos": 4.92,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "ela leva o rendimento",
+      "pose": "pensar",
+      "segundos": 4.77,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "São duas perguntas",
+      "pose": "mostrar-dois",
+      "segundos": 1.95
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quando dá para tirar",
+      "pose": "apresentar",
+      "segundos": 1.44,
+      "alvo": "marco-vinte"
+    },
+    {
+      "ator": "helena",
+      "em": "quando o rendimento chega",
+      "pose": "apresentar",
+      "segundos": 1.49,
+      "alvo": "abril-cinco"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha guarda uma moeda em casa.",
+      "ilustracao": "coin"
+    },
+    {
+      "acao": "A poupança é uma opção do banco.",
+      "ilustracao": "bank"
+    },
+    {
+      "acao": "O depósito foi em março.",
+      "ilustracao": "primeiro-dia"
+    },
+    {
+      "acao": "O mesmo dia do mês seguinte é em abril.",
+      "ilustracao": "aniversario"
+    },
+    {
+      "acao": "É possível retirar antes, sem o ganho daquele mês.",
+      "ilustracao": "sacar"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então poupar e poupança são a mesma coisa?",
+      "tomada": "fala-zappy-exp-fin-14",
+      "retiming": [
+        [0, 0],
+        [0.65, 0.11],
+        [0.71, 0.79],
+        [1.57, 0.91],
+        [1.8, 1.57],
+        [1.86, 1.64],
+        [2.46, 2.55],
+        [2.57, 2.64],
+        [3.14, 3.25],
+        [3.19, 3.32],
+        [3.49, 3.82],
+        [4, 4]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "4ff08684dcd95669bbd6efdc89711f91804ae70367af5fe66825692824538d54",
+    "tempos": [
+      [5.1, 5.1],
+      [5.42, 5.81],
+      [5.48, 6.29],
+      [6.82, 6.82],
+      [9.18, 9.24],
+      [9.68, 9.68],
+      [40.8, 40.8],
+      [40.99, 41.17],
+      [41.61, 41.63],
+      [42.06, 42.06]
+    ]
+  }
+}

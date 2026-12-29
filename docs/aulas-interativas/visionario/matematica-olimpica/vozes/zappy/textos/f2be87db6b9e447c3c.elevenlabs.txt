@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa troca o número pela soma dos seus algarismos e repete enquanto ele for maior que 9. Começando em 987.654, que número ele mostra no fim?

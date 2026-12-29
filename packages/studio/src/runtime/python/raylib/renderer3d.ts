@@ -22,6 +22,11 @@ export interface Raylib3DHost {
   translate(x: number, y: number, z: number): void
   rotate(degrees: number, x: number, y: number, z: number): void
   scale(x: number, y: number, z: number): void
+  /**
+   * Multiplayer (MP-43): with the "follow" view of this screen, the world point of the player's
+   * own character; the game's camera keeps its offset and looks at it. Local presentation only.
+   */
+  follow?(): readonly [number, number, number] | null
 }
 
 export interface Raylib3D {
@@ -506,7 +511,19 @@ export function createRaylib3D(
           host.setProjection(ortho(-right, right, -top, top, CULL_NEAR, CULL_FAR))
         } else
           host.setProjection(new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]))
-        host.setView(lookAt(v3(0), v3(3), v3(6)))
+        let eye = v3(0)
+        let target = v3(3)
+        const followed = host.follow?.()
+        if (followed) {
+          // The camera moves with the character it follows, keeping the game's own offset.
+          eye = [
+            eye[0] + followed[0] - target[0],
+            eye[1] + followed[1] - target[1],
+            eye[2] + followed[2] - target[2],
+          ]
+          target = followed
+        }
+        host.setView(lookAt(eye, target, v3(6)))
         gl.enable(gl.DEPTH_TEST)
         break
       }

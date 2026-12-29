@@ -4,6 +4,7 @@ import { useCallback, useEffect, useSyncExternalStore } from 'react'
 import { apiGet } from '@/lib/api'
 import type { Platform } from '@/lib/platform'
 import type { StudioSubmissionQueueRow, TeacherThreadRow } from '@/lib/types'
+import { refreshCaixaCount } from './caixa-count-store'
 import { getPlatform, subscribePlatform } from './platform-store'
 
 /**
@@ -129,9 +130,10 @@ export function ensureProfessorCounts(force = false): Promise<void> {
   return inflight
 }
 
-/** Pós-ação (responder/ler/moderar): re-busca já, sem esperar o TTL. */
+/** Pós-ação (responder/ler/moderar): re-busca já, sem esperar o TTL (e o chip da Caixa). */
 export function refreshProfessorCounts(): void {
   void ensureProfessorCounts(true)
+  refreshCaixaCount()
 }
 
 /** Contadores compartilhados (sidebar + Home). `null` = fonte indisponível/1ª carga. */

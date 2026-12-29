@@ -238,8 +238,8 @@ export function RotinaLumiEditor({ molde, lerCartas, onFinish }: RotinaLumiEdito
         <section className="sz-lumi-blocos" aria-label="Blocos da rotina">
           <div ref={host} className="sz-lumi-workspace" />
           <details className="sz-lumi-aprender">
-            {/* Os cartões chegam pelo posto da Jornada (lacunas, 01/11/2026). */}
-            <summary>Mais cartões pela Jornada</summary>
+            {/* Os cartões que faltam e os cursos que os ensinam (lacunas, 01/11/2026). */}
+            <summary>Mais cartões nos cursos</summary>
             {CARTAS_LUMI.filter(
               (c) =>
                 c.tipo === 'controle' &&

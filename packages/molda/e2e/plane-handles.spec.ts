@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test'
 import { COPY } from '../src/core/copy'
+import { criarModelo } from './criar'
 
 test('the flat plane responds to size and move handles with one undo per gesture', async ({
   page,
 }) => {
   await page.goto('/?nivel=god')
-  await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
-  await page.getByRole('button', { name: 'Criar modelo', exact: true }).click()
+  await criarModelo(page)
   await page.getByRole('button', { name: COPY.scene.plane, exact: true }).click()
   const width = page.getByRole('spinbutton', { name: 'Tamanho X', exact: true })
   const position = page.getByRole('spinbutton', { name: 'Posição X', exact: true })

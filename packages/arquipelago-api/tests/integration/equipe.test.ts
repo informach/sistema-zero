@@ -5,12 +5,10 @@ import {
   type CriarDesafio,
   type CurriculoDeBlocos,
   DesafioDaEquipeSchema,
-  POSTOS_DA_JORNADA,
   ProblemasDePublicacaoSchema,
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -96,7 +94,6 @@ function montar(fontesPlanejadas: readonly FontePlanejadaDeBlocos[] = []) {
       desafios,
       membros,
       leituras,
-      new ConferenciaDoMapa(membros, createLogger({ level: 'error' })),
       () => AGORA,
       () => '88888888-8888-4888-8888-888888888888',
       fontesPlanejadas,
@@ -114,10 +111,6 @@ beforeEach(() => {
   membros = membrosDeMentira({
     analisarObjetivos: analisar as unknown as PortaDosMembros['analisarObjetivos'],
     lerCurriculo: async () => curriculo,
-    lerJornada: async () => ({
-      kids: { versao: 1, postos: [...POSTOS_DA_JORNADA] },
-      adulto: { versao: 0, configurada: false, etapas: [] },
-    }),
   })
   montar()
 })
@@ -647,14 +640,15 @@ describe('análise e publicação', () => {
 })
 
 describe('cobertura e corpo', () => {
-  test('cobertura: cartões com os cursos que ensinam e o mapa das ilhas', async () => {
+  test('cobertura: cartões com os cursos que ensinam, sem o mapa das ilhas', async () => {
     const r = await chamar('GET', '/cobertura?publico=kids', equipe('staff'))
     expect(r.status).toBe(200)
     const cartas = r.json.cartas as { id: string; cursos: unknown[]; avisos: string[] }[]
     expect(cartas.find((c) => c.id === 'repetir')?.cursos).toHaveLength(1)
     expect(cartas.find((c) => c.id === 'se')?.avisos).toContain('sem-curso')
     expect(cartas.find((c) => c.id === 'regar')?.avisos).toEqual([])
-    expect((r.json.mapa as { situacao: string }).situacao).toBe('pendente')
+    // A conferência do mapa contra a jornada saiu em 07/12/2026 (trilhas por faixa, T9).
+    expect(Object.keys(r.json)).toEqual(['cartas'])
   })
 
   test('o Admin aceita corpo grande (dois projetos) e o jogo continua com o teto pequeno', async () => {
@@ -683,7 +677,6 @@ describe('conflitos do cadastro', () => {
         desafios,
         membros,
         new LeiturasDosMembros(membros),
-        new ConferenciaDoMapa(membros, createLogger({ level: 'error' })),
         () => AGORA,
         () => crypto.randomUUID(),
       )

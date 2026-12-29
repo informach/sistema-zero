@@ -10,9 +10,11 @@ import {
   projectPlayComplete,
 } from '@sistemazero/core/learning'
 import { Button } from '@sistemazero/ui/button'
-import { CheckCircle2, Gamepad2, Lightbulb } from 'lucide-react'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
+import { CheckCircle2, Gamepad2, Hand, Lightbulb } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { LessonBlockView } from '../lib/types'
+import { FaiscaGameMomentos } from './faisca-game-lesson'
 import { useLearningExecution } from './learning-execution-context'
 import { LearningHtml } from './learning-html'
 import { useLessonCopy } from './lesson-copy-context'
@@ -64,6 +66,7 @@ function Activity({
   content: PublicInteractiveBlock
   previewContent?: InteractiveBlock
 }) {
+  const kids = usePecasDoKids()
   const player = useLessonPlayer()
   const execution = useLearningExecution()
   const rehearsal = useLessonPreview()
@@ -96,6 +99,8 @@ function Activity({
   callback.current = execution?.onProgress
   const requestId = useRef<string | null>(null)
   const checking = useRef(false)
+  const mounted = useRef(false)
+  const recordedGame = execution?.context === 'recorded' && content.activity.type === 'faisca-game'
   // A atualização da página que libera a próxima parte, uma vez por montagem (ver o envio).
   const atualizouAoPassar = useRef(false)
   const _automaticAttemptStarted = useRef(false)
@@ -121,12 +126,21 @@ function Activity({
       if (initialSaved.current && raw.updatedAt <= initialSaved.current.updatedAt) return
       setAnswers(raw.answers)
       setHintsUsed(raw.hintsUsed)
-      current.current = { answers: raw.answers, hintsUsed: raw.hintsUsed, dirty: true }
+      const pending =
+        recordedGame &&
+        'attemptId' in raw &&
+        typeof raw.attemptId === 'string' &&
+        /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(raw.attemptId)
+          ? raw.attemptId
+          : null
+      requestId.current = pending
+      current.current = { answers: raw.answers, hintsUsed: raw.hintsUsed, dirty: !pending }
+      if (pending) setError('Sua jogada está aqui. Vamos conferir de novo?')
       setStatus('Respostas recuperadas deste navegador.')
     } catch {
       /* Private browsing can disable local storage. Server persistence remains available. */
     }
-  }, [key, content.hints.length])
+  }, [key, content.hints.length, recordedGame])
 
   const persistRef = useRef<() => void>(() => {})
   persistRef.current = () => {
@@ -152,6 +166,7 @@ function Activity({
     })
   }
   useEffect(() => {
+    mounted.current = true
     const flush = () => {
       if (timer.current) clearTimeout(timer.current)
       persistRef.current()
@@ -162,11 +177,28 @@ function Activity({
     window.addEventListener('pagehide', flush)
     document.addEventListener('visibilitychange', hidden)
     return () => {
+      mounted.current = false
       window.removeEventListener('pagehide', flush)
       document.removeEventListener('visibilitychange', hidden)
       flush()
     }
   }, [])
+  function saveDraft(answers: LearningAnswers, hintsUsed: number, attemptId?: string) {
+    if (key)
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify({
+            answers,
+            hintsUsed,
+            attemptId,
+            updatedAt: new Date().toISOString(),
+          }),
+        )
+      } catch {
+        /* Server save still runs. */
+      }
+  }
   function change(next: LearningAnswers, nextHints = hintsUsed) {
     if (busy || !isLearningAnswers(next)) return
     requestId.current = null
@@ -178,19 +210,7 @@ function Activity({
     setStatus(persistent ? 'Guardando…' : PREVIA)
     current.current = { answers: next, hintsUsed: nextHints, dirty: true }
     if (!execution) rehearsal?.onChange(block.id, next, nextHints)
-    if (key)
-      try {
-        localStorage.setItem(
-          key,
-          JSON.stringify({
-            answers: next,
-            hintsUsed: nextHints,
-            updatedAt: new Date().toISOString(),
-          }),
-        )
-      } catch {
-        /* Server save still runs. */
-      }
+    saveDraft(next, nextHints)
     if (timer.current) clearTimeout(timer.current)
     timer.current = setTimeout(() => persistRef.current(), 500)
   }
@@ -221,17 +241,41 @@ function Activity({
     setBusy(true)
     setError('')
     if (timer.current) clearTimeout(timer.current)
-    persistRef.current()
+    // O servidor da aula gravada já grava as respostas do jogo na própria tentativa.
+    // Aguarda gravações anteriores, sem mandar o mesmo toque como rascunho e tentativa.
+    if (!recordedGame) persistRef.current()
     await queue.current
     requestId.current ??= crypto.randomUUID()
     const submitted = current.current
+    const command = {
+      id: requestId.current,
+      revision: block.blockRevision,
+      answers: submitted.answers,
+      hintsUsed: submitted.hintsUsed,
+    }
+    if (recordedGame) {
+      // Mesmo fechando a aba antes da resposta, retomar com o mesmo ID, sem nova tentativa.
+      saveDraft(command.answers, command.hintsUsed, command.id)
+      submitted.dirty = false
+    }
     try {
-      const data = await execution.attempt(block.id, {
-        id: requestId.current,
-        revision: block.blockRevision,
-        answers: submitted.answers,
-        hintsUsed: submitted.hintsUsed,
+      const send = () => execution.attempt(block.id, command)
+      const data = await send().catch(async (error: unknown) => {
+        // Uma nova conferência de identidade no servidor, com a MESMA tentativa.
+        // Nunca repete acesso negado, sessão expirada ou erro de resposta.
+        if (
+          !recordedGame ||
+          !error ||
+          typeof error !== 'object' ||
+          !('status' in error && error.status === 503) ||
+          !('code' in error && error.code === 'LEARNING_IDENTITY_UNAVAILABLE')
+        )
+          throw error
+        await new Promise((resolve) => setTimeout(resolve, 350))
+        if (!mounted.current || current.current !== submitted) throw error
+        return send()
       })
+      setError('')
       setResult(data.attempt.result)
       callback.current?.(data.progress)
       setStatus('Guardado.')
@@ -267,6 +311,16 @@ function Activity({
     void checkRef.current()
   }, [gameComplete, result?.passed])
   const set = (value: LearningAnswers) => change(value)
+  /** O jogo da Faísca (seção "Faça você"): a rodada tem Zappy, dica e conferência próprios. */
+  const faisca = a.type === 'faisca-game'
+  const facaVoce =
+    faisca &&
+    !(
+      kids &&
+      a.momentos.some(({ interaction }) =>
+        /^aula_(exp|ct|iv|aq|vs|rl)_/.test(interaction.config.mechanic),
+      )
+    )
   const header = (
     <div className="space-y-2">
       {/* ⚠️ O chip diz o que FAZER, não se a atividade é obrigatória: isso já tem linha
@@ -274,15 +328,24 @@ function Activity({
             "Atividade concluída"), e o texto antigo daqui era a segunda cópia dela. */}
       <p
         className="sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary"
-        data-chip={a.type === 'project-play' ? 'project-play' : 'html'}
+        data-chip={
+          facaVoce ? 'faisca-game' : a.type === 'project-play' || faisca ? 'project-play' : 'html'
+        }
       >
-        <Gamepad2 size={14} aria-hidden />
-        Jogue
+        {facaVoce ? <Hand size={14} aria-hidden /> : <Gamepad2 size={14} aria-hidden />}
+        {facaVoce ? 'Faça você' : 'Jogue'}
       </p>
-      <h3 id={`${id}-title`} className="sz-display font-semibold text-xl">
+      {/* "Faça você" já está no chip: o título igual fica só para o leitor de tela. */}
+      <h3
+        id={`${id}-title`}
+        className={
+          faisca && content.title === 'Faça você' ? 'sr-only' : 'sz-display font-semibold text-xl'
+        }
+      >
         {content.title}
       </h3>
       {a.type !== 'project-play' &&
+        !faisca &&
         (player?.renderInstruction ? (
           player.renderInstruction(content.instructions)
         ) : (
@@ -303,13 +366,26 @@ function Activity({
   const jogo = a.type === 'project-play'
   const naoGuardou = jogo && gameComplete && !result?.passed && !busy && tentouGuardar
   const tentarDeNovo = () => {
-    if (jogo && gameComplete && !result?.passed) void check()
+    // Após conferir, o rascunho pode já estar salvo. Reenvie a tentativa que falhou.
+    // Uma edição limpa o ID e volta a pedir apenas a gravação do novo rascunho.
+    if (requestId.current || (jogo && gameComplete && !result?.passed)) void check()
     else persistRef.current()
   }
   const body = (
-    <fieldset disabled={busy && !jogo} className="space-y-5">
+    <fieldset disabled={busy && !jogo && !faisca} className="min-w-0 space-y-5">
       {a.type === 'html' && (
         <LearningHtml html={a.html} title={content.title} answers={answers} onChange={set} />
+      )}
+      {a.type === 'faisca-game' && (
+        <FaiscaGameMomentos
+          activity={a}
+          answers={answers}
+          result={result}
+          busy={busy}
+          podeConferir={persistent || Boolean(previewContent)}
+          onAnswers={set}
+          onCheck={() => void check()}
+        />
       )}
       {content.checkpoint && (
         <fieldset disabled={busy} className="space-y-2 border-t border-border pt-5">
@@ -346,7 +422,7 @@ function Activity({
       ))}
       {/* Sem pista, o jogo pronto não tem botão nesta linha: uma linha vazia seria um vão fixo
           embaixo do jogo. */}
-      {(!jogo || content.hints.length > 0) && (
+      {!faisca && (!jogo || content.hints.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           {content.hints.length > 0 && (
             <Button
@@ -368,7 +444,7 @@ function Activity({
           )}
         </div>
       )}
-      {result && (a.type !== 'project-play' || !result.passed) && (
+      {result && !faisca && (a.type !== 'project-play' || !result.passed) && (
         <div role="status" className="rounded-xl bg-primary/5 p-4 leading-relaxed">
           {result.passed && <CheckCircle2 className="mr-2 inline size-5 text-primary" />}
           {player?.renderInstruction

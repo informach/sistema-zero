@@ -1,0 +1,1 @@
+[engaging, conversational voice] Escolha 8 números inteiros quaisquer. Sempre há pelo menos quantos com o mesmo resto na divisão por 3?

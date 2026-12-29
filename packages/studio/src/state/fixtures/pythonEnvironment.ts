@@ -1,3 +1,4 @@
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import type { StudioPythonRuntimeFeature } from '@sistemazero/core/studio/python-runtime-features'
 import {
   createStudioRuntimeCatalog,
@@ -12,10 +13,16 @@ import { TURTLE_EXTENSION } from '../../runtime/python/turtle/contract'
 import { createStudioRuntimeRegistry } from '../../runtime/registry'
 import { refinePythonProjectDocument } from '../pythonProjectValidation'
 
-/** Host fixture approves only inert test bytes; it can never start an interpreter. */
+/**
+ * Host fixture approves only inert test bytes; it can never start an interpreter.
+ *
+ * `multiplayer: true` declares the Multiplayer complement in the release and grants the five
+ * engines plus the complement, as a release promoted with Multiplayer would (MP-30).
+ */
 export async function pythonEnvironmentFixture(
   kind: 'classic' | 'pro',
   features: StudioPythonRuntimeFeature[] = [],
+  options: { multiplayer?: boolean } = {},
 ) {
   const release = await createStudioRuntimeRelease({
     manifestVersion: 1,
@@ -31,6 +38,9 @@ export async function pythonEnvironmentFixture(
       { id: RAYLIB_2D_EXTENSION.id, versions: [RAYLIB_2D_EXTENSION.version] },
       { id: RAYLIB_3D_EXTENSION.id, versions: [RAYLIB_3D_EXTENSION.version] },
       { id: PYGAME_EXTENSION.id, versions: [PYGAME_EXTENSION.version] },
+      ...(options.multiplayer
+        ? [{ id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] }]
+        : []),
     ],
     sourceTargets: ['browser', 'desktop'],
     requiredBrowserFeatures: [],
@@ -76,7 +86,16 @@ export async function pythonEnvironmentFixture(
       releaseStatus: 'active',
       hostOperations: [{ capability: 'edit', state: 'available' }],
       grantedCapabilities: ['edit'],
-      grantedExtensionIds: [TURTLE_EXTENSION.id],
+      grantedExtensionIds: options.multiplayer
+        ? [
+            TURTLE_EXTENSION.id,
+            PGZERO_EXTENSION.id,
+            PYGAME_EXTENSION.id,
+            RAYLIB_2D_EXTENSION.id,
+            RAYLIB_3D_EXTENSION.id,
+            'multiplayer',
+          ]
+        : [TURTLE_EXTENSION.id],
       curation: null,
     }),
     resolvePythonAnalysis: async () => {

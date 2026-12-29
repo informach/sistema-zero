@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto'
+import { createAiClient, createGatewaySender } from '@sistemazero/ai-contracts/client'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
+import { LearnerRemovalPeerService } from './application/account-removal/learner-removal-peer.service'
 import { AutomationService } from './application/ai/automation.service'
 import { KnowledgeAnswerService } from './application/ai/knowledge-answer.service'
 import { TicketAiService } from './application/ai/ticket-ai.service'
@@ -8,8 +10,12 @@ import { GmailAccountService } from './application/connection/gmail-account.serv
 import { OAuthService } from './application/connection/oauth.service'
 import { KbService } from './application/kb/kb.service'
 import { SettingsService } from './application/settings/settings.service'
+import { TeamService } from './application/team/team.service'
+import { TeamHoursService } from './application/team/team-hours.service'
+import { WeeklyReviewService } from './application/team/weekly-review.service'
 import { CustomerTicketService } from './application/tickets/customer-ticket.service'
 import { IngestService } from './application/tickets/ingest.service'
+import { ProtectedHubReportService } from './application/tickets/protected-hub-report.service'
 import { ReplyService } from './application/tickets/reply.service'
 import { TicketService } from './application/tickets/ticket.service'
 import {
@@ -19,10 +25,13 @@ import {
   portalNotifyConfig,
   portalUrls,
 } from './infrastructure/config/env'
+import { ServiceLlmClient } from './infrastructure/gateways/ai/service-llm-client'
 import { GoogleGmailClient } from './infrastructure/gateways/google/gmail-client'
 import { GmailOAuthProvider } from './infrastructure/gateways/google/gmail-oauth-provider'
+import { createHubProtectedTargetClient } from './infrastructure/gateways/hub-protected-target.client'
+import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
 import { createGatewayMessagingClient } from './infrastructure/gateways/messaging/gateway-messaging-client'
-import { OpenRouterClient } from './infrastructure/gateways/openrouter/openrouter-client'
+import { createTeamAuthorityClient } from './infrastructure/gateways/team-authority.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { pruneAiData } from './infrastructure/persistence/drizzle/ai-retention'
 import { DrizzleAiRunRepository } from './infrastructure/persistence/drizzle/ai-run.repository'
@@ -31,13 +40,18 @@ import { DrizzleConnectionRepository } from './infrastructure/persistence/drizzl
 import { DrizzleCustomerTicketRepository } from './infrastructure/persistence/drizzle/customer-ticket.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleKbRepository } from './infrastructure/persistence/drizzle/kb.repository'
+import { DrizzleLearnerRemovalPeerRepository } from './infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { DrizzleMessageRepository } from './infrastructure/persistence/drizzle/message.repository'
 import { DrizzleOAuthStateRepository } from './infrastructure/persistence/drizzle/oauth-state.repository'
 import { DrizzlePortalNotificationOutboxRepository } from './infrastructure/persistence/drizzle/portal-notification-outbox.repository'
+import { DrizzleProtectedHubReportRepository } from './infrastructure/persistence/drizzle/protected-hub-report.repository'
 import { DrizzleReplyDeliveryRepository } from './infrastructure/persistence/drizzle/reply-delivery.repository'
 import { DrizzleSettingsRepository } from './infrastructure/persistence/drizzle/settings.repository'
+import { DrizzleTeamRepository } from './infrastructure/persistence/drizzle/team.repository'
+import { DrizzleTeamHoursRepository } from './infrastructure/persistence/drizzle/team-hours.repository'
 import { DrizzleTicketRepository } from './infrastructure/persistence/drizzle/ticket.repository'
 import { DrizzleTicketIngestionRepository } from './infrastructure/persistence/drizzle/ticket-ingestion.repository'
+import { DrizzleWeeklyReviewRepository } from './infrastructure/persistence/drizzle/weekly-review.repository'
 import { createSecretBox } from './infrastructure/security/secret-box'
 import { AiWorker } from './infrastructure/workers/ai-worker'
 import { AutomationWorker } from './infrastructure/workers/automation-worker'
@@ -59,6 +73,13 @@ export interface Application {
  * hub=51020304050607081, marketing=61120324050607091/92).
  */
 const RETENTION_ADVISORY_LOCK_KEY = '71130324050607093'
+/** "Passar para" mais antigo que isto sai na retenção (a Caixa já o ignora quando o item reabre). */
+/**
+ * Quanto tempo uma passagem ("Passar para") fica guardada. A Caixa já ignora a passagem quando o
+ * item reabre; um ano cobre os casos longos (um caso protegido, um projeto parado) sem a tabela
+ * crescer sem fim.
+ */
+const TEAM_ASSIGNMENT_RETENTION_DAYS = 365
 
 /**
  * Raiz de composição (injeção de dependências). ÚNICO lugar que instancia
@@ -110,9 +131,25 @@ export function createApplication(env: Env): Application {
   const ai = aiConfig(env)
   if (!ai) {
     logger.warn('ai.not_configured', {
-      hint: 'OPENROUTER_API_KEY/OPENROUTER_HELPDESK_MODEL ausentes — tickets seguem sem IA (ai_status=skipped)',
+      hint: 'GATEWAY_URL/HELPDESK_HMAC_SECRET ausentes — tickets seguem sem IA (ai_status=skipped)',
     })
   }
+  // IA (F3): pelo serviço de IA (gateway + HMAC do helpdesk) só quando o grupo está configurado
+  // (senão as rotas summarize/regenerate respondem 503; o worker nem monta). KB entra na F4.
+  const llmClient = ai
+    ? new ServiceLlmClient(
+        createAiClient(
+          createGatewaySender({
+            gatewayUrl: ai.gatewayUrl,
+            consumerId: 'helpdesk',
+            hmacSecret: ai.hmacSecret,
+          }),
+        ),
+        { maxTokens: 1500, timeoutMs: env.AI_TIMEOUT_MS },
+      )
+    : null
+  // A avaliação do piloto confere o 1º elo da fila do helpdesk no serviço de IA (lido na hora).
+  const pilotModel = llmClient ? () => llmClient.modelIdentity() : null
 
   // A resposta e o aviso entram na mesma transação. Sem transporte configurado
   // em dev, os jobs ficam pendentes; em produção o grupo é obrigatório no boot.
@@ -179,8 +216,8 @@ export function createApplication(env: Env): Application {
     now,
     idGen,
   )
-  const automationRepo = new DrizzleAutomationRepository(db, ai?.model ?? null)
-  const automation = new AutomationService(automationRepo, ai?.model ?? null, now)
+  const automationRepo = new DrizzleAutomationRepository(db, pilotModel)
+  const automation = new AutomationService(automationRepo, pilotModel, now)
   const aiRuns = new DrizzleAiRunRepository(db)
   const replyService = new ReplyService(
     ticketRepo,
@@ -197,17 +234,6 @@ export function createApplication(env: Env): Application {
     logger,
     aiRuns,
   )
-  // IA (F3): cliente OpenRouter só quando o grupo IA está configurado (senão as
-  // rotas summarize/regenerate respondem 503; o worker nem monta). KB entra na F4.
-  const llmClient = ai
-    ? new OpenRouterClient({
-        apiKey: ai.apiKey,
-        model: ai.model,
-        referer: ai.referer,
-        maxTokens: 1500,
-        timeoutMs: env.AI_TIMEOUT_MS,
-      })
-    : null
   const answers = new KnowledgeAnswerService(
     llmClient,
     kbRepo,
@@ -294,7 +320,54 @@ export function createApplication(env: Env): Application {
     return { ready: checks.db === 'ok', checks }
   }
 
+  const teamRepo = new DrizzleTeamRepository(db)
+  const teamService = new TeamService(
+    teamRepo,
+    now,
+    idGen,
+    createTeamAuthorityClient({ gatewayUrl: env.GATEWAY_URL, secret: env.HELPDESK_HMAC_SECRET }),
+  )
+  const weeklyReviewService = new WeeklyReviewService(
+    new DrizzleWeeklyReviewRepository(db),
+    teamRepo,
+    now,
+    idGen,
+  )
+
+  // Exclusão definitiva do perfil da criança (lote 7): o par helpdesk. Sem Auth, a rota não existe.
+  const learnerRemovalPeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new LearnerRemovalPeerService(
+          createLearnerRemovalPurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+          }),
+          new DrizzleLearnerRemovalPeerRepository(db, now),
+          now,
+        )
+      : undefined
   const server = createServer({
+    ...(learnerRemovalPeer
+      ? {
+          learnerRemovalPeer: {
+            service: learnerRemovalPeer,
+            internalToken: env.INTERNAL_API_TOKEN,
+          },
+        }
+      : {}),
+    protectedHubReports: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: new ProtectedHubReportService(
+        new DrizzleProtectedHubReportRepository(db),
+        createHubProtectedTargetClient({
+          gatewayUrl: env.GATEWAY_URL,
+          secret: env.HELPDESK_HMAC_SECRET,
+          clock: now,
+        }),
+        now,
+        idGen,
+      ),
+    },
     env,
     logger,
     readiness,
@@ -320,6 +393,13 @@ export function createApplication(env: Env): Application {
     settings: {
       settings: settingsService,
       automation,
+      internalToken: env.INTERNAL_API_TOKEN,
+      requireStaffEnabled: env.REQUIRE_STAFF,
+    },
+    team: {
+      team: teamService,
+      weekly: weeklyReviewService,
+      hours: new TeamHoursService(new DrizzleTeamHoursRepository(db), teamRepo, now),
       internalToken: env.INTERNAL_API_TOKEN,
       requireStaffEnabled: env.REQUIRE_STAFF,
     },
@@ -359,6 +439,12 @@ export function createApplication(env: Env): Application {
         where status = 'sent' and sent_at < ${sentOutboxBefore}
       `
       await pruneAiData(gate, retentionNow, env.AI_RUN_RETENTION_DAYS)
+      // "Passar para" de itens antigos: a Caixa já ignora a passagem quando o item reabre; o que
+      // passou de um ano sai, para a tabela não crescer sem fim.
+      const assignmentsBefore = new Date(
+        retentionNow.getTime() - TEAM_ASSIGNMENT_RETENTION_DAYS * 24 * 60 * 60_000,
+      ).toISOString()
+      await gate`delete from helpdesk.team_item_assignments where assigned_at < ${assignmentsBefore}`
       if (staleStates.count > 0 || sentNotifications.count > 0) {
         logger.info('retention.pruned', {
           oauthStates: staleStates.count,

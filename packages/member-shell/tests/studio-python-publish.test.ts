@@ -1,6 +1,6 @@
 import { afterEach, expect, mock, spyOn, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { initialKidsJourneyPolicy, projectAdultJourney } from '@sistemazero/core/journey'
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import {
   PYTHON_MOLDA_SCENE_FEATURE,
@@ -16,7 +16,6 @@ import type {
 } from '@sistemazero/core/studio/runtime-authorization'
 import type { StudioProjectCapability } from '@sistemazero/core/studio/runtime-catalog'
 import sharp from 'sharp'
-import { KidsJourneyQueryService } from '../../members/src/application/kids-journey/kids-journey-query.service'
 import { AuthorizeFreeRuntimeService } from '../../members/src/application/studio/authorize-free-runtime.service'
 import { AuthorizeLessonRuntimeService } from '../../members/src/application/studio/authorize-lesson-runtime.service'
 import { AuthorizeLivePublicationRuntimeService } from '../../members/src/application/studio/authorize-live-publication-runtime.service'
@@ -24,7 +23,6 @@ import { AuthorizePublicRuntimeService } from '../../members/src/application/stu
 import { FreeStudioAccessService } from '../../members/src/application/studio/free-studio-access.service'
 import { InvalidContentCommandError } from '../../members/src/domain/course/course.errors'
 import { AccessDeniedError } from '../../members/src/domain/entitlement/entitlement.errors'
-import type { KidsJourneySnapshot } from '../../members/src/domain/ports/kids-journey-repository.port'
 import { createStudioAuthoringPolicy } from '../../members/src/domain/studio/authoring-policy'
 import { createStudioRuntimeHosts } from '../../members/src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../members/src/domain/studio/runtime-policy'
@@ -82,9 +80,10 @@ async function fixture(
     audience,
     userId,
     accountId: identity?.accountId ?? (audience === 'adult' ? userId : crypto.randomUUID()),
+    subjectKind: audience === 'kids' ? 'learner_profile' : 'adult_account',
     privileged: false,
     readOnly: false,
-  }
+  } satisfies Parameters<AuthorizeLessonRuntimeService['execute']>[0]
   const lessonId = crypto.randomUUID(),
     blockId = crypto.randomUUID(),
     workspaceId = crypto.randomUUID()
@@ -122,48 +121,33 @@ async function fixture(
     touches: [] as string[],
     postBodies: [] as Array<Record<string, unknown>>,
   }
-  // Admitted owner + published seed are shared by BFF and runtime authorization.
-  const kidsJourney = new KidsJourneyQueryService({
-    async readSnapshot(owners): Promise<KidsJourneySnapshot> {
-      return {
-        policy: {
-          phase: 'published',
-          version: 1,
-          policy: initialKidsJourneyPolicy(),
-          updatedAt: new Date(0),
-        },
-        catalog: [],
-        profiles: new Map(
-          owners
-            .filter((owner) => owner.userId === actor.userId && owner.accountId === actor.accountId)
-            .map((owner) => [
-              owner.userId,
-              {
-                ...owner,
-                registered: true,
-                milestones: [],
-                earned: {
-                  level: context === 'free' ? 'god' : 'noob',
-                  capabilities: [],
-                  courseAccess: { entry: [], expanded: [], reward: [] },
-                },
-              },
-            ]),
-        ),
-      }
-    },
+  // Trilhas por faixa (T8): as ferramentas da faixa, as mesmas no BFF e na autorização do runtime.
+  // A criança do Estúdio livre tem o Estúdio, a Ponte e o Pro; na aula, nenhuma ferramenta livre.
+  const kidsCapabilities: CreatorCapability[] =
+    context === 'free' ? ['studio', 'bridge', 'pro'] : []
+  const tools = (capabilities: readonly CreatorCapability[]) => ({
+    band: audience === 'adult' ? ('realizador' as const) : ('arquiteto' as const),
+    capabilities: [...capabilities],
+    upcoming: [],
+    catalog: 'earned' as const,
   })
+  const adultCapabilities: CreatorCapability[] = ['studio', 'bridge', 'pro']
+
   const free = new AuthorizeFreeRuntimeService(
     new FreeStudioAccessService(
       {
-        async execute() {
+        // A leitura qualificada (Multiplayer 5.1): o editor só lê o `access`.
+        async executeQualified() {
+          const ref = audience === 'adult' ? 'adult-estudio-completo' : 'estudio-completo'
           return {
-            grants: [],
-            communities: state.owned
-              ? [audience === 'adult' ? 'adult-estudio-completo' : 'estudio-completo']
-              : [],
-            hasMaster: false,
-            hasMasterKids: false,
+            access: {
+              grants: [],
+              communities: state.owned ? [ref] : [],
+              hasMaster: false,
+              hasMasterKids: false,
+            },
+            nextChangeAt: null,
+            coverage: state.owned ? { [ref]: null } : {},
           }
         },
       },
@@ -172,15 +156,9 @@ async function fixture(
           return { blocks: ['sz_py_pass'] }
         },
       },
-      kidsJourney,
       {
-        async get() {
-          return projectAdultJourney(
-            { schemaVersion: 1, stages: [] },
-            0,
-            [],
-            ['studio', 'bridge', 'pro'],
-          )
+        async capabilitiesOf(learner) {
+          return learner.kind === 'kids' ? kidsCapabilities : adultCapabilities
         },
       },
     ),
@@ -400,7 +378,9 @@ async function fixture(
       requireUploadSession: async () => ({
         id: actor.userId,
         role: 'student',
-        activeProfile: { accountId: actor.accountId },
+        ...(actor.subjectKind === 'learner_profile'
+          ? { activeProfile: { accountId: actor.accountId } }
+          : {}),
       }),
     },
     members: {
@@ -408,14 +388,7 @@ async function fixture(
         status: 200,
         body: {
           level: { slug: context === 'free' ? 'god' : 'noob' },
-          ...(audience === 'adult'
-            ? { journey: { capabilities: ['studio', 'bridge', 'pro'] } }
-            : {
-                kidsJourney: await kidsJourney.get({
-                  userId: actor.userId,
-                  accountId: actor.accountId,
-                }),
-              }),
+          tools: tools(audience === 'adult' ? adultCapabilities : kidsCapabilities),
         },
       }),
       checkStudioAccess: async () => ({
@@ -1515,3 +1488,29 @@ test('o pedido acima do teto do envio diz que o projeto ficou grande, nunca "ten
   expect(body.error.code).toBe('PROJECT_TOO_LARGE')
   expect(body.error.message).toContain('grande demais para publicar')
 })
+
+for (const context of ['free', 'lesson', 'live'] as const)
+  test(`${context}: a voz gravada da criança num projeto Python não é publicada (proteção do menor)`, async () => {
+    const f = await fixture('classic', context)
+    f.project.assets = [
+      {
+        id: 'fala-1',
+        name: 'fala-1',
+        kind: 'audio',
+        source: 'upload',
+        dataUrl: 'data:audio/mpeg;base64,CCCC',
+        proPath: 'assets/fala-1.mp3',
+        capture: 'microphone',
+      },
+    ]
+    const refused = await f.publish()
+    expect(refused.status).toBe(409)
+    expect((await refused.json()).error).toEqual({
+      code: 'STUDIO_RECORDED_VOICE',
+      message:
+        'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
+    })
+    expect(f.state.calls).not.toContain('promote-python')
+    expect(f.state.posts).toBe(0)
+    expect(f.publicObjects.size).toBe(0)
+  })

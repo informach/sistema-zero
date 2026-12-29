@@ -1,0 +1,1 @@
+[curious] O jogo pode desenhar a nave mesmo quando ela ainda não pode se mover?

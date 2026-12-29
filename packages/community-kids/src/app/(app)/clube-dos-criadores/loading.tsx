@@ -1,7 +1,6 @@
-import { KidsSpaceSkeleton } from '@/components/kids/kids-space-skeleton'
+import { PaginaChegando } from '@/components/kids/moldura/pagina-chegando'
 
-// Fallback de Suspense da rota: o MESMO esqueleto que o client mostra no fetch — assim
-// não pisca o esqueleto genérico (grade de cards) antes do esqueleto do fórum. Clube = fórum.
-export default function ClubeLoading() {
-  return <KidsSpaceSkeleton isWall={false} />
+/** A mesma espera das outras páginas; o Clube também a usa enquanto lê as conversas. */
+export default function Chegando() {
+  return <PaginaChegando />
 }

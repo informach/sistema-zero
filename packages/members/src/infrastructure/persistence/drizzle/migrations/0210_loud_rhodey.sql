@@ -1,0 +1,3 @@
+DROP INDEX "members"."certificates_issued_user_course_uq";--> statement-breakpoint
+CREATE UNIQUE INDEX "certificates_issued_native_subject_course_uq" ON "members"."certificates_issued" USING btree ("subject_kind","user_id","course_id") WHERE "members"."certificates_issued"."subject_kind" is not null;--> statement-breakpoint
+CREATE UNIQUE INDEX "certificates_issued_legacy_user_course_uq" ON "members"."certificates_issued" USING btree ("user_id","course_id") WHERE "members"."certificates_issued"."subject_kind" is null;

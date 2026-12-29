@@ -30,7 +30,7 @@ import {
 } from '../../core/project'
 import { shortcut } from '../../core/shortcuts'
 import { flattenCelsOrBlank } from '../../pixel/layers'
-import { paintBitmap } from '../../pixel/render'
+import { paintCharacter } from '../../pixel/render'
 import { VectorFrameSvg } from '../../vector/VectorFrameSvg'
 import { ToolButton } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
@@ -42,8 +42,11 @@ import { useActionShortcuts } from './useActionShortcuts'
 
 export function PreviewPlayer({
   disclosure,
+  title = COPY.animation.preview,
 }: {
   disclosure?: PanelDisclosure
+  /** O nome do painel (o Explorador chama a prévia de "Ver mexer"). */
+  title?: string
 } = {}): JSX.Element | null {
   const { session } = useEditorStores()
   const asset = useEditor((state) => state.asset)
@@ -99,7 +102,7 @@ export function PreviewPlayer({
     // Recolhido só existe a miniatura; aberto, só o canvas grande.
     const canvas = (collapsed ? miniCanvasRef : canvasRef).current
     if (canvas && shownBitmap && animated?.kind === 'pixel-sprite') {
-      paintBitmap(canvas, shownBitmap, resolveAssetPalette(animated))
+      return paintCharacter(canvas, shownBitmap, resolveAssetPalette(animated), animated.carinha)
     }
   }, [shownBitmap, animated, collapsed])
 
@@ -118,6 +121,7 @@ export function PreviewPlayer({
         />
       ) : (
         <VectorFrameSvg
+          face={animated.carinha}
           width={animated.frameWidth}
           height={animated.frameHeight}
           shapes={shownShapes ?? []}
@@ -129,7 +133,7 @@ export function PreviewPlayer({
 
   return (
     <Panel
-      title={COPY.animation.preview}
+      title={title}
       disclosure={disclosure}
       collapsedActions={mini}
       bodyClassName="flex flex-col items-center gap-2.5 px-2 py-3"
@@ -144,6 +148,7 @@ export function PreviewPlayer({
           />
         ) : (
           <VectorFrameSvg
+            face={animated.carinha}
             width={animated.frameWidth}
             height={animated.frameHeight}
             shapes={shownShapes ?? []}

@@ -7,6 +7,7 @@ import {
   hasPaintedPixel,
   normalizeRect,
   paintedBounds,
+  rotateFloatingInside,
   stampSelection,
 } from './selection'
 
@@ -85,5 +86,32 @@ describe('paintedBounds (Ctrl+A do pixel)', () => {
 
   it('pixel único nos cantos opostos cobre o desenho inteiro', () => {
     expect(paintedBounds(bmp(['1..', '...', '..1']))).toEqual({ x: 0, y: 0, width: 3, height: 3 })
+  })
+})
+
+describe('rotateFloatingInside (girar o pedaço escolhido)', () => {
+  it('gira um quarto de volta em volta do centro, trocando largura e altura', () => {
+    const piece = { bitmap: bmp(['12', '34', '56']), x: 3, y: 2 }
+    const out = rotateFloatingInside(piece, 10, 10)
+    expect(out).not.toBeNull()
+    expect(rows(out?.bitmap ?? bmp(['.']))).toEqual(['531', '642'])
+    // 2 x 3 vira 3 x 2, com o centro no mesmo lugar (arredondado para baixo).
+    expect(out?.x).toBe(2)
+    expect(out?.y).toBe(2)
+  })
+
+  it('fica preso dentro do quadro quando o giro passaria da borda', () => {
+    const piece = { bitmap: bmp(['1111']), x: 0, y: 0 }
+    const out = rotateFloatingInside(piece, 6, 6)
+    expect(out?.bitmap.width).toBe(1)
+    expect(out?.bitmap.height).toBe(4)
+    expect(out?.x).toBeGreaterThanOrEqual(0)
+    expect(out?.y).toBe(0)
+    const noCanto = rotateFloatingInside({ bitmap: bmp(['1111']), x: 2, y: 5 }, 6, 6)
+    expect(noCanto?.y).toBe(2)
+  })
+
+  it('não gira o pedaço que, girado, não cabe no quadro', () => {
+    expect(rotateFloatingInside({ bitmap: bmp(['1111']), x: 0, y: 0 }, 4, 2)).toBeNull()
   })
 })

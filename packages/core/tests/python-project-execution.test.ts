@@ -316,3 +316,96 @@ test('unsupported JavaScript semantics and excessive objective budgets are rejec
     ),
   ).rejects.toThrow()
 })
+
+test('o Python devolve o valor FINAL observado (coluna "Aconteceu"), nunca o esperado', async () => {
+  const pontos: PythonProjectExecutionObjective = {
+    id: 'pontos',
+    rule: {
+      type: 'behavior',
+      steps: [],
+      expect: { target: { kind: 'value', path: 'pontos' }, compare: 'equals', value: 10 },
+    },
+  }
+  const posicao: PythonProjectExecutionObjective = {
+    id: 'mochila',
+    rule: {
+      type: 'behavior',
+      steps: [],
+      expect: { target: { kind: 'value', path: 'mochila' }, compare: 'equals', value: 'chave' },
+    },
+  }
+  const plan = await preparePythonProjectExecution(identity(), [
+    consoleObjective(),
+    pontos,
+    posicao,
+    functionObjective(),
+  ])
+  const longo = `Olá   ${'a'.repeat(200)}`
+  const julgado = judgePythonProjectExecution(plan, {
+    version: 1,
+    identity: plan.identity,
+    observations: [
+      { id: 'mensagem', type: 'behavior', final: { found: true, value: longo } },
+      {
+        id: 'pontos',
+        type: 'behavior',
+        initial: { found: true, value: 0 },
+        final: { found: true, value: 7 },
+      },
+      { id: 'mochila', type: 'behavior', final: { found: true, value: ['pedra', 'mapa'] } },
+      {
+        id: 'calculo',
+        type: 'functionReturns',
+        cases: [
+          { ok: true, value: 5 },
+          { ok: true, value: 0 },
+        ],
+      },
+    ],
+  })
+  // Errado ou certo, o que aparece é o que o programa mostrou: 7, e não o 10 esperado.
+  expect(julgado.map(({ id, passed, observado }) => ({ id, passed, observado }))).toEqual([
+    { id: 'mensagem', passed: false, observado: `Olá ${'a'.repeat(75)}…` },
+    { id: 'pontos', passed: false, observado: '7' },
+    { id: 'mochila', passed: false, observado: '["pedra","mapa"]' },
+    // O retorno de função não lê um valor final: sem `observado`, como no JavaScript.
+    { id: 'calculo', passed: true, observado: undefined },
+  ])
+  expect(julgado[0]!.observado!.length).toBe(80)
+  // O `detail` (só da equipe) leva o esperado; o `observado`, que vai à criança, nunca.
+  const observados = julgado.map((item) => item.observado ?? '').join('|')
+  for (const esperado of ['resultado esperado privado', '10', 'chave'])
+    expect(observados.includes(esperado)).toBe(false)
+  expect(Object.hasOwn(julgado[3]!, 'observado')).toBe(false)
+
+  // Com erro do programa o objetivo falha, e o valor lido no fim continua sendo o observado.
+  const comErro = judgePythonProjectExecution(plan, {
+    version: 1,
+    identity: plan.identity,
+    observations: [
+      {
+        id: 'mensagem',
+        type: 'behavior',
+        final: { found: true, value: 'oi' },
+        errors: ['ValueError'],
+      },
+      { id: 'pontos', type: 'behavior', final: { found: false } },
+      { id: 'mochila', type: 'behavior', final: { found: true, value: 'chave' } },
+      {
+        id: 'calculo',
+        type: 'functionReturns',
+        cases: [
+          { ok: true, value: 5 },
+          { ok: true, value: 0 },
+        ],
+      },
+    ],
+  })
+  expect(comErro.map(({ passed, observado }) => ({ passed, observado }))).toEqual([
+    { passed: false, observado: 'oi' },
+    // Valor não encontrado: nada para mostrar.
+    { passed: false, observado: undefined },
+    { passed: true, observado: 'chave' },
+    { passed: true, observado: undefined },
+  ])
+})

@@ -48,7 +48,13 @@ test('canonical course identity: owned course exposes the same ID for requiremen
   })
 })
 
-test('canonical course grouping: trusted own-account preview transports the same published tierAccess rules without rank', async () => {
+// Replaced on 03/12/2026 (G3, native own gamification): `/gamification/me` no longer carries a
+// team `kidsPreview`. A regular team session on the Kids showcase keeps its factual ADULT
+// gamification, and the role written in the JWT header grants neither a preview nor a virtual
+// balance (only the current Auth role does; see kids-journey-gamification.test.ts). The published
+// tierAccess rules without rank are served by the dedicated team route, covered in
+// tests/unit/kids-journey-staff-preview.test.ts.
+test('canonical course grouping: a team role header alone gets the factual adult gamification, never a Kids preview, rank or virtual balance', async () => {
   const ctx = buildApp(),
     userId = randomUUID()
   const response = await ctx.app.handle(
@@ -62,7 +68,10 @@ test('canonical course grouping: trusted own-account preview transports the same
   )
   expect(response.status).toBe(200)
   const body = await response.json()
-  expect(body.level).toBeNull()
-  expect(body.kidsPreview).toHaveProperty('tierAccess', ctx.kidsJourneySnapshots.policy.tierAccess)
-  expect(body.kidsPreview).not.toHaveProperty('earned')
+  expect(body).not.toHaveProperty('kidsPreview')
+  expect(body).not.toHaveProperty('kidsJourney')
+  expect(body).not.toHaveProperty('ranking')
+  expect(body.xp).toBe(0)
+  expect(body.coins).toEqual({ balance: 0 })
+  expect(JSON.stringify(body)).not.toContain('tierAccess')
 })

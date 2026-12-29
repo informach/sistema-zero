@@ -9,7 +9,9 @@ import type { AutomationRepository } from '../../domain/ports/automation-reposit
 import {
   AUTOMATION_PROMPT_VERSION,
   automationPolicyHash,
+  type ModelSource,
   pilotEvaluationValid,
+  resolveModel,
 } from '../../domain/ticket/automation'
 import type { Actor } from '../actor'
 import { toTicketView } from '../views'
@@ -50,9 +52,12 @@ export const EvaluationInputSchema = z
 export class AutomationService {
   constructor(
     readonly repo: AutomationRepository,
-    private readonly model: string | null,
+    private readonly modelSource: ModelSource,
     private readonly now: () => Date,
   ) {}
+  private currentModel(): string | null {
+    return resolveModel(this.modelSource)
+  }
   private admin(actor: Actor) {
     if (actor.status !== 'active' || !['admin', 'superadmin'].includes(actor.role ?? ''))
       throw new ForbiddenError('Política de automação exige administrador')
@@ -64,7 +69,7 @@ export class AutomationService {
       ...view,
       evaluationContext: {
         policyHash: automationPolicyHash(view.policy),
-        model: this.model,
+        model: this.currentModel(),
         promptVersion: AUTOMATION_PROMPT_VERSION,
         indexVersion: KNOWLEDGE_INDEX_VERSION,
       },
@@ -108,7 +113,7 @@ export class AutomationService {
     const policy: AutomationPolicy = parsed.data
     if (policy.mode !== 'off') {
       if (
-        !this.model ||
+        !this.currentModel() ||
         !policy.categories.length ||
         policy.cohortPercent === 0 ||
         policy.attemptReserveMicros <= 0 ||
@@ -121,7 +126,7 @@ export class AutomationService {
         const report = (await this.repo.evaluations()).find(
           (item) => item.id === policy.evaluationId,
         )
-        if (!pilotEvaluationValid(report, this.model, this.now(), policy))
+        if (!pilotEvaluationValid(report, this.currentModel(), this.now(), policy))
           throw new AutomationPolicyInvalidError(
             'Piloto exige avaliação atual do modelo e prompt, 100 respostas revisadas, 95% de qualidade, 90% de recuperação, zero erro crítico e p95 até 30s',
           )

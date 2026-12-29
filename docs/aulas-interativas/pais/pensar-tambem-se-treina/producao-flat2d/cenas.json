@@ -1,0 +1,5073 @@
+{
+  "curso": "pensar-tambem-se-treina",
+  "versao": 1,
+  "clipes": [
+    {
+      "clipe": "video-a1-abertura",
+      "aula": 1,
+      "titulo": "Boas-vindas: uma semana na nossa casa",
+      "duracaoEstimadaS": 192,
+      "elenco": ["helena", "zappy", "julio", "debinha-crianca", "dede-inventor"],
+      "cenario": "sala-de-jantar",
+      "objetos": [
+        "abertura-curso",
+        "desenho-observar",
+        "desenho-experimentar",
+        "desenho-plano",
+        "mesa-com-pratos",
+        "relogio-de-parede",
+        "folha-pedido-cinco-linhas",
+        "caderno-debinha",
+        "figurinhas",
+        "brinquedo-vitrine",
+        "balao-vazio",
+        "cadeira",
+        "papel-que-cobre",
+        "ciclo-quatro-passos"
+      ],
+      "planos": [
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Em oito aulas, você vai observar uma cena sem pôr rótulo,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Primeiro você assiste,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Neste curso, eu converso com você como mãe.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Ele abriu o caderno,",
+          "plano": "proximo",
+          "alvo": "folha-pedido-cinco-linhas"
+        },
+        {
+          "ancora": "No mesmo dia, a Debinha estava fazendo a lição de matemática.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E no sábado a Debinha ganhou a mesada.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Talvez você tenha reconhecido alguma dessas cenas na sua casa.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O Júlio puxou uma cadeira",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Tinha cinco coisas ali, todas parecendo urgentes.",
+          "plano": "detalhe",
+          "alvo": "folha-pedido-cinco-linhas"
+        },
+        {
+          "ancora": "Quando eu cobri quatro linhas com um papel,",
+          "plano": "detalhe",
+          "alvo": "papel-que-cobre"
+        },
+        {
+          "ancora": "Escolher uma ação, tentar, ver o que aconteceu e ajustar o jeito de fazer.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Dá para começar com qualquer idade.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Ele é para quando a tarefa trava antes de começar,",
+          "alvo": "abertura-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Atrás de Helena, três desenhos pequenos acendem um por vez, presos às palavras: uma folha em branco, um problema com um ponto de interrogação e um cofrinho vazio"
+        },
+        {
+          "ancora": "Ele é para quando a tarefa trava antes de começar,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O plano abre. O Zappy entra voando, aceso, e pousa no canto direito, longe dos desenhos"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Eu acompanho as crianças nas atividades, e hoje vim aprender junto.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Eu acompanho as crianças nas atividades, e hoje vim aprender junto.",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Em oito aulas, você vai observar uma cena sem pôr rótulo,",
+          "alvo": "desenho-observar",
+          "mecanismo": "aparecer",
+          "detalhe": "Três quadros entram um por vez, cada um na sua frase: uma lupa sobre uma cena da casa, duas mãos (de adulto e de criança) montando peças e uma folha com uma semana desenhada. Nenhum mostra resposta"
+        },
+        {
+          "ancora": "Em oito aulas, você vai observar uma cena sem pôr rótulo,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Primeiro você assiste,",
+          "alvo": "desenho-plano",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "Os três quadros se juntam atrás de Helena e ficam parados"
+        },
+        {
+          "ancora": "Primeiro você assiste,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura-curso",
+          "mecanismo": "mover",
+          "detalhe": "A abertura sai por fusão, e o Zappy acena e voa para fora do quadro"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Neste curso, eu converso com você como mãe.",
+          "alvo": "mesa-com-pratos",
+          "mecanismo": "aparecer",
+          "detalhe": "Fusão para a sala de jantar, à noite: a mesa com os pratos, o relógio na parede e Helena ao lado da mesa, como mãe"
+        },
+        {
+          "ancora": "Neste curso, eu converso com você como mãe.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "comigo, com o Júlio, com a Debinha,",
+          "alvo": "julio",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio, Debinha e Dedé entram, cada um quando é nomeado, e ficam em volta da mesa"
+        },
+        {
+          "ancora": "comigo, com o Júlio, com a Debinha,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "comigo, com o Júlio, com a Debinha,",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "comigo, com o Júlio, com a Debinha,",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "comigo, com o Júlio, com a Debinha,",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Júlio estava recolhendo os pratos",
+          "alvo": "relogio-de-parede",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio empilha os pratos; à mesa, Dedé leva a mão à cabeça e olha o relógio"
+        },
+        {
+          "ancora": "O Júlio estava recolhendo os pratos",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Júlio estava recolhendo os pratos",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Júlio estava recolhendo os pratos",
+          "alvo": "dede-inventor",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "Ele abriu o caderno,",
+          "alvo": "folha-pedido-cinco-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Próximo da mesa: o caderno aberto do Dedé com a folha em branco e, ao lado, o pedido da professora com cinco linhas do mesmo peso"
+        },
+        {
+          "ancora": "Ele abriu o caderno,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Ele abriu o caderno,",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "No mesmo dia, a Debinha estava fazendo a lição de matemática.",
+          "alvo": "caderno-debinha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Corte para a mesa de estudos: Debinha lê o problema, fecha o caderno e cruza os braços"
+        },
+        {
+          "ancora": "No mesmo dia, a Debinha estava fazendo a lição de matemática.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "No mesmo dia, a Debinha estava fazendo a lição de matemática.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "E no sábado a Debinha ganhou a mesada.",
+          "alvo": "figurinhas",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Dois quadros lado a lado: no sábado, Debinha com um monte de figurinhas e o cofrinho vazio; na quarta, ela diante do brinquedo na vitrine, triste"
+        },
+        {
+          "ancora": "E no sábado a Debinha ganhou a mesada.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E no sábado a Debinha ganhou a mesada.",
+          "alvo": "debinha-crianca",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "Talvez você tenha reconhecido alguma dessas cenas na sua casa.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Se você pudesse voltar a uma dessas cenas, que pergunta faria à criança?",
+          "alvo": "balao-vazio",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Os três quadros das cenas parados lado a lado; um balão vazio pulsa ao lado de Helena"
+        },
+        {
+          "ancora": "Se você pudesse voltar a uma dessas cenas, que pergunta faria à criança?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "O Júlio puxou uma cadeira",
+          "alvo": "cadeira",
+          "mecanismo": "mover",
+          "detalhe": "Júlio puxa uma cadeira para perto do Dedé; Helena senta do outro lado"
+        },
+        {
+          "ancora": "O Júlio puxou uma cadeira",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Júlio puxou uma cadeira",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Júlio puxou uma cadeira",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Tinha cinco coisas ali, todas parecendo urgentes.",
+          "alvo": "folha-pedido-cinco-linhas",
+          "mecanismo": "contar",
+          "detalhe": "Detalhe da folha: as cinco linhas acendem uma a uma, cada uma com um pontinho de urgência. Câmera parada"
+        },
+        {
+          "ancora": "Tinha cinco coisas ali, todas parecendo urgentes.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quando eu cobri quatro linhas com um papel,",
+          "alvo": "papel-que-cobre",
+          "mecanismo": "mover",
+          "detalhe": "Um papel desliza e cobre quatro linhas; só a primeira fica legível. Tudo para por 2 s"
+        },
+        {
+          "ancora": "Quando eu cobri quatro linhas com um papel,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Escolher uma ação, tentar, ver o que aconteceu e ajustar o jeito de fazer.",
+          "alvo": "ciclo-quatro-passos",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "No quadro de ideias, um ciclo de quatro passos se desenha seta por seta: escolher, tentar, ver, ajustar"
+        },
+        {
+          "ancora": "Escolher uma ação, tentar, ver o que aconteceu e ajustar o jeito de fazer.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Dá para começar com qualquer idade.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos entender por que vale a pena?",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "Helena em plano médio na sala, com a folha do Dedé coberta pelo papel na mesa ao fundo e só a primeira linha legível"
+    },
+    {
+      "clipe": "video-a1-por-que",
+      "aula": 1,
+      "titulo": "Por que vale a pena",
+      "duracaoEstimadaS": 168,
+      "elenco": ["helena"],
+      "cenario": "quadro-de-ideias",
+      "objetos": [
+        "duas-perguntas",
+        "mapa-nova-zelandia",
+        "linha-do-tempo-coorte",
+        "cartao-acompanhar",
+        "cartao-sortear",
+        "pacote-quatro-lapis",
+        "pacote-seis-lapis",
+        "preco-por-lapis",
+        "barras-pisa",
+        "nota-dez-reais"
+      ],
+      "planos": [
+        {
+          "ancora": "Vale a pena dedicar tempo a isso?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Na Nova Zelândia,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "desde que elas nasceram até os trinta e dois anos.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Nos dois, cada lápis custa dois reais.",
+          "plano": "detalhe",
+          "alvo": "preco-por-lapis"
+        },
+        {
+          "ancora": "Usar matemática em situações assim faz parte de uma avaliação internacional, o Pisa.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Para saber o que o seu filho já aprendeu,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Você só tem dez reais e precisa de quatro lápis.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Na próxima parte,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Vale a pena dedicar tempo a isso?",
+          "alvo": "duas-perguntas",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena no quadro de ideias; duas perguntas entram como cartões, uma de cada lado: o depois e o hoje"
+        },
+        {
+          "ancora": "Vale a pena dedicar tempo a isso?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na Nova Zelândia,",
+          "alvo": "mapa-nova-zelandia",
+          "mecanismo": "aparecer",
+          "detalhe": "Um mapa simples localiza a Nova Zelândia; um ponto marca a cidade de Dunedin"
+        },
+        {
+          "ancora": "Na Nova Zelândia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "desde que elas nasceram até os trinta e dois anos.",
+          "alvo": "linha-do-tempo-coorte",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma linha do tempo vai do berço aos 32 anos; um grupo de figuras sem rosto avança junto por ela"
+        },
+        {
+          "ancora": "desde que elas nasceram até os trinta e dois anos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na vida adulta,",
+          "alvo": "linha-do-tempo-coorte",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "No fim da linha aparecem dois ícones, sem números: um coração (saúde) e um cofrinho (organização financeira)"
+        },
+        {
+          "ancora": "Na vida adulta,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora olha a diferença.",
+          "alvo": "cartao-sortear",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Dois cartões lado a lado: Acompanhar (um binóculo) e Sortear (um dado). O do sorteio fica riscado: não foi feito"
+        },
+        {
+          "ancora": "Agora olha a diferença.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se eu disser que um pacote com quatro lápis custa oito reais",
+          "alvo": "pacote-quatro-lapis",
+          "mecanismo": "aparecer",
+          "detalhe": "Os dois pacotes entram lado a lado: 4 lápis por R$ 8 e 6 lápis por R$ 12. Câmera parada"
+        },
+        {
+          "ancora": "Se eu disser que um pacote com quatro lápis custa oito reais",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "qual sai mais barato por lápis?",
+          "alvo": "preco-por-lapis",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Embaixo de cada pacote, um lugar vazio para o preço de um lápis pulsa"
+        },
+        {
+          "ancora": "qual sai mais barato por lápis?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 6
+        },
+        {
+          "ancora": "Nos dois, cada lápis custa dois reais.",
+          "alvo": "preco-por-lapis",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os dois lugares mostram R$ 2 e ficam parados 2 s"
+        },
+        {
+          "ancora": "Nos dois, cada lápis custa dois reais.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Usar matemática em situações assim faz parte de uma avaliação internacional, o Pisa.",
+          "alvo": "barras-pisa",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Duas barras na mesma escala, com o rótulo abaixo do nível 2: Brasil 72% e média da OCDE 35%. Fonte OCDE no canto. Câmera parada"
+        },
+        {
+          "ancora": "Usar matemática em situações assim faz parte de uma avaliação internacional, o Pisa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Para saber o que o seu filho já aprendeu,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Você só tem dez reais e precisa de quatro lápis.",
+          "alvo": "nota-dez-reais",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma nota de R$ 10 aparece embaixo dos dois pacotes; os preços continuam à vista"
+        },
+        {
+          "ancora": "Você só tem dez reais e precisa de quatro lápis.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Qual pacote leva?",
+          "alvo": "nota-dez-reais",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um lugar vazio pulsa ao lado da nota"
+        },
+        {
+          "ancora": "Qual pacote leva?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 5
+        },
+        {
+          "ancora": "O de oito.",
+          "alvo": "pacote-quatro-lapis",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O pacote de 4 lápis ganha um contorno; o de 6 fica apagado, ao lado da nota"
+        },
+        {
+          "ancora": "O de oito.",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na próxima parte,",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "Os dois pacotes de lápis parados, com a nota de dez reais embaixo e o pacote de quatro marcado; Helena convida para a próxima parte"
+    },
+    {
+      "clipe": "video-a1-treino",
+      "aula": 1,
+      "titulo": "Treino é treino",
+      "duracaoEstimadaS": 151,
+      "elenco": ["helena", "dede-inventor"],
+      "cenario": "campo-de-futebol",
+      "objetos": [
+        "figurante-crianca-futebol",
+        "cones",
+        "trave",
+        "folha-pedido-cinco-linhas",
+        "cartoes-programas",
+        "jogo-memoria-e-livro",
+        "tres-perguntas-treino",
+        "caderno-registro",
+        "apostila-icone"
+      ],
+      "planos": [
+        {
+          "ancora": "Pensa numa criança que faz aula de futebol.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Um passe é uma boa razão para treinar,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Agora pensa na folha do trabalho do Dedé.",
+          "plano": "proximo",
+          "alvo": "folha-pedido-cinco-linhas"
+        },
+        {
+          "ancora": "Pesquisadores reuniram estudos",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Esta semana, peça licença para observar",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Que momento da sua semana você vai observar primeiro?",
+          "plano": "proximo",
+          "alvo": "caderno-registro"
+        },
+        {
+          "ancora": "Guarde as anotações com vocês.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Pensa numa criança que faz aula de futebol.",
+          "alvo": "figurante-crianca-futebol",
+          "mecanismo": "aparecer",
+          "detalhe": "Campinho de bairro: uma criança faz passes entre cones; Helena num canto, como narradora"
+        },
+        {
+          "ancora": "Pensa numa criança que faz aula de futebol.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Alguém acha estranho ela precisar treinar?",
+          "alvo": "cones",
+          "mecanismo": "trajeto",
+          "detalhe": "A bola passa entre os cones e chega ao pé de uma colega; a trave fica ao fundo, sem gol"
+        },
+        {
+          "ancora": "Alguém acha estranho ela precisar treinar?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Um passe é uma boa razão para treinar,",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora pensa na folha do trabalho do Dedé.",
+          "alvo": "folha-pedido-cinco-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé com a folha do pedido, o papel cobrindo quatro linhas, aparece ao lado de Helena"
+        },
+        {
+          "ancora": "Agora pensa na folha do trabalho do Dedé.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora pensa na folha do trabalho do Dedé.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Pesquisadores reuniram estudos",
+          "alvo": "cartoes-programas",
+          "mecanismo": "aparecer",
+          "detalhe": "No quadro de ideias, três cartões entram um por vez: escola, família e outros lugares; em parte deles, uma seta curta para cima, de tamanhos diferentes"
+        },
+        {
+          "ancora": "Pesquisadores reuniram estudos",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Em estudos de treino de memória,",
+          "alvo": "jogo-memoria-e-livro",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Um jogo de memória à esquerda e um livro à direita, sem seta entre eles"
+        },
+        {
+          "ancora": "Em estudos de treino de memória,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quando alguém oferecer um treino,",
+          "alvo": "tres-perguntas-treino",
+          "mecanismo": "contar",
+          "detalhe": "Três perguntas viram ícones, uma por vez: o que melhorou (uma seta), comparado com quê (uma balança), conferido depois (um calendário)"
+        },
+        {
+          "ancora": "Quando alguém oferecer um treino,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Esta semana, peça licença para observar",
+          "alvo": "caderno-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena com um caderno de registro aberto: três linhas vazias, a primeira com uma estrela para a cena que correu bem"
+        },
+        {
+          "ancora": "Esta semana, peça licença para observar",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Que momento da sua semana você vai observar primeiro?",
+          "alvo": "caderno-registro",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A primeira linha do caderno pulsa, vazia"
+        },
+        {
+          "ancora": "Que momento da sua semana você vai observar primeiro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Guarde as anotações com vocês.",
+          "alvo": "apostila-icone",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena fecha o caderno; ao lado, o ícone da apostila nos materiais"
+        },
+        {
+          "ancora": "Guarde as anotações com vocês.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na próxima aula,",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "O caderno de registro aberto ao lado de Helena, com a primeira linha vazia e marcada com uma estrela"
+    },
+    {
+      "clipe": "video-a2-base",
+      "aula": 2,
+      "titulo": "A base",
+      "duracaoEstimadaS": 144,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "quadro-de-ideias",
+      "objetos": [
+        "caderno-registro",
+        "tres-funcoes",
+        "sala-de-aula",
+        "conta-com-reserva",
+        "roupas-separadas",
+        "tres-frutas"
+      ],
+      "planos": [
+        {
+          "ancora": "Pegue uma cena da semana.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Vamos usar um mapa",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A primeira é o controle inibitório.",
+          "plano": "detalhe",
+          "alvo": "tres-funcoes"
+        },
+        {
+          "ancora": "A Debinha está doida para responder",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Em outra ocasião, a Debinha interrompe.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "A segunda é guardar uma informação enquanto usa outra.",
+          "plano": "detalhe",
+          "alvo": "tres-funcoes"
+        },
+        {
+          "ancora": "numa conta de cabeça,",
+          "plano": "detalhe",
+          "alvo": "conta-com-reserva"
+        },
+        {
+          "ancora": "A terceira é a flexibilidade cognitiva.",
+          "plano": "detalhe",
+          "alvo": "tres-funcoes"
+        },
+        {
+          "ancora": "dá para praticar separando roupas por cor",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Pense em três frutas.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Você guardou uma lista, mudou a tarefa",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Essa brincadeira não mede a capacidade de ninguém.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Pegue uma cena da semana.",
+          "alvo": "caderno-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena no quadro de ideias; ao lado, o caderno de registro da aula 1 com uma linha preenchida por traços, sem texto legível"
+        },
+        {
+          "ancora": "Pegue uma cena da semana.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Vamos usar um mapa",
+          "alvo": "tres-funcoes",
+          "mecanismo": "aparecer",
+          "detalhe": "Um mapa simples com três casas vazias na base, ainda sem nomes"
+        },
+        {
+          "ancora": "Vamos usar um mapa",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A primeira é o controle inibitório.",
+          "alvo": "tres-funcoes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A primeira casa acende com uma mão aberta em sinal de pare e o rótulo Pausar"
+        },
+        {
+          "ancora": "A primeira é o controle inibitório.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha está doida para responder",
+          "alvo": "sala-de-aula",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de aula desenhada: Debinha de braço levantado espera a colega terminar"
+        },
+        {
+          "ancora": "A Debinha está doida para responder",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha está doida para responder",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Em outra ocasião, a Debinha interrompe.",
+          "alvo": "sala-de-aula",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "A mesma sala em outro dia, lado a lado: agora Debinha fala por cima da colega. Nenhum quadro é marcado como certo ou errado"
+        },
+        {
+          "ancora": "Em outra ocasião, a Debinha interrompe.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Em outra ocasião, a Debinha interrompe.",
+          "alvo": "debinha-crianca",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "A segunda é guardar uma informação enquanto usa outra.",
+          "alvo": "tres-funcoes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A segunda casa acende com um bilhete preso e o rótulo Guardar e usar"
+        },
+        {
+          "ancora": "A segunda é guardar uma informação enquanto usa outra.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "numa conta de cabeça,",
+          "alvo": "conta-com-reserva",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma conta armada com o vai um pequeno sobre a coluna; o 1 pisca enquanto a próxima coluna soma"
+        },
+        {
+          "ancora": "numa conta de cabeça,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A terceira é a flexibilidade cognitiva.",
+          "alvo": "tres-funcoes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A terceira casa acende com uma placa de desvio e o rótulo Mudar o caminho"
+        },
+        {
+          "ancora": "A terceira é a flexibilidade cognitiva.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "dá para praticar separando roupas por cor",
+          "alvo": "roupas-separadas",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "Roupas em montes por cor; os montes se desfazem e se refazem por tipo de peça"
+        },
+        {
+          "ancora": "dá para praticar separando roupas por cor",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pense em três frutas.",
+          "alvo": "tres-frutas",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Três lugares vazios em forma de fruta pulsam ao lado de Helena"
+        },
+        {
+          "ancora": "Pense em três frutas.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Agora diga só as que você descasca antes de comer.",
+          "alvo": "tres-frutas",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Uma faquinha de descascar aparece acima dos três lugares, ainda vazios"
+        },
+        {
+          "ancora": "Agora diga só as que você descasca antes de comer.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Você guardou uma lista, mudou a tarefa",
+          "alvo": "tres-funcoes",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "As três casas do mapa acendem juntas, ligadas por um contorno"
+        },
+        {
+          "ancora": "Você guardou uma lista, mudou a tarefa",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Essa brincadeira não mede a capacidade de ninguém.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "O mapa com as três casas acesas e ligadas, parado ao lado de Helena"
+    },
+    {
+      "clipe": "video-a2-em-cima",
+      "aula": 2,
+      "titulo": "O que se constrói em cima",
+      "duracaoEstimadaS": 140,
+      "elenco": ["helena", "dede-inventor"],
+      "cenario": "quadro-de-ideias",
+      "objetos": [
+        "mapa-andar-de-cima",
+        "folha-pedido-cinco-linhas",
+        "balanca-vazia",
+        "lista-a-vista",
+        "blocos-de-montar",
+        "ponte-de-blocos",
+        "seis-habilidades",
+        "cartao-familia-ficticio",
+        "plano-no-papel"
+      ],
+      "planos": [
+        {
+          "ancora": "Em cima dessa base,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Para fazer o trabalho, o Dedé precisa saber o que a professora pediu,",
+          "plano": "proximo",
+          "alvo": "folha-pedido-cinco-linhas"
+        },
+        {
+          "ancora": "No caso dele, o que você acha que pesa mais",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Pensa nos blocos de montar.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Sem o manual,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Monte uma ponte pelo manual",
+          "plano": "detalhe",
+          "alvo": "ponte-de-blocos"
+        },
+        {
+          "ancora": "Na plataforma, a gente organiza esse treino em seis habilidades.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Na área da família, quando há registros disponíveis,",
+          "plano": "proximo",
+          "alvo": "cartao-familia-ficticio"
+        },
+        {
+          "ancora": "Não dizem quanta ajuda ele recebeu.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora fica uma pergunta:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Em cima dessa base,",
+          "alvo": "mapa-andar-de-cima",
+          "mecanismo": "aparecer",
+          "detalhe": "Sobre as três casas do mapa, um andar de cima aparece com três janelas: raciocinar, resolver problemas e planejar"
+        },
+        {
+          "ancora": "Em cima dessa base,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Para fazer o trabalho, o Dedé precisa saber o que a professora pediu,",
+          "alvo": "folha-pedido-cinco-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé com a folha do pedido; três ícones aparecem sobre ele: o pedido, o assunto (um planeta) e as etapas (degraus)"
+        },
+        {
+          "ancora": "Para fazer o trabalho, o Dedé precisa saber o que a professora pediu,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Para fazer o trabalho, o Dedé precisa saber o que a professora pediu,",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "No caso dele, o que você acha que pesa mais",
+          "alvo": "balanca-vazia",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O planeta e os degraus ficam nos pratos de uma balança vazia, que pulsa sem pender"
+        },
+        {
+          "ancora": "No caso dele, o que você acha que pesa mais",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Se ele ainda não entendeu o que é uma órbita, vale ensinar.",
+          "alvo": "lista-a-vista",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Dois caminhos lado a lado: à esquerda, Helena desenha uma órbita; à direita, uma lista de etapas presa à vista na parede"
+        },
+        {
+          "ancora": "Se ele ainda não entendeu o que é uma órbita, vale ensinar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pensa nos blocos de montar.",
+          "alvo": "blocos-de-montar",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma mesa com blocos de montar e um manual aberto ao lado"
+        },
+        {
+          "ancora": "Pensa nos blocos de montar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Sem o manual,",
+          "alvo": "blocos-de-montar",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: com o manual, as peças conferidas uma a uma; sem o manual, os blocos viram uma fazenda com um cavalo improvisado"
+        },
+        {
+          "ancora": "Sem o manual,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Monte uma ponte pelo manual",
+          "alvo": "ponte-de-blocos",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma ponte estreita de blocos; um caminhão maior para diante dela, e a ponte fica como está"
+        },
+        {
+          "ancora": "Monte uma ponte pelo manual",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na plataforma, a gente organiza esse treino em seis habilidades.",
+          "alvo": "seis-habilidades",
+          "mecanismo": "contar",
+          "detalhe": "Seis ícones acendem um por vez, cada um na sua palavra: planejar, dividir, passos, testar, persistir, criar e mostrar"
+        },
+        {
+          "ancora": "Na plataforma, a gente organiza esse treino em seis habilidades.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na área da família, quando há registros disponíveis,",
+          "alvo": "cartao-familia-ficticio",
+          "mecanismo": "aparecer",
+          "detalhe": "Captura real do cartão do mês no Família, com dados fictícios, se disponível; senão, o cartão desenhado com o número 10 e o ícone de planejar"
+        },
+        {
+          "ancora": "Na área da família, quando há registros disponíveis,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Não dizem quanta ajuda ele recebeu.",
+          "alvo": "plano-no-papel",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Ao lado do cartão, um plano no papel que o cartão não mostra e a mão de um adulto ajudando, com um ponto de interrogação"
+        },
+        {
+          "ancora": "Não dizem quanta ajuda ele recebeu.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora fica uma pergunta:",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "As seis habilidades paradas ao lado de Helena, com o cartão do mês e o plano no papel ao fundo"
+    },
+    {
+      "clipe": "video-a2-obra",
+      "aula": 2,
+      "titulo": "Um cérebro em obra",
+      "duracaoEstimadaS": 134,
+      "elenco": ["helena", "dede-inventor", "debinha-crianca"],
+      "cenario": "quadro-de-ideias",
+      "objetos": [
+        "curva-media",
+        "partida-e-seminario",
+        "tres-mochilas",
+        "caderno-registro",
+        "dois-baloes-vazios",
+        "caderno-debinha",
+        "escola-e-saude"
+      ],
+      "planos": [
+        {
+          "ancora": "O cérebro muda ao longo da infância e da adolescência.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Mas uma curva que reúne tanta gente não é um calendário para o Dedé.",
+          "plano": "detalhe",
+          "alvo": "curva-media"
+        },
+        {
+          "ancora": "Ele pode organizar uma partida com os amigos sem ajuda",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Comece por algo possível.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Agora olhe para as anotações.",
+          "plano": "proximo",
+          "alvo": "caderno-registro"
+        },
+        {
+          "ancora": "Na cena que você anotou, quais seriam duas explicações possíveis?",
+          "plano": "proximo",
+          "alvo": "dois-baloes-vazios"
+        },
+        {
+          "ancora": "Por exemplo, a Debinha fechou o caderno.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se a dificuldade se repete,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Esse mapa é uma ajuda para conversar, não um diagnóstico.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O cérebro muda ao longo da infância e da adolescência.",
+          "alvo": "curva-media",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Uma curva média sobe da infância à adolescência, desenhada aos poucos, com uma nuvem de pontos em volta"
+        },
+        {
+          "ancora": "O cérebro muda ao longo da infância e da adolescência.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Mas uma curva que reúne tanta gente não é um calendário para o Dedé.",
+          "alvo": "curva-media",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um ponto do Dedé aparece longe da curva, que fica clara e sem datas"
+        },
+        {
+          "ancora": "Mas uma curva que reúne tanta gente não é um calendário para o Dedé.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Ele pode organizar uma partida com os amigos sem ajuda",
+          "alvo": "partida-e-seminario",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: Dedé organiza a partida com os amigos, confiante; Dedé diante do primeiro seminário, com um roteiro na mão"
+        },
+        {
+          "ancora": "Ele pode organizar uma partida com os amigos sem ajuda",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Ele pode organizar uma partida com os amigos sem ajuda",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Aos cinco anos,",
+          "alvo": "tres-mochilas",
+          "mecanismo": "contar",
+          "detalhe": "Três mochilas iguais entram uma por vez: com fotos coladas, com a lista desenhada e com um lembrete no celular"
+        },
+        {
+          "ancora": "Aos cinco anos,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Comece por algo possível.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora olhe para as anotações.",
+          "alvo": "caderno-registro",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de registro aberto, com uma linha de cena"
+        },
+        {
+          "ancora": "Agora olhe para as anotações.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na cena que você anotou, quais seriam duas explicações possíveis?",
+          "alvo": "dois-baloes-vazios",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Dois balões vazios saem da linha da cena e pulsam"
+        },
+        {
+          "ancora": "Na cena que você anotou, quais seriam duas explicações possíveis?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Por exemplo, a Debinha fechou o caderno.",
+          "alvo": "caderno-debinha",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha com o caderno fechado; os dois balões se enchem: uma palavra desconhecida e um exemplo que falta"
+        },
+        {
+          "ancora": "Por exemplo, a Debinha fechou o caderno.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Por exemplo, a Debinha fechou o caderno.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Se a dificuldade se repete,",
+          "alvo": "escola-e-saude",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois ícones simples, uma escola e uma cruz de saúde, ligados à família por linhas; nenhuma escala nem diagnóstico na tela"
+        },
+        {
+          "ancora": "Se a dificuldade se repete,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Esse mapa é uma ajuda para conversar, não um diagnóstico.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "Helena com o caderno de registro e os dois balões das explicações ao lado, com a escola e a saúde ao fundo"
+    },
+    {
+      "clipe": "video-a3-regra",
+      "aula": 3,
+      "titulo": "Descobrir a regra",
+      "duracaoEstimadaS": 148,
+      "elenco": ["helena", "zappy", "debinha-crianca"],
+      "cenario": "mesa-de-estudos",
+      "objetos": [
+        "sequencia-figuras",
+        "lugar-vazio",
+        "sequencia-numeros",
+        "regra-dobrar",
+        "regra-somar",
+        "balao-como-descobriu"
+      ],
+      "planos": [
+        {
+          "ancora": "Que bom te ver de novo!",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Na lição da Debinha,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E agora?",
+          "plano": "detalhe",
+          "alvo": "lugar-vazio"
+        },
+        {
+          "ancora": "Quadrado.",
+          "plano": "detalhe",
+          "alvo": "sequencia-figuras"
+        },
+        {
+          "ancora": "Para responder, ela fez três coisas.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Qual é o próximo?",
+          "plano": "detalhe",
+          "alvo": "sequencia-numeros"
+        },
+        {
+          "ancora": "Essa é fácil: vai dobrando, então o próximo é oito.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Pode ser, Zappy.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Quando o seu filho resolver um padrão,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Que bom te ver de novo!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Na lição da Debinha,",
+          "alvo": "sequencia-figuras",
+          "mecanismo": "aparecer",
+          "detalhe": "No caderno, as figuras aparecem uma por vez, presas à fala: círculo, quadrado, quadrado, círculo, quadrado, quadrado, círculo"
+        },
+        {
+          "ancora": "Na lição da Debinha,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na lição da Debinha,",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "E agora?",
+          "alvo": "lugar-vazio",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Depois do último círculo, um lugar vazio pulsa"
+        },
+        {
+          "ancora": "E agora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Quadrado.",
+          "alvo": "sequencia-figuras",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O lugar vazio vira um quadrado e fica parado 2 s"
+        },
+        {
+          "ancora": "Quadrado.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Para responder, ela fez três coisas.",
+          "alvo": "sequencia-figuras",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O grupo círculo, quadrado, quadrado ganha um contorno, se repete sobre a fila e aponta o próximo lugar"
+        },
+        {
+          "ancora": "Para responder, ela fez três coisas.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora olha estes números sem enunciado.",
+          "alvo": "sequencia-numeros",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o quadro de ideias: 1, 2 e 4 em cartões grandes"
+        },
+        {
+          "ancora": "Agora olha estes números sem enunciado.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Qual é o próximo?",
+          "alvo": "sequencia-numeros",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um quarto cartão, vazio, pulsa"
+        },
+        {
+          "ancora": "Qual é o próximo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Essa é fácil: vai dobrando, então o próximo é oito.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Essa é fácil: vai dobrando, então o próximo é oito.",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Pode ser, Zappy.",
+          "alvo": "regra-dobrar",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo de 1, 2, 4, uma linha de setas vezes 2 leva ao 8"
+        },
+        {
+          "ancora": "Pode ser, Zappy.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Mas também pode ser sete,",
+          "alvo": "regra-somar",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Uma segunda linha, igual no começo, com setas +1, +2 e +3, leva ao 7. As duas linhas ficam lado a lado, paradas"
+        },
+        {
+          "ancora": "Mas também pode ser sete,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Mas também pode ser sete,",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Por isso, conferir faz parte do raciocínio.",
+          "alvo": "regra-somar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um novo caso entra no fim das duas linhas e separa as duas regras"
+        },
+        {
+          "ancora": "Por isso, conferir faz parte do raciocínio.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quando o seu filho resolver um padrão,",
+          "alvo": "balao-como-descobriu",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Helena em plano médio; um balão com Acertou? é riscado e trocado por Como você descobriu?"
+        },
+        {
+          "ancora": "Quando o seu filho resolver um padrão,",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Vale a pena ouvir antes de corrigir.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "As duas linhas de regra paradas lado a lado, com o balão Como você descobriu? ao lado de Helena"
+    },
+    {
+      "clipe": "video-a3-se-entao",
+      "aula": 3,
+      "titulo": "Se, então",
+      "duracaoEstimadaS": 131,
+      "elenco": ["helena", "debinha-crianca", "dede-inventor"],
+      "cenario": "quadro-de-ideias",
+      "objetos": [
+        "jogo-do-farol",
+        "porta-do-farol",
+        "cartao-se-entao",
+        "tres-testes-da-porta",
+        "blocos-desenhados",
+        "relogio-seis",
+        "rua-molhada"
+      ],
+      "planos": [
+        {
+          "ancora": "Em um jogo da Debinha,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Nesse jogo, a porta só confere a chave quando o personagem chega até ela.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Repara na forma dessa regra.",
+          "plano": "detalhe",
+          "alvo": "cartao-se-entao"
+        },
+        {
+          "ancora": "A Debinha previu três resultados.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Mas na hora de testar, ela passou direto sem a chave.",
+          "plano": "detalhe",
+          "alvo": "blocos-desenhados"
+        },
+        {
+          "ancora": "Quem testa uma regra também precisa escolher um caso em que o resultado deveria ser diferente.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O Dedé terminou às seis em ponto.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Antes das seis inclui seis em ponto?",
+          "plano": "detalhe",
+          "alvo": "relogio-seis"
+        },
+        {
+          "ancora": "Eu percebi que precisava combinar com ele como ficava esse caso.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Com os maiores, dá para ir além.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Perguntar o que vem antes e o que vem depois já é treino.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Em um jogo da Debinha,",
+          "alvo": "jogo-do-farol",
+          "mecanismo": "aparecer",
+          "detalhe": "Desenho do jogo da Debinha, não a tela do Estúdio: o personagem, a chave no caminho e a porta do farol"
+        },
+        {
+          "ancora": "Em um jogo da Debinha,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Será que só pegar a chave já abre a porta?",
+          "alvo": "porta-do-farol",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O personagem para com a chave na mão, longe da porta"
+        },
+        {
+          "ancora": "Será que só pegar a chave já abre a porta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 6
+        },
+        {
+          "ancora": "Nesse jogo, a porta só confere a chave quando o personagem chega até ela.",
+          "alvo": "porta-do-farol",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O personagem chega à porta com a chave e ela abre; em seguida, sem a chave, aparece o aviso"
+        },
+        {
+          "ancora": "Nesse jogo, a porta só confere a chave quando o personagem chega até ela.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Repara na forma dessa regra.",
+          "alvo": "cartao-se-entao",
+          "mecanismo": "aparecer",
+          "detalhe": "Um cartão grande, Se ... então ..., com duas lacunas que se enchem de ícones: chegou com a chave, a porta abre"
+        },
+        {
+          "ancora": "Repara na forma dessa regra.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha previu três resultados.",
+          "alvo": "tres-testes-da-porta",
+          "mecanismo": "contar",
+          "detalhe": "Três quadros entram um por vez: longe com a chave (nada acontece), na porta sem a chave (aviso), na porta com a chave (abre)"
+        },
+        {
+          "ancora": "A Debinha previu três resultados.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha previu três resultados.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Mas na hora de testar, ela passou direto sem a chave.",
+          "alvo": "blocos-desenhados",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "No segundo quadro, o personagem atravessa a porta sem chave; Debinha volta aos blocos desenhados e aponta a condição que faltava"
+        },
+        {
+          "ancora": "Mas na hora de testar, ela passou direto sem a chave.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Mas na hora de testar, ela passou direto sem a chave.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Quem testa uma regra também precisa escolher um caso em que o resultado deveria ser diferente.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Dedé terminou às seis em ponto.",
+          "alvo": "relogio-seis",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fecha o caderno; o relógio da parede marca 18h em ponto"
+        },
+        {
+          "ancora": "O Dedé terminou às seis em ponto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Dedé terminou às seis em ponto.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Antes das seis inclui seis em ponto?",
+          "alvo": "relogio-seis",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O ponteiro parado no 6; um lugar vazio pulsa ao lado do relógio"
+        },
+        {
+          "ancora": "Antes das seis inclui seis em ponto?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Eu percebi que precisava combinar com ele como ficava esse caso.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Eu percebi que precisava combinar com ele como ficava esse caso.",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Com os maiores, dá para ir além.",
+          "alvo": "rua-molhada",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: chuva forte leva à rua molhada; da rua molhada, a seta de volta tem duas pontas, a chuva e a mangueira na calçada, com um ponto de interrogação"
+        },
+        {
+          "ancora": "Com os maiores, dá para ir além.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Perguntar o que vem antes e o que vem depois já é treino.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "Os três testes da porta e o relógio das seis parados ao lado de Helena, com a seta de volta da rua molhada marcada por um ponto de interrogação"
+    },
+    {
+      "clipe": "video-a3-passos",
+      "aula": 3,
+      "titulo": "Pensar em passos",
+      "duracaoEstimadaS": 152,
+      "elenco": ["helena", "julio", "debinha-crianca"],
+      "cenario": "cozinha",
+      "objetos": [
+        "pao-pacote",
+        "pote-manteiga",
+        "tabela-pistas",
+        "cartoes-numeros",
+        "baloes-duas-regras",
+        "cartao-seis"
+      ],
+      "planos": [
+        {
+          "ancora": "Tem uma brincadeira antiga",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E o adulto pega o pacote fechado.",
+          "plano": "proximo",
+          "alvo": "pao-pacote"
+        },
+        {
+          "ancora": "E o adulto encosta a manteiga,",
+          "plano": "proximo",
+          "alvo": "pote-manteiga"
+        },
+        {
+          "ancora": "Combinar antes que é uma brincadeira ajuda a rir juntos.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Três crianças, Ana, Beto e Caio,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "A Ana não tem o cachorro.",
+          "plano": "detalhe",
+          "alvo": "tabela-pistas"
+        },
+        {
+          "ancora": "Quem tem o peixe?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Experimente tirar a pista",
+          "plano": "detalhe",
+          "alvo": "tabela-pistas"
+        },
+        {
+          "ancora": "Agora vem o jogo da regra secreta.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Experimente o seis.",
+          "plano": "detalhe",
+          "alvo": "cartao-seis"
+        },
+        {
+          "ancora": "Qual outro número separaria as duas?",
+          "plano": "detalhe",
+          "alvo": "baloes-duas-regras"
+        },
+        {
+          "ancora": "As instruções estão logo abaixo do vídeo.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Tem uma brincadeira antiga",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Tem uma brincadeira antiga",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Tem uma brincadeira antiga",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "E o adulto pega o pacote fechado.",
+          "alvo": "pao-pacote",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio segura no alto o pacote de pão, fechado"
+        },
+        {
+          "ancora": "E o adulto pega o pacote fechado.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E o adulto pega o pacote fechado.",
+          "alvo": "julio",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "E o adulto encosta a manteiga,",
+          "alvo": "pote-manteiga",
+          "mecanismo": "mover",
+          "detalhe": "Júlio encosta o pote de manteiga, fechado, no pacote; Debinha ri"
+        },
+        {
+          "ancora": "E o adulto encosta a manteiga,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E o adulto encosta a manteiga,",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Combinar antes que é uma brincadeira ajuda a rir juntos.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Três crianças, Ana, Beto e Caio,",
+          "alvo": "tabela-pistas",
+          "mecanismo": "aparecer",
+          "detalhe": "No quadro de ideias, uma tabela: Ana, Beto e Caio nas linhas; cachorro, gato e peixe nas colunas. Todas as casas vazias"
+        },
+        {
+          "ancora": "Três crianças, Ana, Beto e Caio,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Ana não tem o cachorro.",
+          "alvo": "tabela-pistas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um X na casa Ana e cachorro"
+        },
+        {
+          "ancora": "A Ana não tem o cachorro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O gato é do Beto.",
+          "alvo": "tabela-pistas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um visto na casa Beto e gato"
+        },
+        {
+          "ancora": "O gato é do Beto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quem tem o peixe?",
+          "alvo": "tabela-pistas",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A coluna do peixe pulsa, vazia; nada mais se mexe"
+        },
+        {
+          "ancora": "Quem tem o peixe?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Comece pela pista mais certa.",
+          "alvo": "tabela-pistas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A tabela se completa uma casa por vez, presa à fala: Beto com o gato, Ana com o peixe e Caio com o cachorro"
+        },
+        {
+          "ancora": "Comece pela pista mais certa.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Experimente tirar a pista",
+          "alvo": "tabela-pistas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O X de Ana e cachorro some; a coluna do peixe volta a ter duas casas possíveis"
+        },
+        {
+          "ancora": "Experimente tirar a pista",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora vem o jogo da regra secreta.",
+          "alvo": "cartoes-numeros",
+          "mecanismo": "aparecer",
+          "detalhe": "Cartões de números entram com vale e não vale: 4 vale, 7 não vale, 10 vale"
+        },
+        {
+          "ancora": "Agora vem o jogo da regra secreta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Será que só vale número par",
+          "alvo": "baloes-duas-regras",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Dois balões lado a lado, par e termina em 4 ou 0, com um cartão vazio pulsando entre eles"
+        },
+        {
+          "ancora": "Será que só vale número par",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 6
+        },
+        {
+          "ancora": "Experimente o seis.",
+          "alvo": "cartao-seis",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O cartão 6 entra: o balão par acende e o outro apaga"
+        },
+        {
+          "ancora": "Experimente o seis.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Qual outro número separaria as duas?",
+          "alvo": "baloes-duas-regras",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um novo cartão vazio pulsa entre os balões, sem resposta"
+        },
+        {
+          "ancora": "Qual outro número separaria as duas?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "As instruções estão logo abaixo do vídeo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "Os balões das duas regras com um cartão vazio entre eles, ao lado de Helena"
+    },
+    {
+      "clipe": "video-a4-nunca-viu",
+      "aula": 4,
+      "titulo": "\"Não aprendi isso\"",
+      "duracaoEstimadaS": 134,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "mesa-de-estudos",
+      "objetos": [
+        "caderno-debinha",
+        "problema-fazenda",
+        "tampinhas",
+        "bolinhas-com-patas",
+        "conta-oito-mais-seis",
+        "dois-desenhos"
+      ],
+      "planos": [
+        {
+          "ancora": "Lembra da Debinha, que leu o problema",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "ela ainda queria saber qual era a conta.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Numa fazenda só tem galinhas e vacas.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "separe cinco tampinhas",
+          "plano": "detalhe",
+          "alvo": "tampinhas"
+        },
+        {
+          "ancora": "A Debinha fez de conta que todos os bichos eram galinhas.",
+          "plano": "detalhe",
+          "alvo": "bolinhas-com-patas"
+        },
+        {
+          "ancora": "Vamos conferir?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Aqui ajudou desenhar,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Se o seu filho encontrou um jeito diferente, comparem os dois desenhos.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "E repara:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Lembra da Debinha, que leu o problema",
+          "alvo": "caderno-debinha",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena e Debinha à mesa de estudos, o caderno aberto entre as duas"
+        },
+        {
+          "ancora": "Lembra da Debinha, que leu o problema",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Lembra da Debinha, que leu o problema",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "ela ainda queria saber qual era a conta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "ela ainda queria saber qual era a conta.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Numa fazenda só tem galinhas e vacas.",
+          "alvo": "problema-fazenda",
+          "mecanismo": "aparecer",
+          "detalhe": "Quadro de ideias: o problema em dois números grandes, 5 cabeças e 14 patas, com uma galinha e uma vaca desenhadas"
+        },
+        {
+          "ancora": "Numa fazenda só tem galinhas e vacas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "separe cinco tampinhas",
+          "alvo": "tampinhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Cinco tampinhas aparecem sobre a mesa desenhada"
+        },
+        {
+          "ancora": "separe cinco tampinhas",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Como você usaria isso para descobrir?",
+          "alvo": "tampinhas",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "As cinco tampinhas paradas; nada mais se mexe"
+        },
+        {
+          "ancora": "Como você usaria isso para descobrir?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "A Debinha fez de conta que todos os bichos eram galinhas.",
+          "alvo": "bolinhas-com-patas",
+          "mecanismo": "contar",
+          "detalhe": "Cinco bolinhas ganham duas patas cada, contadas de dois em dois até 10"
+        },
+        {
+          "ancora": "A Debinha fez de conta que todos os bichos eram galinhas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Para chegar a catorze faltavam quatro.",
+          "alvo": "bolinhas-com-patas",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, quatro patas soltas, em dois pares"
+        },
+        {
+          "ancora": "Para chegar a catorze faltavam quatro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quantas trocas ela fez?",
+          "alvo": "bolinhas-com-patas",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Os dois pares soltos pulsam ao lado das bolinhas"
+        },
+        {
+          "ancora": "Quantas trocas ela fez?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Duas.",
+          "alvo": "bolinhas-com-patas",
+          "mecanismo": "mover",
+          "detalhe": "Cada par vai para uma bolinha, que vira vaca: duas vacas e três galinhas"
+        },
+        {
+          "ancora": "Duas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Vamos conferir?",
+          "alvo": "conta-oito-mais-seis",
+          "mecanismo": "aparecer",
+          "detalhe": "A conta aparece, 8 + 6 = 14, e as cinco cabeças são contadas de novo"
+        },
+        {
+          "ancora": "Vamos conferir?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Aqui ajudou desenhar,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se o seu filho encontrou um jeito diferente, comparem os dois desenhos.",
+          "alvo": "dois-desenhos",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Dois desenhos diferentes lado a lado; as mesmas quatro patas marcadas nos dois"
+        },
+        {
+          "ancora": "Se o seu filho encontrou um jeito diferente, comparem os dois desenhos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E repara:",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "Os dois desenhos diferentes lado a lado, com as mesmas quatro patas marcadas nos dois"
+    },
+    {
+      "clipe": "video-a4-testar",
+      "aula": 4,
+      "titulo": "Testar e corrigir",
+      "duracaoEstimadaS": 131,
+      "elenco": ["helena", "dede-inventor"],
+      "cenario": "mesa-de-estudos",
+      "objetos": [
+        "jogo-de-moedas",
+        "tres-mudancas",
+        "linha-de-versoes",
+        "papel-previsao",
+        "placar",
+        "segunda-moeda",
+        "conta-quarenta-anos",
+        "balao-o-que-mudou"
+      ],
+      "planos": [
+        {
+          "ancora": "Agora olha o que aconteceu com o Dedé.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Mudou três coisas de uma vez.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "escreveu num papel o que esperava ver",
+          "plano": "detalhe",
+          "alvo": "papel-previsao"
+        },
+        {
+          "ancora": "O Dedé desfez as três mudanças,",
+          "plano": "detalhe",
+          "alvo": "placar"
+        },
+        {
+          "ancora": "Como você conferiria?",
+          "plano": "detalhe",
+          "alvo": "segunda-moeda"
+        },
+        {
+          "ancora": "Se voltasse para um,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O que mudou entre uma tentativa e a outra?",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Agora olha o que aconteceu com o Dedé.",
+          "alvo": "jogo-de-moedas",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé no computador; ao lado, o desenho do jogo, não a tela real: o personagem pega a moeda e o placar fica no 0"
+        },
+        {
+          "ancora": "Agora olha o que aconteceu com o Dedé.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora olha o que aconteceu com o Dedé.",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Mudou três coisas de uma vez.",
+          "alvo": "tres-mudancas",
+          "mecanismo": "contar",
+          "detalhe": "Três engrenagens giram juntas no jogo; o personagem para"
+        },
+        {
+          "ancora": "Mudou três coisas de uma vez.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Mudou três coisas de uma vez.",
+          "alvo": "dede-inventor",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "O Dedé decidiu voltar à última versão",
+          "alvo": "linha-de-versoes",
+          "mecanismo": "mover",
+          "detalhe": "Uma linha de versões; a seta volta para a última que andava"
+        },
+        {
+          "ancora": "O Dedé decidiu voltar à última versão",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "escreveu num papel o que esperava ver",
+          "alvo": "papel-previsao",
+          "mecanismo": "aparecer",
+          "detalhe": "Um papel com uma moeda e uma seta do 0 para o 1"
+        },
+        {
+          "ancora": "escreveu num papel o que esperava ver",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Dedé desfez as três mudanças,",
+          "alvo": "placar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Só o bloco do placar muda; o personagem pega a moeda e o placar vai a 1"
+        },
+        {
+          "ancora": "O Dedé desfez as três mudanças,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Dedé desfez as três mudanças,",
+          "alvo": "dede-inventor",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Como você conferiria?",
+          "alvo": "segunda-moeda",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O placar em 1, parado; a segunda moeda espera no caminho"
+        },
+        {
+          "ancora": "Como você conferiria?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 6
+        },
+        {
+          "ancora": "Ele pegou outra moeda.",
+          "alvo": "segunda-moeda",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O personagem pega a segunda moeda; um lugar vazio no placar espera o 2"
+        },
+        {
+          "ancora": "Ele pegou outra moeda.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se voltasse para um,",
+          "alvo": "placar",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: 0, 1, 2 (soma um ponto) e 0, 1, 1 (escreve o um); a diferença na segunda coleta ganha contorno"
+        },
+        {
+          "ancora": "Se voltasse para um,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Isso vale também para a lição de casa.",
+          "alvo": "conta-quarenta-anos",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma conta certinha com a resposta 40 anos para juntar o dinheiro de um brinquedo; uma lupa de detetive sobre a resposta"
+        },
+        {
+          "ancora": "Isso vale também para a lição de casa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O que mudou entre uma tentativa e a outra?",
+          "alvo": "balao-o-que-mudou",
+          "mecanismo": "aparecer",
+          "detalhe": "Um balão curto ao lado de Helena: O que mudou?"
+        },
+        {
+          "ancora": "O que mudou entre uma tentativa e a outra?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Espere a resposta.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Testar e corrigir pede uma coisa",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "As duas fileiras do placar lado a lado, 0, 1, 2 e 0, 1, 1, com a segunda coleta marcada"
+    },
+    {
+      "clipe": "video-a4-persistir",
+      "aula": 4,
+      "titulo": "Persistir sem se diminuir",
+      "duracaoEstimadaS": 137,
+      "elenco": ["helena", "dede-inventor"],
+      "cenario": "mesa-de-estudos",
+      "objetos": [
+        "caderno-dede",
+        "baloes-problema-pessoa",
+        "balao-vazio",
+        "cadeira",
+        "desenho-primeira-cabeca",
+        "lapis",
+        "acordo-amanha",
+        "problema-seis-bichos"
+      ],
+      "planos": [
+        {
+          "ancora": "Teve uma noite em que o Dedé largou o caderno",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu não sou bom em matemática.",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Repara como essa frase fala da pessoa, e não do problema.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O que você costuma dizer numa hora assim?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Eu sentei perto dele.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se a criança não sabe começar,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Vou desenhar uma cabeça para cada bicho, assim não perco a conta.",
+          "plano": "detalhe",
+          "alvo": "desenho-primeira-cabeca"
+        },
+        {
+          "ancora": "Façam o segundo passo juntos.",
+          "plano": "detalhe",
+          "alvo": "lapis"
+        },
+        {
+          "ancora": "Uma pausa pode terminar com um acordo pequeno.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Agora tente uma variação.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "As perguntas e o problema estão logo abaixo do vídeo.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Teve uma noite em que o Dedé largou o caderno",
+          "alvo": "caderno-dede",
+          "mecanismo": "mover",
+          "detalhe": "Dedé empurra o caderno para longe e baixa a cabeça"
+        },
+        {
+          "ancora": "Teve uma noite em que o Dedé largou o caderno",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Teve uma noite em que o Dedé largou o caderno",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu não sou bom em matemática.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Eu não sou bom em matemática.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Repara como essa frase fala da pessoa, e não do problema.",
+          "alvo": "baloes-problema-pessoa",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "No quadro de ideias, dois balões: um com um problema desenhado, outro com uma pessoa"
+        },
+        {
+          "ancora": "Repara como essa frase fala da pessoa, e não do problema.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O que você costuma dizer numa hora assim?",
+          "alvo": "balao-vazio",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um balão vazio pulsa ao lado de Helena"
+        },
+        {
+          "ancora": "O que você costuma dizer numa hora assim?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Eu sentei perto dele.",
+          "alvo": "cadeira",
+          "mecanismo": "mover",
+          "detalhe": "Helena puxa a cadeira e senta ao lado do Dedé"
+        },
+        {
+          "ancora": "Eu sentei perto dele.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Eu sentei perto dele.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Dedé escolheu parar.",
+          "alvo": "caderno-dede",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé fecha o caderno e sai da mesa; o relógio adianta"
+        },
+        {
+          "ancora": "O Dedé escolheu parar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se a criança não sabe começar,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Vou desenhar uma cabeça para cada bicho, assim não perco a conta.",
+          "alvo": "desenho-primeira-cabeca",
+          "mecanismo": "aparecer",
+          "detalhe": "A mão de Helena desenha a primeira cabeça"
+        },
+        {
+          "ancora": "Vou desenhar uma cabeça para cada bicho, assim não perco a conta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Façam o segundo passo juntos.",
+          "alvo": "lapis",
+          "mecanismo": "mover",
+          "detalhe": "Duas mãos desenham a segunda cabeça; o lápis passa para a mão da criança"
+        },
+        {
+          "ancora": "Façam o segundo passo juntos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Uma pausa pode terminar com um acordo pequeno.",
+          "alvo": "acordo-amanha",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado de Helena, um relógio com o lanche e um caderno fechado: o combinado de voltar amanhã"
+        },
+        {
+          "ancora": "Uma pausa pode terminar com um acordo pequeno.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora tente uma variação.",
+          "alvo": "problema-seis-bichos",
+          "mecanismo": "aparecer",
+          "detalhe": "O problema novo, 6 cabeças e 16 patas, com um lugar vazio para a resposta, que não se preenche"
+        },
+        {
+          "ancora": "Agora tente uma variação.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "As perguntas e o problema estão logo abaixo do vídeo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "O problema dos seis bichos na tela, com o lugar da resposta vazio, ao lado de Helena"
+    },
+    {
+      "clipe": "video-a5-dividir",
+      "aula": 5,
+      "titulo": "Dividir o grande em partes",
+      "duracaoEstimadaS": 149,
+      "elenco": ["helena", "dede-inventor"],
+      "cenario": "sala-de-jantar",
+      "objetos": [
+        "folha-pedido-cinco-linhas",
+        "relogio-de-parede",
+        "lista-do-trabalho",
+        "sexta-e-segunda",
+        "cartaz-oito-espacos",
+        "caixa-para-depois",
+        "missoes-do-jogo",
+        "folha-de-papel"
+      ],
+      "planos": [
+        {
+          "ancora": "Lembra do Dedé, na primeira aula,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O que você faria primeiro naquela noite?",
+          "plano": "detalhe",
+          "alvo": "relogio-de-parede"
+        },
+        {
+          "ancora": "O Dedé foi respondendo, e a lista foi nascendo.",
+          "plano": "proximo",
+          "alvo": "lista-do-trabalho"
+        },
+        {
+          "ancora": "O Dedé conferiu o pedido",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Primeiro, desenhou oito espaços no papel",
+          "plano": "detalhe",
+          "alvo": "cartaz-oito-espacos"
+        },
+        {
+          "ancora": "A capa elaborada que ele tinha imaginado ficou para outra vez.",
+          "plano": "detalhe",
+          "alvo": "caixa-para-depois"
+        },
+        {
+          "ancora": "Quando o prazo aperta,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "No Pensa, uma ferramenta da plataforma,",
+          "plano": "proximo",
+          "alvo": "missoes-do-jogo"
+        },
+        {
+          "ancora": "Primeiro, fazer o personagem andar.",
+          "plano": "detalhe",
+          "alvo": "missoes-do-jogo"
+        },
+        {
+          "ancora": "Quando aparece uma ideia boa que não cabe agora,",
+          "plano": "proximo",
+          "alvo": "caixa-para-depois"
+        },
+        {
+          "ancora": "uma folha de papel também serve.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Lembra do Dedé, na primeira aula,",
+          "alvo": "folha-pedido-cinco-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "A sala de jantar da quinta à noite: Dedé com a folha, quatro linhas cobertas; o relógio andando"
+        },
+        {
+          "ancora": "Lembra do Dedé, na primeira aula,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Lembra do Dedé, na primeira aula,",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "O que você faria primeiro naquela noite?",
+          "alvo": "relogio-de-parede",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O relógio e a folha, parados; nada se mexe"
+        },
+        {
+          "ancora": "O que você faria primeiro naquela noite?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "O Dedé foi respondendo, e a lista foi nascendo.",
+          "alvo": "lista-do-trabalho",
+          "mecanismo": "contar",
+          "detalhe": "A lista nasce item por item: capa, oito planetas, uma curiosidade de cada, cartaz e apresentação"
+        },
+        {
+          "ancora": "O Dedé foi respondendo, e a lista foi nascendo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Dedé foi respondendo, e a lista foi nascendo.",
+          "alvo": "dede-inventor",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "O Dedé conferiu o pedido",
+          "alvo": "sexta-e-segunda",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "A lista se divide em duas colunas: sexta (cartaz) e segunda (apresentação)"
+        },
+        {
+          "ancora": "O Dedé conferiu o pedido",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Primeiro, desenhou oito espaços no papel",
+          "alvo": "cartaz-oito-espacos",
+          "mecanismo": "aparecer",
+          "detalhe": "Oito espaços vazios no papel ganham os nomes dos planetas, um a um"
+        },
+        {
+          "ancora": "Primeiro, desenhou oito espaços no papel",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A capa elaborada que ele tinha imaginado ficou para outra vez.",
+          "alvo": "caixa-para-depois",
+          "mecanismo": "mover",
+          "detalhe": "A capa desliza para uma caixinha ao lado, a do depois"
+        },
+        {
+          "ancora": "A capa elaborada que ele tinha imaginado ficou para outra vez.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quando o prazo aperta,",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "No Pensa, uma ferramenta da plataforma,",
+          "alvo": "missoes-do-jogo",
+          "mecanismo": "aparecer",
+          "detalhe": "Captura real do Pensa com um projeto de demonstração, sem dados pessoais; se não houver, um quadro desenhado com três missões"
+        },
+        {
+          "ancora": "No Pensa, uma ferramenta da plataforma,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Primeiro, fazer o personagem andar.",
+          "alvo": "missoes-do-jogo",
+          "mecanismo": "contar",
+          "detalhe": "As três missões acendem uma por vez: andar, moeda e placar"
+        },
+        {
+          "ancora": "Primeiro, fazer o personagem andar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "qual dessas partes já dá para experimentar?",
+          "alvo": "missoes-do-jogo",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "As três missões paradas; um visto vazio pulsa ao lado delas"
+        },
+        {
+          "ancora": "qual dessas partes já dá para experimentar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Quando aparece uma ideia boa que não cabe agora,",
+          "alvo": "caixa-para-depois",
+          "mecanismo": "mover",
+          "detalhe": "Uma ideia nova voa para a caixa Ideias para depois"
+        },
+        {
+          "ancora": "Quando aparece uma ideia boa que não cabe agora,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "uma folha de papel também serve.",
+          "alvo": "folha-de-papel",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena mostra uma folha de papel com três quadradinhos desenhados"
+        },
+        {
+          "ancora": "uma folha de papel também serve.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Antes de começar, pergunte o que o projeto vai ter e o que vem primeiro.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "A lista do trabalho dividida em sexta e segunda, com a capa guardada na caixa de depois"
+    },
+    {
+      "clipe": "video-a5-criar",
+      "aula": 5,
+      "titulo": "Criar o próprio jogo",
+      "duracaoEstimadaS": 141,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "sala-de-estar",
+      "objetos": [
+        "assistir-jogar-criar",
+        "blocos-de-montar",
+        "gata-desenhada",
+        "telhado",
+        "estrelas",
+        "pulo-antes-depois",
+        "cartao-pesquisa",
+        "balao-tema",
+        "temas-possiveis",
+        "outras-criacoes"
+      ],
+      "planos": [
+        {
+          "ancora": "Quando a gente assiste a um filme,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Já pensou como o mesmo jogo fica diferente se ninguém puder perder pontos?",
+          "plano": "detalhe",
+          "alvo": "assistir-jogar-criar"
+        },
+        {
+          "ancora": "Seguir um exemplo e depois mudar uma regra também é criar.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Teve um fim de semana em que a Debinha resolveu fazer um jogo com a gata da vizinha.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Escolheu o cenário: um telhado.",
+          "plano": "detalhe",
+          "alvo": "telhado"
+        },
+        {
+          "ancora": "se a gata pegar três estrelas, então a porta do sótão abre.",
+          "plano": "detalhe",
+          "alvo": "estrelas"
+        },
+        {
+          "ancora": "Na primeira vez que testou,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Qual seria o tema do seu filho?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Pode ser o caminho do ônibus ou uma aventura no fundo do mar.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora vem a parte que muita família esquece: mostrar.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Quando a gente assiste a um filme,",
+          "alvo": "assistir-jogar-criar",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Três quadros: assistir (uma tela), jogar (um controle) e criar (um lápis que muda uma regra)"
+        },
+        {
+          "ancora": "Quando a gente assiste a um filme,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Já pensou como o mesmo jogo fica diferente se ninguém puder perder pontos?",
+          "alvo": "assistir-jogar-criar",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "No quadro de criar, a regra perde ponto é riscada"
+        },
+        {
+          "ancora": "Já pensou como o mesmo jogo fica diferente se ninguém puder perder pontos?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Seguir um exemplo e depois mudar uma regra também é criar.",
+          "alvo": "blocos-de-montar",
+          "mecanismo": "aparecer",
+          "detalhe": "Os blocos de montar da aula 2 voltam, pequenos, ao lado de Helena"
+        },
+        {
+          "ancora": "Seguir um exemplo e depois mudar uma regra também é criar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Teve um fim de semana em que a Debinha resolveu fazer um jogo com a gata da vizinha.",
+          "alvo": "gata-desenhada",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha desenha a gata da vizinha, em traço de criança; o desenho mostra a ideia, sem imitar a tela do Pinta"
+        },
+        {
+          "ancora": "Teve um fim de semana em que a Debinha resolveu fazer um jogo com a gata da vizinha.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Teve um fim de semana em que a Debinha resolveu fazer um jogo com a gata da vizinha.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Escolheu o cenário: um telhado.",
+          "alvo": "telhado",
+          "mecanismo": "aparecer",
+          "detalhe": "A gata aparece num telhado desenhado"
+        },
+        {
+          "ancora": "Escolheu o cenário: um telhado.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "se a gata pegar três estrelas, então a porta do sótão abre.",
+          "alvo": "estrelas",
+          "mecanismo": "contar",
+          "detalhe": "Três estrelas acendem, uma por vez, e a porta do sótão abre"
+        },
+        {
+          "ancora": "se a gata pegar três estrelas, então a porta do sótão abre.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na primeira vez que testou,",
+          "alvo": "pulo-antes-depois",
+          "mecanismo": "trajeto",
+          "detalhe": "A gata pula e sai pelo alto do quadro"
+        },
+        {
+          "ancora": "Na primeira vez que testou,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na primeira vez que testou,",
+          "alvo": "debinha-crianca",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "A Debinha mudou o pulo, uma coisa de cada vez,",
+          "alvo": "pulo-antes-depois",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado, no mesmo telhado: o pulo antes, que sai do quadro, e o pulo depois, que cai no telhado"
+        },
+        {
+          "ancora": "A Debinha mudou o pulo, uma coisa de cada vez,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E o que a pesquisa diz sobre programação?",
+          "alvo": "cartao-pesquisa",
+          "mecanismo": "aparecer",
+          "detalhe": "No quadro de ideias, um cartão com uma seta pequena para o raciocínio e um sinal de variação; nenhuma nota de matemática"
+        },
+        {
+          "ancora": "E o que a pesquisa diz sobre programação?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Qual seria o tema do seu filho?",
+          "alvo": "balao-tema",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um balão de tema vazio pulsa ao lado de Helena"
+        },
+        {
+          "ancora": "Qual seria o tema do seu filho?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Pode ser o caminho do ônibus ou uma aventura no fundo do mar.",
+          "alvo": "temas-possiveis",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois temas desenhados entram: um ônibus e um peixe no fundo do mar"
+        },
+        {
+          "ancora": "Pode ser o caminho do ônibus ou uma aventura no fundo do mar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Criar também pode ser um desenho, uma história, uma cena animada.",
+          "alvo": "outras-criacoes",
+          "mecanismo": "contar",
+          "detalhe": "Três criações acendem uma por vez: um desenho, um livrinho e uma tira animada"
+        },
+        {
+          "ancora": "Criar também pode ser um desenho, uma história, uma cena animada.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora vem a parte que muita família esquece: mostrar.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "O pulo antes e depois lado a lado no mesmo telhado, com o balão do tema vazio ao lado de Helena"
+    },
+    {
+      "clipe": "video-a5-mostrar",
+      "aula": 5,
+      "titulo": "Mostrar e explicar",
+      "duracaoEstimadaS": 147,
+      "elenco": ["helena", "debinha-crianca", "dede-inventor", "julio"],
+      "cenario": "sala-de-estar",
+      "objetos": [
+        "jogo-da-gata",
+        "balao-vazio",
+        "dois-baloes-elogio",
+        "estrelas-vazias-na-porta",
+        "mural-desenhado",
+        "privacidade-quatro-icones",
+        "tabuleiro-de-papel",
+        "caixa-para-depois"
+      ],
+      "planos": [
+        {
+          "ancora": "No domingo, a Debinha chamou todo mundo",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "o que a gente fala depois de jogar?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Dá vontade de dizer",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "A Debinha quis saber onde eu tinha travado.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Desenhou três estrelas vazias na porta e chamou o irmão.",
+          "plano": "detalhe",
+          "alvo": "estrelas-vazias-na-porta"
+        },
+        {
+          "ancora": "Dedé, joga sem eu explicar nada!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E ficou olhando para ver se ele entendia.",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Na plataforma, essa habilidade se chama criar e mostrar.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "jogue o jogo do seu filho e ouça a ideia que está por trás dele.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se a família tiver acesso ao Mural dos Criadores",
+          "plano": "detalhe",
+          "alvo": "mural-desenhado"
+        },
+        {
+          "ancora": "Confiram juntos se o jogo ficou sem sobrenome,",
+          "plano": "detalhe",
+          "alvo": "privacidade-quatro-icones"
+        },
+        {
+          "ancora": "Pode ser inventar um jogo de tabuleiro com papel e tampinhas.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Guardem o que não couber numa lista de ideias para depois.",
+          "plano": "detalhe",
+          "alvo": "caixa-para-depois"
+        },
+        {
+          "ancora": "O passo a passo está logo abaixo do vídeo.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No domingo, a Debinha chamou todo mundo",
+          "alvo": "jogo-da-gata",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala de estar: Debinha mostra o jogo da gata; Júlio, Dedé e Helena em volta"
+        },
+        {
+          "ancora": "No domingo, a Debinha chamou todo mundo",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "No domingo, a Debinha chamou todo mundo",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "No domingo, a Debinha chamou todo mundo",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "No domingo, a Debinha chamou todo mundo",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "o que a gente fala depois de jogar?",
+          "alvo": "balao-vazio",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um balão vazio pulsa ao lado de Helena"
+        },
+        {
+          "ancora": "o que a gente fala depois de jogar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Dá vontade de dizer",
+          "alvo": "dois-baloes-elogio",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Dois balões: um curto, Que lindo!, e outro mais longo, que cita uma parte do jogo"
+        },
+        {
+          "ancora": "Dá vontade de dizer",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha quis saber onde eu tinha travado.",
+          "alvo": "jogo-da-gata",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Helena aponta as estrelas no jogo; Debinha escuta e pensa"
+        },
+        {
+          "ancora": "A Debinha quis saber onde eu tinha travado.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha quis saber onde eu tinha travado.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Desenhou três estrelas vazias na porta e chamou o irmão.",
+          "alvo": "estrelas-vazias-na-porta",
+          "mecanismo": "aparecer",
+          "detalhe": "Três estrelas vazias aparecem desenhadas na porta do sótão"
+        },
+        {
+          "ancora": "Desenhou três estrelas vazias na porta e chamou o irmão.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Desenhou três estrelas vazias na porta e chamou o irmão.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Dedé, joga sem eu explicar nada!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Dedé, joga sem eu explicar nada!",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Dedé, joga sem eu explicar nada!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E ficou olhando para ver se ele entendia.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E ficou olhando para ver se ele entendia.",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "E ficou olhando para ver se ele entendia.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Na plataforma, essa habilidade se chama criar e mostrar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "jogue o jogo do seu filho e ouça a ideia que está por trás dele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "jogue o jogo do seu filho e ouça a ideia que está por trás dele.",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "jogue o jogo do seu filho e ouça a ideia que está por trás dele.",
+          "alvo": "debinha-crianca",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Se a família tiver acesso ao Mural dos Criadores",
+          "alvo": "mural-desenhado",
+          "mecanismo": "aparecer",
+          "detalhe": "Captura real do pedido de publicação no Mural, com dados fictícios; ao lado, a mão de um adulto que revisa"
+        },
+        {
+          "ancora": "Se a família tiver acesso ao Mural dos Criadores",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Confiram juntos se o jogo ficou sem sobrenome,",
+          "alvo": "privacidade-quatro-icones",
+          "mecanismo": "contar",
+          "detalhe": "Uma lista curta com quatro ícones riscados, um por vez: sobrenome, escola, endereço e foto de outra pessoa"
+        },
+        {
+          "ancora": "Confiram juntos se o jogo ficou sem sobrenome,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pode ser inventar um jogo de tabuleiro com papel e tampinhas.",
+          "alvo": "tabuleiro-de-papel",
+          "mecanismo": "aparecer",
+          "detalhe": "Um tabuleiro de papel com um caminho curto e tampinhas na partida"
+        },
+        {
+          "ancora": "Pode ser inventar um jogo de tabuleiro com papel e tampinhas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Guardem o que não couber numa lista de ideias para depois.",
+          "alvo": "caixa-para-depois",
+          "mecanismo": "mover",
+          "detalhe": "Uma ideia de casa extra voa para a caixa do depois"
+        },
+        {
+          "ancora": "Guardem o que não couber numa lista de ideias para depois.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O passo a passo está logo abaixo do vídeo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "O tabuleiro de papel com o caminho curto e as tampinhas na partida, ao lado de Helena"
+    },
+    {
+      "clipe": "video-a6-mesada",
+      "aula": 6,
+      "titulo": "A mesada da Debinha",
+      "duracaoEstimadaS": 145,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "sala-de-estar",
+      "objetos": [
+        "figurinhas",
+        "brinquedo-vitrine",
+        "balao-vazio",
+        "celular-avisos",
+        "pote-guardado",
+        "dois-potes",
+        "lista-de-desejos",
+        "cartao-se-entao",
+        "fichas-de-papel",
+        "adesivo-e-bola"
+      ],
+      "planos": [
+        {
+          "ancora": "Chegamos ao quarto e último campo de treino:",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Lembra da Debinha, que ganhou a mesada no sábado",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Mas a Debinha sabia, no sábado, que ia querer o brinquedo na quarta?",
+          "plano": "detalhe",
+          "alvo": "brinquedo-vitrine"
+        },
+        {
+          "ancora": "Antes de falar em impulso, que pergunta você faria a ela?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Pensa no celular que apita enquanto você lê.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O primeiro é tirar da vista:",
+          "plano": "detalhe",
+          "alvo": "pote-guardado"
+        },
+        {
+          "ancora": "O segundo é usar dois potes,",
+          "plano": "detalhe",
+          "alvo": "dois-potes"
+        },
+        {
+          "ancora": "O terceiro é a lista de desejos:",
+          "plano": "detalhe",
+          "alvo": "lista-de-desejos"
+        },
+        {
+          "ancora": "Lembra do se, então?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Se eu quiser muito, anoto e espero até domingo.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Pesquisas com crianças encontraram,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Dá para pegar os dois?",
+          "plano": "detalhe",
+          "alvo": "adesivo-e-bola"
+        },
+        {
+          "ancora": "Na próxima parte, vamos comparar ofertas com o Dedé.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Chegamos ao quarto e último campo de treino:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Lembra da Debinha, que ganhou a mesada no sábado",
+          "alvo": "figurinhas",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Os dois quadros da aula 1 voltam: as figurinhas no sábado e o brinquedo na quarta"
+        },
+        {
+          "ancora": "Lembra da Debinha, que ganhou a mesada no sábado",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Mas a Debinha sabia, no sábado, que ia querer o brinquedo na quarta?",
+          "alvo": "brinquedo-vitrine",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O brinquedo ganha uma etiqueta de preço em branco"
+        },
+        {
+          "ancora": "Mas a Debinha sabia, no sábado, que ia querer o brinquedo na quarta?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Antes de falar em impulso, que pergunta você faria a ela?",
+          "alvo": "balao-vazio",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um balão vazio pulsa entre Helena e Debinha"
+        },
+        {
+          "ancora": "Antes de falar em impulso, que pergunta você faria a ela?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Pensa no celular que apita enquanto você lê.",
+          "alvo": "celular-avisos",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um celular com avisos pulando; depois, o mesmo celular silenciado, com uma lua"
+        },
+        {
+          "ancora": "Pensa no celular que apita enquanto você lê.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O primeiro é tirar da vista:",
+          "alvo": "pote-guardado",
+          "mecanismo": "mover",
+          "detalhe": "O pote do dinheiro vai para uma gaveta alta"
+        },
+        {
+          "ancora": "O primeiro é tirar da vista:",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O segundo é usar dois potes,",
+          "alvo": "dois-potes",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "Dois potes lado a lado: usar agora e guardar"
+        },
+        {
+          "ancora": "O segundo é usar dois potes,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O terceiro é a lista de desejos:",
+          "alvo": "lista-de-desejos",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma lista com o desenho de um brinquedo e uma data"
+        },
+        {
+          "ancora": "O terceiro é a lista de desejos:",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Lembra do se, então?",
+          "alvo": "cartao-se-entao",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão Se ... então ... da aula 3 volta ao lado de Helena"
+        },
+        {
+          "ancora": "Lembra do se, então?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se eu quiser muito, anoto e espero até domingo.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se eu quiser muito, anoto e espero até domingo.",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Pesquisas com crianças encontraram,",
+          "alvo": "cartao-se-entao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "As lacunas do cartão se enchem com o plano da Debinha; ao lado, uma seta pequena e um sinal de variação, sem números"
+        },
+        {
+          "ancora": "Pesquisas com crianças encontraram,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Separem seis fichas de papel e inventem uma loja.",
+          "alvo": "fichas-de-papel",
+          "mecanismo": "contar",
+          "detalhe": "Seis fichas aparecem e são contadas; um adesivo custa 2 e uma bola custa 5"
+        },
+        {
+          "ancora": "Separem seis fichas de papel e inventem uma loja.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se eu pegar o adesivo, sobram quatro.",
+          "alvo": "adesivo-e-bola",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "Duas fichas vão para o adesivo; quatro ficam"
+        },
+        {
+          "ancora": "Se eu pegar o adesivo, sobram quatro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Dá para pegar os dois?",
+          "alvo": "adesivo-e-bola",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A bola e as quatro fichas lado a lado; um ponto de interrogação pulsa, sem resposta"
+        },
+        {
+          "ancora": "Dá para pegar os dois?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na próxima parte, vamos comparar ofertas com o Dedé.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "As quatro fichas que sobraram ao lado da bola de cinco fichas, com um ponto de interrogação, sem resposta"
+    },
+    {
+      "clipe": "video-a6-comparar",
+      "aula": 6,
+      "titulo": "Comparar e decidir",
+      "duracaoEstimadaS": 123,
+      "elenco": ["helena", "dede-inventor", "julio"],
+      "cenario": "sala-de-jantar",
+      "objetos": [
+        "celular-oferta",
+        "papel-dois-precos",
+        "totais",
+        "barra-cem-reais",
+        "tres-escolhas",
+        "fone-antigo"
+      ],
+      "planos": [
+        {
+          "ancora": "O Dedé quer um fone.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O que a gente pode conferir antes de decidir,",
+          "plano": "detalhe",
+          "alvo": "celular-oferta"
+        },
+        {
+          "ancora": "O Júlio escreveu dois preços do mesmo modelo.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Colocar os valores lado a lado no papel",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Ele tinha cem reais para o fone e o passeio do fim de semana.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O Dedé preferiu esperar.",
+          "plano": "detalhe",
+          "alvo": "tres-escolhas"
+        },
+        {
+          "ancora": "Com adolescentes, os amigos podem pesar na decisão,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O fone antigo machucava a orelha dele.",
+          "plano": "detalhe",
+          "alvo": "fone-antigo"
+        },
+        {
+          "ancora": "Uma etiqueta e um preço de entrega também servem.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé quer um fone.",
+          "alvo": "celular-oferta",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé com o celular desenhado: a imagem de um fone e um relógio de oferta contando os minutos"
+        },
+        {
+          "ancora": "O Dedé quer um fone.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Dedé quer um fone.",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "O que a gente pode conferir antes de decidir,",
+          "alvo": "celular-oferta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O relógio da oferta corre; a câmera fica parada"
+        },
+        {
+          "ancora": "O que a gente pode conferir antes de decidir,",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O Júlio escreveu dois preços do mesmo modelo.",
+          "alvo": "papel-dois-precos",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio escreve num papel, em duas colunas: R$ 70 + R$ 15 e R$ 80 + R$ 0"
+        },
+        {
+          "ancora": "O Júlio escreveu dois preços do mesmo modelo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Júlio escreveu dois preços do mesmo modelo.",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Qual é o menor total?",
+          "alvo": "totais",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Dois lugares vazios para os totais pulsam embaixo das colunas"
+        },
+        {
+          "ancora": "Qual é o menor total?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 6
+        },
+        {
+          "ancora": "Setenta mais quinze dá oitenta e cinco.",
+          "alvo": "totais",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os totais aparecem, R$ 85 e R$ 80, e ficam parados 2 s"
+        },
+        {
+          "ancora": "Setenta mais quinze dá oitenta e cinco.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Colocar os valores lado a lado no papel",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Ele tinha cem reais para o fone e o passeio do fim de semana.",
+          "alvo": "barra-cem-reais",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Uma barra de R$ 100 em escala fixa; R$ 30 se separam para o passeio"
+        },
+        {
+          "ancora": "Ele tinha cem reais para o fone e o passeio do fim de semana.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Se gastasse oitenta, sobravam vinte.",
+          "alvo": "barra-cem-reais",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "O fone de R$ 80 ocupa a barra; sobram R$ 20, que não cobrem os R$ 30 do passeio. Os R$ 10 que faltam ficam marcados"
+        },
+        {
+          "ancora": "Se gastasse oitenta, sobravam vinte.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Qual seria a sua escolha?",
+          "alvo": "tres-escolhas",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Três cartões, comprar e adiar o passeio, outro modelo e esperar; um visto vazio pulsa"
+        },
+        {
+          "ancora": "Qual seria a sua escolha?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "O Dedé preferiu esperar.",
+          "alvo": "tres-escolhas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O cartão esperar ganha o visto"
+        },
+        {
+          "ancora": "O Dedé preferiu esperar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com adolescentes, os amigos podem pesar na decisão,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com adolescentes, os amigos podem pesar na decisão,",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O fone antigo machucava a orelha dele.",
+          "alvo": "fone-antigo",
+          "mecanismo": "aparecer",
+          "detalhe": "O fone antigo do Dedé, com um sinal de incômodo na orelha"
+        },
+        {
+          "ancora": "O fone antigo machucava a orelha dele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O fone antigo machucava a orelha dele.",
+          "alvo": "dede-inventor",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Uma etiqueta e um preço de entrega também servem.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "A barra de cem reais com a reserva do passeio separada e os dez reais que faltam marcados"
+    },
+    {
+      "clipe": "video-a6-meta",
+      "aula": 6,
+      "titulo": "Uma meta para juntar",
+      "duracaoEstimadaS": 127,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "cozinha",
+      "objetos": [
+        "brinquedo-vitrine",
+        "semanas-da-meta",
+        "desenho-geladeira",
+        "pote-gaveta",
+        "tres-tardes"
+      ],
+      "planos": [
+        {
+          "ancora": "O brinquedo da Debinha custava trinta reais.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Quantas semanas até os trinta?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "E a meta ficou à vista.",
+          "plano": "detalhe",
+          "alvo": "desenho-geladeira"
+        },
+        {
+          "ancora": "Na terceira semana,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "A Debinha escolheu manter a meta,",
+          "plano": "detalhe",
+          "alvo": "pote-gaveta"
+        },
+        {
+          "ancora": "Na sexta semana,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Escolham uma meta que caiba na rotina de vocês.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O brinquedo da Debinha custava trinta reais.",
+          "alvo": "brinquedo-vitrine",
+          "mecanismo": "aparecer",
+          "detalhe": "Cozinha: Debinha e Helena à mesa, com o desenho do brinquedo e o preço R$ 30"
+        },
+        {
+          "ancora": "O brinquedo da Debinha custava trinta reais.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O brinquedo da Debinha custava trinta reais.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quantas semanas até os trinta?",
+          "alvo": "semanas-da-meta",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Uma fila de semanas vazias pulsa ao lado dos R$ 30"
+        },
+        {
+          "ancora": "Quantas semanas até os trinta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 6
+        },
+        {
+          "ancora": "Cinco.",
+          "alvo": "semanas-da-meta",
+          "mecanismo": "contar",
+          "detalhe": "Cinco moedas de R$ 6 entram, uma por semana: 6, 12, 18, 24 e 30"
+        },
+        {
+          "ancora": "Cinco.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E a meta ficou à vista.",
+          "alvo": "desenho-geladeira",
+          "mecanismo": "aparecer",
+          "detalhe": "O desenho do brinquedo dividido em cinco partes, preso na geladeira"
+        },
+        {
+          "ancora": "E a meta ficou à vista.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A cada semana, pinta uma parte.",
+          "alvo": "desenho-geladeira",
+          "mecanismo": "contar",
+          "detalhe": "Duas partes se pintam, uma de cada vez"
+        },
+        {
+          "ancora": "A cada semana, pinta uma parte.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A cada semana, pinta uma parte.",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Na terceira semana,",
+          "alvo": "semanas-da-meta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A terceira semana fica sem moeda, com uma figurinha no lugar: R$ 12 guardados, faltam R$ 18"
+        },
+        {
+          "ancora": "Na terceira semana,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na terceira semana,",
+          "alvo": "debinha-crianca",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "A Debinha escolheu manter a meta,",
+          "alvo": "pote-gaveta",
+          "mecanismo": "mover",
+          "detalhe": "O pote vai para a gaveta, com Helena; uma semana a mais se acrescenta no desenho"
+        },
+        {
+          "ancora": "A Debinha escolheu manter a meta,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na sexta semana,",
+          "alvo": "semanas-da-meta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Cinco depósitos em seis semanas: o desenho se completa"
+        },
+        {
+          "ancora": "Na sexta semana,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na sexta semana,",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Em outra família, seis reais podem fazer falta.",
+          "alvo": "tres-tardes",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, uma meta sem dinheiro: três tardes marcadas no calendário para terminar uma história"
+        },
+        {
+          "ancora": "Em outra família, seis reais podem fazer falta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Escolham uma meta que caiba na rotina de vocês.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Esperar só faz sentido quando o combinado é possível",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com esta aula, a gente fecha os quatro campos de treino.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "O desenho da geladeira completo, ao lado do calendário com três tardes marcadas para a meta sem dinheiro"
+    },
+    {
+      "clipe": "video-a7-ponte",
+      "aula": 7,
+      "titulo": "Por que a ponte",
+      "duracaoEstimadaS": 149,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "campo-de-futebol",
+      "objetos": [
+        "figurante-menino-passe",
+        "figurantes-adversarios",
+        "cones",
+        "cozinha-festa",
+        "cartaz-grupo",
+        "ponte-desenhada",
+        "conta-linhas",
+        "balao-gata",
+        "tres-perguntas"
+      ],
+      "planos": [
+        {
+          "ancora": "Chegamos à última parte do curso:",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Pensa num menino que acerta todos os passes no treino de cones.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Por isso o bom técnico faz jogo-treino:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "A Debinha queria apagar uma conta inteira.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu falei da gata que pulava alto demais",
+          "plano": "proximo",
+          "alvo": "balao-gata"
+        },
+        {
+          "ancora": "Eu mudei uma coisa de cada vez!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Na conta, ela comparou cada linha com a anterior",
+          "plano": "detalhe",
+          "alvo": "conta-linhas"
+        },
+        {
+          "ancora": "Eu fiz três perguntas, em momentos diferentes.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Na próxima parte,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Chegamos à última parte do curso:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Pensa num menino que acerta todos os passes no treino de cones.",
+          "alvo": "figurante-menino-passe",
+          "mecanismo": "aparecer",
+          "detalhe": "Um menino passa a bola entre cones, sozinho; todos os passes certos"
+        },
+        {
+          "ancora": "Pensa num menino que acerta todos os passes no treino de cones.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Aí chega o jogo,",
+          "alvo": "figurantes-adversarios",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Entram adversários correndo e uma torcida; o mesmo passe sai torto"
+        },
+        {
+          "ancora": "Aí chega o jogo,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Por isso o bom técnico faz jogo-treino:",
+          "alvo": "cones",
+          "mecanismo": "mover",
+          "detalhe": "Os cones dão lugar a um colega marcando; o passe vai certo de novo"
+        },
+        {
+          "ancora": "Por isso o bom técnico faz jogo-treino:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pense numa festa em que muita gente quer ajudar na cozinha.",
+          "alvo": "cozinha-festa",
+          "mecanismo": "aparecer",
+          "detalhe": "No quadro de ideias, à esquerda, uma cozinha de festa com uma mesa livre e três pessoas"
+        },
+        {
+          "ancora": "Pense numa festa em que muita gente quer ajudar na cozinha.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora pense num trabalho em grupo",
+          "alvo": "cartaz-grupo",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "À direita, um grupo de alunos em volta de um único cartaz"
+        },
+        {
+          "ancora": "Agora pense num trabalho em grupo",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O que a cozinha tem a ver com o cartaz?",
+          "alvo": "ponte-desenhada",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Entre os dois quadros, uma ponte vazia pulsa"
+        },
+        {
+          "ancora": "O que a cozinha tem a ver com o cartaz?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Nos dois casos, dá para dividir tarefas",
+          "alvo": "ponte-desenhada",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A ponte se desenha: tarefas em paralelo dos dois lados e uma fila para o único espaço"
+        },
+        {
+          "ancora": "Nos dois casos, dá para dividir tarefas",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha queria apagar uma conta inteira.",
+          "alvo": "conta-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa de estudos: Debinha com a borracha sobre uma conta de várias linhas"
+        },
+        {
+          "ancora": "A Debinha queria apagar uma conta inteira.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha queria apagar uma conta inteira.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu falei da gata que pulava alto demais",
+          "alvo": "balao-gata",
+          "mecanismo": "aparecer",
+          "detalhe": "Um balão com a gata do jogo pulando alto aparece entre Helena e Debinha"
+        },
+        {
+          "ancora": "Eu falei da gata que pulava alto demais",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Eu mudei uma coisa de cada vez!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Eu mudei uma coisa de cada vez!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Na conta, ela comparou cada linha com a anterior",
+          "alvo": "conta-linhas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "As linhas se comparam duas a duas; um número copiado errado ganha contorno, e as linhas de baixo que dependem dele se refazem"
+        },
+        {
+          "ancora": "Na conta, ela comparou cada linha com a anterior",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Eu fiz três perguntas, em momentos diferentes.",
+          "alvo": "tres-perguntas",
+          "mecanismo": "contar",
+          "detalhe": "Três balões curtos aparecem, um por vez: Como fez? Onde mais? O que muda aqui?"
+        },
+        {
+          "ancora": "Eu fiz três perguntas, em momentos diferentes.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na próxima parte,",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "A ponte entre a cozinha e o cartaz, com as três perguntas paradas ao lado de Helena"
+    },
+    {
+      "clipe": "video-a7-conversa",
+      "aula": 7,
+      "titulo": "A conversa de cada semana",
+      "duracaoEstimadaS": 158,
+      "elenco": ["helena", "dede-inventor"],
+      "cenario": "sala-de-estar",
+      "objetos": [
+        "desenho-duas-versoes",
+        "quatro-pontes",
+        "plano-do-jogo-e-trabalho",
+        "balao-cozinha-cartaz",
+        "fichas-dos-planetas",
+        "cartao-dica-familia",
+        "calendario-mes"
+      ],
+      "planos": [
+        {
+          "ancora": "Escolha uma hora tranquila.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Aqui eu vi duas versões.",
+          "plano": "detalhe",
+          "alvo": "desenho-duas-versoes"
+        },
+        {
+          "ancora": "Cada campo de treino do curso tem uma ponte natural.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Numa dessas conversas, o próprio Dedé percebeu",
+          "plano": "proximo",
+          "alvo": "plano-do-jogo-e-trabalho"
+        },
+        {
+          "ancora": "Quando a ligação não aparece, você pode mostrar como pensou.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Façam uma tentativa no lugar novo.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "mas repetiu a mesma curiosidade sobre Marte.",
+          "plano": "detalhe",
+          "alvo": "fichas-dos-planetas"
+        },
+        {
+          "ancora": "o registro do mês na área da família traz uma dica",
+          "plano": "proximo",
+          "alvo": "cartao-dica-familia"
+        },
+        {
+          "ancora": "Quando foi que vocês precisaram mudar de plano?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Com o Dedé, eu pedi licença.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Escolham uma oportunidade por semana, por até um mês.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O passo a passo está logo abaixo do vídeo.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Escolha uma hora tranquila.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Aqui eu vi duas versões.",
+          "alvo": "desenho-duas-versoes",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Duas versões do mesmo desenho, lado a lado"
+        },
+        {
+          "ancora": "Aqui eu vi duas versões.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Cada campo de treino do curso tem uma ponte natural.",
+          "alvo": "quatro-pontes",
+          "mecanismo": "contar",
+          "detalhe": "Quatro pontes curtas acendem uma por vez: plano do jogo e trabalho, se então e combinados, meta e mesada, mostrar o jogo e apresentar"
+        },
+        {
+          "ancora": "Cada campo de treino do curso tem uma ponte natural.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Numa dessas conversas, o próprio Dedé percebeu",
+          "alvo": "plano-do-jogo-e-trabalho",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Dedé olha o plano do jogo e o do trabalho lado a lado e sorri"
+        },
+        {
+          "ancora": "Numa dessas conversas, o próprio Dedé percebeu",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Numa dessas conversas, o próprio Dedé percebeu",
+          "alvo": "dede-inventor",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "Quando a ligação não aparece, você pode mostrar como pensou.",
+          "alvo": "balao-cozinha-cartaz",
+          "mecanismo": "aparecer",
+          "detalhe": "Um balão de Helena com a cozinha da festa e uma seta para o cartaz"
+        },
+        {
+          "ancora": "Quando a ligação não aparece, você pode mostrar como pensou.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Façam uma tentativa no lugar novo.",
+          "alvo": "fichas-dos-planetas",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "O grupo do Dedé divide os planetas em fichas"
+        },
+        {
+          "ancora": "Façam uma tentativa no lugar novo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "mas repetiu a mesma curiosidade sobre Marte.",
+          "alvo": "fichas-dos-planetas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Duas fichas iguais de Marte se sobrepõem e piscam uma vez"
+        },
+        {
+          "ancora": "mas repetiu a mesma curiosidade sobre Marte.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Então eles combinaram um planeta por pessoa.",
+          "alvo": "fichas-dos-planetas",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "As fichas se redistribuem, um planeta por pessoa"
+        },
+        {
+          "ancora": "Então eles combinaram um planeta por pessoa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "o registro do mês na área da família traz uma dica",
+          "alvo": "cartao-dica-familia",
+          "mecanismo": "aparecer",
+          "detalhe": "Captura real da dica do mês no Família, com dados fictícios, se disponível"
+        },
+        {
+          "ancora": "o registro do mês na área da família traz uma dica",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quando foi que vocês precisaram mudar de plano?",
+          "alvo": "calendario-mes",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um calendário vazio pulsa ao lado de Helena"
+        },
+        {
+          "ancora": "Quando foi que vocês precisaram mudar de plano?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Com o Dedé, eu pedi licença.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com o Dedé, eu pedi licença.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ele pediu para ser depois do jantar, e eu esperei.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Ele pediu para ser depois do jantar, e eu esperei.",
+          "alvo": "dede-inventor",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Escolham uma oportunidade por semana, por até um mês.",
+          "alvo": "calendario-mes",
+          "mecanismo": "contar",
+          "detalhe": "O calendário do mês ganha uma marca por semana, quatro ao todo, ainda vazias"
+        },
+        {
+          "ancora": "Escolham uma oportunidade por semana, por até um mês.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O passo a passo está logo abaixo do vídeo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "O calendário do mês com quatro marcas vazias, uma por semana, ao lado de Helena"
+    },
+    {
+      "clipe": "video-a8-plano",
+      "aula": 8,
+      "titulo": "Uma semana que cabe na rotina",
+      "duracaoEstimadaS": 179,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "porta-de-casa",
+      "objetos": [
+        "apostila-plano",
+        "garrafinha",
+        "figuras-mochila",
+        "calendario-tres-dias",
+        "plano-em-branco",
+        "tres-jeitos"
+      ],
+      "planos": [
+        {
+          "ancora": "Chegamos à última aula.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O que você gostaria que ficasse um pouco mais fácil?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E eu quero parar de procurar a garrafinha no último minuto.",
+          "plano": "detalhe",
+          "alvo": "garrafinha"
+        },
+        {
+          "ancora": "A Debinha sugeriu desenhar três coisas que costuma esquecer.",
+          "plano": "detalhe",
+          "alvo": "figuras-mochila"
+        },
+        {
+          "ancora": "Na segunda, vou mostrar como faço.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Esse calendário é um exemplo.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "E quando vão rever o combinado?",
+          "plano": "detalhe",
+          "alvo": "plano-em-branco"
+        },
+        {
+          "ancora": "Uma criança de cinco anos pode experimentar com dois objetos de verdade.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "E se quiserem usar a plataforma?",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Chegamos à última aula.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Se o seu plano começa com",
+          "alvo": "apostila-plano",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um plano enorme, cheio de linhas, encolhe até uma linha só"
+        },
+        {
+          "ancora": "Se o seu plano começa com",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O que você gostaria que ficasse um pouco mais fácil?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O que você gostaria que ficasse um pouco mais fácil?",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu quero brincar um pouco antes da escola!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Eu quero brincar um pouco antes da escola!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E eu quero parar de procurar a garrafinha no último minuto.",
+          "alvo": "garrafinha",
+          "mecanismo": "aparecer",
+          "detalhe": "A garrafinha esquecida na mesa da cozinha, ao fundo"
+        },
+        {
+          "ancora": "E eu quero parar de procurar a garrafinha no último minuto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Debinha sugeriu desenhar três coisas que costuma esquecer.",
+          "alvo": "figuras-mochila",
+          "mecanismo": "contar",
+          "detalhe": "Três figuras aparecem, uma por vez: caderno, garrafinha e estojo"
+        },
+        {
+          "ancora": "A Debinha sugeriu desenhar três coisas que costuma esquecer.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na segunda, vou mostrar como faço.",
+          "alvo": "calendario-tres-dias",
+          "mecanismo": "aparecer",
+          "detalhe": "Um calendário com três dias: segunda (Helena mostra), quarta (Debinha confere) e sexta (conversa), com folga entre eles"
+        },
+        {
+          "ancora": "Na segunda, vou mostrar como faço.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Esse calendário é um exemplo.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Agora é a sua vez.",
+          "alvo": "plano-em-branco",
+          "mecanismo": "aparecer",
+          "detalhe": "O plano em branco da apostila, com cinco linhas vazias que acendem com as perguntas"
+        },
+        {
+          "ancora": "Agora é a sua vez.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E quando vão rever o combinado?",
+          "alvo": "plano-em-branco",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "As cinco linhas vazias pulsam juntas; nada se preenche"
+        },
+        {
+          "ancora": "E quando vão rever o combinado?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 10
+        },
+        {
+          "ancora": "Uma criança de cinco anos pode experimentar com dois objetos de verdade.",
+          "alvo": "tres-jeitos",
+          "mecanismo": "contar",
+          "detalhe": "Três jeitos lado a lado, um por vez: dois objetos de verdade, um adolescente com a própria agenda e dois cartões para apontar"
+        },
+        {
+          "ancora": "Uma criança de cinco anos pode experimentar com dois objetos de verdade.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E se quiserem usar a plataforma?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Escolham uma só coisa.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quer ver o que aconteceu com os nossos planos?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        }
+      ],
+      "terminaEm": "O plano em branco da apostila, com as cinco linhas vazias, ao lado de Helena"
+    },
+    {
+      "clipe": "video-a8-fechamento",
+      "aula": 8,
+      "titulo": "Nossa família, um mês depois",
+      "duracaoEstimadaS": 179,
+      "elenco": ["helena", "debinha-crianca", "dede-inventor"],
+      "cenario": "porta-de-casa",
+      "objetos": [
+        "garrafinha",
+        "mesa-do-cafe",
+        "figura-garrafa",
+        "desenho-casa-da-avo",
+        "arquivo-com-nome",
+        "mensagem-professor",
+        "tres-partes",
+        "alarme",
+        "manter-mudar-parar",
+        "certificado"
+      ],
+      "planos": [
+        {
+          "ancora": "Um mês depois, a garrafinha ainda deu trabalho.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Será que a lista não funcionou?",
+          "plano": "detalhe",
+          "alvo": "garrafinha"
+        },
+        {
+          "ancora": "Em que momento você pega a garrafa pela última vez?",
+          "plano": "proximo",
+          "alvo": "mesa-do-cafe"
+        },
+        {
+          "ancora": "Nós duas tiramos a figura da garrafinha da lista da noite",
+          "plano": "detalhe",
+          "alvo": "figura-garrafa"
+        },
+        {
+          "ancora": "Mudou a pista, mudou a hora.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "No fim de semana, a Debinha quis levar um livro e os lápis",
+          "plano": "detalhe",
+          "alvo": "desenho-casa-da-avo"
+        },
+        {
+          "ancora": "E o Dedé?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Antes de discutir, ele mostrou a parte que estava difícil.",
+          "plano": "detalhe",
+          "alvo": "arquivo-com-nome"
+        },
+        {
+          "ancora": "o primeiro passo seria mandar uma pergunta ao professor.",
+          "plano": "detalhe",
+          "alvo": "mensagem-professor"
+        },
+        {
+          "ancora": "Dias depois, o Dedé separou a pesquisa em três partes",
+          "plano": "detalhe",
+          "alvo": "tres-partes"
+        },
+        {
+          "ancora": "Quis experimentar um alarme.",
+          "plano": "detalhe",
+          "alvo": "alarme"
+        },
+        {
+          "ancora": "Para rever o seu plano, procure uma cena concreta.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Se quiser continuar,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O certificado registra a sua participação neste curso.",
+          "plano": "detalhe",
+          "alvo": "certificado"
+        },
+        {
+          "ancora": "Tem alguma coisa que você quer tentar de outro jeito?",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Um mês depois, a garrafinha ainda deu trabalho.",
+          "alvo": "garrafinha",
+          "mecanismo": "aparecer",
+          "detalhe": "Manhã: a mochila pronta na porta e a garrafinha esquecida na mesa do café"
+        },
+        {
+          "ancora": "Um mês depois, a garrafinha ainda deu trabalho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Um mês depois, a garrafinha ainda deu trabalho.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Será que a lista não funcionou?",
+          "alvo": "garrafinha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A garrafinha ganha um ponto de interrogação; a câmera para"
+        },
+        {
+          "ancora": "Será que a lista não funcionou?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Em que momento você pega a garrafa pela última vez?",
+          "alvo": "mesa-do-cafe",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha aponta a mesa do café"
+        },
+        {
+          "ancora": "Em que momento você pega a garrafa pela última vez?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Em que momento você pega a garrafa pela última vez?",
+          "alvo": "debinha-crianca",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Nós duas tiramos a figura da garrafinha da lista da noite",
+          "alvo": "figura-garrafa",
+          "mecanismo": "mover",
+          "detalhe": "A figura da garrafinha sai da lista da mochila e vai para perto da porta, ao lado do tênis"
+        },
+        {
+          "ancora": "Nós duas tiramos a figura da garrafinha da lista da noite",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Mudou a pista, mudou a hora.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "No fim de semana, a Debinha quis levar um livro e os lápis",
+          "alvo": "desenho-casa-da-avo",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha faz outro desenho: livro e lápis para a casa da avó"
+        },
+        {
+          "ancora": "No fim de semana, a Debinha quis levar um livro e os lápis",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "No fim de semana, a Debinha quis levar um livro e os lápis",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E o Dedé?",
+          "alvo": "arquivo-com-nome",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé no computador desenhado: um arquivo vazio, só com o nome"
+        },
+        {
+          "ancora": "E o Dedé?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E o Dedé?",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Antes de discutir, ele mostrou a parte que estava difícil.",
+          "alvo": "arquivo-com-nome",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um ponto de interrogação aparece sobre o tema do trabalho"
+        },
+        {
+          "ancora": "Antes de discutir, ele mostrou a parte que estava difícil.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Antes de discutir, ele mostrou a parte que estava difícil.",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "o primeiro passo seria mandar uma pergunta ao professor.",
+          "alvo": "mensagem-professor",
+          "mecanismo": "mover",
+          "detalhe": "Uma mensagem com um ponto de interrogação sai em direção ao ícone de um professor"
+        },
+        {
+          "ancora": "o primeiro passo seria mandar uma pergunta ao professor.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Dias depois, o Dedé separou a pesquisa em três partes",
+          "alvo": "tres-partes",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "A pesquisa se divide em três partes"
+        },
+        {
+          "ancora": "Dias depois, o Dedé separou a pesquisa em três partes",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quis experimentar um alarme.",
+          "alvo": "alarme",
+          "mecanismo": "aparecer",
+          "detalhe": "Um alarme aparece ao lado da entrega"
+        },
+        {
+          "ancora": "Quis experimentar um alarme.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Para rever o seu plano, procure uma cena concreta.",
+          "alvo": "manter-mudar-parar",
+          "mecanismo": "aparecer",
+          "detalhe": "Três cartões: manter, mudar e parar"
+        },
+        {
+          "ancora": "Para rever o seu plano, procure uma cena concreta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Vocês querem manter, mudar ou parar?",
+          "alvo": "manter-mudar-parar",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Os três cartões parados; um visto vazio pulsa"
+        },
+        {
+          "ancora": "Vocês querem manter, mudar ou parar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 8
+        },
+        {
+          "ancora": "Se quiser continuar,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O certificado registra a sua participação neste curso.",
+          "alvo": "certificado",
+          "mecanismo": "aparecer",
+          "detalhe": "O certificado desenhado, sem nome e sem oferta junto"
+        },
+        {
+          "ancora": "O certificado registra a sua participação neste curso.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Tem alguma coisa que você quer tentar de outro jeito?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quer que eu faça a primeira com você?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Que bom ter passado esse tempo com você.",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "Helena acena em plano médio, com a figura da garrafinha perto da porta, ao fundo"
+    }
+  ]
+}

@@ -2,7 +2,9 @@ import {
   type FotosNoClubeDoJogador,
   LIMITE_DIARIO_PADRAO_MINUTOS,
   PERMISSOES_PADRAO,
+  type PedidoDePermissoes,
   type PermissoesDaFamilia,
+  type PermissoesDaFamiliaPorCrianca,
   POSICOES_DA_JORNADA,
   type SemanaDaCrianca,
   type SemanaDaFamilia,
@@ -21,8 +23,15 @@ import {
   type Janela,
   janelaDaSemana,
 } from '../domain/semana-da-familia'
-import { AcessoBloqueadoError, SomenteLeituraError } from './erros'
+import type { DireitoAoJogo } from './direito-ao-jogo'
+import {
+  AcessoBloqueadoError,
+  CriancaForaDaFamiliaError,
+  DireitoIndisponivelError,
+  SomenteLeituraError,
+} from './erros'
 import type { LeiturasDosMembros } from './leituras-dos-membros'
+import { permissoesDe } from './permissoes-efetivas'
 import type { ModoDosDesafios } from './servico-dos-desafios'
 
 /**
@@ -43,6 +52,12 @@ export class ServicoDaFamilia {
       leituras: LeiturasDosMembros
       logger: Logger
       agora?: () => Date
+      /**
+       * O direito positivo ao jogo (P1-03): só a criança coberta "vê o jogo" na semana; cobertura
+       * indisponível recusa a leitura com424, sem afirmar falta de licença. Ausente (testes sem
+       * Members), conserva o comportamento das fixtures isoladas.
+       */
+      direito?: Pick<DireitoAoJogo, 'daFamilia' | 'daConta'>
     },
   ) {
     this.agora = deps.agora ?? (() => new Date())
@@ -53,10 +68,18 @@ export class ServicoDaFamilia {
     const janela = janelaDaSemana(agora)
     const limite =
       (await this.deps.jogo.lerLimite(responsavel.contaId)) ?? LIMITE_DIARIO_PADRAO_MINUTOS
-    // As crianças que veem o jogo: a mesma decisão de quando cada uma abre o jogo.
-    const veem = perfis.filter(
+    // As crianças que veem o jogo: a mesma decisão de quando cada uma abre o jogo, com o direito
+    // positivo de cada perfil (P1-03). Só pergunta quando a política já deixaria alguém.
+    const pelaPolitica = perfis.filter(
       (id) => decidirAcesso(this.deps.politica, criancaDa(responsavel, id)).liberado,
     )
+    const cobertos =
+      pelaPolitica.length > 0 && this.deps.direito
+        ? await this.deps.direito.daFamilia(responsavel, pelaPolitica)
+        : undefined
+    if (cobertos === null) throw new DireitoIndisponivelError()
+    const veem =
+      cobertos === undefined ? pelaPolitica : pelaPolitica.filter((id) => cobertos.has(id))
     const base = { inicio: janela.inicio, fim: janela.fim, limiteDiarioMinutos: limite }
     if (veem.length === 0)
       return { ...base, algumaCriancaVe: false, criancas: [], aindaSemJogo: [] }
@@ -91,29 +114,84 @@ export class ServicoDaFamilia {
     }
   }
 
-  async lerPermissoes(responsavel: Responsavel): Promise<PermissoesDaFamilia> {
-    return (await this.deps.familia.lerPermissoes(responsavel.contaId)) ?? { ...PERMISSOES_PADRAO }
+  /**
+   * A regra da família e, com `porCrianca` (`?porCrianca=1`, 16/12/2026), as crianças com escolha
+   * própria. Sem ele, só os três campos: as telas de antes leem com o esquema estrito.
+   */
+  async lerPermissoes(
+    responsavel: Responsavel,
+    porCrianca = false,
+  ): Promise<PermissoesDaFamilia | PermissoesDaFamiliaPorCrianca> {
+    const [familia, criancas] = await Promise.all([
+      this.deps.familia.lerPermissoes(responsavel.contaId),
+      porCrianca ? this.deps.familia.lerPermissoesDasCriancas(responsavel.contaId) : [],
+    ])
+    const regra = familia ?? { ...PERMISSOES_PADRAO }
+    return porCrianca ? { ...regra, porCrianca: criancas } : regra
   }
 
   /**
-   * Fotos no Clube (N08b): a criança lê só esta permissão da conta dela. Adulto e conta sem
-   * escolha guardada: desligado. Quem não vê o jogo recebe o bloqueio de sempre.
+   * Fotos no Clube (N08b): a criança lê só esta permissão, a que vale para ELA (a escolha dela ou a
+   * da família, 16/12/2026). Adulto e conta sem escolha guardada: desligado. Quem não vê o jogo
+   * recebe o bloqueio de sempre.
    */
   async fotosNoClube(jogador: Jogador): Promise<FotosNoClubeDoJogador> {
     const decisao = decidirAcesso(this.deps.politica, jogador)
     if (!decisao.liberado) throw new AcessoBloqueadoError(decisao.motivo)
     if (jogador.publico !== 'kids' || jogador.contaId === null)
       return { versao: VERSAO_DAS_FOTOS_NO_CLUBE, fotosNoClube: false }
-    const p = (await this.deps.familia.lerPermissoes(jogador.contaId)) ?? PERMISSOES_PADRAO
+    const p = await permissoesDe(this.deps.familia, jogador.contaId, jogador.id)
     return { versao: VERSAO_DAS_FOTOS_NO_CLUBE, fotosNoClube: p.fotosNoClube }
   }
 
+  /**
+   * Com `perfilId` (16/12/2026), grava só daquela criança, depois de conferir que ela é da família
+   * da sessão, e devolve a leitura com `porCrianca`. Sem ele, a regra da família, como antes. O
+   * `porCrianca` que vier no corpo é ignorado (quem devolve o que leu com um interruptor trocado).
+   */
   async gravarPermissoes(
     responsavel: Responsavel,
-    permissoes: PermissoesDaFamilia,
-  ): Promise<PermissoesDaFamilia> {
+    pedido: PedidoDePermissoes,
+    porCrianca = false,
+  ): Promise<PermissoesDaFamilia | PermissoesDaFamiliaPorCrianca> {
     if (responsavel.somenteLeitura) throw new SomenteLeituraError()
-    return this.deps.familia.gravarPermissoes(responsavel.contaId, permissoes, this.agora())
+    const tres: PermissoesDaFamilia = {
+      visitasDeIrmaos: pedido.visitasDeIrmaos,
+      visitasDeOutrasCriancas: pedido.visitasDeOutrasCriancas,
+      fotosNoClube: pedido.fotosNoClube,
+    }
+    if (pedido.perfilId !== undefined) {
+      await this.exigirCriancaDaFamilia(responsavel, pedido.perfilId)
+      await this.deps.familia.gravarPermissoesDaCrianca(
+        responsavel.contaId,
+        { perfilId: pedido.perfilId, ...tres },
+        this.agora(),
+      )
+      return this.lerPermissoes(responsavel, true)
+    }
+    const gravada = await this.deps.familia.gravarPermissoes(
+      responsavel.contaId,
+      tres,
+      this.agora(),
+    )
+    if (!porCrianca) return gravada
+    return {
+      ...gravada,
+      porCrianca: await this.deps.familia.lerPermissoesDasCriancas(responsavel.contaId),
+    }
+  }
+
+  /**
+   * A criança é desta família: já jogou nesta conta (o próprio serviço viu) ou o Members diz que o
+   * perfil é do responsável da sessão. Sem como provar (Members fora): 424, nunca grava.
+   */
+  private async exigirCriancaDaFamilia(responsavel: Responsavel, perfilId: string) {
+    const jogou = await this.deps.familia.perfisDaConta(responsavel.contaId, [perfilId])
+    if (jogou.length > 0) return
+    if (!this.deps.direito) throw new CriancaForaDaFamiliaError()
+    const daConta = await this.deps.direito.daConta(responsavel, perfilId)
+    if (daConta === null) throw new DireitoIndisponivelError()
+    if (!daConta) throw new CriancaForaDaFamiliaError()
   }
 
   /**

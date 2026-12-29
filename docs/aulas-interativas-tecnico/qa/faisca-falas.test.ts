@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 import { discoverySpeechSteps } from '../../../packages/core/src/learning/scene'
-import ilha from '../../aulas-interativas/faisca/a-ilha-do-farol/zappy-etapas.json'
-import ponte from '../../aulas-interativas/faisca/poder-a-ponte-apressada/zappy-etapas.json'
-import moedas from '../../aulas-interativas/faisca/poder-moedas-no-caminho/zappy-etapas.json'
-import simbolos from '../../aulas-interativas/faisca/poder-o-bau-dos-simbolos/zappy-etapas.json'
-import cabana from '../../aulas-interativas/faisca/poder-o-segredo-da-cabana/zappy-etapas.json'
+import ilha from '../../aulas-interativas/arquivados/a-ilha-do-farol/zappy-etapas.json'
+import ponte from '../../aulas-interativas/arquivados/poder-a-ponte-apressada/zappy-etapas.json'
+import moedas from '../../aulas-interativas/arquivados/poder-moedas-no-caminho/zappy-etapas.json'
+import simbolos from '../../aulas-interativas/arquivados/poder-o-bau-dos-simbolos/zappy-etapas.json'
+import cabana from '../../aulas-interativas/arquivados/poder-o-segredo-da-cabana/zappy-etapas.json'
 
 const ordenar = (falas: { id: string; text: string }[]) =>
   [...falas].sort((a, b) => a.id.localeCompare(b.id))

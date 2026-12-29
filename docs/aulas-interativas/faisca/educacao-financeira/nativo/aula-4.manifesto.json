@@ -1,0 +1,134 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-4",
+  "title": "Guardar e poder usar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Guardar para depois\n\nReconhecer que a caixa guarda e não cria fichas: uma ficha nova vem de quem a coloca.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando vou precisar?\n\nRelacionar o momento da necessidade à possibilidade de acesso.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Brinque com Debinha. Você pode tocar ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A caixa só guarda. Ficha nova entra quando alguém coloca.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde a ficha da Debinha na caixa.",
+                "hints": [
+                  "Toque na ficha que está com a Debinha.",
+                  "A caixa tinha duas fichas. Você colocou mais uma."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "guardar",
+                  "depois": "A tampa fechou. Quantas fichas vão aparecer quando a caixa abrir?",
+                  "versaoCaixas": 2
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "guardar",
+                  "inicio": 1,
+                  "fim": [3],
+                  "ajuste": "A ficha ainda está com a Debinha.",
+                  "tente": "A caixa só guarda. Conte as duas de antes e a que você colocou.",
+                  "explanation": "Três! A caixa guardou as duas de antes e a que você colocou."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma caixa abre hoje. O cadeado da outra só abre depois de três sóis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A Debinha quer um picolé amanhã. Qual caixa ajuda?",
+                "hints": [
+                  "Procure a caixa que já abre.",
+                  "Os três sóis passaram e o cadeado abriu. A ficha ficou guardada lá."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "prazo",
+                  "depois": "A Debinha comprou o picolé. Três dias depois, ela quer um suco. Qual caixa ajuda?",
+                  "versaoCaixas": 2
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "prazo",
+                  "inicio": 1,
+                  "fim": [2],
+                  "ajuste": "O cadeado só abre depois de três sóis. Amanhã, esta caixa ainda vai estar fechada.",
+                  "tente": "Esta caixa ficou vazia. Olhe o cadeado da outra.",
+                  "explanation": "A do cadeado! Os três dias passaram, ela abriu, e a ficha estava lá."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Guardar para depois",
+      "objective": "Reconhecer que a caixa guarda e não cria fichas: uma ficha nova vem de quem a coloca.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando vou precisar?",
+      "objective": "Relacionar o momento da necessidade à possibilidade de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer que a caixa conserva as fichas guardadas e escolher a caixa pelo dia em que ela abre.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

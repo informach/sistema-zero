@@ -1,0 +1,236 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 182,
+      "y": 159,
+      "escala": 1.11
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1092,
+      "y": 108,
+      "escala": 0.71,
+      "ate": "Imagine que ele"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1091,
+      "y": 658,
+      "escala": 0.38,
+      "ate": "que vem andando"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-praca",
+      "id": "parque",
+      "x": 442,
+      "y": 96,
+      "escala": 1,
+      "ate": "Levante a sua"
+    },
+    {
+      "arte": "clube-detetive-escorrega",
+      "id": "brinquedo",
+      "x": 524,
+      "y": 219,
+      "escala": 0.92,
+      "ate": "Levante a sua"
+    },
+    {
+      "arte": "clube-detetive-arvore-alta",
+      "id": "arvore",
+      "x": 1409,
+      "y": 126,
+      "escala": 0.91,
+      "ate": "Levante a sua"
+    },
+    {
+      "arte": "clube-detetive-pino-virada",
+      "id": "debinha-praca",
+      "x": 1000,
+      "y": 658,
+      "escala": 0.38,
+      "de": "que vem andando",
+      "ate": "Levante a sua",
+      "mover": [
+        {
+          "em": "vem andando",
+          "x": 1000,
+          "y": 594,
+          "duracao": 1.3,
+          "arco": 0
+        },
+        {
+          "em": "vira para o lado",
+          "x": 1350,
+          "y": 540,
+          "duracao": 1.28,
+          "arco": 17
+        },
+        {
+          "em": "Como os dois",
+          "x": 1000,
+          "y": 594,
+          "duracao": 0.88,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-esquerda",
+      "id": "vira-esquerda",
+      "x": 768,
+      "y": 457,
+      "escala": 1,
+      "de": "Debinha vira para a direita",
+      "ate": "Levante a sua",
+      "pulsar": [
+        {
+          "fala": "O Dedé usou",
+          "offset": 0.31,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "vira-direita",
+      "x": 1201,
+      "y": 589,
+      "escala": 1,
+      "de": {
+        "fala": "vira para o lado",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Levante a sua",
+      "pulsar": ["A Debinha virou"]
+    },
+    {
+      "arte": "clube-detetive-pino-costas",
+      "id": "virado",
+      "x": 829,
+      "y": 109,
+      "escala": 1.1,
+      "de": "Imagine que ele",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "resposta",
+      "x": 1227,
+      "y": 485,
+      "escala": 1.34,
+      "de": {
+        "fala": "Agora a direita dele está",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1,
+      "pose": "apresentar",
+      "segundos": 2.45,
+      "alvo": "parque"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Debinha vira para a direita",
+      "pose": "apresentar",
+      "segundos": 4.14,
+      "alvo": "brinquedo"
+    },
+    {
+      "ator": "helena",
+      "em": "Por que a Debinha",
+      "pose": "escuta",
+      "segundos": 3.97,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Por que a Debinha",
+      "pose": "pensar",
+      "segundos": 3.5,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "O Dedé usou",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.98,
+      "alvo": "brinquedo"
+    },
+    {
+      "ator": "helena",
+      "em": "quando a direita importa",
+      "pose": "apresentar",
+      "segundos": 2.3
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Levante a sua",
+      "pose": "mao-direita",
+      "segundos": 2.1,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora para que lado",
+      "pose": "escuta",
+      "segundos": 4.25,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dedé aponta para a sua direita.",
+      "ilustracao": "brinquedo"
+    },
+    {
+      "acao": "Debinha vem ao encontro dele e segue para a árvore.",
+      "ilustracao": "debinha-praca"
+    },
+    {
+      "acao": "Os dois olham em sentidos opostos.",
+      "ilustracao": "vira-direita"
+    },
+    {
+      "acao": "Dedé levanta a mão direita e reaparece de costas.",
+      "ilustracao": "virado"
+    },
+    {
+      "acao": "A seta acompanha a nova orientação.",
+      "ilustracao": "resposta"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Debinha, vira para a direita!",
+      "tomada": "fala-dede-exp-mat-6"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

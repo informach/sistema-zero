@@ -1,0 +1,1 @@
+[engaging, conversational voice] De 100 mensagens, 30 são spam. Um filtro marca 24 das 30 que são spam e 6 das 70 que não são. Uma mensagem foi marcada. Qual é a chance de ela ser spam?

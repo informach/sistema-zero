@@ -9,7 +9,7 @@ import { randomUUID } from 'node:crypto'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createLessonAsset, pintaAssetFromWire, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
 
 const CRIANCA = '33333333-3333-3333-3333-333333333333'
 const IRMA = '44444444-4444-4444-4444-444444444444'
@@ -81,12 +81,22 @@ const vagas = (app: App, userId: string, lessonId: string, blockId: string) =>
     }),
   )
 
-const entregar = (app: App, userId: string, lessonId: string, blockId: string, asset: object) =>
+const entregar = async (
+  app: App,
+  userId: string,
+  lessonId: string,
+  blockId: string,
+  asset: object,
+) =>
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/blocks/${blockId}/pinta-submission`, {
       method: 'POST',
       headers: headers(userId),
-      body: JSON.stringify({ asset }),
+      body: JSON.stringify({
+        operationId: randomUUID(),
+        revision: await lessonBlockRevisionForTest(app, blockId),
+        asset,
+      }),
     }),
   )
 
@@ -113,9 +123,8 @@ describe('vagas de arte: a criança recebe o próprio desenho no jogo', () => {
   test('depois de entregar, a vaga traz o desenho; o reenvio troca pelo mais novo', async () => {
     const { app, aulaDoDesenho, aulaDoJogo, pinta, estudio } = cenario()
 
-    expect((await entregar(app, CRIANCA, aulaDoDesenho, pinta, desenho('primeira'))).status).toBe(
-      200,
-    )
+    const entregue = await entregar(app, CRIANCA, aulaDoDesenho, pinta, desenho('primeira'))
+    expect({ status: entregue.status, body: await entregue.json() }).toMatchObject({ status: 200 })
     let [chave] = (await readJson(await vagas(app, CRIANCA, aulaDoJogo, estudio))).slots
     expect(chave.asset).toMatchObject({ id: 'asset-chave', name: 'primeira' })
 
@@ -197,10 +206,18 @@ describe('vagas de arte: o modelo 3D do Molda (29/11/2026)', () => {
     const enviado = await app.handle(
       new Request(
         `http://localhost/members/lessons/${aulaDoModelo}/blocks/${molda}/molda-submission`,
-        { method: 'POST', headers: headers(CRIANCA), body: JSON.stringify({ scene }) },
+        {
+          method: 'POST',
+          headers: headers(CRIANCA),
+          body: JSON.stringify({
+            operationId: randomUUID(),
+            revision: await lessonBlockRevisionForTest(app, molda),
+            scene,
+          }),
+        },
       ),
     )
-    expect(enviado.status).toBe(200)
+    expect({ status: enviado.status, body: await enviado.json() }).toMatchObject({ status: 200 })
     const [vaga] = (await readJson(await vagas(app, CRIANCA, aulaDoJogo, estudio))).slots
     expect(vaga.assetKind).toBe('model3d')
     expect(vaga.asset).toMatchObject({ formatVersion: 2, name: 'minha-nave' })

@@ -1,11 +1,6 @@
 import { expect, test } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
-import {
-  initialKidsJourneyPolicy,
-  KIDS_CREATOR_CAPABILITIES,
-  type KidsCreatorCapability,
-  projectKidsJourney,
-} from '@sistemazero/core/journey'
+import type { KidsCreatorCapability } from '@sistemazero/core/journey'
 import { StudioAuthoringCatalogSchema } from '@sistemazero/core/studio/authoring-catalog'
 import { prepareStudioPythonProExecution } from '@sistemazero/core/studio/python-pro-execution'
 import type { StudioFreeRuntimeRequest } from '@sistemazero/core/studio/runtime-authorization'
@@ -104,46 +99,32 @@ async function setup(
   }
   const access = new FreeStudioAccessService(
     {
-      async execute(id, refs) {
+      async executeQualified(id, refs) {
         state.reads.push({ port: 'product', id })
         expect(refs).toEqual(['estudio-completo'])
         return {
-          grants: [],
-          communities: state.owned ? ['estudio-completo'] : [],
-          hasMaster: true,
-          hasMasterKids: true,
+          access: {
+            grants: [],
+            communities: state.owned ? ['estudio-completo'] : [],
+            hasMaster: true,
+            hasMasterKids: true,
+          },
+          nextChangeAt: null,
+          coverage: { 'estudio-completo': null },
         }
       },
     },
     new GetStudioUnlocksService(gamification, unlocks, silentLogger),
     {
-      async get(owner) {
-        state.reads.push({ port: 'journey', id: owner.userId, audience: 'kids' })
-        if (!state.policyAvailable) throw new KidsJourneyUnavailableError()
-        return projectKidsJourney({
-          policy: initialKidsJourneyPolicy(),
-          policyVersion: 1,
-          catalog: [],
-          milestones: [],
-          earned: {
-            level: 'noob',
-            capabilities: [...state.capabilities],
-            courseAccess: { entry: [], expanded: [], reward: [] },
-          },
+      // Trilhas por faixa (T8): as ferramentas vêm da faixa (o adulto e a equipe têm tudo).
+      async capabilitiesOf(learner) {
+        state.reads.push({
+          port: 'tools',
+          id: learner.kind === 'kids' ? learner.profileId : actor.accountId,
+          audience: learner.kind === 'kids' ? 'kids' : 'adult',
         })
-      },
-      async staffPreview() {
-        state.reads.push({ port: 'staff-preview', id: actor.accountId, audience: 'kids' })
         if (!state.policyAvailable) throw new KidsJourneyUnavailableError()
-        return {
-          audience: 'kids' as const,
-          kind: 'staff-preview' as const,
-          policyVersion: 1,
-          mode: 'active' as const,
-          tierAccess: initialKidsJourneyPolicy().tierAccess,
-          capabilities: [...KIDS_CREATOR_CAPABILITIES],
-          readiness: { status: 'ready' as const, horizon: 'god' as const, issues: [] },
-        }
+        return learner.kind === 'kids' ? [...state.capabilities] : ['studio', 'bridge', 'pro']
       },
     },
   )
@@ -228,8 +209,8 @@ test('Turtle installation cannot grant itself; earned block owners gate discover
   f.state.blocks = []
   f.state.frozen = []
   const staff = { ...f.actor, privileged: true }
-  expect((await f.service.options(staff)).pythonGrantedExtensionIds).toEqual(['python-turtle'])
-  expect((await f.service.execute(staff, f.request)).blockIds).toEqual(['sz_py_pass', ...turtle])
+  await expect(f.service.options(staff)).rejects.toThrow('curso')
+  await expect(f.service.execute(staff, f.request)).rejects.toThrow('curso')
 })
 
 test('free Classic uses account ownership and profile achievement, without translating JS block IDs', async () => {
@@ -297,7 +278,7 @@ test('each operation rechecks product, persisted capabilities and known current 
   await expect(f.service.execute(f.actor, f.request)).rejects.toThrow('acesso ao Estúdio')
   f.state.owned = true
   f.state.capabilities = []
-  await expect(f.service.execute(f.actor, f.request)).rejects.toThrow('nível')
+  await expect(f.service.execute(f.actor, f.request)).rejects.toThrow('faixa')
   f.state.capabilities = ['studio']
   f.state.blocks = ['unknown-js', 'py_print']
   f.state.frozen = []
@@ -362,7 +343,7 @@ test('Classic refuses an approved intersection missing dependencies without expa
 test('an unrelated incomplete palette entry cannot block staff opening an existing Python project', async () => {
   const f = await setup('classic', undefined, undefined, ['sz_py_pass', 'sz_py_print'])
   f.state.owned = false
-  f.state.blocks = []
+  f.state.blocks = ['sz_py_pass']
   const staff = { ...f.actor, privileged: true }
   const before = f.policy.describe()
   const options = await f.service.options(staff)
@@ -378,7 +359,8 @@ test('an unrelated incomplete palette entry cannot block staff opening an existi
   ))
     expect(decision.blockIds).not.toContain(companion)
   expect(f.policy.describe()).toEqual(before)
-  expect(f.state.reads.every(({ port }) => port === 'staff-preview')).toBe(true)
+  expect(f.state.reads.some(({ port }) => port === 'tools')).toBe(true)
+  expect(f.state.reads.some(({ port }) => port === 'product')).toBe(false)
 })
 
 test('complete earned blocks remain usable while incomplete unearned companions are never granted', async () => {
@@ -423,7 +405,7 @@ test('builder Python shares fresh Complete Studio product/Pro capability/catalog
   ).toEqual({ runtimeRelease: f.configuration.catalog.releases[0]! })
   await policy.execute(f.actor, prepared.base, prepared.metadata, 'execute', signal)
   expect(f.state.reads.filter(({ port }) => port === 'product')).toHaveLength(2)
-  expect(f.state.reads.filter(({ port }) => port === 'journey')).toHaveLength(2)
+  expect(f.state.reads.filter(({ port }) => port === 'tools')).toHaveLength(2)
   expect(f.state.reads.filter(({ port }) => port === 'palette')).toHaveLength(2)
   f.state.owned = false
   await expect(
@@ -510,17 +492,24 @@ test.each([
   expect((await f.service.options(staff)).canCreatePython).toBe(true)
   f.state.reads.length = 0
   expect((await f.service.execute(staff, f.request)).projectId).toBe(f.project.id)
-  expect(f.state.reads.map(({ port }) => port)).toEqual(['staff-preview'])
+  // Trilhas por faixa (T8): a equipe tem todas as ferramentas sem ler a Jornada.
+  expect(f.state.reads.map(({ port }) => port)).toEqual([])
   await expect(f.service.execute({ ...staff, readOnly: true }, f.request)).rejects.toThrow(
     'suporte',
   )
   await expect(f.service.options({ ...staff, readOnly: true })).rejects.toThrow('suporte')
-  // Staff inside a profile of its own account (Kids requires a profile) gets the same preview.
+  // A child profile keeps its real capabilities and repertoire; only payment is waived.
   f.state.reads.length = 0
   const ownProfile = { ...f.actor, privileged: true }
   expect(ownProfile.userId).not.toBe(ownProfile.accountId)
+  if (kind === 'pro') {
+    await expect(f.service.execute(ownProfile, f.request)).rejects.toThrow('faixa')
+    f.state.capabilities.push('pro')
+    f.state.reads.length = 0
+  }
   expect((await f.service.execute(ownProfile, f.request)).projectId).toBe(f.project.id)
-  expect(f.state.reads.map(({ port }) => port)).toEqual(['staff-preview'])
+  // Trilhas por faixa (T8): a equipe tem todas as ferramentas sem ler a Jornada.
+  expect(f.state.reads.map(({ port }) => port)).toEqual(['tools', 'palette', 'frozen'])
   await expect(f.service.execute({ ...ownProfile, readOnly: true }, f.request)).rejects.toThrow(
     'suporte',
   )
@@ -628,16 +617,14 @@ test('configured capabilities authorize independently of displayed rank and keep
   expect(proOptions.pythonCuration.allowedModes).toEqual(['blocks'])
 })
 
-test('unavailable policy denies new child and staff runtime operations without fabricating a rank', async () => {
+test('tools unavailable denies a new child runtime operation; staff keeps every tool', async () => {
   const f = await setup()
   f.state.policyAvailable = false
   await expect(f.service.options(f.actor)).rejects.toBeInstanceOf(KidsJourneyUnavailableError)
-  await expect(
-    f.service.options({ ...f.actor, userId: f.actor.accountId, privileged: true }),
-  ).rejects.toBeInstanceOf(KidsJourneyUnavailableError)
-  // Staff in a profile of its own account (admitted at the HTTP boundary) reads the same preview.
-  await expect(f.service.options({ ...f.actor, privileged: true })).rejects.toBeInstanceOf(
-    KidsJourneyUnavailableError,
-  )
+  // Trilhas por faixa (T8): a equipe tem todas as ferramentas, sem ler a fonte da criança.
+  expect(
+    (await f.service.options({ ...f.actor, userId: f.actor.accountId, privileged: true }))
+      .canCreatePython,
+  ).toBe(true)
   expect(f.state.reads.some(({ port }) => port === 'palette' || port === 'frozen')).toBe(false)
 })

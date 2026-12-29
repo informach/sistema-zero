@@ -1,0 +1,144 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-06-ensinar-argumentacao-antes-da-segunda-fase",
+  "title": "Ensinar argumentação antes da segunda fase",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: A resposta certa com nota baixa\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-caso",
+      "plannedVideo": "Título: O tabuleiro sem dois cantos\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-6-aplicar",
+      "plannedVideo": "Título: Nesta semana: uma rubrica com três evidências\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Duas soluções do mesmo problema de provar chegam à mesma conclusão. Uma tem a propriedade que vale para todos os casos, em três linhas; a outra tem três páginas de exemplos. Como a rubrica pontua?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Igual para as duas, porque chegam à mesma conclusão</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Mais para a de três páginas, que mostra mais trabalho</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Mais para a de três linhas, que tem a propriedade geral</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A rubrica olha a evidência da passagem decisiva.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Duas soluções do mesmo problema de provar chegam à mesma conclusão. Uma tem a propriedade que vale para todos os casos, em três linhas; a outra tem três páginas de exemplos. Como a rubrica pontua?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Igual para as duas, porque chegam à mesma conclusão"
+            },
+            {
+              "id": "b",
+              "label": "Mais para a de três páginas, que mostra mais trabalho"
+            },
+            {
+              "id": "c",
+              "label": "Mais para a de três linhas, que tem a propriedade geral"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Exemplos, por muitos que sejam, mostram um padrão. A propriedade geral é a evidência que a rubrica procura."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma aluna do 1º ano do médio afirma que não dá para pagar exatamente onze reais só com notas de dois reais, e mostra cinco tentativas. Que pergunta a leva à prova?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>O que acontece com o total cada vez que você põe uma nota a mais?</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Você já tentou também com seis notas, com sete e com oito?</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Você pode escrever as cinco tentativas por extenso, uma por linha?</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Numa impossibilidade, procure o que não muda, qualquer que seja a escolha.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Uma aluna do 1º ano do médio afirma que não dá para pagar exatamente onze reais só com notas de dois reais, e mostra cinco tentativas. Que pergunta a leva à prova?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "O que acontece com o total cada vez que você põe uma nota a mais?"
+            },
+            {
+              "id": "b",
+              "label": "Você já tentou também com seis notas, com sete e com oito?"
+            },
+            {
+              "id": "c",
+              "label": "Você pode escrever as cinco tentativas por extenso, uma por linha?"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Cada nota de dois mantém o total par. Essa propriedade vale para qualquer quantidade de notas e explica por que onze, que é ímpar, não sai."
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A resposta certa com nota baixa",
+      "objective": "Ensinar a turma a passar das tentativas para uma razão que vale sempre, com uma rubrica de três evidências (a propriedade geral, o que ela implica no caso e a conclusão ligada às duas), que aceita caminhos diferentes e não premia o tamanho do texto.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "O tabuleiro sem dois cantos",
+      "objective": "Ensinar a turma a passar das tentativas para uma razão que vale sempre, com uma rubrica de três evidências (a propriedade geral, o que ela implica no caso e a conclusão ligada às duas), que aceita caminhos diferentes e não premia o tamanho do texto.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Nesta semana: uma rubrica com três evidências",
+      "objective": "Ensinar a turma a passar das tentativas para uma razão que vale sempre, com uma rubrica de três evidências (a propriedade geral, o que ela implica no caso e a conclusão ligada às duas), que aceita caminhos diferentes e não premia o tamanho do texto.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a evidência de aprendizagem e justificar a próxima decisão didática.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+      }
+    }
+  ]
+}

@@ -1,8 +1,16 @@
 /** Review evidence: the real LiveWorkspace host, with the Studio imperative boundary replaced. */
 import { afterEach, expect, mock, test } from 'bun:test'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { IDBFactory } from 'fake-indexeddb'
-import { createElement, forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import {
+  createElement,
+  forwardRef,
+  type ReactElement,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+} from 'react'
 
 let localProject: any
 let editorProps: any
@@ -20,6 +28,7 @@ const FakeStudio = forwardRef((props: any, ref: any) => {
     resumeAuthorship: () => {},
     getProject: () => localProject,
     isDirty: () => JSON.stringify(localProject) !== JSON.stringify(clean.current),
+    openShare: () => {},
     save: async () => {
       const saved = structuredClone(localProject)
       await props.persistence.save(saved)
@@ -35,6 +44,14 @@ mock.module('../../../member-shell/node_modules/next/dynamic.js', () => ({
   default: () => FakeStudio,
 }))
 const { LiveWorkspace } = await import('../../../member-shell/src/components/live/live-workspace')
+/** O projeto na comunidade adulta (sem moldura) e no Kids, com as peças do design system. */
+const COMUNIDADES = {
+  adulto: (projeto: ReactElement) => projeto,
+  kids: (projeto: ReactElement) => createElement(PecasDoKids, null, projeto),
+}
+type Comunidade = keyof typeof COMUNIDADES
+const naComunidade = (comunidade: Comunidade, projeto: ReactElement) =>
+  render(COMUNIDADES[comunidade](projeto))
 const originalFetch = globalThis.fetch
 const originalIdb = globalThis.indexedDB
 afterEach(() => {
@@ -128,7 +145,10 @@ test('teacher can end expired help without losing the last local draft or writin
   }
 })
 
-test('declining assistance preserves an unflushed local edit', async () => {
+test.each<Comunidade>([
+  'adulto',
+  'kids',
+])('declining assistance preserves an unflushed local edit: %s', async (comunidade) => {
   globalThis.indexedDB = new IDBFactory()
   const child = crypto.randomUUID(),
     deviceId = crypto.randomUUID(),
@@ -159,7 +179,8 @@ test('declining assistance preserves an unflushed local edit', async () => {
       canonical = { ...canonical, writerEpoch: 1, assistance: null as any }
     return Response.json(canonical)
   }) as typeof fetch
-  render(
+  naComunidade(
+    comunidade,
     createElement(LiveWorkspace, {
       room: {
         session: { id: session },
@@ -174,16 +195,20 @@ test('declining assistance preserves an unflushed local edit', async () => {
   localProject = { ...localProject, name: 'Edição ainda no debounce' }
   fireEvent.click(screen.getByRole('button', { name: 'Agora não' }))
   await waitFor(() => expect(requests.some((path) => path.endsWith('/revoke'))).toBe(true))
-  await waitFor(() => expect(screen.queryByRole('button', { name: 'Agora não' })).toBeNull())
+  await waitFor(() =>
+    expect(screen.queryByRole('button', { name: 'Agora não' }) === null).toBe(true),
+  )
   expect(localProject.name).toBe('Edição ainda no debounce')
   expect(requests.some((path) => path.endsWith('/commits'))).toBe(false)
   expect(observed.at(-1)).toBe('Revisão salva')
 })
 
-test.each([
-  false,
-  true,
-])('a durable draft survives remount and respects a newer revision: %s', async (newerRevision) => {
+test.each<[boolean, Comunidade]>([
+  [false, 'adulto'],
+  [true, 'adulto'],
+  [false, 'kids'],
+  [true, 'kids'],
+])('a durable draft survives remount and respects a newer revision: %s, %s', async (newerRevision, comunidade) => {
   globalThis.indexedDB = new IDBFactory()
   const child = crypto.randomUUID(),
     session = crypto.randomUUID()
@@ -217,7 +242,8 @@ test.each([
     return Response.json(canonical)
   }) as typeof fetch
   const mount = () =>
-    render(
+    naComunidade(
+      comunidade,
       createElement(LiveWorkspace, {
         room: {
           session: { id: session },
@@ -257,4 +283,58 @@ test.each([
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('revisão'))
     expect(canonical.project.name).toBe('Revisão mais recente')
   } else await waitFor(() => expect(canonical.project.name).toBe('Criado sem rede'))
+})
+
+test('no Kids, a criança para a ajuda e continua neste computador', async () => {
+  globalThis.indexedDB = new IDBFactory()
+  const child = crypto.randomUUID(),
+    deviceId = crypto.randomUUID()
+  let canonical: any = {
+    id: crypto.randomUUID(),
+    sessionId: 'encontro',
+    learnerId: child,
+    revision: 1,
+    writerEpoch: 1,
+    writerId: 'helena',
+    writerDeviceId: 'outro',
+    leaseExpiresAt: new Date(Date.now() + 60_000).toISOString(),
+    project: { id: crypto.randomUUID(), name: 'O robô' },
+    assistance: {
+      id: crypto.randomUUID(),
+      teacherId: 'helena',
+      teacherName: 'Helena',
+      status: 'active',
+    },
+  }
+  localProject = structuredClone(canonical.project)
+  const pedidos: string[] = []
+  globalThis.fetch = (async (input: any, init: any) => {
+    const path = String(input).split('?')[0]!
+    const body = init?.body ? JSON.parse(init.body) : null
+    pedidos.push(path.split('/').at(-1)!)
+    if (path.endsWith('/revoke')) canonical = { ...canonical, assistance: null }
+    if (path.endsWith('/claim') && body.takeover)
+      canonical = { ...canonical, writerId: child, writerDeviceId: deviceId }
+    return Response.json(canonical)
+  }) as typeof fetch
+  naComunidade(
+    'kids',
+    createElement(LiveWorkspace, {
+      room: {
+        session: { id: 'encontro' },
+        actorId: child,
+        role: 'learner',
+        access: { canOpen: true },
+      } as any,
+      deviceId,
+    }),
+  )
+  const existe = (name: string) => screen.queryByRole('button', { name }) !== null
+  await screen.findByText('Helena está mexendo no seu projeto. Você acompanha aqui.')
+  expect(existe('Guardar')).toBe(false)
+  fireEvent.click(screen.getByRole('button', { name: 'Parar ajuda' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Continuar aqui' }))
+  await waitFor(() => expect(existe('Guardar')).toBe(true))
+  expect(existe('Continuar aqui')).toBe(false)
+  expect(pedidos).toEqual(expect.arrayContaining(['revoke', 'claim']))
 })

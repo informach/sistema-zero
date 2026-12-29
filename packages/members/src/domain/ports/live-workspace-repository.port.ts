@@ -56,7 +56,11 @@ export interface LiveWorkspaceRepository {
     sessionId: string | null,
     blockId: string | null,
   ): Promise<LiveWorkspaceRuntimeContext | null>
-  findBinding(owner: StudioLessonOwner, blockId: string): Promise<StudioLessonBinding | null>
+  /** Jornada única: o tipo do dono do vínculo sai do curso do bloco (público e aluno). */
+  findBinding(
+    owner: Pick<StudioLessonOwner, 'userId' | 'accountId'>,
+    blockId: string,
+  ): Promise<StudioLessonBinding | null>
   /** Bind the exact block and link its encounter atomically under the account/workspace locks. */
   openBound(
     workspace: LiveWorkspaceRecord & { projectKey: string },

@@ -25,6 +25,13 @@ export interface PintaLessonChrome {
   nativeDocument?: true
   /** O botão "Baixar" do topo (PNG/ZIP/SVG). Default do bloco: NÃO — o bloco tem o download dele. */
   allowExport: boolean
+  /**
+   * O envio do bloco (`FAIXA_NA_AULA`): o "Pronto!" da tela da faixa chama isto na aula. `true` =
+   * enviado (a tela mostra a festa); `false` = não foi (o bloco já mostrou o porquê).
+   */
+  onFinish?: () => Promise<boolean>
+  /** A Proposta da parte (Visionário, 18/12/2026; `lessonBrief` do `<PintaLesson>`). */
+  proposta?: import('@sistemazero/core/learning/lesson-brief').LessonBriefView
 }
 
 export interface PintaAppContextValue {
@@ -48,7 +55,10 @@ export interface PintaAppContextValue {
    */
   paletteLibrary: PaletteLibraryStore
   /** Abre o editor do asset (a tela troca por estado). */
-  openAsset(id: string): void
+  /** A promessa termina quando o editor abriu ou o aviso de que não deu apareceu. */
+  openAsset(id: string): void | Promise<void>
+  openInitialAsset?(id: string): void
+  applyDrawingToPlan?: ((signal: AbortSignal) => Promise<void>) | undefined
   /** Volta para a galeria. */
   closeEditor(): void
   /**
@@ -65,6 +75,9 @@ export interface PintaAppContextValue {
    * vez — voltar à galeria não reabre o editor.
    */
   takeInitialAssetId(): string | null
+  /** O endereço pedia um desenho que não está mais aqui (a galeria conta). */
+  missingDrawing?: boolean
+  forgetMissingDrawing?(): void
   /** Presente = modo AULA (um desenho só, sem galeria atrás). Ver `PintaLessonChrome`. */
   lesson?: PintaLessonChrome
   /**

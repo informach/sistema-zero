@@ -2,9 +2,9 @@ import { expect, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { summarizeAsset } from '../../core/assetSummary'
 import { COPY } from '../../core/copy'
-import type { GalleryPreview } from '../../core/galleryPreview'
+import { type GalleryPreview, prepareGalleryPreview } from '../../core/galleryPreview'
 import type { GalleryPreviews } from '../../state/galleryPreviews'
-import { makeTexture } from '../../testing/fixtures'
+import { makeModel, makeTexture } from '../../testing/fixtures'
 import { ProgressiveThumb } from './ProgressiveThumb'
 
 test('offscreen thumbnails do not load; leaving cancels and stale completion does not render', async () => {
@@ -78,6 +78,38 @@ test('stored thumbnails need no source read and defer image decoding', () => {
   expect(image.getAttribute('src')).toBe(summary.thumbDataUrl)
   expect(image.getAttribute('loading')).toBe('lazy')
   expect(image.getAttribute('decoding')).toBe('async')
+})
+
+test('a generated model preview fills the tile when cover is requested', async () => {
+  const observer = globalThis.IntersectionObserver
+  const model = makeModel()
+  const summary = summarizeAsset(model)
+  const previews: GalleryPreviews = {
+    load: async () => prepareGalleryPreview(model),
+    clear() {},
+  }
+  // A visibilidade é coberta acima. O happy-dom não mede a interseção real.
+  Reflect.set(globalThis, 'IntersectionObserver', undefined)
+  try {
+    const { container, rerender } = render(
+      <ProgressiveThumb summary={summary} previews={previews} fit="cover" />,
+    )
+
+    await waitFor(() =>
+      expect(container.querySelector('svg')?.getAttribute('preserveAspectRatio')).toBe(
+        'xMidYMid slice',
+      ),
+    )
+    expect(container.querySelector('svg')?.classList.contains('p-2')).toBe(false)
+
+    rerender(<ProgressiveThumb summary={summary} previews={previews} />)
+    expect(container.querySelector('svg')?.getAttribute('preserveAspectRatio')).toBe(
+      'xMidYMid meet',
+    )
+    expect(container.querySelector('svg')?.classList.contains('p-2')).toBe(true)
+  } finally {
+    globalThis.IntersectionObserver = observer
+  }
 })
 
 test('a malformed stored image has a friendly fallback and a new image can recover', () => {

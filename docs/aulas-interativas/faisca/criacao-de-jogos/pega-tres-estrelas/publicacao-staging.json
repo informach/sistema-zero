@@ -1,0 +1,192 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-24T12:32:26.715Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "8effd3c8-b6f5-4d2a-9409-3a919c7f02a7",
+  "courseSlug": "pega-tres-estrelas",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/8effd3c8-b6f5-4d2a-9409-3a919c7f02a7",
+  "studentUrl": "https://community-kids-staging.up.railway.app/cursos/pega-tres-estrelas",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/5c7f21c2-63d0-46a1-a845-dd48f651db5a",
+  "modules": [
+    {
+      "id": "1739f7c9-1d8f-4008-853b-f241f5a5d061",
+      "title": "Pega três estrelas!",
+      "lessons": 3
+    }
+  ],
+  "sequentialLock": true,
+  "studioUnlockBlocks": [
+    "sz_cv_andar",
+    "sz_cv_estrela",
+    "sz_cv_fim",
+    "sz_cv_pular",
+    "sz_cv_repetir",
+    "sz_cv_som",
+    "sz_frame_cv_comecar",
+    "sz_frame_cv_encostar",
+    "sz_frame_cv_juntar"
+  ],
+  "cover": "../capas/pega-tres-estrelas/capa-do-curso.jpg",
+  "coverSha256": "8e151e570f7324df8e81c24ad23dca4fe254aa3c039f657edc27db46f48c48fb",
+  "materials": {
+    "attachments": []
+  },
+  "lessons": [
+    {
+      "id": "dd19905c-3799-43ad-9e0e-3e749b68fe4c",
+      "slug": "aula-1",
+      "title": "O gato corre e pula",
+      "manifest": "aula-1.manifesto.json",
+      "manifestSha256": "bc86a4cfb0b204876d2f6437c6d5d86d79632c0764fe86b4054fb7857b8b73a6",
+      "published": true,
+      "publishedRevision": "847ac456779f4ab082a8c26c48d23742d053486108b4549d477333ed0eed3a60",
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "O combinado do jogo",
+          "file": "A1-P1.mp4",
+          "sha256": "509aedea2515ae91cd059fbaa625588324722beeca930556d470e5680954b381",
+          "vimeoId": "1257803227",
+          "durationSeconds": 53,
+          "cover": "../capas/pega-tres-estrelas/aula-01-parte-01.png",
+          "coverSha256": "0596f6615bb74b04e7b1c434b6736dc422fbbdeef8e498b0a46bd32794ebb5ea"
+        },
+        {
+          "part": 2,
+          "title": "Anda de novo",
+          "file": "A1-P2.mp4",
+          "sha256": "b9a9416fc31a4f5f8f0981e8d7155b6e5974e53cda8d740a0102cf1862a95c52",
+          "vimeoId": "1257803226",
+          "durationSeconds": 80,
+          "cover": "../capas/pega-tres-estrelas/aula-01-parte-02.png",
+          "coverSha256": "b057531a0094d13858633051c17d2baa71414fcad94e3577bcaca46ab344d1de"
+        },
+        {
+          "part": 3,
+          "title": "Anda e pula",
+          "file": "A1-P3.mp4",
+          "sha256": "76cb7c2416b573672f209f0337c9665f8abffbbceb723c2197567412afb12b54",
+          "vimeoId": "1257803278",
+          "durationSeconds": 70,
+          "cover": "../capas/pega-tres-estrelas/aula-01-parte-03.png",
+          "coverSha256": "2cae88324489992ccc3faea143c10a4893511ea06caff0ac6641666610cd76e1"
+        }
+      ]
+    },
+    {
+      "id": "76083745-c61b-460e-8298-a26d8ef9aaa2",
+      "slug": "aula-2",
+      "title": "Encostou, ganhou",
+      "manifest": "aula-2.manifesto.json",
+      "manifestSha256": "88dfc787846e5133a368759308af3e33c9d8b25833eaaf5b7f7c0d72168541d8",
+      "published": true,
+      "publishedRevision": "c442db059324ffb21137d6b9f5ed3d11941a84b4364ad7bb0a3e353e43e8e778",
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 3,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "A estrela foge",
+          "file": "A2-P1.mp4",
+          "sha256": "0015cc7588b10a21d0452bd677a5b7b72787932dc736631bce48a46b2619daa7",
+          "vimeoId": "1257803285",
+          "durationSeconds": 78,
+          "cover": "../capas/pega-tres-estrelas/aula-02-parte-01.png",
+          "coverSha256": "3b61098b3722a4ce8f5490cb07540e69f2d6c04b2a460b7725422bb22ff332a4"
+        },
+        {
+          "part": 2,
+          "title": "Encostou, ganhou",
+          "file": "A2-P2.mp4",
+          "sha256": "35a46fa339cdf14801963aed6e8d30923ce888fc0963ad5cc1c98b17f6712623",
+          "vimeoId": "1257803353",
+          "durationSeconds": 64,
+          "cover": "../capas/pega-tres-estrelas/aula-02-parte-02.png",
+          "coverSha256": "51b38474cd0f97b8f022f83b1fb808e2a1a907d93b1bd22aa82ae580f816bc9d"
+        },
+        {
+          "part": 3,
+          "title": "Um som para cada estrela",
+          "file": "A2-P3.mp4",
+          "sha256": "4155469adfaed1671156f8d45b1f21fa016e7b6d8d9f9be11175a9017dd3ff58",
+          "vimeoId": "1257803352",
+          "durationSeconds": 56,
+          "cover": "../capas/pega-tres-estrelas/aula-02-parte-03.png",
+          "coverSha256": "000b15ff31d7ee6a07efe85ed086462a97e9c9d34cc88e5d68fd8c4ec7a387a8"
+        }
+      ]
+    },
+    {
+      "id": "9dcc8ac6-7483-42e6-b768-1bc34cd10e14",
+      "slug": "aula-3",
+      "title": "A festa das três estrelas",
+      "manifest": "aula-3.manifesto.json",
+      "manifestSha256": "f97cc8e36b76c39dbf82deafecf5eedad0a1befc5171fd730bdd386a94a3d323",
+      "published": true,
+      "publishedRevision": "e34dd551a401c03124e163f2a12d6a779d664588e2a229a5c027f0598169f9d6",
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 2,
+      "attachments": [],
+      "videos": [
+        {
+          "part": 1,
+          "title": "Três estrelas, festa!",
+          "file": "A3-P1.mp4",
+          "sha256": "7700c24bdd862412bba6cc0d6d6ad8f0d002149c21d61a45348c999ae99b1e2b",
+          "vimeoId": "1257803404",
+          "durationSeconds": 81,
+          "cover": "../capas/pega-tres-estrelas/aula-03-parte-01.png",
+          "coverSha256": "1b57b55b9d98cb8ba43bad362f89db410a407831490f5d19e8e130a6cdc59bfe"
+        },
+        {
+          "part": 2,
+          "title": "O lugar do seu jogo",
+          "file": "A3-P2.mp4",
+          "sha256": "0e20e76bd3779ccae4d5dc0d161abbaa76bf5498077ad723095770d4cca377b7",
+          "vimeoId": "1257803420",
+          "durationSeconds": 63,
+          "cover": "../capas/pega-tres-estrelas/aula-03-parte-02.png",
+          "coverSha256": "55ea1d12ffefc2945ba1ad6e02414a9b787154dac38521d0e2bf35c3dedae1bf"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "publishedManifests": 3,
+    "provisionalVideos": 0,
+    "customVimeoThumbnails": 8,
+    "publicImagesVerified": 9,
+    "playback": "Início de cada vídeo testado no Chrome em um player temporário incorporado no domínio de staging do Faísca.",
+    "progression": {
+      "simulatedStates": 4,
+      "checkedAccesses": 12,
+      "source": "Grade publicada em staging e regras de acesso do Members."
+    },
+    "zappy": {
+      "transcripts": 8,
+      "sourceErrors": 0,
+      "studentNotebook": false
+    },
+    "scriptMatching": "Para cada vídeo, a transcrição em português correspondeu melhor ao roteiro previsto do que a qualquer outro dos 36 roteiros da trilha.",
+    "videoFirst": {
+      "sections": 8,
+      "introBlocks": 0,
+      "interactiveUnlockFraction": 0.9,
+      "studioAvailableDuringVideo": true
+    }
+  },
+  "videoBeforeActivity": true
+}

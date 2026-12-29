@@ -53,10 +53,22 @@ const MAX_EDITOR_ROUTE_JS_FILES = 20
  *
  * isto é, 70% do teto cru e 61% do gzip. A lista inicial segue em 351 816 cru, 113 910 gzip e
  * 2 arquivos, dentro do teto que importa.
+ *
+ * O teto cru do modo Ponte foi ao mesmo do modo Blocos em 06/12/2026. Os dois carregam hoje o
+ * mesmo fecho (a Ponte também abre o Blockly), e a integração do Multiplayer pôs ~95 k crus no
+ * caminho clássico: o codec e os blocos de regra (`official-extensions/multiplayer/classicCodec`,
+ * 42 k, chamado em sincronia por `buildIR`, `workspaceState`, geradores e parsers, como o dos
+ * outros motores). Medido no mesmo build:
+ *
+ *   Blocos  4 550 926 cru · 1 260 373 gzip · 20 arquivos
+ *   Ponte   4 554 358 cru · 1 261 400 gzip · 19 arquivos
+ *
+ * O registro Multiplayer do documento e o esquema do manifesto entram no grupo da validação do
+ * documento (`playground/vite.config.ts`); sozinhos, eram dois arquivos a mais em cada modo.
  */
 const MODE_BUDGETS = {
   BlocksMode: { raw: 4_750_000, gzip: 1_450_000, files: 20 },
-  BridgeMode: { raw: 4_500_000, gzip: 1_450_000, files: 20 },
+  BridgeMode: { raw: 4_750_000, gzip: 1_450_000, files: 20 },
   CodeMode: { raw: 4_000_000, gzip: 1_300_000, files: 20 },
 } as const
 
@@ -67,7 +79,7 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     configFile: join(import.meta.dir, '../../../playground/vite.config.ts'),
     mode: 'production',
     logLevel: 'silent',
-    build: { write: false },
+    build: { write: false, reportCompressedSize: false },
   }).finally(() => {
     if (previousNodeEnv === undefined) delete process.env.NODE_ENV
     else process.env.NODE_ENV = previousNodeEnv
@@ -181,10 +193,19 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     (total, fileName) => total + Buffer.byteLength(chunkByFile.get(fileName)?.code ?? ''),
     0,
   )
-  const routeGzipBytes = [...routeFiles].reduce(
-    (total, fileName) => total + gzipSync(chunkByFile.get(fileName)?.code ?? '').byteLength,
-    0,
-  )
+  // A rota e os três modos dividem arquivos. Contar em cada orçamento,
+  // mas comprimir cada arquivo uma única vez neste build.
+  const gzipByFile = new Map<string, number>()
+  const gzipBytes = (fileName: string) => {
+    const cached = gzipByFile.get(fileName)
+    if (cached !== undefined) return cached
+    const chunk = chunkByFile.get(fileName)
+    if (!chunk) throw new Error(`Arquivo ausente do build: ${fileName}`)
+    const bytes = gzipSync(chunk.code).byteLength
+    gzipByFile.set(fileName, bytes)
+    return bytes
+  }
+  const routeGzipBytes = [...routeFiles].reduce((total, fileName) => total + gzipBytes(fileName), 0)
 
   const transitiveFiles = (entryFile: string): Set<string> => {
     const files = new Set<string>()
@@ -223,12 +244,22 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
       (total, fileName) => total + Buffer.byteLength(chunkByFile.get(fileName)?.code ?? ''),
       0,
     )
-    const gzip = [...files].reduce(
-      (total, fileName) => total + gzipSync(chunkByFile.get(fileName)?.code ?? '').byteLength,
-      0,
-    )
+    const gzip = [...files].reduce((total, fileName) => total + gzipBytes(fileName), 0)
     modeMeasurements.push({ modeName, budget, files: [...files], raw, gzip })
   }
+  // O catálogo de malhas cresce a cada curso. Nem o índice nem os modelos devem
+  // viajar com a lista, o editor ou os modos sem uma referência 3D pendente.
+  const eagerFiles = new Set([
+    ...initialFiles.map((file) => `assets/${file}`),
+    ...routeFiles,
+    ...modeMeasurements.flatMap(({ files }) => files),
+  ])
+  const eagerModels = chunks
+    .filter((chunk) => eagerFiles.has(chunk.fileName))
+    .flatMap((chunk) => Object.keys(chunk.modules))
+    .filter((id) => id.replace(/\\/g, '/').includes('/src/core/course-models/'))
+  expect(eagerModels).toEqual([])
+
   if (process.env.STUDIO_BUNDLE_BENCH_OUTPUT)
     await Bun.write(
       process.env.STUDIO_BUNDLE_BENCH_OUTPUT,
@@ -275,8 +306,7 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     expect(raw, evidence).toBeLessThanOrEqual(budget.raw)
     expect(gzip, evidence).toBeLessThanOrEqual(budget.gzip)
   }
-  // This builds every lazy editor/catalog chunk to inspect the dependency graph.
-  // After the Python gallery expansion it took 23.75 s in a loaded Windows run
-  // (15.56 s serial). Bound the build tool separately from the unchanged byte/
-  // gzip/file budgets above; this is not an execution or UI-latency allowance.
-}, 60_000)
+  // O Vite monta inclusive os editores carregados sob demanda. Em 28/12 o
+  // build completo levou 79 s localmente e ultrapassou 60 s no CI. O tempo
+  // da ferramenta é separado dos tetos de bytes, gzip e arquivos acima.
+}, 150_000)

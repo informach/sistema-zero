@@ -126,9 +126,7 @@ gotchas e pontos em aberto.
 
 ## Deploy
 
-Serviço Railway separado via [`railway.json`](./railway.json) (não repontar o
-`railway.json` da raiz, que é do payments). Dockerfile `oven/bun:1`, build context
-= raiz do repo. Para escalar: `STATE_BACKEND=redis` + `REDIS_URL` e alcance os
+O serviço Railway usa a [configuração do gateway](../../.railway/services/api-gateway.json) e o [Dockerfile](./Dockerfile) com a raiz do repositório como contexto de build. Para escalar: `STATE_BACKEND=redis` + `REDIS_URL` e alcance os
 upstreams pela rede privada (ex.: `http://payments.railway.internal:3001`).
 
 ## Stack

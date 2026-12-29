@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
+import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
   useZappyFala,
@@ -32,17 +33,21 @@ function reduced(value: boolean) {
 describe('Zappy ediSVG', () => {
   test('SSR and the first paint have a real decorative reserve instead of a blank player', async () => {
     const html = renderToStaticMarkup(<KidsMascotAnimated expression="celebrating" />)
-    expect(html).toContain(ZAPPY_SRC.celebrating)
+    expect(html).toContain(BUILTIN_ART.celebrating.poster.url)
     expect(html).not.toContain('<svg')
     render(<KidsMascotAnimated expression="celebrating" />)
-    expect(document.querySelector('img')?.getAttribute('src')).toBe(ZAPPY_SRC.celebrating)
+    expect(document.querySelector('img')?.getAttribute('src')).toBe(
+      BUILTIN_ART.celebrating.poster.url,
+    )
     await act(async () => {})
   })
   test('every expression retains its own matching static fallback', async () => {
     reduced(true)
     for (const expression of Object.keys(ZAPPY_SRC) as MascotExpression[]) {
       const { container, unmount } = render(<KidsMascotAnimated expression={expression} />)
-      expect(container.querySelector('img')?.getAttribute('src')).toBe(ZAPPY_SRC[expression])
+      expect(container.querySelector('img')?.getAttribute('src')).toBe(
+        BUILTIN_ART[expression].poster.url,
+      )
       expect(container.querySelector('svg')).toBeNull()
       unmount()
     }
@@ -66,7 +71,9 @@ describe('Zappy ediSVG', () => {
     try {
       const { container } = render(<KidsMascotAnimated expression="thinking" />)
       await act(async () => {})
-      expect(container.querySelector('img')?.getAttribute('src')).toBe(ZAPPY_SRC.thinking)
+      expect(container.querySelector('img')?.getAttribute('src')).toBe(
+        BUILTIN_ART.thinking.poster.url,
+      )
       expect(container.querySelector('svg')).toBeNull()
     } finally {
       if (saved) Object.defineProperty(navigator, 'connection', saved)

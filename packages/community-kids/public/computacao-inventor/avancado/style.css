@@ -1,0 +1,842 @@
+.ic {
+  height: 1.36em;
+  width: 1.36em;
+  flex: none;
+}
+.gold {
+  fill: #ffbd1a;
+  color: #ee9800;
+}
+.cap,
+.sub,
+.group > div,
+.network,
+.network > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.54rem;
+}
+.cap,
+.sub b {
+  font-family: Baloo, Nunito, sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.step {
+  background: var(--v);
+  border-color: var(--v);
+  color: white;
+  box-shadow: 0 0.28rem #42238b;
+}
+.step:disabled {
+  background: #71668f;
+  border-color: #71668f;
+  box-shadow: 0 0.24rem #51496a;
+}
+small {
+  color: #5b32b7;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+.main .ic {
+  width: 1.14em;
+  height: 1.14em;
+}
+.cap {
+  font-size: 1.46rem;
+  color: var(--deep);
+}
+.sub {
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+.sub b {
+  font-size: 1.39rem;
+  color: var(--deep);
+}
+.sub span {
+  font-weight: 900;
+  font-size: 0.94rem;
+  color: #4b5276;
+}
+.note {
+  background: var(--soft);
+  color: #412481;
+  padding: 0.78rem;
+  border-radius: 0.92rem;
+  line-height: 1.18;
+  text-align: center;
+}
+.group {
+  display: grid;
+  gap: 0.54rem;
+  border: 2px solid #ded3ff;
+  background: var(--soft);
+  border-radius: 1rem;
+  padding: 0.8rem;
+}
+.group > b {
+  color: var(--deep);
+  font-size: 1.04em;
+}
+.group > div,
+.reply {
+  display: grid;
+  gap: 0.62rem;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+.reply {
+  grid-template-columns: 1fr;
+}
+.group button {
+  font-size: 1.06rem;
+  padding: 0.45rem 0.36rem;
+  border-radius: 0.82rem;
+}
+.filled {
+  background: #ede5ff;
+  color: #411b95;
+  border-color: var(--v);
+  box-shadow: 0 0.22rem #ad93ee;
+}
+.group .on {
+  background: var(--v);
+  color: white;
+}
+.on.bad {
+  box-shadow: 0 0 0 3px #e65327 !important;
+}
+.line {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  background: #f7f5ff;
+  border-radius: 0.55rem;
+  padding: 0.27rem;
+  box-shadow: none;
+  color: #333563;
+}
+.line.on {
+  background: var(--v);
+  color: white;
+}
+.slot {
+  min-height: 2.82rem;
+  font-size: 1rem;
+  justify-content: flex-start;
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+}
+.slot > b {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: white;
+  color: #552db5;
+}
+.slot .ic {
+  margin-left: auto;
+}
+.empty {
+  color: #586180;
+  border-style: dashed;
+  background: #faf8ff;
+  box-shadow: none;
+}
+.network {
+  justify-content: space-around;
+  color: var(--deep);
+  background: var(--soft);
+  padding: 1.12rem 0.64rem;
+  border-radius: 1rem;
+}
+.network div {
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.94em;
+}
+.network div .ic {
+  width: 2.3em;
+  height: 2.3em;
+}
+.reply .slot {
+  min-height: 4.35rem;
+  font-size: 1.13rem;
+}
+/* A letra cresce com a largura: numa área pouco mais larga que alta (menu lateral aberto), nome,
+   “Começar” e os cinco controles não cabem na mesma linha. Os dois apoios ficam só com o ícone. */
+@media (max-width: 1150px) {
+  .group {
+    padding: 0.6rem;
+  }
+}
+@media (max-aspect-ratio: 1 / 1), (width < 40rem) {
+  .cap,
+  .sub b {
+    font-size: 1.21rem;
+  }
+  .group {
+    padding: 0.58rem;
+    gap: 0.32rem;
+  }
+  .group > div,
+  .reply {
+    gap: 0.45rem;
+  }
+  .group button {
+    font-size: 1rem;
+  }
+  .note {
+    padding: 0.55rem 0.39rem;
+    font-size: 1rem;
+  }
+  .line {
+    padding: 0.22rem;
+  }
+  .network {
+    padding: 0.68rem;
+  }
+  .reply .slot {
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+}
+button.line {
+  gap: 0;
+}
+.g1 .group button:disabled:not(.on) {
+  background: #edeaf8;
+  color: #605478;
+  border-color: #dfd7f6;
+  box-shadow: 0 0.2rem #c6bbdb;
+}
+.line .ic {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  margin-left: 0.38rem;
+}
+.g3.r1 .group button:disabled:not(.on):not(.won *) {
+  color: #6b6680;
+  background: #f8f7fd;
+  box-shadow: none;
+}
+.mission .line {
+  padding: 0.44rem 0.15rem;
+  gap: 0.16rem;
+}
+.record.active,
+.signal {
+  background: #dcfbef;
+  color: #005f46;
+}
+.mission .line.on {
+  background: var(--v);
+  color: white;
+}
+.mission .note {
+  line-height: 1.3;
+}
+.stack,
+.library,
+.ticks {
+  display: grid;
+  gap: 0.68rem;
+}
+.stack .slot {
+  font-size: 1.04rem;
+  min-height: 3.15rem;
+}
+.stack .slot:not(:first-child) {
+  margin-left: 1.53rem;
+}
+.library {
+  grid-template-columns: 1fr 1fr;
+}
+.library button {
+  padding: 0.36rem 0.48rem;
+  font-size: 1rem;
+}
+.library button .ic {
+  width: 1.08em;
+}
+.record {
+  display: grid;
+  grid-template-columns: 0.5fr 0.72fr 1.05fr 1.2fr 0.4fr;
+  gap: 0.42rem;
+  align-items: center;
+  padding: 0.6rem 0.42rem;
+  border-radius: 0.83rem;
+  background: #f5f2ff;
+  text-align: center;
+}
+button.record {
+  background: white;
+  min-height: 4rem;
+}
+button.record.on {
+  background: #eee8ff;
+}
+.adjust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.62rem;
+}
+.adjust button {
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  background: var(--v);
+  color: white;
+  border-color: var(--v);
+}
+.adjust button span {
+  display: none;
+}
+.adjust button:disabled {
+  background: #736c88;
+}
+.adjust strong {
+  width: 6rem;
+  font-size: 2.5rem;
+  text-align: center;
+  color: var(--deep);
+}
+.ticks button {
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 1.02rem;
+}
+.ticks button .ic {
+  color: var(--v);
+}
+.off b {
+  background: #027b58;
+}
+.mission .group > div button {
+  overflow-wrap: normal;
+}
+.mission .controls,
+.mission .board {
+  gap: min(2.6cqh, 1rem);
+}
+.mission .board,
+.mission .controls {
+  min-width: 0;
+}
+@media (max-aspect-ratio: 1 / 1), (width < 40rem) {
+  .mission .board,
+  .mission .controls {
+    gap: min(1.65cqh, 0.76rem);
+  }
+  .stack .slot {
+    min-height: 2.75rem;
+  }
+  .library,
+  .stack,
+  .ticks {
+    gap: 0.52rem;
+  }
+  .mission .record {
+    min-height: 3.25rem;
+  }
+  .mission .line {
+    padding: 0.26rem 0.08rem;
+  }
+  .mission .ticks button {
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+  .mission footer .main {
+    font-size: 1.22rem;
+  }
+}
+.mission .line.miss {
+  color: #862a00;
+  background: #ffead8;
+}
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1rem auto;
+}
+.readout > div {
+  padding: 0.75rem 0.3rem;
+  background: #f7f5ff;
+  border: 2px solid #e7e1ff;
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.46rem;
+  align-content: center;
+  min-width: 0;
+}
+.readout small {
+  font-size: 0.94rem;
+  color: #594194;
+}
+.readout > div:last-child {
+  background: #d8faef;
+  color: #005741;
+  border-color: #57cfaa;
+}
+.readout > div:last-child small {
+  color: #005741;
+}
+.readout > div b {
+  overflow-wrap: anywhere;
+}
+.mission .slot.filled {
+  background: #eee7ff;
+  border-color: #bda5fa;
+  color: #32166a;
+}
+.mission .slot.filled b {
+  color: #fff;
+  background: #5a34bd;
+}
+.mission .slot.filled .ic {
+  margin-left: auto;
+  color: #4a21a9;
+}
+.mission .record.active {
+  box-shadow: inset 0 0 0 2px #219575;
+}
+.mission .ticks button.on .ic {
+  color: inherit;
+}
+.mission .note.signal {
+  background: #dcfbef;
+  color: #005f46;
+}
+@media (max-width: 430px) {
+  .readout {
+    gap: 0.34rem;
+  }
+  .readout > div {
+    font-size: 1.03rem;
+  }
+}
+.audience {
+  display: flex;
+  gap: 0.41rem;
+  justify-content: center;
+  align-items: center;
+  color: var(--deep);
+  background: #f1efff;
+  padding: 0.72rem;
+  border-radius: 1rem 1rem 0.38rem 0.38rem;
+}
+.audience .ic {
+  width: 1.45rem;
+}
+.mission .garden,
+.inspect .garden,
+.lab .garden {
+  display: block;
+  border-radius: 1.3rem;
+  width: min(100%, 94cqh);
+  align-self: center;
+  margin-inline: auto;
+}
+.inspect .garden,
+.lab .garden {
+  width: min(92%, 24rem);
+}
+.mission .board,
+.mission .controls {
+  gap: min(1rem, 2.6cqh);
+}
+.mission .group.vertical > div {
+  grid-template-columns: 1fr;
+}
+.mission .group.two > div,
+.parts,
+.scenarios,
+.valves,
+.places,
+.pulses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.mission .slot.running {
+  background: #cefaed;
+  box-shadow: 0 0.22rem #009c78;
+  border-color: #008f69;
+}
+.mission .stack .slot:not(:first-child) {
+  margin-left: 0;
+}
+.mission .stack .slot {
+  justify-content: flex-start;
+  gap: 0.65rem;
+  text-align: left;
+}
+.mission .library button,
+.mission .group button {
+  min-height: 3.38rem;
+}
+.mission .dial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.66rem;
+  padding: 0.66rem;
+  border-radius: 1rem;
+  border: 2px solid #dfd6ff;
+  background: #faf9ff;
+}
+.dial button {
+  background: var(--v);
+  color: white;
+  border-color: var(--v);
+  padding: 0.5rem;
+  min-width: 3rem;
+  min-height: 3rem;
+}
+.dial button:disabled {
+  background: #6a647a;
+  border-color: #6a647a;
+}
+.dial strong {
+  font:
+    800 2rem / 1 Baloo,
+    sans-serif;
+  min-width: 1.18em;
+  text-align: center;
+}
+.dial button span {
+  display: none;
+}
+.pulses {
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.24rem;
+}
+.pulses b,
+.valves b {
+  display: grid;
+  place-items: center;
+  border-radius: 0.62rem;
+  background: #eeeaff;
+  color: var(--deep);
+  min-height: 2.48rem;
+}
+.pulses b.lit,
+.valves b.open {
+  background: #006b59;
+  color: #fff;
+}
+.mission .note.track {
+  background: #f1edff;
+  color: #4c2aa8;
+}
+.mission .note,
+.mission .group b {
+  overflow-wrap: anywhere;
+}
+.valves,
+.parts {
+  grid-template-columns: repeat(3, 1fr);
+}
+.parts button,
+.scenarios button {
+  flex-direction: column;
+  padding: 1rem 0.3rem;
+  gap: 0.65rem;
+}
+.scenarios button .ic,
+.parts button .ic {
+  font-size: 2.4rem;
+}
+.parts small,
+.scenarios small {
+  font-size: 0.9em;
+}
+.wire {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #352373;
+  border-radius: 1.4rem;
+  padding: 1.2rem 0.6rem;
+  color: #fff;
+}
+.wire > .ic {
+  width: 2.4rem;
+  flex: none;
+  height: 2.4rem;
+}
+.wire span {
+  flex: 1;
+  text-align: center;
+  display: grid;
+  gap: 0.5rem;
+  background: #5940a7;
+  border: 2px dashed #c6b8fe;
+  padding: 1rem 0.1rem;
+  border-radius: 0.89rem;
+}
+.wire span.arrived {
+  background: #ddfff1;
+  color: #055342;
+  border: 2px solid #00a775;
+}
+.wire span small {
+  font-size: 0.88rem;
+}
+.bars {
+  display: grid;
+  gap: 0.5rem;
+}
+.bars div {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: #f4f1ff;
+  border-radius: 0.5rem;
+  padding: 0.4rem;
+}
+.bars b {
+  width: 19%;
+  font-size: 0.9em;
+}
+.bars i {
+  height: 1.1rem;
+  border-radius: 0.34rem;
+  background: #007458;
+}
+.bars div + div i {
+  background: #db6b13;
+}
+.places {
+  grid-template-columns: 1fr;
+}
+.places button {
+  justify-content: flex-start;
+  gap: 0.8rem;
+}
+.places button .ic:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.issue {
+  display: grid;
+  gap: 0.63rem;
+  text-align: left;
+  border: 2px solid #7acfb2;
+  border-radius: 1.2rem;
+  padding: 1.15rem;
+  background: #f2fdf9;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+.issue .garden {
+  width: min(100%, 72cqh);
+  max-height: 32cqh;
+  margin-inline: auto;
+}
+.issue small {
+  color: #006449;
+  font-size: 0.86em;
+  letter-spacing: 0.07em;
+}
+.issue h3 {
+  margin: 0;
+  color: #004c3b;
+  font:
+    800 1.75rem / 1.02 Baloo,
+    sans-serif;
+}
+.issue p {
+  margin: 0;
+}
+.issue .credit {
+  font-size: 0.92em;
+  color: #235445;
+}
+.placeholder {
+  display: grid;
+  place-items: center;
+  gap: 0.44rem;
+  border-radius: 0.8rem;
+  padding: 1.5rem 0.5rem;
+  background: #d2f7ea;
+  color: #006649;
+}
+.placeholder .ic {
+  font-size: 2.5em;
+}
+.review .issue,
+.wall .issue {
+  margin: 1rem 0;
+}
+.review .garden,
+.wall .garden {
+  max-height: 25dvh;
+  width: 100%;
+}
+.scanRows {
+  margin: 1rem auto;
+}
+.scanRows h3 {
+  margin: 0.6rem auto;
+  color: var(--deep);
+}
+.mission .links,
+.mission .write {
+  color: #462495;
+}
+@media (max-aspect-ratio: 1 / 1), (width < 40rem) {
+  .mission .garden {
+    width: min(100%, 61cqh);
+  }
+  .mission .board,
+  .mission .controls {
+    gap: min(0.76rem, 1.58cqh);
+  }
+  .mission .issue .garden {
+    max-height: 21cqh;
+    width: min(100%, 44cqh);
+  }
+  .mission .issue {
+    gap: 0.44rem;
+    padding: 0.8rem;
+  }
+  .mission .issue h3 {
+    font-size: 1.47rem;
+  }
+  .mission .issue p {
+    font-size: 1rem;
+  }
+  .mission .dial {
+    padding: 0.48rem;
+  }
+  .mission .group button,
+  .mission .library button {
+    min-height: 3rem;
+  }
+  .mission .parts button,
+  .mission .scenarios button {
+    padding: 0.68rem 0.17rem;
+  }
+  .mission .wire {
+    gap: 0.26rem;
+  }
+  .mission .wire > .ic {
+    width: 1.7rem;
+  }
+}
+
+.issue h3 {
+  overflow-wrap: anywhere;
+}
+.probe .garden {
+  width: min(80%, 40dvh, 21rem);
+  border-radius: 1rem;
+  display: block;
+  margin: auto;
+}
+.testRow,
+.rulerow,
+.rulerow span {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  justify-content: center;
+}
+.testRow button {
+  padding: 0.48rem 0.25rem;
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+}
+.rulerow {
+  justify-content: space-between;
+  text-align: left;
+  padding: 0.6rem 0;
+}
+.rulerow span {
+  padding: 0.46rem;
+  background: #ece6ff;
+  border-radius: 0.6rem;
+}
+.rulerow span.active {
+  color: white;
+  background: #00725e;
+}
+.own {
+  border-top: 2px solid #bce6dd;
+  padding-top: 0.55rem;
+}
+.channel {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  color: #4c2b9e;
+  font-size: 0.95rem;
+}
+.channel i {
+  height: 0;
+  border-top: 3px dashed #b8a1eb;
+  flex: 1;
+}
+.channel .ic {
+  font-size: 1.5rem;
+}
+.wire span.foreign {
+  background: #fff1d5;
+  color: #762900;
+  border-color: #ed9634;
+}
+.mission .chain {
+  width: 100%;
+  max-height: 26cqh;
+  border-radius: 1.12rem;
+}
+.mission .wire span {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sending .ic {
+    animation: transmit 0.43s alternate 2 linear;
+  }
+  @keyframes transmit {
+    from {
+      transform: translateX(-135%);
+    }
+    to {
+      transform: translateX(135%);
+    }
+  }
+  .bars i {
+    transition: width 0.38s;
+  }
+}
+@media (max-width: 349px) {
+  .wire span small {
+    font-size: 0.82rem;
+  }
+}
+.valves b {
+  background: none;
+  padding: 0;
+}
+.issue .credit {
+  font-size: 0.94rem;
+}
+.mission.h1 .valves b {
+  white-space: nowrap;
+  font-size: 0.97em;
+}
+@media (max-width: 375px) {
+  .mission.h1 .valves {
+    gap: 0.28rem;
+  }
+  .mission.h1 .valves b {
+    font-size: 0.85rem;
+  }
+}

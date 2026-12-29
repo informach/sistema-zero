@@ -1,0 +1,106 @@
+{
+  "jsHeapInicio": 16408612,
+  "jsHeapFim": 19701584,
+  "quadros": 0,
+  "amostras": [
+    {
+      "cycle": 1,
+      "kernelInstances": 5,
+      "replicas": [10, 10, 10, 10],
+      "entities": [10, 10, 10, 10],
+      "points": [2, 2, 2, 2],
+      "frames": 4,
+      "reran": null
+    },
+    {
+      "cycle": 10,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 2
+    },
+    {
+      "cycle": 20,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 3
+    },
+    {
+      "cycle": 30,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 4
+    },
+    {
+      "cycle": 40,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 1
+    },
+    {
+      "cycle": 50,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 2
+    },
+    {
+      "cycle": 60,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 3
+    },
+    {
+      "cycle": 70,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 4
+    },
+    {
+      "cycle": 80,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 1
+    },
+    {
+      "cycle": 90,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 2
+    },
+    {
+      "cycle": 100,
+      "kernelInstances": 5,
+      "replicas": [8, 8, 8, 8],
+      "entities": [8, 8, 8, 8],
+      "points": [0, 0, 0, 0],
+      "frames": 4,
+      "reran": 3
+    }
+  ]
+}

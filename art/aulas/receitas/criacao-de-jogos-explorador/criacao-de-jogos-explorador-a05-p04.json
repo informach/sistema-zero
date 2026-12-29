@@ -1,0 +1,2622 @@
+{
+  "versao": 1,
+  "cenario": "explorador-cv-robo-sala",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": 2.924,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 4.39,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 48.17,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 57.944,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 11.93,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 16.269,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 28.696,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 29.376,
+        "efeito": "madeira",
+        "volume": 0.4,
+        "junto": true
+      },
+      {
+        "em": 36.31,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 37.75,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 38.43,
+        "efeito": "madeira",
+        "volume": 0.4,
+        "junto": true
+      },
+      {
+        "em": 68.311,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 70.919,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 73.588,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 74.268,
+        "efeito": "madeira",
+        "volume": 0.4,
+        "junto": true
+      },
+      {
+        "em": 76.126,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 77.566,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 78.246,
+        "efeito": "madeira",
+        "volume": 0.4,
+        "junto": true
+      },
+      {
+        "em": 82.593,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 86.465,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 91.04,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      },
+      {
+        "em": 96.225,
+        "efeito": "clique",
+        "volume": 0.55,
+        "junto": true
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 328,
+      "y": 78,
+      "escala": 1.16
+    }
+  ],
+  "dialogos": [],
+  "situacoes": [
+    {
+      "acao": "a luz muda o rosto do pássaro",
+      "ilustracao": "bloco-tres-5-1"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-1",
+      "arte": "explorador-cv-robo-parede",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": false,
+      "junto": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "moldura-1",
+      "arte": "explorador-cv-robo-moldura",
+      "x": 684.0,
+      "y": 108.0,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "frente": true,
+      "junto": true
+    },
+    {
+      "id": "base-1",
+      "arte": "explorador-cv-decola-foguete-base-passo-3",
+      "x": 700.0,
+      "y": 124.0,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "selo-1",
+      "arte": "explorador-cv-decola-foguete-selo-rodando",
+      "x": 1370.4,
+      "y": 200.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "selo-2",
+      "arte": "explorador-cv-decola-foguete-selo-rodando",
+      "x": 1370.4,
+      "y": 200.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 64.033,
+      "ate": 66.442,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "selo-3",
+      "arte": "explorador-cv-decola-foguete-selo-rodando",
+      "x": 1370.4,
+      "y": 200.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 64.333,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "palco-1",
+      "arte": "explorador-cv-decola-foguete-palco",
+      "x": 1323.67,
+      "y": 293.9,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "arrumacao-passaro-1",
+      "arte": "explorador-cv-decola-foguete-arrumacao-passaro",
+      "x": 1328.47,
+      "y": 585.07,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 11.93,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "arrumacao-passaro-3",
+      "arte": "explorador-cv-decola-foguete-arrumacao-passaro",
+      "x": 1328.47,
+      "y": 585.07,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 68.311,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite9-1",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "ate": 2.924,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite13-1",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 2.924,
+      "ate": 4.39,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-escuro13-1",
+      "arte": "explorador-cv-decola-sombra",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 2.924,
+      "ate": 4.39,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite18-1",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 4.39,
+      "ate": 48.17,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite22-1",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 48.17,
+      "ate": 57.944,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-escuro22-1",
+      "arte": "explorador-cv-decola-sombra",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 48.17,
+      "ate": 57.944,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite27-1",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 57.944,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite9-2",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 64.033,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite36-3",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 64.333,
+      "ate": 86.465,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite43-3",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 86.465,
+      "ate": 91.04,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-escuro43-3",
+      "arte": "explorador-cv-decola-sombra",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 86.465,
+      "ate": 91.04,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "cena-noite50-3",
+      "arte": "faisca-cv-cenario-noite",
+      "x": 1328.47,
+      "y": 349.9,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 91.04,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "casa39-1",
+      "arte": "explorador-cv-cade-foco-casa",
+      "x": 1467.14,
+      "y": 510.16,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 6.15,
+      "ate": 9.04,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "casa40-1",
+      "arte": "explorador-cv-cade-foco-casa",
+      "x": 1392.21,
+      "y": 395.86,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 51.123,
+      "ate": 53.047,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "casa47-1",
+      "arte": "explorador-cv-cade-foco-casa",
+      "x": 1467.14,
+      "y": 510.16,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 12.03,
+      "ate": 13.43,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "casa13-3",
+      "arte": "explorador-cv-cade-foco-casa",
+      "x": 1467.14,
+      "y": 510.16,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 68.411,
+      "ate": 69.811,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-lampada9-1",
+      "arte": "faisca-cv-ator-lampada",
+      "x": 1419.92,
+      "y": 415.06,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "ate": 2.924,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-passaro9-1",
+      "arte": "faisca-cv-ator-passaro",
+      "x": 1494.85,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "ate": 2.924,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-foguete9-1",
+      "arte": "faisca-cv-ator-foguete",
+      "x": 1644.72,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "ate": 2.924,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-lampada13-1",
+      "arte": "explorador-cv-decola-lampada-noite",
+      "x": 1419.92,
+      "y": 415.06,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 2.924,
+      "ate": 57.944,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 4.406,
+          "x": 1419.92,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 48.1727,
+          "x": 1419.92,
+          "y": 415.06,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "ator-passaro13-1",
+      "arte": "explorador-cv-decola-passaro-noite",
+      "x": 1494.85,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 2.924,
+      "ate": 57.944,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 4.406,
+          "x": 1494.85,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 48.1727,
+          "x": 1494.85,
+          "y": 529.36,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "ator-foguete13-1",
+      "arte": "explorador-cv-decola-foguete-noite",
+      "x": 1644.72,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 2.924,
+      "ate": 57.944,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 4.406,
+          "x": 1644.72,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 48.1727,
+          "x": 1644.72,
+          "y": 529.36,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "ator-lampada18-1",
+      "arte": "faisca-cv-ator-lampada",
+      "x": 1419.92,
+      "y": 415.06,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 4.39,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 48.206,
+          "x": 1419.92,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 57.9393,
+          "x": 1419.92,
+          "y": 415.06,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "ator-passaro18-1",
+      "arte": "faisca-cv-ator-passaro",
+      "x": 1494.85,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 4.39,
+      "ate": 48.17,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-foguete18-1",
+      "arte": "faisca-cv-ator-foguete",
+      "x": 1644.72,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 4.39,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 48.206,
+          "x": 1644.72,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 57.9393,
+          "x": 1644.72,
+          "y": 529.36,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "ator-passaro27-1",
+      "arte": "explorador-cv-decola-feliz",
+      "x": 1494.85,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 57.944,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-lampada9-2",
+      "arte": "faisca-cv-ator-lampada",
+      "x": 1419.92,
+      "y": 415.06,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 64.033,
+      "ate": 66.442,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-passaro9-2",
+      "arte": "faisca-cv-ator-passaro",
+      "x": 1494.85,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 64.033,
+      "ate": 66.442,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-foguete9-2",
+      "arte": "faisca-cv-ator-foguete",
+      "x": 1644.72,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 64.033,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-lampada36-3",
+      "arte": "faisca-cv-ator-lampada",
+      "x": 1419.92,
+      "y": 415.06,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 64.333,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 86.4727,
+          "x": 1419.92,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 91.0393,
+          "x": 1419.92,
+          "y": 415.06,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "ator-passaro36-3",
+      "arte": "faisca-cv-ator-passaro",
+      "x": 1494.85,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 64.333,
+      "ate": 86.465,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-foguete36-3",
+      "arte": "faisca-cv-ator-foguete",
+      "x": 1644.72,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 64.333,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 86.4727,
+          "x": 1644.72,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 91.0393,
+          "x": 1644.72,
+          "y": 529.36,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "ator-lampada43-3",
+      "arte": "explorador-cv-decola-lampada-noite",
+      "x": 1419.92,
+      "y": 415.06,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 86.465,
+      "ate": 91.04,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-passaro43-3",
+      "arte": "explorador-cv-decola-passaro-noite",
+      "x": 1494.85,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 86.465,
+      "ate": 91.04,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-foguete43-3",
+      "arte": "explorador-cv-decola-foguete-noite",
+      "x": 1644.72,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 86.465,
+      "ate": 91.04,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "ator-passaro50-3",
+      "arte": "explorador-cv-decola-feliz",
+      "x": 1494.85,
+      "y": 529.36,
+      "escala": 0.38102,
+      "entrada": "fixa",
+      "de": 91.04,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-um-0-sz-frame-cv-comecar-1",
+      "arte": "explorador-cv-decola-foguete-bloco-um-0-sz-frame-cv-comecar",
+      "x": 861.6,
+      "y": 224.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-apaga-1-sz-cv-luz-1",
+      "arte": "explorador-cv-decola-foguete-bloco-apaga-1-sz-cv-luz",
+      "x": 861.22,
+      "y": 288.7,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-dois-2-sz-frame-cv-tocar-1",
+      "arte": "explorador-cv-decola-foguete-bloco-dois-2-sz-frame-cv-tocar",
+      "x": 861.6,
+      "y": 400.94,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-dois-3-sz-cv-luz-1",
+      "arte": "explorador-cv-decola-foguete-bloco-dois-3-sz-cv-luz",
+      "x": 861.6,
+      "y": 465.34,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-tres-4-1",
+      "arte": "explorador-cv-decola-foguete-bloco-tres-4-sz-frame-cv-acender",
+      "x": 861.6,
+      "y": 577.58,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 29.386,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-tres-5-1",
+      "arte": "explorador-cv-decola-foguete-bloco-tres-5-sz-cv-cara",
+      "x": 861.6,
+      "y": 641.98,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 38.44,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-tres-4-3",
+      "arte": "explorador-cv-decola-foguete-bloco-tres-4-sz-frame-cv-acender",
+      "x": 861.6,
+      "y": 577.58,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 74.278,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "bloco-tres-5-3",
+      "arte": "explorador-cv-decola-foguete-bloco-tres-5-sz-cv-cara",
+      "x": 861.6,
+      "y": 641.98,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 78.256,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "gaveta-51-1",
+      "arte": "explorador-cv-decola-foguete-gaveta-quando-passaro",
+      "x": 727.41,
+      "y": 188.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 16.269,
+      "ate": 28.696,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "gaveta-62-1",
+      "arte": "explorador-cv-decola-foguete-gaveta-jeito",
+      "x": 727.41,
+      "y": 188.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 36.31,
+      "ate": 37.75,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "gaveta-17-3",
+      "arte": "explorador-cv-decola-foguete-gaveta-quando-passaro",
+      "x": 727.41,
+      "y": 188.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 70.919,
+      "ate": 73.588,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "gaveta-26-3",
+      "arte": "explorador-cv-decola-foguete-gaveta-jeito",
+      "x": 727.41,
+      "y": 188.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 76.126,
+      "ate": 77.566,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "menu-cara-3",
+      "arte": "explorador-cv-decola-foguete-menu-cara",
+      "x": 840.0,
+      "y": 716.0,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 82.593,
+      "ate": 84.602,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-anel31-1",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1344.0,
+      "y": 287.02,
+      "escala": 0.528,
+      "entrada": "fixa",
+      "de": 1.924,
+      "ate": 48.17,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 2.9393,
+          "x": 1344.0,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 47.1727,
+          "x": 1344.0,
+          "y": 287.02,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "contorno-personagem43-1",
+      "arte": "explorador-cv-cade-foco-personagem",
+      "x": 1499.8,
+      "y": 618.67,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 9.1,
+      "ate": 11.93,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-gaveta48-1",
+      "arte": "explorador-cv-decola-foco-gaveta",
+      "x": 701.6,
+      "y": 191.5,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 14.124,
+      "ate": 36.31,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 16.306,
+          "x": 701.6,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 34.2727,
+          "x": 701.6,
+          "y": 357.1,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "contorno-tocar52-1",
+      "arte": "explorador-cv-decola-foco-tocar",
+      "x": 829.12,
+      "y": 278.3,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 21.531,
+      "ate": 24.739,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-acender53-1",
+      "arte": "explorador-cv-decola-foco-acender",
+      "x": 829.12,
+      "y": 372.14,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 16.399,
+      "ate": 28.696,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 21.5393,
+          "x": 829.12,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 24.7393,
+          "x": 829.12,
+          "y": 372.14,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "contorno-cara63-1",
+      "arte": "explorador-cv-decola-foco-cara",
+      "x": 829.12,
+      "y": 184.46,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 36.44,
+      "ate": 37.75,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-campo68-1",
+      "arte": "explorador-cv-decola-foco-campo",
+      "x": 956.59,
+      "y": 638.94,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 42.36,
+      "ate": 47.0,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-personagem9-3",
+      "arte": "explorador-cv-cade-foco-personagem",
+      "x": 1499.8,
+      "y": 618.67,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 66.072,
+      "ate": 68.311,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-gaveta14-3",
+      "arte": "explorador-cv-decola-foco-gaveta",
+      "x": 701.6,
+      "y": 191.5,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 68.77,
+      "ate": 76.126,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 70.9393,
+          "x": 701.6,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 74.1393,
+          "x": 701.6,
+          "y": 357.1,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "contorno-acender18-3",
+      "arte": "explorador-cv-decola-foco-acender",
+      "x": 829.12,
+      "y": 372.14,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 71.049,
+      "ate": 73.588,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-cara27-3",
+      "arte": "explorador-cv-decola-foco-cara",
+      "x": 829.12,
+      "y": 184.46,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 76.256,
+      "ate": 77.566,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-campo32-3",
+      "arte": "explorador-cv-decola-foco-campo",
+      "x": 956.59,
+      "y": 638.94,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 79.185,
+      "ate": 82.593,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-anel40-3",
+      "arte": "faisca-cv-contorno-redondo",
+      "x": 1344.0,
+      "y": 287.02,
+      "escala": 0.528,
+      "entrada": "fixa",
+      "de": 85.465,
+      "ate": 86.465,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "contorno-verificar54-3",
+      "arte": "explorador-cv-cade-foco-verificar",
+      "x": 1593.49,
+      "y": 829.0,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 94.71,
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "id": "sai-tres-4-1",
+      "arte": "explorador-cv-decola-foguete-bloco-tres-4-sz-frame-cv-acender",
+      "x": 840.32,
+      "y": 383.34,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 28.696,
+      "ate": 29.416,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 28.736,
+          "x": 861.6,
+          "y": 577.58,
+          "duracao": 0.64,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "sai-tres-5-1",
+      "arte": "explorador-cv-decola-foguete-bloco-tres-5-sz-cv-cara",
+      "x": 840.32,
+      "y": 195.66,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 37.75,
+      "ate": 38.47,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 37.79,
+          "x": 861.6,
+          "y": 641.98,
+          "duracao": 0.64,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "sai-tres-4-3",
+      "arte": "explorador-cv-decola-foguete-bloco-tres-4-sz-frame-cv-acender",
+      "x": 840.32,
+      "y": 383.34,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 73.588,
+      "ate": 74.308,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 73.628,
+          "x": 861.6,
+          "y": 577.58,
+          "duracao": 0.64,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "sai-tres-5-3",
+      "arte": "explorador-cv-decola-foguete-bloco-tres-5-sz-cv-cara",
+      "x": 840.32,
+      "y": 195.66,
+      "escala": 0.8,
+      "entrada": "fixa",
+      "de": 77.566,
+      "ate": 78.286,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 77.606,
+          "x": 861.6,
+          "y": 641.98,
+          "duracao": 0.64,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "toque32-1",
+      "arte": "faisca-cv-toque",
+      "x": 1338.4,
+      "y": 281.34,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": 2.924,
+      "ate": 58.244,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 3.2393,
+          "x": 1338.4,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 4.3727,
+          "x": 1398.87,
+          "y": 393.63,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 4.706,
+          "x": 1398.87,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 11.906,
+          "x": 1515.68,
+          "y": 625.98,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 12.2393,
+          "x": 1515.68,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 16.2727,
+          "x": 725.59,
+          "y": 208.07,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 16.606,
+          "x": 725.59,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 28.6727,
+          "x": 851.92,
+          "y": 378.14,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 29.006,
+          "x": 851.92,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 36.306,
+          "x": 725.59,
+          "y": 373.67,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 36.6393,
+          "x": 725.59,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 37.7393,
+          "x": 851.92,
+          "y": 190.46,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 38.0727,
+          "x": 851.92,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 48.1727,
+          "x": 1338.4,
+          "y": 281.34,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 48.506,
+          "x": 1338.4,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 57.9393,
+          "x": 1398.87,
+          "y": 393.63,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "toque10-3",
+      "arte": "faisca-cv-toque",
+      "x": 1515.68,
+      "y": 625.98,
+      "escala": 0.7,
+      "entrada": "fixa",
+      "de": 68.311,
+      "ate": 96.525,
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": 68.6393,
+          "x": 1515.68,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 70.906,
+          "x": 725.59,
+          "y": 208.07,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 71.2393,
+          "x": 725.59,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 73.5727,
+          "x": 851.92,
+          "y": 378.14,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 73.906,
+          "x": 851.92,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 76.106,
+          "x": 725.59,
+          "y": 373.67,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 76.4393,
+          "x": 725.59,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 77.5393,
+          "x": 851.92,
+          "y": 190.46,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 77.8727,
+          "x": 851.92,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 82.5727,
+          "x": 962.59,
+          "y": 640.15,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 82.906,
+          "x": 962.59,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 86.4393,
+          "x": 1338.4,
+          "y": 281.34,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 86.7727,
+          "x": 1338.4,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 91.0393,
+          "x": 1398.87,
+          "y": 393.63,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 91.3727,
+          "x": 1398.87,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 96.206,
+          "x": 1677.12,
+          "y": 828.36,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-32-1",
+      "arte": "explorador-cv-robo-mao",
+      "x": 1406.96,
+      "y": 1095.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": 2.174,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "mover": [
+        {
+          "em": 2.194,
+          "x": 1341.96,
+          "y": 308.46,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 3.344,
+          "x": 1406.96,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 3.8727,
+          "x": 1406.96,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 11.1727,
+          "x": 1584.24,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 11.2,
+          "x": 1519.24,
+          "y": 653.1,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 12.35,
+          "x": 1584.24,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 12.8727,
+          "x": 1584.24,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 15.506,
+          "x": 794.15,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 15.539,
+          "x": 729.15,
+          "y": 235.19,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 16.689,
+          "x": 794.15,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 17.206,
+          "x": 794.15,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 28.1727,
+          "x": 325.56,
+          "y": 815.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 28.196,
+          "x": 855.48,
+          "y": 405.26,
+          "duracao": 0.45,
+          "arco": 0
+        },
+        {
+          "em": 28.736,
+          "x": 325.56,
+          "y": 815.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 29.2727,
+          "x": 325.56,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 35.5393,
+          "x": 794.15,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 35.58,
+          "x": 729.15,
+          "y": 400.79,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 36.73,
+          "x": 794.15,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 37.231,
+          "x": 325.56,
+          "y": 815.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 37.2511,
+          "x": 855.48,
+          "y": 217.58,
+          "duracao": 0.4489,
+          "arco": 0
+        },
+        {
+          "em": 37.79,
+          "x": 325.56,
+          "y": 815.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 38.306,
+          "x": 325.56,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 47.406,
+          "x": 1406.96,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 47.44,
+          "x": 1341.96,
+          "y": 308.46,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 48.59,
+          "x": 1406.96,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 49.106,
+          "x": 1406.96,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 57.4393,
+          "x": 1467.43,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 57.464,
+          "x": 1402.43,
+          "y": 420.75,
+          "duracao": 0.43,
+          "arco": 0
+        },
+        {
+          "em": 58.064,
+          "x": 1467.43,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 58.5727,
+          "x": 1467.43,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-34-1",
+      "arte": "explorador-cv-robo-mao",
+      "x": 1467.43,
+      "y": 1095.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": 3.64,
+      "ate": 64.633,
+      "frente": true,
+      "junto": true,
+      "mover": [
+        {
+          "em": 3.66,
+          "x": 1402.43,
+          "y": 420.75,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 4.52,
+          "x": 1467.43,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 5.0393,
+          "x": 1467.43,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-10-3",
+      "arte": "explorador-cv-robo-mao",
+      "x": 1584.24,
+      "y": 1095.12,
+      "escala": 0.62,
+      "entrada": "fixa",
+      "de": 67.561,
+      "frente": true,
+      "junto": true,
+      "mover": [
+        {
+          "em": 67.581,
+          "x": 1519.24,
+          "y": 653.1,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 68.731,
+          "x": 1584.24,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 69.2393,
+          "x": 1584.24,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 70.1727,
+          "x": 794.15,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 70.1928,
+          "x": 729.15,
+          "y": 235.19,
+          "duracao": 0.6762,
+          "arco": 0
+        },
+        {
+          "em": 71.339,
+          "x": 794.15,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 71.8727,
+          "x": 794.15,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 73.0727,
+          "x": 325.56,
+          "y": 815.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 73.0928,
+          "x": 855.48,
+          "y": 405.26,
+          "duracao": 0.4452,
+          "arco": 0
+        },
+        {
+          "em": 73.628,
+          "x": 325.56,
+          "y": 815.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 74.1393,
+          "x": 325.56,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 75.3727,
+          "x": 794.15,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 75.396,
+          "x": 729.15,
+          "y": 400.79,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 76.546,
+          "x": 794.15,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 77.047,
+          "x": 325.56,
+          "y": 815.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 77.0671,
+          "x": 855.48,
+          "y": 217.58,
+          "duracao": 0.4489,
+          "arco": 0
+        },
+        {
+          "em": 77.606,
+          "x": 325.56,
+          "y": 815.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 78.1393,
+          "x": 325.56,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 81.8393,
+          "x": 1031.15,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 81.863,
+          "x": 966.15,
+          "y": 667.27,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 82.693,
+          "x": 1031.15,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 83.206,
+          "x": 1031.15,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 85.706,
+          "x": 1406.96,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 85.735,
+          "x": 1341.96,
+          "y": 308.46,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 86.885,
+          "x": 1406.96,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 87.406,
+          "x": 1406.96,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 90.2727,
+          "x": 1467.43,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 90.31,
+          "x": 1402.43,
+          "y": 420.75,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": 91.22,
+          "x": 1467.43,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 91.7393,
+          "x": 1467.43,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 95.2393,
+          "x": 1745.68,
+          "y": 1095.12,
+          "duracao": 0.02,
+          "arco": 0
+        },
+        {
+          "em": 95.275,
+          "x": 1680.68,
+          "y": 855.48,
+          "duracao": 0.9,
+          "arco": 0
+        },
+        {
+          "em": 96.415,
+          "x": 1745.68,
+          "y": 1095.12,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 96.9393,
+          "x": 1745.68,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
+        }
+      ],
+      "bordaLivre": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 64.583,
+      "pose": "apresentar",
+      "segundos": 1.06,
+      "junto": true
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "ate": 1.8,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "palco-1",
+      "zoom": 3.072,
+      "centroX": 1552.8,
+      "centroY": 436.8,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 1.8,
+      "ate": 9.1,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-passaro18-1",
+      "zoom": 3.485,
+      "centroX": 1544.8,
+      "centroY": 604.0,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 9.1,
+      "ate": 14.124,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-um-0-sz-frame-cv-comecar-1",
+      "zoom": 3.014,
+      "centroX": 954.4,
+      "centroY": 325.6,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 14.124,
+      "ate": 16.337,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-um-0-sz-frame-cv-comecar-1",
+      "zoom": 3.497,
+      "centroX": 960.8,
+      "centroY": 339.2,
+      "entradaS": 0.51,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 16.847,
+      "ate": 28.166,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-dois-3-sz-cv-luz-1",
+      "zoom": 3.41,
+      "centroX": 988.8,
+      "centroY": 612.0,
+      "entradaS": 0.61,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 28.776,
+      "ate": 34.3,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-um-0-sz-frame-cv-comecar-1",
+      "zoom": 3.033,
+      "centroX": 957.6,
+      "centroY": 316.8,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 34.3,
+      "ate": 37.29,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-tres-4-1",
+      "zoom": 3.575,
+      "centroX": 992.0,
+      "centroY": 646.4,
+      "entradaS": 0.59,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 37.88,
+      "ate": 46.82,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "palco-1",
+      "zoom": 3.072,
+      "centroX": 1552.8,
+      "centroY": 436.8,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 46.82,
+      "ate": 57.566,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-passaro27-1",
+      "zoom": 4.0,
+      "centroX": 1516.0,
+      "centroY": 541.6,
+      "entradaS": 0.5,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 58.066,
+      "ate": 59.744,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "palco-1",
+      "zoom": 3.072,
+      "centroX": 1552.8,
+      "centroY": 436.8,
+      "entradaS": 0.45,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 60.194,
+      "ate": 61.018,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-passaro27-1",
+      "zoom": 4.0,
+      "centroX": 1516.0,
+      "centroY": 541.6,
+      "entradaS": 0.58,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "selo-2",
+            "ator-lampada9-2",
+            "ator-passaro9-2",
+            "cena-noite9-2",
+            "ator-foguete9-2"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 61.598,
+      "ate": 64.333,
+      "junto": true
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "selo-1",
+            "cena-noite9-1",
+            "ator-lampada9-1",
+            "ator-passaro9-1",
+            "ator-foguete9-1",
+            "cena-noite13-1",
+            "cena-escuro13-1",
+            "ator-lampada13-1",
+            "ator-passaro13-1",
+            "ator-foguete13-1",
+            "cena-noite18-1",
+            "ator-lampada18-1",
+            "ator-passaro18-1",
+            "ator-foguete18-1",
+            "cena-noite22-1",
+            "cena-escuro22-1",
+            "cena-noite27-1",
+            "ator-passaro27-1",
+            "contorno-anel31-1",
+            "toque32-1",
+            "mao-32-1",
+            "mao-34-1",
+            "casa39-1",
+            "casa40-1",
+            "contorno-personagem43-1",
+            "arrumacao-passaro-1",
+            "casa47-1",
+            "contorno-gaveta48-1",
+            "gaveta-51-1",
+            "contorno-tocar52-1",
+            "contorno-acender53-1",
+            "sai-tres-4-1",
+            "bloco-tres-4-1",
+            "gaveta-62-1",
+            "contorno-cara63-1",
+            "sai-tres-5-1",
+            "bloco-tres-5-1",
+            "contorno-campo68-1",
+            "selo-3",
+            "contorno-personagem9-3",
+            "toque10-3",
+            "mao-10-3",
+            "arrumacao-passaro-3",
+            "casa13-3",
+            "contorno-gaveta14-3",
+            "gaveta-17-3",
+            "contorno-acender18-3",
+            "sai-tres-4-3",
+            "bloco-tres-4-3",
+            "gaveta-26-3",
+            "contorno-cara27-3",
+            "sai-tres-5-3",
+            "bloco-tres-5-3",
+            "contorno-campo32-3",
+            "menu-cara-3",
+            "cena-noite36-3",
+            "ator-lampada36-3",
+            "ator-passaro36-3",
+            "ator-foguete36-3",
+            "contorno-anel40-3",
+            "cena-noite43-3",
+            "cena-escuro43-3",
+            "ator-lampada43-3",
+            "ator-passaro43-3",
+            "ator-foguete43-3",
+            "cena-noite50-3",
+            "ator-passaro50-3",
+            "contorno-verificar54-3"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 64.333,
+      "ate": 66.142,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-passaro36-3",
+      "zoom": 3.485,
+      "centroX": 1544.8,
+      "centroY": 604.0,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "selo-2",
+            "ator-lampada9-2",
+            "ator-passaro9-2",
+            "cena-noite9-2",
+            "ator-foguete9-2"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 66.142,
+      "ate": 68.77,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-um-0-sz-frame-cv-comecar-1",
+      "zoom": 3.014,
+      "centroX": 954.4,
+      "centroY": 325.6,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 68.77,
+      "ate": 74.147,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-um-0-sz-frame-cv-comecar-1",
+      "zoom": 3.033,
+      "centroX": 957.6,
+      "centroY": 316.8,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 74.147,
+      "ate": 77.106,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "bloco-tres-4-3",
+      "zoom": 3.466,
+      "centroX": 1000.8,
+      "centroY": 674.4,
+      "entradaS": 0.59,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 77.696,
+      "ate": 84.602,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "palco-1",
+      "zoom": 3.072,
+      "centroX": 1552.8,
+      "centroY": 436.8,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 84.602,
+      "ate": 91.099,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "ator-passaro50-3",
+      "zoom": 4.0,
+      "centroX": 1516.0,
+      "centroY": 541.6,
+      "entradaS": 0.47,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 91.569,
+      "ate": 94.105,
+      "junto": true
+    },
+    {
+      "plano": "proximo",
+      "alvo": "contorno-verificar54-3",
+      "zoom": 3.983,
+      "centroX": 1560.0,
+      "centroY": 768.8,
+      "entradaS": 0.85,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["cena-noite9-2", "ator-foguete9-2"],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": 94.955,
+      "junto": true
+    }
+  ],
+  "esperaViva": true,
+  "tratamentoVoz": {
+    "sha256": "50ef6a1ec5399a687f90bbc09743ef5e14aa720a2697886fc2d4a418502f8f56",
+    "tempos": [
+      [0, 0],
+      [1.83, 1.83],
+      [2.23, 2.05],
+      [3.7, 3.7],
+      [4.59, 4.53],
+      [5.27, 4.84],
+      [5.73, 5.62],
+      [6.06, 6],
+      [7, 7],
+      [9.25, 9.22],
+      [9.84, 9.65],
+      [10.98, 11],
+      [11.94, 12.07],
+      [12.49, 12.35],
+      [13.82, 13.77],
+      [16, 16],
+      [27.58, 27.54],
+      [28.21, 27.97],
+      [28.95, 28.8],
+      [30, 30],
+      [47, 47],
+      [47.4, 47.54],
+      [47.9, 47.92],
+      [49, 49],
+      [52.44, 52.43],
+      [52.96, 52.86],
+      [54, 54],
+      [56.19, 56.14],
+      [56.44, 56.21],
+      [56.91, 56.89],
+      [58, 58],
+      [76.85, 76.84],
+      [77.41, 77.22],
+      [78, 78],
+      [81.55, 81.72],
+      [82, 82.04],
+      [83, 83],
+      [86.29, 86.38],
+      [86.96, 86.77],
+      [88.49, 88.64],
+      [88.88, 88.88]
+    ]
+  }
+}

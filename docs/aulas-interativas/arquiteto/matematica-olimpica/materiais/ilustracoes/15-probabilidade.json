@@ -1,0 +1,108 @@
+{
+  "kind": "illustration",
+  "title": "O que pode sair?",
+  "description": "Uma caixa contém três peças marcadas A e duas marcadas B. Todas têm a mesma chance de retirada. A tabela separa as cinco peças possíveis, sem equiparar categorias de tamanhos diferentes.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [95, 85],
+      "width": 340,
+      "height": 265,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [160, 155],
+      "radius": 32,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [151, 164],
+      "text": "A",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [255, 155],
+      "radius": 32,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [246, 164],
+      "text": "A",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [350, 155],
+      "radius": 32,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [341, 164],
+      "text": "A",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [160, 270],
+      "radius": 32,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [151, 279],
+      "text": "B",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [255, 270],
+      "radius": 32,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [246, 279],
+      "text": "B",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [490, 130],
+      "text": "3 peças A",
+      "size": 28,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [490, 210],
+      "text": "2 peças B",
+      "size": 28,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [490, 290],
+      "text": "Mesma chance",
+      "size": 23,
+      "color": "ink"
+    }
+  ]
+}

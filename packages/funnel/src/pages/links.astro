@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { commercialEnabled, commercialLinks } from '../server/commercial'
+export const prerender = false
+if (!commercialEnabled()) return new Response(null, { status: 404 })
+Astro.response.headers.set('cache-control', 'private, no-store')
+const links = commercialLinks(Astro.url, 'links')
+const items = [
+  [links.familia, 'Quero aprender no Família'],
+  [links.kids, 'Quero conhecer o Kids'],
+  [links.index + '#assinatura', 'Ver os planos da assinatura'],
+  [links.helena, 'Transformando o vilão em aliado · Helena'],
+  [links.vivi, 'Como ajudar seu filho autista a lidar com frustrações e evitar crises · Vivi'],
+  [links.entrar, 'Já tenho acesso · Entrar'],
+] as const
+---
+<BaseLayout title="Sistema Zero | Links" noindex htmlClass="theme-kids">
+  <main class="mx-auto flex min-h-screen max-w-lg flex-col items-center gap-4 px-5 py-12 text-center">
+    <a href={links.index}><img src="/img/logo-sistema-zero.svg" width="240" alt="Sistema Zero" /></a>
+    <h1 class="my-4 text-3xl font-bold text-ink">Seu filho aprende a pensar. Você aprende como ajudá-lo a crescer.</h1>
+    {items.map(([href, label], i) => <a class:list={['w-full rounded-3xl p-4 font-bold', i < 2 ? 'bg-blue-700 text-white' : 'bg-blue-50 text-blue-900']} href={href} data-analytics-id={'links-' + i}>{label}</a>)}
+  </main>
+</BaseLayout>

@@ -447,6 +447,48 @@ describe.skipIf(!testDatabaseUrl)('Adapters Drizzle no Postgres real (schema aut
     expect(results.filter(Boolean)).toHaveLength(1) // o lock de linha serializa: 1 vence
   })
 
+  test('a família regular guarda o app ao nascer e a rotação não o troca (J4b)', async () => {
+    const user = newUser('app-familia@example.com')
+    await users.create(user)
+    const familyId = randomUUID()
+    const create = (id: string, app: 'familia' | 'escola') =>
+      refreshTokens.create({
+        id,
+        userId: user.id,
+        familyId,
+        tokenHash: sha256Hex(`refresh-${id}`),
+        expiresAt: new Date(Date.now() + 60_000),
+        app,
+      })
+    const first = randomUUID()
+    expect(await create(first, 'escola')).toBe(true)
+    const second = randomUUID()
+    expect(await create(second, 'familia')).toBe(true)
+    expect((await refreshTokens.findByHash(sha256Hex(`refresh-${second}`)))?.familyApp).toBe(
+      'escola',
+    )
+    // Sessão de perfil não tem app de sessão regular; o banco recusa valor fora da lista.
+    const profileToken = randomUUID()
+    await refreshTokens.create({
+      id: profileToken,
+      userId: user.id,
+      familyId: randomUUID(),
+      tokenHash: sha256Hex(`refresh-${profileToken}`),
+      expiresAt: new Date(Date.now() + 60_000),
+      activeProfileId: randomUUID(),
+      app: 'escola',
+    })
+    expect((await refreshTokens.findByHash(sha256Hex(`refresh-${profileToken}`)))?.familyApp).toBe(
+      null,
+    )
+    const refused = await conn.sql`update auth.refresh_token_families set app = 'kids'
+      where id = ${familyId}`.then(
+      () => false,
+      () => true,
+    )
+    expect(refused).toBe(true)
+  })
+
   test('troca de modo disputa a MESMA linha física que o claim de rotação', async () => {
     const target = newUser('mode-target@example.com')
     const actor = newUser('mode-actor@example.com')

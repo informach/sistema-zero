@@ -1,0 +1,1056 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T18:30:00Z"
+ },
+ "title": "Família 18+ · proposta tela a tela",
+ "launch": {
+  "view": "canvas",
+  "page": "inicio"
+ },
+ "pages": [
+  {
+   "id": "estudo",
+   "name": "1. Estudo e direção"
+  },
+  {
+   "id": "inicio",
+   "name": "2. Início e navegação"
+  },
+  {
+   "id": "familia",
+   "name": "3. Minha família"
+  },
+  {
+   "id": "aprender",
+   "name": "4. Aprender"
+  },
+  {
+   "id": "criar",
+   "name": "5. Criar e Comunidade"
+  },
+  {
+   "id": "conta",
+   "name": "6. Recados, Conta e Ajuda"
+  },
+  {
+   "id": "entrada",
+   "name": "7. Entrada, celular e estados"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2400,
+   "title": "Diagnóstico e o que o guia 18+ pede",
+   "page": "estudo"
+  },
+  "Identidade.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1640,
+   "title": "Identidade: cor, letra e peças",
+   "page": "estudo"
+  },
+  "Mapa.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1640,
+   "title": "Navegação · antes e depois",
+   "page": "estudo"
+  },
+  "Inicio.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1720,
+   "title": "Início · com crianças",
+   "page": "inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InicioEmDia.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1640,
+   "title": "Início · tudo em dia",
+   "page": "inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InicioUmaCrianca.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1660,
+   "title": "Início · uma criança, tudo em dia",
+   "page": "inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InicioSemCurso.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1560,
+   "title": "Início · sem curso em andamento",
+   "page": "inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InicioIncompleto.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1640,
+   "title": "Início · quando algo não carrega",
+   "page": "inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InicioSemCrianca.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 1620,
+   "title": "Início · sem criança",
+   "page": "inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InicioEscola.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "Início · acesso só pela escola",
+   "page": "inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InicioCelular.dc.html": {
+   "x": 0,
+   "y": 2430,
+   "w": 390,
+   "h": 1700,
+   "title": "Início · celular",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "InicioCelularEmDia.dc.html": {
+   "x": 470,
+   "y": 2430,
+   "w": 390,
+   "h": 1900,
+   "title": "Início · celular, tudo em dia",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "MaisCelular.dc.html": {
+   "x": 940,
+   "y": 2430,
+   "w": 390,
+   "h": 1240,
+   "title": "Você · celular",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "Familia.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1640,
+   "title": "Minha família · visão geral",
+   "page": "familia",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CriancaSemana.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1700,
+   "title": "Theo · Semana",
+   "page": "familia",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CriancaLimites.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1640,
+   "title": "Theo · Limites e aparelhos",
+   "page": "familia",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CriancaAutorizacoes.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1940,
+   "title": "Sofia · Autorizações",
+   "page": "familia",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CriancaPerfil.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1400,
+   "title": "Sofia · Perfil",
+   "page": "familia",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Responsaveis.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "Adultos da casa",
+   "page": "familia",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NovaCrianca.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 1640,
+   "title": "Adicionar uma criança",
+   "page": "familia",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FazerJunto.dc.html": {
+   "x": 10640,
+   "y": 0,
+   "w": 1440,
+   "h": 1560,
+   "title": "Fazer junto",
+   "page": "familia",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CriancaAparelhos.dc.html": {
+   "x": 12160,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Autorizar um aparelho",
+   "page": "familia"
+  },
+  "EntregarAparelho.dc.html": {
+   "x": 13680,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Entregar o aparelho e tela bloqueada",
+   "page": "familia"
+  },
+  "PedidoMural.dc.html": {
+   "x": 15200,
+   "y": 0,
+   "w": 1440,
+   "h": 960,
+   "title": "Pedido do Mural (diálogo)",
+   "page": "familia"
+  },
+  "FamiliaCelular.dc.html": {
+   "x": 0,
+   "y": 2650,
+   "w": 390,
+   "h": 1640,
+   "title": "Minha família no celular",
+   "page": "familia",
+   "is_interactive": true
+  },
+  "Aprender.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2160,
+   "title": "Aprender · cursos e trilhas",
+   "page": "aprender",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Trilha.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1300,
+   "title": "Trilha · exemplo",
+   "page": "aprender",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Curso.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1500,
+   "title": "Curso · Transformando o vilão em aliado",
+   "page": "aprender",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Aula.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1620,
+   "title": "Aula do adulto",
+   "page": "aprender",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Bibliotecas.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1260,
+   "title": "Bibliotecas de atividades",
+   "page": "aprender",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Oficinas.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 1120,
+   "title": "Oficinas ao vivo",
+   "page": "aprender",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Certificados.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "Meus certificados",
+   "page": "aprender",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Percurso.dc.html": {
+   "x": 10640,
+   "y": 0,
+   "w": 1440,
+   "h": 1420,
+   "title": "Seu percurso",
+   "page": "aprender",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Criar.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1760,
+   "title": "Criar · ferramentas e recentes",
+   "page": "criar",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Comunidade.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1280,
+   "title": "Comunidade · Conversas",
+   "page": "criar",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Conversa.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1520,
+   "title": "Comunidade · uma conversa",
+   "page": "criar",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mural.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1480,
+   "title": "Mural dos Criadores",
+   "page": "criar",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TemaDoMes.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "Tema do mês e ranking opcional",
+   "page": "criar",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Recados.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1430,
+   "title": "Recados · tudo num lugar só",
+   "page": "conta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Conta.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "title": "Conta · Como prefiro usar em destaque",
+   "page": "conta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Compras.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1560,
+   "title": "Compras e assinatura",
+   "page": "conta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Assinar.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1500,
+   "title": "Assinar o pacote da família",
+   "page": "conta"
+  },
+  "Pacote.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Cadeado · Este curso faz parte do pacote",
+   "page": "conta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ajuda.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 1500,
+   "title": "Ajuda",
+   "page": "conta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Login.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Entrar",
+   "page": "entrada",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BoasVindas.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1560,
+   "title": "Boas-vindas",
+   "page": "entrada",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Confirmar.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Confirme que é você",
+   "page": "entrada"
+  },
+  "ConviteResponsavel.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 960,
+   "title": "Convite para acompanhar",
+   "page": "entrada",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Bilhete.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "Bilhete da escola",
+   "page": "entrada",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Estados.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "title": "Estados e avisos",
+   "page": "entrada"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Identidade.dc.html",
+  "Mapa.dc.html",
+  "Inicio.dc.html",
+  "InicioEmDia.dc.html",
+  "InicioUmaCrianca.dc.html",
+  "InicioSemCurso.dc.html",
+  "InicioIncompleto.dc.html",
+  "InicioSemCrianca.dc.html",
+  "InicioEscola.dc.html",
+  "InicioCelular.dc.html",
+  "InicioCelularEmDia.dc.html",
+  "MaisCelular.dc.html",
+  "Familia.dc.html",
+  "CriancaSemana.dc.html",
+  "CriancaLimites.dc.html",
+  "CriancaAutorizacoes.dc.html",
+  "CriancaPerfil.dc.html",
+  "Responsaveis.dc.html",
+  "NovaCrianca.dc.html",
+  "FazerJunto.dc.html",
+  "CriancaAparelhos.dc.html",
+  "EntregarAparelho.dc.html",
+  "PedidoMural.dc.html",
+  "FamiliaCelular.dc.html",
+  "Aprender.dc.html",
+  "Trilha.dc.html",
+  "Curso.dc.html",
+  "Aula.dc.html",
+  "Bibliotecas.dc.html",
+  "Oficinas.dc.html",
+  "Certificados.dc.html",
+  "Percurso.dc.html",
+  "Criar.dc.html",
+  "Comunidade.dc.html",
+  "Conversa.dc.html",
+  "Mural.dc.html",
+  "TemaDoMes.dc.html",
+  "Recados.dc.html",
+  "Conta.dc.html",
+  "Compras.dc.html",
+  "Assinar.dc.html",
+  "Pacote.dc.html",
+  "Ajuda.dc.html",
+  "Login.dc.html",
+  "BoasVindas.dc.html",
+  "Confirmar.dc.html",
+  "ConviteResponsavel.dc.html",
+  "Bilhete.dc.html",
+  "Estados.dc.html"
+ ],
+ "notes": {
+  "t-estudo": {
+   "x": 0,
+   "y": -300,
+   "text": "Estudo e direção",
+   "kind": "title1",
+   "maxW": 4560,
+   "page": "estudo"
+  },
+  "n-Inicio": {
+   "x": 0,
+   "y": 1790,
+   "w": 620,
+   "text": "Muda: o tempo de tela deixa de ser o centro da semana da criança. No lugar entra o que ela contou nas aulas e uma pergunta para conversar hoje, como pede o guia (o registro mostra o que fez, não mede o quanto sabe). Sai o placar de sequência e XP. Cada criança aparece na cor da sua faixa, e os cursos do adulto ganham capa adulta, com o tema e quem apresenta. 'Precisa de você' continua no alto e diz o próximo passo de cada decisão.",
+   "fill": "orange",
+   "size": "l",
+   "page": "inicio"
+  },
+  "n-InicioEmDia": {
+   "x": 1520,
+   "y": 1710,
+   "w": 620,
+   "text": "Sem pendência, o bloco Precisa de você some de vez, sem caixa vazia nem 'nada aqui'. O curso em andamento ocupa o lugar dele, maior, com a anotação à vista. Ao lado entra Nos próximos dias: as oficinas das crianças e o resumo por e-mail, na cor de cada uma. Uma linha verde no fim confirma que nada espera por ela. O número laranja sai de Minha família no menu.",
+   "fill": "orange",
+   "size": "l",
+   "page": "inicio"
+  },
+  "n-InicioUmaCrianca": {
+   "x": 3040,
+   "y": 1730,
+   "w": 620,
+   "text": "Com uma criança só, o cartão dela não fica sozinho numa coluna: ao lado vem o jogo que ela publicou, com um 'Para fazer junto'. O título vira 'A semana do Theo'. Sem recado novo, o cartão Recados diz 'Nada novo' e mostra o último, em vez de sumir.",
+   "fill": "orange",
+   "size": "l",
+   "page": "inicio"
+  },
+  "n-InicioSemCurso": {
+   "x": 4560,
+   "y": 1630,
+   "w": 620,
+   "text": "Quando a pessoa termina um curso, Continue de onde parou vira Escolha o seu próximo curso: o certificado, a última anotação e três cursos, o primeiro no mesmo tema. A criança que terminou o curso dela ganha um convite com borda tracejada para sugerir uma atividade, sem cobrança. Nenhum espaço fica sem função.",
+   "fill": "orange",
+   "size": "l",
+   "page": "inicio"
+  },
+  "n-InicioIncompleto": {
+   "x": 6080,
+   "y": 1710,
+   "w": 620,
+   "text": "Se a semana de uma criança não carrega, o cartão dela continua no lugar, com 'Não deu para ler agora' e Tentar de novo. Nunca aparece zero nem 'não estudou': falha de leitura não é falta de estudo. O resto do Início funciona normalmente.",
+   "fill": "orange",
+   "size": "l",
+   "page": "inicio"
+  },
+  "n-InicioSemCrianca": {
+   "x": 7600,
+   "y": 1690,
+   "w": 620,
+   "text": "Sem perfil de criança, a Família é toda da pessoa: o menu perde Minha família e o bloco Crianças, e nenhum texto fala de filho. A ordem segue o que ela marcou nas boas-vindas (o curso e o jogo em andamento vêm primeiro), com o link \"Mudar o que aparece primeiro\". Isso é o \"partir do propósito da pessoa\" do guia 18+. O aviso da vaga para crianças é discreto e pode ser dispensado.",
+   "fill": "orange",
+   "size": "l",
+   "page": "inicio"
+  },
+  "n-InicioEscola": {
+   "x": 9120,
+   "y": 1170,
+   "w": 620,
+   "text": "Para quem só tem a matrícula da escola, o Início mostra a semana na escola com o filtro Em casa / Na escola, as atividades da turma e o recado da professora, só para ler. Ao lado, \"O que a escola vê / não vê\" deixa a privacidade à vista, como pede a proposta (a escola não recebe o histórico de casa). O pacote da família aparece como convite calmo, com os preços reais e o cancelamento pela Conta, sem pressão.",
+   "fill": "orange",
+   "size": "l",
+   "page": "inicio"
+  },
+  "n-InicioCelular": {
+   "x": 0,
+   "y": 4200,
+   "w": 390,
+   "text": "O celular é o aparelho principal de quem acompanha, então o Início vem enxuto. Em cima, Precisa de você com uma linha por decisão. As crianças viram cartões de deslizar, cada um na cor da faixa, com o \"Para conversar hoje\" à frente e o tempo em letra pequena. A Comunidade vira aba; Recados e a foto (Você) sobem para a barra marinho do topo.",
+   "fill": "orange",
+   "size": "m",
+   "page": "inicio"
+  },
+  "n-InicioCelularEmDia": {
+   "x": 470,
+   "y": 4400,
+   "w": 390,
+   "text": "No celular, sem pendência, a tela abre direto em Continue de onde parou, com a capa maior. Depois as crianças, a agenda dos próximos dias com a linha verde de 'nada esperando' e os cursos para você em faixa de deslizar.",
+   "fill": "orange",
+   "size": "m",
+   "page": "inicio"
+  },
+  "n-MaisCelular": {
+   "x": 940,
+   "y": 3740,
+   "w": 390,
+   "text": "Substitui a aba \"Mais\", que misturava a Comunidade com a conta. Abre pela foto e junta, em grupos com ícones no tom de cada parte: Recados, os atalhos de Aprender (Seu percurso, Certificados, Oficinas ao vivo), a Conta (dados, Como prefiro usar, compras, indicações) e a Ajuda. O placar e o ranking não aparecem aqui.",
+   "fill": "orange",
+   "size": "m",
+   "page": "inicio"
+  },
+  "t-inicio": {
+   "x": 0,
+   "y": -300,
+   "text": "Início e navegação",
+   "kind": "title1",
+   "maxW": 10640,
+   "page": "inicio"
+  },
+  "n-Familia": {
+   "x": 0,
+   "y": 1710,
+   "w": 620,
+   "text": "Hoje é um cartão com cinco links de texto. Vira uma tela só, com Precisa de você, as crianças em cartões da cor da faixa, os adultos da casa e o que cada um pode fazer, Fazer junto e as exclusões marcadas. Recados das crianças sai daqui e vai para Recados, com filtro por pessoa. As quatro partes da criança aparecem como botões que dizem o que há em cada uma.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-CriancaSemana": {
+   "x": 1520,
+   "y": 1770,
+   "w": 620,
+   "text": "As abas da criança caem para quatro: Semana, Limites e aparelhos, Autorizações e Perfil. A Escola vira o filtro Em casa / Na escola. A semana abre pelo que o Theo contou e pelo que praticou ('mostra o que fez, e não mede o quanto sabe'). O tempo de tela passa para uma coluna lateral menor. Os testes do diário e os jogos publicados viram assunto de conversa.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-CriancaLimites": {
+   "x": 3040,
+   "y": 1710,
+   "w": 620,
+   "text": "A lista de 49 opções vira botões de tempo, e depois de salvar aparece 'Desfazer'. As cerca de 12 chaves ficam agrupadas por tema (Conversas e participação, Oficinas ao vivo, Criar e jogar, No Arquipélago), e cada uma diz em palavras o que muda para a criança. Aparelhos numa tabela de produto. Segue o guia 18+: explicar a finalidade e oferecer tentativa reversível.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-CriancaAutorizacoes": {
+   "x": 4560,
+   "y": 2010,
+   "w": 620,
+   "text": "Hoje Autorizações é uma lista de cartões de texto. Aqui a versão que mudou vem no alto, com antes e depois lado a lado, e a escolha anterior vale até a decisão. As dez finalidades viram uma tabela: para quê, onde vale e estado em palavras. O quadro 'Quem vê o quê' (Rafael, escola, suporte) traz para a tela o 'respeite escolha e privacidade' do guia 18+. O texto do 'Agora' é de exemplo: o real vem da política publicada.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-CriancaPerfil": {
+   "x": 6080,
+   "y": 1470,
+   "w": 620,
+   "text": "Junta numa aba os dados, a explicação da faixa (idade, não nota, com a data da próxima), a escola por bilhete e 'de onde vem a vaga'. Antes isso ficava espalhado entre Perfil, Escola e Acessos. A exclusão definitiva fica no pé, numa zona calma: só a principal pede, confirma que é ela, o perfil fecha na hora e há 7 dias para desistir.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-Responsaveis": {
+   "x": 7600,
+   "y": 1310,
+   "w": 620,
+   "text": "'Responsáveis' vira 'Adultos da casa'. As permissões do Rafael ficam numa grade por criança, com palavras do dia a dia em vez de read_progress e manage_consents, e há confirmação para encerrar o acesso. O convite diz quem pode ser convidado (quem cuida de verdade, não amigo) e mostra o link uma vez só, com Copiar. A nota de privacidade entre adultos segue a proposta de 03/12.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-NovaCrianca": {
+   "x": 9120,
+   "y": 1710,
+   "w": 620,
+   "text": "Um cadastro só, no lugar dos dois de hoje ('Adicionar filho(a)' e 'Adicionar pela família'), em três passos visíveis. A faixa aparece ao digitar a data. 'Fonte de acesso' vira 'De onde vem a vaga', em opções com estado, e a criança extra aparece com o preço real (R$ 49,90/mês) quando as duas vagas estão em uso. A coluna 'Depois disso' antecipa aparelho e Kids. Lia é uma terceira criança fictícia, só para o exemplo.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-FazerJunto": {
+   "x": 10640,
+   "y": 1630,
+   "w": 620,
+   "text": "Oficinas, Duplas e sugestões de biblioteca viram uma tela 'Fazer junto', com o aviso de que nada é tarefa. As oficinas mostram os próximos encontros na cor de cada criança, a gravação por lugar e os lugares da turma exclusiva. Não há botão de compra: a venda segue fechada desde 13/12. Nomes de oficina e de atividade são exemplos.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-CriancaAparelhos": {
+   "x": 12160,
+   "y": 970,
+   "w": 620,
+   "text": "O código aparece em caixas grandes na cor da criança, com passos 1-2-3 e o nome do aparelho. Diz que o código é temporário e de uso único, sem inventar prazos: a validade vem do sistema.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-EntregarAparelho": {
+   "x": 13680,
+   "y": 970,
+   "w": 620,
+   "text": "O botão 'Abrir o Kids' explica antes o que acontece: a área do adulto fecha neste aparelho e nas abas abertas, voltar pede novo login e os limites continuam valendo. Ao lado, a tela que fica no aparelho depois de entregar, com 'Entrar de novo'.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-PedidoMural": {
+   "x": 15200,
+   "y": 1030,
+   "w": 620,
+   "text": "O pedido do Mural sai do pé da aba Progresso e ganha um diálogo próprio, aberto pelo 'Precisa de você'. Mostra a capa, 'Jogar antes de decidir', o que fica público e o que nunca aparece, os três combinados como checklist e um recado opcional, além do que a criança vê se a resposta for 'Agora não'. Os textos dos três combinados são exemplos: os reais vêm do Kids.",
+   "fill": "orange",
+   "size": "l",
+   "page": "familia"
+  },
+  "n-FamiliaCelular": {
+   "x": 0,
+   "y": 4360,
+   "w": 390,
+   "text": "No celular, a troca de criança é por fichas na cor da faixa. Precisa de você vem em seguida, compacto, e depois a semana do Theo com as quatro abas curtas. O que contou e o que praticou vêm antes do tempo.",
+   "fill": "orange",
+   "size": "m",
+   "page": "familia"
+  },
+  "t-familia": {
+   "x": 0,
+   "y": -300,
+   "text": "Minha família",
+   "kind": "title1",
+   "maxW": 16720,
+   "page": "familia"
+  },
+  "n-Aprender": {
+   "x": 0,
+   "y": 2230,
+   "w": 620,
+   "text": "Hoje é uma lista de cartões com capas 3D infantis. Agora tem cabeçalho em tom azul com a fala do Realizador ('Construa a partir do seu objetivo'), busca à mão e cinco abas que juntam o que estava espalhado: Oficinas, Certificados e Seu percurso entram em Aprender. 'Continue assistindo' traz a anotação da pessoa ('usar registros para retomar'). Capas tipográficas com a cor do tema e quem apresenta. 'Todos os cursos' vira tabela com filtros em linha.",
+   "fill": "orange",
+   "size": "l",
+   "page": "aprender"
+  },
+  "n-Trilha": {
+   "x": 1520,
+   "y": 1370,
+   "w": 620,
+   "text": "Caminho numerado com o estado de cada passo em palavras (Feito, Em andamento, A fazer), misturando cursos e atividades da Biblioteca, e no topo 'Sugerida, não obrigatória. Pule o que você já sabe.' O guia pede autonomia e escolha: a ordem é sugestão e o que já foi feito conta.",
+   "fill": "orange",
+   "size": "l",
+   "page": "aprender"
+  },
+  "n-Curso": {
+   "x": 3040,
+   "y": 1570,
+   "w": 620,
+   "text": "Topo marinho com espaço para a foto da Helena, andamento 4 de 7 e 'Continuar de onde parei'. A aula 5 vem destacada com a anotação dela e o certificado aparece como próximo marco. 'Travou em algum ponto?' pede para não identificar outras pessoas e não promete resposta individual. Títulos das aulas como [TÍTULO]: vêm do Admin, e a tela não inventa duração.",
+   "fill": "orange",
+   "size": "l",
+   "page": "aprender"
+  },
+  "n-Aula": {
+   "x": 4560,
+   "y": 1690,
+   "w": 620,
+   "text": "Aula de foco, sem o menu: barra marinho com Voltar ao curso, Texto maior, Ouvir e a lista de aulas recolhível. Partes em gomos ('Parte 2 de 4'), vídeo com legendas e transcrição, texto em 18 px. 'Parar e anotar onde parei' e 'Leve uma ideia para casa' lado a lado. Sem figura do Zappy, como define a faixa Realizador.",
+   "fill": "orange",
+   "size": "l",
+   "page": "aprender"
+  },
+  "n-Bibliotecas": {
+   "x": 6080,
+   "y": 1330,
+   "w": 620,
+   "text": "Escolha da criança por chips na cor dela, com o modo 'Da faixa' ou 'Todas'. Bibliotecas em grade com 'Incluído na sua assinatura' e atividades em tabela. O detalhe traz o Guia de mediação, 'Sugerir para o Theo' (não vira tarefa) e 'Experimentar como adulto', só nas bibliotecas que a família tem: sem amostra grátis, pela decisão de 13/12.",
+   "fill": "orange",
+   "size": "l",
+   "page": "aprender"
+  },
+  "n-Oficinas": {
+   "x": 7600,
+   "y": 1190,
+   "w": 620,
+   "text": "As oficinas do adulto saem do menu do perfil e entram em Aprender. O próximo encontro ganha um bloco de data grande; 'Entrar na sala' abre 10 minutos antes (proposta). As oficinas das crianças apontam para Minha família › Fazer junto, em vez de aparecerem em três lugares. Sem botão de compra: a venda está fechada desde 13/12.",
+   "fill": "orange",
+   "size": "l",
+   "page": "aprender"
+  },
+  "n-Certificados": {
+   "x": 9120,
+   "y": 1050,
+   "w": 620,
+   "text": "Os certificados entram em Aprender. Tabela com curso, data e série, 'Baixar PDF' e 'Copiar link de validação', mais os cursos que ainda vão gerar certificado. Prévia do certificado com a marca Família e a estrela. Segue a regra: confirma conclusão, não capacidade.",
+   "fill": "orange",
+   "size": "l",
+   "page": "aprender"
+  },
+  "n-Percurso": {
+   "x": 10640,
+   "y": 1490,
+   "w": 620,
+   "text": "Substitui 'Seu progresso' (escondido no menu do perfil) e o 'Sequência 0 dias · 0 XP' do Início. A semana em sete bolinhas e 'Você estudou em 2 dias. Dois dias já conta', sem contador que cobra. 'Onde parei' junta as anotações de todos os cursos. Ranking e liga num cartão opcional, desligado de saída: o guia não pede competição nem exposição pública.",
+   "fill": "orange",
+   "size": "l",
+   "page": "aprender"
+  },
+  "t-aprender": {
+   "x": 0,
+   "y": -300,
+   "text": "Aprender",
+   "kind": "title1",
+   "maxW": 12160,
+   "page": "aprender"
+  },
+  "n-Criar": {
+   "x": 0,
+   "y": 1830,
+   "w": 620,
+   "text": "Sai a página de quatro links e entra uma bancada. As quatro ferramentas vêm com a cor própria, o que ela já criou em cada uma e Abrir. Embaixo ficam a tabela Recentes com filtros e ações num menu (densidade de produto do Realizador), os Meus experimentos das bibliotecas e uma prévia do Mural da família com selo Adulto ou Criança na cor da faixa. O texto parte do objetivo da pessoa, como pede o guia, e o aviso do computador e o convite à trilha ficam à vista sem vender nada.",
+   "fill": "orange",
+   "size": "l",
+   "page": "criar"
+  },
+  "n-Comunidade": {
+   "x": 1520,
+   "y": 1350,
+   "w": 620,
+   "text": "A Comunidade ganha o tom verde-mar e uma estrutura de fórum de verdade: os quatro canais à esquerda com não lidos, a lista de conversas com autor por apelido, respostas e última atividade, e Nova conversa. Os combinados (só adultos, sem fotos de crianças, sem venda, sem exigir diagnóstico, denúncia em todo post) ficam ao lado em vez de escondidos. O Ranking vira um link discreto, só para quem quiser participar, porque o guia não exige competição nem exposição pública.",
+   "fill": "orange",
+   "size": "l",
+   "page": "criar"
+  },
+  "n-Conversa": {
+   "x": 3040,
+   "y": 1590,
+   "w": 620,
+   "text": "É uma conversa de Telas e aparelhos com a faixa de primeiro acesso “Para participar, aceite os combinados”. Ela permite ler antes de aceitar e registra o aceite que faltava (FAM-26). Cada post tem reações e Denunciar no menu, e o campo de resposta lembra a regra “sem identificar crianças ou terceiros” e diz que anexos não entram (FAM-06). Avatares de adultos em cores neutras, para não se confundirem com as cores das crianças.",
+   "fill": "orange",
+   "size": "l",
+   "page": "criar"
+  },
+  "n-Mural": {
+   "x": 4560,
+   "y": 1550,
+   "w": 620,
+   "text": "O Mural troca a alternância escondida por um seletor claro: “De adultos | Da minha família”, com filtros Novidades, Mais jogados e Tema, e filtro por pessoa da casa. Os jogos das crianças levam um selo na cor da faixa e abrem no Kids. Um aviso explica que só entra o que foi autorizado e leva ao pedido pendente.",
+   "fill": "orange",
+   "size": "l",
+   "page": "criar"
+  },
+  "n-TemaDoMes": {
+   "x": 6080,
+   "y": 1170,
+   "w": 620,
+   "text": "O Tema do mês mostra os três passos reais e o estado “Ainda não participou neste mês”, e diz no topo que participar não é obrigatório. O ranking e a liga saem do Início e do progresso e viram uma chave opcional desligada: “Entrar no ranking e na liga”. Isso segue o guia: sem exposição pública nem competição como condição.",
+   "fill": "orange",
+   "size": "l",
+   "page": "criar"
+  },
+  "t-criar": {
+   "x": 0,
+   "y": -300,
+   "text": "Criar e Comunidade",
+   "kind": "title1",
+   "maxW": 7600,
+   "page": "criar"
+  },
+  "n-Recados": {
+   "x": 0,
+   "y": 1500,
+   "w": 620,
+   "text": "Junta os Recados do adulto e os Recados das crianças, que hoje são duas telas, numa só, com filtro por pessoa (na cor de cada criança) e por assunto. As conversas das crianças ficam só para leitura, com a frase de quem escreve. O pedido de ajuda mostra 'Aguardando a equipe' e pode ser cancelado. A resposta do adulto tem 'Falar em vez de escrever'.",
+   "fill": "orange",
+   "size": "l",
+   "page": "conta"
+  },
+  "n-Conta": {
+   "x": 1520,
+   "y": 1970,
+   "w": 620,
+   "text": "'Como prefiro usar' vem primeiro, com prévia do tamanho do texto, porque o guia 18+ trata acessibilidade e leitura como condição de participar, não como capacidade presumida. 'Você no Sistema Zero' mostra as escolhas das boas-vindas que ordenam o Início. 'Indicações' substitui Embaixador.",
+   "fill": "orange",
+   "size": "l",
+   "page": "conta"
+  },
+  "n-Compras": {
+   "x": 3040,
+   "y": 1630,
+   "w": 620,
+   "text": "Densidade de produto: a assinatura em números (R$ 297, próxima cobrança, 2 adultos, 2 de 2 crianças) e três ações com a consequência escrita: pausar com lembrete em 30 ou 60 dias, cancelar pela conta sem telefonema, trocar o cartão. 'Rafael também vê… nova cobrança só com o seu aceite' segue a regra dos dois adultos. Vagas, extras, crédito, bolsas e histórico em tabela paginada.",
+   "fill": "orange",
+   "size": "l",
+   "page": "conta"
+  },
+  "n-Assinar": {
+   "x": 4560,
+   "y": 1570,
+   "w": 620,
+   "text": "Checkout em duas colunas, sem o menu, com quatro passos numerados e o resumo fixo ao lado. Só os preços reais: R$ 297, R$ 3.190 (R$ 265,83 por mês) e extra de R$ 49,90 ou R$ 539. Os 7 dias para se arrepender e o cancelamento pela conta ficam ao lado do botão, sem escassez nem pressão.",
+   "fill": "orange",
+   "size": "l",
+   "page": "conta"
+  },
+  "n-Pacote": {
+   "x": 6080,
+   "y": 1070,
+   "w": 620,
+   "text": "O cadeado mostra valor, não bloqueio: a capa do curso, o que o pacote inclui, o preço e dois botões, 'Assinar o pacote' e 'Voltar ao curso', com 'Cancelamento pela conta, quando quiser.' 'Só este curso' só aparece quando a oferta existe.",
+   "fill": "orange",
+   "size": "l",
+   "page": "conta"
+  },
+  "n-Ajuda": {
+   "x": 7600,
+   "y": 1570,
+   "w": 620,
+   "text": "Busca grande no topo marinho, que filtra enquanto a pessoa escreve. 'Passo a passo em destaque' com as 8 coleções do Como fazer adulto. As três filas de atendimento mostram os chamados com a situação de cada um. 'Nada muda na sua conta sem você' e a autorização de suporte na área de cada criança (só olha, 30 minutos, com registro).",
+   "fill": "orange",
+   "size": "l",
+   "page": "conta"
+  },
+  "t-conta": {
+   "x": 0,
+   "y": -300,
+   "text": "Recados, Conta e Ajuda",
+   "kind": "title1",
+   "maxW": 9120,
+   "page": "conta"
+  },
+  "n-Login": {
+   "x": 0,
+   "y": 970,
+   "w": 620,
+   "text": "A tela dividida ganha a moldura marinho da marca Família, com a estrela amarela como forma, no lugar do painel genérico de hoje. Mantém os três itens reais e as duas formas de entrar (senha ou código por e-mail) em abas. Os links de ajuda ficam à vista, porque o guia 18+ pede caminhos privados de apoio, sem expor dificuldade.",
+   "fill": "orange",
+   "size": "l",
+   "page": "entrada"
+  },
+  "n-BoasVindas": {
+   "x": 1520,
+   "y": 1630,
+   "w": 620,
+   "text": "O primeiro acesso vira três passos numerados: nome privado com apelido público, \"O que você quer fazer por aqui?\" com cartões na cor de cada parte, e \"Como você prefere usar\". Assim a acessibilidade (Texto maior, Legendas, Menos movimento) já vale no primeiro dia, e não só escondida em Conta. As escolhas ordenam o Início, como pede o guia: partir do propósito da pessoa.",
+   "fill": "orange",
+   "size": "l",
+   "page": "entrada"
+  },
+  "n-Confirmar": {
+   "x": 3040,
+   "y": 970,
+   "w": 620,
+   "text": "Diálogo por cima da tela, que hoje é página solta. Ele diz por que a confirmação é pedida e qual ação está esperando (\"convidar um adulto para acompanhar o Theo\"). Explica também que vale por 15 minutos, como na exclusão da criança. Senha ou código por e-mail, com \"Agora não\" sempre à mão.",
+   "fill": "orange",
+   "size": "l",
+   "page": "entrada"
+  },
+  "n-ConviteResponsavel": {
+   "x": 4560,
+   "y": 1030,
+   "w": 620,
+   "text": "O convite mostra as crianças nas cores delas e as permissões em palavras do dia a dia (o que pode e o que fica com Mariana), no lugar de \"vínculo\" e \"permissões\". Mostra também o prazo do link. O quadro \"O que continua só seu\" cumpre a regra de privacidade entre adultos (cursos, perguntas e rascunhos individuais) e o \"respeite escolha e privacidade\" do guia.",
+   "fill": "orange",
+   "size": "l",
+   "page": "entrada"
+  },
+  "n-Bilhete": {
+   "x": 6080,
+   "y": 1050,
+   "w": 620,
+   "text": "O código de 8 caracteres vem em caixas e a data de nascimento diz para que serve. O que a família ganha aparece no verde da marca Escola, para separar o que é da escola do que é de casa. O passo 2 (\"Qual perfil a escola deve usar\") já aparece em prévia, com o perfil de casa sugerido e a junção item a item antes de confirmar. Assim a família sabe o caminho antes de começar.",
+   "fill": "orange",
+   "size": "l",
+   "page": "entrada"
+  },
+  "n-Estados": {
+   "x": 7600,
+   "y": 2570,
+   "w": 620,
+   "text": "Um padrão único para o que hoje some de jeitos diferentes, com quando usar cada um. São oito: carregando no tamanho do cartão pronto, vazio com próximo passo, falha parcial com \"Tentar de novo\" lado a lado com \"sem limite diário\" (falha nunca vira zero), recurso fechado com preço real, salvo com Desfazer, sucesso calmo, faixa de suporte (só olhar ou pode mudar) e 404/erro em tom adulto. Segue o guia: tentativa reversível e falha distinta de incapacidade.",
+   "fill": "orange",
+   "size": "l",
+   "page": "entrada"
+  },
+  "t-entrada": {
+   "x": 0,
+   "y": -300,
+   "text": "Entrada, celular e estados",
+   "kind": "title1",
+   "maxW": 9120,
+   "page": "entrada"
+  }
+ },
+ "designSystems": []
+}

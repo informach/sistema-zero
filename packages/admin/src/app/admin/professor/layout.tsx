@@ -13,6 +13,6 @@ export const dynamic = 'force-dynamic'
  */
 export default async function ProfessorLayout({ children }: { children: React.ReactNode }) {
   const user = await getSession()
-  if (!user || !canAccessSection(user.role, '/admin/professor/entregas')) redirect('/admin')
+  if (!user || !canAccessSection(user.role, '/admin/professor/entregas')) redirect('/admin/hoje')
   return <>{children}</>
 }

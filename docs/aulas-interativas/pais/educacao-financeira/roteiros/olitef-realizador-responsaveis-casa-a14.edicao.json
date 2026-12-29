@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a14",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a14",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a14",
+          "personagem": "Dedé",
+          "falaPrincipal": "Mãe, chegou um código no seu celular, posso passar para o meu amigo?",
+          "falaPersonagem": "Mãe, chegou um código no seu celular, posso passar para o meu amigo?",
+          "ancoraAntes": "O Dedé estava jogando quando chegou uma mensagem de um amigo do jogo: mil moedas de presente, era só mandar o código que tinha chegado no meu celular.",
+          "ancoraDepois": "Aqui a regra é de segurança, e eu digo sem rodeio: código e senha não se mandam para ninguém, nem para amigo, nem para quem diz ser do banco ou do jogo.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

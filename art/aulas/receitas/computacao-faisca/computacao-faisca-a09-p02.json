@@ -1,0 +1,756 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-licenca-atelie",
+  "iris": {
+    "fala": "agora olha a debinha",
+    "offset": 0.14,
+    "vez": 1
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 1459,
+      "y": 141,
+      "escala": 1.13
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 973,
+      "y": 253,
+      "escala": 1.06
+    },
+    {
+      "id": "zappy",
+      "x": 388,
+      "y": 34,
+      "escala": 1.02,
+      "de": {
+        "fala": "ou se espreguiçar",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na brincadeira você",
+        "offset": 0.7,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Helena, você vem me ajudar?",
+      "tomada": "fala-debinha-crianca-5089944804a4d512cd08",
+      "retiming": [
+        [0, 0],
+        [0.25, 0.062],
+        [0.75, 0.66],
+        [0.81, 0.89],
+        [1.11, 1.24],
+        [1.15, 1.4],
+        [1.19, 1.51],
+        [1.22, 1.55],
+        [1.69, 2.15],
+        [2.32, 2.32]
+      ]
+    }
+  ],
+  "pecas": [
+    {
+      "id": "janela",
+      "arte": "faisca-licenca-janela",
+      "x": 340,
+      "y": 70,
+      "escala": 1,
+      "entrada": "fixa"
+    },
+    {
+      "id": "guardafundo",
+      "arte": "faisca-licenca-fundo",
+      "x": 546,
+      "y": 377,
+      "escala": 1,
+      "ate": {
+        "fala": "agora olha a debinha",
+        "offset": 0.30000000000000004,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "guardapasta",
+      "arte": "faisca-licenca-pasta",
+      "x": 546,
+      "y": 377,
+      "escala": 1,
+      "ate": {
+        "fala": "agora olha a debinha",
+        "offset": 0.30000000000000004,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-licenca-mesa",
+      "x": 55,
+      "y": 677,
+      "escala": 0.86,
+      "entrada": "fixa"
+    },
+    {
+      "id": "tablet",
+      "arte": "faisca-licenca-tablet",
+      "x": 122,
+      "y": 229,
+      "escala": 0.89,
+      "de": {
+        "fala": "agora olha a debinha",
+        "offset": 0.020000000000000018,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "pintura",
+      "arte": "faisca-licenca-pintura",
+      "x": 147.81,
+      "y": 261.04,
+      "escala": 0.89,
+      "de": {
+        "fala": "agora olha a debinha",
+        "offset": 0.020000000000000018,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "apareceu um aviso",
+        "offset": 0.39,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "aviso",
+      "arte": "faisca-licenca-aviso",
+      "x": 147.81,
+      "y": 261.04,
+      "escala": 0.89,
+      "de": {
+        "fala": "apareceu um aviso",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos descansar",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "fimfundo",
+      "arte": "faisca-licenca-fundo",
+      "x": 152,
+      "y": 419,
+      "escala": 0.89,
+      "de": {
+        "fala": "na brincadeira você",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "fimpasta",
+      "arte": "faisca-licenca-pasta",
+      "x": 152,
+      "y": 419,
+      "escala": 0.89,
+      "de": {
+        "fala": "na brincadeira você",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "o desenho do dedé ficou",
+      "segundos": 1.6,
+      "alvo": "guardapasta"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "agora olha a debinha",
+        "offset": 0.79,
+        "vez": 1
+      },
+      "segundos": 1.61,
+      "alvo": "pintura"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "surpresa",
+      "em": {
+        "fala": "apareceu um aviso",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "segundos": 1.25
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "a debinha parou",
+        "offset": 0.16000000000000003,
+        "vez": 1
+      },
+      "segundos": 1.18,
+      "alvo": "aviso"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "helena você vem",
+        "offset": 0.21000000000000002,
+        "vez": 1
+      },
+      "segundos": 1.2,
+      "alvo": "helena"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "claro debinha",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "segundos": 1.41,
+      "alvo": "debinha-crianca"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "claro debinha",
+        "offset": 0.47000000000000003,
+        "vez": 1
+      },
+      "segundos": 1.65,
+      "alvo": "helena"
+    },
+    {
+      "ator": "helena",
+      "pose": "mao-pare",
+      "em": "pare e chame",
+      "segundos": 1.08
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "pense em quem"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "você pode chamar",
+        "offset": 0.52,
+        "vez": 1
+      },
+      "segundos": 1.02,
+      "alvo": "debinha-crianca"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "vamos descansar",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "segundos": 1.28,
+      "alvo": "janela"
+    },
+    {
+      "ator": "helena",
+      "pose": "maos-ao-alto",
+      "em": {
+        "fala": "com o zappy",
+        "offset": 0.11,
+        "vez": 1
+      },
+      "segundos": 11.3
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "maos-ao-alto",
+      "em": {
+        "fala": "com o zappy",
+        "offset": 0.11,
+        "vez": 1
+      },
+      "segundos": 11.3
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "na brincadeira você",
+        "offset": 0.6799999999999999,
+        "vez": 1
+      },
+      "segundos": 1.06,
+      "alvo": "tablet"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "o desenho do dedé e",
+      "segundos": 1.21,
+      "alvo": "fimpasta"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "agora olha a debinha",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "janela"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -779,
+          "dy": -85,
+          "escala": 1.41
+        },
+        {
+          "ids": ["mesa"],
+          "dx": 256,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "agora olha a debinha",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "apareceu um aviso",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 223,
+          "dy": -68,
+          "escala": 1.24
+        },
+        {
+          "ids": ["janela"],
+          "dx": 204,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tablet",
+      "de": {
+        "fala": "apareceu um aviso",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha parou",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1.79,
+      "centroX": 551,
+      "centroY": 491,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "janela"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "a debinha parou",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "helena você vem",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 223,
+          "dy": -68,
+          "escala": 1.24
+        },
+        {
+          "ids": ["janela"],
+          "dx": 204,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "helena você vem",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "claro debinha",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "zoom": 1.84,
+      "centroX": 946,
+      "centroY": 462,
+      "compor": [
+        {
+          "ids": ["helena", "mesa", "tablet", "aviso", "janela"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "claro debinha",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "se acontecer com você",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["janela"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "se acontecer com você",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "você pode chamar",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["janela"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -819,
+          "dy": -74,
+          "escala": 1.48
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -33,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "helena",
+      "de": {
+        "fala": "você pode chamar",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos descansar",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "zoom": 1.6,
+      "centroX": 1308,
+      "centroY": 450,
+      "compor": [
+        {
+          "ids": ["janela", "mesa", "tablet", "aviso"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "vamos descansar",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhar lá longe",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["janela"],
+          "dx": 112,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "janela",
+      "de": {
+        "fala": "olhar lá longe",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ou se espreguiçar",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "zoom": 1.59,
+      "centroX": 753,
+      "centroY": 365,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "helena", "tablet", "mesa"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "ou se espreguiçar",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na brincadeira você",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["janela"],
+          "dx": 223,
+          "dy": -29,
+          "escala": 1
+        },
+        {
+          "ids": ["tablet", "mesa"],
+          "dx": 7,
+          "dy": 492,
+          "escala": 0.49
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -187,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "na brincadeira você",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "zappy", "janela"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -751,
+          "dy": -77,
+          "escala": 1.46
+        },
+        {
+          "ids": ["tablet"],
+          "dx": 461,
+          "dy": 217,
+          "escala": 0.72
+        },
+        {
+          "ids": ["mesa"],
+          "dx": -18,
+          "dy": -181,
+          "escala": 1.31
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": [
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "agora olha a debinha",
+          "offset": 0.14,
+          "vez": 1
+        },
+        "volume": 0.44
+      },
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "apareceu um aviso",
+          "offset": 0.15,
+          "vez": 1
+        },
+        "volume": 0.42
+      },
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "vamos descansar",
+          "offset": -0.06,
+          "vez": 1
+        },
+        "volume": 0.5
+      },
+      {
+        "efeito": "passarinho",
+        "em": {
+          "fala": "olhar lá longe",
+          "offset": -0.04,
+          "vez": 1
+        },
+        "volume": 0.45
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Recordar a escolha do Dedé",
+      "ilustracao": "guardapasta"
+    },
+    {
+      "acao": "Observar o pedido de foto e chamar a Helena",
+      "ilustracao": "aviso"
+    },
+    {
+      "acao": "Desligar a tela antes da pausa",
+      "ilustracao": "tablet"
+    },
+    {
+      "acao": "Olhar pela janela para a pipa distante",
+      "ilustracao": "janela"
+    }
+  ]
+}

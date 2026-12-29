@@ -16,12 +16,14 @@ import {
   AcessoBloqueadoError,
   AparenciaNaoCompradaError,
   ConflitoDoCadastroError,
+  CriancaForaDaFamiliaError,
   DesafioBloqueadoError,
   DesafioComProblemasError,
   DesafioDesatualizadoError,
   DesafioMudouError,
   DesafioNaoEncontradoError,
   DesafiosDesligadosError,
+  DireitoIndisponivelError,
   IrmaoNaoEncontradoError,
   ManifestoDesatualizadoError,
   ManifestoExcedeLimiteError,
@@ -35,6 +37,12 @@ import {
   SomenteLeituraError,
   VisitasDesligadasError,
 } from '../../application/erros'
+import {
+  ExclusaoEmConflitoError,
+  ExclusaoNaoConfirmadaError,
+  PropositoIndisponivelError,
+  type ServicoDaExclusaoDaCrianca,
+} from '../../application/exclusao-da-crianca'
 import type { ServicoDaEquipe } from '../../application/servico-da-equipe'
 import type { ServicoDaFamilia } from '../../application/servico-da-familia'
 import type { ServicoDaGaleria } from '../../application/servico-da-galeria'
@@ -89,7 +97,9 @@ import {
   LimiteDeCasasError,
   VisitasDeAmigosDesligadasError,
 } from '../../domain/visitas-de-amigos.port'
+import { exigirDireito, type PortaDoDireito } from './direito'
 import { rotasDaEquipe } from './rotas-da-equipe'
+import { rotasDaExclusaoDaCrianca } from './rotas-da-exclusao-da-crianca'
 import { rotasDaFamilia } from './rotas-da-familia'
 import { rotasDaGaleria } from './rotas-da-galeria'
 import { rotasDaMedicao } from './rotas-da-medicao'
@@ -139,11 +149,16 @@ export interface DependenciasHttp {
   /** Recordes da família e visitas (fase3-12); ausente, as rotas dos irmãos não existem. */
   visitas?: ServicoDasVisitas
   cliente: { dir: string; servirMapas: boolean }
+  /**
+   * A porta do direito positivo ao jogo (P1-03), um `onBeforeHandle` antes de toda rota de quem
+   * joga (ver `direito.ts`). A composição sempre a liga: sem Members, a criança não joga.
+   */
+  direito?: PortaDoDireito
+  /** Exclusão definitiva do perfil da criança (lote 7); só com o Auth e o token interno. */
+  exclusao?: ServicoDaExclusaoDaCrianca
   tokenInterno?: string
   maxRequestBodyBytes?: number
   readiness: () => Promise<void>
-  /** Situação da conferência do mapa ilha → posto (informativa: não derruba o `/readyz`). */
-  mapaDasIlhas?: () => string
 }
 
 /**
@@ -302,6 +317,10 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
         set.status = 403
         return envelope('VISITAS_DESLIGADAS', error.message)
       }
+      if (error instanceof CriancaForaDaFamiliaError) {
+        set.status = 404
+        return envelope('CRIANCA_NAO_ENCONTRADA', error.message)
+      }
       if (error instanceof IrmaoNaoEncontradoError) {
         set.status = 404
         return envelope('IRMAO_NAO_ENCONTRADO', error.message)
@@ -313,6 +332,11 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
       if (error instanceof AcessoBloqueadoError) {
         set.status = 403
         return { ...envelope('ACESSO_BLOQUEADO', error.message), motivo: error.motivo }
+      }
+      if (error instanceof DireitoIndisponivelError) {
+        // 424, como a plataforma: a queda do Members não conta contra o jogo no disjuntor.
+        set.status = 424
+        return envelope('DIREITO_INDISPONIVEL', error.message)
       }
       if (error instanceof PlataformaIndisponivelError) {
         // 424, não 5xx: o disjuntor do gateway contaria a queda do Members contra o jogo inteiro.
@@ -396,6 +420,14 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
         set.status = 409
         return envelope('SALVAMENTO_ILEGIVEL', error.message)
       }
+      if (error instanceof ExclusaoNaoConfirmadaError || error instanceof ExclusaoEmConflitoError) {
+        set.status = 409
+        return envelope(error.code, error.message)
+      }
+      if (error instanceof PropositoIndisponivelError) {
+        set.status = 503
+        return envelope(error.code, error.message)
+      }
       if (error instanceof UnauthorizedError) {
         set.status = 401
         return envelope('UNAUTHORIZED', error.message)
@@ -423,11 +455,22 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
       deps.logger.error('unhandled.error', { error: serializeError(error) })
       return envelope('INTERNAL_ERROR', 'Erro interno')
     })
+    .onBeforeHandle(({ request, headers }) =>
+      exigirDireito(new URL(request.url).pathname, headers, {
+        porta: deps.direito,
+        tokenInterno: deps.tokenInterno,
+      }),
+    )
     .use(rotasDoCliente({ ...deps.cliente, tokenInterno: deps.tokenInterno }))
     .use(
       rotasDoJogo({ servico: deps.servico, cartas: deps.cartas, tokenInterno: deps.tokenInterno }),
     )
     .use(rotasDaEquipe({ equipe: deps.equipe, tokenInterno: deps.tokenInterno }))
+    .use(
+      deps.exclusao && deps.tokenInterno
+        ? rotasDaExclusaoDaCrianca({ exclusao: deps.exclusao, tokenInterno: deps.tokenInterno })
+        : new Elysia(),
+    )
     .use(
       deps.visitasAdultas
         ? rotasDasVisitasAdultas({ visitas: deps.visitasAdultas, tokenInterno: deps.tokenInterno })
@@ -511,7 +554,7 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
     .get('/readyz', async ({ set }) => {
       try {
         await deps.readiness()
-        return { status: 'ready', mapaDasIlhas: deps.mapaDasIlhas?.() ?? 'desligada' }
+        return { status: 'ready' }
       } catch {
         set.status = 503
         return { status: 'unavailable' }

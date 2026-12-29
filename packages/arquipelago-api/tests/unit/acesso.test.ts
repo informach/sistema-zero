@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { algumaCriancaVe, decidirAcesso, type PoliticaDeAcesso } from '../../src/domain/acesso'
+import {
+  algumaCriancaVe,
+  decidirAcesso,
+  MOTIVO_SEM_DIREITO,
+  type PoliticaDeAcesso,
+} from '../../src/domain/acesso'
 import type { Jogador } from '../../src/domain/jogador'
 
 const crianca: Jogador = {
@@ -88,5 +93,40 @@ describe('alguma criança da família vê o jogo (cartão dos pais)', () => {
   test('a família da equipe vê fora da lista, como os perfis dela no jogo', () => {
     const lista = politica({ modo: 'lista' })
     expect(algumaCriancaVe(lista, { ...familia, equipe: true })).toBe(true)
+  })
+})
+
+describe('direito positivo ao jogo (P1-03)', () => {
+  test('sem fonte atual fecha com o motivo do contrato; indisponível também não libera', () => {
+    for (const direito of ['negado', 'indisponivel'] as const)
+      expect(decidirAcesso(politica({}), { ...crianca, direito })).toEqual({
+        liberado: false,
+        motivo: MOTIVO_SEM_DIREITO,
+      })
+    expect(MOTIVO_SEM_DIREITO).toBe('publico-desligado')
+  })
+
+  test('com fonte, ou não lido (equipe, adulto), segue a política', () => {
+    expect(decidirAcesso(politica({}), { ...crianca, direito: 'liberado' }).liberado).toBe(true)
+    expect(decidirAcesso(politica({}), crianca).liberado).toBe(true)
+  })
+
+  test('a equipe passa; desligado e lista seguem com os motivos deles', () => {
+    expect(
+      decidirAcesso(politica({}), { ...crianca, equipe: true, direito: 'negado' }).liberado,
+    ).toBe(true)
+    expect(
+      decidirAcesso(politica({ modo: 'desligado' }), { ...crianca, direito: 'negado' }).motivo,
+    ).toBe('desligado')
+  })
+
+  test('cartão dos pais: só a criança coberta vê; indisponível = nenhuma', () => {
+    const familia = { contaId: 'c1', equipe: false, perfis: ['p1', 'p2'] }
+    expect(algumaCriancaVe(politica({}), { ...familia, cobertos: new Set() })).toBe(false)
+    expect(algumaCriancaVe(politica({}), { ...familia, cobertos: new Set(['p2']) })).toBe(true)
+    expect(algumaCriancaVe(politica({}), { ...familia, cobertos: null })).toBe(false)
+    expect(algumaCriancaVe(politica({}), { ...familia, equipe: true, cobertos: new Set() })).toBe(
+      true,
+    )
   })
 })

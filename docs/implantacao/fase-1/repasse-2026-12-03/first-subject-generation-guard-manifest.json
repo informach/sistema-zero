@@ -1,0 +1,70 @@
+{
+  "unit": "Primeira âncora compartilhada: recusa de histórico antes de read/write adoption",
+  "frozen": true,
+  "noDdl": true,
+  "noSqlProcessActive": true,
+  "files": [
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/unanchored-subject-history.ts",
+      "partialOnly": false,
+      "hunks": "predicate de recusa por sujeito; sem conteúdo/autoridade/DDL",
+      "sha256": "71a3cc9e045b9a6414744a221aebd206cd764fa48a8d031aed0335a22f2a41cf"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/creation-subject-generation.ts",
+      "partialOnly": true,
+      "hunks": "READ222, guard de histórico ausente e somente então INSERT+releitura; reader não escreve",
+      "sha256": "6b1f2da41706b4692bbb1e9bda09381114a41095c71d80f7af602c5d188bfe9e"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/learner-materialization-v2.ts",
+      "partialOnly": true,
+      "hunks": "reutiliza predicate; conserva registry extra e protocolo V2",
+      "sha256": "4319140563469a3dba541de47e67d789e30800c0a81df58ee252dc391cba0dd1"
+    },
+    {
+      "path": "packages/members/tests/db/cross-domain-generation-anchor.test.ts",
+      "partialOnly": false,
+      "hunks": "RED descoberto e três provas finais de recusa/isolamento/coin órfão",
+      "sha256": "4db5d3c42593fcc9185c81ce1ec1f507116e852c353f753a92aed4f75896865b"
+    },
+    {
+      "path": "packages/members/tests/db/free-tool-access.test.ts",
+      "partialOnly": true,
+      "hunks": "três fixtures aceitam geração vazia pela primitiva nominal real ANTES de gravar fatos atuais",
+      "sha256": "e34b2cfa1179c0f201f195ddbbb4615fb2e5e37a450bbd3b109d3cf68fb94cb7"
+    }
+  ],
+  "evidence": [
+    {
+      "log": ".tmp/cross-domain-generation-anchor-red.log",
+      "result": "0/1, FREE customer real criou222 e expôs777XP/333saldo sem geração; Auth frame é fixture declarada"
+    },
+    {
+      "log": ".tmp/cross-domain-generation-anchor-green-final-fixed.log",
+      "result": "3/17, recusa READ/WRITE antes222/histórico intacto/novos limpos/UUIDigual/coin órfão V2"
+    },
+    {
+      "log": ".tmp/cross-domain-generation-callers-first.log",
+      "result": "13 verdes em V2+canonical-creations-budget+native-free-creations-application; FREE4/7 antes do ajuste honesto de três fixtures"
+    },
+    {
+      "log": ".tmp/cross-domain-generation-free-fixtures-final.log",
+      "result": "FREE7/20"
+    },
+    {
+      "log": ".tmp/cross-domain-generation-p102-actual.log",
+      "result": "Auth/Study/Members/PG reais1/26, cinco paths após guard V2"
+    }
+  ],
+  "rootOwnedQualifiedCallers": [
+    "packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts: currentBudget usa MIN central",
+    "packages/members/src/infrastructure/persistence/drizzle/free-tool-access.reader.ts: budget usa MIN central"
+  ],
+  "limits": [
+    "Não é proteção contra escritor legado posterior fora dos locks; cut conjunto continua obrigatório.",
+    "222 existente não é declarada revisão universal de legado: rollout deve qualificar anchors preexistentes e importar por revisão de todos os domínios.",
+    "Primeiros writers adultos e controles parentais pending precisam aceitar geração factual antes do efeito; plano separado, sem fonte/DDL implementados.",
+    "Nenhum caller passa a inferir geração de timestamp/role/audiência de catálogo/C financeiro. Estado financeiro atual de C não integra o histórico de identidade que bloqueia a primeira âncora."
+  ]
+}

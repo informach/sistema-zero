@@ -1,0 +1,400 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "zappy",
+      "x": 1015,
+      "y": 87,
+      "escala": 1.27,
+      "de": {
+        "fala": "Resposta de máquina",
+        "offset": -0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Olha o micro-ondas"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1686,
+      "y": 237,
+      "escala": 0.94,
+      "de": "Olha o micro-ondas",
+      "ate": "Agora faça"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-sinal-micro",
+      "id": "forno",
+      "x": 452,
+      "y": 216,
+      "escala": 1,
+      "de": "Olha o micro-ondas",
+      "ate": "Agora faça"
+    },
+    {
+      "arte": "clube-sinal-iniciar",
+      "id": "iniciar",
+      "x": 524,
+      "y": 484,
+      "escala": 1,
+      "de": "Olha o micro-ondas",
+      "ate": "Agora faça"
+    },
+    {
+      "arte": "clube-sinal-luz",
+      "id": "luz",
+      "x": 715,
+      "y": 289,
+      "escala": 1,
+      "de": "A luz acende",
+      "ate": "Agora faça"
+    },
+    {
+      "arte": "clube-sinal-pacote",
+      "id": "saco",
+      "x": 868,
+      "y": 364,
+      "escala": 0.94,
+      "de": "Olha o micro-ondas",
+      "ate": "Agora faça"
+    },
+    {
+      "arte": "clube-sinal-pipoca",
+      "id": "pipoca",
+      "x": 867,
+      "y": 338,
+      "escala": 0.94,
+      "de": "os números mudam",
+      "ate": "Agora faça"
+    },
+    {
+      "arte": "clube-sinal-hora3",
+      "id": "tempo0",
+      "x": 480,
+      "y": 286,
+      "escala": 1,
+      "de": "Olha o micro-ondas",
+      "ate": "os números mudam",
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-hora2",
+      "id": "tempo1",
+      "x": 480,
+      "y": 286,
+      "escala": 1,
+      "de": "os números mudam",
+      "ate": "Essa saída é para os olhos",
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-hora1",
+      "id": "tempo2",
+      "x": 480,
+      "y": 286,
+      "escala": 1,
+      "de": "Essa saída é para os olhos",
+      "ate": "Quando termina",
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-hora0",
+      "id": "tempo3",
+      "x": 480,
+      "y": 286,
+      "escala": 1,
+      "de": "Quando termina",
+      "ate": "Agora faça",
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-ondas",
+      "id": "ondas0",
+      "x": 1364,
+      "y": 368,
+      "escala": 1.08,
+      "de": "o micro-ondas apita",
+      "ate": "A Debinha está lendo"
+    },
+    {
+      "arte": "clube-sinal-ondas",
+      "id": "ondas1",
+      "x": 1364,
+      "y": 368,
+      "escala": 1.08,
+      "de": {
+        "fala": "Pelo apito",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E qual é a saída"
+    },
+    {
+      "arte": "clube-sinal-livro",
+      "id": "leitura",
+      "x": 1553,
+      "y": 539,
+      "escala": 0.83,
+      "de": "A Debinha está lendo",
+      "ate": {
+        "fala": "Pelo apito",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true
+    },
+    {
+      "arte": "clube-sinal-foco-luz",
+      "id": "marca-luz",
+      "x": 694,
+      "y": 267,
+      "escala": 1,
+      "de": {
+        "fala": "A luz de dentro",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "ou os números"
+    },
+    {
+      "arte": "clube-sinal-foco-tempo",
+      "id": "marca-hora",
+      "x": 469,
+      "y": 272,
+      "escala": 1,
+      "de": "ou os números",
+      "ate": "Agora faça"
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 560,
+      "y": 395,
+      "escala": 1,
+      "de": "Agora faça"
+    },
+    {
+      "arte": "clube-sinal-sino",
+      "id": "sinal-sino",
+      "x": 1112,
+      "y": 345,
+      "escala": 1,
+      "de": "Agora faça"
+    },
+    {
+      "arte": "clube-sinal-ouvir",
+      "id": "tocar",
+      "x": 1018,
+      "y": 613,
+      "escala": 0.99,
+      "de": "No final"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": {
+        "fala": "Resposta de máquina",
+        "offset": -0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.37,
+      "centroX": 716,
+      "centroY": 446,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Resposta de máquina",
+        "offset": -0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Olha o micro-ondas"
+    },
+    {
+      "alvo": "forno",
+      "plano": "detalhe",
+      "zoom": 1.62,
+      "centroX": 895,
+      "centroY": 464,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A luz acende",
+      "ate": "Quando termina",
+      "compor": [
+        {
+          "ids": ["helena", "zappy", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.32,
+      "centroX": 775,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora faça"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Resposta de máquina",
+        "offset": -0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 2.13
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Eu aperto",
+        "offset": 0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pressionar",
+      "segundos": 1.12,
+      "alvo": "iniciar"
+    },
+    {
+      "ator": "helena",
+      "em": "como ela vai saber",
+      "pose": "pensar",
+      "segundos": 2.1
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Pelo apito",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.07
+    },
+    {
+      "ator": "helena",
+      "em": "E qual é a saída",
+      "pose": "escuta",
+      "segundos": 1.95,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora faça",
+      "pose": "apresentar",
+      "segundos": 1.7
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Explorar uma resposta de uma máquina.",
+      "ilustracao": "forno"
+    },
+    {
+      "acao": "Identificar o toque como entrada.",
+      "ilustracao": "iniciar"
+    },
+    {
+      "acao": "Observar a luz e os números.",
+      "ilustracao": "pipoca"
+    },
+    {
+      "acao": "Ouvir o apito.",
+      "ilustracao": "ondas0"
+    },
+    {
+      "acao": "Descobrir como perceber o fim sem olhar.",
+      "ilustracao": "leitura"
+    },
+    {
+      "acao": "Experimentar o sino na atividade.",
+      "ilustracao": "tocar"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Resposta de máquina é sempre uma luz acendendo, né?",
+      "tomada": "fala-zappy-exp-comp-8",
+      "retiming": [[0, 0], [2.34, 2.34], [2.55, 3.05], [3.08, 3.09], [3.4, 3.4]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Eu aperto",
+          "offset": 0.54,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.14
+      },
+      {
+        "em": {
+          "fala": "apita",
+          "offset": 0.09,
+          "vez": 1,
+          "fim": true
+        },
+        "efeito": "sinal",
+        "volume": 0.98
+      },
+      {
+        "em": {
+          "fala": "Pelo apito",
+          "offset": 0.85,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "sinal",
+        "volume": 0.98
+      }
+    ]
+  }
+}

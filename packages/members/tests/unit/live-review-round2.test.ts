@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { liveFixture } from '../fakes/live-fixture'
+import { liveParentActor } from '../fakes/live-parent-authority'
 
 test.each([
   false,
@@ -58,25 +59,23 @@ test('discovery stays public while personal agendas contain only active enrollme
   expect(publicCatalog.cohorts.map((item) => item.id)).toContain(f.cohort.id)
   expect(publicCatalog.sessions).toEqual([])
   expect((await f.live.catalog({ ...visitor, staff: true })).sessions).toEqual([])
-  expect((await f.live.catalog({ ...visitor, id: visitor.accountId }, 'parents')).sessions).toEqual(
-    [],
-  )
+  // A agenda dos pais exige a sessão atual do responsável (conta adulta), nunca só o id da conta.
+  const visitorParent = liveParentActor(visitor.accountId, randomUUID(), f.clock())
+  f.sessions.set(visitorParent.id, visitorParent.sessionId!)
+  expect((await f.live.catalog(visitorParent, 'parents')).sessions).toEqual([])
+  const guardian = () => liveParentActor(f.parent.id, f.parent.sessionId!, f.clock())
   expect((await f.live.catalog(f.teacher)).sessions.map((item) => item.id)).toContain(f.session.id)
   expect((await f.live.catalog(f.child)).sessions.map((item) => item.id)).toContain(f.session.id)
-  expect(
-    (await f.live.catalog({ ...f.child, id: f.child.accountId }, 'parents')).sessions.map(
-      (item) => item.id,
-    ),
-  ).toContain(f.session.id)
+  expect((await f.live.catalog(guardian(), 'parents')).sessions.map((item) => item.id)).toContain(
+    f.session.id,
+  )
   // An expired lesson remains in the enrolled family's history with its original window.
   f.advance(31 * 86_400_000)
   expect((await f.live.catalog(f.child)).sessions.map((item) => item.id)).toContain(f.session.id)
   const own = (await f.live.catalog(f.child)).enrollments[0]!
   await f.live.revoke(f.teacher, own.id)
   expect((await f.live.catalog(f.child)).sessions).toEqual([])
-  expect((await f.live.catalog({ ...f.child, id: f.child.accountId }, 'parents')).sessions).toEqual(
-    [],
-  )
+  expect((await f.live.catalog(guardian(), 'parents')).sessions).toEqual([])
   expect((await f.live.catalog(f.teacher, 'admin')).sessions.map((item) => item.id)).toContain(
     f.session.id,
   )

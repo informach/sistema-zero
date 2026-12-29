@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um robô sai de (0, 0) e vai até (3, 3), andando só para a direita ou para cima. Ele tem que passar por (1, 1). Quantos caminhos há?

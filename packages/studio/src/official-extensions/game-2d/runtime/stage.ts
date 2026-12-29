@@ -420,7 +420,8 @@ export const gameTwoDStageRuntime = `  // ---- Palco implícito: o runtime é DO
     if (!ctx || !name) return false;
     var handle = loadImage(name);
     var img = handle && handle.loaded ? handle.img : null;
-    if (!img) return false; // ainda carregando, ou nome errado (o loadImage já avisou)
+    // ainda carregando, ou nome errado (o loadImage já avisou)
+    if (!img) return false;
     var sw = img.naturalWidth || img.width || 0;
     var sh = img.naturalHeight || img.height || 0;
     var cw = stageW(ctx), ch = stageH(ctx);

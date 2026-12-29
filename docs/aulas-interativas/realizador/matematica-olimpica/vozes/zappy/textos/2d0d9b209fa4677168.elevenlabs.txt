@@ -1,0 +1,1 @@
+[engaging, conversational voice] P(x) é igual a x ao quadrado menos 2x menos 8. Que número positivo, no lugar de x, faz P(x) dar zero?

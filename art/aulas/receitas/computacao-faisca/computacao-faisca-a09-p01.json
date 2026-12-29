@@ -1,0 +1,694 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-licenca-sala",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 350,
+      "y": 140,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1530,
+      "y": 255,
+      "escala": 1.08
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Não, eu quero guardar só pra mim.",
+      "tomada": "fala-dede-crianca-88bb7b1eff61b52a5949"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "mesa",
+      "arte": "faisca-licenca-mesa",
+      "x": 500,
+      "y": 690,
+      "escala": 1,
+      "entrada": "fixa"
+    },
+    {
+      "id": "aviao",
+      "arte": "faisca-licenca-mostrar",
+      "x": 190,
+      "y": 410,
+      "escala": 1,
+      "de": {
+        "fala": "e agora eu",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "guardo na pasta o dedé",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "fundo",
+      "arte": "faisca-licenca-fundo",
+      "x": 1259,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "e agora eu",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "folha",
+      "arte": "faisca-licenca-folha",
+      "x": 768,
+      "y": 266,
+      "escala": 0.92,
+      "ate": {
+        "fala": "guardo na pasta o dedé",
+        "offset": 1.96,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "guardo na pasta o dedé",
+            "offset": 0.17,
+            "vez": 1
+          },
+          "x": 1354,
+          "y": 184,
+          "duracao": 0.79,
+          "arco": 0,
+          "proporcao": 0.54
+        },
+        {
+          "em": {
+            "fala": "guardo na pasta o dedé",
+            "offset": 1.04,
+            "vez": 1
+          },
+          "x": 1354,
+          "y": 450,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "arte": "faisca-licenca-pasta",
+      "x": 1259,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "e agora eu",
+        "offset": 0.04,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "pergunta",
+      "arte": "faisca-licenca-balao",
+      "x": 514,
+      "y": 162,
+      "escala": 0.89,
+      "de": {
+        "fala": "perguntar ao dedé",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não eu quero",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "ensaio",
+      "arte": "faisca-licenca-balao",
+      "x": 514,
+      "y": 162,
+      "escala": 0.89,
+      "de": {
+        "fala": "dedé posso mostrar e",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e aí espere",
+        "offset": 0.5700000000000001,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "olha a flor",
+        "offset": 0.42,
+        "vez": 1
+      },
+      "segundos": 1.43
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "apresentar",
+      "em": "a flor azul",
+      "segundos": 1.26,
+      "alvo": "folha"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "eu adorei",
+      "segundos": 1.78,
+      "alvo": "folha"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "quero mostrar o desenho",
+        "offset": 0.30000000000000004,
+        "vez": 1
+      },
+      "segundos": 1.67
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": "mas espera",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "quem fez o desenho",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "segundos": 1.49,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "o que eu preciso"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "perguntar ao dedé",
+        "offset": 0.45999999999999996,
+        "vez": 1
+      },
+      "segundos": 1.28
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "dedé posso mostrar o seu",
+        "offset": 0.16000000000000003,
+        "vez": 1
+      },
+      "segundos": 1.76,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "mao-pare",
+      "em": {
+        "fala": "não eu quero",
+        "offset": 0.37,
+        "vez": 1
+      },
+      "segundos": 0.98
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "tudo bem dedé",
+        "offset": 0.16999999999999998,
+        "vez": 1
+      },
+      "segundos": 1.64,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "eu mostro o desenho"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "eu respeito a escolha",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "segundos": 1.16,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "vamos ensaiar",
+        "offset": 0.10999999999999999,
+        "vez": 1
+      },
+      "segundos": 1.15
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "como você pediria"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "dedé posso mostrar e",
+      "segundos": 1.18,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "espere a resposta"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": {
+        "fala": "essas pintinhas",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "folha",
+      "de": {
+        "fala": "essas pintinhas",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quero mostrar o desenho",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "zoom": 1.94,
+      "centroX": 960,
+      "centroY": 495,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "quero mostrar o desenho",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quem fez o desenho",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "zoom": 1.46,
+      "centroX": 670,
+      "centroY": 419,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 69,
+          "dy": -42,
+          "escala": 1.22
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "quem fez o desenho",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "perguntar ao dedé",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "perguntar ao dedé",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "dedé posso mostrar o seu",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "helena",
+      "de": {
+        "fala": "dedé posso mostrar o seu",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "não eu quero",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "zoom": 1.19,
+      "centroX": 952,
+      "centroY": 487,
+      "compor": [
+        {
+          "ids": ["helena", "pergunta"],
+          "dx": 98,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -94,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "não eu quero",
+        "offset": -0.11,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "tudo bem dedé",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "zoom": 1.87,
+      "centroX": 1325,
+      "centroY": 446,
+      "compor": [
+        {
+          "ids": ["helena", "mesa", "folha"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -465,
+          "dy": -66,
+          "escala": 1.17
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "tudo bem dedé",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e agora eu",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "folha",
+      "de": {
+        "fala": "e agora eu",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "guardo na pasta o dedé",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "zoom": 1.03,
+      "centroX": 960,
+      "centroY": 530,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["mesa"],
+          "dx": -564,
+          "dy": -452,
+          "escala": 1.68
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pasta",
+      "de": {
+        "fala": "guardo na pasta o dedé",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu respeito a escolha",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "zoom": 1.35,
+      "centroX": 1203,
+      "centroY": 487,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["mesa"],
+          "dx": -564,
+          "dy": -452,
+          "escala": 1.68
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "eu respeito a escolha",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos ensaiar",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["pasta", "fundo"],
+          "dx": -499,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "vamos ensaiar",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "pode perguntar assim",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["pasta", "fundo"],
+          "dx": -499,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["helena"],
+          "dx": -124,
+          "dy": -120,
+          "escala": 1.6
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -214,
+          "dy": -72,
+          "escala": 1.16
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "pode perguntar assim",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["pasta", "fundo"],
+          "dx": -499,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": [
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "perguntar ao dedé",
+          "offset": 0.29000000000000004,
+          "vez": 1
+        },
+        "volume": 0.45
+      },
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "guardo na pasta o dedé",
+          "offset": 0.27,
+          "vez": 1
+        },
+        "volume": 0.75
+      },
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "guardo na pasta o dedé",
+          "offset": 1.09,
+          "vez": 1
+        },
+        "volume": 0.78
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Reconhecer a flor desenhada pelo Dedé",
+      "ilustracao": "folha"
+    },
+    {
+      "acao": "Pedir permissão antes de mostrar",
+      "ilustracao": "pergunta"
+    },
+    {
+      "acao": "Escolher entre mostrar e guardar",
+      "ilustracao": "aviao"
+    },
+    {
+      "acao": "Guardar a folha depois da recusa",
+      "ilustracao": "pasta"
+    }
+  ]
+}

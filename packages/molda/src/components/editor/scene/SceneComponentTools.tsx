@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { lazy, type ReactNode, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { SceneMeasurementStep } from '../../../scene/measurementStep'
@@ -444,30 +445,24 @@ export function SceneComponentTools(props: SceneComponentToolsProps) {
                 : copy.componentCounts[selection.mode](count)}
           </p>
           {selection.mode === 'edge' && (
-            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-mld-text">
-              <input
-                type="checkbox"
-                name="component-whole-loop"
-                className="size-5 accent-mld-accent disabled:opacity-50"
-                checked={props.loopSelection.enabled}
-                disabled={blocked}
-                onChange={(event) => props.loopSelection.setEnabled(event.target.checked)}
-              />
+            <Caixinha
+              name="component-whole-loop"
+              checked={props.loopSelection.enabled}
+              disabled={blocked}
+              onChange={(event) => props.loopSelection.setEnabled(event.target.checked)}
+            >
               {copy.componentWholeLoop}
-            </label>
+            </Caixinha>
           )}
           {isFace && (
-            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-mld-text">
-              <input
-                type="checkbox"
-                name="component-coplanar-faces"
-                className="size-5 accent-mld-accent disabled:opacity-50"
-                checked={props.coplanarSelection.enabled}
-                disabled={blocked}
-                onChange={(event) => props.coplanarSelection.setEnabled(event.target.checked)}
-              />
+            <Caixinha
+              name="component-coplanar-faces"
+              checked={props.coplanarSelection.enabled}
+              disabled={blocked}
+              onChange={(event) => props.coplanarSelection.setEnabled(event.target.checked)}
+            >
               {copy.componentCoplanarFaces}
-            </label>
+            </Caixinha>
           )}
           <fieldset disabled={blocked} className="mld-component-selection">
             <legend className="sr-only">Escolher partes da peça</legend>

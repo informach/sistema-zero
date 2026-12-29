@@ -47,5 +47,5 @@ test.each([
     new Response(result.stderr).text(),
   ])
   expect(code, stdout + stderr).toBe(0)
-  expect(stdout + stderr).toMatch(/\b10 expect\(\) calls/)
+  expect(stdout + stderr).toMatch(/\b9 expect\(\) calls/)
 })

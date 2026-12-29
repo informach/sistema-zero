@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-3",
+  "title": "Uma máquina de programas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Código ou etiqueta?\n\nGerar instruções executáveis, distinguir dados de programa e testar uma alteração.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Tamanho certo, treino errado\n\nGerar instruções executáveis, distinguir dados de programa e testar uma alteração.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um gerador escreve instruções que outro programa executa, e isso é metaprogramação, como o gerador de treino da Debinha, que escreve os comandos do cronômetro. Uma etiqueta com um número é um dado: ela não executa nada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Gere um programa que avance e leia dois canteiros.",
+                "hints": [
+                  "Depois do teste, o robô saiu da base? Se não saiu, o que a sua saída produziu?",
+                  "Conte as leituras registradas. Elas batem com os canteiros pedidos?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "gerador",
+                  "historia": "A Debinha joga no time de vôlei da escola e montou um gerador de treino para o cronômetro. Você diz quantas séries quer, e ele escreve os comandos: CORRER 30 segundos, DESCANSAR 15, uma vez por série. O cronômetro executa esses comandos sozinho. Já a primeira versão do Dedé só escrevia na tela: 3 séries. “Mas o meu também está certo, são 3 séries.” Só que o cronômetro não tinha o que executar. Era uma etiqueta, um dado, e não um programa. Qual das duas saídas o cronômetro consegue executar? Aponte. A da Debinha, com os comandos. Quando um programa escreve outro programa, isso se chama metaprogramação. O gerador escreveu os comandos. Por que isso ainda não garante um treino certo? Guarde essa ideia, porque daqui a pouco é você quem vai gerar um programa para o robô da horta.",
+                  "titulo": "Código ou etiqueta?",
+                  "quadro": "O gerador recebe o número de canteiros. A saída pode ser uma etiqueta com esse número ou um programa com comandos AVANÇAR e LER.",
+                  "grupos": [
+                    {
+                      "nome": "Saída",
+                      "opcoes": ["Etiqueta", "Programa"]
+                    },
+                    {
+                      "nome": "Canteiros",
+                      "opcoes": ["1", "2", "3"]
+                    }
+                  ],
+                  "exemplo": [0, 2],
+                  "previsao": {
+                    "nome": "Ao pedir três visitas, quantos comandos saem do gerador?",
+                    "opcoes": ["3", "4", "6"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "gerador",
+                  "planos": [[1, 1]],
+                  "ajuste": "Procure uma saída que contenha instruções.",
+                  "tente": "A saída certa é um programa. Agora conte os comandos LER: eles batem com os dois canteiros pedidos?",
+                  "explanation": "O gerador produziu quatro comandos. O executor obteve duas leituras."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Para testar um gerador, rode o programa que ele escreveu e confira o registro da execução, o que aconteceu e em que ordem, como no treino do Dedé: seis comandos, o número certo, e a ordem trocada dentro de cada série.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre 1, 2 e 3 uma vez cada, sem ler na base.",
+                "hints": [
+                  "Execute e leia a lista de leituras. Falta algum canteiro?",
+                  "Onde o robô está quando faz a primeira leitura?"
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "depurar",
+                  "historia": "O gerador da Debinha ganhou uma versão nova, e o Dedé testou com 3 séries. Saíram seis comandos, o número certo. Só que o treino começou com 15 segundos parada e terminou num tiro de corrida, sem o descanso final: dentro de cada série, a ordem estava trocada. Contar os comandos não pega esse erro. Para testar um gerador, você roda o programa que ele escreveu e confere o registro da execução: o que aconteceu, em que ordem e o que ficou faltando. O programa do Dedé tinha o tamanho certo. Ele estava certo? Responda com o polegar. Não. Tamanho certo com ordem errada é outro treino. Depois de corrigir a ordem, que casos de teste você rodaria, e por que testar também com uma série só? Agora é a sua vez: gere o programa que visita dois canteiros e, depois, corrija o gerador que erra uma leitura.",
+                  "titulo": "Tamanho certo, treino errado",
+                  "quadro": "Base na posição 0. A cada ciclo, um avanço soma 1 à posição e uma leitura registra a posição atual.",
+                  "grupos": [
+                    {
+                      "nome": "Ciclos",
+                      "opcoes": ["2", "3"]
+                    },
+                    {
+                      "nome": "Corpo",
+                      "opcoes": ["Ler e avançar", "Avançar e ler"]
+                    },
+                    {
+                      "nome": "Última leitura",
+                      "opcoes": ["Manter", "Omitir"]
+                    }
+                  ],
+                  "exemplo": [0, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "depurar",
+                  "planos": [[1, 1, 0]],
+                  "ajuste": "Conte as leituras: todos os canteiros foram visitados?",
+                  "tente": "O número de ciclos está certo. Agora confira onde o robô está na primeira leitura e se a última ficou.",
+                  "explanation": "A sequência 1, 2, 3 confirma a correção nos três canteiros."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Código ou etiqueta?",
+      "objective": "Gerar instruções executáveis, distinguir dados de programa e testar uma alteração.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Tamanho certo, treino errado",
+      "objective": "Gerar instruções executáveis, distinguir dados de programa e testar uma alteração.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Gerar instruções executáveis, distinguir dados de programa e testar uma alteração.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -21,6 +21,7 @@ import {
   type PythonBlockField,
   type PythonBlockRole,
   type PythonBlockShape,
+  pythonBlockTooltip,
 } from './contract'
 import { nodes } from './nodes'
 import { pythonShadowState } from './paletteBlocks'
@@ -300,7 +301,7 @@ export function registerPythonBlocks(
     Blockly.Blocks[codec.id] = {
       init(this: PythonBlocklyBlock) {
         this.setColour(pythonCategoryColour(codec.owner, codec.category))
-        this.setTooltip(`${codec.help}\nPython: ${codec.api}`)
+        this.setTooltip(pythonBlockTooltip(codec))
         if (codec.role === 'statement') {
           this.setPreviousStatement(true, check('statement'))
           this.setNextStatement(true, check('statement'))

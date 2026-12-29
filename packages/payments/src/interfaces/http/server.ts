@@ -1,7 +1,13 @@
 import { swagger } from '@elysiajs/swagger'
 import { Elysia } from 'elysia'
+import type {
+  BusinessMetricsService,
+  RecordExitReasonService,
+} from '../../application/business-metrics/business-metrics.service'
 import type { CancelSubscriptionService } from '../../application/cancel-subscription/cancel-subscription.service'
+import type { CourseCreditService } from '../../application/course-credit/course-credit.service'
 import type { CreateSubscriptionService } from '../../application/create-subscription/create-subscription.service'
+import type { FamilyBillingService } from '../../application/family-billing/family-billing.service'
 import type { GetAdminPaymentService } from '../../application/get-admin-payment/get-admin-payment.service'
 import type { GetAdminSubscriptionService } from '../../application/get-admin-subscription/get-admin-subscription.service'
 import type { GetMyPaymentService } from '../../application/get-my-payment/get-my-payment.service'
@@ -13,14 +19,18 @@ import type { ListMyPaymentsService } from '../../application/list-my-payments/l
 import type { ListMySubscriptionsService } from '../../application/list-my-subscriptions/list-my-subscriptions.service'
 import type { ListPaymentsService } from '../../application/list-payments/list-payments.service'
 import type { ListSubscriptionsService } from '../../application/list-subscriptions/list-subscriptions.service'
+import type { PartialRefundService } from '../../application/partial-refund/partial-refund.service'
 import type { GetPaymentsOpsService } from '../../application/payments-ops/get-payments-ops.service'
 import type { GetDailyPaymentsStatsService } from '../../application/payments-stats/get-daily-payments-stats.service'
 import type { GetPaymentsStatsService } from '../../application/payments-stats/get-payments-stats.service'
 import type { GetSubscriptionStatsService } from '../../application/payments-stats/get-subscription-stats.service'
 import type { ProcessPaymentService } from '../../application/process-payment/process-payment.service'
 import type { RefundPaymentService } from '../../application/refund-payment/refund-payment.service'
+import type { RecurringAmountService } from '../../application/subscription/recurring-amount.service'
+import type { RecurringAmountReviewService } from '../../application/subscription/recurring-amount-review.service'
 import type { RetrySubscriptionChargeService } from '../../application/subscription-card/retry-subscription-charge.service'
 import type { UpdateSubscriptionCardService } from '../../application/subscription-card/update-subscription-card.service'
+import type { PauseSubscriptionService } from '../../application/subscription-pause/pause-subscription.service'
 import type { ConfirmSubscriptionPeriodService } from '../../application/subscription-recovery/confirm-subscription-period.service'
 import type { ConfirmSubscriptionRetryService } from '../../application/subscription-recovery/confirm-subscription-retry.service'
 import type { ListRecoveryReviewService } from '../../application/subscription-recovery/list-recovery-review.service'
@@ -28,23 +38,55 @@ import type { RecoveryPolicyService } from '../../application/subscription-recov
 import type { ReviewHistoricalAdmissionService } from '../../application/subscription-recovery/review-historical-admission.service'
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
 import type { PaidOffersReader } from '../../domain/ports/paid-offers-read.port'
+import type { ReferralBonusFactsReader } from '../../domain/ports/referral-bonus-facts.port'
+import type { RecurringReviewAuthoritySource } from '../../domain/subscription/current-recurring-review-authority'
+import type { RecurringAmountLookupReader } from '../../domain/subscription/recurring-amount-lookup'
+import type { FamilyFundingFactsReader } from '../../domain/subscription-pause/family-funding-facts.port'
 import type { Env } from '../../infrastructure/config/env'
 import type { Logger } from '../../infrastructure/logging/logger'
+import type { DrizzleCreditApplicationRepository } from '../../infrastructure/persistence/drizzle/credit-application.repository'
 import type { MetricsSnapshot } from '../../infrastructure/persistence/drizzle/metrics.repository'
 import type { RateLimiter } from '../../infrastructure/security/rate-limiter'
 import { buildErrorResponse } from './error-handler'
 import { TooManyRequestsError } from './errors'
 import { markOversizeBody, storeRawBody } from './raw-body'
 import { adminRoutes } from './routes/admin.routes'
+import { adminCreditsRoutes } from './routes/admin-credits.routes'
+import { businessMetricsRoutes } from './routes/business-metrics.routes'
+import { courseCreditsRoutes } from './routes/course-credits.routes'
+import { creditApplicationsRoutes } from './routes/credit-applications.routes'
+import { familyFundingFactsRoutes } from './routes/family-funding-facts.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { metricsRoutes } from './routes/metrics.routes'
 import { myRoutes } from './routes/my.routes'
+import { partialRefundsRoutes } from './routes/partial-refunds.routes'
 import { paymentsRoutes } from './routes/payments.routes'
+import { recurringAmountRoutes } from './routes/recurring-amount.routes'
+import { recurringAmountLookupRoutes } from './routes/recurring-amount-lookup.routes'
+import { recurringAmountReviewRoutes } from './routes/recurring-amount-review.routes'
+import { referralBonusFactsRoutes } from './routes/referral-bonus-facts.routes'
 import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  referralBonusFacts?: ReferralBonusFactsReader
+  familyFundingFacts?: FamilyFundingFactsReader
+  /** Melhoria do admin, Lote 12: leituras de negócio e contas de teste. */
+  businessMetrics?: BusinessMetricsService
+  /** Lote 12: o motivo que a família escolhe ao cancelar pela conta. */
+  recordExitReason?: RecordExitReasonService
+  /** P1-05: aplicação mínima de crédito (reservar, aplicar, liberar). */
+  credits?: DrizzleCreditApplicationRepository
+  /** Proposta Família: crédito do curso avulso reservado no pagamento do curso. */
+  courseCredits?: CourseCreditService
+  /** Devolução parcial por componente (proposta Família). */
+  partialRefunds?: PartialRefundService
+  recurringAmounts?: RecurringAmountService
+  recurringAmountLookup?: RecurringAmountLookupReader
+  /** Fila da equipe para a mensalidade da família em revisão. */
+  recurringAmountReview?: RecurringAmountReviewService
+  recurringReviewAuthority?: RecurringReviewAuthoritySource
   env: Env
   logger: Logger
   consumers: ConsumerRepository
@@ -58,6 +100,10 @@ export interface HttpDeps {
   createSubscription: CreateSubscriptionService
   getSubscription: GetSubscriptionService
   cancelSubscription: CancelSubscriptionService
+  /** Proposta Família: pausa mensal pela conta. */
+  pauseSubscription?: PauseSubscriptionService
+  /** Cobrança da família (Mesa da família, lote 6). Ausente = rotas da família em 503. */
+  familyBilling?: FamilyBillingService
   recoveryPolicy: RecoveryPolicyService
   recoveryReview: ListRecoveryReviewService
   confirmSubscriptionPeriod: ConfirmSubscriptionPeriodService
@@ -194,6 +240,15 @@ export function createServer(deps: HttpDeps) {
     .use(healthRoutes(deps.readiness))
     .use(metricsRoutes(deps.getMetrics, deps.env.METRICS_TOKEN))
     .use(
+      deps.credits
+        ? adminCreditsRoutes({
+            credits: deps.credits,
+            requireAdminEnabled: deps.requireAdminEnabled,
+            internalToken: deps.internalToken,
+          })
+        : new Elysia(),
+    )
+    .use(
       webhooksRoutes({
         handleWebhook: deps.handleWebhook,
         handleBoletoNotification: deps.handleBoletoNotification,
@@ -217,6 +272,80 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(
+      deps.credits
+        ? creditApplicationsRoutes({
+            auth: {
+              consumers: deps.consumers,
+              logger: deps.logger,
+              trustProxy: deps.env.TRUST_PROXY,
+              trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+              hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+            },
+            rateLimiter: deps.rateLimiter,
+            credits: deps.credits,
+            clock: () => new Date(),
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.courseCredits
+        ? courseCreditsRoutes({
+            auth: {
+              consumers: deps.consumers,
+              logger: deps.logger,
+              trustProxy: deps.env.TRUST_PROXY,
+              trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+              hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+            },
+            rateLimiter: deps.rateLimiter,
+            courseCredits: deps.courseCredits,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.partialRefunds
+        ? partialRefundsRoutes({
+            auth: {
+              consumers: deps.consumers,
+              logger: deps.logger,
+              trustProxy: deps.env.TRUST_PROXY,
+              trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+              hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+            },
+            rateLimiter: deps.rateLimiter,
+            partialRefunds: deps.partialRefunds,
+          })
+        : new Elysia(),
+    )
+    .use(
+      recurringAmountLookupRoutes({
+        auth: {
+          consumers: deps.consumers,
+          logger: deps.logger,
+          trustProxy: deps.env.TRUST_PROXY,
+          trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+        },
+        rateLimiter: deps.rateLimiter,
+        reader: deps.recurringAmountLookup,
+      }),
+    )
+    .use(
+      deps.recurringAmounts
+        ? recurringAmountRoutes({
+            auth: {
+              consumers: deps.consumers,
+              logger: deps.logger,
+              trustProxy: deps.env.TRUST_PROXY,
+              trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+              hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+            },
+            rateLimiter: deps.rateLimiter,
+            recurringAmounts: deps.recurringAmounts,
+          })
+        : new Elysia(),
+    )
+    .use(
       subscriptionsRoutes({
         auth: {
           consumers: deps.consumers,
@@ -237,6 +366,8 @@ export function createServer(deps: HttpDeps) {
         getMyPayment: deps.getMyPayment,
         listMySubscriptions: deps.listMySubscriptions,
         cancelSubscription: deps.cancelSubscription,
+        ...(deps.pauseSubscription ? { pauseSubscription: deps.pauseSubscription } : {}),
+        ...(deps.recordExitReason ? { recordExitReason: deps.recordExitReason } : {}),
         updateSubscriptionCard: deps.updateSubscriptionCard,
         retrySubscriptionCharge: deps.retrySubscriptionCharge,
         cardConfig: {
@@ -244,6 +375,7 @@ export function createServer(deps: HttpDeps) {
           environment: deps.env.EFI_SANDBOX ? 'sandbox' : 'production',
         },
         internalToken: deps.internalToken,
+        ...(deps.familyBilling ? { familyBilling: deps.familyBilling } : {}),
       }),
     )
     .use(
@@ -254,6 +386,44 @@ export function createServer(deps: HttpDeps) {
         ...(deps.paidOffers ? { paidOffers: deps.paidOffers } : {}),
         logger: deps.logger,
       }),
+    )
+    .use(
+      referralBonusFactsRoutes({
+        internalToken: deps.internalToken,
+        auth: {
+          consumers: deps.consumers,
+          logger: deps.logger,
+          trustProxy: deps.env.TRUST_PROXY,
+          trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+        },
+        rateLimiter: deps.rateLimiter,
+        ...(deps.referralBonusFacts ? { reader: deps.referralBonusFacts } : {}),
+      }),
+    )
+    .use(
+      familyFundingFactsRoutes({
+        internalToken: deps.internalToken,
+        auth: {
+          consumers: deps.consumers,
+          logger: deps.logger,
+          trustProxy: deps.env.TRUST_PROXY,
+          trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+        },
+        rateLimiter: deps.rateLimiter,
+        ...(deps.familyFundingFacts ? { reader: deps.familyFundingFacts } : {}),
+      }),
+    )
+    .use(
+      deps.recurringAmountReview
+        ? recurringAmountReviewRoutes({
+            requireAdminEnabled: deps.requireAdminEnabled,
+            ...(deps.internalToken ? { internalToken: deps.internalToken } : {}),
+            review: deps.recurringAmountReview,
+            authority: deps.recurringReviewAuthority,
+          })
+        : new Elysia(),
     )
     .use(
       adminRoutes({
@@ -276,5 +446,14 @@ export function createServer(deps: HttpDeps) {
         refundPayment: deps.refundPayment,
         cancelSubscription: deps.cancelSubscription,
       }),
+    )
+    .use(
+      deps.businessMetrics
+        ? businessMetricsRoutes({
+            businessMetrics: deps.businessMetrics,
+            requireAdminEnabled: deps.requireAdminEnabled,
+            internalToken: deps.internalToken,
+          })
+        : new Elysia(),
     )
 }

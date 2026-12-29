@@ -6,6 +6,10 @@ import {
   gameRulesProvidesUserGesture,
   isGameRulesSetLife,
 } from '../official-extensions/game3dRules/ir'
+import {
+  MULTIPLAYER_DECLARATION_TYPES,
+  MULTIPLAYER_EVENT_TYPES,
+} from '../official-extensions/multiplayer/classicIR'
 import { sceneMethod } from '../official-extensions/scene-2d/catalog'
 import { W3D_NEW_START_ONLY_TYPES } from '../official-extensions/world-3d/worldIR'
 import { CANVAS3D_CONTINUOUS_STATEMENT_TYPES } from '../three/canvas3dContract'
@@ -61,6 +65,7 @@ const LOOP_ROOT_TYPES = new Set([
  * de cada bloco com placement exclusivo de início e impede divergência.
  */
 export const START_ONLY_STATEMENT_TYPES = new Set([
+  ...MULTIPLAYER_DECLARATION_TYPES,
   'importStar',
   'importNamed',
   'funcDecl',
@@ -277,6 +282,8 @@ export const START_ONLY_STATEMENT_TYPES = new Set([
  * - `g2d:setStateAnim`, que fala de um SPRITE já existente.
  */
 export const MOLD_ONLY_STATEMENT_TYPES = new Set([
+  // Regras do servidor (Multiplayer): receitas; o gerador as leva ao nível principal.
+  ...MULTIPLAYER_DECLARATION_TYPES,
   'importStar',
   'importNamed',
   'classDecl',
@@ -392,6 +399,7 @@ const SPECIALIZED_BODY_LABELS: Readonly<Record<SpecializedBodyContext, string>> 
 }
 
 const CORE_EVENT_TYPES = new Set([
+  ...MULTIPLAYER_EVENT_TYPES,
   'eventHandler',
   'imageOnLoad',
   'imageOnError',

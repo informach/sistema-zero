@@ -1,0 +1,1 @@
+[engaging, conversational voice] Você sai de (0, 3), encosta no eixo x e vai até (8, 3). Quanto mede o caminho mais curto?

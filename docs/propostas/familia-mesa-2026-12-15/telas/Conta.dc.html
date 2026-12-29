@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conta</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sub a{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:12px;color:var(--ink);font-weight:700;font-size:15px;min-height:44px}
+.sub a:hover{background:var(--paper-2);text-decoration:none}
+.sub a.on{background:var(--conta-50);color:var(--navy);font-weight:900}
+.pref{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.swc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink)}
+.swc.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.swc span{width:36px;height:36px;border-radius:50%}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a class="on" href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="background:var(--navy);padding:24px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <span class="av av-lg" style="background:var(--star);color:var(--navy)">M</span>
+        <div class="col" style="gap:2px;flex:1;min-width:220px"><span class="kicker" style="color:var(--navy-mute)">Conta</span><h1 style="color:#fff;font-size:32px">Mariana Costa</h1><span class="small" style="color:var(--navy-ink)">Lua Criadora · mariana@exemplo.com.br</span></div>
+        <a class="btn btn-s" href="Bilhete.dc.html">Tenho um código</a>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start">
+      <nav class="sub card col" style="gap:2px;padding:10px" aria-label="Partes da conta">
+        <a href="#dados">Dados pessoais</a>
+        <a class="on" href="#usar" aria-current="true">Como prefiro usar</a>
+        <a href="#cor">Cor da plataforma</a>
+        <a href="#voce">Você no Sistema Zero</a>
+        <a href="#">Na comunidade</a>
+        <a href="#">Créditos e voz</a>
+        <a href="#ind">Indicações</a>
+        <a href="#">Senha</a>
+        <a href="Compras.dc.html">Compras e assinatura</a>
+        <a href="Bilhete.dc.html">Tenho um código</a>
+      </nav>
+
+      <div class="col" style="gap:24px">
+        <section id="usar" class="card" style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:28px" aria-labelledby="h-usar">
+          <div class="col" style="gap:4px">
+            <h2 id="h-usar">Como prefiro usar</h2>
+            <p class="muted small" style="margin-bottom:6px">Vale para todas as telas da Família, neste e nos outros aparelhos em que você entrar.</p>
+            <div class="pref"><div class="col" style="gap:2px"><b>Texto maior</b><span class="small muted">Todas as letras sobem um pouco, inclusive nas aulas.</span></div><div class="row" style="gap:10px"><span class="xs muted" style="font-weight:800">Ligado</span><button class="switch on" aria-label="Texto maior: ligado"></button></div></div>
+            <div class="pref"><div class="col" style="gap:2px"><b>Mostrar o botão Ouvir</b><span class="small muted">Um botão lê a página em voz alta. Ele aparece no alto de cada tela.</span></div><div class="row" style="gap:10px"><span class="xs muted" style="font-weight:800">Ligado</span><button class="switch on" aria-label="Mostrar o botão Ouvir: ligado"></button></div></div>
+            <div class="pref"><div class="col" style="gap:2px"><b>Legendas nos vídeos</b><span class="small muted">As aulas em vídeo já abrem com a legenda ligada.</span></div><div class="row" style="gap:10px"><span class="xs muted" style="font-weight:800">Ligado</span><button class="switch on" aria-label="Legendas nos vídeos: ligado"></button></div></div>
+            <div class="pref"><div class="col" style="gap:2px"><b>Menos movimento</b><span class="small muted">Tira as animações e as transições entre telas.</span></div><div class="row" style="gap:10px"><span class="xs muted" style="font-weight:800">Desligado</span><button class="switch" aria-label="Menos movimento: desligado"></button></div></div>
+            <div class="pref"><div class="col" style="gap:2px"><b>Falar em vez de escrever</b><span class="small muted">Mostra o microfone nas caixas de texto: recados, dúvidas e anotações.</span></div><div class="row" style="gap:10px"><span class="xs muted" style="font-weight:800">Desligado</span><button class="switch" aria-label="Falar em vez de escrever: desligado"></button></div></div>
+          </div>
+          <div class="flat col" style="gap:12px;align-self:start;background:var(--paper)">
+            <span class="kicker">Assim fica o texto</span>
+            <p style="font-size:19px;line-height:1.55">Theo contou o que mudou no jogo dele. Pergunte o que ele testou depois.</p>
+            <hr class="hr">
+            <p class="xs muted">Com “Texto maior” desligado, este trecho fica em 17 px. Ligado, em 19 px.</p>
+          </div>
+        </section>
+
+        <section id="cor" class="card col" style="gap:14px" aria-labelledby="h-cor">
+          <div class="col" style="gap:4px"><h2 id="h-cor">Cor da plataforma</h2><p class="small muted">Muda a cor dos botões e dos destaques. A moldura marinho e as cores das crianças continuam as mesmas.</p></div>
+          <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px"><button class="swc on"><span style="background:#1b5cf3"></span>Azul</button><button class="swc"><span style="background:#00777c"></span>Verde-azulado</button><button class="swc"><span style="background:#0b7a54"></span>Verde</button><button class="swc"><span style="background:#a95300"></span>Laranja</button><button class="swc"><span style="background:#c8246f"></span>Rosa</button><button class="swc"><span style="background:#6e4ee8"></span>Roxo</button></div>
+        </section>
+
+        <section id="dados" class="card col" style="gap:16px" aria-labelledby="h-dados">
+          <div class="row" style="justify-content:space-between"><h2 id="h-dados">Dados pessoais</h2><span class="xs muted">Só você vê</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+            <div class="field"><label for="nome">Nome</label><input id="nome" class="input" value="Mariana"></div>
+            <div class="field"><label for="sob">Sobrenome</label><input id="sob" class="input" value="Costa"></div>
+            <div class="field"><label for="tel">Telefone</label><input id="tel" class="input" value="(11) 98765-4321"></div>
+          </div>
+          <div class="field"><label for="mail">E-mail</label><input id="mail" class="input" value="mariana@exemplo.com.br" readonly style="background:var(--paper-2)"><span class="xs muted">O e-mail não muda por aqui. Para trocar, fale com a equipe em <a href="Ajuda.dc.html">Ajuda</a>.</span></div>
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><p class="small muted">Seu nome completo vai no certificado. O apelido “Lua Criadora” é o que aparece nas publicações.</p><button class="btn btn-p">Salvar</button></div>
+        </section>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px">
+          <section id="voce" class="card col" style="gap:12px" aria-labelledby="h-voce">
+            <h3 id="h-voce">Você no Sistema Zero</h3>
+            <p class="small muted">O que você escolheu nas boas-vindas. O Início segue esta ordem.</p>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><span class="tag t-nv">1 · Acompanhar uma criança</span><span class="tag t-nv">2 · Aprender para mim</span><span class="tag" style="background:var(--paper-2);color:var(--ink-2)">Criar jogos eu mesmo</span></div>
+            <a class="btn btn-s btn-sm" href="BoasVindas.dc.html" style="align-self:flex-start">Mudar as respostas</a>
+          </section>
+          <section id="ind" class="card col" style="gap:12px" aria-labelledby="h-ind">
+            <h3 id="h-ind">Indicações</h3>
+            <p class="small muted">Conhece outra família que ia gostar? Mande o seu link. As regras das indicações estão em Ajuda.</p>
+            <div class="row" style="gap:8px"><input class="input" value="[SEU LINK DE INDICAÇÃO]" readonly aria-label="Seu link de indicação" style="flex:1;min-width:0"><button class="btn btn-s btn-sm" aria-label="Copiar o link"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar</button></div>
+          </section>
+        </div>
+
+        <section class="card sub" style="padding:8px 10px" aria-label="Outras partes da conta">
+          <a href="#"><span class="col" style="gap:0"><span>Na comunidade</span><span class="xs muted" style="font-weight:600">Mostrar meu perfil para outros adultos da comunidade</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><path d="m9 6 6 6-6 6"/></svg></a><a href="#"><span class="col" style="gap:0"><span>Créditos e voz</span><span class="xs muted" style="font-weight:600">Créditos do Zappy e do Pensa, voz no Pensa e no Zappy</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><path d="m9 6 6 6-6 6"/></svg></a><a href="#"><span class="col" style="gap:0"><span>Senha</span><span class="xs muted" style="font-weight:600">Trocar a senha ou entrar só com código por e-mail</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><path d="m9 6 6 6-6 6"/></svg></a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

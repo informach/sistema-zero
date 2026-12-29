@@ -15,7 +15,43 @@ const distributionSha256 = (
 assert.equal(source, process.env.QUALIFICATION_SHA)
 assert(/^[a-f0-9]{64}$/.test(distributionSha256))
 await mkdir('output/python-runtime-promotion', { recursive: true })
-for (const environment of ['staging', 'production'] as const) {
+// A identidade de cada ambiente vem da tabela revisada (a mesma que o deploy confere).
+const releases: Record<
+  'staging' | 'production',
+  {
+    releaseId: string
+    schoolOrigin?: string
+    multiplayer?: true
+    multiplayerPgzero?: true
+    multiplayerPygame?: true
+    multiplayerRaylib2d?: true
+    multiplayerRaylib3d?: true
+    beforePolicySha256: string
+  }
+> = JSON.parse(await readFile('scripts/release/objectives-python-releases.json', 'utf8'))
+assert.deepEqual(Object.keys(releases).sort(), ['production', 'staging'])
+// Um SDK qualificado serve a um ambiente por vez: o publicador prepara só o próprio alvo
+// (RUNTIME_TARGET) e o workflow de preparação escolhe os ambientes. Sem nenhum dos dois,
+// os dois ambientes, como antes.
+const requested = (
+  process.env.RUNTIME_TARGET ||
+  process.env.PYTHON_PROMOTION_ENVIRONMENTS ||
+  'staging,production'
+)
+  .split(',')
+  .map((value) => value.trim())
+const environments = (['staging', 'production'] as const).filter((environment) =>
+  requested.includes(environment),
+)
+assert(environments.length > 0 && environments.length === requested.length, 'Ambiente inválido')
+for (const environment of environments) {
+  const entry = releases[environment]
+  assert(/^[a-f0-9]{64}$/.test(entry.beforePolicySha256))
+  assert([undefined, true].includes(entry.multiplayer))
+  assert([undefined, true].includes(entry.multiplayerPgzero))
+  assert([undefined, true].includes(entry.multiplayerPygame))
+  assert([undefined, true].includes(entry.multiplayerRaylib2d))
+  assert([undefined, true].includes(entry.multiplayerRaylib3d))
   const baseline = JSON.parse(
     await readFile(`scripts/release/objectives-python-baselines/${environment}.json`, 'utf8'),
   )
@@ -24,6 +60,15 @@ for (const environment of ['staging', 'production'] as const) {
       item.status === 'active' && item.deployment.release.profileId === 'python-browser',
   )
   assert(previous)
+  if (entry.schoolOrigin !== undefined) {
+    assert(['staging', 'production'].includes(environment))
+    assert.equal(
+      entry.schoolOrigin,
+      environment === 'staging'
+        ? 'https://escola-staging.up.railway.app'
+        : 'https://escola-production-05542496.up.railway.app',
+    )
+  }
   const plan = await preparePythonPromotion({
     version: 1,
     environment,
@@ -34,7 +79,9 @@ for (const environment of ['staging', 'production'] as const) {
           ? 'sistemazero-studio-artifacts-staging'
           : 'sistemazero-studio-artifacts',
       runtimeOrigin: baseline.previewOrigin,
-      parentOrigins: baseline.worker.parentOrigins,
+      parentOrigins: entry.schoolOrigin
+        ? [...new Set([...baseline.worker.parentOrigins, entry.schoolOrigin])]
+        : baseline.worker.parentOrigins,
     },
     distribution: {
       directory: resolve(`qualified/public/python/${distributionSha256}`),
@@ -42,8 +89,13 @@ for (const environment of ['staging', 'production'] as const) {
     },
     release: {
       profileId: 'python-browser',
-      releaseId: '2026-12-12-objectives-1',
+      releaseId: entry.releaseId,
       capabilities: previous.deployment.release.manifest.capabilities,
+      ...(entry.multiplayer ? { multiplayer: true as const } : {}),
+      ...(entry.multiplayerPgzero ? { multiplayerPgzero: true as const } : {}),
+      ...(entry.multiplayerPygame ? { multiplayerPygame: true as const } : {}),
+      ...(entry.multiplayerRaylib2d ? { multiplayerRaylib2d: true as const } : {}),
+      ...(entry.multiplayerRaylib3d ? { multiplayerRaylib3d: true as const } : {}),
     },
     baseline,
   })
@@ -69,10 +121,7 @@ for (const environment of ['staging', 'production'] as const) {
   const policyBytes = formatter.stdout
   assert.equal(canonicalJson(JSON.parse(policyBytes)), canonicalJson(plan.configuration.members))
   const afterPolicySha256 = await sha256Hex(policyBytes)
-  const beforePolicySha256 =
-    environment === 'production'
-      ? '1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d'
-      : '293ffdef232ef5f3239d5ccf1ec918e79c386cd42ffbf181651d034ffc6e14ec'
+  const beforePolicySha256 = entry.beforePolicySha256
   const previousPolicy = await readFile(
     `packages/members/src/infrastructure/config/studio-authoring-catalogs/${beforePolicySha256}.json`,
     'utf8',

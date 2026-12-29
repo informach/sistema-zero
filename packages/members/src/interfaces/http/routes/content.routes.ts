@@ -1,3 +1,7 @@
+import {
+  normalizeCoursePresenterName,
+  normalizeCoursePresenterPhotoUrl,
+} from '@sistemazero/core/course/presenter'
 import { ZAPPY_SOURCE_CONTENT_MAX_BYTES } from '@sistemazero/core/zappy'
 import { Elysia, t } from 'elysia'
 import type {
@@ -61,10 +65,20 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   title: b.title,
   subtitle: b.subtitle ?? null,
   description: b.description ?? null,
+  trailBadge: b.trailBadge,
   coverImageUrl: b.coverImageUrl ?? null,
+  // Quem apresenta: ausente preserva no PATCH; vazio ou null limpa.
+  presenterName: Object.hasOwn(b, 'presenterName')
+    ? normalizeCoursePresenterName(b.presenterName)
+    : undefined,
+  presenterPhotoUrl: Object.hasOwn(b, 'presenterPhotoUrl')
+    ? normalizeCoursePresenterPhotoUrl(b.presenterPhotoUrl)
+    : undefined,
   salesPageUrl: b.salesPageUrl?.trim() ? b.salesPageUrl.trim() : null,
   // Ausente preserva no PATCH (como o currículo do Estúdio); vazio ou null limpa.
   salesOfferRef: Object.hasOwn(b, 'salesOfferRef') ? b.salesOfferRef?.trim() || null : undefined,
+  deliverable: Object.hasOwn(b, 'deliverable') ? b.deliverable?.trim() || null : undefined,
+  situations: Object.hasOwn(b, 'situations') ? (b.situations ?? null) : undefined,
   status: b.status as CourseStatus,
   // `null` = não informado (create → adult; update → preserva — ver CourseFields).
   audience: b.audience ?? null,
@@ -78,21 +92,21 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   level: b.level ?? null,
   // `null` = não informado (create → 2d; update → preserva).
   track: b.track ?? null,
-  // Aqui `undefined` e `null` são diferentes: ausente preserva no PATCH;
-  // null explícito remove o curso da jornada.
-  careerSlot: Object.hasOwn(b, 'careerSlot') ? b.careerSlot : undefined,
-  journeyRole: Object.hasOwn(b, 'journeyRole') ? b.journeyRole : undefined,
   // `null` = não informado (create → recorded; update → preserva).
   modality: b.modality ?? null,
   // `null` = não informado (create → child; update → preserva).
   learner: b.learner ?? null,
-  // Currículo do Estúdio — MESMA distinção do `careerSlot`: ausente PRESERVA (build antigo
+  // Jornada única (J6): ausente → create pela regra do público; update preserva.
+  distribution: b.distribution,
+  // Currículo do Estúdio: aqui `undefined` e `null` são diferentes. Ausente PRESERVA (build antigo
   // do admin não apaga o que a professora liberou), `null`/`[]` limpam de propósito.
   // ⚠️ Estar no DTO NÃO basta: este mapeador é a fronteira real, e um campo que não é
   // copiado aqui é validado e DESCARTADO em silêncio — o currículo nunca chegaria ao banco.
   studioUnlockBlocks: Object.hasOwn(b, 'studioUnlockBlocks')
     ? (b.studioUnlockBlocks ?? null)
     : undefined,
+  // Ausente preserva (régua do currículo do Estúdio).
+  liveCohortEligible: b.liveCohortEligible,
 })
 const moduleFields = (b: ModuleInput): ModuleFields => ({
   title: b.title,

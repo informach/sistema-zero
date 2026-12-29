@@ -66,33 +66,7 @@ const CREDITS: AiCreditsView = {
   monthRenewsOn: '2026-11-01',
 }
 
-describe('Meus jogos e nova ideia', () => {
-  test('lista com abas contadas, ideias do dia e o cartão abre pelo botão', async () => {
-    const view = projectFixture()
-    const { adapter, calls } = setup({ list: [listItem(view)], credits: CREDITS })
-    render(<PensaApp adapter={adapter} />)
-    expect(await screen.findByRole('tab', { name: 'Em andamento · 1' })).toBeTruthy()
-    expect(screen.getByRole('tab', { name: 'Guardados · 0' })).toBeTruthy()
-    expect(screen.getByRole('img', { name: /13 ideias hoje/ })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar Memória dos animais' }))
-    await screen.findByRole('heading', { name: 'Memória dos animais', level: 1 })
-    expect(calls.some((call) => call.path === `/projects/${PROJECT_ID}`)).toBe(true)
-  })
-  test('entrar no jogo de um amigo mostra a frase do servidor ao lado do campo', async () => {
-    const { adapter } = setup({
-      list: [listItem(projectFixture())],
-      respond: (call) =>
-        call.path === '/projects/join'
-          ? Promise.reject(new Error('Esse código não abre nenhum jogo.'))
-          : undefined,
-    })
-    render(<PensaApp adapter={adapter} />)
-    fireEvent.change(await screen.findByLabelText('Código do jogo'), {
-      target: { value: 'ZAP-NADA' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
-    expect((await screen.findByRole('alert')).textContent).toBe('Esse código não abre nenhum jogo.')
-  })
+describe('Nova ideia', () => {
   test('as sementes só preenchem a caixa, no Kids; o adulto não tem sementes nem Zappy', async () => {
     const kids = setup()
     const { unmount } = render(<PensaApp adapter={kids.adapter} />)
@@ -207,7 +181,7 @@ describe('Antes do aceite', () => {
       }),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Agora não' }))
-    expect(await screen.findByRole('heading', { name: 'Meus jogos' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Meus planos de jogos' })).toBeTruthy()
   })
 })
 
@@ -268,7 +242,7 @@ describe('Projeto em andamento', () => {
         .map((item) => item.textContent),
     ).toEqual([
       'Pausar por enquantoAs missões esperam você voltar.',
-      'Mover para GuardadosSai de Em andamento. Dá para trazer de volta.',
+      'Mover para GuardadosSai de Fazendo. Dá para trazer de volta.',
       'Versões guardadasGuarde o jogo de agora ou volte a uma versão.',
       'Apagar este planoAs criações nas oficinas continuam guardadas.',
     ])
@@ -537,7 +511,7 @@ describe('No celular', () => {
       const conversa = await screen.findByRole('tab', { name: 'Conversa' })
       await waitFor(() => expect(conversa.getAttribute('aria-selected')).toBe('true'))
       expect(screen.getByLabelText('Sua dúvida')).toBeTruthy()
-      fireEvent.click(screen.getByRole('button', { name: 'Voltar aos meus jogos' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Voltar para Meus planos de jogos' }))
       fireEvent.click(await screen.findByRole('button', { name: 'Continuar Memória dos animais' }))
       await waitFor(() =>
         expect(screen.getByRole('tab', { name: 'Plano' }).getAttribute('aria-selected')).toBe(
@@ -551,20 +525,6 @@ describe('No celular', () => {
 })
 
 describe('Estados', () => {
-  test('a lista que não abriu mostra o recado e tenta de novo', async () => {
-    let fail = true
-    const { adapter } = setup({
-      respond: (call) =>
-        call.path.startsWith('/projects?') && fail
-          ? Promise.reject(new Error('Sem rede'))
-          : undefined,
-    })
-    render(<PensaApp adapter={adapter} />)
-    expect(await screen.findByRole('heading', { name: 'O Pensa não abriu agora' })).toBeTruthy()
-    fail = false
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
-    expect(await screen.findByLabelText('Sua ideia')).toBeTruthy()
-  })
   test('a recusa da sessão de suporte liga a faixa de leitura e desliga as ações', async () => {
     const { adapter } = setup({
       respond: (call) =>
@@ -613,4 +573,31 @@ test('links de ajuda do Como fazer viram links de verdade', () => {
   expect(screen.getByRole('link', { name: 'Como fazer' }).getAttribute('href')).toBe(
     '/como-fazer/sprites',
   )
+})
+
+test('sem IA e sem jogos, orienta para os quadros sem oferecer ou consultar créditos', async () => {
+  const { adapter, calls } = setup()
+  adapter.aiAllowed = false
+  const open = mock()
+  render(<PensaApp adapter={adapter} onOpenBoards={open} />)
+  await screen.findByText(/Para começar uma ideia/)
+  expect(screen.queryByText(/O Zappy ajuda/)).toBeNull()
+  expect(calls.some((call) => call.path === '/credits')).toBe(false)
+  fireEvent.click(screen.getByRole('button', { name: 'Meus quadros de ideias' }))
+  expect(open).toHaveBeenCalledTimes(1)
+})
+
+test('IA indisponível preserva jogos antigos sem oferecer geração ou conversa', async () => {
+  const view = projectFixture()
+  const { adapter, calls } = setup({ list: [listItem(view)] })
+  adapter.aiAllowed = false
+  const mounted = render(<PensaApp adapter={adapter} />)
+  await screen.findByRole('heading', { name: 'Meus planos de jogos' })
+  expect(screen.queryByRole('button', { name: 'Começar um jogo' })).toBeNull()
+  expect(screen.queryByText('Nova ideia de jogo') === null).toBe(true)
+  mounted.unmount()
+  render(<PensaApp adapter={adapter} initialProjectId={PROJECT_ID} />)
+  await screen.findByText('Você pode consultar as conversas e continuar criando nos seus quadros.')
+  expect(screen.queryByRole('button', { name: 'Enviar' })).toBeNull()
+  expect(calls.filter((call) => call.method !== 'GET')).toHaveLength(0)
 })

@@ -211,6 +211,40 @@ describe('contrato das oficinas (14/10)', () => {
     expect(replacement.state).toBe('scheduled')
   })
 
+  test('a pergunta só para quem conduz: a equipe e a autora veem, a turma não', async () => {
+    const f = await setup()
+    f.setTime(startsAt)
+    await f.live.control(ana, f.session.id, undefined, { kind: 'start' })
+    for (const [child, device] of [
+      [bia, biaDevice],
+      [caio, caioDevice],
+    ] as const) {
+      await f.live.join(child, f.session.id, { deviceId: device, takeover: false })
+      await f.live.control(ana, f.session.id, undefined, { kind: 'admit', learnerId: child.id })
+    }
+    await f.live.chat(bia, f.session.id, biaDevice, 'Por que o drone atravessa?', true)
+    await f.live.chat(caio, f.session.id, caioDevice, 'Olá!')
+    const biaView = await f.live.room(bia, f.session.id)
+    expect(
+      biaView.occurrence?.messages.map((item) => [item.text, item.toTeacher ?? false]),
+    ).toEqual([
+      ['Por que o drone atravessa?', true],
+      ['Olá!', false],
+    ])
+    const caioView = await f.live.room(caio, f.session.id)
+    expect(caioView.occurrence?.messages.map((item) => item.text)).toEqual(['Olá!'])
+    const teacherView = await f.live.room(ana, f.session.id)
+    expect(teacherView.occurrence?.messages.map((item) => item.text)).toEqual([
+      'Por que o drone atravessa?',
+      'Olá!',
+    ])
+    // A equipe não marca: a mensagem dela é para a turma.
+    await f.live.chat(ana, f.session.id, randomUUID(), 'Boa pergunta!', true)
+    expect((await f.live.room(caio, f.session.id)).occurrence?.messages.at(-1)?.text).toBe(
+      'Boa pergunta!',
+    )
+  })
+
   test('a sala da criança não expõe o id de perfil dos colegas', async () => {
     const f = await setup()
     f.setTime(startsAt)

@@ -12,7 +12,9 @@ describe('pickInitialChannel', () => {
     expect(pickInitialChannel(channels, 'wall')).toEqual({ slug: WALL_CHANNEL_SLUG })
   })
 
-  test('mural sem parede nao cai em canal errado', () => {
-    expect(pickInitialChannel([{ slug: 'avisos' }], 'wall')).toBeNull()
+  // Sem o `parede` na resposta do hub, o mural abre o primeiro canal que veio.
+  test('mural sem parede abre o primeiro canal; sem canal nenhum, nada', () => {
+    expect(pickInitialChannel([{ slug: 'anos-finais' }], 'wall')).toEqual({ slug: 'anos-finais' })
+    expect(pickInitialChannel([], 'wall')).toBeNull()
   })
 })

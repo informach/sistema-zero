@@ -1,0 +1,64 @@
+{
+  "observedAt": "2026-12-05T11:38:57.611782+00:00",
+  "environment": "staging",
+  "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+  "globalRun": 47505615964,
+  "globalConclusion": "success",
+  "deploymentConclusion": "success",
+  "services": {
+    "auth": {
+      "id": "fd193aa1-a7f1-4d28-9856-8b8e4e28ca1b",
+      "status": "SUCCESS",
+      "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "serviceId": "8c57d71d-3a8e-48f1-9627-63f1528b9a48"
+    },
+    "members": {
+      "id": "2bb98309-0cd0-4156-85f5-fb37da6d5607",
+      "status": "SUCCESS",
+      "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "serviceId": "aa282801-ffba-477c-af6d-394b2f4f9af9"
+    },
+    "payments": {
+      "id": "f92dd344-85bc-497d-8717-80b430db93fb",
+      "status": "SUCCESS",
+      "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "serviceId": "1d2455ac-05cd-436b-a39d-3f07392713f3"
+    },
+    "fiscal": {
+      "id": "a1591233-5870-4e1d-9498-61955968fa26",
+      "status": "SUCCESS",
+      "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "serviceId": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e"
+    },
+    "familia": {
+      "id": "4a64a9cd-a50c-466e-864d-b6a5ee2647f6",
+      "status": "SUCCESS",
+      "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "serviceId": "9df1b493-4cea-4b36-bec8-7299f054c17d"
+    },
+    "kids": {
+      "id": "6b91031b-8d2d-4f96-885b-f5a3c8cbe41e",
+      "status": "SUCCESS",
+      "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "serviceId": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f"
+    },
+    "admin": {
+      "id": "e5d8fa26-fcdb-4b21-b3b9-44849fa39feb",
+      "status": "SUCCESS",
+      "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82"
+    }
+  },
+  "oldFiscalConfirmedRemoved": true,
+  "postDeploymentFiscalCountsAllZero": true,
+  "postDeploymentPaymentsDeliveriesEmpty": true,
+  "noFinancialOperationOrProviderCall": true,
+  "productionUntouched": true
+}

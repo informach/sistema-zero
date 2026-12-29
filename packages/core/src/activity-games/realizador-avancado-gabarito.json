@@ -1,0 +1,1483 @@
+[
+  {
+    "key": "olitef-realizador-avancado-autoral-dinheiro",
+    "source": "Para que existe dinheiro?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 2], [3, 1]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A quantidade de notas mudou. O valor total ficou igual."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 3], [2, 2]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "2 vezes R$ 50 dá R$ 100. Uma nota só vale o mesmo que as duas. O que conta são os reais, não a quantidade de notas.",
+        "prediction": "Sim",
+        "detail": "Três notas de R$ 100 somam R$ 300, o mesmo que seis de R$ 50."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O valor cairia R$ 20. 11 vezes R$ 20 dá R$ 220. R$ 220 menos R$ 200 dá R$ 20 a menos na carteira.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-pagamentos",
+    "source": "Dinheiro, conta, Pix e instituições",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Banco · Emite o CDB. Copom · Define a meta Selic. Contrato · Registra a regra."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O Copom é o comitê do Banco Central que decide a meta da Selic. Cada banco só escolhe o que oferece aos clientes.",
+        "prediction": "Pode",
+        "detail": "Cada banco escolhe a taxa que oferece. A meta do país é outra decisão."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Uma nova decisão do Copom. Só o Copom muda a meta. As outras informações mostram o que acontece num banco ou numa conta.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-necessidades",
+    "source": "O que importa nesta escolha?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Só a mochila atende à necessidade. O conjunto custa R$ 48 a mais."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 5]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 360 mais R$ 80 dá R$ 440. R$ 448 menos R$ 440 dá R$ 8. O conjunto só compensa enquanto custa menos que a soma dos dois.",
+        "prediction": "Sim",
+        "detail": "Separados custam R$ 440. Juntos custam R$ 420."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 25. R$ 640 mais R$ 85 dá R$ 725. R$ 725 menos R$ 700 dá R$ 25. A economia existe porque os dois têm uso.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-orcamento",
+    "source": "Entradas, saídas e saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 7.600 menos R$ 3.825 dá R$ 3.775. Para ficar R$ 25 negativo, já havia R$ 3.800 comprometidos."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 5]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "8% de R$ 50 são R$ 4. R$ 50 mais R$ 4 dá R$ 54. O cheque especial entra sozinho quando o dinheiro acaba, e é um dos empréstimos mais caros.",
+        "prediction": "Sim",
+        "detail": "Há R$ 3.850 livres. O sofá passa disso em R$ 50."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Sobram R$ 15. R$ 45 menos R$ 30 dá R$ 15. O extra cobre o que faltava, e ainda fica um pouco.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-precos",
+    "source": "Comparar o que realmente se compra",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Duas vezes R$ 276 dá R$ 552. Quem só usa um gasta menos pagando R$ 280."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 4]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 632 menos R$ 320 dá R$ 312. Esse dinheiro pagaria um pneu que ninguém vai usar.",
+        "prediction": "Não",
+        "detail": "Cada peça do pacote sai por R$ 316, menos que R$ 320. Mesmo assim, o pacote tira R$ 632 do caixa."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 12. 2 vezes R$ 120 dá R$ 240. R$ 240 menos R$ 228 dá R$ 12. Agora os dois têm uso, então a economia existe.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-metas",
+    "source": "Quanto falta e em quanto tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 5]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Quatro aportes chegam a R$ 2.500. O novo preço exige outra rodada."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[5, 5]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 3.625 ainda não chega. R$ 3.625 mais R$ 625 dá R$ 4.250, e aí passa da meta.",
+        "prediction": "Não",
+        "detail": "Quatro aportes deixam R$ 3.000. O quinto leva a R$ 3.625, com R$ 250 de sobra."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 360. R$ 1.940 menos R$ 500 dá R$ 1.440. R$ 1.440 dividido por 4 dá R$ 360.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-porcentagem",
+    "source": "Uma parte de qual total?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "40 é metade de 80, e 80 é metade de 160. A porcentagem é a mesma, mas B mandou o dobro de peças."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 1]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "90 de 120 são 75%. 90 de 240 são 37,5%. O total de B é o dobro, então a porcentagem é a metade.",
+        "prediction": "Não",
+        "detail": "Metade de 120 são 60. De 240, 60 peças são um quarto."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "10%. 32 dividido por 320 dá 0,10, ou seja, 10%. O total de B é quatro vezes maior, então a porcentagem é quatro vezes menor.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-descontos",
+    "source": "Desconto, aumento e nova base",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[5, 5]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O preço foi a R$ 3.000 e perdeu R$ 600. Isso é 20% de R$ 3.000."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[5, 5]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "20% de R$ 5.000 são R$ 1.000. 20% de R$ 6.000 são R$ 1.200. A porcentagem é igual, mas o desconto partiu de um preço maior.",
+        "prediction": "Sim",
+        "detail": "A alta foi de R$ 1.000 sobre R$ 5.000. A queda foi de R$ 1.200 sobre R$ 6.000. As duas são 20%."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 1.560. 20% de R$ 1.950 são R$ 390. R$ 1.950 menos R$ 390 dá R$ 1.560.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-juros-simples",
+    "source": "O valor inicial como referência",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O capital era R$ 4.000. Confira a evolução na tabela."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[6, 3]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 10.400 dividido por 1,30 dá R$ 8.000. Nos juros simples, o saldo de três meses é o capital mais 30% dele.",
+        "prediction": "Sim",
+        "detail": "R$ 8.000 viram R$ 10.400 em três meses. O saldo final já inclui os juros."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 1.680. R$ 1.650 mais R$ 30 dá R$ 1.680. Nos juros simples, a base continua nos R$ 1.500 do começo.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-juros-compostos",
+    "source": "Quando os juros entram na base",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O capital era R$ 5.000. Confira a evolução na tabela."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[6, 3]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 13.310 dividido por 1,10 dá R$ 12.100. R$ 12.100 dividido por 1,10 dá R$ 11.000. Mais uma vez, e volta a R$ 10.000.",
+        "prediction": "Sim",
+        "detail": "R$ 10.000 viram R$ 13.310 em três meses. O saldo final já inclui os juros."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 2.916. R$ 3.149,28 dividido por 1,08 dá R$ 2.916. No terceiro mês, os juros foram de R$ 233,28.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-credito",
+    "source": "Uma parcela faz parte de um compromisso",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Com R$ 1.360 disponíveis, pagar R$ 1.600 hoje inviabiliza a reserva. Parcelar custa R$ 160 a mais."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 2.720 menos R$ 1.600 dá R$ 1.120. R$ 1.120 menos R$ 1.040 dá R$ 80. E à vista a compra custa R$ 160 a menos.",
+        "prediction": "Sim",
+        "detail": "Com R$ 1.040 reservados, sobram R$ 1.680. O preço à vista é R$ 1.600."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 150. R$ 250 menos R$ 100 dá R$ 150. O dinheiro novo cobre o que faltava, e ainda fica um pouco.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-inflacao",
+    "source": "O mesmo dinheiro compra a mesma coisa?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 110 dividido por R$ 105 dá cerca de 1,0476. O poder de compra cresceu 4,76%, e não 5%."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 3]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "4% de R$ 105 são R$ 4,20. R$ 105 mais R$ 4,20 dá R$ 109,20, ou seja, 9,2% a mais que os R$ 100.",
+        "prediction": "Sim",
+        "detail": "5 mais 4 dá 9. Mas os 4% contam sobre a cesta nova, que está mais cara."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ficaria em zero. 1,07 dividido por 1,07 dá 1. O dinheiro compraria o mesmo que no começo.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-selic",
+    "source": "A taxa de referência e o Copom",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Meta Selic · Referência nacional. Taxa do empréstimo · Preço do crédito. Custo total · Considera encargos."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "No A, R$ 6.000 mais R$ 360 dá R$ 6.360. No B, são R$ 6.364,75. Quem abate antes paga menos. No contrato, A é SAC e B é Price.",
+        "prediction": "Não",
+        "detail": "A dívida cai todo mês, e os juros caem junto."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Não. Falta somar IOF e tarifas. O custo total junta juros, tarifas e impostos, como o IOF. Mesmo com a taxa menor, as outras cobranças continuam.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-pib",
+    "source": "Produção não conta toda a história",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 4.800 dividido por 100 dá R$ 48. O preço subiu 20%. Com a mesma quantidade, a receita também subiu 20%."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "90 vezes R$ 48 dá R$ 4.320. Antes, eram R$ 4.000. O preço subiu 20%, e as vendas caíram só 10%.",
+        "prediction": "Sim",
+        "detail": "O preço subiu 20% e o volume caiu 10%. O fator combinado é 1,20 × 0,90. A receita cresceu 8%."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 3.680. 20% de R$ 4.600 são R$ 920. R$ 4.600 menos R$ 920 dá R$ 3.680.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-poupar",
+    "source": "Guardar, investir e ter um objetivo",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Curto prazo · Acesso próximo. Longo prazo · Uso distante. Incerteza · Data imprevisível."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Sete anos é mais que um ano, então o dinheiro volta a tempo. Ainda falta comparar os riscos e os custos.",
+        "prediction": "Não",
+        "detail": "Um é para a próxima semana. O outro, para daqui a sete anos."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Comparar B com A de novo. Em cinco anos, B já liberou o dinheiro. Agora ele pode entrar na escolha, e falta olhar riscos, custos e impostos.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-risco",
+    "source": "Risco, retorno, prazo e liquidez",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Crédito · Falha no pagamento. Mercado · Preço de venda. Liquidez · Dificuldade de acesso."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Isso é risco de crédito, e o FGC cobre até o limite. Se o preço cai e a pessoa vende, a perda é de mercado e fica com ela.",
+        "prediction": "Pode",
+        "detail": "O preço também muda com os juros do mercado."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Crédito. É o risco de quem deve não cumprir o combinado. A queda do preço, sozinha, era risco de mercado.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-renda-fixa",
+    "source": "O que fica combinado na renda fixa?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Vencimento · Data combinada. Venda antecipada · Preço do dia. Compra · Início da operação."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O contrato garante o valor só no vencimento. Quem sai antes recebe o que o mercado paga naquele dia, que pode ser mais ou menos.",
+        "prediction": "Não",
+        "detail": "No vencimento vale o contrato. Antes dele, vale o preço do dia."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ganho de R$ 180. R$ 3.580 menos R$ 3.400 dá R$ 180. A venda se compara com o que foi pago, não com o valor do vencimento.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-indexadores",
+    "source": "CDI, IPCA e comparações de rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 5]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 500 são 10% de R$ 5.000. Quem paga 100% do CDI rende a mesma taxa dele, 10%."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 4]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "20% de 110 são 22. 110 menos 22 dá 88. O CDB deixa 88% do CDI, menos que os 90% da LCI.",
+        "prediction": "Sim",
+        "detail": "8,8% passa dos 8% do CDI. O contrato paga 110% dele."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "8,28%. 0,92 vezes 9 dá 8,28. O contrato paga 92% do CDI, então a taxa muda junto com ele.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-poupanca",
+    "source": "Poupar é uma ação; poupança é um produto",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Depósito antigo · Até 03/05/2012. Depósito novo · Desde 04/05/2012. Meta Selic · Define o cenário."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Os depósitos até 03/05/2012 recebem 0,5% ao mês. Os novos recebem isso só com a Selic acima de 8,5% ao ano. Até 8,5%, recebem 70% da Selic. Nos dois, soma-se a TR.",
+        "prediction": "Não muda",
+        "detail": "A regra segue o dia em que o dinheiro entrou na poupança."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Os dois recebem 0,5% ao mês. 11% passa de 8,5%, então o depósito novo também recebe 0,5% ao mês. O antigo já recebia. Nos dois, soma-se a TR.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-titulos-publicos",
+    "source": "Os títulos do Tesouro e seus objetivos",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Disponibilidade · Quando usar. Remuneração · Como rende. Vencimento · Data do contrato."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O Tesouro Reserva libera o dinheiro todos os dias. Os outros títulos podem ter outros horários e prazos, escritos na ficha de cada um.",
+        "prediction": "Não",
+        "detail": "A taxa mostra quanto rende. O dia está nas regras de resgate."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Hoje, esses dois coincidem. Duas fichas mostram a regra de dois títulos, no dia da leitura. Os outros títulos e as mudanças futuras ficam de fora.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-cdb",
+    "source": "Quem recebe o empréstimo?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "RDC · Depósito cooperativo. CDB · Depósito bancário. Ação · Participação."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Cada um tem o seu devedor. O FGC cobre o CDB. O RDC tem a garantia do FGCoop, o fundo das cooperativas.",
+        "prediction": "Não serve",
+        "detail": "O depósito da cooperativa se chama RDC. O CDB é emitido por banco."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O canal de acesso. A corretora só mostra e movimenta os contratos. A cooperativa continua devendo o RDC, e o banco, o CDB.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-garantias",
+    "source": "Proteção tem cobertura e limite",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 1]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 250 mil menos R$ 180 mil dá R$ 70 mil. Os dois produtos dividem um teto só."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 3]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "150 mais 150 dá 300. 300 menos 250 dá 50. No mesmo grupo, R$ 50 mil ficam sem a garantia.",
+        "prediction": "Não",
+        "detail": "Os dois saldos somam R$ 300 mil. No mesmo grupo, o teto continua em R$ 250 mil."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 170 mil. Sobrariam R$ 400 mil do limite, e Helena tinha R$ 170 mil no banco. O FGC devolve só o que ela tinha.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-acoes",
+    "source": "Emprestar e ser sócio são papéis diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 5]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O ganho de R$ 24 é igual ao repasse. A venda só devolveu os R$ 400 da compra."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 356 mais R$ 32 dá R$ 388. Na compra saíram R$ 400. Houve perda de R$ 12, e só o repasse não mostrava isso.",
+        "prediction": "Sim",
+        "detail": "R$ 356 mais R$ 32 dão R$ 388. A compra custou R$ 400."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Perda de R$ 26. R$ 1.090 mais R$ 84 dá R$ 1.174. R$ 1.200 menos R$ 1.174 dá R$ 26 de perda.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-bolsa",
+    "source": "Bolsa, índices e diferentes fundos",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "FII · Setor imobiliário. Fiagro · Cadeia agroindustrial. ETF de ações · Segue um índice."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Aluguéis e créditos ligados a imóveis são do setor imobiliário. O Fiagro investe nas cadeias do agronegócio.",
+        "prediction": "Não",
+        "detail": "O tipo vem do que o fundo compra."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Os riscos da nova carteira. Um galpão depende de quem aluga. Uma sala comercial depende de outros inquilinos. O nome do fundo não conta isso.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-retorno-real",
+    "source": "Ganhar reais e ganhar poder de compra",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 4.400 dividido por R$ 4.200 dá cerca de 1,0476. O dinheiro compra 4,76% a mais."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[5, 4]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "4.600 dividido por 4.400 dá cerca de 1,0455. Passou de uma cesta em 0,0455, ou seja, 4,55%.",
+        "prediction": "Não",
+        "detail": "A soma dá 14,55%. A reserva cresceu 15%, porque os 4,55% contam sobre a cesta de R$ 4.400."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "0%. R$ 4.200 dividido por R$ 4.200 dá 1. O saldo compra uma cesta, como no começo. A tarifa levou todo o ganho.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-valor-tempo",
+    "source": "Comparar valores em datas diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 1]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 2.750 menos R$ 2.500 dá R$ 250. Isso é 10% de R$ 2.500. A essa taxa, as duas propostas valem o mesmo."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "10% de R$ 3.025 são R$ 302,50. R$ 3.025 mais R$ 302,50 dá R$ 3.327,50. Cada mês usa o valor do mês anterior como base.",
+        "prediction": "Sim",
+        "detail": "Em um mês, R$ 2.500 viram R$ 2.750. Ainda faltam R$ 275 para o valor de B."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 1.248,48. 2% de R$ 1.224 são R$ 24,48. R$ 1.224 mais R$ 24,48 dá R$ 1.248,48. Na mesma data, dá para comparar os dois.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-digital",
+    "source": "Ofertas, pressão e proteção dos dados",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Interromper · Não enviar dados. Verificar · Canal independente. Registrar · Guardar evidências."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O extrato mostra se houve Pix. A “conta segura” é do golpista, e o dinheiro que vai para lá quase nunca volta.",
+        "prediction": "Não serve",
+        "detail": "O número pode ser do golpista. O certo está na página do banco."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ligar no número oficial do banco. Nome, CPF e números do cartão podem vazar. Eles não provam quem mandou a mensagem.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-prova",
+    "source": "Como pensar e conferir suas respostas",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Aposta · A casa fica com uma parte. Pirâmide · Vive de gente nova. Crédito fácil · Juros altos no contrato."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "10% de R$ 200 são R$ 20 por mês. Doze vezes R$ 20 dá R$ 240. Quem aposta mais vezes chega mais perto dessa média.",
+        "prediction": "Não tem",
+        "detail": "Cada aposta começa do zero. Em média, a casa fica com R$ 10 de cada R$ 100."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "243 pessoas. 3, 9, 27, 81, 243. O grupo teria de crescer sem parar, e isso é impossível. Por isso a pirâmide sempre quebra. Montar uma é crime.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-01",
+    "source": "Instituições e supervisão",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Supervisão · Fiscaliza o setor. Oferta · Atende o cliente. Contratação · Decisão do cliente."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O Banco Central cuida dos bancos e das financeiras. A CVM cuida do mercado de ações e de fundos. Nenhum dos dois vende aplicação.",
+        "prediction": "Pode",
+        "detail": "O fiscal confere as regras. Escolher o produto continua sendo do cliente."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Júlio, depois de se informar. O alerta é um aviso para investigar. Quem conhece a meta e o prazo é Júlio.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-02",
+    "source": "A referência de uma regra",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Maior taxa primeiro · Corta os juros mais caros. Menor dívida primeiro · Acaba logo com uma cobrança. Só o mínimo · A dívida quase não diminui."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 580,72 menos R$ 383,85 dá R$ 196,87. O mesmo dinheiro evita mais juros na dívida de maior taxa.",
+        "prediction": "Sim",
+        "detail": "Os dois acabam no mês 4. O que muda é o total de juros."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 56. R$ 64 menos R$ 8 dá R$ 56. Os R$ 8 são os juros que ele evitaria na dívida de 1%.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-03",
+    "source": "Acesso e crédito do rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[3, 4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 2.000 mais R$ 600 dá R$ 2.600. Com R$ 100 de rendimento, chega a R$ 2.700. Só essa última parte é ganho."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[5, 7]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 200 são 10% de R$ 2.000. O depósito aumenta o saldo, mas não é rendimento.",
+        "prediction": "Não",
+        "detail": "O saldo subiu R$ 1.200, e só R$ 200 foram rendimento. O resto foi depósito."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 140. R$ 440 menos R$ 300 dá R$ 140. Com menos dinheiro novo, uma parte maior da alta seria rendimento.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-04",
+    "source": "Selic, Prefixado e IPCA+",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Regra contratada · Inflação e taxa real. Cotação · Preço para vender. Prazo · Tempo restante."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A inflação soma no valor do título, mas a cotação também muda com os juros do mercado. Em alguns dias, ela fica abaixo da compra.",
+        "prediction": "Não",
+        "detail": "A regra é IPCA mais uma taxa. O preço de hoje é o da recompra, de R$ 4.720."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ganho de R$ 150. R$ 5.150 menos R$ 5.000 dá R$ 150, antes de imposto e custos. Amanhã a cotação pode mudar de novo.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-05",
+    "source": "Educa+ e RendA+",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Amortização · Devolve o capital. Rendimento · Ganho da aplicação. Duração · Limite dos pagamentos."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 201 mil menos R$ 72 mil dá R$ 129 mil. Essa parte veio do rendimento. Por isso, começar cedo pesa mais do que guardar muito depois.",
+        "prediction": "Não",
+        "detail": "Os primeiros depósitos rendem por mais anos. Os juros deles também rendem."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 84. R$ 500 menos R$ 416 dá R$ 84. A cada mês sobra menos capital aplicado, então ele rende menos.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-06",
+    "source": "Tesouro Reserva e condições próprias",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Rentabilidade · Regra de atualização. Acesso · Condições de resgate. Custos · Despesas incidentes."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A taxa diz quanto rende. O dia em que o dinheiro cai está no regulamento. Resgate na hora ainda pode ter horário limite.",
+        "prediction": "Nem sempre",
+        "detail": "Rendimento e data de resgate são informações separadas."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Na segunda-feira. Depois das 17h, o dinheiro só cai no dia útil seguinte. Chega no dia do aluguel, sem nenhuma folga.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-07",
+    "source": "LCI e LCA",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "LCI · Crédito imobiliário. LCA · Crédito do agro. Emissor · Responde pela dívida."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A LCI ajuda a financiar imóveis, e a LCA, o agronegócio. O prazo e a instituição que paga estão no documento de cada título.",
+        "prediction": "Não vira",
+        "detail": "Quem compra empresta dinheiro ao banco. O banco usa esse dinheiro no crédito imobiliário."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "As duas. 190 e 270 dias vêm antes de 300. Com o prazo resolvido, falta comparar quem paga, os custos e os riscos.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-08",
+    "source": "RDC, RDB e mecanismos de proteção",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "FGC · Instituições associadas. FGCoop · Sistema cooperativo. Sem os dois · Não é depósito coberto."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O FGC cobre depósitos em bancos associados. O FGCoop cobre depósitos em cooperativas associadas. Cada um tem as próprias regras.",
+        "prediction": "Não",
+        "detail": "A cooperativa associada tem outro fundo, o FGCoop."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ela deixa de existir. A cota é uma parte da carteira do fundo, não um depósito. Se os ativos perdem valor, a perda é de quem tem a cota.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-09",
+    "source": "Cobertura por produto e instituição",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "0,4% de R$ 300.000 são R$ 1.200. Quem tira só o que a reserva rende não mexe nela."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 300.000 dividido por R$ 1.800 dá quase 167 meses, ou cerca de 14 anos. O rendimento faz o dinheiro durar uns 9 anos a mais.",
+        "prediction": "Não",
+        "detail": "Dura 17 anos e 9 meses. Falta pouco mais de dois anos."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 240. R$ 1.200 menos R$ 960 dá R$ 240. A reserva diminui devagar e dura muitos anos.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-10",
+    "source": "FII e Fiagro",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Histórico · Valor observado. Projeção · Valor estimado. Custo · Valor desembolsado."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O pagamento depende do que o fundo recebe em cada mês. Um aluguel atrasado ou um imóvel vazio já muda o valor.",
+        "prediction": "Não vale",
+        "detail": "Só o recibo mostra o que já caiu na conta."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Como previsão. R$ 0,70 é o que se espera. Em abril o fundo pagou R$ 0,62, e o próximo valor ainda pode ser outro.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-11",
+    "source": "ETF, BDR e ativo representado",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Certificado · Negociado aqui. Ativo representado · Origem da exposição. Câmbio · Relação entre moedas."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O recibo segue a empresa que ele representa. O preço em reais também muda com o dólar.",
+        "prediction": "Pode",
+        "detail": "O preço do recibo segue a empresa que ele representa."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O efeito no BDR dessa empresa. Cada BDR segue a empresa que ele representa. A outra é de outro setor e pode nem sentir.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-autoral-distincao-12",
+    "source": "Preço, distribuição e resultado",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Resultado · Desempenho da empresa. Distribuição · Repasse aos sócios. Cotação · Preço de negociação."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O repasse sai do lucro e precisa ser aprovado. Se o lucro cai, ou se a empresa guarda o dinheiro, o valor muda.",
+        "prediction": "Não precisa",
+        "detail": "Uma parte pode ficar na empresa. O repasse precisa ser aprovado."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 105,00. 300 vezes R$ 0,35 dá R$ 105. O próximo repasse pode ser outro, ou pode não haver nenhum.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-regra-poupanca",
+    "source": "Poupança: cenário, referência e período",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 6]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Em seis meses, 1,005 multiplicado seis vezes dá cerca de 1,0304, ou 3,04%. Só somar daria 3%."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 12]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "1,004 multiplicado doze vezes dá cerca de 1,0491, ou 4,91% no ano. Só no mesmo prazo dá para comparar as duas.",
+        "prediction": "Não",
+        "detail": "A divisão dá cerca de 0,51%. Com juros sobre juros, 0,5% ao mês já chega lá."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "19,56%. 1,015 multiplicado doze vezes dá cerca de 1,1956. Cada mês calcula os juros sobre um valor que já cresceu.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-regra-fgc",
+    "source": "FGC: somar créditos e considerar os limites",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Dentro do limite · Continua no MEI. Até 20% acima · Deixa o MEI em janeiro. Mais de 20% acima · Perde o MEI desde o começo do ano."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 110 mil menos R$ 97,2 mil dá R$ 12,8 mil. Por isso, vale somar as vendas todo mês, e não só em dezembro.",
+        "prediction": "Não perde",
+        "detail": "Até 20% acima do limite, a mudança só vale no ano seguinte."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Acabou em janeiro de 2026. Júlio passou R$ 1.500, e 20% de R$ 40.500 são R$ 8.100. Ele ficou na primeira faixa.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-experiencia-orcamento",
+    "source": "O dinheiro tem um lugar",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [
+          [1, 2],
+          [1, 3],
+          [1, 4],
+          [1, 5],
+          [1, 6],
+          [1, 7],
+          [2, 2],
+          [2, 3],
+          [2, 4],
+          [2, 5],
+          [2, 6],
+          [3, 2],
+          [3, 3],
+          [3, 4],
+          [3, 5],
+          [4, 2],
+          [4, 3]
+        ],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O plano reserva lazer e atinge a meta. Um aporte maior deixa menos para o mês."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [
+          [1, 4],
+          [1, 5],
+          [1, 6],
+          [1, 7],
+          [2, 4],
+          [2, 5],
+          [2, 6],
+          [2, 7],
+          [3, 4],
+          [3, 5],
+          [3, 6],
+          [3, 7],
+          [4, 4],
+          [4, 5],
+          [4, 6],
+          [4, 7],
+          [5, 4],
+          [5, 5],
+          [5, 6],
+          [6, 4],
+          [6, 5],
+          [7, 4]
+        ],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 5.400 menos R$ 1.200 dá R$ 4.200. R$ 4.200 dividido por 10 dá R$ 420. Com mais dinheiro guardado, sobra mais no mês.",
+        "prediction": "Não",
+        "detail": "R$ 375 por mês somam R$ 3.750. Com os R$ 600 guardados, chega só a R$ 4.350."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 320. R$ 2.880 dividido por 9 dá R$ 320. Com menos meses, cada aporte precisa ser maior.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-experiencia-juros",
+    "source": "Dois caminhos para o saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[2, 0, 1]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "PGBL · Desconto no imposto do ano. VGBL · Imposto só sobre o ganho. Tabela regressiva · O imposto cai com o tempo."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "No simplificado, o depósito no PGBL não diminui o imposto. Com o VGBL, Júlio não perde nada agora e paga menos no resgate.",
+        "prediction": "Não",
+        "detail": "O PGBL também diminuiu o imposto no ano do depósito."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 3.300. 27,5% de R$ 12.000 são R$ 3.300. No resgate, o plano paga imposto sobre tudo, então parte da conta só fica para depois.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-experiencia-cesta",
+    "source": "Dinheiro e preços em movimento",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[6, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O transporte tirou 2 pontos, que são 40% de 5. Os alimentos somaram 6 pontos, que são 60% de 10. 6 menos 2 dá 4."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[4, 4]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "0,40 vezes 20 dá 8. 8 menos 6 dá 2. Agora os alimentos puxam mais do que o transporte segura.",
+        "prediction": "Não",
+        "detail": "Com metade para cada um, a cesta subiria 2,5%. Para ficar igual, os alimentos pesam menos."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Alta de 6,4%. 0,65 vezes 12 dá 7,8. 0,35 vezes 4 dá 1,4. 7,8 menos 1,4 dá 6,4. As variações são as mesmas. Só o peso mudou.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-experiencia-liquidez",
+    "source": "O recurso chega a tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 3.200 são 80% de R$ 4.000. Faltam 20% além dos 60%, e isso pede 10 anos a mais. São 25 anos pagos."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 4]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "2% de R$ 5.000 são R$ 100. Esse aumento vale em todos os meses da aposentadoria.",
+        "prediction": "Não",
+        "detail": "São 15 anos além dos 20. 60% mais 30% dá 90% da média."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 3.600. Faltam R$ 300 por mês, e 12 vezes R$ 300 dá R$ 3.600. Uma reserva própria completa a aposentadoria.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-experiencia-ofertas",
+    "source": "O preço que aparece e o total",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Saldo devedor · O que falta pagar hoje. Troco · O dinheiro que sobra na mão. Novo prazo · O tempo começa de novo."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "As parcelas a mais somam R$ 6.000. R$ 6.000 menos R$ 3.500 dá R$ 2.500. Esse é o preço do troco.",
+        "prediction": "Não",
+        "detail": "A parcela é a mesma, mas são 20 meses a mais."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O total pago em cada empréstimo. Com o troco, Helena paga R$ 2.100 além do que recebeu. Pedir só o que precisa deixa a dívida menor.",
+        "investigation": 3
+      }
+    ]
+  },
+  {
+    "key": "olitef-realizador-avancado-experiencia-contratos",
+    "source": "Emprestar ou participar?",
+    "rounds": [
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Registrato · Mostra as dívidas no seu nome. Bloqueio no Meu INSS · Impede consignado novo no benefício. Contestação no banco · Pede a anulação do contrato."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O dinheiro separado volta para o banco quando o contrato é anulado. Júlio também guarda o número do atendimento e registra um boletim de ocorrência.",
+        "prediction": "Não pode",
+        "detail": "Quando o contrato é anulado, o dinheiro precisa voltar para o banco."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 440. 4 vezes R$ 110 dá R$ 440. Ela também pede o fim dos descontos e guarda a resposta do banco.",
+        "investigation": 3
+      }
+    ]
+  }
+]

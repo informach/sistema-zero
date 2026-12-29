@@ -1,0 +1,60 @@
+{
+  "source": "f711cebc9603e2173d819f2659dc47c2f22e3b42",
+  "blobs": {
+    "packages/core/src/studio/python-runtime-features.test.ts": "b173e0634a7b2f4c7efb64db96000db19ed8c214",
+    "packages/core/src/studio/python-runtime-features.ts": "370494e5266dd5cc75ba2fab5f7cb47bde2e32b7",
+    "packages/studio-runtime/runtime/python-playtest.generated.mjs": "666923b30c6d305109e2e1e202a1074926d086c8",
+    "packages/studio-runtime/runtime/scene3d-pro.generated.mjs": "b8717802ad63caf2803eafc36a8435f18967d8ec",
+    "packages/studio-runtime/runtime/validation-profile.json": "a24907f2509df92e8455cb0fef184e341cc325ec",
+    "packages/studio/scripts/build-python-runtime.ts": "e16b5667f88708ff5d0f18d5a5997ba74c4bf2a0",
+    "packages/studio/src/components/preview/PythonRuntimePreview.tsx": "18056d59dd38a3d3fac09fac231d8318d9f4bd79",
+    "packages/studio/src/runtime/python/controller.test.ts": "fc59c3f67363eaf3123e18a343059d76499aeec0",
+    "packages/studio/src/runtime/python/controller.ts": "3b360c032a69198ee5c34dfd346bc71b9c355ed8",
+    "packages/studio/src/runtime/python/frame.ts": "79ba3f556ecf3e021ac090ebd7dffe4ad76ed1ed",
+    "packages/studio/src/runtime/python/frameProtocol.ts": "8683a8e2c44604a46812faee8cbbfcdbe920c47a",
+    "packages/studio/src/runtime/python/provider.ts": "d96a3e34611c72219524904a178bddda83852b78",
+    "packages/studio/src/runtime/python/session.test.ts": "0eced1a33f2e14feb83b26aaed08ef5dbeb8a42b",
+    "packages/studio/src/runtime/python/session.ts": "f857ced396546a2ad597ebbacdaea324edf381a7",
+    "packages/studio/src/runtime/types.ts": "ec4a663cc5e88b030a5b4bd19ac9cc1f62735934",
+    "packages/studio/src/three/scene3dProRuntime.generated.ts": "c9ddd22442369210bf68ab9ab80c4b93dd8850a6",
+    "packages/studio/src/three/scene3dRuntime.generated.ts": "87e87bb46e375dfd593afa8daf64b0d4864ec0cd",
+    "packages/studio/e2e-runtime/fixtures/multiplayer-python-authoring/compile.ts": "14eaa5323a8d1ce0722473da9c01dff05274967d",
+    "packages/studio/e2e-runtime/fixtures/multiplayer-python-authoring/index.html": "2fe51425d3648b76ebbd7728030aa8c443e804f6",
+    "packages/studio/e2e-runtime/fixtures/multiplayer-python-authoring/main.ts": "dca1b05221105f71aadf73b1b0799f649b13a471",
+    "packages/studio/e2e-runtime/fixtures/multiplayer-python-authoring/program.ts": "17273eb2acf2317e7366a49b64d0f49fe9c330b8",
+    "packages/studio/e2e-runtime/fixtures/multiplayer-python-authoring/release.ts": "50b1d999a78d44323cbba82f832278618910e834",
+    "packages/studio/e2e-runtime/python-multiplayer-authoring.spec.ts": "763c9c4e1be4ab98acc344d3cfc578721d9f90db",
+    "packages/studio/playwright.python-multiplayer-authoring.config.ts": "3418b40ddb3f933f081ec7ee5329976b85af4bb3",
+    "packages/studio/src/runtime/python/multiplayer/admission.ts": "c554755019b1e6552278b0fa3c48a48058aabc11",
+    "packages/studio/src/runtime/python/multiplayer/frameBootstrap.test.ts": "dc8094caf0f0b41fc32be8a8cb2152fd45f290c9",
+    "packages/studio/src/runtime/python/multiplayer/frameBootstrap.ts": "9129ed0f86a10da2501bf8ececf0f2b30b3a0a97"
+  },
+  "state": "scoped-component-qualified; all MP30-38 globally open",
+  "runs": {
+    "nativeAndFullTypesAndProductionRuntime": 47538561382,
+    "finalStudioTypesAndActualBrowser": 47540227425,
+    "explicitConfigTypesAndGlobalBiome": 47540451267
+  },
+  "qualificationLimits": {
+    "fullCanonicalCIGreen": false,
+    "approvedProductCatalog": false,
+    "deployed": false,
+    "physicalPythonFrames": 1,
+    "kernelPlayers": 4,
+    "browser": "chromium",
+    "zeroRetries": true,
+    "fourAuthorGlyphColorsVerified": true,
+    "foreignControlsRefused": true,
+    "ownKeyboardOnly": true,
+    "pythonPoseMatchesKernel": true,
+    "workersAfterStop": 0,
+    "fourPhysicalPythonFramesVerified": false,
+    "allModesViaEditorVerified": false,
+    "hundredCyclesVerified": false
+  },
+  "pythonDistribution": {
+    "files": 129,
+    "sha256": "3bd761a7d37fad0100ad5ae598563517ba9970db0611d44bafc096f0edf00163",
+    "testOnlyReleaseSha256": "c4a8be08fe99c54da5fd44bae38d18df0f6bc415e38d2cb4b9be3e8557809071"
+  }
+}

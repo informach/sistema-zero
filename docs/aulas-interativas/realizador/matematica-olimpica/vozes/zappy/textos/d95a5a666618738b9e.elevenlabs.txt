@@ -1,0 +1,1 @@
+[engaging, conversational voice] Você vai do ponto (0, 0) ao (3, 2), andando só para a direita ou para cima. O cruzamento (1, 1) está fechado. Quantos caminhos sobram?

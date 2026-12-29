@@ -1,5 +1,6 @@
 import { PYTHON_PROGRAMMING_CODECS } from './blocks/catalog'
 import { describePythonCatalog } from './blocks/selection'
+import { PYTHON_MULTIPLAYER_CODECS } from './extensions/multiplayer/catalog'
 import { PYTHON_PGZERO_CODECS } from './extensions/pgzero/catalog'
 import { PYTHON_PYGAME_CODECS } from './extensions/pygame/catalog'
 import { PYTHON_RAYLIB_2D_CODECS } from './extensions/raylib2d/catalog'
@@ -13,6 +14,7 @@ const CATALOG = describePythonCatalog([
   ...PYTHON_PYGAME_CODECS,
   ...PYTHON_RAYLIB_2D_CODECS,
   ...PYTHON_RAYLIB_3D_CODECS,
+  ...PYTHON_MULTIPLAYER_CODECS,
   ...PYTHON_PROGRAMMING_CODECS,
 ])
 /** What an author can pick: hidden codecs are the other shape of a visible block. */
@@ -22,6 +24,22 @@ const blocks = new Map(CATALOG.map((entry) => [entry.id, entry]))
 
 export function isPythonCourseBlock(id: string): boolean {
   return blocks.has(id)
+}
+
+/**
+ * The Multiplayer companion (MP-30): earned Multiplayer blocks still grant the companion, like any
+ * extension (the blocks decide), but only next to an engine, behind the Multiplayer gate (the
+ * team's lab or the child's rooms) and the release. On their own they open nothing.
+ */
+const MULTIPLAYER_OWNER = 'multiplayer'
+
+/**
+ * Whether an earned block opens free Python creation: a programming or engine block. A Multiplayer
+ * block earned in a lesson or a library never does (adequação Família/Kids/Escola, MP-30).
+ */
+export function opensPythonCreation(id: string): boolean {
+  const block = blocks.get(id)
+  return block !== undefined && block.owner !== MULTIPLAYER_OWNER
 }
 
 /** An extension follows an earned block's declared owner, never its name or a JS equivalent. */

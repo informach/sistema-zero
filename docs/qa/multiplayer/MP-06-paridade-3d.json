@@ -1,0 +1,52 @@
+{
+  "dimension": "3d",
+  "scenario": "race",
+  "kernelHash": "6487fb4218924df0dc734a255ccbb3228174079789b20e7704e577afa67999de",
+  "rulesHash": "cde4de9a0847a1a97f6c1ae3688935d80e4cacf5d129bf338562205c1ae4ae40",
+  "ticks": 10000,
+  "hosts": ["bun", "chromium", "firefox", "webkit", "wasmtime"],
+  "traceHash": "9c49a52da47ddbd333d4b6d5c0cbc52954733aa401b02421339319634b236280",
+  "checkpointHashes": [
+    "1bdb2621b900f016bbca0d4a1860d0a607eafab87fd3b4fc8f3f097da0005bec",
+    "f4e9f3b94e6bd87ad84375837df3add9e240734e9aa4644602d838653c9b1923",
+    "e852bcb8148b5e1f1dae6402356633ecd9fe680f4de42918e08caac127fbf556",
+    "b2e0d54ed3a49e27be13e3f5a8fbfb9fef92e1d2ac590987ec85d7cbdb6195e4"
+  ],
+  "measurements": {
+    "bun": {
+      "elapsedMs": 13639.695099999999,
+      "ticks": 10000,
+      "tickP95Ms": 1.8960000000006403,
+      "runtimeVersion": "1.3.11"
+    },
+    "chromium": {
+      "elapsedMs": 15872.800000011921,
+      "ticks": 10000,
+      "tickP95Ms": 2.099999964237213,
+      "runtimeVersion": "159.0.8154.6"
+    },
+    "firefox": {
+      "elapsedMs": 12801,
+      "ticks": 10000,
+      "tickP95Ms": 2,
+      "runtimeVersion": "159.0"
+    },
+    "webkit": {
+      "elapsedMs": 156986,
+      "ticks": 10000,
+      "tickP95Ms": 2,
+      "runtimeVersion": "27.2"
+    },
+    "wasmtime": {
+      "ticks": 10000,
+      "elapsedMs": 6615.862000035122,
+      "tickP95Ms": 0.8938999962992966,
+      "maxTickFuel": 6063777,
+      "memoryBytes": 33554432,
+      "memoryLocked": true,
+      "fuelTrapped": true,
+      "wasmtime": "51.0.0",
+      "python": "3.13.17"
+    }
+  }
+}

@@ -123,7 +123,6 @@ if (new URLSearchParams(location.search).has('light')) {
       '  fases: fases.lista.length,',
       '  primeira,',
       '})',
-      'saida.dataset.cor = getComputedStyle(saida).color',
       '',
     ].join('\n'),
   }

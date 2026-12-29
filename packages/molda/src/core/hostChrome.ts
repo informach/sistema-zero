@@ -9,6 +9,8 @@
  * obrigatórios com `| null`, para quem monta o objeto não esquecer nenhum em silêncio.
  */
 
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
+
 export interface MoldaHostChromeMenu {
   /** Menu escondido = `aria-pressed` do botão. */
   hidden: boolean
@@ -48,9 +50,26 @@ export interface MoldaHostChromeAccount {
   label: string
 }
 
+/** O "Me ajuda" da Faísca (16/12/2026): o link para a página de ajuda do host. Só DADOS. */
+export interface MoldaHostChromeAskHelp {
+  href: string
+  label: string
+  /** Clique simples: a navegação do host, sem recarregar (Ctrl/Cmd/do meio ficam com o navegador). */
+  onNavigate?: () => void
+}
+
 export interface MoldaHostChrome {
+  /** Opcional (16/12/2026): hosts antigos não o mandam; ausente ou `null` = sem "Me ajuda". */
+  askHelp?: MoldaHostChromeAskHelp | null
   menu: MoldaHostChromeMenu | null
   status: MoldaHostChromeStatus | null
   back: MoldaHostChromeBack | null
   account: MoldaHostChromeAccount | null
+  /**
+   * A moldura do Família (17/12/2026): só a conta adulta do Família manda. Presente, a oficina
+   * (e o editor clássico de céu e textura) veste o cabeçalho marinho, a barra branca e o rodapé
+   * de `@sistemazero/ui/editor-frame`; ausente ou `null`, a barra de sempre (Kids, aulas,
+   * playground). Opcional: hosts antigos não o mandam.
+   */
+  frame?: EditorFrameInfo | null
 }

@@ -1,0 +1,1 @@
+CREATE INDEX "studio_hosting_interval_snapshot_idx" ON "members"."studio_hosting_intervals" USING btree ("profile_id","account_id","source_kind","source_id","source_version");

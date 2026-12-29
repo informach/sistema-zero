@@ -1,0 +1,1 @@
+[engaging, conversational voice] Numa planilha, a célula B2 tem a fórmula é igual a 3 * A2 mais 8 e mostra 50. Que número está na célula A2?

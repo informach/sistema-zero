@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um entregador vai do ponto (1, 2) ao (4, 6) andando só na horizontal e na vertical. Quantos quarteirões ele anda no caminho mais curto?

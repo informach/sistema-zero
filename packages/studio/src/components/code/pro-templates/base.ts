@@ -6,7 +6,7 @@ import {
 import type { ProjectTree } from '#core'
 
 // Versões PINADAS (em sincronia com WEB_CONTAINER_PACKAGE_DEPENDENCIES).
-const VITE = '8.1.6'
+const VITE = '8.1.7'
 const TYPESCRIPT = '5.9.3'
 const PLUGIN_REACT = '6.0.2'
 const REACT = '19.2.0'

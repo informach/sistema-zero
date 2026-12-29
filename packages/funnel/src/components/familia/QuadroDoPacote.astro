@@ -1,0 +1,62 @@
+---
+// O quadro do pacote da família: o MESMO nas duas portas (proposta Família: "o quadro do pacote e
+// o preço são idênticos nas duas"). Só os links mudam, pela porta (atribuição).
+import type { FamilyPackagePlan } from '@sistemazero/core/family-commerce'
+import { QUADRO_DO_PACOTE } from '../../content/familia-portas'
+
+interface Props {
+  links: Readonly<Record<FamilyPackagePlan, string>>
+}
+const { links } = Astro.props
+const q = QUADRO_DO_PACOTE
+---
+
+<section
+  id="pacote"
+  aria-labelledby="pacote-titulo"
+  class="scroll-mt-6 rounded-3xl border border-line bg-card p-6 sm:p-10"
+  data-quadro-do-pacote
+>
+  <h2 id="pacote-titulo" class="text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
+    {q.titulo}
+  </h2>
+  <p class="mt-2 max-w-2xl leading-relaxed text-muted">{q.texto}</p>
+  <div class="mt-6 grid gap-4 md:grid-cols-2">
+    {
+      q.planos.map((plano) => (
+        <div class="flex flex-col gap-3 rounded-2xl border border-line p-5">
+          <h3 class="text-lg font-bold text-ink">{plano.nome}</h3>
+          <p class="text-ink">
+            <span class="text-4xl font-extrabold">{plano.preco}</span>{' '}
+            <span class="text-muted">{plano.periodo}</span>
+          </p>
+          <p class="text-sm leading-relaxed text-muted">{plano.nota}</p>
+          <a
+            class="btn btn-primary mt-auto self-start"
+            href={links[plano.plano]}
+            data-analytics-id={`familia-assinar-${plano.plano}`}
+          >
+            {plano.botao}
+          </a>
+        </div>
+      ))
+    }
+  </div>
+  <p class="mt-6 font-semibold text-ink">{q.quem}</p>
+  <ul class="mt-3 grid gap-2 text-ink">
+    {
+      q.inclui.map((item) => (
+        <li class="flex gap-2 leading-relaxed">
+          <span aria-hidden="true">✓</span>
+          <span>{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-6 grid gap-2 text-sm leading-relaxed text-muted">
+    <p>{q.extras}</p>
+    <p>{q.credito}</p>
+    <p>{q.aParte}</p>
+    <p>{q.arrependimento}</p>
+  </div>
+</section>

@@ -17,6 +17,7 @@ import {
   type PintaCloudSnapshot,
   pintaCausalGzipHash,
 } from './pinta-causal-cloud'
+import { pintaCausalRetryDelay } from './pinta-causal-retry'
 
 /** A 404 is a compatibility signal only before the account has used the new protocol. */
 type PintaCausalLocalPort = NativeCausalPort<PintaWorkshopAsset>
@@ -167,6 +168,69 @@ export function decodeCausalEntry(
   return asset
 }
 
+// Sobreponha só a rede. O arquivo grande viaja sozinho e a descompressão continua
+// em ordem, sob o mesmo limite total da galeria, inclusive na recuperação de edições.
+const MAX_BATCH_BYTES = 4 * 1024 * 1024
+const MAX_BATCH_ITEMS = 3
+type RemoteEntry = PintaCloudSnapshot['entries'][number]
+
+async function* downloadedEntries(
+  entries: RemoteEntry[],
+  cloud: Pick<PintaCausalCloud, 'download'>,
+  epoch: string,
+  owner: AbortSignal,
+) {
+  const stop = new AbortController()
+  const signal = AbortSignal.any([owner, stop.signal])
+  let retried = false
+  async function download(entry: RemoteEntry) {
+    try {
+      return await cloud.download(entry, epoch, signal)
+    } catch (error) {
+      // Uma única nova leitura por captura. Uma pausa explícita, mudança de versão,
+      // revogação ou falha persistente continua a cargo da fila.
+      if (
+        retried ||
+        !(error instanceof PintaCausalRequestError) ||
+        error.status !== 503 ||
+        error.reason !== 'unavailable' ||
+        error.retryAfterMs !== undefined
+      )
+        throw error
+      const delay = pintaCausalRetryDelay(error, 1)
+      if (delay === null) throw error
+      retried = true
+      await awaitWithSignal(
+        () => new Promise<void>((resolve) => setTimeout(resolve, delay)),
+        signal,
+      )
+      signal.throwIfAborted()
+      return cloud.download(entry, epoch, signal)
+    }
+  }
+  try {
+    for (let start = 0; start < entries.length; ) {
+      signal.throwIfAborted()
+      const batch: RemoteEntry[] = []
+      let total = 0
+      while (start < entries.length && batch.length < MAX_BATCH_ITEMS) {
+        const entry = entries[start]!
+        if (batch.length && total + entry.bytes > MAX_BATCH_BYTES) break
+        total += entry.bytes
+        batch.push(entry)
+        start++
+      }
+      const data = await Promise.all(batch.map(download))
+      for (const [i, entry] of batch.entries()) {
+        signal.throwIfAborted()
+        yield { entry, bytes: data[i]! }
+      }
+    }
+  } finally {
+    stop.abort()
+  }
+}
+
 /** The input represents every visible ID at the same server epoch. */
 export async function pullPintaCausalSnapshot(options: {
   reader?: number
@@ -231,9 +295,7 @@ export async function pullPintaCausalSnapshot(options: {
     return false
   const staged = new Map<string, PintaWorkshopAsset>()
   const budget = { remaining: MAX_BACKUP_FILE_BYTES }
-  for (const entry of changed) {
-    signal.throwIfAborted()
-    const bytes = await cloud.download(entry, snapshot.epoch, signal)
+  for await (const { entry, bytes } of downloadedEntries(changed, cloud, snapshot.epoch, signal)) {
     const json = await readPintaCausalJson(bytes, signal, budget)
     const asset = decodeCausalEntry(json, entry, local.decodeCandidate)
     if (!asset) return false

@@ -165,6 +165,35 @@ describe('POST /messaging/webhooks/sendgrid — assinatura + anti-replay', () =>
 })
 
 describe('POST /messaging/webhooks/evolution', () => {
+  it('ignora leituras recebidas pelo aparelho e processa o envio do mesmo lote', async () => {
+    const ctx = buildApp()
+    const msg = seedSent(ctx, 'whatsapp', 'saida', { phone: '5511999999999' })
+    const res = await ctx.app.handle(
+      postJson('/messaging/webhooks/evolution', {
+        event: 'messages.update',
+        data: [
+          { key: { id: 'entrada', fromMe: false }, status: 'READ' },
+          { keyId: 'outra-entrada', fromMe: false, update: { status: 4 } },
+          { keyId: 'saida', fromMe: true, status: 'DELIVERY_ACK' },
+        ],
+      }),
+    )
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ ok: true, processed: 1 })
+    expect(ctx.messages.store.get(msg.id)?.status).toBe('DELIVERED')
+  })
+
+  it('pede nova tentativa para o envio da instância ainda sem registro', async () => {
+    const ctx = buildApp()
+    const res = await ctx.app.handle(
+      postJson('/messaging/webhooks/evolution', {
+        event: 'messages.update',
+        data: { key: { id: 'em-transito', fromMe: true }, status: 'READ' },
+      }),
+    )
+    expect(res.status).toBe(503)
+  })
+
   it('messages.update DELIVERY_ACK → DELIVERED; depois READ → READ', async () => {
     const ctx = buildApp()
     const msg = seedSent(ctx, 'whatsapp', 'wamid-1', { phone: '5511999999999' })

@@ -1,0 +1,449 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1695,
+      "y": 216,
+      "escala": 0.94,
+      "de": {
+        "fala": "Eu quero",
+        "offset": -0.35,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-palquinho",
+      "id": "teatro",
+      "x": 420,
+      "y": 94,
+      "escala": 1,
+      "de": "teatro de bolso",
+      "ate": "Então a gente"
+    },
+    {
+      "arte": "clube-lagoa",
+      "id": "teatro-fundo",
+      "x": 536,
+      "y": 170,
+      "escala": 0.885,
+      "de": "teatro de bolso",
+      "ate": "Então a gente"
+    },
+    {
+      "arte": "clube-sapo",
+      "id": "inicio",
+      "x": 648,
+      "y": 317,
+      "escala": 0.87,
+      "de": "teatro de bolso",
+      "ate": "Então a gente",
+      "mover": [
+        {
+          "em": "sapo pulando",
+          "x": 1057,
+          "y": 317,
+          "duracao": 0.88,
+          "arco": 132
+        },
+        {
+          "em": {
+            "fala": "Parece muita coisa",
+            "offset": 0.37,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 648,
+          "y": 317,
+          "duracao": 0.88,
+          "arco": 132
+        }
+      ]
+    },
+    {
+      "arte": "clube-parte-onde",
+      "id": "lugar",
+      "x": 568,
+      "y": 308,
+      "escala": 1.41,
+      "de": "Então a gente",
+      "ate": "É como arrumar"
+    },
+    {
+      "arte": "clube-parte-como",
+      "id": "movimento",
+      "x": 996,
+      "y": 308,
+      "escala": 1.41,
+      "de": "Então a gente",
+      "ate": "É como arrumar"
+    },
+    {
+      "arte": "clube-mochila",
+      "id": "mochila",
+      "x": 777,
+      "y": 327,
+      "escala": 1.56,
+      "de": "É como arrumar",
+      "ate": "A primeira parte"
+    },
+    {
+      "arte": "clube-estojo",
+      "id": "estojo",
+      "x": 504,
+      "y": 203,
+      "escala": 1.34,
+      "de": "É como arrumar",
+      "ate": "A primeira parte",
+      "mover": [
+        {
+          "em": "primeiro o estojo",
+          "x": 860,
+          "y": 530,
+          "duracao": 0.76,
+          "arco": 84
+        }
+      ]
+    },
+    {
+      "arte": "clube-caderno",
+      "id": "caderno",
+      "x": 1211,
+      "y": 126,
+      "escala": 1.29,
+      "de": "É como arrumar",
+      "ate": "A primeira parte",
+      "mover": [
+        {
+          "em": "depois o caderno",
+          "x": 875,
+          "y": 389,
+          "duracao": 0.85,
+          "arco": 41
+        }
+      ]
+    },
+    {
+      "arte": "clube-bolso",
+      "id": "bolso",
+      "x": 777,
+      "y": 489,
+      "escala": 1.56,
+      "de": "É como arrumar",
+      "ate": "A primeira parte"
+    },
+    {
+      "arte": "clube-lagoa",
+      "id": "opcao-lagoa",
+      "x": 485,
+      "y": 362,
+      "escala": 0.47,
+      "de": "A primeira parte",
+      "ate": "A segunda parte"
+    },
+    {
+      "arte": "clube-neve",
+      "id": "opcao-neve",
+      "x": 1001,
+      "y": 362,
+      "escala": 0.47,
+      "de": "A primeira parte",
+      "ate": "A segunda parte"
+    },
+    {
+      "arte": "clube-parte-onde",
+      "id": "resposta",
+      "x": 582,
+      "y": 598,
+      "escala": 1.03,
+      "de": {
+        "fala": "Na lagoa A segunda",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A segunda parte"
+    },
+    {
+      "arte": "clube-palquinho",
+      "id": "palco",
+      "x": 420,
+      "y": 94,
+      "escala": 1,
+      "de": "A segunda parte",
+      "ate": "Agora a Debinha"
+    },
+    {
+      "arte": "clube-parte-como",
+      "id": "como-pula",
+      "x": 818,
+      "y": 735,
+      "escala": 1,
+      "de": "A segunda parte",
+      "ate": "Agora a Debinha"
+    },
+    {
+      "arte": "clube-sapo",
+      "id": "pulo",
+      "x": 648,
+      "y": 439,
+      "escala": 0.87,
+      "de": "A segunda parte",
+      "ate": "Agora a Debinha",
+      "mover": [
+        {
+          "em": {
+            "fala": "Isso ele pula",
+            "offset": 0.39,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1057,
+          "y": 439,
+          "duracao": 0.88,
+          "arco": 156
+        }
+      ]
+    },
+    {
+      "arte": "clube-palquinho",
+      "id": "completo",
+      "x": 420,
+      "y": 94,
+      "escala": 1,
+      "de": "Agora a Debinha"
+    },
+    {
+      "arte": "clube-lagoa",
+      "id": "completo-fundo",
+      "x": 536,
+      "y": 170,
+      "escala": 0.885,
+      "de": "Agora a Debinha"
+    },
+    {
+      "arte": "clube-parte-onde",
+      "id": "juntos-lugar",
+      "x": 644,
+      "y": 730,
+      "escala": 1.09,
+      "de": "Agora a Debinha"
+    },
+    {
+      "arte": "clube-parte-como",
+      "id": "juntos-mov",
+      "x": 1019,
+      "y": 730,
+      "escala": 1.09,
+      "de": "Agora a Debinha"
+    },
+    {
+      "arte": "clube-sapo",
+      "id": "pulo-lagoa",
+      "x": 1057,
+      "y": 317,
+      "escala": 0.87,
+      "de": "Agora a Debinha",
+      "mover": [
+        {
+          "em": "junta as duas partes",
+          "x": 648,
+          "y": 317,
+          "duracao": 0.88,
+          "arco": 132
+        },
+        {
+          "em": "a cena ganha vida",
+          "x": 1057,
+          "y": 317,
+          "duracao": 0.88,
+          "arco": 132
+        },
+        {
+          "em": {
+            "fala": "Quando uma ideia",
+            "offset": 1.16,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 648,
+          "y": 317,
+          "duracao": 0.88,
+          "arco": 132
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "teatro de bolso",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "mochila",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 960,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "É como arrumar",
+      "ate": "A primeira parte",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "completo",
+      "plano": "conjunto",
+      "zoom": 1.12,
+      "centroX": 957,
+      "centroY": 491,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o lugar e o movimento",
+      "ate": "Quando uma ideia",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Parece muita coisa",
+      "pose": "pensar",
+      "segundos": 1.82
+    },
+    {
+      "ator": "helena",
+      "em": "na lagoa ou na neve",
+      "pose": "escuta",
+      "segundos": 2.13,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "o pulo do sapo junto com a Debinha",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pulo-com-a-mao",
+      "segundos": 2.52,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "o pulo do sapo junto com a Debinha",
+      "pose": "escuta",
+      "segundos": 2.48,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "a cena ganha vida",
+      "pose": "comemorar",
+      "segundos": 1.57
+    },
+    {
+      "ator": "helena",
+      "em": "Quando uma ideia",
+      "pose": "apresentar",
+      "segundos": 2.07
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Antecipar o resultado no palco.",
+      "ilustracao": "teatro"
+    },
+    {
+      "acao": "Separar uma tarefa conhecida em duas ações.",
+      "ilustracao": "mochila"
+    },
+    {
+      "acao": "Comparar dois cenários.",
+      "ilustracao": "opcao-lagoa"
+    },
+    {
+      "acao": "Imitar um salto com a mão antes de ver o resultado.",
+      "ilustracao": "pulo"
+    },
+    {
+      "acao": "Juntar o movimento à paisagem escolhida.",
+      "ilustracao": "pulo-lagoa"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Eu quero um sapo pulando na lagoa!",
+      "tomada": "fala-debinha-exp-comp-6",
+      "retiming": [
+        [0, 0],
+        [0.16, 0.18],
+        [0.24, 0.53],
+        [0.86, 0.55],
+        [0.89, 0.69],
+        [0.92, 0.81],
+        [0.97, 1.02],
+        [1.03, 1.17],
+        [1.08, 1.28],
+        [1.11, 1.42],
+        [1.14, 1.65],
+        [1.18, 1.78],
+        [2.22, 1.8],
+        [2.33, 1.98],
+        [2.56, 2.09],
+        [2.64, 2.17],
+        [2.68, 2.44],
+        [2.7, 2.7],
+        [3.04, 3.04]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "e84c4bf45a57bb2749b8473e04cc8889ab907c220e5a6a7dc0166bd34a4aa112",
+    "tempos": [[29.57, 29.57], [30.02, 30.23], [30.1, 30.95], [30.53, 31.06], [31.49, 31.49]]
+  }
+}

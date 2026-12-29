@@ -1,0 +1,162 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-05-formas",
+  "title": "A forma continua quando gira",
+  "blocks": [
+    {
+      "key": "video-5-ideia",
+      "plannedVideo": "Título: Contar os lados com o dedo\n\nFala integral e direção visual no roteiro 05-formas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-5-exemplo",
+      "plannedVideo": "Título: Girou e continua quadrado\n\nFala integral e direção visual no roteiro 05-formas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a gente conta os lados e os cantos, passando o dedo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em cada lado do triângulo. Vamos contar!",
+                "hints": [
+                  "Toque em cada lado reto do triângulo. Conte junto.",
+                  "Depois de contar, aperte Girar.",
+                  "Girar não muda os lados. Se quiser, conte de novo."
+                ],
+                "config": {
+                  "mechanic": "aula_gira",
+                  "momento": 1,
+                  "pontos": [[60, 320], [366, 320], [150, 70]],
+                  "cartas": [2, 3, 4]
+                },
+                "solution": {
+                  "mechanic": "aula_gira",
+                  "lados": 3,
+                  "explanation": "Girou e continua com três lados. Ainda é um triângulo!"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a ponta mudou de lugar, mas a forma continua a mesma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em todos os triângulos, até os que viraram.",
+                "hints": [
+                  "Conte os lados de cada figura. Triângulo tem três.",
+                  "Ponta para cima, para baixo ou deitado: todos têm três lados."
+                ],
+                "config": {
+                  "mechanic": "aula_gira",
+                  "momento": 2,
+                  "figuras": [
+                    {
+                      "forma": "triangulo",
+                      "nome": "triângulo de ponta para cima",
+                      "cor": "laranja",
+                      "pontos": [[100, 14], [186, 166], [14, 166]]
+                    },
+                    {
+                      "forma": "quadrado",
+                      "nome": "quadrado girado",
+                      "cor": "azul",
+                      "pontos": [[100, 8], [184, 90], [100, 172], [16, 90]]
+                    },
+                    {
+                      "forma": "circulo",
+                      "nome": "círculo",
+                      "cor": "rosa"
+                    },
+                    {
+                      "forma": "retangulo",
+                      "nome": "retângulo",
+                      "cor": "ciano",
+                      "pontos": [[8, 44], [192, 44], [192, 136], [8, 136]]
+                    },
+                    {
+                      "forma": "triangulo",
+                      "nome": "triângulo deitado",
+                      "cor": "roxo",
+                      "pontos": [[22, 14], [22, 166], [190, 104]]
+                    },
+                    {
+                      "forma": "triangulo",
+                      "nome": "triângulo de ponta para baixo",
+                      "cor": "verde",
+                      "pontos": [[14, 20], [186, 20], [116, 170]]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_gira",
+                  "triangulos": [0, 4, 5],
+                  "explanation": "Você achou os três triângulos, até os que viraram! Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Contar os lados com o dedo",
+      "objective": "Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Girou e continua quadrado",
+      "objective": "Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

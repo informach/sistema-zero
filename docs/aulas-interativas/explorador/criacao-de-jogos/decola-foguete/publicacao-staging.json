@@ -1,0 +1,64 @@
+{
+  "data": "2026-12-28",
+  "curso": "decola-foguete",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "aula-1",
+      "revisaoPublicada": "a41f6ea371f8e0d164cfe5e759b58fc2d65dec3c2abd7ada4a4718907814514e",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 65,
+          "sha256Mp4": "f6a4ea6b0e412771e756b81f06146ffbb18cc1e11e4eddf970078b00acbcfe7d",
+          "sha256Capa": "a8b7a8bfec6212c6e90f97186a15cab647381d17aa4ef1b31adbf5a13f9982e4"
+        },
+        {
+          "parte": 2,
+          "segundos": 104,
+          "sha256Mp4": "b123fc96ee9af6c27876fab5989e77de0d37495a6c3b4395ad0f2c29712ca15d",
+          "sha256Capa": "8b358bcf0c816fd763bc58ac47252312551c980620d45b3ea61609f5dbe6224d"
+        },
+        {
+          "parte": 3,
+          "segundos": 87,
+          "sha256Mp4": "c0ce46612629d31c41b92a5dcdfba1fe2cc04e04fcbe0f30407ebf7094a2b02a",
+          "sha256Capa": "6c9d48ffd51a293affd5264965725733096b1f86ba82e9543d1ae62beb141a74"
+        },
+        {
+          "parte": 4,
+          "segundos": 103,
+          "sha256Mp4": "ac51a8e750cf188602141b7a073acb2e038dbdf28589fd17761ee6639040fb0a",
+          "sha256Capa": "e45905422bb6c9970c2a4d93657b40d35c89a92ec86626dce1f4e20b74fd5ee8"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "aula-2",
+      "revisaoPublicada": "6de74f01c44b9c90636c17e3c6975b30288173a5446635383cd7236ac3bfd245",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 138,
+          "sha256Mp4": "4fd5710e3d36f60e1efd14d6a0166dbc58d5f473d1ab6a94fdebe7d1c96ab06b",
+          "sha256Capa": "7f724a8c58db89d9032c35f4955e46d75bf558f6d652940a9f931c638a45c741"
+        },
+        {
+          "parte": 2,
+          "segundos": 113,
+          "sha256Mp4": "eccdf898a430c64c19e6ff715ff0839873777c9454c656cbefd75cc3004bb430",
+          "sha256Capa": "1331f084eeb6800f2c3fac085852310bc2bdab68ca69b8617b1103fdbd215d11"
+        },
+        {
+          "parte": 3,
+          "segundos": 111,
+          "sha256Mp4": "f05af9cd1f9badd498e181615ea65b7e630764e164629519ff947f1443b23059",
+          "sha256Capa": "d81ae07cb1db482ab7a605fa2ef215e990dbb03e9893b49cb4d7ebca81b73640"
+        }
+      ]
+    }
+  ]
+}

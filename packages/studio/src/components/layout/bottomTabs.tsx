@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Suspense, useMemo } from 'react'
-import { ErrorBoundary } from '#ui'
+import { Abrindo, ErrorBoundary } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { useProjectStore } from '../../state/projectStore'
 import { type BottomTab, resolveConsoleVisibility, useUIStore } from '../../state/uiStore'
@@ -21,10 +21,10 @@ const BOTTOM_TAB_LABELS: Record<Exclude<BottomTab, 'ai'>, string> = {
 
 const BOTTOM_TAB_ORDER: readonly Exclude<BottomTab, 'ai'>[] = ['console', 'terminal']
 
-function LoadingPane({ children }: { children: ReactNode }) {
+function LoadingPane({ children }: { children: string }) {
   return (
-    <div className="flex h-full items-center justify-center bg-sz-panel text-xs text-sz-fg-soft">
-      {children}
+    <div className="flex h-full items-center justify-center bg-sz-panel">
+      <Abrindo>{children}</Abrindo>
     </div>
   )
 }

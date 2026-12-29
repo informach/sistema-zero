@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-6",
+  "title": "Por cento: uma parte de cem",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Cem quadradinhos\n\nLer o sinal de por cento como uma parte de cem e ligar 100% ao inteiro, 50% à metade e 25% a uma de quatro partes iguais.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Dez por cento de desconto\n\nAchar 10% dividindo o todo em dez partes iguais e usar essa parte num desconto.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No painel da escola, a turma pintou o inteiro, a metade e uma de quatro partes. Toque num cartão e depois no grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque num cartão. Depois toque no número que combina com a parte pintada.",
+                "hints": [
+                  "O painel tem cem quadradinhos. Quantos cabem em cada parte?",
+                  "Junte os cinquenta com os vinte e cinco."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 11,
+                  "depois": "A turma pintou 50% e depois mais 25%. Quanto está pintado?",
+                  "leituras": [
+                    "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem. Cartões. Uma de quatro partes, O painel inteiro, A metade. Grupos. 25%, 50%, 100%.",
+                    "Cinquenta por cento em azul e mais vinte e cinco em laranja. Vinte e cinco, setenta e cinco ou cem por cento?"
+                  ],
+                  "figura": "pincel",
+                  "consulta": "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Uma de quatro partes", "O painel inteiro", "A metade"],
+                    "destinos": ["25%", "50%", "100%"],
+                    "figuras": ["painelQuarto", "painelTodo", "painelMeio"],
+                    "mudanca": {
+                      "consulta": "A turma pintou metade de azul e mais uma parte de laranja.",
+                      "figura": "painelSoma"
+                    }
+                  },
+                  "respostas": ["25%", "75%", "100%"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 11,
+                  "inicio": [0, 2, 1],
+                  "fim": 1,
+                  "ajuste": "O inteiro tem cem quadradinhos. A metade tem cinquenta. Confira os cartões.",
+                  "tente": "São cinquenta quadradinhos e mais vinte e cinco.",
+                  "explanation": "Cinquenta com vinte e cinco dão setenta e cinco quadradinhos de cem: 75%. Ainda faltam 25% para o painel inteiro."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O preço virou dez partes iguais, e dez por cento foi uma delas. Toque numa ficha para mudar de lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe para o desconto só os 10% do preço.",
+                "hints": [
+                  "Divida os 10 reais em dez partes iguais.",
+                  "Divida os 20 reais em dez partes iguais."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 12,
+                  "depois": "Outro jogo custa 20 reais, com 10% de desconto. Quanto sai do preço?",
+                  "leituras": [
+                    "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real. De um lado, Preço a pagar. Do outro, Desconto.",
+                    "Vinte reais em dez grupos iguais. Um grupo vale um real, dois reais ou dez reais?"
+                  ],
+                  "figura": "jogoDeMesa",
+                  "consulta": "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real.",
+                  "painel": {
+                    "tipo": "moedas",
+                    "total": 10,
+                    "lados": ["Preço a pagar", "Desconto"],
+                    "mudanca": {
+                      "consulta": "Outro jogo! Divida 20 reais em dez grupos. Quanto vale um grupo?",
+                      "figura": "vinteReais"
+                    }
+                  },
+                  "respostas": ["1 real", "2 reais", "10 reais"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 12,
+                  "inicio": [1],
+                  "fim": 1,
+                  "ajuste": "Dez por cento é uma de dez partes iguais, e não dez reais.",
+                  "tente": "O preço mudou. Reparta os 20 reais em dez partes iguais.",
+                  "explanation": "Vinte reais em dez partes iguais dão 2 reais em cada uma. O por cento é o mesmo, mas a parte depende do preço."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Cem quadradinhos",
+      "objective": "Ler o sinal de por cento como uma parte de cem e ligar 100% ao inteiro, 50% à metade e 25% a uma de quatro partes iguais.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Dez por cento de desconto",
+      "objective": "Achar 10% dividindo o todo em dez partes iguais e usar essa parte num desconto.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ligue cada parte ao sinal de por cento e calcule um desconto.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

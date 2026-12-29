@@ -1,0 +1,1392 @@
+[
+  {
+    "id": "geometria-plana-1",
+    "version": 1,
+    "title": "Ângulos que se encontram",
+    "skillId": "geometria-plana",
+    "objective": "Usar soma de ângulos em triângulos e polígonos, ângulos em paralelas e ângulos externos.",
+    "introduction": "Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°. Em retas paralelas cortadas por uma transversal, ângulos correspondentes são iguais. O ângulo externo de um triângulo é a soma dos dois internos não adjacentes.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "geometria-plana-1-1",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Num triângulo, dois ângulos medem 47° e 68°. Quanto mede o terceiro, em graus?",
+        "explanation": "180 − 47 − 68 = 65.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°.",
+          "Confira cada etapa. 180 − 47 − 68 = 65."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 65,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 115,
+            "feedback": "115 é a soma dos dois dados; o terceiro é 180 menos essa soma."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-1-2",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "A soma dos ângulos internos de um hexágono é:",
+        "explanation": "(6 − 2) × 180° = 720°.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°.",
+          "Confira cada etapa. (6 − 2) × 180° = 720°."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["720°", "1.080°", "540°"],
+        "answer": "720°",
+        "misconceptions": {
+          "540°": "540° é a soma para o pentágono. (6 − 2) × 180° = 720°.",
+          "1.080°": "1.080° é para o octógono. (6 − 2) × 180° = 720°."
+        }
+      },
+      {
+        "id": "geometria-plana-1-3",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Num triângulo isósceles, o ângulo do vértice (entre os lados iguais) mede 40°. Quanto mede cada ângulo da base, em graus?",
+        "explanation": "(180 − 40) ÷ 2 = 70.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°.",
+          "Confira cada etapa. (180 − 40) ÷ 2 = 70."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 70,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 140,
+            "feedback": "140 é a soma dos dois ângulos da base."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-1-4",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Um ângulo externo de um triângulo mede 110° e um dos ângulos internos não adjacentes mede 45°. O outro não adjacente mede:",
+        "explanation": "Externo = soma dos internos não adjacentes: 110 − 45 = 65.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°.",
+          "Confira cada etapa. Externo = soma dos internos não adjacentes: 110 − 45 = 65."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["65°", "35°", "70°"],
+        "answer": "65°",
+        "misconceptions": {
+          "70°": "70° seria o interno adjacente ao externo (180 − 110). Externo = soma dos internos não adjacentes: 110 − 45 = 65.",
+          "35°": "35° não fecha a soma 110. Externo = soma dos internos não adjacentes: 110 − 45 = 65."
+        }
+      },
+      {
+        "id": "geometria-plana-1-5",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Cada ângulo interno de um polígono regular mede 150°. Quantos lados ele tem?",
+        "explanation": "Externo = 30°; 360 ÷ 30 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°.",
+          "Confira cada etapa. Externo = 30°; 360 ÷ 30 = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 lados dariam ângulo interno de 144°."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-1-6",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Duas retas paralelas são cortadas por uma transversal. Se um dos ângulos formados mede 70°, os outros sete medem:",
+        "explanation": "Correspondentes e opostos pelo vértice são iguais; os suplementares dão 110°.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°.",
+          "Confira cada etapa. Correspondentes e opostos pelo vértice são iguais; os suplementares dão 110°."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["70°, 110° e 90°", "Todos 70°", "70° ou 110°"],
+        "answer": "70° ou 110°",
+        "misconceptions": {
+          "Todos 70°": "Os ângulos ao lado de 70° na mesma reta medem 110°. Correspondentes e opostos pelo vértice são iguais; os suplementares dão 110°.",
+          "70°, 110° e 90°": "Não aparece 90° a menos que a transversal seja perpendicular. Correspondentes e opostos pelo vértice são iguais; os suplementares dão 110°."
+        }
+      },
+      {
+        "id": "geometria-plana-1-7",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Os ângulos de um triângulo estão na razão 2 : 3 : 4. Quanto mede o maior, em graus?",
+        "explanation": "2k + 3k + 4k = 180 dá k = 20; o maior é 80.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°.",
+          "Confira cada etapa. 2k + 3k + 4k = 180 dá k = 20; o maior é 80."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 80,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 é o valor de k; o maior ângulo é 4k."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-1-8",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Num quadrilátero, três ângulos medem 80°, 95° e 100°. O quarto mede:",
+        "explanation": "360 − 275 = 85.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°.",
+          "Confira cada etapa. 360 − 275 = 85."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["275°", "85°", "95°"],
+        "answer": "85°",
+        "misconceptions": {
+          "95°": "95° repete um dos dados e não fecha 360°. 360 − 275 = 85.",
+          "275°": "275° é a soma dos três dados. 360 − 275 = 85."
+        }
+      }
+    ]
+  },
+  {
+    "id": "geometria-plana-2",
+    "version": 1,
+    "title": "Semelhança e razões",
+    "skillId": "geometria-plana",
+    "objective": "Reconhecer triângulos semelhantes e usar razões entre lados, alturas e áreas.",
+    "introduction": "Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k. Alturas e perímetros escalam por k; áreas escalam por k².",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["geometria-plana-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "geometria-plana-2-1",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:semelhanca",
+        "prompt": "Dois triângulos são semelhantes com razão 3. Se a área do menor é 8, qual é a área do maior?",
+        "explanation": "Áreas escalam pelo quadrado da razão: 8 × 9 = 72.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
+          "Confira cada etapa. Áreas escalam pelo quadrado da razão: 8 × 9 = 72."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 72,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "24 usa a razão 3 sem elevar ao quadrado."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-2-2",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:semelhanca",
+        "prompt": "Um poste de 6 m projeta uma sombra de 4 m. No mesmo instante, uma árvore projeta sombra de 10 m. A altura da árvore é:",
+        "explanation": "6/4 = h/10 dá h = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
+          "Confira cada etapa. 6/4 = h/10 dá h = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6,67 m", "15 m", "12 m"],
+        "answer": "15 m",
+        "misconceptions": {
+          "12 m": "12 m soma à altura do poste a diferença das sombras (6 + 6); a relação é de proporção, não de diferença. 6/4 = h/10 dá h = 15.",
+          "6,67 m": "6,67 inverte a proporção. 6/4 = h/10 dá h = 15."
+        }
+      },
+      {
+        "id": "geometria-plana-2-3",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:semelhanca",
+        "prompt": "Num triângulo ABC, uma reta paralela a BC corta AB em D e AC em E, com AD = 4 e DB = 6. Se BC = 15, quanto mede DE?",
+        "explanation": "AD/AB = 4/10; DE = 15 × 4/10 = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
+          "Confira cada etapa. AD/AB = 4/10; DE = 15 × 4/10 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 usa a razão 4/6 em vez de 4/10: a comparação é com o lado inteiro AB."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-2-4",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:semelhanca",
+        "prompt": "Dois triângulos têm ângulos 30°, 60°, 90° e 30°, 60°, 90°, com hipotenusas 10 e 25. A razão entre os perímetros é:",
+        "explanation": "Perímetros escalam como os lados: 10 : 25 = 2 : 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
+          "Confira cada etapa. Perímetros escalam como os lados: 10 : 25 = 2 : 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4 : 25", "2 : 5", "1 : 2"],
+        "answer": "2 : 5",
+        "misconceptions": {
+          "4 : 25": "4 : 25 é a razão das áreas. Perímetros escalam como os lados: 10 : 25 = 2 : 5.",
+          "1 : 2": "1 : 2 não corresponde a 10 : 25. Perímetros escalam como os lados: 10 : 25 = 2 : 5."
+        }
+      },
+      {
+        "id": "geometria-plana-2-5",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:semelhanca",
+        "prompt": "Um mapa está na escala 1 : 50.000. Uma distância de 3 cm no mapa corresponde a quantos quilômetros reais?",
+        "explanation": "3 × 50.000 = 150.000 cm = 1,5 km.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
+          "Confira cada etapa. 3 × 50.000 = 150.000 cm = 1,5 km."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 150,
+            "feedback": "150.000 cm são 1,5 km, não 150."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-2-6",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:semelhanca",
+        "prompt": "Num trapézio, as diagonais se cortam em P. Os triângulos formados pelas bases e por P são:",
+        "explanation": "Bases paralelas geram ângulos alternos iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
+          "Confira cada etapa. Bases paralelas geram ângulos alternos iguais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Congruentes",
+          "Semelhantes, com razão igual à razão das bases",
+          "Semelhantes com razão sempre 1 : 2"
+        ],
+        "answer": "Semelhantes, com razão igual à razão das bases",
+        "misconceptions": {
+          "Congruentes": "Só seriam congruentes se as bases fossem iguais, e aí não seria trapézio. Bases paralelas geram ângulos alternos iguais.",
+          "Semelhantes com razão sempre 1 : 2": "A razão é a das bases, não fixa. Bases paralelas geram ângulos alternos iguais."
+        }
+      },
+      {
+        "id": "geometria-plana-2-7",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:semelhanca",
+        "prompt": "Uma fotografia de 10 cm de largura por 15 cm de altura é ampliada para 24 cm de largura, mantendo a proporção. Qual é a altura da ampliação, em centímetros?",
+        "explanation": "Razão 24/10 = 2,4; 15 × 2,4 = 36.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
+          "Confira cada etapa. Razão 24/10 = 2,4; 15 × 2,4 = 36."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 36,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 29,
+            "feedback": "29 soma 14 à altura, mas a ampliação multiplica."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-2-8",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:semelhanca",
+        "prompt": "Se um triângulo tem lados 3, 4 e 5 e outro tem lados 6, 8 e 10, então:",
+        "explanation": "Áreas: 6 e 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
+          "Confira cada etapa. Áreas: 6 e 24."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "São semelhantes com razão 2, e o segundo tem área 4 vezes maior",
+          "Não são semelhantes",
+          "São semelhantes com razão 2, e o segundo tem área 2 vezes maior"
+        ],
+        "answer": "São semelhantes com razão 2, e o segundo tem área 4 vezes maior",
+        "misconceptions": {
+          "São semelhantes com razão 2, e o segundo tem área 2 vezes maior": "A área escala por k² = 4. Áreas: 6 e 24.",
+          "Não são semelhantes": "Lados proporcionais: são semelhantes. Áreas: 6 e 24."
+        }
+      }
+    ]
+  },
+  {
+    "id": "geometria-plana-3",
+    "version": 1,
+    "title": "Áreas por decomposição",
+    "skillId": "geometria-plana",
+    "objective": "Calcular áreas cortando, completando e comparando figuras, e usar razões de áreas.",
+    "introduction": "Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["geometria-plana-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "geometria-plana-3-1",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "Um triângulo tem vértices (0, 0), (6, 0) e (2, 5). Qual é a sua área?",
+        "explanation": "Base 6 sobre o eixo x, altura 5: 6 × 5 ÷ 2 = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+          "Confira cada etapa. Base 6 sobre o eixo x, altura 5: 6 × 5 ÷ 2 = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 30,
+            "feedback": "Esqueceu de dividir por 2."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-3-2",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "Num triângulo ABC, o ponto M é o ponto médio de BC. A área do triângulo ABM comparada à de ABC é:",
+        "explanation": "Mesma altura a partir de A e metade da base.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+          "Confira cada etapa. Mesma altura a partir de A e metade da base."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["A metade", "Um quarto", "Igual"],
+        "answer": "A metade",
+        "misconceptions": {
+          "Um quarto": "Um quarto seria com dois pontos médios. Mesma altura a partir de A e metade da base.",
+          "Igual": "A base foi cortada ao meio; a área também. Mesma altura a partir de A e metade da base."
+        }
+      },
+      {
+        "id": "geometria-plana-3-3",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "Um quadrado de lado 10 tem um triângulo retirado em cada canto, cada triângulo com catetos 3 e 3. Qual é a área da figura que sobra?",
+        "explanation": "100 − 4 × (3 × 3 ÷ 2) = 100 − 18 = 82.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+          "Confira cada etapa. 100 − 4 × (3 × 3 ÷ 2) = 100 − 18 = 82."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 82,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 64,
+            "feedback": "64 tira quadrados de lado 3 nos cantos, mas foram triângulos."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-3-4",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "Um trapézio tem bases 8 e 12 e altura 5. Sua área é:",
+        "explanation": "(8 + 12) × 5 ÷ 2 = 50.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+          "Confira cada etapa. (8 + 12) × 5 ÷ 2 = 50."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["50", "60", "100"],
+        "answer": "50",
+        "misconceptions": {
+          "60": "60 usa só a base maior como retângulo. (8 + 12) × 5 ÷ 2 = 50.",
+          "100": "100 esquece de dividir por 2. (8 + 12) × 5 ÷ 2 = 50."
+        }
+      },
+      {
+        "id": "geometria-plana-3-5",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "No retângulo ABCD, AB = 12 e BC = 8; M é o ponto médio de CD. Qual é a área do triângulo ADM?",
+        "explanation": "Base DM = 6 (metade de 12) e altura AD = 8: 6 × 8 ÷ 2 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+          "Confira cada etapa. Base DM = 6 (metade de 12) e altura AD = 8: 6 × 8 ÷ 2 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 48,
+            "feedback": "48 usa a base inteira 12."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-3-6",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "Dois triângulos têm a mesma altura e bases na razão 2 : 3. Suas áreas estão na razão:",
+        "explanation": "Com a mesma altura, a área é proporcional à base.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+          "Confira cada etapa. Com a mesma altura, a área é proporcional à base."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1 : 1", "4 : 9", "2 : 3"],
+        "answer": "2 : 3",
+        "misconceptions": {
+          "4 : 9": "4 : 9 seria se fossem semelhantes com razão 2 : 3. Com a mesma altura, a área é proporcional à base.",
+          "1 : 1": "Bases diferentes, áreas diferentes. Com a mesma altura, a área é proporcional à base."
+        }
+      },
+      {
+        "id": "geometria-plana-3-7",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "Um losango tem diagonais 10 e 24. Qual é a sua área?",
+        "explanation": "10 × 24 ÷ 2 = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+          "Confira cada etapa. 10 × 24 ÷ 2 = 120."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 240,
+            "feedback": "240 é o produto das diagonais; a área é a metade."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-3-8",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "As diagonais de um paralelogramo o dividem em quatro triângulos. Sobre as áreas deles:",
+        "explanation": "As diagonais se cortam ao meio em O. AOB e BOC têm bases AO = OC na mesma reta e a mesma altura a partir de B; o mesmo vale ao redor de O, então as quatro áreas são iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.",
+          "Confira cada etapa. As diagonais se cortam ao meio em O. AOB e BOC têm bases AO = OC na mesma reta e a mesma altura a partir de B; o mesmo vale ao redor de O, então as quatro áreas são iguais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Dependem do paralelogramo", "Só os opostos são iguais", "São todas iguais"],
+        "answer": "São todas iguais",
+        "misconceptions": {
+          "Só os opostos são iguais": "Opostos são congruentes, e os vizinhos têm a mesma área por terem bases iguais e mesma altura. As diagonais se cortam ao meio em O. AOB e BOC têm bases AO = OC na mesma reta e a mesma altura a partir de B; o mesmo vale ao redor de O, então as quatro áreas são iguais.",
+          "Dependem do paralelogramo": "Vale para qualquer paralelogramo. As diagonais se cortam ao meio em O. AOB e BOC têm bases AO = OC na mesma reta e a mesma altura a partir de B; o mesmo vale ao redor de O, então as quatro áreas são iguais."
+        }
+      },
+      {
+        "id": "geometria-plana-3-9",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:metodo-organizado",
+        "prompt": "Organize os passos para calcular a área de uma figura irregular desenhada numa malha.",
+        "explanation": "Completar até o retângulo e subtrair evita fórmulas para formas estranhas.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Enquadrar a figura no menor retângulo possível → Decompor a sobra entre a figura e o retângulo em triângulos e retângulos → Calcular a área do retângulo e a de cada parte da sobra → Subtrair a sobra da área do retângulo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Decompor a sobra entre a figura e o retângulo em triângulos e retângulos"
+          },
+          {
+            "id": "solve",
+            "label": "Calcular a área do retângulo e a de cada parte da sobra"
+          },
+          {
+            "id": "verify",
+            "label": "Subtrair a sobra da área do retângulo"
+          },
+          {
+            "id": "understand",
+            "label": "Enquadrar a figura no menor retângulo possível"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "geometria-plana-3-10",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentacao-1",
+        "prompt": "Num triângulo ABC, M é o ponto médio de BC. Explique por que a área do triângulo ABM é metade da área de ABC.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: nomear o que se usa em cada passo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A área de um triângulo é base vezes altura dividido por 2. Trocando a base BC por BM, com M ponto médio, a base cai pela metade e a altura a partir de A continua a mesma, porque A não mudou e a reta BC é a mesma. Então a área cai pela metade."
+      }
+    ]
+  },
+  {
+    "id": "geometria-plana-4",
+    "version": 1,
+    "title": "Círculos",
+    "skillId": "geometria-plana",
+    "objective": "Trabalhar comprimento e área do círculo, ângulos inscritos e centrais, e tangentes.",
+    "introduction": "Comprimento 2πr, área πr². Um ângulo inscrito mede metade do central que abrange o mesmo arco; um ângulo inscrito num semicírculo é reto. A tangente é perpendicular ao raio no ponto de contato.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["geometria-plana-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "geometria-plana-4-1",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "Um círculo tem área 36π. Qual é o seu raio?",
+        "explanation": "πr² = 36π dá r = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comprimento 2πr, área πr².",
+          "Confira cada etapa. πr² = 36π dá r = 6."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "18 é a metade de 36; o raio é a raiz quadrada."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-4-2",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "Um ângulo central mede 80°. O ângulo inscrito que abrange o mesmo arco mede:",
+        "explanation": "Inscrito é metade do central.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comprimento 2πr, área πr².",
+          "Confira cada etapa. Inscrito é metade do central."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["40°", "160°", "80°"],
+        "answer": "40°",
+        "misconceptions": {
+          "80°": "80° é o central. Inscrito é metade do central.",
+          "160°": "160° dobra em vez de dividir. Inscrito é metade do central."
+        }
+      },
+      {
+        "id": "geometria-plana-4-3",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "Uma roda de raio 0,5 m dá 100 voltas. Quantos metros ela percorre? Use π ≈ 3,14.",
+        "explanation": "Cada volta é 2 × 3,14 × 0,5 = 3,14 m; 100 voltas: 314 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comprimento 2πr, área πr².",
+          "Confira cada etapa. Cada volta é 2 × 3,14 × 0,5 = 3,14 m; 100 voltas: 314 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 314,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 157,
+            "feedback": "157 usa πr em vez de 2πr."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-4-4",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "AB é diâmetro de um círculo e C é outro ponto do círculo. O triângulo ABC é:",
+        "explanation": "Ângulo inscrito num semicírculo é reto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comprimento 2πr, área πr².",
+          "Confira cada etapa. Ângulo inscrito num semicírculo é reto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Isósceles com AC = BC sempre", "Equilátero", "Retângulo em C"],
+        "answer": "Retângulo em C",
+        "misconceptions": {
+          "Equilátero": "Só seria equilátero se os três lados fossem iguais, e AB é o maior. Ângulo inscrito num semicírculo é reto.",
+          "Isósceles com AC = BC sempre": "AC = BC só quando C é o ponto médio do arco. Ângulo inscrito num semicírculo é reto."
+        }
+      },
+      {
+        "id": "geometria-plana-4-5",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "Um setor circular de raio 6 tem ângulo central de 60°. Qual é a sua área, em termos de π? Responda o coeficiente de π.",
+        "explanation": "60/360 × π × 36 = 6π.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comprimento 2πr, área πr².",
+          "Confira cada etapa. 60/360 × π × 36 = 6π."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 36,
+            "feedback": "36π é o círculo inteiro; o setor é um sexto."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-4-6",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "De um ponto P externo a um círculo traçam-se duas tangentes que tocam o círculo em A e B. Então:",
+        "explanation": "Os dois segmentos tangentes de um ponto externo são iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comprimento 2πr, área πr².",
+          "Confira cada etapa. Os dois segmentos tangentes de um ponto externo são iguais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["PA = PB", "PA = raio", "O ângulo APB é sempre 90°"],
+        "answer": "PA = PB",
+        "misconceptions": {
+          "PA = raio": "PA depende da distância de P ao centro. Os dois segmentos tangentes de um ponto externo são iguais.",
+          "O ângulo APB é sempre 90°": "O ângulo APB depende da posição de P. Os dois segmentos tangentes de um ponto externo são iguais."
+        }
+      },
+      {
+        "id": "geometria-plana-4-7",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "Um quadrado de lado 4 tem um círculo inscrito. Qual é a área do quadrado que fica fora do círculo? Use π ≈ 3,14 e arredonde para uma casa decimal.",
+        "explanation": "16 − π × 2² ≈ 16 − 12,56 = 3,44 ≈ 3,4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comprimento 2πr, área πr².",
+          "Confira cada etapa. 16 − π × 2² ≈ 16 − 12,56 = 3,44 ≈ 3,4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3.4,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 12.6,
+            "feedback": "12,6 é a área do círculo; a pergunta pede o que sobra do quadrado."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-4-8",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "Dobrando o raio de um círculo, a área:",
+        "explanation": "π(2r)² = 4πr².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comprimento 2πr, área πr².",
+          "Confira cada etapa. π(2r)² = 4πr²."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Dobra", "Quadruplica", "Triplica"],
+        "answer": "Quadruplica",
+        "misconceptions": {
+          "Dobra": "Dobra o comprimento, não a área. π(2r)² = 4πr².",
+          "Triplica": "Não há razão para triplicar. π(2r)² = 4πr²."
+        }
+      },
+      {
+        "id": "geometria-plana-4-9",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Círculos”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "geometria-plana-4-10",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentacao-2",
+        "prompt": "Explique por que 'quatro lados iguais' não basta para ser quadrado, com um contraexemplo.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: nomear o que se usa em cada passo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Um losango com ângulos de 60° e 120° tem quatro lados iguais e não é quadrado, porque os ângulos não são retos. Ser quadrado exige lados iguais e ângulos retos ao mesmo tempo. Um único exemplo assim mostra que a afirmação geral é falsa."
+      }
+    ]
+  },
+  {
+    "id": "geometria-plana-5",
+    "version": 1,
+    "title": "Argumentar com figuras",
+    "skillId": "geometria-plana",
+    "objective": "Construir e avaliar justificativas geométricas: congruência, casos e contraexemplos.",
+    "introduction": "Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança. Um bom desenho ajuda, mas não substitui o argumento; um contraexemplo derruba uma afirmação geral.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["geometria-plana-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "geometria-plana-5-1",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentar",
+        "prompt": "Para provar que os ângulos da base de um triângulo isósceles são iguais, traça-se a bissetriz do ângulo do vértice e usa-se:",
+        "explanation": "Lados iguais, ângulo bissectado igual, lado comum: LAL.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
+          "Confira cada etapa. Lados iguais, ângulo bissectado igual, lado comum: LAL."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Que a bissetriz é perpendicular à base",
+          "Que todo triângulo tem ângulos somando 180°",
+          "Congruência LAL entre os dois triângulos formados"
+        ],
+        "answer": "Congruência LAL entre os dois triângulos formados",
+        "misconceptions": {
+          "Que todo triângulo tem ângulos somando 180°": "A soma 180° não distingue os ângulos da base. Lados iguais, ângulo bissectado igual, lado comum: LAL.",
+          "Que a bissetriz é perpendicular à base": "A perpendicularidade é consequência, não pode ser usada antes. Lados iguais, ângulo bissectado igual, lado comum: LAL."
+        }
+      },
+      {
+        "id": "geometria-plana-5-2",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentar",
+        "prompt": "A afirmação 'todo quadrilátero com quatro lados iguais é um quadrado' é:",
+        "explanation": "Lados iguais não garantem ângulos retos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
+          "Confira cada etapa. Lados iguais não garantem ângulos retos."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Falsa: um retângulo é contraexemplo",
+          "Verdadeira",
+          "Falsa: um losango não quadrado é contraexemplo"
+        ],
+        "answer": "Falsa: um losango não quadrado é contraexemplo",
+        "misconceptions": {
+          "Verdadeira": "O losango tem quatro lados iguais e ângulos não retos. Lados iguais não garantem ângulos retos.",
+          "Falsa: um retângulo é contraexemplo": "Um retângulo não quadrado não tem os quatro lados iguais. Lados iguais não garantem ângulos retos."
+        }
+      },
+      {
+        "id": "geometria-plana-5-3",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentar",
+        "prompt": "Num triângulo com lados 7 e 10, o terceiro lado é inteiro. Quantos valores ele pode assumir?",
+        "explanation": "Deve ficar entre 3 e 17, exclusivos: de 4 a 16, 13 valores.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
+          "Confira cada etapa. Deve ficar entre 3 e 17, exclusivos: de 4 a 16, 13 valores."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 incluiria 3 e 17, que não formam triângulo."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-5-4",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentar",
+        "prompt": "Dois triângulos têm dois lados e um ângulo iguais. Eles são necessariamente congruentes?",
+        "explanation": "Com o ângulo entre os dois lados (LAL), há congruência. Com o ângulo oposto a um dos lados pode haver dois triângulos diferentes, então a congruência não é garantida.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
+          "Confira cada etapa. Com o ângulo entre os dois lados (LAL), há congruência. Com o ângulo oposto a um dos lados pode haver dois triângulos diferentes, então a congruência não é garantida."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Não: a congruência sempre exige os três lados iguais",
+          "Não: se o ângulo não fica entre os dois lados, pode falhar",
+          "Sim, sempre: dois lados e um ângulo fixam o triângulo"
+        ],
+        "answer": "Não: se o ângulo não fica entre os dois lados, pode falhar",
+        "misconceptions": {
+          "Sim, sempre: dois lados e um ângulo fixam o triângulo": "Lado-lado-ângulo não é caso de congruência em geral: com o ângulo oposto a um dos lados pode haver duas configurações. Com o ângulo entre os dois lados (LAL), há congruência. Com o ângulo oposto a um dos lados pode haver dois triângulos diferentes, então a congruência não é garantida.",
+          "Não: a congruência sempre exige os três lados iguais": "LAL e ALA também garantem congruência, sem conhecer os três lados. Com o ângulo entre os dois lados (LAL), há congruência. Com o ângulo oposto a um dos lados pode haver dois triângulos diferentes, então a congruência não é garantida."
+        }
+      },
+      {
+        "id": "geometria-plana-5-5",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentar",
+        "prompt": "Quantas diagonais tem um polígono convexo de 10 lados?",
+        "explanation": "10 × 7 ÷ 2 = 35.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
+          "Confira cada etapa. 10 × 7 ÷ 2 = 35."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 35,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 70,
+            "feedback": "70 conta cada diagonal duas vezes."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-5-6",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentar",
+        "prompt": "Para mostrar que as diagonais de um retângulo são iguais, o argumento certo compara os triângulos formados por um lado e as duas diagonais usando:",
+        "explanation": "Os triângulos ABD e BAC têm AB comum, AD = BC e ângulos retos em A e B.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
+          "Confira cada etapa. Os triângulos ABD e BAC têm AB comum, AD = BC e ângulos retos em A e B."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Que as diagonais se cortam ao meio",
+          "LAL: lado comum, lados opostos iguais e ângulos retos iguais",
+          "Que retângulos têm quatro lados iguais"
+        ],
+        "answer": "LAL: lado comum, lados opostos iguais e ângulos retos iguais",
+        "misconceptions": {
+          "Que retângulos têm quatro lados iguais": "Retângulos não têm os quatro lados iguais em geral. Os triângulos ABD e BAC têm AB comum, AD = BC e ângulos retos em A e B.",
+          "Que as diagonais se cortam ao meio": "Cortar ao meio vale para qualquer paralelogramo e não dá a igualdade das diagonais. Os triângulos ABD e BAC têm AB comum, AD = BC e ângulos retos em A e B."
+        }
+      },
+      {
+        "id": "geometria-plana-5-7",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentar",
+        "prompt": "Num triângulo retângulo, a altura relativa à hipotenusa divide-a em segmentos de 4 e 9. Quanto mede essa altura?",
+        "explanation": "h² = 4 × 9 = 36, h = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
+          "Confira cada etapa. h² = 4 × 9 = 36, h = 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "13 é a hipotenusa inteira."
+          }
+        ]
+      },
+      {
+        "id": "geometria-plana-5-8",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentar",
+        "prompt": "Um desenho parece mostrar que um ângulo é reto. Isso basta para usar 'ângulo reto' numa prova?",
+        "explanation": "Desenhos ilustram; provas dependem de hipóteses e deduções. O ângulo reto precisa ser dado pelo enunciado ou demonstrado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
+          "Confira cada etapa. Desenhos ilustram; provas dependem de hipóteses e deduções. O ângulo reto precisa ser dado pelo enunciado ou demonstrado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Sim, se o desenho estiver bem feito",
+          "Não; precisa vir do enunciado ou ser demonstrado",
+          "Não, a não ser que seja medido com transferidor"
+        ],
+        "answer": "Não; precisa vir do enunciado ou ser demonstrado",
+        "misconceptions": {
+          "Sim, se o desenho estiver bem feito": "Desenhos podem enganar por pequenas diferenças. Desenhos ilustram; provas dependem de hipóteses e deduções. O ângulo reto precisa ser dado pelo enunciado ou demonstrado.",
+          "Não, a não ser que seja medido com transferidor": "Medir não é provar: o transferidor tem imprecisão, e a prova precisa de hipótese ou dedução. Desenhos ilustram; provas dependem de hipóteses e deduções. O ângulo reto precisa ser dado pelo enunciado ou demonstrado."
+        }
+      },
+      {
+        "id": "geometria-plana-5-9",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Argumentar com figuras”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "geometria-plana-5-10",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:argumentacao-3",
+        "prompt": "Explique por que dois triângulos semelhantes com razão 3 têm áreas na razão 9.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: nomear o que se usa em cada passo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se a razão de semelhança é 3, cada lado do maior é 3 vezes o correspondente do menor, e a altura correspondente também é 3 vezes maior. A área é base vezes altura dividido por 2, então fica 3 × 3 = 9 vezes maior."
+      }
+    ]
+  },
+  {
+    "id": "geometria-plana-recuperacao-1",
+    "version": 1,
+    "title": "Geometria plana: novo encontro 1",
+    "skillId": "geometria-plana",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "geometria-plana-recuperacao-1-1",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Um triângulo tem ângulos 2x, 3x e 4x graus. Quanto vale x?",
+        "explanation": "9x = 180, portanto x = 20.",
+        "hints": [
+          "Use a soma dos ângulos internos e as relações de uma reta.",
+          "Em um triângulo, os três ângulos somam 180 graus.",
+          "9x = 180, portanto x = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "geometria-plana-recuperacao-1-2",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "Um triângulo de base 17 cm tem área de 102 cm². Qual é a altura relativa a essa base, em cm?",
+        "explanation": "17h/2 = 102, logo h = 12.",
+        "hints": [
+          "Escolha uma base e sua altura perpendicular.",
+          "No triângulo, a área é metade do produto base × altura.",
+          "17h/2 = 102, logo h = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "geometria-plana-recuperacao-1-3",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "Um setor de 120° pertence a um círculo de raio 6 cm. Sua área é kπ cm². Quanto vale k?",
+        "explanation": "120/360 × 36π = 12π.",
+        "hints": [
+          "Um setor ocupa a mesma fração do círculo que seu ângulo ocupa de uma volta.",
+          "Multiplique a área total pela razão ângulo/360.",
+          "120/360 × 36π = 12π."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "geometria-plana-recuperacao-2",
+    "version": 1,
+    "title": "Geometria plana: novo encontro 2",
+    "skillId": "geometria-plana",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "geometria-plana-recuperacao-2-1",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:angulos",
+        "prompt": "Um polígono regular tem ângulo externo de 24°. Quantos lados tem?",
+        "explanation": "Os ângulos externos somam 360°: 360/24 = 15.",
+        "hints": [
+          "Use a soma dos ângulos internos e as relações de uma reta.",
+          "Os ângulos externos de um polígono convexo somam 360 graus; divida pelo ângulo de cada vértice.",
+          "Os ângulos externos somam 360°: 360/24 = 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "geometria-plana-recuperacao-2-2",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:area",
+        "prompt": "Um trapézio tem bases 9 e 15 cm e altura 7 cm. Qual é sua área em cm²?",
+        "explanation": "(9 + 15) × 7/2 = 84.",
+        "hints": [
+          "Escolha uma base e sua altura perpendicular.",
+          "No trapézio, some as bases, multiplique pela altura e divida por dois.",
+          "(9 + 15) × 7/2 = 84."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 84,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "geometria-plana-recuperacao-2-3",
+        "skillId": "geometria-plana",
+        "familyId": "geometria-plana:learn:circulo",
+        "prompt": "Uma coroa circular tem raios 8 cm e 3 cm. Sua área é kπ cm². Quanto vale k?",
+        "explanation": "π(8² − 3²) = 55π.",
+        "hints": [
+          "Uma coroa circular é o círculo maior sem a região do círculo menor.",
+          "Subtraia os quadrados dos raios para encontrar o coeficiente de π.",
+          "π(8² − 3²) = 55π."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 55,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

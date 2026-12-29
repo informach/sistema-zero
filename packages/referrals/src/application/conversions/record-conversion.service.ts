@@ -6,6 +6,7 @@ import {
   PAYMENT_ORIGIN_CODE_KEY,
   PAYMENT_ORIGIN_PLACE_KEY,
   PAYMENT_ORIGIN_SOURCE_KEY,
+  readFamilyBonusBasis,
   sanitizeOriginPlace,
   sanitizeOriginSource,
   sanitizeReferralCode,
@@ -18,6 +19,7 @@ import {
   originFromCode,
 } from '../../domain/acquisition'
 import { normalizeEmail } from '../../domain/codes'
+import { familyBaseBonusCents } from '../../domain/family-bonus'
 import { offerGiftAudience } from '../../domain/gift-policy'
 import type { AcquisitionRepository } from '../../domain/ports/acquisition-repository.port'
 import type { CampaignRepository } from '../../domain/ports/campaign-repository.port'
@@ -28,6 +30,7 @@ import type {
   PaymentsClient,
 } from '../../domain/ports/clients.port'
 import type { ReferralRepository } from '../../domain/ports/referral-repository.port'
+import type { BonusReconciliationService } from './bonus-reconciliation.service'
 
 export interface WebhookDelivery {
   deliveryId: string
@@ -85,6 +88,7 @@ export class RecordConversionService {
     private readonly giftRepair?: {
       repairGifts(limit?: number, email?: string): Promise<number>
     },
+    private readonly bonus?: BonusReconciliationService,
   ) {}
 
   private get defaults(): BonusDefaults {
@@ -109,6 +113,9 @@ export class RecordConversionService {
         return this.onPaid(paymentId)
       case 'payment.refunded':
         return this.onRefunded(paymentId)
+      case 'payment.partially_refunded':
+      case 'payment.partial_refund_updated':
+        return this.reconcileBonus(paymentId)
       default:
         // Evento não-assinado/futuro: consumir sem efeito.
         return { kind: 'ok' }
@@ -132,10 +139,14 @@ export class RecordConversionService {
     const email = normalizeEmail(snapshot.customer?.email ?? '')
     // A oferta vai para uma coluna uuid da aquisição: um id que não é uuid (pagamento de outro
     // produtor no fan-out) quebraria o INSERT e a entrega voltaria para sempre.
+    // A base do pacote familiar (proposta Família) vem do pedido, com a oferta em chave própria e
+    // a base do bônus proporcional; sem ela, a régua de sempre pelo `offerId`.
+    const familyBasis = readFamilyBonusBasis(snapshot.metadata)
     const offerId =
-      typeof snapshot.metadata.offerId === 'string' && UUID.test(snapshot.metadata.offerId)
+      familyBasis?.offerId ??
+      (typeof snapshot.metadata.offerId === 'string' && UUID.test(snapshot.metadata.offerId)
         ? snapshot.metadata.offerId
-        : null
+        : null)
     // Sem e-mail ou sem oferta não há pessoa nem o que classificar — consumir.
     if (!email || !offerId) return { kind: 'ok' }
 
@@ -182,7 +193,9 @@ export class RecordConversionService {
       // O anual à vista não tem `subscriptionId`, mas é assinatura (a régua do `setOfferSlug`):
       // com a oferta já resolvida aqui, o slug decide; sem ela, o sweep corrige depois.
       kind:
-        snapshot.subscriptionId || (offer && this.config.conversionOfferSlugs.includes(offer.slug))
+        snapshot.subscriptionId ||
+        familyBasis ||
+        (offer && this.config.conversionOfferSlugs.includes(offer.slug))
           ? 'subscription'
           : 'one_time',
       offerId,
@@ -229,14 +242,12 @@ export class RecordConversionService {
       if (resolved.kind === 'retryable') return resolved
       offer = resolved.offer
     }
+    // A base do pacote familiar conta como assinatura pela base gravada no pedido, sem depender
+    // da lista de ofertas da Comunidade.
+    const converts = familyBasis !== null || this.config.conversionOfferSlugs.includes(offer.slug)
     if (!acquisition.offerSlug)
-      await this.acquisitions.setOfferSlug(
-        acquisition.id,
-        offer.slug,
-        this.config.conversionOfferSlugs.includes(offer.slug),
-      )
-    if (!this.config.conversionOfferSlugs.includes(offer.slug))
-      return this.cancelIfNoLongerPaid(paymentId)
+      await this.acquisitions.setOfferSlug(acquisition.id, offer.slug, converts)
+    if (!converts) return this.cancelIfNoLongerPaid(paymentId)
 
     // O bônus é só da PRIMEIRA assinatura da pessoa no público (revisão final, 25/11/2026):
     // quem já assinou antes (cancelou e voltou, ou renova o anual à vista com outra compra) não
@@ -263,6 +274,7 @@ export class RecordConversionService {
     const unrewarded = !terms.enabled
     const perPlan = terms.monthlyCents !== null && terms.annualCents !== null
     if (
+      !familyBasis &&
       !selfBlocked &&
       !unrewarded &&
       perPlan &&
@@ -273,11 +285,13 @@ export class RecordConversionService {
         kind: 'retryable',
         reason: 'Ciclo da oferta não comprovado para a comissão por plano.',
       }
-    const agreedBonus = perPlan
-      ? offer.billingIntervalMonths === 12
-        ? (terms.annualCents ?? 0)
-        : (terms.monthlyCents ?? 0)
-      : (terms.fixedCents ?? 0)
+    const agreedBonus = familyBasis
+      ? familyBaseBonusCents(terms, winner.campaignId !== null, familyBasis)
+      : perPlan
+        ? offer.billingIntervalMonths === 12
+          ? (terms.annualCents ?? 0)
+          : (terms.monthlyCents ?? 0)
+        : (terms.fixedCents ?? 0)
     if (!winner.codeId) return this.cancelIfNoLongerPaid(paymentId)
 
     const { created } = await this.repo.insertConversion({
@@ -335,13 +349,42 @@ export class RecordConversionService {
       a.acquiredAt.getTime() < input.paidAt.getTime()
     if (input.history.some((a) => before(a) && a.offerSlug !== null && slugs.includes(a.offerSlug)))
       return { kind: 'ok', found: true }
+    // Família v2 é classificada pela base factual do pagamento, fora da allowlist da
+    // Comunidade. Só `kind: subscription` não basta: bibliotecas também podem ser recorrentes.
+    for (const acquisition of input.history.filter(
+      (a) => before(a) && a.kind === 'subscription' && a.paymentId !== null,
+    )) {
+      const paymentId = acquisition.paymentId
+      if (paymentId === null) continue
+      let payment: PaymentSnapshot | null
+      try {
+        payment = await this.payments.getPayment(paymentId)
+      } catch {
+        return { kind: 'retryable', reason: 'Histórico da assinatura familiar indisponível.' }
+      }
+      if (!payment || payment.id !== paymentId)
+        return { kind: 'retryable', reason: 'Pagamento histórico da assinatura não confirmado.' }
+      if (payment.status === 'REFUNDED') continue
+      if (payment.status !== 'PAID' || !payment.paidAt)
+        return { kind: 'retryable', reason: 'Liquidação histórica da assinatura não confirmada.' }
+      const basis = readFamilyBonusBasis(payment.metadata)
+      if (!basis) continue
+      if (
+        basis.offerId !== acquisition.offerId ||
+        normalizeEmail(payment.customer?.email ?? '') !== acquisition.email
+      )
+        return { kind: 'retryable', reason: 'Origem histórica da assinatura familiar divergente.' }
+      if (payment.paidAt.getTime() < input.paidAt.getTime()) return { kind: 'ok', found: true }
+    }
     let offerIds: string[]
     try {
-      offerIds = await this.payments.listPaidOfferIds({
+      const history = await this.payments.readPaidHistory({
         email: input.email,
         before: input.paidAt,
         excludePaymentId: input.paymentId,
       })
+      if (history.hasFamilyBase) return { kind: 'ok', found: true }
+      offerIds = history.offerIds
     } catch (error) {
       return { kind: 'retryable', reason: `histórico de compras indisponível: ${msg(error)}` }
     }
@@ -451,6 +494,10 @@ export class RecordConversionService {
   }
 
   private async cancelIfNoLongerPaid(paymentId: string): Promise<HandleResult> {
+    if (this.bonus) {
+      const reconciled = await this.reconcileBonus(paymentId)
+      if (reconciled.kind !== 'ok') return reconciled
+    }
     let fresh: Awaited<ReturnType<PaymentsClient['getPayment']>>
     try {
       fresh = await this.payments.getPayment(paymentId)
@@ -459,7 +506,9 @@ export class RecordConversionService {
       this.logger.warn('referrals.conversion_recheck_failed', { paymentId, error: msg(error) })
       return { kind: 'retryable', reason: `conferência do pagamento indisponível: ${msg(error)}` }
     }
-    if (fresh && fresh.status === 'PAID') return { kind: 'ok' }
+    if (fresh?.status === 'PAID') return { kind: 'ok' }
+    if (fresh?.status !== 'REFUNDED')
+      return { kind: 'retryable', reason: 'Liquidação do pagamento não confirmada.' }
     await this.acquisitions.markRefundedByPayment(paymentId)
     const outcome = await this.repo.cancelPendingConversionByPayment(paymentId)
     this.logger.error('referrals.conversion_canceled_refund_race', {
@@ -471,6 +520,19 @@ export class RecordConversionService {
   }
 
   private async onRefunded(paymentId: string): Promise<HandleResult> {
+    if (this.bonus) {
+      const result = await this.reconcileBonus(paymentId)
+      if (result.kind !== 'ok') return result
+      // Webhook order is not authority: only the current whole-payment fact cancels acquisition.
+      let current: PaymentSnapshot | null
+      try {
+        current = await this.payments.getPayment(paymentId)
+      } catch {
+        return { kind: 'retryable', reason: 'Conferência financeira indisponível.' }
+      }
+      if (current?.status !== 'REFUNDED')
+        return { kind: 'retryable', reason: 'Estorno integral não confirmado.' }
+    }
     // A compra estornada deixa de contar (resultados, entrada da pessoa e bônus futuros).
     await this.acquisitions.markRefundedByPayment(paymentId)
     const outcome = await this.repo.cancelPendingConversionByPayment(paymentId)
@@ -494,6 +556,16 @@ export class RecordConversionService {
       })
     }
     return { kind: 'ok' }
+  }
+
+  private async reconcileBonus(paymentId: string): Promise<HandleResult> {
+    if (!this.bonus) return { kind: 'retryable', reason: 'Conferência financeira não configurada.' }
+    try {
+      await this.bonus.reconcilePayment(paymentId)
+      return { kind: 'ok' }
+    } catch {
+      return { kind: 'retryable', reason: 'Conferência financeira indisponível.' }
+    }
   }
 }
 

@@ -47,11 +47,19 @@ type Hit = {
     max: RealTHREE.Vector3
     size: RealTHREE.Vector3
     center: RealTHREE.Vector3
+    contact?: unknown
   } | null
   skinned: boolean
   flipbooks: { material: RealTHREE.MeshStandardMaterial }[]
 }
-type Fit = { scale: number; hw: number; hh: number; hd: number; minY: number }
+type Fit = {
+  scale: number
+  hw: number
+  hh: number
+  hd: number
+  minY: number
+  contact: { hw: number; hh: number; hd: number; x: number; y: number; z: number }
+}
 type Anim = {
   mixer: RealTHREE.AnimationMixer
   clips: RealTHREE.AnimationClip[]
@@ -759,8 +767,99 @@ describe('createSzModels — encaixe', () => {
   it('sem medida (caixa vazia): devolve as meias-medidas pedidas e não mexe na raiz', () => {
     const root = new RealTHREE.Group()
     const fit = models.fit(root, { bounds: null }, { mode: 'longest', size: 4 })
-    expect(fit).toEqual({ scale: 1, hw: 2, hh: 2, hd: 2, minY: -2 })
+    expect(fit).toEqual({
+      scale: 1,
+      hw: 2,
+      hh: 2,
+      hd: 2,
+      minY: -2,
+      contact: { hw: 2, hh: 2, hd: 2, x: 0, y: 0, z: 0 },
+    })
     expect(root.scale.x).toBe(1)
+  })
+})
+
+/**
+ * "Contato só no corpo" (Molda do Inventor): o nó com `extras: { szSemContato: true }` (a
+ * bandeira, a antena) fica fora da caixa de CONTATO, que é a da colisão nos três jogos 3D. O
+ * tamanho e a escala continuam pela caixa inteira.
+ */
+function makeFlagGlb(marks: { flag?: boolean; body?: boolean; parent?: boolean } = {}): string {
+  // Um triângulo de 1×1×1; o corpo em y 0..1, a bandeira em y 3..4 (dentro de um nó pai).
+  const positions = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 1])
+  const extras = (on?: boolean) => (on ? { extras: { szSemContato: true } } : {})
+  const gltf: Record<string, unknown> = {
+    asset: { version: '2.0' },
+    scene: 0,
+    scenes: [{ nodes: [0, 1] }],
+    nodes: [
+      { name: 'Corpo', mesh: 0, ...extras(marks.body) },
+      { name: 'Mastro', translation: [0, 3, 0], children: [2], ...extras(marks.parent) },
+      { name: 'Bandeira', mesh: 0, ...extras(marks.flag) },
+    ],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 36 }],
+    accessors: [
+      {
+        bufferView: 0,
+        componentType: 5126,
+        count: 3,
+        type: 'VEC3',
+        min: [0, 0, 0],
+        max: [1, 1, 1],
+      },
+    ],
+  }
+  return encodeGlb(gltf, new Uint8Array(positions.buffer))
+}
+
+describe('createSzModels — caixa de contato', () => {
+  async function fitted(marks: Parameters<typeof makeFlagGlb>[0], anchor = 'center') {
+    const b = bench({ robo: { kind: 'model3d', dataUrl: makeFlagGlb(marks) } })
+    const hit = await loaded(b, 'robo')
+    const root = b.models.instantiate(hit)
+    const fit = b.models.fit(root, hit, { mode: 'longest', anchor, size: 2 })
+    return { hit, root, fit }
+  }
+
+  it('sem marca: a caixa de contato é a inteira e o centro fica na origem', async () => {
+    const { hit, fit } = await fitted({})
+    expect(hit.bounds?.contact).toBe(hit.bounds)
+    expect(fit.scale).toBeCloseTo(2 / 4)
+    expect(fit.contact.hw).toBeCloseTo(fit.hw)
+    expect(fit.contact.hh).toBeCloseTo(fit.hh)
+    expect(fit.contact.hd).toBeCloseTo(fit.hd)
+    expect(fit.contact.x).toBeCloseTo(0)
+    expect(fit.contact.y).toBeCloseTo(0)
+    expect(fit.contact.z).toBeCloseTo(0)
+  })
+
+  it('a bandeira marcada sai do contato; a escala e o tamanho continuam pela caixa inteira', async () => {
+    const plain = await fitted({})
+    const { hit, root, fit } = await fitted({ flag: true })
+    // A caixa inteira (e a escala) é a mesma de sem marca: 4 de altura, lado maior = 2.
+    expect(hit.bounds?.size.y).toBeCloseTo(4)
+    expect(fit.scale).toBeCloseTo(plain.fit.scale)
+    expect(fit.hh).toBeCloseTo(plain.fit.hh)
+    expect(root.scale.y).toBeCloseTo(plain.root.scale.y)
+    expect(root.position.y).toBeCloseTo(plain.root.position.y)
+    // O contato é só o corpo: 1 de altura (meia 0,25 depois da escala), centro 1,5 abaixo do
+    // centro da caixa inteira (0,75 depois da escala).
+    expect(fit.contact.hh).toBeCloseTo(0.25)
+    expect(fit.contact.hw).toBeCloseTo(0.25)
+    expect(fit.contact.y).toBeCloseTo(-0.75)
+    expect(fit.contact.x).toBeCloseTo(0)
+    // Pé no chão: o contato começa no pé (o mesmo 0 da caixa inteira).
+    const floor = await fitted({ flag: true }, 'floor')
+    expect(floor.fit.contact.y - floor.fit.contact.hh).toBeCloseTo(0)
+  })
+
+  it('a marca no nó pai tira os filhos; com todas as peças marcadas, vale a caixa inteira', async () => {
+    const parent = await fitted({ parent: true })
+    expect(parent.fit.contact.hh).toBeCloseTo(0.25)
+    const all = await fitted({ body: true, flag: true })
+    expect(all.hit.bounds?.contact).toBe(all.hit.bounds)
+    expect(all.fit.contact.hh).toBeCloseTo(all.fit.hh)
   })
 })
 

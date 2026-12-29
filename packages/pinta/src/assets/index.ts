@@ -90,4 +90,5 @@ export {
   type TileSpec,
 } from '../templates/builders'
 export { createMapObject } from '../tiles/mapObjects'
+export { createPintaPensaSketch } from './pensaSketch'
 export { pintaAssetFromWire, pintaAssetToWire } from './wire'

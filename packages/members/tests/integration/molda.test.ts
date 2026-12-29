@@ -9,12 +9,14 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { MAX_MOLDA_LESSON_CHARS } from '../../src/domain/course/lesson-block'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
+import { currentOwnedLessonCompatibilityHttp } from '../support/current-owned-lesson-compatibility-http'
 
-const USER = '33333333-3333-3333-3333-333333333333'
+const USER = '33333333-3333-4333-8333-333333333333'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
 
 type App = ReturnType<typeof buildApp>['app']
@@ -46,6 +48,7 @@ function seedMoldaBlock(
     lessonId,
     kind: 'molda',
     sortOrder: 30,
+    contentRevision: randomUUID().replaceAll('-', ''),
     content: { ...BLOCO, ...content } as never,
   })
   return blockId
@@ -58,9 +61,18 @@ function seedPintaLikeStudioBlock(courses: InMemoryCourseRepository, lessonId: s
     lessonId,
     kind: 'studio',
     sortOrder: 20,
+    contentRevision: randomUUID().replaceAll('-', ''),
     content: {
       kind: 'studio',
-      initialProject: { formatVersion: 2, name: 'p', files: { 'index.html': '' } },
+      // A base do bloco é um projeto de verdade do Estúdio (tipo, modo e os três arquivos): a
+      // entrega nativa confere a base publicada antes de responder pelo bloco.
+      initialProject: {
+        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+        formatVersion: 2,
+        mode: 'blocks',
+        name: 'p',
+        files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      },
     },
   })
   return blockId
@@ -69,7 +81,8 @@ function seedPintaLikeStudioBlock(courses: InMemoryCourseRepository, lessonId: s
 const path = (lessonId: string, blockId: string) =>
   `http://localhost/members/lessons/${lessonId}/blocks/${blockId}/molda-submission`
 
-const enviar = (app: App, lessonId: string, blockId: string, body: unknown) =>
+/** O corpo cru, como o navegador o manda (sem completar o comando). */
+const enviarCru = (app: App, lessonId: string, blockId: string, body: unknown) =>
   app.handle(
     new Request(path(lessonId, blockId), {
       method: 'POST',
@@ -77,6 +90,17 @@ const enviar = (app: App, lessonId: string, blockId: string, body: unknown) =>
       body: JSON.stringify(body),
     }),
   )
+
+/**
+ * A entrega como o bloco 3D a faz hoje: o comando leva o nonce da operação e a revisão PUBLICADA
+ * do bloco (a mesma que o GET da aula devolve).
+ */
+const enviar = async (app: App, lessonId: string, blockId: string, body: Record<string, unknown>) =>
+  enviarCru(app, lessonId, blockId, {
+    operationId: randomUUID(),
+    revision: await lessonBlockRevisionForTest(app, blockId),
+    ...body,
+  })
 
 const carregar = (app: App, lessonId: string, blockId: string) =>
   app.handle(new Request(path(lessonId, blockId), { headers: authHeaders }))
@@ -97,12 +121,13 @@ const abrirAula = (app: App, slug: string, lessonId: string) =>
   )
 
 function cenario() {
-  const { app, courses, entitlements } = buildApp()
+  const environment = buildApp(),
+    { app, courses, entitlements } = environment
   const { slug, lessonIds } = seedSampleCourse(courses)
   grantLifetime(entitlements, { userId: USER, courseRef: slug })
   const [lessonId] = lessonIds
   if (!lessonId) throw new Error('fixture sem aula')
-  return { app, courses, slug, lessonId }
+  return { app, courses, slug, lessonId, environment }
 }
 
 describe('bloco Molda — entrega', () => {
@@ -120,6 +145,24 @@ describe('bloco Molda — entrega', () => {
     const scene = (await readJson(voltou)).scene
     expect(scene).toMatchObject({ id: 'modelo-da-aula', name: 'minha-nave', formatVersion: 2 })
     expect(JSON.stringify(scene)).toBe(JSON.stringify(MODELO))
+  })
+
+  test('o corpo antigo, sem o nonce da operação ou sem a revisão do bloco, é recusado (400) e nada é guardado', async () => {
+    const { app, courses, lessonId } = cenario()
+    const blockId = seedMoldaBlock(courses, lessonId)
+    const revision = await lessonBlockRevisionForTest(app, blockId)
+
+    expect((await enviarCru(app, lessonId, blockId, { scene: MODELO })).status).toBe(400)
+    expect(
+      (await enviarCru(app, lessonId, blockId, { operationId: randomUUID(), scene: MODELO }))
+        .status,
+    ).toBe(400)
+    expect((await enviarCru(app, lessonId, blockId, { revision, scene: MODELO })).status).toBe(400)
+
+    expect((await readJson(await carregar(app, lessonId, blockId))).scene).toBeNull()
+    const completion = await concluir(app, lessonId)
+    expect(completion.status).toBe(409)
+    expect((await readJson(completion)).error.code).toBe('MOLDA_GATE_NOT_SUBMITTED')
   })
 
   test('documento torto, de outra geração ou sem o envelope é recusado e não abre o gate', async () => {
@@ -141,7 +184,8 @@ describe('bloco Molda — entrega', () => {
   test('modelo de outra geração recebe a frase que manda atualizar a página', async () => {
     const { app, courses, lessonId } = cenario()
     const blockId = seedMoldaBlock(courses, lessonId)
-    const res = await enviar(app, lessonId, blockId, { scene: { ...MODELO, formatVersion: 3 } })
+    // 6 = o Visionário (18/12/2026): o futuro passou a ser o 7.
+    const res = await enviar(app, lessonId, blockId, { scene: { ...MODELO, formatVersion: 7 } })
     expect(res.status).toBe(400)
     expect((await readJson(res)).error.message).toBe(
       'Atualize a página e abra o modelo no Molda antes de enviar.',
@@ -215,6 +259,8 @@ describe('bloco Molda — entrega', () => {
           method: 'POST',
           headers: authHeaders,
           body: JSON.stringify({
+            operationId: randomUUID(),
+            revision: await lessonBlockRevisionForTest(app, moldaId),
             asset: pintaAssetToWire(createLessonAsset('vector-sprite', 64, 'chave')),
           }),
         },
@@ -256,30 +302,34 @@ describe('bloco Molda — entrega', () => {
 })
 
 describe('bloco Molda — rascunho guardado na conta (`lesson-molda`)', () => {
-  const reservar = (app: App, tool: string, blockId: string) =>
-    app.handle(
-      new Request(`http://localhost/members/creations/${tool}/${blockId}/upload?audience=adult`, {
-        method: 'POST',
-        headers: authHeaders,
-        body: JSON.stringify({
-          formatVersion: 2,
-          name: 'minha-nave',
-          kind: 'model',
-          bytes: 100,
-          itemUpdatedAt: '2026-10-10T12:00:00.000Z',
-        }),
-      }),
+  const reservar = async (env: ReturnType<typeof buildApp>, tool: string, blockId: string) => {
+    const response = await currentOwnedLessonCompatibilityHttp(
+      env,
+      `/creations/${tool}/${blockId}/upload?audience=adult`,
+      'POST',
+      {
+        formatVersion: 2,
+        name: 'minha-nave',
+        kind: 'model',
+        bytes: 100,
+        itemUpdatedAt: '2026-10-10T12:00:00.000Z',
+      },
+      USER,
+      {},
     )
+    if (!response) throw new Error('Private adult draft fixture unavailable.')
+    return response
+  }
 
   test('o bloco de Molda guarda rascunho como `lesson-molda`, e só ele', async () => {
-    const { app, courses, lessonId } = cenario()
+    const { environment, courses, lessonId } = cenario()
     const moldaId = seedMoldaBlock(courses, lessonId)
     const studioId = seedPintaLikeStudioBlock(courses, lessonId)
 
-    expect((await reservar(app, 'lesson-molda', moldaId)).status).toBe(200)
-    expect((await reservar(app, 'lesson-molda', studioId)).status).toBe(404)
-    expect((await reservar(app, 'lesson-pinta', moldaId)).status).toBe(404)
-    expect((await reservar(app, 'lesson-molda', 'nao-e-uuid')).status).toBe(400)
+    expect((await reservar(environment, 'lesson-molda', moldaId)).status).toBe(200)
+    expect((await reservar(environment, 'lesson-molda', studioId)).status).toBe(404)
+    expect((await reservar(environment, 'lesson-pinta', moldaId)).status).toBe(404)
+    expect((await reservar(environment, 'lesson-molda', 'nao-e-uuid')).status).toBe(400)
   })
 })
 

@@ -73,7 +73,7 @@ test('legacy RED control becomes a fully verified graph, changes only the pair a
   const current = store.getState().project!
   expect(JSON.parse(content(current.tree!, 'package.json'))).toEqual({
     ...manifest,
-    devDependencies: { ...manifest.devDependencies, vite: '8.1.6' },
+    devDependencies: { ...manifest.devDependencies, vite: '8.1.7' },
   })
   for (const [path, node] of Object.entries(original.tree!))
     if (!['package.json', 'package-lock.json'].includes(path))
@@ -140,8 +140,22 @@ test('concurrent source, profile and authorship changes cannot commit a prepared
   }
 })
 
-test('only the exact retired spec is repaired; malformed or oversized manifests are refused', () => {
-  for (const version of ['8.1.6', '^8.0.16', 'latest', '8.0.15'])
+test('the two exact retired Vite versions are repaired without changing unrelated dependencies', () => {
+  for (const field of ['dependencies', 'devDependencies']) {
+    for (const vite of ['8.0.16', '8.1.6']) {
+      const source = { name: 'existing-game', [field]: { vite, typescript: '5.9.3' } }
+      const next = updateLegacyProToolchainManifest(JSON.stringify(source))
+      expect(JSON.parse(next!)).toEqual({
+        name: 'existing-game',
+        [field]: { vite: '8.1.7', typescript: '5.9.3' },
+      })
+      expect(updateLegacyProToolchainManifest(next!)).toBeNull()
+    }
+  }
+})
+
+test('only exact retired specs are repaired; malformed or oversized manifests are refused', () => {
+  for (const version of ['8.1.7', '^8.1.6', '^8.0.16', 'latest', '8.0.15'])
     expect(
       updateLegacyProToolchainManifest(JSON.stringify({ devDependencies: { vite: version } })),
     ).toBeNull()

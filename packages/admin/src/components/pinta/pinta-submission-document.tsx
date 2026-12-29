@@ -10,6 +10,7 @@ import {
   type PintaReviewScope,
   pintaReviewURL,
 } from '@/lib/pinta-lesson-review'
+import { FaixaWorkPanel } from '../professor/faixa-work-panel'
 import { PintaEmbed } from './pinta-embed'
 
 export function PintaSubmissionDocument({
@@ -19,7 +20,10 @@ export function PintaSubmissionDocument({
   snapshot: PintaLessonDelivery
   scope: PintaReviewScope
 }) {
-  const [loaded, setLoaded] = useState<{ identity: string; json: string } | null>(null)
+  // `root` = o desenho de cima já lido: o trabalho da faixa mora no topo dele (`FaixaWorkPanel`).
+  const [loaded, setLoaded] = useState<{ identity: string; json: string; root: unknown } | null>(
+    null,
+  )
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [downloading, setDownloading] = useState(false)
@@ -28,14 +32,15 @@ export function PintaSubmissionDocument({
   const userId = scope.userId,
     blockId = snapshot.source.itemId
   const identity = url + ':' + userId + ':' + blockId
-  const document = loaded?.identity === identity ? loaded.json : null
+  const current = loaded?.identity === identity ? loaded : null
+  const document = current?.json ?? null
   useEffect(() => {
     const controller = new AbortController()
     setLoaded(null)
     setError(null)
     void loadPintaReviewDocumentURL(url, { userId, blockId }, controller.signal)
       .then((value) => {
-        if (!controller.signal.aborted) setLoaded({ identity, json: value.json })
+        if (!controller.signal.aborted) setLoaded({ identity, json: value.json, root: value.root })
       })
       .catch(() => {
         if (!controller.signal.aborted)
@@ -72,6 +77,7 @@ export function PintaSubmissionDocument({
             className="h-[36rem]"
             features={{ resize: false, export: false }}
           />
+          <FaixaWorkPanel document={current?.root} />
         </>
       ) : (
         <p role={error ? 'alert' : 'status'}>{error ?? 'Abrindo o desenho completo…'}</p>

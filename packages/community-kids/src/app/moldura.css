@@ -1,0 +1,1804 @@
+/* ============================================================
+   A MOLDURA DO KIDS: o menu do lado, o alto e a barra do celular, igual nas sete faixas. As peças
+   (a linha, o quadrado, o menu aberto) são do design system, em `packages/ui/src/kids/pecas.css`;
+   aqui fica só o lugar delas na página.
+   ============================================================ */
+:root {
+  /* O alto do celular e a reserva para a barra de baixo, que é medida quando aparece. */
+  --kids-topo: 4rem;
+  --kids-barra: var(--sz-lesson-tabs-height, 6rem);
+}
+@media (width >= 64rem) {
+  :root {
+    --kids-barra: 0px;
+  }
+}
+/* Avisos acima da barra, só nas páginas que a exibem. */
+:root:has(.kids-menu.kz-menu--barra) {
+  --kz-pe-dos-avisos: var(--kids-barra);
+}
+/* A alça do menu e o pé da aula param onde o menu termina. */
+.kids-shell-row {
+  --kids-menu-width: var(--fx-menu);
+}
+
+@layer components {
+  /* ── Do lado ── */
+  .kz-lateral {
+    position: sticky;
+    top: 0;
+    display: none;
+    flex: none;
+    width: var(--fx-menu);
+    height: 100dvh;
+    overflow: hidden;
+    transition:
+      width 0.3s ease-in-out,
+      opacity 0.3s ease-in-out;
+  }
+  .kz-lateral--recolhido {
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .kz-lateral__miolo {
+    display: flex;
+    flex-direction: column;
+    width: var(--fx-menu);
+    height: 100%;
+    padding: 24px 16px 18px;
+  }
+  .kz-lateral[data-band="faisca"] .kz-lateral__miolo {
+    padding-inline: 1.125rem;
+  }
+  .kz-lateral[data-band="faisca"] .kz-lateral__logo {
+    min-height: 3.75rem;
+  }
+  .kz-lateral[data-band="faisca"] .kz-lateral__lista {
+    gap: 0.5rem;
+  }
+  .kz-lateral__logo {
+    display: block;
+    flex: none;
+    min-height: 44px;
+    padding: 4px 8px 18px;
+  }
+  .kz-lateral__lista {
+    flex: 1;
+    min-height: 0;
+    margin-bottom: calc(var(--fx-vao) * 0.6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .kz-logo {
+    width: calc(var(--kz-logo, var(--fx-menu) * 0.74) * var(--kz-logo-parte, 1));
+    height: auto;
+  }
+  /* A marca sem o "kids" é mais curta: a mesma altura de letra pede menos largura. */
+  .kz-logo--adulto {
+    --kz-logo-parte: 0.8;
+  }
+  .kz-numeros {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 8px 10px;
+  }
+  .kz-numero {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .kz-numero > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--kz-menu-dias);
+  }
+  .kz-numero[data-de="xp"] > svg {
+    color: var(--kz-menu-xp);
+  }
+  .kz-numero[data-de="moedas"] > svg {
+    color: var(--kz-amarelo);
+  }
+  /* No alto da página o fundo é claro: a cor vai no número inteiro. */
+  .kz-numeros--pagina {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: var(--fx-raio);
+  }
+  .kz-numeros--pagina .kz-numero {
+    gap: 0.3em;
+    color: var(--kz-dias);
+    font-weight: 900;
+    font-size: var(--fx-texto);
+  }
+  .kz-numeros--pagina .kz-numero[data-de="moedas"] {
+    color: var(--kz-moedas);
+  }
+  .kz-numeros--pagina .kz-numero[data-de="xp"] {
+    color: var(--sz-action);
+  }
+  .kz-numeros--pagina .kz-numero > svg {
+    width: 1.35em;
+    height: 1.35em;
+    color: inherit;
+  }
+
+  /* ── No celular e no tablet em pé ── */
+  .kz-topo {
+    --kz-logo: 11.875rem;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--kids-topo);
+    padding: 0 28px;
+    color: var(--kz-branco);
+  }
+  .kz-topo__logo {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    margin-right: auto;
+  }
+  .kz-topo .kz-logo {
+    max-width: 100%;
+  }
+  .kz-topo .kz-numero {
+    gap: 3px;
+    font-weight: 900;
+    font-size: 1rem;
+  }
+  /* Só a do menu mora no fundo da tela: a barra da chamada, na sala ao vivo, usa o mesmo desenho. */
+  .kids-menu.kz-menu--barra {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    gap: 2px;
+    padding: 8px 6px calc(12px + env(safe-area-inset-bottom));
+  }
+  @media (width < 40rem) {
+    .kz-topo {
+      --kz-logo: 8.5rem;
+      padding-inline: 16px;
+    }
+  }
+  /* No tablet os dias seguidos estão no Início. */
+  @media (width >= 40rem) {
+    .kz-topo .kz-numero {
+      display: none;
+    }
+  }
+
+  /* ── A família ── */
+  .kz-familia {
+    width: auto;
+    max-width: 100%;
+    height: calc(var(--fx-zappy) * 2.3);
+    object-fit: contain;
+  }
+  /* ── As novidades da Faísca: duas figuras com o nome ── */
+  .kz-novidades {
+    display: flex;
+    gap: calc(var(--fx-vao) * 0.7);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-novidades > li {
+    flex: 1 1 15.5rem;
+    min-width: 0;
+  }
+  .kz-novidades img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 25 / 16;
+    margin-bottom: 12px;
+    border-radius: var(--fx-raio-carta);
+    object-fit: cover;
+  }
+
+  /* ── As festas ── */
+  .kz-medalha {
+    --kz-lado-medalha: calc(var(--fx-espera) * 0.75);
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--kz-lado-medalha);
+    height: var(--kz-lado-medalha);
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(var(--kz-lado-medalha) / 30) var(--kz-amarelo);
+    object-fit: cover;
+  }
+  .kz-medalha__lugar {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--kz-azul);
+  }
+  .kz-medalha__lugar > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .kz-medalha .kz-familia {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    max-width: none;
+    height: 65%;
+    transform: translateX(-50%);
+  }
+  .kz-medalha__estrela {
+    position: absolute;
+    top: 17%;
+    left: 14%;
+    width: 10%;
+    height: 10%;
+    color: var(--kz-amarelo);
+  }
+  .kz-medalha .kz-ladrilho {
+    --kz-lado: calc(var(--kz-lado-medalha) * 0.27);
+    position: absolute;
+    right: 1%;
+    bottom: 4%;
+    outline: calc(var(--kz-lado-medalha) / 46) solid var(--kz-branco);
+  }
+  .kz-mapa-proxima {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem;
+    padding: clamp(1rem, 2vw, 1.75rem);
+    color: var(--kz-branco);
+    background: var(--kz-azul);
+    border-radius: var(--fx-raio-carta);
+    box-shadow: 0 5px 0 var(--kz-azul-degrau);
+  }
+  .kz-mapa-proxima :is(.kz-secao, .kz-apoio) {
+    color: inherit;
+  }
+  @media (width < 600px) {
+    .kz-mapa-proxima {
+      gap: 0.5rem;
+    }
+    .kz-mapa-proxima > div {
+      flex-basis: 50%;
+    }
+    .kz-mapa-proxima > .kz-botao {
+      width: 100%;
+    }
+  }
+  .kz-festa-quadro {
+    display: grid;
+    padding: 20px 40px 0;
+    border-radius: var(--fx-raio-janela);
+    background: var(--kz-branco);
+  }
+  .kz-festa-quadro .kz-familia {
+    height: calc(var(--fx-espera) * 0.85);
+  }
+  [data-band="faisca"] .kz-festa-aniversario .kz-familia {
+    height: calc(var(--fx-espera) * 0.74);
+  }
+  [data-band="faisca"] .kz-festa-aniversario .kz-acoes > .kz-botao {
+    min-width: min(100%, 21.875rem);
+  }
+  [data-band="faisca"] .kz-festa-do-mapa .kz-festa__miolo {
+    max-width: 64rem;
+  }
+  .kz-festa-do-mapa .kz-festa-quadro {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    align-items: center;
+    width: min(100%, 44rem);
+    padding: var(--fx-vao);
+  }
+  .kz-festa-do-mapa .kz-festa-quadro .kz-figura,
+  .kz-festa-do-mapa .kz-festa-quadro .kz-familia {
+    width: 100%;
+    height: auto;
+  }
+  .kz-festa-do-mapa .kz-festa-quadro .kz-figura {
+    aspect-ratio: 1;
+  }
+  @media (height <= 42rem) {
+    .kz-festa-do-mapa {
+      padding-block: var(--fx-vao);
+    }
+    .kz-festa-do-mapa .kz-festa-quadro {
+      width: min(100%, 64dvh);
+      padding: calc(var(--fx-vao) * 0.6);
+    }
+    .kz-festa-do-mapa .kz-festa__miolo > .kz-figura {
+      width: min(calc(var(--fx-zappy) * var(--kz-vezes)), 22dvh);
+      height: auto;
+      aspect-ratio: 1;
+    }
+  }
+  .kz-festa-do-mapa .kz-ganhos .kz-apoio {
+    display: inline;
+    color: inherit;
+  }
+  :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+    .kz-festa-do-mapa
+    .kz-ganhos
+    > li {
+    background: color-mix(in srgb, var(--kz-branco) 16%, transparent);
+    color: var(--kz-branco);
+  }
+  .kz-festa-do-mapa .kz-ganhos .kz-ladrilho {
+    color: var(--kz-amarelo);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-festa-do-mapa
+    .kz-ganhos
+    .kz-ladrilho {
+    display: none;
+  }
+  .kz-festa-capa {
+    width: calc(var(--fx-espera) * 1.4);
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 8px solid var(--kz-branco);
+    border-radius: var(--fx-raio-carta);
+    object-fit: cover;
+  }
+  .kz-festa-ferramentas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-festa-ferramentas > span:first-child {
+    width: calc(var(--fx-zappy) * 2.1);
+    height: calc(var(--fx-zappy) * 2.1);
+  }
+  .kz-festa-ferramentas > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 2);
+  }
+  /* O placar e as trilhas: lado a lado na tela cheia, um embaixo do outro no cartão. */
+  .kz-festa-contas {
+    width: 100%;
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+    text-align: left;
+  }
+  .kz-festa-nota {
+    max-width: 46ch;
+    margin: 0;
+    font-size: var(--fx-texto);
+    text-wrap: balance;
+  }
+  @media (width >= 56.25rem) {
+    :is([data-band="construtor"], [data-band="inventor"]) .kz-festa-contas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: calc(var(--fx-vao) * 0.6);
+    }
+    .kz-festa-contas > li > .kz-item {
+      height: 100%;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-festa-ferramentas > span:first-child {
+      width: calc(var(--fx-zappy) * 1.2);
+      height: calc(var(--fx-zappy) * 1.2);
+    }
+    .kz-festa-ferramentas > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 1.4);
+    }
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) {
+    .kz-festa-capa {
+      border: 0;
+    }
+    .kz-festa-nota {
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+    .kz-festa-ferramentas > span:first-child {
+      width: calc(var(--fx-zappy) * 1.5);
+      height: calc(var(--fx-zappy) * 1.5);
+    }
+    .kz-festa-ferramentas > .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 1.5);
+    }
+    /* No cartão não cai confete: o resumo é a festa. */
+    .kz-festa .kids-confetti-piece {
+      display: none;
+    }
+  }
+
+  /* ── Outra pessoa entrou: um rosto por perfil ── */
+  .kz-rostos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--fx-vao) * 0.8);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-rostos a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6em;
+    height: 100%;
+    padding: calc(var(--fx-vao) * 0.9);
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-cor);
+    box-shadow: 0 calc(var(--fx-relevo) + 1px) 0 var(--kz-degrau);
+    color: var(--kz-branco);
+    text-align: center;
+  }
+  .kz-rostos .kz-nome {
+    width: 100%;
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+  .kz-rostos .kz-rostos__foto {
+    width: calc(var(--fx-selo) * 1.3);
+    height: calc(var(--fx-selo) * 1.3);
+    border: 4px solid var(--kz-branco);
+    font-size: calc(var(--fx-selo) * 0.5);
+  }
+
+  /* ── Sem internet ── */
+  .kz-internet {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    margin: calc(var(--fx-vao) * 0.7) var(--fx-margem) 0;
+    padding: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-quase-suave);
+    box-shadow: inset 0 0 0 2px var(--kz-amarelo);
+    color: var(--kz-quase-texto);
+  }
+  .kz-internet__texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-internet__texto > * {
+    display: block;
+    color: inherit;
+  }
+
+  /* ── O tempo de uso ── */
+  .kz-minutos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .kz-minutos > i {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--kz-amarelo);
+    box-shadow: inset 0 0 0 2px var(--kz-amarelo-degrau);
+  }
+  .kz-janela .kz-minutos {
+    justify-content: center;
+    gap: 12px;
+  }
+  .kz-janela .kz-minutos > i {
+    width: 54px;
+    height: 54px;
+    box-shadow: 0 5px 0 var(--kz-amarelo-degrau);
+  }
+  .kz-tempo {
+    position: fixed;
+    right: 28px;
+    bottom: calc(var(--fx-toque) + var(--fx-vao) * 1.5 + 12px);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.7);
+    max-width: calc(100vw - 32px);
+    padding: calc(var(--fx-vao) * 0.7);
+    border: 0;
+    box-shadow:
+      0 0 0 4px var(--kz-amarelo),
+      0 calc(var(--fx-relevo) + 4px) 0 4px var(--kz-amarelo-degrau);
+  }
+  .kz-tempo__zappy {
+    flex: none;
+    width: var(--fx-zappy);
+    height: var(--fx-zappy);
+  }
+  .kz-tempo__texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .kz-boa-noite {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    display: none;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 40px 24px;
+    overflow-y: auto;
+    border: 0;
+    background: var(--sz-menu);
+    color: var(--kz-branco);
+  }
+  .kz-boa-noite[open] {
+    display: grid;
+    place-items: center;
+  }
+  .kz-boa-noite::backdrop {
+    background: none;
+  }
+  .kz-boa-noite__miolo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.9);
+    width: 100%;
+    font-weight: 800;
+    font-size: calc(var(--fx-texto) * 1.05);
+    text-align: center;
+  }
+  .kz-boa-noite__miolo > p {
+    margin: 0;
+  }
+  /* O marinho do "Chamar um adulto" sumiria no fundo. */
+  .kz-boa-noite .kz-botao--adulto {
+    --kz-cor: var(--kz-noite-adulto);
+    --kz-degrau: var(--kz-noite-painel);
+  }
+  .kz-boa-noite .kz-titulo {
+    color: inherit;
+    outline: none;
+  }
+  .kz-boa-noite__cena {
+    position: relative;
+    display: block;
+    width: min(100%, calc(var(--fx-janela) * 1.04), 74dvh);
+  }
+  .kz-boa-noite__cena .kz-familia {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--fx-raio-janela);
+    box-shadow: 0 0 0 3px var(--kz-noite-contorno);
+  }
+  .kz-boa-noite__zappy {
+    position: absolute;
+    right: 3.4%;
+    bottom: 5%;
+    width: calc(var(--fx-zappy) * 1.4);
+    height: calc(var(--fx-zappy) * 1.4);
+  }
+  .kz-boa-noite__continua {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+    padding: 12px 26px 12px 12px;
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-noite-painel);
+    text-align: left;
+  }
+  .kz-boa-noite__continua > img {
+    flex: none;
+    width: clamp(6.75rem, 18vw, 9.375rem);
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--fx-raio-carta) * 0.6);
+    object-fit: cover;
+  }
+  .kz-boa-noite__continua > span > * {
+    display: block;
+    color: inherit;
+  }
+  .kz-boa-noite__continua .kz-apoio {
+    color: var(--sz-menu-text);
+  }
+  @media (width < 40rem) {
+    .kz-tempo {
+      right: 14px;
+      bottom: calc(var(--kids-barra, 5.5rem) + 14px);
+      left: 14px;
+      flex-wrap: wrap;
+      max-width: none;
+    }
+    .kz-tempo > .kz-botao {
+      width: 100%;
+    }
+    .kz-boa-noite {
+      padding: 28px 16px;
+    }
+    .kz-boa-noite__zappy {
+      width: var(--fx-zappy);
+      height: var(--fx-zappy);
+    }
+    .kz-boa-noite .kz-acoes {
+      width: 100%;
+      flex-direction: column;
+    }
+    .kz-boa-noite .kz-acoes > .kz-botao {
+      width: 100%;
+    }
+  }
+
+  /* ── O baú: o mesmo desenho nas sete faixas, só muda o tamanho ── */
+  .kz-bau {
+    --kz-bau: 96px;
+    --kz-vezes: 1.5;
+    display: block;
+    flex: none;
+    width: calc(var(--kz-bau) * var(--kz-vezes));
+    height: calc(var(--kz-bau) * var(--kz-vezes));
+    margin-inline: auto;
+  }
+  .kz-bau > img {
+    width: 100%;
+    height: 100%;
+  }
+  .kz-bau:is([data-momento="abrindo"], [data-momento="aberto"], [data-momento="pronto"]) {
+    --kz-vezes: 2.1;
+  }
+  .kz-bau[data-momento="nao-abriu"] {
+    --kz-vezes: 1.8;
+  }
+  .kz-bau[data-momento="abrindo"] {
+    animation: kz-bau-treme 0.9s ease-in-out infinite;
+  }
+  [data-band="faisca"] .kz-bau {
+    --kz-bau: 124px;
+  }
+  [data-band="faisca"] .kz-bau[data-momento="fechado"] {
+    --kz-vezes: 1.85;
+  }
+  [data-band="construtor"] .kz-bau {
+    --kz-bau: 90px;
+  }
+  [data-band="inventor"] .kz-bau {
+    --kz-bau: 84px;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-bau {
+    --kz-bau: 78px;
+  }
+  .kz-bau-etapas {
+    --kz-bau-selo: 84px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.9);
+    margin: 0;
+    padding: 6px 0 14px;
+    list-style: none;
+  }
+  [data-band="faisca"] .kz-bau-etapas {
+    --kz-bau-selo: 88px;
+  }
+  [data-band="construtor"] .kz-bau-etapas {
+    --kz-bau-selo: 78px;
+  }
+  [data-band="inventor"] .kz-bau-etapas {
+    --kz-bau-selo: 72px;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-bau-etapas {
+    --kz-bau-selo: 64px;
+  }
+  @media (width < 40rem) {
+    .kz-bau-etapas,
+    [data-band] .kz-bau-etapas {
+      --kz-bau-selo: 60px;
+      gap: 14px;
+    }
+  }
+
+  /* As cenas da janela têm o canto do cartão. */
+  .kz-janela .kz-familia {
+    border-radius: var(--fx-raio-carta);
+  }
+
+  /* ── A ajuda dentro da aula ── */
+  .kz-ajuda__rosto {
+    flex: none;
+    width: calc(var(--fx-zappy) * 0.95);
+    height: calc(var(--fx-zappy) * 0.95);
+  }
+  .kz-familia.kz-ajuda__rosto {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  @media (width < 40rem) {
+    /* No celular o rosto fica na linha do X, e a pergunta embaixo com a largura toda. */
+    .kz-ajuda .kz-janela__miolo .kz-janela__titulo {
+      flex-wrap: wrap;
+      padding-inline: 0;
+    }
+    .kz-ajuda--aula .kz-acoes > .kz-botao--seguir {
+      order: -1;
+    }
+    .kz-ajuda--aula .kz-janela__miolo {
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-ajuda--aula .kz-janela__miolo .kz-janela__titulo {
+      row-gap: 0.25rem;
+    }
+    .kz-ajuda--aula .kz-ajuda__rosto {
+      width: var(--fx-ouvir);
+      height: var(--fx-ouvir);
+    }
+    /* O rosto e o Ouvir dividem a linha do X. A pergunta usa toda a linha seguinte. */
+    .kz-ajuda .kz-janela__titulo > :is(h2, .kz-janela__cabecalho) {
+      order: 1;
+      flex: 1 0 100%;
+    }
+  }
+  .kz-familia.kz-ajuda__cena {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 230px;
+    margin-inline: auto;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-familia.kz-ajuda__cena {
+    height: 200px;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-familia.kz-ajuda__cena {
+    height: 170px;
+  }
+  .kz-ajuda .kz-escolhas,
+  .kz-ajuda .kz-campo {
+    width: 100%;
+  }
+  /* As quatro respostas do Explorador: duas e duas. */
+  [data-band="explorador"] .kz-ajuda .kz-escolhas--figura {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  /* A Faísca: três figuras grandes, com a palavra embaixo. No celular, duas e uma. */
+  .kz-ajuda__figuras {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (width < 40rem) {
+    .kz-ajuda__figuras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kz-ajuda__figuras > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  .kz-ajuda__figuras .kz-escolha {
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--fx-vao) * 0.6) 0.5em;
+    text-align: center;
+  }
+  .kz-ajuda__figuras .kz-ladrilho {
+    --kz-lado: clamp(3.5rem, 12vw, 6.75rem);
+  }
+
+  /* ── Os combinados do Mural: a linha inteira é o toque, com a caixa grande no fim ── */
+  .kz-combinado {
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: calc(var(--fx-vao) * 0.45);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  .kz-combinado:has(> input:checked) {
+    background: var(--kz-certo-suave);
+  }
+  .kz-combinado > input {
+    display: grid;
+    place-items: center;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+    border-radius: 30%;
+  }
+  .kz-combinado > input:checked::before {
+    width: 28%;
+    height: 56%;
+    margin: 0 0 12%;
+  }
+  .kz-combinado > span {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-combinado .kz-ladrilho {
+    grid-row: 1 / span 2;
+  }
+
+  /* ── A conversa: o texto de uma mensagem do Mural, do Clube e dos Recados ── */
+  /* O bico da mensagem de outra pessoa, na altura do rosto dela. */
+  .kz-mensagem {
+    position: relative;
+  }
+  .kz-mensagem::before {
+    position: absolute;
+    top: 1.125rem;
+    left: -8px;
+    width: 16px;
+    height: 16px;
+    background: inherit;
+    box-shadow: calc(var(--fx-contorno) * -1) var(--fx-contorno) 0 0 var(--sz-line);
+    transform: rotate(45deg);
+    content: "";
+  }
+  .kz-fala {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .kz-fala > :first-child {
+    margin-top: 0;
+  }
+  .kz-fala > :last-child {
+    margin-bottom: 0;
+  }
+  .kz-fala img {
+    max-height: 18rem;
+    border-radius: 0.75rem;
+  }
+}
+
+/* A `.lesson-prose` mora fora de camada e venceria uma regra daqui de dentro. */
+.kz-fala.lesson-prose {
+  font-size: var(--fx-texto);
+  line-height: 1.5;
+}
+/* Na Faísca a conversa vem uma mensagem por vez, em letra grande. */
+[data-band="faisca"] .kz-fala {
+  font-weight: 900;
+  font-size: var(--fx-cartao);
+  line-height: 1.3;
+}
+
+@keyframes kz-bau-treme {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  15%,
+  45% {
+    rotate: -5deg;
+  }
+  30% {
+    rotate: 5deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kz-bau[data-momento="abrindo"] {
+    animation: none;
+  }
+}
+[data-sz-reduced-motion="true"] .kz-bau[data-momento="abrindo"] {
+  animation: none;
+}
+
+/* O pé do simulado acompanha a questão longa acima da navegação fixa. Na rolagem
+   até o fim ele ocupa o próprio lugar, sem tapar a última alternativa. */
+[data-sz-pagina] .kz-jogo:is([data-tamanho], [data-sondagem-do-realizador]) > .kz-pe-do-jogo {
+  position: sticky;
+  z-index: 2;
+  bottom: var(--kids-barra);
+}
+[data-sz-pagina]
+  .kz-jogo:is([data-tamanho], [data-sondagem-do-realizador])
+  .kz-jogo__corpo
+  :focus-visible {
+  scroll-margin-bottom: calc(var(--kids-barra) + 2 * var(--fx-toque-g) + 2 * var(--fx-vao));
+}
+
+/* ── O jogo em quadro: ocupa o lugar do mapa, com o menu sempre à vista ── */
+.kz-quadro-do-jogo {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+  /* No celular deitado sobram menos de 24rem. Quem rola é o jogo, dentro do quadro. */
+  min-height: 0;
+  border: 0;
+  background: var(--sz-ground);
+}
+@media (width >= 64rem) {
+  .kz-quadro-do-jogo {
+    height: 100dvh;
+  }
+}
+/* Com largura, para o jogo medir certo, mas fora da vista. */
+.kz-quadro-do-jogo--escondido {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+}
+/* A janela do jogo por cima do mapa: só ela aparece, o resto do quadro é transparente. */
+.kz-quadro-do-jogo--por-cima {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  height: 100dvh;
+  background: transparent;
+}
+.kz-quadro-do-jogo--na-frente {
+  position: relative;
+  z-index: 60;
+}
+/* Em telas sem menu lateral, o painel abre até a borda do aparelho.
+   Ao fechar, a partida volta ao espaço entre as barras de navegação. */
+@media (width < 64rem) {
+  .kz-quadro-do-jogo--na-frente {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+  }
+}
+.kz-atras-da-janela {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: var(--kz-painel-veu);
+}
+
+@layer components {
+  :has(> .kz-abrindo-recado),
+  .kz-jogo:has(> .kz-jogo__corpo > :is(.kz-abrindo-prova, .kz-abrindo-desafio)),
+  .kz-jogo:is(.kz-mapa-pendente, .kz-jogo-pendente) {
+    min-height: 100dvh;
+  }
+  @media (width < 64rem) {
+    :has(> .kz-abrindo-recado),
+    .kz-jogo:has(> .kz-jogo__corpo > :is(.kz-abrindo-prova, .kz-abrindo-desafio)),
+    .kz-jogo:is(.kz-mapa-pendente, .kz-jogo-pendente) {
+      min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+    }
+  }
+  .kz-mapa-pendente > .kz-alto-do-mapa {
+    display: none;
+  }
+  .kz-mapa-pendente__mar {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    background: url("/mapas/mar-da-espera.svg") center / cover no-repeat;
+  }
+  .kz-mapa-pendente .kz-no-lugar > .kz-carta {
+    width: fit-content;
+    max-width: 100%;
+    flex: none;
+  }
+  .kz-abrindo-desafio .kz-espera__cena {
+    background: transparent;
+    height: auto;
+  }
+  .kz-abrindo-desafio .kz-espera__cena .kz-figura {
+    --fx-zappy: min(12rem, 26dvh);
+  }
+  .kz-abrindo-prova .kz-espera__titulo {
+    display: contents;
+  }
+  .kz-abrindo-prova .kz-pontos {
+    order: 1;
+  }
+  .kz-abrindo-recado .kz-espera__titulo,
+  .kz-mapa-pendente .kz-espera__titulo {
+    flex-direction: column;
+  }
+}
+
+/* A região de avisos da voz continua montada e só ocupa espaço quando tem texto. */
+.kz-ajuda--aula [data-sz-voice-input]:has(> [role="status"]:empty) {
+  gap: 0;
+}
+.kz-ajuda--aula:has(.kz-ajuda__figuras) [data-sz-voice-input] .kz-botao:only-child {
+  width: 100%;
+}
+.kz-ajuda--aula:has(.kz-escolhas--linha) textarea[rows="1"] {
+  padding-block: 0.45em;
+}
+
+/* No Explorador, o número da parte acompanha a pergunta. */
+.kz-ajuda--aula .kz-janela__cabecalho {
+  min-width: 0;
+}
+.kz-ajuda--aula .kz-janela__cabecalho > p {
+  margin: 0;
+  color: var(--sz-ink-muted);
+}
+.kz-ajuda--aula:has([data-sz-gravando]) .kz-janela__cabecalho > p {
+  display: none;
+}
+@media (width >= 40rem) {
+  /* Campo e voz formam um grupo mais próximo que as seções da janela. */
+  .kz-ajuda--aula .kz-campo:has(+ [data-sz-voice-input]) {
+    margin-block-end: calc(var(--fx-vao) * -0.75);
+  }
+  .kz-ajuda--aula .kz-campo + [data-sz-voice-input] {
+    margin-block-start: calc(var(--fx-texto) * 0.6);
+  }
+  .kz-ajuda--aula:has(.kz-escolhas--linha) .kz-acoes {
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  .kz-ajuda--aula textarea[rows="2"] {
+    min-height: 4.6em;
+    padding: 0.6em 0.9em;
+  }
+  .kz-ajuda--aula .kz-escolhas--linha {
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-ajuda--aula .kz-escolhas--linha .kz-escolha {
+    min-height: calc(var(--fx-toque) * 1.25);
+    padding: 0.5em 0.8em;
+    border-radius: calc(var(--fx-raio) + 4px);
+    font-size: var(--fx-texto);
+    line-height: 1.25;
+  }
+}
+/* As três figuras da Faísca têm espaço para o título e o Ouvir na mesma linha. */
+@media (width >= 57rem) and (height >= 42rem) {
+  .kz-ajuda--aula:has(.kz-ajuda__figuras):not(:has([data-sz-gravando])) {
+    padding: 2.75rem 3rem 2.625rem;
+    & .kz-janela__fechar {
+      inset: 1.375rem 1.375rem auto auto;
+    }
+    & .kz-janela__miolo {
+      gap: 1.5rem;
+    }
+    & .kz-janela__titulo {
+      gap: 1.375rem;
+    }
+    & .kz-ajuda__rosto {
+      width: 7.5rem;
+      height: 7.5rem;
+    }
+    & .kz-janela__titulo .kz-secao {
+      font-size: 2.25rem;
+    }
+    & .kz-ajuda__figuras .kz-escolha {
+      gap: 0.75rem;
+      padding: 1rem 0.75rem 1.125rem;
+      font-size: 1.3125rem;
+      line-height: normal;
+    }
+    & .kz-ajuda__figuras .kz-ladrilho {
+      --kz-lado: 6.75rem;
+      border-radius: 2rem;
+    }
+    & .kz-acoes {
+      gap: 1.125rem;
+      justify-content: center;
+    }
+  }
+}
+
+/* O campo permanece montado: ao parar, a fala volta à mesma caixa. */
+.kz-ajuda--pedido .kz-janela__miolo:has([data-sz-gravando]) > :not([data-sz-gravando]),
+.kz-ajuda--aula .kz-janela__miolo:has([data-sz-gravando]) > .kz-campo {
+  display: none;
+}
+.kz-ajuda [data-sz-gravando] {
+  width: 100%;
+}
+.kz-gravando-pedido {
+  display: grid;
+  justify-items: center;
+  gap: var(--fx-vao);
+  text-align: center;
+}
+.kz-gravando-pedido > p {
+  max-width: 29ch;
+}
+.kz-ajuda .kz-gravando-pedido .kz-ajuda__rosto {
+  margin-inline: auto;
+  width: calc(2 * var(--fx-toque));
+  height: calc(2 * var(--fx-toque));
+}
+.kz-gravando-aula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(0.6 * var(--fx-vao));
+  border-radius: var(--fx-raio-carta);
+  padding: calc(0.7 * var(--fx-vao));
+  background: var(--sz-ground);
+  margin-bottom: var(--fx-vao);
+}
+.kz-gravando-aula > div {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.kz-gravando-aula strong::before {
+  display: inline-block;
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 0.5em;
+  background: var(--kz-vermelho);
+  border-radius: 50%;
+}
+.kz-ondas {
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+  width: min(19rem, 100%);
+  height: var(--fx-toque);
+  color: var(--sz-action);
+}
+.kz-gravando-pedido .kz-ondas {
+  height: calc(1.6 * var(--fx-toque));
+}
+.kz-ondas > span {
+  flex: 1;
+  height: 12%;
+  background: currentColor;
+  border-radius: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kz-ondas > span {
+    transition: height 90ms linear;
+  }
+}
+@media (width < 40rem), (height < 42rem) {
+  /* As opções voltam ao parar. A gravação e o botão Parar ficam à vista. */
+  .kz-ajuda--aula:has([data-sz-gravando]) .kz-janela__miolo > :is(.kz-escolhas, .kz-janela__frase) {
+    display: none;
+  }
+  .kz-ajuda--aula:has([data-sz-gravando]) .kz-janela__titulo .kz-ajuda__rosto {
+    margin-inline-end: 0;
+  }
+  .kz-ajuda--aula:has([data-sz-gravando]) .kz-janela__miolo > .kz-acoes {
+    position: static;
+  }
+}
+
+/* Enquanto a cópia é feita, o Explorador continua na galeria, entre as duas barras. */
+.kids-shell-row .kz-galeria[data-band="explorador"]:has(> .kz-espera) {
+  min-height: 100dvh;
+}
+@media (width < 64rem) {
+  .kids-shell-row .kz-galeria[data-band="explorador"]:has(> .kz-espera) {
+    min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+  }
+}
+.kz-galeria[data-band="explorador"] > .kz-espera .kz-espera__titulo {
+  flex-direction: column;
+}
+
+/* O topo fica no lugar durante a abertura do editor e quando a galeria ainda está fechada. */
+.kz-porta-galeria {
+  height: 100%;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.kz-porta-galeria > .kz-recado--pagina,
+.kz-porta-galeria > .kz-espera {
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+.kz-porta-galeria > .kz-recado--pagina {
+  flex-grow: 1;
+}
+.kz-porta-galeria[data-band="faisca"] .kz-espera__cena {
+  background: transparent;
+  height: auto;
+}
+.kz-porta-galeria[data-band="faisca"] .kz-pontos {
+  display: none;
+}
+.kz-porta-galeria[data-band="faisca"] .kz-recado {
+  flex-direction: column;
+  text-align: center;
+}
+.kz-porta-galeria[data-band="faisca"] .kz-recado__texto {
+  align-items: center;
+}
+.kz-porta-galeria:not([data-band="faisca"]) .kz-espera__titulo {
+  flex-direction: column;
+}
+.kz-porta-galeria[data-band="faisca"] .kz-recado > .kz-foto {
+  width: min(100%, 18.75rem, 34dvh);
+  flex: none;
+}
+.kz-porta-galeria[data-band="faisca"] .kz-recado > .kz-foto > img {
+  object-position: 74% center;
+}
+@media (width < 40rem) {
+  /* O editor precisa de 34rem. Enquanto abre, a espera cabe entre o menu e as abas. */
+  main > div:has(> .kz-porta-galeria) {
+    min-height: 0;
+  }
+  .kz-porta-galeria .kz-recado--pagina {
+    min-height: fit-content;
+  }
+}
+@media (width >= 40rem) {
+  .kz-porta-galeria[data-band="faisca"] .kz-recado__texto {
+    max-width: 100%;
+  }
+  .kz-porta-galeria[data-band="faisca"] .kz-recado__texto .kz-secao {
+    font-size: min(var(--fx-titulo), 2.625rem);
+  }
+}
+
+/* Nas partidas da biblioteca a página pode rolar, mas a ação deve ficar acima das abas. */
+@media (width < 40rem) {
+  .kz-jogo[data-controles-compactos] .kz-balao__caixa {
+    font-size: var(--fx-texto);
+    gap: 0.4em;
+    padding: 0.55em;
+  }
+  .kz-jogo[data-controles-compactos] .kz-palco {
+    min-height: min(22.5rem, 36dvh);
+  }
+  .kz-jogo[data-controles-compactos] .kz-pe-do-jogo {
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+  .kz-jogo[data-controles-compactos] .kz-pe-do-jogo .kz-botao {
+    min-height: 3rem;
+    font-size: var(--fx-apoio);
+    padding-inline: 0.35rem;
+    white-space: normal;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .kz-jogo[data-controles-compactos] .kz-pe-do-jogo:not([data-em-pilha]) .kz-botao,
+  .kz-jogo[data-controles-compactos] .kz-pe-do-jogo:not([data-em-pilha]) .kz-pe-do-jogo__acao {
+    min-width: 0;
+  }
+  [data-band="faisca"]
+    .kz-jogo[data-controles-compactos]
+    .kz-pe-do-jogo:not([data-em-pilha])
+    :is(.kz-botao, .kz-pe-do-jogo__acao) {
+    flex: 1 1 0;
+  }
+  [data-band="faisca"] .kz-jogo[data-controles-compactos] .kz-pe-do-jogo .kz-botao {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block: 0.3rem;
+    font-size: 1rem;
+  }
+}
+@media (width < 40rem) and (height >= 32rem) {
+  [data-sz-pagina]
+    .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"])
+    > .kz-pe-do-jogo {
+    position: sticky;
+    bottom: var(--kids-barra);
+    z-index: 2;
+    background: var(--sz-card);
+  }
+  [data-sz-pagina] .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"]) .kz-palco {
+    scroll-margin-bottom: calc(var(--kids-barra) + 8rem);
+  }
+}
+
+@media (width < 22rem) {
+  .kz-jogo[data-controles-compactos] .kz-balao {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .kz-jogo[data-controles-compactos] .kz-balao__caixa {
+    font-size: 1rem;
+  }
+  .kz-jogo[data-controles-compactos] .kz-balao__caixa::before {
+    display: none;
+  }
+  [data-band="faisca"]
+    .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="ninhos"])
+    .kz-barra--do-jogo {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+  [data-band="faisca"]
+    .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="ninhos"])
+    .kz-barra__meio {
+    flex: 1;
+    order: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* O palco do simulado e da balança ocupa a altura entre as barras do Kids. */
+.kz-jogo:is([data-mecanica="pesos"], [data-tamanho], [data-sondagem-do-realizador]) {
+  min-height: 100dvh;
+}
+@media (width < 64rem) {
+  .kz-jogo:is([data-mecanica="pesos"], [data-tamanho], [data-sondagem-do-realizador]) {
+    min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+  }
+}
+
+/* O quadro do Explorador precisa de 310 px para os três cubos de cada prato. */
+@media (width < 25rem) {
+  .kz-jogo[data-mecanica="pesos"] .kz-palco {
+    margin-inline: -0.625rem;
+  }
+  .kz-jogo[data-mecanica="pesos"] .kz-palco__frente,
+  .kz-jogo[data-mecanica="pesos"] .fg-stage > :has([data-m3-retrato]) {
+    padding-inline: 0;
+  }
+}
+
+/* O aviso ocupa o espaço da lista de jogos mesmo quando o link abre fora da galeria. */
+.kz-galeria.kz-galeria--aviso {
+  min-height: min(94dvh, 62rem);
+  padding-block-start: calc(var(--fx-vao) * 1.65);
+}
+.kz-galeria--aviso > .kz-no-lugar {
+  padding: 0;
+  overflow: visible;
+}
+.kz-galeria--aviso > .kz-no-lugar > .kz-carta {
+  max-width: none;
+  align-self: stretch;
+}
+
+@layer components {
+  /* A feira é uma ilustração recortada. Mostre a barraca inteira mesmo na tela estreita. */
+  .kz-abrindo-financas .kz-espera__figura > img {
+    border: 0;
+    border-radius: 0;
+    object-fit: contain;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-abrindo-financas .kz-no-lugar {
+    align-items: stretch;
+    padding-block: calc(var(--fx-vao) * 0.6);
+  }
+  :is([data-band="construtor"], [data-band="inventor"])
+    .kz-abrindo-financas
+    .kz-no-lugar
+    > .kz-carta {
+    max-width: 68.5rem;
+  }
+  @media (width < 30rem) {
+    .kz-abrindo-financas .kz-espera__cena {
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-abrindo-financas .kz-espera__cena .kz-figura {
+      --fx-zappy: min(23vw, calc(var(--fx-espera) * 0.62));
+    }
+  }
+}
+
+/* Novidades da próxima faixa, junto às ferramentas que a criança já usa. */
+.kz-proxima-faixa {
+  display: flex;
+  align-items: center;
+  gap: var(--fx-vao);
+  border-radius: var(--fx-raio);
+  padding: var(--fx-vao);
+  background: color-mix(in srgb, var(--kz-roxo) 9%, var(--sz-card));
+  box-shadow: 0 var(--fx-relevo) var(--sz-card-step);
+}
+.kz-proxima-faixa > .kz-medalha {
+  --kz-lado-medalha: clamp(4rem, 10vw, 7rem);
+}
+.kz-proxima-faixa p {
+  margin-top: 0.4em;
+}
+@media (width < 32rem) {
+  .kz-proxima-faixa {
+    flex-direction: column;
+    text-align: center;
+  }
+  .kz-proxima-faixa .kz-linha {
+    justify-content: center;
+  }
+}
+
+/* A cena de Para fazer tem formato panorâmico. O enquadramento das fotos
+   de criação distorcia a arte e empurrava a ação da trilha para fora da tela. */
+.kz-recado.kz-para-fazer-vazio > img {
+  width: min(100%, var(--fx-zappy) * 2.8);
+  height: auto;
+  border-radius: var(--fx-raio-carta);
+}
+[data-band="faisca"] .kz-para-fazer-vazio > img {
+  width: min(100%, 38rem);
+}
+@media (width >= 64rem) {
+  [data-band="faisca"]
+    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio) {
+    min-height: max(32.5rem, 100dvh - var(--kz-vazio-reserva, 12rem));
+    padding: 3.25rem 2.5rem;
+    gap: 1.625rem;
+  }
+  [data-band="faisca"]
+    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
+    .kz-recado__texto {
+    font-size: var(--fx-cartao);
+    gap: 1.625rem;
+  }
+  [data-band="faisca"]
+    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
+    .kz-secao {
+    font-size: 2.625rem;
+  }
+}
+
+/* A agenda de recados reserva o alto para os dois pedidos de ajuda. */
+@media (width >= 64rem) {
+  .kz-recados-vazio {
+    --kz-vazio-reserva: 19rem;
+    min-height: min(var(--kz-recados-altura, 28.75rem), 100dvh - var(--kz-vazio-reserva));
+  }
+  [data-band="explorador"] .kz-recados-vazio {
+    --kz-recados-altura: 37.5rem;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-recados-vazio {
+    --kz-recados-altura: 35rem;
+  }
+  .kz-recados-vazio > .kz-familia {
+    height: calc(var(--fx-zappy) * 3);
+  }
+  [data-band="faisca"] .kz-recados-vazio > .kz-familia {
+    height: 17.75rem;
+  }
+  .kz-certificados-vazio > .kz-familia {
+    width: 13.75rem;
+    height: auto;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-certificados-vazio > .kz-familia {
+    width: 16.875rem;
+  }
+  [data-band="explorador"] .kz-certificados-vazio > .kz-familia {
+    width: 18.75rem;
+  }
+  [data-band="faisca"] .kz-certificados-vazio > .kz-familia {
+    width: auto;
+    height: 19.4375rem;
+  }
+}
+
+/* Ao abrir o personagem, o aviso ocupa a largura entre as margens do editor. */
+.kz-montar[data-montando="personagem"] .kz-montar__meio:has(> .kz-no-lugar) {
+  grid-template-columns: minmax(0, 1fr);
+  place-content: stretch;
+}
+.kz-montar[data-montando="personagem"] .kz-montar__meio > .kz-no-lugar {
+  min-height: 0;
+  padding-inline: 0;
+}
+.kz-montar[data-montando="personagem"] .kz-no-lugar > .kz-carta {
+  max-width: none;
+}
+
+/* A cena de entrada da Faísca usa a arte inteira e ações grandes quando cabem. */
+@media (width >= 57rem) and (height >= 45rem) {
+  .kz-chame-adulto {
+    padding: 2.75rem 3rem 2.625rem;
+    border-radius: 2.25rem;
+    box-shadow: 0 8px 0 var(--kz-janela-degrau);
+
+    & .kz-janela__miolo {
+      gap: 1.5rem;
+    }
+
+    & .kz-familia {
+      width: auto;
+      height: 19.4375rem;
+      max-height: none;
+      max-width: 100%;
+    }
+
+    & .kz-janela__fechar {
+      inset: 1.375rem 1.375rem auto auto;
+      width: 4rem;
+      height: 4rem;
+    }
+
+    & .kz-janela__titulo {
+      gap: 1rem;
+    }
+
+    & .kz-secao {
+      font-size: 2.625rem;
+      line-height: 1.08;
+    }
+
+    & .kz-ouvir {
+      --fx-relevo: 4px;
+      padding-inline: 1.25rem;
+      gap: 0.5625rem;
+    }
+
+    & .kz-ouvir > svg {
+      width: 1.6875rem;
+      height: 1.6875rem;
+    }
+
+    & .kz-janela__frase {
+      font-size: 1.5rem;
+      line-height: 1.35;
+      max-width: 30ch;
+    }
+
+    & .kz-acoes {
+      gap: 1.125rem;
+    }
+
+    & .kz-acoes > .kz-botao {
+      --fx-relevo: 6px;
+      min-height: var(--fx-toque-g);
+      border-radius: 1.5625rem;
+      padding-inline: 2.625rem;
+      gap: 0.75rem;
+      font-size: 1.75rem;
+    }
+
+    & .kz-janela__fechar > svg {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    & .kz-acoes > .kz-botao > svg {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    & .kz-acoes > .kz-botao--branco > svg {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+  }
+}
+
+@media (width < 32rem) {
+  .kz-chame-adulto .kz-janela__titulo {
+    flex-direction: column;
+    gap: 0.625rem;
+    text-align: center;
+  }
+}
+
+@media (width < 40rem) {
+  /* A dica do Explorador ocupa duas linhas no celular. A resposta cresce até seis
+     linhas, depois o próprio campo rola e as ações continuam acessíveis. */
+  .kz-ajuda--aula .kz-campo textarea[rows] {
+    field-sizing: content;
+    min-height: calc(2lh + 1em + 4px);
+    max-height: calc(6lh + 1em + 4px);
+    padding-block: 0.5em;
+    overflow-wrap: anywhere;
+  }
+
+  .kz-ajuda--aula .kz-campo textarea[rows="2"] {
+    min-height: calc(3lh + 1em + 4px);
+  }
+
+  /* Com quatro motivos e dois botões, o rodapé fixo cobria o botão Falar. */
+  .kz-ajuda--aula:has(.kz-escolhas--linha) {
+    padding-block: 0.875rem;
+    scroll-padding-bottom: 1rem;
+  }
+
+  .kz-ajuda--aula:has(.kz-escolhas--linha) .kz-janela__miolo > .kz-acoes:last-child {
+    position: static;
+    margin-bottom: 0;
+    padding-block: 0;
+  }
+}
+
+/* As pranchas de tablet e celular separam a margem de cima das laterais. */
+@media (width < 64rem) {
+  :root {
+    --kids-respiro: 1.75rem;
+  }
+  :root[data-band="faisca"] {
+    --kids-topo: 4.75rem;
+    --kids-respiro: 2rem;
+  }
+  [data-band="faisca"] .kids-pagina {
+    --fx-margem: 2rem;
+    --fx-titulo: 3.125rem;
+  }
+}
+@media (width < 40rem) {
+  :root {
+    --kids-respiro: 1.25rem;
+  }
+  :root[data-band="faisca"] {
+    --kids-topo: 4.25rem;
+    --kids-respiro: 1.375rem;
+  }
+  [data-band="faisca"] .kids-pagina {
+    --fx-margem: 1rem;
+    --fx-titulo: 2.375rem;
+  }
+}
+@media (width < 22.5rem) {
+  [data-band="faisca"] .kids-pagina {
+    --fx-titulo: 2.125rem;
+  }
+}
+@layer components {
+  /* A distância entre a marca e o primeiro link é a mesma dos demais links.
+     A área clicável avança quatro pixels para cima sem deslocar a marca. */
+  .kz-lateral:not([data-band="faisca"]) .kz-lateral__logo {
+    margin-top: -4px;
+    padding-block: 8px calc(18px + var(--fx-vao) * 0.22);
+  }
+  .kz-lateral .kz-logo {
+    --kz-logo: round(nearest, calc(var(--fx-menu) * 0.74), 1px);
+  }
+  .kz-lateral[data-band="faisca"] .kz-logo {
+    --kz-logo: 13.25rem;
+  }
+  .kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome {
+    line-height: 1.35;
+  }
+  @media (40rem <= width < 64rem) {
+    .kz-topo[data-band="faisca"] {
+      --kz-logo: 12.5rem;
+    }
+    .kz-topo[data-band="faisca"] .kz-menu__quadrado .kz-ladrilho {
+      --kz-lado: 3.25rem;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-topo[data-band="faisca"] {
+      --kz-logo: 8.75rem;
+    }
+  }
+  /* Cinco atalhos na Faísca. Conservar o ajuste de nomes nas larguras menores. */
+  .kids-menu.kz-menu--barra[data-band="faisca"] {
+    padding-block: 10px calc(14px + env(safe-area-inset-bottom));
+  }
+  @media (width >= 24.375rem) {
+    .kids-menu.kz-menu--barra[data-band="faisca"]:where(:has(> :last-child:nth-child(5)))
+      .kz-menu__item {
+      flex-basis: 0;
+      gap: 6px;
+      padding-inline: 0;
+      border-radius: 18px;
+      font-weight: 900;
+      letter-spacing: normal;
+    }
+  }
+  @media (width >= 40rem) {
+    .kids-menu.kz-menu--barra[data-band="faisca"] {
+      gap: 6px;
+      padding-inline: 12px;
+      padding-block-end: calc(15px + env(safe-area-inset-bottom));
+    }
+    .kids-menu.kz-menu--barra[data-band="faisca"] .kz-menu__item {
+      font-size: 1.125rem;
+    }
+    .kids-menu.kz-menu--barra[data-band="faisca"] .kz-ladrilho {
+      --kz-lado: 3.25rem;
+    }
+  }
+}
+
+@layer components {
+  /* Na Faísca o tablet usa a mesma ação ilustrada do celular, com o nome
+     disponível para o leitor de tela. O título pode ocupar duas linhas. */
+  @media (40rem <= width < 64rem) {
+    [data-band="faisca"] .kids-pagina .kz-cabecalho .kz-ouvir--apoios {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    [data-band="faisca"] .kids-pagina .kz-cabecalho .kz-ouvir--apoios > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* Entre Voltar e Apoios, preservar palavras como “certificados” inteiras.
+     Abaixo de 24rem o título já tem a linha toda. */
+  @media (24rem <= width < 40rem) {
+    [data-band="faisca"] .kids-pagina .kz-cabecalho__centro:not(:first-child) .kz-titulo {
+      font-size: min(var(--fx-titulo), max(1.75rem, 8vw));
+    }
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"]
+      .kids-pagina
+      .kz-cabecalho
+      :is(.kz-cabecalho__apoios, .kz-cabecalho__titulo > .kz-ouvir) {
+      align-self: flex-start;
+    }
+  }
+}
+
+@layer components {
+  /* No Início da Faísca os dois botões ficam juntos à direita, independentemente
+     do comprimento do apelido. O nome ocupa o espaço que sobrar. */
+  @media (width < 40rem) {
+    [data-band="faisca"] .kids-pagina .kz-cabecalho--saudacao {
+      & > .kz-linha,
+      & .kz-cabecalho__titulo {
+        column-gap: 0.75rem;
+      }
+      & .kz-cabecalho__titulo > .kz-titulo {
+        flex: 1 1 0;
+        max-width: none;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+@layer components {
+  /* Em Como fazer, a busca é a ação principal, com a mesma altura dos botões grandes. */
+  .kz-ajuda__busca > .kz-procurar__caixa {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    padding: 0.375rem 0.375rem 0.375rem calc(var(--fx-vao) * 0.8);
+    border-radius: calc(var(--fx-raio) + 8px);
+    background: var(--sz-card);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
+    & > svg {
+      position: static;
+      flex: none;
+      translate: none;
+      color: var(--sz-ink);
+    }
+    & > .kz-campo__caixa {
+      min-width: 0;
+      min-height: var(--fx-toque-g);
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+  /* Apoios conserva o ícone, o nome e a leitura na mesma linha quando há espaço.
+     Os outros diálogos continuam reservando uma linha inteira para a pergunta. */
+  [data-band]:not([data-band="faisca"]) .kz-janela--apoios .kz-janela__miolo > .kz-janela__titulo {
+    gap: 0.875rem;
+  }
+  @media (22.5rem <= width < 30rem) {
+    [data-band]:not([data-band="faisca"])
+      .kz-janela--apoios
+      .kz-janela__miolo[data-alinhado]
+      > .kz-janela__titulo:first-child {
+      padding-inline: 0 calc(var(--fx-toque) + 0.5rem);
+      flex-wrap: nowrap;
+      & > .kz-secao {
+        min-width: 0;
+        flex: 0 1 auto;
+        order: 0;
+        overflow-wrap: anywhere;
+        text-wrap: wrap;
+      }
+    }
+  }
+  [data-band]:not([data-band="faisca"]) .kz-janela--apoios .kz-item[role="switch"] {
+    gap: calc(var(--fx-vao) * 0.55);
+    line-height: normal;
+    & .kz-item__texto > .kz-apoio {
+      display: inline;
+      line-height: normal;
+    }
+  }
+  [data-band="explorador"] .kz-janela--apoios .kz-janela__miolo > .kz-acoes:last-child {
+    padding-block-start: 0;
+  }
+}

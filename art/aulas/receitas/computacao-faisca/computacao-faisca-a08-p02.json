@@ -1,0 +1,1103 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-guarde-atelie",
+  "iris": {
+    "fala": "e se você",
+    "offset": 0.06,
+    "vez": 1
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 410,
+      "y": 133,
+      "escala": 1.17
+    },
+    {
+      "id": "dede-crianca",
+      "x": 437,
+      "y": 249,
+      "escala": 1.06
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Ué, qual caixa é a minha?",
+      "tomada": "fala-dede-crianca-9b7e390d1d8138ce2ac4"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "tablet",
+      "arte": "faisca-guarde-tablet",
+      "x": 725,
+      "y": 191,
+      "escala": 1,
+      "ate": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "grande",
+      "arte": "faisca-guarde-flor",
+      "x": 1267,
+      "y": 316,
+      "escala": 1,
+      "ate": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "pequena",
+      "arte": "faisca-guarde-flor",
+      "x": 895,
+      "y": 384,
+      "escala": 0.62,
+      "ate": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "primeira",
+      "arte": "faisca-guarde-caixa",
+      "x": 750,
+      "y": 527,
+      "escala": 1,
+      "de": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.08,
+            "vez": 1
+          },
+          "x": 822,
+          "y": 297,
+          "duracao": 0.38,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.48000000000000004,
+            "vez": 1
+          },
+          "x": 1253,
+          "y": 297,
+          "duracao": 0.86,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 1.36,
+            "vez": 1
+          },
+          "x": 1325,
+          "y": 527,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "segunda",
+      "arte": "faisca-guarde-caixa",
+      "x": 1325,
+      "y": 527,
+      "escala": 1,
+      "de": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.08,
+            "vez": 1
+          },
+          "x": 1253,
+          "y": 648,
+          "duracao": 0.38,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.48000000000000004,
+            "vez": 1
+          },
+          "x": 822,
+          "y": 648,
+          "duracao": 0.86,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 1.36,
+            "vez": 1
+          },
+          "x": 750,
+          "y": 527,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "cartoes",
+      "arte": "faisca-guarde-cartoes",
+      "x": 825,
+      "y": 389,
+      "escala": 1,
+      "de": {
+        "fala": "ele guardou",
+        "offset": -0.19999999999999998,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "numa caixa",
+        "offset": 0.72,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "os cartões",
+            "offset": 0.35,
+            "vez": 1
+          },
+          "x": 825,
+          "y": 595,
+          "duracao": 0.54,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "frente",
+      "arte": "faisca-guarde-frente",
+      "x": 750,
+      "y": 594,
+      "escala": 1,
+      "de": {
+        "fala": "ele guardou",
+        "offset": -0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "numa caixa",
+        "offset": 0.8200000000000001,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "esquerda",
+      "arte": "faisca-guarde-tampa",
+      "x": 750,
+      "y": 494,
+      "escala": 1,
+      "de": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele guardou",
+            "offset": -0.24,
+            "vez": 1
+          },
+          "x": 750,
+          "y": 242,
+          "duracao": 0.57,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "numa caixa",
+            "offset": 0.34,
+            "vez": 1
+          },
+          "x": 750,
+          "y": 494,
+          "duracao": 0.42,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.08,
+            "vez": 1
+          },
+          "x": 822,
+          "y": 264,
+          "duracao": 0.38,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.48000000000000004,
+            "vez": 1
+          },
+          "x": 1253,
+          "y": 264,
+          "duracao": 0.86,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 1.36,
+            "vez": 1
+          },
+          "x": 1325,
+          "y": 494,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "direita",
+      "arte": "faisca-guarde-tampa",
+      "x": 1325,
+      "y": 494,
+      "escala": 1,
+      "de": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.08,
+            "vez": 1
+          },
+          "x": 1253,
+          "y": 615,
+          "duracao": 0.38,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.48000000000000004,
+            "vez": 1
+          },
+          "x": 822,
+          "y": 615,
+          "duracao": 0.86,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 1.36,
+            "vez": 1
+          },
+          "x": 750,
+          "y": 494,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "lua",
+      "arte": "faisca-guarde-lua",
+      "x": 873,
+      "y": 499,
+      "escala": 0.57,
+      "de": {
+        "fala": "uma lua para",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.08,
+            "vez": 1
+          },
+          "x": 945,
+          "y": 269,
+          "duracao": 0.38,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.48000000000000004,
+            "vez": 1
+          },
+          "x": 1376,
+          "y": 269,
+          "duracao": 0.86,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 1.36,
+            "vez": 1
+          },
+          "x": 1448,
+          "y": 499,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "estrela",
+      "arte": "faisca-guarde-estrela",
+      "x": 1448,
+      "y": 499,
+      "escala": 0.57,
+      "de": {
+        "fala": "uma estrela",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.08,
+            "vez": 1
+          },
+          "x": 1376,
+          "y": 620,
+          "duracao": 0.38,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 0.48000000000000004,
+            "vez": 1
+          },
+          "x": 945,
+          "y": 620,
+          "duracao": 0.86,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "as caixas vão",
+            "offset": 1.36,
+            "vez": 1
+          },
+          "x": 873,
+          "y": 499,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "lembrou",
+      "arte": "faisca-guarde-marca",
+      "x": 840,
+      "y": 466,
+      "escala": 1,
+      "de": {
+        "fala": "a lua agora",
+        "offset": 0.13,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora atenção",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "achei",
+      "arte": "faisca-guarde-marca",
+      "x": 1415,
+      "y": 466,
+      "escala": 1,
+      "de": {
+        "fala": "é a que tem",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "jogo",
+      "arte": "faisca-guarde-tablet",
+      "x": 725,
+      "y": 191,
+      "escala": 1,
+      "de": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "escolhaflor",
+      "arte": "faisca-guarde-flor",
+      "x": 815,
+      "y": 317,
+      "escala": 1,
+      "de": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "escolhaabelha",
+      "arte": "faisca-guarde-abelha",
+      "x": 1270,
+      "y": 317,
+      "escala": 1,
+      "de": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "final0",
+      "arte": "faisca-guarde-caixa",
+      "x": 750,
+      "y": 527,
+      "escala": 1,
+      "de": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "tampa0",
+      "arte": "faisca-guarde-tampa",
+      "x": 750,
+      "y": 494,
+      "escala": 1,
+      "de": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "escolha0",
+      "arte": "faisca-guarde-lua",
+      "x": 873,
+      "y": 499,
+      "escala": 0.57,
+      "de": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "final1",
+      "arte": "faisca-guarde-caixa",
+      "x": 1325,
+      "y": 527,
+      "escala": 1,
+      "de": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "tampa1",
+      "arte": "faisca-guarde-tampa",
+      "x": 1325,
+      "y": 494,
+      "escala": 1,
+      "de": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "escolha1",
+      "arte": "faisca-guarde-estrela",
+      "x": 1448,
+      "y": 499,
+      "escala": 0.57,
+      "de": {
+        "fala": "na brincadeira das",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "a debinha encontrou",
+      "segundos": 1.69
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "só que pequena",
+      "segundos": 0.9,
+      "alvo": "pequena"
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": "duas caixas",
+      "segundos": 1.1
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "como ia saber"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "pensar",
+      "em": {
+        "fala": "o dedé teve",
+        "offset": 0.30000000000000004,
+        "vez": 1
+      },
+      "segundos": 1.18
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "olhar",
+      "em": "guardou os cartões",
+      "segundos": 1.02,
+      "alvo": "primeira"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "uma lua para",
+        "offset": 0.44,
+        "vez": 1
+      },
+      "segundos": 1.19,
+      "alvo": "lua"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "olhar",
+      "em": "na outra caixa",
+      "segundos": 1.42,
+      "alvo": "segunda"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "escuta",
+      "em": {
+        "fala": "qual é a marca",
+        "offset": 0.06,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "surpresa",
+      "em": {
+        "fala": "as caixas vão",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "segundos": 1.12
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "escuta",
+      "em": "aponte para a caixa dele"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "comemorar",
+      "em": {
+        "fala": "é a que tem",
+        "offset": 0.48,
+        "vez": 1
+      },
+      "segundos": 1.16
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "apontar-d",
+      "em": "a lua foi junto",
+      "segundos": 1.03,
+      "alvo": "lua"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "agora é a sua",
+        "offset": 0.29000000000000004,
+        "vez": 1
+      },
+      "segundos": 1.16
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "escolha um desenho",
+      "segundos": 1.74,
+      "alvo": "jogo"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "escolha a sua marca"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -111,
+          "dy": -99,
+          "escala": 1.51
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "e se você",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o dedé teve",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "o dedé teve",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ele guardou",
+        "offset": -0.24,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "primeira",
+      "de": {
+        "fala": "ele guardou",
+        "offset": -0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na outra caixa",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "zoom": 1.45,
+      "centroX": 1220,
+      "centroY": 520,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "primeira",
+      "de": {
+        "fala": "na outra caixa",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora atenção",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "zoom": 1.44,
+      "centroX": 1216,
+      "centroY": 584,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "agora atenção",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ué qual caixa",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "ué qual caixa",
+        "offset": -0.04,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ajude o dedé",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "zoom": 1.12,
+      "centroX": 991,
+      "centroY": 531,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "primeira",
+      "de": {
+        "fala": "ajude o dedé",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "é a que tem",
+        "offset": 1.72,
+        "vez": 1
+      },
+      "zoom": 1.39,
+      "centroX": 1220,
+      "centroY": 568,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "é a que tem",
+        "offset": 1.72,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -127,
+          "dy": -102,
+          "escala": 1.48
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "abelha": 0,
+    "efeitos": [
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "e se você",
+          "offset": 0.06,
+          "vez": 1
+        },
+        "volume": 0.48
+      },
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "os cartões",
+          "offset": 0.35,
+          "vez": 1
+        },
+        "volume": 0.76
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "numa caixa",
+          "offset": 0.73,
+          "vez": 1
+        },
+        "volume": 0.62
+      },
+      {
+        "efeito": "clique",
+        "em": {
+          "fala": "uma lua para",
+          "offset": 0.22,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "clique",
+        "em": {
+          "fala": "uma estrela",
+          "offset": 0.03,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "as caixas vão",
+          "offset": 0.08,
+          "vez": 1
+        },
+        "volume": 0.75
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "as caixas vão",
+          "offset": 1.72,
+          "vez": 1
+        },
+        "volume": 0.47
+      },
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "é a que tem",
+          "offset": 0.16,
+          "vez": 1
+        },
+        "volume": 0.59
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Recordar o desenho e a miniatura",
+      "ilustracao": "pequena"
+    },
+    {
+      "acao": "Guardar cartões na caixa do Dedé",
+      "ilustracao": "cartoes"
+    },
+    {
+      "acao": "Distinguir a lua da estrela",
+      "ilustracao": "estrela"
+    },
+    {
+      "acao": "Acompanhar a lua na troca das caixas",
+      "ilustracao": "lua"
+    }
+  ]
+}

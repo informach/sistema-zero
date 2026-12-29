@@ -1,0 +1,148 @@
+{
+  "capturedOn": "2026-12-10",
+  "kind": "authenticated-staging-baseline",
+  "commit": "e363186c2e6b09956a72875aef67c56b7f70d41b",
+  "viewport": {
+    "width": 1441,
+    "height": 936
+  },
+  "conditions": "Existing authorized learner session; browser cache preserved; no configured CPU/network throttling. Single navigation per route; diagnostic measurements, not p95. No user identifiers or content recorded.",
+  "deployments": {
+    "kids": {
+      "id": "b45d045b-d029-4e6a-98d5-2f08ae4a3e4b",
+      "commitHash": "e363186c2e6b09956a72875aef67c56b7f70d41b",
+      "status": "SUCCESS",
+      "createdAt": "2026-12-10T18:33:36.540Z"
+    },
+    "auth": {
+      "name": "auth",
+      "id": "732debb0-f1d3-46a9-a8cc-54d1794e767c",
+      "commitHash": "e363186c2e6b09956a72875aef67c56b7f70d41b",
+      "status": "SUCCESS"
+    },
+    "members": {
+      "name": "members",
+      "id": "636145ff-cd1d-4f54-b9b3-d89340a473f5",
+      "commitHash": "e363186c2e6b09956a72875aef67c56b7f70d41b",
+      "status": "SUCCESS"
+    },
+    "hub": {
+      "name": "hub",
+      "id": "2bbbf81a-19c0-41f4-a621-4122da795915",
+      "commitHash": "e363186c2e6b09956a72875aef67c56b7f70d41b",
+      "status": "SUCCESS"
+    }
+  },
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "finalPath": "/",
+      "ttfbMs": 501,
+      "domReadyMs": 1782,
+      "loadMs": 1883,
+      "fcpMs": 1188,
+      "lcpMs": 1952,
+      "cls": 0.0747766364538016,
+      "resources": 53,
+      "transferBytes": 22825,
+      "hasMain": true
+    },
+    {
+      "path": "/trilhas",
+      "status": 200,
+      "finalPath": "/trilhas",
+      "ttfbMs": 334,
+      "domReadyMs": 933,
+      "loadMs": 934,
+      "fcpMs": 532,
+      "lcpMs": 532,
+      "cls": 0,
+      "resources": 31,
+      "transferBytes": 16696,
+      "hasMain": true,
+      "headingCount": 1,
+      "pageErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "path": "/criar",
+      "status": 200,
+      "finalPath": "/criar",
+      "ttfbMs": 283,
+      "domReadyMs": 790,
+      "loadMs": 791,
+      "fcpMs": 596,
+      "lcpMs": 912,
+      "cls": 0,
+      "resources": 26,
+      "transferBytes": 20787,
+      "hasMain": true,
+      "headingCount": 1,
+      "pageErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "path": "/perfil",
+      "status": 200,
+      "finalPath": "/perfil",
+      "ttfbMs": 273,
+      "domReadyMs": 825,
+      "loadMs": 843,
+      "fcpMs": 828,
+      "lcpMs": 828,
+      "cls": 0,
+      "resources": 26,
+      "transferBytes": 28226,
+      "hasMain": true,
+      "headingCount": 1,
+      "pageErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "path": "/ranking",
+      "status": 200,
+      "finalPath": "/ranking",
+      "ttfbMs": 331,
+      "domReadyMs": 923,
+      "loadMs": 923,
+      "fcpMs": 724,
+      "lcpMs": 724,
+      "cls": 0,
+      "resources": 26,
+      "transferBytes": 17168,
+      "headingCount": 1,
+      "pageErrors": 0
+    },
+    {
+      "path": "/mural-dos-criadores",
+      "status": 200,
+      "finalPath": "/mural-dos-criadores",
+      "ttfbMs": 290,
+      "domReadyMs": 773,
+      "loadMs": 995,
+      "fcpMs": 976,
+      "lcpMs": 976,
+      "cls": 0,
+      "resources": 31,
+      "transferBytes": 17596,
+      "headingCount": 0,
+      "pageErrors": 0
+    },
+    {
+      "path": "/clube-dos-criadores",
+      "status": 200,
+      "finalPath": "/clube-dos-criadores",
+      "ttfbMs": 299,
+      "domReadyMs": 810,
+      "loadMs": 810,
+      "fcpMs": null,
+      "lcpMs": null,
+      "cls": 0,
+      "resources": 29,
+      "transferBytes": 18555,
+      "headingCount": 0,
+      "pageErrors": 0
+    }
+  ]
+}

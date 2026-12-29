@@ -1,7 +1,13 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
-import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
+import { TEAM_ROLES } from '@sistemazero/core/identity'
+import type {
+  CenaVivaPredictionScene,
+  CenaVivaPredictionStage,
+  InteractiveBlock,
+  JeitoPredictionScene,
+} from '@sistemazero/core/learning'
 import type {
   QuizQuestionSpeech,
   SceneVozes,
@@ -25,12 +31,25 @@ export interface SessionUser {
   status: string
 }
 
-/** Papéis com acesso ao painel admin. */
-export const ADMIN_ROLES = ['superadmin', 'admin', 'staff'] as const
+/**
+ * Papéis que entram no painel admin. O professor (melhoria do admin, Lote 16) entra com o menu
+ * reduzido do conteúdo; as telas e rotas da equipe conferem `isTeamRole`.
+ */
+export const ADMIN_ROLES = ['superadmin', 'admin', 'staff', 'professor'] as const
 export type AdminRole = (typeof ADMIN_ROLES)[number]
 
 export function isAdminRole(role: string): role is AdminRole {
   return (ADMIN_ROLES as readonly string[]).includes(role)
+}
+
+/** A equipe interna (sem o professor): cobrança, contas, famílias, filas e a Revisão da semana. */
+export function isTeamRole(role: string): boolean {
+  return (TEAM_ROLES as readonly string[]).includes(role)
+}
+
+/** O professor: só o conteúdo dos cursos em que é autor ou revisor. */
+export function isProfessorRole(role: string): boolean {
+  return role === 'professor'
 }
 
 /** Os papéis escritos para gente (o menu da conta, a lista de contas, os avisos de só leitura). */
@@ -38,6 +57,7 @@ export const ROLE_LABELS: Record<string, string> = {
   superadmin: 'Superadmin',
   admin: 'Admin',
   staff: 'Equipe',
+  professor: 'Professor',
   customer: 'Cliente',
 }
 
@@ -60,7 +80,7 @@ export interface Paginated<T> {
 // ── Usuários (espelha o admin-user-view do @sistemazero/auth) ──
 
 /** Papéis de usuário (RBAC) — todos os do IdP, p/ os selects de edição/filtro. */
-export const USER_ROLES = ['superadmin', 'admin', 'staff', 'customer'] as const
+export const USER_ROLES = ['superadmin', 'admin', 'staff', 'professor', 'customer'] as const
 export type UserRole = (typeof USER_ROLES)[number]
 
 /** Estados de conta — `active` autentica; `suspended`/`blocked` para moderação. */
@@ -185,19 +205,12 @@ export interface MemberDetail {
 
 // ── Ficha 360 do aluno (espelha as views admin do @sistemazero/members) ───────
 
-/** Nível/rank do aluno (noob…god). Rótulo/cor são apresentação (no app). */
-export interface StudentLevelView {
-  slug: string
-  next: string | null
-}
-
 /** Gamificação do aprendiz numa vitrine (ficha admin) — subconjunto do `gamification/me`. */
 export interface MemberGamificationView {
   xp: number
   coins: { balance: number }
   streak: { current: number; best: number; activeToday: boolean }
   badges: { slug: string; unlockedAt: string | null }[]
-  level: StudentLevelView
 }
 
 // ── Uso de IA (quota por conta — página "Uso de IA") ─────────────────────────
@@ -230,6 +243,7 @@ export const MEMBER_ACTIVITY_KINDS = [
   'studio_submission',
   'pinta_submission',
   'molda_submission',
+  'pensa_submission',
 ] as const
 export type MemberActivityKind = (typeof MEMBER_ACTIVITY_KINDS)[number]
 
@@ -429,17 +443,24 @@ export function courseTierLabel(level: string, track?: string): string {
 }
 
 export interface CourseView {
-  creatorPlanning?: { requiredLessonCount: number | null }
   id: string
   slug: string
   title: string
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  trailBadge?: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); opcional: members antigo não manda. */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   /** Página de vendas (funil) — destino do cadeado no catálogo do community. */
   salesPageUrl: string | null
   /** A oferta de venda do curso para pais (25/11/2026); ausente em members antigo. */
   salesOfferRef?: string | null
+  /** "Você vai entregar" (o que a criança entrega no fim do curso); ausente em members antigo. */
+  deliverable?: string | null
+  /** "Situações e mudanças" (o curso usado como desafio); ausente em members antigo. */
+  situations?: string[]
   status: string
   /** Plataforma do curso (`adult` | `kids`) — a chave-mestra cobre só `adult`. */
   audience: CourseAudience
@@ -454,10 +475,6 @@ export interface CourseView {
   level: CourseLevel
   /** Eixo 2D/3D (par com `level` = degrau). Opcional p/ tolerar members antigo. */
   track?: CourseTrack
-  /** Posição na etapa da jornada; `null` = curso bônus. */
-  careerSlot: number | null
-  /** Papel do curso na etapa: posição, recompensa ou extra por matrícula. */
-  journeyRole?: 'positioned' | 'reward' | 'extra'
   /** Trava sequencial das aulas (estilo Duolingo) ligada para este curso. */
   sequentialLock: boolean
   /**
@@ -474,13 +491,16 @@ export interface CourseView {
    * members antigo.
    */
   studioUnlockBlocks?: string[]
+  /** Curso gravado que pode ser usado em turma ao vivo (o members antigo não manda). */
+  liveCohortEligible?: boolean
   /** Slug do curso de ORIGEM quando este é um clone; `null`/ausente senão. */
   clonedFrom?: string | null
   /**
-   * Na listagem, para toda posição obrigatória Kids: existe aula publicada com
-   * bloco de Estúdio de vitrine? Ausente = verificação não disponível.
+   * Jornada única (J6): de onde vem o curso (Jornada compartilhada, cópia antiga ou específico de
+   * um app) e para qual app ele vai. Ausentes em Members antigo.
    */
-  hasShowcaseBlock?: boolean
+  origin?: 'shared_journey' | 'journey_copy' | 'app_specific'
+  destination?: 'kids' | 'familia' | 'escola' | null
   /** Concorrência otimista: enviar de volta no PATCH do curso (o members exige). */
   version: number
   createdAt: string
@@ -535,6 +555,8 @@ export const LESSON_BLOCK_KINDS = [
   'gift',
   'purchase',
   'molda',
+  'conheca',
+  'pensa',
 ] as const
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
 
@@ -567,7 +589,9 @@ export const LESSON_BLOCK_KIND_LABELS: Record<LessonBlockKind, string> = {
   materials: 'Materiais complementares',
   gift: 'Presente / bolsa',
   purchase: 'Compra / assinatura',
+  pensa: 'Pensa (quadro de ideias)',
   molda: 'Molda (modelo 3D)',
+  conheca: 'Conheça a aula',
 }
 
 /** Poses que o balão de fala oferece (subconjunto do elenco do mascote). */
@@ -663,12 +687,18 @@ export interface QuizQuestion {
     | 'arma-placar'
     // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
     | JeitoPredictionScene
+    // ⭐ A Cena Viva (Explorador, 11/12/2026).
+    | CenaVivaPredictionScene
+  /** O palco parado da Cena Viva antes da previsão (só com a cena `cena-viva`). */
+  predictionStage?: CenaVivaPredictionStage
   prompt: string
   choices: { id: string; label: string }[]
   correctChoiceIds: string[]
   explanation?: string
   /** Pronúncia da pergunta e da explicação na voz do Zappy (core `voz-quiz.ts`). */
   zappySpeech?: QuizQuestionSpeech
+  /** As habilidades da questão (Mapa de habilidades, lote 5); a criança nunca vê. */
+  skills?: import('@sistemazero/core/skills').SkillId[]
 }
 export interface QuizBlock {
   kind: 'quiz'
@@ -794,6 +824,8 @@ export interface PintaBlock {
   chain?: string
   /** A vaga de arte que o desenho preenche (o jogo de um bloco de Estúdio o importa). */
   artSlot?: import('@sistemazero/core/learning').PintaArtSlot
+  /** A Proposta da parte (Visionário, 18/12/2026): público, critérios e teste com pessoas. */
+  brief?: import('@sistemazero/core/learning').LessonBrief
 }
 
 /**
@@ -801,7 +833,14 @@ export interface PintaBlock {
  * um modelo pronto), o nome do modelo, a faixa de ferramentas, o teto de triângulos e a vaga de
  * arte. Forma e régua no core (`moldaLessonBlockIssue`), a mesma que o members aplica.
  */
+export type PensaBlock = import('@sistemazero/core/learning').PensaLessonBlock
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+
+/**
+ * Conheça a aula (11/12/2026): a experiência guiada do ambiente da aula. Só o tema; o jeito vem
+ * da faixa de quem joga. Régua no core (`conhecaBlockIssue`), a mesma do members.
+ */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
 
 /** Os tipos de item que cabem num bloco de materiais complementares. */
 export const MATERIAL_ITEM_KINDS = ['file', 'image', 'text', 'link', 'video'] as const
@@ -841,6 +880,8 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | PensaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
@@ -955,6 +996,8 @@ export type TeacherThreadContext =
   | 'lesson_section'
   /** Ajuda do Pinta: o pedido do aviso de recuperação de desenhos, sem aula. */
   | 'pinta_recovery'
+  /** Ajuda pedida numa oficina ao vivo (a equipe do encontro responde). */
+  | 'workshop_occurrence'
 export type TeacherMessageRole = 'teacher' | 'student'
 
 export interface TeacherMessageView {
@@ -976,47 +1019,8 @@ export interface TeacherMessageView {
   createdAt: string
 }
 
-export interface TeacherThreadView {
-  workflowStatus?: 'waiting_teacher' | 'waiting_student' | 'resolved'
-  id: string
-  userId: string
-  accountId: string | null
-  audience: 'adult' | 'kids'
-  contextType: TeacherThreadContext
-  contextRef: string | null
-  courseId: string | null
-  /** Título ATUAL do curso (ausente num members antigo; null sem curso). */
-  courseTitle?: string | null
-  lessonId: string | null
-  title: string | null
-  lastMessageAt: string
-  createdAt: string
-  messages: TeacherMessageView[]
-  nextCursor: string | null
-}
-
-/** Resumo de conversa na caixa de entrada do PROFESSOR (espelha o members). */
-export interface TeacherThreadSummaryView {
-  workflowStatus?: 'waiting_teacher' | 'waiting_student' | 'resolved'
-  id: string
-  userId: string
-  accountId: string | null
-  audience: 'adult' | 'kids'
-  contextType: TeacherThreadContext
-  contextRef: string | null
-  courseId: string | null
-  /** Título ATUAL do curso (ausente num members antigo; null sem curso). */
-  courseTitle?: string | null
-  lessonId: string | null
-  title: string | null
-  lastMessageAt: string
-  createdAt: string
-  lastMessagePreview: string | null
-  lastMessageRole: TeacherMessageRole | null
-  messageCount: number
-  /** Há mensagem do ALUNO depois do watermark do professor. */
-  unread: boolean
-}
+export type TeacherThreadView = import('@sistemazero/core/conversations').ConversationView
+export type TeacherThreadSummaryView = import('@sistemazero/core/conversations').ConversationSummary
 
 /** Linha da caixa de entrada com a identidade hidratada do auth (BFF). */
 export interface TeacherThreadRow extends TeacherThreadSummaryView {
@@ -1248,6 +1252,7 @@ export interface PaymentView {
   createdAt: string
   paidAt: string | null
   // Extras admin
+  /** Versão retornada pela leitura admin, para não sobrescrever confirmação nova por GET antigo. */
   version: number
   provider: string
   providerPaymentId: string | null
@@ -1259,6 +1264,40 @@ export interface PaymentView {
   customer: { name: string; email: string; document: string; phone: string | null } | null
   refundedAt: string | null
   providerRefundId: string | null
+  /** Ausente no serviço anterior. O pagamento só vira REFUNDED após confirmação financeira. */
+  planChangeCredit?: {
+    changeId: string
+    targetSubscriptionId: string
+    amountInCents: string
+    state: 'RESERVED' | 'EXECUTING' | 'UNKNOWN' | 'APPLIED' | 'RELEASED'
+  } | null
+  /**
+   * Crédito deste curso avulso num pedido da família (proposta Família). Ausente no serviço
+   * anterior. APPLIED = já abateu a assinatura: o estorno pede a conferência do pedido ligado.
+   */
+  courseCredit?: {
+    id: string
+    orderId: string
+    familyId: string
+    buyerAccountId: string
+    amountInCents: string
+    state: 'RESERVED' | 'EXECUTING' | 'APPLIED' | 'RELEASED'
+    refundAcknowledgment: {
+      claimId: string
+      orderId: string
+      familyId: string
+      amountInCents: string
+      actorId: string
+      acknowledgedAt: string
+    } | null
+  } | null
+  refundOperation?: {
+    id: string
+    state: 'EXECUTING' | 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED'
+    requestedAt: string
+    observedAt: string | null
+    completedAt: string | null
+  } | null
 }
 
 /** Janela de garantia da oferta comprada (resolvida no BFF: metadata.offerId → catálogo). */
@@ -1293,6 +1332,8 @@ export interface SubscriptionView {
   providerSubscriptionId: string | null
   canceledAt: string | null
   createdAt: string
+  /** E-mail de quem paga (só na visão da equipe; conta de teste, Lote 12). */
+  customerEmail?: string | null
 }
 
 /** Recorrência do painel (`GET /payments/admin/stats/subscriptions`). */
@@ -1552,6 +1593,9 @@ export interface AmbassadorRedemptionView {
 
 /** Bônus do embaixador (bolsista que assinou). `amountCents` é string (bigint, régua do payments). */
 export interface ConversionAdminView {
+  reconciliation?:
+    | import('@sistemazero/core/referrals/bonus-reconciliation').BonusReconciliationView
+    | null
   id: string
   status: ConversionStatus
   offerSlug: string
@@ -1596,6 +1640,8 @@ export interface HelpTutorialAdminSummaryView {
   title: string
   summary: string
   toolRef: string | null
+  /** Passo a passo ou pergunta (lote 6); um members anterior não manda. */
+  kind?: import('@sistemazero/core/help').HelpTutorialKind
   revision: number
   position: number
   /** O rascunho mudou depois da última publicação. */
@@ -1628,4 +1674,20 @@ export interface HelpImportFile {
     position?: number
     draft: import('@sistemazero/core/help').HelpTutorialDocument
   }>
+}
+
+/** Cobertura do Mapa de habilidades num curso (Famílias e Escolas, lote 6; espelha o members). */
+export interface SkillsCoverageCourseView {
+  courseId: string
+  title: string
+  slug: string
+  status: 'draft' | 'published' | 'archived'
+  publishedLessons: number
+  sections: number
+  markedSections: number
+  objectives: number
+  markedObjectives: number
+  questions: number
+  markedQuestions: number
+  bySkill: Record<import('@sistemazero/core/skills').SkillId, number>
 }

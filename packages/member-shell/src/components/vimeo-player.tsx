@@ -1,10 +1,11 @@
 'use client'
 
-import type { VideoWatchCoverage } from '@sistemazero/core/learning'
+import { VIDEO_WATCH_THRESHOLD, type VideoWatchCoverage } from '@sistemazero/core/learning'
 import Player from '@vimeo/player'
 import { Maximize2, Minimize2 } from 'lucide-react'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
+import { vimeoCoverage } from '../lib/vimeo-coverage'
 import type { LessonVideoControls } from './lesson-player-context'
 import { LessonVideoFloatContext } from './lesson-video-float'
 
@@ -30,7 +31,7 @@ interface VimeoPlayerProps {
   onPlayingChange?: (playing: boolean) => void
   /** Como dar play e pausa neste player a pedido de fora; `null` quando ele some. */
   onControls?: (controls: LessonVideoControls | null) => void
-  /** Fração assistida que conta como "viu a aula" (default 0.9). */
+  /** Posição que dispara o aviso do Vimeo. A conclusão é medida pelos trechos assistidos. */
   thresholdPercent?: number
 }
 
@@ -59,7 +60,7 @@ export function VimeoPlayer({
   onEnded,
   onPlayingChange,
   onControls,
-  thresholdPercent = 0.9,
+  thresholdPercent = VIDEO_WATCH_THRESHOLD,
 }: VimeoPlayerProps) {
   const float = useContext(LessonVideoFloatContext)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -160,16 +161,7 @@ export function VimeoPlayer({
       try {
         const [duration, played] = await Promise.all([player.getDuration(), player.getPlayed()])
         if (disposed || duration <= 0) return
-        const ranges: VideoWatchCoverage['ranges'] = []
-        // SDK versions describe these as objects; the iframe also sends tuple arrays.
-        for (const range of played) {
-          if (Array.isArray(range) && typeof range[0] === 'number' && typeof range[1] === 'number')
-            ranges.push([range[0], range[1]])
-          else if (typeof range.start === 'number' && typeof range.end === 'number')
-            ranges.push([range.start, range.end])
-          else throw new Error('Trechos do Vimeo inválidos.')
-        }
-        callbacksRef.current.onCoverage?.({ duration, ranges })
+        callbacksRef.current.onCoverage?.(vimeoCoverage(duration, played))
         setTrackingFailed(false)
       } catch {
         if (!disposed) setTrackingFailed(true)

@@ -1,0 +1,222 @@
+name: Continuidade e autoridade da Escola
+on:
+  push:
+    branches: [feat/escola-continuity-20261205]
+    paths:
+      - 'packages/**'
+      - '.github/workflows/school-continuity-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: escola-continuidade-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  legacy-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/members
+        run: |
+          bun test tests/integration/access-check.test.ts tests/integration/creations.test.ts tests/integration/children-stats.test.ts tests/unit/access-check-clube.test.ts tests/unit/cenarios-molda-acesso.test.ts tests/unit/studio-builder-language-access.test.ts tests/unit/learning-course-authorization.test.ts tests/unit/course-audience-with-facts.test.ts tests/unit/shared-journey-adult-access.test.ts
+  sql-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [school-legacy-creation-fence, showcase-publication-delivery, activity-attempts, learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, school-learning-admission, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal, profile-hub-access]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+      ACCESS_RIGHTS_TEST_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: bun test tests/db/${{ matrix.suite }}.test.ts
+        working-directory: packages/members
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - run: node tests/profile-seats-browser.mjs
+        working-directory: packages/familia
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: escola-vagas-browser
+          path: .cache/fase1-familias/vagas-por-perfil
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, auth, members, hub, member-shell, familia, api-gateway, institutions, escola, community-kids]
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: bun run --filter @sistemazero/${{ matrix.package }} typecheck
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Reproduzir a perda da vaga por perfil antes da correção
+        working-directory: packages/members
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin f676416f69be389300538eb0b56090fbe27dfb5a
+          path=src/application/learning/learner-legacy-recorded-access.service.ts
+          git show "f676416f69be389300538eb0b56090fbe27dfb5a:packages/members/$path" > "$path"
+          set +e
+          bun test tests/unit/learner-legacy-recorded-access.test.ts -t 'perfil assumido' > "$RUNNER_TEMP/school-profile-before.log" 2>&1
+          status=$?
+          set -e
+          git restore --source=HEAD -- "$path"
+          cat "$RUNNER_TEMP/school-profile-before.log"
+          test "$status" -ne 0
+      - name: Contrato da origem comercial por perfil
+        working-directory: packages/core
+        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/learning-identity/storage-identity.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts src/studio/runtime-school-actor.test.ts tests/hub-access.test.ts tests/hub-moderation-delivery.test.ts tests/hub-showcase-delivery.test.ts tests/pensa-participant-facts.test.ts tests/ranking-cohort-facts.test.ts tests/subject-domain-origin.test.ts
+      - name: Regressão do acesso gravado legado
+        working-directory: packages/members
+        run: |
+          bun test tests/unit/learner-legacy-recorded-access.test.ts
+          bun test tests/unit/learner-courses.test.ts
+          bun test tests/unit/profile-scoped-access.test.ts
+          bun test tests/unit/family-profile-allocations.test.ts
+          bun test tests/unit/school-learning-context.test.ts
+          bun test tests/unit/school-learning-execution-request.test.ts
+          bun test tests/unit/school-learning-admission.test.ts
+          bun test tests/unit/lesson-creation-access.test.ts
+          bun test tests/unit/profile-hub-access.test.ts
+      - name: Permissões e publicação do Hub
+        working-directory: packages/hub
+        run: bun test tests/unit/hub-access-http.gateway.test.ts tests/integration/access-read.test.ts tests/integration/seeded-clubs-access.test.ts tests/integration/showcase-family-tier.test.ts
+      - name: Sessão parental e comprovantes no BFF
+        working-directory: packages/member-shell
+        run: bun test tests/family-profile-creation-route.test.ts tests/studio-publication-school-owner.test.ts
+      - name: Fonte, vaga e reserva na transação PostgreSQL real
+        working-directory: packages/members
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: bun test tests/db/free-tool-reservation-policy.test.ts
+      - name: Criar banco isolado do resgate Auth
+        run: docker exec ${{ job.services.postgres.id }} psql -U postgres -c 'create database sistemazero_school_test'
+      - name: Resgate escolar e classificação privada em Auth real
+        working-directory: packages/auth
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero_school_test
+        run: bun test tests/db/school-access.test.ts tests/unit/school-learning-scope.test.ts
+      - name: Regressão factual de finanças, Pensa e coorte
+        working-directory: packages/auth
+        env:
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          FAMILY_IDENTITY_TEST_REQUIRED: '1'
+        run: bun test tests/db/pensa-participant-facts.test.ts tests/db/ranking-cohort-facts.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: school-profile-baseline
+          path: ${{ runner.temp }}/school-profile-before.log
+
+  hub-sql-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [general-subjects, learning-publication-window]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+      TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: bun test tests/db/${{ matrix.suite }}.test.ts
+        working-directory: packages/hub
+  institutions-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: institutions_school_continuity
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d institutions_school_continuity"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/institutions_school_continuity
+      INSTITUTIONS_TEST_DATABASE_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: bun test tests/application/institution-school-activities.service.test.ts tests/application/institution-school-students.service.test.ts tests/integration/school-student-routes.test.ts tests/db/isolation.test.ts
+        working-directory: packages/institutions

@@ -1,0 +1,2 @@
+ALTER TABLE "auth"."refresh_token_families" ADD COLUMN "app" text;--> statement-breakpoint
+ALTER TABLE "auth"."refresh_token_families" ADD CONSTRAINT "refresh_token_families_app_check" CHECK ("auth"."refresh_token_families"."app" is null or "auth"."refresh_token_families"."app" in ('familia', 'escola')) NOT VALID;

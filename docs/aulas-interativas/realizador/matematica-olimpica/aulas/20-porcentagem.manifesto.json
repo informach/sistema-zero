@@ -1,0 +1,313 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-20-porcentagem",
+  "title": "A porcentagem precisa de uma base",
+  "blocks": [
+    {
+      "key": "video-20-ideia",
+      "plannedVideo": "Título: Subiu, caiu e não voltou\n\nFala integral e direção visual no roteiro 20-porcentagem.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-20-ideia-1",
+      "plannedVideo": "Título: Etiqueta por etiqueta ou o fator\n\nFala integral e direção visual no roteiro 20-porcentagem.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a segunda taxa é calculada sobre o valor novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra toda é 100% = 650. Aumente 20%: toque nas colunas novas.",
+                "hints": [
+                  "Cada coluna da barra é 10% de 650.",
+                  "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 1,
+                  "base": 650,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [3, 3, 3, 3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Sobe 20% e depois cai 25%. Volta a 650?",
+                    "opcoes": ["Volta a 650", "Fica acima", "Fica abaixo"]
+                  },
+                  "situacao": {
+                    "contexto": "A passagem de ônibus subiu de R$ 5,00 para R$ 6,00. De quantos por cento foi o aumento?",
+                    "metodos": [
+                      "Dividir R$ 1 pelo preço novo, R$ 6",
+                      "Comparar R$ 1 com o preço antigo, R$ 5",
+                      "Ver quanto pesa no fim do mês"
+                    ],
+                    "pergunta": "Por que a base é R$ 5?",
+                    "razoes": [
+                      "O aumento é comparado ao preço de antes: ele é o 100% da conta.",
+                      "Porque 5 é o número menor.",
+                      "Porque porcentagem é sempre sobre R$ 100."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 130,
+                      "erros": [
+                        {
+                          "valor": 65,
+                          "fala": "65 é 10%, uma coluna só. 20% são duas colunas."
+                        }
+                      ],
+                      "outro": "Cada coluna é 10% de 650. Quanto valem duas?"
+                    },
+                    {
+                      "certo": 780,
+                      "erros": [
+                        {
+                          "valor": 670,
+                          "fala": "Somou 20, mas o aumento é 20% de 650, em reais."
+                        },
+                        {
+                          "valor": 520,
+                          "fala": "Isso tira 20%. A barra ganhou colunas: some o aumento."
+                        }
+                      ],
+                      "outro": "Confira: some ao valor de antes o aumento que você achou."
+                    },
+                    {
+                      "certo": 195,
+                      "erros": [
+                        {
+                          "valor": 130,
+                          "fala": "Esse é o aumento. Agora os 25% são do novo valor, a barra nova."
+                        }
+                      ],
+                      "outro": "25% é um quarto: reparta o novo valor em 4 partes iguais."
+                    },
+                    {
+                      "certo": 585,
+                      "erros": [
+                        {
+                          "valor": 650,
+                          "fala": "Aumentar 20% e tirar 25% não se anulam."
+                        },
+                        {
+                          "valor": 455,
+                          "fala": "Tire o quarto do novo valor, não da base de antes."
+                        }
+                      ],
+                      "outro": "Confira: o novo valor menos o quarto que saiu."
+                    }
+                  ],
+                  "falas": [
+                    "A barra toda é 100% = 650. Aumente 20%: toque nas colunas novas.",
+                    "Duas colunas novas: 20%. Quanto é 20% de 650? Use o teclado.",
+                    "Isso. Agora some o aumento ao valor de antes.",
+                    "650 aumentou. A base mudou: toque em Nova barra.",
+                    "Agora 100% são o novo valor. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% do novo valor?",
+                    "Isso. Agora o novo valor menos o quarto que saiu."
+                  ],
+                  "explanation": "Isso! 650 virou 780, e 25% de 780 é 195: sobram 585.",
+                  "previsao": 2,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "1 ÷ 6 dá uns 17%, mas o aumento se mede sobre o preço de antes, a base.",
+                      "É a mesma matemática da aula: R$ 1 de R$ 5 é um quinto, 20%. A base é o valor de antes.",
+                      "Faz sentido na vida, mas não responde: a pergunta é a porcentagem do aumento."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 650 virou 780, e 25% de 780 é 195: sobram 585.",
+                      "Não é pelo tamanho: numa queda de R$ 6 para R$ 5, a base seria R$ 6, o maior.",
+                      "Por cento é a cada 100 partes da base: aqui os 100% são os R$ 5 de antes."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: as taxas viram fatores, e os fatores se multiplicam.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 360 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                "hints": [
+                  "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
+                  "Os 25% são do novo valor, não de 360."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 2,
+                  "base": 360,
+                  "aumento": 30,
+                  "desconto": 25,
+                  "lacunas": [3],
+                  "plano": ["Aumentar 30%", "Nova base", "Tirar 25%"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Com +30% e −25%, a conta é 360 × 1,3 × 0,75. O fator 1,3 × 0,75 passa de 1?",
+                    "opcoes": ["Passa de 1", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Um aluguel de R$ 1.000 sobe 10% num ano e mais 10% no ano seguinte, sobre o valor novo. Quanto fica o aluguel?",
+                    "metodos": [
+                      "10% de 1.000, depois 10% de 1.100",
+                      "Somar as taxas: 1.000 + 20%",
+                      "Pagar o que o dono do imóvel pedir"
+                    ],
+                    "pergunta": "O que garante os R$ 1.210?",
+                    "razoes": [
+                      "Dois aumentos de 10% são sempre um de 20%.",
+                      "Aluguel sempre sobe mais que o combinado.",
+                      "O 2º aumento usa o valor novo como 100%: 1.000 × 1,1 × 1,1 = 1.210."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 351,
+                      "erros": [
+                        {
+                          "valor": 270,
+                          "fala": "Faltou o aumento: os 25% saem do novo valor, não de 360."
+                        },
+                        {
+                          "valor": 378,
+                          "fala": "Os 25% são do novo valor, a barra nova, não de 360."
+                        },
+                        {
+                          "valor": 360,
+                          "fala": "Aumentar 30% e tirar 25% não se anulam."
+                        },
+                        {
+                          "valor": 468,
+                          "fala": "Esse é depois do aumento. Falta tirar 25%."
+                        }
+                      ],
+                      "outro": "Confira: 30% de 360 a mais, depois tire um quarto do novo valor."
+                    }
+                  ],
+                  "falas": [
+                    "Agora 360 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                    "Três colunas: 30% a mais. Agora a base mudou: toque em Nova barra.",
+                    "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
+                    "Agora digite o resultado: quanto ficou?"
+                  ],
+                  "explanation": "Isso! 360 virou 468, e um quarto de 468 é 117: fica 351, abaixo de 360.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 1.000 vira 1.100, e 10% de 1.100 é 110. Fica R$ 1.210.",
+                      "Dá 1.200, mas o 2º aumento é sobre 1.100, não sobre 1.000. Faltam R$ 10.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto o aluguel deve ficar."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "1.000 com 20% dá 1.200; com 10% e 10% dá 1.210: o 2º aumento usa a base nova.",
+                      "Isso é opinião sobre aluguel: a conta depende só das taxas e de qual é a base.",
+                      "Isso! 360 virou 468, e um quarto de 468 é 117: fica 351, abaixo de 360."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-20-conferir",
+      "plannedVideo": "Título: Conferir a solução: a conta de luz que caiu\n\nFala integral e direção visual no roteiro 20-porcentagem.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Subiu, caiu e não voltou",
+      "objective": "Calcular um aumento e um desconto em sequência dizendo a base de cada taxa, escrever o efeito como V · (1 + a)(1 − d) com o significado de cada letra e prever, pelo produto dos fatores, se o resultado fica acima ou abaixo do valor de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Etiqueta por etiqueta ou o fator",
+      "objective": "Calcular um aumento e um desconto em sequência dizendo a base de cada taxa, escrever o efeito como V · (1 + a)(1 − d) com o significado de cada letra e prever, pelo produto dos fatores, se o resultado fica acima ou abaixo do valor de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular um aumento e um desconto em sequência dizendo a base de cada taxa, escrever o efeito como V · (1 + a)(1 − d) com o significado de cada letra e prever, pelo produto dos fatores, se o resultado fica acima ou abaixo do valor de antes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a conta de luz que caiu",
+      "objective": "Calcular um aumento e um desconto em sequência dizendo a base de cada taxa, escrever o efeito como V · (1 + a)(1 − d) com o significado de cada letra e prever, pelo produto dos fatores, se o resultado fica acima ou abaixo do valor de antes.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-20-ideia-2",
+    "video-20-ideia-3",
+    "video-20-ideia-4",
+    "video-20-ideia-5"
+  ]
+}

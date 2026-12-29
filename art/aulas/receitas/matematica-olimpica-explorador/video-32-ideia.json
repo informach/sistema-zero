@@ -1,0 +1,525 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1660,
+      "y": 181,
+      "escala": 1.08,
+      "de": "o dedé escondeu"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-pistas-obj-0",
+      "id": "obj-0",
+      "x": 565,
+      "y": 160,
+      "escala": 2.04,
+      "de": "um carrinho",
+      "ate": "há duas pistas"
+    },
+    {
+      "arte": "clube-detetive-pistas-caixa-0",
+      "id": "caixa-0",
+      "x": 432,
+      "y": 476,
+      "escala": 3.2,
+      "de": "tem uma caixa",
+      "ate": "há duas pistas"
+    },
+    {
+      "arte": "clube-detetive-pistas-obj-1",
+      "id": "obj-1",
+      "x": 856,
+      "y": 160,
+      "escala": 2.04,
+      "de": "uma bola",
+      "ate": "há duas pistas"
+    },
+    {
+      "arte": "clube-detetive-pistas-caixa-1",
+      "id": "caixa-1",
+      "x": 799,
+      "y": 476,
+      "escala": 3.2,
+      "de": "uma azul",
+      "ate": "há duas pistas"
+    },
+    {
+      "arte": "clube-detetive-pistas-obj-2",
+      "id": "obj-2",
+      "x": 1147,
+      "y": 160,
+      "escala": 2.04,
+      "de": "um pião",
+      "ate": "há duas pistas"
+    },
+    {
+      "arte": "clube-detetive-pistas-caixa-2",
+      "id": "caixa-2",
+      "x": 1166,
+      "y": 476,
+      "escala": 3.2,
+      "de": "uma verde",
+      "ate": "há duas pistas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pista-1",
+      "id": "inicial-0",
+      "x": 500,
+      "y": 202,
+      "escala": 1,
+      "de": "há duas pistas",
+      "ate": "veja a tabela"
+    },
+    {
+      "arte": "clube-detetive-pistas-pista-2",
+      "id": "inicial-1",
+      "x": 500,
+      "y": 532,
+      "escala": 1,
+      "de": "outra o carrinho",
+      "ate": "veja a tabela"
+    },
+    {
+      "arte": "clube-detetive-pistas-forte",
+      "id": "forte",
+      "x": 483,
+      "y": 513,
+      "escala": 1,
+      "de": "eu começo",
+      "ate": "veja a tabela"
+    },
+    {
+      "arte": "clube-detetive-pistas-tabela",
+      "id": "tabela",
+      "x": 514,
+      "y": 108,
+      "escala": 1,
+      "de": "veja a tabela",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-seguir",
+      "id": "seguir",
+      "x": 527,
+      "y": 275,
+      "escala": 1,
+      "de": "aqui está o",
+      "ate": "e marco um"
+    },
+    {
+      "arte": "clube-detetive-pistas-sim",
+      "id": "casa-0",
+      "x": 769,
+      "y": 302,
+      "escala": 1.44,
+      "de": "e marco um",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "casa-1",
+      "x": 979,
+      "y": 302,
+      "escala": 1.44,
+      "de": "um xis",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "casa-2",
+      "x": 1189,
+      "y": 302,
+      "escala": 1.44,
+      "de": {
+        "fala": "um xis",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "casa-3",
+      "x": 769,
+      "y": 483,
+      "escala": 1.44,
+      "de": "na vermelha já",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "casa-4",
+      "x": 979,
+      "y": 483,
+      "escala": 1.44,
+      "de": "a bola não está na azul",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-sim",
+      "id": "casa-5",
+      "x": 1189,
+      "y": 483,
+      "escala": 1.44,
+      "de": "sobra a verde",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "casa-6",
+      "x": 769,
+      "y": 664,
+      "escala": 1.44,
+      "de": "qual caixa",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "casa-7",
+      "x": 1189,
+      "y": 664,
+      "escala": 1.44,
+      "de": {
+        "fala": "qual caixa",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-sim",
+      "id": "casa-8",
+      "x": 979,
+      "y": 664,
+      "escala": 1.44,
+      "de": "é lá que",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-caixa-0",
+      "id": "rever-0",
+      "x": 442,
+      "y": 466,
+      "escala": 3,
+      "de": "vamos abrir",
+      "ate": "carrinho na vermelha"
+    },
+    {
+      "arte": "clube-detetive-pistas-aberta-0",
+      "id": "aberta-0",
+      "x": 442,
+      "y": 466,
+      "escala": 3,
+      "de": "carrinho na vermelha",
+      "ate": "é como montar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-obj-0",
+      "id": "revela-0",
+      "x": 480,
+      "y": 346,
+      "escala": 2.24,
+      "de": "carrinho na vermelha",
+      "ate": "é como montar",
+      "mover": [
+        {
+          "em": {
+            "fala": "carrinho na vermelha",
+            "offset": 0.23,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 480,
+          "y": 239,
+          "duracao": 0.42,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-caixa-2",
+      "id": "rever-1",
+      "x": 1168,
+      "y": 466,
+      "escala": 3,
+      "de": "vamos abrir",
+      "ate": "bola na verde"
+    },
+    {
+      "arte": "clube-detetive-pistas-aberta-2",
+      "id": "aberta-2",
+      "x": 1168,
+      "y": 466,
+      "escala": 3,
+      "de": "bola na verde",
+      "ate": "é como montar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-obj-1",
+      "id": "revela-1",
+      "x": 1206,
+      "y": 346,
+      "escala": 2.24,
+      "de": "bola na verde",
+      "ate": "é como montar",
+      "mover": [
+        {
+          "em": {
+            "fala": "bola na verde",
+            "offset": 0.23,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1206,
+          "y": 239,
+          "duracao": 0.42,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-caixa-1",
+      "id": "rever-2",
+      "x": 805,
+      "y": 466,
+      "escala": 3,
+      "de": "vamos abrir",
+      "ate": "pião na azul"
+    },
+    {
+      "arte": "clube-detetive-pistas-aberta-1",
+      "id": "aberta-1",
+      "x": 805,
+      "y": 466,
+      "escala": 3,
+      "de": "pião na azul",
+      "ate": "é como montar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-obj-2",
+      "id": "revela-2",
+      "x": 843,
+      "y": 346,
+      "escala": 2.24,
+      "de": "pião na azul",
+      "ate": "é como montar",
+      "mover": [
+        {
+          "em": {
+            "fala": "pião na azul",
+            "offset": 0.23,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 843,
+          "y": 239,
+          "duracao": 0.42,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-puzzle",
+      "id": "puzzle",
+      "x": 809,
+      "y": 250,
+      "escala": 1,
+      "de": "é como montar",
+      "ate": "aponte com"
+    },
+    {
+      "arte": "clube-detetive-pistas-peca",
+      "id": "peca",
+      "x": 472,
+      "y": 272,
+      "escala": 1,
+      "de": "é como montar",
+      "ate": "aponte com",
+      "mover": [
+        {
+          "em": "pela peça",
+          "x": 809,
+          "y": 250,
+          "duracao": 0.92,
+          "arco": 102
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-pista-1",
+      "id": "finais-0",
+      "x": 500,
+      "y": 202,
+      "escala": 1,
+      "de": "aponte com"
+    },
+    {
+      "arte": "clube-detetive-pistas-pista-2",
+      "id": "finais-1",
+      "x": 500,
+      "y": 532,
+      "escala": 1,
+      "de": "aponte com"
+    },
+    {
+      "arte": "clube-detetive-pistas-certeira",
+      "id": "certeira",
+      "x": 483,
+      "y": 513,
+      "escala": 1,
+      "de": "a pista do carrinho"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "o dedé escondeu",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "tabela",
+      "plano": "detalhe",
+      "zoom": 1.24,
+      "centroX": 960,
+      "centroY": 494,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "veja a tabela",
+      "ate": "vamos abrir",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "qual pista você",
+      "pose": "pensar",
+      "segundos": 4.58,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "qual pista você",
+      "pose": "escuta",
+      "segundos": 4.62,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "cada pista tirou",
+      "pose": "comemorar",
+      "segundos": 1.84
+    },
+    {
+      "ator": "helena",
+      "em": "aponte com",
+      "pose": "escuta",
+      "segundos": 6.04,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "o lugar de um",
+        "offset": 0.54,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 4.24,
+      "alvo": "finais-1",
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Reconhecer o pião.",
+      "ilustracao": "obj-2"
+    },
+    {
+      "acao": "Verificar uma exclusão.",
+      "ilustracao": "inicial-0"
+    },
+    {
+      "acao": "Usar a pista que dá um único lugar.",
+      "ilustracao": "forte"
+    },
+    {
+      "acao": "Eliminar cada casa.",
+      "ilustracao": "tabela"
+    },
+    {
+      "acao": "Localizar a bola.",
+      "ilustracao": "casa-5"
+    },
+    {
+      "acao": "Conferir abrindo as caixas.",
+      "ilustracao": "revela-1"
+    },
+    {
+      "acao": "Encaixar o canto.",
+      "ilustracao": "peca"
+    },
+    {
+      "acao": "Apontar com o Dedé.",
+      "ilustracao": "finais-1"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "e marco um",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "sobra a verde",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "é lá que",
+        "efeito": "madeira",
+        "volume": 0.11
+      }
+    ]
+  }
+}

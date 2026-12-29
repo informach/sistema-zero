@@ -1,4 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
+import type { KidsSessionClaim } from '@sistemazero/core/security'
 import { sha256Hex } from '@sistemazero/core/security'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type { RefreshTokenRepository } from '../../domain/ports/refresh-token-repository.port'
@@ -28,7 +29,45 @@ export class RefreshService {
     private readonly impersonationSessions: ImpersonationSessionValidator,
     private readonly logger: Logger,
     private readonly studyAccess?: StudyAccessRepository,
+    /** Suporte na área da criança: operador, guarda e autorização a cada renovação. */
+    private readonly supportChildView?: {
+      validateSession(
+        claim: KidsSessionClaim,
+        accountUserId: string,
+        profileId: string,
+        actorUserId: string | undefined,
+        now: Date,
+      ): Promise<boolean>
+    },
   ) {}
+
+  /** A sessão Kids da família continua valendo (aluno pelo estudo; suporte pela régua dele)? */
+  private async kidsSessionValid(record: {
+    kidsContext: KidsSessionClaim
+    userId: string
+    activeProfileId: string | null
+    impersonatorUserId: string | null
+  }): Promise<boolean> {
+    if (record.kidsContext.kind === 'support')
+      return (
+        record.activeProfileId !== null &&
+        (await this.supportChildView?.validateSession(
+          record.kidsContext,
+          record.userId,
+          record.activeProfileId,
+          record.impersonatorUserId ?? undefined,
+          new Date(),
+        )) === true
+      )
+    return (
+      (await this.studyAccess?.validateSession(
+        record.kidsContext,
+        record.userId,
+        record.activeProfileId,
+        new Date(),
+      )) === true
+    )
+  }
 
   async execute(command: RefreshCommand): Promise<AuthTokens> {
     const presented = command.refreshToken?.trim()
@@ -57,12 +96,7 @@ export class RefreshService {
     if (record.expiresAt.getTime() <= Date.now()) throw new InvalidRefreshTokenError()
     if (
       record.kidsContext &&
-      !(await this.studyAccess?.validateSession(
-        record.kidsContext,
-        record.userId,
-        record.activeProfileId,
-        new Date(),
-      ))
+      !(await this.kidsSessionValid({ ...record, kidsContext: record.kidsContext }))
     ) {
       await this.refreshTokens.revokeFamily(record.familyId)
       throw new InvalidRefreshTokenError()
@@ -114,7 +148,19 @@ export class RefreshService {
     let profileSession: { profileId: string; claim: ProfileClaim } | null = null
     if (record.activeProfileId) {
       const profile = await this.profiles.findById(record.activeProfileId)
-      if (profile?.belongsTo(user.id) && profile.isSelectable) {
+      // O aluno pelo estudo; o suporte na área da criança pela régua dele (só leitura).
+      const delegatedStudy =
+        (record.kidsContext?.kind === 'student' || record.kidsContext?.kind === 'support') &&
+        (await this.kidsSessionValid({ ...record, kidsContext: record.kidsContext }))
+      if (
+        profile?.isSelectable &&
+        (delegatedStudy ||
+          (!record.kidsContext &&
+            (await this.profiles.canUseLegacySession({
+              profileId: profile.id,
+              accountUserId: user.id,
+            }))))
+      ) {
         // Re-deriva a flag a cada rotação → o pai liga/desliga e a próxima carga reflete.
         profileSession = {
           profileId: profile.id,
@@ -129,6 +175,14 @@ export class RefreshService {
         await this.refreshTokens.revokeFamily(record.familyId)
         throw new InvalidRefreshTokenError()
       }
+    }
+
+    // Jornada única (J4b): a sessão do Escola só renova com o vínculo de equipe ainda ativo.
+    // Conferido ANTES do claim: a falha da leitura não consome o token. Sem o vínculo, a
+    // família acaba (o login seguinte pelo Escola explica que falta o convite).
+    if (record.familyApp === 'escola' && !(await this.tokens.hasSchoolStaffLink(user))) {
+      await this.refreshTokens.revokeFamily(record.familyId)
+      throw new InvalidRefreshTokenError()
     }
 
     // Rotaciona com claim ATÔMICO: consome o token atual e emite um novo na MESMA
@@ -175,6 +229,10 @@ export class RefreshService {
       }
     }
     return this.tokens.rotate(user, record.familyId, {
+      // A rotação PRESERVA a hora da autenticação da família regular (relida após o claim).
+      authenticatedAt: claimedRecord.familyAuthenticatedAt,
+      // O app da sessão regular vem da família (J4b); família antiga sem app vale como Família.
+      app: claimedRecord.familyApp ?? undefined,
       kids: record.kidsContext ?? undefined,
       familyExpiresAt: record.kidsContext ? record.familyExpiresAt : undefined,
       userAgent: command.userAgent,

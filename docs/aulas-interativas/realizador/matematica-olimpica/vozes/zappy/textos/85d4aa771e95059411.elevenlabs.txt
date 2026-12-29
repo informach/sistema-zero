@@ -1,0 +1,1 @@
+[engaging, conversational voice] Não: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações.

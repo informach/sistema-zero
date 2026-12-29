@@ -1,4 +1,6 @@
+import { AGE_BAND_DEFAULT_CAPABILITIES } from '@sistemazero/core/age-bands'
 import type {
+  IDEMode,
   StudioMoldaLibraryAdapter,
   StudioPintaDrawingSummary,
   StudioPintaLibraryAdapter,
@@ -11,13 +13,45 @@ import { createLocalPersistenceAdapter } from '@sistemazero/studio/local-persist
 import { savePersonalAsset, setPersonalAssetsNamespace } from '@sistemazero/studio/personal-assets'
 import { createEmptyProject } from '@sistemazero/studio/project'
 import { ProjectList } from '@sistemazero/studio/project-list'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
 import type { EditableStudioProject as Project } from '../src/core/editableProject'
+import { studioEssentialPackage } from '../src/core/essentialPackages'
+import { DemoFamiliaChrome, ensureFamiliaDemoProject, FAMILIA_DEMO } from './familiaFrameDemo'
 import { DemoHostChrome, HOST_DEMO } from './hostChromeDemo'
-import { E2E_AUTOSAVE_MS, PLAYGROUND_PREVIEW_SHELL_URL } from './initialQuery'
+import {
+  E2E_AUTOSAVE_MS,
+  PLAYGROUND_ALL_BLOCKS,
+  PLAYGROUND_MULTIPLAYER_LAB,
+  PLAYGROUND_MULTIPLAYER_ONLINE,
+  PLAYGROUND_PEDAGOGICAL_BAND,
+  PLAYGROUND_PREVIEW_SHELL_URL,
+  PLAYGROUND_PRO_LOCAL,
+} from './initialQuery'
 import { DemoModalDialog, MODAL_DEMO } from './modalHarness'
 import moldaDemoAssets from './moldaDemoAssets.json'
+import { createPlaygroundMultiplayerOnline } from './multiplayerOnline'
+
+/** Sem compilador do servidor: o que o navegador não monta recusa com o motivo. */
+const PLAYGROUND_LOCAL_PRO_RUNTIME = {
+  async build(): Promise<never> {
+    throw new Error('Este playground não tem o compilador do servidor.')
+  },
+}
+
+/** Sem a Ponte na faixa, o editor só tem os Blocos. */
+const MODOS_DA_FAIXA: IDEMode[] | undefined =
+  PLAYGROUND_PEDAGOGICAL_BAND &&
+  !AGE_BAND_DEFAULT_CAPABILITIES[PLAYGROUND_PEDAGOGICAL_BAND].includes('bridge')
+    ? ['blocks']
+    : undefined
+
+/** A sala online do ensaio no navegador (`?multiplayer-online`), só com o laboratório ligado. */
+const PLAYGROUND_ONLINE = PLAYGROUND_MULTIPLAYER_ONLINE
+  ? createPlaygroundMultiplayerOnline(PLAYGROUND_MULTIPLAYER_ONLINE)
+  : undefined
 
 // Só para os e2e da gravação de SAÍDA (`?autosave-ms=600000`): segura o autosave do editor
 // (o debounce e o teto), para o spec provar a gravação de quando a página vai embora ou a aba
@@ -92,6 +126,43 @@ const pintaDrawingsDemo: StudioPintaDrawingSummary[] = [
     thumbDataUrl: PINTA_DEMO_SVG,
     projectName: 'jogo-demo',
   },
+  // Personagens e um cenário a mais para a gaveta da Cena Viva parecer a do canvas.
+  ...(
+    [
+      [
+        'pg-gato',
+        'gato-laranja',
+        'sprite',
+        '<circle cx="32" cy="36" r="20" fill="#f59e0b"/><path d="M14 22l6-14 8 10zM50 22l-6-14-8 10z" fill="#f59e0b"/><circle cx="25" cy="34" r="3" fill="#1b2547"/><circle cx="39" cy="34" r="3" fill="#1b2547"/>',
+      ],
+      [
+        'pg-robo',
+        'robo-do-leo',
+        'sprite',
+        '<rect x="14" y="18" width="36" height="34" rx="8" fill="#94a3b8"/><rect x="29" y="6" width="6" height="12" fill="#64748b"/><circle cx="25" cy="33" r="5" fill="#22d3ee"/><circle cx="39" cy="33" r="5" fill="#22d3ee"/>',
+      ],
+      [
+        'pg-estrela',
+        'estrela-azul',
+        'sprite',
+        '<path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="#3b82f6"/>',
+      ],
+      [
+        'pg-neve',
+        'noite-de-neve',
+        'background',
+        '<rect width="64" height="64" fill="#1e3a8a"/><rect y="44" width="64" height="20" fill="#e0f2fe"/><circle cx="12" cy="12" r="2" fill="#fff"/><circle cx="40" cy="20" r="2" fill="#fff"/><circle cx="52" cy="8" r="2" fill="#fff"/>',
+      ],
+    ] as const
+  ).map(([id, name, role, body], i) => ({
+    id,
+    name,
+    role,
+    updatedAt: Date.now() - (i + 3) * 60_000,
+    thumbDataUrl: `data:image/svg+xml;utf8,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">${body}</svg>`,
+    )}`,
+  })),
   {
     id: 'pg-mapa',
     name: 'mapa-sem-miniatura',
@@ -107,6 +178,8 @@ const pintaDrawingsDemo: StudioPintaDrawingSummary[] = [
  * dentro do preview, sob a CSP. O import grava na biblioteca pessoal, como o host.
  */
 const moldaLibraryDemo: StudioMoldaLibraryAdapter = {
+  // O + da gaveta da Cena Viva: o host abriria o Molda numa aba nova.
+  openEditor: () => console.info('[playground] abrir o Molda'),
   async list() {
     await new Promise((r) => setTimeout(r, 200))
     return [
@@ -177,6 +250,8 @@ const moldaLibraryDemo: StudioMoldaLibraryAdapter = {
 }
 
 const pintaLibraryDemo: StudioPintaLibraryAdapter = {
+  // O + da gaveta da Cena Viva: o host abriria o Pinta numa aba nova.
+  openEditor: () => console.info('[playground] abrir o Pinta'),
   async list() {
     await new Promise((r) => setTimeout(r, 300))
     return pintaDrawingsDemo
@@ -261,6 +336,10 @@ function EditorScreen({
   onExit: () => void
   demoMission: string | null
 }): JSX.Element {
+  const { presentation, controls } = usePlaygroundCreatorPresentation(
+    'studio',
+    PLAYGROUND_PEDAGOGICAL_BAND,
+  )
   const adapter = useMemo(() => createLocalPersistenceAdapter(), [])
   const [state, setState] = useState<EditorState>({ status: 'loading' })
   const [guideCollapsed, setGuideCollapsed] = useState(false)
@@ -292,8 +371,9 @@ function EditorScreen({
   useEffect(() => {
     let cancelled = false
     setState({ status: 'loading' })
-    adapter
-      .load(projectId)
+    // `?familia=1`: o projeto de demonstração da moldura nasce na primeira visita.
+    ensureFamiliaDemoProject(adapter, projectId)
+      .then(() => adapter.load(projectId))
       .then((project) => {
         if (cancelled) return
         setState(project ? { status: 'ready', project } : { status: 'not-found' })
@@ -343,7 +423,21 @@ function EditorScreen({
       }
     >
       <StudioEditor
+        pedagogicalPresentation={PLAYGROUND_PEDAGOGICAL_BAND ? presentation : undefined}
+        presentationControls={PLAYGROUND_PEDAGOGICAL_BAND ? controls : undefined}
+        grantedBlockIds={
+          PLAYGROUND_ALL_BLOCKS
+            ? undefined
+            : studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)?.blocks
+        }
+        allowExtensions={
+          PLAYGROUND_PEDAGOGICAL_BAND
+            ? [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId]
+            : undefined
+        }
         initialProject={state.project}
+        // Só os modos que a faixa libera, como o host (`studio-tier.ts`).
+        allowedModes={MODOS_DA_FAIXA}
         onExit={onExit}
         previewShellUrl={PLAYGROUND_PREVIEW_SHELL_URL}
         // Liga o botão "Compartilhar" (publicar no Mural) com um adapter de demo.
@@ -353,9 +447,42 @@ function EditorScreen({
         // Playground = superfície do admin: mostra os EXEMPLOS prontos (escondidos
         // para clientes, pois podem estar desatualizados). Ver examples-visibility.ts.
         showExamples
+        multiplayerLab={PLAYGROUND_MULTIPLAYER_LAB}
+        proRuntime={PLAYGROUND_PRO_LOCAL ? PLAYGROUND_LOCAL_PRO_RUNTIME : undefined}
+        multiplayerOnline={PLAYGROUND_ONLINE}
         // Experiência completa no playground (defaults embarcados: terminal/IA OFF).
         // Projeto profissional força terminal + allowedModes:['code'] via a flag.
-        features={isPro ? { professional: true } : { terminal: true }}
+        features={
+          PLAYGROUND_PEDAGOGICAL_BAND
+            ? {
+                firstStepsTour: true,
+                blockWords: true,
+                faisca:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'faisca' &&
+                  state.project.installedExtensions.some(
+                    (extension) => extension.id === 'cena-viva',
+                  ),
+                // Como o host (`member-shell/lib/cena-viva-band.ts`): o jeito do Explorador só num
+                // projeto da Cena Viva.
+                explorador:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'explorador' &&
+                  state.project.installedExtensions.some(
+                    (extension) => extension.id === 'cena-viva',
+                  ),
+                // As janelas "Trazer do Pinta/Molda" por faixa, como o host liga.
+                construtor:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'construtor' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'inventor',
+                inventor: PLAYGROUND_PEDAGOGICAL_BAND === 'inventor',
+                arquiteto:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'arquiteto' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'visionario' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'realizador',
+              }
+            : isPro
+              ? { professional: true }
+              : { terminal: true }
+        }
         // Host fake: loga o fluxo híbrido p/ validação manual (DevTools).
         onChange={(project) => console.debug('[host] onChange', project.id, project.updatedAt)}
         onSave={(project) => console.debug('[host] onSave', project.id)}
@@ -485,7 +612,13 @@ function DualView(): JSX.Element {
   )
 }
 
-export function App({ demoMission }: { demoMission: string | null }): JSX.Element {
+export function App({
+  demoMission,
+  onExitBand,
+}: {
+  demoMission: string | null
+  onExitBand?: () => void
+}): JSX.Element {
   const [view, setView] = useState<View>(() => parseViewFromLocation())
 
   const navigate = (next: View) => {
@@ -509,7 +642,7 @@ export function App({ demoMission }: { demoMission: string | null }): JSX.Elemen
     view.name === 'editor' ? (
       <EditorScreen
         projectId={view.projectId}
-        onExit={() => navigate({ name: 'list' })}
+        onExit={onExitBand ?? (() => navigate({ name: 'list' }))}
         demoMission={demoMission}
       />
     ) : (
@@ -521,10 +654,19 @@ export function App({ demoMission }: { demoMission: string | null }): JSX.Elemen
     )
   // `?host=1` liga o chrome de HOST de mentira (ver hostChromeDemo.tsx): UM Provider cobre
   // lista e editor, como o kids faz.
-  const comHost = HOST_DEMO ? <DemoHostChrome>{screen}</DemoHostChrome> : screen
-  return MODAL_DEMO && view.name === 'editor' ? (
-    <DemoModalDialog>{comHost}</DemoModalDialog>
+  // `?familia=1` liga a moldura do Família (ver familiaFrameDemo.tsx), com o chrome do host dela.
+  const comHost = FAMILIA_DEMO ? (
+    <DemoFamiliaChrome>{screen}</DemoFamiliaChrome>
+  ) : HOST_DEMO ? (
+    <DemoHostChrome>{screen}</DemoHostChrome>
   ) : (
-    comHost
+    screen
+  )
+  // Com `?faixa=`, as peças do design system, como o community-kids liga.
+  const daFaixa = PLAYGROUND_PEDAGOGICAL_BAND ? <PecasDoKids>{comHost}</PecasDoKids> : comHost
+  return MODAL_DEMO && view.name === 'editor' ? (
+    <DemoModalDialog>{daFaixa}</DemoModalDialog>
+  ) : (
+    daFaixa
   )
 }

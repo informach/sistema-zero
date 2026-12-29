@@ -78,6 +78,8 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
       pending_parts jsonb,
       content_fingerprint varchar(70),
       pending_content_fingerprint varchar(70),
+      -- O conteúdo pedagógico pendente da revisão (members 0324, perfis pedagógicos).
+      pending_pedagogical_content jsonb,
       bytes integer not null default 0,
       storage_ref text,
       thumb text,
@@ -142,6 +144,40 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
       for (const statement of migration.split('--> statement-breakpoint'))
         if (statement.trim()) await conn.sql.unsafe(statement)
     }
+    // 0284: o marcador permanente de origem que o gravador V1 lê antes de tocar as tabelas
+    // cercadas (`assertLegacyCreationProfileOrigin`). Só o CREATE TABLE da migration: a FK
+    // aponta para `canonical_learner_profiles`, que este schema esparso não monta, e nenhum
+    // perfil daqui é institucional (a cerca inteira é provada em school-legacy-creation-fence).
+    await conn.sql.unsafe('drop table if exists members.creation_profile_origins cascade')
+    const [origins] = (
+      await Bun.file(
+        new URL(
+          '../../src/infrastructure/persistence/drizzle/migrations/0284_school_storage_origin.sql',
+          import.meta.url,
+        ),
+      ).text()
+    ).split('--> statement-breakpoint')
+    if (!origins?.includes('CREATE TABLE "members"."creation_profile_origins"'))
+      throw new Error('A 0284 mudou: ajuste o marcador de origem desta fixture.')
+    await conn.sql.unsafe(origins)
+    // Virada, lote V8: o gravador V1 lê a linha de controle da fonte antes de gravar
+    // (`refuseLegacyCreationWriteWhenCanonical`). Só a tabela da 0218 (a FK aponta para
+    // `creation_source_operations`, que este schema esparso não monta) com a linha `legacy` da 0219.
+    await conn.sql.unsafe('drop table if exists members.creation_source_controls cascade')
+    await conn.sql.unsafe(`create table members.creation_source_controls (
+      id text primary key not null,
+      mode text default 'legacy' not null,
+      version integer default 0 not null,
+      operation_id uuid
+    )`)
+    await conn.sql.unsafe(
+      "insert into members.creation_source_controls (id, mode, version, operation_id) values ('creations', 'legacy', 0, null)",
+    )
+    // 0324: o conteúdo pedagógico pendente da reserva (perfis pedagógicos no Admin). Só a coluna
+    // da `creations`: o resto da migration é de tabelas que este schema esparso não monta.
+    await conn.sql.unsafe(
+      'alter table members.creations add column if not exists pending_pedagogical_content jsonb',
+    )
     repo = new DrizzleCreationsRepository(conn.db)
   })
 

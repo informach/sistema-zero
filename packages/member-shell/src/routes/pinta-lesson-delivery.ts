@@ -1,4 +1,4 @@
-import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
+import { pintaLessonSourceKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
   PintaLessonDeliveryInputSchema,
@@ -8,17 +8,19 @@ import {
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
-import type { CallOpts, GatewayResponse } from '../server/gateway'
+import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
+import { readLearningDeliverySession } from '../server/learning-delivery-session'
 import { r2CopyObjectUgc, r2PresignGetUgc } from '../server/r2'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '../server/read-json-body'
 import type { SessionModule } from '../server/session'
 
 /** Small public request; the full drawing travels only between private storage and Members. */
 export function createPintaLessonDeliveryRoutes(
-  session: Pick<SessionModule, 'getSession' | 'audience'>,
+  session: Pick<SessionModule, 'getSession' | 'verifyAccessToken' | 'audience'>,
   gateway: {
     gatewayFetch(path: string, opts: CallOpts): Promise<GatewayResponse<PintaLessonDeliveryPlan>>
     gatewayFetchHmac(path: string, opts: CallOpts): Promise<GatewayResponse>
+    refreshSession: GatewayModule['refreshSession']
   },
   storage: { copy: typeof r2CopyObjectUgc; sign: typeof r2PresignGetUgc } = {
     copy: r2CopyObjectUgc,
@@ -40,8 +42,10 @@ export function createPintaLessonDeliveryRoutes(
       const lifetime = AbortSignal.any([request.signal, AbortSignal.timeout(50_000)])
       const owned = <T>(operation: () => Promise<T>) => awaitWithSignal(operation, lifetime)
       try {
-        const user = await owned(() => session.getSession())
-        if (!user) return denied(401, 'UNAUTHORIZED', 'Sessão expirada.')
+        const current = await owned(() => readLearningDeliverySession(session, gateway))
+        if (current.state !== 'resolved')
+          return denied(current.status, current.code, current.message)
+        const { user, actor } = current
         if (user.status !== 'active' || isReadonlyImpersonation(user))
           return denied(403, 'FORBIDDEN', 'Não é possível enviar nesta sessão.')
         if (request.headers.get('x-sz-viewer') !== user.id)
@@ -87,8 +91,15 @@ export function createPintaLessonDeliveryRoutes(
           snapshot.source.revision !== input.data.sourceRevision ||
           plan.copies.length !== 1 ||
           plan.copies[0]?.destination !== snapshot.source.storageKey ||
-          plan.copies[0]?.source !==
-            pintaLessonDraftSealedKey(user.id, blockId, input.data.sourceRevision, session.audience)
+          // Lote V6: o selado do V1 ou, com a fonte em `canonical`, o objeto canônico da aula do
+          // próprio dono (a mesma régua do Members, no core).
+          !pintaLessonSourceKey(
+            plan.copies[0]?.source ?? '',
+            user.id,
+            blockId,
+            input.data.sourceRevision,
+            session.audience,
+          )
         )
           return denied(
             503,
@@ -104,11 +115,7 @@ export function createPintaLessonDeliveryRoutes(
             method: 'POST',
             signal: lifetime,
             body: {
-              actor: {
-                userId: user.id,
-                accountId: user.activeProfile?.accountId ?? user.id,
-                privileged: ['superadmin', 'admin', 'staff'].includes(user.role),
-              },
+              actor,
               input: input.data,
               copyGeneration: plan.copyGeneration,
               source: { storageKey: snapshot.source.storageKey, url },

@@ -1,3 +1,4 @@
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 /** Post de vitrine de um filho na janela (report dos pais). */
 export interface ShowcaseByAuthorItem {
   authorId: string
@@ -41,6 +42,11 @@ export interface PlayCheckResult {
   visible: boolean
   /** PERFIL autor do post (p/ recusar self-remix). `null` quando `visible: false`. */
   authorId: string | null
+  /**
+   * MP-26: a conta do autor guardada no post (a regra de hospedagem). `null` em post antigo sem a
+   * conta ou em Hub antigo; ausente nos falsos anteriores.
+   */
+  authorAccountId?: string | null
 }
 
 /**
@@ -50,23 +56,22 @@ export interface PlayCheckResult {
  * do hub, ~30s, cobre como rede de segurança se a notificação falhar).
  */
 export interface HubGateway {
-  canUseAdultShowcase?(userId: string, accountId: string): Promise<boolean | null>
-  /**
-   * Sinaliza ao hub que o acesso do `userId` mudou (`event` = `grant`/`revoke`/…,
-   * só para log/dedupe). **NUNCA lança** (implementações engolem erro/timeout).
-   */
-  notifyAccessChanged(userId: string, event: string): Promise<void>
-  /**
-   * Posts de vitrine dos PERFIS dados em `[from, to)` — report dos pais (S2S HMAC
-   * direto members→hub; a rota do hub NUNCA vai ao gateway). **Best-effort**: erro/
-   * timeout → `null` (o report degrada sem a lista de jogos). O CHAMADOR garante
-   * que os authorIds são os filhos da conta.
-   */
-  listShowcaseByAuthors(
-    authorIds: string[],
-    from: Date,
-    to: Date,
-  ): Promise<ShowcaseByAuthorItem[] | null>
+  retirarDoMural?(input: {
+    profileId: string
+    playId: string
+    validUntil: string
+  }): Promise<boolean>
+  publicPortfolio?(
+    profileId: string,
+    cursor?: string,
+  ): Promise<import('@sistemazero/core/hub-access').PublicPortfolioPage | null>
+  canUseAdultShowcase?(
+    userId: string,
+    accountId: string,
+    window?: { signal: AbortSignal },
+    /** A sessão da conta adulta: o hub qualifica o ator e resolve a licença da Mostra fechada. */
+    learningActor?: LearningDeliveryActor,
+  ): Promise<boolean | null>
   /**
    * TODOS os jogos de vitrine visíveis de UM perfil (com capa, sem janela) — seção
    * "Jogos publicados" do perfil público kids. S2S HMAC direto members→hub (rota
@@ -79,13 +84,7 @@ export interface HubGateway {
     limit: number,
     audience?: 'adult' | 'kids',
   ): Promise<PublicGameItem[] | null>
-  /**
-   * Participação no Clube + Mural dos autores dados, em LOTE (ficha admin — uso
-   * por ferramenta). S2S HMAC direto members→hub (rota NUNCA no gateway; o portão
-   * RBAC é a rota admin do members). **Best-effort**: erro/timeout → `null` (os
-   * cartões de Clube/Mural degradam para "indisponível"; a rota NUNCA 500a).
-   */
-  listActivityByAuthors(authorIds: string[]): Promise<HubAuthorActivity[] | null>
+
   /**
    * Valida um `playId` no hub (S2S HMAC direto) — anti-farm do marco de REMIX: sem
    * isso, um POST direto com uuids aleatórios farmaria a missão semanal. `null` =

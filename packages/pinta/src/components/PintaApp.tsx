@@ -1,9 +1,12 @@
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 /**
  * Componente raiz do Pinta — uncontrolled, navegação por ESTADO (sem router):
  * galeria ⇄ editor. O host só passa o `adapter` (tema/capabilities) e chama
  * `setPintaStorageNamespace(viewerId)` ANTES de montar.
  */
-import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import type { JSX } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
@@ -43,7 +46,13 @@ import { ToastProvider, useToast } from './ui/Toast'
 type PintaView =
   | { screen: 'gallery' }
   /** `fit`: a tela com molde abre com o zoom em que cabe inteira (`fitZoomFor`). */
-  | { screen: 'editor'; assetId: string; fit?: boolean; focal?: LocalRegionAuthorSession }
+  | {
+      screen: 'editor'
+      assetId: string
+      fit?: boolean
+      initial?: true
+      focal?: LocalRegionAuthorSession
+    }
 
 const EMPTY_ADAPTER: PintaHostAdapter = {}
 
@@ -64,8 +73,13 @@ function OpenFailureToast({ failure }: { failure: { message: string } | null }) 
  * corpo do PintaApp) para poder avisar pelo toast quando o desenho já foi
  * apagado.
  */
-function InitialAssetOpener({ onMissing }: { onMissing(id: string): void }): null {
-  const { gallery, openAsset, takeInitialAssetId } = usePintaApp()
+function InitialAssetOpener({
+  onMissing,
+}: {
+  /** `true` = a tela já conta que o desenho sumiu, sem o aviso flutuante. */
+  onMissing(id: string): boolean
+}): null {
+  const { gallery, openInitialAsset, openAsset, takeInitialAssetId } = usePintaApp()
   const { showToast } = useToast()
   const loaded = usePintaGallery((state) => state.loaded)
   const syncing = usePintaGallery((state) => state.syncing)
@@ -80,7 +94,8 @@ function InitialAssetOpener({ onMissing }: { onMissing(id: string): void }): nul
     const { assets, regionCards } = gallery.getState()
     if (assets.some((a) => a.id === id) || regionCards.some((a) => a.id === id)) {
       pendingRef.current = null
-      openAsset(id)
+      const open = openInitialAsset ?? openAsset
+      open(id)
       return
     }
     if (syncing) {
@@ -88,9 +103,17 @@ function InitialAssetOpener({ onMissing }: { onMissing(id: string): void }): nul
       return
     }
     pendingRef.current = null
-    onMissing(id)
-    showToast(COPY.gallery.drawingGone)
-  }, [loaded, syncing, gallery, openAsset, takeInitialAssetId, onMissing, showToast])
+    if (!onMissing(id)) showToast(COPY.gallery.drawingGone)
+  }, [
+    loaded,
+    syncing,
+    gallery,
+    openInitialAsset,
+    openAsset,
+    takeInitialAssetId,
+    onMissing,
+    showToast,
+  ])
 
   return null
 }
@@ -254,12 +277,11 @@ export function PintaApp({
 
   // ⚠⚠ Navegação com identidade ESTÁVEL (18/09/2026, achado do full review da seta que
   // recolhe). O `context` depende do `adapter`, e o adapter passou a mudar de identidade a cada
-  // clique na seta do brief — com `openAsset` nascendo inline, o `onOpenCard` do
-  // `GalleryScreen` (que o tem nas deps) mudava junto e o `memo` do `AssetCard` quebrava para
-  // TODOS os cartões a cada clique, contra o invariante escrito no próprio `AssetCard`
-  // ("callbacks POR ID, estáveis na galeria"). Com o `useCallback`, só quem lê o adapter
-  // re-renderiza. Vale para todo host que troque o adapter por qualquer motivo.
+  // clique na seta do brief. Com o `useCallback`, só quem lê o adapter re-renderiza. Vale para todo
+  // host que troque o adapter por qualquer motivo.
   const openGeneration = useRef(0)
+  // O endereço pedia um desenho que não está mais aqui: a galeria conta e leva até a caixa.
+  const [missingDrawing, setMissingDrawing] = useState(false)
   const releaseEditor = useRef<(() => void) | null>(null)
   const focused = useRef<LocalRegionAuthorSession | null>(null)
   // A revisão com que a janela focal abriu: só uma janela que gravou atualiza o Estúdio.
@@ -280,13 +302,15 @@ export function PintaApp({
     releaseEditor.current = null
   }, [])
   useEffect(() => retireOpen, [retireOpen])
+  /** Termina quando o desenho abriu ou não deu: até lá a galeria mostra a espera. */
   const open = useCallback(
-    (id: string, fit?: boolean) => {
+    (id: string, options?: { fit?: true; initial?: true }): Promise<void> => {
       const generation = ++openGeneration.current
       opening.current?.abort()
       opening.current = null
       setOpenFailure(null)
-      const nextView = { screen: 'editor' as const, assetId: id, ...(fit ? { fit } : {}) }
+      setMissingDrawing(false)
+      const nextView = { screen: 'editor' as const, assetId: id, ...options }
       const { regionCards, assets } = gallery.getState()
       const card = regionCards.find((item) => item.id === id)
       const known = assets.find((item) => item.id === id)
@@ -298,15 +322,15 @@ export function PintaApp({
       )
       if (!store.persistence.holdOpen && !card && !fullCatalog) {
         setView(nextView)
-        return
+        return Promise.resolve()
       }
       const controller = new AbortController()
       opening.current = controller
-      void (async () => {
+      return (async () => {
         const release = await store.persistence.holdOpen?.(id)
         try {
           if (generation !== openGeneration.current) return
-          if (card && !fit && store.persistence.openRegionSession) {
+          if (card && !options?.fit && store.persistence.openRegionSession) {
             const focal = await store.persistence.openRegionSession(id, controller.signal)
             if (generation !== openGeneration.current) {
               focal?.close()
@@ -356,7 +380,8 @@ export function PintaApp({
     [gallery, store.persistence],
   )
   const openAsset = useCallback((id: string) => open(id), [open])
-  const openFitted = useCallback((id: string) => open(id, true), [open])
+  const openInitialAsset = useCallback((id: string) => open(id, { initial: true }), [open])
+  const openFitted = useCallback((id: string) => open(id, { fit: true }), [open])
   /**
    * A janela focal grava sem a ponte do editor inteiro. Ao sair dela, um mapa já levado ao Estúdio
    * recebe a versão gravada pelo mesmo caminho do editor (`resyncStudioCopies`); um mapa que nunca
@@ -419,6 +444,11 @@ export function PintaApp({
     releaseGalleryIndex.current = gallery.getState().holdFullInventory()
     setView({ screen: 'editor', assetId: asset.id })
   }
+  const planReturn = resolvedAdapter.pensaPlanReturn
+  const applyDrawingToPlan =
+    view.screen === 'editor' && view.initial && planReturn?.assetId === view.assetId
+      ? planReturn.apply
+      : undefined
   const context = useMemo<PintaAppContextValue>(
     () => ({
       adapter: resolvedAdapter,
@@ -427,6 +457,8 @@ export function PintaApp({
       clipboard: store.clipboard,
       paletteLibrary: store.paletteLibrary,
       openAsset,
+      openInitialAsset,
+      applyDrawingToPlan,
       closeEditor,
       takeInitialIntent: () => {
         const intent = initialIntentRef.current
@@ -444,6 +476,8 @@ export function PintaApp({
         initialAssetIdRef.current = null
         return id
       },
+      missingDrawing,
+      forgetMissingDrawing: () => setMissingDrawing(false),
       onEditorReady: handleEditorReady,
       onWorkshopEditorReady: handleEditorReady,
     }),
@@ -456,7 +490,10 @@ export function PintaApp({
       initialIntentVersion,
       handleEditorReady,
       openAsset,
+      openInitialAsset,
+      applyDrawingToPlan,
       closeEditor,
+      missingDrawing,
     ],
   )
   const taskOutputId =
@@ -518,24 +555,44 @@ export function PintaApp({
   return (
     <div
       data-pinta-theme={theme}
+      data-creator-reduced-motion={
+        resolvedAdapter.presentation?.supports.reducedMotion || undefined
+      }
       className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-pin-bg text-pin-text"
     >
-      <PintaAppProvider value={context}>
-        <ToastProvider>
-          <OpenFailureToast failure={openFailure} />
-          <InitialCanvasOpener canvas={initialCanvas} onOpen={openFitted} />
-          <InitialAssetOpener
-            onMissing={(id) => {
-              if (resolvedAdapter.taskSession?.progress.deliveries[0]?.creation.creationId === id) {
-                setMissingAssetId(id)
-              }
-            }}
-          />
-          {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou uma faixa embaixo, na tela
-              estreita): nunca cobre a paleta, as camadas nem a linha de animações. */}
-          <PensaMissionLayout
-            panel={
-              resolvedAdapter.taskSession ? (
+      <CreatorPresentationProvider value={resolvedAdapter.presentation ?? null}>
+        <CreatorPresentationActionsProvider value={resolvedAdapter.presentationControls ?? null}>
+          <PintaAppProvider value={context}>
+            <ToastProvider>
+              <OpenFailureToast failure={openFailure} />
+              <InitialCanvasOpener canvas={initialCanvas} onOpen={openFitted} />
+              <InitialAssetOpener
+                onMissing={(id) => {
+                  if (
+                    resolvedAdapter.taskSession?.progress.deliveries[0]?.creation.creationId === id
+                  ) {
+                    setMissingAssetId(id)
+                    return false
+                  }
+                  setMissingDrawing(true)
+                  return true
+                }}
+              />
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+                {view.screen === 'gallery' ? (
+                  <GalleryScreen />
+                ) : view.focal ? (
+                  <FocalEditorScreen
+                    key={view.assetId}
+                    focal={view.focal}
+                    openComplete={() => openComplete(view.focal!)}
+                  />
+                ) : (
+                  // key por asset: trocar de desenho recria o editor (stores novas).
+                  <EditorScreen key={view.assetId} assetId={view.assetId} fit={view.fit === true} />
+                )}
+              </div>
+              {resolvedAdapter.taskSession ? (
                 <TaskBriefPanel
                   session={sessaoDoGuia ?? resolvedAdapter.taskSession}
                   outputMissing={taskOutputMissing}
@@ -544,24 +601,11 @@ export function PintaApp({
                   onRelink={closeEditor}
                   onReturn={returnToPlan}
                 />
-              ) : null
-            }
-          >
-            {view.screen === 'gallery' ? (
-              <GalleryScreen />
-            ) : view.focal ? (
-              <FocalEditorScreen
-                key={view.assetId}
-                focal={view.focal}
-                openComplete={() => openComplete(view.focal!)}
-              />
-            ) : (
-              // key por asset: trocar de desenho recria o editor (stores novas).
-              <EditorScreen key={view.assetId} assetId={view.assetId} fit={view.fit === true} />
-            )}
-          </PensaMissionLayout>
-        </ToastProvider>
-      </PintaAppProvider>
+              ) : null}
+            </ToastProvider>
+          </PintaAppProvider>
+        </CreatorPresentationActionsProvider>
+      </CreatorPresentationProvider>
     </div>
   )
 }

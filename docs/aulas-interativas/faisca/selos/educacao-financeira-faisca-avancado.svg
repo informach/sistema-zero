@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cofrinho para guardar</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#eedbff"/>
+      <stop offset="1" stop-color="#b194ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(118 38) scale(1.25)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g transform="translate(21 68) scale(0.77)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <g id="arte">
+    <g transform="translate(80 80) scale(0.98)">
+      <g transform="translate(-80 -80)">
+        <g transform="translate(75 39) rotate(8) scale(0.82)">
+          <circle cx="0" cy="0" r="27" fill="#f79819" stroke="#20234e" stroke-width="5.731707317073171"/>
+          <circle cx="0" cy="-2" r="24" fill="#ffce36"/>
+          <circle cx="0" cy="-1" r="18" fill="#ffb122" stroke="#da7311" stroke-width="2.5"/>
+          <g transform="translate(0 -1) scale(0.3)">
+            <path d="M-6 -38Q0 -50 6 -38L16 -20L37 -17Q50 -15 41 -5L26 10L29 32Q30 44 19 39L0 29L-19 39Q-30 44 -29 32L-26 10L-41 -5Q-50 -15 -37 -17L-16 -20Z" fill="#fff69c"/>
+          </g>
+          <path d="M-19 -12Q-15 -20 -5 -22" fill="none" stroke="#fffde5" stroke-width="4"/>
+        </g>
+        <path d="M123 89C147 92 143 66 131 74S142 95 147 78" fill="none" stroke="#20234e" stroke-width="4"/>
+        <path d="M44 66L43 44Q63 42 69 57C136 42 147 97 117 114L114 132H97L93 123Q77 127 64 122L60 132H43L41 115Q26 110 25 94Q24 76 44 66Z" fill="#ff8fb6" stroke="#20234e" stroke-width="4.5"/>
+        <path d="M50 49Q58 49 63 57L50 62" fill="#ed4b87"/>
+        <path d="M73 66Q87 63 96 67" fill="none" stroke="#20234e" stroke-width="5"/>
+        <circle cx="56" cy="84" r="5" fill="#20234e"/>
+        <ellipse cx="69" cy="97" rx="8" ry="5" fill="#ff5080"/>
+        <rect x="15" y="84" width="28" height="23" rx="9" fill="#fc598e" stroke="#20234e" stroke-width="4.5"/>
+        <path d="M24 94V98M33 94V98" fill="none" stroke="#20234e" stroke-width="3.5"/>
+        <path d="M109 73Q116 78 117 87" fill="none" stroke="#ffdbeb" stroke-width="6"/>
+      </g>
+    </g>
+  </g>
+</svg>

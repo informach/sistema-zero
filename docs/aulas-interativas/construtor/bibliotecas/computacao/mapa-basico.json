@@ -1,0 +1,78 @@
+{
+  "biblioteca": "computacao-construtor-basico",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-construtor-basico-planta",
+      "titulo": "A planta da feira",
+      "bncc": ["EF04CO01", "EF04CO02"],
+      "rodadas": ["Encontre a banca", "A banca mudou", "Parecidas, mas diferentes"],
+      "evidencias": [
+        "Localiza a célula na interseção indicada pela ficha.",
+        "Atualiza os dois campos da ficha após uma mudança na planta.",
+        "Distingue códigos, move a banca e preserva os demais registros."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-construtor-basico-fila",
+      "titulo": "A lista muda",
+      "bncc": ["EF05CO01"],
+      "rodadas": ["Uma entrega a mais", "Uma caixa repetida", "Mudou a prioridade"],
+      "evidencias": [
+        "Insere um item no meio e observa a renumeração.",
+        "Retira uma ocorrência do código repetido.",
+        "Move itens até reproduzir a ordem pedida."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-construtor-basico-pecas",
+      "titulo": "Por dentro da cabine",
+      "bncc": ["EF05CO05"],
+      "rodadas": ["O que entra e o que sai?", "Transformar e guardar", "Monte a cabine"],
+      "evidencias": [
+        "Identifica a entrada e a saída.",
+        "Distingue processar de armazenar.",
+        "Associa as quatro funções no mesmo dispositivo."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-construtor-basico-teste",
+      "titulo": "Cabine em teste",
+      "bncc": ["EF15CO06", "EF05CO05"],
+      "rodadas": ["O caminho da foto", "Teste sem disco", "Teste sem processador"],
+      "evidencias": [
+        "Encadeia captura, processamento e exibição.",
+        "Prevê a exibição sem gravação e verifica o resultado.",
+        "Prevê a falha das duas saídas do programa e testa o modelo."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-construtor-basico-fontes",
+      "titulo": "Quem publicou?",
+      "bncc": ["EF04CO08"],
+      "rodadas": ["Procure as pistas", "Da amostra para a regra?", "Antes de divulgar"],
+      "evidencias": [
+        "Localiza autoria e data na página.",
+        "Diferencia um registro de uma generalização.",
+        "Seleciona um teste independente e justifica a comparação."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-construtor-basico-guia",
+      "titulo": "Manual da feira",
+      "bncc": ["EF04CO06"],
+      "rodadas": ["Escreva com blocos", "Ilustre os passos", "Revise antes de publicar"],
+      "evidencias": [
+        "Compõe três instruções ordenadas no editor de texto.",
+        "Usa o editor gráfico para associar ilustrações aos passos.",
+        "Acrescenta uma instrução ilustrada e pode personalizar e baixar o guia."
+      ]
+    }
+  ]
+}

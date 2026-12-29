@@ -4,6 +4,7 @@ import {
   replaceLocalProject,
   setStudioStorageNamespace,
 } from '@sistemazero/studio'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { lessonStudioProjectId } from '../../core/src/studio/lesson-project-id'
@@ -62,23 +63,25 @@ globalThis.ct03LessonHost = {
 const root = document.getElementById('root')
 if (!root) throw Error('Missing root')
 createRoot(root).render(
-  <StrictMode>
-    <main className="kids-aula mx-auto max-w-[1400px] p-4">
-      <LessonCopyProvider value={KIDS_LESSON_COPY}>
-        <LessonPlayerProvider
-          value={{
-            lessonId: setup.lessonId,
-            viewerId: setup.owner,
-            courseSlug: 'ct03-controlled',
-            viewerWatermark: null,
-            initialPositionSeconds: null,
-          }}
-        >
-          <StudioBlockView blockId={setup.blockId} content={setup.content} studioState={null} />
-        </LessonPlayerProvider>
-      </LessonCopyProvider>
-    </main>
-  </StrictMode>,
+  <PecasDoKids>
+    <StrictMode>
+      <main className="kids-aula mx-auto max-w-[1400px] p-4">
+        <LessonCopyProvider value={KIDS_LESSON_COPY}>
+          <LessonPlayerProvider
+            value={{
+              lessonId: setup.lessonId,
+              viewerId: setup.owner,
+              courseSlug: 'ct03-controlled',
+              viewerWatermark: null,
+              initialPositionSeconds: null,
+            }}
+          >
+            <StudioBlockView blockId={setup.blockId} content={setup.content} studioState={null} />
+          </LessonPlayerProvider>
+        </LessonCopyProvider>
+      </main>
+    </StrictMode>
+  </PecasDoKids>,
 )
 
 declare global {

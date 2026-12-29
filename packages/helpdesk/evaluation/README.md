@@ -6,7 +6,7 @@ Antes de medir, a equipe revisa os 100 enunciados, comportamento esperado e font
 
 Em ambiente isolado de avaliação, publique cópias minimizadas das fontes aprovadas. Prepare também cenários de retirada, validade vencida, públicos incompatíveis e conflito; confirme essas condições nas provas determinísticas do backend. Copie `source-bindings.example.json` e associe cada chave editorial aos UUIDs dos artigos aceitáveis. Não use dados pessoais reais ou credenciais nos enunciados. Não publique fontes artificiais/maliciosas na base de atendimento real.
 
-Salve a política pretendida em modo desligado ou sombra, com todos os temas dos casos respondíveis habilitados. Defina no ambiente `DATABASE_URL`, `OPENROUTER_API_KEY`, `OPENROUTER_HELPDESK_MODEL`, `EVALUATION_MAX_COST_USD` e `EVALUATION_ATTEMPT_RESERVE_USD`. O custo por tentativa é reservado antes da rede; desconhecido continua consumindo a estimativa. Esta execução tem custo de provedor, não é um teste unitário.
+Salve a política pretendida em modo desligado ou sombra, com todos os temas dos casos respondíveis habilitados. Defina no ambiente `DATABASE_URL`, `GATEWAY_URL`, `HELPDESK_HMAC_SECRET`, `EVALUATION_MAX_COST_USD` e `EVALUATION_ATTEMPT_RESERVE_USD`. A execução usa a fila do helpdesk no serviço de IA; o modelo avaliado é o 1º elo dela no momento (mudar a fila no Admin pede nova avaliação). O custo por tentativa é reservado antes da rede; desconhecido continua consumindo a estimativa. Esta execução tem custo de provedor, não é um teste unitário.
 
 No diretório `packages/helpdesk`:
 

@@ -1,3 +1,6 @@
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 /**
  * Caixa de ferramentas do editor VETORIAL, com a MESMA anatomia da caixa do
  * pixel (a criança não estranha ao trocar de estilo): ferramentas em DUAS
@@ -11,16 +14,19 @@
  */
 import { clsx } from 'clsx'
 import type { JSX } from 'react'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { filterTools, toolFallback } from '../../../core/toolCuration'
 import { isVectorGradient } from '../../../vector/model'
 import { IconButton, ToolButton } from '../../ui/Button'
 import {
   BrushCleaning,
+  ChevronDown,
+  ChevronUp,
   Crosshair,
   Grid3x3,
   Image,
+  Layers,
   Lock,
   LockOpen,
   Maximize,
@@ -33,7 +39,7 @@ import { TOOL_GRID } from '../toolGrid'
 import { useScrollMore } from '../useScrollMore'
 import { useVectorEditor, type VectorColorChannel } from './VectorEditorScope'
 import { VectorInsertAssetDialog } from './VectorInsertAssetDialog'
-import { gradientCss, TOOLS } from './vectorTools'
+import { gradientCss, vectorToolsForBand } from './vectorTools'
 
 export function VectorToolbox({
   orientation = 'vertical',
@@ -41,12 +47,40 @@ export function VectorToolbox({
   orientation?: 'vertical' | 'horizontal'
 }): JSX.Element {
   const vertical = orientation === 'vertical'
+  const kids = usePecasDoKids()
+  const presentation = useCreatorPresentation()
+  const faisca = presentation?.band === 'faisca'
+  const tools = useMemo(() => vectorToolsForBand(faisca), [faisca])
+  const [expansion, setExpanded] = useState<boolean | null>(null)
+  const expanded = expansion ?? presentation?.detail === 'expanded'
+  // Na Faísca o Selecionar fica à vista: o Maior, o Menor e o Girar da barra pedem uma forma escolhida.
+  const primary = presentation
+    ? new Set([
+        ...presentation.primaryActions,
+        'brush',
+        ...(presentation.band === 'faisca' ? ['select'] : []),
+      ])
+    : null
+  const disclosure = presentation ? (
+    <ToolButton
+      instrument
+      tone="quiet"
+      icon={expanded ? ChevronUp : ChevronDown}
+      label={expanded ? 'Recolher ferramentas' : 'Mais ferramentas'}
+      aria-expanded={expanded}
+      onClick={() => setExpanded(!expanded)}
+    />
+  ) : null
   const { session } = useEditorStores()
   const showGrid = useSession((state) => state.showGrid)
   const showRulers = useSession((state) => state.showRulers)
   const showGuides = useSession((state) => state.showGuides)
   const guidesLocked = useSession((state) => state.guidesLocked)
   const guideCount = useSession((state) => state.guides.length)
+  const showParts = useSession((state) => state.showParts)
+  // Explorador: as Partes (camadas) moram em "Mais ferramentas", como as outras ferramentas que a
+  // criança descobre depois; o botão abre e fecha a seção na coluna da direita.
+  const explorador = creatorBandLayout(presentation?.band) === 'explorador'
   const { tool, setTool, zoomToFit } = useVectorEditor()
   const assetId = useEditor((state) => state.asset.id)
   const allowTools = useToolCuration()
@@ -57,9 +91,9 @@ export function VectorToolbox({
 
   // A ativa cortada viraria estado impossível: selecionada e fora da tela. Mesma régua do pixel.
   useEffect(() => {
-    const next = toolFallback(tool, TOOLS, allowTools)
+    const next = toolFallback(tool, tools, allowTools)
     if (next) setTool(next as typeof tool)
-  }, [tool, allowTools, setTool])
+  }, [tool, tools, allowTools, setTool])
 
   const divider = vertical ? (
     <hr className="pin-tool-divider" />
@@ -67,17 +101,20 @@ export function VectorToolbox({
     <span aria-hidden="true" className="mx-1 h-8 w-0.5 shrink-0 rounded bg-pin-border" />
   )
 
-  const drawNodes = filterTools(TOOLS, allowTools).map((entry) => (
-    <ToolButton
-      key={entry.id}
-      tone="quiet"
-      icon={entry.icon}
-      label={entry.label}
-      shortcut={entry.shortcut}
-      active={tool === entry.id}
-      onClick={() => setTool(entry.id)}
-    />
-  ))
+  const drawNodes = filterTools(tools, allowTools)
+    .filter((entry) => !primary || expanded || primary.has(entry.id) || entry.id === tool)
+    .map((entry) => (
+      <ToolButton
+        instrument
+        key={entry.id}
+        tone="quiet"
+        icon={entry.icon}
+        label={entry.label}
+        shortcut={entry.shortcut}
+        active={tool === entry.id}
+        onClick={() => setTool(entry.id)}
+      />
+    ))
 
   const extraNodes = filterTools(
     [
@@ -85,6 +122,7 @@ export function VectorToolbox({
         id: 'grid',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Grid3x3}
             label={COPY.tools.grid}
@@ -97,6 +135,7 @@ export function VectorToolbox({
         id: 'rulers',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Ruler}
             label={COPY.tools.rulers}
@@ -112,6 +151,7 @@ export function VectorToolbox({
         node: (
           <>
             <ToolButton
+              instrument
               tone="quiet"
               icon={Crosshair}
               label={COPY.tools.guides}
@@ -121,6 +161,7 @@ export function VectorToolbox({
             {/* Rótulo FIXO + `aria-pressed` (como o "Régua"): alternar o rótulo E o pressed
                 lia "Destravar as guias, pressionado", sinal duplo para o leitor de tela. */}
             <ToolButton
+              instrument
               tone="quiet"
               icon={guidesLocked ? Lock : LockOpen}
               label={COPY.tools.guidesLock}
@@ -128,6 +169,7 @@ export function VectorToolbox({
               onClick={() => session.getState().toggleGuidesLock()}
             />
             <ToolButton
+              instrument
               tone="quiet"
               icon={BrushCleaning}
               label={COPY.tools.guidesClear}
@@ -144,6 +186,7 @@ export function VectorToolbox({
         id: 'fit',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Maximize}
             label={COPY.editor.zoomFit}
@@ -156,6 +199,7 @@ export function VectorToolbox({
         id: 'insertAsset',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Image}
             label={COPY.vector.insertAsset}
@@ -166,11 +210,26 @@ export function VectorToolbox({
     ],
     allowTools,
   ).map((entry) => <Fragment key={entry.id}>{entry.node}</Fragment>)
+  // Fora da curadoria de propósito: as camadas nunca foram ferramenta curada (o painel sempre
+  // esteve na coluna), então nenhuma lista da aula pode esconder o único caminho até elas.
+  if (explorador) {
+    extraNodes.push(
+      <ToolButton
+        key="parts"
+        instrument
+        tone="quiet"
+        icon={Layers}
+        label="Partes"
+        active={showParts}
+        onClick={() => session.getState().toggleParts()}
+      />,
+    )
+  }
 
   // Grupo vazio SOME junto com o divisor dele — senão a caixa curada fica com traços separando nada.
   const groups: Array<{ name: string; nodes: JSX.Element[] }> = [
     { name: 'draw', nodes: drawNodes },
-    { name: 'extra', nodes: extraNodes },
+    ...(!presentation || expanded ? [{ name: 'extra', nodes: extraNodes }] : []),
   ].filter((group) => group.nodes.length > 0)
 
   // O diálogo não é botão: fica fora dos grupos para nenhuma curadoria o desmontar.
@@ -197,6 +256,7 @@ export function VectorToolbox({
             {group.nodes}
           </Fragment>
         ))}
+        {disclosure}
         {insertDialog}
       </div>
     )
@@ -216,6 +276,7 @@ export function VectorToolbox({
       aria-orientation={orientation}
       className="flex max-h-full min-h-0 shrink-0 flex-col gap-2 px-1 py-2"
     >
+      {kids ? null : disclosure}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div
           ref={middleRef}
@@ -224,7 +285,16 @@ export function VectorToolbox({
           {groups.map((group, index) => (
             <Fragment key={group.name}>
               {index > 0 ? divider : null}
-              <div className={TOOL_GRID}>{group.nodes}</div>
+              <div
+                className={
+                  presentation?.supports.largeControls || presentation?.supports.words
+                    ? 'grid grid-cols-1 justify-items-center gap-2'
+                    : TOOL_GRID
+                }
+              >
+                {group.nodes}
+                {kids && index === groups.length - 1 ? disclosure : null}
+              </div>
             </Fragment>
           ))}
           {insertDialog}

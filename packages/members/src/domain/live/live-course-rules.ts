@@ -1,5 +1,5 @@
 import { ValidationError } from '@sistemazero/core/errors'
-import type { LiveRecordingVimeo } from '@sistemazero/core/live'
+import type { LiveCohortOwner, LiveRecordingVimeo } from '@sistemazero/core/live'
 
 /** Uma aula tem no máximo 60 partes (`validateLessonSections`); o relato da criança também. */
 export const LIVE_SECTIONS_MAX = 60
@@ -56,8 +56,18 @@ export function liveVimeoRecording(input: {
  * atravessa as aulas da cadeia) ou o curso + o id do bloco sem chain. A criança entra na busca
  * pela coluna `learner_id`.
  */
-export function liveProjectKey(courseId: string, block: { blockId: string; chain: string | null }) {
-  return block.chain
+export function liveProjectKey(
+  courseId: string,
+  block: { blockId: string; chain: string | null },
+  cohort?: { id: string; owner?: LiveCohortOwner | null },
+) {
+  const base = block.chain
     ? `course:${courseId}:chain:${block.chain}`
     : `course:${courseId}:block:${block.blockId}`
+  // Oficinas da escola E-7: na turma de uma escola, o projeto é da escola E da turma (a mesma
+  // criança no mesmo curso, em casa, na oficina oficial e em cada escola, tem projetos separados;
+  // nenhuma escola herda o de outra). As turmas oficiais seguem com a chave de antes.
+  return cohort?.owner?.kind === 'institution'
+    ? `school:${cohort.owner.institutionId}:cohort:${cohort.id}:${base}`
+    : base
 }

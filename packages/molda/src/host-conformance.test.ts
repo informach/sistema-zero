@@ -55,10 +55,12 @@ describe('host kids', () => {
   })
 
   test('sidebar desktop rola os links sem esconder o rodapé', () => {
-    const sidebar = read('packages/community-kids/src/components/kids/app-sidebar.tsx')
-    expect(sidebar).toContain('min-h-0 flex-1 flex-col')
-    expect(sidebar).toContain('overflow-y-auto overscroll-contain')
-    expect(sidebar).toContain("'shrink-0'")
+    const css = read('packages/community-kids/src/app/moldura.css')
+    // A Faísca ajusta só o espaçamento em um seletor composto antes da regra comum.
+    const lista = css.match(/^\s*\.kz-lateral__lista\s*\{([^{}]*)\}/m)?.[1] ?? ''
+    expect(lista).toContain('flex: 1;')
+    expect(lista).toContain('min-height: 0;')
+    expect(lista).toContain('overflow-y: auto;')
   })
 
   test('rota, proxy e prefixo embarcado', () => {
@@ -74,23 +76,25 @@ describe('host kids', () => {
     // The host groups creative tools under Criar; keep the complete discovery path covered.
     expect(nav).toContain("href: '/criar'")
     expect(nav).toContain("'/molda'")
-    // Desde o redesenho do kids (10/09) nome, atalho, ícone e cor de cada oficina moram
-    // num mapa só, `TOOL_SIGNATURE`, e a página Criar o consome.
-    expect(read('packages/community-kids/src/lib/tool-signature.ts')).toMatch(
-      /molda:\s*\{[^}]*href:\s*'\/molda'/,
+    // Nome, caminho e desenho de cada ferramenta em Criar moram num mapa só.
+    expect(read('packages/community-kids/src/components/kids/criar/ferramentas.ts')).toContain(
+      "href: '/molda'",
     )
-    expect(read('packages/community-kids/src/app/(app)/criar/page.tsx')).toContain('TOOL_SIGNATURE')
+    expect(read('packages/community-kids/src/app/(app)/criar/page.tsx')).toContain(
+      'escolhasDoCriar',
+    )
   })
 })
 
 describe('member-shell e catálogo', () => {
-  test('portão de jornada e refs de acesso', () => {
-    const gate = read('packages/community-kids/src/lib/molda-tool-access.ts')
-    expect(gate).toContain('KIDS_MOLDA_BAND_CAPABILITIES')
+  test('portão da faixa e refs de acesso', () => {
+    // As ferramentas pela faixa (T8b): o portão do Molda mora no shell.
+    const gate = read('packages/member-shell/src/lib/learner-tools.ts')
+    expect(gate).toContain('moldaToolAccessFromTools')
     expect(gate).not.toContain('journeyLevelAtLeast')
     expect(gate).not.toContain('moldaPreviewLevel')
     expect(read('packages/community-kids/src/app/(app)/molda/page.tsx')).toContain(
-      "hasKidsCapability(journey, 'molda')",
+      "hasTool(tools, 'molda')",
     )
     const clients = read('packages/member-shell/src/server/clients.ts')
     expect(clients).toContain("MOLDA_ACCESS_REF = 'molda'")

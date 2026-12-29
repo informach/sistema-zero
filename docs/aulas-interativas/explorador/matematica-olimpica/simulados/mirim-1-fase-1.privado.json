@@ -1,0 +1,627 @@
+{
+  "id": "mirim-1-fase-1",
+  "titulo": "Mirim 1 · 1ª fase",
+  "band": "explorador",
+  "questoes": 15,
+  "minutos": 90,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "decimal",
+      "prompt": "Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+      "answer": "542",
+      "value": 542.0,
+      "kind": "numeric",
+      "solution": "5×100+4×10+2=542.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "542"
+        },
+        {
+          "id": "B",
+          "label": "544"
+        },
+        {
+          "id": "C",
+          "label": "541"
+        },
+        {
+          "id": "D",
+          "label": "543"
+        },
+        {
+          "id": "E",
+          "label": "540"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.mirim-1-fase-1.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "igualdade",
+      "prompt": "5+□=9. Qual é o número escondido?",
+      "answer": "4",
+      "value": 4.0,
+      "kind": "numeric",
+      "solution": "9−5=4.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "5"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "2"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.mirim-1-fase-1.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "ciclo",
+      "prompt": "Um sinal toca agora e depois a cada 6 minutos; outro toca agora e depois a cada 12 minutos. Quantas vezes tocarão juntos nos próximos 36 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "3",
+      "value": 3.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36. São 3 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1"
+        },
+        {
+          "id": "B",
+          "label": "2"
+        },
+        {
+          "id": "C",
+          "label": "5"
+        },
+        {
+          "id": "D",
+          "label": "3"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.mirim-1-fase-1.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "fila",
+      "prompt": "Três caixas têm juntas 32 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "14",
+      "value": 14.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=6; a terceira tem 14.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "16"
+        },
+        {
+          "id": "B",
+          "label": "13"
+        },
+        {
+          "id": "C",
+          "label": "12"
+        },
+        {
+          "id": "D",
+          "label": "15"
+        },
+        {
+          "id": "E",
+          "label": "14"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.mirim-1-fase-1.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "relogio",
+      "prompt": "Um sinal toca agora e depois a cada 7 minutos; outro toca agora e depois a cada 14 minutos. Quantas vezes tocarão juntos nos próximos 42 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "3",
+      "value": 3.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 14 minutos. Os instantes são 14, 28, 42. São 3 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3"
+        },
+        {
+          "id": "B",
+          "label": "5"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.mirim-1-fase-1.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "regua",
+      "prompt": "Um sinal toca agora e depois a cada 8 minutos; outro toca agora e depois a cada 16 minutos. Quantas vezes tocarão juntos nos próximos 64 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "4",
+      "value": 4.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "4"
+        },
+        {
+          "id": "E",
+          "label": "5"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.mirim-1-fase-1.6",
+      "number": 6,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Um tabuleiro tem 6 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+      "answer": "10",
+      "value": 10.0,
+      "kind": "numeric",
+      "solution": "Restam 5 linhas de 2 casas: 10.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "8"
+        },
+        {
+          "id": "B",
+          "label": "12"
+        },
+        {
+          "id": "C",
+          "label": "9"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "11"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.mirim-1-fase-1.7",
+      "number": 7,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "caminhos",
+      "prompt": "Quantos caminhos de (0,0) a (6,2), só para a direita ou para cima, evitam o ponto (1,1)?",
+      "answer": "16",
+      "value": 16.0,
+      "kind": "numeric",
+      "solution": "Total C(8,2)=28. Pelo ponto proibido: 2×C(6,1)=12. Subtraia os proibidos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "14"
+        },
+        {
+          "id": "B",
+          "label": "15"
+        },
+        {
+          "id": "C",
+          "label": "18"
+        },
+        {
+          "id": "D",
+          "label": "16"
+        },
+        {
+          "id": "E",
+          "label": "17"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.mirim-1-fase-1.8",
+      "number": 8,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "decimal",
+      "prompt": "Três caixas têm juntas 37 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "16",
+      "value": 16.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=7; a terceira tem 16.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "17"
+        },
+        {
+          "id": "B",
+          "label": "18"
+        },
+        {
+          "id": "C",
+          "label": "15"
+        },
+        {
+          "id": "D",
+          "label": "14"
+        },
+        {
+          "id": "E",
+          "label": "16"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.mirim-1-fase-1.9",
+      "number": 9,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "igualdade",
+      "prompt": "Duas peças iguais e mais 2 unidades somam 8. Quanto vale cada peça?",
+      "answer": "3",
+      "value": 3.0,
+      "kind": "numeric",
+      "solution": "Retire 2: sobram 6; divida por duas peças: 3.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "5"
+        },
+        {
+          "id": "C",
+          "label": "1"
+        },
+        {
+          "id": "D",
+          "label": "3"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.mirim-1-fase-1.10",
+      "number": 10,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "ciclo",
+      "prompt": "Um sinal toca agora e depois a cada 2 minutos; outro toca agora e depois a cada 4 minutos. Quantas vezes tocarão juntos nos próximos 8 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 4 minutos. Os instantes são 4, 8. São 2 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "1"
+        },
+        {
+          "id": "D",
+          "label": "3"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.mirim-1-fase-1.11",
+      "number": 11,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "fila",
+      "prompt": "Três caixas têm juntas 12 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "6",
+      "value": 6.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=2; a terceira tem 6.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "7"
+        },
+        {
+          "id": "B",
+          "label": "8"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "4"
+        },
+        {
+          "id": "E",
+          "label": "5"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.mirim-1-fase-1.12",
+      "number": 12,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "relogio",
+      "prompt": "Um sinal toca agora e depois a cada 3 minutos; outro toca agora e depois a cada 6 minutos. Quantas vezes tocarão juntos nos próximos 12 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 6 minutos. Os instantes são 6, 12. São 2 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1"
+        },
+        {
+          "id": "B",
+          "label": "2"
+        },
+        {
+          "id": "C",
+          "label": "0"
+        },
+        {
+          "id": "D",
+          "label": "3"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.mirim-1-fase-1.13",
+      "number": 13,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "regua",
+      "prompt": "Um sinal toca agora e depois a cada 4 minutos; outro toca agora e depois a cada 8 minutos. Quantas vezes tocarão juntos nos próximos 16 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 8 minutos. Os instantes são 8, 16. São 2 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "4"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.mirim-1-fase-1.14",
+      "number": 14,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Um tabuleiro tem 2 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Restam 1 linhas de 2 casas: 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "4"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.mirim-1-fase-1.15",
+      "number": 15,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Cada questão objetiva vale um ponto."
+}

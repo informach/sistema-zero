@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test'
 const port = Number(process.env.SCENE_E2E_PORT ?? 5198)
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e-scenes',
   outputDir: './.cache/scene-results',
   workers: 1,

@@ -1,0 +1,194 @@
+.ea.pv .ea-painel {
+  background-color: #083f40;
+  background-image:
+    linear-gradient(#bcfdde0e 1px, transparent 1px),
+    linear-gradient(90deg, #bcfdde0e 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, #126753, transparent 80%);
+  box-shadow: 0 4px #9ec9bc;
+}
+.ea.pv .ea-led,
+.ea.pv .ea-leitura strong {
+  color: #c5ffa1;
+}
+.ea.pv .ea-leitura[data-erro="true"] strong {
+  color: #ffcf92;
+}
+.ea.pv .ea-dados > div {
+  background: #17554e;
+  box-shadow: inset 0 0 0 1px #72b49f;
+}
+.ea.pv .ea-dados > div[data-agora="true"] {
+  background: #ffe180;
+  color: #1b3530;
+}
+.ea.pv .ea-dados > div[data-apagado="true"] {
+  background: #103937;
+  color: #bdd6d1;
+}
+.ea.pv .ea-dados[data-grade="true"] {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  max-width: 530px;
+}
+.ea.pv .ea-dados[data-grade="true"] > div {
+  min-width: 0;
+  padding: 9px 3px;
+}
+.ea.pv .ea-testar:enabled {
+  background: #006859;
+  border-color: #005347;
+  box-shadow: 0 4px #00483e;
+}
+.ea.pv button[aria-pressed="true"],
+.ea.pv [data-atual="true"] {
+  background: #d6f8e8;
+  border-color: #0c7565;
+  color: #07483e;
+  box-shadow: 0 3px #9be2be;
+}
+.ea.pv .ea-play button {
+  font-size: 0.86em;
+}
+.pv-grafico {
+  width: min(100%, 520px);
+  display: grid;
+  gap: 12px;
+}
+.pv-grafico > div {
+  display: grid;
+  grid-template-columns: minmax(5.75em, 31%) 1fr;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.pv-grafico > div > div {
+  height: 19px;
+  background: #022f32;
+  border: 1px solid #61938d;
+  border-radius: 7px;
+  position: relative;
+}
+.pv-grafico i {
+  display: block;
+  height: 100%;
+  background: #7de7be;
+  border-radius: 6px;
+  transition: width 0.25s;
+}
+.pv-grafico [data-agora="true"] i {
+  background: #ffe180;
+}
+.pv-grafico [data-agora="true"] span {
+  color: #ffe180;
+}
+.pv-grafico em {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 30%;
+  border-left: 3px dashed white;
+  filter: drop-shadow(1px 0 1px #12403d);
+}
+.pv-grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 236px);
+  gap: 6px;
+}
+.pv-grade span {
+  background: #10564f;
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  border: 1px solid #72b49f;
+  border-radius: 12px;
+  color: #b0d9ce;
+}
+.pv-grade span[data-pos="robo"] {
+  background: #ffe180;
+  color: #17364c;
+}
+.pv-grade span[data-pos="meta"] {
+  background: #adf5a4;
+  color: #0b473c;
+}
+.pv-grade span[data-pos="obstaculo"] {
+  background: #732d25;
+  color: #ffdad1;
+}
+.pv-codigo {
+  font: 700 0.86em / 1.6 monospace;
+  background: #062e2c;
+  border-radius: 12px;
+  padding: 10px 15px;
+  color: #ffdf85;
+}
+.pv-final {
+  width: min(100%, 540px);
+  gap: 14px;
+}
+.pv-final label {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+}
+.pv-final input {
+  cursor: pointer;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  accent-color: #ffe180;
+}
+.pv-final input:focus-visible {
+  outline: 3px solid #ffe180;
+}
+.pv-final li {
+  text-align: left;
+  margin-bottom: 0.8em;
+}
+/* O acerto bloqueia as respostas, mas o painel da horta continua editável. */
+.ea.pv .pv-final button,
+.ea.pv .pv-final input {
+  pointer-events: auto;
+}
+@container (max-width: 480px) {
+  .ea.pv .ea-dados[data-grade="true"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pv-final label {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ea.pv .ea-play button {
+    flex: 1 1 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-grafico i {
+    transition: none;
+  }
+}
+.pv-serie {
+  width: min(100%, 420px);
+}
+.pv-serie svg {
+  width: 100%;
+  height: auto;
+  font:
+    800 16px var(--font-nunito),
+    sans-serif;
+}
+.pv-grade span[data-trilha="true"] {
+  background: #95e9bb;
+  color: #103a32;
+  border-color: #ecfcee;
+}
+.pv-codigo mark {
+  color: #112f28;
+  background: #ffe17c;
+  border-radius: 5px;
+  padding: 2px 4px;
+}

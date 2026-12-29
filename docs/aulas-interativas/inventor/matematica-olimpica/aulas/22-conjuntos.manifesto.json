@@ -1,0 +1,220 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-22-conjuntos",
+  "title": "Conjuntos que se sobrepõem",
+  "blocks": [
+    {
+      "key": "video-22-ideia",
+      "plannedVideo": "Título: Contado duas vezes\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-22-aplicar",
+      "plannedVideo": "Título: Tirar o meio uma vez só\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quem está nos dois grupos fica no meio, dentro dos dois aros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região.",
+                "hints": ["Quem usa os dois está em A e também em B. Que região é dos dois aros?"],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 1,
+                  "a": 26,
+                  "b": 18,
+                  "ab": 6,
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Quem usa pelo menos um: dá 26 + 18 = 44?",
+                    "opcoes": ["Dá 44", "Dá menos"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que tirar 6?",
+                    "itens": [
+                      "Porque 6 não usam nenhum.",
+                      "Os 6 que usam os dois foram contados em A e em B.",
+                      "Porque sempre se tira 6."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 26,
+                          "fala": "26 conta também os 6 do meio. Só A é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: dos que usam A, tire os que estão no meio."
+                    },
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 18,
+                          "fala": "18 conta também os 6 do meio. Só B é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: dos que usam B, tire os que estão no meio."
+                    },
+                    {
+                      "certo": 38,
+                      "erros": [
+                        {
+                          "valor": 44,
+                          "fala": "Os 6 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 32,
+                          "fala": "Faltou o meio: os 6 que usam os dois."
+                        }
+                      ],
+                      "outro": "Some as três regiões, cada uma uma vez."
+                    }
+                  ],
+                  "explanation": "Isso! 20 + 6 + 12 = 38. Os 6 do meio contam uma vez só.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Os 6 usam os dois: estão no meio dos aros.",
+                      "Isso! 20 + 6 + 12 = 38. Os 6 do meio contam uma vez só.",
+                      "Tira-se o meio, que muda de caso para caso."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora: 21 usam A, 16 usam B e 9 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Ponha o 9 no meio. Depois pense em só A e só B."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 2,
+                  "a": 21,
+                  "b": 16,
+                  "ab": 9,
+                  "lacunas": [2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Agora 21, 16 e 9 nos dois. O total passa de 37?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 28?",
+                    "itens": [
+                      "21 + 16 conta os 9 do meio duas vezes: 37 − 9 = 28.",
+                      "21 + 16 − 9 − 9.",
+                      "16 + 9 + 9."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 28,
+                      "erros": [
+                        {
+                          "valor": 37,
+                          "fala": "Os 9 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 19,
+                          "fala": "Tirou o meio duas vezes."
+                        }
+                      ],
+                      "outro": "Conte cada região uma vez: só A, o meio e só B."
+                    }
+                  ],
+                  "explanation": "Isso! 12 + 9 + 7 = 28. O meio conta uma vez só.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 12 + 9 + 7 = 28. O meio conta uma vez só.",
+                      "Tirou o meio duas vezes: ele conta uma vez.",
+                      "Faltou quem usa só A: 21 − 9 = 12."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Contado duas vezes",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tirar o meio uma vez só",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

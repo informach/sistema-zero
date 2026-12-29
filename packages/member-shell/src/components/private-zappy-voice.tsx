@@ -1,4 +1,5 @@
 'use client'
+import type { PensaBoardNarrationRef } from '@sistemazero/core/pensa'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   hasLessonMediaFocus,
@@ -8,6 +9,43 @@ import {
 import type { PrivateNarratableRef } from '../lib/private-narration'
 import { privateVoiceErrorText, readPrivateVoiceUrl } from '../lib/private-voice'
 import { sessionFetch } from '../lib/session-fetch'
+import { ZappyOuvirButton } from './zappy-ouvir-button'
+
+export function PensaBoardZappyVoice({
+  viewerId,
+  textos,
+  rotulo,
+  prepare,
+}: {
+  viewerId: string
+  textos: readonly string[]
+  rotulo: string
+  prepare(): Promise<PensaBoardNarrationRef[] | null>
+}) {
+  return (
+    <ZappyOuvirButton
+      textos={textos}
+      rotulo={rotulo}
+      textoLivre
+      compacto
+      resolverPrivada={async (signal) => {
+        const references = await prepare()
+        if (!references?.length || signal.aborted) return null
+        return Promise.all(
+          references.map(async (reference) => {
+            const response = await sessionFetch('/api/voice/narrate', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', 'x-sz-viewer': viewerId },
+              body: JSON.stringify(reference),
+              signal,
+            })
+            return readPrivateVoiceUrl(response)
+          }),
+        )
+      }}
+    />
+  )
+}
 
 export function PrivateZappyVoice({
   reference,

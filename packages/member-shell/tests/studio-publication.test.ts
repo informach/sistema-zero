@@ -1,9 +1,9 @@
-import { afterEach, expect, mock, spyOn, test } from 'bun:test'
+import { afterEach, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import type { KidsCreatorCapability } from '@sistemazero/core/journey'
-import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import { STUDIO_PRO_TEMPLATE_IDS, type StudioProPublication } from '@sistemazero/core/studio'
 import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
+import { learnerToolsFixture } from './fixtures/learner-tools'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'publication-test-secret-with-32-characters'
@@ -11,7 +11,9 @@ const env = await import('../src/lib/env')
 const storage = await import('../src/server/r2')
 const optimizer = await import('../src/server/image-optimizer')
 const { createStudioRoutes } = await import('../src/routes/studio')
-const { studioPublicProject } = await import('../src/server/studio-publication')
+const { StudioPublicationError, studioPublicProject } = await import(
+  '../src/server/studio-publication'
+)
 const originalFetch = globalThis.fetch
 afterEach(() => {
   mock.restore()
@@ -38,11 +40,13 @@ test('a projeção de publicação recusa o marcador regional antes de retirar d
 
 function fixture(
   options: {
+    muralPedidos?: import('../src/server/mural-pedido-gate').MuralPedidoGate
+    withArt?: boolean
     compiled?: boolean
     entitled?: boolean
     level?: string
-    capabilities?: KidsCreatorCapability[]
-    missingJourney?: boolean
+    capabilities?: CreatorCapability[]
+    missingTools?: boolean
     role?: string
     journeyStatus?: number
     templateId?: string
@@ -95,6 +99,21 @@ function fixture(
   })
   const project = {
     ...createBlankProjectSnapshot('publication-fixture', 'Ilha'),
+    ...(options.withArt
+      ? {
+          assets: [
+            {
+              id: 'nave',
+              name: 'nave',
+              kind: 'image',
+              source: 'upload',
+              width: 20,
+              height: 40,
+              dataUrl: 'data:image/png;base64,YXJ0ZQ==',
+            },
+          ],
+        }
+      : {}),
     kind: 'pro',
     mode: 'code',
     tree: { 'index.html': { kind: 'file', content: '<main>Olá</main>' } },
@@ -108,6 +127,7 @@ function fixture(
   }
   const owner = crypto.randomUUID(),
     requestId = crypto.randomUUID()
+  let viewer = owner
   let state: StudioProPublication | null = null,
     source = '',
     visible = true,
@@ -207,9 +227,10 @@ function fixture(
         }
   }
   const routes = createStudioRoutes({
+    muralPedidos: options.muralPedidos,
     media: {
       requireUploadSession: async () => ({
-        id: owner,
+        id: viewer,
         role: options.role ?? 'student',
         activeProfile: { accountId: owner },
       }),
@@ -224,25 +245,9 @@ function fixture(
         status: options.journeyStatus ?? 200,
         body: {
           level: { slug: options.level ?? 'god' },
-          ...(options.missingJourney
+          ...(options.missingTools
             ? {}
-            : {
-                kidsJourney: {
-                  audience: 'kids',
-                  policyVersion: 2,
-                  mode: 'active',
-                  tierAccess: initialKidsJourneyPolicy().tierAccess,
-                  earned: {
-                    level: options.level ?? 'god',
-                    capabilities: options.capabilities ?? ['studio', 'pro'],
-                    courseAccess: { entry: [], expanded: [], reward: [] },
-                  },
-                  nextLevel: null,
-                  missing: [],
-                  advances: [],
-                  readiness: { status: 'incomplete', horizon: 'noob', issues: [] },
-                },
-              }),
+            : { tools: learnerToolsFixture(options.capabilities ?? ['studio', 'pro']) }),
         },
       }),
       checkStudioAccess: async () => ({
@@ -258,8 +263,9 @@ function fixture(
       resolveStudioPlay: async () => ({ status: 200, body: { visible, authorDisplayName: 'Ana' } }),
     },
   } as never)
-  async function publish(lesson = false) {
+  async function publish(lesson = false, familyRequest = false) {
     const form = new FormData()
+    if (familyRequest) form.set('familyRequest', '1')
     form.set('title', 'Ilha')
     form.set('description', 'Minha ilha')
     form.set('clientIdempotencyKey', requestId)
@@ -279,6 +285,9 @@ function fixture(
   }
   return {
     routes,
+    changeViewer: () => {
+      viewer = crypto.randomUUID()
+    },
     publish,
     builds: () => builds,
     hubCalls: () => hubCalls,
@@ -291,6 +300,30 @@ function fixture(
   }
 }
 
+test('aula exige o pedido do próprio bloco e o botão de pedir nunca publica', async () => {
+  const pedidos: string[] = []
+  let aprovado = false
+  const f = fixture({
+    muralPedidos: {
+      exigePedido: async () => true,
+      pedidoAprovado: async () => (aprovado ? crypto.randomUUID() : null),
+      pedir: async (id) => {
+        pedidos.push(id)
+      },
+      publicado: async () => {},
+    },
+  })
+  const negado = await f.publish(true)
+  expect(negado.status).toBe(403)
+  expect((await negado.json()).error.code).toBe('MURAL_PEDIDO_DA_ATIVIDADE')
+  expect(pedidos).toHaveLength(0)
+  aprovado = true
+  expect(await (await f.publish(true, true)).json()).toEqual({ familyReview: 'requested' })
+  expect(pedidos[0]).toMatch(/^sz_aula_[0-9a-f-]{36}_[0-9a-f-]{36}$/)
+  expect(f.hubCalls()).toBe(0)
+  expect(f.builds()).toBe(0)
+  expect((await f.publish(true)).status).toBe(200)
+})
 for (const lesson of [false, true])
   test(`Pro ${lesson ? 'lesson' : 'free'} publication binds the public app origin behind an internal proxy`, async () => {
     const f = fixture({ publicOrigin: 'https://public-community.test/' })
@@ -388,9 +421,12 @@ test('a lost Hub response retries the same permanent publication without compili
   ).toHaveLength(1)
 })
 
-test('Pro publication enforces the journey on the server before compiling or creating a post', async () => {
+test('Pro publication enforces the band tools on the server before compiling or creating a post', async () => {
   for (const options of [
-    { level: 'god', capabilities: [] as KidsCreatorCapability[] },
+    { level: 'god', capabilities: [] as CreatorCapability[] },
+    // O Pro sem o Estúdio por baixo não publica.
+    { level: 'god', capabilities: ['pro'] as CreatorCapability[] },
+    { level: 'god', capabilities: ['studio'] as CreatorCapability[] },
     { journeyStatus: 503 },
   ]) {
     const f = fixture(options)
@@ -441,21 +477,21 @@ test('the runtime visibility callback requires its bearer, checks the Hub and ne
     await (
       await f.routes.studioPublicationAuthorize.POST(request('Bearer runtime-secret-fixture'))
     ).json(),
-  ).toEqual({ visible: true })
+  ).toEqual({ visible: true, allowed: true, revision: null, expiresAt: null })
   f.hide()
   expect(
     await (
       await f.routes.studioPublicationAuthorize.POST(request('Bearer runtime-secret-fixture'))
     ).json(),
-  ).toEqual({ visible: false })
+  ).toEqual({ visible: false, allowed: false, revision: null, expiresAt: null })
 })
 
-test('Pro publication follows custom capabilities even at Noob, while a team role cannot bypass missing policy', async () => {
+test('Pro publication follows the band tools even at Noob, while a team role cannot bypass missing tools', async () => {
   const lowRank = fixture({ level: 'noob', capabilities: ['studio', 'pro'] })
   expect((await lowRank.publish()).status).toBe(200)
   expect(lowRank.builds()).toBe(1)
   mock.restore()
-  const unavailable = fixture({ role: 'staff', missingJourney: true })
+  const unavailable = fixture({ role: 'staff', missingTools: true })
   const response = await unavailable.publish()
   expect(response.status).toBe(503)
   expect(await response.json()).toMatchObject({ error: { code: 'JOURNEY_UNAVAILABLE' } })
@@ -497,4 +533,247 @@ test('a Hub schema rejection reaches the author as a sentence, keeping the code 
   expect(await (await f.publish()).json()).toEqual({
     error: { code: 'FORBIDDEN', message: 'Você ainda não tem o Estúdio Completo.' },
   })
+})
+
+describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
+  const REFUSAL =
+    'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.'
+  const sound = (name: string, extra: Record<string, unknown> = {}) => ({
+    id: name,
+    name,
+    kind: 'audio' as const,
+    source: 'upload' as const,
+    dataUrl: 'data:audio/mpeg;base64,CCCC',
+    ...extra,
+  })
+  const withSounds = (...assets: ReturnType<typeof sound>[]) => ({
+    ...createBlankProjectSnapshot('voz-da-crianca', 'Cena'),
+    assets,
+  })
+  const voice = (name = 'fala-2') => sound(name, { capture: 'microphone' })
+  // O validador do projeto carrega módulos sob demanda na primeira leitura (mais de 1 s numa máquina
+  // lenta): carrega antes, para o prazo de cada teste medir só o caminho dele.
+  beforeAll(async () => {
+    const { prepareEditableStudioProject } = await import(
+      '@sistemazero/studio/editable-project-validation'
+    )
+    await prepareEditableStudioProject({ forma: 'torta' }).catch(() => null)
+  }, 30_000)
+
+  test('a projeção pública recusa a fala marcada pelo microfone, com o código próprio', () => {
+    for (const project of [withSounds(voice('fala-1')), withSounds(voice('oi-gato'))]) {
+      let caught: unknown
+      try {
+        studioPublicProject(project)
+      } catch (error) {
+        caught = error
+      }
+      expect(caught).toBeInstanceOf(StudioPublicationError)
+      expect(caught).toMatchObject({ status: 409, code: 'STUDIO_RECORDED_VOICE', message: REFUSAL })
+    }
+    expect(studioPublicProject(withSounds(sound('musica'))).assets).toHaveLength(1)
+    // O nome sozinho não é fala gravada: o som `fala-1` enviado do computador publica.
+    expect(studioPublicProject(withSounds(sound('fala-1'))).assets).toHaveLength(1)
+  })
+
+  const playId = '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+  const revision = 'c'.repeat(64)
+  const classicState = {
+    publicationVersion: 1,
+    programmingLanguage: 'javascript',
+    kind: 'classic',
+    playId,
+    version: 2,
+    activeRevision: revision,
+    disabled: false,
+    revisions: [
+      {
+        id: revision,
+        sourceHash: 'd'.repeat(64),
+        artifactHash: 'e'.repeat(64),
+        createdAt: 1,
+        classic: true,
+      },
+    ],
+  }
+
+  function runtime(source: string | null) {
+    spyOn(env, 'getEnv').mockReturnValue({
+      ...env.getEnv(),
+      STUDIO_PRO_RUNTIME_URL: 'https://runtime.test',
+      STUDIO_PRO_RUNTIME_TOKEN: 'runtime-secret-fixture',
+    })
+    const operations: string[] = []
+    const fetcher = mock(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const input = JSON.parse(String(init?.body))
+      operations.push(input.operation)
+      if (input.operation === 'source' || input.operation === 'resolve')
+        return Response.json(source === null ? null : { source, publication: classicState })
+      if (input.operation === 'activate') return Response.json(classicState)
+      throw new Error(`Unexpected command ${input.operation}`)
+    })
+    globalThis.fetch = Object.assign(fetcher, { preconnect: originalFetch.preconnect })
+    const owner = crypto.randomUUID()
+    const touched: string[] = []
+    const routes = createStudioRoutes({
+      media: {
+        requireUploadSession: async () => ({
+          id: owner,
+          role: 'student',
+          activeProfile: { accountId: owner },
+        }),
+      },
+      members: {},
+      hub: {
+        touchShowcase: async (id: string) => {
+          touched.push(id)
+          return { status: 200, body: null }
+        },
+        resolveStudioPlay: async () => ({ status: 200, body: { visible: true } }),
+      },
+    } as never)
+    const activate = (disabled = false) =>
+      routes.studioPublication.POST(
+        new Request('https://kids.test/api/studio/publication', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            operation: 'activate',
+            playId,
+            requestId: crypto.randomUUID(),
+            expectedVersion: 2,
+            revision,
+            disabled,
+          }),
+        }),
+      )
+    return { routes, operations, touched, activate }
+  }
+
+  test('reativar uma versão com a voz da criança é recusado antes de mudar o link', async () => {
+    const r = runtime(JSON.stringify(withSounds(voice())))
+    const response = await r.activate()
+    expect(response.status).toBe(409)
+    expect(((await response.json()) as { error: unknown }).error).toEqual({
+      code: 'STUDIO_RECORDED_VOICE',
+      message: REFUSAL,
+    })
+    expect(r.operations).toEqual(['source'])
+    expect(r.touched).toEqual([])
+  })
+
+  for (const [label, source] of [
+    ['sem a fonte', null],
+    ['fonte que não é JSON', 'não é json'],
+    ['fonte que não abre como projeto', JSON.stringify({ forma: 'torta' })],
+  ] as const)
+    test(`a versão que não dá para conferir (${label}) também não é reativada`, async () => {
+      const r = runtime(source)
+      const response = await r.activate()
+      expect(response.status).toBe(409)
+      expect(((await response.json()) as { error: { message: string } }).error.message).toBe(
+        'Não deu para conferir esta versão, então ela não foi reativada.',
+      )
+      expect(r.operations).toEqual(['source'])
+    }, 15_000)
+
+  test('desativar não torna nada público: segue sem ler a fonte', async () => {
+    const off = runtime(JSON.stringify(withSounds(voice())))
+    expect((await off.activate(true)).status).toBe(200)
+    expect(off.operations).toEqual(['activate'])
+  })
+
+  test('reativar uma versão sem fala gravada segue como antes', async () => {
+    const r = runtime(JSON.stringify(withSounds(sound('musica'))))
+    expect((await r.activate()).status).toBe(200)
+    expect(r.operations).toEqual(['source', 'activate'])
+    expect(r.touched).toEqual([playId])
+  })
+
+  test('jogar e remixar: a versão ativa com a voz da criança não sai, mesmo com o retrato limpo', async () => {
+    const objects = new Map<string, string>([
+      [`studio/play/${playId}.json`, JSON.stringify(withSounds(sound('musica')))],
+    ])
+    spyOn(storage, 'r2GetObjectPrivate').mockImplementation(async (key) => {
+      const text = objects.get(key)
+      if (!text) throw new Error('Missing object')
+      return {
+        body: new Blob([text]).stream(),
+        contentType: 'application/json',
+        contentLength: text.length,
+      }
+    })
+    const play = async (source: string) => {
+      const r = runtime(source)
+      return r.routes.studioPlay.GET(new Request(`https://kids.test/api/studio/play/${playId}`), {
+        params: Promise.resolve({ id: playId }),
+      })
+    }
+    const refused = await play(JSON.stringify(withSounds(voice('falou'))))
+    expect(refused.status).toBe(409)
+    // Quem abre o link (o visitante, o remix) só vê o jogo: a frase neutra, nunca "a sua voz".
+    expect(((await refused.json()) as { error: unknown }).error).toEqual({
+      code: 'STUDIO_RECORDED_VOICE',
+      message: 'Este jogo não pode ser aberto aqui.',
+    })
+    expect((await play(JSON.stringify(withSounds(sound('musica'))))).status).toBe(200)
+  })
+})
+
+test('jogar e criar versão própria preservam a arte. Outro perfil da mesma conta recebe formas sem o compilado', async () => {
+  const f = fixture({ withArt: true })
+  const publication = await f.publish()
+  expect(publication.status).toBe(200)
+  const { publicationId: id } = await publication.json()
+  const read = (query: string) =>
+    f.routes.studioPlay.GET(new Request(`https://kids.test/api/studio/play/${id}${query}`), {
+      params: Promise.resolve({ id }),
+    })
+  const art = 'data:image/png;base64,YXJ0ZQ=='
+  expect(await (await read('?remix=1')).text()).toContain(art)
+  f.changeViewer()
+  const other = await read('?remix=1')
+  expect(other.status).toBe(200)
+  expect(other.headers.get('X-Studio-Remix')).toBe('substituted')
+  expect(other.headers.has('X-Studio-Pro-Url')).toBe(false)
+  expect(await other.text()).not.toContain(art)
+  expect(await (await read('')).text()).toContain(art)
+  f.hide()
+  expect((await read('?remix=1')).status).toBe(404)
+})
+
+test('piloto mantém jogo Pro privado sem pedir à família nem compilar, mesmo com pedido antigo', async () => {
+  const prev = [process.env.RAILWAY_ENVIRONMENT_ID, process.env.RAILWAY_PROJECT_ID]
+  try {
+    process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+    process.env.RAILWAY_PROJECT_ID = '415d5a1c-5f75-432c-8445-b395d0977ce3'
+    for (const idade of [12, 16]) {
+      const pedir = mock(async () => {})
+      const pedidoAprovado = mock(async () => crypto.randomUUID())
+      const f = fixture({
+        muralPedidos: {
+          idade: async () => idade,
+          exigePedido: async () => true,
+          pedidoAprovado,
+          pedir,
+          publicado: async () => {},
+        },
+      })
+      for (const antigo of [false, true]) {
+        const resposta = await f.publish(false, antigo)
+        expect(resposta.status).toBe(422)
+        expect(await resposta.json()).toMatchObject({ error: { code: 'MURAL_AJUSTAR_JOGO' } })
+      }
+      expect(pedir).not.toHaveBeenCalled()
+      expect(pedidoAprovado).not.toHaveBeenCalled()
+      expect(f.hubCalls()).toBe(0)
+      expect(f.builds()).toBe(0)
+    }
+  } finally {
+    const keys = ['RAILWAY_ENVIRONMENT_ID', 'RAILWAY_PROJECT_ID']
+    keys.forEach((key, i) => {
+      if (prev[i]) process.env[key] = prev[i]
+      else delete process.env[key]
+    })
+  }
 })

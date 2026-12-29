@@ -1,0 +1,189 @@
+import type { ExtensionExample } from '#extensions'
+import { normalizeSZIR, SZIRV2Schema } from '../../ir'
+import { parseJS } from '../../parsers/js'
+
+/**
+ * Exemplos da vitrine do Jogo de Treino: um por jeito de montar (conta, padrão, decisão, caminho
+ * e história). A IR sai do parser real a partir do código abaixo, como a Ponte faria; o teste
+ * `__tests__/examples.test.ts` garante que cada um lê sem código avançado e volta igual.
+ */
+const EXAMPLE_SOURCES: readonly {
+  name: string
+  description: string
+  difficulty: 'beginner' | 'intermediate' | 'advanced'
+  concepts: readonly string[]
+  source: string
+}[] = [
+  {
+    name: 'Grupos iguais',
+    description:
+      'Cestas com a mesma quantidade de maçãs. A regra diz que a resposta certa é grupos vezes itens. Mude os números sorteados ou troque a conta e veja o que acontece.',
+    difficulty: 'beginner',
+    concepts: ['multiplicação', 'grupos iguais', 'regra'],
+    source: `SZTreino.jogo({
+  visual: function () {
+    SZTreino.cenario("pronta:feira");
+    SZTreino.personagem("pronta:zappy");
+    SZTreino.objeto("pronta:maca");
+    SZTreino.nome("Fábrica de grupos");
+  },
+  regra: function () {
+    SZTreino.sortear("grupos", 2, 5);
+    SZTreino.sortear("itens", 2, 6);
+    SZTreino.mostrar("grupos", SZTreino.valor("grupos"), SZTreino.valor("itens"));
+    SZTreino.perguntar("Quantas maçãs ao todo?");
+    SZTreino.certa(SZTreino.conta("grupos", "*", "itens"));
+  },
+  rodadas: function () {
+    SZTreino.responder("tocar", 4);
+    SZTreino.rodadas(10);
+    SZTreino.quandoAcertar(function () {
+      SZTreino.dizer("Muito bem!");
+    });
+  },
+});`,
+  },
+  {
+    name: 'Dá dez',
+    description:
+      'Um número aparece no quadro de dez. Quanto falta para dar dez? A regra faz a conta: dez menos o número sorteado.',
+    difficulty: 'beginner',
+    concepts: ['adição', 'quadro de dez', 'quanto falta'],
+    source: `SZTreino.jogo({
+  visual: function () {
+    SZTreino.cenario("pronta:sala");
+    SZTreino.personagem("pronta:coruja");
+    SZTreino.objeto("pronta:estrela");
+    SZTreino.nome("Dá dez");
+  },
+  regra: function () {
+    SZTreino.sortear("tenho", 1, 9);
+    SZTreino.mostrar("quadroDez", SZTreino.valor("tenho"), 0);
+    SZTreino.perguntar("Quantas estrelas faltam para dar dez?");
+    SZTreino.certa(10 - SZTreino.valor("tenho"));
+  },
+  rodadas: function () {
+    SZTreino.responder("digitar", 4);
+    SZTreino.rodadas(8);
+  },
+});`,
+  },
+  {
+    name: 'Trem dos padrões',
+    description:
+      'O trem repete um pedaço de cores. Qual vagão vem agora? Troque o padrão na regra e o trem muda.',
+    difficulty: 'beginner',
+    concepts: ['padrão', 'sequência', 'repetição'],
+    source: `SZTreino.jogo({
+  visual: function () {
+    SZTreino.cenario("pronta:fazenda");
+    SZTreino.personagem("pronta:zappy");
+    SZTreino.nome("Trem dos padrões");
+  },
+  regra: function () {
+    SZTreino.padrao("vermelho, azul, azul");
+  },
+  rodadas: function () {
+    SZTreino.responder("sequencia", 3);
+    SZTreino.rodadas(8);
+  },
+});`,
+  },
+  {
+    name: 'Caixas que decidem',
+    description:
+      'Cada peça vai para uma caixa. A regra secreta usa "e" e "não": vermelha e que não é triângulo vai para a caixa A. Crie a sua regra e desafie alguém.',
+    difficulty: 'intermediate',
+    concepts: ['lógica', 'classificar', 'e', 'não'],
+    source: `SZTreino.jogo({
+  visual: function () {
+    SZTreino.cenario("pronta:espaco");
+    SZTreino.nome("Regra secreta");
+  },
+  regra: function () {
+    SZTreino.separar(4, "círculo vermelho, triângulo vermelho, quadrado azul, círculo azul, quadrado vermelho");
+    SZTreino.caixa("A", SZTreino.e(SZTreino.itemTem("vermelho"), SZTreino.nao(SZTreino.itemTem("triângulo"))));
+    SZTreino.resto("B");
+  },
+  rodadas: function () {
+    SZTreino.responder("caixas", 2);
+    SZTreino.rodadas(6);
+  },
+});`,
+  },
+  {
+    name: 'Caminho do robô',
+    description:
+      'Monte os comandos para o robô chegar ao tesouro sem bater nas paredes. Mude as paredes na regra e faça um labirinto novo para alguém.',
+    difficulty: 'beginner',
+    concepts: ['algoritmo', 'sequência de passos', 'malha'],
+    source: `SZTreino.jogo({
+  visual: function () {
+    SZTreino.cenario("pronta:floresta");
+    SZTreino.personagem("pronta:robo");
+    SZTreino.nome("Caminho do robô");
+  },
+  regra: function () {
+    SZTreino.malha(4, 5);
+    SZTreino.roboInicio(1, 1);
+    SZTreino.tesouro(4, 5);
+    SZTreino.parede(2, 2);
+    SZTreino.parede(3, 4);
+    SZTreino.comandosRobo("repetir");
+  },
+  rodadas: function () {
+    SZTreino.responder("caminho", 0);
+    SZTreino.rodadas(3);
+  },
+});`,
+  },
+  {
+    name: 'Conto ou não conto?',
+    description:
+      'Uma história com escolhas no mundo digital. Cada escolha leva a uma cena: algumas são boas e outras pedem para pensar de novo.',
+    difficulty: 'beginner',
+    concepts: ['dados pessoais', 'segurança', 'escolhas'],
+    source: `SZTreino.jogo({
+  visual: function () {
+    SZTreino.cenario("pronta:sala");
+    SZTreino.personagem("pronta:gata");
+    SZTreino.nome("Conto ou não conto?");
+  },
+  regra: function () {
+    SZTreino.cena("1", "Um site pede o endereço da sua casa para mandar um prêmio.");
+    SZTreino.escolha("Escrevo o endereço", "2", "repensar");
+    SZTreino.escolha("Pergunto a um adulto antes", "3", "boa");
+    SZTreino.cena("2", "Chegam mensagens estranhas pedindo mais dados. Vamos voltar e pensar de novo?");
+    SZTreino.cena("3", "Boa! Endereço é dado pessoal. O adulto ajuda a ver se o site é de confiança.");
+    SZTreino.escolha("Combino de sempre perguntar antes", "1", "boa");
+  },
+  rodadas: function () {
+    SZTreino.responder("historia", 3);
+    SZTreino.rodadas(2);
+  },
+});`,
+  },
+]
+
+export const TRAINING_EXAMPLE_SOURCES = EXAMPLE_SOURCES
+
+export const trainingGameExamples: readonly ExtensionExample[] = EXAMPLE_SOURCES.map(
+  (example, index) => ({
+    name: example.name,
+    experience: 'game',
+    description: example.description,
+    difficulty: example.difficulty,
+    concepts: example.concepts,
+    genre: 'jogo educativo',
+    recommendedOrder: index + 1,
+    featured: index === 0,
+    ir: SZIRV2Schema.parse(
+      normalizeSZIR({
+        html: [],
+        css: [],
+        js: parseJS(example.source),
+        extensions: [{ extensionId: 'jogo-de-treino' }],
+      }),
+    ),
+  }),
+)

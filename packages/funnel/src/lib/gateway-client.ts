@@ -1,4 +1,5 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
+import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 
 // Cliente do funil → api-gateway (BFF). Assina por HMAC de borda exatamente como
@@ -31,6 +32,19 @@ const PAYMENT_CREATE_TIMEOUT_MS = 40_000
  * no meio (o lease de 90s ainda seguraria a retomada, mas o usuário via erro).
  */
 const REDEEM_TIMEOUT_MS = 45_000
+/**
+ * O cancelamento da assinatura antiga na troca de plano (lote 15): o payments confirma na Efí
+ * dentro da chamada (o `CancelSubscriptionService`), e a borda dá 35 s à rota. Rede e tempo viram
+ * 502/504 (o ciclo da troca repete).
+ */
+export const PLAN_CHANGE_CANCEL_TIMEOUT_MS = 35_000
+/**
+ * O cancelamento da antiga DENTRO de uma requisição da família (o `schedule` e o `afterGrant` do
+ * `pay`/`status`, revisão do lote 15): prazo curto para caber nos 45 s da rota `member-commerce` da
+ * borda (a oferta e os fatos já gastam parte). Estourou: a linha fica
+ * `pending` e o ciclo termina com o prazo cheio.
+ */
+export const PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS = 12_000
 
 export interface GatewayResult<T = unknown> {
   status: number
@@ -146,10 +160,25 @@ export interface GrantMembersInput {
     durationValue: number | null
     durationUnit: 'days' | 'months' | null
   }
+  /**
+   * Lote 15 (renovação antecipada dos 6 meses): o members ancora o fim do período novo no fim do
+   * atual da MESMA oferta (política `fixed`), sem perder dia pago. Ausente = como sempre.
+   */
+  stackOnActiveSameOffer?: boolean
+}
+
+/** Corpo de `POST /members/webhooks/refund` (decisão 5): estorno total do fluxo antigo. */
+export interface RefundMembersInput {
+  paymentId: string
+  /** A assinatura do ciclo estornado (ou do lead), quando há. */
+  subscriptionId: string | null
+  /** O período do ciclo conferido pelo Payments; sem ele, a assinatura vai para conferência. */
+  period: BillingPeriod | null
 }
 
 /** Corpo de `POST /subscriptions` (gateway → payments): assinatura de cartão. */
 export interface CreateSubscriptionInput {
+  planChangeCredit?: PlanChangeCreditInput
   amountInCents: number
   firstChargeAmountInCents?: number
   /** Mensal = 1, anual = 12 (da oferta do catálogo). */
@@ -202,7 +231,10 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       ms,
     )
     try {
-      const res = await doFetch(url, { ...init, signal: controller.signal })
+      const res = await doFetch(url, {
+        ...init,
+        signal: init.signal ? AbortSignal.any([controller.signal, init.signal]) : controller.signal,
+      })
       return { status: res.status, body: await readBody(res) }
     } catch (err) {
       const timedOut = err instanceof DOMException && err.name === 'TimeoutError'
@@ -433,6 +465,39 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       )
     },
 
+    /** P1-05: POST genérico assinado (HMAC do consumer `funnel`) para as rotas do pedido V2. */
+    async postSigned(
+      path: string,
+      input: unknown,
+      idempotencyKey?: string,
+      controls?: { signal?: AbortSignal; timeoutMs?: number; redirect?: 'error' },
+    ): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        {
+          method: 'POST',
+          ...(controls?.signal ? { signal: controls.signal } : {}),
+          ...(controls?.redirect ? { redirect: controls.redirect } : {}),
+          cache: 'no-store',
+          headers: buildHeaders('POST', path, rawBody, idempotencyKey),
+          body: rawBody,
+        },
+        controls?.timeoutMs ?? timeoutMs,
+      )
+    },
+
+    /** P1-05: reserva da cotação familiar no Catalog (HMAC do funil). */
+    async claimFamilyQuote(quoteId: string, input: unknown): Promise<GatewayResult> {
+      const path = `/catalog/internal/family-prices/quotes/${encodeURIComponent(quoteId)}/claim`
+      const rawBody = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        timeoutMs,
+      )
+    },
+
     /**
      * POST /members/webhooks/grant (gateway → @sistemazero/members). Concede o
      * acesso (matrícula) ao comprador. Assina HMAC de borda (consumer `funnel`); o
@@ -444,6 +509,27 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       const rawBody = JSON.stringify(input)
       const path = '/members/webhooks/grant'
       const deliveryId = `grant:${input.paymentId}`
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        {
+          method: 'POST',
+          headers: buildHeaders('POST', path, rawBody, undefined, deliveryId),
+          body: rawBody,
+        },
+        timeoutMs,
+      )
+    },
+
+    /**
+     * POST /members/webhooks/refund (gateway → @sistemazero/members), decisão 5: estorno TOTAL de
+     * um pagamento do fluxo antigo. O Members revoga só o que o pagamento concedeu e grava a marca
+     * (idempotente pelo pagamento); cada chamada tem um id de entrega próprio para a resposta
+     * sempre trazer o desfecho (uma repetição deduplicada não diria o que aconteceu).
+     */
+    async refundMembersPayment(input: RefundMembersInput): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      const path = '/members/webhooks/refund'
+      const deliveryId = `refund:${input.paymentId}:${crypto.randomUUID()}`
       return requestJson(
         `${opts.baseUrl}${path}`,
         {
@@ -600,6 +686,32 @@ export function createGatewayClient(opts: GatewayClientOptions) {
         `${opts.baseUrl}${path}`,
         { method: 'PATCH', headers: buildHeaders('PATCH', path, rawBody), body: rawBody },
         timeoutMs,
+      )
+    },
+
+    // ── Conta e Planos (lote 15, via gateway) ───────────────────────────────
+
+    /**
+     * POST /subscriptions/:id/cancel — cancela a assinatura antiga na troca de plano (origem
+     * `PLAN_CHANGE`, escopada pelo consumidor no payments; idempotente: já cancelada devolve a view).
+     * 200 `SubscriptionView`; 404 `SUBSCRIPTION_NOT_FOUND`; 409 `SUBSCRIPTION_CANCELLATION_PENDING`
+     * (o worker de cancelamento do payments termina). Rede e tempo: 502/504.
+     */
+    async cancelSubscriptionForPlanChange(
+      id: string,
+      input: { accountId: string; planChangeId: string },
+      call?: { timeoutMs?: number },
+    ): Promise<GatewayResult> {
+      const rawBody = JSON.stringify({
+        origin: 'PLAN_CHANGE',
+        accountId: input.accountId,
+        planChangeId: input.planChangeId,
+      })
+      const path = `/subscriptions/${encodeURIComponent(id)}/cancel`
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        call?.timeoutMs ?? PLAN_CHANGE_CANCEL_TIMEOUT_MS,
       )
     },
 

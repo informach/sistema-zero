@@ -47,6 +47,10 @@ interface SZGameTileMapAssetMetadata {
 
 interface Window {
   SZGame2D: GameTwoDRuntimeApi
+  SZCarinhas?: {
+    quadro(item: SZGameTileMapAssetMetadata | undefined, imagem: HTMLImageElement, expressao: string | undefined, indice: number): { sx: number; sy: number; sw: number; sh: number } | null
+    desenhar(ctx: CanvasRenderingContext2D, item: SZGameTileMapAssetMetadata | undefined, imagem: HTMLImageElement, expressao: string | undefined, x: number, y: number, w: number, h: number, indice: number): boolean
+  }
   __SZSTUDIO_RUNTIME_INSPECTORS?: Record<string, () => unknown>
   SZGameUIFont: { id: string; family: string; install(): void }
   __SZProjectLifecycle?: {
@@ -434,7 +438,8 @@ test('a dívida de parâmetros JS sem tipo não pode crescer', () => {
   // `_offStage(s, r)`, todos com JSDoc; a prova semântica acima cobre os três.
   // +1 (22/11): `_newTileMap(options)`, o corpo do createTileMap sem a conta do "rodando sem
   // parar" (o cenário do Pinta cria um mapa a cada porta), com JSDoc.
-  expect(runtimeFunctionParameterCount(gameTwoDRuntime)).toBeLessThanOrEqual(1505)
+  // +1 (24/12): expressão opcional de drawFrame, tipada no contrato público e no JSDoc.
+  expect(runtimeFunctionParameterCount(gameTwoDRuntime)).toBeLessThanOrEqual(1506)
 })
 
 test('volume ZERO deixa mudo de verdade (não cai em fallback)', () => {

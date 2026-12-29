@@ -79,7 +79,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, molda, members, admin, member-shell, community-kids, community, api-gateway, studio]
+        package: [core, molda, members, admin, member-shell, community-kids, familia, api-gateway, studio]
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2

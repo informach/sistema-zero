@@ -1,0 +1,1 @@
+[engaging, conversational voice] Conte os caminhos de (0, 0) até (2, 1). Depois conte os que vão de (2, 1) até (3, 2). Cada começo combina com cada final.

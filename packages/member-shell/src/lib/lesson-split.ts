@@ -52,6 +52,8 @@ export const SPLIT_COMFORT_WIDTH_PX = 1080
  * no limiar do conforto, e é ele que o teste cobra.
  */
 export const SPLIT_DEFAULT_SIZE = 50
+/** No Kids a coluna do editor é 1,2 vez a da orientação nos sete protótipos. */
+export const KIDS_LESSON_CONTENT_SIZE = 100 / 2.2
 
 export type LessonSplit = {
   /** A divisória existe E arrasta de verdade nesta largura. */
@@ -94,7 +96,11 @@ export type SplitBlock = { id: string; kind: string; content?: unknown; gallery?
 /** O editor embarcado: Estúdio, Pinta e Molda. É o único que fica MONTADO entre as partes. */
 export function ehEditorDeSecao(block: SplitBlock): boolean {
   return (
-    (block.kind === 'studio' || block.kind === 'pinta' || block.kind === 'molda') && !block.gallery
+    (block.kind === 'studio' ||
+      block.kind === 'pinta' ||
+      block.kind === 'molda' ||
+      block.kind === 'pensa') &&
+    !block.gallery
   )
 }
 
@@ -110,6 +116,7 @@ export function ehAtividadeDeSecao(block: SplitBlock): boolean {
     isPublicInteractiveBlock(block.content) &&
     // O jogo pronto da abertura é bancada como a experiência, sem editor.
     (block.content.activity.type === 'project-play' ||
+      block.content.activity.type === 'faisca-game' ||
       // ⚠️ Pela leitura tolerante, como o guarda de cima: uma cena citando meta que saiu do catálogo
       // continua sendo cena, e não cai na coluna do conteúdo.
       isSceneActivity(sceneActivityForReading(block.content.activity)))

@@ -1,5 +1,10 @@
 import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import type {
+  ConversationBroadcastDetail,
+  ConversationBroadcastSummary,
+} from '@sistemazero/core/conversations'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
@@ -96,41 +101,70 @@ test('the editor offers only compatible areas and reports changes that remove a 
   }
 })
 
+function broadcastSummary(
+  id: string,
+  changes: Partial<ConversationBroadcastSummary> = {},
+): ConversationBroadcastSummary {
+  return {
+    id,
+    authorId: '99999999-9999-4999-8999-999999999999',
+    authorName: 'Equipe',
+    title: 'Oficina',
+    audience: { kind: 'kids' },
+    state: 'confirmed',
+    createdAt: '2026-12-02T12:00:00.000000Z',
+    confirmedAt: '2026-12-02T12:00:00.000000Z',
+    cancelledAt: null,
+    isAuthor: true,
+    recipients: 0,
+    pending: 0,
+    delivered: 0,
+    cancelled: 0,
+    read: 0,
+    preparation: { expectedRecipients: null, complete: true },
+    ...changes,
+  }
+}
+function broadcastDetail(
+  summary: ConversationBroadcastSummary,
+  items: ConversationBroadcastDetail['items'] = [],
+  nextCursor: string | null = null,
+): ConversationBroadcastDetail {
+  return {
+    ...summary,
+    body: 'Mensagem',
+    manifestHash: 'a'.repeat(64),
+    matchingRecipients: summary.recipients,
+    items,
+    nextCursor,
+  }
+}
+
 test('a closed recipient request cannot replace another broadcast opened later', async () => {
   const f = fixture(),
-    originalFetch = globalThis.fetch
-  let finishOld!: (response: Response) => void
-  const summary = (id: string) => ({
-    id,
-    title: id,
-    body: 'Mensagem',
-    recipients: 0,
-    delivered: 0,
-    failed: 0,
-    read: 0,
-    sentAt: new Date().toISOString(),
-    items: [],
-  })
+    originalFetch = globalThis.fetch,
+    oldId = randomUUID(),
+    currentId = randomUUID(),
+    pendingOld = Promise.withResolvers<Response>(),
+    old = broadcastSummary(oldId, { title: 'antigo' }),
+    current = broadcastSummary(currentId, { title: 'atual' })
   globalThis.fetch = mockFetch(async (input) => {
-    const url = String(input)
-    if (url.includes('/antigo?'))
-      return new Promise<Response>((resolve) => {
-        finishOld = resolve
-      })
-    if (url.includes('/atual?')) return Response.json(summary('atual'))
-    return Response.json([summary('antigo'), summary('atual')])
+    const url = new URL(String(input), 'http://localhost')
+    if (url.pathname.endsWith(`/${oldId}`)) return pendingOld.promise
+    if (url.pathname.endsWith(`/${currentId}`)) return Response.json(broadcastDetail(current))
+    return Response.json({ items: [old, current], nextCursor: null })
   })
   try {
     await act(async () => f.root.render(createElement(BroadcastPanel, { courses: [] })))
     await act(async () => f.button('Recados enviados').click())
     await act(async () => f.button('Ver quem recebeu').click())
     await act(async () => f.button('Voltar aos recados enviados').click())
-    await act(async () =>
-      [...f.container.querySelectorAll('button')]
-        .filter((button) => button.textContent === 'Ver quem recebeu')[1]!
-        .click(),
-    )
-    await act(async () => finishOld(Response.json(summary('antigo'))))
+    const currentButton = [...f.container.querySelectorAll('button')].filter(
+      (button) => button.textContent === 'Ver quem recebeu',
+    )[1]
+    if (!currentButton) throw new Error('Segundo envio ausente')
+    await act(async () => currentButton.click())
+    await act(async () => pendingOld.resolve(Response.json(broadcastDetail(old))))
     expect(f.container.querySelector('strong')?.textContent).toBe('atual')
   } finally {
     await f.close()
@@ -141,7 +175,10 @@ test('a closed recipient request cannot replace another broadcast opened later',
 test('detalhe dos destinatários atualiza a entrega e o acesso à conversa durante o polling', async () => {
   const f = fixture(),
     originalFetch = globalThis.fetch,
-    originalInterval = globalThis.setInterval
+    originalInterval = globalThis.setInterval,
+    broadcastId = randomUUID(),
+    profileId = randomUUID(),
+    conversationId = randomUUID()
   const ticks: (() => void)[] = []
   let delivered = false,
     detailReads = 0,
@@ -150,35 +187,31 @@ test('detalhe dos destinatários atualiza a entrega e o acesso à conversa duran
     if (delay === 5000) ticks.push(callback)
     return originalInterval(callback, delay === 5000 ? 1_000_000 : delay)
   }) as typeof setInterval
-  const summary = () => ({
-    id: 'broadcast',
-    title: 'Oficina',
-    body: 'Prepare seu jogo',
-    recipients: 1,
-    delivered: delivered ? 1 : 0,
-    failed: 0,
-    read: 0,
-    sentAt: new Date().toISOString(),
-  })
+  const summary = () =>
+    broadcastSummary(broadcastId, {
+      recipients: 1,
+      pending: delivered ? 0 : 1,
+      delivered: delivered ? 1 : 0,
+      preparation: { expectedRecipients: 1, complete: true },
+    })
   globalThis.fetch = mockFetch(async (input) => {
-    if (String(input).includes('/broadcast?')) {
+    if (new URL(String(input), 'http://localhost').pathname.endsWith(`/${broadcastId}`)) {
       detailReads++
-      return Response.json({
-        ...summary(),
-        items: [
+      return Response.json(
+        broadcastDetail(summary(), [
           {
-            profileId: 'alice',
-            threadId: 'thread',
-            name: 'Alice',
-            accountName: 'Ana',
-            accountEmail: 'ana@example.test',
+            subject: { kind: 'learner_profile', profileId },
+            displayName: 'Alice',
+            conversationId,
             status: delivered ? 'delivered' : 'pending',
+            cancellationReason: null,
+            read: false,
           },
-        ],
-      })
+        ]),
+      )
     }
     listReads++
-    return Response.json([summary()])
+    return Response.json({ items: [summary()], nextCursor: null })
   })
   try {
     await act(async () => f.root.render(createElement(BroadcastPanel, { courses: [] })))
@@ -298,9 +331,7 @@ test('evidência de bloco removido continua visível e disponível para download
     await act(async () =>
       f.root.render(
         createElement(LessonLearningPanel, {
-          lessonId: 'lesson',
-          userId: 'child',
-          accountId: 'parent',
+          conversationId: 'conversation',
         }),
       ),
     )
@@ -310,7 +341,7 @@ test('evidência de bloco removido continua visível e disponível para download
     expect(f.container.textContent).toContain('Revisão avaliada: original')
     expect(f.container.textContent).toContain('removed-block')
     expect(f.container.querySelector('a[download]')?.getAttribute('href')).toContain(
-      '/learning-evidence/historical?',
+      '/teacher-threads/conversation/learning-evidence/historical',
     )
   } finally {
     await f.close()
@@ -376,10 +407,17 @@ test('polling refreshes all recipient pages already opened, including read recei
   const f = fixture(),
     originalFetch = globalThis.fetch,
     originalInterval = globalThis.setInterval,
-    originalClear = globalThis.clearInterval
-  const ticks = new Map<ReturnType<typeof setInterval>, () => void>()
+    originalClear = globalThis.clearInterval,
+    broadcastId = randomUUID()
+  const ticks = new Map<ReturnType<typeof setInterval>, () => void>(),
+    children = Array.from({ length: 51 }, () => ({
+      profileId: randomUUID(),
+      conversationId: randomUUID(),
+    })),
+    boundary = children[49]
+  if (!boundary) throw new Error('Limite de página ausente')
   let delivered = false
-  const offsets: number[] = []
+  const cursors: (string | null)[] = []
   globalThis.setInterval = ((callback: () => void, delay: number) => {
     const timer = originalInterval(callback, delay === 5000 ? 1_000_000 : delay)
     if (delay === 5000) ticks.set(timer, callback)
@@ -389,33 +427,38 @@ test('polling refreshes all recipient pages already opened, including read recei
     ticks.delete(timer as ReturnType<typeof setInterval>)
     originalClear(timer as ReturnType<typeof originalInterval>)
   }) as typeof clearInterval
-  const summary = {
-    id: 'broadcast',
-    title: 'Oficina',
-    body: 'Mensagem',
-    recipients: 51,
-    delivered: 0,
-    failed: 0,
-    read: 0,
-    sentAt: new Date().toISOString(),
-  }
+  const summary = () =>
+    broadcastSummary(broadcastId, {
+      recipients: 51,
+      pending: delivered ? 0 : 51,
+      delivered: delivered ? 51 : 0,
+      read: delivered ? 1 : 0,
+      preparation: { expectedRecipients: 51, complete: true },
+    })
   globalThis.fetch = mockFetch(async (input) => {
     const url = new URL(String(input), 'http://localhost')
-    if (!url.pathname.endsWith('/broadcast')) return Response.json([summary])
-    const offset = Number(url.searchParams.get('offset') ?? 0)
-    offsets.push(offset)
-    return Response.json({
-      ...summary,
-      items: Array.from({ length: offset === 0 ? 50 : 1 }, (_, index) => ({
-        profileId: `child-${offset + index}`,
-        name: `Aluno ${offset + index}`,
-        accountName: 'Responsável',
-        accountEmail: 'p@example.test',
-        threadId: `thread-${offset + index}`,
-        status: delivered ? 'delivered' : 'pending',
-        read: delivered && offset === 50,
-      })),
-    })
+    if (!url.pathname.endsWith(`/${broadcastId}`))
+      return Response.json({ items: [summary()], nextCursor: null })
+    const after = url.searchParams.get('after')
+    cursors.push(after)
+    if (after !== null && after !== boundary.profileId)
+      throw new Error('Cursor diferente do manifesto')
+    const offset = after === null ? 0 : 50,
+      selected = after === null ? children.slice(0, 50) : children.slice(50)
+    return Response.json(
+      broadcastDetail(
+        summary(),
+        selected.map((child, index) => ({
+          subject: { kind: 'learner_profile', profileId: child.profileId },
+          displayName: `Aluno ${offset + index}`,
+          conversationId: child.conversationId,
+          status: delivered ? 'delivered' : 'pending',
+          cancellationReason: null,
+          read: delivered && offset === 50,
+        })),
+        after === null ? boundary.profileId : null,
+      ),
+    )
   })
   try {
     await act(async () => f.root.render(createElement(BroadcastPanel, { courses: [] })))
@@ -424,11 +467,11 @@ test('polling refreshes all recipient pages already opened, including read recei
     await act(async () => f.button('Ver mais crianças').click())
     expect(f.container.textContent).toContain('Aluno 50')
     delivered = true
-    offsets.length = 0
+    cursors.length = 0
     await act(async () => {
       for (const tick of ticks.values()) tick()
     })
-    expect(offsets.sort((a, b) => a - b)).toEqual([0, 50])
+    expect(cursors).toEqual([null, boundary.profileId])
     expect(
       [...f.container.querySelectorAll('button')].filter(
         (button) => button.textContent === 'Abrir o recado',
@@ -478,9 +521,7 @@ test('historical evidence pagination keeps the first page and exposes removed se
     await act(async () =>
       f.root.render(
         createElement(LessonLearningPanel, {
-          lessonId: 'lesson',
-          userId: 'child',
-          accountId: 'parent',
+          conversationId: 'conversation',
         }),
       ),
     )

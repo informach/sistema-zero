@@ -16,7 +16,8 @@ const Input = z.strictObject({
 })
 export function createStudioPublicRuntimeRoute(deps: {
   hub: Pick<HubClient, 'resolveStudioPlay'>
-  members: Pick<MembersClient, 'authorizePublicRuntime'>
+  members: Pick<MembersClient, 'authorizePublicRuntime' | 'authorizeHostedPlay'>
+  audience?: 'kids' | 'adult'
 }) {
   const json = (body: unknown, status: number) =>
     NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } })
@@ -31,7 +32,12 @@ export function createStudioPublicRuntimeRoute(deps: {
         const parsed = Input.safeParse(await readJsonBodyWithLimit(request, 1024))
         if (!parsed.success) return json({ error: { code: 'INVALID_INPUT' } }, 400)
         return json(
-          await authorizeStudioPublicPython({ ...deps, ...parsed.data, signal: request.signal }),
+          await authorizeStudioPublicPython({
+            ...deps,
+            ...parsed.data,
+            audience: deps.audience ?? 'kids',
+            signal: request.signal,
+          }),
           200,
         )
       } catch (error) {
@@ -41,7 +47,7 @@ export function createStudioPublicRuntimeRoute(deps: {
           return json({ error: { code: 'PAYLOAD_TOO_LARGE' } }, 413)
         if (error instanceof StudioPublicationError)
           return json(
-            { error: { code: 'PUBLIC_RUNTIME_UNAVAILABLE', message: error.message } },
+            { error: { code: error.code ?? 'PUBLIC_RUNTIME_UNAVAILABLE', message: error.message } },
             error.status,
           )
         return json({ error: { code: 'PUBLIC_RUNTIME_UNAVAILABLE' } }, 503)

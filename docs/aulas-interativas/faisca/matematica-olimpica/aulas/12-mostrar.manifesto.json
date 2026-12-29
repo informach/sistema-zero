@@ -1,0 +1,124 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-12-mostrar",
+  "title": "Mostre como você descobriu",
+  "blocks": [
+    {
+      "key": "video-12-ideia",
+      "plannedVideo": "Título: Fila comprida engana\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-12-exemplo",
+      "plannedVideo": "Título: Mostrar como descobriu\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: fila comprida não quer dizer mais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Tem mais flores? Faça pares: toque uma flor e uma borboleta.",
+                "hints": [
+                  "Toque numa flor e numa borboleta. Uma linha liga o par.",
+                  "Se nenhuma sobrar sem par, é o mesmo tanto."
+                ],
+                "config": {
+                  "mechanic": "aula_pares",
+                  "momento": 1,
+                  "cima": 5,
+                  "baixo": 5
+                },
+                "solution": {
+                  "mechanic": "aula_pares",
+                  "explanation": "Nenhuma sobrou: é o mesmo tanto, mesmo com a fila comprida."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o mesmo tanto pode ficar de muitos jeitos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha o mesmo tanto de bolachas nas duas bandejas. Depois toque em Conferir.",
+                "hints": [
+                  "Ponha bolachas nas duas bandejas. Depois toque em Conferir: as linhas mostram os pares.",
+                  "Duas, três ou quatro em cada bandeja: o mesmo tanto nas duas."
+                ],
+                "config": {
+                  "mechanic": "aula_pares",
+                  "momento": 2,
+                  "monte": 8,
+                  "casas": 4,
+                  "minimo": 2
+                },
+                "solution": {
+                  "mechanic": "aula_pares",
+                  "explanation": "Nenhuma sobrou. É o mesmo tanto!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Fila comprida engana",
+      "objective": "Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Mostrar como descobriu",
+      "objective": "Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import { randomUUID } from 'node:crypto'
+import { LIVE_RECORDING_TERMS_VERSION } from '@sistemazero/core/live'
 import { LiveService, type LiveServiceOptions } from '../../src/application/live/live.service'
 import type { LiveRepository } from '../../src/domain/ports/live-repository.port'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from './live-in-memory'
+import { liveParentActor, liveParentAuthorityFixture } from './live-parent-authority'
 
 export async function liveFixture(
   repository: LiveRepository = new InMemoryLiveRepository(),
@@ -13,6 +15,9 @@ export async function liveFixture(
   const teacher = { id: randomUUID(), accountId: randomUUID(), name: 'Professora', staff: true }
   const child = { id: randomUUID(), accountId: randomUUID(), name: 'Criadora', staff: false }
   const deviceId = randomUUID()
+  const parent = liveParentActor(child.accountId, randomUUID(), now)
+  const sessions = new Map([[parent.id, parent.sessionId!]])
+  const guardians = new Map([[parent.id, new Set([child.id])]])
   const courses = new InMemoryLiveCourses(persistCourse)
   const { course, lessons } = courses.add({ lessons: 1 })
   const block = courses.addStudioBlock(course.id, lessons[0]!.id)
@@ -22,7 +27,12 @@ export async function liveFixture(
     {
       assertOwnership: async () => ({ name: child.name }),
     },
-    { mediaReady: true, courses, ...options },
+    {
+      mediaReady: true,
+      courses,
+      parentAuthority: liveParentAuthorityFixture(() => now, sessions, guardians),
+      ...options,
+    },
   )
   const {
     cohort,
@@ -33,6 +43,8 @@ export async function liveFixture(
     capacity: 8,
     accessDays: 30,
     teacherIds: [teacher.id],
+    // A gravação só liga com política e autorização de cada família (Etapa 4).
+    recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
     schedule: [
       {
         startsAt: new Date(now.getTime() - 60_000).toISOString(),
@@ -41,10 +53,15 @@ export async function liveFixture(
     ],
   })
   await live.updateCohort({ ...teacher, admin: true }, cohort.id, { status: 'open' })
-  await live.enroll(teacher, cohort.id, {
+  const enrollment = await live.enroll(teacher, cohort.id, {
     accountId: child.accountId,
     learnerId: child.id,
     learnerName: child.name,
+  })
+  await live.decideRecordingConsent(parent, enrollment.id, {
+    granted: true,
+    termsVersion: LIVE_RECORDING_TERMS_VERSION,
+    policy: { purpose: 'cohort_replay', retentionDays: 30 },
   })
   async function control(command: Parameters<LiveService['control']>[3]) {
     const room = await live.room(teacher, session!.id)
@@ -63,6 +80,10 @@ export async function liveFixture(
     block,
     teacher,
     child,
+    parent,
+    enrollment,
+    sessions,
+    guardians,
     deviceId,
     live,
     cohort,

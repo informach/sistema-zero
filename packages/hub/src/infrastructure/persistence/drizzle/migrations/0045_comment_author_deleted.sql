@@ -1,0 +1,1 @@
+ALTER TABLE "hub"."comments" ADD COLUMN "author_deleted_at" timestamp with time zone;

@@ -1,0 +1,594 @@
+/* A Estação dos Comandos: tamanho e lugar das peças, e as cores do que é desenho (o trem, o salão, o
+   convite, o tablet). O plano e as peças de escolher vêm do `../pecas.css`; botões, cartas e
+   contornos, do `computacao-comum/palco.css`. */
+
+/* ── O plano que se repete ── */
+.repete {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: calc(var(--fx-raio) + 0.25rem);
+  background: var(--kz-acao-suave);
+}
+.voltas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.voltas > .ic {
+  color: var(--kz-azul);
+}
+.voltas > b {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  min-width: 3.25rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.pips {
+  display: flex;
+  gap: 0.25rem;
+}
+.pips > i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--kz-azul);
+}
+/* O robô é roxo: no passo cheio, que também é, ele fica num ladrilho branco. */
+.g1 .slot > .pic {
+  border-radius: 0.6rem;
+  background: #fff;
+}
+.modelo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.modelo > .pic {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+.modelo > .ic {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--kz-azul);
+}
+.modelo > .cap:not(:first-child) {
+  margin-inline-start: 0.75rem;
+}
+.feito > i,
+.feito > span > i {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--sz-line);
+}
+.feito i > .ic {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.feito .certo {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+.feito .quase {
+  background: #ffe3d3;
+  color: #8f3409;
+}
+.g1 .feito > span {
+  display: flex;
+  gap: 0.25rem;
+}
+.g1 .feito > .sobra {
+  padding: 0.15rem;
+  border-radius: 999px;
+  background: #ffe3d3;
+}
+
+/* ── O trem ── */
+.trilhos {
+  position: relative;
+  width: 100%;
+  height: min(54cqh, 17rem);
+  overflow: hidden;
+  border-radius: var(--fx-raio);
+}
+.fundo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.trem {
+  position: absolute;
+  inset-inline: 2%;
+  bottom: 9%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1%;
+}
+.loco {
+  flex: none;
+  width: 19%;
+  height: auto;
+  transform: scaleX(-1);
+}
+.vagao {
+  position: relative;
+  display: flex;
+  flex: 0 1 26%;
+  gap: 5%;
+  min-width: 0;
+  padding: 1.5% 1% 2%;
+  margin-bottom: 1.5%;
+  border: 2px solid #243656;
+  border-radius: 0.55rem;
+  background: #168e92;
+}
+.v1 .vagao {
+  flex-basis: 25%;
+}
+.vagao:nth-child(odd) {
+  background: #df593d;
+}
+.vagao.andando {
+  background: #ffc52e;
+}
+.vagao > b {
+  position: absolute;
+  bottom: 98%;
+  left: 50%;
+  min-width: 1.6rem;
+  border-radius: 0.4rem 0.4rem 0 0;
+  background: #243656;
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.vagao > i {
+  display: flex;
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: 18%;
+  background: #fffcf1;
+}
+.vagao.quase > i {
+  background: #ffd9cf;
+}
+.vagao::before,
+.vagao::after {
+  position: absolute;
+  top: 87%;
+  left: 12%;
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#a0bdcc 30%, #233757 34%);
+  content: "";
+}
+.vagao::after {
+  left: 74%;
+}
+
+/* ── O salão da dança ── */
+.salao {
+  position: relative;
+  width: 100%;
+  height: min(56cqh, 18rem);
+  overflow: hidden;
+  border-radius: var(--fx-raio);
+  background:
+    radial-gradient(ellipse at 50% 92%, #f6f9fe 0 22%, transparent 23%),
+    linear-gradient(#cee8ff, #e4dffc 76%, #bdb6e5 76%);
+}
+.dancarino {
+  position: absolute;
+  inset: 3% 0;
+  width: 100%;
+  height: 94%;
+}
+.salao > .ic {
+  position: absolute;
+  top: 16%;
+  left: 11%;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #8150bb;
+  transform: rotate(-14deg);
+}
+.salao > .ic:last-child {
+  top: 34%;
+  right: 11%;
+  left: auto;
+  color: #c13a7f;
+  transform: rotate(12deg);
+}
+
+/* ── A caixa e as frases ── */
+.caixa {
+  position: relative;
+  width: 100%;
+  height: min(58cqh, 19rem);
+}
+.fora {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  width: 26%;
+  height: 32%;
+}
+.frase {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 0.75rem;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground-alt);
+}
+.frase > strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+.frase em {
+  color: #a81959;
+  font-style: normal;
+}
+.yes > .ic {
+  color: var(--kz-certo-texto);
+}
+.no > .ic {
+  color: #b6224f;
+}
+
+/* ── O caminho do som ── */
+.circuito {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: 100%;
+}
+.posto {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground-alt);
+  text-align: center;
+}
+.posto:first-child {
+  flex-grow: 1.6;
+}
+.posto:last-child {
+  flex-grow: 1.15;
+}
+.posto.recebe {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+.posto > .pic {
+  height: min(20cqh, 6rem);
+}
+.posto > .choices {
+  flex: 1;
+  width: 100%;
+}
+.posto .pickable:not(.deitada) > .pic {
+  width: min(16cqh, 4.5rem);
+  height: min(16cqh, 4.5rem);
+}
+.posto > .deitada {
+  flex: none;
+  gap: 0.3rem;
+}
+.posto > .deitada > .ic {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.seta {
+  align-self: center;
+  color: #8a9bbd;
+}
+.seta > .ic {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  stroke-width: 3.4;
+}
+.seta.ligada {
+  color: var(--kz-azul);
+}
+.seta.passa {
+  color: var(--kz-certo-texto);
+}
+.seta.parou {
+  color: #b11e48;
+}
+.onda {
+  width: 5rem;
+  height: 1.6rem;
+}
+.onda:last-child {
+  transform: scaleX(-1);
+}
+.note.tocou {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+
+/* ── O convite ── */
+.convite {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  width: min(100%, 24rem, 74cqh);
+  height: min(70cqh, 22rem);
+  padding: 0.75rem;
+  border-radius: 1.4rem;
+  outline: 2px solid #f2bd53;
+  background:
+    radial-gradient(circle, #efb951 0 12%, transparent 14%) 0 0 / 1.8rem 1.8rem,
+    #fff3d2;
+  transform: rotate(-2deg);
+}
+.convite.sky {
+  outline-color: #4ab9de;
+  background: linear-gradient(158deg, #e1f9ff, #a4e5ff);
+}
+.convite.garden {
+  outline-color: #61bb84;
+  background: linear-gradient(158deg, #fcffd6, #a0e8ab);
+}
+.convite.space {
+  outline-color: #b5a1fa;
+  background: linear-gradient(158deg, #5042a0, #262456);
+}
+.convite > :is(.pic, .ic) {
+  width: 74%;
+  height: 50%;
+  color: #bd7f28;
+}
+.laco,
+.convite > strong {
+  z-index: 1;
+  padding: 0.35rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--kz-roxo);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.convite > strong {
+  background: #fff9e8;
+  color: var(--ink);
+}
+.enfeites {
+  position: absolute;
+  inset: 4%;
+}
+.enfeites > .ic {
+  position: absolute;
+  top: 6%;
+  left: 1%;
+  width: 15%;
+  height: auto;
+  stroke-width: 1.85;
+  transform: rotate(-14deg);
+}
+.enfeites > .ic:nth-child(even) {
+  right: 1%;
+  left: auto;
+  transform: rotate(16deg);
+}
+.enfeites > .ic:nth-child(n + 3) {
+  top: 54%;
+}
+:is(.convite, .pickable).space .ic {
+  color: #b7750d;
+  fill: #ffdb60;
+}
+:is(.convite, .pickable).sky .ic {
+  color: #2179af;
+  fill: #fff;
+}
+:is(.convite, .pickable).garden .ic {
+  color: #9b2858;
+  fill: #fc9dbd;
+}
+.pickable.frase-pronta {
+  max-width: none;
+  padding: 0.6rem;
+}
+.recado {
+  display: flex;
+  gap: 0.6rem;
+}
+.recado > .step {
+  flex: none;
+  width: 3.75rem;
+  min-height: 3.75rem;
+  padding: 0;
+}
+
+/* ── O tablet da turma ── */
+.aparelho {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 34rem, 104cqh);
+  overflow: hidden;
+  border: 0.7rem solid #293858;
+  border-radius: 1.6rem;
+  background: #e1f6ff;
+}
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #fff;
+}
+.topo.seguro {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+.vidro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: min(42cqh, 14rem);
+  padding: 0.75rem;
+  background: radial-gradient(ellipse, #f7fcff, #d5efff);
+}
+.vidro > :is(.pic, .ic) {
+  width: 6rem;
+  height: 6rem;
+  color: #22795b;
+}
+.turma {
+  width: 100%;
+  height: 100%;
+}
+.alerta {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  background: #fff6d5;
+  box-shadow: 0 0 0 2px #efb037;
+  color: #873e0f;
+  text-align: center;
+}
+.alerta > .ic {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #b05d00;
+  fill: #ffc52e;
+}
+.alerta > strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+/* Cinco coisas para olhar: três em cima e duas embaixo. */
+.g5.r2 .choices {
+  flex-wrap: wrap;
+}
+.g5.r2 .choices > .pickable {
+  flex: 0 1 30%;
+  min-height: 7.5rem;
+}
+
+/* Em pé, a mesa vem em cima e o plano embaixo, na largura toda. */
+@media (max-aspect-ratio: 1 / 1), (width < 40rem) {
+  .trilhos,
+  .salao {
+    height: min(25cqh, 17rem);
+  }
+  .caixa {
+    height: 30cqh;
+  }
+  .repete {
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: space-evenly;
+  }
+  .repete > .slots {
+    min-width: 22rem;
+  }
+  .convite {
+    height: 40cqh;
+  }
+}
+@media (width < 40rem) {
+  .repete {
+    grid-auto-flow: row;
+    justify-content: stretch;
+  }
+  .repete > .slots {
+    min-width: 0;
+  }
+  .onda {
+    width: 3rem;
+  }
+  .topo {
+    font-size: 0.875rem;
+  }
+  .trilhos {
+    height: 9.5rem;
+  }
+  .salao,
+  .caixa {
+    height: 12rem;
+  }
+  .circuito {
+    flex-direction: column;
+    align-items: center;
+  }
+  .posto {
+    width: 100%;
+  }
+  .posto > .pic {
+    height: 5rem;
+  }
+  .posto .pickable:not(.deitada) > .pic {
+    width: 4rem;
+    height: 4rem;
+  }
+  .seta > .ic {
+    transform: rotate(90deg);
+  }
+  .convite {
+    width: 100%;
+    height: 17rem;
+  }
+  .vidro {
+    height: 11rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dancarino.danca {
+    animation: danca 0.24s ease-out;
+  }
+  .posto.recebe > .pic {
+    animation: recebe 0.27s ease-out;
+  }
+  @keyframes danca {
+    from {
+      transform: translateY(3%) scale(0.97);
+    }
+  }
+  @keyframes recebe {
+    from {
+      transform: scale(0.86);
+    }
+  }
+}

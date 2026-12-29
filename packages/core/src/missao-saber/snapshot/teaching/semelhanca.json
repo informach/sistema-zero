@@ -1,0 +1,1378 @@
+[
+  {
+    "id": "semelhanca-1",
+    "version": 1,
+    "title": "Figuras com a mesma forma",
+    "skillId": "semelhanca",
+    "objective": "Reconhecer figuras semelhantes e a razão de semelhança.",
+    "introduction": "Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão. Somar a mesma quantidade a cada lado não preserva a forma.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "semelhanca-1-1",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:reconhecer-semelhanca",
+        "prompt": "Dois retângulos têm lados 4 cm por 6 cm e 6 cm por 9 cm. Eles são semelhantes?",
+        "explanation": "Semelhança exige razão constante entre lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão.",
+          "Confira cada etapa. Semelhança exige razão constante entre lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Não, porque os lados aumentaram valores diferentes: 2 e 3",
+          "Sim, porque 6 ÷ 4 = 9 ÷ 6 = 1,5",
+          "Só se tiverem a mesma área"
+        ],
+        "answer": "Sim, porque 6 ÷ 4 = 9 ÷ 6 = 1,5",
+        "misconceptions": {
+          "Não, porque os lados aumentaram valores diferentes: 2 e 3": "Semelhança compara por divisão, não por diferença. Semelhança exige razão constante entre lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5.",
+          "Só se tiverem a mesma área": "Área igual não é critério de semelhança; a forma é que precisa ser a mesma. Semelhança exige razão constante entre lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5."
+        }
+      },
+      {
+        "id": "semelhanca-1-2",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:lado-correspondente",
+        "prompt": "Um triângulo tem lados 3 cm, 4 cm e 5 cm. Um triângulo semelhante tem o menor lado medindo 9 cm. Quanto mede o maior lado desse segundo triângulo, em cm?",
+        "explanation": "A razão é 9 ÷ 3 = 3; o maior lado é 5 × 3 = 15 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão.",
+          "Confira cada etapa. A razão é 9 ÷ 3 = 3; o maior lado é 5 × 3 = 15 cm."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11,
+            "feedback": "Somou 6 a cada lado; a semelhança multiplica."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-1-3",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:reconhecer-semelhanca",
+        "prompt": "Qual transformação produz uma figura semelhante à original?",
+        "explanation": "Só a multiplicação de todas as medidas pelo mesmo número preserva a forma.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão.",
+          "Confira cada etapa. Só a multiplicação de todas as medidas pelo mesmo número preserva a forma."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Dobrar só a altura",
+          "Aumentar 2 cm em cada lado",
+          "Ampliar todos os lados na mesma razão"
+        ],
+        "answer": "Ampliar todos os lados na mesma razão",
+        "misconceptions": {
+          "Aumentar 2 cm em cada lado": "Somar a mesma quantidade muda as proporções entre os lados. Só a multiplicação de todas as medidas pelo mesmo número preserva a forma.",
+          "Dobrar só a altura": "Dobrar uma dimensão só deforma a figura. Só a multiplicação de todas as medidas pelo mesmo número preserva a forma."
+        }
+      },
+      {
+        "id": "semelhanca-1-4",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:lado-correspondente",
+        "prompt": "Uma foto tem 10 cm por 15 cm. Ela é ampliada mantendo a forma, e o lado menor passa a medir 24 cm. Quanto passa a medir o lado maior, em cm?",
+        "explanation": "24 ÷ 10 = 2,4; 15 × 2,4 = 36 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão.",
+          "Confira cada etapa. 24 ÷ 10 = 2,4; 15 × 2,4 = 36 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 36,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 29,
+            "feedback": "Somou 14 cm ao lado maior, a mesma diferença do lado menor."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-1-5",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:criterio-de-angulos",
+        "prompt": "Dois triângulos têm ângulos de 40°, 60° e 80° e de 40°, 80° e 60°. Eles são:",
+        "explanation": "Ângulos iguais garantem a mesma forma; o tamanho pode variar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão.",
+          "Confira cada etapa. Ângulos iguais garantem a mesma forma; o tamanho pode variar."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Semelhantes, pois têm os mesmos ângulos",
+          "Congruentes, pois têm os mesmos ângulos",
+          "Não semelhantes, pois a ordem dos ângulos é diferente"
+        ],
+        "answer": "Semelhantes, pois têm os mesmos ângulos",
+        "misconceptions": {
+          "Congruentes, pois têm os mesmos ângulos": "Ângulos iguais não garantem lados iguais; congruência exige mais. Ângulos iguais garantem a mesma forma; o tamanho pode variar.",
+          "Não semelhantes, pois a ordem dos ângulos é diferente": "A ordem em que os ângulos são listados não muda a forma. Ângulos iguais garantem a mesma forma; o tamanho pode variar."
+        }
+      },
+      {
+        "id": "semelhanca-1-6",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:escala-como-semelhanca",
+        "prompt": "Em um mapa, um terreno retangular de 30 m por 50 m aparece com 6 cm por 10 cm. A escala do mapa é 1 : k. Qual é o valor de k?",
+        "explanation": "30 m = 3.000 cm; 3.000 ÷ 6 = 500. Conferindo com o outro lado: 5.000 ÷ 10 = 500.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão.",
+          "Confira cada etapa. 30 m = 3.000 cm; 3.000 ÷ 6 = 500. Conferindo com o outro lado: 5.000 ÷ 10 = 500."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 500,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Comparou metros com centímetros sem converter."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-1-7",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:lado-correspondente",
+        "prompt": "Um triângulo tem lados 6, 8 e 10. Qual conjunto de medidas forma um triângulo semelhante a ele?",
+        "explanation": "9 ÷ 6 = 12 ÷ 8 = 15 ÷ 10 = 1,5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão.",
+          "Confira cada etapa. 9 ÷ 6 = 12 ÷ 8 = 15 ÷ 10 = 1,5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9, 12 e 15", "6, 8 e 12", "8, 10 e 12"],
+        "answer": "9, 12 e 15",
+        "misconceptions": {
+          "8, 10 e 12": "8, 10 e 12 soma 2 a cada lado; as razões 8/6, 10/8 e 12/10 são diferentes. 9 ÷ 6 = 12 ÷ 8 = 15 ÷ 10 = 1,5.",
+          "6, 8 e 12": "Mudou só o maior lado, e a forma muda. 9 ÷ 6 = 12 ÷ 8 = 15 ÷ 10 = 1,5."
+        }
+      },
+      {
+        "id": "semelhanca-1-8",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:razao-de-semelhanca",
+        "prompt": "Se a razão de semelhança de uma figura A para uma figura B é 2 : 5, então:",
+        "explanation": "Razão 2 : 5 significa que 2 unidades em A viram 5 em B: fator 2,5 nos lados.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão.",
+          "Confira cada etapa. Razão 2 : 5 significa que 2 unidades em A viram 5 em B: fator 2,5 nos lados."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Cada lado de B mede 2,5 vezes o lado correspondente de A",
+          "Cada lado de B é 3 cm maior que o de A",
+          "A área de B é 2,5 vezes a área de A"
+        ],
+        "answer": "Cada lado de B mede 2,5 vezes o lado correspondente de A",
+        "misconceptions": {
+          "Cada lado de B é 3 cm maior que o de A": "A razão é multiplicativa, não uma diferença fixa. Razão 2 : 5 significa que 2 unidades em A viram 5 em B: fator 2,5 nos lados.",
+          "A área de B é 2,5 vezes a área de A": "A área cresce com o quadrado da razão: 6,25 vezes, e não 2,5. Razão 2 : 5 significa que 2 unidades em A viram 5 em B: fator 2,5 nos lados."
+        }
+      }
+    ]
+  },
+  {
+    "id": "semelhanca-2",
+    "version": 1,
+    "title": "Razão de semelhança e medidas",
+    "skillId": "semelhanca",
+    "objective": "Calcular medidas desconhecidas por proporção entre lados correspondentes.",
+    "introduction": "Emparelhe os lados correspondentes antes de escrever a proporção. Perímetros e alturas seguem a mesma razão dos lados.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["semelhanca-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "semelhanca-2-1",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:lado-correspondente",
+        "prompt": "Os triângulos ABC e DEF são semelhantes, com AB correspondendo a DE e BC a EF. Se AB = 4, DE = 10 e BC = 6, quanto mede EF?",
+        "explanation": "A razão é 10 ÷ 4 = 2,5; EF = 6 × 2,5 = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Emparelhe os lados correspondentes antes de escrever a proporção.",
+          "Confira cada etapa. A razão é 10 ÷ 4 = 2,5; EF = 6 × 2,5 = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Somou 6 a BC, repetindo a diferença entre DE e AB."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-2-2",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:perimetros-semelhantes",
+        "prompt": "Dois triângulos semelhantes têm perímetros 24 cm e 36 cm. Um lado do menor mede 8 cm. Quanto mede o lado correspondente do maior?",
+        "explanation": "A razão dos perímetros é 36 ÷ 24 = 1,5, a mesma dos lados: 8 × 1,5 = 12 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Emparelhe os lados correspondentes antes de escrever a proporção.",
+          "Confira cada etapa. A razão dos perímetros é 36 ÷ 24 = 1,5, a mesma dos lados: 8 × 1,5 = 12 cm."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20 cm", "12 cm", "18 cm"],
+        "answer": "12 cm",
+        "misconceptions": {
+          "20 cm": "20 cm soma a diferença dos perímetros ao lado. A razão dos perímetros é 36 ÷ 24 = 1,5, a mesma dos lados: 8 × 1,5 = 12 cm.",
+          "18 cm": "18 cm usa razão 2,25, o quadrado da razão de semelhança, que vale para áreas, não para lados. A razão dos perímetros é 36 ÷ 24 = 1,5, a mesma dos lados: 8 × 1,5 = 12 cm."
+        }
+      },
+      {
+        "id": "semelhanca-2-3",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:sombras",
+        "prompt": "Um poste de 6 m projeta uma sombra de 4 m. No mesmo instante, uma árvore projeta uma sombra de 10 m. Qual é a altura da árvore, em m?",
+        "explanation": "6 ÷ 4 = h ÷ 10, então h = 15 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Emparelhe os lados correspondentes antes de escrever a proporção.",
+          "Confira cada etapa. 6 ÷ 4 = h ÷ 10, então h = 15 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Somou 2 m à sombra, a diferença entre altura e sombra do poste, como se essa diferença fosse sempre a mesma."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-2-4",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:perimetros-semelhantes",
+        "prompt": "Em dois polígonos semelhantes, a razão entre lados correspondentes é 3 : 4. A razão entre os perímetros é:",
+        "explanation": "O perímetro é uma soma de lados, então cresce na mesma razão que os lados.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Emparelhe os lados correspondentes antes de escrever a proporção.",
+          "Confira cada etapa. O perímetro é uma soma de lados, então cresce na mesma razão que os lados."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1 : 2", "3 : 4", "9 : 16"],
+        "answer": "3 : 4",
+        "misconceptions": {
+          "9 : 16": "9 : 16 é a razão entre as áreas. O perímetro é uma soma de lados, então cresce na mesma razão que os lados.",
+          "1 : 2": "1 : 2 não tem relação com 3 : 4; a razão dos perímetros é a mesma dos lados. O perímetro é uma soma de lados, então cresce na mesma razão que os lados."
+        }
+      },
+      {
+        "id": "semelhanca-2-5",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:perimetros-semelhantes",
+        "prompt": "Um triângulo tem lados 5 cm, 7 cm e 9 cm. Um triângulo semelhante a ele tem perímetro 63 cm. Qual é o maior lado desse triângulo, em cm?",
+        "explanation": "O perímetro original é 21; a razão é 63 ÷ 21 = 3; 9 × 3 = 27 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Emparelhe os lados correspondentes antes de escrever a proporção.",
+          "Confira cada etapa. O perímetro original é 21; a razão é 63 ÷ 21 = 3; 9 × 3 = 27 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 27,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 51,
+            "feedback": "Somou ao lado a diferença entre os perímetros."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-2-6",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:escala-como-semelhanca",
+        "prompt": "Uma planta de casa está na escala 1 : 50. Uma sala mede 8 cm por 6 cm na planta. As medidas reais são:",
+        "explanation": "8 × 50 = 400 cm = 4 m; 6 × 50 = 300 cm = 3 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Emparelhe os lados correspondentes antes de escrever a proporção.",
+          "Confira cada etapa. 8 × 50 = 400 cm = 4 m; 6 × 50 = 300 cm = 3 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4 m por 3 m", "8,5 m por 6,5 m", "400 m por 300 m"],
+        "answer": "4 m por 3 m",
+        "misconceptions": {
+          "400 m por 300 m": "Esqueceu de converter centímetros em metros. 8 × 50 = 400 cm = 4 m; 6 × 50 = 300 cm = 3 m.",
+          "8,5 m por 6,5 m": "Tratou 8 e 6 como metros e somou 50 cm, em vez de multiplicar por 50 e converter. 8 × 50 = 400 cm = 4 m; 6 × 50 = 300 cm = 3 m."
+        }
+      },
+      {
+        "id": "semelhanca-2-7",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:alturas-semelhantes",
+        "prompt": "Dois triângulos são semelhantes na razão 2 : 3. Se uma altura do menor mede 6 cm, a altura correspondente do maior mede quantos centímetros?",
+        "explanation": "Alturas correspondentes seguem a razão dos lados: 6 × 3 ÷ 2 = 9 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Emparelhe os lados correspondentes antes de escrever a proporção.",
+          "Confira cada etapa. Alturas correspondentes seguem a razão dos lados: 6 × 3 ÷ 2 = 9 cm."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Somou 1 cm, usando a diferença 3 − 2 em vez da razão."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-2-8",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:reducao",
+        "prompt": "Ao reduzir uma figura na razão 5 : 2, um lado que media 15 cm passa a medir:",
+        "explanation": "Reduzir na razão 5 : 2 multiplica por 2/5: 15 × 2 ÷ 5 = 6 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Emparelhe os lados correspondentes antes de escrever a proporção.",
+          "Confira cada etapa. Reduzir na razão 5 : 2 multiplica por 2/5: 15 × 2 ÷ 5 = 6 cm."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12 cm", "37,5 cm", "6 cm"],
+        "answer": "6 cm",
+        "misconceptions": {
+          "12 cm": "12 cm subtrai 3 cm, sem usar a razão. Reduzir na razão 5 : 2 multiplica por 2/5: 15 × 2 ÷ 5 = 6 cm.",
+          "37,5 cm": "37,5 cm amplia em vez de reduzir. Reduzir na razão 5 : 2 multiplica por 2/5: 15 × 2 ÷ 5 = 6 cm."
+        }
+      }
+    ]
+  },
+  {
+    "id": "semelhanca-3",
+    "version": 2,
+    "title": "Triângulos que se repetem",
+    "skillId": "semelhanca",
+    "objective": "Usar retas paralelas e o teorema de Tales para achar segmentos.",
+    "introduction": "Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande. Os segmentos que ela determina nos outros lados são proporcionais.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["semelhanca-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "semelhanca-3-1",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:tales",
+        "prompt": "Em um triângulo ABC, uma reta paralela a BC corta AB em D e AC em E. Se AD = 4, DB = 6 e AE = 6, quanto mede EC?",
+        "explanation": "AD ÷ DB = AE ÷ EC: 4 ÷ 6 = 6 ÷ EC, então EC = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande.",
+          "Confira cada etapa. AD ÷ DB = AE ÷ EC: 4 ÷ 6 = 6 ÷ EC, então EC = 9."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Somou 2 a AE, copiando a diferença DB − AD."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-3-2",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:tales",
+        "prompt": "Três retas paralelas cortam duas transversais. Em uma transversal, os segmentos medem 3 cm e 5 cm; na outra, o primeiro segmento mede 6 cm. Quanto mede o segundo segmento da outra transversal?",
+        "explanation": "Pelo teorema de Tales, 3 ÷ 5 = 6 ÷ x, então x = 10 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande.",
+          "Confira cada etapa. Pelo teorema de Tales, 3 ÷ 5 = 6 ÷ x, então x = 10 cm."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12 cm", "8 cm", "10 cm"],
+        "answer": "10 cm",
+        "misconceptions": {
+          "8 cm": "8 cm soma 2 cm, a diferença entre 3 e 5. Pelo teorema de Tales, 3 ÷ 5 = 6 ÷ x, então x = 10 cm.",
+          "12 cm": "12 cm dobra o 6 sem relação com 3 e 5. Pelo teorema de Tales, 3 ÷ 5 = 6 ÷ x, então x = 10 cm."
+        }
+      },
+      {
+        "id": "semelhanca-3-3",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:inclinacao-constante",
+        "prompt": "Uma rampa sobe 2 m a cada 5 m de distância horizontal. Uma pessoa está a 7,5 m do início da rampa, medidos na horizontal. A que altura ela está, em m?",
+        "explanation": "2 ÷ 5 = h ÷ 7,5, então h = 3 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande.",
+          "Confira cada etapa. 2 ÷ 5 = h ÷ 7,5, então h = 3 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4.5,
+            "feedback": "Subtraiu de 7,5 a diferença 5 − 2 = 3, em vez de usar a proporção da rampa."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-3-4",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:triangulo-dentro-de-triangulo",
+        "prompt": "No triângulo ABC, o segmento DE é paralelo a BC, com D em AB e E em AC. Se AD = 3, AB = 9 e BC = 12, quanto mede DE?",
+        "explanation": "DE ÷ BC = AD ÷ AB = 3 ÷ 9 = 1/3; DE = 12 ÷ 3 = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande.",
+          "Confira cada etapa. DE ÷ BC = AD ÷ AB = 3 ÷ 9 = 1/3; DE = 12 ÷ 3 = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "8", "4"],
+        "answer": "4",
+        "misconceptions": {
+          "6": "6 usa a razão 1/2, como se D fosse o ponto médio de AB. DE ÷ BC = AD ÷ AB = 3 ÷ 9 = 1/3; DE = 12 ÷ 3 = 4.",
+          "8": "8 usa DB ÷ AB = 6/9 em vez de AD ÷ AB. DE ÷ BC = AD ÷ AB = 3 ÷ 9 = 1/3; DE = 12 ÷ 3 = 4."
+        }
+      },
+      {
+        "id": "semelhanca-3-5",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:espelho-no-chao",
+        "prompt": "Um espelho está no chão horizontal a 3 m de uma pessoa cujos olhos estão a 1,6 m do chão. Ela vê nele o topo de um prédio vertical cuja base está a 30 m do espelho, no mesmo nível do chão. Qual é a altura do prédio, em m?",
+        "explanation": "Os dois triângulos são semelhantes: 1,6 ÷ 3 = h ÷ 30, então h = 16 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande.",
+          "Confira cada etapa. Os dois triângulos são semelhantes: 1,6 ÷ 3 = h ÷ 30, então h = 16 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 31.6,
+            "feedback": "Somou 1,6 à distância; a semelhança multiplica."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-3-6",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:base-media",
+        "prompt": "Em um triângulo, o segmento que liga os pontos médios de dois lados, em relação ao terceiro lado, é:",
+        "explanation": "O triângulo formado é semelhante ao original na razão 1 : 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande.",
+          "Confira cada etapa. O triângulo formado é semelhante ao original na razão 1 : 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Perpendicular e mede a metade dele",
+          "Paralelo e mede a metade dele",
+          "Paralelo e mede o mesmo que ele"
+        ],
+        "answer": "Paralelo e mede a metade dele",
+        "misconceptions": {
+          "Paralelo e mede o mesmo que ele": "Com razão 1 : 2, o segmento mede a metade, não o mesmo. O triângulo formado é semelhante ao original na razão 1 : 2.",
+          "Perpendicular e mede a metade dele": "O segmento é paralelo ao terceiro lado, não perpendicular. O triângulo formado é semelhante ao original na razão 1 : 2."
+        }
+      },
+      {
+        "id": "semelhanca-3-7",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:sombras",
+        "prompt": "Uma pessoa de 1,8 m está a 4 m de um poste de luz e sua sombra, projetada pela lâmpada no topo do poste, mede 2 m. Qual é a altura do poste, em m?",
+        "explanation": "Os triângulos são semelhantes: 1,8 ÷ 2 = h ÷ (4 + 2), então h = 1,8 × 3 = 5,4 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande.",
+          "Confira cada etapa. Os triângulos são semelhantes: 1,8 ÷ 2 = h ÷ (4 + 2), então h = 1,8 × 3 = 5,4 m."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5.4,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 3.6,
+            "feedback": "Usou só a distância até o poste, esquecendo a sombra na base do triângulo maior."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-3-8",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:triangulo-dentro-de-triangulo",
+        "prompt": "Em um triângulo ABC, DE é paralelo a BC e divide AB de modo que AD : DB = 1 : 2. Então DE : BC é:",
+        "explanation": "AD ÷ AB = 1 ÷ (1 + 2) = 1/3, e DE ÷ BC é igual a AD ÷ AB.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande.",
+          "Confira cada etapa. AD ÷ AB = 1 ÷ (1 + 2) = 1/3, e DE ÷ BC é igual a AD ÷ AB."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2 : 3", "1 : 2", "1 : 3"],
+        "answer": "1 : 3",
+        "misconceptions": {
+          "1 : 2": "1 : 2 compara AD com DB, não com AB inteiro. AD ÷ AB = 1 ÷ (1 + 2) = 1/3, e DE ÷ BC é igual a AD ÷ AB.",
+          "2 : 3": "2 : 3 é a razão DB : AB, do outro pedaço. AD ÷ AB = 1 ÷ (1 + 2) = 1/3, e DE ÷ BC é igual a AD ÷ AB."
+        }
+      },
+      {
+        "id": "semelhanca-3-9",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:metodo-organizado",
+        "prompt": "Organize um método para achar uma medida desconhecida em triângulos semelhantes.",
+        "explanation": "Primeiro justificamos a semelhança, depois emparelhamos os lados; só então escrevemos a proporção e conferimos o resultado no desenho.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Identificar os ângulos iguais que garantem a semelhança → Emparelhar os lados correspondentes dos dois triângulos → Escrever a proporção entre lados correspondentes → Resolver a proporção e conferir se a medida cabe na figura."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Emparelhar os lados correspondentes dos dois triângulos"
+          },
+          {
+            "id": "solve",
+            "label": "Escrever a proporção entre lados correspondentes"
+          },
+          {
+            "id": "verify",
+            "label": "Resolver a proporção e conferir se a medida cabe na figura"
+          },
+          {
+            "id": "understand",
+            "label": "Identificar os ângulos iguais que garantem a semelhança"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "semelhanca-3-10",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:argumentacao-1",
+        "prompt": "Explique por que dois quadrados quaisquer são sempre semelhantes, mas dois retângulos nem sempre são.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a razão constante entre lados correspondentes.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Todo quadrado tem quatro ângulos retos e quatro lados iguais, então a razão entre os lados de dois quadrados é a mesma para todos os pares de lados: eles têm a mesma forma. Em dois retângulos os ângulos também são retos, mas a razão entre largura e comprimento pode ser diferente: 2 por 3 e 2 por 5 não são semelhantes."
+      }
+    ]
+  },
+  {
+    "id": "semelhanca-4",
+    "version": 1,
+    "title": "Áreas de figuras semelhantes",
+    "skillId": "semelhanca",
+    "objective": "Relacionar razão de semelhança e razão entre áreas.",
+    "introduction": "Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções. Sempre pergunte se a razão pedida é de comprimento ou de área.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["semelhanca-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "semelhanca-4-1",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "Dobrando todos os lados de um quadrado, a área fica:",
+        "explanation": "Área = lado²; (2L)² = 4L².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções.",
+          "Confira cada etapa. Área = lado²; (2L)² = 4L²."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4 vezes maior", "2 vezes maior", "8 vezes maior"],
+        "answer": "4 vezes maior",
+        "misconceptions": {
+          "2 vezes maior": "A área cresce com o quadrado da razão, não com a razão. Área = lado²; (2L)² = 4L².",
+          "8 vezes maior": "8 seria o fator do volume de um cubo, que cresce em três direções. Área = lado²; (2L)² = 4L²."
+        }
+      },
+      {
+        "id": "semelhanca-4-2",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "Dois triângulos semelhantes têm razão de semelhança 3. Se a área do menor é 5 cm², qual é a área do maior, em cm²?",
+        "explanation": "A razão das áreas é 3² = 9; 5 × 9 = 45 cm².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções.",
+          "Confira cada etapa. A razão das áreas é 3² = 9; 5 × 9 = 45 cm²."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "Multiplicou pela razão dos lados, não pelo quadrado dela."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-4-3",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-em-escala",
+        "prompt": "Um mapa na escala 1 : 1.000 mostra um terreno com área de 4 cm². A área real do terreno é:",
+        "explanation": "1 cm vira 1.000 cm = 10 m; então 1 cm² vira 100 m²; 4 × 100 = 400 m².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções.",
+          "Confira cada etapa. 1 cm vira 1.000 cm = 10 m; então 1 cm² vira 100 m²; 4 × 100 = 400 m²."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4.000 m²", "40 m²", "400 m²"],
+        "answer": "400 m²",
+        "misconceptions": {
+          "40 m²": "40 m² usa o fator 10 na área; o fator 10 é nas dimensões, e na área ele vale 100. 1 cm vira 1.000 cm = 10 m; então 1 cm² vira 100 m²; 4 × 100 = 400 m².",
+          "4.000 m²": "4.000 m² multiplica a área por 1.000, a razão linear, e esquece a conversão de unidade. 1 cm vira 1.000 cm = 10 m; então 1 cm² vira 100 m²; 4 × 100 = 400 m²."
+        }
+      },
+      {
+        "id": "semelhanca-4-4",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "Duas pizzas redondas têm diâmetros 20 cm e 30 cm. A área da maior é quantas vezes a área da menor?",
+        "explanation": "A razão dos diâmetros é 1,5; a razão das áreas é 1,5² = 2,25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções.",
+          "Confira cada etapa. A razão dos diâmetros é 1,5; a razão das áreas é 1,5² = 2,25."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2.25,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 1.5,
+            "feedback": "Usou a razão dos diâmetros para a área."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-4-5",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:razao-a-partir-da-area",
+        "prompt": "Se a área de uma figura ampliada é 16 vezes a área da original, a razão de ampliação dos lados foi:",
+        "explanation": "k² = 16, então k = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções.",
+          "Confira cada etapa. k² = 16, então k = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "16", "8"],
+        "answer": "4",
+        "misconceptions": {
+          "8": "8 é a metade de 16, não sua raiz quadrada. k² = 16, então k = 4.",
+          "16": "16 é a razão das áreas, não dos lados. k² = 16, então k = 4."
+        }
+      },
+      {
+        "id": "semelhanca-4-6",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "Um triângulo tem área 18 cm². Um triângulo semelhante tem lados iguais a 2/3 dos lados originais. Qual é a área dele, em cm²?",
+        "explanation": "(2/3)² = 4/9; 18 × 4 ÷ 9 = 8 cm².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções.",
+          "Confira cada etapa. (2/3)² = 4/9; 18 × 4 ÷ 9 = 8 cm²."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Multiplicou por 2/3 em vez de por (2/3)²."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-4-7",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "Uma foto de 3 cm por 4 cm é ampliada para 15 cm por 20 cm. Quantas fotos do tamanho original cabem, em área, na ampliada?",
+        "explanation": "A razão linear é 5; a razão de áreas é 5² = 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções.",
+          "Confira cada etapa. A razão linear é 5; a razão de áreas é 5² = 25."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5", "25", "10"],
+        "answer": "25",
+        "misconceptions": {
+          "5": "5 é a razão dos lados. A razão linear é 5; a razão de áreas é 5² = 25.",
+          "10": "10 soma as razões dos dois lados em vez de multiplicá-las. A razão linear é 5; a razão de áreas é 5² = 25."
+        }
+      },
+      {
+        "id": "semelhanca-4-8",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "Dois hexágonos regulares têm lados 2 cm e 6 cm. A razão entre a área do maior e a do menor é:",
+        "explanation": "A razão dos lados é 3; a razão das áreas é 3² = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções.",
+          "Confira cada etapa. A razão dos lados é 3; a razão das áreas é 3² = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9 : 1", "6 : 1", "3 : 1"],
+        "answer": "9 : 1",
+        "misconceptions": {
+          "3 : 1": "3 : 1 é a razão dos lados e dos perímetros. A razão dos lados é 3; a razão das áreas é 3² = 9.",
+          "6 : 1": "6 : 1 é o dobro da razão dos lados, sem significado geométrico aqui. A razão dos lados é 3; a razão das áreas é 3² = 9."
+        }
+      },
+      {
+        "id": "semelhanca-4-9",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Áreas de figuras semelhantes”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "semelhanca-4-10",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:argumentacao-2",
+        "prompt": "Um colega diz que, ao dobrar os lados de um triângulo, a área também dobra. Mostre com um exemplo o que acontece de fato e explique.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a razão constante entre lados correspondentes.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Um triângulo retângulo de catetos 3 e 4 tem área 6. Dobrando os lados, os catetos viram 6 e 8 e a área vira 24, quatro vezes maior. A área cresce nas duas direções, então fica multiplicada pelo quadrado da razão, que é 2² = 4."
+      }
+    ]
+  },
+  {
+    "id": "semelhanca-5",
+    "version": 1,
+    "title": "Semelhança para argumentar",
+    "skillId": "semelhanca",
+    "objective": "Combinar critérios de semelhança, escalas e áreas em problemas de várias etapas.",
+    "introduction": "Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem). Depois escolha a razão certa: linear para comprimentos, ao quadrado para áreas.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["semelhanca-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "semelhanca-5-1",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:criterio-de-angulos",
+        "prompt": "Para garantir que dois triângulos são semelhantes, basta que:",
+        "explanation": "Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem).",
+          "Confira cada etapa. Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Dois ângulos de um sejam iguais a dois ângulos do outro",
+          "Os dois tenham a mesma área",
+          "Um lado de um seja proporcional a um lado do outro"
+        ],
+        "answer": "Dois ângulos de um sejam iguais a dois ângulos do outro",
+        "misconceptions": {
+          "Um lado de um seja proporcional a um lado do outro": "Um único par de lados não define a forma. Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma.",
+          "Os dois tenham a mesma área": "Áreas iguais não garantem forma igual. Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma."
+        }
+      },
+      {
+        "id": "semelhanca-5-2",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:altura-por-semelhanca",
+        "prompt": "Um triângulo retângulo tem catetos 6 e 8 e hipotenusa 10. Qual é a medida da altura relativa à hipotenusa?",
+        "explanation": "A área é 6 × 8 ÷ 2 = 24, e também 10 × h ÷ 2; então h = 4,8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem).",
+          "Confira cada etapa. A área é 6 × 8 ÷ 2 = 24, e também 10 × h ÷ 2; então h = 4,8."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4.8,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Fez a média dos catetos; a altura vem da área ou da semelhança dos triângulos formados."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-5-3",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:escala-como-semelhanca",
+        "prompt": "Um modelo de avião na escala 1 : 40 tem envergadura de 75 cm. A envergadura real é:",
+        "explanation": "75 × 40 = 3.000 cm = 30 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem).",
+          "Confira cada etapa. 75 × 40 = 3.000 cm = 30 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3 m", "300 m", "30 m"],
+        "answer": "30 m",
+        "misconceptions": {
+          "3 m": "3 m troca a unidade: 3.000 cm são 30 m. 75 × 40 = 3.000 cm = 30 m.",
+          "300 m": "300 m multiplica por 400. 75 × 40 = 3.000 cm = 30 m."
+        }
+      },
+      {
+        "id": "semelhanca-5-4",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:razao-a-partir-da-area",
+        "prompt": "Dois triângulos semelhantes têm áreas 20 cm² e 45 cm². Se um lado do menor mede 4 cm, quanto mede o lado correspondente do maior, em cm?",
+        "explanation": "A razão das áreas é 45 ÷ 20 = 9/4; a razão dos lados é 3/2; 4 × 3 ÷ 2 = 6 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem).",
+          "Confira cada etapa. A razão das áreas é 45 ÷ 20 = 9/4; a razão dos lados é 3/2; 4 × 3 ÷ 2 = 6 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Multiplicou o lado pela razão das áreas."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-5-5",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:escala-como-semelhanca",
+        "prompt": "Em uma fotografia, uma pessoa de 1,7 m aparece com 3,4 cm, e um prédio ao lado dela, à mesma distância da câmera, aparece com 30 cm. A altura do prédio é:",
+        "explanation": "1,7 m para 3,4 cm dá 0,5 m por centímetro; 30 × 0,5 = 15 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem).",
+          "Confira cada etapa. 1,7 m para 3,4 cm dá 0,5 m por centímetro; 30 × 0,5 = 15 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["51 m", "15 m", "1,5 m"],
+        "answer": "15 m",
+        "misconceptions": {
+          "51 m": "51 multiplica 30 por 1,7 sem dividir por 3,4. 1,7 m para 3,4 cm dá 0,5 m por centímetro; 30 × 0,5 = 15 m.",
+          "1,5 m": "1,5 m erra a unidade em 10 vezes. 1,7 m para 3,4 cm dá 0,5 m por centímetro; 30 × 0,5 = 15 m."
+        }
+      },
+      {
+        "id": "semelhanca-5-6",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:reducao",
+        "prompt": "Um retângulo de 12 cm por 18 cm é reduzido, mantendo a forma, para caber em uma moldura de 8 cm de largura. Qual é o comprimento reduzido, em cm?",
+        "explanation": "A razão é 8 ÷ 12 = 2/3; 18 × 2 ÷ 3 = 12 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem).",
+          "Confira cada etapa. A razão é 8 ÷ 12 = 2/3; 18 × 2 ÷ 3 = 12 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "Subtraiu 4 cm de cada lado em vez de usar a razão."
+          }
+        ]
+      },
+      {
+        "id": "semelhanca-5-7",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:corte-paralelo",
+        "prompt": "Um cone é cortado por um plano paralelo à base, na metade da altura. O raio do círculo do corte, em relação ao raio da base, é:",
+        "explanation": "O corte forma um triângulo semelhante ao da seção do cone, com razão 1 : 2; o raio também fica na metade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem).",
+          "Confira cada etapa. O corte forma um triângulo semelhante ao da seção do cone, com razão 1 : 2; o raio também fica na metade."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Igual", "Um quarto", "A metade"],
+        "answer": "A metade",
+        "misconceptions": {
+          "Um quarto": "Um quarto seria a razão das áreas dos círculos, não dos raios. O corte forma um triângulo semelhante ao da seção do cone, com razão 1 : 2; o raio também fica na metade.",
+          "Igual": "Se fosse igual, o sólido seria um cilindro, não um cone. O corte forma um triângulo semelhante ao da seção do cone, com razão 1 : 2; o raio também fica na metade."
+        }
+      },
+      {
+        "id": "semelhanca-5-8",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "Um triângulo tem lados 5, 12 e 13, e outro tem lados 10, 24 e 26. A razão entre as áreas, do menor para o maior, é:",
+        "explanation": "A razão de semelhança é 2, então as áreas ficam na razão 1 : 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem).",
+          "Confira cada etapa. A razão de semelhança é 2, então as áreas ficam na razão 1 : 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1 : 4", "1 : 2", "1 : 8"],
+        "answer": "1 : 4",
+        "misconceptions": {
+          "1 : 2": "1 : 2 é a razão dos lados. A razão de semelhança é 2, então as áreas ficam na razão 1 : 4.",
+          "1 : 8": "1 : 8 seria a razão de volumes de sólidos semelhantes. A razão de semelhança é 2, então as áreas ficam na razão 1 : 4."
+        }
+      },
+      {
+        "id": "semelhanca-5-9",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Semelhança para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "semelhanca-5-10",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:argumentacao-3",
+        "prompt": "Explique como a sombra de um objeto e a de uma pessoa, medidas no mesmo instante, permitem descobrir a altura do objeto, e diga que condição precisa valer.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a razão constante entre lados correspondentes.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O sol está tão longe que seus raios chegam paralelos; por isso a pessoa e sua sombra e o objeto e sua sombra formam triângulos com os mesmos ângulos, logo semelhantes. Então altura da pessoa ÷ sombra da pessoa = altura do objeto ÷ sombra do objeto. A condição é medir as duas sombras no mesmo instante e em chão plano."
+      }
+    ]
+  },
+  {
+    "id": "semelhanca-recuperacao-1",
+    "version": 1,
+    "title": "Semelhança e escala: novo encontro 1",
+    "skillId": "semelhanca",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "semelhanca-recuperacao-1-1",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:lado-correspondente",
+        "prompt": "Em dois triângulos semelhantes, um lado de 8 cm corresponde a 20 cm. A que comprimento corresponde um lado de 14 cm do menor? Responda em cm.",
+        "explanation": "O fator é 20/8 = 2,5; 14 × 2,5 = 35.",
+        "hints": [
+          "Localize os lados que ocupam posições correspondentes.",
+          "Use o mesmo fator de escala para todos os comprimentos.",
+          "O fator é 20/8 = 2,5; 14 × 2,5 = 35."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 35,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "semelhanca-recuperacao-1-2",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "Uma figura de área 28 cm² é ampliada com fator 3 nos comprimentos. Qual é a nova área em cm²?",
+        "explanation": "A área multiplica por 3² = 9; 28 × 9 = 252.",
+        "hints": [
+          "A escala de área envolve duas dimensões.",
+          "Eleve ao quadrado o fator de comprimento.",
+          "A área multiplica por 3² = 9; 28 × 9 = 252."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 252,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "semelhanca-recuperacao-1-3",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:sombras",
+        "prompt": "No mesmo instante, uma haste vertical de 1,8 m faz sombra de 1,2 m em terreno plano. Uma árvore vertical faz sombra de 7 m. Qual é sua altura em m?",
+        "explanation": "Altura/sombra = 1,5; a árvore mede 1,5 × 7 = 10,5 m.",
+        "hints": [
+          "Com os mesmos raios de sol e solo plano, altura e sombra mantêm a razão.",
+          "Compare altura/sombra nos dois objetos verticais.",
+          "Altura/sombra = 1,5; a árvore mede 1,5 × 7 = 10,5 m."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "semelhanca-recuperacao-2",
+    "version": 1,
+    "title": "Semelhança e escala: novo encontro 2",
+    "skillId": "semelhanca",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "semelhanca-recuperacao-2-1",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:lado-correspondente",
+        "prompt": "Uma foto de 15 por 21 cm é reduzida para que o lado de 21 cm fique com 14 cm. Qual será o outro lado em cm?",
+        "explanation": "O fator é 14/21 = 2/3; 15 × 2/3 = 10.",
+        "hints": [
+          "Localize os lados que ocupam posições correspondentes.",
+          "Use o mesmo fator de escala para todos os comprimentos.",
+          "O fator é 14/21 = 2/3; 15 × 2/3 = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "semelhanca-recuperacao-2-2",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:area-e-quadrado-da-razao",
+        "prompt": "As áreas de dois quadrados são 36 e 225 cm². Qual é a razão entre o lado maior e o menor?",
+        "explanation": "Os lados são 6 e 15; 15/6 = 2,5.",
+        "hints": [
+          "A escala de área envolve duas dimensões.",
+          "Extraia a raiz de cada área para achar os lados e divida o maior pelo menor.",
+          "Os lados são 6 e 15; 15/6 = 2,5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "semelhanca-recuperacao-2-3",
+        "skillId": "semelhanca",
+        "familyId": "semelhanca:learn:sombras",
+        "prompt": "Um poste de 9 m faz sombra de 6 m. Nas mesmas condições, qual é a sombra de uma haste vertical de 2 m, em m?",
+        "explanation": "A sombra é 6/9 da altura: 2 × 2/3 = 4/3 m.",
+        "hints": [
+          "Com os mesmos raios de sol e solo plano, altura e sombra mantêm a razão.",
+          "Compare altura/sombra nos dois objetos verticais.",
+          "A sombra é 6/9 da altura: 2 × 2/3 = 4/3 m."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1.3333333333333333,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

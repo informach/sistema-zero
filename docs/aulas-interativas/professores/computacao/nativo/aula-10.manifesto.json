@@ -1,0 +1,197 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-10",
+  "title": "O alcance de um teste",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No aplicativo de lembretes, ela informou a primeira dose, o intervalo e os dias, e o aplicativo criou sozinho a lista de seis alarmes que o relógio do celular vai tocar. Um programa produziu instruções para outro programa executar: isso se chama metaprogramação. Já um bilhete com 8 em 8 horas, colado na geladeira, é só um dado e não toca nada. A lista gerada também precisa ser conferida antes de se confiar nela. A atualização do celular do André está parada em 99 por cento há vinte minutos. Não dá para ter certeza de que travou: pode estar só demorando. Os sistemas usam um limite de tempo e interrompem o que passa dele, mas parar no limite não prova que o programa nunca terminaria. A ideia de um programa vigia, que descobriria sempre se outro travou, também não resolve: está provado que não existe um vigia que acerte para qualquer programa e qualquer entrada. O limite de tempo é uma escolha prática, não uma prova."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um programa pode produzir instruções para outro executar, e isso se chama metaprogramação: o aplicativo de lembretes da Débora criou a lista de alarmes que o relógio do celular toca. Um bilhete com um número é só um dado e não executa nada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Gere e execute a sequência de senhas 41, 42 e 43.",
+                "hints": [
+                  "Uma etiqueta com um número consegue emitir uma senha?",
+                  "Quantas senhas o pedido lista? Cada uma precisa de quê?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "gerar",
+                  "historia": "O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No celular, ela abriu o aplicativo de lembretes, informou o horário da primeira dose, o intervalo e os dias, e ele criou sozinho a lista de alarmes. Quem toca, depois, é o relógio do celular, seguindo essa lista. De 8 em 8 horas, por 2 dias, quantos alarmes o aplicativo precisa criar? Diga o número. Seis: três por dia, em dois dias. Repare que um programa produziu instruções para outro programa executar. Isso tem nome, metaprogramação: um programa cuja saída é um programa. Já um bilhete com 8 em 8 horas, colado na geladeira, é só um dado, e não toca nada. Por que conferir a lista de alarmes que o aplicativo criou, antes de confiar nela? Guarde essa ideia, porque daqui a pouco é você quem vai gerar as senhas da oficina.",
+                  "titulo": "Um programa que cria alarmes",
+                  "quadro": "O contador começa em 41. Cada comando EMITIR registra o valor atual e avança uma unidade. O gerador pode produzir uma etiqueta com um número ou um programa com comandos.",
+                  "grupos": [
+                    {
+                      "nome": "Saída",
+                      "opcoes": ["Etiqueta", "Programa"]
+                    },
+                    {
+                      "nome": "Comandos",
+                      "opcoes": ["2", "3", "4"]
+                    }
+                  ],
+                  "exemplo": [0, 0],
+                  "previsao": {
+                    "nome": "Qual será a próxima senha depois das três emissões?",
+                    "opcoes": ["43", "44", "45"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "gerar",
+                  "planos": [[1, 1]],
+                  "ajuste": "A etiqueta saiu, e nenhuma senha foi emitida. O que consegue executar uma emissão?",
+                  "tente": "O programa está certo. Quantas senhas saíram, e quantas o pedido lista?",
+                  "explanation": "O gerador produziu três comandos. A execução emitiu 41, 42 e 43 sem repetir."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Parar num limite de tempo não prova que um programa nunca terminaria: a atualização do celular do André, parada em 99 por cento, podia estar só demorando. E não existe um vigia que decida sempre, para qualquer programa e qualquer entrada, se ele vai terminar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conclua o lote e interprete o limite da primeira tentativa.",
+                "hints": [
+                  "Quantos pedidos faltavam quando o teste parou?",
+                  "O que esta execução mostra sobre outros programas, com outras entradas?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "parada",
+                  "historia": "O celular do André está atualizando o sistema, e a barra parou em 99 por cento há vinte minutos. Dá para ter certeza de que travou? Pense e responda. Não dá. Pode estar só demorando. Por isso os sistemas usam um limite de tempo: passou do limite, interrompem. Mas parar no limite não prova que o programa nunca terminaria. “Põe um programa para vigiar o outro e avisar se travou!” Muita gente já pensou nisso, Zappy. Só que está provado que não existe um vigia que acerte sempre, para qualquer programa e qualquer entrada. Esse é um limite da computação, e não falta de esforço. Então, por que os sistemas usam um limite de tempo, mesmo sabendo que ele pode cortar um programa que ia terminar? Agora é a sua vez: gere as senhas da oficina e, depois, interprete um teste que parou no limite.",
+                  "titulo": "Travou ou está demorando?",
+                  "quadro": "A tarefa executa um pedido por passo. Restam seis pedidos. A primeira tentativa parou ao atingir o limite de cinco passos.",
+                  "grupos": [
+                    {
+                      "nome": "Novo limite",
+                      "opcoes": ["5 passos", "6 passos"]
+                    },
+                    {
+                      "nome": "Primeiro teste",
+                      "opcoes": ["Tempo insuficiente", "Repetição infinita comprovada"]
+                    },
+                    {
+                      "nome": "Alcance",
+                      "opcoes": ["Vale para qualquer programa", "Vale para este lote"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "parada",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O lote parou com um pedido na fila. Quantos passos ele precisa ao todo?",
+                  "tente": "O lote terminou, bom avanço. Releia as conclusões: o que a primeira parada prova, e sobre quais programas?",
+                  "explanation": "Com seis passos, o lote terminou. Interromper cedo não prova repetição infinita."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com turmas de 5 a 10 anos, quando um teste acabar antes do fim, porque o tempo ou a folha acabaram, peça que a turma diga o que viu até ali. O erro comum é transformar o fim da tentativa numa certeza, como ele nunca vai parar. Pergunte até onde o teste chegou e o que ainda falta testar. A evidência é a criança que fala do tamanho do teste e propõe continuar. No terceiro ano, isso trabalha a EF03CO02: repetições que dependem de uma condição.\n\nCom turmas de 11 a 17 anos, quando a turma criar algo que produz instruções, como um gerador de tabelas ou de desafios, peça o gerador, e não só o resultado. O erro comum é entregar a lista pronta, que pode ter sido feita à mão. Peça que a dupla rode o gerador com outra entrada e confira a saída. A evidência são as instruções testadas com um valor inicial diferente. No Ensino Médio, isso trabalha a EM13CO04: algoritmos que são entrada ou saída de outros algoritmos."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "O alcance de um teste",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": [
+          "O que o teste observou de fato, e o que seria um palpite sobre o que não foi observado?"
+        ],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de oitavo ano, o simulador interrompe todo programa que passa de cinco segundos. O programa de uma dupla, que ordena quinhentos nomes, é interrompido, e a dupla escreve no relatório que o programa trava.\",\"scene\":\"\",\"items\":[[\"Aceitar a conclusão, porque o simulador interrompeu.\",\"Uma interrupção de fora vira, sem prova, uma propriedade do programa.\",\"\"],[\"Pôr em votação se o programa terminaria com mais tempo.\",\"A opinião da turma não produz nenhum registro novo.\",\"\"],[\"Pedir que a dupla teste com listas menores e registre até onde cada execução chegou.\",\"A dupla vê o programa terminar com cinquenta e com cem nomes e limita a conclusão ao que testou.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "O que a dupla pode afirmar no relatório sobre a lista de quinhentos nomes?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Que funciona, porque terminou com cem nomes."
+            },
+            {
+              "id": "b",
+              "label": "Que não terminou em cinco segundos."
+            },
+            {
+              "id": "c",
+              "label": "Que entrou numa repetição que nunca termina."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "O limite de tempo descreve a janela observada; não prova que o programa travaria nem que terminaria."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, usem um envelope por comando: uma dupla executa, outra marca a última ação observada antes de o tempo acabar, e a turma continua depois. Com os maiores, escrevam a regra de uma sequência e peçam que outra dupla a execute com outro valor inicial.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Automação com teste",
+      "objective": "Gerar uma rotina de emissão de senhas, inspecionar a execução e distinguir limites de um teste.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · O alcance de um teste",
+      "objective": "Com os menores, usem um envelope por comando: uma dupla executa, outra marca a última ação observada antes de o tempo acabar, e a turma continua depois. Com os maiores, escrevam a regra de uma sequência e peçam que outra dupla a execute com outro valor inicial.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

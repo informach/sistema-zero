@@ -1,16 +1,20 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { LugarDoPainel } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
-import { lazy, Suspense, useId, useRef } from 'react'
+import { lazy, Suspense, useId, useRef, useState } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { useShallow } from 'zustand/react/shallow'
 import { ErrorBoundary } from '#ui'
 import type { EditableStudioProject as Project } from '../../core/editableProject'
 import { useProjectStore } from '../../state/projectStore'
-import { useUIStore } from '../../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { StudioLayoutProvider, useStudioWidth } from '../../studio/layoutContext'
 import { LegacyAIEntryPoints } from '../../studio/legacy-ai'
+import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { StudioSheetProvider } from '../../studio/sheet-context'
 import { DrawingSyncWatcher } from '../assets/DrawingSyncWatcher'
+import { SpeechRecorderDialog } from '../assets/SpeechRecorderDialog'
 import { useAssetsPanelWiring } from '../assets/useAssetsPanel'
 import { ZappyPanelBoundary } from '../tutor/ZappyPanelBoundary'
 import { BottomPanel } from './BottomPanel'
@@ -18,7 +22,10 @@ import { useVisibleBottomTabs } from './bottomTabs'
 import { ClassicDock } from './ClassicDock'
 import { ConvertLegacyPrompt } from './ConvertLegacyPrompt'
 import { SectionErrorFallback } from './ErrorViews'
+import { FaiscaTabletNotice } from './FaiscaTabletNotice'
 import { FirstStepsTour } from './FirstStepsTour'
+import { StudioFrameFooter } from './frame/StudioFrameFooter'
+import { useStudioFrame } from './frame/useStudioFrame'
 import { proLayoutTier } from './layoutBreakpoints'
 import { ModeArea } from './ModeArea'
 import { NarrowLayout } from './NarrowLayout'
@@ -49,6 +56,7 @@ export function Shell({
   canToggleTheme,
   onRenderError,
 }: ShellProps): JSX.Element {
+  const presentation = useCreatorPresentation()
   const { hasProject, projectId, projectMode, isPro } = useProjectStore(
     useShallow((s) => ({
       hasProject: Boolean(s.project),
@@ -63,6 +71,12 @@ export function Shell({
   // A fiação da janela dos materiais mora num lugar só (ver `useAssetsPanelWiring`).
   const assetsPanel = useAssetsPanelWiring()
   const config = useStudioConfig()
+  // A moldura do Família (17/12/2026): o rodapé com as vistas e "Testar jogo". `null` fora dela.
+  const frame = useStudioFrame()
+  // O gravador das falas da Cena Viva (só com a autorização dos responsáveis).
+  const speechRecorder = useUIStore((s) => s.speechRecorder)
+  const recordedSpeech = useStudioRecordedSpeech()
+  const uiApi = useUIStoreApi()
   // A barra inferior (wide) só existe quando há ALGUMA aba inferior visível — as
   // features do host cruzadas com o contexto de modo e com as preferências de
   // mostrar/esconder do aluno. Some por completo quando o aluno esconde tudo.
@@ -81,6 +95,13 @@ export function Shell({
   // tiers de layout (isNarrow/isCompact) para a Topbar e o branch wide/narrow.
   const rootRef = useRef<HTMLDivElement>(null)
   const layout = useStudioWidth(rootRef)
+  // "Mais opções" (`BarraDaFaixa`) e a ajuda da plataforma abrem aqui, no lugar do jogo.
+  const [lugarDoPainel, setLugarDoPainel] = useState<HTMLElement | null>(null)
+  const painelAoLado = (
+    <div ref={setLugarDoPainel} className="sz-lugar-do-painel">
+      <LugarDoPainel />
+    </div>
+  )
 
   if (!hasProject) return <div />
 
@@ -90,7 +111,13 @@ export function Shell({
           sempre montado: trocar de tamanho só troca o valor, nada remonta (regra 12). */}
       <StudioSheetProvider value={isPro && proLayoutTier(layout.width) === 'phone'}>
         <LegacyAIEntryPoints />
-        <div ref={rootRef} className="relative flex h-full flex-col bg-sz-bg text-sz-fg">
+        <div
+          data-creator-reduced-motion={presentation?.supports.reducedMotion || undefined}
+          ref={rootRef}
+          className="relative flex h-full flex-col bg-sz-bg text-sz-fg"
+          // Só com a moldura: no estreito o cabeçalho marinho quebra linha (`studio.css`).
+          data-sz-frame={frame ? (layout.isNarrow ? 'narrow' : 'wide') : undefined}
+        >
           {/* Só monta o layout DEPOIS de medir a largura. `width` começa em 0 (que
             cai no branch wide); pintar o wide e trocar para o narrow no frame
             seguinte REMONTARIA os editores pesados (Blockly/Monaco) e abria
@@ -100,10 +127,17 @@ export function Shell({
             Studio só ganhar tamanho depois (ex.: montado oculto). */}
           {layout.width > 0 && (
             <>
+              {speechRecorder && recordedSpeech ? (
+                <SpeechRecorderDialog
+                  onClose={() => uiApi.setState({ speechRecorder: null })}
+                  onSaved={speechRecorder.onSaved}
+                />
+              ) : null}
               <Topbar
                 onExit={onExit}
                 onPromoteToPro={onPromoteToPro}
                 canToggleTheme={canToggleTheme}
+                lugarDoPainel={lugarDoPainel}
               />
               {isPro ? (
                 <ProTutorDockContext.Provider
@@ -121,16 +155,28 @@ export function Shell({
                   </main>
                 </ProTutorDockContext.Provider>
               ) : layout.isNarrow ? (
-                <NarrowLayout projectMode={projectMode} projectId={projectId} />
+                <NarrowLayout
+                  projectMode={projectMode}
+                  projectId={projectId}
+                  aoLado={
+                    <>
+                      {config.faisca ? <FaiscaTabletNotice /> : null}
+                      {painelAoLado}
+                    </>
+                  }
+                />
               ) : classicDock ? (
-                <main className="flex min-h-0 flex-1 flex-col">
+                <main className="relative flex min-h-0 flex-1 flex-col">
                   <div key={projectId} className="min-h-0 w-full flex-1">
                     <ModeArea projectMode={projectMode} projectId={projectId} />
                   </div>
+                  {/* Some sozinha onde não tem aba (Faísca e, nos blocos, Explorador). */}
                   <ClassicDock />
+                  {painelAoLado}
                 </main>
               ) : (
-                <main className="flex min-h-0 flex-1 flex-col">
+                <main className="relative flex min-h-0 flex-1 flex-col">
+                  {painelAoLado}
                   <PanelGroup
                     direction="vertical"
                     className="h-full w-full"
@@ -161,6 +207,7 @@ export function Shell({
                   </PanelGroup>
                 </main>
               )}
+              {frame ? <StudioFrameFooter frame={frame} /> : null}
               {showExtensions && config.extensions && (
                 <ErrorBoundary
                   label="extensões"
@@ -197,7 +244,10 @@ export function Shell({
               {/* ⚠️ O tutor vai SEMPRE embrulhado: um erro do Zappy não pode
                 derrubar o Estúdio (ver ZappyPanelBoundary.tsx). */}
               {!isPro && (
-                <ZappyPanelBoundary onError={(error) => onRenderError?.('zappy', error)} />
+                <ZappyPanelBoundary
+                  lugar={lugarDoPainel}
+                  onError={(error) => onRenderError?.('zappy', error)}
+                />
               )}
             </>
           )}

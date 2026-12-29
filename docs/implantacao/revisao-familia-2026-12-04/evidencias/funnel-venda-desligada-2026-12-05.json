@@ -1,0 +1,12 @@
+{
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "serviceId": "a617f2d2-6a58-46a2-8669-2eaf192712f0",
+  "deploymentId": "5b7dc4dc-ca1a-40a2-b092-5679e47dc607",
+  "sourceSha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+  "checkedAt": "2026-12-05T17:10:13.727Z",
+  "runtimeIdentityVerified": true,
+  "familyCommerceEnabled": false,
+  "flagConfigured": false,
+  "operation": "read-only runtime environment check; no variable update, payment or message"
+}

@@ -7,7 +7,7 @@ const result = await Bun.build({
   entrypoints: [
     audience === 'kids'
       ? resolve(import.meta.dir, 'fixtures/lesson-parity.tsx')
-      : resolve(import.meta.dir, '../../../community/tests/e2e/fixtures/lesson-parity.tsx'),
+      : resolve(import.meta.dir, '../../../familia/tests/e2e/fixtures/lesson-parity.tsx'),
   ],
   outdir: resolve(output),
   target: 'browser',

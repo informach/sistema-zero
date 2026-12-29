@@ -3,6 +3,7 @@ import type { createPintaLessonDraftCommit } from './pinta-lesson-draft'
 import 'server-only'
 import {
   CONTENT_FINGERPRINT_PATTERN,
+  CREATION_UPLOAD_URL_TTL_SECONDS,
   creationPartStorageKey,
   creationStorageKey,
   PINTA_INVENTORY_READER_VERSION,
@@ -10,12 +11,16 @@ import {
   PINTA_PALETTE_LIBRARY_KIND,
   pintaInventoryFloorConfirmed,
 } from '@sistemazero/core/creations'
+import type { CurrentOwnedLessonRequest } from '@sistemazero/core/creations/current-owned-lesson'
 import {
   PINTA_PALETTE_WRITE_PROTOCOL,
   PintaPaletteBaseSchema,
   PintaPaletteCommitCapabilitySchema,
 } from '@sistemazero/core/creations/pinta-palette-writer'
 import { isStudioSealedStorageReader } from '@sistemazero/core/creations/studio-sealed-storage'
+import { awaitWithSignal } from '@sistemazero/core/http'
+import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
+import { readSceneDocument } from '@sistemazero/molda/scene-document'
 import { isDocumentRecord, ProjectDocumentError } from '@sistemazero/studio/project-document'
 import { validateEditableStudioCreationSnapshot } from '@sistemazero/studio/project-validation'
 import { after, NextResponse } from 'next/server'
@@ -27,6 +32,11 @@ import {
   StudioStorageDownloadError,
   signCreationDownload,
 } from '../server/creation-download'
+import { creationSourceRetryHeaders, upstreamRetryAfter } from '../server/creation-source-migrating'
+import {
+  CurrentOwnedLessonClientError,
+  CurrentOwnedLessonUnavailableError,
+} from '../server/current-owned-lesson-creations-client'
 import { mediaErrorResponse } from '../server/media'
 import {
   r2DeleteObjectsUgc,
@@ -37,6 +47,7 @@ import {
   r2ReadCreationJson,
 } from '../server/r2'
 import type { SessionModule } from '../server/session'
+import type { CurrentOwnedLessonAccess } from './current-owned-lesson-creations'
 import { type createPintaPaletteWrites, isPaletteDownloadKey } from './pinta-palette-writes'
 
 export type CreationsRoutes = ReturnType<typeof createCreationsRoutes>
@@ -55,7 +66,7 @@ interface CreationsStorage {
 export { CREATION_BLOB_CONTENT_TYPE }
 
 /** TTL curto do PUT (o upload de 40 MB numa conexão ruim cabe em 10 min). */
-const PUT_TTL_SECONDS = 600
+const PUT_TTL_SECONDS = CREATION_UPLOAD_URL_TTL_SECONDS
 /**
  * Tetos do members (`CREATION_LIMITS`). Nome e kind são CORTADOS aqui, não recusados: o
  * Estúdio aceita nomes de até 200 caracteres, e recusar com 400 deixava o jogo sem
@@ -77,6 +88,9 @@ const PartHash = z.string().regex(/^[a-f0-9]{64}$/)
  */
 const Tool = z.enum(['studio', 'pinta', 'molda', 'lesson-studio', 'lesson-pinta', 'lesson-molda'])
 type ToolName = z.infer<typeof Tool>
+type OwnedLessonTool = CurrentOwnedLessonRequest<'download'>['input']['tool']
+const isOwnedLessonTool = (tool: string): tool is OwnedLessonTool =>
+  tool === 'lesson-studio' || tool === 'lesson-pinta' || tool === 'lesson-molda'
 /** O documento é um projeto do Estúdio (conferido no commit): o livre e o da aula. */
 const isStudioFormat = (tool: ToolName) => tool === 'studio' || tool === 'lesson-studio'
 /** Charset seguro: vira segmento da chave no R2 (nunca `/`, `:`, `..`). */
@@ -157,15 +171,19 @@ const invalid = () =>
 /**
  * Repassa a resposta do members. Um 200 SEM corpo (não deveria acontecer) vira 502 em vez
  * de `{ok:true}`: o cliente lê campos desse corpo, e um `{ok:true}` no lugar de um ticket
- * virava `fetch(undefined)` → "sem internet" eterno no selo.
+ * virava `fetch(undefined)` → "sem internet" eterno no selo. O 503 da fonte pausada (virada, lote
+ * V1) leva o `retry-after` do members, para o cliente esperar com o trabalho na fila.
  */
-const response = (status: number, body: unknown) =>
+const response = (status: number, body: unknown, retryAfter?: string) =>
   body === undefined || body === null
     ? NextResponse.json(
         { error: { code: 'UPSTREAM_EMPTY', message: 'Resposta vazia do serviço' } },
         { status: status === 200 ? 502 : status },
       )
-    : NextResponse.json(body, { status })
+    : NextResponse.json(body, {
+        status,
+        headers: creationSourceRetryHeaders({ status, body, retryAfter }),
+      })
 
 function responseErrorCode(body: unknown): string | null {
   if (!body || typeof body !== 'object' || !('error' in body)) return null
@@ -213,10 +231,18 @@ function deferWithNextAfter(task: () => Promise<void>): void {
 }
 
 export function createCreationsRoutes(deps: {
-  members: MembersClient
-  session: SessionModule
+  members: Pick<
+    MembersClient,
+    | 'listCreations'
+    | 'reserveCreationUpload'
+    | 'commitCreationUpload'
+    | 'getCreationDownload'
+    | 'deleteCreation'
+  >
+  session: Pick<SessionModule, 'getSession' | 'audience'>
   palette?: ReturnType<typeof createPintaPaletteWrites>
   pintaLessonDraftCommit?: ReturnType<typeof createPintaLessonDraftCommit>
+  currentOwnedLesson?: CurrentOwnedLessonAccess
   storage?: CreationsStorage
   /** Só testes: onde o apagar no R2 é agendado (default: `after()` do Next, com fallback). */
   defer?: (task: () => Promise<void>) => void
@@ -231,6 +257,11 @@ export function createCreationsRoutes(deps: {
     headObject: r2HeadObjectUgc,
   }
   const { members, session } = deps
+  const ownedLesson = async (request: Request, tool: ToolName) => {
+    if (session.audience !== 'adult' || !isOwnedLessonTool(tool)) return null
+    if (!deps.currentOwnedLesson) throw new CurrentOwnedLessonUnavailableError()
+    return { ...(await deps.currentOwnedLesson(request)), tool }
+  }
   const deleteQuietly = (key: string, what: string) =>
     deferCleanup(async () => {
       try {
@@ -240,14 +271,18 @@ export function createCreationsRoutes(deps: {
       }
     })
   /** Vários objetos soltos de uma vez (manifesto anterior + partes), best-effort e depois da resposta. */
-  const deleteManyQuietly = (keys: readonly string[], what: string) => {
+  const deleteManyQuietly = (keys: readonly string[], what: string, privateLesson = false) => {
     if (keys.length === 0) return
     deferCleanup(async () => {
       try {
         if (storage.deleteObjects) await storage.deleteObjects(keys)
         else for (const key of keys) await storage.deleteObject(key)
       } catch (error) {
-        console.warn(`[creations] não apagou ${what} no R2`, { keys, error })
+        if (privateLesson)
+          console.warn('[creations] limpeza do rascunho indisponível', {
+            code: 'LESSON_CLEANUP_UNAVAILABLE',
+          })
+        else console.warn(`[creations] não apagou ${what} no R2`, { keys, error })
       }
     })
   }
@@ -299,6 +334,7 @@ export function createCreationsRoutes(deps: {
     itemId: string
   }): Promise<NextResponse | null> {
     if (session.audience !== 'adult') return null
+    if (isOwnedLessonTool(item.tool)) return null
     const probe = await members.listCreations(paletteItem(item) ? 'studio' : item.tool, {
       limit: 1,
     })
@@ -338,6 +374,11 @@ export function createCreationsRoutes(deps: {
       if (!tool.success) return invalid()
       const parsed = ListQuery.safeParse(Object.fromEntries(new URL(req.url).searchParams))
       if (!parsed.success) return invalid()
+      const native = await ownedLesson(req, tool.data)
+      if (native) {
+        const read = await native.client.list({ ...parsed.data, tool: native.tool })
+        return response(200, read.value)
+      }
       const { status, body } = await members.listCreations(tool.data, parsed.data)
       if (session.audience === 'adult' && status === 200 && body?.audience !== 'adult') {
         return NextResponse.json(
@@ -397,10 +438,17 @@ export function createCreationsRoutes(deps: {
           requestedReader > (item.tool === 'lesson-pinta' ? 8 : PINTA_INVENTORY_READER_VERSION))
       )
         return invalid()
-      const reserved = await members.reserveCreationUpload(item.tool, item.itemId, parsed.data)
-      if (reserved.status !== 200 || !reserved.body) return response(reserved.status, reserved.body)
+      const native = await ownedLesson(req, item.tool)
+      const currentReservation = native
+        ? await native.client.reserve({ ...parsed.data, tool: native.tool, itemId: item.itemId })
+        : null
+      const reserved = currentReservation
+        ? { status: 200, body: currentReservation.value }
+        : await members.reserveCreationUpload(item.tool, item.itemId, parsed.data)
+      if (reserved.status !== 200 || !reserved.body)
+        return response(reserved.status, reserved.body, upstreamRetryAfter(reserved))
       if (session.audience === 'adult') {
-        const user = await session.getSession()
+        const user = native?.user ?? (await session.getSession())
         if (
           !user ||
           reserved.body.storageKey !==
@@ -473,7 +521,13 @@ export function createCreationsRoutes(deps: {
         )
       }
       try {
-        const uploadUrl = await storage.presignPut({
+        const presignPut: CreationsStorage['presignPut'] = async (options) => {
+          currentReservation?.assertCurrent()
+          const url = await storage.presignPut(options)
+          currentReservation?.assertCurrent()
+          return url
+        }
+        const uploadUrl = await presignPut({
           key: reserved.body.storageKey,
           contentType: CREATION_BLOB_CONTENT_TYPE,
           contentLength: reserved.body.bytes,
@@ -484,7 +538,7 @@ export function createCreationsRoutes(deps: {
           (reserved.body.parts ?? []).map(async (part) => ({
             hash: part.hash,
             bytes: part.bytes,
-            uploadUrl: await storage.presignPut({
+            uploadUrl: await presignPut({
               key: part.storageKey,
               contentType: CREATION_BLOB_CONTENT_TYPE,
               contentLength: part.bytes,
@@ -492,7 +546,8 @@ export function createCreationsRoutes(deps: {
             }),
           })),
         )
-        return NextResponse.json({
+        currentReservation?.assertCurrent()
+        const result = NextResponse.json({
           revision: reserved.body.revision,
           formatVersion: confirmedFormat,
           ...(nativeLesson ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL } : {}),
@@ -506,7 +561,10 @@ export function createCreationsRoutes(deps: {
           headers: { 'content-type': CREATION_BLOB_CONTENT_TYPE },
           parts,
         })
+        currentReservation?.assertCurrent()
+        return result
       } catch (error) {
+        if (native) throw error
         return mediaErrorResponse(error)
       }
     },
@@ -543,17 +601,38 @@ export function createCreationsRoutes(deps: {
         )
           return invalid()
         return deps.pintaLessonDraftCommit(req, item.itemId, parsed.data.revision, (keys) =>
-          deleteManyQuietly(keys, 'o temporário e a revisão anterior da aula'),
+          deleteManyQuietly(
+            keys,
+            'o temporário e a revisão anterior da aula',
+            session.audience === 'adult',
+          ),
         )
       }
+      const native = await ownedLesson(req, item.tool)
+      const preparation = native
+        ? await native.client.confirmPrepare({
+            tool: native.tool,
+            itemId: item.itemId,
+            revision: parsed.data.revision,
+          })
+        : null
+      const prepared = preparation?.value
+      if (native?.tool === 'lesson-pinta' && prepared?.formatVersion === 8)
+        throw new CurrentOwnedLessonClientError(409, 'PINTA_LESSON_STORAGE_PROTOCOL_REQUIRED')
+      // This short receipt admits reading the accepted pending files, not a later write.
+      preparation?.assertCurrent()
+      const byteSignal = AbortSignal.any([req.signal, AbortSignal.timeout(50_000)])
       // PARTES que o cliente diz ter enviado: HEAD best-effort no R2 ANTES do members — um 404
       // definitivo é bug de cliente (ou a corrida residual do GC) e vira 409 retriável, sem
       // promover uma revisão que aponta para partes inexistentes. Erro de HEAD ≠ 404 segue.
       const uploaded = parsed.data.uploadedParts ?? []
+      const headObject = storage.headObject
       let verifiedPartHashes: string[] | undefined
       let verifiedFormatVersion: number | undefined
-      if (uploaded.length > 0 && storage.headObject) {
-        const user = await session.getSession()
+      if (native && uploaded.length > 0 && !headObject)
+        throw new CurrentOwnedLessonUnavailableError()
+      if (uploaded.length > 0 && headObject && !prepared?.accepted) {
+        const user = native?.user ?? (await session.getSession())
         if (user) {
           const missing: string[] = []
           for (let i = 0; i < uploaded.length; i += HEAD_CONCURRENCY) {
@@ -562,9 +641,18 @@ export function createCreationsRoutes(deps: {
             // conteúdo e pela revisão em que a parte subiu — as `uploadedParts` são as que
             // subiram NESTA reserva, logo com esta revisão.
             const results = await Promise.all(
-              slice.map((hash) =>
-                storage
-                  .headObject?.(
+              slice.map(async (hash) => {
+                if (
+                  prepared &&
+                  !prepared.parts.some(
+                    (part) => part.hash === hash && part.rev === parsed.data.revision,
+                  )
+                )
+                  throw new CurrentOwnedLessonClientError(409, 'CREATION_PART_MISSING', {
+                    hashes: [hash],
+                  })
+                const read = () =>
+                  headObject(
                     creationPartStorageKey(
                       user.id,
                       item.tool,
@@ -574,18 +662,20 @@ export function createCreationsRoutes(deps: {
                       session.audience,
                     ),
                   )
-                  .catch(() => null),
-              ),
+                if (native) return awaitWithSignal(read, byteSignal)
+                return read()?.catch(() => null)
+              }),
             )
             results.forEach((found, index) => {
               if (found === false) missing.push(slice[index] as string)
             })
           }
           if (missing.length > 0) {
-            console.warn('[creations] commit com partes que não estão no R2', {
-              itemId: item.itemId,
-              missing,
-            })
+            if (!native)
+              console.warn('[creations] commit com partes que não estão no R2', {
+                itemId: item.itemId,
+                missing,
+              })
             return NextResponse.json(
               {
                 error: {
@@ -599,24 +689,27 @@ export function createCreationsRoutes(deps: {
           }
         }
       }
-      if (isStudioFormat(item.tool)) {
-        const user = await session.getSession()
+      if (isStudioFormat(item.tool) && !prepared?.accepted) {
+        const user = native?.user ?? (await session.getSession())
         if (!user) return NextResponse.json({ error: { code: 'UNAUTHORIZED' } }, { status: 401 })
         try {
-          const document = await storage.readJson(
+          const storageKey =
+            prepared?.storageKey ??
             creationStorageKey(
               user.id,
               item.tool,
               item.itemId,
               parsed.data.revision,
               session.audience,
-            ),
-          )
+            )
+          const document = native
+            ? await awaitWithSignal(() => storage.readJson(storageKey), byteSignal)
+            : await storage.readJson(storageKey)
           const project = await validateEditableStudioCreationSnapshot(document, item.itemId)
           verifiedFormatVersion = project.formatVersion
           verifiedPartHashes =
             isDocumentRecord(document) && 'format' in document && Array.isArray(document.assets)
-              ? (document.assets as string[])
+              ? z.array(z.string()).parse(document.assets)
               : []
         } catch (error) {
           if (error instanceof ProjectDocumentError)
@@ -624,14 +717,41 @@ export function createCreationsRoutes(deps: {
               { error: { code: 'CREATION_DOCUMENT_INVALID', message: error.message } },
               { status: 409 },
             )
+          if (native) throw error
           return mediaErrorResponse(error)
         }
       }
-      const { status, body } = await members.commitCreationUpload(item.tool, item.itemId, {
+      if (native?.tool === 'lesson-molda' && prepared && !prepared.accepted) {
+        const document = await awaitWithSignal(
+          () => storage.readJson(prepared.storageKey),
+          byteSignal,
+        )
+        const read = readSceneDocument(document)
+        // 2 a 6 (17/12/2026, 6 desde o Visionário): a página declara a geração do documento com o piso do passo
+        // publicado; o documento nunca é de uma geração acima da declarada.
+        const lida = (document as { formatVersion?: unknown } | null)?.formatVersion
+        if (
+          read.status !== 'valid' ||
+          !Number.isSafeInteger(prepared.formatVersion) ||
+          prepared.formatVersion < 2 ||
+          prepared.formatVersion > MOLDA_MAX_READ_VERSION ||
+          typeof lida !== 'number' ||
+          lida > prepared.formatVersion
+        )
+          throw new CurrentOwnedLessonClientError(409, 'CREATION_DOCUMENT_INVALID')
+      }
+      const confirmation = {
         ...parsed.data,
         ...(verifiedPartHashes ? { verifiedPartHashes } : {}),
         ...(verifiedFormatVersion !== undefined ? { verifiedFormatVersion } : {}),
-      })
+      }
+      const currentCommit = native
+        ? await native.client.confirm({ ...confirmation, tool: native.tool, itemId: item.itemId })
+        : null
+      const committed = currentCommit
+        ? { status: 200, body: currentCommit.value }
+        : await members.commitCreationUpload(item.tool, item.itemId, confirmation)
+      const { status, body } = committed
       const code = responseErrorCode(body)
       if (status === 200 && body) {
         // Best-effort e DEPOIS da resposta: o manifesto anterior e as partes que a revisão
@@ -639,8 +759,9 @@ export function createCreationsRoutes(deps: {
         // bucket (custo), nunca um erro para a criança — e a criança não espera a ida ao R2.
         const released =
           body.releasedStorageKeys ?? (body.previousStorageKey ? [body.previousStorageKey] : [])
-        deleteManyQuietly(released, 'a revisão anterior')
+        deleteManyQuietly(released, 'a revisão anterior', Boolean(native))
       } else if (
+        !native &&
         status === 409 &&
         (code === 'CREATION_QUOTA_EXCEEDED' ||
           code === 'CREATION_REVISION_MISMATCH' ||
@@ -664,7 +785,11 @@ export function createCreationsRoutes(deps: {
         }
       }
       // O navegador só precisa do resumo; a chave anterior é assunto do BFF.
-      return response(status, status === 200 && body ? { item: body.item } : body)
+      return response(
+        status,
+        status === 200 && body ? { item: body.item } : body,
+        upstreamRetryAfter(committed),
+      )
     },
   }
 
@@ -701,9 +826,15 @@ export function createCreationsRoutes(deps: {
         const incompatible = await requireAdultNamespace(item)
         if (incompatible) return incompatible
       }
-      const ticket = studioReader
-        ? await members.getCreationDownload(item.tool, item.itemId, studioReader)
-        : await members.getCreationDownload(item.tool, item.itemId)
+      const native = await ownedLesson(req, item.tool)
+      const currentTicket = native
+        ? await native.client.download({ tool: native.tool, itemId: item.itemId })
+        : null
+      const ticket = currentTicket
+        ? { status: 200, body: currentTicket.value }
+        : studioReader
+          ? await members.getCreationDownload(item.tool, item.itemId, studioReader)
+          : await members.getCreationDownload(item.tool, item.itemId)
       if (ticket.status !== 200 || !ticket.body) return response(ticket.status, ticket.body)
       if (palette && session.audience === 'adult') {
         const user = await session.getSession()
@@ -724,8 +855,9 @@ export function createCreationsRoutes(deps: {
           })
       }
       try {
-        const actor =
-          studioReader && ticket.body.studioSealReceipt ? await session.getSession() : null
+        const sealReceipt =
+          'studioSealReceipt' in ticket.body ? ticket.body.studioSealReceipt : undefined
+        const actor = studioReader && sealReceipt ? await session.getSession() : null
         const sealedRead =
           studioReader && actor
             ? {
@@ -733,10 +865,29 @@ export function createCreationsRoutes(deps: {
                 locator: { userId: actor.id, audience: session.audience, itemId: item.itemId },
               }
             : undefined
-        return NextResponse.json(
-          await signCreationDownload(storage.presignGet, ticket.body, sealedRead),
+        const signed = await signCreationDownload(
+          async (key, options) => {
+            currentTicket?.assertCurrent()
+            const url = await storage.presignGet(key, options)
+            currentTicket?.assertCurrent()
+            return url
+          },
+          ticket.body,
+          sealedRead,
         )
+        currentTicket?.assertCurrent()
+        // Virada, lote V6: a fonte do sujeito que o Members disse (só fora do `legacy`) segue para o
+        // cliente, que troca para o transporte canônico antes de usar o que veio do V1.
+        const creationSource = (ticket.body as { creationSource?: unknown }).creationSource
+        const result = NextResponse.json(
+          creationSource === 'canonical_subject' || creationSource === 'migrating'
+            ? { ...signed, creationSource }
+            : signed,
+        )
+        currentTicket?.assertCurrent()
+        return result
       } catch (error) {
+        if (native) throw error
         if (error instanceof StudioStorageDownloadError) {
           return response(409, {
             error: { code: 'STUDIO_STORAGE_PROTOCOL_REQUIRED', message: error.message },
@@ -764,26 +915,72 @@ export function createCreationsRoutes(deps: {
       const incompatible = await requireAdultNamespace(item)
       if (incompatible) return incompatible
       if (!parsed.success) return invalid()
-      const { status, body } = await members.deleteCreation(item.tool, item.itemId, parsed.data)
+      const native = await ownedLesson(req, item.tool)
+      const removed = native
+        ? await native.client.remove({ ...parsed.data, tool: native.tool, itemId: item.itemId })
+        : null
+      const deletion = removed
+        ? { status: 200, body: removed.value }
+        : await members.deleteCreation(item.tool, item.itemId, parsed.data)
+      const { status, body } = deletion
       if (status === 200 && body) {
         // A lixeira soltou o blob (e as partes): apaga do R2 (best-effort, depois da resposta).
         // Apagado não pode ficar fora da quota para sempre; a linha do índice fica para um
         // restauro futuro.
         const released = body.storageKeys ?? (body.storageKey ? [body.storageKey] : [])
-        deleteManyQuietly(released, 'o blob da lixeira')
+        deleteManyQuietly(released, 'o blob da lixeira', Boolean(native))
       }
       return response(
         status,
         status === 200 && body ? { deleted: body.deleted, revision: body.revision } : body,
+        upstreamRetryAfter(deletion),
       )
     },
   }
 
+  function protect<C extends ToolCtx>(
+    handler: (request: Request, ctx: C) => Promise<NextResponse>,
+  ) {
+    return async (request: Request, ctx: C) => {
+      const native = session.audience === 'adult' && isOwnedLessonTool((await ctx.params).tool)
+      try {
+        const result = await handler(request, ctx)
+        if (native) result.headers.set('cache-control', 'private, no-store')
+        return result
+      } catch (cause) {
+        if (!native) throw cause
+        const error =
+          cause instanceof CurrentOwnedLessonClientError
+            ? cause
+            : new CurrentOwnedLessonUnavailableError()
+        return NextResponse.json(
+          {
+            error: {
+              code: request.signal.aborted ? 'REQUEST_CANCELLED' : error.code,
+              message: error.message,
+            },
+            ...(error.details ? { details: error.details } : {}),
+          },
+          {
+            status: request.signal.aborted ? 499 : error.status,
+            headers: {
+              'cache-control': 'private, no-store',
+              ...creationSourceRetryHeaders({
+                status: request.signal.aborted ? 499 : error.status,
+                body: { error: { code: error.code } },
+                retryAfter: error.retryAfter,
+              }),
+            },
+          },
+        )
+      }
+    }
+  }
   return {
-    creationsList,
-    creationsUploadUrl,
-    creationsCommit,
-    creationsDownloadUrl,
-    creationsDelete,
+    creationsList: { GET: protect(creationsList.GET) },
+    creationsUploadUrl: { POST: protect(creationsUploadUrl.POST) },
+    creationsCommit: { POST: protect(creationsCommit.POST) },
+    creationsDownloadUrl: { GET: protect(creationsDownloadUrl.GET) },
+    creationsDelete: { DELETE: protect(creationsDelete.DELETE) },
   }
 }

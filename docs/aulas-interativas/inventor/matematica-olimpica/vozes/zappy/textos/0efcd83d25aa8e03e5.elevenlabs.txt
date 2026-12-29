@@ -1,0 +1,1 @@
+[engaging, conversational voice] Cada uma de 5 chaves abre um de 5 cadeados. Testar é pôr uma chave num cadeado. Qual é o menor número de testes que garante saber a chave de cada cadeado?

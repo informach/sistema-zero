@@ -7,13 +7,13 @@
 **Descrição:** Faça os esconderijos sumirem com um toque e conte os personagens encontrados.
 Você monta as regras com blocos e testa até achar todo mundo.
 
-## Módulo 1: Minha primeira busca
+## Módulo 1 · Minha primeira busca
 
 **Resumo:** Jogue o exemplo, faça os personagens aparecerem, programe a contagem dos três achados, deixe o jogo com a sua cara e publique.
 
-- **Aula 1:** [O primeiro achado](../aulas-interativas/kids/cade-todo-mundo/cade-todo-mundo-aula-1.md)
-- **Aula 2:** [Complete a busca](../aulas-interativas/kids/cade-todo-mundo/cade-todo-mundo-aula-2.md)
-- **Aula 3:** [Seu certificado](../aulas-interativas/kids/cade-todo-mundo/cade-todo-mundo-certificado.md)
+- **Aula 1:** [O primeiro achado](../aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-1.md)
+- **Aula 2:** [Complete a busca](../aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-2.md)
+- **Aula 3:** [Seu certificado](../aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-certificado.md)
 
 ## Situação editorial
 
@@ -117,7 +117,7 @@ Como folhear e baixar está no tutorial de materiais.
 - Cadeia **cade-todo-mundo** para continuar o projeto entre aulas. A Aula 2 usa a retomada
   preparada somente quando não há projeto salvo.
 - Estúdio incorporado em modo blocos, nível **iniciante-2d**, extensão Jogo 2D e blocos de
-  [blocos-cade-todo-mundo.json](../aulas-interativas/kids/cade-todo-mundo/blocos.json). Sem Pinta ou Estúdio completo.
+  [blocos-cade-todo-mundo.json](../aulas-interativas/arquivados/cade-todo-mundo/blocos.json). Sem Pinta ou Estúdio completo.
 - Visibilidade dentro do evento na primeira prática; soma de 1 em achados na segunda.
 - Compartilhamento habilitado apenas no projeto da Aula 2, depois do envio. O mesmo
   workspace permanece no fechamento. A publicação não é condição de conclusão.

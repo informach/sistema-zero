@@ -1,4 +1,9 @@
 import {
+  CODE_PLAN_OFFER_SLUG_PREFIX,
+  CODE_PLAN_PRODUCT_SKU,
+  INSTITUTION_SOURCE_PREFIX,
+} from '@sistemazero/core/family-tier'
+import {
   and,
   asc,
   desc,
@@ -55,6 +60,32 @@ function fromRow(row: Row): EntitlementAggregate {
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   })
+}
+
+/** Same legacy active predicate/mapper, usable by a qualified read-only transaction. */
+export async function readActiveEntitlements(
+  db: Pick<Database, 'select'>,
+  userId: string,
+  now: Date,
+) {
+  const rows = await activeEntitlementQuery(db, userId, now)
+  return rows.map(fromRow)
+}
+
+/** A decisão transacional consome as próprias linhas travadas, sem releitura de outro snapshot. */
+export async function readActiveEntitlementsForReservation(
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
+  userId: string,
+  now: Date,
+) {
+  const rows = await activeEntitlementQuery(tx, userId, now)
+    .orderBy(asc(entitlements.id))
+    .for('share')
+  return rows.map(fromRow)
+}
+
+function activeEntitlementQuery(db: Pick<Database, 'select'>, userId: string, now: Date) {
+  return db.select().from(entitlements).where(activePredicate(userId, now))
 }
 
 /** Matrícula ativa = `status='active'` E (vitalícia OU dentro da validade). */
@@ -188,8 +219,63 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
   }
 
   async listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]> {
-    const rows = await this.db.select().from(entitlements).where(activePredicate(userId, now))
-    return rows.map(fromRow)
+    return readActiveEntitlements(this.db, userId, now)
+  }
+
+  async latestActiveFixedExpiry(
+    userId: string,
+    offerSlug: string,
+    now: Date,
+    excludeSourceId?: string,
+  ): Promise<Date | null> {
+    const [row] = await this.db
+      .select({
+        latest: sql<Date | null>`max(${entitlements.expiresAt})`.mapWith(entitlements.expiresAt),
+      })
+      .from(entitlements)
+      .where(
+        and(
+          eq(entitlements.userId, userId),
+          eq(entitlements.status, 'active'),
+          // Nunca uma assinatura: a renovação antecipada é só da compra de prazo fixo.
+          eq(entitlements.sourceKind, 'payment'),
+          isNotNull(entitlements.expiresAt),
+          gt(entitlements.expiresAt, now),
+          sql`${entitlements.snapshot} ->> 'offerSlug' = ${offerSlug}`,
+          sql`${entitlements.snapshot} -> 'accessPolicy' ->> 'mode' = 'fixed'`,
+          excludeSourceId ? ne(entitlements.sourceId, excludeSourceId) : undefined,
+        ),
+      )
+    const latest = row?.latest
+    return latest ? new Date(latest) : null
+  }
+
+  /**
+   * Espelho SQL do `isPaidCodePlanEntitlement` do core (lote 16). As constantes vêm do core; o
+   * prefixo é conferido por `left()` (nunca LIKE com curinga: `_` e `%` no slug casariam
+   * qualquer coisa); `starts_with` não estraga o índice de `user_id` (`entitlements_user_idx`).
+   */
+  async listCodePlanPayerAccounts(accountIds: readonly string[], now: Date): Promise<string[]> {
+    if (accountIds.length === 0) return []
+    const offerSlug = sql`${entitlements.snapshot} ->> 'offerSlug'`
+    const rows = await this.db
+      .selectDistinct({ userId: entitlements.userId })
+      .from(entitlements)
+      .where(
+        and(
+          inArray(entitlements.userId, [...accountIds]),
+          eq(entitlements.status, 'active'),
+          or(isNull(entitlements.expiresAt), gt(entitlements.expiresAt, now)),
+          inArray(entitlements.sourceKind, ['payment', 'subscription']),
+          sql`left(${entitlements.sourceId}, ${INSTITUTION_SOURCE_PREFIX.length}) <> ${INSTITUTION_SOURCE_PREFIX}`,
+          sql`jsonb_typeof(${entitlements.snapshot} -> 'offerSlug') = 'string'`,
+          or(
+            sql`${offerSlug} = ${CODE_PLAN_PRODUCT_SKU}`,
+            sql`left(${offerSlug}, ${CODE_PLAN_OFFER_SLUG_PREFIX.length}) = ${CODE_PLAN_OFFER_SLUG_PREFIX}`,
+          ),
+        ),
+      )
+    return rows.map((row) => row.userId)
   }
 
   async listByUserId(userId: string): Promise<EntitlementAggregate[]> {

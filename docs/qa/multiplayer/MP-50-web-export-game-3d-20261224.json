@@ -1,0 +1,238 @@
+{
+  "runner": "test:multiplayer-adapters",
+  "scope": "local",
+  "passed": true,
+  "evidences": [
+    {
+      "engineId": "game-3d",
+      "mode": "cooperative",
+      "target": "web-export",
+      "passed": true,
+      "stateHashes": {},
+      "checks": [
+        {
+          "name": "export-popup-blocked",
+          "scenario": "arquivo-local",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-manifest",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-source",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-copy",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-no-secret",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-offline",
+          "scenario": "https-externo",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-pro",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {
+        "export-copy": "45b39f352f530ec5452f6bd89a397212844f0bbd7c4341e1e4431a3e5632ef86",
+        "export-manifest": "32a960d501d6f54dc52cc3450f8df77b52e2da95ac71def59e4be3f5f7815b60",
+        "export-pro-copy": "45b39f352f530ec5452f6bd89a397212844f0bbd7c4341e1e4431a3e5632ef86"
+      },
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "export",
+      "pending": [
+        "A partida online da cópia acontece no player oficial da plataforma: os cenários dela são os do alvo browser, e a regra de hospedagem é a da MP-26.",
+        "A sala a partir do player da publicação (criar, convidar e entrar) é da MP-45.",
+        "Cópia web Python com Multiplayer: recusada até o ambiente Python da cópia ter o sz exportado (nova release do ambiente e deploy do studio-runtime).",
+        "Navegador real (Chromium, Firefox e WebKit): o e2e de export roda no CI; aqui a página é uma janela falsa do Bun."
+      ]
+    },
+    {
+      "engineId": "game-3d",
+      "mode": "turn-based",
+      "target": "web-export",
+      "passed": true,
+      "stateHashes": {},
+      "checks": [
+        {
+          "name": "export-popup-blocked",
+          "scenario": "arquivo-local",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-manifest",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-source",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-copy",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-no-secret",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-offline",
+          "scenario": "https-externo",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-pro",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {
+        "export-copy": "45b39f352f530ec5452f6bd89a397212844f0bbd7c4341e1e4431a3e5632ef86",
+        "export-manifest": "75a7fadf05cc1e2ec7713a63a16d00b4ca2bda804d5b2ec93413160bf372f8ae",
+        "export-pro-copy": "45b39f352f530ec5452f6bd89a397212844f0bbd7c4341e1e4431a3e5632ef86"
+      },
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "export",
+      "pending": [
+        "A partida online da cópia acontece no player oficial da plataforma: os cenários dela são os do alvo browser, e a regra de hospedagem é a da MP-26.",
+        "A sala a partir do player da publicação (criar, convidar e entrar) é da MP-45.",
+        "Cópia web Python com Multiplayer: recusada até o ambiente Python da cópia ter o sz exportado (nova release do ambiente e deploy do studio-runtime).",
+        "Navegador real (Chromium, Firefox e WebKit): o e2e de export roda no CI; aqui a página é uma janela falsa do Bun."
+      ]
+    },
+    {
+      "engineId": "game-3d",
+      "mode": "competitive-action",
+      "target": "web-export",
+      "passed": true,
+      "stateHashes": {},
+      "checks": [
+        {
+          "name": "export-popup-blocked",
+          "scenario": "arquivo-local",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-manifest",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-source",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-copy",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-no-secret",
+          "scenario": "clássico",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-offline",
+          "scenario": "https-externo",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "export-pro",
+          "scenario": "pro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "target-supported",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "checks-complete",
+          "scenario": "registro",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "artifactHashes": {
+        "export-copy": "45b39f352f530ec5452f6bd89a397212844f0bbd7c4341e1e4431a3e5632ef86",
+        "export-manifest": "adcbf950ce15e45896ae0ea5228c9ef580a17af6bf5c3804e08c7d25651c8ad2",
+        "export-pro-copy": "45b39f352f530ec5452f6bd89a397212844f0bbd7c4341e1e4431a3e5632ef86"
+      },
+      "environment": "bun-window-falsa",
+      "scope": "local",
+      "adapter": "export",
+      "pending": [
+        "A partida online da cópia acontece no player oficial da plataforma: os cenários dela são os do alvo browser, e a regra de hospedagem é a da MP-26.",
+        "A sala a partir do player da publicação (criar, convidar e entrar) é da MP-45.",
+        "Cópia web Python com Multiplayer: recusada até o ambiente Python da cópia ter o sz exportado (nova release do ambiente e deploy do studio-runtime).",
+        "Navegador real (Chromium, Firefox e WebKit): o e2e de export roda no CI; aqui a página é uma janela falsa do Bun."
+      ]
+    }
+  ]
+}

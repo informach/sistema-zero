@@ -16,7 +16,8 @@ export type ResyncToStudio = (asset: MoldaExportedAsset) => Promise<MoldaStudioR
 export interface StudioResyncController<T> {
   /** Drena a fila; com um snapshot explícito, não depende de um novo render do hook. */
   flush(savedAsset?: T): Promise<void>
-  prepareExit(savedAsset: T): Promise<boolean>
+  /** Ao concluir, não encobrir uma falha com a festa. Voltar continua permitido. */
+  prepareExit(savedAsset: T, options?: { requireSync: boolean }): Promise<boolean>
   review: MoldaStudioReview | null
   approveReview(): Promise<void>
   dismissReview(): void
@@ -54,6 +55,7 @@ export function useStudioResync<T extends { id: string }>(options: {
   /** Falha real da ponte; `not-linked` é o estado normal de uma criação ainda não importada. */
   onFailure?: (message?: string) => void
   idleMs?: number
+  skipReason?: ((asset: T) => string | null) | undefined
   sameContent?: (a: T, b: T) => boolean
 }): StudioResyncController<T> {
   const { savedAsset, send, exportAsset, onFailure, idleMs = RESYNC_IDLE_MS } = options
@@ -64,6 +66,7 @@ export function useStudioResync<T extends { id: string }>(options: {
   }))
   // O que estava salvo ao MONTAR nunca é reenviado: abrir não é salvar.
   const lastSeenRef = useRef(savedAsset)
+  const failedRef = useRef<T | null>(null)
   const pendingRef = useRef<T | null>(null)
   const exportController = useRef<AbortController | null>(null)
   const chainRef = useRef<Promise<void>>(Promise.resolve())
@@ -73,6 +76,8 @@ export function useStudioResync<T extends { id: string }>(options: {
   canSendRef.current = options.canSend
   const onFailureRef = useRef(onFailure)
   onFailureRef.current = onFailure
+  const skipReasonRef = useRef(options.skipReason)
+  skipReasonRef.current = options.skipReason
   const exportRef = useRef(exportAsset)
   exportRef.current = exportAsset
   const sameContentRef = useRef(options.sameContent)
@@ -101,15 +106,26 @@ export function useStudioResync<T extends { id: string }>(options: {
     exporter: StudioExporter<T>,
     canSend: typeof options.canSend,
   ): Promise<void> => {
+    failedRef.current = null
     exportController.current?.abort()
     setRequest(null)
     const controller = new AbortController()
     exportController.current = controller
+    const failed = (message?: string) => {
+      if (controller.signal.aborted || !isCurrent(asset)) return
+      failedRef.current = asset
+      onFailureRef.current?.(message)
+    }
     chainRef.current = chainRef.current.then(async () => {
       if (controller.signal.aborted) return
       try {
         if (canSend && !(await canSend(asset.id))) return
         if (controller.signal.aborted) return
+        const reason = skipReasonRef.current?.(asset)
+        if (reason) {
+          failed(reason)
+          return
+        }
         const exported = await exporter(asset, { ...context, signal: controller.signal })
         if (controller.signal.aborted) return
         if (!exported.ok) {
@@ -118,7 +134,7 @@ export function useStudioResync<T extends { id: string }>(options: {
               setRequest({ asset, context, deliver, exporter, report: exported.review, canSend })
             return
           }
-          onFailureRef.current?.(
+          failed(
             exported.reason === 'asset-too-big'
               ? COPY.scene.glbExport.studio.tooComplex
               : COPY.editor.studioSyncFailed,
@@ -126,9 +142,9 @@ export function useStudioResync<T extends { id: string }>(options: {
           return
         }
         const result = await deliver(exported.asset)
-        if (!result.updated && result.reason === 'failed') onFailureRef.current?.(result.error)
+        if (!result.updated && result.reason === 'failed') failed(result.error)
       } catch {
-        if (!controller.signal.aborted) onFailureRef.current?.()
+        failed()
       } finally {
         if (exportController.current === controller) exportController.current = null
       }
@@ -143,7 +159,12 @@ export function useStudioResync<T extends { id: string }>(options: {
       lastSeenRef.current = explicitAsset
       if (!same) pendingRef.current = explicitAsset
     }
-    const asset = pendingRef.current
+    // Um envio que falhou pode ser repetido ao concluir sem editar de novo.
+    const asset =
+      pendingRef.current ??
+      (explicitAsset && failedRef.current && isCurrent(failedRef.current)
+        ? failedRef.current
+        : null)
     const deliver = sendRef.current
     if (!asset || !deliver) return chainRef.current
     pendingRef.current = null
@@ -195,8 +216,9 @@ export function useStudioResync<T extends { id: string }>(options: {
 
   return {
     flush,
-    prepareExit: async (asset) => {
+    prepareExit: async (asset, options) => {
       await flush(asset)
+      if (options?.requireSync && failedRef.current && isCurrent(failedRef.current)) return false
       return !requestRef.current || !isCurrent(requestRef.current.asset)
     },
     review: request && isCurrent(request.asset) ? request.report : null,

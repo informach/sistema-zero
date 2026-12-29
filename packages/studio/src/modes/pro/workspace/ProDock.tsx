@@ -1,24 +1,41 @@
+import { Eye, Sparkles } from 'lucide-react'
 import { type JSX, lazy, Suspense, useContext, useEffect, useId, useMemo, useState } from 'react'
-import { cn, ErrorBoundary, IconChevronDown, IconChevronUp, IconFile } from '#ui'
+import { cn, ErrorBoundary } from '#ui'
+import { LadrilhoDoArquivo } from '../../../components/code/LadrilhoDoArquivo'
 import { proFileBaseName, proFileKind } from '../../../components/code/proFileKinds'
 import { ConsolePanel } from '../../../components/console/ConsolePanel'
+import { AbasDaGaveta } from '../../../components/layout/AbasDaGaveta'
 import { renderBottomPanel, useVisibleBottomTabs } from '../../../components/layout/bottomTabs'
+import { CartaoDeProblema } from '../../../components/layout/CartaoDeProblema'
 import { SectionErrorFallback } from '../../../components/layout/ErrorViews'
 import type { ProjectTree } from '../../../core/proProject'
 import type { ProAnalysisState, ProEditorDiagnostic } from '../../../monaco/pro/session'
 import { glossErrorMessage } from '../../../state/errorGloss'
 import { isCurrentPageError, useLogsStore } from '../../../state/logsStore'
+import { useProjectStore } from '../../../state/projectStore'
 import { useProRun } from '../../../state/proRun'
 import { StudioStoresContext } from '../../../state/storesContext'
 import { useUIStore, useUIStoreApi } from '../../../state/uiStore'
 import { useStudioConfig } from '../../../studio/config'
 import { useT } from '../../../studio/i18n'
+import {
+  useStudioMultiplayerChild,
+  useStudioMultiplayerLab,
+  useStudioMultiplayerSchool,
+} from '../../../studio/multiplayer-lab'
 import { currentProDiagnostics } from './diagnostics'
 import type { ProWorkspaceBottom } from './model'
 
 export { currentProDiagnostics } from './diagnostics'
 
 type DockTab = Exclude<ProWorkspaceBottom, 'closed'>
+
+/** A cor da pílula de cada gravidade, nos outros apps. */
+const PILULA = {
+  error: 'sz-pro-pill--error',
+  warning: 'sz-pro-pill--wait',
+  info: 'sz-pro-pill--prep',
+} as const
 
 // As abas Investigar e Desempenho (proposta aprovada em 20/11/2026) só baixam quando abrem.
 const ProInvestigatePanel = lazy(async () => ({
@@ -31,6 +48,13 @@ const PerformancePanel = lazy(async () => ({
 const StudentTestsPanel = lazy(async () => ({
   default: (await import('../../../components/devtools/StudentTestsPanel')).StudentTestsPanel,
 }))
+// MP-50: as quatro telas e a sala online do Pro JavaScript, como na gaveta do Clássico.
+const EditorMultiplayerPanel = lazy(
+  () => import('../../../official-extensions/multiplayer/editorHost/EditorMultiplayerPanel'),
+)
+const PlayTogetherPanel = lazy(
+  () => import('../../../official-extensions/multiplayer/editorHost/PlayTogetherPanel'),
+)
 
 function diagnosticHint(code: number | string, source?: ProEditorDiagnostic['source']) {
   if (source === 'pyright') {
@@ -115,6 +139,16 @@ export function ProDock({
   const serverTests = useContext(StudioStoresContext)?.studentTestsServer ?? null
   const hasServerTests = !python && serverTests !== null
   const subject = python ? 'program' : 'game'
+  // A aba "Quatro jogadores" (laboratório da equipe) ou "Jogar junto" (a criança que abre salas),
+  // com o Multiplayer instalado: a mesma regra da gaveta do Clássico (`classicDockTabs.ts`).
+  const multiplayerLab = useStudioMultiplayerLab()
+  const multiplayerChild = useStudioMultiplayerChild() && !multiplayerLab
+  const multiplayerSchool = useStudioMultiplayerSchool() && multiplayerChild
+  const multiplayerInstalled = useProjectStore((s) =>
+    Boolean(s.project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')),
+  )
+  const hasMultiplayer = !python && (multiplayerLab || multiplayerChild) && multiplayerInstalled
+  const playTogetherKey = multiplayerSchool ? 'pro.dock.playWithClass' : 'pro.dock.playTogether'
   const tabs: DockTab[] = python
     ? [
         'problems',
@@ -127,6 +161,7 @@ export function ProDock({
         'investigate',
         'performance',
         ...(hasServerTests ? (['tests'] as const) : []),
+        ...(hasMultiplayer ? (['multiplayer'] as const) : []),
         ...(hasTerminal ? (['terminal'] as const) : []),
       ]
   const active: ProWorkspaceBottom = (tabs as string[]).includes(selected) ? selected : 'closed'
@@ -149,7 +184,9 @@ export function ProDock({
               ? t('pro.dock.performance')
               : tab === 'tests'
                 ? t('pro.dock.tests')
-                : t('pro.dock.repl')
+                : tab === 'multiplayer'
+                  ? t(multiplayerChild ? playTogetherKey : 'pro.dock.multiplayer')
+                  : t('pro.dock.repl')
   const open = active !== 'closed'
   // A medida para quando a gaveta fecha, como a frase da aba promete (a mesma do clássico).
   const ui = useUIStoreApi()
@@ -160,59 +197,31 @@ export function ProDock({
   useEffect(() => () => ui.setState({ measuring: false }), [ui])
   return (
     <section className="sz-pro-dock" aria-label={t('pro.dock.label')}>
-      <div className="flex items-center gap-1 px-2 py-1.5">
-        <div
-          role="tablist"
-          aria-label={t('pro.dock.tabs')}
-          className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
-        >
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              id={`${id}-tab-${tab}`}
-              aria-selected={active === tab}
-              aria-controls={active === tab ? `${id}-${tab}` : undefined}
-              className="sz-pro-dock-tab"
-              onClick={() => {
-                setVisited((previous) => new Set([...previous, tab]))
-                onSelect(active === tab ? 'closed' : tab)
-              }}
-            >
-              <span>{label(tab)}</span>
-              {tab === 'problems' ? (
-                count ? (
-                  <span className="sz-pro-badge">{count}</span>
-                ) : diagnostics !== null && (analysis?.status ?? 'ready') === 'ready' ? (
-                  <span className="sz-pro-badge sz-pro-badge--ok">
-                    <span aria-hidden="true">✓</span>
-                    <span className="sr-only">{t('pro.dock.noProblems')}</span>
-                  </span>
-                ) : null
-              ) : null}
-              {tab === 'console' && entries.length ? (
-                <span className="sz-pro-badge sz-pro-badge--quiet">{entries.length}</span>
-              ) : null}
-              {tab === 'terminal' ? (
-                <span className="sz-pro-tag">{t('pro.dock.advanced')}</span>
-              ) : null}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          className="sz-pro-btn sz-pro-btn--sm"
-          aria-expanded={open}
-          aria-label={open ? t('pro.dock.close') : t('pro.dock.open')}
-          onClick={() => onSelect(open ? 'closed' : (tabs[0] ?? 'problems'))}
-        >
-          {open ? <IconChevronDown /> : <IconChevronUp />}
-          <span className="sz-pro-dock__toggle-label">
-            {open ? t('pro.dock.close') : t('pro.dock.open')}
-          </span>
-        </button>
-      </div>
+      <AbasDaGaveta
+        id={id}
+        abas={tabs}
+        aberta={active}
+        nome={label}
+        marca={(tab) => {
+          if (tab === 'terminal')
+            return <span className="sz-pro-tag">{t('pro.dock.advanced')}</span>
+          if (tab === 'console' && entries.length)
+            return <span className="sz-pro-badge sz-pro-badge--quiet">{entries.length}</span>
+          if (tab !== 'problems') return null
+          if (count) return <span className="sz-pro-badge">{count}</span>
+          return diagnostics !== null && (analysis?.status ?? 'ready') === 'ready' ? (
+            <span className="sz-pro-badge sz-pro-badge--ok">
+              <span aria-hidden="true">✓</span>
+              <span className="sr-only">{t('pro.dock.noProblems')}</span>
+            </span>
+          ) : null
+        }}
+        onEscolher={(tab) => {
+          setVisited((previous) => new Set([...previous, tab]))
+          onSelect(active === tab ? 'closed' : tab)
+        }}
+        onAbrir={() => onSelect(open ? 'closed' : (tabs[0] ?? 'problems'))}
+      />
       <div hidden={!open} className="sz-pro-dock__body">
         <div
           id={`${id}-problems`}
@@ -244,95 +253,95 @@ export function ProDock({
               <p className="text-sm">{t('pro.problems.none')}</p>
             )}
           {problems.map((item) => {
-            const kind = proFileKind(item.path)
             const severity =
               item.severity === 'warning' ? 'warning' : item.severity === 'info' ? 'info' : 'error'
             return (
-              <article
+              <CartaoDeProblema
                 key={`${item.path}:${item.line}:${item.column}:${item.code}:${item.message}`}
-                className="sz-pro-card flex flex-col gap-2 p-3 text-sm"
-              >
-                <p className="m-0 flex items-center gap-2 text-xs font-bold text-sz-fg-soft">
-                  <span
-                    aria-hidden="true"
-                    className={cn('sz-pro-tile sz-pro-tile--sm', `sz-pro-tile--${kind.tone}`)}
-                  >
-                    {kind.short || <IconFile />}
-                  </span>
-                  <span className="min-w-0 truncate" title={item.path}>
-                    {t('pro.problems.where', { file: proFileBaseName(item.path), line: item.line })}
-                  </span>
-                  <span
-                    className={cn(
-                      'sz-pro-pill sz-pro-pill--quiet',
-                      severity === 'error'
-                        ? 'sz-pro-pill--error'
-                        : severity === 'warning'
-                          ? 'sz-pro-pill--wait'
-                          : 'sz-pro-pill--prep',
-                    )}
-                  >
-                    {t(`pro.problems.${severity}`)}
-                  </span>
-                </p>
-                <p className="m-0 font-bold leading-snug">
-                  {diagnosticHint(item.code, item.source)}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--primary"
-                    aria-label={t('pro.problems.goToLabel', { path: item.path, line: item.line })}
-                    onClick={() => navigate(item.path, item.line, item.column)}
-                  >
-                    {t('pro.problems.goTo', { line: item.line })}
-                  </button>
-                  {investigate && (
-                    <button
-                      type="button"
-                      className="sz-pro-btn sz-pro-btn--sm"
-                      onClick={() => investigate(item)}
-                    >
-                      {t('pro.problems.askZappy')}
-                    </button>
-                  )}
-                </div>
-                <details className="text-xs">
-                  <summary className="cursor-pointer text-sz-fg-soft">
-                    {t('pro.problems.technical')}
-                  </summary>
-                  <p className="mt-1 mb-0 text-sz-fg-mute">
-                    {item.source === 'pyright'
-                      ? `Python · Pyright · ${item.code}`
-                      : `TypeScript · TS${item.code}`}
+                tom={severity === 'error' ? 'falha' : severity === 'warning' ? 'aviso' : 'neutro'}
+                titulo={t('pro.problems.where', {
+                  file: proFileBaseName(item.path),
+                  line: item.line,
+                })}
+                alto={
+                  <p className="m-0 flex items-center gap-2 text-xs font-bold text-sz-fg-soft">
+                    <LadrilhoDoArquivo menor kind={proFileKind(item.path)} />
+                    <span className="min-w-0 truncate" title={item.path}>
+                      {t('pro.problems.where', {
+                        file: proFileBaseName(item.path),
+                        line: item.line,
+                      })}
+                    </span>
+                    <span className={cn('sz-pro-pill sz-pro-pill--quiet', PILULA[severity])}>
+                      {t(`pro.problems.${severity}`)}
+                    </span>
                   </p>
-                  <pre className="m-0 whitespace-pre-wrap break-words">{item.message}</pre>
-                </details>
-              </article>
+                }
+                acoes={[
+                  {
+                    nome: t('pro.problems.goTo', { line: item.line }),
+                    rotulo: t('pro.problems.goToLabel', { path: item.path, line: item.line }),
+                    icone: Eye,
+                    principal: true,
+                    onClick: () => navigate(item.path, item.line, item.column),
+                  },
+                  ...(investigate
+                    ? [
+                        {
+                          nome: t('pro.problems.askZappy'),
+                          icone: Sparkles,
+                          onClick: () => investigate(item),
+                        },
+                      ]
+                    : []),
+                ]}
+                tecnico={`${
+                  item.source === 'pyright'
+                    ? `Python · Pyright · ${item.code}`
+                    : `TypeScript · TS${item.code}`
+                }\n${item.message}`}
+              >
+                {diagnosticHint(item.code, item.source)}
+              </CartaoDeProblema>
             )
           })}
           {runtime.map((entry) => (
-            <article key={entry.id} className="sz-pro-card flex flex-col gap-2 p-3 text-sm">
-              <p className="m-0 text-xs font-bold text-sz-error">
-                {t(`pro.problems.runtime.${subject}`)}
-              </p>
-              <p className="m-0 font-bold leading-snug">
-                {glossErrorMessage(entry.text) ?? t('pro.problems.runtimeFallback')}
-              </p>
-              <details className="text-xs">
-                <summary className="cursor-pointer text-sz-fg-soft">
-                  {t('pro.problems.technical')}
-                </summary>
-                <pre className="m-0 whitespace-pre-wrap break-words">
-                  {entry.errorStack ?? entry.text}
-                </pre>
-              </details>
-            </article>
+            <CartaoDeProblema
+              key={entry.id}
+              tom="falha"
+              titulo={t(`pro.problems.runtime.${subject}`)}
+              tecnico={entry.errorStack ?? entry.text}
+            >
+              {glossErrorMessage(entry.text) ?? t('pro.problems.runtimeFallback')}
+            </CartaoDeProblema>
           ))}
           {(problems.length >= 100 || runtime.length >= 50) && (
             <p className="text-xs">{t('pro.problems.capped')}</p>
           )}
         </div>
+        {active === 'multiplayer' ? (
+          <div
+            id={`${id}-multiplayer`}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-multiplayer`}
+            className="h-full overflow-auto p-3"
+          >
+            {/* Sair da aba encerra a partida, como no Clássico: o painel só monta aberto. */}
+            <ErrorBoundary
+              label="multiplayer"
+              fallback={(props) => (
+                <SectionErrorFallback
+                  {...props}
+                  title={t(multiplayerChild ? playTogetherKey : 'pro.dock.multiplayer')}
+                />
+              )}
+            >
+              <Suspense fallback={null}>
+                {multiplayerChild ? <PlayTogetherPanel /> : <EditorMultiplayerPanel />}
+              </Suspense>
+            </ErrorBoundary>
+          </div>
+        ) : null}
         {tabs
           .filter(
             (tab): tab is 'investigate' | 'performance' | 'tests' =>

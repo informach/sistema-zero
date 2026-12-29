@@ -1,0 +1,43 @@
+{
+  "unit": "P1-02 U1b checkpoint stores canônicos preparados, sem DI ou aplicação de histórico",
+  "fullFiles": [
+    "packages/members/src/infrastructure/persistence/drizzle/creation-sql-store.ts",
+    "packages/members/tests/db/learning-canonical-creations.test.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0217_powerful_valkyrie.sql",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0217_snapshot.json"
+  ],
+  "partialOnly": [
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/schema.ts","scope":"Builders de campos compartilhados das seis tabelas legadas sem alterar DDL antigo; seis tabelas learning_* novas e exports; preservar216 e outras frentes."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json","scope":"Somente append217oficial; prefixo<=216 intacto."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts","scope":"Seletor de store interno na mesma CreationSqlStore; SQL/DTO/CAS/quotas, reader e factory canonicalLearningCreationStore. Preservar unidadeU1a já revisada."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/learning-creations.repository.ts","scope":"Facade comum e export DrizzleCanonicalLearningCreationsRepository, sem fallback; paletteProof desestruturado antes do spread, origem sempre derivada; chave numerada canônica versionada."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/learning-creation-context.ts","scope":"assertCanonicalCreationProvenance nas seis fontes canônicas por kind/id/origem; guardU1a legado mantido."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/creation-draft-state-store.ts","scope":"Seletor explícito opcional com default legado; consulta/condição de sujeito compartilhadas."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/pinta-palette-write-state.ts","scope":"Mesmo SQL de geração/floor usando tabelas/insert/conflito do store selecionado."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/studio-sealed-write-state.ts","scope":"Mesmo SQL de geração/head usando tabelas/insert/conflito do store selecionado."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/pinta-causal-scope.ts","scope":"Floor/epoch/guard com store explícito; bump estreita builder antes de RETURNING graph_epoch AS epoch, sem overfetch/cast; retorno ausente inválido falhaStorageseguro."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/pinta-causal-leases.ts","scope":"Mesma expiração e limpeza pending nas tabelas selecionadas, com kind em ambos UPDATEs."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/pinta-causal-retirement.ts","scope":"Apenas primitivas track/retire com selector; worker de claim legado permanece aberto para corteU2."},
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/studio-sealed-retirement.ts","scope":"Apenas primitivas track/retire com selector; worker de claim legado permanece aberto para corteU2."},
+    {"file":"docs/superpowers/plans/2026-12-02-criacoes-livres-por-sujeito.md","scope":"Separação dos stores, origem/geração/autorizador, histórico, órfãos e gates antes doDDL217."}
+  ],
+  "evidence": [
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-canonical-red.log","result":"RED0/1 do checkpointU1a: endereço adulto-Kids histórico bloqueia piso/paleta da criança igual."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-canonical-types-final.log","result":"GREEN6/34 SQLreal, após fixes de tipos semcast, inclui mesma primitivaepoch legada e nativa; GUIDclean."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-binding-regression.log","result":"U1a16/73, após seleção de stores; GUIDclean."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-legacy-index.log","result":"Regressão legado23/209 após extração compartilhada; GUIDclean."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-legacy-palette.log","result":"Regressão legado6/63 após extração compartilhada; GUIDclean."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-legacy-studio.log","result":"Regressão legado1/26+1skip opcional artefato predecessor; GUIDclean."}
+  ],
+  "limits": [
+    "217éoficial e aditiva: seis tabelas e índices exclusivamente nelas; snapshot216→217 zeroexistingchanges. Não altera216.",
+    "Esta unidade qualifica separação e primitivas SQL, não classificação/importação ou recuperação de obras antigas.",
+    "Sem DI/rota/BFF; classe canônica preparada não aparece na composição e não consulta fonte legada em fallback.",
+    "Provas usam fatos Auth de protocolo identificados para SQL, não são prova de emissão Auth ou bytes R2.",
+    "Protocolos sealed/causal, jobs de claim/cleanup e R2/cache ainda exigem corte completo e namespaces de chave próprios; não considerar convertidos pelos helpers opcionais.",
+    "Chave numerada canônica nova já deriva kind factual; chaves sealed/causal e import de ponteiros antigos aguardam U2, sem alegar R2 qualificado.",
+    "Conta adulta/guardião HTTP atual e consumidorC privado V2 continuam com root; não editados.",
+    "U1b captura/prévia/decisão/importação, freeze/drain e recuperação real continuam gates antes da ativação; nunca adotar por audience/UUID/nome/papel.",
+    "P102/046002/046003 abertas, V2false; sem commit/push, produção, checks globais ou tsc/build/browser local."
+  ]
+}

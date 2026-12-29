@@ -1,0 +1,2829 @@
+{
+  "curso": "olitef-realizador-educadores",
+  "versao": 1,
+  "clipes": [
+    {
+      "clipe": "olitef-realizador-educadores-sala-a01",
+      "aula": 1,
+      "duracaoEstimadaS": 162,
+      "conduz": "julio",
+      "elenco": ["julio", "debinha-crianca", "dede-arquiteto"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "quadro-das-turmas",
+        "pote-fichas",
+        "fichas-papel",
+        "celular-desenhado",
+        "extrato-inventado",
+        "coluna-limite",
+        "fatura-inventada",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "Agora é a minha vez",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Na feira de trocas do terceiro ano",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Professor, o dinheiro do celular nunca acaba?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A ideia desta aula é tornar visível o dinheiro que não se vê",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "No nono ano, o pote vira um extrato inventado",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua turma, que pagamento os estudantes veem acontecer sem ver dinheiro nenhum?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Agora é a minha vez",
+          "alvo": "quadro-das-turmas",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio em plano médio, rosto no centro, na porta da escola; o quadro abre e mostra as duas turmas: o 3º ano com a Debinha e o 9º ano com o Dedé, cada uma acende quando é nomeada."
+        },
+        {
+          "ancora": "Agora é a minha vez",
+          "alvo": "julio",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Na feira de trocas do terceiro ano",
+          "alvo": "pote-fichas",
+          "mecanismo": "aparecer",
+          "detalhe": "Fusão para a sala do 3º ano: mesas em grupos, cada criança com um pote de fichas; colegas trocam fichas por objetos de papel."
+        },
+        {
+          "ancora": "Professor, o dinheiro do celular nunca acaba?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "A ideia desta aula é tornar visível o dinheiro que não se vê",
+          "alvo": "fichas-papel",
+          "mecanismo": "mover",
+          "detalhe": "Júlio sai do quadro. No painel, o pote cheio; o celular desenhado encosta no caixa e, a cada pagamento, fichas saem do pote para o caixa, uma de cada vez."
+        },
+        {
+          "ancora": "No nono ano, o pote vira um extrato inventado",
+          "alvo": "extrato-inventado",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Fusão para a sala do 9º ano: o extrato inventado entra no painel com três linhas (saldo, entrada, débito) e, separada por um traço, a coluna do limite com o rótulo empréstimo."
+        },
+        {
+          "ancora": "Na OLITEF, dinheiro e meios de pagamento fazem parte da educação financeira básica",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. Os degraus acendem com uma ficha, um extrato e uma fatura desenhada sem números; ao lado, o selo OLITEF com os três macrotemas em ícones."
+        },
+        {
+          "ancora": "Na OLITEF, dinheiro e meios de pagamento fazem parte da educação financeira básica",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum aparece quando a turma ouve a regra e não vê o movimento",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra uma seta de onde para onde; o da evidência, uma ficha nova e um extrato novo."
+        },
+        {
+          "ancora": "O erro comum aparece quando a turma ouve a regra e não vê o movimento",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Na sua turma, que pagamento os estudantes veem acontecer sem ver dinheiro nenhum?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra um celular e um ponto de interrogação; o resto fica parado. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua turma, que pagamento os estudantes veem acontecer sem ver dinheiro nenhum?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, leve um pote de fichas ou um extrato inventado",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um pote com uma ficha saindo."
+        },
+        {
+          "ancora": "Na sua próxima aula, leve um pote de fichas ou um extrato inventado",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Júlio em repouso ao lado do cartão Na próxima aula, com o pote e a ficha desenhados e a linha em branco esperando."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a02",
+      "aula": 2,
+      "duracaoEstimadaS": 137,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto", "debinha-crianca"],
+      "cenario": "patio-feira",
+      "objetos": [
+        "barraca-lanches",
+        "anuncio-pipoqueira",
+        "picole",
+        "figurinhas",
+        "tabela-dia-a-dia",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, a turma montou a barraca de lanches da festa junina",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se a gente não comprar hoje, perde a promoção, professor!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Esta aula tem duas ideias que a turma confunde",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua turma, onde a pressa de um anúncio aparece nas escolhas dos estudantes?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, a turma montou a barraca de lanches da festa junina",
+          "alvo": "anuncio-pipoqueira",
+          "mecanismo": "aparecer",
+          "detalhe": "Pátio da festa junina; a barraca do 9º ano e, no celular desenhado de um estudante, o anúncio da pipoqueira com a placa só até a meia-noite e selo de exemplo."
+        },
+        {
+          "ancora": "Se a gente não comprar hoje, perde a promoção, professor!",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Esta aula tem duas ideias que a turma confunde",
+          "alvo": "anuncio-pipoqueira",
+          "mecanismo": "separar e juntar",
+          "detalhe": "A placa sai do anúncio e vai para uma coluna própria, prazo de quem vende; a outra coluna, necessidade da barraca, fica com um ponto de interrogação."
+        },
+        {
+          "ancora": "Esta aula tem duas ideias que a turma confunde",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No terceiro ano, ele cabe em duas coisas que a criança pode segurar",
+          "alvo": "picole",
+          "mecanismo": "troca de estado",
+          "detalhe": "No painel, a Debinha diante de um picolé e de um pacote de figurinhas; quando um vai para a mão dela, o outro fica no balcão, apagado."
+        },
+        {
+          "ancora": "A segunda ideia é para os maiores",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos finais, a tabela da barraca, dia a dia, com uma seta que desce até o dia mais curto, que se contorna; no do Ensino Médio, a mesma tabela com uma coluna de fórmula."
+        },
+        {
+          "ancora": "A segunda ideia é para os maiores",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é olhar só o fechamento",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra um calendário com a quarta e a sexta trocando de lugar; o da evidência, uma tabela nova com uma data mudada."
+        },
+        {
+          "ancora": "O erro comum é olhar só o fechamento",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Na sua turma, onde a pressa de um anúncio aparece nas escolhas dos estudantes?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra a placa de oferta com um balão vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua turma, onde a pressa de um anúncio aparece nas escolhas dos estudantes?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, peça que cada estudante diga do que abriria mão numa escolha",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são duas mãos, uma segurando e outra vazia."
+        },
+        {
+          "ancora": "Na sua próxima aula, peça que cada estudante diga do que abriria mão numa escolha",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com as duas mãos e a linha em branco, e a placa de oferta apagada ao fundo."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a03",
+      "aula": 3,
+      "duracaoEstimadaS": 131,
+      "conduz": "julio",
+      "elenco": ["julio", "debinha-crianca", "dede-arquiteto"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "bola-recreio",
+        "cartaz-meta",
+        "cartao-ja-tem",
+        "cartao-falta",
+        "blocos-semana",
+        "pacotes-tamanhos",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, a turma quer comprar uma bola nova",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A gente junta o que sobrar e pronto!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Juntar o que sobrar é um plano sem número",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que meta coletiva da sua turma daria para escrever com três números?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, a turma quer comprar uma bola nova",
+          "alvo": "bola-recreio",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 3º ano; no quadro, o desenho da bola nova e, ao lado, a caixa da rifa da sala."
+        },
+        {
+          "ancora": "A gente junta o que sobrar e pronto!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Juntar o que sobrar é um plano sem número",
+          "alvo": "cartao-falta",
+          "mecanismo": "barra em escala fixa",
+          "detalhe": "Júlio sai do quadro. A barra da meta entra no painel em escala fixa, com três cartões sem números: quanto custa, quanto já tem, quanto falta."
+        },
+        {
+          "ancora": "Juntar o que sobrar é um plano sem número",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "No terceiro ano, a turma desenha a meta num cartaz com casas para pintar",
+          "alvo": "cartaz-meta",
+          "mecanismo": "contar",
+          "detalhe": "O cartaz com casas para pintar; algumas casas se pintam, uma semana fica em branco e as casas pintadas continuam lá."
+        },
+        {
+          "ancora": "No nono ano, a meta ganha a divisão",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos finais, a barra do que falta se divide em blocos iguais, um por semana que resta; no do Ensino Médio, três pacotes de tamanhos diferentes se alinham à mesma quantidade."
+        },
+        {
+          "ancora": "No nono ano, a meta ganha a divisão",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é comparar o preço da embalagem sem olhar o que vem dentro",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra uma embalagem aberta e uma barra; o da evidência, um pacote de outro tamanho."
+        },
+        {
+          "ancora": "O erro comum é comparar o preço da embalagem sem olhar o que vem dentro",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Que meta coletiva da sua turma daria para escrever com três números?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra três cartões vazios; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que meta coletiva da sua turma daria para escrever com três números?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, escreva com a turma uma meta com três números",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é a barra da meta com três etiquetas vazias."
+        },
+        {
+          "ancora": "Na sua próxima aula, escreva com a turma uma meta com três números",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com a barra da meta e as três etiquetas vazias, e a linha em branco esperando."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a04",
+      "aula": 4,
+      "duracaoEstimadaS": 119,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto", "debinha-crianca"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "encarte-inventado",
+        "cartao-base",
+        "fichas-metade",
+        "fator-multiplica",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, a turma analisava o encarte de uma loja inventada",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Dez por cento de qualquer coisa é dez reais, professor.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Toda porcentagem é de alguma coisa",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "Por isso, no terceiro ano, ainda não se fala em por cento",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua turma, em que momento a base de uma porcentagem costuma se perder?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, a turma analisava o encarte de uma loja inventada",
+          "alvo": "encarte-inventado",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano; na tela de projeção, um encarte inventado com selo de exemplo e a faixa dez por cento."
+        },
+        {
+          "ancora": "No nono ano, a turma analisava o encarte de uma loja inventada",
+          "alvo": "julio",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Dez por cento de qualquer coisa é dez reais, professor.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Toda porcentagem é de alguma coisa",
+          "alvo": "cartao-base",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "No encarte, dois preços diferentes ganham um cartão de base cada um; a faixa dez por cento se divide em duas partes de tamanhos diferentes, uma para cada base."
+        },
+        {
+          "ancora": "Toda porcentagem é de alguma coisa",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Por isso, no terceiro ano, ainda não se fala em por cento",
+          "alvo": "fichas-metade",
+          "mecanismo": "separar e juntar",
+          "detalhe": "No painel, dez fichas se separam em duas metades iguais; depois, uma metade dobra."
+        },
+        {
+          "ancora": "No sétimo ano, entram acréscimos e descontos simples",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos finais, dois descontos em sequência, o segundo partindo da barra que já baixou; no do Ensino Médio, cada mudança vira um fator que se multiplica."
+        },
+        {
+          "ancora": "No sétimo ano, entram acréscimos e descontos simples",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é calcular a porcentagem sobre o número errado",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra um por cento com uma seta para um preço; o da evidência, um encarte novo com a base circulada."
+        },
+        {
+          "ancora": "O erro comum é calcular a porcentagem sobre o número errado",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Na sua turma, em que momento a base de uma porcentagem costuma se perder?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra um por cento sem seta; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua turma, em que momento a base de uma porcentagem costuma se perder?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, leve um encarte inventado",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um encarte com um círculo vazio sobre o preço."
+        },
+        {
+          "ancora": "Na sua próxima aula, leve um encarte inventado",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o encarte e o círculo vazio sobre o preço, e a linha em branco esperando."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a05",
+      "aula": 5,
+      "duracaoEstimadaS": 125,
+      "conduz": "julio",
+      "elenco": ["julio", "debinha-crianca", "dede-arquiteto"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "banco-de-fichas",
+        "rodadas-fichas",
+        "tabela-juros-inventada",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, a turma brincava de banco com fichas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Ele tem que devolver uma ficha a mais!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Sem saber, a turma inventou os juros",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua turma, onde aparece um empréstimo ou um adiantamento que daria uma boa tabela?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, a turma brincava de banco com fichas",
+          "alvo": "banco-de-fichas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 3º ano; um balcão de papelão com a placa banco; a Debinha entrega três fichas a um colega, figurante, e um calendário marca a sexta."
+        },
+        {
+          "ancora": "Ele tem que devolver uma ficha a mais!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Sem saber, a turma inventou os juros",
+          "alvo": "rodadas-fichas",
+          "mecanismo": "contar",
+          "detalhe": "Júlio sai do quadro. No painel, rodadas: a cada rodada, uma ficha a mais volta para o banco; a turma conta as fichas que voltaram, uma de cada vez."
+        },
+        {
+          "ancora": "Sem saber, a turma inventou os juros",
+          "alvo": "julio",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "No sétimo ano, os juros entram como acréscimo simples",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos finais, uma barra que cresce sempre o mesmo pedaço; no do Ensino Médio, uma tabela inventada com uma seta de cada acréscimo até a linha de onde ele saiu."
+        },
+        {
+          "ancora": "No sétimo ano, os juros entram como acréscimo simples",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum, nos maiores, é calcular os juros compostos sempre sobre o valor inicial",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra uma linha da tabela com uma seta vazia; o da evidência, uma linha nova ainda em branco."
+        },
+        {
+          "ancora": "O erro comum, nos maiores, é calcular os juros compostos sempre sobre o valor inicial",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Na sua turma, onde aparece um empréstimo ou um adiantamento que daria uma boa tabela?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra duas mãos trocando uma ficha; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua turma, onde aparece um empréstimo ou um adiantamento que daria uma boa tabela?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, monte com a turma um combinado de empréstimo de fichas",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um bilhete de combinado com três linhas vazias."
+        },
+        {
+          "ancora": "Na sua próxima aula, monte com a turma um combinado de empréstimo de fichas",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o bilhete de combinado e as três linhas vazias."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a06",
+      "aula": 6,
+      "duracaoEstimadaS": 130,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto", "debinha-crianca"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "vitrine-celular-inventada",
+        "linha-do-tempo",
+        "fichas-pagamento",
+        "picole-fichas",
+        "cesta-inventada",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, a turma simulava a compra de um celular",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Cada parcela é baratinha, dá para comprar fácil.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Uma parcela é só um pedaço de um compromisso",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "A outra ideia da aula é o poder de compra",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que compra parcelada aparece na conversa dos seus estudantes?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, a turma simulava a compra de um celular",
+          "alvo": "vitrine-celular-inventada",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano; na tela de projeção, a vitrine inventada de um celular com a placa de parcelas pequenas e selo de exemplo."
+        },
+        {
+          "ancora": "No nono ano, a turma simulava a compra de um celular",
+          "alvo": "julio",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Cada parcela é baratinha, dá para comprar fácil.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Uma parcela é só um pedaço de um compromisso",
+          "alvo": "linha-do-tempo",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Júlio sai do quadro. A linha do tempo entra no painel; uma ficha cai em cada data, a entrada, a tarifa e as parcelas, e no fim todas se juntam num total."
+        },
+        {
+          "ancora": "A outra ideia da aula é o poder de compra",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos iniciais, um punhado de fichas leva dois picolés e depois menos picolés quando o preço muda; no do Ensino Médio, uma cesta inventada com três itens e uma seta de variação."
+        },
+        {
+          "ancora": "A outra ideia da aula é o poder de compra",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é comparar só o valor da parcela",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra uma ficha repetida várias vezes; o da evidência, uma linha do tempo nova, vazia."
+        },
+        {
+          "ancora": "O erro comum é comparar só o valor da parcela",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Que compra parcelada aparece na conversa dos seus estudantes?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra uma caixa de presente com um balão vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que compra parcelada aparece na conversa dos seus estudantes?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, peça que a turma desenhe a linha do tempo de uma compra parcelada inventada",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é a linha do tempo com marcas vazias."
+        },
+        {
+          "ancora": "Na sua próxima aula, peça que a turma desenhe a linha do tempo de uma compra parcelada inventada",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com a linha do tempo e as marcas vazias."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a07",
+      "aula": 7,
+      "duracaoEstimadaS": 125,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "noticia-inventada",
+        "cartao-o-que-mede",
+        "preco-do-pao",
+        "fato-opiniao",
+        "pontos-por-cento",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, uma notícia sobre a taxa Selic chegou pelo celular de um estudante",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se os juros subiram, todo mundo ficou mais pobre.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "O professor não precisa explicar a economia inteira para aproveitar a notícia",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Qual foi a última notícia de economia que entrou na sua sala",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, uma notícia sobre a taxa Selic chegou pelo celular de um estudante",
+          "alvo": "noticia-inventada",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano; um celular desenhado com uma manchete inventada, sem marca de jornal e com selo de exemplo; a turma vira para ele."
+        },
+        {
+          "ancora": "Se os juros subiram, todo mundo ficou mais pobre.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "O professor não precisa explicar a economia inteira para aproveitar a notícia",
+          "alvo": "cartao-o-que-mede",
+          "mecanismo": "separar e juntar",
+          "detalhe": "O número da manchete vai para um cartão com a pergunta o que mede; ao lado, dois cartões: taxa de referência dos juros, e produção, cada um com um ícone."
+        },
+        {
+          "ancora": "O professor não precisa explicar a economia inteira para aproveitar a notícia",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "No terceiro ano, a economia cabe no preço do pão",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos iniciais, um pão com uma etiqueta que muda; no do 5º ano, dois balões, fato e opinião; no dos anos finais e Ensino Médio, uma seta de dois pontos ao lado de uma seta de por cento, sem números."
+        },
+        {
+          "ancora": "No terceiro ano, a economia cabe no preço do pão",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é tratar dois indicadores como se andassem sempre juntos",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da evidência mostra a manchete com um X ao lado: o contraexemplo."
+        },
+        {
+          "ancora": "O erro comum é tratar dois indicadores como se andassem sempre juntos",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Qual foi a última notícia de economia que entrou na sua sala",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra um jornal dobrado com um balão vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Qual foi a última notícia de economia que entrou na sua sala",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, escolha um número do noticiário",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é uma lupa sobre um número."
+        },
+        {
+          "ancora": "Na sua próxima aula, escolha um número do noticiário",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com a lupa sobre o número e a linha em branco."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a08",
+      "aula": 8,
+      "duracaoEstimadaS": 129,
+      "conduz": "julio",
+      "elenco": ["julio", "debinha-crianca", "dede-arquiteto"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "pote-festa",
+        "bola-furada",
+        "pote-transparente",
+        "pote-pequeno",
+        "extrato-duas-cores",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, a turma guardava fichas num pote para a festa",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Mas o dinheiro da festa não é para isso!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Dinheiro guardado tem uma pergunta que vem antes do quanto rende",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "No nono ano, entra a outra ideia da aula",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua turma, que meta coletiva poderia ter também um pote pequeno para imprevistos?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, a turma guardava fichas num pote para a festa",
+          "alvo": "bola-furada",
+          "mecanismo": "troca de estado",
+          "detalhe": "Sala do 3º ano; o pote da festa, fechado com fita, na prateleira; uma bola murcha chega pela porta."
+        },
+        {
+          "ancora": "Mas o dinheiro da festa não é para isso!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Dinheiro guardado tem uma pergunta que vem antes do quanto rende",
+          "alvo": "pote-pequeno",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Júlio sai do quadro. No painel, o pote transparente da meta e, ao lado, um pote pequeno, fácil de abrir; uma ficha vai para cada um."
+        },
+        {
+          "ancora": "No nono ano, entra a outra ideia da aula",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos finais, um extrato inventado em que as linhas de dinheiro novo ficam de uma cor e as de rendimento de outra, com rótulos; no do Ensino Médio, um calendário com a data em que o dinheiro fica disponível."
+        },
+        {
+          "ancora": "No nono ano, entra a outra ideia da aula",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é chamar de rendimento todo dinheiro que entrou na conta",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra uma ficha com um balão de quem; o da evidência, um extrato novo sem cores."
+        },
+        {
+          "ancora": "O erro comum é chamar de rendimento todo dinheiro que entrou na conta",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Na sua turma, que meta coletiva poderia ter também um pote pequeno para imprevistos?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra o pote pequeno vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua turma, que meta coletiva poderia ter também um pote pequeno para imprevistos?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, combine com a turma dois lugares para guardar",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são os dois potes, um grande e um pequeno."
+        },
+        {
+          "ancora": "Na sua próxima aula, combine com a turma dois lugares para guardar",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com os dois potes e a linha em branco."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a09",
+      "aula": 9,
+      "duracaoEstimadaS": 131,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto", "debinha-crianca"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "anuncio-aplicacao-inventado",
+        "cartao-taxa",
+        "banco-da-sala",
+        "combinado-escrito",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, um estudante trouxe um anúncio de aplicação",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Com cento e cinco por cento, o dinheiro mais que dobra!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Nesse anúncio, o por cento não é do dinheiro",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "No terceiro ano, o combinado é desenhado e escrito",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Se os seus estudantes vissem um anúncio desses, o que achariam que vão receber?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, um estudante trouxe um anúncio de aplicação",
+          "alvo": "anuncio-aplicacao-inventado",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano; na tela de projeção, um anúncio inventado com selo de exemplo e um por cento enorme do CDI."
+        },
+        {
+          "ancora": "No nono ano, um estudante trouxe um anúncio de aplicação",
+          "alvo": "julio",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Com cento e cinco por cento, o dinheiro mais que dobra!",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Nesse anúncio, o por cento não é do dinheiro",
+          "alvo": "cartao-taxa",
+          "mecanismo": "trajeto",
+          "detalhe": "O por cento sai do anúncio e se prende por uma seta ao cartão taxa CDI, e não ao cartão dinheiro, que fica de lado."
+        },
+        {
+          "ancora": "Nesse anúncio, o por cento não é do dinheiro",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No terceiro ano, o combinado é desenhado e escrito",
+          "alvo": "combinado-escrito",
+          "mecanismo": "mover",
+          "detalhe": "No painel, o banco da sala do 3º ano: fichas entram, um calendário marca a data, e mais fichas voltam; ao lado, o combinado escrito com três linhas."
+        },
+        {
+          "ancora": "No nono ano e no Ensino Médio, a turma lê um anúncio inventado inteiro",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos finais e do Ensino Médio, o anúncio com cada por cento circulado e uma seta até o número de que ele é parte."
+        },
+        {
+          "ancora": "No nono ano e no Ensino Médio, a turma lê um anúncio inventado inteiro",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é tratar a porcentagem de uma taxa como porcentagem do dinheiro",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da evidência mostra duas propostas lado a lado, com o mesmo relógio."
+        },
+        {
+          "ancora": "O erro comum é tratar a porcentagem de uma taxa como porcentagem do dinheiro",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Se os seus estudantes vissem um anúncio desses, o que achariam que vão receber?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra o anúncio apagado e um balão vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Se os seus estudantes vissem um anúncio desses, o que achariam que vão receber?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, escreva com a turma um combinado de guardar fichas no banco da sala",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é o combinado com três linhas vazias."
+        },
+        {
+          "ancora": "Na sua próxima aula, escreva com a turma um combinado de guardar fichas no banco da sala",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o combinado e as três linhas vazias."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a10",
+      "aula": 10,
+      "duracaoEstimadaS": 121,
+      "conduz": "julio",
+      "elenco": ["julio", "debinha-crianca", "dede-arquiteto"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "calendario-sexta",
+        "cartao-poupar",
+        "cartao-poupanca",
+        "calendario-titulos",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, a turma começou a guardar fichas toda sexta-feira",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Poupar é pôr dinheiro na poupança, né, professor?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A turma mistura duas palavras parecidas",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua turma, que dia da semana poderia ser o dia de separar o que vai ser guardado?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, a turma começou a guardar fichas toda sexta-feira",
+          "alvo": "calendario-sexta",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 3º ano; o calendário de parede com as sextas marcadas e o pote ao lado."
+        },
+        {
+          "ancora": "Poupar é pôr dinheiro na poupança, né, professor?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "A turma mistura duas palavras parecidas",
+          "alvo": "cartao-poupar",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Júlio sai do quadro. Dois cartões lado a lado: poupar, com o ícone de uma mão separando fichas, e poupança, com o ícone de um cofre de banco; entre eles, um sinal de diferente."
+        },
+        {
+          "ancora": "A turma mistura duas palavras parecidas",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "No nono ano e no Ensino Médio, entram os lugares e os prazos",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos finais e do Ensino Médio, dois calendários inventados de títulos, um com a data de vencimento e outro com pagamentos ao longo do tempo, sem números."
+        },
+        {
+          "ancora": "No nono ano e no Ensino Médio, entram os lugares e os prazos",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é achar que só poupa quem tem conta no banco",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da evidência mostra o calendário da turma com as semanas marcadas e uma semana em branco."
+        },
+        {
+          "ancora": "O erro comum é achar que só poupa quem tem conta no banco",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Na sua turma, que dia da semana poderia ser o dia de separar o que vai ser guardado?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra uma semana com os dias vazios; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua turma, que dia da semana poderia ser o dia de separar o que vai ser guardado?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, escolha com a turma um dia fixo para separar o que vai ser guardado",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um calendário com um dia circulado vazio."
+        },
+        {
+          "ancora": "Na sua próxima aula, escolha com a turma um dia fixo para separar o que vai ser guardado",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o calendário e o dia circulado vazio."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a11",
+      "aula": 11,
+      "duracaoEstimadaS": 138,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto", "debinha-crianca"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "mapa-do-dinheiro",
+        "cartao-emissor",
+        "cartao-distribuidor",
+        "selo-fgc",
+        "documento-inventado",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, a turma montou um mapa de onde fica o dinheiro",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Está no aplicativo do banco, então quem paga é o banco.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Essa é a ideia da aula: seguir o dinheiro até quem deve",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que dinheiro dos seus estudantes está guardado com uma empresa, um aplicativo ou a escola?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, a turma montou um mapa de onde fica o dinheiro",
+          "alvo": "mapa-do-dinheiro",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano; no quadro, o mapa de uma família inventada com quatro lugares: banco, carteira digital, cantina e aplicativo."
+        },
+        {
+          "ancora": "Está no aplicativo do banco, então quem paga é o banco.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Essa é a ideia da aula: seguir o dinheiro até quem deve",
+          "alvo": "cartao-emissor",
+          "mecanismo": "trajeto",
+          "detalhe": "Do ícone do aplicativo sai um caminho que passa pelo cartão distribuidor e termina no cartão emissor, que acende; o selo FGC aparece ao lado com uma linha de limite, sem números."
+        },
+        {
+          "ancora": "Essa é a ideia da aula: seguir o dinheiro até quem deve",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No terceiro ano, a pergunta cabe no pote",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos iniciais, o pote, a cantina e um jogo, cada um ligado a quem guarda; no dos anos finais e Ensino Médio, um documento inventado com duas linhas marcadas, quem distribui e quem deve."
+        },
+        {
+          "ancora": "No terceiro ano, a pergunta cabe no pote",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é confiar no nome que aparece na tela",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra uma empresa fechada com uma interrogação; o da evidência, um documento novo sem marcas."
+        },
+        {
+          "ancora": "O erro comum é confiar no nome que aparece na tela",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Que dinheiro dos seus estudantes está guardado com uma empresa, um aplicativo ou a escola?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra o mapa com os lugares vazios; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que dinheiro dos seus estudantes está guardado com uma empresa, um aplicativo ou a escola?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, façam o mapa de onde está o dinheiro de uma família inventada",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é o mapa com duas etiquetas vazias, quem guarda e quem deve."
+        },
+        {
+          "ancora": "Na sua próxima aula, façam o mapa de onde está o dinheiro de uma família inventada",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o mapa e as duas etiquetas vazias."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a12",
+      "aula": 12,
+      "duracaoEstimadaS": 128,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto", "debinha-crianca"],
+      "cenario": "patio-feira",
+      "objetos": [
+        "barraca-brigadeiro",
+        "barraca-suco",
+        "quadro-socios",
+        "emprestimo-colega",
+        "limonada-fichas",
+        "bolsa-indice-fundo",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "Para a feira da escola, a turma do nono ano montou duas barracas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se der lucro, eu fico com mais, a ideia foi minha.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A turma virou um laboratório da aula",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "No terceiro ano, a sociedade é uma barraca de limonada com fichas",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Antes de entrar numa sociedade como essa, o que os seus estudantes deveriam combinar?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Para a feira da escola, a turma do nono ano montou duas barracas",
+          "alvo": "barraca-brigadeiro",
+          "mecanismo": "aparecer",
+          "detalhe": "Pátio da feira; a barraca de brigadeiros com três sócios atrás do balcão e, ao lado, a barraca de suco."
+        },
+        {
+          "ancora": "Se der lucro, eu fico com mais, a ideia foi minha.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "A turma virou um laboratório da aula",
+          "alvo": "quadro-socios",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Júlio sai do quadro. À esquerda, o quadro dos sócios com uma seta para cima e outra para baixo, lucro e prejuízo; à direita, o colega que emprestou, com uma seta de ida e outra de volta do mesmo tamanho."
+        },
+        {
+          "ancora": "No terceiro ano, a sociedade é uma barraca de limonada com fichas",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau dos anos iniciais, a limonada com fichas divididas antes da venda; no do 5º ano, uma barra partida em duas partes, uma o dobro da outra; no do Ensino Médio, três cartões, bolsa, índice e fundo, com uma linha que sobe e desce."
+        },
+        {
+          "ancora": "No terceiro ano, a sociedade é uma barraca de limonada com fichas",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é achar que o sócio sempre recebe de volta o que colocou",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra a barraca com o balcão vazio; o da evidência, um quadro de sociedade novo em branco."
+        },
+        {
+          "ancora": "O erro comum é achar que o sócio sempre recebe de volta o que colocou",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Antes de entrar numa sociedade como essa, o que os seus estudantes deveriam combinar?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra três mãos sobre o balcão e um balão vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Antes de entrar numa sociedade como essa, o que os seus estudantes deveriam combinar?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, inventem com a turma uma pequena sociedade",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um balcão com três lugares e uma linha vazia, como se divide."
+        },
+        {
+          "ancora": "Na sua próxima aula, inventem com a turma uma pequena sociedade",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o balcão de três lugares e a linha vazia."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a13",
+      "aula": 13,
+      "duracaoEstimadaS": 126,
+      "conduz": "julio",
+      "elenco": ["julio", "debinha-crianca", "dede-arquiteto"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "votacao-passeio",
+        "cartao-agora",
+        "cartao-depois",
+        "linha-de-datas",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, a turma votava o prêmio da campanha de leitura",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu quero agora, depois a gente nem lembra mais!",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Não existe uma resposta certa para todo mundo",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "No terceiro ano, a escolha é concreta",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que escolha entre agora e depois aparece na rotina da sua turma?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, a turma votava o prêmio da campanha de leitura",
+          "alvo": "votacao-passeio",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 3º ano; no quadro, dois desenhos, um ônibus pequeno com a palavra agora e um ônibus grande com a palavra depois."
+        },
+        {
+          "ancora": "No terceiro ano, a turma votava o prêmio da campanha de leitura",
+          "alvo": "julio",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Eu quero agora, depois a gente nem lembra mais!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Não existe uma resposta certa para todo mundo",
+          "alvo": "cartao-depois",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Júlio sai do quadro. Os dois desenhos ficam lado a lado, cada um com um relógio e uma etiqueta vazia: o que entrega, e quando."
+        },
+        {
+          "ancora": "No terceiro ano, a escolha é concreta",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau da Educação Infantil, um biscoito agora e dois depois; no dos anos iniciais, os dois ônibus; no dos anos finais, uma barra que precisa crescer até a mesma cesta; no do Ensino Médio, valores em datas diferentes que caminham até uma data comum."
+        },
+        {
+          "ancora": "No terceiro ano, a escolha é concreta",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O erro comum é comparar valores de datas diferentes",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra dois valores com calendários diferentes; o da evidência, uma linha de datas nova, vazia."
+        },
+        {
+          "ancora": "O erro comum é comparar valores de datas diferentes",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Que escolha entre agora e depois aparece na rotina da sua turma?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra um relógio e um balão vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que escolha entre agora e depois aparece na rotina da sua turma?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, ofereça à turma uma escolha pequena entre agora e depois",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são dois relógios, agora e depois, e uma linha vazia para a razão."
+        },
+        {
+          "ancora": "Na sua próxima aula, ofereça à turma uma escolha pequena entre agora e depois",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com os dois relógios e a linha vazia para a razão."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-sala-a14",
+      "aula": 14,
+      "duracaoEstimadaS": 130,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto", "debinha-crianca"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "mensagem-grupo",
+        "cadeado-codigo",
+        "canal-oficial",
+        "frase-de-turma",
+        "sinais-golpe",
+        "caminho-de-volta",
+        "regua-etapas",
+        "quadro-mediacao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, um estudante mostrou uma mensagem",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "É só um código, professor, o que pode dar errado?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Na Educação Infantil e no primeiro ano, a regra é parar e chamar um adulto",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Se um estudante seu recebesse hoje um pedido de código",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, um estudante mostrou uma mensagem",
+          "alvo": "mensagem-grupo",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano; um celular desenhado com uma mensagem inventada no grupo da turma, com moedas de jogo e o pedido de código borrado, e selo de exemplo."
+        },
+        {
+          "ancora": "É só um código, professor, o que pode dar errado?",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Aqui a regra é de segurança",
+          "alvo": "cadeado-codigo",
+          "mecanismo": "trajeto",
+          "detalhe": "Júlio em plano médio; o código entra num cadeado que se fecha com um clique; ao lado, um caminho do estudante até um adulto e do adulto até o canal oficial da empresa."
+        },
+        {
+          "ancora": "Aqui a regra é de segurança",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Na Educação Infantil e no primeiro ano, a regra é parar e chamar um adulto",
+          "alvo": "regua-etapas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das etapas entra na base do painel, com quatro degraus (Educação Infantil, anos iniciais, anos finais, Ensino Médio), cada um com o selo da referência da BNCC quando há. No degrau da Educação Infantil, uma mão aberta de parar e um adulto; no dos anos iniciais, a frase da turma num balão; no dos anos finais e Ensino Médio, três ícones: relógio de urgência, presente e dedo nos lábios."
+        },
+        {
+          "ancora": "Na Educação Infantil e no primeiro ano, a regra é parar e chamar um adulto",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "A outra metade da aula é conferir a resposta",
+          "alvo": "quadro-mediacao",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da mediação entra no painel, com três cartões em sequência: erro comum, pergunta, evidência; cada um acende quando a fala chega nele. O cartão da pergunta mostra uma seta que volta do resultado aos dados; o da evidência, uma questão nova com a unidade marcada."
+        },
+        {
+          "ancora": "A outra metade da aula é conferir a resposta",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Se um estudante seu recebesse hoje um pedido de código",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra um celular com um cadeado e um balão vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Se um estudante seu recebesse hoje um pedido de código",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, combine com a turma uma frase curta para pedidos de código ou senha",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um balão de frase vazio ao lado de um cadeado."
+        },
+        {
+          "ancora": "Na sua próxima aula, combine com a turma uma frase curta para pedidos de código ou senha",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o balão de frase vazio e o cadeado."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a01-p01",
+      "aula": 15,
+      "duracaoEstimadaS": 129,
+      "conduz": "julio",
+      "elenco": ["julio"],
+      "cenario": "sala-professores",
+      "objetos": [
+        "caderno-lista-temas",
+        "quadro-tres-colunas",
+        "selo-bncc",
+        "selo-olitef",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "Nas seis últimas aulas, a conversa sai da matemática do dinheiro",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Eu abri o caderno e fiz uma lista de temas",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "Uma lista de temas não diz o que a turma vai conseguir fazer",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "No meu caderno, cada tema virou uma linha com três colunas",
+          "plano": "detalhe",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "No seu planejamento atual, que tema ainda está escrito como assunto",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Nas seis últimas aulas, a conversa sai da matemática do dinheiro",
+          "alvo": "caderno-lista-temas",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio em plano médio na sala dos professores; o quadro abre para a mesa de planejamento."
+        },
+        {
+          "ancora": "Nas seis últimas aulas, a conversa sai da matemática do dinheiro",
+          "alvo": "julio",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Eu abri o caderno e fiz uma lista de temas",
+          "alvo": "caderno-lista-temas",
+          "mecanismo": "contar",
+          "detalhe": "O caderno aberto com quatro temas em lista, um embaixo do outro."
+        },
+        {
+          "ancora": "Uma lista de temas não diz o que a turma vai conseguir fazer",
+          "alvo": "quadro-tres-colunas",
+          "mecanismo": "troca de estado",
+          "detalhe": "A lista se apaga; no lugar, uma pergunta em ícones: um estudante, uma seta e um olho."
+        },
+        {
+          "ancora": "Uma lista de temas não diz o que a turma vai conseguir fazer",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Depois vêm as referências",
+          "alvo": "selo-olitef",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois selos entram no painel: o da BNCC, com a faixa tema contemporâneo e uma escada do 1º ano ao Ensino Médio; o da OLITEF, com três ícones, um para cada macrotema."
+        },
+        {
+          "ancora": "Depois vêm as referências",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "No meu caderno, cada tema virou uma linha com três colunas",
+          "alvo": "quadro-tres-colunas",
+          "mecanismo": "separar e juntar",
+          "detalhe": "O quadro de três colunas, o que faz, onde observo, com que apoio, preenche a linha da liquidez com ícones: um cofre com um calendário, uma situação nova, uma tabela de prazos."
+        },
+        {
+          "ancora": "No seu planejamento atual, que tema ainda está escrito como assunto",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra uma lista com uma linha vazia ao lado; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "No seu planejamento atual, que tema ainda está escrito como assunto",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula de planejamento, reescreva um tema do seu plano em três colunas",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é o quadro de três colunas vazio."
+        },
+        {
+          "ancora": "Na sua próxima aula de planejamento, reescreva um tema do seu plano em três colunas",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o quadro de três colunas vazio."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a01-p02",
+      "aula": 15,
+      "duracaoEstimadaS": 103,
+      "conduz": "julio",
+      "elenco": ["julio", "debinha-crianca"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "problema-despesa",
+        "cartoes-barreiras",
+        "fichas-papel",
+        "grafico-eixos",
+        "registro-apoio",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, a Debinha acertava todas as trocas com fichas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu sei fazer, só não entendi a pergunta.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Uma resposta errada pode ter origens diferentes",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "No nono ano, a mesma investigação vale para um gráfico",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "Aceite a resposta falada, o desenho e a demonstração como evidência",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Pense no último erro que se repetiu na sua turma.",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, a Debinha acertava todas as trocas com fichas",
+          "alvo": "problema-despesa",
+          "mecanismo": "troca de estado",
+          "detalhe": "Sala do 3º ano; a Debinha troca fichas com facilidade e, depois, olha para uma folha com um problema e a palavra despesa em destaque."
+        },
+        {
+          "ancora": "Eu sei fazer, só não entendi a pergunta.",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Uma resposta errada pode ter origens diferentes",
+          "alvo": "cartoes-barreiras",
+          "mecanismo": "contar",
+          "detalhe": "Júlio sai do quadro. Quatro cartões entram no painel: palavra, leitura, operação, ideia; um de cada vez."
+        },
+        {
+          "ancora": "Uma resposta errada pode ter origens diferentes",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Com a Debinha, eu expliquei a palavra despesa e ofereci outro caso",
+          "alvo": "fichas-papel",
+          "mecanismo": "mover",
+          "detalhe": "O cartão palavra acende; ao lado, o mesmo caso em fichas, e a Debinha resolve."
+        },
+        {
+          "ancora": "No nono ano, a mesma investigação vale para um gráfico",
+          "alvo": "grafico-eixos",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Um gráfico de linhas inventado com os eixos contornados, sem números; o cartão leitura acende."
+        },
+        {
+          "ancora": "Aceite a resposta falada, o desenho e a demonstração como evidência",
+          "alvo": "registro-apoio",
+          "mecanismo": "aparecer",
+          "detalhe": "Três ícones, boca, lápis e mão, entram ao lado de uma folha de registro com a linha apoio."
+        },
+        {
+          "ancora": "Aceite a resposta falada, o desenho e a demonstração como evidência",
+          "alvo": "julio",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Pense no último erro que se repetiu na sua turma.",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra três cartões vazios, leitura, operação e ideia; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Pense no último erro que se repetiu na sua turma.",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, quando um erro se repetir",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são três portas para o mesmo caso: fichas, tabela e voz."
+        },
+        {
+          "ancora": "Na sua próxima aula, quando um erro se repetir",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com as três portas para o mesmo caso."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a02-p01",
+      "aula": 16,
+      "duracaoEstimadaS": 117,
+      "conduz": "julio",
+      "elenco": ["julio"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "tabuleiro-saldo",
+        "escada-representacoes",
+        "tabela-juros-inventada",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, a turma movia fichas num tabuleiro de saldo",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Quando eu passei para o caderno, metade da turma se perdeu",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Uma representação ajuda quando torna visível a relação",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "Na turma, eu voltei às fichas e pus o caderno do lado",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "No nono ano, a mesma ponte vale para os juros",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "E o material concreto não precisa sair quando a fórmula chega",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua turma, em que passagem",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, a turma movia fichas num tabuleiro de saldo",
+          "alvo": "tabuleiro-saldo",
+          "mecanismo": "mover",
+          "detalhe": "Sala do 3º ano; o tabuleiro de saldo com duas áreas, disponíveis e usadas; colegas movem fichas."
+        },
+        {
+          "ancora": "Quando eu passei para o caderno, metade da turma se perdeu",
+          "alvo": "tabuleiro-saldo",
+          "mecanismo": "troca de estado",
+          "detalhe": "O tabuleiro some e fica só o caderno; metade das crianças, figurantes, faz expressão `duvida`."
+        },
+        {
+          "ancora": "Uma representação ajuda quando torna visível a relação",
+          "alvo": "escada-representacoes",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio sai do quadro. Uma escada de quatro degraus: objetos, desenho, tabela, expressão; uma seta sobe e outra volta."
+        },
+        {
+          "ancora": "Na turma, eu voltei às fichas e pus o caderno do lado",
+          "alvo": "tabuleiro-saldo",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "As fichas voltam ao lado do caderno; uma representação nova entra por vez, e a turma aponta o que cada marca significa."
+        },
+        {
+          "ancora": "Na turma, eu voltei às fichas e pus o caderno do lado",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No nono ano, a mesma ponte vale para os juros",
+          "alvo": "tabela-juros-inventada",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Uma tabela inventada com três linhas, 100, 110 e 121; uma seta liga a segunda linha à base de 110; a fórmula aparece só depois, embaixo."
+        },
+        {
+          "ancora": "E o material concreto não precisa sair quando a fórmula chega",
+          "alvo": "tabuleiro-saldo",
+          "mecanismo": "copiar",
+          "detalhe": "As fichas continuam num canto do painel, ao lado da fórmula."
+        },
+        {
+          "ancora": "E o material concreto não precisa sair quando a fórmula chega",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Na sua turma, em que passagem",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra a escada com um degrau vazio; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua turma, em que passagem",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, ponha duas representações lado a lado",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são duas representações com uma linha de ligação vazia."
+        },
+        {
+          "ancora": "Na sua próxima aula, ponha duas representações lado a lado",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com as duas representações e a linha de ligação vazia."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a02-p02",
+      "aula": 16,
+      "duracaoEstimadaS": 122,
+      "conduz": "julio",
+      "elenco": ["julio"],
+      "cenario": "sala-professores",
+      "objetos": [
+        "cartao-conceito-fica",
+        "regua-faixas",
+        "fichas-papel",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "Na reunião de planejamento, uma colega do primeiro ano comentou",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Adaptar não é trocar o conceito por uma lição de moral",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "O Guia de Perfis mostra o que cabe em cada faixa",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que conceito você deixou para depois",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na reunião de planejamento, uma colega do primeiro ano comentou",
+          "alvo": "cartao-conceito-fica",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala dos professores; a reunião em volta da mesa; uma colega, figurante, cruza os braços."
+        },
+        {
+          "ancora": "Adaptar não é trocar o conceito por uma lição de moral",
+          "alvo": "cartao-conceito-fica",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Júlio sai do quadro. No painel, um cartão fixo, o conceito, e três controles ao lado que mudam: linguagem, apoio e tamanho dos números."
+        },
+        {
+          "ancora": "O Guia de Perfis mostra o que cabe em cada faixa",
+          "alvo": "regua-faixas",
+          "mecanismo": "contar",
+          "detalhe": "A régua das seis faixas, da Faísca ao Visionário, acende uma por vez, cada uma com um ícone: uma troca, moedas, dez por cento, tabela, dois descontos, um índice."
+        },
+        {
+          "ancora": "O Guia de Perfis mostra o que cabe em cada faixa",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O avançado de uma faixa aumenta o raciocínio",
+          "alvo": "cartao-conceito-fica",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Uma tarefa básica e a mesma tarefa com uma condição nova, um calendário que muda; os números continuam do mesmo tamanho."
+        },
+        {
+          "ancora": "O avançado de uma faixa aumenta o raciocínio",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Que conceito você deixou para depois",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra uma caixa com a etiqueta depois e uma interrogação; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que conceito você deixou para depois",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, escolha um conceito da sua turma e escreva duas versões da mesma tarefa",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são duas folhas, uma com fichas e outra com um calendário, ambas com linhas vazias."
+        },
+        {
+          "ancora": "Na sua próxima aula, escolha um conceito da sua turma e escreva duas versões da mesma tarefa",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com as duas folhas e as linhas vazias."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a03-p01",
+      "aula": 17,
+      "duracaoEstimadaS": 118,
+      "conduz": "julio",
+      "elenco": ["julio"],
+      "cenario": "sala-ensino-medio",
+      "objetos": [
+        "quadro-formula",
+        "barra-saldo",
+        "barra-cesta",
+        "tabela-bases",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No Ensino Médio, uma turma copiou do quadro a fórmula do ganho real",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Uma resolução didática mostra por que a conta foi escolhida",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "No ganho real, eu comecei pelo poder de compra",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "O mesmo vale para os juros",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Que fórmula a sua turma usa sem saber de onde ela vem?",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No Ensino Médio, uma turma copiou do quadro a fórmula do ganho real",
+          "alvo": "quadro-formula",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do Ensino Médio; uma fórmula no quadro e a turma, figurante, copiando."
+        },
+        {
+          "ancora": "Uma resolução didática mostra por que a conta foi escolhida",
+          "alvo": "quadro-formula",
+          "mecanismo": "aparecer",
+          "detalhe": "Quatro passos entram no painel em sequência: pergunta, dados na mesma unidade, relação e conta, conferência."
+        },
+        {
+          "ancora": "Uma resolução didática mostra por que a conta foi escolhida",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "No ganho real, eu comecei pelo poder de compra",
+          "alvo": "barra-saldo",
+          "mecanismo": "barra em escala fixa",
+          "detalhe": "Duas barras em escala fixa: o saldo de 100 a 108 e a cesta de 100 a 104; a barra do saldo é dividida pela da cesta e sobra um pedaço pequeno."
+        },
+        {
+          "ancora": "O mesmo vale para os juros",
+          "alvo": "tabela-bases",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Duas tabelas inventadas lado a lado, simples e composta, com a base de cada linha contornada."
+        },
+        {
+          "ancora": "O mesmo vale para os juros",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Que fórmula a sua turma usa sem saber de onde ela vem?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra uma fórmula com uma interrogação; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que fórmula a sua turma usa sem saber de onde ela vem?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, antes de mostrar uma fórmula",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é uma tabela com uma fórmula vazia ao lado."
+        },
+        {
+          "ancora": "Na sua próxima aula, antes de mostrar uma fórmula",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com a tabela e a fórmula vazia ao lado."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a03-p02",
+      "aula": 17,
+      "duracaoEstimadaS": 107,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "video-influenciador-inventado",
+        "cartoes-termos",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, o Dedé trouxe para a aula o vídeo de um influenciador",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Um influenciador garantiu que essa ação só sobe, professor.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Muitos erros nessa parte são de classificação",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "Na turma, cada termo virou um cartão com a pergunta a que ele responde",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Os exemplos da aula são modelos de estudo",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, o Dedé trouxe para a aula o vídeo de um influenciador",
+          "alvo": "video-influenciador-inventado",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano; na tela de projeção, um vídeo inventado, sem rosto real nem marca, com uma seta subindo e selo de exemplo."
+        },
+        {
+          "ancora": "Um influenciador garantiu que essa ação só sobe, professor.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Muitos erros nessa parte são de classificação",
+          "alvo": "cartoes-termos",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Júlio sai do quadro. Seis cartões em três pares: bolsa e índice, taxa de referência e produção, dívida e participação; cada par se separa quando é dito."
+        },
+        {
+          "ancora": "Na turma, cada termo virou um cartão com a pergunta a que ele responde",
+          "alvo": "cartoes-termos",
+          "mecanismo": "troca de estado",
+          "detalhe": "Cada cartão ganha um ícone de pergunta; a seta do vídeo tenta entrar em cada um e volta."
+        },
+        {
+          "ancora": "Na turma, cada termo virou um cartão com a pergunta a que ele responde",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Os exemplos da aula são modelos de estudo",
+          "alvo": "cartoes-termos",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio volta ao quadro; ao lado, um selo de modelo de estudo."
+        },
+        {
+          "ancora": "Os exemplos da aula são modelos de estudo",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Que termo financeiro a sua turma repete sem saber a que pergunta ele responde?",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra um cartão de termo em branco; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que termo financeiro a sua turma repete sem saber a que pergunta ele responde?",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, monte com a turma cartões de termos",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um cartão de termo com a linha da pergunta vazia."
+        },
+        {
+          "ancora": "Na sua próxima aula, monte com a turma cartões de termos",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o cartão de termo e a linha da pergunta vazia."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a04-p01",
+      "aula": 18,
+      "duracaoEstimadaS": 106,
+      "conduz": "julio",
+      "elenco": ["julio"],
+      "cenario": "sala-professores",
+      "objetos": [
+        "problema-cem-mil",
+        "tres-niveis",
+        "familia-problemas",
+        "alternativas-plausiveis",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "Para a biblioteca de exercícios do projeto",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Aumentar os números não torna a tarefa mais exigente",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Uma família de problemas pode começar reconhecendo que o frete entra no custo",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "Antes de usar um problema, confira se os dados bastam",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "No último problema que você aplicou",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Para a biblioteca de exercícios do projeto",
+          "alvo": "problema-cem-mil",
+          "mecanismo": "troca de estado",
+          "detalhe": "Sala dos professores; uma folha com um problema em que o número cresce de tamanho, com mais algarismos."
+        },
+        {
+          "ancora": "Aumentar os números não torna a tarefa mais exigente",
+          "alvo": "tres-niveis",
+          "mecanismo": "contar",
+          "detalhe": "Três degraus, básico, intermediário e avançado, cada um com um ícone: um fundamento, dados selecionados, duas relações combinadas."
+        },
+        {
+          "ancora": "Aumentar os números não torna a tarefa mais exigente",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Uma família de problemas pode começar reconhecendo que o frete entra no custo",
+          "alvo": "familia-problemas",
+          "mecanismo": "aparecer",
+          "detalhe": "Três problemas em sequência: um caminhão de frete, duas ofertas lado a lado e, por último, pacotes de tamanhos diferentes com uma necessidade limitada."
+        },
+        {
+          "ancora": "Antes de usar um problema, confira se os dados bastam",
+          "alvo": "alternativas-plausiveis",
+          "mecanismo": "troca de estado",
+          "detalhe": "Cinco alternativas; duas com erros plausíveis destacadas e uma absurda que se apaga."
+        },
+        {
+          "ancora": "Antes de usar um problema, confira se os dados bastam",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No último problema que você aplicou",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra um problema com uma condição em branco; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "No último problema que você aplicou",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, pegue um problema básico da sua turma",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é uma folha com uma linha de condição vazia."
+        },
+        {
+          "ancora": "Na sua próxima aula, pegue um problema básico da sua turma",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com a folha e a linha de condição vazia."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a04-p02",
+      "aula": 18,
+      "duracaoEstimadaS": 100,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "titulos-inventados",
+        "calendario-formatura",
+        "registro-apoio",
+        "simulado-reservado",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No nono ano, o Dedé escolheu o título com a maior taxa",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Esse rende mais, então é o melhor, professor.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Mediar não é dar a resposta, nem deixar o estudante sozinho",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "No simulado, o papel da pergunta muda",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "Que pergunta você costuma fazer quando um estudante trava",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No nono ano, o Dedé escolheu o título com a maior taxa",
+          "alvo": "titulos-inventados",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano; dois títulos inventados na tela, um com a taxa maior; o calendário da formatura com a data marcada antes do vencimento."
+        },
+        {
+          "ancora": "Esse rende mais, então é o melhor, professor.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Mediar não é dar a resposta, nem deixar o estudante sozinho",
+          "alvo": "calendario-formatura",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma seta sai da pergunta do Júlio e para no calendário da formatura, sem chegar a nenhum dos títulos."
+        },
+        {
+          "ancora": "Mediar não é dar a resposta, nem deixar o estudante sozinho",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Ensinar não é o problema",
+          "alvo": "registro-apoio",
+          "mecanismo": "contar",
+          "detalhe": "A folha de registro com três linhas de apoio: pergunta, exemplo, leitura; cada uma recebe um ícone."
+        },
+        {
+          "ancora": "Ensinar não é o problema",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "No simulado, o papel da pergunta muda",
+          "alvo": "simulado-reservado",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "A mesma pergunta aparece duas vezes: no estudo, com o ícone de uma lâmpada; no simulado reservado, com o ícone de uma pista."
+        },
+        {
+          "ancora": "Que pergunta você costuma fazer quando um estudante trava",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra um balão vazio com uma seta; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Que pergunta você costuma fazer quando um estudante trava",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, escreva antes duas perguntas de mediação",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são dois balões de pergunta vazios."
+        },
+        {
+          "ancora": "Na sua próxima aula, escreva antes duas perguntas de mediação",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com os dois balões de pergunta vazios."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a05-p01",
+      "aula": 19,
+      "duracaoEstimadaS": 93,
+      "conduz": "julio",
+      "elenco": ["julio"],
+      "cenario": "sala-professores",
+      "objetos": [
+        "lista-corrigida",
+        "categorias-erro",
+        "rubrica",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "Na correção de uma lista do sétimo ano",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O gabarito mostra a letra escolhida",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "As categorias descrevem a tarefa, e não a pessoa",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "Na sua última correção",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na correção de uma lista do sétimo ano",
+          "alvo": "lista-corrigida",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala dos professores; uma pilha de listas e, na de cima, a resposta circulada no lugar do preço final."
+        },
+        {
+          "ancora": "O gabarito mostra a letra escolhida",
+          "alvo": "lista-corrigida",
+          "mecanismo": "separar e juntar",
+          "detalhe": "A letra marcada à esquerda; à direita, quatro peças: dado, regra, conta, interpretação."
+        },
+        {
+          "ancora": "O gabarito mostra a letra escolhida",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Use categorias simples para registrar o que falta",
+          "alvo": "categorias-erro",
+          "mecanismo": "contar",
+          "detalhe": "Sete etiquetas entram uma por vez; a de interpretação acende sobre a resposta circulada."
+        },
+        {
+          "ancora": "Use categorias simples para registrar o que falta",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "As categorias descrevem a tarefa, e não a pessoa",
+          "alvo": "rubrica",
+          "mecanismo": "aparecer",
+          "detalhe": "A rubrica entra com três ícones de resposta aceitos, boca, lápis e desenho."
+        },
+        {
+          "ancora": "Na sua última correção",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra uma resposta errada com uma etiqueta vazia; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua última correção",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima correção, escolha três respostas erradas",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são três respostas com etiquetas vazias."
+        },
+        {
+          "ancora": "Na sua próxima correção, escolha três respostas erradas",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com as três respostas e as etiquetas vazias."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a05-p02",
+      "aula": 19,
+      "duracaoEstimadaS": 108,
+      "conduz": "julio",
+      "elenco": ["julio", "dede-arquiteto"],
+      "cenario": "sala-nono-ano",
+      "objetos": [
+        "folha-simulado",
+        "amostra-tema",
+        "niveis-olitef",
+        "gabarito-comentado",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No fim do semestre, a escola inscreveu as turmas na OLITEF",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Acertei as duas de renda variável, então já sei tudo.",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Um simulado é uma amostra do desempenho",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "O simulado fica separado das listas abertas",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "Depois do último simulado da sua turma",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No fim do semestre, a escola inscreveu as turmas na OLITEF",
+          "alvo": "folha-simulado",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 9º ano depois do simulado; folhas recolhidas e o Dedé saindo da carteira com os braços para cima."
+        },
+        {
+          "ancora": "Acertei as duas de renda variável, então já sei tudo.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[pleased, lively voice]"
+        },
+        {
+          "ancora": "Um simulado é uma amostra do desempenho",
+          "alvo": "amostra-tema",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Um tema grande desenhado como um pote cheio de bolinhas; duas bolinhas saem para uma lupa."
+        },
+        {
+          "ancora": "Um simulado é uma amostra do desempenho",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "No regulamento de dois mil e vinte e sete que consultamos",
+          "alvo": "niveis-olitef",
+          "mecanismo": "contar",
+          "detalhe": "Uma escada de níveis: Anos Iniciais, do 3º ao 5º ano, com 15; três degraus do 6º ano ao Ensino Médio, com 20; ícones de cinco alternativas, sem calculadora; antes do 3º ano, um degrau tracejado de preparação de base."
+        },
+        {
+          "ancora": "No regulamento de dois mil e vinte e sete que consultamos",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "O simulado fica separado das listas abertas",
+          "alvo": "gabarito-comentado",
+          "mecanismo": "troca de estado",
+          "detalhe": "O gabarito comentado aparece só depois de uma linha de entrega; ao lado, um selo de treino e devolutiva, sem medalha."
+        },
+        {
+          "ancora": "Depois do último simulado da sua turma",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Júlio volta ao quadro; o cartão da pergunta mostra a lupa sobre um pote e uma interrogação; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Depois do último simulado da sua turma",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula depois de um simulado",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é um tema com uma situação nova em branco."
+        },
+        {
+          "ancora": "Na sua próxima aula depois de um simulado",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com o tema e a situação nova em branco."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a06-p01",
+      "aula": 20,
+      "duracaoEstimadaS": 108,
+      "conduz": "julio",
+      "elenco": ["julio"],
+      "cenario": "sala-terceiro-ano",
+      "objetos": [
+        "familia-inventada",
+        "cartao-sem-dados",
+        "bilhete-familias",
+        "canal-ajuda-escola",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No terceiro ano, durante uma atividade de orçamento",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Dinheiro é um assunto de família",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Naquele dia, eu acolhi o comentário em poucas palavras",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "Alguns temas pedem um adulto atento",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Na sua turma, que atividade de dinheiro poderia expor",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No terceiro ano, durante uma atividade de orçamento",
+          "alvo": "familia-inventada",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do 3º ano em silêncio; a folha da atividade com uma família inventada sobre as mesas."
+        },
+        {
+          "ancora": "Dinheiro é um assunto de família",
+          "alvo": "cartao-sem-dados",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Júlio em plano médio; ao lado, uma pasta fechada com um cadeado, renda, dívida, extrato, e um cartão aberto: família inventada."
+        },
+        {
+          "ancora": "Dinheiro é um assunto de família",
+          "alvo": "julio",
+          "pose": "palma"
+        },
+        {
+          "ancora": "Naquele dia, eu acolhi o comentário em poucas palavras",
+          "alvo": "bilhete-familias",
+          "mecanismo": "aparecer",
+          "detalhe": "A turma volta para a família inventada; depois, um bilhete às famílias com três linhas em ícones: o que foi estudado, o apoio em casa, como registrar dúvida."
+        },
+        {
+          "ancora": "Alguns temas pedem um adulto atento",
+          "alvo": "canal-ajuda-escola",
+          "mecanismo": "trajeto",
+          "detalhe": "Quatro ícones, dado com proibido para menores, controle de jogo, sacola e anzol, e um caminho até a porta da coordenação."
+        },
+        {
+          "ancora": "Alguns temas pedem um adulto atento",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Na sua turma, que atividade de dinheiro poderia expor",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra uma atividade com uma lupa e uma interrogação; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "Na sua turma, que atividade de dinheiro poderia expor",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula, revise uma atividade de dinheiro",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone é a família inventada com uma linha vazia."
+        },
+        {
+          "ancora": "Na sua próxima aula, revise uma atividade de dinheiro",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com a família inventada e a linha vazia."
+    },
+    {
+      "clipe": "olitef-realizador-educadores-a06-p02",
+      "aula": 20,
+      "duracaoEstimadaS": 106,
+      "conduz": "julio",
+      "elenco": ["julio"],
+      "cenario": "sala-professores",
+      "objetos": [
+        "plano-cinco-pecas",
+        "plano-porcentagem",
+        "calendario-revisao",
+        "cartao-pergunta",
+        "cartao-proxima-aula"
+      ],
+      "planos": [
+        {
+          "ancora": "No fim do ano, a coordenação me pediu o plano do projeto",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Um plano de ensino completo liga cinco peças",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "No meu plano de porcentagem",
+          "plano": "comparação",
+          "alvo": "painel"
+        },
+        {
+          "ancora": "E o plano tem dia marcado para ser revisto",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "No seu plano para o próximo semestre",
+          "plano": "médio"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No fim do ano, a coordenação me pediu o plano do projeto",
+          "alvo": "calendario-revisao",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala dos professores; o calendário de parede no fim do ano e o caderno fechado sobre a mesa."
+        },
+        {
+          "ancora": "Um plano de ensino completo liga cinco peças",
+          "alvo": "plano-cinco-pecas",
+          "mecanismo": "contar",
+          "detalhe": "Cinco peças de quebra-cabeça entram uma por vez e se encaixam: objetivo, explicação, prática, avaliação, revisão."
+        },
+        {
+          "ancora": "Um plano de ensino completo liga cinco peças",
+          "alvo": "julio",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "No meu plano de porcentagem",
+          "alvo": "plano-porcentagem",
+          "mecanismo": "trajeto",
+          "detalhe": "As peças ganham o conteúdo da porcentagem: todo e parte, três níveis de prática, um simulado reservado e uma seta de volta da dúvida à explicação."
+        },
+        {
+          "ancora": "E o plano tem dia marcado para ser revisto",
+          "alvo": "calendario-revisao",
+          "mecanismo": "aparecer",
+          "detalhe": "O calendário com um dia circulado; ao lado, uma nota com a data das fontes."
+        },
+        {
+          "ancora": "E o plano tem dia marcado para ser revisto",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No seu plano para o próximo semestre",
+          "alvo": "cartao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão da pergunta mostra as cinco peças com duas vazias; nada se mexe. Pausa de 4 s."
+        },
+        {
+          "ancora": "No seu plano para o próximo semestre",
+          "alvo": "julio",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na sua próxima aula de planejamento, monte o plano de um tema com as cinco peças",
+          "alvo": "cartao-proxima-aula",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O cartão Na próxima aula entra ao lado do Júlio, com um ícone da ação e uma linha em branco embaixo. O ícone são as cinco peças vazias e um calendário."
+        },
+        {
+          "ancora": "Na sua próxima aula de planejamento, monte o plano de um tema com as cinco peças",
+          "alvo": "julio",
+          "pose": "apresentar"
+        }
+      ],
+      "terminaEm": "Cartão Na próxima aula com as cinco peças vazias e o calendário."
+    }
+  ]
+}

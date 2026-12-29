@@ -41,8 +41,9 @@ export function FocusModeToggle({ target }: { target: 'nav' | 'outline' }) {
       onToggle={toggle}
       className={
         target === 'nav'
-          ? 'border-(--menu-2) bg-(--menu) text-(--menu-texto)'
-          : 'z-[62] border-border bg-card text-foreground lg:z-[42]'
+          ? 'h-14 rounded-r-2xl border-(--menu-2) bg-(--menu) text-(--menu-texto)'
+          : // Na tela menor a lista é uma gaveta: abre pelo "Aulas" do alto e fecha pelo X dela.
+            'border-border bg-card text-foreground max-lg:hidden'
       }
     />
   )

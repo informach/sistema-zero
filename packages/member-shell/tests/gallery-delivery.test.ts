@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { GalleryDeliveryPlan } from '@sistemazero/core/learning'
 import { assetToJson, createLessonAsset } from '@sistemazero/pinta/assets'
 import { authoringFixture } from '../../members/tests/fakes/studio-authoring-policy'
+import { learningDeliveryActor } from '../src/lib/learning-delivery-actor'
 import type { SessionUser } from '../src/lib/types'
 import type { CallOpts } from '../src/server/gateway'
 
@@ -16,6 +17,8 @@ const user: SessionUser = {
   role: 'customer',
   status: 'active',
   activeProfile: { accountId: randomUUID() },
+  kids: { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
+  sessionExpiresAt: new Date(Date.now() + 600_000).toISOString(),
 }
 const lessonId = randomUUID(),
   blockId = randomUUID(),
@@ -59,12 +62,16 @@ function setup(
   let failCopy = false,
     invalidFile = false
   const route = createGalleryDeliveryRoutes(
-    { getSession: async () => current },
+    {
+      getSession: async () => current,
+      verifyAccessToken: async () => ({ ok: false, expired: true }),
+    },
     {
       gatewayFetch: async (path, opts) => {
         calls.push({ path, opts })
         return { status: 200, body: plan }
       },
+      refreshSession: async () => ({ state: 'invalid' }),
       gatewayFetchHmac: async (path, opts) => {
         calls.push({ path, opts })
         return { status: 200, body: { submittedAt: 'now' } }
@@ -154,9 +161,13 @@ test.each([
     let committed: CallOpts | undefined
     const signed: string[] = []
     const route = createGalleryDeliveryRoutes(
-      { getSession: async () => user },
+      {
+        getSession: async () => user,
+        verifyAccessToken: async () => ({ ok: false, expired: true }),
+      },
       {
         gatewayFetch: async () => ({ status: 200, body: plan }),
+        refreshSession: async () => ({ state: 'invalid' }),
         gatewayFetchHmac: async (_path, opts) => {
           committed = opts
           return { status: 200, body: { submittedAt: 'now' } }
@@ -204,7 +215,7 @@ test('JavaScript Pro gallery deliveries retain tree and existing inline checks w
   }
   let committed: CallOpts | undefined
   const route = createGalleryDeliveryRoutes(
-    { getSession: async () => user },
+    { getSession: async () => user, verifyAccessToken: async () => ({ ok: false, expired: true }) },
     {
       gatewayFetch: async () => ({
         status: 200,
@@ -221,6 +232,7 @@ test('JavaScript Pro gallery deliveries retain tree and existing inline checks w
           copies: [{ source: 'original', destination: item.storageKey }],
         },
       }),
+      refreshSession: async () => ({ state: 'invalid' }),
       gatewayFetchHmac: async (_path, opts) => {
         committed = opts
         return { status: 200, body: {} }
@@ -283,7 +295,7 @@ describe('gallery delivery BFF confirmation', () => {
     expect((await env.route.POST(req(), ctx)).status).toBe(200)
     expect(env.copied).toEqual(['original:snapshot'])
     expect(env.calls[1]?.opts.body).toMatchObject({
-      actor: { userId: user.id, accountId: user.activeProfile?.accountId, privileged: false },
+      actor: learningDeliveryActor(user),
       input,
     })
     expect(env.calls[1]?.path).toBe(
@@ -358,12 +370,16 @@ describe('galeria × Pinta causal (23/11/2026)', () => {
       copies: [{ source: 'units/selo/1.sealed.gz', destination: 'snapshot' }],
     }
     const route = createGalleryDeliveryRoutes(
-      { getSession: async () => user },
+      {
+        getSession: async () => user,
+        verifyAccessToken: async () => ({ ok: false, expired: true }),
+      },
       {
         gatewayFetch: async (path, opts) => {
           calls.push({ path, opts })
           return { status: 200, body: plan }
         },
+        refreshSession: async () => ({ state: 'invalid' }),
         gatewayFetchHmac: async (path, opts) => {
           calls.push({ path, opts })
           return { status: 200, body: { submittedAt: 'now' } }

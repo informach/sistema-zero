@@ -1,0 +1,128 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-18-extremos",
+  "title": "Como saber que não existe uma escolha melhor",
+  "blocks": [
+    {
+      "key": "video-18-ideia",
+      "plannedVideo": "Título: Testar todas antes de escolher\n\nFala integral e direção visual no roteiro 18-extremos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-18-aplicar",
+      "plannedVideo": "Título: Será que existe uma melhor?\n\nFala integral e direção visual no roteiro 18-extremos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: eu testo todas as formas de juntar as seis placas num retângulo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em Guardar. Use o + para mudar as linhas. Guarde 3 retângulos diferentes e toque no de menor contorno.",
+                "hints": [
+                  "Mude as linhas uma de cada vez.",
+                  "Guarde cada retângulo novo.",
+                  "Compare os números do contorno."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_retangulos",
+                  "momento": 1,
+                  "quadradinhos": 12,
+                  "linhasMax": 6
+                },
+                "solution": {
+                  "mechanic": "aula_exp_retangulos",
+                  "contorno": 14,
+                  "explanation": "Isso! 3 linhas de 4 têm o menor contorno: 14. Conferimos todas as escolhas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: eu guardo cada escolha numa lista.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 16 quadradinhos. Guarde 3 retângulos diferentes e toque no de menor contorno.",
+                "hints": [
+                  "Se ficar um quadradinho de fora, mude as linhas.",
+                  "Um quadrado também é um retângulo.",
+                  "Compare os números do contorno."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_retangulos",
+                  "momento": 2,
+                  "quadradinhos": 16,
+                  "linhasMax": 8
+                },
+                "solution": {
+                  "mechanic": "aula_exp_retangulos",
+                  "contorno": 16,
+                  "explanation": "Isso! 4 linhas de 4 têm o menor contorno: 16."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Testar todas antes de escolher",
+      "objective": "Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Será que existe uma melhor?",
+      "objective": "Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

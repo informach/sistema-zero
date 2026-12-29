@@ -1,0 +1,1 @@
+[engaging, conversational voice] f(x) é igual a 2x mais 1 e g(x) é igual a x ao quadrado. Quanto vale f(g(3))?

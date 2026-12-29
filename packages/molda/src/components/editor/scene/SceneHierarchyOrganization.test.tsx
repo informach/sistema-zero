@@ -35,7 +35,7 @@ test('hierarchy multiselect stays readable when authoring groups is unavailable'
     fireEvent.click(multi)
     expect(multi.getAttribute('aria-pressed')).toBe('true')
     expect(tools.queryByRole('button', { name: COPY.scene.group })).toBeNull()
-    expect(tools.queryByRole('combobox', { name: 'Mover para grupo' })).toBeNull()
+    expect(tools.queryByRole('button', { name: /^Mover para grupo/ })).toBeNull()
     expect(
       screen.getByRole('button', { name: COPY.scene.select('corpo') }).getAttribute('draggable'),
     ).toBe('false')
@@ -130,9 +130,9 @@ test('grouping from the hierarchy, nesting, renaming and moving back to root pre
     expect(document.nodes.find((n) => n.id === 'wing')?.parentId).toBe(child.id)
     sameWorld(source, document)
     fireEvent.click(tree.getByRole('button', { name: COPY.scene.select('asa') }))
-    fireEvent.change(tools.getByRole('combobox', { name: 'Mover para grupo' }), {
-      target: { value: 'root' },
-    })
+    // A lista da faixa (C4): sem lista nativa; o botão abre as opções.
+    fireEvent.click(tools.getByRole('button', { name: /^Mover para grupo/ }))
+    fireEvent.click(tools.getByRole('option', { name: 'Fora dos grupos' }))
     expect(editor.getState().content.nodes.find((n) => n.id === 'wing')?.parentId).toBeNull()
     sameWorld(source, editor.getState().content)
     act(() => editor.getState().undo())

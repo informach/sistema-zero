@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Início no celular</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.dr{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;position:relative;background:rgb(255 255 255/.08)}
+.dot{position:absolute;top:6px;right:6px;min-width:18px;height:18px;border-radius:99px;background:var(--star);color:var(--navy);font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+.kc{flex:none;width:318px;scroll-snap-align:start}
+</style>
+</helmet>
+<div class="phone" style="min-height:1700px">
+  <header class="ptop">
+    <img src="../logo-escuro.svg" alt="Sistema Zero Família" style="height:18px;width:auto">
+    <div class="row" style="gap:8px">
+      <a class="ib" href="Recados.dc.html" aria-label="Recados, 1 novo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="dot">1</span></a>
+      <a href="MaisCelular.dc.html" aria-label="Você: conta, ajuda e mais" style="display:grid;place-items:center;width:44px;height:44px"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span></a>
+    </div>
+  </header>
+
+  <div class="pbody">
+    <div class="col" style="gap:4px">
+      <span class="kicker">Terça, 15 de dezembro</span>
+      <h1 style="font-size:28px">Boa tarde, Mariana</h1>
+      <p class="small muted">Três decisões esperam por você.</p>
+    </div>
+
+    <section class="card" style="padding:0;overflow:hidden" aria-labelledby="pdv">
+      <div style="background:var(--familia-50);padding:14px 16px;display:flex;justify-content:space-between;align-items:center">
+        <h2 id="pdv" style="color:var(--familia);font-size:20px">Precisa de você</h2>
+        <span class="tag" style="background:var(--familia);color:#fff">3</span>
+      </div>
+      <div style="padding:0 16px 4px">
+        <a class="dr" href="PedidoMural.dc.html" style="border-top:0"><span class="av av-sm" style="background:var(--inventor);width:36px;height:36px">S</span><span class="small"><b>Sofia</b> pediu para mostrar “Noite no farol” no Mural.</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="dr" href="CriancaAparelhos.dc.html"><span class="av av-sm" style="background:var(--explorador);width:36px;height:36px">T</span><span class="small"><b>Theo</b> ainda não tem aparelho autorizado.</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="dr" href="CriancaAutorizacoes.dc.html"><span class="av av-sm" style="background:var(--explorador);width:36px;height:36px">T</span><span class="small">Uma autorização do <b>Theo</b> mudou. Leia e decida.</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="card col" style="gap:12px;padding:16px" aria-labelledby="cont">
+      <h2 id="cont" style="font-size:20px">Continue de onde parou</h2>
+      <div style="background:var(--navy-2);border-radius:14px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:4px">
+        <span class="kicker" style="color:var(--navy-ink)">Aula 5 de 7 · com Helena</span>
+        <h3 style="color:#fff">Transformando o vilão em aliado</h3>
+      </div>
+      <div class="flat col" style="gap:2px;padding:12px">
+        <span class="kicker">Onde você parou</span>
+        <p class="small">“Testar a frase de acolhimento antes do jantar e contar como foi.”</p>
+      </div>
+      <div class="bar"><i style="width:57%"></i></div>
+      <a class="btn btn-p" href="Aula.dc.html" style="width:100%">Continuar a aula 5</a>
+    </section>
+
+    <section class="col" style="gap:10px" aria-labelledby="sem">
+      <div class="row" style="justify-content:space-between"><h2 id="sem" style="font-size:20px">A semana das crianças</h2><span class="xs muted">1 de 2</span></div>
+      <div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding-right:18px">
+        <article class="card kc" style="padding:0;overflow:hidden">
+          <div style="background:color-mix(in oklab,var(--explorador) 13%,white);padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <span class="av av-sm" style="background:var(--explorador)">T</span>
+            <div class="col" style="gap:0;flex:1"><h3>Theo</h3><span class="xs" style="color:var(--explorador);font-weight:800">Explorador · 7 e 8 anos</span></div>
+          </div>
+          <div style="padding:14px;display:flex;flex-direction:column;gap:12px">
+            <div class="flat col" style="gap:4px;padding:12px">
+              <span class="kicker" style="color:var(--explorador)">Para conversar hoje</span>
+              <p>“Troquei a cor da chave porque ninguém achava ela.”</p>
+              <p class="xs"><b>Pergunte:</b> o que você testou depois de mudar a cor?</p>
+            </div>
+            <div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag" style="background:color-mix(in oklab,var(--explorador) 12%,white);color:var(--explorador)">Planejar · 1 vez</span><span class="tag" style="background:color-mix(in oklab,var(--explorador) 12%,white);color:var(--explorador)">Testar e corrigir · 3</span></div>
+            <span class="xs muted">Cadê Todo Mundo? · Aula 2 de 3 · Hoje 54 min de 1 h 30</span>
+            <div class="row" style="gap:8px"><a class="btn btn-s btn-sm" href="EntregarAparelho.dc.html" style="flex:1;min-height:44px">Abrir o Kids</a><a class="btn btn-q btn-sm" href="CriancaSemana.dc.html" style="min-height:44px">Ver a semana</a></div>
+          </div>
+        </article>
+        <article class="card kc" style="padding:0;overflow:hidden">
+          <div style="background:color-mix(in oklab,var(--inventor) 12%,white);padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <span class="av av-sm" style="background:var(--inventor)">S</span>
+            <div class="col" style="gap:0;flex:1"><h3>Sofia</h3><span class="xs" style="color:var(--inventor);font-weight:800">Inventor · 11 e 12 anos</span></div>
+          </div>
+          <div style="padding:14px;display:flex;flex-direction:column;gap:12px">
+            <div class="flat col" style="gap:4px;padding:12px">
+              <span class="kicker" style="color:var(--inventor)">Para conversar hoje</span>
+              <p>“Acho que o contador para porque a conta volta para zero.”</p>
+              <p class="xs"><b>Pergunte:</b> o teste confirmou o que você achava?</p>
+            </div>
+            <span class="xs muted">A Chave do Farol · Aula 3 de 4</span>
+          </div>
+        </article>
+      </div>
+      <div class="row" style="justify-content:center;gap:6px" aria-hidden="true"><span style="width:18px;height:6px;border-radius:9px;background:var(--ink)"></span><span style="width:6px;height:6px;border-radius:9px;background:var(--line-2)"></span></div>
+    </section>
+
+    <section class="card col" style="gap:8px;padding:16px" aria-labelledby="rec">
+      <div class="row" style="justify-content:space-between"><h3 id="rec">Recados</h3><span class="tag t-st">1 novo</span></div>
+      <a href="Recados.dc.html" class="col" style="gap:2px;color:var(--ink);font-weight:600"><span class="xs muted" style="font-weight:800">Dúvida na aula · equipe</span><b>Sobre a aula do farol</b><span class="small muted">Você pode testar a chave antes de publicar o jogo.</span></a>
+    </section>
+
+    <section class="card col" style="gap:6px;padding:16px;background:var(--comunidade-50);border-color:transparent;box-shadow:none">
+      <h3 style="color:var(--comunidade)">Na comunidade</h3>
+      <p class="small"><b>Telas e aparelhos</b> · 4 conversas novas</p>
+    </section>
+  </div>
+
+  <nav class="pnav" aria-label="Abas">
+    <a class="on" href="InicioCelular.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="FamiliaCelular.dc.html" style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Família</a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

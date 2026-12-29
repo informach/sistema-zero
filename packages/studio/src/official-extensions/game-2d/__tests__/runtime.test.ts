@@ -827,6 +827,15 @@ describe('gameTwoDRuntime — imagens / spritesheet / animação', () => {
     })
   })
 
+  it('mantém a identificação das carinhas quando duas folhas usam a mesma imagem', () => {
+    const url = 'data:image/png;base64,AAAA'
+    const { api } = loadImaging({ heroi: url, colega: url })
+    const heroi = api.loadImage('heroi')
+    expect(heroi).toMatchObject({ assetName: 'heroi', url })
+    expect(api.loadImage('colega')).toMatchObject({ assetName: 'colega', url })
+    expect(api.loadImage('heroi')).toBe(heroi)
+  })
+
   it('drawSprite preserva o cenário enquanto a imagem ainda está carregando', () => {
     const { api } = loadImaging({ heroi: 'data:image/png;base64,AAAA' })
     const s = api.createSprite({ x: 1, y: 2, w: 10, h: 10, image: 'heroi', color: '#abc' })
@@ -1334,6 +1343,8 @@ describe('gameTwoDRuntime — música e pausa', () => {
     let audioSuspendCalls = 0
     let audioResumeCalls = 0
     let audioContextState = 'not-created'
+    let nextResumeFailure: 'async' | 'sync' | null = null
+    let audioContext: FakeAudioContext | undefined
     const setTimeoutControlled = (callback: () => void) => {
       const id = nextTimerId
       nextTimerId += 1
@@ -1347,8 +1358,21 @@ describe('gameTwoDRuntime — música e pausa', () => {
       currentTime = 0
       destination = {}
 
+      constructor() {
+        audioContext = this
+        audioContextState = this.state
+      }
+
       resume() {
         audioResumeCalls += 1
+        const failure = nextResumeFailure
+        nextResumeFailure = null
+        if (failure) {
+          const error = new Error('Failed to start audio device')
+          error.name = 'InvalidStateError'
+          if (failure === 'sync') throw error
+          return Promise.reject(error)
+        }
         this.state = 'running'
         audioContextState = this.state
       }
@@ -1389,6 +1413,18 @@ describe('gameTwoDRuntime — música e pausa', () => {
           },
           connect() {},
         }
+      }
+
+      createBuffer(_channels: number, length: number) {
+        return { getChannelData: () => new Float32Array(length) }
+      }
+
+      createBufferSource() {
+        return this.createOscillator()
+      }
+
+      createBiquadFilter() {
+        return { type: 'lowpass', frequency: { value: 1200 }, connect() {} }
       }
     }
 
@@ -1436,6 +1472,18 @@ describe('gameTwoDRuntime — música e pausa', () => {
           suspendCalls: audioSuspendCalls,
         }
       },
+      failNextResume(failure: 'async' | 'sync') {
+        nextResumeFailure = failure
+        if (audioContext) {
+          audioContext.state = 'suspended'
+          audioContextState = audioContext.state
+        }
+      },
+      firePointerdown() {
+        for (const listener of listeners.pointerdown ?? []) {
+          listener({ key: '', code: '', repeat: false })
+        }
+      },
       fireKeydown() {
         for (const listener of listeners.keydown ?? []) {
           listener({ key: 'ArrowRight', code: 'ArrowRight', repeat: false })
@@ -1450,6 +1498,72 @@ describe('gameTwoDRuntime — música e pausa', () => {
       },
     }
   }
+
+  it('uma recusa assíncrona no gesto sem som não vaza e o próximo gesto pode liberar o áudio', async () => {
+    const { api, failNextResume, firePointerdown, audioLifecycle, sourceStops } = loadMusicRuntime()
+    const unhandled: unknown[] = []
+    const collectUnhandled = (reason: unknown) => unhandled.push(reason)
+    process.on('unhandledRejection', collectUnhandled)
+    try {
+      failNextResume('async')
+      firePointerdown()
+      await new Promise<void>((resolve) => setTimeout(resolve, 0))
+      expect(unhandled).toEqual([])
+      expect(audioLifecycle()).toEqual({ resumeCalls: 1, state: 'suspended', suspendCalls: 0 })
+
+      firePointerdown()
+      api.playSound(440, 100)
+      expect(audioLifecycle()).toEqual({ resumeCalls: 2, state: 'running', suspendCalls: 0 })
+      expect(sourceStops).toEqual([[0.1]])
+    } finally {
+      process.off('unhandledRejection', collectUnhandled)
+    }
+  })
+
+  it('bip, efeitos e sons dos kits tratam a recusa do dispositivo e continuam na tentativa seguinte', async () => {
+    const { api, failNextResume, firePointerdown, audioLifecycle, sourceStops } = loadMusicRuntime()
+    const unhandled: unknown[] = []
+    const collectUnhandled = (reason: unknown) => unhandled.push(reason)
+    process.on('unhandledRejection', collectUnhandled)
+    try {
+      firePointerdown()
+      const sounds = [
+        () => api.playSound(440, 100),
+        ...['coin', 'powerup', 'jump', 'hurt', 'collect', 'shoot', 'explosion', 'whistle'].map(
+          (name) => () => api.playFx(name),
+        ),
+      ]
+      for (const sound of sounds) {
+        failNextResume('async')
+        sound()
+        await new Promise<void>((resolve) => setTimeout(resolve, 0))
+        expect(unhandled).toEqual([])
+        expect(audioLifecycle().state).toBe('suspended')
+        const sourcesBeforeRetry = sourceStops.length
+        sound()
+        expect(audioLifecycle().state).toBe('running')
+        expect(sourceStops.length).toBeGreaterThan(sourcesBeforeRetry)
+      }
+    } finally {
+      process.off('unhandledRejection', collectUnhandled)
+    }
+  })
+
+  it('uma recusa síncrona mantém a possibilidade de tentar o áudio em outro gesto', () => {
+    const { api, failNextResume, firePointerdown, audioLifecycle, sourceStops } = loadMusicRuntime()
+    failNextResume('sync')
+    expect(firePointerdown).not.toThrow()
+    expect(audioLifecycle()).toEqual({ resumeCalls: 1, state: 'suspended', suspendCalls: 0 })
+    firePointerdown()
+    expect(audioLifecycle()).toEqual({ resumeCalls: 2, state: 'running', suspendCalls: 0 })
+
+    failNextResume('sync')
+    api.playSound(440, 100)
+    expect(sourceStops).toHaveLength(0)
+    api.playSound(440, 100)
+    expect(sourceStops).toEqual([[0.1]])
+    expect(audioLifecycle()).toEqual({ resumeCalls: 4, state: 'running', suspendCalls: 0 })
+  })
 
   it('não reinicia a mesma música quando o comando é repetido', () => {
     const { api, fireKeydown, timers } = loadMusicRuntime()
@@ -2164,6 +2278,29 @@ describe('gameTwoDRuntime.onPointer', () => {
 
     firePointer('pointerup', { pointerId: 7, target: button })
     expect(api.pointer.down).toBe(false)
+  })
+
+  it('ignora o evento cujo alvo lança ao ser lido (Firefox: evento de uma extensão)', () => {
+    const { api, firePointer, stage } = loadWithPointer()
+    let calls = 0
+    api.onPointer(() => {
+      calls += 1
+    })
+    const strange = (extra: Record<string, unknown>) => ({
+      clientX: 10,
+      clientY: 20,
+      pointerId: 3,
+      ...extra,
+      get target(): never {
+        throw new Error('Permission denied to access property "target"')
+      },
+    })
+    expect(() => firePointer('pointerdown', strange({}))).not.toThrow()
+    expect(() => firePointer('pointermove', strange({}))).not.toThrow()
+    expect(calls).toBe(0)
+    expect(api.pointer.down).toBe(false)
+    firePointer('pointerdown', { clientX: 10, clientY: 20, pointerId: 4, target: stage })
+    expect(calls).toBe(1)
   })
 
   it('ignora valores que não são função', () => {

@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, mock } from 'bun:test'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import type { ComponentProps } from 'react'
 import { fakeUseStore } from '../../testing/fakeIdbStore'
 
 /**
- * Chrome do HOST no cabeçalho da lista de projetos (07/09/2026): o botão de esconder o menu
- * da comunidade vem antes do título e o selo "Guardado na sua conta" é o 1º item das ações.
- * Desde 11/09/2026 (as telas-modelo) também a seta de volta para Criar, ao lado do menu, e a
- * nuvem da conta em repouso (a pílula e a frase do cartão da faixa lilás).
- * Arquivo próprio pelo mesmo motivo dos irmãos: o mock de idb-keyval é por arquivo.
+ * A lista de projetos com o que vem de quem hospeda: a volta para Criar, o que está na conta, as
+ * marcas do servidor ("Tirar daqui" por 30 dias) e a faixa, que chega pelo
+ * `CreatorPresentationProvider`. Arquivo próprio pelo mesmo motivo dos irmãos: o mock de idb-keyval é
+ * por arquivo.
  */
 type KV = Map<IDBValidKey, unknown>
 const dbs = new Map<string, KV>()
@@ -49,10 +49,13 @@ mock.module('idb-keyval', () => ({
   },
 }))
 
-const { t, createEmptyProject } = await import('#core')
+const { createEmptyProject } = await import('#core')
 const { persistProject } = await import('../../state/persistence')
 const { ProjectList } = await import('../ProjectList')
 const { StudioHostChromeProvider } = await import('../../studio/host-chrome')
+const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+const { creatorPedagogicalPresentation } = await import('@sistemazero/core/creator-tools')
+type AgeBand = import('@sistemazero/core/age-bands').AgeBand
 type StudioHostChrome = import('../../studio/host-chrome').StudioHostChrome
 
 afterEach(() => {
@@ -60,229 +63,318 @@ afterEach(() => {
   dbs.clear()
 })
 
-describe('ProjectList × chrome do host', () => {
-  it('menu antes do título (sem title) e o selo como 1º item das ações', async () => {
-    const onToggle = mock(() => {})
-    const chrome: StudioHostChrome = {
-      menu: { hidden: false, label: 'Esconder menu', onToggle },
-      status: {
-        tone: 'muted',
-        icon: 'download',
-        label: 'Buscando…',
-        text: 'Buscando o que você guardou na sua conta…',
-      },
-      back: null,
-      account: null,
-    }
-    const { container } = render(
-      <StudioHostChromeProvider value={chrome}>
-        <ProjectList onOpenProject={() => {}} theme="light" />
-      </StudioHostChromeProvider>,
-    )
-    await waitFor(() => {
-      expect(screen.getByText(t('projects.empty'))).toBeTruthy()
-    })
-    const header = container.querySelector('header')
-    const primeiro = header?.querySelector('button')
-    expect(primeiro?.getAttribute('aria-label')).toBe('Esconder menu')
-    expect(primeiro?.getAttribute('aria-pressed')).toBe('false')
-    expect(primeiro?.getAttribute('title')).toBeNull()
-    // A receita COMPARTILHADA das ferramentas (a mesma do Pinta e do Pensa): o quadrado das
-    // telas-modelo, dentro do padding (a aba colada na sidebar saiu em 11/09/2026).
-    expect(primeiro?.className).toBe('sz-tool-btn-menu')
-    expect(header?.className).not.toContain('--sz-tool-inset')
-    fireEvent.click(primeiro as HTMLButtonElement)
-    expect(onToggle).toHaveBeenCalledTimes(1)
-    // A lista mostra a frase INTEIRA (tem espaço; a barra do editor usa o rótulo curto), na
-    // pílula compartilhada.
-    const selo = screen.getByRole('status', {
-      name: 'Buscando o que você guardou na sua conta…',
-    })
-    expect(header?.contains(selo)).toBe(true)
-    expect(selo.className).toContain('sz-tool-status')
-    // Os nomes acessíveis dos e2e seguem intactos.
-    // A lista vazia mostra também a vitrine (que tem o próprio "+ Novo projeto"); o do cabeçalho segue lá.
-    const novos = screen.getAllByRole('button', { name: '+ Novo projeto' })
-    expect(novos.some((b) => header?.contains(b))).toBe(true)
-    expect(screen.getByRole('button', { name: 'Importar' })).toBeTruthy()
-  })
+const AAA = '01J00000000000000000000AAA'
+const BBB = '01J00000000000000000000BBB'
+const gravar = (id: string, nome: string) => persistProject(createEmptyProject(id, nome))
+const guardado = (id: string) =>
+  [...dbs.values()].some((kv) =>
+    [...kv.keys()].some((k) => String(k).endsWith(`project-meta:${id}`)),
+  )
+const chrome = (dela: Partial<StudioHostChrome> = {}): StudioHostChrome => ({
+  menu: null,
+  status: null,
+  back: null,
+  account: null,
+  ...dela,
+})
+const lista = (
+  dela: Partial<StudioHostChrome> = {},
+  faixa: AgeBand = 'realizador',
+  props: Partial<ComponentProps<typeof ProjectList>> = {},
+) => (
+  <StudioHostChromeProvider value={chrome(dela)}>
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', faixa)}>
+      <ProjectList onOpenProject={() => {}} theme="light" {...props} />
+    </CreatorPresentationProvider>
+  </StudioHostChromeProvider>
+)
+const botao = (name: string | RegExp) => screen.findByRole('button', { name }, { timeout: 5000 })
+const naoHa = (papel: string, name: string | RegExp) =>
+  expect(screen.queryByRole(papel, { name }) === null).toBe(true)
+const naoDiz = (texto: string | RegExp) => expect(screen.queryByText(texto) === null).toBe(true)
 
-  it('a seta de volta para Criar vem logo depois do menu, e o clique simples é do host', async () => {
+describe('ProjectList e quem hospeda', () => {
+  it('a volta para Criar é um link, e o clique simples é de quem hospeda', async () => {
     const onNavigate = mock(() => {})
-    const chrome: StudioHostChrome = {
-      menu: { hidden: false, label: 'Esconder menu', onToggle: () => {} },
-      status: null,
-      back: { label: 'Voltar para Criar', href: '/criar', onNavigate },
-      account: null,
-    }
-    const { container } = render(
-      <StudioHostChromeProvider value={chrome}>
-        <ProjectList onOpenProject={() => {}} theme="light" />
-      </StudioHostChromeProvider>,
-    )
-    await waitFor(() => {
-      expect(screen.getByText(t('projects.empty'))).toBeTruthy()
-    })
-    const seta = screen.getByRole('link', { name: 'Voltar para Criar' })
-    // Um LINK de verdade (abre noutra aba com Ctrl), no quadrado das barras, sem `title`.
+    render(lista({ back: { label: 'Voltar para Criar', href: '/criar', onNavigate } }))
+    const seta = await screen.findByRole('link', { name: /Voltar para Criar/ })
     expect(seta.getAttribute('href')).toBe('/criar')
-    expect(seta.className).toBe('sz-tool-back')
-    expect(seta.getAttribute('title')).toBeNull()
-    // [menu][voltar], nessa ordem, no grupo antes do título.
-    const nav = container.querySelector('.sz-tool-header__nav')
-    expect(nav?.children[0]?.getAttribute('aria-label')).toBe('Esconder menu')
-    expect(nav?.children[1]).toBe(seta)
-    // Com Ctrl (ou Cmd) o navegador cuida: nada de navegação do host.
+    // Com Ctrl (ou Cmd) o navegador cuida.
     fireEvent.click(seta, { ctrlKey: true })
     expect(onNavigate).toHaveBeenCalledTimes(0)
     const simples = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 })
     seta.dispatchEvent(simples)
     expect(onNavigate).toHaveBeenCalledTimes(1)
-    // O clique simples não segue o `href` (a página não recarrega).
     expect(simples.defaultPrevented).toBe(true)
   })
 
-  it('sem o menu (tela sem sidebar) a seta aparece sozinha no grupo', async () => {
-    const chrome: StudioHostChrome = {
-      menu: null,
-      status: null,
-      back: { label: 'Voltar para Criar', href: '/criar', onNavigate: () => {} },
-      account: null,
-    }
-    const { container } = render(
-      <StudioHostChromeProvider value={chrome}>
-        <ProjectList onOpenProject={() => {}} theme="light" />
-      </StudioHostChromeProvider>,
-    )
-    await waitFor(() => {
-      expect(screen.getByText(t('projects.empty'))).toBeTruthy()
-    })
-    expect(screen.queryByRole('button', { name: /menu/i })).toBeNull()
-    const nav = container.querySelector('.sz-tool-header__nav')
-    expect(nav?.children).toHaveLength(1)
-    expect(screen.getByRole('link', { name: 'Voltar para Criar' })).toBeTruthy()
-  })
-
-  it('a nuvem da conta em REPOUSO vira a pílula menta e a frase "na sua conta"', async () => {
-    await persistProject(createEmptyProject('01J00000000000000000000AAA', 'Nave'))
-    await persistProject(createEmptyProject('01J00000000000000000000BBB', 'Pong'))
-    const comConta: StudioHostChrome = {
-      menu: null,
-      status: null,
-      back: null,
-      account: { label: 'Guardado na sua conta' },
-    }
-    const { unmount } = render(
-      <StudioHostChromeProvider value={comConta}>
-        <ProjectList onOpenProject={() => {}} theme="light" />
-      </StudioHostChromeProvider>,
-    )
-    await waitFor(() => {
+  it('só diz "na sua conta" quando a conta já guardou tudo', async () => {
+    await gravar(AAA, 'Nave')
+    await gravar(BBB, 'Pong')
+    const account = { label: 'Guardado na sua conta' }
+    const casos: [Partial<StudioHostChrome>, string][] = [
+      [{ account }, 'na sua conta'],
+      [{}, 'neste aparelho'],
+      [
+        {
+          account,
+          status: {
+            tone: 'warn',
+            icon: 'offline',
+            label: 'Sem internet agora',
+            text: 'Sem internet agora. Vou guardar na sua conta quando voltar.',
+          },
+        },
+        'neste aparelho',
+      ],
+      [
+        {
+          account,
+          status: {
+            tone: 'danger',
+            icon: 'alert',
+            label: 'Não consegui guardar',
+            text: 'Não consegui guardar na sua conta. Vou tentar de novo.',
+          },
+        },
+        'neste aparelho',
+      ],
+      [
+        {
+          account,
+          status: {
+            tone: 'muted',
+            icon: 'upload',
+            label: 'Guardando…',
+            text: 'Guardando na sua conta…',
+          },
+        },
+        'neste aparelho',
+      ],
+    ]
+    for (const [dela, onde] of casos) {
+      const { unmount } = render(lista(dela))
       expect(
-        screen.getByRole('heading', { name: '2 projetos guardados na sua conta' }),
+        await screen.findByRole(
+          'heading',
+          { name: `2 jogos guardados ${onde}` },
+          { timeout: 5000 },
+        ),
       ).toBeTruthy()
-    })
-    // Em repouso, a mesma pílula do "guardado" (tom ok): nada acontecendo e a conta ligada.
-    const pilula = screen.getByRole('status', { name: 'Guardado na sua conta' })
-    expect(pilula.className).toContain('sz-tool-status--ok')
-    unmount()
-
-    // Sem a conta (sem perfil, playground), a frase não promete nuvem nenhuma.
-    render(<ProjectList onOpenProject={() => {}} theme="light" />)
-    await waitFor(() => {
-      expect(
-        screen.getByRole('heading', { name: '2 projetos guardados neste aparelho' }),
-      ).toBeTruthy()
-    })
-    expect(screen.queryByText(/na sua conta/)).toBeNull()
-  })
-
-  it('com a nuvem falhando, o cartão lilás não promete "na sua conta"; guardando, promete', async () => {
-    await persistProject(createEmptyProject('01J00000000000000000000AAA', 'Nave'))
-    await persistProject(createEmptyProject('01J00000000000000000000BBB', 'Pong'))
-    const comStatus = (status: StudioHostChrome['status']): StudioHostChrome => ({
-      menu: null,
-      status,
-      back: null,
-      account: { label: 'Guardado na sua conta' },
-    })
-    const semInternet = comStatus({
-      tone: 'warn',
-      icon: 'offline',
-      label: 'Sem internet agora',
-      text: 'Sem internet agora. Vou guardar na sua conta quando voltar.',
-    })
-    const falhou = comStatus({
-      tone: 'danger',
-      icon: 'alert',
-      label: 'Não consegui guardar',
-      text: 'Não consegui guardar na sua conta. Vou tentar de novo.',
-    })
-    for (const chrome of [semInternet, falhou]) {
-      const { unmount } = render(
-        <StudioHostChromeProvider value={chrome}>
-          <ProjectList onOpenProject={() => {}} theme="light" />
-        </StudioHostChromeProvider>,
-      )
-      await waitFor(() => {
-        expect(
-          screen.getByRole('heading', { name: '2 projetos guardados neste aparelho' }),
-        ).toBeTruthy()
-      })
       unmount()
     }
-
-    // Anti-vácuo: guardando (tom neutro) a nuvem está funcionando, e a frase segue "na sua conta".
-    render(
-      <StudioHostChromeProvider
-        value={comStatus({
-          tone: 'muted',
-          icon: 'upload',
-          label: 'Guardando…',
-          text: 'Guardando na sua conta…',
-        })}
-      >
-        <ProjectList onOpenProject={() => {}} theme="light" />
-      </StudioHostChromeProvider>,
-    )
-    await waitFor(() => {
-      expect(
-        screen.getByRole('heading', { name: '2 projetos guardados na sua conta' }),
-      ).toBeTruthy()
-    })
   })
 
-  it('o que acontece AGORA vence a conta em repouso (o selo do host manda na pílula)', async () => {
-    const chrome: StudioHostChrome = {
-      menu: null,
-      status: {
-        tone: 'muted',
-        icon: 'upload',
-        label: 'Guardando…',
-        text: 'Guardando na sua conta…',
+  it('não anuncia uma galeria vazia enquanto a conta ainda responde', async () => {
+    const vazia = /Toque em Criar um jogo e faça o primeiro!/
+    const view = render(lista({}, 'faisca'))
+    await screen.findByText(vazia)
+    view.rerender(lista({ syncing: true }, 'faisca'))
+    await screen.findByText('Abrindo os seus jogos')
+    naoDiz(vazia)
+    view.rerender(lista({}, 'faisca'))
+    await screen.findByText(vazia)
+  })
+})
+
+describe('ProjectList e as marcas do servidor', () => {
+  const marcas = (
+    lista: { checkedAt: string; removed: unknown[]; renames: unknown[] },
+    log: string[],
+  ) =>
+    ({
+      list: async () => lista,
+      remove: async (itemId: string, name: string) => {
+        log.push(`remove ${itemId} ${name}`)
       },
-      back: null,
-      account: { label: 'Guardado na sua conta' },
-    }
-    render(
-      <StudioHostChromeProvider value={chrome}>
-        <ProjectList onOpenProject={() => {}} theme="light" />
-      </StudioHostChromeProvider>,
+      resolve: async (id: string, acao: string) => {
+        log.push(`${id} ${acao}`)
+      },
+    }) as never
+
+  it('só apaga o jogo quando o servidor confirma o fim do prazo, mesmo no limite', async () => {
+    await gravar(AAA, 'Sol')
+    const log: string[] = []
+    const expiresAt = '2999-01-01T00:00:00.000Z'
+    const gameMarks = marcas(
+      { checkedAt: expiresAt, removed: [{ id: 'm3', itemId: AAA, expiresAt }], renames: [] },
+      log,
     )
-    await waitFor(() => {
-      expect(screen.getByText(t('projects.empty'))).toBeTruthy()
-    })
-    expect(screen.getAllByRole('status').map((s) => s.getAttribute('title'))).toEqual([
-      'Guardando na sua conta…',
-    ])
+    render(lista({}, 'faisca', { gameMarks }))
+    await waitFor(() => expect(log).toEqual(['m3 deleted']))
+    expect(guardado(AAA)).toBe(false)
   })
 
-  it('sem Provider nada do host aparece e a marca segue como sempre', async () => {
-    render(<ProjectList onOpenProject={() => {}} theme="light" />)
-    await waitFor(() => {
-      expect(screen.getByText(t('projects.empty'))).toBeTruthy()
+  it('esconde o tirado, aplica o nome novo e "Tirar daqui" guarda a marca', async () => {
+    await gravar(AAA, 'Nave')
+    await gravar(BBB, 'Praia')
+    const log: string[] = []
+    const gameMarks = marcas(
+      {
+        // O aparelho já passou do prazo, o servidor ainda permite trazer de volta.
+        checkedAt: '2020-01-01T00:00:00.000Z',
+        removed: [{ id: 'm1', itemId: BBB, expiresAt: '2020-01-02T00:00:00.000Z' }],
+        renames: [{ id: 'm2', itemId: AAA, name: 'Foguete' }],
+      },
+      log,
+    )
+    render(lista({}, 'faisca', { gameMarks }))
+    await botao('Abrir Foguete')
+    naoHa('button', 'Abrir Praia')
+    expect(log).toEqual(['m2 applied'])
+    fireEvent.click(await botao('Mais opções de Foguete'))
+    fireEvent.click(await botao('Tirar daqui'))
+    naoHa('button', 'Abrir Foguete')
+    // O prazo de desfazer acaba e só então a marca vai para o servidor.
+    expect(log).toHaveLength(1)
+    await waitFor(() => expect(log).toContain(`remove ${AAA} Foguete`), { timeout: 9000 })
+    // Os dois continuam no aparelho.
+    expect([guardado(AAA), guardado(BBB)]).toEqual([true, true])
+  }, 20_000)
+})
+
+describe('ProjectList em cada faixa', () => {
+  async function naFaixa(faixa: AgeBand, props: Partial<ComponentProps<typeof ProjectList>> = {}) {
+    await gravar(AAA, 'Nave')
+    return mostrar(faixa, props)
+  }
+  async function mostrar(faixa: AgeBand, props: Partial<ComponentProps<typeof ProjectList>> = {}) {
+    const view = render(lista({}, faixa, props))
+    await screen.findAllByRole('button', { name: 'Abrir Nave' }, { timeout: 15_000 })
+    return view
+  }
+
+  it('Faísca: continuar, os começos e as fotos, sem arquivo, busca nem data', async () => {
+    const { container } = await naFaixa('faisca')
+    expect(screen.getByRole('heading', { level: 1, name: 'Meus jogos' })).toBeTruthy()
+    expect(screen.getByText('Toque num jogo para continuar. Ou comece um novo!')).toBeTruthy()
+    expect(screen.getByRole('button', { name: /^Continuar/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Criar um jogo/ })).toBeTruthy()
+    // Sem a Cena Viva, não há modelos.
+    naoHa('button', /Começar de um modelo/)
+    naoHa('button', 'Trazer um arquivo')
+    naoHa('searchbox', /./)
+    naoDiz(/JavaScript|Mudou hoje/)
+    // A foto de quem não tem capa é a do lugar do jogo.
+    await waitFor(() => expect(screen.getByText('Outro jogo')).toBeTruthy())
+    expect(container.querySelector('[data-band="faisca"]') !== null).toBe(true)
+  })
+
+  it('Faísca: "Mais" só copia e tira; a cópia ganha o próximo número', async () => {
+    await naFaixa('faisca')
+    fireEvent.click(await botao('Mais opções de Nave'))
+    const janela = within(await screen.findByRole('dialog', { name: 'Nave' }))
+    expect(janela.queryByRole('button', { name: /Mudar o nome/ }) === null).toBe(true)
+    expect(janela.queryByRole('button', { name: /Baixar/ }) === null).toBe(true)
+    fireEvent.click(janela.getByRole('button', { name: 'Fazer uma cópia' }))
+    expect(await screen.findByText('Pronto! Fiz uma cópia.', {}, { timeout: 5000 })).toBeTruthy()
+    expect(await botao('Abrir Nave 2')).toBeTruthy()
+  })
+
+  it('Explorador: tirar some na hora, "Trazer de volta" devolve e o jogo segue guardado', async () => {
+    const gameMarks = {
+      list: async () => ({ checkedAt: '2020-01-01T00:00:00.000Z', removed: [], renames: [] }),
+      remove: async () => {},
+      resolve: async () => {},
+    } as never
+    await naFaixa('explorador', { gameMarks })
+    expect(screen.getByRole('button', { name: /^Continuar/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Tem um jogo num arquivo\?/ })).toBeTruthy()
+    fireEvent.click(await botao('Mais opções de Nave'))
+    fireEvent.click(await botao(/^Tirar daqui/))
+    naoHa('button', 'Abrir Nave')
+    expect(screen.getByText('Tirei “Nave” daqui.')).toBeTruthy()
+    fireEvent.click(await botao('Trazer de volta'))
+    expect((await screen.findAllByRole('button', { name: 'Abrir Nave' })).length).toBeGreaterThan(0)
+    expect(guardado(AAA)).toBe(true)
+  }, 20_000)
+
+  it('sem a caixa de 30 dias, tirar pergunta antes e apaga de vez', async () => {
+    await naFaixa('realizador')
+    fireEvent.click(await botao('Mais opções de Nave'))
+    fireEvent.click(await botao(/^Tirar daqui/))
+    const janela = within(await screen.findByRole('dialog', { name: 'Apagar este jogo de vez?' }))
+    fireEvent.click(janela.getByRole('button', { name: 'Agora não' }))
+    expect(guardado(AAA)).toBe(true)
+    fireEvent.click(await botao('Mais opções de Nave'))
+    fireEvent.click(await botao(/^Tirar daqui/))
+    fireEvent.click(await botao('Apagar'))
+    await waitFor(() => expect(guardado(AAA)).toBe(false))
+    expect(await screen.findByText('Você ainda não tem projetos')).toBeTruthy()
+  })
+
+  it('Construtor: a abertura da faixa, a tabela e a ordem; o nome muda na própria linha', async () => {
+    await naFaixa('construtor')
+    expect(screen.getByText(/Na sua faixa: Jogo 2D/)).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: 'Novo projeto' })).toHaveLength(1)
+    const tabela = screen.getByRole('table', { name: 'Meus jogos' })
+    expect(tabela.textContent).toContain('JavaScript, com blocos')
+    expect(screen.getByRole('tab', { name: 'Nome (A a Z)' })).toBeTruthy()
+    fireEvent.click(await botao('Mais opções de Nave'))
+    fireEvent.click(await botao(/^Mudar o nome/))
+    fireEvent.change(await screen.findByLabelText('Nome de Nave'), {
+      target: { value: 'Foguete' },
     })
-    expect(screen.queryByRole('button', { name: /menu/i })).toBeNull()
-    expect(screen.queryByText(/na sua conta/)).toBeNull()
+    fireEvent.click(await botao('Guardar'))
+    await screen.findAllByRole('button', { name: 'Abrir Foguete' }, { timeout: 5000 })
+    expect(screen.getByText('Mudei o nome.')).toBeTruthy()
+  })
+
+  it('Inventor: a tabela, com o jogo 3D na abertura', async () => {
+    await naFaixa('inventor')
+    expect(screen.getByText(/Na sua faixa: Jogo 2D e 3D/)).toBeTruthy()
+    expect(screen.getByRole('table', { name: 'Meus jogos' })).toBeTruthy()
+  })
+
+  it('do Arquiteto em diante, cartões com um começo só no alto; o Realizador tem os dois', async () => {
+    await gravar(AAA, 'Nave')
+    for (const [faixa, comecos] of [
+      ['arquiteto', 1],
+      ['visionario', 1],
+      ['realizador', 2],
+    ] as const) {
+      const { unmount } = await mostrar(faixa)
+      expect(screen.queryByRole('table') === null).toBe(true)
+      expect(screen.getAllByRole('button', { name: /^Novo projeto/ })).toHaveLength(comecos)
+      unmount()
+    }
+  })
+
+  it('só o Visionário e o Realizador contam as versões guardadas nos blocos', async () => {
+    await persistProject({
+      ...createEmptyProject(AAA, 'Nave'),
+      blockVersions: [1, 2].map((i) => ({
+        id: `v${i}`,
+        name: `Versão ${i}`,
+        createdAt: 1_765_000_000_000 + i,
+        blocksState: { blocks: { languageVersion: 0, blocks: [] } },
+      })),
+    })
+    for (const [faixa, conta] of [
+      ['arquiteto', false],
+      ['visionario', true],
+    ] as const) {
+      const { unmount } = render(lista({}, faixa))
+      await botao('Abrir Nave')
+      expect(screen.queryByText(/2 versões/) !== null).toBe(conta)
+      naoDiz(/Publicado/)
+      unmount()
+    }
+  })
+
+  it('sem jogos: cada faixa com a sua frase e o seu começo', async () => {
+    for (const [faixa, frase, comeco] of [
+      ['faisca', /Toque em Criar um jogo e faça o primeiro!/, /Criar um jogo/],
+      ['explorador', /Vamos fazer o seu primeiro jogo\?/, /Começar do zero/],
+      ['construtor', 'Nenhum projeto ainda', 'Novo projeto'],
+      ['arquiteto', 'Use “Novo projeto” para começar.', 'Novo projeto'],
+      ['visionario', 'Seu portfólio ainda está vazio', 'Novo projeto'],
+    ] as const) {
+      const { unmount } = render(lista({}, faixa))
+      expect(await screen.findByText(frase, {}, { timeout: 5000 })).toBeTruthy()
+      expect(screen.getAllByRole('button', { name: comeco })).toHaveLength(1)
+      naoHa('button', /^Continuar/)
+      unmount()
+    }
   })
 })

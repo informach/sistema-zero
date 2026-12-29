@@ -174,12 +174,20 @@ export function ChatPanel({
                   : 'other'
             }
             busy={busy}
-            onRetry={operation?.retryable === false ? null : onRetryOperation}
+            onRetry={
+              operation?.retryable === false || adapter.aiAllowed === false
+                ? null
+                : onRetryOperation
+            }
           />
         </div>
       ) : null}
       {exhausted && !readOnly ? <div className="pz-chat__state">{exhaustedCard}</div> : null}
-      {readOnly ? (
+      {adapter.aiAllowed === false ? (
+        <p className="pz-chat__readonly">
+          Você pode consultar as conversas e continuar criando nos seus quadros.
+        </p>
+      ) : readOnly ? (
         <p className="pz-chat__readonly">
           As mensagens aparecem para leitura. O campo de mensagem e a fala ficam desligados nesta
           visão.

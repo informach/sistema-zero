@@ -7,11 +7,13 @@ import type { AcquisitionReportsService } from '../../application/acquisitions/a
 import type { AmbassadorOffersService } from '../../application/ambassador-offers/ambassador-offers.service'
 import type { AmbassadorAdminService } from '../../application/ambassadors/ambassador-admin.service'
 import type { CampaignAdminService } from '../../application/campaigns/campaign-admin.service'
+import type { BonusReconciliationService } from '../../application/conversions/bonus-reconciliation.service'
 import type { CourseBenefitAdminService } from '../../application/course-benefits/course-benefit-admin.service'
 import type { CreateInviteService } from '../../application/invites/create-invite.service'
 import type { ReferralLinkService } from '../../application/links/referral-link.service'
 import type { RedeemScholarshipService } from '../../application/redeem-scholarship/redeem-scholarship.service'
 import { AmbassadorOfferValidationError } from '../../domain/ambassador-offers'
+import { BonusConflictError, BonusUnavailableError } from '../../domain/bonus-reconciliation'
 import {
   CampaignAudienceLockedError,
   CampaignConflictError,
@@ -22,6 +24,7 @@ import {
   GiftCatalogUnavailableError,
 } from '../../domain/campaign'
 import { CourseBenefitConversionError } from '../../domain/course-benefit'
+import type { BonusAdminAuthoritySource } from '../../domain/current-bonus-admin-authority'
 import type { ReferralRepository } from '../../domain/ports/referral-repository.port'
 import { adminRoutes } from './admin.routes'
 import { ambassadorOffersRoutes } from './ambassador-offers.routes'
@@ -34,6 +37,8 @@ import { originsRoutes } from './origins.routes'
 import { type WebhooksRoutesDeps, webhooksRoutes } from './webhooks.routes'
 
 export interface HttpDeps {
+  bonusAdminAuthority?: BonusAdminAuthoritySource
+  bonusReconciliation?: BonusReconciliationService
   logger: Logger
   repo: ReferralRepository
   redeem: RedeemScholarshipService
@@ -49,6 +54,7 @@ export interface HttpDeps {
   /** Snapshot da env BONUS_AMOUNT_CENTS — exposto na view "me" (copy nunca hardcoda). */
   bonusAmountCents: number
   bonusAnnualAmountCents?: number
+  bonusWindowDays?: number
   /** Consumer do payments (ausente em teste/dev sem banco = rota fora). */
   webhooks?: Omit<WebhooksRoutesDeps, 'logger'>
   requireAdminEnabled?: boolean
@@ -73,6 +79,14 @@ export function createServer(deps: HttpDeps) {
       serve: { maxRequestBodySize: deps.maxRequestBodyBytes ?? 64 * 1024 },
     })
       .onError(({ error, set, code }) => {
+        if (error instanceof BonusConflictError) {
+          set.status = 409
+          return envelope('BONUS_CHANGED', error.message)
+        }
+        if (error instanceof BonusUnavailableError) {
+          set.status = 503
+          return envelope('BONUS_UNAVAILABLE', error.message)
+        }
         if (code === 'NOT_FOUND') {
           set.status = 404
           return envelope('NOT_FOUND', 'Página não encontrada')
@@ -145,6 +159,8 @@ export function createServer(deps: HttpDeps) {
       )
       .use(
         adminRoutes({
+          bonusAdminAuthority: deps.bonusAdminAuthority,
+          bonusReconciliation: deps.bonusReconciliation,
           ambassadors: deps.ambassadors,
           repo: deps.repo,
           requireAdminEnabled: deps.requireAdminEnabled ?? true,
@@ -184,6 +200,7 @@ export function createServer(deps: HttpDeps) {
       )
       .use(
         internalRoutes({
+          bonusReconciliation: deps.bonusReconciliation,
           benefits: deps.benefits?.repo,
           repo: deps.repo,
           redeem: deps.redeem,
@@ -193,6 +210,7 @@ export function createServer(deps: HttpDeps) {
           ambassadors: deps.ambassadors,
           bonusAmountCents: deps.bonusAmountCents,
           bonusAnnualAmountCents: deps.bonusAnnualAmountCents,
+          bonusWindowDays: deps.bonusWindowDays,
           internalToken: deps.internalToken,
           links: deps.links,
           ambassadorOffers: deps.ambassadorOffers,
@@ -205,6 +223,7 @@ export function createServer(deps: HttpDeps) {
           repo: deps.repo,
           bonusAmountCents: deps.bonusAmountCents,
           bonusAnnualAmountCents: deps.bonusAnnualAmountCents,
+          bonusWindowDays: deps.bonusWindowDays,
           internalToken: deps.internalToken,
         }),
       )

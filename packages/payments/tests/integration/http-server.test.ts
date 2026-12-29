@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { CancelSubscriptionService } from '../../src/application/cancel-subscription/cancel-subscription.service'
+import { CourseCreditService } from '../../src/application/course-credit/course-credit.service'
+import { CourseCreditFirstChargeGuard } from '../../src/application/create-subscription/course-credit-first-charge'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
+import { FirstChargeSetupService } from '../../src/application/create-subscription/first-charge-setup.service'
 import { GetAdminPaymentService } from '../../src/application/get-admin-payment/get-admin-payment.service'
 import { GetAdminSubscriptionService } from '../../src/application/get-admin-subscription/get-admin-subscription.service'
 import { GetMyPaymentService } from '../../src/application/get-my-payment/get-my-payment.service'
@@ -13,12 +17,15 @@ import { ListMyPaymentsService } from '../../src/application/list-my-payments/li
 import { ListMySubscriptionsService } from '../../src/application/list-my-subscriptions/list-my-subscriptions.service'
 import { ListPaymentsService } from '../../src/application/list-payments/list-payments.service'
 import { ListSubscriptionsService } from '../../src/application/list-subscriptions/list-subscriptions.service'
+import { PartialRefundService } from '../../src/application/partial-refund/partial-refund.service'
 import { GetPaymentsOpsService } from '../../src/application/payments-ops/get-payments-ops.service'
 import { GetDailyPaymentsStatsService } from '../../src/application/payments-stats/get-daily-payments-stats.service'
 import { GetPaymentsStatsService } from '../../src/application/payments-stats/get-payments-stats.service'
 import { GetSubscriptionStatsService } from '../../src/application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
+import { RecurringAmountService } from '../../src/application/subscription/recurring-amount.service'
+import { RecurringAmountReviewService } from '../../src/application/subscription/recurring-amount-review.service'
 import { RetrySubscriptionChargeService } from '../../src/application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from '../../src/application/subscription-card/update-subscription-card.service'
 import { ConfirmSubscriptionPeriodService } from '../../src/application/subscription-recovery/confirm-subscription-period.service'
@@ -28,6 +35,7 @@ import { RecoveryPolicyService } from '../../src/application/subscription-recove
 import { RecoverySourceService } from '../../src/application/subscription-recovery/recovery-source.service'
 import { ResolveSupersededRecoveryService } from '../../src/application/subscription-recovery/resolve-superseded-recovery.service'
 import { ReviewHistoricalAdmissionService } from '../../src/application/subscription-recovery/review-historical-admission.service'
+import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import type {
   PaidOffersQuery,
   PaidOffersReader,
@@ -36,10 +44,12 @@ import type { PaymentAdminReadRepository } from '../../src/domain/ports/payment-
 import type { PaymentMyReadRepository } from '../../src/domain/ports/payment-my-read.port'
 import type { SubscriptionAdminReadRepository } from '../../src/domain/ports/subscription-admin-read.port'
 import type { SubscriptionMyReadRepository } from '../../src/domain/ports/subscription-my-read.port'
+import type { RecurringReviewAuthoritySource } from '../../src/domain/subscription/current-recurring-review-authority'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { Customer } from '../../src/domain/value-objects/customer'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
+import { PaymentMethod } from '../../src/domain/value-objects/payment-method'
 import type { Env } from '../../src/infrastructure/config/env'
 import { signHmac } from '../../src/infrastructure/security/hmac'
 import { InMemoryRateLimiter } from '../../src/infrastructure/security/rate-limiter'
@@ -47,6 +57,7 @@ import { createServer } from '../../src/interfaces/http/server'
 import {
   FakePixGateway,
   InMemoryConsumerRepository,
+  InMemoryCourseCreditLookup,
   InMemoryIdempotencyStore,
   InMemoryPaymentRepository,
   InMemorySubscriptionPlanRegistry,
@@ -55,10 +66,13 @@ import {
   silentLogger,
 } from '../fakes/in-memory'
 import { InMemoryRecoveryPolicyRepository } from '../fakes/recovery-policy-repository'
+import { memoryReviewRepository, syntheticReviewSource } from '../fakes/recurring-review-authority'
 import { InMemorySubscriptionBillingRepository } from '../fakes/subscription-billing-repository'
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 interface BuildOpts {
+  courseCreditFirstCharge?: boolean
+  consumerASecret?: string
   recoveryConfigurationReady?: boolean
   async?: boolean
   rateLimit?: number
@@ -67,6 +81,7 @@ interface BuildOpts {
   trustedProxyHops?: number
   /** Liga a checagem `requireAdmin` nas rotas `/payments/admin/*`. */
   requireAdmin?: boolean
+  recurringReviewAuthority?: RecurringReviewAuthoritySource
   /** Token interno do gateway (`x-internal-token`) — admin + minhas compras. */
   internalToken?: string
   /** Define `EFI_WEBHOOK_SECRET` (gate `?token=`/`x-webhook-token` dos webhooks). */
@@ -83,6 +98,7 @@ function buildApp(opts: BuildOpts = {}) {
   const repo = new InMemoryPaymentRepository()
   const subscriptionRepo = new InMemorySubscriptionRepository()
   const subscriptionOperations = new InMemorySubscriptionOperationRepository()
+  const subscriptionBilling = new InMemorySubscriptionBillingRepository()
   const recoveryPolicies = new InMemoryRecoveryPolicyRepository()
   const planRegistry = new InMemorySubscriptionPlanRegistry()
   const gateway = new FakePixGateway()
@@ -90,7 +106,7 @@ function buildApp(opts: BuildOpts = {}) {
     .add({
       id: 'sys-a',
       name: 'Sistema A',
-      hmacSecret: 'secret-a',
+      hmacSecret: opts.consumerASecret ?? 'secret-a',
       allowedCidrs: opts.allowedCidrsA ?? ['0.0.0.0/0'],
       isActive: true,
     })
@@ -193,6 +209,9 @@ function buildApp(opts: BuildOpts = {}) {
   // Ofertas já pagas por um e-mail (rota interna do referrals): grava a consulta recebida.
   const paidOfferQueries: PaidOffersQuery[] = []
   const paidOffers: PaidOffersReader = {
+    async hasPaidFamilyBase() {
+      return false
+    },
     async listPaidOfferIds(query) {
       paidOfferQueries.push(query)
       return ['11111111-1111-4111-8111-111111111111']
@@ -200,6 +219,11 @@ function buildApp(opts: BuildOpts = {}) {
   }
 
   const app = createServer({
+    courseCredits: new CourseCreditService(
+      repo,
+      new InMemoryCourseCreditLookup(repo),
+      subscriptionRepo,
+    ),
     resolveSupersededRecovery: new ResolveSupersededRecoveryService(
       { findById: async () => null },
       {
@@ -279,8 +303,31 @@ function buildApp(opts: BuildOpts = {}) {
       new InMemoryIdempotencyStore(),
       { idempotencyTtlSeconds: 3600, idempotencyInFlightTtlSeconds: 120 },
       silentLogger,
+      opts.courseCreditFirstCharge
+        ? new FirstChargeSetupService(
+            subscriptionRepo,
+            repo,
+            gateway,
+            new HandleSubscriptionNotificationService(
+              subscriptionRepo,
+              repo,
+              gateway,
+              new InMemoryWebhookInbox(),
+              silentLogger,
+            ),
+            silentLogger,
+          )
+        : undefined,
+      undefined,
+      opts.courseCreditFirstCharge
+        ? new CourseCreditFirstChargeGuard(repo, new InMemoryCourseCreditLookup(repo))
+        : undefined,
     ),
-    getSubscription: new GetSubscriptionService(subscriptionRepo),
+    getSubscription: new GetSubscriptionService(
+      subscriptionRepo,
+      subscriptionOperations,
+      subscriptionBilling,
+    ),
     retrySubscriptionCharge: new RetrySubscriptionChargeService(
       subscriptionsMyRead,
       subscriptionRepo,
@@ -350,16 +397,42 @@ function buildApp(opts: BuildOpts = {}) {
     getSubscriptionStats: new GetSubscriptionStatsService(subscriptionsAdminRead),
     getPaymentsOps: new GetPaymentsOpsService(paymentsAdminRead),
     refundPayment: new RefundPaymentService(repo, gateway, silentLogger),
+    partialRefunds: new PartialRefundService(repo, gateway, silentLogger),
+    recurringAmounts: new RecurringAmountService(
+      subscriptionRepo,
+      subscriptionOperations,
+      gateway,
+      silentLogger,
+    ),
+    recurringAmountReview: new RecurringAmountReviewService(
+      memoryReviewRepository(subscriptionRepo, async () =>
+        [...subscriptionRepo.byId.values()]
+          .filter((item) => item.recurringAmountChanges.some((c) => c.state === 'REVIEW'))
+          .map((item) => item.id)
+          .slice(0, 100),
+      ),
+      gateway,
+      silentLogger,
+    ),
+    recurringReviewAuthority: opts.recurringReviewAuthority ?? syntheticReviewSource(),
     listMyPayments: new ListMyPaymentsService(paymentsMyRead),
     getMyPayment: new GetMyPaymentService(paymentsMyRead),
     listMySubscriptions: new ListMySubscriptionsService(
       subscriptionsMyRead,
       subscriptionOperations,
-      new InMemorySubscriptionBillingRepository(),
+      subscriptionBilling,
     ),
   })
 
-  return { app, repo, subscriptionRepo, gateway, recoveryPolicies, paidOfferQueries }
+  return {
+    app,
+    repo,
+    subscriptionRepo,
+    subscriptionBilling,
+    gateway,
+    recoveryPolicies,
+    paidOfferQueries,
+  }
 }
 
 describe('Admin: política de regularização autenticada e auditada', () => {
@@ -928,6 +1001,377 @@ describe('HTTP server', () => {
     expect(res.status).toBe(400)
   })
 
+  test('devolução parcial por componente: escopo do consumidor, corpo estrito e repetição sem novo PUT', async () => {
+    const { app, repo, gateway } = buildApp()
+    const created = await app.handle(
+      new Request('http://localhost/payments', {
+        method: 'POST',
+        headers: postHeaders(PIX_BODY, { key: 'partial-refund-001' }),
+        body: PIX_BODY,
+      }),
+    )
+    expect(created.status).toBe(201)
+    const payment = [...repo.byId.values()][0]
+    if (!payment) throw new Error('Pagamento do teste ausente.')
+    payment.markPaid(new Date())
+    await repo.save(payment)
+    const path = '/payments/partial-refunds'
+    const send = (value: unknown, who: { consumerId?: string; secret?: string } = {}) => {
+      const body = JSON.stringify(value)
+      return app.handle(
+        new Request(`http://localhost${path}`, {
+          method: 'POST',
+          headers: postHeaders(body, { ...who, path, key: '' }),
+          body,
+        }),
+      )
+    }
+    const command = {
+      paymentId: payment.id,
+      key: 'saida:componente-1',
+      amountCents: 400,
+      reason: 'Extra anual: dias não usados.',
+    }
+    const other = await send(command, { consumerId: 'sys-b', secret: 'secret-b' })
+    expect(other.status).toBe(404)
+    expect((await send({ ...command, extra: true })).status).toBe(400)
+    expect((await send({ ...command, amountCents: 0 })).status).toBe(400)
+    expect(gateway.refundedPix).toHaveLength(0)
+    const response = await send(command)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({
+      refund: { paymentId: payment.id, amountCents: 400, state: 'succeeded' },
+      refundedCents: 400,
+    })
+    expect((await send(command)).status).toBe(200)
+    expect(gateway.refundedPix).toHaveLength(1)
+    const over = await send({ ...command, key: 'saida:componente-2', amountCents: 601 })
+    expect(over.status).toBe(409)
+    expect(((await over.json()) as { error: { code: string } }).error.code).toBe(
+      'PARTIAL_REFUND_CONFLICT',
+    )
+  })
+
+  test('valor recorrente da base: escopo do consumidor, corpo estrito e repetição sem novo PUT', async () => {
+    const { app, subscriptionRepo, gateway } = buildApp()
+    const subscription = SubscriptionAggregate.create({
+      consumerId: 'sys-a',
+      amount: Money.fromCents(29_700),
+      card: { brand: 'visa', last4: '4242' },
+      providerPlanId: 'plan-familia',
+      intervalMonths: 1,
+      idempotencyKey: IdempotencyKey.create(`familia-${crypto.randomUUID()}`),
+    })
+    subscription.registerProviderSubscription('provider-familia')
+    subscription.activate()
+    await subscriptionRepo.save(subscription)
+    gateway.subscriptionPlanIds.set('provider-familia', 'plan-familia')
+    gateway.planIntervals.set('plan-familia', 1)
+    gateway.recurringAmounts.set('provider-familia', 29_700n)
+    gateway.subscriptionNextExecution = '2099-01-01'
+    const path = `/payments/subscriptions/${subscription.id}/recurring-amount`
+    const send = (
+      value: unknown,
+      who: { consumerId?: string; secret?: string } = {},
+      target = path,
+    ) => {
+      const body = JSON.stringify(value)
+      return app.handle(
+        new Request(`http://localhost${target}`, {
+          method: 'POST',
+          headers: postHeaders(body, { ...who, path: target, key: '' }),
+          body,
+        }),
+      )
+    }
+    const command = { key: 'extra:pedido-1:entra', amountCents: 34_690, itemName: 'Família + 1' }
+    expect((await send(command, { consumerId: 'sys-b', secret: 'secret-b' })).status).toBe(404)
+    expect((await send({ ...command, extra: true })).status).toBe(400)
+    expect((await send({ ...command, amountCents: 299 })).status).toBe(400)
+    const malformed = '/payments/subscriptions/nao-uuid/recurring-amount'
+    expect((await send(command, {}, malformed)).status).toBe(400)
+    expect(gateway.recurringAmounts.get('provider-familia')).toBe(29_700n)
+    const response = await send(command)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({
+      subscriptionId: subscription.id,
+      previousCents: 29_700,
+      amountCents: 34_690,
+      state: 'confirmed',
+      currentCents: 34_690,
+    })
+    expect((await send(command)).status).toBe(200)
+    const conflict = await send({ ...command, amountCents: 39_680 })
+    expect(conflict.status).toBe(409)
+    expect(((await conflict.json()) as { error: { code: string } }).error.code).toBe(
+      'RECURRING_AMOUNT_CONFLICT',
+    )
+    gateway.subscriptionNextExecution = undefined
+    const unavailable = await send({ ...command, key: 'extra:pedido-2:entra', amountCents: 39_680 })
+    expect(unavailable.status).toBe(409)
+    expect(((await unavailable.json()) as { error: { code: string } }).error.code).toBe(
+      'RECURRING_AMOUNT_UNAVAILABLE',
+    )
+  })
+
+  test('mensalidade em revisão: equipe lê, só a própria conta admin fecha, corpo estrito', async () => {
+    const { app, subscriptionRepo, gateway } = buildApp({
+      requireAdmin: true,
+      internalToken: 'qa-recurring-review',
+    })
+    const subscription = SubscriptionAggregate.create({
+      consumerId: 'sys-a',
+      amount: Money.fromCents(29_700),
+      card: { brand: 'visa', last4: '4242' },
+      providerPlanId: 'plan-familia',
+      intervalMonths: 1,
+      idempotencyKey: IdempotencyKey.create(`familia-${crypto.randomUUID()}`),
+    })
+    subscription.registerProviderSubscription('provider-familia')
+    subscription.activate()
+    const now = new Date()
+    subscription.requestRecurringAmount(
+      {
+        consumerId: 'sys-a',
+        key: 'extra:pedido-1:entra',
+        toCents: 34_690n,
+        itemName: 'Família + 1',
+        knownChargeIds: [],
+      },
+      now,
+    )
+    const executor = crypto.randomUUID()
+    subscription.claimRecurringAmountExecution('extra:pedido-1:entra', 'sys-a', executor, now)
+    subscription.settleRecurringAmountExecution(
+      'extra:pedido-1:entra',
+      'sys-a',
+      executor,
+      'ACKNOWLEDGED',
+      null,
+      now,
+    )
+    subscription.resolveRecurringAmount(
+      'extra:pedido-1:entra',
+      'sys-a',
+      'REVIEW',
+      'Cobrança nova após ACK',
+      now,
+    )
+    await subscriptionRepo.save(subscription)
+    gateway.subscriptionPlanIds.set('provider-familia', 'plan-familia')
+    gateway.planIntervals.set('plan-familia', 1)
+    gateway.recurringAmounts.set('provider-familia', 34_690n)
+    const base = 'http://localhost/payments/admin/recurring-amount-review'
+    const staff = {
+      'x-internal-token': 'qa-recurring-review',
+      'x-auth-user-id': '00000000-0000-4000-8000-0000000000aa',
+      'x-auth-user-role': 'staff',
+      'x-auth-user-status': 'active',
+      [REGULAR_SESSION_HEADER]: '00000000-0000-4000-8000-000000000060',
+      [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 60000).toISOString(),
+    }
+    const admin = { ...staff, 'x-auth-user-role': 'admin', 'content-type': 'application/json' }
+    expect((await app.handle(new Request(base))).status).toBe(401)
+    const list = await app.handle(new Request(base, { headers: staff }))
+    expect(list.status).toBe(200)
+    expect(list.headers.get('cache-control')).toBe('private, no-store')
+    const page = (await list.json()) as { items: unknown[]; nextCursor: string | null }
+    expect(page.items).toHaveLength(1)
+    expect(page.nextCursor).toBeNull()
+    for (const query of [
+      '?limit=0',
+      '?limit=101',
+      '?cursor=@@@@',
+      '?limit=1&limit=2',
+      '?role=admin',
+      '?cursor=bad',
+    ])
+      expect((await app.handle(new Request(base + query, { headers: staff }))).status).toBe(400)
+    const detail = await app.handle(new Request(`${base}/${subscription.id}`, { headers: staff }))
+    expect(await detail.json()).toMatchObject({ canConfirm: true, canRestore: false })
+    expect((await app.handle(new Request(`${base}/nao-uuid`, { headers: staff }))).status).toBe(400)
+    const body = {
+      consumerId: 'sys-a',
+      key: 'extra:pedido-1:entra',
+      resolution: 'new_amount',
+      note: 'Conferido na Efí: a cobrança de dezembro sai com o valor novo.',
+    }
+    const resolve = (headers: Record<string, string>, value: unknown = body) =>
+      app.handle(
+        new Request(`${base}/${subscription.id}/resolve`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(value),
+        }),
+      )
+    expect((await resolve({ ...staff, 'content-type': 'application/json' })).status).toBe(403)
+    expect((await resolve({ ...admin, 'x-auth-impersonator-id': 'qa-other' })).status).toBe(403)
+    expect((await resolve({ ...admin, 'x-auth-account-id': 'qa-parent' })).status).toBe(403)
+    expect((await resolve({ ...admin, 'x-auth-user-id': 'qa-admin' })).status).toBe(401)
+    for (const value of [
+      { ...body, actorId: 'forged' },
+      { ...body, note: 'curta' },
+      { ...body, resolution: 'whatever' },
+    ])
+      expect((await resolve(admin, value)).status).toBe(400)
+    expect((await subscriptionRepo.findById(subscription.id))?.amount.amountInCents).toBe(29_700n)
+    const refused = await resolve(admin, { ...body, resolution: 'previous_amount' })
+    expect(refused.status).toBe(409)
+    expect(((await refused.json()) as { error: { code: string } }).error.code).toBe(
+      'RECURRING_AMOUNT_CONFLICT',
+    )
+    const done = await resolve(admin)
+    expect(done.status).toBe(200)
+    expect(await done.json()).toMatchObject({ change: { currentCents: 34_690 } })
+    expect(
+      (await subscriptionRepo.findById(subscription.id))?.recurringAmountChanges[0],
+    ).toMatchObject({
+      state: 'TEAM_CONFIRMED',
+      resolvedBy: staff['x-auth-user-id'],
+    })
+  })
+
+  test('FAM60: stale admin JWT cannot override current staff/customer or denied Auth; regular carrier required', async () => {
+    const target = crypto.randomUUID(),
+      base = `http://localhost/payments/admin/recurring-amount-review/${target}/resolve`
+    const body = {
+      consumerId: 'sys-a',
+      key: 'original',
+      resolution: 'new_amount',
+      note: 'Synthetic authority-only negative',
+    }
+    const headers = {
+      'content-type': 'application/json',
+      'x-internal-token': 'review-current',
+      'x-auth-user-id': '00000000-0000-4000-8000-000000000059',
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      [REGULAR_SESSION_HEADER]: '00000000-0000-4000-8000-000000000060',
+      [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 60000).toISOString(),
+    }
+    const send = (app: ReturnType<typeof buildApp>['app'], extra: Record<string, string> = {}) =>
+      app.handle(
+        new Request(base, {
+          method: 'POST',
+          headers: { ...headers, ...extra },
+          body: JSON.stringify(body),
+        }),
+      )
+    for (const role of ['staff', 'customer'] as const) {
+      const { app } = buildApp({
+        requireAdmin: true,
+        internalToken: 'review-current',
+        recurringReviewAuthority: syntheticReviewSource(Date.now, role),
+      })
+      expect((await send(app)).status).toBe(403)
+    }
+    const { app } = buildApp({ requireAdmin: true, internalToken: 'review-current' })
+    const otherContexts: Record<string, string>[] = [
+      { 'x-auth-profile-id': crypto.randomUUID() },
+      { 'x-auth-context': 'study' },
+      { 'x-auth-context': 'parent' },
+      { 'x-auth-impersonation-mode': 'support' },
+    ]
+    for (const extra of otherContexts) expect((await send(app, extra)).status).toBe(403)
+    expect((await send(app, { [REGULAR_SESSION_HEADER]: '' })).status).toBe(401)
+    expect(
+      (await send(app, { [SESSION_EXPIRATION_HEADER]: new Date(Date.now() - 1000).toISOString() }))
+        .status,
+    ).toBe(503)
+  })
+
+  test('lookup canônico pela chave original lê o estado atual sem nova cobrança e sem IDOR', async () => {
+    const { app, repo } = buildApp()
+    const key = 'lookup-original-001'
+    const created = await app.handle(
+      new Request('http://localhost/payments', {
+        method: 'POST',
+        headers: postHeaders(PIX_BODY, { key }),
+        body: PIX_BODY,
+      }),
+    )
+    expect(created.status).toBe(201)
+    const payment = [...repo.byId.values()][0]
+    if (!payment) throw new Error('Pagamento do teste ausente.')
+    const paidAt = new Date('2026-12-01T12:05:00.000Z')
+    payment.markPaid(paidAt)
+    await repo.save(payment)
+    const path = '/payments/lookup'
+    const body = JSON.stringify({ idempotencyKey: key })
+    const response = await app.handle(
+      new Request(`http://localhost${path}`, {
+        method: 'POST',
+        headers: postHeaders(body, { path, key: '' }),
+        body,
+      }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      id: payment.id,
+      consumerId: 'sys-a',
+      status: 'PAID',
+      paidAt: paidAt.toISOString(),
+    })
+    expect(repo.byId.size).toBe(1)
+    const other = await app.handle(
+      new Request(`http://localhost${path}`, {
+        method: 'POST',
+        headers: postHeaders(body, { path, key: '', consumerId: 'sys-b', secret: 'secret-b' }),
+        body,
+      }),
+    )
+    expect(other.status).toBe(404)
+    const tampered = JSON.stringify({ idempotencyKey: 'lookup-tampered-001' })
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: postHeaders(body, { path, key: '' }),
+            body: tampered,
+          }),
+        )
+      ).status,
+    ).toBe(401)
+    const missing = JSON.stringify({ idempotencyKey: 'lookup-missing-001' })
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: postHeaders(missing, { path, key: '' }),
+            body: missing,
+          }),
+        )
+      ).status,
+    ).toBe(404)
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body,
+          }),
+        )
+      ).status,
+    ).toBe(401)
+    const invalid = JSON.stringify({ idempotencyKey: 'short' })
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: postHeaders(invalid, { path, key: '' }),
+            body: invalid,
+          }),
+        )
+      ).status,
+    ).toBe(400)
+  })
+
   test('GET /payments/:id é escopado por consumidor (sem IDOR)', async () => {
     const { app } = buildApp()
     const created = await app.handle(
@@ -1316,6 +1760,135 @@ describe('HTTP server', () => {
       new Request(`http://localhost/subscriptions/${id}`, { method: 'DELETE', headers: getSig }),
     )
     expect(replay.status).toBe(401)
+  })
+
+  describe('lote 15: a troca de plano da família', () => {
+    const ACCOUNT = '22222222-2222-4222-8222-222222222222'
+    const CHANGE = '33333333-3333-4333-8333-333333333333'
+    async function criar(app: ReturnType<typeof buildApp>['app'], key: string) {
+      const created = await app.handle(
+        new Request('http://localhost/subscriptions', {
+          method: 'POST',
+          headers: postHeaders(SUB_BODY, { key, path: '/subscriptions' }),
+          body: SUB_BODY,
+        }),
+      )
+      return (await created.json()) as { id: string; providerSubscriptionId: string }
+    }
+    function cancelar(
+      app: ReturnType<typeof buildApp>['app'],
+      id: string,
+      body: unknown,
+      who: { consumerId?: string; secret?: string } = {},
+    ) {
+      const raw = JSON.stringify(body)
+      return app.handle(
+        new Request(`http://localhost/subscriptions/${id}/cancel`, {
+          method: 'POST',
+          headers: postHeaders(raw, { ...who, key: '', path: `/subscriptions/${id}/cancel` }),
+          body: raw,
+        }),
+      )
+    }
+
+    test('POST /subscriptions/:id/cancel cancela com PLAN_CHANGE; outro consumidor → 404', async () => {
+      const { app, gateway, subscriptionRepo } = buildApp()
+      const { id, providerSubscriptionId } = await criar(app, 'idem-sub-plan-1')
+      const body = { origin: 'PLAN_CHANGE', accountId: ACCOUNT, planChangeId: CHANGE }
+      const other = await cancelar(app, id, body, { consumerId: 'sys-b', secret: 'secret-b' })
+      expect(other.status).toBe(404)
+      expect(((await other.json()) as { error: { code: string } }).error.code).toBe(
+        'SUBSCRIPTION_NOT_FOUND',
+      )
+      expect(gateway.canceledSubscriptionIds).toHaveLength(0)
+      const res = await cancelar(app, id, body)
+      expect(res.status).toBe(200)
+      expect(((await res.json()) as { status: string }).status).toBe('CANCELED')
+      expect(gateway.canceledSubscriptionIds).toEqual([providerSubscriptionId])
+      expect((await subscriptionRepo.findById(id))?.cancellationRecord).toMatchObject({
+        origin: 'PLAN_CHANGE',
+        actorId: ACCOUNT,
+      })
+      // Repetir é idempotente: 200 com a mesma view, sem outra chamada à Efí.
+      const again = await cancelar(app, id, body)
+      expect(again.status).toBe(200)
+      expect(gateway.canceledSubscriptionIds).toHaveLength(1)
+    })
+
+    test('operadora sem confirmação → 409 SUBSCRIPTION_CANCELLATION_PENDING', async () => {
+      const { app, gateway } = buildApp()
+      const { id } = await criar(app, 'idem-sub-plan-2')
+      gateway.cancelSubscription = async () => {}
+      gateway.subscriptionStatus = 'ACTIVE'
+      const res = await cancelar(app, id, {
+        origin: 'PLAN_CHANGE',
+        accountId: ACCOUNT,
+        planChangeId: CHANGE,
+      })
+      expect(res.status).toBe(409)
+      expect(((await res.json()) as { error: { code: string } }).error.code).toBe(
+        'SUBSCRIPTION_CANCELLATION_PENDING',
+      )
+    })
+
+    test('corpo fora do contrato → 400, sem cancelar; a rota não colide com o GET', async () => {
+      const { app, gateway } = buildApp()
+      const { id } = await criar(app, 'idem-sub-plan-3')
+      for (const body of [
+        { origin: 'CUSTOMER', accountId: ACCOUNT, planChangeId: CHANGE },
+        { origin: 'PLAN_CHANGE', accountId: 'nao-e-uuid', planChangeId: CHANGE },
+        { origin: 'PLAN_CHANGE', accountId: ACCOUNT },
+      ]) {
+        const res = await cancelar(app, id, body)
+        expect(res.status).toBe(400)
+      }
+      expect(gateway.canceledSubscriptionIds).toHaveLength(0)
+      // A assinatura de um GET do mesmo recurso não vale no POST de cancelar (método+path).
+      const getSig = getHeaders({ path: `/subscriptions/${id}/cancel` })
+      const replay = await app.handle(
+        new Request(`http://localhost/subscriptions/${id}/cancel`, {
+          method: 'POST',
+          headers: { ...getSig, 'content-type': 'application/json' },
+          body: JSON.stringify({ origin: 'PLAN_CHANGE', accountId: ACCOUNT, planChangeId: CHANGE }),
+        }),
+      )
+      expect(replay.status).toBe(401)
+      const read = await app.handle(
+        new Request(`http://localhost/subscriptions/${id}`, {
+          headers: getHeaders({ path: `/subscriptions/${id}` }),
+        }),
+      )
+      expect(((await read.json()) as { status: string }).status).toBe('ACTIVE')
+    })
+
+    test('GET /subscriptions/:id traz billing.paidCycle e pendingOperation', async () => {
+      const { app, subscriptionBilling } = buildApp()
+      const { id } = await criar(app, 'idem-sub-plan-4')
+      const read = async () =>
+        (await (
+          await app.handle(
+            new Request(`http://localhost/subscriptions/${id}`, {
+              headers: getHeaders({ path: `/subscriptions/${id}` }),
+            }),
+          )
+        ).json()) as { billing: unknown; pendingOperation: unknown }
+      expect(await read()).toMatchObject({
+        billing: { paidPeriod: null, paidCycle: null },
+        pendingOperation: null,
+      })
+      const paid = {
+        nextExecution: '2026-10-03',
+        scheduleObservedAt: '2026-09-03T15:00:00.000Z',
+        paidPeriod: { startsAt: '2026-09-03T12:00:00.000Z', endsAt: '2026-10-03T12:00:00.000Z' },
+        paidCycle: {
+          paymentId: '44444444-4444-4444-8444-444444444444',
+          amountInCents: 6990,
+          paidAt: '2026-09-03T12:00:05.000Z',
+        },
+      }
+      subscriptionBilling.views.set(id, paid)
+      expect((await read()).billing).toEqual(paid)
+    })
   })
 
   test('webhook de assinatura cria o pagamento de um ciclo recorrente', async () => {
@@ -1747,6 +2320,13 @@ describe('Minhas compras (/payments/my — self-service do comprador)', () => {
 })
 
 describe('Minhas assinaturas (/payments/my/subscriptions — self-service do assinante)', () => {
+  /** Mesa da família, lote 6: as escritas da assinatura pedem a sessão própria com login recente. */
+  const ACCOUNT = '5a5a5a5a-5a5a-4a5a-8a5a-5a5a5a5a5a5a'
+  const fresh = () => ({
+    'x-auth-user-id': ACCOUNT,
+    'x-auth-regular-session-id': '6b6b6b6b-6b6b-4b6b-8b6b-6b6b6b6b6b6b',
+    'x-auth-session-auth-time': String(Math.floor(Date.now() / 1000) - 60),
+  })
   /** Semeia uma assinatura ATIVA direto no repositório em memória. */
   function seedSubscription(
     subscriptionRepo: ReturnType<typeof buildApp>['subscriptionRepo'],
@@ -1775,7 +2355,11 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
   test('troca de cartão é autenticada e vinculada ao comprador; reentrega não cobra', async () => {
     const { app, subscriptionRepo, gateway } = buildApp()
     const id = await seedSubscription(subscriptionRepo, 'ana@example.com')
-    const headers = { 'x-auth-user-email': 'ana@example.com', 'content-type': 'application/json' }
+    const headers = {
+      'x-auth-user-email': 'ana@example.com',
+      'content-type': 'application/json',
+      ...fresh(),
+    }
     const path = `http://localhost/payments/my/subscriptions/${id}/card-intents`
     expect(
       (
@@ -1895,7 +2479,11 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
   test('cartão recusa perfil infantil e sessão de suporte em todas as operações', async () => {
     const { app, subscriptionRepo, gateway } = buildApp()
     const id = await seedSubscription(subscriptionRepo, 'ana@example.com')
-    const headers = { 'x-auth-user-email': 'ana@example.com', 'content-type': 'application/json' }
+    const headers = {
+      'x-auth-user-email': 'ana@example.com',
+      'content-type': 'application/json',
+      ...fresh(),
+    }
     const path = `http://localhost/payments/my/subscriptions/${id}/card-intents`
     const created = await app.handle(new Request(path, { method: 'POST', headers, body: '{}' }))
     const intent = (await created.json()) as { id: string }
@@ -1967,7 +2555,7 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
     const { app, subscriptionRepo } = buildApp()
     const mine = await seedSubscription(subscriptionRepo, 'ana@example.com')
     const others = await seedSubscription(subscriptionRepo, 'outra@example.com')
-    const headers = { 'x-auth-user-email': 'ana@example.com', 'x-auth-user-id': 'qa-customer' }
+    const headers = { 'x-auth-user-email': 'ana@example.com', ...fresh() }
 
     const forbidden = await app.handle(
       new Request(`http://localhost/payments/my/subscriptions/${others}`, {
@@ -1989,7 +2577,7 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
     expect((await subscriptionRepo.findById(mine))?.status).toBe('CANCELED')
     expect((await subscriptionRepo.findById(mine))?.cancellationRecord).toMatchObject({
       origin: 'CUSTOMER',
-      actorId: 'qa-customer',
+      actorId: ACCOUNT,
       endedStatus: 'CANCELED',
     })
 
@@ -2033,6 +2621,62 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
     expect((await subscriptionRepo.findById(id))?.cancelRequestedAt).toBeNull()
     expect(gateway.canceledSubscriptionIds).toHaveLength(0)
   })
+
+  // Mesa da família, lote 6: cancelar, trocar o cartão e pagar de novo pedem login nos últimos
+  // 15 minutos. Sem a hora, com hora 0 ou antiga: 403 PARENT_REAUTH_REQUIRED com o prazo.
+  test('login recente: sem cabeçalho, hora 0 e 16 min recusam; 14 min passa', async () => {
+    const { app, subscriptionRepo, gateway } = buildApp()
+    const id = await seedSubscription(subscriptionRepo, 'ana@example.com')
+    const base = { 'x-auth-user-email': 'ana@example.com', 'content-type': 'application/json' }
+    const nowSeconds = () => Math.floor(Date.now() / 1000)
+    const writes = [
+      [`http://localhost/payments/my/subscriptions/${id}/card-intents`, 'POST', '{}'],
+      [
+        `http://localhost/payments/my/subscriptions/${id}/retry-intents`,
+        'POST',
+        JSON.stringify({ paymentId: crypto.randomUUID() }),
+      ],
+      [`http://localhost/payments/my/subscriptions/${id}`, 'DELETE', undefined],
+    ] as const
+    const stale: Array<Record<string, string>> = [
+      { 'x-auth-user-id': ACCOUNT },
+      {
+        'x-auth-user-id': ACCOUNT,
+        'x-auth-regular-session-id': '6b6b6b6b-6b6b-4b6b-8b6b-6b6b6b6b6b6b',
+      },
+      { ...fresh(), 'x-auth-session-auth-time': '0' },
+      { ...fresh(), 'x-auth-session-auth-time': String(nowSeconds() - 16 * 60) },
+    ]
+    for (const extra of stale) {
+      for (const [url, method, body] of writes) {
+        const response = await app.handle(
+          new Request(url, { method, headers: { ...base, ...extra }, body }),
+        )
+        expect(response.status).toBe(403)
+        const json = (await response.json()) as {
+          error: { code: string; message: string; maxAgeSeconds: number }
+        }
+        expect(json.error.code).toBe('PARENT_REAUTH_REQUIRED')
+        expect(json.error.maxAgeSeconds).toBe(900)
+        expect(json.error.message.startsWith('Confirme que é você')).toBe(true)
+      }
+    }
+    expect((await subscriptionRepo.findById(id))?.cancelRequestedAt).toBeNull()
+    expect(gateway.updatedCardSubscriptionIds).toHaveLength(0)
+    const recent = {
+      ...base,
+      ...fresh(),
+      'x-auth-session-auth-time': String(nowSeconds() - 14 * 60),
+    }
+    const card = await app.handle(
+      new Request(writes[0][0], { method: 'POST', headers: recent, body: '{}' }),
+    )
+    expect(card.status).toBe(200)
+    const canceled = await app.handle(
+      new Request(writes[2][0], { method: 'DELETE', headers: recent }),
+    )
+    expect(canceled.status).toBe(200)
+  })
 })
 
 describe('Rota interna S2S (/payments/internal/payments/:id — leitura p/ o fiscal)', () => {
@@ -2045,7 +2689,10 @@ describe('Rota interna S2S (/payments/internal/payments/:id — leitura p/ o fis
       new Request(url, { headers: { 'x-internal-token': 'tok-interno-de-teste-16' } }),
     )
     expect(ok.status).toBe(200)
-    expect(await ok.json()).toEqual({ offerIds: ['11111111-1111-4111-8111-111111111111'] })
+    expect(await ok.json()).toEqual({
+      offerIds: ['11111111-1111-4111-8111-111111111111'],
+      hasFamilyBase: false,
+    })
     expect(paidOfferQueries).toEqual([
       {
         email: 'ana@example.com',
@@ -2146,5 +2793,291 @@ describe('Rota interna S2S (/payments/internal/payments/:id — leitura p/ o fis
       new Request('http://localhost/payments/internal/payments/nao-uuid', { headers }),
     )
     expect(bad.status).toBe(400)
+  })
+})
+
+describe('crédito do curso avulso: rotas do consumidor (proposta Família)', () => {
+  const owner = '22222222-2222-4222-8222-222222222222'
+
+  async function paidCourse(repo: InMemoryPaymentRepository, withPixCharge = false) {
+    const created = PaymentAggregate.create({
+      consumerId: 'sys-a',
+      amount: Money.fromCents(19700),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(`curso-${crypto.randomUUID()}`),
+      metadata: { accountUserId: owner },
+    })
+    if (withPixCharge)
+      created.registerProviderCharge({
+        providerPaymentId: 'prov-curso',
+        txid: `curso${crypto.randomUUID().replaceAll('-', '')}`.slice(0, 35),
+      })
+    created.markPaid(new Date())
+    await repo.save(created)
+    return created.id
+  }
+
+  function post(path: string, payload: unknown, consumerId = 'sys-a') {
+    const body = JSON.stringify(payload)
+    return new Request(`http://localhost${path}`, {
+      method: 'POST',
+      body,
+      headers: postHeaders(body, {
+        path,
+        key: '',
+        consumerId,
+        secret: consumerId === 'sys-a' ? 'secret-a' : 'secret-b',
+      }),
+    })
+  }
+
+  test('pipeline Gateway real e Payments TCP preservam o dono financeiro ao aplicar o crédito', async () => {
+    const { createApplication } = await import('../../../api-gateway/src/composition-root')
+    const { loadEnv } = await import('../../../api-gateway/src/infrastructure/config/env')
+    const { default: config } = await import('../../../api-gateway/gateway.config')
+    const financialSecret = 'test-financial-owner-secret-at-least-32-chars'
+    const edgeSecret = 'test-funnel-edge-secret-at-least-32-chars'
+    const { app, repo, gateway } = buildApp({
+      courseCreditFirstCharge: true,
+      consumerASecret: financialSecret,
+    })
+    app.listen({ hostname: '127.0.0.1', port: 0 })
+    const upstream = app.server
+    if (!upstream) throw new Error('Payments TCP não iniciou.')
+    const edge = await createApplication(
+      loadEnv({
+        NODE_ENV: 'test',
+        TRUST_PROXY: 'true',
+        TRUSTED_PROXY_HOPS: '1',
+        GATEWAY_CONSUMER_ID: 'sys-a',
+        GATEWAY_HMAC_SECRET: financialSecret,
+        SHUTDOWN_DRAIN_MS: '0',
+      }),
+      {
+        rawConfig: {
+          consumers: [
+            { id: 'funnel', hmacSecret: edgeSecret, allowedCidrs: ['203.0.113.0/24'] },
+            { id: 'other-service', hmacSecret: edgeSecret, allowedCidrs: ['203.0.113.0/24'] },
+          ],
+          services: {
+            payments: {
+              name: 'payments',
+              upstreamGroups: {
+                default: [{ id: 'payments-local', url: upstream.url.toString() }],
+              },
+            },
+          },
+          routes: config.routes.filter(
+            (route) =>
+              route.id.startsWith('payments-course-credit-') ||
+              route.id === 'payments-subscriptions-create',
+          ),
+        },
+      },
+    )
+    const call = (path: string, payload: unknown, key = '', caller = 'funnel') => {
+      const body = JSON.stringify(payload)
+      return edge.handle(
+        new Request(`http://gateway.test${path}`, {
+          method: 'POST',
+          body,
+          headers: {
+            ...postHeaders(body, { path, key, consumerId: caller, secret: edgeSecret }),
+            'x-auth-user-id': 'forged-admin',
+          },
+        }),
+      )
+    }
+    try {
+      const sourcePaymentId = await paidCourse(repo)
+      const orderId = crypto.randomUUID()
+      const chargeId = crypto.randomUUID()
+      const key = `family-order:${orderId}:subscription:base`
+      const reserve = {
+        operationId: crypto.randomUUID(),
+        orderId,
+        familyId: crypto.randomUUID(),
+        sourcePaymentId,
+        buyerAccountId: owner,
+        amountCents: 19700,
+      }
+      expect((await call('/payments/course-credits', reserve, '', 'other-service')).status).toBe(
+        403,
+      )
+      const reserved = await call('/payments/course-credits', reserve)
+      expect(reserved.status).toBe(201)
+      const { claim } = (await reserved.json()) as { claim: { id: string } }
+      expect((await repo.findById(sourcePaymentId))?.courseCredit?.consumerId).toBe('sys-a')
+      expect(
+        (
+          await call(`/payments/course-credits/${claim.id}/start`, {
+            targets: [{ idempotencyKey: key, chargeId }],
+          })
+        ).status,
+      ).toBe(200)
+      const command = {
+        amountInCents: 29700,
+        firstChargeAmountInCents: 10000,
+        courseCreditId: claim.id,
+        intervalMonths: 1,
+        card: { token: 'test-once-token', brand: 'visa', last4: '4242' },
+        customer: {
+          name: 'Responsável Teste',
+          email: 'teste@example.invalid',
+          document: '52998224725',
+          birth: '1990-05-10',
+          phone: '11999998888',
+          address: {
+            street: 'Rua A',
+            number: '1',
+            neighborhood: 'Centro',
+            zipcode: '01001000',
+            city: 'São Paulo',
+            state: 'SP',
+          },
+        },
+        metadata: { familyOrderId: orderId, chargeId },
+      }
+      const result = await call('/subscriptions', command, key)
+      expect(result.status).toBe(201)
+      const view = (await result.json()) as {
+        id: string
+        consumerId: string
+        firstPayment: { id: string; status: string }
+      }
+      expect(view.consumerId).toBe('sys-a')
+      expect(view.firstPayment.status).toBe('PAID')
+      expect((await repo.findById(view.firstPayment.id))?.amount.amountInCents).toBe(10000n)
+      expect(
+        (await call(`/payments/course-credits/${claim.id}/apply`, { zeroCharge: false })).status,
+      ).toBe(200)
+      expect((await call('/subscriptions', command, key)).status).toBe(201)
+      expect(gateway.preparationCount).toBe(1)
+      expect(gateway.activationCount).toBe(1)
+    } finally {
+      await edge.stop()
+      await app.stop(true)
+    }
+  }, 15_000)
+
+  test('reserva, repetição, recusa de corpo e de outro consumidor, aplicação sem cobrança', async () => {
+    const { app, repo } = buildApp()
+    const sourcePaymentId = await paidCourse(repo)
+    const command = {
+      operationId: crypto.randomUUID(),
+      orderId: crypto.randomUUID(),
+      familyId: crypto.randomUUID(),
+      sourcePaymentId,
+      buyerAccountId: owner,
+      amountCents: 19700,
+    }
+    const unsigned = await app.handle(
+      new Request('http://localhost/payments/course-credits', {
+        method: 'POST',
+        body: JSON.stringify(command),
+        headers: { 'content-type': 'application/json' },
+      }),
+    )
+    expect(unsigned.status).toBe(401)
+
+    const created = await app.handle(post('/payments/course-credits', command))
+    expect(created.status).toBe(201)
+    expect(created.headers.get('cache-control')).toBe('private, no-store')
+    const { claim } = (await created.json()) as { claim: { id: string; state: string } }
+    expect(claim).toMatchObject({ state: 'reserved', ownerAccountId: owner, amountCents: 19700 })
+    const again = await app.handle(post('/payments/course-credits', command))
+    expect(again.status).toBe(200)
+
+    const invalid = await app.handle(
+      post('/payments/course-credits', { ...command, amountCents: 0 }),
+    )
+    expect(invalid.status).toBe(400)
+
+    const foreign = await app.handle(
+      post(`/payments/course-credits/${claim.id}/apply`, { zeroCharge: true }, 'sys-b'),
+    )
+    expect(foreign.status).toBe(404)
+
+    const applied = await app.handle(
+      post(`/payments/course-credits/${claim.id}/apply`, { zeroCharge: true }),
+    )
+    expect(applied.status).toBe(200)
+    expect(await applied.json()).toMatchObject({ claim: { id: claim.id, state: 'applied' } })
+
+    const released = await app.handle(post(`/payments/course-credits/${claim.id}/release`, {}))
+    expect(released.status).toBe(409)
+    expect(await released.json()).toMatchObject({ error: { code: 'COURSE_CREDIT_CONFLICT' } })
+
+    const sources = await app.handle(
+      post('/payments/course-credits/sources', {
+        accountIds: [owner],
+        paymentIds: [sourcePaymentId],
+      }),
+    )
+    expect(await sources.json()).toMatchObject({
+      sources: [{ paymentId: sourcePaymentId, paidCents: 19700, claim: { state: 'applied' } }],
+    })
+  })
+
+  test('estorno do curso já usado pede a conferência do pedido ligado, no nome da equipe', async () => {
+    const { app, repo } = buildApp()
+    const sourcePaymentId = await paidCourse(repo, true)
+    const orderId = crypto.randomUUID()
+    const created = await app.handle(
+      post('/payments/course-credits', {
+        operationId: crypto.randomUUID(),
+        orderId,
+        familyId: crypto.randomUUID(),
+        sourcePaymentId,
+        buyerAccountId: owner,
+        amountCents: 19700,
+      }),
+    )
+    const { claim } = (await created.json()) as { claim: { id: string } }
+    await app.handle(post(`/payments/course-credits/${claim.id}/apply`, { zeroCharge: true }))
+    const url = `http://localhost/payments/admin/payments/${sourcePaymentId}/refund`
+    const refund = (body?: unknown, headers: Record<string, string> = adminHeaders()) =>
+      app.handle(
+        new Request(url, {
+          method: 'POST',
+          headers:
+            body === undefined ? headers : { ...headers, 'content-type': 'application/json' },
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        }),
+      )
+    const acknowledgment = { courseCreditAcknowledgment: { claimId: claim.id, orderId } }
+
+    const bare = await refund()
+    expect(bare.status).toBe(409)
+    expect(await bare.json()).toMatchObject({
+      error: { code: 'COURSE_CREDIT_REFUND_ACK_REQUIRED' },
+    })
+    const extra = await refund({ ...acknowledgment, amountInCents: 1 })
+    expect(extra.status).toBe(400)
+    const assisted = await refund(acknowledgment, {
+      ...adminHeaders(),
+      'x-auth-impersonator-id': 'outra-pessoa',
+    })
+    expect(assisted.status).toBe(403)
+    const { 'x-auth-user-id': _actor, ...anonymous } = adminHeaders()
+    expect((await refund(acknowledgment, anonymous)).status).toBe(401)
+    const stale = await refund({
+      courseCreditAcknowledgment: { claimId: claim.id, orderId: crypto.randomUUID() },
+    })
+    expect(stale.status).toBe(409)
+    expect(await stale.json()).toMatchObject({ error: { code: 'COURSE_CREDIT_CONFLICT' } })
+    expect((await repo.findById(sourcePaymentId))?.status).toBe('PAID')
+
+    const done = await refund(acknowledgment)
+    expect(done.status).toBe(200)
+    expect(await done.json()).toMatchObject({
+      status: 'REFUNDED',
+      courseCredit: {
+        id: claim.id,
+        orderId,
+        state: 'APPLIED',
+        refundAcknowledgment: { claimId: claim.id, orderId, actorId: 'qa-admin' },
+      },
+    })
   })
 })

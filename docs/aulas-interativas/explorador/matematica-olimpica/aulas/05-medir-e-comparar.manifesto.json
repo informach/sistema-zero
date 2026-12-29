@@ -1,0 +1,173 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-05-medir-e-comparar",
+  "title": "O que uma medida realmente conta",
+  "blocks": [
+    {
+      "key": "video-5-ideia",
+      "plannedVideo": "Título: Conte os espaços, não o número do fim\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-5-ideia-1",
+      "plannedVideo": "Título: Mesma unidade para comparar\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: vamos contar os espaços entre o começo e o fim.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quanto mede a fita? Escolha um cartão.",
+                "hints": [
+                  "Conte os espaços de 1 cm entre o começo e o fim da fita.",
+                  "Olhe onde a fita começa. Ela não começa no zero."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_regua",
+                  "momento": 1,
+                  "regua": 10,
+                  "inicio": 5,
+                  "fim": 8,
+                  "cartas": [3, 5, 8]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_regua",
+                  "resposta": 3,
+                  "whys": [
+                    {
+                      "value": 8,
+                      "text": "8 é onde ela termina. Ela começou no 5."
+                    },
+                    {
+                      "value": 5,
+                      "text": "5 é onde ela começa."
+                    }
+                  ],
+                  "explanation": "Do zero, a ponta chega no 3. A fita mede 3 cm."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para comparar medidas, deixe as duas na mesma unidade. Um metro tem cem centímetros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em cada metro da fita de cima para trocar por centímetros.",
+                "hints": [
+                  "Cada metro vira 100 cm. Toque em todos.",
+                  "Depois olhe o pedaço que sobra na fita de baixo."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_regua",
+                  "momento": 2,
+                  "metros": 4,
+                  "centimetros": 435,
+                  "cartas": [31, 35, 431]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_regua",
+                  "resposta": 35,
+                  "whys": [
+                    {
+                      "value": 431,
+                      "text": "Não dá para tirar 4 de 435: o 4 é metro, o 435 é centímetro."
+                    },
+                    {
+                      "value": 31,
+                      "text": "Olhe só o pedaço da fita de baixo que passa do 400."
+                    }
+                  ],
+                  "explanation": "De 400 até 435: a diferença é 35 cm."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-5-conferir",
+      "plannedVideo": "Título: Olho no engano: a mesa não cresceu\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Conte os espaços, não o número do fim",
+      "objective": "Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Mesma unidade para comparar",
+      "objective": "Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: a mesa não cresceu",
+      "objective": "Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-5-ideia-2",
+    "video-5-ideia-3",
+    "video-5-ideia-4",
+    "video-5-ideia-5"
+  ]
+}

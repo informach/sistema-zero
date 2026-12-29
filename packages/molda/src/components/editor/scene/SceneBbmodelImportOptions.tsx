@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { BBMODEL_IMPORT_COPY as copy } from '../../../core/bbmodelImportCopy'
 import { hexToRgb, rgbToHex } from '../../../core/color'
 import { linearUnitToSrgb, srgbUnitToLinear } from '../../../core/colorTransfer'
@@ -12,7 +13,7 @@ import {
   type BbmodelImportOptionsProps as Props,
 } from './SceneBbmodelImportFields'
 import { SceneImportSelect } from './SceneImportSelect'
-import { importChoice, importDisclosure, importField } from './sceneImportStyles'
+import { importDisclosure, importField } from './sceneImportStyles'
 
 export function SceneBbmodelImportOptions({ options, change }: Props) {
   const color = options.nodeMaterials.color,
@@ -79,21 +80,18 @@ export function SceneBbmodelImportOptions({ options, change }: Props) {
                 }}
               />
             </label>
-            <label className={importChoice}>
-              <input
-                type="checkbox"
-                name="bbmodelDoubleSided"
-                className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-                checked={options.nodeMaterials.doubleSided}
-                onChange={(event) =>
-                  change({
-                    ...options,
-                    nodeMaterials: { ...options.nodeMaterials, doubleSided: event.target.checked },
-                  })
-                }
-              />
+            <Caixinha
+              name="bbmodelDoubleSided"
+              checked={options.nodeMaterials.doubleSided}
+              onChange={(event) =>
+                change({
+                  ...options,
+                  nodeMaterials: { ...options.nodeMaterials, doubleSided: event.target.checked },
+                })
+              }
+            >
               {copy.doubleSided}
-            </label>
+            </Caixinha>
           </div>
         )}
         <details>

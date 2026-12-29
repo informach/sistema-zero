@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test'
-import { normalizeSearchText, searchTerms } from './gallerySearch'
 import { normalizeAssetName, uniqueAssetName } from './names'
 
 describe('normalizeAssetName', () => {
@@ -23,12 +22,5 @@ describe('uniqueAssetName', () => {
     const unique = uniqueAssetName(long, new Set([long]))
     expect(unique).toHaveLength(48)
     expect(unique?.endsWith('-2')).toBe(true)
-  })
-})
-
-describe('busca', () => {
-  test('termos normalizados', () => {
-    expect(normalizeSearchText('Céu Noturno')).toBe('ceu-noturno')
-    expect(searchTerms('  Nave   CÉU ')).toEqual(['nave', 'ceu'])
   })
 })

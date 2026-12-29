@@ -86,7 +86,10 @@ export function addPintaCreationToProject(
   asset: PintaCreationAsset,
   /** Captured before preparing an update; unrelated project edits do not invalidate it. */
   expectedTarget?: ProjectAsset | null,
+  /** O desenho entra como FUNDO (`ProjectAsset.background`): um fundo do Pinta ou um cenário. */
+  options: { background?: boolean } = {},
 ): string | null {
+  const background = options.background === true ? { background: true as const } : {}
   const python = state.project && isPythonProject(state.project)
   if (!python && asset.maps?.length) {
     return state.importPintaMapBundle
@@ -128,6 +131,7 @@ export function addPintaCreationToProject(
       tilemapFront: asset.tilemapFront,
       libRevision: asset.libRevision,
       ...(pintaImage ? { pintaImage } : {}),
+      ...background,
     })
   }
   const taken = new Set((state.project?.assets ?? []).map((a) => a.name))
@@ -147,6 +151,7 @@ export function addPintaCreationToProject(
     scene: asset.scene,
     tilemapFront: asset.tilemapFront,
     ...(pintaImage ? { pintaImage } : {}),
+    ...background,
   })
 }
 

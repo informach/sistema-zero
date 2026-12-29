@@ -1,6 +1,6 @@
 import { isSupportSession } from '@sistemazero/member-shell/lib/act'
 import { handleLivePreview } from '@sistemazero/member-shell/routes/live-preview'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 async function handle(request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await shell.session.getSession()

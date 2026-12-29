@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "modeloDeProducao": "ElevenLabs v4",
+  "master": "A professora grava toda a fala; a versão adulta conserva o master integral.",
+  "pausaEntrePartes": {
+    "tag": "[long pause]",
+    "alvoDeEdicaoSegundos": 3,
+    "duracaoGarantidaPelaTag": false
+  },
+  "clipes": [
+    "video-meta-do-jogo",
+    "video-meta",
+    "video-finais",
+    "video-derrota",
+    "video-reiniciar",
+    "video-entrega",
+    "video-compartilhar"
+  ],
+  "intervencoes": [
+    {
+      "id": "video-meta-do-jogo-K1",
+      "clipe": "video-meta-do-jogo",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "que você quer alcançar. A pergunta de vitória compara esses dois valores, para reconhecer que a missão foi completada.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "Se a contagem passar de vinte, a missão deixa de estar completa?",
+      "falaPersonagem": "Se a contagem passar de vinte, a missão deixa de estar completa?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-reiniciar-K1",
+      "clipe": "video-reiniciar",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "reinício já está preparado. Agora você vai investigar a diferença entre mudar só a imagem e preparar a rodada inteira.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "Se eu voltar ao começo com pontos antigos, será mesmo uma nova partida?",
+      "falaPersonagem": "Se eu voltar ao começo com pontos antigos, será mesmo uma nova partida?",
+      "tags": ["[curious]"]
+    }
+  ]
+}

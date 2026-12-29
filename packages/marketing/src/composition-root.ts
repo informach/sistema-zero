@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { createAiClient, createGatewaySender } from '@sistemazero/ai-contracts/client'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { AccountService } from './application/accounts/account.service'
 import { OAuthService } from './application/accounts/oauth.service'
@@ -38,7 +39,7 @@ import {
   reminderConfig,
   tiktokConfig,
 } from './infrastructure/config/env'
-import { OpenRouterCopyClient } from './infrastructure/gateways/ai/openrouter-copy-client'
+import { ServiceAiCopyClient } from './infrastructure/gateways/ai/service-copy-client'
 import { GatewayStaffDirectory } from './infrastructure/gateways/auth/gateway-staff-directory'
 import { PublicFeedSource } from './infrastructure/gateways/feeds/public-feed-source'
 import { GatewayCommercialReportSource } from './infrastructure/gateways/funnel/commercial-report-source'
@@ -307,16 +308,25 @@ export function createApplication(env: Env): Application {
   const metricsRepo = new DrizzleMetricsRepository(db)
   const metricsService = new MetricsService(accountRepo, publicationRepo, metricsRepo, now)
 
-  // IA da copy (F5): sem chave, o client responde isConfigured=false e o
-  // serviço devolve 503 — os botões somem no front (nunca quebra o boot).
+  // IA da copy (F5): pelo serviço de IA (gateway + HMAC do marketing). Sem o HMAC, o client
+  // responde isConfigured=false e o serviço devolve 503 — os botões somem (nunca quebra o boot).
   const aiCfg = aiCopyConfig(env)
   if (!aiCfg) {
     logger.warn('ai.not_configured', {
-      hint: 'OPENROUTER_API_KEY ausente — a IA da copy fica desligada (o linter passivo segue)',
+      hint: 'MARKETING_HMAC_SECRET ausente — a IA da copy fica desligada (o linter passivo segue)',
     })
   }
-  const aiCopyClient = new OpenRouterCopyClient(
-    aiCfg ?? { apiKey: '', model: '', referer: null, maxTokens: 1, timeoutMs: 1 },
+  const aiCopyClient = new ServiceAiCopyClient(
+    aiCfg
+      ? createAiClient(
+          createGatewaySender({
+            gatewayUrl: aiCfg.gatewayUrl,
+            consumerId: aiCfg.consumerId,
+            hmacSecret: aiCfg.hmacSecret,
+          }),
+        )
+      : null,
+    { maxTokens: aiCfg?.maxTokens ?? 1200, timeoutMs: aiCfg?.timeoutMs ?? 60_000 },
   )
   const aiCopyService = new AiCopyService(aiCopyClient, contentService, env.AI_COPY_MAX_INPUT_CHARS)
 

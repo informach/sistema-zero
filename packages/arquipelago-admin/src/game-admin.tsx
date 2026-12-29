@@ -135,7 +135,9 @@ export function GameAdmin({ canWrite, pecas }: { canWrite: boolean; pecas: Pecas
     return () => listRequest.current?.abort()
   }, [refreshList])
   useEffect(() => {
-    if (tab === 'desafios' || tab === 'medicao') return
+    // Só os cartões leem a cobertura: a conferência do mapa das ilhas contra a jornada saiu em
+    // 07/12/2026 (trilhas por faixa, T9).
+    if (tab !== 'cartoes') return
     const c = new AbortController()
     setCoverageLoading(true)
     void request(`cobertura?publico=${publico}`, 'GET', undefined, c.signal)
@@ -425,7 +427,6 @@ export function GameAdmin({ canWrite, pecas }: { canWrite: boolean; pecas: Pecas
       {tab === 'cartoes' && coverage?.publico === publico && (
         <section className={card}>
           <h2 className="text-lg font-semibold">Cartões dos Lumis e cursos</h2>
-          <p className="text-sm">Mapa das ilhas: {coverage.value.mapa.situacao}</p>
           <ul className="divide-y divide-border">
             {coverage.value.cartas.map((c) => (
               <li key={c.id} className="py-2 text-sm">
@@ -440,41 +441,13 @@ export function GameAdmin({ canWrite, pecas }: { canWrite: boolean; pecas: Pecas
           </ul>
         </section>
       )}
-      {tab !== 'desafios' && coverageLoading && (
-        <p role="status">Conferindo a jornada e os cursos…</p>
-      )}
+      {tab === 'cartoes' && coverageLoading && <p role="status">Conferindo os cursos…</p>}
       {tab === 'ilhas' && (
         <section className={card}>
           <h2 className="text-lg font-semibold">Ilhas e postos da jornada</h2>
           <p className="text-sm text-muted-foreground">
-            As ilhas seguem a jornada publicada. No adulto, a posição da etapa abre a ilha; o Farol
-            pede a jornada completa.
+            No adulto, a posição da etapa abre a ilha; o Farol pede a jornada completa.
           </p>
-          {coverage?.publico === publico && (
-            <>
-              <p className="text-sm">
-                Conferência:{' '}
-                {coverage.value.mapa.situacao === 'ok'
-                  ? 'mapa em dia'
-                  : coverage.value.mapa.situacao}
-              </p>
-              <ul className="text-sm text-destructive">
-                {coverage.value.mapa.problemas
-                  ?.filter((p) => p.publico === publico)
-                  .map((p) => (
-                    <li key={p.tipo}>
-                      {p.tipo === 'politica-nao-publicada'
-                        ? 'Publique a política da jornada Kids.'
-                        : p.tipo === 'jornada-nao-configurada'
-                          ? 'Configure e publique a jornada adulta.'
-                          : p.tipo === 'postos-diferentes'
-                            ? 'Os postos publicados diferem do mapa do jogo. Confira a jornada Kids.'
-                            : `A jornada tem ${p.recebido} etapas; o mapa espera ${p.esperado}.`}
-                    </li>
-                  ))}
-              </ul>
-            </>
-          )}
           <ol className="divide-y divide-border">
             {ILHA_IDS.map((id) => {
               const item = ilha(id)

@@ -1,0 +1,59 @@
+{
+  "kind": "published-read-only-check-and-progress-preservation",
+  "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+  "band": "faisca",
+  "progressBefore": {
+    "status": 200,
+    "finalPath": "/perfil",
+    "band": "faisca",
+    "gamificationStatus": 200,
+    "xp": 10,
+    "coins": 0,
+    "values": [],
+    "numericUiHidden": true,
+    "scope": "Own authorized GET and local details expansion only; Faísca intentionally omits the numeric summary. No profile, work or parental control changed."
+  },
+  "progressAfter": {
+    "status": 200,
+    "band": "faisca",
+    "xp": 10,
+    "coins": 0
+  },
+  "cohort": {
+    "capturedAt": "2026-12-11T01:42:36.187Z",
+    "platform": {
+      "status": 200,
+      "state": "ready",
+      "band": "faisca"
+    },
+    "spaces": [
+      {
+        "slug": "mural-dos-criadores",
+        "status": 200,
+        "locked": true,
+        "audienceBand": null,
+        "expectedBand": "faisca",
+        "matchesPersonalBand": false,
+        "channels": []
+      },
+      {
+        "slug": "clube-dos-criadores",
+        "status": 200,
+        "locked": true,
+        "audienceBand": null,
+        "expectedBand": "faisca",
+        "matchesPersonalBand": false,
+        "channels": []
+      }
+    ],
+    "scope": "Authorized ordinary GETs; only status, personal band and counts recorded. No author, thread, channel identifiers or content retained. Does not prove cross-band rejection on real accounts; synthetic HTTP/SQL cases cover that."
+  },
+  "scope": "Before/after refers to this QA session, not the historical baseline on another profile. Global spaces are correctly locked for the current entitlement; live feed filtering is not proved by a locked space.",
+  "finalProgressCheck": {
+    "band": "faisca",
+    "xp": 10,
+    "coins": 0,
+    "capturedAt": "2026-12-11T02:28:41.350Z",
+    "scope": "Ordinary authorized GET after directed latency repetitions; no XP/coin change."
+  }
+}

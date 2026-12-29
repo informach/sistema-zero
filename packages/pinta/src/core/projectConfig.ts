@@ -120,6 +120,58 @@ export const PINTA_RESOURCE_LIMITS = { maxVersions: 32, maxSnapshotBytes: 8 * 10
 /** O maior carimbo que este código sabe ler. */
 export const PINTA_MAX_SCHEMA = PINTA_COLLISION_SCHEMA
 
+/**
+ * Carimbo `schema` do personagem e do cenário vetoriais com camadas com nome (`vectorLayers`) ou
+ * versões (`versions`) do Construtor (17/12/2026). É uma escada SÓ destes dois tipos (a dos mapas
+ * continua em `PINTA_MAX_SCHEMA`): entra quando o desenho tem um dos campos e sai quando não tem
+ * mais. O leitor destes tipos recusa carimbo maior, em vez de descartar o que não conhece.
+ * O `1` cabe em qualquer declaração à nuvem (`pintaCanWriteNativeSchema`).
+ */
+export const PINTA_VECTOR_SCHEMA = 1
+
+/**
+ * Carimbo do Inventor (17/12/2026, proposta "Pinta e Molda para o Inventor") na MESMA escada do
+ * vetor: o desenho com qualquer campo do Inventor (grupos de camadas, camada num grupo, mais de 6
+ * camadas, plano, registro, créditos, conferências ou versão com "por quê") grava 2; o que só tem
+ * campos do Construtor continua gravando 1. O leitor do Construtor (que conhece até 1) recusa o 2
+ * inteiro, em vez de cortar os campos. Só grava com `INVENTOR_FORMATO.grava` (a tela do Inventor
+ * só existe com ele).
+ */
+export const PINTA_VECTOR_INVENTOR_SCHEMA = 2
+
+/**
+ * Carimbo do Arquiteto (17/12/2026, proposta "Pinta e Molda para o Arquiteto") na MESMA escada: o
+ * desenho com o trabalho do Arquiteto (`arquiteto`: critérios, comparação, decisões, pendências,
+ * referências, cores com nome e variações; `core/arquitetoFormat.ts`) grava 3. O leitor do Inventor
+ * (até 2) recusa o 3 inteiro, em vez de cortar o campo. Só grava com `ARQUITETO_FORMATO.grava`.
+ */
+export const PINTA_VECTOR_ARQUITETO_SCHEMA = 3
+
+/**
+ * Carimbo do Visionário (18/12/2026, proposta "Pinta e Molda para o Visionário") na MESMA escada: o
+ * desenho com o trabalho do Visionário (`visionario`: Proposta, marcos, testes com pessoas,
+ * licenças, limites, fase e intenções; `core/visionarioFormat.ts`) grava 4, ganhe ou não o 3 do
+ * `arquiteto` ao lado. O leitor do Arquiteto (até 3) recusa o 4 inteiro. Só grava com
+ * `VISIONARIO_FORMATO.grava`.
+ */
+export const PINTA_VECTOR_VISIONARIO_SCHEMA = 4
+
+/** O maior carimbo do personagem/cenário vetorial que este código sabe ler. */
+export const PINTA_VECTOR_MAX_SCHEMA = PINTA_VECTOR_VISIONARIO_SCHEMA
+
+/**
+ * Os tetos das camadas com nome e dos grupos. O LEITOR aceita até 12 camadas (o Inventor); a tela
+ * do Construtor continua oferecendo 6 (`CAMADAS_MAX` em `components/editor/faisca/camadas.ts`), e
+ * mais de 6 já é formato do Inventor (`construtorLayers`). Grupos (Inventor): até 8, nome até 40.
+ */
+export const PINTA_VECTOR_LAYER_LIMITS = {
+  maxLayers: 12,
+  maxNameChars: 40,
+  construtorLayers: 6,
+  maxGroups: 8,
+  maxGroupNameChars: 40,
+} as const
+
 export function uniqueAnimationName(desired: string, takenNames: Iterable<string>): string {
   const taken = new Set(takenNames)
   const base = desired.trim().slice(0, PINTA_LIMITS.maxAnimationNameChars)

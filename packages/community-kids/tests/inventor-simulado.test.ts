@@ -1,0 +1,126 @@
+import { expect, test } from 'bun:test'
+import {
+  manifestoDoSimulado,
+  PROVAS_DO_INVENTOR,
+  simuladoDoConstrutorDeTeste,
+  simuladoDoInventorDeTeste,
+  simuladoPublicado,
+  tentativaDoSimulado,
+} from '../../member-shell/tests/support/simulado-falso'
+import inventor from '../src/components/kids/construtor/matematica/inventor.json'
+import { ehSimuladoDoConstrutor } from '../src/components/kids/construtor/simulado'
+import { ehSimuladoDoExplorador } from '../src/components/kids/explorador/simulado'
+import { ehSimuladoDoInventor } from '../src/components/kids/inventor/simulado'
+import { jogosDeMatematica } from '../src/lib/simulado-treino'
+
+const content = tentativaDoSimulado(simuladoDoInventorDeTeste()).view().content
+const doConstrutor = tentativaDoSimulado(simuladoDoConstrutorDeTeste()).view().content
+
+test('o detector reconhece a prova do Inventor em modo avaliação: escolha, número e a questão em itens', () => {
+  expect(content.ageBand).toBe('inventor')
+  expect(ehSimuladoDoInventor(content)).toBe(true)
+  expect(ehSimuladoDoInventor({ ...content, interactionPolicy: { mode: 'practice' } })).toBe(false)
+  expect(ehSimuladoDoInventor({ ...content, interactionPolicy: undefined })).toBe(false)
+  expect(ehSimuladoDoInventor(doConstrutor)).toBe(false)
+  // As outras cascas não abrem a prova do Inventor (nem com a faixa trocada, por causa do item c).
+  expect(ehSimuladoDoConstrutor(content)).toBe(false)
+  expect(ehSimuladoDoConstrutor({ ...content, ageBand: 'construtor' })).toBe(false)
+  expect(ehSimuladoDoExplorador(content)).toBe(false)
+  const primeira = content.steps[0]
+  if (!primeira) throw new Error('Sem questões.')
+  const comReflexao = {
+    ...content,
+    steps: [{ ...primeira, workspace: { kind: 'reflection' as const } }, ...content.steps.slice(1)],
+  }
+  expect(ehSimuladoDoInventor(comReflexao as typeof content)).toBe(false)
+  // As provas v2 que já existem abrem no simulado do Inventor.
+  for (const prova of PROVAS_DO_INVENTOR) {
+    if (!manifestoDoSimulado(prova)) continue
+    const daProva = tentativaDoSimulado(simuladoPublicado(prova)).view().content
+    expect(ehSimuladoDoInventor(daProva), prova).toBe(true)
+    expect(ehSimuladoDoConstrutor(daProva), prova).toBe(false)
+  }
+})
+
+const uuid = (prefixo: string, n: number) =>
+  `${prefixo}000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+const acervo = [...new Map(inventor.map((c) => [c.id, c.atividade])).entries()]
+const item = (activityId: string, title: string, n: number) => ({
+  activityId,
+  revisionId: uuid('9e', 1),
+  number: n,
+  title,
+  publishedAt: '2026-12-15T00:00:00.000Z',
+  variants: [],
+  levels: null,
+})
+
+/** As bibliotecas da criança, com o acervo paginado pelo `limit` do pedido, como o BFF. */
+function rede(acervos: Record<string, [string, string][]>) {
+  const nomes = Object.keys(acervos)
+  const urls: string[] = []
+  const buscar = async (url: string) => {
+    urls.push(url)
+    if (url.startsWith('/api/bibliotecas?'))
+      return Response.json({
+        libraries: {
+          items: nomes.map((title, i) => ({
+            libraryId: uuid('9d', i + 1),
+            title,
+            description: '',
+            libraryLicenseId: uuid('9f', i + 1),
+          })),
+          nextCursor: null,
+          hasMore: false,
+        },
+        attempts: [],
+      })
+    const match = /\/api\/bibliotecas\/acervo\/([^?]+)\?(.*)$/.exec(url)
+    const i = nomes.findIndex((_, k) => uuid('9d', k + 1) === match?.[1])
+    const todos = (acervos[nomes[i] ?? ''] ?? []).map(([id, t], k) => item(id, t, k + 1))
+    const pedido = new URLSearchParams(match?.[2])
+    const depois = pedido.get('after')
+    const limite = Number(pedido.get('limit') ?? 20)
+    const inicio = depois
+      ? todos.findIndex((x) => x.activityId === (JSON.parse(depois) as { id: string }).id) + 1
+      : 0
+    const parte = todos.slice(inicio, inicio + limite)
+    const fim = inicio + limite >= todos.length
+    return Response.json({
+      items: parte,
+      nextCursor: fim
+        ? null
+        : {
+            kind: 'activities',
+            libraryId: match?.[1],
+            createdAt: '2026-12-15T00:00:00.000000Z',
+            id: parte.at(-1)?.activityId,
+          },
+      hasMore: !fim,
+    })
+  }
+  return { buscar, urls }
+}
+
+test('Treinar: acha a biblioteca do Básico do Inventor e abre o mapa no jogo', async () => {
+  const { buscar } = rede({
+    'Avaliação reservada · OBMEP 1 · 1ª fase': [[uuid('9b', 999), 'OBMEP 1 · 1ª fase']],
+    'Matemática · Inventor · Básico': acervo,
+  })
+  const jogos = await jogosDeMatematica('inventor', ['basico'], buscar)
+  // O jogo pelo número (a prova sem destino) e pela posição do jogo escrito na questão.
+  expect(Object.keys(jogos)).toHaveLength(50)
+  expect(jogos[11]).toBe(`/bibliotecas/${uuid('9d', 2)}?jogo=11`)
+})
+
+test('Treinar some sem a biblioteca do Básico do Inventor: incompleta, misturada ou a rede caída', async () => {
+  const incompleta = rede({ 'Matemática · Inventor · Básico': acervo.slice(0, 100) })
+  expect(await jogosDeMatematica('inventor', ['basico'], incompleta.buscar)).toEqual({})
+  const outra = rede({
+    'Minha biblioteca': Array.from({ length: 60 }, (_, k) => [uuid('9b', k + 1), `Jogo ${k}`]),
+  })
+  expect(await jogosDeMatematica('inventor', ['basico'], outra.buscar)).toEqual({})
+  expect(outra.urls.filter((u) => u.includes('/acervo/'))).toHaveLength(1)
+  const caiu = async () => new Response('{}', { status: 503 })
+  await expect(jogosDeMatematica('inventor', ['basico'], caiu)).rejects.toThrow()
+})

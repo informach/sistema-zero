@@ -1,0 +1,77 @@
+{
+  "migration": "0043_furry_wrecking_crew",
+  "classification": "schema-only; two new tables; nullable authority reference and expanded checks; no backfill or new active-table index",
+  "observations": [
+    {
+      "environment": "staging",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "service": "auth",
+      "commit": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "observedAt": "2026-11-30T23:55:48.541Z",
+      "mode": "read-only; schema and migration metadata only",
+      "result": {
+        "server": [
+          {
+            "version": "180006",
+            "hash_probe": "d149d77e22f1c9957927f318878087cc853726ffdb515e5f55264c4587b58ad4"
+          }
+        ],
+        "tables": [],
+        "existingGuardianTables": [
+          {
+            "tablename": "guardian_authorities"
+          },
+          {
+            "tablename": "profile_guardians"
+          }
+        ],
+        "migrations": [
+          {
+            "hash": "b2dc0fa609cd7e9db405f0b7fb0ee8d3f099e6699d383f7beb4e509dfa531aa9",
+            "created_at": "1796018954144"
+          },
+          {
+            "hash": "d3e52d318b2ec8a2f7ac0678f0d92060bca11d1c1e64c0a7fe6a3fea8d5b0bce",
+            "created_at": "1796018370471"
+          },
+          {
+            "hash": "fd30d88feef2970151baf6f217a01efa59980ae3fc68239b6a2f9e61d1fc0120",
+            "created_at": "1796017243152"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "production",
+      "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+      "service": "auth",
+      "commit": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "observedAt": "2026-11-30T23:55:52.045Z",
+      "mode": "read-only; schema and migration metadata only",
+      "result": {
+        "server": [
+          {
+            "version": "180006",
+            "hash_probe": "d149d77e22f1c9957927f318878087cc853726ffdb515e5f55264c4587b58ad4"
+          }
+        ],
+        "tables": [],
+        "existingGuardianTables": [],
+        "migrations": [
+          {
+            "hash": "c102982fcbe74e3ef3408be542d874e4d9b6bf21ae872dfb7855d956e98efef2",
+            "created_at": "1795110530436"
+          },
+          {
+            "hash": "cb64b9ac38e0c9d31ce305ec66353e99ca2e4661ba41c5ea27e09e467a60473a",
+            "created_at": "1794744947311"
+          },
+          {
+            "hash": "44e758705eb38f98a54ebc9e3d67bc04b2adf020d470435f312eb33648c824d3",
+            "created_at": "1792493442644"
+          }
+        ]
+      }
+    }
+  ]
+}

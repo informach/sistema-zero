@@ -265,6 +265,51 @@ describe.skipIf(!databaseUrl)('Auditoria de cancelamento — PostgreSQL real', (
     ).toMatchObject({ origin: 'EXTERNAL', actorId: null, requestedAt: null, confirmedAt: now })
   })
 
+  test('lote 15: o pedido da troca de plano (PLAN_CHANGE) passa no CHECK e guarda a conta', async () => {
+    const account = '22222222-2222-4222-8222-222222222222'
+    const item = await load()
+    item.requestCancellation({ origin: 'PLAN_CHANGE', actorId: account }, now)
+    const recordId = item.cancellationRecord!.id
+    await subscriptions.save(item)
+    const reloaded = await load()
+    expect(reloaded.cancellationRecord).toMatchObject({
+      id: recordId,
+      origin: 'PLAN_CHANGE',
+      actorId: account,
+      requestedAt: now,
+    })
+    const later = new Date(now.getTime() + 1_000)
+    reloaded.cancel(later)
+    await subscriptions.save(reloaded)
+    const rows = await connection.db.select().from(audit).where(eq(audit.subscriptionId, id))
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      origin: 'PLAN_CHANGE',
+      actorId: account,
+      requestedAt: now,
+      confirmedAt: later,
+      endedStatus: 'CANCELED',
+      recoveryCaseId: null,
+    })
+    // Os outros CHECKs tratam PLAN_CHANGE como pedido: sem data do pedido ou sem autor, recusa;
+    // origem fora da lista continua recusada.
+    const record = CancellationRecord.request(
+      { origin: 'PLAN_CHANGE', actorId: account },
+      now,
+    ).toSnapshot()
+    const row = { ...record, subscriptionId: id, consumerId }
+    for (const bad of [
+      { ...row, requestedAt: null },
+      { ...row, actorId: null },
+      { ...row, origin: 'TROCA' as never },
+    ]) {
+      expect(await failureOf(connection.db.insert(audit).values(bad))).toBeInstanceOf(Error)
+    }
+    expect(
+      await connection.db.select().from(audit).where(eq(audit.subscriptionId, id)),
+    ).toHaveLength(1)
+  })
+
   test('constraints recusam autor ausente e confirmação parcial por SQL direto', async () => {
     const record = CancellationRecord.request(
       { origin: 'ADMIN', actorId: 'qa-admin' },

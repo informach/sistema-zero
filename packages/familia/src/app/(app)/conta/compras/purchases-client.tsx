@@ -1,0 +1,982 @@
+'use client'
+
+import {
+  EXIT_REASON_LABELS,
+  EXIT_REASONS,
+  type ExitReason,
+} from '@sistemazero/core/business-metrics'
+import {
+  SubscriptionCardUpdate,
+  SubscriptionChargeRetry,
+  SubscriptionOperationNotice,
+} from '@sistemazero/member-shell/components/billing/subscription-card-update'
+import { useMySubscriptions } from '@sistemazero/member-shell/components/billing/use-my-subscriptions'
+
+import { Button } from '@sistemazero/ui/button'
+import { Dialog } from '@sistemazero/ui/dialog'
+import { Check, CreditCard, Pause, Receipt, ShieldCheck } from 'lucide-react'
+import Link from 'next/link'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { toast } from 'sonner'
+import { useAssinaturaDaFamilia } from '@/components/familia/account/use-assinatura-da-familia'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
+import { Carregando, FalhaParcial, Vazio } from '@/components/familia/estados'
+import { apiGet, apiSend } from '@/lib/api'
+import { cn } from '@/lib/cn'
+import {
+  type AssinaturaNaTela,
+  assinaturaEmDestaque,
+  assinaturasNaTela,
+  CONFIRMAR_PARA_COMPRAS,
+  type CriancasNoPlano,
+  compraTemDetalhe,
+  criancasNoPlanoTexto,
+  descricaoDaCompra,
+  enderecoDoHistorico,
+  erroDaAcao,
+  FILTROS_DO_HISTORICO,
+  fraseDosAdultos,
+  juntarNomes,
+  nomesDosAdultos,
+  periodoDaAssinatura,
+  primeiroCicloEmConferencia,
+  quantosAdultos,
+  rotaDaAssinatura,
+} from '@/lib/compras'
+import { comebackSubscriptionId } from '@/lib/continuity'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { formatCentsStr, formatDate } from '@/lib/format'
+import { PACKAGE_LOCK_PATH } from '@/lib/package-lock'
+import {
+  type FamilyPaymentSummaryView,
+  type MySubscriptionView,
+  nextChargeDate,
+  PAYMENT_METHOD_LABELS,
+  PAYMENT_STATUS_LABELS,
+  type Paginated,
+  type PaymentKind,
+  type PaymentView,
+  SUBSCRIPTION_STATUS_LABELS,
+  type SubscriptionPauseReminderDays,
+} from '@/lib/types'
+
+const LIMIT = 20
+
+/** Uma linha do histórico: a compra de quem vê, completa, ou a do outro adulto, na visão mínima. */
+type LinhaDoHistorico = PaymentView | FamilyPaymentSummaryView
+
+const dayPt = new Intl.DateTimeFormat('pt-BR', {
+  dateStyle: 'short',
+  timeZone: 'America/Sao_Paulo',
+})
+
+/** ISO → `dd/mm/aaaa` no horário de Brasília (ou "Sem data"). */
+function formatDay(iso: string | null | undefined): string {
+  if (!iso) return 'Sem data'
+  const date = new Date(iso)
+  return Number.isNaN(date.getTime()) ? 'Sem data' : dayPt.format(date)
+}
+
+/**
+ * A próxima cobrança pela regra do member-shell, que só lê o status, o pedido de cancelamento e o
+ * agendamento. A assinatura da família pode vir sem cartão (quem paga saiu da família): o cartão
+ * não entra na conta.
+ */
+function proximaCobranca(sub: AssinaturaNaTela): Date | null {
+  return nextChargeDate({ ...sub, card: sub.card ?? CARTAO_QUE_NAO_SE_LE })
+}
+const CARTAO_QUE_NAO_SE_LE: MySubscriptionView['card'] = { brand: '', last4: '' }
+
+/** "R$ 49,90 por mês", "R$ 478,80 por ano" ou "a cada N meses". */
+function subscriptionPriceLabel(
+  sub: Pick<MySubscriptionView, 'amountInCents' | 'intervalMonths'>,
+): string {
+  const price = formatCentsStr(sub.amountInCents)
+  if (sub.intervalMonths === 1) return `${price} por mês`
+  if (sub.intervalMonths === 12) return `${price} por ano`
+  return `${price} a cada ${sub.intervalMonths} meses`
+}
+
+/** O selo do status, sempre com a palavra (nunca só a cor). */
+const PAYMENT_CHIP: Record<string, string> = {
+  PAID: 'sz-tag-ok',
+  PENDING: 'sz-tag-atencao',
+  FAILED: 'sz-tag-erro',
+  REFUNDED: 'sz-tag-azul',
+}
+
+function PaymentStatusChip({ status }: { status: string }) {
+  return (
+    <span className={cn('sz-tag justify-self-start', PAYMENT_CHIP[status])}>
+      {PAYMENT_STATUS_LABELS[status] ?? status}
+    </span>
+  )
+}
+
+function SubscriptionStatusChip({ sub }: { sub: AssinaturaNaTela }) {
+  if (sub.status !== 'CANCELED' && primeiroCicloEmConferencia(sub))
+    return <span className="sz-tag sz-tag-atencao">Pagamento em conferência</span>
+  const { status } = sub
+  const label = SUBSCRIPTION_STATUS_LABELS[status] ?? status
+  if (status === 'ACTIVE')
+    return (
+      <span className="sz-tag sz-tag-ok">
+        <Check aria-hidden className="size-3.5" />
+        {label}
+      </span>
+    )
+  return <span className={cn('sz-tag', status === 'PENDING' && 'sz-tag-atencao')}>{label}</span>
+}
+
+/** O aviso de uma ação recusada; o login antigo leva ao "Confirme que é você". */
+type AvisoDaAcao = { texto: string; reauth: boolean; ok?: boolean }
+
+/**
+ * "Sua assinatura" (Mesa da família, lote 6, prancha `Compras`): o destaque marinho com o valor, a
+ * próxima cobrança e o final do cartão, os adultos e as crianças no plano; as três ações com a
+ * consequência escrita embaixo (trocar o cartão só para quem paga) e a faixa de quem mais vê. Com
+ * `lerFamilia`, lê também a assinatura da família (`/api/payments/my/family-subscriptions`):
+ * qualquer adulto atual vê e pausa ou cancela a renovação pela rota da família. Sem família, as
+ * assinaturas da própria conta, como antes. Some sem assinatura nenhuma.
+ */
+export function SubscriptionsSection({
+  criancas = null,
+  lerFamilia = false,
+  onDestaque,
+}: {
+  /** Quantas crianças a família usa, o teto do plano e os nomes (lidos no servidor). */
+  criancas?: CriancasNoPlano | null
+  /** A conta adulta própria: lê a assinatura da família também. */
+  lerFamilia?: boolean
+  /** Avisa a página da assinatura em destaque (as crianças extras dependem dela). */
+  onDestaque?: (destaque: AssinaturaNaTela | null) => void
+} = {}) {
+  const { subscriptions: subs, loading, error, refresh } = useMySubscriptions()
+  const { leitura, ler } = useAssinaturaDaFamilia(lerFamilia)
+  const load = useCallback(async () => {
+    await Promise.all([refresh(), ler()])
+  }, [refresh, ler])
+  const [confirming, setConfirming] = useState<AssinaturaNaTela | null>(null)
+  const [canceling, setCanceling] = useState(false)
+  const [reason, setReason] = useState<ExitReason | ''>('')
+  // Pausa mensal (proposta Família): cancela a próxima renovação e agenda o lembrete.
+  const [pausing, setPausing] = useState<AssinaturaNaTela | null>(null)
+  const [pauseDays, setPauseDays] = useState<SubscriptionPauseReminderDays>(30)
+  const [sendingPause, setSendingPause] = useState(false)
+  const [aviso, setAviso] = useState<AvisoDaAcao | null>(null)
+  // Mesa da família, lote 7: o login recente abre o "Confirme que é você" por cima da tela;
+  // confirmado, o aviso sai e a pessoa pausa ou cancela de novo (nada se repete sozinho).
+  const confirmar = useConfirmarQueEVoce()
+  const pedirConfirmacao = () =>
+    confirmar.pedir({ tipo: 'mudar-assinatura' }, () =>
+      setAviso((atual) => (atual?.reauth ? null : atual)),
+    )
+
+  const familia = leitura.kind === 'ok' ? leitura.view : null
+  const assinaturas = assinaturasNaTela(familia, subs)
+  const destaque = assinaturaEmDestaque(assinaturas)
+  const conferindo = destaque ? primeiroCicloEmConferencia(destaque) : false
+  const prontas = !loading && leitura.kind !== 'lendo'
+  // biome-ignore lint/correctness/useExhaustiveDependencies: o destaque é recriado a cada render; a página só precisa saber quando muda o que ela usa (id, estado e quem troca o cartão).
+  useEffect(() => {
+    if (prontas) onDestaque?.(destaque)
+  }, [
+    prontas,
+    destaque?.id,
+    destaque?.status,
+    destaque?.podeTrocarCartao,
+    destaque?.daFamilia,
+    destaque?.cancelRequestedAt,
+    conferindo,
+    onDestaque,
+  ])
+
+  async function pause(sub: AssinaturaNaTela) {
+    setSendingPause(true)
+    setAviso(null)
+    try {
+      const result = await apiSend<{ reminder?: { remindAt?: string } }>(
+        `${rotaDaAssinatura(sub)}/pause`,
+        'POST',
+        { reminderDays: pauseDays },
+      )
+      // O lembrete conta do fim do período pago (ou do pedido, se esse fim já passou).
+      const texto = `Assinatura pausada. O acesso continua até o fim do período já pago e o lembrete chega por e-mail em ${formatDay(result?.reminder?.remindAt)}.`
+      toast.success(texto)
+      setAviso({ texto, reauth: false, ok: true })
+    } catch (error) {
+      const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : null
+      const erro = erroDaAcao('pausar', code)
+      toast.error(erro.texto)
+      setAviso(erro)
+    } finally {
+      setPausing(null)
+      setSendingPause(false)
+      await load()
+    }
+  }
+
+  async function cancel(sub: AssinaturaNaTela) {
+    setCanceling(true)
+    setAviso(null)
+    try {
+      // O motivo é opcional: ajuda a equipe a entender as saídas, sem travar o cancelamento.
+      await apiSend(rotaDaAssinatura(sub), 'DELETE', reason ? { reason } : {})
+      const texto = primeiroCicloEmConferencia(sub)
+        ? 'Renovação cancelada. Consulte a primeira cobrança no histórico.'
+        : 'Renovação cancelada. O acesso continua até o fim do período já pago.'
+      toast.success(texto)
+      setAviso({ texto, reauth: false, ok: true })
+    } catch (error) {
+      const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : null
+      const erro = erroDaAcao('cancelar', code)
+      toast.error(erro.texto)
+      setAviso(erro)
+    } finally {
+      setConfirming(null)
+      setCanceling(false)
+      await load()
+    }
+  }
+
+  if (loading || leitura.kind === 'lendo') return <p role="status">Consultando assinaturas…</p>
+  if (error && !familia)
+    return (
+      <div role="alert" className="sz-card p-6">
+        <FalhaParcial parte="as suas assinaturas" onTentar={() => void load()} />
+      </div>
+    )
+  if (!destaque)
+    return leitura.kind === 'falhou' ? (
+      <div role="alert" className="sz-card p-6">
+        <FalhaParcial parte="a assinatura da família" onTentar={() => void load()} />
+      </div>
+    ) : null
+  const comebackId = comebackSubscriptionId(subs)
+  const outras = assinaturas.filter((item) => item.id !== destaque.id)
+  const ativa = destaque.status === 'ACTIVE' && !destaque.cancelRequestedAt
+  const next = conferindo ? null : proximaCobranca(destaque)
+  const frase = familia ? fraseDosAdultos(familia, destaque) : null
+  const adultos = familia && destaque.daFamilia ? nomesDosAdultos(familia.adults) : null
+  const preco = formatCentsStr(destaque.amountInCents)
+  const faixa = Boolean(frase || (ativa && destaque.daFamilia))
+  // O pé só quando tem o que dizer; sem ele, "Atualizar assinaturas" vai para a faixa dos adultos.
+  const rodape =
+    leitura.kind === 'falhou' || outras.length > 0 || destaque.id === comebackId || !faixa
+  const atualizar = (
+    <button
+      type="button"
+      className="sz-btn-quiet min-h-11 self-start px-0 text-[0.85rem]"
+      onClick={() => void load()}
+    >
+      Atualizar assinaturas
+    </button>
+  )
+
+  return (
+    <section aria-labelledby="compras-assinatura" className="sz-card overflow-hidden p-0">
+      <div className="sz-palco flex flex-col gap-4 p-6 md:px-7">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-1">
+            <p className="sz-kicker">Sua assinatura</p>
+            <h2 id="compras-assinatura" className="sz-h2 break-words">
+              {destaque.description ?? 'Assinatura'}
+            </h2>
+          </div>
+          <SubscriptionStatusChip sub={destaque} />
+        </div>
+        <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Numero valor={preco} rotulo={periodoDaAssinatura(destaque.intervalMonths)} />
+          <Numero
+            valor={next ? dayPt.format(next) : ativa ? 'Data a confirmar' : 'Sem nova cobrança'}
+            rotulo={
+              destaque.card
+                ? next
+                  ? `Próxima cobrança, no cartão final ${destaque.card.last4}`
+                  : `Cartão final ${destaque.card.last4}`
+                : next
+                  ? 'Próxima cobrança'
+                  : ''
+            }
+          />
+          {adultos && familia ? (
+            <Numero valor={quantosAdultos(familia.adults.length)} rotulo={adultos} />
+          ) : null}
+          {criancas && destaque.daFamilia && !conferindo && criancas.limite !== 0 ? (
+            <Numero
+              valor={criancasNoPlanoTexto(criancas)}
+              rotulo={
+                criancas.nomes.length
+                  ? `Crianças no plano: ${juntarNomes(criancas.nomes)}`
+                  : 'Crianças no plano'
+              }
+            />
+          ) : null}
+        </dl>
+      </div>
+
+      {ativa ||
+      conferindo ||
+      destaque.pause?.reminder ||
+      destaque.cancelRequestedAt ||
+      destaque.pendingOperation ? (
+        <div className="flex flex-col gap-3 p-6 md:px-7">
+          {conferindo ? (
+            <div>
+              <p role="status">
+                {destaque.status === 'CANCELED'
+                  ? 'A renovação foi cancelada. A primeira cobrança ainda está em análise. Acompanhe o resultado no histórico abaixo.'
+                  : 'Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no histórico abaixo antes de tentar assinar de novo.'}
+              </p>
+              <Link prefetch={false} className="sz-btn-quiet min-h-11" href={FAMILIA_ROUTES.ajuda}>
+                Preciso de ajuda com a cobrança
+              </Link>
+            </div>
+          ) : null}
+          <SubscriptionOperationNotice operation={destaque.pendingOperation} />
+          {destaque.cancelRequestedAt && destaque.status === 'ACTIVE' ? (
+            <p role="status" className="text-muted-foreground">
+              Cancelamento solicitado. Aguardando confirmação da operadora; seu período já pago
+              continua preservado.
+            </p>
+          ) : null}
+          {destaque.pause?.reminder ? (
+            <p role="status" className="text-muted-foreground">
+              Assinatura pausada. Lembrete por e-mail em{' '}
+              {formatDay(destaque.pause.reminder.remindAt)}; nada volta a cobrar sem uma nova
+              contratação.
+            </p>
+          ) : null}
+          {ativa ? (
+            <div className="grid gap-4 md:grid-cols-3">
+              {destaque.podeTrocarCartao ? (
+                <Acao texto="O cartão novo vale para as próximas cobranças desta assinatura.">
+                  <SubscriptionCardUpdate
+                    subscriptionId={destaque.id}
+                    label="Trocar o cartão"
+                    icon={<CreditCard aria-hidden className="size-4" />}
+                    className={TROCAR_CARTAO_CLASSE}
+                    onUpdated={() => void load()}
+                  />
+                </Acao>
+              ) : null}
+              {destaque.pause?.available && !conferindo ? (
+                <Acao texto="A renovação para e mandamos um lembrete em 30 ou 60 dias, como preferir.">
+                  <button
+                    type="button"
+                    className="sz-btn-outline min-h-11 w-full"
+                    onClick={() => {
+                      setPauseDays(30)
+                      setPausing(destaque)
+                    }}
+                  >
+                    <Pause aria-hidden className="size-4" />
+                    Pausar
+                  </button>
+                </Acao>
+              ) : null}
+              <Acao
+                texto={
+                  conferindo
+                    ? 'Interrompe as próximas cobranças. A primeira ainda está em conferência.'
+                    : 'Pela conta, sem telefonema. O acesso continua até o fim do período pago.'
+                }
+              >
+                <button
+                  type="button"
+                  className="sz-btn-danger min-h-11 w-full"
+                  onClick={() => setConfirming(destaque)}
+                >
+                  Cancelar a renovação
+                </button>
+              </Acao>
+            </div>
+          ) : null}
+          {aviso ? <AvisoDeAcao aviso={aviso} onConfirmar={pedirConfirmacao} /> : null}
+        </div>
+      ) : aviso ? (
+        <div className="p-6 md:px-7">
+          <AvisoDeAcao aviso={aviso} onConfirmar={pedirConfirmacao} />
+        </div>
+      ) : null}
+
+      {faixa ? (
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-border border-t bg-(--chao-2) px-6 py-4 md:px-7">
+          {frase ? (
+            <p className="flex min-w-0 flex-1 basis-[22rem] items-start gap-2.5 text-[0.85rem]">
+              <ShieldCheck aria-hidden className="mt-0.5 size-5 flex-none text-(--parte-conta)" />
+              <span>
+                <b>{frase.destaque}</b>
+                {frase.resto}
+              </span>
+            </p>
+          ) : null}
+          {ativa && destaque.daFamilia ? (
+            <p className="text-[0.85rem] text-muted-foreground">
+              Pausar, cancelar e trocar o cartão podem pedir que você confirme que é você.
+            </p>
+          ) : null}
+          {rodape ? null : atualizar}
+        </div>
+      ) : null}
+
+      {rodape ? (
+        <div className="flex flex-col gap-3 border-border border-t p-6 md:px-7">
+          {leitura.kind === 'falhou' ? (
+            <p role="status" className="text-muted-foreground">
+              Não deu para ler a assinatura da família agora; aparecem só as da sua conta.
+            </p>
+          ) : null}
+          {outras.length ? (
+            <>
+              <h3 className="sz-h4">Outras assinaturas</h3>
+              <ul className="flex flex-col gap-3">
+                {outras.map((sub) => (
+                  <OutraAssinatura
+                    key={sub.id}
+                    sub={sub}
+                    comeback={sub.id === comebackId}
+                    onPausar={() => {
+                      setPauseDays(30)
+                      setPausing(sub)
+                    }}
+                    onCancelar={() => setConfirming(sub)}
+                    onUpdated={() => void load()}
+                  />
+                ))}
+              </ul>
+            </>
+          ) : null}
+          {destaque.id === comebackId ? (
+            // A antiga Comunidade adulta encerrada: a volta agora é o pacote da família.
+            <Link href={PACKAGE_LOCK_PATH} prefetch={false} className="sz-btn min-h-11 self-start">
+              Conhecer o pacote da família
+            </Link>
+          ) : null}
+          {atualizar}
+        </div>
+      ) : null}
+
+      {pausing ? (
+        <Dialog
+          open
+          onClose={() => (sendingPause ? null : setPausing(null))}
+          title="Pausar a assinatura?"
+          description={pausing.description ?? undefined}
+          footer={
+            <div className="flex w-full flex-wrap justify-end gap-3">
+              <Button
+                variant="outline"
+                onClick={() => setPausing(null)}
+                disabled={sendingPause}
+                className="max-sm:w-full"
+              >
+                Manter assinatura
+              </Button>
+              <Button
+                onClick={() => void pause(pausing)}
+                disabled={sendingPause}
+                className="max-sm:w-full"
+              >
+                {sendingPause ? 'Pausando…' : 'Pausar'}
+              </Button>
+            </div>
+          }
+        >
+          <p className="text-muted-foreground">
+            Pausar cancela a próxima renovação: nenhuma nova cobrança acontece e o{' '}
+            <strong className="text-foreground">
+              acesso da família continua até o fim do período já pago
+            </strong>
+            . Nada volta a cobrar sozinho; para voltar, basta contratar de novo pela conta.
+            {pausing.daFamilia && familia && familia.adults.length > 1
+              ? ' Os adultos da família recebem o aviso.'
+              : ''}
+          </p>
+          <fieldset className="mt-4" disabled={sendingPause}>
+            <legend className="font-medium">
+              Quando quer o lembrete? Contamos a partir do fim do período já pago.
+            </legend>
+            {([30, 60] as const).map((days) => (
+              <label key={days} className="mt-2 flex min-h-11 items-center gap-2">
+                <input
+                  type="radio"
+                  name="pause-days"
+                  value={days}
+                  checked={pauseDays === days}
+                  onChange={() => setPauseDays(days)}
+                />
+                Em {days} dias
+              </label>
+            ))}
+          </fieldset>
+        </Dialog>
+      ) : null}
+
+      {confirming ? (
+        <Dialog
+          open
+          onClose={() => (canceling ? null : setConfirming(null))}
+          title="Cancelar a renovação?"
+          description={confirming.description ?? undefined}
+          footer={
+            // O rodapé do Dialog não quebra linha: no celular os dois botões descem um embaixo do outro.
+            <div className="flex w-full flex-wrap justify-end gap-3">
+              <Button
+                variant="outline"
+                onClick={() => setConfirming(null)}
+                disabled={canceling}
+                className="max-sm:w-full"
+              >
+                Manter assinatura
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => void cancel(confirming)}
+                disabled={canceling}
+                className="max-sm:w-full"
+              >
+                {canceling ? 'Cancelando…' : 'Cancelar a renovação'}
+              </Button>
+            </div>
+          }
+        >
+          <p className="text-muted-foreground">
+            {primeiroCicloEmConferencia(confirming) ? (
+              'O cancelamento interrompe as renovações. A primeira cobrança ainda está em conferência.'
+            ) : (
+              <>
+                Ninguém é cobrado de novo, e o{' '}
+                <strong className="text-foreground">
+                  acesso continua até o fim do período já pago
+                </strong>
+                . Depois disso, a plataforma fica indisponível até uma nova assinatura.
+              </>
+            )}
+            {confirming.daFamilia && familia && familia.adults.length > 1
+              ? ' Os adultos da família recebem o aviso.'
+              : ''}
+          </p>
+          <label className="mt-4 block">
+            <span className="block font-medium">Quer contar por que está saindo? (opcional)</span>
+            <select
+              className="mt-1 min-h-11 w-full rounded-md border border-border bg-background p-2"
+              value={reason}
+              disabled={canceling}
+              onChange={(event) => setReason(event.target.value as ExitReason | '')}
+            >
+              <option value="">Prefiro não dizer</option>
+              {EXIT_REASONS.map((option) => (
+                <option key={option} value={option}>
+                  {EXIT_REASON_LABELS[option]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </Dialog>
+      ) : null}
+      {confirmar.dialogo}
+    </section>
+  )
+}
+
+/** Um número do destaque: o valor grande em cima, o que ele é embaixo. */
+function Numero({ valor, rotulo }: { valor: string; rotulo: string }) {
+  return (
+    <div className="flex flex-col gap-1 rounded-[14px] bg-(--carta) px-4 py-3.5">
+      <dt className="order-2 text-[0.85rem] text-(--texto-claro-2)">{rotulo}</dt>
+      <dd className="order-1 m-0 font-black text-[1.25rem] leading-tight">{valor}</dd>
+    </div>
+  )
+}
+
+/** Uma ação com a consequência escrita embaixo. */
+/** O botão de trocar o cartão é o `Button` do ui (dentro do member-shell): as utilitárias dele
+ * vencem a receita `.sz-btn-outline`, então o desenho da mesa entra por cima, com `!`. */
+const TROCAR_CARTAO_CLASSE =
+  'min-h-11! w-full gap-[0.45rem] rounded-[12px]! border-[1.5px]! border-(--linha-forte)! bg-(--pen-cartao)! px-4! font-extrabold! text-(--pen-tinta)! text-[0.85rem]! hover:border-(--pen-tinta-suave)!'
+
+function Acao({ texto, children }: { texto: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      {children}
+      <p className="text-[0.85rem] text-muted-foreground">{texto}</p>
+    </div>
+  )
+}
+
+function AvisoDeAcao({ aviso, onConfirmar }: { aviso: AvisoDaAcao; onConfirmar: () => void }) {
+  return (
+    <div
+      role={aviso.ok ? 'status' : 'alert'}
+      className="sz-flat flex flex-wrap items-center justify-between gap-3 p-4"
+    >
+      <p className="font-bold">{aviso.texto}</p>
+      {aviso.reauth ? (
+        <ConfirmarLink
+          href={CONFIRMAR_PARA_COMPRAS}
+          onAbrir={onConfirmar}
+          className="sz-btn-outline min-h-11"
+        />
+      ) : null}
+    </div>
+  )
+}
+
+/** As outras assinaturas (uma antiga da conta, uma encerrada): a linha com as ações de sempre. */
+function OutraAssinatura({
+  sub,
+  comeback,
+  onPausar,
+  onCancelar,
+  onUpdated,
+}: {
+  sub: AssinaturaNaTela
+  comeback: boolean
+  onPausar: () => void
+  onCancelar: () => void
+  onUpdated: () => void
+}) {
+  const next = proximaCobranca(sub)
+  const ativa = sub.status === 'ACTIVE' && !sub.cancelRequestedAt
+  return (
+    <li className="sz-flat flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
+      <div className="flex min-w-0 flex-1 basis-[18rem] flex-col gap-1">
+        <strong>{sub.description ?? 'Assinatura'}</strong>
+        <p className="text-muted-foreground">
+          <b className="text-foreground">{subscriptionPriceLabel(sub)}</b>
+          {' · '}
+          {sub.card ? `${sub.card.brand.toUpperCase()} •••• ${sub.card.last4}` : null}
+          {next ? ` · próxima cobrança por volta de ${dayPt.format(next)}` : null}
+          {sub.status === 'CANCELED' && sub.canceledAt
+            ? ` · cancelada em ${formatDay(sub.canceledAt)}`
+            : null}
+        </p>
+      </div>
+      <SubscriptionStatusChip sub={sub} />
+      <SubscriptionOperationNotice operation={sub.pendingOperation} />
+      {sub.pause?.reminder ? (
+        <p role="status" className="basis-full text-muted-foreground">
+          Assinatura pausada. Lembrete por e-mail em {formatDay(sub.pause.reminder.remindAt)}; nada
+          volta a cobrar sem uma nova contratação.
+        </p>
+      ) : null}
+      {ativa && sub.podeTrocarCartao ? (
+        <SubscriptionCardUpdate
+          subscriptionId={sub.id}
+          label="Trocar o cartão"
+          className="min-h-11"
+          onUpdated={onUpdated}
+        />
+      ) : null}
+      {ativa && sub.pause?.available && !primeiroCicloEmConferencia(sub) ? (
+        <button type="button" className="sz-btn-outline min-h-11" onClick={onPausar}>
+          Pausar
+        </button>
+      ) : null}
+      {ativa ? (
+        <button type="button" className="sz-btn-outline min-h-11" onClick={onCancelar}>
+          Cancelar a renovação
+        </button>
+      ) : null}
+      {comeback ? (
+        <Link href={PACKAGE_LOCK_PATH} prefetch={false} className="sz-btn min-h-11">
+          Conhecer o pacote da família
+        </Link>
+      ) : null}
+    </li>
+  )
+}
+
+/** O método na coluna estreita da tabela (o detalhe diz o nome inteiro). */
+const METODO_CURTO: Record<string, string> = { CREDIT_CARD: 'Cartão' }
+
+/** As colunas do histórico a partir do `lg` (com e sem "Quem pagou"). */
+const COLUMNS_FAMILIA = 'lg:grid-cols-[5.5rem_minmax(0,1fr)_5.5rem_5rem_6rem_6rem_6.5rem]'
+const COLUMNS_CONTA = 'lg:grid-cols-[5.5rem_minmax(0,1fr)_5rem_6rem_6rem_6.5rem]'
+
+/**
+ * "Histórico" (Mesa da família, lote 6, prancha `Compras`): os filtros por tipo (`kind`), a tabela
+ * Data, Descrição, Quem pagou, Método, Status, Valor e "Ver detalhes", e as páginas. Com
+ * `familia`, pede o histórico da família (`scope=family`, cada item com quem pagou); se a conta não
+ * faz parte de uma família que vê a cobrança, cai no histórico da própria conta.
+ */
+export function PurchasesClient({ familia = false }: { familia?: boolean } = {}) {
+  const [page, setPage] = useState<Paginated<LinhaDoHistorico> | null>(null)
+  const [offset, setOffset] = useState(0)
+  const [kind, setKind] = useState<PaymentKind | null>(null)
+  const [daFamilia, setDaFamilia] = useState(familia)
+  const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [selected, setSelected] = useState<PaymentView | null>(null)
+  const seq = useRef(0)
+
+  const load = useCallback(
+    async (newOffset: number, newKind: PaymentKind | null, escopo: boolean) => {
+      const mine = ++seq.current
+      setLoading(true)
+      try {
+        let usado = escopo
+        let data: Paginated<LinhaDoHistorico>
+        try {
+          data = await apiGet<Paginated<LinhaDoHistorico>>(
+            enderecoDoHistorico({
+              limit: LIMIT,
+              offset: newOffset,
+              kind: newKind,
+              familia: escopo,
+            }),
+          )
+        } catch (error) {
+          const code = error && typeof error === 'object' && 'code' in error ? error.code : null
+          if (
+            !escopo ||
+            (code !== 'FAMILY_BILLING_SCOPE_REQUIRED' && code !== 'OWN_ACCOUNT_REQUIRED')
+          )
+            throw error
+          // Sem família que veja a cobrança: o histórico da própria conta, como antes.
+          usado = false
+          data = await apiGet<Paginated<LinhaDoHistorico>>(
+            enderecoDoHistorico({ limit: LIMIT, offset: newOffset, kind: newKind, familia: false }),
+          )
+        }
+        if (mine !== seq.current) return
+        setPage(data)
+        setOffset(newOffset)
+        setKind(newKind)
+        setDaFamilia(usado)
+        setFailed(false)
+      } catch {
+        if (mine !== seq.current) return
+        setFailed(true)
+      } finally {
+        if (mine === seq.current) setLoading(false)
+      }
+    },
+    [],
+  )
+
+  useEffect(() => {
+    void load(0, null, familia)
+  }, [load, familia])
+
+  const items = page?.items ?? []
+  const total = page?.total ?? 0
+  const columns = daFamilia ? COLUMNS_FAMILIA : COLUMNS_CONTA
+
+  return (
+    <section aria-labelledby="compras-historico" className="sz-card flex flex-col gap-4 p-6 md:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="compras-historico" className="sz-h3">
+          Histórico
+        </h2>
+        <div role="group" aria-label="Mostrar no histórico" className="flex flex-wrap gap-2">
+          {FILTROS_DO_HISTORICO.map((filtro) => (
+            <button
+              key={filtro.id}
+              type="button"
+              className="sz-filtro min-h-11 text-[0.85rem]"
+              aria-pressed={kind === filtro.kind}
+              disabled={loading && kind === filtro.kind}
+              onClick={() => void load(0, filtro.kind, daFamilia)}
+            >
+              {filtro.rotulo}
+            </button>
+          ))}
+        </div>
+      </div>
+      {loading && !page ? (
+        <PurchasesSkeleton />
+      ) : failed && !page ? (
+        <FalhaParcial parte="o histórico" onTentar={() => void load(0, kind, familia)} />
+      ) : items.length === 0 ? (
+        <Vazio
+          icone={Receipt}
+          nivel="p"
+          className="sz-flat p-5"
+          titulo={kind ? 'Nenhuma compra deste tipo' : 'Nenhuma compra encontrada'}
+          texto={
+            daFamilia
+              ? 'As compras dos adultos da família aparecem aqui.'
+              : 'As compras feitas com o e-mail desta conta aparecem aqui.'
+          }
+        />
+      ) : (
+        <>
+          {failed ? <FalhaParcial parte="esta parte do histórico" tentar={false} /> : null}
+          <div aria-busy={loading || undefined}>
+            <div
+              aria-hidden
+              className={cn(
+                'hidden gap-4 border-border border-b px-3 pb-2.5 font-extrabold text-[0.72rem] text-muted-foreground uppercase tracking-[0.06em] lg:grid',
+                columns,
+              )}
+            >
+              <span>Data</span>
+              <span>Descrição</span>
+              {daFamilia ? <span>Quem pagou</span> : null}
+              <span>Método</span>
+              <span>Status</span>
+              <span>Valor</span>
+              <span className="sr-only">Ações</span>
+            </div>
+            <ul>
+              {items.map((payment, index) => (
+                <li key={payment.id} className={cn(index > 0 && 'border-border border-t')}>
+                  <div
+                    className={cn(
+                      'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-3 py-3.5 lg:min-h-[3.4rem] lg:py-2 lg:text-[0.9rem]',
+                      columns,
+                    )}
+                  >
+                    <span className="text-muted-foreground max-lg:order-3 max-lg:col-span-2 max-lg:text-[0.9rem]">
+                      {formatDay(payment.paidAt ?? payment.createdAt)}
+                      <span className="lg:hidden">
+                        {daFamilia && payment.payerFirstName ? ` · ${payment.payerFirstName}` : ''}
+                        {' · '}
+                        {PAYMENT_METHOD_LABELS[payment.method] ?? payment.method}
+                        {' · '}
+                        {formatCentsStr(payment.amountInCents)}
+                      </span>
+                    </span>
+                    <span className="min-w-0 break-words max-lg:order-1 max-lg:font-bold">
+                      {descricaoDaCompra(payment)}
+                    </span>
+                    {daFamilia ? (
+                      <span className="max-lg:hidden">{payment.payerFirstName ?? ''}</span>
+                    ) : null}
+                    <span className="max-lg:hidden">
+                      {METODO_CURTO[payment.method] ??
+                        PAYMENT_METHOD_LABELS[payment.method] ??
+                        payment.method}
+                    </span>
+                    <span className="max-lg:order-2">
+                      <PaymentStatusChip status={payment.status} />
+                    </span>
+                    <span className="max-lg:hidden">{formatCentsStr(payment.amountInCents)}</span>
+                    {compraTemDetalhe(payment) ? (
+                      <button
+                        type="button"
+                        onClick={() => setSelected(payment)}
+                        className="sz-link -my-2 min-h-11 justify-self-start py-2 text-left max-lg:order-4 max-lg:col-span-2"
+                      >
+                        Ver detalhes
+                        <span className="sr-only"> de {descricaoDaCompra(payment)}</span>
+                      </button>
+                    ) : (
+                      // A compra do outro adulto não tem detalhe para quem vê (o 404 do Payments).
+                      <span aria-hidden className="max-lg:hidden" />
+                    )}
+                  </div>
+                  {compraTemDetalhe(payment) &&
+                  payment.status === 'FAILED' &&
+                  payment.method === 'CREDIT_CARD' &&
+                  payment.subscriptionId ? (
+                    <div className="px-3 pb-4">
+                      <SubscriptionChargeRetry
+                        subscriptionId={payment.subscriptionId}
+                        paymentId={payment.id}
+                        onUpdated={() => void load(offset, kind, daFamilia)}
+                      />
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-border border-t pt-4">
+            <span className="text-[0.9rem] text-muted-foreground">
+              {offset + 1} a {Math.min(offset + LIMIT, total)} de {total}{' '}
+              {total === 1 ? 'compra' : 'compras'}
+            </span>
+            {total > LIMIT ? (
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  className="sz-btn-outline min-h-11"
+                  disabled={loading || offset === 0}
+                  onClick={() => void load(Math.max(0, offset - LIMIT), kind, daFamilia)}
+                >
+                  Anterior
+                </button>
+                <button
+                  type="button"
+                  className="sz-btn-outline min-h-11"
+                  disabled={loading || offset + LIMIT >= total}
+                  onClick={() => void load(offset + LIMIT, kind, daFamilia)}
+                >
+                  Próxima
+                </button>
+              </div>
+            ) : null}
+          </div>
+        </>
+      )}
+      <PurchaseDetail payment={selected} onClose={() => setSelected(null)} />
+    </section>
+  )
+}
+
+function PurchaseDetail({
+  payment,
+  onClose,
+}: {
+  payment: PaymentView | null
+  onClose: () => void
+}) {
+  if (!payment) return null
+  return (
+    <Dialog open onClose={onClose} title="Detalhes da compra" className="max-w-[38rem]">
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-y-3">
+        <DetailRow label="Descrição" value={<strong>{descricaoDaCompra(payment)}</strong>} />
+        <DetailRow label="Valor" value={formatCentsStr(payment.amountInCents)} />
+        {payment.payerFirstName ? (
+          <DetailRow label="Quem pagou" value={payment.payerFirstName} />
+        ) : null}
+        <DetailRow label="Método" value={PAYMENT_METHOD_LABELS[payment.method] ?? payment.method} />
+        <DetailRow label="Data" value={formatDate(payment.paidAt ?? payment.createdAt)} />
+        <DetailRow label="Status" value={<PaymentStatusChip status={payment.status} />} />
+        {payment.card ? (
+          <DetailRow
+            label="Cartão"
+            value={`${payment.card.brand.toUpperCase()} •••• ${payment.card.last4} (${payment.card.installments}x)`}
+          />
+        ) : null}
+        <DetailRow
+          label="Identificador"
+          value={<span className="break-all font-mono text-[0.9rem]">{payment.id}</span>}
+        />
+      </dl>
+      {payment.boleto ? (
+        <div className="sz-soft mt-5 flex flex-col gap-1.5 p-4">
+          <p className="font-bold">Boleto</p>
+          <p className="break-all font-mono text-[0.9rem]">{payment.boleto.digitableLine}</p>
+          <a
+            href={payment.boleto.pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sz-link self-start"
+          >
+            Abrir PDF do boleto
+          </a>
+        </div>
+      ) : null}
+    </Dialog>
+  )
+}
+
+function DetailRow({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <>
+      <dt className="text-muted-foreground max-sm:mt-2">{label}</dt>
+      <dd className="min-w-0">{value}</dd>
+    </>
+  )
+}
+
+function PurchasesSkeleton() {
+  return <Carregando forma="tabela" linhas={4} rotulo="Carregando as compras…" />
+}

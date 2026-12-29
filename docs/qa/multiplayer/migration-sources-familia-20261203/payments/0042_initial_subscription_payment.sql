@@ -1,0 +1,5 @@
+ALTER TABLE "payments"."subscriptions" ADD COLUMN "initial_payment_id" uuid;--> statement-breakpoint
+ALTER TABLE "payments"."subscriptions" ADD COLUMN "initial_provider_payment_id" text;--> statement-breakpoint
+ALTER TABLE "payments"."subscriptions" ADD CONSTRAINT "subscriptions_initial_payment_id_payments_id_fk" FOREIGN KEY ("initial_payment_id") REFERENCES "payments"."payments"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+CREATE UNIQUE INDEX "subscriptions_initial_payment_uq" ON "payments"."subscriptions" USING btree ("initial_payment_id") WHERE "payments"."subscriptions"."initial_payment_id" is not null;--> statement-breakpoint
+CREATE UNIQUE INDEX "subscriptions_initial_provider_payment_uq" ON "payments"."subscriptions" USING btree ("provider","initial_provider_payment_id") WHERE "payments"."subscriptions"."initial_provider_payment_id" is not null;

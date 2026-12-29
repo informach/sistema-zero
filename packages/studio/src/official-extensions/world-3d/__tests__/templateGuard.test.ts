@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { world3DPromptContext } from '../ai'
 import { world3DManifest } from '../manifest'
+import {
+  WORLD_3D_MULTIPLAYER_VARIANTS,
+  world3DMultiplayerRuntimeForVariant,
+} from '../multiplayerRuntime'
 import { world3DRuntime } from '../runtime'
 
 /**
@@ -61,6 +65,10 @@ describe('Guarda dos template literals do Mundo 3D', () => {
   it('runtime.ts: nenhuma crase crua no miolo do literal', () => {
     const src = readFileSync(join(DIR, 'runtime.ts'), 'utf8')
     expect(rawBackticksInside(src, 'world3DRuntimeSource =')).toEqual([])
+    // A porta do Multiplayer só entra na variante da partida, mas é o mesmo tipo de literal.
+    const multiplayer = readFileSync(join(DIR, 'multiplayerHost.ts'), 'utf8')
+    expect(rawBackticksInside(multiplayer, 'world3DMultiplayerHostRuntime =')).toEqual([])
+    expect(rawInterpolationsInside(multiplayer, 'world3DMultiplayerHostRuntime =')).toEqual([])
   })
 
   it('runtime.ts: nenhuma interpolação ${ crua (interpola em silêncio)', () => {
@@ -84,8 +92,10 @@ describe('Guarda dos template literals do Mundo 3D', () => {
     expect(world3DRuntime.length).toBeGreaterThan(1000)
     // O payload publicado é compactado de forma conservadora (só linhas vazias
     // e comentários completos), enquanto este arquivo permanece legível. O teto
-    // inclui cerca de 44 KB da Baloo 2 Latin incorporada para execução offline.
-    expect(world3DRuntime.length).toBeLessThan(360_000)
+    // inclui cerca de 44 KB da Baloo 2 Latin incorporada para execução offline. MP-38 (03/12):
+    // +6,8 mil do contexto descartável da execução e +17,3 mil das APIs de quem hospeda
+    // (`runtimeHost.ts`); o recibo do tamanho é `docs/qa/multiplayer/MP-38-payload.json`.
+    expect(world3DRuntime.length).toBeLessThan(380_000)
     expect(world3DPromptContext.length).toBeGreaterThan(500)
     expect(world3DManifest.docs.length).toBeGreaterThan(500)
     // O carregador de modelos compartilhado entrou inteiro (marcador consumido).
@@ -95,5 +105,9 @@ describe('Guarda dos template literals do Mundo 3D', () => {
   it('o runtime é avaliável como corpo de função (crase quebraria o parse)', () => {
     const body = world3DRuntime.replace(/^import \* as THREE from 'three';\n/, '')
     expect(() => new Function('THREE', 'window', body)).not.toThrow()
+    const multiplayer = world3DMultiplayerRuntimeForVariant(
+      WORLD_3D_MULTIPLAYER_VARIANTS[0]!,
+    ).replace(/^import \* as THREE from 'three';\n/, '')
+    expect(() => new Function('THREE', 'window', multiplayer)).not.toThrow()
   })
 })

@@ -1,0 +1,17 @@
+{
+  "lessonKey": "olitef-realizador-fundamentos-a05",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-fundamentos-a05-p01",
+      "topic": "juros-simples",
+      "interventions": []
+    },
+    {
+      "clipKey": "olitef-realizador-fundamentos-a05-p02",
+      "topic": "juros-compostos",
+      "interventions": []
+    }
+  ],
+  "characters": [],
+  "state": "texto-sem-audio-gerado"
+}

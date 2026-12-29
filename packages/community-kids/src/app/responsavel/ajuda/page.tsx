@@ -1,9 +1,15 @@
-import { redirect } from 'next/navigation'
+import { FamiliaHandoff } from '@/components/kids/familia-handoff'
+
+export const dynamic = 'force-dynamic'
 
 /**
- * O atendimento mora em `/pais/ajuda/atendimento` desde 11/10/2026. Os avisos de resposta por e-mail
- * já enviados apontam para cá: o redirecionamento mantém esses links vivos.
+ * Os avisos de resposta do atendimento já enviados por e-mail apontam para cá: o
+ * redirecionamento leva à Ajuda do Sistema Zero Família.
  */
-export default function AjudaDoResponsavelPage() {
-  redirect('/pais/ajuda/atendimento')
+export default async function AjudaDoResponsavelPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  return <FamiliaHandoff segments={['ajuda']} query={await searchParams} />
 }

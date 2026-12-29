@@ -7,6 +7,7 @@ import { automapFixture } from '../testing/automapFixture'
 import { prepareMapRegions } from '../tiles/regionMap'
 import { createAsset } from './index'
 import {
+  MAX_LESSON_GALLERY_VERSION,
   MAX_PINTA_LESSON_DOCUMENT_BYTES,
   readPintaLessonDocument,
   writePintaLessonDocument,
@@ -128,7 +129,7 @@ test('versões futuras, campos desconhecidos e dados cortados não são normaliz
   })
   expect(
     await readPintaLessonDocument(
-      JSON.stringify({ ...envelope, gallery: { ...envelope.gallery, version: 10 } }),
+      JSON.stringify({ ...envelope, gallery: { ...envelope.gallery, version: 14 } }),
     ),
   ).toEqual({ ok: false, reason: 'unsupported' })
   for (const input of [
@@ -160,4 +161,18 @@ test('escritor devolve a admissão canônica usada para nome e impressão da res
   if (!reopened.ok) throw Error(reopened.reason)
   expect(encoded.document).toEqual(reopened)
   expect(JSON.parse(encoded.json).gallery.assets[0].name).toBe(root.name)
+})
+
+test('o desenho do Inventor (envelope 11) volta na aula; o teto acompanha o envelope do Visionário', async () => {
+  // O leitor da aula recusava tudo acima de 10: um personagem do Inventor feito no bloco não abria.
+  expect(MAX_LESSON_GALLERY_VERSION).toBe(13)
+  const base = createAsset({ kind: 'vector-sprite', name: 'heroi', frameSize: 64 })
+  const root = { ...base, credits: [{ id: 'c1', kind: 'mim' as const, text: 'Eu desenhei' }] }
+  const encoded = await writePintaLessonDocument(root, [])
+  if (!encoded.ok) throw Error(encoded.reason)
+  expect(JSON.parse(encoded.json).gallery.version).toBe(11)
+  const reopened = await readPintaLessonDocument(encoded.json)
+  if (!reopened.ok) throw Error(reopened.reason)
+  expect(reopened.nativeVersion).toBe(11)
+  expect((reopened.root as unknown as { credits?: unknown }).credits).toEqual(root.credits)
 })

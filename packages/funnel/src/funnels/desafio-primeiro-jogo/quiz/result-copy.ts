@@ -162,7 +162,7 @@ export const RELATO_917: Record<DesafioProfile, { id: 'AV02' | 'AV04'; intro: st
 export const NEED_917: Record<string, string> = {
   sozinho: `Você quer que ${m('ele consiga fazer sozinho')}. Quem já lê sozinho consegue: o vídeo fica do lado dos blocos, e o botão Verificar projeto mostra o que falta.`,
   ajuda: `Você quer ${m('ter ajuda quando ele travar')}. Em cada parte da aula, o botão Verificar projeto mostra o que falta, e o vídeo fica do lado dos blocos.`,
-  acompanhar: `Você quer ${m('conseguir acompanhar de longe')}. Na Área dos pais, você vê o que ele fez na semana.`,
+  acompanhar: `Você quer ${m('conseguir acompanhar de longe')}. Em Minha família, no Sistema Zero Família, você vê o que ele fez na semana.`,
   tempo_tela: `Você quer que ${m('caiba no tempo de tela que vocês combinaram')}. O projeto fica guardado na conta dele: ele para quando o tempo acaba e continua no outro dia, do mesmo ponto.`,
   orcamento: ORCAMENTO,
   ao_vivo: `Você disse que precisa de ${m('professor ao vivo')}. As aulas são em vídeo, do lado dos blocos, e não há professor ao vivo. Vale conferir na próxima página como é uma aula e se esse formato serve para vocês.`,
@@ -175,7 +175,7 @@ export const COMPUTADOR_917: Record<string, string> = {
 }
 
 export const CTA_TEXT_917 =
-  'Na próxima página, você vê o jogo, as 3 etapas, como você acompanha pela Área dos pais e o que acontece depois dos 6 meses.'
+  'Na próxima página, você vê o jogo, as 3 etapas, como você acompanha pelo Sistema Zero Família e o que acontece depois dos 6 meses.'
 export const CTA_LABEL_917: Record<DesafioProfile, string> = {
   A: 'Ver como ele faz o primeiro jogo',
   B: 'Ver como a ideia vira jogo',

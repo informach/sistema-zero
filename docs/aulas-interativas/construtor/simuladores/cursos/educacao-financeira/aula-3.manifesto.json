@@ -1,0 +1,330 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-3",
+  "title": "Comparar e planejar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O preço com tudo junto\n\nComparar duas ofertas pelo total com a entrega e justificar a escolha com a conta.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular quanto falta para uma meta e prever em quanto tempo ela fica pronta com aportes iguais, sem confundir aporte com rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a03-p02\n\nDemonstração dentro da plataforma. Compare o mesmo jogo de montar nos dois carrinhos. Inclua o frete antes de decidir. Some o frete ao preço de cada carrinho. Compare os totais. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você.\n\nDemonstração dentro da plataforma. A equipe já tem R$ 20 e guarda R$ 15 por semana. Avance 5 semanas e veja o saldo. Avance uma semana de cada vez e leia o saldo. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "A entrega também custa",
+              "rever": "Some o frete ao preço de cada carrinho. Compare os totais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare o mesmo jogo de montar nos dois carrinhos. Inclua o frete antes de decidir.",
+                "hints": ["Some o frete ao preço de cada carrinho. Compare os totais."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "ct-1-3-1",
+                  "band": "construtor",
+                  "title": "A entrega também custa",
+                  "goal": "Compare o mesmo jogo de montar nos dois carrinhos. Inclua o frete antes de decidir.",
+                  "help": "Some o frete ao preço de cada carrinho. Compare os totais.",
+                  "apps": ["Mercado", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Onde sai mais barato?",
+                      "choices": ["Carrinho A", "Carrinho B", "Os dois custam igual"]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "O frete de A caiu para R$ 3. O que mudou?",
+                      "choices": [
+                        "B ainda custa menos",
+                        "As lojas empataram",
+                        "A ficou R$ 1 mais barata"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Ver o total de A",
+                      "app": "Mercado",
+                      "say": "Toque no carrinho A para ver o total.",
+                      "tip": "Some o frete ao preço de cada carrinho. Compare os totais.",
+                      "done": [
+                        {
+                          "key": "somou:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Ver o total de B",
+                      "app": "Mercado",
+                      "say": "Agora toque no carrinho B e compare os dois totais.",
+                      "tip": "Some o frete ao preço de cada carrinho. Compare os totais.",
+                      "done": [
+                        {
+                          "key": "somou:0"
+                        },
+                        {
+                          "key": "somou:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Responda às duas perguntas, uma de cada vez.",
+                      "tip": "Some o frete ao preço em cada carrinho.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "carrinhos",
+                    "nome": "Carrinho",
+                    "lojas": [
+                      {
+                        "linhas": [
+                          {
+                            "nome": "Jogo de montar",
+                            "valor": 40
+                          },
+                          {
+                            "nome": "Frete",
+                            "valor": 6
+                          }
+                        ]
+                      },
+                      {
+                        "linhas": [
+                          {
+                            "nome": "Jogo de montar",
+                            "valor": 44
+                          },
+                          {
+                            "nome": "Frete",
+                            "valor": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "ct-1-3-1",
+                  "rules": [
+                    {
+                      "key": "somou:0",
+                      "accept": ["sim"],
+                      "hint": "Falta ver o total do carrinho A."
+                    },
+                    {
+                      "key": "somou:1",
+                      "accept": ["sim"],
+                      "hint": "Falta ver o total do carrinho B."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Carrinho B"],
+                      "hint": "Some o frete ao preço em cada carrinho.",
+                      "when": [
+                        {
+                          "is": "Carrinho A",
+                          "say": "O preço de A é menor, mas tem frete. Compare os totais."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": ["A ficou R$ 1 mais barata"],
+                      "hint": "Use o novo frete no lugar dos seis anteriores."
+                    }
+                  ],
+                  "example": [
+                    ["produto", "0"],
+                    ["produto", "1"],
+                    ["campo:fim", "Carrinho B"],
+                    ["campo:p1", "A ficou R$ 1 mais barata"]
+                  ],
+                  "explanation": "Com o frete, A custa R$ 46 e B custa R$ 44. Quando o frete muda, a melhor compra pode mudar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "A meta da equipe",
+              "rever": "Avance uma semana de cada vez e leia o saldo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A equipe já tem R$ 20 e guarda R$ 15 por semana. Avance 5 semanas e veja o saldo.",
+                "hints": ["Avance uma semana de cada vez e leia o saldo."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "ct-1-3-2",
+                  "band": "construtor",
+                  "title": "A meta da equipe",
+                  "goal": "A equipe já tem R$ 20 e guarda R$ 15 por semana. Avance 5 semanas e veja o saldo.",
+                  "help": "Avance uma semana de cada vez e leia o saldo.",
+                  "apps": ["Banco", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Quanto a equipe tem na semana 5?",
+                      "choices": ["R$ 35", "R$ 75", "R$ 95"]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "A meta é R$ 95. Um depósito foi de R$ 10, e não de R$ 15. Quanto falta para a meta?",
+                      "choices": ["R$ 5", "R$ 10", "R$ 15"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Avançar as semanas",
+                      "app": "Banco",
+                      "say": "Em Banco, avance uma semana de cada vez até a semana 5.",
+                      "tip": "A cada semana entram mais 15 reais.",
+                      "done": [
+                        {
+                          "key": "periodos",
+                          "is": "5"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Responda às duas perguntas, uma de cada vez.",
+                      "tip": "Junte o que a equipe já tinha com as cinco semanas.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "periodos",
+                    "nome": "Semanas",
+                    "max": 8,
+                    "inicio": 20,
+                    "conta": {
+                      "tipo": "soma",
+                      "valor": 15
+                    },
+                    "rotulo": "Saldo"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "ct-1-3-2",
+                  "rules": [
+                    {
+                      "key": "periodos",
+                      "accept": ["5"],
+                      "hint": "Avance até a semana 5 e leia o saldo."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["R$ 95"],
+                      "hint": "Junte o que a equipe já tinha com as cinco semanas.",
+                      "when": [
+                        {
+                          "is": "R$ 35",
+                          "say": "Trinta e cinco é o saldo da semana 1. Avance até a 5."
+                        },
+                        {
+                          "is": "R$ 75",
+                          "say": "Setenta e cinco é o que entrou. A equipe já tinha 20."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": ["R$ 5"],
+                      "hint": "Os outros depósitos não mudaram. Veja quanto esse ficou abaixo do previsto."
+                    }
+                  ],
+                  "example": [["periodos", "5"], ["campo:fim", "R$ 95"], ["campo:p1", "R$ 5"]],
+                  "explanation": "Vinte que já tinha mais 5 vezes 15 dá R$ 95. Quando um depósito é menor, a meta fica mais longe."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O preço com tudo junto",
+      "objective": "Comparar duas ofertas pelo total com a entrega e justificar a escolha com a conta.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quanto falta e em quanto tempo?",
+      "objective": "Calcular quanto falta para uma meta e prever em quanto tempo ela fica pronta com aportes iguais, sem confundir aporte com rendimento.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare o custo entregue e teste um plano de depósitos com prazo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

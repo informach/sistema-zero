@@ -1,0 +1,264 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-09-balancas",
+  "title": "Igualdades que se mantêm",
+  "blocks": [
+    {
+      "key": "video-9-ideia",
+      "plannedVideo": "Título: A balança do rejunte\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-9-ideia-1",
+      "plannedVideo": "Título: Tentar valores ou desfazer a conta\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: tirar o mesmo dos dois lados mantém a igualdade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas caixas iguais e 2 kg equilibram 12 kg. Siga o plano: tire o mesmo dos dois lados.",
+                "hints": ["Tire um peso de um lado e um do outro, até sobrar só as caixas."],
+                "config": {
+                  "mechanic": "aula_rea_balanca",
+                  "momento": 1,
+                  "caixas": 2,
+                  "junto": 2,
+                  "direita": 12,
+                  "plano": ["Tirar dos dois lados", "Repartir", "Conferir"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Se você tirar 2 kg só do prato da esquerda, a balança continua igual?",
+                    "opcoes": ["Continua igual", "Inclina"]
+                  },
+                  "situacao": {
+                    "contexto": "Duas diárias iguais de estacionamento mais R$ 6 de taxa deram R$ 30. Quanto custou cada diária?",
+                    "metodos": [
+                      "Dividir tudo por 2: 30 ÷ 2",
+                      "Tirar a taxa e repartir: (30 − 6) ÷ 2",
+                      "Usar o preço da última vez"
+                    ],
+                    "pergunta": "Por que dá para confiar nos R$ 12?",
+                    "razoes": [
+                      "R$ 12 é um preço comum de estacionamento.",
+                      "Tirar R$ 6 de um lado só não muda a conta.",
+                      "Conferindo: 12 + 12 + 6 = 30, o mesmo total da nota."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_rea_balanca",
+                  "valor": 5,
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Tiramos 2 kg: o total diminui, não aumenta."
+                        }
+                      ],
+                      "outro": "Conte os pesos que ficaram no prato da direita."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 kg é o peso das duas caixas juntas."
+                        }
+                      ],
+                      "outro": "Reparta o que ficou à direita entre as 2 caixas, em montes iguais."
+                    }
+                  ],
+                  "explanation": "Isso! Tirando 2 kg dos dois lados, sobram 10. 10 ÷ 2 = 5: cada caixa pesa 5 kg.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "30 ÷ 2 = 15 reparte a taxa junto. Primeiro tire os R$ 6 do total, depois reparta.",
+                      "É a mesma matemática da aula: tirar 6 dos dois lados deixa 24; 24 ÷ 2 = R$ 12.",
+                      "Faz sentido na vida, mas não responde: o preço muda, e a conta diz quanto foi desta vez."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Ser comum não prova nada: o que prova é recolocar o valor na conta da nota.",
+                      "Muda: 2 diárias + 6 = 30; tirando 6 só de um lado, fica 2 diárias contra 30.",
+                      "Isso! Tirando 2 kg dos dois lados, sobram 10. 10 ÷ 2 = 5: cada caixa pesa 5 kg."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: primeiro tire dos dois lados a parte fixa; depois reparta o resto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 2 caixas e 6 kg contra 12 kg. Tire o mesmo dos dois lados.",
+                "hints": [
+                  "Tire do prato da direita tantos pesos quantos estão junto às caixas. Depois reparta o que ficou entre as caixas."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_balanca",
+                  "momento": 2,
+                  "caixas": 2,
+                  "junto": 6,
+                  "direita": 12,
+                  "plano": ["Tirar dos dois lados", "Repartir", "Conferir"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Agora são 6 kg junto às caixas, e não 2, contra os mesmos 12 kg. Cada caixa vai pesar…",
+                    "opcoes": ["Mais que 5 kg", "Menos que 5 kg", "Os mesmos 5 kg"]
+                  },
+                  "situacao": {
+                    "contexto": "Na feira, 3 sacos iguais de feijão e um peso de 2 kg equilibram 17 kg na balança. Quanto pesa cada saco?",
+                    "metodos": [
+                      "Levantar um saco e estimar",
+                      "Repartir 17 por 3, sem tirar os 2 kg",
+                      "Tirar 2 kg dos dois pratos e repartir em 3"
+                    ],
+                    "pergunta": "O que garante que cada saco pesa 5 kg?",
+                    "razoes": [
+                      "Tirar 2 kg dos dois pratos mantém o equilíbrio: 3 sacos valem 15 kg.",
+                      "Cada saco pesa o mesmo que o peso de 2 kg.",
+                      "Os sacos ocupam mais espaço, então pesam mais."
+                    ]
+                  },
+                  "comeco": "Agora 2 caixas e 6 kg contra 12 kg. Tire o mesmo dos dois lados."
+                },
+                "solution": {
+                  "mechanic": "aula_rea_balanca",
+                  "valor": 3,
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 kg é o peso das duas caixas juntas. Reparta entre elas."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "Esse era o peso com 2 kg junto às caixas. Agora são 6: tire os 6 dos dois lados."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Faltou tirar peso: saem dos dois lados todos os quilos que estão junto às caixas."
+                        }
+                      ],
+                      "outro": "Confira: tire o mesmo dos dois lados e reparta."
+                    }
+                  ],
+                  "explanation": "Isso! Tirando 6 kg dos dois lados, 2 caixas pesam 6. Cada caixa pesa 3 kg, menos que os 5 de antes.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na feira, mas não responde: estimar na mão não dá o peso exato.",
+                      "17 ÷ 3 nem dá exato: o peso de 2 kg está junto. Tire os 2 kg dos dois lados primeiro.",
+                      "É a mesma matemática da aula: 17 − 2 = 15; 15 ÷ 3 = 5 kg cada saco."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Tirando 6 kg dos dois lados, 2 caixas pesam 6. Cada caixa pesa 3 kg, menos que os 5 de antes.",
+                      "Se cada saco tivesse 2 kg, 3 sacos + 2 kg dariam 8 kg, não 17.",
+                      "Mais volume não quer dizer mais massa: quem decide é a balança em equilíbrio e a conta."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-9-conferir",
+      "plannedVideo": "Título: Conferir a solução: a mensalidade do curso de inglês\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A balança do rejunte",
+      "objective": "Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Tentar valores ou desfazer a conta",
+      "objective": "Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Conferir a solução: a mensalidade do curso de inglês",
+      "objective": "Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-9-ideia-2",
+    "video-9-ideia-3",
+    "video-9-ideia-4",
+    "video-9-ideia-5"
+  ]
+}

@@ -73,7 +73,12 @@ mock.module('@sistemazero/pinta/workshop-reader', () => ({
     causal: {},
   }),
 }))
+// O mock ESPALHA o módulo real (a receita do repositório): o host escolhe a nuvem por
+// `creationsCloudFor` (virada, lote V6), e a porta e os transportes que ela carrega importam
+// outros exports daqui (o fio V1, o gzip, o hash). Só a fila de verdade é trocada.
+const realCreationsCloud = await import('../../src/lib/creations-cloud')
 mock.module('../../src/lib/creations-cloud', () => ({
+  ...realCreationsCloud,
   createCreationsCloud: (options: {
     viewerId: string
     pintaPaletteWriteEnabled: boolean

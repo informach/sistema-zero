@@ -1,0 +1,162 @@
+{
+  "kind": "illustration",
+  "title": "Peças iguais, caixas diferentes",
+  "description": "Quatro peças idênticas distribuídas como 1,2,1 em três caixas identificadas. A mesma distribuição é representada por quatro estrelas e duas barras separadoras.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [65, 55],
+      "width": 210,
+      "height": 150,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [125, 125],
+      "radius": 23,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [125, 250],
+      "text": "A",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [315, 55],
+      "width": 210,
+      "height": 150,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [375, 125],
+      "radius": 23,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [450, 125],
+      "radius": 23,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [375, 250],
+      "text": "B",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [565, 55],
+      "width": 210,
+      "height": 150,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [625, 125],
+      "radius": 23,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [625, 250],
+      "text": "C",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [140.0, 317.0],
+        [147.24, 335.03],
+        [166.63, 336.35],
+        [151.72, 348.81],
+        [156.46, 367.65],
+        [140.0, 357.32],
+        [123.54, 367.65],
+        [128.28, 348.81],
+        [113.37, 336.35],
+        [132.76, 335.03]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[245, 305], [245, 385]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [350.0, 317.0],
+        [357.24, 335.03],
+        [376.63, 336.35],
+        [361.72, 348.81],
+        [366.46, 367.65],
+        [350.0, 357.32],
+        [333.54, 367.65],
+        [338.28, 348.81],
+        [323.37, 336.35],
+        [342.76, 335.03]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [455.0, 317.0],
+        [462.24, 335.03],
+        [481.63, 336.35],
+        [466.72, 348.81],
+        [471.46, 367.65],
+        [455.0, 357.32],
+        [438.54, 367.65],
+        [443.28, 348.81],
+        [428.37, 336.35],
+        [447.76, 335.03]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[560, 305], [560, 385]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [665.0, 317.0],
+        [672.24, 335.03],
+        [691.63, 336.35],
+        [676.72, 348.81],
+        [681.46, 367.65],
+        [665.0, 357.32],
+        [648.54, 367.65],
+        [653.28, 348.81],
+        [638.37, 336.35],
+        [657.76, 335.03]
+      ],
+      "color": "amber",
+      "outline": false
+    }
+  ]
+}

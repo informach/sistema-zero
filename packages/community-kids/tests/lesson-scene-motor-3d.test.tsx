@@ -41,11 +41,6 @@ function abrir(scene: SceneId) {
     />,
   )
 }
-
-/** O relógio do navegador na mão: cada volta é um quadro de 60 Hz. */
-
-describe('⚠️⚠️ o deslizante só conta quando a mão SOLTA (MÉDIO-3 do review de correção)', () => {})
-
 describe('⚠️⚠️ soltar é regra da PEÇA, em toda cena (full review de 16/09/2026)', () => {
   test('hitbox: arrastar a distância manda UM comando ao soltar, e é um passo só do Desfazer', async () => {
     // A `Distância do cacto` mandava cada valor do caminho: três comandos, três passos do Desfazer, e a
@@ -73,12 +68,13 @@ describe('⚠️⚠️ soltar é regra da PEÇA, em toda cena (full review de 16
     // No VoiceOver do iOS deslizar para cima ou para baixo muda o valor sem `pointerup` nem `keyup`: se a
     // peça esperasse a soltura, a cena só mudaria quando o foco saísse do deslizante.
     abrir('hitbox')
-    const volta = (await screen.findByRole('slider', {
-      name: 'Distância do cacto',
-    })) as HTMLInputElement
-    await waitFor(() => expect(volta.value).toBe('149'))
+    const distancia = await screen.findByRole('slider', { name: 'Distância do cacto' })
+    if (!(distancia instanceof HTMLInputElement))
+      throw new Error('O controle precisa ser um input.')
+    await waitFor(() => expect(distancia.value).toBe('149'))
     expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveProperty('disabled', true)
-    fireEvent.change(volta, { target: { value: '120' } })
+    fireEvent.change(distancia, { target: { value: '120' } })
+    await waitFor(() => expect(distancia.value).toBe('120'))
     await waitFor(() =>
       expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveProperty('disabled', false),
     )

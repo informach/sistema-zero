@@ -1,0 +1,179 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-8",
+  "title": "Poupar com uma finalidade",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: De onde veio o aumento?\n\nSeparar aporte, saque e rendimento num extrato, deixar fora o que foi só prometido e explicar de onde veio o aumento do saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Três riscos, três perguntas\n\nReconhecer os riscos de liquidez, de mercado e de crédito por três perguntas e comparar opções pela data em que o dinheiro é necessário.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma conta mudou no mês, e falta saber quanto disso foi rendimento. Toque num lançamento para incluir. Toque de novo para tirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o saldo de fechamento da conta.",
+                "hints": [
+                  "Pergunte de cada linha: o dinheiro já entrou ou saiu?",
+                  "Separe o que a própria pessoa colocou e tirou do que a aplicação acrescentou."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "depois": "O saldo aumentou R$ 31. Qual explicação fecha a conta?",
+                  "titulo": "Depósito ou rendimento?",
+                  "consulta": "Uma conta abriu com R$ 150. Entraram R$ 40 de aporte e R$ 6 de rendimento. Houve saque de R$ 15. Um bônus de R$ 20 ainda não foi pago.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 15000,
+                    "itens": ["Aporte", "Bônus anunciado", "Saque", "Rendimento"],
+                    "valores": [4000, 2000, -1500, 600]
+                  },
+                  "respostas": [
+                    "O rendimento foi de R$ 31.",
+                    "O aporte líquido foi R$ 25 e o rendimento foi R$ 6.",
+                    "O bônus já entrou."
+                  ],
+                  "leituras": [
+                    "Uma conta abriu com R$ 150. Entraram R$ 40 de aporte e R$ 6 de rendimento. Houve saque de R$ 15. Um bônus de R$ 20 ainda não foi pago. Valor inicial, 150 reais. Aporte, mais 40 reais. Bônus anunciado, mais 20 reais. Saque, menos 15 reais. Rendimento, mais 6 reais.",
+                    "Opção 1. O rendimento foi de R$ 31. Opção 2. O aporte líquido foi R$ 25 e o rendimento foi R$ 6. Opção 3. O bônus já entrou."
+                  ],
+                  "previsao": {
+                    "pergunta": "O saldo cresceu mais ou menos que o rendimento?",
+                    "opcoes": ["Menos", "O mesmo", "Mais"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 1,
+                  "previsao": 2,
+                  "ajuste": "Revise o registro. Pergunte de cada linha: o dinheiro já entrou ou saiu?",
+                  "tente": "Teste a explicação. Separe o que a própria pessoa colocou e tirou do que a aplicação acrescentou.",
+                  "explanation": "O saldo chegou a R$ 181. Dos R$ 31 de aumento, R$ 25 vieram da movimentação da própria pessoa. Só R$ 6 são rendimento."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O clube precisa do dinheiro para o ônibus e compara três aplicações. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada acontecimento ao risco que ele mostra.",
+                "hints": [
+                  "Para cada acontecimento, pergunte o que está em jogo: a data, o preço ou quem paga.",
+                  "Compare a data de acesso com a do compromisso sem depender do preço de uma venda."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "depois": "Para pagar o ônibus no dia 12, que dado pesa mais?",
+                  "titulo": "Uma data inadiável",
+                  "consulta": "O clube paga o ônibus no dia 12. A libera o dinheiro no dia 11. B promete mais, mas libera no dia 15. C pode ser vendida antes, com preço incerto.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Risco de liquidez", "Risco de mercado", "Risco de crédito"],
+                    "itens": [
+                      "Emissor deixa de pagar",
+                      "Dinheiro preso até dia 15",
+                      "Preço de venda cai"
+                    ]
+                  },
+                  "respostas": [
+                    "O maior retorno anunciado por B.",
+                    "A possibilidade de vender C a qualquer preço.",
+                    "A liberação prevista de A no dia 11."
+                  ],
+                  "leituras": [
+                    "O clube paga o ônibus no dia 12. A libera o dinheiro no dia 11. B promete mais, mas libera no dia 15. C pode ser vendida antes, com preço incerto. Destinos. Risco de liquidez, Risco de mercado, Risco de crédito. Peças. Emissor deixa de pagar, Dinheiro preso até dia 15, Preço de venda cai.",
+                    "Opção 1. O maior retorno anunciado por B. Opção 2. A possibilidade de vender C a qualquer preço. Opção 3. A liberação prevista de A no dia 11."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual opção libera o dinheiro a tempo, sem precisar vender?",
+                    "opcoes": ["A", "B", "C"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Para cada acontecimento, pergunte o que está em jogo: a data, o preço ou quem paga.",
+                  "tente": "Teste a explicação. Compare a data de acesso com a do compromisso sem depender do preço de uma venda.",
+                  "explanation": "O prazo de A é compatível, nas condições descritas. Promessa de ganho não resolve atraso. Ainda é preciso avaliar o risco de quem paga."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "De onde veio o aumento?",
+      "objective": "Separar aporte, saque e rendimento num extrato, deixar fora o que foi só prometido e explicar de onde veio o aumento do saldo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Três riscos, três perguntas",
+      "objective": "Reconhecer os riscos de liquidez, de mercado e de crédito por três perguntas e comparar opções pela data em que o dinheiro é necessário.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Isolar o rendimento de uma carteira e escolher liquidez de acordo com um prazo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

@@ -1,14 +1,20 @@
 import { ForbiddenError } from '@sistemazero/core/http'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
+import { studioEssentialPackage } from '@sistemazero/studio/essential-packages'
 import type { CourseAudience } from '../../domain/course/course'
+import { LearningCreationContext } from '../../domain/creations/learning-creation-context'
+import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import type {
+  StudioBandGrantRepository,
   StudioBlockGrant,
   StudioUnlockRepository,
 } from '../../domain/ports/studio-unlock-repository.port'
+import type { LearnerBandService } from '../learner-band/learner-band.service'
 
 export interface StudioUnlocksView {
-  /** Blocos que a criança pode usar no Estúdio livre. Vazio = nenhum curso liberou nada. */
+  /** Repertório de curso/faixa; cada projeto ainda exige instalação e compatibilidade próprias. */
   blocks: string[]
 }
 
@@ -39,18 +45,74 @@ export class GetStudioUnlocksService {
     private readonly gamification: GamificationRepository,
     private readonly unlocks: StudioUnlockRepository,
     private readonly logger: Logger,
+    private readonly essentials?: {
+      bands: Pick<LearnerBandService, 'readings'>
+      grants: StudioBandGrantRepository
+      adult?: { actors: CurrentLearningActorAuthority; clock: () => Date }
+    },
   ) {}
+
+  private async bandRepertoire(
+    userId: string,
+    audience: CourseAudience,
+    accountId?: string,
+    actor?: LearningDeliveryActor,
+  ): Promise<string[]> {
+    if (!this.essentials) return []
+    if (!accountId)
+      return [
+        ...new Set(
+          (await this.essentials.grants.listBandGrants(userId, audience)).flatMap(
+            (grant) => grant.blocks,
+          ),
+        ),
+      ]
+    const [readings, frozen] = await Promise.all([
+      audience === 'adult' ? null : this.essentials.bands.readings([userId]),
+      this.essentials.grants.listBandGrants(userId, audience),
+    ])
+    // Permanent grants reuse the PERSONAL age band, never the effective class or a UI preference.
+    const band =
+      audience === 'adult' ? 'realizador' : (readings?.get(userId.toLowerCase())?.ageBand ?? null)
+    const pack = studioEssentialPackage(band)
+    const previous = pack
+      ? frozen.find((grant) => grant.band === pack.band && grant.version === pack.version)
+      : null
+    if (pack && accountId && pack.blocks.some((block) => !previous?.blocks.includes(block))) {
+      // This grant must be confirmed before it can be offered as durable repertoire.
+      // A primeira visita a Criar pode ser a primeira gravação do adulto no Members.
+      // Consultar o Auth só quando a paleta cresceu, antes de adquirir as travas SQL.
+      const adult = this.essentials.adult
+      const context =
+        audience === 'adult' && adult && actor
+          ? LearningCreationContext.capture(await adult.actors.resolve(actor), adult.clock)
+          : undefined
+      await this.essentials.grants.freezeBandGrants(
+        { userId, accountId },
+        audience,
+        [{ band: pack.band, version: pack.version, blocks: [...pack.blocks] }],
+        context,
+      )
+    }
+    return [...new Set([...frozen.flatMap((grant) => grant.blocks), ...(pack?.blocks ?? [])])]
+  }
 
   /**
    * A mesma união (congelada + atual), SÓ leitura: nunca congela nada. É a leitura S2S do jogo,
    * que não pode virar escrita no banco a cada visita de outro serviço.
    */
-  async read(userId: string, audience: CourseAudience): Promise<StudioUnlocksView> {
-    const [live, frozen] = await Promise.all([
+  async read(
+    userId: string,
+    audience: CourseAudience,
+    options?: { source: 'course' },
+  ): Promise<StudioUnlocksView> {
+    const [live, frozen, essential] = await Promise.all([
       this.gamification.listStudioUnlocksByCourse(userId, audience),
       this.unlocks.listGrants(userId, audience),
+      // Course celebrations must not include silent grants, even at the next course revision.
+      options?.source === 'course' ? [] : this.bandRepertoire(userId, audience),
     ])
-    const blocks = new Set<string>()
+    const blocks = new Set<string>(essential)
     for (const list of [...frozen, ...live]) for (const type of list.blocks) blocks.add(type)
     return { blocks: [...blocks] }
   }
@@ -59,11 +121,22 @@ export class GetStudioUnlocksService {
     userId: string,
     audience: CourseAudience,
     accountId: string,
+    actor?: LearningDeliveryActor,
   ): Promise<StudioUnlocksView> {
+    // A reserva selada do Estúdio e a consulta da equipe do Pensa não trazem o SID
+    // do adulto. Nesses casos a faixa fixa vale para o uso atual. A concessão
+    // permanente continua exclusiva da visita com sessão própria.
+    if (audience === 'adult' && this.essentials?.adult && !actor) {
+      const confirmed = await this.read(userId, audience)
+      if (userId !== accountId) return confirmed
+      const current = studioEssentialPackage('realizador')
+      return { blocks: [...new Set([...confirmed.blocks, ...(current?.blocks ?? [])])] }
+    }
     const owner = { userId, accountId }
-    const [live, frozen] = await Promise.all([
+    const [live, frozen, essential] = await Promise.all([
       this.gamification.listStudioUnlocksByCourse(userId, audience),
       this.unlocks.listGrants(userId, audience),
+      this.bandRepertoire(userId, audience, accountId, actor),
     ])
 
     const frozenByCourse = new Map(frozen.map((grant) => [grant.courseId, grant.blocks]))
@@ -93,7 +166,7 @@ export class GetStudioUnlocksService {
       }
     }
 
-    const blocks = new Set<string>()
+    const blocks = new Set<string>(essential)
     for (const list of merged.values()) {
       for (const type of list) blocks.add(type)
     }

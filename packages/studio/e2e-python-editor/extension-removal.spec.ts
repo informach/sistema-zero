@@ -15,7 +15,7 @@ for (const kind of ['classic', 'pro'] as const)
     await page.goto('/')
     await page.waitForFunction(() => !!globalThis.studioFreeProbe)
     await page.evaluate(() => studioFreeProbe.create())
-    await page.getByRole('button', { name: '+ Novo projeto' }).click()
+    await page.getByRole('button', { name: 'Novo projeto' }).first().click()
     // Com as duas linguagens, "Criar um jogo novo" abre sem nenhuma escolhida (11/2026).
     await expect(page.getByRole('radio', { name: /^JavaScript/ })).not.toBeChecked()
     await page.getByRole('radio', { name: /^Python/ }).click()

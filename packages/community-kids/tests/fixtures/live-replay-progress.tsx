@@ -39,8 +39,10 @@ test('Vimeo retoma a posição do MP4, salva na pausa e recupera ao reabrir', as
     expect(String(input).startsWith('/api/live/sessions/session/replay-progress')).toBe(true)
     return Response.json({ positionSeconds: saved })
   }) as typeof fetch
+  const tempos: number[] = []
   const props = {
     sessionId: 'session',
+    onTempo: (tempo: number) => tempos.push(tempo),
     version: 3,
     vimeoId: '123',
     watermark: null,
@@ -48,8 +50,10 @@ test('Vimeo retoma a posição do MP4, salva na pausa e recupera ao reabrir', as
   }
   const view = render(createElement(LiveVimeoReplay, props))
   await waitFor(() => expect(player?.initialPositionSeconds).toBe(91))
+  expect(tempos).toContain(91)
   fireEvent.click(screen.getByRole('button', { name: 'Pausar' }))
   await waitFor(() => expect(writes).toContainEqual({ version: 3, positionSeconds: 142 }))
+  expect(tempos).toContain(142.8)
   player.onProgress(185, 0.6)
   view.unmount()
   await waitFor(() => expect(writes).toContainEqual({ version: 3, positionSeconds: 185 }))

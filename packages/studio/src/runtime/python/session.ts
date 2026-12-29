@@ -14,10 +14,16 @@ import {
 } from '@sistemazero/core/studio/python-mission-observation'
 import {
   PYTHON_BACKGROUND_FOCUS_FEATURE,
-  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   supportsPythonSpriteDrawEvidence,
 } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  type BridgeHostSink,
+  createHostBridge,
+  type HostBridge,
+  observeBridgePromise,
+} from '@sistemazero/multiplayer-client/bridge'
+import type { LocalMultiplayerExecution } from '../../official-extensions/multiplayer/bridge/localExecution'
 import {
   type StudioExecutionIdentity,
   type StudioHostAudioPreference,
@@ -30,15 +36,32 @@ import {
 import { createPythonAudioService } from './audio/service'
 import { createPythonBootResourceBroker } from './bootResourceBroker'
 import { preparePythonBootResourceHost } from './bootResourceHost'
+import { pythonCanvasExtension } from './canvasExtension'
 import { readPythonFrameMessage } from './frameMessages'
 import {
   type PythonFrameCommand,
   type PythonRuntimePayload,
   samePythonExecutionIdentity,
 } from './frameProtocol'
+import type { PythonMultiplayerAdmission } from './multiplayer/admission'
+import {
+  isPythonNativeFrameEngine,
+  PYTHON_MULTIPLAYER_ENGINE_FEATURES,
+  PYTHON_MULTIPLAYER_ENGINE_NAMES,
+} from './multiplayer/engineFeatures'
+import { readPythonNativeFrameData } from './multiplayer/frameBootstrap'
+import {
+  type PgzeroPresentationBatch,
+  type PgzeroPresentationInput,
+  readPgzeroPresentationBatch,
+} from './pgzero/presentationProtocol'
 import { supportsPythonPintaScenes } from './pintaScenesContract'
 import type { PythonExecutionSnapshot } from './protocol'
 import type { PythonSavedFileChange } from './savedFiles'
+import {
+  readTurtlePresentationBatch,
+  type TurtlePresentationBatch,
+} from './turtle/presentationProtocol'
 import { isPythonRequestId } from './workerEvents'
 
 type Command = PythonFrameCommand extends infer Value
@@ -48,6 +71,50 @@ type Command = PythonFrameCommand extends infer Value
   : never
 
 const frameOwners = new WeakMap<HTMLIFrameElement, symbol>()
+
+/**
+ * A porta da partida compartilhada de uma execução Turtle (MP-39): o anfitrião manda lotes da
+ * camada e recebe as teclas da partida. Vale só para esta execução; parar, falhar ou descartar a
+ * fecha, e depois disso nada mais é enviado nem avisado.
+ */
+export interface PythonTurtlePresentationPort {
+  readonly identity: StudioExecutionIdentity
+  /** Valida e manda um lote; resolve quando o quadro confirma. */
+  apply(batch: TurtlePresentationBatch): Promise<void>
+  subscribeKeys(listener: (key: string, down: boolean) => void): () => void
+  /** A execução ainda aceita lotes (preparada e não encerrada). */
+  readonly open: boolean
+}
+const turtlePresentationPorts = new WeakMap<StudioRuntimeSession, PythonTurtlePresentationPort>()
+
+/** A porta da partida de uma sessão Python com Turtle; `null` para os outros motores. */
+export function pythonTurtlePresentation(
+  session: StudioRuntimeSession,
+): PythonTurtlePresentationPort | null {
+  return turtlePresentationPorts.get(session) ?? null
+}
+
+/**
+ * A porta da partida compartilhada de uma execução Pygame Zero (MP-40): o anfitrião manda lotes da
+ * camada e recebe as teclas e o toque da partida. Vale só para esta execução; parar, falhar ou
+ * descartar a fecha, e depois disso nada mais é enviado nem avisado.
+ */
+export interface PythonPgzeroPresentationPort {
+  readonly identity: StudioExecutionIdentity
+  /** Valida e manda um lote; resolve quando o quadro confirma. */
+  apply(batch: PgzeroPresentationBatch): Promise<void>
+  subscribeInput(listener: (input: PgzeroPresentationInput) => void): () => void
+  /** A execução ainda aceita lotes (preparada e não encerrada). */
+  readonly open: boolean
+}
+const pgzeroPresentationPorts = new WeakMap<StudioRuntimeSession, PythonPgzeroPresentationPort>()
+
+/** A porta da partida de uma sessão Python com Pygame Zero; `null` para os outros motores. */
+export function pythonPgzeroPresentation(
+  session: StudioRuntimeSession,
+): PythonPgzeroPresentationPort | null {
+  return pgzeroPresentationPorts.get(session) ?? null
+}
 
 /** One host-owned iframe and one disposable execution generation. */
 export function preparePythonFrameSession(options: {
@@ -62,6 +129,7 @@ export function preparePythonFrameSession(options: {
   /** Host declares an admitted regional material; ordinary PNGs in Python remain opaque. */
   requirePintaScenes?: true
   hostAudio?: StudioHostAudioPreference
+  multiplayer?: PythonMultiplayerAdmission
   /**
    * A file the program saved; the host keeps it for the next run (savedFiles.ts). A deleted
    * file comes with bytes null.
@@ -110,7 +178,20 @@ export function preparePythonFrameSession(options: {
   >()
   let port: MessagePort | undefined
   const bootOwner = new AbortController()
-  const bootSignal = AbortSignal.any([signal, bootOwner.signal])
+  const bootSignal = AbortSignal.any([
+    signal,
+    bootOwner.signal,
+    ...(options.multiplayer ? [options.multiplayer.signal] : []),
+  ])
+  let multiplayer: LocalMultiplayerExecution | undefined
+  let roomPort: MessagePort | undefined
+  let roomBridge: HostBridge | undefined
+  /**
+   * O quadro soltou a participação por conta própria (a ponte acabou com `disposed` antes de a
+   * execução ser revogada deste lado). Ele só faz isso ao falhar ou parar, e diz qual dos dois no
+   * canal da execução, que é outra porta: o fechamento da ponte pode chegar antes da frase.
+   */
+  let participationReleased = false
   let bootBroker: ReturnType<typeof createPythonBootResourceBroker> | undefined
   let audio: ReturnType<typeof createPythonAudioService> | undefined
   let pendingAudio: string | undefined
@@ -147,6 +228,15 @@ export function preparePythonFrameSession(options: {
         timer: ReturnType<typeof setTimeout>
       }
     | undefined
+  const turtle =
+    !options.multiplayer &&
+    pythonCanvasExtension(options.snapshot.configuration.extensions) === 'python-turtle'
+  const presentationKeys = new Set<(key: string, down: boolean) => void>()
+  // With the protected execution the Frame owns the match layer: no host presentation port.
+  const pgzero =
+    !options.multiplayer &&
+    pythonCanvasExtension(options.snapshot.configuration.extensions) === 'python-pgzero'
+  const presentationInputs = new Set<(input: PgzeroPresentationInput) => void>()
   let activityControlsApplied = false
   let activityControlsInFlight = false
   let pendingActivity:
@@ -206,9 +296,18 @@ export function preparePythonFrameSession(options: {
       bootBroker?.dispose()
       audio?.dispose()
       pendingAudio = undefined
+      presentationKeys.clear()
+      presentationInputs.clear()
       clearTimeout(preparationTimer)
       window.removeEventListener('message', initialize)
       signal.removeEventListener('abort', aborted)
+      options.multiplayer?.signal.removeEventListener('abort', aborted)
+      if (multiplayer)
+        void observeBridgePromise(multiplayer.close(), null, (error) => reportError(error))
+      if (roomBridge)
+        void observeBridgePromise(roomBridge.close(), null, (error) => reportError(error))
+      roomPort?.close()
+      roomPort = undefined
       port?.close()
       port = undefined
       rejectCommands(new DOMException('Execução encerrada.', 'AbortError'))
@@ -322,6 +421,34 @@ export function preparePythonFrameSession(options: {
         if (message.held) settlePause(message.frame)
         return
       }
+      if (message.type === 'turtle-presentation-key') {
+        if (!turtle || !prepared) {
+          fail('Tecla da partida fora da execução Turtle.')
+          return
+        }
+        for (const listener of [...presentationKeys]) {
+          try {
+            listener(message.key, message.down)
+          } catch (error) {
+            reportError(error)
+          }
+        }
+        return
+      }
+      if (message.type === 'pgzero-presentation-input') {
+        if (!pgzero || !prepared) {
+          fail('Entrada da partida fora da execução Pygame Zero.')
+          return
+        }
+        for (const listener of [...presentationInputs]) {
+          try {
+            listener(message.input)
+          } catch (error) {
+            reportError(error)
+          }
+        }
+        return
+      }
       if (message.type === 'mission-result') {
         const waiting = pendingMission
         if (!options.mission || !waiting || message.requestId !== waiting.requestId) {
@@ -399,6 +526,11 @@ export function preparePythonFrameSession(options: {
         return
       }
       const payload = message.event
+      // O quadro que soltou a partida e parou sem dizer por quê: o mesmo aviso de sempre.
+      if (participationReleased && payload.type === 'state' && payload.state === 'stopped') {
+        fail('Esta participação na partida foi encerrada.')
+        return
+      }
       if (payload.type === 'state') state = payload.state
       if (payload.type === 'input-request') inputId = payload.requestId
       if (payload.type === 'failed') {
@@ -460,6 +592,90 @@ export function preparePythonFrameSession(options: {
           channel.port2.close()
           return
         }
+        let multiplayerData: ReturnType<typeof readPythonNativeFrameData>
+        if (options.multiplayer) {
+          // The engine comes from the validated snapshot; each one needs its own protected
+          // execution in this distribution (the mark never opens an engine without it).
+          const engine = pythonCanvasExtension(options.snapshot.configuration.extensions)
+          if (!isPythonNativeFrameEngine(engine))
+            throw new StudioRuntimeUnavailableError(
+              'multiplayer-unsupported',
+              'Esta partida precisa do Turtle, do Pygame Zero, do pygame-ce ou do Raylib neste ambiente Python.',
+            )
+          const feature = PYTHON_MULTIPLAYER_ENGINE_FEATURES[engine]
+          if (!feature || !host.features.includes(feature))
+            throw new StudioRuntimeUnavailableError(
+              'multiplayer-unsupported',
+              `Atualize o ambiente Python para jogar esta partida com ${PYTHON_MULTIPLAYER_ENGINE_NAMES[engine]}.`,
+            )
+          const prepared = await options.multiplayer.prepare(options.snapshot, identity, bootSignal)
+          multiplayer = prepared.execution
+          if (closed || !active || bootSignal.aborted || multiplayer.signal.aborted) {
+            await multiplayer.close()
+            channel.port2.close()
+            return
+          }
+          multiplayerData = readPythonNativeFrameData(
+            {
+              initialization: {
+                version: 1,
+                identity,
+                engineId: engine,
+                rules: multiplayer.rules,
+                declarationRules: prepared.declarationRules,
+                context: multiplayer.context,
+                initial: multiplayer.initial,
+              },
+              presentation: prepared.presentation,
+            },
+            3,
+            identity,
+            options.snapshot,
+          )
+          const room = new MessageChannel()
+          const sandboxRoomPort = room.port2
+          roomPort = sandboxRoomPort
+          const execution = multiplayer
+          const sink = execution.sink
+          const bridge = await createHostBridge({
+            port: room.port1,
+            context: execution.context,
+            rules: execution.rules,
+            sink: Object.freeze<BridgeHostSink>({
+              sendInput: (intent, signal) => sink.sendInput(intent, signal),
+              sendAction: (intent, signal) => sink.sendAction(intent, signal),
+              leave(reason, signal) {
+                // Revogada daqui (sala, parada, recomeço), a execução já abortou antes de a ponte
+                // acabar; com o sinal vivo, quem acabou a ponte foi o quadro.
+                if (reason === 'disposed' && !execution.signal.aborted) participationReleased = true
+                return sink.leave(reason, signal)
+              },
+            }),
+            signal: bootSignal,
+          })
+          roomBridge = bridge
+          if (closed || !active || bootSignal.aborted || multiplayer.signal.aborted) {
+            await bridge.close()
+            await multiplayer.close()
+            sandboxRoomPort.close()
+            roomPort = undefined
+            channel.port2.close()
+            return
+          }
+          multiplayer.attach(bridge)
+          void observeBridgePromise(
+            multiplayer.closed,
+            () => {
+              // Solta pelo quadro: a falha (com a frase do motor) ou a parada dele decide.
+              if (active && !closed && !participationReleased)
+                fail('Esta participação na partida foi encerrada.')
+            },
+            (error) => {
+              if (active && !closed)
+                fail(error instanceof Error ? error.message : 'A partida foi encerrada.')
+            },
+          )
+        }
         const resources = new MessageChannel()
         resourcePort = resources.port2
         bootBroker = createPythonBootResourceBroker({
@@ -469,6 +685,8 @@ export function preparePythonFrameSession(options: {
           signal: bootSignal,
           onError: (error) => fail(error.message),
         })
+        if (closed || !active || bootSignal.aborted || multiplayer?.signal.aborted)
+          throw new DOMException('Esta participação foi encerrada.', 'AbortError')
         frame.contentWindow!.postMessage(
           {
             type: 'python-frame-init',
@@ -480,16 +698,29 @@ export function preparePythonFrameSession(options: {
             ...(options.mission ? { mission: true } : {}),
             ...(background ? { background: true } : {}),
             bootResources: 1,
+            // The Frame reads the engine again from the snapshot: only the two transient fields.
+            ...(multiplayerData
+              ? {
+                  multiplayer: {
+                    initialization: multiplayerData.initialization,
+                    presentation: multiplayerData.presentation,
+                  },
+                }
+              : {}),
           },
           '*',
-          [channel.port2, resourcePort],
+          [channel.port2, resourcePort, ...(roomPort ? [roomPort] : [])],
         )
       } catch (error) {
         channel.port2.close()
         resourcePort?.close()
         fail(
           error instanceof StudioRuntimeUnavailableError &&
-            ['background-focus-unsupported', 'pinta-scenes-unsupported'].includes(error.reasonCode)
+            [
+              'background-focus-unsupported',
+              'pinta-scenes-unsupported',
+              'multiplayer-unsupported',
+            ].includes(error.reasonCode)
             ? error.message
             : 'Não foi possível preparar o canal Python.',
         )
@@ -747,8 +978,51 @@ export function preparePythonFrameSession(options: {
         if (inputId === requestId) inputId = undefined
       },
     }
+    if (turtle)
+      turtlePresentationPorts.set(session, {
+        identity,
+        get open() {
+          return active && prepared && !closed
+        },
+        async apply(batch) {
+          if (!active || !prepared || closed)
+            throw new Error('Esta execução Turtle não recebe mais a partida.')
+          await send({ type: 'turtle-presentation', batch: readTurtlePresentationBatch(batch) })
+        },
+        subscribeKeys(listener) {
+          if (!active || closed) return () => {}
+          presentationKeys.add(listener)
+          return () => {
+            presentationKeys.delete(listener)
+          }
+        },
+      })
+    if (pgzero)
+      pgzeroPresentationPorts.set(session, {
+        identity,
+        get open() {
+          return active && prepared && !closed
+        },
+        async apply(batch) {
+          if (!active || !prepared || closed)
+            throw new Error('Esta execução Pygame Zero não recebe mais a partida.')
+          await send({ type: 'pgzero-presentation', batch: readPgzeroPresentationBatch(batch) })
+        },
+        subscribeInput(listener) {
+          if (!active || closed) return () => {}
+          presentationInputs.add(listener)
+          return () => {
+            presentationInputs.delete(listener)
+          }
+        },
+      })
     window.addEventListener('message', initialize)
     signal.addEventListener('abort', aborted, { once: true })
+    options.multiplayer?.signal.addEventListener('abort', aborted, { once: true })
+    if (options.multiplayer?.signal.aborted) {
+      aborted()
+      return
+    }
     // Public pinned metadata is independent of document loading. Observe failure
     // now, but consume it only after the authenticated hello negotiates this port.
     const bootPreparation = Promise.resolve()

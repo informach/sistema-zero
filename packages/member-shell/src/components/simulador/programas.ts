@@ -1,0 +1,99 @@
+import type { AppDoComputador } from '@sistemazero/core/activity-games/simulador'
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import type { ProgramaDoComputador } from '@sistemazero/ui/kids/computador'
+import {
+  BookOpen,
+  Calculator,
+  FileText,
+  FlaskConical,
+  Folder,
+  Globe,
+  Inbox,
+  Landmark,
+  Mail,
+  Newspaper,
+  PenLine,
+  PiggyBank,
+  Presentation,
+  Search,
+  Settings,
+  ShoppingCart,
+  Store,
+  Table2,
+  Trash2,
+  TrendingUp,
+  Volume2,
+} from 'lucide-react'
+
+export type Programa = ProgramaDoComputador<AppDoComputador>
+type Rosto = [nome: string, icone: Programa['icone'], cor: Programa['cor']]
+
+const ROSTOS: Record<AppDoComputador, Rosto> = {
+  Arquivos: ['Arquivos', Folder, 'azul'],
+  Navegador: ['Navegador', Globe, 'teal'],
+  Texto: ['Texto', FileText, 'roxo'],
+  Desenho: ['Desenho', PenLine, 'rosa'],
+  Slides: ['Slides', Presentation, 'laranja'],
+  Planilha: ['Planilha', Table2, 'verde'],
+  Calculadora: ['Calculadora', Calculator, 'noite'],
+  Mensagens: ['Mensagens', Mail, 'azul'],
+  Ajustes: ['Ajustes', Settings, 'cinza'],
+  Lixeira: ['Lixeira', Trash2, 'cinza'],
+  Laboratório: ['Laboratório', FlaskConical, 'azul'],
+  Mercado: ['Mercado', ShoppingCart, 'verde'],
+  Banco: ['Banco', Landmark, 'verde'],
+  Jornal: ['Jornal', Newspaper, 'laranja'],
+  Investimentos: ['Investimentos', TrendingUp, 'teal'],
+}
+/** Na Faísca o programa tem o nome do que se faz com ele. */
+const NA_FAISCA: Partial<Record<AppDoComputador, Rosto>> = {
+  Arquivos: ['Caixa', Inbox, 'azul'],
+  Navegador: ['Procurar', Search, 'teal'],
+  Desenho: ['Pintar', PenLine, 'rosa'],
+  Slides: ['História', BookOpen, 'laranja'],
+  Ajustes: ['Som', Volume2, 'roxo'],
+  Laboratório: ['Descobrir', FlaskConical, 'verde'],
+  Mercado: ['Lojinha', Store, 'verde'],
+  Banco: ['Cofrinho', PiggyBank, 'verde'],
+}
+
+/** Como o Zappy chama a criança para o programa, da mesa ou de outro programa. */
+const ONDE: Record<AppDoComputador, string> = {
+  Arquivos: 'Abra Arquivos.',
+  Navegador: 'Abra o Navegador.',
+  Texto: 'Abra o Texto.',
+  Desenho: 'Abra o Desenho.',
+  Slides: 'Abra os Slides.',
+  Planilha: 'Abra a Planilha.',
+  Calculadora: 'Abra a Calculadora.',
+  Mensagens: 'Abra as Mensagens.',
+  Ajustes: 'Abra os Ajustes.',
+  Lixeira: 'Abra a Lixeira.',
+  Laboratório: 'Abra o Laboratório.',
+  Mercado: 'Abra o Mercado.',
+  Banco: 'Abra o Banco.',
+  Jornal: 'Abra o Jornal.',
+  Investimentos: 'Abra os Investimentos.',
+}
+const ONDE_NA_FAISCA: Partial<Record<AppDoComputador, string>> = {
+  Arquivos: 'Toque na Caixa.',
+  Lixeira: 'Toque na Lixeira.',
+  Navegador: 'Toque em Procurar.',
+  Desenho: 'Toque em Pintar.',
+  Slides: 'Toque na História.',
+  Ajustes: 'Toque no Som.',
+  Laboratório: 'Toque em Descobrir.',
+  Mercado: 'Toque na Lojinha.',
+  Banco: 'Toque no Cofrinho.',
+}
+
+/** "Guardar o passarinho" na Caixa vira "Vamos guardar o passarinho. Toque na Caixa." */
+export function convitePara(faixa: AgeBand, app: AppDoComputador, passo: string): string {
+  const onde = (faixa === 'faisca' && ONDE_NA_FAISCA[app]) || ONDE[app]
+  return `Vamos ${passo.charAt(0).toLowerCase()}${passo.slice(1)}. ${onde}`
+}
+
+export function programaDe(faixa: AgeBand, app: AppDoComputador): Programa {
+  const [nome, icone, cor] = (faixa === 'faisca' && NA_FAISCA[app]) || ROSTOS[app]
+  return { id: app, nome, icone, cor }
+}

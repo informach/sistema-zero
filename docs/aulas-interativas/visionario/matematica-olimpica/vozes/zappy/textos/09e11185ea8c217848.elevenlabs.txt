@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma função se repete a cada 6: f(x mais 6) é igual a f(x). Se f(2) é igual a 9, quanto vale f(50)?

@@ -321,6 +321,33 @@ describe('builder review interface', () => {
       content: 'export const goal = 10',
     })
   })
+  it('no Arquiteto, aplicar marca o trecho do Zappy e desfazer tira a marca', async () => {
+    const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+    const { zappyMarksFor } = await import('../../state/zappyMarks')
+    const { useProjectStoreApi } = await import('../../state/projectStore')
+    const f = await fixture()
+    let api: object | null = null
+    function Probe() {
+      api = useProjectStoreApi()
+      return null
+    }
+    const ui = render(
+      <CreatorPresentationProvider value={{ band: 'arquiteto' } as never}>
+        <Probe />
+        <ProBuilderPanel adapter={f.adapter} projectId="builder-ui" />
+      </CreatorPresentationProvider>,
+    )
+    await ui.findByText('Proposta pronta para revisar')
+    fireEvent.click(ui.getByRole('button', { name: 'Aplicar alterações' }))
+    await ui.findByRole('button', { name: 'Desfazer alterações' })
+    if (!api) throw new Error('sem store')
+    expect(zappyMarksFor(api).getState().byFile).toEqual({
+      'main.ts': [{ startLine: 1, endLine: 1 }],
+    })
+    fireEvent.click(ui.getByRole('button', { name: 'Desfazer alterações' }))
+    await ui.findByText('A revisão anterior foi restaurada.')
+    expect(zappyMarksFor(api).getState().byFile).toEqual({})
+  })
   it('does not overwrite an edit made before the user accepts the proposal', async () => {
     const f = await fixture(),
       ui = render(<ProBuilderPanel adapter={f.adapter} projectId="builder-ui" />)

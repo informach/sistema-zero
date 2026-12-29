@@ -1,0 +1,1 @@
+ALTER TABLE "institutions"."assignments" ADD COLUMN "result_next_attempt_at" timestamp with time zone;

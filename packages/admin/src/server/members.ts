@@ -1,7 +1,16 @@
 import 'server-only'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { LearningSubject } from '@sistemazero/core/learning-identity'
+import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
+import {
+  isLessonSetStatus,
+  type LessonSetCourseOption,
+  type LessonSetView,
+} from '@sistemazero/core/lesson-sets'
 import type { StudioAuthoringOptions } from '@sistemazero/core/studio/authoring-catalog'
+import type { ScoreboardPageRaw, ScoreboardPeriod, ScorecardView } from '@/lib/band-scoreboard'
+import { LESSON_SET_NOT_FOUND_MESSAGE } from '@/lib/lesson-sets'
 import type { PensaFunnelView } from '@/lib/pensa-funnel'
-import type { MemberToolUsageView } from '@/lib/tool-usage'
 import type {
   AdminEntitlementView,
   AiUsageStatsView,
@@ -16,6 +25,7 @@ import type {
   MemberRatingView,
   MemberSummaryView,
   Paginated,
+  SkillsCoverageCourseView,
   TeacherThreadView,
 } from '@/lib/types'
 import { type GatewayResponse, gatewayFetch } from './gateway'
@@ -33,8 +43,21 @@ export function getStudioAuthoringOptions(): Promise<GatewayResponse<StudioAutho
  */
 export function getAiUsageStats(
   month?: string,
+  excludeAccountIds?: readonly string[],
 ): Promise<GatewayResponse<Omit<AiUsageStatsView, 'topAccounts'> & AiUsageStatsRaw>> {
-  return gatewayFetch('/members/admin/ai-usage', { query: { month } })
+  return gatewayFetch('/members/admin/ai-usage', {
+    query: {
+      month,
+      ...(excludeAccountIds?.length ? { excludeAccountIds: excludeAccountIds.join(',') } : {}),
+    },
+  })
+}
+
+/** Cobertura do Mapa de habilidades por curso do público (Famílias e Escolas, lote 6), staff+. */
+export function getSkillsCoverage(
+  audience: 'kids' | 'adult',
+): Promise<GatewayResponse<{ courses: SkillsCoverageCourseView[] }>> {
+  return gatewayFetch('/members/admin/skills/coverage', { query: { audience } })
 }
 
 /** Onde as crianças param no Pensa (primeira versão dos jogos dos últimos `days` dias). */
@@ -64,8 +87,6 @@ export interface AdminRankingEntryRaw {
   xp: number
   lastActivityDate: string | null
   photoUrl: string | null
-  levelSlug: string | null
-  journeyUnavailable?: true
 }
 
 export interface AdminRankingPageRaw {
@@ -94,6 +115,26 @@ export function getAdminRanking(p: {
       userIds: p.userIds === undefined ? undefined : p.userIds.join(',') || '-',
     },
   })
+}
+
+/**
+ * Trilhas por faixa (U4): o placar de uma faixa ("XP e liga"), o ranking do mês ou da semana como
+ * as crianças veem, mais quem está fora: `GET /members/admin/gamification/band-scoreboard`.
+ */
+export function getBandScoreboard(p: {
+  band: AgeBand
+  period: ScoreboardPeriod
+  limit: number
+  offset: number
+}): Promise<GatewayResponse<ScoreboardPageRaw>> {
+  return gatewayFetch('/members/admin/gamification/band-scoreboard', {
+    query: { band: p.band, period: p.period, limit: p.limit, offset: p.offset },
+  })
+}
+
+/** Trilhas por faixa (U4): a ficha da criança, "Trilhas e conquistas" (só leitura). */
+export function getLearnerScorecard(profileId: string): Promise<GatewayResponse<ScorecardView>> {
+  return gatewayFetch(`/members/admin/learner-scorecards/${enc(profileId)}`)
 }
 
 /** Lista membros (admin) via gateway: `GET /members/admin/members` (JWT + RBAC). */
@@ -147,8 +188,8 @@ export function getMember(
 export interface ProfileOverviewView {
   profileId: string
   xp: number
-  levelSlug: string | null
-  journeyUnavailable?: true
+  /** Lote FK: a faixa do retrato guardado no lugar do posto (`null` sem retrato ou sem faixa). */
+  ageBand: import('@sistemazero/core/age-bands').AgeBand | null
   streakCurrent: number
   lastActivityDate: string | null
   pendingSubmissions: number
@@ -173,12 +214,12 @@ export function getProfilesOverview(
  * members (hub fora → campos `null`) — a chamada nunca vira 500 por causa do hub.
  */
 export function getMemberToolUsage(
-  userId: string,
-  profileIds: string[] = [],
-): Promise<GatewayResponse<MemberToolUsageView>> {
-  return gatewayFetch(`/members/admin/members/${encodeURIComponent(userId)}/tool-usage`, {
-    query: { profileIds: profileIds.length > 0 ? profileIds.join(',') : undefined },
-  })
+  subject: LearningSubject,
+): Promise<GatewayResponse<SubjectToolUsage>> {
+  const id = subject.kind === 'adult_account' ? subject.accountId : subject.profileId
+  return gatewayFetch(
+    `/members/admin/learners/${subject.kind}/${encodeURIComponent(id)}/tool-usage`,
+  )
 }
 
 /**
@@ -207,17 +248,23 @@ export function getMemberActivity(
 /** Certificados emitidos para o aprendiz: `GET /members/admin/members/:userId/certificates`. */
 export function getMemberCertificates(
   userId: string,
-  scope: { audience?: string; learner?: string } = {},
+  scope: import('@/lib/admin-learning-history').AdminHistoryScope,
 ): Promise<GatewayResponse<{ certificates: MemberCertificateView[] }>> {
-  return gatewayFetch(`/members/admin/members/${enc(userId)}/certificates`, { query: scope })
+  const { subjectKind, ...query } = scope
+  return gatewayFetch(`/members/admin/learners/${enc(subjectKind)}/${enc(userId)}/certificates`, {
+    query,
+  })
 }
 
 /** Classificações dadas pelo aprendiz: `GET /members/admin/members/:userId/ratings`. */
 export function getMemberRatings(
   userId: string,
-  scope: { audience?: string; learner?: string } = {},
+  scope: import('@/lib/admin-learning-history').AdminHistoryScope,
 ): Promise<GatewayResponse<{ ratings: MemberRatingView[] }>> {
-  return gatewayFetch(`/members/admin/members/${enc(userId)}/ratings`, { query: scope })
+  const { subjectKind, ...query } = scope
+  return gatewayFetch(`/members/admin/learners/${enc(subjectKind)}/${enc(userId)}/ratings`, {
+    query,
+  })
 }
 
 /** Revoga um certificado emitido: `POST /members/admin/certificates/:id/revoke`. */
@@ -446,13 +493,13 @@ export function reviewStudioSubmission(
 // ── Conversas com o aluno (canal de retorno) ────────────────────────────────
 /** Conversa da Entrega/Mural por CONTEXTO: `GET /members/admin/teacher-threads/by-context`. */
 export function getTeacherThreadByContext(q: {
-  userId: string
+  subject: import('@sistemazero/core/learning-identity').LearningSubject
   contextType: string
   contextRef: string
   before?: string
 }): Promise<GatewayResponse<{ thread: TeacherThreadView | null }>> {
   const qs = new URLSearchParams({
-    userId: q.userId,
+    subject: JSON.stringify(q.subject),
     contextType: q.contextType,
     contextRef: q.contextRef,
     ...(q.before ? { before: q.before } : {}),
@@ -460,6 +507,92 @@ export function getTeacherThreadByContext(q: {
   return gatewayFetch(`/members/admin/teacher-threads/by-context?${qs.toString()}`)
 }
 /** Professor abre/continua uma conversa por CONTEXTO: `POST /members/admin/teacher-threads`. */
-export function postTeacherThread(body: unknown): Promise<GatewayResponse<TeacherThreadView>> {
+export function postTeacherThread(body: unknown): Promise<GatewayResponse> {
   return gatewayFetch('/members/admin/teacher-threads', { method: 'POST', body })
+}
+
+// ── Conjuntos de aulas (Famílias e Escolas, lote 18) ─────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2.6, 10 e 14.3. A
+// leitura é da equipe; criar, mudar, publicar, arquivar e apagar são de Admin (a borda separa
+// `members-admin-lesson-sets-read|write`). Os corpos são remontados aqui só com os campos do
+// contrato: lixo do navegador não chega ao members. Id fora do uuid para no BFF (404).
+
+const LESSON_SETS = '/members/admin/lesson-sets'
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** O id de um conjunto (ou de um curso, no filtro) tem a forma de uuid? */
+export function isLessonSetId(value: string): boolean {
+  return UUID.test(value)
+}
+
+/** O 404 do BFF para um id fora do formato (o mesmo envelope e a mesma frase do members). */
+export function lessonSetNotFoundResponse(): GatewayResponse<{
+  error: { code: string; message: string }
+}> {
+  return {
+    status: 404,
+    body: { error: { code: 'LESSON_SET_NOT_FOUND', message: LESSON_SET_NOT_FOUND_MESSAGE } },
+  }
+}
+
+function pickFields(body: unknown, keys: readonly string[]): Record<string, unknown> {
+  const source =
+    body && typeof body === 'object' && !Array.isArray(body)
+      ? (body as Record<string, unknown>)
+      : {}
+  const out: Record<string, unknown> = {}
+  for (const key of keys) if (key in source) out[key] = source[key]
+  return out
+}
+
+const CREATE_LESSON_SET_FIELDS = ['courseId', 'title', 'description', 'meetings', 'lessonIds']
+const UPDATE_LESSON_SET_FIELDS = ['title', 'description', 'meetings', 'lessonIds', 'status']
+
+/**
+ * Os conjuntos, em todos os estados e com os avisos. O filtro só segue no formato certo: curso
+ * por uuid, estado do vocabulário (o resto vira "sem filtro").
+ */
+export function listLessonSets(filter: {
+  courseId?: string | null
+  status?: string | null
+}): Promise<GatewayResponse<{ sets: LessonSetView[] }>> {
+  const courseId = filter.courseId && isLessonSetId(filter.courseId) ? filter.courseId : undefined
+  const status = isLessonSetStatus(filter.status) ? filter.status : undefined
+  return gatewayFetch(LESSON_SETS, { query: { courseId, status } })
+}
+
+/** Os cursos gravados para crianças, com as aulas em ordem e o número de cada uma. */
+export function listLessonSetCourses(): Promise<
+  GatewayResponse<{ courses: LessonSetCourseOption[] }>
+> {
+  return gatewayFetch(`${LESSON_SETS}/courses`)
+}
+
+export function getLessonSet(id: string): Promise<GatewayResponse<{ set: LessonSetView }>> {
+  return gatewayFetch(`${LESSON_SETS}/${enc(id)}`)
+}
+
+/** Cria o conjunto (nasce rascunho): só curso, nome, descrição, encontros e aulas seguem. */
+export function createLessonSet(body: unknown): Promise<GatewayResponse<{ set: LessonSetView }>> {
+  return gatewayFetch(LESSON_SETS, {
+    method: 'POST',
+    body: pickFields(body, CREATE_LESSON_SET_FIELDS),
+  })
+}
+
+/** Muda o conjunto e o estado (publicar, arquivar, voltar a usar): o curso não muda. */
+export function updateLessonSet(
+  id: string,
+  body: unknown,
+): Promise<GatewayResponse<{ set: LessonSetView }>> {
+  return gatewayFetch(`${LESSON_SETS}/${enc(id)}`, {
+    method: 'PATCH',
+    body: pickFields(body, UPDATE_LESSON_SET_FIELDS),
+  })
+}
+
+/** Apaga o rascunho (204); o publicado se arquiva (409 `LESSON_SET_STATE`). */
+export function deleteLessonSet(id: string): Promise<GatewayResponse<unknown>> {
+  return gatewayFetch(`${LESSON_SETS}/${enc(id)}`, { method: 'DELETE' })
 }

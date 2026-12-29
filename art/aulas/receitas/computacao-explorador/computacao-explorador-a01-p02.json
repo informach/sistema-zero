@@ -1,0 +1,312 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 230,
+      "y": 142,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1717,
+      "y": 320,
+      "escala": 0.9,
+      "de": {
+        "fala": "Agora eu quero",
+        "offset": -0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "porque o destino"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-planta",
+      "id": "planta",
+      "x": 408,
+      "y": 156,
+      "escala": 0.94,
+      "de": "Olha este outro"
+    },
+    {
+      "arte": "clube-bilhete",
+      "id": "bilhete",
+      "x": 1060,
+      "y": 255,
+      "escala": 0.97,
+      "de": "o bilhete tinha"
+    },
+    {
+      "arte": "clube-corredor",
+      "id": "corredor",
+      "x": 1115,
+      "y": 354,
+      "escala": 0.87,
+      "de": "o corredor e"
+    },
+    {
+      "arte": "clube-estante",
+      "id": "estante",
+      "x": 1355,
+      "y": 354,
+      "escala": 0.87,
+      "de": "o corredor e a estante",
+      "ate": {
+        "fala": "A estante a Debinha",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-copo",
+      "id": "copo",
+      "x": 899,
+      "y": 394,
+      "escala": 0.39,
+      "de": "o meu copo",
+      "ate": "porque o destino",
+      "frente": true
+    },
+    {
+      "arte": "clube-foco",
+      "id": "foco",
+      "x": 774,
+      "y": 452,
+      "escala": 1.2,
+      "de": "o meu copo",
+      "ate": "E aí"
+    },
+    {
+      "arte": "clube-foco",
+      "id": "livro-foco",
+      "x": 772,
+      "y": 194,
+      "escala": 1.2,
+      "de": "porque o destino",
+      "ate": "uma pista pode"
+    },
+    {
+      "arte": "clube-foco",
+      "id": "pia-foco",
+      "x": 774,
+      "y": 455,
+      "escala": 1.2,
+      "de": "uma pista pode",
+      "ate": "Aponte a pista"
+    },
+    {
+      "arte": "clube-pia",
+      "id": "pia-no-mapa",
+      "x": 794,
+      "y": 465,
+      "escala": 0.82,
+      "de": {
+        "fala": "A pia",
+        "offset": 0.14,
+        "vez": 2,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "a pia e o corredor",
+            "offset": 0.22,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1354,
+          "y": 352,
+          "duracao": 0.82,
+          "arco": 105
+        }
+      ]
+    },
+    {
+      "arte": "clube-rota",
+      "id": "rota",
+      "x": 560,
+      "y": 414,
+      "escala": 0.94,
+      "de": "o caminho ainda"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Olha este outro",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "planta",
+      "plano": "superior",
+      "zoom": 1.57,
+      "centroX": 719,
+      "centroY": 432,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha este outro",
+      "ate": "o bilhete tinha",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "planta",
+      "plano": "superior",
+      "zoom": 1.39,
+      "centroX": 1004,
+      "centroY": 448,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "porque o destino",
+      "ate": "Aponte a pista",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "bilhete",
+      "plano": "detalhe",
+      "zoom": 1.98,
+      "centroX": 1324,
+      "centroY": 429,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Aponte a pista",
+      "ate": {
+        "fala": "A Debinha não vai",
+        "offset": 0.1,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "planta"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.8,
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "é a planta",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Agora eu quero",
+        "offset": -0.08,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": "qual parte do clube",
+      "pose": "e-agora",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "o caminho ainda",
+      "pose": "apresentar",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Localizar o caminho do clube em vista superior.",
+      "ilustracao": "planta"
+    },
+    {
+      "acao": "Tirar a estante quando muda o destino.",
+      "ilustracao": "estante"
+    },
+    {
+      "acao": "Conservar o corredor e colocar a pia no bilhete.",
+      "ilustracao": "pia-no-mapa"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Agora eu quero levar o meu copo até a pia!",
+      "tomada": "fala-debinha-exp-comp-1",
+      "retiming": [
+        [0, 0],
+        [0.5, 0.44],
+        [0.58, 0.61],
+        [0.68, 0.72],
+        [1.02, 0.98],
+        [1.34, 1.33],
+        [1.58, 1.59],
+        [1.79, 2.04],
+        [2.13, 2.44],
+        [2.66, 2.49],
+        [3, 3.04]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "o caminho ainda",
+        "efeito": "madeira",
+        "volume": 0.16
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "fbb7c03fb6db6d16a1671a48858f5bc65801b82d81f21e4bb34ebd81b8eb1e38",
+    "tempos": [
+      [14.7, 14.7],
+      [15.11, 15.35],
+      [15.22, 15.7],
+      [15.73, 15.73],
+      [28.42, 28.42],
+      [29.29, 28.85],
+      [29.32, 28.97],
+      [29.71, 29.71]
+    ]
+  }
+}

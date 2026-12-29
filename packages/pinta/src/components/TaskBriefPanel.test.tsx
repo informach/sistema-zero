@@ -94,6 +94,6 @@ test('a lista da missão marca a parte já escolhida e pede um desenho aberto pa
     },
   }
   rerender(<TaskBriefPanel session={delivered} outputMissing={false} currentCreationId="outra" />)
-  expect(screen.getByText(/desenho escolhido/)).toBeTruthy()
+  expect(screen.getByText('Desenho escolhido')).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Trocar pelo desenho aberto como Nave' })).toBeTruthy()
 })

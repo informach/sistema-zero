@@ -399,6 +399,15 @@ class _StudioExecution:
         self._mission = None
         self._root = None
         self._modules = None
+        self._started = False
+        self._multiplayer_requested = False
+        self._multiplayer_module_ready = False
+        self._multiplayer_installed = False
+        self._multiplayer_closed = False
+        self._multiplayer = None
+        self._multiplayer_native = None
+        self._multiplayer_close = None
+        self._multiplayer_checkpointing = False
 
     def prepare(self, root, entrypoint, request_line):
         if self._main is not None:
@@ -418,7 +427,90 @@ class _StudioExecution:
         self._entrypoint = absolute
         self._root = str(Path(root).resolve())
 
-    def _checkpoint(self):
+    def prepare_multiplayer(self):
+        # Called only after the host admits a transient capability, before installing the engine.
+        # This does not open a connection, load an author module, or make sz visible.
+        if (self._main is None or self._started or self._multiplayer_requested or
+                self._multiplayer_closed):
+            raise RuntimeError('A partida não pode ser preparada nesta execução.')
+        self._multiplayer_requested = True
+
+    def install_multiplayer(self, source, backend, limits_json, close):
+        # The engine installer must supply its real Python reference/pose controller first.
+        # JS sees strings and primitives only; no author object or callback becomes a PyProxy.
+        if not callable(close):
+            raise TypeError('O executor não forneceu o encerramento da partida.')
+        if self._started or self._multiplayer_installed or self._multiplayer_closed:
+            try:
+                close()
+            except BaseException:
+                pass
+            raise RuntimeError('A partida não pode ser substituída nesta execução.')
+        self._multiplayer_close = close
+        try:
+            native = self._multiplayer_native
+            if (self._main is None or not self._multiplayer_requested or native is None or
+                    not callable(native.ready) or native.ready() is not True or
+                    not callable(native.token_for) or not callable(native.can_dispatch) or
+                    not callable(native.checkpoint) or not callable(native.synchronize) or
+                    not callable(native.revoke)):
+                raise RuntimeError('O motor não forneceu as referências reais desta partida.')
+            if type(source) is not str or type(limits_json) is not str or len(limits_json) > 16384:
+                raise TypeError('O executor não forneceu o módulo completo da partida.')
+            namespace = {'__name__': '_sz_multiplayer_execution'}
+            exec(compile(source, '<multiplayer do Estúdio>', 'exec', dont_inherit=True), namespace)
+            methods = {name: getattr(backend, name) for name in
+                       ('query', 'rule', 'request', 'subscribe', 'poll', 'failed')}
+            runtime = namespace['create_multiplayer'](
+                methods, self._wait_multiplayer, native.token_for, json.loads(limits_json))
+            self._multiplayer = runtime
+            self._multiplayer_installed = True
+            self._main.__dict__['sz'] = runtime.namespace
+        except BaseException:
+            try:
+                self.release_multiplayer()
+            except BaseException:
+                pass
+            raise
+
+    def _native_multiplayer_live(self, native):
+        ready = native.ready()
+        if type(ready) is not bool:
+            raise RuntimeError('O motor não confirmou o estado desta partida.')
+        return ready
+
+    def _wait_multiplayer(self, awaitable):
+        # JSPI may yield inside an author callback while the outer checkpoint is guarded.
+        # On return update only native pose/claim status, never dispatch callbacks or reenter
+        # the graphical checkpoint. A revocation during the wait cannot revive old objects.
+        native, runtime = self._multiplayer_native, self._multiplayer
+        result = run_sync(awaitable)
+        if (native is None or native is not self._multiplayer_native or
+                runtime is None or runtime is not self._multiplayer or
+                not self._native_multiplayer_live(native)):
+            raise RuntimeError('A partida desta execução não está disponível.')
+        synchronized = native.synchronize()
+        if synchronized is not None:
+            raise RuntimeError('O motor não confirmou as referências atuais da partida.')
+        return result
+
+    def release_multiplayer(self):
+        runtime, native, close = self._multiplayer, self._multiplayer_native, self._multiplayer_close
+        self._multiplayer = self._multiplayer_native = self._multiplayer_close = None
+        if self._multiplayer_requested or close is not None:
+            self._multiplayer_closed = True
+        try:
+            if runtime is not None:
+                runtime.revoke()
+        finally:
+            try:
+                if native is not None:
+                    native.revoke()
+            finally:
+                if close is not None:
+                    close()
+
+    def _pedagogical_checkpoint(self):
         if self._grader is not None:
             self._grader.checkpoint()
         if self._mission is not None:
@@ -436,6 +528,48 @@ class _StudioExecution:
     def close_module_registry(self):
         if self._modules is not None:
             self._modules.close()
+
+    def _checkpoint(self):
+        if self._multiplayer_checkpointing:
+            return
+        runtime, native = self._multiplayer, self._multiplayer_native
+        if runtime is None:
+            return self._pedagogical_checkpoint()
+        self._multiplayer_checkpointing = True
+        try:
+            if not self._native_multiplayer_live(native):
+                self.release_multiplayer()
+                return self._pedagogical_checkpoint()
+            native.checkpoint()
+            if not self._native_multiplayer_live(native):
+                self.release_multiplayer()
+                return self._pedagogical_checkpoint()
+            # A constructor may draw before the assignment in the author's module completes.
+            # Dispatch after module setup, or at an actual engine run-loop safe point.
+            can_dispatch = native.can_dispatch()
+            if type(can_dispatch) is not bool:
+                raise RuntimeError('O motor não confirmou o ponto seguro desta partida.')
+            if self._multiplayer_module_ready or can_dispatch:
+                runtime.checkpoint()
+            self._pedagogical_checkpoint()
+        except BaseException:
+            try:
+                self.release_multiplayer()
+            except BaseException:
+                pass
+            raise
+        finally:
+            self._multiplayer_checkpointing = False
+
+    def poll_multiplayer(self):
+        try:
+            if not self._started or self._multiplayer is None:
+                raise RuntimeError('A partida desta execução não está disponível.')
+            self._checkpoint()
+            result = {'ok': True, 'text': ''}
+        except BaseException as error:
+            result = self._failure(error)
+        return self._finish(result)
 
     def install_mission(self, source, requested, publish):
         if self._main is None or self._mission is not None:
@@ -487,10 +621,16 @@ class _StudioExecution:
             raise RuntimeError('Esta execução não possui observador de missão.')
         self._mission.checkpoint()
 
-    def install_turtle(self, directory, graphics):
+    def install_turtle(self, directory, graphics, native=None, reference_source=None,
+                       controller_source=None, native_limits_json=None):
         # The adapted stdlib turtle follows author paths and precedes the
         # desktop stdlib copy. Its private package searches only trusted files.
         # Do not pre-import turtle: an author's own turtle.py must still shadow it.
+        if self._multiplayer_requested and native is None:
+            raise RuntimeError('O executor não forneceu as referências reais desta partida.')
+        if native is not None and (not self._multiplayer_requested or self._started or
+                                   self._multiplayer_native is not None):
+            raise RuntimeError('As referências desta partida não podem ser substituídas.')
         sys.path.insert(1, directory)
         package = types.ModuleType('_sz_turtle_runtime')
         package.__path__ = [directory]
@@ -501,20 +641,77 @@ class _StudioExecution:
         backend = module_from_spec(spec)
         sys.modules[spec.name] = backend
         spec.loader.exec_module(backend)
+        if native is not None:
+            self._multiplayer_native = self._install_turtle_native(
+                directory, native, reference_source, controller_source, native_limits_json)
         backend.configure(graphics, str(Path.cwd()),
-                          self._checkpoint if self._grader is not None or self._mission is not None else None,
-                          mission=self._mission is not None)
+                          self._checkpoint if self._grader is not None or self._mission is not None or self._multiplayer_requested else None,
+                          mission=self._mission is not None,
+                          native_motion_guard=(self._multiplayer_native.guard_local_motion
+                                               if native is not None else None))
 
-    def install_pgzero(self, directory, exchange, decode):
+    def _install_turtle_native(self, directory, native, reference_source, controller_source, limits_json):
+        # Sources/capability are supplied only by the admitted Worker owner. Never read them
+        # from a project file or accept a replacement for a source that was already installed.
+        from importlib.util import find_spec, module_from_spec
+        if (any(type(source) is not str or not 0 < len(source) <= 262144
+                for source in (reference_source, controller_source)) or
+                type(limits_json) is not str or len(limits_json) > 16384):
+            raise TypeError('O executor não forneceu o controlador completo da partida.')
+        # Preserve the normal import priority. A learner's turtle.py/package wins in solo;
+        # multiplayer refuses it before evaluating the learner module, never overrides it.
+        if 'turtle' in sys.modules:
+            raise RuntimeError('A partida precisa de uma execução nova do Turtle.')
+        spec = find_spec('turtle')
+        expected = (Path(directory) / 'turtle.py').resolve()
+        if (spec is None or type(spec.origin) is not str or
+                Path(spec.origin).resolve() != expected or
+                type(spec.loader) is not SourceFileLoader or spec.submodule_search_locations is not None):
+            raise RuntimeError('O arquivo turtle do projeto não pode substituir o motor desta partida.')
+        module = module_from_spec(spec)
+        sys.modules['turtle'] = module
+        try:
+            spec.loader.exec_module(module)
+            references = {'__name__': '_sz_turtle_execution_references'}
+            controller = {'__name__': '_sz_turtle_execution_controller'}
+            exec(compile(reference_source, '<referências Turtle do Estúdio>', 'exec', dont_inherit=True), references)
+            exec(compile(controller_source, '<controlador Turtle do Estúdio>', 'exec', dont_inherit=True), controller)
+            limits = json.loads(limits_json)
+            engine = references['TurtleNativeEngine'](module,
+                      coordinate_limit=limits['coordinate'], binding_limit=limits['models'])
+            owner = controller['TurtleNativeController'](engine, request=native.request,
+                      status=native.status, wait=run_sync, limits=limits)
+            if not owner.ready():
+                owner.revoke()
+                raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
+            return owner
+        except BaseException:
+            if sys.modules.get('turtle') is module:
+                del sys.modules['turtle']
+            raise
+
+    def install_pgzero(self, directory, exchange, decode, native=None, reference_source=None,
+                       controller_source=None, native_limits_json=None):
         # Pygame Zero runs like `pgzrun main.py`: the program's top level runs first with the
         # built-in names already present, then the game loop starts. `import pgzrun` and
         # `pgzrun.go()` stay valid (runner mode). Author modules keep precedence.
         if self._main is None or 'pgzero' in sys.modules:
             raise RuntimeError('O Pygame Zero não pode ser preparado nesta execução.')
+        if self._multiplayer_requested and native is None:
+            raise RuntimeError('O executor não forneceu as referências reais desta partida.')
+        if native is not None and (not self._multiplayer_requested or self._started or
+                                   self._multiplayer_native is not None):
+            raise RuntimeError('As referências desta partida não podem ser substituídas.')
         sys.path.insert(1, directory)
         sys.meta_path.insert(0, _NoPygameFinder())
         sys._pgzrun = True
+        if native is not None:
+            self._check_pgzero_origin(directory)
         from pgzero import _sz, runner
+        owner = None
+        if native is not None:
+            owner = self._multiplayer_native = self._install_pgzero_native(
+                native, reference_source, controller_source, native_limits_json)
 
         def transport(header, payload):
             # A Uint8Array copy crosses the boundary: no PyProxy for the browser to keep or free.
@@ -529,17 +726,68 @@ class _StudioExecution:
             return run_sync(decode(path)).to_bytes()
 
         _sz.configure(transport, decoder, str(Path.cwd()),
-                      checkpoint=self._checkpoint if self._mission is not None else None)
+                      checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None,
+                      mission=self._mission is not None, native=owner)
         runner.prepare_mod(self._main)
         self._after_main = lambda: runner.run_mod(self._main)
 
-    def install_pygame(self, directory, exchange, decode):
+    @staticmethod
+    def _check_pgzero_origin(directory):
+        # Preserve the normal import priority. A learner's pgzero.py/package wins in solo;
+        # multiplayer refuses it before evaluating the learner module, never overrides it.
+        from importlib.util import find_spec
+        spec = find_spec('pgzero')
+        expected = (Path(directory) / 'pgzero' / '__init__.py').resolve()
+        if (spec is None or type(spec.origin) is not str or
+                Path(spec.origin).resolve() != expected or
+                type(spec.loader) is not SourceFileLoader or
+                list(spec.submodule_search_locations or ()) != [str(expected.parent)]):
+            raise RuntimeError('O arquivo pgzero do projeto não pode substituir o motor desta partida.')
+
+    def _install_pgzero_native(self, native, reference_source, controller_source, limits_json):
+        # Sources/capability are supplied only by the admitted Worker owner. Never read them
+        # from a project file or accept a replacement for a source that was already installed.
+        if (any(type(source) is not str or not 0 < len(source) <= 262144
+                for source in (reference_source, controller_source)) or
+                type(limits_json) is not str or len(limits_json) > 16384):
+            raise TypeError('O executor não forneceu o controlador completo da partida.')
+        actor, game, screen = (sys.modules.get(name) for name in
+                               ('pgzero.actor', 'pgzero.game', 'pgzero.screen'))
+        from pgzero import _sz
+        if actor is None:
+            from pgzero import actor
+        if game is None or screen is None:
+            from pgzero import game, screen
+        references = {'__name__': '_sz_pgzero_execution_references'}
+        controller = {'__name__': '_sz_pgzero_execution_controller'}
+        exec(compile(reference_source, '<referências Pygame Zero do Estúdio>', 'exec', dont_inherit=True), references)
+        exec(compile(controller_source, '<controlador Pygame Zero do Estúdio>', 'exec', dont_inherit=True), controller)
+        limits = json.loads(limits_json)
+        engine = references['PgzeroNativeEngine'](actor, _sz, game, screen, self._main,
+                  coordinate_limit=limits['coordinate'], binding_limit=limits['models'])
+        owner = controller['PgzeroNativeController'](engine, request=native.request,
+                  status=native.status, wait=run_sync, limits=limits)
+        if not owner.ready():
+            owner.revoke()
+            raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
+        return owner
+
+    def install_pygame(self, directory, exchange, decode, native=None, reference_source=None,
+                       controller_source=None, native_limits_json=None):
         # The real pygame-ce (extracted into this directory with its host bridge) draws; the
         # Pygame Zero frame transport carries the screen, input and sounds. Author modules keep
-        # precedence: a project with its own pygame.py gets no bridge at all.
+        # precedence: a project with its own pygame.py gets no bridge at all (alone). In the
+        # protected multiplayer execution the project's pygame/_szpygame/pgzero are refused.
         if self._main is None or 'pygame' in sys.modules:
             raise RuntimeError('O Pygame-ce não pode ser preparado nesta execução.')
+        if self._multiplayer_requested and native is None:
+            raise RuntimeError('O executor não forneceu as referências reais desta partida.')
+        if native is not None and (not self._multiplayer_requested or self._started or
+                                   self._multiplayer_native is not None):
+            raise RuntimeError('As referências desta partida não podem ser substituídas.')
         sys.path.insert(1, directory)
+        if native is not None:
+            self._check_pygame_origin(directory)
         from pgzero import _sz
 
         def transport(header, payload):
@@ -549,23 +797,77 @@ class _StudioExecution:
             return str(reply[0]), reply[1].to_bytes()
 
         _sz.configure(transport, None, str(Path.cwd()),
-                      checkpoint=self._checkpoint if self._mission is not None else None)
+                      checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None,
+                      mission=self._mission is not None)
         own = Path(sys.path[0])
         if (own / 'pygame.py').is_file() or (own / 'pygame' / '__init__.py').is_file():
             return
         import _szpygame
         _szpygame.install(mission=self._mission is not None)
+        if native is not None:
+            self._multiplayer_native = self._install_pygame_native(
+                native, reference_source, controller_source, native_limits_json)
 
-    def install_raylib(self, directory, exchange, decode, mode):
+    @staticmethod
+    def _check_pygame_origin(directory):
+        # Preserve the normal import priority. A learner's pygame.py/package (or a copy of the
+        # bridge or of pgzero) wins in solo; multiplayer refuses it before evaluating the learner
+        # module, never overrides it.
+        from importlib.util import find_spec
+        for name in ('pygame', '_szpygame', 'pgzero'):
+            spec = find_spec(name)
+            expected = (Path(directory) / name / '__init__.py').resolve()
+            if (spec is None or type(spec.origin) is not str or
+                    Path(spec.origin).resolve() != expected or
+                    type(spec.loader) is not SourceFileLoader or
+                    [str(Path(item).resolve()) for item in spec.submodule_search_locations or ()]
+                    != [str(expected.parent)]):
+                raise RuntimeError('O arquivo ' + name +
+                                   ' do projeto não pode substituir o motor desta partida.')
+
+    def _install_pygame_native(self, native, reference_source, controller_source, limits_json):
+        # Sources/capability are supplied only by the admitted Worker owner. Never read them
+        # from a project file or accept a replacement for a source that was already installed.
+        if (any(type(source) is not str or not 0 < len(source) <= 262144
+                for source in (reference_source, controller_source)) or
+                type(limits_json) is not str or len(limits_json) > 16384):
+            raise TypeError('O executor não forneceu o controlador completo da partida.')
+        import pygame
+        references = {'__name__': '_sz_pygame_execution_references'}
+        controller = {'__name__': '_sz_pygame_execution_controller'}
+        exec(compile(reference_source, '<referências pygame-ce do Estúdio>', 'exec', dont_inherit=True), references)
+        exec(compile(controller_source, '<controlador pygame-ce do Estúdio>', 'exec', dont_inherit=True), controller)
+        limits = json.loads(limits_json)
+        engine = references['PygameNativeEngine'](pygame, coordinate_limit=limits['coordinate'],
+                                                  binding_limit=limits['models'])
+        owner = controller['PgzeroNativeController'](engine, request=native.request,
+                  status=native.status, wait=run_sync, limits=limits,
+                  closed_message=references['CLOSED_MESSAGE'])
+        if not owner.ready():
+            owner.revoke()
+            raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
+        engine.install(owner.motion_state)
+        return owner
+
+    def install_raylib(self, directory, exchange, decode, mode, native=None, reference_source=None,
+                       controller_source=None, native_limits_json=None):
         # pyray/raylib like `pip install raylib` on the desktop: the program draws in its own
         # loop and each end_drawing() is one exchange with the browser. One module serves the
         # two extensions; `mode` ("2d" or "3d") says which one the project installed.
-        # Author modules keep precedence (sys.path[0] is the project).
+        # Author modules keep precedence (sys.path[0] is the project) when alone; in the protected
+        # multiplayer execution the project's pyray/raylib/_szraylib are refused.
         if self._main is None or '_szraylib' in sys.modules:
             raise RuntimeError('O Raylib não pode ser preparado nesta execução.')
         if mode not in ('2d', '3d'):
             raise RuntimeError('Extensão Raylib desconhecida.')
+        if self._multiplayer_requested and native is None:
+            raise RuntimeError('O executor não forneceu as referências reais desta partida.')
+        if native is not None and (not self._multiplayer_requested or self._started or
+                                   self._multiplayer_native is not None):
+            raise RuntimeError('As referências desta partida não podem ser substituídas.')
         sys.path.insert(1, directory)
+        if native is not None:
+            self._check_raylib_origin(directory)
         import _szraylib
 
         def transport(header, payload):
@@ -578,7 +880,51 @@ class _StudioExecution:
             return run_sync(decode(path)).to_bytes()
 
         _szraylib.configure(transport, decoder, str(Path.cwd()), mode,
-                           checkpoint=self._checkpoint if self._mission is not None else None)
+                           checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None)
+        if native is not None:
+            self._multiplayer_native = self._install_raylib_native(
+                mode, native, reference_source, controller_source, native_limits_json)
+
+    @staticmethod
+    def _check_raylib_origin(directory):
+        # Preserve the normal import priority. A learner's pyray.py/raylib.py (or a copy of the
+        # Studio module) wins alone; multiplayer refuses it before evaluating the learner module,
+        # never overrides it.
+        from importlib.util import find_spec
+        for name in ('pyray', 'raylib', '_szraylib'):
+            spec = find_spec(name)
+            expected = (Path(directory) / name / '__init__.py').resolve()
+            if (spec is None or type(spec.origin) is not str or
+                    Path(spec.origin).resolve() != expected or
+                    type(spec.loader) is not SourceFileLoader or
+                    [str(Path(item).resolve()) for item in spec.submodule_search_locations or ()]
+                    != [str(expected.parent)]):
+                raise RuntimeError('O arquivo ' + name +
+                                   ' do projeto não pode substituir o motor desta partida.')
+
+    def _install_raylib_native(self, mode, native, reference_source, controller_source, limits_json):
+        # Sources/capability are supplied only by the admitted Worker owner. Never read them
+        # from a project file or accept a replacement for a source that was already installed.
+        if (any(type(source) is not str or not 0 < len(source) <= 262144
+                for source in (reference_source, controller_source)) or
+                type(limits_json) is not str or len(limits_json) > 16384):
+            raise TypeError('O executor não forneceu o controlador completo da partida.')
+        from _szraylib import _rt, _structs
+        references = {'__name__': '_sz_raylib_execution_references'}
+        controller = {'__name__': '_sz_raylib_execution_controller'}
+        exec(compile(reference_source, '<referências Raylib do Estúdio>', 'exec', dont_inherit=True), references)
+        exec(compile(controller_source, '<controlador Raylib do Estúdio>', 'exec', dont_inherit=True), controller)
+        limits = json.loads(limits_json)
+        engine = references['RaylibNativeEngine'](_rt, _structs, mode,
+                  coordinate_limit=limits['coordinate'], binding_limit=limits['models'])
+        owner = controller['PgzeroNativeController'](engine, request=native.request,
+                  status=native.status, wait=run_sync, limits=limits,
+                  closed_message=references['CLOSED_MESSAGE'])
+        if not owner.ready():
+            owner.revoke()
+            raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
+        engine.install(owner.motion_state)
+        return owner
 
     def install_audio(self, directory, exchange):
         # Author modules keep precedence. This adds media, not an unofficial turtle method.
@@ -613,6 +959,7 @@ class _StudioExecution:
         self._grader.checkpoint()
 
     def execute(self):
+        self._started = True
         try:
             source = Path(self._entrypoint).read_bytes()
             if self._modules is not None:
@@ -622,10 +969,17 @@ class _StudioExecution:
             finally:
                 if self._modules is not None:
                     self._modules.finish_main()
+            self._multiplayer_module_ready = True
+            if self._multiplayer is not None:
+                self._checkpoint()
             if self._after_main is not None:
                 self._after_main()
             result = {"ok": True, "text": ""}
         except SystemExit as error:
+            try:
+                self.release_multiplayer()
+            except BaseException:
+                pass
             # Like CPython: sys.exit() ends the program without a traceback. A number is only
             # the exit status; any other value is printed to stderr first.
             if error.code is not None and not isinstance(error.code, int):
@@ -641,9 +995,13 @@ class _StudioExecution:
 
     def evaluate(self, source):
         try:
+            if self._multiplayer is not None:
+                self._checkpoint()
             result = run_sync(eval_code_async(
                 source, self._main.__dict__, filename="<console>", dedent=False,
             ))
+            if self._multiplayer is not None:
+                self._checkpoint()
             result = {"ok": True, "text": "" if result is None else _bounded_text(repr(result), 8000)}
         except BaseException as error:
             result = self._failure(error)
@@ -657,8 +1015,9 @@ class _StudioExecution:
         if backend is not None:
             try:
                 backend.present_pending()
-            except Exception:
-                pass
+            except Exception as error:
+                if self._multiplayer_requested and result["ok"]:
+                    result = self._failure(error)
         # Draining the JS ring cannot flush CPython's TextIOWrapper. Deliver
         # partial prints before success/error/REPL completion, without adding LF.
         for stream in (sys.stdout, sys.stderr):
@@ -668,6 +1027,11 @@ class _StudioExecution:
             except BaseException as error:
                 if result["ok"]:
                     result = self._failure(error)
+        if not result["ok"]:
+            try:
+                self.release_multiplayer()
+            except BaseException:
+                pass
         return json.dumps(result)
 
     @staticmethod

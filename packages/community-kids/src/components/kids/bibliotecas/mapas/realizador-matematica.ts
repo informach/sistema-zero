@@ -1,0 +1,217 @@
+import {
+  ArrowRightLeft,
+  Box,
+  Boxes,
+  Calculator,
+  CalendarDays,
+  ChartColumn,
+  ChartPie,
+  Clock,
+  Coins,
+  Cpu,
+  Cylinder,
+  Dice5,
+  Divide,
+  Hash,
+  KeyRound,
+  MoveHorizontal,
+  Package,
+  Radical,
+  Repeat,
+  Route,
+  Ruler,
+  Scale,
+  Scaling,
+  Scissors,
+  Search,
+  Shapes,
+  ShieldCheck,
+  Shuffle,
+  SquareFunction,
+  Superscript,
+  TrendingDown,
+  Triangle,
+  Truck,
+  Users,
+} from 'lucide-react'
+import type { MapasDaMateria } from './tipos'
+
+export default {
+  basico: {
+    lugares: [
+      {
+        nome: 'Operações e tempo',
+        marco: 'Operações e tempo',
+        paradas: [
+          { jogo: 1, icone: Hash },
+          { jogo: 2, icone: Coins },
+          { jogo: 3, icone: Divide },
+          { jogo: 4, icone: Divide },
+          { jogo: 5, icone: CalendarDays },
+        ],
+      },
+      {
+        nome: 'Medidas e proporções',
+        marco: 'Medidas e proporções',
+        paradas: [
+          { jogo: 6, icone: Ruler },
+          { jogo: 7, icone: ChartPie },
+          { jogo: 8, icone: Scaling },
+          { jogo: 9, icone: Shapes },
+          { jogo: 10, icone: ChartColumn },
+        ],
+      },
+      {
+        nome: 'Escolhas e trajetos',
+        marco: 'Escolhas e trajetos',
+        paradas: [
+          { jogo: 11, icone: Shuffle },
+          { jogo: 12, icone: Truck },
+          { jogo: 13, icone: Dice5 },
+          { jogo: 14, icone: Search },
+          { jogo: 15, icone: Route },
+        ],
+      },
+      {
+        nome: 'Álgebra e padrões',
+        marco: 'Álgebra e padrões',
+        paradas: [
+          { jogo: 16, icone: Cpu },
+          { jogo: 17, icone: Scale },
+          { jogo: 18, icone: Radical },
+          { jogo: 19, icone: Superscript },
+          { jogo: 20, icone: Calculator },
+        ],
+      },
+      {
+        nome: 'Geometria e espaço',
+        marco: 'Geometria e espaço',
+        paradas: [
+          { jogo: 21, icone: Triangle },
+          { jogo: 22, icone: Shapes },
+          { jogo: 23, icone: Triangle },
+          { jogo: 24, icone: Cylinder },
+          { jogo: 25, icone: Boxes },
+        ],
+      },
+    ],
+  },
+  intermediario: {
+    lugares: [
+      {
+        nome: 'Operações e tempo',
+        marco: 'Operações e tempo',
+        paradas: [
+          { jogo: 1, icone: Hash },
+          { jogo: 2, icone: Coins },
+          { jogo: 3, icone: Package },
+          { jogo: 4, icone: Clock },
+          { jogo: 5, icone: Clock },
+        ],
+      },
+      {
+        nome: 'Medidas e proporções',
+        marco: 'Medidas e proporções',
+        paradas: [
+          { jogo: 6, icone: Ruler },
+          { jogo: 7, icone: Coins },
+          { jogo: 8, icone: Route },
+          { jogo: 9, icone: Scissors },
+          { jogo: 10, icone: ChartColumn },
+        ],
+      },
+      {
+        nome: 'Escolhas e trajetos',
+        marco: 'Escolhas e trajetos',
+        paradas: [
+          { jogo: 11, icone: Shuffle },
+          { jogo: 12, icone: Truck },
+          { jogo: 13, icone: Dice5 },
+          { jogo: 14, icone: Search },
+          { jogo: 15, icone: Route },
+        ],
+      },
+      {
+        nome: 'Álgebra e padrões',
+        marco: 'Álgebra e padrões',
+        paradas: [
+          { jogo: 16, icone: Cpu },
+          { jogo: 17, icone: Scale },
+          { jogo: 18, icone: Radical },
+          { jogo: 19, icone: Superscript },
+          { jogo: 20, icone: Repeat },
+        ],
+      },
+      {
+        nome: 'Geometria e espaço',
+        marco: 'Geometria e espaço',
+        paradas: [
+          { jogo: 21, icone: Triangle },
+          { jogo: 22, icone: Shapes },
+          { jogo: 23, icone: Shapes },
+          { jogo: 24, icone: Cylinder },
+          { jogo: 25, icone: Boxes },
+        ],
+      },
+    ],
+  },
+  avancado: {
+    lugares: [
+      {
+        nome: 'Operações e tempo',
+        marco: 'Operações e tempo',
+        paradas: [
+          { jogo: 1, icone: Hash },
+          { jogo: 2, icone: ArrowRightLeft },
+          { jogo: 3, icone: Package },
+          { jogo: 4, icone: Divide },
+          { jogo: 5, icone: Clock },
+        ],
+      },
+      {
+        nome: 'Medidas e dados',
+        marco: 'Medidas e dados',
+        paradas: [
+          { jogo: 6, icone: Ruler },
+          { jogo: 7, icone: Calculator },
+          { jogo: 8, icone: Shapes },
+          { jogo: 9, icone: ChartColumn },
+          { jogo: 10, icone: Users },
+        ],
+      },
+      {
+        nome: 'Escolhas e padrões',
+        marco: 'Escolhas e padrões',
+        paradas: [
+          { jogo: 11, icone: KeyRound },
+          { jogo: 12, icone: ShieldCheck },
+          { jogo: 13, icone: Dice5 },
+          { jogo: 14, icone: Route },
+          { jogo: 15, icone: CalendarDays },
+        ],
+      },
+      {
+        nome: 'Álgebra e provas',
+        marco: 'Álgebra e provas',
+        paradas: [
+          { jogo: 16, icone: Scale },
+          { jogo: 17, icone: Radical },
+          { jogo: 18, icone: TrendingDown },
+          { jogo: 19, icone: SquareFunction },
+          { jogo: 20, icone: Search },
+        ],
+      },
+      {
+        nome: 'Geometria e espaço',
+        marco: 'Geometria e espaço',
+        paradas: [
+          { jogo: 21, icone: Scaling },
+          { jogo: 22, icone: Triangle },
+          { jogo: 23, icone: MoveHorizontal },
+          { jogo: 24, icone: Box },
+          { jogo: 25, icone: Boxes },
+        ],
+      },
+    ],
+  },
+} satisfies MapasDaMateria

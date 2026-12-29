@@ -17,15 +17,15 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
 import { getEnv } from '../lib/env'
-import { kidsJourneyAccess } from '../lib/kids-journey-access'
 import { learnerIdentity } from '../lib/learner-identity'
+import { hasTool, learnerToolsForSession } from '../lib/learner-tools'
 import { isPrivilegedRole } from '../lib/studio-tier'
+import { STUDIO_AI_RUN_MODEL } from '../server/ai'
 import type { MembersClient } from '../server/clients'
 import {
   assertFreeStudioLanguageAccess,
   FreeStudioLanguageAccessError,
 } from '../server/free-studio-language-access'
-import { pensaSynthesisModel } from '../server/pensa-llm'
 import type { SessionModule } from '../server/session'
 import {
   StudioAssistanceContextError,
@@ -46,7 +46,7 @@ import {
   StudioProRuntimeUpstreamError,
   studioProRuntimePublicStatus,
 } from '../server/studio-pro-runtime'
-import { kidsStudioTier } from '../server/studio-unlocks'
+import { studioTierFromTools } from '../server/studio-unlocks'
 import { isStudioZappyAllowed } from '../server/zappy-access'
 import { isUnsafeZappyText, redactZappySensitiveText } from '../server/zappy-safety'
 
@@ -166,15 +166,14 @@ export function createStudioBuilderRoutes(deps: {
             gamification.status !== 200
           )
             return error('O Estúdio não está liberado para este perfil.', 403)
-          const kids = deps.audience !== 'adult' ? kidsJourneyAccess(gamification.body) : null
-          if (deps.audience !== 'adult' && !kids)
-            return error('Não consegui conferir sua jornada agora.', 503)
+          // As ferramentas da faixa (Trilhas por faixa, T8): o Pro e o Zappy.
+          const tools = learnerToolsForSession(gamification.body, user)
+          if (!tools) return error('Não consegui conferir suas ferramentas agora.', 503)
           if (
             deps.audience === 'adult'
-              ? !learnerIdentity(user, 'adult') ||
-                !gamification.body?.journey?.capabilities.includes('ai') ||
-                !gamification.body.journey.capabilities.includes('pro')
-              : !isStudioZappyAllowed(user, kids) || !kids || !kidsStudioTier(kids, []).pro
+              ? !learnerIdentity(user, 'adult') || !hasTool(tools, 'ai') || !hasTool(tools, 'pro')
+              : !isStudioZappyAllowed(user, tools, gamification.body) ||
+                !studioTierFromTools(tools, []).pro
           )
             return error('O construtor precisa do modo Pro e do Zappy liberados.', 403)
         }
@@ -450,7 +449,7 @@ export function createStudioBuilderRoutes(deps: {
               operation: 'create',
               id: input.id,
               objective,
-              model: env.OPENROUTER_STUDIO_BUILDER_MODEL || pensaSynthesisModel(),
+              model: STUDIO_AI_RUN_MODEL.builder,
               base,
               binaries: input.binaries,
               request: assistance,

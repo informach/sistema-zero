@@ -15,6 +15,40 @@ import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-jo
 const target = optInKidsJourneyDatabase('PINTA_CAUSAL_HTTP_TEST_DATABASE_URL')
 const token = 'owned-causal-http-test-token'
 const gateway = { 'x-internal-token': token, 'x-consumer-id': 'member-shell' }
+const authToken = 'owned-causal-http-auth-token'
+/** Perfis que o Auth falso classificou: a recusa do perfil sem o Pinta vem depois da classificação. */
+const classified: string[] = []
+
+// A escrita da criança lê a classificação comercial do PERFIL no Auth (e134b1d88d): sem ela, a
+// reserva falha fechada (503). O Auth falso responde o que o Auth real responde para um perfil
+// familiar ativo sem vaga de escola (`legacy_account`): vale a regra da conta, como antes.
+async function withAuth(inspect: (authBaseUrl: string) => Promise<void>) {
+  const auth = Bun.serve({
+    hostname: '127.0.0.1',
+    port: 0,
+    async fetch(request) {
+      const url = new URL(request.url)
+      if (url.pathname !== '/auth/internal/profile-commercial-origin')
+        return new Response(null, { status: 404 })
+      if (request.headers.get('x-internal-token') !== authToken)
+        return new Response(null, { status: 401 })
+      const { profileId } = (await request.json()) as { profileId: string }
+      classified.push(profileId)
+      const now = Date.now()
+      return Response.json({
+        profileId,
+        model: 'legacy_account',
+        checkedAt: new Date(now).toISOString(),
+        validUntil: new Date(now + 2_000).toISOString(),
+      })
+    },
+  })
+  try {
+    await inspect(`http://127.0.0.1:${auth.port}`)
+  } finally {
+    await auth.stop(true)
+  }
+}
 
 // Sem flag nem lista de perfis (23/11/2026): a composição real liga a nuvem causal para todo perfil.
 // Só o token interno do gateway continua obrigatório (sem ele, as rotas internas não existem).
@@ -22,21 +56,25 @@ async function serving(secret: string | undefined, inspect: (base: string) => Pr
   const socket = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(null) })
   const port = socket.port!
   await socket.stop(true)
-  const env = loadEnv({
-    NODE_ENV: 'test',
-    DATABASE_URL: target,
-    HOST: '127.0.0.1',
-    PORT: String(port),
-    GATEWAY_HMAC_SECRET: 'owned-http-gateway-secret',
-    INTERNAL_API_TOKEN: secret,
+  await withAuth(async (authBaseUrl) => {
+    const env = loadEnv({
+      NODE_ENV: 'test',
+      DATABASE_URL: target,
+      HOST: '127.0.0.1',
+      PORT: String(port),
+      GATEWAY_HMAC_SECRET: 'owned-http-gateway-secret',
+      INTERNAL_API_TOKEN: secret,
+      AUTH_BASE_URL: authBaseUrl,
+      AUTH_INTERNAL_TOKEN: authToken,
+    })
+    const app = await createApplication(env)
+    await app.start()
+    try {
+      await inspect(`http://127.0.0.1:${port}`)
+    } finally {
+      await app.stop()
+    }
   })
-  const app = await createApplication(env)
-  await app.start()
-  try {
-    await inspect(`http://127.0.0.1:${port}`)
-  } finally {
-    await app.stop()
-  }
 }
 
 describe.skipIf(!target)('Pinta causal through the full Members HTTP server and PostgreSQL', () => {
@@ -139,7 +177,9 @@ describe.skipIf(!target)('Pinta causal through the full Members HTTP server and 
       expect(
         (await post(base, 'units/reserve', page, { actor: { audience: 'adult' } })).status,
       ).toBe(422)
+      classified.length = 0
       expect((await post(base, 'units/reserve', page)).status).toBe(403)
+      expect(classified).toContain(actor.userId)
       expect((await post(base, 'units/status', status)).status).toBe(404)
       expect(
         await conn.sql`select op_id from members.pinta_causal_units where user_id=${actor.userId}`,

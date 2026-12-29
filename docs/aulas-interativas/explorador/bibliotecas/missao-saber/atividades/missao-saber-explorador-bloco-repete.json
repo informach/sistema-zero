@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber",
+  "key": "missao-saber-explorador-bloco-repete",
+  "contentVersion": 3,
+  "content": {
+    "title": "O bloco que se repete",
+    "description": "Observe um bloco de figuras e descubra a figura de uma nova posição.",
+    "objectives": [
+      {
+        "key": "objetivo-principal",
+        "observableResult": "Identificar e continuar um padrão visual com um bloco de repetição declarado.",
+        "criterionKeys": ["resolver-desafio"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resolver-desafio",
+        "statement": "Identificar e continuar um padrão visual com um bloco de repetição declarado.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["passos", "testar"],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF02MA11",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
+    "startingInstructions": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5? Use as dicas se precisar. Você pode salvar e continuar depois.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Fale os nomes das figuras junto com a criança se ela pedir. Ajude a apontar o bloco, sem indicar a resposta.",
+      "Conversa opcional: Qual é o pedaço que você repete para continuar a sequência?",
+      "Para criar depois, se quiser: Crie um padrão com duas figuras no Pinta ou em papel e peça que alguém o continue."
+    ],
+    "professionalGuidance": [
+      "Separe reconhecimento do bloco e contagem da posição. O padrão é declarado; não conclua que exemplos finitos determinam uma única regra.",
+      "Conversa opcional: Qual é o pedaço que você repete para continuar a sequência?",
+      "Extensão de criação: Crie um padrão com duas figuras no Pinta ou em papel e peça que alguém o continue."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Explorar em família",
+        "modality": "interactive",
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 5,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "O bloco tem duas figuras.",
+          "Depois da última figura do bloco, ele recomeça.",
+          "Você pode falar o bloco enquanto aponta as posições."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Encontre a regra",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5?",
+                "hints": [
+                  "O bloco tem duas figuras.",
+                  "Depois da última figura do bloco, ele recomeça.",
+                  "Você pode falar o bloco enquanto aponta as posições."
+                ],
+                "kind": "pattern",
+                "config": {
+                  "representation": "cycle",
+                  "ruleDescription": "O bloco círculo, quadrado se repete sempre na mesma ordem.",
+                  "terms": [
+                    {
+                      "input": 1,
+                      "value": "circulo"
+                    },
+                    {
+                      "input": 2,
+                      "value": "quadrado"
+                    },
+                    {
+                      "input": 3,
+                      "value": "circulo"
+                    },
+                    {
+                      "input": 4,
+                      "value": "quadrado"
+                    }
+                  ],
+                  "targetInput": 5,
+                  "answerLabel": "Figura da posição 5",
+                  "answerKind": "choice",
+                  "choices": [
+                    {
+                      "id": "circulo",
+                      "label": "Círculo",
+                      "symbol": "●"
+                    },
+                    {
+                      "id": "quadrado",
+                      "label": "Quadrado",
+                      "symbol": "■"
+                    },
+                    {
+                      "id": "triangulo",
+                      "label": "Triângulo",
+                      "symbol": "▲"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mode": "cycle",
+                  "symbolIds": ["circulo", "quadrado"],
+                  "explanation": "Na posição 5 começa um novo bloco. Repetir o bloco ajuda a continuar sem inventar uma regra diferente."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                  "sourceActivityId": "L09.padrao-repetido",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Explorar com mediação",
+        "modality": "interactive",
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 5,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "O bloco tem duas figuras.",
+          "Depois da última figura do bloco, ele recomeça.",
+          "Você pode falar o bloco enquanto aponta as posições."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Encontre a regra",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5?",
+                "hints": [
+                  "O bloco tem duas figuras.",
+                  "Depois da última figura do bloco, ele recomeça.",
+                  "Você pode falar o bloco enquanto aponta as posições."
+                ],
+                "kind": "pattern",
+                "config": {
+                  "representation": "cycle",
+                  "ruleDescription": "O bloco círculo, quadrado se repete sempre na mesma ordem.",
+                  "terms": [
+                    {
+                      "input": 1,
+                      "value": "circulo"
+                    },
+                    {
+                      "input": 2,
+                      "value": "quadrado"
+                    },
+                    {
+                      "input": 3,
+                      "value": "circulo"
+                    },
+                    {
+                      "input": 4,
+                      "value": "quadrado"
+                    }
+                  ],
+                  "targetInput": 5,
+                  "answerLabel": "Figura da posição 5",
+                  "answerKind": "choice",
+                  "choices": [
+                    {
+                      "id": "circulo",
+                      "label": "Círculo",
+                      "symbol": "●"
+                    },
+                    {
+                      "id": "quadrado",
+                      "label": "Quadrado",
+                      "symbol": "■"
+                    },
+                    {
+                      "id": "triangulo",
+                      "label": "Triângulo",
+                      "symbol": "▲"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mode": "cycle",
+                  "symbolIds": ["circulo", "quadrado"],
+                  "explanation": "Na posição 5 começa um novo bloco. Repetir o bloco ajuda a continuar sem inventar uma regra diferente."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                  "sourceActivityId": "L09.padrao-repetido",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 1,
+        "to": 2
+      },
+      "suggestedAges": {
+        "from": 7,
+        "to": 8
+      },
+      "primaryArea": "pc-repeticao",
+      "secondaryAreas": ["ma-padroes-igualdade"],
+      "ageBand": "explorador",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "explorador",
+          "topic": "Padrões de repetição",
+          "difficulty": {
+            "from": "basic",
+            "to": "basic"
+          },
+          "status": "reviewed",
+          "rationale": "Aplica uma relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, cliques e apoio para operar não definem o nível.",
+          "objective": "Identificar o bloco que recomeça e prever a figura de uma nova posição seguindo a regra declarada.",
+          "prerequisites": [
+            "Reconhecer as figuras ou combinar seus nomes antes de começar.",
+            "Acompanhar as posições a partir de um."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
+    }
+  }
+}

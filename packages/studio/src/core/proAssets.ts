@@ -3,6 +3,7 @@ import {
   digestAssetBytes as digest,
   projectAssetFileExtension,
 } from './assetBinary'
+import { carinhasModule } from './carinhasRuntime'
 import { courseModelDataUrl, preloadCourseModels } from './courseModels'
 import {
   assertRegionalProjectAssetProof,
@@ -165,6 +166,9 @@ export async function buildProAssetBundle(
   }
   const manifest = { version: 1 as const, assets: entries }
   files.set(PRO_ASSET_MANIFEST, new TextEncoder().encode(JSON.stringify(manifest, null, 2)))
+  if (entries.some((entry) => entry.sprite?.faceRows || entry.kind === 'model3d')) {
+    files.set(`${PRO_ASSET_DIRECTORY}/carinhas.js`, new TextEncoder().encode(carinhasModule))
+  }
   if (options.legacyRuntime) {
     let runtime = proof ? undefined : legacyCache.get(assets)
     if (!runtime) {

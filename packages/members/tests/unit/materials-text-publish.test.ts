@@ -9,7 +9,7 @@ import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draf
 // de 2000 caracteres, os cursos do Faísca importavam e não publicavam (29/10/2026). Desde 22/11/2026
 // o material de curso infantil não leva texto para ler (`materiais-sem-texto.test.ts`, nas aulas):
 // os manifestos continuam conferidos, e o teto do DTO é provado com o tamanho do Passo a passo.
-const faisca = resolve(import.meta.dirname, '../../../../docs/aulas-interativas/faisca')
+const faisca = resolve(import.meta.dirname, '../../../../docs/aulas-interativas/arquivados')
 
 describe('materiais com o Passo a passo inteiro', () => {
   test('todo bloco de materiais dos manifestos do Faísca passa na publicação', () => {

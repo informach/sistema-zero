@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { GalleryStudioSourceSchema } from '../learning/gallery-studio-source'
 import { StudioProjectCurationSchema } from './project-capabilities'
 import { StudioProjectIdSchema } from './project-document'
 import { StudioRuntimeSelectionSchema, StudioSha256Schema } from './project-environment'
@@ -25,10 +24,52 @@ export const StudioLessonRuntimeRequestSchema = z.strictObject({
 })
 export type StudioLessonRuntimeRequest = z.infer<typeof StudioLessonRuntimeRequestSchema>
 
+export const StudioAccountRuntimeActorSchema = z.strictObject({
+  userId: z.uuid(),
+  accountId: z.uuid(),
+})
+export const StudioLessonRuntimeActorSchema = z.union([
+  StudioAccountRuntimeActorSchema,
+  z
+    .strictObject({
+      userId: z.uuid(),
+      accountId: z.null(),
+      school: z.strictObject({
+        purpose: z.literal('school_learning_scope_v1'),
+        profileId: z.uuid(),
+        institutionId: z.uuid(),
+        sessionId: z.uuid(),
+      }),
+    })
+    .refine(
+      (actor) => actor.userId === actor.school.profileId,
+      'A sessão escolar pertence a outro perfil.',
+    ),
+  /**
+   * C2b (Sistema Zero Escola): what the school tablet PAGE receives in place of the badge actor
+   * above. The tablet BFF checks the full actor (profile, school and session) against the current
+   * badge session and hands the page only its own session, the identity the page opened with (the
+   * page never receives the profile). Members never emits it; it authorizes nothing by itself.
+   */
+  z
+    .strictObject({
+      userId: z.uuid(),
+      accountId: z.null(),
+      school: z.strictObject({
+        purpose: z.literal('school_tablet_session_v1'),
+        sessionId: z.uuid(),
+      }),
+    })
+    .refine(
+      (actor) => actor.userId === actor.school.sessionId,
+      'A decisão do tablet pertence a outra sessão.',
+    ),
+])
+
 /** A short-lived UI decision, NOT a bearer credential. Servers must authorize every operation. */
 export const StudioLessonRuntimeDecisionSchema = z.strictObject({
   version: z.literal(1),
-  actor: z.strictObject({ userId: z.uuid(), accountId: z.uuid() }),
+  actor: StudioLessonRuntimeActorSchema,
   context: z.strictObject({
     kind: z.literal('lesson'),
     lessonId: z.uuid(),
@@ -76,6 +117,7 @@ export const StudioAuthoringRuntimeRequestSchema = StudioLessonRuntimeRequestSch
 })
 export type StudioAuthoringRuntimeRequest = z.infer<typeof StudioAuthoringRuntimeRequestSchema>
 export const StudioAuthoringRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioAuthoringRuntimeContextSchema,
 })
 export type StudioAuthoringRuntimeDecision = z.infer<typeof StudioAuthoringRuntimeDecisionSchema>
@@ -103,6 +145,7 @@ export const StudioLiveRuntimeRequestSchema = StudioLessonRuntimeRequestSchema.o
 })
 export type StudioLiveRuntimeRequest = z.infer<typeof StudioLiveRuntimeRequestSchema>
 export const StudioLiveRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioLiveRuntimeContextSchema,
   workspaceRevision: z.number().int().nonnegative(),
   baselineId: StudioSha256Schema.nullable(),
@@ -122,6 +165,7 @@ export const StudioFreeRuntimeRequestSchema = StudioLessonRuntimeRequestSchema.o
 })
 export type StudioFreeRuntimeRequest = z.infer<typeof StudioFreeRuntimeRequestSchema>
 export const StudioFreeRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioFreeRuntimeContextSchema,
 })
 export type StudioFreeRuntimeDecision = z.infer<typeof StudioFreeRuntimeDecisionSchema>
@@ -151,48 +195,13 @@ export const StudioArquipelagoRuntimeRequestSchema = StudioLessonRuntimeRequestS
   })
 export type StudioArquipelagoRuntimeRequest = z.infer<typeof StudioArquipelagoRuntimeRequestSchema>
 export const StudioArquipelagoRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioArquipelagoRuntimeContextSchema,
   operation: z.enum(['execute', 'analyze']),
   capabilities: z.array(z.enum(['edit', 'execute', 'pause'])).max(3),
 })
 export type StudioArquipelagoRuntimeDecision = z.infer<
   typeof StudioArquipelagoRuntimeDecisionSchema
->
-
-/** Staff review reads an immutable submission; callers cannot substitute source or runtime. */
-export const StudioMasteryReviewRuntimeContextSchema = z.strictObject({
-  kind: z.literal('mastery-review'),
-  submissionId: z.uuid(),
-})
-export type StudioMasteryReviewRuntimeContext = z.infer<
-  typeof StudioMasteryReviewRuntimeContextSchema
->
-export const StudioMasteryReviewRuntimeRequestSchema = z.strictObject({
-  context: StudioMasteryReviewRuntimeContextSchema,
-  operation: z.enum(['execute', 'analyze']).optional(),
-})
-export type StudioMasteryReviewRuntimeRequest = z.infer<
-  typeof StudioMasteryReviewRuntimeRequestSchema
->
-/** The BFF resolves these locations from the authorized immutable submission, never browser URLs. */
-export const StudioMasteryReviewRuntimeSourceRequestSchema =
-  StudioMasteryReviewRuntimeRequestSchema.extend({
-    gallerySource: GalleryStudioSourceSchema.optional(),
-  })
-export type StudioMasteryReviewRuntimeSourceRequest = z.infer<
-  typeof StudioMasteryReviewRuntimeSourceRequestSchema
->
-export const StudioMasteryReviewRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
-  context: StudioMasteryReviewRuntimeContextSchema,
-  operation: z.enum(['execute', 'analyze']),
-  capabilities: z.array(z.enum(['execute', 'pause'])).max(2),
-  blockIds: z.array(z.never()).length(0),
-}).refine(
-  (value) => value.operation !== 'analyze' || value.capabilities.length === 0,
-  'A análise de revisão não concede edição nem execução.',
-)
-export type StudioMasteryReviewRuntimeDecision = z.infer<
-  typeof StudioMasteryReviewRuntimeDecisionSchema
 >
 
 /** Internal BFF attestation after Hub visibility and immutable revision resolution.
@@ -219,6 +228,46 @@ export const StudioPublicRuntimeDecisionSchema = StudioLessonRuntimeDecisionSche
 })
 export type StudioPublicRuntimeDecision = z.infer<typeof StudioPublicRuntimeDecisionSchema>
 
+/**
+ * MP-45 (aprovado em 23/12/2026): o jogo Python da sala de jogo, na página de quem ENTRA (a criança
+ * chamada e o convidado). O BFF lê o jogo DA SALA pela borda (só quem tem lugar consegue), confere
+ * a geração e atesta o projeto; o Members autoriza só esse ambiente, como no jogo publicado: sem
+ * ator, só rodar e pausar, sem paleta de blocos, por no máximo 30 segundos.
+ */
+export const STUDIO_MULTIPLAYER_ROOM_RUNTIME_TTL_MS = 30_000
+export const StudioMultiplayerRoomRuntimeContextSchema = z.strictObject({
+  kind: z.literal('multiplayer-room'),
+  roomId: z.uuid(),
+  generation: z.number().int().min(1).max(4_294_967_295),
+})
+export type StudioMultiplayerRoomRuntimeContext = z.infer<
+  typeof StudioMultiplayerRoomRuntimeContextSchema
+>
+export const StudioMultiplayerRoomRuntimeRequestSchema = StudioLessonRuntimeRequestSchema.omit({
+  baselineId: true,
+}).extend({
+  operation: z.literal('execute'),
+  context: StudioMultiplayerRoomRuntimeContextSchema,
+})
+export type StudioMultiplayerRoomRuntimeRequest = z.infer<
+  typeof StudioMultiplayerRoomRuntimeRequestSchema
+>
+export const StudioMultiplayerRoomRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: z.null(),
+  context: StudioMultiplayerRoomRuntimeContextSchema,
+  operation: z.literal('execute'),
+  capabilities: z.array(z.enum(['execute', 'pause'])).max(2),
+  blockIds: z.array(z.never()).length(0),
+}).refine(
+  (decision) =>
+    decision.expiresAt > decision.issuedAt &&
+    decision.expiresAt - decision.issuedAt <= STUDIO_MULTIPLAYER_ROOM_RUNTIME_TTL_MS,
+  { message: 'A autorização da sala vale no máximo 30 segundos.' },
+)
+export type StudioMultiplayerRoomRuntimeDecision = z.infer<
+  typeof StudioMultiplayerRoomRuntimeDecisionSchema
+>
+
 /** A saved owner revision may be published after the room closes; this is not
  * an editor writer lease and never grants free Pro or REPL capabilities.
  * `publish` appears only when the selected release declares it; the BFF requires it.
@@ -238,6 +287,7 @@ export type StudioLivePublicationRuntimeRequest = z.infer<
   typeof StudioLivePublicationRuntimeRequestSchema
 >
 export const StudioLivePublicationRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioLivePublicationRuntimeContextSchema,
   operation: z.literal('execute'),
   capabilities: z.array(z.enum(['execute', 'pause', 'publish'])).max(3),
@@ -246,6 +296,36 @@ export const StudioLivePublicationRuntimeDecisionSchema = StudioLessonRuntimeDec
 export type StudioLivePublicationRuntimeDecision = z.infer<
   typeof StudioLivePublicationRuntimeDecisionSchema
 >
+
+/**
+ * D2 (Sistema Zero Escola): a game on the school wall, pinned to the wall post and to the exact
+ * version the post carries (the revision and the fingerprint of the canonical lesson draft). The
+ * BFF reads and checks the bytes after the institutions service confirmed, for the current viewer,
+ * that the post can be played; Members checks the source is still that version. Execution only:
+ * no editing, analysis, export, REPL or publication. The actor is the viewer: the staff account in
+ * the Escola app, the badge scope from Members, and the tablet session view on the tablet page.
+ */
+export const StudioSchoolWallRuntimeContextSchema = z.strictObject({
+  kind: z.literal('school-wall'),
+  postId: z.uuid(),
+  revision: z.number().int().positive().max(2_147_483_647),
+  contentFingerprint: z.string().regex(/^v[12]:[a-f0-9]{64}$/),
+})
+export type StudioSchoolWallRuntimeContext = z.infer<typeof StudioSchoolWallRuntimeContextSchema>
+export const StudioSchoolWallRuntimeRequestSchema = StudioLessonRuntimeRequestSchema.omit({
+  baselineId: true,
+}).extend({
+  operation: z.literal('execute'),
+  context: StudioSchoolWallRuntimeContextSchema,
+})
+export type StudioSchoolWallRuntimeRequest = z.infer<typeof StudioSchoolWallRuntimeRequestSchema>
+export const StudioSchoolWallRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  context: StudioSchoolWallRuntimeContextSchema,
+  operation: z.literal('execute'),
+  capabilities: z.array(z.enum(['execute', 'pause'])).max(2),
+  blockIds: z.array(z.never()).length(0),
+})
+export type StudioSchoolWallRuntimeDecision = z.infer<typeof StudioSchoolWallRuntimeDecisionSchema>
 
 export const StudioContextualRuntimeDecisionSchema = z.union([
   StudioLessonRuntimeDecisionSchema,
@@ -260,8 +340,9 @@ export type StudioPublicationRuntimeDecision =
 export const StudioRuntimeDecisionSchema = z.union([
   StudioContextualRuntimeDecisionSchema,
   StudioPublicRuntimeDecisionSchema,
-  StudioMasteryReviewRuntimeDecisionSchema,
   StudioArquipelagoRuntimeDecisionSchema,
+  StudioSchoolWallRuntimeDecisionSchema,
+  StudioMultiplayerRoomRuntimeDecisionSchema,
 ])
 export type StudioRuntimeDecision = z.infer<typeof StudioRuntimeDecisionSchema>
 export type StudioRuntimeCandidate = Omit<StudioLessonRuntimeRequest, 'baselineId'>

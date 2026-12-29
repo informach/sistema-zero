@@ -6,16 +6,22 @@ import type { AiCreditsView } from '@sistemazero/core/ai-credits'
 // o comentário no `studio-full-client.tsx`. Aqui só orquestramos o editor PRO.
 import { StudioProEditor } from '@sistemazero/member-shell/components/studio/studio-pro-editor'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { avisarOJogo } from '../../lib/arquipelago-pro-mensagem'
+import {
+  creationSourceFromServer,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
+import { moldaHiddenModels } from '../../lib/molda-hidden-models'
 import {
   clearPensaRestore,
   pensaRestoreRevision,
   reconcilePensaOpen,
 } from '../../lib/pensa-restore-pending'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { reportStudioError } from '../../lib/studio-error'
@@ -67,6 +73,7 @@ function StudioProClientSession({
   projectId,
   taskId = null,
   zappyEnabled = false,
+  aiChatOff = false,
   pintaOwned = false,
   moldaOwned = false,
   challenge = null,
@@ -74,13 +81,18 @@ function StudioProClientSession({
   narrationEnabled = false,
   voiceInputEnabled = false,
   incorporadoNoArquipelago = false,
+  creationSource,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
   projectId: string
   taskId?: string | null
   /** Capacidade de oferta derivada no servidor; o BFF mantém o gate autoritativo. */
   zappyEnabled?: boolean
+  /** Os pais desligaram a conversa com o Zappy (Kids): sem a descrição com ajuda dele. */
+  aiChatOff?: boolean
   pintaOwned?: boolean
   moldaOwned?: boolean
   challenge?: { key: string; title: string } | null
@@ -115,11 +127,23 @@ function StudioProClientSession({
   const [loadIssue, setLoadIssue] = useState<string | null>(null)
   const [loadAttempt, setLoadAttempt] = useState(0)
   const [syncing, setSyncing] = useState(false)
+  // Os desenhos tirados da galeria do Pinta não aparecem no "Trazer do Pinta" (19/12/2026).
+  const hiddenPinta = useMemo(
+    () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
+    [audience, viewerId],
+  )
+  const hiddenMolda = useMemo(
+    () => (audience === 'kids' ? moldaHiddenModels(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
+    hiddenPinta,
+    hiddenMolda,
+    { audience, creationSource },
   )
   // Carga COMPLETA (não soft-nav): sair da rota PRO larga o cross-origin isolation
   // (COEP) limpo, evitando que o /estudio clássico herde o COEP do documento isolado.
@@ -170,7 +194,12 @@ function StudioProClientSession({
     narrationEnabled,
     outline: taskOutline,
   })
-  const share = useStudioShare(challenge, audience === 'kids' || zappyEnabled)
+  // No Kids a descrição com o Zappy vale sem o posto, mas some com a conversa desligada pelos pais.
+  const share = useStudioShare(
+    challenge,
+    audience === 'kids' ? !aiChatOff : zappyEnabled,
+    audience === 'kids',
+  )
   const handleActivity = useStudioActivity(taskSession, false)
   const tutor = useKidsStudioTutor({
     viewerId,
@@ -210,6 +239,7 @@ function StudioProClientSession({
     const created = createStudioCloudTransport({
       viewerId,
       idleMs: 10_000,
+      source: creationSourceFromServer(creationSource),
     })
     const sync = createStudioCloudSync({
       studio: mod,
@@ -250,7 +280,7 @@ function StudioProClientSession({
       setCloud(null)
       setPreparation(null)
     }
-  }, [viewerId, projectId, mod, localNamespace])
+  }, [viewerId, projectId, mod, localNamespace, creationSource])
 
   const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
 
@@ -271,7 +301,7 @@ function StudioProClientSession({
             className="underline"
             onClick={() => setLoadAttempt((attempt) => attempt + 1)}
           >
-            Tentar novamente
+            Tentar de novo
           </button>
         </div>
       ) : mod && (!viewerId || prepareProject) ? (
@@ -283,7 +313,7 @@ function StudioProClientSession({
                 {handoff.error ??
                   'Esta missão não está vinculada a este jogo. Seu projeto continua aberto.'}
                 <button type="button" className="ml-2 underline" onClick={handoff.retry}>
-                  Tentar novamente
+                  Tentar de novo
                 </button>
               </div>
             )}
@@ -310,7 +340,7 @@ function StudioProClientSession({
           />
         </mod.StudioHostChromeProvider>
       ) : (
-        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" />
+        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />
       )}
     </div>
   )

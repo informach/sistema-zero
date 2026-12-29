@@ -1,9 +1,11 @@
 import * as Blockly from 'blockly/core'
 import * as PtBr from 'blockly/msg/pt-br'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { AvisoDaArea, Button } from '#ui'
 import { type OrganizerWorkspace, patchContextMenuWords } from '../../blockly/contextMenuWords'
 import { installCornerSpacer } from '../../blockly/cornerSpacer'
 import { blocklyPortalsInside } from '../../blockly/dialogPortals'
+import { registerDrawerCategory } from '../../blockly/drawerCategory'
 import { jsonPlainCopy, jsonStringify } from '../../blockly/jsonPlainCopy'
 import { withWorkspaceLoad } from '../../blockly/loadFence'
 import { loadWorkspaceState } from '../../blockly/loadWorkspaceState'
@@ -65,10 +67,9 @@ import { attachPythonLiteralTint, tintPythonLiterals } from '../../python/blocks
 import { nodes } from '../../python/blocks/nodes'
 import { pythonPaletteBlockState } from '../../python/blocks/paletteBlocks'
 import {
-  PYTHON_PALETTE_GROUPS,
-  pythonCategoryColour,
-  pythonCategoryLabel,
-} from '../../python/blocks/paletteGroups'
+  pythonPaletteEntryLabel,
+  pythonToolboxCategories,
+} from '../../python/blocks/paletteToolbox'
 import {
   createPythonProgramNavigation,
   type PythonProgramNavigationState,
@@ -124,6 +125,7 @@ import {
 import { useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
+import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioExecution } from '../../studio/observation'
 import { useStudioPortalContainer } from '../../studio/portal-container'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
@@ -155,6 +157,7 @@ export interface PythonBlocklyEditorProps {
   palette: PythonPaletteSelection
   /** Installed and approved modules that are not shadowed by project files. */
   officialModules?: ReadonlySet<string>
+  compactBlocks?: boolean
   sourceCursor?: { source: string; offset: number; nonce: number }
   onSelectRange?: (range: PythonSourceRange) => void
   onWorkspaceReady?: (workspace: Blockly.WorkspaceSvg | null) => void
@@ -187,7 +190,7 @@ function pythonSearchItems(
   const registry = new Map(codecs.map((codec) => [codec.id, codec]))
   const groups = new Map<string, Blockly.utils.toolbox.BlockInfo[]>()
   for (const entry of searchPythonPalette(palette, query)) {
-    const label = [entry.path[0], pythonCategoryLabel(entry.owner, entry.path[1]!)].join(' › ')
+    const label = pythonPaletteEntryLabel(entry)
     const list = groups.get(label) ?? []
     list.push(paletteBlockInfo(entry.id, registry, codecs))
     groups.set(label, list)
@@ -201,47 +204,13 @@ function toolbox(
   search: boolean,
 ): Blockly.utils.toolbox.ToolboxInfo {
   const registry = new Map(codecs.map((codec) => [codec.id, codec]))
-  const groups = new Map<string, Blockly.utils.toolbox.StaticCategoryInfo>()
-  const categories = new Map<string, Blockly.utils.toolbox.StaticCategoryInfo>()
-  for (const entry of palette.entries) {
-    const groupName = entry.path[0]!
-    const category = entry.path[1]!
-    let group = groups.get(groupName)
-    if (!group) {
-      group = {
-        kind: 'category',
-        name: groupName,
-        contents: [],
-        id: undefined,
-        colour: PYTHON_PALETTE_GROUPS[entry.owner].colour,
-        categorystyle: undefined,
-        cssconfig: undefined,
-        hidden: undefined,
-      }
-      groups.set(groupName, group)
-    }
-    const key = entry.path.join(' › ')
-    let target = categories.get(key)
-    if (!target) {
-      target = {
-        kind: 'category',
-        name: pythonCategoryLabel(entry.owner, category),
-        colour: pythonCategoryColour(entry.owner, category),
-        contents: [],
-        id: undefined,
-        categorystyle: undefined,
-        cssconfig: undefined,
-        hidden: undefined,
-      }
-      categories.set(key, target)
-      group.contents.push(target)
-    }
-    target.contents.push(paletteBlockInfo(entry.id, registry, codecs))
-  }
+  const groups = pythonToolboxCategories(palette.entries, (entry) =>
+    paletteBlockInfo(entry.id, registry, codecs),
+  )
   // Blockly decides category mode from the entries, even for categoryToolbox.
   // Keep that mode when curation leaves no insertable blocks.
-  if (!groups.size)
-    groups.set('empty', {
+  if (!groups.length)
+    groups.push({
       kind: 'category',
       name: 'Nenhum bloco disponível nesta tarefa',
       contents: [],
@@ -269,7 +238,7 @@ function toolbox(
       })),
     },
   ] as unknown as Blockly.utils.toolbox.StaticCategoryInfo[]
-  return { kind: 'categoryToolbox', contents: [...top, ...groups.values()] }
+  return { kind: 'categoryToolbox', contents: [...top, ...groups] }
 }
 
 const COMMIT_DEBOUNCE_MS = 350
@@ -319,6 +288,9 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
   const selectionNonce = useHighlightStore((state) => state.selectionNonce)
   const focusedTutorNonce = useRef<number | null>(null)
   const container = useRef<HTMLElement>(null)
+  // O Blockly fixa a orientação na criação. A troca tablet/celular passa pela
+  // mesma desmontagem (com flush do rascunho) que a troca de arquivo.
+  const { isCompact } = useStudioLayout()
   const callbacks = useRef(props)
   // Dentro de um diálogo modal do host, os portais do Blockly abrem dentro dele (ver
   // `blocklyPortalsInside`).
@@ -396,13 +368,14 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
     // As palavras de criança no menu (e o "Arrumar blocos" nativo fora, como no JavaScript).
     patchContextMenuWords()
     // "Procurar um bloco" é a categoria de busca do Estúdio, com o resolvedor do Python.
+    registerDrawerCategory()
     registerPtSearchCategory()
     registerMoreBlocksItem()
     // Paleta em COLUNA no computador, como no JavaScript (pedido dela, 11/2026: as categorias
     // em faixa no computador eram estranhas); faixa só no celular, pela largura do editor. Numa
     // aba escondida do estreito o editor mede 0: aí vale a largura da janela.
     const width = element.clientWidth || window.innerWidth
-    const horizontal = width < STUDIO_COMPACT_MAX_PX
+    const horizontal = isCompact || width < STUDIO_COMPACT_MAX_PX
     element.parentElement?.setAttribute(
       'data-sz-toolbox-layout',
       horizontal ? 'horizontal' : 'vertical',
@@ -433,7 +406,7 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
       zoom: {
         controls: true,
         wheel: true,
-        startScale: horizontal ? 0.8 : 1,
+        startScale: props.compactBlocks ? 0.55 : horizontal ? 0.8 : 1,
         minScale: 0.4,
         maxScale: 1.8,
       },
@@ -1273,6 +1246,8 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
     }
   }, [
     projectId,
+    isCompact,
+    props.compactBlocks,
     props.path,
     props.codecs,
     props.officialModules,
@@ -1378,35 +1353,31 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
         onScratch={() => surface.current?.scratch()}
       />
       {view.message && (
-        <p
-          role={view.phase === 'error' || view.phase === 'syntax' ? 'alert' : 'status'}
-          className="m-0 px-3 py-2 text-sm"
+        <AvisoDaArea
+          urgente={view.phase === 'error' || view.phase === 'syntax'}
+          tentarDeNovo={
+            ['ready', 'error'].includes(view.phase) && !observer
+              ? () => {
+                  if (hydration === 'failed') {
+                    const project = store.getState().project
+                    if (project && project.id === projectId) persistence.hydrateAfterLoad(project)
+                  } else surface.current?.retry()
+                }
+              : undefined
+          }
         >
           {view.message}
-        </p>
+        </AvisoDaArea>
       )}
       {view.phase === 'recovery' && !observer && (
         <div className="flex flex-wrap gap-2 px-3 pb-2">
-          <button type="button" onClick={() => surface.current?.restore()}>
+          <Button size="sm" variant="primary" onClick={() => surface.current?.restore()}>
             Restaurar alterações dos blocos
-          </button>
-          <button type="button" onClick={() => surface.current?.discard()}>
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => surface.current?.discard()}>
             Descartar rascunho e abrir o código salvo
-          </button>
+          </Button>
         </div>
-      )}
-      {view.message && ['ready', 'error'].includes(view.phase) && !observer && (
-        <button
-          type="button"
-          onClick={() => {
-            if (hydration === 'failed') {
-              const project = store.getState().project
-              if (project && project.id === projectId) persistence.hydrateAfterLoad(project)
-            } else surface.current?.retry()
-          }}
-        >
-          Tentar novamente
-        </button>
       )}
       <section
         ref={container}

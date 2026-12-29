@@ -1,0 +1,66 @@
+{
+  "biblioteca": "computacao-realizador-avancado",
+  "versao": 1,
+  "paradas": [
+    {
+      "atividade": "computacao-realizador-avancado-gerador",
+      "titulo": "Uma regra que cria regras",
+      "bncc": ["EM13CO01", "EM13CO04"],
+      "evidencias": [
+        "Preencher um molde e ver os programas que ele cria.",
+        "Rodar os programas criados e conferir o resultado.",
+        "Ampliar o molde e explicar que a saída dele é um programa."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-avancado-limites",
+      "titulo": "Quando interromper?",
+      "bncc": ["EM13CO05", "EM13CO10"],
+      "evidencias": [
+        "Ordenar as ações de Quando interromper? e justificar a dependência.",
+        "O programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. O limite é 60. Qual é o maior número de fichas que cabe?",
+        "Justificar uma decisão no novo cenário. O programa chegou ao limite sem achar ficha repetida. O que dá para afirmar?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-avancado-robo",
+      "titulo": "O carrinho da oficina",
+      "bncc": ["EM13CO16", "EM13CO02"],
+      "evidencias": [
+        "Montar o programa de um robô que lê, compara e age.",
+        "Depois de frear, o carrinho ainda anda 3 m. Ele precisa parar a pelo menos 2 m da parede. Qual é a menor distância segura para frear?",
+        "Recalcular o limite e testar dos dois lados dele."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-avancado-replica",
+      "titulo": "Falha na central",
+      "bncc": ["EM13CO07", "EM13CO08", "EM13CO11"],
+      "evidencias": [
+        "Ordenar as ações de Falha na central e justificar a dependência.",
+        "Entram 4 registros por minuto. Se a unidade parar, a equipe aceita perder no máximo 22. De quantos em quantos minutos, no máximo, fazer a cópia?",
+        "Justificar uma decisão no novo cenário. Agora entram 8 registros por minuto, e o limite continua 22. Qual é o maior intervalo, em minutos inteiros?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-avancado-triagem",
+      "titulo": "Auditoria de triagem",
+      "bncc": ["EM13CO06", "EM13CO12", "EM13CO13"],
+      "evidencias": [
+        "Comparar erros de grupos de tamanhos diferentes.",
+        "Separar o que uma tabela prova do que ela não diz.",
+        "Explicar por que porcentagens iguais não bastam."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-avancado-projeto",
+      "titulo": "A proposta da cooperativa",
+      "bncc": ["EM13CO17", "EM13CO18", "EM13CO19", "EM13CO22"],
+      "evidencias": [
+        "Ordenar as ações de A proposta da cooperativa e justificar a dependência.",
+        "O roteiro leva 3 dias. Áudio e ilustração começam juntos depois dele. A ilustração leva 4 dias. A revisão final leva 2 dias. Quantos dias pode durar o áudio, no máximo, para concluir em 11 dias?",
+        "Justificar uma decisão no novo cenário. A equipe pede mais dois dias de áudio no plano de 11 dias. Qual proposta mantém a revisão?"
+      ]
+    }
+  ]
+}

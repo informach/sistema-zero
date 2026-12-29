@@ -61,6 +61,7 @@ export interface StudioAiUsageRepository {
   stats(
     month: string,
     now: Date,
+    excludeAccountIds?: readonly string[],
   ): Promise<import('@sistemazero/core/ai-credits').StudioAiCostGroup[]>
   claimReconciliation(now: Date, limit: number): Promise<StudioAiReconciliation[]>
   releaseReconciliation(runId: string, attempt: number, claimId: string, now: Date): Promise<void>

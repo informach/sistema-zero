@@ -1,0 +1,42 @@
+{
+  "aula-1": [
+    "sz_py_import_one",
+    "sz_py_assign",
+    "sz_py_variable",
+    "sz_py_integer",
+    "sz_py_text",
+    "sz_py_arithmetic",
+    "sz_py_repeat",
+    "sz_py_turtle_new_turtle",
+    "sz_py_turtle_turtle_color",
+    "sz_py_turtle_turtle_forward",
+    "sz_py_turtle_turtle_back",
+    "sz_py_turtle_turtle_right",
+    "sz_py_turtle_turtle_left",
+    "sz_py_turtle_turtle_dot",
+    "sz_py_turtle_turtle_circle",
+    "sz_py_turtle_turtle_pensize",
+    "sz_py_turtle_screen_mainloop"
+  ],
+  "aula-2": [
+    "sz_py_import_one",
+    "sz_py_assign",
+    "sz_py_variable",
+    "sz_py_integer",
+    "sz_py_text",
+    "sz_py_arithmetic",
+    "sz_py_repeat",
+    "sz_py_turtle_new_turtle",
+    "sz_py_turtle_turtle_color",
+    "sz_py_turtle_turtle_forward",
+    "sz_py_turtle_turtle_back",
+    "sz_py_turtle_turtle_right",
+    "sz_py_turtle_turtle_left",
+    "sz_py_turtle_turtle_dot",
+    "sz_py_turtle_turtle_circle",
+    "sz_py_turtle_turtle_pensize",
+    "sz_py_turtle_screen_mainloop",
+    "sz_py_def",
+    "sz_py_run"
+  ]
+}

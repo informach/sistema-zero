@@ -138,21 +138,28 @@ export function createServer(deps: HttpDeps) {
           }
           // Dedupe pelo ID do corpo ASSINADO (o payments envia `{id,event,data}` e a
           // HMAC cobre o corpo). O header `x-delivery-id` é o MESMO valor mas NÃO
-          // assinado — um replay trocando só o header forjaria um id novo e burlaria
-          // o dedupe. Usamos o id do corpo; o header serve de fallback (dev sem HMAC).
-          const headerDeliveryId = (headers['x-delivery-id'] ?? '').slice(0, MAX_DELIVERY_ID)
-          const bodyDeliveryId =
-            typeof parsed.id === 'string' ? parsed.id.slice(0, MAX_DELIVERY_ID) : ''
+          // assinado: diferente do corpo, é outra entrega se passando por esta (a mesma
+          // notícia repetida com outro id escaparia do dedupe) e é recusada, como no
+          // funil (MP-56). O header só serve sozinho quando o corpo não traz o id (dev
+          // sem HMAC). Id longo demais é recusado: cortá-lo juntaria entregas diferentes.
+          const headerDeliveryId = headers['x-delivery-id'] ?? ''
+          const bodyDeliveryId = typeof parsed.id === 'string' ? parsed.id : ''
+          if (bodyDeliveryId && headerDeliveryId && bodyDeliveryId !== headerDeliveryId) {
+            deps.logger.warn('fiscal.webhook_delivery_id_mismatch', {
+              bodyDeliveryId: bodyDeliveryId.slice(0, MAX_DELIVERY_ID),
+              headerDeliveryId: headerDeliveryId.slice(0, MAX_DELIVERY_ID),
+            })
+            set.status = 400
+            return { error: 'entrega diferente da assinada', code: 'DELIVERY_ID_MISMATCH' }
+          }
           const deliveryId = bodyDeliveryId || headerDeliveryId
           if (!deliveryId) {
             set.status = 400
             return { error: 'id de entrega ausente' }
           }
-          if (bodyDeliveryId && headerDeliveryId && bodyDeliveryId !== headerDeliveryId) {
-            deps.logger.warn('fiscal.webhook_delivery_id_mismatch', {
-              bodyDeliveryId,
-              headerDeliveryId,
-            })
+          if (deliveryId.length > MAX_DELIVERY_ID) {
+            set.status = 400
+            return { error: 'id de entrega longo demais' }
           }
           const eventName = typeof parsed.event === 'string' ? parsed.event : ''
           const payload = (parsed.data ?? {}) as Record<string, unknown>

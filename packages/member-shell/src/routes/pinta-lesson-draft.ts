@@ -5,11 +5,17 @@ import { awaitWithSignal } from '@sistemazero/core/http'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
+import { creationSourceRetryHeaders, upstreamRetryAfter } from '../server/creation-source-migrating'
+import {
+  CurrentOwnedLessonClientError,
+  CurrentOwnedLessonUnavailableError,
+} from '../server/current-owned-lesson-creations-client'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
 import type { PintaCausalStorage } from '../server/pinta-causal-proof'
 import { sealPintaLessonDraft } from '../server/pinta-lesson-seal'
 import { r2CreateObjectUgc, r2GetObjectUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
+import type { CurrentOwnedLessonAccess } from './current-owned-lesson-creations'
 
 type Gateway = {
   gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse>
@@ -21,6 +27,7 @@ export function createPintaLessonDraftCommit(deps: {
   session: Pick<SessionModule, 'getSession' | 'audience'>
   gateway: Gateway
   storage?: PintaCausalStorage
+  currentOwnedLesson?: CurrentOwnedLessonAccess
 }) {
   const storage = deps.storage ?? { open: r2GetObjectUgc, create: r2CreateObjectUgc }
   return async (
@@ -29,8 +36,15 @@ export function createPintaLessonDraftCommit(deps: {
     revision: number,
     cleanup: (keys: string[]) => void,
   ) => {
-    const respond = (status: number, body: unknown) =>
-      NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } })
+    // Virada, lote V1: o 503 da fonte pausada leva o `retry-after` do members.
+    const respond = (status: number, body: unknown, retryAfter?: string) =>
+      NextResponse.json(body, {
+        status,
+        headers: {
+          'Cache-Control': 'private, no-store',
+          ...creationSourceRetryHeaders({ status, body, retryAfter }),
+        },
+      })
     const error = (status: number, code: string, message: string) =>
       respond(status, { error: { code, message } })
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(50_000)])
@@ -45,7 +59,14 @@ export function createPintaLessonDraftCommit(deps: {
       raw.item.revision === revision &&
       raw.item.formatVersion === 8
     try {
-      const user = await owned(() => deps.session.getSession())
+      const native =
+        deps.session.audience === 'adult'
+          ? await owned(() => {
+              if (!deps.currentOwnedLesson) throw new CurrentOwnedLessonUnavailableError()
+              return deps.currentOwnedLesson(request)
+            })
+          : null
+      const user = native?.user ?? (await owned(() => deps.session.getSession()))
       if (!user) return error(401, 'UNAUTHORIZED', 'Sessão expirada.')
       if (user.status !== 'active' || isReadonlyImpersonation(user))
         return error(403, 'FORBIDDEN', 'Esta sessão não pode guardar desenhos.')
@@ -53,23 +74,37 @@ export function createPintaLessonDraftCommit(deps: {
         return error(409, 'VIEWER_MISMATCH', 'O perfil mudou. Abra a página de novo.')
       if (!z.uuid().safeParse(blockId).success || !Number.isSafeInteger(revision) || revision < 1)
         return error(400, 'VALIDATION_ERROR', 'Atividade inválida.')
+      const subjectKind = user.activeProfile ? 'learner_profile' : 'adult_account'
+      if (!native && subjectKind !== 'learner_profile')
+        return error(
+          403,
+          'OWN_REGULAR_SESSION_REQUIRED',
+          'Use a própria sessão adulta para este rascunho.',
+        )
       const actor = {
         userId: user.id,
         accountId: user.activeProfile?.accountId ?? user.id,
+        subjectKind,
         privileged: ['admin', 'staff', 'superadmin'].includes(user.role),
       }
-      const prepared = await owned(() =>
-        deps.gateway.gatewayFetch(
-          '/members/creations/lesson-pinta/' + blockId + '/lesson-seal-prepare',
-          {
-            method: 'POST',
-            body: { revision },
-            query: { audience: deps.session.audience },
-            signal,
-          },
-        ),
-      )
-      if (prepared.status !== 200) return respond(prepared.status, prepared.body)
+      const currentPreparation = native
+        ? await native.client.pintaSealPrepare({ tool: 'lesson-pinta', itemId: blockId, revision })
+        : null
+      const prepared = currentPreparation
+        ? { status: 200, body: currentPreparation.value }
+        : await owned(() =>
+            deps.gateway.gatewayFetch(
+              `/members/creations/lesson-pinta/${blockId}/lesson-seal-prepare`,
+              {
+                method: 'POST',
+                body: { revision },
+                query: { audience: deps.session.audience },
+                signal,
+              },
+            ),
+          )
+      if (prepared.status !== 200)
+        return respond(prepared.status, prepared.body, upstreamRetryAfter(prepared))
       if (!record(prepared.body)) throw Error('Invalid seal plan')
       if (prepared.body.completed === true) {
         if (!validResult(prepared.body.result)) throw Error('Invalid saved receipt')
@@ -86,18 +121,25 @@ export function createPintaLessonDraftCommit(deps: {
         parsed.data.revision !== revision
       )
         throw Error('Invalid seal owner')
+      currentPreparation?.assertCurrent()
       const proof = await owned(() => sealPintaLessonDraft(storage, parsed.data, signal))
-      const committed = await owned(() =>
-        deps.gateway.gatewayFetchHmac(
-          '/members/internal/creations/lesson-pinta/' + blockId + '/lesson-seal-commit',
-          {
-            method: 'POST',
-            body: { actor, proof },
-            signal,
-          },
-        ),
-      )
-      if (committed.status !== 200) return respond(committed.status, committed.body)
+      const currentCommit = native
+        ? await native.client.pintaSealConfirm({ tool: 'lesson-pinta', itemId: blockId, proof })
+        : null
+      const committed = currentCommit
+        ? { status: 200, body: currentCommit.value }
+        : await owned(() =>
+            deps.gateway.gatewayFetchHmac(
+              `/members/internal/creations/lesson-pinta/${blockId}/lesson-seal-commit`,
+              {
+                method: 'POST',
+                body: { actor, proof },
+                signal,
+              },
+            ),
+          )
+      if (committed.status !== 200)
+        return respond(committed.status, committed.body, upstreamRetryAfter(committed))
       if (!validResult(committed.body)) throw Error('Invalid saved receipt')
       // Only a confirmed commit releases the temporary PUT; uncertain outcomes retain every blob.
       const stage = creationStorageKey(
@@ -121,9 +163,11 @@ export function createPintaLessonDraftCommit(deps: {
         }),
       ])
       return respond(200, { item: committed.body.item })
-    } catch {
+    } catch (cause) {
       if (request.signal.aborted)
         return error(499, 'REQUEST_CANCELLED', 'O salvamento foi cancelado.')
+      if (cause instanceof CurrentOwnedLessonClientError)
+        return error(cause.status, cause.code, cause.message)
       return error(
         503,
         'PINTA_LESSON_SAVE_FAILED',

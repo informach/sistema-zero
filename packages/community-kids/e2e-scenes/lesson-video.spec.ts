@@ -65,8 +65,16 @@ test('a atividade abre depois de ver o vídeo uma vez', async ({ page }, info) =
   await fonts(page)
   const aviso = page.getByRole('heading', { name: 'Primeiro, assista ao vídeo' })
   await expect(aviso).toBeVisible()
+  // A atividade só começa a carregar quando o vídeo toca. Pausar depois do primeiro
+  // progresso mantém o jogo montado e o aviso à frente, mesmo num computador lento.
+  const ampliar = page.getByRole('button', { name: 'Ampliar jogo', includeHidden: true })
+  await expect(ampliar).toHaveCount(0)
+  await page.screenshot({ path: info.outputPath('aviso-1366.png') })
+  await play(page, 0.5)
+  await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5)
+  await page.locator('video').evaluate((video: HTMLVideoElement) => video.pause())
+  await expect(aviso).toBeVisible()
   // O jogo está atrás do véu e inerte: o clique no botão de ampliar cai no aviso.
-  const ampliar = page.getByRole('button', { name: 'Ampliar jogo' })
   expect(await ampliar.evaluate((el) => el.closest('[inert]') !== null)).toBe(true)
   const alvo = await ampliar.boundingBox()
   if (!alvo) throw new Error('Botão sem caixa')
@@ -75,7 +83,6 @@ test('a atividade abre depois de ver o vídeo uma vez', async ({ page }, info) =
     { x: alvo.x + alvo.width / 2, y: alvo.y + alvo.height / 2 },
   )
   expect(noTopo).toBe(true)
-  await page.screenshot({ path: info.outputPath('aviso-1366.png') })
   await page.getByRole('button', { name: 'Ver o vídeo' }).click()
   await page.locator('video').evaluate((video: HTMLVideoElement) => {
     video.muted = true
@@ -85,6 +92,7 @@ test('a atividade abre depois de ver o vídeo uma vez', async ({ page }, info) =
   // O ensaio usa o jogo pronto: o vídeo mostrou e explicou, e agora é a vez da criança.
   await expect(page.getByText('Pronto! Agora é a sua vez')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Ampliar jogo' })).toBeVisible()
+  expect(await ampliar.evaluate((el) => el.closest('[inert]') === null)).toBe(true)
   await page.screenshot({ path: info.outputPath('liberado-1366.png') })
 })
 
@@ -97,11 +105,11 @@ test('o aviso cabe no celular', async ({ page }, info) => {
   await expect(card).toBeInViewport({ ratio: 1 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('aviso-390.png'), fullPage: true })
-  // O percentual assistido acrescenta outra linha: Ouvir e Ver o vídeo continuam alcançáveis.
+  // A barra do vídeo acrescenta outra linha: Ouvir e Ver o vídeo continuam alcançáveis.
   await play(page)
   await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5)
   await page.locator('video').evaluate((video: HTMLVideoElement) => video.pause())
-  await expect(page.getByText(/Você já viu \d+% do vídeo/)).toBeVisible()
+  await expect(card.getByRole('progressbar', { name: 'Quanto do vídeo você já viu' })).toBeVisible()
   // O aviso precisa caber na altura reservada no fluxo, inclusive depois de mostrar progresso.
   // Se transbordar, o fim da página pode deixar a ação de vídeo sob o rodapé fixo.
   const bounds = await page.locator('.sz-lesson-video-gate-host').evaluate((host) => ({

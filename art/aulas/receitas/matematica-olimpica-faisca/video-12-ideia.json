@@ -1,0 +1,1393 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-pares-sala",
+  "marca": false,
+  "som": {
+    "efeitos": [
+      {
+        "em": 1.25,
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "pôs os carrinhos",
+          "offset": 0.9,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "carrinhos bem",
+          "offset": 0.9,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "separados numa",
+          "offset": 0.9,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "debinha pôs",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "debinha pôs",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "debinha pôs",
+          "offset": 0.8,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "debinha pôs",
+          "offset": 1.1,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "um par dois",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "dois pares três",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "três pares quatro",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "quatro pares sobrou",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.5
+      },
+      {
+        "em": {
+          "fala": "ninguém tem uma",
+          "offset": 0.1,
+          "vez": 1
+        },
+        "efeito": "motivo-tres-notas",
+        "volume": 0.3
+      },
+      {
+        "em": {
+          "fala": "eles estão longe",
+          "offset": 0.15,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "estão longe um",
+          "offset": 0.35,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "longe um do",
+          "offset": 0.39,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.4
+      },
+      {
+        "em": {
+          "fala": "cada linha mostra",
+          "offset": 0.26,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "linha mostra um",
+          "offset": 0.28,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "mostra um par",
+          "offset": 0.26,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      },
+      {
+        "em": {
+          "fala": "um par será",
+          "offset": 0.2,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.35
+      }
+    ]
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 960,
+      "y": 56,
+      "escala": 1.2
+    },
+    {
+      "id": "dede-crianca",
+      "x": 560,
+      "y": 70,
+      "escala": 1.2
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1360,
+      "y": 70,
+      "escala": 1.2
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Olha, tem mais carrinhos!",
+      "tomada": "fala-dede-matematica-12"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Pôr os carrinhos longe um do outro",
+      "ilustracao": "carro1-1"
+    },
+    {
+      "acao": "Pôr as bonecas bem juntas",
+      "ilustracao": "boneca1-2"
+    },
+    {
+      "acao": "Ligar cada carrinho a uma boneca",
+      "ilustracao": "linha1-6"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "fundo-close",
+      "arte": "faisca-mat-pares-close",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-pares-mesa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "seta1-8",
+      "arte": "faisca-mat-pares-seta",
+      "x": 475.0,
+      "y": 248,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "eles estão longe",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora mostre você",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "seta2-8",
+      "arte": "faisca-mat-pares-seta",
+      "x": 895.0,
+      "y": 248,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "estão longe um",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora mostre você",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "seta3-8",
+      "arte": "faisca-mat-pares-seta",
+      "x": 1315.0,
+      "y": 248,
+      "escala": 1,
+      "entrada": "crescer",
+      "de": {
+        "fala": "longe um do",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora mostre você",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "carro1-1",
+      "arte": "faisca-mat-carro-verde",
+      "x": 502.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "de": {
+        "fala": "separados numa",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha pôs",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": -330
+    },
+    {
+      "id": "carro2-1",
+      "arte": "faisca-mat-carro-roxo",
+      "x": 754.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "de": {
+        "fala": "carrinhos bem",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha pôs",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": -330
+    },
+    {
+      "id": "carro3-1",
+      "arte": "faisca-mat-carro-laranja",
+      "x": 1006.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "de": {
+        "fala": "pôs os carrinhos",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a debinha pôs",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": -330
+    },
+    {
+      "id": "carro4-1",
+      "arte": "faisca-mat-carro-vermelho",
+      "x": 1258.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "de": 0.4,
+      "ate": {
+        "fala": "a debinha pôs",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true,
+      "entradaX": -330
+    },
+    {
+      "id": "carro1-close",
+      "arte": "faisca-mat-carro-verde",
+      "x": 198.0,
+      "y": 209.8,
+      "escala": 1.1,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "cada linha mostra",
+          "offset": 0.26,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro2-close",
+      "arte": "faisca-mat-carro-roxo",
+      "x": 618.0,
+      "y": 209.8,
+      "escala": 1.1,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "linha mostra um",
+          "offset": 0.28,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro3-close",
+      "arte": "faisca-mat-carro-laranja",
+      "x": 1038.0,
+      "y": 209.8,
+      "escala": 1.1,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "mostra um par",
+          "offset": 0.26,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro4-close",
+      "arte": "faisca-mat-carro-vermelho",
+      "x": 1458.0,
+      "y": 209.8,
+      "escala": 1.1,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "um par será",
+          "offset": 0.2,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "carro1-mesa",
+      "arte": "faisca-mat-carro-verde",
+      "x": 502.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "carro2-mesa",
+      "arte": "faisca-mat-carro-roxo",
+      "x": 754.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "carro3-mesa",
+      "arte": "faisca-mat-carro-laranja",
+      "x": 1006.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "carro4-mesa",
+      "arte": "faisca-mat-carro-vermelho",
+      "x": 1258.8,
+      "y": 575.08,
+      "escala": 0.66,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "boneca1-2",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 533.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "crescer",
+      "de": {
+        "fala": "debinha pôs",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha tem mais",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "boneca2-2",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 748.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "crescer",
+      "de": {
+        "fala": "debinha pôs",
+        "offset": 0.4,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha tem mais",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "boneca3-2",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 963.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "crescer",
+      "de": {
+        "fala": "debinha pôs",
+        "offset": 0.7,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha tem mais",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "boneca4-2",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 1178.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "crescer",
+      "de": {
+        "fala": "debinha pôs",
+        "offset": 1.0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha tem mais",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "frente": true
+    },
+    {
+      "id": "boneca1-mesa",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 704.1,
+      "y": 785.23,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "boneca2-mesa",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 833.1,
+      "y": 785.23,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "boneca3-mesa",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 962.1,
+      "y": 785.23,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "boneca4-mesa",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 1091.1,
+      "y": 785.23,
+      "escala": 0.57,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "boneca1-close",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 533.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "cada linha mostra",
+          "offset": 0.26,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca2-close",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 748.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "linha mostra um",
+          "offset": 0.28,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca3-close",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 963.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "mostra um par",
+          "offset": 0.26,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "boneca4-close",
+      "arte": "faisca-mat-pares-boneca",
+      "x": 1178.5,
+      "y": 560.05,
+      "escala": 0.95,
+      "entrada": "fixa",
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "um par será",
+          "offset": 0.2,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "linha1-6",
+      "arte": "faisca-mat-pares-linha-1",
+      "x": 90,
+      "y": 78,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "um par dois",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ninguém tem uma",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "tracarS": 0.34
+    },
+    {
+      "id": "linha2-6",
+      "arte": "faisca-mat-pares-linha-2",
+      "x": 90,
+      "y": 78,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "dois pares três",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ninguém tem uma",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "tracarS": 0.34
+    },
+    {
+      "id": "linha3-6",
+      "arte": "faisca-mat-pares-linha-3",
+      "x": 90,
+      "y": 78,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "três pares quatro",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ninguém tem uma",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "tracarS": 0.34
+    },
+    {
+      "id": "linha4-6",
+      "arte": "faisca-mat-pares-linha-4",
+      "x": 90,
+      "y": 78,
+      "escala": 1,
+      "entrada": "fixa",
+      "de": {
+        "fala": "quatro pares sobrou",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ninguém tem uma",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "frente": true,
+      "tracarS": 0.34
+    },
+    {
+      "id": "linha1-mesa",
+      "arte": "faisca-mat-pares-linha-1",
+      "x": 438,
+      "y": 496,
+      "escala": 0.6,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha2-mesa",
+      "arte": "faisca-mat-pares-linha-2",
+      "x": 438,
+      "y": 496,
+      "escala": 0.6,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha3-mesa",
+      "arte": "faisca-mat-pares-linha-3",
+      "x": 438,
+      "y": 496,
+      "escala": 0.6,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha4-mesa",
+      "arte": "faisca-mat-pares-linha-4",
+      "x": 438,
+      "y": 496,
+      "escala": 0.6,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha1-close",
+      "arte": "faisca-mat-pares-linha-1",
+      "x": 90,
+      "y": 78,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha2-close",
+      "arte": "faisca-mat-pares-linha-2",
+      "x": 90,
+      "y": 78,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha3-close",
+      "arte": "faisca-mat-pares-linha-3",
+      "x": 90,
+      "y": 78,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "linha4-close",
+      "arte": "faisca-mat-pares-linha-4",
+      "x": 90,
+      "y": 78,
+      "escala": 1,
+      "entrada": "fixa",
+      "frente": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "fila comprida",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "vamos descobrir",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "ninguém tem uma",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "é o mesmo tanto",
+        "offset": 0,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.3
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "mesa",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "boneca1-2",
+            "boneca2-2",
+            "boneca3-2",
+            "boneca4-2",
+            "helena",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "boneca1-close",
+            "boneca2-close",
+            "boneca3-close",
+            "boneca4-close",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        }
+      ],
+      "ate": {
+        "fala": "a debinha pôs",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "superior",
+      "alvo": "fundo-close",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "carro1-1",
+            "carro2-1",
+            "carro3-1",
+            "carro4-1",
+            "helena",
+            "dede-crianca",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "boneca1-close",
+            "boneca2-close",
+            "boneca3-close",
+            "boneca4-close",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "a debinha pôs",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha tem mais",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "zoom": 1.16,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "boneca1-2",
+            "boneca2-2",
+            "boneca3-2",
+            "boneca4-2",
+            "helena",
+            "debinha-crianca",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "boneca1-close",
+            "boneca2-close",
+            "boneca3-close",
+            "boneca4-close",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 297.333,
+          "dy": -38.833,
+          "escala": 1.1833
+        }
+      ],
+      "de": {
+        "fala": "olha tem mais",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "será tem mais",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "fundo-close",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "será tem mais",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos descobrir",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "boneca2-mesa",
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 552,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "linha1-6",
+            "linha2-6",
+            "linha3-6",
+            "linha4-6",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "boneca1-close",
+            "boneca2-close",
+            "boneca3-close",
+            "boneca4-close",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -32.0,
+          "dy": -17.867,
+          "escala": 1.0333
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": -84.0,
+          "dy": 57.0,
+          "escala": 0.9
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 276.0,
+          "dy": 57.0,
+          "escala": 0.9
+        }
+      ],
+      "de": {
+        "fala": "vamos descobrir",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "um par dois",
+        "offset": -0.12,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "fundo-close",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "um par dois",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ninguém tem uma",
+        "offset": 0.02,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "boneca2-mesa",
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 552,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "linha1-6",
+            "linha2-6",
+            "linha3-6",
+            "linha4-6",
+            "seta1-8",
+            "seta2-8",
+            "seta3-8",
+            "helena",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "boneca1-close",
+            "boneca2-close",
+            "boneca3-close",
+            "boneca4-close",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "ninguém tem uma",
+        "offset": 0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a fila dos carrinhos",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "fundo-close",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "a fila dos carrinhos",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora mostre você",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 500,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "seta1-8",
+            "seta2-8",
+            "seta3-8",
+            "dede-crianca",
+            "debinha-crianca",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "boneca1-close",
+            "boneca2-close",
+            "boneca3-close",
+            "boneca4-close",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -32.0,
+          "dy": -17.867,
+          "escala": 1.0333
+        }
+      ],
+      "de": {
+        "fala": "agora mostre você",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "aponte um carrinho",
+        "offset": -0.06,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "fundo-close",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "debinha-crianca",
+            "mesa",
+            "carro1-mesa",
+            "carro2-mesa",
+            "carro3-mesa",
+            "carro4-mesa",
+            "boneca1-mesa",
+            "boneca2-mesa",
+            "boneca3-mesa",
+            "boneca4-mesa",
+            "linha1-mesa",
+            "linha2-mesa",
+            "linha3-mesa",
+            "linha4-mesa"
+          ],
+          "ocultar": true
+        }
+      ],
+      "de": {
+        "fala": "aponte um carrinho",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "será que dá",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "plano": "medio",
+      "alvo": "helena",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 500,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": [
+            "dede-crianca",
+            "debinha-crianca",
+            "fundo-close",
+            "carro1-close",
+            "carro2-close",
+            "carro3-close",
+            "carro4-close",
+            "boneca1-close",
+            "boneca2-close",
+            "boneca3-close",
+            "boneca4-close",
+            "linha1-close",
+            "linha2-close",
+            "linha3-close",
+            "linha4-close"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -32.0,
+          "dy": -17.867,
+          "escala": 1.0333
+        }
+      ],
+      "de": {
+        "fala": "será que dá",
+        "offset": -0.1,
+        "vez": 1
+      }
+    }
+  ]
+}

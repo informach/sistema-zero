@@ -7,6 +7,7 @@ test('aula informa a matrícula que abriu o curso; prévia privilegiada não vir
   const ctx = buildApp(),
     userId = randomUUID()
   const course = seedSampleCourse(ctx.courses, `source-${userId}`, 'published', 'kids')
+  ctx.kidsJourneySnapshots.owners.set(userId, userId) // a fixture usa a conta como perfil admitido
   const entitlement = grantLifetime(ctx.entitlements, { userId, courseRef: course.slug })
   const response = await ctx.app.handle(
     new Request(`http://localhost/members/courses/${course.slug}/lessons/${course.lessonIds[0]}`, {
@@ -26,6 +27,7 @@ test('aula informa a matrícula que abriu o curso; prévia privilegiada não vir
         'x-auth-user-id': randomUUID(),
         'x-auth-user-role': 'admin',
         'x-auth-user-status': 'active',
+        'x-consumer-id': 'admin-bff',
       },
     }),
   )
@@ -91,7 +93,13 @@ describe('abertura conserva a navegação já guardada', () => {
     expect(
       (await request(`/lessons/${lessonId}/navigation`, 'PUT', { sectionId: first.id })).status,
     ).toBe(200)
-    expect((await save(109)).status).toBe(200)
+    // A liberação aos 95% (114 de 120 s) e a retomada no fim são decisões distintas.
+    expect((await save(113)).status).toBe(200)
+    const before = await (await request(`/courses/${course.slug}/lessons/${lessonId}`)).json()
+    expect(before.sectionProgress.sections[0].status).toBe('available')
+    expect(before.sectionProgress.sections[1].status).toBe('locked')
+    expect(before.learningProgress.sectionId).toBe(first.id)
+    expect((await save(114)).status).toBe(200)
     const partial = await (await request(`/courses/${course.slug}/lessons/${lessonId}`)).json()
     expect(partial.sectionProgress.sections[0].status).toBe('completed')
     expect(partial.sectionProgress.sections[1].status).toBe('available')
@@ -153,7 +161,8 @@ describe('abertura conserva a navegação já guardada', () => {
           headers: {
             'content-type': 'application/json',
             'x-auth-user-id': userId,
-            'x-auth-account-id': accountId,
+            // Sessão de conta (adulto/responsável) não carrega x-auth-account-id; só a de perfil.
+            ...(profile ? { 'x-auth-account-id': accountId } : {}),
           },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         }),
@@ -188,8 +197,12 @@ describe('abertura conserva a navegação já guardada', () => {
         ?.positionSeconds,
     ).toBe(87)
     expect(
-      (await ctx.learningRepository.getProgress({ userId: randomUUID(), accountId }, lessonId))
-        .blocks,
+      (
+        await ctx.learningRepository.getProgress(
+          { userId: randomUUID(), subjectKind: 'learner_profile' as const, accountId },
+          lessonId,
+        )
+      ).blocks,
     ).toEqual([])
   })
   test('um registro de abertura atrasado não substitui uma parte mais recente', async () => {
@@ -219,14 +232,18 @@ describe('abertura conserva a navegação já guardada', () => {
     expect((await request(second.id)).status).toBe(200)
     expect((await request(first.id, true)).status).toBe(200)
     const saved = await ctx.learningRepository.getProgress(
-      { userId: user, accountId: user },
+      { userId: user, subjectKind: 'adult_account' as const, accountId: user },
       lessonId,
     )
     expect(saved.sectionId).toBe(second.id)
     expect((await request(first.id)).status).toBe(200)
     expect(
-      (await ctx.learningRepository.getProgress({ userId: user, accountId: user }, lessonId))
-        .sectionId,
+      (
+        await ctx.learningRepository.getProgress(
+          { userId: user, subjectKind: 'adult_account' as const, accountId: user },
+          lessonId,
+        )
+      ).sectionId,
     ).toBe(first.id)
   })
 })

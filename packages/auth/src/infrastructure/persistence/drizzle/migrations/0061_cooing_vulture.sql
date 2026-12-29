@@ -1,0 +1,1 @@
+ALTER TABLE "auth"."consent_policies" ADD COLUMN "change_summary" text;

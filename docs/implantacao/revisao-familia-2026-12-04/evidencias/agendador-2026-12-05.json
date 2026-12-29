@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-05T13:30:06.386Z",
+  "worker": "sistemazero-creation-cleanup-cron",
+  "scriptVersion": "0aa6a315-b29b-4deb-a840-9a0bab7c471a",
+  "cron": "*/5 * * * *",
+  "outcome": "ok",
+  "exceptions": [],
+  "source": "Official Wrangler tail; existing scheduled invocation, not a manually triggered Worker",
+  "stagingResponse": {
+    "completed": 0,
+    "failed": 0,
+    "canonical": {
+      "completed": 0,
+      "failed": 0,
+      "unavailable": false
+    },
+    "compacted": 0,
+    "tombstoneCompactionFailed": true,
+    "rewardsFailed": false
+  },
+  "finding": "FAM-105: compaction endpoint exists in Members but has no Gateway route; edge fix qualified locally, pending new deployment",
+  "boundary": "Read-only observation. No scheduler/secret/production mutation. Does not prove new private demo queue before its deployment."
+}

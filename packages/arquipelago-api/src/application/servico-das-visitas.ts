@@ -5,7 +5,6 @@ import {
   migrarSalvamento,
   OBJETOS_DA_CASA,
   PERFIS_DA_FAMILIA_MAXIMO,
-  PERMISSOES_PADRAO,
   percursosPorExtenso,
   type QuartoDoJogo,
   VERSAO_DAS_VISITAS,
@@ -18,11 +17,14 @@ import { MembrosIndisponiveisError, type PortaDosMembros } from '../domain/membr
 import type { RepositorioDaObraEstendida } from '../domain/obra-estendida.port'
 import { AcessoBloqueadoError, IrmaoNaoEncontradoError, VisitasDesligadasError } from './erros'
 import { obraEstendidaNaVisita } from './obra-na-visita'
+import { permissoesEfetivas } from './permissoes-efetivas'
 
 /**
  * Os recordes da família e as visitas (fase3-12, 29/10/2026), só leitura, de quem joga. Irmão é
  * quem guardou o jogo logado na MESMA conta da criança (`perfis_da_conta`), não é ela e vê o jogo
- * pela mesma decisão de acesso. Tudo obedece à permissão `visitasDeIrmaos` da conta. O serviço
+ * pela mesma decisão de acesso. Tudo obedece à permissão `visitasDeIrmaos` que vale para CADA
+ * criança (16/12/2026: a dela ou a da família): a visita pede o "sim" das duas, a que visita e a
+ * visitada; vale o "não" de qualquer uma (a regra mais protetora). O serviço
  * nunca sabe nomes: o BFF põe o nome de cada irmão. O quarto do irmão (29/10/2026) é o da
  * plataforma: vem do Members, só depois de todas as conferências da casa. Plano:
  * `docs/plans/2026-10-29-arquipelago-recordes-e-visitas.md`.
@@ -32,7 +34,11 @@ export class ServicoDasVisitas {
     private readonly deps: {
       familia: Pick<
         RepositorioDaFamilia,
-        'perfisDaConta' | 'outrosPerfisDaConta' | 'salvamentos' | 'lerPermissoes'
+        | 'perfisDaConta'
+        | 'outrosPerfisDaConta'
+        | 'salvamentos'
+        | 'lerPermissoes'
+        | 'lerPermissoesDasCriancas'
       >
       politica: PoliticaDeAcesso
       /** O quarto do irmão; sem o Members (dev), a casa vem com `quarto: null`. */
@@ -48,15 +54,21 @@ export class ServicoDasVisitas {
     this.exigirLiberado(jogador)
     const vazio: IrmaosDoJogador = { versao: VERSAO_DAS_VISITAS, situacao: 'ok', irmaos: [] }
     if (jogador.publico !== 'kids' || jogador.contaId === null) return vazio
-    if (!(await this.permitido(jogador.contaId)))
+    const outros = await this.deps.familia.outrosPerfisDaConta(
+      jogador.contaId,
+      jogador.id,
+      PERFIS_DA_FAMILIA_MAXIMO,
+    )
+    const permissoes = await permissoesEfetivas(this.deps.familia, jogador.contaId, [
+      jogador.id,
+      ...outros,
+    ])
+    if (!permissoes.get(jogador.id)?.visitasDeIrmaos)
       return { versao: VERSAO_DAS_VISITAS, situacao: 'desligado', irmaos: [] }
-    const ids = (
-      await this.deps.familia.outrosPerfisDaConta(
-        jogador.contaId,
-        jogador.id,
-        PERFIS_DA_FAMILIA_MAXIMO,
-      )
-    ).filter((id) => this.veOJogo(jogador, id))
+    // O irmão que não pode receber visita some da lista (não aparece como "desligado").
+    const ids = outros.filter(
+      (id) => permissoes.get(id)?.visitasDeIrmaos === true && this.veOJogo(jogador, id),
+    )
     if (ids.length === 0) return vazio
     const salvos = await this.deps.familia.salvamentos(ids)
     const irmaos = ids.flatMap((id): IrmaoDoJogador[] => {
@@ -101,9 +113,17 @@ export class ServicoDasVisitas {
     this.exigirLiberado(jogador)
     if (jogador.publico !== 'kids' || jogador.contaId === null || perfilId === jogador.id)
       throw new IrmaoNaoEncontradoError()
-    if (!(await this.permitido(jogador.contaId))) throw new VisitasDesligadasError()
+    const permissoes = await permissoesEfetivas(this.deps.familia, jogador.contaId, [
+      jogador.id,
+      perfilId,
+    ])
+    if (!permissoes.get(jogador.id)?.visitasDeIrmaos) throw new VisitasDesligadasError()
     const daConta = await this.deps.familia.perfisDaConta(jogador.contaId, [perfilId])
-    if (!daConta.includes(perfilId) || !this.veOJogo(jogador, perfilId))
+    if (
+      !daConta.includes(perfilId) ||
+      !this.veOJogo(jogador, perfilId) ||
+      !permissoes.get(perfilId)?.visitasDeIrmaos
+    )
       throw new IrmaoNaoEncontradoError()
   }
 
@@ -120,11 +140,6 @@ export class ServicoDasVisitas {
       })
       return null
     }
-  }
-
-  private async permitido(contaId: string): Promise<boolean> {
-    const p = (await this.deps.familia.lerPermissoes(contaId)) ?? PERMISSOES_PADRAO
-    return p.visitasDeIrmaos
   }
 
   /** O irmão vê o jogo pela mesma decisão de quando ele abre (a família tem o papel da conta). */

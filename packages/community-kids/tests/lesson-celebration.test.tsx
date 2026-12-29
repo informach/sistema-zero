@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
+import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-ui/celebration'
 import { act, render, screen } from '@testing-library/react'
-import { LessonCelebration } from '../src/components/kids/lesson-celebration'
 
 test('completion keeps the server progress on a retry instead of adding another lesson', async () => {
   const progress = { completedLessons: 1, totalLessons: 2, percent: 50, lastCompletedAt: null }
@@ -38,6 +38,7 @@ test('finishing mandatory lessons points to publication without claiming a rank 
   expect(
     screen.getByRole('link', { name: 'Conferir publicação do projeto' }).getAttribute('href'),
   ).toBe('/cursos/jogo#publicar')
-  expect(screen.getByText(/Confira a publicação do projeto/)).toBeTruthy()
+  expect(screen.getByText(/Publique o projeto no Mural/)).toBeTruthy()
+  expect(screen.queryByText(/jornada/i)).toBeNull()
   expect(screen.queryByText(/nível desbloqueado/i)).toBeNull()
 })

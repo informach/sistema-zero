@@ -1,0 +1,220 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-26-poligonos",
+  "title": "Lados, cantos e decomposições de polígonos",
+  "blocks": [
+    {
+      "key": "video-26-ideia",
+      "plannedVideo": "Título: Triângulos a partir de um canto\n\nFala integral e direção visual no roteiro 26-poligonos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-26-aplicar",
+      "plannedVideo": "Título: A tabela e o porquê\n\nFala integral e direção visual no roteiro 26-poligonos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de um canto, as diagonais cortam o polígono em triângulos, e cada triângulo soma cento e oitenta graus.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é a soma dos ângulos de um polígono de 8 lados? Do canto amarelo, trace as diagonais.",
+                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 1,
+                  "lados": 8,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "De um canto do polígono de 8 lados saem quantos triângulos?",
+                    "opcoes": ["8", "6", "5"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 6 triângulos?",
+                    "itens": [
+                      "As diagonais de um canto pulam os 2 vizinhos: 8 − 2 = 6.",
+                      "Cada lado faz um triângulo.",
+                      "Porque 1080 ÷ 180 = 6."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 são as diagonais. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados."
+                    },
+                    {
+                      "certo": 1080,
+                      "erros": [
+                        {
+                          "valor": 1440,
+                          "fala": "1440 usa os 8 lados. Use os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Confira: cada triângulo vale 180°."
+                    }
+                  ],
+                  "explanation": "Isso! 6 triângulos de 180°: 6 × 180 = 1080°.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 6 triângulos de 180°: 6 × 180 = 1080°.",
+                      "Os dois lados do canto ficam no mesmo triângulo: são 6.",
+                      "Isso usa a resposta para achar a resposta. Conte as diagonais."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os dois lados que encostam no canto não ganham triângulo próprio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora um polígono de 12 lados. Trace as diagonais do canto amarelo.",
+                "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 2,
+                  "lados": 12,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Com 12 lados, a soma fica menor, igual ou maior que 1080?",
+                    "opcoes": ["Menor", "Igual", "Maior"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 1800?",
+                    "itens": [
+                      "Cada ângulo vale 180°.",
+                      "4 lados a mais: 1080 + 4.",
+                      "12 lados dão 10 triângulos: 10 × 180 = 1800."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 1800,
+                      "erros": [
+                        {
+                          "valor": 2160,
+                          "fala": "12 × 180 conta um por lado. Conte os triângulos pintados."
+                        },
+                        {
+                          "valor": 1440,
+                          "fala": "1440 é para 10 lados."
+                        },
+                        {
+                          "valor": 1620,
+                          "fala": "9 são as diagonais. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados. Cada um tem 180°."
+                    }
+                  ],
+                  "explanation": "Isso! 10 triângulos de 180°: 1800°.",
+                  "previsao": 2,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "180° é a soma de um triângulo, não um ângulo do polígono.",
+                      "Cada lado a mais põe um triângulo: 180°, não 1.",
+                      "Isso! 10 triângulos de 180°: 1800°."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Triângulos a partir de um canto",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A tabela e o porquê",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

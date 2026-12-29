@@ -11,6 +11,7 @@ import {
   type PintaWorkshopAsset,
 } from '../core/assetMemory'
 import { COPY } from '../core/copy'
+import { cleanDrawingTitle, drawingTitleField, fileNameOfTitle } from '../core/freeName'
 import { type PintaResourceObservation, pintaLocalRevisionOf } from '../core/localAssetOrigin'
 import { embeddedTilesetOf } from '../core/mapResourceVersions'
 import { createAsset, type NewAssetInput } from '../core/newAsset'
@@ -86,18 +87,24 @@ export interface PintaGalleryState {
   lastStyle: PintaAssetStyle
 
   load(): Promise<void>
-  /** Cria e persiste; devolve o asset novo ou null (nome inválido/duplicado/cota). */
-  create(input: NewAssetInput): Promise<PintaAsset | null>
+  /** Cria e persiste. Nomes gerados pela galeria ganham sufixo em caso de colisão. */
+  create(
+    input: NewAssetInput,
+    options?: { autoName?: boolean; title?: string },
+  ): Promise<PintaAsset | null>
   /**
    * Cria um cenário grande (mapa por regiões, nativo 8) que só ocupa espaço onde a criança pinta.
    * Só um armazenamento da oficina (`workshopReader`) guarda esse formato; os outros recusam.
    */
-  createRegionMap(input: {
-    name: string
-    tilesetId: string
-    projectRef?: PintaProjectRef
-    projection?: 'isometric' | 'hexagonal'
-  }): Promise<PintaWorkshopAsset | null>
+  createRegionMap(
+    input: {
+      name: string
+      tilesetId: string
+      projectRef?: PintaProjectRef
+      projection?: 'isometric' | 'hexagonal'
+    },
+    options?: { autoName?: boolean },
+  ): Promise<PintaWorkshopAsset | null>
   /**
    * Cria a partir de um MODELO PRONTO: pode gerar VÁRIOS assets (um mapa vem com
    * o tileset). O principal recebe o nome escolhido; companheiros ganham sufixo
@@ -106,6 +113,8 @@ export interface PintaGalleryState {
   createFromTemplate(input: {
     templateId: string
     name: string
+    /** O nome livre da criança (Explorador, `core/freeName.ts`). */
+    title?: string
     projectRef?: PintaProjectRef
   }): Promise<PintaAsset | null>
   /**
@@ -114,7 +123,10 @@ export interface PintaGalleryState {
    */
   createPrepared(asset: PintaAsset): Promise<PintaAsset | null>
   rename(id: string, name: string): Promise<boolean>
-  duplicate(id: string): Promise<PintaWorkshopAsset | null>
+  /** O nome livre: o do arquivo sai dele, com número quando já existe. */
+  retitle(id: string, title: string): Promise<boolean>
+  /** Com `title`, a cópia nasce com esse nome livre. */
+  duplicate(id: string, title?: string): Promise<PintaWorkshopAsset | null>
   remove(id: string): Promise<boolean>
   /** Absorve um asset atualizado pelo editor (autosave) sem reler o disco. */
   absorb(asset: PintaWorkshopAsset): void
@@ -182,6 +194,19 @@ export function createGalleryStore(
     return new Set(
       [...assets, ...regionCards].filter(({ id }) => id !== except).map(({ name }) => name),
     )
+  }
+  // A sugestão da tela pode ter sido ocupada enquanto a criação aguardava na fila.
+  function creationName(raw: string, autoName: boolean): string | null {
+    const base = normalizeAssetName(raw)
+    if (!base) {
+      store.setState({ mutateError: COPY.newAsset.nameInvalid })
+      return null
+    }
+    const taken = names()
+    if (autoName) return uniqueName(base, taken)
+    if (!taken.has(base)) return base
+    store.setState({ mutateError: COPY.newAsset.nameTaken })
+    return null
   }
   async function displayedAsset(id: string): Promise<PintaWorkshopAsset | null> {
     const { assets, regionCards } = store.getState()
@@ -272,17 +297,10 @@ export function createGalleryStore(
       }
     },
 
-    async create(input) {
-      const name = normalizeAssetName(input.name)
-      if (!name) {
-        set({ mutateError: COPY.newAsset.nameInvalid })
-        return null
-      }
-      if (names().has(name)) {
-        set({ mutateError: COPY.newAsset.nameTaken })
-        return null
-      }
-      const asset = createAsset(input, name)
+    async create(input, { autoName = false, title } = {}) {
+      const name = creationName(input.name, autoName)
+      if (!name) return null
+      const asset = { ...createAsset(input, name), ...drawingTitleField(title, name) }
       try {
         await persistOne(asset)
         set((state) => ({
@@ -297,16 +315,9 @@ export function createGalleryStore(
       }
     },
 
-    async createRegionMap(input) {
-      const name = normalizeAssetName(input.name)
-      if (!name) {
-        set({ mutateError: COPY.newAsset.nameInvalid })
-        return null
-      }
-      if (names().has(name)) {
-        set({ mutateError: COPY.newAsset.nameTaken })
-        return null
-      }
+    async createRegionMap(input, { autoName = false } = {}) {
+      const name = creationName(input.name, autoName)
+      if (!name) return null
       const sheet = get().assets.find((asset) => asset.id === input.tilesetId)
       const asset = persistence.workshopReader
         ? input.projection && sheet && isTilesetKind(sheet)
@@ -330,14 +341,9 @@ export function createGalleryStore(
     },
 
     async createPrepared(prepared) {
-      const base = normalizeAssetName(prepared.name)
-      // Nome já usado por outro desenho: entra com sufixo (`molde-geladeira-2`), como o import.
-      const name = base ? uniqueName(base, names()) : null
-      if (!name) {
-        set({ mutateError: base ? COPY.newAsset.nameTaken : COPY.newAsset.nameInvalid })
-        return null
-      }
-      const asset = { ...prepared, name }
+      const name = creationName(prepared.name, true)
+      if (!name) return null
+      const asset = { ...prepared, name, ...drawingTitleField(prepared.title, name) }
       try {
         await persistOne(asset)
         set((state) => ({ assets: upsertSorted(state.assets, asset), mutateError: null }))
@@ -370,12 +376,13 @@ export function createGalleryStore(
         if (!asset) continue
         const desired = i === built.primaryIndex ? chosen : asset.name
         const name = uniqueName(desired, taken)
-        if (!name) {
-          set({ mutateError: COPY.newAsset.nameTaken })
-          return null
-        }
         taken.add(name)
-        prepared.push(projectRef ? { ...asset, name, projectRef } : { ...asset, name })
+        prepared.push({
+          ...asset,
+          name,
+          ...(i === built.primaryIndex ? drawingTitleField(input.title, name) : {}),
+          ...(projectRef ? { projectRef } : {}),
+        })
       }
       const primary = prepared[built.primaryIndex]
       if (!primary) {
@@ -428,17 +435,45 @@ export function createGalleryStore(
       }
     },
 
-    async duplicate(id) {
+    async retitle(id, title) {
+      const limpo = cleanDrawingTitle(title)
+      if (!limpo) {
+        set({ mutateError: COPY.newAsset.nameInvalid })
+        return false
+      }
+      try {
+        const asset = await displayedAsset(id)
+        if (!asset) return false
+        const name = uniqueName(fileNameOfTitle(limpo), names(id))
+        const { title: _antigo, ...resto } = asset
+        const renamed = {
+          ...resto,
+          name,
+          ...drawingTitleField(limpo, name),
+          updatedAt: Date.now(),
+        } as PintaWorkshopAsset
+        await persistOne(renamed)
+        set((state) => ({
+          assets: upsertSorted(state.assets, renamed),
+          regionCards: state.regionCards.filter((card) => card.id !== id),
+          mutateError: null,
+        }))
+        return true
+      } catch (error) {
+        set({ mutateError: persistenceErrorMessage(error) })
+        return false
+      }
+    },
+
+    async duplicate(id, title) {
       const { assets } = get()
       try {
         const asset = await displayedAsset(id)
         if (!asset) return null
-        const name = uniqueName(asset.name, names())
-        if (!name) {
-          set({ mutateError: COPY.newAsset.nameTaken })
-          return null
-        }
+        const livre = cleanDrawingTitle(title)
+        const name = uniqueName(livre ? fileNameOfTitle(livre) : asset.name, names())
         let copy: PintaWorkshopAsset = cloneWithNewIds(pintaWorkshopBody(asset), name)
+        if (livre) copy = { ...copy, ...drawingTitleField(livre, name) }
         const originalBook = copiedBook(asset)
         if (originalBook) {
           const { rebindCopiedAutomapBook } = await import('../tiles/automapping/native')
@@ -633,10 +668,14 @@ export function createGalleryStore(
   const actions = store.getState()
   store.setState({
     load: () => enqueueMutation(actions.load),
-    create: (input) => enqueueMutation(() => actions.create(input)),
+    create: (input, options) => enqueueMutation(() => actions.create(input, options)),
+    createPrepared: (asset) => enqueueMutation(() => actions.createPrepared(asset)),
+    createRegionMap: (input, options) =>
+      enqueueMutation(() => actions.createRegionMap(input, options)),
     createFromTemplate: (input) => enqueueMutation(() => actions.createFromTemplate(input)),
     rename: (id, name) => enqueueMutation(() => actions.rename(id, name)),
-    duplicate: (id) => enqueueMutation(() => actions.duplicate(id)),
+    retitle: (id, title) => enqueueMutation(() => actions.retitle(id, title)),
+    duplicate: (id, title) => enqueueMutation(() => actions.duplicate(id, title)),
     remove: (id) => enqueueMutation(() => actions.remove(id)),
     importAssets: (assets, options) => enqueueMutation(() => actions.importAssets(assets, options)),
   })

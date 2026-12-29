@@ -22,7 +22,7 @@ export function FontSizeControls({ defaultSize = 13 }: { defaultSize?: number })
         disabled={codeFontSize <= CODE_FONT_SIZE_MIN}
         aria-label={t('editor.fontSize.decrease')}
         title={t('editor.fontSize.decrease')}
-        className="sz-touch-target rounded px-2.5 py-1.5 font-semibold leading-none text-sz-fg hover:bg-sz-bg disabled:cursor-not-allowed disabled:opacity-40"
+        className="sz-code-btn sz-touch-target rounded px-2.5 py-1.5 font-semibold leading-none text-sz-fg hover:bg-sz-bg disabled:cursor-not-allowed disabled:opacity-40"
       >
         A−
       </button>
@@ -31,7 +31,7 @@ export function FontSizeControls({ defaultSize = 13 }: { defaultSize?: number })
         style={{ touchAction: 'manipulation' }}
         onClick={() => void setSize(defaultSize)}
         title={t('editor.fontSize.reset')}
-        className="sz-touch-target min-w-[2.25rem] rounded px-1.5 py-1.5 text-center tabular-nums leading-none text-sz-fg-soft hover:bg-sz-bg hover:text-sz-fg"
+        className="sz-code-btn sz-touch-target min-w-[2.25rem] rounded px-1.5 py-1.5 text-center tabular-nums leading-none text-sz-fg-soft hover:bg-sz-bg hover:text-sz-fg"
       >
         {codeFontSize}
       </button>
@@ -42,7 +42,7 @@ export function FontSizeControls({ defaultSize = 13 }: { defaultSize?: number })
         disabled={codeFontSize >= CODE_FONT_SIZE_MAX}
         aria-label={t('editor.fontSize.increase')}
         title={t('editor.fontSize.increase')}
-        className="sz-touch-target rounded px-2.5 py-1.5 font-semibold leading-none text-sz-fg hover:bg-sz-bg disabled:cursor-not-allowed disabled:opacity-40"
+        className="sz-code-btn sz-touch-target rounded px-2.5 py-1.5 font-semibold leading-none text-sz-fg hover:bg-sz-bg disabled:cursor-not-allowed disabled:opacity-40"
       >
         A+
       </button>

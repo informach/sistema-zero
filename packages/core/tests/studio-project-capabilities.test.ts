@@ -58,6 +58,38 @@ beforeAll(async () => {
 })
 
 describe('shared capability resolution', () => {
+  test('an approved release and grants cannot authorize two primary extensions', async () => {
+    const release = await createStudioRuntimeRelease({
+      ...base.release.manifest,
+      extensions: [
+        { id: 'python-turtle', versions: ['1.0.0'] },
+        { id: 'python-pygame', versions: ['1.0.0'] },
+      ],
+    })
+    const project = {
+      ...base.project,
+      runtime: { ...base.project.runtime, manifestSha256: release.manifestSha256 },
+      installedExtensions: [
+        { id: 'python-turtle', version: '1.0.0' },
+        { id: 'python-pygame', version: '1.0.0' },
+      ],
+    }
+    const before = structuredClone(project)
+    const result = resolveStudioProjectCapabilities({
+      ...base,
+      project,
+      release,
+      profile: {
+        ...base.profile,
+        releases: [{ id: release.releaseId, manifestSha256: release.manifestSha256 }],
+      },
+      grantedExtensionIds: ['python-turtle', 'python-pygame'],
+    })
+    expect(result.valid).toBe(false)
+    expect(result.operations.every((operation) => operation.state === 'unavailable')).toBe(true)
+    expect(result.issues.some((issue) => issue.code === 'COMPOSITION_CONFLICT')).toBe(true)
+    expect(project).toEqual(before)
+  })
   test('Python core does not install Turtle; classic and Pro have distinct modes', () => {
     const classic = resolveStudioProjectCapabilities(base)
     expect(classic.valid).toBe(true)

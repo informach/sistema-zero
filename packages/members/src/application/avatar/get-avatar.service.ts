@@ -12,7 +12,7 @@ import type { AvatarStateView } from '../mappers/views'
 export class GetAvatarService {
   constructor(
     private readonly avatar: AvatarRepository,
-    private readonly coins: GamificationRepository,
+    private readonly coins: Pick<GamificationRepository, 'getBalance'>,
   ) {}
 
   async execute(

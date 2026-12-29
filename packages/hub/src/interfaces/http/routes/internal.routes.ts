@@ -1,14 +1,7 @@
 import { PayloadTooLargeError } from '@sistemazero/core/http'
-import { Elysia } from 'elysia'
+import { Elysia, t } from 'elysia'
 import type { ShowcaseService } from '../../../application/showcase/showcase.service'
-import { ValidationError } from '../../../domain/shared/errors'
-import {
-  ActivityByAuthorsBody,
-  AdultCommunityAccessBody,
-  PlayCheckBody,
-  ShowcaseByAuthorBody,
-  ShowcaseByAuthorsBody,
-} from '../dtos'
+import { AdultCommunityAccessBody, PlayCheckBody, ShowcaseByAuthorBody } from '../dtos'
 import { getRawBody, isOversizeBody } from '../raw-body'
 import { assertWebhookSignature } from '../webhook-auth'
 
@@ -18,21 +11,8 @@ export interface InternalRoutesDeps {
   toleranceSeconds: number
 }
 
-/** Janela máxima da consulta (report é semanal; um range gigante seria abuso). */
-const MAX_WINDOW_MS = 45 * 86_400_000
-
-function parseIsoDate(raw: string, field: string): Date {
-  const d = new Date(raw)
-  if (Number.isNaN(d.getTime())) throw new ValidationError(`${field} inválido (ISO-8601)`)
-  return d
-}
-
-/**
- * Rotas S2S DIRETAS members→hub, autenticadas por HMAC sobre o corpo BRUTO
- * (`GATEWAY_HMAC_SECRET`, mesmo canônico dos webhooks — o members já assina com
- * ele). ⚠️ `showcase-by-authors` NUNCA é exposta no gateway: devolve os playIds
- * dos filhos de uma conta — na borda vazaria jogos entre famílias. O members é
- * quem garante que os `authorIds` pedidos são os perfis da conta do report.
+/** Existing HMAC transport for public singular showcase, play validation and adult availability.
+ * Private reports use subject-report.routes.ts with current per-subject authority; bare aggregates retired.
  */
 export function internalRoutes(deps: InternalRoutesDeps) {
   const verify = ({
@@ -57,32 +37,26 @@ export function internalRoutes(deps: InternalRoutesDeps) {
   return new Elysia({ prefix: '/hub/internal' })
     .onTransform(verify)
     .post(
+      '/public-portfolio',
+      ({ body }) => deps.showcase.publicPortfolio(body.authorId, body.cursor),
+      {
+        body: t.Object({
+          authorId: t.String({ format: 'uuid' }),
+          cursor: t.Optional(t.String({ minLength: 1, maxLength: 1024 })),
+        }),
+      },
+    )
+    .post(
       '/adult-community-access',
       async ({ body }) => ({
         audience: 'adult' as const,
-        available: await deps.showcase.adultCommunityAvailable(body.userId, body.accountId),
+        available: await deps.showcase.adultCommunityAvailable(
+          body.userId,
+          body.accountId,
+          body.learningActor,
+        ),
       }),
       { body: AdultCommunityAccessBody },
-    )
-    .post(
-      '/showcase-by-authors',
-      async ({ body }) => {
-        const from = parseIsoDate(body.from, 'from')
-        const to = parseIsoDate(body.to, 'to')
-        if (to.getTime() <= from.getTime() || to.getTime() - from.getTime() > MAX_WINDOW_MS) {
-          throw new ValidationError('janela inválida')
-        }
-        const items = await deps.showcase.showcaseByAuthors(body.authorIds, from, to)
-        return {
-          items: items.map((i) => ({
-            authorId: i.authorId,
-            title: i.title,
-            playId: i.playId,
-            createdAt: i.createdAt.toISOString(),
-          })),
-        }
-      },
-      { body: ShowcaseByAuthorsBody },
     )
     .post(
       // Perfil público kids — TODOS os jogos de vitrine de UM autor (perfil), com CAPA
@@ -107,6 +81,16 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       },
       { body: ShowcaseByAuthorBody },
     )
+    .post('/family-withdraw', ({ body }) => deps.showcase.retirarPelaFamilia(body), {
+      body: t.Object(
+        {
+          profileId: t.String({ format: 'uuid' }),
+          playId: t.String({ format: 'uuid' }),
+          validUntil: t.String({ format: 'date-time' }),
+        },
+        { additionalProperties: false },
+      ),
+    })
     .post(
       // Validação do REMIX (members→hub S2S): o marco `studio_remix` do members só é
       // gravado p/ um playId REAL e visível — sem isto, POST direto com uuid aleatório
@@ -118,33 +102,12 @@ export function internalRoutes(deps: InternalRoutesDeps) {
         return {
           visible: res.visible,
           authorId: res.visible ? res.authorId : null,
+          // MP-26: a conta do autor (a regra de hospedagem do Members). Post antigo sem a conta
+          // guardada: `null`, e o Members trata o dono como não comprovado.
+          authorAccountId: res.visible ? res.authorAccountId : null,
           ...(body.audience === 'adult' ? { audience: 'adult' as const } : {}),
         }
       },
       { body: PlayCheckBody },
-    )
-    .post(
-      // "Uso por ferramenta" do admin (members→hub S2S): participação agregada por
-      // autor (perfil) no Clube (tópicos/comentários APROVADOS — mesma régua do XP;
-      // comentário em post de VITRINE não conta como Clube) e no Mural (vitrines
-      // visíveis + plays). Como as irmãs, NUNCA vai ao gateway: agrega atividade de
-      // QUALQUER perfil — o members é quem restringe aos perfis da conta consultada.
-      // TODO authorId pedido volta no array (sem atividade → zeros/nulls).
-      '/activity-by-authors',
-      async ({ body }) => {
-        const items = await deps.showcase.activityByAuthors(body.authorIds)
-        return {
-          items: items.map((i) => ({
-            authorId: i.authorId,
-            clubThreads: i.clubThreads,
-            clubComments: i.clubComments,
-            lastClubActivityAt: i.lastClubActivityAt ? i.lastClubActivityAt.toISOString() : null,
-            showcasePublished: i.showcasePublished,
-            showcasePlays: i.showcasePlays,
-            lastShowcaseAt: i.lastShowcaseAt ? i.lastShowcaseAt.toISOString() : null,
-          })),
-        }
-      },
-      { body: ActivityByAuthorsBody },
     )
 }

@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-7",
+  "title": "Dados sob medida",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "O grupo de caminhada do bairro abriu inscrições numa planilha que pede nome, telefone, endereço, número do documento e os remédios de cada pessoa, sem dizer para quê, com o link aberto no grupo de mensagens. Para avisar o horário, basta um contato; o documento não serve para essa tarefa. A LGPD, a Lei Geral de Proteção de Dados, pede que cada dado tenha uma finalidade e que se colete só o necessário. Remédio é dado de saúde, um dado sensível, que pede ainda mais cuidado. Proteger também é decidir quem pode ver a planilha. A Débora recebe a mensagem de um número novo, de alguém que diz ser o sobrinho dela e pede um Pix urgente, com a foto dele no perfil. A pressa é parte do golpe: quem pede quer uma decisão antes da conferência, e uma foto de perfil qualquer pessoa copia. O seguro é conferir por um canal conhecido antes da mensagem, como o número antigo do sobrinho ou outra pessoa da família, e, se for golpe, avisar o banco pelo aplicativo oficial."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A LGPD pede que cada dado tenha uma finalidade e que se colete só o necessário para ela; dados de saúde pedem ainda mais cuidado. Na planilha da caminhada, o documento não ajudava a avisar o horário, e o link aberto deixava qualquer um ver.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a ficha de presença e diga quem pode consultá-la.",
+                "hints": [
+                  "Para conferir a entrada, o que a recepção precisa saber de cada pessoa?",
+                  "Quem precisa ver a lista para conferir a entrada?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "minimo",
+                  "historia": "O grupo de caminhada do bairro abriu inscrições numa planilha online. Os campos pedem nome, telefone, endereço, número do documento e os remédios que a pessoa usa, sem dizer para quê. E o link circula no grupo de mensagens, aberto para qualquer um ver. Para avisar o horário da caminhada, o número do documento ajuda em quê? Pense e responda. Em nada. Para avisar, basta um jeito de contato. A Lei Geral de Proteção de Dados, a LGPD, pede isto: que cada dado tenha uma finalidade, e que se colete só o necessário para ela. Remédio é dado de saúde, um dado sensível, que exige ainda mais cuidado. E proteger também é decidir quem consegue ver. Quem precisa ver essa planilha, e quem não precisa? Guarde essa ideia, porque daqui a pouco é você quem vai montar a ficha de presença da oficina.",
+                  "titulo": "Cada dado com uma finalidade",
+                  "quadro": "A senha é o número do pedido. A recepção confere o turno na entrada.",
+                  "grupos": [
+                    {
+                      "nome": "Ficha",
+                      "opcoes": ["Senha e turno", "Senha, documento e saúde"]
+                    },
+                    {
+                      "nome": "Acesso",
+                      "opcoes": ["Link público", "Recepção autorizada"]
+                    }
+                  ],
+                  "exemplo": [1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "minimo",
+                  "planos": [[0, 1]],
+                  "ajuste": "Para que a recepção usaria o documento e a saúde na entrada?",
+                  "tente": "A ficha está certa. Com o acesso que você escolheu, quem mais consegue ver a lista?",
+                  "explanation": "A recepção usa apenas a senha e o turno. A consulta fica restrita à equipe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Num pedido com pressa, confira por um canal que você já conhecia antes da mensagem, como o número antigo do sobrinho da Débora, e nunca pela própria conversa. Uma foto de perfil não prova quem está do outro lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Responda a um pedido de código que chegou sem você pedir.",
+                "hints": [
+                  "Quem precisa conhecer esse código para você entrar na sua conta?",
+                  "Como você chegaria ao suporte se essa mensagem nunca tivesse chegado?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "apoio",
+                  "historia": "A Débora recebe uma mensagem de um número novo, que diz ser o sobrinho dela: troquei de número e preciso de um Pix urgente. Vem com a foto dele e o jeito dele de escrever. “Tem a foto do meu sobrinho, então posso fazer o Pix agora?” A pressa é parte do golpe: quem pede quer que você decida antes de conferir. Uma foto de perfil prova quem está do outro lado? Pense e responda. Não prova. Qualquer pessoa copia uma foto. O seguro é conferir por um canal que você já conhecia antes da mensagem: ligar para o número antigo dele ou para alguém da família. Se for golpe, avise o banco pelo aplicativo oficial. Por que conferir na própria conversa não serve, e ligar para o número antigo, sim? Agora é a sua vez: monte a ficha de presença da oficina e, depois, responda a uma mensagem que pede um código.",
+                  "titulo": "Um pedido com pressa",
+                  "quadro": "O contato não foi solicitado. A mensagem pede um código temporário e oferece um link. O aplicativo oficial tem uma área de ajuda.",
+                  "grupos": [
+                    {
+                      "nome": "Código",
+                      "opcoes": ["Compartilhar", "Manter em sigilo"]
+                    },
+                    {
+                      "nome": "Contato",
+                      "opcoes": ["Encerrar e abrir ajuda no aplicativo", "Seguir o link recebido"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "apoio",
+                  "planos": [[1, 0]],
+                  "ajuste": "Com o código na mão, o que essa pessoa consegue fazer na sua conta?",
+                  "tente": "O código ficou com você, bom começo. O link da mensagem veio de quem?",
+                  "explanation": "O código continua privado. A equipe pode avaliar o relato pelo canal oficial."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com turmas de 5 a 10 anos, quando aparecer uma ficha ou um cadastro, peça que a turma pergunte, campo por campo, para que aquele dado serve. O erro comum é preencher tudo o que aparece, até o nome inteiro e o endereço. Use sempre dados inventados, também na sua demonstração, e deixe que as crianças risquem o que não tem finalidade. A evidência é a criança que faz a pergunta sozinha diante de uma ficha nova. No terceiro ano, isso trabalha a EF03CO09: o impacto de compartilhar informações pessoais e dos colegas.\n\nCom turmas de 11 a 17 anos, ensaie a resposta a um pedido com pressa com uma mensagem inventada, nunca com uma conversa real da turma. O erro comum é confiar no que a mensagem mostra, como um nome, uma foto ou um brasão. Pergunte por onde dá para conferir sem depender de quem mandou. A evidência é o estudante que escolhe um canal que já conhecia antes da mensagem. No oitavo ano, isso trabalha a EF08CO10: segurança e privacidade nos ambientes virtuais."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Dados sob medida",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Para cada campo: quem precisa ler, para quê e até quando?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de primeiro ano do Ensino Médio, uma equipe cria o formulário de inscrição da feira de profissões e quer testá-lo com o documento e a foto dos colegas, para parecer de verdade.\",\"scene\":\"\",\"items\":[[\"Pedir dados inventados e uma justificativa para cada campo.\",\"A equipe testa o formulário do mesmo jeito e tira dois campos que não tinham finalidade.\",\"\"],[\"Aceitar só os documentos de quem se oferecer.\",\"Documentos pessoais circulam sem que o teste precise deles.\",\"\"],[\"Manter a coleta e esconder só os nomes.\",\"Os outros campos ainda identificam os colegas.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Que entrega mostra que a equipe aprendeu a pensar a finalidade de cada dado?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "O formulário pronto, com todos os campos preenchidos."
+            },
+            {
+              "id": "b",
+              "label": "A lista dos colegas que autorizaram o uso."
+            },
+            {
+              "id": "c",
+              "label": "Cada campo com quem vai ler e por quanto tempo fica guardado."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Justificar cada campo pela finalidade, por quem lê e pelo prazo é o que se espera de quem coleta dados com cuidado."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, deem cartões de campos inventados, como apelido, cor preferida, endereço e foto, e peçam que a turma separe o que um jogo precisa saber. Com os maiores, cada dupla descarta dois campos de uma ficha fictícia e explica quem ainda precisa ler os outros.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Só os dados necessários",
+      "objective": "Limitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Dados sob medida",
+      "objective": "Com os menores, deem cartões de campos inventados, como apelido, cor preferida, endereço e foto, e peçam que a turma separe o que um jogo precisa saber. Com os maiores, cada dupla descarta dois campos de uma ficha fictícia e explica quem ainda precisa ler os outros.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

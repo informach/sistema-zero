@@ -1,0 +1,1 @@
+[engaging, conversational voice] Em A, as distâncias são 1, 0 e 1, com soma dos quadrados 2. Em B, são 3, 0 e 3, com soma 18. B é mais espalhada, mesmo com a mesma média. O desvio-padrão usa essa ideia.

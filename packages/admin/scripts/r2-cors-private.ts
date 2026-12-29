@@ -14,7 +14,9 @@
 //
 //   Este script ESTENDE a `community-direct-download` p/ os DOIS apps × dev/staging/prod
 //   (mantém métodos/headers como SUPERCONJUNTO — zero regressão no fluxo adulto que já
-//   funciona) e PRESERVA a `admin-direct-upload`. `PutBucketCors` SUBSTITUI a config
+//   funciona) e PRESERVA a `admin-direct-upload`, só acrescentando a ela o cabeçalho
+//   `x-amz-checksum-sha256` (P1-10: o PUT do material das bibliotecas prende o SHA-256 do corpo
+//   na assinatura; sem o cabeçalho liberado, o preflight do navegador barra o envio). `PutBucketCors` SUBSTITUI a config
 //   inteira → faz GET, MESCLA e PUTa. IDEMPOTENTE (re-rodar converge p/ o mesmo estado).
 //
 // USO (bun carrega o .env do cwd — rode de dentro de packages/admin):
@@ -29,7 +31,7 @@ import {
   PutBucketCorsCommand,
   S3Client,
 } from '@aws-sdk/client-s3'
-import { STUDENT_APP_ORIGINS } from './student-app-origins'
+import { mergePrivateCorsRules, privateCorsRulesMatch } from './r2-cors-private-lib'
 
 const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_PRIVATE_BUCKET } = process.env
 // O MESMO token S3 acessa os 4 buckets — `--bucket=<nome>` mira outro (ex.: o privado de
@@ -51,50 +53,6 @@ const client = new S3Client({
   credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
 })
 
-// ID da regra de download dos apps de aluno (já existia só com o community adulto).
-const DOWNLOAD_RULE_ID = 'community-direct-download'
-
-// Origens dos apps de ALUNO que LEEM o bucket privado via fetch (livro 3D do e-book +
-// download de anexo). A lista é compartilhada com o `r2-cors-public.ts`.
-
-// Regra canônica de download: GET/HEAD nas origens dos apps de aluno. ExposeHeaders =
-// SUPERCONJUNTO do que a regra adulta já expunha (Content-Disposition p/ o filename do
-// anexo baixado por fetch) + Content-Range/Accept-Ranges (futuro: pdf.js por faixas).
-const DOWNLOAD_RULE: CORSRule = {
-  ID: DOWNLOAD_RULE_ID,
-  AllowedOrigins: STUDENT_APP_ORIGINS,
-  AllowedMethods: ['GET', 'HEAD'],
-  AllowedHeaders: ['range', 'content-type'],
-  ExposeHeaders: [
-    'ETag',
-    'Content-Length',
-    'Content-Type',
-    'Content-Disposition',
-    'Content-Range',
-    'Accept-Ranges',
-  ],
-  MaxAgeSeconds: 3600,
-}
-
-function subsetOf(a: string[] = [], whole: string[]): boolean {
-  const set = new Set(whole)
-  return a.every((x) => set.has(x))
-}
-
-// Uma regra é a "nossa" de download (versão antiga, a ser substituída pela canônica)
-// se casar o ID OU for SÓ GET/HEAD em origens ⊆ apps de aluno. NÃO casa a
-// `admin-direct-upload` (tem PUT) — ela é preservada intacta.
-function isOurRule(rule: CORSRule): boolean {
-  if (rule.ID === DOWNLOAD_RULE_ID) return true
-  const methods = [...(rule.AllowedMethods ?? [])].sort()
-  return (
-    methods.length === 2 &&
-    methods[0] === 'GET' &&
-    methods[1] === 'HEAD' &&
-    subsetOf(rule.AllowedOrigins, STUDENT_APP_ORIGINS)
-  )
-}
-
 async function readCurrentRules(): Promise<CORSRule[]> {
   try {
     const res = await client.send(new GetBucketCorsCommand({ Bucket: bucket }))
@@ -112,10 +70,9 @@ console.log(`bucket: ${bucket}`)
 console.log(`\n── CORS ATUAL (${current.length} regra(s)) ──`)
 console.log(JSON.stringify(current, null, 2))
 
-const preserved = current.filter((r) => !isOurRule(r))
-const merged = [...preserved, DOWNLOAD_RULE]
+const merged = mergePrivateCorsRules(current)
 console.log(
-  `\n── CORS PROPOSTO (${merged.length} regra(s): ${preserved.length} preservada(s) + 1 download dos apps de aluno) ──`,
+  `\n── CORS PROPOSTO (${merged.length} regra(s): ${merged.length - 1} preservada(s) + 1 download dos apps de aluno) ──`,
 )
 console.log(JSON.stringify(merged, null, 2))
 
@@ -132,7 +89,7 @@ await client.send(
 )
 console.log('\nPUT ok — relendo p/ confirmar…')
 const after = await readCurrentRules()
-const ok = after.some(isOurRule)
+const ok = privateCorsRulesMatch(after, merged)
 console.log(JSON.stringify(after, null, 2))
 console.log(
   ok ? '\n✅ regra dos apps de aluno presente no bucket' : '\n⚠️ regra NÃO encontrada após o PUT',

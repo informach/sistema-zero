@@ -174,13 +174,20 @@ test('reader refuses foreign URLs, options, relative aliases and duplicate reads
   }
 })
 
-test('owner retirement cancels its read and never transfers bytes that arrive later', async () => {
+test('owner retirement cancels its read, tells the reader nothing and never transfers late bytes', async () => {
   const { bytes, manifest } = await fixture(),
     channel = new MessageChannel(),
     owner = new AbortController()
   const entered = deferred<AbortSignal>(),
     deliver = deferred<Uint8Array<ArrayBuffer>>()
   let errors = 0
+  // Tudo o que o anfitrião manda ao leitor do Worker.
+  const posted: unknown[] = []
+  const post = channel.port1.postMessage.bind(channel.port1)
+  channel.port1.postMessage = ((message: unknown, transfer: Transferable[] = []) => {
+    posted.push(message)
+    post(message, transfer)
+  }) as typeof channel.port1.postMessage
   const broker = createPythonBootResourceBroker({
     port: channel.port1,
     manifest,
@@ -207,10 +214,18 @@ test('owner retirement cancels its read and never transfers bytes that arrive la
     const readSignal = await entered.promise
     owner.abort(new Error('Owner retired'))
     expect(readSignal.aborted).toBe(true)
-    expect(await pending).toContain('encerrado')
-    deliver.resolve(new Uint8Array(bytes))
     expect(broker.closed).toBe(true)
+    deliver.resolve(new Uint8Array(bytes))
+    await deliver.promise
+    await Bun.sleep(0)
+    // O dono descartou a execução (o quadro e o Worker saem com ela): nenhum `failed` rejeita as
+    // leituras que o carregador do Pyodide pediu em paralelo e talvez não espere, e os bytes que
+    // chegaram depois não vão.
+    expect(posted).toEqual([])
     expect(errors).toBe(0)
+    // O fim do Worker encerra a leitura pendente (aqui, o descarte do próprio leitor).
+    reader.dispose()
+    expect(await pending).toContain('encerrado')
   } finally {
     broker.dispose()
     reader.dispose()

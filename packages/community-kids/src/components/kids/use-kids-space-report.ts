@@ -1,57 +1,62 @@
 'use client'
 
-import { useCallback, useState } from 'react'
-import { toast } from 'sonner'
-import { type ApiError, apiSend } from '@/lib/api'
+import { useCallback, useRef, useState } from 'react'
+import { apiSend } from '@/lib/api'
+import type { AlvoNoHub, EstadoDoEspaco } from './convivio/tipos'
 
-type ReportTarget = {
-  target: 'threads' | 'comments'
-  id: string
-}
+type Alvo = { target: AlvoNoHub; id: string; operationId: string }
 
-/** Estado e comando da denúncia; mantém a moderação fora do orquestrador do espaço. */
-export function useKidsSpaceReport() {
-  const [target, setTarget] = useState<ReportTarget | null>(null)
-  const [reason, setReason] = useState('')
-  const [busy, setBusy] = useState(false)
+/**
+ * "Algo me incomodou": o relato vai para a equipe de proteção. O motivo chega pronto da janela, e o
+ * "Obrigado por avisar" e a falha aparecem nela mesma. Uma nova tentativa é o MESMO relato
+ * (`operationId` e motivo), para a equipe não receber dois.
+ */
+export function useKidsSpaceReport(): {
+  onReport: EstadoDoEspaco['discussion']['onReport']
+  report: EstadoDoEspaco['report']
+} {
+  const [alvo, setAlvo] = useState<Alvo | null>(null)
+  const [ocupado, setOcupado] = useState(false)
+  const [foi, setFoi] = useState(false)
+  const [falhou, setFalhou] = useState(false)
+  const enviado = useRef<{ operationId: string; reason: string } | null>(null)
 
-  const onReport = useCallback((kind: ReportTarget['target'], id: string) => {
-    setReason('')
-    setTarget({ target: kind, id })
+  const onReport = useCallback((target: AlvoNoHub, id: string) => {
+    enviado.current = null
+    setFoi(false)
+    setFalhou(false)
+    setAlvo({ target, id, operationId: crypto.randomUUID() })
   }, [])
 
-  async function submit() {
-    if (!target) return
-    const trimmedReason = reason.trim()
-    if (!trimmedReason) {
-      toast.error('Conta pra gente o que aconteceu. ✏️')
-      return
-    }
-    setBusy(true)
+  async function enviar(motivo: string) {
+    const reason = motivo.trim()
+    if (!alvo || ocupado || !reason) return
+    const relato = enviado.current ?? { operationId: alvo.operationId, reason }
+    enviado.current = relato
+    setOcupado(true)
+    setFalhou(false)
     try {
-      await apiSend(`/api/hub/${target.target}/${encodeURIComponent(target.id)}/report`, 'POST', {
-        reason: trimmedReason,
-      })
-      toast.success('Avisamos a equipe. Obrigado! 💙')
-      setTarget(null)
-    } catch (error) {
-      toast.error((error as ApiError).message ?? 'Não consegui avisar.')
+      await apiSend(`/api/hub/${alvo.target}/${encodeURIComponent(alvo.id)}/report`, 'POST', relato)
+      setFoi(true)
+    } catch {
+      setFalhou(true)
     } finally {
-      setBusy(false)
+      setOcupado(false)
     }
   }
 
   return {
     onReport,
     report: {
-      reportOpen: target !== null,
-      reportReason: reason,
-      reportBusy: busy,
-      onReportReasonChange: setReason,
-      onCloseReport: () => {
-        if (!busy) setTarget(null)
+      aberto: alvo !== null,
+      travado: enviado.current !== null,
+      ocupado,
+      foi,
+      falhou,
+      onFechar: () => {
+        if (!ocupado) setAlvo(null)
       },
-      onSubmitReport: submit,
+      onEnviar: (motivo) => void enviar(motivo),
     },
   }
 }

@@ -1,5 +1,12 @@
 import 'server-only'
-import { canonicalHmacMessage, parseKidsSessionClaim, signHmac } from '@sistemazero/core/security'
+import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
+import {
+  canonicalHmacMessage,
+  parseKidsSessionClaim,
+  parseRegularSessionId,
+  resolveSessionApp,
+  signHmac,
+} from '@sistemazero/core/security'
 import {
   createRemoteJWKSet,
   decodeJwt,
@@ -14,6 +21,7 @@ import { parseActClaim, parseProfileClaim } from '../lib/act'
 import { expireCookieOptions, type SessionCookieNames } from '../lib/cookies'
 import { getEnv, isProd } from '../lib/env'
 import { learnerIdentity } from '../lib/learner-identity'
+import { SessionUnavailableError } from '../lib/session-errors'
 import type { SessionUser } from '../lib/types'
 
 /** Par de tokens devolvido pelo @sistemazero/auth (via gateway). */
@@ -38,11 +46,7 @@ export type AccessVerdict =
   | { ok: true; user: SessionUser }
   | { ok: false; expired: boolean; unavailable?: boolean }
 
-export class SessionUnavailableError extends Error {
-  constructor() {
-    super('Não foi possível conferir a sessão agora. Tente novamente.')
-  }
-}
+export { SessionUnavailableError }
 
 /** Módulo de sessão de um app (ver `createSessionModule`). */
 export type SessionModule = ReturnType<typeof createSessionModule>
@@ -61,6 +65,15 @@ function remoteJwks(url: string): ReturnType<typeof createRemoteJWKSet> {
     store[JWKS_KEY] = jwks
   }
   return jwks
+}
+
+// A sonda usa a mesma instância de verificação das sessões, sem token,
+// cookies ou acesso a dados de uma conta. Não antecipa uma nova rotação.
+export async function preloadSessionKeys() {
+  const url = getEnv().JWT_JWKS_URL
+  if (!url) return
+  const keys = remoteJwks(url)
+  if (!keys.fresh) await keys.reload()
 }
 
 /**
@@ -94,6 +107,9 @@ function verifyOptions(): JWTVerifyOptions {
 }
 
 function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
+  // Revisão da 5.4: o token do convidado gratuito do Multiplayer (claim `guest`) só vale na borda,
+  // para o próprio perfil, o convite e a sala. Nunca vira sessão de app.
+  if (payload.guest !== undefined) return null
   const { sub, email, firstName, lastName, role, status } = payload
   if (typeof sub !== 'string' || typeof role !== 'string' || typeof status !== 'string') return null
   const user: SessionUser = {
@@ -111,11 +127,39 @@ function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
   // Sessão de PERFIL (kids): a claim `pfl` traz a conta + nome do perfil ativo.
   const pfl = parseProfileClaim(payload.pfl)
   if (pfl) user.activeProfile = pfl
+  // Vínculos com instituições (claim `inst`, lote 10): lista vazia sem a claim; entrada fora
+  // do formato sai (a régua do core, a mesma da borda).
+  user.institutions = parseInstitutionLinkClaims(payload.inst)
+  // O app da sessão (J4b): a régua do core decide pelo contexto do token e só então pela claim.
+  const app = resolveSessionApp({
+    claim: payload.app,
+    kids: payload.kids !== undefined,
+    profile: Boolean(pfl),
+    desktop: payload.desktop !== undefined,
+  })
+  if (app) user.app = app
   if (payload.kids !== undefined) {
     const kids = parseKidsSessionClaim(payload.kids)
-    if (!kids || act || (kids.kind === 'student') !== Boolean(pfl)) return null
+    // E5: a sessão do crachá da escola ainda não tem casa nos apps (a entrada do tablet chega com o
+    // Kids da escola); até lá ela não vira sessão aqui. A borda já a prende às rotas do aluno.
+    if (!kids || kids.kind === 'school') return null
+    // Suporte na área da criança (08/12/2026): sempre com o perfil e o ator do suporte em leitura.
+    if (kids.kind === 'support') {
+      if (!pfl || !act || act.mode === 'write') return null
+    } else if (act || (kids.kind === 'student') !== Boolean(pfl)) return null
     user.kids = kids
   }
+  return user
+}
+
+/** Chamar somente depois de jwtVerify com exp válido, nunca depois de decodeJwt para exibição. */
+function verifiedSessionMetadata(user: SessionUser | null, payload: Record<string, unknown>) {
+  if (!user) return null
+  const end = typeof payload.exp === 'number' ? payload.exp * 1000 : NaN
+  if (Number.isFinite(end)) user.sessionExpiresAt = new Date(end).toISOString()
+  const sid = parseRegularSessionId(payload.sid)
+  if (sid && !user.kids && !user.activeProfile && !user.act && payload.desktop === undefined)
+    user.regularSessionId = sid
   return user
 }
 
@@ -203,8 +247,63 @@ export async function verifyAccessToken(token: string): Promise<AccessVerdict> {
 export async function verifyAccessTokenLocally(token: string): Promise<AccessVerdict> {
   try {
     const { payload } = await jwtVerify(token, verificationKey(), verifyOptions())
-    const user = claimsToUser(payload)
+    const user = verifiedSessionMetadata(claimsToUser(payload), payload)
     return user ? { ok: true, user } : { ok: false, expired: false }
+  } catch (err) {
+    return { ok: false, expired: err instanceof errors.JWTExpired }
+  }
+}
+
+/** A sessão do crachá da escola (E5), lida do access token do tablet (lote K). */
+export interface SchoolTabletClaims {
+  profileId: string
+  sessionId: string
+  deviceId: string
+  institutionId: string
+  badgeId: string
+  /** O fim do token (ISO): parado 10 minutos, a sessão acaba no servidor também. */
+  expiresAt: string
+}
+
+const PROFILE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/**
+ * Lote K (Sistema Zero Escola): a ÚNICA porta que aceita a sessão do crachá nos apps. Confere a
+ * assinatura, o prazo (exp incluso) e a forma: a claim `kids` da escola, o perfil no `sub`, sem
+ * `act`, `pfl`, `inst` nem `app` (o Auth emite o mínimo). `claimsToUser` continua recusando a sessão
+ * do crachá: nenhuma página nem rota do app a enxerga como sessão do Kids. Quem decide os dados é a
+ * borda, que confere a sessão no Auth a cada pedido; aqui é só para a tela e para não mandar um
+ * token vencido.
+ */
+export async function verifySchoolAccessToken(
+  token: string,
+): Promise<{ ok: true; claims: SchoolTabletClaims } | { ok: false; expired: boolean }> {
+  try {
+    const { payload } = await jwtVerify(token, verificationKey(), verifyOptions())
+    const kids = parseKidsSessionClaim(payload.kids)
+    if (
+      kids?.kind !== 'school' ||
+      typeof payload.sub !== 'string' ||
+      !PROFILE_ID.test(payload.sub) ||
+      payload.act !== undefined ||
+      payload.pfl !== undefined ||
+      payload.inst !== undefined ||
+      payload.app !== undefined ||
+      payload.status !== 'active' ||
+      typeof payload.exp !== 'number'
+    )
+      return { ok: false, expired: false }
+    return {
+      ok: true,
+      claims: {
+        profileId: payload.sub.toLowerCase(),
+        sessionId: kids.sessionId,
+        deviceId: kids.deviceId,
+        institutionId: kids.institutionId,
+        badgeId: kids.badgeId,
+        expiresAt: new Date(payload.exp * 1000).toISOString(),
+      },
+    }
   } catch (err) {
     return { ok: false, expired: err instanceof errors.JWTExpired }
   }
@@ -244,7 +343,7 @@ export function createSessionModule(
     }
     try {
       const { payload } = await jwtVerify(access, verificationKey(), verifyOptions())
-      const user = claimsToUser(payload)
+      const user = verifiedSessionMetadata(claimsToUser(payload), payload)
       return learnerIdentity(user, 'adult') ? user : null
     } catch (err) {
       if (err instanceof errors.JWTExpired) {

@@ -52,7 +52,7 @@ describe.skipIf(!url)('Seed restrito de regularização — PostgreSQL real', ()
     extras = []
   })
   afterAll(async () => connection?.close())
-  test('preview não escreve; apply cria só oito, repete sem mudar versões e preserva template alheio', async () => {
+  test('preview não escreve; apply cria só os doze modelos, repete sem mudar versões e preserva template alheio', async () => {
     const protectedTemplate = Template.create({
       id: crypto.randomUUID(),
       key: 'qa-protected-template',
@@ -70,6 +70,7 @@ describe.skipIf(!url)('Seed restrito de regularização — PostgreSQL real', ()
       now,
     })
     expect(preview.ready).toBe(false)
+    expect(preview.templates).toHaveLength(12)
     expect(preview.templates.every((item) => !item.exists)).toBe(true)
     expect((await repository.list({ limit: 100, offset: 0 })).total).toBe(1)
     const applied = await seedRecoveryTemplates(repository, seeds, {
@@ -78,6 +79,10 @@ describe.skipIf(!url)('Seed restrito de regularização — PostgreSQL real', ()
       now,
     })
     expect(applied.ready).toBe(true)
+    expect(
+      applied.templates.filter((item) => item.key.startsWith('recovery-family-')),
+    ).toHaveLength(4)
+    expect((await repository.list({ limit: 100, offset: 0 })).total).toBe(13)
     const before = (await repository.list({ limit: 100, offset: 0 })).items.map((item) => ({
       id: item.id,
       state: item.state,
@@ -135,8 +140,17 @@ describe.skipIf(!url)('Seed restrito de regularização — PostgreSQL real', ()
     ).toBe('Histórico QA')
   })
   test('catálogo incompleto ou com chave extra é recusado antes de escrever', async () => {
+    const first = seeds.find((seed) => seed.key === keys[0])
+    const second = keys[1]
+    if (!first || !second) throw new Error('Missing QA template')
     for (const catalog of [
-      seeds.filter((seed) => seed.key !== keys[0]),
+      ...keys.map((key) => seeds.filter((seed) => seed.key !== key)),
+      [...seeds, first],
+      seeds.map((seed) => (seed.key === first.key ? { ...seed, key: second } : seed)),
+      seeds.map((seed) => (seed.key === first.key ? { ...seed, key: 'recovery-unknown' } : seed)),
+      seeds.map((seed) =>
+        seed.key === first.key ? { ...seed, channel: 'whatsapp' as const } : seed,
+      ),
       [...seeds, { key: 'recovery-unknown', channel: 'email' as const, name: 'QA', body: 'QA' }],
     ]) {
       let error: unknown
@@ -146,6 +160,7 @@ describe.skipIf(!url)('Seed restrito de regularização — PostgreSQL real', ()
         error = cause
       }
       expect(error).toBeInstanceOf(Error)
+      expect((await repository.list({ limit: 100, offset: 0 })).total).toBe(0)
     }
     expect((await repository.list({ limit: 100, offset: 0 })).total).toBe(0)
   })

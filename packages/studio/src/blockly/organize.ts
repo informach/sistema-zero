@@ -1,3 +1,4 @@
+import { isLessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import * as Blockly from 'blockly/core'
 import { PROJECT_AREA_LAYOUT_ROWS, PROJECT_AREAS } from '../core/behaviorAreas'
 import { areaForBlockType, type ProjectAreaKind } from './blockContracts'
@@ -118,4 +119,31 @@ export function topBlocksOverlap(workspace: Blockly.Workspace | null | undefined
 /** Organiza somente se houver sobreposição entre as pilhas top-level. */
 export function organizeBlocksIfOverlapping(workspace: Blockly.Workspace | null | undefined): void {
   if (topBlocksOverlap(workspace)) organizeBlocks(workspace)
+}
+
+/**
+ * Alguns projetos iniciais de aula não trazem x/y. O Blockly coloca as áreas em (0, 0)
+ * e às vezes afasta uma delas poucos pixels ao resolver colisões. Só recuperamos essa
+ * configuração na abertura, sem deslocar rascunhos ou refazer o arranjo da criança.
+ */
+export function arrangeUnplacedLessonAreas(
+  workspace: Blockly.Workspace,
+  projectId: string | undefined,
+): void {
+  if (!projectId || !isLessonStudioProjectId(projectId)) return
+  const roots = workspace.getTopBlocks(false)
+  if (roots.length < 2 || !roots.every((root) => root.type.startsWith('sz_frame_'))) return
+  const positions = roots.map((root) => root.getRelativeToSurfaceXY())
+  if (!positions.some(({ x, y }) => x === 0 && y === 0)) return
+  if (!positions.every(({ x, y }) => Math.abs(x) <= GAP_X && Math.abs(y) <= GAP_Y)) return
+
+  // Abrir o exercício não é uma edição nem uma etapa do desfazer.
+  const group = Blockly.Events.getGroup()
+  Blockly.Events.disable()
+  try {
+    organizeBlocksIfOverlapping(workspace)
+  } finally {
+    Blockly.Events.setGroup(group)
+    Blockly.Events.enable()
+  }
 }

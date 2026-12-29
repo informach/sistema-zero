@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { publicInteractiveBlock } from '@sistemazero/core/learning'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { DialogueBlockView } from '../src/components/dialogue-block'
 import { LessonBlocks } from '../src/components/lesson-blocks'
 import { LessonPlayerProvider } from '../src/components/lesson-player-context'
 import { LessonSectionProvider } from '../src/components/lesson-section-context'
 import { SceneActivityView } from '../src/components/scene-activity'
+import { ConsoleFala } from '../src/components/scene-console'
 import type { LessonBlockView } from '../src/lib/types'
 
 describe('personagem do diálogo da aula', () => {
@@ -53,6 +55,19 @@ describe('personagem do diálogo da aula', () => {
       expect(html).toContain('src="/fala.mp3"')
       expect(html.match(/data-mascot/g)?.length ?? 0).toBe(mascot ? 1 : 0)
     }
+  })
+
+  test('no Kids, a fala da aula usa o balão da faixa e a da cena fica com o da cena', () => {
+    const fala = <DialogueBlockView content={{ kind: 'dialogue', text: 'Vamos explorar!' }} />
+    const naAula = renderToStaticMarkup(<PecasDoKids>{fala}</PecasDoKids>)
+    const naCena = renderToStaticMarkup(
+      <PecasDoKids>
+        <ConsoleFala>{fala}</ConsoleFala>
+      </PecasDoKids>,
+    )
+    expect(naAula).toContain('kz-balao__caixa')
+    expect(naCena).toContain('sz-fala-balao')
+    expect(naCena).not.toContain('kz-balao')
   })
 
   test('na experiência, não repete o personagem quando a parte já tem um diálogo', () => {

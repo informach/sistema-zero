@@ -1,5 +1,1452 @@
 # @sistemazero/studio
 
+## MP-44 e MP-50: a ponte do Pro com o host (28/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-44-50-PRO-PONTE-20261228.md`. O que não pode regredir:
+
+- **O jogo da partida do Pro é uma PROJEÇÃO da árvore, nunca gravada** (`modes/pro/multiplayerBuild.ts`).
+  A cópia do motor vira o carregador da partida (o bootstrap oficial `*Bootstrap.generated.json` e a
+  variante com a porta nativa, `multiplayerRuntimeFor` da linha do motor) e a cópia do Multiplayer
+  fica vazia. Num motor clássico (2D) o carregador roda o início, o motor e o `finish` num script só,
+  no lugar da cópia; num motor em módulo (3D) o início fica no topo do módulo do motor. A árvore da
+  criança nunca muda. Só existe com o descritor das cópias (`multiplayerDescriptor.ts`).
+- **Um build por revisão; os dados da vaga no NOME do quadro.** O mesmo build serve às quatro telas
+  e a quem entra na sala; cada participação vai em `iframe.name` (`sz-multiplayer-pro:1:<json>`,
+  `proMultiplayerFrameName`), que o carregador lê e apaga na primeira linha. Por isso o mesmo build
+  vale como documento (`srcdoc`, execução leve no navegador) e como artefato do studio-runtime
+  (`src`). `PreviewDocumentResult.frame` e `loadGameIntoFrame` (`editorHost/frameSource.ts`) levam
+  isso às telas do laboratório e da sala. Quadro sempre `sandbox="allow-scripts"`.
+- **A regra da página** (`proMultiplayerPageProblem`, a do Clássico): nada da criança roda antes de o
+  motor entregar a porta. Os arquivos de apoio (`sz-input.js`, `sz-audio.js`, `sz-font.js`) só são
+  plataforma se forem os que a conversão escreve hoje. Recusa: `pro-page`.
+- **Montagem:** a execução leve (`planLightProBuild` com a projeção) monta o 2D sem bibliotecas no
+  navegador; o resto vai ao compilador do editor (`StudioProRuntimeAdapter`). Sem compilador e sem
+  execução leve (todo 3D importa o `three`): `pro-host`. O carregador entra fora do orçamento do autor
+  pelo sha256: `STUDIO_PRO_MULTIPLAYER_LOADERS` do Core
+  (`core/src/studio/pro-multiplayer-loaders.generated.json`, gerado por `gen:pro-engine-copies`,
+  acumula). Mudou um motor, o bootstrap ou o Multiplayer: rode `gen:pro-engine-copies` e implante
+  o studio-runtime (ele lê a tabela do Core).
+- **Onde entra:** a prévia do Pro registra a fábrica do documento da partida
+  (`useProMultiplayerDocument`, a regra do Rodar antes); a gaveta do Pro tem a aba "Quatro jogadores"
+  / "Jogar junto" (`ProDock`, a mesma regra de `classicDockTabs.ts`); `labSupport` aceita o Pro com o
+  descritor (`pro` = cópias que não dão o descritor; `pro-world` = Mundo 3D, cuja foto do mundo ainda
+  é do Clássico); o laboratório, o compilador do servidor (`savedProjectRules`) e a sala usam o
+  descritor das cópias (`labJavaScriptDescriptor`). A sala online monta o Pro com
+  `buildSavedProMultiplayerDocument` (`editorHost/proDocument.ts`): no editor, com o compilador do
+  editor; nas páginas da sala (`createRoomPlayer`, `createRoomHost`, `PublicationRoomSection`), com a
+  rota `…/salas/:id/jogo-pro` do app (`proGame`), em que o BFF lê o jogo DA SALA com o lugar de quem
+  pede, projeta de novo (nunca confia na projeção do navegador) e compila no studio-runtime
+  (`member-shell/src/server/multiplayer-room-pro.ts`); a página confere a impressão da revisão
+  projetada (`proMultiplayerRevision`).
+- **Retirar o Multiplayer com código manual** (`extensions/multiplayerAbsence.ts`, baixado só no
+  clique): a análise semântica (Babel e parse5, nunca busca de texto) prova que nada usa `mp` ou
+  `SZMultiplayer`; ambiguidade (objeto global como valor, `eval`, `Function`, `with`, `setTimeout`
+  com texto, HTML montado com código, fonte que não lê) recusa com o lugar. A declaração do gerador
+  (`SZMultiplayer.attachRun(__szProjectRunContext)`) e as cópias da plataforma conferidas não contam.
+  A prova libera só o objeto exato do projeto lido (`recordMultiplayerAbsence`, WeakSet em
+  `multiplayerReferences.ts`). Com código à frente dos blocos, a retirada não gera o código de novo.
+- **O Jogo 3D do Pro com o cenário do Molda** entra na partida: a tabela das cópias qualifica as
+  quatro variantes do Jogo 3D, e o carregador do cenário que a conversão escreve
+  (`src/converted/sz-ext/molda-cenarios.js`) é da plataforma só pelo sha256 da tabela
+  (`proSceneLoader.ts`; o compilador, a regra da página e a prova de ausência o pulam). Nunca
+  importe o módulo das cenas no grafo do compilador (`compiler/browser-graph.test.ts`).
+- **Ensaio no navegador:** `?multiplayer-lab=1&pro-local=1` no playground abre o Pro sem o
+  WebContainer (o `npm install` dele gravava o `package-lock.json` no projeto no meio da partida,
+  e o laboratório parava com "O projeto mudou").
+- Testes: `modes/pro/multiplayerBuild.test.ts`, `multiplayerBuildMolda.test.ts`, `extensions/multiplayerAbsence.test.ts`,
+  `editorHost/labInputs.test.ts`, `server/savedProjectRules.test.ts`, `member-shell/tests/multiplayer-room-pro.test.ts`;
+  e2e `e2e/multiplayer-editor-lab-pro.spec.ts` (Chromium, Firefox e WebKit).
+
+## MP-37: o cenário do Molda no Jogo 3D Avançado (28/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-37-MOLDA-20261228.md`. O que não pode regredir:
+
+- **O Avançado com cenário abre a partida pelo caminho do Jogo 3D.** `MOLDA_SCENE_ENGINES`
+  (`multiplayer/moldaScene.ts`) tem `game-3d` e `game-3d-advanced`: o compilador lê a colisão do
+  `loadScene` (`SZGameKit3D.loadScene("…")`, o primeiro texto da chamada) com o mesmo leitor
+  (`readMoldaSceneCollision`; no editor, o Worker) e põe os corpos `cenario-molda-<hash>-<n>`
+  depois das regras da criança. O mesmo cenário dá as MESMAS peças nos dois motores. Só o Mundo 3D
+  continua recusado ("por enquanto, só no Jogo 3D e no Jogo 3D Avançado").
+- **Duas variantes Multiplayer do runtime** (`game-3d-advanced/multiplayerRuntime.ts`,
+  `GAME_KIT_3D_MULTIPLAYER_VARIANTS`): a sem o cenário (a de antes) e a completa (`''`). A aba
+  Investigar continua fora. O documento da partida já levava o transporte das cenas para qualquer
+  motor (MP-36). A réplica do cenário não tem peça na ponte do Avançado (a forma vazia de
+  `game3dReplicaShapes`); quem desenha o cenário é o próprio jogo.
+- **O Pro do Avançado continua sem o cenário:** a tabela das cópias usa
+  `gameKit3DMultiplayerRuntimeWithoutSceneFor` (`modes/pro/proEngineCopies.ts`). O Jogo 3D do Pro
+  passou a levar o cenário na MP-50 (o carregador do cenário conferido pela tabela, seção acima);
+  qualificar o Avançado do mesmo jeito pede a mesma prova (compilação Pro com o cenário).
+- **Paridade:** `adapters/game3dAdvancedMoldaSceneParity.test.ts` mede o kernel contra o cenário que
+  o runtime REAL do Avançado instalou (`colisoes`, o mesmo do `fisica.apoio`/`fisica.resolve` dele),
+  com as sondas comuns (`adapters/__fixtures__/moldaSceneProbes.ts`). 1 cm, decidido antes.
+
+## MP-36 e MP-38: o cenário do Molda e a ponte no kernel (28/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-36-38-MOLDA-KERNEL-20261228.md`. O que não pode regredir:
+
+- **A malha é do kernel e do Core.** O asset `packed-trimesh` (vértices em milímetros inteiros num
+  texto, índices noutro; `core/src/multiplayer/packed-trimesh.ts` e `collision_assets.rs`) só vale
+  em corpo PARADO, sem sensor nem controle. Teto por asset: 8.192 vértices e 8.192 triângulos;
+  custo 256 + 32 por vértice + 96 por triângulo no orçamento de 1 MiB de geometria (medido no
+  checkpoint em `multiplayer-sim/tests/trimesh.test.ts`). Os limites são aditivos: `limitsVersion`
+  continua 1.
+- **No Jogo 3D o cenário do Molda entra na partida** (`multiplayer/moldaScene.ts`): o compilador
+  lê a cena do projeto pelo MESMO caminho do jogo individual (`lerColisaoDaCena`, subpath
+  `@sistemazero/molda-cenarios-motor/colisao`: os arquivos de colisão e o `MundoDoTeste`), com o
+  leitor entregue como serviço (`readMoldaSceneCollision`, `moldaSceneReader.ts`): direto no serviço
+  de salas e num Web Worker no editor (`editorHost/moldaScene.worker.ts`). ⚠️ Nunca importe o leitor
+  no grafo do editor, nem por `import()`: o motor dos cenários leva o `fflate` inteiro para o pacote
+  que abre o modo Blocos (`initialBundleBudget.test.ts`). Sem o leitor, o cenário é recusado. Põe os
+  triângulos em malhas e o relevo em campo em placas de heightfield (placa com buraco vai como
+  malha). As definições têm o prefixo `cenario-molda-` (`moldaSceneIds.ts`, sem o índice do Core):
+  a réplica delas não tem peça; quem desenha o cenário é o jogo, com o módulo das cenas no documento
+  da partida (`runtime/javascript/multiplayerDocument.ts` leva o transporte das cenas; as quatro
+  variantes do runtime abrem a partida, `GAME_3D_MULTIPLAYER_VARIANTS`). Um `loadScene` só, com o
+  nome fixo; o que não cabe é recusado com o quadro mais carregado e o que mudar no Molda. Mudou o
+  caminho da colisão da cena, o kernel ou as peças: rode `adapters/moldaSceneParity.test.ts`
+  (1 cm, decidido antes). No Mundo 3D o cenário continua recusado com o lugar (no Jogo 3D Avançado
+  ele entra desde a MP-37, acima).
+- **A ponte do Mundo 3D é malha** (`world-3d/multiplayerBridge.ts`): a faixa em 64 trechos e as
+  meias-luas das pontas, com as alturas das pontas no chão da foto. Sobre a água ou não, ela entra
+  no mapa (`map-ponte-…`); a recusa `MAP_BRIDGE_WATER` saiu. Diferença declarada: no motor o
+  tabuleiro só conta para quem está a menos de 80 cm abaixo dele; no kernel ele é sólido.
+  `adapters/world3dBridgeParity.test.ts` confere a conta contra o motor real e o kernel a 1 cm.
+
+## MP-31: a troca de motor do Multiplayer (26/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`. O que não pode regredir:
+
+- **O registro acompanha o motor que a loja pôs, nunca em silêncio.** Quem troca o motor é a loja de
+  extensões (tirar um motor e pôr outro, com o aviso de blocos em uso). O registro Multiplayer do
+  formato 3 (`project.multiplayer`) só muda de motor por `planMultiplayerEngineSwitch`
+  (`core/multiplayerEngineSwitch.ts`, carregado sob demanda) ou pela ação do store
+  `switchMultiplayerEngine()`. `multiplayerConfiguration` RECUSA trocar o motor (só muda o mínimo de
+  jogadores ou a versão do mesmo motor). O código da criança nunca é tocado pela troca.
+- **Pares:** mesma linguagem e mesma dimensão (Jogo 2D ↔ Jogo 2D Avançado; Jogo 3D, Jogo 3D Avançado e
+  Mundo 3D; Turtle, Pygame Zero, pygame-ce e Raylib 2D). O resto é recusado com o lugar ("na
+  configuração da partida em 🧩 Meus moldes") e o que trocar, terminando em "Nada mudou.".
+  Só a versão do mesmo motor mudar também passa pela troca: nada sai e os nomes do próprio motor ficam.
+- **Mapa explícito e estável (registro versão 2):** `engineSwitch.ids` leva cada id da cópia anterior
+  (peças, objetos, ações, valores, objetivos, fases, equipes, formas e as quatro vagas) ao MESMO id;
+  `engineSwitch.removed` lista o que era do motor antigo (prefixos `aventura-`/`map-` do Jogo 2D
+  Avançado; `terreno-`/`map-`/`agua-` do Mundo 3D). Com algo removido, a cópia das regras sai (era
+  daquele motor; a próxima conferência faz a do novo). Um id da criança com prefixo que o motor NOVO
+  guarda é recusado com a peça e "Troque esse nome". `assertMultiplayerRecord` confere que o mapa
+  cobre exatamente os ids da cópia anterior e os da cópia atual, sem renomear (o mapa da versão 1
+  é identidade: um motor que renomeie precisa de mapa novo e da migração do código).
+- **Desfazer:** `engineSwitch.previous` é a cópia EXATA do registro anterior (o backup antes de
+  migrar). Pôr o motor anterior de volta devolve essa cópia byte a byte, com o manifesto. Um passo só:
+  o anterior guardado nunca guarda o anterior dele. Uma configuração nova ou uma compilação nova
+  (`compiledMultiplayerRecord`) gravam a versão 1 e encerram a troca.
+- **Versões:** registro sem troca continua versão 1, byte a byte igual (impressão do conteúdo igual).
+  Versão 3 ou mais é formato futuro ("atualize a página"), também dentro do anterior guardado.
+- Testes: `src/core/multiplayer-engine-switch.test.ts` (compilação real), com o caso de só a versão mudar, e
+  `src/state/multiplayerEngineSwitchFlows.test.ts` (store, IndexedDB, arquivo levado); Core:
+  `core/tests/studio-project-multiplayer.test.ts`.
+
+## Passo 3, lote D: o chão e a água do Mundo 3D no kernel, o Molda recusado com o lugar (26/12/2026)
+
+Recibo: `docs/qa/multiplayer/PASSO3-MOLDA-AGUA-LOTE-D-20261225.md`. O que não pode regredir:
+
+- **O chão do kernel é a grade em que o motor anda.** O script da foto (`world3dCapture.ts`) mede a
+  grade pelo `groundHeight` público (`world-3d/multiplayerField.ts`) e embrulha `campfire`/`bridge`
+  antes do código da criança; o motor individual não muda. Sem `field` na foto, o mapa é recusado
+  (falha fechada): foto de teste feita à mão precisa da grade (`__tests__/world3dMap.ts`).
+- **Grade de 64 (ou divisor): o mapa de sempre**, mesmos bytes e hash (fixados em
+  `multiplayerLoteD.test.ts`). Outra grade: placas `packed-heightfield` (`multiplayerTerrain.ts`),
+  com `rows` = amostras em z e `columns` = amostras em x (as amostras vão coluna por coluna); trocar os
+  dois numa placa não quadrada põe o chão no lugar errado. Mudou o mapa ou o kernel: rode
+  `world3dTerrainParity.test.ts` (1 cm, decidido antes; hoje < 1 mm).
+- **A água é a regra do jogo individual a pé** (`multiplayerWater.ts`): só entra quando o chão desce
+  mais de 1,1 m abaixo dela; o campo da fogueira é público (decide um `transform`). A ponte sobre a
+  água entra como malha desde a MP-38 (acima).
+- **O cenário do Molda é recusado na compilação** (`$.scene`, `isMoldaSceneRefusal`,
+  `LabProblem('scene')`) com o bloco, o lugar e o que trocar, no Mundo 3D (no Jogo 3D ele entra
+  desde a MP-36 e no Jogo 3D Avançado desde a MP-37, acima).
+
+## Passo 3, lote C: a aventura do Jogo 2D Avançado na partida (25/12/2026)
+
+Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode regredir:
+
+- **A aventura é regra do kernel.** `multiplayer/adapters/game2dAdvancedCampaign.ts`
+  (`withCampaignStages`) junta às regras o que os blocos de aventura declaram (lidos como literais
+  no nível principal por `compiler/lower-js.ts`); recusa com fase, lugar e sugestão o que não cabe
+  (`isCampaignRefusal`, `LabProblem('campaign')`). Os nomes e o desenho do mundo (fases a 600 tiles,
+  `campaignStageOfX`) moram em `game2dAdvancedCampaignIds.ts`, SEM o índice do Core: a ponte vai ao
+  editor.
+- **As peças da campanha entram na partida** (MP-35, 27/12, recibo
+  `docs/qa/multiplayer/MP-35-PECAS-20261227.md`): água, escada, plataforma de passar por baixo,
+  bloco de prêmio, poder e tijolo (com poder), e o buffer, o corte e o correr do pulo. A água, a
+  escada, a plataforma fina e os espinhos são ZONAS (`tile-water`, `tile-ladder`, `tile-one-way`,
+  `tile-zone`, prefixos em `CAMPAIGN_ZONE_PREFIXES`); o bloco de prêmio (e o tijolo, só com poder)
+  é um bloco sólido por peça, tirado pela cabeçada; a forma do herói (`forma`, `protegido-ate`)
+  segue `hurtHeroForm` sem vidas. O andar da aventura é `(x, y, correr, segurando, pulo)`: a ponte
+  usa as teclas da campanha (cima nas setas e W, pular no espaço e no X, correr no Shift e no Z),
+  manda o pulo SEGURADO como contínuo e o aperto como pulso. A tela tira do cenário o bloco que a
+  partida tirou (`campaign.setTile` da porta nativa). Os gatilhos também entram (pela porta nativa
+  `campaign.emit`).
+- **Os inimigos entram na partida** (MP-35, parte 2, 28/12, recibo
+  `docs/qa/multiplayer/MP-35-PARTE2-20261228.md`): terrestre, com espinhos, casco, voador e
+  guardião são definições `aventura-inimigo`, `-espinhoso`, `-casco`, `-voador` e `-guardiao`
+  (`CAMPAIGN_ENEMY_DEFINITIONS`) com os controles do kernel `tile-walker`, `tile-spiky`,
+  `tile-shell`, `tile-flyer` e `tile-boss` (`multiplayer-sim/native/src/tiles2d.rs`), que andam
+  como `proStepCampaignEntity`/`proGroundEntity` e resolvem a pisada (9 px), o quique (180 px/s) e
+  o dano NO PASSO. O estado de cada um são os campos dele (`velocidade`, `direcao`, `no-chao`,
+  `casco`, `graca`, `alcance`, `origem-x/y`, `vida`, `vida-inicial`): o kernel lê no `sync` e
+  escreve no `read`; o derrotado sai do mundo (despawn do kernel). Só os inimigos da fase da
+  partida existem: `enter` tira todos e põe os da fase nova (`proLoadStage`), e o `maxInstances`
+  de cada tipo é o maior número dele numa fase. A saída `requiresBoss` olha o global
+  `aventura-guardiao-vivo`, refeito só no tick em que um herói encosta nela (cada escrita de um
+  valor público é um aviso às telas), e, com guardião vivo, põe o herói antes dela. A régua tick a tick é `tests/multiplayer/controller-parity-inimigos.test.ts`
+  (dez trechos, o herói e cada inimigo a 1 px). Não mude o compilador sem rodar ela.
+- **A física é a da campanha, medida.** O herói da aventura é um corpo de peças
+  (`tile-platformer`, lote C2 de 26/12, `multiplayer-sim/native/src/tiles2d.rs`): o kernel o
+  resolve contra as caixas paradas com o MESMO resolvedor de peças da campanha (60 Hz, sonda de
+  1 px, varredura em meias células, coiote) e, desde as peças (27/12), faz o pulo DENTRO do passo,
+  depois da gravidade, como a campanha: o impulso é o dela, J = v
+  (`campaignKernelPhysics().adventureHero`). Correr, água, nado, escada, corte e buffer são
+  constantes do `tiles2d.rs` (px / 16); `game2dAdvancedPhysics.test.ts` confere o texto contra
+  `CAMPAIGN_PHYSICS`. O `hero` (J = v + g·(1/60 + 1/240)/2, Rapier a
+  240 Hz) segue só para o herói dinâmico das regras da MP-35. Mudou `campaignPhysics.ts`,
+  `runtime.ts` (colisão de peças) ou o kernel: rode `game2dAdvancedPhysics.test.ts` e
+  `tests/multiplayer/controller-parity.test.ts`.
+- **`controller-parity` no harness** (Jogo 2D Avançado, três modos): os quinze trechos (controle,
+  com corte, buffer e correr; contato: pouso, borda, quina; a carona na plataforma móvel; e as
+  peças: água, escada, plataforma fina e bloco de prêmio, com as moedas iguais nas duas pontas) a
+  1 px em todo tick. A vez dos turnos dura 180 ticks no roteiro (o trecho mais longo cabe nela). A campanha
+  anda o tick de abertura da sala (dois passos sem tecla) como o kernel; sem isso as duas pontas
+  ficam um tick fora de fase. Entra na evidência do `adapter-support.json`. O motor individual NÃO
+  muda para isso: quem reproduz a campanha é o kernel. O trecho `plataforma-movel` (tipo
+  `carona`) mede o herói EM RELAÇÃO à plataforma: o caminho dela é diferença declarada
+  (`CAMPAIGN_KERNEL_DIFFERENCES`: seno na campanha, vai e volta constante no kernel).
+- **A plataforma móvel da campanha segura quem está em cima** (27/12, recibo
+  `docs/qa/jogo2d-avancado-plataforma-movel-20261227.md`). O contato de `proStepCampaignEntity`
+  (`runtime/campaign.ts`) põe o pé no TOPO (`y = topo − h`), como as peças sólidas resolvem.
+  Antes ele só zerava `vy` e levava o deslocamento: a gravidade de cada passo (g·dt² ≈ 0,14 px)
+  se acumulava, o pé saía da faixa de 4 px e o herói caía através da tábua ~1 s depois do pouso.
+  Não alargue a faixa nem empurre o herói fora do contato: `campaignMovingPlatform.test.ts` mede
+  o pé no topo quadro a quadro por 4 s.
+- **A fase é do kernel.** A porta nativa (`runtime/multiplayerHost.ts`, só a variante Multiplayer)
+  tem `campaign.show(index)`: a aventura local para e a tela desenha o cenário da fase confirmada;
+  a ponte põe cada réplica na fase dela (`campaignPhase`, chamado antes das réplicas). O motor
+  individual conserva os bytes.
+
+## Passo 3 Python do Multiplayer: harness comum, adapter-support.json e a criança põe o Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/PASSO3-PYTHON-20261224.md`. O que não pode regredir:
+
+- **O harness comum roda os dez motores.** `tests/multiplayer/adapter-harness.ts` registra os cinco
+  adaptadores Python (`OFFICIAL_ADAPTERS`) e o ambiente deles mora em `pythonHarness.ts`: as regras da
+  família (as mesmas do JavaScript) em `sz.rules.*` no `main.py`, compiladas pelo compilador real com o
+  analisador em CPython 3.14.2 (`pythonFamily.ts`), e as telas de `pythonPresentation.ts`: o
+  renderizador REAL com a camada da partida (o do Pygame Zero hospeda pygame-ce e Raylib; o do Turtle,
+  o Turtle), a ponte real e o jogo da criança. O que a tela mostra é lido da camada
+  (`presentation.inspect()`), nunca do que o adaptador pediu. A camada recebe os lotes numa
+  microtarefa: o `Match` espera `settle()` antes de inspecionar (`present` e `detach` são assíncronos).
+  As vagas pares jogam numa janela maior (resolução, MP-42). O Turtle e o Raylib 3D não mostram o giro
+  do kernel (`rotationPresented: false`): o Turtle mostra o rumo do caminho; a camada do Raylib 3D é um
+  marcador de frente para a câmera. O canvas de prova do Pygame Zero e o do Turtle trocam o
+  `getContext` da janela: só um fica instalado (`installCanvas`), e os motores JavaScript rodam antes.
+- **Cenário `valores` e a checagem `action-values`.** A família ganhou a ação `escolher` (argumento
+  `choice`) e o campo público `escolha` do herói. A opção que não existe é recusada na borda
+  (`INVALID_INPUT`); a moeda numa geração que ela não tem e o herói no lugar de uma moeda, pelo kernel
+  (`RULES_INVALID`); a cor válida chega a todas as telas.
+- **`adapter-support.json` é GERADO** (`src/official-extensions/multiplayer/adapter-support.json`):
+  `bun run --cwd packages/studio gen:adapter-support` (com `STUDIO_MULTIPLAYER_PYTHON` no CPython
+  3.14.2) roda o harness nos dez motores × três modos e guarda o SHA-256 de cada evidência aprovada e os
+  hashes dos artefatos. Mudou adaptador, ponte, runtime/camada do motor, kernel, regras da família ou o
+  resultado de um cenário: regenere; `tests/multiplayer/adapter-support.test.ts` reprova no CI e a
+  mensagem traz a entrada calculada. O catálogo só expõe o homologado: `labSupport` (laboratório e sala)
+  só abre motor com os três modos no arquivo; um manifesto de outra versão falha fechado (nenhum motor
+  abre) e o gerador não o sobrescreve.
+- **A criança põe o Multiplayer no Python** pelo painel de extensões, com o MESMO portão do JavaScript
+  (`useStudioMultiplayerLab` ou `useStudioMultiplayerChild`); numa aula ou biblioteca, só com o
+  Multiplayer na lista de ferramentas da tarefa (`allowExtensions`). A aba "Jogar junto" aparece
+  depois de instalar. Blocos do Multiplayer ganhos num curso não abrem sozinhos a criação livre
+  (`opensPythonCreation` em `python/course-unlocks.ts` e `hasStudioLanguageAchievement`).
+- **Ensaios Python no CI** (job `multiplayer-python-browser`): autoria, laboratório do Turtle (três
+  navegadores), bancadas do Turtle e do Pygame Zero, `python-pygame-lab.spec.ts` (quatro telas, sem
+  rede e sem vaga, troca de motor sem quadros nem memória para trás; a bancada troca o motor por
+  `labBench.switchEngine`) e o Raylib no WebKit, com a perda do WebGL no laboratório.
+
+## MP-52: o Zappy no jogo com Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-52-ZAPPY-20261224.md`. O que não pode regredir:
+
+- **Uma fonte de fatos.** `official-extensions/multiplayer/ai.ts` tem os fatos gerais (sala, jogador,
+  autor, quem abre a sala, 3 salas, 4 pessoas, o que é da sala e da tela, onde cada bloco mora, os
+  três jeitos de jogar, prévia × sala, o que não existe) e as frases das telas que o Zappy repete.
+  Ele entra no pacote do editor: nada de importar catálogo, blocos ou exemplos ali.
+- **A seção de cada motor** (`multiplayer/knowledge.ts`, só no servidor, exportada por
+  `@sistemazero/studio/server-knowledge`): `getMultiplayerKnowledge({engineId, language, mode,
+  capabilities})` junta os fatos, onde o motor roda (`MULTIPLAYER_ENGINE_SUPPORT`, conferido contra
+  `labSupport`, a recusa da cópia web do Python e o aviso da prévia), a ordem de aprender
+  (`MULTIPLAYER_PROGRESSION`: as cinco famílias da paleta, na ordem, e "Misturar") e os jeitos de
+  jogar dos exemplos da MP-51, sem nome de exemplo. Blocos só os oficiais da paleta E da paleta de
+  quem pergunta (`allowedBlockIds`); o Pro não recebe bloco.
+- **Segurança sem o modelo** (`studio/tutorSafetyMultiplayer.ts`, reexportado por `tutorSafety.ts`):
+  `multiplayerTutorSafetyDecision` decide por critério (quem, o quê, para quê), nunca por frase:
+  passar por cima de quem cuida (qualquer projeto), rede fora da sala e chat ou dado pessoal (só com o
+  Multiplayer). Só regex literal e funções puras, para o editor descartar o que não usa.
+- **Texto da criança:** "a sala", "Regras da sala", "só as regras" (escopo do valor); nunca
+  "servidor" nem "pais" nas dicas, seções e manual (o `knowledge.test.ts` confere JS e Python).
+- Testes: `multiplayer/knowledge.test.ts` e `tests/multiplayer/tutor-safety.test.ts` (o caso do plano,
+  19 pedidos hostis e 12 legítimos parecidos).
+
+## MP-51: os 33 projetos de referência do Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
+`docs/estudio-evolucao/multiplayer/guia-pedagogico.md`. O que não pode regredir:
+
+- **Um catálogo só** (`src/examples/multiplayer/catalog.ts`): dez motores × cooperação, turnos e
+  ação, mais três híbridos (Jogo 2D, Jogo 3D, Pygame Zero). `referenceExamples` e
+  `hybridReferenceExamples` são recortes do mesmo array. As regras saem dos arquétipos de
+  `rules.ts` e viram código pelos construtores do contrato (`source.ts`: `mp.rules.setShared`,
+  `sz.rules.declare_winner`...); a parte da tela sai de `programs.ts`, só com APIs que os exemplos
+  oficiais de cada motor já usam e sem arte nova.
+- **Prova:** `tests/multiplayer/reference-examples.test.ts` (o teste do plano) roda cada exemplo
+  pelo executor `reference-examples.ts`: abre no editor (Ponte no JavaScript; analisador CPython
+  3.14.2 e blocos no Python), compila pelo compilador da MP-08 e confere as regras byte a byte com
+  o catálogo, joga na sala local do laboratório com o kernel qualificado (4 pessoas; turnos e
+  híbridos também com 2) e passa pelos alvos (Pro e cópia web no JS; cópia web recusada e pacote
+  local no Python). Mudou um arquétipo, um texto ou um motor: rode o arquivo (sandbox desligado) e
+  `bun run gen:multiplayer-examples` (o índice leve do servidor e os dados do editor, conferidos no
+  CI por `check:multiplayer-examples`).
+- **Só a equipe vê:** a seção "Exemplos de referência" mora na aba "Quatro jogadores"
+  (`multiplayerLab`) e ainda pede `useStudioExamplesVisible` (`ReferenceExamplesSection.tsx`, `lazy`
+  no painel). ⚠️ Ela baixa SÓ `examples/multiplayer/__gen_editorData.ts` (gerado, sem import) e a
+  entrada que a galeria já usa (`projects/projectFromIR`). Importar sob demanda a Ponte, o gerador ou
+  os blocos daqui reprovou o `initialBundleBudget` (BlocksMode com 23 arquivos, teto 20): import
+  dinâmico de um módulo que o modo já carrega vira um pedaço próprio.
+- Texto da tela da criança: "a sala", "a sua vez", sem "servidor" nem "pais" (o teste confere).
+
+## O Estúdio nas peças do design system, do Construtor ao Realizador (25/12/2026)
+
+As telas são as dos canvases das faixas ("Editores"). Quem manda é `usePecasDoKids()`: ligado (community-kids,
+playground com `?faixa=`), o Estúdio usa `@sistemazero/ui/kids`; desligado (Admin, Família, testes), o desenho de
+sempre. A barra do alto é a `BarraDaFaixa` nas sete faixas (`useBarraDoKids()`: Faísca e Explorador sempre, as outras
+no Kids). Na Faísca ela leva o Desfazer com a palavra, e "Mais opções" só existe quando algo não coube; dentro
+da aula em tela cheia ela recebe os botões da aula. O miolo (palco claro, mesa, gaveta de baixo) segue
+`useTelaDoKids()`: Explorador sempre, do Construtor em diante só no Kids; a Faísca tem o palco dela.
+
+**Antes de desenhar algo, procure aqui.** Nenhuma tela do Estúdio monta botão, campo, aviso ou espera à mão:
+
+| Para | Use |
+|---|---|
+| Botão | `Button` (`ui-internal`): `variant` diz o papel, `icone` só aparece no Kids e tira o emoji do texto |
+| Janela | `Modal` e `ConfirmDialog`; `kids={{ largura }}` escolhe a medida; o X fecha, então `closeLabel` só vale fora do Kids |
+| Pé da janela | `PeDaJanela` (no Kids o principal vem primeiro) e `BotaoDeDesistir` ("Agora não") |
+| Escrever, escolher numa lista, marcar | `CampoDaJanela`, `ListaDaJanela`, `CaixinhaDaJanela` |
+| Coisas guardadas, uma por linha | `LinhasDaJanela` e `LinhaDaJanela` |
+| Nota e falha numa janela | `NotaDaJanela` |
+| Parte pequena abrindo | `Abrindo`; área inteira é `EditorSkeleton` ou `EsperaDoEstudio` |
+| Recado curto em cima de uma área | `AvisoDaArea`; a área que não abriu é `EstudioNaoAbriu` |
+| Problema do jogo ou do código | `layout/CartaoDeProblema` |
+| Abas da gaveta de baixo | `layout/AbasDaGaveta`, com o conteúdo de `classicDockTabs` ou do `ProDock` |
+| Partes em tela menor (Blocos e Jogo; no Pro do celular, Arquivos, Código, Jogo e Saída) | `AbasDaTela`, por `TabStrip daTela` ou direto |
+| Alto do jogo e Rodar/Parar | `preview/CabecalhoDoJogo`; mostrar ou esconder o jogo é `useLadoDoJogo` |
+| Desenho do tipo de arquivo | `code/LadrilhoDoArquivo` |
+| Materiais do projeto | `assets/tabs/common` (`CartaoDoMaterial`, `GradeDosMateriais`, `AcaoDoMaterial`) |
+| Galerias de trazer | `assets/pecasDaGaleria` (procurar, cartão, "abrindo, não abriu, vazia", revisão do Molda) e `trazer/TrazerPecas` |
+| Extensão ou exemplo em "Mais blocos" | `extensions/CartaoDoConjunto` |
+
+- **CSS:** `styles/kids.css` (barra, jogo, painéis), `gavetas.css` (Blockly), `codigo.css` (Monaco), `pro.css` (Estúdio
+  de código) e `janelas.css`. As quatro últimas ficam fora de `@layer`: o CSS que o Blockly injeta e as utilitárias
+  venceriam. Toda regra que muda uma tela de outros apps começa em `[data-sz-kids]`.
+- **Gavetas:** `blockly/drawerCategory.ts` desenha a linha da coluna, `titledFlyout.ts` abre espaço para o título e
+  `blocks/AltoDaGaveta.tsx` escreve o nome e o "Fechar a gaveta". Os nomes das gavetas não mudam: os cursos gravados
+  falam deles.
+- **Painel do Zappy:** no Kids abre no lugar do jogo (`lugarDoPainel` do `Shell`, por portal), e não por cima.
+- **Textos:** `core/i18n/shared` é só o que a LISTA de projetos usa; o do editor mora em `editor` e o do código em
+  `pro`. Chave do editor em `shared` reprova `initialBundleBudget.test.ts` (120.000 bytes comprimidos).
+- ⚠️ No playground, os blocos Python, o Pro rodando e a imagem do Zappy não existem: fotografe até "Preparando".
+
+## O Estúdio do Explorador no design system (25/12/2026)
+
+É a página 7c do canvas do Explorador. Vale no Estúdio livre e no bloco de aula, com as peças de
+`@sistemazero/ui/kids`. O jogo escuro continua só na Faísca.
+- **Barra:** `layout/topbar/BarraDaFaixa.tsx` sobre a peça `BarraDoEditor`; a `Topbar` guarda o que cada botão
+  faz. Sem espaço, os botões entram em "Mais opções": abaixo de 896px Versões, Apoios e a ajuda; abaixo de 640px,
+  também Desfazer e Refazer (`layoutBreakpoints.ts`). "Mais opções" e a ajuda abrem no lugar do jogo.
+- **Mesa:** Achar os blocos, Aumentar, Diminuir e Lixeira são botões de verdade (`BotoesDaMesa`), fora do SVG. Os
+  controles do Blockly ficam escondidos. A lixeira é `[data-sz-lixeira]`: roteiro e teste procuram por ela, e não
+  por `.blocklyTrash`, que continua nas outras faixas.
+- **Jogo:** `.sz-jogo` em `styles/kids.css`. O selo é `[data-sz-selo-do-jogo]`; o lembrete é o `.sz-lembrete`;
+  Personagens e Cenários estão em `ArrumacaoExplorador.tsx`, com as ações escritas ao lado do título. Quando falta
+  altura, quem diminui é a cena.
+- **Recados por cima do jogo:** `AvisoDaPrevia` (travou, preparando, não abriu) e `ProStageState` (parou). No Kids
+  usam a peça `AvisoNoPalco`; no admin e na Família, o cartão de sempre.
+- **Primeiros passos** (`FirstStepsTour`): dois balões, um ao lado das gavetas e outro ao lado do jogo.
+- **Na aula**, a atividade põe Recomeçar, Reduzir e Enviar na barra pelo `useStudioHostChrome().actions`; depois do
+  envio, "Compartilhar" chama `StudioHandle.openShare()`, só quando a aula deixa compartilhar.
+- ⚠️ O playground só fica igual ao app com `?faixa=explorador`, que liga o `PecasDoKids`, o `data-band` e a régua.
+- ⚠️ O "Começar" pulsa sem parar: no Playwright, toque no ponto da tela (`page.mouse.click`).
+
+## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-50-EXPORT-WEB-20261224.md`. O que não pode regredir:
+
+- **A cópia nunca fala com o servidor das salas.** "Baixar para publicar" e "Baixar o código" (clássico
+  e Pro) trocam, SÓ na cópia, o runtime do Multiplayer da plataforma (`runtime.ts`) pelo runtime da
+  cópia (`official-extensions/multiplayer/exportCopy.ts`): mesmo contrato (`SZMultiplayer.attachRun`,
+  `mp` que o aluno não troca), `mp.*` para com o aviso, aviso fixo fora do código do jogo, e nada de
+  `fetch`/socket/XHR/`EventSource`/beacon nem escuta de `message`. Sem bilhete, sala, convite,
+  segredo ou endereço da borda no pacote.
+- **O botão abre só o player oficial da publicação** (`https://<origem oficial>/jogar/<id>`, lançador em
+  `multiplayer-client/src/export-launcher.ts`, quatro origens fixas). A origem vem do app em que o
+  Estúdio está aberto (`platformOrigin` = `window.location.origin`, passado pelo `ExportDialog` e pela
+  `Topbar`) e só vale se for oficial; o id é o link do Mural do projeto. A janela nova perde o `opener`
+  (e os apps têm COOP `same-origin`): nenhum canal volta para a cópia. Quem decide se joga é a
+  plataforma, na hora (MP-26). Janela bloqueada mostra o endereço para abrir à mão.
+- **A fonte fica como está.** O mapa clássico recebe a cópia por `options.multiplayer` (a conversão
+  para o Pro recusa a opção: ela precisa da cópia da plataforma, que a MP-44 confere pelo hash). No
+  Pro, só a cópia INTACTA da plataforma é trocada (`applyProMultiplayerExport`); uma cópia alterada
+  pelo aluno vai como está, com aviso, e o projeto não muda. `sz-multiplayer/manifesto.json` leva o
+  registro conferido (motor, mínimo, `rulesHash`, manifesto da compilação) e o player; o PWA o conhece.
+- **Python:** a cópia web com Multiplayer é RECUSADA (`PYTHON_MULTIPLAYER_EXPORT_REFUSAL`, botão
+  desligado no diálogo): o executor do ambiente Python recusa o Multiplayer sem a ponte da
+  plataforma, e o pacote não rodaria. Falta uma release do ambiente com o `sz` da cópia.
+- **Harness `--target=web-export`** (`tests/multiplayer/webExportTarget.ts`): sem cenários (a partida da
+  cópia é a do player oficial, alvo `browser`); confere manifesto, fonte, motor igual ao da plataforma,
+  origem externa, arquivo local com janela bloqueada, ausência de segredo e o Pro convertido. Python:
+  a recusa. E2E: `e2e/export-multiplayer.spec.ts` (Chromium, Firefox e WebKit).
+
+## MP-44: o Multiplayer no Pro JavaScript, provado pelos bytes das cópias (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-44-PRO-20261224.md`. O que não pode regredir:
+
+- **O descritor sai das cópias, nunca de nome, texto ou npm.** `resolveProMultiplayerDescriptor(tree,
+  metadata)` (`modes/pro/multiplayerDescriptor.ts`) lê a declaração preservada pela conversão
+  (`installedExtensions`: um dos cinco motores JavaScript + o Multiplayer na versão de autoria) e
+  confere o sha256 da cópia do motor e da cópia do Multiplayer nos caminhos que a conversão escreve:
+  `public/sz-ext/<id>.js` nos 2D (scripts clássicos) e `src/converted/sz-ext/<id>.js` nos 3D
+  (módulos). Lista vazia, cópia com um byte trocado, cópia de outro motor, variante com cenário
+  (Pinta/Molda), cópia publicada antes (pede "Atualizar o motor") e SDK alterado recebem
+  diagnóstico; a árvore nunca muda. Bibliotecas do `package.json` não contam como extensão.
+- **A tabela é a de agora, conferida pela porta nativa.** `multiplayerCopies.generated.json` sai de
+  `gen:pro-engine-copies` (`currentProMultiplayerInventory` em `proEngineCopies.ts`): para cada
+  variante que a conversão pode escrever, é qualificada só a que o `multiplayerRuntimeFor` da linha
+  do motor (`official-extensions/multiplayer/preview/*Prelude.ts`) troca pela variante com a porta
+  nativa. Não acumula histórico (ao contrário do inventário 2D do Core); o gerador formata com o
+  Biome do repositório. O teste `multiplayerDescriptor.test.ts` reprova quando um motor ou o
+  Multiplayer muda sem regenerar. O inventário do Core (`pro-engine-copies`) e os arquivos de
+  plataforma isentos do teto de 256 mil continuam só os dos 2D.
+- **O compilador do servidor confere as cópias no Pro JavaScript.** O descritor de quem chama precisa
+  ser igual ao das cópias; só os dois caminhos conferidos e os arquivos `.d.ts` (nunca rodam no jogo)
+  ficam fora da leitura das regras. Antes, um projeto convertido de verdade não compilava (o motor
+  copiado estourava o limite de análise). O Pro dá as mesmas regras do Clássico nos cinco motores.
+- **SDK tipado.** O contrato do `mp` mora em `multiplayer-client/src/authoring/sdk-contract.ts`; a
+  sessão e `rules.ts` o cumprem com `satisfies` (método a mais, a menos ou com outra assinatura não
+  compila). `gen:pro-runtime-declarations` emite dele `src/sz-platform/multiplayer/*.d.ts`, e
+  `proRuntimeDeclarations('multiplayer')` acrescenta o `globals-multiplayer.d.ts` (`var mp`). A
+  conversão de um projeto com Multiplayer leva esses tipos; o Monaco do Pro aponta método inexistente.
+- **Laboratório e sala:** desde 28/12/2026 abrem o Pro com a projeção das cópias (ver a seção
+  "MP-44 e MP-50: a ponte do Pro com o host"). `lab.problem.pro` ficou só para as cópias que não
+  dão o descritor; o Mundo 3D do Pro recusa com `pro-world`.
+- **Harness `--target=pro`.** `tests/multiplayer/proTarget.ts` converte o projeto da família pela
+  conversão real, confere `pro-descriptor`, `pro-altered-copy`, `pro-native-port` e `pro-rules` e
+  roda os cenários com o runtime copiado no projeto Pro (as janelas da bancada aceitam `runtime`).
+  `adapter-harness-pro.test.ts` roda o Jogo 2D nos três modos e os outros quatro no cooperativo; o
+  runner cobre os cinco nos três modos.
+
+## Os personagens prontos em 3D na mesa da Cena Viva (23/12/2026)
+
+Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. Agora os nove têm modelo.
+- **Troca automática** (`cena-viva/readyModels.ts`): `pronta:<nome>` segue nos blocos e no projeto. Na mesa 3D, a
+  prévia, a capa e a exportação acrescentam o modelo da biblioteca dos cursos (`modelo-curso:<sha>`) de quem está em
+  cena. No palco 2D nada muda. Jogos antigos na mesa ganham os modelos sem migração. Desenho do Pinta continua plano.
+- **Vista** (`runtimeView3D.ts`): `playClip` toca `parado`, `andar` e `pular`; `dress` liga a pose do Trocar pose e o
+  rosto do Carinha. O balão roxo só aparece em quem não tem aquele rosto (Molda e Zappy).
+- **Dois na mesma casa** ficam lado a lado (`sideBySide`, `LADO_A_LADO`), cada um do lado de onde veio. É só o
+  desenho: a casa, o Encostar e o estado são os de sempre.
+- **No palco 2D, quem anda passa na frente** (decisão dela, 25/12/2026): `P.frente` é a ordem de desenho e de
+  toque durante o jogo. `P.order` é a ordem da criança ("Pôr atrás", "Pôr na frente"), que volta no recomeço.
+- ⚠️ `runtimeStage.ts` e `runtimeView3D.ts` viram UM texto só, no mesmo escopo: função com o mesmo nome nas duas
+  substitui a outra em silêncio (um `animate` da vista apagou a estrela que voa e o pulso dos botões).
+- ⚠️ No Windows, o Chromium do Playwright trava quando é aberto pelo Bun: os roteiros de navegador rodam no Node.
+- Modelos, folha de conferência e desenhos para os vídeos: `arte/cena-viva-mesa/README.md`. Testes:
+  `cena-viva/__tests__/readyModels.test.ts` e o caso "quem chega na casa de outro" em `stage3d.test.ts`.
+
+## As gavetas do Explorador direto na coluna (24/12/2026)
+
+- Vale no Estúdio livre e no bloco de aula: os dois ligam `features.explorador` pelo `cenaVivaEditorSetup`.
+- **Paleta:** `exploradorToolbox` (`cena-viva/faisca.ts`) recebe a paleta comum pronta e põe as gavetas da
+  Cena Viva no topo. Saem a linha "Cena Viva", Pesquisar, Blocos deste jogo (empurrava as gavetas no primeiro
+  bloco) e as Áreas (ofereciam "Ao iniciar", onde bloco da Cena Viva não encaixa). Outros blocos liberados
+  ficam embaixo, com as Áreas. Categoria dentro de categoria começa no Construtor (Jogo 2D).
+- **Tocar para pôr abre espaço** (`makeRoomBelow`, `blockly/tapToAdd.ts`, também na Faísca): a pilha que cresce
+  empurra para baixo a que ela cobriria, no mesmo Desfazer do toque. `passos-cena-viva.mjs` reprova pilha em cima de pilha.
+- **A paleta igual não se refaz** (`faiscaKey` no `BlocklyPanel`); ao trocar de personagem ela se refaz e
+  `keepCenaDrawerOpen` devolve a gaveta aberta.
+- **Barra de baixo:** `useClassicDockTabs` (`components/layout/classicDockTabs.ts`) diz as abas; sem aba, a
+  barra não existe. No Explorador, nos blocos, só sobra a de jogar junto; na Ponte tem todas. O
+  `FirstStepsTour` tem dois balões na faixa.
+- **Palco com 44% da largura** (`BlocksMode`), como na Faísca: com 35% as estrelas saíam cortadas no tablet.
+  Em prévia estreita (celular, Ponte) os botões e as estrelas do Explorador encolhem (`runtimeStage.ts`).
+- **Sem piscar (24/12/2026):** arrumar o palco (casa, escolhido, pôr, tirar, cenário) não refaz o documento da
+  prévia. `cena-viva/arrumacaoAoVivo.ts` separa o cabeçalho da cena dos programas e
+  `components/preview/useCenaSemRecarga.ts` manda só ele ao palco aberto (`sz:cena-viva-arrumar`); sem resposta em
+  0,7 s, recarrega. Código não entra num documento aberto (CSP por hash): mudança nos programas recarrega, e também
+  um personagem pronto da mesa 3D que o documento não trouxe. Quem mudar o formato do cabeçalho em `codec.ts` muda
+  `separarArrumacao` junto. Toda troca de documento, de qualquer projeto, é coberta por uma foto do jogo que sai
+  (`preview/trocaSemPiscar.ts`, `useTrocaSemPiscar.ts`), pedida já na edição. Prova: `e2e/cena-viva-sem-piscar.spec.ts`.
+- **O jogo só começa no Rodar (26/12/2026, pedido dela, só com `features.explorador` na Cena Viva):** o projeto
+  abre parado; mudar um bloco para o jogo com cada um onde está e NÃO refaz o documento
+  (`useCenaSemRecarga`, `montagem`); o Rodar ganha contorno amarelo e pulsa até o próximo teste. Regra no
+  `PreviewIframe` (`montaParado`), palco em `montagemDoPalco` (`palcoExplorador.ts`, mensagem `sz:cena-viva-montagem`).
+  Com o programa velho, o Rodar do palco não chama o motor: avisa o Estúdio, que abre o documento novo. A foto da
+  troca sai na edição e não vence enquanto o jogo está parado: tirada no Rodar, ela atrasava o começo. Rodar com o
+  jogo escondido traz o jogo já rodando (`uiStore.cenaRodarAoAbrir`). Faísca, player e site exportado não mudam.
+  O sinal do bloco no lugar é o quique do Encaixe (`snapFeedback.ts`), que o Explorador também tem.
+  ⚠️ O Rodar em destaque pulsa: no Playwright, `click({ force: true })`. Prova: `e2e/cena-viva-sem-piscar.spec.ts`.
+- **"Uma mudança, um teste"** não conta escolher personagem nem o comentário do alto do código (`codigoDoJogo`), e
+  na aula (`features.extensions` desligado) só convida a rodar: a aula manda pôr dois ou três blocos antes.
+
+## A trilha de jogos do Explorador na Cena Viva (23/12/2026)
+
+- **Pergunta por último:** um "Começar" cujo primeiro passo é Se ou Repetir até arranca depois dos outros
+  "Começar" (`later` duas vezes, `runtimeEngine.ts`). Sem isso, "apagar a luz" e "pular até acender" davam
+  resultados diferentes conforme a ordem na mesa. O simulador dos objetivos
+  (`core/learning/cena-viva-result.ts`) segue a mesma regra: mudou um, mude o outro.
+- **Segurar para ouvir** também no Explorador: `attachCenaHold` (`components/blocks/faiscaEditor.ts`), ligado
+  pelo `BlocklyPanel` com `keepTouchMenu`: no toque, segurar um bloco da bancada fala e, logo depois, o menu
+  dele abre (sem mouse, duplicar, colar e perguntar ao Zappy só existem ali). Na Faísca, só fala.
+- `sz_cv_andar` no `SERVER_BLOCK_CATALOG` aceita `subir` e `descer` (`ALTURA`): sem elas a autoria recusava
+  objetivo da mesa 3D.
+- **Quem está rodando não muda de casa:** arrastar no palco pede o jogo parado (Começo ou Parar). A fala da
+  aula precisa mandar esse toque.
+- Prova dos toques de cada aula no editor: `scripts/cursos/estudio/conferir-passos-explorador.ts`.
+
+## O jogo pronto da aula espera a bandeira verde (23/12/2026)
+
+`StudioProjectPlayer` ganhou `waitForFlag` (só vale em projeto com a extensão `cena-viva`): injeta
+`CENA_VIVA_WAIT_FLAG_HINT` (`cena-viva/stageHint.ts`, `__szCenaVivaParado = "bandeira"`), que o motor lê
+uma vez. O palco abre parado, a bandeira pulsa até o toque, nenhum personagem fica com o quadro amarelo e
+o toque nele não faz nada. O `project-play-activity.tsx` do member-shell liga sempre; o Estúdio, não.
+⚠️ A bandeira pulsa sem parar: no Playwright, `click()` espera o botão parar e nunca clica. Toque no
+ponto da tela (`page.mouse.click`). Prova: `community-kids/e2e-scenes/project-play.spec.ts` (os sete cursos
+da Faísca).
+
+## "Meus jogos": uma galeria só para as sete faixas (25/12/2026)
+
+- **Onde:** `ProjectList` lê a lista, confere o direito de criar e grava; `projects/galeria/` diz o que
+  cada toque faz; o desenho é a `Galeria` de `@sistemazero/ui/kids/galeria`, a mesma do Pinta, do
+  Molda e do Pensa. Sem faixa (Família, Escola, playground) é a do Realizador, a original. O que muda
+  de uma faixa para a outra está em `regrasDaGaleria` (`ui/src/kids/galeria/assunto.ts`).
+- ⚠️ A galeria, o "Novo projeto" e os Apoios chegam por `lazy`: as peças e os ícones passariam do teto
+  do `initialBundleBudget`. `ProjectList` não importa `@sistemazero/ui/kids` nem `lucide-react`.
+- **Começar** (`comecar-um-jogo.tsx`, Faísca e Explorador): "Onde vai ser o seu jogo?" (no palco, na
+  mesa 3D ou outro jogo), "Começar de um modelo"/"Mudar um pronto" e "Outros tipos de jogo". Na
+  Faísca o jogo nasce com nome (`nomes.ts`); no Explorador a criança dá o nome. A pergunta da Faísca
+  sai DENTRO do toque (`perguntar-onde.ts`): o iOS só libera a voz assim. Os prontos são achados PELO
+  NOME nos exemplos da Cena Viva (`jogos-prontos.ts`) e só aparecem os que cabem no repertório.
+- **Novo projeto** (`components/projects/NewProjectModal.tsx`), do Construtor em diante e no "Outro
+  jogo": a linguagem, blocos ou código e o ponto de partida. A linguagem, o jeito e o palco são
+  `radio`; os pontos de partida são botões com `aria-pressed`.
+- **Trazer** (`trazer-um-jogo.tsx`): até o Explorador, uma janela com um adulto; depois, direto ao
+  arquivo. `importProjectFile.ts` lê sob demanda e devolve a recusa por chave (`importRefusal.ts`); a
+  frase de cada uma mora em `RECUSAS`. Teste que importa um arquivo carrega o módulo antes.
+- **Jogo antigo** (`jogo-antigo.ts`): "Este jogo é antigo e não abriu", com a cópia guardada e o baixar.
+- **No celular** (menos de 40rem, Explorador), tocar num jogo abre "Jogar" e o aviso de que os blocos se
+  mudam no computador ou no tablet. Python e Pro abrem direto. "Só jogar" e "Ver rodando" são `jogar.tsx`.
+- **O selo do lugar** (`lugares.ts`): lê `szCenaViva.palco` da partição de blocos, também no armazenamento
+  regional, sem campo novo no formato.
+- **Tirar daqui:** some na hora, com 6 s para trazer de volta (`DESFAZER_MS`); depois vira a marca do
+  servidor por 30 dias. Sem as marcas (Família, Escola), a pergunta vem antes e o jogo é apagado de vez.
+- **Voz:** quem hospeda dá o Ouvir (`PecasDoKids`); sem ele, a galeria sai sem o botão.
+- Testes: `projects/__tests__/ProjectList*.cases.tsx` e `projects/galeria/*.test.ts(x)`.
+- **Marcas do host** (lote 2, `projects/gameMarks.ts`, `ProjectListProps.gameMarks`, tipo
+  `StudioGameMarksAdapter`): o host (Kids) lê as marcas UMA vez por lista montada, depois da
+  primeira leitura. Os tirados somem da lista (todas as faixas; os nomes em uso seguem contando
+  eles); os tirados há mais de 30 dias que estão neste aparelho são apagados de vez
+  (`deleteProject`, que leva a lápide à nuvem) e confirmados (`deleted`); o nome novo do
+  responsável é aplicado como dono (`renameProject`) e confirmado (`applied`). Com o adaptador, o
+  "Tirar daqui" da Faísca grava a marca (`onRemove` da galeria) no lugar de apagar; se não gravou,
+  o jogo volta com "Não deu para tirar agora. O jogo continua aqui.". Sem o adaptador, apaga como
+  antes. ⚠️ O gancho entra no pacote da lista (`initialBundleBudget`): o store vem por `import()`.
+  Teste: o caso "Faísca com as marcas do host" em `ProjectList.hostChrome.cases.tsx`.
+
+
+## Tirar um cenário do palco da Cena Viva (17/12/2026)
+
+Pedido dela: só dava para tirar personagem. Decisão: qualquer cenário (pronto ou trazido do Pinta)
+sai da fileira Cenários, com Desfazer; o desenho continua nos materiais do jogo.
+- **Dado**: `CenaStageData.fora?` / `CenaStage.fora?` (`stage.ts`): nomes válidos, sem repetir,
+  nunca o `inicio`, teto `CENA_MAX_HIDDEN_SCENES`; a chave some vazia. Viaja no esquema da IR
+  (`ir.ts`) e no código (`fora: ["…"]`, só com a lista; o leitor da Ponte a aceita como chave
+  opcional, e lista vazia/repetida/com o começo deixa a cena como código avançado). O motor não lê.
+  Projetos sem a lista geram o MESMO código.
+- **Pedidos** (só da fila `uiStore.cenaArrumacao`, nunca do iframe): `tirarCenario {cena, inicio?}`
+  (o do começo só sai com outro no lugar; `hideCenaScene`) e `porCenario {cena}` (volta já como o
+  do começo; `showCenaScene`). Escolher como começo um tirado (`inicio`, inclusive pela gaveta do
+  Pinta) também o devolve. Gravados com `{undoable: true}`: um Desfazer.
+- **Tela** (`CenaArrumacao.tsx`, `.sz-cena-scene*`): o cenário do começo tem a lixeira no canto
+  ("Tirar o cenário <nome>"), só para quem edita e só com outro à vista. O + dos Cenários, com algum
+  tirado, abre a bandeja "Qual cenário" (os tirados e o Trazer do Pinta); sem tirados, o de antes.
+- **Menu de cenário dos blocos** (`blocks.ts`): esconde os tirados, menos o valor do próprio bloco
+  (`ActorPickerContext.current`, passado pelo `FieldActorPicker`; sem ele o valor fora da lista
+  viraria "quem?").
+- Testes: `CenaArrumacao.test.tsx` ("tirar um cenário"), `__tests__/arrumacao.test.ts` (pedidos e
+  Desfazer), `__tests__/codec.test.ts` (Ponte com `fora`) e `__tests__/sceneAssets.test.ts`.
+
+## Contato só no corpo: a caixa de contato dos modelos 3D (17/12/2026)
+
+Plano "Pinta e Molda do Inventor", seção 3. O Molda do Inventor marca peças sem contato (a
+bandeira, a antena); no .glb elas saem com `extras: { szSemContato: true }` no NÓ, que o
+GLTFLoader copia para `userData.szSemContato`.
+- **Carregador comum** (`three3dModelsRuntime.ts`): o `measure` (uma vez por molde) devolve em
+  `bounds.contact` a caixa só dos nós sem a marca (nem neles nem num ancestral). Sem marca, ou com
+  tudo marcado, `bounds.contact === bounds`. O `fit` escala e posiciona pela caixa INTEIRA (como
+  antes) e devolve também `contact: {hw, hh, hd, x, y, z}` (meias-medidas e centro do contato, no
+  espaço do pai da raiz).
+- **Só a colisão troca**: Jogo 3D (`runtimeModelAssets.ts`) leva o centro do contato para o objeto e
+  grava `hw/hh/hd` do contato; o toque, o sólido e o chão (`boxOf`, `solidParts`) pulam a peça
+  marcada como pulam a `szSemCaixa` (`outOfBox`). Avançado: a `partBox` do molde usa as
+  meias-medidas do contato e soma o centro (`cx/cy/cz`) na união. Mundo 3D: o raio do colisor do
+  "Pôr" e do espalhado sai do contato (o círculo continua no meio do modelo).
+- Catraca: +~1,1 mil caracteres nas oito entradas (`runtimePayloadBudget.test.ts`). Testes:
+  "caixa de contato" em `three3dModelsRuntime.test.ts` e o caso `szSemContato` em
+  `game-3d/__tests__/beginner.test.ts`.
+
+## A moldura do Família (17/12/2026)
+
+Lote D do Pensa do Família (canvas "Pensa do Família · proposta", prancha "Um padrão, quatro
+editores"). O desenho é compartilhado: `@sistemazero/ui/editor-frame` (`EditorFrameHeader`,
+`EditorFrameBar`, `EditorFrameFooter`) e as `.sz-ed-*` do `tool-chrome.css`.
+- **Quando**: `StudioHostChrome.frame?: EditorFrameInfo | null` (`studio/host-chrome.ts`, espelho
+  do `HostChrome.frame` do member-shell). Só a conta adulta do Família manda (`/estudio` →
+  `StudioFullClient` → `useHostChrome`). `components/layout/frame/useStudioFrame.ts` devolve o
+  `frame`, menos na Faísca (`null`: a barra dela é a do design system). Sem `frame` a `Topbar` e o `Shell` são os de
+  sempre, com o mesmo DOM (o Zappy, o ⋯ e o Compartilhar viraram variáveis usadas nos dois ramos).
+- **Cabeçalho marinho** (no lugar da `.sz-bar`): menu do host, `back` do chrome ("Voltar para
+  Criar"), o seletor das quatro ferramentas, o título = nome do projeto com o lápis (o `rename` da
+  store, o mesmo do `ProjectNameField`), o guardar em palavras (`frameSaveState`: "Guardado na
+  conta", "Guardando…", "Alteração ainda não guardada", "Não deu para guardar", "Guardado neste
+  aparelho"; nunca "Salvo", por causa do `smoke.spec.ts`), o `HostStatusSeal` só com a nuvem fora
+  do `ok`, "Meus jogos" (= `exitToProjects`, o antigo `BackBrand`) e os Apoios
+  (`CreatorPresentationControls`).
+- **Barra branca** (`EditorFrameBar`, "Comandos do Estúdio"): Rodar/Parar (`ProRunControls`, com
+  os `data-live-target`, nas mesmas condições do meio da barra), Zappy, Versões, ⋯ e Compartilhar;
+  Desfazer e Refazer no `end`, sempre (a barra quebra linha, então nunca vão para o ⋯).
+- **Rodapé** (`frame/StudioFrameFooter.tsx`, montado pelo `Shell` depois do corpo, nos três
+  layouts): à esquerda o segmentado Blocos/Ponte/Código (sai da barra); à direita "Testar jogo",
+  que chama o MESMO `proRun` do Rodar (`actions.run()` + `revealStage()`). É sempre "Testar jogo":
+  rodando, testa de novo do começo (a prévia clássica roda sozinha; um "Parar o teste" ficaria
+  quase sempre no lugar do nome da ação); o Parar é o da barra. Desligado, o motivo vem pelo
+  `actionHint` da ui (escrito ao lado e no `aria-describedby`; `frameActionReason`: prévia
+  desligada pelo host, navegador sem suporte, jogo ainda abrindo). Sem `data-live-target`.
+- CSS do Estúdio (`studio.css`, bloco final): as peças `.sz-bar-*` leem `--sz-bar-*`, que só a
+  `.sz-bar` define; na moldura elas vêm das `--sz-ed-*` (44px). No Estúdio estreito
+  (`data-sz-frame="narrow"` na raiz do `Shell`) o cabeçalho quebra linha e o título tem base de
+  8rem: a 320px o nome aparece numa segunda linha e nada corta (conferido no navegador).
+- Playground: `?familia=1` (`playground/familiaFrameDemo.tsx`) põe o chrome do Família com as
+  quatro ferramentas e `data-sz-system="familia"` no `<html>`; `/editor/familia-demo?familia=1`
+  cria e abre um projeto de demonstração. Sem a paleta do Família (que mudaria o kids do
+  playground), as cores são as reservas do `tool-chrome.css`, que são as do canvas.
+- Teste: `components/layout/frame/StudioFrame.test.tsx` (cabeçalho, renomear, "Meus jogos",
+  Desfazer/Refazer no fim, modos no rodapé, "Testar jogo" parado e rodando, motivo do desligado ligado ao botão,
+  Faísca e a `.sz-bar` sem moldura, as frases do guardar).
+
+## As janelas "Trazer do Pinta / do Molda" do Construtor ao Realizador (16/12/2026)
+
+Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq),
+a parte das outras faixas. Decisões dela: a janela única "só 13+"; o "mudou no Pinta" só quando o
+desenho do jogo ainda é diferente.
+- **A lógica de trazer saiu das janelas** (`components/assets/importers/`): `usePintaImporter`,
+  `useMoldaImporter` e `useTeamImporter` (lista, cancelamento por projeto, `add`, `busyId`, erro).
+  As janelas de uma fonte só usam os mesmos hooks e seguem com os testes de antes. O `add` do Pinta aceita
+  `{refresh}` ("Atualizar no jogo": troca a imagem, mantém o nome) e `{background}`; só fecha com
+  `closeAfterAdd`. As regras puras moram em `trazer/trazerModel.ts` (busca sem acento, ordem,
+  contagens, "mudou" = `drawing.updatedAt > asset.libRevision`, "Novo no Pinta" = fora do jogo e
+  das últimas 24 h, tamanho e data curtos).
+- **Construtor e Inventor** (`config.construtor`, o Inventor liga os dois): `trazer/TrazerPagina.tsx`
+  (sob demanda) TROCA o conteúdo da "Materiais do jogo" (sem modal por cima): Voltar e o caminho,
+  busca, Ordem, Grade/Lista, fichas com o número, prévia grande com a dica do tipo e um botão
+  ("Adicionar ao projeto", "Atualizar no jogo" ou "Usar como cenário"). Trazido, volta à aba certa
+  com "<nome> entrou no jogo." (`role=status`); o `pinta-cenario` fecha como antes. Inventor: lista
+  de saída, 6 por linha e "Nome no código". Esc e o fundo voltam aos materiais.
+- **Arquiteto, Visionário e Realizador** (`features.arquiteto`, desligado se faisca, explorador ou
+  construtor estiver ligado): `trazer/TrazerMateriais.tsx`, uma janela com as fontes que o host dá
+  (Pinta, Molda, Equipe), "Tamanho do projeto", filtros TIPO e USADO EM ("Este jogo" e "Fora deste
+  jogo": só o jogo aberto), grade de 7 (o "7 por linha" some quando a janela tira colunas), marcar
+  vários (Espaço, `/`, Ctrl+A nos visíveis, Enter) e trazer um por vez: erro num não para os
+  outros ("3 de 4 trazidos. Não deu certo: …"), o do projeto vira Atualizar, a revisão do Molda
+  pergunta na barra. Copiar o nome de código. Abre da "Materiais do jogo" e do trilho do Pro
+  (`ProAssetPaths`, só JavaScript).
+- Python, adultos, aulas sem faixa e Admin: as janelas `PintaImportDialog`, `MoldaImportDialog` e
+  `TeamImportDialog`, com o cartão e os avisos de `pecasDaGaleria.tsx`.
+- ⚠️ O `Modal` tem `max-w-[640px]` na base e o `cn` só junta classes: janela mais larga precisa do
+  `!` (`max-w-[96vw]!`). Sem ele as duas janelas ficavam com 640 px (a prévia ia para cima).
+- ⚠️ O `accent-soft` do tema kids é um azul escuro: ficha escolhida é o azul chapado com texto claro.
+- Resumos com dados do cartão, opcionais: `StudioPintaDrawingSummary` ganhou `frames`, `width`,
+  `height`, `tiles`, `cols`, `rows` (o Pinta os preenche); `StudioMoldaCreationSummary`, `bytes`.
+- Testes: `trazer/trazerModel.test.ts`, `__tests__/TrazerJanelas.cases.tsx` (runner
+  `TrazerJanelas.test.tsx`), o caso do Arquiteto em `ProAssetPaths.test.tsx`, `config.test.ts`.
+  Playground: `?faixa=construtor|inventor|arquiteto`, "Mais opções" → Imagens → Trazer do Pinta.
+
+## A gaveta "Trazer do Pinta / do Molda" da Cena Viva (Faísca e Explorador, 16/12/2026)
+
+Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq);
+decisão dela: "Implementar as duas". `cena-viva/CenaTrazer.tsx` (sob demanda, do `CenaArrumacao`).
+- **Quando**: com `features.faisca` ou `explorador` E a galeria do host (Pinta no palco 2D, Molda
+  na mesa 3D). O "Trazer do Pinta"/"Trazer do Molda" da bandeja e o + dos Cenários abrem a gaveta
+  no lugar da janela dos materiais. As outras faixas e o host sem galeria seguem pela janela de
+  sempre (`libraryImportPending`), com os testes de antes.
+- **Onde**: portal no `.sz-pro-stage` (o `ClassicStage` ganha `relative` só com a Cena Viva): sobe
+  de baixo por cima do palco, com um véu que fecha no toque; Esc e o X também fecham.
+- **O que entra**: Personagens = papel `sprite` do Pinta; Cenários = só `background` (mapas e peças
+  são do Jogo 2D); na mesa só `kind: 'model'` do Molda. O desenho que já está no projeto (o
+  `personalIdOf`) não é trazido de novo: em cena ganha o visto e tocar só escolhe; num cenário só
+  ganha a marca `background`. Trazer usa as mesmas funções da janela (`addPintaCreationToProject`
+  com `background` nos cenários, `importRegionalPintaMaterial`, `addMoldaCreationToProject`); a
+  revisão do Molda (`needs-review`) é aceita sem perguntar, como o modelo da aula. Depois, o painel
+  pede `colocar` (ou `inicio` no cenário) pelas filas de sempre; cena cheia deixa o desenho nos
+  materiais e diz isso.
+- **Faísca**: escura, sem texto (o nome é só o `aria-label`), 4 colunas; a pergunta falada ao abrir
+  ("Quem vai entrar?", "Qual cenário?", "Quem vai entrar na mesa?"); um toque traz e a gaveta desce.
+  Galeria vazia: o + grande e "Vamos desenhar no Pinta?". **Explorador**: clara, nome com o hífen
+  virando espaço (`nomeFalado`), botão "Trazer"/"Usar como cenário"/"No jogo", filtros Personagens
+  e Cenários (o de saída é o do +), busca só com mais de 12 no filtro; fica aberta com a linha
+  "<nome> entrou no jogo. A gaveta fica aberta para trazer mais.".
+- **Voz**: o título é fala fixa (Zappy); segurar um cartão 600 ms diz o nome na voz do aparelho e
+  não traz (o clique seguinte é engolido); "<nome> entrou na cena" também vai ao aparelho (nome da
+  criança).
+- **"Desenhar um novo"**: `openEditor?()` OPCIONAL nos dois adaptadores (o member-shell abre
+  `/pinta` ou `/molda` numa aba nova); sem ele o + some. Depois de abrir, a gaveta relê a galeria
+  quando a janela volta ao foco.
+- Testes: `cena-viva/CenaTrazer.test.tsx` (as duas faixas, cenário, mesa 3D com a revisão, segurar,
+  já no jogo, busca, galeria vazia, erro). Conferido no playground (`?faixa=faisca` e
+  `?faixa=explorador`, palco e mesa), que ganhou desenhos de demonstração e o `openEditor`.
+
+## As falas na voz do Zappy (16/12/2026)
+
+Pedido dela: "As vozes tem que ser no Zappy do elevenlabs." Desenho e privacidade:
+`docs/voz-do-zappy.md`, "As falas da Cena Viva no Estúdio".
+- **O encaixe** (`core/deviceSpeech.ts`, subpath `./zappy-voice`): o host registra um
+  `StudioZappyVoice` (`ready(texto)`: as URLs já conhecidas, `null` = sem voz, `undefined` = falta
+  perguntar; `resolve(texto, signal)`) com `setStudioZappyVoice`, que devolve quem o tira. O
+  registro mora em `globalThis[Symbol.for('sz.studio.zappy-voice')]` (o host e o editor carregado
+  sob demanda veem o mesmo) e é uma PILHA de cópias: vale a última, e tirar uma não tira a de outro
+  bloco do Estúdio na mesma página. Sem registro, tudo é a voz do aparelho, como antes.
+- **`speak(texto, {fixa})`**: só a fala FIXA vai ao Zappy. URLs conhecidas tocam na hora; senão
+  pergunta (prazo de 4 s) e toca os MP3 em sequência num `Audio` só. `null`, falha, `play()`
+  recusado ou prazo vencido: a fala INTEIRA na voz do aparelho. Uma fala nova cancela a anterior
+  (resposta atrasada não toca). `stopSpeech()` para as duas vozes; `speechAvailable()` vale também
+  só com o encaixe.
+- ⚠️ **iPhone**: `primeSpeech()` toca um silêncio no mesmo `Audio`, DENTRO do gesto (o `onDown` do
+  segurar para ouvir, do menu e do fantasma), só com o encaixe e até o primeiro som.
+- ⚠️ **Quem diz se a fala é fixa é quem fala**, e nome que a criança escreveu (desenho ou som do
+  projeto) nunca é fixo: `cenaBlockSpeechIsFixed` (`cena-viva/faisca.ts`), `isCenaPlatformWord`
+  (`pills.ts`, o menu) e `isCenaPlatformName` (`assetPicture.ts`, as miniaturas do
+  `CenaArrumacao`). O `blockText` do `holdToHear` pode devolver `{text, fixa}`. Fala nova com nome
+  do projeto: sem `fixa`.
+- Testes: `core/__tests__/deviceSpeech.test.ts`, as réguas em `cena-viva/__tests__/faisca.test.ts`
+  e `pills.test.ts`; o host em `community-kids/tests/studio-zappy-voice.test.tsx`. Conferido no
+  playground com um encaixe de teste: "Qual cenário?" e segurar a gaveta tocam o MP3; a miniatura
+  de um cenário do Pinta fala na voz do aparelho.
+
+## O Zappy é o personagem do começo da Cena Viva (16/12/2026)
+
+Decisões dela: "Zappy nos dois palcos" (o gato continua entre os personagens prontos) e "um Zappy
+só" (o mesmo modelo do Arquipélago).
+- **É um material do projeto, não arte pronta** (`CENA_STARTER_ACTOR = 'zappy'`, `cena-viva/zappy.ts`):
+  a criação nova nasce com o asset `zappy` (`cenaVivaStarterAssets(palco)`, passado por
+  `createProjectFromIR(…, {assets})` → `buildProjectFromIR`). Assim o motor não leva o Zappy e a
+  catraca do 2D (72.252, teto 73.150) não mudou. A reserva do Pensa sem "Quem" conhecido é
+  `CENA_READY_FALLBACK_ACTOR` (`pronta:gato`).
+- **2D**: folha SVG 512×256 com as duas poses do Zappy feliz do ediSVG (`zappyArt.ts`, sem import;
+  quadro 2 = "Trocar pose"). **3D**: o modelo da biblioteca dos cursos (`modelo-curso:<sha>`,
+  `courseModelStub`; o módulo `core/course-models/m-ed0fdf9e…generated.ts`), o MESMO `zappy.glb`
+  do Arquipélago: `__tests__/zappy.test.ts` compara o sha com o arquivo de lá. Trocou o GLB do
+  Arquipélago? Publique de novo na biblioteca (`scripts/course-models.ts`) e troque
+  `CENA_ZAPPY_MODEL_SHA`.
+- ⚠️ Todo import do Zappy passa pelo `art.ts` (reexporta `zappyArt.ts`): importar o `zappyArt`
+  direto criava um pedaço a mais e o `initialBundleBudget` (Blocos e Ponte, 20 arquivos) reprovava.
+- **A figura do material** (`assetPicture.ts`, `cenaAssetPicture`): o Zappy mostra a pose 1, a
+  folha mostra só o 1º quadro, outra peça do Molda a MINIATURA do modelo. Usada no painel de
+  arrumação, no seletor de ator do bloco, no `cenaActorPoseArt` (Trocar pose e centro do Andar) e
+  no "Começar" fantasma.
+- **Miniatura das peças do Molda** (16/12/2026, pedido dela: "fica um cubo"): `cenaModelPicture`
+  (`assetPicture.ts`) devolve a imagem pronta de `miniaturasDosModelos` (`three/modelThumbnails.ts`)
+  e, sem ela, pede o desenho e mostra o `MOLDA_PIECE_ICON` enquanto isso (e para sempre sem WebGL 2).
+  Quando a miniatura fica pronta, `miniaturasDosModelos.aoFicarPronta(ouvinte)` avisa: o
+  `CenaArrumacao` redesenha e o `FieldActorPicker` redesenha os campos vivos (um `Set` de módulo,
+  assinado só com campo vivo). O three.js continua por `import()`. Teste:
+  `cena-viva/__tests__/modelPicture.test.ts`.
+- ⚠️ O `initialBundleBudget` da lista (380.000 bytes) conta o `core/deviceSpeech.ts` (a fala do
+  "Novo projeto"): o encaixe da voz do Zappy o levou a 380.013 e o CI reprovou. Ele foi enxugado
+  (o `stopSpeech` é a própria função, sem embrulho). Fala nova ali pesa na lista.
+- **Mesa 3D** (`runtimeView3D.ts`): toda peça do Molda gira para a câmera (`AZIMUTH`, num grupo
+  próprio por fora do `fit`); sem isso o Zappy olhava para o lado e as asas ficavam de perfil.
+  Peça com os clipes `parado` e `voar` anima pelo `models.animator`: `voar` enquanto anda,
+  `parado` no lugar (o mixer é solto no `viewDispose`). Camada 3D maior; o 2D não mudou.
+- Playground: `?blocos=todos` dá o catálogo inteiro (sem ele, só o pacote essencial da faixa).
+
+## O bloco Virar da Cena Viva (16/12/2026)
+
+Pedido dela ("um bloco de flip pro personagem"). `sz_cv_virar` na gaveta Jeito (depois do Trocar
+pose), figura das duas setas trocando de lado (`CENA_ICONS.virar` no core), sem escolha: cada
+Virar espelha o personagem e o seguinte desfaz. Direto, sem animação. Motor: `a.flip` e o método
+de palco `flip`; o Começo e o Rodar desviram; `estado().personagens[].virado`. Vista 2D: o
+desenho espelhado em volta do próprio meio. Mesa 3D: a figura em pé com a escala x negativa e a
+peça do Molda pelo grupo `facing` (`scale.x = -1`, de frente para a câmera). Sem figura no balão de
+quem age (como o Trocar pose). Entrou no pacote essencial da Faísca e do Explorador sem subir a
+versão: o congelamento do members une as listas da mesma versão (`onConflictDoUpdate`), então
+bloco novo chega a quem já tinha o pacote; TIRAR um bloco exige versão nova. Catraca do 2D: 72.589
+(teto 73.150). Teste: "virar espelha o personagem" em `runtime.test.ts`.
+- **Olhos para o lado** (decisão dela, mesmo dia): de frente e simétricos, o Zappy e as artes
+  prontas ficavam iguais depois do Virar. Agora todos olham para a DIREITA: no core
+  (`cena-art/index.ts`) o olhar, o focinho e a boca puxados para a direita, olhos na estrela e na
+  lâmpada, o peixe virado e o foguete inclinado; no Zappy 2D (`zappyArt.ts`) as pupilas e os
+  brilhos dos dois olhos. Mesa 3D: a peça do Molda gira `TURN` (0,6 rad) para a direita da tela e,
+  virada, para a esquerda (`facing.rotation.y = AZIMUTH ± TURN`, com o espelho): o modelo do Zappy
+  é simétrico, e só o espelho não mudava nada.
+- **Endereço curto da arte no motor** (`cenaRuntimeArtUrl`, `runtime.ts`): aspas simples e só
+  `%#<>` e o espaço em código, no lugar do `svgDataUrl`. A arte maior passava do teto (73.378); com
+  o endereço curto a catraca ficou em **69.984** (teto 73.150 mantido). O teste confere que o
+  endereço volta à mesma imagem. O `svgDataUrl` do core não mudou (o Pensa e as telas usam).
+
+## Trazer um cenário: o + da fileira Cenários (16/12/2026)
+
+Pedido dela (o anexo com o + tracejado no fim dos Cenários). Só no palco 2D, só para quem edita.
+- **`ProjectAsset.background?: true`** marca um desenho FUNDO (só em imagem; o saneador de lista
+  fechada a preserva, o `addAsset`/`updateAssetImage` a aceitam, `addPintaCreationToProject(…,
+  {background})`). Nasce quando o Pinta traz um desenho com o papel `background` (por qualquer
+  caminho) e quando a criança escolhe pelo + dos Cenários. A Cena Viva trata como cenário o que
+  `isCenaSceneAsset` diz (`assetPicture.ts`: `scene` do Pinta Cenários OU `background`): o menu de
+  cenário dos blocos o oferece, o de quem faz e a bandeja do + dos personagens não.
+- **O caminho** (desde a gaveta, só fora da Faísca e do Explorador, ou sem a galeria do host): o +
+  (`data-sz-cena-trazer-cenario`, `CenaArrumacao.tsx`) diz "Qual cenário?",
+  guarda os cenários de antes e pede `libraryImportPending: 'pinta-cenario'`. O `AssetsPanel`
+  abre o `PintaImportDialog` com `purpose="cenario"`: título "Trazer um cenário do Pinta", só os
+  papéis fundo e mapa, botão "Usar como cenário"; o desenho já no projeto só ganha a marca (sem
+  trazer de novo). Trazido, a janela do Pinta e a dos materiais fecham juntas, e o painel põe o
+  cenário NOVO como o do começo (`{acao: 'inicio'}` na fila de sempre). Fechar sem trazer desiste
+  (um desenho de depois não troca o começo).
+- Os Cenários quebram linha com 5 por linha (os 4 prontos e o +): um cenário a mais não alarga a
+  coluna nem empurra o + dos personagens para baixo.
+- ⚠️ Como o `capture`: um Estúdio de antes desta versão descarta a marca ao sanear (o cenário volta
+  a aparecer como personagem lá). Só a marca some; a imagem fica.
+- Testes: `CenaArrumacao.test.tsx` (o +, a escolha, a desistência), `PintaImportDialog.cases.tsx`
+  (o filtro, a marca, o já no projeto), `__tests__/sceneAssets.test.ts` (os menus dos blocos),
+  `projectAssets.test.ts` e `editableProjectValidation.test.ts` (ida e volta do disco).
+
+## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
+
+Decisão dela: blocos, palco e o Estúdio inteiro iguais ao canvas, com tudo branco no bloco (figura e
+palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz).
+
+- **A palavra do bloco** mora no catálogo (`CenaBlockEntry.label`, `\n` quebra a linha, como
+  "Trocar\npose"). `blocklyWords.ts` põe um `FieldCenaWord` (rótulo SEM nome, `cv-palavra`, 28 px Baloo
+  branco; mede cada linha com `getComputedTextLength`) depois das figuras, com Faísca OU Explorador.
+  Mostrar, tamanho e luz trocam a palavra pela escolha (`WORD_FROM_CHOICE`); o "em" do Encostar é
+  outro rótulo sem nome. `blocks.ts` monta o `message0` com as figuras primeiro
+  (`cenaMessageOrder`): ⚠️ só muda a ORDEM dos `%N`; nenhum campo com nome novo, então valores,
+  serialização, IR e código são os de sempre (provado em `pills.test.ts`, "a ordem do bloco").
+- **Pílulas** (`pills.ts`): branco sem borda, número azul-escuro `#0f1a33` com as marcas na cor da
+  gaveta (`cenaCountIcon`: barras no Andar, bolinhas no Repetir, estrelas), o Esperar com o
+  cronômetro e a palavra (Pouco 0,5 s, Mais 1 s, Bastante 2 s: os tempos do motor), o sino com a nota,
+  seta "V" azul-escura (`navyChevron`, `<image>` com a classe `sz-cv-seta`). O seletor de ator
+  (`FieldActorPicker`) não troca de opções: só o menu ganha a grade. Menu em grade de 88 px com
+  palavra embaixo; no `SETA`, a cruz com o personagem do chapéu no meio (`markMenu`).
+- **Figuras novas no core** (`core/src/cena-art/icons.ts`): o relógio (Esperar), as duas setas
+  (Repetir), o losango com "?" (Se), pegadas (Andar), poses (Trocar pose) e o cronômetro.
+- **CSS** (`faisca.ts`, `cenaDrawerCss`): o bloco sem contorno, com uma sombra interna embaixo
+  (filtro `#sz-cv-fundo`, posto num `<svg>` escondido por `ensureCenaDrawerStyle`); amarelo dos
+  chapéus `#e0960a`. Na Faísca: bancada `#eaf0f8` com pontinhos (no fundo do `.blocklySvg`, o
+  `.blocklyMainBackground` fica transparente, então os pontos não andam com a rolagem), a coluna
+  das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
+  redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
+  (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão. O Explorador tem
+  botões próprios (`BotoesDaMesa`).
+- **Barra de cima da Faísca**: desde 25/12/2026 é a `BarraDaFaixa` do design system, a mesma das outras
+  faixas (ver a seção das peças). O som do jogo mora no alto do palco (`SomDoJogo.tsx`), junto da tela cheia.
+- **Palco escuro** (`runtimeStage.ts`, `runtimeView2D.ts`): fundo `#1b2547`, botões redondos com
+  degrau (Rodar verde, Parar vermelho, Começo azul), estrelas douradas vazadas; o tabuleiro cobre a
+  cena inteira (`LEFT = TOP = 0`, `CELL_W = W/6`, `CELL_H = H/4`), com a grade tracejada branca e,
+  parado, a casa do escolhido dourada. Catraca do motor: 72.252 (teto 73.150 mantido).
+  O alto do palco é o `CabecalhoDoJogo` das outras faixas. Na Faísca o palco nasce com 44% da largura (`BlocksMode`, `[56, 44]`).
+- **Painel de arrumação escuro** (`CenaArrumacao.tsx` + `.sz-cena-*`): o painel vai até o fim da tela
+  (pedido dela). Duas colunas em grade: Personagens (as miniaturas QUEBRAM LINHA, nada escondido numa
+  rolagem de lado; com rolagem o tracejado do "+" saía cortado) e Cenários com o traço.
+  `--cheio` (4+ personagens) põe os cenários em 2 × 2; `--lotado` (9+) diminui as miniaturas
+  (`--sz-cena-thumb` 4rem → 3,5rem). Pelo contêiner: abaixo de 42rem os cenários são sempre 2 × 2;
+  abaixo de 30rem as fileiras empilham e o cartão do escolhido fica numa linha só, compacto (em
+  duas linhas o "Tirar da cena" caía abaixo da dobra). Conferido no navegador com 1 a 9 personagens
+  em 1600, 1280 e 1024 px.
+- **Trocar pose mostra o personagem** (16/12/2026, pedido dela): o campo `QUADRO` vira um gerador
+  (`dressPoseField` em `pills.ts`) com o personagem do `QUEM` do chapéu nas duas poses
+  (`cenaActorPoseArt`): arte pronta = `svg`/`svg2`; desenho do projeto = o 1º ou o 2º quadro da
+  folha (`asset.sprite.frameW/frameH`, a mesma conta do `frameRect` do palco 2D), e sem 2º quadro
+  a mesma figura com o "2" no canto; peça do Molda = `MOLDA_PIECE_ICON`; na paleta ou sem
+  personagem, as figuras `desenho1/2` de antes. Os valores seguem '1'/'2' (salvo igual). O
+  `render_` do campo escolhe a figura do personagem de agora, e o `setOnChange` do bloco redesenha
+  quando o bloco muda de "Quando" ou o `QUEM` troca. O centro da cruz do Andar usa o mesmo
+  resolvedor (antes só arte pronta).
+- **Mesa 3D no jeito do palco 2D** (16/12/2026, `runtimeView3D.ts`): em volta da mesa o
+  azul-escuro do painel (`0x1b2547`; o desenho do Pinta como fundo continua), casas encostadas com
+  o xadrez suave, a grade tracejada branca (`dashedGrid`: traços como retângulos numa malha só,
+  com `raycast` vazio para não roubar o toque) e o miolo dourado translúcido dentro da moldura do
+  escolhido. O motor 3D não tem catraca própria (a de `runtime.test.ts` mede o 2D, que não mudou:
+  72.252); a camada 3D foi de 109.728 para 111.186. Prova: `stage3d.test.ts`.
+- **O Molda na mesa 3D** (16/12/2026, achado conferindo no navegador): o "Trazer do Molda" do
+  painel de arrumação abria a janela com o modelo DESLIGADO ("Instale o Jogo 3D…"), porque a régua
+  `projectHas3DConsumer` (`components/assets/has3DConsumer.ts`) não conhecia a Cena Viva. Agora a
+  Cena Viva instalada com `blocksState.szCenaViva.palco === '3d'` conta como quem consome modelos
+  (no palco 2D, não: a peça vira cubo). Conferido no playground: a nave do Molda entra na bandeja e
+  fica de pé na mesa. Teste: `has3DConsumer.test.ts`.
+- ⚠️ O playground do Vite NÃO recarrega mudança só no `studio.css`: toque um `.tsx` para o CSS novo
+  chegar (sem isso a conferência fotografa o CSS antigo).
+- Testes: `pills.test.ts`, `stateWords.test.ts`, `faisca.test.ts`, `stage2d.test.ts`, o teste
+  "Faísca: os apoios moram na direita" de `Topbar.test.tsx` e a catraca de `runtime.test.ts`.
+
+## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 a L4, 15/12/2026)
+
+- **A arrumação saiu do jogo.** A fileira de personagens, o + e as cenas não moram mais no
+  documento do iframe (`runtimeStage.ts` não tem `renderStrip`; `VIEW` é só `{kind}`), então o
+  player e o site exportado também não têm botões de arrumar. No jogo ficam Rodar, Parar, Começo,
+  placar, palco e arrastar, numa barra de altura fixa (`CENA_STAGE_BAR_PX`, 100 px).
+- **O painel** `cena-viva/CenaArrumacao.tsx` (sob demanda, no `ClassicStage`, só num jogo em
+  JavaScript com a extensão): fileiras "Personagens" e "Cenários" (só no 2D), o + com a bandeja dos
+  prontos que não estão em cena e depois "Desenhar no Pinta" / "Trazer do Molda", e o cartão do
+  escolhido (Ouvir, "Tirar da cena"). Faísca: figura e voz, sem palavras nas miniaturas;
+  Explorador: a palavra embaixo da figura. Quem só assiste vê, sem pôr nem tirar. O palco ocupa a
+  largura toda na proporção 1180×600 + a barra; o painel rola (base 0, mínimo 140 px) e nunca
+  aperta o palco.
+- **Escreve só por filas** que o `BlocklyPanel` consome com as cercas de sempre (projeto aberto,
+  blocos carregados): `uiStore.cenaStageRequests` (escolhido, cenário do começo: os mesmos pedidos
+  do palco), `uiStore.cenaArrumacao` (`colocar`/`tirar`, `readCenaArrumacaoRequest`, NUNCA aceitos
+  de mensagem do iframe: o `inputBridge` só deixa passar casa, escolhido, início, rodar e parar) e
+  `uiStore.cenaVerBlocos` ("Ver os blocos": `showCenaActorBlocks` rola e põe `sz-cv-ver` por 2 s).
+- **Tirar tudo, com Desfazer** (`applyCenaArrumacaoToWorkspace`): os chapéus cujo QUEM é o
+  personagem e o palco mudam num grupo de eventos só. Para o palco entrar no desfazer,
+  `setExtensionWorkspaceData(…, {undoable: true})` grava um `ExtensionDataChange` com o antes e o
+  depois (o `run` do desfazer reemite uma mudança SEM desfazer, para o Estúdio regerar).
+  Personagem citado em EM/ATÉ de outro programa (`cenaActorUsage(...).citado`) não sai: o
+  `settleCenaStageData` o traria de volta como `auto`; o cartão oferece só "Ver os blocos".
+- **Parado** (F2): o Parar e o Começo do palco mandam `{acao: 'parar'}`; a prévia guarda
+  `cenaHeld` e publica `ProRunState.held` (pílula "Parado", botão "Rodar", sem o cartão por cima).
+  Arrumar, pelo palco ou pelo painel (a prévia escuta as filas), também segura o jogo.
+- **Controles do Blockly** (A6): na Faísca, zoom e lixeira sem o botão de centralizar; no Explorador,
+  `BotoesDaMesa`. **Tocar para pôr** (F5):
+  `revealBox` rola o mínimo, fora do cartão, e numa pilha mais alta que a tela mostra o fim dela.
+- **Som** (F10): o botão de som do palco da Faísca (`uiStore.soundOff`) só aparece quando o host
+  não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
+- Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
+  depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência
+  do canvas (casa de origem tracejada) e 69.047 depois da mudança do `runtimeStage.ts` que veio da
+  staging no mesmo dia; teto de 67.800 para 69.250 (+1,5%, decisão dela: "subir com medição").
+  Os itens que faltavam do canvas (halo e balão, tremor, "encaixou") levaram a **72.053**; teto
+  **73.150** (+1,5%, mesma decisão).
+- **O guia da Faísca** (L4, F6): `CENA_VIVA_FAISCA_HINT` (`window.__szCenaVivaJeito = "faisca"`,
+  `stageHint.ts`) entra na prévia com `features.faisca` num projeto da Cena Viva (o Explorador
+  tem a dele; o player e o site exportado, nenhuma). O motor grava as linhas (`TRACE`) e o palco
+  (`P.guia`) mostra o Começo e o Parar que deixa tudo onde está, SEM os textos do Explorador (sem
+  nomes, número das estrelas ou "vez N de M"); com três botões eles têm 58 px, senão a terceira
+  estrela some na prévia estreita. O bloco aceso (`sz-cv-aceso`) vale nos dois escopos e o
+  `BlocklyPanel` acende com Faísca OU Explorador. **Rastro**: `stage.move` guarda as últimas 6
+  casas de cada um (`a.trail`, só com o guia; limpo no Começo e a cada partida). A vista 2D as
+  pinta como pontinhos; a mesa 3D, como discos brancos com contorno escuro no chão (`V.dots`, um
+  conjunto que cresce e esconde as sobras), porque o branco sozinho sumia na areia.
+- **Trocar o escolhido** (F7, Faísca e Explorador): `applyCenaStageRequestToWorkspace` devolve se
+  o palco mudou; com `escolhido` mudado, `showCenaActorBlocks(…, {onlyHats: true})` rola até os
+  "Quando" do personagem (`cenaActorHats`, campo `QUEM` do chapéu) e os destaca por 2 s; no mesmo
+  instante os outros programas esmaecem (`sz-cv-vendo` na injeção, só o último pedido a tira).
+- **Festa** (A7, no palco do jogo, também no player): a estrela ganha voa do meio do palco ao
+  placar, que pula (`flyStar`, só quando o número SOBE); o fim (`fim`) mostra a estrela grande
+  (`data-sz-cena-festa`, até 30% do palco, some em 2,2 s); arrastando na vista 2D, a casa de
+  destino acende em verde (vermelha se ocupada) e a de onde saiu fica tracejada, e o personagem cresce 15%; na mesa 3D também (`V.alvo` verde, um
+  quadrado no chão da casa sob o dedo, nada fora da mesa; o anel do escolhido some enquanto
+  arrasta). Prova com o three de verdade e só a GPU trocada: `__tests__/stage3d.test.ts` (o falso
+  renderer atualiza as matrizes, como o de verdade, senão o raio do toque erra). Movimento pelo
+  `element.animate`, nada com `prefers-reduced-motion` (a estrela grande aparece parada).
+- **Quem age** (F6, só com o guia): o motor chama `stage.agindo(quem, método, escolha)` a cada
+  passo (só com `TRACE`); o palco guarda `P.agindo` e as duas vistas chamam `drawActing` (halo
+  amarelo e balão escuro com a figura do bloco por 700 ms; na mesa 3D, na camada 2D de cima, pelo
+  ponto projetado da figura). As figuras vêm do mapa `__SZ_CENA_ACTS__` (`runtime.ts`): o cabeçalho
+  do SVG uma vez (`h`) e o miolo de cada figura (`b`), pelo método ou pela escolha do passo e do som.
+- **Casa ocupada treme; casa livre "encaixa"** (A7): soltar sobre alguém marca `a.treme` e a
+  vista soma `shake(a, t)` ao x por 350 ms (nada com `prefers-reduced-motion`); soltar numa casa
+  livre toca `G.playSound(880, 70)` (o som do Jogo 2D, que obedece ao mudo).
+- **Pílulas brancas e menus em grade** (L3, A1/F9, Faísca e Explorador): `cena-viva/pills.ts`.
+  Segurar um item do menu aberto 600 ms diz o nome (`holdMenuToHear`: o `alt` da figura) e engole
+  o `pointerup` seguinte, porque o menu do Blockly escolhe no soltar.
+  O editor marca o workspace com `__szCenaPills` (como a `__szBlockWords`) e a extensão de palavras
+  dos blocos (`blocklyWords.ts`) chama `applyCenaPills` no nascimento do bloco: a figura branca é
+  tingida com a cor da gaveta (`tintCenaIcon`), a quantidade vira número com barras
+  (`cenaCountIcon`, no lugar das bolinhas de `CENA_DOTS`) e o menu aberto ganha `sz-cv-menu`
+  (grade de 72 px; `sz-cv-menu--cruz` no campo `SETA`). Só a figura muda: valores, IR e código
+  iguais, e o mesmo projeto abre como sempre nas outras faixas. ⚠️ O Blockly refaz as classes do
+  menu ao mostrar: a classe entra DEPOIS do `showEditor_` original, e o
+  `.blocklyDropDownContent` precisa de `height:auto` (o Blockly grava a altura antiga inline).
+  O numeral usa Arial (a "Baloo 2" sem aspas dentro do SVG caía em serifa).
+- **Encaixe** (A3, Faísca e Explorador): `blockly/snapFeedback.ts` quica o bloco encaixado pela criança
+  (`isUserSnap`: `BLOCK_MOVE` com `connect` e `recordUndo`; classe `sz-encaixe`, animação com
+  `translate`, que soma ao `transform` do SVG, só sem `prefers-reduced-motion`), toca um "toc" pelo
+  Web Audio só com o Estúdio com som (`useStudioExecution().muted`, lido na hora) e a lixeira ganha
+  `sz-lixeira-perto` pelos ganchos `onDragEnter/onDragExit/onDrop` da própria instância.
+  ⚠️ O Blockly 12 arrasta o bloco numa camada própria POR CIMA do workspace
+  (`svg.blocklyBlockDragSurface`, z-index 80): a lixeira nunca fica à frente dele. Por isso os mesmos
+  ganchos põem `sz-sobre-lixeira` na injeção, e o CSS deixa a camada translúcida (0,4) e acende o
+  cartão do canto. ⚠️ Nada de `scale` no grupo `.blocklyTrash`: no SVG ele escalava em volta da
+  origem errada e a lixeira saía do cartão justo com o bloco chegando; o retorno é só o brilho.
+- **"Começar" fantasma** (F8, só Faísca): na bancada vazia, editável e com o chapéu na paleta
+  (`starterGhostWanted`), um botão tracejado sobre a bancada (abaixo da paleta aberta); o toque
+  põe o `sz_frame_cv_comecar` com o escolhido do palco num gesto com Desfazer
+  (`placeCenaStarterHat`, que reusa `placeNewRoot` do `tapToAdd`). Some com qualquer bloco.
+  Ao lado da bandeira, a figura do escolhido (arte pronta; desenho do projeto: só a bandeira); a
+  mãozinha (`__mao`, o ícone `toque`) sai da paleta até ele (parada sem movimento). Ao aparecer
+  diz "Comece pela bandeira" (`CENA_GHOST_SPEECH`; o iOS pode recusar sem um toque antes) e
+  segurá-lo 600 ms diz de novo, sem pôr o bloco (`attachCenaStarterGhost`, `speak`/`place`
+  trocáveis nos testes).
+- As gavetas do Explorador ganharam `height:auto` (a altura de 22 px do Blockly as empilhava umas
+  sobre as outras) e o ícone escondido da categoria passou a `display:none!important` (o Blockly
+  põe `display` inline). O playground liga `features.explorador` como o host
+  (`?faixa=explorador`, só num projeto da Cena Viva).
+- Testes: `cena-viva/__tests__/arrumacao.test.ts` (pôr, tirar, Desfazer dos blocos e do palco,
+  citado), `cena-viva/CenaArrumacao.test.tsx`, `stageRequests.test.ts`, `stage2d.test.ts`,
+  `blockly/__tests__/tapToAdd.test.ts`, o "Parado" de `PreviewIframe.test.tsx`,
+  `cena-viva/__tests__/pills.test.ts`, o encaixe e o fantasma de `components/blocks/faiscaEditor.test.ts`,
+  o guia da Faísca em `explorador.test.ts` e `PreviewIframe.test.tsx`, F7 em `arrumacao.test.ts` e a
+  festa em `stage2d.test.ts`.
+
+## A ponte do Pensa Faísca: "Minha ideia" (15/12/2026)
+
+- `official-extensions/cena-viva/pensaStory.ts`: a história do quadro (`PensaFaiscaStory`, só ids)
+  vira o palco da Cena Viva (`cenaStageFromPensaStory`: o cenário do Onde, o personagem do Quem já
+  escolhido, a figura dos passos numa casa) e a IR (`cenaVivaIRFromPensaStory`). ⭐ Nenhum bloco vem
+  colocado: programar é da criança. `pensaStepMethod`/`pensaStepDone(ir, passo, ator)` dizem se o
+  bloco da ação do passo já está num "Quando" do personagem.
+- Subpath `@sistemazero/studio/pensa-cena` (`projects/pensaCenaProject.ts`):
+  `openCenaProjectFromPensaStory(story, {boardId, namespace})` cria e PERSISTE o projeto com o id
+  estável `ideia-<32 hex>` (`pensaIdeaProjectId`, do core) ou acha o que já existe. O palco nunca é
+  sobrescrito depois (mudar o quadro não apaga os blocos; por isso não há "Trocar o palco?").
+  `pensaIdeaProjectsExisting(boardIds, {namespace, signal})` (15/12/2026) devolve os quadros que já
+  têm o projeto `ideia-<quadro>` neste aparelho: o selo "No Estúdio" da galeria do Pensa. Só lê.
+- Prop `pensaIdea?: StudioPensaIdea {story, projectId, onBack?}`: com o projeto aberto igual a
+  `projectId`, o `StudioCore` mostra "Minha ideia" (`studio/IdeaStrip.tsx`, sob demanda), a mesma peça
+  da missão (`PainelComResumo`): o palco, os três passos com "Feito" e "Voltar ao meu plano" (`onBack`,
+  que guarda antes de sair). "Mais opções" ocupa o mesmo lugar (`use-lugar-das-opcoes.ts`).
+- Leitura que falhou: `story: null` com `retry` mostra a linha do pé com "Sua ideia não veio agora"
+  (`IDEIA_NAO_VEIO`) e "Tentar de novo". Quadro que não é dela continua sem nada (o host não passa
+  `pensaIdea`).
+- Testes: `cena-viva/__tests__/pensaStory.test.ts`, `projects/pensaCenaProject.test.ts` e
+  `studio/IdeaStrip.test.tsx`.
+
+## A importação do Pinta e do Molda na Faísca (16/12/2026)
+
+`components/assets/FaiscaImportFailure.tsx`: com `useStudioConfig().faisca`, o `PintaImportDialog`
+e o `MoldaImportDialog` trocam a frase pequena de erro por um cartão laranja com frase grande ("Seus
+desenhos não vieram agora", "O desenho não entrou no jogo", "Seu jogo continua aqui."), "Tentar de
+novo" (a lista que não veio relê pelo `reloadKey`) e "Voltar ao jogo"; o texto técnico fica num
+`<details>` "Para um adulto". Fora da Faísca, nada muda. Teste: o caso Faísca de
+`PintaImportDialog.cases.tsx`.
+
+## A arte pronta e os ícones da Cena Viva moram no core (Pensa Faísca, 15/12/2026)
+
+- `cena-viva/art.ts` e `cena-viva/icons.ts` só reexportam `@sistemazero/core/cena-art` e
+  `@sistemazero/core/cena-art/icons` (módulos puros, sem import). O Pensa desenha as mesmas figuras e
+  não pode depender do studio. Figura nova entra no core e vale para os dois.
+- Figuras novas: sapo, cachorro, pássaro, robô, foguete e o cenário lagoa. O motor da Cena Viva leva
+  toda a arte pronta, por isso a catraca subiu para 67.800 (`__tests__/runtime.test.ts`).
+- `components/projects/cenaVivaStartSpeech.test.ts` confere que o `art.ts` só importa o core.
+
+## Build e prontidão do WebKit em CI (revisão Família, 12/12/2026)
+
+O build de produção roda em uma etapa anterior ao Playwright, no mesmo runner. Os modos
+`serve-e2e.ts --build-only/--preview-only` são exclusivos do checkout de CI: o recibo do build
+confere SHA, execução, tentativa e porta, e exige o index gerado. Não há fallback para um
+artefato de outra execução. `E2E_PREBUILT=1` escolhe a fase de preview; a prontidão continua
+com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo comando.
+
+## Versões nomeadas dentro do projeto de blocos (Explorador e Construtor, 11/12/2026)
+
+- `blockVersions` no documento (`@sistemazero/core/studio/block-versions`, só no clássico em
+  JavaScript; chave OMITIDA sem versões): `{id, name, createdAt, blocksState}`, até 10 versões e
+  256 KB somados (as mais antigas saem primeiro). Mora no META (é metadado conhecido em
+  `projectMetadata.ts`), porque a abertura rápida lê o meta: numa partição que a abertura não lê, o
+  autosave regravaria o projeto sem as versões. O preço é o meta maior (os tetos existem por isso).
+- `projectStore.saveBlockVersion(name)` e `restoreBlockVersion(id)`: voltar guarda antes os blocos
+  de agora ("Antes de voltar a …") e troca o `blocksState`; o `BlocklyPanel` recarrega e refaz o
+  código. O saneamento (`sanitizeStoredBlockVersions`) passa cada versão pela allowlist dos blocos e
+  deixa de fora a que não reconhece, sem impedir a abertura.
+- A publicação tira as versões (`studioPublicProject` no member-shell). "Guardar como versão" do
+  Construtor e a janela "Versões" (Explorador e Construtor, Estúdio livre) usam isto; as cópias de
+  antes em Meus projetos seguem listadas com "Abrir". Mexer em `core/src/studio` muda o perfil do
+  `studio-runtime` (`gen:validation-profile`).
+
+## A marca "veio do Zappy" no bloco (Construtor, 11/12/2026)
+
+- `blockly/zappyMark.ts`: no editor do Construtor (`StudioFeatures.construtor`), tocar num bloco do
+  CATÁLOGO na resposta do Zappy arma a sugestão (`highlightStore.armZappySuggestion`, 10 minutos,
+  um bloco só); o próximo bloco desse tipo que a criança puser na bancada ganha `{"szZappy": true}`
+  no `data` (junto do que já houver, como o `szAssembler`), com desfazer (`updateBlockMetadata`).
+- A marca é dado do projeto (viaja no `blocksState`: autosave, conta, publicação; o saneamento já
+  aceita `data`). O selo roxo "Zappy" (`ZappyIcon`, sem `saveState`) e o contorno tracejado
+  (`.sz-zappy-marca>.blocklyPath`, CSS posto uma vez na página) são derivados, como o cadeado.
+- "Tirar a marca do Zappy" no menu do bloco marcado, só no editor ligado. Nas outras faixas a marca
+  fica guardada sem aparecer. Carga e desfazer não marcam (`recordUndo` falso na carga).
+
+## A aba "Jogar com a turma" (Multiplayer na escola, 23/12/2026)
+
+- `multiplayerRooms: 'school'` (com `multiplayerOnline`) liga a mesma aba da criança como "Jogar com a
+  turma" (`pro.dock.playWithClass`, `useStudioMultiplayerSchool`), com `OnlineRoomSection variant="school"`:
+  sem convite nem código, "Quem vê a sala" com `online.classroom.className`, "da sua turma, pediu agora"
+  e as recusas de `PLAY_WITH_CLASS` (`playTogetherCopy.ts`).
+- O Estúdio da aula não tem a loja: no jogo JavaScript cujo motor abre a sala e ainda sem o
+  Multiplayer, a aba aparece e oferece "Pôr o Multiplayer" (`installExtension`); outro motor mostra
+  "Este motor ainda não abre a sala online."; no Python sem o Multiplayer, a aba não aparece.
+  Vale nos formatos 2 e 3 do documento (ver abaixo).
+- ⚠️ **O compilador das regras lê o JavaScript do formato 2** (`compiler/document.ts`, 24/12/2026):
+  o Estúdio ainda grava o JavaScript no formato 2 (`createBlankProjectSnapshot`), e é nele que a
+  criança põe o Multiplayer. O compilador (servidor, laboratório e porta da publicação) lê o formato
+  3 pelo `StudioProjectDocumentSchema` e o JavaScript do 2 como está, sem conversão nem gravação; a
+  sala leva o jogo como foi guardado. A conversão de `project-migrations/multiplayer.ts` NÃO serve
+  aqui: exige uma release JavaScript de catálogo aprovado (não existe; os catálogos só têm Python) e
+  recusaria o motor instalado numa versão fora dela. Recibo: `docs/qa/multiplayer/FORMATO-2-SALA-20261224.md`.
+- Ensaio no navegador: `e2e/multiplayer-editor-online-school.spec.ts`
+  (`playwright.multiplayer-online-school.config.ts`). A autora abre a sala pela página REAL do
+  Estúdio da aula do tablet no app Kids (não pelo playground), depois de pôr o Multiplayer; os alunos
+  entram pela entrada real do tablet (`e2e/fixtures/school-tablet-entry.ts`). O Turtle da escola
+  segue na bancada do Python (`e2e-runtime/python-online-kids.spec.ts`, `&escola=`): no Python
+  sem o Multiplayer a aba não aparece, e o modelo de aula não traz o Multiplayer.
+
+## A aba "Jogar junto" da criança e a sala de quem entra (MP-45, 23/12/2026)
+
+- `multiplayerRooms: 'child'` (prop do host, latchada; só com `multiplayerOnline`) liga a aba
+  "Jogar junto" no `ClassicDock` com o Multiplayer instalado: `PlayTogetherPanel` monta só a
+  `OnlineRoomSection` com `variant="child"` (texto em `editorHost/playTogetherCopy.ts`, convite
+  como link pelo `online.invitationLink`, gerado ao abrir a sala; sem o código da sala da equipe;
+  `PlayerSeal` com número, forma e cor). A loja oferece o Multiplayer oculto também nesse caso.
+- A montagem do jogo da sala mora em `editorHost/onlinePresentation.ts` (`presentOnlineRoomGame`):
+  a seção do editor passa o ambiente Python; a sala de quem entra não (Python recusa com
+  `python-runtime`).
+- `@sistemazero/studio/multiplayer-room` (`roomPlayer/index.ts`): `createRoomPlayer` para a página
+  da sala do Kids (`enter`, `ready`, `start`, `end`, `leave`, `react`, `subscribeReactions`), com a
+  política padrão da prévia e o jogo vindo da sala. A sessão (`labOnline`) ganhou `react` e
+  `subscribeReactions`.
+- A sala do jogo PUBLICADO (MP-45, 24/12/2026): `OnlineRoomPanel` é a tela da sala sem o editor (a
+  `OnlineRoomSection` só cria a sessão e monta o painel); o subpath exporta `createRoomHost` (a
+  sessão de quem abre, com o "projeto" fixo na publicação; `roomPlayer/roomHost.ts`) e
+  `PublicationRoomSection` (a aba "Jogar junto" com `intro.published`). A página é a
+  `/jogar/<id>/sala` dos apps (member-shell `SalaDoJogoPublicado`).
+
+## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
+
+- Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem
+  ela, a aba "Quatro jogadores" fica só com a sala local.
+- `labOnline`: a criação leva a `idempotencyKey` do PEDIDO (a mesma em cada repetição até chegar uma
+  sala; outro projeto, chave nova), e a entrada nova aborta a abertura que ainda estava pendente.
+- `editorHost/labOnline.ts` + `OnlineRoomSection.tsx`: abrir a sala do projeto salvo, entrar com o
+  código (`<sala>.<geração>`), pronto/começar, revogar ao trocar de projeto ou fontes, ao entrar
+  noutra sala, ao perder o direito e ao sair. A tela usa `buildSavedMultiplayerDocument` com o
+  projeto que o servidor conferiu e a execução online (`bridge/onlineExecution.ts`, a mesma
+  interface de `localExecution.ts`). O bootstrap do iframe não mudou.
+- A volta da sala ao lobby (`info.status === 'lobby'`: o Recomeçar, ou a rodada que o servidor tirou
+  do ar) revoga a tela da rodada que acabou e tira o quadro, sem sair da sala; a tela nova só monta
+  quando a sala diz que a rodada começou (no lobby, o último estado guardado ainda é o da rodada
+  velha). Até 24/12/2026 a tela ficava "Jogando" no lobby e ninguém conseguia dizer "Estou pronto".
+- Provas da ponte online no navegador (MP-21): `e2e/multiplayer-online-bridge.spec.ts`, na pilha do
+  `playwright.multiplayer-online.config.ts` (fora do `playwright.config.ts`, pelo `testIgnore`), com
+  a sonda só de teste `e2e/fixtures/multiplayer-online-probe/bridgeProbe.ts` (init script: guarda a
+  porta e a função de cada execução do lado do host, forja pacotes e conta timers por ciclo; o lado
+  do teste é `probeClient.ts`). A sala online do Turtle usa a mesma sonda para o executor antigo
+  (MP-22, `e2e-runtime/python-turtle-online.spec.ts`).
+- `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
+  servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
+- Lote B do passo 3 (25/12/2026, `docs/qa/multiplayer/PASSO3-ONLINE-LOTE-B-20261225.md`): os cinco
+  motores JavaScript online em ação (queda da borda e fim do direito com a tela aberta) e em turnos
+  ficam em `e2e/multiplayer-editor-online-modes.spec.ts` (job `multiplayer-online-modos`); os
+  `project.ts` dos ensaios do laboratório aceitam o modo das regras no argumento. O host do navegador
+  (`multiplayer-client/src/host.ts`) acaba como `access-ended` quando a sala recusa a vaga com código
+  de direito antes de encerrar, e manda de novo, na volta de uma queda, a última intenção de cada
+  movimento. Nos turnos, a soltura fora da vez é recusada pelo kernel; desde o lote C2 (26/12,
+  `docs/qa/multiplayer/PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md`) o kernel solta o controle de
+  quem perde a vez (`turns::release`), e o ensaio prova também a vez passando com a seta apertada.
+
+## Pygame Zero na partida: a execução protegida do Actor (23/12/2026)
+
+- A mesma corrente do Turtle (MP-30), com o motor como parâmetro: `nativeProtocol.ts`
+  (`TURTLE_NATIVE`/`PGZERO_NATIVE`), `turtleWorkerOwner.ts` (`preparePythonNativeWorkerOwner`),
+  `turtleFrameOwner.ts` (`createPgzeroFrameOwner`), `turtleFrameSession.ts`
+  (`preparePgzeroFrameSession`) e `frameBootstrap.ts` (`readPythonNativeFrameData`). O motor vem
+  sempre da extensão de tela do snapshot; o Turtle segue com as mesmas entradas e mensagens.
+- Modo imediato: o Actor vinculado sai do desenho da criança no próprio `Actor.draw()`
+  (`_sz._native_draw_guard`) e a camada da partida (`pgzero/hostPresentation.ts`, `adopt`) mostra a
+  imagem dele pelo id do registro; atrasada, vale a aparência da definição. A pose confirmada é
+  escrita direto no rect por `multiplayer/pgzero_native.py` (pixels a partir do centro, y para
+  baixo); `Actor.__setattr__` trava `pos`/`x`/`y`/`angle`/`anchor` e o rect do Actor vinculado.
+- Mexer em `pgzero/py/pgzero/actor.py` ou `_sz.py` muda o Python da distribuição: rode
+  `pgzero/__tests__/module_test.py` e `multiplayer/__tests__/pgzero_*_test.py` (CPython 3.14.2).
+- A distribuição declara `python-multiplayer-pgzero-v1`; a release só abre o Pygame Zero na partida
+  quando a entrada revisada pede `multiplayerPgzero` (`studio-runtime/scripts/python-promotion-plan.ts`).
+  Registro: `docs/qa/multiplayer/PGZERO-EXECUCAO-PROTEGIDA-20261223.md`.
+
+## pygame-ce na partida: o Sprite da criança (MP-41, 23/12/2026)
+
+- A corrente do Pygame Zero com o motor `python-pygame`: ponte de canvas comum
+  (`adapters/pythonCanvasRuntimeBridge.ts`, o motor é parâmetro; `pythonPgzeroRuntimeBridge.ts` e
+  `pythonPygameRuntimeBridge.ts` são finos), `PYGAME_NATIVE`, `createPygameFrameOwner`,
+  `preparePygameFrameSession`, `PYGAME_WORKER_ENGINE` e `install_pygame` com o controlador real.
+- O personagem é um `pygame.sprite.Sprite` com `image` e `rect`. O jogo continua desenhando o Sprite
+  nos pixels, na pose confirmada (`multiplayer/pygame_native.py` escreve o `rect.center`); a camada
+  adota o ator (`adoptSprite`) e não pinta o corpo dele. A camada do renderizador só nasce no
+  pygame-ce com a execução protegida (o solo continua com um canvas só). Sem imagem na aparência.
+- ⚠️ No pygame-ce 2.5.7, `image`/`rect` do Sprite são propriedades que guardam em
+  `_Sprite__image`/`_Sprite__rect`. A trava troca o `rect` vinculado por um Rect/FRect travado e
+  guarda o setter da propriedade `rect` (trocar o rect mantém o centro confirmado).
+- O recurso por motor mora em `runtime/python/multiplayer/engineFeatures.ts` (sessão do anfitrião,
+  laboratório e promoção); o pygame-ce exige `python-multiplayer-pygame-v1`. Provas CPython com o pygame-ce real:
+  `multiplayer/__tests__/pygame_*_test.py` (job `studio-python-extensions`). Registro:
+  `docs/qa/multiplayer/MP-41-PYGAME-CE-20261223.md`.
+
+## Raylib 2D e 3D na partida: o struct da criança (MP-42 e MP-43, 23/12/2026)
+
+- A corrente do pygame-ce com os motores `python-raylib-2d` e `python-raylib-3d`: a mesma ponte de
+  canvas (`pythonRaylibRuntimeBridge.ts` é fino), `RAYLIB2D_NATIVE`/`RAYLIB3D_NATIVE` (uma mensagem
+  de uma extensão nunca vale na outra), `createRaylibFrameOwner`, `prepareRaylibFrameSession`,
+  `RAYLIB2D_WORKER_ENGINE`/`RAYLIB3D_WORKER_ENGINE` e `install_raylib` com o controlador real
+  (`multiplayer/raylib_native.py` + o controlador comum `pgzero_controller.py`).
+- O personagem é o struct do pyray em que a criança guarda o lugar dele: `Vector2` ou `Rectangle`
+  no 2D (pixels do centro da janela, y para baixo; o `Rectangle` mantém o tamanho), `Vector3` no 3D
+  (unidades do mundo, y para cima, como o kernel). A trava troca `__setattr__`/`_assign` das classes
+  do `_szraylib._structs` só na partida; o ponto seguro é o `end_drawing()`. Os structs não têm
+  `__weakref__`: o controlador guarda a referência forte (`engine.reference`, até o limite).
+- A camada (`pgzero/hostPresentation.ts`, `adoptRaylib`) é um canvas 2D por cima do WebGL do
+  Raylib (`raylib/renderer.ts`, `presentation: true` só na execução protegida). No 2D desenha na
+  Camera2D do último quadro pintado; no 3D projeta cada ator com a câmera do jogo (o ator leva `z`
+  e o tamanho em unidades). A vista "seguir" (C ou `follow_player`) é a câmera do JOGO, nunca um
+  zoom só da camada: no 2D a Camera2D do `begin_mode_2d` centraliza o próprio personagem (sem
+  `begin_mode_2d`, nada se move), no 3D a câmera 3D mira nele (`Raylib3DHost.follow`). O toque 2D
+  chega à ponte no mundo do jogo (a Camera2D desfeita). O cenário sólido parado do 3D (`scenery`)
+  fica só com o jogo.
+- Marcas `python-multiplayer-raylib2d-v1` e `python-multiplayer-raylib3d-v1` (`engineFeatures.ts`,
+  promoção com `multiplayerRaylib2d`/`multiplayerRaylib3d`). Provas CPython:
+  `multiplayer/__tests__/raylib_*_test.py`. Registros: `docs/qa/multiplayer/MP-42-*.md` e `MP-43-*.md`.
+
+## Oferta de extensões JavaScript (L0, 08/12/2026)
+
+- `extensionPresentation` em `StudioProps`, `LearningConfig` e `ProjectListProps` só organiza
+  **novas escolhas**: `offeredIds`, `initialIds` (até dois) e `detail: initial | expanded`.
+  Ausente conserva a vitrine anterior; `offeredIds: []` oferece nenhuma extensão. Python mantém
+  seu catálogo verificado. `allowExtensions`/`allowedExtensions` continuam sendo os direitos
+  de abrir, executar e importar; nunca usar a oferta para filtrar um documento salvo.
+- A janela nova e o painel de extensões mostram as escolhas adicionais em **Mais criações**.
+  Uma criação instala só o motor escolhido. Extensões já instaladas permanecem visíveis para
+  continuidade, inclusive fora da oferta. Se a preferência chega com a janela aberta, a escolha
+  atual permanece visível; se o direito ou a oferta a retiram, a pessoa precisa escolher de novo.
+- `starter-blocks.ts` confere os blocos materializados de um modelo contra o repertório e o
+  catálogo, antes de gravar. As áreas estruturais e sombras literais de fábrica conservam a
+  semântica da paleta; conquistar um comando não autoriza os demais comandos do modelo.
+  A conferência nunca saneia ou recorta blocos de projetos existentes. Os sete pontos de partida
+  iniciam sem programas prontos; Cena Viva também prepara palco e elenco nos dados do projeto.
+
+## Cena Viva: estados visuais e sinais (CV1–CV4, 08/12/2026)
+
+- A extensão `cena-viva` 0.2.0 acrescenta oito blocos aos 23 anteriores, nas mesmas seis
+  gavetas. Os tipos, campos e argumentos antigos continuam iguais. A gaveta com id `repetir`
+  passa a se chamar "Repetir e decidir"; o id e a cor não mudam.
+- **Vocabulário fechado:** `stateVocabulary.ts` concentra seis condições (`luz-acesa`,
+  `luz-apagada`, `estrelas-0` a `estrelas-3`), três sinais (`sol`, `lua`, `coracao`) e os limites
+  operacionais. Não há variáveis livres, expressão booleana, `senão` nem sinal com texto livre.
+- **Decisão e término:** `eu.se(condição, function () { ... })` e
+  `eu.repetirAte(condição, function () { ... })` usam o campo pictórico `COND` e o corpo `FAZER`.
+  Consultam o estado na execução; estrelas significam quantidade **exata**. Repetir até testa
+  antes da primeira volta (pode executar zero vezes), cede a interface e encerra somente a
+  sequência responsável ao atingir 1.000 voltas ou 60 segundos ativos. A pausa não conta; uma
+  guarda não executa a continuação nem uma comemoração.
+- **Contagem:** `iniciarEstrelas(0..3)` define o valor atual e seu começo;
+  `acrescentarEstrelas(1..3)` / `retirarEstrelas(1..3)` saturam no placar de zero a três;
+  `reiniciarEstrelas()` restaura o começo escolhido (zero por padrão). O antigo `estrela()`
+  permanece. `Quando juntar` reage somente a um acréscimo que muda o total para o alvo.
+- **Comunicação:** `enviarSinal(sinal)` e o chapéu `sz_frame_cv_sinal` (`QUEM`, `SINAL`) usam a
+  mesma figura. A entrega cede um quadro e não espera a conclusão do receptor. A trilha causal
+  e o orçamento compartilhado limitam ciclos entre programas, inclusive por eventos de luz,
+  estrelas, contato e troca de cena. Parar/reiniciar/descartar cancelam as entregas pendentes.
+- **Uma semântica nos dois palcos:** o motor e a barra observável são comuns ao 2D e à mesa 3D.
+  O início da contagem, o último teste e o sinal enviado aparecem quando usados. O placar atual
+  permanece visível; o painel adicional não aparece em projetos que só usam os blocos antigos.
+- **Persistência e aulas:** o catálogo continua sendo a fonte de tipos, validação de argumentos,
+  importação, níveis, IR e Ponte. Os comandos novos usam o `cv:command` existente e seu corpo;
+  não se amplia a união principal de `JSStatement`. A avaliação de objetivos visita esse corpo.
+  O host continua responsável pelo repertório de blocos e pela extensão permitida.
+- Quatro exemplos novos, um conceito por criação: "Pula com a luz", "A luz manda parar",
+  "Monte seu céu" e "Chame o amigo". Os quatro exemplos anteriores permanecem. Ao alterar os
+  exemplos, atualizar os contratos QA e regenerar o índice com `bun run gen:server-examples`.
+- Provas: `cena-viva/__tests__/stateCodec.test.ts`, `runtimeStates.test.ts`, `stateWords.test.ts`,
+  regressões em `codec.test.ts` / `runtime.test.ts`,
+  `blockly/__tests__/cenaVivaExpansion.integration.test.ts` e
+  `e2e/cena-viva-expansion.spec.ts` (Chromium, Firefox e WebKit).
+
+## Cena Viva no jeito do Explorador (L8, 11/12/2026)
+
+- **A dica**: com `features.explorador` num projeto da Cena Viva, a prévia põe
+  `CENA_VIVA_EXPLORADOR_HINT` (`window.__szCenaVivaJeito = "explorador"`, `cena-viva/stageHint.ts`)
+  junto dos scripts confiáveis. Só o Estúdio a tem: player, site exportado e conferência rodam o
+  palco de sempre. O motor a lê no `setup` e o palco no `build`.
+- **Bloco aceso**: com a dica, cada passo gravado guarda `l`, a linha do script do aluno (stack com a
+  cauda `__SZ_USER_JS_TAIL`, como o `userFrame` do interceptor). O motor chama `stage.passos(linhas,
+  volta)` (60 ms de junção; vazio quando nada roda) e o palco repassa as linhas à ponte
+  `__szCenaVivaPassos` (`inputBridge.ts`, sem exigir toque: só inteiros). A prévia confere
+  (`readCenaRunningLines`), grava `highlightStore.cenaRunningLines` (vazio a cada documento) e o
+  `BlocklyPanel` acende os blocos pelo mapa de origem (`setCenaLitBlocks`, classe `sz-cv-aceso`, CSS
+  em `cenaDrawerCss` no escopo `[data-sz-explorador]`).
+- ⚠️ **Mapa de origem da cena**: `CenaCodeTools.body(statements, extra, line)` recebe a linha do corpo
+  de cada "Quando"; antes todos os roteiros eram mapeados logo abaixo do `cena({` (o bloco aceso e o
+  "Mostrar o bloco" apontavam errado). O código gerado não mudou.
+- **Palco**: nome embaixo dos botões, Começo (volta casas e estrelas), Parar que deixa tudo onde está,
+  "Estrelas" com o número (`data-sz-cena-estrelas`) e o selo "Repetindo: vez N de M"
+  (`data-sz-cena-repetindo`). Catraca do motor: 67.800 (medido 66.947 em 15/12/2026, com as
+  figuras novas do Pensa Faísca; era 59.500).
+- **"Uma mudança, um teste"** (`components/preview/UmaMudancaUmTeste.tsx`, no `ClassicStage`) e
+  **Versões** (`components/layout/ExploradorVersoes.tsx`, na `Topbar`, só com `config.extensions`):
+  `uiStore.cenaRodadas` (a prévia soma a cada Rodar) e `uiStore.versoesAbertas`. A versão é cópia
+  por `duplicateProject` com a lista em `localStorage` (`sz:estudio:versoes-explorador:<id>`).
+- Testes: `cena-viva/__tests__/explorador.test.ts`, `components/blocks/faiscaEditor.test.ts`,
+  `UmaMudancaUmTeste.test.tsx`, `ExploradorVersoes.test.tsx` e o "jeito do Explorador" de
+  `PreviewIframe.test.tsx`.
+
+## Virada, lote V6 (07/12/2026)
+
+A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell
+(`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
+transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
+
+## A Cena Viva liberada e a nova criação com o palco (C7b-a, 07/12/2026)
+
+- **Liberada:** sem `catalogVisibility: 'unlisted'` (e fora de `STUDIO_UNRELEASED_EXTENSION_IDS` do
+  core, paridade em `extensions/unreleasedParity.test.ts`). Aparece na loja para quem tem a extensão
+  em `allowExtensions` (quem ganhou os blocos dela). Colar blocos `sz_cv_*` num projeto sem ela
+  continua recusado (`blockClipboard.ts`).
+- **Nova criação** (`ProjectList.cenaVivaCreation?: 'faisca' | 'explorador'`, decidido pelo host):
+  com a Cena Viva em `allowedExtensions` e o JavaScript liberado, começar um jogo abre a escolha do
+  lugar (`projects/galeria/comecar-um-jogo.tsx`): "No palco" ou "Na mesa 3D" e, quando há outros,
+  "Outro jogo", que abre os outros tipos ou o `NewProjectModal`. A escolha do palco: passa pelo `authorizeJavaScript('classic')`
+  do host e cria pelo `projectStore.createProjectFromIR` com `cena-viva/starter.ts`
+  (`cenaVivaStarterIR`: o palco nos dados `szCenaViva`, o gato pronto em cena e escolhido, nenhum
+  chapéu). O nome é o padrão da lista ("Meu projeto N").
+- **Revisão do C7b-a:**
+  - **"Outro jogo" na Faísca** quando há outro jogo liberado (nada liberado é retirado): outra
+    extensão em `allowedExtensions`, `pythonCreation` ou `ProjectList.cenaVivaOtherGames` (o host
+    sabe dos blocos do núcleo). Com figura e "Ouvir", sem dica escrita.
+  - **A pergunta é dita no toque de "Novo projeto"** (`ProjectList.openCreation` →
+    `components/projects/cenaVivaStartSpeech.ts`), não num efeito da janela: o iOS recusa a
+    primeira fala fora de um gesto. Todo texto falado tem também o "Ouvir" com toque.
+  - **A falha é dita e escrita, em duas frases:** "não está liberado" para a recusa do servidor
+    (`isStudioCreationRefusal`, `core/studio/creation-refusal`, que o host lança ao autorizar) e
+    "confira a internet" para o resto.
+  - **Janela leve:** as figuras usam `cena-viva/stageGrid.ts` (medidas, cena, gato e casa do
+    começo, sem import) e `art.ts`; `stage.ts` reexporta as medidas e `starter.ts` as usa. O teste
+    `components/projects/cenaVivaStartSpeech.test.ts` confere os imports da janela.
+- **Um caminho para "projeto a partir da IR":** `projects/projectFromIR.ts` (`buildProjectFromIR`),
+  usado pela galeria (`buildProjectFromKitEntry` delega) e pela nova criação.
+- **Jeito da Faísca:** `resolveStudioConfig` desliga o passeio de primeiros passos quando
+  `features.faisca` (é todo em texto). O host liga `faisca` só num projeto da Cena Viva, com
+  `allowedModes: ['blocks']` (`member-shell/lib/cena-viva-band.ts`).
+- Testes: `cena-viva/__tests__/starter.test.ts`, `projects/__tests__/ProjectList.cases.tsx` (a
+  escolha do palco na Faísca e no Explorador e a janela de sempre sem a Cena Viva) e
+  `studio/config.test.ts`.
+
+## Cena Viva: a Ponte guarda quem entrou sozinho no palco (C7b-b, 07/12/2026)
+
+- `CenaCastMember.auto?: true` (`cena-viva/stage.ts`) viaja nos dados do palco (`szCenaViva`), na
+  IR (`cv:scene.stage.elenco`, no esquema de `cena-viva/ir.ts`; sem ele o `z.object` apagava a
+  marca) e no código: `{ quem: "pronta:peixe", coluna: 1, linha: 2, auto: true }`. O parser só
+  aceita a marca escrita `auto: true`; qualquer outra forma deixa a cena como código avançado.
+- `resolveCenaStage` marca `auto` em quem entra sem casa guardada (citado por um bloco). Antes, a
+  ida e volta pela Ponte transformava todo o elenco em escolha da criança (e quem saía dos blocos
+  ficava em cena).
+- O código gerado passa a trazer `auto: true` nos citados (o motor ignora a chave: lê só quem,
+  coluna e linha). Código antigo, sem a marca, continua entrando pela Ponte (a casa vira escolha da
+  criança, como antes).
+- Teste: `cena-viva/__tests__/codec.test.ts` ("Ponte: quem entrou sozinho no palco").
+
+## A marca da fala gravada (proteção do menor, 07/12/2026)
+
+- `ProjectAsset.capture?: 'microphone'`: o `SpeechRecorderDialog` grava a fala com a marca pelo
+  `addAsset` (`NewAssetInput.capture`, só vale em `kind: 'audio'`). O saneador de lista fechada
+  (`sanitizeProjectAssets`) preserva a marca só em som e o `renameAsset` a leva junto (copia o
+  asset). A marca é o ÚNICO sinal da voz da criança que os servidores leem
+  (`@sistemazero/core/studio/recorded-voice`): um som `fala-1` enviado do computador é um som
+  qualquer.
+- ⚠️ `assertProjectContentPreserved`: um Estúdio de antes desta versão recusa abrir um projeto com a
+  marca (campo desconhecido some no saneador). Só nasce em projeto da Cena Viva (liberada no C7b-a:
+  publicar o Estúdio antes dos hosts que abrem o projeto).
+- `Topbar`: com fala gravada, o Compartilhar fica inerte com a frase do core
+  (`STUDIO_RECORDED_VOICE_REFUSAL`) e volta sozinho quando as falas saem do projeto.
+- Testes: `SpeechRecorderDialog.test.tsx` (marca, renomear, só em som), `projectAssets.test.ts`,
+  `state/editableProjectValidation.test.ts` (ida e volta do disco) e `Topbar.test.tsx`.
+
+
+## A revisão de Maestria saiu (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram o subpath `./mastery-review-runtime` e `src/runtime/masteryReviewEnvironment.ts` (+ teste);
+`contextEnvironmentCore.ts` não conhece mais o contexto `mastery-review` (só público e mural da
+escola são "só executar").
+
+## Jogo de Treino: extensão com áreas próprias (04/12/2026)
+
+Extensão oficial `jogo-de-treino` (`official-extensions/training-game/`, blocos `sz_jt_*`, motor
+`window.SZTreino`): jogos educativos de matemática e computação que a criança monta e depois joga.
+Aparece no "Mais blocos" pela regra dos cursos de sempre (um bloco `sz_jt_*` em `studioUnlockBlocks`
+liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
+`docs/implantacao/fase-1/repasse-jogo-de-treino.md` (raiz do repo).
+
+- **Áreas de extensão** (`blockly/extensionAreas.ts`): a extensão declara as próprias áreas num
+  `ExtensionAreaSet` (`training-game/areas.ts`): "🎨 Aparência do jogo" (`sz_frame_jt_look`),
+  "🧩 A regra do desafio" (`sz_frame_jt_rule`) e "🏁 Rodadas" (`sz_frame_jt_rounds`). É aditivo: as
+  áreas do núcleo (`core/behaviorAreas.ts`) não mudaram, nenhum projeto salvo migra. O `buildIR`
+  junta as três num único `jt:game` na seção `start`; o `workspaceState` devolve apenas um `jt:game`
+  final para as três áreas lado a lado, preservando jogos anteriores e a ordem dos demais comandos.
+  Os tipos seguem `sz_frame_<ext>_<área>` (`ExtensionAreaFrameType`) para a
+  conferência de estrutura do core contar os blocos sem mexer no core. Outra extensão que precise de
+  áreas próprias entra em `EXTENSION_AREA_SETS`.
+- **Caminho na paleta:** `blockly/paletteMap.ts` percorre a mesma `trainingGameToolboxCategory`
+  oficial que o catálogo e o editor. O Zappy recebe o caminho completo de cada `sz_jt_*`;
+  as molduras `sz_frame_jt_*` continuam em Áreas do projeto. A prova de conformidade
+  `paletteMap.test.ts` inclui essa extensão na toolbox real, sem afrouxar os níveis da aula.
+- **IR em poucos nós** (padrão catálogo + codec do `scene-2d`): `jt:command`, `jt:event`, `jt:value`
+  e `jt:game`. O catálogo (`catalog.ts`) é a fonte única de método, bloco, argumentos e família; as
+  fachadas (`ir/schema.ts`, `parsers/js.ts`, `blockly/buildIR.ts`, `generators`) só têm ganchos de
+  uma linha. Código gerado: `SZTreino.jogo({ visual: function () {…}, regra: …, rodadas: … });`.
+- **A regra roda a cada rodada:** o motor chama `regra` de novo em cada rodada (sorteia, monta a
+  pergunta e a resposta certa). Em "caixas", roda de novo para cada item ao classificar.
+- **Começa sozinho**, sem tela de "Começar": a conferência por execução (`check-objectives.mjs` do
+  studio-runtime) funciona sem mudar o Worker. Ciclo de vida: alvo `jogo-de-treino`
+  (`SZTreino.runProject`), e o envelope está em `parsers/project.ts` (`GENERATED_LIFECYCLE_OPENERS`
+  e o `restart` do contexto). ⚠️ Alvo novo de ciclo de vida precisa entrar ali, senão o projeto
+  volta da Ponte como código avançado.
+- **Artes prontas no seletor de imagem:** `blockly/fields/assetPickerBuiltins.ts` (registro puro,
+  sem Blockly) + `FieldAssetPicker` com `builtins` no JSON do bloco mostram "Artes prontas" e
+  "Meus desenhos". O bloco guarda `pronta:<id>`; a arte fica UMA vez na extensão (`art.ts`) e só
+  vai para o projeto quando a criança pede para mudar no Pinta (`__szAddAsset` no `BlocklyPanel`).
+  Nome sem `pronta:` é desenho do projeto, lido de `window.__SZGAME_ASSETS` na prévia.
+- **Aviso de rodada:** `preview/inputBridge.ts` expõe `window.__szReportRound`, que manda
+  `{ type: 'sz:round-played', round, total, correct, firstTry }` para quem hospeda.
+- Cores: extensão `#0e7490` (azul-petróleo; o anil `#4f46e5` já era do Jogo 3D Avançado) e
+  áreas `#164e63`.
+- Testes: `training-game/__tests__/` (codec, motor com `new Function(trainingGameRuntimeSource)`,
+  exemplos abrindo nas três áreas e voltando iguais) e `generators/__tests__/lifecycle.test.ts`.
+- **Metadados guiados:** `blockly/blockMetadataEvents.ts` usa o histórico nativo para flags e
+  marcas de cartões. Não criar segunda pilha de undo. `guidedMetadata.ts` faz a Ponte ficar de
+  leitura quando há travas, lacunas ou cartões; editar código não pode apagar essas marcas.
+  O montador só escreve em campos marcados/elegíveis de um workspace editável.
+- **Arte oficial e prova remota:** `scripts/gen-training-art.ts --check` confere o Zappy empacotado
+  em `art.generated.json` contra a origem canônica. Workflow `studio-training-game.yml` executa
+  `scripts/qa/training-game-browser.ts` nos três motores. Nenhuma suíte/build pesado local.
+  Relatório: `docs/qa/2026-12-04-jogo-de-treino.md`; não confundir as 16 peças atuais com todas as
+  representações da proposta, nem o motor com a conclusão das integrações P1-10/P1-11.
+
+## Executor dos testes isolados (05/12/2026)
+
+`bun run test` primeiro confere o executor com quatro testes Node, depois mantém os
+mesmos arquivos, grupos, ordem e processos Bun de `scripts/test-isolated.mjs`.
+`test-group-runner.mjs` reúne falhas de todos os grupos para expô-las numa rodada,
+sem encerrar na primeira asserção. Qualquer exit não zero ou sinal reprova a suíte;
+falha ao iniciar o processo continua lançando erro imediatamente. `--list` não executa
+as suítes e mantém a descoberta original. Não substituir o CI obrigatório por essa lista.
+
 ## O canvas descartado não escreve no projeto (04/12/2026)
 
 O callback de pós-carga em `BlocklyPanel` pertence ao efeito que carregou aquele canvas.
@@ -11,6 +1458,35 @@ incluída no CI obrigatório. Evidência e implantação: `docs/qa/2026-12-04-es
 Toda promoção segue os critérios de preservação das funcionalidades existentes em
 `docs/ambientes-e-fluxo.md`, inclusive a conferência do artefato publicado e dos trabalhos anteriores.
 
+
+## Compartilhar: a escolha do mural (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 4.6, 13.2 e 15.3.
+- **Adapter** (`studio/share.ts`): `walls?(signal)` → `StudioShareWalls {walls: StudioShareWall[]
+  ({id, name, audience}), defaultWall}` (tipos exportados no índice); `StudioSharePublishInput.wall?`,
+  `StudioShareStatus.wall?` (o mural do post de agora), `StudioShareResult.moved?` e
+  `StudioShareResult.notice?` (aviso pronto do host).
+  `STUDIO_CREATORS_WALL_ID` (`mural-dos-criadores`, interno) espelha o `CREATORS_WALL_SLUG` do core
+  (o teste confere: o pacote não importa `@sistemazero/core/institutions` no pedaço do editor).
+- **ShareDialog:** sem `adapter.walls` NADA muda (o adulto, a oficina ao vivo, os testes de antes).
+  Com ele, a lista carrega junto com o `status` (`readShareWalls` confere a forma; leitura que falha
+  ou forma torta = como sem `walls`) e o botão espera a lista. Zero murais: `share.wall.none` e o
+  botão desligado. Um mural: sem escolha; com só o Mural dos Criadores o diálogo e o pedido são os
+  de antes (`share.title`, `share.update.title`, `share.success.body`, sem `wall` no publish); outro
+  mural sozinho usa `share.title.wall`/`share.update.title.wall`/`share.success.body.wall`/
+  `share.intro.wall` e mostra quem vê. Dois ou mais: o `fieldset` "Onde publicar"
+  (`share.wall.heading`, rádio `share-wall` com nome e quem vê), começando no mural do post de agora,
+  senão no `defaultWall`, senão no primeiro; o `wall` vai no publish. O desafio do mês só aparece
+  com o Mural dos Criadores escolhido.
+- **Troca:** o post de agora (`status.wall`) num mural diferente do escolhido = a nota
+  `share.wall.moveNote` (ou `share.wall.moveNoteUnknown` quando o mural de agora não está na lista,
+  por exemplo a clínica que a criança deixou) no lugar do aviso amarelo, sem a intro de atualizar, o
+  botão `share.wall.moveAction` ("Mudar de mural"), o `share.unchanged` NÃO segura o botão e o
+  "Publicar como jogo novo" some (só vale no mural do post de agora; trocar de mural com ele marcado
+  o desmarca). Sucesso com `moved`: `share.success.movedHeading`/`movedBody`; com `notice` (a troca
+  entrou, a atualização do post não), a frase do host aparece embaixo, em `role="status"`.
+- Chaves novas em `pt-BR` e `en` (paridade em `core/i18n/index.test.ts`). Testes:
+  `ShareDialog.test.tsx`, bloco "onde publicar (lote 17)".
 
 ## LG07 — origem da casca e foco no WebKit (29/11/2026)
 
@@ -363,7 +1839,8 @@ hosts. Só CSS e API pública do Blockly 12 dentro dos blocos.
   selo "Salvo"
   (único; a frase da nuvem do host vai na dica, e a nuvem só aparece com aviso/erro), rótulos do
   Compartilhar, `iframe[title="Pré-visualização"]`, "Organizar blocos", o TEXTO dos rótulos das
-  categorias (ícones vêm por classe/`::before`, nunca no texto), `.blocklyTrash`, um
+  categorias (ícones vêm por classe/`::before`, nunca no texto), `.blocklyTrash` (no Explorador,
+  `[data-sz-lixeira]`), um
   `studio-run` e um `studio-stop` visíveis.
 - **Gaveta** `ClassicDock` (sempre à vista, fechada com contadores; no estreito vira a aba
   "Mensagens"): Mensagens do jogo (sem os erros, no JS) e Problemas (erro do jogo, código da
@@ -629,6 +2106,12 @@ placa de vídeo, o primeiro desenho com os modelos trava os quadros por 4 a 6 s,
 apertadas ali não andavam nada. O robô de navegação 3D segura a seta nos trechos longos
 (`check-approach-3d.mjs`). Declarado no `HOST_CONTRACT` do `runtimeTypecheck` do Jogo 3D.
 
+**Mesa 3D da Cena Viva (07/12/2026, C7b-b):** a mesma espera vale quando o palco 3D da Cena Viva
+se apresentou (`SZCenaViva.__palco === '3d'`, posto por `cena-viva/runtimeStage.ts`): a vista 3D
+conta as peças do Molda no mesmo `__szModelosPendentes` (`runtimeView3D.ts`). O teste é
+`usesSharedModelLoader` em `check-models-ready.mjs`; o palco 2D da Cena Viva não espera. Mudar o
+nome ou o valor de `__palco` exige mudar o executor junto (e o perfil de validação do runtime).
+
 ## Jogo 2D: "Quando começar a encostar em algum do grupo" (29/10/2026)
 
 Decisão dela, para o Poder "Moedas no caminho": alinhar o 2D ao 3D no encontro com GRUPO.
@@ -667,6 +2150,8 @@ Ficam com "IA" só os prompts do modelo (`ai.ts`) e o módulo legado `src/ai/` (
 `EditableStudioProject` representa as duas linguagens; `Project` continua sendo o tipo JavaScript legado. Projetos sem linguagem explícita continuam JavaScript. Documentos Python usam formato 3 e referência de runtime validada; não enviar seu código ao compilador JavaScript nem converter formatos por cast.
 
 Os módulos Python, a paleta de Programação e a extensão Turtle são carregados conforme a linguagem do projeto. `StudioProjectPlayer` escolhe o player antes de carregar a cadeia de execução, inclusive na página pública. O ambiente Python vem da autorização do contexto (autoria, aula, sala, Estúdio livre ou publicação); nome de perfil e URL enviados pelo navegador não concedem acesso.
+
+D2 (Sistema Zero Escola, 06/12/2026): `@sistemazero/studio/school-wall-runtime` (`createSchoolWallPythonRuntimeEnvironment`) é o ambiente de jogar do mural da escola: contexto `school-wall` do core (o envio, a revisão e a impressão), só execução (como a página pública), mas com quem joga no ator (`userId` da página). O host manda só o envio; nenhuma análise, exportação, terminal ou paleta.
 
 Os objetivos da parte substituem a antiga atividade do bloco nas duas linguagens. `src/activity/python.ts` permanece como avaliador interno da simulação formativa do Admin; sua existência não restaura nota, atividade do bloco ou aprovação reportada pelo cliente. O estado e os gates restantes da implementação estão em `docs/superpowers/plans/2026-10-16-studio-python-execution-state.md`; testes funcionais isolados não aprovam desempenho.
 
@@ -824,7 +2309,7 @@ Editor com 3 modos — Blocos (Blockly), Código (Monaco) e Ponte (sync bidireci
 
 A sessão não é latchada no `StudioCore`: uma atualização do progresso substitui o painel sem remontar o editor. O host abre `/estudio?missao=<id>` ou `/estudio/pro/<id>?missao=<id>`, sempre no jogo canônico `pensa-<32 hex>`. A entrada, saída ou troca de jogo Pro usa troca completa de documento; trocar apenas a missão no mesmo jogo mantém o editor montado. O Pro não instala extensões de blocos.
 
-CSS, estados, recolhimento e acessibilidade vêm de `@sistemazero/ui/pensa-mission-panel` e `tool-chrome.css`. Testes: `src/studio/TaskGuidePanel.test.tsx`; salvamento/navegação canônicos ficam em `community-kids/tests/pensa-mission-session.test.tsx`. Especificação: [reestruturação do Pensa](../../docs/plans/2026-10-16-pensa-reestruturacao-spec.md).
+O desenho, os estados e a acessibilidade vêm de `@sistemazero/ui/pensa-mission-panel`. "Mais opções" ocupa o mesmo lugar (`use-lugar-das-opcoes.ts`): enquanto ela está aberta, a missão é a linha do pé. Testes: `src/studio/TaskGuidePanel.test.tsx`; salvamento/navegação canônicos ficam em `community-kids/tests/pensa-mission-session.test.tsx`. Especificação: [reestruturação do Pensa](../../docs/plans/2026-10-16-pensa-reestruturacao-spec.md).
 
 **API pública** (`src/index.ts` — TUDO fora dela é interno; Fase 5 somou
 **`importProjectSnapshot(raw, {name?})`** — `src/projects/importSnapshot.ts`, importa um snapshot
@@ -842,6 +2327,10 @@ autostart, SEM editor — para a página PÚBLICA de jogar do community-kids; su
 **i18n por instância:** `StudioI18nProvider` cria um tradutor puro para cada
 `StudioCore`; `locale="en"` usa o dicionário inglês real e duas instâncias na
 mesma página não disputam singleton. A store recebe o mesmo tradutor na factory.
+O inglês não vem com o Estúdio: `StudioCore` carrega `core/i18n/ingles.ts` sob demanda (nenhum app usa,
+e ele pesava no editor de toda criança). Teste que lê o inglês sem o `StudioCore`
+chama `acrescentarIngles`. Import dinâmico que alcança o `StudioCore` muda a divisão dos arquivos e
+engorda o modo Blocos: meça com `initialBundleBudget.test.ts`.
 
 **Núcleo + dois componentes** (`src/studio/`): `StudioCore.tsx` é o motor (provider de stores POR INSTÂNCIA + corpo: resolução de config, memoização de chave primitiva `allowedModesKey`/`resolvedModesKey`, sanitize/hydrate, `StudioHandle`, locale latch). A resolução de config (`resolveStudioConfig`/`resolveLearning`/`resolvePreviewSecurity`) fica AQUI; os wrappers só passam props cruas + defaults — duplicar a resolução re-hidrataria por cima das edições do aluno (guardado em `Studio.test.tsx`, que segue testando o `StudioCore` pelo alias). A **atividade com auto-correção** (fase 2) entra por contexto próprio (`src/studio/activity.ts`: tipos `LessonActivity`/`ActivityCheck` — união `structure`/`behavior`/`testcase`/`code` — + `StudioActivityProvider`/`useStudioActivity`, default `null`); o `ActivityPanel` é self-gating → `<StudioEditor>` nunca provê o contexto, então o editor puro não paga pela feature de aula. É **responsivo e montado nos DOIS layouts** (6º review): coluna lateral `w-80` no wide, faixa de topo `w-full max-h-[45%]` no narrow — sem isso o aluno em tela estreita (kids no celular) ficava sem "Verificar" e o gate reprovava em silêncio. O enunciado é markdown (autorado no admin/TipTap) renderizado por `renderLessonMarkdown` (`components/layout/lessonMarkdown.ts`, puro, escape-FIRST + subconjunto seguro). **Runner** (`src/activity/`): `structure.ts` (anda o IR, PURO — espelhado no members p/ recálculo server-side, mesmas fixtures), `harness.ts` (STRING pura injetada no sandbox: roda behavior/testcase/code no `load` e posta `checkResult`), `sandbox.ts` (iframe OCULTO via `buildPreviewDoc`, autentica por `ev.source`), `grade.ts` (nota ponderada), `useActivityRunner` (botão "Verificar" → `checksStore` por instância; `StudioCore` zera o `lastResult` no hydrate/unload p/ não vazar nota entre projetos). `StudioHandle.getActivityResult()` expõe o último resultado p/ o host anexar no envio (correção híbrida). Canal `checkResult` em `src/preview/types.ts`. Só CLÁSSICO (pro/WebContainer fora). ⚠️ **A CSP do preview NÃO libera `'unsafe-eval'`** (só `'unsafe-inline'`): por isso o harness roda o `code` do professor e LÊ globais (`readGlobal`) via `<script>` INLINE injetado (`createElement('script')`+`textContent`) — NUNCA `eval`/`new Function` (bloqueados pela CSP) — e isso também alcança as globais LÉXICAS (`let`/`const` de topo, que NÃO viram `window[...]`). Mexeu no harness? Re-verifique num BROWSER real (o `bun test` não enforça CSP). ⚠️ As definições da atividade VÃO ao aluno (feedback instantâneo) — anti-cola do gate é o `structure` recalculado no servidor.
 
@@ -1236,6 +2725,13 @@ Quatro guardas ortogonais ao sandbox do iframe, todas testadas (`src/preview/__t
   RAIZ (index.html/style.css/script.js + `sz-ext/<id>.js` dos runtimes de extensão + `sz-assets.js` das
   imagens embutidas) + `LEIA-ME.txt`, SEM Dockerfile/railway. Pro → árvore Vite (`buildProFileMap`). Nome
   `<slug>.zip` (sem `-deploy`). Roda e edita; é o "abrir no editor", distinto do "Exportar" (publicar).
+  - **Python com Multiplayer (MP-49, `export/pythonMultiplayerLocal.ts`):** o zip leva o pacote local
+    (`packages/multiplayer-python`, gerado em `multiplayerPythonPackage.generated.ts`): sala da rede de
+    casa, `jogar_em_rede.py`, o kernel qualificado e o `partida.json` (regras compiladas no editor pela
+    porta `editorHost/pythonDownloadPort.ts`, o mesmo compilador/analisador do laboratório, e o hash de
+    cada `.py` do zip). Sem a porta (outro host), no Pro ou com nome ocupado, a fonte sai e um aviso
+    diz por que o pacote não entrou. Projeto sem Multiplayer: nada muda (a porta nunca é chamada). Nada
+    de URL, conta ou token no zip (teste `export/__tests__/pythonMultiplayerLocal.test.ts`).
 - **Exportar/Importar JSON (lista de projetos)** (`ProjectCard.downloadAsJSON` → `*.szproject.json` = o
   `Project` inteiro: files/extras/assets `data:`URL/extensões/ir/blocksState/tree; `importProjectFromJSON`
   no `projectStore`): o import cria um projeto NOVO (ulid novo, `createdAt`/`updatedAt` zerados) e SANEIA
@@ -5577,8 +7073,8 @@ SAÍRAM (o `tokens.test.ts` trava que nenhuma regra volte). Detalhes que custara
   Com o selo em `warn` ou `danger` ("Sem internet agora", "Não consegui guardar") também
   "neste aparelho": a cópia local sempre existe, e o cartão logo abaixo do selo não pode dizer o
   contrário dele (full review de 11/09/2026).
-- **Seta de voltar** (`components/layout/HostBackLink.tsx`): o quadrado `.sz-tool-back` com
-  `IconArrowLeft` ao lado do menu, `<a href>` com o nome no `aria-label`; clique simples chama
+- **Seta de voltar** (`VoltarDaPlataforma`, da galeria única em `ui/src/kids/galeria`): `<a href>` com o
+  nome no `aria-label`; clique simples chama
   `back.onNavigate()` (sem recarregar), com Ctrl/Cmd/Shift/Alt ou botão do meio o navegador cuida.
 - **Cartão do projeto**: `.sz-tool-card` (branco, 20px, sem borda aparente), título
   `.sz-tool-card-title` (Baloo 800 de 15px, a receita comum das galerias), "⋯" com `-mt-2.5 -mr-2.5`
@@ -5657,6 +7153,23 @@ Pinta: h1 display `t('projects.heroTitle')` ("Meus Jogos") + subtítulo `t('proj
 - **Nomes acessíveis dos e2e INTOCÁVEIS** (lista na seção de regras): `+ Novo projeto`, `Importar`,
   `Ordenar projetos`, `Buscar projeto…`, `Abrir`, `Mais ações`, etc. — `ProjectList.test.tsx`
   trava o copy do cabeçalho E esses nomes.
+
+
+### A lista por faixa (11/12/2026)
+
+`ProjectList` pergunta `useCreatorGalleryBand()` (`@sistemazero/ui/creator-gallery-band`, que lê
+`creatorBandVisual` do core; a faixa chega pelo `CreatorPresentationProvider` que o
+`studio-full-client` já põe em volta da lista). Sem faixa e do Inventor em diante, nada muda. Nas
+três faixas o "+ Novo projeto" do cabeçalho e o cartão novo da grade saem: o botão grande da
+abertura chama o MESMO `openCreation` (a Cena Viva na Faísca/Explorador). Faísca: "Criar um jogo"
+enorme com o Zappy, a linha 2 no "Procurar" (`<details>`), `ProjectCard layout="block"` (`h-80`,
+nome `text-xl`, "⋯" de 56px, "Abrir" grande, sem a data) na `.sz-tool-grid--blocks`. Explorador:
+a frase e o "Novo jogo", cartões de sempre. Construtor: "Na sua faixa: Jogo 2D", a cabeça
+`.sz-tool-table__head` e `ProjectCard layout="row"` dentro de `.sz-tool-table` (grade no
+`studio.css`, fora de camada: capa de 72px, nome com "JavaScript · Blocos", "Mudou hoje", "Abrir";
+o rodapé vira `display: contents`), com o "Ordenar" que já existia. O menu "⋯" (renomear,
+duplicar, exportar, apagar) é o mesmo nos três. Testes: `ProjectList.hostChrome.cases.tsx`
+("ProjectList × faixa").
 
 ## Vitrine de kits + micro-celebração (07/2026)
 

@@ -1,3 +1,4 @@
+import { JanelaDoEditor, useJanelaDoKids } from '@sistemazero/ui/kids'
 /**
  * Modal interno mínimo e acessível (cópia por valor do Dialog do Pinta): foco
  * vai para o card ao abrir (e volta ao acionador ao fechar), Esc fecha,
@@ -29,9 +30,9 @@ function isTopDialog(card: HTMLElement): boolean {
   return dialogStack.at(-1) === card
 }
 
-/** Os atalhos do editor consultam isto para não agir com um modal aberto. */
+/** Os atalhos do editor consultam isto para não agir com uma janela aberta: daqui ou do design system. */
 export function isMoldaDialogOpen(): boolean {
-  return dialogStack.length > 0
+  return dialogStack.length > 0 || document.querySelector('dialog[open]') !== null
 }
 
 function focusableElements(root: HTMLElement): HTMLElement[] {
@@ -111,6 +112,7 @@ export function Dialog({
   title,
   children,
   wide = false,
+  spacious = false,
   returnFocusTo,
 }: {
   open: boolean
@@ -118,12 +120,14 @@ export function Dialog({
   title: string
   children: ReactNode
   wide?: boolean
+  spacious?: boolean
   /** Quem recebe o foco ao fechar, no lugar de "quem estava focado ao abrir". */
   returnFocusTo?: RefObject<HTMLElement | null>
 }): JSX.Element | null {
   const cardRef = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
   const titleId = useId()
+  const kids = useJanelaDoKids()
 
   useEffect(() => {
     onCloseRef.current = onClose
@@ -160,6 +164,21 @@ export function Dialog({
   }, [open, returnFocusTo])
 
   if (!open) return null
+  if (kids)
+    return (
+      <JanelaDoEditor
+        ref={cardRef}
+        ferramenta="molda"
+        titulo={title}
+        id={titleId}
+        onFechar={onClose}
+        rotuloFechar={COPY.a11y.closeDialog}
+        aEsquerda
+        largura={spacious ? 'inteira' : wide ? 'larga' : 'comum'}
+      >
+        {children}
+      </JanelaDoEditor>
+    )
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-mld-scrim p-4">
@@ -172,7 +191,7 @@ export function Dialog({
         // saber que há um modal aberto (o `role` um painel do host também usa).
         data-molda-dialog=""
         tabIndex={-1}
-        className={`w-full ${wide ? 'max-w-2xl' : 'max-w-md'} max-h-full overflow-y-auto overscroll-contain rounded-2xl border-2 border-mld-border bg-mld-surface p-6 shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent`}
+        className={`w-full ${spacious ? 'max-w-5xl' : wide ? 'max-w-2xl' : 'max-w-md'} max-h-full overflow-y-auto overscroll-contain rounded-2xl border-2 border-mld-border bg-mld-surface p-6 shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent`}
       >
         <div className="flex items-start justify-between gap-3">
           <h2 id={titleId} className="mld-display text-xl text-mld-text">

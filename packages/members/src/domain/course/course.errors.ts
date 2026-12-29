@@ -26,29 +26,17 @@ export class LessonLockedError extends DomainError {
   }
 }
 
-const JOURNEY_LOCK_MESSAGES = {
-  'foundation-first': 'Conclua e publique o curso-base desta etapa para liberar este curso',
-  'tier-reward': 'Este curso é uma recompensa: complete os cursos da etapa para liberar',
-  'future-tier': 'Continue sua jornada para liberar este curso',
-} as const
-
-/** Curso futuro na jornada, aguardando o curso-base, ou bônus-recompensa da etapa. → 423. */
-export class CourseJourneyLockedError extends DomainError {
-  readonly code = 'COURSE_CAREER_LOCKED'
+/**
+ * Jornada única (J7): depois da conversão do histórico, a cópia antiga `-adulto` mudou para o curso
+ * canônico da Jornada. O app leva a pessoa ao endereço novo (a aula pelo mapa da equivalência).
+ */
+export class CourseMovedError extends DomainError {
+  readonly code = 'COURSE_MOVED'
   constructor(
-    readonly reason: keyof typeof JOURNEY_LOCK_MESSAGES,
-    readonly requiredLevel?: string,
-    readonly curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement,
+    readonly courseSlug: string,
+    readonly lessonId?: string,
   ) {
-    super(
-      curriculum && reason === 'foundation-first'
-        ? curriculum.role.startsWith('mastery-')
-          ? 'Conclua o nível anterior ou a entrada desta Maestria para abrir este curso.'
-          : curriculum.role === 'base3d'
-            ? 'Conclua o curso 2D da trilha para começar a versão 3D.'
-            : 'Conclua os cursos 2D e 3D da trilha para abrir a missão, os Poderes e os extras.'
-        : JOURNEY_LOCK_MESSAGES[reason],
-    )
+    super('Este curso mudou para um novo endereço.')
   }
 }
 
@@ -94,18 +82,20 @@ export class CloneSameAudienceError extends DomainError {
   }
 }
 
-/** Já existe outro curso no mesmo slot da etapa da jornada. → 409. */
-export class JourneySlotConflictError extends DomainError {
-  readonly code = 'CAREER_SLOT_CONFLICT'
-  constructor(message = 'Já existe um curso nesta posição da jornada') {
-    super(message)
-  }
-}
-
 /**
  * Trocar a modalidade (gravado ⇄ ao vivo) de um curso que já tem turma das oficinas. A turma é
  * feita das aulas do curso ao vivo: virar gravado deixaria a turma sem curso. → 409.
  */
+/** Desmarcar "pode ser usado em turma ao vivo" num curso gravado que já tem turma. */
+export class CourseCohortSourceLockedError extends DomainError {
+  readonly code = 'COURSE_COHORT_SOURCE_LOCKED'
+  constructor(
+    message = 'Este curso já tem turma nas oficinas. A opção "pode ser usado em turma ao vivo" só sai num curso sem turma.',
+  ) {
+    super(message)
+  }
+}
+
 export class CourseModalityLockedError extends DomainError {
   readonly code = 'COURSE_MODALITY_LOCKED'
   constructor(
@@ -143,20 +133,6 @@ export class NoPublishedLessonError extends DomainError {
 export class CourseConflictError extends DomainError {
   readonly code = 'CONCURRENCY_CONFLICT'
   constructor(message = 'Curso alterado por outra operação') {
-    super(message)
-  }
-}
-
-/**
- * Curso obrigatório Kids precisa de uma aula publicada com vitrine. Recusa publicar
- * sem essa oportunidade e remover a última de um curso válido. Legado inválido
- * continua editável para permitir reparo. → 409.
- */
-export class NoShowcaseBlockError extends DomainError {
-  readonly code = 'NO_SHOWCASE_BLOCK'
-  constructor(
-    message = 'Publique uma aula com bloco de Estúdio com vitrine (Publicar no Mural) antes de publicar um curso obrigatório da jornada',
-  ) {
     super(message)
   }
 }
@@ -239,7 +215,22 @@ export class MoldaGateNotSubmittedError extends DomainError {
 }
 
 /** O 404 que nomeia a ferramenta do bloco com entrega (Estúdio, Pinta ou Molda). */
-export function submissionBlockNotFoundError(kind: 'studio' | 'pinta' | 'molda'): DomainError {
+export class PensaBlockNotFoundError extends DomainError {
+  readonly code = 'PENSA_BLOCK_NOT_FOUND'
+  constructor() {
+    super('Atividade do Pensa não encontrada')
+  }
+}
+export class PensaGateNotSubmittedError extends DomainError {
+  readonly code = 'PENSA_GATE_NOT_SUBMITTED'
+  constructor() {
+    super('Envie seu quadro para o professor para poder concluir a aula')
+  }
+}
+export function submissionBlockNotFoundError(
+  kind: 'studio' | 'pinta' | 'molda' | 'pensa',
+): DomainError {
+  if (kind === 'pensa') return new PensaBlockNotFoundError()
   if (kind === 'pinta') return new PintaBlockNotFoundError()
   if (kind === 'molda') return new MoldaBlockNotFoundError()
   return new StudioBlockNotFoundError()
@@ -327,5 +318,18 @@ export class ProfileIdentityUnavailableError extends DomainError {
   readonly code = 'PROFILE_IDENTITY_UNAVAILABLE'
   constructor() {
     super('Não foi possível conferir o nome do certificado. Tente novamente.')
+  }
+}
+
+/**
+ * Jornada única: curso com equivalência registrada (cópia antiga ou curso canônico) não é
+ * apagado, porque a conversão do histórico e os direitos antigos dependem dele. → 409.
+ */
+export class CourseEquivalenceInUseError extends DomainError {
+  readonly code = 'COURSE_EQUIVALENCE_IN_USE'
+  constructor() {
+    super(
+      'Este curso faz parte de uma equivalência da Jornada única e não pode ser apagado. Arquive o curso em vez de apagar.',
+    )
   }
 }

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Comece com 6. Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Repita. Qual é o 30º número da lista? Explique.

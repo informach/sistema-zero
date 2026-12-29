@@ -1,0 +1,5 @@
+[test]
+# Contratos e componentes rodam com o Bun; o navegador de verdade fica para os testes das telas.
+root = "tests"
+# DOM do happy-dom para os testes de componente (a casca e o menu).
+preload = ["./test-setup.ts"]

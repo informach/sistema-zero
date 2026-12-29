@@ -1,0 +1,191 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-5",
+  "title": "Comparar métodos",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Para achar nomes repetidos na lista de convidados do casamento, a Débora pode comparar cada nome com todos os outros: com dez nomes, são cem comparações; com vinte, quatrocentas. O dobro de nomes dá quatro vezes o trabalho. Com a lista em ordem alfabética, basta passar por ela uma vez, olhando cada nome ao lado do vizinho: vinte nomes, vinte olhadas. Os dois jeitos chegam ao mesmo resultado, mas gastam recursos bem diferentes, e a diferença pesa mais quanto maior a lista. O André testou dois aplicativos para preencher, no ônibus, uma inscrição de vinte campos. O primeiro abre em 2 segundos e não guarda nada até o fim; o segundo abre em 6 e salva cada campo preenchido. Quando o sinal caiu no meio do caminho, o mais rápido perdeu tudo, e os segundos ganhos na abertura viraram minutos de retrabalho. Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa, e não só o número mais fácil de medir."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Comparar cada item com todos os outros cresce muito depressa: na lista de convidados da Débora, dez nomes davam cem comparações, e vinte davam quatrocentas. Uma passagem pela lista cresce junto com ela, no mesmo passo. O custo pesa mais quanto maior a lista.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a rotina com menos operações para oito linhas e estime a contagem.",
+                "hints": [
+                  "Quantas vezes cada rotina percorre a lista inteira?",
+                  "Com quatro linhas, quanto custa cada rotina? O que muda com oito?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "custo",
+                  "historia": "A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com todos os outros. Com dez nomes, são cem comparações. E se a lista dobrar para vinte nomes? Diga quantas comparações. Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: vinte nomes, vinte olhadas. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos? Guarde essa ideia, porque daqui a pouco é você quem vai escolher a rotina que dá menos trabalho na oficina.",
+                  "titulo": "Quando a lista dobra",
+                  "quadro": "Cada comparação ou visita custa uma operação. As duas rotinas dão o resultado certo.",
+                  "grupos": [
+                    {
+                      "nome": "Rotina",
+                      "opcoes": ["Todas com todas", "Duas passagens"]
+                    },
+                    {
+                      "nome": "Operações com 8",
+                      "opcoes": ["8", "16", "64"]
+                    }
+                  ],
+                  "exemplo": [0, 0],
+                  "previsao": {
+                    "nome": "Ao dobrar de quatro para oito linhas, por quanto se multiplica o custo de todas com todas?",
+                    "opcoes": ["2", "4", "8"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "custo",
+                  "planos": [[1, 1]],
+                  "ajuste": "Veja no painel: quantas operações a grade fez com oito linhas?",
+                  "tente": "A rotina está certa. Quantas vezes ela percorre as oito linhas?",
+                  "explanation": "Com oito linhas são 16 visitas em duas passagens e 64 comparações na grade."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa. O aplicativo que o André achou mais rápido abria em 2 segundos, mas perdia tudo quando o sinal caía no ônibus.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a ferramenta para uma rede instável e o teste que comprova a escolha.",
+                "hints": [
+                  "Quando a rede cai, o que acontece com o que já foi digitado em cada ferramenta?",
+                  "Medir só a abertura mostra o retrabalho depois da queda?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "retomada",
+                  "historia": "O André vai se inscrever num curso de manipulação de alimentos, e o formulário tem vinte campos. Ele testou dois aplicativos. O primeiro abre em 2 segundos e não guarda nada até o fim. O segundo abre em 6 e salva cada campo preenchido. “Fico com o rápido, tempo é dinheiro.” Ele preenche no ônibus, e o sinal cai no meio do caminho. Se o sinal cair no campo quinze, quanto o aplicativo rápido guarda? Pense e responda. Nada. Ele começa do zero, e os 4 segundos ganhos na abertura viram minutos de retrabalho. Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa, e não só o número mais fácil. Além da abertura, que medida você anotaria para comparar os dois? Agora é a sua vez: escolha a rotina mais econômica e, depois, a ferramenta que aguenta a conexão da oficina.",
+                  "titulo": "Rápido para abrir, lento para refazer",
+                  "quadro": "X abre em 1 s e não guarda rascunhos. Y abre em 2 s e salva após cada campo. A rede cai depois do segundo de três campos.",
+                  "grupos": [
+                    {
+                      "nome": "Ferramenta",
+                      "opcoes": ["X", "Y"]
+                    },
+                    {
+                      "nome": "Teste",
+                      "opcoes": ["Interromper e reabrir", "Só medir a abertura"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "retomada",
+                  "planos": [[1, 0]],
+                  "ajuste": "Depois da queda, os campos de X voltaram vazios. Abrir um segundo mais rápido compensa refazer tudo?",
+                  "tente": "A ferramenta está certa. O teste que você escolheu chega a mostrar o que acontece na queda?",
+                  "explanation": "Y recuperou dois campos. A equipe só precisou concluir o último."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com turmas de 5 a 10 anos, quando uma tarefa cansa, proponha dois jeitos de fazer a mesma coisa e peça que a turma conte o trabalho de cada um, com um risquinho para cada peça olhada. O erro comum é comparar quem terminou primeiro, o que mede a pessoa e não o jeito. Pergunte se os dois jeitos chegam ao mesmo resultado e qual deu menos risquinhos. A evidência é a criança que escolhe um jeito pela contagem e explica. Na Educação Infantil, isso trabalha a EI03CO05: comparar soluções para um mesmo problema.\n\nCom turmas de 11 a 17 anos, antes de comparar ferramentas ou programas, peça que o grupo escreva o critério: o que precisa funcionar até a entrega. O erro comum é escolher pelo número mais fácil de ver, como o tempo de abrir. Proponha um teste pequeno, com material descartável, que reproduza a falha que importa. A evidência é o critério escrito antes do teste e a escolha justificada por ele. No Ensino Médio, isso trabalha a EM13CO06: avaliar software por diferentes características e medidas."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Comparar métodos",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["O que acontece com o trabalho de cada jeito quando a lista cresce?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de oitavo ano, dois grupos programaram jeitos diferentes de ordenar a lista de chamada e rodaram cada um num computador. O grupo do computador novo diz que o seu jeito venceu porque terminou primeiro.\",\"scene\":\"\",\"items\":[[\"Pedir que os dois grupos contem as comparações de cada jeito com a mesma lista.\",\"A turma compara o trabalho dos métodos, e não a velocidade das máquinas.\",\"\"],[\"Dar a vitória a quem terminou primeiro.\",\"O resultado mistura o método, a máquina e as condições do teste.\",\"\"],[\"Comparar quantas linhas tem cada programa.\",\"Um programa curto pode esconder muitas repetições.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "A turma quer saber qual jeito aguenta a lista da escola inteira. Que teste propor?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Repetir a contagem com o dobro de nomes e comparar o crescimento."
+            },
+            {
+              "id": "b",
+              "label": "Rodar de novo, cada grupo no mesmo computador da primeira vez."
+            },
+            {
+              "id": "c",
+              "label": "Perguntar a cada grupo qual jeito ficou mais organizado."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Dobrar a entrada mostra como o trabalho de cada método cresce, que é o que importa para listas grandes."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, embaralhem oito cartas e procurem um par de dois jeitos, olhando todas ou separando antes por cor; contem as cartas olhadas com risquinhos. Com os maiores, ordenem quatro e depois oito cartas de dois jeitos e registrem quantas comparações cada um exigiu.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Escolher uma ferramenta",
+      "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Comparar métodos",
+      "objective": "Com os menores, embaralhem oito cartas e procurem um par de dois jeitos, olhando todas ou separando antes por cor; contem as cartas olhadas com risquinhos. Com os maiores, ordenem quatro e depois oito cartas de dois jeitos e registrem quantas comparações cada um exigiu.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

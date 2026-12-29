@@ -1,27 +1,18 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * O "modo foco" esconde o menu lateral ao entrar nas aulas e ferramentas de
  * criação. Estes testes verificam onde o controle aparece e se cada entrada
  * começa recolhida, sem afetar o menu das demais páginas.
- *
- * ⚠️ `mock.module` NÃO é isolado por arquivo no bun: o último registro vale para
- * TODO import seguinte, em qualquer arquivo. Por isso o mock ESPALHA o módulo atual
- * em vez de substituí-lo — assim ele só CRESCE e nenhum arquivo perde um export de
- * que precisa. Um mock estreito derrubou o CI (Linux ordena os arquivos diferente do
- * Windows): `focus-mode.tsx` importa `usePathname`, e o link do ESM falhou com
- * "Export named 'usePathname' not found". Os outros mocks de `next/navigation` do
- * pacote seguem a MESMA receita.
  */
-const nav = await import('next/navigation')
 let pathname = '/estudio'
 const refresh = mock(() => {})
-mock.module('next/navigation', () => ({
-  ...nav,
+await fingirNavegacao({
   usePathname: () => pathname,
   useRouter: () => ({ refresh }),
-}))
+})
 
 const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
 const { FocusModeToggle } = await import('../src/components/kids/focus-mode-toggle')
@@ -70,6 +61,29 @@ beforeEach(() => {
 
 afterEach(cleanup)
 
+it('Faísca abre as quatro galerias com a alça no desktop e conserva as barras no tablet', () => {
+  const anterior = document.documentElement.dataset.band
+  document.documentElement.dataset.band = 'faisca'
+  try {
+    for (const path of ['/estudio', '/pinta', '/molda', '/pensa']) {
+      pathname = path
+      setViewportWidth(1440)
+      const desktop = renderNav()
+      fireEvent.click(screen.getByRole('button', { name: 'Mostrar menu' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Esconder menu' }))
+      expect(screen.getByRole('button', { name: 'Mostrar menu' })).toBeTruthy()
+      desktop.unmount()
+      setViewportWidth(834)
+      const tablet = renderNav()
+      expect(screen.queryByRole('button')).toBeNull()
+      tablet.unmount()
+    }
+  } finally {
+    if (anterior === undefined) delete document.documentElement.dataset.band
+    else document.documentElement.dataset.band = anterior
+  }
+})
+
 const { useFocusMode } = await import('../src/components/kids/focus-mode')
 
 /** Sonda do estado que o shell usa para decidir se a alça aparece. */
@@ -85,16 +99,15 @@ function Probe() {
 }
 
 describe('modo foco — o que as ferramentas leem (`navAvailable`)', () => {
-  it('é oferecido nas galerias de criação, no avatar e no quarto, a partir de 768px', () => {
-    for (const route of [
-      '/estudio',
-      '/pensa',
-      '/pinta',
-      '/molda',
-      // 19/09/2026: as duas telas de criação que ocupavam a tela sem oferecer volta ao menu.
-      '/meu-avatar',
-      '/quarto',
-    ]) {
+  it('é oferecido no personagem e no quarto, a partir de 768px; nas galerias o menu já está aberto', () => {
+    for (const [route, alca] of [
+      ['/meu-avatar', true],
+      ['/quarto', true],
+      ['/estudio', false],
+      ['/pensa', false],
+      ['/pinta', false],
+      ['/molda', false],
+    ] as const) {
       pathname = route
       const { container, unmount } = render(
         <FocusModeProvider viewerId="perfil-1">
@@ -102,7 +115,8 @@ describe('modo foco — o que as ferramentas leem (`navAvailable`)', () => {
         </FocusModeProvider>,
       )
       const probe = container.querySelector('output')
-      expect(probe?.getAttribute('data-nav')).toBe('true')
+      expect([route, probe?.getAttribute('data-nav')]).toEqual([route, String(alca)])
+      expect([route, probe?.getAttribute('data-collapsed')]).toEqual([route, String(alca)])
       // A lista de aulas segue EXCLUSIVA da aula.
       expect(probe?.getAttribute('data-outline')).toBe('false')
       unmount()
@@ -138,8 +152,8 @@ describe('modo foco — o que as ferramentas leem (`navAvailable`)', () => {
 })
 
 describe('modo foco — onde o botão do menu é oferecido', () => {
-  it('está disponível nos apps de criação, avatar e quarto pelo shell', () => {
-    for (const route of ['/estudio', '/pensa', '/pinta', '/molda', '/meu-avatar', '/quarto']) {
+  it('está disponível no personagem e no quarto pelo shell', () => {
+    for (const route of ['/meu-avatar', '/quarto']) {
       pathname = route
       const { unmount } = renderNav()
       expect(screen.getByRole('button', { name: 'Mostrar menu' })).toBeDefined()
@@ -247,7 +261,7 @@ describe('modo foco — onde o botão do menu é oferecido', () => {
 
 describe('modo foco — o controle em si', () => {
   it('NÃO tem `title` (com aria-label ele viraria descrição e o leitor repetiria)', () => {
-    pathname = '/estudio'
+    pathname = '/quarto'
     renderNav()
     expect(screen.getByRole('button', { name: 'Mostrar menu' }).getAttribute('title')).toBeNull()
   })
@@ -280,25 +294,24 @@ function WorkspaceProbe() {
 }
 
 describe('modo foco — projeto aberto', () => {
-  it('retira a alça e recolhe o menu sem esquecer que ele estava aberto na galeria', () => {
-    pathname = '/pinta'
-    render(
-      <FocusModeProvider viewerId="perfil-1">
-        <FocusModeToggle target="nav" />
-        <WorkspaceProbe />
-      </FocusModeProvider>,
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'Mostrar menu' }))
-    expect(screen.getByRole('button', { name: 'Esconder menu' })).toBeDefined()
-    expect(screen.getByTestId('nav-collapsed').textContent).toBe('false')
-
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir projeto' }))
-    expect(screen.queryByRole('button', { name: /menu/i })).toBeNull()
-    expect(screen.getByTestId('nav-collapsed').textContent).toBe('true')
-
-    fireEvent.click(screen.getByRole('button', { name: 'Voltar à galeria' }))
-    expect(screen.getByRole('button', { name: 'Esconder menu' })).toBeDefined()
-    expect(screen.getByTestId('nav-collapsed').textContent).toBe('false')
+  it('a galeria da ferramenta fica com o menu (sem alça) e só a criação aberta recolhe', () => {
+    for (const route of ['/estudio', '/pinta', '/molda', '/pensa']) {
+      pathname = route
+      const { unmount } = render(
+        <FocusModeProvider viewerId="perfil-1">
+          <FocusModeToggle target="nav" />
+          <WorkspaceProbe />
+        </FocusModeProvider>,
+      )
+      expect(screen.getByTestId('nav-collapsed').textContent).toBe('false')
+      expect(screen.queryByRole('button', { name: /menu/i }) === null).toBe(true)
+      fireEvent.click(screen.getByRole('button', { name: 'Abrir projeto' }))
+      expect(screen.queryByRole('button', { name: /menu/i }) === null).toBe(true)
+      expect(screen.getByTestId('nav-collapsed').textContent).toBe('true')
+      fireEvent.click(screen.getByRole('button', { name: 'Voltar à galeria' }))
+      expect(screen.getByTestId('nav-collapsed').textContent).toBe('false')
+      unmount()
+    }
   })
 
   it('o Estúdio Pro já nasce sem alça; avatar, quarto e aula não perdem a sua', () => {
@@ -317,7 +330,7 @@ describe('modo foco — projeto aberto', () => {
 
 describe('modo foco — estado por visita', () => {
   it('começa recolhido e o clique alterna o menu sem gravar preferência', () => {
-    pathname = '/estudio'
+    pathname = '/quarto'
     renderNav('perfil-1')
 
     const button = screen.getByRole('button', { name: 'Mostrar menu' })
@@ -336,7 +349,7 @@ describe('modo foco — estado por visita', () => {
 
   it('ignora preferências antigas e recolhe novamente ao trocar de perfil', () => {
     localStorage.setItem('sz:kids:hide-nav:perfil-1', '1')
-    pathname = '/pinta'
+    pathname = '/quarto'
 
     const { rerender } = renderNav('perfil-1')
     expect(screen.getByRole('button', { name: 'Mostrar menu' }).getAttribute('aria-pressed')).toBe(
@@ -352,8 +365,8 @@ describe('modo foco — estado por visita', () => {
     expect(screen.getByRole('button', { name: 'Mostrar menu' })).toBeDefined()
   })
 
-  it('abre o menu em Criar e recolhe ao entrar de novo em uma ferramenta', () => {
-    pathname = '/pinta'
+  it('abre o menu em Criar e recolhe ao entrar de novo em uma tela de foco', () => {
+    pathname = '/quarto'
     const { rerender, container } = render(
       <FocusModeProvider viewerId="perfil-1">
         <Probe />
@@ -374,7 +387,7 @@ describe('modo foco — estado por visita', () => {
     expect(container.querySelector('output')?.getAttribute('data-collapsed')).toBe('false')
     expect(screen.queryByRole('button', { name: /menu/i })).toBeNull()
 
-    pathname = '/molda'
+    pathname = '/meu-avatar'
     rerender(
       <FocusModeProvider viewerId="perfil-1">
         <Probe />
@@ -385,7 +398,7 @@ describe('modo foco — estado por visita', () => {
     expect(screen.getByRole('button', { name: 'Mostrar menu' })).toBeDefined()
 
     fireEvent.click(screen.getByRole('button', { name: 'Mostrar menu' }))
-    pathname = '/pinta'
+    pathname = '/quarto'
     rerender(
       <FocusModeProvider viewerId="perfil-1">
         <Probe />

@@ -24,11 +24,11 @@ export interface PaymentsClient {
    * PAGOU antes de `before` (fora `excludePaymentId`). O bônus é só da primeira assinatura, e o
    * histórico de antes da 0013 só existe no payments.
    */
-  listPaidOfferIds(input: {
+  readPaidHistory(input: {
     email: string
     before: Date
     excludePaymentId: string
-  }): Promise<string[]>
+  }): Promise<{ offerIds: string[]; hasFamilyBase: boolean }>
 }
 
 export interface OfferSnapshot {

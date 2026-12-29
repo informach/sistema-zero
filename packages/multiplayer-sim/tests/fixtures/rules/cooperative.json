@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "abiVersion": 1,
+  "protocolVersion": 1,
+  "limitsVersion": 1,
+  "compilerVersion": "1.0.0",
+  "dimension": "2d",
+  "mode": "cooperative",
+  "enabledModes": ["cooperative"],
+  "phases": [
+    {
+      "id": "play",
+      "mode": "cooperative",
+      "turnDurationTicks": null,
+      "joinPolicy": "lobby-only",
+      "nextPhaseId": null,
+      "transition": {
+        "kind": "literal",
+        "value": false
+      }
+    }
+  ],
+  "initialPhaseId": "play",
+  "entities": [
+    {
+      "id": "hero",
+      "owner": "player",
+      "bodyKind": "dynamic",
+      "controller": "top-down",
+      "maxInstances": 4,
+      "fields": [],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      },
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "round",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        }
+      ]
+    },
+    {
+      "id": "coin",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 4,
+      "fields": [
+        {
+          "id": "taken",
+          "scope": "public",
+          "valueType": {
+            "kind": "boolean"
+          },
+          "initialValue": false
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 1,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      },
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "round",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        }
+      ]
+    }
+  ],
+  "globals": [],
+  "teams": [
+    {
+      "id": "family",
+      "players": [1, 2, 3, 4],
+      "initialScore": 0
+    }
+  ],
+  "objectives": [
+    {
+      "id": "coins",
+      "target": 4,
+      "initialProgress": 0
+    }
+  ],
+  "actions": [
+    {
+      "id": "collect",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": [],
+      "arguments": [
+        {
+          "id": "coin",
+          "valueType": {
+            "kind": "entity-ref",
+            "definitionId": "coin",
+            "ownership": "any"
+          }
+        }
+      ],
+      "condition": {
+        "kind": "binary",
+        "op": "and",
+        "left": {
+          "kind": "binary",
+          "op": "eq",
+          "left": {
+            "kind": "entity-field",
+            "target": {
+              "kind": "argument",
+              "argumentId": "coin"
+            },
+            "fieldId": "taken"
+          },
+          "right": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        "right": {
+          "kind": "binary",
+          "op": "lte",
+          "left": {
+            "kind": "distance",
+            "a": {
+              "kind": "actor",
+              "definitionId": "hero"
+            },
+            "b": {
+              "kind": "argument",
+              "argumentId": "coin"
+            }
+          },
+          "right": {
+            "kind": "literal",
+            "value": 2
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "set-entity",
+          "target": {
+            "kind": "argument",
+            "argumentId": "coin"
+          },
+          "fieldId": "taken",
+          "value": {
+            "kind": "literal",
+            "value": true
+          }
+        },
+        {
+          "kind": "objective",
+          "objectiveId": "coins",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "kind": "score",
+          "teamId": "family",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ],
+  "initialState": {
+    "entities": [
+      {
+        "entityId": 1,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 1,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 2,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 2,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 3,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 3,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 4,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 4,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 10,
+        "generation": 1,
+        "definitionId": "coin",
+        "ownerSlot": null,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 11,
+        "generation": 1,
+        "definitionId": "coin",
+        "ownerSlot": null,
+        "position": [2, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 12,
+        "generation": 1,
+        "definitionId": "coin",
+        "ownerSlot": null,
+        "position": [4, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 13,
+        "generation": 1,
+        "definitionId": "coin",
+        "ownerSlot": null,
+        "position": [6, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      }
+    ],
+    "globals": []
+  },
+  "assets": [
+    {
+      "kind": "sphere",
+      "id": "round",
+      "radius": 0.5
+    }
+  ]
+}

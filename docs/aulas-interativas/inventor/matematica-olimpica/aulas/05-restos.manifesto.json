@@ -1,0 +1,262 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-05-restos",
+  "title": "Divisibilidade e o que sobra",
+  "blocks": [
+    {
+      "key": "video-5-ideia",
+      "plannedVideo": "Título: O resto é menor que o grupo\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-5-ideia-1",
+      "plannedVideo": "Título: Só o resto importa\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o resto precisa ser menor que o grupo, senão cabe mais um grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "16 peças. Faça grupos de 3: toque em \"+1 grupo de 3\".",
+                "hints": [
+                  "Faça grupos de 3 até não caber mais nenhum. O que fica solto é o resto."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_restos",
+                  "momento": 1,
+                  "divisor": 3,
+                  "pecas": 16,
+                  "plano": ["Grupos de 3", "Ver a sobra", "Registrar"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "16 em grupos de 3: vai sobrar alguma peça?",
+                    "opcoes": ["Sobra", "Não sobra"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que o resto é 1, e não 4?",
+                    "itens": [
+                      "O resto é menor que 3: com 4, ainda cabe um grupo.",
+                      "Porque 16 é par.",
+                      "Porque o resto é sempre 1."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_inv_restos",
+                  "resto": 1,
+                  "quociente": 5,
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "Com 4 sobrando, ainda cabe um grupo de 3."
+                        }
+                      ],
+                      "outro": "Conte as bandejas cheias."
+                    },
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "Ainda tem peça fora das bandejas. Olhe a sobra."
+                        }
+                      ],
+                      "outro": "Conte as peças que ficaram fora das bandejas."
+                    }
+                  ],
+                  "grande": "O resto é sempre menor que 3. Com {n} soltas, ainda cabe um grupo.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 4,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 16 = 3 × 5 + 1. O resto, 1, é menor que 3.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 16 = 3 × 5 + 1. O resto, 1, é menor que 3.",
+                      "Par fala de grupos de 2. Aqui os grupos são de 3.",
+                      "O resto muda: 17 em grupos de 3 sobra 2."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os grupos inteiros continuam grupos inteiros, então só o resto importa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Os cartões deixam resto 2 por 5. Toque num deles e veja a máquina.",
+                "hints": ["Toque num cartão e veja onde o ponteiro para. Depois teste outro."],
+                "config": {
+                  "mechanic": "aula_inv_restos",
+                  "momento": 2,
+                  "divisor": 5,
+                  "cartoes": [7, 12, 17],
+                  "vezes": 3,
+                  "mais": 1,
+                  "plano": ["Testar um número", "Testar outro", "Concluir"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Um número deixa resto 2 por 5. O triplo mais 1 deixa que resto?",
+                    "opcoes": ["Sempre o mesmo", "Depende do número"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que dá sempre 2?",
+                    "itens": [
+                      "Porque testei dois números e deu 2.",
+                      "Só o resto importa: 3 × 2 + 1 = 7, e 7 deixa resto 2.",
+                      "Porque 22 termina em 2."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_inv_restos",
+                  "resto": 2,
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "outro": "Olhe a casa onde o ponteiro parou."
+                    },
+                    {
+                      "certo": 2,
+                      "outro": "Olhe a casa onde o ponteiro parou."
+                    },
+                    {
+                      "certo": 2,
+                      "outro": "Nos dois testes o ponteiro parou na mesma casa. Qual?"
+                    }
+                  ],
+                  "grande": "O resto por 5 vai de 0 a 4.",
+                  "voltas": "{n} são as voltas completas. O resto é onde o ponteiro parou.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "ponteiro"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "ponteiro"
+                    }
+                  ],
+                  "explanation": "O resto é sempre 2: só o resto do número importa.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Dois testes não provam para todos. A conta com o resto prova.",
+                      "O resto é sempre 2: só o resto do número importa.",
+                      "37 termina em 7 e também deixa resto 2."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-5-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: o último algarismo\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O resto é menor que o grupo",
+      "objective": "Dividir uma quantidade em grupos iguais escrevendo o total como grupos vezes tamanho, mais o resto, conferir que o resto é menor que o grupo e explicar por que, numa conta com o número, só o resto importa.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Só o resto importa",
+      "objective": "Dividir uma quantidade em grupos iguais escrevendo o total como grupos vezes tamanho, mais o resto, conferir que o resto é menor que o grupo e explicar por que, numa conta com o número, só o resto importa.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dividir uma quantidade em grupos iguais escrevendo o total como grupos vezes tamanho, mais o resto, conferir que o resto é menor que o grupo e explicar por que, numa conta com o número, só o resto importa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: o último algarismo",
+      "objective": "Dividir uma quantidade em grupos iguais escrevendo o total como grupos vezes tamanho, mais o resto, conferir que o resto é menor que o grupo e explicar por que, numa conta com o número, só o resto importa.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-5-ideia-2",
+    "video-5-ideia-3",
+    "video-5-ideia-4",
+    "video-5-ideia-5"
+  ]
+}

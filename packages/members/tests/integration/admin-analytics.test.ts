@@ -14,9 +14,9 @@ describe('Members HTTP — admin: analytics de aprendizado', () => {
     const [l1, l2] = lessonIds
     const now = new Date('2026-06-02T00:00:00.000Z')
     // A concluiu as 2 aulas (completou o curso); B só a 1ª (engajou, não completou).
-    await progress.markComplete(A, l1, courseId, now)
-    await progress.markComplete(A, l2, courseId, now)
-    await progress.markComplete(B, l1, courseId, now)
+    await progress.markComplete(A, l1, courseId, now, 'adult_account')
+    await progress.markComplete(A, l2, courseId, now, 'adult_account')
+    await progress.markComplete(B, l1, courseId, now, 'adult_account')
 
     const body = await readJson(await get(app, '/members/admin/analytics/courses'))
     const row = body.courses.find((c: { courseRef: string }) => c.courseRef === 'curso-analytics')
@@ -33,9 +33,9 @@ describe('Members HTTP — admin: analytics de aprendizado', () => {
     const { courseId, lessonIds } = seedSampleCourse(courses, 'curso-funil')
     const [l1, l2] = lessonIds
     const now = new Date('2026-06-02T00:00:00.000Z')
-    await progress.markComplete(A, l1, courseId, now)
-    await progress.markComplete(B, l1, courseId, now)
-    await progress.markComplete(A, l2, courseId, now)
+    await progress.markComplete(A, l1, courseId, now, 'adult_account')
+    await progress.markComplete(B, l1, courseId, now, 'adult_account')
+    await progress.markComplete(A, l2, courseId, now, 'adult_account')
 
     const body = await readJson(await get(app, `/members/admin/analytics/courses/${courseId}`))
     expect(body.started).toBe(2)
@@ -58,8 +58,8 @@ describe('Members HTTP — admin: analytics de aprendizado', () => {
     const { courseId, lessonIds } = seedSampleCourse(courses, 'curso-funil-draft', 'draft')
     const now = new Date('2026-06-02T00:00:00.000Z')
     // Mesmo com conclusões no banco, curso rascunho não é medido.
-    await progress.markComplete(A, lessonIds[0], courseId, now)
-    await progress.markComplete(A, lessonIds[1], courseId, now)
+    await progress.markComplete(A, lessonIds[0], courseId, now, 'adult_account')
+    await progress.markComplete(A, lessonIds[1], courseId, now, 'adult_account')
 
     const body = await readJson(await get(app, `/members/admin/analytics/courses/${courseId}`))
     expect(body).toMatchObject({ started: 0, completed: 0, lessons: [] })

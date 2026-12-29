@@ -1,0 +1,385 @@
+{
+  "unit": "P1-14 protected Hub intake and route telemetry",
+  "frozenAt": "2026-12-03T07:40:46.741199+00:00",
+  "status": "awaiting_root_review_not_phase_acceptance",
+  "files": [
+    {
+      "path": "packages/helpdesk-contracts/src/protected-reports.ts",
+      "ownership": "exclusive",
+      "sha256": "aaac74a214af46061259254808ee740b1c7a184847d3fe5497d028b0fb9e7624"
+    },
+    {
+      "path": "packages/helpdesk/src/application/tickets/protected-ticket-draft.ts",
+      "ownership": "exclusive",
+      "sha256": "6086d41b65bb6a11b222e47140a318269d4948aa0b3842e6ebbb2e2a7eadee8b"
+    },
+    {
+      "path": "packages/helpdesk/src/application/tickets/protected-hub-report.service.ts",
+      "ownership": "exclusive",
+      "sha256": "db0aaada9cf8ea4051d99becaab1e0a618c23236d5e674514dbf6799bf59a43d"
+    },
+    {
+      "path": "packages/helpdesk/src/domain/ports/protected-hub-report.port.ts",
+      "ownership": "exclusive",
+      "sha256": "5d286e5d77a32940cb52ea687a0c8c7cb207fde2425c8f1824d59b1ea43bf252"
+    },
+    {
+      "path": "packages/helpdesk/src/domain/protected-report-errors.ts",
+      "ownership": "exclusive",
+      "sha256": "38802603b9258c4f39db3273ece7fc37ae0849839c858d9d1934bee9f9ca52b7"
+    },
+    {
+      "path": "packages/helpdesk/src/infrastructure/gateways/hub-protected-target.client.ts",
+      "ownership": "exclusive",
+      "sha256": "9e058f944f3bc63836d791467457182c72668decf74a8b31c3f96a3539b6464a"
+    },
+    {
+      "path": "packages/helpdesk/src/infrastructure/persistence/drizzle/protected-hub-report.repository.ts",
+      "ownership": "exclusive",
+      "sha256": "1d3daafb7cbccf74163056f1747377c0064bbd4d016d992f090cae2f0e19fca1"
+    },
+    {
+      "path": "packages/helpdesk/src/interfaces/http/routes/protected-hub-reports.routes.ts",
+      "ownership": "exclusive",
+      "sha256": "24d5e9ba38d15c8faaf2c5af09557685d838db130a5ae67a0c7abbe12554f673"
+    },
+    {
+      "path": "packages/helpdesk/tests/integration/drizzle-protected-hub-reports.test.ts",
+      "ownership": "exclusive",
+      "sha256": "9081b9961f07671d377fbc9f53e7193035644441f415f8e749eeefc8797a9594"
+    },
+    {
+      "path": "packages/helpdesk/tests/unit/protected-hub-target-client.test.ts",
+      "ownership": "exclusive",
+      "sha256": "ecfdf7e08385f6f33ae3b1e7661bbe459fbf41e1852f6cd15d254c3c8b819510"
+    },
+    {
+      "path": "packages/hub/src/application/moderation/report.service.ts",
+      "ownership": "exclusive",
+      "sha256": "2b5d443ecfafc6a562c9685620c643a1a5a6f14d943b545e427dc9d5db78cfb6"
+    },
+    {
+      "path": "packages/hub/src/domain/ports/protected-report-target.port.ts",
+      "ownership": "exclusive",
+      "sha256": "c625abcc311c01dcc407115e6e2c10ff827ab4757f1b472c123cc366585a898a"
+    },
+    {
+      "path": "packages/hub/src/domain/protected-report-errors.ts",
+      "ownership": "exclusive",
+      "sha256": "15a1eeb840fcaa56717f969a4b78dc44ea5c621489e7c6e40e13317efcbaa07e"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/protected-report-target.reader.ts",
+      "ownership": "exclusive",
+      "sha256": "22ddfc12d16b015afb4270ace502f142d4648521d7fe1a1c72673cd6db23bd0d"
+    },
+    {
+      "path": "packages/hub/tests/integration/protected-report-channel.test.ts",
+      "ownership": "exclusive",
+      "sha256": "31dfdb64515089c0289757835ff535d96a3bf7aa1f3af541f088771ee06c08c4"
+    },
+    {
+      "path": "packages/hub/tests/support/historical-report-fixture.ts",
+      "ownership": "exclusive",
+      "sha256": "52c36e473b678d69327e4a93457551b9673a54ec05d2b84f57272b5574a578c5"
+    },
+    {
+      "path": "packages/api-gateway/src/application/pipeline/route-telemetry.ts",
+      "ownership": "exclusive",
+      "sha256": "06db420735dcfff65a4e5ac02486ba7f795ccb39ba00d4efc26a918023cbdb1b"
+    },
+    {
+      "path": "packages/api-gateway/tests/unit/protected-route-telemetry.test.ts",
+      "ownership": "exclusive",
+      "sha256": "1d82544e48f9b9ce8cac89bca4a668820f12b4e753b11c57058e54ecc508ee7c"
+    },
+    {
+      "path": "packages/api-gateway/tests/unit/protected-route-sentry.test.ts",
+      "ownership": "exclusive",
+      "sha256": "1bb5caa62e9982e9637951eb3b9aacbe7e6b41b220611c41a87427bed5f19a1c"
+    },
+    {
+      "path": "packages/api-gateway/tests/unit/protected-report-rate-buckets.test.ts",
+      "ownership": "exclusive",
+      "sha256": "abbcdad94a7b16cc159c1603d22296b1b1cf0d53b48768df26fb8461c88afdf0"
+    },
+    {
+      "path": "packages/community-kids/tests/protected-hub-report-intent.test.tsx",
+      "ownership": "exclusive",
+      "sha256": "d3009779ce35d11e24ed3c43e6bede489b2d9860c0f77421ce8488556662f39b"
+    },
+    {
+      "path": ".github/workflows/familias-escolas-sql.yml",
+      "ownership": "shared_hunks",
+      "sha256": "722df4a9ff7889649fd7d91b5259c76bd5580ef4762fa39d22d260beda0fab77"
+    },
+    {
+      "path": "packages/helpdesk-contracts/package.json",
+      "ownership": "shared_hunks",
+      "sha256": "e54ed3b0aa9beb9f195cac320b9f28e47a11016b3ec9ec07193df4494a610c62"
+    },
+    {
+      "path": "packages/hub/package.json",
+      "ownership": "shared_hunks",
+      "sha256": "212831b060f0f8324937196fa50f08913e15e49614ef4ca2672283f973c8fb80"
+    },
+    {
+      "path": "packages/helpdesk/CLAUDE.md",
+      "ownership": "shared_hunks",
+      "sha256": "c62471ca1f0a23c058007188ed79b4be706672f3bb3bdce5bab9b638b7fdb1dc"
+    },
+    {
+      "path": "packages/helpdesk/src/application/tickets/customer-ticket.service.ts",
+      "ownership": "shared_hunks",
+      "sha256": "dde0f226b097a0afaea98588791fcf3bb35eaa8487dfe934438b9791c2733ef9"
+    },
+    {
+      "path": "packages/helpdesk/src/composition-root.ts",
+      "ownership": "shared_hunks",
+      "sha256": "551c8f72d874fd4ffbda284f623cb901ce4c09c7b7cd985d0814752db0652aa3"
+    },
+    {
+      "path": "packages/helpdesk/src/infrastructure/persistence/drizzle/schema.ts",
+      "ownership": "shared_hunks",
+      "sha256": "bf70f6083d441ebe01356788525adf7f068e445a2ec517fa4155eecfc43a5e20"
+    },
+    {
+      "path": "packages/helpdesk/src/infrastructure/persistence/drizzle/ticket.repository.ts",
+      "ownership": "shared_hunks",
+      "sha256": "b476021c8bac0a7cc554c1cd8c4d0bb040fcd8630fd11f251f5916ab3352bf0d"
+    },
+    {
+      "path": "packages/helpdesk/src/interfaces/http/error-handler.ts",
+      "ownership": "shared_hunks",
+      "sha256": "0646e9062f379f22e5bcb94430d0d5e728f362d8576bd7151e0bc9733d8861b1"
+    },
+    {
+      "path": "packages/helpdesk/src/interfaces/http/server.ts",
+      "ownership": "shared_hunks",
+      "sha256": "640f2f4fc282f96abe945b685102385a42ae5b91b3456f1f411b3492123ab892"
+    },
+    {
+      "path": "packages/helpdesk/tests/support/protected-channels-app.ts",
+      "ownership": "shared_hunks",
+      "sha256": "248c011e2bc37d3bbc647863a250b5568189d136583485db5c8044fba87c50ef"
+    },
+    {
+      "path": "packages/hub/src/composition-root.ts",
+      "ownership": "shared_hunks",
+      "sha256": "43bb75a301291e78a6347dced7d4ff06238c702afb56182f018f3da9924efca7"
+    },
+    {
+      "path": "packages/hub/src/interfaces/http/error-handler.ts",
+      "ownership": "shared_hunks",
+      "sha256": "85b782eb6fe1f3f893ae2b671b4309c49ff1583f6a5fde38e543ead75cfb8502"
+    },
+    {
+      "path": "packages/hub/src/interfaces/http/routes/report.routes.ts",
+      "ownership": "shared_hunks",
+      "sha256": "47472ef5a37415a247be73ccde07f17279bc068a8d55e13c79feea7278c70468"
+    },
+    {
+      "path": "packages/hub/tests/helpers.ts",
+      "ownership": "shared_hunks",
+      "sha256": "660a161dc79dfd04c28e6f4d717640f9194413e964e41198e80ae216f0b19afd"
+    },
+    {
+      "path": "packages/hub/tests/integration/moderation.test.ts",
+      "ownership": "shared_hunks",
+      "sha256": "7bc420398668bc6e1a660c517bb05ec6fc39a61aa4f5e5fa4984a4ee2d44fb5a"
+    },
+    {
+      "path": "packages/hub/tests/integration/moderation-feedback.test.ts",
+      "ownership": "shared_hunks",
+      "sha256": "dfa42a17fd875d9dbe30fb8e285915b68835422baea4c7787ecfe12af9d82048"
+    },
+    {
+      "path": "packages/hub/tests/integration/institution-moderation.test.ts",
+      "ownership": "shared_hunks",
+      "sha256": "c1de73cdd27350a0102625241f81ff903b6a18fc9113a2eecd871466db1f7928"
+    },
+    {
+      "path": "packages/hub/tests/integration/institution-walls-isolation.test.ts",
+      "ownership": "shared_hunks",
+      "sha256": "5c2bab150b1b9bcda516d584915152b524c5e45670c23ac8be05b0a2a88ba2cf"
+    },
+    {
+      "path": "packages/api-gateway/CLAUDE.md",
+      "ownership": "shared_hunks",
+      "sha256": "cd6136e2f75a193452b878ecf303c98fd2d45ddb32655b9a30806c310da5d1fe"
+    },
+    {
+      "path": "packages/api-gateway/gateway.config.ts",
+      "ownership": "shared_hunks",
+      "sha256": "29ed14eec94b73a6bca97fb26f44d1d8165e543a771614061ece3940a7b95ec8"
+    },
+    {
+      "path": "packages/api-gateway/src/composition-root.ts",
+      "ownership": "shared_hunks",
+      "sha256": "37b9834507e5f15fcaf483e4cea4d7f58dbb6ee0575cd6c0d0a01bd2f05268fe"
+    },
+    {
+      "path": "packages/api-gateway/src/application/auth/kids-access-policy.ts",
+      "ownership": "shared_hunks",
+      "sha256": "fd3b04e011eabdd1f5464c42d3a8fa6b710b392a5e844d5a1d8089a2b9fd57bb"
+    },
+    {
+      "path": "packages/api-gateway/src/application/pipeline/context.ts",
+      "ownership": "shared_hunks",
+      "sha256": "e45dba065b4627bbf2fbc17c7eb88ad3152888d087475abfccfe124069d3e589"
+    },
+    {
+      "path": "packages/api-gateway/src/application/pipeline/stages/route-resolve.stage.ts",
+      "ownership": "shared_hunks",
+      "sha256": "03790e09846b9cbfc2fa57029fd71a1f79fbeaf84029dbf91917a48685cd50c6"
+    },
+    {
+      "path": "packages/api-gateway/src/application/pipeline/stages/proxy.stage.ts",
+      "ownership": "shared_hunks",
+      "sha256": "ec1c5e0f8155416a176d2aca318b62f3594a8bbf0fe7ece8bab194ac8a6e5fd4"
+    },
+    {
+      "path": "packages/api-gateway/src/application/pipeline/stages/finalize.stage.ts",
+      "ownership": "shared_hunks",
+      "sha256": "430fc4039d4db26c37c6c6dec54e1c4fbb9ccd7f61d259ce0160a65514cac7ef"
+    },
+    {
+      "path": "packages/api-gateway/src/application/pipeline/stages/audit.stage.ts",
+      "ownership": "shared_hunks",
+      "sha256": "8e4a30cb0713b4b16369b195e25d76cf84c302c3c9d9973dc4cf3fb1b13e4147"
+    },
+    {
+      "path": "packages/api-gateway/src/application/pipeline/stages/rate-limit.stage.ts",
+      "ownership": "shared_hunks",
+      "sha256": "c03ba18a8c0a4fcf7d9894fd7f869f6000211df65473519bfd550721aafeb1b7"
+    },
+    {
+      "path": "packages/api-gateway/src/infrastructure/config/support-routing-routes.ts",
+      "ownership": "shared_hunks",
+      "sha256": "2b57189dfb041f0da9970f8ff2d8a39c6326d24e37d577d5fec9f6bb20efddcb"
+    },
+    {
+      "path": "packages/api-gateway/src/infrastructure/config/gateway-config.schema.ts",
+      "ownership": "shared_hunks",
+      "sha256": "3da7bf2d95237e64b2e43b69b46253c06da1559a8ca8ff3f6b80f58571251611"
+    },
+    {
+      "path": "packages/api-gateway/src/infrastructure/config/load-gateway-config.ts",
+      "ownership": "shared_hunks",
+      "sha256": "181d72571ae388397d91ecdc39c368b6b683327212d8bdefe21232079e0030e7"
+    },
+    {
+      "path": "packages/api-gateway/src/infrastructure/proxy/proxy-engine.ts",
+      "ownership": "shared_hunks",
+      "sha256": "4e813a146dde3281f2f6a8240ad34da644d8a6c6aedcfc804fc67a2d813b1b62"
+    },
+    {
+      "path": "packages/api-gateway/src/infrastructure/observability/sentry.ts",
+      "ownership": "shared_hunks",
+      "sha256": "1c93370392cd7a69c8bfe41cab905bdfaccb23b5ff2cad3b1ca8aa73bfdc41af"
+    },
+    {
+      "path": "packages/api-gateway/src/interfaces/http/gateway-plugin.ts",
+      "ownership": "shared_hunks",
+      "sha256": "e089741c825afa2b5177a6c38f631097b3d7d23ca5458e81eed67897102c874d"
+    },
+    {
+      "path": "packages/api-gateway/src/interfaces/http/error-handler.ts",
+      "ownership": "shared_hunks",
+      "sha256": "40e045f648fe9aa7162ef60d2f6eb84026d9b5054d0328caf4c9f5f551a8c6a8"
+    },
+    {
+      "path": "packages/api-gateway/tests/unit/support-routing-routes-config.test.ts",
+      "ownership": "shared_hunks",
+      "sha256": "78fb8778d2144047e5e5bf4ea864e58096d22484b0631088f546670c75435536"
+    },
+    {
+      "path": "packages/member-shell/src/routes/hub.ts",
+      "ownership": "shared_hunks",
+      "sha256": "0dd4ed7f94490934fdf4d3d816336dcc9f8428e2133f7138868b7f01344d5612"
+    },
+    {
+      "path": "packages/member-shell/src/server/clients.ts",
+      "ownership": "shared_hunks",
+      "sha256": "169fed2ff7b051a22016a640ba0569e02b93c08d42fe863d66a25500961fa4a6"
+    },
+    {
+      "path": "packages/member-shell/tests/hub-moderation-feedback-routes.test.ts",
+      "ownership": "shared_hunks",
+      "sha256": "30c6f9607f042e7c61b5641f25c44017adb5f396f7d5dc5dfacc0b88c6e7e7b1"
+    },
+    {
+      "path": "packages/community/src/app/(app)/comunidade/[slug]/space-view-client.tsx",
+      "ownership": "shared_hunks",
+      "sha256": "1b6eb23a5e6e2dd775f2105b4870f55e706259ea1106530f4eca088151a8213f"
+    },
+    {
+      "path": "packages/community-kids/src/components/kids/use-kids-space-report.ts",
+      "ownership": "shared_hunks",
+      "sha256": "4e8fb541f8c9366e07a209368adad363e0abed40cc6cdf7887876572807ddf17"
+    },
+    {
+      "path": "packages/community-kids/src/components/kids/kids-space-content.tsx",
+      "ownership": "shared_hunks",
+      "sha256": "9f314f0cfbd6e8d28f2edfdbdaae8efe157b69585e909051c6ef43fe91005c4d"
+    },
+    {
+      "path": "packages/community-kids/tests/kids-space-content.test.tsx",
+      "ownership": "shared_hunks",
+      "sha256": "155218d0d80ef0b992db117cae9c698d0d6ae9578af4a2a0e2e48ec6ed3c4c54"
+    },
+    {
+      "path": "packages/auth/tests/proposta/p1-02-hub-general.test.ts",
+      "ownership": "shared_hunks",
+      "sha256": "67c7734f3b9104d8a55d457b4fcd659ba91d6f5085a985706b8d113ca392ac1e"
+    },
+    {
+      "path": "packages/helpdesk/src/infrastructure/persistence/drizzle/migrations/0022_cute_lady_vermin.sql",
+      "ownership": "generated_official",
+      "sha256": "109583663a8c2ae198853148d28641b7ffb9bba48e3e4186daad3051692edf6b"
+    },
+    {
+      "path": "packages/helpdesk/src/infrastructure/persistence/drizzle/migrations/meta/0022_snapshot.json",
+      "ownership": "generated_official",
+      "sha256": "a529a2e117fae2cc081ee7831a6d9ade49e1c92f85c78cc295656bdae9a6d730"
+    },
+    {
+      "path": "packages/helpdesk/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json",
+      "ownership": "generated_official",
+      "sha256": "5f26529ddd3aeb45debd4bdcecac39ab52b2bcd375b96066d6c488d910d9e4ee"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-denuncia-hub-canal-protegido-p1-14.md",
+      "ownership": "documentation",
+      "sha256": "a29dfec755e2fde2eeb97b7c1421b6165734849f573de3738458e6f978049290"
+    }
+  ],
+  "root_owned_not_frozen": [
+    "bun.lock",
+    ".github/workflows/ci.yml",
+    "packages/auth/tests/proposta/support/p102-stack.ts",
+    "docs/implantacao/fase-1/coordenacao-frentes.md"
+  ],
+  "evidence": {
+    "four_db": ".tmp/protected-hub-four-db-typed-final.log",
+    "helpdesk": ".tmp/protected-hub-helpdesk-sql-typed-final.log",
+    "gateway": ".tmp/protected-intake-gateway-qualified-final.log",
+    "bff": ".tmp/protected-hub-bff-final.log",
+    "kids": ".tmp/protected-hub-kids-ui-final.log",
+    "red": ".tmp/protected-hub-report-channel-red.log",
+    "telemetry_red": ".tmp/protected-route-telemetry-red.log",
+    "proxy_red": ".tmp/protected-route-proxy-asi-red.log",
+    "biome_exclusive": ".tmp/protected-intake-biome-exclusive.log",
+    "known_institution_fixture_failure": ".tmp/protected-hub-legacy-regression.log"
+  },
+  "publication": "joint_intake_telemetry_gateway_bff_ui_after_helpdesk_0022_and_root_gates",
+  "types7_followup": {
+    "paths": [
+      "packages/api-gateway/src/infrastructure/observability/sentry.ts",
+      "packages/api-gateway/tests/unit/protected-route-sentry.test.ts"
+    ],
+    "verification": ".tmp/protected-intake-sentry-types7-green.log",
+    "result": "12 pass / 81 assertions; remote types still pending",
+    "sdk_contract": "ErrorEvent.type=undefined; restore captured Scope client including undefined"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "obmep-3-fase-2",
+  "titulo": "OBMEP 3 · 2ª fase",
+  "band": "visionario",
+  "questoes": 6,
+  "minutos": 180,
+  "discursivo": true,
+  "items": [
+    {
+      "topic": "funcao",
+      "prompt": "Considere f(x)=x²−6x+13 para x real.\n\na) Calcule f(1).\n\nb) Determine o mínimo e todos os pontos em que ocorre.\n\nc) Determine todos os x para os quais f(x)≥5, justificando as fronteiras.",
+      "answer": "a) f(1)=8.\n\nb) f(x)=(x−3)²+4. O mínimo é 4, somente em x=3.\n\nc) É preciso (x−3)²≥1, equivalente a x≤2 ou x≥4. Os extremos entram porque a desigualdade permite igualdade.",
+      "kind": "justification",
+      "solution": "a) f(1)=8.\n\nb) f(x)=(x−3)²+4. O mínimo é 4, somente em x=3.\n\nc) É preciso (x−3)²≥1, equivalente a x≤2 ou x≥4. Os extremos entram porque a desigualdade permite igualdade.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-3-fase-2.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "Considere P(x)=x³−3x²−4x+12.\n\na) Mostre que 2 é raiz.\n\nb) Fatore P completamente nos reais e encontre todas as raízes.\n\nc) Qual é o resto na divisão por x−1? Explique por que a avaliação num ponto determina esse resto.",
+      "answer": "a) P(2)=8−12−8+12=0.\n\nb) P(x)=(x−3)(x²−4)=(x−3)(x−2)(x+2). As raízes são −2, 2 e 3.\n\nc) O resto é P(1)=6. Escrevendo P(x)=(x−1)Q(x)+r e substituindo x=1, fica P(1)=r.",
+      "kind": "justification",
+      "solution": "a) P(2)=8−12−8+12=0.\n\nb) P(x)=(x−3)(x²−4)=(x−3)(x−2)(x+2). As raízes são −2, 2 e 3.\n\nc) O resto é P(1)=6. Escrevendo P(x)=(x−1)Q(x)+r e substituindo x=1, fica P(1)=r.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-3-fase-2.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência começa com a1=1 e obedece a(n+1)=2a(n)+1 para n≥1.\n\na) Calcule a2, a3 e a4.\n\nb) Prove por indução que a(n)=2^n−1.\n\nc) Determine para quais n o termo a(n) é divisível por 3. Justifique o padrão para todos os índices.",
+      "answer": "a) 3, 7 e 15.\n\nb) Base: 1=2¹−1. Se a(k)=2^k−1, então a(k+1)=2(2^k−1)+1=2^(k+1)−1.\n\nc) Exatamente para n par. Como 2≡−1 módulo 3, 2^n−1 tem resto zero para n par e resto um para n ímpar.",
+      "kind": "justification",
+      "solution": "a) 3, 7 e 15.\n\nb) Base: 1=2¹−1. Se a(k)=2^k−1, então a(k+1)=2(2^k−1)+1=2^(k+1)−1.\n\nc) Exatamente para n par. Como 2≡−1 módulo 3, 2^n−1 tem resto zero para n par e resto um para n ímpar.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-3-fase-2.3",
+      "number": 3,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Distribuem-se seis peças idênticas em três caixas identificadas A, B e C. Só as quantidades finais distinguem distribuições.\n\na) Quantas distribuições há permitindo caixas vazias?\n\nb) Quantas deixam todas as caixas não vazias?\n\nc) Quantas deixam exatamente uma caixa vazia? Confira a contagem separando também as distribuições com duas caixas vazias.",
+      "answer": "a) Seis estrelas e duas barras: C(8,2)=28.\n\nb) Reserve uma peça por caixa; sobram três peças e duas barras: C(5,2)=10.\n\nc) Escolha a caixa vazia de 3 maneiras e reparta seis positivamente entre as outras duas de 5 maneiras: 15. Com duas vazias há 3 distribuições; 10+15+3=28.",
+      "kind": "justification",
+      "solution": "a) Seis estrelas e duas barras: C(8,2)=28.\n\nb) Reserve uma peça por caixa; sobram três peças e duas barras: C(5,2)=10.\n\nc) Escolha a caixa vazia de 3 maneiras e reparta seis positivamente entre as outras duas de 5 maneiras: 15. Com duas vazias há 3 distribuições; 10+15+3=28.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-3-fase-2.4",
+      "number": 4,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "condicional",
+      "prompt": "Um cartão é sorteado uniformemente entre os números de 1 a 12. A é o evento de sair número par; B, de sair múltiplo de 3.\n\na) Calcule P(A), P(B) e P(A∩B).\n\nb) Sabendo que ocorreu A, qual é a chance de B? Descreva o novo universo.\n\nc) A e B são independentes? São disjuntos? Justifique as duas respostas por critérios distintos.",
+      "answer": "a) P(A)=6/12=1/2; P(B)=4/12=1/3; a interseção é {6,12}, com chance 1/6.\n\nb) Entre {2,4,6,8,10,12}, B ocorre em 6 e 12: chance 2/6=1/3.\n\nc) São independentes, pois 1/6=(1/2)(1/3). Não são disjuntos: a interseção contém 6 e 12.",
+      "kind": "justification",
+      "solution": "a) P(A)=6/12=1/2; P(B)=4/12=1/3; a interseção é {6,12}, com chance 1/6.\n\nb) Entre {2,4,6,8,10,12}, B ocorre em 6 e 12: chance 2/6=1/3.\n\nc) São independentes, pois 1/6=(1/2)(1/3). Não são disjuntos: a interseção contém 6 e 12.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-3-fase-2.5",
+      "number": 5,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "logica",
+      "prompt": "Seis pessoas podem ter conexões entre si. Cada conexão liga duas pessoas distintas, não tem direção e não se repete. O grau de uma pessoa é sua quantidade de conexões.\n\na) Pode haver ao mesmo tempo uma pessoa de grau 0 e outra de grau 5? Justifique.\n\nb) Prove que duas das seis pessoas têm o mesmo grau.\n\nc) Prove que a quantidade de pessoas de grau ímpar é par. O argumento deve contar o efeito de cada conexão.",
+      "answer": "a) Não. A pessoa de grau 5 estaria conectada a todas as outras, incluindo a que teria grau 0.\n\nb) Os graus possíveis são 0 a 5, mas 0 e 5 não coexistem. Há no máximo cinco valores para seis pessoas; pelo princípio das gavetas, dois graus são iguais.\n\nc) Cada conexão acrescenta 2 à soma dos graus; a soma é par. A soma dos graus pares é par, então a soma dos ímpares também é par. Isso exige quantidade par de parcelas ímpares.",
+      "kind": "justification",
+      "solution": "a) Não. A pessoa de grau 5 estaria conectada a todas as outras, incluindo a que teria grau 0.\n\nb) Os graus possíveis são 0 a 5, mas 0 e 5 não coexistem. Há no máximo cinco valores para seis pessoas; pelo princípio das gavetas, dois graus são iguais.\n\nc) Cada conexão acrescenta 2 à soma dos graus; a soma é par. A soma dos graus pares é par, então a soma dos ímpares também é par. Isso exige quantidade par de parcelas ímpares.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-3-fase-2.6",
+      "number": 6,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 20
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos."
+}

@@ -1,0 +1,160 @@
+{
+  "computacao-inventor-aula-1": [
+    {
+      "code": "EF06CO01",
+      "text": "Classificar informações, agrupando-as em coleções (conjuntos) e associando cada coleção a um ‘tipo de dados’"
+    },
+    {
+      "code": "EF06CO05",
+      "text": "Identificar os recursos ou insumos necessários (entradas) para a resolução de problemas, bem como os resultados esperados (saídas), determinando os respectivos tipos de dados, e estabelecendo a definição de problema como uma relação entre entrada e saída."
+    }
+  ],
+  "computacao-inventor-aula-2": [
+    {
+      "code": "EF06CO02",
+      "text": "Elaborar algoritmos que envolvam instruções sequenciais, de repetição e de seleção usando uma linguagem de programação."
+    },
+    {
+      "code": "EF06CO03",
+      "text": "Descrever com precisão a solução de um problema, construindo o programa que implementa a solução descrita."
+    }
+  ],
+  "computacao-inventor-aula-3": [
+    {
+      "code": "EF06CO02",
+      "text": "Elaborar algoritmos que envolvam instruções sequenciais, de repetição e de seleção usando uma linguagem de programação."
+    },
+    {
+      "code": "EF07CO02",
+      "text": "Analisar programas para detectar e remover erros, ampliando a confiança na sua correção."
+    }
+  ],
+  "computacao-inventor-aula-4": [
+    {
+      "code": "EF06CO06",
+      "text": "Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando as semelhanças e diferenças entre eles, e criar um algoritmo para resolver todos, fazendo uso de variáveis (parâmetros) para permitir o tratamento de todos os casos de forma genérica."
+    },
+    {
+      "code": "EF06CO03",
+      "text": "Descrever com precisão a solução de um problema, construindo o programa que implementa a solução descrita."
+    }
+  ],
+  "computacao-inventor-aula-5": [
+    {
+      "code": "EF07CO01",
+      "text": "Criar soluções de problemas para os quais seja adequado o uso de registros e matrizes unidimensionais para descrever suas informações e automatizá-las usando uma linguagem de programação."
+    },
+    {
+      "code": "EF07CO02",
+      "text": "Analisar programas para detectar e remover erros, ampliando a confiança na sua correção."
+    }
+  ],
+  "computacao-inventor-aula-6": [
+    {
+      "code": "EF06CO04",
+      "text": "Construir soluções de problemas usando a técnica de decomposição e automatizar tais soluções usando uma linguagem de programação."
+    },
+    {
+      "code": "EF07CO05",
+      "text": "Criar algoritmos fazendo uso da decomposição e do reúso no processo de solução de forma colaborativa e cooperativa e automatizá-los usando uma linguagem de programação."
+    }
+  ],
+  "computacao-inventor-aula-7": [
+    {
+      "code": "EF07CO04",
+      "text": "Explorar propriedades básicas de grafos."
+    }
+  ],
+  "computacao-inventor-aula-8": [
+    {
+      "code": "EF06CO07",
+      "text": "Entender o processo de transmissão de dados, como a informação é quebrada em pedaços, transmitida em pacotes através de múltiplos equipamentos, e reconstruída no destino."
+    },
+    {
+      "code": "EF07CO06",
+      "text": "Compreender o papel de protocolos para a transmissão de dados."
+    }
+  ],
+  "computacao-inventor-aula-9": [
+    {
+      "code": "EF06CO08",
+      "text": "Compreender e utilizar diferentes formas de armazenar, manipular, compactar e recuperar arquivos, documentos e metadados."
+    }
+  ],
+  "computacao-inventor-aula-10": [
+    {
+      "code": "EF07CO07",
+      "text": "Identificar problemas de segurança cibernética e experimentar formas de proteção."
+    },
+    {
+      "code": "EF06CO09",
+      "text": "Apresentar conduta e linguagem apropriadas ao se comunicar em ambiente digital, considerando a ética e o respeito."
+    }
+  ],
+  "computacao-inventor-aula-11": [
+    {
+      "code": "EF06CO09",
+      "text": "Apresentar conduta e linguagem apropriadas ao se comunicar em ambiente digital, considerando a ética e o respeito."
+    },
+    {
+      "code": "EF07CO08",
+      "text": "Demonstrar empatia sobre opiniões divergentes na web."
+    },
+    {
+      "code": "EF07CO09",
+      "text": "Reconhecer e debater sobre cyberbullying."
+    }
+  ],
+  "computacao-inventor-aula-12": [
+    {
+      "code": "EF06CO10",
+      "text": "Analisar o consumo de tecnologia na sociedade, compreendendo criticamente o caminho da produção dos recursos bem como aspectos ligados à obsolescência e a sustentabilidade."
+    },
+    {
+      "code": "EF07CO10",
+      "text": "Identificar os impactos ambientais do descarte de peças de computadores e eletrônicos, bem como sua relação com a sustentabilidade."
+    }
+  ],
+  "computacao-inventor-aula-13": [
+    {
+      "code": "EF07CO03",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    },
+    {
+      "code": "EF06CO06",
+      "text": "Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando as semelhanças e diferenças entre eles, e criar um algoritmo para resolver todos, fazendo uso de variáveis (parâmetros) para permitir o tratamento de todos os casos de forma genérica."
+    },
+    {
+      "code": "EF07CO01",
+      "text": "Criar soluções de problemas para os quais seja adequado o uso de registros e matrizes unidimensionais para descrever suas informações e automatizá-las usando uma linguagem de programação."
+    }
+  ],
+  "computacao-inventor-aula-14": [
+    {
+      "code": "EF07CO03",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    },
+    {
+      "code": "EF07CO05",
+      "text": "Criar algoritmos fazendo uso da decomposição e do reúso no processo de solução de forma colaborativa e cooperativa e automatizá-los usando uma linguagem de programação."
+    },
+    {
+      "code": "EF07CO02",
+      "text": "Analisar programas para detectar e remover erros, ampliando a confiança na sua correção."
+    }
+  ],
+  "computacao-inventor-aula-15": [
+    {
+      "code": "EF07CO11",
+      "text": "Criar, documentar e publicar, de forma individual ou colaborativa, produtos (vídeos, podcasts, web sites) usando recursos de tecnologia."
+    },
+    {
+      "code": "EF06CO09",
+      "text": "Apresentar conduta e linguagem apropriadas ao se comunicar em ambiente digital, considerando a ética e o respeito."
+    },
+    {
+      "code": "EF07CO03",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    }
+  ]
+}

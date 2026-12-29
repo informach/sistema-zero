@@ -1,0 +1,139 @@
+{
+  "kind": "illustration",
+  "title": "Grupos completos e sobra",
+  "description": "Treze peças são organizadas em quatro grupos de três e uma peça fica fora. A igualdade representa 13=4×3+1, com resto menor que o divisor.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [65, 100],
+      "width": 140,
+      "height": 160,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [95, 145],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [160, 145],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [95, 210],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [230, 100],
+      "width": 140,
+      "height": 160,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [260, 145],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [325, 145],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [260, 210],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [395, 100],
+      "width": 140,
+      "height": 160,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [425, 145],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [490, 145],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [425, 210],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [560, 100],
+      "width": 140,
+      "height": 160,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [590, 145],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [655, 145],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [590, 210],
+      "radius": 16,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [720, 310],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [105, 370],
+      "text": "13 = 4 × 3 + 1",
+      "size": 37,
+      "color": "ink"
+    }
+  ]
+}

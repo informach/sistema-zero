@@ -11,6 +11,7 @@ import {
   servePublishedArtifact,
 } from '../src/publications'
 import { memoryArtifactBucket } from './artifact-bucket'
+import { allowArtifact } from './helpers/artifact-decisions'
 
 async function fixture(kind: 'classic' | 'pro' = 'classic') {
   const storage = memoryArtifactBucket()
@@ -96,9 +97,9 @@ for (const kind of ['classic', 'pro'] as const) {
       'capa',
     )
     const url = `https://runtime.test/v1/published/${state.playId}/${state.activeRevision}/index.html`
-    expect(
-      (await servePublishedArtifact(new Request(url), f.bucket, async () => true)).status,
-    ).toBe(404)
+    expect((await servePublishedArtifact(new Request(url), f.bucket, allowArtifact)).status).toBe(
+      404,
+    )
   })
 }
 

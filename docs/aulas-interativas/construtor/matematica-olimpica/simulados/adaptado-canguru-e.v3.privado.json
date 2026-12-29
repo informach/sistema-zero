@@ -1,0 +1,346 @@
+{
+  "id": "adaptado-canguru-e",
+  "titulo": "Canguru E adaptado",
+  "band": "construtor",
+  "versao": 3,
+  "questoes": 24,
+  "pausas": [8, 16],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Centavos que viram reais",
+      "aula": 19,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 23,
+        "caso": "mo.construtor.multiplicar-decompor.advanced.1"
+      },
+      "prompt": "Dedé tem 3 moedas de 50 centavos, 4 moedas de 25 centavos e 2 moedas de 10 centavos. Quanto dinheiro ele tem?",
+      "correctChoice": "C",
+      "answer": "R$ 2,70",
+      "points": 3
+    },
+    {
+      "numero": 2,
+      "tema": "Frações equivalentes com o mesmo inteiro",
+      "aula": 18,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 29,
+        "caso": "mo.construtor.jogo.basic.29#1"
+      },
+      "prompt": "Os murais são iguais. Debinha dividiu o seu em 10 partes iguais e pintou 4. Dedé dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?",
+      "correctChoice": "A",
+      "answer": "2",
+      "points": 3
+    },
+    {
+      "numero": 3,
+      "tema": "Porcentagem que falta",
+      "aula": 23,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 13,
+        "caso": "mo.construtor.porcentagem.basic.3"
+      },
+      "prompt": "Cheio, o tanque leva 60 litros. Agora ele está 75% cheio. Quantos litros faltam para encher o tanque?",
+      "correctChoice": "E",
+      "answer": "15",
+      "points": 3
+    },
+    {
+      "numero": 4,
+      "tema": "Andar no plano com coordenadas",
+      "aula": 28,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 10,
+        "caso": "mo.construtor.caminhos.basic.2"
+      },
+      "prompt": "No mapa, o barco está no ponto (2, 3). Ele anda 3 casas para a direita e 1 casa para cima. Em que ponto ele chega?",
+      "correctChoice": "B",
+      "answer": "(5, 4)",
+      "points": 3
+    },
+    {
+      "numero": 5,
+      "tema": "Ângulos retos nos polígonos",
+      "aula": 31,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 14,
+        "caso": "mo.construtor.poligonos.intermediate.2"
+      },
+      "prompt": "Quantos cantos com ângulo reto há, ao todo, nas cinco figuras desenhadas na malha?",
+      "correctChoice": "D",
+      "answer": "11",
+      "points": 3
+    },
+    {
+      "numero": 6,
+      "tema": "O que a pesquisa permite concluir",
+      "aula": 45,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 20,
+        "caso": "laboratorio.l14.cruzar-e-julgar"
+      },
+      "prompt": "Debinha perguntou a cada colega da turma qual fruta prefere. Cada um respondeu uma vez. O que a pesquisa dela mostra?",
+      "correctChoice": "B",
+      "answer": "Na turma, a manga foi a mais escolhida",
+      "points": 3
+    },
+    {
+      "numero": 7,
+      "tema": "Ampliar multiplica, não soma",
+      "aula": 30,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 22,
+        "caso": "mo.construtor.perimetro.advanced.2"
+      },
+      "prompt": "Uma foto de 10 cm por 15 cm foi ampliada sem deformar. O lado menor passou a medir 20 cm. Quanto mede agora o lado maior?",
+      "correctChoice": "A",
+      "answer": "30 cm",
+      "points": 3
+    },
+    {
+      "numero": 8,
+      "tema": "Troco com centavos",
+      "aula": 21,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 32,
+        "caso": "mo.construtor.jogo.intermediate.32#1"
+      },
+      "prompt": "Debinha comprou um caderno de R$ 12,50 e uma caneta de R$ 2,85. Pagou com uma nota de R$ 20,00. Quanto recebeu de troco?",
+      "correctChoice": "C",
+      "answer": "R$ 4,65",
+      "points": 3
+    },
+    {
+      "numero": 9,
+      "tema": "Volume contado em cubinhos",
+      "aula": 35,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 6,
+        "caso": "mo.construtor.cubos.basic.4"
+      },
+      "prompt": "Quantos cubinhos faltam para esta construção virar um bloco completo de 3 por 3 por 3 cubinhos? Não há buracos escondidos.",
+      "correctChoice": "D",
+      "answer": "9",
+      "points": 4
+    },
+    {
+      "numero": 10,
+      "tema": "Proporção com duas grandezas",
+      "aula": 25,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 24,
+        "caso": "tempo-e-medidas-5#3"
+      },
+      "prompt": "Uma torneira enche 12 litros em 3 minutos. Duas torneiras iguais a essa, abertas juntas, enchem quantos litros em 5 minutos?",
+      "correctChoice": "E",
+      "answer": "40",
+      "points": 4
+    },
+    {
+      "numero": 11,
+      "tema": "Três regiões: só um, os dois e nenhum",
+      "aula": 15,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 21,
+        "caso": "mo.construtor.conjuntos.advanced.4"
+      },
+      "prompt": "Dos 40 convidados da festa, 26 comeram bolo, 21 tomaram sorvete e 4 não comeram nenhum dos dois. Quantos comeram só bolo?",
+      "correctChoice": "A",
+      "answer": "15",
+      "points": 4
+    },
+    {
+      "numero": 12,
+      "tema": "O resto mostra a posição no ciclo",
+      "aula": 11,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 16,
+        "caso": "padroes-iniciais-3#10"
+      },
+      "prompt": "Debinha escreve a palavra CANGURU sem parar: CANGURUCANGURUCANGURU… Qual é a 100ª letra que ela escreve?",
+      "correctChoice": "B",
+      "answer": "letra A",
+      "points": 4
+    },
+    {
+      "numero": 13,
+      "tema": "Contar placares com uma tabela",
+      "aula": 5,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 4,
+        "caso": "mo.construtor.contagem.intermediate.2"
+      },
+      "prompt": "No jogo entre Azul e Verde, cada time marcou de 0 a 3 gols. Em quantos placares diferentes o Azul venceu?",
+      "correctChoice": "C",
+      "answer": "6",
+      "points": 4
+    },
+    {
+      "numero": 14,
+      "tema": "Somar intervalos iguais de tempo",
+      "aula": 41,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 21,
+        "caso": "tempo-e-medidas-5#2"
+      },
+      "prompt": "O primeiro ônibus sai às 6h40. Depois, sai um ônibus a cada 25 minutos. A que horas sai o 5º ônibus?",
+      "correctChoice": "D",
+      "answer": "8h20",
+      "points": 4
+    },
+    {
+      "numero": 15,
+      "tema": "Mesmo contorno, áreas diferentes",
+      "aula": 39,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 22,
+        "caso": "mo.construtor.perimetro.advanced.3"
+      },
+      "prompt": "Com 18 metros de cerca, Dedé vai cercar uma horta retangular com lados de metros inteiros. Qual é a maior área possível, em metros quadrados?",
+      "correctChoice": "E",
+      "answer": "20",
+      "points": 4
+    },
+    {
+      "numero": 16,
+      "tema": "Chance como fração",
+      "aula": 20,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 31,
+        "caso": "mo.construtor.jogo.intermediate.31#1"
+      },
+      "prompt": "A roleta tem 8 partes iguais. Girando uma vez, qual é a chance de a seta parar numa parte azul ou verde?",
+      "correctChoice": "B",
+      "answer": "5/8",
+      "points": 4
+    },
+    {
+      "numero": 17,
+      "tema": "A escala do mapa",
+      "aula": 26,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 35,
+        "caso": "mo.construtor.jogo.advanced.35#1"
+      },
+      "prompt": "No mapa, cada 2 centímetros valem 5 quilômetros de verdade. Quantos quilômetros tem a estrada inteira, da cidade até a praia?",
+      "correctChoice": "D",
+      "answer": "30 km",
+      "points": 5
+    },
+    {
+      "numero": 18,
+      "tema": "Pior caso com as gavetas",
+      "aula": 10,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.construtor.gavetas.intermediate.3"
+      },
+      "prompt": "Qual é o menor número de crianças de um grupo para ter certeza de que pelo menos 3 delas nasceram no mesmo dia da semana?",
+      "correctChoice": "A",
+      "answer": "15",
+      "points": 5
+    },
+    {
+      "numero": 19,
+      "tema": "O que não muda na troca",
+      "aula": 9,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 23,
+        "caso": "mo.construtor.porcentagem.advanced.1"
+      },
+      "prompt": "Na lousa estão os números de 1 a 12. Helena apaga dois números e escreve a soma deles. Ela repete isso até sobrar um número só. Que número sobra?",
+      "correctChoice": "C",
+      "answer": "78",
+      "points": 5
+    },
+    {
+      "numero": 20,
+      "tema": "Código com pistas",
+      "aula": 40,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 18,
+        "caso": "mo.construtor.decimal.advanced.2"
+      },
+      "prompt": "O cadeado abre com um código de 3 algarismos diferentes. Use as pistas do quadro. Qual é o código?",
+      "correctChoice": "E",
+      "answer": "719",
+      "points": 5
+    },
+    {
+      "numero": 21,
+      "tema": "Da planificação ao sólido",
+      "aula": 34,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 38,
+        "caso": "mo.construtor.jogo.basic.38#2"
+      },
+      "prompt": "Recortando e dobrando esta planificação, de um quadrado e 4 triângulos iguais, monta-se uma pirâmide. Quantas arestas tem a pirâmide?",
+      "correctChoice": "B",
+      "answer": "8",
+      "points": 5
+    },
+    {
+      "numero": 22,
+      "tema": "Padrão que cresce, de trás para frente",
+      "aula": 12,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 16,
+        "caso": "mo.construtor.ciclo.intermediate.2"
+      },
+      "prompt": "Cada figura é a borda de um quadrado de quadradinhos: a 1ª tem 8, a 2ª tem 12, a 3ª tem 16. Qual figura tem 100 quadradinhos?",
+      "correctChoice": "D",
+      "answer": "24ª figura",
+      "points": 5
+    },
+    {
+      "numero": 23,
+      "tema": "O menor caminho com obstáculos",
+      "aula": 29,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 11,
+        "caso": "laboratorio.l07.restricoes"
+      },
+      "prompt": "O robô anda de casa em casa, para cima, para baixo ou para os lados, sem entrar nas pedras. Qual é o menor número de passos da saída à chegada?",
+      "correctChoice": "A",
+      "answer": "14",
+      "points": 5
+    },
+    {
+      "numero": 24,
+      "tema": "O contrário de “todas”",
+      "aula": 40,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 25,
+        "caso": "mo.construtor.logica.advanced.1"
+      },
+      "prompt": "Na loja, a placa diz: “Todas as caixas azuis têm um brinquedo.” Zappy descobriu que a placa está errada. O que dá para ter certeza?",
+      "correctChoice": "C",
+      "answer": "Pelo menos uma caixa azul está sem brinquedo",
+      "points": 5
+    }
+  ]
+}

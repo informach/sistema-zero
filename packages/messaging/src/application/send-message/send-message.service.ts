@@ -4,6 +4,7 @@ import {
   IdempotencyConflictError,
   RecipientSuppressedError,
 } from '../../domain/message/message.errors'
+import { ParentReportQualifiedRequiredError } from '../../domain/parent-report/errors'
 import type { Clock } from '../../domain/ports/clock.port'
 import type { MessageRepository } from '../../domain/ports/message-repository.port'
 import type { SenderRepository } from '../../domain/ports/sender-repository.port'
@@ -57,6 +58,28 @@ export class SendMessageService {
       if (existing) return this.existing(existing, input)
     }
 
+    if (input.templateKey === 'weekly-report') throw new ParentReportQualifiedRequiredError()
+    const message = await this.prepare(input)
+
+    try {
+      await this.messages.create(message)
+    } catch (error) {
+      // Corrida da idempotência (duas requisições concorrentes com a mesma chave):
+      // quem perdeu o insert devolve a mensagem que o vencedor criou — mesma
+      // resposta 202 do caminho feliz, sem 500.
+      if (error instanceof IdempotencyConflictError && consumerId && idempotencyKey) {
+        const existing = await this.messages.findByIdempotency(consumerId, idempotencyKey)
+        if (existing) return this.existing(existing, input)
+      }
+      throw error
+    }
+    return toMessageView(message)
+  }
+
+  /** Preparação sem persistência; a aceitação qualificada usa sua própria escrita transacional. */
+  async prepare(input: SendMessageInput): Promise<Message> {
+    const consumerId = input.consumerId ?? null
+    const idempotencyKey = input.idempotencyKey ?? null
     const template = await this.templates.findByChannelAndKey(input.channel, input.templateKey)
     if (!template?.active) {
       throw new TemplateNotFoundError(
@@ -74,7 +97,7 @@ export class SendMessageService {
       throw new RecipientSuppressedError(`Destinatário suprimido neste canal (${input.channel})`)
     }
 
-    const message: Message = MessageAggregate.create({
+    return MessageAggregate.create({
       id: this.idGen(),
       channel: input.channel,
       templateKey: input.templateKey,
@@ -92,20 +115,6 @@ export class SendMessageService {
       idempotencyKey,
       now: this.clock.now(),
     })
-
-    try {
-      await this.messages.create(message)
-    } catch (error) {
-      // Corrida da idempotência (duas requisições concorrentes com a mesma chave):
-      // quem perdeu o insert devolve a mensagem que o vencedor criou — mesma
-      // resposta 202 do caminho feliz, sem 500.
-      if (error instanceof IdempotencyConflictError && consumerId && idempotencyKey) {
-        const existing = await this.messages.findByIdempotency(consumerId, idempotencyKey)
-        if (existing) return this.existing(existing, input)
-      }
-      throw error
-    }
-    return toMessageView(message)
   }
 
   /** E-mail precisa de um remetente; WhatsApp não. */

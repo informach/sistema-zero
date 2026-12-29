@@ -1,0 +1,1 @@
+ALTER TABLE "members"."entitlement_access_heads" ADD CONSTRAINT "entitlement_access_head_proof_uq" UNIQUE("entitlement_id","revision","snapshot_hash");

@@ -20,8 +20,8 @@ const AVISO = `/*
  * Fonte: \`packages/ui/src/tokens/\` (registro em \`palettes.ts\`, receita em \`recipe.ts\`).
  * Para mudar uma cor, mexa no registro e rode \`bun run tokens:gen\` no \`packages/ui\`.
  *
- * Uma paleta = uma matiz. Os 19 tokens abaixo seguem a cor escolhida pela pessoa; os outros 18
- * (identidade das ferramentas, estado e constantes) vivem no \`:root\` e nunca mudam.
+ * Uma paleta = uma matiz. Os tokens das paletas seguem a cor escolhida pela pessoa; os do
+ * \`:root\` (identidade das ferramentas, a mesa da Família, estado e constantes) nunca mudam.
  */`
 
 const bloco = (seletores: readonly string[], linhas: readonly string[]) =>

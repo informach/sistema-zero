@@ -34,7 +34,11 @@ export class MicroCache<T> {
 
   /** Invalida todas as entradas de um usuário (prefixo `userId|`). */
   invalidateUser(userId: string): void {
-    const prefix = `${userId}|`
+    this.invalidatePrefix(`${userId}|`)
+  }
+
+  /** Invalida todas as entradas que começam pelo prefixo (ex.: `wall:<espaço>:`, lote 17). */
+  invalidatePrefix(prefix: string): void {
     for (const key of this.store.keys()) {
       if (key.startsWith(prefix)) this.store.delete(key)
     }

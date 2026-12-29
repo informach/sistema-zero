@@ -1,0 +1,1 @@
+ALTER TABLE "multiplayer"."room_invitations" ADD CONSTRAINT "room_invitation_id_room_uq" UNIQUE("id","room_id");

@@ -12,7 +12,7 @@ import { listarFontes, literaisVisiveis, naoETextoDeTela } from './helpers/copy-
  * "inteligência artificial". Sobram só os avisos de transparência, cada um com motivo escrito,
  * pelo trecho EXATO e uma vez por arquivo: um "IA" novo no mesmo arquivo reprova.
  *
- * Alcance: o `src/` do Kids (a área dos pais inclusive: o pedido vale para a família) e o
+ * Alcance: o `src/` do Kids (a área dos pais saiu para o Família, com o aviso aos pais) e o
  * member-shell que roda aqui. O Estúdio (`packages/studio`) e o core têm texto com "IA" que
  * também aparece no Kids (painel do Pro, resumo do Mural); ficam fora porque têm dono próprio.
  */
@@ -32,16 +32,21 @@ const TEM_IA = (texto: string) =>
 
 const PERMITIDOS: readonly { arquivo: string; trecho: string; motivo: string }[] = [
   {
-    arquivo: 'community-kids/src/app/pais/_components/ai-credits-card.tsx',
-    trecho:
-      'A ajuda do Zappy no Estúdio e o Pensa são assistentes virtuais, feitos com inteligência artificial. As falas do Zappy nas aulas são escritas pela nossa equipe, e nos Recados quem responde é a equipe.',
-    motivo:
-      'transparência aos pais: o que é assistente virtual e o que é da equipe (falas das aulas, Recados)',
-  },
-  {
     arquivo: 'member-shell/src/components/customer-helpdesk-content.tsx',
     trecho: 'Assistente de IA',
     motivo: 'transparência no atendimento: o autor da resposta automática, ao lado da equipe',
+  },
+  // Aqui a IA é o ASSUNTO da atividade (BNCC EM13CO10, Ensino Médio), não o nome de um recurso.
+  {
+    arquivo: 'community-kids/src/components/kids/computacao/catalogo.ts',
+    trecho: 'Onde a IA falha',
+    motivo: 'título de atividade do Visionário que ensina os limites da inteligência artificial',
+  },
+  {
+    arquivo:
+      'member-shell/src/components/activity-library/explorador-simulado/treino-computacao.tsx',
+    trecho: 'Onde a IA falha',
+    motivo: 'o mesmo título, no botão que leva da correção do simulado à atividade',
   },
 ]
 
@@ -74,7 +79,8 @@ describe('copy do Kids: o recurso tem nome, sem "IA" solta', () => {
     expect(resultado[0]?.fontes).toBeGreaterThan(100)
     expect(resultado.reduce((n, r) => n + r.fontes, 0)).toBeGreaterThan(300)
     expect(resultado.flatMap((r) => r.achados)).toEqual([])
-  })
+    // Lê todas as telas do disco: passa dos 5 s padrão numa máquina ocupada.
+  }, 30_000)
 
   test('cada aviso permitido ainda existe (entrada que não esconde nada reprova)', () => {
     for (const { arquivo, trecho } of PERMITIDOS) {

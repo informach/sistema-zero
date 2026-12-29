@@ -1,0 +1,1254 @@
+[
+  {
+    "id": "simetria-1",
+    "version": 2,
+    "title": "O outro lado do espelho",
+    "skillId": "simetria",
+    "objective": "Preserve a distância até o eixo em uma reflexão.",
+    "introduction": "Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "simetria-1-1",
+        "skillId": "simetria",
+        "familyId": "simetria:reflexao",
+        "prompt": "Um ponto está 3 quadradinhos à esquerda de um eixo vertical. Sua imagem refletida fica a quantos quadradinhos à direita?",
+        "explanation": "A reflexão preserva a distância ao eixo: 3 quadradinhos de cada lado.",
+        "hints": [
+          "Lembre a ideia: Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
+          "Aplicando a esta questão: A distância ao espelho é preservada.",
+          "Resolução guiada: A reflexão preserva a distância ao eixo: 3 quadradinhos de cada lado."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["3", "0", "6"],
+        "answer": "3",
+        "misconceptions": {
+          "0": "A reflexão só deixa parado um ponto que já esteja no eixo. A reflexão preserva a distância ao eixo: 3 quadradinhos de cada lado.",
+          "6": "6 é a distância entre ponto e imagem, não de cada um até o eixo. A reflexão preserva a distância ao eixo: 3 quadradinhos de cada lado."
+        }
+      },
+      {
+        "id": "simetria-1-2",
+        "skillId": "simetria",
+        "familyId": "simetria:distancia",
+        "prompt": "Um ponto está 3 quadradinhos à esquerda de um eixo vertical e é refletido nesse eixo. O ponto e sua imagem estão separados por quantos quadradinhos?",
+        "explanation": "São 3 quadradinhos até o eixo e mais 3 até a imagem: 6 no total.",
+        "hints": [
+          "Lembre a ideia: Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
+          "Aplicando a esta questão: Some as distâncias dos dois lados do eixo.",
+          "Resolução guiada: São 3 quadradinhos até o eixo e mais 3 até a imagem: 6 no total."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["9", "3", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 cobre apenas a distância de um dos pontos até o eixo. São 3 quadradinhos até o eixo e mais 3 até a imagem: 6 no total.",
+          "9": "Não há três trechos de três entre o ponto e sua imagem. São 3 quadradinhos até o eixo e mais 3 até a imagem: 6 no total."
+        }
+      },
+      {
+        "id": "simetria-1-3",
+        "skillId": "simetria",
+        "familyId": "simetria:eixos",
+        "prompt": "Quantos eixos de simetria tem um quadrado?",
+        "explanation": "Há dois eixos pelas metades dos lados opostos e dois pelas diagonais.",
+        "hints": [
+          "Lembre a ideia: Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
+          "Aplicando a esta questão: Considere também dobrar pela diagonal.",
+          "Resolução guiada: Há dois eixos pelas metades dos lados opostos e dois pelas diagonais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2", "8", "4"],
+        "answer": "4",
+        "misconceptions": {
+          "2": "2 esquece os eixos pelas diagonais. Há dois eixos pelas metades dos lados opostos e dois pelas diagonais.",
+          "8": "Contar cada eixo em dois sentidos duplica a mesma linha. Há dois eixos pelas metades dos lados opostos e dois pelas diagonais."
+        }
+      },
+      {
+        "id": "simetria-1-4",
+        "skillId": "simetria",
+        "familyId": "simetria:eixos",
+        "prompt": "Quantos eixos de simetria tem um retângulo de lados 3 e 5?",
+        "explanation": "As linhas pelas metades dos lados são eixos. As diagonais não sobrepõem lados de comprimentos diferentes.",
+        "hints": [
+          "Lembre a ideia: Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
+          "Aplicando a esta questão: Teste se as duas metades realmente se sobrepõem.",
+          "Resolução guiada: As linhas pelas metades dos lados são eixos. As diagonais não sobrepõem lados de comprimentos diferentes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["4", "0", "2"],
+        "answer": "2",
+        "misconceptions": {
+          "0": "As duas linhas pelas metades dos lados ainda produzem sobreposição. As linhas pelas metades dos lados são eixos. As diagonais não sobrepõem lados de comprimentos diferentes.",
+          "4": "4 incluiria as diagonais, que não são eixos deste retângulo não quadrado. As linhas pelas metades dos lados são eixos. As diagonais não sobrepõem lados de comprimentos diferentes."
+        }
+      },
+      {
+        "id": "simetria-1-5",
+        "skillId": "simetria",
+        "familyId": "simetria:rotacao",
+        "prompt": "Uma seta aponta para cima. Após meia-volta, para onde aponta?",
+        "explanation": "Meia-volta corresponde a 180°. A direção oposta de cima é baixo.",
+        "hints": [
+          "Lembre a ideia: Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
+          "Aplicando a esta questão: Uma volta inteira retornaria à posição original.",
+          "Resolução guiada: Meia-volta corresponde a 180°. A direção oposta de cima é baixo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Para baixo", "Para a direita", "Para cima"],
+        "answer": "Para baixo",
+        "misconceptions": {
+          "Para a direita": "Direita corresponde a um quarto de volta no sentido horário, não meia-volta. Meia-volta corresponde a 180°. A direção oposta de cima é baixo.",
+          "Para cima": "Apontar para cima exigiria uma volta inteira ou nenhuma rotação. Meia-volta corresponde a 180°. A direção oposta de cima é baixo."
+        }
+      },
+      {
+        "id": "simetria-1-6",
+        "skillId": "simetria",
+        "familyId": "simetria:invariante",
+        "prompt": "Uma peça ocupa 7 quadradinhos. Quantos ocupa depois de ser refletida, sem deformação?",
+        "explanation": "A reflexão muda a posição, mas preserva o tamanho e a área da peça.",
+        "hints": [
+          "Lembre a ideia: Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
+          "Aplicando a esta questão: Espelhar não acrescenta nem retira peças.",
+          "Resolução guiada: A reflexão muda a posição, mas preserva o tamanho e a área da peça."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["7", "14", "4"],
+        "answer": "7",
+        "misconceptions": {
+          "4": "A reflexão não retira quadradinhos da peça. A reflexão muda a posição, mas preserva o tamanho e a área da peça.",
+          "14": "Espelhar uma figura não duplica sua área; a pergunta é sobre a imagem. A reflexão muda a posição, mas preserva o tamanho e a área da peça."
+        }
+      }
+    ]
+  },
+  {
+    "id": "simetria-2",
+    "version": 1,
+    "title": "Transformar sem deformar",
+    "skillId": "simetria",
+    "objective": "Acompanhe posição, direção e medidas em transformações.",
+    "introduction": "Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["simetria-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "simetria-2-1",
+        "skillId": "simetria",
+        "familyId": "simetria:translacao",
+        "prompt": "Um ponto na coluna 2 é deslocado 5 colunas para a direita. Em qual coluna termina?",
+        "explanation": "O deslocamento soma 5 à posição inicial: 2 + 5 = 7.",
+        "hints": [
+          "Lembre a ideia: Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
+          "Aplicando a esta questão: O deslocamento começa na coluna 2, não no zero.",
+          "Resolução guiada: O deslocamento soma 5 à posição inicial: 2 + 5 = 7."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["10", "3", "7"],
+        "answer": "7",
+        "misconceptions": {
+          "3": "3 é a diferença entre cinco e dois, mas o movimento é para a direita. O deslocamento soma 5 à posição inicial: 2 + 5 = 7.",
+          "10": "Multiplicar posição pelo deslocamento não representa uma translação. O deslocamento soma 5 à posição inicial: 2 + 5 = 7."
+        }
+      },
+      {
+        "id": "simetria-2-2",
+        "skillId": "simetria",
+        "familyId": "simetria:rotacao",
+        "prompt": "Uma seta aponta para a direita. Após um quarto de volta no sentido horário, aponta para onde?",
+        "explanation": "No sentido horário, a direção direita gira até baixo em 90°.",
+        "hints": [
+          "Lembre a ideia: Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
+          "Aplicando a esta questão: Imagine o ponteiro saindo do 3 em direção ao 6.",
+          "Resolução guiada: No sentido horário, a direção direita gira até baixo em 90°."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Para cima", "Para baixo", "Para a esquerda"],
+        "answer": "Para baixo",
+        "misconceptions": {
+          "Para cima": "Cima seria um quarto de volta no sentido anti-horário. No sentido horário, a direção direita gira até baixo em 90°.",
+          "Para a esquerda": "Esquerda exige meia-volta a partir da direita. No sentido horário, a direção direita gira até baixo em 90°."
+        }
+      },
+      {
+        "id": "simetria-2-3",
+        "skillId": "simetria",
+        "familyId": "simetria:reflexao",
+        "prompt": "Um ponto está sobre o eixo de reflexão. Sua imagem se desloca quantas unidades?",
+        "explanation": "Pontos sobre o eixo ficam fixos, pois sua distância até o eixo é zero.",
+        "hints": [
+          "Lembre a ideia: Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
+          "Aplicando a esta questão: O ponto está no próprio espelho.",
+          "Resolução guiada: Pontos sobre o eixo ficam fixos, pois sua distância até o eixo é zero."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2", "0", "1"],
+        "answer": "0",
+        "misconceptions": {
+          "1": "Qualquer deslocamento afastaria o ponto do eixo onde ele já está. Pontos sobre o eixo ficam fixos, pois sua distância até o eixo é zero.",
+          "2": "Duas vezes a distância ao eixo continua zero quando o ponto está no eixo. Pontos sobre o eixo ficam fixos, pois sua distância até o eixo é zero."
+        }
+      },
+      {
+        "id": "simetria-2-4",
+        "skillId": "simetria",
+        "familyId": "simetria:composicao",
+        "prompt": "Uma forma gira quatro vezes um quarto de volta, sempre no mesmo sentido. Qual é o giro total?",
+        "explanation": "Quatro quartos completam uma volta: 4 × 90° = 360°.",
+        "hints": [
+          "Lembre a ideia: Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
+          "Aplicando a esta questão: Some os quatro giros iguais.",
+          "Resolução guiada: Quatro quartos completam uma volta: 4 × 90° = 360°."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Uma volta completa", "Meia-volta", "Um quarto de volta"],
+        "answer": "Uma volta completa",
+        "misconceptions": {
+          "Meia-volta": "Meia-volta soma apenas dois quartos. Quatro quartos completam uma volta: 4 × 90° = 360°.",
+          "Um quarto de volta": "Um quarto representa uma das quatro rotações, não o total. Quatro quartos completam uma volta: 4 × 90° = 360°."
+        }
+      },
+      {
+        "id": "simetria-2-5",
+        "skillId": "simetria",
+        "familyId": "simetria:invariante",
+        "prompt": "Dois pontos distam 9 cm. Após a mesma translação, qual é a distância entre suas imagens em cm?",
+        "explanation": "Os dois pontos se deslocam igualmente. A distância relativa permanece 9 cm.",
+        "hints": [
+          "Lembre a ideia: Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
+          "Aplicando a esta questão: Deslocar juntos não estica a figura.",
+          "Resolução guiada: Os dois pontos se deslocam igualmente. A distância relativa permanece 9 cm."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["18", "9", "0"],
+        "answer": "9",
+        "misconceptions": {
+          "0": "A translação não funde dois pontos distintos. Os dois pontos se deslocam igualmente. A distância relativa permanece 9 cm.",
+          "18": "Os pontos não se afastam em sentidos opostos; ambos recebem o mesmo deslocamento. Os dois pontos se deslocam igualmente. A distância relativa permanece 9 cm."
+        }
+      },
+      {
+        "id": "simetria-2-6",
+        "skillId": "simetria",
+        "familyId": "simetria:composicao",
+        "prompt": "Um ponto está 4 unidades à direita do eixo. Ele é refletido duas vezes nesse mesmo eixo. Onde termina?",
+        "explanation": "A primeira reflexão o leva à esquerda e a segunda o devolve à posição inicial.",
+        "hints": [
+          "Lembre a ideia: Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
+          "Aplicando a esta questão: Aplique uma reflexão de cada vez.",
+          "Resolução guiada: A primeira reflexão o leva à esquerda e a segunda o devolve à posição inicial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["4 unidades à esquerda", "4 unidades à direita", "Sobre o eixo"],
+        "answer": "4 unidades à direita",
+        "misconceptions": {
+          "4 unidades à esquerda": "A posição à esquerda é apenas o resultado da primeira reflexão. A primeira reflexão o leva à esquerda e a segunda o devolve à posição inicial.",
+          "Sobre o eixo": "Refletir não transporta o ponto para o eixo; preserva sua distância. A primeira reflexão o leva à esquerda e a segunda o devolve à posição inicial."
+        }
+      }
+    ]
+  },
+  {
+    "id": "simetria-3",
+    "version": 1,
+    "title": "Refletir sem deformar",
+    "skillId": "simetria",
+    "objective": "Reconhecer e construir reflexões por um eixo.",
+    "introduction": "Na reflexão, cada ponto conserva sua distância perpendicular ao eixo e aparece do outro lado.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["simetria-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "simetria-3-1",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:eixo-de-simetria",
+        "prompt": "Qual figura mantém as duas metades coincidentes ao dobrar por um eixo vertical central?",
+        "explanation": "Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: eixo de simetria.",
+          "Confira cada etapa: Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Um triângulo escaleno",
+          "Um retângulo sem marcas",
+          "Uma seta apontando à direita"
+        ],
+        "answer": "Um retângulo sem marcas",
+        "misconceptions": {
+          "Um triângulo escaleno": "Essa alternativa usa apenas parte dos dados. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão.",
+          "Uma seta apontando à direita": "Essa alternativa troca a relação pedida por outra. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
+        }
+      },
+      {
+        "id": "simetria-3-2",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:reflexao-em-malha",
+        "prompt": "Um ponto está 2 casas à esquerda de um eixo vertical. Onde fica sua imagem refletida?",
+        "explanation": "A reflexão preserva a distância perpendicular ao eixo e troca o lado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: reflexao em malha.",
+          "Confira cada etapa: A reflexão preserva a distância perpendicular ao eixo e troca o lado."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["4 casas à direita do eixo", "Sobre o eixo", "2 casas à direita do eixo"],
+        "answer": "2 casas à direita do eixo",
+        "misconceptions": {
+          "Sobre o eixo": "Essa alternativa usa apenas parte dos dados. A reflexão preserva a distância perpendicular ao eixo e troca o lado.",
+          "4 casas à direita do eixo": "Essa alternativa troca a relação pedida por outra. A reflexão preserva a distância perpendicular ao eixo e troca o lado."
+        }
+      },
+      {
+        "id": "simetria-3-3",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:rotacao",
+        "prompt": "Uma seta aponta para cima e gira 90° no sentido horário. Para onde passa a apontar?",
+        "explanation": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: rotacao.",
+          "Confira cada etapa: Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["esquerda", "direita", "baixo"],
+        "answer": "direita",
+        "misconceptions": {
+          "esquerda": "Essa alternativa usa apenas parte dos dados. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
+          "baixo": "Essa alternativa troca a relação pedida por outra. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
+        }
+      },
+      {
+        "id": "simetria-3-4",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:translacao",
+        "prompt": "Um desenho é deslocado 4 casas para a direita e 2 para cima, sem girar. Que propriedade muda?",
+        "explanation": "Uma translação muda a posição e preserva forma, tamanho e orientação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: translacao.",
+          "Confira cada etapa: Uma translação muda a posição e preserva forma, tamanho e orientação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["O tamanho", "A orientação", "A posição"],
+        "answer": "A posição",
+        "misconceptions": {
+          "O tamanho": "Essa alternativa usa apenas parte dos dados. Uma translação muda a posição e preserva forma, tamanho e orientação.",
+          "A orientação": "Essa alternativa troca a relação pedida por outra. Uma translação muda a posição e preserva forma, tamanho e orientação."
+        }
+      },
+      {
+        "id": "simetria-3-5",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:composicao-de-reflexoes",
+        "prompt": "Um ponto é refletido duas vezes pelo mesmo eixo. Onde termina?",
+        "explanation": "A segunda reflexão pelo mesmo eixo desfaz a primeira.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: composicao de reflexoes.",
+          "Confira cada etapa: A segunda reflexão pelo mesmo eixo desfaz a primeira."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Ao dobro da distância do outro lado", "Sobre o eixo", "Na posição inicial"],
+        "answer": "Na posição inicial",
+        "misconceptions": {
+          "Sobre o eixo": "Essa alternativa usa apenas parte dos dados. A segunda reflexão pelo mesmo eixo desfaz a primeira.",
+          "Ao dobro da distância do outro lado": "Essa alternativa troca a relação pedida por outra. A segunda reflexão pelo mesmo eixo desfaz a primeira."
+        }
+      },
+      {
+        "id": "simetria-3-6",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:simetria-rotacional",
+        "prompt": "Qual figura volta a coincidir consigo mesma após um giro de 90°?",
+        "explanation": "A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: simetria rotacional.",
+          "Confira cada etapa: A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["retângulo não quadrado", "quadrado", "triângulo equilátero"],
+        "answer": "quadrado",
+        "misconceptions": {
+          "triângulo equilátero": "Essa alternativa usa apenas parte dos dados. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado.",
+          "retângulo não quadrado": "Essa alternativa troca a relação pedida por outra. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
+        }
+      },
+      {
+        "id": "simetria-3-7",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:coordenada-refletida",
+        "prompt": "Na malha, o ponto (3, 2) é refletido no eixo vertical x = 0. Qual é a nova coordenada x?",
+        "explanation": "A reflexão no eixo vertical troca o sinal de x e mantém y.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: coordenada refletida.",
+          "Confira cada etapa: A reflexão no eixo vertical troca o sinal de x e mantém y."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Você manteve o sinal de x. A reflexão em x = 0 troca esse sinal e conserva y."
+          },
+          {
+            "value": 0,
+            "feedback": "Zero é a posição do eixo, não do ponto refletido."
+          }
+        ]
+      },
+      {
+        "id": "simetria-3-8",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:voltas-completas",
+        "prompt": "Uma peça gira 5 quartos de volta. Quantos graus equivalentes restam depois de retirar voltas completas?",
+        "explanation": "Cada quarto vale 90°; retiramos múltiplos de 360° e conservamos o restante.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: voltas completas.",
+          "Confira cada etapa: Cada quarto vale 90°; retiramos múltiplos de 360° e conservamos o restante."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 90,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "°",
+            "aliases": ["graus", "grau"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 450,
+            "feedback": "Você somou todos os quartos de volta. Falta retirar as voltas completas de 360°."
+          }
+        ]
+      },
+      {
+        "id": "simetria-3-9",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:metodo-organizado",
+        "prompt": "Organize a construção da imagem de um ponto por reflexão.",
+        "explanation": "Ponto e imagem ficam alinhados perpendicularmente e à mesma distância do eixo.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Localizar o eixo → Medir a distância perpendicular até o eixo → Marcar a mesma distância no lado oposto → Conferir o alinhamento perpendicular."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Medir a distância perpendicular até o eixo"
+          },
+          {
+            "id": "solve",
+            "label": "Marcar a mesma distância no lado oposto"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir o alinhamento perpendicular"
+          },
+          {
+            "id": "understand",
+            "label": "Localizar o eixo"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "simetria-3-10",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:argumentacao-1",
+        "prompt": "Explique como conferir se dois pontos são reflexos por um eixo.",
+        "explanation": "Uma boa justificativa liga a ideia “Na reflexão, cada ponto conserva sua distância perpendicular ao eixo e aparece do outro lado.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente distâncias, direção e transformação.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se o eixo é vertical e um ponto está três quadrículas à esquerda dele, sua imagem deve ficar três quadrículas à direita, na mesma linha horizontal. O segmento entre os pontos é perpendicular ao eixo e o eixo passa pelo seu meio. Essas duas verificações confirmam a reflexão."
+      }
+    ]
+  },
+  {
+    "id": "simetria-4",
+    "version": 1,
+    "title": "Girar e deslocar",
+    "skillId": "simetria",
+    "objective": "Distinguir reflexão, rotação e translação.",
+    "introduction": "Transformações rígidas mudam posição ou orientação, preservando distâncias e ângulos.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["simetria-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "simetria-4-1",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:eixo-de-simetria",
+        "prompt": "Qual figura mantém as duas metades coincidentes ao dobrar por um eixo vertical central?",
+        "explanation": "Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: eixo de simetria.",
+          "Confira cada etapa: Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Uma espiral", "Uma letra H de traços iguais", "Uma letra F"],
+        "answer": "Uma letra H de traços iguais",
+        "misconceptions": {
+          "Uma letra F": "Essa alternativa usa apenas parte dos dados. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão.",
+          "Uma espiral": "Essa alternativa troca a relação pedida por outra. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
+        }
+      },
+      {
+        "id": "simetria-4-2",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:reflexao-em-malha",
+        "prompt": "Um ponto está 3 casas à esquerda de um eixo vertical. Onde fica sua imagem refletida?",
+        "explanation": "A reflexão preserva a distância perpendicular ao eixo e troca o lado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: reflexao em malha.",
+          "Confira cada etapa: A reflexão preserva a distância perpendicular ao eixo e troca o lado."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Sobre o eixo", "6 casas à direita do eixo", "3 casas à direita do eixo"],
+        "answer": "3 casas à direita do eixo",
+        "misconceptions": {
+          "Sobre o eixo": "Essa alternativa usa apenas parte dos dados. A reflexão preserva a distância perpendicular ao eixo e troca o lado.",
+          "6 casas à direita do eixo": "Essa alternativa troca a relação pedida por outra. A reflexão preserva a distância perpendicular ao eixo e troca o lado."
+        }
+      },
+      {
+        "id": "simetria-4-3",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:rotacao",
+        "prompt": "Uma seta aponta para cima e gira 180° no sentido horário. Para onde passa a apontar?",
+        "explanation": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: rotacao.",
+          "Confira cada etapa: Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["direita", "esquerda", "baixo"],
+        "answer": "baixo",
+        "misconceptions": {
+          "direita": "Essa alternativa usa apenas parte dos dados. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
+          "esquerda": "Essa alternativa troca a relação pedida por outra. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
+        }
+      },
+      {
+        "id": "simetria-4-4",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:translacao",
+        "prompt": "Um desenho é deslocado 6 casas para a direita e 3 para cima, sem girar. Que propriedade muda?",
+        "explanation": "Uma translação muda a posição e preserva forma, tamanho e orientação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: translacao.",
+          "Confira cada etapa: Uma translação muda a posição e preserva forma, tamanho e orientação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["A posição", "A orientação", "O tamanho"],
+        "answer": "A posição",
+        "misconceptions": {
+          "O tamanho": "Essa alternativa usa apenas parte dos dados. Uma translação muda a posição e preserva forma, tamanho e orientação.",
+          "A orientação": "Essa alternativa troca a relação pedida por outra. Uma translação muda a posição e preserva forma, tamanho e orientação."
+        }
+      },
+      {
+        "id": "simetria-4-5",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:composicao-de-reflexoes",
+        "prompt": "Uma figura é refletida primeiro em um eixo vertical e depois em um eixo horizontal que cruza o primeiro. A qual transformação essa composição equivale?",
+        "explanation": "Reflexões em eixos perpendiculares equivalem a uma meia-volta em torno do ponto de encontro.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: composicao de reflexoes.",
+          "Confira cada etapa: Reflexões em eixos perpendiculares equivalem a uma meia-volta em torno do ponto de encontro."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Uma rotação de 180° em torno do cruzamento",
+          "Uma translação",
+          "A posição inicial para qualquer figura"
+        ],
+        "answer": "Uma rotação de 180° em torno do cruzamento",
+        "misconceptions": {
+          "Uma translação": "Essa alternativa usa apenas parte dos dados. Reflexões em eixos perpendiculares equivalem a uma meia-volta em torno do ponto de encontro.",
+          "A posição inicial para qualquer figura": "Essa alternativa troca a relação pedida por outra. Reflexões em eixos perpendiculares equivalem a uma meia-volta em torno do ponto de encontro."
+        }
+      },
+      {
+        "id": "simetria-4-6",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:simetria-rotacional",
+        "prompt": "Qual figura volta a coincidir consigo mesma após um giro de 120°?",
+        "explanation": "A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: simetria rotacional.",
+          "Confira cada etapa: A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["pentágono irregular", "quadrado", "triângulo equilátero"],
+        "answer": "triângulo equilátero",
+        "misconceptions": {
+          "quadrado": "Essa alternativa usa apenas parte dos dados. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado.",
+          "pentágono irregular": "Essa alternativa troca a relação pedida por outra. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
+        }
+      },
+      {
+        "id": "simetria-4-7",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:coordenada-refletida",
+        "prompt": "Na malha, o ponto (5, 4) é refletido no eixo vertical x = 0. Qual é a nova coordenada x?",
+        "explanation": "A reflexão no eixo vertical troca o sinal de x e mantém y.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: coordenada refletida.",
+          "Confira cada etapa: A reflexão no eixo vertical troca o sinal de x e mantém y."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Você manteve o sinal de x. A reflexão em x = 0 troca esse sinal e conserva y."
+          },
+          {
+            "value": 0,
+            "feedback": "Zero é a posição do eixo, não do ponto refletido."
+          }
+        ]
+      },
+      {
+        "id": "simetria-4-8",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:voltas-completas",
+        "prompt": "Uma peça gira 11 quartos de volta. Quantos graus equivalentes restam depois de retirar voltas completas?",
+        "explanation": "Cada quarto vale 90°; retiramos múltiplos de 360° e conservamos o restante.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: voltas completas.",
+          "Confira cada etapa: Cada quarto vale 90°; retiramos múltiplos de 360° e conservamos o restante."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 270,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "°",
+            "aliases": ["graus", "grau"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 990,
+            "feedback": "Você somou todos os quartos de volta. Falta retirar as voltas completas de 360°."
+          }
+        ]
+      },
+      {
+        "id": "simetria-4-9",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize a construção da imagem de um ponto por reflexão.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "simetria-4-10",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:argumentacao-2",
+        "prompt": "Justifique por que uma translação preserva tamanho e orientação.",
+        "explanation": "Uma boa justificativa liga a ideia “Transformações rígidas mudam posição ou orientação, preservando distâncias e ângulos.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente distâncias, direção e transformação.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Transladar um triângulo duas unidades à direita soma o mesmo vetor a todos os vértices. As diferenças entre as coordenadas dos vértices permanecem iguais, então lados, ângulos e a ordem dos pontos não mudam. Logo, tamanho e orientação são preservados."
+      }
+    ]
+  },
+  {
+    "id": "simetria-5",
+    "version": 1,
+    "title": "Compor transformações",
+    "skillId": "simetria",
+    "objective": "Prever o resultado de transformações sucessivas em malhas.",
+    "introduction": "Componha uma transformação por vez e registre o estado intermediário para não perder a referência.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["simetria-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "simetria-5-1",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:eixo-de-simetria",
+        "prompt": "Qual figura mantém as duas metades coincidentes ao dobrar por um eixo vertical central?",
+        "explanation": "Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: eixo de simetria.",
+          "Confira cada etapa: Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Uma letra P", "Um paralelogramo inclinado", "Um losango sem marcas"],
+        "answer": "Um losango sem marcas",
+        "misconceptions": {
+          "Um paralelogramo inclinado": "Essa alternativa usa apenas parte dos dados. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão.",
+          "Uma letra P": "Essa alternativa troca a relação pedida por outra. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
+        }
+      },
+      {
+        "id": "simetria-5-2",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:reflexao-em-malha",
+        "prompt": "Um ponto está 5 casas à esquerda de um eixo vertical. Onde fica sua imagem refletida?",
+        "explanation": "A reflexão preserva a distância perpendicular ao eixo e troca o lado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: reflexao em malha.",
+          "Confira cada etapa: A reflexão preserva a distância perpendicular ao eixo e troca o lado."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["5 casas à direita do eixo", "10 casas à direita do eixo", "Sobre o eixo"],
+        "answer": "5 casas à direita do eixo",
+        "misconceptions": {
+          "Sobre o eixo": "Essa alternativa usa apenas parte dos dados. A reflexão preserva a distância perpendicular ao eixo e troca o lado.",
+          "10 casas à direita do eixo": "Essa alternativa troca a relação pedida por outra. A reflexão preserva a distância perpendicular ao eixo e troca o lado."
+        }
+      },
+      {
+        "id": "simetria-5-3",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:rotacao",
+        "prompt": "Uma seta aponta para cima e gira 270° no sentido horário. Para onde passa a apontar?",
+        "explanation": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: rotacao.",
+          "Confira cada etapa: Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["direita", "esquerda", "cima"],
+        "answer": "esquerda",
+        "misconceptions": {
+          "cima": "Essa alternativa usa apenas parte dos dados. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
+          "direita": "Essa alternativa troca a relação pedida por outra. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
+        }
+      },
+      {
+        "id": "simetria-5-4",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:translacao",
+        "prompt": "Um desenho é deslocado 9 casas para a direita e 5 para cima, sem girar. Que propriedade muda?",
+        "explanation": "Uma translação muda a posição e preserva forma, tamanho e orientação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: translacao.",
+          "Confira cada etapa: Uma translação muda a posição e preserva forma, tamanho e orientação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["O tamanho", "A posição", "A orientação"],
+        "answer": "A posição",
+        "misconceptions": {
+          "O tamanho": "Essa alternativa usa apenas parte dos dados. Uma translação muda a posição e preserva forma, tamanho e orientação.",
+          "A orientação": "Essa alternativa troca a relação pedida por outra. Uma translação muda a posição e preserva forma, tamanho e orientação."
+        }
+      },
+      {
+        "id": "simetria-5-5",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:composicao-de-reflexoes",
+        "prompt": "Um ponto é refletido em duas retas verticais paralelas separadas por 3 unidades. Qual deslocamento total a composição produz?",
+        "explanation": "Reflexões em retas paralelas produzem uma translação igual ao dobro da distância entre elas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: composicao de reflexoes.",
+          "Confira cada etapa: Reflexões em retas paralelas produzem uma translação igual ao dobro da distância entre elas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Uma translação de 3 unidades",
+          "Uma rotação de 180°",
+          "Uma translação de 6 unidades perpendicular aos eixos"
+        ],
+        "answer": "Uma translação de 6 unidades perpendicular aos eixos",
+        "misconceptions": {
+          "Uma translação de 3 unidades": "Essa alternativa usa apenas parte dos dados. Reflexões em retas paralelas produzem uma translação igual ao dobro da distância entre elas.",
+          "Uma rotação de 180°": "Essa alternativa troca a relação pedida por outra. Reflexões em retas paralelas produzem uma translação igual ao dobro da distância entre elas."
+        }
+      },
+      {
+        "id": "simetria-5-6",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:simetria-rotacional",
+        "prompt": "Qual figura volta a coincidir consigo mesma após um giro de 180°?",
+        "explanation": "A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: simetria rotacional.",
+          "Confira cada etapa: A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["trapézio irregular", "retângulo não quadrado", "triângulo equilátero"],
+        "answer": "retângulo não quadrado",
+        "misconceptions": {
+          "triângulo equilátero": "Essa alternativa usa apenas parte dos dados. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado.",
+          "trapézio irregular": "Essa alternativa troca a relação pedida por outra. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
+        }
+      },
+      {
+        "id": "simetria-5-7",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:coordenada-refletida",
+        "prompt": "Na malha, o ponto (7, 6) é refletido no eixo vertical x = 0. Qual é a nova coordenada x?",
+        "explanation": "A reflexão no eixo vertical troca o sinal de x e mantém y.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: coordenada refletida.",
+          "Confira cada etapa: A reflexão no eixo vertical troca o sinal de x e mantém y."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Você manteve o sinal de x. A reflexão em x = 0 troca esse sinal e conserva y."
+          },
+          {
+            "value": 0,
+            "feedback": "Zero é a posição do eixo, não do ponto refletido."
+          }
+        ]
+      },
+      {
+        "id": "simetria-5-8",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:voltas-completas",
+        "prompt": "Uma peça gira 18 quartos de volta. Quantos graus equivalentes restam depois de retirar voltas completas?",
+        "explanation": "Cada quarto vale 90°; retiramos múltiplos de 360° e conservamos o restante.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: voltas completas.",
+          "Confira cada etapa: Cada quarto vale 90°; retiramos múltiplos de 360° e conservamos o restante."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 180,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "°",
+            "aliases": ["graus", "grau"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 1620,
+            "feedback": "Você somou todos os quartos de volta. Falta retirar as voltas completas de 360°."
+          }
+        ]
+      },
+      {
+        "id": "simetria-5-9",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize a construção da imagem de um ponto por reflexão.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "simetria-5-10",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:argumentacao-3",
+        "prompt": "Explique o resultado de refletir uma figura duas vezes pelo mesmo eixo.",
+        "explanation": "Uma boa justificativa liga a ideia “Componha uma transformação por vez e registre o estado intermediário para não perder a referência.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente distâncias, direção e transformação.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Na primeira reflexão, cada ponto vai para o lado oposto à mesma distância do eixo. Refletindo de novo pelo mesmo eixo, ele percorre essa distância de volta e retorna à posição inicial. Portanto, duas reflexões pelo mesmo eixo recompõem a figura original."
+      }
+    ]
+  },
+  {
+    "id": "simetria-recuperacao-1",
+    "version": 1,
+    "title": "Simetria e transformações: novo encontro 1",
+    "skillId": "simetria",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "simetria-recuperacao-1-1",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:reflexao-em-malha",
+        "prompt": "Um ponto tem x = 7. Seu reflexo em relação à reta vertical x = 2 tem qual coordenada x?",
+        "explanation": "O ponto está 5 à direita de 2; o reflexo fica em 2 − 5 = −3.",
+        "hints": [
+          "Uma reflexão coloca o ponto à mesma distância do outro lado do espelho.",
+          "Em um eixo vertical, mantenha a altura e inverta a distância horizontal.",
+          "O ponto está 5 à direita de 2; o reflexo fica em 2 − 5 = −3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "simetria-recuperacao-1-2",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:rotacao",
+        "prompt": "Uma roda com 9 raios igualmente espaçados gira até o próximo raio ocupar a posição do anterior. Quantos graus girou?",
+        "explanation": "360 ÷ 9 = 40 graus.",
+        "hints": [
+          "Uma volta completa tem 360 graus.",
+          "Divida a volta pelo número de posições igualmente espaçadas.",
+          "360 ÷ 9 = 40 graus."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 40,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "simetria-recuperacao-1-3",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:translacao",
+        "prompt": "Um desenho move-se 8 unidades para a direita. Um ponto que tinha x = −5 passa a ter qual x?",
+        "explanation": "−5 + 8 = 3.",
+        "hints": [
+          "Uma translação soma o mesmo deslocamento a cada ponto.",
+          "Movimento para a esquerda subtrai da coordenada horizontal.",
+          "−5 + 8 = 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "simetria-recuperacao-2",
+    "version": 1,
+    "title": "Simetria e transformações: novo encontro 2",
+    "skillId": "simetria",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "simetria-recuperacao-2-1",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:reflexao-em-malha",
+        "prompt": "Um ponto e seu reflexo em um espelho vertical têm coordenadas x iguais a −4 e 10. Em qual x está o espelho?",
+        "explanation": "O espelho fica no ponto médio: (−4 + 10)/2 = 3.",
+        "hints": [
+          "Uma reflexão coloca o ponto à mesma distância do outro lado do espelho.",
+          "A coordenada do espelho é a média das coordenadas horizontais do ponto e do reflexo.",
+          "O espelho fica no ponto médio: (−4 + 10)/2 = 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "simetria-recuperacao-2-2",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:rotacao",
+        "prompt": "Uma peça dá três quartos de volta. Quantos graus ela gira?",
+        "explanation": "3 × 90 = 270 graus.",
+        "hints": [
+          "Uma volta completa tem 360 graus.",
+          "Divida 360 graus em quatro partes e tome três delas.",
+          "3 × 90 = 270 graus."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 270,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "simetria-recuperacao-2-3",
+        "skillId": "simetria",
+        "familyId": "simetria:learn:translacao",
+        "prompt": "Um ponto sai de x = 12 e chega a x = 5 por translação horizontal. Quantas unidades se moveu para a esquerda?",
+        "explanation": "12 − 5 = 7 unidades.",
+        "hints": [
+          "Uma translação soma o mesmo deslocamento a cada ponto.",
+          "Movimento para a esquerda subtrai da coordenada horizontal.",
+          "12 − 5 = 7 unidades."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-2",
+  "title": "Escolhas e organização",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nSeparar o que já se tem, o que faz falta e o que só cria pressa numa escolha de compra, e rever o plano quando a situação muda.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar o que entrou e o que saiu num período, calcular o saldo e deixar no plano o que ainda não foi pago.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Dedé separou o que a turma já tem, o que falta hoje e o que só cria pressa. Toque numa peça e depois no espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada pista ao que falta, ao que já temos ou ao que cria pressa.",
+                "hints": [
+                  "Separe a frase do anúncio dos dois materiais.",
+                  "Pense no que a exposição ainda precisa hoje."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "depois": "A escola doou a cartolina. O que fazer antes de gastar?",
+                  "titulo": "A feira da escola",
+                  "consulta": "Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Faz falta hoje", "Já temos", "Cria pressão"],
+                    "itens": ["Última hora!", "Cartolina", "Lápis"]
+                  },
+                  "respostas": ["Rever o que falta", "Comprar porque há oferta"],
+                  "leituras": [
+                    "Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora. Espaços. Faz falta hoje, Já temos, Cria pressão. Peças. Última hora!, Cartolina, Lápis.",
+                    "Rever o que falta ou Comprar porque há oferta."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "ajuste": "Releia o quadro: o que falta, o que a turma já tem e o que vem do anúncio?",
+                  "tente": "Verifique o material disponível antes de escolher outra compra.",
+                  "explanation": "O plano mudou porque chegou o material necessário. O fim da promoção não cria uma necessidade."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Debinha anotou o que entrou e o que saiu. O passeio ainda não pago ficou só no plano. Toque num lançamento para incluir ou retirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque apenas o que a equipe já pagou nesta semana.",
+                "hints": [
+                  "A entrada já está no saldo inicial.",
+                  "Veja para onde vão os quatro reais do recibo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "depois": "O transporte ficou R$ 4 mais barato. Qual é o saldo agora?",
+                  "titulo": "Caixa da semana",
+                  "consulta": "Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 8000,
+                    "itens": ["Materiais", "Lanche futuro", "Transporte"],
+                    "valores": [-3200, -1400, -2400]
+                  },
+                  "respostas": ["R$ 20", "R$ 28", "R$ 24"],
+                  "leituras": [
+                    "Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana. Começo com 80 reais. Materiais, menos 32 reais. Lanche futuro, menos 14 reais. Transporte, menos 24 reais.",
+                    "R$ 20 ou R$ 28 ou R$ 24."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "inicio": [[0, 2]],
+                  "fim": 1,
+                  "ajuste": "Pergunte de cada despesa: já foi paga nesta semana?",
+                  "tente": "Um gasto menor deixa mais dinheiro no caixa. Parta do saldo que você montou.",
+                  "explanation": "As despesas caíram de cinquenta e seis para cinquenta e dois reais. O saldo passou de vinte e quatro para vinte e oito."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que importa nesta escolha?",
+      "objective": "Separar o que já se tem, o que faz falta e o que só cria pressa numa escolha de compra, e rever o plano quando a situação muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Entradas, saídas e saldo",
+      "objective": "Organizar o que entrou e o que saiu num período, calcular o saldo e deixar no plano o que ainda não foi pago.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Diferencie prioridade e publicidade e revise o orçamento de um período.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

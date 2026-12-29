@@ -41,6 +41,17 @@ export interface StudioPintaDrawingSummary {
   regionalWorld?: true
   /** Optional, explicitly requested facts for selecting a portable Python image. */
   imageSelection?: PintaImageSelectionSummary
+  /**
+   * Os números do cartão (16/12/2026, janelas por faixa), quando o host os traz: quadros e
+   * tamanho do quadro do personagem, tamanho do cenário, peças do conjunto, colunas × linhas do
+   * mapa. Host antigo não manda: o cartão só não mostra.
+   */
+  frames?: number
+  width?: number
+  height?: number
+  tiles?: number
+  cols?: number
+  rows?: number
 }
 
 export interface StudioPintaImagePreview {
@@ -145,6 +156,12 @@ export interface StudioPintaLibraryAdapter {
       image?: { recipe: PintaImageRecipe; limits: PintaImageTargetLimits }
     },
   ): Promise<StudioPintaImportResult>
+  /**
+   * Abre o Pinta para a criança desenhar um novo (16/12/2026, a gaveta "Trazer do Pinta" da Cena
+   * Viva). Opcional: sem ele, a gaveta não mostra o "Desenhar um novo". O host decide onde abre
+   * (o Kids abre o `/pinta` numa aba nova); a gaveta relê a galeria quando a janela volta ao foco.
+   */
+  openEditor?(): void
 }
 
 const StudioPintaLibraryContext = createContext<StudioPintaLibraryAdapter | null>(null)

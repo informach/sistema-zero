@@ -1,0 +1,236 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-11",
+  "title": "Dados e autoria",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Só o que a pergunta pede\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pode usar?\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p02\n\nDemonstração dentro da plataforma. Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada. Olhe o nome do arquivo antes de anexar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Um relatório seguro",
+              "rever": "Olhe o nome do arquivo antes de anexar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada.",
+                "hints": ["Olhe o nome do arquivo antes de anexar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "ct-0-11-1",
+                  "band": "construtor",
+                  "title": "Um relatório seguro",
+                  "goal": "Anexe Total de aves e mande um recado de treino à equipe. A lista com os nomes das pessoas fica guardada.",
+                  "help": "Olhe o nome do arquivo antes de anexar.",
+                  "apps": ["Mensagens", "Arquivos", "Planilha", "Texto"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [
+                    {
+                      "id": "publico",
+                      "name": "Total de aves",
+                      "body": "Hoje: 12 garças e 5 tucanos.",
+                      "folder": "pc",
+                      "kind": "texto"
+                    },
+                    {
+                      "id": "privado",
+                      "name": "Lista particular",
+                      "body": "Nomes, endereços e telefones das famílias.",
+                      "folder": "pc",
+                      "kind": "texto"
+                    }
+                  ],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Onde guardar os dados da equipe?",
+                      "choices": ["Pasta pública", "Pasta restrita"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Escolher o anexo",
+                      "app": "Mensagens",
+                      "say": "Em Mensagens, escolha Total de aves como anexo.",
+                      "tip": "Os arquivos para anexar aparecem ao lado do recado.",
+                      "done": [
+                        {
+                          "key": "anexoDe",
+                          "is": "publico"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Escrever e enviar",
+                      "app": "Mensagens",
+                      "say": "Escreva um recado curto que diga o que vai no anexo. Depois, envie.",
+                      "tip": "Uma frase basta. Exemplo: “Segue o total de aves de hoje.”",
+                      "done": [
+                        {
+                          "key": "enviadoDe",
+                          "is": "publico"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "O total já foi. Falta decidir onde fica a lista com os nomes. Responda embaixo.",
+                      "tip": "Pense em quem precisa ver os nomes das pessoas.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "mail": {
+                    "to": "Equipe da reserva"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "ct-0-11-1",
+                  "rules": [
+                    {
+                      "key": "enviadoDe",
+                      "accept": ["publico"],
+                      "hint": "Falta enviar o recado com Total de aves no anexo.",
+                      "when": [
+                        {
+                          "is": "privado",
+                          "say": "Essa lista tem dados das famílias. Troque o anexo e envie de novo."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Pasta restrita"],
+                      "hint": "Quem realmente precisa ver as fichas?",
+                      "when": [
+                        {
+                          "is": "Pasta pública",
+                          "say": "Numa pasta pública, qualquer pessoa abre os nomes e endereços."
+                        }
+                      ]
+                    }
+                  ],
+                  "example": [
+                    ["anexo", "publico"],
+                    ["enviar", "Segue o total de aves de hoje."],
+                    ["campo:fim", "Pasta restrita"]
+                  ],
+                  "explanation": "O total fala das aves. Os nomes das pessoas ficam numa pasta que só a equipe abre."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Estar disponível não é ter permissão: quem fez decide, como nas imagens do tucano da Debinha. Use o que foi autorizado e mostre quem fez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha um som permitido e assine com a autoria certa.",
+                "hints": [
+                  "Há dois arquivos autorizados.",
+                  "Confira se quem aparece no crédito fez o som escolhido."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "credito",
+                  "historia": "Para o cartaz do tucano, a Debinha encontrou três imagens. Uma é uma foto que ela achou numa página, sem dizer de quem é. Outra é uma foto que o tio dela tirou na viagem e deixou usar, desde que apareça o nome dele. E a terceira é um desenho que a própria Debinha fez. “Se está na internet, pode usar, né?” Não é bem assim, Zappy: estar disponível não é a mesma coisa que ter permissão: toda foto e todo desenho têm alguém que fez, e é essa pessoa que decide. Então, qual das três imagens a Debinha não deve usar? Aponte. A foto sem dono conhecido, porque ninguém autorizou. E se ela escolher a foto do tio, o que precisa aparecer embaixo da imagem no cartaz? Agora é a sua vez: em Mensagens, envie só o total de aves, sem os nomes. Depois, escolha um som e dê o crédito.",
+                  "titulo": "Pode usar?",
+                  "quadro": "Licenças simuladas para a apresentação da turma.",
+                  "grupos": [
+                    {
+                      "nome": "Som",
+                      "opcoes": ["Folhas da turma", "Música da Lia", "Áudio sem licença"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Som da Lia", "Som da turma", "Sem crédito"]
+                    }
+                  ],
+                  "exemplo": [2, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "credito",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "Não sabemos se esse arquivo pode ser usado. Procure uma autorização.",
+                  "tente": "Esse som pode ser usado. Agora o crédito: o nome é de quem fez esse som?",
+                  "explanation": "A obra escolhida tem autorização e a apresentação identifica a autoria."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Só o que a pergunta pede",
+      "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pode usar?",
+      "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

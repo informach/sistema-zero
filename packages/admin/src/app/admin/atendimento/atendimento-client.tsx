@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@sistemazero/ui/card'
 import { ExternalLink, RefreshCw } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
+import { CaixaTabs } from '@/components/admin/section-tabs'
 import { type ApiError, apiGet } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import {
@@ -158,6 +159,7 @@ export function AtendimentoClient({ appUrl }: { appUrl: string | null }) {
           </div>
         }
       />
+      <CaixaTabs />
 
       {!openHref ? (
         <p className="rounded-lg border border-border bg-muted/40 p-3 text-muted-foreground text-sm">

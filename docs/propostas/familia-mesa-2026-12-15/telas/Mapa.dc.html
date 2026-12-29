@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa da navegação, antes e depois</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:700}
+.hd{border-radius:14px;padding:12px 14px;color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px}
+.kids{display:flex;flex-direction:column;gap:8px;margin-left:16px;padding-left:14px;border-left:2px solid var(--line-2)}
+.prob{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.pn{width:26px;height:26px;border-radius:50%;background:var(--erro);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.navs{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;background:var(--paper);padding:64px 72px 72px;display:flex;flex-direction:column;gap:36px">
+  <div class="col" style="gap:12px;max-width:920px">
+    <span class="kicker">Navegação · antes e depois</span>
+    <h1 style="font-size:48px">Um lugar para cada coisa</h1>
+    <p class="muted" style="font-size:18px">Hoje a mesma coisa mora em dois ou três lugares, e coisas importantes ficam escondidas no menu do perfil. A proposta mantém os cinco destinos decididos e junta o que estava espalhado.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:420px minmax(0,1fr);gap:40px;align-items:start">
+    <section class="col" style="gap:20px" aria-labelledby="hoje">
+      <h2 id="hoje">Hoje</h2>
+      <div class="card col" style="gap:10px">
+        <span class="kicker">Menu do computador</span>
+        <div class="navs"><span class="box">Início</span><span class="box">Minha família</span><span class="box">Aprender</span><span class="box">Criar</span><span class="box">Comunidade</span></div>
+        <div class="navs"><span class="box muted">Recados</span><span class="box muted">Ajuda</span><span class="box muted">Conta</span></div>
+        <span class="kicker" style="margin-top:6px">Escondido no menu do perfil</span>
+        <div class="navs"><span class="box">Seu progresso</span><span class="box">Oficinas ao vivo</span><span class="box">Meus certificados</span><span class="box">Arquipélago</span><span class="box">Meu avatar 3D</span><span class="box">Meu espaço 3D</span><span class="box">Compras e assinatura</span></div>
+        <span class="kicker" style="margin-top:6px">Celular</span>
+        <div class="navs"><span class="box">Início</span><span class="box">Família</span><span class="box">Aprender</span><span class="box">Criar</span><span class="box">Mais</span></div>
+      </div>
+      <div class="card col" style="gap:14px">
+        <h3>Em dobro ou escondido</h3>
+        <div class="prob"><span class="pn">1</span><p class="small"><b>Recados</b> em dois lugares: os seus em Recados, os das crianças em Minha família.</p></div>
+        <div class="prob"><span class="pn">2</span><p class="small"><b>Oficinas ao vivo</b> em três: no menu do perfil, em Aprender e em Minha família.</p></div>
+        <div class="prob"><span class="pn">3</span><p class="small"><b>Certificados</b> em dois: em Aprender e no menu do perfil.</p></div>
+        <div class="prob"><span class="pn">4</span><p class="small"><b>Ranking</b> em três: na Comunidade, em Seu progresso e em Mais.</p></div>
+        <div class="prob"><span class="pn">5</span><p class="small"><b>Seu progresso</b> fica no menu do perfil, mas acende o item Criar.</p></div>
+        <div class="prob"><span class="pn">6</span><p class="small"><b>Página da criança com sete abas</b>: Progresso, Escola, Aparelhos, Limites, Autorizações, No jogo e Perfil. Algumas somem conforme a permissão.</p></div>
+        <div class="prob"><span class="pn">7</span><p class="small"><b>Comunidade fora das abas do celular</b>. No computador ela é destino principal.</p></div>
+        <div class="prob"><span class="pn">8</span><p class="small"><b>Dois cadastros de criança</b>: “Adicionar filho(a)” e “Adicionar pela família”, com palavras e passos diferentes.</p></div>
+      </div>
+    </section>
+
+    <section class="col" style="gap:20px" aria-labelledby="prop">
+      <h2 id="prop">Proposta</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start">
+        <div class="col" style="gap:8px">
+          <div class="hd" style="background:var(--navy)">Início</div>
+          <div class="kids"><span class="box">Precisa de você</span><span class="box">Continue de onde parou</span><span class="box">A semana das crianças</span><span class="box">Para você</span></div>
+        </div>
+        <div class="col" style="gap:8px">
+          <div class="hd" style="background:var(--familia)">Minha família</div>
+          <div class="kids">
+            <span class="box" style="background:var(--familia-50);border-color:transparent">Cada criança</span>
+            <div class="kids" style="margin-left:6px"><span class="box">Semana</span><span class="box">Limites e aparelhos</span><span class="box">Autorizações</span><span class="box">Perfil</span></div>
+            <span class="box">Adultos da casa</span><span class="box">Fazer junto</span><span class="box">Nova criança</span><span class="box">Exclusões marcadas</span>
+          </div>
+        </div>
+        <div class="col" style="gap:8px">
+          <div class="hd" style="background:var(--aprender)">Aprender</div>
+          <div class="kids"><span class="box">Cursos e trilhas</span><span class="box">Bibliotecas</span><span class="box" style="background:var(--aprender-50);border-color:transparent">Oficinas ao vivo</span><span class="box" style="background:var(--aprender-50);border-color:transparent">Certificados</span><span class="box" style="background:var(--aprender-50);border-color:transparent">Seu percurso</span></div>
+        </div>
+        <div class="col" style="gap:8px">
+          <div class="hd" style="background:var(--criar)">Criar</div>
+          <div class="kids"><span class="box">Ferramentas</span><span class="box">Meus experimentos</span><span class="box">Mural da família</span><span class="box">Avatar e espaço 3D</span><span class="box">Arquipélago, quando liberado</span></div>
+        </div>
+        <div class="col" style="gap:8px">
+          <div class="hd" style="background:var(--comunidade)">Comunidade</div>
+          <div class="kids"><span class="box">Conversas</span><span class="box">Mural</span><span class="box">Tema do mês</span><span class="box muted">Ranking, se quiser entrar</span></div>
+        </div>
+        <div class="col" style="gap:8px">
+          <div class="hd" style="background:var(--navy)">Recados</div>
+          <div class="kids"><span class="box" style="background:var(--conta-50);border-color:transparent">Todos, com filtro por pessoa</span><div class="navs" style="gap:6px"><span class="tag t-nv">Mariana</span><span class="tag" style="background:color-mix(in oklab,var(--explorador) 14%,white);color:var(--explorador)">Theo</span><span class="tag" style="background:color-mix(in oklab,var(--inventor) 14%,white);color:var(--inventor)">Sofia</span></div></div>
+        </div>
+        <div class="col" style="gap:8px">
+          <div class="hd" style="background:var(--navy)">Conta</div>
+          <div class="kids"><span class="box">Dados</span><span class="box">Como prefiro usar</span><span class="box">Compras e assinatura</span><span class="box">Indicações</span></div>
+        </div>
+        <div class="col" style="gap:8px">
+          <div class="hd" style="background:var(--navy)">Ajuda</div>
+          <div class="kids"><span class="box">Busca e passo a passo</span><span class="box">Falar com a equipe</span></div>
+        </div>
+      </div>
+      <p class="small muted">Em tom claro: o que mudou de lugar. Oficinas, Certificados e Seu percurso entram em Aprender. Os recados das crianças entram em Recados. A página da criança fica com quatro abas.</p>
+
+      <div class="card col" style="gap:16px">
+        <h3>Menus</h3>
+        <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center">
+          <span class="kicker">Computador</span>
+          <div class="navs"><span class="box" style="background:var(--navy);color:#fff;border-color:var(--navy)">Início</span><span class="box">Minha família</span><span class="box">Aprender</span><span class="box">Criar</span><span class="box">Comunidade</span><span class="box" style="background:var(--paper-2)">Theo · Sofia</span><span class="box muted">Recados · Ajuda · Conta</span></div>
+          <span class="kicker">Celular, abas</span>
+          <div class="navs"><span class="box" style="background:var(--navy);color:#fff;border-color:var(--navy)">Início</span><span class="box">Família</span><span class="box">Aprender</span><span class="box">Criar</span><span class="box" style="background:var(--comunidade-50);border-color:transparent;color:var(--comunidade)">Comunidade</span></div>
+          <span class="kicker">Celular, topo</span>
+          <div class="navs"><span class="box">Recados, com o número de novos</span><span class="box">Foto: Você (Conta, Ajuda, percurso, certificados, oficinas, sair)</span></div>
+          <span class="kicker">Sem criança</span>
+          <div class="navs"><span class="box">Início</span><span class="box">Aprender</span><span class="box">Criar</span><span class="box">Comunidade</span><span class="small muted">Minha família só aparece quando houver um perfil de criança.</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

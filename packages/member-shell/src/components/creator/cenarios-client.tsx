@@ -7,16 +7,21 @@ import type {
   CenariosHost,
   RotaDosCenarios,
 } from '@sistemazero/molda-cenarios/oficina'
-import { ArrowLeft, RefreshCw } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
+import {
+  creationSourceFromServer,
+  creationsCloudFor,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
 import { enderecoDaRota, idDoEndereco as id, rotaDoEndereco } from '../../lib/cenarios-endereco'
 import { criarFonteDeMoldes, criarFonteDeTexturas } from '../../lib/cenarios-moldes'
-import { createCreationsCloud } from '../../lib/creations-cloud'
 import { sessionFetch } from '../../lib/session-fetch'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
+import { FerramentaNaoAbriu } from './nao-abriu'
 
 // O pacote é só de navegador (WebGL, three): entra por `import()` num efeito, como o Molda.
 type Modulo = typeof import('@sistemazero/molda-cenarios/oficina')
@@ -32,7 +37,11 @@ export { enderecoDaRota, rotaDoEndereco } from '../../lib/cenarios-endereco'
 export function CenariosClient({
   viewerId,
   ferramentas,
+  creationSource,
 }: {
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
+
   viewerId: string | null
   /** As faixas de ferramentas da jornada de quem usa; ausente = todas (a equipe). */
   ferramentas?: AcessoAsFerramentas
@@ -63,7 +72,11 @@ export function CenariosClient({
       ...(viewerId ? { pessoaId: viewerId } : {}),
     })
     const cloud = viewerId
-      ? createCreationsCloud({ tool: 'molda', viewerId, maxFormatVersion: 2 })
+      ? creationsCloudFor(creationSourceFromServer(creationSource), {
+          tool: 'molda',
+          viewerId,
+          maxFormatVersion: 2,
+        })
       : null
     if (viewerId && cloud) {
       novo.molda = criarFonteDeMoldes({ perfilId: viewerId, cloud, host: novo })
@@ -71,7 +84,7 @@ export function CenariosClient({
     }
     setConexao({ perfil: viewerId, host: novo })
     return () => cloud?.dispose({ abort: true })
-  }, [mod, viewerId])
+  }, [mod, viewerId, creationSource])
   const host = conexao?.perfil === viewerId ? conexao.host : null
 
   const aoNavegar = useCallback(
@@ -91,20 +104,9 @@ export function CenariosClient({
   return (
     <div className={EMBEDDED_APP_FRAME}>
       {falhou ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar os cenários.</p>
-            <button
-              type="button"
-              onClick={carregar}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <FerramentaNaoAbriu ferramenta="cenarios" tentarDeNovo={carregar} />
       ) : mod === null || host === null ? (
-        <EmbeddedAppLoadingBody label="Carregando os cenários…" />
+        <EmbeddedAppLoadingBody label="Carregando os cenários…" ferramenta="cenarios" />
       ) : (
         // O wrapper dá ao `height: 100%` da oficina uma altura definida.
         <div className="flex min-h-0 flex-1 flex-col">

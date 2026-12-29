@@ -159,15 +159,18 @@ describe('o funil adulto tem a mesma oferta do Kids', () => {
     expect(JSON.stringify(TERMOS_DESAFIO)).toContain(
       'A criança menor de 9 anos usa o Produto junto com o Responsável',
     )
-    expect(DESAFIO_PRIMEIRO_JOGO.legal?.termsVersion).toBe('desafio-2026-11-27')
+    expect(DESAFIO_PRIMEIRO_JOGO.legal?.termsVersion).toBe('desafio-2026-12-23')
     expect(DESAFIO_PRIMEIRO_JOGO.seoDescription).toContain(
       '5 a 17 anos; abaixo de 9, com acompanhante',
     )
     const pagina = JSON.stringify(PAGINA_DESAFIO_9A17)
     expect(pagina).toContain('5 a 17 anos')
     expect(pagina).not.toMatch(/9 a 17|9 aos 17|criar-junto|menores de 9 anos também/)
-    expect(PAGINA_DESAFIO_9A17.hero.selo).toContain('Habilidades cognitivas para a vida')
-    expect(PAGINA_DESAFIO_9A17.treina.texto).toContain('funções executivas')
+    expect(PAGINA_DESAFIO_9A17.hero.selo).toContain('Aprender a pensar criando jogos')
+    expect(PAGINA_DESAFIO_9A17.treina.texto).toContain('jeito de pensar')
+    // Promessa de 28/11/2026: praticar e aprender a pensar, nunca treino nem "funções executivas".
+    // (`treina` é só o nome interno da seção, por isso o guarda olha as palavras inteiras.)
+    expect(pagina).not.toMatch(/cognitiv|funções executivas|treinamento|treinar|treino/i)
     expect(pagina).toContain('causa e consequência')
     // Os botões convidam, sem preço: o preço fica ao lado e no pagamento.
     expect(PAGINA_DESAFIO_9A17.cta).toBe('Quero ajudar meu filho')

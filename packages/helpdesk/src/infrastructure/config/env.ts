@@ -88,12 +88,9 @@ const EnvSchema = z
       .positive()
       .default(5 * 60_000),
 
-    // ── IA via OpenRouter — fail-soft: ausente → tickets sem IA (ai_status
-    // `skipped`), tudo mais funciona ─────────────────────────────────────────────
-    OPENROUTER_API_KEY: z.string().optional(),
-    OPENROUTER_HELPDESK_MODEL: z.string().optional(),
-    OPENROUTER_MODEL: z.string().optional(),
-    OPENROUTER_REFERER: z.string().url().optional(),
+    // ── IA pelo serviço de IA (@sistemazero/ai), via GATEWAY_URL + HELPDESK_HMAC_SECRET —
+    // fail-soft: sem eles → tickets sem IA (ai_status `skipped`), tudo mais funciona. Fornecedor,
+    // modelo (AI_MODEL_HELPDESK lá) e chaves ficam no serviço de IA e na página IA do Admin.
     AI_WORKER_INTERVAL_MS: z.coerce.number().int().positive().default(15_000),
     AI_MAX_ATTEMPTS: z.coerce.number().int().positive().default(3),
     AI_TIMEOUT_MS: z.coerce.number().int().positive().default(60_000),
@@ -106,6 +103,10 @@ const EnvSchema = z
     // ── Aviso por e-mail da resposta do PORTAL (outbox → gateway → messaging,
     // consumer HMAC `helpdesk`). Produção exige o grupo completo; em dev sem
     // transporte o job continua persistido.
+    // Exclusão definitiva do perfil da criança: o par lê o propósito no Auth (S2S direto). Sem os
+    // dois, a rota do par não existe.
+    AUTH_BASE_URL: z.string().url().optional(),
+    AUTH_INTERNAL_TOKEN: z.string().min(16).optional(),
     GATEWAY_URL: z.string().url().optional(),
     // MESMO valor do HELPDESK_HMAC_SECRET do gateway do mesmo ambiente.
     HELPDESK_HMAC_SECRET: z.string().min(16).optional(),
@@ -201,14 +202,9 @@ export function gmailConfig(env: Env): {
 }
 
 /** Config da IA ou null (feature desligada — tickets seguem sem IA). */
-export function aiConfig(env: Env): {
-  apiKey: string
-  model: string
-  referer: string | null
-} | null {
-  const model = env.OPENROUTER_HELPDESK_MODEL ?? env.OPENROUTER_MODEL
-  if (!env.OPENROUTER_API_KEY || !model) return null
-  return { apiKey: env.OPENROUTER_API_KEY, model, referer: env.OPENROUTER_REFERER ?? null }
+export function aiConfig(env: Env): { gatewayUrl: string; hmacSecret: string } | null {
+  if (!env.GATEWAY_URL || !env.HELPDESK_HMAC_SECRET) return null
+  return { gatewayUrl: env.GATEWAY_URL, hmacSecret: env.HELPDESK_HMAC_SECRET }
 }
 
 /**

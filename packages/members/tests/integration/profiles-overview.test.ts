@@ -37,6 +37,7 @@ describe('admin profiles-overview — enriquecimento da listagem de crianças', 
       {
         id: randomUUID(),
         userId: PROFILE_A,
+        subjectKind: 'learner_profile' as const,
         accountId: ACCOUNT,
         blockId: randomUUID(),
         lessonId: lessonIds[0] as string,
@@ -47,6 +48,7 @@ describe('admin profiles-overview — enriquecimento da listagem de crianças', 
       {
         id: randomUUID(),
         userId: PROFILE_A,
+        subjectKind: 'learner_profile' as const,
         accountId: ACCOUNT,
         blockId: randomUUID(),
         lessonId: lessonIds[0] as string,
@@ -66,13 +68,14 @@ describe('admin profiles-overview — enriquecimento da listagem de crianças', 
     expect(a.xp).toBeGreaterThan(0)
     expect(a.streakCurrent).toBe(1)
     expect(a.lastActivityDate).toBe('2026-06-02')
-    expect(a.levelSlug).toBe('noob')
+    // Lote FK: a faixa do retrato no lugar do posto (o fake sem entrada não tem retrato).
+    expect(a.ageBand).toBeNull()
     expect(a.pendingSubmissions).toBe(1)
-    // B nunca pontuou: zeros/noob — mas VOLTA no array (régua das rotas em lote).
+    // B nunca pontuou: zeros, sem faixa — mas VOLTA no array (régua das rotas em lote).
     expect(b).toEqual({
       profileId: PROFILE_B,
       xp: 0,
-      levelSlug: 'noob',
+      ageBand: null,
       streakCurrent: 0,
       lastActivityDate: null,
       pendingSubmissions: 0,
@@ -94,6 +97,7 @@ describe('admin profiles-overview — enriquecimento da listagem de crianças', 
       studioSubmissions.submissions.push({
         id: randomUUID(),
         userId: PROFILE_A,
+        subjectKind: 'learner_profile' as const,
         accountId: ACCOUNT,
         blockId: randomUUID(),
         lessonId: course.lessonIds[0] as string,

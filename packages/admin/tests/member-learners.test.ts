@@ -28,9 +28,15 @@ describe('a conta aprende como responsável na comunidade Kids', () => {
     const adult = memberLearners('account', 'adult', [])[0]
     const child = memberLearners('account', 'kids', [{ id: 'child', name: 'Ana' }])[1]
     if (!parents || !adult || !child) throw new Error('Aprendizes ausentes')
-    expect(memberHistoryQuery(parents)).toBe('?audience=kids&learner=parents')
-    expect(memberHistoryQuery(adult)).toBe('?audience=adult&learner=child')
-    expect(memberHistoryQuery(child)).toBe('?audience=kids&learner=child')
+    expect(memberHistoryQuery(parents)).toBe(
+      '?subjectKind=adult_account&audience=kids&learner=parents',
+    )
+    expect(memberHistoryQuery(adult)).toBe(
+      '?subjectKind=adult_account&audience=adult&learner=child',
+    )
+    expect(memberHistoryQuery(child)).toBe(
+      '?subjectKind=learner_profile&audience=kids&learner=child',
+    )
     expect(memberActivityScope(parents)).toContain('Histórico geral da conta')
     expect(memberActivityScope(adult)).toContain('cursos para pais')
     expect(memberActivityScope(child)).toBeNull()

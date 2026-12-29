@@ -1,4 +1,16 @@
-import { validatePredictionQuiz } from '@sistemazero/core/learning'
+import {
+  CENA_VIVA_PREDICTION_SCENE,
+  CENA_VIVA_PREVISAO_CENARIOS,
+  CENA_VIVA_PREVISAO_COLUNAS,
+  CENA_VIVA_PREVISAO_LINHAS,
+  CENA_VIVA_PREVISAO_MAX_ELENCO,
+  CENA_VIVA_PREVISAO_MAX_ESTRELAS,
+  CENA_VIVA_PREVISAO_PERSONAGENS,
+  copiaDoPalcoDaPrevisao,
+  JEITO_PREDICTION_SCENE_IDS,
+  validatePredictionQuiz,
+} from '@sistemazero/core/learning'
+import { isSkillList, SKILL_IDS, SKILL_LIST_ISSUE } from '@sistemazero/core/skills'
 import type { BlockCatalogEntry } from '@sistemazero/studio'
 import { z } from 'zod'
 import type { QuizQuestion } from '@/lib/types'
@@ -52,11 +64,66 @@ const QuizQuestionImportSchema = z
         'simbolos-ordem',
         'simbolos-fora',
         'simbolos-recomeca',
+        'escudo-protege',
+        'escudo-acabou',
+        'escudo-renova',
+        'escudo-sem-guarda',
+        'triplo-juntos',
+        'triplo-leque',
+        'triplo-um',
+        'triplo-grupos',
+        'inimigo-meio',
+        'inimigo-segue',
+        'inimigo-acerta',
+        'inimigo-limpeza',
+        'chefao-um-tiro',
+        'chefao-sem-retirada',
+        'chefao-sem-guarda',
+        'chefao-guarda',
+        'arma-trancada',
+        'arma-plasma',
+        'arma-reinicio',
+        'arma-placar',
+        // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+        ...JEITO_PREDICTION_SCENE_IDS,
+        // ⭐ A Cena Viva (Explorador, 11/12/2026): o palco vem em `predictionStage`.
+        CENA_VIVA_PREDICTION_SCENE,
       ])
+      .optional(),
+    // O palco parado da Cena Viva; a régua inteira é a do core (`validatePredictionQuiz`).
+    predictionStage: z
+      .strictObject({
+        cenario: z.enum(CENA_VIVA_PREVISAO_CENARIOS),
+        elenco: z
+          .array(
+            z.strictObject({
+              quem: z.enum(CENA_VIVA_PREVISAO_PERSONAGENS),
+              coluna: z
+                .number()
+                .int()
+                .min(0)
+                .max(CENA_VIVA_PREVISAO_COLUNAS - 1),
+              linha: z
+                .number()
+                .int()
+                .min(0)
+                .max(CENA_VIVA_PREVISAO_LINHAS - 1),
+            }),
+          )
+          .min(1, 'Ponha ao menos um personagem no palco.')
+          .max(CENA_VIVA_PREVISAO_MAX_ELENCO),
+        estrelas: z.number().int().min(0).max(CENA_VIVA_PREVISAO_MAX_ESTRELAS).optional(),
+        escuro: z.literal(true).optional(),
+      })
       .optional(),
     prompt: nonBlankMarkdown(5_000, 'Informe o enunciado.'),
     choices: z.array(QuizChoiceImportSchema).min(2, 'Adicione ao menos 2 alternativas.'),
     explanation: z.string().max(5_000, 'Use no máximo 5000 caracteres.').optional(),
+    // As habilidades da questão (Mapa de habilidades, lote 5 de Famílias e Escolas).
+    skills: z
+      .array(z.enum(SKILL_IDS, { error: SKILL_LIST_ISSUE }))
+      .refine(isSkillList, SKILL_LIST_ISSUE)
+      .optional(),
   })
   .refine((question) => question.choices.some((choice) => choice.correct), {
     path: ['choices'],
@@ -123,6 +190,7 @@ function humanPath(path: PropertyKey[]): string {
   const parts = [`Pergunta ${path[1] + 1}`]
   if (path[2] === 'prompt') parts.push('enunciado')
   if (path[2] === 'explanation') parts.push('explicação')
+  if (path[2] === 'skills') parts.push('habilidades')
   if (path[2] === 'choices') {
     if (typeof path[3] === 'number') {
       parts.push(`alternativa ${path[3] + 1}`)
@@ -165,11 +233,15 @@ export function parseQuizImport(text: string): ImportParseResult<ImportedQuizVal
       id: crypto.randomUUID(),
       prompt: question.prompt,
       ...(question.predictionScene ? { predictionScene: question.predictionScene } : {}),
+      ...(question.predictionStage
+        ? { predictionStage: copiaDoPalcoDaPrevisao(question.predictionStage) }
+        : {}),
       choices: generatedChoices.map(({ id, label }) => ({ id, label })),
       correctChoiceIds: generatedChoices
         .filter((choice) => choice.correct)
         .map((choice) => choice.id),
       ...(question.explanation?.trim() ? { explanation: question.explanation } : {}),
+      ...(question.skills ? { skills: [...question.skills] } : {}),
     }
   })
 

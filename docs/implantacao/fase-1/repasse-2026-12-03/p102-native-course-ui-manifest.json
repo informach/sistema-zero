@@ -1,0 +1,104 @@
+{
+  "unit": "P1-02 E6/E7 course-detail/lesson-preview/certificate UI; collection integration remains next scoped unit",
+  "fullFiles": [
+    "packages/member-shell/src/components/course-content-preview.tsx",
+    "packages/member-shell/src/components/lesson-content-preview.tsx",
+    "packages/member-shell/src/components/lesson-content-location.tsx",
+    "packages/member-shell/src/components/own-certificates.tsx",
+    "packages/member-shell/src/lib/course-view.ts",
+    "packages/member-shell/src/lib/certificate-state.ts",
+    "packages/member-shell/src/lib/certificate-download.ts",
+    "packages/member-shell/src/components/certificate-block.tsx",
+    "packages/member-shell/src/components/materials-block.tsx",
+    "packages/member-shell/src/components/ebook/ebook-block.tsx",
+    "packages/member-shell/src/components/lesson-ui/course-rating-flow.tsx",
+    "packages/member-shell/src/components/lesson-ui/outline.tsx",
+    "packages/member-shell/src/lib/attachment-download.ts",
+    "packages/member-shell/src/lib/course-outline.ts",
+    "packages/community/src/app/(app)/cursos/[slug]/page.tsx",
+    "packages/community/src/app/(app)/cursos/[slug]/aulas/[lessonId]/page.tsx",
+    "packages/community/src/app/(app)/page.tsx",
+    "packages/community/src/app/(app)/cursos/trilha/[track]/page.tsx",
+    "packages/community/src/app/(app)/certificados/page.tsx",
+    "packages/community/src/components/community/course-rating-flow.tsx",
+    "packages/community/src/components/community/lesson-outline-content.tsx",
+    "packages/community/src/components/community/user-menu.tsx",
+    "packages/community-kids/src/app/(app)/cursos/[slug]/page.tsx",
+    "packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/page.tsx",
+    "packages/community-kids/src/app/pais/cursos/[slug]/page.tsx",
+    "packages/community-kids/src/app/pais/cursos/[slug]/aulas/[lessonId]/page.tsx",
+    "packages/community-kids/src/app/pais/cursos/[slug]/parent-course-view.tsx",
+    "packages/community-kids/src/app/pais/cursos/parent-courses-view.tsx",
+    "packages/community-kids/src/components/kids/user-menu.tsx",
+    "packages/community-kids/src/app/(app)/certificados/page.tsx",
+    "packages/community-kids/src/app/pais/certificados/page.tsx",
+    "packages/member-shell/tests/native-course-presentation.test.ts",
+    "packages/member-shell/tests/native-certificates-ui.test.ts",
+    "packages/member-shell/tests/native-course-client.test.ts",
+    "packages/member-shell/tests/fixtures/native-certificates.fixture.tsx",
+    "packages/community/tests/native-course-pages.test.ts",
+    "packages/community/tests/fixtures/native-course-pages.fixture.tsx",
+    "packages/community-kids/tests/native-course-pages.test.ts",
+    "packages/community-kids/tests/fixtures/native-course-pages.fixture.tsx"
+  ],
+  "partialOnly": [
+    {
+      "file": "packages/member-shell/src/lib/types.ts",
+      "scope": "NativeCourseDetailView/StudyCourseDetailView/CourseContentPreviewView/CourseRatingStateView; optional display-only ratingState in base; CertificateStateView study/preview union. Keep commerce private certificate issuance/list receipt types and other agents changes."
+    },
+    {
+      "file": "packages/member-shell/src/server/clients.ts",
+      "scope": "Only getMyCourse/getMyCourseReadonly return NativeCourseDetailView, getCourseProgress/getCourseRating and related type imports; createMembersClient dependency narrowed to actual three gateway methods. Preserve other E8 and commerce course/certificate/download modifications."
+    },
+    {
+      "file": "packages/member-shell/src/lib/lesson-block-content.ts",
+      "scope": "Only export existing unchanged isCertificateBlock validator for state contract."
+    },
+    {
+      "file": "packages/member-shell/src/server/pensa/context.ts",
+      "scope": "Only metadata lesson link handles preview entry lacking locked; no false study state."
+    },
+    {
+      "file": "packages/member-shell/CLAUDE.md",
+      "scope": "Only appended P1-02 E6/E7 native course/preview/certificates section."
+    },
+    {
+      "file": "packages/community/CLAUDE.md",
+      "scope": "Only appended P1-02 E6/E7 native course/preview/certificates section."
+    },
+    {
+      "file": "packages/community-kids/CLAUDE.md",
+      "scope": "Only appended P1-02 E6/E7 native course/preview/certificates section."
+    }
+  ],
+  "limits": [
+    "No Auth/Members/Hub business, DDL, index, HEAD, git commit/push, remote action or source authorization behavior modified in this UI unit",
+    "Existing GET /members/courses/ListMyCourses collection is not covered/closed by this unit; parent and commerce implementing native union separately",
+    "No local tsc/build/browser/global tests; remote static, image and browser qualification remain gates",
+    "UI tests use explicit transport/session doubles; real source/backend qualification is separate and already reported by producer owners"
+  ],
+  "evidence": [
+    {
+      "file": "D:/sistema-zero-review-fase1-20261129-evidencias/native-course-cert-ui-shell-final.log",
+      "result": "13 tests/51 expectations, 5 files; includes BFF permanent certificate exports and attachment refusal regressions"
+    },
+    {
+      "file": "D:/sistema-zero-review-fase1-20261129-evidencias/native-course-cert-ui-widget-final.log",
+      "result": "8 isolated HappyDOM tests/28 expectations; included by shell wrapper, not additive coverage total"
+    },
+    {
+      "file": "D:/sistema-zero-review-fase1-20261129-evidencias/native-course-cert-ui-adult-final.log",
+      "result": "14 tests/52 expectations, real page orchestration with explicit HTTP/session doubles + outline/level regressions"
+    },
+    {
+      "file": "D:/sistema-zero-review-fase1-20261129-evidencias/native-course-cert-ui-kids-final.log",
+      "result": "33 tests/103 expectations, real child/parent page orchestration with explicit doubles + trail/parent regressions; pre-existing act warnings remain in older parent tests"
+    }
+  ],
+  "nextUnitContract": {
+    "source": "Native course collection backend being implemented by commerce owner",
+    "study": "{viewMode:study,courses:MyCourseView[]}",
+    "content_preview": "{viewMode:content_preview,courses:metadata[]}; no personal progress/access/resume/milestones/rating",
+    "frontendNext": "Migrate listMyCourses/listParentCourses and ALL collection consumers explicitly; no preview-to-empty-study or financial owner inference."
+  }
+}

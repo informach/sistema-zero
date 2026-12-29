@@ -1,0 +1,144 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-03-desenhar-uma-experiencia-que-ensina",
+  "title": "Desenhar uma experiência que ensina",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: O aplicativo que só brilhava\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-caso",
+      "plannedVideo": "Título: Seis quadradinhos, um tapete\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-3-aplicar",
+      "plannedVideo": "Título: Nesta semana: uma experiência com começo, meio e outro caso\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Numa turma de 2º ano, cada criança tem uma balança de pratos e cubinhos iguais. O que pedir antes de deixar mexer?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Que monte livremente e descubra sozinha como a balança funciona</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Que escute a explicação de como a balança funciona antes de tocar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Que cada uma diga quantos cubinhos acha que equilibram a peça</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A investigação muda uma coisa por vez e compara com o que a criança esperava.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Numa turma de 2º ano, cada criança tem uma balança de pratos e cubinhos iguais. O que pedir antes de deixar mexer?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Que monte livremente e descubra sozinha como a balança funciona"
+            },
+            {
+              "id": "b",
+              "label": "Que escute a explicação de como a balança funciona antes de tocar"
+            },
+            {
+              "id": "c",
+              "label": "Que cada uma diga quantos cubinhos acha que equilibram a peça"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "A previsão dita antes de mexer dá algo para confrontar com o que a balança mostra."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Depois da investigação com a balança, como saber se a ideia passou para um caso novo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Mostrar o desenho de outra peça e pedir a previsão, sem cubinhos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Repetir a mesma peça com cubinhos de outra cor</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir que contem quantas vezes a balança ficou equilibrada na aula</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O caso novo mantém a relação e tira uma parte do apoio.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Depois da investigação com a balança, como saber se a ideia passou para um caso novo?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Mostrar o desenho de outra peça e pedir a previsão, sem cubinhos"
+            },
+            {
+              "id": "b",
+              "label": "Repetir a mesma peça com cubinhos de outra cor"
+            },
+            {
+              "id": "c",
+              "label": "Pedir que contem quantas vezes a balança ficou equilibrada na aula"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Sem os cubinhos e com outra peça, a criança precisa usar a relação que descobriu, e não repetir o que viu."
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O aplicativo que só brilhava",
+      "objective": "Desenhar uma experiência a partir da pergunta matemática: o que a turma prevê, o que muda (uma coisa por vez), o que observa, como guarda o que já fez, o que explica e qual caso novo vem depois, com menos apoio.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Seis quadradinhos, um tapete",
+      "objective": "Desenhar uma experiência a partir da pergunta matemática: o que a turma prevê, o que muda (uma coisa por vez), o que observa, como guarda o que já fez, o que explica e qual caso novo vem depois, com menos apoio.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Nesta semana: uma experiência com começo, meio e outro caso",
+      "objective": "Desenhar uma experiência a partir da pergunta matemática: o que a turma prevê, o que muda (uma coisa por vez), o que observa, como guarda o que já fez, o que explica e qual caso novo vem depois, com menos apoio.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a evidência de aprendizagem e justificar a próxima decisão didática.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+      }
+    }
+  ]
+}

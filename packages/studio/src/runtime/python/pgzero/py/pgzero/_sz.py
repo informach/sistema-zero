@@ -24,6 +24,15 @@ from ._colors import COLORS
 
 _transport = None
 _mission_checkpoint = None
+# The mission observer reads the actors drawn in each frame (a multiplayer checkpoint does not).
+_observe_actors = False
+# Multiplayer (protected execution): the owner's guards for the child's real Actors. They are
+# installed by the runtime before the program and are a didactic lock, not a security boundary:
+# the confirmed pose is written again before the next callbacks anyway.
+_native_motion_guard = None
+_native_draw_guard = None
+# The engine itself moving a bound Actor (a new image keeps the confirmed pose).
+_native_internal = 0
 _decoder = None
 _root = '.'
 
@@ -83,17 +92,29 @@ class PgzeroRendererError(RuntimeError):
     """The browser could not show a frame (an image it cannot open, for example)."""
 
 
-def configure(transport, decoder, root, *, checkpoint=None):
+def configure(transport, decoder, root, *, checkpoint=None, mission=None, native=None):
     """Called once by the runtime before the learner program runs.
 
     ``transport(header, payload)`` returns ``(text, pixels)``: the browser's reply and, for a
-    pixel request, the RGBA bytes (otherwise None).
+    pixel request, the RGBA bytes (otherwise None). ``mission`` says whether the checkpoint also
+    observes the drawn actors (by default, whenever there is a checkpoint). ``native`` is the
+    multiplayer owner of the child's real Actors (``guard_local_motion`` and ``suppresses_draw``).
     """
-    global _transport, _decoder, _root, _mission_checkpoint
+    global _transport, _decoder, _root, _mission_checkpoint, _observe_actors
+    global _native_motion_guard, _native_draw_guard
     _transport = transport
     _decoder = decoder
     _root = root
     _mission_checkpoint = checkpoint
+    _observe_actors = checkpoint is not None if mission is None else bool(mission)
+    if native is None:
+        _native_motion_guard = _native_draw_guard = None
+    else:
+        if checkpoint is None or not callable(native.guard_local_motion) or \
+                not callable(native.suppresses_draw):
+            raise RuntimeError('O motor não recebeu o dono das referências desta partida.')
+        _native_motion_guard = native.guard_local_motion
+        _native_draw_guard = native.suppresses_draw
 
 
 def project_path(path):
@@ -1075,7 +1096,7 @@ def _send(width, height, title, extra=None, *, actors=None, cursor=None):
         'audio': frame.audio,
         'watch': bool(_waiting),
         'actors': (list(frame.actors.values()) if actors is None else actors)
-        if _mission_checkpoint is not None and not keep else [],
+        if _observe_actors and not keep else [],
         **(extra or {}),
     }
     if cursor is not None:

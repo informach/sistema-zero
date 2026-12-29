@@ -3,6 +3,7 @@ import { createCanvas } from '@napi-rs/canvas'
 import { PintaSceneSchema } from '@sistemazero/core/studio/pinta-scene'
 import { sceneObjects, sceneSolidAt } from '@sistemazero/core/studio/pinta-scene-runtime'
 import { createTilemapAsset, createTilesetAsset } from '../core/project'
+import { CELL_FLIP_H, makeCell } from '../tiles/cell'
 import { updateMapObject } from '../tiles/mapObjects'
 import { createMapSet, detachMapSet, placeMapSet } from '../tiles/sets'
 import { addObjectLayer } from '../tiles/tilemapOps'
@@ -326,4 +327,51 @@ it('o contrato recusa referências quebradas, colisão fora da folha e proprieda
       ],
     }).success,
   ).toBe(false)
+})
+
+it('mantém escala e posição entre lotes e só transforma a peça espelhada', () => {
+  const scene = PintaSceneSchema.parse({
+    version: 1,
+    id: 'map',
+    name: 'map',
+    tileSize: 16,
+    cols: 8,
+    rows: 129,
+    tilesets: [
+      { id: 'ts', name: 'ts', image: 'tiles', columns: 1, count: 1, solid: [], platform: [] },
+    ],
+    layers: [
+      {
+        id: 'layer',
+        name: 'layer',
+        kind: 'tiles',
+        visible: true,
+        tilesetId: 'ts',
+        cells: [0, ...Array(1023).fill(-1), 0, makeCell(0, CELL_FLIP_H), 0, -1, -1, -1, -1, -1],
+      },
+    ],
+  })
+  const sheet = createCanvas(16, 16)
+  const paint = sheet.getContext('2d')
+  paint.fillStyle = 'red'
+  paint.fillRect(0, 0, 8, 16)
+  const ctx = createCanvas(64, 129 * 8).getContext('2d')
+  ctx.scale(0.5, 0.5)
+  let saves = 0
+  const save = ctx.save.bind(ctx)
+  ctx.save = () => {
+    saves++
+    save()
+  }
+  drawScene(
+    ctx as unknown as CanvasRenderingContext2D,
+    scene,
+    new Map([['ts', sheet as unknown as CanvasImageSource]]),
+    'back',
+  )
+  expect(saves).toBe(2)
+  expect(ctx.getImageData(1, 1, 1, 1).data[3]).toBe(255)
+  expect(
+    [1, 5, 9, 13, 17, 21, 25, 29].map((x) => ctx.getImageData(x, 128 * 8 + 1, 1, 1).data[3]),
+  ).toEqual([255, 0, 0, 255, 255, 0, 0, 0])
 })

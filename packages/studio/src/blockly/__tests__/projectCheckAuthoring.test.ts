@@ -1011,3 +1011,97 @@ describe('objetivos que rodam o jogo (etapa 3, 18/10/2026)', () => {
     })
   })
 })
+
+describe('objetivos embaixo dos chapéus de extensão (Cena Viva)', () => {
+  const cena = { kind: 'studio', initialProject: { installedExtensions: [{ id: 'cena-viva' }] } }
+  const andar = { type: 'usesBlock', blockType: 'sz_cv_andar' } as const
+
+  test('um comando embaixo de um "Quando" vale para o objetivo sem área', () => {
+    const authoring = projectCheckAuthoring(cena)
+    expect(authoring.issues(andar)).toEqual([])
+    expect(authoring.issues({ ...andar, withinBlock: 'sz_cv_repetir' })).toEqual([])
+    expect(
+      authoring.issues({ type: 'usesBlock', blockType: 'sz_cv_andar', beforeBlock: 'sz_cv_pular' }),
+    ).toEqual([])
+    // O próprio chapéu também é um objetivo ("Faça o gato reagir quando você tocar nele").
+    expect(authoring.issues({ type: 'usesBlock', blockType: 'sz_frame_cv_tocar' })).toEqual([])
+    const tocou = {
+      type: 'usesBlock',
+      blockType: 'sz_frame_cv_tocar',
+    } as const
+    expect(authoring.issues({ ...tocou, beforeBlock: 'sz_cv_andar' })).toEqual([])
+    expect(
+      authoring.issues({
+        ...tocou,
+        beforePattern: { blockType: 'sz_cv_pular' },
+      }),
+    ).toEqual([])
+    for (const blockType of ['sz_frame_cv_comecar', 'sz_val_number']) {
+      expect(authoring.issues({ ...tocou, beforeBlock: blockType }).length).toBeGreaterThan(0)
+      expect(authoring.issues({ ...tocou, beforePattern: { blockType } }).length).toBeGreaterThan(0)
+    }
+    // Com área do núcleo, não: os chapéus não são a área "Ao iniciar".
+    expect(authoring.issues({ ...andar, area: 'start' }).length).toBeGreaterThan(0)
+    // Sem a extensão instalada, o bloco nem está disponível.
+    expect(projectCheckAuthoring({ kind: 'studio', initialProject: {} }).issues(andar).length).toBe(
+      1,
+    )
+  })
+
+  test('a criança cumpre o objetivo com o comando embaixo do chapéu', () => {
+    const project = (next: object | undefined) => ({
+      installedExtensions: [{ id: 'cena-viva' }],
+      blocksState: {
+        blocks: {
+          languageVersion: 0,
+          blocks: [{ type: 'sz_frame_cv_comecar', fields: { QUEM: 'pronta:gato' }, next }],
+        },
+      },
+    })
+    expect(evaluateStudioProjectStructure(andar, project({ block: { type: 'sz_cv_andar' } }))).toBe(
+      true,
+    )
+    expect(evaluateStudioProjectStructure(andar, project(undefined))).toBe(false)
+  })
+
+  test('"dentro de" um "Quando" é o programa que está embaixo dele', () => {
+    const authoring = projectCheckAuthoring(cena)
+    const pular = {
+      type: 'usesBlock',
+      blockType: 'sz_cv_pular',
+      withinBlock: 'sz_frame_cv_tocar',
+    } as const
+    expect(authoring.issues(pular)).toEqual([])
+    // Um chapéu não começa dentro de outro.
+    expect(
+      authoring.issues({
+        type: 'usesBlock',
+        blockType: 'sz_frame_cv_comecar',
+        withinBlock: 'sz_frame_cv_tocar',
+      }).length,
+    ).toBeGreaterThan(0)
+    const project = (chapeu: string, next: object) => ({
+      installedExtensions: [{ id: 'cena-viva' }],
+      blocksState: { blocks: { languageVersion: 0, blocks: [{ type: chapeu, next }] } },
+    })
+    const depoisDoAndar = {
+      block: { type: 'sz_cv_andar', next: { block: { type: 'sz_cv_pular' } } },
+    }
+    const noRepetir = {
+      block: { type: 'sz_cv_repetir', inputs: { FAZER: { block: { type: 'sz_cv_pular' } } } },
+    }
+    for (const fila of [depoisDoAndar, noRepetir]) {
+      expect(evaluateStudioProjectStructure(pular, project('sz_frame_cv_tocar', fila))).toBe(true)
+      expect(evaluateStudioProjectStructure(pular, project('sz_frame_cv_comecar', fila))).toBe(
+        false,
+      )
+    }
+    // Embaixo de um bloco comum segue sendo a mesma sequência, não "dentro" dele.
+    expect(
+      evaluateStudioProjectStructure(
+        { ...pular, withinBlock: 'sz_cv_andar' },
+        project('sz_frame_cv_tocar', depoisDoAndar),
+      ),
+    ).toBe(false)
+  })
+})

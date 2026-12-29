@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { COPY } from '../../../core/copy'
 import type { Vec3 } from '../../../core/model'
 import {
@@ -143,17 +144,14 @@ export function SceneComponentOperation({
             ),
           )}
           <div className="mld-component-note">
-            <label className="flex min-h-11 items-center gap-2 font-bold">
-              <input
-                name="componentMirrorLive"
-                className="size-5 accent-mld-accent"
-                type="checkbox"
-                checked={spec.continuous}
-                disabled={!spec.copy}
-                onChange={(e) => operation.configure({ ...spec, continuous: e.target.checked })}
-              />
+            <Caixinha
+              name="componentMirrorLive"
+              checked={spec.continuous}
+              disabled={!spec.copy}
+              onChange={(e) => operation.configure({ ...spec, continuous: e.target.checked })}
+            >
               Continuar espelhando
-            </label>
+            </Caixinha>
           </div>
         </>
       )}
@@ -232,16 +230,13 @@ export function SceneComponentOperation({
           />
         </>
       )}
-      <label className="flex min-h-11 items-center gap-2 text-sm font-bold">
-        <input
-          name="componentOperationPreview"
-          className="size-5 accent-mld-accent"
-          type="checkbox"
-          checked={operation.showPreview}
-          onChange={(e) => operation.setShowPreview(e.target.checked)}
-        />
+      <Caixinha
+        name="componentOperationPreview"
+        checked={operation.showPreview}
+        onChange={(e) => operation.setShowPreview(e.target.checked)}
+      >
         Mostrar o resultado antes de aplicar
-      </label>
+      </Caixinha>
       {operation.error && !(spec.kind === 'create' && (selection?.ids.length ?? 0) < 2) && (
         <p
           role={operation.owner?.targets.length ? 'alert' : 'status'}

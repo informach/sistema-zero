@@ -1,3 +1,4 @@
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
@@ -19,13 +20,13 @@ export function arquipelagoGateway(opts: {
   const leituraDaEquipe = {
     service: 'arquipelago',
     auth: { required: true, mode: 'any', strategies: ['jwt'] },
-    authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+    authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
     transforms: opts.transforms,
     rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
   const escritaDaEquipe = {
     ...leituraDaEquipe,
-    authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+    authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
     // Dois projetos do Estúdio (inicial e gabarito) e o resto do desafio.
     maxBodyBytes: 4 * 1024 * 1024,
     audit: {},
@@ -352,6 +353,30 @@ export function arquipelagoGateway(opts: {
         pathPattern,
         rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       })),
+      // A revisão humana da Lenda (lacunas, 01/11/2026): ler a fila, abrir um item e responder
+      // é trabalho de professor, da equipe toda (o serviço confere `lerEquipe`). A Caixa do admin
+      // lê a fila daqui; antes, sem estas rotas, a tela Projetos da Lenda não chegava ao serviço.
+      {
+        ...leituraDaEquipe,
+        id: 'arquipelago-admin-revisoes-ler',
+        methods: ['GET'],
+        pathPattern: '/arquipelago/admin/revisoes',
+      },
+      {
+        ...leituraDaEquipe,
+        id: 'arquipelago-admin-revisao-abrir',
+        methods: ['GET'],
+        pathPattern: '/arquipelago/admin/revisoes/:jogador/:desafio',
+      },
+      {
+        ...leituraDaEquipe,
+        id: 'arquipelago-admin-revisao-responder',
+        methods: ['POST'],
+        pathPattern: '/arquipelago/admin/revisoes/:jogador/:desafio',
+        maxBodyBytes: 8 * 1024,
+        audit: {},
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
       // Seção Jogo do Admin: leitura para a equipe, escrita só para a administração. Rotas
       // explícitas (nenhum curinga transforma staff em quem publica). Analisar e publicar rodam o
       // jogo no executor pelo Members: prazo longo, como o "Testar agora" das aulas.

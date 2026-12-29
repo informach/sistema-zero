@@ -262,6 +262,18 @@ antes de o código do aluno rodar). Regras:
       descarte de listeners/timers/áudio/GPU e erro isolado no callback do aluno.
 - [ ] `bun test src` continua verde e o typecheck (`bun run typecheck`) limpo.
 
+### 8. Áreas próprias (só quando a extensão tem outra lógica)
+
+- [ ] Por padrão a extensão usa as áreas do núcleo (Ao iniciar, Quando acontecer, Enquanto estiver
+      rodando). Áreas próprias só quando o projeto da extensão não usa os blocos comuns, como o
+      Jogo de Treino (`training-game/areas.ts`).
+- [ ] As áreas próprias são declaradas num `ExtensionAreaSet` e registradas em
+      `EXTENSION_AREA_SETS` (`blockly/extensionAreas.ts`); tipos `sz_frame_<ext>_<área>`. O conjunto
+      diz como as áreas viram UM nó de IR (`toStatement`) e voltam (`fromStatement`). Nada nas áreas
+      do núcleo muda e nenhum projeto salvo migra.
+- [ ] O alvo de ciclo de vida novo entra em `extensions/lifecycle.ts`, no teste
+      `generators/__tests__/lifecycle.test.ts` e no envelope de `parsers/project.ts`.
+
 ## Como adicionar
 
 1. Crie `src/official-extensions/<id>/` com `manifest.ts`, `blocks.ts`,

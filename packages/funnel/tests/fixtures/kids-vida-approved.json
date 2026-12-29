@@ -15,7 +15,7 @@
       "apoio": "junto",
       "condicao": "conduzir"
     },
-    "sha256": "80ba651c448b896bfe1161d0e8ae178e29267f3ca55d3a6ab024f742b06674ed"
+    "sha256": "bfa06c58fc851272a45235eeda80b5798f86163352e5edd8c7d50b92167e4fb3"
   },
   {
     "mode": "desafio",
@@ -33,7 +33,7 @@
       "apoio": "junto",
       "condicao": "ritmo"
     },
-    "sha256": "7c36c1441318d07a493c7e02ddfcdc5cfa3e18b8e99fab9576ab5754ef4f8f37"
+    "sha256": "1b502b27212b1595f4fa1a9ba2ab41dde5c8d2426d1c969f00609c78e53baec3"
   },
   {
     "mode": "desafio",
@@ -51,7 +51,7 @@
       "apoio": "junto",
       "condicao": "preco"
     },
-    "sha256": "50ecf19f224ef1c737aa67a32eac8cf62ab4861cdfbff17e7f0c13902f4e38a5"
+    "sha256": "e2ec7e074477a469f41ea4a6aed42f949e9d1deb43cb486c3d7881cb2f2728bc"
   },
   {
     "mode": "desafio",
@@ -69,7 +69,7 @@
       "apoio": "junto",
       "condicao": "geral"
     },
-    "sha256": "cf882d6579add0cefa7a163e351c70a7141d6a8e201009ac58e67a68eb358d80"
+    "sha256": "18ce0d225763d3cee2acea55cf0c5a16464a46fc81b93768d3d1e3410f280384"
   },
   {
     "mode": "desafio",
@@ -87,7 +87,7 @@
       "apoio": "junto",
       "condicao": "conduzir"
     },
-    "sha256": "2a058340a2e2c847f0b8a3b8b31a57ef9ef9a1113acde3dd1dcd12bfeda18056"
+    "sha256": "69f367fb2a85663c35df7e54504872f16505e14ef211570383b04986871c503c"
   },
   {
     "mode": "desafio",
@@ -105,7 +105,7 @@
       "apoio": "junto",
       "condicao": "interesse"
     },
-    "sha256": "07bf0fe4d82442826c4ce805e3f278c48e570ee6953a30fa9cfca8aca2aeb5bf"
+    "sha256": "f7f0940de845799c3b4a0d62858ff0e654fbc3635fa0ffe1c3ee85ca5b533268"
   },
   {
     "mode": "desafio",
@@ -123,7 +123,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "5a09ae01aa62a89c75bf7cebdf5b3ce21215b9830c82d71bf98b3dbf263a8991"
+    "sha256": "6acd986b421c69c5a106c186da4cfffe7d2d8aff835583b22d8cb515977d8e31"
   },
   {
     "mode": "desafio",
@@ -141,7 +141,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "aa3f665e74a4a1a27525ae32ad81907938dc89a3617c3178748c8e7ea4130925"
+    "sha256": "b162bbc8dcd4efa43ce965597c86913674053d6f8379c99dc66be3386a4f4797"
   },
   {
     "mode": "desafio",
@@ -159,7 +159,7 @@
       "apoio": "perto",
       "condicao": "preco"
     },
-    "sha256": "5ba3453842a854ae4516bcb8da8f4c4d176a78385de1f69067a52a126b699583"
+    "sha256": "650f8ccecec2f30f3217f96479310ed7083c7c4470aff278ad4eabdb933f5502"
   },
   {
     "mode": "desafio",
@@ -177,7 +177,7 @@
       "apoio": "perto",
       "condicao": "geral"
     },
-    "sha256": "ecc4cf33b190393707c50953e4696addf5706b853529e16071d09ed190590a78"
+    "sha256": "700f4f5407bc1f65b5187d7edf662afe17ed735fabcdbf9713793e75771f0611"
   },
   {
     "mode": "desafio",
@@ -195,7 +195,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "0f7b8a66ae7aa2d21931bf787e7b7eea05b868a9c81ba7538cc83d7d524e5005"
+    "sha256": "4d9c20487c41cc0eee67f63c3961a305b25dc21bad213a3c056d8c8eb595bf74"
   },
   {
     "mode": "desafio",
@@ -213,7 +213,7 @@
       "apoio": "perto",
       "condicao": "interesse"
     },
-    "sha256": "46b85673a80dea920d2402d12ae4e2069f169995e9bfce3ca5c6d3c5435e046c"
+    "sha256": "5cbdd451ec7db3b6e054849e389a8450a9b82226dc6ca222198b3d13d0f4e397"
   },
   {
     "mode": "desafio",
@@ -231,7 +231,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "943200491a8d0dbdddb91b5a5c347e13999f70c533cd505f9e3a14632c3cbf94"
+    "sha256": "0d55636a447d672dbd8d3ea78451e52576f4bae7b3f76c5cd42b1d44886dd171"
   },
   {
     "mode": "desafio",
@@ -249,7 +249,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "ab8dd85e78d543fd41c8363c2e0ab4a70101c85cdf86f685615a7a7170875f82"
+    "sha256": "fd654c7628223feef3b53549c0f67dbafb84b4f92acc72e6a0679b5931f345f4"
   },
   {
     "mode": "desafio",
@@ -267,7 +267,7 @@
       "apoio": "perto",
       "condicao": "preco"
     },
-    "sha256": "b532cbeccd4feaf7beaa5f48cb637def305bcf5740dbed9545f1efd33513f6e6"
+    "sha256": "9d8635c083921918e7849370c4a1c2957b86dde17e95274591620d7f543f0d55"
   },
   {
     "mode": "desafio",
@@ -285,7 +285,7 @@
       "apoio": "perto",
       "condicao": "geral"
     },
-    "sha256": "6afd24c34b75a0c8f2d12c05bb50df9fd3d9f2691a0e102ab64343939303569e"
+    "sha256": "323b47a1579d0d8f87c32f62f05bfc5b7cbc6b9848f4d23bdf9f8ac76e2b7ffd"
   },
   {
     "mode": "desafio",
@@ -303,7 +303,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "750a492cf7642c05e418f2a26fb6d58680f8eba329a6569e89b1d47a8f765bd7"
+    "sha256": "38bf5fe90e31f22850108f48f8ee1fccbf85988dfda8edd54c5594ba7bef1aaa"
   },
   {
     "mode": "desafio",
@@ -321,7 +321,7 @@
       "apoio": "perto",
       "condicao": "interesse"
     },
-    "sha256": "9b376e77c3e87b622e2164b7f7c19fdc8828e323b4b8b732a3f0a344d0db02fe"
+    "sha256": "590149270ea94c3514faf1dbac06b7ad90ad0835154daf29ea2535fdf72eedf1"
   },
   {
     "mode": "desafio",
@@ -339,7 +339,7 @@
       "apoio": "perto",
       "condicao": "geral"
     },
-    "sha256": "891685da9d7cea3407bd7f435f97d3da7d56cc66af36385b5f869eb6d842c532"
+    "sha256": "191bd7c19e1321eabe9b1f74abb3b7adbfa1e8a358cfcf7c27d5ef6dec910b6f"
   },
   {
     "mode": "desafio",
@@ -357,7 +357,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "34fc5562318ec251ee29afe18bab7469c680051544ce4a78e3ecfb56229cdae4"
+    "sha256": "97c9602ab75a131839c6f7cdba830dfef1fbaf29b29f673688c7ee5f3add22f3"
   },
   {
     "mode": "desafio",
@@ -375,7 +375,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "22573899b737594586b7b13ccac1bf6a82eed0afa2fd35086d0d6c2bc76c3578"
+    "sha256": "9c1a325199501274c47caa06cc446a6567aace6de8fcd8d5c3e459c5528d8d08"
   },
   {
     "mode": "desafio",
@@ -393,7 +393,7 @@
       "apoio": "perto",
       "condicao": "geral"
     },
-    "sha256": "f251477b8c445b2a4b97abde679f5788a700bd224ce8c39a2c4c68b49bb38f7a"
+    "sha256": "fc81dd2bb034c893d6a776d5e91ee6ff355d0bd8776d585a13ccdd3fa86e174a"
   },
   {
     "mode": "desafio",
@@ -411,7 +411,7 @@
       "apoio": "junto",
       "condicao": "conduzir"
     },
-    "sha256": "5bfeeb375080f8f2fd811dcd583781596c85f4b85e5693710cdd03b6f64f9364"
+    "sha256": "786c085b8998f8d5fbde2d61514189143518c41f01a91443bd1b29faae867d4e"
   },
   {
     "mode": "desafio",
@@ -429,7 +429,7 @@
       "apoio": "sozinho",
       "condicao": "conduzir"
     },
-    "sha256": "548f8b6e8c0d771a057fe2084f446732cb59e16d751d11d73fa7dbff15d1dc34"
+    "sha256": "52f3a780e68f62f44ae70e6780f3216b7948462a70aea786378f702fe04ce1b8"
   },
   {
     "mode": "desafio",
@@ -447,7 +447,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "38f1cc859b8546147296caf9d7a5b20e030cae522c86c7be7ee0e09e8f5161e7"
+    "sha256": "95d3d5ab4a8366890fbe744182708c3d6ebf9b09a72a5621138d6587a71e2dde"
   },
   {
     "mode": "desafio",
@@ -465,7 +465,7 @@
       "apoio": "perto",
       "condicao": "ao_vivo"
     },
-    "sha256": "9eb6402cc72e75e5ae2b9fd004a62517d4d3388d82af1665878376f090d1d059"
+    "sha256": "a3b0565894ada7df19262f8194d54c486e9c837d5b29eccf0db90cde8ccbc6de"
   },
   {
     "mode": "desafio",
@@ -483,7 +483,7 @@
       "apoio": "perto",
       "condicao": "escola"
     },
-    "sha256": "64389a078a75091d87e1de7da6fda2930953dd568865731a6206a2e170ee80ac"
+    "sha256": "e0a7a6c792475b855a493705c1bb4d0e1b715840b606f094f4b2bfa59f461ffa"
   },
   {
     "mode": "desafio",
@@ -501,7 +501,7 @@
       "apoio": "organizar",
       "condicao": "conduzir"
     },
-    "sha256": "7bf9ebc5efe7bc8106520cbeeedcb0fd02c02073b4947c97c0ce33f15281a51d"
+    "sha256": "53a066eca5aafee850db4a1bb4057d5f941a0d518c3e3b0af0c787f4355f9530"
   },
   {
     "mode": "desafio",
@@ -519,7 +519,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "ee804fee96561818fc0db96a396b8989d5a542d1764ff825262fc540a87f0c50"
+    "sha256": "c71d674c1b81e4a5ccc32ae83f86008ff64f5047ac900647194d836f01391146"
   },
   {
     "mode": "comunidade",
@@ -537,7 +537,7 @@
       "apoio": "junto",
       "condicao": "conduzir"
     },
-    "sha256": "c115a53cf1eed2f030eb0cf8b2694a3189cd3fa7f6a4f79c5b5a9dc432eac7e4"
+    "sha256": "68dff1b862c6e62ab5da8211a6fa5fea855372e3a07ea28f9e0105dee2014e0c"
   },
   {
     "mode": "comunidade",
@@ -555,7 +555,7 @@
       "apoio": "junto",
       "condicao": "ritmo"
     },
-    "sha256": "ca1173b15e5142362d215404d8d7e0f3dfee90c4c77973d83bc001f2b52b2a78"
+    "sha256": "f2ee1b2f36e8654052600760d0d34a5ab27b54af5ae0fd8be6ff44c3f6f5d5b9"
   },
   {
     "mode": "comunidade",
@@ -573,7 +573,7 @@
       "apoio": "junto",
       "condicao": "preco"
     },
-    "sha256": "81416171748f5e3779bdd7ec41a6d7ab7526c2e384dea6ceb003288132a4f761"
+    "sha256": "832b389fc4855c43495072867ccf70b7392f89cd148cdea8fb27398c3c770be2"
   },
   {
     "mode": "comunidade",
@@ -591,7 +591,7 @@
       "apoio": "junto",
       "condicao": "geral"
     },
-    "sha256": "d967d0196b08629d97dd7cc0bb4fb30f93fea0b169256e353dedb24f9c9f8b0a"
+    "sha256": "a260767b6b605087017bdaf67c4599c5dd9a397efcc9eb01b0b614814d98edda"
   },
   {
     "mode": "comunidade",
@@ -609,7 +609,7 @@
       "apoio": "junto",
       "condicao": "conduzir"
     },
-    "sha256": "65e1b1f064363a2f4b5503fe5a37dfa08fe887cf738e5ddf3454318b3e9807a5"
+    "sha256": "e3d3bb7974671665ba0c113ccf6955a331f98b73c0aa1d714493f657caa9fd14"
   },
   {
     "mode": "comunidade",
@@ -627,7 +627,7 @@
       "apoio": "junto",
       "condicao": "interesse"
     },
-    "sha256": "7053de0ad077af2a778af080ab803d301a8ecb97e6d43706c23e245bef75e179"
+    "sha256": "ad2ad48f3e4b5b296f7cd4018d5bdad66abf99279bb6c1c131751a8b24fd4881"
   },
   {
     "mode": "comunidade",
@@ -645,7 +645,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "93adb831e8f89bed83f777afccba07538eb9eb24a089a86f632135a5359b3e30"
+    "sha256": "6a6256fb9ac76b732e9462e119a31671c39851bd91ecae6b36ab917aec04ca19"
   },
   {
     "mode": "comunidade",
@@ -663,7 +663,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "dc6c028e1b54abff95b200207218eb8b1451748042d9afb367ecd0bdbea4ac08"
+    "sha256": "3cfc2c10100e71255db4852dcde540889296db9c434339433c610fb1dae80096"
   },
   {
     "mode": "comunidade",
@@ -681,7 +681,7 @@
       "apoio": "perto",
       "condicao": "preco"
     },
-    "sha256": "7bb64786210eddec31d0a6fe4f13bb36c4472fa3ea4b8d7741b209e886948004"
+    "sha256": "61fbfe7ab9f537abdb556e4a8bca72b7ff256bf12c25e38e12e5abec2b77f287"
   },
   {
     "mode": "comunidade",
@@ -699,7 +699,7 @@
       "apoio": "perto",
       "condicao": "geral"
     },
-    "sha256": "b25063ced7de1967ca00ff272df9e83b946cab1883a0ca1d00ab0d98edd846c7"
+    "sha256": "f8b82e43e23ef9b0bc6de85930b3784bed7dc54f3b8553600d1bc43d8c3536ed"
   },
   {
     "mode": "comunidade",
@@ -717,7 +717,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "26e716767106acddc41f234dd0bdf14acd721639b9783f3c5197f6a4d91f1452"
+    "sha256": "5b319630fed250850c078ab67b8b8a9edec8432e4ce21e32bd497b120f900673"
   },
   {
     "mode": "comunidade",
@@ -735,7 +735,7 @@
       "apoio": "perto",
       "condicao": "interesse"
     },
-    "sha256": "4de6c3cf36e155576808e7e165f894a42121b9c026fabfb20898b621fb0a2857"
+    "sha256": "9b3d8fe79c418aa7810ea109d0e0b9c9b52782f838fa5598644dcf50fe3b37be"
   },
   {
     "mode": "comunidade",
@@ -753,7 +753,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "dca1461bc31b9da0d7d3b6c38ae21e17100d57400cf5b0370fa253f18a9555ac"
+    "sha256": "fc6a21ffce8bc5e41968125e64d7679fa1a476d11e4e3fae0681f1efed1081d6"
   },
   {
     "mode": "comunidade",
@@ -771,7 +771,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "bc69766ef978efa0e0d49f5c6fa97003f636f19fb1552c36c2c0a56fbdd946b0"
+    "sha256": "42b5bab1ef338d65d4d4f940c536a99bc618b0d379d0cc0dc8076aa4aae73463"
   },
   {
     "mode": "comunidade",
@@ -789,7 +789,7 @@
       "apoio": "perto",
       "condicao": "preco"
     },
-    "sha256": "7e54cfdd339e85deb1a0d2db03e06c438908bb6a8d6cb48004eb7705d4189a55"
+    "sha256": "b1434d00a00d889353c186ff3bd7c831a3b151f5b501c2d738b850c85b1d22e5"
   },
   {
     "mode": "comunidade",
@@ -807,7 +807,7 @@
       "apoio": "perto",
       "condicao": "geral"
     },
-    "sha256": "84b2bab4c753236cd3f29921ef85b25cd2bb6e5b8263ee1882fcf7dd9156d072"
+    "sha256": "5c0ab547838dcf980f6ba33fc212d8aaa98b8a293d8110c54347d8c698a11414"
   },
   {
     "mode": "comunidade",
@@ -825,7 +825,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "94f605fec4a40e6fbf17cfa9b9e8a06aecbe8f3d9787d025714f41a7f629e9f7"
+    "sha256": "21fa5590302d1ccdda5bff10eb5ea5f7f29017289d5947dd8ec829b1118a3860"
   },
   {
     "mode": "comunidade",
@@ -843,7 +843,7 @@
       "apoio": "perto",
       "condicao": "interesse"
     },
-    "sha256": "6e6e3593105e2922da8209318db85b12aab02ae069986cf5a66c16803d630876"
+    "sha256": "a1bedb9a74a202fe676b9b7df8b71da315bdd0f188521c2b89286b157c05e43d"
   },
   {
     "mode": "comunidade",
@@ -861,7 +861,7 @@
       "apoio": "perto",
       "condicao": "geral"
     },
-    "sha256": "a76be2600ce51d477fded687949a306effd100a95984e43b25c0e910c92132c5"
+    "sha256": "d2419491d083f4e140c8f3d9e6cbc9923f1cf81ac926adac07473ed5353ea723"
   },
   {
     "mode": "comunidade",
@@ -879,7 +879,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "f01d121182c3d49083ce21a0c2ac299a6dfeda13efdc136261e83cdcad80ee81"
+    "sha256": "623e9e237cc93826486de58bafde0b91f19bcaaeff525803db6c949c0ecde284"
   },
   {
     "mode": "comunidade",
@@ -897,7 +897,7 @@
       "apoio": "perto",
       "condicao": "conduzir"
     },
-    "sha256": "93297ce0f73e211b5c4f4d1b2bfb708db9d3da3e8527f22de625327bda69231a"
+    "sha256": "ec2478757f790d40e7455979dbe9991693f16402f5ff9b827a96aceaed2e0630"
   },
   {
     "mode": "comunidade",
@@ -915,7 +915,7 @@
       "apoio": "perto",
       "condicao": "geral"
     },
-    "sha256": "220ca3b006b56479ea9ea40311992cb5f391a116c4a7da5f302a097862368ced"
+    "sha256": "895596471e53059e4888fc0420d7193b03a0d51dd1a7f052ed30dd7569ddf801"
   },
   {
     "mode": "comunidade",
@@ -933,7 +933,7 @@
       "apoio": "junto",
       "condicao": "conduzir"
     },
-    "sha256": "245c5cb51b8e4fc7219323d8e0690a756cf85cdeef1093249daab82251bbeeb6"
+    "sha256": "1db8d6069120059d904735b658930641c52d3edddd386cfcfc8b6b55848c1623"
   },
   {
     "mode": "comunidade",
@@ -951,7 +951,7 @@
       "apoio": "sozinho",
       "condicao": "conduzir"
     },
-    "sha256": "aae8611886365289e47119f28983209ce61d7821d0928694c3420fa0c8c466e0"
+    "sha256": "0db11cdebacb97790d443f0680c5e1cff4749c37a39b764b55aa29801c72b1f0"
   },
   {
     "mode": "comunidade",
@@ -969,7 +969,7 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "e513d1ccc998b32752e79709b486ab977ef0e53b282c9f1ede03749d57019389"
+    "sha256": "a73db515e6cbe152f9c740f531ba23b017073bf079200e28560a5c468673879b"
   },
   {
     "mode": "comunidade",
@@ -987,7 +987,7 @@
       "apoio": "perto",
       "condicao": "ao_vivo"
     },
-    "sha256": "e0fea6b9733f36add300052c6b34579479b8733a7885366e203a042c2460268c"
+    "sha256": "dd81cdb614222c3b9d5463dc7868dfa52edfbe4ead98b6230243e795374dd2e7"
   },
   {
     "mode": "comunidade",
@@ -1005,7 +1005,7 @@
       "apoio": "perto",
       "condicao": "escola"
     },
-    "sha256": "569b7b7f57c2cee6db3ebba1591ab25cc028cc4188f08c4426acd7ae80e06401"
+    "sha256": "1365e6a7b6fc504a66a74fe90578889d10897816628416e3d40b815b758f21db"
   },
   {
     "mode": "comunidade",
@@ -1023,7 +1023,7 @@
       "apoio": "organizar",
       "condicao": "conduzir"
     },
-    "sha256": "d847188d345ababbb6d1f222f0bb1e717e9d3665f8eee97934da4f59c5a4faf6"
+    "sha256": "2b230c3b5017bc9b52009cc686f6a10d43a6350df77ea1aca3373c93cda9c77c"
   },
   {
     "mode": "comunidade",
@@ -1041,6 +1041,6 @@
       "apoio": "perto",
       "condicao": "ritmo"
     },
-    "sha256": "0eab9fd9b4b3ae2a72e9b7417b683d38133bf618ac261a48731e350dee1fbbe6"
+    "sha256": "e4539fa17d0fa88d62e90dcba75680c9a26bf3765b8fe1dbf67cb61832cb40fb"
   }
 ]

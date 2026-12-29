@@ -13,7 +13,7 @@ export interface RoomRepository {
   /** Upsert do estado (canonicalizado pelo serviço). `accountId` gravado só no INSERT. */
   upsertState(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     state: RoomState,
     now: Date,

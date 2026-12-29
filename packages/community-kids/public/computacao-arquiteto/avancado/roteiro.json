@@ -1,0 +1,1226 @@
+{
+  "title": "Mostra em Movimento",
+  "label": "Computação · Arquiteto · Avançado",
+  "games": [
+    {
+      "title": "A rede da mostra",
+      "area": "Grafos e rotas",
+      "bncc": "EF09CO01 · EF08CO05",
+      "stops": ["Buscar", "Coordenar", "Desviar"],
+      "icons": ["network", "clock", "waypoints"],
+      "adult": "A criança controla as duas equipes simuladas. Nas rotas, cada ligação aceita uma passagem por turno. As salas aceitam mais de uma equipe.",
+      "ask": "Como a árvore de busca muda quando o corredor fecha? Descreva duas maneiras de evitar uma disputa.",
+      "rounds": [
+        [
+          "Uma árvore de caminhos",
+          "Cada círculo é uma sala e cada linha é um corredor. Monte uma busca que visite primeiro as salas mais próximas de A.",
+          "Na busca em largura, a primeira sala que entra na fila é a primeira a sair. Acrescente os vizinhos novos ao fim da fila.",
+          "A fila explorou uma distância por vez. Os primeiros caminhos até cada sala formam uma árvore.",
+          "Confira de onde vem a primeira sala e quando um vizinho entra na fila."
+        ],
+        [
+          "Duas rotas, uma ponte",
+          "Leve A até X e B até Y. Escolha as duas rotas. Cada corredor aceita só uma equipe por turno.",
+          "As salas podem ser compartilhadas. Mude a hora de partir ou o caminho entre G e H.",
+          "As duas equipes chegaram sem disputar o mesmo corredor. Trechos independentes podem acontecer em paralelo.",
+          "As duas equipes pediram o mesmo corredor no mesmo turno. Mude um dos planos."
+        ],
+        [
+          "O corredor fechou",
+          "O corredor de G até H fechou. Passe com as duas equipes pelo pátio P em turnos diferentes.",
+          "As duas precisam do desvio. Compare os horários de partida.",
+          "Uma equipe esperou. Assim as duas usaram o pátio sem ocupar a mesma passagem no mesmo turno.",
+          "Verifique se as duas passam por P e se entram em turnos diferentes."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: de casa saem ruas para a padaria e a escola. Visite as duas primeiro. Só depois vá ao parque, que fica depois da escola.",
+        "Exemplo: dois carrinhos querem a mesma ponte. Um passa às 8h e o outro às 8h05, ou um deles vai por outra ponte.",
+        "Exemplo: com uma escada só, a turma A desce primeiro e a turma B espera uma vez. O caminho é o mesmo, e a hora é diferente."
+      ]
+    },
+    {
+      "title": "Pasta dentro de pasta",
+      "area": "Recursão",
+      "bncc": "EF08CO01",
+      "stops": ["Parar", "Chamar", "Retornar"],
+      "icons": ["folder-open", "repeat-2", "arrow-right-left"],
+      "adult": "A atividade começa com números e passa para pastas. A função conta arquivos, inclusive os das subpastas. Compare chamadas e retornos passo a passo.",
+      "ask": "Por que a mesma função funciona em uma pasta vazia e em outra com várias camadas?",
+      "rounds": [
+        [
+          "Escada de chamadas",
+          "Uma função recebe o número n. Se n for 0, ela devolve 0. Nos outros casos, devolve n + soma(n − 1), ou seja, chama a si mesma com um número menor. Quanto devolvem soma(1) e soma(4)?",
+          "Desça a escada até soma(0). Depois suba, somando cada n ao resultado que voltou.",
+          "soma(4) = 4 + soma(3). Descendo até soma(0) e subindo, os resultados são 0, 1, 3, 6 e 10. Sem a parada no zero, ela nunca terminaria.",
+          "Comece por soma(0) = 0 e suba um degrau de cada vez."
+        ],
+        [
+          "Descer e voltar",
+          "Conte os arquivos com uma função que chama a si mesma. Um arquivo devolve 1 e uma pasta vazia devolve 0. O que fazer com cada item da pasta?",
+          "Uma chamada para a própria pasta voltaria ao mesmo lugar. Desça para cada filho e some os retornos.",
+          "Isso é recursão. Cada chamada resolve uma parte menor até chegar a um arquivo ou a uma pasta vazia.",
+          "Desça um nível por chamada. Acumule a resposta em vez de substituir o total."
+        ],
+        [
+          "A trilha completa",
+          "Preveja o total devolvido por Voz, depois por Som e por fim por Palco. Conte só os arquivos.",
+          "Comece pela pasta Voz e volte até a raiz. Não conte pastas como arquivos.",
+          "Cada chamada retorna ao ponto que a iniciou. A pasta vazia não alterou o total.",
+          "Conte os arquivos diretos e acrescente os totais das subpastas, de dentro para fora."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: dobro(0) = 1 e, nos outros casos, dobro(n) = 2 × dobro(n − 1). Então dobro(1) = 2 × 1 = 2, dobro(2) = 2 × 2 = 4 e dobro(3) = 2 × 4 = 8.",
+        "Exemplo: para contar os lápis de uma mochila, abra cada estojo, conte o que há dentro e some. Se houver estojo dentro de estojo, repita.",
+        "Exemplo: a pasta C tem 2 arquivos. A B tem 1 arquivo e a pasta C: 1 + 2 = 3. A A tem 4 arquivos e a pasta B: 4 + 3 = 7."
+      ]
+    },
+    {
+      "title": "Módulos da mostra",
+      "area": "Funções e parâmetros",
+      "bncc": "EF69CO04 · EF69CO06",
+      "stops": ["Separar", "Integrar", "Reusar"],
+      "icons": ["blocks", "workflow", "settings-2"],
+      "adult": "Observe como o estudante separa leitura, decisão e aviso, e como aplica uma função a salas de capacidades diferentes.",
+      "ask": "Se a sala ganhar duas vagas, o que deve mudar nos dados? Qual parte do programa pode ficar igual?",
+      "rounds": [
+        [
+          "Da fila ao aviso",
+          "Organize os módulos que recebem um pedido, verificam as vagas e avisam o resultado.",
+          "Cada módulo usa o resultado do anterior. O aviso precisa de uma decisão.",
+          "O pedido foi lido e validado antes de sair o aviso.",
+          "O aviso precisa do resultado da validação. A validação precisa dos dados de entrada."
+        ],
+        [
+          "Uma função para duas salas",
+          "Crie uma regra para aceitar todos os pedidos que couberem em cada sala. Mantenha a contagem de ocupadas correta.",
+          "Compare vagas ocupadas com a capacidade recebida. Atualize a contagem só quando aceitar.",
+          "A mesma função usou os dois limites e interrompeu as entradas na hora certa.",
+          "Quando a sala já está cheia, uma nova entrada precisa ser recusada. Confira também o contador."
+        ],
+        [
+          "Mudou a lotação",
+          "Execute mentalmente a mesma função com três listas. Indique o total de pedidos aceitos em cada caso.",
+          "Subtraia as vagas ocupadas da capacidade. Compare a sobra com o número de pedidos.",
+          "A função tratou listas diferentes sem mudar o código, inclusive uma lista vazia.",
+          "A pergunta pede novas entradas. Quem já estava na sala ocupa vaga, mas não é uma nova entrada."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: numa lanchonete, um anota o pedido, outro confere se há pão e o terceiro avisa o cliente. Cada um usa o que o anterior fez.",
+        "Exemplo: a sala tem 30 lugares e 29 ocupados. Entra 1 pessoa e o contador vai a 30. A próxima é recusada e o contador não muda.",
+        "Exemplo: a sala tem 10 lugares e 7 ocupados. Sobram 3. Se chegam 5 pedidos, entram 3. Se chegam 2, entram 2."
+      ]
+    },
+    {
+      "title": "Duas bilheterias",
+      "area": "Sistemas distribuídos",
+      "bncc": "EF69CO09 · EF08CO05",
+      "stops": ["Dividir", "Reservar", "Sincronizar"],
+      "icons": ["split", "lock", "cloud-check"],
+      "adult": "Os dois terminais são simulados. Diferencie paralelismo, concorrência pelo mesmo recurso e atraso de sincronização.",
+      "ask": "Por que consultar duas telas com uma vaga livre não garante duas entradas?",
+      "rounds": [
+        [
+          "Trabalho em paralelo",
+          "Organize as duas bilheterias para evitar esperas desnecessárias e garantir que a última vaga só seja vendida uma vez.",
+          "Cada terminal lê o próprio código. A última vaga pertence à mesma sala.",
+          "As leituras são independentes. A confirmação da vaga precisa de uma ordem única.",
+          "Separe a leitura local de uma alteração na mesma vaga."
+        ],
+        [
+          "A última vaga",
+          "Dois pedidos chegam quase juntos. Monte a reserva de um jeito que ninguém entre no meio e a vaga não seja vendida duas vezes.",
+          "Se as duas bilheterias olharem a vaga ao mesmo tempo, o que cada uma vai ver?",
+          "O segundo pedido consultou o saldo atualizado. Só uma reserva foi confirmada.",
+          "Se liberar o acesso antes de atualizar o saldo, a segunda venda ainda pode passar."
+        ],
+        [
+          "Uma cópia atrasada",
+          "O terminal Sul ficou sem conexão. Evite uma promessa falsa e atualize a cópia ao reconectar.",
+          "A cópia mais recente está no servidor. Um pedido pendente ainda não ganhou a vaga.",
+          "A confirmação ficou pendente. Ao reconectar, o Sul recebeu a versão mais recente com zero vagas.",
+          "A tela local pode estar atrasada. Quem pode confirmar a reserva agora?"
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: dois caixas podem ler produtos diferentes ao mesmo tempo. Mas o último pão da cesta só pode ser vendido por um caixa de cada vez.",
+        "Exemplo: alguém tranca o cofre, conta o dinheiro, anota o novo valor e destranca. Se destrancar antes de anotar, outra pessoa conta o valor antigo.",
+        "Exemplo: sem telefone, a loja anota “pedido em espera” e não promete o produto. Quando a linha volta, ela confere o estoque e responde."
+      ]
+    },
+    {
+      "title": "Qualidade do ar",
+      "area": "Dados ambientais",
+      "bncc": "EF08CO04",
+      "stops": ["Modelar", "Medir", "Integrar"],
+      "icons": ["layers", "cloud-sun", "panels-top-left"],
+      "adult": "Medições fictícias de partículas finas. Observe estrutura, lacunas, unidades e limites da conclusão. Uma colaboração real opcional pode ser observada separadamente.",
+      "ask": "Como você faria o painel avisar que uma medida faltou, sem apagar os valores disponíveis?",
+      "rounds": [
+        [
+          "Um registro por hora",
+          "Monte a estrutura do painel para preservar hora, local e leitura de cada sensor.",
+          "A mesma hora aparece em lugares diferentes. Cada valor precisa manter seu contexto.",
+          "A lista de registros mantém cada valor ligado à hora e ao local.",
+          "Tente distinguir os dois sensores das oito horas sem perder a origem da leitura."
+        ],
+        [
+          "Sem leitura não é zero",
+          "Calcule a média das leituras do pátio. Um sensor falhou. Decida como tratar essa lacuna na soma e no divisor.",
+          "A falha não mediu ar limpo. O divisor conta só as leituras que entraram na soma.",
+          "Doze mais dezoito, dividido por dois, dá quinze. Uma hora continua sem leitura.",
+          "A leitura ausente não entra na média. Conte quantos valores existem de fato."
+        ],
+        [
+          "Conecte ao painel",
+          "O painel mostra a média e quantas leituras deram certo. O que ele deve mostrar? E a média vale para onde?",
+          "Duas medições no pátio representam um lugar e um período limitados.",
+          "O painel indica a média, o local e a lacuna. Os dados não descrevem a cidade inteira.",
+          "Mostre a falha de coleta e limite a conclusão ao ponto observado."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: “21 graus” sozinho diz pouco. “Cozinha, 9h, 21 graus” diz onde, quando e quanto.",
+        "Exemplo: as leituras foram 10, 14 e uma falha. Some 10 + 14 = 24 e divida por 2. A média é 12. A falha não vira zero.",
+        "Exemplo: dois termômetros na cozinha deram média 21. Dá para falar da cozinha naquela hora. Não dá para falar da cidade."
+      ]
+    },
+    {
+      "title": "Mapa de acessibilidade",
+      "area": "Rotas e inclusão",
+      "bncc": "EF09CO02",
+      "stops": ["Mapear", "Filtrar", "Revisar"],
+      "icons": ["map-pinned", "filter", "accessibility"],
+      "adult": "Mapa e vistorias fictícios. Os critérios são deste desafio e não substituem uma avaliação técnica de acessibilidade. Observe a justificativa da revisão.",
+      "ask": "Que alteração na vistoria fez você mudar de trajeto? Que outra informação seria útil antes de abrir o caminho?",
+      "rounds": [
+        [
+          "Cruze duas camadas",
+          "Combine o mapa e a vistoria. Qual é o menor trajeto até a mostra sem subir degraus?",
+          "Use o identificador da rota para ligar distância e vistoria. Elimine as escadas antes de comparar.",
+          "A rota B tem rampa e é a menor entre as duas sem degraus.",
+          "A menor distância geral pode incluir escadas. Una as fichas pelo código da rota."
+        ],
+        [
+          "Programe a passagem",
+          "Monte um filtro para aceitar só rotas sem degraus e com pelo menos cento e vinte centímetros de largura.",
+          "As duas exigências precisam valer juntas. Uma largura de cento e vinte já serve.",
+          "O filtro manteve B e C. A largura de cento e vinte está no limite permitido.",
+          "Uma passagem larga com escadas ainda falha. Teste também a medida exata do limite."
+        ],
+        [
+          "Chegou uma vistoria",
+          "Uma obra mudou a largura da rota B. Use a nova vistoria para escolher e justificar um caminho que ainda passe no filtro.",
+          "O trecho mais curto pode ter deixado de ser viável. Confira a largura atual.",
+          "C ficou como única alternativa. A decisão mudou com a nova medição de B.",
+          "Use a versão mais recente e mantenha os dois critérios de passagem."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: a rua X tem 200 m e escada. A Y tem 260 m e a Z, 310 m, sem escada. Tire a X e escolha a menor das que sobraram: a Y.",
+        "Exemplo: a mala precisa ter até 10 kg E caber na caixa. Uma de 10 kg serve, porque está no limite. Uma de 8 kg que não cabe na caixa não serve.",
+        "Exemplo: uma porta tinha 90 cm e, com a reforma, ficou com 70. O mínimo é 80. Vale a medida nova, então procure outra porta."
+      ]
+    },
+    {
+      "title": "O gráfico convence?",
+      "area": "Fontes e evidências",
+      "bncc": "EF08CO11",
+      "stops": ["Ler", "Comparar", "Corrigir"],
+      "icons": ["newspaper", "scan-search", "pencil-line"],
+      "adult": "Fontes fictícias da mostra. Observe se o estudante distingue números corretos de uma representação ou conclusão enganosa.",
+      "ask": "Como duas barras com os valores certos podem sugerir um crescimento muito maior?",
+      "rounds": [
+        [
+          "O dobro de visitas?",
+          "A chamada diz que o público dobrou. Confira os números e descubra o que mudou no desenho das barras.",
+          "Veja onde começa o eixo. Duplicar cem visitas daria duzentas.",
+          "O aumento foi de dez por cento. O eixo começa em noventa e faz a segunda barra parecer duas vezes maior.",
+          "Compare os números impressos. A altura visível depende do início do eixo."
+        ],
+        [
+          "De onde veio o dado?",
+          "A escola quer saber quantas pessoas entraram no sábado. Escolha a fonte mais adequada e identifique a limitação do anúncio.",
+          "Inscrição não garante presença. Confira data, público e interesse de quem assina.",
+          "O controle de entrada mede presença. O anúncio mede inscrições e tenta vender a próxima edição.",
+          "Confira o evento medido em cada fonte. O que a escola realmente quer contar?"
+        ],
+        [
+          "Refaça a publicação",
+          "Configure um gráfico de barras para as famílias com escala proporcional e um título que os registros confirmam.",
+          "Compare a altura das barras com os números 100 e 110. O desenho exagera? E o que a portaria contou: fãs ou entradas?",
+          "A escala preserva a proporção e o título diz quem foi contado e quando.",
+          "O título deve falar de entradas. Para comparar comprimentos, mostre o zero."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: são 50 e 55 livros. Se o eixo começa em 45, uma barra parece o dobro da outra. Começando no zero, elas são quase iguais.",
+        "Exemplo: para saber quantos comeram, conte os pratos usados. A lista de convidados diz quem foi chamado. E o anúncio do bufê quer vender.",
+        "Exemplo: são 50 e 55 livros. Com o eixo no zero e o título “Livros emprestados em maio e junho”, o gráfico diz só o que foi contado."
+      ]
+    },
+    {
+      "title": "O problema do bairro",
+      "area": "Dados públicos",
+      "bncc": "EF09CO06",
+      "stops": ["Consultar", "Delimitar", "Propor"],
+      "icons": ["globe", "locate", "square-pen"],
+      "adult": "Fonte pública do IBGE, Censo 2022, tabela 9587. Recorte de São Paulo. O levantamento da escola é fictício e fica separado dos dados públicos.",
+      "ask": "Que ação você propõe para a Escola Sul? Explique quem se beneficia e como verificar o resultado.",
+      "rounds": [
+        [
+          "Cidade e estado",
+          "Compare a parcela de moradores com rampa no entorno. Onde a proporção é maior e qual a diferença em pontos percentuais?",
+          "Leia a coluna com rampa. Subtraia as duas porcentagens, sem dividir.",
+          "A capital tem a maior proporção. A diferença é de 1,83 ponto percentual.",
+          "Compare dezesseis vírgula seis com catorze vírgula setenta e sete. As linhas descrevem áreas diferentes."
+        ],
+        [
+          "Uma rua pode ser diferente",
+          "É possível descobrir se a travessia da escola tem rampa usando só essas porcentagens? Defina o próximo passo.",
+          "Um dado agregado não identifica uma esquina. Falta uma observação do local.",
+          "A tabela descreve conjuntos de moradores. Uma vistoria da travessia responde à pergunta local.",
+          "A tabela não mostra o endereço de cada travessia. Escolha uma verificação local."
+        ],
+        [
+          "Prioridade de ação",
+          "Priorize a escola com mais travessias sem rampa. Escolha um indicador para acompanhar a obra e prepare sua proposta.",
+          "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno.",
+          "A escola Sul tem três travessias sem rampa. Uma nova vistoria mostra se a intervenção melhorou o acesso.",
+          "Procure o local com mais travessias sem rampa e um indicador que mostre se o acesso mudou."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: em 12,40% e 9,15%, a maior é 12,40. A diferença é 12,40 − 9,15 = 3,25 pontos percentuais.",
+        "Exemplo: “8 de cada 10 ruas do bairro têm luz” não diz se a sua rua tem. Para saber, é preciso ir até lá e olhar.",
+        "Exemplo: a praça A tem 3 bancos quebrados e a B tem 9. Comece pela B e conte de novo os bancos quebrados depois do conserto."
+      ]
+    },
+    {
+      "title": "Tecnologia e trabalho",
+      "area": "Acesso e poder",
+      "bncc": "EF09CO07 · EF09CO08",
+      "stops": ["Comparar", "Ponderar", "Decidir"],
+      "icons": ["wifi", "scale", "messages-square"],
+      "adult": "Os cenários são fictícios. Observe se a decisão leva em conta custo, infraestrutura, controle, cultura local e trabalho.",
+      "ask": "Quem pode contestar uma decisão automatizada? Explique como atender quem tem conexão instável.",
+      "rounds": [
+        [
+          "Quem consegue acessar?",
+          "A mostra quer transmitir oficinas em duas regiões. Identifique quem ficaria de fora e adapte o serviço.",
+          "Compare o custo do pacote com o orçamento de cada região. Confira a estabilidade do sinal.",
+          "O Vale tem sinal instável e o pacote excede o orçamento. A cópia local reduz essa barreira.",
+          "O mesmo aplicativo não garante o mesmo acesso. Confira orçamento e sinal."
+        ],
+        [
+          "Quem define as regras?",
+          "Um fornecedor global quer automatizar a seleção de oficinas. Garanta voz local e revisão de decisões que afetam o trabalho.",
+          "Quem pode explicar uma recusa e receber um recurso? Uma tradução automática atende a toda tradição local?",
+          "Uma revisão humana permite contestar recusas. A curadoria regional dá espaço às línguas e tradições locais.",
+          "Se só a empresa escolhe, a comunidade não corrige exclusões. Inclua um canal de revisão."
+        ],
+        [
+          "Uma objeção ao plano",
+          "Com seiscentos reais, reduza o descarte e mantenha a equipe local preparada para atender o público.",
+          "Compare reparar com substituir. Quem mantém os equipamentos e orienta o público?",
+          "Reparar o que ainda serve e capacitar a equipe local combina menor descarte com trabalho de apoio.",
+          "Verifique o destino dos aparelhos e o que acontece com a equipe."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: a vila pode pagar R$ 20 por mês, e o pacote custa R$ 35. O serviço precisa de uma opção que caiba em R$ 20.",
+        "Exemplo: um programa recusou um desenho por engano. Alguém da cidade precisa poder olhar o caso e mudar a decisão.",
+        "Exemplo: com R$ 300 dá para trocar 1 cadeira ou consertar 5. O conserto joga menos no lixo e mantém o trabalho de quem conserta."
+      ]
+    },
+    {
+      "title": "Destino da estrutura",
+      "area": "Ciclo de vida",
+      "bncc": "EF69CO12",
+      "stops": ["Rastrear", "Reparar", "Destinar"],
+      "icons": ["factory", "wrench", "recycle"],
+      "adult": "Os custos e prazos são simulações. Qualquer manuseio de bateria ou conserto é tarefa de profissionais. Observe se o estudante justifica compra, reparo e descarte.",
+      "ask": "Quando o conserto deixa de ser uma boa escolha? Inclua segurança, suporte e destino das peças.",
+      "rounds": [
+        [
+          "Antes da primeira tela",
+          "Ordene as etapas que tornam possível o uso de um tablet na mostra.",
+          "Escolha uma etapa e pergunte: o que precisa existir antes dela?",
+          "A produção consome recursos antes do primeiro uso. Prolongar a vida útil pode evitar uma nova compra.",
+          "A montagem depende das peças, e as peças dependem dos materiais."
+        ],
+        [
+          "Quanto custa mais um ano?",
+          "Os dois planos têm suporte durante toda a vida prevista. Compare o custo por ano e escolha o menor.",
+          "Divida o custo pelos anos de uso de cada opção.",
+          "O reparo custa sessenta reais por ano. A compra custa noventa. O reparo ainda evita substituir o aparelho inteiro.",
+          "Compare períodos iguais. Um preço menor por compra não informa sozinho o custo por ano."
+        ],
+        [
+          "Depois da mostra",
+          "Escolha o que fazer com os dois aparelhos. Preserve os dados pessoais e evite riscos durante o descarte.",
+          "Reaproveite o que está seguro. Bateria estufada pode pegar fogo: não toque nela e peça ajuda.",
+          "O tablet seguro pode voltar ao uso após a limpeza de dados. Um adulto deve acionar assistência especializada para a bateria.",
+          "Pense nos dados que ficam no aparelho e no perigo de deixar a bateria parada."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: para um pão chegar à padaria, é preciso colher o trigo, fazer a farinha, assar e levar. Cada etapa usa o que a anterior fez.",
+        "Exemplo: a mochila de R$ 90 dura 3 anos: 30 por ano. A de R$ 60 dura 1 ano: 60 por ano. A de R$ 90 custa menos por ano.",
+        "Exemplo: um celular bom pode ser doado depois de apagar as fotos. Um que esquenta sozinho não se liga nem se abre: vai para a assistência."
+      ]
+    },
+    {
+      "title": "O caminho mais rápido",
+      "area": "Grafos com tempo",
+      "bncc": "EF09CO01",
+      "stops": ["Comparar", "Ordenar", "Desviar"],
+      "icons": ["clock", "list-ordered", "route-off"],
+      "adult": "No mapa, cada corredor tem um tempo. O estudante descobre que o caminho com menos corredores pode não ser o mais rápido, ordena as salas pela distância até A e refaz a conta quando um corredor fecha.",
+      "ask": "Pense no caminho até um lugar que você conhece. O mais curto é sempre o mais rápido? O que muda isso?",
+      "rounds": [
+        [
+          "O atalho que demora",
+          "Cada linha é um corredor, com os minutos para atravessar. Some os tempos dos três caminhos. Qual é o mais rápido de A até X?",
+          "Siga cada caminho e some os números das linhas. Menos corredores não quer dizer menos tempo.",
+          "Por G, P e H são 8 minutos. O caminho com menos corredores leva 9."
+        ],
+        [
+          "Da mais perto à mais longe",
+          "O programa procura a sala mais perto de A em minutos, depois a segunda mais perto, até achar X. Ponha as salas na ordem em que ele acha cada uma.",
+          "Conte sempre desde A. Para chegar a P, some o corredor até G com o corredor até P.",
+          "G a 2 minutos, P a 4, B a 5, H a 7 e X a 8. Um aplicativo de mapas usa uma ideia parecida para achar o caminho mais rápido."
+        ],
+        [
+          "Corredor fechado",
+          "O corredor entre P e H fechou. Qual é o caminho mais rápido de A até X agora? Quantos minutos a mais ele leva?",
+          "Sem o corredor entre P e H, sobram dois caminhos. Some os dois e compare o menor com os 8 minutos de antes.",
+          "Agora o caminho por B é o mais rápido: 9 minutos, 1 a mais do que antes."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: de casa à praça, a rua direta leva 12 minutos por causa do sinal. Por duas ruas menores, são 4 mais 5, 9 minutos.",
+        "Exemplo: de C saem um corredor de 3 minutos até D e outro de 6 até E. De D até F são 2. A ordem é D com 3, F com 5 e E com 6.",
+        "Exemplo: o caminho de 6 minutos fechou, e o melhor dos outros leva 8. A diferença é de 2 minutos."
+      ],
+      "telas": [
+        {
+          "desenho": "tempos",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Qual é o mais rápido?",
+              "forma": "vertical",
+              "opcoes": ["A, B, X", "A, G, H, X", "A, G, P, H, X"],
+              "certa": 2,
+              "enganos": [
+                "Esse tem menos corredores, mas leva 9 minutos: 5 mais 4.",
+                "Esse leva 10 minutos: 2 mais 7 mais 1.",
+                null
+              ]
+            },
+            {
+              "nome": "Quantos minutos ele leva?",
+              "opcoes": ["4", "8", "10"],
+              "certa": 1,
+              "enganos": [
+                "4 é a quantidade de corredores. A pergunta é o tempo.",
+                null,
+                "10 minutos é o tempo do caminho que vai de G direto a H."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "tempos",
+          "acao": "Testar",
+          "passos": 5,
+          "ordem": {
+            "titulo": "Salas achadas",
+            "vaga": "Escolha uma sala",
+            "ladoALado": true,
+            "fichas": ["Sala B", "Sala G", "Sala H", "Sala P", "Sala X"],
+            "certa": [1, 3, 0, 2, 4],
+            "enganos": [
+              "Essa sala fica a 4 minutos ou mais de A. Há outra mais perto.",
+              "Essa sala fica a 5 minutos ou mais de A. Ainda há outra mais perto.",
+              "Essa sala fica a 7 minutos ou mais de A. Ainda há outra mais perto.",
+              "Para chegar a X, o caminho mais rápido passa antes por outra sala."
+            ]
+          }
+        },
+        {
+          "desenho": "tempos",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Qual é o mais rápido agora?",
+              "forma": "vertical",
+              "opcoes": ["A, G, H, X", "A, B, X", "A, G, P, H, X"],
+              "certa": 1,
+              "enganos": [
+                "Esse leva 10 minutos. O outro caminho aberto leva menos.",
+                null,
+                "Esse caminho passa pelo corredor que fechou."
+              ]
+            },
+            {
+              "nome": "Quantos minutos a mais?",
+              "opcoes": ["1", "2", "9"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "Seriam 2 a mais pelo caminho de 10 minutos.",
+                "9 é o tempo do caminho todo. A pergunta é quanto aumentou."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conversa com o guarda",
+      "area": "Árvore de decisão",
+      "bncc": "EF09CO01",
+      "stops": ["Montar", "Revisar", "Contar"],
+      "icons": ["messages-square", "unlink", "git-fork"],
+      "adult": "O estudante monta a conversa de um personagem de jogo como uma árvore: cada resposta leva a outra pergunta ou a um final. Depois testa todos os caminhos, acha uma ligação que faltou e calcula quantos finais cabem.",
+      "ask": "Pense num jogo em que você conversa com um personagem. Que pergunta ele faz primeiro, e para onde vai cada resposta?",
+      "rounds": [
+        [
+          "Monte a conversa",
+          "Num jogo, o guarda da mostra conversa com quem chega. Cada resposta leva a outra pergunta ou a um final. Escolha a fala que vem depois de cada resposta.",
+          "Leia a resposta e pense no que o guarda já sabe. O que falta descobrir?",
+          "A conversa virou uma árvore: três perguntas, e cada resposta abre um ramo. Todo ramo chega a um final."
+        ],
+        [
+          "Uma fala ficou solta",
+          "Mudaram a conversa, e o jogo travou. Teste os quatro caminhos. Em qual deles o guarda fica sem fala? E que fala ninguém alcança?",
+          "Cada teste acende um caminho. Procure o que para no meio e a fala que nunca acende.",
+          "Com “Não, não” ligado a “Até a próxima!”, todo caminho chega a um final e nenhuma fala sobra."
+        ],
+        [
+          "Quantos finais cabem?",
+          "Em outro jogo, cada pessoa responde a três perguntas de sim ou não, uma depois da outra. A próxima pergunta depende da resposta. Quantos finais cabem? E quantas perguntas é preciso escrever?",
+          "Cada resposta abre dois ramos. Conte os ramos depois da primeira, da segunda e da terceira pergunta.",
+          "Os ramos dobram: 2, 4 e 8 finais. As perguntas são 1, 2 e 4, que somam 7."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: o vendedor pergunta “Quer suco?”. Se sim, ele pergunta o sabor. Se não, ele se despede. A pergunta do sabor só aparece no ramo do sim.",
+        "Exemplo: num jogo, a porta azul levava à sala 2, e a porta verde não levava a lugar nenhum. A sala 3 existia, mas nenhuma porta chegava nela.",
+        "Exemplo: com duas perguntas de sim ou não, cabem 4 finais: sim e sim, sim e não, não e sim, não e não. São 3 perguntas escritas."
+      ],
+      "telas": [
+        {
+          "desenho": "conversa",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "“Sim, tenho ingresso”",
+              "opcoes": ["Ele está no prazo?", "Quer comprar um?", "Boa mostra!"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "Quem já tem ingresso não precisa comprar outro.",
+                "O guarda deixou entrar sem saber se o ingresso está no prazo."
+              ]
+            },
+            {
+              "nome": "“Não, não tenho”",
+              "opcoes": ["Ele está no prazo?", "Quer comprar um?", "Boa mostra!"],
+              "certa": 1,
+              "enganos": [
+                "Sem ingresso, não há prazo para conferir.",
+                null,
+                "O guarda deixou entrar uma pessoa sem ingresso."
+              ]
+            },
+            {
+              "nome": "“Não, o prazo acabou”",
+              "opcoes": ["Boa mostra!", "Troque ali no balcão", "Quer comprar um?"],
+              "certa": 1,
+              "enganos": [
+                "Com o prazo vencido, a entrada não vale.",
+                null,
+                "Essa pergunta já está no outro ramo, para quem não tem ingresso."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "conversa",
+          "testes": {
+            "titulo": "Testar as respostas",
+            "itens": ["Sim, sim", "Sim, não", "Não, sim", "Não, não"],
+            "falta": "Falta testar os quatro caminhos."
+          },
+          "grupos": [
+            {
+              "nome": "Em qual o guarda fica sem fala?",
+              "opcoes": ["Sim, não", "Não, sim", "Não, não"],
+              "certa": 2,
+              "enganos": [
+                "Esse caminho chega a “Troque ali no balcão”.",
+                "Esse caminho chega a “Compre ali”.",
+                null
+              ]
+            },
+            {
+              "nome": "Que fala ninguém alcança?",
+              "opcoes": ["Boa mostra!", "Compre ali", "Até a próxima!"],
+              "certa": 2,
+              "enganos": [
+                "“Boa mostra!” acende no caminho “Sim, sim”.",
+                "“Compre ali” acende no caminho “Não, sim”.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "finais",
+          "passos": 3,
+          "grupos": [
+            {
+              "nome": "Quantos finais cabem?",
+              "opcoes": ["6", "8", "9"],
+              "certa": 1,
+              "enganos": [
+                "6 é 3 vezes 2. Mas cada ramo se abre em dois de novo, e os ramos dobram a cada pergunta.",
+                null,
+                "Para dar 9, cada pergunta teria três respostas. Aqui são só sim e não."
+              ]
+            },
+            {
+              "nome": "Quantas perguntas escrever?",
+              "opcoes": ["3", "7", "8"],
+              "certa": 1,
+              "enganos": [
+                "3 é quantas cada pessoa responde. As outras aparecem nos outros ramos.",
+                null,
+                "8 é a quantidade de finais. Falta contar as perguntas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "O programa das vagas",
+      "area": "Algoritmos",
+      "bncc": "EF69CO02 · EF69CO03",
+      "stops": ["Montar", "Prever", "Ampliar"],
+      "icons": ["blocks", "scan-search", "list-plus"],
+      "adult": "O estudante monta um programa de sete blocos com repetição e decisão, deixando de fora um bloco que não serve. Depois prevê o resultado com outras filas de pedidos e acrescenta uma segunda contagem no lugar certo.",
+      "ask": "Que outra coisa esse programa poderia contar? Em que lugar entraria o bloco que soma?",
+      "rounds": [
+        [
+          "Sete blocos e um a mais",
+          "A oficina tem 10 vagas. Chegam três pedidos: 4, 7 e 3 lugares. Cada grupo só entra inteiro. Monte o programa que mostra quantas vagas sobram. Um dos blocos não serve.",
+          "Primeiro dê um número a VAGAS. Depois pense em um pedido só: ler, perguntar se cabe e resolver os dois casos.",
+          "Entraram os grupos de 4 e de 3. O de 7 não cabia nas 6 vagas que restavam. VAGAS terminou em 3."
+        ],
+        [
+          "Preveja com outros pedidos",
+          "VAGAS começa em 10 a cada teste. Siga o programa com cada fila de pedidos. Que número ele mostra no fim?",
+          "Escreva o valor de VAGAS depois de cada pedido. Quem não cabe não muda o número.",
+          "Com 5, 5 e 1, o programa mostra 0. Com 8, 3 e 1, o grupo de 3 não entra, e ele mostra 1."
+        ],
+        [
+          "Conte quem ficou de fora",
+          "A equipe também quer saber quantos pedidos não couberam. Faltam dois blocos no programa. Onde entra cada um?",
+          "Uma contagem começa uma vez só. E ela deve subir apenas no caso em que o grupo não cabe.",
+          "RECUSADOS começou em 0 e subiu só com o grupo de 7. O programa mostrou 3 vagas e 1 pedido recusado."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: um elevador leva até 6 pessoas. LUGARES começa em 6. Para cada grupo, leia quantos são. Se couber, tire de LUGARES. Senão, avise que está cheio.",
+        "Exemplo: com pedidos 9 e 2, VAGAS vai a 1. O grupo de 2 não cabe, e o programa mostra 1.",
+        "Exemplo: para contar os livros atrasados, ATRASADOS começa em 0 antes da repetição e soma 1 só dentro do “Se atrasou”."
+      ],
+      "telas": [
+        {
+          "desenho": "vagas",
+          "acao": "Testar",
+          "passos": 7,
+          "ordem": {
+            "titulo": "Programa das vagas",
+            "vaga": "Escolha um bloco",
+            "ladoALado": true,
+            "fichas": [
+              "Se cabe em VAGAS:",
+              "Some o pedido a VAGAS",
+              "Repita para cada pedido:",
+              "No fim da fila, mostre VAGAS",
+              "Tire o pedido de VAGAS",
+              "VAGAS começa em 10",
+              "Senão, avise que não cabe",
+              "Leia o tamanho do grupo"
+            ],
+            "certa": [5, 2, 7, 0, 4, 6, 3],
+            "enganos": [],
+            "intrusos": [
+              "O programa perguntou se cabe sem ter lido o tamanho do grupo.",
+              "Quem entra ocupa lugar. Somando, a oficina ficaria com vagas que não existem.",
+              "A repetição começou, e VAGAS ainda não tem um número.",
+              "O número apareceu antes de o programa resolver todos os pedidos.",
+              "O programa tirou lugares sem perguntar se o grupo cabe.",
+              "",
+              "O “Senão” veio antes de o programa dizer o que fazer quando cabe.",
+              "O programa leu um pedido só: a repetição ainda não começou."
+            ]
+          }
+        },
+        {
+          "desenho": "previsao",
+          "acao": "Testar",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Pedidos 5, 5 e 1",
+              "opcoes": ["−1", "0", "4"],
+              "certa": 1,
+              "enganos": [
+                "O pedido de 1 não cabe: as vagas já tinham acabado.",
+                null,
+                "O segundo grupo de 5 cabe nas 5 vagas que restavam."
+              ]
+            },
+            {
+              "nome": "Pedidos 8, 3 e 1",
+              "opcoes": ["−2", "1", "2"],
+              "certa": 1,
+              "enganos": [
+                "O grupo de 3 não cabe em 2 vagas. Ele não entra.",
+                null,
+                "Sobraram 2 depois do grupo de 8. Ainda faltava um pedido."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "recusados",
+          "acao": "Testar",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "“RECUSADOS começa em 0” entra…",
+              "forma": "vertical",
+              "opcoes": ["Antes da repetição", "No começo da repetição", "Depois da repetição"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "A cada pedido, a contagem voltaria a 0.",
+                "A contagem só começaria quando os pedidos já tivessem acabado."
+              ]
+            },
+            {
+              "nome": "“Some 1 em RECUSADOS” entra…",
+              "forma": "vertical",
+              "opcoes": ["Logo depois de ler o grupo", "Dentro do “Se cabe”", "Dentro do “Senão”"],
+              "certa": 2,
+              "enganos": [
+                "Assim, a contagem chegaria a 3, com todos os pedidos.",
+                "Assim, a contagem chegaria a 2, com quem entrou.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Programa a busca em largura e acompanha a árvore.",
+      "Coordena rotas paralelas sem disputar uma ligação.",
+      "Combina desvio e espera. No simulador, testa uma rede desconectada."
+    ],
+    [
+      "Define os casos de parada.",
+      "Programa uma chamada recursiva que reduz o problema.",
+      "Rastreia chamadas aninhadas e o retorno de uma pasta vazia."
+    ],
+    [
+      "Encadeia três módulos pelo resultado de cada um.",
+      "Programa um limite variável e atualiza o estado.",
+      "Testa o algoritmo com dados variados e lista vazia."
+    ],
+    [
+      "Distingue tarefas independentes e acesso concorrente.",
+      "Protege a atualização até a reserva terminar.",
+      "Detecta dado desatualizado e define uma reconciliação."
+    ],
+    [
+      "Escolhe uma estrutura que conserva tempo, local e valor.",
+      "Calcula a média sem converter ausência em zero.",
+      "Integra o módulo de cálculo e comunica o alcance dos dados."
+    ],
+    [
+      "Relaciona dados de duas camadas pelo identificador.",
+      "Automatiza a seleção de trajetos com duas condições.",
+      "Revisa o trajeto diante de uma contribuição simulada e explica a mudança."
+    ],
+    [
+      "Diferencia crescimento real e recorte visual.",
+      "Compara precisão, finalidade, viés e relevância de duas fontes.",
+      "Corrige a visualização e escolhe linguagem adequada ao público."
+    ],
+    [
+      "Compara município e estado com fonte e unidade identificadas.",
+      "Reconhece o limite geográfico da fonte pública.",
+      "Seleciona prioridade e indicador. Na proposta opcional, explica como intervir e quem se beneficia."
+    ],
+    [
+      "Relaciona acesso desigual à infraestrutura e ao custo.",
+      "Avalia efeitos políticos, culturais e profissionais da automação.",
+      "Propõe uma alternativa ambiental e social diante de uma objeção."
+    ],
+    [
+      "Rastreia produção, transporte e consumo de recursos.",
+      "Relaciona gasto, duração, suporte e reuso.",
+      "Distingue reuso seguro e destinação especializada."
+    ],
+    [
+      "Compara três caminhos de A até X e escolhe o de 8 minutos, que tem mais corredores.",
+      "Ordena as salas pelo tempo desde A: G, P, B, H e X.",
+      "Com o corredor P–H fechado, escolhe o caminho de 9 minutos e calcula 1 minuto a mais."
+    ],
+    [
+      "Liga três respostas à fala que faz sentido e monta uma árvore com três perguntas e quatro finais.",
+      "Testa os quatro caminhos, acha a resposta que não leva a nada e a fala que ninguém alcança.",
+      "Calcula 8 finais para três respostas de sim ou não e 7 perguntas na árvore inteira."
+    ],
+    [
+      "Monta sete blocos, deixa de fora o que não serve e obtém 3 vagas com os pedidos 4, 7 e 3.",
+      "Prevê 0 vagas para os pedidos 5, 5 e 1 e 1 vaga para os pedidos 8, 3 e 1.",
+      "Põe a nova contagem antes da repetição e a soma dentro do “Senão”."
+    ]
+  ],
+  "msg": {
+    "intro": "Escolha uma atividade. Cada uma tem três rodadas.",
+    "finish": "Você concluiu todas as atividades da mostra.",
+    "run": "Acompanhe a execução.",
+    "veja": {
+      "1": "Veja por onde cada equipe passa.",
+      "2": "Veja por onde cada equipe passa.",
+      "9": "Veja o que acontece com os dois pedidos.",
+      "11": "Veja o que acontece com o pedido e com a cópia.",
+      "12": "Veja se a ficha responde à consulta.",
+      "14": "Veja o que o painel mostra.",
+      "15": "Veja o trajeto que você escolheu.",
+      "17": "Veja as medidas da rota que você escolheu."
+    },
+    "efeito": "Veja o que a sua escolha mostra.",
+    "restart": "Rodada reiniciada. Você pode desfazer agora."
+  },
+  "voiceCase": {
+    "0": [
+      "A e B se ligam a G. De G até H, há uma passagem direta e um desvio pelo pátio P. H dá acesso a X e Y."
+    ],
+    "1": [
+      "A e B se ligam a G. O caminho direto vai de G a H. O desvio passa por P. H leva a X e Y. Você pode esperar um turno na saída."
+    ],
+    "2": [
+      "O caminho aberto agora vai de G a P e de P a H. Você pode esperar um turno antes de sair."
+    ],
+    "3": ["Uma pasta guarda itens. Se ela estiver vazia, não há mais nada para investigar."],
+    "4": ["Palco contém uma foto e a pasta Som. Som contém uma trilha."],
+    "5": [
+      "Palco contém uma foto e a pasta Som. Som contém uma trilha e duas pastas. Voz guarda um arquivo de fala. A outra pasta está vazia."
+    ],
+    "6": ["Debinha pediu uma vaga na sala Sol. Há duas vagas no total e uma já está ocupada."],
+    "7": [
+      "Na sala Sol, há dois lugares e um ocupado. Na sala Mar, há quatro lugares e dois ocupados."
+    ],
+    "8": [
+      "Sol tem dois lugares, um ocupado e três pedidos. Mar tem quatro lugares, dois ocupados e dois pedidos. Lua tem três lugares, um ocupado e nenhum pedido."
+    ],
+    "9": [
+      "Os leitores são independentes, mas os dois terminais vendem ingressos do mesmo estoque."
+    ],
+    "10": ["A operação começa com uma vaga livre e dois pedidos para a mesma vaga."],
+    "11": [
+      "O servidor e o Norte estão na versão oito, com zero vagas. O Sul está na versão sete, com uma vaga."
+    ],
+    "12": [
+      "Às oito horas, o sensor do pátio registrou doze e o da sala, quinze. Às dez horas, o pátio registrou dezoito."
+    ],
+    "13": [
+      "No pátio, foram registrados doze às oito horas e dezoito às dez. Não houve leitura às nove."
+    ],
+    "14": [
+      "No pátio, foram registrados doze às oito horas e dezoito às dez. Não houve leitura às nove."
+    ],
+    "15": [
+      "A mede sessenta metros, B mede oitenta e cinco e C mede cento e cinco. A vistoria registrou rampa em B, trecho plano em C e escadas em A."
+    ],
+    "16": [
+      "A tem escada e cento e cinquenta e cinco centímetros de largura. B tem rampa e cento e vinte. C é plana e tem cento e trinta e cinco."
+    ],
+    "17": [
+      "A continua com escada. A rampa de B agora tem noventa e cinco centímetros. C é plana e tem cento e trinta e cinco. São necessários cento e vinte centímetros livres e nenhum degrau."
+    ],
+    "18": ["O gráfico começa em noventa. Foram cem entradas na sexta e cento e dez no sábado."],
+    "19": [
+      "A produtora anunciou cento e cinquenta inscrições. A portaria registrou cento e dez entradas únicas."
+    ],
+    "20": ["Foram cem entradas na sexta e cento e dez no sábado."],
+    "21": [
+      "O censo de dois mil e vinte e dois aponta dezesseis vírgula seis por cento na capital e catorze vírgula setenta e sete por cento no estado de São Paulo."
+    ],
+    "22": [
+      "A tabela compara o entorno das moradias de quem vive na capital e no estado de São Paulo."
+    ],
+    "23": [
+      "No Norte, uma das quatro travessias está sem rampa. No Sul, três das cinco estão sem rampa."
+    ],
+    "24": [
+      "O pacote custa quarenta e oito reais. O Vale dispõe de trinta e dois reais e tem sinal instável. A Serra dispõe de noventa reais e tem sinal estável."
+    ],
+    "25": [
+      "Só a empresa pode rever as recusas. A região usa três línguas e os instrutores dependem das oficinas para ter renda."
+    ],
+    "26": [
+      "A troca custa quinhentos e vinte reais e o reparo, trezentos e vinte. O manual custa cento e vinte e a formação, duzentos e quarenta."
+    ],
+    "27": ["Considere a origem dos materiais, a produção das peças e o transporte do aparelho."],
+    "28": [
+      "Reparar custa cento e oitenta reais para três anos de uso. Um novo custa quatrocentos e cinquenta reais para cinco anos."
+    ],
+    "29": [
+      "O primeiro tablet funciona e guarda dados do evento. O segundo tem bateria estufada. Não toque, não ligue nem tente abrir."
+    ]
+  },
+  "diagnostics": {
+    "0": [
+      "Sem a fila inicial, de onde virá a primeira sala?",
+      "Para descobrir os vizinhos, retire primeiro uma sala da fila."
+    ],
+    "1": [
+      "As duas equipes chegaram ao mesmo corredor no mesmo turno. Mude a saída ou o caminho de uma delas.",
+      "As duas equipes chegaram ao mesmo corredor no mesmo turno. Mude a saída ou o caminho de uma delas."
+    ],
+    "2": [
+      "A equipe A ainda tenta atravessar o corredor fechado. Escolha um plano que passe por P.",
+      "A equipe B ainda tenta atravessar o corredor fechado. Escolha um plano que passe por P.",
+      "As duas tentaram usar o desvio ao mesmo tempo. Atrase a saída de uma delas."
+    ],
+    "3": [
+      "soma(1) = 1 + soma(0). E soma(0) é o caso de parada, que devolve 0.",
+      "soma(4) = 4 + soma(3). Falta calcular soma(3), soma(2) e soma(1) antes de somar."
+    ],
+    "4": [
+      "Chamar a função com a mesma pasta repete o problema sem parar. Tente descer um nível.",
+      "Ao substituir o total, a contagem da foto se perde. Como guardar os resultados anteriores?"
+    ],
+    "5": [
+      "Abra Voz na árvore. Conte os arquivos dentro dela, sem somar a pasta.",
+      "Som inclui a trilha e o que voltou de Voz. A pasta vazia não aumenta o total.",
+      "Palco inclui a foto e tudo o que veio de Som. Não conte os mesmos arquivos outra vez."
+    ],
+    "6": [
+      "Sem ler o pedido, ainda não sabemos qual sala consultar.",
+      "O aviso precisa de uma decisão. Qual módulo produz essa resposta?"
+    ],
+    "7": [
+      "Teste o limite com a sala Sol cheia e com a sala Mar ainda com lugares. A regra precisa funcionar nas duas.",
+      "Um pedido recusado não ocupa lugar. Confira quando o contador deve mudar."
+    ],
+    "8": [
+      "Sol já tem uma vaga ocupada. Inclua só pedidos novos que couberem.",
+      "Mar tem dois lugares livres. Compare esse número com a quantidade de pedidos.",
+      "A sala Lua tem espaço, mas alguém pediu uma vaga?"
+    ],
+    "9": [
+      "Cada leitor usa um código diferente. Existe algum motivo para um esperar pelo outro?",
+      "Os dois terminais viram uma vaga. Se gravarem ao mesmo tempo, quantos ingressos podem sair?"
+    ],
+    "10": [
+      "Antes de consultar o saldo, impeça a outra bilheteria de alterar a mesma vaga.",
+      "Mantenha a vaga bloqueada até terminar de conferir e atualizar o saldo."
+    ],
+    "11": [
+      "O Sul ainda vê a versão antiga. Sem acesso ao servidor, pode garantir a reserva?",
+      "A versão sete ainda indica uma vaga. Onde está a versão oito?"
+    ],
+    "12": [
+      "Um único total perde as medições individuais. Como recuperar a leitura das oito horas?",
+      "Dois sensores mediram na mesma hora. Que campo permite distinguir os dois?"
+    ],
+    "13": [
+      "A falha não é uma medição. Use apenas os valores observados no pátio.",
+      "O divisor precisa contar as medições válidas. Quantas linhas têm números?"
+    ],
+    "14": [
+      "Uma das três leituras falhou. O painel precisa mostrar essa lacuna.",
+      "Um sensor no pátio representa a cidade inteira? Limite a conclusão ao que foi medido."
+    ],
+    "15": [
+      "A primeira linha do mapa e a primeira ficha da vistoria têm códigos diferentes.",
+      "Elimine a escada. Depois compare as distâncias das duas rotas restantes."
+    ],
+    "16": [
+      "Com a alternativa ou, uma escada larga pode passar no filtro. Exija as duas condições.",
+      "Teste a largura exata de cento e vinte. A regra aceita esse limite e rejeita larguras menores?"
+    ],
+    "17": [
+      "A rota precisa atender às duas condições mesmo depois da obra. Confira os degraus e a largura.",
+      "A escada de A continua lá. Qual medida mudou na vistoria?"
+    ],
+    "18": [
+      "De cem para cento e dez, houve dez entradas a mais. Que parte de cem isso representa?",
+      "Os dias estão em ordem. Qual valor ficou na base das barras?"
+    ],
+    "19": [
+      "A portaria conta pessoas que passaram pela entrada. O anúncio usa o mesmo critério?",
+      "Uma pessoa pode se inscrever e não comparecer. O que a propaganda registrou?"
+    ],
+    "20": [
+      "A base das barras esconde parte da quantidade. Teste a escala que mostra todas as entradas.",
+      "A catraca mede entradas. É possível saber se cada visitante é fã?"
+    ],
+    "21": [
+      "Compare apenas as porcentagens da coluna com rampa. Qual delas é maior?",
+      "Subtraia a porcentagem menor da maior, alinhando as casas decimais."
+    ],
+    "22": [
+      "A tabela reúne moradores de áreas grandes. Ela mostra cada esquina separadamente?",
+      "Uma média estadual não revela a condição de uma rua. Que ação traz evidência local?"
+    ],
+    "23": [
+      "Compare quantas travessias ainda estão sem rampa em cada escola.",
+      "Esse número mede o esforço da equipe. Uma obra cara pode deixar travessias sem rampa. O que mostra se o acesso mudou?"
+    ],
+    "24": [
+      "Compare o preço do pacote com o orçamento disponível em cada região.",
+      "Uma transmissão ao vivo depende de sinal estável. Que opção continua disponível se a rede cair?"
+    ],
+    "25": [
+      "Publicar a pontuação explica parte do processo. Como o instrutor pode contestar uma recusa?",
+      "Traduzir só os sucessos globais deixa de fora produções locais. Quem pode escolher essas oficinas?"
+    ],
+    "26": [
+      "A troca antecipada descarta tablets que ainda têm suporte. Compare os custos do plano completo.",
+      "A equipe precisa aprender a cuidar dos aparelhos. Qual investimento mantém essa capacidade no local?"
+    ],
+    "27": [
+      "As peças precisam de matéria-prima. Qual etapa fornece esses recursos?",
+      "Para montar o tablet, os componentes precisam estar prontos."
+    ],
+    "28": [
+      "Divida os cento e oitenta reais pelos três anos de uso após o reparo.",
+      "Compare o valor de um ano de uso em cada plano. Ambos têm suporte."
+    ],
+    "29": [
+      "O aparelho pode voltar ao uso, mas ainda guarda fotos e senhas de quem o usou antes. O que falta fazer?",
+      "A bateria estufada pode pegar fogo mesmo guardada e sem uso. Quem sabe retirar com segurança?"
+    ]
+  },
+  "tasks": [
+    {
+      "goal": [1, 2, 0],
+      "cards": [
+        "Pôr na fila os vizinhos ainda não visitados",
+        "Marcar A e criar fila",
+        "Retirar a primeira sala"
+      ]
+    },
+    {
+      "goal": [0, 2],
+      "groups": [
+        ["Equipe A → X", ["Direto", "Esperar + direto", "Desvio", "Esperar + desvio"]],
+        ["Equipe B → Y", ["Direto", "Esperar + direto", "Desvio", "Esperar + desvio"]]
+      ]
+    },
+    {
+      "goal": [2, 3],
+      "groups": [
+        ["Equipe A → X", ["Direto", "Esperar + direto", "Desvio", "Esperar + desvio"]],
+        ["Equipe B → Y", ["Direto", "Esperar + direto", "Desvio", "Esperar + desvio"]]
+      ]
+    },
+    {
+      "goal": [1, 2],
+      "groups": [["soma(1) devolve", ["0", "1", "2"]], ["soma(4) devolve", ["4", "7", "10"]]]
+    },
+    {
+      "goal": [0, 1],
+      "groups": [
+        ["Para cada item da pasta", ["Contar o item", "Recontar a pasta"]],
+        ["Com o resultado", ["Trocar o total", "Somar ao total"]]
+      ]
+    },
+    {
+      "goal": [0, 1, 2],
+      "fields": ["Voz", "Som", "Palco"],
+      "opts": ["1", "2", "3", "4"]
+    },
+    {
+      "goal": [2, 0, 1],
+      "cards": ["Validar pedido", "Enviar aviso", "Ler pedido"]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["Aceitar se ocupadas…", ["≤ limite", "< limite", "< 2"]],
+        ["Quando atualizar o contador?", ["Ao aceitar", "A cada tentativa"]]
+      ]
+    },
+    {
+      "goal": [1, 2, 0],
+      "fields": ["Sala Sol", "Sala Mar", "Sala Lua"],
+      "opts": ["0", "1", "2", "3"]
+    },
+    {
+      "goal": [0, 1],
+      "groups": [
+        ["Ler códigos diferentes", ["Em paralelo", "Um por vez"]],
+        ["Confirmar a última vaga", ["Em paralelo", "Um por vez"]]
+      ]
+    },
+    {
+      "goal": [2, 1, 0],
+      "cards": ["Liberar o acesso", "Conferir e reservar", "Bloquear a vaga"]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["Enquanto o Sul está sem rede", ["Confirmar a vaga", "Deixar pendente"]],
+        ["Na reconexão", ["Consultar servidor", "Usar cópia local"]]
+      ]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["Estrutura", ["Total único", "Lista de registros"]],
+        ["Campos por registro", ["Hora, local e valor", "Só hora e valor"]]
+      ]
+    },
+    {
+      "goal": [0, 1],
+      "groups": [
+        ["Tratamento da falha", ["Pular o horário", "Repetir o valor anterior"]],
+        ["Dividir por", ["3 horários", "2 leituras"]]
+      ]
+    },
+    {
+      "goal": [1, 1],
+      "groups": [
+        ["Enviar ao painel", ["Média 15, com 3 de 3 leituras", "Média 15, com 2 de 3 leituras"]],
+        ["Alcance da média", ["Cidade inteira", "Pátio · período lido"]]
+      ]
+    },
+    {
+      "goal": [0, 1],
+      "groups": [
+        ["Unir por", ["Código da rota", "Ordem das linhas"]],
+        ["Menor rota sem degraus", ["A", "B", "C"]]
+      ]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["Sem degraus…", ["OU", "E"]],
+        ["Largura em centímetros", ["≥ 120", "> 120", "< 120"]]
+      ]
+    },
+    {
+      "goal": [2, 0],
+      "groups": [
+        ["Rota com a nova vistoria", ["A", "B", "C"]],
+        ["Por quê?", ["B ficou estreita", "A perdeu a escada"]]
+      ]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["Aumento real", ["100%", "10%", "20%"]],
+        ["Efeito visual causado por…", ["Eixo cortado", "Datas trocadas"]]
+      ]
+    },
+    {
+      "goal": [1, 1],
+      "groups": [
+        ["Fonte para contar entradas", ["Anúncio", "Registro da porta"]],
+        ["O anúncio conta…", ["Presenças", "Inscrições"]]
+      ]
+    },
+    {
+      "goal": [0, 1],
+      "groups": [
+        ["Início do eixo", ["Zero", "90", "100"]],
+        ["Título para publicação", ["O dobro de fãs", "Entradas por dia"]]
+      ]
+    },
+    {
+      "goal": [0, 2],
+      "groups": [
+        ["Maior parcela com rampa", ["Capital", "Estado"]],
+        ["Diferença em pontos percentuais", ["0,83", "2,00", "1,83"]]
+      ]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["A tabela identifica a esquina?", ["Sim", "Não"]],
+        ["Como verificar?", ["Vistoria local", "Usar média estadual"]]
+      ]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["Onde solicitar rampas primeiro?", ["Norte", "Sul"]],
+        [
+          "Indicador após a obra",
+          ["Travessias sem rampa", "Dinheiro gasto na obra", "Reuniões feitas"]
+        ]
+      ]
+    },
+    {
+      "goal": [0, 1],
+      "groups": [
+        ["Região mais afetada", ["Vale", "Serra"]],
+        ["Alternativa", ["Só ao vivo", "Cópia local leve"]]
+      ]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["Decisões sobre trabalho", ["Exibir só a nota", "Revisão humana"]],
+        [
+          "Línguas e tradições",
+          ["Oficinas escolhidas pela região", "Só as mais famosas, traduzidas"]
+        ]
+      ]
+    },
+    {
+      "goal": [1, 1],
+      "groups": [
+        ["Para os aparelhos em uso", ["Troca · R$ 520", "Reparo · R$ 320"]],
+        ["Para a equipe de apoio", ["Manual · R$ 120", "Curso · R$ 240"]]
+      ]
+    },
+    {
+      "goal": [1, 0, 2],
+      "cards": ["Fabricar componentes", "Extrair materiais", "Montar e transportar"]
+    },
+    {
+      "goal": [1, 0],
+      "groups": [
+        ["Reparo · custo por ano", ["R$ 90", "R$ 60", "R$ 180"]],
+        ["Menor custo por ano", ["Reparar", "Comprar novo"]]
+      ]
+    },
+    {
+      "goal": [0, 1],
+      "groups": [
+        ["Tablet seguro e atualizado", ["Apagar dados e reusar", "Reusar como está"]],
+        ["Bateria estufada", ["Guardar para a próxima mostra", "Acionar assistência"]]
+      ]
+    }
+  ]
+}

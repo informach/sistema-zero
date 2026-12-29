@@ -1,0 +1,239 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-07-contagem-inicial",
+  "title": "Contar com organização",
+  "blocks": [
+    {
+      "key": "video-7-ideia",
+      "plannedVideo": "Título: Um sabor de cada vez\n\nFala integral e direção visual no roteiro 07-contagem-inicial.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-7-ideia-1",
+      "plannedVideo": "Título: A combinação que não vale\n\nFala integral e direção visual no roteiro 07-contagem-inicial.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque nos símbolos para completar as linhas. Quantos pares você fez?",
+                "hints": [
+                  "Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.",
+                  "Conte os pares de uma linha. As outras linhas têm o mesmo tanto?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_tabela",
+                  "momento": 1,
+                  "simbolos": ["estrela", "lua", "coracao", "gota", "raio"],
+                  "molduras": ["circulo", "quadrado", "triangulo"],
+                  "cartas": [8, 15, 18]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_tabela",
+                  "resposta": 15,
+                  "whys": [
+                    {
+                      "value": 8,
+                      "text": "5 mais 3 conta as peças, não os pares. Conte os pares de cada linha."
+                    },
+                    {
+                      "value": 18,
+                      "text": "18 é demais. Conte os pares linha por linha."
+                    }
+                  ],
+                  "explanation": "Isso! 5 símbolos, 3 molduras cada: 15 pares."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: monte a tabela toda e tire só a combinação que não pode.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Complete as linhas. Quantos pares você fez sem a casa do cadeado?",
+                "hints": [
+                  "Faça linha por linha. Pule só a casa do cadeado.",
+                  "Conte os pares de cada linha."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_tabela",
+                  "momento": 2,
+                  "simbolos": ["estrela", "lua", "coracao", "gota"],
+                  "molduras": ["circulo", "quadrado", "triangulo", "losango"],
+                  "proibido": [2, 1],
+                  "cartas": [8, 15, 16]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_tabela",
+                  "resposta": 15,
+                  "whys": [
+                    {
+                      "value": 16,
+                      "text": "16 é a tabela toda. Um par é proibido."
+                    },
+                    {
+                      "value": 8,
+                      "text": "4 mais 4 conta as peças, não os pares. Conte os pares de cada linha."
+                    }
+                  ],
+                  "explanation": "Isso! 16 pares na tabela, menos o proibido: 15."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: dois ou cinco, sozinhos, não chegam a seis. Juntos, já dão sete!",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dá para pagar sem troco? Toque no preço e depois no grupo. Use cada nota só uma vez por preço.",
+                "hints": [
+                  "Junte as notas duas a duas: 2 e 5, 2 e 10, 5 e 10.",
+                  "Cada nota só pode ser usada uma vez."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "separar",
+                    "notas": [2, 5, 10],
+                    "itens": [
+                      {
+                        "texto": "7 reais"
+                      },
+                      {
+                        "texto": "9 reais"
+                      },
+                      {
+                        "texto": "12 reais"
+                      },
+                      {
+                        "texto": "13 reais"
+                      },
+                      {
+                        "texto": "15 reais"
+                      }
+                    ],
+                    "destinos": [
+                      {
+                        "texto": "dá para pagar"
+                      },
+                      {
+                        "texto": "não dá"
+                      }
+                    ]
+                  },
+                  "depois": "E com as três notas juntas, quanto dá para pagar?",
+                  "cartas": ["15 reais", "17 reais", "20 reais"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "certo": [0, 1, 0, 1, 0],
+                  "porItem": [
+                    "Junte a nota de 2 com a de 5.",
+                    "Teste as notas de duas em duas. Alguma dupla dá 9?",
+                    "Junte a nota de 2 com a de 10.",
+                    "Teste as notas de duas em duas. Alguma dupla dá 13?",
+                    "Junte a nota de 5 com a de 10."
+                  ],
+                  "resposta": 1,
+                  "porques": [
+                    "Essas são só as notas de 5 e de 10.",
+                    "",
+                    "Some de novo: 10 mais 5, mais 2."
+                  ],
+                  "explanation": "Isso! De duas em duas dão 7, 12 e 15. As três juntas dão 17."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-7-conferir",
+      "plannedVideo": "Título: Olho no engano: somar peças não conta roupas\n\nFala integral e direção visual no roteiro 07-contagem-inicial.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Um sabor de cada vez",
+      "objective": "Montar todas as combinações numa tabela, linha por linha, e tirar só a que não vale.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A combinação que não vale",
+      "objective": "Montar todas as combinações numa tabela, linha por linha, e tirar só a que não vale.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar todas as combinações numa tabela, linha por linha, e tirar só a que não vale.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: somar peças não conta roupas",
+      "objective": "Montar todas as combinações numa tabela, linha por linha, e tirar só a que não vale.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-7-ideia-2",
+    "video-7-ideia-3",
+    "video-7-ideia-4",
+    "video-7-ideia-5"
+  ]
+}

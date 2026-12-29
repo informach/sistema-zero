@@ -39,7 +39,7 @@ export const BLOCK_LEVELS: readonly BlockLevel[] = [
   'avancado-3d',
 ]
 
-/** Teto da escada (o "mostra tudo") — usado pelo reveal e pelo SettingsDrawer. */
+/** Teto da escada (o "mostra tudo") — usado pelo reveal. */
 export const MAX_BLOCK_LEVEL: BlockLevel = 'avancado-3d'
 
 const RANK: Record<BlockLevel, number> = {

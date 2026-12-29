@@ -1,0 +1,31 @@
+{
+  "computacao-faisca-a07-p01": {
+    "Está escuro no quarto da Debinha.": "O quarto está escuro. A porta e o interruptor ficam visíveis. Na cama só aparece uma silhueta.",
+    "Cadê o meu ursinho?": "A Debinha procura o ursinho e faz a pergunta com a própria voz.",
+    "Na parede tem um botão.": "A câmera aproxima a Debinha e o interruptor. O botão ganha um contorno.",
+    "quando ela aperta.": "O indicador encosta no interruptor e o clique acompanha o contato.",
+    "A lâmpada acendeu": "O quarto clareia e a cama fica visível. O ursinho continua no lugar.",
+    "Você consegue ver onde está o ursinho?": "O quarto permanece aceso. A Debinha espera sem apontar a resposta. Espere 3 segundos.",
+    "Ali, em cima da cama!": "A câmera aproxima o ursinho sobre a cama e só então mostra a Debinha abraçando o brinquedo.",
+    "Ela apertou o botão aqui embaixo,": "A Helena acompanha a linha do interruptor à lâmpada. A Debinha continua com o ursinho no colo.",
+    "Vamos brincar com outra lâmpada?": "Em outro cenário, a Helena apresenta uma lâmpada apagada com um botão de ligar.",
+    "Aperte o botão no ar com o dedo.": "A Helena faz o gesto. A lâmpada fica apagada durante a espera. Espere 2 segundos.",
+    "Acendeu!": "O clique marca o botão pressionado e a lâmpada se ilumina.",
+    "o que vai acontecer?": "A Helena espera, com o botão no mesmo lugar e a luz ainda acesa. Espere 3 segundos.",
+    "Vamos ver?": "A Helena toca de novo. O clique acompanha a luz se apagando.",
+    "O mesmo botão serve para acender e apagar a luz.": "A Helena retoma os dois efeitos ao lado da lâmpada apagada."
+  },
+  "computacao-faisca-a07-p02": {
+    "No quarto da Debinha,": "O quarto clareia no primeiro toque e escurece no segundo, sem mudar de lugar o interruptor.",
+    "A bolinha com um risquinho": "A lâmpada surge ao lado do símbolo de ligar e desligar.",
+    "também no ventilador do Dedé.": "O Dedé aparece com o ventilador desligado. O desenho de ligar é o mesmo da lâmpada.",
+    "a fitinha nem se mexe.": "A fita presa ao suporte está caída e as hélices estão paradas.",
+    "Tem dois botões.": "O painel mostra o mais à esquerda e o botão de ligar à direita. Cada desenho recebe um contorno quando é nomeado.",
+    "Aponte no ar qual deles faz o ventilador começar a girar.": "Os dois controles ficam à vista sem destaque. A fita e as hélices continuam paradas. Espere 2 segundos.",
+    "O Dedé apertou o de ligar.": "O indicador do Dedé toca o botão de ligar. As hélices começam a girar e a fita balança de leve.",
+    "E se eu quiser mais vento?": "O Zappy pergunta enquanto o ventilador gira devagar. A Helena escuta.",
+    "Qual botão pode ajudar o Dedé agora?": "A imagem para com o aparelho ligado e a fita levemente levantada. Os botões ficam sem indicação da resposta. Espere 3 segundos.",
+    "Ele tocou no sinal de mais!": "O Dedé toca o mais. As hélices aceleram e a fita sobe com o vento.",
+    "Agora é a sua vez!": "A Helena convida a acender e apagar a luz e depois a ligar o ventilador e aumentar o vento. A lâmpada e o ventilador ficam visíveis."
+  }
+}

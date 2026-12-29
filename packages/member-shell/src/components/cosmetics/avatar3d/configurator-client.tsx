@@ -1,10 +1,16 @@
 'use client'
 
 import type { MoldeDoVestuario } from '@sistemazero/arquipelago-contracts'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import dynamic from 'next/dynamic'
-import type { AvatarReturnPath } from '../../../lib/avatar-return'
-import { KidsMascot } from '../presentation'
+import { createContext, useContext } from 'react'
+import { type AvatarReturnPath, rotuloDaVolta } from '../../../lib/avatar-return'
+import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
+import { MesaFechada } from '../kids/mesa'
 import type { CosmeticsSkin } from '../skin'
+
+/** O Voltar da espera: a tela de espera do `dynamic` não recebe props. */
+const VoltaDaEspera = createContext<{ rotulo: string; voltar: () => void } | null>(null)
 
 /**
  * Carrega o configurador 3D SÓ no cliente (`ssr:false`): three/fiber/drei + o `<Canvas>`
@@ -32,37 +38,40 @@ function AdultConfiguratorLoading() {
   )
 }
 
+/** A mesma mesa fechada de quando o personagem é lido: no celular, o Voltar é a única saída. */
 function ConfiguratorLoading() {
+  const volta = useContext(VoltaDaEspera)
   return (
-    // Espelha a raiz do configurador: imersivo no celular, em fluxo a partir do `md` (senão o
-    // esqueleto cobriria a barra da esquerda enquanto o 3D carrega).
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-background md:static md:z-auto md:h-full md:min-h-0 md:flex-1">
-      <KidsMascot expression="thinking" className="size-24 animate-pulse" />
-      <p className="[font-family:var(--font-display)] font-bold text-muted-foreground">
-        Preparando seu avatar 3D…
-      </p>
-    </div>
+    <MesaFechada
+      montando="personagem"
+      titulo="Meu personagem"
+      voltar={volta?.rotulo}
+      onVoltar={volta?.voltar}
+    >
+      <EsperaDaFaixa ferramenta="personagem" />
+    </MesaFechada>
   )
 }
 
-/** `skin="adult"`: a pele da comunidade adulta (padrão: a do Kids, como sempre foi). */
+/** `skin="adult"`: a pele da comunidade adulta (padrão: a do Kids). */
 export function AvatarConfiguratorClient({
   returnTo,
   skin = 'kids',
   onReturn,
   festa,
+  faixa,
+  rostos,
 }: {
   returnTo: AvatarReturnPath
   skin?: CosmeticsSkin
   onReturn?: (saved: boolean) => void
   festa?: MoldeDoVestuario['festa']
+  /** No Kids. Sem ela, a que o Kids pôs na raiz do documento. */
+  faixa?: AgeBand | null
+  /** Os rostos da pergunta "Quais roupas você quer ver?" (as imagens moram no app). */
+  rostos?: { menina: string; menino: string }
 }) {
-  // Fundo da cena casa com o tema DA COMUNIDADE (hoje só claro), não com a
-  // preferência do SO — igual ao Estúdio (`studio-full-client`). Cosmético; `resolvedTheme` pode
-  // vir `undefined` na 1ª render (pré-hidratação) → claro por padrão, ajusta ao montar.
-  // ⚠️ O tema escuro não existe nesta plataforma desde 11/09/2026: este valor era uma
-  // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
-  // comportamento. Se o eixo claro/escuro voltar, ele volta com atributo e hook próprios.
+  // O tema escuro não existe nesta plataforma desde 11/09/2026.
   if (skin === 'adult')
     return (
       <AdultAvatarConfiguratorLoader
@@ -72,5 +81,19 @@ export function AvatarConfiguratorClient({
         festa={festa}
       />
     )
-  return <AvatarConfigurator dark={false} returnTo={returnTo} onReturn={onReturn} festa={festa} />
+  const volta = {
+    rotulo: rotuloDaVolta(returnTo, Boolean(onReturn)),
+    voltar: () => (onReturn ? onReturn(false) : window.location.assign(returnTo)),
+  }
+  return (
+    <VoltaDaEspera.Provider value={volta}>
+      <AvatarConfigurator
+        faixa={faixa}
+        returnTo={returnTo}
+        onReturn={onReturn}
+        festa={festa}
+        rostos={rostos}
+      />
+    </VoltaDaEspera.Provider>
+  )
 }

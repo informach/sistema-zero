@@ -1,0 +1,822 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 195,
+      "y": 150,
+      "escala": 1.11
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 518,
+      "y": 162,
+      "escala": 1.03,
+      "de": "Na praça",
+      "ate": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1681,
+      "y": 186,
+      "escala": 1.07,
+      "de": "Na praça",
+      "ate": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-regua-partida",
+      "id": "rever-regua",
+      "x": 475,
+      "y": 419,
+      "escala": 0.92,
+      "ate": "Na praça"
+    },
+    {
+      "arte": "clube-detetive-lapis-escola",
+      "id": "rever-lapis",
+      "x": 529,
+      "y": 318,
+      "escala": 0.92,
+      "ate": "Na praça"
+    },
+    {
+      "arte": "clube-detetive-laco-rosa",
+      "id": "laco-rosa",
+      "x": 707,
+      "y": 272,
+      "escala": 0.96,
+      "de": "Na praça",
+      "ate": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fita-metros",
+      "id": "medida-rosa",
+      "x": 761,
+      "y": 596,
+      "escala": 1,
+      "de": "a da debinha tem",
+      "ate": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-laco-azul",
+      "id": "laco-azul",
+      "x": 1121,
+      "y": 272,
+      "escala": 0.96,
+      "de": "Na praça",
+      "ate": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fita-cento",
+      "id": "medida-azul",
+      "x": 1131,
+      "y": 596,
+      "escala": 1,
+      "de": "a do dedé tem",
+      "ate": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-nome-b",
+      "id": "nome-b",
+      "x": 429,
+      "y": 335,
+      "escala": 0.98,
+      "de": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-corda-rosa",
+      "id": "corda-rosa",
+      "x": 660,
+      "y": 335,
+      "escala": 1,
+      "de": "Um metro tem",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-nome-d",
+      "id": "nome-d",
+      "x": 429,
+      "y": 604,
+      "escala": 0.98,
+      "de": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-corda-azul",
+      "id": "corda-azul",
+      "x": 660,
+      "y": 604,
+      "escala": 1,
+      "de": "Um metro tem",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-fita-metros",
+      "id": "metros",
+      "x": 804,
+      "y": 286,
+      "escala": 1,
+      "de": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Um metro tem",
+      "pulsar": ["unidades diferentes"]
+    },
+    {
+      "arte": "clube-detetive-fita-cento",
+      "id": "cento-cm",
+      "x": 804,
+      "y": 566,
+      "escala": 1,
+      "de": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Um metro tem",
+      "pulsar": ["unidades diferentes"]
+    },
+    {
+      "arte": "clube-detetive-fita-cento",
+      "id": "azul-cm",
+      "x": 799,
+      "y": 690,
+      "escala": 1,
+      "de": "Um metro tem",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-traco-final",
+      "id": "traco-final",
+      "x": 650,
+      "y": 321,
+      "escala": 1,
+      "de": "Um metro tem",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-fita-parcial",
+      "id": "pedaco-0",
+      "x": 665,
+      "y": 210,
+      "escala": 1,
+      "de": "Um metro tem",
+      "ate": "Agora sim"
+    },
+    {
+      "arte": "clube-detetive-fita-parcial",
+      "id": "pedaco-1",
+      "x": 1065,
+      "y": 210,
+      "escala": 1,
+      "de": "então dois metros",
+      "ate": "Agora sim"
+    },
+    {
+      "arte": "clube-detetive-fita-soma",
+      "id": "fita-soma",
+      "x": 915,
+      "y": 202,
+      "escala": 1,
+      "de": "Agora sim",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-sobra-corda",
+      "id": "sobra-corda",
+      "x": 1260,
+      "y": 413,
+      "escala": 1,
+      "de": "de cento e cinquenta",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-fita-metade",
+      "id": "fita-metade",
+      "x": 1259,
+      "y": 472,
+      "escala": 1,
+      "de": "faltam cinquenta",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-tela-regua",
+      "id": "painel",
+      "x": 397,
+      "y": 189,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-regua-inteira",
+      "id": "regua-jogo",
+      "x": 443,
+      "y": 456,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois toque"
+    },
+    {
+      "arte": "clube-detetive-fita-rosa",
+      "id": "fita-jogo",
+      "x": 953,
+      "y": 333,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois toque",
+      "mover": [
+        {
+          "em": "Ela vai até",
+          "x": 503,
+          "y": 333,
+          "duracao": 0.94,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guias-fita",
+      "id": "guias",
+      "x": 949,
+      "y": 403,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois toque",
+      "mover": [
+        {
+          "em": "Ela vai até",
+          "x": 499,
+          "y": 403,
+          "duracao": 0.94,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "palpite-0",
+      "x": 690,
+      "y": 633,
+      "escala": 0.89,
+      "de": "Agora é a sua vez",
+      "ate": "quando acertar"
+    },
+    {
+      "arte": "clube-detetive-cubos-5",
+      "id": "palpite-1",
+      "x": 876,
+      "y": 633,
+      "escala": 0.89,
+      "de": "Agora é a sua vez",
+      "ate": "quando acertar"
+    },
+    {
+      "arte": "clube-detetive-cubos-8",
+      "id": "palpite-2",
+      "x": 1062,
+      "y": 633,
+      "escala": 0.89,
+      "de": "Agora é a sua vez",
+      "ate": "quando acertar"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "levar",
+      "x": 1028,
+      "y": 394,
+      "escala": 0.95,
+      "de": "toque na fita rosa",
+      "ate": "Depois toque",
+      "mover": [
+        {
+          "em": "Ela vai até",
+          "x": 578,
+          "y": 394,
+          "duracao": 0.94,
+          "arco": 0
+        }
+      ],
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-fita-quatro-m",
+      "id": "fita-quatro-m",
+      "x": 477,
+      "y": 324,
+      "escala": 0.62,
+      "de": "Depois toque"
+    },
+    {
+      "arte": "clube-detetive-fita-quatro-cm",
+      "id": "fita-quatro-cm",
+      "x": 440,
+      "y": 487,
+      "escala": 0.73,
+      "de": "Depois toque"
+    },
+    {
+      "arte": "clube-detetive-fita-baixo",
+      "id": "fita-baixo",
+      "x": 564,
+      "y": 478,
+      "escala": 1,
+      "de": "Depois toque"
+    },
+    {
+      "arte": "clube-detetive-metro-0",
+      "id": "amarelo-0",
+      "x": 564,
+      "y": 303,
+      "escala": 1,
+      "de": "Depois toque",
+      "ate": {
+        "fala": "toque em cada metro",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-metro-1",
+      "id": "verde-0",
+      "x": 564,
+      "y": 303,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada metro",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-soma-cm-1",
+      "id": "contador-0",
+      "x": 1230,
+      "y": 219,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada metro",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em cada metro",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-metro-0",
+      "id": "amarelo-1",
+      "x": 764,
+      "y": 303,
+      "escala": 1,
+      "de": "Depois toque",
+      "ate": {
+        "fala": "toque em cada metro",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-metro-1",
+      "id": "verde-1",
+      "x": 764,
+      "y": 303,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada metro",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-soma-cm-2",
+      "id": "contador-1",
+      "x": 1230,
+      "y": 219,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada metro",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em cada metro",
+        "offset": 1.3900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-metro-0",
+      "id": "amarelo-2",
+      "x": 964,
+      "y": 303,
+      "escala": 1,
+      "de": "Depois toque",
+      "ate": {
+        "fala": "toque em cada metro",
+        "offset": 1.3900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-metro-1",
+      "id": "verde-2",
+      "x": 964,
+      "y": 303,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada metro",
+        "offset": 1.3900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-soma-cm-3",
+      "id": "contador-2",
+      "x": 1230,
+      "y": 219,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada metro",
+        "offset": 1.3900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em cada metro",
+        "offset": 1.9500000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-metro-0",
+      "id": "amarelo-3",
+      "x": 1164,
+      "y": 303,
+      "escala": 1,
+      "de": "Depois toque",
+      "ate": {
+        "fala": "toque em cada metro",
+        "offset": 1.9500000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-metro-1",
+      "id": "verde-3",
+      "x": 1164,
+      "y": 303,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada metro",
+        "offset": 1.9500000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-soma-cm-4",
+      "id": "contador-3",
+      "x": 1230,
+      "y": 219,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada metro",
+        "offset": 1.9500000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tocar",
+      "x": 603,
+      "y": 381,
+      "escala": 0.93,
+      "de": "toque em cada metro",
+      "ate": "Quantos centímetros",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em cada metro",
+            "offset": 0.4,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 803,
+          "y": 381,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque em cada metro",
+            "offset": 0.9600000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1003,
+          "y": 381,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque em cada metro",
+            "offset": 1.52,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1203,
+          "y": 381,
+          "duracao": 0.37,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fita-sobra",
+      "id": "sobra",
+      "x": 1364,
+      "y": 479,
+      "escala": 1,
+      "de": "Quantos centímetros",
+      "pulsar": ["olhe o pedacinho"]
+    },
+    {
+      "arte": "clube-detetive-chute-31",
+      "id": "resposta-31",
+      "x": 703,
+      "y": 637,
+      "escala": 1,
+      "de": "Quantos centímetros"
+    },
+    {
+      "arte": "clube-detetive-chute-35",
+      "id": "resposta-35",
+      "x": 886,
+      "y": 637,
+      "escala": 1,
+      "de": "Quantos centímetros"
+    },
+    {
+      "arte": "clube-detetive-chute-431",
+      "id": "resposta-431",
+      "x": 1069,
+      "y": 637,
+      "escala": 1,
+      "de": "Quantos centímetros"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "nome-b",
+      "plano": "detalhe",
+      "zoom": 1.36,
+      "centroX": 945,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "cento e cinquenta parece",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para comparar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "painel",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 958,
+      "centroY": 511,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Conte os espaços a partir",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "a gente conta",
+      "pose": "apresentar",
+      "segundos": 2.7,
+      "alvo": "rever-regua"
+    },
+    {
+      "ator": "helena",
+      "em": "Qual corda",
+      "pose": "escuta",
+      "segundos": 3.52,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Qual corda",
+      "pose": "pensar",
+      "segundos": 3.52,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Qual corda",
+      "pose": "pensar",
+      "segundos": 3.52,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "para comparar",
+      "pose": "apresentar",
+      "segundos": 2.48,
+      "alvo": "corda-rosa"
+    },
+    {
+      "ator": "helena",
+      "em": "ela começa no cinco",
+      "pose": "apresentar",
+      "segundos": 1.78,
+      "alvo": "fita-jogo"
+    },
+    {
+      "ator": "helena",
+      "em": "Quanto mede a fita",
+      "pose": "escuta",
+      "segundos": 3.82,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Comparar duas cordas enroladas.",
+      "ilustracao": "laco-rosa"
+    },
+    {
+      "acao": "Trocar cada metro por cem centímetros.",
+      "ilustracao": "pedaco-0"
+    },
+    {
+      "acao": "A sobra de cinquenta é a diferença.",
+      "ilustracao": "sobra-corda"
+    },
+    {
+      "acao": "A fita começa no cinco e termina no oito.",
+      "ilustracao": "fita-jogo"
+    },
+    {
+      "acao": "A fita desliza ao zero depois do toque.",
+      "ilustracao": "levar"
+    },
+    {
+      "acao": "Trocar os quatro metros por centímetros.",
+      "ilustracao": "tocar"
+    },
+    {
+      "acao": "Localizar a diferença antes de escolher o cartão.",
+      "ilustracao": "sobra"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "toque em cada metro",
+          "offset": 0.27,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.075
+      },
+      {
+        "em": {
+          "fala": "toque em cada metro",
+          "offset": 0.8300000000000001,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.075
+      },
+      {
+        "em": {
+          "fala": "toque em cada metro",
+          "offset": 1.3900000000000001,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.075
+      },
+      {
+        "em": {
+          "fala": "toque em cada metro",
+          "offset": 1.9500000000000002,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.075
+      }
+    ]
+  }
+}

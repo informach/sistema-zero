@@ -1,0 +1,198 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-10-garantir-e-pensar-no-pior-caso",
+  "title": "Garantir é pensar no pior caso",
+  "blocks": [
+    {
+      "key": "video-10-ideia",
+      "plannedVideo": "Título: Sorte não é certeza\n\nFala integral e direção visual no roteiro 10-garantir-e-pensar-no-pior-caso.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-10-ideia-1",
+      "plannedVideo": "Título: Encher até o limite\n\nFala integral e direção visual no roteiro 10-garantir-e-pensar-no-pior-caso.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: para garantir, monte o pior caso e ponha mais uma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o pior caso: ponha 3 peças em cada caixa.",
+                "hints": [
+                  "Espalhe: ponha nas caixas por igual, sem deixar 4 numa.",
+                  "Toque numa caixa para pôr a próxima peça."
+                ],
+                "config": {
+                  "mechanic": "aula_con_caixas",
+                  "momento": 1,
+                  "caixas": 2,
+                  "limite": 3,
+                  "pecas": 8,
+                  "lacunas": [1, 1],
+                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_caixas",
+                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "outro": "Conte as peças nas duas caixas."
+                    },
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "Com 6 dá para não ter 4. Conte a peça a mais."
+                        }
+                      ],
+                      "outro": "Some a peça a mais às que já estavam."
+                    }
+                  ],
+                  "falas": [
+                    "Monte o pior caso: ponha 3 peças em cada caixa.",
+                    "3 em cada: é o pior caso. Quantas peças você pôs?",
+                    "6 peças e ainda nenhuma caixa com 4. Ponha mais uma.",
+                    "Mais uma fez 4 numa caixa! Quantas peças ao todo?"
+                  ],
+                  "explanation": "Isso! No pior caso, 3 em cada: 6. Mais uma garante 4: 7."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o pior caso enche todas as caixas até o limite, sem passar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora monte o pior caso nestas caixas, sem deixar 4 numa.",
+                "hints": [
+                  "Encha todas as caixas por igual, uma de cada vez.",
+                  "Com todas com 3, o que faz a próxima peça?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_caixas",
+                  "momento": 2,
+                  "caixas": 4,
+                  "limite": 3,
+                  "pecas": 16,
+                  "lacunas": [2],
+                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_caixas",
+                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
+                  "registro": [
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Com 12 todas ficam com 3."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "16 é 4 em todas. Basta uma caixa com 4."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é numa caixa só, se tiver sorte. Garantir é no pior caso."
+                        }
+                      ],
+                      "outro": "Conte as peças postas: o pior caso e mais uma."
+                    }
+                  ],
+                  "falas": [
+                    "Agora monte o pior caso nestas caixas, sem deixar 4 numa.",
+                    "Todas com 3: é o pior caso. E a próxima peça?",
+                    "Com mais uma, uma caixa ficou com 4! Quantas peças garantem 4?"
+                  ],
+                  "explanation": "Isso! Com 12, todas podem ficar com 3. Com 13, alguma fica com 4."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-10-conferir",
+      "plannedVideo": "Título: Olho no engano: encher demais\n\nFala integral e direção visual no roteiro 10-garantir-e-pensar-no-pior-caso.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Sorte não é certeza",
+      "objective": "Descobrir quantas peças garantem um resultado, montando o pior caso até o limite e pondo mais uma, e explicar por que sorte não é certeza.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Encher até o limite",
+      "objective": "Descobrir quantas peças garantem um resultado, montando o pior caso até o limite e pondo mais uma, e explicar por que sorte não é certeza.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Descobrir quantas peças garantem um resultado, montando o pior caso até o limite e pondo mais uma, e explicar por que sorte não é certeza.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: encher demais",
+      "objective": "Descobrir quantas peças garantem um resultado, montando o pior caso até o limite e pondo mais uma, e explicar por que sorte não é certeza.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-conferir"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+[engaging, conversational voice] De 1.000 peças, 50 têm defeito. Um teste acusa 45 dessas e também acusa 90 peças boas. Uma peça foi acusada. Qual é a chance de ela ter defeito?

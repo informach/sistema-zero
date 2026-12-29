@@ -1,0 +1,449 @@
+{
+  "quizVA": [
+    [
+      "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas?",
+      "Não; é preciso somar o valor de cada nota.",
+      "Sim; a maior quantidade de notas sempre vale mais.",
+      "Sim; toda nota tem o mesmo valor.",
+      "Quantidade de cédulas e valor monetário são grandezas distintas."
+    ],
+    [
+      "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título?",
+      "Não; emitir CDB e decidir a meta da Selic são funções diferentes.",
+      "Sim; o banco com maior taxa define a meta.",
+      "Sim; toda instituição financeira tem essa função.",
+      "A meta da Selic é decidida pelo Copom no Banco Central."
+    ],
+    [
+      "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda?",
+      "Comparar o conjunto com comprar apenas o que atende ao objetivo.",
+      "Aceitar porque o brinde elimina qualquer custo.",
+      "Usar o limite do cartão como nova renda.",
+      "O custo de uma oferta inclui o conjunto e aquilo a que se renuncia."
+    ],
+    [
+      "Você tem R$ 1.800 e já comprometeu R$ 950 com o aluguel da república. Uma nova compra custa R$ 870. Sem nova entrada, qual conclusão vale?",
+      "Faltam R$ 20 para essa nova compra.",
+      "O dinheiro comprometido pode ser usado de novo.",
+      "A compra cabe porque o valor inicial era maior.",
+      "Depois do compromisso restam R$ 850; a nova compra supera esse valor em R$ 20."
+    ],
+    [
+      "Um ingresso a R$ 10 vende 50. Cada R$ 1 a mais tira 5 compradores. Qual destes preços traz mais dinheiro?",
+      "R$ 10.",
+      "R$ 12.",
+      "R$ 15.",
+      "A R$ 10, são R$ 500. A R$ 12, saem 40 ingressos e entram R$ 480. A R$ 15, saem 25 e entram R$ 375."
+    ],
+    [
+      "Você guarda R$ 10 no mês 1, R$ 20 no mês 2 e segue assim até R$ 120 no mês 12. Quanto junta no ano?",
+      "R$ 780.",
+      "R$ 1.440.",
+      "R$ 660.",
+      "O primeiro mês e o último somam R$ 130. São 6 pares, e 6 vezes R$ 130 dá R$ 780."
+    ],
+    [
+      "Duas coleções têm 80 e 160 itens. Separamos metade de cada uma. Qual comparação está correta?",
+      "As metades são 40 e 80; a segunda tem o dobro de itens.",
+      "As duas metades têm o mesmo número porque ambas são 50%.",
+      "A porcentagem aumenta só porque a coleção é maior.",
+      "A relação metade fica igual, mas a base da segunda coleção é o dobro."
+    ],
+    [
+      "Um fone de R$ 500,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?",
+      480,
+      null,
+      null,
+      "Multiplique por 1,20 e depois por 0,80. O desconto é de R$ 120 sobre R$ 600."
+    ],
+    [
+      "Um boleto de R$ 600 atrasou 20 dias. A multa é de 2%, e os juros simples são de 1% ao mês. Quanto pagar?",
+      616,
+      null,
+      null,
+      "A multa é de R$ 12. Os juros do mês são R$ 6, e 20 dias são dois terços, R$ 4. O total é R$ 616.",
+      "Some a multa de 2% uma vez só. Depois calcule os juros de 20 dias, com o mês de 30."
+    ],
+    [
+      "Um capital chegou a R$ 665,50 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
+      500,
+      null,
+      null,
+      "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo."
+    ],
+    [
+      "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?",
+      "A disponibilidade para a despesa e as condições completas das alternativas.",
+      "Só o menor total, ignorando a despesa de amanhã.",
+      "Somente o valor da menor parcela anunciada.",
+      "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta."
+    ],
+    [
+      "No mesmo período, o saldo líquido rende 10% e a inflação é 5%. Qual é o ganho real, em porcentagem, arredondado a duas casas?",
+      4.76,
+      null,
+      null,
+      "Divida o fator do retorno pelo fator da inflação e subtraia 1. A diferença simples é uma aproximação."
+    ],
+    [
+      "Um empréstimo de R$ 2.000 tem juros de 3% ao mês. A amortização é de R$ 500 por mês. Quanto é a segunda parcela?",
+      "R$ 545.",
+      "R$ 560.",
+      "R$ 500.",
+      "Depois do primeiro mês, a dívida é de R$ 1.500. Os juros são 3% disso, R$ 45. A parcela é R$ 500 + R$ 45 = R$ 545."
+    ],
+    [
+      "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção?",
+      "Não; precisamos separar variação de preços e de volume.",
+      "Sim; valores nominais e quantidades sempre crescem igual.",
+      "Sim; preços nunca afetam medidas em reais.",
+      "O valor nominal pode variar por volume, preços ou ambos."
+    ],
+    [
+      "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?",
+      "Não; finalidade, prazo, acesso e riscos precisam ser comparados.",
+      "Sim; há um produto melhor para todo mundo.",
+      "Sim; só a taxa anunciada determina a escolha.",
+      "A adequação depende da situação e das condições."
+    ],
+    [
+      "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos?",
+      "Proteção de crédito não elimina automaticamente perda de mercado.",
+      "Toda garantia mantém qualquer preço fixo.",
+      "Oscilação de preço é sempre inadimplência do emissor.",
+      "Crédito e mercado são fontes diferentes de risco."
+    ],
+    [
+      "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento?",
+      "Não; a venda antecipada pode ter preço diferente.",
+      "Sim; renda fixa impede qualquer oscilação.",
+      "Sim; a data da venda não importa.",
+      "A regra contratada e o preço de saída antecipada são aspectos distintos."
+    ],
+    [
+      "Uma aplicação rende 100% de uma referência. O valor dessa referência no futuro não foi informado. O que sabemos?",
+      "A regra é conhecida, mas o rendimento nominal futuro depende da referência.",
+      "O retorno futuro é exatamente 100% do capital.",
+      "O retorno não tem regra contratada.",
+      "O percentual multiplica a referência; ele não informa sozinho o percentual sobre o capital."
+    ],
+    [
+      "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe?",
+      "A regra depende do cenário e da data dos depósitos.",
+      "A frase só erra porque poupança é ação de empresa.",
+      "Não existe; toda regra financeira é imutável.",
+      "As condições e o patamar da Selic precisam ser considerados."
+    ],
+    [
+      "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar?",
+      "As regras específicas de cada título, pois não são automaticamente iguais.",
+      "Nada; todos têm o mesmo fluxo e acesso.",
+      "Só a cor do anúncio.",
+      "Tesouro Reserva, Selic, Prefixado e outros têm características que devem ser distinguidas."
+    ],
+    [
+      "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los?",
+      "RDC se liga à cooperativa; CDB ao banco emissor.",
+      "Ambos são índices de inflação.",
+      "RDC é sempre uma ação estrangeira.",
+      "Identificar o emissor e a natureza do compromisso esclarece as siglas."
+    ],
+    [
+      "Dois produtos cobertos do mesmo grupo de bancos somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente?",
+      "Não; os créditos cobertos são somados nesse grupo de bancos.",
+      "Sim; cada produto cria um limite novo.",
+      "Sim; trocar o nome do produto elimina o teto.",
+      "É necessário considerar o conjunto e também as demais regras de cobertura."
+    ],
+    [
+      "Uma participação pagou R$ 30 de distribuição. O preço de venda e o valor pago não foram informados. O que podemos concluir?",
+      "A distribuição sozinha não demonstra o retorno total.",
+      "A distribuição prova lucro total de R$ 30.",
+      "A distribuição impede perda na venda.",
+      "O retorno total depende também da variação de preço e dos custos aplicáveis."
+    ],
+    [
+      "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir?",
+      "FII e Fiagro.",
+      "CDB e saldo de cartão.",
+      "IPCA e limite de crédito.",
+      "Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos."
+    ],
+    [
+      "Um empréstimo de R$ 500 desconta R$ 20 de tarifa no começo. Um mês depois, devolvem-se R$ 516. Qual é o custo total do mês, em porcentagem?",
+      7.5,
+      null,
+      null,
+      "Entram R$ 480 e saem R$ 516. São R$ 36 a mais, e 36 ÷ 480 = 0,075. O custo é de 7,5%.",
+      "Divida o que foi pago a mais pelo dinheiro que entrou na conta, já sem a tarifa."
+    ],
+    [
+      "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?",
+      "A taxa e as datas de cada fluxo, com uma data de referência.",
+      "Só contar o número de parcelas.",
+      "Afirmar que os totais iguais tornam todas as condições iguais.",
+      "A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas."
+    ],
+    [
+      "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança?",
+      "Interromper e verificar por um canal oficial, sem entregar o código.",
+      "Usar outro código pessoal para testar.",
+      "Enviar o código para não perder a oferta.",
+      "Código e urgência não devem substituir verificação; o estudo não exige transação real."
+    ],
+    [
+      "Uma planilha rende 1% ao mês e fecha o mês 1 com R$ 2.000. De quanto são os juros do mês 2?",
+      "R$ 20.",
+      "R$ 2.020.",
+      "R$ 200.",
+      "1% de R$ 2.000 são R$ 20. A conta usa o saldo do mês anterior. O mês 2 fecha com R$ 2.020."
+    ],
+    [
+      "Uma instituição é supervisora, e outra oferece um produto financeiro. Exercem necessariamente a mesma função?",
+      "Não. Supervisão e oferta de serviços são funções diferentes.",
+      "CVM é um índice de inflação.",
+      "Todo serviço financeiro tem exatamente o mesmo supervisor.",
+      "CVM acompanha o mercado de valores mobiliários; Banco Central e outros supervisores têm campos próprios."
+    ],
+    [
+      "Um investimento rendeu 3%, 12%, 4% e 5% em quatro anos. Qual é a média, e quantos pontos separam o melhor ano do pior?",
+      "Média de 6% e 9 pontos.",
+      "Média de 12% e 3 pontos.",
+      "Média de 6% e 2 pontos.",
+      "3 + 12 + 4 + 5 = 24, e 24 ÷ 4 = 6. Do pior ano, com 3%, ao melhor, com 12%, são 9 pontos."
+    ],
+    [
+      "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?",
+      "Não. É preciso separar aporte novo e rendimento.",
+      "Sim. Todo aumento de saldo é rendimento.",
+      "Sim, se ninguém sacou.",
+      "Tire o depósito da diferença. Só o que restar é rendimento."
+    ],
+    [
+      "Um título IPCA+ é vendido antes do vencimento. O nome garante um preço de venda sempre crescente?",
+      "Não. A venda antecipada pode ter oscilação de preço.",
+      "O nome IPCA+ significa participação societária.",
+      "Todo título público paga dividendos de uma empresa.",
+      "Selic acompanha uma referência de juros; Prefixado tem taxa definida; IPCA+ combina inflação e taxa."
+    ],
+    [
+      "Duas amigas querem a mesma quantia aos 60 anos. Uma começa aos 20, e a outra, aos 40. O que muda para quem começa depois?",
+      "Precisa de um depósito maior por mês.",
+      "Precisa só do dobro do depósito, porque tem metade do tempo.",
+      "Nada muda, porque a meta é a mesma.",
+      "Quem começa depois tem menos meses e menos juros sobre juros. Por isso, até o dobro do depósito pode não bastar."
+    ],
+    [
+      "Uma oferta cita 100% da Selic e resgate todos os dias. Essas duas informações bastam para concluir que não há condição alguma a ler?",
+      "Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
+      "Sim. Render 100% da Selic libera o dinheiro a qualquer hora.",
+      "Sim. Produtos com nomes parecidos têm todas as regras idênticas.",
+      "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso."
+    ],
+    [
+      "Um produto tem o nome de um setor econômico. Isso dispensa conhecer emissor, prazo e regra?",
+      "Não. O setor ligado ao título não substitui as condições do produto.",
+      "Comprar LCI é comprar diretamente uma casa.",
+      "LCA significa tornar-se dono de uma fazenda.",
+      "LCI se liga ao setor imobiliário; LCA, ao agronegócio, como títulos de instituições financeiras."
+    ],
+    [
+      "Um material usa FGC e FGCoop como nomes intercambiáveis. Qual revisão precisa fazer?",
+      "Distinguir os mecanismos e consultar as regras de cada um.",
+      "RDC e RDB são a mesma sigla.",
+      "FGCoop é o nome de uma ação de banco.",
+      "RDC é depósito cooperativo; RDB é depósito bancário; cooperativas têm mecanismo próprio, o FGCoop."
+    ],
+    [
+      "Uma moto de R$ 10.000 perde 10% do valor por ano. Quanto ela vale depois de 2 anos?",
+      "R$ 8.100.",
+      "R$ 8.000.",
+      "R$ 9.000.",
+      "Depois de 1 ano, ela vale R$ 9.000. No segundo ano, perde 10% de R$ 9.000, que são R$ 900. Ficam R$ 8.100."
+    ],
+    [
+      "Uma cota custa R$ 100 e paga R$ 0,90 por mês. Outra custa R$ 60 e paga R$ 0,60. Qual paga a maior porcentagem do preço?",
+      "A de R$ 60, com 1%.",
+      "A de R$ 100, porque paga R$ 0,90.",
+      "As duas pagam a mesma porcentagem.",
+      "R$ 0,90 é 0,9% de R$ 100. R$ 0,60 é 1% de R$ 60. O pagamento maior em reais nem sempre é o maior em porcentagem."
+    ],
+    [
+      "Uma ação custa US$ 80, e 8 BDRs formam 1 ação. O dólar está a R$ 5. Quanto vale um BDR?",
+      "R$ 50.",
+      "R$ 400.",
+      "R$ 10.",
+      "US$ 80 vezes R$ 5 dá R$ 400. Dividido em 8 partes, cada BDR vale R$ 50."
+    ],
+    [
+      "Uma empresa distribuiu resultado uma vez. Isso permite prometer um pagamento igual todo mês?",
+      "Não. A distribuição observada não é promessa de pagamento fixo futuro.",
+      "Dividendo é juro fixo garantido mensalmente.",
+      "O preço de venda sozinho sempre mostra todo retorno.",
+      "O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes."
+    ],
+    [
+      "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes de passar para o mês e de somar a TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?",
+      "Colocar taxas e condições no mesmo período antes de comparar.",
+      "Comparar só os números, pois o símbolo % elimina a diferença de período.",
+      "Somar as duas taxas e atribuir o resultado a qualquer poupança.",
+      "Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas."
+    ],
+    [
+      "A calculadora mostra log 2 = 0,301 e log 1,05 = 0,0212. Em quantos meses um valor dobra, a 5% ao mês?",
+      "15 meses.",
+      "20 meses.",
+      "14 meses.",
+      "0,301 ÷ 0,0212 dá cerca de 14,2. No mês 14, o valor ainda não dobrou. É preciso completar o mês 15."
+    ],
+    [
+      "Uma meta de R$ 3.000 tem R$ 500 guardados. Se o prazo for de 12 meses, qual é o menor aporte mensal em reais inteiros, sem juros?",
+      "R$ 209",
+      "R$ 208",
+      "R$ 250",
+      "Faltam R$ 2.500. Doze vezes R$ 208 dão R$ 2.496. Arredonde o aporte para cima."
+    ],
+    [
+      "Um tênis custa 3 vezes de R$ 100, sem juros no anúncio, ou R$ 270 à vista. Quanto custa parcelar?",
+      "R$ 30 a mais.",
+      "Nada, porque o anúncio diz sem juros.",
+      "R$ 100 a mais.",
+      "As 3 parcelas somam R$ 300. R$ 300 - R$ 270 = R$ 30. Esse é o custo de pagar aos poucos."
+    ],
+    [
+      "Na primeira cesta, 60% do gasto sobe 10% e os outros 40% caem 5%. Qual é a variação do custo?",
+      "Alta de 4%",
+      "Alta de 2,5%",
+      "Alta de 5%",
+      "O primeiro grupo soma 6 pontos percentuais. O segundo retira 2."
+    ],
+    [
+      "Um título paga R$ 1.320 daqui a 1 ano. Qual é o preço dele com a taxa do mercado em 10% ao ano?",
+      "R$ 1.200.",
+      "R$ 1.188.",
+      "R$ 1.452.",
+      "R$ 1.320 ÷ 1,1 = R$ 1.200. Tirar 10% de R$ 1.320 daria R$ 1.188, que não chega a R$ 1.320 com mais 10%."
+    ],
+    [
+      "Uma família quer trocar de carro sem pressa e não quer pagar juros. Qual caminho combina, e qual é o cuidado?",
+      "Consórcio, sabendo que o carro pode demorar.",
+      "Financiamento, porque o carro vem na hora.",
+      "Consórcio, porque o carro sai no primeiro mês.",
+      "O consórcio cobra taxa de administração, e não juros. A data depende de sorteio ou de lance."
+    ],
+    [
+      "Num grupo, cada pessoa traz mais 2. No nível 1, entram 2 pessoas. Quantas entram no nível 10?",
+      "1.024.",
+      "20.",
+      "100.",
+      "2 elevado a 10 dá 1.024. O número dobra a cada nível. Por isso, falta gente bem antes do que parece."
+    ]
+  ],
+  "fontesVA": {
+    "2": [
+      "Tabela do banco",
+      "Comunicado do Copom",
+      "Uma oferta mostra a taxa do banco. Quem estabelece a meta nacional?"
+    ],
+    "13": [
+      "Anúncio do empréstimo",
+      "Extrato da dívida",
+      "O anúncio mostra só o total das quatro parcelas. Procure a dívida que resta hoje."
+    ],
+    "15": [
+      "Ranking do último mês",
+      "Prazos de resgate",
+      "Um bom mês não informa quando o dinheiro estará disponível."
+    ],
+    "16": [
+      "Histórico de preços",
+      "Registro de vencimento e pagamento",
+      "Uma queda de preço, sozinha, não prova que uma dívida deixou de ser paga."
+    ],
+    "17": [
+      "Taxa prometida no vencimento",
+      "Custo de compra e oferta atual",
+      "A taxa vale nas condições contratadas. A venda de hoje depende do preço de recompra."
+    ],
+    "19": [
+      "Saldo deste mês",
+      "Data do depósito e regra vigente",
+      "O saldo de uma conta pode incluir novos depósitos e retiradas."
+    ],
+    "20": [
+      "Resumo de outro ano",
+      "Fichas datadas dos títulos",
+      "A regra pode ter mudado. Confira a data e quais títulos foram consultados."
+    ],
+    "21": [
+      "Tela do aplicativo",
+      "Contrato de emissão",
+      "O aplicativo distribui o produto. Procure quem assume a obrigação de pagar."
+    ],
+    "24": [
+      "Nome comercial do fundo",
+      "Composição atual da carteira",
+      "O nome do fundo pode continuar igual enquanto os ativos mudam."
+    ],
+    "27": [
+      "Perfil de quem enviou",
+      "Canal oficial aberto por você",
+      "Nome, foto e marca podem ser copiados. Evite links enviados na mensagem."
+    ],
+    "28": [
+      "Saldo do último mês",
+      "Fórmula de cada coluna",
+      "O saldo mostra só o resultado. O erro está na conta que levou até ele."
+    ],
+    "29": [
+      "Faixa de lucro anunciada",
+      "Atribuições do supervisor",
+      "Uma projeção de lucro não diz quem avalia a adequação da oferta."
+    ],
+    "32": [
+      "Índice do último mês",
+      "Proposta de recompra",
+      "A inflação de um mês não determina sozinha o preço de saída hoje."
+    ],
+    "33": [
+      "Taxa de um mês",
+      "Quanto rendem os depósitos novos",
+      "A taxa de um mês vale para os dois planos. Procure quanto juntam os depósitos feitos depois dos 28."
+    ],
+    "34": [
+      "Taxa anual do título",
+      "Calendário de crédito do resgate",
+      "Rentabilidade não garante dinheiro disponível na data da conta."
+    ],
+    "35": [
+      "Setor financiado",
+      "Datas de liberação",
+      "O setor ajuda a interpretar a sigla. Qual informação resolve a questão do prazo?"
+    ],
+    "36": [
+      "Nome da instituição",
+      "Natureza do produto e cobertura",
+      "A mesma instituição pode oferecer produtos com proteções diferentes."
+    ],
+    "38": [
+      "Rendimento do próximo mês",
+      "Preço de compra e rendimentos do ano",
+      "O próximo mês ainda não aconteceu. Procure o que Dedé pagou e o que já recebeu."
+    ],
+    "39": [
+      "Preço da ação na semana passada",
+      "Quantas ações os BDRs formam e o valor pago",
+      "O preço da ação não diz quanto a empresa pagou. Procure o dividendo por ação."
+    ],
+    "40": [
+      "Preço de hoje da ação",
+      "Aviso de pagamento e posição elegível",
+      "O preço de negociação e o valor distribuído por ação são dados distintos."
+    ]
+  },
+  "filmLines": [
+    "Planeje a mostra de cinema. Escolha a sala, o preço e o público esperado. Guarde duas propostas para comparar.",
+    "Simule uma queda de público. Confira a receita, os custos e a reserva. Teste também um atraso no repasse dos ingressos.",
+    "Escolha uma proposta. Defenda sua decisão com um número e diga quando mudaria de plano."
+  ]
+}

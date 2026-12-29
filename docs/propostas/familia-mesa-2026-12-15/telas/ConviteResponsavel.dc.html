@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Convite para acompanhar</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.perm{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--paper)">
+  <header style="background:var(--navy);padding:18px 40px"><img src="../logo-escuro.svg" alt="Sistema Zero Família" style="height:22px;width:auto"></header>
+  <main style="max-width:1040px;margin:0 auto;padding:48px 24px 64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start">
+    <div class="col" style="gap:22px">
+      <div class="col" style="gap:10px">
+        <span class="kicker">Convite</span>
+        <h1 style="font-size:40px">Mariana convidou você para acompanhar o Theo e a Sofia</h1>
+        <p class="muted" style="font-size:18px">Você entra como segundo adulto da casa, com a sua própria conta e a sua senha.</p>
+      </div>
+      <div class="row" style="gap:12px">
+        <div class="row" style="gap:10px;background:color-mix(in oklab,var(--explorador) 13%,white);padding:8px 14px 8px 8px;border-radius:99px"><span class="av av-sm" style="background:var(--explorador)">T</span><b style="color:var(--explorador)">Theo</b></div>
+        <div class="row" style="gap:10px;background:color-mix(in oklab,var(--inventor) 12%,white);padding:8px 14px 8px 8px;border-radius:99px"><span class="av av-sm" style="background:var(--inventor)">S</span><b style="color:var(--inventor)">Sofia</b></div>
+      </div>
+      <section class="card" aria-labelledby="pd" style="padding:22px 24px 8px">
+        <h2 id="pd">O que você vai poder fazer</h2>
+        <p class="small muted" style="margin:4px 0 8px">Mariana escolheu isto para você. Ela pode mudar depois, e você vê quando mudar.</p>
+        <div class="perm"><span class="ico" style="background:var(--ok-50);color:var(--ok)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="col" style="gap:2px"><b>Ver o que eles praticam e criam</b><span class="small muted">A semana, as aulas, o que contaram e os jogos publicados.</span></div><span class="tag t-ok">Pode</span></div>
+        <div class="perm"><span class="ico" style="background:var(--ok-50);color:var(--ok)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="col" style="gap:2px"><b>Cuidar dos aparelhos e das atividades</b><span class="small muted">Autorizar um tablet, sugerir atividades, montar duplas.</span></div><span class="tag t-ok">Pode</span></div>
+        <div class="perm"><span class="ico" style="background:var(--paper-2);color:var(--ink-2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span><div class="col" style="gap:2px"><b>Decidir as autorizações</b><span class="small muted">Comunidade, publicação, microfone e câmera nas oficinas.</span></div><span class="tag t-nv">Fica com Mariana</span></div>
+      </section>
+    </div>
+
+    <aside class="col" style="gap:18px">
+      <section class="card col" style="gap:16px" aria-labelledby="ac">
+        <h2 id="ac">Aceitar o convite</h2>
+        <div class="flat row" style="gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--familia)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="small">Vale até <b>sexta, 18 de dezembro</b>. Depois disso, Mariana gera outro.</span></div>
+        <a class="btn btn-p" href="Login.dc.html" style="min-height:50px">Continuar com a minha conta</a>
+        <a class="btn btn-s" href="BoasVindas.dc.html" style="min-height:50px">Criar a minha conta</a>
+        <p class="xs muted">Este link funciona só uma vez e só nesta aba. Não encaminhe para outra pessoa.</p>
+      </section>
+      <section class="card col" style="gap:8px;background:var(--conta-50);border-color:transparent;box-shadow:none" aria-labelledby="pv">
+        <div class="row" style="gap:8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--navy)"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><h3 id="pv" style="color:var(--navy)">O que continua só seu</h3></div>
+        <p class="small">Mariana não vê os seus cursos, as suas perguntas nas aulas, os seus rascunhos nem a sua senha. Você também não vê os dela.</p>
+      </section>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

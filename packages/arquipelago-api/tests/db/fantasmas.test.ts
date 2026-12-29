@@ -11,7 +11,6 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDasVisitas } from '../../src/application/servico-das-visitas'
@@ -96,12 +95,7 @@ function montar() {
     fantasmas: new ServicoDosFantasmas({ repo, politica, visitas, agora: () => agora }),
     servico: new ServicoDoJogo(saves, politica),
     cartas: new ServicoDasCartas(politica, leituras),
-    equipe: new ServicoDaEquipe(
-      new DesafiosEmMemoria(),
-      null,
-      leituras,
-      new ConferenciaDoMapa(null, logger),
-    ),
+    equipe: new ServicoDaEquipe(new DesafiosEmMemoria(), null, leituras),
     desafios: desafiosDesligados(politica),
     cliente: { dir: '.', servirMapas: false },
     tokenInterno: token,

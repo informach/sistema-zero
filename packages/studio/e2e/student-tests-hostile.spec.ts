@@ -20,7 +20,7 @@ const GAME = [
 
 async function createProject(page: Page): Promise<void> {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//, { timeout: 15_000 })
   // A URL troca antes de o editor montar ("Carregando projeto…"): no WebKit os cartões da lista

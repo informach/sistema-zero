@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma pessoa manda uma mensagem para 3 pessoas novas. Cada uma delas manda para mais 3, e assim por diante. Quantas pessoas novas recebem na quarta rodada?

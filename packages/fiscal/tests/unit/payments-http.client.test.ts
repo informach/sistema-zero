@@ -37,3 +37,55 @@ test('PaymentsHttpClient recusa amountInCents numérico para não arredondar big
     )
   })
 })
+
+test('PaymentsHttpClient lê apenas devolução parcial liquidada explícita e coerente', async () => {
+  const body = {
+    id: 'pay_1',
+    status: 'PAID',
+    amountInCents: '3700',
+    customer: null,
+    metadata: {},
+    paidAt: '2026-07-24T12:00:00.000Z',
+    refundedAt: null,
+  }
+  const client = new PaymentsHttpClient({ baseUrl: 'http://payments.test', timeoutMs: 1000 })
+
+  await withFetchMock(
+    async () => Response.json({ ...body, partialRefundedAmountInCents: '1200' }),
+    async () => {
+      expect((await client.getPayment('pay_1'))?.partialRefundedInCents).toBe(1200n)
+    },
+  )
+  await withFetchMock(
+    async () => Response.json(body),
+    async () => {
+      await expect(client.getPayment('pay_1')).rejects.toThrow('partialRefundedAmountInCents')
+    },
+  )
+  await withFetchMock(
+    async () => Response.json({ ...body, partialRefundedAmountInCents: 1200 }),
+    async () => {
+      await expect(client.getPayment('pay_1')).rejects.toThrow('partialRefundedAmountInCents')
+    },
+  )
+})
+
+test('FAM71: partial amount greater than total is not a fictitious full refund', async () => {
+  await withFetchMock(
+    async () =>
+      Response.json({
+        id: 'pay_1',
+        status: 'PAID',
+        amountInCents: '3700',
+        partialRefundedAmountInCents: '3701',
+        metadata: {},
+        customer: null,
+        paidAt: null,
+        refundedAt: null,
+      }),
+    async () => {
+      const client = new PaymentsHttpClient({ baseUrl: 'http://payments.test', timeoutMs: 1000 })
+      await expect(client.getPayment('pay_1')).rejects.toThrow('partialRefundedAmountInCents')
+    },
+  )
+})

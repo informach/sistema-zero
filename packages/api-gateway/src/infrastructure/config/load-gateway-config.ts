@@ -53,6 +53,7 @@ function validateReferences(
   let usesJwt = false
   let usesResign = false
   const seenRouteIds = new Set<string>()
+  const rateBuckets = new Map<string, { routeId: string; signature: string }>()
   const knownTransforms = validTransformTypes ? new Set(validTransformTypes) : undefined
 
   for (const route of config.routes) {
@@ -60,6 +61,36 @@ function validateReferences(
       problems.push(`rota com id duplicado: "${route.id}" (cada rota precisa de um id único)`)
     }
     seenRouteIds.add(route.id)
+    const rule = route.rateLimit,
+      bucket = rule?.bucketId ?? route.id
+    const auth =
+      route.auth === 'public'
+        ? 'public'
+        : {
+            required: route.auth.required,
+            mode: route.auth.mode,
+            strategies: route.auth.strategies,
+            allowedConsumers: route.auth.allowedConsumers?.slice().sort() ?? null,
+          }
+    const signature = JSON.stringify({
+      max: rule?.max ?? env.RATE_LIMIT_PER_MINUTE,
+      windowMs: rule?.windowMs ?? env.RATE_LIMIT_WINDOW_MS,
+      by: rule?.by ?? 'principal',
+      field: rule?.field ?? null,
+      identity: {
+        service: route.service,
+        auth,
+        roles: route.authorize?.roles?.slice().sort() ?? null,
+        statuses: route.authorize?.statuses?.slice().sort() ?? null,
+        scopes: route.authorize?.scopes?.slice().sort() ?? null,
+      },
+    })
+    const previous = rateBuckets.get(bucket)
+    if (previous && previous.signature !== signature)
+      problems.push(
+        `bucketId "${bucket}": rotas "${previous.routeId}" e "${route.id}" precisam da mesma regra e identidade base`,
+      )
+    else rateBuckets.set(bucket, { routeId: route.id, signature })
 
     const service = config.services[route.service]
     if (!service) {
@@ -144,6 +175,30 @@ function validateReferences(
     problems.push(
       'alguma rota usa upstreamAuth="resign" mas GATEWAY_CONSUMER_ID/GATEWAY_HMAC_SECRET ausentes',
     )
+  }
+
+  // MP-20: socket aponta para um serviço e grupo existentes, e nenhum prefixo de socket fica
+  // debaixo de uma rota HTTP (o pipeline HTTP nunca pode responder pelo socket).
+  const seenSocketIds = new Set<string>()
+  for (const socket of config.sockets) {
+    if (seenSocketIds.has(socket.id) || seenRouteIds.has(socket.id))
+      problems.push(`socket com id duplicado: "${socket.id}"`)
+    seenSocketIds.add(socket.id)
+    const service = config.services[socket.service]
+    if (!service) problems.push(`socket "${socket.id}": serviço "${socket.service}" não existe`)
+    else if (!service.upstreamGroups[socket.upstreamGroup])
+      problems.push(
+        `socket "${socket.id}": upstreamGroup "${socket.upstreamGroup}" não existe no serviço "${socket.service}"`,
+      )
+    for (const route of config.routes) {
+      const pattern = route.pathPattern.replace(/\/\*$/, '')
+      if (
+        socket.pathPrefix === pattern ||
+        socket.pathPrefix.startsWith(`${pattern}/`) ||
+        pattern.startsWith(`${socket.pathPrefix}/`)
+      )
+        problems.push(`socket "${socket.id}": o caminho colide com a rota HTTP "${route.id}"`)
+    }
   }
 
   if (problems.length > 0) {

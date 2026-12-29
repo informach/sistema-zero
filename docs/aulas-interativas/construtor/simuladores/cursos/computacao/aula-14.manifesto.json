@@ -1,0 +1,284 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-14",
+  "title": "Missão de encerramento",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: As figurinhas do álbum\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Antes de publicar\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p02\n\nDemonstração dentro da plataforma. Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito. Só vai ao boletim o que tem autorização. Repetição e ensaio não contam. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O filtro faz as mesmas perguntas para cada item, e só entra quem responde sim a todas, como as figurinhas do Dedé.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o filtro. Conte só as observações reais sem repetição.",
+                "hints": [
+                  "Faça as mesmas duas perguntas a cada ficha: é ave real? É a primeira vez?",
+                  "Ensaio e repetição ficam fora por motivos diferentes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "filtro",
+                  "historia": "No último dia, o Dedé abriu os pacotinhos de figurinhas do álbum da reserva. “Tomara que venha a onça!” Ele quer saber quantas vão para o álbum. Ele usa um filtro com duas perguntas, feitas para cada figurinha, uma de cada vez: ela é deste álbum? E eu ainda não tenho? Só entra quem responde sim às duas. São cinco figurinhas: a onça, que ele ainda não tem; o tucano, que já está colado; um jogador de futebol, de outro álbum; o sapo, novinho; e o tucano de novo. Vá com ele, uma por uma, e faça o joinha para cada figurinha que entra no álbum. Entram a onça e o sapo: duas figurinhas. Repare que o jogador e os tucanos ficaram de fora, mas por motivos diferentes. Qual é o motivo de cada um? O jogador é de outro álbum. O tucano já estava colado.",
+                  "titulo": "As figurinhas do álbum",
+                  "quadro": "Uma decisão para cada registro.",
+                  "grupos": [
+                    {
+                      "nome": "1 · Ave real, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "2 · Ensaio, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "3 · Ave real, repetida",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "4 · Ave real, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "filtro",
+                  "planos": [[1, 0, 0, 1]],
+                  "ajuste": "Faça as duas perguntas do filtro com o registro 1.",
+                  "tente": "O primeiro registro está certo. Na ficha marcada, pergunte: é ave real? Já apareceu antes?",
+                  "explanation": "O filtro deixou duas observações. Cada registro passou pelas mesmas perguntas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "A edição de hoje",
+              "rever": "Só vai ao boletim o que tem autorização. Repetição e ensaio não contam.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito.",
+                "hints": [
+                  "Só vai ao boletim o que tem autorização. Repetição e ensaio não contam."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "ct-0-14-2",
+                  "band": "construtor",
+                  "title": "A edição de hoje",
+                  "goal": "Monte o boletim: anexe a imagem que a turma autorizou, mande o recado e escolha a manchete e o crédito.",
+                  "help": "Só vai ao boletim o que tem autorização. Repetição e ensaio não contam.",
+                  "apps": ["Arquivos", "Texto", "Mensagens"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [
+                    {
+                      "id": "arte",
+                      "name": "Desenho da turma",
+                      "body": "",
+                      "folder": "pc",
+                      "kind": "imagem",
+                      "art": "passaro",
+                      "note": "pode usar"
+                    },
+                    {
+                      "id": "foto",
+                      "name": "Foto da família",
+                      "body": "",
+                      "folder": "pc",
+                      "kind": "imagem",
+                      "art": "casa",
+                      "note": "sem autorização"
+                    },
+                    {
+                      "id": "registros",
+                      "name": "Registros",
+                      "body": "1. Garça no lago.\n2. Garça no lago (repetida).\n3. Ensaio com o boneco.\n4. Quati na trilha.",
+                      "folder": "pc",
+                      "kind": "texto"
+                    }
+                  ],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Que manchete vai no boletim?",
+                      "choices": [
+                        "4 observações na reserva",
+                        "3 observações na reserva",
+                        "2 observações na reserva"
+                      ]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "Que crédito vai embaixo da imagem?",
+                      "choices": ["Arte da turma", "Sem crédito", "Arte do Zappy"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Ler os registros",
+                      "app": "Arquivos",
+                      "say": "Abra Registros e descubra quais observações valem.",
+                      "tip": "Procure a que está repetida e a que foi só um ensaio.",
+                      "done": [
+                        {
+                          "key": "abriu:registros"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Enviar a imagem",
+                      "app": "Mensagens",
+                      "say": "Em Mensagens, anexe a imagem autorizada e mande um recado à equipe.",
+                      "tip": "Em Arquivos, embaixo do nome, está escrito se pode usar.",
+                      "done": [
+                        {
+                          "key": "enviadoDe"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Falta fechar o boletim: escolha a manchete e o crédito, um de cada vez.",
+                      "tip": "A manchete leva o número de observações que valem.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "mail": {
+                    "to": "Equipe do boletim"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "ct-0-14-2",
+                  "rules": [
+                    {
+                      "key": "abriu:registros",
+                      "accept": ["sim"],
+                      "hint": "Falta abrir Registros para contar as observações."
+                    },
+                    {
+                      "key": "enviadoDe",
+                      "accept": ["arte"],
+                      "hint": "Falta enviar a imagem que a turma autorizou.",
+                      "when": [
+                        {
+                          "is": "foto",
+                          "say": "A foto da família não tem autorização. Troque o anexo e envie de novo."
+                        },
+                        {
+                          "is": "registros",
+                          "say": "Os registros são da equipe. O boletim precisa de uma imagem."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["2 observações na reserva"],
+                      "hint": "Tire o ensaio e a repetição.",
+                      "when": [
+                        {
+                          "is": "4 observações na reserva",
+                          "say": "Um registro é repetido e outro foi um ensaio. Eles não contam."
+                        },
+                        {
+                          "is": "3 observações na reserva",
+                          "say": "Ainda ficou um que não vale. Abra Registros e confira."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": ["Arte da turma"],
+                      "hint": "Crédito é o nome de quem fez."
+                    }
+                  ],
+                  "example": [
+                    ["abrir", "registros"],
+                    ["anexo", "arte"],
+                    ["enviar", "Segue o desenho da turma."],
+                    ["campo:fim", "2 observações na reserva"],
+                    ["campo:p1", "Arte da turma"]
+                  ],
+                  "explanation": "O boletim saiu com duas observações verdadeiras, uma imagem autorizada e o nome de quem fez."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "As figurinhas do álbum",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Antes de publicar",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

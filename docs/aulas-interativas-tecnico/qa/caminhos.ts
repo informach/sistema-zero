@@ -3,18 +3,26 @@ import { basename, resolve } from 'node:path'
 
 export const PASTA_CURSOS = resolve(import.meta.dirname, '../../aulas-interativas')
 export const CURSOS_POR_PREFIXO = {
-  aula: 'faisca/o-jardim-secreto',
-  'cade-todo-mundo': 'faisca/cade-todo-mundo',
-  desafio: 'faisca/desafio-primeiro-jogo',
-  ilha: 'faisca/a-ilha-do-farol',
-  moedas: 'faisca/poder-moedas-no-caminho',
-  cabana: 'faisca/poder-o-segredo-da-cabana',
-  ponte: 'faisca/poder-a-ponte-apressada',
-  simbolos: 'faisca/poder-o-bau-dos-simbolos',
-  'meu-desenho': 'faisca/meu-primeiro-desenho-no-pinta',
-  'nave-contra-asteroides': 'construtor/nave-contra-asteroides',
+  aula: 'arquivados/o-jardim-secreto',
+  'cade-todo-mundo': 'arquivados/cade-todo-mundo',
+  desafio: 'arquivados/desafio-primeiro-jogo',
+  ilha: 'arquivados/a-ilha-do-farol',
+  moedas: 'arquivados/poder-moedas-no-caminho',
+  cabana: 'arquivados/poder-o-segredo-da-cabana',
+  ponte: 'arquivados/poder-a-ponte-apressada',
+  simbolos: 'arquivados/poder-o-bau-dos-simbolos',
+  'meu-desenho': 'arquivados/meu-primeiro-desenho-no-pinta',
+  'nave-contra-asteroides': 'arquivados/nave-contra-asteroides',
+  'patrulha-espacial': 'arquivados/patrulha-espacial',
+  escudo: 'arquivados/poder-escudo-temporario',
+  triplo: 'arquivados/poder-tiro-triplo',
+  inimigo: 'arquivados/poder-inimigo-que-atira',
+  chefao: 'arquivados/poder-chefao-com-resistencia',
+  arma: 'arquivados/poder-troca-de-arma',
+  tartaruga: 'arquivados/a-tartaruga',
+  'minha-peca': 'arquivados/minha-primeira-peca',
   'corre-dino': 'inventor/corre-dino',
-  'meu-jeito': 'construtor/o-jogo-do-meu-jeito',
+  'meu-jeito': 'arquivados/o-jogo-do-meu-jeito',
 } as const
 
 /** Resolve os nomes editoriais preservados para a pasta do respectivo curso. */

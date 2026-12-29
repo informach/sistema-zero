@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a07",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a07",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a07",
+          "personagem": "Dedé",
+          "falaPrincipal": "Se os juros subiram, todo mundo ficou mais pobre.",
+          "falaPersonagem": "Se os juros subiram, todo mundo ficou mais pobre.",
+          "ancoraAntes": "O Dedé tinha uma certeza.",
+          "ancoraDepois": "O professor não precisa explicar a economia inteira para aproveitar a notícia.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

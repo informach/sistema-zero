@@ -1,3 +1,5 @@
+import { AbasDaTela } from '@sistemazero/ui/kids'
+import type { LucideIcon } from 'lucide-react'
 import type { JSX, KeyboardEvent, ReactNode } from 'react'
 import { useId, useRef } from 'react'
 import { cn } from '#ui'
@@ -6,6 +8,8 @@ export interface TabItem {
   id: string
   label: ReactNode
   icon?: ReactNode
+  /** O desenho da aba quando ela é a `AbasDaTela` do design system. */
+  desenho?: LucideIcon
 }
 
 export interface TabsProps {
@@ -34,6 +38,8 @@ export interface TabsProps {
   size?: 'sm' | 'md'
   className?: string
   tablistClassName?: string
+  /** O alto é a `AbasDaTela` do design system: as partes da ferramenta em tela menor. */
+  daTela?: boolean
   /** Mantém a estrutura dos painéis, mas omite a barra quando só existe uma aba. */
   hideTablistWhenSingle?: boolean
   /**
@@ -58,6 +64,7 @@ export function Tabs({
   size = 'sm',
   className,
   tablistClassName,
+  daTela = false,
   hideTablistWhenSingle = false,
   rightSlot,
   keepLiveIds,
@@ -86,7 +93,17 @@ export function Tabs({
 
   return (
     <div className={cn('flex h-full min-h-0 flex-col', className)}>
-      {hasTablist && (
+      {hasTablist && daTela ? (
+        <AbasDaTela
+          key="tabs-header"
+          rotulo={ariaLabel}
+          abas={items.map(({ id, label, desenho }) => ({ id, nome: label, icone: desenho }))}
+          aberta={active}
+          onAbrir={onSelect}
+          ids={(id) => ({ aba: tabId(id), painel: panelId(id) })}
+          aoLado={rightSlot}
+        />
+      ) : hasTablist ? (
         <div key="tabs-header" className="flex shrink-0 border-b border-sz-border">
           <div
             role="tablist"
@@ -128,7 +145,7 @@ export function Tabs({
           </div>
           {rightSlot && <div className="flex shrink-0 items-center">{rightSlot}</div>}
         </div>
-      )}
+      ) : null}
       <div
         key="tabs-panels"
         className={cn('min-h-0 flex-1 overflow-hidden', keepLiveIds && 'relative')}

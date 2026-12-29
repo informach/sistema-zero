@@ -1,0 +1,1 @@
+ALTER TABLE "members"."parent_controls" ALTER COLUMN "account_id" DROP NOT NULL;

@@ -6,9 +6,10 @@ import { pythonWorkspaceToVisual } from './blockly'
 import { PYTHON_PROGRAMMING_CODECS } from './catalog'
 import type { PythonBlockCodec } from './contract'
 import { nodes, pythonSemanticTree } from './nodes'
-import { pythonVisualToAST } from './projection'
+import { pythonReservedNamespaceOwner, pythonVisualToAST } from './projection'
 import type { PythonWorkspaceOrigins } from './provenance'
 import { readPythonWorkspaceState } from './readWorkspaceState'
+import { pythonResolverOptionsOf } from './resolverOptions'
 import type { PythonWorkspaceDraft } from './workspaceDraft'
 import { recoverPythonWorkspaceOrigins } from './workspaceState'
 
@@ -42,6 +43,20 @@ export function preparePythonWorkspaceRestore(
     )
       throw new Error('A ordem dos blocos do rascunho é inválida.')
     origins = recoverPythonWorkspaceOrigins(workspace, tree)
+    // A draft saved before a namespace was reserved (Multiplayer installed later) may hold its
+    // calls in generic blocks. Never restore those: re-project from the source instead.
+    const reserved = pythonResolverOptionsOf(codecs).reservedNamespaces
+    if (reserved?.size) {
+      const owners = new Map(codecs.map((codec) => [codec.id, codec.owner as string]))
+      for (const [blockId, node] of origins) {
+        const owner = pythonReservedNamespaceOwner(node, reserved)
+        const type = workspace.getBlockById(blockId)?.type ?? ''
+        if (owner && !type.startsWith('sz_py_source_') && owners.get(type) !== owner)
+          throw new Error(
+            'O rascunho foi salvo com outros blocos para este código. O código foi mantido.',
+          )
+      }
+    }
     if (!draft.pending) {
       const projection = pythonWorkspaceToVisual(workspace, rootIds, typeIgnores, codecs, origins)
       if (

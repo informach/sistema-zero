@@ -1,0 +1,14 @@
+{
+  "publicName": "Revisão final de educação financeira",
+  "profile": "realizador",
+  "routing": "Percurso adulto único, com simulado próprio ao final e revisão complementar por tema.",
+  "requiresSchoolYearSelection": false,
+  "finalAssessment": "olitef-realizador-simulado-autoral",
+  "complementarySets": {
+    "Anos Iniciais": "olitef-construtor-simulado-autoral",
+    "Nível1": "olitef-inventor-simulado-autoral",
+    "Nível2": "olitef-arquiteto-simulado-autoral",
+    "Nível3": "olitef-visionario-simulado-autoral"
+  },
+  "officialEligibility": "A preparação comum não altera a elegibilidade da prova oficial, definida no regulamento."
+}

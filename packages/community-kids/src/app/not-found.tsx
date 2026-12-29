@@ -1,27 +1,13 @@
-import Link from 'next/link'
-import { KidsRecado } from '@/components/kids/kids-recado'
-import { KIDS_SCREEN_BAND } from '@/components/kids/kids-screen'
-import { KidsMascot } from '@/components/kids/mascot'
+import { PaginaNaoExiste } from '@/components/kids/moldura/estados-do-app'
 
 /**
- * Página 404 da área do aluno, no molde das telas de recado (`KidsRecado`, 11/09/2026).
- * É a boundary da RAIZ, então aparece sem o menu: a tela inteira é a faixa creme.
+ * Página 404 fora do menu (um endereço digitado errado); a de dentro é o `(app)/not-found.tsx`. Fora
+ * da área da criança não se sabe a faixa: vale a frase de todas.
  */
 export default function NotFound() {
   return (
-    <main className="flex min-h-dvh flex-col">
-      <KidsRecado
-        bandClassName={KIDS_SCREEN_BAND}
-        art={<KidsMascot expression="thinking" className="size-24" />}
-        title="Opa, não achei essa página!"
-        actions={
-          <Link href="/" className="sz-btn-gradient px-6">
-            Voltar para o início
-          </Link>
-        }
-      >
-        <p>O endereço pode estar errado ou a página mudou de lugar. 😊</p>
-      </KidsRecado>
+    <main className="flex min-h-dvh flex-col justify-center bg-(--chao)">
+      <PaginaNaoExiste />
     </main>
   )
 }

@@ -5,7 +5,7 @@ describe('robots.txt (kids)', () => {
   test('permite rotas publicas com noindex e bloqueia o resto', () => {
     expect(robots().rules).toEqual({
       userAgent: '*',
-      allow: ['/jogar/', '/validar/'],
+      allow: ['/jogar/', '/validar/', '/resumo/'],
       disallow: '/',
     })
   })

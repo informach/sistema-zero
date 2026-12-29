@@ -1,0 +1,36 @@
+/**
+ * Desenhos da prova do Visionário (Canguru J, 1º e 2º anos do Ensino Médio). Os ids começam com
+ * `vcj-` para não colidir com os das outras faixas nem com os das outras provas do Visionário.
+ */
+export const VISIONARIO_DESENHOS_CANGURU_J = [
+  'vcj-ciclista',
+  'vcj-planilha',
+  'vcj-taxa',
+  'vcj-patinete',
+  'vcj-premio',
+  'vcj-provas',
+  'vcj-pa',
+  'vcj-numeros',
+  'vcj-poligono',
+  'vcj-luz',
+  'vcj-foto',
+  'vcj-rampa',
+  'vcj-quiques',
+  'vcj-pizzas',
+  'vcj-retas',
+  'vcj-banco',
+  'vcj-caixa',
+  'vcj-trajetoria',
+  'vcj-colonia',
+  'vcj-comissao',
+  'vcj-naipes',
+  'vcj-frase',
+  'vcj-infografico',
+  'vcj-cubo',
+  'vcj-velas',
+  'vcj-falas',
+  'vcj-plano',
+  'vcj-quadro',
+  'vcj-cinema',
+  'vcj-escada',
+] as const satisfies readonly string[]

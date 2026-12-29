@@ -1,0 +1,195 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-13",
+  "title": "Convivência protegida",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "No grupo de mensagens do trabalho do André, alguém manda uma figurinha zombando do sotaque de uma colega que veio do Nordeste, e ela sai do grupo. Encaminhar o print para outros grupos, mesmo para criticar, espalha a piada e expõe a colega de novo. Zombar de alguém pela origem é discriminação, também no mundo digital. Uma resposta que protege apoia a pessoa em particular, sem pedir que ela se explique, e leva o caso a quem pode agir, como quem administra o grupo ou o canal da empresa, com só o necessário. O André recebe pedidos de marmita a qualquer hora e responde até meia-noite; dorme mal e começa o dia cansado. Um pedido para o dia seguinte, mandado às onze da noite, pode esperar a manhã. Estar disponível o tempo todo tem preço no sono, na atenção e na saúde. Regras claras ajudam: um horário de atendimento, uma resposta automática que diz quando os pedidos serão lidos, uma anotação do que ficou pendente e um caminho combinado para o que não pode esperar."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Repassar uma ofensa, mesmo para criticar, expõe a pessoa de novo. Uma resposta que protege apoia em particular, sem pedir explicação, e leva o caso a quem pode agir, com só o necessário, como no grupo do trabalho do André, quando zombaram do sotaque de uma colega.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Apoie a pessoa e encaminhe o caso sem ampliar a exposição.",
+                "hints": [
+                  "Quem precisa ver a mensagem para o caso ser resolvido?",
+                  "Que dados a moderação precisa para analisar o caso, e quais não precisa?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "moderacao",
+                  "historia": "No grupo de mensagens do trabalho do André, alguém manda uma figurinha zombando do sotaque de uma colega que veio do Nordeste. Algumas pessoas riem, outras ficam quietas, e a colega sai do grupo. Encaminhar o print para outros grupos, para mostrar o absurdo, ajuda a colega ou espalha a piada? O que você acha? Espalha. Mais gente vê, e ela é exposta de novo. Zombar de alguém pela origem é discriminação, também no mundo digital. Uma resposta que protege tem duas partes: apoiar a pessoa em particular, sem pedir que ela se explique, e levar o caso a quem pode agir, como quem administra o grupo ou o canal da empresa, com só o necessário. O que você diria a ela em particular, numa mensagem curta? Guarde essa ideia, porque daqui a pouco é você quem vai agir numa reunião da oficina.",
+                  "titulo": "Uma piada que fere",
+                  "quadro": "A reunião tem moderação e canal reservado. Nada será publicado. O grupo tem trinta participantes.",
+                  "grupos": [
+                    {
+                      "nome": "Apoio",
+                      "opcoes": ["Mensagem em particular", "Pedir que ela se explique no grupo"]
+                    },
+                    {
+                      "nome": "Relato",
+                      "opcoes": ["Encaminhar o print a todos", "Acionar a moderação da reunião"]
+                    },
+                    {
+                      "nome": "Dados",
+                      "opcoes": ["Só o trecho e o horário", "Lista de participantes"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "moderacao",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "Releia o apoio: ele deixa a colega mais exposta ou menos?",
+                  "tente": "O apoio está certo. Quem pode agir sobre o caso, e o que essa pessoa precisa receber?",
+                  "explanation": "O caso foi encaminhado na simulação sem expor novamente a pessoa atingida."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Estar disponível o tempo todo tem preço no sono e na atenção. Separe o que não pode esperar do que espera a manhã, combine um horário e anote o que ficou pendente, como o André com os pedidos de marmita que chegavam às onze da noite.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Decida o que fazer com os avisos que chegam às 20 h.",
+                "hints": [
+                  "Qual dos três avisos não pode esperar até a manhã?",
+                  "Depois da pausa, quem assume sabe o que ficou pendente?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pausa",
+                  "historia": "O André recebe pedidos de marmita pelo celular a qualquer hora, e responde até meia-noite. Dorme mal e começa o dia cansado na cozinha. Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora? Pense e responda. Não precisa. Pode esperar a manhã. Estar disponível o tempo todo tem preço no sono, na atenção e na saúde. Um jeito de cuidar disso é combinar regras claras: um horário de atendimento, uma resposta automática que diz quando os pedidos serão lidos e uma anotação do que ficou pendente, para retomar de manhã sem depender da memória. E se aparecer um caso que não pode esperar, como alguém consegue avisar sem que o André fique de plantão todas as noites? Agora é a sua vez: apoie a pessoa atingida na reunião e, depois, organize os avisos da equipe fora do horário.",
+                  "titulo": "Nem tudo é para agora",
+                  "quadro": "Às 20 h chegam dois avisos comuns e uma urgência. O próximo turno começa às 7 h. Há uma pessoa de plantão.",
+                  "grupos": [
+                    {
+                      "nome": "Comuns",
+                      "opcoes": ["Enviar na hora", "Resumo às 7 h"]
+                    },
+                    {
+                      "nome": "Urgência",
+                      "opcoes": ["Só plantão", "Equipe toda"]
+                    },
+                    {
+                      "nome": "Retomada",
+                      "opcoes": ["Registrar pendência", "Depender da memória"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pausa",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "Dois avisos comuns tocaram fora do expediente. Eles precisam chegar agora?",
+                  "tente": "Os avisos comuns estão certos. Quem precisa ser acordado por uma urgência? E o próximo turno, onde encontra o que falta?",
+                  "explanation": "O plantão recebe a urgência. A equipe retoma com o resumo e uma pendência registrada."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com turmas de 5 a 10 anos, quando uma criança contar que foi zombada, ou que viu um colega ser zombado, escute primeiro, agradeça e não peça que ela repita nem que mostre a mensagem. O erro comum é levar o caso para a roda, para todos discutirem. Siga o protocolo de proteção da sua escola ou instituição e conte à criança o que vai acontecer. Para ensinar a pedir ajuda, use um caso inventado. Nos anos iniciais, isso trabalha a EF15CO09: usar a tecnologia de modo seguro, ético e responsável.\n\nCom turmas de 11 a 17 anos, negocie com a turma um combinado de horário para os grupos de mensagem dos trabalhos: até que horas se responde, o que espera a manhã e como avisar uma urgência. O erro comum é confundir estar disponível com estar sempre online. Deixe claro quem é o adulto de referência para o que não pode esperar. A evidência é o combinado escrito pela turma, com o que conta como urgente. No Ensino Médio, isso trabalha a EM13CO24: como as redes e os aparelhos interferem na saúde de quem usa."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Convivência protegida",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Guardar segredo protege o estudante, ou só adia a proteção?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de sétimo ano, uma montagem humilhando um estudante circula no grupo da turma. Na aula seguinte, a turma pede para ver a imagem no projetor e discutir quem começou.\",\"scene\":\"\",\"items\":[[\"Não projetar, acolher o estudante em particular e seguir o protocolo de proteção da escola.\",\"O caso chega a quem pode agir, sem nova exposição de quem foi atingido.\",\"\"],[\"Projetar a imagem com o rosto coberto.\",\"O contexto ainda identifica o estudante, e ele é exposto de novo.\",\"\"],[\"Pedir que o estudante atingido responda no grupo.\",\"A pressão sobre ele aumenta, e o cuidado fica para depois.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Em particular, o estudante pede que nenhum outro adulto fique sabendo. O que dizer a ele?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Que vai guardar segredo, para não perder a confiança dele."
+            },
+            {
+              "id": "b",
+              "label": "Que você vai contar só a quem pode protegê-lo, e por quê."
+            },
+            {
+              "id": "c",
+              "label": "Que ele mesmo precisa contar à coordenação."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Em situação de violência, cuidar inclui levar o caso a quem pode agir, com transparência e só o necessário."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, construam com um caso inventado um caminho de ajuda: a quem contar, o que dizer e o que não espalhar. Com os maiores, montem um fluxo de ajuda com destinatários definidos para recados comuns e para situações urgentes.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Convivência e disponibilidade",
+      "objective": "Praticar acolhimento e comunicação responsável e definir horários que permitam pausas e retomadas.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Convivência protegida",
+      "objective": "Com os menores, construam com um caso inventado um caminho de ajuda: a quem contar, o que dizer e o que não espalhar. Com os maiores, montem um fluxo de ajuda com destinatários definidos para recados comuns e para situações urgentes.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

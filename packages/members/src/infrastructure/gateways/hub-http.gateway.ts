@@ -1,12 +1,11 @@
-import { randomUUID } from 'node:crypto'
+import { PublicPortfolioPageSchema } from '@sistemazero/core/hub-access'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type {
-  HubAuthorActivity,
   HubGateway,
   PlayCheckResult,
   PublicGameItem,
-  ShowcaseByAuthorItem,
 } from '../../domain/ports/hub-gateway.port'
 
 export interface HubHttpGatewayOptions {
@@ -29,21 +28,15 @@ export interface HubHttpGatewayOptions {
  * path tem de bater com o `URL.pathname` que o hub vê (chamada DIRETA, sem
  * reescrita do gateway).
  */
-const GRANT_PATH = '/hub/webhooks/grant'
-const SHOWCASE_BY_AUTHORS_PATH = '/hub/internal/showcase-by-authors'
 const SHOWCASE_BY_AUTHOR_PATH = '/hub/internal/showcase-by-author'
-const ACTIVITY_BY_AUTHORS_PATH = '/hub/internal/activity-by-authors'
 const PLAY_CHECK_PATH = '/hub/internal/play-check'
 const DEFAULT_TIMEOUT_MS = 4_000
 
 /**
- * Adapter HTTP do hub (comunidade). Notifica `POST /hub/webhooks/grant` — chamada
- * S2S DIRETA na rede interna, assinada com HMAC (mesmo canônico
- * `<MÉTODO>.<path>.delivery=<id>.<corpo>` + `GATEWAY_HMAC_SECRET` que o hub
- * VERIFICA) e com `x-delivery-id` (uuid) p/ o dedupe de lá. **Best-effort**:
- * qualquer erro/timeout é só logado — a concessão/revogação NUNCA falha por causa
- * do hub (o micro-cache de acesso do hub expira sozinho no TTL como rede de
- * segurança).
+ * Adapter HTTP do hub (comunidade): as leituras S2S DIRETAS na rede interna, assinadas com HMAC
+ * (mesmo canônico `<MÉTODO>.<path>.delivery=<id>.<corpo>` + `GATEWAY_HMAC_SECRET` que o hub
+ * VERIFICA) e com `x-delivery-id` (uuid). O aviso de concessão (`/hub/webhooks/grant`) saiu
+ * (05/12/2026): o hub consulta o acesso a cada leitura, sem cache a invalidar.
  */
 export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
   const doFetch = opts.fetchImpl ?? fetch
@@ -52,10 +45,46 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
   const now = opts.now ?? (() => new Date())
 
   return {
-    async canUseAdultShowcase(userId: string, accountId: string) {
+    async publicPortfolio(profileId, cursor) {
+      const path = '/hub/internal/public-portfolio'
+      const body = JSON.stringify({ authorId: profileId, ...(cursor ? { cursor } : {}) })
+      const ts = Math.floor(now().getTime() / 1000)
+      const signature = signHmac(
+        opts.hmacSecret,
+        canonicalHmacMessage({ method: 'POST', path, body }),
+        ts,
+      )
+      const abort = new AbortController()
+      const timer = setTimeout(() => abort.abort(), Math.min(timeoutMs, 1200))
+      try {
+        const result = await doFetch(`${base}${path}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
+          body,
+          signal: abort.signal,
+        })
+        if (!result.ok) return null
+        const parsed = PublicPortfolioPageSchema.safeParse(await result.json())
+        return parsed.success && parsed.data.profileId === profileId ? parsed.data : null
+      } catch {
+        return null
+      } finally {
+        clearTimeout(timer)
+      }
+    },
+    async canUseAdultShowcase(
+      userId: string,
+      accountId: string,
+      window?: { signal: AbortSignal },
+      learningActor?: LearningDeliveryActor,
+    ) {
       try {
         const path = '/hub/internal/adult-community-access'
-        const rawBody = JSON.stringify({ userId, accountId })
+        const rawBody = JSON.stringify({
+          userId,
+          accountId,
+          ...(learningActor ? { learningActor } : {}),
+        })
         const ts = Math.floor(now().getTime() / 1000)
         const signature = signHmac(
           opts.hmacSecret,
@@ -66,7 +95,9 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
           body: rawBody,
-          signal: AbortSignal.timeout(timeoutMs),
+          signal: window
+            ? AbortSignal.any([window.signal, AbortSignal.timeout(timeoutMs)])
+            : AbortSignal.timeout(timeoutMs),
         })
         if (!response.ok) return null
         const body: unknown = await response.json()
@@ -84,96 +115,6 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
         return null
       }
     },
-    async notifyAccessChanged(userId: string, event: string): Promise<void> {
-      try {
-        const rawBody = JSON.stringify({ userId, event })
-        // O mesmo id é enviado E autenticado: o hub o usa para dedupe e rejeita
-        // uma assinatura que não o inclua na mensagem canônica.
-        const deliveryId = randomUUID()
-        const ts = Math.floor(now().getTime() / 1000)
-        const signature = signHmac(
-          opts.hmacSecret,
-          canonicalHmacMessage({
-            method: 'POST',
-            path: GRANT_PATH,
-            deliveryId,
-            body: rawBody,
-          }),
-          ts,
-        )
-        const res = await doFetch(`${base}${GRANT_PATH}`, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            'x-signature': `t=${ts},v1=${signature}`,
-            'x-delivery-id': deliveryId,
-          },
-          body: rawBody,
-          signal: AbortSignal.timeout(timeoutMs),
-        })
-        if (!res.ok) {
-          opts.logger?.warn('hub.notify_failed', { userId, event, status: res.status })
-        }
-      } catch (error) {
-        // Best-effort: log e segue. O TTL do hub cobre se a notificação não chegou.
-        opts.logger?.warn('hub.notify_error', {
-          userId,
-          event,
-          error: error instanceof Error ? error.message : String(error),
-        })
-      }
-    },
-
-    async listShowcaseByAuthors(
-      authorIds: string[],
-      from: Date,
-      to: Date,
-    ): Promise<ShowcaseByAuthorItem[] | null> {
-      try {
-        const rawBody = JSON.stringify({
-          authorIds,
-          from: from.toISOString(),
-          to: to.toISOString(),
-        })
-        const ts = Math.floor(now().getTime() / 1000)
-        const signature = signHmac(
-          opts.hmacSecret,
-          canonicalHmacMessage({ method: 'POST', path: SHOWCASE_BY_AUTHORS_PATH, body: rawBody }),
-          ts,
-        )
-        const res = await doFetch(`${base}${SHOWCASE_BY_AUTHORS_PATH}`, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            'x-signature': `t=${ts},v1=${signature}`,
-          },
-          body: rawBody,
-          signal: AbortSignal.timeout(timeoutMs),
-        })
-        if (!res.ok) {
-          opts.logger?.warn('hub.showcase_by_authors_failed', { status: res.status })
-          return null
-        }
-        const body = (await res.json()) as { items?: unknown }
-        if (!Array.isArray(body.items)) return null
-        return body.items
-          .filter((i): i is Record<string, unknown> => Boolean(i) && typeof i === 'object')
-          .map((i) => ({
-            authorId: typeof i.authorId === 'string' ? i.authorId : '',
-            title: typeof i.title === 'string' ? i.title : '',
-            playId: typeof i.playId === 'string' ? i.playId : null,
-            createdAt: typeof i.createdAt === 'string' ? i.createdAt : '',
-          }))
-          .filter((i) => i.authorId !== '')
-      } catch (error) {
-        // Best-effort: o report degrada SEM a lista de jogos (games: null).
-        opts.logger?.warn('hub.showcase_by_authors_error', {
-          error: error instanceof Error ? error.message : String(error),
-        })
-        return null
-      }
-    },
-
     async listShowcaseByAuthor(
       profileId: string,
       limit: number,
@@ -224,52 +165,25 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
       }
     },
 
-    async listActivityByAuthors(authorIds: string[]): Promise<HubAuthorActivity[] | null> {
-      try {
-        const rawBody = JSON.stringify({ authorIds })
-        const ts = Math.floor(now().getTime() / 1000)
-        const signature = signHmac(
-          opts.hmacSecret,
-          canonicalHmacMessage({ method: 'POST', path: ACTIVITY_BY_AUTHORS_PATH, body: rawBody }),
-          ts,
-        )
-        const res = await doFetch(`${base}${ACTIVITY_BY_AUTHORS_PATH}`, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            'x-signature': `t=${ts},v1=${signature}`,
-          },
-          body: rawBody,
-          signal: AbortSignal.timeout(timeoutMs),
-        })
-        if (!res.ok) {
-          opts.logger?.warn('hub.activity_by_authors_failed', { status: res.status })
-          return null
-        }
-        const body = (await res.json()) as { items?: unknown }
-        if (!Array.isArray(body.items)) return null
-        return body.items
-          .filter((i): i is Record<string, unknown> => Boolean(i) && typeof i === 'object')
-          .map((i) => ({
-            authorId: typeof i.authorId === 'string' ? i.authorId : '',
-            clubThreads: typeof i.clubThreads === 'number' ? i.clubThreads : 0,
-            clubComments: typeof i.clubComments === 'number' ? i.clubComments : 0,
-            lastClubActivityAt:
-              typeof i.lastClubActivityAt === 'string' ? i.lastClubActivityAt : null,
-            showcasePublished: typeof i.showcasePublished === 'number' ? i.showcasePublished : 0,
-            showcasePlays: typeof i.showcasePlays === 'number' ? i.showcasePlays : 0,
-            lastShowcaseAt: typeof i.lastShowcaseAt === 'string' ? i.lastShowcaseAt : null,
-          }))
-          .filter((i) => i.authorId !== '')
-      } catch (error) {
-        // Best-effort: os cartões de Clube/Mural degradam p/ "indisponível".
-        opts.logger?.warn('hub.activity_by_authors_error', {
-          error: error instanceof Error ? error.message : String(error),
-        })
-        return null
-      }
+    async retirarDoMural(input) {
+      const path = '/hub/internal/family-withdraw'
+      const body = JSON.stringify(input)
+      const ts = Math.floor(now().getTime() / 1000)
+      const signature = signHmac(
+        opts.hmacSecret,
+        canonicalHmacMessage({ method: 'POST', path, body }),
+        ts,
+      )
+      const res = await doFetch(base + path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
+        body,
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+      if (!res.ok) throw new Error('Retirada do Mural indisponível')
+      const confirmacao = (await res.json()) as { retirado?: unknown; playId?: unknown }
+      return confirmacao.retirado === true && confirmacao.playId === input.playId
     },
-
     async checkPlay(
       playId: string,
       audience: 'adult' | 'kids' = 'kids',
@@ -298,12 +212,15 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
         const body = (await res.json()) as {
           visible?: unknown
           authorId?: unknown
+          authorAccountId?: unknown
           audience?: unknown
         }
         if (audience === 'adult' && body.audience !== 'adult') return null
         return {
           visible: body.visible === true,
           authorId: typeof body.authorId === 'string' ? body.authorId : null,
+          // MP-26: a conta do autor (Hub antigo não manda: `null`, e o dono vem do registro).
+          authorAccountId: typeof body.authorAccountId === 'string' ? body.authorAccountId : null,
         }
       } catch (error) {
         // Indisponível → null: o chamador NÃO grava o marco (fail-closed do anti-farm).
@@ -318,14 +235,7 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
 
 /** No-op (sem `HUB_BASE_URL` — dev/local ou hub não configurado): não notifica nada. */
 export const noopHubGateway: HubGateway = {
-  async notifyAccessChanged() {},
-  async listShowcaseByAuthors() {
-    return null
-  },
   async listShowcaseByAuthor() {
-    return null
-  },
-  async listActivityByAuthors() {
     return null
   },
   async checkPlay() {

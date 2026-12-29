@@ -7,6 +7,7 @@ import { GENERATED_JS_HEADER } from '#generators'
 import { hasBehaviorStatements, normalizeSZIR } from '#ir'
 import { BlocksWorkspaceEditor } from '../components/blocks/BlocksWorkspaceEditor'
 import { ClassicDock } from '../components/layout/ClassicDock'
+import { useClassicDockTabs } from '../components/layout/classicDockTabs'
 import { ModeLimitationsNotice } from '../components/layout/ModeLimitationsNotice'
 import { NarrowPanels } from '../components/layout/NarrowPanels'
 import { ClassicRunFab, ClassicStage, useClassicStage } from '../components/preview/ClassicStage'
@@ -44,6 +45,8 @@ export function BlocksMode(): JSX.Element {
   )
   const projectStoreApi = useProjectStoreApi()
   const studioConfig = useStudioConfig()
+  const { faisca, explorador } = studioConfig
+  const dockTabs = useClassicDockTabs()
   const showPreview = useUIStore((s) => s.showPreview) && studioConfig.preview
   // No ESTREITO (abas) o olhinho da Topbar não é renderizado, então `showPreview`
   // ali é só uma preferência velha de desktop. Se ela apagasse a aba, quem
@@ -52,7 +55,13 @@ export function BlocksMode(): JSX.Element {
   const previewAvailable = studioConfig.preview
   const { isNarrow } = useStudioLayout()
   const setSourceMap = useSourcemapStore((s) => s.setMap)
-  const stage = useClassicStage({ normal: [65, 35], large: [50, 50] }, showPreview)
+  // Faísca: o palco com 44% da largura, como no canvas "Cena Viva: blocos e palco redesenhados"
+  // (15/12/2026), para Personagens e Cenários caberem lado a lado. No Explorador também: a
+  // coluna de gavetas estreita devolve a mesa, e as estrelas do palco deixam de sair cortadas.
+  const stage = useClassicStage(
+    { normal: faisca || explorador ? [56, 44] : [65, 35], large: [50, 50] },
+    showPreview,
+  )
   const stageSubject = useProjectStore((s) => classicStageSubject(javaScriptProject(s.project)))
 
   // Publica o source map canônico também no modo Blocos: o Console o usa para o
@@ -132,7 +141,11 @@ export function BlocksMode(): JSX.Element {
     if (!isBlocksStateEmpty(blocksState)) return
     const behavior = normalizeSZIR(ir).behavior
     if (ir.html.length === 0 && ir.css.length === 0 && !hasBehaviorStatements(behavior)) return
-    applyProjectState({ blocksState: buildWorkspaceStateFromIR(ir, { omitEmptyAuxFrames: true }) })
+    const derived = buildWorkspaceStateFromIR(ir, { omitEmptyAuxFrames: true })
+    // Scene data may exist without a program. Rebuilding an empty program on every render
+    // creates a load loop and marks an untouched scene dirty.
+    if (isBlocksStateEmpty(derived)) return
+    applyProjectState({ blocksState: derived })
   }, [hasProject, blocksState, ir, blocksHydration, filesAheadOfBlocks, applyProjectState])
 
   // REDE DE SEGURANÇA da aula só-Blocos (e recuperação de partição
@@ -199,7 +212,7 @@ export function BlocksMode(): JSX.Element {
       cards="all"
       onToggleLarge={isNarrow ? undefined : stage.toggleLarge}
       onShowBlock={stage.showBlock}
-      onOpenProblems={stage.openProblems}
+      onOpenProblems={dockTabs.includes('problems') ? stage.openProblems : undefined}
       liveTargets={stage.stageLiveTargets}
     >
       <PreviewIframe />
@@ -217,7 +230,12 @@ export function BlocksMode(): JSX.Element {
             ]}
             preview={previewAvailable ? stagePreview : undefined}
             previewRequest={stage.previewRequest}
-            dock={<ClassicDock variant="tab" onRevealBlock={stage.revealBlocks} />}
+            // Faísca e Explorador: sem a aba Mensagens (`useClassicDockTabs`).
+            dock={
+              dockTabs.length > 0 ? (
+                <ClassicDock variant="tab" onRevealBlock={stage.revealBlocks} />
+              ) : undefined
+            }
             editorRequest={stage.editorRequest}
             dockRequest={stage.dockRequest}
             onActiveChange={stage.setNarrowTab}
@@ -232,13 +250,23 @@ export function BlocksMode(): JSX.Element {
     <div className="flex h-full w-full min-h-0 flex-col">
       <ModeLimitationsNotice />
       <PanelGroup ref={stage.group} direction="horizontal" className="min-h-0 w-full flex-1">
-        <Panel id="blocks-workspace" order={1} defaultSize={showPreview ? 65 : 100} minSize={30}>
+        <Panel
+          id="blocks-workspace"
+          order={1}
+          defaultSize={showPreview ? (faisca || explorador ? 56 : 65) : 100}
+          minSize={30}
+        >
           <BlocksWorkspaceEditor />
         </Panel>
         {showPreview && (
           <>
             <PanelResizeHandle className="sz-resize-handle sz-resize-handle--vertical" />
-            <Panel id="blocks-preview" order={2} defaultSize={35} minSize={20}>
+            <Panel
+              id="blocks-preview"
+              order={2}
+              defaultSize={faisca || explorador ? 44 : 35}
+              minSize={20}
+            >
               {stagePreview}
             </Panel>
           </>

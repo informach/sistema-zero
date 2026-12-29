@@ -2,49 +2,82 @@
 
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
+import { Botao, desde, Selo } from '@sistemazero/member-shell/components/kids'
 import {
+  type LessonGame,
+  type LessonGameSource,
+  type LessonHelpFormView,
   type LessonPlayerContextValue,
   LessonPlayerProvider,
+  type ProjectCheckOutcome,
 } from '@sistemazero/member-shell/components/lesson-player-context'
-import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
+import { LessonResume, type RereadLesson } from '@sistemazero/member-shell/components/lesson-resume'
 import {
   LessonSections,
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
-import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
+import { badgeInfo, isStreakBadge } from '@sistemazero/member-shell/lib/badge-info'
+import {
+  creationSourceFromServer,
+  lessonDraftCloudForSource,
+} from '@sistemazero/member-shell/lib/canonical-creations-cloud'
+import type { StudioCenaVivaMode } from '@sistemazero/member-shell/lib/cena-viva-band'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
-import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
+import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
+import { createStudioShareWalls } from '@sistemazero/member-shell/lib/studio-publication-adapter'
+import { useLessonRefresh, useLessonReread } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
-import { Spinner } from '@sistemazero/ui/spinner'
-import { CheckCircle2, X } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { PARENT_DOUBTS_LABEL, parentCourseHref, parentDoubtHref } from '@/app/pais/parent-routes'
-import { KidsBackButton } from '@/components/kids/back-button'
+import { AltoDaAula } from '@/components/kids/aula/alto'
+import { Conte } from '@/components/kids/aula/conte'
+import { FimDaAula } from '@/components/kids/aula/fim'
+import { AulasAoLado } from '@/components/kids/aula/lista'
+import { RespostaDoProjeto } from '@/components/kids/aula/resposta'
+import {
+  ConstrutorListaDeCasos,
+  ConstrutorPlano,
+  ConstrutorPrevisao,
+  chaveDaPrevisao,
+} from '@/components/kids/construtor/construtor-aula'
 import type { RatingViewer } from '@/components/kids/course-rating-flow'
+import { ExploradorPlano, planoDaParte } from '@/components/kids/explorador/explorador-aula'
 import { useFocusMode } from '@/components/kids/focus-mode'
+import { InventorInvestigacao, investigacaoDaAula } from '@/components/kids/inventor/inventor-aula'
 import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
-import { KidsLessonProgress } from '@/components/kids/kids-lesson-progress'
 import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
-import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
-import { apiSend } from '@/lib/api'
-import { cn } from '@/lib/cn'
+import { AjudaDaAula } from '@/components/kids/moldura/ajuda-da-aula'
+import { FaixaDaAula } from '@/components/kids/moldura/faixa'
+import type { DepoisDaAula } from '@/components/kids/moldura/festas-depois-da-aula'
+import { useRegistrosDaAula } from '@/components/kids/texto-da-crianca'
+import { estadosDasPartes, estrelasDestaAula, partesFeitas } from '@/lib/andamento-da-aula'
+import { apiGet, apiSend } from '@/lib/api'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { chaveDoDiario, lerDiario } from '@/lib/diario-de-testes'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
-import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
+import { casosQueBatem, oQueCumpriu } from '@/lib/resposta-do-projeto'
+import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
 import type {
   CourseDetailView,
   CourseProgressView,
   GamificationDelta,
+  GamificationMeView,
   LessonCompleteResult,
   LessonDetailView,
 } from '@/lib/types'
 
 interface Props {
+  creatorBand?: LessonPlayerContextValue['creatorBand']
+  /** O Inventor que já escreveu código: o Estúdio da aula abre na Ponte (prancha P2). */
+  ponteAberta?: boolean
+  /** O saldo de moedas Zappy (a barra de cima do Explorador); `null` esconde. */
+  moedas?: number | null
   course: CourseDetailView
   lesson: LessonDetailView
   /**
@@ -52,6 +85,10 @@ interface Props {
    * COMEMORAÇÃO (ao concluir, a aula atual já destravou a próxima). `null` na última.
    */
   nextLessonHref: string | null
+  /** Os pais esconderam a sequência de dias (Famílias e Escolas, lote 3): a comemoração não mostra o fogo. */
+  streakHidden?: boolean
+  /** O ranking está à mostra (a chave dos pais): a festa do Arquiteto mostra a posição na liga. */
+  rankingShown?: boolean
   /** Rótulo do watermark do player de vídeo (kids = "Perfil <id8>", sem PII do responsável). */
   viewerWatermark: string | null
   /** Id da sessão (perfil ativo no kids) — isola o rascunho LOCAL do Estúdio por perfil. */
@@ -63,26 +100,33 @@ interface Props {
   /** O rascunho do Estúdio/Pinta da aula guardado na conta (10/10/2026). */
   lessonDraftsEnabled?: boolean
   /** A criança pode falar em vez de escrever para a equipe (14/10/2026). */
+  messageVoice?: boolean
   voiceInput?: boolean
-  /**
-   * De que área é a aula. Os cursos para pais (14/11/2026) usam este MESMO player: com `'pais'`,
-   * a página do curso é `/pais/cursos/<slug>`, a resposta do "Preciso de ajuda" aparece nas
-   * dúvidas da Ajuda dos pais (não nos Recados) e o "Como fazer" vira texto (a biblioteca é da
-   * área da criança). Os endereços moram em `app/pais/parent-routes.ts`.
-   */
-  area?: 'crianca' | 'pais'
+  /** O gravador das falas da Cena Viva no Estúdio da aula (a chave dos pais, 07/12/2026). */
+  recordedSpeech?: boolean
+  /** A Cena Viva da faixa no Estúdio da aula (Faísca e Explorador, C7b-a). */
+  cenaViva?: StudioCenaVivaMode
 }
 
-const PARENT_HELP_THREAD: NonNullable<LessonPlayerContextValue['helpThread']> = {
-  href: parentDoubtHref,
-  label: PARENT_DOUBTS_LABEL,
-}
+/**
+ * Os murais em que a criança publica (lote 17): o Compartilhar do bloco Estúdio mostra "Onde
+ * publicar" com dois ou mais. Uma leitura por abertura do diálogo; a função é estável.
+ */
+const SHARE_WALLS = createStudioShareWalls()
 
 export function LessonPlayer(props: Props) {
   return (
-    <LessonResume lesson={props.lesson} viewerId={props.viewerId}>
-      {(lesson) => <ResumedLessonPlayer {...props} lesson={lesson} />}
-    </LessonResume>
+    // A retomada fala na faixa da aula, como os blocos dela.
+    <FaixaDaAula band={props.creatorBand ?? null}>
+      <LessonResume
+        lesson={props.lesson}
+        viewerId={props.viewerId}
+        voltar={`/cursos/${encodeURIComponent(props.course.slug)}`}
+        capa={props.course.coverImageUrl}
+      >
+        {(lesson, reread) => <ResumedLessonPlayer {...props} lesson={lesson} reread={reread} />}
+      </LessonResume>
+    </FaixaDaAula>
   )
 }
 
@@ -90,30 +134,73 @@ function ResumedLessonPlayer({
   course,
   lesson,
   nextLessonHref,
+  streakHidden = false,
+  rankingShown = false,
   viewerWatermark,
   viewerId,
   ratingViewer,
   shareUrl,
   lessonDraftsEnabled = false,
   voiceInput = false,
-  area = 'crianca',
-}: Props) {
-  const parents = area === 'pais'
-  const helpThread = parents ? PARENT_HELP_THREAD : undefined
-  const helpLinks = parents ? false : undefined
+  messageVoice = voiceInput,
+  recordedSpeech = false,
+  cenaViva,
+  creatorBand,
+  ponteAberta = false,
+  moedas = null,
+  reread,
+}: Props & { reread: RereadLesson }) {
   const router = useRouter()
-  // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
-  const refreshLesson = useLessonRefresh(() => router.refresh())
   const { lessonCompleted, celebrationClosed } = useLessonCompletionRefresh()
+  // As duas juntam os pedidos e esperam a atividade ampliada fechar (ver `use-lesson-refresh`). No
+  // meio da aula só a AULA é relida: refazer a página a cada resposta fazia a tela piscar.
+  const refreshPage = useLessonRefresh(() => router.refresh())
+  const [saldo, setSaldo] = useState(moedas)
+  useEffect(() => setSaldo(moedas), [moedas])
+  const refreshLesson = useLessonReread(reread, refreshPage, () => {
+    // XP, moedas e ferramentas do layout ficam para quando a criança sair da aula (ou fechar a festa).
+    lessonCompleted()
+    if (moedas === null) return
+    void apiGet<GamificationMeView>('/api/members/gamification/me')
+      .then((view) => {
+        if (view.coins && !view.coins.unlimited) setSaldo(view.coins.balance)
+      })
+      .catch(() => {})
+  })
+  // "Ver meu jogo" na festa: os blocos Estúdio da aula dizem o jogo de agora.
+  const jogos = useRef(new Map<string, LessonGameSource>())
+  const registerLessonGame = useCallback((blockId: string, game: LessonGameSource) => {
+    jogos.current.set(blockId, game)
+    return () => {
+      if (jogos.current.get(blockId) === game) jogos.current.delete(blockId)
+    }
+  }, [])
   const learning = useLessonLearning(lesson, viewerId)
   // Uma nuvem por perfil e por aba (ver `lessonDraftCloudFor`): sobrevive à troca de fase e ao
   // StrictMode. No servidor não há nuvem (e o bloco não desenha nada sem ela).
+  // C3b: o perfil que a família assumiu da escola guarda no escritor canônico, o mesmo do tablet
+  // (os rascunhos de lá abrem aqui). Quem decide é o servidor, na leitura da aula. Revisão do C3b:
+  // antes da admissão (`school_origin_preparing`) nenhum escritor guardaria, então não há nuvem.
+  const draftSource = lesson.lessonDraftSource
+  // Galeria da aula em casa (09/12/2026): o perfil de origem da escola com a fonte em `canonical`
+  // usa a galeria de sempre (o servidor diz, na leitura da aula).
+  const schoolOriginCreationSource = lesson.creationSource
   const lessonDrafts = useMemo(
     () =>
-      lessonDraftsEnabled && viewerId && typeof window !== 'undefined'
-        ? lessonDraftCloudFor(viewerId)
+      lessonDraftsEnabled &&
+      viewerId &&
+      typeof window !== 'undefined' &&
+      draftSource !== 'school_origin_preparing'
+        ? draftSource === 'canonical'
+          ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
+          : // Virada, lote V6: `canonical_subject` (o transporte de todo sujeito), `migrating` (a
+            // nuvem da pausa) ou nada (a nuvem V1 de sempre, `lessonDraftCloudFor`).
+            lessonDraftCloudForSource(creationSourceFromServer(draftSource), {
+              lessonId: lesson.id,
+              viewerId,
+            })
         : null,
-    [lessonDraftsEnabled, viewerId],
+    [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )
 
   // A aula termina em festa, e a festa é o Zappy animado. O runtime do Rive são
@@ -128,17 +215,18 @@ function ResumedLessonPlayer({
     ...lesson,
     learningProgress: learning.progress,
   })
-  const missing = (reason: string) => requirements.some((r) => !r.complete && r.reason === reason)
 
   const { outlineCollapsed, toggleOutline } = useFocusMode()
   // Onde a criança está no percurso. Quem sabe é o `LessonSections` (o índice muda no
   // CLIENTE ao avançar de seção); a barra do topo mora aqui, acima dele.
   const [secao, setSecao] = useState<PosicaoNaAula | null>(null)
+  const [resposta, setResposta] = useState<ProjectCheckOutcome | null>(null)
   // Bail-out por VALOR: o player avisa com um objeto NOVO a cada vez, e devolver o
   // anterior quando os números não mudaram faz o React abortar o re-render. É a 2ª
   // rede contra o laço (a 1ª é o callback viver num ref lá dentro).
   const aoTrocarSecao = useCallback((p: PosicaoNaAula) => {
     setSecao((antes) => (antes && antes.index === p.index && antes.total === p.total ? antes : p))
+    setResposta(null)
   }, [])
   // Primeiro quadro: o servidor já resolveu em que seção a criança entra, então a
   // barra nasce certa em vez de piscar em "Seção 1". O aviso do player chega no efeito
@@ -157,15 +245,50 @@ function ResumedLessonPlayer({
     progressAfter: CourseProgressView
     publicationPending: boolean
     gamification: GamificationDelta | null
+    jogo: LessonGame | null
   } | null>(null)
-  const courseHref = parents
-    ? parentCourseHref(course.slug)
-    : `/cursos/${encodeURIComponent(course.slug)}`
+  const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
+  // O que muda de função na aula: o Explorador tem o plano da parte à vista e conta as previsões
+  // certas; o Construtor, o plano em A fazer/Fazendo/Feito, a previsão antes de rodar e a lista de
+  // casos; o Inventor, a investigação em quatro passos no lugar do plano e da previsão. O alto, a
+  // resposta e o fim são os mesmos nas sete faixas (`components/kids/aula`).
+  const visual = bandVisual(creatorBand)
+  const explorador = visual === 'explorador'
+  const construtor = jeitoDeProjeto(visual)
+  const comDiario = Boolean(creatorBand && desde(creatorBand, 'inventor'))
+  // O que a criança contou nesta aula (a previsão de cada parte, o "aprendi" e a reflexão), lido da
+  // conta ao abrir (11/12/2026). O Inventor também: o "aprendi" em três partes vai para a conta.
+  const registrosDaAula = useRegistrosDaAula(lesson.id, viewerId, explorador || construtor)
+  const [previsoes, setPrevisoes] = useState<Record<string, boolean>>({})
+  // Vale a primeira resposta de cada pergunta (a previsão), não a que vem depois de ver o teste.
+  const aoPrever = useCallback(
+    ({ questionId, correct }: { questionId: string; correct: boolean }) => {
+      setPrevisoes((antes) => (questionId in antes ? antes : { ...antes, [questionId]: correct }))
+    },
+    [],
+  )
+  const [ultimaCumprida, setUltimaCumprida] = useState<ProjectCheckOutcome | null>(null)
+  // A última verificação fica na lista de casos do Construtor mesmo depois de a faixa fechar.
+  const [ultimaVerificacao, setUltimaVerificacao] = useState<ProjectCheckOutcome | null>(null)
+  // Do Inventor em diante, o diário só registra o teste depois de uma mudança (prancha P5): o Estúdio avisa cada mudança do
+  // projeto e a investigação zera a marca ao guardar a hipótese. O mesmo valor não re-renderiza.
+  const [mudouOProjeto, setMudouOProjeto] = useState(false)
+  const aoMudarOProjeto = useCallback(() => setMudouOProjeto(true), [])
+  const aoMarcarMudanca = useCallback(() => setMudouOProjeto(false), [])
+  const aoVerificar = useCallback((outcome: ProjectCheckOutcome) => {
+    setResposta(outcome)
+    setUltimaVerificacao(outcome)
+    if (outcome.passed) setUltimaCumprida(outcome)
+  }, [])
+
+  const posicao = secao ?? posicaoInicial
+  const partesDaBarra = useMemo(
+    () => estadosDasPartes(lesson.sections, lesson.sectionProgress, posicao),
+    [lesson.sections, lesson.sectionProgress, posicao],
+  )
 
   // Numeração global da aula nos círculos da mini-trilha.
   const flatLessons = useMemo(() => course.modules.flatMap((m) => m.lessons), [course.modules])
-
-  const blockedByComingSoon = missing('LESSON_COMING_SOON')
 
   const completeBlocked = requirements.some((r) => !r.complete)
 
@@ -200,12 +323,14 @@ function ResumedLessonPlayer({
       setCelebration({
         progress: course.progress,
         progressAfter: res,
+        // Lote FC1: igual para todos os cursos (a régua do `#publicar` do detalhe): o curso com o
+        // projeto do Mural, concluído agora e ainda sem publicação.
         publicationPending:
-          !course.curriculum &&
-          typeof course.careerSlot === 'number' &&
           res.percent === 100 &&
-          course.milestones?.showcased === false,
+          course.milestones?.showcased === false &&
+          Boolean(course.showcaseLessonId),
         gamification: res?.gamification ?? null,
+        jogo: jogoDaAula(lesson, jogos.current),
       })
       // A celebração usa a resposta. O layout guarda a atualização até ela fechar ou a rota
       // mudar: navegar sozinho não rebusca o menu com XP, moedas e ferramentas conquistadas.
@@ -215,13 +340,11 @@ function ResumedLessonPlayer({
       setCompleting(false)
     }
   }, [
-    lesson.id,
-    lesson.sections,
+    lesson,
     secao?.index,
     course.progress,
-    course.careerSlot,
-    course.curriculum,
     course.milestones?.showcased,
+    course.showcaseLessonId,
     lessonDrafts,
     lessonCompleted,
   ])
@@ -231,18 +354,49 @@ function ResumedLessonPlayer({
       lessonId: lesson.id,
       courseSlug: course.slug,
       showActivityRequirement: false,
+      streakHidden,
+      doCurso: { titulo: course.title, capa: course.coverImageUrl, aluno: ratingViewer.name },
       viewerWatermark,
       viewerId,
-      voiceInput,
-      helpThread,
-      helpLinks,
+      voiceInput: messageVoice,
+      recordedSpeech,
+      cenaViva,
+      creatorBand,
+      // O Ouvir das telas de faixa nos blocos do Pinta e do Molda: a voz do Zappy (só o Kids).
+      creatorZappyVoice: true,
+      ...(ponteAberta ? { ponteAberta } : {}),
+      ...(comDiario ? { onStudioProjectChange: aoMudarOProjeto } : {}),
+      // A faixa do pé, a lista de casos e o "O que você fez" do fim vêm daqui.
+      onProjectCheckResult: aoVerificar,
+      ...(explorador || construtor ? { onPredictionResult: aoPrever } : {}),
+      shareWalls: SHARE_WALLS,
+      // P1-14: a ajuda da criança passa pelo roteamento.
+      helpRouting: true,
+      renderHelpForm: (form: LessonHelpFormView) => (
+        <AjudaDaAula
+          form={form}
+          temBlocos={lesson.blocks.some((bloco) => bloco.kind === 'studio')}
+        />
+      ),
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
       refreshAfterLearning: refreshLesson,
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
+      refreshPage,
+      registerLessonGame,
       lessonDrafts,
+      // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
+      // (revisão do C3b) e a galeria é a da aula (D3); antes da admissão, o editor não abre.
+      // Galeria da aula em casa (09/12/2026): com a fonte em `canonical`, a galeria de sempre,
+      // listando do canônico (`creationSource` vem daqui; o valor `canonical` da escola não muda
+      // a fonte abaixo).
+      ...schoolOriginLessonPlayer(draftSource, schoolOriginCreationSource),
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(draftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(draftSource) }),
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
       // O Zappy do aviso "Primeiro, assista ao vídeo" (curso com a opção ligada). Mudo: é um
       // estado que fica na tela, não um acontecimento.
@@ -266,128 +420,286 @@ function ResumedLessonPlayer({
       learning.progress,
       learning.onProgress,
       course.slug,
+      course.title,
+      course.coverImageUrl,
+      ratingViewer.name,
       viewerWatermark,
       viewerId,
-      voiceInput,
-      helpThread,
-      helpLinks,
+      messageVoice,
+      recordedSpeech,
+      cenaViva,
+      creatorBand,
+      ponteAberta,
+      comDiario,
+      aoMudarOProjeto,
+      explorador,
+      construtor,
+      aoVerificar,
+      aoPrever,
       refreshLesson,
+      refreshPage,
+      registerLessonGame,
       lessonDrafts,
+      draftSource,
+      schoolOriginCreationSource,
+      streakHidden,
     ],
   )
 
   const completionAction = lesson.completed ? (
-    <span className="inline-flex items-center gap-2 font-extrabold text-[0.9375rem]">
-      <CheckCircle2 className="size-5 text-(--success-foreground)" aria-hidden />
+    <Selo tipo="feito" icone={Check}>
       Aula concluída
-    </span>
+    </Selo>
   ) : (
-    <button
-      type="button"
+    <Botao
+      papel="terminar"
+      disabled={completeBlocked}
+      ocupado={completing && 'Guardando'}
       onClick={() => complete()}
-      disabled={completing || completeBlocked}
-      className="sz-btn-gradient h-12 gap-2 px-7 text-base disabled:cursor-not-allowed disabled:opacity-55"
     >
-      {completing ? <Spinner /> : <CheckCircle2 className="size-5" aria-hidden />}
       Concluir aula
-    </button>
+    </Botao>
   )
+  // O plano da parte de agora (Explorador): os objetivos obrigatórios, marcados pelo guardado e pela
+  // verificação feita nesta tela.
+  const parteAtual = (lesson.sections ?? [])[posicao?.index ?? 0]
+  const planoAtual =
+    explorador || construtor || comDiario
+      ? planoDaParte({
+          objetivos: parteAtual?.completion?.projectChecks ?? [],
+          guardados: lesson.sectionProgress?.sections.find((p) => p.id === parteAtual?.id)
+            ?.objectives,
+          resposta,
+        })
+      : []
+  const chavePrevisao = construtor ? chaveDaPrevisao(viewerId, lesson.id, parteAtual?.id) : null
+  // A previsão da parte guardada na conta; sem ela, a que ficou no aparelho numa falha.
+  const previsaoNaConta = parteAtual?.id
+    ? registrosDaAula.textoDe('previsao', parteAtual.id.toLowerCase())
+    : ''
+  // A previsão volta na lista de casos quando a verificação chega.
+  const previsaoGuardada = useMemo(() => {
+    if (!chavePrevisao || !ultimaVerificacao) return ''
+    try {
+      return window.localStorage.getItem(chavePrevisao) || previsaoNaConta
+    } catch {
+      return previsaoNaConta
+    }
+  }, [chavePrevisao, ultimaVerificacao, previsaoNaConta])
+  // Trocar de parte começa a lista de casos de novo.
+  const parteAtualId = parteAtual?.id
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só a troca de parte limpa a lista
+  useEffect(() => setUltimaVerificacao(null), [parteAtualId])
   // O recado do rodapé (o que falta para concluir), na voz da criança.
   const completionMessage = kidsLessonCompletionMessage(requirements, {
     completed: lesson.completed,
     nextLessonLocked,
   })
 
+  // O que vem entre o "Continuar" e o próximo lugar.
+  const depois: DepoisDaAula | null = celebration
+    ? {
+        // Só as que têm apresentação; a de dias seguidos some quando os pais a esconderam. Do
+        // Inventor em diante as conquistas novas ficam no perfil, sem janela.
+        conquistas:
+          explorador || visual === 'construtor'
+            ? (celebration.gamification?.badgesUnlocked ?? [])
+                .map((badge) => badge.slug)
+                .filter(
+                  (slug) => badgeInfo(slug) !== null && !(streakHidden && isStreakBadge(slug)),
+                )
+            : [],
+        curso:
+          celebration.progressAfter.percent === 100 &&
+          celebration.progress.percent < 100 &&
+          !celebration.publicationPending
+            ? {
+                titulo: course.title,
+                entrega: course.deliverable ?? null,
+                capa: course.coverImageUrl,
+                certificado: course.hasCertificate === true,
+              }
+            : null,
+      }
+    : null
+
+  const estrelas = estrelasDestaAula({
+    progress: lesson.sectionProgress,
+    resposta: ultimaCumprida,
+    concluida: lesson.completed,
+  })
+
   return (
     <LessonPlayerProvider value={playerContext}>
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0">
-        {/* Conteúdo principal */}
-        <div className="flex min-w-0 flex-1 flex-col gap-6">
-          {/* Navegação mínima da aula: retorno, progresso real e controles dos menus.
-              O progresso do curso continua na trilha e na lista de aulas. */}
-          <div className="mx-auto flex w-full max-w-[860px] items-center gap-3 md:gap-4">
-            {/* "Voltar ao CURSO", não "à trilha": desde que a página do curso ganhou
-                a própria setinha (que vai à trilha do NÍVEL), a mesma palavra levaria
-                a dois lugares em telas seguidas. */}
-            <KidsBackButton href={courseHref} label={`Voltar ao curso ${course.title}`} />
-            <KidsLessonProgress
-              progress={lesson.sectionProgress}
-              posicao={secao ?? posicaoInicial}
-              // Aula "em breve" não tem atividade: o members serve SÓ o recado, e o
-              // único requisito pendente é o próprio bloco. Medi-lo faria a barra
-              // dizer "0 de 1 atividade" para algo que a criança não pode fazer.
-              atividades={blockedByComingSoon ? [] : requirements}
+      {/* A espera e a falha dos blocos de criar na faixa da aula (estados da Faísca, 16/12/2026). */}
+      <FaixaDaAula band={creatorBand ?? null}>
+        <div
+          className="flex flex-col gap-(--fx-vao) lg:flex-row lg:items-start lg:gap-0"
+          // A medida das peças é a da faixa da aula, que pode ser outra que não a da plataforma.
+          data-band={creatorBand ?? undefined}
+          // A faixa da proposta visual pinta as peças comuns da aula (`app/faixa-aula.css`).
+          data-sz-faixa={visual ?? undefined}
+        >
+          {/* Conteúdo principal */}
+          <div className="flex min-w-0 flex-1 flex-col gap-(--fx-vao)">
+            <AltoDaAula
+              curso={{ href: courseHref, titulo: course.title }}
+              aula={lesson.title}
+              partes={partesDaBarra}
+              percentual={partesFeitas(lesson.sectionProgress, posicao, lesson.completed)}
+              estrelas={estrelas}
+              moedas={saldo}
+              aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}
+            />
+
+            <LessonSections
+              key={`${viewerId}:${lesson.id}`}
+              lesson={lesson}
+              kids
+              lessonTitle={lesson.title}
+              immersive
+              completionAction={completionAction}
+              completionMessage={completionMessage}
+              onSectionChange={aoTrocarSecao}
+              orientacaoDoProjeto={
+                // Uma parte só com extras já tem orientação e dicas no Estúdio. O
+                // diário acompanha o plano de objetivos obrigatórios da parte.
+                planoAtual.length || (construtor && ultimaVerificacao) ? (
+                  <>
+                    {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
+                    {comDiario ? (
+                      <InventorInvestigacao
+                        viewerId={viewerId}
+                        lessonId={lesson.id}
+                        lessonTitle={lesson.title}
+                        lessonHref={`${courseHref}/aulas/${encodeURIComponent(lesson.id)}`}
+                        parte={parteAtual ? { id: parteAtual.id, title: parteAtual.title } : null}
+                        verificacao={ultimaVerificacao}
+                        voz={voiceInput}
+                        mudou={mudouOProjeto}
+                        aoMarcarMudanca={aoMarcarMudanca}
+                      />
+                    ) : construtor ? (
+                      <>
+                        <ConstrutorPlano passos={planoAtual} />
+                        {planoAtual.length ? (
+                          <ConstrutorPrevisao
+                            key={chavePrevisao ?? 'sem-parte'}
+                            chave={chavePrevisao}
+                            lessonId={lesson.id}
+                            sectionId={parteAtual?.id}
+                            inicial={previsaoNaConta}
+                            aoGuardar={registrosDaAula.guardado}
+                            viewerId={viewerId}
+                            contexto={`${lesson.title} · ${parteAtual?.title ?? ''}`}
+                            voz={voiceInput}
+                          />
+                        ) : null}
+                        {ultimaVerificacao ? (
+                          <ConstrutorListaDeCasos
+                            resposta={ultimaVerificacao}
+                            previsao={previsaoGuardada}
+                          />
+                        ) : null}
+                      </>
+                    ) : null}
+                  </>
+                ) : null
+              }
+              renderFeedback={(forwardAction) =>
+                resposta && !celebration ? (
+                  <RespostaDoProjeto
+                    key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
+                    resposta={resposta}
+                    onFechar={() => setResposta(null)}
+                    seguir={forwardAction}
+                  />
+                ) : null
+              }
+              renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
             />
           </div>
 
-          <LessonSections
-            key={`${viewerId}:${lesson.id}`}
-            lesson={lesson}
-            kids
-            lessonTitle={lesson.title}
-            immersive
-            completionAction={completionAction}
-            completionMessage={completionMessage}
-            onSectionChange={aoTrocarSecao}
-            renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
+          <AulasAoLado
+            estrelasDaAtual={estrelas}
+            aberta={!outlineCollapsed}
+            curso={course}
+            cursoHref={courseHref}
+            aulaId={lesson.id}
+            link={shareUrl}
+            quem={ratingViewer}
+            onFechar={toggleOutline}
           />
         </div>
 
-        {/* Mini-trilha do curso: no desktop, lateral contínua junto à borda;
-            no celular, gaveta sobre a aula. */}
-        <button
-          type="button"
-          onClick={toggleOutline}
-          aria-label="Fechar lista de aulas"
-          aria-hidden={outlineCollapsed}
-          inert={outlineCollapsed}
-          className={cn(
-            'fixed inset-0 z-[60] bg-foreground/25 transition-opacity duration-300 motion-reduce:transition-none lg:hidden',
-            outlineCollapsed ? 'pointer-events-none opacity-0' : 'opacity-100',
-          )}
-        />
-        <aside
-          id="kids-lesson-outline"
-          aria-hidden={outlineCollapsed || undefined}
-          inert={outlineCollapsed}
-          className={cn(
-            'fixed inset-y-0 right-0 z-[61] flex w-(--lesson-outline-width) flex-col overflow-hidden border-border border-l bg-card transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:z-40',
-            outlineCollapsed ? 'pointer-events-none translate-x-full' : 'translate-x-0',
-          )}
-        >
-          <button
-            type="button"
-            onClick={toggleOutline}
-            aria-label="Fechar lista de aulas"
-            className="ml-auto flex size-11 items-center justify-center lg:hidden"
-          >
-            <X className="size-5" aria-hidden />
-          </button>
-          <LessonOutlineContent
-            course={course}
-            courseHref={courseHref}
-            currentLessonId={lesson.id}
-            shareUrl={shareUrl}
-            viewer={ratingViewer}
+        {celebration ? (
+          <FimDaAula
+            aula={lesson.title}
+            curso={{ href: courseHref, titulo: course.title }}
+            ganhos={celebration.gamification}
+            mostrarDias={!streakHidden}
+            mostrarLiga={rankingShown}
+            previsoes={{
+              certos: Object.values(previsoes).filter(Boolean).length,
+              total: Object.keys(previsoes).length,
+            }}
+            casos={ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
+            investigacao={comDiario ? investigacaoNoAparelho(viewerId, lesson.id) : null}
+            feitos={oQueCumpriu(ultimaCumprida)}
+            conte={
+              <Conte
+                lessonId={lesson.id}
+                viewerId={viewerId}
+                contexto={lesson.title}
+                voz={voiceInput}
+                textoDe={registrosDaAula.textoDe}
+                aoGuardar={registrosDaAula.guardado}
+              />
+            }
+            jogo={celebration.jogo}
+            faltaPublicar={celebration.publicationPending}
+            progresso={celebration.progressAfter.percent}
+            proximaHref={nextLessonHref}
+            depois={depois}
+            onFechar={() => {
+              setCelebration(null)
+              celebrationClosed()
+            }}
           />
-        </aside>
-      </div>
-
-      {celebration ? (
-        <LessonCelebration
-          progressBefore={celebration.progress}
-          progressAfter={celebration.progressAfter}
-          publicationPending={celebration.publicationPending}
-          gamification={celebration.gamification}
-          // Próxima na ORDEM (ignora a trava): concluir esta aula já liberou a próxima.
-          nextHref={nextLessonHref}
-          courseHref={courseHref}
-          onClose={() => {
-            setCelebration(null)
-            celebrationClosed()
-          }}
-        />
-      ) : null}
+        ) : null}
+      </FaixaDaAula>
     </LessonPlayerProvider>
   )
+}
+
+/**
+ * O jogo que a festa mostra: o do último bloco Estúdio da aula, na ordem das partes. Aula sem
+ * Estúdio (Matemática, por exemplo) não tem.
+ */
+function jogoDaAula(
+  lesson: LessonDetailView,
+  jogos: ReadonlyMap<string, LessonGameSource>,
+): LessonGame | null {
+  const ordem = (lesson.sections ?? []).flatMap((parte) => [
+    ...parte.blockIds,
+    ...(parte.workspaceBlockId ? [parte.workspaceBlockId] : []),
+  ])
+  for (const id of ordem.length ? ordem.reverse() : [...jogos.keys()].reverse()) {
+    const jogo = jogos.get(id)?.read()
+    if (jogo) return jogo
+  }
+  return null
+}
+
+/** Os testes desta aula no diário do aparelho: quantos, e quantas hipóteses se confirmaram. */
+function investigacaoNoAparelho(viewerId: string | null, lessonId: string) {
+  try {
+    const { testes, confirmadas } = investigacaoDaAula(
+      lerDiario(window.localStorage, chaveDoDiario(viewerId)),
+      lessonId,
+    )
+    return { certos: confirmadas, total: testes }
+  } catch {
+    return null
+  }
 }

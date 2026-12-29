@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto'
+import { withoutCoursePedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
+import { appSpecificDistribution } from '../../../domain/course/course-distribution'
 import { curriculumParkingPositions } from '../../../domain/course/curriculum-order'
 import type { LessonBlockContent } from '../../../domain/course/lesson-block'
 import {
@@ -36,6 +38,57 @@ export interface SyncRequest {
   media?: MediaProof
 }
 
+/**
+ * Jornada única (J4): a sincronização entre públicos e ambientes não leva a distribuição do curso
+ * (origem e destino). Cada banco decide a sua: a cópia nasce específica (`appSpecificDistribution`)
+ * e só vira da Jornada pela regra única do banco; a conferência final compara só o conteúdo.
+ */
+function withoutDistribution<T extends object>(row: T): T {
+  const {
+    origin: _origin,
+    destination: _destination,
+    // Trilhas por faixa (T5): as marcações também são de cada banco e de cada aplicativo (a área e
+    // o curso de apoio podem nem existir no destino). A cópia nasce sem faixa; a equipe marca lá.
+    ageBand: _ageBand,
+    allAges: _allAges,
+    primaryAreaSlug: _primaryAreaSlug,
+    supportCourseId: _supportCourseId,
+    // O selo pertence à trilha local. A captura estrita não aceita o campo, nem mesmo nulo.
+    trailBadge: _trailBadge,
+    // Lote FC1: a posição antiga na Jornada fica no banco como histórico e não viaja.
+    careerSlot: _careerSlot,
+    journeyRole: _journeyRole,
+    // A data da primeira ida ao ar é de cada banco (0332): não viaja e não entra no plano.
+    publishedAt: _publishedAt,
+    // Quem apresenta (0336) é de cada curso: a cópia adulta guarda o seu, e a promoção para a
+    // produção não manda o campo (a produção antiga recusaria a captura estrita).
+    presenterName: _presenterName,
+    presenterPhotoUrl: _presenterPhotoUrl,
+    metadata,
+    ...content
+  } = row as T & {
+    origin?: unknown
+    destination?: unknown
+    ageBand?: unknown
+    allAges?: unknown
+    primaryAreaSlug?: unknown
+    supportCourseId?: unknown
+    trailBadge?: unknown
+    careerSlot?: unknown
+    journeyRole?: unknown
+    publishedAt?: unknown
+    presenterName?: unknown
+    presenterPhotoUrl?: unknown
+    metadata?: Record<string, unknown> | null
+  }
+  return {
+    ...content,
+    ...(metadata !== undefined
+      ? { metadata: withoutCoursePedagogicalClassifications(metadata) }
+      : {}),
+  } as T
+}
+
 /** Current published tree, with archived identities retained only for matching/history. */
 export async function readCourseSnapshot(
   tx: Transaction,
@@ -66,7 +119,7 @@ export async function readCourseSnapshot(
     })
   }
   return {
-    course,
+    course: withoutDistribution(course),
     modules: moduleRows.filter((m) => !m.archivedAt),
     lessons: snapshots,
     archivedModules: moduleRows.filter((m) => m.archivedAt),
@@ -201,6 +254,7 @@ export async function executeCourseSync(
     if (snapshot.target.missing) {
       await tx.insert(courses).values({
         ...plan.course,
+        ...appSpecificDistribution(plan.course),
         status: 'draft',
         createdAt: now,
         updatedAt: now,

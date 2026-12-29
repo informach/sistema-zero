@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "juros-1",
+    "version": 1,
+    "title": "O preço do tempo",
+    "skillId": "juros",
+    "objective": "Calcular juros simples e entender taxa, período e montante.",
+    "introduction": "Juros são o valor pago por usar dinheiro de outra pessoa por um tempo. Nos juros simples, a cada período paga-se a mesma porcentagem do valor inicial.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "juros-1-1",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-simples",
+        "prompt": "Uma pessoa empresta R$ 500 a juros simples de 2% ao mês. Quanto de juros ela recebe depois de 3 meses, em reais?",
+        "explanation": "2% de 500 = 10 por mês; em 3 meses, 30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Juros são o valor pago por usar dinheiro de outra pessoa por um tempo.",
+          "Confira cada etapa. 2% de 500 = 10 por mês; em 3 meses, 30."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 são os juros de um mês só."
+          }
+        ]
+      },
+      {
+        "id": "juros-1-2",
+        "skillId": "juros",
+        "familyId": "juros:learn:montante",
+        "prompt": "Um empréstimo de R$ 1.200 a juros simples de 5% ao mês, pago em 4 meses, custa ao todo:",
+        "explanation": "Juros: 5% de 1.200 = 60 por mês; 4 meses: 240; total 1.440.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Juros são o valor pago por usar dinheiro de outra pessoa por um tempo.",
+          "Confira cada etapa. Juros: 5% de 1.200 = 60 por mês; 4 meses: 240; total 1.440."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 1.440", "R$ 1.200", "R$ 1.260"],
+        "answer": "R$ 1.440",
+        "misconceptions": {
+          "R$ 1.260": "R$ 1.260 paga só um mês de juros. Juros: 5% de 1.200 = 60 por mês; 4 meses: 240; total 1.440.",
+          "R$ 1.200": "R$ 1.200 é o valor emprestado, sem os juros. Juros: 5% de 1.200 = 60 por mês; 4 meses: 240; total 1.440."
+        }
+      },
+      {
+        "id": "juros-1-3",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-simples",
+        "prompt": "Um investimento de R$ 2.000 rende juros simples de 1% ao mês. Em quantos meses os juros somam R$ 240?",
+        "explanation": "1% de 2.000 = 20 por mês; 240 ÷ 20 = 12 meses.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Juros são o valor pago por usar dinheiro de outra pessoa por um tempo.",
+          "Confira cada etapa. 1% de 2.000 = 20 por mês; 240 ÷ 20 = 12 meses."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "Usou 10 reais por mês; 1% de 2.000 é 20."
+          }
+        ]
+      },
+      {
+        "id": "juros-1-4",
+        "skillId": "juros",
+        "familyId": "juros:learn:taxa",
+        "prompt": "Quem pagou R$ 90 de juros por usar R$ 1.500 durante 3 meses, a juros simples, pagou uma taxa mensal de:",
+        "explanation": "Por mês: 90 ÷ 3 = 30; 30 ÷ 1.500 = 2%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Juros são o valor pago por usar dinheiro de outra pessoa por um tempo.",
+          "Confira cada etapa. Por mês: 90 ÷ 3 = 30; 30 ÷ 1.500 = 2%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["6%", "2%", "3%"],
+        "answer": "2%",
+        "misconceptions": {
+          "6%": "6% é a taxa do período inteiro de 3 meses. Por mês: 90 ÷ 3 = 30; 30 ÷ 1.500 = 2%.",
+          "3%": "3% seria 45 reais por mês. Por mês: 90 ÷ 3 = 30; 30 ÷ 1.500 = 2%."
+        }
+      },
+      {
+        "id": "juros-1-5",
+        "skillId": "juros",
+        "familyId": "juros:learn:montante",
+        "prompt": "Uma dívida de R$ 800 cresce a juros simples de 4% ao mês. Qual é o valor da dívida depois de 6 meses, em reais?",
+        "explanation": "4% de 800 = 32 por mês; 6 meses: 192; 800 + 192 = 992.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Juros são o valor pago por usar dinheiro de outra pessoa por um tempo.",
+          "Confira cada etapa. 4% de 800 = 32 por mês; 6 meses: 192; 800 + 192 = 992."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 992,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 192,
+            "feedback": "192 são só os juros; a dívida inclui os 800."
+          }
+        ]
+      },
+      {
+        "id": "juros-1-6",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-simples",
+        "prompt": "Em juros simples, se o tempo dobra e a taxa e o capital ficam iguais, os juros:",
+        "explanation": "Juros simples são proporcionais ao tempo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Juros são o valor pago por usar dinheiro de outra pessoa por um tempo.",
+          "Confira cada etapa. Juros simples são proporcionais ao tempo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Quadruplicam", "Ficam iguais", "Dobram"],
+        "answer": "Dobram",
+        "misconceptions": {
+          "Ficam iguais": "Mais tempo, mais juros. Juros simples são proporcionais ao tempo.",
+          "Quadruplicam": "Quadruplicar exigiria que juros crescessem com o quadrado do tempo, o que não acontece nos juros simples. Juros simples são proporcionais ao tempo."
+        }
+      },
+      {
+        "id": "juros-1-7",
+        "skillId": "juros",
+        "familyId": "juros:learn:taxa",
+        "prompt": "Uma loja cobra R$ 24 de juros para atrasar um pagamento de R$ 600 em um mês. Qual é a taxa de juros ao mês, em porcentagem?",
+        "explanation": "24 ÷ 600 = 0,04 = 4%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Juros são o valor pago por usar dinheiro de outra pessoa por um tempo.",
+          "Confira cada etapa. 24 ÷ 600 = 0,04 = 4%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "24 é o valor em reais; a taxa compara com os 600."
+          }
+        ]
+      },
+      {
+        "id": "juros-1-8",
+        "skillId": "juros",
+        "familyId": "juros:learn:montante",
+        "prompt": "Um capital de R$ 3.000 a juros simples de 1,5% ao mês, por 10 meses, vira um montante de:",
+        "explanation": "1,5% de 3.000 = 45 por mês; 10 meses: 450; montante 3.450.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Juros são o valor pago por usar dinheiro de outra pessoa por um tempo.",
+          "Confira cada etapa. 1,5% de 3.000 = 45 por mês; 10 meses: 450; montante 3.450."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 4.500", "R$ 3.045", "R$ 3.450"],
+        "answer": "R$ 3.450",
+        "misconceptions": {
+          "R$ 3.045": "R$ 3.045 conta só um mês. 1,5% de 3.000 = 45 por mês; 10 meses: 450; montante 3.450.",
+          "R$ 4.500": "R$ 4.500 multiplica 3.000 por 1,5, como se a taxa fosse 50%, e não 1,5% ao mês. 1,5% de 3.000 = 45 por mês; 10 meses: 450; montante 3.450."
+        }
+      }
+    ]
+  },
+  {
+    "id": "juros-2",
+    "version": 1,
+    "title": "Juros sobre juros",
+    "skillId": "juros",
+    "objective": "Calcular juros compostos por poucos períodos e comparar com juros simples.",
+    "introduction": "Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte. Multiplique pelo fator (1 + taxa) a cada período.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["juros-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "juros-2-1",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "R$ 1.000 aplicados a 10% ao ano, com juros compostos, valem quanto depois de 2 anos, em reais?",
+        "explanation": "1.000 × 1,1 = 1.100; 1.100 × 1,1 = 1.210.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte.",
+          "Confira cada etapa. 1.000 × 1,1 = 1.100; 1.100 × 1,1 = 1.210."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1210,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1200,
+            "feedback": "1.200 é o resultado com juros simples; nos compostos o segundo ano rende sobre 1.100."
+          }
+        ]
+      },
+      {
+        "id": "juros-2-2",
+        "skillId": "juros",
+        "familyId": "juros:learn:simples-versus-compostos",
+        "prompt": "Dois investimentos de R$ 1.000 rendem 10% ao ano, um a juros simples e outro a juros compostos. Depois de 3 anos, a diferença entre eles é:",
+        "explanation": "Simples: 1.300. Compostos: 1.000 × 1,1³ = 1.331. Diferença 31.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte.",
+          "Confira cada etapa. Simples: 1.300. Compostos: 1.000 × 1,1³ = 1.331. Diferença 31."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 100", "R$ 31", "R$ 0"],
+        "answer": "R$ 31",
+        "misconceptions": {
+          "R$ 0": "A diferença é zero só no primeiro ano. Simples: 1.300. Compostos: 1.000 × 1,1³ = 1.331. Diferença 31.",
+          "R$ 100": "R$ 100 é o rendimento de um ano, não a diferença. Simples: 1.300. Compostos: 1.000 × 1,1³ = 1.331. Diferença 31."
+        }
+      },
+      {
+        "id": "juros-2-3",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "Uma dívida de R$ 500 no cartão cresce 10% ao mês, com juros compostos. Quanto ela vale depois de 3 meses, em reais?",
+        "explanation": "500 × 1,1 × 1,1 × 1,1 = 665,50.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte.",
+          "Confira cada etapa. 500 × 1,1 × 1,1 × 1,1 = 665,50."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 665.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 650,
+            "feedback": "650 é com juros simples; no cartão os juros incidem sobre a dívida já crescida."
+          }
+        ]
+      },
+      {
+        "id": "juros-2-4",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "A juros compostos de 100% ao ano, um valor:",
+        "explanation": "Multiplicar por 2 a cada período: 1, 2, 4, 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte.",
+          "Confira cada etapa. Multiplicar por 2 a cada período: 1, 2, 4, 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Dobra uma única vez", "Dobra a cada ano", "Aumenta o mesmo valor todo ano"],
+        "answer": "Dobra a cada ano",
+        "misconceptions": {
+          "Aumenta o mesmo valor todo ano": "Aumentar o mesmo valor todo ano é o comportamento dos juros simples. Multiplicar por 2 a cada período: 1, 2, 4, 8.",
+          "Dobra uma única vez": "Nos compostos o fator se aplica todo período. Multiplicar por 2 a cada período: 1, 2, 4, 8."
+        }
+      },
+      {
+        "id": "juros-2-5",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "R$ 2.000 aplicados a 5% ao ano, com juros compostos, valem quanto depois de 2 anos, em reais?",
+        "explanation": "2.000 × 1,05 = 2.100; 2.100 × 1,05 = 2.205.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte.",
+          "Confira cada etapa. 2.000 × 1,05 = 2.100; 2.100 × 1,05 = 2.205."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 2205,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2200,
+            "feedback": "2.200 é com juros simples; o segundo ano rende sobre 2.100."
+          }
+        ]
+      },
+      {
+        "id": "juros-2-6",
+        "skillId": "juros",
+        "familyId": "juros:learn:simples-versus-compostos",
+        "prompt": "Para o mesmo capital, taxa e prazo maior que um período, os juros compostos em relação aos simples são:",
+        "explanation": "A partir do segundo período, a base dos compostos é maior.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte.",
+          "Confira cada etapa. A partir do segundo período, a base dos compostos é maior."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Iguais, porque a taxa é a mesma",
+          "Menores, porque são divididos em mais partes",
+          "Maiores, porque os juros passam a render juros"
+        ],
+        "answer": "Maiores, porque os juros passam a render juros",
+        "misconceptions": {
+          "Menores, porque são divididos em mais partes": "Não há divisão: os juros se acumulam. A partir do segundo período, a base dos compostos é maior.",
+          "Iguais, porque a taxa é a mesma": "A taxa é a mesma, mas a base cresce nos compostos. A partir do segundo período, a base dos compostos é maior."
+        }
+      },
+      {
+        "id": "juros-2-7",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "Em quantos anos R$ 1.000 a 20% ao ano, com juros compostos, ultrapassam R$ 1.700 pela primeira vez?",
+        "explanation": "1.200, 1.440, 1.728: no terceiro ano passa de 1.700.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte.",
+          "Confira cada etapa. 1.200, 1.440, 1.728: no terceiro ano passa de 1.700."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "No terceiro ano o valor já é 1.728."
+          }
+        ]
+      },
+      {
+        "id": "juros-2-8",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "Uma aplicação rende 0,5% ao mês, com juros compostos. R$ 10.000 rendem, no segundo mês, em reais:",
+        "explanation": "Primeiro mês: 50, saldo 10.050; segundo mês: 0,5% de 10.050 = 50,25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos juros compostos, os juros de cada período entram no valor que rende no período seguinte.",
+          "Confira cada etapa. Primeiro mês: 50, saldo 10.050; segundo mês: 0,5% de 10.050 = 50,25."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 50", "R$ 100", "R$ 50,25"],
+        "answer": "R$ 50,25",
+        "misconceptions": {
+          "R$ 50": "R$ 50 é o rendimento do primeiro mês; no segundo a base já é 10.050. Primeiro mês: 50, saldo 10.050; segundo mês: 0,5% de 10.050 = 50,25.",
+          "R$ 100": "R$ 100 seria a soma aproximada dos dois meses. Primeiro mês: 50, saldo 10.050; segundo mês: 0,5% de 10.050 = 50,25."
+        }
+      }
+    ]
+  },
+  {
+    "id": "juros-3",
+    "version": 1,
+    "title": "Parcelar tem preço",
+    "skillId": "juros",
+    "objective": "Calcular o custo total de uma compra parcelada e a diferença para o preço à vista.",
+    "introduction": "Parcelar 'sem juros' costuma esconder um preço à vista menor. Some as parcelas, compare com o valor à vista e descubra quanto custa o tempo.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["juros-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "juros-3-1",
+        "skillId": "juros",
+        "familyId": "juros:learn:custo-do-parcelamento",
+        "prompt": "Uma TV custa R$ 1.800 à vista ou 12 parcelas de R$ 175. Quanto a mais paga quem parcela, em reais?",
+        "explanation": "12 × 175 = 2.100; 2.100 − 1.800 = 300.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelar 'sem juros' costuma esconder um preço à vista menor.",
+          "Confira cada etapa. 12 × 175 = 2.100; 2.100 − 1.800 = 300."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 300,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 25,
+            "feedback": "25 é a diferença de uma parcela para 1.800 ÷ 12 = 150; ao todo são 12 parcelas."
+          }
+        ]
+      },
+      {
+        "id": "juros-3-2",
+        "skillId": "juros",
+        "familyId": "juros:learn:custo-do-parcelamento",
+        "prompt": "Um celular custa R$ 2.000 à vista ou 10 parcelas de R$ 230. O acréscimo do parcelamento sobre o preço à vista é de:",
+        "explanation": "10 × 230 = 2.300; 300 ÷ 2.000 = 15%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelar 'sem juros' costuma esconder um preço à vista menor.",
+          "Confira cada etapa. 10 × 230 = 2.300; 300 ÷ 2.000 = 15%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["23%", "30%", "15%"],
+        "answer": "15%",
+        "misconceptions": {
+          "30%": "30% confunde a diferença por parcela (30 reais) com a taxa. 10 × 230 = 2.300; 300 ÷ 2.000 = 15%.",
+          "23%": "23% usa 230 como se fosse a porcentagem. 10 × 230 = 2.300; 300 ÷ 2.000 = 15%."
+        }
+      },
+      {
+        "id": "juros-3-3",
+        "skillId": "juros",
+        "familyId": "juros:learn:custo-do-parcelamento",
+        "prompt": "Uma bicicleta custa R$ 960. A loja dá 10% de desconto para pagamento à vista ou aceita 4 parcelas de R$ 240. Qual é a diferença, em reais, entre pagar parcelado e pagar à vista com desconto?",
+        "explanation": "À vista: 960 × 0,9 = 864; parcelado: 960; diferença 96.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelar 'sem juros' costuma esconder um preço à vista menor.",
+          "Confira cada etapa. À vista: 960 × 0,9 = 864; parcelado: 960; diferença 96."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 96,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 0,
+            "feedback": "As parcelas somam 960, mas o preço à vista tem 10% de desconto."
+          }
+        ]
+      },
+      {
+        "id": "juros-3-4",
+        "skillId": "juros",
+        "familyId": "juros:learn:entrada-e-parcelas",
+        "prompt": "Uma geladeira custa R$ 2.400. A loja pede R$ 600 de entrada e 6 parcelas de R$ 350. O total pago é:",
+        "explanation": "600 + 6 × 350 = 2.700.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelar 'sem juros' costuma esconder um preço à vista menor.",
+          "Confira cada etapa. 600 + 6 × 350 = 2.700."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 2.100", "R$ 2.700", "R$ 2.400"],
+        "answer": "R$ 2.700",
+        "misconceptions": {
+          "R$ 2.100": "R$ 2.100 esquece a entrada. 600 + 6 × 350 = 2.700.",
+          "R$ 2.400": "R$ 2.400 é o preço à vista, não o total parcelado. 600 + 6 × 350 = 2.700."
+        }
+      },
+      {
+        "id": "juros-3-5",
+        "skillId": "juros",
+        "familyId": "juros:learn:custo-do-parcelamento",
+        "prompt": "Um curso custa R$ 1.500 à vista ou 5 parcelas de R$ 330. Se a família tem o dinheiro guardado rendendo 1% ao mês, quanto ela ganharia de juros simples em 5 meses deixando os R$ 1.500 aplicados, em reais?",
+        "explanation": "1% de 1.500 = 15 por mês; 5 meses: 75. Bem menos que os 150 de acréscimo do parcelamento.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelar 'sem juros' costuma esconder um preço à vista menor.",
+          "Confira cada etapa. 1% de 1.500 = 15 por mês; 5 meses: 75. Bem menos que os 150 de acréscimo do parcelamento."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 75,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 150,
+            "feedback": "150 é o acréscimo do parcelamento, não o rendimento da aplicação."
+          }
+        ]
+      },
+      {
+        "id": "juros-3-6",
+        "skillId": "juros",
+        "familyId": "juros:learn:comparar-formas-de-pagamento",
+        "prompt": "Um produto custa R$ 400 à vista, ou 2 parcelas de R$ 210, ou 4 parcelas de R$ 110. Do mais barato para o mais caro, a ordem é:",
+        "explanation": "400; 420; 440.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelar 'sem juros' costuma esconder um preço à vista menor.",
+          "Confira cada etapa. 400; 420; 440."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "À vista, 2 parcelas, 4 parcelas",
+          "2 parcelas, à vista, 4 parcelas",
+          "4 parcelas, 2 parcelas, à vista"
+        ],
+        "answer": "À vista, 2 parcelas, 4 parcelas",
+        "misconceptions": {
+          "2 parcelas, à vista, 4 parcelas": "2 parcelas somam 420, mais que 400. 400; 420; 440.",
+          "4 parcelas, 2 parcelas, à vista": "Mais parcelas custam mais no total. 400; 420; 440."
+        }
+      },
+      {
+        "id": "juros-3-7",
+        "skillId": "juros",
+        "familyId": "juros:learn:entrada-e-parcelas",
+        "prompt": "Um notebook custa R$ 3.200 à vista. A loja oferece entrada de R$ 800 e 8 parcelas iguais que totalizam R$ 2.800. Qual é o valor de cada parcela, em reais?",
+        "explanation": "2.800 ÷ 8 = 350.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelar 'sem juros' costuma esconder um preço à vista menor.",
+          "Confira cada etapa. 2.800 ÷ 8 = 350."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 350,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 300,
+            "feedback": "300 dividiria o restante do preço à vista (2.400), mas as parcelas somam 2.800."
+          }
+        ]
+      },
+      {
+        "id": "juros-3-8",
+        "skillId": "juros",
+        "familyId": "juros:learn:custo-do-parcelamento",
+        "prompt": "Qual afirmação sobre 'parcelamento sem juros' é a mais precisa?",
+        "explanation": "O custo pode estar embutido no preço: compare a soma das parcelas com o preço à vista de outra loja ou com desconto. Sem desconto à vista o total é o mesmo, mas muitas vezes o preço à vista é menor em outro lugar ou com desconto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelar 'sem juros' costuma esconder um preço à vista menor.",
+          "Confira cada etapa. O custo pode estar embutido no preço: compare a soma das parcelas com o preço à vista de outra loja ou com desconto. Sem desconto à vista o total é o mesmo, mas muitas vezes o preço à vista é menor em outro lugar ou com desconto."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Parcelar sem juros quer dizer que a loja perde dinheiro",
+          "Parcelar sem juros é sempre igual a pagar à vista",
+          "Parcelar sem juros pode ter o custo embutido no preço"
+        ],
+        "answer": "Parcelar sem juros pode ter o custo embutido no preço",
+        "misconceptions": {
+          "Parcelar sem juros é sempre igual a pagar à vista": "Quando existe desconto à vista, parcelar custa mais. O custo pode estar embutido no preço: compare a soma das parcelas com o preço à vista de outra loja ou com desconto. Sem desconto à vista o total é o mesmo, mas muitas vezes o preço à vista é menor em outro lugar ou com desconto.",
+          "Parcelar sem juros quer dizer que a loja perde dinheiro": "A loja não perde: o custo do prazo costuma já estar no preço. O custo pode estar embutido no preço: compare a soma das parcelas com o preço à vista de outra loja ou com desconto. Sem desconto à vista o total é o mesmo, mas muitas vezes o preço à vista é menor em outro lugar ou com desconto."
+        }
+      },
+      {
+        "id": "juros-3-9",
+        "skillId": "juros",
+        "familyId": "juros:learn:metodo-organizado",
+        "prompt": "Organize um método para comparar pagar à vista e pagar parcelado.",
+        "explanation": "Primeiro o preço à vista real, depois o total parcelado; a diferença em reais e em porcentagem é o custo do tempo, que se compara com o rendimento do dinheiro guardado.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descobrir o preço à vista com todos os descontos → Somar todas as parcelas e a entrada, se houver → Calcular a diferença e a porcentagem que ela representa sobre o preço à vista → Considerar se o dinheiro guardado renderia mais ou menos que essa diferença."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Somar todas as parcelas e a entrada, se houver"
+          },
+          {
+            "id": "solve",
+            "label": "Calcular a diferença e a porcentagem que ela representa sobre o preço à vista"
+          },
+          {
+            "id": "verify",
+            "label": "Considerar se o dinheiro guardado renderia mais ou menos que essa diferença"
+          },
+          {
+            "id": "understand",
+            "label": "Descobrir o preço à vista com todos os descontos"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "juros-3-10",
+        "skillId": "juros",
+        "familyId": "juros:learn:argumentacao-1",
+        "prompt": "Explique por que R$ 1.000 a 10% ao ano com juros compostos valem mais depois de 2 anos do que com juros simples, mostrando as contas.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a comparação entre totais pagos, e não entre parcelas.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Com juros simples, cada ano rende 10% de 1.000, ou seja, 100: depois de 2 anos há 1.200. Com juros compostos, o primeiro ano leva a 1.100 e o segundo rende 10% de 1.100, que são 110, chegando a 1.210. A diferença de 10 reais é exatamente o rendimento dos 100 de juros do primeiro ano."
+      }
+    ]
+  },
+  {
+    "id": "juros-4",
+    "version": 2,
+    "title": "Dívida que cresce, poupança que espera",
+    "skillId": "juros",
+    "objective": "Comparar o custo de uma dívida com o ganho de poupar antes de comprar.",
+    "introduction": "A mesma taxa de juros pesa contra quem deve e a favor de quem guarda. Colocar as duas situações lado a lado mostra o tamanho da diferença.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["juros-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "juros-4-1",
+        "skillId": "juros",
+        "familyId": "juros:learn:divida-versus-poupanca",
+        "prompt": "Uma pessoa quer um item de R$ 1.200. Se guardar R$ 200 por mês, em quantos meses compra à vista?",
+        "explanation": "1.200 ÷ 200 = 6 meses.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A mesma taxa de juros pesa contra quem deve e a favor de quem guarda.",
+          "Confira cada etapa. 1.200 ÷ 200 = 6 meses."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 seria guardando 100 por mês."
+          }
+        ]
+      },
+      {
+        "id": "juros-4-2",
+        "skillId": "juros",
+        "familyId": "juros:learn:divida-versus-poupanca",
+        "prompt": "Em vez de guardar por 6 meses, a pessoa compra o item de R$ 1.200 em 6 parcelas de R$ 230. O custo de não esperar foi:",
+        "explanation": "6 × 230 = 1.380; 1.380 − 1.200 = 180.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A mesma taxa de juros pesa contra quem deve e a favor de quem guarda.",
+          "Confira cada etapa. 6 × 230 = 1.380; 1.380 − 1.200 = 180."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 180", "R$ 1.380", "R$ 30"],
+        "answer": "R$ 180",
+        "misconceptions": {
+          "R$ 30": "R$ 30 é a diferença de uma parcela, não das seis. 6 × 230 = 1.380; 1.380 − 1.200 = 180.",
+          "R$ 1.380": "R$ 1.380 é o total pago, não o custo extra. 6 × 230 = 1.380; 1.380 − 1.200 = 180."
+        }
+      },
+      {
+        "id": "juros-4-3",
+        "skillId": "juros",
+        "familyId": "juros:learn:divida-versus-poupanca",
+        "prompt": "Uma dívida de R$ 1.000 cresce 8% ao mês, com juros compostos, e ninguém a paga. Quanto ela vale depois de 2 meses, em reais?",
+        "explanation": "1.000 × 1,08 × 1,08 = 1.166,40.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A mesma taxa de juros pesa contra quem deve e a favor de quem guarda.",
+          "Confira cada etapa. 1.000 × 1,08 × 1,08 = 1.166,40."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1166.4,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 1160,
+            "feedback": "1.160 é com juros simples; a dívida do segundo mês cresce sobre 1.080."
+          }
+        ]
+      },
+      {
+        "id": "juros-4-4",
+        "skillId": "juros",
+        "familyId": "juros:learn:rotativo-do-cartao",
+        "prompt": "Uma fatura de cartão de R$ 900 foi paga só no mínimo, sobrando R$ 700 a 12% ao mês. No mês seguinte, essa sobra vira:",
+        "explanation": "700 × 1,12 = 784.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A mesma taxa de juros pesa contra quem deve e a favor de quem guarda.",
+          "Confira cada etapa. 700 × 1,12 = 784."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 784", "R$ 1.008", "R$ 712"],
+        "answer": "R$ 784",
+        "misconceptions": {
+          "R$ 712": "R$ 712 soma 12 reais em vez de 12%. 700 × 1,12 = 784.",
+          "R$ 1.008": "R$ 1.008 aplica 12% sobre os 900, mas só os 700 ficaram devendo. 700 × 1,12 = 784."
+        }
+      },
+      {
+        "id": "juros-4-5",
+        "skillId": "juros",
+        "familyId": "juros:learn:divida-versus-poupanca",
+        "prompt": "Quem guarda R$ 150 por mês, sem juros, tem quanto guardado depois de 8 meses, em reais?",
+        "explanation": "8 × 150 = 1.200.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A mesma taxa de juros pesa contra quem deve e a favor de quem guarda.",
+          "Confira cada etapa. 8 × 150 = 1.200."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1200,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1050,
+            "feedback": "Contou 7 meses."
+          }
+        ]
+      },
+      {
+        "id": "juros-4-6",
+        "skillId": "juros",
+        "familyId": "juros:learn:rotativo-do-cartao",
+        "prompt": "A taxa de 12% ao mês do cartão, com juros compostos, ao longo de um ano fica mais perto de:",
+        "explanation": "1,12¹² é cerca de 3,9: a taxa equivalente fica perto de 290% ao ano. Desde 2024, a lei limita os juros e encargos do rotativo e do parcelamento da fatura ao valor da dívida original, mas a taxa mostra o quanto esse crédito é caro.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A mesma taxa de juros pesa contra quem deve e a favor de quem guarda.",
+          "Confira cada etapa. 1,12¹² é cerca de 3,9: a taxa equivalente fica perto de 290% ao ano. Desde 2024, a lei limita os juros e encargos do rotativo e do parcelamento da fatura ao valor da dívida original, mas a taxa mostra o quanto esse crédito é caro."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["144% ao ano", "12% ao ano", "290% ao ano"],
+        "answer": "290% ao ano",
+        "misconceptions": {
+          "144% ao ano": "144% seria 12 × 12, o cálculo de juros simples. 1,12¹² é cerca de 3,9: a taxa equivalente fica perto de 290% ao ano. Desde 2024, a lei limita os juros e encargos do rotativo e do parcelamento da fatura ao valor da dívida original, mas a taxa mostra o quanto esse crédito é caro.",
+          "12% ao ano": "12% é a taxa de um mês só. 1,12¹² é cerca de 3,9: a taxa equivalente fica perto de 290% ao ano. Desde 2024, a lei limita os juros e encargos do rotativo e do parcelamento da fatura ao valor da dívida original, mas a taxa mostra o quanto esse crédito é caro."
+        }
+      },
+      {
+        "id": "juros-4-7",
+        "skillId": "juros",
+        "familyId": "juros:learn:divida-versus-poupanca",
+        "prompt": "Um empréstimo de R$ 2.000 será pago em 4 parcelas de R$ 560. Qual é o total de juros pagos, em reais?",
+        "explanation": "4 × 560 = 2.240; 2.240 − 2.000 = 240.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A mesma taxa de juros pesa contra quem deve e a favor de quem guarda.",
+          "Confira cada etapa. 4 × 560 = 2.240; 2.240 − 2.000 = 240."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 240,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é a diferença de uma parcela para 500; são quatro parcelas."
+          }
+        ]
+      },
+      {
+        "id": "juros-4-8",
+        "skillId": "juros",
+        "familyId": "juros:learn:divida-versus-poupanca",
+        "prompt": "Para uma compra de R$ 600, a família pode: (1) parcelar em 3 vezes de R$ 220; (2) esperar 3 meses guardando R$ 200 por mês. A opção 2 economiza:",
+        "explanation": "3 × 220 = 660; esperar custa 600; diferença 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A mesma taxa de juros pesa contra quem deve e a favor de quem guarda.",
+          "Confira cada etapa. 3 × 220 = 660; esperar custa 600; diferença 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Nada, porque leva mais tempo", "R$ 20", "R$ 60, além de evitar a dívida"],
+        "answer": "R$ 60, além de evitar a dívida",
+        "misconceptions": {
+          "R$ 20": "R$ 20 é a diferença de uma parcela só. 3 × 220 = 660; esperar custa 600; diferença 60.",
+          "Nada, porque leva mais tempo": "O tempo de espera não tem custo em reais; a dívida tem. 3 × 220 = 660; esperar custa 600; diferença 60."
+        }
+      },
+      {
+        "id": "juros-4-9",
+        "skillId": "juros",
+        "familyId": "juros:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Dívida que cresce, poupança que espera”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "juros-4-10",
+        "skillId": "juros",
+        "familyId": "juros:learn:argumentacao-2",
+        "prompt": "Um colega diz que '12 parcelas de R$ 100 sem juros' custa o mesmo que pagar R$ 1.200 à vista, então tanto faz. Explique em que situação isso é verdade e em que situação não é.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a comparação entre totais pagos, e não entre parcelas.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Os totais nominais são iguais: 12 × 100 = 1.200. Sem desconto à vista nem rendimento do dinheiro guardado, os custos são iguais nesse modelo. Com desconto à vista, é preciso comparar esse desconto com o rendimento líquido possível até cada pagamento. Sem desconto e com rendimento líquido positivo, guardar o saldo e retirar cada parcela no vencimento favorece o parcelamento, desde que as parcelas sejam pagas em dia: o dinheiro rende enquanto o pagamento é adiado."
+      }
+    ]
+  },
+  {
+    "id": "juros-5",
+    "version": 1,
+    "title": "Juros para decidir",
+    "skillId": "juros",
+    "objective": "Comparar alternativas de crédito e de poupança e justificar a escolha.",
+    "introduction": "Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco. Escreva as três respostas antes de escolher.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["juros-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "juros-5-1",
+        "skillId": "juros",
+        "familyId": "juros:learn:comparar-formas-de-pagamento",
+        "prompt": "Um produto custa R$ 500. Loja A: 10% de desconto à vista. Loja B: 5 parcelas de R$ 100 'sem juros'. Loja C: R$ 480 em 2 parcelas. A opção mais barata é:",
+        "explanation": "A: 450; B: 500; C: 480.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco.",
+          "Confira cada etapa. A: 450; B: 500; C: 480."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Loja A: R$ 450", "Loja C: R$ 480", "Loja B: parcelas sem juros"],
+        "answer": "Loja A: R$ 450",
+        "misconceptions": {
+          "Loja B: parcelas sem juros": "Sem juros ainda são R$ 500, mais que R$ 450. A: 450; B: 500; C: 480.",
+          "Loja C: R$ 480": "R$ 480 é mais que R$ 450. A: 450; B: 500; C: 480."
+        }
+      },
+      {
+        "id": "juros-5-2",
+        "skillId": "juros",
+        "familyId": "juros:learn:comparar-formas-de-pagamento",
+        "prompt": "Um empréstimo de R$ 3.000 pode ser pago em 6 parcelas de R$ 560 ou em 12 de R$ 300. Qual é a diferença, em reais, entre os totais das duas opções?",
+        "explanation": "6 × 560 = 3.360; 12 × 300 = 3.600; diferença 240.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco.",
+          "Confira cada etapa. 6 × 560 = 3.360; 12 × 300 = 3.600; diferença 240."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 240,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 260,
+            "feedback": "260 é a diferença entre as parcelas, não entre os totais."
+          }
+        ]
+      },
+      {
+        "id": "juros-5-3",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-embutidos",
+        "prompt": "Uma loja anuncia um produto de R$ 1.000 em '10 parcelas de R$ 100 sem juros' e dá 8% de desconto à vista. Os juros do parcelamento em relação ao preço à vista com desconto são:",
+        "explanation": "À vista sai por 920; parcelado, 1.000: 80 ÷ 920 é cerca de 8,7%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco.",
+          "Confira cada etapa. À vista sai por 920; parcelado, 1.000: 80 ÷ 920 é cerca de 8,7%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["8% no total", "Cerca de 8,7% no total", "0%, porque é sem juros"],
+        "answer": "Cerca de 8,7% no total",
+        "misconceptions": {
+          "0%, porque é sem juros": "'Sem juros' compara com o preço cheio, não com o preço à vista com desconto. À vista sai por 920; parcelado, 1.000: 80 ÷ 920 é cerca de 8,7%.",
+          "8% no total": "8% é o desconto sobre 1.000; a taxa do parcelamento tem base 920. À vista sai por 920; parcelado, 1.000: 80 ÷ 920 é cerca de 8,7%."
+        }
+      },
+      {
+        "id": "juros-5-4",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "Uma aplicação rende 2% ao mês com juros compostos. Quantos reais R$ 5.000 rendem no total em 2 meses?",
+        "explanation": "5.000 × 1,02 × 1,02 = 5.202; rendimento 202.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco.",
+          "Confira cada etapa. 5.000 × 1,02 × 1,02 = 5.202; rendimento 202."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 202,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 200,
+            "feedback": "200 é com juros simples; o segundo mês rende sobre 5.100."
+          }
+        ]
+      },
+      {
+        "id": "juros-5-5",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-embutidos",
+        "prompt": "Um financiamento de R$ 20.000 será pago em 24 parcelas de R$ 1.000. Sobre esse financiamento é correto dizer que:",
+        "explanation": "24 × 1.000 = 24.000; 24.000 − 20.000 = 4.000, que é 20% de 20.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco.",
+          "Confira cada etapa. 24 × 1.000 = 24.000; 24.000 − 20.000 = 4.000, que é 20% de 20.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Os juros somam R$ 1.000",
+          "Os juros somam R$ 4.000, 20% do valor financiado",
+          "Não há juros, porque as parcelas são iguais"
+        ],
+        "answer": "Os juros somam R$ 4.000, 20% do valor financiado",
+        "misconceptions": {
+          "Não há juros, porque as parcelas são iguais": "Parcelas iguais não significam ausência de juros; o total supera o financiado. 24 × 1.000 = 24.000; 24.000 − 20.000 = 4.000, que é 20% de 20.000.",
+          "Os juros somam R$ 1.000": "R$ 1.000 é uma parcela, não o total de juros. 24 × 1.000 = 24.000; 24.000 − 20.000 = 4.000, que é 20% de 20.000."
+        }
+      },
+      {
+        "id": "juros-5-6",
+        "skillId": "juros",
+        "familyId": "juros:learn:divida-versus-poupanca",
+        "prompt": "Uma família deve R$ 1.500 no cartão a 10% ao mês e tem R$ 1.500 guardados rendendo 0,5% ao mês. Se quitar a dívida hoje em vez de manter os dois, quanto deixa de perder no próximo mês, em reais?",
+        "explanation": "Juros da dívida: 150; rendimento da poupança: 7,50; diferença 142,50.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco.",
+          "Confira cada etapa. Juros da dívida: 150; rendimento da poupança: 7,50; diferença 142,50."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 142.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 150,
+            "feedback": "150 são os juros da dívida, mas ela perderia os 7,50 de rendimento ao quitar."
+          }
+        ]
+      },
+      {
+        "id": "juros-5-7",
+        "skillId": "juros",
+        "familyId": "juros:learn:comparar-formas-de-pagamento",
+        "prompt": "Ao escolher entre duas ofertas de crédito, o critério que mais importa é:",
+        "explanation": "O total pago ao final, incluindo taxas e seguros, mostra o custo de cada oferta; depois, é preciso ver se as parcelas cabem no orçamento. Parcelas menores em mais meses costumam somar um total maior.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco.",
+          "Confira cada etapa. O total pago ao final, incluindo taxas e seguros, mostra o custo de cada oferta; depois, é preciso ver se as parcelas cabem no orçamento. Parcelas menores em mais meses costumam somar um total maior."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O valor da parcela, quanto menor melhor",
+          "O total pago ao final, com taxas e seguros",
+          "O número de parcelas, quanto menos melhor"
+        ],
+        "answer": "O total pago ao final, com taxas e seguros",
+        "misconceptions": {
+          "O valor da parcela, quanto menor melhor": "A menor parcela pode esconder um total muito maior. O total pago ao final, incluindo taxas e seguros, mostra o custo de cada oferta; depois, é preciso ver se as parcelas cabem no orçamento. Parcelas menores em mais meses costumam somar um total maior.",
+          "O número de parcelas, quanto menos melhor": "Menos parcelas nem sempre sai mais barato: a taxa e as tarifas de cada oferta mudam o total. O total pago ao final, incluindo taxas e seguros, mostra o custo de cada oferta; depois, é preciso ver se as parcelas cabem no orçamento. Parcelas menores em mais meses costumam somar um total maior."
+        }
+      },
+      {
+        "id": "juros-5-8",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "Dois amigos guardam R$ 1.000 por 2 anos. O primeiro recebe 6% ao ano, com juros compostos; o segundo recebe 12% no total, pagos de uma vez ao fim dos 2 anos. Ao fim dos 2 anos:",
+        "explanation": "Na mesma data, ao fim dos 2 anos: 1.000 × 1,06² = 1.123,60 e 1.000 × 1,12 = 1.120. Os 6% ao ano compostos equivalem a 12,36% em 2 anos, um pouco mais que 12%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decidir bem é comparar totais, não parcelas: quanto sai do bolso ao final, em quanto tempo e com que risco.",
+          "Confira cada etapa. Na mesma data, ao fim dos 2 anos: 1.000 × 1,06² = 1.123,60 e 1.000 × 1,12 = 1.120. Os 6% ao ano compostos equivalem a 12,36% em 2 anos, um pouco mais que 12%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O segundo tem mais: 12% é o dobro de 6%",
+          "O primeiro tem R$ 1.123,60 e o segundo R$ 1.120",
+          "Os dois têm R$ 1.120"
+        ],
+        "answer": "O primeiro tem R$ 1.123,60 e o segundo R$ 1.120",
+        "misconceptions": {
+          "Os dois têm R$ 1.120": "Os dois teriam R$ 1.120 com juros simples; com juros compostos, o segundo ano do primeiro rende sobre 1.060. Na mesma data, ao fim dos 2 anos: 1.000 × 1,06² = 1.123,60 e 1.000 × 1,12 = 1.120. Os 6% ao ano compostos equivalem a 12,36% em 2 anos, um pouco mais que 12%.",
+          "O segundo tem mais: 12% é o dobro de 6%": "Os 12% do segundo valem pelos 2 anos inteiros; 6% ao ano compostos dão 12,36% no mesmo prazo. Na mesma data, ao fim dos 2 anos: 1.000 × 1,06² = 1.123,60 e 1.000 × 1,12 = 1.120. Os 6% ao ano compostos equivalem a 12,36% em 2 anos, um pouco mais que 12%."
+        }
+      },
+      {
+        "id": "juros-5-9",
+        "skillId": "juros",
+        "familyId": "juros:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Juros para decidir”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "juros-5-10",
+        "skillId": "juros",
+        "familyId": "juros:learn:argumentacao-3",
+        "prompt": "Mostre como calcular a taxa de juros mensal embutida em uma compra de R$ 400 à vista que é paga em uma única parcela de R$ 420 daqui a um mês, e explique o que a taxa significa.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a comparação entre totais pagos, e não entre parcelas.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A diferença é 420 − 400 = 20 reais por um mês de espera. A taxa é 20 ÷ 400 = 0,05, ou seja, 5% ao mês. Isso significa que a loja cobra 5% do valor por cada mês de adiamento; se fosse para dois meses com juros compostos, seriam 400 × 1,05² = 441."
+      }
+    ]
+  },
+  {
+    "id": "juros-recuperacao-1",
+    "version": 1,
+    "title": "Juros e parcelamento: novo encontro 1",
+    "skillId": "juros",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "juros-recuperacao-1-1",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-simples",
+        "prompt": "Num contrato hipotético, R$ 750 rendem juros simples de 2% ao mês por 5 meses. Quantos reais de juros são gerados, sem custos?",
+        "explanation": "750 × 0,02 × 5 = 75.",
+        "hints": [
+          "Em juros simples, os juros de cada período usam o capital inicial.",
+          "Use J = capital × taxa × número de períodos.",
+          "750 × 0,02 × 5 = 75."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 75,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "juros-recuperacao-1-2",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "R$ 640 crescem 25% por período, durante dois períodos, sem custos nem movimentações. Qual é o saldo final em reais?",
+        "explanation": "640 × 1,25² = 1.000.",
+        "hints": [
+          "Nos juros compostos, cada período usa o saldo atualizado.",
+          "Multiplique o capital pelo fator (1 + taxa) a cada período.",
+          "640 × 1,25² = 1.000."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "juros-recuperacao-1-3",
+        "skillId": "juros",
+        "familyId": "juros:learn:custo-do-parcelamento",
+        "prompt": "Um objeto custa R$ 540 à vista ou entrada de R$ 90 mais 6 parcelas de R$ 85. Quantos reais a mais são pagos no parcelamento, em total nominal?",
+        "explanation": "90 + 6 × 85 = 600; diferença 60.",
+        "hints": [
+          "Some todos os pagamentos para comparar o total nominal.",
+          "Inclua entrada e parcelas, sem confundir a diferença nominal com taxa efetiva.",
+          "90 + 6 × 85 = 600; diferença 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "juros-recuperacao-2",
+    "version": 1,
+    "title": "Juros e parcelamento: novo encontro 2",
+    "skillId": "juros",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "juros-recuperacao-2-1",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-simples",
+        "prompt": "Um capital de R$ 480 gerou R$ 72 de juros simples em 6 meses. Qual foi a taxa mensal em %?",
+        "explanation": "72/(480 × 6) = 0,025 = 2,5%.",
+        "hints": [
+          "Em juros simples, os juros de cada período usam o capital inicial.",
+          "Use J = capital × taxa × número de períodos.",
+          "72/(480 × 6) = 0,025 = 2,5%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 2.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "juros-recuperacao-2-2",
+        "skillId": "juros",
+        "familyId": "juros:learn:juros-compostos",
+        "prompt": "Uma dívida hipotética de R$ 900 cresce 10% ao mês, sem pagamentos. Qual é o saldo após dois meses, em reais?",
+        "explanation": "900 × 1,1² = 1.089.",
+        "hints": [
+          "Nos juros compostos, cada período usa o saldo atualizado.",
+          "Multiplique o capital pelo fator (1 + taxa) a cada período.",
+          "900 × 1,1² = 1.089."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1089,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "juros-recuperacao-2-3",
+        "skillId": "juros",
+        "familyId": "juros:learn:custo-do-parcelamento",
+        "prompt": "Uma compra de R$ 420 à vista pode ser paga em 8 parcelas de R$ 58, sem entrada. Qual é o acréscimo nominal total, em reais?",
+        "explanation": "8 × 58 − 420 = 44.",
+        "hints": [
+          "Some todos os pagamentos para comparar o total nominal.",
+          "Inclua entrada e parcelas, sem confundir a diferença nominal com taxa efetiva.",
+          "8 × 58 − 420 = 44."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 44,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

@@ -1,4 +1,11 @@
+import type {
+  InstitutionKind,
+  WallModerationSource,
+  WallRemovedBy,
+} from '@sistemazero/core/institutions'
 import {
+  AppealNotAllowedError,
+  AppealNotFoundError,
   CommentNotFoundError,
   InvalidModerationStateError,
   ReportNotFoundError,
@@ -9,6 +16,9 @@ import type { AttachmentRepository } from '../../domain/ports/attachment-reposit
 import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
 import type {
+  AppealRecord,
+  AppealStatus,
+  ModeratableTarget,
   ModerationActionInput,
   ModerationRepository,
   ReportStatus,
@@ -30,6 +40,13 @@ import {
   toPendingItemView,
   toReportView,
 } from '../mappers/moderation-views'
+
+/** Quem cuida do mural da instituição (lote 17): o vínculo do token, conferido na rota. */
+export interface InstitutionModerator {
+  userId: string
+  institutionId: string
+  kind: InstitutionKind
+}
 
 export interface MuteBanCommand {
   userId: string
@@ -214,6 +231,7 @@ export class ModerationService {
       await this.threads.setThreadStatus(id, 'rejected', ['pending', 'visible'], this.clock()),
     )
     await this.log('reject', moderatorId, id)
+    await this.afterRemoval('thread', id, moderatorId, reason)
     await this.maybeNotifyModerationReason(id, reason, moderatorName)
     return { ok: true }
   }
@@ -227,11 +245,16 @@ export class ModerationService {
     return { ok: true }
   }
 
-  async rejectComment(moderatorId: string, id: string): Promise<{ ok: true }> {
+  async rejectComment(
+    moderatorId: string,
+    id: string,
+    reason?: string | null,
+  ): Promise<{ ok: true }> {
     this.assertCommentTransition(
       await this.threads.setCommentStatus(id, 'rejected', ['pending'], this.clock()),
     )
     await this.log('reject', moderatorId, id)
+    await this.afterRemoval('comment', id, moderatorId, reason)
     return { ok: true }
   }
 
@@ -246,11 +269,16 @@ export class ModerationService {
       await this.threads.setThreadStatus(id, 'hidden', ['visible'], this.clock()),
     )
     await this.log('hide', moderatorId, id)
+    await this.afterRemoval('thread', id, moderatorId, reason)
     await this.maybeNotifyModerationReason(id, reason, moderatorName)
     return { ok: true }
   }
 
-  async deleteThread(moderatorId: string, id: string): Promise<{ ok: true }> {
+  async deleteThread(
+    moderatorId: string,
+    id: string,
+    reason?: string | null,
+  ): Promise<{ ok: true }> {
     // Captura os campos de vitrine ANTES de apagar (o delete é soft/status, a linha
     // permanece; mas ler antes deixa o fluxo explícito — hide, reversível, NÃO limpa).
     const thread = await this.threads.findThreadById(id)
@@ -263,6 +291,7 @@ export class ModerationService {
       ),
     )
     await this.log('delete', moderatorId, id)
+    await this.afterRemoval('thread', id, moderatorId, reason, true)
     // Post de vitrine apagado (terminal) → some com os artefatos R2 do jogo (snapshot
     // jogável no R2 privado + a capa no R2 público, que seguiria buscável pela URL).
     // FIRE-AND-FORGET best-effort: o gateway NUNCA lança e a moderação já foi aplicada.
@@ -278,15 +307,24 @@ export class ModerationService {
     return { ok: true }
   }
 
-  async hideComment(moderatorId: string, id: string): Promise<{ ok: true }> {
+  async hideComment(
+    moderatorId: string,
+    id: string,
+    reason?: string | null,
+  ): Promise<{ ok: true }> {
     this.assertCommentTransition(
       await this.threads.setCommentStatus(id, 'hidden', ['visible'], this.clock()),
     )
     await this.log('hide', moderatorId, id)
+    await this.afterRemoval('comment', id, moderatorId, reason)
     return { ok: true }
   }
 
-  async deleteComment(moderatorId: string, id: string): Promise<{ ok: true }> {
+  async deleteComment(
+    moderatorId: string,
+    id: string,
+    reason?: string | null,
+  ): Promise<{ ok: true }> {
     this.assertCommentTransition(
       await this.threads.setCommentStatus(
         id,
@@ -296,7 +334,193 @@ export class ModerationService {
       ),
     )
     await this.log('delete', moderatorId, id)
+    await this.afterRemoval('comment', id, moderatorId, reason, true)
     return { ok: true }
+  }
+
+  // ── A instituição tira do ar (Famílias e Escolas, lote 17, regra adotada 68) ──
+
+  /**
+   * O mesmo esconder da equipe (`visible` → `hidden`, motivo, denúncias fechadas, trilha em
+   * `moderation_actions`), com `moderation_source = 'instituicao'`. Só no mural daquela
+   * instituição (fora dele, 404: não revela). NÃO manda o recado à criança (as conversas da
+   * instituição são do lote 20, e na clínica o profissional nunca fala com a criança). Apagar e
+   * aprovar continuam da equipe.
+   */
+  async hideThreadAsInstitution(
+    moderator: InstitutionModerator,
+    id: string,
+    reason?: string | null,
+  ): Promise<{ ok: true }> {
+    const thread = await this.threads.findThreadById(id)
+    if (!thread || !(await this.inInstitutionWall(thread.channelId, moderator)))
+      throw new ThreadNotFoundError()
+    this.assertThreadTransition(
+      await this.threads.setThreadStatus(id, 'hidden', ['visible'], this.clock(), false, {
+        kind: 'institution',
+        institutionId: moderator.institutionId,
+        institutionKind: moderator.kind,
+        channelId: thread.channelId,
+      }),
+    )
+    await this.log('hide', moderator.userId, id)
+    await this.afterRemoval('thread', id, moderator.userId, reason, false, 'instituicao')
+    return { ok: true }
+  }
+
+  async hideCommentAsInstitution(
+    moderator: InstitutionModerator,
+    id: string,
+    reason?: string | null,
+  ): Promise<{ ok: true }> {
+    const comment = await this.threads.findCommentById(id)
+    const thread = comment ? await this.threads.findThreadById(comment.threadId) : null
+    if (!thread || !(await this.inInstitutionWall(thread.channelId, moderator)))
+      throw new CommentNotFoundError()
+    this.assertCommentTransition(
+      await this.threads.setCommentStatus(id, 'hidden', ['visible'], this.clock(), {
+        kind: 'institution',
+        institutionId: moderator.institutionId,
+        institutionKind: moderator.kind,
+        channelId: thread.channelId,
+      }),
+    )
+    await this.log('hide', moderator.userId, id)
+    await this.afterRemoval('comment', id, moderator.userId, reason, false, 'instituicao')
+    return { ok: true }
+  }
+
+  /** O canal é do servidor daquela instituição (e do mesmo tipo do vínculo)? */
+  private async inInstitutionWall(channelId: string, moderator: InstitutionModerator) {
+    const space = await this.community?.findSpaceByChannelId(channelId)
+    return (
+      space?.institution?.id === moderator.institutionId.toLowerCase() &&
+      space.institution.kind === moderator.kind
+    )
+  }
+
+  // ── Recursos de quem teve a publicação tirada do ar (Famílias e Escolas, lote 7) ──
+  async listAppeals(opts: {
+    status?: AppealStatus
+    audience?: 'adult' | 'kids'
+    spaceId?: string
+    limit: number
+    offset: number
+  }): Promise<{ items: AppealView[]; total: number; limit: number; offset: number }> {
+    const { items, total } = await this.mod.listAppeals(opts)
+    return { items: items.map(toAppealView), total, limit: opts.limit, offset: opts.offset }
+  }
+
+  /**
+   * Aceitar volta a publicação ao ar (escondida ou recusada → visível); negar é final. Post de
+   * vitrine recusado não volta: a recusa já aposentou o jogo publicado.
+   */
+  async resolveAppeal(
+    moderatorId: string,
+    id: string,
+    action: 'accept' | 'deny',
+    note?: string | null,
+  ): Promise<{ ok: true }> {
+    const appeal = await this.mod.findAppealById(id)
+    if (appeal?.status !== 'open') throw new AppealNotFoundError()
+    const now = this.clock()
+    // Recusado antes de publicar volta como uma aprovação: sobe na lista e recebe a recompensa.
+    let neverPublished = false
+    if (action === 'accept') {
+      const current =
+        appeal.targetType === 'thread'
+          ? await this.threads.findThreadById(appeal.targetId)
+          : await this.threads.findCommentById(appeal.targetId)
+      if (!current || (current.status !== 'hidden' && current.status !== 'rejected'))
+        throw new AppealNotAllowedError()
+      if ('isShowcase' in current && current.isShowcase && current.status === 'rejected')
+        throw new AppealNotAllowedError()
+      // Lote 17: o comentário escondido pela troca de mural do post nunca volta ao ar.
+      if ('hiddenByMove' in current && current.hiddenByMove) throw new AppealNotAllowedError()
+      neverPublished = current.status === 'rejected'
+    }
+    // O pedido é reservado ANTES de o conteúdo mudar (condicional em `open`): duas decisões quase
+    // juntas nunca deixam a publicação no ar com o pedido negado.
+    const decided = await this.mod.resolveAppeal(
+      id,
+      action === 'accept' ? 'accepted' : 'denied',
+      moderatorId,
+      normalizeModerationNote(note),
+      now,
+    )
+    if (!decided) throw new AppealNotFoundError()
+    if (action === 'accept') {
+      const outcome =
+        appeal.targetType === 'thread'
+          ? await this.threads.setThreadStatus(
+              appeal.targetId,
+              'visible',
+              ['hidden', 'rejected'],
+              now,
+              neverPublished,
+              { kind: 'space', spaceId: appeal.spaceId },
+            )
+          : await this.threads.setCommentStatus(
+              appeal.targetId,
+              'visible',
+              ['hidden', 'rejected'],
+              now,
+              { kind: 'space', spaceId: appeal.spaceId },
+            )
+      if (outcome !== 'updated') {
+        // O conteúdo mudou entre a conferência e a decisão (foi apagado): o pedido fica negado.
+        await this.mod.reviseAcceptedAppeal(
+          id,
+          'denied',
+          'A publicação não pode mais voltar ao ar.',
+        )
+        if (appeal.targetType === 'thread') this.assertThreadTransition(outcome)
+        else this.assertCommentTransition(outcome)
+      }
+      await this.log('approve', moderatorId, appeal.targetId)
+      if (neverPublished) await this.rewardOnApprove(appeal.targetType, appeal.targetId)
+    }
+    return { ok: true }
+  }
+
+  /**
+   * Depois de esconder, recusar ou apagar: grava no conteúdo a data e o motivo (o autor lê) e
+   * fecha as denúncias abertas dele (quem denunciou vê o desfecho). Best-effort: a decisão já
+   * valeu, e uma falha aqui não vira 500 para quem modera.
+   */
+  private async afterRemoval(
+    target: ModeratableTarget,
+    id: string,
+    moderatorId: string,
+    reason?: string | null,
+    deleted = false,
+    /** Quem tirou do ar (lote 17): a equipe (padrão) ou a instituição. */
+    source: WallModerationSource = 'equipe',
+  ): Promise<void> {
+    const now = this.clock()
+    try {
+      await this.mod.recordContentModeration(
+        target,
+        id,
+        normalizeModerationNote(reason),
+        now,
+        source,
+      )
+    } catch {
+      // Sem o registro, o autor só não vê o motivo; o conteúdo já saiu do ar.
+    }
+    try {
+      await this.mod.resolveOpenReportsForTarget(target, id, moderatorId, now)
+    } catch {
+      // As denúncias continuam abertas na fila da equipe, que pode fechá-las à mão.
+    }
+    // Apagado é final: um pedido de revisão aberto fecha negado (sem ficar preso na fila).
+    if (deleted)
+      try {
+        await this.mod.closeOpenAppealForTarget(target, id, moderatorId, now)
+      } catch {
+        // O pedido segue na fila, e "Voltar ao ar" responde que a publicação não pode voltar.
+      }
   }
 
   // ── Fixar / trancar ────────────────────────────────────────────────────────
@@ -461,5 +685,71 @@ export class ModerationService {
       this.attachments.listByCommentIds([...commentIds]),
     ])
     return { threadAttachments, commentAttachments }
+  }
+}
+
+/** O motivo ou a nota da equipe: aparado, até 1000 caracteres; vazio vira `null`. */
+export function normalizeModerationNote(value?: string | null): string | null {
+  const text = value?.trim()
+  return text ? text.slice(0, 1000) : null
+}
+
+/** Recurso na fila da equipe (Famílias e Escolas, lote 7). */
+export interface AppealView {
+  authorKind: 'adult_account' | 'learner_profile' | 'unknown'
+  id: string
+  targetType: ModeratableTarget
+  targetId: string
+  spaceId: string
+  audience: 'adult' | 'kids'
+  authorId: string
+  authorAccountId: string | null
+  authorDisplayName: string | null
+  message: string
+  status: AppealStatus
+  resolvedAt: string | null
+  resolutionNote: string | null
+  createdAt: string
+  moderationReason: string | null
+  moderatedAt: string | null
+  /** Quem tirou do ar (lote 17): `equipe` ou o tipo da instituição dona do mural. */
+  removedBy: WallRemovedBy
+  content: {
+    status: string
+    title: string | null
+    body: string
+    spaceName: string
+    channelName: string
+  } | null
+}
+
+function toAppealView(a: AppealRecord): AppealView {
+  return {
+    id: a.id,
+    targetType: a.targetType,
+    targetId: a.targetId,
+    spaceId: a.spaceId,
+    audience: a.spaceAudience,
+    authorId: a.authorId,
+    authorKind: a.authorSubject?.subjectKind ?? 'unknown',
+    authorAccountId: null,
+    authorDisplayName: a.authorDisplayName,
+    message: a.message,
+    status: a.status,
+    resolvedAt: a.resolvedAt?.toISOString() ?? null,
+    resolutionNote: a.resolutionNote,
+    createdAt: a.createdAt.toISOString(),
+    moderationReason: a.moderationReason,
+    moderatedAt: a.moderatedAt?.toISOString() ?? null,
+    removedBy: a.removedBy,
+    content: a.content
+      ? {
+          status: a.content.status,
+          title: a.content.title,
+          body: a.content.body,
+          spaceName: a.content.context.spaceName,
+          channelName: a.content.context.channelName,
+        }
+      : null,
   }
 }

@@ -9,6 +9,7 @@ import {
   UpdateInstanceService,
 } from './application/instances/instance-admin.service'
 import { ListMessagesService } from './application/list-messages/list-messages.service'
+import { AcceptParentReportService } from './application/parent-report/accept-parent-report.service'
 import { SendMessageService } from './application/send-message/send-message.service'
 import {
   CreateSenderService,
@@ -29,12 +30,14 @@ import type { Env } from './infrastructure/config/env'
 import { InProcessEventPublisher } from './infrastructure/events/in-process-event-publisher'
 import { EvolutionWhatsAppGateway } from './infrastructure/gateways/evolution/evolution.gateway'
 import { HttpAttachmentFetcher } from './infrastructure/gateways/http-attachment-fetcher'
+import { createParentReportAcceptanceAuthorityGateway } from './infrastructure/gateways/parent-report-authority.gateway'
 import {
   type InlineImage,
   SendGridEmailGateway,
 } from './infrastructure/gateways/sendgrid/sendgrid.gateway'
 import { createLogger, type Logger } from './infrastructure/logging/logger'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { reportWhatsAppStatus } from './infrastructure/observability/whatsapp-status'
 import { OutboxPoller } from './infrastructure/outbox/outbox-poller'
 import { PG_CHANNELS } from './infrastructure/persistence/drizzle/channels'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
@@ -87,7 +90,7 @@ export function createApplication(env: Env): Application {
 
   // Repositórios
   const templates = new DrizzleTemplateRepository(db)
-  const messages = new DrizzleMessageRepository(db)
+  const messages = new DrizzleMessageRepository(db, systemClock, env.WA_TEST_RECIPIENT)
   const senders = new DrizzleSenderRepository(db)
   const instances = new DrizzleWhatsAppInstanceRepository(db)
   const suppressions = new DrizzleSuppressionRepository(db)
@@ -190,6 +193,19 @@ export function createApplication(env: Env): Application {
     env.MAX_SEND_ATTEMPTS,
   )
   const getMessage = new GetMessageService(messages)
+  const parentReports = new AcceptParentReportService({
+    repository: messages,
+    preparation: sendMessage,
+    clock,
+    authority:
+      env.GATEWAY_URL && env.MESSAGING_HMAC_SECRET
+        ? createParentReportAcceptanceAuthorityGateway({
+            gatewayUrl: env.GATEWAY_URL,
+            hmacSecret: env.MESSAGING_HMAC_SECRET,
+            clock,
+          })
+        : undefined,
+  })
   const listMessages = new ListMessagesService(messages)
   const createTemplate = new CreateTemplateService(templates, clock, idGen)
   const updateTemplate = new UpdateTemplateService(templates, clock)
@@ -229,6 +245,7 @@ export function createApplication(env: Env): Application {
     readiness,
     metrics: () => metricsRepo.getMetrics(),
     sendMessage,
+    parentReports,
     getMessage,
     suppressMessage: new SuppressMessageService(messages, clock),
     listMessages,
@@ -246,12 +263,15 @@ export function createApplication(env: Env): Application {
     setConnection,
   })
 
+  const reportWhatsApp = () =>
+    reportWhatsAppStatus(metricsRepo, logger, Boolean(env.EVOLUTION_URL && env.EVOLUTION_API_KEY))
   let cleanupTimer: ReturnType<typeof setInterval> | null = null
 
   return {
     logger,
     async start() {
       outboxPoller.start()
+      if (env.WA_TEST_RECIPIENT) logger.info('whatsapp.test_recipient.restricted')
       sendWorker.start()
       if (env.PG_LISTEN_ENABLED) {
         await notifications.listen(PG_CHANNELS.outbox, () => outboxPoller.wake())
@@ -266,6 +286,7 @@ export function createApplication(env: Env): Application {
             select pg_try_advisory_xact_lock(${RETENTION_ADVISORY_LOCK_KEY}::bigint) as locked
           `
           if (!row?.locked) return // outra réplica está limpando neste ciclo
+          void reportWhatsApp()
           const cutoff = new Date(Date.now() - env.RETENTION_DAYS * 24 * 60 * 60 * 1000)
           const messagesCutoff = new Date(
             Date.now() - env.MESSAGES_RETENTION_DAYS * 24 * 60 * 60 * 1000,
@@ -295,6 +316,7 @@ export function createApplication(env: Env): Application {
       // `::` = dual-stack (IPv4+IPv6) — necessário p/ o private networking do Railway.
       server.listen({ port: env.PORT, hostname: env.HOST })
       logger.info('http.listening', { port: env.PORT, host: env.HOST })
+      void reportWhatsApp()
     },
     async stop() {
       if (cleanupTimer) clearInterval(cleanupTimer)

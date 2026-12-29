@@ -1,0 +1,62 @@
+{
+  "scope": "A6 staging readiness; no data, DDL, worker, production or deploy mutation",
+  "observations": [
+    {
+      "service": "auth",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "commit": "d560c24ac392defef16cc81b2cf37235bad954d2",
+      "observedAt": "2026-12-02T00:25:20.284Z",
+      "mode": "repeatable read read only; schema and migration metadata only",
+      "result": [
+        {
+          "tag": "0048_magenta_jane_foster",
+          "tablePresent": false,
+          "journalHashPresent": false,
+          "journalTimestampPresent": false
+        },
+        {
+          "tag": "0049_cold_forgotten_one",
+          "tablePresent": false,
+          "journalHashPresent": false,
+          "journalTimestampPresent": false
+        },
+        {
+          "tag": "0050_stale_bulldozer",
+          "tablePresent": false,
+          "journalHashPresent": false,
+          "journalTimestampPresent": false
+        }
+      ]
+    },
+    {
+      "service": "members",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "commit": "d560c24ac392defef16cc81b2cf37235bad954d2",
+      "observedAt": "2026-12-02T00:25:23.783Z",
+      "mode": "repeatable read read only; schema and migration metadata only",
+      "result": [
+        {
+          "tag": "0202_talented_loners",
+          "tablePresent": false,
+          "journalHashPresent": false,
+          "journalTimestampPresent": false
+        }
+      ]
+    },
+    {
+      "service": "hub",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "commit": "d560c24ac392defef16cc81b2cf37235bad954d2",
+      "observedAt": "2026-12-02T00:25:27.368Z",
+      "mode": "repeatable read read only; schema and migration metadata only",
+      "result": [
+        {
+          "tag": "0030_outstanding_ender_wiggin",
+          "tablePresent": false,
+          "journalHashPresent": false,
+          "journalTimestampPresent": false
+        }
+      ]
+    }
+  ]
+}

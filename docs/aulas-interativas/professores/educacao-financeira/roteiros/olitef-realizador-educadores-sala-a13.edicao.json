@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a13",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a13",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a13",
+          "personagem": "Debinha",
+          "falaPrincipal": "Eu quero agora, depois a gente nem lembra mais!",
+          "falaPersonagem": "Eu quero agora, depois a gente nem lembra mais!",
+          "ancoraAntes": "A Debinha não teve dúvida.",
+          "ancoraDepois": "Não existe uma resposta certa para todo mundo, e a aula não é sobre ensinar a esperar sempre.",
+          "ocorrencia": 1,
+          "tags": ["[excited]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

@@ -1,0 +1,251 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-24-dobro-triplo-e-partes-diferentes",
+  "title": "Dobro, triplo e partes diferentes",
+  "blocks": [
+    {
+      "key": "video-24-ideia",
+      "plannedVideo": "Título: Dobro e triplo em barras\n\nFala integral e direção visual no roteiro 24-dobro-triplo-e-partes-diferentes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-24-ideia-1",
+      "plannedVideo": "Título: Repartir quando um tem o dobro\n\nFala integral e direção visual no roteiro 24-dobro-triplo-e-partes-diferentes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o dobro são duas barras iguais, e o triplo são três.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Debinha tem o dobro de Dedé, e a prima deles tem o triplo de Dedé. Ponha as barras.",
+                "hints": ["O dobro são duas barras iguais à de Dedé. O triplo são três."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "razao",
+                    "coisa": "figurinhas",
+                    "parte": 6,
+                    "linhas": [
+                      {
+                        "nome": "Dedé",
+                        "vezes": 1
+                      },
+                      {
+                        "nome": "Debinha",
+                        "vezes": 2
+                      },
+                      {
+                        "nome": "Prima",
+                        "vezes": 3
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "As figurinhas",
+                    "linhas": ["Dedé: 6", "Debinha: []", "Prima: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Cada barra vale 6. Quantas Debinha tem?",
+                  "plano": ["Pôr as barras", "Contar as figurinhas"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "As barras contam a história.",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "O dobro é 2 vezes 6, e não 2 a mais."
+                        }
+                      ],
+                      "outro": "São duas barras de 6."
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "O triplo é 3 vezes 6, e não 3 a mais."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "O triplo é de Dedé, que tem 6. Não é de Debinha."
+                        }
+                      ],
+                      "outro": "São três barras de 6."
+                    }
+                  ],
+                  "explanation": "Isso! 2 × 6 = 12 e 3 × 6 = 18."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: conte quantas barras iguais há ao todo e só depois reparta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reparta 36 figurinhas: Debinha fica com o triplo de Dedé.",
+                "hints": [
+                  "Uma barra para Dedé e três para Debinha. Quantas barras são ao todo?",
+                  "Aumente o valor da barra até o total dar 36."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "razao",
+                    "coisa": "figurinhas",
+                    "parte": 9,
+                    "total": 36,
+                    "linhas": [
+                      {
+                        "nome": "Dedé",
+                        "vezes": 1
+                      },
+                      {
+                        "nome": "Debinha",
+                        "vezes": 3
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "36 ao todo",
+                    "linhas": ["Dedé: []", "Debinha: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Com quantas Dedé ficou?",
+                  "plano": ["Pôr as barras", "Contar de cada um"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "As barras somam 36.",
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "São 4 barras iguais ao todo, e não 3. Conte a de Dedé também."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "18 é a metade. As partes não são iguais."
+                        }
+                      ],
+                      "outro": "Veja quanto vale uma barra."
+                    },
+                    {
+                      "certo": 27,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "3 barras de 8 dariam 24. Quanto vale cada barra aqui?"
+                        }
+                      ],
+                      "outro": "São três barras iguais à de Dedé."
+                    }
+                  ],
+                  "explanation": "Isso! São 4 barras de 9: 9 para Dedé e 27 para Debinha. Juntas, 36."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-24-conferir",
+      "plannedVideo": "Título: Olho no engano: metade e depois o dobro\n\nFala integral e direção visual no roteiro 24-dobro-triplo-e-partes-diferentes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dobro e triplo em barras",
+      "objective": "Representar dobro e triplo com barras iguais e repartir um total em partes diferentes contando quantas barras há ao todo.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Repartir quando um tem o dobro",
+      "objective": "Representar dobro e triplo com barras iguais e repartir um total em partes diferentes contando quantas barras há ao todo.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Representar dobro e triplo com barras iguais e repartir um total em partes diferentes contando quantas barras há ao todo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: metade e depois o dobro",
+      "objective": "Representar dobro e triplo com barras iguais e repartir um total em partes diferentes contando quantas barras há ao todo.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-conferir"]
+      }
+    }
+  ]
+}

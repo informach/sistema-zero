@@ -1,0 +1,25 @@
+{
+  "scope": "staging",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "serviceId": "6c5d1cb9-3756-443a-a352-06068d34ca30",
+  "volumeInstanceId": "a1c87903-a5cd-4f73-a894-b9355c45825e",
+  "beforeSchedules": [],
+  "afterSchedules": ["DAILY", "WEEKLY", "MONTHLY"],
+  "preservedBackupId": "051db463-a287-4986-ab1f-582830f0f0f7",
+  "newBackup": {
+    "id": "a9d0057f-1ef3-490b-9815-9f53d3721e5d",
+    "name": "revisao-familia-2026-12-10-antes-continuidade",
+    "createdAt": "2026-12-10T12:37:15.330Z",
+    "sizeMB": 1421,
+    "listedAfterCreation": true
+  },
+  "iacReadback": {
+    "sourceTree": "aef43867230d693944e60a37ece8a970a1884571",
+    "changeCount": 0,
+    "applied": false,
+    "note": "Plano oficial após a alteração preserva o estado remoto e não propõe remoção dos agendamentos."
+  },
+  "restoreExecuted": false,
+  "productionChanged": false
+}

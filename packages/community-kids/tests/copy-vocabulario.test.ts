@@ -10,7 +10,7 @@ import { KIDS_LESSON_COPY } from '../src/lib/lesson-copy'
 import { listarFontes, literaisVisiveis, naoETextoDeTela, varrerCopy } from './helpers/copy-scan'
 
 const pacotes = join(import.meta.dir, '../..')
-const raizes = ['community-kids/src', 'community/src', 'member-shell/src']
+const raizes = ['community-kids/src', 'familia/src', 'member-shell/src']
 
 test('as duas comunidades usam o mesmo contrato e mantêm os dois marcos acessíveis distintos', () => {
   expect(KIDS_LESSON_COPY).toBe(COMMON_LESSON_COPY)
@@ -28,7 +28,8 @@ test('os rótulos antigos não reaparecem em textos visíveis das duas comunidad
       .map((t) => `${relative(pacotes, arquivo)}:${t.linha}: ${t.texto}`),
   )
   expect(problemas).toEqual([])
-})
+  // Lê todas as telas do disco: passa dos 5 s padrão numa máquina ocupada.
+}, 30_000)
 
 test('a página inicial, o catálogo e as trilhas nomeiam cursos e aulas', () => {
   const arquivos = listarFontes(join(pacotes, 'community-kids/src/app/(app)')).filter((p) =>

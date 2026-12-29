@@ -1,11 +1,105 @@
 # CLAUDE.md — @sistemazero/helpdesk
 
+## Filas do cliente (16/12/2026, Mesa da família, lote 6)
+
+- **Contrato** (`helpdesk-contracts`): `CUSTOMER_TICKET_QUEUES` (`acesso_conta_compra`,
+  `denuncia_comunidade`, `incidente_tecnico`), `CUSTOMER_TICKET_QUEUE_LABEL`/`_HINT` (textos da
+  prancha `Ajuda.dc.html`) e `CUSTOMER_TICKET_QUEUE_CATEGORIES`. A fila NÃO é coluna: é um nome
+  para um par `{purpose, category}`. Sem migration.
+- **Mapa** (`customerTicketQueueTarget(queue, category?)`): acesso = `support` + `curso_acesso`
+  (padrão); acesso + `pagamento_reembolso` (a única categoria de pagamento) = `financial`;
+  denúncia = `safety` sem categoria; incidente = `support` + `problema_tecnico` (padrão) ou
+  `studio`. Categoria fora da fila = `null`. O inverso é `queueOfTicket` (`financial` = acesso,
+  `safety` = denúncia, `support` pela categoria; `privacy` e o resto = `null`), e
+  `customerTicketQueueConditions` é a mesma régua em colunas para o SQL. Um teste do contrato
+  confere que as três concordam em todo par.
+- **Portal:** `CustomerTicketView.queue` (derivado em `toCustomerTicketView`); `POST
+  /helpdesk/portal/tickets` aceita `queue?` (o serviço converte em `resolveQueue`; com
+  `purpose`/`category` que caem em outro par, 400 `CUSTOMER_TICKET_QUEUE_MISMATCH`; sem categoria,
+  o `purpose` escolhe dentro da fila: acesso + `financial` = pagamento); `GET` aceita `?queue=`
+  (WHERE e total no Drizzle, `queueWhere`; o fake espelha com `queueOfTicket`). A `queue` só entra
+  no `commandHash` quando veio (replays de antes iguais). Testes:
+  `tests/integration/customer-ticket-queues.test.ts`, o caso novo de
+  `drizzle-customer-tickets.test.ts` e `helpdesk-contracts/tests/customer-queue.test.ts`.
+
+## Modelo factual antes da resposta automática (revisão120,05/12/2026)
+
+Além da avaliação/política atual, `DrizzleAutomationRepository.complete` exige uma
+tentativa concluída cujo modelo real seja o avaliado. Reconfere na transação após
+validar as fontes e antes de publicar; fila que mudou e voltou durante a inferência
+não legitima resposta de outro modelo. Sem tentativa factual, transfere para humano.
+Sombra continua sem publicação. Prova PostgreSQL em `drizzle-automation.test.ts`.
+
+
+## Revisão do Admin (04/12/2026)
+
+- `TeamOperationContext` consulta a fonte privada atual do Auth. Donos, substitutos, coberturas
+  e passagens usam papéis atuais e cadastro ativo; caso protegido exige administração e ACL
+  individual. A resolução acontece no servidor, com SHARE no chamado e a mesma transação da
+  decisão. Exclusão manual ou automática não empresta acesso a outro membro da fila.
+- Professor pode constar na equipe para registrar suas próprias horas, sem virar destinatário
+  de filas. `team-own-hours.routes.ts` aceita apenas sessão regular ativa de autoria/equipe e
+  retorna dados pessoais; as rotas operacionais continuam restritas a TEAM_ROLES.
+- Fechar a revisão semanal exige JWT humano e origem HMAC `admin-bff`; o navegador não escolhe
+  os indicadores congelados. O Gateway preserva as duas provas.
+- Migrations 0027/0028: capacidade semanal imutável, capturada pelo relógio do banco e cadastro
+  factual na primeira submissão da semana corrente. Sem capacidade histórica comprovada, a
+  semana permanece desconhecida. Zero explícito é submissão; faltantes não confirmam carga baixa.
+- A ficha da família consulta `requesterEmail` exato e `protection=standard` antes de COUNT e
+  paginação. O filtro não amplia a ACL, e protegidos continuam fora dessa ficha.
+
+Relatório e provas: `docs/implantacao/admin-melhoria/revisao-2026-12-04.md` na raiz.
+
 > **⚠️ Antes de QUALQUER mudança, consulte a doc ATUALIZADA via MCP do Context7**
 > (`resolve-library-id` → `query-docs`) para toda lib/framework/API/CLI (Elysia, Drizzle, Zod,
 > Bun, APIs do Google/Gmail, OpenRouter etc.) — não confie só na memória; APIs mudam. Para
 > **pesquisa, exploração e entender padrões**, use o **MCP do Octocode**.
 
 Guia operacional deste package. Leia antes de editar.
+
+## Exclusão definitiva do perfil da criança: o par helpdesk (lote 7, 06/12/2026)
+
+- **Rota:** `POST /helpdesk/internal/learner-removal/peer`, S2S direto do Auth com o
+  `INTERNAL_API_TOKEN`. Recusa `authorization` e `x-auth-*`. Só existe com `AUTH_BASE_URL` e
+  `AUTH_INTERNAL_TOKEN`.
+- **O que some:** os chamados da criança (`requester_kind='learner_profile'`) que não são
+  denúncia. Mensagens, comandos, notificações e o resto caem em cascata.
+- **O que fica, contado em `held`:**
+  - `safety_reports`: o relato de segurança e a denúncia de conteúdo do Mural (P1-14, decisão de
+    06/12/2026);
+  - `adult_tickets_about_profile`: o chamado de um adulto sobre a criança, que é do adulto.
+- **Decisão (06/12/2026):** todo relato da criança nasce `safety` (`protectedTicketDraft`) e fica
+  guardado como denúncia. Na prática, o par só conta e guarda.
+- **Recibo:** `learner_removal_peer_receipts` (migration `0029_sudden_wolf_cub`), política
+  `helpdesk-learner-v1`.
+- **Testes:** `tests/integration/drizzle-learner-removal-peer.test.ts` (Postgres real, com
+  `HELPDESK_TEST_DATABASE_URL`) e `tests/unit/learner-removal-peer-routes.test.ts`.
+
+## Canais próprios e casos protegidos (P1-14, 02/12/2026)
+
+Migration `0021_abnormal_veda`: `tickets.purpose` (`support|financial|privacy|safety`),
+`protection` (privacidade e denúncia ⇒ `protected`, CHECK), `subject_kind/subject_id`,
+`requester_kind` (`adult_account|learner_profile`), `requester_profile_id`; `requester_email`
+nulo só no relato da criança (CHECK); `ticket_access_exclusions` (afastados do caso).
+- Protegido: lista, detalhe e toda rota da equipe por id (hook do `tickets.routes`) só para
+  admin/superadmin não afastado; staff recebe 404. IA fora (claim, append, assistente, rotas
+  manuais) e CHECK `tickets_protected_ai_check`. Aviso com o template `helpdesk-reply-protegido`.
+- `POST /helpdesk/learner/protected-reports`: sessão de estudante, sem conta dona, recibo só,
+  `customer_commands` com o perfil como dono da chave. Resposta recusada (409), só notas.
+- `ListTicketsFilter.viewer` ausente = só chamados comuns (padrão mais restrito).
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
+## Denúncia de conteúdo Hub (P1-14, 03/12/2026)
+
+Migration `0022_cute_lady_vermin`: `protected_hub_reports` guarda intenção por namespace,
+evidência inicial e afastamento automático do autor adulto comprovado, na mesma transação do
+caso protegido. Afastamentos humanos continuam em `ticket_access_exclusions`; a ACL consulta
+ambos. UUID de perfil não afasta conta adulta de UUID igual. O relato nunca é enviado ao Hub:
+a fonte S2S recebe somente ator/alvo, revalida Auth/acesso e retorna evidência com prazo original.
+O intake público `/helpdesk/protected-hub-reports` exige `operationId` e devolve somente recibo;
+a criança permanece sem dono/e-mail/listagem/resposta. Fontes/provas/SID não entram no hash ou
+na evidência durável. Sem `GATEWAY_URL`/`HELPDESK_HMAC_SECRET`, falha 503 sem fila comum.
+O histórico anterior em `hub.reports` exige apuração própria antes do corte geral.
 
 ## O que é
 
@@ -55,8 +149,11 @@ ticket que já vive numa thread do Gmail segue por e-mail. Runtime: **Bun**. Fra
 3. **Tokens NUNCA em claro**: `access_token_enc`/`refresh_token_enc` (AES-256-GCM versionado
    `v1.<iv>.<tag>.<ct>`, AAD `helpdesk.gmail_connection`, chave `HELPDESK_TOKEN_ENC_KEY`). As
    views nunca expõem `*_enc`; o logger redige.
-4. **IA fail-soft**: sem `OPENROUTER_API_KEY`/model → `ai_status='skipped'` e tudo mais funciona;
-   o `ai-worker` nem monta. JSON inválido → 1 retry com nudge → `failed` sem quebrar o ticket.
+4. **IA fail-soft**: desde 05/12/2026 a IA vem do **serviço de IA** (`@sistemazero/ai`, cliente
+   `ServiceLlmClient`) pelo gateway com o HMAC do helpdesk; sem `GATEWAY_URL`/`HELPDESK_HMAC_SECRET`
+   → `ai_status='skipped'` e tudo mais funciona; o `ai-worker` nem monta. A avaliação do piloto
+   confere o 1º elo da fila do helpdesk no serviço de IA (mudar fila/modelo no Admin pede nova
+   avaliação). JSON inválido → 1 retry com nudge → `failed` sem quebrar o ticket.
 5. **Três defesas contra envio duplicado**: (a) intenção humana e bump de `version` entram na mesma
    transação antes do Gmail; (b) timeout de transporte vira `delivery_state='unknown'` e exige
    reconciliação explícita por `Message-ID` RFC 822 antes de reenvio. Um `pending` só pode ser
@@ -269,8 +366,9 @@ são apagados. ⚠️ `Date` em SQL cru só via `.toISOString()` (gotcha Bun+pos
 3. **Gateway**: `HELPDESK_INTERNAL_TOKEN` está no `PROD_REQUIRED_SECRETS` do gateway — enquanto o
    serviço não existir, isso derruba o boot do gateway em staging a cada redeploy. Remover da lista
    (ou setar a env) até o helpdesk subir.
-4. `OPENROUTER_API_KEY` (pode reusar a existente) + `OPENROUTER_HELPDESK_MODEL`. ⚠️ A chave
-   SOZINHA não liga nada: sem o modelo `aiConfig()` é null e todo ticket nasce `skipped`.
+4. IA: o serviço de IA (`@sistemazero/ai`) no ar com o modelo do helpdesk (`AI_MODEL_HELPDESK`
+   lá, ou a página IA do Admin) + `GATEWAY_URL` e `HELPDESK_HMAC_SECRET` aqui (o mesmo par do aviso
+   do portal, item 5). Chaves de fornecedor ficam só no serviço de IA.
 5. **Aviso do portal** (grupo atômico): `GATEWAY_URL`, `HELPDESK_HMAC_SECRET` (MESMO valor no
    gateway, que cadastra o consumer `helpdesk`), `COMMUNITY_URL`, `KIDS_COMMUNITY_URL`; e rodar
    `bun run templates:seed` no messaging de cada ambiente (template `helpdesk-reply` — chave

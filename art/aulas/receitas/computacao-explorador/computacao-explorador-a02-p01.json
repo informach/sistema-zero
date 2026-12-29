@@ -1,0 +1,719 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 252,
+      "y": 117,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 938,
+      "y": 221,
+      "escala": 0.95,
+      "de": "o Dedé é",
+      "ate": "ele foi andando"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1508,
+      "y": 239,
+      "escala": 0.99,
+      "de": "o Dedé é",
+      "ate": {
+        "fala": "Três casas",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-antena",
+      "id": "antena",
+      "x": 843,
+      "y": 206,
+      "escala": 0.95,
+      "de": "o Dedé é",
+      "ate": "ele foi andando",
+      "frente": true
+    },
+    {
+      "arte": "clube-piso",
+      "id": "piso",
+      "x": 431,
+      "y": 377,
+      "escala": 1,
+      "de": "ele foi andando",
+      "ate": "Por isso"
+    },
+    {
+      "arte": "clube-parede",
+      "id": "parede",
+      "x": 1456,
+      "y": 104,
+      "escala": 1,
+      "de": "ele foi andando",
+      "ate": "Por isso"
+    },
+    {
+      "arte": "clube-peao",
+      "id": "correr",
+      "x": 450,
+      "y": 396,
+      "escala": 1,
+      "de": "ele foi andando",
+      "ate": "Por isso",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele foi andando",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 650,
+          "y": 396,
+          "duracao": 0.3,
+          "arco": 26
+        },
+        {
+          "em": {
+            "fala": "ele foi andando",
+            "offset": 0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 850,
+          "y": 396,
+          "duracao": 0.3,
+          "arco": 26
+        },
+        {
+          "em": {
+            "fala": "ele foi andando",
+            "offset": 0.88,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1050,
+          "y": 396,
+          "duracao": 0.3,
+          "arco": 26
+        },
+        {
+          "em": {
+            "fala": "ele foi andando",
+            "offset": 1.2,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1250,
+          "y": 396,
+          "duracao": 0.3,
+          "arco": 26
+        }
+      ]
+    },
+    {
+      "arte": "clube-sinal",
+      "id": "sinal",
+      "x": 1257,
+      "y": 312,
+      "escala": 1,
+      "de": "na parede",
+      "ate": "Por isso"
+    },
+    {
+      "arte": "clube-jogo",
+      "id": "jogo",
+      "x": 641,
+      "y": 120,
+      "escala": 1,
+      "de": "Por isso"
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "sobe",
+      "x": 339,
+      "y": 318,
+      "escala": 1.06,
+      "de": "cada seta",
+      "ate": "A outra leva",
+      "pulsar": ["A ponta"]
+    },
+    {
+      "arte": "clube-direita",
+      "id": "direita",
+      "x": 339,
+      "y": 318,
+      "escala": 1.06,
+      "de": "A outra leva",
+      "ate": "Agora o Dedé"
+    },
+    {
+      "arte": "clube-marca",
+      "id": "realce",
+      "x": 860,
+      "y": 339,
+      "escala": 1,
+      "de": "subir uma casa",
+      "ate": "Agora o Dedé"
+    },
+    {
+      "arte": "clube-marca",
+      "id": "muda",
+      "x": 1060,
+      "y": 339,
+      "escala": 1,
+      "de": "uma casa para a direita",
+      "ate": "Agora o Dedé"
+    },
+    {
+      "arte": "clube-peao",
+      "id": "treino",
+      "x": 860,
+      "y": 539,
+      "escala": 1,
+      "de": "Por isso",
+      "ate": "Agora o Dedé",
+      "mover": [
+        {
+          "em": "subir uma casa",
+          "x": 860,
+          "y": 339,
+          "duracao": 0.63,
+          "arco": 5
+        },
+        {
+          "em": "uma casa para a direita",
+          "x": 1060,
+          "y": 339,
+          "duracao": 0.62,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-passagem",
+      "id": "passo-0",
+      "x": 860,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "duas para cima",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Será que"
+    },
+    {
+      "arte": "clube-passagem",
+      "id": "passo-1",
+      "x": 860,
+      "y": 139,
+      "escala": 1,
+      "de": {
+        "fala": "duas para cima",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Será que"
+    },
+    {
+      "arte": "clube-passagem",
+      "id": "passo-2",
+      "x": 1060,
+      "y": 139,
+      "escala": 1,
+      "de": "e uma para a direita",
+      "ate": "Será que"
+    },
+    {
+      "arte": "clube-cesto",
+      "id": "cesto",
+      "x": 1116,
+      "y": 142,
+      "escala": 0.71,
+      "de": "Agora o Dedé",
+      "ate": "A ordem das"
+    },
+    {
+      "arte": "clube-peao",
+      "id": "inicio",
+      "x": 860,
+      "y": 539,
+      "escala": 1,
+      "de": "Agora o Dedé",
+      "ate": "Será que",
+      "mover": [
+        {
+          "em": {
+            "fala": "duas para cima",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 860,
+          "y": 339,
+          "duracao": 0.47,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "duas para cima",
+            "offset": 0.55,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 860,
+          "y": 139,
+          "duracao": 0.46,
+          "arco": 0
+        },
+        {
+          "em": "e uma para a direita",
+          "x": 1054,
+          "y": 207,
+          "duracao": 0.44,
+          "arco": 16,
+          "proporcao": 0.64
+        }
+      ]
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "a-0",
+      "x": 304,
+      "y": 360,
+      "escala": 0.53,
+      "de": {
+        "fala": "duas para cima",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Será que"
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "a-comparacao-0",
+      "x": 304,
+      "y": 360,
+      "escala": 0.53,
+      "de": "A ordem das"
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "a-1",
+      "x": 413,
+      "y": 360,
+      "escala": 0.53,
+      "de": {
+        "fala": "duas para cima",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Será que"
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "a-comparacao-1",
+      "x": 413,
+      "y": 360,
+      "escala": 0.53,
+      "de": "A ordem das"
+    },
+    {
+      "arte": "clube-direita",
+      "id": "a-2",
+      "x": 522,
+      "y": 360,
+      "escala": 0.53,
+      "de": {
+        "fala": "e uma para a direita",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Será que"
+    },
+    {
+      "arte": "clube-direita",
+      "id": "a-comparacao-2",
+      "x": 522,
+      "y": 360,
+      "escala": 0.53,
+      "de": "A ordem das"
+    },
+    {
+      "arte": "clube-direita",
+      "id": "b-0",
+      "x": 1290,
+      "y": 360,
+      "escala": 0.53,
+      "de": {
+        "fala": "uma para a direita",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "b-1",
+      "x": 1400,
+      "y": 360,
+      "escala": 0.53,
+      "de": {
+        "fala": "duas para cima",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "b-2",
+      "x": 1510,
+      "y": 360,
+      "escala": 0.53,
+      "de": {
+        "fala": "duas para cima",
+        "offset": 0.5,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-trilha",
+      "id": "trilha",
+      "x": 860,
+      "y": 139,
+      "escala": 1,
+      "de": "A ordem das"
+    },
+    {
+      "arte": "clube-alternativa",
+      "id": "alternativa",
+      "x": 860,
+      "y": 139,
+      "escala": 1,
+      "de": "A ordem das"
+    },
+    {
+      "arte": "clube-cesto",
+      "id": "mesmo-cesto",
+      "x": 1060,
+      "y": 139,
+      "escala": 1,
+      "de": "A ordem das"
+    },
+    {
+      "arte": "clube-peao",
+      "id": "segundo",
+      "x": 860,
+      "y": 539,
+      "escala": 1,
+      "de": "Será que",
+      "ate": "A ordem das",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma para a direita",
+            "offset": 0,
+            "vez": 2,
+            "fim": false
+          },
+          "x": 1060,
+          "y": 539,
+          "duracao": 0.59,
+          "arco": 12
+        },
+        {
+          "em": {
+            "fala": "duas para cima",
+            "offset": 0,
+            "vez": 2,
+            "fim": false
+          },
+          "x": 1060,
+          "y": 339,
+          "duracao": 0.43,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "duas para cima",
+            "offset": 0.5,
+            "vez": 2,
+            "fim": false
+          },
+          "x": 1054,
+          "y": 207,
+          "duracao": 0.35,
+          "arco": 0,
+          "proporcao": 0.64
+        }
+      ]
+    },
+    {
+      "arte": "clube-peao",
+      "id": "saida",
+      "x": 860,
+      "y": 539,
+      "escala": 1,
+      "de": "A ordem das"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "o Dedé é",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "piso",
+      "plano": "conjunto",
+      "zoom": 1.43,
+      "centroX": 994,
+      "centroY": 459,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "ele foi andando",
+      "ate": "Por isso",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "superior",
+      "zoom": 1.36,
+      "centroX": 877,
+      "centroY": 442,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por isso",
+      "ate": "Agora o Dedé",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "superior",
+      "zoom": 1.39,
+      "centroX": 960,
+      "centroY": 423,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Três casas",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Será que",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "comparacao",
+      "zoom": 1.39,
+      "centroX": 960,
+      "centroY": 423,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Dá sim",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o Dedé é",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.75,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Robô anda",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.52,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "nem mais",
+      "pose": "bracos-abertos",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Por isso",
+      "pose": "apresentar",
+      "segundos": 1.51
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Ponha o dedo",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2.4,
+      "alvo": "inicio"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Mostre com o dedo",
+        "offset": 2.56,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 3.85,
+      "junto": true,
+      "alvo": "inicio"
+    },
+    {
+      "ator": "helena",
+      "em": "Que caminho",
+      "pose": "escuta",
+      "segundos": 1.58
+    },
+    {
+      "ator": "helena",
+      "em": "Será que",
+      "pose": "e-agora",
+      "segundos": 1.25
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dedé esbarra na parede porque um pouquinho é impreciso.",
+      "ilustracao": "piso"
+    },
+    {
+      "acao": "Cada seta muda a posição por uma casa.",
+      "ilustracao": "treino"
+    },
+    {
+      "acao": "Acompanhar a tentativa da criança.",
+      "ilustracao": "inicio"
+    },
+    {
+      "acao": "Mudar a ordem e chegar à mesma cesta.",
+      "ilustracao": "segundo"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Robô, anda um pouquinho!",
+      "tomada": "fala-debinha-exp-comp-2",
+      "retiming": [
+        [0, 0],
+        [0.21, 0.04],
+        [0.34, 0.84],
+        [0.56, 1.21],
+        [0.7, 1.43],
+        [1.55, 1.49],
+        [2.15, 2.2],
+        [2.4, 2.4]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "ele foi andando",
+          "offset": 1.54,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.16
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "9cd98a0cb1c21b590f3bfbc53e82e7d832c176d9eb83229cd7f48aeb29971983",
+    "tempos": [
+      [7.63, 7.63],
+      [8.06, 7.98],
+      [8.54, 9.59],
+      [9.37, 9.82],
+      [9.58, 10.33],
+      [10.82, 10.82]
+    ]
+  }
+}

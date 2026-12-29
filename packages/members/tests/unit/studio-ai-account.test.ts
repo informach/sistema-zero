@@ -187,6 +187,13 @@ describe('OpenRouter parent connection', () => {
     await expect(
       f.service.begin('account-1', binding, 'https://evil.test/api/parents/openrouter/callback'),
     ).rejects.toThrow()
+    // O retorno da Conta do Família (#32) vale na mesma origem conferida; outro caminho, não.
+    await expect(
+      f.service.begin('account-1', binding, 'https://kids.test/api/familia/openrouter/callback'),
+    ).resolves.toBeTruthy()
+    await expect(
+      f.service.begin('account-1', binding, 'https://kids.test/api/outra/callback'),
+    ).rejects.toThrow()
     await expect(
       f.service.policy('account-1', {
         source: 'openrouter',

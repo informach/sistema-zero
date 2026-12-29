@@ -1,0 +1,217 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-09-balancas",
+  "title": "Igualdades que se mantêm",
+  "blocks": [
+    {
+      "key": "video-9-ideia",
+      "plannedVideo": "Título: Dois iguais, cada um com a sua parte\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-9-ideia-1",
+      "plannedVideo": "Título: Tirar o mesmo dos dois lados\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em uma peça roxa para tirar. Tire amarelas até a balança ficar reta. Quanto vale uma roxa?",
+                "hints": [
+                  "Toque em uma amarela de cada vez no prato que desceu.",
+                  "Conte as pequenas que equilibram o grande."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_balanca",
+                  "momento": 1,
+                  "incognita": "grande",
+                  "quantas": 2,
+                  "soltas": 0,
+                  "direita": 6,
+                  "cartas": [2, 3, 6]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_balanca",
+                  "resposta": 3,
+                  "whys": [
+                    {
+                      "value": 6,
+                      "text": "6 era para os dois grandes. Agora só tem um."
+                    },
+                    {
+                      "value": 2,
+                      "text": "Conte as pequenas que equilibram o grande."
+                    }
+                  ],
+                  "explanation": "Isso! Um grande equilibra três pequenas: vale 3."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: se eu tiro uma peça igual de cada lado, a balança continua reta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Tire uma amarela de cada lado até só ficarem as caixas nesse prato. Quanto vale cada caixa?",
+                "hints": [
+                  "As caixas ficam. Toque em uma peça amarela de cada lado.",
+                  "Reparta as pequenas que sobraram entre as duas caixas."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_balanca",
+                  "momento": 2,
+                  "incognita": "caixa",
+                  "quantas": 2,
+                  "soltas": 4,
+                  "direita": 12,
+                  "cartas": [4, 6, 8]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_balanca",
+                  "resposta": 4,
+                  "whys": [
+                    {
+                      "value": 8,
+                      "text": "8 é para as duas caixas juntas."
+                    },
+                    {
+                      "value": 6,
+                      "text": "Duas caixas de 6 dariam 12, não 8."
+                    }
+                  ],
+                  "explanation": "Isso! 2 caixas valem 8: cada caixa vale 4."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: contas diferentes, o mesmo resultado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use + e − para montar três somas diferentes. Todas precisam dar 12.",
+                "hints": [
+                  "Comece com 10. Quanto falta para 12?",
+                  "Tire 1 do primeiro número e ponha 1 no segundo: o total não muda."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_ano",
+                  "quadro": {
+                    "tipo": "contas",
+                    "op": "+",
+                    "alvo": 12,
+                    "quantas": 3,
+                    "max": 12,
+                    "passo": 1
+                  },
+                  "depois": "10 + 2 = 9 + 3. Por que dá para escrever assim?",
+                  "cartas": [
+                    "Os dois lados valem 12",
+                    "Os números são os mesmos",
+                    "Depois do = vem a resposta"
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_ano",
+                  "resposta": 0,
+                  "porques": [
+                    "",
+                    "Os números mudaram. O que ficou igual foi o total.",
+                    "O sinal de igual diz que os dois lados valem o mesmo."
+                  ],
+                  "explanation": "Isso! 10 mais 2 é igual a 9 mais 3: os dois lados valem 12."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-9-conferir",
+      "plannedVideo": "Título: Olho no engano: balança torta não é igual\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dois iguais, cada um com a sua parte",
+      "objective": "Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Tirar o mesmo dos dois lados",
+      "objective": "Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: balança torta não é igual",
+      "objective": "Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-9-ideia-2",
+    "video-9-ideia-3",
+    "video-9-ideia-4",
+    "video-9-ideia-5"
+  ]
+}

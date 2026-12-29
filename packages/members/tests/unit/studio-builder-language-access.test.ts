@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import {
   createStudioProRevision,
   type StudioProBuilderClaim,
@@ -240,7 +241,9 @@ test('the HTTP boundary keeps owner reads and cleanup available after product ac
       studioBuilderRoutes({
         service: f.service,
         internalToken: 'qa-internal',
-        accessCheck: new AccessCheckService(new InMemoryEntitlementRepository(), () => new Date()),
+        accessCheck: new AccessCheckService(new InMemoryEntitlementRepository(), () => new Date(), {
+          forChild: async () => DEFAULT_PARENT_CONTROLS,
+        }),
       }),
     )
   async function send(command: unknown, consumer = 'member-shell') {

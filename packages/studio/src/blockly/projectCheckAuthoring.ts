@@ -89,7 +89,8 @@ function evaluateStructureWithSymbols(
   if (
     rule.type === 'collectionMemory' ||
     rule.type === 'changedGamePosition' ||
-    rule.type === 'gameCausality'
+    rule.type === 'gameCausality' ||
+    rule.type === 'cenaVivaResult'
   )
     return evaluateProjectStructure(rule, project)
   if (

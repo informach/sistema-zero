@@ -1,0 +1,167 @@
+{
+  "version": 5,
+  "courseSlug": "tecnologia-para-aprender-a-vida-toda",
+  "lessonSlug": "tecnologia-para-aprender-a-vida-toda-aula-4",
+  "title": "Inteligência artificial sem mistério",
+  "blocks": [
+    {
+      "key": "video-a4-o-que-e",
+      "plannedVideo": "Título: O que é essa tal de inteligência artificial\n\nApresentar o dado de uso entre crianças e adolescentes e explicar a inteligência artificial com a analogia do corretor do celular e do estagiário confiante, incluindo erros e preconceitos. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-4.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-a4-conferir",
+      "plannedVideo": "Título: Usar junto e conferir\n\nDesenvolver as duas primeiras atitudes, usar junto (com a idade mínima das ferramentas) e conferir as respostas, e a atividade da inteligência artificial na mesa. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-4.roteiro.md, Parte 2."
+    },
+    {
+      "key": "atividade-a4",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa: a inteligência artificial na mesa\n\n1. Escolham juntos uma ferramenta de inteligência artificial adequada à idade de quem vai usar.\n2. Façam três perguntas sobre um assunto que alguém da casa conhece muito bem (a receita da avó, o time do coração, a cidade onde vocês moram).\n3. Confiram as respostas: onde ela acertou? Onde errou ou inventou?\n4. Treinem boas perguntas: \"me explica de outro jeito\", \"me dá um exemplo do dia a dia\", \"me faz perguntas para eu ver se entendi\" e \"onde eu posso conferir isso?\".\n\n### Para conversar\n\n- Quando é honesto usar inteligência artificial num trabalho da escola? O que a escola de vocês combinou?\n- Que informações nunca devem ser digitadas numa conversa com uma inteligência artificial?"
+      }
+    },
+    {
+      "key": "video-a4-honesto",
+      "plannedVideo": "Título: Honesto, cuidadoso e por perto\n\nDesenvolver a honestidade no trabalho escolar com a analogia da academia e as boas perguntas, os cuidados com dados pessoais e emoções, as duas perguntas para qualquer assistente virtual e o resumo da aula. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-4.roteiro.md, Parte 3."
+    },
+    {
+      "key": "quiz-a4",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "A inteligência artificial respondeu uma data histórica com muita segurança. O que fazer?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Confiar, porque ela respondeu sem hesitar."
+              },
+              {
+                "id": "b",
+                "label": "Conferir numa fonte confiável antes de usar."
+              },
+              {
+                "id": "c",
+                "label": "Perguntar de novo até ela mudar a resposta."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Ela pode errar com a maior confiança. Quanto mais importante a informação, mais vale conferir."
+          },
+          {
+            "id": "q2",
+            "prompt": "Qual pedido ajuda o seu filho a aprender, em vez de fazer a lição por ele?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "\"Faz a minha redação sobre o ciclo da água.\""
+              },
+              {
+                "id": "b",
+                "label": "\"Me explica o ciclo da água de outro jeito e me faz perguntas para ver se entendi.\""
+              },
+              {
+                "id": "c",
+                "label": "\"Escreve o trabalho como se fosse eu.\""
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Assim a ferramenta vira treinadora: quem pensa e treina é o seu filho."
+          },
+          {
+            "id": "q3",
+            "prompt": "Qual destas informações deve ficar fora de uma conversa com uma inteligência artificial?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "O endereço de casa e o nome da escola."
+              },
+              {
+                "id": "b",
+                "label": "Uma dúvida sobre frações."
+              },
+              {
+                "id": "c",
+                "label": "Um pedido de ideia para uma história."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "O que se escreve pode ficar guardado. Nome completo, endereço, escola, senhas e fotos de outras pessoas ficam de fora."
+          },
+          {
+            "id": "q4",
+            "prompt": "O Lucas escreveu a redação sozinho e depois pediu à inteligência artificial para apontar os erros. Isso é honesto?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Sim, se a escola permite: quem escreveu e treinou foi ele."
+              },
+              {
+                "id": "b",
+                "label": "Não, usar inteligência artificial é sempre cola."
+              },
+              {
+                "id": "c",
+                "label": "Só se ninguém ficar sabendo."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "A ferramenta revisou um trabalho que é dele. Vale o combinado da escola, e nada de esconder: honestidade inclui contar como usou."
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumo-a4",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- **Quase dois em cada três** usuários de internet de 9 a 17 anos já usaram inteligência artificial generativa (TIC Kids Online Brasil 2025).\n- **Como funciona:** como um corretor do celular que leu uma biblioteca gigante, ela calcula a resposta mais provável.\n- **Dois cuidados:** ela erra com confiança, como um estagiário rápido que às vezes inventa, e pode repetir preconceitos aprendidos com textos e imagens feitos por pessoas.\n- **Três atitudes:** usar junto, conferir as respostas e ser honesto no trabalho escolar. Confira a idade mínima de cada ferramenta; a UNESCO sugeriu discutir 13 anos para o uso em sala de aula.\n- **A analogia da academia:** se o professor levanta o peso, quem fica forte é ele. Se a ferramenta faz a lição, quem treina é ela. Se ajuda a entender e revisar, quem treina é o seu filho.\n- **Dados e sentimentos:** nada de dados pessoais. Se o seu filho conversa com a inteligência artificial sobre o que sente, aproxime-se: ela não substitui as pessoas.\n- **Em qualquer assistente virtual, confira:** ele avisa que é uma máquina? Você, adulto, consegue desligar?"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "o-que-e",
+      "title": "O que é essa tal de inteligência artificial",
+      "objective": "Apresentar o dado de uso entre crianças e adolescentes e explicar a inteligência artificial com a analogia do corretor do celular e do estagiário confiante, incluindo erros e preconceitos.",
+      "intent": "explanation",
+      "blockKeys": ["video-a4-o-que-e"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a4-o-que-e"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Usar junto e conferir",
+      "objective": "Desenvolver as duas primeiras atitudes, usar junto (com a idade mínima das ferramentas) e conferir as respostas, e a atividade da inteligência artificial na mesa.",
+      "intent": "explanation",
+      "blockKeys": ["video-a4-conferir", "atividade-a4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a4-conferir"]
+      }
+    },
+    {
+      "key": "honesto",
+      "title": "Honesto, cuidadoso e por perto",
+      "objective": "Desenvolver a honestidade no trabalho escolar com a analogia da academia e as boas perguntas, os cuidados com dados pessoais e emoções, as duas perguntas para qualquer assistente virtual e o resumo da aula.",
+      "intent": "explanation",
+      "blockKeys": ["video-a4-honesto", "quiz-a4", "resumo-a4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a4-honesto"]
+      }
+    }
+  ]
+}

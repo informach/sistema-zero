@@ -39,6 +39,11 @@ describe('leitura do aluno com resolução de acesso', () => {
     )
   })
 
+  const kidHeaders = (id: string) => {
+    ctx.members.personalBands.set(id, 'construtor')
+    return studentHeaders(id, { 'x-auth-account-id': id, 'x-auth-kids-context': 'student' })
+  }
+
   test('aluno sem matrícula vê só o público', async () => {
     const slugs = await listSlugs(ctx.app, studentHeaders(randomUUID()))
     expect(slugs).toEqual(['geral'])
@@ -86,12 +91,12 @@ describe('leitura do aluno com resolução de acesso', () => {
     // Chave-mestra KIDS → vê o clube gated (além do público kids).
     const kid = randomUUID()
     ctx.members.mastersKids.add(kid)
-    expect(await listKids(studentHeaders(kid))).toEqual(new Set(['kids', 'clube-gated']))
+    expect(await listKids(kidHeaders(kid))).toEqual(new Set(['kids', 'clube-gated']))
 
     // Chave-mestra ADULTA não cobre espaço kids → só o público kids.
     const adultMaster = randomUUID()
     ctx.members.masters.add(adultMaster)
-    expect(await listKids(studentHeaders(adultMaster))).toEqual(new Set(['kids']))
+    expect(await listKids(studentHeaders(adultMaster))).toEqual(new Set())
   })
 
   test('community_gated: só quem tem a CHAVE de comunidade enxerga', async () => {
@@ -155,7 +160,7 @@ describe('leitura do aluno com resolução de acesso', () => {
       status: 'active',
     })
     const list = await ctx.app.handle(
-      jsonRequest('GET', '/hub/spaces?audience=kids', { headers: studentHeaders(visitor) }),
+      jsonRequest('GET', '/hub/spaces?audience=kids', { headers: kidHeaders(visitor) }),
     )
     expect(
       (await list.json()) as { items: Array<{ slug: string; canInteract: boolean }> },
@@ -166,14 +171,14 @@ describe('leitura do aluno com resolução de acesso', () => {
     })
     const visitorRes = await ctx.app.handle(
       jsonRequest('GET', '/hub/spaces/mural-dos-criadores', {
-        headers: studentHeaders(visitor),
+        headers: kidHeaders(visitor),
       }),
     )
     expect(visitorRes.status).toBe(200)
     expect(await visitorRes.json()).toMatchObject({ locked: false, canInteract: false })
     const channels = await ctx.app.handle(
       jsonRequest('GET', '/hub/spaces/mural-dos-criadores/channels', {
-        headers: studentHeaders(visitor),
+        headers: kidHeaders(visitor),
       }),
     )
     expect(channels.status).toBe(200)
@@ -185,7 +190,7 @@ describe('leitura do aluno com resolução de acesso', () => {
     ctx.members.communitiesByUser.set(subscriber, new Set(['mural-dos-criadores']))
     const subscriberRes = await ctx.app.handle(
       jsonRequest('GET', '/hub/spaces/mural-dos-criadores', {
-        headers: studentHeaders(subscriber),
+        headers: kidHeaders(subscriber),
       }),
     )
     expect(await subscriberRes.json()).toMatchObject({ locked: false, canInteract: true })
@@ -197,23 +202,25 @@ describe('leitura do aluno com resolução de acesso', () => {
     )
     const upgraded = await ctx.app.handle(
       jsonRequest('GET', '/hub/spaces/mural-dos-criadores', {
-        headers: studentHeaders(visitor),
+        headers: kidHeaders(visitor),
       }),
     )
     expect(await upgraded.json()).toMatchObject({ canInteract: true })
     ctx.members.communitiesByUser.set(visitor, new Set(['mural-dos-criadores-visitante']))
     const lapsed = await ctx.app.handle(
       jsonRequest('GET', '/hub/spaces/mural-dos-criadores', {
-        headers: studentHeaders(visitor),
+        headers: kidHeaders(visitor),
       }),
     )
     expect(await lapsed.json()).toMatchObject({ canInteract: false })
   })
 
-  test('oficina libera apenas o Mural e o perfil matriculado, sem contaminar irmãos da mesma conta', async () => {
+  test('oficina legada sem namespace não abre Mural, nem o perfil indicado nem os irmãos', async () => {
     const accountId = randomUUID(),
       learner = randomUUID(),
       sibling = randomUUID()
+    ctx.members.personalBands.set(learner, 'construtor')
+    ctx.members.personalBands.set(sibling, 'construtor')
     ctx.members.liveMuralLearners.add(`${accountId}:${learner}`)
     const mural = await ctx.repo.createSpace(
       space({
@@ -240,21 +247,27 @@ describe('leitura do aluno com resolução de acesso', () => {
     const fetchMural = (id: string, account = accountId) =>
       ctx.app.handle(
         jsonRequest('GET', '/hub/spaces/mural-dos-criadores', {
-          headers: studentHeaders(id, { 'x-auth-account-id': account }),
+          headers: studentHeaders(id, {
+            'x-auth-account-id': account,
+            'x-auth-kids-context': 'student',
+          }),
         }),
       )
-    expect(await (await fetchMural(learner)).json()).toMatchObject({ canInteract: true })
+    expect((await fetchMural(learner)).status).toBe(403)
     expect((await fetchMural(sibling)).status).toBe(403)
     expect((await fetchMural(learner, randomUUID())).status).toBe(403)
     expect(
       (
         await ctx.app.handle(
           jsonRequest('GET', '/hub/spaces/curso-a-srv', {
-            headers: studentHeaders(learner, { 'x-auth-account-id': accountId }),
+            headers: studentHeaders(learner, {
+              'x-auth-account-id': accountId,
+              'x-auth-kids-context': 'student',
+            }),
           }),
         )
       ).status,
-    ).toBe(403)
+    ).toBe(404)
     ctx.members.liveMuralLearners.clear()
     expect((await fetchMural(learner)).status).toBe(403)
   })
@@ -291,7 +304,7 @@ describe('leitura do aluno com resolução de acesso', () => {
         teaserWhenLocked: true,
       }),
     )
-    const headers = studentHeaders(randomUUID())
+    const headers = kidHeaders(randomUUID())
     // Listagem kids: o clube aparece com locked:true.
     const res = await ctx.app.handle(jsonRequest('GET', '/hub/spaces?audience=kids', { headers }))
     const list = (await res.json()) as { items: Array<{ slug: string; locked: boolean }> }
@@ -310,7 +323,7 @@ describe('leitura do aluno com resolução de acesso', () => {
     const userId = randomUUID()
     ctx.members.grantsByUser.set(userId, new Set(['curso-a']))
     const okDetail = await ctx.app.handle(
-      jsonRequest('GET', '/hub/spaces/clube', { headers: studentHeaders(userId) }),
+      jsonRequest('GET', '/hub/spaces/clube', { headers: kidHeaders(userId) }),
     )
     expect(((await okDetail.json()) as { locked: boolean }).locked).toBe(false)
   })
@@ -331,7 +344,7 @@ describe('leitura do aluno com resolução de acesso', () => {
 
     const res = await ctx.app.handle(
       jsonRequest('GET', '/hub/spaces/clube-indisponivel', {
-        headers: studentHeaders(randomUUID()),
+        headers: kidHeaders(randomUUID()),
       }),
     )
     expect(res.status).toBe(503)
@@ -356,7 +369,7 @@ describe('leitura do aluno com resolução de acesso', () => {
 
     const res = await ctx.app.handle(
       jsonRequest('GET', '/hub/spaces/clube-canais-indisponivel/channels', {
-        headers: studentHeaders(randomUUID()),
+        headers: kidHeaders(randomUUID()),
       }),
     )
     expect(res.status).toBe(503)
@@ -394,13 +407,15 @@ describe('leitura do aluno com resolução de acesso', () => {
     expect(body.items.map((c) => c.slug)).toEqual(['aberto'])
   })
 
-  test('micro-cache evita martelar o members', async () => {
+  test('cada operação revalida acesso atual; cache antigo não preserva licença revogada', async () => {
     const cached = buildApp({ accessCacheTtlMs: 60_000 })
     await cached.repo.createSpace(space({ slug: 'curso-a-srv', name: 'A', accessConfig: COURSE_A }))
     const userId = randomUUID()
     const headers = studentHeaders(userId)
-    await listSlugs(cached.app, headers)
-    await listSlugs(cached.app, headers)
-    expect(cached.members.calls).toBe(1)
+    cached.members.grantsByUser.set(userId, new Set(['curso-a']))
+    expect(await listSlugs(cached.app, headers)).toContain('curso-a-srv')
+    cached.members.grantsByUser.delete(userId)
+    expect(await listSlugs(cached.app, headers)).not.toContain('curso-a-srv')
+    expect(cached.members.calls).toBe(2)
   })
 })

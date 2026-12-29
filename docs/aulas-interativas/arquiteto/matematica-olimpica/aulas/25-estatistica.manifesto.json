@@ -1,0 +1,269 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-25-estatistica",
+  "title": "Média, mediana e conclusões sustentadas pelos dados",
+  "blocks": [
+    {
+      "key": "video-25-ideia",
+      "plannedVideo": "Título: O jogo típico do time\n\nFala integral e direção visual no roteiro 25-estatistica.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-25-aplicar",
+      "plannedVideo": "Título: Uma ponta que muda\n\nFala integral e direção visual no roteiro 25-estatistica.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a mediana é o valor do meio, com a lista em ordem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha as barras em ordem: a menor à esquerda, a maior à direita.",
+                "hints": [
+                  "Compare duas barras vizinhas: a mais baixa vai para a esquerda.",
+                  "Toque numa barra e depois no lugar dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 1,
+                  "medidas": [14, 2, 5],
+                  "lacunas": ["ordem", "mediana"],
+                  "plano": ["Pôr em ordem", "Achar a do meio"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Com 14, 2 e 5, a média e a mediana vão dar o mesmo número?",
+                    "opcoes": ["O mesmo número", "Números diferentes"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 14, 2 e 5",
+                    "linhas": [
+                      "As medidas são 2, 5 e 14.",
+                      "Somo tudo: 2 + 5 + 14 = 21.",
+                      "A mediana é 21 ÷ 3 = 7.",
+                      "Resposta: a mediana é 7."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "A mediana é a do meio, em ordem: 2, 5, 14. É o 5.",
+                      "A mediana é 21 ÷ 2, porque o meio é a metade.",
+                      "A mediana é a do meio da lista escrita: 14, 2, 5 dá 2."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "outro": "Olhe as barras em ordem: qual fica entre o 2 e o 14?"
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a média, a conta dividida. A mediana é a do meio, em ordem."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    }
+                  ],
+                  "falas": [
+                    "Ponha as barras em ordem: a menor à esquerda, a maior à direita.",
+                    "Em ordem! Complete o registro: 2, quanto, 14?",
+                    "Isso: 2, 5, 14. E qual é a mediana?"
+                  ],
+                  "maior": "Essa é maior que a do lado. Ela vai mais para a direita.",
+                  "menor": "Essa é menor que a do lado. Ela vai mais para a esquerda.",
+                  "explanation": "Isso! Em ordem, 2, 5, 14. A mediana é 5, a do meio.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são as medidas do problema.",
+                      "Esta está certa: 2 + 5 + 14 = 21. Mas ela serve para a média.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! Em ordem, 2, 5, 14. A mediana é 5, a do meio.",
+                      "Metade da soma não é o meio da fila. Ponha as medidas em ordem.",
+                      "Na lista embaralhada, o do meio não diz nada. Primeiro ponha em ordem."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a mediana só fica parada enquanto o valor que muda continua sendo uma ponta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A fila 4, 7, 10 já está em ordem. Toque em “O 10 virou 37” e veja a barra mudar.",
+                "hints": ["Olhe a barra do meio. Para a média, some as três e reparta em 3."],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 2,
+                  "medidas": [4, 7, 10],
+                  "muda": {
+                    "barra": 2,
+                    "para": 37
+                  },
+                  "lacunas": ["mediana", "media"],
+                  "plano": ["Mudar uma medida", "A mediana", "A média"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Se o 10 virar 37, o que muda mais?",
+                    "opcoes": ["A mediana", "A média"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, quando o 10 vira 37",
+                    "linhas": [
+                      "Antes: 4, 7, 10. Agora o 10 virou 37.",
+                      "Mudou uma medida, então todas as medidas mudam.",
+                      "A média foi de 7 para 16; a mediana também sobe.",
+                      "Resposta: a nova mediana é 16."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Nada: 37 é maior que 10, então tudo cresce.",
+                      "Só a mediana muda; a média fica 7.",
+                      "Nem toda medida muda: a ponta cresceu, mas o meio ainda é o 7."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 37,
+                          "fala": "37 é a ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "A mediana não é uma conta: é a barra do meio, com a fila em ordem."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "O 10 virou 37. Olhe a barra do meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    },
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 48,
+                          "fala": "48 é a soma. Reparta em 3."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é a mediana, e era também a média antes da mudança. Agora a ponta é 37."
+                        }
+                      ],
+                      "outro": "Confira: some as três medidas de agora e divida por 3."
+                    }
+                  ],
+                  "falas": [
+                    "A fila 4, 7, 10 já está em ordem. Toque em “O 10 virou 37” e veja a barra mudar.",
+                    "O 10 virou 37! A fila continua em ordem. Qual é a mediana agora?",
+                    "A mediana ficou 7. E a média? Some as três e reparta em 3."
+                  ],
+                  "explanation": "A mediana ficou 7. A média foi de 7 para 16.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados, antes e depois.",
+                      "",
+                      "A média de 16 está certa. A mediana subir vem do erro de antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "A ponta cresceu, mas o meio continua o 7: em ordem, 4, 7, 37.",
+                      "Ao contrário: a soma virou 48, e a média, 16. O meio ficou 7.",
+                      "A mediana ficou 7. A média foi de 7 para 16."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O jogo típico do time",
+      "objective": "Pôr três medidas em ordem e achar a mediana, o valor do meio, distinguindo-a da média, a soma repartida; e prever o que muda em cada uma quando um valor da ponta cresce muito.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Uma ponta que muda",
+      "objective": "Pôr três medidas em ordem e achar a mediana, o valor do meio, distinguindo-a da média, a soma repartida; e prever o que muda em cada uma quando um valor da ponta cresce muito.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pôr três medidas em ordem e achar a mediana, o valor do meio, distinguindo-a da média, a soma repartida; e prever o que muda em cada uma quando um valor da ponta cresce muito.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

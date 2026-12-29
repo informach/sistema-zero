@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-faisca-desafio",
+  "contentVersion": 3,
+  "library": {
+    "slug": "educacao-financeira-faisca-desafio",
+    "title": "Educação financeira · Faísca · Desafio final",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "As Pequenas Escolhas",
+      "invitation": "Suas moedinhas, suas escolhas. Vamos ver como você se sai?",
+      "label": "Educação financeira · desafio final"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "educacao-financeira-faisca-desafio",
+      "contentVersion": 3,
+      "content": {
+        "title": "Desafio das pequenas escolhas",
+        "description": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2",
+              "criterio-3",
+              "criterio-4",
+              "criterio-5",
+              "criterio-6"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-3",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-4",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 4.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-5",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 5.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-6",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 6.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São seis histórias, uma de cada vez. Ouça, olhe o desenho e toque numa carta. Pode tentar quantas vezes quiser.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A criança faz sozinha: o Zappy lê a pergunta, as cartas e a dica.",
+          "Pode parar e voltar depois. Não tem nota nem tempo."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "ageBand": "faisca",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+              "objective": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "educacao-financeira-faisca-desafio",
+          "sourceKind": "mission",
+          "skillKeys": ["Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Desafio das pequenas escolhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+                    "hints": ["Pague o suco primeiro. Depois pague o pão. Conte o que ficou."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+                          "scene": [
+                            {
+                              "icon": "leo"
+                            },
+                            {
+                              "icon": "carteira",
+                              "value": 6
+                            },
+                            {
+                              "icon": "suco",
+                              "value": 3
+                            },
+                            {
+                              "icon": "pao",
+                              "value": 1
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Quatro",
+                              "effect": "Quatro",
+                              "speech": "Quatro."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Três",
+                              "effect": "Três",
+                              "speech": "Três."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Duas",
+                              "effect": "Duas",
+                              "speech": "Duas."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O suco leva três e o pão leva uma. De seis, sobram duas.",
+                      "rules": [
+                        {
+                          "accepted": [[2]],
+                          "hint": "Pague o suco primeiro. Depois pague o pão. Conte o que ficou.",
+                          "enganos": [
+                            "Quatro é o que ele gastou. A pergunta é quanto sobra.",
+                            "Três sobram depois do suco. Falta pagar o pão.",
+                            "Isso! O suco leva três e o pão leva uma. De seis, sobram duas."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+                    "hints": ["A entrega também custa. Junte o suco com a entrega."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+                          "scene": [
+                            {
+                              "icon": "leo"
+                            },
+                            {
+                              "icon": "suco"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "moto",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Suco de duas e entrega de três",
+                              "effect": "Suco de duas e entrega de três",
+                              "speech": "Suco de duas e entrega de três."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Suco de quatro, sem entrega",
+                              "effect": "Suco de quatro, sem entrega",
+                              "speech": "Suco de quatro, sem entrega."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "moto",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Suco de três e entrega de três",
+                              "effect": "Suco de três e entrega de três",
+                              "speech": "Suco de três e entrega de três."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Quatro é menos que cinco e menos que seis.",
+                      "rules": [
+                        {
+                          "accepted": [[1]],
+                          "hint": "A entrega também custa. Junte o suco com a entrega.",
+                          "enganos": [
+                            "Duas do suco e três da entrega: são cinco. Tem outra que gasta menos.",
+                            "Isso! Quatro é menos que cinco e menos que seis.",
+                            "Três do suco e três da entrega: são seis. É a que gasta mais."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q2"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+                    "hints": ["Comece no dois e conte até o seis. Quantas moedinhas você contou?"],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+                          "scene": [
+                            {
+                              "icon": "bola",
+                              "value": 6
+                            },
+                            {
+                              "icon": "cofrinho",
+                              "value": 2
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Quatro",
+                              "effect": "Quatro",
+                              "speech": "Quatro."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Duas",
+                              "effect": "Duas",
+                              "speech": "Duas."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 6
+                                }
+                              ],
+                              "label": "Seis",
+                              "effect": "Seis",
+                              "speech": "Seis."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Duas e mais quatro são seis.",
+                      "rules": [
+                        {
+                          "accepted": [[0]],
+                          "hint": "Comece no dois e conte até o seis. Quantas moedinhas você contou?",
+                          "enganos": [
+                            "Isso! Duas e mais quatro são seis.",
+                            "Duas já estão no cofrinho. Conte só as que faltam.",
+                            "Seis é o preço da bola. O cofrinho já tem duas."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q3",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q3"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+                    "hints": ["O cartão só paga com o dinheiro que está na conta."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+                          "scene": [
+                            {
+                              "icon": "lia"
+                            },
+                            {
+                              "icon": "suco",
+                              "value": 2
+                            },
+                            {
+                              "icon": "cartao"
+                            },
+                            {
+                              "icon": "conta",
+                              "value": 0
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "cartao"
+                                }
+                              ],
+                              "label": "Passa o cartão assim mesmo",
+                              "effect": "Passa o cartão assim mesmo",
+                              "speech": "Passa o cartão assim mesmo."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "conta"
+                                }
+                              ],
+                              "label": "Põe duas moedinhas na conta",
+                              "effect": "Põe duas moedinhas na conta",
+                              "speech": "Põe duas moedinhas na conta."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 1
+                                },
+                                {
+                                  "icon": "conta"
+                                }
+                              ],
+                              "label": "Põe uma moedinha na conta",
+                              "effect": "Põe uma moedinha na conta",
+                              "speech": "Põe uma moedinha na conta."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                      "rules": [
+                        {
+                          "accepted": [[1]],
+                          "hint": "O cartão só paga com o dinheiro que está na conta.",
+                          "enganos": [
+                            "O cartão usa o dinheiro da conta. Ela está vazia.",
+                            "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                            "O suco custa duas. Com uma só, ainda falta."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q4",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q4"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+                    "hints": ["Quem pega emprestado é quem devolve."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+                          "scene": [
+                            {
+                              "icon": "lia"
+                            },
+                            {
+                              "icon": "moeda"
+                            },
+                            {
+                              "icon": "governo"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "governo"
+                                }
+                              ],
+                              "label": "O governo",
+                              "effect": "O governo",
+                              "speech": "O governo."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "lia"
+                                }
+                              ],
+                              "label": "A Debinha",
+                              "effect": "A Debinha",
+                              "speech": "A Debinha."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "loja"
+                                }
+                              ],
+                              "label": "A loja",
+                              "effect": "A loja",
+                              "speech": "A loja."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                      "rules": [
+                        {
+                          "accepted": [[0]],
+                          "hint": "Quem pega emprestado é quem devolve.",
+                          "enganos": [
+                            "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                            "A Debinha emprestou. Ela vai receber de volta.",
+                            "A loja não entrou neste empréstimo."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q5",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q5"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+                    "hints": ["Pense na padaria. Num dia ela vende muito. No outro, vende pouco."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+                          "scene": [
+                            {
+                              "icon": "loja"
+                            },
+                            {
+                              "icon": "acao",
+                              "value": 2
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Só subir",
+                              "effect": "Só subir",
+                              "speech": "Só subir."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Ficar sempre igual",
+                              "effect": "Ficar sempre igual",
+                              "speech": "Ficar sempre igual."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 4
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 1
+                                }
+                              ],
+                              "label": "Subir e descer",
+                              "effect": "Subir e descer",
+                              "speech": "Subir e descer."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O preço da ação pode subir e pode descer.",
+                      "rules": [
+                        {
+                          "accepted": [[2]],
+                          "hint": "Pense na padaria. Num dia ela vende muito. No outro, vende pouco.",
+                          "enganos": [
+                            "Se a padaria vender pouco, o preço pode descer.",
+                            "O preço muda. Ele não fica parado.",
+                            "Isso! O preço da ação pode subir e pode descer."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q6",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q6"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Desafio das pequenas escolhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+                    "hints": ["Pague o suco primeiro. Depois pague o pão. Conte o que ficou."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+                          "scene": [
+                            {
+                              "icon": "leo"
+                            },
+                            {
+                              "icon": "carteira",
+                              "value": 6
+                            },
+                            {
+                              "icon": "suco",
+                              "value": 3
+                            },
+                            {
+                              "icon": "pao",
+                              "value": 1
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Quatro",
+                              "effect": "Quatro",
+                              "speech": "Quatro."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Três",
+                              "effect": "Três",
+                              "speech": "Três."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Duas",
+                              "effect": "Duas",
+                              "speech": "Duas."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O suco leva três e o pão leva uma. De seis, sobram duas.",
+                      "rules": [
+                        {
+                          "accepted": [[2]],
+                          "hint": "Pague o suco primeiro. Depois pague o pão. Conte o que ficou.",
+                          "enganos": [
+                            "Quatro é o que ele gastou. A pergunta é quanto sobra.",
+                            "Três sobram depois do suco. Falta pagar o pão.",
+                            "Isso! O suco leva três e o pão leva uma. De seis, sobram duas."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+                    "hints": ["A entrega também custa. Junte o suco com a entrega."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+                          "scene": [
+                            {
+                              "icon": "leo"
+                            },
+                            {
+                              "icon": "suco"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "moto",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Suco de duas e entrega de três",
+                              "effect": "Suco de duas e entrega de três",
+                              "speech": "Suco de duas e entrega de três."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Suco de quatro, sem entrega",
+                              "effect": "Suco de quatro, sem entrega",
+                              "speech": "Suco de quatro, sem entrega."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "moto",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Suco de três e entrega de três",
+                              "effect": "Suco de três e entrega de três",
+                              "speech": "Suco de três e entrega de três."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Quatro é menos que cinco e menos que seis.",
+                      "rules": [
+                        {
+                          "accepted": [[1]],
+                          "hint": "A entrega também custa. Junte o suco com a entrega.",
+                          "enganos": [
+                            "Duas do suco e três da entrega: são cinco. Tem outra que gasta menos.",
+                            "Isso! Quatro é menos que cinco e menos que seis.",
+                            "Três do suco e três da entrega: são seis. É a que gasta mais."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q2"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+                    "hints": ["Comece no dois e conte até o seis. Quantas moedinhas você contou?"],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+                          "scene": [
+                            {
+                              "icon": "bola",
+                              "value": 6
+                            },
+                            {
+                              "icon": "cofrinho",
+                              "value": 2
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Quatro",
+                              "effect": "Quatro",
+                              "speech": "Quatro."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Duas",
+                              "effect": "Duas",
+                              "speech": "Duas."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 6
+                                }
+                              ],
+                              "label": "Seis",
+                              "effect": "Seis",
+                              "speech": "Seis."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Duas e mais quatro são seis.",
+                      "rules": [
+                        {
+                          "accepted": [[0]],
+                          "hint": "Comece no dois e conte até o seis. Quantas moedinhas você contou?",
+                          "enganos": [
+                            "Isso! Duas e mais quatro são seis.",
+                            "Duas já estão no cofrinho. Conte só as que faltam.",
+                            "Seis é o preço da bola. O cofrinho já tem duas."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q3",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q3"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+                    "hints": ["O cartão só paga com o dinheiro que está na conta."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+                          "scene": [
+                            {
+                              "icon": "lia"
+                            },
+                            {
+                              "icon": "suco",
+                              "value": 2
+                            },
+                            {
+                              "icon": "cartao"
+                            },
+                            {
+                              "icon": "conta",
+                              "value": 0
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "cartao"
+                                }
+                              ],
+                              "label": "Passa o cartão assim mesmo",
+                              "effect": "Passa o cartão assim mesmo",
+                              "speech": "Passa o cartão assim mesmo."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "conta"
+                                }
+                              ],
+                              "label": "Põe duas moedinhas na conta",
+                              "effect": "Põe duas moedinhas na conta",
+                              "speech": "Põe duas moedinhas na conta."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 1
+                                },
+                                {
+                                  "icon": "conta"
+                                }
+                              ],
+                              "label": "Põe uma moedinha na conta",
+                              "effect": "Põe uma moedinha na conta",
+                              "speech": "Põe uma moedinha na conta."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                      "rules": [
+                        {
+                          "accepted": [[1]],
+                          "hint": "O cartão só paga com o dinheiro que está na conta.",
+                          "enganos": [
+                            "O cartão usa o dinheiro da conta. Ela está vazia.",
+                            "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                            "O suco custa duas. Com uma só, ainda falta."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q4",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q4"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+                    "hints": ["Quem pega emprestado é quem devolve."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+                          "scene": [
+                            {
+                              "icon": "lia"
+                            },
+                            {
+                              "icon": "moeda"
+                            },
+                            {
+                              "icon": "governo"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "governo"
+                                }
+                              ],
+                              "label": "O governo",
+                              "effect": "O governo",
+                              "speech": "O governo."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "lia"
+                                }
+                              ],
+                              "label": "A Debinha",
+                              "effect": "A Debinha",
+                              "speech": "A Debinha."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "loja"
+                                }
+                              ],
+                              "label": "A loja",
+                              "effect": "A loja",
+                              "speech": "A loja."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                      "rules": [
+                        {
+                          "accepted": [[0]],
+                          "hint": "Quem pega emprestado é quem devolve.",
+                          "enganos": [
+                            "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                            "A Debinha emprestou. Ela vai receber de volta.",
+                            "A loja não entrou neste empréstimo."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q5",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q5"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+                    "hints": ["Pense na padaria. Num dia ela vende muito. No outro, vende pouco."],
+                    "config": {
+                      "mechanic": "planejamento",
+                      "steps": [
+                        {
+                          "mode": "escolha",
+                          "ask": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+                          "scene": [
+                            {
+                              "icon": "loja"
+                            },
+                            {
+                              "icon": "acao",
+                              "value": 2
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Só subir",
+                              "effect": "Só subir",
+                              "speech": "Só subir."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Ficar sempre igual",
+                              "effect": "Ficar sempre igual",
+                              "speech": "Ficar sempre igual."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 4
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 1
+                                }
+                              ],
+                              "label": "Subir e descer",
+                              "effect": "Subir e descer",
+                              "speech": "Subir e descer."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O preço da ação pode subir e pode descer.",
+                      "rules": [
+                        {
+                          "accepted": [[2]],
+                          "hint": "Pense na padaria. Num dia ela vende muito. No outro, vende pouco.",
+                          "enganos": [
+                            "Se a padaria vender pouco, o preço pode descer.",
+                            "O preço muda. Ele não fica parado.",
+                            "Isso! O preço da ação pode subir e pode descer."
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.",
+                  "problemFamilyKey": "faisca-desafio-v2-q6",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-v2-q6"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

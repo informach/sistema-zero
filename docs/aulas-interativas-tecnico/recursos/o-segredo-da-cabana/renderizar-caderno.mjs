@@ -70,7 +70,7 @@ try {
   if (relatorio.erros.length) throw Error(relatorio.erros.join('\n'))
   const pdf = resolve(
     root,
-    'docs/aulas-interativas/faisca/poder-o-segredo-da-cabana/passo-a-passo-do-projeto.pdf',
+    'docs/aulas-interativas/arquivados/poder-o-segredo-da-cabana/passo-a-passo-do-projeto.pdf',
   )
   await page.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true })
   const folhas = page.locator('.page')

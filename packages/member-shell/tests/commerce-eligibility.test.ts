@@ -133,3 +133,207 @@ describe('ofertas para a família', () => {
     ).toBe('purchase')
   })
 })
+
+// Lote 13 (Famílias e Escolas, 29/11/2026): o plano pelo código e a Comunidade Kids são um GRUPO.
+describe('lote 13: um plano da família por conta', () => {
+  const productFor = (sku: string, id: string, slug: string) =>
+    CommerceCatalogOfferSchema.parse({
+      ...offer,
+      id: `20000000-0000-4000-8000-00000000000${id}`,
+      slug,
+      product: { ...offer.product, id: `30000000-0000-4000-8000-00000000000${id}`, sku },
+    })
+  const community = productFor('comunidade-dos-criadores', '2', 'comunidade-dos-criadores-mensal')
+  const codePlan = productFor('plano-familia-codigo', '3', 'plano-familia-codigo-mensal')
+  const extraProfile = productFor('perfil-extra', '4', 'perfil-extra-mensal')
+  const ongoing: MySubscriptionView = {
+    id: 'sub-1',
+    status: 'ACTIVE',
+    intervalMonths: 1,
+    repeats: null,
+    amountInCents: '9700',
+    currency: 'BRL',
+    card: { brand: 'visa', last4: '1111' },
+    cyclesCompleted: 1,
+    lastChargeAt: null,
+    description: null,
+    canceledAt: null,
+    createdAt: '2026-11-01',
+    pendingOperation: null,
+    billing: { nextExecution: null, scheduleObservedAt: null, paidPeriod: null },
+  }
+  const now = new Date('2026-11-29T12:00:00Z')
+  // A matrícula do combo leva o produto do COMPONENTE (a chave-mestra), nunca o do plano.
+  const componentAccess = (offerId: string, kind: 'paid' | 'manual' | 'gift' = 'paid') => ({
+    productId: '40000000-0000-4000-8000-000000000001',
+    offerId,
+    kind,
+    expiresAt: null,
+    accessType: 'all_kids_courses',
+  })
+
+  test('assinatura em andamento da Comunidade segura a compra do plano pelo código (e vice-versa)', () => {
+    expect(
+      commerceEligibility(
+        codePlan,
+        [],
+        [
+          {
+            subscription: ongoing,
+            productId: community.product.id,
+            productSku: community.product.sku,
+          },
+        ],
+        now,
+      ),
+    ).toEqual({ kind: 'manage', reason: 'plan-group' })
+    expect(
+      commerceEligibility(
+        community,
+        [],
+        [
+          {
+            subscription: ongoing,
+            productId: codePlan.product.id,
+            productSku: codePlan.product.sku,
+          },
+        ],
+        now,
+      ),
+    ).toEqual({ kind: 'manage', reason: 'plan-group' })
+  })
+  test('o acesso pago ou manual vindo de uma oferta de plano segura o outro plano, pelo SKU da oferta', () => {
+    const skus = new Map([[community.id, community.product.sku]])
+    for (const kind of ['paid', 'manual'] as const)
+      expect(
+        commerceEligibility(codePlan, [componentAccess(community.id, kind)], [], now, skus),
+      ).toEqual({ kind: 'manage', reason: 'plan-group' })
+    // O plano de 6 meses (compra avulsa) também conta: o acesso dele segura a Comunidade.
+    const sixMonths = new Map([['oferta-6-meses', codePlan.product.sku]])
+    expect(
+      commerceEligibility(community, [componentAccess('oferta-6-meses')], [], now, sixMonths),
+    ).toEqual({ kind: 'manage', reason: 'plan-group' })
+  })
+  test('presente, assinatura encerrada, oferta sem SKU conhecido e o perfil extra não seguram o plano', () => {
+    const skus = new Map([[community.id, community.product.sku]])
+    expect(
+      commerceEligibility(codePlan, [componentAccess(community.id, 'gift')], [], now, skus).kind,
+    ).toBe('purchase')
+    expect(
+      commerceEligibility(
+        codePlan,
+        [],
+        [
+          {
+            subscription: { ...ongoing, status: 'EXPIRED' },
+            productId: community.product.id,
+            productSku: community.product.sku,
+          },
+        ],
+        now,
+      ).kind,
+    ).toBe('purchase')
+    expect(commerceEligibility(codePlan, [componentAccess(community.id)], [], now).kind).toBe(
+      'purchase',
+    )
+    expect(
+      commerceEligibility(
+        codePlan,
+        [],
+        [
+          {
+            subscription: ongoing,
+            productId: extraProfile.product.id,
+            productSku: extraProfile.product.sku,
+          },
+        ],
+        now,
+      ).kind,
+    ).toBe('purchase')
+  })
+  test('fora do grupo nada muda: o perfil extra e um produto qualquer não olham os planos', () => {
+    const skus = new Map([[community.id, community.product.sku]])
+    expect(
+      commerceEligibility(
+        extraProfile,
+        [componentAccess(community.id)],
+        [
+          {
+            subscription: ongoing,
+            productId: community.product.id,
+            productSku: community.product.sku,
+          },
+        ],
+        now,
+        skus,
+      ),
+    ).toEqual({ kind: 'purchase', giftEndsAt: null })
+    expect(
+      commerceEligibility(
+        offer,
+        [componentAccess(community.id)],
+        [
+          {
+            subscription: ongoing,
+            productId: community.product.id,
+            productSku: community.product.sku,
+          },
+        ],
+        now,
+        skus,
+      ),
+    ).toEqual({ kind: 'purchase', giftEndsAt: null })
+  })
+  test('o mesmo produto continua com a resposta de sempre, sem o motivo do grupo', () => {
+    expect(
+      commerceEligibility(
+        community,
+        [{ productId: community.product.id, offerId: community.id, kind: 'paid', expiresAt: null }],
+        [],
+        now,
+      ),
+    ).toEqual({ kind: 'manage' })
+  })
+  // Revisão do lote 13: o PRÓPRIO plano nunca conta como "o outro". A família com o plano de 6
+  // meses (Pix) ou com a Comunidade anual paga no Pix compra o período seguinte antes de vencer.
+  test('o mesmo plano segue a decisão de antes: comprar o período seguinte continua possível', () => {
+    const sixMonths = productFor('plano-familia-codigo', '5', 'plano-familia-codigo-6-meses')
+    const sameCodePlan = CommerceCatalogOfferSchema.parse({
+      ...sixMonths,
+      product: { ...sixMonths.product, id: codePlan.product.id },
+    })
+    const skus = new Map([
+      [sameCodePlan.id, 'plano-familia-codigo'],
+      [community.id, community.product.sku],
+    ])
+    // O acesso do plano de 6 meses (produto do componente) não segura o mensal do mesmo plano.
+    expect(
+      commerceEligibility(codePlan, [componentAccess(sameCodePlan.id)], [], now, skus),
+    ).toEqual({ kind: 'purchase', giftEndsAt: null })
+    // A Comunidade anual paga no Pix não segura a Comunidade (o período seguinte).
+    expect(commerceEligibility(community, [componentAccess(community.id)], [], now, skus)).toEqual({
+      kind: 'purchase',
+      giftEndsAt: null,
+    })
+    // A assinatura em andamento do MESMO produto segue no "já tem" de sempre, sem o motivo do grupo.
+    expect(
+      commerceEligibility(
+        codePlan,
+        [],
+        [
+          {
+            subscription: ongoing,
+            productId: codePlan.product.id,
+            productSku: codePlan.product.sku,
+          },
+        ],
+        now,
+      ),
+    ).toEqual({ kind: 'manage' })
+    // O outro plano continua segurando, com o motivo.
+    expect(commerceEligibility(codePlan, [componentAccess(community.id)], [], now, skus)).toEqual({
+      kind: 'manage',
+      reason: 'plan-group',
+    })
+  })
+})

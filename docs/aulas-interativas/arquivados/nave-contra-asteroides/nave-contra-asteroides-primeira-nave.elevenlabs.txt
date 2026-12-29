@@ -1,0 +1,189 @@
+[upbeat, welcoming voice] Oi! Você vai construir Nave Contra Asteroides. Sua nave precisa abrir uma rota pelo espaço, acertando os asteroides que vêm pela frente.
+
+[curious] E qual é a missão da nave?
+
+[engaging, energetic, conversational voice] Acertar vinte asteroides antes de perder suas três vidas. Uma pedra que passa sem bater na nave não tira vida. Cada acerto vale um ponto.
+
+[interested, animated voice] Olha aqui: eu clico no jogo e pressiono Enter para começar. Segurando a seta da direita, eu levo a nave para a direita. Ao soltar, ela para. Agora eu toco uma vez em Espaço, e sai um laser.
+
+[engaging, energetic, conversational voice] Depois da vitória ou da derrota, Enter volta ao começo. Com outro Enter, você começa uma nova partida.
+
+[upbeat, encouraging voice] Agora é a sua vez de conhecer a rota. Clique no jogo, pressione Enter e experimente mover e disparar. Jogue o quanto quiser. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Olha aqui: este é o seu Passo a passo do projeto! Ele acompanha a construção da nave, com os blocos, os encaixes e os testes de cada parte. A galeria também mostra as imagens que você pode escolher.
+
+[upbeat, encouraging voice] Se esquecer um passo, você pode voltar aqui e consultar. Se quiser, leia na própria aula. E, se preferir, clique em Baixar para guardar o material e consultar onde quiser.
+
+[engaging, energetic, conversational voice] Os links do Como fazer ajudam com a plataforma. Para uma dúvida sobre o seu jogo, você também encontra Preciso de ajuda no fim da aula.
+
+[confident, clear, unhurried voice] Agora clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora escolha a aparência da sua nave e do espaço. As imagens ficam na biblioteca do projeto, e você pode combinar as opções do seu jeito.
+
+[confident, clear, unhurried voice] Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
+
+[short pause]
+
+[confident, clear, unhurried voice] Procure o bloco que cria o sprite chamado nave. Deixe esse bloco à vista.
+
+[short pause]
+
+[confident, clear, unhurried voice] Clique no campo da imagem, onde aparece um nome como nave-falcao-azul. Escolha a nave que você quiser entre as três imagens de nave.
+
+[short pause]
+
+[confident, clear, unhurried voice] Conserve a largura em 56, a altura em 64 e os outros números. Assim, a troca muda o desenho e mantém o espaço ocupado pela nave.
+
+[short pause]
+
+[confident, clear, unhurried voice] Ainda em Ao iniciar, procure Pôr o cenário atrás de tudo.
+
+[short pause]
+
+[confident, clear, unhurried voice] Clique na imagem do cenário, como cenario-aurora, e escolha o espaço que quiser. Você pode trocar só uma imagem, as duas ou manter as que gostou.
+
+[short pause]
+
+[upbeat, encouraging voice] Clique no jogo e pressione Enter. A abertura dá lugar ao espaço, com a nave que você escolheu. Ela ainda fica parada, porque o movimento será sua próxima construção.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: o sprite continua chamado nave, sua caixa continua 56 por 64 e o bloco do cenário continua em Ao iniciar. Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A sua nave vai se mover de um lado para o outro. Para enxergar como esse voo acontece, pense num desenho animado: uma imagem muda um pouquinho em relação à anterior, e as imagens passam uma depois da outra.
+
+[engaging, energetic, conversational voice] Cada imagem é um quadro. No jogo, o movimento também acontece em pequenos passos, um em cada quadro. A seta que você segura indica o lado para o qual a nave deve ir.
+
+[curious] E quando eu solto a seta?
+
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
+
+[upbeat, encouraging voice] Agora você vai explorar essa ideia na experiência. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Clique no jogo, pressione Enter e segure uma seta. A nave continua parada, porque ainda falta dizer como ela se move.
+
+[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? O voo acontece em passinhos a cada quadro. Agora coloque esse movimento dentro da partida.
+
+[confident, clear, unhurried voice] Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
+
+[short pause]
+
+[confident, clear, unhurried voice] Dentro de A cada quadro do jogo, encontre o Se com a pergunta o estado do jogo é jogando. Deixe à vista o espaço vazio do então.
+
+[short pause]
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Movimento e depois Movimentos prontos.
+
+[short pause]
+
+[confident, clear, unhurried voice] Pegue Mover o sprite nave com as setas esquerda e direita e solte dentro do então desse Se.
+
+[short pause]
+
+[confident, clear, unhurried voice] O nome já é nave. No campo velocidade, troque 6 por 5.
+
+[short pause]
+
+[confident, clear, unhurried voice] Pense na placa de aberto ou fechado de uma loja. O jogo também tem uma placa, chamada estado: na abertura ela diz início, depois do Enter ela vira jogando e, no fim, vitória ou derrota. Esse Se olha a placa e só deixa a nave andar quando ela diz jogando. É por isso que, na abertura, a nave fica quietinha.
+
+[short pause]
+
+[upbeat, encouraging voice] Clique no jogo e pressione Enter se a abertura estiver aparecendo. Segure a seta da direita por um instante, solte e faça o mesmo com a esquerda. A nave acompanha as setas e para quando você solta.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: o movimento está dentro do então de Se jogando, o sprite é nave e a velocidade é 5. Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A nave precisa continuar visível para você conseguir pilotar. Pense numa janela: ela mostra só uma parte do que existe do lado de fora.
+
+[engaging, energetic, conversational voice] A tela do jogo também tem beiradas. O passinho pode levar a nave além dessa janela. O limite confere onde ela ficou e mantém sua caixa dentro da área de jogo.
+
+[curious] Se eu continuar segurando a seta, a nave pode desaparecer?
+
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
+
+[upbeat, encouraging voice] Agora você vai explorar essa ideia na experiência. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece a partida e segure uma seta até chegar à beirada. A nave pode sair da área visível porque seu movimento ainda não tem limite.
+
+[engaging, energetic, conversational voice] Na experiência da parte anterior, o limite conferia a posição depois do passinho. Coloque essa conferência depois do movimento da sua nave.
+
+[confident, clear, unhurried voice] Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
+
+[short pause]
+
+[confident, clear, unhurried voice] Encontre o movimento dentro de Se jogando e deixe o encaixe logo abaixo dele à vista.
+
+[short pause]
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Movimento e depois Bordas e rebatidas.
+
+[short pause]
+
+[confident, clear, unhurried voice] Pegue Manter o sprite dentro da tela e solte logo abaixo do movimento, ainda dentro do então.
+
+[short pause]
+
+[confident, clear, unhurried voice] O bloco chega com heroi. Clique nesse nome e escolha nave.
+
+[short pause]
+
+[upbeat, encouraging voice] Clique no jogo e pressione Enter se estiver na abertura. Segure a seta da esquerda até a borda e depois a da direita. A nave deve permanecer inteira na tela, mesmo enquanto você segura a seta.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: o movimento vem antes do limite, os dois usam nave e os dois estão dentro de Se jogando. Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Sua nave já responde às setas e fica dentro da tela. Agora deixe uma legenda dos controles para quem for jogar.
+
+[confident, clear, unhurried voice] Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
+
+[short pause]
+
+[confident, clear, unhurried voice] Dentro de A cada quadro do jogo, encontre Desenhar o sprite nave. Deixe o encaixe logo abaixo dele à vista, antes das perguntas que desenham as telas.
+
+[short pause]
+
+[confident, clear, unhurried voice] Abra Jogo 2D, depois Vida e placar e depois Indicadores e texto na tela. Pegue Escrever e encaixe nesse lugar.
+
+[short pause]
+
+[confident, clear, unhurried voice] No campo do texto, troque Nave contra Asteroides por esta legenda: SETAS: mover   ESPAÇO: disparar. Deixe uns espaços entre os dois controles.
+
+[short pause]
+
+[confident, clear, unhurried voice] Coloque 400 no x, 60 no y e 15 no tamanho, e escolha o alinhamento no centro. Assim a legenda fica no alto da tela, longe da nave: 400 é o meio da largura.
+
+[short pause]
+
+[upbeat, encouraging voice] Comece a partida e teste as duas setas até as bordas. Confira também a legenda. O disparo ainda será construído na próxima aula; agora, o movimento já funciona.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: a nave se move, o limite vem depois do movimento e a legenda está no desenho de cada quadro. Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Você programou o voo lateral e manteve a nave dentro da rota!
+
+[engaging, energetic, conversational voice] Quando aparecer Projeto enviado!, clique em Concluir aula.

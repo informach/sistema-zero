@@ -1,0 +1,170 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-7",
+  "title": "O tempo e os juros",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O juro e a taxa\n\nAcompanhar um empréstimo com uma ficha de juro por rodada, separar o emprestado do acrescentado e conhecer a taxa como a regra do juro.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Juros simples e juros compostos\n\nComparar o juro simples, que soma sempre o mesmo, com o juro composto, que conta também o que já entrou.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "As dez do começo ficaram paradas, e as fichas de juro chegaram ao lado. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque na 1ª rodada e depois na 2ª. Conte só o juro.",
+                "hints": [
+                  "Compare o valor a devolver com as dez iniciais.",
+                  "Veja quanto o total cresce a cada rodada."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 13,
+                  "depois": "Se passar mais uma rodada com a mesma regra, quanto Dedé devolve?",
+                  "leituras": [
+                    "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
+                    "12 ou 14 ou 13."
+                  ],
+                  "figura": "bancoVila",
+                  "consulta": "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Início", "1ª", "2ª"],
+                    "linhas": [["Pegou", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
+                    "pergunta": "Quanto foi acrescentado em duas rodadas?",
+                    "opcoes": ["12 fichas", "2 fichas", "1 ficha"],
+                    "narracao": [
+                      "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Pegou, 10. A devolver, 10.",
+                      "1ª. Pegou, 10. A devolver, 11.",
+                      "2ª. Pegou, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
+                    ]
+                  },
+                  "respostas": ["12", "14", "13"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 13,
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "Separe as dez do começo das fichas que chegaram depois.",
+                  "tente": "A taxa não muda. Olhe quanto entrou em cada rodada.",
+                  "explanation": "Dez mais três dá treze. A cada rodada entra mais uma ficha, porque a taxa olha só para as dez do começo. Esse é o juro simples."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Na bola de neve, o que entra depende do que já se juntou. Avance uma coluna por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance as rodadas e compare as duas linhas.",
+                "hints": [
+                  "Compare os dois números de cada coluna.",
+                  "Na linha dos compostos, veja quanto já tem agora."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 14,
+                  "depois": "Na próxima rodada, quanto entra na linha dos juros compostos?",
+                  "leituras": [
+                    "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
+                    "Mais 2 ou Mais 4 ou Mais 8."
+                  ],
+                  "figura": "trilhasJuros",
+                  "consulta": "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Início", "1ª", "2ª"],
+                    "linhas": [["Simples", "2", "4", "6"], ["Compostos", "2", "4", "8"]],
+                    "pergunta": "Em qual rodada os totais ficaram diferentes?",
+                    "opcoes": ["Na 1ª", "Na 2ª"],
+                    "narracao": [
+                      "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total. Início. Simples, 2. Compostos, 2.",
+                      "1ª. Simples, 4. Compostos, 4.",
+                      "2ª. Simples, 6. Compostos, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
+                    ]
+                  },
+                  "respostas": ["Mais 2", "Mais 4", "Mais 8"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 14,
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "Olhe coluna por coluna. Em qual os números deixam de ser iguais?",
+                  "tente": "Na linha dos compostos, use o último total como ponto de partida.",
+                  "explanation": "Oito mais oito dá dezesseis. Nos juros compostos, o que entra depende do que já se juntou, como na bola de neve. Dobrar foi só a regra deste jogo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O juro e a taxa",
+      "objective": "Acompanhar um empréstimo com uma ficha de juro por rodada, separar o emprestado do acrescentado e conhecer a taxa como a regra do juro.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Juros simples e juros compostos",
+      "objective": "Comparar o juro simples, que soma sempre o mesmo, com o juro composto, que conta também o que já entrou.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare o juro simples com os juros compostos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

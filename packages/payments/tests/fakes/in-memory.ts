@@ -1,5 +1,6 @@
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import type { Consumer, ConsumerRepository } from '../../src/domain/ports/consumer-repository.port'
+import type { CourseCreditLookup } from '../../src/domain/ports/course-credit-lookup.port'
 import type {
   IdempotencyRecord,
   IdempotencyStore,
@@ -24,7 +25,9 @@ import type {
   ProviderNotificationEntry,
   ProviderSubscription,
   ProviderSubscriptionCharge,
+  ProviderSubscriptionConfiguration,
   ProviderSubscriptionStatus,
+  RefundObservation,
   RefundPixInput,
   RefundResult,
 } from '../../src/domain/ports/payment-gateway.port'
@@ -39,6 +42,7 @@ import type {
   WebhookDeliveryRepository,
 } from '../../src/domain/ports/webhook-delivery.port'
 import type { WebhookInbox } from '../../src/domain/ports/webhook-inbox.port'
+import type { SubscriptionBillingSource } from '../../src/domain/subscription/billing-origin'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import type { Money } from '../../src/domain/value-objects/money'
 import type { Logger } from '../../src/infrastructure/logging/logger'
@@ -87,6 +91,23 @@ export class InMemoryPaymentRepository implements PaymentRepository {
   async findById(id: string): Promise<PaymentAggregate | null> {
     const found = this.byId.get(id)
     return found ? PaymentAggregate.restore(found.toSnapshot()) : null
+  }
+
+  async findPendingRefundIds(
+    limit: number,
+    _olderThanMs: number,
+    afterId?: string,
+  ): Promise<string[]> {
+    return [...this.byId.values()]
+      .filter(
+        (payment) =>
+          payment.status === 'PAID' &&
+          ['EXECUTING', 'UNKNOWN', 'PENDING'].includes(payment.refundOperation?.state ?? ''),
+      )
+      .map((payment) => payment.id)
+      .filter((id) => !afterId || id > afterId)
+      .sort()
+      .slice(0, limit)
   }
 
   async findByIdempotencyKey(
@@ -210,7 +231,11 @@ export class InMemoryWebhookDeliveryRepository implements WebhookDeliveryReposit
 export class InMemoryIdempotencyStore implements IdempotencyStore {
   private readonly map = new Map<
     string,
-    IdempotencyRecord & { expiresAt: number; reservationId: string }
+    IdempotencyRecord & {
+      expiresAt: number
+      reservationId: string
+      executionPhase: 'unstarted' | 'started'
+    }
   >()
 
   /** Permite ao teste avançar o relógio lógico (ms) sem usar timers reais. */
@@ -224,6 +249,25 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
     return `${consumerId}\u0000${key}`
   }
 
+  async claimExecution(input: {
+    consumerId: string
+    key: string
+    requestHash: string
+    reservationId: string
+  }): Promise<boolean> {
+    const row = this.map.get(this.compositeKey(input.consumerId, input.key))
+    if (
+      row?.state !== 'IN_FLIGHT' ||
+      row.executionPhase !== 'unstarted' ||
+      row.expiresAt <= this.now() ||
+      row.reservationId !== input.reservationId ||
+      row.requestHash !== input.requestHash
+    )
+      return false
+    row.executionPhase = 'started'
+    return true
+  }
+
   async reserve(input: {
     consumerId: string
     key: string
@@ -234,10 +278,15 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
     const existing = this.map.get(ck)
 
     // Reserva presa e expirada → recicla (toma o lugar).
-    if (existing && existing.state === 'IN_FLIGHT' && existing.expiresAt <= this.now()) {
+    if (
+      existing &&
+      existing.state === 'IN_FLIGHT' &&
+      existing.executionPhase === 'unstarted' &&
+      existing.expiresAt <= this.now()
+    ) {
       this.map.delete(ck)
     } else if (existing) {
-      const { expiresAt: _e, reservationId: _r, ...record } = existing
+      const { expiresAt: _e, reservationId: _r, executionPhase: _p, ...record } = existing
       return { kind: 'existing', record: { ...record } }
     }
 
@@ -248,6 +297,7 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
       requestHash: input.requestHash,
       reservationId,
       state: 'IN_FLIGHT',
+      executionPhase: 'unstarted',
       responseStatus: null,
       responseBody: null,
       expiresAt: this.now() + input.inFlightTtlSeconds * 1000,
@@ -284,7 +334,12 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
 
   async cleanupExpired(): Promise<void> {
     for (const [ck, record] of this.map) {
-      if (record.expiresAt <= this.now()) this.map.delete(ck)
+      if (
+        record.state === 'IN_FLIGHT' &&
+        record.executionPhase === 'unstarted' &&
+        record.expiresAt <= this.now()
+      )
+        this.map.delete(ck)
     }
   }
 }
@@ -433,7 +488,9 @@ export class FakePixGateway implements PaymentGateway {
   async createPlan(input: CreatePlanInput): Promise<CreatePlanOutput> {
     this.planCreatedCount++
     // plan_id determinístico por (intervalo, repetições) → o registro reusa entre assinaturas.
-    return { planId: `plan-${input.intervalMonths}-${input.repeats ?? 'inf'}` }
+    const planId = `plan-${input.intervalMonths}-${input.repeats ?? 'inf'}`
+    this.planIntervals.set(planId, input.intervalMonths)
+    return { planId }
   }
 
   async createCardSubscription(
@@ -441,6 +498,8 @@ export class FakePixGateway implements PaymentGateway {
   ): Promise<CreateCardSubscriptionOutput> {
     if (this.failSubscriptionCreate) throw new Error('falha simulada na criação da assinatura')
     this.subscriptionCreatedCount++
+    this.subscriptionPlanIds.set(`sub-${input.subscriptionId.slice(0, 8)}`, input.planId)
+    this.recurringAmounts.set(`sub-${input.subscriptionId.slice(0, 8)}`, input.amount.amountInCents)
     const firstChargeId = this.firstChargeStatus
       ? (this.firstChargeId ?? `subcharge-${input.subscriptionId.slice(0, 8)}`)
       : undefined
@@ -455,7 +514,21 @@ export class FakePixGateway implements PaymentGateway {
   }
 
   async getSubscription(providerSubscriptionId: string): Promise<ProviderSubscription> {
+    const planId = this.subscriptionPlanIds.get(providerSubscriptionId)
+    const interval = planId ? this.planIntervals.get(planId) : undefined
     return {
+      configurationSource:
+        this.subscriptionConfigurations.get(providerSubscriptionId) ??
+        (planId && interval
+          ? {
+              providerSubscriptionId,
+              providerPlanId: planId,
+              intervalMonths: interval,
+              status: this.subscriptionStatus,
+              amountInCents: this.recurringAmounts.get(providerSubscriptionId),
+            }
+          : undefined),
+      billingSource: this.subscriptionBillingSources.get(providerSubscriptionId),
       amountInCents: this.recurringAmounts.get(providerSubscriptionId),
       providerSubscriptionId,
       status: this.subscriptionStatus,
@@ -465,7 +538,12 @@ export class FakePixGateway implements PaymentGateway {
   }
 
   subscriptionNextExecution?: string
+  /** Explicit factual fixture only. Tolerant history never guesses first identity/calendar. */
+  readonly subscriptionBillingSources = new Map<string, SubscriptionBillingSource>()
   readonly recurringAmounts = new Map<string, bigint>()
+  readonly planIntervals = new Map<string, number>()
+  readonly subscriptionPlanIds = new Map<string, string>()
+  readonly subscriptionConfigurations = new Map<string, ProviderSubscriptionConfiguration>()
   preparationCount = 0
   activationCount = 0
   failUpdateSubscriptionAmount = false
@@ -474,6 +552,7 @@ export class FakePixGateway implements PaymentGateway {
   ) {
     this.preparationCount++
     const providerSubscriptionId = `sub-${input.subscriptionId.slice(0, 8)}`
+    this.subscriptionPlanIds.set(providerSubscriptionId, input.planId)
     const firstChargeId = `subcharge-${input.subscriptionId.slice(0, 8)}`
     this.amountByCardChargeId.set(firstChargeId, input.amount.amountInCents)
     this.recurringAmounts.set(providerSubscriptionId, input.amount.amountInCents)
@@ -546,18 +625,47 @@ export class FakePixGateway implements PaymentGateway {
   /** Estornos solicitados (para asserts nos testes). */
   readonly refundedPix: Array<{ txid: string; amountInCents: bigint }> = []
   readonly refundedCard: Array<{ providerPaymentId: string; amountInCents: bigint }> = []
+  private readonly pixRefunds = new Map<string, RefundObservation>()
   /** Quando true, os estornos lançam (simula falha do provedor). */
   failRefund = false
 
   async refundPixCharge(input: RefundPixInput): Promise<RefundResult> {
     if (this.failRefund) throw new Error('falha simulada no estorno Pix')
     this.refundedPix.push({ txid: input.txid, amountInCents: input.amount.amountInCents })
-    return { providerRefundId: `dev-${input.txid.slice(0, 8)}`, status: 'EM_PROCESSAMENTO' }
+    const providerRefundId = input.refundId ?? input.txid
+    this.pixRefunds.set(`${input.txid}:${providerRefundId}`, {
+      providerRefundId,
+      status: 'DEVOLVIDO',
+      amountInCents: input.amount.amountInCents,
+    })
+    return { providerRefundId, status: 'EM_PROCESSAMENTO' }
+  }
+
+  /** O provedor recebeu a devolução mesmo com a resposta perdida (para a conciliação nos testes). */
+  observePixRefund(txid: string, observation: RefundObservation): void {
+    this.pixRefunds.set(`${txid}:${observation.providerRefundId}`, { ...observation })
+  }
+
+  async getPixRefund(txid: string, refundId: string): Promise<RefundObservation> {
+    const refund = this.pixRefunds.get(`${txid}:${refundId}`)
+    if (!refund) throw new Error('Devolução não encontrada no provedor fake')
+    return { ...refund }
+  }
+
+  async getCardRefund(providerPaymentId: string): Promise<RefundObservation> {
+    const charge = await this.getCardCharge(providerPaymentId)
+    return {
+      providerRefundId: charge.providerPaymentId,
+      status: charge.status,
+      amountInCents: charge.amountInCents,
+    }
   }
 
   async refundCardCharge(providerPaymentId: string, amount: Money): Promise<RefundResult> {
     if (this.failRefund) throw new Error('falha simulada no estorno de cartão')
     this.refundedCard.push({ providerPaymentId, amountInCents: amount.amountInCents })
+    this.amountByCardChargeId.set(providerPaymentId, amount.amountInCents)
+    this.cardStatus = 'REFUNDED'
     return { providerRefundId: providerPaymentId, status: 'PROCESSING' }
   }
 
@@ -786,5 +894,27 @@ export class InMemorySubscriptionPlanRegistry implements SubscriptionPlanRegistr
     if (existing) return existing // ON CONFLICT DO NOTHING → reusa o vencedor
     this.map.set(k, input.providerPlanId)
     return input.providerPlanId
+  }
+}
+
+/** Busca da reserva do crédito do curso sobre o repositório em memória (o real usa índices parciais). */
+export class InMemoryCourseCreditLookup implements CourseCreditLookup {
+  constructor(private readonly repo: InMemoryPaymentRepository) {}
+  async paymentIdByOperation(consumerId: string, operationId: string): Promise<string | null> {
+    for (const payment of this.repo.byId.values())
+      if (
+        payment.consumerId === consumerId &&
+        payment.courseCreditByOperation(consumerId, operationId)
+      )
+        return payment.id
+    return null
+  }
+  async paymentIdByClaim(consumerId: string, claimId: string): Promise<string | null> {
+    for (const payment of this.repo.byId.values())
+      if (payment.consumerId === consumerId && payment.courseCreditById(claimId)) return payment.id
+    return null
+  }
+  uniqueViolation(): null {
+    return null
   }
 }

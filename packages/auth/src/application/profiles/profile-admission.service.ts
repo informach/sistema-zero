@@ -5,6 +5,7 @@ import type {
   ProfileAdmissionRepository,
 } from '../../domain/ports/profile-admission-repository.port'
 import type { ProfileJourneyGateway } from '../../domain/ports/profile-journey-gateway.port'
+import type { FamilyAdmissionService } from './family-admission.service'
 
 const LEASE_MS = 30_000
 const MAX_JOBS_PER_CYCLE = 20
@@ -16,6 +17,7 @@ export class ProfileAdmissionService {
     private readonly journey: ProfileJourneyGateway,
     private readonly clock: () => Date,
     private readonly logger: Logger,
+    private readonly family?: Pick<FamilyAdmissionService, 'processNext'>,
   ) {}
 
   async tryProfile(profileId: string, accountUserId: string): Promise<void> {
@@ -39,9 +41,26 @@ export class ProfileAdmissionService {
     let processed = 0
     while (processed < MAX_JOBS_PER_CYCLE && shouldContinue()) {
       const now = this.clock()
+      if (
+        processed % 2 === 0 &&
+        this.family &&
+        (await this.family.processNext(now, new Date(now.getTime() + LEASE_MS)))
+      ) {
+        processed++
+        continue
+      }
       // Claim one at a time: a slow remote call cannot let a backlog of owned leases expire.
       const [job] = await this.admissions.claimPending(now, new Date(now.getTime() + LEASE_MS), 1)
-      if (!job) break
+      if (!job) {
+        if (
+          this.family &&
+          (await this.family.processNext(now, new Date(now.getTime() + LEASE_MS)))
+        ) {
+          processed++
+          continue
+        }
+        break
+      }
       await this.process(job)
       processed++
     }
@@ -50,13 +69,27 @@ export class ProfileAdmissionService {
 
   private async process(input: ProfileAdmissionJob): Promise<void> {
     const job = { ...input }
+    // Revisão do C3: a origem deste job não foi lida. Só ele espera; a fila segue.
+    if (job.originUnavailable) {
+      await this.reschedule(job, 'ORIGIN_UNAVAILABLE')
+      return
+    }
     try {
       const result = await this.journey.initialize({
         profileId: job.profileId,
         accountUserId: job.accountUserId,
+        ...(job.institution
+          ? { institution: job.institution }
+          : { authCreatedAtUTC6: job.authCreatedAtUTC6 }),
       })
       if (result === 'not_ready') {
         await this.reschedule(job, 'JOURNEY_NOT_READY')
+        return
+      }
+      // Revisão do C3: o Members recusou a rota da conta para um perfil de origem da escola. Nunca é
+      // sucesso: o job espera e o próximo claim relê a origem.
+      if (result === 'institutional_origin') {
+        await this.reschedule(job, 'INSTITUTIONAL_ROUTE_REQUIRED')
         return
       }
       await this.admissions.complete(job, this.clock())

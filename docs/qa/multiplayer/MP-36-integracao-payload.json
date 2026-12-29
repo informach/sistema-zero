@@ -1,0 +1,57 @@
+{
+  "scope": "local",
+  "bun": "1.3.11",
+  "linux": "oven/bun:1.3.11; readonly bind mount; --network none",
+  "windows": [
+    {
+      "name": "full",
+      "chars": 259049,
+      "gzip": 72704,
+      "sha256": "91cabe5b97b50a7883fcc8e95f2025e47c2ca218b1205e597327125002ef28ac"
+    },
+    {
+      "name": "no-scene",
+      "chars": 251924,
+      "gzip": 70805,
+      "sha256": "063bbcd64aa43c86100e4595b7edaf778d7a1c5521019db491a8ebf5d811bf4c"
+    },
+    {
+      "name": "no-kit-no-scene",
+      "chars": 218311,
+      "gzip": 61330,
+      "sha256": "d8ff61cdc86e982646fb832c55e88cd6730acf339b598c8a4c4a19b9a860748f"
+    },
+    {
+      "name": "no-kit",
+      "chars": 225436,
+      "gzip": 63225,
+      "sha256": "108abeb219308b5348fe3fb4689565649cfae8aee518da395c75dfb4ed915c2c"
+    }
+  ],
+  "linuxSamePayload": [
+    {
+      "name": "full",
+      "chars": 259049,
+      "gzip": 70076,
+      "sha256": "91cabe5b97b50a7883fcc8e95f2025e47c2ca218b1205e597327125002ef28ac"
+    },
+    {
+      "name": "no-scene",
+      "chars": 251924,
+      "gzip": 68256,
+      "sha256": "063bbcd64aa43c86100e4595b7edaf778d7a1c5521019db491a8ebf5d811bf4c"
+    },
+    {
+      "name": "no-kit-no-scene",
+      "chars": 218311,
+      "gzip": 59078,
+      "sha256": "d8ff61cdc86e982646fb832c55e88cd6730acf339b598c8a4c4a19b9a860748f"
+    },
+    {
+      "name": "no-kit",
+      "chars": 225436,
+      "gzip": 60889,
+      "sha256": "108abeb219308b5348fe3fb4689565649cfae8aee518da395c75dfb4ed915c2c"
+    }
+  ]
+}

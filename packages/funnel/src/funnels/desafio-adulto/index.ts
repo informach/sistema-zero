@@ -1,3 +1,4 @@
+import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
 // Funil adulto "Desafio do Primeiro Jogo" (`pro/desafio-primeiro-jogo`, 21/10/2026): a versão adulta
 // do mesmo curso (A Chave do Farol), com a mesma oferta do Kids (decisão da dona: mesmo preço,
 // mesmas condições). A /oferta escolhe o body próprio (DesafioAdultoBody, tema arcade)
@@ -43,9 +44,7 @@ export const DESAFIO_ADULTO: FunnelDef = {
   // do catálogo tiver outra política.
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'fixed',
-    accessDurationValue: 6,
-    accessDurationUnit: 'months',
+    ...STANDALONE_COURSE_ACCESS,
     guaranteeDays: 7,
   },
   steps: { quiz: true, resultado: true, upsell: false, downsell: false },

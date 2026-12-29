@@ -50,4 +50,13 @@ describe('LessonDraftStatus', () => {
     )
     expect(pilula({ state: { status: 'idle', message: null } })).toBe('')
   })
+
+  test('virada, lote V6: na pausa, o texto calmo da pausa, sem aviso nem botão', () => {
+    const markup = pilula({ state: { status: 'saving', message: null, migrating: true } })
+    expect(markup).toContain('data-state="migrating"')
+    expect(markup).toContain(KIDS_LESSON_COPY.rascunho.migrando)
+    expect(markup).not.toContain(KIDS_LESSON_COPY.rascunho.guardando)
+    expect(markup).not.toContain('role="status"')
+    expect(markup).not.toContain('<button')
+  })
 })

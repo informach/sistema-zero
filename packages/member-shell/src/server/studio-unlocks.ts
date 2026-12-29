@@ -1,42 +1,27 @@
-import type { AdultJourneyView } from '@sistemazero/core/journey'
+import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
+import { allCatalogExtensions, extensionsForBlocks } from '@sistemazero/studio/earned-extensions'
 import { isPythonCourseBlock } from '@sistemazero/studio/python-course-unlocks'
 import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
-import {
-  hasKidsCapability,
-  isKidsStaffPreview,
-  type KidsJourneyAccess,
-} from '../lib/kids-journey-access'
-import { isPrivilegedRole, type StudioTier } from '../lib/studio-tier'
+import { CENA_VIVA_EXTENSION_ID, cenaVivaModeForBand } from '../lib/cena-viva-band'
+import { hasTool } from '../lib/learner-tools'
+import type { StudioTier } from '../lib/studio-tier'
 
 /**
  * Deriva as EXTENSÕES a partir dos blocos conquistados.
  *
  * Regra da usuária: "se tiver blocos daquela extensão que eu tô liberando, automaticamente
  * vai estar liberando aquela extensão" — ou seja, ninguém declara extensão à mão; a lista
- * de blocos decide. O vínculo bloco→extensão vem do catálogo do próprio Studio
- * (`SERVER_BLOCK_CATALOG.extension`), então não há mapa duplicado para drifar aqui.
+ * de blocos decide. A regra mora no Estúdio (`@sistemazero/studio/earned-extensions`), a MESMA
+ * que o Members usa para recusar a sala do Multiplayer de quem ainda vai ganhar a extensão
+ * (prova da staging de 25/12/2026): não há mapa duplicado aqui.
  *
  * ⚠️ Este módulo vive em `server/` de propósito: ele importa o catálogo INTEIRO de blocos,
  * que é grande. O `lib/studio-tier.ts` é importado por componentes de CLIENTE (a checagem
  * de remix no Mural) e não pode arrastar isso para o bundle do navegador — por isso quem
  * resolve as extensões é a página (Server Component), que passa o resultado pronto.
  */
-const EXTENSION_BY_BLOCK = new Map(
-  SERVER_BLOCK_CATALOG.filter((entry) => entry.extension).map((entry) => [
-    entry.type,
-    entry.extension as string,
-  ]),
-)
-
-export function extensionsForBlocks(blocks: readonly string[]): string[] {
-  const extensions = new Set<string>()
-  for (const type of blocks) {
-    const extension = EXTENSION_BY_BLOCK.get(type)
-    if (extension) extensions.add(extension)
-  }
-  return [...extensions]
-}
+export { extensionsForBlocks }
 
 /** Os tipos que o catálogo do Studio conhece hoje. */
 const KNOWN_BLOCKS = new Set(SERVER_BLOCK_CATALOG.map((entry) => entry.type))
@@ -46,68 +31,57 @@ const KNOWN_BLOCKS = new Set(SERVER_BLOCK_CATALOG.map((entry) => entry.type))
  * O catálogo homologado e a autorização atual ainda decidem os ambientes disponíveis.
  */
 export function canShowPythonCreation(
-  role: string | undefined,
+  _role: string | undefined,
   blocks: readonly string[],
 ): boolean {
-  return isPrivilegedRole(role) || hasStudioLanguageAchievement('python', blocks)
+  return hasStudioLanguageAchievement('python', blocks)
 }
 
 /** JavaScript creation has the same language-specific requirement as Python. */
-export function canShowJavaScriptCreation(role: string | undefined, blocks: readonly string[]) {
-  return isPrivilegedRole(role) || hasStudioLanguageAchievement('javascript', blocks)
-}
-
-/** Modos adultos vêm da política adulta; a paleta vem dos cursos, sem usar rank Kids. */
-export function adultStudioTier(
-  journey: AdultJourneyView,
-  role: string | undefined,
-  blocks: readonly string[],
-): StudioTier {
-  const privileged = isPrivilegedRole(role)
-  const has = (capability: 'studio' | 'bridge' | 'pro') =>
-    privileged || journey.capabilities.includes(capability)
-  const palette = [...new Set(blocks.filter((type) => KNOWN_BLOCKS.has(type)))]
-  const hasPalette = privileged || palette.length > 0 || blocks.some(isPythonCourseBlock)
-  const bridge = has('bridge')
-  const pro = has('pro')
-  return {
-    freeStudio: has('studio'),
-    level: 'avancado-3d',
-    ...(privileged ? {} : { allowBlocks: palette }),
-    hasPalette,
-    allowedExtensions: privileged
-      ? [...new Set(EXTENSION_BY_BLOCK.values())]
-      : extensionsForBlocks(palette),
-    initialExtensions: [],
-    allowedModes: bridge ? ['blocks', 'bridge'] : ['blocks'],
-    allowLevelReveal: false,
-    bridge,
-    pro,
-    canCreateProProject: pro,
-    canPromoteToPro: pro,
-  }
+export function canShowJavaScriptCreation(_role: string | undefined, blocks: readonly string[]) {
+  return hasStudioLanguageAchievement('javascript', blocks)
 }
 
 /**
- * Kids modes come only from the persisted policy/earned view. Curriculum blocks remain the
- * complete learner palette; the maximum catalog level is geometry, not a rank-based grant.
- * Only an explicit own-account staff preview omits the palette restriction.
+ * Trilhas por faixa (T8): os modos do Estúdio vêm das ferramentas da faixa (`tools` do Members), do
+ * mesmo jeito para a criança e para o adulto. A paleta continua sendo a dos blocos conquistados nos
+ * cursos; o catálogo inteiro só com `catalog: 'all'` (a equipe, decidido pelo Members).
+ *
+ * Cena Viva (C7b-a): na faixa Faísca e na Explorador (a faixa efetiva), com a Cena Viva liberada
+ * pelos blocos dela (a regra de sempre: a lista de blocos decide a extensão), ela é a extensão
+ * inicial e o host abre o editor no jeito da faixa (`cenaViva`, ver `lib/cena-viva-band.ts`). Os
+ * modos do Estúdio não mudam aqui: o "só Blocos" da Faísca vale no editor de um projeto da Cena
+ * Viva (nada liberado é retirado dos outros projetos).
  */
-export function kidsStudioTier(view: KidsJourneyAccess, blocks: readonly string[]): StudioTier {
-  const preview = isKidsStaffPreview(view)
+export function studioTierFromTools(
+  tools: LearnerToolsView,
+  blocks: readonly string[],
+): StudioTier {
+  const privileged = tools.catalog === 'all'
   const palette = [...new Set(blocks.filter((type) => KNOWN_BLOCKS.has(type)))]
-  const studio = hasKidsCapability(view, 'studio')
-  const bridge = studio && hasKidsCapability(view, 'bridge')
-  const pro = studio && hasKidsCapability(view, 'pro')
+  const studio = hasTool(tools, 'studio')
+  const bridge = studio && hasTool(tools, 'bridge')
+  const pro = studio && hasTool(tools, 'pro')
+  const allowedExtensions = privileged ? allCatalogExtensions() : extensionsForBlocks(palette)
+  const cenaViva = allowedExtensions.includes(CENA_VIVA_EXTENSION_ID)
+    ? cenaVivaModeForBand(tools.band)
+    : null
+  const python = blocks.some(isPythonCourseBlock)
+  // Outros jogos além da Cena Viva: qualquer bloco que não seja dela (do núcleo ou de outra
+  // extensão), Python ou o catálogo inteiro da equipe.
+  const otherGames =
+    privileged ||
+    python ||
+    palette.some((type) => extensionsForBlocks([type])[0] !== CENA_VIVA_EXTENSION_ID)
   return {
     freeStudio: studio,
     level: 'avancado-3d',
-    ...(preview ? {} : { allowBlocks: palette }),
-    hasPalette: preview || palette.length > 0 || blocks.some(isPythonCourseBlock),
-    allowedExtensions: preview
-      ? [...new Set(EXTENSION_BY_BLOCK.values())]
-      : extensionsForBlocks(palette),
-    initialExtensions: [],
+    ...(privileged ? {} : { allowBlocks: palette }),
+    hasPalette: privileged || palette.length > 0 || python,
+    allowedExtensions,
+    presentationPolicy: { band: tools.band, catalog: tools.catalog },
+    initialExtensions: cenaViva ? [CENA_VIVA_EXTENSION_ID] : [],
+    ...(cenaViva ? { cenaViva, cenaVivaOtherGames: otherGames } : {}),
     allowedModes: bridge ? ['blocks', 'bridge'] : ['blocks'],
     allowLevelReveal: false,
     bridge,

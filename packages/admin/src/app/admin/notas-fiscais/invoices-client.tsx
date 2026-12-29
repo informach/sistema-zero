@@ -19,6 +19,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { PaymentsTabs } from '@/components/admin/section-tabs'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { type ApiError, apiGet } from '@/lib/api'
 import { formatCentsStr, formatDate } from '@/lib/format'
@@ -175,6 +176,7 @@ export function InvoicesClient({ currentRole }: { currentRole: string }) {
           </Button>
         }
       />
+      <PaymentsTabs />
       {canWrite ? null : <ReadOnlyNotice />}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

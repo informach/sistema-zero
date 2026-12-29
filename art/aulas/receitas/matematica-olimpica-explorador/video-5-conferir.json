@@ -1,0 +1,466 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 209,
+      "y": 136,
+      "escala": 1.13
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1684,
+      "y": 183,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "aberta",
+      "x": 720,
+      "y": 218,
+      "escala": 2,
+      "ate": "O Dedé mediu"
+    },
+    {
+      "arte": "clube-detetive-ponta-palmo",
+      "id": "polegar",
+      "x": 702,
+      "y": 400,
+      "escala": 1,
+      "de": "ponta do dedão",
+      "ate": "O Dedé mediu"
+    },
+    {
+      "arte": "clube-detetive-ponta-palmo",
+      "id": "mindinho",
+      "x": 1178,
+      "y": 400,
+      "escala": 1,
+      "de": "ponta do mindinho",
+      "ate": "O Dedé mediu"
+    },
+    {
+      "arte": "clube-detetive-medir-palmo",
+      "id": "distancia",
+      "x": 724,
+      "y": 686,
+      "escala": 1,
+      "de": "temos um palmo",
+      "ate": "O Dedé mediu"
+    },
+    {
+      "arte": "clube-detetive-tampo",
+      "id": "mesa",
+      "x": 410,
+      "y": 246,
+      "escala": 1,
+      "de": "O Dedé mediu"
+    },
+    {
+      "arte": "clube-detetive-guia-palmos",
+      "id": "margem-0",
+      "x": 475,
+      "y": 253,
+      "escala": 1,
+      "de": "O Dedé mediu"
+    },
+    {
+      "arte": "clube-detetive-guia-palmos",
+      "id": "margem-1",
+      "x": 1435,
+      "y": 253,
+      "escala": 1,
+      "de": "O Dedé mediu"
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-6-0",
+      "x": 482.0,
+      "y": 269,
+      "escala": 0.6666666666666666,
+      "de": {
+        "fala": "O Dedé mediu",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-6-1",
+      "x": 642.0,
+      "y": 269,
+      "escala": 0.6666666666666666,
+      "de": {
+        "fala": "O Dedé mediu",
+        "offset": 0.69,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-6-2",
+      "x": 802.0,
+      "y": 269,
+      "escala": 0.6666666666666666,
+      "de": {
+        "fala": "O Dedé mediu",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-6-3",
+      "x": 962.0,
+      "y": 269,
+      "escala": 0.6666666666666666,
+      "de": {
+        "fala": "O Dedé mediu",
+        "offset": 1.4100000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-6-4",
+      "x": 1122.0,
+      "y": 269,
+      "escala": 0.6666666666666666,
+      "de": {
+        "fala": "O Dedé mediu",
+        "offset": 1.77,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-6-5",
+      "x": 1282.0,
+      "y": 269,
+      "escala": 0.6666666666666666,
+      "de": {
+        "fala": "O Dedé mediu",
+        "offset": 2.13,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-6",
+      "id": "quantos-6",
+      "x": 917,
+      "y": 166,
+      "escala": 0.74,
+      "de": "seis palmos",
+      "ate": "Abra a mão como"
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-4-0",
+      "x": 482.0,
+      "y": 445,
+      "escala": 1.0,
+      "de": {
+        "fala": "Eu medi a mesma",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-4-1",
+      "x": 722.0,
+      "y": 445,
+      "escala": 1.0,
+      "de": {
+        "fala": "Eu medi a mesma",
+        "offset": 0.69,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-4-2",
+      "x": 962.0,
+      "y": 445,
+      "escala": 1.0,
+      "de": {
+        "fala": "Eu medi a mesma",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "palmo-4-3",
+      "x": 1202.0,
+      "y": 445,
+      "escala": 1.0,
+      "de": {
+        "fala": "Eu medi a mesma",
+        "offset": 1.4100000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Abra a mão como",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "quantos-4",
+      "x": 917,
+      "y": 752,
+      "escala": 0.74,
+      "de": "contei quatro",
+      "ate": "Abra a mão como"
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "acompanhe-0",
+      "x": 481,
+      "y": 269,
+      "escala": 2,
+      "de": {
+        "fala": "com ele",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tira-palmo",
+      "id": "passo-0",
+      "x": 481,
+      "y": 733,
+      "escala": 1,
+      "de": {
+        "fala": "com ele",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-mao-palmo",
+      "id": "acompanhe-1",
+      "x": 961,
+      "y": 269,
+      "escala": 2,
+      "de": {
+        "fala": "com ele",
+        "offset": 1.69,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tira-palmo",
+      "id": "passo-1",
+      "x": 961,
+      "y": 733,
+      "escala": 1,
+      "de": {
+        "fala": "com ele",
+        "offset": 1.69,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-ponta-palmo",
+      "id": "encostar",
+      "x": 942,
+      "y": 450,
+      "escala": 1,
+      "de": {
+        "fala": "O segundo palmo",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["primeiro terminou"]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mesa",
+      "plano": "detalhe",
+      "zoom": 1.27,
+      "centroX": 963,
+      "centroY": 501,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A mesa é a mesma",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Quando a unidade",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": 0.23,
+      "pose": "mao-pare",
+      "segundos": 4.17
+    },
+    {
+      "ator": "helena",
+      "em": 0.15,
+      "pose": "mao-pare",
+      "segundos": 2.1
+    },
+    {
+      "ator": "helena",
+      "em": "Eu medi a mesma",
+      "pose": "apresentar",
+      "segundos": 2.07,
+      "alvo": "mesa"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "a mesa ficou",
+      "pose": "cara-curiosa",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": "A mesa cresceu",
+      "pose": "escuta",
+      "segundos": 3.84,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "A mesa cresceu",
+      "pose": "pensar",
+      "segundos": 3.66,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Quando a unidade",
+      "pose": "apresentar",
+      "segundos": 2.83,
+      "alvo": "mesa"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Abra a mão como",
+      "pose": "mao-pare",
+      "segundos": 7.57,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Abra a mão como",
+      "pose": "mao-pare",
+      "segundos": 3.61,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Abrir a mão e localizar as duas pontas.",
+      "ilustracao": "aberta"
+    },
+    {
+      "acao": "A mesma mesa medida em seis palmos do Dedé e quatro da Helena.",
+      "ilustracao": "mesa"
+    },
+    {
+      "acao": "Dedé abre a mão e as duas medidas aparecem em sequência.",
+      "ilustracao": "acompanhe-0"
+    },
+    {
+      "acao": "O segundo palmo começa onde o primeiro terminou.",
+      "ilustracao": "encostar"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "A mesa ficou maior quando eu medi!",
+      "tomada": "fala-dede-exp-mat-5",
+      "retiming": [
+        [0, 0],
+        [0.06, 0.02],
+        [0.11, 0.13],
+        [0.2, 0.17],
+        [0.46, 0.49],
+        [0.74, 0.83],
+        [1.13, 0.87],
+        [1.29, 1.35],
+        [1.54, 1.57],
+        [1.63, 1.67],
+        [2.01, 2.14],
+        [2.48, 2.48]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "588cb2980e0fb3b38225c190ad3d78cd621ad0e1b9f7589dae8493550c9d5369",
+    "tempos": [
+      [12, 12],
+      [12.53, 12.51],
+      [14.51, 14.72],
+      [14.54, 15.05],
+      [15.26, 15.26],
+      [27.91, 27.92],
+      [28.62, 27.96],
+      [28.87, 28.21],
+      [29.02, 28.77],
+      [29.06, 28.9],
+      [29.4, 29.41],
+      [30.1, 30.1]
+    ]
+  }
+}

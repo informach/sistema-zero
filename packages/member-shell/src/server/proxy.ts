@@ -24,10 +24,28 @@ export interface MemberProxyConfig {
   /** A raiz `/` exige sessão? (home dos apps de aluno é a própria raiz). */
   isRootProtected: boolean
   /**
+   * Fora do Kids, a página protegida sem sessão vai para `/login` levando o destino INTERNO em
+   * `next` (o mesmo `loginRedirect` do Kids). O Escola usa true. O Família filtra o destino antes de montar a URL.
+   * Quem consome o `next` confere de novo se ele é um caminho do próprio app.
+   */
+  loginNext?: boolean | ((destination: string) => string | null)
+  /**
    * Caminhos PÚBLICOS dentro de um prefixo protegido (ex.: `/ajuda/entrar`, a ajuda de quem não
    * consegue entrar, debaixo do `/ajuda` logado do adulto). Vale o caminho exato e as subrotas.
    */
   publicPaths?: string[]
+  /**
+   * Caminhos públicos EXATOS dentro de um prefixo protegido, sem as subrotas (ex.: `/sala`, a
+   * página do convite que abre sem login, enquanto `/sala/<id>` continua exigindo a sessão).
+   */
+  publicExactPaths?: string[]
+  /**
+   * Caminhos da área logada que voltam depois do login: sem sessão, o proxy leva a
+   * `/login?next=<caminho e consulta>` em vez do `/login` puro (ex.: `/conta/assinar`, a entrada
+   * das portas do funil no Família). Quem lê o `next` confere de novo (lista fechada no app).
+   * Vale o caminho exato e as subrotas; só fora do Kids.
+   */
+  loginReturnPaths?: string[]
   /**
    * Gate de PERFIL (estilo Netflix — só o kids usa). Quando setado (ex.: `/perfis`),
    * uma sessão da CONTA (sem a claim `pfl`) acessando a área de aprender é
@@ -76,9 +94,9 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       )
     }
 
-    const isPublic = (cfg.publicPaths ?? []).some(
-      (p) => pathname === p || pathname.startsWith(`${p}/`),
-    )
+    const isPublic =
+      (cfg.publicPaths ?? []).some((p) => pathname === p || pathname.startsWith(`${p}/`)) ||
+      (cfg.publicExactPaths ?? []).includes(pathname)
     const isProtected =
       !isPublic &&
       ((cfg.isRootProtected && pathname === '/') ||
@@ -159,10 +177,15 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       const kids = parseKidsSessionClaim(payload.kids)
       // Também protege handlers S2S/HMAC, que não passam pelo fetch autenticado do Gateway.
       // As entradas públicas e transições conferem seus próprios contratos no handler.
+      // Lote K: `/api/escola/*` é do tablet da escola, com a sessão do crachá e a prova próprias
+      // (cookies fora da sessão do Kids); a prova da sessão do Kids não vale lá.
       if (
         kids &&
         !pathname.startsWith('/api/auth/') &&
         !pathname.startsWith('/api/study/') &&
+        !pathname.startsWith('/api/escola/') &&
+        // MP-46: o convidado usa o cookie próprio, nunca a sessão do app que estiver no navegador.
+        !pathname.startsWith('/api/convidado/') &&
         !kidsBffRouteSkipsSessionProof(pathname, req.method)
       ) {
         const expected = req.headers.get('x-sz-session')
@@ -187,12 +210,14 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       const claims = validAccess ? decodeJwt(validAccess) : null
       const kids = parseKidsSessionClaim(claims?.kids)
       parentArea = isParentArea(pathname)
-      // ⚠️ Sessão antiga SEM contexto Kids (inclusive a de um responsável) vai para a
-      // ESCOLHA "Quem vai entrar?": mandá-la ao código da criança prendia o adulto ali.
+      // A entrada do Kids mostra os perfis ou o código e oferece o link para o Família.
       if (!kids && !claims?.act) return copyResponseCookies(response, loginRedirect(req, '/login'))
-      if (kids && parentArea && kids.kind !== 'parent')
+      // A área dos pais saiu do Kids (os endereços antigos levam ao Família): a sessão da criança
+      // passa pela entrada do responsável, que encaminha ao login do Família.
+      if (kids && parentArea)
         return copyResponseCookies(response, loginRedirect(req, '/login/responsavel'))
-      if (kids && !parentArea && kids.kind !== 'student') {
+      // O suporte na área da criança (`kids.support`, só leitura) vê as mesmas páginas da criança.
+      if (kids && !parentArea && kids.kind !== 'student' && kids.kind !== 'support') {
         const url = req.nextUrl.clone()
         url.pathname = '/pais'
         url.search = ''
@@ -248,8 +273,17 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
    * estudo para a do aluno, as duas com o `next` interno preservado.
    */
   async function redirectWithoutSession(req: NextRequest): Promise<NextResponse> {
-    if (!cfg.kidsAccess) return redirectToLogin(req)
     const { pathname } = req.nextUrl
+    if (!cfg.kidsAccess) {
+      if (typeof cfg.loginNext === 'function') {
+        const next = cfg.loginNext(pathname + req.nextUrl.search)
+        return loginRedirect(req, '/login', next)
+      }
+      return cfg.loginNext ||
+        cfg.loginReturnPaths?.some((path) => pathname === path || pathname.startsWith(`${path}/`))
+        ? loginRedirect(req, '/login')
+        : loginRedirect(req, '/login', null)
+    }
     if (pathname === '/') {
       const device = req.cookies.get(studyDeviceCookieOf(accessCookie))?.value
       const student = await hasLiveStudyDevice(device, forwardHeadersFrom(req))
@@ -329,26 +363,24 @@ function isAccessExpired(token: string | undefined): boolean {
   }
 }
 
-function redirectToLogin(req: NextRequest): NextResponse {
-  const url = req.nextUrl.clone()
-  url.pathname = '/login'
-  return NextResponse.redirect(url)
-}
-
 function isParentArea(pathname: string): boolean {
   return /^\/(pais|responsavel)(\/|$)/.test(pathname)
 }
 
 /**
- * Redireciona a uma entrada do Kids levando o destino INTERNO em `next` (também na área dos
- * pais, que antes perdia o destino). Quem consome o `next` confere de novo o público dele.
+ * Redireciona a uma entrada do Kids (ou ao `/login` de um app com `loginNext`) levando o destino
+ * INTERNO em `next` (também na área dos pais, que antes perdia o destino). Quem consome o `next`
+ * confere de novo o público dele.
  */
-function loginRedirect(req: NextRequest, target: string): NextResponse {
+function loginRedirect(
+  req: NextRequest,
+  target: string,
+  next: string | null = req.nextUrl.pathname + req.nextUrl.search,
+): NextResponse {
   const url = req.nextUrl.clone()
-  const next = `${url.pathname}${url.search}`
   url.pathname = target
   url.search = ''
-  if (next !== '/' && next !== target) url.searchParams.set('next', next)
+  if (next && next !== '/' && next !== target) url.searchParams.set('next', next)
   return NextResponse.redirect(url)
 }
 

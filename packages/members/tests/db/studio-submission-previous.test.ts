@@ -44,6 +44,7 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     // mínimos das outras suítes (regra da pasta).
     await conn.sql.unsafe(`create table if not exists members.studio_submissions (
       user_id uuid not null,
+      subject_kind text,
       account_id uuid,
       id uuid,
       block_id uuid,
@@ -65,6 +66,8 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     )`)
     for (const col of [
       'id uuid',
+      // Jornada única (0241): o dono qualificado entra no insert e na chave.
+      'subject_kind text',
       'block_id uuid',
       'lesson_id uuid',
       'course_id uuid',
@@ -87,14 +90,22 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
         `alter table members.studio_submissions add column if not exists ${col}`,
       )
     }
-    // O ON CONFLICT do upsert mira a chave única real (user_id, block_id).
+    // A chave única real desde o contrato (J2b-2, 0255): o tipo do sujeito com o usuário e o bloco.
+    // Num banco compartilhado montado antes, as chaves antigas saem.
+    await conn.sql.unsafe('drop index if exists members.studio_submissions_user_block_uq')
+    await conn.sql.unsafe('drop index if exists members.studio_submissions_subject_key_uq')
     await conn.sql.unsafe(
-      'create unique index if not exists studio_submissions_user_block_uq on members.studio_submissions (user_id, block_id)',
+      'create unique index if not exists studio_submissions_user_subject_block_uq on members.studio_submissions (user_id, subject_kind, block_id)',
     )
     await conn.sql.unsafe(
       'create table if not exists members.courses (id uuid primary key, slug text, title text, audience text)',
     )
-    for (const col of ['slug text', 'title text', "audience text not null default 'kids'"]) {
+    for (const col of [
+      'slug text',
+      'title text',
+      "audience text not null default 'kids'",
+      "learner text not null default 'child'",
+    ]) {
       await conn.sql.unsafe(`alter table members.courses add column if not exists ${col}`)
     }
     // O `answeredSql` junta teacher_threads/messages — no banco COMPARTILHADO do
@@ -104,7 +115,8 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     await conn.sql.unsafe(
       'create table if not exists members.teacher_threads (id uuid primary key, user_id uuid not null, context_type text, context_ref text)',
     )
-    for (const col of ['user_id uuid', 'context_type text', 'context_ref text']) {
+    // Jornada única (J2b-2b): a conversa do mesmo sujeito é achada também pelo público.
+    for (const col of ['user_id uuid', 'context_type text', 'context_ref text', 'audience text']) {
       await conn.sql.unsafe(`alter table members.teacher_threads add column if not exists ${col}`)
     }
     await conn.sql.unsafe(
@@ -116,11 +128,12 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     // Lacuna "o envio da aula" (22/11/2026): cada envio grava uma evidência imutável. Regra da
     // pasta: create da forma real + alter de cada coluna usada (outra suíte pode ter criado antes).
     await conn.sql.unsafe(`create table if not exists members.lesson_evidence (
-      id uuid primary key, user_id uuid not null, account_id uuid, lesson_id uuid not null,
+      id uuid primary key, user_id uuid not null, subject_kind text, account_id uuid, lesson_id uuid not null,
       block_id uuid, section_id uuid, kind text not null, revision text not null,
       payload jsonb not null, created_at timestamptz not null
     )`)
     for (const col of [
+      'subject_kind text',
       'account_id uuid',
       'block_id uuid',
       'section_id uuid',
@@ -149,6 +162,7 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
   const entrega = (blockId: string, project: unknown, submittedAt: Date, extra = {}) => ({
     id: randomUUID(),
     userId: aluno,
+    subjectKind: 'learner_profile' as const,
     accountId: aluno,
     blockId,
     lessonId: randomUUID(),
@@ -314,6 +328,7 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     const linha = (userId: string, blockId: string, lessonId: string, cid = courseId) => ({
       id: randomUUID(),
       userId,
+      subjectKind: 'learner_profile' as const,
       accountId: userId,
       blockId,
       lessonId,

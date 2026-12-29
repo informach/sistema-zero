@@ -1,30 +1,14 @@
-import { LiveCatalog } from '@sistemazero/member-shell/components/live/live-catalog'
-import { CalendarDays, Users } from 'lucide-react'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsEmptyState } from '@/components/kids/kids-empty-state'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
+import { Oficinas } from '@/components/kids/oficinas/oficinas'
+import { getSession } from '@/server/session'
 
-export default function WorkshopsPage() {
+/** As oficinas ao vivo da criança. Do Inventor em diante estão no menu; antes, o Início leva aqui. */
+export default async function OficinasPage() {
+  const session = await getSession().catch(() => null)
   return (
-    <KidsBand tone="creme">
-      <KidsPageHeader
-        eyebrow="Ao vivo"
-        eyebrowIcon={Users}
-        title="Oficinas ao vivo"
-        subtitle="Crie junto com uma turma pequena, cada um no seu projeto."
-      />
-      <div className="mt-8">
-        <LiveCatalog
-          empty={
-            <KidsEmptyState
-              icon={CalendarDays}
-              titleAs="h2"
-              title="Sua próxima oficina vai aparecer aqui"
-              description="Quando um adulto da sua casa reservar uma vaga para você, os encontros aparecem nesta página."
-            />
-          }
-        />
-      </div>
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+      <Oficinas viewerId={session?.id ?? null} numeros={<NumerosDaPagina />} />
     </KidsBand>
   )
 }

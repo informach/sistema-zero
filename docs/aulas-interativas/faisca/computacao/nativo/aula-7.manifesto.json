@@ -1,0 +1,127 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-7",
+  "title": "O botão e a mudança",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um quarto iluminado\n\nRelacionar controle, aparelho e efeito visível.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O ventilador do Dedé\n\nRelacionar controle, aparelho e efeito visível.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A mão aperta o interruptor, e a mudança aparece na lâmpada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Acenda a luz no botão de ligar.",
+                "hints": ["Procure a bolinha com um risquinho.", "Tente o mesmo botão outra vez."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "luz",
+                  "historia": "Já é noite. Está escuro no quarto da Debinha. “Cadê o meu ursinho?” A Debinha quer acender a luz. Na parede tem um botão. Ele se chama interruptor. Olha o que acontece quando ela aperta. A lâmpada acendeu e o quarto ficou claro! Você consegue ver onde está o ursinho? Ali, em cima da cama! Agora a Debinha consegue ver o ursinho e dar um abraço nele. Reparou? Ela apertou o botão aqui embaixo, e a lâmpada acendeu lá em cima. Vamos brincar com outra lâmpada? Imagine que esse botão está aí na sua frente. Aperte o botão no ar com o dedo. Acendeu! E se a gente apertar o mesmo botão de novo, o que vai acontecer? Vamos ver? Apagou! O mesmo botão serve para acender e apagar a luz.",
+                  "titulo": "Um quarto iluminado",
+                  "depois": "Acendeu! Agora apague a luz."
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "luz",
+                  "planos": [[0, 0]],
+                  "ajuste": "A lua só enfeita o quarto. Procure o botão de ligar.",
+                  "tente": "A luz ainda está acesa. Toque de novo no botão de ligar.",
+                  "explanation": "Um toque acendeu. O próximo apagou."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O botão de ligar fez o ventilador girar. O sinal de mais deixou o vento mais forte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue o ventilador.",
+                "hints": ["Veja a bolinha com um risquinho.", "O sinal de mais aumenta o vento."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "vento",
+                  "historia": "No quarto da Debinha, um toque acendeu a luz. E outro toque no mesmo interruptor apagou! Olha só este botão. A bolinha com um risquinho é o desenho de ligar e desligar. Ele aparece na luz do quarto e também no ventilador do Dedé. Está calor, mas a fitinha nem se mexe. O ventilador está parado. Tem dois botões. Um tem o sinal de mais. O outro tem o desenho de ligar. Aponte no ar qual deles faz o ventilador começar a girar. O Dedé apertou o de ligar. As hélices giram e a fitinha balança de leve. “E se eu quiser mais vento?” Qual botão pode ajudar o Dedé agora? Ele tocou no sinal de mais! Olha a fitinha lá no alto! O vento ficou mais forte. Agora é a sua vez! Acenda e apague a luz da Debinha. Depois, ligue o ventilador do Dedé e aumente o vento.",
+                  "titulo": "O ventilador do Dedé",
+                  "depois": "Já está girando. Agora aumente o vento."
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "vento",
+                  "planos": [[1, 0]],
+                  "ajuste": "Primeiro ligue. O sinal de mais só funciona depois.",
+                  "tente": "O ventilador já está ligado. Procure o sinal de mais.",
+                  "explanation": "Você ligou e depois aumentou o vento!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um quarto iluminado",
+      "objective": "Relacionar controle, aparelho e efeito visível.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O ventilador do Dedé",
+      "objective": "Relacionar controle, aparelho e efeito visível.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacionar controle, aparelho e efeito visível.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

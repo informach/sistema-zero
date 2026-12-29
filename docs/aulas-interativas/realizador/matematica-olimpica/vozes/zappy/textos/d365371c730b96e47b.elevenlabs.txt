@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um círculo tem centro em (0, 0) e raio 10. O ponto (6, y) está na borda, com y positivo. Quanto vale y?

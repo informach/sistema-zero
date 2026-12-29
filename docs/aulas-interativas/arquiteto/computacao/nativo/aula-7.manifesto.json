@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-7",
+  "title": "O mapa está no ar?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A viagem do pedido\n\nTraçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Qual cópia abrir?\n\nTraçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A internet é uma rede de redes: o pedido sai do aparelho, passa pela rede local, pelo provedor e por outras redes até o servidor, e a resposta volta, nem sempre pelo mesmo caminho, como o vídeo que o Dedé abriu em casa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o caminho do pedido até o serviço.",
+                "hints": [
+                  "Quem começa o pedido? E onde ele precisa chegar?",
+                  "Depois do teste, olhe onde a ligação caiu. A rede do pavilhão alcança o serviço sozinha?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "rede",
+                  "historia": "O Dedé abriu um vídeo no celular. “Então o vídeo está guardado aqui dentro, né?” Parece, Zappy, mas ele mora num computador de uma empresa, bem longe, chamado servidor. O pedido sai do celular, passa pelo roteador do wi-fi de casa, que é a rede local, chega ao provedor, a empresa que leva a internet até a casa, e atravessa outras redes até o servidor. A internet é isso: muitas redes ligadas umas às outras, uma rede de redes. A resposta faz o caminho de volta, nem sempre pelas mesmas ligações. Depois de sair do celular, por onde o pedido passa primeiro? Aponte. Pelo roteador de casa. Se uma ligação entre duas redes do meio cair, por que às vezes o vídeo continua e às vezes trava? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de um pedido na feira.",
+                  "titulo": "A viagem do pedido",
+                  "quadro": "Celular • quem pede o mapa. Rede da feira • o wi-fi do pavilhão. Provedor • a empresa de internet. Serviço • onde o mapa fica.",
+                  "grupos": [
+                    {
+                      "nome": "Posição 1",
+                      "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
+                    },
+                    {
+                      "nome": "Posição 2",
+                      "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
+                    },
+                    {
+                      "nome": "Posição 3",
+                      "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
+                    },
+                    {
+                      "nome": "Posição 4",
+                      "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 2, 3]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "rede",
+                  "planos": [[2, 3, 0, 1]],
+                  "ajuste": "O serviço responde a um pedido iniciado no celular.",
+                  "tente": "O pedido começa no lugar certo. Agora olhe onde a ligação caiu: a rede do pavilhão alcança o serviço sozinha?",
+                  "explanation": "O celular pediu o mapa através de redes conectadas. A resposta pode seguir outro caminho."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A cópia local abre sem rede, mas pode estar velha; a réplica fica em outro servidor e só chega por uma ligação que funcione, como o horário do ônibus da Debinha: o print era de ontem, e o de hoje veio pelos dados móveis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mostre a mudança de hoje apesar da falha.",
+                "hints": [
+                  "Qual cópia tem a sala que mudou hoje?",
+                  "Ter uma cópia não basta. Por onde o pedido chega até ela?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "replica",
+                  "historia": "A Debinha guarda um print com o horário do ônibus, porque print abre até sem internet. “Com o print, eu nunca perco o ônibus.” Só que hoje a empresa mudou o horário, e o print é de ontem. Na saída da escola, o wi-fi caiu. Ela tem duas cópias do horário. A do celular, a cópia local, abre na hora, mas pode estar velha. A do aplicativo da empresa fica em outro servidor, uma réplica atualizada, e só chega pela rede. O caminho do wi-fi caiu; o dos dados móveis, não. O print abre sem internet? Responda com o polegar. Abre, só que com o horário de ontem. Antes de confiar numa cópia, o que você confere nela? E o que precisa estar funcionando para chegar à de hoje? Agora é a sua vez: monte o caminho do pedido do mapa e, depois, mostre a mudança de hoje mesmo com uma conexão fora do ar.",
+                  "titulo": "Qual cópia abrir?",
+                  "quadro": "Direta • fora do ar. Via alternativa • ativa. Cópia local • ontem. Réplica • hoje.",
+                  "grupos": [
+                    {
+                      "nome": "Usar",
+                      "opcoes": ["Cópia local", "Réplica remota"]
+                    },
+                    {
+                      "nome": "Conexão",
+                      "opcoes": ["Direta", "Alternativa"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "replica",
+                  "planos": [[1, 1]],
+                  "ajuste": "A cópia local abre sem rede, mas é anterior à mudança.",
+                  "tente": "A réplica tem a mudança de hoje. Agora: por qual conexão o pedido chega até ela?",
+                  "explanation": "A réplica atual chegou pela rede alternativa. Sem rede, restaria o mapa anterior, com aviso de data."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A viagem do pedido",
+      "objective": "Traçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Qual cópia abrir?",
+      "objective": "Traçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Traçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

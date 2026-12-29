@@ -1,0 +1,1387 @@
+[
+  {
+    "id": "padroes-iniciais-1",
+    "version": 1,
+    "title": "O que vem depois?",
+    "skillId": "padroes-iniciais",
+    "objective": "Continuar sequências que se repetem e sequências que crescem sempre do mesmo jeito.",
+    "introduction": "Um padrão é uma regra que se repete. Em alguns, um pedaço volta sempre igual: bola, estrela, bola, estrela. Em outros, cada número cresce a mesma quantidade: 3, 6, 9, 12.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "padroes-iniciais-1-1",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "A sequência é 4, 7, 10, 13, ... Qual é o próximo número?",
+        "explanation": "Cada número é 3 a mais que o anterior: 13 + 3 = 16.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um padrão é uma regra que se repete.",
+          "Veja como se resolve. Cada número é 3 a mais que o anterior: 13 + 3 = 16."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "Somou 1; o salto da sequência é 3."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-1-2",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "Um colar segue o padrão: azul, azul, vermelha, azul, azul, vermelha... Qual é a cor da 7ª conta?",
+        "explanation": "O pedaço que se repete tem 3 contas. A 7ª começa um pedaço novo, igual à 1ª: azul.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um padrão é uma regra que se repete.",
+          "Veja como se resolve. O pedaço que se repete tem 3 contas. A 7ª começa um pedaço novo, igual à 1ª: azul."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Azul", "Vermelha", "Não dá para saber"],
+        "answer": "Azul",
+        "misconceptions": {
+          "Vermelha": "Vermelha aparece nas posições 3, 6, 9; a 7ª não é uma delas. O pedaço que se repete tem 3 contas. A 7ª começa um pedaço novo, igual à 1ª: azul.",
+          "Não dá para saber": "Dá para saber: o padrão se repete de 3 em 3. O pedaço que se repete tem 3 contas. A 7ª começa um pedaço novo, igual à 1ª: azul."
+        }
+      },
+      {
+        "id": "padroes-iniciais-1-3",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "A sequência é 50, 45, 40, 35, ... Qual é o próximo número?",
+        "explanation": "Cada número é 5 a menos que o anterior: 35 − 5 = 30.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um padrão é uma regra que se repete.",
+          "Veja como se resolve. Cada número é 5 a menos que o anterior: 35 − 5 = 30."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 40,
+            "feedback": "40 já apareceu; a sequência está diminuindo."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-1-4",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "Uma sequência de figuras é: triângulo, quadrado, círculo, triângulo, quadrado, círculo... Qual figura fica na 9ª posição?",
+        "explanation": "As posições 3, 6 e 9 são círculos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um padrão é uma regra que se repete.",
+          "Veja como se resolve. As posições 3, 6 e 9 são círculos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Triângulo", "Quadrado", "Círculo"],
+        "answer": "Círculo",
+        "misconceptions": {
+          "Triângulo": "Triângulo fica nas posições 1, 4, 7, 10. As posições 3, 6 e 9 são círculos.",
+          "Quadrado": "Quadrado fica nas posições 2, 5, 8. As posições 3, 6 e 9 são círculos."
+        }
+      },
+      {
+        "id": "padroes-iniciais-1-5",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "A sequência é 1, 2, 4, 8, ... Qual é o próximo número?",
+        "explanation": "Cada número é o dobro do anterior: 8 × 2 = 16.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um padrão é uma regra que se repete.",
+          "Veja como se resolve. Cada número é o dobro do anterior: 8 × 2 = 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Somou 4; a regra é dobrar, e o salto cresce."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-1-6",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "Na sequência 2, 5, 8, 11, ..., qual é a regra?",
+        "explanation": "5 − 2 = 3, 8 − 5 = 3, 11 − 8 = 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um padrão é uma regra que se repete.",
+          "Veja como se resolve. 5 − 2 = 3, 8 − 5 = 3, 11 − 8 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Dobrar a cada passo", "Somar 3 a cada passo", "Somar 2 a cada passo"],
+        "answer": "Somar 3 a cada passo",
+        "misconceptions": {
+          "Somar 2 a cada passo": "Somar 2 daria 2, 4, 6, 8. 5 − 2 = 3, 8 − 5 = 3, 11 − 8 = 3.",
+          "Dobrar a cada passo": "Dobrar daria 2, 4, 8, 16. 5 − 2 = 3, 8 − 5 = 3, 11 − 8 = 3."
+        }
+      },
+      {
+        "id": "padroes-iniciais-1-7",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "A sequência é 3, 6, 9, 12, 15, ... Qual é o 7º número?",
+        "explanation": "Os números são 3, 6, 9, 12, 15, 18, 21.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um padrão é uma regra que se repete.",
+          "Veja como se resolve. Os números são 3, 6, 9, 12, 15, 18, 21."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "18 é o 6º número; falta mais um salto de 3."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-1-8",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "Uma sequência de figuras cresce assim: 1 quadradinho, depois 3, depois 5, depois 7. Quantos quadradinhos tem a figura seguinte?",
+        "explanation": "Cada figura ganha 2 quadradinhos: 7 + 2 = 9.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um padrão é uma regra que se repete.",
+          "Veja como se resolve. Cada figura ganha 2 quadradinhos: 7 + 2 = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "9", "10"],
+        "answer": "9",
+        "misconceptions": {
+          "8": "8 somaria só 1; o salto é 2. Cada figura ganha 2 quadradinhos: 7 + 2 = 9.",
+          "10": "10 somaria 3; a figura ganha sempre 2. Cada figura ganha 2 quadradinhos: 7 + 2 = 9."
+        }
+      }
+    ]
+  },
+  {
+    "id": "padroes-iniciais-2",
+    "version": 1,
+    "title": "Qual é a regra?",
+    "skillId": "padroes-iniciais",
+    "objective": "Descobrir a regra de uma sequência e usá-la para achar um termo mais distante.",
+    "introduction": "Para achar um termo distante, não é preciso escrever todos. Descubra a regra, veja quantos passos faltam e calcule.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["padroes-iniciais-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "padroes-iniciais-2-1",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:regra",
+        "prompt": "Uma sequência começa em 5 e cresce de 4 em 4: 5, 9, 13, ... Qual é o 10º número?",
+        "explanation": "Do 1º ao 10º há 9 saltos de 4: 5 + 9 × 4 = 41.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar um termo distante, não é preciso escrever todos.",
+          "Veja como se resolve. Do 1º ao 10º há 9 saltos de 4: 5 + 9 × 4 = 41."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 41,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 45,
+            "feedback": "45 usa 10 saltos, mas do 1º ao 10º há só 9 saltos."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-2-2",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:regra",
+        "prompt": "Em uma fila de casas, os números são 3, 7, 11, 15, ... Qual é o número da 8ª casa?",
+        "explanation": "7 saltos de 4 depois do 3: 3 + 28 = 31.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar um termo distante, não é preciso escrever todos.",
+          "Veja como se resolve. 7 saltos de 4 depois do 3: 3 + 28 = 31."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["27", "35", "31"],
+        "answer": "31",
+        "misconceptions": {
+          "27": "27 é a 7ª casa. 7 saltos de 4 depois do 3: 3 + 28 = 31.",
+          "35": "35 seria a 9ª casa. 7 saltos de 4 depois do 3: 3 + 28 = 31."
+        }
+      },
+      {
+        "id": "padroes-iniciais-2-3",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:regra",
+        "prompt": "Uma sequência é 100, 90, 80, ... Em que posição aparece o número 30?",
+        "explanation": "De 100 a 30 são 7 saltos de 10: posição 1 + 7 = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar um termo distante, não é preciso escrever todos.",
+          "Veja como se resolve. De 100 a 30 são 7 saltos de 10: posição 1 + 7 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "7 é o número de saltos; a posição é um a mais."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-2-4",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:regra",
+        "prompt": "Na sequência 1, 4, 9, 16, 25, ..., qual é a regra?",
+        "explanation": "Cada número é a posição multiplicada por ela mesma: 1×1, 2×2, 3×3... Os saltos crescem: 3, 5, 7, 9. São os quadrados das posições.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar um termo distante, não é preciso escrever todos.",
+          "Veja como se resolve. Cada número é a posição multiplicada por ela mesma: 1×1, 2×2, 3×3... Os saltos crescem: 3, 5, 7, 9. São os quadrados das posições."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Somar 3 a cada passo",
+          "Multiplicar a posição por ela mesma",
+          "Multiplicar o número anterior por 4"
+        ],
+        "answer": "Multiplicar a posição por ela mesma",
+        "misconceptions": {
+          "Somar 3 a cada passo": "Somar 3 sempre daria 1, 4, 7, 10. Cada número é a posição multiplicada por ela mesma: 1×1, 2×2, 3×3... Os saltos crescem: 3, 5, 7, 9. São os quadrados das posições.",
+          "Multiplicar o número anterior por 4": "Multiplicar por 4 serve de 1 para 4, mas depois daria 16, e não 9. Cada número é a posição multiplicada por ela mesma: 1×1, 2×2, 3×3... Os saltos crescem: 3, 5, 7, 9. São os quadrados das posições."
+        }
+      },
+      {
+        "id": "padroes-iniciais-2-5",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:regra",
+        "prompt": "Cada mesa de uma festa recebe 6 copos. Seguindo o padrão 6, 12, 18, ..., quantos copos há em 9 mesas?",
+        "explanation": "9 × 6 = 54.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar um termo distante, não é preciso escrever todos.",
+          "Veja como se resolve. 9 × 6 = 54."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 54,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 48,
+            "feedback": "48 é para 8 mesas."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-2-6",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:regra",
+        "prompt": "Uma sequência é 2, 4, 8, 16, 32, ... Qual número vem duas posições depois do 32?",
+        "explanation": "32 × 2 = 64 e 64 × 2 = 128.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar um termo distante, não é preciso escrever todos.",
+          "Veja como se resolve. 32 × 2 = 64 e 64 × 2 = 128."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["64", "128", "34"],
+        "answer": "128",
+        "misconceptions": {
+          "34": "34 soma 2; a regra é dobrar. 32 × 2 = 64 e 64 × 2 = 128.",
+          "64": "64 é só uma posição depois. 32 × 2 = 64 e 64 × 2 = 128."
+        }
+      },
+      {
+        "id": "padroes-iniciais-2-7",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:regra",
+        "prompt": "Uma escadinha de blocos tem 1 bloco no primeiro degrau, 2 no segundo, 3 no terceiro, e assim por diante. Quantos blocos há ao todo em 6 degraus?",
+        "explanation": "1 + 2 + 3 + 4 + 5 + 6 = 21.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar um termo distante, não é preciso escrever todos.",
+          "Veja como se resolve. 1 + 2 + 3 + 4 + 5 + 6 = 21."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 é só o último degrau; a pergunta pede o total."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-2-8",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:regra",
+        "prompt": "Uma sequência é 7, 14, 21, 28, ... Qual destes números aparece nela?",
+        "explanation": "Todos os números da sequência são múltiplos de 7, e 63 = 9 × 7.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar um termo distante, não é preciso escrever todos.",
+          "Veja como se resolve. Todos os números da sequência são múltiplos de 7, e 63 = 9 × 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["63", "50", "40"],
+        "answer": "63",
+        "misconceptions": {
+          "40": "40 não é múltiplo de 7: fica entre 35 e 42. Todos os números da sequência são múltiplos de 7, e 63 = 9 × 7.",
+          "50": "50 não é múltiplo de 7: fica entre 49 e 56. Todos os números da sequência são múltiplos de 7, e 63 = 9 × 7."
+        }
+      }
+    ]
+  },
+  {
+    "id": "padroes-iniciais-3",
+    "version": 1,
+    "title": "Padrões que dão voltas",
+    "skillId": "padroes-iniciais",
+    "objective": "Usar a repetição em ciclos para descobrir posições distantes, como dias da semana e cores que se repetem.",
+    "introduction": "Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo. Dividir a posição pelo tamanho do ciclo mostra onde ela cai: o resto diz a resposta.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["padroes-iniciais-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "padroes-iniciais-3-1",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "As luzes de uma árvore acendem na ordem vermelha, amarela, verde, azul, e recomeçam. Qual é a cor da 14ª luz?",
+        "explanation": "O ciclo tem 4 cores. 14 = 3 ciclos completos (12) e mais 2: a 2ª cor, amarela.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo.",
+          "Veja como se resolve. O ciclo tem 4 cores. 14 = 3 ciclos completos (12) e mais 2: a 2ª cor, amarela."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Amarela", "Vermelha", "Azul"],
+        "answer": "Amarela",
+        "misconceptions": {
+          "Vermelha": "Vermelha fica nas posições 1, 5, 9, 13. O ciclo tem 4 cores. 14 = 3 ciclos completos (12) e mais 2: a 2ª cor, amarela.",
+          "Azul": "Azul fica nas posições 4, 8, 12, 16. O ciclo tem 4 cores. 14 = 3 ciclos completos (12) e mais 2: a 2ª cor, amarela."
+        }
+      },
+      {
+        "id": "padroes-iniciais-3-2",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Hoje é terça-feira. Que dia da semana será daqui a 10 dias?",
+        "explanation": "7 dias voltam à terça; sobram 3: quarta, quinta, sexta.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo.",
+          "Veja como se resolve. 7 dias voltam à terça; sobram 3: quarta, quinta, sexta."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Quinta-feira", "Sexta-feira", "Sábado"],
+        "answer": "Sexta-feira",
+        "misconceptions": {
+          "Quinta-feira": "Quinta seria daqui a 9 dias. 7 dias voltam à terça; sobram 3: quarta, quinta, sexta.",
+          "Sábado": "Sábado seria daqui a 11 dias. 7 dias voltam à terça; sobram 3: quarta, quinta, sexta."
+        }
+      },
+      {
+        "id": "padroes-iniciais-3-3",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Um padrão de piso repete: cinza, cinza, branco. Quantos ladrilhos brancos há nos primeiros 20 ladrilhos?",
+        "explanation": "Os brancos ficam nas posições 3, 6, 9, 12, 15 e 18: 6 brancos. A posição 21 já passa de 20.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo.",
+          "Veja como se resolve. Os brancos ficam nas posições 3, 6, 9, 12, 15 e 18: 6 brancos. A posição 21 já passa de 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7", "10", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "7": "O 7º branco seria o ladrilho 21, que não está nos 20 primeiros. Os brancos ficam nas posições 3, 6, 9, 12, 15 e 18: 6 brancos. A posição 21 já passa de 20.",
+          "10": "10 seria se metade fosse branca, mas só 1 em cada 3 é. Os brancos ficam nas posições 3, 6, 9, 12, 15 e 18: 6 brancos. A posição 21 já passa de 20."
+        }
+      },
+      {
+        "id": "padroes-iniciais-3-4",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Uma dança repete 5 passos sempre na mesma ordem. Qual passo é feito no 23º movimento? Responda o número do passo dentro do ciclo.",
+        "explanation": "4 ciclos completos usam 20 movimentos; sobram 3: o 3º passo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo.",
+          "Veja como se resolve. 4 ciclos completos usam 20 movimentos; sobram 3: o 3º passo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é o número de ciclos completos; a pergunta pede o passo que sobra."
+          },
+          {
+            "value": 23,
+            "feedback": "O ciclo só tem 5 passos; tire os ciclos completos."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-3-5",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Se hoje é sábado, que dia será daqui a 21 dias?",
+        "explanation": "21 dias são 3 semanas exatas: volta ao mesmo dia.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo.",
+          "Veja como se resolve. 21 dias são 3 semanas exatas: volta ao mesmo dia."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Sábado", "Sexta-feira", "Domingo"],
+        "answer": "Sábado",
+        "misconceptions": {
+          "Domingo": "Domingo seria daqui a 22 dias. 21 dias são 3 semanas exatas: volta ao mesmo dia.",
+          "Sexta-feira": "Sexta seria daqui a 20 dias. 21 dias são 3 semanas exatas: volta ao mesmo dia."
+        }
+      },
+      {
+        "id": "padroes-iniciais-3-6",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Num colar, o padrão é: 2 contas brancas e 1 preta, repetindo. Se o colar tem 30 contas, quantas são pretas?",
+        "explanation": "Cada ciclo de 3 tem 1 preta; 30 ÷ 3 = 10 ciclos: 10 pretas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo.",
+          "Veja como se resolve. Cada ciclo de 3 tem 1 preta; 30 ÷ 3 = 10 ciclos: 10 pretas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 são as brancas: 2 por ciclo."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-3-7",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Um relógio de parede toca uma música a cada 3 horas, começando às 3 da manhã. Ele toca ao meio-dia?",
+        "explanation": "Toca às 3, 6, 9 e 12: o meio-dia está no ciclo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo.",
+          "Veja como se resolve. Toca às 3, 6, 9 e 12: o meio-dia está no ciclo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Não, porque só toca de manhã",
+          "Não, porque 12 não está na sequência",
+          "Sim, porque 12 é múltiplo de 3"
+        ],
+        "answer": "Sim, porque 12 é múltiplo de 3",
+        "misconceptions": {
+          "Não, porque só toca de manhã": "O padrão continua o dia inteiro. Toca às 3, 6, 9 e 12: o meio-dia está no ciclo.",
+          "Não, porque 12 não está na sequência": "12 = 4 × 3, então está na sequência. Toca às 3, 6, 9 e 12: o meio-dia está no ciclo."
+        }
+      },
+      {
+        "id": "padroes-iniciais-3-8",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Para saber a cor da 50ª conta em um colar que repete 4 cores, o jeito mais rápido é:",
+        "explanation": "50 = 12 × 4 + 2: resto 2 significa a 2ª cor. A 50ª conta tem a mesma cor da 2ª.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo.",
+          "Veja como se resolve. 50 = 12 × 4 + 2: resto 2 significa a 2ª cor. A 50ª conta tem a mesma cor da 2ª."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Desenhar as 50 contas, uma por uma",
+          "Dividir 50 por 4 e olhar o resultado",
+          "Dividir 50 por 4 e olhar o resto"
+        ],
+        "answer": "Dividir 50 por 4 e olhar o resto",
+        "misconceptions": {
+          "Desenhar as 50 contas, uma por uma": "Desenhar funciona, mas é lento e fácil de errar. 50 = 12 × 4 + 2: resto 2 significa a 2ª cor. A 50ª conta tem a mesma cor da 2ª.",
+          "Dividir 50 por 4 e olhar o resultado": "O resultado, 12, diz quantas voltas completas o colar deu; quem diz a cor é o resto. 50 = 12 × 4 + 2: resto 2 significa a 2ª cor. A 50ª conta tem a mesma cor da 2ª."
+        }
+      },
+      {
+        "id": "padroes-iniciais-3-9",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para descobrir um termo distante de uma sequência.",
+        "explanation": "A regra vem da observação; o número de passos decide a conta; a conferência com um termo conhecido fecha o trabalho.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é olhar os primeiros termos e ver o que muda de um para o outro.",
+          "A ordem completa é: olhar os primeiros termos e ver o que muda de um para o outro, depois escrever a regra da sequência, depois contar quantos passos faltam até a posição pedida, depois aplicar a regra e conferir com um termo já conhecido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Escrever a regra da sequência"
+          },
+          {
+            "id": "solve",
+            "label": "Contar quantos passos faltam até a posição pedida"
+          },
+          {
+            "id": "verify",
+            "label": "Aplicar a regra e conferir com um termo já conhecido"
+          },
+          {
+            "id": "understand",
+            "label": "Olhar os primeiros termos e ver o que muda de um para o outro"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "padroes-iniciais-3-10",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:argumentacao-1",
+        "prompt": "Explique como descobrir a cor da 50ª conta em um colar que repete 4 cores, sem desenhar as 50.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a descoberta e a conferência da regra.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "O colar repete de 4 em 4, então a 4ª, a 8ª, a 12ª conta são todas da 4ª cor. 48 é múltiplo de 4, então a 48ª é a 4ª cor. A 49ª recomeça com a 1ª cor e a 50ª é a 2ª cor. Fazendo pela divisão: 50 ÷ 4 dá 12 e sobra 2, que é a posição dentro do ciclo."
+      }
+    ]
+  },
+  {
+    "id": "padroes-iniciais-4",
+    "version": 2,
+    "title": "Padrões em tabelas e figuras",
+    "skillId": "padroes-iniciais",
+    "objective": "Reconhecer padrões em quadros de números e em figuras que crescem em etapas.",
+    "introduction": "Padrões também aparecem em tabelas de números e em figuras que crescem. Em uma tabela, olhe linhas e colunas; em figuras, veja o que muda de uma etapa para a outra.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["padroes-iniciais-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "padroes-iniciais-4-1",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:tabela",
+        "prompt": "Em um quadro, cada linha tem 5 números seguidos: a 1ª linha é 1 a 5, a 2ª é 6 a 10, e assim por diante. Qual é o primeiro número da 6ª linha?",
+        "explanation": "Cada linha começa 5 depois da anterior: 1, 6, 11, 16, 21, 26.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Padrões também aparecem em tabelas de números e em figuras que crescem.",
+          "Veja como se resolve. Cada linha começa 5 depois da anterior: 1, 6, 11, 16, 21, 26."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 26,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 30,
+            "feedback": "30 é o último número da 6ª linha, não o primeiro."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-4-2",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:tabela",
+        "prompt": "Um quadro tem 5 números seguidos por linha: a 1ª linha vai de 1 a 5, a 2ª de 6 a 10, e assim por diante. Em que linha está o número 33?",
+        "explanation": "A 7ª linha vai de 31 a 35.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Padrões também aparecem em tabelas de números e em figuras que crescem.",
+          "Veja como se resolve. A 7ª linha vai de 31 a 35."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8ª linha", "6ª linha", "7ª linha"],
+        "answer": "7ª linha",
+        "misconceptions": {
+          "6ª linha": "A 6ª linha vai de 26 a 30. A 7ª linha vai de 31 a 35.",
+          "8ª linha": "A 8ª linha vai de 36 a 40. A 7ª linha vai de 31 a 35."
+        }
+      },
+      {
+        "id": "padroes-iniciais-4-3",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:figura-que-cresce",
+        "prompt": "Uma figura é feita com palitos: a etapa 1 tem 4 palitos, a etapa 2 tem 7, a etapa 3 tem 10. Quantos palitos tem a etapa 6?",
+        "explanation": "Cada etapa ganha 3 palitos: 4 + 5 × 3 = 19.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Padrões também aparecem em tabelas de números e em figuras que crescem.",
+          "Veja como se resolve. Cada etapa ganha 3 palitos: 4 + 5 × 3 = 19."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 19,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 22,
+            "feedback": "22 seria a etapa 7; da etapa 1 à 6 são 5 saltos."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-4-4",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:figura-que-cresce",
+        "prompt": "Um jardim quadrado tem 1 canteiro na etapa 1, 4 na etapa 2 e 9 na etapa 3, sempre formando um quadrado. Quantos canteiros há na etapa 5?",
+        "explanation": "Na etapa 5 o quadrado tem 5 canteiros de lado: 5 × 5 = 25.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Padrões também aparecem em tabelas de números e em figuras que crescem.",
+          "Veja como se resolve. Na etapa 5 o quadrado tem 5 canteiros de lado: 5 × 5 = 25."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["25", "15", "16"],
+        "answer": "25",
+        "misconceptions": {
+          "15": "15 continua de 3 em 3 depois do 9, mas os saltos crescem: 3, 5, 7, 9. Na etapa 5 o quadrado tem 5 canteiros de lado: 5 × 5 = 25.",
+          "16": "16 é a etapa 4. Na etapa 5 o quadrado tem 5 canteiros de lado: 5 × 5 = 25."
+        }
+      },
+      {
+        "id": "padroes-iniciais-4-5",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:tabela",
+        "prompt": "Em uma tabela de multiplicação, a linha do 6 é 6, 12, 18, 24, ... Qual número fica na 8ª coluna dessa linha?",
+        "explanation": "8 × 6 = 48.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Padrões também aparecem em tabelas de números e em figuras que crescem.",
+          "Veja como se resolve. 8 × 6 = 48."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 48,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 42,
+            "feedback": "42 é a 7ª coluna."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-4-6",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:figura-que-cresce",
+        "prompt": "Uma torre de latas tem 1 lata em cima, 2 embaixo dela, 3 embaixo, e assim por diante. Uma torre de 4 andares tem quantas latas?",
+        "explanation": "1 + 2 + 3 + 4 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Padrões também aparecem em tabelas de números e em figuras que crescem.",
+          "Veja como se resolve. 1 + 2 + 3 + 4 = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["10", "4", "16"],
+        "answer": "10",
+        "misconceptions": {
+          "4": "4 é só o andar de baixo. 1 + 2 + 3 + 4 = 10.",
+          "16": "16 seria um quadrado de 4 por 4, não uma torre. 1 + 2 + 3 + 4 = 10."
+        }
+      },
+      {
+        "id": "padroes-iniciais-4-7",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:tabela",
+        "prompt": "Em um calendário, os números de uma mesma coluna crescem de 7 em 7. Se um dia da coluna é 4, qual é o próximo dia da mesma coluna?",
+        "explanation": "4 + 7 = 11: uma semana depois.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Padrões também aparecem em tabelas de números e em figuras que crescem.",
+          "Veja como se resolve. 4 + 7 = 11: uma semana depois."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é o dia seguinte, que fica na coluna ao lado."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-4-8",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:figura-que-cresce",
+        "prompt": "Uma cerca cresce assim: 1 quadrado usa 4 palitos, 2 quadrados em fila usam 7, 3 usam 10. Qual regra dá o número de palitos?",
+        "explanation": "3 × 1 + 1 = 4, 3 × 2 + 1 = 7, 3 × 3 + 1 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Padrões também aparecem em tabelas de números e em figuras que crescem.",
+          "Veja como se resolve. 3 × 1 + 1 = 4, 3 × 2 + 1 = 7, 3 × 3 + 1 = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Multiplicar o número de quadrados por 3 e somar 1",
+          "Multiplicar o número de quadrados por 4",
+          "Somar 4 ao número de quadrados"
+        ],
+        "answer": "Multiplicar o número de quadrados por 3 e somar 1",
+        "misconceptions": {
+          "Multiplicar o número de quadrados por 4": "Multiplicar por 4 daria 8 para dois quadrados, mas eles dividem um palito. 3 × 1 + 1 = 4, 3 × 2 + 1 = 7, 3 × 3 + 1 = 10.",
+          "Somar 4 ao número de quadrados": "Somar 4 daria 5, 6, 7, que não bate. 3 × 1 + 1 = 4, 3 × 2 + 1 = 7, 3 × 3 + 1 = 10."
+        }
+      },
+      {
+        "id": "padroes-iniciais-4-9",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Padrões em tabelas e figuras”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "padroes-iniciais-4-10",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:argumentacao-2",
+        "prompt": "Uma sequência começa em 5 e cresce de 4 em 4. Explique por que o 10º termo usa 9 saltos e não 10.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a descoberta e a conferência da regra.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "O 1º termo já está lá, sem salto nenhum. Para chegar ao 2º dou 1 salto, ao 3º dou 2 saltos, e para chegar ao 10º dou 9 saltos. Por isso é 5 + 9 × 4 = 41. Se usasse 10 saltos, chegaria no 11º termo."
+      }
+    ]
+  },
+  {
+    "id": "padroes-iniciais-5",
+    "version": 1,
+    "title": "Padrões para resolver problemas",
+    "skillId": "padroes-iniciais",
+    "objective": "Usar um padrão para prever, conferir e explicar a resposta de um problema.",
+    "introduction": "Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar. Depois vale conferir com um caso que já se conhece.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["padroes-iniciais-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "padroes-iniciais-5-1",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:resolver",
+        "prompt": "Uma planta cresce 2 centímetros por semana. Hoje ela tem 9 centímetros. Quantos centímetros terá daqui a 6 semanas?",
+        "explanation": "9 + 6 × 2 = 21.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar.",
+          "Veja como se resolve. 9 + 6 × 2 = 21."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 soma 6 uma vez; são 2 centímetros em cada uma das 6 semanas."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-5-2",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:resolver",
+        "prompt": "Um cofrinho recebe 5 moedas por dia. No 1º dia ficou com 5, no 2º com 10. Em que dia chega a 45 moedas?",
+        "explanation": "45 ÷ 5 = 9.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar.",
+          "Veja como se resolve. 45 ÷ 5 = 9."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8º dia", "9º dia", "10º dia"],
+        "answer": "9º dia",
+        "misconceptions": {
+          "8º dia": "No 8º dia há 40 moedas. 45 ÷ 5 = 9.",
+          "10º dia": "No 10º dia há 50 moedas. 45 ÷ 5 = 9."
+        }
+      },
+      {
+        "id": "padroes-iniciais-5-3",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:resolver",
+        "prompt": "Mesas quadradas são encostadas em fila. Em 1 mesa cabem 4 pessoas; em 2 mesas em fila cabem 6; em 3 cabem 8. Quantas pessoas cabem em 7 mesas em fila?",
+        "explanation": "Cada mesa nova acrescenta 2 lugares: 4 + 6 × 2 = 16.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar.",
+          "Veja como se resolve. Cada mesa nova acrescenta 2 lugares: 4 + 6 × 2 = 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 28,
+            "feedback": "28 seria 4 por mesa, mas as mesas encostadas perdem os lados do meio."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-5-4",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:resolver",
+        "prompt": "Numa brincadeira, a roda começa com 1 criança e a cada rodada o número dobra: depois de 1 rodada são 2, depois de 2 são 4, depois de 3 são 8. Depois de quantas rodadas haverá pelo menos 30 crianças?",
+        "explanation": "Depois de 1, 2, 3, 4 e 5 rodadas: 2, 4, 8, 16, 32. Com 5 rodadas passa de 30.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar.",
+          "Veja como se resolve. Depois de 1, 2, 3, 4 e 5 rodadas: 2, 4, 8, 16, 32. Com 5 rodadas passa de 30."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4 rodadas", "30 rodadas", "5 rodadas"],
+        "answer": "5 rodadas",
+        "misconceptions": {
+          "4 rodadas": "Após 4 rodadas são 16 crianças. Depois de 1, 2, 3, 4 e 5 rodadas: 2, 4, 8, 16, 32. Com 5 rodadas passa de 30.",
+          "30 rodadas": "Dobrar chega a 30 muito antes de 30 rodadas. Depois de 1, 2, 3, 4 e 5 rodadas: 2, 4, 8, 16, 32. Com 5 rodadas passa de 30."
+        }
+      },
+      {
+        "id": "padroes-iniciais-5-5",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:resolver",
+        "prompt": "Uma sequência de figuras usa 5, 8, 11, 14 bolinhas. Qual etapa usa exatamente 32 bolinhas?",
+        "explanation": "De 5 a 32 são 27, ou seja, 9 saltos de 3: etapa 1 + 9 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar.",
+          "Veja como se resolve. De 5 a 32 são 27, ou seja, 9 saltos de 3: etapa 1 + 9 = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 é o número de saltos; a etapa é um a mais."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-5-6",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:resolver",
+        "prompt": "Um colega diz que a sequência 3, 6, 12 continua com 15, porque 'vai de 3 em 3'. O que está errado?",
+        "explanation": "De 6 para 12 o salto foi 6, não 3: a regra é dobrar. 3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar.",
+          "Veja como se resolve. De 6 para 12 o salto foi 6, não 3: a regra é dobrar. 3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Nada; vai de 3 em 3 e o próximo é 15",
+          "A regra é dobrar, então o próximo é 24",
+          "O salto é 6, então o próximo é 18"
+        ],
+        "answer": "A regra é dobrar, então o próximo é 24",
+        "misconceptions": {
+          "Nada; vai de 3 em 3 e o próximo é 15": "Se fosse de 3 em 3, depois do 6 viria 9, não 12. De 6 para 12 o salto foi 6, não 3: a regra é dobrar. 3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24.",
+          "O salto é 6, então o próximo é 18": "18 usa um salto fixo de 6, mas os saltos foram 3 e depois 6: dobram. De 6 para 12 o salto foi 6, não 3: a regra é dobrar. 3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24."
+        }
+      },
+      {
+        "id": "padroes-iniciais-5-7",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:resolver",
+        "prompt": "Um padrão de azulejos usa 1 azul para cada 4 brancos. Em uma parede com 60 azulejos, quantos são azuis?",
+        "explanation": "Cada grupo de 5 tem 1 azul; 60 ÷ 5 = 12 grupos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar.",
+          "Veja como se resolve. Cada grupo de 5 tem 1 azul; 60 ÷ 5 = 12 grupos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 divide por 4, mas cada grupo tem 5 azulejos: 1 azul e 4 brancos."
+          }
+        ]
+      },
+      {
+        "id": "padroes-iniciais-5-8",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:resolver",
+        "prompt": "Por que vale a pena conferir um padrão com um caso que já se conhece antes de usar a regra para uma posição distante?",
+        "explanation": "Uma regra que parece certa nos primeiros termos pode falhar, e conferir evita levar o erro para longe. Testar a regra em um termo conhecido é a forma mais simples de pegar um engano.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar.",
+          "Veja como se resolve. Uma regra que parece certa nos primeiros termos pode falhar, e conferir evita levar o erro para longe. Testar a regra em um termo conhecido é a forma mais simples de pegar um engano."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Porque uma regra que parece certa pode falhar",
+          "Não vale a pena; a regra sempre funciona",
+          "Porque conferir é obrigatório em prova"
+        ],
+        "answer": "Porque uma regra que parece certa pode falhar",
+        "misconceptions": {
+          "Porque conferir é obrigatório em prova": "Não é uma regra de prova; é uma forma de não errar. Uma regra que parece certa nos primeiros termos pode falhar, e conferir evita levar o erro para longe. Testar a regra em um termo conhecido é a forma mais simples de pegar um engano.",
+          "Não vale a pena; a regra sempre funciona": "Regras erradas parecem certas no começo, como 3, 6 e depois 9 ou 12. Uma regra que parece certa nos primeiros termos pode falhar, e conferir evita levar o erro para longe. Testar a regra em um termo conhecido é a forma mais simples de pegar um engano."
+        }
+      },
+      {
+        "id": "padroes-iniciais-5-9",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Padrões para resolver problemas”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "padroes-iniciais-5-10",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:argumentacao-3",
+        "prompt": "Um colega acha que 3, 6, 12 continua com 15. Explique por que não e diga qual é o próximo.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a descoberta e a conferência da regra.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Se a regra fosse somar 3, depois do 6 viria 9, mas veio 12. De 3 para 6 e de 6 para 12 o número dobrou. Então a regra é dobrar, e o próximo é 24."
+      }
+    ]
+  },
+  {
+    "id": "padroes-iniciais-recuperacao-1",
+    "version": 1,
+    "title": "Descobrir padrões: novo encontro 1",
+    "skillId": "padroes-iniciais",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "padroes-iniciais-recuperacao-1-1",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "Começando em 8 e somando 4 de cada vez: 8, 12, 16, 20. Qual é o próximo número?",
+        "explanation": "20 + 4 = 24.",
+        "hints": [
+          "Observe quanto aumenta de um termo para o seguinte.",
+          "Aplique novamente o mesmo aumento.",
+          "20 + 4 = 24."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "padroes-iniciais-recuperacao-1-2",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Repete-se flor, folha, folha, flor, folha, folha. Qual figura está na 10ª posição?",
+        "explanation": "Cada bloco tem 3 figuras; depois de 9, o bloco recomeça com flor.",
+        "hints": [
+          "Encontre o bloco completo que se repete.",
+          "Conte blocos completos e depois as posições que sobram.",
+          "Cada bloco tem 3 figuras; depois de 9, o bloco recomeça com flor."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Flor", "As duas juntas", "Folha"],
+        "answer": "Flor",
+        "misconceptions": {
+          "Folha": "Esta alternativa não corresponde às condições da pergunta. Cada bloco tem 3 figuras; depois de 9, o bloco recomeça com flor.",
+          "As duas juntas": "Confira esta alternativa usando a relação pedida. Cada bloco tem 3 figuras; depois de 9, o bloco recomeça com flor."
+        }
+      },
+      {
+        "id": "padroes-iniciais-recuperacao-1-3",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:tabela",
+        "prompt": "Uma máquina triplica o número: 2 vira 6 e 5 vira 15. Quanto vira 7?",
+        "explanation": "Triplicar 7 é 7 × 3 = 21.",
+        "hints": [
+          "Descubra a regra que liga entrada e saída.",
+          "Confira a mesma operação nos dois pares fornecidos.",
+          "Triplicar 7 é 7 × 3 = 21."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "padroes-iniciais-recuperacao-2",
+    "version": 1,
+    "title": "Descobrir padrões: novo encontro 2",
+    "skillId": "padroes-iniciais",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "padroes-iniciais-recuperacao-2-1",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:continuar",
+        "prompt": "Uma escada de números começa em 3 e sobe de 7 em 7: 3, 10, 17. Qual é o próximo?",
+        "explanation": "17 + 7 = 24.",
+        "hints": [
+          "Observe quanto aumenta de um termo para o seguinte.",
+          "Aplique novamente o mesmo aumento.",
+          "17 + 7 = 24."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "padroes-iniciais-recuperacao-2-2",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:ciclo",
+        "prompt": "Um colar repete azul, verde, amarelo, vermelho. Qual é a cor da 15ª conta?",
+        "explanation": "Após 12 contas, vêm azul (13), verde (14), amarelo (15).",
+        "hints": [
+          "Encontre o bloco completo que se repete.",
+          "Conte blocos completos e depois as posições que sobram.",
+          "Após 12 contas, vêm azul (13), verde (14), amarelo (15)."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Amarelo", "Azul", "Vermelho"],
+        "answer": "Amarelo",
+        "misconceptions": {
+          "Azul": "Esta alternativa não corresponde às condições da pergunta. Após 12 contas, vêm azul (13), verde (14), amarelo (15).",
+          "Vermelho": "Confira esta alternativa usando a relação pedida. Após 12 contas, vêm azul (13), verde (14), amarelo (15)."
+        }
+      },
+      {
+        "id": "padroes-iniciais-recuperacao-2-3",
+        "skillId": "padroes-iniciais",
+        "familyId": "padroes-iniciais:learn:tabela",
+        "prompt": "Uma máquina soma 9: 1 vira 10 e 4 vira 13. Qual entrada vira 20?",
+        "explanation": "11 + 9 = 20.",
+        "hints": [
+          "Descubra a regra que liga entrada e saída.",
+          "Confira a mesma operação nos dois pares fornecidos.",
+          "11 + 9 = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

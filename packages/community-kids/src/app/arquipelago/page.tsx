@@ -3,6 +3,7 @@ import { PintaAccountSession } from '@sistemazero/member-shell/components/creato
 import { getEnv } from '@sistemazero/member-shell/lib/env'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
+import { PlatformFrame } from '@/components/kids/platform-frame'
 import { SessionBoundary } from '@/components/kids/session-boundary'
 import { getSession } from '@/server/session'
 
@@ -23,17 +24,19 @@ export default async function ArquipelagoPage() {
       {session.kids ? (
         <>
           <meta name="sz-session" content={session.kids.sessionId} />
-          <SessionBoundary kind="student" />
+          <SessionBoundary />
         </>
       ) : null}
-      <PintaAccountSession audience="kids" session={session}>
-        <ArquipelagoHost
-          publico="kids"
-          perfil={{ id: session.id, primeiroNome }}
-          voltarPara="/"
-          narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
-        />
-      </PintaAccountSession>
+      <PlatformFrame>
+        <PintaAccountSession audience="kids" session={session}>
+          <ArquipelagoHost
+            publico="kids"
+            perfil={{ id: session.id, primeiroNome }}
+            voltarPara="/"
+            narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
+          />
+        </PintaAccountSession>
+      </PlatformFrame>
     </>
   )
 }

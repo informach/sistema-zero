@@ -1,0 +1,571 @@
+﻿faixa;codigo;veredito;aulas;falta;jogoDaBiblioteca
+construtor;EF04MA01;em-parte;1 19;"Ler, escrever e pôr em ordem números de quatro e de cinco algarismos. A aula de comparar números para em três algarismos; os de quatro só aparecem prontos dentro de contas.";Montando um número bem grande
+construtor;EF04MA02;em-parte;1 19;Escrever o número como soma de multiplicações, por exemplo 4.352 = 4 × 1.000 + 3 × 100 + 5 × 10 + 2, e fazer isso com milhar e dezena de milhar.;Montando um número bem grande
+construtor;EF04MA03;em-parte;19 22;A conta de mais com troca (juntar dez e passar para a casa da esquerda) e estimar o resultado antes de calcular.;Junta dez, vira dezena
+construtor;EF04MA04;ensina;19 21 22;;
+construtor;EF04MA05;em-parte;20 24;Trocar a ordem e juntar os números de outro jeito para facilitar a conta, como em 25 × 7 × 4 ou 38 + 17 + 2.;
+construtor;EF04MA06;ensina;8 14 20;;
+construtor;EF04MA07;em-parte;5 21;Dividir por um número de dois algarismos, como 372 ÷ 12. Todas as divisões ensinadas em etapas são por 4, 5, 6 ou 7. Falta também estimar o resultado.;
+construtor;EF04MA08;ensina;9;;
+construtor;EF04MA09;em-parte;4 13;As frações 1/5, 1/10 e 1/100 e o lugar das frações na reta numérica.;O sétimo tracinho da reta
+construtor;EF04MA10;nao-aparece;;Números com vírgula: décimos, centésimos e a ligação deles com reais e centavos.;Um punhado de moedas misturadas
+construtor;EF04MA11;em-parte;3;Olhar a própria fila de múltiplos e dizer o que se repete nela (por exemplo, o final dos números) ou decidir se um número está na fila do 6. A palavra múltiplo não aparece.;Quem escapa da tabuada do quatro?
+construtor;EF04MA12;em-parte;3;Juntar os números que deixam o mesmo resto (por exemplo 2, 5, 8 e 11, na divisão por 3) e perceber que eles vão de 3 em 3.;Pistas sobre as figurinhas de Dedé
+construtor;EF04MA13;em-parte;5 19;Dizer e investigar que multiplicar desfaz dividir, e usar isso para achar um número escondido, como em □ ÷ 4 = 21.;Pensei, dobrei e tirei cinco
+construtor;EF04MA14;em-parte;5;Mostrar que a igualdade também continua quando se põe o mesmo dos dois lados. A aula só mostra tirar.;O número dentro da caixa
+construtor;EF04MA15;em-parte;5 17;Achar o número escondido em contas de menos e de dividir, como □ − 37 = 48 ou □ ÷ 4 = 21.;Pensei, dobrei e tirei cinco
+construtor;EF04MA16;em-parte;7 10;Ruas paralelas, perpendiculares e transversais, e descrever um caminho no mapa ou na planta com viradas para a direita e para a esquerda.;
+construtor;EF04MA17;nao-aparece;;Prismas e pirâmides: os nomes, as faces, as quinas e os cantos, e o molde aberto de cada um.;Oficina de peças · Avançado
+construtor;EF04MA18;nao-aparece;;Reconhecer o canto reto (ângulo reto) e dizer se um canto é maior ou menor que ele.;Caça aos cantos retos
+construtor;EF04MA19;nao-aparece;;Simetria de espelho: reconhecer figuras simétricas, achar o eixo e completar a outra metade na malha.;O mosaico no espelho
+construtor;EF04MA20;em-parte;14 22 24;Capacidade (litro e mililitro) e estimar medidas. A volta da figura é ensinada como contorno, sem a palavra perímetro.;Encher com copos iguais
+construtor;EF04MA21;em-parte;8 24;Contar metades de quadradinho e comparar a área de figuras que não são retângulos. A frase figuras diferentes podem ter a mesma área não é dita.;
+construtor;EF04MA22;em-parte;2 23;Os segundos: quantos cabem num minuto e como medir com eles. Falta também ler a hora no relógio de ponteiros.;Quatro toques do sino
+construtor;EF04MA23;nao-aparece;;Temperatura: ler graus Celsius e comparar lugares mais quentes e mais frios.;
+construtor;EF04MA24;nao-aparece;;Anotar a maior e a menor temperatura do dia e montar o gráfico de colunas.;
+construtor;EF04MA25;em-parte;13;Calcular o troco, comparar formas de pagamento (à vista ou em parcelas) e conversar sobre comprar com consciência.;Troco da mochila com desconto
+construtor;EF04MA26;nao-aparece;;Dizer qual resultado tem mais chance de acontecer num sorteio, num dado ou numa roleta.;Bolinha tirada sem olhar
+construtor;EF04MA27;nao-aparece;;Ler dados numa tabela e num gráfico de colunas ou de figuras e escrever o que eles mostram.;A tabela da semana
+construtor;EF04MA28;nao-aparece;;Fazer uma pesquisa: perguntar, anotar as respostas e organizar tudo em tabela e gráfico de colunas.;A tabela da semana
+construtor;EF05MA01;em-parte;1;Números de cinco e de seis algarismos: ler, escrever, comparar e reconhecer as casas até a centena de milhar.;Onde cabem doze dezenas?
+construtor;EF05MA02;nao-aparece;;Ler, escrever e ordenar números com vírgula e marcar esses números na reta.;Entre o três e o quatro
+construtor;EF05MA03;em-parte;4 7;Escrever e representar frações, ver a fração como resultado de uma divisão (3 ÷ 4), frações maiores que um inteiro e frações na reta.;Três quartos no tracinho certo
+construtor;EF05MA04;nao-aparece;;Reconhecer que frações escritas de jeitos diferentes valem o mesmo, como 1/2, 2/4 e 4/8.;Barras iguais, cortes diferentes
+construtor;EF05MA05;nao-aparece;;Comparar e ordenar frações e números com vírgula, por exemplo 3/8 e 1/2, e marcar na reta.;Quem comeu mais chocolate?
+construtor;EF05MA06;em-parte;13;Ligar 50% à metade e 75% a três quartos.;Três pedaços fazem 75%
+construtor;EF05MA07;em-parte;19 22;Somar e subtrair números com vírgula, a conta de mais com troca e a estimativa.;Um suco e um pão
+construtor;EF05MA08;em-parte;20 21;Multiplicar e dividir números com vírgula (como 3 × 4,50 ou 10 ÷ 4) e dividir por número de dois algarismos.;Dez reais para quatro amigos
+construtor;EF05MA09;ensina;9;;
+construtor;EF05MA10;em-parte;5;Mostrar que a igualdade continua ao somar o mesmo dos dois lados e ao multiplicar os dois lados.;O número dentro da caixa
+construtor;EF05MA11;em-parte;5 17;Ler um problema e escrever a igualdade com o número escondido, e resolver quando a conta é de menos ou de dividir.;Pensei, dobrei e tirei cinco
+construtor;EF05MA12;em-parte;14;Usar a proporção fora do mapa: preço por quantidade, receita para mais ou menos pessoas, e achar primeiro quanto vale um quando isso não é dado.;Três claras para cinco escuras
+construtor;EF05MA13;nao-aparece;;Repartir uma quantidade em duas partes diferentes, como uma parte sendo o dobro da outra.;Caixa grande, caixa pequena
+construtor;EF05MA14;em-parte;9 10;Dizer onde uma coisa está num mapa ou numa planilha usando a letra da coluna e o número da linha, como B3.;Onde o robô para?
+construtor;EF05MA15;em-parte;7 10;O plano com os dois eixos numerados e o ponto escrito como par de números, por exemplo (3, 2).;Passos na malha
+construtor;EF05MA16;nao-aparece;;Prismas, pirâmides, cilindros e cones: nomes, faces, quinas e o molde aberto de cada um.;Oficina de peças · Avançado
+construtor;EF05MA17;em-parte;25;Os nomes das figuras (pentágono, hexágono, tipos de quadrilátero e de triângulo), comparar lados e ângulos e desenhar polígonos.;Quatro cantos retos, quais figuras?
+construtor;EF05MA18;nao-aparece;;Ampliar e reduzir uma figura na malha e ver que os ângulos ficam iguais e os lados crescem na mesma proporção.;A foto que cresceu sem esticar
+construtor;EF05MA19;em-parte;2 14 22;Capacidade (litro e mililitro), temperatura, quilômetro e milímetro.;Peso e capacidade
+construtor;EF05MA20;em-parte;24;O caso contrário: figuras com a mesma volta e áreas diferentes. Falta também dizer a conclusão com as palavras área e perímetro.;Dezesseis metros de cerca
+construtor;EF05MA21;em-parte;6;Dizer que essa contagem mede o espaço que o bloco ocupa e que isso se chama volume.;
+construtor;EF05MA22;nao-aparece;;Listar tudo o que pode sair num sorteio e dizer se os resultados têm a mesma chance.;A soma preferida das roletas
+construtor;EF05MA23;nao-aparece;;Calcular a chance como fração, por exemplo 3 em 8.;A roleta para no azul?
+construtor;EF05MA24;nao-aparece;;Interpretar tabelas e gráficos de colunas e de linhas e escrever a conclusão.;Leituras de março a maio
+construtor;EF05MA25;nao-aparece;;Fazer uma pesquisa, montar tabela e gráfico (colunas, figuras ou linhas) e escrever o resultado.;A tabela da semana
+construtor;P01;ensina;1;;
+construtor;P02;em-parte;19 22;A conta de mais com troca, quando uma casa passa de nove, e problemas em que se ganha e se perde na mesma história.;Junta dez, vira dezena
+construtor;P03;em-parte;4 8;Dobro e triplo. As duas palavras não aparecem em nenhuma aula.;Caixa grande, caixa pequena
+construtor;P04;em-parte;3 11;Sequências que crescem ou diminuem com uma regra, como 2, 5, 8, 11, e figuras que aumentam a cada passo.;Subindo de três em três
+construtor;P05;em-parte;25;O que faz um quadrado ser quadrado e um retângulo ser retângulo: lados iguais e cantos retos.;Quatro cantos retos, quais figuras?
+construtor;P06;nao-aparece;;Deslizar uma figura sem girar e refletir no espelho, e reconhecer a posição em que ela fica.;O mosaico no espelho
+construtor;P07;em-parte;2 23;Semanas e meses (contar dias no calendário, achar o dia da semana) e ler o relógio de ponteiros.;Dias, semanas e meses
+construtor;P08;ensina;14 22;;
+construtor;P09;em-parte;6 10;Dizer onde uma coisa está usando linha e coluna, e seguir instruções de caminho com viradas.;Onde o robô para?
+construtor;P10;ensina;17;;
+construtor;P11;ensina;10;;
+construtor;P12;em-parte;6;Pirâmides, as faces do cubo e pilhas de cubos que não formam um bloco completo.;Oficina de peças · Avançado
+construtor;P13;ensina;12 18 24;;
+construtor;P14;em-parte;19;A conta de mais com troca, com números de até quatro algarismos.;Junta dez, vira dezena
+construtor;P15;ensina;20;;
+construtor;P16;ensina;18 21;;
+construtor;P17;ensina;17;;
+construtor;P18;em-parte;5;Pôr o mesmo dos dois lados e multiplicar os dois lados por um mesmo número.;O número dentro da caixa
+construtor;P19;em-parte;25;Os nomes quadrilátero e hexágono, os lados iguais e paralelos de cada figura e montar uma figura com outras, como o hexágono feito de triângulos.;Quatro cantos retos, quais figuras?
+construtor;P20;em-parte;6 7;Deslizar e refletir figuras, e dizer o que continua igual (lados, ângulos, tamanho) em cada movimento.;Girar e espelhar ou o contrário?
+construtor;P21;ensina;16;;
+construtor;P22;ensina;9 10 24;;
+construtor;P23;em-parte;8 24;A volta de figuras que não são retângulo, como um L, e a palavra perímetro, que a prova usa.;Tapetes em forma de L
+construtor;P24;em-parte;12;Negar uma frase com todo, nenhum e algum, e concluir pelo contrário: se o balão não tem bala, ele não é vermelho.;A frase falsa dos cartões
+construtor;P25;ensina;1 15 24;;
+construtor;P26;ensina;5 17;;
+inventor;EF06MA01;em-parte;1;Colocar números na reta numérica e pôr em ordem uma lista de números com vírgula. A aula compara só dois números com vírgula e nenhuma aula mostra a reta numérica.;Quem ganha, 0,8 ou 0,75?
+inventor;EF06MA02;em-parte;1 23;Conhecer outro jeito de escrever números (como o romano) e comparar com o nosso, dizer para que serve o zero e que o nosso sistema junta de dez em dez. Também não separa números com vírgula em partes (décimos e centésimos somados).;Um número escrito com letras
+inventor;EF06MA03;ensina;23 24 25 30;;
+inventor;EF06MA04;nao-aparece;;Fluxograma: transformar um passo a passo em desenho com caixas e setas, com uma pergunta de sim ou não no meio (por exemplo, para saber se um número é par).;Nove no fluxograma
+inventor;EF06MA05;em-parte;5 7;O que é número primo e número composto, o que é divisor e fator, e as regras para saber sem fazer a conta se um número divide por 3, 4, 6, 8, 9, 100 e 1000.;Primos entre vinte e trinta
+inventor;EF06MA06;em-parte;7;Problemas com divisor: repartir uma quantidade em grupos iguais sem sobrar e achar todos os tamanhos de grupo possíveis. A palavra divisor nunca é dita.;Trinta alunos, ninguém sobrando
+inventor;EF06MA07;em-parte;2;Comparar e pôr em ordem frações, entender que frações diferentes podem valer o mesmo (um meio e dois quartos) e ver a fração como resultado de uma divisão (3 chocolates para 4 pessoas).;A mesma fração em outra divisão
+inventor;EF06MA08;nao-aparece;;"Passar de fração para número com vírgula e de volta (um meio é 0,5; três quartos é 0,75) e marcar esses números na reta numérica.";A marca laranja da reta
+inventor;EF06MA09;em-parte;2;Calcular frações com o número de cima maior que 1, como dois terços de 18 ou três quartos de 40. A aula só pede metade, um terço e um quarto.;Sementes examinadas pela equipe
+inventor;EF06MA10;nao-aparece;;Somar e subtrair frações, com partes do mesmo tamanho e com partes de tamanhos diferentes (um meio mais um terço).;Painel pintado em dois turnos
+inventor;EF06MA11;nao-aparece;;Fazer contas com números com vírgula (somar, subtrair, multiplicar e dividir) e calcular potências, como 3 ao quadrado.;Um livro e um jogo
+inventor;EF06MA12;em-parte;4 24;Arredondar um número para a dezena, a centena ou o milhar mais próximo.;A centena mais próxima
+inventor;EF06MA13;ensina;3;;
+inventor;EF06MA14;em-parte;19 28;Mostrar que a igualdade também continua certa quando se soma ou se multiplica dos dois lados, para achar números em casos como um número menos 5 dá 12 ou metade de um número dá 9.;Triplicou e perdeu quatro
+inventor;EF06MA15;em-parte;8 21;Repartir quando uma parte é o dobro ou o triplo da outra e escrever a razão entre as partes e entre uma parte e o total (3 partes para um, 1 parte para o outro).;Quarenta figurinhas para dois
+inventor;EF06MA16;ensina;10;;
+inventor;EF06MA17;nao-aparece;;Contar faces, arestas e vértices (pontas) de prismas e pirâmides e ver como esses números dependem da figura da base.;Arestas de um prisma
+inventor;EF06MA18;em-parte;26;Diferenciar polígono regular (todos os lados e ângulos iguais) de não regular e reconhecer os polígonos nas faces dos sólidos.;Cada ângulo do hexágono
+inventor;EF06MA19;nao-aparece;;Os tipos de triângulo: pelos lados (três iguais, dois iguais, todos diferentes) e pelos ângulos (com canto reto, com todos menores, com um maior que o reto).;Que nome tem esse triângulo?
+inventor;EF06MA20;nao-aparece;;Os tipos de quadrilátero (quadrado, retângulo, losango, paralelogramo e trapézio), o que cada um tem de próprio e por que todo quadrado também é retângulo.;
+inventor;EF06MA21;em-parte;10;Desenhar a figura ampliada ou reduzida na malha e perceber que os ângulos continuam iguais. A aula só amplia, e a criança leva um ponto até o lugar, sem construir a figura.;
+inventor;EF06MA22;nao-aparece;;Retas paralelas e perpendiculares: o que são e como desenhar, e como montar quadriláteros com elas (com régua, esquadro ou ferramenta na tela).;
+inventor;EF06MA23;nao-aparece;;Escrever um passo a passo próprio, como os comandos para um objeto andar de um ponto a outro ou as etapas de uma dobradura.;
+inventor;EF06MA24;em-parte;4 13 30 31;Temperatura, capacidade (litro e mililitro) e área de triângulo.;Copos de uma garrafa
+inventor;EF06MA25;em-parte;11;Explicar o que o ângulo mede: a abertura entre dois lados, que não muda quando os lados ficam mais compridos. Também não mostra o ângulo de 90 graus como um quarto de volta.;Pizza de oito fatias
+inventor;EF06MA26;em-parte;11;Usar ângulo em giros (um quarto de volta, virar à direita), ponteiros do relógio, rampas e ângulo de visão. O curso só soma os ângulos de dentro dos polígonos.;Ponteiros às quatro em ponto
+inventor;EF06MA27;nao-aparece;;Medir um ângulo com o transferidor (ou uma ferramenta na tela): onde encostar e que número ler.;
+inventor;EF06MA28;em-parte;4;Ler uma planta inteira (paredes, portas e cômodos), descrever o que está ao lado do quê, desenhar uma planta simples e entender o que se vê de cima.;
+inventor;EF06MA29;em-parte;10;Ver isso no contorno do quadrado: se o lado dobra, a volta inteira também dobra. E testar outros casos, como lado três vezes maior ou lado pela metade.;Dedé e a área dobrada
+inventor;EF06MA30;em-parte;16;Escrever a chance com vírgula e em porcentagem, repetir um sorteio muitas vezes e comparar o que saiu com a chance calculada.;Cinquenta giros de roleta
+inventor;EF06MA31;nao-aparece;;Ler um gráfico: título, eixos, legenda, fonte e data, e quantas vezes cada resposta aparece. Nenhuma aula mostra um gráfico.;Turma B contra turma C
+inventor;EF06MA32;nao-aparece;;Ler dados de uma pesquisa em tabela e em gráfico, sobre temas como trânsito, lixo e consumo, e escrever uma conclusão.;Turma B contra turma C
+inventor;EF06MA33;nao-aparece;;Planejar uma pesquisa, recolher as respostas, registrar numa planilha e mostrar o resultado em tabela, gráfico e texto.;
+inventor;EF06MA34;nao-aparece;;Ler e montar desenhos com caixas e setas que mostram ligações, como cidades e estradas ou quem comanda quem.;Duas passagens pelo fluxograma
+inventor;EF07MA01;em-parte;7;A parte dos divisores: o maior pedaço ou o maior grupo que divide duas quantidades sem sobrar (máximo divisor comum).;O maior pedaço das duas fitas
+inventor;EF07MA02;ensina;3;;
+inventor;EF07MA03;nao-aparece;;Números negativos: o que são, onde ficam na reta, qual é maior e como somar e subtrair com eles (temperatura, saldo, andares).;A cidade mais gelada
+inventor;EF07MA04;nao-aparece;;Contas com números negativos: somar, subtrair, multiplicar e dividir em problemas.;Júlio perdendo pontos
+inventor;EF07MA05;ensina;12 21 30;;
+inventor;EF07MA06;ensina;9 15 21;;
+inventor;EF07MA07;nao-aparece;;Desenhar em um fluxograma os passos que resolvem um tipo de problema.;Nove no fluxograma
+inventor;EF07MA08;nao-aparece;;Comparar e pôr em ordem frações (qual é maior, três quintos ou dois terços?) e ver a fração como divisão e como razão.;Três quintos contra dois terços
+inventor;EF07MA09;nao-aparece;;Usar a fração para comparar duas quantidades: 2 partes de suco para 3 de água, 2 meninas para cada 3 meninos.;Vinte litros de tinta laranja
+inventor;EF07MA10;em-parte;1;Comparar e ordenar frações e números negativos e marcar todos eles na reta numérica.;A marca laranja da reta
+inventor;EF07MA11;em-parte;16;Dividir frações, multiplicar e dividir números com vírgula e negativos, e ver que a divisão desfaz a multiplicação nesses números.;Quantas medidas cabem?
+inventor;EF07MA12;em-parte;2 16;Problemas de somar, subtrair e dividir frações, com números com vírgula e com negativos.;Painel pintado em dois turnos
+inventor;EF07MA13;nao-aparece;;Usar uma letra para um valor que muda e liga duas quantidades (o preço depende das horas) e separar isso da letra que esconde um número só.;Posições, regras e termos
+inventor;EF07MA14;nao-aparece;;Separar sequências em que cada termo sai do anterior das que têm uma regra direta pela posição, com exemplos também na arte e nas histórias.;Posições, regras e termos
+inventor;EF07MA15;nao-aparece;;Escrever a regra de uma sequência com letra, como 3 vezes n mais 1.;Posições, regras e termos
+inventor;EF07MA16;nao-aparece;;Mostrar que duas regras escritas de jeitos diferentes podem dar sempre os mesmos números, e como conferir.;Os exemplos não escolhem uma única regra
+inventor;EF07MA17;em-parte;4;A proporção inversa (mais torneiras, menos tempo) e escrever a relação entre as duas quantidades com letras.;Seis torneiras no tanque
+inventor;EF07MA18;em-parte;19 28;Montar a equação a partir de uma história e resolver quando há uma subtração (3 vezes um número menos 5 dá 16) ou quando o número escondido aparece dos dois lados.;Horas de bicicleta alugada
+inventor;EF07MA19;em-parte;10;Multiplicar os dois números de cada canto da figura, desenhar a figura nova e ver o que acontece com número negativo.;
+inventor;EF07MA20;nao-aparece;;Espelhar uma figura na malha com coordenadas, em relação às duas linhas do plano e ao ponto (0, 0).;Reflexão no plano
+inventor;EF07MA21;nao-aparece;;Deslizar, espelhar e girar figuras, desenhar o resultado e reconhecer isso em obras de arte e construções.;Refletir sem deformar
+inventor;EF07MA22;nao-aparece;;Circunferência: todos os pontos à mesma distância do centro, como desenhar, raio e diâmetro.;Todos a cinco centímetros
+inventor;EF07MA23;nao-aparece;;Os ângulos que aparecem quando uma reta corta duas retas paralelas: quais são iguais e quais juntos dão meia volta.;Uma avenida corta duas ruas
+inventor;EF07MA24;em-parte;11;Desenhar um triângulo com três medidas dadas e saber quando as três medidas não fecham um triângulo.;Três varetas que se fecham
+inventor;EF07MA25;nao-aparece;;Por que o triângulo não se deforma e o quadrado sim, e onde isso é usado (telhados, pontes, torres).;
+inventor;EF07MA26;nao-aparece;;Escrever e desenhar em fluxograma o passo a passo para construir um triângulo quando se conhecem os três lados.;
+inventor;EF07MA27;em-parte;11 26;Repartir a soma para achar cada ângulo do polígono regular (540 dividido por 5 dá 108), o ângulo de fora e por que certas figuras cobrem o chão sem buracos.;Cada ângulo do hexágono
+inventor;EF07MA28;nao-aparece;;Escrever e desenhar em fluxograma o passo a passo para construir um quadrado ou um triângulo de lados iguais a partir da medida do lado.;
+inventor;EF07MA29;ensina;4 13 30;;
+inventor;EF07MA30;em-parte;13;Metro cúbico e decímetro cúbico, quanto cabe de um no outro e a ligação com o litro.;Litros de um aquário
+inventor;EF07MA31;em-parte;12;Como calcular a área do triângulo, do paralelogramo, do losango e do trapézio.;Quanto espaço tem o triângulo?
+inventor;EF07MA32;em-parte;12;Figuras que precisam ser cortadas em triângulos ou em metades de quadradinho.;Um triângulo de base oito
+inventor;EF07MA33;nao-aparece;;O número pi: medir a volta e o diâmetro de coisas redondas, ver que a volta tem sempre pouco mais de três diâmetros e usar isso em problemas.;Quantos diâmetros dão a volta?
+inventor;EF07MA34;nao-aparece;;Fazer muitos sorteios ou uma simulação na tela, anotar quantas vezes cada resultado sai e usar isso para estimar a chance.;Uma amostra não é uma promessa
+inventor;EF07MA35;em-parte;20;A distância entre o menor e o maior valor (amplitude) e o que ela diz sobre confiar na média, usando dados de uma pesquisa.;
+inventor;EF07MA36;nao-aparece;;Planejar uma pesquisa, decidir se dá para perguntar a todos ou só a uma parte das pessoas e apresentar o resultado em relatório, tabela e gráfico.;
+inventor;EF07MA37;nao-aparece;;Ler o gráfico de pizza e saber quando ele é uma boa escolha.;Quem vai de ônibus?
+inventor;P01;ensina;1;;
+inventor;P02;ensina;23 28;;
+inventor;P03;ensina;2 25 29;;
+inventor;P04;ensina;9 20;;
+inventor;P05;em-parte;11 32;Dizer o que faz de uma figura um quadrado ou um retângulo (lados iguais e cantos retos) e reconhecer triângulos com lados iguais.;Que nome tem esse triângulo?
+inventor;P06;nao-aparece;;Deslizar e espelhar figuras e dizer em que posição elas ficam.;Deslocar sem deformar
+inventor;P07;em-parte;31;Semanas e meses: quantos dias tem cada mês, em que dia da semana cai uma data e quantos dias há entre duas datas. O relógio de ponteiros também não aparece.;Terça-feira e mais sessenta dias
+inventor;P08;ensina;4 30;;
+inventor;P09;em-parte;10;Localização no espaço: o que está em cima, embaixo, atrás e à esquerda de outra pessoa, e direções depois de virar.;Para onde estou olhando?
+inventor;P10;ensina;19;;
+inventor;P11;nao-aparece;;Contar quantos caminhos diferentes existem de um lugar a outro numa malha ou num mapa.;Dois para lá, dois para cima
+inventor;P12;ensina;12 13;;
+inventor;P13;ensina;15 17 29;;
+inventor;P14;ensina;23;;
+inventor;P15;ensina;24;;
+inventor;P16;ensina;25 29;;
+inventor;P17;em-parte;19;Usar uma tabela de código para cifrar e decifrar (cada letra ou desenho vale um número) e descobrir algarismos escondidos numa conta armada.;Letras no lugar de algarismos
+inventor;P18;ensina;19 23;;
+inventor;P19;em-parte;11;Os tipos de triângulo e de quadrilátero e o hexágono de lados iguais, que se divide em seis triângulos iguais.;Dois lados iguais, que ângulos?
+inventor;P20;nao-aparece;;Deslizar, espelhar e girar figuras e dizer o que não muda (tamanho e forma) e o que muda (posição e lado).;Um quarto de volta
+inventor;P21;ensina;22;;
+inventor;P22;em-parte;14;Quando se deve somar em vez de multiplicar: separar em casos que não se misturam, contar cada um e somar.;Uma opção ou duas etapas?
+inventor;P23;ensina;12;;
+inventor;P24;em-parte;17;Negar uma frase (o contrário de todos chegaram é alguém não chegou), concluir a partir do não (quem está sem capacete não vai ao passeio) e problemas de quem diz a verdade e quem mente.;E, ou e negação
+inventor;P25;ensina;15 32;;
+inventor;P26;ensina;19;;
+inventor;P27;em-parte;1;Números negativos, o que os sinais significam e a reta numérica.;Dois jogadores no negativo
+inventor;P28;em-parte;24 25;Potências (2 elevado a 5) e a ordem das contas numa expressão, com e sem parênteses.;Parênteses no fim da conta
+inventor;P29;em-parte;5 25;As regras para saber se um número divide por 3, 4, 6 e 9 sem fazer a conta, os divisores de um número e os primos.;Um buraco no meio do número
+inventor;P30;em-parte;2 3 19;O trabalho com frações que esse nível cobra: comparar, simplificar, somar e subtrair, e passar de fração para porcentagem.;Três quintos contra dois terços
+inventor;P31;em-parte;9 26;Sequências que crescem, regra escrita com letra para qualquer posição e sequências em que cada número sai dos anteriores.;Posições, regras e termos
+inventor;P32;em-parte;10 11;Ângulos que se completam em meia volta, ângulos entre retas paralelas, ângulo de fora do triângulo e triângulo com dois lados iguais.;Uma avenida corta duas ruas
+inventor;P33;em-parte;13;Vistas (o que se vê de frente, de lado e de cima) e planificações (a caixa aberta: que face fica de frente para qual).;Torres vistas de frente
+inventor;P34;ensina;6 18 27;;
+inventor;P35;em-parte;1 14;Contagens com três ou mais escolhas seguidas, filas e senhas em que não se pode repetir, duplas em que a ordem não importa e juntar soma e multiplicação no mesmo problema.;Todos os objetos em uma fila
+inventor;P36;ensina;15;;
+arquiteto;EF08MA01;nao-aparece;;Potências com expoente maior que 2, expoente zero e expoente negativo, as contas entre potências e a notação científica (escrever 360.000 como 3,6 × 10⁵).;Quando o expoente fica negativo
+arquiteto;EF08MA02;em-parte;23;Escrever a raiz como potência de expoente fracionário (raiz de 25 é 25 elevado a 1/2) e trabalhar com raiz cúbica e outras raízes.;Elevar a um meio
+arquiteto;EF08MA03;ensina;4;;
+arquiteto;EF08MA04;ensina;11;;
+arquiteto;EF08MA05;nao-aparece;;O que é uma dízima periódica e como achar a fração que gera a dízima (0,777… = 7/9).;Um 7 que não acaba
+arquiteto;EF08MA06;em-parte;13 29;Calcular o valor de expressões com potência, com número negativo no lugar da letra e com duas letras, e juntar termos parecidos antes de substituir.;Um x negativo entra na conta
+arquiteto;EF08MA07;em-parte;13 28;Marcar no plano os pares que servem numa equação como x + y = 6, ver que eles formam uma reta e desenhar essa reta.;Onde as retas se cruzam
+arquiteto;EF08MA08;ensina;10 28;;
+arquiteto;EF08MA09;em-parte;23;Resolver equações com um número na frente do x² (como 3x² = 75) e dar as duas respostas, a positiva e a negativa, quando o problema não é de medida.;Três vezes um quadrado
+arquiteto;EF08MA10;em-parte;3;Escrever os passos num fluxograma e achar a regra de sequências que crescem (como 4, 7, 10… palitos), não só das que repetem um bloco.;Palitos para dez quadrados
+arquiteto;EF08MA11;nao-aparece;;Sequência em que cada número nasce do anterior ou dos dois anteriores (1, 1, 2, 3, 5, 8…), descobrir essa regra e montar o fluxograma que gera os próximos.;Cada número nasce de dois
+arquiteto;EF08MA12;em-parte;12;Grandezas inversamente proporcionais (uma dobra, a outra cai pela metade), a frase algébrica delas, e o gráfico de cada tipo no plano.;Três tabelas, uma proporção
+arquiteto;EF08MA13;em-parte;12;Problemas de proporção inversa (mais pessoas, menos dias) e problemas de proporção direta fora da escala de mapa.;Quando uma cresce e a outra diminui
+arquiteto;EF08MA14;nao-aparece;;O que são triângulos congruentes (iguais em tudo), os casos de congruência, e usar isso para provar propriedades do paralelogramo, do losango e do retângulo.;Paralelogramo partido pela diagonal
+arquiteto;EF08MA15;nao-aparece;;Construir na tela, com régua e compasso virtuais, a mediatriz, a bissetriz, ângulos de 90°, 60°, 45° e 30° e polígonos regulares.;
+arquiteto;EF08MA16;nao-aparece;;Descrever, em texto e em fluxograma, os passos para desenhar um hexágono regular a partir do ângulo do centro (60°).;
+arquiteto;EF08MA17;nao-aparece;;O que são mediatriz (pontos à mesma distância de dois pontos) e bissetriz (pontos à mesma distância de dois lados), e usá-las para resolver problemas de lugar.;
+arquiteto;EF08MA18;nao-aparece;;Translação, reflexão e rotação de figuras, e o resultado de fazer uma depois da outra.;Simetria e reflexão por coordenadas
+arquiteto;EF08MA19;em-parte;15 35;Área do círculo, do paralelogramo, do trapézio e do losango. E explicar por que a área do triângulo é metade de base vezes altura: hoje a conta aparece pronta.;Quantos π cabem no círculo?
+arquiteto;EF08MA20;em-parte;18;A relação entre metro cúbico e litro (1 m³ são 1.000 litros) e problemas de capacidade com ela.;Um metro de cada lado
+arquiteto;EF08MA21;ensina;18;;
+arquiteto;EF08MA22;em-parte;20;Que as chances de todos os resultados somam 1 (100%) e usar isso para achar a chance de algo não acontecer.;E se não chover amanhã?
+arquiteto;EF08MA23;nao-aparece;;Os tipos de gráfico (colunas, barras, linhas, setores) e qual deles serve melhor para cada conjunto de dados.;Um gráfico para a temperatura
+arquiteto;EF08MA24;nao-aparece;;Juntar medidas em faixas (por exemplo, alturas de 150 a 159 cm), contar quantas caem em cada faixa e montar a tabela de frequências.;Os mais altos em porcentagem
+arquiteto;EF08MA25;em-parte;25;A moda (o valor que mais aparece) e a amplitude (do menor ao maior), para dizer se os dados estão espalhados. E a mediana quando há um número par de valores.;Da menor à maior nota
+arquiteto;EF08MA26;nao-aparece;;Por que pesquisar só uma parte das pessoas, em vez de todas, e as maneiras de escolher essa parte: por sorteio, de tantos em tantos, ou por grupos.;Quem responde pela escola inteira?
+arquiteto;EF08MA27;nao-aparece;;Planejar e fazer uma pesquisa com amostra: pergunta, quem responde, tabela, gráfico, média, mediana e moda, amplitude e conclusão escrita.;Quem responde pela escola inteira?
+arquiteto;EF09MA01;nao-aparece;;Que existem medidas que nenhuma fração expressa, como a diagonal do quadrado de lado 1 e a altura do triângulo equilátero de lado 1.;O lado por trás da diagonal
+arquiteto;EF09MA02;nao-aparece;;O que é um número irracional (infinitas casas que não se repetem) e onde ficam na reta numérica raízes como √2 e √30.;Entre quais vizinhos mora √30?
+arquiteto;EF09MA03;nao-aparece;;Contas com raízes que não são exatas, com números negativos e com potências de expoente fracionário, como 8 elevado a 2/3.;Oito elevado a dois terços
+arquiteto;EF09MA04;nao-aparece;;Problemas com raízes não exatas, π e números negativos, e com números muito grandes ou muito pequenos em notação científica.;Fio de cabelo contra bactéria
+arquiteto;EF09MA05;em-parte;11;Descobrir de quantos por cento foi a mudança (de R$ 200 para R$ 240, por exemplo), ler o fator 1,2 como aumento de 20% e resolver problemas de juros.;Descobrir a mudança percentual
+arquiteto;EF09MA06;em-parte;13;Montar o gráfico de uma função a partir da tabela, ler um gráfico (onde sobe, onde desce, quanto vale) e ver funções que não são de reta.;Uma reta sobe, outra desce
+arquiteto;EF09MA07;nao-aparece;;Velocidade média (quilômetros por hora), densidade demográfica (habitantes por km²) e outras razões entre grandezas diferentes.;Escala, velocidade e densidade
+arquiteto;EF09MA08;em-parte;12;Proporção inversa, dividir uma quantia em partes proporcionais (R$ 200 na razão 2 para 3) e problemas com três grandezas.;Repartir na razão escolhida
+arquiteto;EF09MA09;em-parte;37;O quadrado da soma e da diferença com letras, a diferença de dois quadrados, a fatoração (o caminho de volta) e a equação do 2º grau resolvida por fatoração.;Desmontar em dois parênteses
+arquiteto;EF09MA10;nao-aparece;;Os ângulos que uma reta forma ao cortar duas paralelas: quais são iguais, quais somam 180° e por quê.;A avenida que corta duas ruas
+arquiteto;EF09MA11;nao-aparece;;Arco, ângulo no centro e ângulo inscrito na circunferência, e a relação entre eles (o inscrito é metade do central).;Visto do centro e da borda
+arquiteto;EF09MA12;em-parte;15;Como saber que dois triângulos são semelhantes sem medir tudo: dois ângulos iguais, dois lados proporcionais com o ângulo entre eles igual, ou três lados proporcionais.;Mesmo ângulo, lados maiores
+arquiteto;EF09MA13;em-parte;16;As outras relações do triângulo retângulo (a altura sobre a hipotenusa e os pedaços em que ela a divide) e a demonstração por semelhança de triângulos.;A altura encontra a hipotenusa
+arquiteto;EF09MA14;em-parte;16;Retas paralelas cortadas por secantes (teorema de Tales) e problemas de sombra e de altura feitos com essa proporção.;Triângulos que se repetem
+arquiteto;EF09MA15;nao-aparece;;Escrever, em texto e em fluxograma, os passos para desenhar um polígono regular com o lado conhecido, usando régua e compasso na tela.;
+arquiteto;EF09MA16;em-parte;14;O ponto médio de um segmento, a distância entre dois pontos quando nenhum deles é a origem, e o perímetro e a área de figuras desenhadas no plano.;Volta completa no triângulo
+arquiteto;EF09MA17;nao-aparece;;As vistas de um objeto (de frente, de cima e de lado) e o desenho em perspectiva.;Degraus vistos de frente
+arquiteto;EF09MA18;nao-aparece;;Unidades para medidas enormes ou minúsculas: ano-luz, micrômetro, nanômetro, megabyte, gigabyte e terabyte.;O último vídeo cabe no cartão?
+arquiteto;EF09MA19;em-parte;18;O volume do cilindro (que depende da área do círculo, também ausente) e o de prismas com base que não é retângulo.;Quanto cabe nessa lata?
+arquiteto;EF09MA20;em-parte;20;Eventos independentes: calcular a chance quando a primeira vez não muda a segunda, como duas moedas, dois dados ou uma ficha que volta ao saco.;A ficha volta ao saco
+arquiteto;EF09MA21;nao-aparece;;Ler gráficos de notícia e propaganda e achar o que engana: eixo que não começa no zero, escala torta, legenda errada, falta de fonte ou de data.;O gráfico que exagera
+arquiteto;EF09MA22;nao-aparece;;Escolher entre colunas, linhas e setores e construir o gráfico a partir dos dados.;Um gráfico para a temperatura
+arquiteto;EF09MA23;nao-aparece;;Fazer uma pesquisa com amostra sobre um tema da vida real e contar o resultado com tabela, gráfico, média, mediana, amplitude e conclusão.;Quem responde pela escola inteira?
+arquiteto;P01;ensina;1;;
+arquiteto;P02;ensina;36;;
+arquiteto;P03;ensina;2 37;;
+arquiteto;P04;ensina;3;;
+arquiteto;P05;ensina;17;;
+arquiteto;P06;nao-aparece;;Deslizar, espelhar e reconhecer uma figura em outra posição.;O espelho no eixo y
+arquiteto;P07;em-parte;34;Semanas (descobrir o dia da semana daqui a tantos dias) e um exemplo de intervalo que passa de um mês para o outro.;Segunda-feira mais 45 dias
+arquiteto;P08;ensina;12 33;;
+arquiteto;P09;em-parte;14;Localização no espaço: em que andar, fileira e coluna está um cubo, e o que se vê de cada lado.;O bloco visto de cima
+arquiteto;P10;ensina;24;;
+arquiteto;P11;nao-aparece;;Contar de quantas maneiras se vai de um ponto a outro numa malha, inclusive passando por um ponto obrigatório ou desviando dele.;Quatro à direita, dois acima
+arquiteto;P12;ensina;15 18;;
+arquiteto;P13;ensina;19 21;;
+arquiteto;P14;ensina;36;;
+arquiteto;P15;ensina;37;;
+arquiteto;P16;ensina;7 38;;
+arquiteto;P17;ensina;24;;
+arquiteto;P18;ensina;24;;
+arquiteto;P19;ensina;17 31;;
+arquiteto;P20;nao-aparece;;Deslizar, espelhar e girar uma figura, e dizer o que não muda: tamanho, ângulos e forma.;O espelho no eixo y
+arquiteto;P21;ensina;27;;
+arquiteto;P22;ensina;4 35;;
+arquiteto;P23;ensina;35 37;;
+arquiteto;P24;em-parte;21;"A negação: dizer o contrário exato de uma frase com ""todo"", ""algum"", ""e"", ""ou"". E problemas de quem fala a verdade e quem mente.";Negar dois quantificadores
+arquiteto;P25;ensina;35;;
+arquiteto;P26;ensina;24;;
+arquiteto;P27;em-parte;2;Números negativos (somar, subtrair, multiplicar, comparar) e a reta numérica, com frações e negativos no lugar certo.;Do menos sete ao quatro
+arquiteto;P28;em-parte;29;Potências além do quadrado, as regras de conta entre potências e expressões que misturam potência, negativos e parênteses.;Juntando potências de dois
+arquiteto;P29;ensina;7;;
+arquiteto;P30;ensina;2 11 24;;
+arquiteto;P31;em-parte;3 31;Recorrência: sequências em que cada termo nasce do anterior, e a fórmula de sequências que crescem de tanto em tanto.;Cada número nasce de dois
+arquiteto;P32;em-parte;17;Por que os ângulos do triângulo somam 180° (o curso usa isso como já sabido), ângulos opostos e vizinhos, retas paralelas, triângulo isósceles e ângulo de fora.;Isósceles de ponta fina
+arquiteto;P33;em-parte;18;As vistas (de frente, de cima, de lado) e a planificação, que é o sólido aberto no plano.;Duas vistas, poucos cubos
+arquiteto;P34;ensina;8 30;;
+arquiteto;P35;ensina;4 19;;
+arquiteto;P36;ensina;5;;
+arquiteto;P37;em-parte;6 8;Potências e suas regras, comparar e operar frações diferentes e dízimas.;Potência da potência
+arquiteto;P38;em-parte;12 15;Proporção em problemas comuns (receita, produção, preço), divisão em partes proporcionais e proporção inversa.;Repartir na razão escolhida
+arquiteto;P39;ensina;31;;
+arquiteto;P40;em-parte;15 35;A área do círculo e o comprimento da circunferência. No triângulo, falta explicar por que se divide por dois.;Quantos π cabem no círculo?
+arquiteto;P41;em-parte;15 16;As transformações que não mudam o tamanho (deslizar, espelhar e girar), triângulos congruentes e o teorema de Tales.;Simetria e reflexão por coordenadas
+arquiteto;P42;em-parte;10 29;"Desigualdades: resolver ""é maior que"" e ""é no máximo"" com letra e dizer todos os valores que servem.";
+arquiteto;P43;em-parte;19;Escolher três ou mais sem ordem (dividir por 6, por 24) e as aplicações comuns: comissões, apertos de mão, jogos entre times. Também a diferença entre escolher um grupo e escolher com cargos.;Trios com cinco pessoas
+arquiteto;P44;em-parte;25 29;Ler dados em tabelas e em gráficos de colunas, linhas e setores, que é como a prova costuma trazer os dados.;Pessoas na fatia do ônibus
+arquiteto;P45;em-parte;14;A equação da reta: desenhar a reta de uma regra, achar a regra de uma reta que passa por dois pontos e saber se um ponto está nela. E os pontos com número negativo.;Dois pontos e a fórmula
+visionario;EM13MAT101;em-parte;7;Ler o gráfico de uma função: onde sobe, onde desce, onde sobe mais depressa. E a taxa de variação média quando o crescimento não é constante, em situações de economia e de Ciências.;Retas e taxas
+visionario;EM13MAT102;nao-aparece;;Analisar gráficos, tabelas e amostras de pesquisas publicadas e achar o que engana: escala cortada, amostra mal escolhida, gráfico fora de proporção.;Pesquisa na porta da biblioteca
+visionario;EM13MAT103;em-parte;4 36;Unidades de armazenamento e de velocidade de dados (byte, megabyte, gigabyte, megabits por segundo), os prefixos do Sistema Internacional e a leitura de um texto científico ou de notícia que use essas unidades.;Baixar um arquivo de 1,5 GB
+visionario;EM13MAT104;nao-aparece;;Entender como se calculam e o que dizem os índices sociais e econômicos: inflação, IDH, taxa de desemprego, renda por habitante.;Salário maior, compra menor
+visionario;EM13MAT105;em-parte;15;Translação, reflexão e rotação, as combinações delas e o uso para construir figuras e analisar obras de arte, construções e fractais.;Giro de 90° contra o relógio
+visionario;EM13MAT106;nao-aparece;;Usar probabilidade para decidir com risco: comparar tratamentos, métodos, seguros ou exames olhando a chance de dar errado.;A conta da seguradora
+visionario;EM13MAT201;em-parte;18 36 38;Capacidade em litros e mililitros, e a ligação entre volume e litro. Também falta medir de verdade alguma coisa do lugar onde o estudante vive e propor uma ação com essas medidas.;Quantos litros tem a lata?
+visionario;EM13MAT202;nao-aparece;;Planejar uma pesquisa por amostra, coletar os dados, fazer os gráficos, calcular amplitude e desvio padrão e escrever o relatório.;Da amostra para a cidade
+visionario;EM13MAT203;nao-aparece;;Montar uma planilha com fórmulas (orçamento da família, simulador de juros) e usar o resultado para tomar uma decisão.;A2 vezes B2 na planilha
+visionario;EM13MAT301;ensina;31;;
+visionario;EM13MAT302;em-parte;4 7;Montar modelos com função do 2º grau (área, lançamento, lucro).;Funções para modelar
+visionario;EM13MAT303;nao-aparece;;Juros simples e juros compostos: calcular os dois, comparar em tabela ou gráfico e ver que um cresce sempre o mesmo tanto e o outro cresce cada vez mais.;Progressões geométricas
+visionario;EM13MAT304;nao-aparece;;Função exponencial: escrever, calcular e interpretar o que cresce ou diminui multiplicando sempre pelo mesmo número.;O boato que dobra
+visionario;EM13MAT305;nao-aparece;;Logaritmo: o que é, como calcular e como usar em terremotos, pH, radioatividade e juros.;Exponenciais e logaritmos
+visionario;EM13MAT306;nao-aparece;;Funções seno e cosseno no plano cartesiano e o uso delas em marés, som, roda-gigante e fases da lua: altura máxima, período.;Quando a onda se repete?
+visionario;EM13MAT307;em-parte;19 40;Deduzir as áreas do paralelogramo, do trapézio, do losango e do círculo, cortar e remontar figuras e estimar a área de um terreno irregular.;Áreas por decomposição
+visionario;EM13MAT308;em-parte;15 16 19;Lei dos senos, lei dos cossenos, cosseno, tangente e congruência de triângulos.;Leis dos senos e dos cossenos
+visionario;EM13MAT309;em-parte;18 26;Área total dos sólidos (quanto material para forrar ou pintar) e o cálculo de cilindro, cone e esfera, com o raio e o número pi.;Planificações e áreas
+visionario;EM13MAT310;em-parte;11 12;Escolher três ou mais elementos quando a ordem não importa (uma comissão de três entre oito) e organizar a contagem com o diagrama de árvore.;Contar com estratégia
+visionario;EM13MAT311;ensina;20;;
+visionario;EM13MAT312;ensina;20;;
+visionario;EM13MAT313;nao-aparece;;Notação científica, algarismos significativos, algarismo duvidoso e a ideia de que toda medida tem erro.;Quais zeros contam?
+visionario;EM13MAT314;em-parte;4 7;Velocidade média, densidade demográfica, densidade de um material, vazão e energia elétrica: nenhuma dessas grandezas é ensinada.;Gente por quilômetro quadrado
+visionario;EM13MAT315;em-parte;32;Registrar o passo a passo em um fluxograma, com começo, decisão de sim ou não, repetição e fim.;O 7 chega ao fluxograma
+visionario;EM13MAT316;em-parte;28;Moda, amplitude, variância e desvio padrão.;Oito números e um desvio
+visionario;EM13MAT401;em-parte;4 24;Passar da fórmula para o desenho: marcar pontos, traçar a reta e ligar os números da fórmula à inclinação e ao ponto em que a reta corta o eixo.;A expressão vira gráfico
+visionario;EM13MAT402;nao-aparece;;Função do 2º grau e a parábola: passar da fórmula para o gráfico e reconhecer o caso em que um valor é proporcional ao quadrado do outro.;Parábolas
+visionario;EM13MAT403;nao-aparece;;Comparar as funções exponencial e logarítmica em tabela e em gráfico: para que valores existem, que resultados dão e como crescem.;Potência e logaritmo se correspondem
+visionario;EM13MAT404;em-parte;4 7;Funções com regras diferentes por faixa (Imposto de Renda, conta de água e de luz), o gráfico delas e onde crescem, diminuem e que valores alcançam.;Conta de água em duas faixas
+visionario;EM13MAT405;nao-aparece;;Escrever um algoritmo em linguagem de programação: variável, condição e repetição.;O que s acumula no laço
+visionario;EM13MAT406;nao-aparece;;Montar e ler tabela de frequências e o gráfico correspondente a partir de uma amostra.;Tempo de ônibus em barras
+visionario;EM13MAT407;nao-aparece;;Histograma, diagrama de caixa e ramos e folhas: ler, comparar e escolher o mais adequado.;De ponta a ponta da caixa
+visionario;EM13MAT501;em-parte;7 24;Marcar os pares da tabela no plano cartesiano e reconhecer, pelo alinhamento dos pontos, que a regra é do 1º grau.;A expressão vira gráfico
+visionario;EM13MAT502;em-parte;10 15;Marcar os pontos no plano cartesiano, ver a curva e reconhecer a função do tipo y igual a a vezes x ao quadrado.;Onde a parábola muda de direção
+visionario;EM13MAT503;nao-aparece;;Achar o ponto mais alto ou mais baixo de uma função do 2º grau (o vértice da parábola) em problemas de área, lucro ou lançamento.;Funções para modelar
+visionario;EM13MAT504;em-parte;18;Volume do cone e o cálculo do cilindro com a área do círculo.;Volumes
+visionario;EM13MAT505;em-parte;14;Ladrilhar com peças diferentes juntas, como octógono com quadrado, e praticar: a prática da aula é só de soma de ângulos.;Polígonos que cobrem o chão
+visionario;EM13MAT506;em-parte;15;Desenhar os gráficos do perímetro e da área quando o lado muda e dizer que um é do 1º grau e o outro do 2º grau.;10% no lado, quanto na área?
+visionario;EM13MAT507;em-parte;10 14;A progressão aritmética com esse nome, o termo geral e a soma para qualquer começo e qualquer razão, e a ligação com a função do 1º grau.;Progressões aritméticas
+visionario;EM13MAT508;nao-aparece;;Progressão geométrica: razão, termo geral, soma e a ligação com a função exponencial.;Progressões geométricas
+visionario;EM13MAT509;nao-aparece;;Como as projeções cilíndrica e cônica usadas nos mapas mudam ângulos e áreas.;O que Mercator deforma?
+visionario;EM13MAT510;nao-aparece;;Pôr dados de duas variáveis em um gráfico de pontos e usar uma reta para descrever a tendência.;Quatro horas a mais de estudo
+visionario;EM13MAT511;em-parte;20;Espaço amostral que não se conta um por um, como a chance de um ponto cair em uma região ou de um instante cair em um intervalo de tempo.;
+visionario;P01;ensina;1;;
+visionario;P02;ensina;36 39;;
+visionario;P03;ensina;2 41;;
+visionario;P04;ensina;3;;
+visionario;P05;ensina;14 15;;
+visionario;P06;nao-aparece;;Deslizar, espelhar e girar figuras e dizer como ficam depois do movimento.;Espelho no eixo y
+visionario;P07;ensina;37;;
+visionario;P08;ensina;4 36;;
+visionario;P09;ensina;17 25;;
+visionario;P10;ensina;27;;
+visionario;P11;em-parte;9;Contar os caminhos em uma malha ou em um mapa, somando em cada esquina os jeitos de chegar até ela.;Quando subir na grade?
+visionario;P12;ensina;15 18;;
+visionario;P13;ensina;1 21;;
+visionario;P14;ensina;39;;
+visionario;P15;ensina;40;;
+visionario;P16;ensina;41;;
+visionario;P17;ensina;27;;
+visionario;P18;ensina;27;;
+visionario;P19;ensina;14;;
+visionario;P20;nao-aparece;;Translação, reflexão e giro, e o que não muda neles: medidas dos lados, ângulos e área.;Meia volta na origem
+visionario;P21;ensina;30;;
+visionario;P22;ensina;12;;
+visionario;P23;ensina;15 38;;
+visionario;P24;ensina;21;;
+visionario;P25;ensina;38;;
+visionario;P26;ensina;27;;
+visionario;P27;em-parte;2 41;Somar, subtrair e multiplicar números negativos, a regra dos sinais, comparar frações e marcar negativos e frações na reta numérica.;Triplicar um número negativo
+visionario;P28;em-parte;32 40;Propriedades das potências: multiplicar e dividir potências de mesma base, potência de potência, expoente zero e negativo.;Dividir potências de dois
+visionario;P29;ensina;5 41;;
+visionario;P30;ensina;2;;
+visionario;P31;ensina;3 9;;
+visionario;P32;em-parte;14;Ângulos opostos pelo vértice, ângulos entre retas paralelas cortadas por outra reta, ângulo externo do triângulo e os ângulos iguais do triângulo isósceles.;Uma transversal entre paralelas
+visionario;P33;em-parte;18;Vistas (de frente, de lado e de cima) e planificações de cubos e blocos.;Duas vistas, quantos cubos?
+visionario;P34;ensina;42;;
+visionario;P35;ensina;11 12;;
+visionario;P36;ensina;13;;
+visionario;P37;em-parte;5 23;Número racional como decimal exato ou dízima, passar dízima para fração, e as propriedades das potências, com expoente negativo.;Centésima casa de um sétimo
+visionario;P38;ensina;4;;Mais torneiras, menos horas
+visionario;P39;ensina;14;;
+visionario;P40;em-parte;19 38;Área do círculo e comprimento da circunferência, com o número pi.;Um círculo medido em π
+visionario;P41;em-parte;15;Translação, reflexão e rotação, no papel quadriculado ou com coordenadas, e o uso delas para resolver problemas de figuras.;Giro de 90° contra o relógio
+visionario;P42;em-parte;7 31;Resolver uma desigualdade passo a passo, com a troca de sentido ao dividir por negativo, e resolver a equação do 2º grau.;A desigualdade pode mudar de sentido
+visionario;P43;em-parte;11;Escolher grupos de três ou mais (dividir pelas ordens repetidas, com o fatorial) e aplicar em comissões, triângulos e jogos.;Triângulos entre doze pontos
+visionario;P44;em-parte;28 32;Ler dados em tabelas e gráficos (barras, setores, linhas) e seguir um algoritmo com decisão ou repetição.;Quantos passos do 6 ao 1?
+visionario;P45;em-parte;17 31;Achar a equação da reta que passa por dois pontos, calcular a inclinação e desenhar a reta a partir da equação.;Retas e taxas
+visionario;P46;em-parte;34;Multiplicar, dividir e simplificar raízes, tirar a raiz do denominador e usar expoente em fração.;√72 em versão enxuta
+visionario;P47;em-parte;24 32;Gráficos de funções: reta, parábola, módulo e exponencial, com deslocamentos. E outras equações funcionais além da regra da soma.;O mesmo desenho em outro lugar
+visionario;P48;ensina;8;;Coeficientes e raízes
+visionario;P49;ensina;9 10;;Somas de progressões
+visionario;P50;em-parte;11 33;Repartir em quatro ou mais caixas, que pede escolher três ou mais lugares para os separadores.;Quatro objetos, quatro caixas
+visionario;P51;em-parte;16 17;Ângulos e tangentes no círculo, congruência de triângulos, teorema de Tales e as linhas do triângulo: mediana, altura e bissetriz.;Círculos
+visionario;P52;em-parte;17;Equação da reta, retas paralelas e perpendiculares e equação da circunferência.;Circunferência no plano
+visionario;P53;em-parte;15 18;No plano, o círculo e a congruência. No espaço, cilindro, cone, esfera, área total, cortes de sólidos e a posição de retas e planos.;Um corte por três cantos
+visionario;P54;em-parte;25;Distância entre dois pontos no espaço, distância de ponto a plano, equação da esfera e reta que não sai da origem.;Distância em três direções
+visionario;P55;em-parte;19;Cosseno, tangente, lei dos senos, lei dos cossenos e o seno de ângulo maior que noventa graus.;Leis dos senos e dos cossenos
+visionario;P56;em-parte;13 33;Permutações (com e sem letras repetidas), combinações de três ou mais, sobreposição de três grupos e contagem em círculo.;Repetições e arrumações
+visionario;P57;ensina;20;;
+visionario;P58;ensina;21 23;;
+visionario;P59;em-parte;6 8;Resolver a equação do 2º grau, relacionar raízes e coeficientes, procurar raízes inteiras ou em fração e lidar com raiz repetida.;Encontre todas as raízes reais
+realizador;P01;ensina;1 58;;
+realizador;P02;ensina;1 54;;
+realizador;P03;ensina;3 9 15;;
+realizador;P04;ensina;2 8 41;;
+realizador;P05;em-parte;37 57;O que faz uma figura ser quadrado ou retângulo (quatro cantos retos, lados opostos iguais), que todo quadrado também é retângulo, e os tipos de triângulo pelos lados (três lados iguais, dois iguais, todos diferentes).;Dois lados iguais e 40 graus
+realizador;P06;nao-aparece;;Deslizar uma figura (translação) e refletir uma figura no espelho (reflexão). Nenhuma aula mostra uma figura e a sua cópia deslizada ou espelhada.;Reflexo no espelho d’água
+realizador;P07;em-parte;2 12 14;Ler o relógio de ponteiros e dizer quantos dias tem cada mês (28, 30 ou 31, e o ano bissexto).;Ponteiros às quatro em ponto
+realizador;P08;ensina;5 50;;
+realizador;P09;ensina;6 27 65;;
+realizador;P10;ensina;48;;
+realizador;P11;ensina;6 10;;
+realizador;P12;ensina;3 11 29;;
+realizador;P13;ensina;19 33 52;;
+realizador;P14;ensina;54;;
+realizador;P15;ensina;55;;
+realizador;P16;ensina;22 56;;
+realizador;P17;em-parte;48;Código com chave: trocar letras ou figuras por números seguindo uma tabela, escrever e ler a mensagem, e contas em que cada letra esconde um algarismo.;
+realizador;P18;ensina;9 48;;
+realizador;P19;em-parte;28 57;"O hexágono (nem o nome aparece) e que ele se parte em seis triângulos iguais; os tipos de quadrilátero (paralelogramo, trapézio, losango) e os tipos de triângulo.";Hexágonos em volta de um ponto
+realizador;P20;em-parte;16;Deslizar (translação) e espelhar (reflexão) uma figura, e o que fica igual nesses movimentos: lados, ângulos e tamanho.;Girar antes ou refletir antes?
+realizador;P21;ensina;53;;
+realizador;P22;ensina;18 30;;
+realizador;P23;ensina;11 17;;
+realizador;P24;em-parte;39 46;"Negar uma frase: o contrário de ""todos são"" é ""existe um que não é"", e não ""nenhum é""; negar frases com ""e"" e com ""ou""; e que ""se A, então B"" garante ""se não é B, então não é A"".";O contrário de todos é nenhum?
+realizador;P25;ensina;1 52;;
+realizador;P26;ensina;4 9;;
+realizador;P27;em-parte;15;Somar, subtrair, multiplicar e dividir com números negativos (regra dos sinais), pôr negativos, frações e números com vírgula em ordem, e marcar todos eles na reta numérica.;Da noite gelada à tarde
+realizador;P28;em-parte;37 55;A ordem das contas numa expressão (parênteses, potência, vezes e dividir, mais e menos) e as regras de potência: multiplicar e dividir com a mesma base, expoente zero.;Potências de dois multiplicadas
+realizador;P29;em-parte;12 22 24;As regras para saber sem dividir se um número é divisível por 2, 3, 4, 5, 6, 9 ou 10, e o maior divisor comum (MDC).;Complete para dividir por nove
+realizador;P30;em-parte;9 15 20;Somar, subtrair e comparar frações de denominadores diferentes.;Meio litro mais um quarto
+realizador;P31;ensina;26 41;;
+realizador;P32;em-parte;28 36;Ângulos de duas retas que se cruzam, ângulos ao lado que somam 180 graus, ângulos entre retas paralelas, o triângulo de dois lados iguais e dois ângulos iguais, e quando três medidas formam um triângulo.;Dois lados iguais e 40 graus
+realizador;P33;em-parte;3 29;A planificação: abrir um cubo ou uma caixa numa folha, dobrar de volta e saber quais faces ficam opostas ou vizinhas.;Uma folha vira caixa
+realizador;P34;ensina;23 60;;
+realizador;P35;ensina;7 30;;
+realizador;P36;ensina;13;;
+realizador;P37;em-parte;15 23 24;As regras de potência (mesma base, potência de potência, expoente zero e negativo), as contas de somar e dividir frações e a passagem entre fração, número com vírgula e dízima.;Descendo abaixo do expoente zero
+realizador;P38;em-parte;21;Grandezas que andam ao contrário (mais pessoas, menos tempo) e repartir um total em partes proporcionais, como 2 partes para um e 3 para o outro.;Mais um para limpar o galpão
+realizador;P39;ensina;28 57;;
+realizador;P40;em-parte;11 44;A área do círculo e o número pi. A aula 36 só compara duas pizzas pelo tamanho e não calcula a área de nenhuma.;Quantos pi tem o círculo?
+realizador;P41;em-parte;16 36;Deslizar e espelhar figuras, juntar dois movimentos, e usar esses movimentos para mostrar que duas figuras são iguais.;Girar antes ou refletir antes?
+realizador;P42;em-parte;9 63;Resolver desigualdades (achar todos os x em que uma conta fica maior ou menor que outra), inclusive a troca do sinal quando se multiplica por número negativo.;Menos de cinco passos do três
+realizador;P43;em-parte;30 67;Escolher grupos de três ou mais sem ordem, em que se divide por 6, 24 e assim por diante. Todas as aulas só escolhem dois.;Sete pessoas, grupos de três
+realizador;P44;ensina;8 58 61;;
+realizador;P45;em-parte;27 43;A equação da reta: quanto ela sobe a cada passo, onde corta o eixo, desenhar a reta a partir da equação e achar a equação a partir de dois pontos.;Quanto a reta sobe?
+realizador;P46;em-parte;62;Simplificar raiz (raiz de 75 é 5 vezes raiz de 3), somar raízes iguais, tirar a raiz de baixo da fração, raiz cúbica e expoente em fração.;Raiz de 75 em outra forma
+realizador;P47;em-parte;35 64;O gráfico de uma função: marcar os pontos, desenhar a reta ou a curva e ler o encontro de dois gráficos.;Quanto a reta sobe?
+realizador;P48;em-parte;40;Somar e multiplicar polinômios, fazer a divisão pela chave (a aula só dá o resultado), usar uma raiz para fatorar, e a soma e o produto das raízes.;Duas raízes e uma conferência
+realizador;P49;ensina;41 42;;
+realizador;P50;ensina;38 67;;
+realizador;P51;em-parte;28 36 37;Os casos de triângulos iguais e de triângulos semelhantes, retas paralelas e Tales, ângulos e retas no círculo, propriedades dos quadriláteros, e os pontos especiais do triângulo (encontro de medianas, bissetrizes e alturas).;Do centro e da borda
+realizador;P52;em-parte;43;O ponto do meio de um segmento, a equação e a inclinação da reta, retas paralelas e perpendiculares, distância de ponto a reta e a equação da circunferência.;Um ponto na borda do círculo
+realizador;P53;em-parte;29 37 66;No plano, o que falta em P51. No espaço: área da superfície dos sólidos, cilindro e esfera com conta feita, tronco de pirâmide, sólidos regulares e como retas e planos ficam no espaço.;Papel para forrar a caixa
+realizador;P54;em-parte;65;Escrever a equação de uma reta que não sai da origem, escrever a equação do plano a partir de pontos, saber quando são paralelos ou perpendiculares, distância de ponto a plano e a esfera.;Um ponto na superfície da esfera
+realizador;P55;em-parte;44;Usar cosseno e tangente (só o nome aparece), a tabela de 30, 45 e 60 graus, a lei dos senos e a lei dos cossenos.;Sessenta graus entre dois lados
+realizador;P56;em-parte;7 53 67;Filas e trocas de ordem com três ou mais objetos (fatorial), anagramas com letras repetidas, grupos de três ou mais sem ordem, mesa redonda e a união de três conjuntos.;Embaralhando a palavra BANANA
+realizador;P57;ensina;31 45;;
+realizador;P58;ensina;42 46 47;;
+realizador;P59;em-parte;33 62;Como resolver qualquer equação do segundo grau (completar o quadrado, fórmula, soma e produto) e equações de grau maior com uma raiz conhecida. A aula 33 mostra uma única fatoração já pronta, e a prática não pede nenhuma.;Uma solução abre as outras
+realizador;EF06MA01;em-parte;1;Comparar e ordenar números com vírgula e marcar números na reta numérica.;Raízes e decimais na mesma reta
+realizador;EF06MA02;em-parte;1;Comparar o nosso sistema com outros, como o romano, e abrir números com vírgula em décimos e centésimos.;
+realizador;EF06MA04;em-parte;61;O fluxograma: desenhar os passos com caixas, setas e pergunta de sim ou não.;
+realizador;EF06MA05;em-parte;24;As regras de divisibilidade por 2, 3, 4, 5, 6, 8, 9, 10, 100 e 1000, e o nome composto.;Complete para dividir por nove
+realizador;EF06MA07;em-parte;15 44;Comparar e pôr frações em ordem.;
+realizador;EF06MA08;em-parte;14;Passar qualquer fração para número com vírgula e voltar, e marcar os dois na reta numérica.;Raízes e decimais na mesma reta
+realizador;EF06MA10;nao-aparece;;Somar e subtrair frações, com denominadores iguais e diferentes.;Meio litro mais um quarto
+realizador;EF06MA11;nao-aparece;;Somar, subtrair, multiplicar e dividir números com vírgula, com estimativa para conferir.;Três pacotes com centavos
+realizador;EF06MA12;em-parte;54 55;A regra para arredondar para a dezena, a centena ou o milhar mais próximo.;
+realizador;EF06MA15;em-parte;25;Repartir quando uma parte é o dobro ou o triplo da outra, e escrever a razão entre as partes e entre a parte e o todo.;Três parcelas, nenhuma igual
+realizador;EF06MA17;nao-aparece;;Contar faces, arestas e vértices de prismas e pirâmides e ver como dependem da base.;Arestas de doze pentágonos
+realizador;EF06MA18;em-parte;28 57;Dizer que o polígono regular tem lados e cantos iguais, os nomes dos polígonos (só heptágono e decágono aparecem, na aula 28) e reconhecer polígonos nas faces dos sólidos.;Soma certa, ângulos iguais?
+realizador;EF06MA19;em-parte;37;Os nomes dos triângulos pelos lados (equilátero, isósceles e escaleno) e pelos ângulos (acutângulo e obtusângulo).;Dois lados iguais e 40 graus
+realizador;EF06MA20;nao-aparece;;Os quadriláteros (trapézio, paralelogramo, losango, retângulo e quadrado), o que cada um tem de próprio e quais cabem dentro de outros.;
+realizador;EF06MA22;nao-aparece;;Desenhar retas paralelas, retas perpendiculares e quadriláteros com régua e esquadro ou com programa.;
+realizador;EF06MA23;em-parte;56 61;Criar a própria lista de passos, como a de um caminho no mapa ou a de uma dobradura. A pessoa só segue e desfaz passos dados.;Um passo, um giro, um robô
+realizador;EF06MA27;nao-aparece;;Medir ângulo com transferidor ou ferramenta digital.;
+realizador;EF06MA28;em-parte;11;Ler e desenhar uma planta de casa: paredes, portas, medidas e escala.;Largura da porta no papel
+realizador;EF06MA31;em-parte;8;Legenda, fonte e data do gráfico, a ideia de frequência e outros tipos de gráfico além do de barras.;
+realizador;EF06MA32;em-parte;8;Gráficos de linhas e de setores, tabelas de pesquisa e escrever a conclusão do que os dados mostram.;
+realizador;EF06MA33;nao-aparece;;Planejar uma pesquisa, coletar os dados e montar a tabela e o gráfico numa planilha.;
+realizador;EF06MA34;nao-aparece;;Ler e montar fluxogramas simples.;
+realizador;EF07MA01;em-parte;24;O maior divisor comum (MDC), para cortar ou repartir em pedaços iguais do maior tamanho.;O maior que divide os dois
+realizador;EF07MA03;nao-aparece;;Comparar, ordenar, somar e subtrair números negativos e marcá-los na reta numérica.;Da noite gelada à tarde
+realizador;EF07MA04;nao-aparece;;As quatro operações com números negativos e a regra dos sinais.;Depósito numa conta no vermelho
+realizador;EF07MA07;nao-aparece;;Fazer um fluxograma com os passos para resolver um tipo de problema.;
+realizador;EF07MA08;em-parte;15 21;Comparar e pôr frações em ordem.;
+realizador;EF07MA10;nao-aparece;;Comparar e ordenar frações e números com vírgula, positivos e negativos, e marcá-los na reta numérica.;Raízes e decimais na mesma reta
+realizador;EF07MA11;em-parte;15 34;Dividir frações, multiplicar frações com explicação da conta e as propriedades dessas operações, inclusive com negativos.;
+realizador;EF07MA12;em-parte;15;Problemas em que é preciso somar, subtrair ou dividir frações e números com vírgula ou negativos.;Meio litro mais um quarto
+realizador;EF07MA13;em-parte;35 63;Dizer a diferença entre a letra que pode variar (variável) e a letra que esconde um valor só (incógnita).;
+realizador;EF07MA14;em-parte;41;Separar as sequências que dependem do termo anterior das que se calculam direto pela posição, e ver a repetição na arte e na literatura.;
+realizador;EF07MA17;em-parte;21;A proporção inversa: quando uma grandeza dobra, a outra cai pela metade.;Mais um para limpar o galpão
+realizador;EF07MA19;em-parte;43;Multiplicar as coordenadas de todos os cantos de um polígono e ver a figura ampliar ou, com número negativo, mudar de lado.;
+realizador;EF07MA20;nao-aparece;;Achar o reflexo de um ponto ou de uma figura nos eixos e na origem. Só o primeiro quadrante aparece no curso.;Reflexo no espelho d’água
+realizador;EF07MA21;em-parte;16;Deslizar e espelhar figuras, girar uma figura inteira e reconhecer esses movimentos em arte e construções.;Girar antes ou refletir antes?
+realizador;EF07MA22;nao-aparece;;A circunferência como todos os pontos à mesma distância do centro, e o uso do compasso.;
+realizador;EF07MA23;nao-aparece;;Os ângulos que uma reta forma ao cortar duas paralelas.;Duas paralelas e um corte
+realizador;EF07MA24;em-parte;57;Construir triângulo com régua e compasso e a condição para três medidas formarem triângulo: cada lado menor que a soma dos outros dois.;
+realizador;EF07MA25;nao-aparece;;Que o triângulo não deforma, e por isso aparece em telhados e estruturas.;
+realizador;EF07MA26;nao-aparece;;Escrever, com fluxograma, os passos para construir um triângulo com as três medidas dadas.;
+realizador;EF07MA27;em-parte;57;O ângulo de fora do polígono e quais polígonos cobrem o piso sem deixar espaço.;Hexágonos em volta de um ponto
+realizador;EF07MA28;nao-aparece;;Escrever, com fluxograma, os passos para construir um quadrado ou um triângulo de lados iguais.;
+realizador;EF07MA31;em-parte;11 44;A área do paralelogramo, do trapézio e do losango, e de onde vem a área do triângulo.;Telhado em forma de trapézio
+realizador;EF07MA33;nao-aparece;;O número pi e o comprimento da circunferência.;Quanto anda uma roda?
+realizador;EF07MA35;em-parte;58;A amplitude: a distância entre o maior e o menor valor.;Do dia frio ao quente
+realizador;EF07MA36;nao-aparece;;Planejar uma pesquisa, decidir entre perguntar a todos ou a uma amostra, e escrever o relatório.;Cinquenta respondem por oitocentos
+realizador;EF07MA37;nao-aparece;;Ler o gráfico de setores (pizza) e saber quando ele serve.;
+realizador;EF08MA01;nao-aparece;;Expoente zero e negativo, as regras de potência e a notação científica.;Descendo abaixo do expoente zero
+realizador;EF08MA02;em-parte;62;Escrever a raiz como potência de expoente em fração.;
+realizador;EF08MA05;nao-aparece;;O que é dízima periódica e como achar a fração que a gera.;Cem casas depois da vírgula
+realizador;EF08MA07;nao-aparece;;Desenhar no plano a reta de uma equação com duas letras.;Quanto a reta sobe?
+realizador;EF08MA08;em-parte;63;Resolver e entender o sistema pelo desenho das duas retas. A frase citada é a única menção.;
+realizador;EF08MA10;em-parte;26;Montar o fluxograma que dá o próximo número ou a próxima figura, e figuras que crescem a cada passo.;Quadrados feitos de palitos
+realizador;EF08MA11;em-parte;41;Montar o fluxograma que dá os números seguintes.;
+realizador;EF08MA12;em-parte;21;A proporção inversa e o desenho da relação no plano cartesiano.;Mais um para limpar o galpão
+realizador;EF08MA13;em-parte;21;Problemas de proporção inversa, como mais pessoas e menos tempo.;Mais um para limpar o galpão
+realizador;EF08MA14;nao-aparece;;Triângulos congruentes e o uso deles para provar propriedades dos quadriláteros.;
+realizador;EF08MA15;nao-aparece;;Construir mediatriz, bissetriz, ângulos de 90, 60, 45 e 30 graus e polígonos regulares.;
+realizador;EF08MA16;nao-aparece;;Os passos para construir um hexágono regular.;
+realizador;EF08MA17;nao-aparece;;Mediatriz e bissetriz como os pontos à mesma distância de dois pontos ou de dois lados.;À mesma distância dos três cantos
+realizador;EF08MA18;nao-aparece;;Juntar dois movimentos de uma figura: deslizar, espelhar e girar.;Girar antes ou refletir antes?
+realizador;EF08MA19;em-parte;17 44;A área do círculo e a dos quadriláteros que não são retângulos.;Disco com furo no centro
+realizador;EF08MA20;em-parte;50 66;Dizer que um litro é um decímetro cúbico e que um metro cúbico são mil litros. A aula 66 faz a troca sem explicar.;Litros que cabem na caixa
+realizador;EF08MA23;nao-aparece;;Escolher o tipo de gráfico que serve para cada conjunto de dados.;
+realizador;EF08MA24;nao-aparece;;Juntar medidas em faixas, como de 0 a 10 e de 10 a 20 minutos, e contar cada faixa.;
+realizador;EF08MA25;em-parte;58;A moda (o valor que mais se repete) e a amplitude (maior menos menor).;Do dia frio ao quente
+realizador;EF08MA26;nao-aparece;;Por que pesquisar uma amostra, e as maneiras de sortear essa amostra.;Cinquenta respondem por oitocentos
+realizador;EF08MA27;nao-aparece;;Planejar e fazer uma pesquisa por amostra e escrever o relatório com gráficos.;
+realizador;EF09MA01;nao-aparece;;Que existem medidas, como a diagonal de um quadrado de lado 1, que nenhuma fração dá com exatidão.;
+realizador;EF09MA02;em-parte;68;O que é número irracional: casas depois da vírgula que não acabam nem se repetem. E marcar esses números na reta numérica.;Raízes e decimais na mesma reta
+realizador;EF09MA03;em-parte;62;Potência com expoente em fração, somar e simplificar raízes.;Raiz de 75 em outra forma
+realizador;EF09MA04;em-parte;62;Problemas com notação científica e com contas que misturam frações, decimais e raízes.;Do Sol até a Terra
+realizador;EF09MA06;em-parte;35;O gráfico da função: desenhar e ler.;Quanto a reta sobe?
+realizador;EF09MA07;nao-aparece;;Razão entre medidas diferentes, como quilômetros por hora e pessoas por quilômetro quadrado.;Mais gente ou mais aperto?
+realizador;EF09MA08;em-parte;21 35;A proporção inversa e a divisão em partes proporcionais.;Concentrado em 36 litros de suco
+realizador;EF09MA09;em-parte;33 42;Como se fatora: colocar em evidência, diferença de dois quadrados, quadrado da soma e da diferença. A fatoração aparece pronta.;Duas raízes e uma conferência
+realizador;EF09MA10;nao-aparece;;Provar as relações entre os ângulos de paralelas cortadas por uma reta.;Duas paralelas e um corte
+realizador;EF09MA11;nao-aparece;;Arcos, ângulo com a ponta no centro e ângulo com a ponta na circunferência.;Do centro e da borda
+realizador;EF09MA12;em-parte;36;O que basta conferir para dois triângulos serem semelhantes, como dois ângulos iguais.;A sombra da árvore
+realizador;EF09MA13;em-parte;37;Provar o teorema de Pitágoras e as outras relações do triângulo retângulo, com a altura e as projeções. As aulas só afirmam e usam.;
+realizador;EF09MA14;em-parte;37;O teorema de Tales: paralelas cortadas por duas retas dão pedaços proporcionais.;
+realizador;EF09MA15;nao-aparece;;Os passos, com fluxograma, para construir um polígono regular com régua e compasso.;
+realizador;EF09MA16;em-parte;43;O ponto do meio de um segmento, e o perímetro e a área de figuras marcadas no plano.;Bem no meio das lojas
+realizador;EF09MA17;em-parte;3;A vista de lado como terceira vista, desenhar as vistas e desenhar o objeto em perspectiva.;As vistas obrigam oito cubos?
+realizador;EF09MA18;nao-aparece;;Unidades para medidas muito grandes ou muito pequenas, como ano-luz, micrômetro e gigabyte.;Do Sol até a Terra
+realizador;EF09MA19;em-parte;29;O volume do cilindro com a conta feita, que depende da área do círculo.;Quanto cabe no copo reto?
+realizador;EF09MA21;em-parte;8;Outros enganos de gráfico: legenda errada, falta de fonte e data, e desenho que exagera o tamanho.;O gráfico que exagera
+realizador;EF09MA22;nao-aparece;;Escolher e construir o gráfico: colunas, setores ou linhas.;
+realizador;EF09MA23;nao-aparece;;Planejar e fazer uma pesquisa por amostra e apresentar o resultado.;
+realizador;EM13MAT101;em-parte;35;Ler a variação no gráfico da função: onde sobe, onde desce e com que inclinação.;Quanto a reta sobe?
+realizador;EM13MAT102;em-parte;8;Julgar se a amostra de uma pesquisa é adequada e ler relatórios com mais de um tipo de gráfico.;Dois remédios, jovens e idosos
+realizador;EM13MAT103;em-parte;50 61;Unidades de armazenamento e de velocidade de dados, como megabyte e megabyte por segundo.;Baixando 600 megabytes
+realizador;EM13MAT104;nao-aparece;;Como se calculam e se interpretam índices como a inflação e o IDH.;
+realizador;EM13MAT105;em-parte;36;Deslizar e espelhar, juntar movimentos e reconhecê-los em construções, arte e fractais.;Girar antes ou refletir antes?
+realizador;EM13MAT202;nao-aparece;;Pesquisa por amostra com relatório, e o desvio padrão.;Mesma média, turmas bem diferentes
+realizador;EM13MAT203;nao-aparece;;Montar planilhas de orçamento e simuladores de juros para tomar decisões.;
+realizador;EM13MAT301;em-parte;63;Resolver o sistema pelo gráfico das duas retas, e sistemas com três letras.;Oito ou nove muda tudo
+realizador;EM13MAT302;em-parte;35;Montar e usar modelos do segundo grau, como altura de uma bola ou lucro.;O melhor preço da banca
+realizador;EM13MAT303;nao-aparece;;Juros simples e juros compostos, e a diferença de crescimento entre eles.;Dois bancos, os mesmos mil reais
+realizador;EM13MAT304;nao-aparece;;A função exponencial: o que cresce ou cai sempre pelo mesmo fator.;Aviso que dobra a cada hora
+realizador;EM13MAT305;nao-aparece;;Logaritmo e os seus usos, como terremoto e pH.;Quatro pontos a mais no tremor
+realizador;EM13MAT306;nao-aparece;;Fenômenos que se repetem e os gráficos de seno e cosseno.;Água mais alta no porto
+realizador;EM13MAT307;em-parte;17;De onde vem a área do triângulo, do trapézio e do círculo, e estimar a área de figuras irregulares.;Triângulo e retângulo de mesma base
+realizador;EM13MAT308;em-parte;36 37;A lei dos senos, a lei dos cossenos e os casos de triângulos congruentes.;Sessenta graus entre dois lados
+realizador;EM13MAT309;em-parte;66;A área total dos sólidos (quanto de tinta ou papel) e o volume do cilindro e da esfera com a conta feita.;Papel para forrar a caixa
+realizador;EM13MAT310;em-parte;30;Grupos de três ou mais sem ordem, filas com todos os objetos em ordens diferentes e a árvore de possibilidades.;Sete pessoas, grupos de três
+realizador;EM13MAT313;nao-aparece;;Notação científica, algarismos significativos e o erro que toda medida tem.;Parafuso no limite do erro
+realizador;EM13MAT314;nao-aparece;;Grandezas feitas de razão ou produto, como velocidade, densidade de pessoas e energia elétrica.;Meia hora de chuveiro
+realizador;EM13MAT315;em-parte;61;Registrar o procedimento num fluxograma.;
+realizador;EM13MAT316;em-parte;58;A moda e as medidas de espalhamento: amplitude, variância e desvio padrão.;Mesma média, turmas bem diferentes
+realizador;EM13MAT401;nao-aparece;;Desenhar a reta de uma função do primeiro grau e ver quando ela é proporcional, isto é, passa pela origem.;Quanto a reta sobe?
+realizador;EM13MAT402;nao-aparece;;Desenhar a parábola de uma função do segundo grau.;Parábola que mudou de lugar
+realizador;EM13MAT403;nao-aparece;;Funções exponencial e logarítmica em tabela e gráfico.;Três logs a partir de um
+realizador;EM13MAT404;nao-aparece;;Funções com mais de uma regra, como a conta de água por faixa de consumo.;Conta de água acima do limite
+realizador;EM13MAT405;nao-aparece;;Escrever um algoritmo numa linguagem de programação.;
+realizador;EM13MAT406;nao-aparece;;Montar e ler tabelas e gráficos de frequência a partir de pesquisas.;
+realizador;EM13MAT407;nao-aparece;;Histograma, gráfico de caixa e gráfico de ramos e folhas.;
+realizador;EM13MAT501;em-parte;41;Marcar os números da tabela no plano e reconhecer que eles formam uma reta.;Quadrados feitos de palitos
+realizador;EM13MAT502;em-parte;42;Marcar os pontos no plano e reconhecer a curva de y igual a um número vezes x ao quadrado.;
+realizador;EM13MAT503;nao-aparece;;Achar o ponto mais alto ou mais baixo de uma função do segundo grau.;O melhor preço da banca
+realizador;EM13MAT504;em-parte;66;O princípio de Cavalieri explicado (só o nome é citado na aula 66) e o volume do cilindro e do cone com a conta feita.;Do cone para o copo
+realizador;EM13MAT505;nao-aparece;;Quais polígonos cobrem o plano sem deixar espaço.;Hexágonos em volta de um ponto
+realizador;EM13MAT506;nao-aparece;;Desenhar o gráfico de como o perímetro e a área mudam com o lado.;
+realizador;EM13MAT507;em-parte;41;A ligação da sequência de soma fixa (progressão aritmética) com a função do primeiro grau, e a fórmula da soma dos termos.;Cadeiras de um teatro inteiro
+realizador;EM13MAT508;nao-aparece;;A sequência em que se multiplica sempre pelo mesmo número (progressão geométrica).;Dobrando até o oitavo termo
+realizador;EM13MAT509;nao-aparece;;Como os mapas deformam ângulos e áreas do globo.;
+realizador;EM13MAT510;nao-aparece;;Comparar duas medidas num gráfico de pontos e traçar a reta que resume a relação.;

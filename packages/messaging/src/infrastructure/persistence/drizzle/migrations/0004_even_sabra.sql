@@ -1,0 +1,1 @@
+ALTER TABLE "messaging"."messages" ADD COLUMN "parent_report_acceptance" jsonb;

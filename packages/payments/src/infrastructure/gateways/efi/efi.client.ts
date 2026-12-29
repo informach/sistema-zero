@@ -201,6 +201,11 @@ export class EfiClient {
     })
   }
 
+  /** Consulta idempotente da devolução, sem repetir o PUT. */
+  getPixRefund(e2eId: string, devolutionId: string): Promise<unknown> {
+    return this.request('GET', `/v2/pix/${e2eId}/devolucao/${devolutionId}`)
+  }
+
   generateQrCode(locationId: number | string): Promise<any> {
     return this.request('GET', `/v2/loc/${locationId}/qrcode`)
   }

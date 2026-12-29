@@ -8,6 +8,7 @@
  * - `mapTools/useMapKeyboard` (atalhos), `useMapAnimation` (peças animadas), `mapCanvas`
  *   (a pintura) e `MapStage` (o palco).
  */
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type JSX, lazy, type ReactNode, Suspense } from 'react'
 import { COPY } from '../../core/copy'
 import { createAutomapBook } from '../../tiles/automapping/book'
@@ -78,23 +79,19 @@ function TilemapWorkspace({
     <Panel title={COPY.scene.criarDoMeuJeito}>
       <MapLevelSelect level={c.level} onChange={c.setLevel} />
       {c.level === 'advanced' || tilemap.physics === 'precise' || c.physicsRequiredByObjects ? (
-        <label
-          className="mt-2 flex min-h-11 items-center gap-2 text-sm text-pin-text"
+        <Caixinha
           title={
             c.physicsRequiredByObjects
               ? COPY.tiles.precisePhysicsRequired
               : COPY.tiles.precisePhysicsHelp
           }
+          className="mt-2"
+          checked={tilemap.physics === 'precise' || c.physicsRequiredByObjects}
+          disabled={c.physicsRequiredByObjects}
+          onChange={(event) => c.setPrecisePhysics(event.target.checked)}
         >
-          <input
-            type="checkbox"
-            className="size-5 accent-pin-accent"
-            checked={tilemap.physics === 'precise' || c.physicsRequiredByObjects}
-            disabled={c.physicsRequiredByObjects}
-            onChange={(event) => c.setPrecisePhysics(event.target.checked)}
-          />
           {COPY.tiles.precisePhysics}
-        </label>
+        </Caixinha>
       ) : null}
       {features.playtest ? (
         <Button variant="barOutline" className="mt-2 w-full" onClick={() => c.setPlaytest(true)}>

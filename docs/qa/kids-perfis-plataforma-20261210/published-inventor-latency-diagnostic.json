@@ -1,0 +1,158 @@
+{
+  "kind": "targeted-latency-and-navigation-cancellation-check",
+  "capturedAt": "2026-12-11T02:03:39.556Z",
+  "rows": [
+    {
+      "iteration": 0,
+      "path": "/",
+      "status": 200,
+      "readyMs": 4194,
+      "ttfbMs": 3438,
+      "dnsMs": 2927,
+      "connectMs": 42,
+      "tlsMs": 22,
+      "waitResponseMs": 468,
+      "downloadMs": 494,
+      "domReadyMs": 3934,
+      "usedJSHeapBytes": 9002494,
+      "primaryMenu": ["Início", "Aprender", "Criar", "Oficinas", "Comunidade", "Meu espaço"]
+    },
+    {
+      "iteration": 0,
+      "path": "/criar",
+      "status": 200,
+      "readyMs": 1153,
+      "ttfbMs": 332,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 331,
+      "downloadMs": 803,
+      "domReadyMs": 1136,
+      "usedJSHeapBytes": 15004068
+    },
+    {
+      "iteration": 1,
+      "path": "/",
+      "status": 200,
+      "readyMs": 1009,
+      "ttfbMs": 342,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 340,
+      "downloadMs": 633,
+      "domReadyMs": 978,
+      "usedJSHeapBytes": 18852673,
+      "primaryMenu": ["Início", "Aprender", "Criar", "Oficinas", "Comunidade", "Meu espaço"]
+    },
+    {
+      "iteration": 1,
+      "path": "/criar",
+      "status": 200,
+      "readyMs": 968,
+      "ttfbMs": 340,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 338,
+      "downloadMs": 610,
+      "domReadyMs": 952,
+      "usedJSHeapBytes": 21622658
+    },
+    {
+      "iteration": 2,
+      "path": "/",
+      "status": 200,
+      "readyMs": 939,
+      "ttfbMs": 346,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 345,
+      "downloadMs": 575,
+      "domReadyMs": 923,
+      "usedJSHeapBytes": 27450578,
+      "primaryMenu": ["Início", "Aprender", "Criar", "Oficinas", "Comunidade", "Meu espaço"]
+    },
+    {
+      "iteration": 2,
+      "path": "/criar",
+      "status": 200,
+      "readyMs": 886,
+      "ttfbMs": 356,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 355,
+      "downloadMs": 513,
+      "domReadyMs": 871,
+      "usedJSHeapBytes": 31033519
+    }
+  ],
+  "failures": [
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    }
+  ],
+  "badResponses": [],
+  "scope": "Same authorized Inventor profile, one fresh context then warm repetitions; no CPU/network throttling. Ready excludes screenshots. Navigation/cancellation phase recorded; 3 samples per route, not p95.",
+  "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+}

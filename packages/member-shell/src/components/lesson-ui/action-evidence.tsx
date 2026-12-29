@@ -3,6 +3,7 @@
 import type { PlatformActionResult } from '@sistemazero/core/learning'
 import dynamic from 'next/dynamic'
 import { Component, type ReactNode } from 'react'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 
 class AvatarEvidenceBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
@@ -22,7 +23,7 @@ class AvatarEvidenceBoundary extends Component<{ children: ReactNode }, { failed
 
 const AvatarPreview = dynamic(
   () => import('../cosmetics/avatar3d/avatar-scene').then((module) => module.AvatarScene),
-  { ssr: false, loading: () => <p role="status">Preparando seu avatar…</p> },
+  { ssr: false, loading: () => <EsperaDaFaixa ferramenta="personagem" lugar="linha" /> },
 )
 const ready = () => {}
 export function LessonActionEvidence({ result }: { result: PlatformActionResult }) {

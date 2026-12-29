@@ -39,8 +39,11 @@ import {
 const URL_DO_ZAPPY = new URL(zappyGlb, import.meta.url).href
 /** O modelo tem ~2 de altura (das patinhas às antenas); no ombro do personagem fica com ~0,6. */
 const ESCALA = 0.3
-/** A bunda do Zappy no espaço do modelo (no Blender: y 0,38 para trás e z -0,2). */
-const BUNDA: [number, number, number] = [0, -0.2, -0.38]
+/**
+ * A bunda acesa do Zappy no espaço do modelo: no Zappy do ediSVG (16/12/2026) ela é a barriga, na
+ * frente e embaixo do tórax (no Blender: y 0,05 e z -0,14).
+ */
+const BUNDA: [number, number, number] = [0, -0.14, -0.05]
 
 /** Correndo ela anda a ~7 m/s: é aí que o Zappy mergulha o máximo para a frente. */
 const VELOCIDADE_DO_MERGULHO_MAXIMO = 7

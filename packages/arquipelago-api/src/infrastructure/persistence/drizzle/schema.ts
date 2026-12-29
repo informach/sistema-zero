@@ -375,6 +375,25 @@ export const permissoesDaFamilia = arquipelagoSchema.table('permissoes_da_famili
 })
 
 /**
+ * A escolha de UMA criança (16/12/2026, Mesa da família, lote 3): a página da criança no app
+ * Família. Sem linha, a criança segue `permissoes_da_familia`. A chave leva a conta: uma linha só
+ * vale para a criança jogando NESTA conta. `perfil_id` cai na exclusão definitiva da criança (o
+ * repositório da exclusão acha a coluna pelo catálogo).
+ */
+export const permissoesDaCrianca = arquipelagoSchema.table(
+  'permissoes_da_crianca',
+  {
+    contaId: uuid().notNull(),
+    perfilId: uuid().notNull(),
+    visitasDeIrmaos: boolean().notNull(),
+    visitasDeOutrasCriancas: boolean().notNull(),
+    fotosNoClube: boolean().notNull(),
+    atualizadoEm: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.contaId, t.perfilId] })],
+)
+
+/**
  * As compras da galeria (fase1-13, 29/10/2026): uma linha por jogador e aparência. Nasce
  * `pendente` com a chave que vai ao Members (repetir nunca cobra duas vezes) e vira `paga` quando
  * o Members confirma o débito. Só a paga vale como aparência dela.
@@ -712,7 +731,31 @@ export const vendasNaFeira = arquipelagoSchema.table(
   ],
 )
 
+/**
+ * Recibos do par do jogo na exclusão definitiva do perfil da criança (06/12/2026). Sem FK: é o
+ * registro mínimo que fica (contagens, sem conteúdo). Um por operação do Auth.
+ */
+export const recibosDaExclusaoDaCrianca = arquipelagoSchema.table(
+  'recibos_da_exclusao_da_crianca',
+  {
+    operacaoId: uuid().primaryKey(),
+    perfilId: uuid().notNull(),
+    hashDoPedido: varchar({ length: 64 }).notNull(),
+    recibo: jsonb()
+      .$type<import('@sistemazero/core/account-removal/learner').LearnerRemovalPeerReceipt>()
+      .notNull(),
+    concluidoEm: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'recibos_da_exclusao_check',
+      sql`${t.hashDoPedido} ~ '^[a-f0-9]{64}$' and jsonb_typeof(${t.recibo})='object'`,
+    ),
+  ],
+)
+
 export const schema = {
+  recibosDaExclusaoDaCrianca,
   mudancasDeAparencia,
   convitesAdultos,
   convitesDeAmigos,
@@ -732,6 +775,7 @@ export const schema = {
   limitesDaFamilia,
   perfisDaConta,
   permissoesDaFamilia,
+  permissoesDaCrianca,
   comprasDaGaleria,
   desafios,
   desafioPublicacoes,

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa diz: se a idade é maior ou igual a 16 e tem convite, mostre “entra”. Para quem ele mostra “entra”?

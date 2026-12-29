@@ -28,13 +28,16 @@ export type AttachmentDownloadResult =
   | { ok: true }
   | { ok: false; reason: 'refused'; code: string; message: string }
   | { ok: false; reason: 'opened-tab' }
+  | { ok: false; reason: 'stale' }
 
 export async function downloadLessonAttachment(
   url: string,
   fallbackName: string,
+  isCurrent: () => boolean = () => true,
 ): Promise<AttachmentDownloadResult> {
   try {
     const res = await fetch(url)
+    if (!isCurrent()) return { ok: false, reason: 'stale' }
     if (!res.ok) {
       const body = (await res.json().catch(() => null)) as {
         error?: { code?: string; message?: string }
@@ -47,9 +50,12 @@ export async function downloadLessonAttachment(
         message: body?.error?.message ?? 'Não foi possível baixar o material.',
       }
     }
-    saveBlob(await res.blob(), filenameFrom(res.headers.get('content-disposition')) ?? fallbackName)
+    const blob = await res.blob()
+    if (!isCurrent()) return { ok: false, reason: 'stale' }
+    saveBlob(blob, filenameFrom(res.headers.get('content-disposition')) ?? fallbackName)
     return { ok: true }
   } catch {
+    if (!isCurrent()) return { ok: false, reason: 'stale' }
     window.open(url, '_blank', 'noopener,noreferrer')
     return { ok: false, reason: 'opened-tab' }
   }

@@ -1,0 +1,1 @@
+ALTER TABLE "institutions"."workshop_schedules" ADD COLUMN "materialization" jsonb;

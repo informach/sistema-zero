@@ -48,7 +48,7 @@ describe('CSP: o som embutido do Estúdio precisa poder tocar', () => {
   })
 
   it('community adulta: idem (o Estúdio vai para lá)', async () => {
-    const diretivas = await mediaSrcDirectives(await import('../../community/next.config'))
+    const diretivas = await mediaSrcDirectives(await import('../../familia/next.config'))
     expect(diretivas.length).toBeGreaterThan(0)
     for (const d of diretivas) expect(d).toContain('data:')
   })

@@ -1,10 +1,12 @@
 /** Depois de `bun run build`: node --import tsx tests/browser/curso-pais-autismo.ts. */
+
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { FAMILY_STANDALONE_COURSES } from '@sistemazero/core/course/family-standalone-courses'
 import { chromium } from 'playwright'
 
 const slug = 'como-ajudar-seu-filho-autista-nas-frustracoes'
@@ -18,6 +20,28 @@ const gateway = createServer((req, res) => {
   const send = (status: number, body: unknown) => {
     res.writeHead(status, { 'content-type': 'application/json' })
     res.end(JSON.stringify(body))
+  }
+  for (const course of FAMILY_STANDALONE_COURSES) {
+    if (course.slug === slug || 'path' in course) continue
+    if (path === `/catalog/products/by-sku/${course.slug}`)
+      return send(200, { primaryOfferSlug: `${course.slug}-avulso` })
+    if (path === `/catalog/offers/${course.slug}-avulso`)
+      return send(200, {
+        id: offerId,
+        slug: `${course.slug}-avulso`,
+        name: course.title,
+        isAvailable: true,
+        priceCents: course.price * 100,
+        currency: 'BRL',
+        guaranteeDays: 7,
+        pricingMode: 'one_time',
+        billingIntervalMonths: null,
+        accessMode: 'fixed',
+        accessDurationValue: 6,
+        accessDurationUnit: 'months',
+        product: { name: course.title, sku: course.slug, audience: 'kids' },
+        content: { allowsCoupon: true },
+      })
   }
   if (path === `/catalog/products/by-sku/${slug}`) return send(200, { primaryOfferSlug: slug })
   if (path === `/catalog/offers/${slug}`)
@@ -114,7 +138,13 @@ try {
       fail(new Error(`Servidor saiu ${code}: ${log}`))
     })
   })
-  browser = await chromium.launch(process.platform === 'win32' ? { channel: 'chrome' } : {})
+  browser = await chromium.launch(
+    process.env.QA_CHROMIUM_PATH
+      ? { executablePath: process.env.QA_CHROMIUM_PATH }
+      : process.platform === 'win32'
+        ? { channel: 'chrome' }
+        : {},
+  )
   const context = await browser.newContext({ reducedMotion: 'reduce' })
   await context.addCookies([{ name: 'sz_metrics', value: 'rejected', url: origin }])
   await context.route(`${origin}/api/{events,analytics/**,leads}`, (route) =>
@@ -124,6 +154,30 @@ try {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await mkdir(output, { recursive: true })
+  for (const course of FAMILY_STANDALONE_COURSES) {
+    if (course.slug === slug || 'path' in course) continue
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 960 })
+      const response = await page.goto(`${origin}/kids/${course.slug}`)
+      assert.equal(response?.status(), 200, course.slug)
+      assert.equal(await page.locator('h1').innerText(), course.title)
+      assert.equal(await page.locator('#demonstracao, a[href="#demonstracao"]').count(), 0)
+      const programa = await page.locator('#programa').innerText()
+      assert.doesNotMatch(programa, /Escola de Pais|aula demonstrativa/i)
+      for (const topic of course.topics) assert.ok(programa.includes(topic))
+      assert.ok((await page.locator('#oferta').innerText()).includes(String(course.price)))
+      await page.screenshot({
+        path: resolve(output, `${course.slug}-${width}.png`),
+        fullPage: true,
+      })
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        course.slug,
+      )
+      await page.locator('[data-checkout-cta]').click()
+      await page.locator('input[type="email"]:visible').first().waitFor({ timeout: 5000 })
+    }
+  }
   for (const width of [320, 390, 768, 1440]) {
     console.log(`Conferindo curso da Vivianne em ${width}px`)
     await page.setViewportSize({ width, height: 1000 })
@@ -134,9 +188,8 @@ try {
     assert.equal(await page.locator('section.c9-heroi .c9-plano').count(), 0)
     const buy = page.locator('section#oferta')
     assert.match(await buy.innerText(), /R\$\s?67/)
-    // O prazo vem da oferta do catálogo (6 meses, pedido da Vivianne em 26/11/2026).
-    assert.match(await buy.innerText(), /6 meses/)
-    assert.doesNotMatch(await page.locator('body').innerText(), /1 ano|12 meses/)
+    assert.match(await buy.innerText(), /acesso por 6 meses/)
+    assert.doesNotMatch(await page.locator('body').innerText(), /1 ano|12 meses|acesso permanente/)
     assert.equal(await buy.locator('[data-checkout-cta]').count(), 1)
     for (const id of ['na-sua-casa', 'o-que-muda', 'como-funciona', 'quem-conduz', 'duvidas'])
       assert.equal(await page.locator(`section#${id}`).count(), 1)

@@ -1,0 +1,191 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-4",
+  "title": "Registros que mudam de lugar",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Na vaquinha do futebol de sábado, a planilha juntou doze comprovantes de Pix. Dois eram o mesmo Pix enviado duas vezes, e um pagamento tinha sido devolvido. Dois comprovantes com o mesmo código de transação são um pagamento só. Contar com confiança é fazer uma consulta aos dados: escolher o que vale e contar identificadores diferentes, e não linhas. Mudar a ordem das linhas não muda o resultado de uma consulta bem feita. O André guarda os clientes fixos das marmitas numa planilha com código, nome, bairro e endereço. Para trocar o endereço da cliente de código 7, ordenou a planilha por bairro e mudou a terceira linha, que já era de outra pessoa. Ordenar muda a posição das linhas; o que identifica cada registro é o código, que separa até dois clientes de mesmo nome. Na hora de alterar, muda-se só o campo necessário."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Contar com confiança é fazer uma consulta aos dados: escolher o que vale e contar identificadores diferentes, não linhas. Na vaquinha do futebol, o mesmo Pix enviado duas vezes era um pagamento só, e o devolvido não entrava na conta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Diga quantas reservas ocupam lugar de verdade nesta tabela.",
+                "hints": [
+                  "Uma reserva cancelada ocupa lugar?",
+                  "Duas linhas com o mesmo código são duas pessoas ou o mesmo pedido enviado duas vezes?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "lista",
+                  "historia": "O grupo do futebol de sábado fez uma vaquinha para a festa de fim de ano, e cada pessoa mandou o comprovante do Pix no grupo. A planilha juntou doze comprovantes. Só que dois eram o mesmo Pix enviado duas vezes, e um pagamento foi devolvido, porque a pessoa desistiu. Dois comprovantes com o mesmo código de transação são dois pagamentos? Responda em voz alta. Não são. É o mesmo Pix, mandado duas vezes, e o código é o que identifica cada pagamento. Contar com confiança é fazer uma pergunta aos dados, uma consulta: primeiro escolher o que vale, e depois contar códigos diferentes, e não linhas. Se você ordenasse os comprovantes pelo nome de quem pagou, o total mudaria? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai contar as reservas da oficina.",
+                  "titulo": "Quantos pagaram de verdade?",
+                  "quadro": "Linhas de envio • 31 ativo, 32 cancelado, 31 ativo, 33 ativo. O código é o número do pedido.",
+                  "grupos": [
+                    {
+                      "nome": "Filtro",
+                      "opcoes": ["Ativos", "Todos"]
+                    },
+                    {
+                      "nome": "Contar",
+                      "opcoes": ["Cada envio", "Códigos distintos"]
+                    },
+                    {
+                      "nome": "Total",
+                      "opcoes": ["2", "3", "4"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "lista",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "Veja o que passou pelo filtro: o pedido 32 continua na conta. Ele ocupa lugar?",
+                  "tente": "O filtro está certo. Olhe o código 31 e confira o total: quantas pessoas a lista tem?",
+                  "explanation": "31 e 33 são as duas reservas ativas. A linha duplicada não aumenta a ocupação."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A posição de uma linha muda quando você ordena a planilha; o que identifica o registro é o código. O André ordenou os clientes por bairro e trocou o endereço de outra pessoa. Na hora de alterar, mude só o campo que precisa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe a reserva 33 para a tarde e mantenha a inscrição ativa.",
+                "hints": [
+                  "Depois de ordenar a tabela, a terceira linha ainda é a reserva 33?",
+                  "Qual campo precisa mudar para a pessoa trocar de turno, e qual precisa continuar igual?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ficha",
+                  "historia": "O André guarda numa planilha os clientes fixos das marmitas: código, nome, bairro e endereço de entrega. A cliente de código 7 mudou de casa, e ele foi trocar o endereço. Antes, ordenou a planilha por bairro, para organizar as entregas. “Ordenei por bairro, agora é só mudar a linha 3.” Depois de ordenar por bairro, quem estava na linha 3 continua na linha 3? Pense e responda. Nem sempre. Ordenar muda a posição das linhas, e o André mudou o endereço de outra cliente. A posição é só onde a linha está agora; o código é o que identifica a pessoa. E, na hora de alterar, muda só o campo que precisa. Se dois clientes tiverem o mesmo nome, o que ainda separa um do outro na planilha? Agora é a sua vez: conte as reservas que ocupam lugar e, depois, mude o turno da pessoa certa.",
+                  "titulo": "A linha certa",
+                  "quadro": "Ordem atual • 33 manhã ativa, 31 manhã ativa, 32 tarde cancelada. O turno da tarde tem disponibilidade.",
+                  "grupos": [
+                    {
+                      "nome": "Localizar",
+                      "opcoes": ["Terceira linha", "Senha 33"]
+                    },
+                    {
+                      "nome": "Alterar",
+                      "opcoes": ["Situação para cancelada", "Turno para tarde"]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ficha",
+                  "planos": [[1, 1]],
+                  "ajuste": "A linha alterada era a 32. O que identifica uma reserva: a posição na tabela ou o código?",
+                  "tente": "A reserva certa foi encontrada. Depois da mudança, a pessoa continua inscrita e está na tarde?",
+                  "explanation": "A reserva 33 passou para a tarde. As outras duas fichas foram preservadas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com turmas de 5 a 10 anos, conte com a turma uma coleção em que algumas peças se repetem e pergunte como saber se duas peças são a mesma. O erro comum é contar a pilha, com as repetições. Deixe que as crianças encontrem a marca que identifica cada peça, como um número, e contem as marcas diferentes. A evidência é a criança que separa a peça repetida e explica por quê. No quarto ano, isso trabalha a EF04CO02: registros em que cada item é identificado por um nome.\n\nCom turmas de 11 a 17 anos, antes de mudar uma linha da planilha, pergunte o que identifica aquele registro. O erro comum é usar a posição ou a cor da linha, que mudam quando a lista é ordenada. Peça uma regra de alteração que continue certa depois de ordenar a lista de três jeitos diferentes. A evidência é a dupla que localiza o registro pelo código, sozinha. No sétimo ano, isso trabalha a EF07CO01: registros e matrizes para descrever informações."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Registros que mudam de lugar",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Que linhas a contagem certa precisa deixar de fora?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de sétimo ano, as inscrições para o campeonato de xadrez chegam por um formulário. A planilha tem quarenta linhas, e a turma anuncia quarenta inscritos, mas alguns enviaram o formulário duas vezes e dois cancelaram.\",\"scene\":\"\",\"items\":[[\"Apagar à mão as linhas repetidas que aparecerem.\",\"Somem os envios repetidos que alguém viu, e os cancelados continuam contando.\",\"\"],[\"Contar você e corrigir o anúncio.\",\"O número fica certo, e a turma não aprende a fazer uma pergunta aos dados.\",\"\"],[\"Pedir que a turma decida o que conta como inscrição válida antes de contar.\",\"A turma tira os cancelados e conta códigos diferentes, e o número cai para trinta e cinco.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Que conjunto de teste revela se a contagem da turma separa envios de inscrições válidas?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "As mesmas quarenta linhas, em outra ordem."
+            },
+            {
+              "id": "b",
+              "label": "Um código repetido e uma inscrição cancelada."
+            },
+            {
+              "id": "c",
+              "label": "Só inscrições únicas e ativas."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Um teste útil traz justamente os casos que a contagem precisa tratar: a repetição e o cancelamento."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, façam cartões com um número atrás, repitam dois deles e embaralhem: quantos números diferentes há? Com os maiores, recortem fichas com código e situação, ordenem de três jeitos e peçam uma regra de alteração que sobreviva à troca de posições.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma lista confiável",
+      "objective": "Consultar registros, distinguir uma repetição de duas pessoas diferentes e atualizar apenas a ficha correta.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Registros que mudam de lugar",
+      "objective": "Com os menores, façam cartões com um número atrás, repitam dois deles e embaralhem: quantos números diferentes há? Com os maiores, recortem fichas com código e situação, ordenem de três jeitos e peçam uma regra de alteração que sobreviva à troca de posições.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "kind": "illustration",
+  "title": "Um par de cada vez",
+  "description": "À esquerda, seis círculos; à direita, seis estrelas. As linhas relacionam uma peça de cada coleção, sem sobras.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "circle",
+      "center": [220, 90],
+      "radius": 17,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [560.0, 70.0],
+        [565.17, 82.88],
+        [579.02, 83.82],
+        [568.37, 92.72],
+        [571.76, 106.18],
+        [560.0, 98.8],
+        [548.24, 106.18],
+        [551.63, 92.72],
+        [540.98, 83.82],
+        [554.83, 82.88]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[255, 90], [520, 90]],
+      "color": "blue",
+      "dashed": true
+    },
+    {
+      "shape": "circle",
+      "center": [220, 138],
+      "radius": 17,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [560.0, 118.0],
+        [565.17, 130.88],
+        [579.02, 131.82],
+        [568.37, 140.72],
+        [571.76, 154.18],
+        [560.0, 146.8],
+        [548.24, 154.18],
+        [551.63, 140.72],
+        [540.98, 131.82],
+        [554.83, 130.88]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[255, 138], [520, 138]],
+      "color": "blue",
+      "dashed": true
+    },
+    {
+      "shape": "circle",
+      "center": [220, 186],
+      "radius": 17,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [560.0, 166.0],
+        [565.17, 178.88],
+        [579.02, 179.82],
+        [568.37, 188.72],
+        [571.76, 202.18],
+        [560.0, 194.8],
+        [548.24, 202.18],
+        [551.63, 188.72],
+        [540.98, 179.82],
+        [554.83, 178.88]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[255, 186], [520, 186]],
+      "color": "blue",
+      "dashed": true
+    },
+    {
+      "shape": "circle",
+      "center": [220, 234],
+      "radius": 17,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [560.0, 214.0],
+        [565.17, 226.88],
+        [579.02, 227.82],
+        [568.37, 236.72],
+        [571.76, 250.18],
+        [560.0, 242.8],
+        [548.24, 250.18],
+        [551.63, 236.72],
+        [540.98, 227.82],
+        [554.83, 226.88]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[255, 234], [520, 234]],
+      "color": "blue",
+      "dashed": true
+    },
+    {
+      "shape": "circle",
+      "center": [220, 282],
+      "radius": 17,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [560.0, 262.0],
+        [565.17, 274.88],
+        [579.02, 275.82],
+        [568.37, 284.72],
+        [571.76, 298.18],
+        [560.0, 290.8],
+        [548.24, 298.18],
+        [551.63, 284.72],
+        [540.98, 275.82],
+        [554.83, 274.88]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[255, 282], [520, 282]],
+      "color": "blue",
+      "dashed": true
+    },
+    {
+      "shape": "circle",
+      "center": [220, 330],
+      "radius": 17,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [560.0, 310.0],
+        [565.17, 322.88],
+        [579.02, 323.82],
+        [568.37, 332.72],
+        [571.76, 346.18],
+        [560.0, 338.8],
+        [548.24, 346.18],
+        [551.63, 332.72],
+        [540.98, 323.82],
+        [554.83, 322.88]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[255, 330], [520, 330]],
+      "color": "blue",
+      "dashed": true
+    },
+    {
+      "shape": "text",
+      "origin": [130, 42],
+      "text": "Faça pares.",
+      "size": 25,
+      "color": "ink"
+    }
+  ]
+}

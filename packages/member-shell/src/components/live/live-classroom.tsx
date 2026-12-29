@@ -21,7 +21,11 @@ import type {
   LiveLessonWorkspace,
   LiveSectionReport,
 } from '../../lib/live/lesson-slot'
+import { liveRoomIsOnsite } from '../../lib/live/onsite'
 import { teacherSectionControl } from '../../lib/live/sections'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { DeNovo } from './de-novo'
+import { LiveContentPlanNotice } from './live-content-plan-notice'
 import { LiveLearnerRoom } from './live-learner-room'
 import { LegacyCohortNotice } from './live-legacy-notice'
 import { LiveMediaPanel } from './live-media-panel'
@@ -30,6 +34,7 @@ import { LivePreflight } from './live-preflight'
 import { LiveRecordingReview } from './live-recording-review'
 import { LiveRecordingStatus } from './live-recording-status'
 import { LiveReplacement } from './live-replacement'
+import { useLiveRoomOptions } from './live-room-options'
 import { LiveTeacherControls, LiveTeacherRoadmap } from './live-teacher-controls'
 
 export type { LiveLessonSlotProps } from '../../lib/live/lesson-slot'
@@ -67,7 +72,8 @@ export function LiveClassroom({
   const [error, setError] = useState<string | null>(null)
   const [connectionError, setConnectionError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [stale, setStale] = useState(false)
+  const [connection, setConnection] = useState<'current' | 'checking' | 'stale'>('current')
+  const stale = connection !== 'current'
   const [takeover, setTakeover] = useState(false)
   // O relato da criança (heartbeat): a parte em que ela está, as que concluiu e o salvamento.
   const activity = useRef<LiveActivityReport>({
@@ -106,7 +112,7 @@ export function LiveClassroom({
     roomRef.current = merged
     setRoom(merged)
     lastSuccess.current = Date.now()
-    setStale(false)
+    setConnection('current')
   }, [])
   useEffect(() => {
     let active = true
@@ -155,7 +161,7 @@ export function LiveClassroom({
           // resposta, pelo monitor abaixo) marca "Reconectando…" e desliga a mídia.
           failures += 1
           if (failures >= 2) {
-            setStale(true)
+            setConnection('stale')
             setConnectionError(
               cause instanceof Error ? cause.message : 'A conexão caiu. Seu projeto continua aqui.',
             )
@@ -168,7 +174,7 @@ export function LiveClassroom({
     }
     void poll()
     const monitor = setInterval(() => {
-      if (lastSuccess.current && Date.now() - lastSuccess.current > 8000) setStale(true)
+      if (lastSuccess.current && Date.now() - lastSuccess.current > 8000) setConnection('stale')
     }, 1000)
     return () => {
       controller.abort()
@@ -203,16 +209,15 @@ export function LiveClassroom({
         )
       } catch (cause) {
         if (!controller.signal.aborted) {
-          setStale(true)
+          // O professor pode encerrar a sala entre a leitura e o sinal de presença.
+          // O conflito suspende mídia e ações até a nova leitura, sem anunciar queda de rede.
+          const conflict = cause instanceof LiveRequestError && cause.status === 409
+          setConnection(conflict ? 'checking' : 'stale')
+          if (conflict) setRefresh((value) => value + 1)
           const participant = roomRef.current?.occurrence?.participants.find(
             (item) => item.learnerId === roomRef.current?.actorId,
           )
-          if (
-            cause instanceof LiveRequestError &&
-            cause.status === 409 &&
-            participant &&
-            participant.deviceId !== deviceId
-          ) {
+          if (conflict && participant && participant.deviceId !== deviceId) {
             setJoined(false)
             setTakeover(true)
           }
@@ -337,15 +342,17 @@ export function LiveClassroom({
   const lessonCourseSlug = room?.lesson?.courseSlug
   const lessonLessonId = room?.lesson?.lessonId
   const lessonAudience = room?.cohort.course?.audience
+  const compactStage = room ? liveRoomIsOnsite(room) : false
   const teacherLesson = useMemo(() => {
     if (!teacher || !renderLesson || !lessonCourseId || !lessonCourseSlug || !lessonLessonId)
       return null
     // Without the device context the shared lesson would mount its recorded-course editor.
-    if (!liveWorkspace) return <p role="status">Preparando seu projeto…</p>
+    if (!liveWorkspace) return <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
     const [opened = '', current = ''] = teacherControlKey ? teacherControlKey.split('|') : []
     return renderLesson({
       lesson: { courseId: lessonCourseId, courseSlug: lessonCourseSlug, lessonId: lessonLessonId },
       stage: TEACHER_STAGE,
+      stageLayout: compactStage ? 'compact' : 'video',
       sectionControl: teacherControlKey
         ? { openedIds: opened ? opened.split(',') : [], currentId: current || null }
         : null,
@@ -367,6 +374,7 @@ export function LiveClassroom({
     reportSection,
     liveWorkspace,
     lessonAudience,
+    compactStage,
   ])
   const teacherStage = useMemo(
     () => ({
@@ -379,9 +387,18 @@ export function LiveClassroom({
     }),
     [room, deviceId, stale, joined, admitted],
   )
+  const { telas } = useLiveRoomOptions()
   const back = teacher ? '/admin/professor/ao-vivo' : '/oficinas'
   const backLabel = teacher ? 'Voltar aos encontros' : 'Voltar às oficinas'
   const displayedError = error ?? connectionError
+  if (deviceInitializationFailed && telas && !teacher)
+    return (
+      <telas.NaoAbriu
+        erro="Não conseguimos preparar este computador para a sala. Recarregue a página para tentar de novo."
+        acao="Recarregar a página"
+        onAcao={() => window.location.reload()}
+      />
+    )
   if (deviceInitializationFailed)
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4 md:p-8">
@@ -412,6 +429,7 @@ export function LiveClassroom({
         deviceId={deviceId}
         joined={joined}
         takeover={takeover}
+        checkingAccess={connection === 'checking'}
         stale={stale}
         busy={busy}
         error={error}
@@ -444,17 +462,11 @@ export function LiveClassroom({
             </Button>
           ) : null}
           {!room ? (
-            <Button
-              variant="outline"
-              className="mt-2"
-              onClick={() => setRefresh((value) => value + 1)}
-            >
-              Tentar novamente
-            </Button>
+            <DeNovo className="mt-2" onClick={() => setRefresh((value) => value + 1)} />
           ) : null}
         </div>
       ) : null}
-      {!room && !displayedError ? <p role="status">Abrindo seu encontro…</p> : null}
+      {!room && !displayedError ? <EsperaDaFaixa ferramenta="oficina" /> : null}
       {room ? (
         <>
           <header className="flex flex-wrap items-start justify-between gap-3">
@@ -470,19 +482,29 @@ export function LiveClassroom({
               </p>
             </div>
             <span className="rounded-full border bg-card px-3 py-1 text-sm font-bold" role="status">
-              {stale
-                ? 'Reconectando…'
-                : live
-                  ? 'Ao vivo'
-                  : room.occurrence?.state === 'ended'
-                    ? 'Encontro encerrado'
-                    : 'Encontro marcado'}
+              {connection === 'checking'
+                ? 'Atualizando…'
+                : stale
+                  ? 'Reconectando…'
+                  : live
+                    ? 'Ao vivo'
+                    : room.occurrence?.state === 'ended'
+                      ? 'Encontro encerrado'
+                      : 'Encontro marcado'}
             </span>
           </header>
+          {isTeacher ? <LiveContentPlanNotice room={room} /> : null}
           {isTeacher && room.occurrence ? <LiveTeacherRoadmap room={room} joined={joined} /> : null}
           {!joined ? (
             <div className="space-y-4">
-              <LivePreflight teacher={isTeacher} />
+              {liveRoomIsOnsite(room) ? (
+                <p className="rounded-2xl border bg-card p-5">
+                  Encontro presencial: sem transmissão, câmera, microfone nem gravação. A sala serve
+                  para abrir as partes da aula e acompanhar o projeto de cada criança.
+                </p>
+              ) : (
+                <LivePreflight teacher={isTeacher} />
+              )}
               {isTeacher && room.occurrence?.state === 'scheduled' ? (
                 <LiveTeacherControls
                   room={room}
@@ -497,7 +519,9 @@ export function LiveClassroom({
                   <p className="mb-3">
                     {takeover
                       ? 'Este encontro está aberto em outro lugar. Continuar aqui encerra a participação anterior.'
-                      : 'Tudo pronto? Entre na sala com câmera e microfone desligados.'}
+                      : liveRoomIsOnsite(room)
+                        ? 'Tudo pronto? Entre na sala para conduzir as partes da aula.'
+                        : 'Tudo pronto? Entre na sala com câmera e microfone desligados.'}
                   </p>
                   <Button disabled={busy || !deviceId || stale} onClick={() => void join()}>
                     {takeover
@@ -540,7 +564,7 @@ export function LiveClassroom({
               onObserve={(learnerId) => setObservedLearner(learnerId)}
             />
           ) : null}
-          {isTeacher ? (
+          {isTeacher && !liveRoomIsOnsite(room) ? (
             <LiveRecordingReview room={room} onUpdated={() => setRefresh((value) => value + 1)} />
           ) : null}
           {room.lesson && room.access.canOpen ? (
@@ -577,6 +601,19 @@ const TeacherStageContext = createContext<{
 
 function TeacherStageSlot() {
   const stage = useContext(TeacherStageContext)
+  // Presencial: o lugar da transmissão diz que o encontro é no local (o Members recusa a mídia).
+  if (stage?.room && liveRoomIsOnsite(stage.room))
+    return (
+      <section aria-label="Encontro presencial" className="rounded-2xl border bg-card p-4">
+        <div className="max-w-sm space-y-2">
+          <p className="sz-display text-xl font-bold">Encontro presencial</p>
+          <p className="font-semibold text-muted-foreground">
+            Sem transmissão, câmera, microfone nem gravação. Abra as partes da aula e acompanhe o
+            projeto de cada criança.
+          </p>
+        </div>
+      </section>
+    )
   if (!stage?.room || !stage.inside)
     return (
       <section className="grid aspect-video place-items-center rounded-2xl border border-dashed bg-card p-6 text-center">

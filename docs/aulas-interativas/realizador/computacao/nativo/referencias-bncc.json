@@ -1,0 +1,252 @@
+{
+  "computacao-realizador-aula-1": [
+    {
+      "code": "EM13CO06",
+      "text": "Avaliar software levando em consideração diferentes características e métricas associadas."
+    },
+    {
+      "code": "EM13CO15",
+      "text": "Analisar a interação entre usuários e artefatos computacionais, abordando aspectos da experiência do usuário e promovendo reflexão sobre a qualidade do uso dos artefatos nas esferas do trabalho, do lazer e do estudo."
+    }
+  ],
+  "computacao-realizador-aula-2": [
+    {
+      "code": "EM13CO02",
+      "text": "Explorar e construir a solução de problemas por meio de refinamentos, utilizando diversos níveis de abstração desde a especificação até a implementação."
+    },
+    {
+      "code": "EM13CO05",
+      "text": "Identificar os limites da Computação para diferenciar o que pode ou não ser automatizado, buscando uma compreensão mais ampla dos limites dos processos mentais envolvidos na resolução de problemas."
+    }
+  ],
+  "computacao-realizador-aula-3": [
+    {
+      "code": "EM13CO01",
+      "text": "Explorar e construir a solução de problemas por meio da reutilização de partes de soluções existentes."
+    },
+    {
+      "code": "EM13CO02",
+      "text": "Explorar e construir a solução de problemas por meio de refinamentos, utilizando diversos níveis de abstração desde a especificação até a implementação."
+    },
+    {
+      "code": "EM13CO06",
+      "text": "Avaliar software levando em consideração diferentes características e métricas associadas."
+    }
+  ],
+  "computacao-realizador-aula-4": [
+    {
+      "code": "EM13CO12",
+      "text": "Produzir, analisar, gerir e compartilhar informações a partir de dados, utilizando princípios de ciência de dados."
+    },
+    {
+      "code": "EM13CO13",
+      "text": "Analisar e utilizar as diferentes formas de representação e consulta a dados em formato digital para pesquisas científicas."
+    },
+    {
+      "code": "EM13CO06",
+      "text": "Avaliar software levando em consideração diferentes características e métricas associadas."
+    }
+  ],
+  "computacao-realizador-aula-5": [
+    {
+      "code": "EM13CO03",
+      "text": "Identificar o comportamento dos algoritmos no que diz respeito ao consumo de recursos como tempo de execução, espaço de memória e energia, entre outros."
+    },
+    {
+      "code": "EM13CO06",
+      "text": "Avaliar software levando em consideração diferentes características e métricas associadas."
+    },
+    {
+      "code": "EM13CO15",
+      "text": "Analisar a interação entre usuários e artefatos computacionais, abordando aspectos da experiência do usuário e promovendo reflexão sobre a qualidade do uso dos artefatos nas esferas do trabalho, do lazer e do estudo."
+    }
+  ],
+  "computacao-realizador-aula-6": [
+    {
+      "code": "EM13CO07",
+      "text": "Compreender as diferentes tecnologias, bem como equipamentos, protocolos e serviços envolvidos no funcionamento de redes de computadores, identificando suas possibilidades de escala e confiabilidade."
+    },
+    {
+      "code": "EM13CO05",
+      "text": "Identificar os limites da Computação para diferenciar o que pode ou não ser automatizado, buscando uma compreensão mais ampla dos limites dos processos mentais envolvidos na resolução de problemas."
+    },
+    {
+      "code": "EM13CO06",
+      "text": "Avaliar software levando em consideração diferentes características e métricas associadas."
+    }
+  ],
+  "computacao-realizador-aula-7": [
+    {
+      "code": "EM13CO08",
+      "text": "Entender como mudanças na tecnologia afetam a segurança, incluindo novas maneiras de preservar sua privacidade e dados pessoais on-line, reportando suspeitas e buscando ajuda em situações de risco."
+    },
+    {
+      "code": "EM13CO26",
+      "text": "Aplicar os conceitos e pressupostos do direito digital em sua conduta e experiências com o cotidiano da cultura digital, bem como na produção e uso de artefatos computacionais."
+    },
+    {
+      "code": "EM13CO17",
+      "text": "Construir redes virtuais de interação e colaboração, favorecendo o desenvolvimento de projetos de forma segura, legal e ética."
+    }
+  ],
+  "computacao-realizador-aula-8": [
+    {
+      "code": "EM13CO11",
+      "text": "Criar e explorar modelos computacionais simples para simular e fazer previsões, identificando sua importância no desenvolvimento científico."
+    },
+    {
+      "code": "EM13CO12",
+      "text": "Produzir, analisar, gerir e compartilhar informações a partir de dados, utilizando princípios de ciência de dados."
+    },
+    {
+      "code": "EM13CO13",
+      "text": "Analisar e utilizar as diferentes formas de representação e consulta a dados em formato digital para pesquisas científicas."
+    }
+  ],
+  "computacao-realizador-aula-9": [
+    {
+      "code": "EM13CO10",
+      "text": "Conhecer os fundamentos da Inteligência Artificial, comparando-a com a inteligência humana, analisando suas potencialidades, riscos e limites."
+    },
+    {
+      "code": "EM13CO14",
+      "text": "Avaliar a confiabilidade das informações encontradas em meio digital, investigando seus modos de construção e considerando a autoria, a estrutura e o propósito da mensagem."
+    },
+    {
+      "code": "EM13CO20",
+      "text": "Criar conteúdos, disponibilizando-os em ambientes virtuais para publicação e compartilhamento, avaliando a confiabilidade e as consequências da disseminação dessas informações."
+    },
+    {
+      "code": "EM13CO05",
+      "text": "Identificar os limites da Computação para diferenciar o que pode ou não ser automatizado, buscando uma compreensão mais ampla dos limites dos processos mentais envolvidos na resolução de problemas."
+    }
+  ],
+  "computacao-realizador-aula-10": [
+    {
+      "code": "EM13CO04",
+      "text": "Reconhecer o conceito de metaprogramação como uma forma de generalização na construção de programas, permitindo que algoritmos sejam entrada ou saída para outros algoritmos."
+    },
+    {
+      "code": "EM13CO01",
+      "text": "Explorar e construir a solução de problemas por meio da reutilização de partes de soluções existentes."
+    },
+    {
+      "code": "EM13CO02",
+      "text": "Explorar e construir a solução de problemas por meio de refinamentos, utilizando diversos níveis de abstração desde a especificação até a implementação."
+    },
+    {
+      "code": "EM13CO05",
+      "text": "Identificar os limites da Computação para diferenciar o que pode ou não ser automatizado, buscando uma compreensão mais ampla dos limites dos processos mentais envolvidos na resolução de problemas."
+    }
+  ],
+  "computacao-realizador-aula-11": [
+    {
+      "code": "EM13CO16",
+      "text": "Desenvolver projetos com robótica, utilizando artefatos físicos ou simuladores."
+    },
+    {
+      "code": "EM13CO02",
+      "text": "Explorar e construir a solução de problemas por meio de refinamentos, utilizando diversos níveis de abstração desde a especificação até a implementação."
+    },
+    {
+      "code": "EM13CO01",
+      "text": "Explorar e construir a solução de problemas por meio da reutilização de partes de soluções existentes."
+    }
+  ],
+  "computacao-realizador-aula-12": [
+    {
+      "code": "EM13CO09",
+      "text": "Identificar tecnologias digitais, sua presença e formas de uso, nas diferentes atividades no mundo do trabalho."
+    },
+    {
+      "code": "EM13CO15",
+      "text": "Analisar a interação entre usuários e artefatos computacionais, abordando aspectos da experiência do usuário e promovendo reflexão sobre a qualidade do uso dos artefatos nas esferas do trabalho, do lazer e do estudo."
+    },
+    {
+      "code": "EM13CO17",
+      "text": "Construir redes virtuais de interação e colaboração, favorecendo o desenvolvimento de projetos de forma segura, legal e ética."
+    },
+    {
+      "code": "EM13CO18",
+      "text": "Planejar e gerenciar projetos integrados às áreas de conhecimento de forma colaborativa, solucionando problemas, usando diversos artefatos computacionais."
+    },
+    {
+      "code": "EM13CO06",
+      "text": "Avaliar software levando em consideração diferentes características e métricas associadas."
+    }
+  ],
+  "computacao-realizador-aula-13": [
+    {
+      "code": "EM13CO23",
+      "text": "Analisar criticamente as experiências em comunidades virtuais e as relações advindas da interação e comunicação com outras pessoas, bem como seus impactos na sociedade."
+    },
+    {
+      "code": "EM13CO24",
+      "text": "Identificar e reconhecer como as redes sociais e artefatos computacionais em geral interferem na saúde física e mental de seus usuários."
+    },
+    {
+      "code": "EM13CO25",
+      "text": "Dialogar em ambientes virtuais com segurança e respeito às diferenças culturais e pessoais, reconhecendo e denunciando atitudes abusivas."
+    },
+    {
+      "code": "EM13CO20",
+      "text": "Criar conteúdos, disponibilizando-os em ambientes virtuais para publicação e compartilhamento, avaliando a confiabilidade e as consequências da disseminação dessas informações."
+    }
+  ],
+  "computacao-realizador-aula-14": [
+    {
+      "code": "EM13CO20",
+      "text": "Criar conteúdos, disponibilizando-os em ambientes virtuais para publicação e compartilhamento, avaliando a confiabilidade e as consequências da disseminação dessas informações."
+    },
+    {
+      "code": "EM13CO21",
+      "text": "Comunicar ideias complexas de forma clara por meio de objetos digitais como mapas conceituais, infográficos, hipertextos e outros."
+    },
+    {
+      "code": "EM13CO22",
+      "text": "Produzir e publicar conteúdo como textos, imagens, áudios, vídeos e suas associações, bem como ferramentas para sua integração, organização e apresentação, utilizando diferentes mídias digitais."
+    },
+    {
+      "code": "EM13CO26",
+      "text": "Aplicar os conceitos e pressupostos do direito digital em sua conduta e experiências com o cotidiano da cultura digital, bem como na produção e uso de artefatos computacionais."
+    },
+    {
+      "code": "EM13CO14",
+      "text": "Avaliar a confiabilidade das informações encontradas em meio digital, investigando seus modos de construção e considerando a autoria, a estrutura e o propósito da mensagem."
+    }
+  ],
+  "computacao-realizador-aula-15": [
+    {
+      "code": "EM13CO01",
+      "text": "Explorar e construir a solução de problemas por meio da reutilização de partes de soluções existentes."
+    },
+    {
+      "code": "EM13CO02",
+      "text": "Explorar e construir a solução de problemas por meio de refinamentos, utilizando diversos níveis de abstração desde a especificação até a implementação."
+    },
+    {
+      "code": "EM13CO11",
+      "text": "Criar e explorar modelos computacionais simples para simular e fazer previsões, identificando sua importância no desenvolvimento científico."
+    },
+    {
+      "code": "EM13CO12",
+      "text": "Produzir, analisar, gerir e compartilhar informações a partir de dados, utilizando princípios de ciência de dados."
+    },
+    {
+      "code": "EM13CO18",
+      "text": "Planejar e gerenciar projetos integrados às áreas de conhecimento de forma colaborativa, solucionando problemas, usando diversos artefatos computacionais."
+    },
+    {
+      "code": "EM13CO19",
+      "text": "Expor, argumentar e negociar propostas, produtos e serviços, utilizando diferentes mídias e ferramentas digitais."
+    },
+    {
+      "code": "EM13CO21",
+      "text": "Comunicar ideias complexas de forma clara por meio de objetos digitais como mapas conceituais, infográficos, hipertextos e outros."
+    },
+    {
+      "code": "EM13CO22",
+      "text": "Produzir e publicar conteúdo como textos, imagens, áudios, vídeos e suas associações, bem como ferramentas para sua integração, organização e apresentação, utilizando diferentes mídias digitais."
+    }
+  ]
+}

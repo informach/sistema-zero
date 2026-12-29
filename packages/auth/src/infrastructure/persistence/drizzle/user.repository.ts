@@ -2,18 +2,47 @@ import { and, desc, eq, gte, ilike, inArray, isNull, lte, or, type SQL, sql } fr
 import type { ListUsersFilter, UserRepository } from '../../../domain/ports/user-repository.port'
 import { UserAggregate, type UserSnapshot } from '../../../domain/user/user.aggregate'
 import { EmailAlreadyInUseError } from '../../../domain/user/user.errors'
+import { assertAccountNotDeleting } from './account-deletion-state'
 import type { Database } from './db'
+import { assertLegacyAccountCascadeAllowed } from './legacy-account-deletion-guard'
+import { PROFILE_MERGE_TERMINAL_STATES, profileMergeRunsOf } from './profile-merge.repository'
 import {
+  accountDeletionPreparations,
   impersonationTokens,
+  institutionLinks,
   otpCodes,
   passwordResetTokens,
+  profileMergeRuns,
   profiles,
   refreshTokens,
+  studyDevices,
   userDeletionReceipts,
   users,
 } from './schema'
 
 type UserRow = typeof users.$inferSelect
+
+/**
+ * Os perfis que a exclusão captura: a lista já gravada numa preparação anterior ou, sem ela, todo
+ * perfil da conta (arquivados inclusive). Lote V3b: a mesma leitura no `prepareDeletion` e na
+ * conferência só de leitura.
+ */
+async function readDeletionProfileIds(
+  tx: Pick<Database, 'select'>,
+  id: string,
+): Promise<{ profileIds: string[]; recorded: boolean }> {
+  const [prepared] = await tx
+    .select()
+    .from(accountDeletionPreparations)
+    .where(eq(accountDeletionPreparations.userId, id))
+    .limit(1)
+  if (prepared) return { profileIds: prepared.profileIds, recorded: true }
+  const ownedProfiles = await tx
+    .select({ id: profiles.id })
+    .from(profiles)
+    .where(eq(profiles.accountUserId, id))
+  return { profileIds: ownedProfiles.map((profile) => profile.id), recorded: false }
+}
 
 /** Repositório de usuários (Drizzle/Postgres). */
 export class DrizzleUserRepository implements UserRepository {
@@ -59,27 +88,31 @@ export class DrizzleUserRepository implements UserRepository {
 
   async update(user: UserAggregate, expectedVersion: number): Promise<boolean> {
     const s = user.toSnapshot()
-    const updated = await this.db
-      .update(users)
-      .set({
-        version: s.version,
-        // passwordHash PRECISA estar aqui: reset/troca de senha persistem por este
-        // update (sem ele a troca "passa" mas a senha antiga continua valendo).
-        passwordHash: s.passwordHash,
-        firstName: s.firstName,
-        lastName: s.lastName,
-        role: s.role,
-        status: s.status,
-        phone: s.phone,
-        avatarUrl: s.avatarUrl,
-        // Persiste o marco de senha definida (reset/troca/set-password do admin o
-        // carimbam via changePassword) — sem ele o login por código seguiria travado.
-        passwordSetAt: s.passwordSetAt,
-        updatedAt: s.updatedAt,
-      })
-      .where(and(eq(users.id, s.id), eq(users.version, expectedVersion)))
-      .returning({ id: users.id })
-    return updated.length === 1
+    return this.db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${s.id}`}, 0))`)
+      await assertAccountNotDeleting(tx, s.id)
+      const updated = await tx
+        .update(users)
+        .set({
+          version: s.version,
+          // passwordHash PRECISA estar aqui: reset/troca de senha persistem por este
+          // update (sem ele a troca "passa" mas a senha antiga continua valendo).
+          passwordHash: s.passwordHash,
+          firstName: s.firstName,
+          lastName: s.lastName,
+          role: s.role,
+          status: s.status,
+          phone: s.phone,
+          avatarUrl: s.avatarUrl,
+          // Persiste o marco de senha definida (reset/troca/set-password do admin o
+          // carimbam via changePassword) — sem ele o login por código seguiria travado.
+          passwordSetAt: s.passwordSetAt,
+          updatedAt: s.updatedAt,
+        })
+        .where(and(eq(users.id, s.id), eq(users.version, expectedVersion)))
+        .returning({ id: users.id })
+      return updated.length === 1
+    })
   }
 
   async markFirstSignIn(userId: string, at: Date): Promise<void> {
@@ -102,18 +135,40 @@ export class DrizzleUserRepository implements UserRepository {
         .limit(1)
         .for('update')
       if (!user) return null
+      await assertLegacyAccountCascadeAllowed(tx, id)
+      const captured = await readDeletionProfileIds(tx, id)
+      const profileIds = captured.profileIds
+      if (!captured.recorded)
+        await tx.insert(accountDeletionPreparations).values({ userId: id, profileIds })
       if (user.status !== 'blocked') {
         await tx
           .update(users)
           .set({ status: 'blocked', version: sql`${users.version} + 1`, updatedAt: new Date() })
           .where(eq(users.id, id))
       }
-      const ownedProfiles = await tx
-        .select({ id: profiles.id })
-        .from(profiles)
-        .where(eq(profiles.accountUserId, id))
-      return { profileIds: ownedProfiles.map((profile) => profile.id) }
+      return { profileIds }
     })
+  }
+
+  /**
+   * Virada, lote V3b: o que o `prepareDeletion` faria, só lendo, sem trava e sem bloquear: a mesma
+   * recusa (`assertLegacyAccountCascadeAllowed`) e a mesma lista de perfis
+   * (`readDeletionProfileIds`, arquivados inclusive). O painel confere antes de bloquear.
+   */
+  async readDeletionEligibility(id: string): Promise<{ profileIds: string[] } | null> {
+    return this.db.transaction(
+      async (tx) => {
+        const [user] = await tx
+          .select({ id: users.id })
+          .from(users)
+          .where(eq(users.id, id))
+          .limit(1)
+        if (!user) return null
+        await assertLegacyAccountCascadeAllowed(tx, id)
+        return { profileIds: (await readDeletionProfileIds(tx, id)).profileIds }
+      },
+      { accessMode: 'read only' },
+    )
   }
 
   async findDeletionReceipt(id: string): Promise<{ profileIds: string[] } | null> {
@@ -130,10 +185,29 @@ export class DrizzleUserRepository implements UserRepository {
     // nada. `audit_logs` NÃO é tocada de propósito (trilha de compliance; `actor_id`
     // é snapshot sem FK). `impersonation_tokens` cobre os dois lados (alvo OU ator).
     await this.db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${id}`}, 0))`)
+      const [existing] = await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.id, id))
+        .for('update')
+      if (!existing) return false
+      await assertLegacyAccountCascadeAllowed(tx, id)
       const ownedProfiles = await tx
         .select({ id: profiles.id })
         .from(profiles)
         .where(eq(profiles.accountUserId, id))
+      await tx
+        .insert(accountDeletionPreparations)
+        .values({
+          userId: id,
+          profileIds: ownedProfiles.map((profile) => profile.id),
+        })
+        .onConflictDoNothing({ target: accountDeletionPreparations.userId })
+      // Legacy-only devices still belong to this login. Canonical custody uses adult removal V2.
+      await tx
+        .delete(studyDevices)
+        .where(and(eq(studyDevices.accountUserId, id), isNull(studyDevices.familyId)))
       const [deleted] = await tx.delete(users).where(eq(users.id, id)).returning({ id: users.id })
       // Resultado explícito distingue o no-op concorrente sem criar recibo falso.
       if (!deleted) return false
@@ -150,6 +224,26 @@ export class DrizzleUserRepository implements UserRepository {
       await tx
         .delete(impersonationTokens)
         .where(or(eq(impersonationTokens.targetUserId, id), eq(impersonationTokens.actorId, id)))
+      // Vínculos com instituições (Famílias e Escolas, lote 10): os da conta (equipe) e os dos
+      // perfis dela (aluno). Sem FK no sujeito (conta OU perfil), então saem aqui, na mesma
+      // transação. O perfil-padrão legado tem o id da conta: a lista já o cobre.
+      await tx
+        .delete(institutionLinks)
+        .where(
+          inArray(institutionLinks.subjectId, [id, ...ownedProfiles.map((profile) => profile.id)]),
+        )
+      // Lote M: as junções terminadas dos perfis da conta (como S ou como F) saem antes deles (FK
+      // RESTRICT). Uma junção que ainda prende um perfil da conta já recusou acima
+      // (`assertLegacyAccountCascadeAllowed`).
+      if (ownedProfiles.length)
+        await tx
+          .delete(profileMergeRuns)
+          .where(
+            and(
+              inArray(profileMergeRuns.state, [...PROFILE_MERGE_TERMINAL_STATES]),
+              profileMergeRunsOf(ownedProfiles.map((profile) => profile.id)),
+            ),
+          )
       // A trilha do consentimento da fala (`profile_voice_input_events`, dado pessoal da
       // criança) sai junto pela FK `ON DELETE CASCADE` do `profile_id`.
       await tx.delete(profiles).where(eq(profiles.accountUserId, id))
@@ -160,21 +254,27 @@ export class DrizzleUserRepository implements UserRepository {
   async create(user: UserAggregate): Promise<void> {
     const s = user.toSnapshot()
     try {
-      await this.db.insert(users).values({
-        id: s.id,
-        version: s.version,
-        email: s.email,
-        passwordHash: s.passwordHash,
-        firstName: s.firstName,
-        lastName: s.lastName,
-        role: s.role,
-        status: s.status,
-        phone: s.phone,
-        signupSource: s.signupSource,
-        avatarUrl: s.avatarUrl,
-        passwordSetAt: s.passwordSetAt,
-        createdAt: s.createdAt,
-        updatedAt: s.updatedAt,
+      await this.db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${s.id}`}, 0))`,
+        )
+        await assertAccountNotDeleting(tx, s.id)
+        await tx.insert(users).values({
+          id: s.id,
+          version: s.version,
+          email: s.email,
+          passwordHash: s.passwordHash,
+          firstName: s.firstName,
+          lastName: s.lastName,
+          role: s.role,
+          status: s.status,
+          phone: s.phone,
+          signupSource: s.signupSource,
+          avatarUrl: s.avatarUrl,
+          passwordSetAt: s.passwordSetAt,
+          createdAt: s.createdAt,
+          updatedAt: s.updatedAt,
+        })
       })
     } catch (error) {
       // 23505 = unique_violation (índice único de e-mail) → conflito de cadastro.
@@ -200,6 +300,7 @@ function buildListWhere(filter: ListUsersFilter): SQL | undefined {
     )
     if (match) clauses.push(match)
   }
+  if (filter.email) clauses.push(eq(users.email, filter.email.trim().toLowerCase()))
   if (filter.role) clauses.push(eq(users.role, filter.role))
   if (filter.status) clauses.push(eq(users.status, filter.status))
   if (filter.source) clauses.push(eq(users.signupSource, filter.source))

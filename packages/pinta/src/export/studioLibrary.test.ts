@@ -166,6 +166,27 @@ describe('listGalleryForStudio', () => {
     expect(list[2]).toMatchObject({ role: 'tilemap', style: null })
   })
 
+  it('traz os números do cartão do Estúdio: quadros, tamanho, peças e colunas × linhas', async () => {
+    const sprite = createPixelSpriteAsset({ name: 'heroi', frameSize: 16 })
+    sprite.animations[0]!.frames.push(sprite.animations[0]!.frames[0]!)
+    const background = createPixelBackgroundAsset({ name: 'ceu', width: 120, height: 60 })
+    const tileset = createTilesetAsset({ name: 'pecas', tileSize: 16 })
+    const tilemap = createTilemapAsset({ name: 'fase', tilesetId: tileset.id, cols: 5, rows: 3 })
+    sprite.updatedAt = 4000
+    background.updatedAt = 3000
+    tileset.updatedAt = 2000
+    tilemap.updatedAt = 1000
+    await persistAssets([sprite, background, tileset, tilemap])
+
+    const [heroi, ceu, pecas, fase] = await listGalleryForStudio()
+    expect(heroi).toMatchObject({ name: 'heroi', frames: 2, width: 16, height: 16 })
+    expect(ceu).toMatchObject({ name: 'ceu', width: 120, height: 60 })
+    expect(ceu?.frames).toBeUndefined()
+    expect(pecas).toMatchObject({ name: 'pecas', tiles: tileset.tiles.length, width: 16 })
+    expect(fase).toMatchObject({ name: 'fase', cols: 5, rows: 3 })
+    expect(fase?.width).toBeUndefined()
+  })
+
   it('leva o nome do jogo do Pensa (projectRef) quando o desenho é de um jogo', async () => {
     const doJogo = createPixelSpriteAsset({ name: 'vinculado', frameSize: 8 })
     doJogo.projectRef = { id: 'jogo-1', name: 'meu-jogo' }

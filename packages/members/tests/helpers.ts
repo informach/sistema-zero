@@ -1,10 +1,26 @@
 import { randomUUID } from 'node:crypto'
-import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import {
+  bandTools,
+  CREATOR_CAPABILITIES,
+  type CreatorCapability,
+  learnerToolsView,
+  normalizeCapabilities,
+} from '@sistemazero/core/creator-tools'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
+import {
+  canonicalHmacMessage,
+  SESSION_EXPIRATION_HEADER,
+  sha256Hex,
+  signHmac,
+} from '@sistemazero/core/security'
+import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staff'
 import { CheckAccessService } from '../src/application/access/check-access.service'
 import { AccessCheckService } from '../src/application/access-check/access-check.service'
 import { CreationCleanupService } from '../src/application/admin/creation-cleanup/creation-cleanup.service'
+import { PreflightUserDataPurgeService } from '../src/application/admin/purge-user-data/preflight-user-data-purge.service'
 import { PurgeUserDataService } from '../src/application/admin/purge-user-data/purge-user-data.service'
-import { AdultJourneyService } from '../src/application/adult-journey/adult-journey.service'
 import { ConsumeAiUsageService } from '../src/application/ai-usage/consume-ai-usage.service'
 import { GetAiCreditsService } from '../src/application/ai-usage/get-ai-credits.service'
 import { GetAiUsageStatsService } from '../src/application/ai-usage/get-ai-usage-stats.service'
@@ -33,11 +49,13 @@ import {
 } from '../src/application/creations/creations.service'
 import { LessonDraftAccessService } from '../src/application/creations/lesson-draft-access.service'
 import { PintaLessonDraftService } from '../src/application/creations/pinta-lesson-draft.service'
+import { RealizadorToolGate } from '../src/application/creator-tools/adult-tool-gate'
+import type { ToolAccessService } from '../src/application/creator-tools/tool-access.service'
 import { AwardGamificationService } from '../src/application/gamification/award-gamification.service'
-import { BuyStreakFreezeService } from '../src/application/gamification/buy-streak-freeze.service'
 import { ChallengeAdminService } from '../src/application/gamification/challenge-admin.service'
 import { ClaimMissionService } from '../src/application/gamification/claim-mission.service'
 import { ClaimUnitChestService } from '../src/application/gamification/claim-unit-chest.service'
+import type { RankingBandReader } from '../src/application/gamification/general-ranking-access'
 import { GetChallengeService } from '../src/application/gamification/get-challenge.service'
 import { GetGamificationService } from '../src/application/gamification/get-gamification.service'
 import { GetLeagueService } from '../src/application/gamification/get-league.service'
@@ -47,68 +65,71 @@ import { ListRankingService } from '../src/application/gamification/list-ranking
 import { RecordStudioActivityDayService } from '../src/application/gamification/record-studio-activity-day.service'
 import { RecordStudioRemixService } from '../src/application/gamification/record-studio-remix.service'
 import { SetVacationService } from '../src/application/gamification/set-vacation.service'
-import { GetArtSlotsService } from '../src/application/get-art-slots/get-art-slots.service'
 import { GetAttachmentDownloadService } from '../src/application/get-attachment-download/get-attachment-download.service'
 import { RecordMaterialDownloadService } from '../src/application/get-attachment-download/record-material-download.service'
 import { GetCertificateService } from '../src/application/get-certificate/get-certificate.service'
 import { GetCourseProgressService } from '../src/application/get-course-progress/get-course-progress.service'
 import { GetCourseRatingService } from '../src/application/get-course-rating/get-course-rating.service'
 import { GetEbookDownloadService } from '../src/application/get-ebook-download/get-ebook-download.service'
-import { GetLessonService } from '../src/application/get-lesson/get-lesson.service'
 import { GetMemberActivityService } from '../src/application/get-member-activity/get-member-activity.service'
 import { GetMemberDetailService } from '../src/application/get-member-detail/get-member-detail.service'
 import { GetMyCourseService } from '../src/application/get-my-course/get-my-course.service'
-import { GetOwnStudioSubmissionService } from '../src/application/get-own-studio-submission/get-own-studio-submission.service'
-import { GetShowcasePayloadService } from '../src/application/get-showcase-payload/get-showcase-payload.service'
-import { GetStudioCarryoverService } from '../src/application/get-studio-carryover/get-studio-carryover.service'
 import { GrantEntitlementService } from '../src/application/grant-entitlement/grant-entitlement.service'
 import { GrantManualEntitlementService } from '../src/application/grant-manual-entitlement/grant-manual-entitlement.service'
 import { HelpService } from '../src/application/help/help.service'
 import { IssueCertificateService } from '../src/application/issue-certificate/issue-certificate.service'
-import type { KidsJourneyConfigurationService } from '../src/application/kids-journey/kids-journey-configuration.service'
-import { KidsJourneyProfilesService } from '../src/application/kids-journey/kids-journey-profiles.service'
-import { KidsJourneyQueryService } from '../src/application/kids-journey/kids-journey-query.service'
+import { LearnerActivityService } from '../src/application/learning/learner-activity.service'
+import { LearnerLessonStateService } from '../src/application/learning/learner-lesson-state.service'
+import { LearnerLessonViewService } from '../src/application/learning/learner-lesson-view.service'
+import { LearnerProjectCheckService } from '../src/application/learning/learner-project-check.service'
+import { LearnerQuizService } from '../src/application/learning/learner-quiz.service'
+import { LearnerSavedCoursesService } from '../src/application/learning/learner-saved-courses.service'
+import { LearnerSectionProgressionService } from '../src/application/learning/learner-section-progression.service'
+import { LearnerStudioBindingService } from '../src/application/learning/learner-studio-binding.service'
+import { LearnerSubmissionService } from '../src/application/learning/learner-submission.service'
 import { LearningService } from '../src/application/learning/learning.service'
+import { LearningExecutionService } from '../src/application/learning/learning-execution.service'
 import { LearningImportService } from '../src/application/learning/learning-import.service'
+import { LearningOwnIdentityService } from '../src/application/learning/learning-own-identity.service'
+import { LessonSectionGate } from '../src/application/learning/lesson-section-gate'
 import { PintaLessonDeliveryService } from '../src/application/learning/pinta-lesson-delivery.service'
 import { PintaLessonModelAuthoringService } from '../src/application/learning/pinta-lesson-model-authoring.service'
-import { PintaLessonModelReadService } from '../src/application/learning/pinta-lesson-model-read.service'
 import { PintaLessonModelSourceService } from '../src/application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from '../src/application/learning/pinta-lesson-source.service'
+import { ResolveLearningCourseDeliveryActorService } from '../src/application/learning/resolve-learning-course-delivery-actor.service'
+import { ResolveLearningDeliveryActorService } from '../src/application/learning/resolve-learning-delivery-actor.service'
 import { SectionProgressionService } from '../src/application/learning/section-progression.service'
 import { ListCatalogService } from '../src/application/list-catalog/list-catalog.service'
-import { ListMemberCertificatesService } from '../src/application/list-member-certificates/list-member-certificates.service'
-import { ListMemberRatingsService } from '../src/application/list-member-ratings/list-member-ratings.service'
 import { ListMembersService } from '../src/application/list-members/list-members.service'
 import { ListMyCoursesService } from '../src/application/list-my-courses/list-my-courses.service'
 import { LiveTeacherNotesService } from '../src/application/live-course/teacher-notes.service'
 import { ManageEntitlementService } from '../src/application/manage-entitlement/manage-entitlement.service'
-import { MarkLessonCompleteService } from '../src/application/mark-lesson-complete/mark-lesson-complete.service'
+import { ParentControlsService } from '../src/application/parent-controls/parent-controls.service'
 import { ParentReportPrefsService } from '../src/application/parent-report/report-prefs.service'
 import { PensaProjectService } from '../src/application/pensa/project.service'
 import { PensaTeamService } from '../src/application/pensa/team.service'
 import { GetProfileAllowanceService } from '../src/application/profile-allowance/get-profile-allowance.service'
 import { AdultProfileService } from '../src/application/profiles/adult-profile.service'
 import { GetPublicProfileService } from '../src/application/profiles/get-public-profile.service'
+import { KidsPeerAccessService } from '../src/application/profiles/kids-peer-access.service'
 import { GetProfilesOverviewService } from '../src/application/profiles-overview/get-profiles-overview.service'
+import { RefundPaymentService } from '../src/application/refund-payment/refund-payment.service'
 import { RevokeEntitlementService } from '../src/application/revoke-entitlement/revoke-entitlement.service'
 import { BuyRoomItemService } from '../src/application/room/buy-room-item.service'
 import { GetRoomService } from '../src/application/room/get-room.service'
 import { SaveRoomService } from '../src/application/room/save-room.service'
 import { SaveCourseRatingService } from '../src/application/save-course-rating/save-course-rating.service'
-import { SaveVideoPositionService } from '../src/application/save-video-position/save-video-position.service'
 import { AuthorizeAuthoringRuntimeService } from '../src/application/studio/authorize-authoring-runtime.service'
 import { AuthorizeFreeRuntimeService } from '../src/application/studio/authorize-free-runtime.service'
-import { AuthorizeLessonRuntimeService } from '../src/application/studio/authorize-lesson-runtime.service'
 import { AuthorizePythonAnalysisService } from '../src/application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from '../src/application/studio/free-studio-access.service'
-import { OpenLessonStudioService } from '../src/application/studio/open-lesson-studio.service'
 import { StudioSubmissionsAdminService } from '../src/application/studio-submissions-admin/studio-submissions-admin.service'
 import { GetStudioUnlocksService } from '../src/application/studio-unlocks/get-studio-unlocks.service'
-import { SubmitQuizAttemptService } from '../src/application/submit-quiz-attempt/submit-quiz-attempt.service'
 import { SubmitStudioProjectService } from '../src/application/submit-studio-project/submit-studio-project.service'
+import { LearnerConversationsService } from '../src/application/teacher-threads/learner-conversations.service'
+import { SystemTeamConversationsService } from '../src/application/teacher-threads/system-team-conversations.service'
 import { TeacherThreadsService } from '../src/application/teacher-threads/teacher-threads.service'
-import { GetMemberToolUsageService } from '../src/application/tool-usage/get-member-tool-usage.service'
+import { UsageTimeService } from '../src/application/usage-time/usage-time.service'
 import {
   RevokeCertificateService,
   ValidateCertificateService,
@@ -120,10 +141,20 @@ import type {
   CourseStatus,
   CourseTrack,
 } from '../src/domain/course/course'
+import { LessonNotFoundError } from '../src/domain/course/course.errors'
 import { EntitlementAggregate } from '../src/domain/entitlement/entitlement.aggregate'
+import { localDateSaoPaulo } from '../src/domain/gamification/gamification'
+import { LearningIdentityUnavailableError } from '../src/domain/learning/learning-identity.errors'
+import { captureLearningStorageWindow } from '../src/domain/learning/learning-storage-window'
 import type { AuthGateway } from '../src/domain/ports/auth-gateway.port'
 import type { ResolvedOffer } from '../src/domain/ports/catalog-gateway.port'
 import type { HubAuthorActivity, HubGateway } from '../src/domain/ports/hub-gateway.port'
+import type { LearningLessonDraftReader } from '../src/domain/ports/learning-lesson-draft-reader.port'
+import {
+  effectiveSelfOnly,
+  type RankingSelfOnlyReader,
+} from '../src/domain/ports/ranking-self-only.port'
+import { StudioPythonProjectCheckUnavailableError } from '../src/domain/studio/python-project-check.errors'
 import type { Env } from '../src/infrastructure/config/env'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGamificationRepository } from '../src/infrastructure/persistence/drizzle/gamification.repository'
@@ -135,13 +166,14 @@ import { DrizzlePensaProjectRepository } from '../src/infrastructure/persistence
 import { DrizzlePensaRewardsRepository } from '../src/infrastructure/persistence/drizzle/pensa-rewards.repository'
 import { DrizzlePensaTeamRepository } from '../src/infrastructure/persistence/drizzle/pensa-team.repository'
 import { EncryptedRankingCursorCodec } from '../src/infrastructure/security/ranking-cursor.codec'
+import { createLearnerSubjectFactory } from '../src/interfaces/http/learner-subject'
 import { createServer } from '../src/interfaces/http/server'
-import { InMemoryAdultJourneyRepository } from './fakes/adult-journey-in-memory'
 import { InMemoryAdultProfileRepository } from './fakes/adult-profile-in-memory'
 import { InMemoryAiUsageRepository } from './fakes/ai-usage-in-memory'
 import { CenariosEmMemoria } from './fakes/cenarios-in-memory'
 import { PublicacoesEmMemoria } from './fakes/cenarios-publicacoes-in-memory'
 import { InMemoryChallengeConfigRepository } from './fakes/challenge-config-in-memory'
+import { createCourseExecutionHttpFixture } from './fakes/course-execution-http'
 import { InMemoryCreationsRepository } from './fakes/creations-in-memory'
 import {
   InMemoryHelpCollectionRepository,
@@ -156,7 +188,7 @@ import {
   InMemoryCourseRepository,
   InMemoryEntitlementRepository,
   InMemoryGamificationRepository,
-  InMemoryParentReportRepository,
+  InMemoryPaymentRefundRepository,
   InMemoryProcessedWebhookRepository,
   InMemoryProgressRepository,
   InMemoryQuizAttemptRepository,
@@ -168,31 +200,128 @@ import {
   silentLogger,
 } from './fakes/in-memory'
 import { InMemoryKidsJourneySnapshots } from './fakes/kids-journey-in-memory'
+import { LearningEventLifecycleFixture } from './fakes/learning-event-lifecycle-fixture'
 import { InMemoryLearningRepository } from './fakes/learning-in-memory'
+import { InMemoryLearningSavedCourseRepository } from './fakes/learning-saved-courses-in-memory'
+import { legacyRankingProtocolFixture } from './fakes/legacy-ranking-protocol-fixture'
 import { InMemoryLessonDraftRepository } from './fakes/lesson-draft-in-memory'
 import { InMemoryLessonObjectiveReferenceReader } from './fakes/lesson-objective-reference-reader'
 import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
+import { InMemoryNativeConversations } from './fakes/native-conversations-in-memory'
+import {
+  grantingLearnerStorageAuthority,
+  InMemoryLearningActivityRepository,
+  InMemoryLearningAppearanceReader,
+  InMemoryLearningCourseProgressReader,
+  InMemoryLearningLessonStateRepository,
+  InMemoryLearningPlatformActionRepository,
+  InMemoryLearningQuizAttemptRepository,
+  InMemoryLearningSectionFactsReader,
+  InMemoryLearningSectionProgressRepository,
+  InMemoryLearningStudioBindingRepository,
+  nativeCoordinates,
+} from './fakes/native-learning-in-memory'
+import { InMemoryLearningLessonAssetsReader } from './fakes/native-learning-lesson-assets'
+import { nativeOwnGamificationFixture } from './fakes/native-own-gamification-fixture'
+import { nativeOwnPersonaFixture } from './fakes/native-own-persona-fixture'
+import { InMemoryNativeSubmissionDelivery } from './fakes/native-submission-delivery'
+import { InMemoryParentControlsRepository } from './fakes/parent-controls-in-memory'
 import { InMemoryStudioLessonBindingRepository } from './fakes/studio-lesson-binding-in-memory'
-import { InMemoryToolUsageRepository } from './fakes/tool-usage-in-memory'
+import { InMemoryUsageTimeRepository } from './fakes/usage-time-in-memory'
+import { currentLearningActorFixture } from './support/learning-creation-context-fixture'
 
 export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 
+const quizFixtureCourses = new WeakMap<object, InMemoryCourseRepository>()
+
+/** Monta o comando da revisão realmente publicada na fixture, como o GET usado pelo navegador. */
+export async function quizRevisionForTest(app: object, blockId: string) {
+  const courses = quizFixtureCourses.get(app),
+    block = courses?.blocks.find((item) => item.id === blockId)
+  if (!courses || !block) throw new Error('Quiz da fixture ausente.')
+  await courses.findLessonWithContent(block.lessonId)
+  if (!block.contentRevision) throw new Error('Revisão do quiz da fixture ausente.')
+  return block.contentRevision
+}
+export const lessonBlockRevisionForTest = quizRevisionForTest
+
 export function buildApp(
   opts: {
+    currentRanking?: Pick<
+      import('../src/application/gamification/current-ranking.service').CurrentRankingService,
+      'monthly' | 'league' | 'publicPosition'
+    > | null
+    ownGamificationAuthority?: import('../src/domain/ports/current-learning-actor-authority.port').CurrentLearningActorAuthority
+    personaAuthority?: import('../src/domain/ports/current-learning-actor-authority.port').CurrentLearningActorAuthority
+    learningEventLifecycle?: import('../src/domain/ports/learning-event-delivery-lifecycle.port').LearningEventDeliveryLifecycleSource
+    learnerStorageAuthority?: import('../src/domain/ports/learner-storage-authority.port').LearnerStorageAuthority
+    guardianAuthority?: import('../src/domain/ports/guardian-authorization.port').GuardianAuthorizationAuthority
     authGateway?: import('../src/domain/ports/auth-gateway.port').AuthGateway
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
     now?: Date
     internalToken?: string
-    kidsJourneyConfiguration?: KidsJourneyConfigurationService
+    internalFamily?: ConstructorParameters<typeof AccessCheckService>[4]
+    /** Virada, lote V6: a fonte global que a lista e a baixa V1 dizem ao cliente. */
+    creationSource?: import('../src/domain/ports/creation-source-mode.port').CreationSourceModeReader
+    /** Virada, lote V7a: a rota privada dos bytes da importação (sem ela, a rota não existe). */
+    creationSourceCutObjects?: import('../src/interfaces/http/routes/creation-source-cut-objects.routes').CreationSourceCutObjectsRoutesDeps
     requireAdmin?: boolean
     /** Limites da quota de IA (default 50/dia + 500/mês — os de produção). */
     aiLimits?: { daily: number; monthly: number }
     /** O leitor do "começaram o curso do presente" (Admin). */
     courseStarts?: import('../src/domain/ports/course-starts.port').CourseStartsReader
+    skillsCoverage?: import('../src/domain/learning/skills-coverage').SkillsCoverageReader
+    /** Conjuntos de aulas e evidências (lote 18); sem eles, as rotas respondem 424. */
+    lessonSets?: Pick<
+      import('../src/interfaces/http/routes/lesson-sets.routes').LessonSetsRoutesDeps,
+      'admin' | 'catalog' | 'evidence'
+    >
+    /** Sistema Zero Escola (E4): o conteúdo da atividade da escola; sem ele, as rotas respondem 424. */
+    schoolContent?: import('../src/application/school-content/school-content.service').SchoolContentService
+    /** Oficinas da escola E-5: a turma do live materializada da agenda da escola. */
+    schoolWorkshopsLive?: import('../src/interfaces/http/routes/school-workshops.routes').SchoolWorkshopsRoutesDeps['live']
+    /** Oficinas da escola E-3: os cursos que a escola pode escolher. */
+    schoolWorkshopContent?: import('../src/application/school-content/school-workshop-content.service').SchoolWorkshopContentService
+    /** Sistema Zero Escola (E6): a regra do Zappy da escola nas chaves dos pais (sem ela, só os pais). */
+    schoolZappy?: Pick<
+      import('../src/application/school-access/school-zappy.service').SchoolZappyService,
+      'control'
+    > &
+      Partial<
+        Pick<
+          import('../src/application/school-access/school-zappy.service').SchoolZappyService,
+          'parentView'
+        >
+      >
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
+    /** C2: o pedido escolar do crachá (o despachante das rotas nativas) e a projeção do curso. */
+    schoolLearningRequest?: import('../src/interfaces/http/learning-execution-request').SchoolLearningRequestFactory
+    schoolCourseDetail?: Parameters<typeof createCourseExecutionHttpFixture>[0]['schoolDetail']
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
     coursePromotionSource?: Parameters<typeof createServer>[0]['coursePromotionSource']
+    /** Jornada única (J7): a cópia `-adulto` que mudou para o canônico depois da conversão. */
+    journeyCopies?: Parameters<typeof createServer>[0]['members']['journeyCopies']
+    profileCapacity?: Parameters<typeof createServer>[0]['profileCapacity']
+    kidsProfileAdmission?: Parameters<typeof createServer>[0]['kidsProfileAdmission']
+    guardianProgress?: Parameters<typeof createServer>[0]['guardianProgress']
+    parentReportAcceptance?: Parameters<typeof createServer>[0]['parentReportAcceptance']
+    guardianChildrenStats?: import('../src/application/children-stats/get-guardian-children-stats.service').GetGuardianChildrenStatsService
+    guardianChildBands?: import('../src/application/children-stats/get-guardian-child-bands.service').GetGuardianChildBandsService
+    courseDownloads?: Parameters<typeof createCourseExecutionHttpFixture>[0]['downloads']
+    /** Onde parei e ideia para casa (Mesa da família, lote 4). */
+    courseNextStep?: Parameters<typeof createCourseExecutionHttpFixture>[0]['nextStep']
+    /** Dúvida sobre o curso e transcrição da aula (Mesa da família, lote 4). */
+    courseHelp?: import('../src/interfaces/http/routes/members.routes').MembersRoutesDeps['courseExecution']['help']
+    lessonTranscripts?: import('../src/interfaces/http/routes/members.routes').MembersRoutesDeps['lessonTranscripts']
+    parentCatalog?: Parameters<typeof createCourseExecutionHttpFixture>[0]['parentCatalog']
+    getMemberToolUsage?: Parameters<typeof createServer>[0]['admin']['getMemberToolUsage']
+    /** Virada, lote V3b: a conferência prévia da purga (padrão: pode seguir). */
+    preflightUserDataPurge?: Parameters<typeof createServer>[0]['admin']['preflightUserDataPurge']
+    conversationDirectory?: import('../src/domain/ports/staff-recipient-directory.port').StaffRecipientDirectorySource
+    conversationAuthority?: import('../src/domain/ports/staff-conversation-authority.port').StaffConversationAuthority
+    conversationProgress?: import('../src/domain/ports/staff-learner-lesson-progress-reader.port').StaffLearnerLessonProgressReader
+    conversationReview?: NonNullable<Parameters<typeof createServer>[0]['conversations']>['review']
     zappy?: ZappyHistoryService
     /** Contas já cercadas por exclusão (simula a barreira durável do Postgres). */
     deletedAccountIds?: string[]
@@ -208,6 +337,7 @@ export function buildApp(
       import('../src/application/live/live-workspace.service').LiveWorkspaceService,
       'forSession'
     >
+    learningLiveProject?: import('../src/domain/ports/learning-live-project-reader.port').LearningLiveProjectReader
     pintaLessonSource?: Pick<PintaLessonSourceService, 'load'>
     pintaLessonModelSource?: Pick<PintaLessonModelSourceService, 'load'>
     galleryStudioSource?: Pick<
@@ -256,6 +386,9 @@ export function buildApp(
   const avatar = new InMemoryAvatarRepository()
   const room = new InMemoryRoomRepository()
   const studioUnlocks = new InMemoryStudioUnlockRepository()
+  // Chaves dos pais (lote 2 de Famílias e Escolas): a posse do perfil é semeada no teste. A
+  // gamificação lê a chave do ranking (lote 12), como o SQL lê `parent_controls`.
+  const parentControlsRepo = new InMemoryParentControlsRepository()
   // gamification recebe avatar/room p/ a compra ATÔMICA (spendCoins concede a posse junto).
   const gamification = new InMemoryGamificationRepository({
     entitlements,
@@ -263,12 +396,15 @@ export function buildApp(
     avatar,
     room,
     studioUnlocks,
+    parentControls: parentControlsRepo,
   })
   const adultProfileRepository = new InMemoryAdultProfileRepository()
-  const adultJourneyRepository = new InMemoryAdultJourneyRepository(gamification)
-  const adultJourney = new AdultJourneyService(adultJourneyRepository, courses, clock)
-  const adultProfile = new AdultProfileService(adultProfileRepository, clock, avatar, adultJourney)
-  const parentReports = new InMemoryParentReportRepository()
+  const adultProfile = new AdultProfileService(
+    adultProfileRepository,
+    clock,
+    avatar,
+    opts.authGateway,
+  )
   const processed = new InMemoryProcessedWebhookRepository()
   const catalog = new FakeCatalogGateway()
   const creations = new InMemoryCreationsRepository()
@@ -280,6 +416,18 @@ export function buildApp(
   }
   const teacherThreadsRepo = new InMemoryTeacherThreadRepository(courses)
   const teacherThreads = new TeacherThreadsService(teacherThreadsRepo, clock)
+  const nativeConversations = new InMemoryNativeConversations(
+    clock,
+    (id) => courses.courses.find((course) => course.id === id)?.title ?? null,
+    (userId, blockId) => {
+      const row = studioSubmissions.submissions.find(
+        (row) => row.userId === userId && row.blockId === blockId,
+      )
+      return row
+        ? { accountId: row.accountId ?? null, lessonId: row.lessonId, courseId: row.courseId }
+        : null
+    },
+  )
   const aiUsage = new InMemoryAiUsageRepository()
   const challengeConfig = new InMemoryChallengeConfigRepository()
   const helpCollections = new InMemoryHelpCollectionRepository()
@@ -303,31 +451,107 @@ export function buildApp(
 
   // Curso ao vivo: as vagas (grants) das oficinas, semeáveis por teste.
   const liveLessonAccess = new InMemoryLiveLessonAccess(courses)
-  const kidsJourneySnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
-  const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneySnapshots)
-  const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
+  const kidsJourneySnapshots = new InMemoryKidsJourneySnapshots(gamification)
+  const parentControls = new ParentControlsService(
+    parentControlsRepo,
+    clock,
+    opts.guardianAuthority ?? parentControlsRepo.authority(clock),
+    opts.schoolZappy,
+    // Trilhas por faixa (G1): a faixa pela idade do fake (sem entrada, a da faixa: Construtor).
+    { ageBandOf: async (profileId) => gamification.ageBandOf(profileId) },
+    // Proteção do menor (07/12): o Zappy nas ferramentas do fake (`kidsTools`, mais abaixo).
+    { zappyInTools: async () => kidsTools.includes('ai') },
+  )
+  // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
+  const usageTimeRepo = new InMemoryUsageTimeRepository()
+  const usageTime = new UsageTimeService(usageTimeRepo, parentControls, clock)
+  // Trilhas por faixa (T8): as ferramentas da criança nos testes (a faixa Faísca por padrão; o teste
+  // troca `kidsTools`). O adulto é Realizador.
+  const kidsTools: CreatorCapability[] = [...bandTools(new Map(), 'faisca')]
+  // Lote FA: o adulto pela regra real do core — a política da faixa (editável no teste por
+  // `toolPolicy`) ∪ o que cada adulto já ganhou (`adultGranted`, a tabela adult_journey_grants).
+  const toolPolicy = new Map<AgeBand, readonly CreatorCapability[]>()
+  const adultGranted = new Map<string, CreatorCapability[]>()
+  const realizadorToolsOf = (userId: string) =>
+    learnerToolsView({
+      band: 'realizador',
+      ageBand: 'realizador',
+      policy: toolPolicy,
+      retained: [],
+      legacyJourney: adultGranted.get(userId) ?? [],
+    })
+  const staffTools = {
+    band: 'realizador' as const,
+    capabilities: CREATOR_CAPABILITIES,
+    upcoming: [],
+    catalog: 'all' as const,
+  }
+  const toolAccessFake: Pick<
+    ToolAccessService,
+    'capabilitiesOf' | 'ofProfile' | 'ofAdult' | 'ofStaff' | 'forSession'
+  > = {
+    async forSession(identity, reading, staff) {
+      if (staff) return staffTools
+      if (identity.kind === 'adult_account') return realizadorToolsOf(identity.accountId)
+      return learnerToolsView({
+        band: reading.view.band,
+        ageBand: reading.ageBand,
+        policy: toolPolicy,
+        retained: [],
+        legacyJourney: [],
+      })
+    },
+    async capabilitiesOf(learner) {
+      if (learner.kind === 'staff') return CREATOR_CAPABILITIES
+      return learner.kind === 'kids'
+        ? [...kidsTools]
+        : realizadorToolsOf(learner.userId).capabilities
+    },
+    ofStaff: () => staffTools,
+    async ofProfile() {
+      return {
+        band: 'faisca',
+        capabilities: normalizeCapabilities(kidsTools),
+        upcoming: [],
+        catalog: 'earned',
+      }
+    },
+    async ofAdult(userId) {
+      return realizadorToolsOf(userId)
+    },
+  }
+  // Lote FA: o portão das ferramentas do adulto (a faixa Realizador do fake).
+  const adultTools = new RealizadorToolGate(toolAccessFake)
+  // O registro dos perfis Kids (a linha da admissão) do fake.
+  const kidsRegistry = { owners: (ids: readonly string[]) => kidsJourneySnapshots.listOwners(ids) }
   const checkAccess = new CheckAccessService(
     courses,
     entitlements,
-    kidsJourneyQuery,
+    kidsRegistry,
     clock,
     liveLessonAccess,
-    adultJourney,
   )
   const awardGamification = new AwardGamificationService(gamification, clock, silentLogger)
-  const accessCheck = new AccessCheckService(entitlements, clock)
+  const accessCheck = new AccessCheckService(entitlements, clock, parentControls)
+  // Decisão 5: o estorno do fluxo antigo sobre o mesmo falso das matrículas.
+  const refundPayment = new RefundPaymentService({
+    refunds: new InMemoryPaymentRefundRepository(entitlements),
+    graceDays: 3,
+    clock,
+    logger: silentLogger,
+  })
   const grant = new GrantEntitlementService({
     catalog,
     entitlements,
     graceDays: 3,
     newId: () => randomUUID(),
     logger: silentLogger,
+    refunds: refundPayment,
   })
   const revoke = new RevokeEntitlementService({ entitlements, clock, logger: silentLogger })
 
   // Fake do hub: registra as notificações de mudança de acesso (grant) p/ asserção.
   // `showcaseByAuthors` é configurável por teste (default null = hub indisponível).
-  const hubCalls: { userId: string; event: string }[] = []
   const hubShowcaseByAuthors: {
     items: { authorId: string; title: string; playId: string | null; createdAt: string }[] | null
   } = { items: null }
@@ -351,32 +575,9 @@ export function buildApp(
     async canUseAdultShowcase() {
       return adultCommunityAvailability.value
     },
-    async notifyAccessChanged(userId, event) {
-      hubCalls.push({ userId, event })
-    },
-    async listShowcaseByAuthors(authorIds) {
-      if (!hubShowcaseByAuthors.items) return null
-      return hubShowcaseByAuthors.items.filter((i) => authorIds.includes(i.authorId))
-    },
     async listShowcaseByAuthor(profileId, limit) {
       const items = hubGamesByAuthor.get(profileId)
       return items ? items.slice(0, limit) : null
-    },
-    async listActivityByAuthors(authorIds) {
-      if (!hubActivityByAuthors.items) return null
-      // Régua do hub real: TODO id pedido volta (zeros/nulls sem atividade).
-      return authorIds.map(
-        (id) =>
-          hubActivityByAuthors.items?.find((i) => i.authorId === id) ?? {
-            authorId: id,
-            clubThreads: 0,
-            clubComments: 0,
-            lastClubActivityAt: null,
-            showcasePublished: 0,
-            showcasePlays: 0,
-            lastShowcaseAt: null,
-          },
-      )
     },
     async checkPlay(playId, audience = 'kids') {
       const play = hubPlays.get(playId)
@@ -389,6 +590,7 @@ export function buildApp(
   // via `authProfiles`. Ausente do mapa → perfil sem nome (a liga cai em "Colega").
   const authProfiles = new Map<string, { firstName: string; public: boolean }>()
   const authGateway: AuthGateway = {
+    getAdultPublicIdentities: opts.authGateway?.getAdultPublicIdentities,
     async getAccountIdentities() {
       return []
     },
@@ -410,12 +612,32 @@ export function buildApp(
     },
   }
 
-  const avatarsByProfiles = new GetAvatarsByProfilesService(
-    avatar,
-    gamification,
-    kidsJourneyProfiles,
-  )
+  const avatarsByProfiles = new GetAvatarsByProfilesService(avatar, gamification, clock)
+  // Trilhas por faixa (G1): as faixas do fake (`gamification.learnerBands`, sem entrada Construtor,
+  // e `learnerAgeBands`, sem entrada a mesma).
+  const rankingBands: RankingBandReader = {
+    bandsOf: async (userId, audience) =>
+      audience === 'adult'
+        ? { band: 'realizador', ageBand: 'realizador' }
+        : { band: gamification.bandOf(userId), ageBand: gamification.ageBandOf(userId) },
+  }
   const ranking = new ListRankingService(gamification, avatarsByProfiles, clock)
+  // "Só para mim" (Arquiteto): os perfis aqui dentro aparecem sem nome nem foto para os colegas.
+  // `rankingShownIds`: quem escolheu aparecer (`leagueSelfOnly: false`). O adulto sem escolha não
+  // aparece (16/12/2026): a regra é a do leitor real (`effectiveSelfOnly`).
+  const rankingSelfOnlyIds = new Set<string>()
+  const rankingShownIds = new Set<string>()
+  const rankingSelfOnly: RankingSelfOnlyReader = {
+    selfOnly: async (ids, subjectKind) =>
+      effectiveSelfOnly(
+        ids,
+        new Map([
+          ...[...rankingShownIds].map((id) => [id, false] as const),
+          ...[...rankingSelfOnlyIds].map((id) => [id, true] as const),
+        ]),
+        subjectKind,
+      ),
+  }
   const getRankingLeaderboard = new GetRankingLeaderboardService(
     gamification,
     ranking,
@@ -423,9 +645,24 @@ export function buildApp(
     authGateway,
     new EncryptedRankingCursorCodec(WEBHOOK_SECRET),
     adultProfileRepository,
-    adultJourney,
+    accessCheck,
+    parentControls,
+    rankingBands,
+    rankingSelfOnly,
   )
 
+  const legacyLeagueRules = new GetLeagueService(
+    gamification,
+    clock,
+    avatarsByProfiles,
+    authGateway,
+    adultProfileRepository,
+    accessCheck,
+    parentControls,
+    rankingBands,
+    rankingSelfOnly,
+  )
+  const rankingFixtureRoles = new Map<string, string>()
   const env = {
     NODE_ENV: 'test',
     MAX_REQUEST_BODY_BYTES: 64 * 1024,
@@ -434,14 +671,18 @@ export function buildApp(
 
   const learningRepository = new InMemoryLearningRepository()
   const studioBindings = new InMemoryStudioLessonBindingRepository()
-  const preferencesRepository = new InMemoryProfilePreferencesRepository()
+  const preferencesRepository = new InMemoryLearningPreferencesRepository()
+  // Etapa 2 da A1+A2: as rotas de aula resolvem o sujeito pelo Auth. O dublê padrão atesta o aluno
+  // da sessão (janela de 2 s no relógio do teste); a negação é exercida pelos testes que a pedem.
+  const learner = new ResolveLearnerExecutionService(
+    opts.learnerStorageAuthority ?? grantingLearnerStorageAuthority(clock),
+  )
   const sectionProgression = new SectionProgressionService(
     learningRepository,
     progress,
     quizAttempts,
     studioSubmissions,
     clock,
-    new PlatformActionService(avatar, room, preferencesRepository),
     certificates,
     creations,
     async (courseId) => (await courses.findCourseById(courseId))?.modality ?? 'recorded',
@@ -457,6 +698,234 @@ export function buildApp(
       : undefined,
     new InMemoryLessonObjectiveReferenceReader(courses),
   )
+  const learnerSectionFacts = new InMemoryLearningSectionFactsReader({
+    learning: learningRepository,
+    courses,
+    progress,
+    quizzes: quizAttempts,
+    submissions: studioSubmissions,
+    certificates,
+    positions,
+    drafts: creations,
+  })
+  const learnerSectionProgress = new InMemoryLearningSectionProgressRepository(
+    learningRepository,
+    courses,
+    gamification,
+    clock,
+  )
+  const learnerSections = new LearnerSectionProgressionService({
+    facts: learnerSectionFacts,
+    sections: learnerSectionProgress,
+    actions: new InMemoryLearningPlatformActionRepository(learningRepository, clock),
+    appearance: new InMemoryLearningAppearanceReader(avatar, room),
+    preferences: preferencesRepository,
+    clock,
+  })
+  const sectionGate = new LessonSectionGate(learnerSections, sectionProgression, learningRepository)
+  const learnerTestToken = opts.internalToken ?? LEARNING_TEST_INTERNAL_TOKEN
+  const learnerSubject = createLearnerSubjectFactory({
+    internalToken: learnerTestToken,
+    learner,
+    clock,
+  })
+  const learnerDraftReader: LearningLessonDraftReader = {
+    read: async (context, _lessonId, tool, ids) => {
+      const states = await creations.getDraftStates(
+        nativeCoordinates(context).userId,
+        tool,
+        [...ids],
+        context.kind === 'learner_profile' ? 'kids' : 'adult',
+      )
+      return Promise.all(
+        states.map(async (state) => {
+          const creation = await creations.get(
+            nativeCoordinates(context).userId,
+            tool,
+            state.itemId,
+            context.kind === 'learner_profile' ? 'kids' : 'adult',
+          )
+          if (!creation) throw new Error('Rascunho confirmado da fixture ausente.')
+          return { ...state, formatVersion: creation.formatVersion }
+        }),
+      )
+    },
+  }
+  // The isolated HTTP harness supplies commercial/Auth doubles; the real composition and SQL
+  // authorization are qualified in the native execution integration cases, never by this double.
+  const lifecycleFixture = new LearningEventLifecycleFixture(clock)
+  const learningExecution = new LearningExecutionService({
+    lifecycle: opts.learningEventLifecycle ?? lifecycleFixture,
+    assets: new InMemoryLearningLessonAssetsReader(courses, studioSubmissions, studioBindings),
+    runtimePolicy: opts.studioRuntimePolicy,
+    authorization: {
+      async lesson(actor, storage, lessonId, _action, expectedCourseSlug) {
+        const lesson = await courses.findLessonWithContent(lessonId)
+        if (!lesson?.isPublished) throw new LessonNotFoundError()
+        if (
+          expectedCourseSlug !== undefined &&
+          (await courses.findCourseById(lesson.courseId))?.slug !== expectedCourseSlug
+        )
+          throw new LessonNotFoundError()
+        const { course, entitlement } = await checkAccess.requireById(
+          actor.accountId,
+          lesson.courseId,
+          actor.privileged,
+          actor.userId,
+          { lessonId },
+        )
+        const context = await storage.resolve(),
+          window = captureLearningStorageWindow(context, clock),
+          source = entitlement.toSnapshot()
+        lifecycleFixture.observe(context)
+        return {
+          context: {
+            ...context,
+            executionWindow: {
+              checkedAt: window.started.toISOString(),
+              validUntil: new Date(window.deadline).toISOString(),
+            },
+          },
+          lesson,
+          course,
+          privileged: actor.privileged,
+          assertCurrent: window.assertCurrent,
+          commerceAccessSource: {
+            entitlementId: source.id,
+            sourceKind: source.sourceKind,
+            sourceId: source.sourceId,
+            subscriptionId: source.subscriptionId,
+          },
+        }
+      },
+    },
+    sections: learnerSections,
+    content: learningRepository,
+    submissionDelivery: new LearnerSubmissionService({
+      sections: learnerSections,
+      bindings: new InMemoryLearningStudioBindingRepository(courses, studioBindings),
+      drafts: learnerDraftReader,
+      submissions: {
+        find: (context, _lessonId, blockId) =>
+          studioSubmissions.getOne(nativeCoordinates(context).userId, blockId),
+      },
+      delivery: new InMemoryNativeSubmissionDelivery(
+        studioSubmissions,
+        courses,
+        clock,
+        async (context, command) => {
+          const lesson = await courses.findLesson(command.lessonId),
+            course = lesson && (await courses.findCourseById(lesson.courseId))
+          if (!lesson || !course) throw new Error('Aula da fixture ausente.')
+          nativeConversations.registerSubmissionContext(
+            context,
+            { audience: course.audience, scopeKey: 'profile' },
+            command.blockId,
+            { courseId: course.id, lessonId: lesson.id, title: lesson.title },
+          )
+          if (!command.message) return
+          await nativeConversations.learner.post(
+            context,
+            { audience: course.audience, scopeKey: 'profile' },
+            {
+              id: command.id,
+              target: {
+                kind: 'context',
+                contextType: 'studio_submission',
+                contextRef: command.blockId,
+              },
+              body: command.message,
+              spoken: command.messageSpoken === true,
+              authorName: null,
+              helpContext: null,
+            },
+            { courseId: course.id, lessonId: lesson.id, title: lesson.title },
+          )
+        },
+        gamification,
+      ),
+    }),
+    submissions: {
+      find: (context, _lessonId, blockId) =>
+        studioSubmissions.getOne(nativeCoordinates(context).userId, blockId),
+    },
+    bindings: new LearnerStudioBindingService(
+      new InMemoryLearningStudioBindingRepository(courses, studioBindings),
+      learnerSections,
+    ),
+    projects: new LearnerProjectCheckService({
+      live: opts.learningLiveProject ?? {
+        read: async () => {
+          throw new StudioPythonProjectCheckUnavailableError()
+        },
+      },
+      evaluator: sectionProgression,
+      content: learningRepository,
+      facts: learnerSectionFacts,
+      activities: new InMemoryLearningActivityRepository(learningRepository),
+      sections: learnerSectionProgress,
+      progress: new InMemoryLearningCourseProgressReader(courses, progress, positions),
+      quizzes: {
+        summarize: async (context, lessonId) => {
+          const lesson = await courses.findLessonWithContent(lessonId)
+          return quizAttempts.summarizeByBlockIds(
+            nativeCoordinates(context).userId,
+            lesson?.blocks.map((block) => block.id) ?? [],
+          )
+        },
+      },
+      submissions: {
+        summarize: async (context, lessonId) => {
+          const lesson = await courses.findLessonWithContent(lessonId)
+          return studioSubmissions.summarizeByBlockIds(
+            nativeCoordinates(context).userId,
+            lesson?.blocks.map((block) => block.id) ?? [],
+          )
+        },
+      },
+      certificates: {
+        find: (context, courseId) =>
+          certificates.findByUserAndCourse(nativeCoordinates(context).userId, courseId),
+      },
+      drafts: learnerDraftReader,
+      bindings: new InMemoryLearningStudioBindingRepository(courses, studioBindings),
+    }),
+    projectWarmup: sectionProgression,
+    conversations: nativeConversations.learner,
+    clock,
+    progress: new InMemoryLearningCourseProgressReader(courses, progress, positions),
+    view: new LearnerLessonViewService({
+      courses: new InMemoryLearningCourseProgressReader(courses, progress, positions),
+      sections: learnerSections,
+      clock,
+    }),
+    states: new LearnerLessonStateService({
+      states: new InMemoryLearningLessonStateRepository(
+        courses,
+        progress,
+        positions,
+        clock,
+        gamification,
+      ),
+      facts: learnerSectionFacts,
+      sections: learnerSections,
+    }),
+    quizzes: new LearnerQuizService({
+      attempts: new InMemoryLearningQuizAttemptRepository(
+        courses,
+        quizAttempts,
+        clock,
+        gamification,
+      ),
+      sections: learnerSections,
+      clock,
+    }),
+    activities: new LearnerActivityService({
+      activities: new InMemoryLearningActivityRepository(learningRepository),
+      sections: learnerSections,
+      clock,
+    }),
+  })
   const learning = new LearningService(
     learningRepository,
     courses,
@@ -465,6 +934,7 @@ export function buildApp(
     clock,
     teacherThreads,
     sectionProgression,
+    sectionGate,
   )
   const drafts = new InMemoryLessonDraftRepository(
     courses,
@@ -498,15 +968,9 @@ export function buildApp(
   )
   const getStudioUnlocks = new GetStudioUnlocksService(gamification, studioUnlocks, silentLogger)
   const authorizeFreeRuntime = new AuthorizeFreeRuntimeService(
-    new FreeStudioAccessService(accessCheck, getStudioUnlocks, kidsJourneyQuery, adultJourney),
+    new FreeStudioAccessService(accessCheck, getStudioUnlocks, toolAccessFake),
     opts.studioRuntimePolicy,
     opts.studioAuthoringPolicy,
-    () => clock().getTime(),
-  )
-  const openLessonStudio = new OpenLessonStudioService(lessonDraftAccess, courses, studioBindings)
-  const authorizeLessonRuntime = new AuthorizeLessonRuntimeService(
-    openLessonStudio,
-    opts.studioRuntimePolicy,
     () => clock().getTime(),
   )
   const galleryCopies = new InMemoryGalleryCopyRepository()
@@ -533,47 +997,273 @@ export function buildApp(
       positions,
       gamification,
       clock,
-      kidsJourneyQuery,
-      adultJourney,
+      kidsRegistry,
     ),
-    kidsJourneyQuery,
     liveLessonAccess,
-    adultJourney,
+    hub,
+  )
+  // Synthetic Auth protocol source: SQL/real-Auth acceptance is a separate probe.
+  const conversationAuthority = opts.conversationAuthority ?? {
+    async read(request: import('@sistemazero/core/staff').StaffConversationRequest) {
+      return {
+        state: 'resolved' as const,
+        request,
+        role: 'staff' as const,
+        userVersion: 1,
+        checkedAt: clock().toISOString(),
+        validUntil: new Date(clock().getTime() + 2000).toISOString(),
+      }
+    },
+  }
+  const conversationDirectory = opts.conversationDirectory ?? {
+    async read(request: import('@sistemazero/core/staff').StaffRecipientDirectoryRequest) {
+      const operator = await conversationAuthority.read({ actor: request.actor, action: 'read' })
+      if (operator.state !== 'resolved') throw new Error('Equipe indisponível na fixture.')
+      // Absence is factual in this fixture. Tests that initiate a child conversation provide explicit directory facts.
+      const records =
+          request.query.kind === 'select'
+            ? request.query.profileIds.map((profileId) => ({ profileId, profile: null }))
+            : [],
+        page = { total: 0, nextCursor: null }
+      return {
+        source: 'staff-recipient-directory-v1' as const,
+        request,
+        operator,
+        records,
+        page,
+        snapshotHash: sha256Hex(canonicalStaffRecipientDirectorySnapshot({ records, page })),
+      }
+    },
+  }
+  // Dublês de transporte do protocolo de arquivos. Autoridade/origem nativas são provadas no SQL e no probe Auth.
+  const protocolOwner = (actor: LearningDeliveryActor) =>
+    actor.kind === 'learner_profile'
+      ? {
+          userId: actor.actor.profileId,
+          accountId: actor.actor.userId,
+          subjectKind: 'learner_profile' as const,
+          privileged: false,
+        }
+      : {
+          userId: actor.accountId,
+          accountId: actor.accountId,
+          subjectKind: 'adult_account' as const,
+          privileged: false,
+        }
+  // Atalho do harness em memória (sem o Auth): o par de ids decide o tipo, como no fake.
+  const legacyOwner = (actor: { userId: string; accountId: string; privileged: boolean }) => ({
+    ...actor,
+    subjectKind:
+      actor.userId === actor.accountId ? ('adult_account' as const) : ('learner_profile' as const),
+  })
+  const pintaProtocolFixture = new PintaLessonDeliveryService(
+    courses,
+    checkAccess,
+    progress,
+    sectionProgression,
+    creations,
+    studioSubmissions,
+    submitStudio,
+    galleryCopies,
+    opts.pintaLessonSource ?? new PintaLessonSourceService(),
+  )
+  const courseHttpServices = {
+    listMyCourses: new ListMyCoursesService(
+      entitlements,
+      courses,
+      progress,
+      positions,
+      gamification,
+      clock,
+      kidsRegistry,
+    ),
+    getMyCourse: new GetMyCourseService(
+      checkAccess,
+      courses,
+      progress,
+      positions,
+      ratings,
+      gamification,
+    ),
+
+    resolveAttachment: new GetAttachmentDownloadService(checkAccess, courses, progress),
+    recordMaterialDownload: new RecordMaterialDownloadService(
+      new GetAttachmentDownloadService(checkAccess, courses, progress),
+      courses,
+      learningRepository,
+      sectionProgression,
+      clock,
+    ),
+    resolveEbook: new GetEbookDownloadService(checkAccess, courses, progress, sectionGate),
+
+    getProgress: new GetCourseProgressService(checkAccess, courses, progress),
+
+    getCourseRating: new GetCourseRatingService(checkAccess, ratings),
+    saveCourseRating: new SaveCourseRatingService(checkAccess, ratings, awardGamification, clock),
+
+    getCertificate: new GetCertificateService(
+      checkAccess,
+      courses,
+      progress,
+      certificates,
+      sectionGate,
+    ),
+    issueCertificate: new IssueCertificateService(
+      checkAccess,
+      courses,
+      progress,
+      certificates,
+      awardGamification,
+      clock,
+      learningRepository,
+      sectionProgression,
+      opts.authGateway,
+    ),
+  }
+  // Fontes sintéticas declaradas desta fixture HTTP; o probe separado usa Auth e SQL reais.
+  const courseHttpOwn = new LearningOwnIdentityService({
+    clock,
+    regular: {
+      read: async (request) => ({
+        state: 'resolved',
+        request,
+        accountId: request.actor.userId,
+        role: 'customer',
+        userVersion: 1,
+        checkedAt: clock().toISOString(),
+        validUntil: new Date(clock().getTime() + 2000).toISOString(),
+      }),
+    },
+  })
+  const savedCourses = new InMemoryLearningSavedCourseRepository(courses, clock)
+  const courseHttpExecution = createCourseExecutionHttpFixture({
+    // Catálogo desta fixture em memória; a fronteira Auth/SQL é exercitada no probe nativo.
+    parentCatalog: opts.parentCatalog ?? {
+      async list(request, audience) {
+        const own = await courseHttpOwn.resolve(request)
+        if (own.context.kind !== 'adult_account')
+          throw new Error('Catálogo parental exige conta própria.')
+        const items = await new ListCatalogService(
+          courses,
+          entitlements,
+          gamification,
+          clock,
+          kidsRegistry,
+        ).execute(own.context.accountId, false, audience, own.context.accountId, 'parents')
+        own.assertCurrent()
+        return { courses: items }
+      },
+    },
+    downloads: opts.courseDownloads,
+    schoolDetail: opts.schoolCourseDetail,
+    nextStep: opts.courseNextStep,
+    saved: new LearnerSavedCoursesService({ own: courseHttpOwn, courses, saved: savedCourses }),
+    legacy: courseHttpServices,
+    courses,
+    certificates,
+    clock,
+    materialActors: new ResolveLearningCourseDeliveryActorService({
+      own: courseHttpOwn,
+      learner,
+      clock,
+    }),
+  })
+  // O cron conserva seu serviço V1; as rotas parentais usam autoridade atual separada.
+  const legacyChildrenStats = new GetChildrenStatsService(
+    gamification,
+    courses,
+    progress,
+    studioSubmissions,
+    learningRepository,
+    clock,
+    kidsRegistry,
     hub,
   )
   const app = createServer({
-    kidsJourney: opts.kidsJourneyConfiguration
-      ? { service: opts.kidsJourneyConfiguration, internalToken: opts.internalToken }
-      : undefined,
+    conversations: {
+      learner: new LearnerConversationsService(nativeConversations.learner, clock),
+      team: new SystemTeamConversationsService({
+        authority: conversationAuthority,
+        directory: conversationDirectory,
+        targets: nativeConversations.targets,
+        conversations: nativeConversations.staff,
+        inbox: nativeConversations.inbox,
+        reads: nativeConversations.reads,
+        progress: opts.conversationProgress ?? {
+          observations: async () => ({ history: [], hasMore: false }),
+          saveObservation: async () => ({ history: [], hasMore: false }),
+          read: async () => {
+            throw new Error('Leitura privada de progresso não configurada na fixture.')
+          },
+          report: async () => {
+            throw new Error('Relatório privado não configurado na fixture.')
+          },
+          evidence: async () => {
+            throw new Error('Evidência privada não configurada na fixture.')
+          },
+          pintaEvidence: async () => {
+            throw new Error('Desenho privado não configurado na fixture.')
+          },
+        },
+        clock,
+      }),
+      review: opts.conversationReview ?? {
+        current: async () => {
+          throw new Error('Entrega privada não configurada na fixture.')
+        },
+        previous: async () => {
+          throw new Error('Versão anterior privada não configurada na fixture.')
+        },
+        restore: async () => {
+          throw new Error('Restauração privada não configurada na fixture.')
+        },
+        markReviewed: async () => {
+          throw new Error('Revisão privada não configurada na fixture.')
+        },
+        pinta: async () => {
+          throw new Error('Documento privado não configurado na fixture.')
+        },
+        async gallery() {
+          throw new Error('Private gallery review source not configured in this fixture.')
+        },
+      },
+      learnerSubject,
+      internalToken: learnerTestToken,
+      requireAdminEnabled: opts.requireAdmin ?? false,
+    },
+    guardianProgress: opts.guardianProgress,
+    parentReportAcceptance: opts.parentReportAcceptance,
+    profileCapacity: opts.profileCapacity,
+    kidsProfileAdmission: opts.kidsProfileAdmission,
     pythonAnalysis: new AuthorizePythonAnalysisService({
       authoring: authorizeAuthoringRuntime,
       free: authorizeFreeRuntime,
-      lesson: authorizeLessonRuntime,
     }),
     learning: {
-      gallery,
-      pintaDelivery: new PintaLessonDeliveryService(
-        courses,
-        checkAccess,
-        progress,
-        sectionProgression,
-        creations,
-        studioSubmissions,
-        submitStudio,
-        galleryCopies,
-        opts.pintaLessonSource ?? new PintaLessonSourceService(),
-      ),
-      preferences: new ProfilePreferencesService(preferencesRepository, clock),
+      execution: learningExecution,
+      gallery: {
+        prepare: (request, ...args) => gallery.prepare(legacyOwner(request.actor), ...args),
+        commit: (actor, ...args) => gallery.commit(protocolOwner(actor), ...args),
+      },
+      pintaDelivery: {
+        prepare: (request, ...args) =>
+          pintaProtocolFixture.prepare(legacyOwner(request.actor), ...args),
+        commit: (actor, ...args) => pintaProtocolFixture.commit(protocolOwner(actor), ...args),
+      },
+      preferences: new LearningPreferencesService(preferencesRepository),
+      learner,
+      learnerSubject,
+      clock,
+
       learning,
       imports: new LearningImportService(drafts, courses),
       drafts,
-      pintaModelReader: new PintaLessonModelReadService(courses, lessonDraftAccess),
       pintaModels: new PintaLessonModelAuthoringService(
         drafts,
         opts.pintaLessonModelSource ?? new PintaLessonModelSourceService(),
       ),
       authorizeStudioRuntime: authorizeAuthoringRuntime,
-      internalToken: opts.internalToken,
+      internalToken: learnerTestToken,
       requireAdminEnabled: true,
     },
     env,
@@ -584,112 +1274,26 @@ export function buildApp(
     readiness: opts.readiness ?? (async () => ({ ready: true, checks: { db: 'ok' } })),
     coursePromotion: opts.coursePromotion,
     coursePromotionSource: opts.coursePromotionSource,
+    ...(opts.creationSourceCutObjects
+      ? { creationSourceCutObjects: opts.creationSourceCutObjects }
+      : {}),
     members: {
-      adultJourney,
-      listMyCourses: new ListMyCoursesService(
-        entitlements,
-        courses,
-        progress,
-        positions,
-        gamification,
-        clock,
-        kidsJourneyQuery,
-        adultJourney,
-      ),
-      listCatalog: new ListCatalogService(
-        courses,
-        entitlements,
-        gamification,
-        clock,
-        kidsJourneyQuery,
-        adultJourney,
-      ),
-      accessCheck: new AccessCheckService(entitlements, clock),
-      getMyCourse: new GetMyCourseService(
-        checkAccess,
-        courses,
-        progress,
-        positions,
-        ratings,
-        gamification,
-      ),
-      getLesson: new GetLessonService(
-        checkAccess,
-        courses,
-        progress,
-        positions,
-        quizAttempts,
-        studioSubmissions,
-        clock,
-        learning,
-      ),
-      resolveAttachment: new GetAttachmentDownloadService(checkAccess, courses, progress),
-      recordMaterialDownload: new RecordMaterialDownloadService(
-        new GetAttachmentDownloadService(checkAccess, courses, progress),
-        courses,
-        learningRepository,
-        sectionProgression,
-        clock,
-      ),
-      resolveEbook: new GetEbookDownloadService(checkAccess, courses, progress, sectionProgression),
-      markComplete: new MarkLessonCompleteService(
-        checkAccess,
-        courses,
-        progress,
-        quizAttempts,
-        studioSubmissions,
-        awardGamification,
-        clock,
-        learning,
-      ),
-      getProgress: new GetCourseProgressService(checkAccess, courses, progress),
-      savePosition: new SaveVideoPositionService(checkAccess, courses, progress, positions, clock),
-      getCourseRating: new GetCourseRatingService(checkAccess, ratings),
-      saveCourseRating: new SaveCourseRatingService(checkAccess, ratings, awardGamification, clock),
-      submitQuiz: new SubmitQuizAttemptService(
-        checkAccess,
-        courses,
-        progress,
-        quizAttempts,
-        awardGamification,
-        () => randomUUID(),
-        clock,
-        sectionProgression,
-      ),
-      submitStudio,
+      ...(opts.creationSource ? { creationSource: opts.creationSource } : {}),
+      journeyCopies: opts.journeyCopies,
+      learnerSubject,
+      schoolLearningRequest: opts.schoolLearningRequest,
+      execution: learningExecution,
+      adultTools,
+      listCatalog: new ListCatalogService(courses, entitlements, gamification, clock, kidsRegistry),
+      accessCheck: new AccessCheckService(entitlements, clock, parentControls),
+      ...courseHttpServices,
+      courseExecution: opts.courseHelp
+        ? { ...courseHttpExecution, help: opts.courseHelp }
+        : courseHttpExecution,
+      ...(opts.lessonTranscripts ? { lessonTranscripts: opts.lessonTranscripts } : {}),
+
       authorizeFreeRuntime,
-      openLessonStudio,
-      authorizeLessonRuntime,
-      getStudioCarryover: new GetStudioCarryoverService(
-        checkAccess,
-        courses,
-        progress,
-        studioSubmissions,
-        sectionProgression,
-        studioBindings,
-      ),
-      getArtSlots: new GetArtSlotsService(
-        checkAccess,
-        courses,
-        progress,
-        studioSubmissions,
-        sectionProgression,
-      ),
-      getOwnStudioSubmission: new GetOwnStudioSubmissionService(
-        checkAccess,
-        courses,
-        progress,
-        studioSubmissions,
-        sectionProgression,
-      ),
       teacherThreads,
-      getShowcasePayload: new GetShowcasePayloadService(
-        checkAccess,
-        courses,
-        progress,
-        studioSubmissions,
-        sectionProgression,
-      ),
       profileAllowance: new GetProfileAllowanceService(
         entitlements,
         clock,
@@ -699,31 +1303,16 @@ export function buildApp(
       ),
       consumeAiUsage,
       aiCredits,
+      parentControls,
+      usageTime,
       zappy: opts.zappy,
-      getCertificate: new GetCertificateService(
-        checkAccess,
-        courses,
-        progress,
-        certificates,
-        sectionProgression,
-      ),
-      issueCertificate: new IssueCertificateService(
-        checkAccess,
-        courses,
-        progress,
-        certificates,
-        awardGamification,
-        clock,
-        learningRepository,
-        sectionProgression,
-        opts.authGateway,
-      ),
+
       getGamification: new GetGamificationService(
         gamification,
         clock,
-        kidsJourneyQuery,
-        kidsJourneyProfiles,
-        adultJourney,
+        kidsRegistry,
+        parentControls,
+        accessCheck,
       ),
       getChallenge: new GetChallengeService(gamification, challengeConfig, clock),
       getStudioUnlocks,
@@ -736,35 +1325,102 @@ export function buildApp(
         getMissions,
       ),
       claimUnitChest: new ClaimUnitChestService(checkAccess, courses, progress, awardGamification),
-      recordRemix: new RecordStudioRemixService(accessCheck, hub, awardGamification, adultJourney),
+      recordRemix: new RecordStudioRemixService(accessCheck, hub, awardGamification, adultTools),
       recordStudioActivity: new RecordStudioActivityDayService(
         accessCheck,
         awardGamification,
-        adultJourney,
+        adultTools,
       ),
-      buyStreakFreeze: new BuyStreakFreezeService(gamification, () => randomUUID(), clock),
       setVacation: new SetVacationService(gamification, clock),
-      getLeague: new GetLeagueService(
-        gamification,
-        clock,
-        avatarsByProfiles,
-        authGateway,
-        adultProfileRepository,
-        adultJourney,
-      ),
+      getLeague: legacyLeagueRules,
+      currentRanking:
+        opts.currentRanking === null
+          ? undefined
+          : (opts.currentRanking ??
+            legacyRankingProtocolFixture({
+              league: legacyLeagueRules,
+              ranking: getRankingLeaderboard,
+              roleOf: (id) => rankingFixtureRoles.get(id) ?? 'customer',
+            })),
       getRankingLeaderboard,
-      childrenStats: new GetChildrenStatsService(
-        gamification,
-        courses,
-        progress,
-        studioSubmissions,
-        new AccessCheckService(entitlements, clock),
-        learningRepository,
+      kidsPeerAccess: new KidsPeerAccessService({
+        actors: {
+          resolve: async (actor) =>
+            currentLearningActorFixture(
+              actor.kind === 'adult_account'
+                ? {
+                    kind: 'adult_account',
+                    accountId: actor.accountId,
+                    role: 'customer',
+                    clock,
+                    deliveryActor: actor,
+                    authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+                  }
+                : {
+                    kind: 'learner_profile',
+                    profileId: actor.actor.profileId,
+                    creatorAccountSnapshotId:
+                      kidsJourneySnapshots.owners.get(actor.actor.profileId) ?? actor.actor.userId,
+                    authorizerAccountId: actor.actor.userId,
+                    familyId: '90000000-0000-4000-8000-000000000077',
+                    financialOriginAccountId: actor.actor.userId,
+                    clock,
+                    deliveryActor: actor,
+                    authCreatedAtUTC6: '2026-01-01T00:00:00.000002Z',
+                  },
+            ),
+        },
+        ages: {
+          read: async (ids) => ({
+            today: localDateSaoPaulo(clock()),
+            bands: ids.map((profileId) => ({ profileId, band: gamification.ageBandOf(profileId) })),
+          }),
+        },
+        identities: authGateway,
+      }),
+      guardianChildrenStats: opts.guardianChildrenStats,
+      guardianChildBands: opts.guardianChildBands,
+      parentReportPrefs: new ParentReportPrefsService({
+        identity: {
+          resolve: async () => {
+            throw new LearningIdentityUnavailableError()
+          },
+        },
+        preferences: {
+          readOwn: async () => {
+            throw new LearningIdentityUnavailableError()
+          },
+          writeOwn: async () => {
+            throw new LearningIdentityUnavailableError()
+          },
+        },
+      }),
+      ownGamification: nativeOwnGamificationFixture({
         clock,
-        kidsJourneyProfiles,
-        hub,
-      ),
-      parentReportPrefs: new ParentReportPrefsService(parentReports, clock),
+        gamification,
+        kids: kidsRegistry,
+        parents: parentControls,
+        courses,
+        entitlements,
+        access: accessCheck,
+        courseAccess: checkAccess,
+        progress: new InMemoryLearningCourseProgressReader(courses, progress, positions),
+        live: liveLessonAccess,
+        community: hub,
+        creators: kidsJourneySnapshots.owners,
+        authority: opts.ownGamificationAuthority,
+        tools: toolAccessFake,
+      }),
+      persona: nativeOwnPersonaFixture({
+        avatar,
+        room,
+        coins: gamification,
+        rewards: awardGamification,
+        clock,
+        morada: opts.moradaHouse,
+        creators: kidsJourneySnapshots.owners,
+        authority: opts.personaAuthority,
+      }),
       getAvatar: new GetAvatarService(avatar, gamification),
       buyAvatarPart: new BuyAvatarPartService(avatar, gamification, awardGamification, clock),
       equipAvatar: new EquipAvatarService(avatar, clock),
@@ -776,10 +1432,16 @@ export function buildApp(
         room,
         hub,
         clock,
-        kidsJourneyProfiles,
+        kidsRegistry,
         adultProfileRepository,
-        adultJourney,
         opts.moradaHouse,
+        opts.authGateway,
+        async (viewerId) =>
+          parentRankingShown(
+            await parentControls.forChild(viewerId),
+            gamification.ageBandOf(viewerId),
+          ),
+        rankingSelfOnly,
       ),
       moradaHouse: opts.moradaHouse,
       getRoom: new GetRoomService(room, gamification, opts.moradaHouse),
@@ -809,13 +1471,8 @@ export function buildApp(
           authGateway,
           avatars: avatarsByProfiles,
           accessCheck,
-          gamification: new GetGamificationService(
-            gamification,
-            clock,
-            kidsJourneyQuery,
-            kidsJourneyProfiles,
-            adultJourney,
-          ),
+          kidsRegistry,
+          tools: toolAccessFake,
           studioUnlocks: new GetStudioUnlocksService(gamification, studioUnlocks, silentLogger),
           creations,
           creationDownload: new GetCreationDownloadService(creations),
@@ -825,7 +1482,7 @@ export function buildApp(
         }),
       )
       return {
-        adultJourney,
+        adultTools,
         store: repo,
         projects,
         team,
@@ -845,23 +1502,17 @@ export function buildApp(
             ),
         ),
         accessCheck,
-        getGamification: new GetGamificationService(
-          gamification,
-          clock,
-          kidsJourneyQuery,
-          kidsJourneyProfiles,
-          adultJourney,
-        ),
+        tools: toolAccessFake,
         credits: aiCredits,
+        parentControls,
         internalToken: opts.internalToken,
       }
     })(),
     adultProfiles: { service: adultProfile, internalToken: opts.internalToken },
-    adultJourney: {
-      service: adultJourney,
+    adultCreatorState: {
+      tools: toolAccessFake,
       profiles: adultProfile,
       internalToken: opts.internalToken,
-      requireAdminEnabled: opts.requireAdmin ?? false,
     },
     cenarios: {
       cenarios: cenariosService,
@@ -890,12 +1541,12 @@ export function buildApp(
         list: new ListCreationsService(adultCreations),
         reserveUpload: new ReserveCreationUploadService(
           adultCreations,
-          new AccessCheckService(entitlements, clock),
+          new AccessCheckService(entitlements, clock, parentControls),
           clock,
           new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression, () =>
             clock().getTime(),
           ),
-          adultJourney,
+          adultTools,
         ),
         commitUpload: new CommitCreationUploadService(adultCreations, clock),
         getDownload: new GetCreationDownloadService(adultCreations),
@@ -904,7 +1555,7 @@ export function buildApp(
       list: new ListCreationsService(creations),
       reserveUpload: new ReserveCreationUploadService(
         creations,
-        new AccessCheckService(entitlements, clock),
+        new AccessCheckService(entitlements, clock, parentControls),
         clock,
         lessonDraftAccess,
       ),
@@ -913,6 +1564,7 @@ export function buildApp(
       remove: new DeleteCreationService(creations, clock),
       compactTombstones: new CompactCreationTombstonesService(creations, clock),
       internalToken: opts.internalToken,
+      ...(opts.creationSource ? { source: opts.creationSource } : {}),
     },
     webhooks: {
       grant,
@@ -925,6 +1577,7 @@ export function buildApp(
         logger: silentLogger,
       }),
       revoke,
+      refund: refundPayment,
       processed,
       hub,
       award: awardGamification,
@@ -939,15 +1592,22 @@ export function buildApp(
       internalToken: opts.internalToken,
       listMembers: new ListMembersService(entitlements, clock),
       getMemberDetail: new GetMemberDetailService(entitlements, courses, progress, positions),
-      getMemberToolUsage: new GetMemberToolUsageService(
-        new InMemoryToolUsageRepository(pensa, creations, studioSubmissions, courses),
-        hub,
-      ),
+      getMemberToolUsage: opts.getMemberToolUsage ?? {
+        execute: async () => {
+          throw new LearningIdentityUnavailableError()
+        },
+      },
       profilesOverview: new GetProfilesOverviewService(
         gamification,
         studioSubmissions,
         clock,
-        kidsJourneyProfiles,
+        // A faixa do retrato no fake (`gamification.learnerBands`): só quem tem entrada tem retrato.
+        async (ids) =>
+          new Map(
+            ids
+              .filter((id) => gamification.learnerBands.has(id))
+              .map((id) => [id, gamification.learnerBands.get(id) ?? null]),
+          ),
       ),
       getMemberActivity: new GetMemberActivityService(
         progress,
@@ -955,16 +1615,9 @@ export function buildApp(
         quizAttempts,
         studioSubmissions,
       ),
-      listMemberCertificates: new ListMemberCertificatesService(certificates, courses),
-      listMemberRatings: new ListMemberRatingsService(ratings, courses),
       ...(opts.courseStarts ? { courseStarts: opts.courseStarts } : {}),
-      getGamification: new GetGamificationService(
-        gamification,
-        clock,
-        kidsJourneyQuery,
-        kidsJourneyProfiles,
-        adultJourney,
-      ),
+      ...(opts.skillsCoverage ? { skillsCoverage: opts.skillsCoverage } : {}),
+      getGamification: new GetGamificationService(gamification, clock, kidsRegistry),
       ranking,
       analytics: new GetCourseAnalyticsService(new InMemoryAnalyticsRepository(courses, progress)),
       aiUsageStats: new GetAiUsageStatsService(aiUsage, clock),
@@ -986,6 +1639,9 @@ export function buildApp(
         purgeForUser: async () => {},
         isFenced: async () => false,
       }),
+      preflightUserDataPurge:
+        opts.preflightUserDataPurge ??
+        new PreflightUserDataPurgeService({ preflightForUser: async () => {} }),
       creationCleanup: new CreationCleanupService({
         claimDue: async () => null,
         complete: async () => false,
@@ -993,14 +1649,23 @@ export function buildApp(
       }),
       hub,
     },
+    lessonSets: {
+      requireAdminEnabled: opts.requireAdmin ?? false,
+      internalToken: opts.internalToken,
+      ...opts.lessonSets,
+    },
+    schoolWorkshops: { internalToken: opts.internalToken, live: opts.schoolWorkshopsLive },
+    schoolContent: {
+      internalToken: opts.internalToken,
+      service: opts.schoolContent,
+      workshops: opts.schoolWorkshopContent,
+    },
     content: {
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken: opts.internalToken,
       studioAuthoringPolicy: opts.studioAuthoringPolicy,
       // O fake InMemoryCourseRepository implementa CourseRepository E ContentAdminRepository.
-      courses: new CourseAdminService(courses, courses, async () =>
-        Boolean(kidsJourneySnapshots.policy.curriculum),
-      ),
+      courses: new CourseAdminService(courses, courses),
       modules: new ModuleAdminService(courses, courses),
       lessons: new LessonAdminService(courses, courses, learning),
       studioSubmissions: new StudioSubmissionsAdminService(studioSubmissions, clock),
@@ -1011,7 +1676,13 @@ export function buildApp(
         purgeForUser: async () => {},
         isFenced: async () => false,
       }),
-      accessCheck: new AccessCheckService(entitlements, clock),
+      accessCheck: new AccessCheckService(
+        entitlements,
+        clock,
+        parentControls,
+        undefined,
+        opts.internalFamily,
+      ),
       profileAllowance: new GetProfileAllowanceService(
         entitlements,
         clock,
@@ -1019,17 +1690,34 @@ export function buildApp(
         undefined,
         courses,
       ),
-      showcasePayload: new GetShowcasePayloadService(
-        checkAccess,
-        courses,
-        progress,
-        studioSubmissions,
-        sectionProgression,
-      ),
+      showcase: {
+        execute: async (actor, lessonId, blockId) => {
+          // Dublê explícito do protocolo Auth somente para o transporte HTTP isolado.
+          const resolver = new ResolveLearningDeliveryActorService({
+            learner,
+            clock,
+            regular: {
+              read: async (request) => ({
+                state: 'resolved',
+                request,
+                accountId: request.actor.userId,
+                role: 'customer',
+                userVersion: 1,
+                checkedAt: clock().toISOString(),
+                validUntil: new Date(clock().getTime() + 2000).toISOString(),
+              }),
+            },
+          })
+          return learningExecution.showcaseSource(await resolver.resolve(actor), {
+            actor,
+            lessonId,
+            blockId,
+          })
+        },
+      },
       validateCertificate: new ValidateCertificateService(certificates, courses),
       internalToken: opts.internalToken,
     },
-    pintaRecoveryHelp: { teacherThreads, internalToken: opts.internalToken },
     adultHelp: {
       help: adultHelp,
       internalToken: opts.internalToken,
@@ -1047,15 +1735,35 @@ export function buildApp(
     },
   })
 
+  // Com token próprio configurado, o teste controla o x-internal-token (inclusive a ausência).
+  withLearnerTestHeaders(
+    app,
+    opts.internalToken === undefined ? learnerTestToken : null,
+    clock,
+    (profileId, accountId) => kidsJourneySnapshots.admitSession(profileId, accountId),
+    (headers) => {
+      const id = headers.get('x-auth-user-id')
+      if (id) rankingFixtureRoles.set(id, headers.get('x-auth-user-role') ?? 'customer')
+    },
+  )
+  quizFixtureCourses.set(app, courses)
   return {
+    kidsTools,
+    toolPolicy,
+    adultGranted,
+    legacyChildrenStats,
+    learningExecution,
+    learnerSections,
+    learnerSectionProgress,
+    sectionGate,
+    parentControlsRepo,
+    usageTimeRepo,
     checkAccess,
     sectionProgression,
     cenariosRepo,
     kidsJourneySnapshots,
-    kidsJourneyProfiles,
-    kidsJourneyQuery,
-    adultJourney,
-    adultJourneyRepository,
+    kidsRegistry,
+    adultTools,
     adultProfile,
     adultProfileRepository,
     adultCommunityAvailability,
@@ -1076,9 +1784,13 @@ export function buildApp(
     studioSubmissions,
     submitStudio,
     teacherThreadsRepo,
+    nativeConversations,
     ratings,
+    savedCourses,
     certificates,
     gamification,
+    rankingSelfOnlyIds,
+    rankingShownIds,
     avatar,
     studioUnlocks,
     room,
@@ -1087,7 +1799,6 @@ export function buildApp(
     processed,
     catalog,
     clockRef,
-    hubCalls,
     hubShowcaseByAuthors,
     hubGamesByAuthor,
     hubActivityByAuthors,
@@ -1113,8 +1824,6 @@ export function seedSampleCourse(
   sequentialLock = false,
   level: CourseLevel = 'iniciante',
   track: CourseTrack = '2d',
-  careerSlot: number | null = null,
-  journeyRole: 'positioned' | 'reward' | 'extra' = careerSlot === null ? 'reward' : 'positioned',
 ) {
   const now = new Date('2026-06-01T00:00:00.000Z')
   const courseId = randomUUID()
@@ -1137,8 +1846,6 @@ export function seedSampleCourse(
     workloadHours: 1,
     level,
     track,
-    careerSlot,
-    journeyRole,
     modality: 'recorded',
     learner: 'child',
     metadata: null,
@@ -1501,7 +2208,58 @@ export function signedWebhookHeaders(
 }
 
 import { GalleryDeliveryService } from '../src/application/learning/gallery-delivery.service'
-import { PlatformActionService } from '../src/application/learning/platform-action.service'
-import { ProfilePreferencesService } from '../src/application/profile-preferences/profile-preferences.service'
+import { ResolveLearnerExecutionService } from '../src/application/learning/resolve-learner-execution.service'
+import { LearningPreferencesService } from '../src/application/profile-preferences/learning-preferences.service'
 import { InMemoryGalleryCopyRepository } from './fakes/gallery-copy'
-import { InMemoryProfilePreferencesRepository } from './fakes/profile-preferences-in-memory'
+import { InMemoryLearningPreferencesRepository } from './fakes/learning-preferences-in-memory'
+
+/** Token interno das rotas de aula nos testes HTTP (o contexto atestado exige origem configurada). */
+export const LEARNING_TEST_INTERNAL_TOKEN = 'members-learning-test'
+/** Sessão de estudo padrão das fixtures antigas que já declaravam `x-auth-kids-context: student`. */
+export const LEARNING_TEST_KIDS_SESSION_ID = '00000000-0000-4000-8000-0000000051d1'
+
+/**
+ * Encanamento de teste: completa, SÓ quando ausentes, os cabeçalhos que o gateway real sempre
+ * injeta (token interno, status da conta, SID do estudo Kids). Os testes que exercem a recusa
+ * mandam o cabeçalho explícito (inclusive vazio), e ele é preservado.
+ *
+ * `admit` (lote FC1): o gateway só emite sessão de estudo de um perfil que o Auth criou, e a
+ * criação admite o perfil no members. A fixture faz o mesmo com o perfil da sessão de estudo
+ * (sem sobrescrever um dono já conhecido nem o perfil marcado como não admitido).
+ */
+export function withLearnerTestHeaders(
+  app: { handle(request: Request): Promise<Response> },
+  token: string | null,
+  clock: () => Date = () => new Date(),
+  admit?: (profileId: string, accountId: string) => void,
+  observe?: (headers: Headers) => void,
+) {
+  const handle = app.handle.bind(app)
+  app.handle = (request: Request) => {
+    if (!request.headers.has('x-auth-user-id')) return handle(request)
+    const headers = new Headers(request.headers)
+    if (token && !headers.has('x-internal-token')) headers.set('x-internal-token', token)
+    if (!headers.has('x-auth-user-status')) headers.set('x-auth-user-status', 'active')
+    // O Gateway sempre marca a sessão de perfil Kids como student; fixtures antigas só mandavam a conta.
+    if (
+      headers.has('x-auth-account-id') &&
+      !headers.has('x-auth-kids-context') &&
+      headers.get('x-auth-account-id') !== headers.get('x-auth-user-id')
+    )
+      headers.set('x-auth-kids-context', 'student')
+    if (headers.get('x-auth-kids-context') === 'student' && !headers.has('x-auth-kids-session-id'))
+      headers.set('x-auth-kids-session-id', LEARNING_TEST_KIDS_SESSION_ID)
+    const profileId = headers.get('x-auth-user-id'),
+      accountId = headers.get('x-auth-account-id')
+    if (admit && headers.get('x-auth-kids-context') === 'student' && profileId && accountId)
+      admit(profileId, accountId)
+    if (!headers.has(SESSION_EXPIRATION_HEADER))
+      headers.set(SESSION_EXPIRATION_HEADER, new Date(clock().getTime() + 3600000).toISOString())
+    if (!headers.has('x-auth-kids-context') && !headers.has('x-auth-regular-session-id'))
+      headers.set('x-auth-regular-session-id', '00000000-0000-4000-8000-0000000051d2')
+    if (headers.get('x-auth-kids-context') === 'parent' && !headers.has('x-auth-kids-session-id'))
+      headers.set('x-auth-kids-session-id', LEARNING_TEST_KIDS_SESSION_ID)
+    observe?.(headers)
+    return handle(new Request(request, { headers }))
+  }
+}

@@ -13,6 +13,7 @@ import {
 } from '@sistemazero/studio/tutor-safety'
 import { PENSA_CHILD_SAFETY_CLAUSE } from './child-safety'
 import type { ZappyContextInput, ZappyRecentTurn, ZappyTutorCatalogEntry } from './zappy-ai'
+import { multiplayerKnowledgeFor } from './zappy-multiplayer'
 import {
   observationCanYield,
   zappyObservationRule,
@@ -155,6 +156,11 @@ export function buildPythonZappyPrompt(
         }
       : { python: original.python ? { ...original.python, source } : undefined }),
   }
+  // MP-52: a seção do Multiplayer do motor, com os blocos do catálogo aprovado (nenhum no Pro).
+  const multiplayer = multiplayerKnowledgeFor(
+    context,
+    usable.map((entry) => entry.id),
+  )
   const system = [
     'Você é Zappy, tutor de programação Python somente leitura para crianças de 8 a 13 anos.',
     PENSA_CHILD_SAFETY_CLAUSE,
@@ -170,6 +176,7 @@ export function buildPythonZappyPrompt(
     'Responda em português simples, uma dúvida por vez, até 6 passos curtos. Nunca inclua links ou dados pessoais. Use {{NOME_DO_PERFIL}} se precisar chamar a criança. lessonReferences e helpReferences devem ser [] nesta resposta; sugestões até 3 curtas, compatíveis com o modo. Revisão de projeto usa scope project-review, diagnóstico scope error.',
     // O Pro só tem a aba Desempenho ligada a estes campos.
     zappyObservationRule(pro ? 'performance' : 'investigate-and-performance'),
+    ...(multiplayer ? [multiplayer] : []),
   ].join('\n')
   // A observação das abas cede depois de o código encolher e antes de a pergunta ser recusada
   // (full review final de 21/11/2026: antes, ligar a aba podia fazer a mesma pergunta falhar).

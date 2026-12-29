@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
+import { ForbiddenError } from '@sistemazero/core/http'
 import type { GallerySubmission } from '@sistemazero/core/learning'
 import {
   defaultLessonSection,
@@ -13,13 +14,14 @@ import { eq } from 'drizzle-orm'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { LearningImportService } from '../../src/application/learning/learning-import.service'
+import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { stableJson } from '../../src/domain/shared/stable-json'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
+import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLessonDraftRepository } from '../../src/infrastructure/persistence/drizzle/lesson-draft.repository'
-import { DrizzleProfilePreferencesRepository } from '../../src/infrastructure/persistence/drizzle/profile-preferences.repository'
 import {
   courses,
   learningAttempts,
@@ -28,6 +30,7 @@ import {
   lessonBlocks,
   lessonCompletions,
   lessonDrafts,
+  lessonEvidence,
   lessonProgress,
   lessonSectionProgress,
   lessonStructures,
@@ -38,6 +41,7 @@ import {
   zappyKnowledgeChunks,
   zappyKnowledgeSources,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleSkillsCoverageRepository } from '../../src/infrastructure/persistence/drizzle/skills-coverage.repository'
 import { DrizzleStudioSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/studio-submission.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { DrizzleVideoPositionRepository } from '../../src/infrastructure/persistence/drizzle/video-position.repository'
@@ -54,6 +58,14 @@ const get = () => {
   if (!connection) throw new Error('Missing disposable database')
   return connection
 }
+async function rejected(action: () => Promise<unknown>) {
+  try {
+    await action()
+  } catch (cause) {
+    return cause
+  }
+  throw new Error('A operação deveria ser recusada.')
+}
 const courseId = randomUUID(),
   moduleId = randomUUID(),
   lessonId = randomUUID()
@@ -67,7 +79,11 @@ const legacyEbookLessonId = randomUUID(),
   legacyEbookAttachmentId = randomUUID(),
   legacyZappySourceId = randomUUID(),
   legacyZappyChunkId = randomUUID()
-const owner = { userId: randomUUID(), accountId: randomUUID() }
+const owner = {
+  userId: randomUUID(),
+  accountId: randomUUID(),
+  subjectKind: 'learner_profile' as const,
+}
 const now = new Date('2026-09-08T12:00:00Z')
 const project = { id: 'student-work', code: 'my original game' }
 const activity: InteractiveBlock = {
@@ -112,7 +128,11 @@ describe.skipIf(!url)(
       const c = randomUUID(),
         m = randomUUID(),
         l = randomUUID()
-      const person = { userId: randomUUID(), accountId: randomUUID() }
+      const person = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       await db.insert(courses).values({
         id: c,
         slug: `retomada-${c}`,
@@ -540,18 +560,19 @@ describe.skipIf(!url)(
       ).toBe(true)
       expect(await repo.reconcilePublishedSources()).toBeGreaterThan(0)
     })
-    test('a cor do perfil sobrevive ao reload, fica isolada e não recria conta apagada', async () => {
+    test('a cor adulta no namespace atual sobrevive ao reload e não recria conta apagada', async () => {
       const { db } = get(),
-        repo = new DrizzleProfilePreferencesRepository(db)
-      const profile = { userId: randomUUID(), accountId: randomUUID() },
-        sibling = randomUUID()
-      expect(await repo.getPalette(profile.userId)).toBeNull()
-      await repo.setPalette(profile, 'pink', now)
-      expect(await new DrizzleProfilePreferencesRepository(db).getPalette(profile.userId)).toBe(
-        'pink',
-      )
-      // ⚠️ A migração RENOMEIA a coluna e normaliza 'padrao' para null: uma cor gravada tem de
-      // atravessar a pasta inteira de migrações rodada do zero, que é o que este arquivo faz.
+        repo = new DrizzleLearningPreferencesRepository(db, () => now)
+      const accountId = randomUUID(),
+        profile = { userId: accountId, accountId },
+        context = { kind: 'adult_account' as const, accountId },
+        sibling = { kind: 'adult_account' as const, accountId: randomUUID() }
+      expect(await repo.getPalette(context)).toBeNull()
+      await repo.setPalette(context, 'pink')
+      expect(
+        await new DrizzleLearningPreferencesRepository(db, () => now).getPalette(context),
+      ).toBe('pink')
+      // A cadeia real de migrations deve disponibilizar o novo namespace, sem fallback na tabela antiga.
       expect(await repo.getPalette(sibling)).toBeNull()
       await new DrizzleUserDataPurgeRepository(db).purgeForUser({
         userIds: [profile.userId],
@@ -563,13 +584,17 @@ describe.skipIf(!url)(
           notBefore: now,
         },
       })
-      expect(await repo.getPalette(profile.userId)).toBeNull()
-      await expect(repo.setPalette(profile, 'pink', now)).rejects.toThrow('excluída')
+      expect(await rejected(() => repo.getPalette(context))).toBeInstanceOf(ForbiddenError)
+      expect(await rejected(() => repo.setPalette(context, 'pink'))).toBeInstanceOf(ForbiddenError)
     })
     test('concurrent watched intervals merge without replacing the earlier half', async () => {
       const { db } = get(),
         repo = new DrizzleLearningRepository(db)
-      const learner = { userId: randomUUID(), accountId: randomUUID() }
+      const learner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const [video] = await db.select().from(lessonBlocks).where(eq(lessonBlocks.id, videoId))
       if (!video) throw new Error('Missing video fixture')
       const progress = {
@@ -612,7 +637,11 @@ describe.skipIf(!url)(
         items: [],
       })
       if (!block.contentRevision) throw new Error('Missing material revision')
-      const learner = { userId: randomUUID(), accountId: randomUUID() }
+      const learner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const record = (itemId: string, revision = block.contentRevision!) =>
         repo.recordMaterialDownload({
           ...learner,
@@ -647,7 +676,11 @@ describe.skipIf(!url)(
         initialAsset: null,
         gallery: { minItems: 1, maxItems: 2 },
       })
-      const learner = { userId: randomUUID(), accountId: randomUUID() },
+      const learner = {
+          userId: randomUUID(),
+          accountId: randomUUID(),
+          subjectKind: 'learner_profile' as const,
+        },
         requestId = randomUUID()
       const snapshot: GallerySubmission = {
         kind: 'gallery-delivery',
@@ -689,7 +722,9 @@ describe.skipIf(!url)(
         { ...submission, project: next },
         { ...options, galleryRequestId: nextId },
       )
-      await expect(submissions.upsert(submission, options)).rejects.toThrow('atualizada')
+      expect(await rejected(() => submissions.upsert(submission, options))).toBeInstanceOf(
+        LearningConflictError,
+      )
       expect((await submissions.getOne(learner.userId, block.id))?.project).toEqual(next)
     })
     afterAll(async () => {
@@ -735,7 +770,11 @@ describe.skipIf(!url)(
       const content = new DrizzleContentAdminRepository(db)
       const repo = new DrizzleLearningRepository(db)
       const positions = new DrizzleVideoPositionRepository(db)
-      const learner = { userId: randomUUID(), accountId: randomUUID() }
+      const learner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const first = await content.createLesson(moduleId, courseId, {
         slug: 'resume-first',
         title: 'Primeira',
@@ -755,7 +794,7 @@ describe.skipIf(!url)(
       })
       const oldTime = new Date('2026-09-01T12:00:00Z')
       const recentTime = new Date('2026-09-08T13:00:00Z')
-      await positions.upsert(learner.userId, first.id, courseId, 87, oldTime)
+      await positions.upsert(learner.userId, first.id, courseId, 87, oldTime, learner.subjectKind)
       await repo.saveProgress({
         ...learner,
         lessonId: second.id,
@@ -782,7 +821,7 @@ describe.skipIf(!url)(
         (await positions.listRecentAccessed(learner.userId, 5)).map((r) => r.lessonId),
       ).toEqual([second.id, first.id])
       expect(await positions.lastAccessedLessonId(randomUUID(), courseId)).toBeNull()
-      expect(await positions.findPosition(learner.userId, first.id)).toBe(87)
+      expect(await positions.findPosition(learner.userId, first.id, learner.subjectKind)).toBe(87)
       await repo.saveNavigation(learner, first.id, first.id)
       expect(await positions.lastAccessedLessonId(learner.userId, courseId)).toBe(first.id)
       expect(
@@ -1014,18 +1053,22 @@ describe.skipIf(!url)(
         completedAt: now.toISOString(),
         projectPassed: true,
       }
-      await expect(
-        repo.saveSectionProgress(owner, lessonId, randomUUID(), [record], evidence),
-      ).rejects.toThrow()
-      await expect(
-        repo.saveSectionProgress(
-          owner,
-          lessonId,
-          structure.revision,
-          [record],
-          [{ id: block.id, revision: 'stale' }],
+      expect(
+        await rejected(() =>
+          repo.saveSectionProgress(owner, lessonId, randomUUID(), [record], evidence),
         ),
-      ).rejects.toThrow()
+      ).toBeInstanceOf(LearningConflictError)
+      expect(
+        await rejected(() =>
+          repo.saveSectionProgress(
+            owner,
+            lessonId,
+            structure.revision,
+            [record],
+            [{ id: block.id, revision: 'stale' }],
+          ),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
       expect(await repo.getSectionProgress(owner, lessonId)).toHaveLength(0)
       await Promise.all([
         repo.saveSectionProgress(owner, lessonId, structure.revision, [record], evidence),
@@ -1045,7 +1088,11 @@ describe.skipIf(!url)(
         await repo.getSectionProgress({ ...owner, userId: randomUUID() }, lessonId),
       ).toHaveLength(0)
       // Objetivos da parte (18/10/2026): a memória do último resultado de cada objetivo.
-      const outra = { userId: randomUUID(), accountId: randomUUID() }
+      const outra = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const base = { ...record, completedAt: null, projectPassed: false }
       const falhou = [
         { id: 'laco', passed: false },
@@ -1095,7 +1142,11 @@ describe.skipIf(!url)(
       )
       expect((await repo.getSectionProgress(outra, lessonId))[0]?.objectiveResults).toEqual(extra)
       // Uma parte ainda aberta que muda de revisão esquece o resultado antigo.
-      const terceira = { userId: randomUUID(), accountId: randomUUID() }
+      const terceira = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       await repo.saveSectionProgress(
         terceira,
         lessonId,
@@ -1176,7 +1227,11 @@ describe.skipIf(!url)(
     test('weekly topics use only visited current content owned by the profile, in the right week and audience', async () => {
       const { db } = get()
       const repo = new DrizzleLearningRepository(db)
-      const reportOwner = { userId: randomUUID(), accountId: randomUUID() }
+      const reportOwner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const reportCourse = randomUUID(),
         reportModule = randomUUID(),
         reportLesson = randomUUID()
@@ -1312,6 +1367,258 @@ describe.skipIf(!url)(
       expect(
         await repo.weeklyTopics(reportOwner.accountId, reportOwner.userId, 'kids', since, until),
       ).toEqual([])
+    })
+
+    test('skill facts read completions, verification results and the published structure of the profile', async () => {
+      const { db } = get()
+      const repo = new DrizzleLearningRepository(db)
+      const owner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
+      const course = randomUUID(),
+        module = randomUUID(),
+        lesson = randomUUID(),
+        planSection = randomUUID(),
+        shipSection = randomUUID()
+      await db.insert(courses).values({
+        id: course,
+        slug: 'skills-map',
+        title: 'Mapa',
+        audience: 'kids',
+        status: 'published',
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(modules).values({
+        id: module,
+        courseId: course,
+        title: 'Módulo',
+        sortOrder: 0,
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(lessons).values({
+        id: lesson,
+        courseId: course,
+        moduleId: module,
+        title: 'A nave',
+        slug: 'nave',
+        sortOrder: 0,
+        isPublished: true,
+        createdAt: now,
+        updatedAt: now,
+      })
+      const sections = [
+        { id: planSection, title: 'Plano', skills: ['planejar'] },
+        { id: shipSection, title: 'Nave' },
+      ]
+      await db
+        .insert(lessonStructures)
+        .values({ lessonId: lesson, revision: randomUUID(), sections: sections as never })
+      await db.insert(lessonSectionProgress).values([
+        {
+          ...owner,
+          lessonId: lesson,
+          sectionId: planSection,
+          revision: 'r',
+          completedAt: new Date('2026-09-08T10:00:00Z'),
+        },
+        // Parte aberta (sem conclusão) não é fato.
+        { ...owner, lessonId: lesson, sectionId: shipSection, revision: 'r', completedAt: null },
+      ])
+      await db.insert(lessonEvidence).values([
+        {
+          id: randomUUID(),
+          ...owner,
+          lessonId: lesson,
+          blockId: null,
+          sectionId: shipSection,
+          kind: 'section_project',
+          revision: 'r',
+          payload: {
+            project: { muito: 'grande' },
+            results: [
+              { checkId: 'nave', passed: true, optional: false },
+              { checkId: 7, passed: 'sim' },
+            ],
+          },
+          createdAt: new Date('2026-09-08T11:00:00Z'),
+        },
+        {
+          id: randomUUID(),
+          ...owner,
+          lessonId: lesson,
+          blockId: null,
+          sectionId: shipSection,
+          kind: 'quiz',
+          revision: 'r',
+          payload: { results: [{ checkId: 'quiz', passed: true }] },
+          createdAt: new Date('2026-09-08T11:30:00Z'),
+        },
+        // Antes do período: "nave" já tinha passado (não conta de novo).
+        {
+          id: randomUUID(),
+          ...owner,
+          lessonId: lesson,
+          blockId: null,
+          sectionId: shipSection,
+          kind: 'section_project',
+          revision: 'r',
+          payload: {
+            results: [
+              { checkId: 'nave', passed: true },
+              { checkId: 'cor', passed: false },
+            ],
+          },
+          createdAt: new Date('2026-09-01T11:00:00Z'),
+        },
+      ])
+      const since = new Date('2026-09-07T03:00:00Z'),
+        until = new Date('2026-09-09T03:00:00Z')
+      const facts = await repo.skillFacts(owner.accountId, owner.userId, 'kids', since, until)
+      expect(facts.completions).toEqual([
+        { lessonId: lesson, sectionId: planSection, completedAt: new Date('2026-09-08T10:00:00Z') },
+      ])
+      expect(facts.verifications).toEqual([
+        {
+          lessonId: lesson,
+          sectionId: shipSection,
+          createdAt: new Date('2026-09-08T11:00:00Z'),
+          results: [{ checkId: 'nave', passed: true }],
+        },
+      ])
+      expect(facts.lessons).toEqual([
+        { lessonId: lesson, lessonTitle: 'A nave', sections: sections as never },
+      ])
+      expect(facts.passedBefore).toEqual([
+        { lessonId: lesson, sectionId: shipSection, checkId: 'nave' },
+      ])
+      // Outra conta, outro perfil, outro público, fora do período ou curso em rascunho: nada.
+      for (const other of [
+        await repo.skillFacts(randomUUID(), owner.userId, 'kids', since, until),
+        await repo.skillFacts(owner.accountId, randomUUID(), 'kids', since, until),
+        await repo.skillFacts(owner.accountId, owner.userId, 'adult', since, until),
+        await repo.skillFacts(owner.accountId, owner.userId, 'kids', until, until),
+      ])
+        expect(other).toEqual({ lessons: [], completions: [], verifications: [], passedBefore: [] })
+      await db.update(courses).set({ status: 'draft' }).where(eq(courses.id, course))
+      expect(await repo.skillFacts(owner.accountId, owner.userId, 'kids', since, until)).toEqual({
+        lessons: [],
+        completions: [],
+        verifications: [],
+        passedBefore: [],
+      })
+    })
+
+    test('skills coverage counts marked sections, objectives and quiz questions of published lessons', async () => {
+      const { db } = get()
+      const course = randomUUID(),
+        module = randomUUID(),
+        published = randomUUID(),
+        hidden = randomUUID()
+      await db.insert(courses).values({
+        id: course,
+        slug: 'skills-coverage',
+        title: 'Cobertura',
+        audience: 'adult',
+        status: 'draft',
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(modules).values({
+        id: module,
+        courseId: course,
+        title: 'Módulo',
+        sortOrder: 0,
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(lessons).values([
+        {
+          id: published,
+          courseId: course,
+          moduleId: module,
+          title: 'Publicada',
+          slug: 'publicada',
+          sortOrder: 0,
+          isPublished: true,
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          id: hidden,
+          courseId: course,
+          moduleId: module,
+          title: 'Escondida',
+          slug: 'escondida',
+          sortOrder: 1,
+          isPublished: false,
+          createdAt: now,
+          updatedAt: now,
+        },
+      ])
+      await db.insert(lessonStructures).values([
+        {
+          lessonId: published,
+          revision: randomUUID(),
+          sections: [
+            { id: randomUUID(), title: 'A', skills: ['criar'] },
+            {
+              id: randomUUID(),
+              title: 'B',
+              completion: {
+                version: 1,
+                blockIds: [],
+                projectChecks: [{ id: 'x', skills: ['testar'] }],
+              },
+            },
+          ] as never,
+        },
+        {
+          lessonId: hidden,
+          revision: randomUUID(),
+          sections: [{ id: randomUUID(), skills: ['planejar'] }] as never,
+        },
+      ])
+      await db.insert(lessonBlocks).values([
+        {
+          id: randomUUID(),
+          lessonId: published,
+          kind: 'quiz',
+          content: { kind: 'quiz', questions: [{ id: 'q', skills: ['passos'] }, { id: 'r' }] },
+          sortOrder: 0,
+        },
+        {
+          id: randomUUID(),
+          lessonId: published,
+          kind: 'quiz',
+          content: { kind: 'quiz', questions: [{ id: 'z', skills: ['persistir'] }] },
+          sortOrder: 1,
+          archivedAt: now,
+        },
+        // O conteúdo do quiz de teste é parcial de propósito (só o que a cobertura lê).
+      ] as never)
+      const coverage = await new DrizzleSkillsCoverageRepository(db).coverage('adult')
+      const row = coverage.find((item) => item.courseId === course)
+      expect(row).toMatchObject({
+        title: 'Cobertura',
+        status: 'draft',
+        publishedLessons: 1,
+        sections: 2,
+        markedSections: 1,
+        objectives: 1,
+        markedObjectives: 1,
+        questions: 2,
+        markedQuestions: 1,
+        bySkill: { planejar: 0, dividir: 0, passos: 1, testar: 1, persistir: 0, criar: 1 },
+      })
+      expect(
+        (await new DrizzleSkillsCoverageRepository(db).coverage('kids')).some(
+          (item) => item.courseId === course,
+        ),
+      ).toBe(false)
     })
 
     test('account purge covers learning data and prevents later recreation', async () => {

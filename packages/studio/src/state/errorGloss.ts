@@ -35,6 +35,8 @@ export function glossErrorMessage(message: string): string | null {
   const notDefined = /['"]?([A-Za-z_$][\w$]*)['"]? is not defined/.exec(message)
   if (notDefined) {
     const name = notDefined[1]
+    if (name === 'SZCenaViva')
+      return 'A Cena Viva não carregou. Toque em “Rodar de novo” para tentar outra vez.'
     const alvo = name ? `"${name}"` : 'esse nome'
     return `Dica: ${alvo} ainda não existe. Confira se você escreveu o nome certo e se criou essa variável antes de usá-la.`
   }

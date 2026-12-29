@@ -1,0 +1,1098 @@
+{
+  "version": 5,
+  "courseSlug": "o-foguete-na-mesa-3d",
+  "lessonSlug": "aula-1",
+  "title": "O voo",
+  "blocks": [
+    {
+      "key": "video-parte-1",
+      "plannedVideo": "Título: Para cima também é caminho\n\nOi! Eu sou a Helena. O Zappy já está voando. Voar é comigo mesmo! Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D! Vamos começar? O avião da Debinha precisa chegar até a bandeirinha. Só que tem uma caixa bem no meio. Por onde o avião pode passar? Por cima da caixa! Olhe um movimento de cada vez. Primeiro, ele sobe. Depois, passa por cima da caixa. E, no fim, desce até a bandeirinha. No jogo, o foguete faz esse caminho. Sobe, passa por cima do cachorro e desce. Toque na bandeira verde. Siga o foguete com o dedo e veja por onde ele passa.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Toque na bandeira verde. Siga o foguete com o dedo. Ele encosta no cachorro?"
+      }
+    },
+    {
+      "key": "jogo-pronto",
+      "content": {
+        "kind": "interactive",
+        "title": "O voo sobre a mesa",
+        "required": true,
+        "instructions": "Toque na bandeira verde. Por onde o foguete passa para chegar à estrela?",
+        "hints": [],
+        "activity": {
+          "type": "project-play",
+          "project": {
+            "formatVersion": 2,
+            "projectTools": [
+              "sz_cv_andar",
+              "sz_cv_estrela",
+              "sz_cv_fim",
+              "sz_cv_som",
+              "sz_frame_cv_comecar",
+              "sz_frame_cv_encostar"
+            ],
+            "id": "o-foguete-na-mesa-3d",
+            "name": "O foguete na mesa 3D",
+            "createdAt": 1796644800000,
+            "updatedAt": 1796644800000,
+            "mode": "blocks",
+            "files": {
+              "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+              "style.css": "",
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"subir\", 2);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"descer\", 2);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:foguete\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+            },
+            "extraFiles": [],
+            "assets": [],
+            "ir": {
+              "version": 2,
+              "html": [],
+              "css": [],
+              "behavior": {
+                "start": [
+                  {
+                    "type": "cv:scene",
+                    "stage": {
+                      "palco": "3d",
+                      "inicio": "pronta:noite",
+                      "elenco": [
+                        {
+                          "quem": "pronta:foguete",
+                          "coluna": 0,
+                          "linha": 2
+                        },
+                        {
+                          "quem": "pronta:cachorro",
+                          "coluna": 2,
+                          "linha": 2
+                        },
+                        {
+                          "quem": "pronta:estrela",
+                          "coluna": 4,
+                          "linha": 2
+                        }
+                      ]
+                    },
+                    "scripts": [
+                      {
+                        "quando": "comecar",
+                        "quem": "pronta:foguete",
+                        "com": [],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "andar",
+                            "args": ["subir", "2"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "andar",
+                            "args": ["direita", "4"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "andar",
+                            "args": ["descer", "2"]
+                          }
+                        ]
+                      },
+                      {
+                        "quando": "encostar",
+                        "quem": "pronta:foguete",
+                        "com": ["pronta:estrela"],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "estrela",
+                            "args": []
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "som",
+                            "args": ["palma"]
+                          },
+                          {
+                            "type": "cv:command",
+                            "method": "fim",
+                            "args": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "events": [],
+                "loops": []
+              },
+              "extensions": [
+                {
+                  "extensionId": "cena-viva"
+                }
+              ]
+            },
+            "blocksState": {
+              "szCenaViva": {
+                "palco": "3d",
+                "inicio": "pronta:noite",
+                "casas": [
+                  {
+                    "quem": "pronta:foguete",
+                    "coluna": 0,
+                    "linha": 2
+                  },
+                  {
+                    "quem": "pronta:cachorro",
+                    "coluna": 2,
+                    "linha": 2
+                  },
+                  {
+                    "quem": "pronta:estrela",
+                    "coluna": 4,
+                    "linha": 2
+                  }
+                ]
+              },
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "sz_frame_cv_comecar",
+                    "fields": {
+                      "QUEM": "pronta:foguete"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_andar",
+                        "fields": {
+                          "SETA": "subir",
+                          "CASAS": "2"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_cv_andar",
+                            "fields": {
+                              "SETA": "direita",
+                              "CASAS": "4"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "descer",
+                                  "CASAS": "2"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 32
+                  },
+                  {
+                    "type": "sz_frame_cv_encostar",
+                    "fields": {
+                      "QUEM": "pronta:foguete",
+                      "EM": "pronta:estrela"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_estrela",
+                        "fields": {},
+                        "next": {
+                          "block": {
+                            "type": "sz_cv_som",
+                            "fields": {
+                              "SOM": "palma"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_cv_fim",
+                                "fields": {}
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 444
+                  }
+                ]
+              },
+              "szBehaviorAreasVersion": 7
+            },
+            "installedExtensions": [
+              {
+                "id": "cena-viva",
+                "version": "0.2.0",
+                "installedAt": 1796644800000
+              }
+            ]
+          },
+          "stage": {
+            "width": 960,
+            "height": 600
+          },
+          "completion": "participation",
+          "targets": []
+        }
+      }
+    },
+    {
+      "key": "video-parte-2",
+      "plannedVideo": "Título: Sobe!\n\nEsta é a nossa mesa 3D. Em cima dela estão o foguete, o cachorro e a estrela. O foguete quer chegar à estrela sem esbarrar no cachorro. Então, primeiro, ele sobe! Eu toco no foguete, embaixo do palco. Abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. Para mover o foguete, eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas. Agora vem a novidade da mesa 3D! Eu toco na seta do bloco, e aparecem seis setas. Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta. Direita... esquerda... frente... e trás. Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar! Esta faz o foguete subir. E esta faz ele descer. Eu escolho a de subir. O número diz quanto ele sobe. Eu toco nele e escolho o dois. Só com essa subida, será que o foguete já chega à estrela? Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo. Ele subiu! Mas continua em cima da mesma casa. A estrela ainda está longe. Falta fazer o foguete andar até lá. Agora é a sua vez! Escolha o foguete, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Começar, o da bandeirinha verde. Abra a gaveta azul, a da seta. Toque no Andar, o das duas pegadas. Toque na seta do Andar. Escolha a seta de subir, a do risquinho embaixo. Agora, toque no número. Escolha o dois. Aperte Rodar, o botão verde. O foguete subiu? Toque em Verificar projeto, o botão lá embaixo, do lado direito.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p02). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Escolha o foguete, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta azul, a da seta, toque no Andar. Toque na seta dele e escolha a de subir, a do risquinho embaixo. Toque no número e escolha o 2. Aperte Rodar. O foguete subiu? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-3",
+      "plannedVideo": "Título: Por cima do cachorro\n\nCom o primeiro Andar, o foguete sobe duas alturas e fica no alto. Agora ele vai passar por cima do cachorro. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele encaixa embaixo do primeiro. Olha a seta dele: ela aponta para a estrela. Então ela fica. Falta saber quantas casas são. No alto é difícil de contar. Eu toco em Começo, o botão branco com a setinha que volta. Agora, sim! A casa do foguete é a saída. A gente começa a contar na casa seguinte. Conte comigo: uma... duas... três... quatro! São quatro casas. Eu toco no número deste bloco e escolho o quatro. Vou apertar Rodar. Ele passou por cima do cachorro e parou em cima da estrela! As bolinhas brancas na mesa mostram o caminho que ele fez. Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque em Começo, o botão branco com a setinha que volta. Conte as casas do foguete até a estrela. Toque no número do segundo Andar. Escolha o quatro. Aperte Rodar, o botão verde. O foguete parou em cima da estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na gaveta azul, a da seta, toque no Andar. Toque em Começo, o botão branco com a setinha que volta. Conte as casas do foguete até a estrela: 1, 2, 3, 4. Toque no número do segundo bloco e escolha o 4. Aperte Rodar. O foguete parou em cima da estrela? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "video-parte-4",
+      "plannedVideo": "Título: O pouso\n\nO foguete subiu duas alturas e andou quatro casas. Olha o espaço entre ele e a estrela. Falta pousar! Ele subiu dois. Quantos ele precisa descer? Dois também! Ele desce o mesmo tanto que subiu. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele encaixa no fim da fila. Toco na seta e escolho a de descer: a que aponta para baixo, com o risquinho. Toco no número e escolho o dois. Olha a nossa fila de ordens. Primeiro, o foguete sobe dois. Depois, ele anda quatro casas, até a estrela. E, no fim, ele desce dois. Vou apertar Rodar. Pousou bem na estrela! Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque na seta do último bloco. Escolha a seta de descer. Agora, toque no número dele. Escolha o dois. Aperte Rodar, o botão verde. O foguete pousou na estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p04). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+    },
+    {
+      "key": "ponte-parte-4",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na gaveta azul, a da seta, toque no Andar. Toque na seta do último bloco e escolha a de descer. Toque no número dele e escolha o 2. Aperte Rodar. O foguete pousou na estrela? Toque em Verificar projeto."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "experiment",
+        "chain": "o-foguete-na-mesa-3d-3d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_andar",
+          "sz_cv_estrela",
+          "sz_cv_fim",
+          "sz_cv_nota",
+          "sz_cv_som",
+          "sz_frame_cv_comecar",
+          "sz_frame_cv_encostar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "o-foguete-na-mesa-3d-inicio",
+          "name": "O foguete na mesa 3D",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "3d",
+                    "inicio": "pronta:noite",
+                    "elenco": [
+                      {
+                        "quem": "pronta:foguete",
+                        "coluna": 0,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:cachorro",
+                        "coluna": 2,
+                        "linha": 2
+                      },
+                      {
+                        "quem": "pronta:estrela",
+                        "coluna": 4,
+                        "linha": 2
+                      }
+                    ]
+                  },
+                  "scripts": []
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "3d",
+              "inicio": "pronta:noite",
+              "casas": [
+                {
+                  "quem": "pronta:foguete",
+                  "coluna": 0,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:cachorro",
+                  "coluna": 2,
+                  "linha": 2
+                },
+                {
+                  "quem": "pronta:estrela",
+                  "coluna": 4,
+                  "linha": 2
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": []
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.2.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ceb00007-0000-4000-8000-000000000011": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "o-foguete-na-mesa-3d-inicio",
+              "name": "O foguete na mesa 3D",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "3d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": []
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "3d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": []
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00007-0000-4000-8000-000000000012": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
+              "id": "o-foguete-na-mesa-3d-etapa-1",
+              "name": "O foguete na mesa 3D",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"subir\", 2);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "3d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:foguete",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["subir", "2"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "3d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:foguete"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "subir",
+                            "CASAS": "2"
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00007-0000-4000-8000-000000000013": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
+              "id": "o-foguete-na-mesa-3d-etapa-2",
+              "name": "O foguete na mesa 3D",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"subir\", 2);\n          eu.andar(\"direita\", 4);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "3d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:foguete",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["subir", "2"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "4"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "3d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:foguete"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "subir",
+                            "CASAS": "2"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "4"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "ceb00007-0000-4000-8000-000000000014": {
+              "formatVersion": 2,
+              "projectTools": ["sz_cv_andar", "sz_frame_cv_comecar"],
+              "id": "o-foguete-na-mesa-3d-etapa-3",
+              "name": "O foguete na mesa 3D",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"subir\", 2);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"descer\", 2);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "3d",
+                        "inicio": "pronta:noite",
+                        "elenco": [
+                          {
+                            "quem": "pronta:foguete",
+                            "coluna": 0,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:cachorro",
+                            "coluna": 2,
+                            "linha": 2
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:foguete",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["subir", "2"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["direita", "4"]
+                            },
+                            {
+                              "type": "cv:command",
+                              "method": "andar",
+                              "args": ["descer", "2"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "3d",
+                  "inicio": "pronta:noite",
+                  "casas": [
+                    {
+                      "quem": "pronta:foguete",
+                      "coluna": 0,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:cachorro",
+                      "coluna": 2,
+                      "linha": 2
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:foguete"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_andar",
+                          "fields": {
+                            "SETA": "subir",
+                            "CASAS": "2"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "4"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_andar",
+                                  "fields": {
+                                    "SETA": "descer",
+                                    "CASAS": "2"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.2.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "passo-1": {
+              "entryExampleId": "ceb00007-0000-4000-8000-000000000011",
+              "solutionExampleId": "ceb00007-0000-4000-8000-000000000012"
+            },
+            "passo-2": {
+              "entryExampleId": "ceb00007-0000-4000-8000-000000000012",
+              "solutionExampleId": "ceb00007-0000-4000-8000-000000000013"
+            },
+            "passo-3": {
+              "entryExampleId": "ceb00007-0000-4000-8000-000000000013",
+              "solutionExampleId": "ceb00007-0000-4000-8000-000000000014"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "conheca-o-jogo",
+      "title": "Para cima também é caminho",
+      "intent": "explanation",
+      "objective": "Conhecer o jogo e a ideia da aula. Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu.",
+      "blockKeys": ["video-parte-1", "ponte-parte-1", "jogo-pronto"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-1", "jogo-pronto"]
+      }
+    },
+    {
+      "key": "passo-1",
+      "title": "Sobe!",
+      "intent": "application",
+      "objective": "Fazer o foguete subir duas alturas.",
+      "blockKeys": ["video-parte-2", "ponte-parte-2"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-2"],
+        "projectChecks": [
+          {
+            "id": "foguete-sobe",
+            "label": "O foguete sobe duas alturas.",
+            "hint": "No Começar do foguete, ponha o Andar com a seta de subir e escolha o número 2.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:foguete"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_andar",
+                "fields": {
+                  "SETA": "subir",
+                  "CASAS": "2"
+                }
+              }
+            }
+          },
+          {
+            "id": "duas-alturas",
+            "label": "O foguete fica no alto, acima da casa de onde saiu.",
+            "hint": "Por enquanto, suba duas alturas sem andar para os lados.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "stop",
+                  "who": "pronta:foguete",
+                  "near": "pronta:estrela",
+                  "columns": -4,
+                  "rows": 0,
+                  "levels": 2
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-2",
+      "title": "Por cima do cachorro",
+      "intent": "application",
+      "objective": "Voar até ficar em cima da estrela.",
+      "blockKeys": ["video-parte-3", "ponte-parte-3"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-3"],
+        "projectChecks": [
+          {
+            "id": "foguete-sobe-parte-3",
+            "label": "O foguete sobe duas alturas.",
+            "hint": "No Começar do foguete, ponha o Andar com a seta de subir e escolha o número 2.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:foguete"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_andar",
+                "fields": {
+                  "SETA": "subir",
+                  "CASAS": "2"
+                }
+              }
+            }
+          },
+          {
+            "id": "passa-por-cima",
+            "label": "O foguete passou por cima do cachorro e parou em cima da estrela.",
+            "hint": "Depois de subir duas alturas, ande quatro casas para a direita. Deixe o pouso para a próxima parte.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "stop",
+                  "who": "pronta:foguete",
+                  "near": "pronta:estrela",
+                  "columns": 0,
+                  "rows": 0,
+                  "levels": 2
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "passo-3",
+      "title": "O pouso",
+      "intent": "application",
+      "objective": "Descer até encostar na estrela.",
+      "blockKeys": ["video-parte-4", "ponte-parte-4", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-parte-4"],
+        "projectChecks": [
+          {
+            "id": "foguete-sobe-parte-4",
+            "label": "O foguete sobe duas alturas.",
+            "hint": "No Começar do foguete, ponha o Andar com a seta de subir e escolha o número 2.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:foguete"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_andar",
+                "fields": {
+                  "SETA": "subir",
+                  "CASAS": "2"
+                }
+              }
+            }
+          },
+          {
+            "id": "pousa-na-estrela",
+            "label": "O foguete pousou na estrela.",
+            "hint": "Quantas alturas ele subiu? Ele precisa descer a mesma quantidade e parar na estrela.",
+            "rule": {
+              "type": "cenaVivaResult",
+              "start": [
+                {
+                  "does": "meet",
+                  "who": "pronta:foguete",
+                  "near": "pronta:estrela"
+                },
+                {
+                  "does": "stop",
+                  "who": "pronta:foguete",
+                  "near": "pronta:estrela",
+                  "columns": 0,
+                  "rows": 0,
+                  "levels": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

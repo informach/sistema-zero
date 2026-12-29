@@ -11,7 +11,8 @@ const styles = await postcss([tailwind()]).process(await Bun.file(cssPath).text(
 const bundle = await Bun.build({
   entrypoints: [resolve(import.meta.dir, 'client.tsx')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  // O link do Next lê `process.env` ao carregar; sem isto a página de teste nem abre.
+  define: { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' },
 })
 if (!bundle.success) throw new Error(bundle.logs.join('\n'))
 const js = bundle.outputs.find((output) => output.path.endsWith('.js'))
@@ -27,7 +28,7 @@ Bun.serve({
         Bun.file(
           resolve(
             app,
-            '../../docs/aulas-interativas/faisca/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
+            '../../docs/aulas-interativas/arquivados/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
           ),
         ),
         { headers: { 'Content-Type': 'application/pdf' } },

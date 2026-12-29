@@ -1,6 +1,9 @@
 'use client'
 
+import { ADULT_AGE_BAND } from '@sistemazero/core/age-bands'
+import type { AgeBandSettingsView } from '@sistemazero/core/band-authoring'
 import { formatWorkloadHours } from '@sistemazero/core/course/certificate'
+import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
 import { Dialog } from '@sistemazero/ui/dialog'
@@ -34,22 +37,35 @@ import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { copyToClipboard } from '@/app/admin/notas-fiscais/copy-to-clipboard'
+import { AgeAssessmentEntry } from '@/app/admin/verificacao-de-idade/age-assessment-entry'
 import { AdminHeader } from '@/components/admin/admin-header'
-import { GrantAccessDialog } from '@/components/admin/grant-access-dialog'
 import { usePlatform } from '@/components/admin/platform-provider'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { SpokenChip } from '@/components/admin/spoken-chip'
 import { StatusBadge } from '@/components/admin/status-badge'
 import { useConfirm } from '@/components/admin/use-confirm'
+import { LearnerSwitcher } from '@/components/members/learner-switcher'
 import { CourseProgressCard, ToolUsageGrid } from '@/components/members/usage-cards'
+import { useAdminLearningHistory } from '@/components/members/use-admin-learning-history'
 import { MoreMenu, type MoreMenuItem } from '@/components/professor/more-menu'
+import {
+  AdminCertificateHistorySchema,
+  AdminRatingHistorySchema,
+  completeAdminHistoryQuery,
+} from '@/lib/admin-learning-history'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { bandName } from '@/lib/band-tracks-admin'
 import { dateInputToSaoPauloEndOfDayIso } from '@/lib/dates'
 import { entitlementBadge } from '@/lib/entitlement-status'
 import { formatCentsStr, formatDate } from '@/lib/format'
 import { canImpersonate, impersonationUrl } from '@/lib/impersonation'
 import { createLatestAppendGuard } from '@/lib/latest-wins'
-import { type LearnerSelection, resolveLearnerId } from '@/lib/learner-selection'
+import {
+  type LearnerSelection,
+  learnerSelectionKey,
+  learnerSubjectKind,
+  resolveMemberLearner,
+} from '@/lib/learner-selection'
 import {
   coursesForLearner,
   type MemberLearner as Learner,
@@ -58,8 +74,7 @@ import {
   memberLearners,
 } from '@/lib/member-learners'
 import { COMMUNITY_NAMES } from '@/lib/platform'
-import { STUDENT_RANK_LABELS } from '@/lib/student-rank'
-import { type MemberToolUsageView, ownedToolCards } from '@/lib/tool-usage'
+import { subjectToolUsageCards } from '@/lib/tool-usage'
 import type {
   AdminEntitlementView,
   MemberActivityItemView,
@@ -73,6 +88,7 @@ import type {
 } from '@/lib/types'
 import { PAYMENT_METHOD_LABELS, PRODUCT_KIND_LABELS, roleLabel } from '@/lib/types'
 import { PurchasesOriginTab } from './purchases-origin-tab'
+import { ScorecardTab } from './scorecard-tab'
 
 const SOURCE_LABELS: Record<string, string> = {
   payment: 'Pagamento',
@@ -94,7 +110,8 @@ type Tab = 'overview' | 'gamification' | 'activity' | 'certificates' | 'ratings'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Visão geral' },
-  { id: 'gamification', label: 'Jornada e conquistas' },
+  // Trilhas por faixa (U4): XP, moedas, sequência, liga, trilhas e conquistas.
+  { id: 'gamification', label: 'Trilhas e conquistas' },
   { id: 'activity', label: 'Atividade' },
   { id: 'certificates', label: 'Certificados' },
   { id: 'ratings', label: 'Avaliações' },
@@ -117,14 +134,23 @@ export function MemberDetailClient({
 
   const [detail, setDetail] = useState<MemberDetail | null>(null)
   const [loading, setLoading] = useState(true)
-  const [tab, setTab] = useState<Tab>('overview')
   const platform = usePlatform()
   const searchParams = useSearchParams()
+  // `?aba=trilhas` abre direto "Trilhas e conquistas" (o link do placar XP e liga).
+  const [tab, setTab] = useState<Tab>(() =>
+    searchParams.get('aba') === 'trilhas' ? 'gamification' : 'overview',
+  )
   // Deep-link vale na carga inicial; a seleção registra a plataforma em que foi
   // feita para não sobreviver silenciosamente a uma troca Kids ↔ Adultos.
   const [learnerSelection, setLearnerSelection] = useState<LearnerSelection>(() => ({
     platform,
     learnerId: searchParams.get('learner'),
+    subjectKind:
+      searchParams.get('subjectKind') === 'adult_account'
+        ? 'adult_account'
+        : searchParams.get('subjectKind') === 'learner_profile'
+          ? 'learner_profile'
+          : null,
   }))
   useEffect(() => {
     setLearnerSelection((current) =>
@@ -136,9 +162,8 @@ export function MemberDetailClient({
   const [impersonateOpen, setImpersonateOpen] = useState(false)
   const [impersonatePlatform, setImpersonatePlatform] = useState('main')
 
-  const [grantOpen, setGrantOpen] = useState(false)
   const [recadoOpen, setRecadoOpen] = useState(false)
-  const [recadoTargetId, setRecadoTargetId] = useState(userId)
+  const [recadoTargetId, setRecadoTargetId] = useState(`adult_account:${userId}`)
   const [recadoTitle, setRecadoTitle] = useState('')
   const [recadoBody, setRecadoBody] = useState('')
   const [sendingRecado, setSendingRecado] = useState(false)
@@ -243,7 +268,8 @@ export function MemberDetailClient({
 
   async function sendGeneralRecado() {
     const body = recadoBody.trim()
-    const target = learners.find((item) => item.id === recadoTargetId) ?? learners[0]
+    const target =
+      learners.find((item) => learnerSelectionKey(item) === recadoTargetId) ?? learners[0]
     if (!body || !target || sendingRecado) return
     setSendingRecado(true)
     try {
@@ -294,13 +320,7 @@ export function MemberDetailClient({
 
   // Aprendizes: a conta + cada perfil de criança (kids).
   const learners = memberLearners(userId, platform, detail?.profiles ?? [])
-  const learnerId = resolveLearnerId({
-    accountId: userId,
-    profileIds: detail?.profiles?.map((profile) => profile.id) ?? [],
-    platform,
-    selection: learnerSelection,
-  })
-  const learner = learners.find((l) => l.id === learnerId) ?? learners[0]
+  const learner = resolveMemberLearner({ learners, platform, selection: learnerSelection })
   const showLearnerSwitcher = learners.length > 1 && LEARNER_SCOPED.includes(tab)
 
   const canImpersonateUser =
@@ -330,11 +350,10 @@ export function MemberDetailClient({
         ]
       : []),
     {
-      label: 'Conceder acesso',
+      // Conceder e revogar acesso moram só na ficha da família (melhoria do admin).
+      label: 'Abrir a família',
       icon: <Plus className="size-4" aria-hidden />,
-      onSelect: () => setGrantOpen(true),
-      disabled: !canWrite,
-      disabledReason: 'Só Admin concede acesso.',
+      href: `/admin/familias/conta/${encodeURIComponent(userId)}`,
     },
     {
       label: 'Editar conta',
@@ -429,25 +448,37 @@ export function MemberDetailClient({
           </div>
 
           {showLearnerSwitcher ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-muted-foreground text-sm">Ver a ficha de:</span>
-              {learners.map((l) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  onClick={() => setLearnerSelection({ platform, learnerId: l.id })}
-                  className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-                    learner?.id === l.id
-                      ? 'border-[color:var(--primary)] bg-[color:var(--primary)]/10 font-medium'
-                      : 'border-border text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
+            <LearnerSwitcher
+              learners={learners}
+              selected={learner}
+              onSelect={(selected) =>
+                setLearnerSelection({
+                  platform,
+                  learnerId: selected.id,
+                  subjectKind: learnerSubjectKind(selected),
+                })
+              }
+            />
+          ) : null}
+          {!learner && LEARNER_SCOPED.includes(tab) ? (
+            <Card role="status" className="p-4 text-muted-foreground text-sm">
+              Selecione a conta ou a criança para consultar o histórico.
+            </Card>
           ) : null}
 
+          {canWrite && platform === 'kids' && learner ? (
+            <div className="flex justify-end">
+              <AgeAssessmentEntry
+                key={currentUser.id}
+                operatorId={currentUser.id}
+                subject={
+                  learner.kind === 'child'
+                    ? { kind: 'profile', profileId: learner.id }
+                    : { kind: 'account', accountId: userId }
+                }
+              />
+            </div>
+          ) : null}
           {tab === 'overview' && learner ? (
             <OverviewTab
               detail={detail}
@@ -463,9 +494,10 @@ export function MemberDetailClient({
           {tab === 'gamification' && learner ? (
             learner.kind === 'parents' ? (
               <p className="text-muted-foreground text-sm">
-                Os cursos para pais guardam o progresso das aulas e não usam XP, moedas ou Jornada
-                do Criador.
+                Os cursos para pais guardam o progresso das aulas e não usam XP nem moedas.
               </p>
+            ) : learner.kind === 'child' ? (
+              <ScorecardTab key={learner.id} profileId={learner.id} />
             ) : (
               <GamificationTab learnerId={learner.id} audience={learner.audience} />
             )
@@ -497,13 +529,6 @@ export function MemberDetailClient({
         </>
       )}
 
-      <GrantAccessDialog
-        open={grantOpen}
-        userId={userId}
-        onClose={() => setGrantOpen(false)}
-        onGranted={load}
-      />
-
       <Dialog
         open={recadoOpen}
         onClose={() => setRecadoOpen(false)}
@@ -531,7 +556,7 @@ export function MemberDetailClient({
               onChange={(event) => setRecadoTargetId(event.target.value)}
             >
               {learners.map((item) => (
-                <option key={item.id} value={item.id}>
+                <option key={learnerSelectionKey(item)} value={learnerSelectionKey(item)}>
                   {item.label} · {COMMUNITY_NAMES[item.audience]}
                 </option>
               ))}
@@ -705,14 +730,21 @@ function OverviewTab({
   onExpire: (e: AdminEntitlementView) => void
   onExtend: (e: AdminEntitlementView) => void
 }) {
-  // Uso por ferramenta: 1 chamada por FAMÍLIA (o BFF resolve os perfis no auth).
-  const owned = learner.kind === 'parents' ? [] : ownedToolCards(detail.entitlements)
-  const usage = useSection<MemberToolUsageView>(
-    owned.length > 0 ? `/api/members/${userId}/tool-usage` : null,
+  // Uso histórico do sujeito selecionado, separado das compras da conta consultada.
+  const owned = subjectToolUsageCards(detail.entitlements)
+  const subjectKind = learner.kind === 'child' ? 'learner_profile' : 'adult_account'
+  const usage = useSection<SubjectToolUsage>(
+    owned.length > 0 ? `/api/members/${learner.id}/tool-usage?subjectKind=${subjectKind}` : null,
   )
-  const learnerUsage = usage.data?.learners.find((l) => l.userId === learner.id) ?? null
+  const returned = usage.data?.subject
+  const learnerUsage =
+    returned?.kind === subjectKind &&
+    (returned.kind === 'adult_account' ? returned.accountId : returned.profileId) === learner.id
+      ? usage.data
+      : null
 
-  const profile = detail.profiles?.find((p) => p.id === learner.id) ?? null
+  const profile =
+    learner.kind === 'child' ? (detail.profiles?.find((p) => p.id === learner.id) ?? null) : null
   const progress = coursesForLearner(
     learner.id === userId ? detail.progress : (profile?.progress ?? []),
     learner,
@@ -748,6 +780,9 @@ function OverviewTab({
           <h2 className="font-semibold text-muted-foreground text-sm">
             {profile ? `Ferramentas e comunidades de ${who}` : 'Ferramentas e comunidades'}
           </h2>
+          <p className="text-muted-foreground text-xs">
+            O uso registrado não indica acesso atual. Veja as matrículas abaixo.
+          </p>
           {usage.loading || usage.error ? (
             <SectionState loading={usage.loading} error={usage.error} />
           ) : learnerUsage ? (
@@ -902,21 +937,20 @@ function GamificationTab({
   const { data, loading, error } = useSection<MemberGamificationView>(
     `/api/members/${learnerId}/gamification?audience=${audience}`,
   )
+  // Lote FK: a faixa no lugar do posto da Jornada. O adulto é sempre Realizador (a criança vê a
+  // faixa na aba "Trilhas e conquistas"); o nome é o da autoria, com o padrão de reserva.
+  const faixas = useSection<{ bands: AgeBandSettingsView[] }>(
+    audience === 'adult' ? '/api/members/faixas' : null,
+  )
   if (loading || error) return <SectionState loading={loading} error={error} />
   if (!data) return null
   const unlocked = data.badges.filter((b) => b.unlockedAt)
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat
-          label="Nível"
-          value={STUDENT_RANK_LABELS[data.level.slug] ?? data.level.slug}
-          hint={
-            data.level.next
-              ? `Próximo: ${STUDENT_RANK_LABELS[data.level.next] ?? data.level.next}`
-              : undefined
-          }
-        />
+        {audience === 'adult' ? (
+          <Stat label="Faixa" value={bandName(faixas.data?.bands ?? null, ADULT_AGE_BAND)} />
+        ) : null}
         <Stat label="XP" value={String(data.xp)} />
         <Stat
           label="Sequência de dias"
@@ -994,8 +1028,15 @@ const BADGE_LABELS: Record<string, string> = {
   'pensa-first-idea': 'Ideia brilhante',
   'pensa-first-launch': 'Grande lançamento',
   'pensa-creator-3': 'Cabeça de criador',
-  'challenge-first': 'Desafiante do mês',
+  'challenge-first': 'Criador do tema',
+  'challenge-3': 'Criador de temas',
   'clube-primeiro-post': 'Voz da turma',
+  // Trilhas por faixa (G2).
+  'track-complete': 'Trilha completa',
+  'track-complete-3': 'Três trilhas',
+  'went-beyond': 'Foi além',
+  'went-beyond-3': 'Foi além 3',
+  'went-beyond-10': 'Foi além 10',
 }
 
 const ACTIVITY_LABELS: Record<MemberActivityItemView['kind'], string> = {
@@ -1004,6 +1045,7 @@ const ACTIVITY_LABELS: Record<MemberActivityItemView['kind'], string> = {
   quiz_attempt: 'Respondeu o quiz',
   studio_submission: 'Enviou um projeto do Estúdio',
   pinta_submission: 'Enviou um desenho do Pinta',
+  pensa_submission: 'Enviou um quadro de ideias do Pensa',
   molda_submission: 'Enviou um modelo 3D do Molda',
 }
 
@@ -1146,16 +1188,21 @@ function CertificatesTab(props: CertificatesTabProps) {
       <CertificateRecords
         key={fullHistory ? 'all' : 'scoped'}
         {...props}
-        historyQuery={fullHistory ? '' : props.historyQuery}
+        historyQuery={
+          fullHistory ? completeAdminHistoryQuery(props.historyQuery) : props.historyQuery
+        }
       />
     </div>
   )
 }
 
 function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesTabProps) {
-  const { data, loading, error, reload } = useSection<{ certificates: MemberCertificateView[] }>(
+  const history = useAdminLearningHistory<MemberCertificateView>(
     `/api/members/${learnerId}/certificates${historyQuery}`,
+    learnerId,
+    AdminCertificateHistorySchema,
   )
+  const { records: certs, loading, error, reload } = history
   const [busyId, setBusyId] = useState<string | null>(null)
   const { confirm, confirmDialog } = useConfirm()
 
@@ -1185,11 +1232,12 @@ function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesT
     })
   }
 
-  if (loading || error) return <SectionState loading={loading} error={error} />
-  const certs = data?.certificates ?? []
+  if (certs.length === 0 && (loading || error))
+    return <SectionState loading={loading} error={error} />
   if (certs.length === 0)
     return (
       <Card className="py-8 text-center text-muted-foreground text-sm">
+        <HistoryClassificationNotice state={history.legacyState} />
         Nenhum certificado emitido.
       </Card>
     )
@@ -1197,6 +1245,7 @@ function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesT
   return (
     <Card>
       {confirmDialog}
+      <HistoryClassificationNotice state={history.legacyState} />
       <Table>
         <TableHeader>
           <TableRow>
@@ -1241,24 +1290,35 @@ function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesT
           ))}
         </TableBody>
       </Table>
+      <HistoryPagination
+        loading={loading}
+        error={error}
+        hasMore={Boolean(history.nextCursor)}
+        onMore={history.loadMore}
+      />
     </Card>
   )
 }
 
 function RatingsTab({ learnerId, historyQuery }: { learnerId: string; historyQuery: string }) {
-  const { data, loading, error } = useSection<{ ratings: MemberRatingView[] }>(
+  const history = useAdminLearningHistory<MemberRatingView>(
     `/api/members/${learnerId}/ratings${historyQuery}`,
+    learnerId,
+    AdminRatingHistorySchema,
   )
-  if (loading || error) return <SectionState loading={loading} error={error} />
-  const ratings = data?.ratings ?? []
+  const { records: ratings, loading, error } = history
+  if (ratings.length === 0 && (loading || error))
+    return <SectionState loading={loading} error={error} />
   if (ratings.length === 0)
     return (
       <Card className="py-8 text-center text-muted-foreground text-sm">
+        <HistoryClassificationNotice state={history.legacyState} />
         Nenhuma avaliação de curso ainda.
       </Card>
     )
   return (
     <div className="space-y-3">
+      <HistoryClassificationNotice state={history.legacyState} />
       {ratings.map((r) => (
         <Card key={r.courseId} className="space-y-1 p-4">
           <div className="flex items-center justify-between gap-2">
@@ -1269,6 +1329,48 @@ function RatingsTab({ learnerId, historyQuery }: { learnerId: string; historyQue
           <div className="text-muted-foreground text-xs">{formatDate(r.updatedAt)}</div>
         </Card>
       ))}
+      <HistoryPagination
+        loading={loading}
+        error={error}
+        hasMore={Boolean(history.nextCursor)}
+        onMore={history.loadMore}
+      />
+    </div>
+  )
+}
+
+function HistoryClassificationNotice({ state }: { state: 'known' | 'classification_pending' }) {
+  return state === 'classification_pending' ? (
+    <p role="status" className="p-3 text-muted-foreground text-sm">
+      Há registros antigos aguardando conferência de titularidade. Eles ainda não aparecem neste
+      histórico.
+    </p>
+  ) : null
+}
+
+function HistoryPagination({
+  loading,
+  error,
+  hasMore,
+  onMore,
+}: {
+  loading: boolean
+  error: string | null
+  hasMore: boolean
+  onMore: () => void
+}) {
+  return (
+    <div className="space-y-2 p-3 text-center">
+      {error ? (
+        <p role="alert" className="text-destructive text-sm">
+          {error}
+        </p>
+      ) : null}
+      {hasMore ? (
+        <Button variant="outline" size="sm" disabled={loading} onClick={onMore}>
+          {loading ? 'Carregando…' : error ? 'Tentar novamente' : 'Carregar mais'}
+        </Button>
+      ) : null}
     </div>
   )
 }

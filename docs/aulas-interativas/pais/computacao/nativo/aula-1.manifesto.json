@@ -1,0 +1,191 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-responsaveis",
+  "lessonSlug": "computacao-realizador-responsaveis-aula-1",
+  "title": "Uma cópia para o caminho",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Quem guarda o ingresso de um jogo só como link no e-mail pode ficar parado na catraca: com milhares de celulares no mesmo lugar, a internet não carrega, e o link não abre. Um link guarda só o caminho até um site, e esse caminho precisa de internet. Um arquivo baixado, como um PDF ou uma imagem, leva o conteúdo para dentro do aparelho e abre mesmo sem rede. Vale guardar assim os documentos que precisam abrir em lugares sem sinal. A Débora tem dois arquivos do currículo: o texto, que ela edita, e o PDF, que manda para as vagas. Para uma vaga nova, apagou do texto o emprego antigo na padaria e salvou por cima, a conselho do André. A vaga seguinte pedia experiência com atendimento, justamente o que estava na padaria. O PDF antigo ainda tinha essa parte, mas ele serve para ler e enviar, não para editar. Por isso vale guardar a fonte editável e a versão de envio, e salvar cada mudança como uma versão nova, com nome e data, em vez de salvar por cima."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um link guarda só o caminho até um site, e esse caminho precisa de internet. Um arquivo baixado, como um PDF, leva o conteúdo para dentro do aparelho, como o ingresso que abre na catraca do estádio mesmo sem sinal.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde o aviso dos horários para a recepção, onde o sinal oscila, e diga como vai conferir.",
+                "hints": [
+                  "Se a rede cair agora, qual das duas opções ainda mostra os horários?",
+                  "Ver o arquivo listado na pasta é o mesmo que ver o aviso aberto?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "arquivo",
+                  "historia": "Eu acompanho a Oficina do Bairro, uma associação que conserta coisas da vizinhança e organiza as inscrições das oficinas. Antes dela, uma cena que você talvez conheça. Você chega à entrada do estádio com o ingresso guardado num link do e-mail. Com milhares de celulares no mesmo lugar, a internet não carrega, e a fila atrás de você só cresce. Sem sinal, o link abre o ingresso? Responda em voz alta. Não abre. O link guarda só o caminho até o site, e o caminho precisa de internet. Já o arquivo baixado, um PDF ou uma imagem, guarda o conteúdo dentro do aparelho e abre mesmo sem rede. E que documento seu você precisaria abrir num lugar sem sinal? Guarde essa ideia, porque daqui a pouco é você quem vai guardar o aviso da oficina.",
+                  "titulo": "Link ou cópia?",
+                  "quadro": "O site da oficina só abre com conexão. O PDF traz o aviso inteiro.",
+                  "grupos": [
+                    {
+                      "nome": "Guardar",
+                      "opcoes": ["Link do site", "PDF no aparelho"]
+                    },
+                    {
+                      "nome": "Conferir",
+                      "opcoes": ["Abrir sem rede", "Ver só o nome"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Se o site mudar depois, o PDF baixado também muda sozinho?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "arquivo",
+                  "planos": [[1, 0]],
+                  "ajuste": "Sem rede, o link não mostrou os horários. O que leva o conteúdo para dentro do aparelho?",
+                  "tente": "O começo está certo: o aviso está no aparelho. Ver o nome dele na lista prova que ele abre?",
+                  "explanation": "A cópia abriu no aparelho sem internet. Confira a data antes de reutilizá-la."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Guarde a fonte que se edita, como o texto do currículo da Débora, e a versão para ler e enviar, como o PDF. Cada mudança vira uma versão nova, com nome e data, para você ainda achar o que apagou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recupere o sábado que sumiu da agenda, numa versão que a equipe ainda consiga editar.",
+                "hints": [
+                  "Qual das três fontes tem os dois dias e ainda deixa editar?",
+                  "Se a correção der errado, ainda vai existir uma versão para comparar?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "versao",
+                  "historia": "A Débora tem dois arquivos do currículo: o texto, que ela edita, e o PDF, que ela manda para as vagas. Para uma vaga nova, ela apagou do texto o emprego antigo na padaria. “Salva por cima mesmo, ninguém vai querer a versão velha.” Só que a vaga seguinte pedia experiência com atendimento, e a padaria era isso. O PDF antigo ainda tem a padaria. Ele serve para editar o currículo como o arquivo de texto? Pense e responda. Não do mesmo jeito: o PDF é para ler e enviar, e o que se edita é o texto. Por isso vale guardar os dois, e cada mudança como uma versão nova, com nome e data, em vez de salvar por cima. Que nome você daria aos arquivos para achar a versão certa daqui a um mês? Agora é a sua vez: guarde o aviso da oficina para a recepção e, depois, recupere a agenda que perdeu o sábado.",
+                  "titulo": "A versão que dá para editar",
+                  "quadro": "Agenda v1 editável • sexta e sábado. V2 • sexta. O PDF de divulgação é somente leitura.",
+                  "grupos": [
+                    {
+                      "nome": "Origem",
+                      "opcoes": ["PDF da v1", "Editável v1", "Editável v2"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Substituir v1", "Criar v3"]
+                    }
+                  ],
+                  "exemplo": [2, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "versao",
+                  "planos": [[1, 1]],
+                  "ajuste": "Confira no painel: essa fonte tem o sábado? Ela deixa editar?",
+                  "tente": "O começo está certo: a fonte tem os dois dias e deixa editar. Se a correção der errado, com que versão você compara?",
+                  "explanation": "A v3 contém os dois dias. As duas versões anteriores continuam disponíveis."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com crianças de 5 a 10 anos, troque a explicação por um teste. Peça uma aposta antes: o que vai abrir sem internet? Desliguem a rede em casa, tentem abrir e deixem que a criança mude de ideia com o que viu. O coração ou a estrela de um aplicativo costumam guardar só o caminho; baixar guarda o conteúdo no aparelho.\n\nCom quem tem de 11 a 17 anos, o trabalho é da pessoa. Em vez de salvar por ela, pergunte como ela acharia a versão de ontem se precisasse. Deixe que ela escolha os nomes e onde guardar. A sua parte é perguntar antes de agir e conferir junto, se ela quiser."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Uma cópia para o caminho",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Se o colega pedir o slide antigo amanhã, de onde ele sairia?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A adolescente de catorze anos apresenta um trabalho amanhã. A apresentação está só num link, e a internet da escola costuma falhar.\",\"scene\":\"\",\"items\":[[\"Baixar você mesmo a apresentação no pen drive dela.\",\"A apresentação vai abrir, mas ela não aprendeu a conferir uma cópia.\",\"\"],[\"Dizer que o link basta, porque a escola tem internet.\",\"Se a rede falhar, ela fica sem a apresentação na hora de falar.\",\"\"],[\"Perguntar como ela vai abrir se a rede falhar e combinar um teste em casa, com o wi-fi desligado.\",\"Ela vê que o link não abre sem rede e decide levar uma cópia baixada.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Na véspera, ela muda três slides e quer apagar a versão antiga. Um colega pode pedir um slide que saiu. O que propor?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Salvar por cima e refazer o slide se o colega pedir."
+            },
+            {
+              "id": "b",
+              "label": "Mandar ao colega o link da versão nova."
+            },
+            {
+              "id": "c",
+              "label": "Salvar a nova com outro nome e manter a antiga."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Uma versão com outro nome preserva as duas para comparar e recuperar."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nFaçam dois cartões: num, desenhem a figurinha inteira; no outro, escrevam só em que gaveta ela está. Fechem a gaveta: qual cartão ainda mostra a figurinha? Com os maiores, escrevam três versões de um bilhete, com nome e data, e peçam a alguém que ache a do meio.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma cópia que você consegue abrir",
+      "objective": "Distinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Em família · Uma cópia para o caminho",
+      "objective": "Façam dois cartões: num, desenhem a figurinha inteira; no outro, escrevam só em que gaveta ela está. Fechem a gaveta: qual cartão ainda mostra a figurinha? Com os maiores, escrevam três versões de um bilhete, com nome e data, e peçam a alguém que ache a do meio.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

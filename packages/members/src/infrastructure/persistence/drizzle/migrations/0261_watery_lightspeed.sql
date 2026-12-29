@@ -1,0 +1,3 @@
+ALTER TABLE "members"."live_enrollments" DROP CONSTRAINT "live_enrollments_status_check";--> statement-breakpoint
+CREATE UNIQUE INDEX "live_enrollments_hold_operation_uq" ON "members"."live_enrollments" USING btree (("document"->'hold'->>'operationId')) WHERE "members"."live_enrollments"."document"->'hold'->>'operationId' is not null;--> statement-breakpoint
+ALTER TABLE "members"."live_enrollments" ADD CONSTRAINT "live_enrollments_status_check" CHECK ("members"."live_enrollments"."status" in ('active', 'revoked', 'held', 'released'));

@@ -141,10 +141,19 @@ test('late CopyObject of a concurrent retry cannot overwrite the accepted destin
         lastName: '',
         role: 'customer',
         status: 'active',
-        activeProfile: { accountId: USER },
+        // The delivery actor comes from verified session claims: the regular own session of the
+        // fixture owner (the Members side of this fixture owns the delivery as that account).
+        regularSessionId: '00000000-0000-4000-8000-0000000051d2',
+        sessionExpiresAt: new Date(Date.now() + 60_000).toISOString(),
       }),
+      verifyAccessToken: async () => {
+        throw new Error('The verified session document is current; no renewal is expected.')
+      },
     },
     {
+      refreshSession: async () => {
+        throw new Error('The verified session document is current; no renewal is expected.')
+      },
       gatewayFetch: async () => {
         const plan = await f.gallery.prepare(f.actor, f.lessonId, f.blockId, f.input)
         if (!plan.completed) {

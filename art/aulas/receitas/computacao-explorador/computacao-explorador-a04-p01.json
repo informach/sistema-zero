@@ -1,0 +1,723 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1672,
+      "y": 242,
+      "escala": 0.97,
+      "de": {
+        "fala": "Qual é o plano",
+        "offset": -0.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Vamos tentar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-trilhos",
+      "id": "modelo",
+      "x": 462,
+      "y": 327,
+      "escala": 1,
+      "de": "A missão é parar",
+      "ate": "Qual é o plano"
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "modelo-alvo",
+      "x": 1265,
+      "y": 371,
+      "escala": 0.93,
+      "de": "A missão é parar",
+      "ate": "Qual é o plano"
+    },
+    {
+      "arte": "clube-passo-1",
+      "id": "modelo-n1",
+      "x": 782,
+      "y": 700,
+      "escala": 1,
+      "de": "muda de casa",
+      "ate": "Qual é o plano"
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "modelo-trem",
+      "x": 500,
+      "y": 478,
+      "escala": 1,
+      "de": "A missão é parar",
+      "ate": "Qual é o plano",
+      "mover": [
+        {
+          "em": "muda de casa",
+          "x": 743,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "arte": "clube-trilhos",
+      "id": "primeira",
+      "x": 462,
+      "y": 327,
+      "escala": 1,
+      "de": "Qual é o plano",
+      "ate": "Agora a bandeira ficou"
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "primeira-alvo",
+      "x": 1265,
+      "y": 371,
+      "escala": 0.93,
+      "de": "Qual é o plano",
+      "ate": "Agora a bandeira ficou"
+    },
+    {
+      "arte": "clube-passo-1",
+      "id": "primeira-n1",
+      "x": 782,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "Um dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora a bandeira ficou"
+    },
+    {
+      "arte": "clube-passo-2",
+      "id": "primeira-n2",
+      "x": 1025,
+      "y": 700,
+      "escala": 1,
+      "de": "dois três Parou",
+      "ate": "Agora a bandeira ficou"
+    },
+    {
+      "arte": "clube-passo-3",
+      "id": "primeira-n3",
+      "x": 1268,
+      "y": 700,
+      "escala": 1,
+      "de": "três Parou",
+      "ate": "Agora a bandeira ficou"
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "primeira-trem",
+      "x": 500,
+      "y": 478,
+      "escala": 1,
+      "de": "Qual é o plano",
+      "ate": "Agora a bandeira ficou",
+      "mover": [
+        {
+          "em": {
+            "fala": "Um dois três",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 743,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        },
+        {
+          "em": "dois três Parou",
+          "x": 986,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        },
+        {
+          "em": "três Parou",
+          "x": 1229,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "arte": "clube-trem-andar",
+      "id": "plano",
+      "x": 741,
+      "y": 152,
+      "escala": 1,
+      "de": "mandar o trem",
+      "ate": "Vamos tentar"
+    },
+    {
+      "arte": "clube-festa",
+      "id": "acerto",
+      "x": 1209,
+      "y": 228,
+      "escala": 1,
+      "de": "Parou bem",
+      "ate": "Agora a bandeira ficou"
+    },
+    {
+      "arte": "clube-trilhos",
+      "id": "prever",
+      "x": 462,
+      "y": 327,
+      "escala": 1,
+      "de": "Agora a bandeira ficou",
+      "ate": {
+        "fala": "Olha só",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "prever-alvo",
+      "x": 779,
+      "y": 371,
+      "escala": 0.93,
+      "de": "Agora a bandeira ficou",
+      "ate": {
+        "fala": "Olha só",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "prever-trem",
+      "x": 500,
+      "y": 478,
+      "escala": 1,
+      "de": "Agora a bandeira ficou",
+      "ate": {
+        "fala": "Olha só",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": []
+    },
+    {
+      "arte": "clube-trilhos",
+      "id": "segunda",
+      "x": 462,
+      "y": 327,
+      "escala": 1,
+      "de": {
+        "fala": "Olha só",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Vamos tentar"
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "segunda-alvo",
+      "x": 779,
+      "y": 371,
+      "escala": 0.93,
+      "de": {
+        "fala": "Olha só",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Vamos tentar"
+    },
+    {
+      "arte": "clube-passo-1",
+      "id": "segunda-n1",
+      "x": 782,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "Um dois três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Vamos tentar"
+    },
+    {
+      "arte": "clube-passo-2",
+      "id": "segunda-n2",
+      "x": 1025,
+      "y": 700,
+      "escala": 1,
+      "de": "dois três Passou",
+      "ate": "Vamos tentar"
+    },
+    {
+      "arte": "clube-passo-3",
+      "id": "segunda-n3",
+      "x": 1268,
+      "y": 700,
+      "escala": 1,
+      "de": "três Passou",
+      "ate": "Vamos tentar"
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "segunda-trem",
+      "x": 500,
+      "y": 478,
+      "escala": 1,
+      "de": {
+        "fala": "Olha só",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Vamos tentar",
+      "mover": [
+        {
+          "em": {
+            "fala": "Um dois três",
+            "offset": 0,
+            "vez": 2,
+            "fim": false
+          },
+          "x": 743,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        },
+        {
+          "em": "dois três Passou",
+          "x": 986,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        },
+        {
+          "em": "três Passou",
+          "x": 1229,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "arte": "clube-trilhos",
+      "id": "terceira",
+      "x": 462,
+      "y": 327,
+      "escala": 1,
+      "de": "Vamos tentar",
+      "ate": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "terceira-alvo",
+      "x": 779,
+      "y": 371,
+      "escala": 0.93,
+      "de": "Vamos tentar",
+      "ate": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-passo-1",
+      "id": "terceira-n1",
+      "x": 782,
+      "y": 700,
+      "escala": 1,
+      "de": "anda uma casa",
+      "ate": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "terceira-trem",
+      "x": 500,
+      "y": 478,
+      "escala": 1,
+      "de": "Vamos tentar",
+      "ate": "Agora a bandeira mudou",
+      "mover": [
+        {
+          "em": "anda uma casa",
+          "x": 743,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "arte": "clube-trem-ate",
+      "id": "regra",
+      "x": 786,
+      "y": 99,
+      "escala": 1,
+      "de": "Vamos tentar",
+      "ate": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-ja-cheguei",
+      "id": "pergunta-um",
+      "x": 450,
+      "y": 233,
+      "escala": 0.72,
+      "de": "já estou na bandeira",
+      "ate": "Ele anda"
+    },
+    {
+      "arte": "clube-ja-cheguei",
+      "id": "pergunta-dois",
+      "x": 695,
+      "y": 233,
+      "escala": 0.72,
+      "de": "pergunta de novo",
+      "ate": "Sim Então"
+    },
+    {
+      "arte": "clube-festa",
+      "id": "chegou",
+      "x": 710,
+      "y": 208,
+      "escala": 1,
+      "de": "Sim Então",
+      "ate": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-trilhos",
+      "id": "estacoes",
+      "x": 491,
+      "y": 61,
+      "escala": 0.94,
+      "de": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-aqui",
+      "id": "aqui",
+      "x": 510,
+      "y": 98,
+      "escala": 0.94,
+      "de": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "destino",
+      "x": 1017,
+      "y": 102,
+      "escala": 0.86,
+      "de": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "maquina",
+      "x": 526,
+      "y": 203,
+      "escala": 0.94,
+      "de": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-painel-trem",
+      "id": "painel",
+      "x": 491,
+      "y": 409,
+      "escala": 0.94,
+      "de": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-trem-andar",
+      "id": "tres",
+      "x": 532,
+      "y": 489,
+      "escala": 0.94,
+      "de": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-trem-ate",
+      "id": "ate",
+      "x": 969,
+      "y": 489,
+      "escala": 0.94,
+      "de": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-ver-como",
+      "id": "ver-como",
+      "x": 638,
+      "y": 798,
+      "escala": 0.76,
+      "de": "Agora a bandeira mudou"
+    },
+    {
+      "arte": "clube-testar",
+      "id": "botao",
+      "x": 1058,
+      "y": 798,
+      "escala": 0.76,
+      "de": "Agora a bandeira mudou",
+      "pulsar": ["Toque em Testar"]
+    },
+    {
+      "arte": "clube-realce-trem",
+      "id": "escolher",
+      "x": 516,
+      "y": 475,
+      "escala": 0.94,
+      "de": "Escolha a regra",
+      "ate": "Marque quantos passos"
+    },
+    {
+      "arte": "clube-realce-trem",
+      "id": "quantidade",
+      "x": 516,
+      "y": 673,
+      "escala": 0.94,
+      "de": "Marque quantos passos",
+      "ate": "Toque em Testar"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "A missão é parar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "modelo",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 517,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Cada vez",
+      "ate": "Qual é o plano",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "segunda",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 471,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Olha só",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Vamos tentar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "terceira",
+      "plano": "detalhe",
+      "zoom": 1.36,
+      "centroX": 959,
+      "centroY": 462,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Antes de andar",
+      "ate": "Agora a bandeira mudou",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "painel",
+      "plano": "superior",
+      "zoom": 1.12,
+      "centroX": 971,
+      "centroY": 493,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Marque quantos passos",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "A missão é parar",
+      "pose": "apresentar",
+      "segundos": 1.66,
+      "alvo": "modelo-alvo"
+    },
+    {
+      "ator": "helena",
+      "em": "Qual é o plano",
+      "pose": "pensar",
+      "segundos": 1.32
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Parou bem",
+      "pose": "comemorar",
+      "segundos": 1.17
+    },
+    {
+      "ator": "helena",
+      "em": "onde vai parar",
+      "pose": "escuta",
+      "segundos": 2.27,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Passou da bandeira",
+      "pose": "pensar",
+      "segundos": 1.31
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos tentar",
+      "pose": "pensar",
+      "segundos": 1.56
+    },
+    {
+      "ator": "helena",
+      "em": "Escolha a regra",
+      "pose": "apresentar",
+      "segundos": 1.46,
+      "alvo": "painel"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma mudança de casa vale um passo.",
+      "ilustracao": "modelo"
+    },
+    {
+      "acao": "Três passos bastam na primeira viagem.",
+      "ilustracao": "primeira"
+    },
+    {
+      "acao": "Mudar o destino altera a distância.",
+      "ilustracao": "segunda"
+    },
+    {
+      "acao": "Consultar antes de cada avanço.",
+      "ilustracao": "terceira"
+    },
+    {
+      "acao": "Escolher a regra e marcar a previsão.",
+      "ilustracao": "painel"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Eu vou mandar o trem andar três passos!",
+      "tomada": "fala-dede-exp-comp-4"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "muda de casa",
+        "efeito": "madeira",
+        "volume": 0.1
+      },
+      {
+        "em": {
+          "fala": "Um dois três",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.1
+      },
+      {
+        "em": "dois três Parou",
+        "efeito": "madeira",
+        "volume": 0.1
+      },
+      {
+        "em": "três Parou",
+        "efeito": "madeira",
+        "volume": 0.1
+      },
+      {
+        "em": {
+          "fala": "Um dois três",
+          "offset": 0,
+          "vez": 2,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.1
+      },
+      {
+        "em": "dois três Passou",
+        "efeito": "madeira",
+        "volume": 0.1
+      },
+      {
+        "em": "três Passou",
+        "efeito": "madeira",
+        "volume": 0.1
+      },
+      {
+        "em": "anda uma casa",
+        "efeito": "madeira",
+        "volume": 0.1
+      }
+    ]
+  }
+}

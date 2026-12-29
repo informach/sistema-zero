@@ -119,11 +119,14 @@ function textosDoCaderno(valor: unknown, chave = ''): string[] {
 
 test.each([
   'a-ponte-apressada',
+  'a-tartaruga',
   'cade-todo-mundo',
   'desafio-farol',
   'ilha-farol',
   'jardim-secreto',
+  'meu-jeito',
   'meu-primeiro-desenho',
+  'minha-primeira-peca',
   'moedas-no-caminho',
   'o-bau-dos-simbolos',
   'o-segredo-da-cabana',

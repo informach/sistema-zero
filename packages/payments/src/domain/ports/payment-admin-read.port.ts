@@ -17,6 +17,8 @@ export interface AdminPaymentListFilters {
   consumerId?: string
   /** Busca livre: id, txid, providerPaymentId ou e-mail do cliente (ILIKE). */
   q?: string
+  /** E-mail exato do responsável, sem distinguir maiúsculas, filtrado antes da paginação. */
+  customerEmail?: string
   /** Janela em `created_at` (inclusive). */
   from?: Date
   to?: Date
@@ -49,7 +51,7 @@ export interface PaymentStats {
   paidCount: number
   /** Receita confirmada (soma dos PAID). */
   paidAmountInCents: string
-  /** Total estornado (soma dos REFUNDED). */
+  /** Devolvido liquidado da coorte created_at: parciais + restante integral, até o total pago. */
   refundedAmountInCents: string
   byStatus: PaymentStatusBucket[]
   byMethod: PaymentMethodBucket[]
@@ -71,13 +73,13 @@ export interface PaymentDailyBucket {
   /** Recebido no dia: soma dos pagamentos CONFIRMADOS naquele dia (`paid_at`),
    *  mesmo que estornados depois — o estorno desconta no dia em que ocorreu. */
   grossAmountInCents: string
-  /** Estornado no dia (REFUNDED por dia do estorno: `metadata.refundedAt`). */
+  /** Devolvido no dia efetivo: completedAt nativo; integral legado usa refundedAt/updatedAt. */
   refundedAmountInCents: string
   /** Líquido = recebido − estornado. Pode ser NEGATIVO (estorno de venda antiga). */
   netAmountInCents: string
   /** Cobranças criadas no dia (qualquer status — volume de entrada). */
   transactions: number
-  /** Estornos no dia (contagem dos REFUNDED). */
+  /** Pagamentos com devolução liquidada no dia; duas parcelas do mesmo pagamento contam uma vez. */
   cancellations: number
 }
 

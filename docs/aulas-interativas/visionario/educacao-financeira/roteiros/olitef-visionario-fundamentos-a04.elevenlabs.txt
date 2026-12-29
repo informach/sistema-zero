@@ -1,0 +1,13 @@
+[curious] Dedé recebeu o primeiro salário completo de jovem aprendiz: mil e duzentos reais. Ele combinou com a mãe que um terço vai para as contas da casa e que quinze por cento do que sobrar vão para a poupança da faculdade. Na pressa, ele pensou em calcular os quinze por cento sobre o salário inteiro, de uma vez. Dá no mesmo?
+
+[confident, clear, unhurried voice] Não dá, porque a porcentagem vale sobre a base que a regra diz. Primeiro sai um terço para a casa, quatrocentos reais, e sobram oitocentos. Os quinze por cento valem sobre esses oitocentos: cento e vinte reais para a faculdade. Calcular sobre o salário inteiro daria mais do que o combinado. E, se Dedé quiser saber quanto do salário inteiro foi para a faculdade, ele compara os cento e vinte com os mil e duzentos: um décimo, dez por cento. Há um atalho para isso. Dois terços do salário ficam disponíveis, e quinze por cento de dois terços dão o mesmo um décimo. É uma parte de uma parte, e as frações se multiplicam. Por isso, antes de toda conta, vem a pergunta: por cento de quê?
+
+[curious] Agora o orçamento de um evento: oitocentos reais. Um quarto vai para a reserva, e a equipe de criação recebe trinta por cento do que resta depois dessa reserva. Antes de identificar a base de cada parte, um palpite: a criação fica com trinta por cento do orçamento inteiro?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Debinha achou o notebook para a faculdade numa promoção dupla: vinte e cinco por cento de desconto e, no caixa, mais vinte por cento sobre o preço já reduzido. A etiqueta original é de dois mil reais. Vinte e cinco mais vinte, quarenta e cinco por cento de desconto! Espera aí, Zappy. Vale somar as porcentagens?
+
+[confident, clear, unhurried voice] Não vale, porque o segundo desconto não usa a mesma base. Vinte e cinco por cento de dois mil são quinhentos, e o notebook vai a mil e quinhentos. O desconto do caixa é calculado sobre esses mil e quinhentos: vinte por cento são trezentos, e o preço final fica em mil e duzentos. Ela economizou oitocentos de dois mil, quarenta por cento, e não quarenta e cinco. Outro jeito de ver é olhar o que fica, e não o que sai. Um desconto de vinte e cinco por cento deixa setenta e cinco por cento do preço, e um de vinte deixa oitenta. Setenta e cinco por cento de oitenta por cento dão sessenta por cento: ela paga sessenta e economiza quarenta. Os fatores do que fica se multiplicam; as porcentagens do que sai não se somam.
+
+[curious] Agora um equipamento de setecentos e cinquenta reais com dois descontos seguidos: vinte por cento e, depois, dez por cento sobre a etiqueta já reduzida, sem outros custos. Antes de aplicar as reduções em sequência, um palpite: o desconto total chega a trinta por cento?

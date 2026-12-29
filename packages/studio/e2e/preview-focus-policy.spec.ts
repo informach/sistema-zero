@@ -17,7 +17,7 @@ for (const shell of [false, true]) {
     if (shell) await createProject(page)
     else {
       await page.goto('/')
-      await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+      await page.getByRole('button', { name: 'Novo projeto' }).first().click()
       await page.getByRole('button', { name: 'Criar e abrir' }).click()
       await expect(page).toHaveURL(/\/editor\//)
       await page.getByRole('tab', { name: /^Mensagens do jogo/ }).click()

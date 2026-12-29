@@ -35,8 +35,8 @@ interface InflightEntry {
  * processo (`next start`/`next dev`), então o `globalThis` é o ponto de
  * encontro.
  */
-const INFLIGHT_KEY = Symbol.for('@sistemazero/community:refresh-inflight')
-const OPERATION_LOCKS_KEY = Symbol.for('@sistemazero/community:refresh-operation-locks')
+const INFLIGHT_KEY = Symbol.for('@sistemazero/familia:refresh-inflight')
+const OPERATION_LOCKS_KEY = Symbol.for('@sistemazero/familia:refresh-operation-locks')
 
 function inflightMap(): Map<string, InflightEntry> {
   const store = globalThis as Record<symbol, unknown>

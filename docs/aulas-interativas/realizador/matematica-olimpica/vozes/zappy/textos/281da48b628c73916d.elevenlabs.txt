@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um caminhão leva até 12 toneladas. Há cargas de 7, 6, 4 e 3 toneladas, que não se dividem. Qual é a maior carga possível numa viagem, em toneladas?

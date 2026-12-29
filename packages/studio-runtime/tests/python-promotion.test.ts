@@ -4,9 +4,15 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+  PYTHON_MULTIPLAYER_PYGAME_FEATURE,
+  PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE,
+  PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_SCENE_MODULE_PATHS,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
@@ -24,6 +30,8 @@ import {
   studioAuthoringChoices,
 } from '../../studio/src/core/authoringOptions'
 import { PYGAME_GAME_EXAMPLES } from '../../studio/src/examples/python/pygameGames'
+import { pythonReleaseOpensMultiplayer } from '../../studio/src/official-extensions/multiplayer/editorHost/labPython'
+import { PYTHON_MULTIPLAYER_CODECS } from '../../studio/src/python/extensions/multiplayer/catalog'
 import { PGZERO_MODULE_FILES } from '../../studio/src/runtime/python/pgzero/contract'
 import {
   PYGAME_CE_WHEEL,
@@ -308,6 +316,250 @@ test('a product promotion exposes Pygame-ce, the two Raylib extensions and their
   const blocks = plan.configuration.members.releases[0]!.blockIds
   expect(blocks.some((id) => id.startsWith('sz_py_rl2d_'))).toBe(true)
   expect(blocks.some((id) => id.startsWith('sz_py_rl3d_'))).toBe(true)
+  expect(plan.input.release).not.toHaveProperty('multiplayer')
+  expect(blocks.some((id) => multiplayerBlockIds.has(id))).toBe(false)
+})
+
+const multiplayerBlockIds = new Set(PYTHON_MULTIPLAYER_CODECS.map(({ id }) => id))
+
+test('a release that asks for Multiplayer declares it and approves exactly its blocks', async () => {
+  const features = ['turtle-compound-shapes', PYTHON_MULTIPLAYER_TURTLE_FEATURE] as const
+  const f = await fixture('staging', features)
+  const without = await preparePythonPromotion(f.input)
+  const input = { ...f.input, release: { ...f.input.release, multiplayer: true } }
+  const plan = await preparePythonPromotion(input)
+  expect(plan.deployment.release.manifest.extensions).toEqual([
+    ...without.deployment.release.manifest.extensions,
+    { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
+  ])
+  // O mesmo SDK: só o manifesto (e por isso a identidade) muda.
+  expect(plan.deployment.distribution).toEqual(without.deployment.distribution)
+  expect(plan.deployment.release.manifestSha256).not.toBe(without.deployment.release.manifestSha256)
+  const before = without.configuration.members.releases[0]!
+  const after = plan.configuration.members.releases[0]!
+  expect(after.blockIds.filter((id) => !before.blockIds.includes(id))).toEqual(
+    [...multiplayerBlockIds].sort(),
+  )
+  expect(before.blockIds.filter((id) => !after.blockIds.includes(id))).toEqual([])
+  expect(after.runtime.manifestSha256).toBe(plan.deployment.release.manifestSha256)
+  expect(
+    pythonReleaseOpensMultiplayer(
+      plan.configuration.members.catalog,
+      after.runtime,
+      'python-turtle',
+    ),
+  ).toBe(true)
+  expect(
+    pythonReleaseOpensMultiplayer(
+      without.configuration.members.catalog,
+      before.runtime,
+      'python-turtle',
+    ),
+  ).toBe(false)
+  // O recurso do Turtle não abre o Pygame Zero: a distribuição não traz a execução protegida dele.
+  expect(
+    pythonReleaseOpensMultiplayer(
+      plan.configuration.members.catalog,
+      after.runtime,
+      'python-pgzero',
+    ),
+  ).toBe(false)
+  expect(await verifyPythonPromotionPlan(plan, plan.planSha256)).toEqual(plan)
+})
+
+test('Pygame Zero opens in the match only when the reviewed entry asks and the bytes carry it', async () => {
+  const features = [
+    'turtle-compound-shapes',
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+    PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+  ] as const
+  const f = await fixture('staging', features)
+  const plan = await preparePythonPromotion({
+    ...f.input,
+    release: { ...f.input.release, multiplayer: true, multiplayerPgzero: true },
+  })
+  const runtime = plan.configuration.members.releases[0]!.runtime
+  for (const engine of ['python-turtle', 'python-pgzero'] as const)
+    expect(pythonReleaseOpensMultiplayer(plan.configuration.members.catalog, runtime, engine)).toBe(
+      true,
+    )
+  // O pedido do motor não entra na identidade da release: o manifesto é o mesmo do Multiplayer.
+  expect(plan.deployment.release.releaseId).toBe(f.input.release.releaseId)
+  expect(plan.input.release).toMatchObject({
+    releaseId: f.input.release.releaseId,
+    multiplayer: true,
+    multiplayerPgzero: true,
+  })
+  expect(await verifyPythonPromotionPlan(plan, plan.planSha256)).toEqual(plan)
+  // Bytes com o Pygame Zero, entrada que não pediu: recusado.
+  await expect(
+    preparePythonPromotion({ ...f.input, release: { ...f.input.release, multiplayer: true } }),
+  ).rejects.toThrow('a entrada revisada não pede (multiplayerPgzero)')
+  // Entrada que pede, bytes sem a execução protegida dele: recusado.
+  const turtleOnly = await fixture('staging', [
+    'turtle-compound-shapes',
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+  ])
+  await expect(
+    preparePythonPromotion({
+      ...turtleOnly.input,
+      release: { ...turtleOnly.input.release, multiplayer: true, multiplayerPgzero: true },
+    }),
+  ).rejects.toThrow(
+    `A distribuição não contém o recurso Python do Multiplayer do Pygame Zero (${PYTHON_MULTIPLAYER_PGZERO_FEATURE}).`,
+  )
+  // O Pygame Zero nunca abre sem o Multiplayer; sem o Multiplayer o recurso não abre nada.
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, multiplayerPgzero: true },
+    }),
+  ).rejects.toThrow()
+  const quiet = await preparePythonPromotion(f.input)
+  expect(
+    pythonReleaseOpensMultiplayer(
+      quiet.configuration.members.catalog,
+      quiet.configuration.members.releases[0]!.runtime,
+      'python-pgzero',
+    ),
+  ).toBe(false)
+})
+
+test('pygame-ce opens in the match only over bytes that carry its protected Sprite', async () => {
+  const f = await fixture('staging', [
+    'turtle-compound-shapes',
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+    PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+  ])
+  // O pedido do pygame-ce é recusado sem a marca (nenhum byte pode trazê-la ainda).
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: {
+        ...f.input.release,
+        multiplayer: true,
+        multiplayerPgzero: true,
+        multiplayerPygame: true,
+      },
+    }),
+  ).rejects.toThrow(
+    'A distribuição não contém o recurso Python do Multiplayer do pygame-ce (python-multiplayer-pygame-v1).',
+  )
+  // E nunca sem o Multiplayer.
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, multiplayerPygame: true },
+    }),
+  ).rejects.toThrow()
+  // A release do Multiplayer com o Pygame Zero continua igual, e não abre o pygame-ce.
+  const plan = await preparePythonPromotion({
+    ...f.input,
+    release: { ...f.input.release, multiplayer: true, multiplayerPgzero: true },
+  })
+  expect(
+    pythonReleaseOpensMultiplayer(
+      plan.configuration.members.catalog,
+      plan.configuration.members.releases[0]!.runtime,
+      'python-pygame',
+    ),
+  ).toBe(false)
+})
+
+test('Raylib 2D and Raylib 3D open in the match only over bytes that carry their own mark', async () => {
+  const base = [
+    'turtle-compound-shapes',
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+    PYTHON_MULTIPLAYER_PGZERO_FEATURE,
+    PYTHON_MULTIPLAYER_PYGAME_FEATURE,
+  ] as const
+  const asked = { multiplayer: true, multiplayerPgzero: true, multiplayerPygame: true } as const
+  const f = await fixture('staging', [...base])
+  // Pedir o Raylib sobre bytes sem a execução protegida dele é recusado, uma extensão por vez.
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, ...asked, multiplayerRaylib2d: true },
+    }),
+  ).rejects.toThrow(
+    'A distribuição não contém o recurso Python do Multiplayer do Raylib 2D (python-multiplayer-raylib2d-v1).',
+  )
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, ...asked, multiplayerRaylib3d: true },
+    }),
+  ).rejects.toThrow(
+    'A distribuição não contém o recurso Python do Multiplayer do Raylib 3D (python-multiplayer-raylib3d-v1).',
+  )
+  // Nunca sem o Multiplayer.
+  await expect(
+    preparePythonPromotion({
+      ...f.input,
+      release: { ...f.input.release, multiplayerRaylib2d: true },
+    }),
+  ).rejects.toThrow()
+  // Bytes com o Raylib 2D sob uma entrada que não pede: o motor abriria sem a revisão.
+  const raylib2d = await fixture('staging', [...base, PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE])
+  await expect(
+    preparePythonPromotion({ ...raylib2d.input, release: { ...raylib2d.input.release, ...asked } }),
+  ).rejects.toThrow(
+    'A distribuição abriria o Raylib 2D na partida, mas a entrada revisada não pede (multiplayerRaylib2d).',
+  )
+  // A marca de uma extensão não vale pela outra.
+  await expect(
+    preparePythonPromotion({
+      ...raylib2d.input,
+      release: {
+        ...raylib2d.input.release,
+        ...asked,
+        multiplayerRaylib2d: true,
+        multiplayerRaylib3d: true,
+      },
+    }),
+  ).rejects.toThrow('(python-multiplayer-raylib3d-v1)')
+  // Com as duas marcas nos bytes e os dois pedidos, a promoção segue.
+  const both = await fixture('staging', [
+    ...base,
+    PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE,
+    PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE,
+  ])
+  await expect(
+    preparePythonPromotion({
+      ...both.input,
+      release: {
+        ...both.input.release,
+        ...asked,
+        multiplayerRaylib2d: true,
+        multiplayerRaylib3d: true,
+      },
+    }),
+  ).resolves.toBeDefined()
+})
+
+test('Multiplayer is refused on bytes without the Python bridge and in the private compiler', async () => {
+  const f = await fixture()
+  await expect(
+    preparePythonPromotion({ ...f.input, release: { ...f.input.release, multiplayer: true } }),
+  ).rejects.toThrow(
+    `A distribuição não contém o recurso Python do Multiplayer (${PYTHON_MULTIPLAYER_TURTLE_FEATURE}).`,
+  )
+  const compiler = await fixture('staging', [
+    ...analysisFeatures,
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+  ])
+  await expect(
+    preparePythonPromotion({
+      ...compiler.input,
+      purpose: 'source-analysis',
+      release: {
+        profileId: 'python-objective-compiler',
+        releaseId: '2026-12-22-1',
+        capabilities: ['execute'],
+        multiplayer: true,
+      },
+    }),
+  ).rejects.toThrow('O compilador privado não declara o Multiplayer.')
 })
 
 test.each([
@@ -582,6 +834,66 @@ test.each([
   const old = await preparePythonPromotion({ ...f.input, baseline: next.configuration })
   expect(old.configuration).toEqual(next.configuration)
   expect(await verifyPythonPromotionPlan(next, next.planSha256)).toEqual(next)
+})
+
+test('the pinned staging baseline promotes to the reviewed Multiplayer release, keeping history', async () => {
+  const root = resolve(import.meta.dir, '../../..')
+  const baseline = JSON.parse(
+    await readFile(join(root, 'scripts/release/objectives-python-baselines/staging.json'), 'utf8'),
+  )
+  const entry = JSON.parse(
+    await readFile(join(root, 'scripts/release/objectives-python-releases.json'), 'utf8'),
+  ).staging
+  const previous = baseline.worker.deployments.find(
+    (item: { status: string; deployment: { release: { profileId: string } } }) =>
+      item.status === 'active' && item.deployment.release.profileId === 'python-browser',
+  )
+  // A nova distribuição acrescenta as duas pontes do Raylib às já publicadas.
+  // O pedido vem da entrada revisada, independentemente das marcas dos bytes.
+  const features = new Set<StudioPythonRuntimeFeature>(previous.deployment.distribution.features)
+  features.add(PYTHON_MULTIPLAYER_RAYLIB2D_FEATURE)
+  features.add(PYTHON_MULTIPLAYER_RAYLIB3D_FEATURE)
+  const f = await fixture('staging', [...features])
+  const { beforePolicySha256, schoolOrigin, ...requested } = entry
+  expect(schoolOrigin).toBe('https://escola-staging.up.railway.app')
+  const descriptor = JSON.parse(
+    await readFile(join(root, 'scripts/release/objectives-python-staging.json'), 'utf8'),
+  )
+  expect(beforePolicySha256).toBe(descriptor.beforePolicySha256)
+  const plan = await preparePythonPromotion({
+    ...f.input,
+    target: {
+      ...f.input.target,
+      runtimeOrigin: baseline.previewOrigin,
+      parentOrigins: [...baseline.worker.parentOrigins, schoolOrigin],
+    },
+    release: {
+      profileId: 'python-browser',
+      ...requested,
+      capabilities: previous.deployment.release.manifest.capabilities,
+    },
+    baseline,
+  })
+  const { worker, members, hosts } = plan.configuration
+  expect(worker.parentOrigins).toEqual([...baseline.worker.parentOrigins, schoolOrigin])
+  expect(worker.deployments).toHaveLength(baseline.worker.deployments.length + 1)
+  expect(worker.deployments.filter(({ status }) => status === 'active')).toEqual([
+    { status: 'active', deployment: plan.deployment },
+  ])
+  // Só a ativa anterior se aposenta; o resto do histórico fica com os mesmos bytes.
+  for (const [index, original] of baseline.worker.deployments.entries())
+    expect(worker.deployments[index]).toEqual(
+      original === previous ? { ...original, status: 'retired' } : original,
+    )
+  expect(plan.deployment.release.releaseId).toBe(entry.releaseId)
+  expect(plan.deployment.release.manifest.extensions).toContainEqual({
+    id: 'multiplayer',
+    versions: [MULTIPLAYER_AUTHORING_VERSION],
+  })
+  expect(members.catalog.releases).toHaveLength(baseline.members.catalog.releases.length + 1)
+  expect(hosts.slice(0, baseline.hosts.length)).toEqual(baseline.hosts)
+  expect(hosts.at(-1)?.origin).toBe(baseline.previewOrigin)
+  expect(plan.configuration.frameOrigins).toEqual(baseline.frameOrigins)
 })
 
 test('production reuses immutable release bytes with its own origins and catalog', async () => {

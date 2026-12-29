@@ -1,0 +1,174 @@
+{
+  "biblioteca": "computacao-arquiteto-intermediario",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-arquiteto-intermediario-porta",
+      "titulo": "A porta do estúdio",
+      "bncc": ["EF09CO03"],
+      "rodadas": [
+        "O cartão não abre sozinho",
+        "Programe as transições",
+        "O cartão passou duas vezes"
+      ],
+      "evidencias": [
+        "Distingue o estado da porta do evento recebido.",
+        "Liga eventos aos três pares de estados e executa o programa.",
+        "Testa eventos repetidos e rejeita transições indevidas."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-arquiteto-intermediario-recepcao",
+      "titulo": "Recepção programada",
+      "bncc": ["EF69CO02", "EF69CO03"],
+      "rodadas": ["Do ingresso à decisão", "A fila precisa terminar", "Exceção no contrato"],
+      "evidencias": [
+        "Ordena leitura, teste e registro.",
+        "Usa repetição com seleção e condição de parada.",
+        "Explicita e implementa o critério, testa a exceção e entrega o contrato."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-arquiteto-intermediario-fila",
+      "titulo": "A fila do festival",
+      "bncc": ["EF08CO03"],
+      "rodadas": ["Busca sequencial", "Ordene a fila", "Ache em poucas aberturas"],
+      "evidencias": [
+        "Implementa a busca sequencial com parada na igualdade.",
+        "Ordena por inserção e conta os deslocamentos.",
+        "Aplica a busca binária em uma lista ordenada e prevê o pior caso."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-arquiteto-intermediario-servidor",
+      "titulo": "Da sala ao servidor",
+      "bncc": ["EF08CO06", "EF69CO10"],
+      "rodadas": ["Caminho do ingresso", "Uma ligação caiu", "O nome sem endereço"],
+      "evidencias": [
+        "Traça um pedido entre redes e identifica a função do provedor.",
+        "Seleciona uma rota alternativa de ida e volta.",
+        "Explica o que o DNS faz e o que continua funcionando sem ele."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-arquiteto-intermediario-pacotes",
+      "titulo": "Cartaz em viagem",
+      "bncc": ["EF69CO07"],
+      "rodadas": [
+        "Do desenho aos pacotes",
+        "Um pedaço ficou pelo caminho",
+        "A ordem de chegada mudou"
+      ],
+      "evidencias": [
+        "Fragmenta a imagem e identifica a posição de cada pacote.",
+        "Detecta uma perda e encaminha a parte ausente por outra rota.",
+        "Reconstrói a imagem sem confundir ordem de chegada e posição."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-arquiteto-intermediario-arquivo",
+      "titulo": "Arquivo do evento",
+      "bncc": ["EF69CO08"],
+      "rodadas": [
+        "Uma versão reconhecível",
+        "Uma cópia para a cabine",
+        "Recupere a versão aprovada"
+      ],
+      "evidencias": [
+        "Nomeia uma versão e preserva os metadados de autoria.",
+        "Compacta e transfere uma cópia sem descartar o original.",
+        "Restaura e verifica versão, autoria e conteúdo."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-arquiteto-intermediario-protecao",
+      "titulo": "Dados protegidos",
+      "bncc": ["EF09CO05"],
+      "rodadas": ["Recado cifrado", "Sem a chave", "Quem ainda pode ler?"],
+      "evidencias": [
+        "Cifra uma palavra com uma chave de deslocamento.",
+        "Decifra por tentativa e explica por que poucas chaves tornam a cifra fraca.",
+        "Combina proteção da cópia, do caminho e do acesso."
+      ]
+    },
+    {
+      "numero": 8,
+      "atividade": "computacao-arquiteto-intermediario-sala",
+      "titulo": "Uma sala mais segura",
+      "bncc": ["EF08CO09", "EF08CO10"],
+      "rodadas": ["Leia antes de aceitar", "Proponha uma regra", "Uma objeção legítima"],
+      "evidencias": [
+        "Encontra nos termos as cláusulas que pedem mais do que o app precisa.",
+        "Define permissões mínimas e defende uma regra.",
+        "Revê uma permissão diante de uma objeção e explica a mudança."
+      ]
+    },
+    {
+      "numero": 9,
+      "atividade": "computacao-arquiteto-intermediario-manchete",
+      "titulo": "Uma manchete em três meios",
+      "bncc": ["EF09CO10"],
+      "rodadas": ["De onde veio a chamada?", "O gráfico mede o quê?", "Corrija a manchete"],
+      "evidencias": [
+        "Identifica autoria e intenção em uma peça audiovisual.",
+        "Cruza informação textual e gráfica e separa inscrições de presenças.",
+        "Confronta a chamada com a fonte mais relevante e justifica a correção."
+      ]
+    },
+    {
+      "numero": 10,
+      "atividade": "computacao-arquiteto-intermediario-campanha",
+      "titulo": "A imagem da campanha",
+      "bncc": ["EF09CO09", "EF08CO07"],
+      "rodadas": ["Crie o cartaz", "Quem fez a arte?", "Uma notícia corre"],
+      "evidencias": [
+        "Compõe uma peça e substitui uma imagem sem autorização.",
+        "Documenta autoria e limites de uso no próprio material.",
+        "Confere a fonte e calcula como um boato cresce a cada repasse."
+      ]
+    },
+    {
+      "numero": 11,
+      "atividade": "computacao-arquiteto-intermediario-feed",
+      "titulo": "Como o post chega ao feed",
+      "bncc": ["EF08CO07"],
+      "rodadas": ["Quem aparece primeiro?", "Mude a conta do feed", "A correção precisa chegar"],
+      "evidencias": [
+        "Calcula os pontos de três posts e prevê a ordem do feed: boato, foto e aviso.",
+        "Descobre que descontar pontos pela idade tira o boato do topo e prevê a foto em primeiro.",
+        "Calcula que a correção chega às mesmas 24 pessoas e escreve o que é verdade e onde conferir."
+      ]
+    },
+    {
+      "numero": 12,
+      "atividade": "computacao-arquiteto-intermediario-conta",
+      "titulo": "Conta tomada",
+      "bncc": ["EF08CO10"],
+      "rodadas": ["Descobriram a senha", "Quanto a senha aguenta?", "O que ficou no computador?"],
+      "evidencias": [
+        "Reconhece que o código no celular barra quem só tem a senha e não passa o código a ninguém.",
+        "Testa senhas de 4, 5 e 6 algarismos, percebe que o tempo fica 10 vezes maior e escolhe a senha sorteada.",
+        "Fecha a conta, apaga a foto e a senha salva e deixa o que é do computador."
+      ]
+    },
+    {
+      "numero": 13,
+      "atividade": "computacao-arquiteto-intermediario-portaria",
+      "titulo": "O programa da portaria",
+      "bncc": ["EF69CO02", "EF69CO03"],
+      "rodadas": ["Conte quem entrou", "Preveja outras filas", "Três números no painel"],
+      "evidencias": [
+        "Ordena cinco blocos com uma decisão dentro da repetição e obtém 2 com as fichas 17, 42 e 57.",
+        "Prevê 3 para a fila com três fichas válidas e 0 para a fila vazia.",
+        "Descobre que o bloco “Mostre” estava dentro da repetição e o leva para depois dela."
+      ]
+    }
+  ]
+}

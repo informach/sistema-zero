@@ -1,8 +1,14 @@
 ---
+import { funnelLinkWithAttribution } from '../lib/lead-attribution'
+import { commercialEnabled } from '../server/commercial'
 // `/como-funciona/` saiu em 20/10/2026: as páginas de oferta já explicam como a plataforma funciona,
 // e a bio leva aos quizzes. Os links antigos (documentos, mensagens, favoritos) chegam à seção de
 // experiência da página de 9 a 17 com a mesma query (atribuição e cupom).
 export const prerender = false
 
+if (commercialEnabled()) {
+  Astro.response.headers.set('cache-control', 'no-store')
+  return Astro.redirect(funnelLinkWithAttribution('/#como', Astro.url), 302)
+}
 return Astro.redirect(`/kids/comunidade-dos-criadores/oferta${Astro.url.search}#experiencia`, 301)
 ---

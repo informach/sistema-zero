@@ -1,0 +1,1 @@
+[engaging, conversational voice] Num quadrado de lado 10 cm, trace dois quartos de círculo de raio 10, com centro em cantos opostos. Eles se cruzam e formam uma folha. Com pi é igual a 3,14, qual é a área da folha? Explique.

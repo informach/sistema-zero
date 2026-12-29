@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa começa com n é igual a 3 e repete 4 vezes: dobra n e tira 1. Quanto vale n no fim?

@@ -2,7 +2,7 @@ import type { WebContainer, WebContainerProcess } from '@webcontainer/api'
 import type { JSX } from 'react'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import type { ExtraFile } from '#core'
-import { Button } from '#ui'
+import { Abrindo, Button } from '#ui'
 import { javaScriptProject } from '../../core/editableProject'
 import '@xterm/xterm/css/xterm.css'
 import type { FitAddon } from '@xterm/addon-fit'
@@ -30,7 +30,7 @@ import {
 
 // 'unavailable' = página não cross-origin isolada (sem COOP/COEP): o terminal
 // real NUNCA vai bootar aqui, então mostramos um estado amigável SEM o botão
-// "Tentar novamente" (recarregar a página é o único remédio, não rechamar o
+// "Tentar de novo" (recarregar a página é o único remédio, não rechamar o
 // load). 'error' continua oferecendo retry — cobre falhas transitórias de boot.
 type Status = 'idle' | 'loading' | 'ready' | 'error' | 'busy' | 'unavailable'
 const TERMINAL_SYNC_DELAY_MS = 150
@@ -190,7 +190,7 @@ export function Terminal(): JSX.Element {
           // (outra instância é dona do FS singleton) e nunca publicar o sinal —
           // sem o timeout o terminal ficava preso para sempre "Carregando…". Ao
           // expirar (resolve `false`), espelhamos a UI de ocupado do terminal
-          // clássico em vez de girar para sempre; o botão "Tentar novamente"
+          // clássico em vez de girar para sempre; o botão "Tentar de novo"
           // rechama handleLoad quando a posse for liberada.
           const mounted = await waitForProFsMounted(projectId, undefined, projectStore)
           if (loadSeqRef.current !== loadId) {
@@ -446,7 +446,7 @@ export function Terminal(): JSX.Element {
 
       {status === 'loading' && (
         <TerminalOverlay>
-          <p className="text-sz-fg-soft">Carregando WebContainers...</p>
+          <Abrindo>Abrindo o terminal…</Abrindo>
         </TerminalOverlay>
       )}
 
@@ -460,14 +460,14 @@ export function Terminal(): JSX.Element {
             instância (ou troque o projeto dela) e tente de novo.
           </p>
           <Button variant="ghost" size="sm" onClick={handleLoad}>
-            Tentar novamente
+            Tentar de novo
           </Button>
         </TerminalOverlay>
       )}
 
       {status === 'unavailable' && (
         // Página não cross-origin isolada (sem COOP/COEP): o terminal real não
-        // boota aqui. SEM "Tentar novamente" — recarregar a página é o único
+        // boota aqui. SEM "Tentar de novo" — recarregar a página é o único
         // remédio, então não oferecemos um retry inútil que sempre cairia aqui.
         <TerminalOverlay>
           <p className="max-w-md text-sz-fg-soft">
@@ -489,7 +489,7 @@ export function Terminal(): JSX.Element {
             COOP/COEP com <code>credentialless</code>.
           </p>
           <Button variant="ghost" size="sm" onClick={handleLoad}>
-            Tentar novamente
+            Tentar de novo
           </Button>
         </TerminalOverlay>
       )}

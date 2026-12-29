@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a06",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a06",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a06",
+          "personagem": "Dedé",
+          "falaPrincipal": "Cada parcela é baratinha, dá para comprar fácil.",
+          "falaPersonagem": "Cada parcela é baratinha, dá para comprar fácil.",
+          "ancoraAntes": "A loja oferecia parcelas pequenas, e o Dedé gostou da ideia.",
+          "ancoraDepois": "Uma parcela é só um pedaço de um compromisso.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

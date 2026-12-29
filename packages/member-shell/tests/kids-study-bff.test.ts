@@ -1,4 +1,8 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import {
+  LearnerProfileDetailsReceiptSchema,
+  LearnerProfileDetailsSchema,
+} from '@sistemazero/core/family-identity'
 import { SignJWT } from 'jose'
 
 mock.module('server-only', () => ({}))
@@ -32,7 +36,9 @@ const profileId = '22222222-2222-4222-8222-222222222222'
 const parentSession = '33333333-3333-4333-8333-333333333333'
 const deviceId = '44444444-4444-4444-8444-444444444444'
 const grantId = '55555555-5555-4555-8555-555555555555'
+const studentSession = '77777777-7777-4777-8777-777777777777'
 let valid = true
+let requiresPin = false
 let logoutFails = false
 let validationUnavailable = false
 let gatewayRejectsSignature = false
@@ -65,7 +71,9 @@ async function token(
   if (env.JWT_AUDIENCE) jwt = jwt.setAudience(env.JWT_AUDIENCE)
   return jwt.sign(new TextEncoder().encode(env.JWT_HS256_SECRET))
 }
-async function parent() {
+// A claim adulta antiga do Kids (`kids.parent`) saiu no corte da área dos pais (camada 3): só
+// aparece aqui para provar que não vale mais como sessão no Kids.
+async function legacyParent() {
   jar.set(
     shell.cookies.accessCookie,
     await token({
@@ -77,6 +85,32 @@ async function parent() {
   jar.set(shell.cookies.refreshCookie, crypto.randomUUID())
   requestHeaders.set('x-sz-session', parentSession)
 }
+async function student() {
+  jar.set(
+    shell.cookies.accessCookie,
+    await token({ kind: 'student', sessionId: studentSession, deviceId, grantId }, true),
+  )
+  jar.set(shell.cookies.refreshCookie, crypto.randomUUID())
+  requestHeaders.set('x-sz-session', studentSession)
+}
+
+describe('sessão do crachá da escola (E5)', () => {
+  test('não vira sessão nos apps: nem no Kids nem no Família', async () => {
+    const access = await token(
+      {
+        kind: 'school',
+        sessionId: parentSession,
+        deviceId,
+        institutionId: grantId,
+        badgeId: '66666666-6666-4666-8666-666666666666',
+      },
+      false,
+      { email: undefined, firstName: undefined, lastName: undefined },
+    )
+    expect((await shell.session.verifyAccessTokenLocally(access)).ok).toBe(false)
+    expect((await adultShell.session.verifyAccessTokenLocally(access)).ok).toBe(false)
+  })
+})
 
 describe('isolamento da identidade adulta', () => {
   test('conta ativa entra sem perfil e sem consultar autorização familiar', async () => {
@@ -153,6 +187,7 @@ beforeEach(() => {
   jar.clear()
   requestHeaders = new Headers({ 'content-type': 'application/json' })
   valid = true
+  requiresPin = false
   logoutFails = false
   validationUnavailable = false
   gatewayRejectsSignature = false
@@ -208,12 +243,19 @@ beforeEach(() => {
               id: profileId,
               name: 'Ana',
               available: true,
+              pinRequired: requiresPin,
               expiresAt: '2099-01-01',
               revoked: false,
             },
           ],
         })
       if (path === '/members/internal/device-avatars') return Response.json({ photos: {} })
+      if (
+        path === '/auth/kids/enter' &&
+        requiresPin &&
+        JSON.parse(String(init?.body)).pin !== '0404'
+      )
+        return Response.json({ error: { code: 'STUDY_PIN_INVALID' } }, { status: 403 })
       if (path === '/auth/kids/enter')
         return Response.json({
           tokens: {
@@ -244,10 +286,22 @@ afterEach(() => {
 })
 
 describe('BFF Kids: autorização e entrega do aparelho', () => {
-  test('não aceita sessão legada e consulta revogação mesmo com JWT válido', async () => {
+  test('preparar a entrada da criança não encerra sessão: só prepara o aparelho', async () => {
+    await legacyParent()
+    const previous = jar.get(shell.cookies.accessCookie)
+    const response = await shell.routes.studyPrepare.POST()
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true })
+    expect(calls).not.toContain('/auth/logout')
+    expect(jar.get(shell.cookies.accessCookie)).toBe(previous)
+    expect(await shell.study.getDeviceToken()).toHaveLength(43)
+  })
+  test('não aceita sessão legada nem a claim antiga do responsável e consulta revogação mesmo com JWT válido', async () => {
     expect((await shell.session.verifyAccessToken(await token())).ok).toBe(false)
-    await parent()
-    expect(await shell.session.getSession()).toMatchObject({ kids: { kind: 'parent' } })
+    await legacyParent()
+    expect(await shell.session.getSession()).toBeNull()
+    await student()
+    expect(await shell.session.getSession()).toMatchObject({ kids: { kind: 'student' } })
     valid = false
     expect(await shell.session.getSession()).toBeNull()
   })
@@ -263,9 +317,30 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(cookieWrites.filter((name) => name.endsWith('_device'))).toHaveLength(2)
     expect(jar.has(shell.cookies.accessCookie)).toBe(false)
   })
-  test('só entrega a sessão infantil depois de revogar a sessão adulta', async () => {
-    await parent()
+  test('PIN inválido não encerra a sessão infantil anterior e somente o acerto troca os cookies', async () => {
     await shell.routes.studyPrepare.POST()
+    await student()
+    const previous = jar.get(shell.cookies.accessCookie)
+    requiresPin = true
+    expect((await shell.routes.studyEnter.POST(request('enter', { profileId }))).status).toBe(403)
+    expect(calls).not.toContain('/auth/kids/enter')
+    expect(
+      (await shell.routes.studyEnter.POST(request('enter', { profileId, pin: '12345' }))).status,
+    ).toBe(400)
+    expect(
+      (await shell.routes.studyEnter.POST(request('enter', { profileId, pin: '1111' }))).status,
+    ).toBe(403)
+    expect(calls).not.toContain('/auth/logout')
+    expect(jar.get(shell.cookies.accessCookie)).toBe(previous)
+    expect(
+      (await shell.routes.studyEnter.POST(request('enter', { profileId, pin: '0404' }))).status,
+    ).toBe(200)
+    expect(jar.get(shell.cookies.accessCookie)).toBe('new-access')
+  })
+  test('só entrega a sessão infantil depois de revogar a sessão adulta', async () => {
+    await shell.routes.studyPrepare.POST()
+    // Outra sessão (de um perfil) pode existir entre a preparação e a seleção do perfil.
+    await student()
     const result = await shell.routes.studyEnter.POST(request('enter', { profileId }))
     expect(result.status).toBe(200)
     expect(calls.indexOf('/auth/logout')).toBeLessThan(calls.indexOf('/auth/kids/enter'))
@@ -273,7 +348,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(await shell.study.getDeviceToken()).toHaveLength(43)
   })
   test('consulta de sessão distingue indisponibilidade de encerramento confirmado', async () => {
-    await parent()
+    await student()
     validationUnavailable = true
     expect((await shell.routes.studySession.GET()).status).toBe(503)
     calls.length = 0
@@ -283,7 +358,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     const upload = await shell.media.requireUploadSession(
       new Request('http://kids.test/api/members/avatar/snapshot', {
         method: 'POST',
-        headers: { 'sec-fetch-site': 'same-origin', 'x-sz-session': parentSession },
+        headers: { 'sec-fetch-site': 'same-origin', 'x-sz-session': studentSession },
       }),
     )
     expect(upload instanceof Response && upload.status).toBe(503)
@@ -299,9 +374,9 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(revoked.status).toBe(200)
     expect(await revoked.json()).toEqual({ sessionId: null })
   })
-  test('falha ao encerrar adulto impede emissão e mantém os cookies antigos', async () => {
-    await parent()
+  test('falha ao encerrar a sessão anterior impede emissão e mantém os cookies antigos', async () => {
     await shell.routes.studyPrepare.POST()
+    await student()
     logoutFails = true
     const old = jar.get(shell.cookies.accessCookie)
     const result = await shell.routes.studyEnter.POST(request('enter', { profileId }))
@@ -310,7 +385,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(jar.get(shell.cookies.accessCookie)).toBe(old)
   })
   test('página antiga não grava depois de troca, inclusive upload local', async () => {
-    await parent()
+    await student()
     requestHeaders.set('x-sz-session', 'old-session')
     const result = await shell.gateway.gatewayFetch('/auth/profiles', {
       method: 'POST',
@@ -344,9 +419,9 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(calls).not.toContain('/auth/kids/grants/list')
   })
   test('conferência da sessão vai assinada como member-shell, sem o IP da criança', async () => {
-    await parent()
+    await student()
     requestHeaders.set('x-forwarded-for', '203.0.113.50')
-    expect(await shell.session.getSession()).toMatchObject({ kids: { kind: 'parent' } })
+    expect(await shell.session.getSession()).toMatchObject({ kids: { kind: 'student' } })
     const validate = sent.get('/auth/kids/session/validate')
     expect(validate?.headers.get('x-consumer-id')).toBe('member-shell')
     expect(validate?.headers.get('x-signature')).toMatch(/^t=\d+,v1=[0-9a-f]+$/)
@@ -385,7 +460,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(own.status).toBe(200)
     expect(JSON.parse(sent.get('/auth/kids/disconnect')?.body ?? '{}').profileId).toBe(profileId)
   })
-  test('esquecer o navegador inteiro exige responsável e não encerra a sessão adulta', async () => {
+  test('esquecer o navegador inteiro exige o responsável: nem a criança nem a claim antiga esquecem', async () => {
     const sessionId = crypto.randomUUID()
     jar.set(
       shell.cookies.accessCookie,
@@ -399,14 +474,11 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(calls).not.toContain('/auth/kids/forget')
     expect(await shell.study.getDeviceToken()).toHaveLength(43)
 
-    await parent()
-    const access = jar.get(shell.cookies.accessCookie)
-    const result = await shell.routes.studyForget.POST(request('forget', { confirm: true }))
-    expect(result.status).toBe(200)
-    expect(sent.get('/auth/kids/forget')?.headers.get('authorization')).toBe(`Bearer ${access}`)
-    expect(await shell.study.getDeviceToken()).toBeNull()
-    expect(calls).not.toContain('/auth/logout')
-    expect(jar.get(shell.cookies.accessCookie)).toBe(access)
+    await legacyParent()
+    const legacy = await shell.routes.studyForget.POST(request('forget', { confirm: true }))
+    expect(legacy.status).toBe(403)
+    expect(calls).not.toContain('/auth/kids/forget')
+    expect(await shell.study.getDeviceToken()).toHaveLength(43)
   })
   test('a criança lê o próprio perfil pelo /auth/me, sem a lista da família', async () => {
     const sessionId = crypto.randomUUID()
@@ -431,11 +503,11 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
       },
     })
     expect(calls).not.toContain('/auth/profiles')
-    await parent()
+    await legacyParent()
     expect((await shell.auth.getMyProfileReadonly()).body.profile).toBeNull()
   })
   test('401 do Gateway (assinatura recusada) não desloga a criança: vira indisponível', async () => {
-    await parent()
+    await student()
     gatewayRejectsSignature = true
     const failure = await shell.session.getSession().then(
       () => null,
@@ -447,7 +519,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
   })
   test('seleção antiga fica fechada para a família e disponível somente ao suporte identificado', async () => {
     const ctx = { params: Promise.resolve({ id: profileId }) }
-    await parent()
+    await legacyParent()
     expect((await shell.routes.profileSelect.POST(request('select', {}), ctx)).status).toBe(410)
     jar.set(
       shell.cookies.accessCookie,
@@ -471,4 +543,75 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(calls).not.toContain('/auth/kids/grants')
     expect(await shell.study.getDeviceToken()).toBeNull()
   })
+})
+
+test('shell composto exporta autoedição do estudo com JWT/documento reais e não consulta propriedade financeira', async () => {
+  const sid = crypto.randomUUID()
+  const access = await token({ kind: 'student', sessionId: sid, deviceId, grantId }, true)
+  jar.set(shell.cookies.accessCookie, access)
+  jar.set(shell.cookies.refreshCookie, crypto.randomUUID())
+  requestHeaders = new Headers({
+    'x-sz-session': sid,
+    'content-type': 'application/json',
+    'sec-fetch-site': 'same-origin',
+  })
+  const transport = globalThis.fetch
+  globalThis.fetch = new Proxy(transport, {
+    async apply(target, receiver, args: Parameters<typeof transport>) {
+      const [input, init] = args
+      const path = new URL(input instanceof Request ? input.url : String(input)).pathname
+      if (path !== '/auth/kids/profile/details') return Reflect.apply(target, receiver, args)
+      calls.push(path)
+      sent.set(path, {
+        headers: new Headers(init?.headers),
+        body: typeof init?.body === 'string' ? init.body : null,
+      })
+      if (init?.method === 'PATCH') {
+        const command = JSON.parse(String(init.body))
+        return Response.json({ profileId, requestId: command.requestId, detailsVersion: 8 })
+      }
+      return Response.json({
+        profileId,
+        detailsVersion: 7,
+        authorizationVersion: 3,
+        label: 'Ana',
+        publicNickname: 'Ana',
+        whatsapp: null,
+        identityConfirmed: true,
+      })
+    },
+  })
+  const get = await shell.routes.learnerProfile.GET(
+    new Request('http://kids.test/api/study/profile', { headers: requestHeaders }),
+  )
+  expect(get.status).toBe(200)
+  expect(LearnerProfileDetailsSchema.parse(await get.json()).profileId).toBe(profileId)
+  const command = {
+    requestId: crypto.randomUUID(),
+    expectedDetailsVersion: 7,
+    expectedAuthorizationVersion: 3,
+    changes: { whatsapp: '11999990000' },
+  }
+  const patch = await shell.routes.learnerProfile.PATCH(
+    new Request('http://kids.test/api/study/profile', {
+      method: 'PATCH',
+      headers: requestHeaders,
+      body: JSON.stringify(command),
+    }),
+  )
+  expect(patch.status).toBe(200)
+  expect(LearnerProfileDetailsReceiptSchema.parse(await patch.json()).requestId).toBe(
+    command.requestId,
+  )
+  expect(sent.get('/auth/kids/profile/details')?.headers.get('authorization')).toBe(
+    `Bearer ${access}`,
+  )
+  expect(calls).not.toContain('/auth/profiles')
+  expect(calls).not.toContain('/auth/refresh')
+  const before = calls.length
+  expect(
+    (await adultShell.routes.learnerProfile.GET(new Request('http://adult.test/api/study/profile')))
+      .status,
+  ).toBe(404)
+  expect(calls.length).toBe(before)
 })

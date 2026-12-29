@@ -18,7 +18,7 @@ test('dependency preparation uses the installed exact graph and rejects arbitrar
   const packageJson = JSON.stringify({
     name: 'review-game',
     dependencies: { three: '^0.184.0' },
-    devDependencies: { vite: '8.1.6', '@types/three': '0.184.1', typescript: '5.9.3' },
+    devDependencies: { vite: '8.1.7', '@types/three': '0.184.1', typescript: '5.9.3' },
   })
   const lock = prepareRuntimeDependencyLock(packageJson),
     packages = JSON.parse(lock).packages
@@ -109,7 +109,7 @@ test('uma biblioteca fora do catálogo é recusada com o recado que a criança l
     parentOrigin: 'https://kids.test',
     templateId: 'vanilla-vite',
     files: {
-      'package.json': JSON.stringify({ dependencies, devDependencies: { vite: '8.1.6' } }),
+      'package.json': JSON.stringify({ dependencies, devDependencies: { vite: '8.1.7' } }),
       'index.html': '<main>Game</main>',
     },
   })

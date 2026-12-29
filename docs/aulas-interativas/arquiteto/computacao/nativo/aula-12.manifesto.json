@@ -1,0 +1,163 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-12",
+  "title": "Um mural com autoria",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Antes de repassar\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Autorização e crédito\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Antes de repassar, confira quem escreveu e quando, e procure o canal oficial; cada reenvio leva a mensagem mais longe, como o print sem data que o Dedé quase mandou para o grupo da família.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O boato chegou ao grupo dos inscritos. Corrija o aviso.",
+                "hints": [
+                  "Qual das duas imagens tem autoria e data?",
+                  "Depois do teste, pense: quem recebeu o boato vai ver a correção? Ela foi mais longe do que precisava?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "boato",
+                  "historia": "No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. “Vou mandar no grupo da família, só por garantia.” Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. O que falta no print para alguém confiar nele? Aponte. A data e quem escreveu. Se o print era falso, por que repassar por garantia piora a situação? E onde a correção precisa aparecer? Guarde essa ideia, porque daqui a pouco é você quem vai corrigir um aviso que está circulando sobre a feira.",
+                  "titulo": "Antes de repassar",
+                  "quadro": "Captura sem data • cancelada. Boletim da escola hoje • feira mantida às 14 h.",
+                  "grupos": [
+                    {
+                      "nome": "Referência",
+                      "opcoes": ["Captura sem data", "Boletim de hoje"]
+                    },
+                    {
+                      "nome": "Mensagem",
+                      "opcoes": ["Feira mantida, citar escola e hora", "Repetir o boato"]
+                    },
+                    {
+                      "nome": "Público",
+                      "opcoes": ["Rede aberta", "Grupo de inscritos"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "boato",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O recorte não permite confirmar a data. Prefira a fonte atual.",
+                  "tente": "A fonte está certa. Agora a mensagem e o público: quem recebeu o boato vai ver a correção?",
+                  "explanation": "O grupo recebeu uma correção verificável na simulação. A imagem sem contexto deixou de circular por sua decisão."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Autorização de imagem tem alcance, e o crédito não o amplia: o crédito diz quem fez e a autorização diz onde pode aparecer, como no cartaz do Dedé, com a foto do goleiro liberada só para o grupo do time.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a imagem da página pública da feira e o crédito dela.",
+                "hints": [
+                  "Primeiro confira o público permitido.",
+                  "Use a ficha da imagem que você escolheu."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "credito",
+                  "historia": "O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. Não libera. Para isso, ele precisa pedir de novo. Por que a licença do ilustrador pede o crédito, se o desenho já está liberado? Agora é a sua vez: corrija um boato sobre a feira com uma fonte e, depois, escolha e credite uma imagem para a página pública.",
+                  "titulo": "Autorização e crédito",
+                  "quadro": "Foto • uso interno. Desenho • coletivo da turma. Ícone • Lia, licença CC BY 4.0. O desenho e o ícone têm uso público autorizado.",
+                  "grupos": [
+                    {
+                      "nome": "Imagem",
+                      "opcoes": ["Foto do visitante", "Desenho coletivo", "Ícone licenciado"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": [
+                        "Coletivo da turma",
+                        "Lia, obra, fonte e licença",
+                        "Sem identificação"
+                      ]
+                    }
+                  ],
+                  "exemplo": [0, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "credito",
+                  "planos": [[1, 0], [2, 1]],
+                  "ajuste": "A foto está restrita ao uso interno. O pedido é para a página pública.",
+                  "tente": "Essa imagem pode ir para a página pública. Agora o crédito: ele é o da imagem que você escolheu?",
+                  "explanation": "Imagem e crédito combinam. Na publicação real, mantenha os links para a fonte e para a licença quando exigidos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Antes de repassar",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Autorização e crédito",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

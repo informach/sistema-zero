@@ -224,17 +224,6 @@ export interface Plataforma {
 export interface MontagemDoArquipelago {
   desmontar(): void
 }
-export type MontarArquipelago = (
-  elemento: HTMLElement,
-  plataforma: Plataforma,
-) => MontagemDoArquipelago
-
-/** O que o módulo do jogo publicado exporta. */
-export interface ModuloDoArquipelago {
-  versaoContrato: number
-  montarArquipelago: MontarArquipelago
-}
-
 /** O manifesto publicado com o jogo: qual arquivo de entrada carregar nesta versão. */
 /**
  * Os arquivos que o build do jogo publica (entrada, partes, mapas e recursos): nome simples, sem

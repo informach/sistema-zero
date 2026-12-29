@@ -28,6 +28,7 @@ import { communityPage, useCommunityRequests } from '@/components/admin/communit
 import { LoadError } from '@/components/admin/empty-state'
 import { useOfferNames } from '@/components/admin/origin-parts'
 import { OverviewCard } from '@/components/admin/overview-card'
+import { OrigemTabs } from '@/components/admin/section-tabs'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import type { Platform } from '@/lib/platform'
 import {
@@ -211,6 +212,7 @@ function OriginForCommunity({
     return (
       <div className="space-y-6">
         {header}
+        <OrigemTabs />
         <Card className="p-6 text-muted-foreground">
           A Origem das vendas tem e-mails e faturamento, então só a administração vê esta página.
         </Card>
@@ -220,6 +222,7 @@ function OriginForCommunity({
   return (
     <div className="space-y-6">
       {header}
+      <OrigemTabs />
       <div className="flex flex-wrap items-end gap-2">
         <label className="space-y-1 text-sm font-semibold">
           <span className="block">Período</span>

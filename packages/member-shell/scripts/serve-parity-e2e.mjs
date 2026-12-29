@@ -13,8 +13,8 @@ import { dirname, isAbsolute, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const app = process.argv[2]
-if (!['community', 'community-kids'].includes(app))
-  throw new Error('Specify community or community-kids for the isolated local parity server.')
+if (!['familia', 'community-kids'].includes(app))
+  throw new Error('Specify familia or community-kids for the isolated local parity server.')
 const packagesRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const packageRoot = resolve(packagesRoot, app)
 const standalone = resolve(packageRoot, '.next/standalone/packages', app)
@@ -34,8 +34,10 @@ delete process.env.JWT_HS256_SECRET
 Object.assign(process.env, {
   NODE_ENV: 'production',
   HOSTNAME: '127.0.0.1',
-  PORT: app === 'community' ? '43107' : '43108',
-  APP_PUBLIC_URL: app === 'community' ? 'http://127.0.0.1:43107' : 'http://127.0.0.1:43108',
+  PORT: app === 'familia' ? '43107' : '43108',
+  APP_PUBLIC_URL: app === 'familia' ? 'http://127.0.0.1:43107' : 'http://127.0.0.1:43108',
+  COMMUNITY_URL: 'http://127.0.0.1:43107',
+  KIDS_COMMUNITY_URL: 'http://127.0.0.1:43108',
   GATEWAY_URL: 'http://127.0.0.1:43100',
   JWT_ISSUER: 'local-qa-auth',
   JWT_AUDIENCE: 'local-qa',

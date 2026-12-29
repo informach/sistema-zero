@@ -4,6 +4,8 @@ import type { TicketMessage } from '../../domain/ticket/ticket-message'
 
 /** Chave do template no messaging (`scripts/seed-templates.ts`). NÃO renomear sem o seed. */
 export const PORTAL_REPLY_TEMPLATE_KEY = 'helpdesk-reply'
+/** P1-14: aviso do caso protegido, sem assunto nem trecho (só o link autenticado). */
+export const PROTECTED_REPLY_TEMPLATE_KEY = 'helpdesk-reply-protegido'
 
 /** Origens PÚBLICAS das áreas do aluno (COMMUNITY_URL / KIDS_COMMUNITY_URL). */
 export interface PortalUrls {
@@ -12,19 +14,20 @@ export interface PortalUrls {
 }
 
 /**
- * Caminho da Ajuda em cada app — espelha as rotas do community e do community-kids. No kids o
- * atendimento mora na área dos pais desde 11/10/2026; o `/responsavel/ajuda` dos e-mails já
- * enviados redireciona para cá.
+ * Caminho da Ajuda de cada portal. O chamado do portal `kids` foi aberto pelo responsável na área
+ * dos pais, que mora no Família desde o corte (proposta Família, fase 2): a resposta leva à Ajuda
+ * do Família, a mesma do adulto. Os `/pais/ajuda/atendimento` dos e-mails já enviados redirecionam
+ * para lá.
  */
 export const PORTAL_HELP_PATH: Record<TicketPortal, string> = {
   adult: '/ajuda',
-  kids: '/pais/ajuda/atendimento',
+  kids: '/ajuda',
 }
 
-/** Link da Ajuda do app que abriu o chamado. Nulo/legado cai no adulto, que sempre existiu. */
+/** Link da Ajuda no Família (`urls.adult`), para os dois portais e para o nulo/legado. */
 export function portalHelpUrl(portal: TicketPortal | null, urls: PortalUrls): string {
   const key: TicketPortal = portal ?? 'adult'
-  return `${urls[key].replace(/\/$/, '')}${PORTAL_HELP_PATH[key]}`
+  return `${urls.adult.replace(/\/$/, '')}${PORTAL_HELP_PATH[key]}`
 }
 
 /** "Olá, Maria!" ou "Olá!" — o nome do solicitante pode vir nulo; nunca expor e-mail. */
@@ -45,20 +48,27 @@ export function buildPortalReplyNotification(input: {
   urls: PortalUrls
 }): SendEmailInput {
   const { ticket, message, urls } = input
+  // Relato da criança não tem e-mail nem resposta (a equipe só registra notas).
+  if (!ticket.requesterEmail) throw new Error('Chamado sem e-mail não recebe aviso')
+  const protectedCase = ticket.protection === 'protected'
+  const templateKey = protectedCase ? PROTECTED_REPLY_TEMPLATE_KEY : PORTAL_REPLY_TEMPLATE_KEY
   return {
-    templateKey: PORTAL_REPLY_TEMPLATE_KEY,
+    templateKey,
     // `recipient.name` é minLength 1 no DTO do messaging; sem o fallback, todo
     // solicitante sem nome viraria 400 engolido pelo warn.
     recipient: {
       name: ticket.requesterName?.trim() || 'Cliente',
       email: ticket.requesterEmail,
     },
-    variables: {
-      saudacao: greetingFor(ticket.requesterName),
-      assunto: ticket.subject,
-      link: portalHelpUrl(ticket.portal, urls),
-    },
+    // Caso protegido: o assunto pode revelar o relato a quem lê a caixa de e-mail.
+    variables: protectedCase
+      ? { saudacao: greetingFor(ticket.requesterName), link: portalHelpUrl(ticket.portal, urls) }
+      : {
+          saudacao: greetingFor(ticket.requesterName),
+          assunto: ticket.subject,
+          link: portalHelpUrl(ticket.portal, urls),
+        },
     // Por MENSAGEM, não por ticket: duas respostas são dois avisos, de propósito.
-    idempotencyKey: `${PORTAL_REPLY_TEMPLATE_KEY}:${message.id}`,
+    idempotencyKey: `${templateKey}:${message.id}`,
   }
 }

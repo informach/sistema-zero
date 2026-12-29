@@ -1,15 +1,27 @@
 import type { Channel, Space } from '../src/domain/space/space'
 
-export type SeedSpace = Omit<Space, 'id' | 'version' | 'createdAt' | 'updatedAt' | 'sortOrder'> & {
+/**
+ * O seed nunca cria mural de instituição (esse nasce pela sincronização, lote 17): a definição não
+ * tem a instituição nem o segmento do canal. A marca `wallKind` vai junto (o Mural dos Criadores).
+ */
+export type SeedSpace = Omit<
+  Space,
+  'id' | 'version' | 'createdAt' | 'updatedAt' | 'sortOrder' | 'institution'
+> & {
   sortOrder?: number
 }
 export type SeedChannel = Omit<
   Channel,
-  'id' | 'version' | 'spaceId' | 'createdAt' | 'updatedAt' | 'sortOrder'
+  'id' | 'version' | 'spaceId' | 'createdAt' | 'updatedAt' | 'sortOrder' | 'segment'
 > & { sortOrder?: number }
 type Definition = { space: SeedSpace; channels: readonly SeedChannel[] }
 
-function space(slug: string, name: string, description: string): SeedSpace {
+function space(
+  slug: string,
+  name: string,
+  description: string,
+  wallKind: SeedSpace['wallKind'] = null,
+): SeedSpace {
   return {
     slug,
     name,
@@ -21,6 +33,7 @@ function space(slug: string, name: string, description: string): SeedSpace {
     teaserWhenLocked: true,
     sortOrder: 0,
     status: 'active',
+    wallKind,
   }
 }
 function channel(
@@ -28,11 +41,12 @@ function channel(
   name: string,
   postingPolicy: SeedChannel['postingPolicy'],
   sortOrder: number,
+  topic: string | null = null,
 ): SeedChannel {
   return {
     slug,
     name,
-    topic: null,
+    topic,
     accessConfig: null,
     postingPolicy,
     requiresApproval: null,
@@ -58,6 +72,8 @@ export const COMMUNITY_SEED_DEFINITIONS: readonly Definition[] = [
       'mural-dos-criadores',
       'Mural dos Criadores',
       'A vitrine dos projetos! Curta e comente o que os colegas criaram. 🎨',
+      // Lote 17: a marca do mural (o destino da vitrine Kids exige a marca).
+      'criadores',
     ),
     channels: [channel('parede', 'Parede', 'staff_only', 0)],
   },
@@ -79,6 +95,7 @@ export const COMMUNITY_SEED_DEFINITIONS: readonly Definition[] = [
       requiresApproval: false,
       teaserWhenLocked: true,
       status: 'active',
+      wallKind: 'criadores',
     },
     channels: [
       {
@@ -108,10 +125,34 @@ export const COMMUNITY_SEED_DEFINITIONS: readonly Definition[] = [
       requiresApproval: false,
       teaserWhenLocked: true,
       status: 'active',
+      wallKind: null,
     },
+    // Os quatro canais da Comunidade do Família (proposta 03/12/2026, tela "Comunidade"): os
+    // Recados (só a equipe publica) e três de conversa entre as famílias. O "Geral" de antes saiu
+    // da definição: o seed nunca apaga, então onde ele já existe fica até a equipe arquivá-lo.
     channels: [
-      channel('geral', 'Geral', 'members', 0),
       channel('recados-da-equipe', 'Recados da equipe', 'staff_only', 1),
+      channel(
+        'dia-a-dia-em-casa',
+        'Dia a dia em casa',
+        'members',
+        2,
+        'Rotina, combinados e o dia a dia com as crianças',
+      ),
+      channel(
+        'telas-e-aparelhos',
+        'Telas e aparelhos',
+        'members',
+        3,
+        'Configurações, jogos e usos digitais da família',
+      ),
+      channel(
+        'criando-jogos',
+        'Criando jogos',
+        'members',
+        4,
+        'Dúvidas, ideias e projetos de quem está criando jogos',
+      ),
     ],
   },
 ]

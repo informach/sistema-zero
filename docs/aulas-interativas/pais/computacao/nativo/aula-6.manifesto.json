@@ -1,0 +1,195 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-responsaveis",
+  "lessonSlug": "computacao-realizador-responsaveis-aula-6",
+  "title": "Onde o pedido parou?",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "O aplicativo do posto de saúde não carrega na casa da Débora, embora o wi-fi mostre o sinal cheio. O sinal mede só o trecho entre o celular e o roteador. Dali, o pedido segue para o provedor, a empresa da internet, atravessa outras redes até o servidor onde está a agenda, e a resposta volta pelo mesmo caminho. A internet é uma rede de redes, com regras combinadas, os protocolos. Testes simples, como trocar de rede ou abrir outro site, ajudam a descobrir em que trecho está a falha. Num sábado de feira, a maquininha de cartão do André para de aprovar pagamentos porque o sistema do banco caiu. Usar a maquininha da barraca vizinha não resolve, porque as duas dependem do mesmo serviço: trocar de aparelho só ajuda quando o problema está no aparelho. O que se pode fazer é anotar a venda como pendente e só considerá-la paga quando o pagamento aparecer confirmado. Anotar guarda o pedido; não garante o dinheiro."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A internet é uma rede de redes: um pedido sai do aparelho, atravessa vários equipamentos e redes até chegar ao servidor, e a resposta faz o caminho de volta. No celular da Débora, os risquinhos do wi-fi mostravam só o primeiro trecho.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o caminho do pedido até a agenda remota.",
+                "hints": [
+                  "O pedido é uma pergunta. Quem pergunta, e onde está quem responde?",
+                  "Antes de sair da associação, o pedido passa por um aparelho da própria rede. Qual?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "rede",
+                  "historia": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde, em casa, e a tela fica girando. “Se o wi-fi está com todos os risquinhos, a internet está funcionando, certo?” Boa pergunta, Zappy, porque os risquinhos medem só um pedaço do caminho. O pedido sai do celular, vai pelo wi-fi até o roteador, e o roteador liga a casa ao provedor, a empresa da internet. Dali, atravessa outras redes até o servidor, o computador com a agenda do posto, e a resposta volta pelo caminho. A internet é uma rede de redes, com regras combinadas, os protocolos. Os risquinhos mostram o sinal até onde? Aponte na tela. Só até o roteador. Que teste simples mostraria em que parte do caminho está o problema? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de uma consulta da oficina.",
+                  "titulo": "O caminho de um pedido",
+                  "quadro": "A recepção usa a rede da associação. A agenda fica num servidor fora dela.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    }
+                  ],
+                  "exemplo": [1, 0, 3, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "rede",
+                  "planos": [[2, 3, 0, 1]],
+                  "ajuste": "Quem quer ver a agenda? O caminho começa em quem pergunta.",
+                  "tente": "O começo está certo. Siga o pedido no painel: onde ele parou, e o que falta para sair da associação e chegar ao servidor?",
+                  "explanation": "O pedido saiu do aparelho, passou pelo roteador e pelo provedor e chegou ao servidor."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Trocar de aparelho só ajuda quando o problema está no aparelho: na feira, as duas maquininhas dependiam do mesmo sistema do banco. Anotar um pedido como pendente guarda o pedido, mas não garante o pagamento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atenda um pedido que chegou durante a queda do serviço.",
+                "hints": [
+                  "O outro balcão usa qual serviço para reservar?",
+                  "Anotar o pedido já garante a vaga? E o saldo das 9 h ainda vale às 11 h?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "falha",
+                  "historia": "Sábado de feira, e o André vende marmitas na barraca. Às onze, a maquininha de cartão para de aprovar os pagamentos: o problema é no sistema do banco. A barraca do lado oferece a maquininha dela. Se as duas dependem do mesmo sistema que caiu, trocar de maquininha resolve? O que você acha? Não resolve. Trocar de aparelho só ajuda quando o problema está no aparelho. O que o André pode fazer é separar duas coisas: anotar a venda no caderno, como pendente, e só considerar paga quando o pagamento aparecer confirmado. Anotar guarda o pedido; não garante o dinheiro. Por que entregar a marmita como paga, só porque a venda foi anotada, pode dar prejuízo? Agora é a sua vez: monte o caminho da consulta e, depois, mantenha o atendimento da oficina quando o serviço de reservas cair.",
+                  "titulo": "Quando o serviço cai",
+                  "quadro": "O serviço central caiu. Uma lista local protegida aceita pendências. O último saldo foi baixado às 9 h, e agora são 11 h.",
+                  "grupos": [
+                    {
+                      "nome": "Durante a queda",
+                      "opcoes": ["Outro terminal no mesmo serviço", "Registrar pendência local"]
+                    },
+                    {
+                      "nome": "Confirmar",
+                      "opcoes": ["Depois de sincronizar", "Pelo saldo antigo"]
+                    }
+                  ],
+                  "exemplo": [0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "falha",
+                  "planos": [[1, 0]],
+                  "ajuste": "O outro terminal conseguiu reservar? Veja de que serviço ele depende.",
+                  "tente": "O pedido ficou guardado, bom começo. Desde as 9 h, alguém pode ter ocupado a vaga?",
+                  "explanation": "O pedido ficou pendente. Ao voltar a rede, a equipe consulta o saldo antes de confirmar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Com crianças de 5 a 10 anos, conte o caminho de um pedido como uma história de ida e volta: o aparelho, o roteador de casa, a internet e quem está do outro lado. Depois testem um trecho de cada vez, como abrir outro desenho. Uma resposta que não chega pode ter mais de uma explicação.\n\nCom quem tem de 11 a 17 anos, antes de trocar um aparelho ou de culpar alguém, pergunte que teste separa os trechos: outro aplicativo abre? Outras pessoas conseguem usar? Quando o serviço caiu para todos, trocar de aparelho não resolve."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Onde o pedido parou?",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Até onde vai o trecho que a luz do roteador consegue mostrar?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O menino de onze anos enviou a inscrição de um campeonato de xadrez online, e a tela congelou. Ele quer clicar em Enviar várias vezes.\",\"scene\":\"\",\"items\":[[\"Clicar até aparecer uma resposta.\",\"Várias inscrições podem chegar juntas quando a conexão voltar.\",\"\"],[\"Anotar a inscrição como pendente e conferir depois se ela chegou.\",\"A consulta mostra uma inscrição só, e ninguém se inscreve em dobro.\",\"\"],[\"Dizer que, se a tela travou, a inscrição foi cancelada.\",\"O pedido pode ter chegado antes de a resposta se perder.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "A luz do roteador está acesa. Isso garante que a inscrição foi registrada?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Não. Só a confirmação do campeonato garante."
+            },
+            {
+              "id": "b",
+              "label": "Sim, se outro aparelho da casa estiver ligado."
+            },
+            {
+              "id": "c",
+              "label": "Sim. A luz mostra que o pedido chegou ao campeonato."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "A luz mostra só o trecho de casa. O registro fica do outro lado do caminho."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nPassem um bilhete por três pessoas, ida e volta. Interrompam o bilhete na volta e perguntem o que cada pessoa sabe. Com os maiores, desenhem o caminho de um pedido e marquem que teste mostraria cada trecho.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Onde a conexão faz falta",
+      "objective": "Reconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Em família · Onde o pedido parou?",
+      "objective": "Passem um bilhete por três pessoas, ida e volta. Interrompam o bilhete na volta e perguntem o que cada pessoa sabe. Com os maiores, desenhem o caminho de um pedido e marquem que teste mostraria cada trecho.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

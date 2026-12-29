@@ -34,11 +34,14 @@
  * miniatura do cabeçalho). Só tirar a Prévia da coluna mudaria essa conta
  * (adiado por decisão dela).
  */
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX } from 'react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { ChevronDown } from '../../ui/icons'
 import { type PanelDisclosure, PanelLook } from '../../ui/Panel'
+import { useSession } from '../editorContext'
 import { PreviewPlayer } from '../PreviewPlayer'
 import { ScrollMoreHint } from '../ScrollMoreHint'
 import { useScrollMore } from '../useScrollMore'
@@ -73,6 +76,13 @@ function joinNames(names: string[]): string {
 
 export function VectorRightColumn(): JSX.Element {
   const { colorPick } = useVectorEditor()
+  const layout = creatorBandLayout(useCreatorPresentation()?.band)
+  const faisca = layout === 'faisca'
+  // Explorador (proposta visual de 11/12/2026, prancha F3): a prévia é "Ver mexer" (poucos
+  // quadros, guia: organizar poucas imagens em sequência) e as camadas são as "Partes", que só
+  // aparecem quando a criança as abre em "Mais ferramentas" (botão Partes da caixa).
+  const explorador = layout === 'explorador'
+  const showParts = useSession((state) => state.showParts)
   const columnRef = useRef<HTMLDivElement>(null)
   const more = useScrollMore(columnRef)
   const [open, setOpen] = useState<Record<PanelKey, boolean>>({
@@ -107,6 +117,21 @@ export function VectorRightColumn(): JSX.Element {
     expandLabel: COPY.panel.expand(PANEL_LABEL[key]),
     collapseLabel: COPY.panel.collapse(PANEL_LABEL[key]),
   })
+
+  // Explorador: abrir as Partes na caixa conta como ABRIR o painel (a régua do accordion corre e
+  // pode recolher o mais antigo); fechar na caixa só tira a seção, como recolher à mão.
+  useLayoutEffect(() => {
+    if (!explorador) return
+    if (showParts) {
+      recentRef.current = touchRecent(recentRef.current, 'layers')
+      fitPendingRef.current = true
+      announceRef.current = true
+      victimsRef.current = []
+    }
+    setOpen((current) =>
+      current.layers === showParts ? current : { ...current, layers: showParts },
+    )
+  }, [explorador, showParts])
 
   useLayoutEffect(() => {
     if (!fitPendingRef.current) return
@@ -158,17 +183,51 @@ export function VectorRightColumn(): JSX.Element {
 
   return (
     // A coluna BRANCA da tela-modelo (11/09/2026): os painéis viram seções sem moldura.
-    <div className="pin-col pin-col--end relative flex min-h-0 w-68 shrink-0 flex-col">
+    // Faísca: a coluna um pouco mais larga (w-80), para os quadradinhos de cor maiores (C8).
+    <div
+      className={`pin-col pin-col--end relative flex min-h-0 shrink-0 flex-col ${faisca ? 'pin-col--faisca w-80' : 'w-68'}`}
+    >
       <div
         ref={columnRef}
         data-pin-right-column=""
         className="pin-scroll-y flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto"
       >
         <PanelLook value="flat">
-          <PreviewPlayer disclosure={disclosure('preview')} />
-          <VectorLayerPanel disclosure={disclosure('layers')} />
-          <VectorColorsPanel disclosure={disclosure('colors')} />
-          <VectorPropertiesPanel disclosure={disclosure('appearance')} />
+          {faisca ? (
+            // Faísca (proposta visual de 11/12/2026): a coluna é a paleta. Camadas e Aparência
+            // continuam no editor, recolhidas em "Mais opções", para quando um adulto precisar.
+            // O desenho (quadradinhos grandes, "Aparência" em título grande, rótulos em negrito
+            // sobre os controles) mora no `pinta.css`, em `.pin-col--faisca` (só layout, C8).
+            <>
+              <VectorColorsPanel disclosure={disclosure('colors')} />
+              <details className="pin-mais-opcoes px-3 pb-3">
+                <summary className="pin-mais-opcoes__resumo">
+                  Mais opções
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pin-mais-opcoes__seta size-5 shrink-0"
+                  />
+                </summary>
+                <VectorLayerPanel />
+                <VectorPropertiesPanel />
+              </details>
+            </>
+          ) : (
+            <>
+              <PreviewPlayer
+                disclosure={disclosure('preview')}
+                {...(explorador ? { title: 'Ver mexer' } : {})}
+              />
+              {explorador && !showParts ? null : (
+                <VectorLayerPanel
+                  disclosure={disclosure('layers')}
+                  {...(explorador ? { title: 'Partes' } : {})}
+                />
+              )}
+              <VectorColorsPanel disclosure={disclosure('colors')} />
+              <VectorPropertiesPanel disclosure={disclosure('appearance')} />
+            </>
+          )}
         </PanelLook>
       </div>
       {more ? <ScrollMoreHint /> : null}
@@ -189,6 +248,9 @@ export function VectorRightColumn(): JSX.Element {
  */
 export function VectorPanelsDisclosure(): JSX.Element {
   const [open, setOpen] = useState(false)
+  // Explorador: as Partes seguem a mesma régua da coluna larga (só depois de abertas na caixa).
+  const explorador = creatorBandLayout(useCreatorPresentation()?.band) === 'explorador'
+  const showParts = useSession((state) => state.showParts)
   return (
     <div className="pin-panel shrink-0 p-2">
       <button
@@ -206,7 +268,9 @@ export function VectorPanelsDisclosure(): JSX.Element {
       {open ? (
         <div className="pin-scroll-x flex gap-2 overflow-x-auto pt-2">
           <VectorColorsPanel />
-          <VectorLayerPanel />
+          {explorador && !showParts ? null : (
+            <VectorLayerPanel {...(explorador ? { title: 'Partes' } : {})} />
+          )}
           <VectorPropertiesPanel />
         </div>
       ) : null}

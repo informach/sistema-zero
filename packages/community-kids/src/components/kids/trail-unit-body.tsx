@@ -2,6 +2,7 @@
 
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import { EdiAnimation } from '@sistemazero/edisvg/react'
+import { useMenosMovimento } from '@sistemazero/member-shell/lib/use-menos-movimento'
 import { type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { type TrailArtPlacement, type TrailArtSide, trailArtPlacement } from './trail-layout'
 
@@ -15,6 +16,7 @@ export function TrailUnitBody({
   preferredSide: TrailArtSide
   children: ReactNode
 }) {
+  const parado = useMenosMovimento()
   const identity = src?.url ?? null
   const body = useRef<HTMLDivElement>(null)
   const nodes = useRef<HTMLDivElement>(null)
@@ -106,17 +108,30 @@ export function TrailUnitBody({
             visibility: ready && placement ? 'visible' : 'hidden',
           }}
         >
-          <EdiAnimation
-            key={src.url}
-            src={src.url}
-            poster={src.poster.url}
-            width={src.poster.width}
-            height={src.poster.height}
-            className="size-full"
-            style={{ position: 'absolute', inset: 0 }}
-            onReady={loaded}
-            onPosterReady={loaded}
-          />
+          {parado ? (
+            // "Menos movimento" (Apoios): só a imagem parada da animação.
+            <img
+              src={src.poster.url}
+              alt=""
+              width={src.poster.width}
+              height={src.poster.height}
+              className="size-full"
+              style={{ position: 'absolute', inset: 0 }}
+              onLoad={loaded}
+            />
+          ) : (
+            <EdiAnimation
+              key={src.url}
+              src={src.url}
+              poster={src.poster.url}
+              width={src.poster.width}
+              height={src.poster.height}
+              className="size-full"
+              style={{ position: 'absolute', inset: 0 }}
+              onReady={loaded}
+              onPosterReady={loaded}
+            />
+          )}
         </div>
       ) : null}
       <div ref={nodes}>{children}</div>

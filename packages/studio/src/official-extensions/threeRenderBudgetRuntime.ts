@@ -258,6 +258,9 @@ const THREE_RENDER_BUDGET_TEMPLATE = `
     // Sonda de FPS: mede o quadro REAL entre 1,5 s e 4 s; abaixo de 45 passa a leve (uma vez).
     function sample(dt) {
       if (!budget.auto || budget.decided || !(dt >= 0)) return;
+      // Os três motores passam o intervalo antes do limite da física. Uma pausa de aba
+      // conta no máximo como um quadro de 250 ms e não consome a sondagem inteira.
+      dt = Math.min(dt, 0.25);
       budget.probeT += dt;
       if (budget.probeT > SZ_RENDER_PROBE_FROM) {
         budget.fpsAcc += dt;
@@ -265,8 +268,7 @@ const THREE_RENDER_BUDGET_TEMPLATE = `
       }
       if (budget.probeT > SZ_RENDER_PROBE_UNTIL) {
         budget.decided = true;
-        var fps = budget.fpsN / Math.max(0.001, budget.fpsAcc);
-        if (fps < SZ_RENDER_PROBE_MIN_FPS) setTier('leve');
+        if (budget.fpsN < SZ_RENDER_PROBE_MIN_FPS * budget.fpsAcc) setTier('leve');
       }
     }
 

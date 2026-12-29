@@ -11,6 +11,7 @@ import {
   isExecutionJson,
   isSectionExecutionRule,
   judgeExecutionObservation,
+  observedExecutionValue,
   type SectionExecutionRule,
 } from './project-execution'
 
@@ -204,8 +205,18 @@ export function pythonProjectExecutionProbes(plan: PythonProjectExecutionPlan) {
   )
 }
 
-/** S2S evidence only. A browser-supplied report must never enter this boundary. */
-export function judgePythonProjectExecution(plan: PythonProjectExecutionPlan, rawReport: unknown) {
+/**
+ * S2S evidence only. A browser-supplied report must never enter this boundary.
+ *
+ * Cada resultado leva também o `observado` (11/12/2026), como o executor de JavaScript: a leitura
+ * FINAL do alvo em texto curto (`observedExecutionValue`, até `EXECUTION_OBSERVED_MAX`), para a
+ * coluna "Aconteceu" do Construtor. Nunca o esperado; ausente quando não houve leitura (retorno de
+ * função, valor não encontrado). Não decide nada: o veredito é só o `passed`.
+ */
+export function judgePythonProjectExecution(
+  plan: PythonProjectExecutionPlan,
+  rawReport: unknown,
+): { id: string; passed: boolean; detail?: string; observado?: string }[] {
   const report = reportSchema.parse(copyStudioProjectJson(rawReport, jsonLimits))
   if (canonicalJson(report.identity) !== canonicalJson(plan.identity))
     throw new Error('A execução não pertence a esta revisão, tentativa e conjunto de objetivos.')
@@ -216,8 +227,15 @@ export function judgePythonProjectExecution(plan: PythonProjectExecutionPlan, ra
     const observation: ExecutionObservation | undefined = byId.get(id)
     if (!observation || observation.type !== rule.type)
       throw new Error('A execução omitiu ou trocou um objetivo.')
+    const observado = observedExecutionValue(rule, observation)
+    const comObservado = observado !== undefined ? { observado } : {}
     if (observation.errors?.length)
-      return { id, passed: false, detail: 'O programa relatou erro durante a execução.' }
+      return {
+        id,
+        passed: false,
+        detail: 'O programa relatou erro durante a execução.',
+        ...comObservado,
+      }
     if (
       rule.type === 'behavior' &&
       (observation.final?.found === false ||
@@ -226,7 +244,12 @@ export function judgePythonProjectExecution(plan: PythonProjectExecutionPlan, ra
             (observation.initial?.found && typeof observation.initial.value !== 'number') ||
             (observation.final?.found && typeof observation.final.value !== 'number'))))
     )
-      return { id, passed: false, detail: 'O programa não produziu o valor ou a posição esperada.' }
+      return {
+        id,
+        passed: false,
+        detail: 'O programa não produziu o valor ou a posição esperada.',
+        ...comObservado,
+      }
     const unavailable = executionObservationUnavailableReason(rule, observation)
     if (unavailable) throw new Error(unavailable)
     if (
@@ -238,6 +261,7 @@ export function judgePythonProjectExecution(plan: PythonProjectExecutionPlan, ra
     return {
       id,
       ...judgeExecutionObservation(rule, observation),
+      ...comObservado,
     }
   })
 }

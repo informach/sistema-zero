@@ -1,0 +1,2 @@
+ALTER TABLE "funil"."component_early_exits" ADD COLUMN "acceptance_record" jsonb;--> statement-breakpoint
+ALTER TABLE "funil"."component_early_exits" ADD COLUMN "attempted_at" timestamp with time zone;

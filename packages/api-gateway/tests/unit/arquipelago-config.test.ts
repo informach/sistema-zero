@@ -58,6 +58,14 @@ describe('Arquipélago Vagalume no gateway', () => {
       authorize: { statuses: ['active'] },
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     })
+    expect(realConfig.routes.find((r) => r.id === 'hub-showcase-family')).toMatchObject({
+      methods: ['GET'],
+      pathPattern: '/hub/showcase/family',
+      service: 'hub',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    })
   })
   test('sem ARQUIPELAGO_URL o gateway não ganha serviço nem rota do jogo', () => {
     expect(process.env.ARQUIPELAGO_URL).toBeUndefined()

@@ -1,0 +1,15 @@
+[curious] André viu a notícia no celular: o Copom subiu a Selic. No grupo do trabalho, um colega que está financiando um carro já reclamou. O que essa notícia diz? A Selic é a taxa básica de juros da economia, e quem define a meta dela é o Copom, um comitê do Banco Central, que sobe ou desce essa meta para tentar manter a inflação perto do alvo. A taxa básica influencia o custo do crédito novo e o rendimento de muitas aplicações, com atraso. Nas notícias aparecem ainda a taxa DI, ligada ao CDI, que é a referência dos empréstimos de um dia entre os bancos, e o IPCA, que acompanha os preços ao consumidor.
+
+[engaging, energetic, conversational voice] Num exemplo, a meta passa de dez para treze por cento ao ano. A Selic foi de dez para treze, subiu três por cento. Quase, Zappy. Três o quê?
+
+[confident, clear, unhurried voice] A diferença entre duas taxas se mede em pontos percentuais: de dez para treze, são três pontos percentuais. Já a variação relativa compara essa diferença com a taxa de partida: três sobre dez, trinta por cento. As duas contas estão certas, mas respondem a perguntas diferentes, e a notícia precisa dizer qual está usando.
+
+[curious] Agora um boletim de exemplo: a meta Selic passa de oito para dez por cento ao ano. No mesmo ano, a taxa DI acumulada é de nove por cento, e o IPCA, de quatro. Antes de ligar cada número à sua função, um palpite: em termos relativos, a meta aumentou dois por cento?
+
+[long pause]
+
+[curious] Uma reportagem sobre a cidade de André comemora: o valor da produção subiu trinta e dois por cento em um ano. O prefeito disse que a cidade produziu um terço a mais. Isso é verdade?
+
+[confident, clear, unhurried voice] Não dá para saber só com esse número. O produto interno bruto, o PIB, soma o valor dos bens e serviços finais produzidos num lugar durante um período, em reais. Se os reais sobem, pode ser porque se produziu mais ou porque os preços subiram. Para separar as duas coisas, use fatores. O valor cresceu trinta e dois por cento: fator um vírgula trinta e dois. Os preços da produção subiram dez por cento: fator um vírgula um. Dividindo um vírgula trinta e dois por um vírgula um, sobra um vírgula dois: o volume real cresceu vinte por cento, e não trinta e dois. Para olhar por habitante, divida ainda pelo fator da população: o PIB por habitante é uma média. E média não conta tudo: a mesma média cabe numa cidade em que quase todos ganham parecido e numa em que poucos ficam com quase tudo.
+
+[curious] Agora uma cidade cujo PIB nominal passa de quatrocentos para quatrocentos e sessenta e dois milhões de reais. O índice de preços da produção sobe dez por cento, e a população cresce cinco por cento. Antes de separar preços e volume, um palpite: o volume produzido por habitante subiu, caiu ou ficou igual?

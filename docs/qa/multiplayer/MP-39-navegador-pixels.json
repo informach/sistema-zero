@@ -1,0 +1,64 @@
+{
+  "linha": {
+    "pontos": [[-120, 80], [-55.999999999999886, 80]],
+    "cor": "#ef4444"
+  },
+  "final": {
+    "tick": 181,
+    "points": 0,
+    "drawing": [],
+    "turtles": {
+      "1": [-2.7999999999999945, -4],
+      "2": [-2, -4],
+      "3": [2, -4],
+      "4": [6, -4]
+    },
+    "sessions": {
+      "1": "running",
+      "2": "running",
+      "3": "running",
+      "4": "completed"
+    },
+    "shown": {
+      "1": {
+        "points": 0,
+        "replicas": 8,
+        "layer": 1
+      },
+      "2": {
+        "points": 0,
+        "replicas": 8,
+        "layer": 2
+      },
+      "3": {
+        "points": 0,
+        "replicas": 8,
+        "layer": 3
+      },
+      "4": {
+        "points": 0,
+        "replicas": 8,
+        "layer": 4
+      }
+    },
+    "personal": {
+      "1": {
+        "camera": "quadro",
+        "selected": null
+      },
+      "2": {
+        "camera": "quadro",
+        "selected": null
+      },
+      "3": {
+        "camera": "quadro",
+        "selected": null
+      },
+      "4": {
+        "camera": "quadro",
+        "selected": null
+      }
+    },
+    "errors": []
+  }
+}

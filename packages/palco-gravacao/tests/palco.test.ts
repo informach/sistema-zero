@@ -44,6 +44,7 @@ const pagina = (patch: Partial<PaginaDoPalco> = {}): PaginaDoPalco => ({
   categoria: () => 'fechada',
   bloco: (texto, onde) => ({ seletor: `[data-palco-alvo="${onde}:${texto}"]`, u: 0.1, v: 0.5 }),
   abaixo: () => ({ seletor: '[data-palco-alvo="a5"]', u: 0.3, v: 0.6 }),
+  rolagemDoAbaixo: () => 'visivel',
   lugarLivre: (pegar) => ({ seletor: '[data-palco-alvo="a8"]', u: pegar ? 0.6 : 0.65, v: 0.7 }),
   dentro: () => ({ seletor: '[data-palco-alvo="a9"]', u: 0.62, v: 0.74 }),
   sobre: () => ({ seletor: '[data-palco-alvo="a10"]', u: 0.4, v: 0.3 }),
@@ -72,7 +73,7 @@ const pagina = (patch: Partial<PaginaDoPalco> = {}): PaginaDoPalco => ({
 const manifesto = JSON.parse(
   readFileSync(
     new URL(
-      '../../../docs/aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json',
+      '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json',
       import.meta.url,
     ),
     'utf8',
@@ -120,6 +121,10 @@ describe('verbos do palco', () => {
     expect(agir('livro próxima', jogos)[0]).toMatchObject({ alvo: { rotulo: 'Próxima página' } })
     expect(() => agir('livro voar', jogos)).toThrow(/tela cheia/)
     expect(agir('apontar baixar', jogos)[0]).toMatchObject({ fazer: 'apontar' })
+    expect(agir('apontar objetivo cumprido', jogos)[0]).toMatchObject({
+      fazer: 'apontar',
+      alvo: { seletor: '.sz-lesson-objectives-feedback[data-tone="ok"]', u: 0.035 },
+    })
     expect(agir('tocar "Ligar a reação"', jogos)[0]).toMatchObject({
       alvo: { rotulo: 'Ligar a reação' },
     })
@@ -665,7 +670,7 @@ describe('verbos do palco', () => {
     })
   })
 
-  test('abrir categoria nunca recolhe: a que já está aberta só é apontada', () => {
+  test('abrir categoria nunca recolhe: a que já está aberta só é apontada quando é a última', () => {
     const toolbox = (texto: string) => ({ bloco: { texto, area: 'toolbox' as const } })
     // Fechada: clica, e a de dentro é perguntada depois, quando já aparece.
     expect(
@@ -681,6 +686,44 @@ describe('verbos do palco', () => {
     ])
     expect(agir('abrir categoria Movimentos prontos', jogos, aberta)).toEqual([
       { fazer: 'clicar', alvo: toolbox('Movimentos prontos') },
+    ])
+    // Aberta, com a de dentro no caminho: a mão vai direto à de dentro, sem apontar a de fora.
+    expect(agir('abrir categoria Jogo 2D > Movimento', jogos, aberta)).toEqual([
+      { fazer: 'continuar', acao: 'abrir categoria Movimento' },
+    ])
+  })
+
+  test('abrir categoria clica de novo a folha marcada com a paleta fechada', () => {
+    const toolbox = (texto: string) => ({ bloco: { texto, area: 'toolbox' as const } })
+    // Ilha A3P4: depois do Se, "Lógica & Se" continua escolhida, mas a paleta fechou no encaixe.
+    // Só apontar deixava a paleta fechada e o não não era achado.
+    const marcada = pagina({
+      categoria: (nome) =>
+        nome === 'Programação' ? 'aberta' : nome === 'Lógica & Se' ? 'marcada' : 'fechada',
+    })
+    expect(agir('abrir categoria Lógica & Se', jogos, marcada)).toEqual([
+      { fazer: 'clicar', alvo: toolbox('Lógica & Se') },
+      { fazer: 'continuar', acao: 'abrir categoria Lógica & Se' },
+    ])
+    expect(agir('abrir categoria Programação > Lógica & Se', jogos, marcada)).toEqual([
+      { fazer: 'continuar', acao: 'abrir categoria Lógica & Se' },
+    ])
+  })
+
+  test('apontar abaixo de traz antes o lugar fora da vista, num arrasto do fundo', () => {
+    const texto = 'apontar abaixo de "Quando personagem encostar em farol"'
+    expect(agir(texto, jogos, pagina())).toEqual([
+      {
+        fazer: 'apontar',
+        alvo: { seletor: '[data-palco-alvo="a5"]', u: 0.3, v: 0.6 },
+        exato: true,
+      },
+    ])
+    const de = { seletor: '[data-palco-alvo="a3"]', u: 0.5, v: 0.8 }
+    const para = { seletor: '[data-palco-alvo="a3"]', u: 0.5, v: 0.4 }
+    expect(agir(texto, jogos, pagina({ rolagemDoAbaixo: () => ({ de, para }) }))).toEqual([
+      { fazer: 'arrastar', alvo: de, para },
+      { fazer: 'continuar', acao: texto },
     ])
   })
 
@@ -875,7 +918,7 @@ describe('rotas da aula no palco', () => {
     const aula2 = JSON.parse(
       readFileSync(
         new URL(
-          '../../../docs/aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-2.manifesto.json',
+          '../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-2.manifesto.json',
           import.meta.url,
         ),
         'utf8',
@@ -1042,7 +1085,7 @@ describe('roteiros gravados pelo robô', () => {
   const doEdiAula =
     /^(na edi[cç][aã]o:|(apontar|clicar|passar o mouse|clique duplo|clique direito|esperar|segurar|rolar até|arrastar) ["“]|segurar tecla |tecla |digitar |rolar para )/i
 
-  const pasta = '../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/'
+  const pasta = '../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/'
   /** Os colchetes do Na tela de um roteiro e os jogos prontos do manifesto da aula. */
   const doRoteiro = (aula: string) => {
     const roteiro = readFileSync(new URL(`${pasta}${aula}.roteiro.md`, import.meta.url), 'utf8')

@@ -90,7 +90,7 @@ export function LoginForm() {
         // + router.refresh` corre um contra o outro (vercel/next.js#54766 — o
         // refresh re-renderiza /login, que agora redireciona, e o operador ficava
         // preso no /login até um F5; bug visto no community, mesmo padrão aqui).
-        window.location.replace(next ?? '/admin/professor')
+        window.location.replace(next ?? '/admin/hoje')
         return
       }
       const data = (await res.json().catch(() => null)) as { error?: { code?: string } } | null

@@ -43,9 +43,9 @@ class FakePaymentsClient implements PaymentsClient {
   /** Ofertas já pagas por e-mail (o histórico de antes da origem por aquisição). */
   paidOffers = new Map<string, string[]>()
   failPaidOffers = false
-  async listPaidOfferIds(input: { email: string }) {
+  async readPaidHistory(input: { email: string }) {
     if (this.fail || this.failPaidOffers) throw new Error('ECONNREFUSED')
-    return this.paidOffers.get(input.email) ?? []
+    return { offerIds: this.paidOffers.get(input.email) ?? [], hasFamilyBase: false }
   }
 }
 

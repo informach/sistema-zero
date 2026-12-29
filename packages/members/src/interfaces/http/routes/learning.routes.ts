@@ -3,29 +3,37 @@ import {
   isSectionCompletion,
   SectionPythonProjectTestRequestSchema,
 } from '@sistemazero/core/learning'
-import { PALETTES, readPalette } from '@sistemazero/core/palette'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { StudioAuthoringRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { Elysia, t } from 'elysia'
-import type { GalleryDeliveryService } from '../../../application/learning/gallery-delivery.service'
 import type { LearningService } from '../../../application/learning/learning.service'
+import type { LearningExecutionService } from '../../../application/learning/learning-execution.service'
+import type {
+  LearningGalleryExecution,
+  LearningPintaDeliveryExecution,
+} from '../../../application/learning/learning-gallery-execution'
 import type { LearningImportService } from '../../../application/learning/learning-import.service'
-import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
+import type { LessonInvestigationsService } from '../../../application/learning/lesson-learner-investigations.service'
+import type { LessonLearnerNotesService } from '../../../application/learning/lesson-learner-notes.service'
 import type { PintaLessonModelAuthoringService } from '../../../application/learning/pinta-lesson-model-authoring.service'
-import type { PintaLessonModelReadService } from '../../../application/learning/pinta-lesson-model-read.service'
-import type { ProfilePreferencesService } from '../../../application/profile-preferences/profile-preferences.service'
+import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
+import type { LearningPreferencesService } from '../../../application/profile-preferences/learning-preferences.service'
 import type { AuthorizeAuthoringRuntimeService } from '../../../application/studio/authorize-authoring-runtime.service'
 import { captureAuthoringPythonObjectiveReferences } from '../../../application/studio/python-authoring-objective-references'
+import { LessonLearnerNotesUnavailableError } from '../../../domain/learning/lesson-learner-note.errors'
 import type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'
 import {
   assertInternalCaller,
   isPrivilegedActor,
   requireAdmin,
   resolveAccountId,
+  resolveCourseSession,
+  resolveLearnerSubjectKind,
   resolveUserId,
 } from '../auth'
 import { IdParams } from '../dtos'
+import type { LearnerSubjectFactory } from '../learner-subject'
 import {
   LearningAttemptBody,
   LearningBlockParams,
@@ -35,11 +43,18 @@ import {
   LearningLessonParams,
   LearningNavigationBody,
   LearningProgressBody,
-  LearningReportQuery,
+  LessonInvestigationBody,
+  LessonInvestigationParams,
+  LessonLearnerDrawingBody,
+  LessonLearnerNoteBody,
   ProjectChecksTestBody,
   SectionProjectBody,
   SectionProjectParams,
 } from '../learning.dtos'
+import {
+  nativeLearningExecutionRequest,
+  type SchoolLearningRequestFactory,
+} from '../learning-execution-request'
 import {
   DraftCommandSchema,
   DraftPublishSchema,
@@ -48,93 +63,208 @@ import {
   draftCommand,
 } from '../lesson-draft.dtos'
 import { galleryDeliveryRoutes } from './gallery-delivery.routes'
+import { learningPreferencesRoutes } from './learning-preferences.routes'
 import { pintaLessonDeliveryRoutes } from './pinta-lesson-delivery.routes'
 
 export interface LearningRoutesDeps {
   learning: LearningService
-  gallery: GalleryDeliveryService
-  pintaDelivery: PintaLessonDeliveryService
-  preferences: ProfilePreferencesService
+  execution: Pick<
+    LearningExecutionService,
+    | 'navigate'
+    | 'save'
+    | 'attempt'
+    | 'checkAction'
+    | 'help'
+    | 'projectCheck'
+    | 'warmProject'
+    | 'pintaModel'
+  >
+  gallery: LearningGalleryExecution
+  pintaDelivery: LearningPintaDeliveryExecution
+  preferences: LearningPreferencesService
+  learner: Pick<ResolveLearnerExecutionService, 'resolve'>
+  clock: () => Date
+  /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
+  learnerSubject: LearnerSubjectFactory
+  schoolLearningRequest?: SchoolLearningRequestFactory
   imports: LearningImportService
   drafts: LessonDraftRepository
   pintaModels: PintaLessonModelAuthoringService
-  pintaModelReader: PintaLessonModelReadService
   authorizeStudioRuntime: AuthorizeAuthoringRuntimeService
   internalToken?: string
   requireAdminEnabled: boolean
+  /** O que a criança conta na aula (11/12/2026); sem o serviço, as rotas respondem 503. */
+  notes?: Pick<LessonLearnerNotesService, 'list' | 'write' | 'drawing' | 'saveDrawing'>
+  /** O diário de testes do Inventor (11/12/2026); sem o serviço, as rotas respondem 503. */
+  investigations?: Pick<LessonInvestigationsService, 'list' | 'write' | 'recent'>
 }
 const actor = (headers: Record<string, string | undefined>) => ({
   userId: resolveUserId(headers),
   accountId: resolveAccountId(headers),
-  privileged: isPrivilegedActor(headers),
+  subjectKind: resolveLearnerSubjectKind(headers),
+  // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.
+  session: resolveCourseSession(headers),
+  privileged:
+    isPrivilegedActor(headers) &&
+    headers['x-consumer-id'] === 'admin-bff' &&
+    !headers['x-auth-kids-context'],
+  contentPreview:
+    headers['x-consumer-id'] === 'admin-bff' && !headers['x-auth-kids-context'] ? true : undefined,
+  regularSessionId: headers['x-auth-regular-session-id'],
 })
 
 export function learningRoutes(deps: LearningRoutesDeps) {
+  const executionRequest = (headers: Record<string, string | undefined>) =>
+    nativeLearningExecutionRequest(headers, deps.learnerSubject, deps.schoolLearningRequest)
   return (
     new Elysia({ name: 'learning', prefix: '/members' })
       .use(galleryDeliveryRoutes(deps))
       .use(pintaLessonDeliveryRoutes(deps))
+      .use(learningPreferencesRoutes(deps))
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
-      )
-      // A rota VIVA. O vocabulário é derivado de `PALETTES`, nunca reescrito aqui: cor nova entra
-      // no core e esta borda a aceita sozinha. `null` = voltar para "nunca escolhi".
-      .get('/preferences', ({ headers }) => deps.preferences.read(resolveUserId(headers)))
-      .put(
-        '/preferences',
-        ({ headers, body }) => deps.preferences.save(actor(headers), readPalette(body.palette)),
-        {
-          body: t.Object({
-            palette: t.Union([...PALETTES.map((id) => t.Literal(id)), t.Null()]),
-          }),
-        },
       )
       .post(
         '/lessons/:lessonId/sections/:sectionId/action-check',
         ({ headers, params, body }) =>
-          deps.learning.checkAction(
-            actor(headers),
+          deps.execution.checkAction(
+            executionRequest(headers),
             params.lessonId,
             params.sectionId,
-            body.revision,
+            body,
           ),
         {
           params: SectionProjectParams,
-          body: t.Object({ revision: t.String({ format: 'uuid' }) }),
+          body: t.Object(
+            {
+              revision: t.String({ format: 'uuid' }),
+              operationId: t.String({ format: 'uuid' }),
+            },
+            { additionalProperties: false },
+          ),
         },
       )
       .put(
         '/lessons/:lessonId/navigation',
         ({ headers, params, body }) =>
-          deps.learning.navigation(actor(headers), params.lessonId, body.sectionId, body.opening),
+          deps.execution.navigate(
+            executionRequest(headers),
+            params.lessonId,
+            body.sectionId,
+            body.opening,
+          ),
         { params: LearningLessonParams, body: LearningNavigationBody },
+      )
+      // O que a criança escreve ou fala na aula (a reflexão, a previsão e o "aprendi"), na conta.
+      .get(
+        '/lessons/:lessonId/learner-notes',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.notes) throw new LessonLearnerNotesUnavailableError()
+          return deps.notes.list(executionRequest(headers), params.lessonId)
+        },
+        { params: LearningLessonParams },
+      )
+      .put(
+        '/lessons/:lessonId/learner-notes',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.notes) throw new LessonLearnerNotesUnavailableError()
+          return deps.notes.write(executionRequest(headers), params.lessonId, body)
+        },
+        { params: LearningLessonParams, body: LessonLearnerNoteBody },
+      )
+      // O desenho como resposta (Explorador, 11/12/2026): o BFF guarda o arquivo e grava a chave.
+      .get(
+        '/lessons/:lessonId/learner-drawing',
+        ({ headers, params, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.notes) throw new LessonLearnerNotesUnavailableError()
+          return deps.notes.drawing(executionRequest(headers), params.lessonId, query.kind)
+        },
+        {
+          params: LearningLessonParams,
+          query: t.Object({ kind: t.Literal('reflexao') }, { additionalProperties: false }),
+        },
+      )
+      .put(
+        '/lessons/:lessonId/learner-drawing',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.notes) throw new LessonLearnerNotesUnavailableError()
+          return deps.notes.saveDrawing(executionRequest(headers), params.lessonId, body)
+        },
+        { params: LearningLessonParams, body: LessonLearnerDrawingBody },
+      )
+      // O diário de testes do Inventor (11/12/2026): os testes da aula, um teste pelo id da tela e
+      // os recentes do perfil todo (Início e Meu espaço).
+      .get(
+        '/lessons/:lessonId/investigations',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.list(executionRequest(headers), params.lessonId)
+        },
+        { params: LearningLessonParams },
+      )
+      .put(
+        '/lessons/:lessonId/investigations/:investigationId',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.write(
+            executionRequest(headers),
+            params.lessonId,
+            params.investigationId,
+            body,
+          )
+        },
+        { params: LessonInvestigationParams, body: LessonInvestigationBody },
+      )
+      .get(
+        '/learner-investigations/recent',
+        ({ headers, request, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (new URL(request.url).searchParams.size > 0)
+            throw new ValidationError('A leitura do diário não aceita filtros.')
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.recent(executionRequest(headers))
+        },
+        { query: t.Object({}, { additionalProperties: false }) },
       )
       .post(
         '/lessons/:lessonId/section-help',
         ({ headers, params, body }) =>
-          deps.learning.help(actor(headers), params.lessonId, body.sectionId, body.body, {
-            requestId: body.requestId,
-            spoken: body.spoken,
-          }),
+          deps.execution.help(
+            executionRequest(headers),
+            params.lessonId,
+            body.sectionId,
+            body.body,
+            {
+              requestId: body.requestId,
+              spoken: body.spoken,
+              videoSecond: body.videoSecond,
+            },
+          ),
         { params: LearningLessonParams, body: LearningHelpBody },
       )
       .put(
         '/lessons/:lessonId/blocks/:blockId/learning-progress',
         ({ headers, params, body }) =>
-          deps.learning.save(actor(headers), params.lessonId, params.blockId, body),
+          deps.execution.save(executionRequest(headers), params.lessonId, params.blockId, body),
         { params: LearningBlockParams, body: LearningProgressBody },
       )
       .post(
         '/lessons/:lessonId/blocks/:blockId/learning-attempts',
         ({ headers, params, body }) =>
-          deps.learning.attempt(actor(headers), params.lessonId, params.blockId, body),
+          deps.execution.attempt(executionRequest(headers), params.lessonId, params.blockId, body),
         { params: LearningBlockParams, body: LearningAttemptBody },
       )
       .post(
         '/lessons/:lessonId/sections/:sectionId/project-check',
         ({ headers, params, body, request }) =>
-          deps.learning.checkProject(
-            actor(headers),
+          deps.execution.projectCheck(
+            executionRequest(headers),
             params.lessonId,
             params.sectionId,
             body.revision,
@@ -146,8 +276,8 @@ export function learningRoutes(deps: LearningRoutesDeps) {
       .post(
         '/lessons/:lessonId/sections/:sectionId/project-check/warm',
         async ({ headers, params, body, request, set }) => {
-          const result = await deps.learning.warmProjectCheck(
-            actor(headers),
+          const result = await deps.execution.warmProject(
+            executionRequest(headers),
             params.lessonId,
             params.sectionId,
             body.revision,
@@ -166,8 +296,8 @@ export function learningRoutes(deps: LearningRoutesDeps) {
         '/lessons/:lessonId/blocks/:blockId/pinta-model',
         ({ headers, params, request, set }) => {
           set.headers['cache-control'] = 'private, no-store'
-          return deps.pintaModelReader.read(
-            actor(headers),
+          return deps.execution.pintaModel(
+            executionRequest(headers),
             params.lessonId,
             params.blockId,
             request.signal,
@@ -300,7 +430,9 @@ export function learningRoutes(deps: LearningRoutesDeps) {
           .get(
             '/lessons/:id/draft/published',
             ({ params }) => deps.drafts.readPublished(params.id),
-            { params: IdParams },
+            {
+              params: IdParams,
+            },
           )
           .post(
             '/lessons/:id/draft/restore-published',
@@ -388,33 +520,6 @@ export function learningRoutes(deps: LearningRoutesDeps) {
                 body.mode,
               ),
             { params: IdParams, body: LearningImportApplyBody },
-          )
-          .get(
-            '/lessons/:id/learning-evidence',
-            ({ params, query }) => deps.learning.evidencePage(query, params.id, query.beforeId),
-            {
-              params: IdParams,
-              query: t.Object({
-                ...LearningReportQuery.properties,
-                beforeId: t.Optional(t.String({ format: 'uuid' })),
-              }),
-            },
-          )
-          .get(
-            '/lessons/:id/learning-evidence/:evidenceId',
-            ({ params, query }) => deps.learning.evidence(query, params.id, params.evidenceId),
-            {
-              params: t.Object({
-                id: t.String({ format: 'uuid' }),
-                evidenceId: t.String({ format: 'uuid' }),
-              }),
-              query: LearningReportQuery,
-            },
-          )
-          .get(
-            '/lessons/:id/learning-report',
-            ({ params, query }) => deps.learning.report(query, params.id),
-            { params: IdParams, query: LearningReportQuery },
           ),
       )
   )

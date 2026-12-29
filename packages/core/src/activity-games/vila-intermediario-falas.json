@@ -1,0 +1,112 @@
+{
+  "trade": [
+    "Veja o que Dedé quer receber.",
+    "Ofereça o pão e veja o que Dedé responde.",
+    "Agora ofereça as moedas e compare."
+  ],
+  "bag": [
+    "Toque na maçã para pegar.",
+    "A maçã entrou na cesta e o saldo caiu.",
+    "A maçã voltou. Confira a carteira."
+  ],
+  "match": [
+    "Escolha uma placa.",
+    "A placa escolhida ficou azul.",
+    "Toque no desenho para encaixar a placa."
+  ],
+  "file": [
+    "Veja os dois cartões fechados.",
+    "O primeiro toque mostra uma pista.",
+    "O outro mostra a segunda pista. Compare."
+  ],
+  "proof": [
+    "Leve a lupa até um cartão ou toque nele.",
+    "A lupa revelou uma pista. Confira a outra.",
+    "Use as duas pistas para escolher e explicar."
+  ],
+  "ledger": [
+    "Veja o saldo no começo.",
+    "O primeiro movimento mudou o saldo.",
+    "Veja como o segundo movimento mudou o caixa."
+  ],
+  "freight": [
+    "As duas bancas vendem o mesmo lanche.",
+    "O frete entrou no preço da primeira.",
+    "Confira o total da segunda banca também."
+  ],
+  "split": [
+    "Veja o que há na carteira.",
+    "Toque na carteira ou arraste uma moeda.",
+    "Uma moeda saiu da carteira e foi para o almoço."
+  ],
+  "goal": [
+    "Veja o que já está guardado.",
+    "Selecione o depósito da semana.",
+    "O cofre recebeu um depósito. Confira a semana."
+  ],
+  "half": [
+    "Observe o pote com as fichas.",
+    "Selecione o pote de Debinha.",
+    "Uma ficha passou para Dedé. Veja os dois lados."
+  ],
+  "discount": [
+    "Comece pelo preço da loja.",
+    "A primeira etiqueta baixou o preço.",
+    "A segunda usa o preço que ficou."
+  ],
+  "parts": [
+    "Cada cartão vale uma parcela.",
+    "O primeiro mês entrou na soma.",
+    "A segunda se juntou à primeira."
+  ],
+  "grow": [
+    "Veja o valor de partida.",
+    "Avance uma rodada.",
+    "Avance mais uma e compare os saltos."
+  ],
+  "time": [
+    "Confira o dia marcado com a bandeira.",
+    "Teste a primeira caixa nessa data.",
+    "Agora veja se a outra abre a tempo."
+  ],
+  "power": [
+    "Observe o dinheiro e o preço do pão.",
+    "O primeiro toque mostra a sacola de antes.",
+    "O segundo mostra a de agora."
+  ],
+  "path": [
+    "O preço começa no mesmo ponto.",
+    "Toque no caminho A para ver o novo preço.",
+    "Veja o outro caminho possível."
+  ],
+  "offer": [
+    "O anúncio mostra só o preço inicial.",
+    "A entrega entrou na conta.",
+    "Agora some as mensalidades."
+  ],
+  "income": [
+    "Veja quanto custou a ação.",
+    "A venda trouxe dinheiro para a carteira.",
+    "A distribuição também entrou na soma."
+  ],
+  "pack": [
+    "Cada banca vende pacotes diferentes.",
+    "Um toque põe um pacote em A.",
+    "Em B o pacote tem outra quantidade."
+  ],
+  "direct": [
+    "Compare duas maneiras de fazer a troca.",
+    "Primeiro teste o pão e veja o sinal.",
+    "Depois teste as moedas pela mesma maçã."
+  ],
+  "interest": [
+    "O cofre já tinha moedas.",
+    "O primeiro ganho se juntou ao saldo.",
+    "Agora compare os ganhos com o saldo final."
+  ],
+  "order": [
+    "Procure o que veio primeiro.",
+    "Ontem veio primeiro. Ele ganhou o número 1.",
+    "Hoje veio depois. A fila ficou pronta."
+  ]
+}

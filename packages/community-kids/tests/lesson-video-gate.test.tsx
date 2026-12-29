@@ -63,10 +63,7 @@ const lesson: LessonDetailView = {
   ],
 }
 
-/**
- * A tranca vale só para o jogo pronto e a experiência (06/10/2026): a mesma aula com um JOGO
- * PRONTO de verdade no lugar do Estúdio. No Estúdio a criança monta junto com o vídeo.
- */
+/** Mesma aula com jogo pronto no lugar do Estúdio. */
 const projetoPronto = createEmptyProject('jardim', 'Jardim pronto')
 projetoPronto.mode = 'code'
 projetoPronto.files = {
@@ -117,7 +114,7 @@ function VideoDeMentira() {
     <LessonVideoFrame>
       <div className="aspect-video">
         {/* biome-ignore lint/a11y/useMediaCaption: vídeo de mentira do teste, sem fala nem som */}
-        <video data-testid="o-video" />
+        <video data-testid="o-video" onEnded={player?.onVideoEnded} />
         <button type="button" onClick={() => player?.onVideoPlayingChange?.(true)}>
           tocar
         </button>
@@ -232,20 +229,22 @@ afterEach(() => {
 })
 
 describe('assistir ao vídeo antes da atividade', () => {
-  test('tranca a atividade com o aviso do Zappy, e a atividade fica fora do alcance', () => {
+  test('tranca a atividade com o aviso do Zappy, e a atividade fica fora do alcance', async () => {
     render(<Aula aula={jogoPronto} />)
     expect(screen.getByRole('heading', { name: 'Primeiro, assista ao vídeo' })).toBeDefined()
     expect(screen.getByTestId('zappy')).toBeDefined()
-    const ampliar = screen.getByRole('button', { name: 'Ampliar jogo', hidden: true })
+    fireEvent.click(screen.getByRole('button', { name: 'tocar' }))
+    const ampliar = await screen.findByRole('button', { name: 'Ampliar jogo', hidden: true })
     expect(ampliar.closest('[inert]')).not.toBeNull()
     // O vídeo não tranca: é ele que destranca.
     expect(screen.getByRole('button', { name: 'tocar' }).closest('[inert]')).toBeNull()
   })
 
-  test('abre na hora em que o vídeo passa de 90%, com o "Pronto!", sem remontar a atividade', () => {
+  test('abre na hora em que o vídeo chega a 95%, com o "Pronto!", sem remontar a atividade', async () => {
     render(<Aula aula={jogoPronto} />)
-    const atividade = screen.getByRole('button', { name: 'Ampliar jogo', hidden: true })
     act(() => avancar?.(assistiu(0.45)))
+    const atividade = await screen.findByRole('button', { name: 'Ampliar jogo', hidden: true })
+    expect(atividade.closest('[inert]')).not.toBeNull()
     expect(screen.getByText('Você já viu 45% do vídeo')).toBeDefined()
     act(() => avancar?.(assistiu(0.95)))
     expect(screen.queryByRole('heading', { name: 'Primeiro, assista ao vídeo' })).toBeNull()
@@ -298,8 +297,28 @@ describe('assistir ao vídeo antes da atividade', () => {
     expect(screen.queryByRole('heading', { name: 'Primeiro, assista ao vídeo' })).toBeNull()
   })
 
-  test('o Estúdio não tranca: a criança monta junto com o vídeo, já na primeira vez', () => {
-    render(<Aula />)
+  test('a opção também tranca o Estúdio vinculado à parte e libera sem reiniciar o editor', () => {
+    const aula = {
+      ...lesson,
+      sections: [{ ...lesson.sections![0]!, blockIds: ['video'], workspaceBlockId: 'jogo' }],
+    }
+    render(<Aula aula={aula} base={{ videoGateAudioUrl: '/zappy.mp3' }} />)
+    const editor = screen.getByTestId('barra-da-atividade')
+    expect(editor.closest('[inert]')).not.toBeNull()
+    expect(screen.getByTestId('zappy')).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Ouvir a orientação' })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'tocar' }).closest('[inert]')).toBeNull()
+    act(() => avancar?.(assistiu(0.94)))
+    expect(editor.closest('[inert]')).not.toBeNull()
+    act(() => avancar?.(assistiu(0.95)))
+    expect(screen.getByTestId('barra-da-atividade')).toBe(editor)
+    expect(editor.closest('[inert]')).toBeNull()
+    expect(screen.getByRole('button', { name: 'tocar' })).toBeDefined()
+    expect(screen.getByText(/Pronto! Agora é a sua vez/)).toBeDefined()
+  })
+
+  test('com a opção desligada, o Estúdio fica aberto para montar junto', () => {
+    render(<Aula aula={{ ...lesson, videoBeforeActivity: false }} />)
     expect(screen.queryByRole('heading', { name: 'Primeiro, assista ao vídeo' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Ampliar jogo' }).closest('[inert]')).toBeNull()
   })
@@ -319,6 +338,22 @@ describe('o vídeo flutuante', () => {
     // ⚠️⚠️ O MESMO nó: remontar o player recarregaria o vídeo do Vimeo.
     expect(screen.getByTestId('o-video')).toBe(video)
     expect(flutuante.contains(video)).toBe(true)
+  })
+
+  test('pausa mantém a referência e o fim libera o jogo sem desmontar o vídeo', () => {
+    render(<Aula aula={aberta} />)
+    const video = screen.getByTestId('o-video')
+    fireEvent.click(screen.getByRole('button', { name: 'tocar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ampliar jogo' }))
+    const toggle = screen.getByRole('button', { name: 'Vídeo' })
+    fireEvent.click(screen.getByRole('button', { name: 'pausar' }))
+    expect(toggle.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.ended(video)
+    expect(screen.queryByRole('region', { name: 'Vídeo da aula' })).toBeNull()
+    expect(toggle.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(toggle)
+    expect(screen.getByRole('region', { name: 'Vídeo da aula' }).contains(video)).toBe(true)
+    expect(plays).toEqual(['play'])
   })
 
   test('ampliar com o vídeo PARADO: o interruptor "Vídeo" desligado na barra, que liga e dá play', () => {

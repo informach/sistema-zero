@@ -43,11 +43,25 @@ const EnvSchema = z
       .string()
       .min(16, 'MEMBERS_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
+    // P1-02/A6: fonte do propósito da remoção adulta V2 no Auth (S2S direto). Opcionais: sem as
+    // duas, a rota do par Hub não existe. Criar no painel do Railway antes do .railway/variables.ts.
+    AUTH_BASE_URL: z.string().url().optional(),
+    AUTH_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'AUTH_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
+    // Multiplayer (MP-25): o aviso de publicação retirada (URL privada do serviço e o token próprio
+    // do aviso, o mesmo do Members e do Auth). Sem os dois, o Hub não avisa e as salas fecham só na
+    // reconferência periódica.
+    MULTIPLAYER_REVOCATION_URL: z.string().url().optional(),
+    MULTIPLAYER_REVOCATION_TOKEN: z.string().trim().min(32).optional(),
     // TTL do micro-cache de acesso (userId, spaceId). Ausente → 30s em prod, 0 fora.
     ACCESS_CACHE_TTL_MS: z.coerce.number().int().nonnegative().optional(),
 
     // Verificação dos webhooks de entrada (o gateway re-assina como consumer `gateway`).
     GATEWAY_HMAC_SECRET: z.string().min(16, 'GATEWAY_HMAC_SECRET deve ter ao menos 16 caracteres'),
+    // Chave exclusiva do Members para o relatório por guarda atual; ausência mantém a rota fechada.
+    MEMBERS_PARENT_REPORT_HMAC_SECRET: z.string().min(16).optional(),
     HMAC_TOLERANCE_SECONDS: z.coerce.number().int().positive().default(300),
 
     // Defesa em profundidade: o gateway injeta `x-internal-token` com ESTE valor e o
@@ -98,9 +112,8 @@ const EnvSchema = z
     // Anexos `pending_upload` nunca vinculados (upload abandonado) são podados após
     // estas horas — limpa a tabela; o objeto no R2 é coletado pelo BFF (dono do bucket).
     ATTACHMENT_ORPHAN_RETENTION_HOURS: z.coerce.number().int().positive().default(24),
-    // Slugs (CSV) dos servidores que SÃO paredes de vitrine — o destino da
-    // auto-publicação do Mural é restrito a eles (não basta ser kids + staff_only).
-    SHOWCASE_WALL_SLUGS: z.string().default('mural-dos-criadores'),
+    // O destino da vitrine Kids é o espaço com a marca do mural (`spaces.wall_kind`, lote 17);
+    // a antiga lista `SHOWCASE_WALL_SLUGS` saiu (nunca esteve no painel).
     // Canal dentro do servidor de vitrine que recebe os posts auto-publicados.
     SHOWCASE_WALL_CHANNEL_SLUG: z.string().min(1).default('parede'),
 
@@ -120,15 +133,6 @@ const EnvSchema = z
   })
 
 export type Env = z.infer<typeof EnvSchema>
-
-/** Conjunto de slugs de parede de vitrine (CSV → Set, vazios descartados). */
-export function showcaseWallSlugs(env: Env): Set<string> {
-  return new Set(
-    env.SHOWCASE_WALL_SLUGS.split(',')
-      .map((s) => s.trim())
-      .filter((s) => s.length > 0),
-  )
-}
 
 /** Canal dentro do servidor de vitrine que recebe posts auto-publicados. */
 export function showcaseWallChannelSlug(env: Env): string {

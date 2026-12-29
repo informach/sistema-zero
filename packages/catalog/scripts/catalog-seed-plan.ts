@@ -14,6 +14,7 @@ import {
   type CatalogSeedOffer,
   type CatalogSeedProduct,
 } from './catalog-seed-definitions'
+import { type FamilySeedPorts, inspectFamilyCatalog } from './family-seed-inspection'
 
 export type CatalogSeedMode = 'plan' | 'status' | 'apply'
 export function parseCatalogSeedArgs(args: readonly string[]): CatalogSeedMode {
@@ -24,7 +25,7 @@ export function parseCatalogSeedArgs(args: readonly string[]): CatalogSeedMode {
   return args[0] as CatalogSeedMode
 }
 
-export interface CatalogSeedPorts {
+export interface CatalogSeedPorts extends FamilySeedPorts {
   products: ProductRepository
   offers: OfferRepository
   findOfferByCode(code: string): Promise<OfferAggregate | null>
@@ -279,6 +280,8 @@ export async function runCatalogSeed(mode: CatalogSeedMode, ports: CatalogSeedPo
       }
   }
   const after = mode === 'apply' ? await planCatalogSeed(ports) : before
+  // Ofertas familiares: só inspeção, em qualquer modo; não entram no resultado do apply.
+  const family = await inspectFamilyCatalog(ports)
   const incomplete =
     failures.length > 0 ||
     [...after.products, ...after.offers].some(
@@ -292,6 +295,7 @@ export async function runCatalogSeed(mode: CatalogSeedMode, ports: CatalogSeedPo
     failures,
     before,
     after,
+    family,
     outcome: mode !== 'apply' ? 'read-only' : incomplete ? 'incomplete' : 'complete',
   }
 }

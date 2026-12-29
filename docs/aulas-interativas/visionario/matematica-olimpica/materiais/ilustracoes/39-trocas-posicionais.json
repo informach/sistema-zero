@@ -1,0 +1,118 @@
+{
+  "kind": "illustration",
+  "title": "Uma troca conserva o valor",
+  "description": "Uma placa representa uma centena. Ao lado, dez barras representam dez dezenas. As duas representações valem cem unidades.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [90, 100],
+      "width": 180,
+      "height": 180,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [145, 330],
+      "text": "100",
+      "size": 32,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [350, 210],
+      "text": "=",
+      "size": 45,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [460, 100],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [512, 100],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [564, 100],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [616, 100],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [668, 100],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [460, 210],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [512, 210],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [564, 210],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [616, 210],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [668, 210],
+      "width": 35,
+      "height": 90,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [480, 370],
+      "text": "10 dezenas",
+      "size": 29,
+      "color": "ink"
+    }
+  ]
+}

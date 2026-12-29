@@ -146,5 +146,14 @@ function parseFulfillment(value: unknown): FulfillmentSpec | null {
   if (typeof f.maxProfiles === 'number' && Number.isInteger(f.maxProfiles) && f.maxProfiles > 0) {
     spec.maxProfiles = f.maxProfiles
   }
+  // Perfil extra (lote 13): crianças SOMADAS ao teto. Mesma régua; sem isto o campo sumiria do
+  // snapshot e a assinatura do perfil extra não acrescentaria ninguém.
+  if (
+    typeof f.extraProfiles === 'number' &&
+    Number.isInteger(f.extraProfiles) &&
+    f.extraProfiles > 0
+  ) {
+    spec.extraProfiles = f.extraProfiles
+  }
   return spec
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import type { WallRemovedBy } from '@sistemazero/core/institutions'
 import { AttachmentList } from '@sistemazero/member-shell/components/attachment-list'
 import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { Badge } from '@sistemazero/ui/badge'
@@ -19,11 +20,14 @@ import { EmptyState, LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
 import { refreshProfessorCounts } from '@/components/admin/professor-counts-store'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { ComunidadeTabs } from '@/components/admin/section-tabs'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { formatDate } from '@/lib/format'
+import { readLegacyReports } from '@/lib/hub-legacy-reports'
 import { canHideReportedContent } from '@/lib/hub-moderation'
 import type {
+  HubAppealView,
   HubContentStatus,
   HubModerationExcerptView,
   HubModerationIdentity,
@@ -40,14 +44,35 @@ import {
 } from '@/lib/latest-wins'
 import { platformTransition } from '@/lib/platform-transition'
 import { canWriteRole, type Paginated } from '@/lib/types'
+import { ReasonField } from './reason-field'
 
 const PAGE = 20
 
-type ModerationTab = 'aprovar' | 'denuncias' | 'silenciados'
+type ModerationTab = 'aprovar' | 'denuncias' | 'recursos' | 'silenciados'
 
 /** `?aba=` (o link da Home): a aba que a tela abre. */
 export function moderationTabFrom(value: string | null): ModerationTab {
-  return value === 'denuncias' || value === 'silenciados' ? value : 'aprovar'
+  return value === 'denuncias' || value === 'recursos' || value === 'silenciados'
+    ? value
+    : 'aprovar'
+}
+
+/**
+ * Quem tirou do ar, no pedido de revisão (Famílias e Escolas, lote 17, seção 5.3). Valor que não
+ * está aqui (hub antigo sem o campo, ou vocabulário novo) não mostra a linha: melhor não dizer do
+ * que dizer errado.
+ */
+const REMOVED_BY_LABEL: Readonly<Record<WallRemovedBy, string>> = {
+  equipe: 'a equipe',
+  escola: 'a escola',
+  clinica: 'a clínica',
+  parceira: 'o projeto',
+}
+
+export function removedByLabel(by: unknown): string | null {
+  return typeof by === 'string' && Object.hasOwn(REMOVED_BY_LABEL, by)
+    ? REMOVED_BY_LABEL[by as WallRemovedBy]
+    : null
 }
 
 const CONTENT_STATUS_LABEL: Record<HubContentStatus, string> = {
@@ -65,24 +90,30 @@ function preview(text: string, max = 240): string {
 
 /** O nome que a equipe lê: a criança no Kids, o titular no Adultos. */
 function personName(
-  audience: 'adult' | 'kids' | 'unknown',
+  kind: 'adult_account' | 'learner_profile' | 'unknown',
   identity: HubModerationIdentity | undefined,
   displayName: string | null,
 ): string | null {
   const childName = identity?.childName ?? displayName
-  return (audience === 'kids' ? childName : (identity?.accountName ?? displayName)) || null
+  return (
+    (kind === 'learner_profile'
+      ? childName
+      : kind === 'adult_account'
+        ? (identity?.accountName ?? displayName)
+        : displayName) || null
+  )
 }
 
 function authorOf(content: HubPendingItemView): string {
   return (
-    personName(content.context.spaceAudience, content.authorIdentity, content.authorDisplayName) ??
+    personName(content.authorKind, content.authorIdentity, content.authorDisplayName) ??
     'quem escreveu'
   )
 }
 
 function reporterOf(report: HubReportView): string {
   return (
-    personName(report.spaceAudience, report.reporterIdentity, report.reporterDisplayName) ??
+    personName(report.reporterKind, report.reporterIdentity, report.reporterDisplayName) ??
     'quem denunciou'
   )
 }
@@ -94,47 +125,46 @@ function contentPhrase(content: { type: 'thread' | 'comment'; title: string | nu
 }
 
 function PersonDetails({
-  audience,
+  kind,
   identity,
   displayName,
   userId,
   who = 'author',
 }: {
-  audience: 'adult' | 'kids' | 'unknown'
+  kind: 'adult_account' | 'learner_profile' | 'unknown'
   identity?: HubModerationIdentity
   displayName: string | null
   userId: string
   who?: 'author' | 'reporter'
 }) {
-  const primaryName = personName(audience, identity, displayName)
-  const label =
-    who === 'reporter'
-      ? audience === 'kids'
-        ? 'Criança que denunciou'
-        : 'Quem denunciou'
-      : audience === 'kids'
-        ? 'Criança'
-        : 'Quem escreveu'
-
+  const primaryName = personName(kind, identity, displayName),
+    label =
+      who === 'reporter'
+        ? 'Quem denunciou'
+        : kind === 'learner_profile'
+          ? 'Criança'
+          : 'Quem escreveu'
   return (
     <div className="space-y-0.5 text-sm text-muted-foreground">
       <p>
         <span className="font-medium text-foreground">{label}:</span>{' '}
         {primaryName || 'Nome não disponível'}
       </p>
-      {audience === 'kids' ? (
-        <p>
-          <span className="font-medium text-foreground">Responsável:</span>{' '}
-          {identity?.accountName || 'Não identificado'}
-          {identity?.accountEmail ? ` · ${identity.accountEmail}` : ''}
-        </p>
-      ) : identity?.accountEmail ? (
-        <p>{identity.accountEmail}</p>
+      {kind === 'adult_account' && identity?.accountEmail ? <p>{identity.accountEmail}</p> : null}
+      {kind !== 'adult_account' && kind !== 'learner_profile' ? (
+        <p>Identidade aguardando conferência.</p>
       ) : null}
       {!primaryName ? (
         <details className="text-xs">
           <summary className="cursor-pointer">Detalhes técnicos</summary>
-          <p className="mt-1 font-mono">Conta (ID): {userId}</p>
+          <p className="mt-1 font-mono">
+            {kind === 'learner_profile'
+              ? 'Perfil'
+              : kind === 'adult_account'
+                ? 'Conta'
+                : 'Registro'}{' '}
+            (ID): {userId}
+          </p>
         </details>
       ) : null}
     </div>
@@ -151,15 +181,7 @@ function Location({ content }: { content: HubPendingItemView }) {
   )
 }
 
-function ContextExcerpt({
-  label,
-  excerpt,
-  audience,
-}: {
-  label: string
-  excerpt: HubModerationExcerptView
-  audience: 'adult' | 'kids'
-}) {
+function ContextExcerpt({ label, excerpt }: { label: string; excerpt: HubModerationExcerptView }) {
   return (
     <div className="space-y-2 rounded-xl border bg-muted/30 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -173,7 +195,7 @@ function ContextExcerpt({
       {excerpt.title ? <p className="text-sm font-medium">{excerpt.title}</p> : null}
       <p className="whitespace-pre-wrap text-sm text-muted-foreground">{preview(excerpt.body)}</p>
       <PersonDetails
-        audience={audience}
+        kind={excerpt.authorKind}
         identity={excerpt.authorIdentity}
         displayName={excerpt.authorDisplayName}
         userId={excerpt.authorId}
@@ -187,18 +209,10 @@ function ContentContext({ content }: { content: HubPendingItemView }) {
   return content.context.thread || content.context.replyTo ? (
     <div className="grid gap-2 lg:grid-cols-2">
       {content.context.thread ? (
-        <ContextExcerpt
-          label="Tópico relacionado"
-          excerpt={content.context.thread}
-          audience={content.context.spaceAudience}
-        />
+        <ContextExcerpt label="Tópico relacionado" excerpt={content.context.thread} />
       ) : null}
       {content.context.replyTo ? (
-        <ContextExcerpt
-          label="Em resposta a"
-          excerpt={content.context.replyTo}
-          audience={content.context.spaceAudience}
-        />
+        <ContextExcerpt label="Em resposta a" excerpt={content.context.replyTo} />
       ) : null}
     </div>
   ) : null
@@ -220,7 +234,7 @@ function ModeratedContent({ content }: { content: HubPendingItemView | HubReport
             {content.title ? <h3 className="font-semibold">{content.title}</h3> : null}
           </div>
           <PersonDetails
-            audience={content.context.spaceAudience}
+            kind={content.authorKind}
             identity={content.authorIdentity}
             displayName={content.authorDisplayName}
             userId={content.authorId}
@@ -273,8 +287,17 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   const [pendingTotal, setPendingTotal] = useState(0)
   const [pendingOffset, setPendingOffset] = useState(0)
   const [reports, setReports] = useState<HubReportView[]>([])
+  const [reportsState, setReportsState] = useState<'loading' | 'available' | 'protected_hold'>(
+    'loading',
+  )
   const [reportsTotal, setReportsTotal] = useState(0)
   const [reportsOffset, setReportsOffset] = useState(0)
+  // Pedidos de revisão (lote 7).
+  const [appeals, setAppeals] = useState<HubAppealView[]>([])
+  const [appealsTotal, setAppealsTotal] = useState(0)
+  const [appealsOffset, setAppealsOffset] = useState(0)
+  /** O motivo ou a nota escrita na confirmação aberta (o `ReasonField` atualiza). */
+  const noteRef = useRef('')
   const platform = usePlatform()
   const [mutesBans, setMutesBans] = useState<HubMuteBanView[]>([])
   const [busy, setBusy] = useState(false)
@@ -287,6 +310,9 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
 
   // ban/mute form
   const [mbUserId, setMbUserId] = useState('')
+  const [mbSubjectKind, setMbSubjectKind] = useState<'adult_account' | 'learner_profile'>(
+    'learner_profile',
+  )
   const [mbKind, setMbKind] = useState<'mute' | 'ban'>('mute')
   const [mbReason, setMbReason] = useState('')
 
@@ -302,8 +328,11 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
     setSpaceId(transition.spaceId)
     setPendingOffset(transition.offset)
     setReportsOffset(transition.offset)
+    setAppealsOffset(transition.offset)
     setPending([])
     setReports([])
+    setReportsState('loading')
+    setAppeals([])
     setMutesBans([])
     setStatus('loading')
   }, [platform, loadAuthority])
@@ -325,12 +354,26 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       offset: String(reportsOffset),
     })
     if (spaceId) repQs.set('spaceId', spaceId)
+    const appealQs = new URLSearchParams({
+      audience: platform,
+      status: 'open',
+      limit: String(PAGE),
+      offset: String(appealsOffset),
+    })
+    if (spaceId) appealQs.set('spaceId', spaceId)
     await runLatestForeground(
       loadAuthority,
       () =>
         Promise.all([
           apiGet<Paginated<HubPendingItemView>>(`/api/hub/admin/pending?${pendQs}`),
-          apiGet<Paginated<HubReportView>>(`/api/hub/admin/reports?${repQs}`),
+          readLegacyReports(`/api/hub/admin/reports?${repQs}`),
+          // Sem os pedidos, o resto da moderação segue (a aba mostra vazio).
+          apiGet<Paginated<HubAppealView>>(`/api/hub/admin/appeals?${appealQs}`).catch(() => ({
+            items: [] as HubAppealView[],
+            total: 0,
+            limit: PAGE,
+            offset: 0,
+          })),
           spaceId
             ? apiGet<{ items: HubMuteBanView[] }>(
                 `/api/hub/admin/mutes-bans?spaceId=${spaceId}`,
@@ -338,11 +381,14 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
             : Promise.resolve({ items: [] }),
         ]),
       {
-        onSuccess: ([pend, rep, mutes]) => {
+        onSuccess: ([pend, rep, app, mutes]) => {
           setPending(pend.items)
           setPendingTotal(pend.total)
-          setReports(rep.items)
-          setReportsTotal(rep.total)
+          setReportsState(rep.state)
+          setReports(rep.state === 'available' ? rep.page.items : [])
+          setReportsTotal(rep.state === 'available' ? rep.page.total : 0)
+          setAppeals(app.items)
+          setAppealsTotal(app.total)
           setMutesBans(mutes.items)
           setStatus('ready')
         },
@@ -353,13 +399,23 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
         onSettled: () => {},
       },
     )
-  }, [spaceId, platform, pendingOffset, reportsOffset, loadAuthority])
+  }, [spaceId, platform, pendingOffset, reportsOffset, appealsOffset, loadAuthority])
 
   useEffect(() => {
     void load()
     return () => loadAuthority.invalidate()
   }, [load, loadAuthority])
 
+  const pendingOperations = useRef(new Map<string, string>())
+  async function sendOperation(path: string, method: 'POST', body: Record<string, unknown> = {}) {
+    const key = JSON.stringify([platform, path, body]),
+      prior = pendingOperations.current.get(key),
+      operationId = prior ?? crypto.randomUUID()
+    pendingOperations.current.set(key, operationId)
+    const result = await apiSend(path, method, { ...body, operationId })
+    pendingOperations.current.delete(key)
+    return result
+  }
   async function run(fn: () => Promise<unknown>, okMsg?: string) {
     const scope = mutationScope.capture()
     setBusy(true)
@@ -382,6 +438,21 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   const target = (t: HubPendingItemView | HubReportView): 'threads' | 'comments' =>
     ('type' in t ? t.type : t.targetType) === 'thread' ? 'threads' : 'comments'
 
+  function removeUnknown(item: HubPendingItemView) {
+    confirm({
+      title: 'Remover este conteúdo?',
+      message:
+        'O conteúdo sai da comunidade; a identidade legada continua pendente de conferência.',
+      confirmText: 'Remover conteúdo',
+      confirmVariant: 'destructive',
+      onConfirm: () =>
+        run(
+          () => sendOperation(`/api/hub/admin/${target(item)}/${item.id}/delete`, 'POST', {}),
+          'Conteúdo removido.',
+        ),
+    })
+  }
+
   function approve(item: HubPendingItemView) {
     confirm({
       title: 'Aprovar e publicar?',
@@ -389,36 +460,103 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       confirmText: 'Aprovar e publicar',
       onConfirm: () =>
         run(
-          () => apiSend(`/api/hub/admin/${target(item)}/${item.id}/approve`, 'POST'),
+          () => sendOperation(`/api/hub/admin/${target(item)}/${item.id}/approve`, 'POST', {}),
           'Publicado.',
         ),
     })
   }
 
+  /** O motivo que o autor lê em Avisos da equipe (lote 7): só vai quando foi escrito. */
+  const reasonBody = () => {
+    const reason = noteRef.current.trim()
+    return reason ? { reason } : undefined
+  }
+  const reasonField = (
+    <ReasonField
+      label="Motivo para quem publicou (opcional)"
+      hint="Aparece em Avisos da equipe, e a pessoa pode pedir revisão."
+      onChange={(value) => {
+        noteRef.current = value
+      }}
+    />
+  )
+
   function reject(item: HubPendingItemView) {
+    noteRef.current = ''
     confirm({
       title: 'Não publicar?',
-      message: `${capitalize(contentPhrase(item))} de ${authorOf(item)} não vai aparecer para a comunidade.`,
+      message: (
+        <>
+          {capitalize(contentPhrase(item))} de {authorOf(item)} não vai aparecer para a comunidade.
+          {reasonField}
+        </>
+      ),
       confirmText: 'Não publicar',
       confirmVariant: 'destructive',
       onConfirm: () =>
         run(
-          () => apiSend(`/api/hub/admin/${target(item)}/${item.id}/reject`, 'POST'),
+          () =>
+            sendOperation(`/api/hub/admin/${target(item)}/${item.id}/reject`, 'POST', {
+              ...reasonBody(),
+            }),
           'Não vai ser publicado.',
         ),
     })
   }
 
   function hide(report: HubReportView & { content: HubReportedContentView }) {
+    noteRef.current = ''
     confirm({
       title: 'Esconder o conteúdo?',
-      message: `${capitalize(contentPhrase(report.content))} de ${authorOf(report.content)} deixa de aparecer para a comunidade.`,
+      message: (
+        <>
+          {capitalize(contentPhrase(report.content))} de {authorOf(report.content)} deixa de
+          aparecer para a comunidade. A denúncia fecha junto, e quem avisou vê o desfecho.
+          {reasonField}
+        </>
+      ),
       confirmText: 'Esconder o conteúdo',
       confirmVariant: 'destructive',
       onConfirm: () =>
         run(
-          () => apiSend(`/api/hub/admin/${target(report)}/${report.targetId}/hide`, 'POST'),
+          () =>
+            sendOperation(`/api/hub/admin/${target(report)}/${report.targetId}/hide`, 'POST', {
+              ...reasonBody(),
+            }),
           'Conteúdo escondido.',
+        ),
+    })
+  }
+
+  function decideAppeal(appeal: HubAppealView, action: 'accept' | 'deny') {
+    noteRef.current = ''
+    const who = appeal.authorDisplayName ?? 'a pessoa'
+    confirm({
+      title: action === 'accept' ? 'Voltar a publicação ao ar?' : 'Manter fora do ar?',
+      message: (
+        <>
+          {action === 'accept'
+            ? `A publicação de ${who} volta a aparecer para a comunidade.`
+            : `A publicação de ${who} continua fora do ar, e o pedido fica decidido.`}
+          <ReasonField
+            label="Recado para quem pediu (opcional)"
+            hint="Aparece em Avisos da equipe."
+            onChange={(value) => {
+              noteRef.current = value
+            }}
+          />
+        </>
+      ),
+      confirmText: action === 'accept' ? 'Voltar ao ar' : 'Manter fora do ar',
+      confirmVariant: action === 'accept' ? undefined : 'destructive',
+      onConfirm: () =>
+        run(
+          () =>
+            sendOperation(`/api/hub/admin/appeals/${appeal.id}/resolve`, 'POST', {
+              action,
+              ...(noteRef.current.trim() ? { note: noteRef.current.trim() } : {}),
+            }),
+          action === 'accept' ? 'A publicação voltou ao ar.' : 'O pedido foi decidido.',
         ),
     })
   }
@@ -433,7 +571,9 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       onConfirm: () =>
         run(
           () =>
-            apiSend(`/api/hub/admin/reports/${report.id}/resolve`, 'POST', { action: 'resolve' }),
+            sendOperation(`/api/hub/admin/reports/${report.id}/resolve`, 'POST', {
+              action: 'resolve',
+            }),
           'Denúncia resolvida.',
         ),
     })
@@ -447,7 +587,9 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       onConfirm: () =>
         run(
           () =>
-            apiSend(`/api/hub/admin/reports/${report.id}/resolve`, 'POST', { action: 'dismiss' }),
+            sendOperation(`/api/hub/admin/reports/${report.id}/resolve`, 'POST', {
+              action: 'dismiss',
+            }),
           'Denúncia descartada.',
         ),
     })
@@ -463,23 +605,30 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
     }
     const userId = mbUserId.trim()
     if (!userId) {
-      toast.error('Cole o ID da conta.')
+      toast.error('Informe o ID do perfil ou da conta selecionada.')
       return
     }
-    const kind = mbKind
+    const kind = mbKind,
+      who = mbSubjectKind === 'learner_profile' ? 'Este perfil' : 'Esta conta'
     confirm({
-      title: kind === 'mute' ? 'Silenciar esta conta?' : 'Afastar esta conta?',
+      title:
+        kind === 'mute'
+          ? `Silenciar ${mbSubjectKind === 'learner_profile' ? 'este perfil' : 'esta conta'}?`
+          : `Afastar ${mbSubjectKind === 'learner_profile' ? 'este perfil' : 'esta conta'}?`,
       message:
         kind === 'mute'
-          ? `Esta conta não pode postar em ${spaceName} até alguém da equipe tirar o silêncio.`
-          : `Esta conta não posta nem reage em ${spaceName} até alguém da equipe tirar o afastamento.`,
+          ? `${who} não pode postar em ${spaceName} até alguém da equipe tirar o silêncio.`
+          : `${who} não posta nem reage em ${spaceName} até alguém da equipe tirar o afastamento.`,
       confirmText: kind === 'mute' ? 'Silenciar' : 'Afastar',
       confirmVariant: 'destructive',
       onConfirm: () =>
         run(
           async () => {
-            await apiSend(`/api/hub/admin/${kind === 'mute' ? 'mutes' : 'bans'}`, 'POST', {
-              userId,
+            await sendOperation(`/api/hub/admin/${kind === 'mute' ? 'mutes' : 'bans'}`, 'POST', {
+              subject:
+                mbSubjectKind === 'learner_profile'
+                  ? { kind: 'learner_profile', profileId: userId }
+                  : { kind: 'adult_account', accountId: userId },
               spaceId,
               reason: mbReason.trim() || null,
             })
@@ -492,18 +641,23 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   }
 
   function lift(mb: HubMuteBanView) {
-    const mute = mb.kind === 'mute'
+    if (!mb.subject) {
+      toast.error('Este registro aguarda conferência de identidade.')
+      return
+    }
+    const mute = mb.kind === 'mute',
+      who = mb.subject.kind === 'learner_profile' ? 'Este perfil' : 'Esta conta'
     confirm({
       title: mute ? 'Tirar o silêncio?' : 'Tirar o afastamento?',
       message: mute
-        ? `Esta conta volta a poder postar em ${spaceName}.`
-        : `Esta conta volta a postar e reagir em ${spaceName}.`,
+        ? `${who} volta a poder postar em ${spaceName}.`
+        : `${who} volta a postar e reagir em ${spaceName}.`,
       confirmText: mute ? 'Tirar o silêncio' : 'Tirar o afastamento',
       onConfirm: () =>
         run(
           () =>
-            apiSend(`/api/hub/admin/${mute ? 'mutes' : 'bans'}/remove`, 'POST', {
-              userId: mb.userId,
+            sendOperation(`/api/hub/admin/${mute ? 'mutes' : 'bans'}/remove`, 'POST', {
+              subject: mb.subject,
               spaceId,
             }),
           mute ? 'Silêncio tirado.' : 'Afastamento tirado.',
@@ -518,7 +672,11 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   const ready = status === 'ready'
   const tabs = [
     { value: 'aprovar', label: `Para aprovar${ready ? ` (${pendingTotal})` : ''}` },
-    { value: 'denuncias', label: `Denúncias${ready ? ` (${reportsTotal})` : ''}` },
+    {
+      value: 'denuncias',
+      label: `Denúncias${ready && reportsState === 'available' ? ` (${reportsTotal})` : ''}`,
+    },
+    { value: 'recursos', label: `Pedidos de revisão${ready ? ` (${appealsTotal})` : ''}` },
     ...(showSilenced ? [{ value: 'silenciados', label: 'Silenciados' }] : []),
   ]
   const off = busy || !canWrite
@@ -531,6 +689,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
         title="Moderação"
         description="As publicações que esperam aprovação e as denúncias da comunidade. Cada ação pede confirmação antes de valer."
       />
+      <ComunidadeTabs />
       {!canWrite ? <ReadOnlyNotice /> : null}
 
       <Field label="Espaço" htmlFor="mod-space">
@@ -541,6 +700,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
             setSpaceId(event.target.value)
             setPendingOffset(0)
             setReportsOffset(0)
+            setAppealsOffset(0)
           }}
         >
           <option value="">Todos os espaços</option>
@@ -572,11 +732,29 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
             pending.map((item) => (
               <Card key={item.id} className="space-y-4 rounded-[18px] p-5">
                 <ModeratedContent content={item} />
+                {item.authorKind !== 'adult_account' && item.authorKind !== 'learner_profile' ? (
+                  <>
+                    <p className="text-sm text-muted-foreground">
+                      Identidade legada ainda não conferida. A equipe pode remover este conteúdo
+                      concreto por segurança.
+                    </p>
+                    <Button variant="outline" disabled={off} onClick={() => removeUnknown(item)}>
+                      Remover conteúdo
+                    </Button>
+                  </>
+                ) : null}
                 <div className="flex flex-wrap gap-2">
                   <Button
                     className="min-h-11 px-4"
-                    disabled={off}
-                    title={readOnlyHint}
+                    disabled={
+                      off ||
+                      (item.authorKind !== 'adult_account' && item.authorKind !== 'learner_profile')
+                    }
+                    title={
+                      item.authorKind !== 'adult_account' && item.authorKind !== 'learner_profile'
+                        ? 'Aguarda conferência de identidade.'
+                        : readOnlyHint
+                    }
                     onClick={() => approve(item)}
                   >
                     Aprovar e publicar
@@ -584,8 +762,15 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
                   <Button
                     className="min-h-11 px-4"
                     variant="outline"
-                    disabled={off}
-                    title={readOnlyHint}
+                    disabled={
+                      off ||
+                      (item.authorKind !== 'adult_account' && item.authorKind !== 'learner_profile')
+                    }
+                    title={
+                      item.authorKind !== 'adult_account' && item.authorKind !== 'learner_profile'
+                        ? 'Aguarda conferência de identidade.'
+                        : readOnlyHint
+                    }
                     onClick={() => reject(item)}
                   >
                     Não publicar
@@ -607,6 +792,15 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
         <section aria-label="Denúncias" className="space-y-3">
           {status === 'loading' ? (
             <ListSkeleton label="Carregando as denúncias" />
+          ) : reportsState === 'protected_hold' ? (
+            <Card className="space-y-2 rounded-[18px] p-5" role="status">
+              <p className="font-semibold">Histórico reservado ao canal protegido de segurança</p>
+              <p className="text-sm text-muted-foreground">
+                Os relatos não ficam na fila comum. O histórico está em qualificação para
+                encaminhamento protegido. As publicações para aprovar e os pedidos de revisão
+                continuam disponíveis nas outras abas.
+              </p>
+            </Card>
           ) : reports.length === 0 ? (
             <div className="rounded-[18px] border border-border bg-card">
               <EmptyState zappy="celebrating" title="Nenhuma denúncia aberta." />
@@ -633,7 +827,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
                       <span className="font-medium">Motivo:</span> {r.reason}
                     </p>
                     <PersonDetails
-                      audience={audience}
+                      kind={r.reporterKind}
                       identity={r.reporterIdentity}
                       displayName={r.reporterDisplayName}
                       userId={r.reporterId}
@@ -682,11 +876,90 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
               )
             })
           )}
+          {reportsState === 'available' ? (
+            <Pagination
+              total={reportsTotal}
+              limit={PAGE}
+              offset={reportsOffset}
+              onChange={setReportsOffset}
+            />
+          ) : null}
+        </section>
+      ) : null}
+
+      {activeTab === 'recursos' && status !== 'error' ? (
+        <section aria-label="Pedidos de revisão" className="space-y-3">
+          {status === 'loading' ? (
+            <ListSkeleton label="Carregando os pedidos de revisão" />
+          ) : appeals.length === 0 ? (
+            <div className="rounded-[18px] border border-border bg-card">
+              <EmptyState zappy="celebrating" title="Nenhum pedido de revisão aberto." />
+            </div>
+          ) : (
+            appeals.map((a) => (
+              <Card key={a.id} className="space-y-4 rounded-[18px] p-5">
+                <div className="space-y-2 rounded-xl border border-border bg-muted/40 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-semibold">
+                      Pedido de {a.authorDisplayName ?? 'quem publicou'}
+                    </span>
+                    <time className="text-xs text-muted-foreground" dateTime={a.createdAt}>
+                      {formatDate(a.createdAt)}
+                    </time>
+                  </div>
+                  <p className="whitespace-pre-wrap text-sm">{a.message}</p>
+                  <p className="text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">Motivo da remoção:</span>{' '}
+                    {a.moderationReason ?? 'sem motivo escrito'}
+                  </p>
+                  {removedByLabel(a.removedBy) ? (
+                    <p className="text-sm text-muted-foreground" data-testid="recurso-quem-tirou">
+                      <span className="font-medium text-foreground">Quem tirou do ar:</span>{' '}
+                      {removedByLabel(a.removedBy)}
+                    </p>
+                  ) : null}
+                </div>
+                {a.content ? (
+                  <div className="space-y-1 rounded-xl border p-4 text-sm">
+                    <p className="text-xs text-muted-foreground">
+                      {a.content.spaceName} · {a.content.channelName} ·{' '}
+                      {a.targetType === 'thread' ? 'tópico' : 'comentário'}
+                    </p>
+                    {a.content.title ? <p className="font-semibold">{a.content.title}</p> : null}
+                    <div className="lesson-prose">{renderUgcMarkdown(preview(a.content.body))}</div>
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
+                    O conteúdo não existe mais.
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    className="min-h-11 px-4"
+                    disabled={off || !a.content}
+                    title={readOnlyHint}
+                    onClick={() => decideAppeal(a, 'accept')}
+                  >
+                    Voltar ao ar
+                  </Button>
+                  <Button
+                    className="min-h-11 px-4"
+                    variant="outline"
+                    disabled={off}
+                    title={readOnlyHint}
+                    onClick={() => decideAppeal(a, 'deny')}
+                  >
+                    Manter fora do ar
+                  </Button>
+                </div>
+              </Card>
+            ))
+          )}
           <Pagination
-            total={reportsTotal}
+            total={appealsTotal}
             limit={PAGE}
-            offset={reportsOffset}
-            onChange={setReportsOffset}
+            offset={appealsOffset}
+            onChange={setAppealsOffset}
           />
         </section>
       ) : null}
@@ -705,11 +978,25 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       {activeTab === 'silenciados' && showSilenced && spaceId ? (
         <section aria-label="Silenciados" className="space-y-3">
           <Card className="space-y-3 rounded-[18px] p-5">
+            <Field label="Tipo de identidade" htmlFor="mb-subject-kind">
+              <Select
+                id="mb-subject-kind"
+                value={mbSubjectKind}
+                onChange={(event) =>
+                  setMbSubjectKind(
+                    event.target.value === 'adult_account' ? 'adult_account' : 'learner_profile',
+                  )
+                }
+              >
+                <option value="learner_profile">Perfil da criança</option>
+                <option value="adult_account">Conta adulta</option>
+              </Select>
+            </Field>
             <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
               <Field
-                label="Conta (ID)"
+                label="Sujeito (ID)"
                 htmlFor="mb-user"
-                hint="Na ficha da conta, abra Detalhes técnicos e copie o ID da conta."
+                hint="Escolha o tipo exato e copie o ID da ficha correspondente. O servidor confere a identidade atual."
               >
                 <Input
                   id="mb-user"
@@ -764,13 +1051,21 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
                   ) : null}
                   <details className="text-xs text-muted-foreground">
                     <summary className="cursor-pointer">Detalhes técnicos</summary>
-                    <p className="mt-1 break-all font-mono">Conta (ID): {mb.userId}</p>
+                    <p className="mt-1 break-all font-mono">
+                      {mb.subject?.kind === 'learner_profile'
+                        ? 'Perfil (ID)'
+                        : mb.subject?.kind === 'adult_account'
+                          ? 'Conta (ID)'
+                          : 'Identidade pendente'}
+                      : {mb.userId}
+                    </p>
                   </details>
                 </div>
                 <Button
                   className="min-h-11 px-4"
                   variant="outline"
-                  disabled={busy}
+                  disabled={busy || !mb.subject}
+                  title={!mb.subject ? 'Aguarda conferência de identidade.' : undefined}
                   onClick={() => lift(mb)}
                 >
                   {mb.kind === 'mute' ? 'Tirar o silêncio' : 'Tirar o afastamento'}

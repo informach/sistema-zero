@@ -17,6 +17,8 @@ export function createAuditStage(deps: { emitter: AuditEmitter }): Stage {
   return {
     name: 'audit',
     run(ctx: GatewayContext) {
+      // Casos protegidos mantêm evidência no dono; nenhum ator/alvo vai à auditoria comum.
+      if (ctx.route?.route.telemetry === 'protected') return undefined
       const configuredAudit = ctx.route?.route.audit
       const impersonationWrite =
         ctx.user?.impersonatorId !== undefined && ctx.user.impersonationMode === 'write'

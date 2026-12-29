@@ -1,6 +1,9 @@
 import { preserve } from 'railway/iac'
+import { gatedStagingVariables, type StagingGateEnv } from './staging-gates.mjs'
 
-// Apenas nomes. Valores e referências permanecem no Railway de cada ambiente.
+// Apenas nomes. Valores e referências permanecem no Railway de cada ambiente. As variáveis que só
+// existem com um serviço do staging com portão (a `ESCOLA_URL` do institutions, com o `escola`)
+// moram em `staging-gates.mjs` e entram aqui só com o portão aberto.
 const common: Record<string, string[]> = {
   hub: [
     'ADULT_BFF_BASE_URL',
@@ -16,6 +19,9 @@ const common: Record<string, string[]> = {
     'PORT',
   ],
   catalog: [
+    'FAMILY_CHECKOUT_TERMS_VERSION',
+    'FAMILY_COMMERCE_ENABLED',
+    'FAMILY_QUOTE_TTL_SECONDS',
     'DATABASE_POOL_MAX',
     'DATABASE_URL',
     'INTERNAL_API_TOKEN',
@@ -439,6 +445,7 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_PUBLIC_URL',
     'R2_SECRET_ACCESS_KEY',
+    'R2_UGC_BUCKET',
     'STUDIO_PRO_RUNTIME_TOKEN',
     'STUDIO_PRO_RUNTIME_URL',
     'VIMEO_ACCESS_TOKEN',
@@ -500,35 +507,385 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_SECRET_ACCESS_KEY',
   ],
+  // Serviço de IA (05/12/2026), só no staging por enquanto (`staging-services/ai.json`). Destinado a centralizar
+  // OpenAI, Anthropic e OpenRouter após o corte dos consumidores na etapa2. As chaves da OpenAI e da Anthropic nascem com o valor
+  // `pendente` (conta como ausente): trocar no painel não exige mudar este arquivo.
+  ai: [
+    'AI_HMAC_SECRET',
+    'GATEWAY_URL',
+    'AI_MODEL_HELPDESK',
+    'AI_MODEL_MARKETING',
+    'AI_MODEL_PENSA',
+    'AI_MODEL_ZAPPY',
+    'ANTHROPIC_API_KEY',
+    'DATABASE_URL',
+    'HOST',
+    'INTERNAL_API_TOKEN',
+    'NODE_ENV',
+    'OPENAI_API_KEY',
+    'OPENROUTER_API_KEY',
+    'PORT',
+  ],
+  // Instituições (28/11/2026), só no staging por enquanto: a definição mora em
+  // `staging-services/` e o serviço não tem entrada em `extra.production`. Criar as variáveis no
+  // painel do staging antes do push que declara o serviço.
+  institutions: [
+    'APP_ENV',
+    // Lote 11 (28/11/2026): o link do e-mail do convite e a borda (consumidor HMAC `institutions`,
+    // o MESMO segredo do gateway). Criar no painel do staging antes do push.
+    'COMMUNITY_URL',
+    'DATABASE_URL',
+    // A2 do Sistema Zero Escola (05/12/2026): a `ESCOLA_URL` (a base do app Escola no link do
+    // convite da equipe da escola) NÃO mora aqui: ela entra com o portão do `escola`
+    // (`staging-gates.mjs`, `variables.institutions`), só com `ESCOLA_SERVICE_ID`. Criar no painel
+    // do staging (o domínio do serviço `escola`) na ativação, antes da variável de repositório.
+    'GATEWAY_URL',
+    'INSTITUTIONS_HMAC_SECRET',
+    // Reconciliação durável de vínculos: 30000 ms, obrigatoriamente > 0 em staging/produção.
+    'IDENTITY_SYNC_INTERVAL_MS',
+    'INTERNAL_API_TOKEN',
+    // Lote 16 (29/11/2026): a base do app Kids nos links dos e-mails do plano de cortesia. E1 do
+    // Sistema Zero Escola (04/12/2026): a cortesia saiu e o serviço não lê mais esta variável; ela
+    // fica na lista até sair do painel do staging (sobrar no painel não quebra o boot).
+    'KIDS_COMMUNITY_URL',
+    'METRICS_TOKEN',
+    // Multiplayer na escola (23/12/2026): o endereço privado do serviço de salas e o token PRÓPRIO
+    // do par (o mesmo valor de `MP_SCHOOL_TOKEN` do multiplayer). Criar no painel do staging (com
+    // `pendente` até o valor real, que conta como ausente) antes de esta lista chegar à origin; sem
+    // os dois, as salas de jogo da escola ficam indisponíveis.
+    'MULTIPLAYER_SCHOOL_TOKEN',
+    'MULTIPLAYER_SCHOOL_URL',
+    'NODE_ENV',
+    'PORT',
+  ],
+  // App Escola (A1 do Sistema Zero Escola, 05/12/2026), só no staging: a definição mora em
+  // `staging-services/` e o serviço não tem entrada em `extra.production`. É o BFF do member-shell
+  // como o Família: a borda, a verificação do token pelo JWKS do gateway e o consumidor HMAC
+  // `member-shell`. Os valores são os mesmos do `community` do staging. Criar no painel do staging
+  // antes da variável de repositório `RAILWAY_ESCOLA_SERVICE_ID`, que põe o serviço na IaC
+  // (`staging-gates.mjs`).
+  escola: [
+    // Lote F: a `FAMILIA_URL` (o QR e o endereço impresso do bilhete da família,
+    // `<FAMILIA_URL>/bilhete#codigo=…`) é a URL pública do Família (a do `community`), que agora tem
+    // o `/bilhete`. Entra com o portão do `escola` (o serviço só é declarado com
+    // `ESCOLA_SERVICE_ID`): criar no painel na ativação (A1, passo 3), antes da variável de
+    // repositório. Sem ela, o bilhete sai sem QR, com o caminho da Conta em texto.
+    // A4: a aula da professora usa as rotas de aula do member-shell, como o Família: o R2 (anexos e
+    // envios) e os runtimes do Estúdio (Pro e Python), com os valores do `community`. Revisão da A4:
+    // a voz do Zappy (ElevenLabs) saiu com as rotas do Estúdio livre, que a aula não chama.
+    // Revisão da A4: a base do QR e do link do certificado (`<APP_PUBLIC_URL>/validar/<id>`). O
+    // Escola não tem a página `/validar`: o valor do staging é a URL pública do Família (a do
+    // `community`), que a serve. Sem ela o certificado sai sem QR. As outras rotas do member-shell
+    // que leem a variável como a própria origem (publicar no Mural, OpenRouter, Estúdio livre,
+    // arquivos do avatar e da morada) não existem no Escola (`escola/tests/aula-rotas.test.ts`).
+    'APP_PUBLIC_URL',
+    'FAMILIA_URL',
+    'GATEWAY_URL',
+    'JWT_AUDIENCE',
+    'JWT_ISSUER',
+    'JWT_JWKS_URL',
+    'MEMBER_SHELL_HMAC_SECRET',
+    'NODE_ENV',
+    'PORT',
+    'R2_ACCESS_KEY_ID',
+    'R2_ACCOUNT_ID',
+    'R2_BUCKET',
+    'R2_PRIVATE_BUCKET',
+    'R2_PUBLIC_URL',
+    'R2_SECRET_ACCESS_KEY',
+    'R2_UGC_BUCKET',
+    'STUDIO_PRO_RUNTIME_TOKEN',
+    'STUDIO_PRO_RUNTIME_URL',
+    'STUDIO_PYTHON_FRAME_ORIGINS',
+    'STUDIO_PYTHON_LANGUAGE_TOKEN',
+    'STUDIO_PYTHON_LANGUAGE_URL',
+    'STUDIO_PYTHON_RUNTIME_TOKEN',
+    'STUDIO_PYTHON_RUNTIME_URL',
+  ],
+  // Serviço Multiplayer (lote 6.1, 07/12/2026), só no staging: a definição mora em
+  // `staging-services/` atrás do portão `MULTIPLAYER_SERVICE_ID` e não tem entrada em
+  // `extra.production`. O banco é só `MP_DATABASE_URL` (o mesmo Postgres, schema `multiplayer`).
+  // Criar no painel do staging antes da variável de repositório `RAILWAY_MULTIPLAYER_SERVICE_ID`.
+  multiplayer: [
+    'APP_ENV',
+    'DATABASE_POOL_MAX',
+    'HOST',
+    'INTERNAL_API_TOKEN',
+    'MP_DATABASE_URL',
+    // Etapa 5.1 (direitos): a regra de quem abre sala (`construction` ou `members`), o endereço
+    // interno do Members e o token exclusivo da pergunta (`${{members.MEMBERS_MULTIPLAYER_HOSTING_TOKEN}}`).
+    'MP_HOSTING_POLICY',
+    // Multiplayer na escola (23/12/2026): o endereço privado do serviço das escolas (a turma de agora
+    // do aluno do crachá) e o token PRÓPRIO do par (o mesmo valor de `MULTIPLAYER_SCHOOL_TOKEN` do
+    // institutions), usado nos dois sentidos. Criar no painel com `pendente` antes de esta lista
+    // chegar à origin; sem os dois, o aluno da escola não joga.
+    'MP_INSTITUTIONS_URL',
+    'MP_MEMBERS_HOSTING_TOKEN',
+    'MP_MEMBERS_URL',
+    // Etapa 5.5c: o token exclusivo do aviso imediato que o Members e o Auth mandam ao serviço
+    // (`MULTIPLAYER_REVOCATION_TOKEN` dos dois). Sem ele, a rota do aviso não existe.
+    'MP_REVOCATION_TOKEN',
+    'MP_SCHOOL_TOKEN',
+    // Etapa 6.4: a base dos endereços assinados das cópias seladas dos projetos salvos (a mesma
+    // origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a sala do projeto salvo
+    // não abre.
+    'MP_SAVED_PROJECT_STORAGE_BASE_URL',
+    'MP_SOCKET_TICKET_KEYS',
+    // Mundo 3D na sala online (23/12/2026): a base do studio-runtime do ambiente, que monta o mapa
+    // do mundo (o serviço nunca roda o código da criança), e o segredo PRÓPRIO da foto (o mesmo
+    // valor do `MULTIPLAYER_WORLD_MAP_SECRET` do Worker; nunca o `STUDIO_PRO_RUNTIME_TOKEN`).
+    // Criar no painel com `pendente` antes de esta lista chegar à origin; sem os dois, o Mundo 3D
+    // continua recusado.
+    'MP_WORLD_MAP_RUNTIME_URL',
+    'MP_WORLD_MAP_SECRET',
+    // Etapa 6.5 (retomada): o bucket PRIVADO do R2 dos checkpoints e do diário, a credencial do
+    // serviço e o anel de chaves próprio do diário (`id:base64`, a primeira cifra). Criar no painel
+    // (com `pendente` até o valor real, que conta como ausente) antes de esta lista chegar à
+    // origin; sem os valores reais, a retomada fica desligada.
+    'MP_CHECKPOINT_R2_BUCKET',
+    'MP_JOURNAL_KEYS',
+    // MP-54 (capacidade e custo): a capacidade ativa global (só BAIXA o teto da versão: 21 salas
+    // sem certificado de carga; acima disso o serviço não sobe) e o orçamento mensal em reais dos
+    // alertas de 70/85/95% no Admin. Os dois são opcionais: ausentes (ou `pendente`), vale o teto e
+    // o painel fica sem orçamento. Criar no painel do staging depois de esta lista chegar à origin.
+    'MP_MAX_ACTIVE_ROOMS',
+    'MP_MONTHLY_BUDGET_BRL',
+    // Etapa 6.6 (várias réplicas): o Redis da presença dos nós (`${{redis-multiplayer.REDIS_URL}}`),
+    // o segredo da assinatura dos anúncios e o endereço interno anunciado (`auto`: o IP privado da
+    // réplica). Criar no painel na ativação, antes da variável de repositório.
+    'MP_NODE_ADDRESS',
+    'MP_NODE_REGISTRY_KEY',
+    // MP-59 (27/12/2026): os anéis com `kid` do bilhete do socket (o MESMO valor do
+    // `MULTIPLAYER_SOCKET_TICKET_KEYS` do api-gateway) e do anúncio dos nós. Opcionais: ausentes
+    // (ou `pendente`), vale só a chave de antes. Criar no painel depois de esta lista chegar à
+    // origin; o roteiro dos três passos está em `docs/operacao/multiplayer/rotacao-chaves.md`.
+    'MP_NODE_REGISTRY_KEYS',
+    'MP_REDIS_URL',
+    'NODE_ENV',
+    'PORT',
+    'R2_ACCESS_KEY_ID',
+    'R2_ACCOUNT_ID',
+    'R2_SECRET_ACCESS_KEY',
+  ],
+}
+
+const platformVariables: Record<string, string[]> = {
+  institutions: ['ESCOLA_URL', 'HOST'],
+  escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],
+  ai: [],
+  multiplayer: [],
+}
+
+// Conexões dos serviços existentes na promoção integrada. Nunca herdar o conjunto
+// de staging, que contém configurações de homologação e restrições de teste.
+const productionConnections: Record<string, string[]> = {
+  auth: [
+    'ADULT_REMOVAL_V2_ENABLED',
+    'ARQUIPELAGO_BASE_URL',
+    'ARQUIPELAGO_INTERNAL_TOKEN',
+    'HELPDESK_BASE_URL',
+    'HELPDESK_INTERNAL_TOKEN',
+    'HUB_BASE_URL',
+    'HUB_INTERNAL_TOKEN',
+    'INSTITUTIONS_BASE_URL',
+    'INSTITUTIONS_INTERNAL_TOKEN',
+    'LEARNER_REMOVAL_ENABLED',
+    'MULTIPLAYER_REVOCATION_TOKEN',
+    'MULTIPLAYER_REVOCATION_URL',
+    'PROFILE_MERGE_ENABLED',
+  ],
+  members: [
+    'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+    'MEMBERS_MULTIPLAYER_HOSTING_TOKEN',
+    'MULTIPLAYER_HOSTED_PLAY_RULE',
+    'MULTIPLAYER_REVOCATION_TOKEN',
+    'MULTIPLAYER_REVOCATION_URL',
+    'R2_ACCESS_KEY_ID',
+    'R2_ACCOUNT_ID',
+    'R2_PRIVATE_BUCKET',
+    'R2_SECRET_ACCESS_KEY',
+    'R2_UGC_BUCKET',
+    'VIMEO_ACCESS_TOKEN',
+  ],
+  admin: ['ADMIN_HMAC_SECRET'],
+  catalog: ['MEMBERS_BASE_URL', 'MEMBERS_INTERNAL_TOKEN'],
+  'api-gateway': [
+    'ADMIN_HMAC_SECRET',
+    'AI_HMAC_SECRET',
+    'AI_INTERNAL_TOKEN',
+    'AI_URL',
+    'INSTITUTIONS_HMAC_SECRET',
+    'INSTITUTIONS_INTERNAL_TOKEN',
+    'INSTITUTIONS_URL',
+    'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+    'MULTIPLAYER_INTERNAL_TOKEN',
+    'MULTIPLAYER_SOCKET_ORIGINS',
+    'MULTIPLAYER_SOCKET_TICKET_KEYS',
+    'MULTIPLAYER_URL',
+  ],
+  community: [
+    'KIDS_COMMUNITY_URL',
+    'MULTIPLAYER_FAMILY_CONTROLS',
+    'MULTIPLAYER_HOSTED_PLAY_RULE',
+    'MULTIPLAYER_SOCKET_URL',
+  ],
+  'community-kids': [
+    'COMMUNITY_URL',
+    'MULTIPLAYER_FAMILY_CONTROLS',
+    'MULTIPLAYER_HOSTED_PLAY_RULE',
+    'MULTIPLAYER_SOCKET_URL',
+  ],
+  'arquipelago-api': ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
+  helpdesk: ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
+  hub: [
+    'AUTH_BASE_URL',
+    'AUTH_INTERNAL_TOKEN',
+    'MULTIPLAYER_REVOCATION_TOKEN',
+    'MULTIPLAYER_REVOCATION_URL',
+  ],
+  funnel: ['FAMILY_COMMERCE_ENABLED'],
 }
 
 const extra: Record<string, Record<string, string[]>> = {
   staging: {
-    'arquipelago-api': [],
+    'arquipelago-api': [
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'AUTH_BASE_URL',
+      'AUTH_INTERNAL_TOKEN',
+    ],
     'live-recorder': [],
-    hub: [],
-    catalog: [],
+    // A6: criadas apenas no staging, sem deploy. Não declarar preserve em produção.
+    hub: [
+      'AUTH_BASE_URL',
+      'AUTH_INTERNAL_TOKEN',
+      // Multiplayer, MP-25 (24/12/2026): o aviso de publicação retirada (endereço privado e o
+      // token igual ao `MP_REVOCATION_TOKEN` do multiplayer, o mesmo par do Members e do Auth).
+      // Só no staging, como o serviço.
+      'MULTIPLAYER_REVOCATION_TOKEN',
+      'MULTIPLAYER_REVOCATION_URL',
+    ],
+    // Catálogo aberto: criadas em staging sem deploy; não preservar em produção.
+    catalog: ['MEMBERS_BASE_URL', 'MEMBERS_INTERNAL_TOKEN'],
     referrals: [],
     payments: [],
-    'api-gateway': [],
+    // Instituições (28/11/2026): o serviço só existe no staging, então a URL e o token interno
+    // ficam fora da lista comum (a produção não tem as variáveis). Lote 11: o segredo do
+    // consumidor HMAC `institutions` (o MESMO do serviço).
+    'api-gateway': [
+      'INSTITUTIONS_HMAC_SECRET',
+      'INSTITUTIONS_INTERNAL_TOKEN',
+      'INSTITUTIONS_URL',
+      // P1-05: par exclusivo Gateway/Members criado só no staging, sem deploy.
+      'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+      // P1-10: mesmo par Admin/Gateway criado na staging; recebe no próximo deploy com gates.
+      'ADMIN_HMAC_SECRET',
+      // Serviço de IA (05/12/2026), só no staging: a rota /ai/* existe com AI_URL; o token é o
+      // INTERNAL_API_TOKEN do serviço (referência no painel).
+      'AI_HMAC_SECRET',
+      'AI_INTERNAL_TOKEN',
+      'AI_URL',
+      // Borda do Multiplayer (lote 6.3, MP-20): `MULTIPLAYER_URL`, `MULTIPLAYER_INTERNAL_TOKEN` e
+      // `MULTIPLAYER_SOCKET_ORIGINS` entram pelo portão do serviço (`staging-gates.mjs`), só com
+      // `RAILWAY_MULTIPLAYER_SERVICE_ID` preenchida. Sem elas, a borda não tem rota nem socket.
+    ],
     fiscal: [],
     marketing: [],
-    auth: [],
-    messaging: [],
+    auth: [
+      'ADULT_REMOVAL_V2_ENABLED',
+      // Multiplayer, Etapa 5.5c (21/12/2026): o aviso imediato ao serviço (endereço privado e o
+      // token igual ao `MP_REVOCATION_TOKEN` do multiplayer). Só no staging, como o serviço.
+      'MULTIPLAYER_REVOCATION_TOKEN',
+      'MULTIPLAYER_REVOCATION_URL',
+      'HUB_BASE_URL',
+      'HUB_INTERNAL_TOKEN',
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'LEARNER_REMOVAL_ENABLED',
+      'HELPDESK_BASE_URL',
+      'HELPDESK_INTERNAL_TOKEN',
+      'ARQUIPELAGO_BASE_URL',
+      'ARQUIPELAGO_INTERNAL_TOKEN',
+      // Lote M do Sistema Zero Escola (08/12/2026): a junção do perfil da escola no da família.
+      // Criar no painel do staging antes de ligar; o serviço das escolas só existe no staging.
+      'PROFILE_MERGE_ENABLED',
+      'INSTITUTIONS_BASE_URL',
+      'INSTITUTIONS_INTERNAL_TOKEN',
+    ],
+    // O número fica no painel. Preservar o filtro enquanto o remetente de teste
+    // estiver conectado evita liberar a fila compartilhada para outros destinatários.
+    messaging: ['WA_TEST_RECIPIENT'],
     'marketing-app': [],
-    helpdesk: [],
+    helpdesk: [
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'AUTH_BASE_URL',
+      'AUTH_INTERNAL_TOKEN',
+    ],
     'evolution-api': [],
     // Casca isolada da prévia do Clássico (etapa 4 da missão do Estúdio, 20/11/2026): só staging.
     // O endereço dos exemplos grandes da galeria do Estúdio (o R2 público do ambiente, lote 9 de
     // 22/11/2026): staging; a origem própria de produção é declarada na CT04.
-    community: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
-    funnel: [],
+    community: [
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'KIDS_COMMUNITY_URL',
+      // Multiplayer, Etapa 5.2 (11/12/2026): `on` mostra as chaves de jogar online na aba Limites.
+      // Só quando o Multiplayer abrir para as famílias (depois dos convites da 5.3).
+      'MULTIPLAYER_FAMILY_CONTROLS',
+      // Multiplayer, MP-28 (24/12/2026): `enforced` liga a regra de hospedagem dos jogos do Mural
+      // (T + 12 meses) na staging; `observed` (o valor criado) só observa até a dona ver a prévia.
+      'MULTIPLAYER_HOSTED_PLAY_RULE',
+    ],
+    // O checkout de homologação usa a chave também no Funnel. O valor fica no Railway.
+    funnel: ['FAMILY_COMMERCE_ENABLED'],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
-    members: ['CENARIOS_MODO', 'CENARIOS_REGIOES', 'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL'],
+    members: [
+      // Multiplayer, MP-28 (24/12/2026): `enforced` liga a regra de hospedagem dos jogos do Mural
+      // (T + 12 meses) na staging; `observed` (o valor criado) só observa até a dona ver a prévia.
+      'MULTIPLAYER_HOSTED_PLAY_RULE',
+      'CENARIOS_MODO',
+      'CENARIOS_REGIOES',
+      'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL',
+      'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+      // Multiplayer, Etapa 5.1 (11/12/2026): o token exclusivo da pergunta "quem pode hospedar"
+      // (o mesmo valor de `MP_MEMBERS_HOSTING_TOKEN` do multiplayer). Só no staging, como o serviço.
+      'MEMBERS_MULTIPLAYER_HOSTING_TOKEN',
+      // Multiplayer, Etapa 5.5c (21/12/2026): o aviso imediato ao serviço (endereço privado e o
+      // token igual ao `MP_REVOCATION_TOKEN` do multiplayer). Só no staging, como o serviço.
+      'MULTIPLAYER_REVOCATION_TOKEN',
+      'MULTIPLAYER_REVOCATION_URL',
+      // Proposta Família, item 10 (06/12/2026): leitura das criações no bucket privado, com a
+      // mesma credencial do `community`. Criadas só no staging, sem deploy; produção recebe na
+      // promoção do item 10 (aí passam para `common`).
+      'R2_ACCESS_KEY_ID',
+      'R2_ACCOUNT_ID',
+      'R2_PRIVATE_BUCKET',
+      'R2_SECRET_ACCESS_KEY',
+      // As criações moram no bucket UGC (o mesmo nome do `community`).
+      'R2_UGC_BUCKET',
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'VIMEO_ACCESS_TOKEN',
+    ],
     'helpdesk-app': [],
-    admin: ['COURSE_PUBLICATION_SOURCE_TOKEN'],
-    'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
+    admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],
+    'community-kids': [
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'COMMUNITY_URL',
+      // Multiplayer, MP-45 (23/12/2026): `on` mostra à criança a aba "Jogar junto" e a sala de
+      // jogo, a mesma chave do Família. Só quando o Multiplayer abrir para as famílias.
+      'MULTIPLAYER_FAMILY_CONTROLS',
+      // Multiplayer, MP-28 (24/12/2026): `enforced` liga a regra de hospedagem dos jogos do Mural
+      // (T + 12 meses) na staging; `observed` (o valor criado) só observa até a dona ver a prévia.
+      'MULTIPLAYER_HOSTED_PLAY_RULE',
+    ],
     'palco-gravacao': [],
+    institutions: [],
+    // A4: a casca da prévia do Clássico na aula, como no Família. Revisão da A4: os exemplos grandes
+    // (`STUDIO_EXAMPLES_ORIGIN`) são da galeria do Estúdio livre, que o Escola não tem.
+    escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],
+    ai: [],
+    multiplayer: [],
   },
   production: {
     'arquipelago-api': [],
@@ -564,7 +921,6 @@ const extra: Record<string, Record<string, string[]>> = {
     ],
     'helpdesk-app': [],
     admin: [
-      'R2_UGC_BUCKET',
       'RELEASE_MAINTENANCE_MODE',
       'SENTRY_DSN',
       'COURSE_PUBLICATION_PEER_TOKEN',
@@ -585,9 +941,29 @@ const extra: Record<string, Record<string, string[]>> = {
   },
 }
 
-export function preservedVariables(environment: string, service: string) {
+/**
+ * Os nomes preservados do serviço no ambiente. `gateEnv` é o ambiente do processo que avalia a
+ * definição (o `railway.ts` passa `process.env`): no staging, as variáveis dos portões abertos
+ * entram junto (`ESCOLA_SERVICE_ID` válida põe a `ESCOLA_URL` no institutions).
+ */
+export function preservedVariables(
+  environment: string,
+  service: string,
+  gateEnv?: StagingGateEnv,
+  platform = false,
+) {
   if (!common[service] || !extra[environment]) throw new Error('Ambiente ou serviço desconhecido')
+  const gated = environment === 'staging' ? gatedStagingVariables(service, gateEnv) : []
+  const specific =
+    platform && Object.hasOwn(platformVariables, service)
+      ? platformVariables[service]
+      : extra[environment][service]
   return Object.fromEntries(
-    [...common[service], ...extra[environment][service]].map((key) => [key, preserve()]),
+    [
+      ...common[service],
+      ...specific,
+      ...gated,
+      ...(platform && environment === 'production' ? (productionConnections[service] ?? []) : []),
+    ].map((key) => [key, preserve()]),
   )
 }

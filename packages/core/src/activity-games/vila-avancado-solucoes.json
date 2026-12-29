@@ -1,0 +1,2398 @@
+[
+  {
+    "key": "olitef-explorador-avancado-autoral-dinheiro",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 3,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Três notas de 2 valem 6 reais. Uma de 5 vale menos.",
+        "hint": "Veja quanto vale cada nota de 2. Some as três antes de comparar com 5."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Quatro moedas de 25 centavos formam 1 real. O valor é igual ao da moeda de Dedé.",
+        "hint": "Junte as moedas de duas em duas. 25 com 25 são 50 centavos."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 3,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "5, 10, 15, 20. Quatro notas de 5 valem uma nota de 20.",
+        "hint": "Três notas de 5 somam 15. Quantas faltam para chegar a 20?"
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-pagamentos",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Banco. Oferece um CDB. Copom. Decide a meta da Selic.",
+        "hint": "Leia de novo: “Oferece um CDB”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "O banco vende o título. A meta da Selic é decidida pelo Copom.",
+        "hint": "Veja quem participa da reunião."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "A oferta mudou, mas a decisão do Copom continuou igual.",
+        "hint": "Leia a decisão do Copom."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-necessidades",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "O kit custa 2 reais a mais, e Debinha já tem lápis.",
+        "hint": "Conte só o que Debinha precisa e compare o gasto total."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Separados custam 8 reais. O kit custa 7 reais.",
+        "hint": "Conte só o que Debinha precisa e compare o gasto total."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "A promoção mudou o total para 6 reais. O kit continua em 7 reais.",
+        "hint": "Conte só o que Debinha precisa e compare o gasto total."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-orcamento",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Dos 9 reais, 4 têm destino. Restam 5 e a compra custa 6.",
+        "hint": "Tire do saldo o que já tem destino. Compare o que sobra com o preço."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "O saldo e a reserva subiram juntos. Ainda há 5 reais livres.",
+        "hint": "Tire do saldo o que já tem destino. Compare o que sobra com o preço."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "Tirando 4 dos 10 reais, há exatamente 6 livres.",
+        "hint": "Tire do saldo o que já tem destino. Compare o que sobra com o preço."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-precos",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "O pacote custa 9 reais. A maçã sozinha custa 5 e atende ao pedido.",
+        "hint": "O preço por maçã pode ser menor e o pacote inteiro custar mais."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "A maçã avulsa custa 6 reais. O pacote com duas custa 11.",
+        "hint": "O preço por maçã pode ser menor e o pacote inteiro custar mais."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 2,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "O pacote com duas custa 11 reais. Duas avulsas custam 12.",
+        "hint": "O preço por maçã pode ser menor e o pacote inteiro custar mais."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-metas",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 3,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Ele começou com 2 e chegou a 8 em três depósitos de 2.",
+        "hint": "Conte os depósitos. Não conte o dinheiro inicial como uma semana."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 4,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "O novo preço exige mais uma semana com depósitos de 2.",
+        "hint": "Conte os depósitos. Não conte o dinheiro inicial como uma semana."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Dedé acrescentou 4 duas vezes. Foram depósitos, sem ganho extra.",
+        "hint": "Conte os depósitos. Não conte o dinheiro inicial como uma semana."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-porcentagem",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Metade de 8 é 4. Metade de 16 é 8.",
+        "hint": "Compare um grupo de cada coleção. Cada metade depende do total."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "Metade de 12 é 6, a parte de Dedé. Metade de 6 é 3. Então 25% de 12 é 3.",
+        "hint": "25% é uma de quatro partes iguais. Também é metade da metade."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Agora cada coleção tem 12. Cada metade tem 6.",
+        "hint": "Compare um grupo de cada coleção. Cada metade depende do total."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-descontos",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "O preço foi de 10 para 8 reais e voltou a 10.",
+        "hint": "A segunda etiqueta muda o preço que ficou depois da primeira."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "De 10 caiu para 8 reais. Somando 1, chega a 9.",
+        "hint": "A segunda etiqueta muda o preço que ficou depois da primeira."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "O aumento começou em 8 reais. O preço final é 12, 2 reais acima do início.",
+        "hint": "A segunda etiqueta muda o preço que ficou depois da primeira."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-juros-simples",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "O grupo foi de 3 para 5 e para 7. Cada salto vale 2.",
+        "hint": "Olhe só o que entrou em cada vez."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "10% de 20 é 2. Em dois meses entraram 4. O total chegou a 24.",
+        "hint": "Uma de dez partes iguais de 20 é 2. Some essa parte duas vezes."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Mudou o início. Os saltos continuam em 3, até chegar a 11.",
+        "hint": "Observe o quanto foi adicionado em cada salto azul."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-juros-compostos",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Na verde, 3 virou 6 e depois 12. O segundo salto vale 6.",
+        "hint": "Na verde, o grupo inteiro vira o tamanho do próximo salto."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "A verde dobra e chega a 4. A azul soma 1 por vez e chega a 3.",
+        "hint": "Na verde, o grupo inteiro vira o tamanho do próximo salto."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Na verde, 2 virou 4 e depois 8. Na azul, terminou em 4.",
+        "hint": "Na verde, o grupo inteiro vira o tamanho do próximo salto."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-credito",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Duas parcelas de 4 dão 8 reais. À vista custa menos, mas deixa menos de 4 para amanhã.",
+        "hint": "Some as duas parcelas de 4. Compare esse total com 7."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Se pagar 7, sobram 3 reais. Falta 1. É preciso rever o plano antes de comprar.",
+        "hint": "Compare o preço à vista com o que sobra depois de reservar."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Dos 11 reais, 4 ficam guardados. Os outros 7 pagam a compra.",
+        "hint": "Compare o preço à vista com o que sobra depois de reservar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-inflacao",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Antes cabiam 4 pães. Depois, só 3.",
+        "hint": "Compare a quantidade de pães que cabe na mesma carteira."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "A diferença entre 5 e 3 é 2. Com o mesmo dinheiro, cabem menos pães.",
+        "hint": "Compare a quantidade de pães que cabe na mesma carteira."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Com os mesmos 15 e o mesmo preço, voltaram a caber 5 pães.",
+        "hint": "Compare a quantidade de pães que cabe na mesma carteira."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-selic",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Selic. Referência para os juros. Contrato. Mostra a taxa combinada.",
+        "hint": "Leia de novo: “Referência para os juros”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "A Selic é uma referência. O empréstimo pode ter outra taxa. Quando a Selic sobe, ele costuma ficar mais caro.",
+        "hint": "Leia a taxa de cada pista antes de responder."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "As taxas coincidiram agora. Outro contrato pode ter condições diferentes.",
+        "hint": "Lembre da taxa do primeiro contrato da loja."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-pib",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "As duas fornadas têm 4 pães. Só o preço subiu.",
+        "hint": "Conte os pães de antes e os de depois."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Desta vez foram feitos 6 pães em vez de 4, pelo mesmo preço.",
+        "hint": "Separe o número de pães do valor em moedas."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "O valor foi de 8 para 15. Preço e quantidade subiram. Isso não mostra como a renda foi dividida.",
+        "hint": "Separe o número de pães do valor em moedas."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-poupar",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "A abre no dia 1. A caixa B só abre no dia 4.",
+        "hint": "Veja primeiro se pode retirar o dinheiro a tempo."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "No dia 5, os dois prazos atendem ao plano de Dedé.",
+        "hint": "Veja primeiro se pode retirar o dinheiro a tempo."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "As duas abrem a tempo. Só B tem pelo menos 8 moedas.",
+        "hint": "Veja se a caixa abre a tempo. Depois veja se as moedas bastam."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-risco",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Crédito. Risco de não receber. Mercado. Risco de queda do preço.",
+        "hint": "Leia de novo: “Risco de não receber”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "A queda do preço de venda é um risco de mercado.",
+        "hint": "O preço mudou ou alguém deixou de pagar?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "O problema foi a falta de pagamento. Isso é risco de crédito.",
+        "hint": "Veja quem deixou de pagar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-renda-fixa",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Vencimento. Data final combinada. Venda antes. Usa o preço do dia.",
+        "hint": "Leia de novo: “Data final combinada”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Na data final, vale o combinado: 9.",
+        "hint": "Procure o valor previsto no contrato."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Vender antes da data pode mudar o valor recebido.",
+        "hint": "Procure o preço que o comprador oferece hoje."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-indexadores",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! CDI. Taxa de juros dos empréstimos entre bancos. IPCA. Mede os preços do que as famílias compram.",
+        "hint": "Leia de novo: “Taxa de juros dos empréstimos entre bancos”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "Para comparar, escolha o mesmo período e o mesmo valor inicial.",
+        "hint": "Leia quanto tempo durou cada plano."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "No exemplo, 2 supera 1 em janeiro. Em outro mês o resultado pode mudar.",
+        "hint": "Compare apenas os ganhos do mesmo mês."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-poupanca",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! Meta da Selic. Ajuda a decidir qual regra vale. Poupança. Conta do banco em que o dinheiro rende.",
+        "hint": "Leia de novo: “Ajuda a decidir qual regra vale”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Com a Selic alta, o ganho é fixo. Com a Selic mais baixa, ele segue a Selic.",
+        "hint": "Leia o que acontece com a Selic alta e com a Selic mais baixa."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Desse lado da régua, o ganho da poupança segue a Selic.",
+        "hint": "A Selic está mais baixa agora. O que a régua diz desse lado?"
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-titulos-publicos",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Tesouro Nacional. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
+        "hint": "Leia de novo: “Recebe o empréstimo”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Os dois são do Tesouro e podem ter horários diferentes.",
+        "hint": "Cada título abre em horários diferentes. Dá para copiar?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "A regra de cada título decide quando o dinheiro pode sair.",
+        "hint": "Procure o serviço disponível neste momento."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-cdb",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! CDB. Empréstimo que você faz ao banco. RDC. Depósito numa cooperativa de crédito.",
+        "hint": "Leia de novo: “Empréstimo que você faz ao banco”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "No RDC, quem recebe o depósito é a cooperativa.",
+        "hint": "O RDC é da cooperativa. Em qual papel ela aparece?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "O CDB é do banco, mesmo quando a posição muda.",
+        "hint": "Veja quem recebeu o dinheiro de cada papel."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-garantias",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! CDB. O FGC protege, até um limite. Fundo. O FGC não protege.",
+        "hint": "Leia de novo: “O FGC protege, até um limite”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "O FGC protege o CDB que segue as regras, até um limite.",
+        "hint": "O FGC protege quem empresta ao banco. Qual dos dois faz isso?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "A corretora vende vários investimentos. Vender no mesmo lugar não dá proteção.",
+        "hint": "Leia o tipo de cada produto. Depois confira em Descoberta o que o FGC cobre."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-acoes",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "No caminho A o preço caiu para 7. No B subiu para 12.",
+        "hint": "Compare cada preço com o valor do começo."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Debinha perdeu 6 moedas e Dedé perdeu 2. Dividir o dinheiro em lugares diferentes se chama diversificar. O risco diminui, mas não some.",
+        "hint": "Conte só as moedas que cada um tinha na padaria."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Ser sócio é ter um pedacinho da empresa. O preço pode subir ou cair.",
+        "hint": "Compare cada preço com o valor do começo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-bolsa",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.",
+        "hint": "Leia de novo: “A bolsa de valores do Brasil”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "O Ibovespa mostra o grupo. Uma ação pode cair enquanto o grupo sobe.",
+        "hint": "O placar junta muitas ações. A loja é só uma delas."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "O placar resume o grupo. A padaria subiu mesmo com o Ibovespa em queda.",
+        "hint": "Compare os dois cartões. Eles mudaram do mesmo jeito?"
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-digital",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Alerta. Alguém pediu seu código. Proteção. Chamar um adulto de confiança.",
+        "hint": "Leia de novo: “Alguém pediu seu código”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "Segredo, pressa e pedido de código são sinais de alerta.",
+        "hint": "Pare antes de responder. Veja os sinais de alerta nas pistas."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "Guarde o código e procure um adulto por outro canal seguro.",
+        "hint": "Leia o novo pedido com calma. Quem pode ter mandado essa foto?"
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-prova",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Pergunta. Mostra o que descobrir. Conferência. Testa a resposta.",
+        "hint": "Leia de novo: “Mostra o que descobrir”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Uma conta nova pode ter outra resposta. Refaça e confira.",
+        "hint": "Veja qual número mudou."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "A letra mudou de lugar. O resultado da conta continua sendo 4.",
+        "hint": "Procure o valor na nova lista."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-01",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! Banco. Oferece contas e guarda dinheiro. Banco Central. Confere se os bancos seguem as regras.",
+        "hint": "Leia de novo: “Oferece contas e guarda dinheiro”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Oferecer uma conta e supervisionar o banco são tarefas diferentes.",
+        "hint": "Procure o atendimento ao cliente."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "A pergunta mudou. A supervisão bancária cabe ao Banco Central.",
+        "hint": "Procure quem verifica as regras."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-02",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! CDI. Taxa de juros dos empréstimos entre bancos. 50% do CDI. Paga a metade do CDI.",
+        "hint": "Leia de novo: “Taxa de juros dos empréstimos entre bancos”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "50% é a metade. A metade de 8 é 4. Dedé ganhou 4 moedas.",
+        "hint": "50% é a metade. Reparta as 8 moedas em dois grupos iguais."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "A régua inteira tem 12 marcas. A metade tem 6. São 6 marcas a menos.",
+        "hint": "Conte as marcas de cada régua. Depois veja a diferença."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-03",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "O saldo de 6 veio do dinheiro inicial e do depósito de Debinha.",
+        "hint": "Confira a origem de cada entrada antes de chamar tudo de ganho."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Dos 3 que entraram, 2 eram de Debinha e só 1 foi rendimento.",
+        "hint": "Confira a origem de cada entrada antes de chamar tudo de ganho."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "O mesmo saldo final pode ter origens diferentes. As 3 moedas vieram de Debinha.",
+        "hint": "Confira a origem de cada entrada antes de chamar tudo de ganho."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-04",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "IPCA. Mostra como variam os preços. IPCA+. Combina inflação e taxa fixa.",
+        "hint": "Leia de novo: “Mostra como variam os preços”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "O Tesouro IPCA+ combina a variação do IPCA com uma taxa fixa.",
+        "hint": "Uma parte segue o IPCA. Procure o nome que tem um sinal de mais."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "O preço de venda antes do vencimento varia, mesmo no IPCA+.",
+        "hint": "Veja quanto ofereceram hoje e ontem."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-05",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Educa+. Pagamentos por 5 anos. RendA+. Pagamentos por 20 anos.",
+        "hint": "Leia de novo: “Pagamentos por 5 anos”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "O RendA+ prevê 240 pagamentos mensais e o Educa+ prevê 60.",
+        "hint": "Compare o número de meses."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Parte do dinheiro volta em cada pagamento. O calendário tem fim.",
+        "hint": "Separe o que voltou do que foi ganho."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-06",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "100% da Selic. Regra de rendimento. Disponibilidade. Quando é possível retirar.",
+        "hint": "Leia de novo: “Regra de rendimento”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Uma regra de rendimento não informa se o serviço está aberto agora.",
+        "hint": "Veja se há alguma pausa no serviço."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Há uma pausa no exemplo. Confira as condições e o horário de volta.",
+        "hint": "Procure a mensagem sobre o serviço."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-07",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! LCI. Empréstimos para casas. LCA. Empréstimos para o campo.",
+        "hint": "Leia de novo: “Empréstimos para casas”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "A LCA ajuda o campo. A LCI ajuda quem compra casas.",
+        "hint": "O A de LCA lembra agronegócio."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "As duas são LCA. Veja sempre o banco, o dia e a regra.",
+        "hint": "Compare os dias de liberação com o dia 8."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-08",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! FGC. Protege depósitos de bancos. FGCoop. Protege depósitos de cooperativas.",
+        "hint": "Leia de novo: “Protege depósitos de bancos”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "O FGCoop cuida das cooperativas de crédito. Ele protege até um limite.",
+        "hint": "Procure o escudo da cooperativa."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Agora quem recebeu foi um banco. O FGC é quem protege, até um limite.",
+        "hint": "Releia o nome do fundo ligado ao banco."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-09",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! Banco. Guarda e empresta dinheiro. Grupo. Vários bancos com o mesmo dono.",
+        "hint": "Leia de novo: “Guarda e empresta dinheiro”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "O dono é o mesmo: o grupo Vila. Para o FGC, os dois contam como um só, com um limite só.",
+        "hint": "Olhe quem é o dono, não o nome do banco."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Os donos são diferentes. Para o FGC, agora contam como dois.",
+        "hint": "Compare os donos dos dois bancos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-10",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! FII. Fundo ligado a prédios e lojas. Fiagro. Fundo ligado ao campo.",
+        "hint": "Leia de novo: “Fundo ligado a prédios e lojas”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "O pagamento anterior não garante o próximo.",
+        "hint": "Procure se já existe um aviso para este mês."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "O pagamento mudou de 3 para 1. O próximo mês ainda é incerto.",
+        "hint": "Compare as duas quantidades recebidas."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-11",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! ETF. Fundo que segue um índice. BDR. Representa algo de outro país.",
+        "hint": "Leia de novo: “Fundo que segue um índice”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "A sigla é a mesma, mas um representa uma empresa e o outro, um fundo.",
+        "hint": "Abra os dois certificados. Veja o que cada um representa."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Cada empresa tem os seus riscos. O valor do dinheiro do outro país também conta.",
+        "hint": "Olhe o que cada empresa faz."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-autoral-distincao-12",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "links": [0, 1],
+            "answer": -1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Você ligou as duas placas! Preço. Quanto vale a ação no dia. Dividendo. Parte do lucro que vai para os sócios.",
+        "hint": "Leia de novo: “Quanto vale a ação no dia”. Qual placa combina?"
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "Uma distribuição passada não promete outra igual.",
+        "hint": "Procure um anúncio para junho."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "Recebeu 6 ao todo. Tirando os 5 da compra, ganhou 1 no exemplo.",
+        "hint": "Junte a venda com o dividendo, sem contar a compra."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-experiencia-orcamento",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 5,
+            "b": 2,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Das 8 moedas, 7 já têm destino. Sobrou 1.",
+        "hint": "Cada moeda vai para um lugar só. Veja o que ficou livre."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 6,
+            "b": 2,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Com 10 na carteira e 8 separadas, ainda restam 2.",
+        "hint": "Cada moeda vai para um lugar só. Veja o que ficou livre."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 4,
+            "b": 4,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          },
+          {
+            "mechanic": "vila",
+            "a": 3,
+            "b": 5,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          },
+          {
+            "mechanic": "vila",
+            "a": 5,
+            "b": 3,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 1
+          }
+        ],
+        "explanation": "Você pode mudar a divisão sem mudar a sobra. De 10, separou 8.",
+        "hint": "Tente 3 e 5. Depois compare com 4 e 4. Veja o que ficou livre."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-experiencia-juros",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 3,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "As duas passam por 2. No fim, a azul chega a 4 e a verde chega a 8.",
+        "hint": "O azul recebe um grupo fixo. O verde dobra o grupo atual."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "O azul soma 4 duas vezes e chega a 13. O verde termina com 20.",
+        "hint": "O azul recebe um grupo fixo. O verde dobra o grupo atual."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 0,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "O começo é igual. Somar 3 leva a 10 e dobrar duas vezes leva a 16.",
+        "hint": "O azul ganhou 3. O verde ganhou a mesma quantidade na primeira vez?"
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-experiencia-cesta",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "Antes cabiam 6 pães. Com 20 e preço 4 cabem 5.",
+        "hint": "Observe a quantidade de pães, inclusive quando sobra dinheiro."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1
+          }
+        ],
+        "explanation": "Com o preço igual, a quantidade passou de 6 para 8.",
+        "hint": "Observe a quantidade de pães, inclusive quando sobra dinheiro."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "Agora cabem 5 pães. Mesmo com mais dinheiro, a sacola ficou menor.",
+        "hint": "Observe a quantidade de pães, inclusive quando sobra dinheiro."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-experiencia-liquidez",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "A caixa B tem mais moedas, mas abre só no dia 5.",
+        "hint": "Uma caixa com mais moedas pode abrir tarde demais."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "A caixa B abre no próprio dia 5. Também serve.",
+        "hint": "Uma caixa com mais moedas pode abrir tarde demais."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "B abre a tempo, mas falta 1 moeda. A tem 10 e abre tarde. É preciso rever o plano.",
+        "hint": "Uma caixa com mais moedas pode abrir tarde demais."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-experiencia-ofertas",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "Uma avulsa custa 5 reais. O pacote custa 7 e a entrega soma 3.",
+        "hint": "Conte pacotes inteiros e some a entrega só uma vez."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Com 2 pacotes: 14 mais 8 dá 22 reais. Com 3 pacotes: 21 reais. Aqui, levar mais um custa menos.",
+        "hint": "Some 14 mais 8. Depois compare com 21."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 2,
+            "b": 4,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "Dois pacotes e uma entrega custam 17 reais em A. Em B são 20.",
+        "hint": "Conte pacotes inteiros e some a entrega só uma vez."
+      }
+    ]
+  },
+  {
+    "key": "olitef-explorador-avancado-experiencia-contratos",
+    "rounds": [
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 1,
+            "idea": -1
+          }
+        ],
+        "explanation": "Na venda por 6, Debinha recebe 3 a menos do que pagou.",
+        "hint": "Compare as duas possibilidades antes de fazer uma promessa."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
+          }
+        ],
+        "explanation": "Com venda por 12 e custo de 8, o ganho é 4.",
+        "hint": "Compare as duas possibilidades antes de fazer uma promessa."
+      },
+      {
+        "mechanic": "vila",
+        "accepted": [
+          {
+            "mechanic": "vila",
+            "a": 1,
+            "b": 1,
+            "c": 0,
+            "links": [-1, -1],
+            "answer": 2,
+            "idea": -1,
+            "why": 0
+          }
+        ],
+        "explanation": "Um caminho subiu e o outro caiu. Um resultado possível não garante o outro.",
+        "hint": "Compare as duas possibilidades antes de fazer uma promessa."
+      }
+    ]
+  }
+]

@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { ParentJourneyView } from '@sistemazero/core/journey'
 import { buildApp, grantAllKidsCourses, grantLifetime, seedSampleCourse } from '../helpers'
 
 const TOKEN = 'internal-token-16-chars!!'
@@ -15,7 +14,6 @@ type ChildStats = {
   projectsCount: number
   submissionsCount: number
   rankingPosition: number | null
-  career?: ParentJourneyView
 }
 
 // A CONTA vem do header confiável `x-auth-user-id` (o gateway o injeta após o JWT) —
@@ -33,8 +31,9 @@ function statsRequest(accountId: string, profileIds: string[], token = TOKEN): R
 const today = '2026-06-18'
 const now = new Date('2026-06-18T12:00:00.000Z')
 
-describe('GET /members/internal/children-stats', () => {
-  test('shared ownership keeps journey, tools and pending publications separate between siblings', async () => {
+// Serviço V1 do cron. A autorização HTTP atual tem provas em guardian-children-stats.test.
+describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
+  test('irmãos da mesma conta voltam separados, sem o posto da Jornada', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const account = randomUUID()
     const first = randomUUID()
@@ -47,7 +46,6 @@ describe('GET /members/internal/children-stats', () => {
       false,
       'primeiros-passos',
       '2d',
-      1,
     )
     grantAllKidsCourses(ctx.entitlements, { userId: account })
     grantLifetime(ctx.entitlements, { userId: account, courseRef: 'estudio-completo' })
@@ -73,33 +71,20 @@ describe('GET /members/internal/children-stats', () => {
       now,
       privileged: false,
     })
-    const response = await ctx.app.handle(statsRequest(account, [first, second]))
-    expect(response.status).toBe(200)
-    expect(await response.json()).toMatchObject({
-      children: expect.arrayContaining([
-        expect.objectContaining({
-          profileId: first,
-          career: expect.objectContaining({
-            level: 'coder',
-            pendingPublications: [],
-            tools: expect.arrayContaining([
-              expect.objectContaining({ id: 'estudio-completo', state: 'available' }),
-              expect.objectContaining({ id: 'molda', state: 'not-included' }),
-            ]),
-          }),
-        }),
-        expect.objectContaining({
-          profileId: second,
-          career: expect.objectContaining({
-            level: 'noob',
-            pendingPublications: [{ courseSlug: foundation.slug, title: 'Curso Demo' }],
-            tools: expect.arrayContaining([
-              expect.objectContaining({ id: 'estudio-completo', state: 'career-locked' }),
-            ]),
-          }),
-        }),
-      ]),
+    // A admissão do Auth registra cada perfil na conta (lote FC2: o fake segue o registro real).
+    for (const profile of [first, second]) ctx.kidsJourneySnapshots.owners.set(profile, account)
+    const response = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [first, second], {
+        audience: 'kids',
+      }),
     })
+    const body = (await response.json()) as { children: ChildStats[] }
+    // Lote FK: sem o posto nem as ferramentas pela Jornada; cada irmão com o próprio progresso.
+    expect(body.children.map((child) => child.profileId).sort()).toEqual([first, second].sort())
+    for (const child of body.children) {
+      expect(child).not.toHaveProperty('career')
+      expect(child.xp).toBe(10)
+    }
   })
   test('resume cada filho da CONTA; perfil de outra conta NÃO vaza', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
@@ -150,6 +135,7 @@ describe('GET /members/internal/children-stats', () => {
       await ctx.studioSubmissions.upsert({
         id: randomUUID(),
         userId: profileA,
+        subjectKind: 'learner_profile' as const,
         accountId: account,
         blockId,
         lessonId: randomUUID(),
@@ -159,8 +145,14 @@ describe('GET /members/internal/children-stats', () => {
       })
     }
 
-    const res = await ctx.app.handle(statsRequest(account, [profileA, profileB, profileC]))
-    expect(res.status).toBe(200)
+    for (const profile of [profileA, profileB])
+      ctx.kidsJourneySnapshots.owners.set(profile, account)
+    ctx.kidsJourneySnapshots.owners.set(profileC, otherAccount)
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profileA, profileB, profileC], {
+        audience: 'kids',
+      }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
 
     // Só A e B (C é de outra conta — autorização por account_id).
@@ -197,7 +189,10 @@ describe('GET /members/internal/children-stats', () => {
       now,
       privileged: false,
     })
-    const res = await ctx.app.handle(statsRequest(account, [profile]))
+    ctx.kidsJourneySnapshots.owners.set(profile, account)
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
     expect(body.map((c) => c.profileId)).toEqual([profile])
     expect(body[0]?.xp).toBe(10)
@@ -226,7 +221,10 @@ describe('GET /members/internal/children-stats', () => {
       now,
       privileged: false,
     })
-    const res = await ctx.app.handle(statsRequest(account, [profile]))
+    ctx.kidsJourneySnapshots.owners.set(profile, account)
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
     expect(body[0]?.rankingPosition).toBe(1) // único na coorte → não-nulo
   })
@@ -254,7 +252,10 @@ describe('GET /members/internal/children-stats', () => {
     })
     ctx.gamification.accountIds.set(key, account)
 
-    const res = await ctx.app.handle(statsRequest(account, [profile]))
+    ctx.kidsJourneySnapshots.owners.set(profile, account)
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
     expect(body[0]?.streak.current).toBe(0) // quebrado → 0 (o +1 grátis do mês não cobre 7 dias)
     expect(body[0]?.streak.best).toBe(9) // best NUNCA regride
@@ -280,6 +281,7 @@ describe('GET /members/internal/children-stats', () => {
     await ctx.studioSubmissions.upsert({
       id: randomUUID(),
       userId: profile,
+      subjectKind: 'learner_profile' as const,
       accountId: account,
       blockId: randomUUID(),
       lessonId: randomUUID(),
@@ -290,6 +292,7 @@ describe('GET /members/internal/children-stats', () => {
     await ctx.studioSubmissions.upsert({
       id: randomUUID(),
       userId: profile,
+      subjectKind: 'learner_profile' as const,
       accountId: account,
       blockId: randomUUID(),
       lessonId: randomUUID(),
@@ -297,9 +300,110 @@ describe('GET /members/internal/children-stats', () => {
       project: {},
       submittedAt: now,
     })
-    const res = await ctx.app.handle(statsRequest(account, [profile]))
+    ctx.kidsJourneySnapshots.owners.set(profile, account)
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
     expect(body[0]?.projectsCount).toBe(1) // só a entrega kids
     expect(body[0]?.submissionsCount).toBe(1)
+  })
+})
+
+describe('Mapa de habilidades na área dos pais (lote 6)', () => {
+  test('a semana e o mês de cada filho saem das partes e dos objetivos marcados', async () => {
+    const ctx = buildApp({ internalToken: TOKEN, now: new Date('2026-11-25T15:00:00.000Z') })
+    const account = randomUUID()
+    const child = randomUUID()
+    const course = seedSampleCourse(ctx.courses, 'curso-mapa', 'published', 'kids')
+    grantLifetime(ctx.entitlements, { userId: account, courseRef: 'curso-mapa' })
+    await ctx.gamification.award({
+      userId: child,
+      accountId: account,
+      audience: 'kids',
+      events: [{ sourceType: 'lesson_complete', sourceId: 'mapa-1', amount: 10 }],
+      today: '2026-11-25',
+      now: new Date('2026-11-25T12:00:00.000Z'),
+      privileged: false,
+    })
+    const lessonId = course.lessonIds[0]!
+    ctx.learningRepository.lessonTitles.set(lessonId, 'Nave Contra Asteroides, aula 5')
+    ctx.learningRepository.structures.set(lessonId, {
+      revision: 'r1',
+      sections: [
+        { id: 's-plano', skills: ['planejar'] },
+        {
+          id: 's-nave',
+          completion: {
+            version: 1,
+            blockIds: [],
+            projectChecks: [{ id: 'nave', label: 'Faça a nave atirar', skills: ['testar'] }],
+          },
+        },
+      ] as never,
+    })
+    const owner = `${account}:${child}:${lessonId}`
+    ctx.learningRepository.sectionProgress.set(owner, [
+      {
+        sectionId: 's-plano',
+        revision: 'x',
+        completedAt: '2026-11-10T12:00:00.000Z',
+        projectPassed: false,
+      },
+    ])
+    ctx.learningRepository.evidence.set(
+      owner,
+      [false, true].map((passed, n) => ({
+        id: randomUUID(),
+        kind: 'section_project' as const,
+        blockId: null,
+        sectionId: 's-nave',
+        revision: 'x',
+        createdAt: `2026-11-24T10:0${n}:00.000Z`,
+        payload: { results: [{ checkId: 'nave', passed }], project: { grande: true } },
+      })),
+    )
+    ctx.kidsJourneySnapshots.owners.set(child, account)
+    const response = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [child], { audience: 'kids' }),
+    })
+    const body = (await response.json()) as { children: Array<{ skills: unknown }> }
+    expect(body.children[0]?.skills).toEqual({
+      week: [{ skill: 'testar', count: 1 }],
+      month: [
+        { skill: 'planejar', count: 1 },
+        { skill: 'testar', count: 1 },
+      ],
+      highlight: {
+        skill: 'testar',
+        kind: 'objective',
+        label: 'Faça a nave atirar',
+        attempts: 2,
+        lessonTitle: 'Nave Contra Asteroides, aula 5',
+      },
+    })
+  })
+
+  test('filho sem nada marcado recebe listas vazias, sem erro', async () => {
+    const ctx = buildApp({ internalToken: TOKEN, now: new Date('2026-11-25T15:00:00.000Z') })
+    const account = randomUUID()
+    const child = randomUUID()
+    seedSampleCourse(ctx.courses, 'curso-vazio', 'published', 'kids')
+    grantLifetime(ctx.entitlements, { userId: account, courseRef: 'curso-vazio' })
+    await ctx.gamification.award({
+      userId: child,
+      accountId: account,
+      audience: 'kids',
+      events: [{ sourceType: 'lesson_complete', sourceId: 'vazio-1', amount: 10 }],
+      today: '2026-11-25',
+      now: new Date('2026-11-25T12:00:00.000Z'),
+      privileged: false,
+    })
+    ctx.kidsJourneySnapshots.owners.set(child, account)
+    const response = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [child], { audience: 'kids' }),
+    })
+    const body = (await response.json()) as { children: Array<{ skills: unknown }> }
+    expect(body.children[0]?.skills).toEqual({ week: [], month: [], highlight: null })
   })
 })

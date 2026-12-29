@@ -1,0 +1,56 @@
+{
+  "environment": "staging",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "serviceId": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+  "deploymentId": "2bb98309-0cd0-4156-85f5-fb37da6d5607",
+  "sourceSha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+  "inspectedAt": "2026-12-05T16:23:31.160Z",
+  "runtimeIdentityVerifiedBeforeConnection": true,
+  "transaction": "repeatable read read only; statement_timeout5s; lock_timeout1s",
+  "counts": {
+    "creations": [
+      {
+        "tool": "studio",
+        "rows": 27,
+        "owners": 2,
+        "live": 23,
+        "deleted": 4,
+        "pending": 0,
+        "mismatchedAccount": 0
+      },
+      {
+        "tool": "pinta",
+        "rows": 18,
+        "owners": 1,
+        "live": 10,
+        "deleted": 8,
+        "pending": 0,
+        "mismatchedAccount": 0
+      },
+      {
+        "tool": "lesson-studio",
+        "rows": 2,
+        "owners": 1,
+        "live": 2,
+        "deleted": 0,
+        "pending": 0,
+        "mismatchedAccount": 0
+      }
+    ],
+    "floors": [
+      {
+        "tool": "pinta",
+        "rows": 1,
+        "owners": 1
+      }
+    ],
+    "bindings": 0,
+    "unboundItems": 47
+  },
+  "limits": [
+    "Counts only; no identifiers, names or project bytes",
+    "No classification, binding, writes, messages or provider operations",
+    "Historical provenance remains an operational gate; audience/account equality does not establish authorship"
+  ]
+}

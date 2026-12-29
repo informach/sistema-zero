@@ -1,0 +1,2 @@
+ALTER TABLE "payments"."subscription_cancellation_audit" DROP CONSTRAINT "subscription_cancellation_audit_origin_check";--> statement-breakpoint
+ALTER TABLE "payments"."subscription_cancellation_audit" ADD CONSTRAINT "subscription_cancellation_audit_origin_check" CHECK ("payments"."subscription_cancellation_audit"."origin" in ('CUSTOMER','ADMIN','CONSUMER','NONPAYMENT','EXTERNAL','SCHEDULE_COMPLETED','PLAN_CHANGE'));

@@ -1,7 +1,8 @@
+import type { FamilySubscriptionReadRepository } from '../../domain/family-billing/family-billing'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
-import { DomainError } from '../../domain/shared/errors'
+import { DomainError, ValidationError } from '../../domain/shared/errors'
 import type { CancellationContext } from '../../domain/subscription/cancellation-record'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { SubscriptionNotFoundError } from '../../domain/subscription/subscription.errors'
@@ -23,6 +24,8 @@ import {
 } from '../mappers/subscription-view'
 import type { RecoveryNoticeService } from '../subscription-recovery/recovery-notice.service'
 import type { RecoverySourceService } from '../subscription-recovery/recovery-source.service'
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 interface RecoveryCancellationAuthority {
   cases: Pick<SubscriptionRecoveryRepository, 'assertOwned'>
@@ -47,6 +50,8 @@ export class CancelSubscriptionService {
     private readonly clock: () => Date = () => new Date(),
     private readonly reclaimAfterMs = 120_000,
     private readonly recovery?: RecoveryCancellationAuthority,
+    /** Leitura escopada pela família do Auth — exigida SÓ pelo `executeForFamily` (lote 6). */
+    private readonly familyRead?: Pick<FamilySubscriptionReadRepository, 'findByFamilyAndId'>,
   ) {}
 
   /**
@@ -59,6 +64,50 @@ export class CancelSubscriptionService {
       throw new SubscriptionNotFoundError(id)
     }
     return this.cancel(subscription, { origin: 'CONSUMER', actorId: consumerId })
+  }
+
+  /**
+   * Cancelamento pela TROCA DE PLANO (Famílias e Escolas, lote 15): o funil cancela a assinatura
+   * antiga da família depois de a nova ser paga (troca na hora) ou no pedido guardado. Escopado
+   * pelo consumidor como o `execute` (assinatura de outro → 404); o autor do pedido é a CONTA da
+   * família, e o id da troca vai para o log (`funil.plan_changes`). Idempotente: já cancelada (ou
+   * expirada) devolve a view sem chamar a Efí; pedido sem confirmação da operadora → 409
+   * `SUBSCRIPTION_CANCELLATION_PENDING` (o worker de cancelamento termina).
+   */
+  async executeForPlanChange(
+    consumerId: string,
+    id: string,
+    accountId: string,
+    planChangeId: string,
+  ): Promise<SubscriptionView> {
+    if (!UUID.test(accountId) || !UUID.test(planChangeId))
+      throw new ValidationError('Troca de plano inválida')
+    const subscription = await this.subscriptions.findById(id)
+    if (!subscription || subscription.consumerId !== consumerId) {
+      throw new SubscriptionNotFoundError(id)
+    }
+    const log = {
+      subscriptionId: subscription.id,
+      consumerId,
+      accountId: accountId.toLowerCase(),
+      planChangeId: planChangeId.toLowerCase(),
+    }
+    this.logger.info('subscription.cancellation.plan_change', {
+      ...log,
+      status: subscription.status,
+    })
+    try {
+      return await this.cancel(subscription, { origin: 'PLAN_CHANGE', actorId: log.accountId })
+    } catch (error) {
+      // Acerto 3 do lote 15: a assinatura antiga que não fecha numa troca é dinheiro em risco
+      // (ela pode renovar). ERROR = o espelho do Sentry alerta; só ids, nenhum dado pessoal. O
+      // pedido durável fica gravado e o worker de cancelamento (e o ciclo do funil) repetem.
+      this.logger.error('subscription.cancellation.plan_change_failed', {
+        ...log,
+        code: error instanceof DomainError ? error.code : 'UNEXPECTED',
+      })
+      throw error
+    }
   }
 
   /** Cancelamento ADMIN (painel) — **cross-consumer** (não escopado). */
@@ -139,6 +188,26 @@ export class CancelSubscriptionService {
     const scoped = await this.myRead.findByEmailAndId(email, id)
     if (!scoped) throw new SubscriptionNotFoundError(id)
     await this.cancel(scoped, { origin: 'CUSTOMER', actorId })
+    const fresh = await this.subscriptions.findById(scoped.id)
+    if (!fresh) throw new SubscriptionNotFoundError(scoped.id)
+    return toMySubscriptionView(fresh)
+  }
+
+  /**
+   * Cancelamento da renovação pela família (Mesa da família, lote 6): qualquer adulto atual da
+   * família, com a família vinda do Auth. Carrega só a assinatura do pedido familiar DESTA família
+   * (outra família ou assinatura comum = 404). O registro guarda o ator real (a conta do adulto)
+   * com a mesma origem `CUSTOMER` do cancelamento pela conta: o acesso segue até o fim pago.
+   */
+  async executeForFamily(
+    familyId: string,
+    id: string,
+    actorAccountId: string,
+  ): Promise<MySubscriptionView> {
+    if (!this.familyRead) throw new Error('executeForFamily exige a leitura da família')
+    const scoped = await this.familyRead.findByFamilyAndId(familyId, id)
+    if (!scoped) throw new SubscriptionNotFoundError(id)
+    await this.cancel(scoped, { origin: 'CUSTOMER', actorId: actorAccountId })
     const fresh = await this.subscriptions.findById(scoped.id)
     if (!fresh) throw new SubscriptionNotFoundError(scoped.id)
     return toMySubscriptionView(fresh)

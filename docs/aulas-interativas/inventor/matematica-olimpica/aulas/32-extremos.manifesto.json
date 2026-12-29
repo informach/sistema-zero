@@ -1,0 +1,240 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-32-extremos",
+  "title": "Como saber que não existe uma escolha melhor",
+  "blocks": [
+    {
+      "key": "video-32-ideia",
+      "plannedVideo": "Título: Quando a lista está completa\n\nFala integral e direção visual no roteiro 32-extremos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-32-aplicar",
+      "plannedVideo": "Título: Dois testes ou a lista toda\n\nFala integral e direção visual no roteiro 32-extremos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: liste em ordem, linha por linha, até os retângulos começarem a se repetir virados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Que retângulos dá para fazer com 16 quadradinhos? Mude as linhas e guarde cada um.",
+                "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
+                "config": {
+                  "mechanic": "aula_con_retangulos",
+                  "momento": 1,
+                  "quadradinhos": 16,
+                  "linhasMax": 8,
+                  "prontos": [[1, 16]],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "O retângulo mais comprido, 1 × 16, tem o menor contorno?",
+                    "opcoes": ["Tem", "Não tem"]
+                  },
+                  "porque": {
+                    "pergunta": "Como saber que 16 é o menor?",
+                    "itens": [
+                      "Porque 4 × 4 é um quadrado.",
+                      "A lista tem todos os retângulos de 16, e 16 é o menor contorno dela.",
+                      "Testei dois e o 16 ganhou."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_retangulos",
+                  "registro": [
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
+                        }
+                      ],
+                      "outro": "Some os 4 lados do retângulo."
+                    },
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é só um lado. O contorno tem 4 lados."
+                        }
+                      ],
+                      "outro": "Some os 4 lados do retângulo."
+                    }
+                  ],
+                  "explanation": "Isso! 4 × 4 tem o menor contorno: 16. Conferimos todas as escolhas.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Ser quadrado ajuda a prever, mas a lista completa prova.",
+                      "Isso! 4 × 4 tem o menor contorno: 16. Conferimos todas as escolhas.",
+                      "Dois testes não bastam: confira todos os retângulos."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: só a lista completa prova que não existe escolha melhor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 20 quadradinhos, e a lista começa vazia. Teste as linhas e guarde cada retângulo.",
+                "hints": ["Teste todas as linhas.", "Só guarde os que fecham retângulo."],
+                "config": {
+                  "mechanic": "aula_con_retangulos",
+                  "momento": 2,
+                  "quadradinhos": 20,
+                  "linhasMax": 8,
+                  "prontos": [],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Com 20, o menor contorno vai ser o mais parecido com um quadrado?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 4 × 5?",
+                    "itens": [
+                      "Na lista completa (1 × 20, 2 × 10, 4 × 5), 18 é o menor.",
+                      "O mais comprido sempre ganha.",
+                      "Porque 4 + 5 = 9."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_retangulos",
+                  "registro": [
+                    {
+                      "certo": 42,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
+                        }
+                      ],
+                      "outro": "Some os 4 lados do retângulo."
+                    },
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
+                        }
+                      ],
+                      "outro": "Some os 4 lados do retângulo."
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 são os quadradinhos de dentro. O contorno soma os 4 lados."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Isso é só a metade: o contorno tem 4 lados."
+                        }
+                      ],
+                      "outro": "Some os 4 lados do retângulo."
+                    }
+                  ],
+                  "explanation": "Isso! 4 × 5 tem o menor contorno: 18. Nenhum é melhor.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 4 × 5 tem o menor contorno: 18. Nenhum é melhor.",
+                      "O mais comprido tem o maior contorno: 42.",
+                      "O contorno soma os 4 lados: 4 + 5 + 4 + 5 = 18."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Quando a lista está completa",
+      "objective": "Listar em ordem todos os retângulos que se formam com uma quantidade de quadradinhos, saber quando a lista está completa e escolher o de menor contorno com a certeza de não ter esquecido nenhum.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Dois testes ou a lista toda",
+      "objective": "Listar em ordem todos os retângulos que se formam com uma quantidade de quadradinhos, saber quando a lista está completa e escolher o de menor contorno com a certeza de não ter esquecido nenhum.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Listar em ordem todos os retângulos que se formam com uma quantidade de quadradinhos, saber quando a lista está completa e escolher o de menor contorno com a certeza de não ter esquecido nenhum.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

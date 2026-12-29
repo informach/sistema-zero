@@ -1,0 +1,171 @@
+{
+  "dataInspecao": "2026-12-21",
+  "sourceDirectory": "C:\\Users\\tocha\\Videos\\Bandicam\\Vídeos Inspiração aula",
+  "totalDurationSeconds": 3377.163095833333,
+  "metodo": "Amostragem visual distribuida e janelas adicionais; sem reproducao continua e sem escuta.",
+  "additionalWindows": [
+    {
+      "video": "V01",
+      "start": 5,
+      "end": 10,
+      "fps": 1
+    },
+    {
+      "video": "V04",
+      "start": 154,
+      "end": 160,
+      "fps": 1
+    },
+    {
+      "video": "V08",
+      "start": 145,
+      "end": 151,
+      "fps": 1
+    }
+  ],
+  "videos": [
+    {
+      "id": "V01",
+      "name": "bandicam 2026-12-21 17-58-10-294.mp4",
+      "bytes": 16827366,
+      "sha256": "d2dff7d813b36365a6cc4ad1af85f28d0b628b3c4d3ce76fbb392b0f20b0fb9d",
+      "durationSeconds": 84.47997916666667,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V02",
+      "name": "bandicam 2026-12-21 18-00-34-751.mp4",
+      "bytes": 178225176,
+      "sha256": "f694a4d07f9f5f76e000396abe5cc739281b5a4d0d5ae31f77c8b092a3c1fa5e",
+      "durationSeconds": 291.0506458333333,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V03",
+      "name": "bandicam 2026-12-21 18-07-47-938.mp4",
+      "bytes": 73011055,
+      "sha256": "3b3f067bcdd6d4668ee9738e14640436a3ac9b6617fc228326a038d56d496c88",
+      "durationSeconds": 224.213,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V04",
+      "name": "bandicam 2026-12-21 18-16-27-110.mp4",
+      "bytes": 131608183,
+      "sha256": "cde99960ff5622bed7308262e665c09af207db82a757bf3d8f1cf5ac85edf63a",
+      "durationSeconds": 554.9439791666666,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V05",
+      "name": "bandicam 2026-12-21 18-30-02-771.mp4",
+      "bytes": 77997958,
+      "sha256": "2872672e85282ce1ade0dfc437f2145d00c6ee4734b0b950e50a47ec7864fad0",
+      "durationSeconds": 346.09996666666666,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V06",
+      "name": "bandicam 2026-12-21 18-36-06-676.mp4",
+      "bytes": 137876899,
+      "sha256": "c568703c2660438ad7c563d03ead92649b80e28d0c0d3ff9da3e96e904d8591c",
+      "durationSeconds": 378.66664583333335,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V07",
+      "name": "bandicam 2026-12-21 18-42-39-934.mp4",
+      "bytes": 109700718,
+      "sha256": "fe07664ac5d258431f9e0ece6a609a97bd6af767276fdb64afd97e88a5104bb3",
+      "durationSeconds": 304.79996666666665,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V08",
+      "name": "bandicam 2026-12-21 18-48-00-206.mp4",
+      "bytes": 112068917,
+      "sha256": "6c44410596b586b2a8c1885a4c8e67c3a3d77e68fc237349720dc816d57db1ad",
+      "durationSeconds": 329.76663333333335,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V09",
+      "name": "bandicam 2026-12-21 18-53-56-224.mp4",
+      "bytes": 184329243,
+      "sha256": "d73167ec48baf4dcaaa247ae214373a26a31ee7482c0ce37561d981d2673bba7",
+      "durationSeconds": 420.96663333333333,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V10",
+      "name": "bandicam 2026-12-21 19-09-35-829.mp4",
+      "bytes": 66101548,
+      "sha256": "d14d18279720218d338f669a34c50e176f98bdb38da9d71629f10177e063715a",
+      "durationSeconds": 245.909,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    },
+    {
+      "id": "V11",
+      "name": "bandicam 2026-12-21 19-13-53-349.mp4",
+      "bytes": 78014901,
+      "sha256": "6616dfe0e7e91fa2e91db9b1738b4af515de26e7574f063103fa7ae289155a4b",
+      "durationSeconds": 196.26664583333334,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudioTrack": true,
+      "audioAudited": false,
+      "overviewFrames": 12
+    }
+  ]
+}

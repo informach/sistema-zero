@@ -20,8 +20,8 @@ import type { MoradaHouseService } from './morada-house.service'
  */
 export class BuyMoradaPieceService {
   constructor(
-    private readonly coins: GamificationRepository,
-    private readonly gamification: AwardGamificationService,
+    private readonly coins: Pick<GamificationRepository, 'getBalance' | 'spendCoins'>,
+    private readonly gamification: Pick<AwardGamificationService, 'awardRoomItemBuy'>,
     private readonly clock: () => Date,
     private readonly morada: Pick<MoradaHouseService, 'read'>,
   ) {}

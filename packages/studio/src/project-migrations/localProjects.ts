@@ -1,6 +1,5 @@
 import { isDocumentRecord, ProjectDocumentError } from '../core/projectDocument'
 import { prepareProjectStorageWrite, readValues } from '../state/idbTransaction'
-import { encodeProjectJsonGraph } from '../state/projectJsonGraph'
 import { recoverProjectWrites } from '../state/projectStorageCoordinator'
 import {
   PROJECT_STORAGE_VERSION,
@@ -25,7 +24,12 @@ import { installLocalRevision, isLocalHead } from '../state/projectStorageRevisi
 import { gameStorageKey, type ProjectStorageScope } from '../state/projectStorageRuntime'
 import { type ProjectSummary, projectEnvironmentSummary } from '../state/projectSummary'
 import { prepareProjectForHost } from '../state/projectValidation'
-import { interruptedByExit, localSnapshotsEqual, promoteLocalMigration } from './localTransaction'
+import {
+  interruptedByExit,
+  localRecordsDigest,
+  localSnapshotsEqual,
+  promoteLocalMigration,
+} from './localTransaction'
 
 const PREFIXES = [
   'sz:project:',
@@ -48,13 +52,6 @@ export function historicalLocalIds(keys: readonly IDBValidKey[]): string[] {
     if (prefix) ids.add(key.slice(prefix.length))
   }
   return [...ids]
-}
-
-async function digest(value: unknown): Promise<string> {
-  const bytes = new TextEncoder().encode(encodeProjectJsonGraph(value))
-  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('')
 }
 
 /**
@@ -124,12 +121,12 @@ async function migrateLocalLayout(
     const content: Record<string, unknown> = { ...raw }
     delete content.updatedAt
     delete content.storageVersion
-    const hash = await digest(content)
+    const hash = await localRecordsDigest(content)
     const sourceRecords = values.slice(0, sourceKeys.length)
     const sourceSnapshot = Object.fromEntries(
       sourceKeys.map((key, index) => [key, sourceRecords[index]]),
     )
-    const sourceHash = await digest(sourceSnapshot)
+    const sourceHash = await localRecordsDigest(sourceSnapshot)
     const backupRecords = version === 4 ? sourceSnapshot : sourceRecords
     // Preserve the v3 backup namespace; deep v4 snapshots require the versioned transport.
     const backupKey =

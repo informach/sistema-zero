@@ -1,0 +1,545 @@
+/* O Parque das Descobertas: tamanho e lugar das peças, e as cores do que é desenho (o caminho do robô,
+   o navegador, a foto). O plano e as peças de escolher vêm do `../pecas.css`; botões, cartas e
+   contornos, do `computacao-comum/palco.css`. */
+
+/* ── As peças que só este nível tem ── */
+/* Nomes compridos ficam em duas colunas; o que sobra no fim ocupa a linha inteira. */
+.duas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.duas > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.board > .pickable {
+  flex: none;
+}
+.empilhadas > .choices {
+  flex-direction: column;
+}
+/* O robô é roxo: no passo cheio, que também é, ele fica num ladrilho branco. */
+.g1 .slot > .pic {
+  border-radius: 0.6rem;
+  background: #fff;
+}
+.note > :is(.pic, .ic) {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+.note > .ic {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.do-jogo .pedido {
+  background: var(--kz-acao-suave);
+}
+.arquivo {
+  position: relative;
+}
+.arquivo > .feito {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0.15rem;
+  border-radius: 50%;
+  background: var(--kz-certo-texto);
+  color: #fff;
+}
+.arquivo.used > .ic:not(.feito) {
+  color: inherit;
+}
+
+/* ── O quadro de cada jogo ── */
+.quadro {
+  position: relative;
+  width: 100%;
+  height: min(64cqh, 22rem);
+  overflow: hidden;
+  border-radius: var(--fx-raio);
+}
+.fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.trilha {
+  position: absolute;
+  inset: 57% 3% 11%;
+  display: flex;
+  gap: 1.3%;
+}
+.casa {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border: 2px solid #b78c56;
+  border-radius: 18%;
+  background: #fff3d4;
+  box-shadow: 0 0.26rem #9e784d;
+}
+.casa.alvo {
+  border-color: #0b7a54;
+  background: #dff4ea;
+  box-shadow: 0 0.26rem #0b7a54;
+}
+.casa.pisada {
+  border-color: #278e82;
+  background: #c6f4e5;
+}
+.casa.aqui {
+  border-color: #c48217;
+  background: #ffeb9c;
+}
+.casa > b {
+  position: absolute;
+  bottom: 4%;
+  color: #5b3f27;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.casa > .rumo {
+  display: none;
+}
+.casa.pisada > .rumo {
+  position: absolute;
+  top: 6%;
+  display: block;
+  width: 50%;
+  height: 50%;
+  color: #097264;
+  stroke-width: 3.2;
+}
+/* Para que lado o robô vai andar. */
+.casa.aqui > .rumo {
+  position: absolute;
+  right: -0.6rem;
+  bottom: 62%;
+  z-index: 2;
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0.25rem;
+  border-radius: 50%;
+  background: var(--kz-azul);
+  color: #fff;
+  stroke-width: 3.4;
+}
+.casa.aqui > .rumo.left {
+  right: auto;
+  left: -0.6rem;
+}
+.marco,
+.andador {
+  position: absolute;
+  overflow: visible;
+}
+.marco {
+  bottom: 106%;
+  width: 80%;
+  height: 97%;
+  filter: drop-shadow(0 2px 1px #18244340);
+}
+.andador {
+  bottom: 28%;
+  z-index: 1;
+  width: 118%;
+  height: 139%;
+  filter: drop-shadow(0 0.14rem white) drop-shadow(2px 1px white) drop-shadow(-2px -1px white);
+}
+.aqui > .marco {
+  bottom: 142%;
+  left: 62%;
+  z-index: 2;
+  width: 65%;
+  height: 68%;
+}
+.contas {
+  gap: 1.25rem;
+}
+.contas > span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.contas b {
+  font-family: var(--font-display);
+  font-size: 1.15em;
+}
+.varal {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-evenly;
+  height: 26%;
+  background: radial-gradient(
+    ellipse 56% 32% at center -3%,
+    transparent 84%,
+    #1e2649 87% 93%,
+    transparent 96%
+  );
+}
+.varal > i {
+  position: relative;
+  width: 4%;
+  height: fit-content;
+  aspect-ratio: 1;
+  border: 2px solid #384377;
+  border-radius: 50%;
+  background: #b9bfe2;
+}
+.varal > .acesa {
+  border-color: #fff;
+  background: var(--luz);
+  box-shadow: 0 0 0.8rem 0.5rem var(--luz);
+}
+
+/* ── A ave, a fruta e os arquivos da história ── */
+.ave {
+  position: absolute;
+  inset: 12% auto auto 5%;
+  width: 46%;
+  height: 78%;
+}
+.fruta {
+  position: absolute;
+  right: 9%;
+  bottom: 12%;
+  width: 24%;
+  height: 40%;
+}
+b.fruta {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 3.75rem;
+  line-height: 1;
+  text-shadow: 0 0.15rem 0.2rem #17284580;
+}
+.papel,
+.fita {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+.papel {
+  background: repeating-linear-gradient(#fff 0 2.1rem, #cfe0f5 2.1rem 2.2rem);
+  box-shadow: inset 0 0 0 2px #cfe0f5;
+}
+.fita {
+  background: #fde9f2;
+}
+.quadro > strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.quadro > .ic {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--kz-azul);
+}
+.fita > .ic {
+  color: #9c3b78;
+}
+.fita > .onda {
+  width: 80%;
+  height: 3rem;
+}
+.papel mark {
+  padding: 0 0.3rem;
+  border-radius: 0.4rem;
+  background: #ffe58a;
+  color: inherit;
+}
+
+/* ── Os dois navegadores ── */
+.navegador {
+  display: grid;
+  width: min(100%, 38rem);
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  overflow: hidden;
+  border-radius: var(--fx-raio);
+  background: #e1f0ff;
+  box-shadow: 0 0 0 3px #2267a0;
+}
+.navegador > :not(.topo) {
+  margin-inline: 0.9rem;
+}
+.navegador > .topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  background: #2267a0;
+  color: #fff;
+}
+.navegador.verde {
+  background: #dbf8e9;
+  box-shadow: 0 0 0 3px #12755f;
+}
+.verde > .topo {
+  background: #12755f;
+}
+.folha {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding: 1rem;
+  border-radius: calc(var(--fx-raio) * 0.8);
+  background: #fff;
+  text-align: center;
+}
+.folha > p {
+  font-size: 1.1em;
+  line-height: 1.35;
+}
+.procura {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+}
+.procura > span {
+  min-width: 6rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--sz-ground-alt);
+}
+.palavras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.achado {
+  justify-self: stretch;
+}
+.achado > .pic,
+.ficha > .pic {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+.ficha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.navegador strong {
+  font-family: var(--font-display);
+  font-size: 1.15em;
+}
+.etapas {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--sz-ground-alt);
+}
+.etapas > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  color: var(--sz-ink-muted);
+}
+.etapas > .agora {
+  background: var(--kz-azul);
+  color: #fff;
+}
+.etapas > .feita {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+.questao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+.questao > .pic {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+.pista {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: var(--fx-raio);
+  background: #dbf8e9;
+  font-size: 1.1em;
+  line-height: 1.35;
+}
+.pista.search {
+  background: #e1f0ff;
+}
+.pista > .ic {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #12755f;
+}
+.pista.search > .ic {
+  color: #2267a0;
+}
+.pista b {
+  display: block;
+  font-family: var(--font-display);
+}
+
+/* ── A foto da Debinha ── */
+.retrato {
+  border: 0.5rem solid #fff;
+  box-shadow: 0 0 0 2px #9fc9b8;
+}
+.pessoa {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  height: 82%;
+}
+.pessoa.dede {
+  right: 5%;
+  left: auto;
+}
+.papelzinho {
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  height: 62%;
+  padding: 0.4rem;
+  aspect-ratio: 1;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0.12rem 0.17rem #21293b42;
+  transform: translateY(-50%) rotate(-5deg);
+}
+.dupla > .papelzinho {
+  right: 50%;
+  height: 46%;
+  transform: translate(50%, -10%) rotate(-5deg);
+}
+.placa {
+  position: absolute;
+  top: 5%;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  border: 2px solid #965b27;
+  border-radius: 0.6rem;
+  background: #ffebb9;
+  color: #562f23;
+}
+.placa ~ .papelzinho,
+.papelzinho:has(+ .placa) {
+  top: 62%;
+  height: 56%;
+}
+.placa.coberta {
+  border-color: #18875f;
+  background: #d5fff0;
+  color: #0e5a42;
+}
+.placa > .ic {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.note > img,
+.note > i {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #fbd8e4;
+  font-style: normal;
+  object-fit: cover;
+  object-position: top;
+}
+.note > i {
+  background: #dbe5f3;
+}
+.note > img + img {
+  background: #d6e8ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toca {
+    animation: badalo 0.25s 3 alternate;
+  }
+  @keyframes badalo {
+    0% {
+      transform: rotate(-13deg);
+    }
+    100% {
+      transform: rotate(13deg);
+    }
+  }
+}
+
+/* Em pé, o quadro divide a altura com o plano. */
+@media (max-aspect-ratio: 1 / 1) and (width >= 40rem) {
+  .quadro {
+    height: min(37cqh, 20rem);
+  }
+  :is(.g1.r0, .g4.r1, .g5.r0, .g5.r2, .g6.r0) .quadro {
+    height: 29cqh;
+  }
+}
+@media (width < 40rem) {
+  .quadro {
+    height: 12.5rem;
+  }
+  .andador {
+    left: -15%;
+    width: 130%;
+    height: 150%;
+  }
+  .casa.aqui > .rumo {
+    right: -1.1rem;
+  }
+  .casa.aqui > .rumo.left {
+    right: auto;
+    left: -1.1rem;
+  }
+  .duas {
+    gap: 0.5rem;
+  }
+  .palavras {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .procura {
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+  .procura > .ic {
+    display: none;
+  }
+  .procura > span {
+    min-width: 3.5rem;
+    padding-inline: 0.5rem;
+  }
+}

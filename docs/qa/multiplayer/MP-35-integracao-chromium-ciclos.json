@@ -1,0 +1,73 @@
+{
+  "jsHeapInicio": 7969296,
+  "jsHeapFim": 9966744,
+  "iframes": 0,
+  "amostras": [
+    {
+      "cycle": 1,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 10,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 20,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 30,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 40,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 50,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 60,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 70,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 80,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 90,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    },
+    {
+      "cycle": 100,
+      "kernelInstances": 5,
+      "entities": 12,
+      "replicas": [12, 12, 12, 12]
+    }
+  ]
+}

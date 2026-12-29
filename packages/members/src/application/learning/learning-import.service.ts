@@ -25,11 +25,13 @@ export type LearningImportMode = 'preserve' | 'replace'
 
 const BLOCK_KIND_LABELS: Readonly<Record<string, string>> = {
   certificate: 'Certificado',
+  conheca: 'Conheça a aula',
   dialogue: 'Fala do Zappy',
   gallery: 'Galeria',
   interactive: 'Experiência',
   materials: 'Materiais',
   molda: 'Molda',
+  pensa: 'Pensa',
   pinta: 'Pinta',
   project: 'Projeto',
   quiz: 'Quiz',
@@ -74,7 +76,14 @@ function importedContent(
   mode: 'preserve' | 'replace',
 ): DraftBlock['content'] {
   if (!previous || previous.kind !== authored.kind) return authored
-  if (authored.kind === 'pinta') return { ...authored, initialAsset: previous.initialAsset }
+  if (authored.kind === 'pinta') {
+    // O desenho inicial da aula fica o que a equipe já tinha (inclusive editado no Admin). A
+    // entrega da GALERIA não tem desenho (`initialAsset: null`): trocada pelo bloco de desenho da
+    // autoria nova (O Jogo do Meu Jeito, 29/11/2026), ela ficava sem desenho e a publicação recusava.
+    const anterior = previous as { gallery?: unknown; initialAsset?: unknown }
+    if (anterior.gallery !== undefined || anterior.initialAsset == null) return authored
+    return { ...authored, initialAsset: previous.initialAsset }
+  }
   if (
     mode === 'preserve' &&
     authored.kind === 'studio' &&
@@ -258,7 +267,7 @@ export class LearningImportService {
         mapping.set(entry.key, plannedVideo(entry.key, entry.plannedVideo))
       } else {
         const generatedId = importedLearningId(lessonId, 'block', entry.key)
-        const creative = ['studio', 'pinta', 'molda', 'materials', 'certificate'].includes(
+        const creative = ['studio', 'pinta', 'molda', 'pensa', 'materials', 'certificate'].includes(
           entry.content.kind,
         )
         const candidates =
@@ -316,6 +325,8 @@ export class LearningImportService {
       pendingMedia: [],
       // Anotações da professora por seção (cursos ao vivo): viajam do manifesto ao rascunho.
       ...(s.teacherNotes !== undefined ? { teacherNotes: s.teacherNotes } : {}),
+      // As habilidades da parte (Mapa de habilidades): viajam do manifesto ao rascunho.
+      ...(s.skills !== undefined ? { skills: [...s.skills] } : {}),
       ...(s.completion
         ? {
             completion: {

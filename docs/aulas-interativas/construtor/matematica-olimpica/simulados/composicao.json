@@ -1,0 +1,54 @@
+[
+  {
+    "id": "avaliacao-mirim-2-fase-1",
+    "faixa": "construtor",
+    "versaoDoConteudo": 3,
+    "arquivos": ["mirim-2-fase-1.v3.json"],
+    "substitui": ["mirim-2-fase-1.json", "mirim-2-fase-1.v2.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.mirim-2-fase-1"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-mirim-2-fase-2",
+    "faixa": "construtor",
+    "versaoDoConteudo": 4,
+    "arquivos": ["mirim-2-fase-2.v4.json"],
+    "substitui": ["mirim-2-fase-2.json", "mirim-2-fase-2.v2.json", "mirim-2-fase-2.v3.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.mirim-2-fase-2"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-canguru-p",
+    "faixa": "construtor",
+    "versaoDoConteudo": 3,
+    "arquivos": ["canguru-p.v3.json"],
+    "substitui": ["canguru-p.json", "canguru-p.v2.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-p"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-canguru-e-construtor",
+    "faixa": "construtor",
+    "versaoDoConteudo": 3,
+    "arquivos": ["adaptado-canguru-e.v3.json"],
+    "substitui": ["adaptado-canguru-e.json", "adaptado-canguru-e.v2.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-e.construtor"
+      }
+    ]
+  }
+]

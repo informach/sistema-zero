@@ -1,6 +1,20 @@
 import { timingSafeEqual } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { TEACHING_ROLES } from '@sistemazero/core/identity'
+import {
+  INSTITUTION_LINKS_HEADER,
+  type InstitutionLinkClaim,
+  parseInstitutionLinkClaims,
+  parseInstitutionLinksHeader,
+} from '@sistemazero/core/institutions'
+import {
+  parseSessionApp,
+  REGULAR_SESSION_HEADER,
+  SESSION_APP_HEADER,
+} from '@sistemazero/core/security'
+import type { CourseSession } from '../../domain/course/course-distribution'
+import { ownPersonaActor } from './own-persona-actor'
 
 // Os ids de identidade vão a colunas `uuid` (gamification_profiles.user_id/account_id,
 // lesson_progress, course_ratings, …). Validar o FORMATO na borda (como os params em
@@ -13,6 +27,24 @@ const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0
  * em profundidade (o serviço nunca deve ser exposto direto, só atrás do gateway).
  */
 const ADMIN_ROLES = new Set(['superadmin', 'admin', 'staff'])
+
+/**
+ * Quem trabalha no conteúdo: a equipe e o professor (melhoria do admin, Lote 16). Só as rotas
+ * de conteúdo que a borda libera usam esta régua, e elas restringem o professor aos cursos em que
+ * ele é autor ou revisor.
+ */
+const TEACHING = new Set<string>(TEACHING_ROLES)
+
+export function requireTeaching(
+  headers: Record<string, string | undefined>,
+  requireAdminEnabled: boolean,
+): void {
+  if (!requireAdminEnabled) return
+  const role = headers['x-auth-user-role']
+  if (!role) throw new UnauthorizedError('Autenticação necessária')
+  if (headers['x-auth-user-status'] !== 'active') throw new ForbiddenError('Conta inativa')
+  if (!TEACHING.has(role)) throw new ForbiddenError('Permissão insuficiente')
+}
 
 /**
  * Garante que a requisição vem de um admin/staff ativo. Desligada (`requireAdminEnabled=false`,
@@ -173,7 +205,71 @@ export function assertInternalCaller(
   }
 }
 
-/** Adult learners are authenticated accounts, never Kids student or parental sessions. */
+/**
+ * Tipo do dono dos fatos de aula (Jornada única). O gateway só injeta `x-auth-account-id` em
+ * sessão de PERFIL (claim `pfl`); sem ele, o `x-auth-user-id` é a própria conta adulta. Não
+ * compara ids: perfil antigo com o mesmo UUID da conta continua sendo perfil.
+ */
+export function resolveLearnerSubjectKind(
+  headers: Record<string, string | undefined>,
+): 'learner_profile' | 'adult_account' {
+  return headers['x-auth-account-id']?.trim() ? 'learner_profile' : 'adult_account'
+}
+
+/**
+ * Jornada única (J4c): a sessão do curso, pelos cabeçalhos que só o gateway injeta: o app
+ * (`x-auth-app`, J4b), o tipo do sujeito e o vínculo de equipe com uma escola (`x-auth-institutions`,
+ * relido pelo Auth a cada emissão).
+ */
+export function resolveCourseSession(headers: Record<string, string | undefined>): CourseSession {
+  return courseSessionOf({
+    app: headers[SESSION_APP_HEADER],
+    institutions: parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]),
+    subjectKind: resolveLearnerSubjectKind(headers),
+  })
+}
+
+/** A sessão do curso pelo que a sessão atesta: o app, os vínculos (claim `inst`) e o sujeito. */
+function courseSessionOf(input: {
+  app: unknown
+  institutions: readonly InstitutionLinkClaim[]
+  subjectKind: CourseSession['subjectKind']
+}): CourseSession {
+  const staff = input.institutions.filter((link) => link.k === 'escola' && link.r !== 'aluno')
+  return {
+    app: parseSessionApp(input.app),
+    subjectKind: input.subjectKind,
+    schoolStaff: staff.length > 0,
+    // E6: as escolas do vínculo de equipe (a Jornada do professor é a licença de cada uma).
+    ...(staff.length > 0
+      ? { schoolStaffInstitutionIds: [...new Set(staff.map((link) => link.i))] }
+      : {}),
+  }
+}
+
+/**
+ * Revisão da A4: a sessão do registro do download de material (S2S, sem os cabeçalhos da sessão).
+ * O member-shell, consumidor HMAC confiável, manda o app e os vínculos do token que ele verificou;
+ * o sujeito vem do ator (que o Members revalida no Auth). O app precisa casar com o ator: o perfil e
+ * o perfil é do Kids, a conta regular é do Família ou do Escola. Sem a sessão (BFF anterior),
+ * vale a régua de antes.
+ */
+export function resolveDeliveryCourseSession(
+  actorKind: 'learner_profile' | 'adult_account',
+  session: { app: unknown; institutions: unknown } | undefined,
+): CourseSession | undefined {
+  if (!session) return undefined
+  const app = parseSessionApp(session.app)
+  if (!app || (actorKind === 'adult_account') === (app === 'kids'))
+    throw new ForbiddenError('A sessão não confere com quem baixa o material.')
+  return courseSessionOf({
+    app,
+    institutions: parseInstitutionLinkClaims(session.institutions),
+    subjectKind: actorKind,
+  })
+}
+
+/** Adult learners are authenticated accounts, never Kids student sessions. */
 export function resolveAdultLearnerId(headers: Record<string, string | undefined>): string {
   const id = resolveUserId(headers)
   if (id !== resolveAccountId(headers) || headers['x-auth-kids-context'])
@@ -182,9 +278,9 @@ export function resolveAdultLearnerId(headers: Record<string, string | undefined
 }
 
 /**
- * Trusted own-account team preview. Only the ROLE proves staff membership: a parent context
- * alone never does. Two shapes are accepted, both without a support session:
- * - the staff account itself (no profile headers; context absent or `parent`);
+ * Trusted own-account team preview. Only the ROLE proves staff membership. Two shapes are
+ * accepted, both without a support session:
+ * - the staff account itself (no profile headers, no Kids context);
  * - a profile session of the staff's OWN account. The Kids app forces every login (staff too)
  *   to pick a profile before the learning area, so this is how the team reaches Pinta, Molda,
  *   Pensa and Estúdio. Auth signs `role`/`status` from the account named in `pfl.accountId`
@@ -207,18 +303,24 @@ export function resolveKidsStaffPreviewActor(headers: Record<string, string | un
   const context = headers['x-auth-kids-context']
   const profileSession = headers['x-auth-account-id'] !== undefined
   const consistent = profileSession
-    ? // `pfl` exists only in profile sessions: never with the parent context.
+    ? // `pfl` exists only in profile sessions.
       context === undefined || context === 'student'
     : // Without `pfl` there is no profile: no child name/visibility and no student context.
       accountId === userId &&
       headers['x-auth-profile-name'] === undefined &&
       headers['x-auth-profile-public'] === undefined &&
-      (context === undefined || context === 'parent')
+      context === undefined
   if (!consistent) throw new ForbiddenError('Sessão da equipe inconsistente para a prévia.')
   return { userId, accountId, profileSession }
 }
 
-/** Free Studio requires an adult account or a verified student profile; parent sessions are not learners. */
+/** Só a sessão regular do próprio adulto pode confirmar blocos novos. */
+export function studioAdultActor(headers: Record<string, string | undefined>, audience?: string) {
+  if (audience !== 'adult' || headers['x-auth-impersonator-id'] || !headers[REGULAR_SESSION_HEADER])
+    return undefined
+  return ownPersonaActor(headers)
+}
+
 export function resolveStudioFreeActor(
   headers: Record<string, string | undefined>,
   audience: 'kids' | 'adult',
@@ -239,5 +341,6 @@ export function resolveStudioFreeActor(
     audience,
     privileged,
     readOnly: Boolean(headers['x-auth-impersonator-id']),
+    learningActor: studioAdultActor(headers, audience),
   }
 }

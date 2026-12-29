@@ -1,5 +1,145 @@
 # CLAUDE.md — @sistemazero/ui
 
+## As peças do Kids: o design system no código (24/12/2026)
+
+O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-2026-12-24/`) vive em
+`src/kids/`. Toda tela do Kids, da Faísca ao Realizador, é montada com estas peças.
+
+- **Régua** (`regua.ts`): as medidas das sete faixas, as cores com função e os estados. Gera
+  `regua.css` (`bun run regua:gen`; o teste reprova o arquivo desatualizado). O app põe `data-band`
+  no `<html>`, e cada peça lê `--fx-*`. O que muda de uma faixa para outra muda AQUI, nunca na tela.
+- **Peças** (`*.tsx` + `pecas.css`, classes `kz-*`): botão, ação com figura, ladrilho, voltar, fechar,
+  Ouvir, selo, guardado, estrelas, cartão, grade, porta, criação, foto, escolhas, passos, abas, campo, figura, balão,
+  cabeçalho, janela, recado, espera, aviso curto, aviso de falha, faixa de resposta, festa, tela do
+  adulto, barra, placa, parada e convite. `Cartao cor` é o destaque na cor do lugar.
+- **De onde a tela importa:** `@sistemazero/member-shell/components/kids`, que já traz o Zappy
+  animado e a voz dele. O `@sistemazero/ui/kids` puro fica para os pacotes das ferramentas.
+  `Janela`, `Festa` e `Recado` de lá pedem `ouvir` (as frases fixas, ou `null` quando não há o que
+  ler): assim nenhuma tela esquece a voz.
+- **Página do servidor** (sem `'use client'`) não passa função nem ícone solto para uma peça: o React
+  recusa, e só quando a página abre. A parte com ícone ou clique vira um componente do cliente. Quem
+  confere é `packages/community-kids/tests/design-system/servidor.test.ts`.
+- **Janela, festa ou recado?** `Janela` pergunta ou responde por cima da tela; `Festa` comemora o que é
+  raro, em tela cheia, e vira cartão do Arquiteto em diante (os prêmios vão em `Ganhos`); `Recado` ocupa
+  o lugar do que faltou, e com `daPagina` é a página inteira.
+- **`dialog:modal` tem `z-index` de propósito.** O navegador já põe a janela por cima de tudo, mas a barra
+  que divide as colunas da aula (`react-resizable-panels`) ouve o toque na página inteira e só o devolve a
+  quem declara estar acima dela. Sem isso, a faixa da janela em cima da barra não responde.
+- **A cor do botão vem do papel** (`seguir` amarelo, `terminar` verde, `denovo` e `projeto` azul,
+  `adulto` marinho, `tirar` vermelho, `outro` branco). A tela não passa cor, letra nem altura:
+  `className` só posiciona.
+- **Peças que o Kids divide com o Família e a Escola** (o Ouvir, os blocos da aula) olham
+  `usePecasDoKids()`: o `Providers` do Kids liga, e fora dele fica o desenho da casa.
+- **Tela menor:** o que fica lado a lado no computador vira partes com `AbasDaTela`, e a barra guarda o
+  resto em "Mais opções". O desenho das partes, só a palavra do Arquiteto em diante e a letra saem da peça;
+  a tela só passa nome, ícone e, na Faísca e no Explorador, o Ouvir em `aoLado`. Regra inteira em
+  "Telas menores" (`design-system/project/8-telas-menores.md`).
+- **Falta uma peça ou uma variação?** Primeiro na proposta (`gen/pecas.mjs` e a ficha), depois aqui,
+  e só então na tela. Nunca um componente com nome de faixa.
+- **O computador das atividades** (`src/kids/computador/`, `@sistemazero/ui/kids/computador`, 28/12/2026):
+  moldura, barra, mesa, janela, comandos, arquivos, gráficos, desenho, slides e notas. O CSS entra
+  separado, `@import '@sistemazero/ui/kids/computador.css'`, depois de `pecas.css`, e só nos apps que
+  mostram atividades (Kids, Família, Escola e Admin). As medidas de cada faixa são as `--pc-*` do
+  começo de `moldura.css`. A janela é um container (`kz-janela`) e se arruma pela largura dela: duas
+  lado a lado no tablet ficam como no celular; `kz-pc` é o computador inteiro. Gráfico desenha na
+  largura real, para a letra não encolher. Proposta: `docs/propostas/computador-das-atividades-2026-12-28/`.
+- **Conferir:** `bun run pecas:amostra` monta a página com tudo nas sete faixas (`.cache/pecas/`);
+  `--conferir [Peça]` fotografa e compara altura, letra, canto e cor com as fichas da proposta.
+- **A trava:** `community-kids/tests/design-system/trava.test.ts` conta o que ainda está fora do
+  design system e reprova quando aumenta. Trocou uma tela? `bun run ds:trava` no community-kids
+  grava o número menor.
+
+## `EditorFrameNav`: só a seta e o menu (18/12/2026)
+
+`editor-frame.tsx` exporta `EditorFrameNav({frame, back})`: o cabeçalho azul-marinho
+(`.sz-ed-top--nav`) só com a seta (`FrameBack`) e o `ToolSwitcher`, sem título nem ações. O Família
+o põe por cima do Pinta, do Molda e do Estúdio originais; o `EditorFrameHeader` completo segue no
+Pensa.
+
+## `faixa-faisca.css`: as primitivas da Faísca (18/12/2026)
+
+`./faixa-faisca.css` (`src/styles/faixa-faisca.css`): `fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`
+(`--g`, `--amarelo`, `--branco`), `fx-ouvir`, `fx-carta` e a espera (`fx-espera`, `fx-pontos`), com
+os MESMOS nomes e regras que estavam no `faisca.css` do Kids, para a galeria do Estúdio da Faísca
+(pacote) usar as peças das páginas. Quem usa importa este arquivo antes do `faisca.css` do Kids e
+do `studio.css` (o Kids e o playground do Estúdio). Mudou aqui, muda nas páginas da Faísca também.
+⚠️ Estas primitivas estão saindo: tela nova usa as peças do Kids (seção acima).
+
+
+## A moldura dos editores do Família: `editor-frame` (17/12/2026, Pensa do Família, lote D)
+
+`src/components/ui/editor-frame.tsx` (`@sistemazero/ui/editor-frame`) é a moldura comum do Pensa,
+Pinta, Molda e Estúdio na conta adulta do Família (canvas "Pensa do Família · proposta"). Só dados
+entram nela: o host não passa ReactNode pelo contrato do chrome.
+- **Tipos:** `EditorFrameToolKey` (`pensa|pinta|molda|estudio`), `EditorFrameTool` (`nome`,
+  `descricao`, `href`, `colecao`, `acao: {nome, icone: 'plano'|'olho'|'jogar'}`), `EditorFrameInfo`
+  (`tool`, `tools`, `onNavigate?`), `EditorFrameSave` (`state`: `saved|saving|pending|failed|local`,
+  e o texto em palavras).
+- **Peças:** `EditorFrameHeader` (faixa marinho: Voltar, o menu do host, o ladrilho e o nome da
+  ferramenta com a seta que abre "Ferramentas do Família" (`role="menu"`, setas, Home/End, Esc, Tab
+  fecha, clique fora fecha, "O que está aberto fica guardado."), o título com o lápis "Mudar o
+  nome" (Enter ou sair do campo grava, Esc desiste, 120 letras), o selo de salvar, o botão da
+  coleção (Meus desenhos, Meus modelos, Meus jogos) e as Preferências); `EditorFrameBar` (barra
+  branca `role="group"`, os comandos do editor em `__main` e Desfazer/Refazer em `__end`);
+  `EditorFrameFooter` (vistas e zoom à esquerda, a ação principal à direita, `.sz-ed-go`; troca
+  de texto e ícone por `actionLabel`/`actionIcon`, e `actionHint` escreve por que a ação está
+  desligada, `.sz-ed-hint`, ligado ao botão por `aria-describedby`);
+  `EditorFrameSep`, `EditorFrameIcon`, `EditorFrameTile` e `frameTool`.
+- **CSS:** o bloco "A MOLDURA DOS EDITORES DO FAMÍLIA" de `tool-chrome.css`, DENTRO da única
+  `@layer components`. Os `--sz-ed-*` leem os papéis `--sz-familia-*` com reserva literal; a cor de
+  cada ferramenta vem de `[data-sz-ed-tool=pensa|pinta|molda|estudio]` (Pensa #D97A00 com o ladrilho
+  #FFBB32, Pinta #6B3FD1, Molda #0E7C86, Estúdio #1B5CF3). Foco: contorno branco no marinho e na cor
+  da ação no branco; alvos de 44 px. Abaixo de 768 px os nomes são RECORTADOS (nunca
+  `display: none`: o botão perderia o nome) e o botão da coleção fica só com o ícone; abaixo de
+  480 px a ação principal ocupa a linha.
+- **Quem usa:** o Família pelo `HostChrome.frame` do member-shell (CLAUDE.md de lá). Sem `frame`, os
+  editores ficam como eram: o Kids e as aulas não mudam.
+- Teste: `tests/editor-frame.test.tsx` (marcação e o contrato do CSS: só seletores `sz-ed-` no bloco,
+  as cores das quatro ferramentas, nada de `display:none` nos nomes).
+
+## Marca por área: Família, Kids e Escola (03/12/2026)
+
+- **`assets/marca/`** guarda a cópia canônica dos 21 SVGs oficiais: para cada área, horizontal e
+  vertical em fundo claro, fundo escuro e monocromática, mais o `icon-<area>.svg`. Eles chegam como
+  foram entregues. Não edite os arquivos: troque-os pela entrega nova.
+- **`src/lib/system-brand.ts`** é puro, sem React. Tem as áreas, os nomes, as caixas (viewBox), a
+  cor de fundo do ícone e os nomes de arquivo. O gerador e os testes leem daqui.
+- **`SystemLogo`** (`@sistemazero/ui/system-logo`) recebe `system`, `layout`, `surface`
+  (`claro|escuro|mono`), `className`, `label` e `priority`. É um `<img src="/marca/…">` com largura
+  e altura reservadas. As cores são as da marca e não seguem tema nem paleta. O tamanho na tela vem
+  da `className` (`w-…`).
+- **`bun scripts/marca/gerar-icones.ts`** faz duas coisas para cada app de área em `BRAND_APPS`:
+  - copia os arquivos da área para `public/marca/` do app;
+  - gera os favicons 16 e 32, o apple-touch-icon (180, fundo cheio), os android-chrome 192 e 512 e
+    o `src/app/favicon.ico` (16, 32 e 48 em PNG).
+- A Escola tem app desde a A1 do Sistema Zero Escola (05/12/2026): `packages/escola` recebe a marca
+  com `bun scripts/marca/gerar-icones.ts escola` (o gerador aceita a área como filtro).
+- **`tests/system-brand.test.ts`** confere:
+  - o conjunto de arquivos;
+  - as caixas e a cor do ícone;
+  - que nenhum SVG tem script, link, imagem ou texto;
+  - que as cópias dos apps são idênticas à canônica e que os favicons existem.
+- O `BrandLogo` (abaixo) continua sendo a logo das ferramentas internas, do funil, do Estúdio e do
+  player público.
+
+## Sistema por público: `system-familia.css` (03/12/2026)
+
+`src/styles/system-familia.css` (export `@sistemazero/ui/system-familia.css`) declara, sob
+`[data-sz-system="familia"]`, os papéis `--sz-familia-*` do app Família (página, cartão, tinta,
+ação, escuro do menu, chamada amarela, estado). NÃO tem cor: todo valor é um `var(--sz-community-*)`
+que existe, e a paleta escolhida (`data-sz-palette`) continua valendo. Componentes compartilhados
+seguem lendo os tokens de sempre; nenhum decide cor por público. O Kids ganha o seu quando a área
+dele mudar (etapa 1.7). Contrato: `tests/system-familia.test.ts`.
+
+## Sistema por público: `system-escola.css` (05/12/2026)
+
+`src/styles/system-escola.css` (export `@sistemazero/ui/system-escola.css`) declara, sob
+`[data-sz-system="escola"]`, os papéis `--sz-escola-*` do app Escola (`packages/escola`, A1 do
+Sistema Zero Escola): página, cartão, tinta, ação, o menu lateral escuro, o contador amarelo e o
+verde dos selos. Como a do Família, NÃO tem cor: todo valor é um `var(--sz-community-*)` que existe.
+O app fixa a paleta azul (`data-sz-palette="blue"`, sem cookie da cor). Contrato:
+`tests/system-escola.test.ts`.
+
 ## `Dialog.bodyClassName` (25/11/2026)
 
 Prop opcional que troca o espaçamento do corpo (padrão `p-5`). O mini checkout usa `p-0` para as
@@ -10,7 +150,7 @@ duas colunas irem até a borda. Sem a prop, nada muda.
 > etc.) — não confie só na memória; APIs mudam. Para **pesquisa, exploração e entender padrões**,
 > use o **MCP do Octocode** em repositórios GitHub relevantes.
 
-**Componentes de UI compartilhados** entre `@sistemazero/admin` e `@sistemazero/community`
+**Componentes de UI compartilhados** entre `@sistemazero/admin` e `@sistemazero/familia`
 (Bun workspace, mesmo molde do `@sistemazero/core`). Existe para que os apps NUNCA dupliquem
 primitivos — cópias divergem e quebram o tema (foi assim que o quiz do community ficou fora do
 tema). O design espelha o projeto de referência `C:\Users\tocha\projects\comunidade-sistema-zero`
@@ -77,13 +217,18 @@ tema). O design espelha o projeto de referência `C:\Users\tocha\projects\comuni
    limpeza do lote (11/09/2026), junto com os tokens que só elas liam (`--sz-tool-control` e as
    sombras duras `--sz-tool-shadow-*`/`-shade`); o contrato trava a ausência e VARRE o código dos
    pacotes consumidores (classe sem receita não quebra teste nenhum: o botão só sai sem desenho).
-   **Missões funcionais do Pensa:** `PensaMissionContent` (`@sistemazero/ui/pensa-mission-content`) renderiza objetivo, recomendação de preparação, regras e formas de conferir. Recebe `PensaMission` do core; não aceita passos, checklists de implementação ou schemas alternativos.
-
-   `/pensa-mission-panel` exporta `PensaMissionLayout` e `PensaMissionPanel` (redesenho de 20/10/2026: **a missão nunca cobre a oficina**). `PensaMissionLayout` envolve a oficina e recebe o painel como IRMÃO: sem painel, estilos inline e a MESMA árvore (a oficina não remonta quando a missão chega); com painel (`has-panel`), a folha decide. A medida é a largura da área (`container: sz-mission / inline-size`, não o viewport): a partir de `68.75rem` (1100px) o painel é coluna de 360px (`22.5rem`) à direita e recolhe para um trilho de 64px (`writing-mode: vertical-rl`); abaixo, faixa EMBAIXO da oficina, a linha rola e a oficina tem piso `min(34rem, calc(100% - 4.875rem))` com `overflow-y: clip`. Recolhido com recado (`has-alert`), a coluna fica com a linha e os recados. Nada é `absolute`/`fixed`. Um único `<h2><button>` troca entre topo e trilho, então o foco sobrevive. Abrir pela linha recolhida chama `scrollIntoView({ block: 'nearest' })` no painel (na faixa estreita o conteúdo nascia fora da vista; na coluna é no-op), e concluir leva o foco ao recado "Missão pronta" por efeito sobre `done` (o host aplica a resposta do servidor depois de o clique resolver; um `setTimeout` perdia essa corrida e o foco caía no corpo). Pronta e sem próxima missão, o "Voltar ao plano" do rodapé some: a ação principal já tem esse nome. `PensaMissionPanel` desenha o topo âmbar ("Pensa · jogo · missão N de M", título, selo da oficina e do estado), a linha lilás de equipe, a nota (`note="inline"|"folded"`), "Ajuda para esta missão", o rodapé com as ações e o recado "Missão pronta. A próxima é …". `PensaMissionContent` ganhou a variante `panel` (a `card`, padrão, continua a do Pensa). `PensaMissionSession` (`/pensa-mission-session`) é o contrato de callbacks usado pelo Studio, Pinta e host do Molda, com os campos opcionais de exibição `order`, `nextMission` e `handoffTo` (o host os lê do plano; ausentes, nenhum número é inventado). Cada oficina acrescenta somente controles nativos de instalação ou associação de criações.
-
-   A preparação usa “Já preparei”; resultados funcionais usam “Conferi e está pronto”; a reconferência usa “Conferi de novo”. Não transforme a declaração da criança em certificação automática do programa: o host envia a criação salva e o servidor confere as evidências que consegue observar.
-
-   O tema vem exclusivamente dos tokens `--sz-tool-*`. Os tons da missão (`--sz-tool-sig-pensa-tint|-ink|-step`, os `-tint|-ink` de cada oficina, `--sz-tool-sig-ok-tint`, `--sz-tool-on-tint`) são constantes derivadas da assinatura por `color-mix(in oklab, …)`, com a cadeia caindo na paleta gerada (`--sz-yellow-surface`, `--sz-mint`, `--sz-lilac`, `--sz-ink`) fora do kids. ⚠️ `--sz-tool-on-sig-pensa` é a tinta ESCURA do âmbar (33% da assinatura com preto), nunca o `--sz-kids-cta-tinta`, que é a tinta branca da ação e reprovava o contraste no ladrilho. Os botões com degrau do painel usam classes próprias, porque o contrato proíbe sombra em `.sz-tool-pill` fora das faixas. Recolhido, título/estado e erros permanecem; o corpo não deixa referências ARIA para IDs ausentes. A folha possui uma camada `components`. Testes em `tests/tool-chrome.test.ts` (layout, trilho, faixa, piso de 12px, constantes) e `tests/pensa-mission-panel.test.tsx` (marcação de cada estado e a árvore estável do layout).
+   **A missão do Pensa nas oficinas** (25/12/2026): `/pensa-mission-panel` exporta `PensaMissionPanel` e
+   `ArteDaMissao`, nas peças de `src/kids`. Quem hospeda põe o painel no FIM da coluna da ferramenta, sem
+   layout próprio: aberto, `PainelComResumo` o leva ao lugar da ajuda (`LugaresDoPainel`; um fecha o
+   outro); fechado, é a linha do pé com "Ver a missão". A falha e o `recovery` aparecem dos dois jeitos.
+   O foco só se move quando a criança abre ou fecha, e ao concluir vai para o recado "Missão pronta" por
+   efeito sobre `pronta` (o host aplica a resposta do servidor depois de o clique resolver). "Onde parei"
+   começa no Construtor. `PensaMissionSession` (`/pensa-mission-session`) é o contrato usado pelo Estúdio,
+   pelo Pinta e pelo host do Molda; `order`, `nextMission` e `handoffTo` são opcionais (ausentes, nenhum
+   número é inventado). A preparação usa "Já preparei"; o resultado, "Conferi e está pronto"; a
+   reconferência, "Conferi de novo". A declaração da criança não certifica o programa: o servidor confere
+   as evidências que consegue observar. ⚠️ `--sz-tool-on-sig-pensa` é a tinta ESCURA do âmbar, nunca o
+   `--sz-kids-cta-tinta`. Testes: `tests/pensa-mission-panel.test.tsx`.
 
    Ficaram `--sz-tool-border`/`--sz-tool-radius-card` (o `.pin-panel` do Pinta lê) e o
    `--sz-tool-cta-gradient` (pinta.css e pensa.css leem).
@@ -175,16 +320,7 @@ troca de público, erro/recuperação e download. Fontes são servidas localment
 
 ## Componentes
 
-badge (variant `success` usa tokens `--success/*`) · **heading-disclosure**
-(`@sistemazero/ui/heading-disclosure`, 26/10/2026 — uma seção que abre e fecha com o TÍTULO de
-verdade: `<hN><button aria-expanded aria-controls>` e o painel `role="region"` logo abaixo. Existe
-porque o `<summary>` vira botão para o leitor de tela e apaga o `<h2>` que mora dentro dele (some
-da lista de títulos no VoiceOver e no JAWS). Encaixes em ReactNode (`leading`, `kicker`, `status`,
-`title`, `details`, `trailing`, `children`), nunca função: quem chama é Server Component. O nome do
-botão é `kicker` + `title` e a descrição é `status` + `details`. O grupo ganha `data-open` (a seta
-gira com `group-data-open/<grupo>:rotate-180`) e o painel fechado fica no DOM com `hidden` (o
-formulário pela metade não se perde). Usam: os níveis das Maestrias no Kids e no adulto. Teste:
-`tests/heading-disclosure.test.tsx`) · **brand-logo**
+badge (variant `success` usa tokens `--success/*`) · **brand-logo**
 (`@sistemazero/ui/brand-logo` — `<BrandLogo fundo="escuro"|"claro" label className instancia?>`: a logo
 oficial em SVG EMBUTIDO. Era do community e virou compartilhada em 18/09/2026, quando os painéis
 internos e o /admin do funil trocaram o `<img>` dos SVGs de `public/` — que traziam o verde-lima
@@ -266,3 +402,21 @@ com gates CSS `:where` mutuamente exclusivos, preservando especificidade, camada
 e movimento reduzido. A saída gerada é conferida antes de dev/build. Não editar a saída nem
 criar overrides adultos para partes da aula. `read-stylesheet.mjs` expande imports locais para
 os testes de contrato, sem substituir a compilação Tailwind e a conferência no navegador.
+
+## A galeria das quatro ferramentas (25/12/2026)
+
+- `src/kids/galeria/` (`@sistemazero/ui/kids/galeria`): alto, começos, cartões, tabela, opções, janelas e a
+  caixa "Tirei daqui". `assunto.ts` guarda o que muda por ferramenta e por faixa.
+- Módulos leves, com entrada própria: `/caixa` (`useCaixaDosTirados`, a caixa de 30 dias), `/host` (o que o app
+  fornece: voz, links, cursos) e `/nomes` (sugestão, repetido e cópia). O resto da galeria entra por `lazy`.
+- Testes: `tests/kids/galeria.test.tsx` aqui; os que pedem DOM, em `community-kids/tests`.
+
+## O que falta e os objetivos (25/12/2026)
+
+- `src/kids/o-que-falta.tsx` (`OQueFalta`): o caminho no pé da aula, um desenho por passo, igual ao do bloco que o pede. A
+  porcentagem (`conta`) só entra do Inventor em diante; quem decide é a tela.
+- `src/kids/objetivos.tsx` (`ObjetivosDoProjeto`): a barra com uma parte por objetivo. `comFiguras` na Faísca e no
+  Explorador; `comSelo` ("Passou", "Ainda não") do Construtor em diante. A barra é só para os olhos: o leitor de tela lê a
+  conta e o estado em cada frase.
+- `AbasDaTela`: no celular, sem largura, o desenho sobe e nenhuma parte sai da tela.
+- Testes: `tests/kids/para-seguir.test.tsx`.

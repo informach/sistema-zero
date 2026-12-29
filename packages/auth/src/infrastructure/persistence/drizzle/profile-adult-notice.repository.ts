@@ -3,6 +3,7 @@ import type {
   AdultNoticeCandidate,
   ProfileAdultNoticeRepository,
 } from '../../../domain/ports/profile-adult-notice-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileAdultNotices, profiles, users } from './schema'
 
@@ -36,13 +37,18 @@ export class DrizzleProfileAdultNoticeRepository implements ProfileAdultNoticeRe
           eq(profiles.status, 'active'),
           isNotNull(profiles.birthDate),
           between(profiles.birthDate, input.birthDateFrom, input.birthDateTo),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
           isNull(profileAdultNotices.profileId),
         ),
       )
       .orderBy(asc(profiles.birthDate), asc(profiles.id))
       .limit(input.limit)
-    return rows.flatMap((row) => (row.birthDate ? [{ ...row, birthDate: row.birthDate }] : []))
+    // A junção com a conta já tira o perfil provisório da escola (sem conta); o filtro só estreita.
+    return rows.flatMap((row) =>
+      row.birthDate && row.accountUserId
+        ? [{ ...row, birthDate: row.birthDate, accountUserId: row.accountUserId }]
+        : [],
+    )
   }
 
   async markNotified(input: {

@@ -150,7 +150,7 @@ describe('manifestos das Moedas', () => {
         readFileSync(
           resolve(
             import.meta.dirname,
-            `../../aulas-interativas/faisca/poder-moedas-no-caminho/moedas-aula-${i + 1}.manifesto.json`,
+            `../../aulas-interativas/arquivados/poder-moedas-no-caminho/moedas-aula-${i + 1}.manifesto.json`,
           ),
           'utf8',
         ),
@@ -168,10 +168,11 @@ describe('manifestos das Moedas', () => {
               'contador',
               'coleta',
               'placar',
+              'abre',
               'bau',
               'revisao',
             ]
-          : ['abertura', 'coleta', 'placar', 'bau', 'revisao'],
+          : ['abertura', 'coleta', 'placar', 'abre', 'bau', 'revisao'],
       )
       expect(
         m.sections.filter((s: any) => s.completion.submissionUpToDate).map((s: any) => s.key),

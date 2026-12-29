@@ -1,0 +1,369 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 233,
+      "y": 150,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1673,
+      "y": 198,
+      "escala": 1.08
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-caixas-quarto",
+      "id": "quarto",
+      "x": 413,
+      "y": 200,
+      "escala": 1,
+      "ate": "ele tirou"
+    },
+    {
+      "arte": "clube-detetive-caixas-quadro",
+      "id": "quadro",
+      "x": 409,
+      "y": 221,
+      "escala": 1,
+      "de": "ele tirou",
+      "ate": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "sorte-0",
+      "x": 621,
+      "y": 271,
+      "escala": 1.62,
+      "de": "ele tirou",
+      "ate": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "sorte-1",
+      "x": 1009,
+      "y": 271,
+      "escala": 1.62,
+      "de": "e as duas",
+      "ate": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-caixas-par",
+      "id": "par",
+      "x": 772,
+      "y": 676,
+      "escala": 1,
+      "de": "saíram azuis",
+      "ate": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-caixas-lados",
+      "id": "lados",
+      "x": 407,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "caso-0-0",
+      "x": 497,
+      "y": 346,
+      "escala": 1.08,
+      "de": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "caso-0-1",
+      "x": 695,
+      "y": 346,
+      "escala": 1.08,
+      "de": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "caso-1-0",
+      "x": 1051,
+      "y": 346,
+      "escala": 1.08,
+      "de": "se a segunda",
+      "ate": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-branca",
+      "id": "caso-1-1",
+      "x": 1249,
+      "y": 346,
+      "escala": 1.08,
+      "de": "se a segunda",
+      "ate": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-par",
+      "id": "par-azul",
+      "x": 494,
+      "y": 630,
+      "escala": 1,
+      "de": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-diferentes",
+      "id": "diferentes",
+      "x": 1180,
+      "y": 623,
+      "escala": 1,
+      "de": "ainda não teria",
+      "ate": "e agora diga"
+    },
+    {
+      "arte": "clube-detetive-caixas-quadro",
+      "id": "teste",
+      "x": 409,
+      "y": 221,
+      "escala": 1,
+      "de": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "final-0",
+      "x": 527,
+      "y": 309,
+      "escala": 1.29,
+      "de": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-branca",
+      "id": "final-1",
+      "x": 831,
+      "y": 309,
+      "escala": 1.29,
+      "de": "e agora diga",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "final-2",
+      "x": 1135,
+      "y": 309,
+      "escala": 1.29,
+      "de": {
+        "fala": "três com três",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-caixas-duvida",
+      "id": "falta",
+      "x": 1174,
+      "y": 400,
+      "escala": 1.31,
+      "de": "e agora diga",
+      "ate": {
+        "fala": "três com três",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-caixas-brilho-azul",
+      "id": "igual-0",
+      "x": 509,
+      "y": 288,
+      "escala": 1,
+      "de": "uma cor vai"
+    },
+    {
+      "arte": "clube-detetive-caixas-brilho-azul",
+      "id": "igual-2",
+      "x": 1117,
+      "y": 288,
+      "escala": 1,
+      "de": "uma cor vai"
+    },
+    {
+      "arte": "clube-detetive-caixas-combina",
+      "id": "combina",
+      "x": 624,
+      "y": 631,
+      "escala": 1,
+      "de": "uma cor vai"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "lados",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 513,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "dessa vez",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "com duas ele",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "duas meias já",
+      "pose": "apresentar",
+      "segundos": 1.97,
+      "alvo": "sorte-1"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "duas meias garantem",
+      "pose": "pensar",
+      "segundos": 1.12
+    },
+    {
+      "ator": "helena",
+      "em": "duas meias garantem",
+      "pose": "escuta",
+      "segundos": 1.18
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "pode dar sorte",
+      "pose": "apresentar",
+      "segundos": 1.32
+    },
+    {
+      "ator": "helena",
+      "em": "diga em voz",
+      "pose": "escuta",
+      "segundos": 4.9
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "para ter certeza",
+      "pose": "pensar",
+      "segundos": 3.79
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "uma cor vai",
+      "pose": "comemorar",
+      "segundos": 1.82
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A mesma gaveta com duas cores.",
+      "ilustracao": "quarto"
+    },
+    {
+      "acao": "Dedé tira duas azuis.",
+      "ilustracao": "par"
+    },
+    {
+      "acao": "Uma azul e outra branca mostram por que duas meias podem não bastar.",
+      "ilustracao": "lados"
+    },
+    {
+      "acao": "A terceira meia repete uma das cores.",
+      "ilustracao": "combina"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Duas meias já garantem um par!",
+      "tomada": "fala-dede-exp-mat-13",
+      "retiming": [[0, 0], [1.65, 1.65], [1.84, 1.89], [2.08, 2.32], [2.56, 2.56]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "1456d6635478a0fb9f89993b429815eec95112e36acd139856cae063d9d21865",
+    "tempos": [
+      [2.21, 2.21],
+      [2.6, 2.93],
+      [3.05, 3.05],
+      [8.31, 8.31],
+      [10.05, 10.04],
+      [10.96, 10.08],
+      [11.16, 10.24],
+      [11.21, 10.72],
+      [11.3, 11.22],
+      [11.58, 11.55],
+      [12.2, 12.2]
+    ]
+  }
+}

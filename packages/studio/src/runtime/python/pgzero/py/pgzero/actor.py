@@ -41,6 +41,9 @@ SYMBOLIC_POSITIONS = set((
     "center",
 ))
 
+# Multiplayer: what moves an Actor (besides the rect attributes it delegates).
+_POSE_ATTRIBUTES = frozenset(("pos", "x", "y", "angle", "anchor"))
+
 # Provides more meaningful default-arguments e.g. for display in IDEs etc.
 POS_TOPLEFT = None
 ANCHOR_CENTER = None
@@ -96,6 +99,11 @@ class Actor:
 
     def __setattr__(self, attr, value):
         """Assign rect attributes to the underlying rect."""
+        guard = _sz._native_motion_guard
+        if (guard is not None and not _sz._native_internal and
+                (attr in _POSE_ATTRIBUTES or attr in self.__class__.DELEGATED_ATTRIBUTES)):
+            # Multiplayer: a bound Actor moves only by the confirmed state.
+            guard(self)
         if attr in self.__class__.DELEGATED_ATTRIBUTES:
             return setattr(self._rect, attr, value)
         else:
@@ -216,7 +224,15 @@ class Actor:
     def image(self, image):
         self._image_name = image
         self._orig_surf = self._surf = loaders.images.load(image)
-        self._update_pos()
+        if _sz._native_motion_guard is None:
+            self._update_pos()
+        else:
+            # Multiplayer: a new image keeps the confirmed pose; only the engine moves the rect.
+            _sz._native_internal += 1
+            try:
+                Actor._update_pos(self)
+            finally:
+                _sz._native_internal -= 1
 
     def _update_pos(self):
         p = self.pos
@@ -225,8 +241,12 @@ class Actor:
         self.pos = p
 
     def draw(self):
+        suppressed = _sz._native_draw_guard
+        if suppressed is not None and suppressed(self):
+            # Multiplayer: the bound Actor appears in the match layer, at the confirmed pose.
+            return
         game.screen.blit(self._surf, self.topleft)
-        if _sz._mission_checkpoint is not None:
+        if _sz._observe_actors:
             if id(self) not in _sz.frame.actors and len(_sz.frame.actors) >= 2048:
                 raise RuntimeError('Muitos atores gráficos para observar.')
             _sz.frame.actors[id(self)] = (id(self), self.x, self.y)

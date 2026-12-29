@@ -1,5 +1,9 @@
 import { randomUUID } from 'node:crypto'
-import type { PintaCausalEntry, PintaCausalViewer } from '@sistemazero/core/creations/pinta-causal'
+import type { PintaCausalEntry } from '@sistemazero/core/creations/pinta-causal'
+import {
+  type CanonicalCreationViewer,
+  CanonicalCreationViewerSchema,
+} from '@sistemazero/core/creations/storage-owner'
 import { resolveCreationPartKey } from '@sistemazero/core/creations/studio-sealed-storage'
 import { DomainError, ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
@@ -29,16 +33,17 @@ import {
   GallerySourceUnavailableError,
 } from '../../domain/learning/gallery-source.errors'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { lessonFactAudience } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { GalleryCopyRepository } from '../../domain/ports/gallery-copy-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
 import { stableJson } from '../../domain/shared/stable-json'
-import type { CheckAccessService } from '../access/check-access.service'
 import { assertLessonUnlocked } from '../lesson-locking/lesson-locking'
 import type { SubmitStudioProjectService } from '../submit-studio-project/submit-studio-project.service'
 import type { LearningActor } from './learning.service'
+import type { LessonDeliveryCourseAccess } from './lesson-delivery-protocol'
 import type { SectionProgressionService } from './section-progression.service'
 import type { StudioGallerySourceService } from './studio-gallery-source.service'
 
@@ -46,7 +51,21 @@ import type { StudioGallerySourceService } from './studio-gallery-source.service
  * O pedido da galeria como a borda o recebe: o contrato do core + a marca da voz para texto
  * (14/10/2026). `messageSpoken` acompanha o recado até a entrega; ausente = digitado.
  */
+
+/**
+ * Virada, lote V6: a parte mora no mesmo armazenamento do arquivo principal. Com a fonte em
+ * `canonical`, o principal é canônico (`subject-creations/v1/<sujeito>/creations/...`) e a parte é a
+ * mesma chave V1 com o mesmo prefixo (a projeção fixa do core). No V1, a chave de sempre.
+ */
+function physicalPartKey(storageRef: string, logicalKey: string): string {
+  const canonical = /^(subject-creations\/v1\/(?:learner_profile|adult_account)\/)creations\//.exec(
+    storageRef,
+  )
+  return canonical ? `${canonical[1]}${logicalKey}` : logicalKey
+}
+
 export type GalleryDeliveryRequest = GalleryDeliveryInput & { messageSpoken?: boolean }
+export type GalleryDeliveryActor = LearningActor & { creationViewer?: CanonicalCreationViewer }
 
 /**
  * A cabeça confirmada de um desenho no inventário causal do Pinta, pela MESMA leitura das rotas
@@ -54,7 +73,7 @@ export type GalleryDeliveryRequest = GalleryDeliveryInput & { messageSpoken?: bo
  */
 export interface PintaCausalGalleryHeads {
   galleryItem(
-    viewer: PintaCausalViewer,
+    viewer: CanonicalCreationViewer,
     item: { itemId: string; revision: number },
   ): Promise<{ entry: PintaCausalEntry; storageRef: string }>
 }
@@ -87,19 +106,19 @@ class GalleryAlreadyCommitted extends DomainError {
 export class GalleryDeliveryService {
   constructor(
     private readonly courses: CourseRepository,
-    private readonly access: CheckAccessService,
-    private readonly progress: ProgressRepository,
-    private readonly sections: SectionProgressionService,
-    private readonly creations: CreationsRepository,
-    private readonly submissions: StudioSubmissionRepository,
-    private readonly submit: SubmitStudioProjectService,
+    private readonly access: LessonDeliveryCourseAccess,
+    private readonly progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,
+    private readonly sections: Pick<SectionProgressionService, 'assertBlock'>,
+    private readonly creations: Pick<CreationsRepository, 'get'>,
+    private readonly submissions: Pick<StudioSubmissionRepository, 'getOne'>,
+    private readonly submit: Pick<SubmitStudioProjectService, 'execute'>,
     private readonly copies: Pick<GalleryCopyRepository, 'reserve' | 'assertActive'>,
     private readonly studioSource?: Pick<StudioGallerySourceService, 'load'>,
     private readonly pintaCausal?: PintaCausalGallery,
   ) {}
 
   async prepare(
-    actor: LearningActor,
+    actor: GalleryDeliveryActor,
     lessonId: string,
     blockId: string,
     input: GalleryDeliveryRequest,
@@ -118,6 +137,7 @@ export class GalleryDeliveryService {
         lessonId,
       }),
     )
+    const ownerAudience = lessonFactAudience(actor.subjectKind)
     await owned(() =>
       assertLessonUnlocked(
         this.courses,
@@ -182,8 +202,8 @@ export class GalleryDeliveryService {
       const { causalSha256 } = selection
       const source = await owned(() =>
         causalSha256 === undefined
-          ? this.readSelection(actor, tool, selection, course.audience)
-          : this.readCausalHead(actor, tool, selection, causalSha256, course.audience),
+          ? this.readSelection(actor, tool, selection, ownerAudience)
+          : this.readCausalHead(actor, tool, selection, causalSha256, ownerAudience),
       )
       const prefix = `creations/${actor.userId}/lesson-submissions/${blockId}/${input.requestId}/${generation}/${source.itemId}-${source.revision}`
       const item: GallerySubmissionItem = {
@@ -201,9 +221,12 @@ export class GalleryDeliveryService {
       copies.push({ source: source.storageRef, destination: item.storageKey })
       for (const part of source.parts)
         copies.push({
-          source: resolveCreationPartKey(
-            { userId: actor.userId, tool, itemId: source.itemId, audience: course.audience },
-            part,
+          source: physicalPartKey(
+            source.storageRef,
+            resolveCreationPartKey(
+              { userId: actor.userId, tool, itemId: source.itemId, audience: ownerAudience },
+              part,
+            ),
           ),
           destination: `${prefix}/parts/${part.hash}.gz`,
         })
@@ -225,7 +248,7 @@ export class GalleryDeliveryService {
    * nova traz os hashes); sem ela, nada pode ser enviado.
    */
   private async readSelection(
-    actor: LearningActor,
+    actor: GalleryDeliveryActor,
     tool: 'studio' | 'pinta',
     selection: GallerySelection,
     audience: CourseAudience,
@@ -273,7 +296,7 @@ export class GalleryDeliveryService {
    * o seletor mostrou. O selo é imutável e o hash cobre o arquivo inteiro: a cópia leva só ele.
    */
   private async readCausalHead(
-    actor: LearningActor,
+    actor: GalleryDeliveryActor,
     tool: 'studio' | 'pinta',
     selection: GallerySelection,
     causalSha256: string,
@@ -285,10 +308,10 @@ export class GalleryDeliveryService {
     if (!heads) throw new GalleryCausalDrawingsUnsupportedError()
     let head: Awaited<ReturnType<PintaCausalGalleryHeads['galleryItem']>>
     try {
-      head = await heads.galleryItem(
-        { userId: actor.userId, accountId: actor.accountId, audience },
-        { itemId: selection.itemId, revision: selection.revision },
-      )
+      head = await heads.galleryItem(this.sourceViewer(actor, audience), {
+        itemId: selection.itemId,
+        revision: selection.revision,
+      })
     } catch (error) {
       // Outra revisão, apagado ou um id que não é deste perfil: a mesma recusa, sem revelar qual.
       if (
@@ -318,7 +341,24 @@ export class GalleryDeliveryService {
   }
 
   /** A leitura causal da galeria segue a mesma cerca das rotas causais (conta + perfil dono; adulto = a conta). */
-  private causalHeads(actor: LearningActor, audience: CourseAudience) {
+  private sourceViewer(actor: GalleryDeliveryActor, audience: CourseAudience) {
+    const viewer = CanonicalCreationViewerSchema.parse(
+      actor.creationViewer ?? {
+        userId: actor.userId,
+        accountId: actor.accountId,
+        audience,
+      },
+    )
+    if (
+      viewer.userId !== actor.userId ||
+      viewer.accountId !== actor.accountId ||
+      viewer.audience !== audience
+    )
+      throw new LearningConflictError()
+    return viewer
+  }
+
+  private causalHeads(actor: GalleryDeliveryActor, audience: CourseAudience) {
     const causal = this.pintaCausal
     if (!causal || (audience === 'adult' && actor.userId !== actor.accountId)) return null
     return causal.heads
@@ -326,7 +366,7 @@ export class GalleryDeliveryService {
 
   /** Only exposed to the BFF with a signed body, after all storage copies succeed. */
   async commit(
-    actor: LearningActor,
+    actor: GalleryDeliveryActor,
     lessonId: string,
     blockId: string,
     input: GalleryDeliveryRequest,

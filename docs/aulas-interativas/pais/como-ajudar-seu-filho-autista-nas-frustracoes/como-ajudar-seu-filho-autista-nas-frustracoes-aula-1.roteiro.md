@@ -6,7 +6,7 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 **Clipe:** `video-a1-abertura`
 
-**Na tela:** No "Seja bem-vindo, seja bem-vinda ao curso", mostrar o título [na edição: Como ajudar seu filho autista a lidar com frustrações e evitar crises]. No "Eu sou a Vivi, Vivianne Lima", apresentar a identificação [na edição: Vivianne Lima, psicóloga da Laopa]. No "antecipar, prevenir e intervir", destacar os três verbos [na edição: antecipar, prevenir, intervir]. No "Primeiro, a gente vai entender", mostrar o caminho [na edição: 1. entender a crise; 2. de onde vem a frustração; 3. antes; 4. durante; 5. depois]. No "Clique em Próxima parte", indicar a navegação [na edição: botão Próxima parte].
+**Na tela:** No "Seja bem-vindo, seja bem-vinda ao curso", mostrar o título [na edição: Como ajudar seu filho autista a lidar com frustrações e evitar crises]. No "Eu sou a Vivi, Vivianne Lima", mostrar por cinco segundos a identificação em duas linhas [na edição: Vivianne Lima na primeira linha e Psicóloga da Laopa na segunda, com a arte identificacao-pais-vivianne.svg acima das legendas]. No "antecipar, prevenir e intervir", destacar os três verbos [na edição: antecipar, prevenir, intervir]. No "Primeiro, a gente vai entender", mostrar o caminho [na edição: 1. entender a crise; 2. de onde vem a frustração; 3. antes; 4. durante; 5. depois]. No "Clique em Próxima parte", indicar a navegação [na edição: botão Próxima parte].
 
 **Fala para ElevenLabs:**
 

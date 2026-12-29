@@ -109,20 +109,27 @@ export function giftOfferProblem(offer: GiftOffer, audience: GiftAudience): stri
 
 /**
  * Link do e-mail de boas-vindas: definir senha (conta nova) ou entrar (conta existente). Curso
- * PARA PAIS (`learner: 'parents'`) com conta existente abre direto a página do curso na área
- * dos pais; conta nova segue o primeiro acesso de sempre (definir a senha).
+ * PARA PAIS (`learner: 'parents'`) com conta existente abre direto a página do curso; conta nova
+ * segue o primeiro acesso de sempre (definir a senha).
+ *
+ * O presente Kids vai ao responsável, e a área dos pais mora no Família (corte, fase 2): com a URL
+ * do Família (`familiaUrl`), o link leva direto para lá. Sem ela, o endereço antigo do Kids, que
+ * redireciona ao mesmo lugar.
  */
 export function giftWelcomeLink(
   audience: GiftAudience,
   appUrl: string,
   token: string | null,
   parentsCourseSlug?: string | null,
+  familiaUrl?: string | null,
 ): string {
-  const base = appUrl.replace(/\/$/, '')
+  const familia = audience === 'kids' && familiaUrl ? familiaUrl.replace(/\/$/, '') : null
+  const base = familia ?? appUrl.replace(/\/$/, '')
   if (token) return `${base}/redefinir-senha?token=${encodeURIComponent(token)}`
   if (audience === 'kids' && parentsCourseSlug)
-    return `${base}/pais/cursos/${encodeURIComponent(parentsCourseSlug)}`
-  return audience === 'adult' ? `${base}/cursos` : `${base}/login/responsavel`
+    return `${base}${familia ? '' : '/pais'}/cursos/${encodeURIComponent(parentsCourseSlug)}`
+  if (audience === 'adult') return `${base}/cursos`
+  return familia ? `${base}/minha-familia` : `${base}/login/responsavel`
 }
 
 /**
@@ -166,9 +173,9 @@ export function giftGuidanceText(input: {
   existingAccount: boolean
 }): string {
   if (input.parentsCourse)
-    return 'Entre na área dos pais e abra o curso em Cursos para pais. O curso é para você assistir na sua conta, sem perfil de criança.'
+    return 'Entre no Sistema Zero Família e abra o curso em Aprender. Você pode assistir sem cadastrar uma criança.'
   const setup =
-    'Depois de entrar como responsável, clique em “Adicionar criança”. Se a criança já tem perfil, clique em “Acesso nos aparelhos” no cartão dela. Na página da criança, clique em “Autorizar aparelho” e prepare o computador em que seu filho vai usar a plataforma, pelo prazo que você escolher. Nesse computador, se aparecer “Quem vai entrar?”, ele clica em “Eu sou criador(a)” e entra no próprio perfil, sem a sua senha e sem o código do seu e-mail.'
+    'Em Minha família, abra o perfil da criança ou escolha “Adicionar uma criança”. Em “Limites e aparelhos”, toque em “Autorizar aparelho”, dê um nome ao aparelho, escolha o prazo e toque em “Gerar código”. No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em “Tenho um código”. Digite o código do aparelho e toque em “Entrar”.'
   return input.existingAccount
     ? `${setup} Se você já autorizou o computador do seu filho, não precisa refazer: ele continua entrando pelo próprio perfil até o prazo que você escolheu terminar.`
     : setup

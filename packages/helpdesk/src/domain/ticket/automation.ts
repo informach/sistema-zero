@@ -14,6 +14,16 @@ export const AUTOMATION_DEADLINE_MS = 60_000
 export const AUTOMATION_LEASE_MS = 30_000
 export const AUTOMATION_MAX_ATTEMPTS = 2
 export const AUTOMATION_PROMPT_VERSION = 'knowledge-answer-1'
+/**
+ * Modelo conferido pela avaliação do piloto: fixo (testes, script) ou lido na hora da fila do
+ * serviço de IA (o 1º elo do uso `helpdesk`; mudou no Admin, o piloto pede nova avaliação).
+ */
+export type ModelSource = string | null | (() => string | null)
+
+export function resolveModel(source: ModelSource): string | null {
+  return typeof source === 'function' ? source() : source
+}
+
 export function pilotEvaluationValid(
   report: AutomationEvaluation | undefined,
   model: string | null,
@@ -66,11 +76,19 @@ export function requestedHuman(text: string): boolean {
 export function ineligibleReason(
   ticket: Pick<
     Ticket,
-    'source' | 'gmailThreadId' | 'triage' | 'humanTakeover' | 'category' | 'requesterAccountId'
+    | 'source'
+    | 'gmailThreadId'
+    | 'triage'
+    | 'humanTakeover'
+    | 'category'
+    | 'requesterAccountId'
+    | 'protection'
   >,
   question: string,
   policy: AutomationPolicy,
 ): HandoffReason | null {
+  // P1-14: caso protegido nunca vai ao assistente, nem para "responder rápido".
+  if (ticket.protection === 'protected') return 'sensitive'
   if (requestedHuman(question)) return 'customer_requested'
   if (
     ticket.source !== 'portal' ||

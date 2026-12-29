@@ -90,29 +90,31 @@ describe('EmissionWorker', () => {
   })
 
   test('uma nota que explode no meio NÃO envenena o lote (try/catch do tick)', async () => {
-    const { invoices, payments, sefin, worker } = build()
+    const { invoices, payments, sefin, service, worker } = build()
     payments.set(paidSnapshot({ id: 'pay-1' }))
     payments.set(paidSnapshot({ id: 'pay-2' }))
-    const a = await invoices.schedule(due('pay-1'))
-    const b = await invoices.schedule(due('pay-2'))
-    // 1ª emissão lança erro inesperado; a 2ª deve seguir.
-    let first = true
-    const original = sefin.emitDps.bind(sefin)
-    sefin.emitDps = async (input) => {
-      if (first) {
-        first = false
-        throw new Error('boom inesperado')
-      }
-      return original(input)
+    const now = Date.now()
+    const a = await invoices.schedule(due('pay-1', { scheduledFor: new Date(now - 2000) }))
+    const b = await invoices.schedule(due('pay-2', { scheduledFor: new Date(now - 1000) }))
+    // Uma exceção fora dos caminhos tratados pelo serviço deve chegar ao catch do worker.
+    // A segunda mantém o gateway de teste e o beforeSend que congela seu payload.
+    const attempted: string[] = []
+    const original = service.execute.bind(service)
+    service.execute = async (invoice, claimToken) => {
+      attempted.push(invoice.id)
+      if (invoice.id === a.id) throw new Error('boom inesperado')
+      return original(invoice, claimToken)
     }
 
     await worker.tick()
 
-    const statuses = [
-      (await invoices.findById(a.id))?.status,
-      (await invoices.findById(b.id))?.status,
-    ]
-    expect(statuses).toContain('EMITTED') // pelo menos a 2ª emitiu
+    const emitted = await invoices.findById(b.id)
+    expect(attempted).toEqual([a.id, b.id])
+    expect((await invoices.findById(a.id))?.status).toBe('SCHEDULED')
+    expect(emitted?.status).toBe('EMITTED')
+    expect(sefin.emitted).toHaveLength(1)
+    expect(emitted?.dpsXml).toBeTruthy()
+    expect(emitted?.dpsXml).toBe(sefin.payloads[0])
   })
 
   test('coletor: nota presa SCHEDULED com attempts > maxAttempts vira FAILED (fix do stuck)', async () => {

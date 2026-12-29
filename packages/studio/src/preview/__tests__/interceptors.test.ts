@@ -173,3 +173,46 @@ describe('interceptor — origem do erro (userCode)', () => {
     }
   })
 })
+
+describe('interceptor: erros e eventos de extensões do navegador', () => {
+  it('ignora o erro de uma extensão (moz-extension://, chrome-extension://) e mantém o do jogo', () => {
+    const { captured, win } = runInterceptor()
+    expect(
+      win.onerror?.('Permission denied', 'moz-extension://abc/content.js', 1, 1, undefined),
+    ).toBe(true)
+    const fromStack = new Error('boom da extensão')
+    fromStack.stack = 'Error: boom\n    at x (chrome-extension://abc/inject.js:2:3)'
+    win.onerror?.('boom da extensão', undefined, 2, 3, fromStack)
+    expect(captured.filter((m) => m.kind === 'runtimeError')).toHaveLength(0)
+    win.onerror?.('erro do jogo', undefined, 4, 1, new Error('erro do jogo'))
+    expect(captured.at(-1)?.kind).toBe('runtimeError')
+    expect(captured.at(-1)?.parts.join(' ')).toContain('erro do jogo')
+  })
+
+  it('um clique cujo alvo lança ao ser lido não quebra o ouvinte das âncoras', () => {
+    // O ouvinte é chamado direto: o dispatch do happy-dom grava o próprio alvo no evento.
+    const clicks: Array<(ev: unknown) => void> = []
+    const original = document.addEventListener.bind(document)
+    document.addEventListener = ((type: string, fn: (ev: unknown) => void, opt?: unknown) => {
+      if (type === 'click') clicks.push(fn)
+      return original(type, fn as EventListener, opt as boolean)
+    }) as typeof document.addEventListener
+    try {
+      runInterceptor()
+    } finally {
+      document.addEventListener = original
+    }
+    expect(clicks.length).toBeGreaterThan(0)
+    let prevented = false
+    const strange = {
+      preventDefault: () => {
+        prevented = true
+      },
+      get target(): never {
+        throw new Error('Permission denied to access property "target"')
+      },
+    }
+    for (const fn of clicks) expect(() => fn(strange)).not.toThrow()
+    expect(prevented).toBe(false)
+  })
+})

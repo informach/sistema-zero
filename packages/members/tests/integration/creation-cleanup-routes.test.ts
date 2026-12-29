@@ -88,6 +88,64 @@ describe('claim da fila de limpeza', () => {
   })
 })
 
+describe('versão da lista do apagamento de um sujeito no complete e no fail', () => {
+  const REVISION = 3
+  function revisionApp() {
+    const completes: Array<{ id: string; revision?: number }> = []
+    const fails: Array<{ id: string; revision?: number }> = []
+    const service = new CreationCleanupService({
+      claimDue: async () => null,
+      complete: async (id, _now, revision) => {
+        completes.push({ id, revision })
+        return revision === REVISION
+      },
+      fail: async (id, _error, _now, _retryAt, revision) => {
+        fails.push({ id, revision })
+        return true
+      },
+    })
+    const app = withErrors().use(creationCleanupRoutes({ cleanup: service, internalToken: TOKEN }))
+    return { app, completes, fails }
+  }
+  const post = (path: string, body?: unknown) =>
+    new Request(`http://localhost/members/internal/creation-cleanups/${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-internal-token': TOKEN },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+
+  test('a versão chega ao serviço; sem corpo, o complete de sempre continua valendo', async () => {
+    const { app, completes, fails } = revisionApp()
+    const id = randomUUID()
+    const done = await app.handle(post(`${id}/complete`, { revision: REVISION }))
+    expect(await done.json()).toEqual({ completed: true })
+    const stale = await app.handle(post(`${id}/complete`, { revision: REVISION - 1 }))
+    expect(await stale.json()).toEqual({ completed: false })
+    const legacy = await app.handle(post(`${id}/complete`))
+    expect(legacy.status).toBe(200)
+    const failed = await app.handle(
+      post(`${id}/fail`, { error: 'R2 fora', attempts: 1, revision: REVISION }),
+    )
+    expect(await failed.json()).toEqual({ released: true })
+    // Sem versão (job malformado), o fail ainda chega ao serviço pelo id.
+    await app.handle(post(`${id}/fail`, { error: 'Job inválido', attempts: 1 }))
+    expect(completes.map((call) => call.revision)).toEqual([REVISION, REVISION - 1, undefined])
+    expect(fails).toEqual([
+      { id, revision: REVISION },
+      { id, revision: undefined },
+    ])
+  })
+
+  test('versão fora do formato é recusada na borda', async () => {
+    const { app, completes } = revisionApp()
+    for (const revision of [0, 'três', 1.5]) {
+      const response = await app.handle(post(`${randomUUID()}/complete`, { revision }))
+      expect(response.status).toBe(400)
+    }
+    expect(completes).toEqual([])
+  })
+})
+
 describe('finalize da exclusão de conta', () => {
   function finalizeApp(fenced: boolean) {
     const purged: Array<{ userIds: string[]; accountId: string }> = []

@@ -26,6 +26,8 @@ export class ResetPasswordService {
     private readonly refreshTokens: RefreshTokenRepository,
     private readonly hasher: PasswordHasher,
     private readonly opts: ResetPasswordOptions,
+    /** Multiplayer (5.5e): as sessões caíram; as salas da conta reconferem na hora. */
+    private readonly sessionsEnded?: (accountId: string) => void,
   ) {}
 
   async execute(command: { token: string; newPassword: string }): Promise<{ ok: true }> {
@@ -49,6 +51,7 @@ export class ResetPasswordService {
 
     // Senha trocada = sessões antigas não valem mais (mitiga conta comprometida).
     await this.refreshTokens.revokeAllForUser(user.id)
+    this.sessionsEnded?.(user.id)
     return { ok: true }
   }
 }

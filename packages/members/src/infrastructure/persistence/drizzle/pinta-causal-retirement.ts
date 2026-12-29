@@ -11,7 +11,17 @@ import {
 } from '@sistemazero/core/creations/pinta-palette-writer'
 import { and, eq, exists, inArray, isNull, lt, lte, notExists, or, sql } from 'drizzle-orm'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
+import { withLegacyCreationRetirement } from './creation-source-control'
+import {
+  type CreationSqlStoreSelection,
+  creationProtocolObjectKey,
+  creationStoreSubject,
+  insertPintaObjects,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
+import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { expirePintaUnits } from './pinta-causal-leases'
 import type { Actor, Tx } from './pinta-causal-store'
 import {
@@ -23,21 +33,27 @@ import {
 
 const TTL_GRACE_MS = 20 * 60_000
 
-export async function trackPaletteTicket(tx: Tx, actor: Actor, ticket: PintaPaletteTicket) {
+export async function trackPaletteTicket(
+  tx: Tx,
+  actor: Actor,
+  ticket: PintaPaletteTicket,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget: LearningStorageSqlBudget = async () => {},
+) {
   const stages = ['upload', 'sealed'] as const
-  await tx
-    .insert(objects)
-    .values(
-      stages.map((stage) => ({
-        ...actor,
-        id: randomUUID(),
-        itemId: PINTA_PALETTE_LIBRARY_ITEM_ID,
-        objectKey: pintaPaletteBlobKey(actor, ticket, stage),
-        requiresFence: false,
-        notBefore: new Date(Date.parse(ticket.expiresAt) + TTL_GRACE_MS),
-      })),
-    )
-    .onConflictDoNothing()
+  await budget()
+  await insertPintaObjects(
+    tx,
+    selection,
+    stages.map((stage) => ({
+      ...actor,
+      id: randomUUID(),
+      itemId: PINTA_PALETTE_LIBRARY_ITEM_ID,
+      objectKey: creationProtocolObjectKey(selection, pintaPaletteBlobKey(actor, ticket, stage)),
+      requiresFence: false,
+      notBefore: new Date(Date.parse(ticket.expiresAt) + TTL_GRACE_MS),
+    })),
+  ).onConflictDoNothing()
 }
 
 /** Persist before issuing any PUT. A crashed sealer cannot strand its private candidate. */
@@ -45,21 +61,21 @@ export async function trackPintaObjects(
   tx: Tx,
   a: Actor,
   b: PintaCausalBinding | PintaCausalBackfillBinding,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
   const stages: ('sealed' | 'upload')[] = 'opId' in b ? ['sealed', 'upload'] : ['sealed']
-  await tx
-    .insert(objects)
-    .values(
-      stages.map((stage) => ({
-        ...a,
-        id: randomUUID(),
-        itemId: b.itemId,
-        objectKey: pintaCausalBlobKey(b, stage),
-        requiresFence: false,
-        notBefore: new Date(Date.parse(b.expiresAt) + TTL_GRACE_MS),
-      })),
-    )
-    .onConflictDoNothing()
+  await insertPintaObjects(
+    tx,
+    selection,
+    stages.map((stage) => ({
+      ...a,
+      id: randomUUID(),
+      itemId: b.itemId,
+      objectKey: creationProtocolObjectKey(selection, pintaCausalBlobKey(b, stage)),
+      requiresFence: false,
+      notBefore: new Date(Date.parse(b.expiresAt) + TTL_GRACE_MS),
+    })),
+  ).onConflictDoNothing()
 }
 
 export async function retirePintaPointer(
@@ -69,14 +85,23 @@ export async function retirePintaPointer(
   revision: number,
   objectKey: string | null,
   now: Date,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget: LearningStorageSqlBudget = async () => {},
 ) {
+  const objects = selection.tables.objects
   if (!objectKey) return
   const notBefore = new Date(now.getTime() + TTL_GRACE_MS)
-  if (objectKey === creationStorageKey(a.userId, 'pinta', itemId, revision, a.audience)) {
-    await tx
-      .insert(objects)
-      .values({ ...a, id: randomUUID(), itemId, objectKey, requiresFence: true, notBefore })
-      .onConflictDoUpdate({ target: objects.objectKey, set: { notBefore } })
+  await budget()
+  if (
+    objectKey ===
+    creationProtocolObjectKey(
+      selection,
+      creationStorageKey(a.userId, 'pinta', itemId, revision, a.audience),
+    )
+  ) {
+    await insertPintaObjects(tx, selection, [
+      { ...a, id: randomUUID(), itemId, objectKey, requiresFence: true, notBefore },
+    ]).onConflictDoUpdate({ target: objects.objectKey, set: { notBefore } })
   } else {
     // Only a previously registered immutable address can enter the exact-key cleanup path here.
     await tx
@@ -84,6 +109,7 @@ export async function retirePintaPointer(
       .set({ notBefore })
       .where(
         and(
+          creationStoreSubject(selection, 'objects'),
           eq(objects.userId, a.userId),
           eq(objects.audience, a.audience),
           eq(objects.itemId, itemId),
@@ -93,9 +119,19 @@ export async function retirePintaPointer(
   }
 }
 
+/**
+ * Virada, lote V2: o claim, o complete e o fail gravam linhas V1 (`pinta_causal_units`,
+ * `pinta_causal_objects`). Fora do `legacy` o gatilho 0219 recusa; a retirada para quieta (nada
+ * arrendado nem apagado, `null`/`false`) em vez de devolver o PZ003 cru ao cron. A fila de limpeza
+ * (`DrizzleCreationCleanupRepository.claimDue`) lê o modo antes e registra a pausa uma vez por
+ * passada; este embrulho cobre a troca de modo no meio e quem chama direto.
+ */
 export class DrizzlePintaRetirementRepository {
   constructor(private readonly db: Database) {}
-  async claim(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
+  claim(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
+    return withLegacyCreationRetirement(this.db, null, () => this.claimLegacy(now, leaseExpired))
+  }
+  private async claimLegacy(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
     // Bound metadata even when the device that started a reservation never comes back.
     // An old committed intent cannot execute again after its receipt ages out: it fixed
     // the epoch before publication. Expired competing binds never recover their old nonce.
@@ -122,7 +158,7 @@ export class DrizzlePintaRetirementRepository {
       await expirePintaUnits(tx, owner, now, true)
       const scoped = and(
         eq(units.userId, owner.userId),
-        eq(units.accountId, owner.accountId),
+        creatorAccountMatches(units.accountId, owner.accountId),
         eq(units.audience, owner.audience),
         terminal,
       )
@@ -212,19 +248,23 @@ export class DrizzlePintaRetirementRepository {
         : null
     })
   }
-  async complete(id: string) {
-    const rows = await this.db
-      .delete(objects)
-      .where(eq(objects.id, id))
-      .returning({ id: objects.id })
-    return rows.length === 1
+  complete(id: string): Promise<boolean> {
+    return withLegacyCreationRetirement(this.db, false, async () => {
+      const rows = await this.db
+        .delete(objects)
+        .where(eq(objects.id, id))
+        .returning({ id: objects.id })
+      return rows.length === 1
+    })
   }
-  async fail(id: string, retryAt: Date) {
-    const rows = await this.db
-      .update(objects)
-      .set({ lockedAt: null, notBefore: retryAt })
-      .where(eq(objects.id, id))
-      .returning({ id: objects.id })
-    return rows.length === 1
+  fail(id: string, retryAt: Date): Promise<boolean> {
+    return withLegacyCreationRetirement(this.db, false, async () => {
+      const rows = await this.db
+        .update(objects)
+        .set({ lockedAt: null, notBefore: retryAt })
+        .where(eq(objects.id, id))
+        .returning({ id: objects.id })
+      return rows.length === 1
+    })
   }
 }

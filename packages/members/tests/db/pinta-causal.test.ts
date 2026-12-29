@@ -23,7 +23,8 @@ import { DrizzlePintaRetirementRepository } from '../../src/infrastructure/persi
 import { DrizzlePintaCausalRepository } from '../../src/infrastructure/persistence/drizzle/pinta-causal-units.repository'
 import { pintaCausalRoutes } from '../../src/interfaces/http/routes/pinta-causal.routes'
 import { galleryLesson } from '../fakes/gallery-lesson'
-import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-journey-database'
+import { optInKidsJourneyDatabase } from './kids-journey-database'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 const url = optInKidsJourneyDatabase('PINTA_CAUSAL_TEST_DATABASE_URL')
 const time = '2026-11-22T12:00:00.000Z'
@@ -93,7 +94,7 @@ const reservePage = async (i: PintaCausalIntent) => ({
 describe.skipIf(!url)('Pinta causal over the real migration and existing quota lock', () => {
   let conn: DbConnection, db: DrizzlePintaCausalRepository, legacy: DrizzleCreationsRepository
   beforeAll(async () => {
-    conn = await openKidsJourneyTestDatabase(url!)
+    conn = await openOwnedKidsJourneyTestDatabase(url!)
     db = new DrizzlePintaCausalRepository(conn.db)
     legacy = new DrizzleCreationsRepository(conn.db)
   }, 60_000)
@@ -1214,10 +1215,16 @@ describe.skipIf(!url)('Pinta causal over the real migration and existing quota l
     ])
     const committed = await ctx.request(
       `/internal${ctx.path}/gallery-commit`,
-      { actor: ctx.owner, input, projectForChecks: null, copyGeneration: plan.copyGeneration },
+      {
+        actor: ctx.deliveryActor,
+        input,
+        projectForChecks: null,
+        copyGeneration: plan.copyGeneration,
+      },
       { 'x-consumer-id': 'member-shell' },
     )
-    expect(committed.status).toBe(200)
+    const committedBody: unknown = await committed.json()
+    expect({ status: committed.status, body: committedBody }).toMatchObject({ status: 200 })
     expect((await ctx.studioSubmissions.getOne(a.userId, ctx.blockId))?.project).toEqual(
       plan.snapshot,
     )

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'bun:test'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../core/copy'
 import { createTilemapAsset, createTilesetAsset, isTileLayer } from '../core/project'
 import type { PintaHostAdapter } from '../core/types'
@@ -23,11 +23,17 @@ beforeEach(() => {
   setPintaStorageNamespace('')
 })
 
+const naJanela = async (nome: string | RegExp) =>
+  fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: nome }))
+
 async function openMapSizes() {
-  fireEvent.click(await screen.findByRole('button', { name: COPY.gallery.create }))
-  fireEvent.click(screen.getByRole('button', { name: new RegExp(COPY.styles.pixel.title) }))
-  fireEvent.click(screen.getByRole('button', { name: new RegExp(COPY.kinds.tilemap.title) }))
-  expect(screen.getByText(COPY.newAsset.sizeTitle)).toBeTruthy()
+  const [criar] = await screen.findAllByRole('button', { name: /^Criar novo/ })
+  fireEvent.click(criar as HTMLElement)
+  await naJanela(new RegExp(`^${COPY.styles.pixel.title}`))
+  await naJanela('Continuar')
+  await naJanela(/^Mapa/)
+  await naJanela('Continuar')
+  expect(screen.getByText(COPY.newAsset.chooseTilesetTitle)).toBeTruthy()
 }
 
 describe('Etapa 1 das regiões — galeria e janela focal', () => {
@@ -39,11 +45,12 @@ describe('Etapa 1 das regiões — galeria e janela focal', () => {
     await workshop.persistAsset(addTile(createTilesetAsset({ name: 'pecas', tileSize: 16 }), 0))
     render(<PintaApp persistence={workshop} />)
     await openMapSizes()
-    fireEvent.click(screen.getByRole('button', { name: new RegExp(COPY.newAsset.world) }))
-    fireEvent.change(screen.getByPlaceholderText(COPY.newAsset.namePlaceholder), {
+    fireEvent.click(screen.getByRole('radio', { name: COPY.newAsset.world }))
+    await naJanela('Continuar')
+    fireEvent.change(within(await screen.findByRole('dialog')).getByRole('textbox'), {
       target: { value: 'mundo' },
     })
-    fireEvent.click(screen.getByRole('button', { name: COPY.newAsset.createButton }))
+    await naJanela(COPY.newAsset.createButton)
     await waitFor(async () => {
       const saved = (await workshop.listAllAssets()).find((asset) => asset.name === 'mundo')
       expect(saved && isLocalRegionAsset(saved)).toBe(true)
@@ -70,7 +77,8 @@ describe('Etapa 1 das regiões — galeria e janela focal', () => {
     await legacy.persistAsset(addTile(createTilesetAsset({ name: 'pecas', tileSize: 16 }), 0))
     render(<PintaApp persistence={legacy} />)
     await openMapSizes()
-    expect(screen.queryByRole('button', { name: new RegExp(COPY.newAsset.world) })).toBeNull()
+    expect(screen.queryAllByRole('radio').length > 0).toBe(true)
+    expect(screen.queryByRole('radio', { name: COPY.newAsset.world }) === null).toBe(true)
   })
 
   it('a janela focal abre com as pontes do Estúdio e, ao sair depois de gravar, atualiza o Estúdio', async () => {

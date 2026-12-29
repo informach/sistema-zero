@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+test('As fichas da Debinha, o dia do passeio e a goteira', async ({ page }, info) => {
+  await page.goto('/faca-voce?manifesto=explorador/educacao-financeira/11')
+  const btn = (name: string) => page.getByRole('button', { name, exact: true })
+  const tap = (name: string) => btn(name).tap()
+  const mesa = page.locator('.ex-fin')
+  const shot = async (nome: string) =>
+    mesa.screenshot({ path: info.outputPath(`${nome}.png`), animations: 'disabled' })
+  const corrigir = async (erro: string, certa: string) => {
+    await tap(erro)
+    await expect(btn(erro)).toHaveAttribute('data-erro', 'true')
+    await tap(certa)
+  }
+
+  const par = async (i: number, g: string) => {
+    await mesa.locator('.ex-cartoes button').nth(i).tap()
+    await tap(g)
+  }
+
+  const saldo = mesa.locator('.ex-saldo strong')
+  await expect(saldo).toHaveText(['5', '0'])
+  await shot('cofre')
+  await tap('Mover ficha 1')
+  await tap('Conferir')
+  await expect(page.getByText(/Cinco é o total/).first()).toBeVisible()
+  await tap('Devolver ficha 1')
+  await tap('Mover ficha 2')
+  await tap('Mover ficha 5')
+  await expect(saldo).toHaveText(['3', '2'])
+  await tap('Conferir')
+  await expect(mesa.locator('.ex-novo-grupo')).toBeVisible()
+  await shot('maisuma')
+  await corrigir('De um rendimento', 'De um depósito')
+  await tap('Agora outro caso')
+  const vals = mesa.locator('tbody td')
+  await expect(vals).toHaveText(['Abre', '?', '?', 'Fechada', '?', '?'])
+  await shot('caixas')
+  await tap('Amanhã')
+  await expect(vals).toHaveText(['Abre', 'Abre', '?', 'Fechada', 'Fechada', '?'])
+  await tap('Dia 5')
+  await expect(vals).toHaveText(['Abre', 'Abre', 'Abre', 'Fechada', 'Fechada', 'Abre'])
+  await corrigir('Caixa B', 'Caixa A')
+  await corrigir('Só A', 'As duas')
+  await tap('Agora um desafio')
+  await expect(mesa.locator('.ex-cartoes img')).toHaveCount(3)
+  await shot('goteira')
+  await par(0, 'Reserva de emergência')
+  await par(1, 'Plano com dia marcado')
+  await par(2, 'Plano com dia marcado')
+  await tap('Conferir')
+  await expect(mesa.locator('.ex-cartoes button').last()).toHaveAttribute('data-erro', 'true')
+  await par(2, 'Reserva de emergência')
+  await tap('Conferir')
+  await corrigir('Na que só abre em 10 anos', 'Na que abre logo')
+  await expect(page.getByText(/A surpresa não avisa/).first()).toBeVisible()
+})

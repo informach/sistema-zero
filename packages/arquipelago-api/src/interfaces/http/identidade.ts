@@ -1,6 +1,10 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { safeEqual } from '@sistemazero/core/security'
+import {
+  guardianSessionFromGatewayHeaders,
+  REGULAR_SESSION_HEADER,
+  safeEqual,
+} from '@sistemazero/core/security'
 import { type Equipe, type Jogador, PAPEIS_DA_EQUIPE, type Responsavel } from '../../domain/jogador'
 
 type Cabecalhos = Record<string, string | undefined>
@@ -34,8 +38,8 @@ function base(h: Cabecalhos): { id: string; papel: string; somenteLeitura: boole
 
 /**
  * Quem joga. Sessão de perfil do Kids (`x-auth-account-id`, contexto `student` ou ausente) é
- * uma criança; sem perfil e sem contexto do Kids é um membro da comunidade adulta. O
- * responsável do Kids (contexto `parent`) não joga.
+ * uma criança; sem perfil e sem contexto do Kids é um membro da comunidade adulta. Qualquer
+ * outro contexto do Kids é recusado.
  */
 export function lerJogador(h: Cabecalhos): Jogador {
   const { id, papel, somenteLeitura } = base(h)
@@ -46,9 +50,15 @@ export function lerJogador(h: Cabecalhos): Jogador {
     if (!contaId || (contexto !== undefined && contexto !== 'student')) {
       throw new ForbiddenError('Sessão inconsistente')
     }
-    return { id, publico: 'kids', contaId, equipe: PAPEIS_DA_EQUIPE.has(papel), somenteLeitura }
+    return {
+      id,
+      publico: 'kids',
+      contaId,
+      equipe: PAPEIS_DA_EQUIPE.has(papel),
+      somenteLeitura,
+      sessaoId: uuid(h['x-auth-kids-session-id']),
+    }
   }
-  if (contexto === 'parent') throw new ForbiddenError('O jogo é aberto pelo perfil da criança')
   if (contexto !== undefined) throw new ForbiddenError('Sessão inconsistente')
   return {
     id,
@@ -59,13 +69,29 @@ export function lerJogador(h: Cabecalhos): Jogador {
   }
 }
 
-/** O responsável do Kids, na própria conta (sem perfil). */
+/**
+ * O responsável, na própria conta (sem perfil), pela sessão REGULAR própria
+ * (`x-auth-regular-session-id`, a do app Família), lida pela regra única do core
+ * (`guardianSessionFromGatewayHeaders`, a mesma do Auth e do Members): nunca junto do contexto
+ * Kids, de perfil, de suporte ou de desktop. A sessão adulta do Kids (contexto `parent`) saiu no
+ * corte da área dos pais (06/12/2026). O `sessaoId` é o id da família de refresh; a cobertura de
+ * cada perfil é conferida no Auth.
+ */
 export function lerResponsavel(h: Cabecalhos): Responsavel {
   const { id, papel, somenteLeitura } = base(h)
-  if (h['x-auth-account-id'] !== undefined || h['x-auth-kids-context'] !== 'parent') {
-    throw new ForbiddenError('Só o responsável muda o tempo do jogo')
+  const negado = () => new ForbiddenError('Só o responsável muda o tempo do jogo')
+  if (h['x-auth-account-id'] !== undefined) throw negado()
+  if (h[REGULAR_SESSION_HEADER] !== undefined) {
+    const portador = guardianSessionFromGatewayHeaders(h)
+    if (portador?.carrier !== 'regular') throw negado()
+    return {
+      contaId: id,
+      equipe: PAPEIS_DA_EQUIPE.has(papel),
+      somenteLeitura,
+      sessaoId: portador.sessionId,
+    }
   }
-  return { contaId: id, equipe: PAPEIS_DA_EQUIPE.has(papel), somenteLeitura }
+  throw negado()
 }
 
 /** Quem pode o quê na seção Jogo do Admin: ler (equipe) e escrever (só administração). */

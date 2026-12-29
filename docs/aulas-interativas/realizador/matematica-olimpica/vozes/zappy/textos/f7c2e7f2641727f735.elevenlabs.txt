@@ -1,0 +1,1 @@
+[engaging, conversational voice] Num quadriculado de 4 por 4, você anda só para a direita e para cima, de um canto ao outro, sem passar acima da diagonal. Quantos caminhos há? Explique.

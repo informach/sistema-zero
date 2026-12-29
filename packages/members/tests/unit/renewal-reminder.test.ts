@@ -157,6 +157,36 @@ describe('SendRenewalRemindersService', () => {
     expect(msg.sent).toHaveLength(1)
   })
 
+  test('lote 15: os 6 meses do plano pelo código levam à tela Planos do Kids, pelo login do responsável', async () => {
+    const { repo, reminded } = fakeRepo([
+      row({
+        id: 'c6',
+        offerSlug: 'plano-familia-codigo-6-meses',
+        productName: 'Plano da família pelo código',
+      }),
+      row({ id: 'k-pix', userId: 'user-2', offerSlug: 'comunidade-dos-criadores-anual' }),
+    ])
+    const auth = fakeAuth({
+      'user-1': { id: 'user-1', email: 'ana@example.com', firstName: 'Ana', activated: true },
+      'user-2': { id: 'user-2', email: 'bia@example.com', firstName: 'Bia', activated: true },
+    })
+    const msg = fakeMessaging()
+    expect(await service(repo, auth, msg.gateway).runCycle()).toEqual({
+      sent: 2,
+      skipped: 0,
+      failed: 0,
+    })
+    const code = msg.sent.find((email) => email.recipient.email === 'ana@example.com')
+    // O template `renewal-reminder` não muda: só o link (o /renovar do funil recusa a oferta).
+    expect(code?.templateKey).toBe('renewal-reminder')
+    expect(code?.variables?.link).toBe('https://comunidade.sistemazero.com.br/conta/compras')
+    // A Comunidade anual no Pix continua renovando pelo funil (regra adotada 40).
+    expect(
+      msg.sent.find((email) => email.recipient.email === 'bia@example.com')?.variables?.link,
+    ).toBe('https://sistemazero.com.br/renovar?oferta=comunidade-dos-criadores-anual')
+    expect(reminded.has('c6|2027-05-30')).toBe(true)
+  })
+
   test('fora da janela de 7 dias → nada; dentro → envia', async () => {
     const { repo } = fakeRepo([row({ id: 'e-longe', expiresAt: new Date('2027-07-01T00:00:00Z') })])
     const auth = fakeAuth({
@@ -300,9 +330,9 @@ describe('SendRenewalRemindersService', () => {
     expect(msg.sent[0]?.variables).toEqual({
       nome: 'Ana',
       data: '30/05/2027',
-      link: 'https://kids.sistemazero.com.br/pais/familia',
+      link: 'https://comunidade.sistemazero.com.br/minha-familia/criancas',
     })
-    expect(msg.sent[1]?.variables?.link).toBe('https://kids.sistemazero.com.br/pais')
+    expect(msg.sent[1]?.variables?.link).toBe('https://comunidade.sistemazero.com.br/minha-familia')
     expect(msg.sent[2]?.variables?.link).toBe(
       'https://sistemazero.com.br/kids/comunidade-dos-criadores/oferta/continuar',
     )

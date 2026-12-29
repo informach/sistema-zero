@@ -1,0 +1,419 @@
+import assert from 'node:assert/strict'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { arquivosDoQuarto } from './fixtures/morada-real.mjs'
+import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
+
+/**
+ * O Meu espaço nas sete faixas no Chromium: a página, conquistas, dias seguidos, do meu jeito, o
+ * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
+ * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
+ */
+const mudarNome = depois(tocar(/^(mudar )?meu nome$/i), (p) => p.getByRole('dialog').waitFor())
+
+const nomeInvalido = depois(mudarNome, async (p) => {
+  const janela = p.getByRole('dialog')
+  await janela.getByRole('textbox').first().fill('Nome composto sobrenome completo')
+  await janela.getByRole('button', { name: 'Guardar', exact: true }).click()
+  await janela
+    .getByText(/Vamos escolher outro/)
+    .first()
+    .waitFor()
+})
+
+const CERTIFICADOS = [
+  ['certificados', 'cheia', 'Certificados', esperar('O robô explorador')],
+  ['certificados', 'um', 'CertificadosUm', esperar('O robô explorador')],
+  ['certificados', 'conferindo', 'CertificadosConferindo', esperar('O robô explorador')],
+  ['certificados', 'vazia', 'CertificadosVazio', esperar('O primeiro vai aparecer aqui!')],
+  ['certificados', 'falha', 'CertificadosNao', esperar('Os certificados não vieram agora')],
+  [
+    'certificados',
+    'cheia',
+    'CertificadoAberto',
+    depois(tocar('Mostrar o certificado de O robô explorador'), esperar('terminou o curso')),
+  ],
+]
+const RANKING = [
+  ['ranking', 'cheia', 'Ranking'],
+  [
+    'ranking',
+    'cheia',
+    'RankingMes',
+    depois((p) => p.getByRole('tab', { name: 'Ranking do mês' }).click(), esperar('980 XP')),
+  ],
+  ['ranking', 'vazia', 'RankingVazio'],
+  ['ranking', 'falha', 'RankingPausa'],
+  ['ranking', 'desligado', 'RankingDesligado'],
+  ['ranking', 'fora', 'RankingFora'],
+  ['ranking', 'conferir', 'RankingConferir'],
+]
+// As partes chegam com a tela; a cena 3D, um pouco depois.
+const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
+async function conferirMesaDoPersonagem(page) {
+  const { width, height } = page.viewportSize()
+  if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
+    if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
+    const palco = await page.locator('[data-montando="personagem"] .kz-montar__palco').boundingBox()
+    assert.equal(palco.height, width === 390 ? 340 : 520)
+    const botoes = page.locator('.kz-partes-do-personagem button')
+    if (width === 390 && (await botoes.count()) >= 3) {
+      const [primeiro, segundo, terceiro] = await Promise.all(
+        [0, 1, 2].map((i) => botoes.nth(i).boundingBox()),
+      )
+      assert.equal(primeiro.y, segundo.y)
+      assert.ok(terceiro.y >= primeiro.y + primeiro.height)
+    }
+    return
+  }
+  if (width !== 1440 || height !== 900) return
+  await page.evaluate(() => document.fonts.ready)
+  const painel = page.locator('[data-montando="personagem"] .kz-montar__painel')
+  const caixa = await painel.boundingBox()
+  const faixa = new URL(page.url()).searchParams.get('faixa')
+  const pronto = await botao(page, 'Pronto!').first().boundingBox()
+  const surpresa = await botao(page, 'Me surpreenda').first().boundingBox()
+  const foto = await botao(page, 'Tirar foto').first().boundingBox()
+  assert.equal(Math.round(surpresa.y), Math.round(foto.y))
+  assert.ok(foto.y + foto.height <= caixa.y + caixa.height)
+  if (faixa === 'faisca') {
+    assert.equal(caixa.width, 640)
+    assert.equal(pronto.height, 84)
+    assert.equal(Math.round(surpresa.y), 764)
+    assert.equal(Math.round(foto.x - surpresa.x - surpresa.width), 16)
+  }
+}
+const experimentar = depois(
+  montado,
+  tocar('Roupa'),
+  (p) =>
+    p
+      .getByRole('button', { name: /custa \d+ moedas/ })
+      .first()
+      .click(),
+  esperar('Só experimentando'),
+)
+const querer = depois(
+  experimentar,
+  (p) => p.getByRole('button', { name: /^Quero por / }).click(),
+  (p) => p.getByRole('dialog').waitFor(),
+)
+const PERSONAGEM = [
+  ['personagem', 'abrindo', 'PersonagemAbrindo', esperar('Chamando o seu personagem')],
+  [
+    'personagem',
+    'guardando',
+    'PersonagemGuardando',
+    depois(montado, tocar('Me surpreenda'), esperar('Guardando')),
+  ],
+  ['personagem', 'cheia', 'Personagem', montado],
+  [
+    'personagem',
+    'cheia',
+    'PersonagemRoupa',
+    depois(montado, tocar('Roupa'), conferirMesaDoPersonagem),
+  ],
+  ['personagem', 'cheia', 'PersonagemProva', experimentar],
+  ['personagem', 'cheia', 'PersonagemQuer', querer],
+  ['personagem', 'sem-moedas', 'PersonagemMoedas', querer],
+  ['personagem', 'vazia', 'PersonagemPecas', (p) => p.getByRole('dialog').waitFor()],
+  [
+    'personagem',
+    'cheia',
+    'PersonagemFoto',
+    depois(montado, tocar('Tirar foto'), esperar('Faça uma pose!'), (p) => p.waitForTimeout(700)),
+  ],
+  [
+    'personagem',
+    'nao-guardou',
+    'PersonagemFalta',
+    depois(montado, tocar('Me surpreenda'), (p) => p.getByRole('dialog').waitFor()),
+  ],
+  ['personagem', 'falha', 'PersonagemNaoAbriu', esperar('O personagem não abriu')],
+]
+// O quarto: a cena 3D chega um pouco depois do painel.
+const noQuarto = depois(esperar('O que vai entrar?'), (p) => p.waitForTimeout(1200))
+const janela = (p) => p.getByRole('dialog').waitFor()
+/** Abre a parte do quarto: na Faísca ela mora em "Ver mais". */
+const parte = (nome) => async (p) => {
+  if (!(await botao(p, nome).count())) await botao(p, 'Ver mais').click()
+  await botao(p, nome).first().click()
+}
+const mexer = depois(noQuarto, parte('No quarto'), async (p) => {
+  const achar = p.getByRole('button', { name: /^Achar: / }).first()
+  if (await achar.count()) await achar.click()
+  await p
+    .getByRole('button', { name: /^Mexer: / })
+    .first()
+    .click()
+  await botao(p, 'Tirar do quarto').waitFor()
+})
+/** O nome da cama não pode ficar espremido entre a miniatura, Ouvir e Fechar. */
+async function conferirPeca(page) {
+  const antes = page.viewportSize()
+  if (antes.width !== 390) return
+  await page.evaluate(() => document.fonts.ready)
+  try {
+    for (const tamanho of [antes, { width: 320, height: 640 }]) {
+      await page.setViewportSize(tamanho)
+      await page.waitForFunction(
+        ({ width, height }) => innerWidth === width && innerHeight === height,
+        tamanho,
+      )
+      const { nome, painel, espaco } = await page.evaluate(() => {
+        const caixa = (seletor) => document.querySelector(seletor).getBoundingClientRect()
+        return {
+          nome: caixa('.kz-montar__painel > .kz-item .kz-item__texto').width,
+          painel: caixa('.kz-montar__painel').width,
+          espaco: caixa('.kz-editor__fim').left - caixa('.kz-editor__comeco > :first-child').right,
+        }
+      })
+      assert.ok(nome >= painel / 2, 'o nome do móvel ficou sem espaço')
+      assert.ok(espaco >= 4, 'as ações do editor cobrem o botão de voltar')
+    }
+  } finally {
+    await page.setViewportSize(antes)
+  }
+}
+const pecaEspecial = (nome, acao) =>
+  depois(noQuarto, parte('No quarto'), async (p) => {
+    const achar = p.getByRole('button', { name: new RegExp('^Achar: ' + nome) })
+    if (await achar.count()) await achar.click()
+    await p.getByRole('button', { name: new RegExp('^Mexer: ' + nome) }).click()
+    await botao(p, acao).waitFor()
+  })
+const comprar = depois(
+  noQuarto,
+  parte('Móveis'),
+  (p) =>
+    p
+      .getByRole('button', { name: /moedas/ })
+      .first()
+      .click(),
+  janela,
+)
+const mudar = depois(mexer, tocar('Girar a peça'))
+/** A mesa larga reserva a cena 3D entre as duas fileiras. Na Faísca há só a de baixo. */
+async function conferirMesaDoQuarto(page) {
+  await page.evaluate(() => document.fonts.ready)
+  const mesa = await page.locator('.kz-montar[data-montando="quarto"]').evaluate((raiz) => {
+    const caixa = (seletor) => raiz.querySelector(seletor)?.getBoundingClientRect()
+    const palco = caixa('.kz-montar__palco')
+    const painel = caixa('.kz-montar__painel')
+    const cima = caixa('.kz-montar__em-cima')
+    const baixo = caixa('.kz-montar__em-baixo')
+    const cartao = caixa('.kz-familias[data-grandes] > .kz-escolha')
+    const seletor = '.kz-editor__fim > .kz-botao--figura'
+    const desfazer = raiz.querySelector(seletor)
+    const estilo = desfazer && getComputedStyle(desfazer)
+    return {
+      largura: raiz.clientWidth,
+      faisca: !!raiz.closest('[data-band="faisca"]'),
+      painel: painel.width,
+      pronto: caixa('.kz-editor__fim > .kz-botao--terminar').height,
+      desfazer: caixa(seletor)?.width,
+      espacos: estilo && [estilo.paddingInlineStart, estilo.columnGap, estilo.paddingInlineEnd],
+      figura: caixa(`${seletor} .kz-ladrilho`)?.width,
+      cartao: cartao && [cartao.width, cartao.height],
+      cenaLivre: cima?.height && baixo ? baixo.top - cima.bottom : null,
+      cabe: !baixo || (baixo.top >= palco.top && baixo.bottom <= palco.bottom + 1),
+    }
+  })
+  if (
+    page.viewportSize().width === 1440 &&
+    page.viewportSize().height === 917 &&
+    new URL(page.url()).searchParams.get('faixa') === 'construtor'
+  ) {
+    const paredes = page.locator('.kz-montar__em-cima .kz-abas button')
+    assert.deepEqual(
+      await paredes.evaluateAll((itens) =>
+        itens.map((i) => Math.round(i.getBoundingClientRect().y)),
+      ),
+      [183, 183, 183],
+      'altura de De pé, Cortadas e Baixas no Quarto',
+    )
+  }
+  if (mesa.largura === 390 && page.viewportSize().height >= 736) {
+    if (await page.locator('[data-band="explorador"]').count()) {
+      const girar = await page.getByRole('button', { name: 'Girar o quarto' }).boundingBox()
+      const foto = await page.getByRole('button', { name: 'Tirar foto' }).boundingBox()
+      assert.ok(foto.y >= girar.y + girar.height, 'Tirar foto fica abaixo de Girar o quarto')
+    }
+    const cima = page.locator('.kz-montar__em-cima')
+    const grade = cima.locator('.kz-montar__ferramentas > .kz-botao')
+    if ((await grade.count()) && !(await cima.locator('.kz-lembrete').count())) {
+      const paredes = await cima.locator('.kz-abas').boundingBox()
+      const botao = await grade.boundingBox()
+      assert.ok(botao.y >= paredes.y + paredes.height, 'Grade deve ficar abaixo das paredes')
+      assert.ok(Math.abs(botao.x + botao.width / 2 - 195) < 1, 'Grade deve ficar centralizada')
+      assert.ok(await grade.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) > 0))
+    }
+  }
+  if (!mesa.faisca && mesa.largura === 834 && page.viewportSize().height >= 1024) {
+    const selo = page.locator('.kz-montar .kz-editor__guardado .kz-selo--feito')
+    assert.ok(
+      await selo.evaluate((el) => {
+        const barra = el.closest('.kz-barra')
+        const fim = barra.querySelector('.kz-editor__fim')
+        return (
+          parseFloat(getComputedStyle(el).fontSize) > 0 &&
+          el.getBoundingClientRect().right <= fim.getBoundingClientRect().left
+        )
+      }),
+      'Guardado deve caber por extenso antes dos comandos do Quarto',
+    )
+    if (mesa.cenaLivre !== null)
+      assert.ok(
+        Math.abs(mesa.cenaLivre - ((560 * 860) / 1200 + 28)) < 1,
+        'o espaço da cena corresponde à prancha de tablet',
+      )
+  }
+  assert.ok(mesa.cabe, 'as ferramentas saíram da cena')
+  if (mesa.cenaLivre !== null) assert.ok(mesa.cenaLivre > 0, 'as ferramentas se sobrepõem')
+  if (mesa.faisca && mesa.largura >= 1216) {
+    assert.equal(mesa.painel, 440)
+    assert.equal(mesa.pronto, 84)
+    // O arredondamento do texto varia um pixel entre plataformas. A figura
+    // e os espaços da proposta devem ter as mesmas medidas em todas.
+    assert.deepEqual(mesa.espacos, ['14px', '12px', '24px'])
+    assert.equal(mesa.figura, 44)
+    assert.ok(Math.abs(Math.round(mesa.desfazer) - 188) <= 1, 'largura do Desfazer fora do padrão')
+    assert.deepEqual(mesa.cartao, [186, 172])
+  }
+}
+
+const QUARTO = [
+  [
+    'quarto',
+    'cheia',
+    'Quarto',
+    depois(noQuarto, conferirMesaDoQuarto, async (page) => {
+      const paredes = page.getByRole('tab', { name: 'De pé' })
+      if (!(await paredes.count())) return
+      assert.equal(await paredes.getAttribute('aria-selected'), 'true')
+      const grade = botao(page, 'Grade')
+      assert.equal(await grade.getAttribute('aria-pressed'), 'false')
+      await grade.click()
+      assert.equal(await grade.getAttribute('aria-pressed'), 'true')
+      await grade.click()
+      await page.getByRole('tab', { name: 'Cortadas' }).click()
+      await paredes.click()
+      assert.equal(await paredes.getAttribute('aria-selected'), 'true')
+    }),
+  ],
+  ['quarto', 'primeira', 'QuartoPrimeiraVez', (p) => p.waitForTimeout(1500)],
+  ['quarto', 'cheia', 'QuartoLoja', depois(noQuarto, parte('Móveis'))],
+  ['quarto', 'cheia', 'QuartoTema', depois(noQuarto, parte('Tema'))],
+  ['quarto', 'cheia', 'QuartoConstruir', depois(noQuarto, parte('Construir'))],
+  [
+    'quarto',
+    'cheia',
+    'QuartoLista',
+    depois(noQuarto, parte('No quarto'), async (page) => {
+      const lista = page.locator('.kz-montar__painel .kz-lista')
+      await lista.waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      const linhas = await lista.locator('.kz-item').evaluateAll((itens) =>
+        itens.map((item) => {
+          const texto = item.querySelector('.kz-item__texto').getBoundingClientRect()
+          const acao = item.querySelector('button').getBoundingClientRect()
+          return {
+            largura: item.clientWidth,
+            sobra: item.scrollWidth - item.clientWidth,
+            desnivel: Math.abs(texto.top + texto.height / 2 - acao.top - acao.height / 2),
+          }
+        }),
+      )
+      assert.ok(linhas.length)
+      for (const linha of linhas) {
+        assert.equal(linha.sobra, 0, 'a peça ultrapassa a lista')
+        if (linha.largura >= 392) assert.ok(linha.desnivel < 1, 'a ação desceu na lista larga')
+      }
+    }),
+  ],
+  ['quarto', 'cheia', 'QuartoPeca', depois(mexer, conferirPeca, (p) => p.waitForTimeout(600))],
+  ['quarto', 'cheia', 'QuartoQuer', comprar],
+  [
+    'quarto',
+    'cheia',
+    'QuartoNaMao',
+    depois(comprar, tocar('Quero!'), (p) => botao(p, 'Parar').waitFor()),
+  ],
+  ['quarto', 'sem-moedas', 'QuartoMoedas', comprar],
+  ['quarto', 'duas-versoes', 'QuartoMudou', depois(mudar, janela)],
+  ['quarto', 'nao-guardou', 'QuartoNaoGuardou', depois(mudar, janela)],
+  ['quarto', 'falha', 'QuartoNaoAbriu', esperar('O quarto não abriu')],
+]
+const DO_EXPLORADOR = [
+  ['espaco', 'cheia', 'Espaco'],
+  ['espaco', 'vazia', 'EspacoNovo'],
+  ['espaco', 'cheia', 'MeuNome', mudarNome],
+  ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
+  ['conquistas', 'cheia', 'Conquistas'],
+  ['conquistas', 'vazia', 'ConquistasVazio'],
+  ['dias', 'cheia', 'Dias'],
+  ['dias', 'ferias', 'Ferias'],
+  ['jeito', 'cheia', 'Jeito'],
+  ...CERTIFICADOS,
+  ...RANKING,
+  ...PERSONAGEM,
+  ...QUARTO,
+  ['quarto', 'parede', 'QuartoParede', pecaEspecial('Quadro de montanhas', 'Mais alto')],
+  ['quarto', 'em-cima', 'QuartoEmCima', pecaEspecial('Rádio portátil', 'Pôr no chão')],
+]
+const COM_DIARIO = [
+  ...DO_EXPLORADOR,
+  ['diario', 'cheia', 'Diario'],
+  ['diario', 'vazia', 'DiarioVazio'],
+]
+const ROTEIROS = {
+  faisca: [
+    ['espaco', 'cheia', 'Espaco'],
+    ['espaco', 'vazia', 'EspacoNovo'],
+    ['espaco', 'ferias', 'Ferias'],
+    ['espaco', 'cheia', 'MeuNome', mudarNome],
+    ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
+    ...CERTIFICADOS,
+    ...RANKING,
+    ...PERSONAGEM,
+    ...QUARTO,
+    [
+      'personagem',
+      'cheia',
+      'PersonagemMais',
+      depois(montado, tocar('Mais partes'), esperar('Menos partes')),
+    ],
+  ],
+  explorador: [
+    ...DO_EXPLORADOR,
+    [
+      'quarto',
+      'cheia',
+      'QuartoGuardarTudo',
+      depois(noQuarto, parte('No quarto'), tocar('Guardar tudo na caixa'), janela),
+    ],
+    ['quarto', 'cheia', 'QuartoFoto', depois(noQuarto, tocar('Tirar foto'), janela)],
+  ],
+  construtor: DO_EXPLORADOR,
+  inventor: COM_DIARIO,
+  arquiteto: COM_DIARIO,
+  visionario: COM_DIARIO,
+  realizador: COM_DIARIO,
+}
+
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/espaco-browser.tsx',
+    emPartes: true,
+    artifacts: 'espaco',
+    sessionId: '33333333-3333-4333-8333-333333333333',
+    api: arquivosDoQuarto(process.env.MORADA_QA_DIR),
+  },
+  (navegador) =>
+    percorrerTelas(
+      navegador,
+      Object.entries(ROTEIROS).flatMap(([faixa, lista]) =>
+        lista.map((roteiro) => [faixa, ...roteiro]),
+      ),
+    ),
+)
+console.log('O Meu espaço conferido no navegador.')

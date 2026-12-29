@@ -128,7 +128,7 @@ describe('renderProjectToPreviewDoc', () => {
       renderProjectToPreviewDocAsync(
         projectWith({ installedExtensions: [installation, { ...installation, installedAt: 1 }] }),
       ),
-    ).rejects.toThrow('$.installedExtensions')
+    ).rejects.toMatchObject({ code: 'invalid-document', path: '$.installedExtensions' })
   })
 
   it('expõe nome assíncrono explícito e mantém o alias depreciado', async () => {

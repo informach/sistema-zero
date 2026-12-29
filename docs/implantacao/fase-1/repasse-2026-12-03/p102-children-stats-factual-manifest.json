@@ -1,0 +1,176 @@
+{
+  "unit": "P1-02 G4 — acompanhamento parental factual",
+  "state": "frozen_for_root_review",
+  "files": [
+    {
+      "path": "packages/members/src/application/children-stats/get-guardian-children-stats.service.ts",
+      "sha256": "6eff009a248dadc6c02a7eb28d943fcd0a571427562ae2d59fb1d29d6f87f040",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/members/src/application/guardians/get-guardian-dashboard.service.ts",
+      "sha256": "af5295360863a8da651d04ce2c934ac94850e03a8a885b872fd50119fd7ef9ec",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/members/src/interfaces/http/routes/members.routes.ts",
+      "sha256": "e3f15460126997263d01f5d596202cb1c727d9a749e8193731fdaa963579a928",
+      "sharedWip": true
+    },
+    {
+      "path": "packages/members/src/interfaces/http/dtos.ts",
+      "sha256": "18ee77f2c4d58cb41b21962468ef216be81aa1588ce9e12eb2f118efeef794c4",
+      "sharedWip": true
+    },
+    {
+      "path": "packages/members/src/composition-root.ts",
+      "sha256": "50b494f75fb02c51a3dd3a222f1374589a55a5f9fd5b648fd33885bd66ba146f",
+      "sharedWip": true
+    },
+    {
+      "path": "packages/members/tests/helpers.ts",
+      "sha256": "77b405559f802d1935732d97a5ba027a4f951c93e15452dba6b52853cd68b438",
+      "sharedWip": true
+    },
+    {
+      "path": "packages/members/tests/integration/guardian-children-stats.test.ts",
+      "sha256": "8b702f008dff63988f2215dabb3ffa43fc1432a4b4107c4b1cd1bd4513fdaab8",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/members/tests/integration/children-stats.test.ts",
+      "sha256": "41272ac11f07d927204e9d6e765eb46a655549cf7837917b3124c4191daa41f0",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/members/tests/integration/kids-journey-parent-consumers.test.ts",
+      "sha256": "376bbb84613137daa6090022d6d559c1134e2ac50c6641a505ab7b16ca9d1676",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/members/tests/integration/ranking-hidden-by-parent.test.ts",
+      "sha256": "03f14247a71db0d2a603abe701448c6463ddd378a97608b2454ca801e21fae71",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/member-shell/src/server/clients.ts",
+      "sha256": "642745d69c94a592360acba728b506afc3e0558c142bc56cac0ab93803a849a9",
+      "sharedWip": true
+    },
+    {
+      "path": "packages/member-shell/src/routes/index.ts",
+      "sha256": "0b93fe7212032b34be7d37f4a1ff063582a913f060effaed81f397488489ad0b",
+      "sharedWip": true
+    },
+    {
+      "path": "packages/member-shell/src/routes/parent-children-stats.ts",
+      "sha256": "366169223c2c1a9953c5fb9da122225af26e7e4e4543d1e130ad67dbd249a58f",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/member-shell/tests/parent-children-stats-route.test.ts",
+      "sha256": "57b5f97b654c74a4d5bdf19df87aee536b9669ac61f26553f6fed6e5d7c683c2",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/child-card.tsx",
+      "sha256": "8579c496eefd08e71fe0c0b9c92bccaeedf4e73c4d70c8c73c658480df691b23",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/child-progress.tsx",
+      "sha256": "437f56666181db7153c95094401a5ed94a95a97f347561326ccdd1a08428d25a",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/guarded-child-progress.tsx",
+      "sha256": "a47f0f76a59936a582f6091b6fe4ed93b4859f21d633a8653a5b2ed7b8a30ac8",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/guardian-games-card.tsx",
+      "sha256": "ee65cc56d477b1630cdb0ec7db2abe60c6ad95c7ea22c31ed58b261f3f3391fe",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/use-children-stats.ts",
+      "sha256": "ae52f414814d7d8731182db9bf88a22cf484476e954c54a59a0c0a5986f298a0",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/parent-progress-parts.tsx",
+      "sha256": "978bb14f843dd58ce7f91c0f4860bb8396f686f52529b1a5323230bd53d886dc",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/crianca/[id]/child-client.tsx",
+      "sha256": "d12bfe96632800e65fe948133ae3488db6ee7073b044c8e89bb605f57ea354d7",
+      "sharedWip": true
+    },
+    {
+      "path": "packages/community-kids/tests/parents-area.test.tsx",
+      "sha256": "2d7e9c70b447be3911484115cb1d180890ef335d51cc90f0e6d9483c96295e90",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/tests/parent-surfaces.test.tsx",
+      "sha256": "d02a4763768043e06e63f63f0351bc3d394f63a83c0b29333a1bafe0da681f71",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/tests/parent-skills.test.tsx",
+      "sha256": "d2aba35415649e39417a61529834dea23196fc73c4fbf5f1be1f83a8d24b9d3c",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/community-kids/tests/guarded-parent-area.test.tsx",
+      "sha256": "5311050ed65cd751b722a006379f3252b8f1a65dd8dff1f9aa4cdac06352a795",
+      "sharedWip": false
+    },
+    {
+      "path": "packages/auth/tests/proposta/p1-02-children-stats-native.test.ts",
+      "sha256": "369d4165974bbc11935dc05d4426c54422dc774052453d086f04af063d71db65",
+      "sharedWip": false
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-children-stats-parental-factual-p102.md",
+      "sha256": "204d3758d2b36be8c875b1af37359c6d23aa1cb1312148e179d03d7aca1acbbf",
+      "sharedWip": false
+    }
+  ],
+  "publication": "Publicar backend Members + BFF/client + Kids juntos: resposta usa ParentDashboard[] já existente. Nenhuma migração/DDL.",
+  "tests": [
+    {
+      "log": ".tmp/children-stats-factual-red.log",
+      "result": "RED0pass1fail: rota sem fonte atual retornava200/vazio"
+    },
+    {
+      "log": ".tmp/children-stats-factual-members-final.log",
+      "result": "26pass0fail140asserts,5arquivos; inclui serviço V1 do cron diretamente e borda nova"
+    },
+    {
+      "log": ".tmp/children-stats-factual-bff.log",
+      "result": "6pass0fail65asserts,2arquivos"
+    },
+    {
+      "log": ".tmp/children-stats-factual-kids-final.log",
+      "result": "49pass0fail207asserts,4arquivos"
+    },
+    {
+      "log": ".tmp/children-stats-factual-auth-real-second.log",
+      "result": "Auth/Members/Hub reais1pass0fail11asserts,14.16s; GUIDs encerrados"
+    },
+    {
+      "log": ".tmp/children-stats-factual-biome.log",
+      "result": "19arquivos exclusivos check sem alteração; check final deve preservar hunks compartilhados"
+    }
+  ],
+  "limits": [
+    "CI tipos/build/browser global não executados localmente; Root qualificará snapshot12.",
+    "Há avisos React act nos testes parentais assíncronos; nenhum teste ignorado/falhando.",
+    "Cron e GetChildrenStatsService V1 não alterados; fonte periódica é unidade separada Root.",
+    "Dados extras ranking/tools/publicações pendentes explicitamente não consultados; jogos usam fonte parental própria e preservam Cartão do jogo.",
+    "Workflows são reserva Root: acrescentar p1-02-children-stats-native aos comandos Auth obrigatórios.",
+    "Arquivos sharedWip contêm trabalho de outras frentes; integrar só os hunks G4 e conservar o restante."
+  ]
+}

@@ -1,19 +1,22 @@
 'use client'
 
 import type { SectionPendingItem, SectionPendingKind } from '@sistemazero/core/learning'
+import { OQueFalta, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
   Award,
   Backpack,
   BookOpenText,
   Box,
-  type Check,
+  Check,
   Clapperboard,
+  Clock,
   Code2,
   Flag,
   FlaskConical,
   Hammer,
   ListChecks,
   Lock,
+  type LucideIcon,
   Palette,
   RefreshCw,
   Sparkles,
@@ -22,7 +25,9 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { ADULT_LESSON_COPY, type LessonCopy } from '../lib/lesson-copy'
+import type { PassoDaParte } from '../lib/passos-da-parte'
 import { useLessonCopy } from './lesson-copy-context'
+import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /**
  * "O que falta para seguir": a faixa do rodapé da aula (30/09/2026).
@@ -44,7 +49,7 @@ import { useLessonCopy } from './lesson-copy-context'
  * `sz-lesson-status-mais`, `data-state` e `data-kind`; o adulto fica com a linha sóbria.
  */
 
-const ICONE: Record<SectionPendingKind, typeof Check> = {
+const ICONE: Record<SectionPendingKind, LucideIcon> = {
   // A parte como um todo (o motivo do "Concluir aula" quando uma parte não fechou).
   SECTION_GATE_INCOMPLETE: Flag,
   VIDEO_GATE_NOT_WATCHED: Clapperboard,
@@ -53,6 +58,7 @@ const ICONE: Record<SectionPendingKind, typeof Check> = {
   STUDIO_GATE_NOT_SUBMITTED: Code2,
   PINTA_GATE_NOT_SUBMITTED: Palette,
   MOLDA_GATE_NOT_SUBMITTED: Box,
+  PENSA_GATE_NOT_SUBMITTED: Sparkles,
   MATERIAL_GATE_NOT_ACCESSED: Backpack,
   CERTIFICATE_GATE_NOT_ISSUED: Award,
   LESSON_COMING_SOON: Hammer,
@@ -96,6 +102,9 @@ const SEM_PREFIXO: ReadonlySet<SectionPendingKind> = new Set([
 const prefixoDe = (item: SectionPendingItem) =>
   SEM_PREFIXO.has(item.kind) ? undefined : 'Para seguir:'
 
+/** "(você já viu 40%)": no Kids a conta do vídeo é a barra do caminho. */
+const SEM_PORCENTAGEM = /\s*\(você já viu \d+%\)/
+
 function Item({
   item,
   prefixo,
@@ -120,14 +129,13 @@ function Item({
   )
 }
 
-export function LessonSectionStatus({
-  items,
-  completed,
-  fallback,
-  preview = false,
-  className,
-  ultima = false,
-}: {
+interface StatusDaParte {
+  /** Com o Ouvir ao lado da frase e sem porcentagem (Faísca e Explorador). */
+  ouvir?: boolean
+  /** Tudo o que a parte pede, feito ou não: o caminho de desenhos do Kids. */
+  passos?: readonly PassoDaParte[]
+  /** O quanto do vídeo já foi visto, em número (do Inventor em diante). */
+  comConta?: boolean
   /** O que falta na seção ATUAL, tipado pelo members. */
   items: readonly SectionPendingItem[]
   /** A parte atual já está concluída. */
@@ -143,21 +151,112 @@ export function LessonSectionStatus({
   className?: string
   /** A última seção: "Pode seguir!" não faz sentido ao lado de "Concluir aula". */
   ultima?: boolean
-}) {
+}
+
+export function LessonSectionStatus(props: StatusDaParte) {
+  return usePecasDoKids() ? <CaminhoDaParte {...props} /> : <FaixaDaParte {...props} />
+}
+
+/** No Kids: a peça `OQueFalta` do design system, com um desenho por passo. */
+function CaminhoDaParte({
+  items,
+  passos = [],
+  completed,
+  fallback,
+  preview = false,
+  ultima = false,
+  ouvir = false,
+  comConta = false,
+  className,
+}: StatusDaParte) {
   const copy = useLessonCopy()
-  const raiz = `sz-lesson-status text-sm${className ? ` ${className}` : ''}`
-  if (completed)
+  const frase = (item: SectionPendingItem) =>
+    textoDoItem(item, preview, copy).replace(SEM_PORCENTAGEM, '')
+  const falar = (rotulo: string, textos: string[]) =>
+    ouvir ? <ZappyOuvirButton compacto rotulo={rotulo} textos={textos} /> : null
+  if (completed) {
+    const texto = ultima ? copy.secoes.prontaUltima : copy.secoes.pronta
     return (
-      <div className={raiz} data-state="pronto" role="status">
-        <Item
-          item={{
-            kind: 'lesson',
-            text: ultima ? copy.secoes.prontaUltima : copy.secoes.pronta,
-          }}
-          preview={preview}
-        />
+      <OQueFalta
+        className={className}
+        pronta
+        figura={{ icone: Check, cor: 'verde' }}
+        frase={texto}
+        ouvir={falar('Ouvir o recado', [texto])}
+      />
+    )
+  }
+  if (passos.length > 0) {
+    const faltam = passos.filter((passo) => !passo.done)
+    const [agora] = faltam
+    return (
+      <OQueFalta
+        className={className}
+        passos={passos.map((passo) => ({
+          id: passo.nome,
+          icone: passo.icone,
+          cor: passo.cor,
+          nome: passo.nome,
+          estado: passo.done ? 'feito' : passo === agora ? 'agora' : 'depois',
+          quanto: passo.quanto,
+        }))}
+        frase={agora ? frase(agora) : copy.secoes.guardandoFeito}
+        conta={
+          comConta && agora?.quanto !== undefined ? `${Math.floor(agora.quanto * 100)}%` : null
+        }
+        ouvir={agora ? falar('Ouvir o que falta', ['Para seguir:', ...faltam.map(frase)]) : null}
+      />
+    )
+  }
+  if (items.length === 1 && items[0]?.kind === 'LESSON_COMING_SOON') {
+    const texto = frase(items[0]).replace(/\.?$/, '.')
+    return (
+      <OQueFalta
+        className={className}
+        figura={{ icone: Clock }}
+        frase={texto}
+        ouvir={falar('Ouvir o que falta', [texto])}
+      />
+    )
+  }
+  const frases = [...new Set(items.map(frase))]
+  if (frases.length === 0 && !fallback) return null
+  if (frases.length === 0 && typeof fallback !== 'string')
+    return (
+      <div className={className} role="status">
+        {fallback}
       </div>
     )
+  const textos = frases.length > 0 ? frases : [String(fallback)]
+  return (
+    <OQueFalta
+      className={className}
+      figura={{ icone: items[0] ? iconeDe(items[0]) : Flag, cor: 'laranja' }}
+      frase={textos.join(' · ')}
+      ouvir={falar('Ouvir o que falta', textos)}
+    />
+  )
+}
+
+/** Na Família, na Escola e no ensaio do admin: a linha sóbria, com um item e o "+N". */
+function FaixaDaParte({
+  items,
+  completed,
+  fallback,
+  preview = false,
+  className,
+  ultima = false,
+}: StatusDaParte) {
+  const copy = useLessonCopy()
+  const raiz = `sz-lesson-status text-sm${className ? ` ${className}` : ''}`
+  if (completed) {
+    const text = ultima ? copy.secoes.prontaUltima : copy.secoes.pronta
+    return (
+      <div className={raiz} data-state="pronto" role="status">
+        <Item item={{ kind: 'lesson', text }} preview={preview} />
+      </div>
+    )
+  }
   const lista: SectionPendingItem[] = items.length
     ? [...items]
     : fallback

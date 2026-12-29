@@ -1,114 +1,158 @@
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
-import Link from 'next/link'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { notFound } from 'next/navigation'
-import { KidsBackButton } from '@/components/kids/back-button'
-import { CourseTrail } from '@/components/kids/course-trail'
+import { EsperandoOMural } from '@/components/kids/curso/esperando-o-mural'
+import { FaltaMostrar } from '@/components/kids/curso/no-mural'
+import { Curso, type LugarNaTrilha } from '@/components/kids/curso/tela'
 import { KidsBand } from '@/components/kids/kids-band'
-import {
-  journeyLockLevel,
-  journeyLockReason,
-  KidsLockedCourse,
-} from '@/components/kids/kids-locked-course'
-import { PublicationStatus } from '@/components/kids/publication-status'
-import { courseBadge } from '@/lib/course-badge'
-import { resolveCourseBack } from '@/lib/course-return'
-import { getGamificationReadonly, getMyCourse } from '@/server/members'
-import { shell } from '@/server/shell'
+import { nomeCurtoDaTrilha } from '@/lib/band-tracks'
+import { coursePublicationLesson } from '@/lib/course-badge'
+import { type CourseBackTarget, resolveCourseBack } from '@/lib/course-return'
+import { modulosDoCurso, oQueVaiAoMural } from '@/lib/curso'
+import { courseMuralHref } from '@/lib/kids-walls-screens'
+import type { StudyCourseDetailView } from '@/lib/types'
+import { getMyWallsReadonly } from '@/server/hub'
+import { bandTrackReadonly, bandTracksReadonly, getMyCourse } from '@/server/members'
+import { lerPartesDaAula } from '@/server/partes-da-aula'
+import { getKidsPlatformContext } from '@/server/platform-context'
+import { getPlatformPreferences } from '@/server/platform-preferences'
+import { getSession } from '@/server/session'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
+/** Um curso: lê o que a tela mostra e o que ele deve ao Mural. */
 export default async function CoursePage({
   params,
   searchParams,
 }: {
   params: Promise<{ slug: string }>
-  // `?de=` guarda de onde a criança veio (só a home emite). Ausente → trilha do curso.
+  // `?de=` guarda de onde a pessoa veio (o Início ou uma trilha). Ausente → Aprender.
   searchParams: Promise<{ de?: string }>
 }) {
   const [{ slug }, { de }] = await Promise.all([params, searchParams])
-  const [{ status, body }, gamification] = await Promise.all([
+  // O contexto já é lido na moldura. Só a consulta da trilha e dos blocos usa o curso.
+  const [{ status, body: course }, plataforma, preferencias, session] = await Promise.all([
     getMyCourse(slug),
-    getGamificationReadonly().catch(() => null),
+    getKidsPlatformContext(),
+    getPlatformPreferences(),
+    getSession(),
   ])
   if (status === 404 || status === 403) notFound()
-  if (status === 423)
+  if (status !== 200 || !course) throw new Error('Falha ao carregar o curso')
+  if (course.viewMode === 'content_preview')
     return (
-      <KidsLockedCourse
-        body={body}
-        reason={journeyLockReason(body)}
-        requiredLevel={journeyLockLevel(body)}
+      <KidsBand tone="creme">
+        <CourseContentPreview skin="kids" course={course} />
+      </KidsBand>
+    )
+  if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+
+  if (!session) throw new Error('Sessão indisponível. Abra a página novamente.')
+  // Sem faixa conhecida, a tela é a do meio.
+  const faixa = plataforma.presentationBand ?? 'construtor'
+  const voltar = resolveCourseBack(de)
+  const posicao = lugarNaTrilha(de, course.slug)
+  const [partes, relembrar, naTrilha, noMural] = await Promise.all([
+    partesDaAulaDeAgora(faixa, course),
+    trilhasParaRelembrar(faixa),
+    posicao,
+    posicao.then((lugar) =>
+      noMuralDoCurso({ course, faixa, voltar, areaSlug: lugar?.areaSlug ?? null }),
+    ),
+  ])
+  return (
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+      <Curso
+        key={`${session.id}:${course.slug}`}
+        faixa={faixa}
+        course={course}
+        voltar={voltar}
+        naTrilha={naTrilha}
+        partes={partes}
+        relembrar={relembrar}
+        viewerId={session.id}
+        vista={preferencias?.trackView}
+        readOnly={isReadonlyImpersonation(session)}
+        noMural={noMural}
+      />
+    </KidsBand>
+  )
+}
+
+/** Até o Explorador, em que parte a criança está. Vazias com o curso terminado. */
+async function partesDaAulaDeAgora(faixa: AgeBand, course: StudyCourseDetailView) {
+  if (faixa !== 'faisca' && faixa !== 'explorador') return []
+  const agora = modulosDoCurso(course)
+    .flatMap((modulo) => modulo.aulas)
+    .find((aula) => aula.estado === 'agora')
+  return agora ? lerPartesDaAula(course.slug, agora.id) : []
+}
+
+/** O Inventor vê, antes de começar, as trilhas de antes que o Members já oferece. */
+async function trilhasParaRelembrar(faixa: AgeBand) {
+  if (faixa !== 'inventor') return []
+  const trilhas = await bandTracksReadonly().catch(() => null)
+  return (trilhas?.review ?? []).map(({ id, name }) => ({ id, title: name }))
+}
+
+/** A posição do curso quando a pessoa veio de uma trilha (`?de=trilha-<id>`); `null` sem ela. */
+async function lugarNaTrilha(de: string | undefined, slug: string): Promise<LugarNaTrilha | null> {
+  const id = de?.startsWith('trilha-') ? de.slice('trilha-'.length) : null
+  if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return null
+  const track = await bandTrackReadonly(id).catch(() => null)
+  if (!track || track === 'not-found') return null
+  const index = track.items.findIndex((item) => item.kind === 'course' && item.slug === slug)
+  return index < 0
+    ? null
+    : {
+        nome: nomeCurtoDaTrilha(track.name),
+        areaSlug: track.areaSlug,
+        curso: index + 1,
+        total: track.items.length,
+      }
+}
+
+/**
+ * O que falta para o projeto do curso chegar ao Mural: mostrar, esperar a confirmação, ou nada
+ * (`coursePublicationLesson` diz quando há o que mostrar).
+ */
+async function noMuralDoCurso({
+  course,
+  faixa,
+  voltar,
+  areaSlug,
+}: {
+  course: StudyCourseDetailView
+  faixa: AgeBand
+  voltar: CourseBackTarget
+  areaSlug: string | null
+}) {
+  const aula = coursePublicationLesson(course)
+  if (!aula) return null
+  const entrega = course.id
+    ? await shell.hub.myShowcaseDeliveryReadonly(course.id).catch(() => null)
+    : null
+  const estado = entrega?.status === 200 ? entrega.body?.state : null
+  const coisa = oQueVaiAoMural(faixa, areaSlug)
+  if (estado === 'pending' || estado === 'delivered')
+    return (
+      <EsperandoOMural
+        faixa={faixa}
+        coisa={coisa}
+        confirmado={estado === 'delivered'}
+        voltar={voltar}
+        // Some para quem não lê o Mural dos Criadores pelo degrau da conta.
+        mural={courseMuralHref(await getMyWallsReadonly()) ?? null}
       />
     )
-  if (status !== 200 || !body) throw new Error('Falha ao carregar o curso')
-  const course = body
-
-  const pendingPublication = courseBadge(course) === 'publicar'
-  const delivery =
-    pendingPublication && course.id
-      ? await shell.hub.myShowcaseDeliveryReadonly(course.id).catch(() => null)
-      : null
-  const deliveryState = delivery?.status === 200 ? delivery.body?.state : null
-  const journey = kidsJourneyAccess(gamification?.status === 200 ? gamification.body : null)
-  const back = resolveCourseBack(de, course, journey)
   return (
-    <>
-      <KidsBand tone="creme" innerClassName="pt-6 pb-2 md:pt-8 md:pb-2">
-        <div className="mx-auto flex w-full max-w-[40rem] items-center justify-start gap-4">
-          <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
-          <h1 className="sz-display min-w-0 text-left text-[clamp(1.125rem,3vw,1.75rem)] leading-tight [overflow-wrap:anywhere]">
-            {course.title}
-          </h1>
-        </div>
-      </KidsBand>
-
-      {/* A régua saiu: quem separa as partes agora é a troca de FAIXA. */}
-      {pendingPublication && (deliveryState === 'pending' || deliveryState === 'delivered') ? (
-        <KidsBand tone="amarelo">
-          <PublicationStatus state={deliveryState} />
-        </KidsBand>
-      ) : pendingPublication ? (
-        <KidsBand tone="amarelo">
-          <section id="publicar" className="kids-carta scroll-mt-20 p-6 md:p-7">
-            <p className="font-extrabold text-primary text-xs uppercase tracking-[0.12em]">
-              Aulas concluídas · publicação pendente
-            </p>
-            <h2 className="sz-display mt-2 text-xl md:text-[1.625rem]">
-              Seu projeto também faz parte da conquista
-            </h2>
-            {deliveryState == null ? (
-              <p role="status" className="mt-3 text-sm text-muted-foreground">
-                Se você acabou de compartilhar, a confirmação pode estar a caminho. Ainda não
-                conseguimos consultar a publicação; você pode conferir seu jogo no Mural.
-              </p>
-            ) : null}
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              Abra a aula do projeto, confira a versão que você criou e use Compartilhar no Estúdio.
-              Depois que a publicação for confirmada, este curso contará na sua jornada.
-            </p>
-            {course.showcaseLessonId ? (
-              <Link
-                href={`/cursos/${encodeURIComponent(course.slug)}/aulas/${encodeURIComponent(course.showcaseLessonId)}`}
-                className="sz-btn-gradient mt-5 px-6"
-              >
-                Abrir projeto para publicar
-              </Link>
-            ) : (
-              <p className="mt-3 text-sm text-muted-foreground">
-                A aula de publicação não está disponível agora. O que você concluiu continua
-                guardado.
-                <Link href="/recados" className="ml-1 font-bold text-primary underline">
-                  Falar com a equipe
-                </Link>
-              </p>
-            )}
-          </section>
-        </KidsBand>
-      ) : null}
-
-      {/* O cabeçalho e a trilha dividem a mesma régua estreita. */}
-      <KidsBand tone="ceu" innerClassName="pt-8 md:pt-10">
-        <CourseTrail course={course} />
-      </KidsBand>
-    </>
+    <FaltaMostrar
+      faixa={faixa}
+      coisa={coisa}
+      href={`/cursos/${encodeURIComponent(course.slug)}/aulas/${encodeURIComponent(aula)}`}
+      conferindo={estado == null}
+    />
   )
 }

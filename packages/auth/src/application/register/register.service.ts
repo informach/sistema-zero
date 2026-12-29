@@ -53,6 +53,9 @@ export class RegisterService {
     for (const event of user.pullEvents()) this.logger.info(event.eventName, event.toPayload())
 
     const tokens = await this.tokens.issueForUser(user, {
+      // Cadastro público: a senha recém-definida é a autenticação da sessão regular.
+      // Sem sessão adulta do Kids desde o corte da área dos pais (proposta Família, fase 2).
+      authenticatedAt: new Date(),
       userAgent: command.userAgent,
       ip: command.ip,
     })

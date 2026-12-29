@@ -189,22 +189,6 @@ export function FlagIcon(props: IconProps) {
   )
 }
 
-export function MapIcon(props: IconProps) {
-  return (
-    <Icon strokeWidth={2.2} {...props}>
-      <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
-    </Icon>
-  )
-}
-
-export function ChatIcon(props: IconProps) {
-  return (
-    <Icon strokeWidth={2.2} {...props}>
-      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-    </Icon>
-  )
-}
-
 export function CardIcon(props: IconProps) {
   return (
     <Icon strokeWidth={2.2} {...props}>

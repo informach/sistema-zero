@@ -1,4 +1,9 @@
-export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
+export const gameTwoDSpritesRuntime = composeGameTwoDSpritesRuntime(false)
+
+/** Os hooks nativos só entram na variante do executor Multiplayer. */
+export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
+  return (
+    `  // ---- Imagens / assets ----
   // Manifesto semeado pelo assetsBridge (window.__SZGAME_ASSETS = { nome: dataUrl }).
   // Resolvemos nomes de asset OU URLs/dataUrls diretas. As imagens carregam de
   // forma ASSÍNCRONA, mas a API é SÍNCRONA e didática: loadImage devolve um handle
@@ -124,7 +129,8 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
 
   /**
    * Carrega uma imagem por NOME do asset (do manifesto) ou por URL/dataUrl direta.
-   * Devolve um handle { img, loaded, url } cacheado por URL. Defensivo: nunca lança
+   * O cache usa o nome ou a URL de entrada. Duas folhas com os mesmos pixels podem ter
+   * carinhas diferentes. Defensivo: nunca lança
    * e nunca bloqueia — "loaded" vira true no onload.
    */
   function loadImage(source) {
@@ -136,9 +142,9 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
     if (!known && source.indexOf('/') === -1 && source.indexOf(':') === -1) {
       warnOnce('img:' + source, 'a imagem "' + source + '" não está no projeto. Confira o nome em "Imagens" (maiúsculas e espaços contam).');
     }
-    if (imageCache[url]) return imageCache[url];
-    /** @type {{ img: HTMLImageElement | null, loaded: boolean, failed: boolean, url: string }} */
-    var handle = { img: null, loaded: false, failed: false, url: url };
+    if (imageCache[source]) return imageCache[source];
+    /** @type {{ img: HTMLImageElement | null, loaded: boolean, failed: boolean, url: string, assetName: string }} */
+    var handle = { img: null, loaded: false, failed: false, url: url, assetName: known ? source : '' };
     try {
       var im = new Image();
       handle.img = im;
@@ -146,7 +152,7 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
       im.onerror = function () { handle.loaded = false; handle.failed = true; warnOnce('imgerr:' + url, 'não consegui carregar a imagem "' + source + '".'); };
       im.src = url;
     } catch (e) {}
-    imageCache[url] = handle;
+    imageCache[source] = handle;
     return handle;
   }
 
@@ -209,8 +215,11 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
    */
   // Private identity, not a mutable property on a student object. Capture add before source runs.
   var _managedSprites = new WeakSet();
-  var _markManagedSprite = _managedSprites.add.bind(_managedSprites);
-  function createSprite(options) {
+` +
+    (nativeHost
+      ? '  var _addManagedSprite = _managedSprites.add.bind(_managedSprites);\n  function _markManagedSprite(sprite) {\n    _addManagedSprite(sprite);\n    if (_multiplayerSpriteCreated) _multiplayerSpriteCreated(sprite);\n  }\n'
+      : '  var _markManagedSprite = _managedSprites.add.bind(_managedSprites);\n') +
+    `  function createSprite(options) {
     options = options || {};
     var sprite = {
       x: _finiteNumber(options.x, 0),
@@ -251,7 +260,11 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
    * @param {import('./runtimeContract').GameTwoDSprite} sprite */
   function destroySprite(sprite) {
     if (!sprite || typeof sprite !== 'object' || _isDestroyedSprite(sprite)) return;
-    _spriteScene.release(sprite);
+` +
+    (nativeHost
+      ? '    if (_multiplayerSpriteDestroyed) _multiplayerSpriteDestroyed(sprite);\n'
+      : '') +
+    `    _spriteScene.release(sprite);
     _destroyedSprites.add(sprite);
     var owners = _spriteGroupOwners.get(sprite);
     if (owners) Array.from(owners).forEach(function (group) {
@@ -603,8 +616,9 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
   /**
    * Desenha UM quadro (índice) de uma spritesheet na posição/tamanho dados.
    * Placeholder cinza se a imagem ainda não carregou.
+   * @param {string} [carinha] Expressão da folha do Pinta, quando houver.
    */
-  function drawFrame(ctx, sheet, index, x, y, width, height) {
+  function drawFrame(ctx, sheet, index, x, y, width, height, carinha) {
     if (!ctx) return;
     var dx = _finiteNumber(x, 0), dy = _finiteNumber(y, 0);
     var img = sheet && sheet.image && sheet.image.loaded ? sheet.image.img : null;
@@ -619,6 +633,8 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
     var i = Math.max(0, Math.floor(_finiteNumber(index, 0)));
     var sx = (i % cols) * fw;
     var sy = Math.floor(i / cols) * fh;
+    var q = window.SZCarinhas && window.SZCarinhas.quadro(ASSET_META[sheet.assetName], img, carinha, i);
+    if (q) { sx = q.sx; sy = q.sy; fw = q.sw; fh = q.sh; }
     var dw = _finiteNumber(width, fw);
     var dh = _finiteNumber(height, fh);
     _crispDraw(ctx, _isVectorImage(sheet.image) ? 0 : fw, dw, function () { ctx.drawImage(img, sx, sy, fw, fh, dx, dy, dw, dh); });
@@ -641,7 +657,11 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
    */
   function _drawSprite(ctx, sprite, fora) {
     if (!ctx || !sprite || _isDestroyedSprite(sprite)) return;
-    if (_spriteScene && _spriteScene.owns(sprite) && !_spriteScenePainting) return;
+` +
+    (nativeHost
+      ? '    if (_multiplayerSpriteVisible && !_multiplayerSpriteVisible(sprite)) return;\n'
+      : '') +
+    `    if (_spriteScene && _spriteScene.owns(sprite) && !_spriteScenePainting) return;
     _layoutSpriteText(sprite);
     sprite._paintEpoch = _spritePaintEpoch;
     sprite._paintOrder = ++_spritePaintOrder;
@@ -706,13 +726,14 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
       // UMA VEZ trava no ultimo quadro; a normal da a volta (o "%" era a unica
       // coisa que existia aqui, e era o que tornava TODA animacao um loop).
       var idx = a.from + (a.once ? Math.min(frames - 1, passo) : passo % frames);
-      drawFrame(ctx, a.sheet, idx, sprite.x, sprite.y, sprite.w, sprite.h);
+      drawFrame(ctx, a.sheet, idx, sprite.x, sprite.y, sprite.w, sprite.h, sprite.carinha);
       return;
     }
     if (sprite.image && sprite.image.loaded && sprite.image.img) {
       var fimg = sprite.image.img;
       var okDraw = _crispDraw(ctx, _isVectorImage(sprite.image) ? 0 : (fimg.naturalWidth || sprite.w), sprite.w, function () {
-        ctx.drawImage(fimg, sprite.x, sprite.y, sprite.w, sprite.h);
+        if (!window.SZCarinhas || !window.SZCarinhas.desenhar(ctx, ASSET_META[sprite.image.assetName], fimg, sprite.carinha, sprite.x, sprite.y, sprite.w, sprite.h, 0))
+          ctx.drawImage(fimg, sprite.x, sprite.y, sprite.w, sprite.h);
       });
       if (okDraw) return;
     }
@@ -881,3 +902,5 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
   });
 
 `
+  )
+}

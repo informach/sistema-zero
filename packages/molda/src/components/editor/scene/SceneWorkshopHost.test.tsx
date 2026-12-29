@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { UseStore } from 'idb-keyval'
 import { StrictMode } from 'react'
@@ -8,11 +8,18 @@ import { sceneToJson } from '../../../scene/documentJson'
 import { createScenePersistence } from '../../../state/scenePersistence'
 import { SCENE_DOCUMENT_KEY_PREFIX } from '../../../state/storageKeys'
 import { deferred } from '../../../testing/deferred'
+import { dialogoDoNavegador } from '../../../testing/dialogoDoNavegador'
 import { nativeDatabase } from '../../../testing/nativeDatabase'
 import { makeSceneGlbFixture } from '../../../testing/sceneGlbFixture'
 import { sceneViewportProbe } from '../../../testing/sceneViewportProbe'
 import type { MoldaCompletionControl } from '../../completionControl'
 import { SceneWorkshopHost } from './SceneWorkshopHost'
+
+let devolver = () => {}
+beforeAll(() => {
+  devolver = dialogoDoNavegador()
+})
+afterAll(() => devolver())
 
 const start = COPY.scene.start,
   exit = COPY.scene.exit

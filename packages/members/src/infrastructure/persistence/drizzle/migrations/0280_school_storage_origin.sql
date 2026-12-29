@@ -1,0 +1,1 @@
+ALTER TABLE "members"."subject_domain_origins" ALTER COLUMN "creator_account_snapshot_id" DROP NOT NULL;

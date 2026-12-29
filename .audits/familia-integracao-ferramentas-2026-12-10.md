@@ -1,0 +1,63 @@
+# Integração incremental do PR340
+
+Basea61e0cc88e; recebida47772c189a.57 arquivos de ajustes finais das ferramentas. Não foi feito push para sobrescrever a nova staging. A integração não teve conflito. A lista registra o delta recebido; não é aprovação integral das fontes.
+
+Os deltas de CI, produção, vocabulário, celebração de gavetas e Pensa foram lidos. Focais após o merge:136testes/560asserções, zero falhas (gates de deploy/produção, entrada leve dos3apps, vocabulário e desbloqueios). Os artefatos de ferramentas e provas remotas recebidos conservam seus limites originais. A mediçãoF30 após a integração anterior permanece registrada; comparar novamente a versão publicada e os fluxos autenticados.
+
+- [ ] `.github/workflows/ci.yml` — delta recebido; revisão integral a conferir
+- [ ] `docs/superpowers/plans/2026-12-10-perfis-ferramentas-staging.md` — delta recebido; revisão integral a conferir
+- [ ] `docs/superpowers/plans/2026-12-10-perfis-ferramentas.md` — delta recebido; revisão integral a conferir
+- [ ] `packages/auth/tests/proposta/p1-02-course-native.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/auth/tests/proposta/p1-02-own-gamification.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/auth/tests/proposta/p1-02-own-persona.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/community-kids/src/app/api/members/studio-unlock-drawers/route.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/community-kids/tests/essential-celebration-route.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/community-kids/tests/fixtures/essential-celebration-route.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/community-kids/tests/fixtures/pensa-page-support.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/community-kids/tests/pensa-client.test.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/core/package.json` — delta recebido; revisão integral a conferir
+- [ ] `packages/core/src/age-bands/index.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/core/src/age-bands/vocabulary.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/core/src/age-bands/vocabulary.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/familia/src/app/api/arquipelago/ferramentas/[ferramenta]/route.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/familia/src/components/community/profile/ai-credits-panel.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/familia/src/components/community/public-profile-settings.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/familia/tests/copy-sem-ia.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/familia/tests/credits-copy.test.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/familia/tests/fixtures/arquipelago-tool-access.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/member-shell/src/server/clients.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/member-shell/tests/fixtures/molda-block.fixture.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/member-shell/tests/studio-unlocks.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/src/application/studio-unlocks/get-studio-unlocks.service.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/src/domain/profile-merge/members-merge-plan.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/src/interfaces/http/routes/members.routes.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/src/interfaces/http/routes/pensa.routes.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/db/pensa-native-fixture.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/integration/coming-soon.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/integration/lesson-locking.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/integration/privileged-access.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/integration/studio-unlocks-route.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/integration/usage-time.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/integration/video-before-activity.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/pensa-legacy-read.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/members/tests/unit/studio-essential-grants.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/pensa/e2e/board.spec.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/pensa/e2e/native-server.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/pensa/src/board/PensaBoardApp.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/pensa/src/board/usePensaBoard.test.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/pensa/src/board/usePensaBoard.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/pinta/src/components/ui/Button.tsx` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pedagogical-presentation.spec.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pinta-keyboard-scenes.flow.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pinta-level-design-scenes.flow.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pinta-library-scenes.flow.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pinta-map-options.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pinta-minimap.flow.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pinta-object-scatter-scenes.flow.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pinta-resources-scenes.flow.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/e2e/pinta-terrain-scenes.flow.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/playground/initialQuery.ts` — delta recebido; revisão integral a conferir
+- [ ] `packages/studio/src/core/essentialPackages.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `scripts/ci/production-release.mjs` — delta recebido; revisão integral a conferir
+- [ ] `scripts/ci/production-release.test.ts` — delta recebido; revisão integral a conferir
+- [ ] `scripts/ci/staging-deploy-workflow.test.ts` — delta recebido; revisão integral a conferir

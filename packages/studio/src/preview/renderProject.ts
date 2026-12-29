@@ -5,7 +5,6 @@ import {
   assetMetaManifest,
   type JavaScriptProjectDocument,
   type Project,
-  preloadCourseModels,
   soundManifest,
 } from '#core'
 import {
@@ -16,6 +15,7 @@ import {
 import { isDocumentRecord } from '../core/projectDocument'
 import { criarTransporteDeCenas3D } from '../core/scene3d/transporte'
 import { extensionBootstrapContext } from '../extensions/runtime'
+import { preloadPlayModels } from '../official-extensions/cena-viva/readyModels'
 import { resolveGameUiFontId } from '../official-extensions/gameUiFonts/resolve'
 import {
   buildJavaScriptClassicDocument,
@@ -44,6 +44,11 @@ export interface RenderProjectOptions extends PrivateRegionalProjectReadOptions 
    * de variáveis aqui, `check/instrumentCheckScript.ts`). Antes da preparação ele seria refeito.
    */
   transformScript?: (script: string) => string
+  /**
+   * Scripts confiáveis a mais, depois dos motores e antes do código da criança (como os da fábrica
+   * do documento do editor). A foto do Mundo 3D no servidor põe aqui o script da foto.
+   */
+  trustedScripts?: readonly string[]
   signal?: AbortSignal
 }
 
@@ -103,7 +108,7 @@ export async function renderProjectToPreviewDocAsync(
     : undefined
   const assets = Array.isArray(playableProject.assets) ? playableProject.assets : undefined
   // Modelos da biblioteca dos cursos: o projeto guarda a referência, o jogo precisa do arquivo.
-  await preloadCourseModels(assets, files['script.js'])
+  const models = await preloadPlayModels(assets, files['script.js'])
   const cenas3d = criarTransporteDeCenas3D(assets)
   const resources = await loadJavaScriptClassicResources(
     installedExtensions.flatMap((e) => (e && typeof e.id === 'string' ? [e.id] : [])),
@@ -124,7 +129,9 @@ export async function renderProjectToPreviewDocAsync(
     html: files['index.html'] ?? '',
     css: files['style.css'] ?? '',
     js: files['script.js'] ?? '',
-    resources,
+    resources: opts.trustedScripts?.length
+      ? { ...resources, extensionScripts: [...resources.extensionScripts, ...opts.trustedScripts] }
+      : resources,
     extraFiles,
     assets: assetManifest(assets, regional?.proof),
     assetsMeta: assetMetaManifest(
@@ -133,7 +140,7 @@ export async function renderProjectToPreviewDocAsync(
       regional?.proof,
     ),
     sounds: soundManifest(assets),
-    models3d: asset3DManifest(assets),
+    models3d: asset3DManifest(models),
     cenas3d,
     parentOrigin: opts.parentOrigin,
     fetchAllowedOrigins: opts.fetchAllowedOrigins,

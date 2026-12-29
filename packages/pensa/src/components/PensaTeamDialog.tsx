@@ -1,4 +1,5 @@
 import type { PensaProjectView } from '@sistemazero/core/pensa'
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type RefObject, useEffect, useId, useRef, useState } from 'react'
 import { personName } from '../core/copy'
 import type { PensaTransport } from '../core/types'
@@ -264,23 +265,19 @@ export function PensaTeamDialog({
           <fieldset disabled={!canEdit || busy || rolesChanged}>
             <legend className="pz-title pz-title--xs">Quem faz as artes</legend>
             {people.map((person) => (
-              <label
+              <Caixinha
                 key={person.profileId}
-                className={`pz-choice${artists.includes(person.profileId) ? ' is-on is-red' : ''}`}
+                checked={artists.includes(person.profileId)}
+                onChange={(event) =>
+                  setArtists(
+                    event.target.checked
+                      ? [...artists, person.profileId]
+                      : artists.filter((id) => id !== person.profileId),
+                  )
+                }
               >
-                <input
-                  type="checkbox"
-                  checked={artists.includes(person.profileId)}
-                  onChange={(event) =>
-                    setArtists(
-                      event.target.checked
-                        ? [...artists, person.profileId]
-                        : artists.filter((id) => id !== person.profileId),
-                    )
-                  }
-                />
-                <span>{personName(person.firstName)}</span>
-              </label>
+                {personName(person.firstName)}
+              </Caixinha>
             ))}
           </fieldset>
         </div>

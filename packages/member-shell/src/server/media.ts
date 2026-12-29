@@ -42,10 +42,7 @@ export type MediaModule = ReturnType<typeof createMediaModule>
  * checagem não se aplica, e abrir a URL direto na barra continua funcionando).
  */
 export function createMediaModule(deps: { session: SessionModule; gateway: GatewayModule }) {
-  async function requireUploadSession(
-    req: Request,
-    options: { parentCourseDownload?: boolean } = {},
-  ): Promise<SessionUser | NextResponse> {
+  async function requireUploadSession(req: Request): Promise<SessionUser | NextResponse> {
     if (
       requiresOriginCheck(req.method) &&
       !isSameOriginRequest({
@@ -79,14 +76,10 @@ export function createMediaModule(deps: { session: SessionModule; gateway: Gatew
       )
     }
     if (verdict.user.kids) {
-      if (
-        verdict.user.kids.kind !== 'student' &&
-        !(
-          options.parentCourseDownload &&
-          req.method === 'GET' &&
-          verdict.user.kids.kind === 'parent'
-        )
-      ) {
+      // O suporte na área da criança só lê (a mutação cai abaixo, no modo leitura do suporte).
+      if (verdict.user.kids.kind === 'support' && requiresOriginCheck(req.method))
+        return NextResponse.json({ error: { code: 'IMPERSONATION_READONLY' } }, { status: 403 })
+      if (verdict.user.kids.kind !== 'student' && verdict.user.kids.kind !== 'support') {
         return NextResponse.json({ error: { code: 'STUDENT_SESSION_REQUIRED' } }, { status: 403 })
       }
       if (

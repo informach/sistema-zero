@@ -7,6 +7,8 @@
       "/packages/core/**",
       "/packages/molda/**",
       "/packages/molda-cenarios-core/**",
+      "/packages/multiplayer-client/**",
+      "/packages/multiplayer-sim/**",
       "/packages/pinta/**",
       "/packages/studio/**",
       "/bun.lock",

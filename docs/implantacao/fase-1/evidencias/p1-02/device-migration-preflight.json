@@ -1,0 +1,42 @@
+{
+  "environment": "staging",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "service": "auth",
+  "commit": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+  "observedAt": "2026-11-30T09:57:01.157Z",
+  "mode": "read-only; aggregate counts and schema metadata; no user identifiers or writes",
+  "result": {
+    "counts": [
+      {
+        "devices": 38,
+        "grants": 45,
+        "codes": 0,
+        "families": 0
+      }
+    ],
+    "conflicts": [
+      {
+        "duplicated_device_profile_pairs": 0
+      }
+    ],
+    "originalIndex": [
+      {
+        "name": "study_grants_device_profile_uq",
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX study_grants_device_profile_uq ON auth.study_grants USING btree (device_id, profile_id)"
+      }
+    ],
+    "columns": [
+      {
+        "column_name": "account_user_id",
+        "is_nullable": "NO"
+      }
+    ],
+    "history": [
+      {
+        "existing_table": null
+      }
+    ]
+  }
+}

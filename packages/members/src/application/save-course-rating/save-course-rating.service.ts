@@ -1,4 +1,5 @@
 import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type {
   CourseRatingRepository,
   CourseRatingUpsert,
@@ -39,7 +40,13 @@ export class SaveCourseRatingService {
     if (!isValidRatingHalf(fields.ratingHalf)) {
       throw new ValidationError('Nota inválida: use 1 a 5 em passos de 0.5')
     }
-    const rating = await this.ratings.upsert(userId, course.id, fields, this.clock())
+    const rating = await this.ratings.upsert(
+      userId,
+      course.id,
+      fields,
+      this.clock(),
+      legacyLessonFactKind(course),
+    )
     // Marco de missão "classificar um curso" (amount 0, idempotente por curso —
     // reclassificar/reabrir o modal NÃO refarma). Fail-open (não derruba o rating).
     // Curso para pais (14/11/2026) não conta para as missões: o responsável não joga.

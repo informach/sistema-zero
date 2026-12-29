@@ -31,6 +31,7 @@ export interface BolsaResgateProps {
   referrerName: string
   /** Base do app do público (Kids ou adulto), sem a barra final. */
   communityUrl: string
+  familyUrl?: string
   /** Ausente = `kids` (o formulário anterior ao presente adulto). */
   audience?: GiftAudience
   campaign?: boolean
@@ -59,6 +60,7 @@ export default function BolsaResgate({
   code,
   referrerName,
   communityUrl,
+  familyUrl,
   audience = 'kids',
   campaign = false,
   retryOnly = false,
@@ -67,11 +69,13 @@ export default function BolsaResgate({
   variante = 'cade',
 }: BolsaResgateProps) {
   const t = resgateCopy(audience, gift, variante)
-  // Curso para pais (Kids): depois do resgate, a página do curso na área dos pais. Conta nova cria
-  // a senha antes (o "Criar ou recuperar a senha"); o login do responsável cai na área dos pais.
+  // Curso para pais: depois do resgate, a página do curso (o Kids leva ao Família). Conta nova cria
+  // a senha antes (o "Criar ou recuperar a senha"); o login do responsável cai no Família.
   const entrarHref =
     (variante === 'pais' || variante === 'guia') && audience !== 'adult' && gift?.courseSlug
-      ? cursoParaPaisHref(communityUrl, gift.courseSlug)
+      ? familyUrl
+        ? familyUrl + '/cursos/' + encodeURIComponent(gift.courseSlug)
+        : cursoParaPaisHref(communityUrl, gift.courseSlug)
       : resgateHref('login', communityUrl)
   const [phase, setPhase] = useState<Phase>('form')
   const [nome, setNome] = useState('')

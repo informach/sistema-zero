@@ -1,0 +1,159 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-2",
+  "title": "Da mochila à trilha",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A lista de músicas\n\nAlterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pontes de corda\n\nAlterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Quando um item sai ou entra, os outros mudam de posição e a lista muda de tamanho, como na lista de músicas da van.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A trilha é de dia, e o rádio precisa estar à mão. Arrume a mochila.",
+                "hints": [
+                  "De dia, que item sobra? Que botão tira um item da lista?",
+                  "Um item novo entra no fim. Onde fica o que precisa estar à mão?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "lista",
+                  "historia": "Na van, a caminho da reserva, a turma montou uma lista de músicas para a viagem. Uma lista guarda coisas em sequência: cada música tem a sua posição, primeira, segunda, terceira, e a lista pode crescer ou encolher. A lista começou com quatro músicas. Aí o Dedé fez careta para a primeira. “Tira essa, que eu já enjoei dela!” Repare no que aconteceu com as outras: todas subiram uma posição, e a lista ficou com três. A música que era a terceira, em que posição ela está agora? Mostre com os dedos. Isso, agora ela é a segunda. Só que a Debinha quer pôr a música dela bem no começo da lista. O que acontece com a posição de todas as outras, e com o tamanho da lista? Entra uma música. As outras descem uma posição e a lista volta a ter quatro.",
+                  "titulo": "A lista de músicas",
+                  "quadro": "Mochila da trilha • cabem três itens, e a água vai antes do mapa.",
+                  "grupos": [
+                    {
+                      "nome": "Primeiro",
+                      "opcoes": ["Água", "Lanterna", "Mapa", "Rádio"]
+                    },
+                    {
+                      "nome": "Segundo",
+                      "opcoes": ["Água", "Lanterna", "Mapa", "Rádio"]
+                    },
+                    {
+                      "nome": "Terceiro",
+                      "opcoes": ["Água", "Lanterna", "Mapa", "Rádio"]
+                    }
+                  ],
+                  "exemplo": [0, 2, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "lista",
+                  "planos": [[3, 0, 2]],
+                  "ajuste": "Olhe o primeiro item da lista. É o que precisa estar à mão?",
+                  "tente": "O rádio está à mão. Agora confira o resto: o item que sobra de dia saiu? A água vai antes do mapa?",
+                  "explanation": "A lista encolheu, cresceu e mudou de ordem sem perder a água e o mapa."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Num grafo, o que conta é a ligação, e não a distância no desenho. Cada ponte vale nos dois sentidos, como as pontes de corda das plataformas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Construa uma ponte e leve a equipe da base ao mirante, com uma parada no caminho.",
+                "hints": [
+                  "Olhe o mapa: que ponto ainda não tem nenhuma ponte?",
+                  "A parada fica na outra ponta da ponte nova."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "rede",
+                  "historia": "Na reserva, as plataformas de observação ficam no alto das árvores, ligadas por pontes de corda. Um desenho assim, com pontos e ligações, se chama grafo. Cada ponte liga duas plataformas, e dá para atravessar nos dois sentidos. A Debinha está na plataforma do tucano e quer chegar à da coruja. “A coruja está pertinho, é só ir reto!” Parece, Zappy, mas não existe ponte entre as duas. Num grafo, o que conta não é a distância no papel: é ter uma ligação. Com o dedo, trace um caminho do tucano até a coruja, ponte por ponte. Passando pelo macaco, com uma parada no caminho. Agora a ponte entre o macaco e a coruja arrebentou. Ainda dá para chegar? Que ponte nova você faria para resolver? Agora é a sua vez: arrume a lista da mochila e, depois, ligue o mirante à rede de trilhas da reserva.",
+                  "titulo": "Pontes de corda",
+                  "quadro": "Saída na base • Chegada no mirante",
+                  "grupos": [
+                    {
+                      "nome": "Nova ponte",
+                      "opcoes": ["Lago e mirante", "Lago e torre", "Torre e mirante"]
+                    },
+                    {
+                      "nome": "Parada",
+                      "opcoes": ["Lago", "Torre"]
+                    }
+                  ],
+                  "exemplo": [1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "rede",
+                  "planos": [[0, 0], [2, 1]],
+                  "ajuste": "Essa ponte une dois pontos já ligados à base. O mirante ficou de fora.",
+                  "tente": "A ponte chega ao mirante. Agora a parada: a ponte nova sai dela?",
+                  "explanation": "Você criou um caminho com duas ligações. Há outra ponte que também resolve."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A lista de músicas",
+      "objective": "Alterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pontes de corda",
+      "objective": "Alterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Alterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -26,6 +26,8 @@ export class ChangeMyPasswordService {
     private readonly refreshTokens: RefreshTokenRepository,
     private readonly hasher: PasswordHasher,
     private readonly opts: ChangePasswordOptions,
+    /** Multiplayer (5.5e): as sessões caíram; as salas da conta reconferem na hora. */
+    private readonly sessionsEnded?: (accountId: string) => void,
   ) {}
 
   async execute(command: {
@@ -47,6 +49,7 @@ export class ChangeMyPasswordService {
     if (!updated) throw new VersionConflictError()
 
     await this.refreshTokens.revokeAllForUser(user.id)
+    this.sessionsEnded?.(user.id)
     return { ok: true }
   }
 }

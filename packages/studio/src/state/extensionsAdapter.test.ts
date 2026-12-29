@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'bun:test'
 import * as Blockly from 'blockly/core'
 import { buildWorkspaceStateFromIR, unregisterBlocks } from '#blockly'
-import { createEmptyProject } from '#core'
+import { createEmptyProject, type Project } from '#core'
 import { behaviorStatements, type SZIR } from '#ir'
 import { findExtension } from '#official-extensions'
 import {
@@ -47,11 +47,36 @@ describe('extensionsAdapter', () => {
   })
 
   it('mantém os conflitos de todos os runtimes de tela cheia simétricos', () => {
-    const ids = ['game-2d', 'game-2d-advanced', 'game-3d', 'game-3d-advanced', 'world-3d']
+    // Independent fixture: do not derive the expected matrix from fullscreenConflictsFor.
+    const ids = [
+      'game-2d',
+      'game-2d-advanced',
+      'game-3d',
+      'game-3d-advanced',
+      'world-3d',
+      'jogo-de-treino',
+      'cena-viva',
+    ]
     for (const id of ids) {
       const extension = findExtension(id)
       if (!extension) throw new Error(`extensão ${id} não encontrada`)
       expect(new Set(extension.conflictsWith)).toEqual(new Set(ids.filter((other) => other !== id)))
+      for (const other of ids.filter((candidate) => candidate !== id)) {
+        let installs = 0
+        const api = {
+          getState: () => ({
+            project: {
+              ...createEmptyProject('matrix', 'Projeto'),
+              installedExtensions: [{ id: other, version: '0.1.0', installedAt: 1 }],
+            },
+            installExtension: () => {
+              installs++
+            },
+          }),
+        } as unknown as ProjectStoreApi
+        expect(installExtension(extension, api)).toEqual({ ok: false, conflictId: other })
+        expect(installs).toBe(0)
+      }
     }
   })
 
@@ -265,5 +290,24 @@ describe('extensionsAdapter', () => {
     // vazar definições para outros arquivos de teste (mock.module não isola).
     const ext = findExtension('game-2d')
     if (ext) unregisterBlocks(ext.blockly.blocks.map((b) => b.type as string))
+  })
+})
+
+describe('remover a Cena Viva de um projeto sem IR', () => {
+  it('tira os chapéus e os dados do palco', () => {
+    const project = {
+      ...createEmptyProject('p', 'Cena'),
+      ir: null,
+      blocksState: {
+        blocks: {
+          languageVersion: 0,
+          blocks: [{ type: 'sz_frame_cv_comecar', fields: { QUEM: 'pronta:gato' } }],
+        },
+        szCenaViva: { palco: '2d', inicio: 'pronta:praia', casas: [] },
+      },
+    } as unknown as Project
+    const { blocksState } = removeExtensionArtifacts(project, 'cena-viva')
+    expect(JSON.stringify(blocksState)).not.toContain('szCenaViva')
+    expect(JSON.stringify(blocksState)).not.toContain('sz_frame_cv_comecar')
   })
 })

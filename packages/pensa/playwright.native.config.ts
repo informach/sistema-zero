@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   testDir: './e2e',
   testMatch: 'native.spec.ts',
   outputDir: './.cache/playwright-native-results',

@@ -32,10 +32,14 @@ function jsonReq(body: unknown): Request {
   })
 }
 
+const OPERATION_ID = '55555555-5555-4555-8555-555555555555'
+const REVISION = 'revisao-do-bloco'
+
 function setup(
   resposta: { status: number; body: unknown } = { status: 200, body: { submittedAt: 'x' } },
 ) {
   const chamadas: Record<string, unknown[]> = {}
+  const envios: Array<{ path: string; opts: CallOpts }> = []
   const anotar =
     (nome: string) =>
     async (...args: unknown[]) => {
@@ -44,57 +48,101 @@ function setup(
     }
   const routes = createShellRoutes({
     session: { getSession: async () => user },
+    gateway: {
+      gatewayFetch: async (path: string, opts: CallOpts) => {
+        envios.push({ path, opts })
+        return resposta
+      },
+    },
     members: {
-      submitMoldaModel: anotar('submitMoldaModel'),
       getOwnMoldaSubmission: anotar('getOwnMoldaSubmission'),
     },
   } as never)
-  return { routes, chamadas }
+  return { routes, chamadas, envios }
 }
 
 describe('BFF da entrega do Molda', () => {
-  test('POST repassa o modelo, o recado (cortado em 1000), a impressão e a marca falada', async () => {
-    const { routes, chamadas } = setup()
-    const res = await routes.moldaSubmit.POST(
-      jsonReq({ scene, message: 'x'.repeat(1200), messageSpoken: true, fingerprint: FINGERPRINT }),
-      ctx,
-    )
+  const caminho = `/members/lessons/${lessonId}/blocks/${blockId}/molda-submission`
+  const entrega = { operationId: OPERATION_ID, revision: REVISION, scene }
+
+  test('POST repassa o pedido com a operação, a revisão, o recado, a impressão e a marca falada', async () => {
+    const { routes, envios } = setup()
+    const corpo = {
+      ...entrega,
+      message: 'x'.repeat(1000),
+      messageSpoken: true,
+      fingerprint: FINGERPRINT,
+    }
+    const res = await routes.moldaSubmit.POST(jsonReq(corpo), ctx)
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ submittedAt: 'x' })
-    const [l, b, s, message, fingerprint, spoken] = chamadas.submitMoldaModel ?? []
-    expect([l, b, s]).toEqual([lessonId, blockId, scene])
-    expect((message as string).length).toBe(1000)
-    expect(fingerprint).toBe(FINGERPRINT)
-    expect(spoken).toBe(true)
+    expect(res.headers.get('cache-control')).toBe('private, no-store')
+    expect(envios).toHaveLength(1)
+    expect(envios[0]?.path).toBe(caminho)
+    expect(envios[0]?.opts.method).toBe('POST')
+    expect(envios[0]?.opts.body).toEqual(corpo)
   })
 
-  test('impressão fora do formato não sai; só `true` é falado', async () => {
-    const { routes, chamadas } = setup()
-    await routes.moldaSubmit.POST(
-      jsonReq({ scene, message: 'oi', messageSpoken: 'true', fingerprint: 'abc' }),
-      ctx,
-    )
-    expect(chamadas.submitMoldaModel?.[4]).toBe(undefined)
-    expect(chamadas.submitMoldaModel?.[5]).toBe(false)
-  })
-
-  test('sem modelo (ou modelo que não é objeto) é 400 sem ir ao members', async () => {
-    for (const body of [{}, { scene: [scene] }, { scene: 'texto' }, { asset: scene }]) {
-      const { routes, chamadas } = setup()
-      const res = await routes.moldaSubmit.POST(jsonReq(body), ctx)
+  test('recado acima de 1000, impressão fora do formato e marca que não é booleana são 400 sem ir ao members', async () => {
+    for (const extra of [
+      { message: 'x'.repeat(1001) },
+      { fingerprint: 'abc' },
+      { message: 'oi', messageSpoken: 'true' },
+    ]) {
+      const { routes, envios } = setup()
+      const res = await routes.moldaSubmit.POST(jsonReq({ ...entrega, ...extra }), ctx)
       expect(res.status).toBe(400)
-      expect(chamadas.submitMoldaModel).toBe(undefined)
+      expect(envios).toHaveLength(0)
     }
   })
 
+  test('sem a operação, sem a revisão ou com campo desconhecido é 400 sem ir ao members', async () => {
+    for (const body of [
+      { scene },
+      { operationId: OPERATION_ID, scene },
+      { revision: REVISION, scene },
+      { ...entrega, operationId: 'nao-e-uuid' },
+      { ...entrega, asset: scene },
+      { ...entrega, userId: user.id },
+    ]) {
+      const { routes, envios } = setup()
+      const res = await routes.moldaSubmit.POST(jsonReq(body), ctx)
+      expect(res.status).toBe(400)
+      expect(envios).toHaveLength(0)
+    }
+  })
+
+  test('outro perfil na página é 409 sem ir ao members', async () => {
+    const { routes, envios } = setup()
+    const req = new Request('https://kids.test/api', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-sz-viewer': 'outro-perfil' },
+      body: JSON.stringify(entrega),
+    })
+    const res = await routes.moldaSubmit.POST(req, ctx)
+    expect(res.status).toBe(409)
+    expect(await res.json()).toMatchObject({ error: { code: 'VIEWER_CHANGED' } })
+    expect(envios).toHaveLength(0)
+  })
+
   test('as recusas do members passam com o status e o código', async () => {
-    const { routes } = setup({
+    const { routes, envios } = setup({
       status: 400,
       body: { error: { code: 'VALIDATION_ERROR', message: 'O modelo passou de 800 triângulos' } },
     })
-    const res = await routes.moldaSubmit.POST(jsonReq({ scene }), ctx)
+    const res = await routes.moldaSubmit.POST(jsonReq(entrega), ctx)
+    expect(envios).toHaveLength(1)
     expect(res.status).toBe(400)
-    expect(await res.json()).toMatchObject({ error: { code: 'VALIDATION_ERROR' } })
+    expect(await res.json()).toEqual({
+      error: { code: 'VALIDATION_ERROR', message: 'O modelo passou de 800 triângulos' },
+    })
+  })
+
+  test('resposta 200 sem corpo não vira confirmação', async () => {
+    const { routes } = setup({ status: 200, body: undefined })
+    const res = await routes.moldaSubmit.POST(jsonReq(entrega), ctx)
+    expect(res.status).toBe(502)
+    expect(await res.json()).toMatchObject({ error: { code: 'UPSTREAM_ERROR' } })
   })
 
   test('GET devolve o modelo enviado sem cache; sem corpo, `{scene: null}`', async () => {

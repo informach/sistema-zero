@@ -169,6 +169,8 @@ export const payments = paymentsSchema.table(
     failureReason: text('failure_reason'),
     cycleAccess: jsonb('cycle_access').$type<SubscriptionCycleAccess>(),
     periodConfirmation: jsonb('period_confirmation').$type<PeriodConfirmationAudit>(),
+    // Operational claim, deliberately excluded from aggregate snapshots and financial dates.
+    periodNextAttemptAt: timestamp('period_next_attempt_at', { withTimezone: true }),
     priorFailureReason: text('prior_failure_reason'),
     priorFailedAt: timestamp('prior_failed_at', { withTimezone: true }),
     // Assinatura-pai quando o pagamento é um ciclo recorrente (senão null).
@@ -186,11 +188,33 @@ export const payments = paymentsSchema.table(
     check('payments_reporting_audience_check', sql`${t.reportingAudience} in ('kids', 'adult')`),
     uniqueIndex('payments_consumer_idem_uq').on(t.consumerId, t.idempotencyKey),
     index('payments_status_idx').on(t.status),
+    index('payments_pending_period_idx')
+      .on(t.periodNextAttemptAt.asc().nullsFirst(), t.createdAt, t.id)
+      .where(
+        sql`${t.status} = 'PAID' and ${t.method} = 'CREDIT_CARD' and ${t.subscriptionId} is not null and ${t.providerPaymentId} is not null and (${t.cycleAccess} is null or ${t.cycleAccess}->>'kind' = 'REVIEW_REQUIRED')`,
+      ),
+    index('payments_pending_refunds_idx')
+      .on(t.updatedAt)
+      .where(
+        sql`${t.status} = 'PAID' and ${t.metadata}->'refundOperation'->>'state' in ('EXECUTING', 'UNKNOWN', 'PENDING')`,
+      ),
     // ÚNICO (parcial): o txid é determinístico (derivado do paymentId) e
     // `findByTxid` assume 1 linha — a unique transforma a invariante "1 txid =
     // 1 pagamento" em garantia do BANCO (defesa em profundidade contra bug de
     // derivação/colisão), não só da lógica de aplicação.
     uniqueIndex('payments_txid_uq').on(t.txid).where(sql`txid IS NOT NULL`),
+    // Crédito do curso avulso (proposta Família): a reserva mora no pagamento do curso
+    // (`metadata.courseCredit`). O banco garante um id por reserva, uma operação por consumidor
+    // e UMA reserva viva por família; os nomes são lidos em `course-credit-lookup.repository.ts`.
+    uniqueIndex('payments_course_credit_claim_uq')
+      .on(sql`(${t.metadata}->'courseCredit'->>'id')`)
+      .where(sql`(${t.metadata}->'courseCredit') is not null`),
+    uniqueIndex('payments_course_credit_operation_uq')
+      .on(t.consumerId, sql`(${t.metadata}->'courseCredit'->>'operationId')`)
+      .where(sql`(${t.metadata}->'courseCredit') is not null`),
+    uniqueIndex('payments_course_credit_family_uq')
+      .on(sql`(${t.metadata}->'courseCredit'->>'familyId')`)
+      .where(sql`${t.metadata}->'courseCredit'->>'state' <> 'RELEASED'`),
     index('payments_provider_payment_idx').on(t.provider, t.providerPaymentId),
     // Índice parcial para o worker de criação de cobrança (fila de "aguardando charge").
     index('payments_pending_charge_idx')
@@ -205,6 +229,14 @@ export const payments = paymentsSchema.table(
     // "Minhas compras" (self-service do comprador, app community): filtro por
     // e-mail do `customer` (jsonb). Consulte SEMPRE com lower() p/ casar o índice.
     index('payments_customer_email_idx').on(sql`lower((${t.customer} ->> 'email'))`),
+    // Histórico da família (Mesa da família, lote 6): "minhas compras" e o modo `scope=family`
+    // filtram pelo e-mail e ordenam por criação; o par evita o sort da página inteira.
+    // ⚠️ A migration 0043 usa `IF NOT EXISTS`: em tabela grande, crie antes com
+    // `CREATE INDEX CONCURRENTLY IF NOT EXISTS` (ver CLAUDE.md, "Cobrança da família").
+    index('payments_customer_email_created_idx').on(
+      sql`lower((${t.customer} ->> 'email'))`,
+      t.createdAt,
+    ),
     // Sort default das listas (admin + /my: ORDER BY created_at DESC) e janela
     // das agregações por criação — sem ele a lista vira full sort na tabela toda.
     index('payments_created_at_idx').on(t.createdAt),
@@ -234,6 +266,10 @@ export const subscriptions = paymentsSchema.table(
   {
     id: uuid('id').primaryKey(),
     firstChargePricing: jsonb('first_charge_pricing').$type<FirstChargePricing>(),
+    billingOrigin:
+      jsonb('billing_origin').$type<
+        import('../../../domain/subscription/billing-origin').BillingOrigin
+      >(),
     firstChargeNextAttemptAt: timestamp('first_charge_next_attempt_at', { withTimezone: true }),
     version: integer('version').notNull().default(0),
     consumerId: text('consumer_id').notNull(),
@@ -308,6 +344,11 @@ export const subscriptions = paymentsSchema.table(
     // "Minhas assinaturas" (self-service do comprador): escopo por e-mail do
     // `customer` (jsonb). Consulte SEMPRE com lower() p/ casar o índice.
     index('subscriptions_customer_email_idx').on(sql`lower((${t.customer} ->> 'email'))`),
+    // Assinaturas do pacote da família (Mesa da família, lote 6): a família vem do Auth e a
+    // leitura casa `metadata->>'familyId'` só nas assinaturas do pedido familiar.
+    index('subscriptions_family_order_family_idx')
+      .on(sql`(${t.metadata} ->> 'familyId')`)
+      .where(sql`(${t.metadata} ->> 'billingAudienceSource') = 'family-order-v1'`),
   ],
 )
 
@@ -349,6 +390,8 @@ export const idempotencyKeys = paymentsSchema.table(
     // por outra) não sobrescreve/apaga a reserva viva do novo dono. Nulo apenas em
     // linhas anteriores à migração que adicionou a coluna.
     reservationId: text('reservation_id'),
+    /** NULL is legacy/unclassified, never evidence that execution did not start. */
+    executionPhase: text('execution_phase').$type<'unstarted' | 'started'>(),
     state: idempotencyStateEnum('state').notNull(),
     responseStatus: integer('response_status'),
     responseBody: jsonb('response_body'),
@@ -358,6 +401,10 @@ export const idempotencyKeys = paymentsSchema.table(
   (t) => [
     primaryKey({ columns: [t.consumerId, t.key] }),
     index('idempotency_expires_idx').on(t.expiresAt),
+    check(
+      'idempotency_execution_phase_check',
+      sql`${t.executionPhase} is null or ${t.executionPhase} in ('unstarted', 'started')`,
+    ),
   ],
 )
 
@@ -739,7 +786,7 @@ export const subscriptionCancellationAudit = paymentsSchema.table(
     index('subscription_cancellation_audit_case_idx').on(t.recoveryCaseId),
     check(
       'subscription_cancellation_audit_origin_check',
-      sql`${t.origin} in ('CUSTOMER','ADMIN','CONSUMER','NONPAYMENT','EXTERNAL','SCHEDULE_COMPLETED')`,
+      sql`${t.origin} in ('CUSTOMER','ADMIN','CONSUMER','NONPAYMENT','EXTERNAL','SCHEDULE_COMPLETED','PLAN_CHANGE')`,
     ),
     check(
       'subscription_cancellation_audit_actor_check',
@@ -863,7 +910,283 @@ export const subscriptionRecoveryAdmissions = paymentsSchema.table(
   ],
 )
 
+/**
+ * P1-05: aplicação mínima de crédito. O razão é append-only por conta do pagador; o saldo
+ * disponível = emitido − aplicado − reservado. Emitir crédito (troca de plano, estorno em
+ * crédito) é da P1-06/P1-07; aqui só reservar, aplicar e liberar, sem cobrança externa.
+ */
+export const creditLedgerEntries = paymentsSchema.table(
+  'credit_ledger_entries',
+  {
+    id: uuid('id').primaryKey(),
+    consumerId: text('consumer_id').notNull(),
+    accountId: uuid('account_id').notNull(),
+    kind: text('kind').$type<'issued' | 'applied' | 'reversed'>().notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    applicationId: uuid('application_id'),
+    reference: text('reference').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('credit_ledger_kind_check', sql`${t.kind} in ('issued', 'applied', 'reversed')`),
+    check('credit_ledger_amount_check', sql`${t.amountCents} > 0`),
+    check(
+      'credit_ledger_application_check',
+      sql`(${t.kind} = 'issued') = (${t.applicationId} is null)`,
+    ),
+    // A ficha da família lê o razão pela conta, sem o consumidor (melhoria do admin).
+    index('credit_ledger_account_created_idx').on(t.accountId, t.createdAt),
+    uniqueIndex('credit_ledger_issue_reference_uq')
+      .on(t.consumerId, t.accountId, t.reference)
+      .where(sql`${t.kind} = 'issued'`),
+    uniqueIndex('credit_ledger_application_kind_uq')
+      .on(t.applicationId, t.kind)
+      .where(sql`${t.applicationId} is not null`),
+    index('credit_ledger_account_idx').on(t.consumerId, t.accountId),
+  ],
+)
+
+export const creditApplications = paymentsSchema.table(
+  'credit_applications',
+  {
+    id: uuid('id').primaryKey(),
+    consumerId: text('consumer_id').notNull(),
+    accountId: uuid('account_id').notNull(),
+    orderId: uuid('order_id').notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    state: text('state')
+      .$type<'reserved' | 'applied' | 'released' | 'reversed' | 'refused'>()
+      .notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'credit_applications_state_check',
+      sql`${t.state} in ('reserved', 'applied', 'released', 'reversed', 'refused')`,
+    ),
+    check('credit_applications_amount_check', sql`${t.amountCents} > 0`),
+    uniqueIndex('credit_applications_operation_uq').on(t.consumerId, t.operationId),
+    index('credit_applications_account_idx').on(t.consumerId, t.accountId, t.state),
+    index('credit_applications_account_created_idx').on(t.accountId, t.createdAt),
+  ],
+)
+
+/**
+ * Contas de teste (melhoria do admin, Lote 12): ficam fora de toda leitura de negócio (receita,
+ * coorte, saídas, conversões). Marcadas pela administração; desmarcar guarda quem e quando.
+ */
+export const metricsExclusions = paymentsSchema.table(
+  'metrics_exclusions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    accountUserId: uuid('account_user_id'),
+    email: text('email'),
+    reason: text('reason').notNull(),
+    markedByUserId: uuid('marked_by_user_id').notNull(),
+    markedByName: text('marked_by_name').notNull(),
+    markedAt: timestamp('marked_at', { withTimezone: true }).notNull().defaultNow(),
+    removedByUserId: uuid('removed_by_user_id'),
+    removedAt: timestamp('removed_at', { withTimezone: true }),
+  },
+  (t) => [
+    check(
+      'metrics_exclusions_target_check',
+      sql`(${t.accountUserId} is not null or ${t.email} is not null) and (${t.email} is null or ${t.email} = lower(${t.email}))`,
+    ),
+    check('metrics_exclusions_reason_check', sql`char_length(${t.reason}) between 3 and 200`),
+    check(
+      'metrics_exclusions_removed_check',
+      sql`(${t.removedAt} is null) = (${t.removedByUserId} is null)`,
+    ),
+    uniqueIndex('metrics_exclusions_active_account_uq')
+      .on(t.accountUserId)
+      .where(sql`${t.removedAt} is null and ${t.accountUserId} is not null`),
+    uniqueIndex('metrics_exclusions_active_email_uq')
+      .on(t.email)
+      .where(sql`${t.removedAt} is null and ${t.email} is not null`),
+  ],
+)
+
+/**
+ * O motivo que a família escolhe ao cancelar pela conta (Lote 12). Fica fora do registro do
+ * cancelamento, que tem regras próprias; a origem continua na auditoria do cancelamento.
+ */
+export const subscriptionExitReasons = paymentsSchema.table(
+  'subscription_exit_reasons',
+  {
+    subscriptionId: uuid('subscription_id')
+      .primaryKey()
+      .references(() => subscriptions.id, { onDelete: 'cascade' }),
+    reason: text('reason').notNull(),
+    actorId: text('actor_id').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check(
+      'subscription_exit_reasons_reason_check',
+      sql`${t.reason} in ('preco','pouco_uso','perdeu_interesse','sem_tempo','problema_tecnico','outro')`,
+    ),
+  ],
+)
+
+/**
+ * Lembrete da pausa mensal da família (proposta Família): um por assinatura pausada. O worker
+ * envia no `remind_at` se a assinatura terminou e a família não voltou. Sem dado pessoal: o
+ * contato é lido da assinatura no envio.
+ */
+export const subscriptionPauseReminders = paymentsSchema.table(
+  'subscription_pause_reminders',
+  {
+    subscriptionId: uuid('subscription_id')
+      .primaryKey()
+      .references(() => subscriptions.id, { onDelete: 'cascade' }),
+    consumerId: text('consumer_id').notNull(),
+    actorId: text('actor_id').notNull(),
+    days: integer('days').notNull(),
+    pausedFrom: timestamp('paused_from', { withTimezone: true }).notNull(),
+    remindAt: timestamp('remind_at', { withTimezone: true }).notNull(),
+    state: text('state').notNull().default('PENDING'),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    leaseToken: uuid('lease_token'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    messageId: text('message_id'),
+    skipReason: text('skip_reason'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+  },
+  (t) => [
+    check('subscription_pause_reminders_days_check', sql`${t.days} in (30, 60)`),
+    check(
+      'subscription_pause_reminders_state_check',
+      sql`${t.state} in ('PENDING','SENT','SKIPPED','FAILED')`,
+    ),
+    check(
+      'subscription_pause_reminders_skip_check',
+      sql`${t.skipReason} is null or ${t.skipReason} in ('RETURNED','NOT_ENDED','NOT_FOUND','NO_CONTACT')`,
+    ),
+    check('subscription_pause_reminders_dates_check', sql`${t.pausedFrom} < ${t.remindAt}`),
+    check('subscription_pause_reminders_attempts_check', sql`${t.attempts} >= 0`),
+    check(
+      'subscription_pause_reminders_resolution_check',
+      sql`(${t.state} = 'PENDING') = (${t.resolvedAt} is null) and (${t.state} = 'SENT') = (${t.messageId} is not null) and (${t.state} = 'SKIPPED') = (${t.skipReason} is not null)`,
+    ),
+    index('subscription_pause_reminders_due_idx')
+      .on(t.nextAttemptAt)
+      .where(sql`${t.state} = 'PENDING'`),
+  ],
+)
+
+/**
+ * A primeira ação aceita na assinatura do pacote da família (Mesa da família, lote 6): pausar ou
+ * cancelar a renovação, por qualquer adulto atual. Uma linha por assinatura (a chave primária é a
+ * trava): dois adultos ao mesmo tempo, ou pausa e cancelamento juntos, aplicam UMA ação; a outra
+ * recebe 409 `FAMILY_SUBSCRIPTION_ACTION_TAKEN`. Repetir a mesma ação segue idempotente. O ator é
+ * a conta real que pediu (os avisos aos adultos dizem quem foi).
+ */
+export const familySubscriptionActions = paymentsSchema.table(
+  'family_subscription_actions',
+  {
+    subscriptionId: uuid('subscription_id')
+      .primaryKey()
+      .references(() => subscriptions.id, { onDelete: 'cascade' }),
+    familyId: uuid('family_id').notNull(),
+    action: text('action').$type<'pause' | 'cancel'>().notNull(),
+    actorAccountId: uuid('actor_account_id').notNull(),
+    requestedAt: timestamp('requested_at', { withTimezone: true }).notNull(),
+    /** Os dias do lembrete da pausa pedidos (o aviso diz quando ele chega). */
+    reminderDays: integer('reminder_days'),
+    /** Quando os avisos aos adultos foram gravados (`family_subscription_notices`). */
+    noticesEnqueuedAt: timestamp('notices_enqueued_at', { withTimezone: true }),
+  },
+  (t) => [
+    check('family_subscription_actions_action_check', sql`${t.action} in ('pause','cancel')`),
+    check(
+      'family_subscription_actions_reminder_check',
+      sql`${t.reminderDays} is null or (${t.action} = 'pause' and ${t.reminderDays} in (30, 60))`,
+    ),
+    // A varredura dos avisos que faltam (ações aceitas sem aviso gravado).
+    index('family_subscription_actions_unnotified_idx')
+      .on(t.requestedAt)
+      .where(sql`${t.noticesEnqueuedAt} is null`),
+  ],
+)
+
+/**
+ * O aviso de pausa ou cancelamento da renovação a CADA adulto atual da família (Mesa da família,
+ * lote 6, revisão): um registro por destinatário, com tentativas, próximo horário e posse curta
+ * do trabalhador. Nenhum e-mail ou nome guardado: o trabalhador lê os contatos no Auth na hora.
+ */
+export const familySubscriptionNotices = paymentsSchema.table(
+  'family_subscription_notices',
+  {
+    subscriptionId: uuid('subscription_id')
+      .notNull()
+      .references(() => subscriptions.id, { onDelete: 'cascade' }),
+    accountId: uuid('account_id').notNull(),
+    familyId: uuid('family_id').notNull(),
+    action: text('action').$type<'pause' | 'cancel'>().notNull(),
+    actorAccountId: uuid('actor_account_id').notNull(),
+    reminderDays: integer('reminder_days'),
+    state: text('state')
+      .$type<'PENDING' | 'SENT' | 'SKIPPED' | 'FAILED'>()
+      .notNull()
+      .default('PENDING'),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    leaseToken: uuid('lease_token'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    messageId: text('message_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subscriptionId, t.accountId] }),
+    check('family_subscription_notices_action_check', sql`${t.action} in ('pause','cancel')`),
+    check(
+      'family_subscription_notices_state_check',
+      sql`${t.state} in ('PENDING','SENT','SKIPPED','FAILED')`,
+    ),
+    check('family_subscription_notices_attempts_check', sql`${t.attempts} >= 0`),
+    check(
+      'family_subscription_notices_reminder_check',
+      sql`${t.reminderDays} is null or (${t.action} = 'pause' and ${t.reminderDays} in (30, 60))`,
+    ),
+    check(
+      'family_subscription_notices_resolution_check',
+      sql`(${t.state} = 'PENDING') = (${t.resolvedAt} is null) and (${t.state} <> 'SENT' or ${t.messageId} is not null)`,
+    ),
+    index('family_subscription_notices_due_idx')
+      .on(t.nextAttemptAt)
+      .where(sql`${t.state} = 'PENDING'`),
+  ],
+)
+
+/** Projeção imutável de localização. Estado e recibos vivem só no agregado de pagamento. */
+export const courseCreditKeys = paymentsSchema.table(
+  'course_credit_keys',
+  {
+    claimId: uuid('claim_id').primaryKey(),
+    consumerId: text('consumer_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    sourcePaymentId: uuid('source_payment_id')
+      .notNull()
+      .references(() => payments.id, { onDelete: 'restrict' }),
+  },
+  (t) => [
+    uniqueIndex('course_credit_keys_operation_uq').on(t.consumerId, t.operationId),
+    index('course_credit_keys_source_idx').on(t.sourcePaymentId),
+  ],
+)
+
 export const schema = {
+  courseCreditKeys,
+  creditLedgerEntries,
+  creditApplications,
   consumers,
   payments,
   subscriptions,
@@ -882,4 +1205,8 @@ export const schema = {
   outbox,
   webhookEvents,
   webhookDeliveries,
+  metricsExclusions,
+  subscriptionExitReasons,
+  subscriptionPauseReminders,
+  familySubscriptionActions,
 }

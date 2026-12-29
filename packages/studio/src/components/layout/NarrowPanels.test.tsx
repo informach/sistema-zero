@@ -3,8 +3,10 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import type { JSX } from 'react'
 import type { IDEMode } from '#core'
 import { createEmptyProject } from '#core'
+import { resetStudioSpeechForTests, setStudioZappyVoice } from '../../core/deviceSpeech'
 import { useProjectStore } from '../../state/projectStore'
 import { useUIStore } from '../../state/uiStore'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 
 // bun:test NÃO isola module mocks por arquivo — captura os exports reais ANTES
 // de mockar e restaura no afterAll (ver BottomPanel.test.tsx).
@@ -196,5 +198,30 @@ describe('NarrowPanels', () => {
     expect(view.getByRole('tab', { name: 'Código' }).getAttribute('aria-selected')).toBe('true')
     view.rerender(<NarrowPanels editorPanes={oneEditor} preview={preview} previewRequest={2} />)
     expect(view.getByRole('tab', { name: 'Jogo' }).getAttribute('aria-selected')).toBe('true')
+  })
+
+  it('na Faísca e no Explorador cada parte tem desenho e palavra, com o Ouvir na mesma linha', () => {
+    setProject('blocks')
+    setStudioZappyVoice({ ready: () => null, resolve: async () => null })
+    const abas = (faixa: 'faisca' | 'explorador' | 'construtor') => (
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, [faixa]: true }}>
+        <NarrowPanels
+          editorPanes={[{ id: 'blocks', label: 'Blocos', content: <div>blocos</div> }]}
+          preview={<div>jogo</div>}
+        />
+      </StudioConfigProvider>
+    )
+    const view = render(abas('faisca'))
+    for (const faixa of ['faisca', 'explorador'] as const) {
+      view.rerender(abas(faixa))
+      for (const nome of ['Blocos', 'Jogo'])
+        expect(view.getByRole('tab', { name: nome }).querySelector('svg') !== null).toBe(true)
+      expect(view.queryByRole('button', { name: 'Ouvir onde fica cada parte' }) !== null).toBe(true)
+    }
+    fireEvent.click(view.getByRole('tab', { name: 'Jogo' }))
+    expect(view.getByRole('tab', { name: 'Jogo' }).getAttribute('aria-selected')).toBe('true')
+    view.rerender(abas('construtor'))
+    expect(view.queryByRole('button', { name: 'Ouvir onde fica cada parte' }) === null).toBe(true)
+    resetStudioSpeechForTests()
   })
 })

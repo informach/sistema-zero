@@ -5,7 +5,7 @@ import type {
   ChannelFields,
   SpaceFields,
 } from '../../src/domain/ports/community-admin-repository.port'
-import { buildApp, jsonRequest, studentHeaders } from '../helpers'
+import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
 
 const PUBLIC: AccessConfig = { visibility: 'public', courses: [], roles: [] }
 
@@ -108,13 +108,24 @@ describe('reações', () => {
   test('kids: emoji fora da allowlist → 400; allowlist ok', async () => {
     const ctx = buildApp()
     const { channelId } = await seed(ctx, 'kids')
-    // staff cria o tópico (kids comum cairia em pending, mas reagir independe disso)
-    const threadId = await createThread(ctx, channelId, randomUUID())
+    const created = await ctx.app.handle(
+      jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
+        headers: adminHeaders(),
+        body: { title: 'Curadoria', body: 'Texto', targetAgeBand: 'inventor' },
+      }),
+    )
+    expect(created.status).toBe(201)
+    const threadId = ((await created.json()) as { id: string }).id
     const kid = randomUUID()
+    ctx.members.personalBands.set(kid, 'inventor')
+    const headers = studentHeaders(kid, {
+      'x-auth-kids-context': 'student',
+      'x-auth-account-id': randomUUID(),
+    })
 
     const bad = await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${threadId}/reactions`, {
-        headers: studentHeaders(kid),
+        headers,
         body: { emoji: '🤬' },
       }),
     )
@@ -122,7 +133,7 @@ describe('reações', () => {
 
     const ok = await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${threadId}/reactions`, {
-        headers: studentHeaders(kid),
+        headers,
         body: { emoji: '👍' },
       }),
     )
@@ -146,10 +157,7 @@ describe('reações', () => {
 describe('estado de leitura (novidades)', () => {
   test('hasUnread alterna com /seen e nova atividade', async () => {
     let ms = Date.parse('2026-06-01T00:00:00.000Z')
-    const clock = () => {
-      ms += 1000
-      return new Date(ms)
-    }
+    const clock = () => new Date(ms)
     const ctx = buildApp({ clock })
     const { spaceSlug, channelId } = await seed(ctx)
     const user = randomUUID()
@@ -162,6 +170,7 @@ describe('estado de leitura (novidades)', () => {
     ).json()) as { items: Array<{ id: string; hasUnread: boolean }> }
     expect(before.items[0]?.hasUnread).toBe(true)
 
+    ms += 1000
     await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channelId}/seen`, { headers: studentHeaders(user) }),
     ) // visto t2 > t1
@@ -173,6 +182,7 @@ describe('estado de leitura (novidades)', () => {
     ).json()) as { items: Array<{ hasUnread: boolean }> }
     expect(afterSeen.items[0]?.hasUnread).toBe(false)
 
+    ms += 1000
     await createThread(ctx, channelId, user) // atividade t3 > t2
     const afterNew = (await (
       await ctx.app.handle(

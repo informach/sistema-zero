@@ -1,3 +1,4 @@
+import { Gamepad2 } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { EditorSkeleton } from '../../components/layout/LoadingViews'
 import { ProCodeEditor } from './ProCodeEditor'
@@ -15,7 +16,14 @@ export function ProCodeMode() {
       <ProWorkspace
         Editor={ProCodeEditor}
         preview={
-          <Suspense fallback={<EditorSkeleton message="Carregando pré-visualização…" />}>
+          <Suspense
+            fallback={
+              <EditorSkeleton
+                message="Carregando pré-visualização…"
+                kids={{ titulo: 'Abrindo o jogo', icone: Gamepad2 }}
+              />
+            }
+          >
             <ProPreview />
           </Suspense>
         }

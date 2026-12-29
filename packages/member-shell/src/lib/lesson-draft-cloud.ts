@@ -12,6 +12,11 @@
  * conta, porque é ao sair delas que o servidor compara o envio com o rascunho guardado. Nas outras,
  * a subida é tentativa (como sempre foi): a nuvem do rascunho nunca prende a criança.
  */
+import {
+  MOLDA_SCENE_FORMAT_VERSION,
+  moldaDeclaredFormatVersion,
+  moldaWriteFormatFloor,
+} from '@sistemazero/core/creations/molda-format'
 
 /** O que a pílula do bloco mostra. */
 export type LessonDraftStatus = 'idle' | 'saving' | 'saved' | 'offline' | 'error' | 'unsupported'
@@ -25,13 +30,57 @@ export interface LessonDraftState {
    * formato daqui). Tentar de novo não resolve: a pílula oferece atualizar a página.
    */
   outdated?: boolean
+  /**
+   * Virada, lote V6: a fonte das criações está em pausa para a virada. O trabalho espera neste
+   * aparelho e sobe sozinho depois; a pílula diz isso com calma (`rascunho.migrando`).
+   */
+  migrating?: boolean
 }
 
 /**
- * O documento do bloco de Molda é sempre o da geração 2 (`sceneToJson`, `formatVersion: 2`): é o
- * que esta página escreve e o mais novo que ela lê. Literal aqui para a fila não importar o Molda.
+ * A geração base do documento do bloco de Molda (`sceneToJson` sem nada das faixas escreve
+ * `formatVersion: 2`). É o piso do que a página declara; o que ela declara de fato é
+ * `lessonMoldaDeclaredFormatVersion`.
  */
-export const LESSON_MOLDA_FORMAT_VERSION = 2
+export const LESSON_MOLDA_FORMAT_VERSION = MOLDA_SCENE_FORMAT_VERSION
+
+/**
+ * O mais novo que esta página LÊ no rascunho do Molda da aula: 3 = versões nomeadas (Construtor),
+ * 4 = trabalho do Inventor, 5 = trabalho do Arquiteto (17/12/2026), 6 = trabalho do Visionário
+ * (18/12/2026). É CÓPIA de
+ * `MOLDA_MAX_READ_VERSION` (`@sistemazero/molda/assets`), literal para a fila dos rascunhos (que
+ * também serve o Estúdio e o Pinta) não carregar o Molda; `tests/lesson-molda-draft-version.test.ts`
+ * reprova quando os dois divergem. Antes era 2 nos dois sentidos, e um modelo do Construtor ou do
+ * Inventor feito na aula não baixava de volta.
+ */
+export const LESSON_MOLDA_MAX_READ_VERSION = 6
+
+/**
+ * A geração que o gravador de agora PODE escrever, pelos interruptores do rollout. Desde 18/12/2026
+ * é o piso comum do Molda (`moldaWriteFormatFloor`, `@sistemazero/core/creations/molda-format`),
+ * o mesmo da criação livre (`lib/molda-cloud-persistence.ts`); o nome antigo fica para a aula.
+ */
+export function lessonMoldaWriteFormatVersion(): number {
+  return moldaWriteFormatFloor()
+}
+
+/**
+ * A versão que a subida do rascunho do Molda declara à conta: a do JSON (`formatVersion` que o
+ * `sceneToJson` escreveu), nunca abaixo do passo publicado (`moldaDeclaredFormatVersion`).
+ *
+ * ⚠️ Por que o piso do passo: a conta nunca rebaixa a versão de um item e recusa quem declara menos
+ * do que ele já tem (`CREATION_CLIENT_OUTDATED`). O `sceneToJson` escreve conforme o CONTEÚDO (sem
+ * versões nomeadas volta a 2), então declarar só a do JSON faria a criança que apagou a última
+ * versão ser recusada para sempre pela própria página (a regra de `core/creations/pinta-format.ts`).
+ * Documento fora do que esta página lê (acima do teto ou torto) declara o passo: o leitor da
+ * página o recusa antes de chegar aqui.
+ */
+export function lessonMoldaDeclaredFormatVersion(wire: unknown): number {
+  return moldaDeclaredFormatVersion(
+    (wire as { formatVersion?: unknown } | null)?.formatVersion,
+    LESSON_MOLDA_MAX_READ_VERSION,
+  )
+}
 
 /** O código da falha que só uma página nova resolve (o mesmo do servidor para o cliente antigo). */
 export const LESSON_DRAFT_OUTDATED = 'CREATION_CLIENT_OUTDATED'
@@ -62,6 +111,11 @@ export interface LessonDraftRemote {
   syncedAt: number
   /** Impressão digital do conteúdo guardado. */
   fingerprint: string | null
+  /**
+   * D3: o nome que o índice guardou (o do desenho ou do projeto), quando a nuvem diz. A galeria da
+   * aula da escola mostra com ele os trabalhos desta aula.
+   */
+  name?: string
   /** Relógio do servidor (ms) na hora da resposta: corrige o relógio deste aparelho. */
   serverNow: number
   /**
@@ -141,7 +195,7 @@ export interface LessonDraftEditor {
 }
 
 /** As ferramentas com rascunho de aula na conta (uma fila por ferramenta). */
-export type LessonDraftTool = 'studio' | 'pinta' | 'molda'
+export type LessonDraftTool = 'studio' | 'pinta' | 'molda' | 'pensa'
 
 export interface LessonDraftCoordinator {
   registerEditor(
@@ -155,11 +209,14 @@ export interface LessonDraftCoordinator {
    * concluir). `confirm` = os blocos das partes com "envio em dia" que esta ação fecha: eles
    * precisam chegar à conta (ou bater com o envio); os demais sobem em tentativa, com teto.
    * Duas ações na mesma fase entram em fila, nunca se atropelam.
+   *
+   * `background` (24/12/2026) = trocar de parte sem nada a confirmar: a ação sai na hora, os
+   * editores seguem editáveis e o rascunho sobe em tentativa ao lado dela. Não vale com `confirm`.
    */
   withSavedDrafts<T>(
     lessonId: string,
     action: () => Promise<T>,
-    options?: { confirm?: readonly string[]; timeoutMs?: number },
+    options?: { confirm?: readonly string[]; timeoutMs?: number; background?: boolean },
   ): Promise<T>
   isSaving(lessonId: string): boolean
   subscribeSaving(listener: () => void): () => void
@@ -173,13 +230,24 @@ export interface LessonDraftCloud extends LessonDraftCoordinator {
    * sem ele deixa o bloco de Molda só com o rascunho deste aparelho.
    */
   molda?: LessonDraftChannel
+  /** Quadro manual da aula; disponível apenas no armazenamento canônico. */
+  pensa?: LessonDraftChannel
   /** Melhor esforço para saída da página; não confirma que é seguro avançar/concluir. */
   flushAll(timeoutMs?: number): Promise<void>
 }
 
+/**
+ * O perfil desta aba mudou: a nuvem de sempre ouve `VIEWER_MISMATCH`; a de casa do perfil assumido
+ * da escola (revisão do C3b), `VIEWER_CHANGED`, o código das rotas irmãs da entrega.
+ */
+function isViewerChange(code: string | undefined) {
+  return code === 'VIEWER_MISMATCH' || code === 'VIEWER_CHANGED'
+}
+
 export class LessonDraftSaveError extends Error {
   /**
-   * `VIEWER_CHANGED` = o perfil desta aba mudou (a subida ouviu `VIEWER_MISMATCH`).
+   * `VIEWER_CHANGED` = o perfil desta aba mudou (a subida ouviu `VIEWER_MISMATCH`, ou
+   * `VIEWER_CHANGED` do BFF de casa do perfil assumido da escola).
    * `PAGE_OUTDATED` = a versão da conta é de um editor mais novo: só a página atualizada guarda.
    */
   readonly code: 'LESSON_DRAFT_NOT_SAVED' | 'VIEWER_CHANGED' | 'PAGE_OUTDATED'
@@ -190,7 +258,7 @@ export class LessonDraftSaveError extends Error {
 
   constructor(cause?: unknown) {
     const code = (cause as { code?: string } | null)?.code
-    const viewerChanged = code === 'VIEWER_MISMATCH'
+    const viewerChanged = isViewerChange(code)
     const outdated = code === LESSON_DRAFT_OUTDATED
     super(
       viewerChanged
@@ -251,7 +319,7 @@ function comPrazo<T>(promise: Promise<T>, ms: number): Promise<T> {
 
 /** A fila só conhece o disco. Antes de avançar, ela precisa receber também a edição na tela. */
 export function createLessonDraftCoordinator(
-  channels: Pick<LessonDraftCloud, 'studio' | 'pinta' | 'molda'>,
+  channels: Pick<LessonDraftCloud, 'studio' | 'pinta' | 'molda' | 'pensa'>,
 ): LessonDraftCoordinator {
   const editors = new Set<{
     lessonId: string
@@ -295,7 +363,7 @@ export function createLessonDraftCoordinator(
           if (!channel) throw new Error('Sem rascunho na conta para esta ferramenta')
           await channel.confirm(entry.blockId, timeoutMs)
         } catch (cause) {
-          if ((cause as { code?: string } | null)?.code === 'VIEWER_MISMATCH')
+          if (isViewerChange((cause as { code?: string } | null)?.code))
             throw new LessonDraftSaveError(cause)
           // A conta não confirmou. Se o que está aqui é o que foi enviado, a conferência do
           // servidor não muda com a fila: segue. Senão, a criança tenta de novo ou reenvia.
@@ -326,6 +394,10 @@ export function createLessonDraftCoordinator(
     withSavedDrafts(lessonId, action, options) {
       const confirm = new Set(options?.confirm ?? [])
       const timeoutMs = options?.timeoutMs ?? PRAZO_MS
+      if (options?.background && confirm.size === 0) {
+        void prepare(lessonId, confirm, timeoutMs).catch(() => {})
+        return action()
+      }
       // A edição para já no clique, inclusive quando esta ação espera a anterior.
       busy(lessonId, 1)
       const run = async () => {

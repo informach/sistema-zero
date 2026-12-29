@@ -1,0 +1,1413 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1660,
+      "y": 183,
+      "escala": 1.08,
+      "de": "o dedé dobrou"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-espelho-borboleta",
+      "id": "lembranca",
+      "x": 540,
+      "y": 225,
+      "escala": 1,
+      "de": "cada pontinha",
+      "ate": "hoje essa linha"
+    },
+    {
+      "arte": "clube-detetive-espelho-rosa",
+      "id": "eixo",
+      "x": 952,
+      "y": 211,
+      "escala": 1,
+      "de": "mesma distância",
+      "ate": "hoje essa linha"
+    },
+    {
+      "arte": "clube-detetive-espelho-ponta",
+      "id": "alto-0",
+      "x": 648,
+      "y": 115,
+      "escala": 1,
+      "de": "mesma distância",
+      "ate": "hoje essa linha"
+    },
+    {
+      "arte": "clube-detetive-espelho-ponta",
+      "id": "alto-1",
+      "x": 1173,
+      "y": 115,
+      "escala": 1,
+      "de": "mesma distância",
+      "ate": "hoje essa linha"
+    },
+    {
+      "arte": "clube-detetive-espelho-base",
+      "id": "base",
+      "x": 596,
+      "y": 276,
+      "escala": 1,
+      "de": "hoje essa linha",
+      "ate": {
+        "fala": "vamos olhar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-espelho-base",
+      "id": "metade",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": "hoje essa linha",
+      "ate": "dobrou a folha"
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-0",
+      "id": "dobrar-0",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.087,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-1",
+      "id": "dobrar-1",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.087,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.174,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-2",
+      "id": "dobrar-2",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.174,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.261,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-3",
+      "id": "dobrar-3",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.261,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.348,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-4",
+      "id": "dobrar-4",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.348,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.43499999999999994,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-5",
+      "id": "dobrar-5",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.43499999999999994,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.522,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-7",
+      "id": "dobrar-7",
+      "x": 862.83,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.609,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.696,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-8",
+      "id": "dobrar-8",
+      "x": 776.0,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.696,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.7829999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-9",
+      "id": "dobrar-9",
+      "x": 701.44,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.7829999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.8699999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-10",
+      "id": "dobrar-10",
+      "x": 644.24,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.8699999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 0.957,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-11",
+      "id": "dobrar-11",
+      "x": 608.28,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 0.957,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dobrou a folha",
+        "offset": 1.044,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobrar-12",
+      "id": "dobrar-12",
+      "x": 596.0,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "dobrou a folha",
+        "offset": 1.044,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vamos olhar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobra",
+      "id": "dobra",
+      "x": 954,
+      "y": 271,
+      "escala": 1,
+      "de": "hoje essa linha",
+      "ate": {
+        "fala": "vamos olhar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-espelho-furo",
+      "id": "furo",
+      "x": 746,
+      "y": 426,
+      "escala": 1,
+      "de": "furo longe",
+      "ate": {
+        "fala": "vamos olhar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-espelho-camada",
+      "id": "camada-a",
+      "x": 648,
+      "y": 384,
+      "escala": 1,
+      "de": {
+        "fala": "vamos olhar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "abrindo o papel"
+    },
+    {
+      "arte": "clube-detetive-espelho-corte",
+      "id": "corte-0",
+      "x": 893,
+      "y": 397,
+      "escala": 1,
+      "de": "o furo passa",
+      "ate": "abrindo o papel"
+    },
+    {
+      "arte": "clube-detetive-espelho-camada",
+      "id": "camada-b",
+      "x": 648,
+      "y": 594,
+      "escala": 1,
+      "de": "duas camadas uma",
+      "ate": "abrindo o papel"
+    },
+    {
+      "arte": "clube-detetive-espelho-corte",
+      "id": "corte-1",
+      "x": 893,
+      "y": 607,
+      "escala": 1,
+      "de": "pelas duas camadas",
+      "ate": "abrindo o papel"
+    },
+    {
+      "arte": "clube-detetive-espelho-caminho",
+      "id": "caminho",
+      "x": 899,
+      "y": 312,
+      "escala": 1,
+      "de": "o furo passa",
+      "ate": "abrindo o papel",
+      "tracarS": 1.52
+    },
+    {
+      "arte": "clube-detetive-espelho-base",
+      "id": "aberta",
+      "x": 596,
+      "y": 276,
+      "escala": 1,
+      "de": "abrindo o papel",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-espelho-furo",
+      "id": "esquerdo",
+      "x": 746,
+      "y": 426,
+      "escala": 1,
+      "de": "abrindo o papel",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-0",
+      "id": "abrir-0",
+      "x": 596.0,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.087,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-1",
+      "id": "abrir-1",
+      "x": 608.28,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.087,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.174,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-2",
+      "id": "abrir-2",
+      "x": 644.24,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.174,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.261,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-3",
+      "id": "abrir-3",
+      "x": 701.44,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.261,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.348,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-4",
+      "id": "abrir-4",
+      "x": 776.0,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.348,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.43499999999999994,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-5",
+      "id": "abrir-5",
+      "x": 862.83,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.43499999999999994,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.522,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-7",
+      "id": "abrir-7",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.609,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.696,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-8",
+      "id": "abrir-8",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.696,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.7829999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-9",
+      "id": "abrir-9",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.7829999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.8699999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-10",
+      "id": "abrir-10",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.8699999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 0.957,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-11",
+      "id": "abrir-11",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 0.957,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "abrindo o papel",
+        "offset": 1.044,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-abrir-12",
+      "id": "abrir-12",
+      "x": 956,
+      "y": 276,
+      "escala": 1,
+      "de": {
+        "fala": "abrindo o papel",
+        "offset": 1.044,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-dobra",
+      "id": "vinco",
+      "x": 954,
+      "y": 271,
+      "escala": 1,
+      "de": "abrindo o papel",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-espelho-fileira",
+      "id": "fileira",
+      "x": 595,
+      "y": 395,
+      "escala": 1,
+      "de": "estão na mesma",
+      "ate": "duas casas de um"
+    },
+    {
+      "arte": "clube-detetive-espelho-conta-0",
+      "id": "distancia-0",
+      "x": 850,
+      "y": 409,
+      "escala": 1,
+      "de": {
+        "fala": "duas casas",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a dobra funciona"
+    },
+    {
+      "arte": "clube-detetive-espelho-conta-1",
+      "id": "distancia-1",
+      "x": 730,
+      "y": 409,
+      "escala": 1,
+      "de": {
+        "fala": "duas casas",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a dobra funciona"
+    },
+    {
+      "arte": "clube-detetive-espelho-conta-0",
+      "id": "distancia-2",
+      "x": 970,
+      "y": 409,
+      "escala": 1,
+      "de": {
+        "fala": "duas casas",
+        "offset": 0.0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "a dobra funciona"
+    },
+    {
+      "arte": "clube-detetive-espelho-conta-1",
+      "id": "distancia-3",
+      "x": 1090,
+      "y": 409,
+      "escala": 1,
+      "de": {
+        "fala": "duas casas",
+        "offset": 0.45,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "a dobra funciona"
+    },
+    {
+      "arte": "clube-detetive-espelho-nome",
+      "id": "nome",
+      "x": 627.5,
+      "y": 139,
+      "escala": 1,
+      "de": "essa linha se chama",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-espelho-jogo",
+      "id": "jogo",
+      "x": 420,
+      "y": 248,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois veja"
+    },
+    {
+      "arte": "clube-detetive-espelho-centro",
+      "id": "centro",
+      "x": 954,
+      "y": 280,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois veja"
+    },
+    {
+      "arte": "clube-detetive-espelho-tinta",
+      "id": "molde-0",
+      "x": 760,
+      "y": 293,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-laranja",
+      "id": "resposta-0",
+      "x": 1060,
+      "y": 293,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 1.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-tinta",
+      "id": "molde-1",
+      "x": 860,
+      "y": 293,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-laranja",
+      "id": "resposta-1",
+      "x": 960,
+      "y": 293,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-tinta",
+      "id": "molde-2",
+      "x": 760,
+      "y": 393,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-laranja",
+      "id": "resposta-2",
+      "x": 1060,
+      "y": 393,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-tinta",
+      "id": "molde-3",
+      "x": 760,
+      "y": 493,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-laranja",
+      "id": "resposta-3",
+      "x": 1060,
+      "y": 493,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 2.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-tinta",
+      "id": "molde-4",
+      "x": 660,
+      "y": 593,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-laranja",
+      "id": "resposta-4",
+      "x": 1160,
+      "y": 593,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 4.02,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-tinta",
+      "id": "molde-5",
+      "x": 760,
+      "y": 593,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-laranja",
+      "id": "resposta-5",
+      "x": 1060,
+      "y": 593,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 3.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois veja",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-comece",
+      "id": "comece",
+      "x": 560,
+      "y": 293,
+      "escala": 1,
+      "de": "comece na fileira",
+      "ate": "a casa azul"
+    },
+    {
+      "arte": "clube-detetive-espelho-origem",
+      "id": "origem",
+      "x": 859,
+      "y": 292,
+      "escala": 1,
+      "de": "a casa azul",
+      "ate": "toque pra pintar"
+    },
+    {
+      "arte": "clube-detetive-espelho-parceira",
+      "id": "parceira",
+      "x": 959,
+      "y": 292,
+      "escala": 1,
+      "de": "uma parceira",
+      "ate": "toque pra pintar"
+    },
+    {
+      "arte": "clube-detetive-espelho-laranja",
+      "id": "exemplo",
+      "x": 960,
+      "y": 293,
+      "escala": 1,
+      "de": "pra pintar",
+      "ate": "se quiser apagar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pinte-0",
+      "x": 956,
+      "y": 349,
+      "escala": 1,
+      "de": "toque pra pintar",
+      "ate": "pintar toque",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pinte-1",
+      "x": 956,
+      "y": 349,
+      "escala": 1,
+      "de": "toque de novo",
+      "ate": "quiser apagar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "botao",
+      "x": 988,
+      "y": 758,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "depois veja",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-seta",
+      "id": "seta",
+      "x": 420,
+      "y": 159,
+      "escala": 1,
+      "de": "depois veja",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-espelho-pergunta",
+      "id": "pergunta",
+      "x": 753,
+      "y": 168,
+      "escala": 1,
+      "de": "apontando pra esquerda",
+      "ate": "pra onde a ponta"
+    },
+    {
+      "arte": "clube-detetive-espelho-jogo-dois",
+      "id": "jogo-dois",
+      "x": 420,
+      "y": 248,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "conte todos"
+    },
+    {
+      "arte": "clube-detetive-espelho-pontilhado",
+      "id": "pontilhado",
+      "x": 954,
+      "y": 280,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "conte todos"
+    },
+    {
+      "arte": "clube-detetive-espelho-furo",
+      "id": "original-0",
+      "x": 876,
+      "y": 309,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "conte todos"
+    },
+    {
+      "arte": "clube-detetive-espelho-outro",
+      "id": "furinho-0",
+      "x": 976,
+      "y": 309,
+      "escala": 1,
+      "de": {
+        "fala": "depois de conferir",
+        "offset": 0.09,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "conte todos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-furo",
+      "id": "original-1",
+      "x": 776,
+      "y": 509,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "conte todos"
+    },
+    {
+      "arte": "clube-detetive-espelho-outro",
+      "id": "furinho-1",
+      "x": 1076,
+      "y": 509,
+      "escala": 1,
+      "de": "do outro lado depois",
+      "ate": "conte todos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-baixo",
+      "id": "baixo",
+      "x": 660,
+      "y": 493,
+      "escala": 1,
+      "de": "olhando o ponto",
+      "ate": {
+        "fala": "conte da dobra",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-espelho-conta-0",
+      "id": "qual-0",
+      "x": 860,
+      "y": 493,
+      "escala": 1,
+      "de": {
+        "fala": "conte da dobra",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "do outro lado depois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-conta-1",
+      "id": "qual-1",
+      "x": 760,
+      "y": 493,
+      "escala": 1,
+      "de": {
+        "fala": "conte da dobra",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "do outro lado depois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-conta-0",
+      "id": "qual-2",
+      "x": 960,
+      "y": 493,
+      "escala": 1,
+      "de": {
+        "fala": "conte da dobra",
+        "offset": 2.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "do outro lado depois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-conta-1",
+      "id": "qual-3",
+      "x": 1060,
+      "y": 493,
+      "escala": 1,
+      "de": {
+        "fala": "conte da dobra",
+        "offset": 3.09,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "do outro lado depois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-baixo",
+      "x": 1058,
+      "y": 550,
+      "escala": 1,
+      "de": {
+        "fala": "do outro lado depois",
+        "offset": -0.12,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "do outro lado depois",
+        "offset": 0.54,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-alto",
+      "x": 958,
+      "y": 347,
+      "escala": 1,
+      "de": {
+        "fala": "depois de conferir",
+        "offset": -0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "depois de conferir",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 988,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "depois de conferir",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "conte todos",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-espelho-total",
+      "id": "total",
+      "x": 420,
+      "y": 235,
+      "escala": 1,
+      "de": "conte todos"
+    },
+    {
+      "arte": "clube-detetive-espelho-aro",
+      "id": "anel-0",
+      "x": 801,
+      "y": 268,
+      "escala": 1,
+      "de": "os escuros também"
+    },
+    {
+      "arte": "clube-detetive-espelho-aro",
+      "id": "anel-1",
+      "x": 701,
+      "y": 468,
+      "escala": 1,
+      "de": "os escuros também"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "cada pontinha",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "camada-a",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "vamos olhar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "abrindo o papel",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 960,
+      "centroY": 535,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "comece na fileira",
+      "ate": "depois veja",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "vou abrir",
+      "pose": "apresentar",
+      "segundos": 1.32,
+      "alvo": "base"
+    },
+    {
+      "ator": "helena",
+      "em": "vou abrir",
+      "pose": "escuta",
+      "segundos": 1.32
+    },
+    {
+      "ator": "helena",
+      "em": "quantos furos",
+      "pose": "escuta",
+      "segundos": 5.05,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quantos furos",
+      "pose": "pensar",
+      "segundos": 4.95,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "a dobra funciona",
+      "pose": "apresentar",
+      "segundos": 2.41,
+      "alvo": "vinco"
+    },
+    {
+      "ator": "helena",
+      "em": "pra onde a ponta",
+      "pose": "escuta",
+      "segundos": 1.89
+    },
+    {
+      "ator": "helena",
+      "em": "olhando o ponto",
+      "pose": "escuta",
+      "segundos": 6.18,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "olhando o ponto",
+      "pose": "pensar",
+      "segundos": 6.22,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Rever as duas pontas.",
+      "ilustracao": "lembranca"
+    },
+    {
+      "acao": "Dobrar a folha.",
+      "ilustracao": "dobrar-12"
+    },
+    {
+      "acao": "Prever quantos furos aparecerão.",
+      "ilustracao": "furo"
+    },
+    {
+      "acao": "Examinar as camadas.",
+      "ilustracao": "camada-b"
+    },
+    {
+      "acao": "Abrir e comparar.",
+      "ilustracao": "abrir-12"
+    },
+    {
+      "acao": "Nomear o eixo.",
+      "ilustracao": "nome"
+    },
+    {
+      "acao": "Localizar a casa vizinha.",
+      "ilustracao": "jogo"
+    },
+    {
+      "acao": "Pintar e apagar.",
+      "ilustracao": "exemplo"
+    },
+    {
+      "acao": "Conferir.",
+      "ilustracao": "botao"
+    },
+    {
+      "acao": "Prever a direção da seta.",
+      "ilustracao": "seta"
+    },
+    {
+      "acao": "Localizar os dois pontos.",
+      "ilustracao": "jogo-dois"
+    },
+    {
+      "acao": "Repetir a contagem da dobra.",
+      "ilustracao": "baixo"
+    },
+    {
+      "acao": "Incluir os furos escuros.",
+      "ilustracao": "total"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Vou abrir para ver!",
+      "tomada": "fala-dede-exp-mat-27",
+      "retiming": [[0, 0], [0.71, 0.71], [0.89, 0.94], [1.26, 1.09], [1.33, 1.29], [1.6, 1.6]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "furo longe",
+        "efeito": "madeira",
+        "volume": 0.16
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "9affb62ce60ddcab4d6427b49c28c9dec9e2df61098cf65493deba44a816e14f",
+    "tempos": [
+      [13.73, 13.73],
+      [13.95, 14],
+      [15.06, 15.22],
+      [15.97, 15.65],
+      [16.05, 16.02],
+      [16.44, 16.44],
+      [18.01, 18.18],
+      [18.56, 18.58],
+      [18.92, 18.92]
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-02-juntar-retirar",
+  "title": "O que chegou e o que saiu",
+  "blocks": [
+    {
+      "key": "video-2-ideia",
+      "plannedVideo": "Título: Chegaram mais patinhos\n\nFala integral e direção visual no roteiro 02-juntar-retirar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-2-exemplo",
+      "plannedVideo": "Título: Saíram dois patinhos\n\nFala integral e direção visual no roteiro 02-juntar-retirar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quando chega alguém, a turma fica maior. Quando alguém sai, a turma fica menor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O carrinho trouxe duas pedras. Leve as duas para o lago.",
+                "hints": [
+                  "Primeiro leve as pedras do carrinho para o lago. Depois conte todas.",
+                  "Conte todas as pedras do lago, uma por uma.",
+                  "Depois, duas pedras voltam para o carrinho."
+                ],
+                "config": {
+                  "mechanic": "aula_chegou",
+                  "momento": 1,
+                  "velhas": 4,
+                  "novas": 2,
+                  "saem": 2,
+                  "pergunta": "Quantas pedras agora?",
+                  "cartas": [2, 4, 6]
+                },
+                "solution": {
+                  "mechanic": "aula_chegou",
+                  "resposta": 6,
+                  "whys": [
+                    {
+                      "value": 2,
+                      "text": "Duas é o que chegou. Conte todas!"
+                    },
+                    {
+                      "value": 4,
+                      "text": "Faltou juntar as que chegaram."
+                    }
+                  ],
+                  "proximo": "Seis! Agora duas vão embora. Leve duas pedras para o carrinho.",
+                  "explanation": "Chegaram duas: seis. Saíram duas: voltamos a quatro."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a gente conta todos, os que já estavam e os que chegaram.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Chegaram mais duas pedras. Leve as duas para o lago.",
+                "hints": [
+                  "Junte as que chegaram. Depois conte todas as pedras do lago.",
+                  "Conte todas, uma por uma: as cinco e as duas."
+                ],
+                "config": {
+                  "mechanic": "aula_chegou",
+                  "momento": 2,
+                  "velhas": 5,
+                  "novas": 2,
+                  "pergunta": "Quantas pedras ficam no lago?",
+                  "cartas": [2, 5, 7]
+                },
+                "solution": {
+                  "mechanic": "aula_chegou",
+                  "resposta": 7,
+                  "whys": [
+                    {
+                      "value": 2,
+                      "text": "Duas é o que chegou. Conte todas!"
+                    },
+                    {
+                      "value": 5,
+                      "text": "Faltou juntar as duas que chegaram."
+                    }
+                  ],
+                  "explanation": "Cinco e mais duas que chegaram: sete. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Chegaram mais patinhos",
+      "objective": "Mostrar o que chegou e o que saiu antes de contar quantos ficaram.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Saíram dois patinhos",
+      "objective": "Mostrar o que chegou e o que saiu antes de contar quantos ficaram.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar o que chegou e o que saiu antes de contar quantos ficaram.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

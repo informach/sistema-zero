@@ -1,0 +1,445 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 212,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1653,
+      "y": 190,
+      "escala": 1.07
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-avo",
+      "id": "avo",
+      "x": 526,
+      "y": 259,
+      "escala": 1.39,
+      "ate": "Uma escolha"
+    },
+    {
+      "arte": "clube-vila-metalivro",
+      "id": "metalivro",
+      "x": 1024,
+      "y": 387,
+      "escala": 1.69,
+      "ate": "Uma escolha",
+      "mover": [
+        {
+          "em": "Eu quero estudar",
+          "x": 1147,
+          "y": 243,
+          "duracao": 0.84,
+          "arco": 16
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-caminho-tesouro",
+      "id": "caminho-tesouro",
+      "x": 544,
+      "y": 278,
+      "escala": 1.39,
+      "de": "Uma escolha",
+      "ate": "A compra é feita"
+    },
+    {
+      "arte": "clube-vila-nome-titulo",
+      "id": "nome-titulo",
+      "x": 692,
+      "y": 646,
+      "escala": 1,
+      "de": "com um título público",
+      "ate": "A compra é feita"
+    },
+    {
+      "arte": "clube-vila-site-tesouro",
+      "id": "site-tesouro",
+      "x": 515,
+      "y": 209,
+      "escala": 1,
+      "de": "A compra é feita",
+      "ate": "Ele se chama"
+    },
+    {
+      "arte": "clube-vila-educa-caderno",
+      "id": "educa-caderno",
+      "x": 712,
+      "y": 191,
+      "escala": 1.36,
+      "de": "Ele se chama",
+      "ate": "A família guarda"
+    },
+    {
+      "arte": "clube-vila-educa-caderno",
+      "id": "titulo-educa",
+      "x": 978,
+      "y": 276,
+      "escala": 1.1,
+      "de": "A família guarda",
+      "ate": "Depois a partir"
+    },
+    {
+      "arte": "clube-vila-guardar-estudo",
+      "id": "guardar-estudo",
+      "x": 526,
+      "y": 210,
+      "escala": 1,
+      "de": "A família guarda",
+      "ate": "Depois a partir"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "reserva-0",
+      "x": 490,
+      "y": 445,
+      "escala": 0.82,
+      "de": {
+        "fala": "um pouco por vez",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois a partir",
+      "mover": [
+        {
+          "em": {
+            "fala": "durante muitos",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1024,
+          "y": 655,
+          "duracao": 0.56,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "reserva-1",
+      "x": 596,
+      "y": 445,
+      "escala": 0.82,
+      "de": {
+        "fala": "um pouco por vez",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois a partir",
+      "mover": [
+        {
+          "em": {
+            "fala": "durante muitos",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1107,
+          "y": 655,
+          "duracao": 0.56,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "reserva-2",
+      "x": 702,
+      "y": 445,
+      "escala": 0.82,
+      "de": {
+        "fala": "um pouco por vez",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois a partir",
+      "mover": [
+        {
+          "em": {
+            "fala": "durante muitos",
+            "offset": 0.48,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1190,
+          "y": 655,
+          "duracao": 0.56,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "reserva-3",
+      "x": 808,
+      "y": 445,
+      "escala": 0.82,
+      "de": {
+        "fala": "um pouco por vez",
+        "offset": 0.6900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois a partir",
+      "mover": [
+        {
+          "em": {
+            "fala": "durante muitos",
+            "offset": 0.72,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1273,
+          "y": 655,
+          "duracao": 0.56,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-nome-mesada",
+      "id": "nome-mesada",
+      "x": 745,
+      "y": 147,
+      "escala": 1,
+      "de": "Depois a partir",
+      "ate": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-ano-cheio",
+      "id": "ano-0",
+      "x": 448,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "o dinheiro volta",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-ano-cheio",
+      "id": "ano-1",
+      "x": 658,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "o dinheiro volta",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-ano-cheio",
+      "id": "ano-2",
+      "x": 868,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "o dinheiro volta",
+        "offset": 1.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-ano-cheio",
+      "id": "ano-3",
+      "x": 1078,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "o dinheiro volta",
+        "offset": 1.6500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-ano-cheio",
+      "id": "ano-4",
+      "x": 1288,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "o dinheiro volta",
+        "offset": 2.2,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-cinco-anos",
+      "id": "cinco-anos",
+      "x": 785,
+      "y": 684,
+      "escala": 1,
+      "de": "durante cinco anos",
+      "ate": "e acaba"
+    },
+    {
+      "arte": "clube-vila-fim-mesada",
+      "id": "fim-mesada",
+      "x": 795,
+      "y": 686,
+      "escala": 1,
+      "de": "e acaba",
+      "ate": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-educa-caderno",
+      "id": "ajuda-estudo",
+      "x": 557,
+      "y": 250,
+      "escala": 1,
+      "de": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 645,
+      "y": 626,
+      "escala": 1.4,
+      "de": "O Educa Mais ajuda"
+    },
+    {
+      "arte": "clube-vila-duvida-vaga",
+      "id": "duvida-vaga",
+      "x": 1003,
+      "y": 250,
+      "escala": 1,
+      "de": "mas não garante"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "educa-caderno",
+      "plano": "detalhe",
+      "zoom": 1.69,
+      "centroX": 961,
+      "centroY": 461,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ele se chama",
+      "ate": "A família guarda",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "Eu quero estudar",
+      "pose": "comemorar",
+      "segundos": 1.91
+    },
+    {
+      "ator": "helena",
+      "em": "Essa mesada dura",
+      "pose": "escuta",
+      "segundos": 4.6,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Essa mesada dura",
+      "pose": "pensar",
+      "segundos": 4.49,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Dura cinco anos",
+        "offset": 0.14,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mao-pare",
+      "segundos": 1.57
+    },
+    {
+      "ator": "helena",
+      "em": "São duas coisas",
+      "pose": "mostrar-dois",
+      "segundos": 1.47
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "conseguir a vaga",
+      "pose": "pensar",
+      "segundos": 1.1
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dedé retoma o livro dos dinossauros.",
+      "ilustracao": "metalivro"
+    },
+    {
+      "acao": "O programa na internet é como uma vitrine.",
+      "ilustracao": "site-tesouro"
+    },
+    {
+      "acao": "A família junta dinheiro aos poucos.",
+      "ilustracao": "reserva-0"
+    },
+    {
+      "acao": "Cada um dos cinco anos tem doze meses.",
+      "ilustracao": "ano-4"
+    },
+    {
+      "acao": "As parcelas acabam.",
+      "ilustracao": "fim-mesada"
+    },
+    {
+      "acao": "Ter ajuda para pagar não garante a vaga.",
+      "ilustracao": "duvida-vaga"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Eu quero estudar os dinossauros!",
+      "tomada": "fala-dede-exp-fin-15",
+      "retiming": [
+        [0, 0.04],
+        [0.14, 0.16],
+        [0.42, 0.46],
+        [0.86, 0.92],
+        [0.94, 1.07],
+        [1.98, 2.03],
+        [2.24, 2.24]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

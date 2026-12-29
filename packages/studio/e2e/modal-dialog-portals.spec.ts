@@ -12,7 +12,7 @@ import { pasteBlocklyBlocks } from './helpers/blockly'
 
 async function abrirNoDialogo(page: Page): Promise<void> {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
   await page.goto(`${page.url()}?modal=1`)

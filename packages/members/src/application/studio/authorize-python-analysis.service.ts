@@ -6,7 +6,6 @@ import { StudioContextualRuntimeDecisionSchema } from '@sistemazero/core/studio/
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { AuthorizeAuthoringRuntimeService } from './authorize-authoring-runtime.service'
 import type { AuthorizeFreeRuntimeService } from './authorize-free-runtime.service'
-import type { AuthorizeLessonRuntimeService } from './authorize-lesson-runtime.service'
 import type { AuthorizeLiveRuntimeService } from './authorize-live-runtime.service'
 
 export interface PythonAnalysisActor {
@@ -23,7 +22,6 @@ export interface PythonAnalysisActor {
 export class AuthorizePythonAnalysisService {
   constructor(
     private readonly services: {
-      lesson?: Pick<AuthorizeLessonRuntimeService, 'execute'>
       authoring?: Pick<AuthorizeAuthoringRuntimeService, 'execute'>
       free?: Pick<AuthorizeFreeRuntimeService, 'execute'>
       live?: Pick<AuthorizeLiveRuntimeService, 'execute'>
@@ -36,16 +34,6 @@ export class AuthorizePythonAnalysisService {
     const input = StudioPythonAnalysisAuthorizationSchema.parse(raw)
     const { context, ...candidate } = input
     switch (context.kind) {
-      case 'lesson': {
-        if (!this.services.lesson) break
-        return StudioContextualRuntimeDecisionSchema.parse(
-          await this.services.lesson.execute(
-            actor,
-            { lessonId: context.lessonId, blockId: context.blockId },
-            { ...candidate, baselineId: context.baselineId },
-          ),
-        )
-      }
       case 'authoring': {
         if (!this.services.authoring) break
         return StudioContextualRuntimeDecisionSchema.parse(

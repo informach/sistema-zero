@@ -4,11 +4,13 @@ import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { Elysia } from 'elysia'
 import { LiveService } from '../../src/application/live/live.service'
 import { LiveWorkspaceService } from '../../src/application/live/live-workspace.service'
+import { admitLiveRecording } from '../../src/domain/live/recording-admission'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { liveRoutes } from '../../src/interfaces/http/routes/live.routes'
 import { liveWorkspaceRoutes } from '../../src/interfaces/http/routes/live-workspaces.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
+import { liveParentAuthorityFixture } from '../fakes/live-parent-authority'
 import { InMemoryLiveWorkspaceRepository } from '../fakes/live-workspace-in-memory'
 
 const adminId = randomUUID()
@@ -25,24 +27,55 @@ function app() {
   const courses = new InMemoryLiveCourses()
   const { course, lessons } = courses.add({ lessons: 1, sections: 3 })
   const clock = () => new Date('2026-11-07T17:00:00Z')
+  const sessions = new Map<string, string>(),
+    guardians = new Map<string, Set<string>>()
   const live = new LiveService(
     repository,
     clock,
     { assertOwnership: async () => ({ name: 'Criança' }) },
-    { mediaReady: true, courses, recordingBucket: 'sz-gravacoes' },
+    {
+      mediaReady: true,
+      courses,
+      recordingBucket: 'sz-gravacoes',
+      parentAuthority: liveParentAuthorityFixture(clock, sessions, guardians),
+    },
   )
   const workspace = new LiveWorkspaceService(
     new InMemoryLiveWorkspaceRepository(repository),
     live,
     clock,
   )
+  const publishedReads: string[] = []
   const server = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const response = buildErrorResponse({ code, error, logger: silentLogger })
       set.status = response.status
       return response.body
     })
-    .use(liveRoutes({ live, internalToken: 'private-test-token', requireAdminEnabled: true }))
+    .use(
+      liveRoutes({
+        live,
+        internalToken: 'private-test-token',
+        requireAdminEnabled: true,
+        publishedLessons: {
+          readPublished: async (id) => {
+            publishedReads.push(id)
+            return {
+              revision: '1',
+              document: {
+                title: 'Publicada',
+                slug: 'aula',
+                estimatedMinutes: null,
+                blocks: [],
+                sections: [],
+                attachments: [],
+                plannedVideos: [],
+              },
+            }
+          },
+        },
+      }),
+    )
     .use(
       liveWorkspaceRoutes({
         workspace,
@@ -63,7 +96,17 @@ function app() {
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
     )
-  return { live, send, courses, course, lesson: lessons[0]! }
+  return {
+    publishedReads,
+    live,
+    send,
+    courses,
+    course,
+    repository,
+    sessions,
+    guardians,
+    lesson: lessons[0]!,
+  }
 }
 const cohortBody = {
   title: 'Turma',
@@ -92,6 +135,29 @@ async function openCohort(f: ReturnType<typeof app>) {
 }
 
 describe('HTTP das oficinas', () => {
+  test('prévia publicada só para o professor da turma e sem aceitar um id de aula avulso', async () => {
+    const f = app()
+    const { session, child } = await openCohort(f)
+    const path = `/members/live/sessions/${session.id}/published-lesson`
+    const teacher = { ...admin, 'x-auth-user-role': 'professor' }
+    for (const user of [
+      child,
+      { ...teacher, 'x-auth-user-id': randomUUID() },
+      { ...teacher, 'x-auth-impersonator-id': randomUUID() },
+    ]) {
+      expect([403, 404]).toContain((await f.send(path, user)).status)
+    }
+    expect(f.publishedReads).toEqual([])
+    const result = await f.send(`${path}?lessonId=${randomUUID()}`, teacher)
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toContain('no-store')
+    expect(await result.json()).toMatchObject({
+      lessonId: f.lesson.id,
+      document: { title: 'Publicada' },
+    })
+    expect(f.publishedReads).toEqual([f.lesson.id])
+  })
+
   test('a turma é de um curso ao vivo: uma data por aula publicada, só admin cria', async () => {
     const f = app()
     const path = `/members/admin/live/courses/${f.course.id}/cohorts`
@@ -129,6 +195,23 @@ describe('HTTP das oficinas', () => {
       (await f.send(`/members/admin/live/courses/${randomUUID()}/cohorts`, admin, cohortBody))
         .status,
     ).toBe(404)
+    // Proposta Família, Etapa 4: the delivery mode reaches the service; each mode has a ceiling.
+    const onsite = await f.send(path, admin, {
+      ...cohortBody,
+      deliveryMode: 'onsite',
+      capacity: 20,
+    })
+    expect(onsite.status).toBe(201)
+    expect(
+      ((await onsite.json()) as { cohort: { deliveryMode: string } }).cohort.deliveryMode,
+    ).toBe('onsite')
+    expect((await f.send(path, admin, { ...cohortBody, capacity: 9 })).status).toBe(400)
+    expect(
+      (await f.send(path, admin, { ...cohortBody, deliveryMode: 'onsite', capacity: 21 })).status,
+    ).toBeGreaterThanOrEqual(400)
+    expect(
+      (await f.send(path, admin, { ...cohortBody, deliveryMode: 'hybrid' })).status,
+    ).toBeGreaterThanOrEqual(400)
     // The old script routes are gone.
     expect(
       (await f.send('/members/admin/live/programs', admin, { title: 'x', lessons: [] })).status,
@@ -287,8 +370,15 @@ describe('HTTP das oficinas', () => {
 test('gravação: professora atribuída revisa, publica e manda ao Vimeo; equipe de fora não', async () => {
   const f = app()
   const { live } = f
-  const { sessions } = await live.createCohort(actor, f.course.id, { ...cohortBody, capacity: 2 })
+  const { sessions } = await live.createCohort(actor, f.course.id, {
+    ...cohortBody,
+    capacity: 2,
+    recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
+  })
   const session = sessions[0]!
+  await f.repository.roomTransaction({ sessionId: session.id }, (aggregate) =>
+    admitLiveRecording(aggregate, session.occurrenceId, new Date(schedule[0]!.startsAt)),
+  )
   const recording = await live.setRecordingState(session.occurrenceId, {
     state: 'review',
     storageKey: `live/recordings/${session.occurrenceId}/review.mp4`,
@@ -395,6 +485,78 @@ test('S4: sessão de suporte lê a sala, mas não age nela em nenhuma rota de es
   // Without the support marker the same child joins the open reception normally.
   await f.live.control(actor, session.id, undefined, { kind: 'open-lobby' })
   expect((await f.send(`${base}/join`, child, join)).status).toBe(200)
+})
+
+test('Etapa 4: a política de gravação entra pelo Admin e a família autoriza pela rota dos pais', async () => {
+  const f = app()
+  const path = `/members/admin/live/courses/${f.course.id}/cohorts`
+  const recordingPolicy = { purpose: 'cohort_replay', retentionDays: 30 }
+  expect(
+    (
+      await f.send(path, admin, {
+        ...cohortBody,
+        recordingPolicy: { ...recordingPolicy, retentionDays: 91 },
+      })
+    ).status,
+  ).toBe(400)
+  expect(
+    (
+      await f.send(path, admin, {
+        ...cohortBody,
+        deliveryMode: 'onsite',
+        recordingPolicy,
+      })
+    ).status,
+  ).toBe(400)
+  const created = await f.send(path, admin, { ...cohortBody, recordingPolicy })
+  expect(created.status).toBe(201)
+  const { cohort } = (await created.json()) as { cohort: { id: string } }
+  await f.live.updateCohort({ ...actor, admin: true }, cohort.id, { status: 'open' })
+  const childId = randomUUID(),
+    parentId = randomUUID()
+  const enrollment = await f.live.enroll(actor, cohort.id, {
+    learnerId: childId,
+    accountId: parentId,
+    learnerName: 'Criança',
+  })
+  const route = `/members/parents/live/enrollments/${enrollment.id}/recording-consent`
+  const sid = randomUUID()
+  f.sessions.set(parentId, sid)
+  f.guardians.set(parentId, new Set([childId]))
+  const parent = {
+    'x-auth-regular-session-id': sid,
+    'x-auth-session-expires-at': '2030-01-01T00:00:00.000Z',
+    'x-internal-token': admin['x-internal-token'],
+    'x-auth-user-id': parentId,
+  }
+  const body = {
+    granted: true,
+    termsVersion: 'gravacao-encontro-2026-12-v1',
+    policy: recordingPolicy,
+  }
+  // The child's own session and the support session never decide for the family.
+  expect(
+    (
+      await f.send(
+        route,
+        {
+          ...parent,
+          'x-auth-user-id': childId,
+          'x-auth-account-id': parentId,
+          'x-auth-kids-context': 'student',
+        },
+        body,
+      )
+    ).status,
+  ).toBe(403)
+  expect(
+    (await f.send(route, { ...parent, 'x-auth-impersonator-id': randomUUID() }, body)).status,
+  ).toBe(403)
+  expect((await f.send(route, parent, { ...body, granted: 'sim' })).status).toBe(400)
+  expect((await f.send(route, parent, { ...body, termsVersion: 'antiga' })).status).toBe(409)
+  const granted = await f.send(route, parent, body)
+  expect(granted.status).toBe(200)
+  expect(await granted.json()).toMatchObject({ recordingConsent: { granted: true } })
 })
 
 function send(f: ReturnType<typeof app>, path: string, headers: Record<string, string>) {

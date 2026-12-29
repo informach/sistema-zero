@@ -1,96 +1,64 @@
-import { CircleHelp, Mail, MessageCircle } from 'lucide-react'
-import Link from 'next/link'
-import { HelpCollectionCard } from '@/components/kids/help/help-collection-card'
-import { HelpSearch } from '@/components/kids/help/help-search'
-import { HelpUnavailable } from '@/components/kids/help/help-unavailable'
+import { kidsPageCopy, kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
+import { Ajuda } from '@/components/kids/ajuda/ajuda'
+import { COMO_FAZER } from '@/components/kids/ajuda/enderecos'
+import { Explicacao } from '@/components/kids/ajuda/explicacao'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsClosingCard } from '@/components/kids/kids-closing-card'
-import { KidsEmptyState } from '@/components/kids/kids-empty-state'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
-import { KidsSectionHeader } from '@/components/kids/kids-section-header'
+import { AjudaNaoVeio } from '@/components/kids/moldura/nao-abriu'
+import { voltarPara } from '@/components/kids/nav'
+import { dicasDaFaixa } from '@/lib/dicas-de-uso'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * O "Como fazer": a biblioteca de ajuda da criança. Separada da Jornada e dos cursos de
- * propósito: sem progresso, sem XP, sem conclusão. De todo perfil (o gate é só "logado").
- * A busca abre o TUTORIAL exato; as coleções são a porta de quem prefere passear.
- * Sem oferta nenhuma aqui: se uma ferramenta não está liberada, a página do tutorial diz
- * isso de forma factual, e só.
+ * O "Como fazer" ("Me ajuda" até o Explorador): a biblioteca de ajuda. Separada das trilhas e dos
+ * cursos de propósito: sem progresso, sem XP, sem conclusão. De todo perfil (o gate é só "logado").
+ * Sem oferta nenhuma aqui: se uma ferramenta não está liberada, a explicação diz isso de forma
+ * factual, e só. `?dica=` abre uma explicação da própria plataforma (`lib/dicas-de-uso.ts`).
  */
-export default async function ComoFazerPage() {
-  const [colecoesRes, tutoriaisRes] = await Promise.all([
+export default async function ComoFazerPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ dica?: string }>
+}) {
+  const [{ dica: pedida }, { presentationBand }] = await Promise.all([
+    searchParams,
+    getKidsPlatformContext(),
+  ])
+  const titulo = kidsPlatformPresentation(presentationBand).helpLabel
+  const dica = dicasDaFaixa(presentationBand).find(({ id }) => id === pedida)
+  if (dica)
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+        <Explicacao
+          titulo={dica.titulo}
+          resumo={dica.frase}
+          voltar={voltarPara(COMO_FAZER, titulo)}
+          ferramenta={null}
+          passos={dica.passos.map((passo) => ({
+            id: passo,
+            titulo: passo,
+            fala: '',
+            figura: null,
+          }))}
+        />
+      </KidsBand>
+    )
+
+  const [colecoes, tutoriais] = await Promise.all([
     listHelpCollectionsReadonly(),
     listHelpTutorialsReadonly(),
   ])
-  const indisponivel = colecoesRes.status !== 200 || tutoriaisRes.status !== 200
-  const collections = colecoesRes.status === 200 ? (colecoesRes.body?.collections ?? []) : []
-  const tutorials = tutoriaisRes.status === 200 ? (tutoriaisRes.body?.tutorials ?? []) : []
-  const comTutorial = collections.filter((c) => c.publishedCount > 0)
-
-  if (indisponivel) {
-    return (
-      <KidsBand tone="creme">
-        <HelpUnavailable />
-      </KidsBand>
-    )
-  }
-
+  if (colecoes.status !== 200 || tutoriais.status !== 200) return <AjudaNaoVeio />
   return (
-    <>
-      <KidsBand tone="creme">
-        <KidsPageHeader
-          eyebrow="Biblioteca de ajuda"
-          eyebrowIcon={CircleHelp}
-          title="Como fazer"
-          subtitle="Passo a passo curto para usar a plataforma e as ferramentas. Procure pelo que você quer fazer."
-        />
-        <div className="mt-6">
-          <HelpSearch tutorials={tutorials} collections={collections} />
-        </div>
-      </KidsBand>
-
-      <KidsBand tone="menta">
-        <section aria-labelledby="colecoes-heading">
-          <KidsSectionHeader
-            id="colecoes-heading"
-            title="Ou escolha por assunto"
-            subtitle="Cada coleção junta os tutoriais de uma parte da plataforma."
-          />
-          {comTutorial.length === 0 ? (
-            <KidsEmptyState
-              icon={CircleHelp}
-              title="Os primeiros tutoriais estão a caminho"
-              description="Enquanto isso, o botão Preciso de ajuda dentro da aula fala com a equipe."
-            />
-          ) : (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {comTutorial.map((collection) => (
-                <HelpCollectionCard key={collection.id} collection={collection} />
-              ))}
-            </div>
-          )}
-        </section>
-      </KidsBand>
-
-      <KidsBand tone="lilas">
-        <KidsClosingCard
-          icon={MessageCircle}
-          title="Não achou o que precisava?"
-          description="Dentro de qualquer aula, o botão Preciso de ajuda manda a sua dúvida para a equipe. A resposta chega nos Recados."
-          action={
-            <Link
-              href="/recados"
-              prefetch={false}
-              className="sz-btn-gradient inline-flex h-12 items-center gap-2 px-6 text-base"
-            >
-              <Mail className="size-[1.125rem]" aria-hidden />
-              Ver os recados
-            </Link>
-          }
-        />
-      </KidsBand>
-    </>
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+      <Ajuda
+        titulo={titulo}
+        frase={kidsPageCopy(presentationBand).help}
+        collections={colecoes.body?.collections ?? []}
+        tutorials={tutoriais.body?.tutorials ?? []}
+      />
+    </KidsBand>
   )
 }

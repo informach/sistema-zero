@@ -4,8 +4,8 @@
  * Fonte: `packages/ui/src/tokens/` (registro em `palettes.ts`, receita em `recipe.ts`).
  * Para mudar uma cor, mexa no registro e rode `bun run tokens:gen` no `packages/ui`.
  *
- * Uma paleta = uma matiz. Os 19 tokens abaixo seguem a cor escolhida pela pessoa; os outros 18
- * (identidade das ferramentas, estado e constantes) vivem no `:root` e nunca mudam.
+ * Uma paleta = uma matiz. Os tokens das paletas seguem a cor escolhida pela pessoa; os do
+ * `:root` (identidade das ferramentas, a mesa da Família, estado e constantes) nunca mudam.
  */
 
 :root {
@@ -28,6 +28,29 @@
   --sz-lilac: #e5e0f7;
   --sz-pink-surface: #f8e4ee;
   --sz-yellow-surface: #fff3c4;
+  --sz-familia-chao: #eef3fa;
+  --sz-familia-chao-2: #e3eaf4;
+  --sz-familia-linha: #d9e1ee;
+  --sz-familia-linha-2: #c3cedf;
+  --sz-familia-marinho: #012c73;
+  --sz-familia-marinho-2: #0a3a8c;
+  --sz-familia-marinho-tinta: #dce6fa;
+  --sz-familia-marinho-suave: #9fb4de;
+  --sz-familia-estrela: #fdb002;
+  --sz-familia-estrela-suave: #fff1cf;
+  --sz-parte-familia: #a64b00;
+  --sz-parte-familia-suave: #fce9d7;
+  --sz-parte-aprender: #0062d6;
+  --sz-parte-aprender-suave: #e6f0ff;
+  --sz-parte-criar: #b4235f;
+  --sz-parte-criar-suave: #fbe3ed;
+  --sz-parte-comunidade: #00727a;
+  --sz-parte-comunidade-suave: #ddf2f1;
+  --sz-parte-conta: #012c73;
+  --sz-parte-conta-suave: #e3e9f7;
+  --sz-estado-ok-suave: #dcf0e4;
+  --sz-estado-erro: #b42f27;
+  --sz-estado-erro-suave: #fbe4e2;
 }
 
 /* Rede de segurança: sem o atributo, vale a cor da casa. O servidor SEMPRE o emite, então

@@ -101,6 +101,19 @@ describe('four explicit project document variants', () => {
     expect<unknown>(StudioProjectDocumentSchema.parse(pro)).toEqual(pro)
   })
 
+  test('blockVersions: only the classic JavaScript variant keeps the named block versions', () => {
+    const versions = [
+      { id: 'v1', name: 'Versão 1', createdAt: 3, blocksState: { blocks: { blocks: [] } } },
+    ]
+    const withVersions = { ...javascript, blockVersions: versions }
+    expect<unknown>(StudioProjectDocumentSchema.parse(withVersions)).toEqual(withVersions)
+    // Sem a chave, o documento de antes segue igual.
+    expect(StudioProjectDocumentSchema.parse(javascript)).not.toHaveProperty('blockVersions')
+    expect(
+      StudioProjectDocumentSchema.safeParse({ ...pythonClassic, blockVersions: versions }).success,
+    ).toBe(false)
+  })
+
   test('Python does not acquire synthetic HTML/CSS/JavaScript or a dev script', () => {
     const classic = StudioProjectDocumentSchema.parse(pythonClassic)
     const pro = StudioProjectDocumentSchema.parse(pythonPro)

@@ -1,0 +1,21 @@
+{
+  "run": 47490087557,
+  "source": "6e8178839c8f19b6d044d4901d433d6071d789e5",
+  "state": "component qualified; MP30 open; no Python browser proof",
+  "sourceBlobs": {
+    "packages/studio/scripts/turtle/derive.py": "8d21e82110c50d3b63c0b6565b6078734e6f27a2",
+    "packages/studio/src/runtime/python/turtle/_sz_turtle_backend.py": "feba001ccfad91ddebe7fa9934d20c837d63bf0e",
+    "packages/studio/src/runtime/python/turtle/turtle.py": "ccaca907ddbf363f49fbc3845fc8c57ce4999a79",
+    "packages/studio/src/runtime/python/multiplayer/turtle_native.py": "35b7cc722b14ae6fc420fc29b0dacbdc45110a86",
+    "packages/studio/src/runtime/python/multiplayer/turtleNative.test.ts": "e3c47468dade30b5e1a11073540502fc211528b9",
+    "packages/studio/src/runtime/python/multiplayer/__tests__/turtle_native_test.py": "d46922f7dcdbb0da1a2f568077a7070c29927e7d"
+  },
+  "bun": {
+    "pass": 78,
+    "fail": 0,
+    "skip": 0,
+    "assertions": 344
+  },
+  "uniqueDirectCPythonTests": 67,
+  "noProductionOrSharedDatabase": true
+}

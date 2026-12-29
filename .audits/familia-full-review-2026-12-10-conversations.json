@@ -1,0 +1,195 @@
+{
+  "planId": "3a9b3522-85b1-4273-ad19-08256bac8556",
+  "planHash": "14a813174ad20b2d67bc3ea29590c72b58346668de6e072f43df96fc233370e9",
+  "conversationCount": 6,
+  "messageCount": 7,
+  "staffReadCount": 4,
+  "freeze": {
+    "operationId": "b55b9f99-9542-4210-88d3-a75399699155",
+    "source": {
+      "mode": "frozen",
+      "version": 1,
+      "operationId": "b55b9f99-9542-4210-88d3-a75399699155"
+    },
+    "performedBy": "fb469a41-da07-4d6a-8be2-68ef2b714175",
+    "createdAt": "2026-12-10T09:20:11.221Z",
+    "state": "recorded"
+  },
+  "backups": [
+    {
+      "id": "25982e5d-b36d-4f15-8129-c47f93c9890a",
+      "planId": "3a9b3522-85b1-4273-ad19-08256bac8556",
+      "conversationId": "1d4eecc3-424a-4fdf-a948-5bf9ff5e14f0",
+      "sourceHash": "6ab9007c8abe7499cdc1227268fbc8e501b89ced8eb1596f27288a9fe7f04d30",
+      "messageCount": 2,
+      "staffReadCount": 1,
+      "createdAt": "2026-12-10T09:20:45.207Z",
+      "expiresAt": "2026-12-17T09:20:45.207Z",
+      "purgedAt": null,
+      "availability": "retained",
+      "state": "recorded"
+    },
+    {
+      "id": "44ee4201-4006-4885-b88b-58e9740b0528",
+      "planId": "3a9b3522-85b1-4273-ad19-08256bac8556",
+      "conversationId": "27710a7c-d136-42b8-98c7-0af576b1ac52",
+      "sourceHash": "351ac53e5e97b36d2d1258c4ae6d017958f94de9443933949e06ef9e329ffe34",
+      "messageCount": 1,
+      "staffReadCount": 1,
+      "createdAt": "2026-12-10T09:20:46.106Z",
+      "expiresAt": "2026-12-17T09:20:46.106Z",
+      "purgedAt": null,
+      "availability": "retained",
+      "state": "recorded"
+    },
+    {
+      "id": "ea538006-a572-4199-a8d3-71d2f11a8e38",
+      "planId": "3a9b3522-85b1-4273-ad19-08256bac8556",
+      "conversationId": "5ead76c0-0c10-44f7-a992-146aabb802f0",
+      "sourceHash": "857fedfe1b0a008c041c3d2953c60f3d0635ac8bcd7043f2bc1c5eec70f488d6",
+      "messageCount": 1,
+      "staffReadCount": 1,
+      "createdAt": "2026-12-10T09:20:46.464Z",
+      "expiresAt": "2026-12-17T09:20:46.464Z",
+      "purgedAt": null,
+      "availability": "retained",
+      "state": "recorded"
+    },
+    {
+      "id": "5168c273-7857-498a-812c-d1f2a578ac9e",
+      "planId": "3a9b3522-85b1-4273-ad19-08256bac8556",
+      "conversationId": "a7948c1b-64ab-4e2f-9ce2-b2c0d448f568",
+      "sourceHash": "6adb761b7a38bcb74848385b154853bc349dbbfba52cdd9d5c16e546ac633af8",
+      "messageCount": 1,
+      "staffReadCount": 0,
+      "createdAt": "2026-12-10T09:20:46.762Z",
+      "expiresAt": "2026-12-17T09:20:46.762Z",
+      "purgedAt": null,
+      "availability": "retained",
+      "state": "recorded"
+    },
+    {
+      "id": "85a97650-f523-4a1f-9da9-8e20bab586a3",
+      "planId": "3a9b3522-85b1-4273-ad19-08256bac8556",
+      "conversationId": "baa1a43f-f05d-478c-bc7b-690e58fb53e9",
+      "sourceHash": "97663899832ed921878606ffe79f2fd55fafb7eea92a034baa9df4b96f6c86cb",
+      "messageCount": 1,
+      "staffReadCount": 1,
+      "createdAt": "2026-12-10T09:20:47.092Z",
+      "expiresAt": "2026-12-17T09:20:47.092Z",
+      "purgedAt": null,
+      "availability": "retained",
+      "state": "recorded"
+    },
+    {
+      "id": "2883d662-1e8a-4183-9e60-5a2e40cdb946",
+      "planId": "3a9b3522-85b1-4273-ad19-08256bac8556",
+      "conversationId": "e0e32ce3-321a-4cc0-bebb-b9eacc5391bd",
+      "sourceHash": "283d64b7a375195f580eac231070a6c625be2d3246518e297049a2bac83062b5",
+      "messageCount": 1,
+      "staffReadCount": 0,
+      "createdAt": "2026-12-10T09:20:47.412Z",
+      "expiresAt": "2026-12-17T09:20:47.412Z",
+      "purgedAt": null,
+      "availability": "retained",
+      "state": "recorded"
+    }
+  ],
+  "reconciliation": {
+    "planId": "3a9b3522-85b1-4273-ad19-08256bac8556",
+    "planHash": "14a813174ad20b2d67bc3ea29590c72b58346668de6e072f43df96fc233370e9",
+    "checkedAt": "2026-12-10T09:21:09.292Z",
+    "source": {
+      "mode": "frozen",
+      "version": 1,
+      "operationId": "b55b9f99-9542-4210-88d3-a75399699155"
+    },
+    "range": {
+      "after": null,
+      "through": "e0e32ce3-321a-4cc0-bebb-b9eacc5391bd",
+      "uncapturedIds": [],
+      "uncapturedTruncated": false,
+      "hasMore": false
+    },
+    "items": [
+      {
+        "conversationId": "1d4eecc3-424a-4fdf-a948-5bf9ff5e14f0",
+        "issues": [],
+        "sourceHash": "6ab9007c8abe7499cdc1227268fbc8e501b89ced8eb1596f27288a9fe7f04d30",
+        "expectedTargetHash": "2cd187ce9e58fafb6177b3d9e0da67074a7a92ec864955d40e9cad42107f7670",
+        "recordedTargetHash": "2cd187ce9e58fafb6177b3d9e0da67074a7a92ec864955d40e9cad42107f7670",
+        "currentTargetHash": "2cd187ce9e58fafb6177b3d9e0da67074a7a92ec864955d40e9cad42107f7670",
+        "messageCount": 2,
+        "staffReadCount": 1
+      },
+      {
+        "conversationId": "27710a7c-d136-42b8-98c7-0af576b1ac52",
+        "issues": [],
+        "sourceHash": "351ac53e5e97b36d2d1258c4ae6d017958f94de9443933949e06ef9e329ffe34",
+        "expectedTargetHash": "913a665493f3a50497e4967892a42eceb56ff9b6788cb8f31af30c7766ad5d27",
+        "recordedTargetHash": "913a665493f3a50497e4967892a42eceb56ff9b6788cb8f31af30c7766ad5d27",
+        "currentTargetHash": "913a665493f3a50497e4967892a42eceb56ff9b6788cb8f31af30c7766ad5d27",
+        "messageCount": 1,
+        "staffReadCount": 1
+      },
+      {
+        "conversationId": "5ead76c0-0c10-44f7-a992-146aabb802f0",
+        "issues": [],
+        "sourceHash": "857fedfe1b0a008c041c3d2953c60f3d0635ac8bcd7043f2bc1c5eec70f488d6",
+        "expectedTargetHash": "593ae5ba6663a09ea271e48b7d898f9dec9734063364f23580c7b79aa9d87c5e",
+        "recordedTargetHash": "593ae5ba6663a09ea271e48b7d898f9dec9734063364f23580c7b79aa9d87c5e",
+        "currentTargetHash": "593ae5ba6663a09ea271e48b7d898f9dec9734063364f23580c7b79aa9d87c5e",
+        "messageCount": 1,
+        "staffReadCount": 1
+      },
+      {
+        "conversationId": "a7948c1b-64ab-4e2f-9ce2-b2c0d448f568",
+        "issues": [],
+        "sourceHash": "6adb761b7a38bcb74848385b154853bc349dbbfba52cdd9d5c16e546ac633af8",
+        "expectedTargetHash": "575d9e3023bbaf12e50a5ea0228a0cdd3399b9876f54b3c6de969b21da2e06c1",
+        "recordedTargetHash": "575d9e3023bbaf12e50a5ea0228a0cdd3399b9876f54b3c6de969b21da2e06c1",
+        "currentTargetHash": "575d9e3023bbaf12e50a5ea0228a0cdd3399b9876f54b3c6de969b21da2e06c1",
+        "messageCount": 1,
+        "staffReadCount": 0
+      },
+      {
+        "conversationId": "baa1a43f-f05d-478c-bc7b-690e58fb53e9",
+        "issues": [],
+        "sourceHash": "97663899832ed921878606ffe79f2fd55fafb7eea92a034baa9df4b96f6c86cb",
+        "expectedTargetHash": "7ca25a8c3a0bb8b28c7855b9eecc91c49d86a31f99ea47c4cfc27d90d5080911",
+        "recordedTargetHash": "7ca25a8c3a0bb8b28c7855b9eecc91c49d86a31f99ea47c4cfc27d90d5080911",
+        "currentTargetHash": "7ca25a8c3a0bb8b28c7855b9eecc91c49d86a31f99ea47c4cfc27d90d5080911",
+        "messageCount": 1,
+        "staffReadCount": 1
+      },
+      {
+        "conversationId": "e0e32ce3-321a-4cc0-bebb-b9eacc5391bd",
+        "issues": [],
+        "sourceHash": "283d64b7a375195f580eac231070a6c625be2d3246518e297049a2bac83062b5",
+        "expectedTargetHash": "7de064e37345d4be4110c3e156efbccf00588a59528d02ed514dd087303139f6",
+        "recordedTargetHash": "7de064e37345d4be4110c3e156efbccf00588a59528d02ed514dd087303139f6",
+        "currentTargetHash": "7de064e37345d4be4110c3e156efbccf00588a59528d02ed514dd087303139f6",
+        "messageCount": 1,
+        "staffReadCount": 0
+      }
+    ],
+    "cohortMatches": true,
+    "wholeSourceMatches": true,
+    "activationAllowed": false
+  },
+  "activation": {
+    "status": 200,
+    "body": {
+      "operationId": "144cee89-5f79-4151-a95b-570a09238a7c",
+      "source": {
+        "mode": "canonical",
+        "version": 2,
+        "operationId": "144cee89-5f79-4151-a95b-570a09238a7c"
+      },
+      "performedBy": "fb469a41-da07-4d6a-8be2-68ef2b714175",
+      "createdAt": "2026-12-10T09:21:22.470Z",
+      "state": "recorded",
+      "manifestHash": "bbc4d5b23c774a1b0af18cfec695d799585bd9c92c26b700db0c03860239584a"
+    }
+  }
+}

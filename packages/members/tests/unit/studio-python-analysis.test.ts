@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import { StudioLiveRuntimeDecisionSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { Elysia } from 'elysia'
 import { AuthorizePythonAnalysisService } from '../../src/application/studio/authorize-python-analysis.service'
+import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { studioPythonAnalysisRoutes } from '../../src/interfaces/http/routes/studio-python-analysis.routes'
 import { silentLogger } from '../fakes/in-memory'
@@ -16,7 +17,20 @@ async function fixture() {
       set.status = response.status
       return response.body
     })
-    .use(studioPythonAnalysisRoutes({ service, internalToken: 'local-analysis-internal' }))
+    .use(
+      studioPythonAnalysisRoutes({
+        service,
+        internalToken: 'local-analysis-internal',
+        lesson: {
+          lessonRuntime: async () => {
+            throw new AccessDeniedError('Este ensaio só qualifica o contexto live.')
+          },
+        },
+        learnerSubject: () => {
+          throw new AccessDeniedError('O contexto live não fabrica sessão de estudo.')
+        },
+      }),
+    )
   const { expectedWorkspaceRevision, context, ...candidate } = f.request
   const authorization = {
     ...candidate,
@@ -98,4 +112,19 @@ test('analysis HTTP rejects untrusted transport, support, foreign context, execu
   expect(StudioLiveRuntimeDecisionSchema.parse(await afterLease.json()).capabilities).toEqual([
     'assist',
   ])
+})
+
+test('C2b: a sessão do crachá só analisa a aula; o contexto ao vivo (e qualquer outro) recusa antes do serviço', async () => {
+  const f = await fixture()
+  const before = structuredClone(f.records.records.get(f.claimed.id))
+  const response = await f.request(f.authorization, {
+    'x-auth-kids-context': 'school',
+    'x-auth-kids-session-id': crypto.randomUUID(),
+    'x-auth-kids-institution-id': crypto.randomUUID(),
+  })
+  expect(response.status).toBe(403)
+  expect(await response.json()).toMatchObject({
+    error: { message: 'No tablet da escola a análise Python atende só a aula.' },
+  })
+  expect(f.records.records.get(f.claimed.id)).toEqual(before)
 })

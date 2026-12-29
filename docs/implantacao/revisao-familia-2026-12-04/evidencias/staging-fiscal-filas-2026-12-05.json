@@ -1,0 +1,38 @@
+{
+  "capturedAt": "2026-12-05T02:55:26.598514+00:00",
+  "mode": "read_only_repeatable_read",
+  "environment": "staging",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "sha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+  "fiscalDeployment": "09ed55bd-68ff-474a-a379-1f928b929490",
+  "paymentsDeployment": "1a321bd6-4457-4a1a-86a8-1c40c322bf4a",
+  "fiscal": {
+    "identity": true,
+    "restricted": true,
+    "invoices": {
+      "scheduled": "0",
+      "cancellation": "0",
+      "delivery": "0",
+      "claims": "0",
+      "incomplete_allocation": "0",
+      "failures": "0"
+    },
+    "webhooks": {
+      "pending": "0",
+      "old_partial_ack": "0"
+    }
+  },
+  "payments": {
+    "identity": true,
+    "deliveries": [],
+    "outbox": []
+  },
+  "boundaries": [
+    "Original runtime project/environment/service/deployment/SHA validated before SQL",
+    "Counts only; statement timeout5s and lock timeout1s",
+    "No invoices, cancellations, messages, retries or provider calls initiated",
+    "Point-in-time counts do not prove future absence",
+    "No deployment stopped or started by this proof"
+  ]
+}

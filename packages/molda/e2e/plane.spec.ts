@@ -6,6 +6,7 @@ import { sceneBounds } from '../src/scene/bounds'
 import { addSceneShape } from '../src/scene/commands'
 import { createSceneProject } from '../src/scene/createProject'
 import { indexSceneDocument } from '../src/scene/documentIndex'
+import { criarModelo } from './criar'
 import { openPainting, savedProject } from './paint-project'
 
 test.use({ hasTouch: false, viewport: { width: 1440, height: 1000 } })
@@ -16,8 +17,7 @@ test('Plano can be added, resized, duplicated, extruded and undone through the w
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/?nivel=god')
-  await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
-  await page.getByRole('button', { name: 'Criar modelo', exact: true }).click()
+  await criarModelo(page)
   await page.getByRole('button', { name: COPY.scene.plane, exact: true }).click()
   const select = (name: string) =>
     page.getByRole('button', { name: COPY.scene.select(name), exact: true })

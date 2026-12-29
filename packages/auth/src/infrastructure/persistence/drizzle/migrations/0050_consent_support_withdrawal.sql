@@ -1,0 +1,2 @@
+ALTER TABLE "auth"."profile_consent_decisions" ADD COLUMN "support_actor_user_id" uuid;--> statement-breakpoint
+ALTER TABLE "auth"."profile_consent_decisions" ADD CONSTRAINT "profile_consent_decisions_support_never_allows_ck" CHECK ("auth"."profile_consent_decisions"."support_actor_user_id" is null or "auth"."profile_consent_decisions"."decision" in ('deny', 'withdraw'));

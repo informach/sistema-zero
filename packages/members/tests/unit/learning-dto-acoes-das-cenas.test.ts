@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import { type InteractiveBlock, isInteractiveBlock } from '@sistemazero/core/learning'
 import {
   isSceneAction,
+  JEITO_CENAS,
+  JEITO_SCENE_IDS,
   SCENE_IDS,
   SCENE_PORTS,
   type SceneAction,
@@ -108,7 +110,43 @@ function acoesConhecidas(): Map<SceneId, SceneAction[]> {
     { type: 'goal-hit' },
     { type: 'goal-restart' },
     { type: 'goal-edit' },
+    // O escudo temporário (28/11/2026).
+    { type: 'pick-shield' },
+    { type: 'tick-second' },
+    { type: 'next-rock' },
+    // O tiro triplo (28/11/2026): o interruptor, os três desvios, o disparo e a chegada.
+    { type: 'spread-triple', on: true },
+    { type: 'spread-triple', on: false },
+    { type: 'spread-deviation', deviation: 0 },
+    { type: 'spread-deviation', deviation: 1 },
+    { type: 'spread-deviation', deviation: 2 },
+    { type: 'spread-fire' },
+    { type: 'spread-arrive' },
+    // O inimigo que atira (28/11/2026): as duas origens, os três lugares da nave, o tempo e o recomeço.
+    { type: 'enemy-origin', origin: 'middle' },
+    { type: 'enemy-origin', origin: 'enemy' },
+    { type: 'enemy-ship', x: 200 },
+    { type: 'enemy-ship', x: 400 },
+    { type: 'enemy-ship', x: 600 },
+    { type: 'enemy-tick' },
+    { type: 'enemy-next-shot' },
+    { type: 'enemy-restart' },
+    // O chefão com resistência (28/11/2026): o disparo, as duas guardas, o quadro e o recomeço.
+    { type: 'boss-fire' },
+    { type: 'boss-guard', on: true },
+    { type: 'boss-guard', on: false },
+    { type: 'boss-frame' },
+    { type: 'boss-restart' },
+    // A troca de arma (28/11/2026): o item, as duas teclas e a nova partida.
+    { type: 'weapon-pickup' },
+    { type: 'weapon-key-e' },
+    { type: 'weapon-fire' },
+    { type: 'weapon-new-match' },
   ]
+  // ⭐ As cenas `jeito-*` (29/11/2026): todos os botões que cada cena declara no core (`botoes`),
+  // com cada valor das escolhas. Cena nova entra aqui sozinha.
+  for (const scene of JEITO_SCENE_IDS)
+    for (const botao of JEITO_CENAS[scene].botoes) somar(scene, botao.value)
   for (const scene of SCENE_IDS) {
     for (const acao of acoesDosControles) somar(scene, acao)
     for (const acao of scenePaths[scene]) somar(scene, acao)
@@ -151,6 +189,148 @@ describe('toda ação de cena conhecida atravessa a borda do members', () => {
     { type: 'island-bounds', visible: 'true' },
   ])('recusa ação 3D fora do contrato: %j', (action) => {
     expect(validador.Check(blocoCom('island-3d', [action as unknown as SceneAction]))).toBe(false)
+  })
+
+  test.each([
+    { type: 'spread-deviation', deviation: 3 },
+    { type: 'spread-deviation', deviation: -1 },
+    { type: 'spread-deviation', deviation: '1' },
+    { type: 'spread-triple', on: 'sim' },
+    { type: 'spread-triple' },
+  ])('recusa ação do tiro triplo fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('spread-shot', [action as unknown as SceneAction]))).toBe(false)
+  })
+
+  test.each([
+    { type: 'enemy-origin', origin: 'ship' },
+    { type: 'enemy-origin' },
+    { type: 'enemy-ship', x: 300 },
+    { type: 'enemy-ship', x: '400' },
+    { type: 'enemy-ship' },
+  ])('recusa ação do inimigo que atira fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('enemy-fire', [action as unknown as SceneAction]))).toBe(false)
+  })
+
+  test.each([
+    { type: 'boss-guard', on: 'sim' },
+    { type: 'boss-guard' },
+    { type: 'boss-guard', on: 1 },
+  ])('recusa ação do chefão com resistência fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('boss-health', [action as unknown as SceneAction]))).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-folha-carregar', quadro: 48 },
+    { type: 'jeito-folha-carregar', quadro: '32' },
+    { type: 'jeito-folha-carregar' },
+    { type: 'jeito-folha-qps', qps: 30 },
+    { type: 'jeito-folha-animar', on: 'sim' },
+    { type: 'jeito-folha-caixa' },
+    { type: 'jeito-folha-inventada' },
+  ])('recusa ação da folha de quadros fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-folha-quadros', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-aparencia-nave', nave: 'disco' },
+    { type: 'jeito-aparencia-nave' },
+    { type: 'jeito-aparencia-cenario', cenario: 'praia' },
+    { type: 'jeito-aparencia-titulo', titulo: 'MEU TÍTULO LIVRE' },
+    { type: 'jeito-aparencia-meta', meta: 15 },
+    { type: 'jeito-aparencia-meta', meta: '5' },
+    { type: 'jeito-aparencia-caixa', on: 'sim' },
+  ])('recusa ação da aparência e regra fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-aparencia-regra', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-publicada-frase', frase: 'Qualquer frase' },
+    { type: 'jeito-publicada-frase' },
+    { type: 'jeito-publicada-inventada' },
+  ])('recusa ação da versão publicada fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-versao-publicada', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-pixel-espelho' },
+    { type: 'jeito-pixel-espelho', on: 'sim' },
+    { type: 'jeito-pixel-borda', buraco: 1 },
+    { type: 'jeito-pixel-tamanho', tamanho: 'grande' },
+    { type: 'jeito-pixel-tamanho' },
+    { type: 'jeito-pixel-inventada' },
+  ])('recusa ação da grade de pixels fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('jeito-pixel-grade', [action as unknown as SceneAction]))).toBe(
+      false,
+    )
+  })
+
+  test.each([
+    { type: 'jeito-quadros-quadro2', quadro2: 'meio' },
+    { type: 'jeito-quadros-quadro2' },
+    { type: 'jeito-quadros-fps', fps: 12 },
+    { type: 'jeito-quadros-fps', fps: '8' },
+    { type: 'jeito-quadros-tocar', on: 'sim' },
+    { type: 'jeito-quadros-inventada' },
+  ])('recusa ação dos quadros da animação fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('jeito-quadros', [action as unknown as SceneAction]))).toBe(
+      false,
+    )
+  })
+
+  test.each([
+    { type: 'jeito-pedras-nascer', segundos: 2 },
+    { type: 'jeito-pedras-nascer', segundos: '3' },
+    { type: 'jeito-pedras-nascer' },
+    { type: 'jeito-pedras-qps', qps: 12 },
+    { type: 'jeito-pedras-animar', on: 'sim' },
+    { type: 'jeito-pedras-caixa', caixa: 75 },
+    { type: 'jeito-pedras-mostrar-caixa' },
+    { type: 'jeito-pedras-inventada' },
+  ])('recusa ação das pedras animadas fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-pedras-animadas', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-vetor-ponto', ponto: 7 },
+    { type: 'jeito-vetor-ponto', ponto: '2' },
+    { type: 'jeito-vetor-curva' },
+    { type: 'jeito-vetor-caminho', aberto: 'sim' },
+    { type: 'jeito-vetor-preenchimento', cor: 'roxo' },
+    { type: 'jeito-vetor-contorno', cor: 'cinza' },
+    { type: 'jeito-vetor-tamanho', tamanho: 100 },
+  ])('recusa ação da pedra de vetor fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-vetor-formas', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-camadas-escolher', forma: 'nave' },
+    { type: 'jeito-camadas-escolher' },
+    { type: 'jeito-camadas-quadro2', mudanca: 'tudo' },
+    { type: 'jeito-camadas-previa', on: 1 },
+    { type: 'jeito-camadas-inventada' },
+  ])('recusa ação das camadas fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('jeito-camadas', [action as unknown as SceneAction]))).toBe(
+      false,
+    )
+  })
+
+  test('as ações de cada cena jeito-* atravessam a borda', () => {
+    for (const scene of JEITO_SCENE_IDS) {
+      const botoes = JEITO_CENAS[scene].botoes
+      expect(botoes.length, scene).toBeGreaterThan(0)
+      for (const b of botoes)
+        expect(validador.Check(blocoCom(scene, [b.value as SceneAction])), b.label).toBe(true)
+    }
   })
 
   test.each([-1, 2, 0.5, '1', null])('recusa esconderijo fora do contrato: %j', async (id) => {

@@ -1,5 +1,27 @@
 import { DomainError } from '@sistemazero/core/errors'
 
+export class StudyGrantClosedError extends DomainError {
+  readonly code = 'STUDY_GRANT_CLOSED'
+  constructor() {
+    super('Esta autorização já foi encerrada. Crie uma nova liberação para este aparelho.')
+  }
+}
+
+export class StudyAuthorityUnavailableError extends DomainError {
+  readonly code = 'STUDY_AUTHORITY_UNAVAILABLE'
+  constructor() {
+    super('Não foi possível conferir a autorização agora. Tente novamente.')
+  }
+}
+
+export class StudyPinError extends DomainError {
+  readonly code: 'STUDY_PIN_REQUIRED' | 'STUDY_PIN_INVALID'
+  constructor(missing: boolean) {
+    super(missing ? 'Digite o PIN do seu perfil.' : 'PIN incorreto. Confira os números.')
+    this.code = missing ? 'STUDY_PIN_REQUIRED' : 'STUDY_PIN_INVALID'
+  }
+}
+
 export class StudyAccessRequiredError extends DomainError {
   readonly code = 'STUDY_ACCESS_REQUIRED'
   constructor() {

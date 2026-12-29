@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-05T04:01:40.262730+00:00",
+  "environment": "staging",
+  "service": "admin",
+  "deploymentId": "4c784fa4-22c9-4387-8d92-952964618a32",
+  "runtimeSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+  "bucket": "testes-privado",
+  "objectKeySha256": "b7aac6fcdf5172370983463522a42e180223cd0bfccc7d25eaa417e212627f56",
+  "sdk": "3.1061.0",
+  "signer": "3.1063.0",
+  "protocolSourceSha256": "64faacba85dbd06c8797b5f63862c574c6750044bcb88951bf0edcdbc4788193",
+  "put": {
+    "identity": true,
+    "bucketIsTest": true,
+    "ruleExists": true,
+    "checksumAllowed": true,
+    "corsFingerprint": "e1b19e187ea21674dbf59b9f6488549eca593714dc6ad54d6c8812f9add18ac6",
+    "correctStatus": 200,
+    "tamperedStatus": 400,
+    "tamperedCode": "BadDigest",
+    "unchanged": true,
+    "cleanupConfirmed": true
+  },
+  "cors": {
+    "identity": true,
+    "bucketIsTest": true,
+    "ruleExists": true,
+    "checksumAllowed": true,
+    "corsFingerprint": "e1b19e187ea21674dbf59b9f6488549eca593714dc6ad54d6c8812f9add18ac6",
+    "preflightStatus": 204,
+    "originMatches": true,
+    "putAllowed": true,
+    "requestedHeadersAllowed": true
+  },
+  "origin": "https://admin-staging-f8fe.up.railway.app",
+  "boundaries": [
+    "Runtime project/environment/service/deployment/SHA and exact test bucket validated before calls",
+    "Actual S3 SDK with the checksum/signableHeaders/unhoistableHeaders parameters used by the reviewed presigner",
+    "One temporary private object with synthetic text; deleted and HEAD404 confirmed",
+    "No production bucket or CORS configuration changed",
+    "Not a browser/Admin session/end-to-end authoring or large file test; no signed URL/credential in output"
+  ]
+}

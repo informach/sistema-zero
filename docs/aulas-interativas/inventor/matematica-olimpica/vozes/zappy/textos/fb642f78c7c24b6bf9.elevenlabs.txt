@@ -1,0 +1,1 @@
+[engaging, conversational voice] Vá de (0, 0) até (3, 2), só para a direita ou para cima. Quantos caminhos passam por (2, 1)?

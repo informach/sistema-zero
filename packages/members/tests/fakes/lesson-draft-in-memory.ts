@@ -13,7 +13,6 @@ import {
   validateLessonSections,
 } from '@sistemazero/core/learning'
 import { studioProjectContinuityReference } from '@sistemazero/core/studio/project-continuity'
-import { studioSectionCompletionIssues } from '@sistemazero/studio/server-project-checks'
 import {
   assertBlockCoherent,
   assertPintaChainTypeMatches,
@@ -21,6 +20,7 @@ import {
   guardArtSlots,
   startArtSlotGuard,
 } from '../../src/application/content-admin/content-admin.service'
+import { lessonDraftSectionIssues } from '../../src/application/content-admin/lesson-draft-section-issues'
 import { draftArtSlotIssues, hasArtSlots } from '../../src/domain/course/art-slot-course'
 import { blockRevisionFingerprint } from '../../src/domain/course/block-revision'
 import { certificateLessonIssues } from '../../src/domain/course/certificate-lesson'
@@ -28,7 +28,6 @@ import {
   ContentNotFoundError,
   LessonNotFoundError,
   NoPublishedLessonError,
-  NoShowcaseBlockError,
 } from '../../src/domain/course/course.errors'
 import { quizGateFingerprint } from '../../src/domain/course/quiz'
 import { LessonDraftConflictError } from '../../src/domain/learning/lesson-draft.errors'
@@ -293,9 +292,12 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
       draft.document.blocks.map((b) => ({ id: b.id, kind: b.content.kind })),
     )
     if (invalid) issues.push({ message: invalid })
+    const blocks = []
     for (const block of draft.document.blocks) {
       try {
-        assertBlockCoherent(parsePublishedLessonBlock(block.content), this.studioPolicy)
+        const content = parsePublishedLessonBlock(block.content)
+        assertBlockCoherent(content, this.studioPolicy)
+        blocks.push({ id: block.id, content })
       } catch (error) {
         issues.push({
           blockId: block.id,
@@ -309,7 +311,7 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
     for (const video of draft.document.plannedVideos)
       if (!video.videoId || !readyVideoIds.includes(video.videoId))
         issues.push({ blockId: video.blockId, message: 'Vídeo pendente' })
-    issues.push(...studioSectionCompletionIssues(draft.document.sections, draft.document.blocks))
+    issues.push(...lessonDraftSectionIssues(draft.document, blocks))
     return issues
   }
   async publish(
@@ -345,8 +347,6 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
         ? await startArtSlotGuard(this.courses, lesson.courseId)
         : null
     const previousSections = this.learning.structures.get(lessonId)
-    const hadShowcase =
-      (await this.courses.listCourseIdsWithShowcaseBlock([lesson.courseId])).length > 0
     const blocks = draft.document.blocks.map((b, sortOrder) => {
       const content = canonicalizeBlockContent(
         parsePublishedLessonBlock(b.content),
@@ -381,15 +381,6 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
       for (const block of blocks)
         if (block.content.kind === 'pinta' && block.content.chain)
           await assertPintaChainTypeMatches(this.courses, lesson.courseId, block.content, block.id)
-      const course = await this.courses.findCourseById(lesson.courseId)
-      if (
-        hadShowcase &&
-        course?.status === 'published' &&
-        course.audience === 'kids' &&
-        course.careerSlot !== null &&
-        !(await this.courses.listCourseIdsWithShowcaseBlock([lesson.courseId])).length
-      )
-        throw new NoShowcaseBlockError()
     } catch (error) {
       this.courses.blocks = previous
       throw error

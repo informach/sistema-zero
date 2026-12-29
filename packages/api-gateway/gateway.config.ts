@@ -1,18 +1,78 @@
+import { ACTIVITY_MATERIAL_CONFIRM_CONSUMER } from '@sistemazero/core/activity-library'
+import {
+  CURRENT_OWNED_LESSON_BASE_PATH,
+  CurrentOwnedLessonOperationSchema,
+} from '@sistemazero/core/creations/current-owned-lesson'
+import { GUARDED_PROFILE_DISCOVERY_PATH } from '@sistemazero/core/family-identity/guarded-profile-discovery'
+import { SUPERADMIN_ONLY, TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import { SECTION_PYTHON_PROJECT_TEST_BODY_BYTES } from '@sistemazero/core/learning'
 import { MORADA_LIMITS } from '@sistemazero/core/morada/schema'
 import {
   ZAPPY_KNOWLEDGE_BACKFILL_RATE_LIMIT_PER_MINUTE,
   ZAPPY_SOURCE_REQUEST_MAX_BYTES,
 } from '@sistemazero/core/zappy'
+import { accessRightsGatewayRoutes } from './src/infrastructure/config/access-rights-routes'
+import { activityLibraryGatewayRoutes } from './src/infrastructure/config/activity-library-routes'
+import { activityPlayerGatewayRoutes } from './src/infrastructure/config/activity-player-routes'
+import { aiGatewayFromEnv } from './src/infrastructure/config/ai-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
+import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
+import { bandAuthoringGatewayRoutes } from './src/infrastructure/config/band-authoring-routes'
+import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
+import { canonicalCreationsGatewayRoutes } from './src/infrastructure/config/canonical-creations-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
+import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
+import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
+import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
+import { creationSourceCutAdminGatewayRoutes } from './src/infrastructure/config/creation-source-cut-admin-routes'
+import { earlyExitAuthorityGatewayRoutes } from './src/infrastructure/config/early-exit-authority-routes'
+import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
+import { familyAccountGatewayRoutes } from './src/infrastructure/config/family-account-routes'
+import { familyDirectoryGatewayRoutes } from './src/infrastructure/config/family-directory-routes'
+import { familyEarlyExitGatewayRoutes } from './src/infrastructure/config/family-early-exit-routes'
+import {
+  adultRemovalAdminGatewayRoutes,
+  familyIdentityGatewayRoutes,
+} from './src/infrastructure/config/family-identity-routes'
+import { familyMembershipGatewayRoutes } from './src/infrastructure/config/family-membership-routes'
+import { familyOrderGatewayRoutes } from './src/infrastructure/config/family-order-routes'
+import {
+  FAMILY_PAUSE_RETURN_ROUTE_ID,
+  familyPauseGatewayRoutes,
+} from './src/infrastructure/config/family-pause-routes'
+import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
+import { familyRiderReviewGatewayRoutes } from './src/infrastructure/config/family-rider-review-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
+import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
+import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
+import { learningHistoryGatewayRoutes } from './src/infrastructure/config/learning-history-routes'
+import { multiplayerGatewayFromEnv } from './src/infrastructure/config/multiplayer-routes'
+import {
+  PARENT_REPORT_SOURCE_ROUTE_ID,
+  parentReportGatewayRoutes,
+} from './src/infrastructure/config/parent-report-routes'
 import {
   pintaCausalRoutes,
-  pintaRecoveryHelpRoute,
   studioSealedRoutes,
 } from './src/infrastructure/config/pinta-causal-routes'
+import { profileMergeGatewayRoutes } from './src/infrastructure/config/profile-merge-routes'
+import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
+import {
+  schoolLessonCreationsGatewayRoutes,
+  schoolLessonDeliveriesGatewayRoutes,
+} from './src/infrastructure/config/school-lesson-creations-routes'
+import { lessonCurriculumRefsGatewayRoutes } from './src/infrastructure/config/school-licenses-routes'
+import { schoolOriginLessonCreationsGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-creations-routes'
+import { schoolOriginLessonDeliveriesGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-deliveries-routes'
+import { schoolWallRuntimeGatewayRoutes } from './src/infrastructure/config/school-wall-routes'
+import { sponsoredPlayGatewayRoutes } from './src/infrastructure/config/sponsored-play-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
+import {
+  supportChannelsHelpdeskRoutes,
+  supportRoutingGatewayRoutes,
+} from './src/infrastructure/config/support-routing-routes'
+import { teamAuthorityGatewayRoutes } from './src/infrastructure/config/team-authority-routes'
+import { teamOperationsGatewayRoutes } from './src/infrastructure/config/team-operations-routes'
 
 /**
  * Config declarativa do gateway. Adicionar/expor um serviço = editar este arquivo
@@ -129,6 +189,13 @@ const AUTH_ALLOWED_CIDRS = (process.env.AUTH_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
 // /messaging/send — Fase 5, 07/2026). Espelha o auth/fiscal. DEVE bater com o
 // MEMBERS_HMAC_SECRET do members.
 const MEMBERS_HMAC_SECRET = process.env.MEMBERS_HMAC_SECRET ?? ''
+const MESSAGING_HMAC_SECRET = process.env.MESSAGING_HMAC_SECRET ?? ''
+// Identidade nominal atual para o Admin da IA; nunca habilita outras rotas.
+const AI_HMAC_SECRET = process.env.AI_HMAC_SECRET?.trim() ?? ''
+const AI_ALLOWED_CIDRS = (process.env.AI_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
+  .split(',')
+  .map((value) => value.trim())
+  .filter(Boolean)
 const MEMBERS_ALLOWED_CIDRS = (process.env.MEMBERS_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
   .split(',')
   .map((c) => c.trim())
@@ -137,6 +204,13 @@ const MEMBERS_ALLOWED_CIDRS = (process.env.MEMBERS_ALLOWED_CIDRS ?? '0.0.0.0/0,:
 // depois de executar acesso, piloto, segurança infantil, RAG e quota.
 const MEMBER_SHELL_HMAC_SECRET = process.env.MEMBER_SHELL_HMAC_SECRET ?? ''
 const MEMBER_SHELL_ALLOWED_CIDRS = (process.env.MEMBER_SHELL_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
+  .split(',')
+  .map((c) => c.trim())
+  .filter(Boolean)
+// O BFF do Admin como consumer HMAC (P1-10): confirma o material da biblioteca de atividades
+// depois de reler o objeto e conferir o SHA-256. Condicional: sem segredo, nada é confirmado.
+const ADMIN_HMAC_SECRET = process.env.ADMIN_HMAC_SECRET ?? ''
+const ADMIN_ALLOWED_CIDRS = (process.env.ADMIN_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
   .split(',')
   .map((c) => c.trim())
   .filter(Boolean)
@@ -306,6 +380,16 @@ const config: GatewayConfigInput = {
   // precisa liberar origem; mantenha restritivo se algum dia expor ao browser.
   cors: { origins: ['*'], credentials: false },
   consumers: [
+    ...(MESSAGING_HMAC_SECRET
+      ? [
+          {
+            id: 'messaging',
+            hmacSecret: MESSAGING_HMAC_SECRET,
+            allowedCidrs: ['0.0.0.0/0', '::/0'],
+            allowedRouteIds: [PARENT_REPORT_SOURCE_ROUTE_ID],
+          },
+        ]
+      : []),
     // Credencial própria do Payments: não concede operações de outros serviços.
     ...(PAYMENTS_HMAC_SECRET
       ? [
@@ -318,6 +402,12 @@ const config: GatewayConfigInput = {
               'messaging-message-get',
               'messaging-message-suppress',
               'messaging-intent-suppress',
+              FAMILY_PAUSE_RETURN_ROUTE_ID,
+              // Conferência de mensalidades: o Auth confirma a sessão do operador a cada leitura.
+              'auth-early-exit-own-session',
+              // Mesa da família, lote 6: a família da conta e os contatos dos adultos (avisos).
+              'auth-internal-family-commerce-authority',
+              'auth-internal-users-emails',
             ],
           },
         ]
@@ -367,6 +457,27 @@ const config: GatewayConfigInput = {
             id: 'member-shell',
             hmacSecret: MEMBER_SHELL_HMAC_SECRET,
             allowedCidrs: MEMBER_SHELL_ALLOWED_CIDRS,
+          },
+        ]
+      : []),
+    ...(AI_HMAC_SECRET
+      ? [
+          {
+            id: 'ai',
+            hmacSecret: AI_HMAC_SECRET,
+            allowedCidrs: AI_ALLOWED_CIDRS,
+            allowedRouteIds: ['auth-early-exit-own-session'],
+          },
+        ]
+      : []),
+    ...(ADMIN_HMAC_SECRET
+      ? [
+          {
+            id: ACTIVITY_MATERIAL_CONFIRM_CONSUMER,
+            hmacSecret: ADMIN_HMAC_SECRET,
+            allowedCidrs: ADMIN_ALLOWED_CIDRS,
+            // Só a confirmação de material: o Admin não ganha outras rotas por HMAC.
+            allowedRouteIds: ['members-activity-libraries-internal-material-confirm'],
           },
         ]
       : []),
@@ -497,6 +608,10 @@ const config: GatewayConfigInput = {
     },
   },
   routes: [
+    ...parentReportGatewayRoutes({
+      members: membersInternalTransforms,
+      messaging: messagingInternalTransforms,
+    }),
     // Funil → gateway (HMAC de borda) → payments (gateway re-assina).
     {
       id: 'payments-create',
@@ -526,6 +641,15 @@ const config: GatewayConfigInput = {
       // pollando a cada 3s — dimensionado p/ pico de lançamento.
       rateLimit: { max: 3000, windowMs: 60_000, by: 'principal' },
     },
+    {
+      id: 'payments-lookup',
+      methods: ['POST'],
+      pathPattern: '/payments/lookup',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      upstreamAuth: 'resign',
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
     // Assinatura de cartão (checkout recorrente do funil). Mesmo perfil do
     // `payments-create` (HMAC de borda + resign); o path repassa como está —
     // o payments serve `POST /subscriptions` direto. Síncrona na Efí (plano +
@@ -549,6 +673,22 @@ const config: GatewayConfigInput = {
       upstreamAuth: 'resign',
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
+    // Famílias e Escolas, lote 15: a troca de plano da família cancela a assinatura antiga
+    // (origem `PLAN_CHANGE`; corpo `{origin, accountId, planChangeId}`). Só o funil; o payments
+    // confirma na Efí (por isso o prazo do `payments-create`). Sem `audit`: é S2S, e a trilha fica
+    // na auditoria de cancelamento do payments. Não colide com o GET `/subscriptions/:id` (o
+    // `/cancel` é um segmento a mais).
+    {
+      id: 'member-checkout-subscription-cancel',
+      methods: ['POST'],
+      pathPattern: '/subscriptions/:id/cancel',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      upstreamAuth: 'resign',
+      timeoutMs: 35_000,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // ── Admin de pagamentos (painel @sistemazero/admin) ──────────────────────
     // LEITURA + ações (estorno/cancelar) para o dono operar. JWT + RBAC no gateway
     // (admin/staff); o payments confere os X-Auth-* (requireAdmin, defesa em
@@ -561,7 +701,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/payments',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -571,7 +711,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/payments/:id',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -581,7 +721,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/subscriptions',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -591,7 +731,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/subscriptions/:id',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -601,7 +741,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/stats',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -613,7 +753,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/stats/daily',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -624,7 +764,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/stats/subscriptions',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -634,7 +774,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/ops',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -646,8 +786,10 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/payments/:id/refund',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
+      // Corpo opcional: só a conferência do curso já usado (`courseCreditAcknowledgment`).
+      maxBodyBytes: 1024,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
@@ -657,7 +799,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/subscriptions/:id',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -670,7 +812,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/subscription-recovery/policy',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -680,7 +822,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/payments/admin/subscription-recovery/policy',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 1024,
@@ -731,6 +873,71 @@ const config: GatewayConfigInput = {
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
       transforms: paymentsInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    {
+      // Proposta Família: pausa mensal (cancela a renovação e agenda o lembrete de 30 ou 60 dias).
+      id: 'payments-my-subscription-pause',
+      methods: ['POST'],
+      pathPattern: '/payments/my/subscriptions/:id/pause',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    // Mesa da família, lote 6: a cobrança da família. Qualquer adulto atual vê a assinatura do
+    // pacote e pausa ou cancela a renovação; a família vem do Auth pela conta (o payments chama
+    // `billing_view_scope`), nunca do corpo nem da query. Literal `family-subscriptions` vence
+    // o param `/payments/my/:id`. Pausar e cancelar pedem login recente (no payments).
+    // As leituras da família pedem o Auth (escopo e contatos) por um balde agregado do consumidor
+    // `payments`: o limite por pessoa é baixo para ninguém esgotar o balde de todas as famílias.
+    {
+      id: 'payments-my-family-subscriptions',
+      methods: ['GET'],
+      pathPattern: '/payments/my/family-subscriptions',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // O histórico da família (o Família chama `/api/payments/my?scope=family`; o BFF troca pela
+      // rota própria para o limite menor valer). Literal vence o param `/payments/my/:id`.
+      id: 'payments-my-family-payments',
+      methods: ['GET'],
+      pathPattern: '/payments/my/family-payments',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'payments-my-family-subscription-cancel',
+      methods: ['DELETE'],
+      pathPattern: '/payments/my/family-subscriptions/:id',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    {
+      id: 'payments-my-family-subscription-pause',
+      methods: ['POST'],
+      pathPattern: '/payments/my/family-subscriptions/:id/pause',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      maxBodyBytes: 1024,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
@@ -859,6 +1066,10 @@ const config: GatewayConfigInput = {
       ],
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+      // Lote 15 (Famílias e Escolas): o `status` e o `pay` com a conclusão da troca de plano depois
+      // do pagamento (cancelar a assinatura antiga) passam dos 15 s de sempre. O `enroll-existing-plan`
+      // do lote 14 saiu no E1 do Sistema Zero Escola (04/12/2026); o prazo fica.
+      timeoutMs: 45_000,
     },
     {
       id: 'member-promotions',
@@ -910,11 +1121,26 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30_000, windowMs: 60_000, by: 'principal' },
     },
+    // Autoedição do aluno: JWT na borda, Bearer original e sessão/escopo atuais no Auth.
+    ...(['GET', 'PATCH'] as const).map((method) => ({
+      id: `auth-kids-profile-${method.toLowerCase()}`,
+      methods: [method],
+      pathPattern: '/auth/kids/profile/details',
+      service: 'auth',
+      auth: { required: true as const, mode: 'any' as const, strategies: ['jwt' as const] },
+      authorize: { statuses: ['active' as const] },
+      upstreamAuth: 'passthrough' as const,
+      transforms: authInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: method === 'GET' ? 120 : 30, windowMs: 60_000, by: 'principal' as const },
+      ...(method === 'PATCH' ? { audit: {} } : {}),
+    })),
     // Kids: estas rotas verificam a sessão/credencial no Auth. O passthrough
     // preserva o Bearer; introspecção não usa JWT no gateway para evitar recursão.
     ...[
       'grants/list',
       'grants',
+      'pin',
       'device',
       'redeem',
       'enter',
@@ -1081,7 +1307,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/staff/operations',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       upstreamAuth: 'passthrough',
       maxBodyBytes: 2_032_768,
       timeoutMs: 65_000,
@@ -1171,6 +1397,32 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
     },
+    // Confirmar de novo quem está na sessão regular (senha ou código), antes das ações sensíveis
+    // do responsável. O Auth confere a própria sessão pelo Bearer; o teto por conta segura a
+    // tentativa de adivinhar a senha (a falha também vai ao log do Auth).
+    {
+      id: 'auth-session-step-up',
+      methods: ['POST'],
+      pathPattern: '/auth/session/step-up',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      upstreamAuth: 'passthrough',
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 5, windowMs: 60_000, by: 'principal' },
+    },
+    // O código de confirmação vai só para o e-mail da própria sessão.
+    {
+      id: 'auth-session-step-up-request',
+      methods: ['POST'],
+      pathPattern: '/auth/session/step-up/request',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      upstreamAuth: 'passthrough',
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 3, windowMs: 60_000, by: 'principal' },
+    },
     // Token de DEFINIÇÃO de senha do 1º acesso pós-compra (S2S: funil → auth).
     // HMAC de borda (consumer `funnel`) + injeção do token interno do auth
     // (defesa em profundidade, igual ao members/messaging). SEM `resign`.
@@ -1205,6 +1457,52 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      // P1-02 → P1-05: família de quem compra, gestão para escolher perfis e perfis admitidos.
+      id: 'auth-internal-family-commerce-authority',
+      methods: ['POST'],
+      pathPattern: '/auth/internal/family-commerce-authority',
+      service: 'auth',
+      // Mesa da família, lote 6: o payments lê `billing_view_scope` (a cobrança da família).
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'payments'],
+      },
+      transforms: authInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'auth-activity-demo-retention-recipient',
+      methods: ['POST'],
+      pathPattern: '/auth/internal/activity-demo-retention-recipient',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+      transforms: authInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // Proposta Família, avisos de 30 e 7 dias do plano de 12 meses: e-mail e primeiro nome de
+      // quem comprou, em lotes de até 100 contas. Só por HMAC; nunca JWT nem criança. Desde o lote
+      // 6 da Mesa da família também o payments (os avisos de pausa e cancelamento aos adultos e o
+      // histórico da família); o limite é por consumidor e subiu para o histórico caber.
+      id: 'auth-internal-users-emails',
+      methods: ['POST'],
+      pathPattern: '/auth/internal/users/emails',
+      service: 'auth',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'payments'],
+      },
+      transforms: authInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'auth-jwks',
       methods: ['GET'],
       pathPattern: '/auth/.well-known/jwks.json',
@@ -1227,9 +1525,21 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Só os nomes de quem trabalha no conteúdo (equipe e professores), sem dados da conta: o
+    // admin escolhe autor e revisor por aqui (melhoria do admin, Lote 16).
+    {
+      id: 'auth-admin-teaching-people',
+      methods: ['GET'],
+      pathPattern: '/auth/admin/teaching-people',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     // Criação pelo painel (fluxo CONVITE: senha aleatória + e-mail de definição).
     // Mesmo path literal do list — o matcher distingue pelo MÉTODO. Escrita →
@@ -1240,7 +1550,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: { targetResponseField: 'user.id' },
@@ -1251,7 +1561,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/:id',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -1261,7 +1571,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/:id',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -1276,7 +1586,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/:id',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin'], statuses: ['active'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -1287,10 +1597,23 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/:id/deletion/prepare',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin'], statuses: ['active'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
+    },
+    // Virada, lote V3b ("exclusão sem trava"): o que o prepare responderia, só lendo (sem bloquear
+    // a conta nem gravar nada). O painel confere aqui primeiro. Mesmo papel do prepare; 5
+    // segmentos, literal `eligibility` (GET) não colide com `prepare` (POST).
+    {
+      id: 'auth-admin-user-deletion-eligibility',
+      methods: ['GET'],
+      pathPattern: '/auth/admin/users/:id/deletion/eligibility',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
     // Hidratação de identidade em LOTE (≤100 ids) — usada pelo painel admin (área de
     // membros lista userIds e precisa de nome/email). Leitura → superadmin/admin/staff.
@@ -1300,7 +1623,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/batch',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1312,7 +1635,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/profiles/batch',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1325,7 +1648,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/profiles',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1339,7 +1662,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/:id/impersonate',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -1352,7 +1675,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/:id/resend-invite',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -1365,7 +1688,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/:id/set-password',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -1378,7 +1701,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/users/:id/profiles',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1390,7 +1713,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/auth/admin/audit',
       service: 'auth',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1425,6 +1748,13 @@ const config: GatewayConfigInput = {
     // `x-internal-token` (`authInternalTransforms`); o auth lê o `accountUserId` daí
     // e aplica o ownership. Path literal `/auth/profiles` (2 segmentos) não colide
     // com `/auth/admin/*`. PR2 fará o auth recusar a gestão em sessão DE PERFIL.
+    ...familyIdentityGatewayRoutes(authInternalTransforms),
+    ...familyMembershipGatewayRoutes(authInternalTransforms),
+    // Multiplayer 5.4: os convidados gratuitos do responsável e a sessão de convidado.
+    ...sponsoredPlayGatewayRoutes(authInternalTransforms),
+    ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
+    // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
+    ...profileMergeGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
       methods: ['GET'],
@@ -1479,6 +1809,34 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    // Suporte na área da criança (08/12/2026): a sessão de suporte da conta de um responsável lista
+    // as crianças convertidas e entra, só para olhar, na que tem a autorização `support_access`. O
+    // Auth confere a sessão de suporte, a guarda e a autorização; a entrada emite uma sessão também
+    // de leitura (controle permitido em `impersonation-write`).
+    {
+      id: 'auth-support-children',
+      methods: ['GET'],
+      pathPattern: '/auth/support/children',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    // Mesa da família, lote 6 (16/12/2026): a entrada também vai à auditoria da borda (ator real
+    // pelo `act.sub`, criança no `targetId`). O registro que a família lê é o do Auth
+    // (`support_child_views`, gravado antes da sessão sair); este é a trilha da equipe.
+    {
+      id: 'auth-support-child-view',
+      methods: ['POST'],
+      pathPattern: '/auth/support/children/:id/view',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      audit: {},
     },
     // Os irmãos da criança na sessão de PERFIL (Arquipélago, fase3-12): só id e nome dos outros
     // perfis ativos da mesma conta, para o BFF pôr o nome nos recordes e nas visitas do jogo. O
@@ -1566,7 +1924,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/products',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -1576,7 +1934,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/products/:slug',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -1586,7 +1944,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/offers',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -1596,7 +1954,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/offers/:slug',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -1618,7 +1976,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/coupons',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -1628,10 +1986,49 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/coupons/:id',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    ...familyPricingGatewayRoutes(catalogInternalTransforms),
+    ...familyDirectoryGatewayRoutes({
+      auth: authInternalTransforms,
+      members: membersInternalTransforms,
+      payments: paymentsInternalTransforms,
+    }),
+    ...familyOrderGatewayRoutes({
+      deliveryToken: process.env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
+      membersInternalToken: MEMBERS_INTERNAL_TOKEN,
+    }),
+    ...familyPauseGatewayRoutes({
+      funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
+      payments: paymentsInternalTransforms,
+    }),
+    ...accessRightsGatewayRoutes(membersInternalTransforms),
+    ...scholarshipGatewayRoutes(membersInternalTransforms),
+    // E6 (Sistema Zero Escola): gravar as referências da BNCC da aula (editor de curso do Admin).
+    ...lessonCurriculumRefsGatewayRoutes(membersInternalTransforms),
+    ...supportRoutingGatewayRoutes(membersInternalTransforms),
+    ...editorialGatewayRoutes(membersInternalTransforms),
+    // Trilhas por faixa (T5): faixas, áreas e marcações dos cursos.
+    ...bandAuthoringGatewayRoutes(membersInternalTransforms),
+    ...earlyExitAuthorityGatewayRoutes(authInternalTransforms, FUNNEL_INTERNAL_TOKEN),
+    ...familyEarlyExitGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
+    ...familyRiderReviewGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
+    ...familyAccountGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
+    ...businessMetricsGatewayRoutes({
+      payments: paymentsInternalTransforms,
+      funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
+    }),
+    ...activityPlayerGatewayRoutes(membersInternalTransforms),
+    ...activityLibraryGatewayRoutes(membersInternalTransforms),
+    ...learningHistoryGatewayRoutes(membersInternalTransforms),
+    // Virada das criações, lote V7b-admin: a página "Virada das criações" do Admin.
+    ...creationSourceCutAdminGatewayRoutes(membersInternalTransforms),
+    ...conversationHistoryGatewayRoutes(membersInternalTransforms),
+    ...consentPolicyGatewayRoutes(authInternalTransforms),
+    ...assuranceGatewayRoutes(authInternalTransforms),
+    ...guardianshipPolicyGatewayRoutes(authInternalTransforms),
     // LEITURA admin (listagens paginadas p/ o painel @sistemazero/admin): JWT + RBAC.
     // Caminho `/catalog/admin/*` distinto das leituras públicas `/:slug`.
     {
@@ -1640,7 +2037,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/admin/products',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1651,7 +2048,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/admin/products/:id',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -1661,7 +2058,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/admin/offers',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1671,7 +2068,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/catalog/admin/coupons',
       service: 'catalog',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: catalogInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1711,7 +2108,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/workspaces/:id/cursor',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES, 'professor'], statuses: ['active'] },
       transforms: membersInternalTransforms,
       maxBodyBytes: 4096,
       rateLimit: { max: 360, windowMs: 60_000, by: 'principal' },
@@ -1753,7 +2150,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/sessions/:id/recording/publish',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES, 'professor'], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1763,9 +2160,23 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/sessions/:id/occurrences',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES, 'professor'], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Plano de conteúdo do encontro (proposta Família, Etapa 4): a revisão explícita é só da
+    // administração e auditada (a leitura da equipe passa pelo `members-admin-live-read`).
+    {
+      id: 'members-admin-live-content-plan',
+      methods: ['POST'],
+      pathPattern: '/members/admin/live/sessions/:id/content-plan',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 16_384,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      audit: {},
     },
     {
       id: 'members-live-recording-control',
@@ -1773,7 +2184,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/sessions/:id/recording/:action',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES, 'professor'], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1786,7 +2197,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/lessons/:lessonId/teacher-notes',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1799,7 +2210,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/occurrences/:id/recording/source',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -1809,7 +2220,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/occurrences/:id/recording/vimeo',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       maxBodyBytes: 4096,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
@@ -1822,7 +2233,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/courses/:courseId/cohorts',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       maxBodyBytes: 65_536,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
@@ -1834,7 +2245,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1846,9 +2257,23 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/cohorts/:id',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    // A troca excepcional de um lugar da turma exclusiva depois do início: só a administração,
+    // com o motivo gravado na turma, e auditada aqui também.
+    {
+      id: 'members-admin-live-group-slot-recover',
+      methods: ['POST'],
+      pathPattern: '/members/admin/live/cohorts/:id/group/slots/:slotId/recover',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4096,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
     {
@@ -1857,17 +2282,19 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/live/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      // A professora fora da equipe interna (papel `professor`) também conduz, ajuda e revisa a
+      // gravação: o members confere o escopo dela em cada turma (proposta Família, Etapa 4).
       id: 'members-live-assistance',
       methods: ['POST'],
       pathPattern: '/members/admin/live/workspaces/:id/:action',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES, 'professor'], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -1990,7 +2417,7 @@ const config: GatewayConfigInput = {
         allowedConsumers: ['member-shell'],
       },
       transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'actor.userId' },
+      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'requesterAccountId' },
       maxBodyBytes: 4096,
     },
     {
@@ -2178,148 +2605,14 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
-      id: 'members-adult-journey',
+      id: 'members-kids-platform-context',
       methods: ['GET'],
-      pathPattern: '/members/journey/adult',
+      pathPattern: '/members/kids/platform-context',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
-    ...['/members/journey/masteries', '/members/journey/masteries/evidence'].map(
-      (pathPattern, index): GatewayConfigInput['routes'][number] => ({
-        id: `members-masteries-read-${index}`,
-        methods: ['GET'],
-        pathPattern,
-        service: 'members',
-        auth: { required: true, mode: 'any', strategies: ['jwt'] },
-        authorize: { statuses: ['active'] },
-        transforms: membersInternalTransforms,
-        rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-      }),
-    ),
-    {
-      id: 'members-masteries-submit',
-      methods: ['POST'],
-      pathPattern: '/members/journey/masteries/:areaId/levels/:level/submissions',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 16 * 1024,
-    },
-    ...[
-      '/members/admin/journey/masteries/submissions',
-      '/members/admin/journey/masteries/submissions/:id',
-    ].map((pathPattern, index): GatewayConfigInput['routes'][number] => ({
-      id: `members-masteries-admin-read-${index}`,
-      methods: ['GET'],
-      pathPattern,
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    })),
-    {
-      id: 'members-masteries-review',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/masteries/submissions/:id/review',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 64 * 1024,
-    },
-    {
-      id: 'members-admin-adult-journey',
-      methods: ['GET', 'PUT'],
-      pathPattern: '/members/admin/journey/adult',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    // Kids global policy: read/preview by staff; publication only by own Admin account
-    // (Members also rejects profile/impersonation/context identities before persistence).
-    {
-      id: 'members-admin-kids-journey-policy',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-history',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids/history',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-preview',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preview',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-prepare',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-preparation',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-advance',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id/advance',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-publish',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id/publish',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-gamification-me',
@@ -2359,6 +2652,9 @@ const config: GatewayConfigInput = {
     // Missões (diárias/semanais) + proteção de sequência — recurso do PRÓPRIO perfil
     // (kids). `/missions/me` (3 seg), `/missions/:slug/claim` (4 seg), `/streak-freeze/buy`
     // (3 seg) e `/vacation` (2 seg) NÃO colidem entre si nem com `/gamification/me`.
+    // ⚠️ `/streak-freeze/buy` NÃO vende mais (Famílias e Escolas, lote 3, ECA Digital): o members
+    // responde 410 `STREAK_FREEZE_RETIRED` e nenhum BFF chama. Fica só para o app antigo receber a
+    // recusa clara; não religar a compra. Pode sair quando os apps antigos tiverem saído do ar.
     {
       id: 'members-missions-me',
       methods: ['GET'],
@@ -2509,6 +2805,16 @@ const config: GatewayConfigInput = {
     // identidade do auth e GATEIA pela flag dos pais. `/members/profiles/*` (3 segmentos)
     // não colide com `/members/courses…` nem com o wildcard `/members/admin/*`.
     {
+      id: 'members-public-portfolio',
+      methods: ['GET'],
+      pathPattern: '/members/profiles/:profileId/public/portfolio',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-profile-public',
       methods: ['GET'],
       pathPattern: '/members/profiles/:profileId/public',
@@ -2601,6 +2907,69 @@ const config: GatewayConfigInput = {
       maxBodyBytes: 1024,
     },
     // Pensa: explicit public commands; current capabilities travel only through HMAC.
+    {
+      id: 'members-pensa-boards',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 180, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // As dúvidas em aberto dos quadros (proposta visual do Arquiteto). Antes de `:boardId`.
+      id: 'members-pensa-board-open-questions',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards/open-questions',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-board',
+      methods: ['GET', 'PUT', 'DELETE'],
+      pathPattern: '/members/pensa/boards/:boardId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 180, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 2_100_000,
+    },
+    {
+      id: 'members-pensa-board-versions',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards/:boardId/versions',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-board-version',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards/:boardId/versions/:revision',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-board-help-context',
+      methods: ['POST'],
+      pathPattern: '/members/pensa/boards/:boardId/help-context',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 12, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 4096,
+    },
     {
       id: 'members-pensa-projects',
       methods: ['GET', 'POST'],
@@ -2814,6 +3183,52 @@ const config: GatewayConfigInput = {
     // de PRODUTO (`estudio-completo`/`pinta`) é aplicado pelo members na RESERVA.
     // Literal `creations` no 2º segmento — não colide com `/members/courses…` nem
     // `/members/pensa/*`. Rate mais alto na reserva/commit: é o autosave.
+    // A autoridade atual adulta é resolvida no Members; a borda aceita só o BFF privado.
+    {
+      id: 'auth-guarded-profile-discovery',
+      methods: ['POST'],
+      pathPattern: GUARDED_PROFILE_DISCOVERY_PATH,
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'json-field', field: 'identity.actor.userId' },
+      maxBodyBytes: 4096,
+    },
+    ...CurrentOwnedLessonOperationSchema.options.map((operation) => ({
+      id: `members-current-owned-lesson-${operation}`,
+      methods: ['POST'] as ['POST'],
+      pathPattern: `${CURRENT_OWNED_LESSON_BASE_PATH}/${operation}`,
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any' as const,
+        strategies: ['hmac'] as ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      rateLimit: {
+        max: 600,
+        windowMs: 60_000,
+        by: 'json-field' as const,
+        field: 'actor.accountId',
+      },
+      maxBodyBytes: operation === 'reserve' ? 64 * 1024 : 32 * 1024,
+    })),
+    {
+      id: 'members-creations-tombstones-compact',
+      methods: ['POST'],
+      pathPattern: '/members/creations/tombstones/compact',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
     {
       id: 'members-creations-list',
       methods: ['GET'],
@@ -2869,7 +3284,6 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     ...pintaCausalRoutes(membersInternalTransforms),
-    pintaRecoveryHelpRoute(membersInternalTransforms),
     ...studioSealedRoutes(membersInternalTransforms),
     // ── Molda Cenários: bibliotecas, mundos e cenários 3D (16/11/2026) ──
     ...cenariosRoutes(membersInternalTransforms),
@@ -2886,6 +3300,18 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Mesa da família (15/12/2026): só a faixa de cada criança, para a moldura do Família (uma
+    // leitura por página). A mesma régua do children-stats: `read_progress` de cada perfil no Auth.
+    {
+      id: 'members-children-bands',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children-bands',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 240, windowMs: 60_000, by: 'principal' },
     },
     // Preferência do REPORT semanal dos pais (opt-out) — mesma régua do
     // children-stats: keyada na CONTA; o BFF gateia atrás do portão de senha.
@@ -2909,6 +3335,354 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // Chaves dos pais por criança (aba Limites; Famílias e Escolas, lote 2). O members confere a
+    // posse do perfil pela conta e recusa a sessão de perfil; a política Kids já deixa só o
+    // responsável alcançar /members/parents/*.
+    {
+      id: 'members-parent-child-controls-get',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/controls',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-parent-child-controls-put',
+      methods: ['PUT'],
+      pathPattern: '/members/parents/children/:profileId/controls',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // Tempo de uso (Famílias e Escolas, lote 4; tela B12). Os pais leem o dia e a semana de cada
+    // filho (posse conferida no members, como as chaves); a criança manda o batimento a cada 15 s
+    // com a área visível e o layout lê se o limite chegou. A política Kids já deixa a criança só
+    // em /members/usage/* e o responsável só em /members/parents/*.
+    {
+      id: 'members-parent-child-usage',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/usage',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-course-progress',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/courses/:courseId/progress',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-dashboard',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/dashboard',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-games',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/games',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // "O que contou nas aulas" no acompanhamento do Família: só a sessão do responsável (a política
+    // Kids fecha `/members/parents/*` à criança; o Members confere `read_progress` no Auth).
+    {
+      id: 'members-guardian-lesson-notes',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/lesson-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Os desenhos que a criança fez como resposta na aula (Explorador, 11/12/2026), no mesmo
+    // cartão: só a sessão do responsável (`read_progress` conferido no Members).
+    {
+      id: 'members-guardian-lesson-drawings',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/lesson-drawings',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Criações na área do responsável (16/12/2026): a aba Criações do Família lista e baixa as
+    // criações do Pinta e do Molda da criança (`read_progress`) e manda um arquivo para ela
+    // (`manage_consents`). Só a sessão do responsável: a política Kids fecha `/members/parents/*` à
+    // criança. O arquivo nunca passa pela borda (o BFF guarda no bucket; aqui vai só a chave).
+    {
+      id: 'members-guardian-creations',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-download',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/:creationId/download',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-drops-get',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-drops-post',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-creation-drop-delete',
+      methods: ['DELETE'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops/:dropId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // Os jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026): a lista com os tirados
+    // (`read_progress`), trazer de volta e o nome novo (`manage_consents`). Só a sessão do
+    // responsável: a política Kids fecha `/members/parents/*` à criança.
+    {
+      id: 'members-guardian-studio-games',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/studio-games',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-studio-game-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/studio-games/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-studio-game-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/studio-games/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // Os desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): as mesmas regras dos jogos.
+    {
+      id: 'members-guardian-pinta-drawings',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/pinta-drawings',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-pinta-drawing-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/pinta-drawings/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-pinta-drawing-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/pinta-drawings/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // Os modelos do Molda e as ideias do Pensa (galerias da Faísca, 19/12/2026): as mesmas regras.
+    {
+      id: 'members-guardian-molda-models',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/molda-models',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-molda-model-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/molda-models/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-molda-model-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/molda-models/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As ideias do Pensa: as mesmas três rotas e a baixa do documento do quadro.
+    {
+      id: 'members-guardian-pensa-ideas',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/pensa-ideas',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-pensa-idea-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/pensa-ideas/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-pensa-idea-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/pensa-ideas/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-pensa-idea-download',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/pensa-ideas/:gameId/download',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // O diário de testes do Inventor no acompanhamento (11/12/2026): só a sessão do responsável (a
+    // política Kids fecha `/members/parents/*` à criança; o Members confere `read_progress`).
+    {
+      id: 'members-guardian-lesson-investigations',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/investigations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Os pedidos do Mural do Explorador no Família (11/12/2026): só a sessão do responsável (a
+    // política Kids fecha `/members/parents/*` à criança; o Members confere `manage_consents`).
+    {
+      id: 'members-guardian-mural-pedidos',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/mural-pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-mural-pedidos-decisao',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/mural-pedidos/:id/decisao',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-usage-heartbeat',
+      methods: ['POST'],
+      pathPattern: '/members/usage/heartbeat',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      // Um batimento a cada 15 s por aba (4/min); a folga cobre várias abas e a volta da pausa.
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-usage-today',
+      methods: ['GET'],
+      pathPattern: '/members/usage/today',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-course-detail',
@@ -2936,6 +3710,22 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 1024,
     },
+    // Marco B (B5): o baú no fim de uma unidade da trilha (só a criança; o Members confere a
+    // trilha, a unidade feita e o ledger, um por unidade e perfil). Abre junto os baús dos módulos
+    // dos cursos da unidade.
+    {
+      id: 'members-band-track-unit-chest-claim',
+      methods: ['POST'],
+      pathPattern: '/members/band-tracks/:id/units/:unitId/chest/claim',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+      // Pode abrir os baús de vários cursos antes de responder.
+      timeoutMs: 20_000,
+    },
     {
       id: 'members-course-progress',
       methods: ['GET'],
@@ -2955,6 +3745,30 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+    },
+    // Mesa da família, lote 4 (16/12/2026): a transcrição dos vídeos da aula, sob demanda (o
+    // mesmo acesso da leitura da aula) e a dúvida sobre o curso inteiro, que vira conversa nos
+    // Recados (o Members recusa a criança: a dela é o "Preciso de ajuda").
+    {
+      id: 'members-lesson-transcripts',
+      methods: ['GET'],
+      pathPattern: '/members/courses/:slug/lessons/:lessonId/transcripts',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-help',
+      methods: ['POST'],
+      pathPattern: '/members/courses/:slug/course-help',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
     // Resolução de download de anexo (devolve a localização real do arquivo) —
     // consumida SÓ pelo servidor do community; a storageRef nunca chega ao browser.
@@ -3023,6 +3837,87 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // "Minha lista" (proposta Família 1.8): marcador privado do sujeito, sem acesso nem progresso.
+    // O literal `saved` (2 segmentos depois de `courses`) vence o `:slug` do detalhe; PUT/DELETE
+    // sem corpo, mesmo perfil da classificação.
+    {
+      id: 'members-courses-saved-list',
+      methods: ['GET'],
+      pathPattern: '/members/courses/saved',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-saved-put',
+      methods: ['PUT'],
+      pathPattern: '/members/courses/:slug/saved',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
+    {
+      id: 'members-course-saved-delete',
+      methods: ['DELETE'],
+      pathPattern: '/members/courses/:slug/saved',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
+    // O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador, 12/12/2026).
+    {
+      id: 'members-course-next-step-get',
+      methods: ['GET'],
+      pathPattern: '/members/courses/:slug/next-step',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-next-step-put',
+      methods: ['PUT'],
+      pathPattern: '/members/courses/:slug/next-step',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 2048,
+    },
+    // Onde parei e ideia para casa (Mesa da família, lote 4, 16/12/2026): a lista da pessoa em
+    // todos os cursos (o literal `next-steps` vence o `:slug` do detalhe, como o `saved`) e o
+    // "Marcar como feita" da ideia. Mesmo perfil do próximo passo; o members decide o dono.
+    {
+      id: 'members-course-next-steps-list',
+      methods: ['GET'],
+      pathPattern: '/members/courses/next-steps',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-next-step-idea-patch',
+      methods: ['PATCH'],
+      pathPattern: '/members/courses/:slug/next-step/idea',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
     {
       id: 'members-learning-navigation',
       methods: ['PUT'],
@@ -3090,7 +3985,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/project-checks/test',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 2 * 1024 * 1024,
@@ -3102,7 +3997,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/python-project-checks/test',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SECTION_PYTHON_PROJECT_TEST_BODY_BYTES,
@@ -3173,6 +4068,21 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 20, windowMs: 60_000, by: 'json-field', field: 'actor.userId' },
       maxBodyBytes: 16384,
     },
+    // C1 (Sistema Zero Escola): os rascunhos da aula do tablet pelo transporte privado do BFF.
+    ...schoolLessonCreationsGatewayRoutes(membersInternalTransforms),
+    // C2b: a entrega do desenho do Pinta do crachá, do objeto canônico do C1 (só o BFF, por HMAC).
+    ...schoolLessonDeliveriesGatewayRoutes(membersInternalTransforms),
+    // C3b: os rascunhos da aula em casa do perfil assumido da escola (só o BFF, por HMAC).
+    ...schoolOriginLessonCreationsGatewayRoutes(membersInternalTransforms),
+    // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (só o BFF, por HMAC).
+    ...schoolOriginLessonDeliveriesGatewayRoutes(membersInternalTransforms),
+    // Virada, lote V5: os transportes canônicos de todo sujeito (ferramentas livres, grafo causal do
+    // Pinta e rascunhos da aula), só o BFF por HMAC, escuros antes da V7 (o Members recusa fora de
+    // `canonical`).
+    ...canonicalCreationsGatewayRoutes(membersInternalTransforms),
+    // D2: o ambiente Python do jogo do mural da escola (só o BFF, por HMAC; o Members confere a
+    // fonte de agora). As outras rotas do mural ficam com o módulo do serviço das escolas.
+    ...schoolWallRuntimeGatewayRoutes(membersInternalTransforms),
     {
       id: 'members-gallery-prepare',
       methods: ['POST'],
@@ -3202,6 +4112,317 @@ const config: GatewayConfigInput = {
       id: 'members-profile-palette',
       methods: ['GET', 'PUT'],
       pathPattern: '/members/preferences',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O que a criança conta na aula (11/12/2026): a reflexão do Explorador, a previsão de cada parte
+    // e o "aprendi" do Construtor. A política Kids já deixa a criança em `/members/lessons/*` (o
+    // crachá da escola não alcança: a lista dele é fechada); o Members confere aula e perfil.
+    {
+      id: 'members-lesson-learner-notes-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/learner-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-learner-notes-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/learner-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O desenho como resposta na aula (Explorador, 11/12/2026): o BFF refaz o PNG, guarda no
+    // bucket e manda só a chave e as medidas (corpo pequeno). Mesma política Kids dos registros.
+    {
+      id: 'members-lesson-learner-drawing-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/learner-drawing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-learner-drawing-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/learner-drawing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O diário de testes do Inventor (11/12/2026): os testes da aula, um teste pelo id da tela e os
+    // recentes do perfil todo (Início e Meu espaço). Mesma política Kids dos registros da aula (o
+    // crachá da escola não alcança: a lista dele é fechada); o Members confere aula e perfil.
+    {
+      id: 'members-lesson-investigations-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/investigations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-investigation-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/investigations/:investigationId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      // A subida do aparelho manda os testes guardados um a um, de uma vez.
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-learner-investigations-recent',
+      methods: ['GET'],
+      pathPattern: '/members/learner-investigations/recent',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // "Mostrar uma criação" no Mural do Explorador (11/12/2026): a criança pede para um adulto, e a
+    // publicação do Estúdio confere o pedido aprovado e o fecha. A política Kids já deixa a criança
+    // em `/members/*` (o crachá da escola não alcança: a lista dele é fechada); o Members aceita só o
+    // perfil da criança na própria sessão.
+    {
+      id: 'members-mural-pedidos-get',
+      methods: ['GET'],
+      pathPattern: '/members/mural/pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-mural-pedidos-post',
+      methods: ['POST'],
+      pathPattern: '/members/mural/pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      // A miniatura da criação vai junto (data URL de até 20 mil caracteres).
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-mural-pedidos-liberacao',
+      methods: ['GET'],
+      pathPattern: '/members/mural/pedidos/liberacao',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-mural-pedidos-publicado',
+      methods: ['POST'],
+      pathPattern: '/members/mural/pedidos/:id/publicado',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // A imagem que a criança baixou do Pinta (o Meu acervo do Construtor, 11/12/2026): o Pinta
+    // registra o formato e a data, e o acervo lê numa consulta só. A política Kids já deixa a criança
+    // em `/members/*` (o crachá da escola não alcança); o Members aceita só o perfil da criança.
+    // "Trazer arquivo para a criança" (Criações, 16/12/2026), o lado da criança: o host do Pinta e do
+    // Molda lê os arquivos que o responsável mandou e confirma o que importou. A política Kids deixa
+    // a criança em `/members/*`; o Members aceita só o perfil da criança na própria sessão.
+    {
+      id: 'members-creation-drops-get',
+      methods: ['GET'],
+      pathPattern: '/members/creation-drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-creation-drop-ack',
+      methods: ['POST'],
+      pathPattern: '/members/creation-drops/:dropId/ack',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As marcas dos jogos do Estúdio, o lado da criança (18/12/2026): o "Tirar daqui" grava a
+    // marca e o host do Estúdio lê e confirma as abertas. A política Kids deixa a criança em
+    // `/members/*`; o Members aceita só o perfil da criança na própria sessão.
+    {
+      id: 'members-studio-game-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/studio-game-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-game-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/studio-game-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-studio-game-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/studio-game-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As marcas dos desenhos do Pinta, o lado da criança (19/12/2026): o mesmo jeito dos jogos.
+    {
+      id: 'members-pinta-drawing-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/pinta-drawing-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pinta-drawing-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/pinta-drawing-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-pinta-drawing-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/pinta-drawing-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As marcas dos modelos do Molda e das ideias do Pensa, o lado da criança (19/12/2026).
+    {
+      id: 'members-molda-model-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/molda-model-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-molda-model-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/molda-model-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-molda-model-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/molda-model-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As ideias do Pensa: ler as marcas também apaga de vez as ideias vencidas, no Members.
+    {
+      id: 'members-pensa-idea-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/pensa-idea-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-idea-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/pensa-idea-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-pensa-idea-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/pensa-idea-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-creation-exports-get',
+      methods: ['GET'],
+      pathPattern: '/members/creation-exports',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-creation-exports-post',
+      methods: ['POST'],
+      pathPattern: '/members/creation-exports',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
@@ -3306,6 +4527,43 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'context.playId' },
     },
     {
+      // MP-26: a regra comum de todo player hospedado do Mural (o `/jogar`, o remix, o ambiente
+      // Python público e os arquivos Pro), perguntada pelo BFF assinado ANTES de entregar o que
+      // executa. Sem esta rota a borda respondia 404 e, com a regra ligada na staging, todo jogo
+      // do Mural recusava com 503 (achado da MP-56). Cota por jogo: cada visita pergunta uma vez,
+      // e o jogo popular não pode ser guardado por excesso de pedidos.
+      id: 'members-studio-hosted-play',
+      methods: ['POST'],
+      pathPattern: '/members/internal/studio/hosted-play',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4_096,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'json-field', field: 'playId' },
+    },
+    {
+      // MP-45: o jogo Python da sala de jogo de quem entra. Só o BFF assinado (que leu o jogo da
+      // sala pela borda, com o lugar de quem pede) pergunta; cota por sala.
+      id: 'members-studio-multiplayer-room-runtime',
+      methods: ['POST'],
+      pathPattern: '/members/internal/studio/multiplayer-room-runtime',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 2_000_000,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'context.roomId' },
+    },
+    {
       id: 'members-studio-live-publication-runtime',
       methods: ['POST'],
       pathPattern: '/members/live/workspaces/:id/publication-runtime',
@@ -3341,6 +4599,39 @@ const config: GatewayConfigInput = {
       maxBodyBytes: 2_000_000,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
       timeoutMs: 160_000,
+    },
+    {
+      // O último resultado dos casos de teste por projeto (Arquiteto): o Estúdio grava ao fim de
+      // cada rodada; o Início e o envio leem. Só o dono (o members resolve pela sessão).
+      id: 'members-studio-student-test-runs',
+      methods: ['PUT'],
+      pathPattern: '/members/studio/student-test-runs',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4_096,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-student-test-runs-failing',
+      methods: ['GET'],
+      pathPattern: '/members/studio/student-test-runs/failing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-student-test-runs-project',
+      methods: ['GET'],
+      pathPattern: '/members/studio/student-test-runs/projects/:projectId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-studio-python-analysis',
@@ -3399,6 +4690,28 @@ const config: GatewayConfigInput = {
       id: 'members-molda-submission-get',
       methods: ['GET'],
       pathPattern: '/members/lessons/:lessonId/blocks/:blockId/molda-submission',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-submission',
+      methods: ['POST'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/pensa-submission',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: LESSON_ART_SUBMISSION_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // GET do MESMO path: o quadro que a criança já enviou (retomar num navegador novo).
+    {
+      id: 'members-pensa-submission-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/pensa-submission',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
@@ -3489,6 +4802,27 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
+    // A lista e a exportação são privadas. O Members resolve o titular pela sessão.
+    {
+      id: 'members-certificate-list',
+      methods: ['GET'],
+      pathPattern: '/members/certificates',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-certificate-export',
+      methods: ['GET'],
+      pathPattern: '/members/certificates/:id/export',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Validação PÚBLICA do certificado pelo id (lido do QR — `/validar/:id`): SEM login
     // (o BFF chama server-side, sem Bearer), mas o gateway injeta o `x-internal-token`
     // (a rota do members é interna). Só dados não-sensíveis; rate limit por IP.
@@ -3538,6 +4872,17 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
     {
+      id: 'members-pinta-recovery-help',
+      methods: ['POST'],
+      pathPattern: '/members/teacher-threads/pinta-recovery-help',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
       id: 'members-teacher-thread-reply',
       methods: ['POST'],
       pathPattern: '/members/teacher-threads/:id/messages',
@@ -3568,6 +4913,17 @@ const config: GatewayConfigInput = {
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['hmac'] },
       upstreamAuth: 'resign',
+      rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+    },
+    // Decisão 5 (24/12/2026): estorno total de um pagamento do fluxo antigo (só o funil).
+    {
+      id: 'members-webhook-refund',
+      methods: ['POST'],
+      pathPattern: '/members/webhooks/refund',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      upstreamAuth: 'resign',
+      maxBodyBytes: 4096,
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
     {
@@ -3602,9 +4958,11 @@ const config: GatewayConfigInput = {
       methods: ['POST'],
       pathPattern: '/members/webhooks/grant-manual',
       service: 'members',
-      // allowedConsumers: rota que CONCEDE ACESSO — só o referrals (bolsa) chama.
-      // Sem a allowlist, qualquer consumer HMAC do registry (auth/fiscal/members/
-      // marketing, que só mandam e-mail) alcançaria a concessão com assinatura válida.
+      // allowedConsumers: rota que CONCEDE ACESSO — só o referrals (bolsa) chama. O institutions
+      // (cada mês do plano de cortesia, lote 16 de Famílias e Escolas) saiu no E1 do Sistema Zero
+      // Escola (04/12/2026). Sem a allowlist, qualquer consumer HMAC do registry
+      // (auth/fiscal/members/marketing, que só mandam e-mail) alcançaria a concessão com
+      // assinatura válida.
       auth: {
         required: true,
         mode: 'any',
@@ -3627,7 +4985,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/members',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -3637,7 +4995,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/members/:userId',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -3654,7 +5012,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/profiles-overview',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -3666,19 +5024,44 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/gamification/ranking',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // Trilhas por faixa (U4): o placar de cada faixa para a equipe ("XP e liga"): o ranking do
+      // mês (ou a semana) como as crianças veem, mais quem está fora e o motivo. Só leitura.
+      id: 'members-admin-gamification-band-scoreboard',
+      methods: ['GET'],
+      pathPattern: '/members/admin/gamification/band-scoreboard',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // Trilhas por faixa (U4): a ficha da criança, aba "Trilhas e conquistas" (XP, moedas,
+      // sequência, liga, trilhas e conquistas). Só leitura; 5 segmentos, não colide com as
+      // leituras `/learners/:subjectKind/:subjectId/*` (6 segmentos).
+      id: 'members-admin-learner-scorecard',
+      methods: ['GET'],
+      pathPattern: '/members/admin/learner-scorecards/:profileId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
       // Uso das ferramentas (Pensa/Pinta/Estúdio + Clube/Mural via hub best-effort)
       // por aprendiz da família — cartões da ficha (?profileIds=csv).
       id: 'members-admin-member-tool-usage',
       methods: ['GET'],
-      pathPattern: '/members/admin/members/:userId/tool-usage',
+      pathPattern: '/members/admin/learners/:subjectKind/:subjectId/tool-usage',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -3688,7 +5071,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/members/:userId/gamification',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -3698,29 +5081,40 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/members/:userId/activity',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-admin-member-certificates',
       methods: ['GET'],
-      pathPattern: '/members/admin/members/:userId/certificates',
+      pathPattern: '/members/admin/learners/:subjectKind/:subjectId/certificates',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-admin-member-ratings',
       methods: ['GET'],
-      pathPattern: '/members/admin/members/:userId/ratings',
+      pathPattern: '/members/admin/learners/:subjectKind/:subjectId/ratings',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // Mapa de habilidades (Famílias e Escolas, lote 6): a cobertura da marcação por curso.
+      id: 'members-admin-skills-coverage',
+      methods: ['GET'],
+      pathPattern: '/members/admin/skills/coverage',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     // Analytics de aprendizado (LEITURA staff+): overview por curso + funil por aula.
     // `/analytics/courses` (3 seg) e `/analytics/courses/:courseId` (4 seg) não colidem
@@ -3733,7 +5127,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/course-starts',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
@@ -3744,7 +5138,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/analytics/courses',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -3754,7 +5148,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/analytics/courses/:courseId',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -3766,7 +5160,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/ai-usage',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -3778,7 +5172,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/pensa/funnel',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -3788,7 +5182,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/zappy/knowledge/report',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -3798,7 +5192,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/zappy/metrics',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -3810,7 +5204,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/zappy/questions',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
@@ -3820,7 +5214,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/zappy/knowledge/backfill',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: {
         max: ZAPPY_KNOWLEDGE_BACKFILL_RATE_LIMIT_PER_MINUTE,
@@ -3835,7 +5229,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/zappy/knowledge/sources',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: ZAPPY_SOURCE_REQUEST_MAX_BYTES,
@@ -3846,7 +5240,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/zappy/knowledge/sources/:sourceRef',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -3856,7 +5250,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/entitlements',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       audit: { targetField: 'userId' },
@@ -3867,7 +5261,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/entitlements/:id',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -3882,7 +5276,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/studio-submissions',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -3892,7 +5286,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/studio/authoring-options',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -3902,22 +5296,9 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/studio/authoring-runtime',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       maxBodyBytes: 2_000_000,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-studio-mastery-review-runtime',
-      methods: ['POST'],
-      pathPattern: '/members/admin/studio/mastery-review-runtime',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      // Browser body remains identity-only (4 KiB in the BFF). The server adds
-      // up to 128 exact-key signed asset references, never project/source bytes.
-      maxBodyBytes: 2 * 1024 * 1024,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     // "Já conferi esta entrega" (`/studio-submissions/:blockId/:userId/review`).
@@ -3931,7 +5312,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/studio-submissions/:blockId/:userId/review',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
@@ -3945,7 +5326,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/studio-submissions/:blockId/:userId/restore-previous',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
@@ -3958,12 +5339,23 @@ const config: GatewayConfigInput = {
     // rotas exatas separadas (mesmo padrão da autoria de cursos). Não colidem
     // com `/members/admin/members*` nem com `/members/admin/courses/*`.
     {
+      id: 'members-admin-pedagogical-observation-write',
+      methods: ['POST'],
+      pathPattern: '/members/admin/teacher-threads/:id/pedagogical-observations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 64 * 1024,
+      rateLimit: { max: 60, windowMs: 60000, by: 'principal' },
+    },
+    {
       id: 'members-admin-teacher-threads-read',
       methods: ['GET'],
       pathPattern: '/members/admin/teacher-threads/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -3973,7 +5365,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/teacher-threads/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
@@ -3989,7 +5381,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/challenge/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -3999,7 +5391,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/challenge/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
@@ -4015,7 +5407,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/help/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -4025,7 +5417,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/help/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: HELP_JSON_BODY_BYTES,
@@ -4039,7 +5431,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/lessons/:id/draft',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 2 * 1024 * 1024,
@@ -4050,7 +5442,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/lessons/:id/draft',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 2 * 1024 * 1024,
@@ -4065,7 +5457,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/lessons/:id/draft/published',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 2 * 1024 * 1024,
@@ -4076,7 +5468,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/lessons/:id/draft/:action',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 2 * 1024 * 1024,
@@ -4088,7 +5480,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/lessons/:id/import-preview',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 2 * 1024 * 1024,
@@ -4100,7 +5492,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/lessons/:id/import-learning',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 2 * 1024 * 1024,
@@ -4120,7 +5512,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/courses/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -4130,7 +5522,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/course-publications/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -4140,7 +5532,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/course-publications/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -4151,7 +5543,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/courses/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -4161,7 +5553,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/modules/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -4171,7 +5563,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/lessons/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -4181,9 +5573,35 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/lessons/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Conjuntos de aulas (Famílias e Escolas, lote 18): a tela "Conteúdo › Conjuntos" do Admin.
+    // Molde da autoria dos cursos: LEITURA da equipe, ESCRITA só admin (com trilha e corpo pequeno).
+    // O curinga cobre também a lista e a criação (cauda vazia), `courses` e `:id`; o literal
+    // `lesson-sets` não colide com `lessons/*`. O members repete o `requireAdmin`.
+    {
+      id: 'members-admin-lesson-sets-read',
+      methods: ['GET'],
+      pathPattern: '/members/admin/lesson-sets/*',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-admin-lesson-sets-write',
+      methods: ['POST', 'PATCH', 'DELETE'],
+      pathPattern: '/members/admin/lesson-sets/*',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      audit: {},
     },
     // Leitura admin de blocos (GET `/members/admin/blocks/:id/studio-submissions[/:userId]`):
     // acompanhamento das entregas do Estúdio pelo professor (LEITURA staff+).
@@ -4193,7 +5611,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/blocks/*',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -4205,7 +5623,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/certificates/:id/revoke',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -4219,10 +5637,146 @@ const config: GatewayConfigInput = {
       pathPattern: '/members/admin/users/:id/data',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin'], statuses: ['active'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
+    },
+    // Virada, lote V3b ("exclusão sem trava"): a conferência prévia da purga acima, só leitura.
+    // O Admin chama ANTES de bloquear a conta no Auth; a recusa volta igual. Mesmo papel da purga.
+    // 6 segmentos, literal `deletion-preflight`: não colide com a purga (5 seg, DELETE).
+    {
+      id: 'members-admin-user-purge-preflight',
+      methods: ['GET'],
+      pathPattern: '/members/admin/users/:id/data/deletion-preflight',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-activity-demo-private-claim',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-demo-private/claim',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-activity-demo-private-confirm',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-demo-private/confirm',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-activity-demo-private-fail',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-demo-private/fail',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-claim',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/claim',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-confirm',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/confirm',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-fail',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/fail',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-canonical-retirement-claim',
+      methods: ['POST'],
+      pathPattern: '/members/internal/creation-retirements/claim',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['hmac'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-canonical-retirement-confirm',
+      methods: ['POST'],
+      pathPattern: '/members/internal/creation-retirements/confirm',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['hmac'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-canonical-retirement-fail',
+      methods: ['POST'],
+      pathPattern: '/members/internal/creation-retirements/fail',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['hmac'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-creation-cleanup-claim',
@@ -4305,6 +5859,16 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
     {
+      id: 'messaging-intent-status',
+      methods: ['POST'],
+      pathPattern: '/messaging/intents/status',
+      service: 'messaging',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+      transforms: messagingInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'messaging-intent-suppress',
       methods: ['POST'],
       pathPattern: '/messaging/intents/suppress',
@@ -4323,7 +5887,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/messaging/admin/*',
       service: 'messaging',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       // 06/2026: o messaging exige o x-internal-token TAMBÉM no admin — prova de
       // que os X-Auth-User-* vieram do gateway (igual members/catalog).
       transforms: messagingInternalTransforms,
@@ -4335,7 +5899,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/messaging/admin/*',
       service: 'messaging',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: messagingInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -4372,7 +5936,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/invoices',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -4382,7 +5946,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/invoices/:id',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -4392,7 +5956,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/invoices/:id/pdf',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -4403,7 +5967,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/invoices/:id/retry',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
@@ -4413,7 +5977,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/invoices/:id/cancel',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
@@ -4423,7 +5987,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/invoices/:id/substitute',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
@@ -4433,7 +5997,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/invoices/:id/emit-now',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
@@ -4445,7 +6009,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/invoices',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
@@ -4455,7 +6019,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/fiscal/admin/stats',
       service: 'fiscal',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: fiscalInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -4697,6 +6261,43 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
+    // O Meu acervo do Construtor (11/12/2026): quais criações do Estúdio livre do próprio autor
+    // estão no Mural, numa leitura só (até 50 projetos). Só o BFF assina; o hub devolve só o que é
+    // do ator do JWT.
+    {
+      id: 'hub-showcase-sources',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/showcase-sources',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'all',
+        strategies: ['jwt', 'hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // Lote 17: trocar o jogo de mural (o MESMO post muda de canal). A régua das rotas de
+    // publicação: o BFF assina e a criança vai no JWT; o hub confere o destino pelo vínculo.
+    {
+      id: 'hub-showcase-move',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/showcase-move',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'all',
+        strategies: ['jwt', 'hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'hub-showcase-create-studio-standalone',
       methods: ['POST'],
@@ -4770,11 +6371,119 @@ const config: GatewayConfigInput = {
       transforms: hubInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-claim',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/claim',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-complete',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/complete',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-fail',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/fail',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-claim',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/claim',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-complete',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/complete',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-fail',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/fail',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Jornada do aluno: agregado dos próprios jogos no Mural (publicados + jogadas).
     {
       id: 'hub-my-playable-showcase',
       methods: ['GET'],
       pathPattern: '/hub/my-playable-showcase',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    // Mural "Da minha família" (proposta Família): só a sessão regular do adulto; o Hub pede ao
+    // Auth quem é da família agora e lê os jogos já publicados por referência.
+    {
+      id: 'hub-showcase-family',
+      methods: ['GET'],
+      pathPattern: '/hub/showcase/family',
       service: 'hub',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
@@ -4813,6 +6522,19 @@ const config: GatewayConfigInput = {
       transforms: hubInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Lote 17 (Famílias e Escolas): os murais da criança (o Mural dos Criadores e o de cada
+    // instituição em que ela tem vínculo de aluno, lido do `x-auth-institutions` do token). O
+    // layout do Kids lê uma vez por página. Literal de 2 segmentos, como `/hub/my-threads`.
+    {
+      id: 'hub-my-walls',
+      methods: ['GET'],
+      pathPattern: '/hub/my-walls',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'hub-comment-edit',
       methods: ['PATCH'],
@@ -4824,6 +6546,19 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família, lote 5 (16/12/2026): o AUTOR apaga a própria resposta (apagamento lógico;
+    // o Hub confere que é o autor e devolve a marca "Resposta apagada"). Sem corpo.
+    {
+      id: 'hub-comment-delete',
+      methods: ['DELETE'],
+      pathPattern: '/hub/comments/:id',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    ...communityAgreementsGatewayRoutes(hubInternalTransforms),
     {
       id: 'hub-thread-react-add',
       methods: ['POST'],
@@ -4878,13 +6613,24 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      id: 'hub-protected-report-target',
+      telemetry: 'protected',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/protected-report-target',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['helpdesk'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'hub-thread-report',
       methods: ['POST'],
       pathPattern: '/hub/threads/:id/report',
-      service: 'hub',
+      service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
-      transforms: hubInternalTransforms,
+      transforms: helpdeskInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -4892,12 +6638,59 @@ const config: GatewayConfigInput = {
       id: 'hub-comment-report',
       methods: ['POST'],
       pathPattern: '/hub/comments/:id/report',
+      service: 'helpdesk',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: helpdeskInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Retorno da moderação e pedido de revisão (Famílias e Escolas, lote 7; ECA Digital): só o que
+    // é do próprio ator (as denúncias dele com o desfecho e as publicações dele tiradas do ar).
+    {
+      id: 'hub-my-moderation',
+      telemetry: 'protected',
+      methods: ['GET'],
+      pathPattern: '/hub/my-moderation',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'hub-my-moderation-seen',
+      telemetry: 'protected',
+      methods: ['POST'],
+      pathPattern: '/hub/my-moderation/seen',
       service: 'hub',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
       transforms: hubInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'hub-thread-appeal',
+      methods: ['POST'],
+      pathPattern: '/hub/threads/:id/appeal',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'hub-comment-appeal',
+      methods: ['POST'],
+      pathPattern: '/hub/comments/:id/appeal',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
     },
     // Registro de metadado de anexo (o BFF mint o presigned PUT e chama esta rota).
     {
@@ -4925,13 +6718,37 @@ const config: GatewayConfigInput = {
     // Admin (painel): JWT + RBAC. `/hub/admin/*` distinto das rotas do aluno.
     // LEITURA (GET) → superadmin/admin/staff; ESCRITA → superadmin/admin. Wildcard
     // `/*` casa todos os subpaths (spaces/channels/reorder/pending/reports/...).
+    // Relatos históricos: metadados privados sem alterar o bucket administrativo existente.
+    {
+      id: 'hub-legacy-reports-read',
+      methods: ['GET'],
+      pathPattern: '/hub/admin/reports',
+      service: 'hub',
+      telemetry: 'protected',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal', bucketId: 'hub-admin-read' },
+    },
+    {
+      id: 'hub-legacy-report-resolve',
+      methods: ['POST'],
+      pathPattern: '/hub/admin/reports/:id/resolve',
+      service: 'hub',
+      telemetry: 'protected',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal', bucketId: 'hub-admin-write' },
+    },
     {
       id: 'hub-admin-read',
       methods: ['GET'],
       pathPattern: '/hub/admin/*',
       service: 'hub',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: hubInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -4941,7 +6758,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/hub/admin/*',
       service: 'hub',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: hubInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
@@ -4955,7 +6772,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/hub/admin/users/:id/data',
       service: 'hub',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin'], statuses: ['active'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
       transforms: hubInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
@@ -4984,7 +6801,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/marketing/*',
       service: 'marketing',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: marketingInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -4995,7 +6812,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/marketing/*',
       service: 'marketing',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: marketingInternalTransforms,
       // Roteiros/legendas em markdown são maiores que um login — 512KB.
       maxBodyBytes: 512 * 1024,
@@ -5011,7 +6828,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/marketing/ai/*',
       service: 'marketing',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: marketingInternalTransforms,
       maxBodyBytes: 64 * 1024,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
@@ -5024,7 +6841,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/marketing/accounts/*',
       service: 'marketing',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: marketingInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
@@ -5037,7 +6854,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/marketing/oauth/:network/start',
       service: 'marketing',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: marketingInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
@@ -5082,6 +6899,9 @@ const config: GatewayConfigInput = {
       transforms: helpdeskInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    ...supportChannelsHelpdeskRoutes(helpdeskInternalTransforms),
+    ...teamOperationsGatewayRoutes(helpdeskInternalTransforms),
+    ...teamAuthorityGatewayRoutes(authInternalTransforms, helpdeskInternalTransforms),
     {
       id: 'helpdesk-portal-write',
       methods: ['POST'],
@@ -5102,7 +6922,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/helpdesk/*',
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
@@ -5113,7 +6933,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/helpdesk/*',
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       // Corpos de e-mail/artigos de conhecimento em markdown — 512KB.
       maxBodyBytes: 512 * 1024,
@@ -5127,7 +6947,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/helpdesk/settings',
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
@@ -5139,7 +6959,7 @@ const config: GatewayConfigInput = {
       pathPattern: `/helpdesk/kb/:id/${action}`,
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
@@ -5153,7 +6973,7 @@ const config: GatewayConfigInput = {
       pathPattern,
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60000, by: 'principal' },
@@ -5167,7 +6987,7 @@ const config: GatewayConfigInput = {
       pathPattern,
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       rateLimit: { max: 60, windowMs: 60000, by: 'principal' },
     })),
@@ -5177,7 +6997,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/helpdesk/kb/test-answer',
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 10, windowMs: 60000, by: 'principal' },
@@ -5189,7 +7009,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/helpdesk/connection',
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
@@ -5202,7 +7022,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/helpdesk/oauth/:provider/start',
       service: 'helpdesk',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: helpdeskInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
@@ -5235,7 +7055,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/conversions',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -5248,7 +7068,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/origins',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -5258,7 +7078,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/course-benefits',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -5268,7 +7088,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/course-benefits/:id/results',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -5278,7 +7098,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/acquisitions',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -5288,7 +7108,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/campaigns/:id/results',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -5298,7 +7118,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/ambassadors/:id/results',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -5310,7 +7130,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/ambassador-offers',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
@@ -5322,7 +7142,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/*',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
@@ -5332,7 +7152,7 @@ const config: GatewayConfigInput = {
       pathPattern: '/referrals/admin/*',
       service: 'referrals',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: ['superadmin', 'admin'], statuses: ['active'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: referralsInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
@@ -5563,6 +7383,55 @@ if (ARQUIPELAGO_URL) {
   })
   config.services.arquipelago = arquipelago.service
   config.routes.push(...arquipelago.routes)
+}
+// Instituições (@sistemazero/institutions), só no staging por enquanto. SEM default de propósito:
+// sem INSTITUTIONS_URL o serviço e as rotas não existem e a config segue idêntica (a produção não
+// tem a variável). O token interno DEVE bater com o INTERNAL_API_TOKEN do serviço. Lote 11: o
+// consumidor HMAC `institutions` (INSTITUTIONS_HMAC_SECRET, o MESMO do serviço; opcional, fora do
+// PROD_REQUIRED_SECRETS) e as rotas internas de vínculo do auth, com o token interno do auth.
+// Lote 16: a rota interna do members que contava as famílias pagantes pelo código saiu no E1
+// (04/12/2026), com o plano de cortesia.
+// Lote 17: a sincronização do mural (`PUT /hub/internal/institution-walls/:id`) e a moderação
+// da instituição (`/hub/institution/:id/...`) também moram no módulo, com o token interno do hub.
+// Lote 18: as leituras internas do members para a tarefa (os conjuntos usáveis e as evidências
+// de vários perfis) moram no módulo, com o token interno do members.
+const institutions = institutionsGatewayFromEnv(process.env, sharedResilience, console.warn, {
+  authTransforms: authInternalTransforms,
+  membersTransforms: membersInternalTransforms,
+  hubTransforms: hubInternalTransforms,
+})
+if (institutions) {
+  config.services.institutions = institutions.service
+  config.routes.push(...institutions.routes)
+  if (institutions.consumer) config.consumers?.push(institutions.consumer)
+}
+
+// Serviço de IA (@sistemazero/ai): o único que chama OpenAI, Anthropic e OpenRouter. SEM default:
+// sem AI_URL o serviço e as rotas não existem e a config segue idêntica (rollout à parte). O token
+// interno DEVE bater com o INTERNAL_API_TOKEN do serviço. Consumidores: helpdesk, marketing e
+// member-shell (HMAC); a página IA do Admin lê com JWT da equipe e grava só com admin.
+const ai = aiGatewayFromEnv(process.env, sharedResilience, console.warn)
+if (ai) {
+  config.services.ai = ai.service
+  config.routes.push(...ai.routes)
+}
+
+// Multiplayer (@sistemazero/multiplayer), lote 6.3 (MP-20). SEM default: sem MULTIPLAYER_URL o
+// serviço, as rotas e o socket não existem (o portão RAILWAY_MULTIPLAYER_SERVICE_ID fecha o
+// serviço; a produção não tem a variável). Durante a construção, só a equipe alcança. O token
+// interno DEVE bater com o INTERNAL_API_TOKEN do serviço; MULTIPLAYER_SOCKET_ORIGINS são as
+// origens https exatas que podem abrir o socket.
+const multiplayer = multiplayerGatewayFromEnv(process.env, sharedResilience, console.warn)
+if (multiplayer) {
+  config.services.multiplayer = multiplayer.service
+  config.routes.push(...multiplayer.routes, ...multiplayer.supervision)
+  config.sockets = [...(config.sockets ?? []), multiplayer.socket]
+}
+
+// O Helpdesk compartilha suporte e casos de privacidade/segurança nas mesmas rotas.
+// Protege a rota inteira, sem inspecionar um purpose escolhido pelo navegador.
+for (const route of config.routes) {
+  if (route.service === 'helpdesk') route.telemetry = 'protected'
 }
 
 export default config

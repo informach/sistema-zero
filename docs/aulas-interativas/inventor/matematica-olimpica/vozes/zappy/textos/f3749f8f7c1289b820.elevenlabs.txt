@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um número é quadrado perfeito quando é um número vezes ele mesmo, como 9 é igual a 3 vezes 3. Qual é o menor número que, multiplicado por 12, dá um quadrado perfeito?

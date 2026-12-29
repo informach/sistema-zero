@@ -1,0 +1,1 @@
+[engaging, conversational voice] n é formado por grupos de 4 e mais 3. Somando 1, fecha mais um grupo: resto 0. Em n vezes n, tudo tem grupos de 4, menos 3 vezes 3 é igual a 9, que deixa resto 1.

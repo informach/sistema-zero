@@ -1,6 +1,5 @@
 import { mock } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
 import { StudioAuthoringCatalogSchema } from '@sistemazero/core/studio/authoring-catalog'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { StudioPythonAnalysisAuthorizationSchema } from '@sistemazero/core/studio/python-language-authorization'
@@ -10,7 +9,6 @@ import type {
 } from '@sistemazero/core/studio/runtime-catalog'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { AuthorizeLessonRuntimeService } from '../../../members/src/application/studio/authorize-lesson-runtime.service'
-import { AuthorizePythonAnalysisService } from '../../../members/src/application/studio/authorize-python-analysis.service'
 import { studioLessonBaseline } from '../../../members/src/domain/studio/lesson-baseline'
 import { createStudioRuntimeHosts } from '../../../members/src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../../members/src/domain/studio/runtime-policy'
@@ -19,11 +17,15 @@ import { PYTHON_PROGRAMMING_CODECS } from '../../../studio/src/python/blocks/cat
 import { buildStudioTutorRequest } from '../../../studio/src/studio/tutor'
 import { studioTutorSourceHash } from '../../../studio/src/studio/tutorSafety'
 import type { SessionUser } from '../../src/lib/types'
-import { pensaKidsJourney } from '../pensa-fixtures'
+import { pensaTools } from '../pensa-fixtures'
+import { learnerToolsFixture } from './learner-tools'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
-process.env.OPENROUTER_API_KEY ??= 'test-openrouter-key'
+// Rodado também fora do `bun test` (filho do teste HTTP), sem o preload do setup-env: a IA vai
+// ao serviço pelo gateway, assinada com o segredo do member-shell.
+process.env.GATEWAY_URL ??= 'http://gateway.test'
+process.env.MEMBER_SHELL_HMAC_SECRET ??= 'member-shell-test-secret-32-characters'
 const { createStudioZappyRoutes } = await import('../../src/routes/studio-zappy')
 
 export async function pythonZappyFixture(
@@ -107,7 +109,6 @@ export async function pythonZappyFixture(
   })
   const state = {
     allowed: true,
-    levelSlug: 'hacker' as JourneyLevelSlug,
     adultAi: true,
     policies: 0,
     reservations: 0,
@@ -121,12 +122,10 @@ export async function pythonZappyFixture(
     onGamification: () => {},
     mutate: (value: unknown): unknown => value,
   }
-  const service = new AuthorizePythonAnalysisService({
-    lesson: new AuthorizeLessonRuntimeService(
-      { execute: async () => ({ ...baseline, bound: state.allowed, readOnly: false }) },
-      policy,
-    ),
-  })
+  const service = new AuthorizeLessonRuntimeService(
+    { execute: async () => ({ ...baseline, bound: state.allowed, readOnly: false }) },
+    policy,
+  )
   const subject = studioRuntimeSubject(project)
   const authorization = StudioPythonAnalysisAuthorizationSchema.parse({
     operation: 'analyze',
@@ -174,11 +173,12 @@ export async function pythonZappyFixture(
               {
                 userId: user.id,
                 accountId: user.activeProfile?.accountId ?? user.id,
-                name: 'Bia',
+                subjectKind: user.activeProfile ? 'learner_profile' : 'adult_account',
                 privileged: false,
                 readOnly: false,
               },
-              value,
+              { lessonId, blockId },
+              { ...value, baselineId: baseline.id },
             ),
           ),
         }
@@ -195,12 +195,10 @@ export async function pythonZappyFixture(
       return {
         status: 200,
         body: {
-          level: { slug: state.levelSlug },
-          ...(audience === 'adult'
-            ? { journey: { capabilities: state.adultAi ? ['ai'] : [] } }
-            : {
-                kidsJourney: pensaKidsJourney(state.levelSlug, ['studio', 'pinta', 'ai', 'pensa']),
-              }),
+          tools:
+            audience === 'adult'
+              ? learnerToolsFixture(state.adultAi ? ['ai'] : [], { band: 'realizador' })
+              : pensaTools(['studio', 'pinta', 'ai', 'pensa']),
         },
       }
     },

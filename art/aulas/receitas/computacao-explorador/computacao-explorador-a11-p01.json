@@ -1,0 +1,353 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1726,
+      "y": 188,
+      "escala": 1,
+      "de": {
+        "fala": "Eu quero saber",
+        "offset": -0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-pes-tartaruga",
+      "id": "tartaruga",
+      "x": 597,
+      "y": 291,
+      "escala": 1.45,
+      "de": {
+        "fala": "Eu quero saber",
+        "offset": -0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Aqui no clube"
+    },
+    {
+      "arte": "clube-pes-prato",
+      "id": "pergunta",
+      "x": 1158,
+      "y": 358,
+      "escala": 1,
+      "de": {
+        "fala": "Eu quero saber",
+        "offset": -0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Aqui no clube"
+    },
+    {
+      "arte": "clube-pes-busca0",
+      "id": "busca0",
+      "x": 573,
+      "y": 165,
+      "escala": 1,
+      "de": "Aqui no clube",
+      "ate": "escreveu só tartaruga"
+    },
+    {
+      "arte": "clube-pes-busca1",
+      "id": "busca1",
+      "x": 573,
+      "y": 165,
+      "escala": 1,
+      "de": "escreveu só tartaruga",
+      "ate": "Que palavras"
+    },
+    {
+      "arte": "clube-pes-brinquedo",
+      "id": "brinquedo",
+      "x": 453,
+      "y": 374,
+      "escala": 1,
+      "de": "uma tartaruga de brinquedo",
+      "ate": "Que palavras"
+    },
+    {
+      "arte": "clube-pes-desenho",
+      "id": "desenho",
+      "x": 828,
+      "y": 374,
+      "escala": 1,
+      "de": "desenho de tartaruga",
+      "ate": "Que palavras"
+    },
+    {
+      "arte": "clube-pes-bolo",
+      "id": "bolo",
+      "x": 1203,
+      "y": 374,
+      "escala": 1,
+      "de": "até um bolo",
+      "ate": "Que palavras"
+    },
+    {
+      "arte": "clube-pes-foco",
+      "id": "foco",
+      "x": 1195,
+      "y": 366,
+      "escala": 1,
+      "de": "Por que esse bolo",
+      "ate": "A palavra tartaruga"
+    },
+    {
+      "arte": "clube-pes-busca2",
+      "id": "busca2",
+      "x": 573,
+      "y": 165,
+      "escala": 1,
+      "de": "Que palavras",
+      "ate": {
+        "fala": "Tartaruga e comida",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-pes-busca3",
+      "id": "busca3",
+      "x": 573,
+      "y": 165,
+      "escala": 1,
+      "de": {
+        "fala": "Tartaruga e comida",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Sua vez"
+    },
+    {
+      "arte": "clube-pes-tartaruga",
+      "id": "bicho",
+      "x": 534,
+      "y": 406,
+      "escala": 0.94,
+      "de": {
+        "fala": "Tartaruga e comida",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Sua vez"
+    },
+    {
+      "arte": "clube-pes-prato",
+      "id": "comer",
+      "x": 930,
+      "y": 416,
+      "escala": 0.88,
+      "de": {
+        "fala": "Tartaruga e comida",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Sua vez"
+    },
+    {
+      "arte": "clube-pes-guia",
+      "id": "guia",
+      "x": 1226,
+      "y": 336,
+      "escala": 0.91,
+      "de": "numa página",
+      "ate": "Sua vez"
+    },
+    {
+      "arte": "clube-pes-coelho",
+      "id": "coelho",
+      "x": 854,
+      "y": 138,
+      "escala": 1.85,
+      "de": "Sua vez"
+    },
+    {
+      "arte": "clube-pes-termo0",
+      "id": "termo0",
+      "x": 523,
+      "y": 555,
+      "escala": 1,
+      "de": "Sua vez"
+    },
+    {
+      "arte": "clube-pes-termo1",
+      "id": "termo1",
+      "x": 1001,
+      "y": 555,
+      "escala": 1,
+      "de": "Sua vez"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": {
+        "fala": "Eu quero saber",
+        "offset": -0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "busca1",
+      "plano": "detalhe",
+      "zoom": 1.71,
+      "centroX": 1003,
+      "centroY": 328,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "escreveu só tartaruga",
+      "ate": "uma tartaruga de brinquedo",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "brinquedo",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 998,
+      "centroY": 426,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "uma tartaruga de brinquedo",
+      "ate": "A palavra tartaruga",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "guia",
+      "plano": "detalhe",
+      "zoom": 1.47,
+      "centroX": 1010,
+      "centroY": 433,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "numa página",
+      "ate": "Sua vez",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.18,
+      "centroX": 831,
+      "centroY": 472,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Sua vez"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "o lugar da pesquisa",
+      "pose": "apresentar",
+      "segundos": 1.83
+    },
+    {
+      "ator": "helena",
+      "em": "A palavra tartaruga",
+      "pose": "pensar",
+      "segundos": 1.83
+    },
+    {
+      "ator": "helena",
+      "em": "Que palavras",
+      "pose": "escuta",
+      "segundos": 2.6,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Sua vez",
+      "pose": "apresentar",
+      "segundos": 1.62
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Perguntar o que o animal come.",
+      "ilustracao": "pergunta"
+    },
+    {
+      "acao": "Pesquisar com uma só palavra.",
+      "ilustracao": "busca1"
+    },
+    {
+      "acao": "Avaliar se o resultado ajuda.",
+      "ilustracao": "bolo"
+    },
+    {
+      "acao": "Combinar dois termos.",
+      "ilustracao": "busca3"
+    },
+    {
+      "acao": "Procurar uma fonte sobre bichos.",
+      "ilustracao": "guia"
+    },
+    {
+      "acao": "Pensar na busca do jogo.",
+      "ilustracao": "coelho"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Eu quero saber o que a tartaruga come!",
+      "tomada": "fala-dede-exp-comp-11"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

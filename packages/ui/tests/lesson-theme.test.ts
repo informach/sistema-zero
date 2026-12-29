@@ -75,17 +75,32 @@ test('the creator skin cannot replace application font utilities or source scann
 
 test('the adult build is exactly the generated shared theme and Kids imports its canonical source', () => {
   const root = resolve(import.meta.dir, '../../..')
-  const base = readFileSync(resolve(root, 'packages/community/src/app/globals.css'), 'utf8')
+  const base = readFileSync(resolve(root, 'packages/familia/src/app/globals.css'), 'utf8')
   const canonical = readFileSync(resolve(root, 'packages/ui/src/styles/creator-theme.css'), 'utf8')
   expect(
     readFileSync(
-      resolve(root, 'packages/community/src/app/globals.generated.css'),
+      resolve(root, 'packages/familia/src/app/globals.generated.css'),
       'utf8',
     ).replaceAll('\r\n', '\n'),
   ).toBe(createLessonStyles(base, canonical))
   expect(
     readFileSync(resolve(root, 'packages/community-kids/src/app/globals.css'), 'utf8'),
   ).toContain('@import "@sistemazero/ui/styles/creator-theme.css"')
+})
+
+test('o app Escola (A4) usa o mesmo tema das aulas, gerado e em dia', () => {
+  const root = resolve(import.meta.dir, '../../..')
+  const base = readFileSync(resolve(root, 'packages/escola/src/app/globals.css'), 'utf8')
+  const canonical = readFileSync(resolve(root, 'packages/ui/src/styles/creator-theme.css'), 'utf8')
+  const generated = readFileSync(
+    resolve(root, 'packages/escola/src/app/globals.generated.css'),
+    'utf8',
+  ).replaceAll('\r\n', '\n')
+  expect(generated).toBe(createLessonStyles(base, canonical))
+  // As regras do Escola só valem fora da aula ou na ilha das peças do Escola.
+  expect(generated).toContain(
+    ':where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-lessonbar',
+  )
 })
 
 test('different animations cannot silently replace an animation outside the lesson', () => {
@@ -115,4 +130,16 @@ test('universal rules style the document scrollbar as well as nested scroll area
     '*:where(html:not(:has(.sz-lesson-ui)), html:not(:has(.sz-lesson-ui)) *)::-webkit-scrollbar',
   )
   expect(creator).not.toContain(':where(body:has(.sz-lesson-ui)) *::-webkit-scrollbar')
+})
+
+test('Família e Escola carregam o tabuleiro, os comandos e a orientação das práticas de Computação', () => {
+  for (const host of ['familia', 'escola']) {
+    const css = readFileSync(
+      resolve(import.meta.dir, '../../' + host + '/src/app/globals.generated.css'),
+      'utf8',
+    )
+    const games = css.indexOf('@import "../../../member-shell/src/styles/faisca-games.css"')
+    expect(games).toBeGreaterThan(-1)
+    expect(games).toBeLessThan(css.indexOf('@source "'))
+  }
 })

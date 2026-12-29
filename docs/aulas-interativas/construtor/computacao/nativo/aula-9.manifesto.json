@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-9",
+  "title": "Ateliê da expedição",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um cartaz que se lê de longe\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma tela de cada vez\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Letra e fundo bem diferentes se leem de longe, e a figura precisa contar a mesma história da mensagem, como no cartaz da Debinha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie seu cartaz. Escolha ilustração, mensagem e fundo.",
+                "hints": [
+                  "Comece pela figura que chama sua atenção.",
+                  "Compare a mesma mensagem em dois fundos."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "cartaz",
+                  "historia": "Para o mural da estação, a Debinha fez duas versões do cartaz da coleta de lixo na trilha. Na primeira, as letras amarelas ficaram em cima de um fundo branco, e a figura é um sorvete. “Eu adoro sorvete, por isso desenhei um!” Na segunda, as letras são escuras num fundo claro, e a figura é uma mão de luva pegando uma garrafinha. Afaste o rosto da tela e aponte o cartaz que você consegue ler de longe. O segundo. Quando a letra e o fundo são bem diferentes, a mensagem salta. E a figura do sorvete, por que ela atrapalha, mesmo sendo bonita? Repare como a Debinha trabalhou: mudou uma coisa de cada vez e comparou. Um cartaz junta o que se vê e o que se lê, e as duas coisas precisam contar a mesma história. No seu convite, confira se a imagem combina com a mensagem.",
+                  "titulo": "Um cartaz que se lê de longe",
+                  "quadro": "Todos os temas são da reserva. Não use nomes nem fotos pessoais.",
+                  "grupos": [
+                    {
+                      "nome": "Ilustração",
+                      "opcoes": ["Ave", "Folha", "Sol"]
+                    },
+                    {
+                      "nome": "Mensagem",
+                      "opcoes": ["Visite a reserva", "Cuide da mata", "Observe em silêncio"]
+                    },
+                    {
+                      "nome": "Fundo",
+                      "opcoes": ["Céu", "Areia", "Hortelã"]
+                    }
+                  ],
+                  "exemplo": [1, 2, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "cartaz",
+                  "planos": [
+                    [0, 0, 0],
+                    [0, 0, 1],
+                    [0, 0, 2],
+                    [0, 1, 0],
+                    [0, 1, 1],
+                    [0, 1, 2],
+                    [0, 2, 0],
+                    [0, 2, 1],
+                    [0, 2, 2],
+                    [1, 0, 0],
+                    [1, 0, 1],
+                    [1, 0, 2],
+                    [1, 1, 0],
+                    [1, 1, 1],
+                    [1, 1, 2],
+                    [1, 2, 0],
+                    [1, 2, 1],
+                    [1, 2, 2],
+                    [2, 0, 0],
+                    [2, 0, 1],
+                    [2, 0, 2],
+                    [2, 1, 0],
+                    [2, 1, 1],
+                    [2, 1, 2],
+                    [2, 2, 0],
+                    [2, 2, 1],
+                    [2, 2, 2]
+                  ],
+                  "ajuste": "Escolha um símbolo.",
+                  "tente": "Complete o cartaz com mensagem e cor.",
+                  "explanation": "Você combinou ilustração, texto e cor. Mostre como uma troca mudaria o convite."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Quem assiste vê uma tela de cada vez: comece pelo que chama a atenção e termine com o que fazer, como nas telas das tampinhas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie e apresente duas telas sobre a reserva.",
+                "hints": [
+                  "Que descoberta vai abrir a história?",
+                  "Pense no que os visitantes podem fazer na reserva."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "telas",
+                  "historia": "Uma apresentação é diferente de um cartaz: quem assiste vê uma tela de cada vez, na ordem que você escolheu. Por isso a ordem conta a história. O Dedé fez duas telas sobre as tampinhas do pátio. Uma conta que a turma achou quarenta tampinhas no chão. A outra pede: jogue a tampinha no coletor amarelo. Ele mostrou primeiro o pedido. “Por que eu jogaria a tampinha lá?” Pois é, Zappy: a turma também não entendeu o porquê. Em que ordem você mostraria as duas telas? Pense na resposta. Começar pela descoberta prende a atenção e dá o motivo; terminar com o pedido deixa uma ação na mão. E depois de montar, o que você faria para conferir se a história funciona? Agora é a sua vez: crie o cartaz da reserva. Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!",
+                  "titulo": "Uma tela de cada vez",
+                  "quadro": "Comece com uma descoberta. Termine com uma ação.",
+                  "grupos": [
+                    {
+                      "nome": "Descoberta",
+                      "opcoes": ["Há aves no lago", "A mata guarda nascentes"]
+                    },
+                    {
+                      "nome": "Convite",
+                      "opcoes": ["Faça menos barulho", "Leve o lixo de volta"]
+                    }
+                  ],
+                  "exemplo": [1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "telas",
+                  "planos": [[0, 0], [0, 1], [1, 0], [1, 1]],
+                  "ajuste": "Escolha uma abertura.",
+                  "tente": "Inclua uma ação para quem vai assistir.",
+                  "explanation": "Você fez uma apresentação com começo e convite para agir. Compare com o cartaz de uma tela."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um cartaz que se lê de longe",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma tela de cada vez",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

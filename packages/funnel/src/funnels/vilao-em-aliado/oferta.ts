@@ -1,9 +1,3 @@
-// Página de venda do guia para pais "Transformando o vilão em aliado" (`/kids/vilao-em-aliado`,
-// 25/11/2026). O guia virou curso pago normal (R$ 27 no catálogo, 6 meses de acesso desde 27/11/2026); o presente dele sai
-// pelos links de campanha e de embaixador, que abrem esta mesma página no modo presente. A copy
-// aprovada em 21/11/2026 (`CURSO_PAIS_VILAO`, a do guia gratuito) é a do modo presente; na venda
-// mudam só o que falava de "gratuito", os botões e o bloco de compra. O presente do fim do guia
-// continua surpresa: nada aqui o revela.
 import { CURSO_PAIS_VILAO } from '../../content/curso-pais-vilao'
 import type { EstadoPresente, ImagemPresente } from '../../content/presente'
 
@@ -63,7 +57,7 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
       cta: CTA,
       beneficios: [
         P.hero.beneficios[0] ?? '',
-        'Pagamento único, com 6 meses de acesso',
+        'Pagamento único, com acesso por 6 meses',
         P.hero.beneficios[2] ?? '',
       ],
     },
@@ -80,13 +74,13 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
           return {
             ...item,
             resposta:
-              'Por 6 meses, contados da aprovação do pagamento. Nesse tempo, você pode rever as aulas e consultar a apostila sempre que quiser.',
+              'O acesso avulso dura 6 meses a partir da aprovação do pagamento. Na assinatura, o catálogo fica disponível enquanto o plano estiver ativo. Durante o acesso, você pode rever as aulas e consultar a apostila sempre que quiser.',
           }
-        if (item.pergunta === 'Já tenho conta no Sistema Zero Kids. Preciso de outra?')
+        if (item.pergunta === 'Já tenho conta no Sistema Zero. Preciso de outra?')
           return {
             ...item,
             resposta:
-              'Use na compra o mesmo e-mail da sua conta, e o guia aparece na área dos pais que você já usa.',
+              'Use na compra o mesmo e-mail da sua conta. O guia aparece no Sistema Zero Família, em Aprender.',
           }
         return item
       }),
@@ -94,11 +88,11 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
     formato: {
       ...P.formato,
       itens: P.formato.itens.map((item) =>
-        item.titulo === 'Na área dos pais'
+        item.titulo === 'No Sistema Zero Família'
           ? {
               ...item,
               texto:
-                'O guia fica na sua conta do Sistema Zero Kids por 6 meses, no menu Cursos para pais, e termina com o certificado.',
+                'O guia fica no Sistema Zero Família por 6 meses, em Aprender, e termina com o certificado.',
             }
           : item,
       ),

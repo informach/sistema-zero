@@ -30,9 +30,15 @@ export function ligarSons(ligar: boolean) {
 }
 
 let contexto: AudioContext | null = null
-type Nota = { f: number; em: number; dura: number; vol?: number; tipo?: OscillatorType }
+export type NotaDoSom = {
+  f: number
+  em: number
+  dura: number
+  vol?: number
+  tipo?: OscillatorType
+}
 
-function tocar(notas: readonly Nota[]) {
+export function tocarNotas(notas: readonly NotaDoSom[]) {
   if (typeof window === 'undefined' || !sonsLigados()) return
   try {
     const C =
@@ -66,50 +72,50 @@ function tocar(notas: readonly Nota[]) {
 /** Um som por acontecimento; o "quadro" é um tique, que só toca no Devagar. */
 export const SONS = {
   descoberta: () =>
-    tocar([
+    tocarNotas([
       { f: 659.25, em: 0, dura: 0.38 },
       { f: 987.77, em: 0.13, dura: 0.38 },
     ]),
-  quadro: () => tocar([{ f: 1320, em: 0, dura: 0.05, vol: 0.05, tipo: 'square' }]),
+  quadro: () => tocarNotas([{ f: 1320, em: 0, dura: 0.05, vol: 0.05, tipo: 'square' }]),
   encaixe: () =>
-    tocar([
+    tocarNotas([
       { f: 520, em: 0, dura: 0.08, vol: 0.18, tipo: 'square' },
       { f: 780, em: 0.06, dura: 0.1, vol: 0.14 },
     ]),
   aparece: () =>
-    tocar([
+    tocarNotas([
       { f: 523, em: 0, dura: 0.12 },
       { f: 784, em: 0.08, dura: 0.18 },
     ]),
-  nada: () => tocar([{ f: 220, em: 0, dura: 0.16, vol: 0.12, tipo: 'sine' }]),
+  nada: () => tocarNotas([{ f: 220, em: 0, dura: 0.16, vol: 0.12, tipo: 'sine' }]),
   ponto: () =>
-    tocar([
+    tocarNotas([
       { f: 880, em: 0, dura: 0.1 },
       { f: 1175, em: 0.07, dura: 0.16 },
     ]),
   pegar: () =>
-    tocar([
+    tocarNotas([
       { f: 988, em: 0, dura: 0.1 },
       { f: 1319, em: 0.08, dura: 0.12 },
       { f: 1760, em: 0.16, dura: 0.2 },
     ]),
   tranca: () =>
-    tocar([
+    tocarNotas([
       { f: 140, em: 0, dura: 0.18, vol: 0.25, tipo: 'square' },
       { f: 110, em: 0.16, dura: 0.22, vol: 0.2, tipo: 'square' },
     ]),
   abre: () =>
-    tocar([
+    tocarNotas([
       { f: 523, em: 0, dura: 0.14 },
       { f: 659, em: 0.12, dura: 0.14 },
       { f: 784, em: 0.24, dura: 0.14 },
       { f: 1047, em: 0.36, dura: 0.35 },
     ]),
   escreve: () =>
-    tocar([
+    tocarNotas([
       { f: 2400, em: 0, dura: 0.04, vol: 0.04, tipo: 'sawtooth' },
       { f: 2600, em: 0.07, dura: 0.04, vol: 0.04, tipo: 'sawtooth' },
       { f: 2300, em: 0.14, dura: 0.04, vol: 0.04, tipo: 'sawtooth' },
     ]),
-  borda: () => tocar([{ f: 330, em: 0, dura: 0.12, vol: 0.12, tipo: 'sine' }]),
+  borda: () => tocarNotas([{ f: 330, em: 0, dura: 0.12, vol: 0.12, tipo: 'sine' }]),
 } as const

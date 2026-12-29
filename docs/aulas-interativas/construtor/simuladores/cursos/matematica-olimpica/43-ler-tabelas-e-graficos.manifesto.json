@@ -1,0 +1,364 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-43-ler-tabelas-e-graficos",
+  "title": "Ler tabelas e gráficos",
+  "blocks": [
+    {
+      "key": "video-43-ideia",
+      "plannedVideo": "Título: Título, linha e coluna\n\nFala integral e direção visual no roteiro 43-ler-tabelas-e-graficos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-43-ideia-1",
+      "plannedVideo": "Título: Gráficos de figuras e de colunas\n\nFala integral e direção visual no roteiro 43-ler-tabelas-e-graficos.roteiro.md, Parte 2.\n\nDemonstração dentro da plataforma. Passe os números das fichas para a tabela. Depois, faça o gráfico e responda. As fichas mostram os números. A tabela põe cada um na sua linha. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: leia o título, ache a linha e desça pela coluna.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos livros o 4º ano leu em maio? Toque no número certo da tabela.",
+                "hints": ["Siga a linha do 4º ano até encontrar a coluna de maio."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "tabela",
+                      "linhas": [
+                        {
+                          "texto": "3º ano"
+                        },
+                        {
+                          "texto": "4º ano"
+                        },
+                        {
+                          "texto": "5º ano"
+                        }
+                      ],
+                      "colunas": ["março", "abril", "maio"],
+                      "valores": [[12, 18, 15], [20, 14, 26], [16, 22, 19]]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "Livros lidos",
+                    "linhas": ["De abril a maio, o 4º ano", "leu [] livros a mais."]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Compare abril e maio no 4º ano. Quantos livros a mais?",
+                  "plano": ["Achar o número", "Comparar os meses"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "certo": [1, 2],
+                  "acerto": "É aí que a linha encontra a coluna.",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 40,
+                          "fala": "A pergunta é quantos a mais: tire, não some."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 é o que leu em maio. Quanto passou de abril?"
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Esse é o que mudou desde março. Olhe a coluna de abril."
+                        }
+                      ],
+                      "outro": "Tire os livros de abril dos livros de maio, na linha do 4º ano."
+                    }
+                  ],
+                  "explanation": "Isso! De 14 em abril para 26 em maio: 12 livros a mais."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: antes de contar as figuras, veja quanto vale cada uma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o gráfico de figuras com os votos da tabela. Cada figura vale 5 votos.",
+                "hints": ["Conte de 5 em 5 até chegar ao número da tabela."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "grafico",
+                    "desenho": "figuras",
+                    "titulo": "A fruta preferida",
+                    "categorias": ["maçã", "banana", "uva", "pera"],
+                    "series": [
+                      {
+                        "nome": "votos",
+                        "valores": [20, 40, 15, 25]
+                      }
+                    ],
+                    "passo": 5,
+                    "max": 40,
+                    "unidade": "votos"
+                  },
+                  "painel": {
+                    "titulo": "Os votos",
+                    "linhas": ["Votos ao todo: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Quantos votos foram ao todo?",
+                  "plano": ["Montar o gráfico", "Somar os votos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O gráfico bate com a tabela.",
+                  "registro": [
+                    {
+                      "certo": 100,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 são as figuras. Cada uma vale 5 votos."
+                        }
+                      ],
+                      "outro": "Some os quatro números da tabela."
+                    }
+                  ],
+                  "explanation": "100 votos! São 20 figuras, e cada uma vale 5."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Os clubes da escola",
+              "rever": "As fichas mostram os números. A tabela põe cada um na sua linha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.",
+                "hints": ["As fichas mostram os números. A tabela põe cada um na sua linha."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "ct-2-43-3",
+                  "band": "construtor",
+                  "title": "Os clubes da escola",
+                  "goal": "Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.",
+                  "help": "As fichas mostram os números. A tabela põe cada um na sua linha.",
+                  "apps": ["Planilha", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual clube tem mais crianças?",
+                      "choices": ["Teatro", "Xadrez", "Robótica", "Coral"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Preencher a tabela",
+                      "app": "Planilha",
+                      "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                      "tip": "Toque na célula vazia e escreva o número. Confira o nome da linha.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Fazer o gráfico",
+                      "app": "Planilha",
+                      "say": "Agora toque em Gráfico de barras e compare o tamanho delas.",
+                      "tip": "O botão do gráfico fica no alto da planilha.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        },
+                        {
+                          "key": "grafico",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Olhe a tabela e responda embaixo.",
+                      "tip": "Procure a barra mais alta.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "tabela",
+                    "titulo": "Quem escolheu cada clube",
+                    "colunas": ["Clube", "Crianças"],
+                    "linhas": [
+                      {
+                        "nome": "Teatro",
+                        "valores": [30]
+                      },
+                      {
+                        "nome": "Xadrez",
+                        "valores": [20]
+                      },
+                      {
+                        "nome": "Robótica",
+                        "valores": [60]
+                      },
+                      {
+                        "nome": "Coral",
+                        "valores": [40]
+                      }
+                    ],
+                    "preencher": "escrever",
+                    "coluna": 1,
+                    "comandos": ["grafico", "ordem", "soma"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "ct-2-43-3",
+                  "rules": [
+                    {
+                      "key": "cel:0",
+                      "accept": ["30"],
+                      "hint": "Confira a linha Teatro: o número não é o da ficha."
+                    },
+                    {
+                      "key": "cel:1",
+                      "accept": ["20"],
+                      "hint": "Confira a linha Xadrez: o número não é o da ficha."
+                    },
+                    {
+                      "key": "cel:2",
+                      "accept": ["60"],
+                      "hint": "Confira a linha Robótica: o número não é o da ficha."
+                    },
+                    {
+                      "key": "cel:3",
+                      "accept": ["40"],
+                      "hint": "Confira a linha Coral: o número não é o da ficha."
+                    },
+                    {
+                      "key": "grafico",
+                      "accept": ["2"],
+                      "hint": "Falta tocar em Gráfico de barras."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Robótica"],
+                      "hint": "Procure a barra mais alta."
+                    }
+                  ],
+                  "example": [
+                    ["cel:0", "30"],
+                    ["cel:1", "20"],
+                    ["cel:2", "60"],
+                    ["cel:3", "40"],
+                    ["grafico", "2"],
+                    ["campo:fim", "Robótica"]
+                  ],
+                  "explanation": "A Robótica tem 60 crianças, a barra mais alta. O gráfico mostra o maior sem ler todos os números."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-43-conferir",
+      "plannedVideo": "Título: Olho no engano: a figura que vale mais de um\n\nFala integral e direção visual no roteiro 43-ler-tabelas-e-graficos.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Título, linha e coluna",
+      "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
+      "intent": "explanation",
+      "blockKeys": ["video-43-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-43-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Gráficos de figuras e de colunas",
+      "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
+      "intent": "explanation",
+      "blockKeys": ["video-43-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-43-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: a figura que vale mais de um",
+      "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
+      "intent": "explanation",
+      "blockKeys": ["video-43-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-43-conferir"]
+      }
+    }
+  ]
+}

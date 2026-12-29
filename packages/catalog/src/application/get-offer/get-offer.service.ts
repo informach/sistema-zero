@@ -1,5 +1,7 @@
 import type { Logger } from '@sistemazero/core/logging'
+import { allowsCourseSale } from '../../domain/offer/family-sale'
 import type { OfferAggregate } from '../../domain/offer/offer.aggregate'
+import { OfferNotAvailableError } from '../../domain/offer/offer.errors'
 import type { OfferRepository } from '../../domain/ports/offer-repository.port'
 import type { ProductRepository } from '../../domain/ports/product-repository.port'
 import { ProductNotFoundError } from '../../domain/product/product.errors'
@@ -68,18 +70,31 @@ export class GetOfferService {
       (await this.offers.findBySlug(idOrSlug)) ??
       (isUuid(idOrSlug) ? await this.offers.findById(idOrSlug) : null)
     if (!offer) return null
+    if (offer.content?.commerceModel === 'family_v2')
+      throw new OfferNotAvailableError('Esta oferta exige a entrega familiar por componentes.')
     const resolved = await this.resolver.execute(offer)
     // `maxProfiles` (teto de perfis kids) vem da OFERTA, não do produto. Injeta no
     // fulfillment do entitlement PRIMÁRIO (e descarta qualquer valor legado vindo do
     // produto) → é o que o members congela no snapshot e o auth usa ao criar perfil.
     const offerMaxProfiles = offer.content?.maxProfiles
+    // Lote 13 (Famílias e Escolas): o perfil extra SOMA crianças ao teto; mesmo caminho do teto.
+    const offerExtraProfiles = offer.content?.extraProfiles
     let applied = false
+    let extraApplied = false
     const items = resolved.map(toEntitlementView).map((it) => {
       if (!it.fulfillment) return it
-      const { maxProfiles: _legacy, ...fulfillment } = it.fulfillment
-      if (it.isPrimary && offerMaxProfiles) {
-        applied = true
-        return { ...it, fulfillment: { ...fulfillment, maxProfiles: offerMaxProfiles } }
+      const { maxProfiles: _legacy, extraProfiles: _legacyExtra, ...fulfillment } = it.fulfillment
+      if (it.isPrimary && (offerMaxProfiles || offerExtraProfiles)) {
+        if (offerMaxProfiles) applied = true
+        if (offerExtraProfiles) extraApplied = true
+        return {
+          ...it,
+          fulfillment: {
+            ...fulfillment,
+            ...(offerMaxProfiles ? { maxProfiles: offerMaxProfiles } : {}),
+            ...(offerExtraProfiles ? { extraProfiles: offerExtraProfiles } : {}),
+          },
+        }
       }
       return { ...it, fulfillment }
     })
@@ -91,6 +106,13 @@ export class GetOfferService {
         offerId: offer.id,
         offerSlug: offer.slug,
         maxProfiles: offerMaxProfiles,
+      })
+    }
+    if (offerExtraProfiles && !extraApplied) {
+      this.logger.warn('catalog.extra_profiles_unapplied', {
+        offerId: offer.id,
+        offerSlug: offer.slug,
+        extraProfiles: offerExtraProfiles,
       })
     }
     return {
@@ -106,7 +128,8 @@ export class GetOfferService {
     const product = await this.products.findById(offer.productId)
     if (!product) throw new ProductNotFoundError('Produto principal da oferta não encontrado')
     const resolved = await this.resolver.execute(offer)
-    return toOfferView(offer, toProductSummary(product), resolved.map(toEntitlementItemView))
+    const view = toOfferView(offer, toProductSummary(product), resolved.map(toEntitlementItemView))
+    return allowsCourseSale(product, offer, resolved) ? view : { ...view, isAvailable: false }
   }
 }
 

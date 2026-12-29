@@ -1,0 +1,660 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 155,
+      "y": 147,
+      "escala": 1.08
+    },
+    {
+      "id": "zappy",
+      "x": 1602,
+      "y": 225,
+      "escala": 0.84,
+      "de": "Comigo está",
+      "ate": "Debinha tem uma bola"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 519,
+      "y": 229,
+      "escala": 0.95,
+      "de": "Debinha tem uma bola"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1636,
+      "y": 211,
+      "escala": 1,
+      "de": "Dedé tem esse livro",
+      "ate": "É aí que"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-shop",
+      "id": "shop",
+      "x": 707,
+      "y": 220,
+      "escala": 3.5,
+      "de": "o mesmo que a gente",
+      "ate": "Comigo está"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ouro",
+      "x": 731,
+      "y": 252,
+      "escala": 3.25,
+      "de": "Comigo está",
+      "ate": "Também dá"
+    },
+    {
+      "arte": "clube-vila-pig",
+      "id": "guardar",
+      "x": 739,
+      "y": 381,
+      "escala": 2.76,
+      "de": "Também dá",
+      "ate": "Aqui você vai"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "deposito",
+      "x": 866,
+      "y": 156,
+      "escala": 0.93,
+      "de": "Também dá",
+      "ate": "Aqui você vai",
+      "mover": [
+        {
+          "em": {
+            "fala": "Também dá",
+            "offset": 0.38,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 866,
+          "y": 388,
+          "duracao": 0.6,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 477,
+      "y": 360,
+      "escala": 2.12,
+      "de": "Aqui você vai",
+      "ate": "Primeiro a gente"
+    },
+    {
+      "arte": "clube-vila-precos",
+      "id": "precos",
+      "x": 738,
+      "y": 296,
+      "escala": 0.87,
+      "de": "comparar preços",
+      "ate": "Primeiro a gente"
+    },
+    {
+      "arte": "clube-vila-pig",
+      "id": "plano",
+      "x": 1146,
+      "y": 341,
+      "escala": 2.21,
+      "de": "juntar fichas",
+      "ate": "Primeiro a gente"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "poupada",
+      "x": 1244,
+      "y": 215,
+      "escala": 0.77,
+      "de": "juntar fichas",
+      "ate": "Primeiro a gente",
+      "mover": [
+        {
+          "em": "para um plano",
+          "x": 1244,
+          "y": 364,
+          "duracao": 0.64,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "duvida",
+      "x": 782,
+      "y": 332,
+      "escala": 1.77,
+      "de": "Primeiro a gente",
+      "ate": "Debinha tem uma bola"
+    },
+    {
+      "arte": "clube-vila-ball",
+      "id": "ball",
+      "x": 728,
+      "y": 389,
+      "escala": 1.41,
+      "de": "Debinha tem uma bola",
+      "ate": "É aí que"
+    },
+    {
+      "arte": "clube-vila-ideia",
+      "id": "sonho",
+      "x": 640,
+      "y": 88,
+      "escala": 0.88,
+      "de": "quer muito",
+      "ate": "Dedé tem esse livro"
+    },
+    {
+      "arte": "clube-vila-book",
+      "id": "desejo",
+      "x": 710,
+      "y": 119,
+      "escala": 1.18,
+      "de": "quer muito",
+      "ate": "Dedé tem esse livro"
+    },
+    {
+      "arte": "clube-vila-book",
+      "id": "book",
+      "x": 1153,
+      "y": 392,
+      "escala": 1.41,
+      "de": "Dedé tem esse livro",
+      "ate": "É aí que"
+    },
+    {
+      "arte": "clube-vila-ideia",
+      "id": "ideia",
+      "x": 1210,
+      "y": 95,
+      "escala": 0.86,
+      "de": "ele queria",
+      "ate": "É aí que"
+    },
+    {
+      "arte": "clube-vila-cartas",
+      "id": "cartas",
+      "x": 1270,
+      "y": 130,
+      "escala": 0.54,
+      "de": "ele queria",
+      "ate": "É aí que"
+    },
+    {
+      "arte": "clube-vila-troca",
+      "id": "troca",
+      "x": 942,
+      "y": 404,
+      "escala": 1,
+      "de": "Será que essa troca",
+      "ate": "É aí que"
+    },
+    {
+      "arte": "clube-vila-impasse",
+      "id": "impasse",
+      "x": 966,
+      "y": 417,
+      "escala": 0.96,
+      "de": {
+        "fala": "Não deu porque",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É aí que"
+    },
+    {
+      "arte": "clube-vila-escambo",
+      "id": "escambo",
+      "x": 849,
+      "y": 609,
+      "escala": 1,
+      "de": "se chama escambo",
+      "ate": "É aí que"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "solucao",
+      "x": 848,
+      "y": 304,
+      "escala": 2.34,
+      "de": "É aí que",
+      "ate": "Debinha compra"
+    },
+    {
+      "arte": "clube-vila-livraria",
+      "id": "livraria",
+      "x": 773,
+      "y": 198,
+      "escala": 1.16,
+      "de": "Debinha compra",
+      "ate": "Aqui cada ficha"
+    },
+    {
+      "arte": "clube-vila-book",
+      "id": "vitrine",
+      "x": 992,
+      "y": 378,
+      "escala": 1.82,
+      "de": "Debinha compra",
+      "ate": "Aqui cada ficha"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "coin",
+      "x": 1020,
+      "y": 267,
+      "escala": 2.18,
+      "de": "Aqui cada ficha",
+      "ate": "o livro custa"
+    },
+    {
+      "arte": "clube-vila-preco",
+      "id": "preco",
+      "x": 935,
+      "y": 178,
+      "escala": 1.15,
+      "de": "o livro custa",
+      "ate": "e leva o livro"
+    },
+    {
+      "arte": "clube-vila-carteira",
+      "id": "carteira",
+      "x": 695,
+      "y": 380,
+      "escala": 1,
+      "de": "Debinha tem cinco"
+    },
+    {
+      "arte": "clube-vila-destino",
+      "id": "destino",
+      "x": 1190,
+      "y": 380,
+      "escala": 1,
+      "de": "Debinha tem cinco"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pago-0",
+      "x": 715,
+      "y": 492,
+      "escala": 0.7,
+      "de": "Debinha tem cinco"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pago-1",
+      "x": 790,
+      "y": 492,
+      "escala": 0.7,
+      "de": "Debinha tem cinco"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pago-2",
+      "x": 865,
+      "y": 492,
+      "escala": 0.7,
+      "de": "Debinha tem cinco",
+      "mover": [
+        {
+          "em": {
+            "fala": "Ela entrega uma",
+            "offset": 0.49,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1209,
+          "y": 492,
+          "duracao": 0.5,
+          "arco": 103
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pago-3",
+      "x": 940,
+      "y": 492,
+      "escala": 0.7,
+      "de": "Debinha tem cinco",
+      "mover": [
+        {
+          "em": {
+            "fala": "duas três",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1284,
+          "y": 492,
+          "duracao": 0.5,
+          "arco": 103
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "pago-4",
+      "x": 1015,
+      "y": 492,
+      "escala": 0.7,
+      "de": "Debinha tem cinco",
+      "mover": [
+        {
+          "em": {
+            "fala": "três para a livraria",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1359,
+          "y": 492,
+          "duracao": 0.5,
+          "arco": 103
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-book",
+      "id": "levou",
+      "x": 1003,
+      "y": 165,
+      "escala": 1.62,
+      "de": "e leva o livro",
+      "ate": "Quantas ficaram",
+      "mover": [
+        {
+          "em": {
+            "fala": "e leva o livro",
+            "offset": 0.19,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 742,
+          "y": 215,
+          "duracao": 0.71,
+          "arco": 55
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-anel",
+      "id": "restam-0",
+      "x": 709,
+      "y": 486,
+      "escala": 1,
+      "de": {
+        "fala": "Duas As fichas",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "As fichas gastas"
+    },
+    {
+      "arte": "clube-vila-anel",
+      "id": "restam-1",
+      "x": 784,
+      "y": 486,
+      "escala": 1,
+      "de": {
+        "fala": "Duas As fichas",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "As fichas gastas"
+    },
+    {
+      "arte": "clube-vila-book",
+      "id": "levado",
+      "x": 797,
+      "y": 180,
+      "escala": 1.35,
+      "de": "As fichas gastas"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "o mesmo que a gente",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 797,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "troca",
+      "plano": "detalhe",
+      "zoom": 1.47,
+      "centroX": 1057,
+      "centroY": 427,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Trocar uma coisa",
+      "ate": "É aí que",
+      "compor": [
+        {
+          "ids": ["helena", "zappy", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "carteira",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 1125,
+      "centroY": 442,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Debinha tem cinco",
+      "ate": "e leva o livro",
+      "compor": [
+        {
+          "ids": ["helena", "zappy", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.65,
+      "centroX": 589,
+      "centroY": 423,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Duas As fichas",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "As fichas gastas"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.28,
+      "pose": "aceno",
+      "segundos": 1.27
+    },
+    {
+      "ator": "helena",
+      "em": "Comigo está",
+      "pose": "apresentar",
+      "segundos": 1.64
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos começar",
+      "pose": "e-agora",
+      "segundos": 1.05
+    },
+    {
+      "ator": "helena",
+      "em": "Será que essa troca",
+      "pose": "escuta",
+      "segundos": 2.22,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "É aí que",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Quantas ficaram",
+      "pose": "pensar",
+      "segundos": 2.08,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Mostre nos dedos",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 2.46,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Duas As fichas",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 2.28
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Duas As fichas",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 2.14
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "As fichas gastas",
+        "offset": 1.42,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "escuta",
+      "segundos": 1.73
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mostrar que dá para guardar.",
+      "ilustracao": "guardar"
+    },
+    {
+      "acao": "Identificar a bola da Debinha.",
+      "ilustracao": "ball"
+    },
+    {
+      "acao": "Descobrir o que o Dedé quer.",
+      "ilustracao": "cartas"
+    },
+    {
+      "acao": "Mostrar o impasse.",
+      "ilustracao": "impasse"
+    },
+    {
+      "acao": "Comprar o livro.",
+      "ilustracao": "livraria"
+    },
+    {
+      "acao": "Ver as fichas mudarem de lado.",
+      "ilustracao": "pago-2"
+    },
+    {
+      "acao": "Conferir duas fichas com os dedos.",
+      "ilustracao": "restam-1"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Dinheiro é só para gastar?",
+      "tomada": "fala-zappy-exp-fin-1"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Ela entrega uma",
+          "offset": 0.97,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.115
+      },
+      {
+        "em": {
+          "fala": "duas três",
+          "offset": 0.47,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.115
+      },
+      {
+        "em": {
+          "fala": "três para a livraria",
+          "offset": 0.47,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.115
+      }
+    ]
+  }
+}

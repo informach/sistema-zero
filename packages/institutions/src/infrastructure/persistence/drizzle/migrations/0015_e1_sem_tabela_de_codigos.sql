@@ -1,0 +1,1 @@
+DROP TABLE "institutions"."institution_codes" CASCADE;

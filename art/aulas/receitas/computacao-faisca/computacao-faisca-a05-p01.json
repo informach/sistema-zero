@@ -1,0 +1,826 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-voo-jardim",
+  "retomada": {
+    "arte": "faisca-plano-sala",
+    "em": {
+      "fala": "a abelha tem",
+      "offset": -0.51,
+      "vez": 1
+    },
+    "duracao": 0.37
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 301,
+      "y": 136,
+      "escala": 1.16
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 883,
+      "y": 150,
+      "escala": 1.27,
+      "ate": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      }
+    },
+    {
+      "id": "zappy",
+      "x": 1702,
+      "y": 198,
+      "escala": 0.78,
+      "de": {
+        "fala": "vamos testar",
+        "offset": -0.32,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "aponte onde",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "susto": {
+        "fala": "ih parou",
+        "offset": -0.32,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ué, por que ela parou?",
+      "tomada": "fala-zappy-b4a1f59072b9984b97e1"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "mesa",
+      "arte": "faisca-plano-mesa",
+      "x": 968,
+      "y": 704,
+      "escala": 1,
+      "ate": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      }
+    },
+    {
+      "id": "base",
+      "arte": "faisca-plano-base",
+      "x": 1140,
+      "y": 625,
+      "escala": 1,
+      "ate": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      }
+    },
+    {
+      "id": "meio",
+      "arte": "faisca-plano-meio",
+      "x": 1140,
+      "y": 525,
+      "escala": 1,
+      "ate": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      }
+    },
+    {
+      "id": "telhado",
+      "arte": "faisca-plano-telhado",
+      "x": 1006,
+      "y": 605,
+      "escala": 1,
+      "ate": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": "monta uma",
+          "x": 1103,
+          "y": 405,
+          "duracao": 0.72,
+          "arco": 80,
+          "graus": 0,
+          "encaixarCom": {
+            "ator": "debinha-crianca",
+            "x": 10,
+            "y": 69
+          }
+        },
+        {
+          "em": {
+            "fala": "blocos e",
+            "offset": 0.04,
+            "vez": 1
+          },
+          "x": 1087,
+          "y": 419,
+          "duracao": 0.26,
+          "arco": 0,
+          "graus": -7
+        },
+        {
+          "em": {
+            "fala": "blocos e",
+            "offset": 0.35,
+            "vez": 1
+          },
+          "x": 1096,
+          "y": 405,
+          "duracao": 0.18,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "ela cai",
+            "offset": -0.04,
+            "vez": 1
+          },
+          "x": 1011,
+          "y": 456,
+          "duracao": 0.32,
+          "arco": 26,
+          "graus": -23
+        },
+        {
+          "em": {
+            "fala": "ela cai",
+            "offset": 0.3,
+            "vez": 1
+          },
+          "x": 982,
+          "y": 608,
+          "duracao": 0.25,
+          "arco": 0,
+          "graus": -12
+        },
+        {
+          "em": {
+            "fala": "ela cai",
+            "offset": 0.56,
+            "vez": 1
+          },
+          "x": 993,
+          "y": 607,
+          "duracao": 0.19,
+          "arco": 13,
+          "graus": -10
+        },
+        {
+          "em": {
+            "fala": "e arruma",
+            "offset": -0.29,
+            "vez": 1
+          },
+          "x": 1140,
+          "y": 405,
+          "duracao": 0.8,
+          "arco": 80,
+          "graus": 0,
+          "encaixarCom": {
+            "ator": "debinha-crianca",
+            "x": 10,
+            "y": 69
+          }
+        }
+      ]
+    },
+    {
+      "id": "foco",
+      "arte": "faisca-plano-foco",
+      "x": 979,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "a gente olha",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e arruma",
+        "offset": -0.3,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "a gente olha",
+            "offset": -0.1,
+            "vez": 1
+          },
+          "x": 979,
+          "y": 599,
+          "duracao": 0.02,
+          "arco": 0,
+          "graus": -10
+        }
+      ]
+    },
+    {
+      "id": "campo",
+      "arte": "faisca-voo-tabuleiro",
+      "x": 580,
+      "y": 102,
+      "escala": 1,
+      "de": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "flor",
+      "arte": "faisca-voo-flor",
+      "x": 942,
+      "y": 164,
+      "escala": 1,
+      "de": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "pedra",
+      "arte": "faisca-plano-pedra",
+      "x": 942,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "abelha",
+      "arte": "faisca-voo-abelha",
+      "x": 642,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "ih parou",
+            "offset": -1.05,
+            "vez": 1
+          },
+          "x": 748,
+          "y": 463,
+          "duracao": 0.72,
+          "arco": 11
+        },
+        {
+          "em": {
+            "fala": "ih parou",
+            "offset": -0.25,
+            "vez": 1
+          },
+          "x": 642,
+          "y": 464,
+          "duracao": 0.48,
+          "arco": 20
+        }
+      ]
+    },
+    {
+      "id": "direita",
+      "arte": "faisca-voo-direita",
+      "x": 843,
+      "y": 763,
+      "escala": 1,
+      "de": "uma seta para o lado",
+      "entrada": "crescer"
+    },
+    {
+      "id": "cima",
+      "arte": "faisca-voo-cima",
+      "x": 1081,
+      "y": 763,
+      "escala": 1,
+      "de": "e uma seta para cima",
+      "entrada": "crescer"
+    },
+    {
+      "id": "inicio",
+      "arte": "faisca-plano-teste",
+      "x": 838,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "vamos testar",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela tenta",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "acesa",
+      "arte": "faisca-plano-ativa",
+      "x": 838,
+      "y": 758,
+      "escala": 1,
+      "de": {
+        "fala": "ela tenta",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhe só",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "impacto",
+      "arte": "faisca-plano-choque",
+      "x": 900,
+      "y": 439,
+      "escala": 1,
+      "de": {
+        "fala": "ih parou",
+        "offset": -0.32,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ih parou",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "alerta",
+      "arte": "faisca-plano-alerta",
+      "x": 805,
+      "y": 416,
+      "escala": 0.95,
+      "de": {
+        "fala": "ih parou",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "sabe quando",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "e ela cai",
+      "segundos": 1.4,
+      "alvo": "telhado"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": "sabe quando",
+      "alvo": "telhado",
+      "segundos": 2.43
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "surpresa",
+      "em": "ela cai",
+      "segundos": 1.24,
+      "alvo": "telhado"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": "a gente olha",
+      "segundos": 1.2,
+      "alvo": "telhado"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "comemorar",
+      "em": {
+        "fala": "com um plano",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "segundos": 1.08
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "uma seta para o lado",
+        "offset": 0.27,
+        "vez": 1
+      },
+      "segundos": 1.12,
+      "alvo": "direita"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "e uma seta para cima",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "segundos": 0.95,
+      "alvo": "cima"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "vamos testar",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "segundos": 0.95
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "ela tenta",
+      "segundos": 1.08,
+      "alvo": "abelha"
+    },
+    {
+      "ator": "helena",
+      "pose": "surpresa",
+      "em": {
+        "fala": "ih parou",
+        "offset": -0.32,
+        "vez": 1
+      },
+      "segundos": 0.83,
+      "alvo": "pedra"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "ué por que"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "olhe só",
+      "segundos": 1.1,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "tem uma pedra",
+      "segundos": 1.5,
+      "alvo": "pedra"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "aponte onde"
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": {
+        "fala": "o plano não",
+        "offset": 0.56,
+        "vez": 1
+      },
+      "segundos": 2.23
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "o que você mudaria"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "fica com essa",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "segundos": 1.88
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "vai consertar"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": {
+        "fala": "a gente olha",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -61,
+          "dy": -105,
+          "escala": 1.48
+        },
+        {
+          "ids": ["debinha-crianca", "mesa", "base", "meio", "telhado", "foco"],
+          "dx": 145,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "a gente olha",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "zoom": 1.53,
+      "centroX": 1042,
+      "centroY": 428,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "campo",
+      "de": {
+        "fala": "a abelha tem",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos testar",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["campo", "abelha", "pedra", "flor", "direita", "cima", "alerta"],
+          "dx": 63,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "campo",
+      "de": {
+        "fala": "vamos testar",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "ela tenta",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "campo",
+      "de": {
+        "fala": "ela tenta",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhe só",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "zoom": 1.08,
+      "centroX": 965,
+      "centroY": 529,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -90,
+          "dy": -108,
+          "escala": 1.44
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -72,
+          "dy": 8,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "campo",
+      "de": {
+        "fala": "olhe só",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o plano não",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "o plano não",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -131,
+          "dy": -187,
+          "escala": 1.91
+        },
+        {
+          "ids": ["campo", "abelha", "pedra", "flor", "direita", "cima", "alerta"],
+          "dx": 233,
+          "dy": 9,
+          "escala": 0.99
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": [
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "monta uma",
+          "offset": 0.72,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "ela cai",
+          "offset": 0.55,
+          "vez": 1
+        },
+        "volume": 0.94
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "ela cai",
+          "offset": 0.72,
+          "vez": 1
+        },
+        "volume": 0.49
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "e arruma",
+          "offset": 0.5,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "trilha",
+        "em": "com um plano",
+        "volume": 0.54
+      },
+      {
+        "efeito": "jardim",
+        "em": {
+          "fala": "a abelha tem",
+          "offset": -0.16,
+          "vez": 1
+        },
+        "volume": 0.55
+      },
+      {
+        "efeito": "sinal",
+        "em": "uma seta para o lado",
+        "volume": 0.5
+      },
+      {
+        "efeito": "sinal",
+        "em": "e uma seta para cima",
+        "volume": 0.52
+      },
+      {
+        "efeito": "abelha",
+        "em": {
+          "fala": "ih parou",
+          "offset": -1.06,
+          "vez": 1
+        },
+        "volume": 0.92
+      },
+      {
+        "efeito": "pedra",
+        "em": {
+          "fala": "ih parou",
+          "offset": -0.32,
+          "vez": 1
+        },
+        "volume": 0.67
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Recolocar apenas o bloco que caiu",
+      "ilustracao": "telhado"
+    },
+    {
+      "acao": "Ver a abelha parar no obstáculo",
+      "ilustracao": "pedra"
+    },
+    {
+      "acao": "Localizar o ponto de parada antes de corrigir o plano",
+      "ilustracao": "alerta"
+    }
+  ]
+}

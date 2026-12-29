@@ -143,6 +143,7 @@ export function createGalleryStore(
   const now = options.now ?? (() => Date.now())
   let chain: Promise<unknown> = Promise.resolve()
   let loadPromise: Promise<void> | null = null
+  let syncGeneration = 0
 
   function enqueue<T>(task: () => Promise<T>): Promise<T> {
     const next = chain.catch(() => undefined).then(task)
@@ -448,12 +449,22 @@ export function createGalleryStore(
         const unsubscribe = persistence.subscribe((event) => {
           switch (event.type) {
             case 'sync-start':
+              syncGeneration++
               set({ syncing: true })
               break
-            case 'sync-end':
-              set({ syncing: false })
-              void get().reload()
+            case 'sync-end': {
+              // A conta terminou, mas a galeria ainda precisa ler as peças que chegaram.
+              // Outra busca pode começar enquanto a releitura está na fila.
+              const generation = syncGeneration
+              if (timer) clearTimeout(timer)
+              timer = null
+              void get()
+                .reload()
+                .finally(() => {
+                  if (generation === syncGeneration) set({ syncing: false })
+                })
               break
+            }
             case 'changed':
               if (timer) clearTimeout(timer)
               timer = setTimeout(() => {

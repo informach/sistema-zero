@@ -104,7 +104,17 @@ function setup(
     env.app.handle(
       new Request(`http://localhost/members${path}`, {
         method,
-        headers: { 'content-type': 'application/json', 'x-auth-user-id': USER, ...headers },
+        headers: {
+          'content-type': 'application/json',
+          'x-auth-user-id': USER,
+          ...(audience === 'kids'
+            ? {
+                'x-auth-account-id': headers['x-auth-user-id'] ?? USER,
+                'x-auth-kids-context': 'student',
+              }
+            : {}),
+          ...headers,
+        },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       }),
     )
@@ -130,7 +140,7 @@ describe('objetivos que rodam o jogo, no servidor', () => {
     const headers = {
       'x-auth-user-id': '22222222-2222-4222-8222-222222222222',
       'x-auth-account-id': USER,
-      'x-auth-kids-context': 'child',
+      'x-auth-kids-context': 'student',
     }
     for (const role of ['customer', 'admin']) {
       const actor = { ...headers, 'x-auth-user-role': role, 'x-auth-user-status': 'active' }
@@ -154,7 +164,7 @@ describe('objetivos que rodam o jogo, no servidor', () => {
     const headers = {
       'x-auth-user-id': childId,
       'x-auth-account-id': USER,
-      'x-auth-kids-context': 'child',
+      'x-auth-kids-context': 'student',
     }
     expect((await ctx.check(COM_LACO, headers)).status).toBe(200)
     expect(fake.calls).toHaveLength(1)
@@ -205,6 +215,23 @@ describe('objetivos que rodam o jogo, no servidor', () => {
     expect(fake.calls[0]?.objectives).toEqual([{ id: 'anda', rule: anda }])
     // A criança não recebe o motivo nem a captura (são da equipe).
     expect(JSON.stringify(body)).not.toContain('anBlZw')
+  })
+
+  test('a resposta leva o que o jogo mostrou (coluna "Aconteceu"), sem guardar no progresso', async () => {
+    const executor: ProjectExecutionChecker = {
+      async check(input) {
+        return {
+          results: input.objectives.map((o) => ({ id: o.id, passed: false, observado: '42' })),
+        }
+      },
+    }
+    const ctx = setup(executor)
+    const body = (await (await ctx.check(COM_LACO)).json()) as { results: unknown }
+    expect(body.results).toEqual([
+      { id: 'laco', passed: true },
+      { id: 'anda', passed: false, observado: '42' },
+    ])
+    expect(JSON.stringify((await ctx.read()).sectionProgress)).not.toContain('observado')
   })
 
   test('o objetivo de execução que falha tranca a parte, mesmo com a estrutura certa', async () => {

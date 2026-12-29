@@ -1,9 +1,12 @@
+import { studioAiProviderMetadataValid } from '@sistemazero/core/ai-credits'
+import { ValidationError } from '@sistemazero/core/errors'
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { StudioAiUsageService } from '../../../application/ai-usage/studio-ai-usage.service'
+import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
+import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import { StudioAiUnavailableError } from '../../../domain/ai-usage/studio-ai.errors'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
 
@@ -14,7 +17,10 @@ export function studioAiUsageRoutes(deps: {
   service?: StudioAiUsageService
   internalToken?: string
   accessCheck: AccessCheckService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador). */
+  adultTools?: AdultToolGate
+  /** Chaves dos pais: a conversa desligada recusa reservas novas da criança. */
+  parentControls?: Pick<ParentControlsService, 'aiChatRefusal'>
 }) {
   return new Elysia({ prefix: '/members/internal/studio-ai' })
     .onTransform(({ headers }) => {
@@ -44,12 +50,24 @@ export function studioAiUsageRoutes(deps: {
           !actor.privileged &&
           actor.audience !== 'adult'
         ) {
-          const access = await deps.accessCheck.execute(actor.accountId, ['estudio-completo'])
+          const access = await deps.accessCheck.execute(
+            actor.accountId,
+            ['estudio-completo'],
+            actor.userId,
+          )
           if (
             !access.grants.includes('estudio-completo') &&
             !access.communities.includes('estudio-completo')
           )
             throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo')
+        }
+        if (
+          (action.operation === 'reserve' || action.operation === 'dispatch') &&
+          deps.parentControls
+        ) {
+          // Os pais e a regra do Zappy da escola (E6): a frase diz quem desligou.
+          const refusal = await deps.parentControls.aiChatRefusal(actor)
+          if (refusal) throw new AccessDeniedError(refusal)
         }
         const context = actor.audience === 'adult' ? { audience: 'adult' as const } : {}
         switch (action.operation) {
@@ -61,6 +79,8 @@ export function studioAiUsageRoutes(deps: {
               dispatch: await deps.service.dispatch(actor, action.runId, action.attempt),
             }
           case 'settle':
+            if (!studioAiProviderMetadataValid(action.settlement))
+              throw new ValidationError('Fornecedor/modelo do uso inválido.')
             await deps.service.settle(actor, action.runId, action.settlement)
             return { ok: true }
           case 'finish':
@@ -108,6 +128,10 @@ export function studioAiUsageRoutes(deps: {
                 ),
                 promptTokens: Tokens,
                 completionTokens: Tokens,
+                provider: t.Optional(
+                  t.Union([t.Literal('openai'), t.Literal('anthropic'), t.Literal('openrouter')]),
+                ),
+                model: t.Optional(t.String({ pattern: '^[a-zA-Z0-9_.:/~-]{1,160}$' })),
               }),
             }),
             t.Object({ operation: t.Literal('finish'), runId: Id }),

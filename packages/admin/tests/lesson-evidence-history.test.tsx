@@ -13,9 +13,8 @@ const { LessonEvidenceHistory } = await import(
   '../src/components/professor/lesson-evidence-history'
 )
 
-const LESSON = '7a1b2c3d-0000-4000-8000-000000000001'
+const CONVERSATION = '7a1b2c3d-0000-4000-8000-000000000001'
 const CHILD = '7a1b2c3d-0000-4000-8000-000000000002'
-const ACCOUNT = '7a1b2c3d-0000-4000-8000-000000000003'
 const BLOCK = '7a1b2c3d-0000-4000-8000-000000000004'
 
 function envio(id: string, createdAt: string, script: string): LessonEvidence {
@@ -50,12 +49,7 @@ async function montar(initial: LessonEvidencePage) {
   const root = createRoot(host)
   await act(async () => {
     root.render(
-      <LessonEvidenceHistory
-        initial={initial}
-        lessonId={LESSON}
-        userId={CHILD}
-        accountId={ACCOUNT}
-      />,
+      <LessonEvidenceHistory initial={initial} conversationId={CONVERSATION} userId={CHILD} />,
     )
   })
   return { host, root }
@@ -94,12 +88,12 @@ test('cada envio é uma linha com o próprio projeto, também depois de pedir os
     anteriores.click()
   })
 
-  // Pede a página seguinte da MESMA criança, da MESMA conta e da MESMA aula.
+  // A conversa factual identifica criança/aula; o navegador não escolhe outro dono.
   expect(pedidos).toHaveLength(1)
   const pedido = new URL(pedidos[0] ?? '', 'http://admin.local')
-  expect(pedido.pathname).toBe(`/api/members/lessons/${LESSON}/learning-evidence`)
-  expect(pedido.searchParams.get('userId')).toBe(CHILD)
-  expect(pedido.searchParams.get('accountId')).toBe(ACCOUNT)
+  expect(pedido.pathname).toBe(`/api/members/teacher-threads/${CONVERSATION}/learning-evidence`)
+  expect(pedido.searchParams.has('userId')).toBe(false)
+  expect(pedido.searchParams.has('accountId')).toBe(false)
   expect(pedido.searchParams.get('beforeId')).toBe('ev-2')
 
   // As três versões, uma vez cada, da mais nova para a mais antiga.
@@ -111,8 +105,7 @@ test('cada envio é uma linha com o próprio projeto, também depois de pedir os
   // Cada uma baixa o SEU projeto inteiro (o JSON do resumo também mostra o código de cada versão).
   expect(projetos(host)).toEqual(
     ['ev-3', 'ev-2', 'ev-1'].map(
-      (id) =>
-        `/api/members/lessons/${LESSON}/learning-evidence/${id}?${new URLSearchParams({ userId: CHILD, accountId: ACCOUNT })}`,
+      (id) => `/api/members/teacher-threads/${CONVERSATION}/learning-evidence/${id}`,
     ),
   )
   const codigo = [...host.querySelectorAll('pre')].map((pre) => pre.textContent ?? '')

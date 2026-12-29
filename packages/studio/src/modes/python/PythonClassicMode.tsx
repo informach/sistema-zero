@@ -1,5 +1,7 @@
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
+import { Puzzle } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { AvisoDaArea } from '#ui'
 import { EditorSkeleton } from '../../components/layout/LoadingViews'
 import { isPythonProject } from '../../core/editableProject'
 import {
@@ -96,24 +98,21 @@ function PythonClassicProjectMode({ mode }: { mode: 'blocks' | 'bridge' }) {
   const error = owner?.error ?? selection?.error
   const unavailable =
     !environment || error ? (
-      <div role="alert" className="flex shrink-0 flex-wrap items-center gap-3 p-3 text-sm">
-        <p>
-          {error ??
-            'Os blocos ainda não estão disponíveis aqui. Seus arquivos continuam preservados.'}
-        </p>
-        <button
-          type="button"
-          className="min-h-10 rounded border border-sz-border px-3"
-          onClick={() => {
-            setLoaded(undefined)
-            setRetry((value) => value + 1)
-          }}
-        >
-          Tentar novamente
-        </button>
-      </div>
+      <AvisoDaArea
+        urgente
+        tentarDeNovo={() => {
+          setLoaded(undefined)
+          setRetry((value) => value + 1)
+        }}
+      >
+        {error ??
+          'Os blocos ainda não estão disponíveis aqui. Seus arquivos continuam preservados.'}
+      </AvisoDaArea>
     ) : !owner?.value || !selection?.palette ? (
-      <EditorSkeleton message="Carregando os blocos Python…" />
+      <EditorSkeleton
+        message="Carregando os blocos Python…"
+        kids={{ titulo: 'Abrindo os blocos', icone: Puzzle }}
+      />
     ) : undefined
   return (
     <PythonClassicWorkspace

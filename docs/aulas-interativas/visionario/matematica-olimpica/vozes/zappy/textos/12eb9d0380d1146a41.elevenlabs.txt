@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa começa com n é igual a 20. Enquanto n é maior que 3, ele tira 3 de n. Que valor de n ele mostra no fim?

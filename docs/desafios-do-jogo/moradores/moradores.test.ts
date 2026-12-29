@@ -16,11 +16,11 @@ import { PEDIDOS_DAS_ILHAS } from './pedidos-das-ilhas'
 const manifesto = criarManifesto()
 const raiz = new URL('../../aulas-interativas/', import.meta.url)
 /** Só a trilha do Faísca: o pedido do Nico é da sua ilha, aberta no primeiro posto. */
-const TRILHA_DO_FAISCA = ['faisca/desafio-primeiro-jogo', 'faisca/o-jardim-secreto']
+const TRILHA_DO_FAISCA = ['arquivados/desafio-primeiro-jogo', 'arquivados/o-jardim-secreto']
 const blocosDaTrilha = new Set(
   TRILHA_DO_FAISCA.flatMap((curso) => {
     const dados = JSON.parse(readFileSync(new URL(`${curso}/blocos.json`, raiz), 'utf8'))
-    return dados.blocks ?? dados['2d']
+    return dados.allowBlocks ?? dados.blocks ?? dados['2d']
   }),
 )
 function tipos(value: unknown): string[] {
@@ -93,11 +93,11 @@ test('textos da criança sem travessão, sem exclamação e sem começar por per
  * Os pedidos das ilhas do anel (lacunas, 01/11/2026): a primeira atividade de uma ilha reaplica o
  * que veio antes (Jornada). O Bosque usa só o Faísca; as outras, o Faísca e o Construtor.
  */
-const TRILHA_ATE_O_CONSTRUTOR = [...TRILHA_DO_FAISCA, 'construtor/nave-contra-asteroides']
+const TRILHA_ATE_O_CONSTRUTOR = [...TRILHA_DO_FAISCA, 'arquivados/nave-contra-asteroides']
 const blocosAteOConstrutor = new Set(
   TRILHA_ATE_O_CONSTRUTOR.flatMap((curso) => {
     const dados = JSON.parse(readFileSync(new URL(`${curso}/blocos.json`, raiz), 'utf8'))
-    return dados.blocks ?? dados['2d']
+    return dados.allowBlocks ?? dados.blocks ?? dados['2d']
   }),
 )
 

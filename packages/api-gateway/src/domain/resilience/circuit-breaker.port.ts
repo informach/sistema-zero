@@ -1,5 +1,20 @@
 export type BreakerState = 'closed' | 'open' | 'half-open'
 
+/** Operational observation only; never acquires a trial or exposes its ownership token. */
+export interface CircuitInspection {
+  readonly serviceId: string
+  readonly upstreamId: string
+  readonly enabled: boolean
+  readonly state: BreakerState | 'invalid' | 'unavailable'
+  readonly localState: BreakerState | 'invalid' | null
+  readonly observedAtUnixMs: number | null
+  readonly openedAtUnixMs: number | null
+  readonly localCacheAgeMs: number | null
+  readonly cooldownMs: number | null
+  readonly cooldownRemainingMs: number | null
+  readonly trialPending: boolean
+}
+
 export interface BreakerDecision {
   readonly allow: boolean
   readonly state: BreakerState

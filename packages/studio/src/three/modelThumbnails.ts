@@ -30,6 +30,7 @@ export function chaveDaMiniatura(asset: Pick<ProjectAsset, 'id' | 'dataUrl'>): s
 export function criarMiniaturas(desenhar: DesenharMiniatura) {
   const promessas = new Map<string, Promise<string | null>>()
   const prontas = new Map<string, string | null>()
+  const ouvintes = new Set<() => void>()
   let fila: Promise<unknown> = Promise.resolve()
   let geracao = 0
 
@@ -65,12 +66,23 @@ export function criarMiniaturas(desenhar: DesenharMiniatura) {
         })
         .catch(() => null)
         .then((valor) => {
-          if (geracao === nascida) guardar(chave, valor)
+          if (geracao === nascida) {
+            guardar(chave, valor)
+            if (valor) for (const ouvinte of [...ouvintes]) ouvinte()
+          }
           return valor
         })
       fila = promessa
       promessas.set(chave, promessa)
       return promessa
+    },
+    /**
+     * Avisa quando uma miniatura nova fica pronta (quem mostra a figura parada, como o bloco da
+     * Cena Viva, troca o ícone pela miniatura). Devolve quem desliga o aviso.
+     */
+    aoFicarPronta(ouvinte: () => void): () => void {
+      ouvintes.add(ouvinte)
+      return () => ouvintes.delete(ouvinte)
     },
     /** Esquece todas as miniaturas (o desenho em voo não volta a ser guardado). */
     esquecer() {

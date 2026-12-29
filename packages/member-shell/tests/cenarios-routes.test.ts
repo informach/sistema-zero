@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { AMOSTRAS_DA_PECA, codificarPecaDeAlturas } from '@sistemazero/molda-cenarios-core/v2'
 import type { SessionUser } from '../src/lib/types'
 import type { GatewayModule } from '../src/server/gateway'
+import type { R2PresignUgcPutInput } from '../src/server/r2'
 import type { SessionModule } from '../src/server/session'
 
 mock.module('server-only', () => ({}))
@@ -241,7 +242,7 @@ function montar(
   } = {},
 ) {
   const chamadas: Chamada[] = []
-  const assinados: Array<Record<string, unknown>> = []
+  const assinados: R2PresignUgcPutInput[] = []
   const lidos: Array<{ chave: string; opcoes: Record<string, unknown> }> = []
   const conferidos: string[] = []
   const apagados: string[][] = []

@@ -17,15 +17,7 @@ const manifesto = ManifestoDeDesafiosSchema.parse(
  * Faísca, Construtor(a), Inventor(a), Explorador(a), Mestre, Arquiteto(a) e Gênio. Curso novo
  * nessas pastas só pode AMPLIAR o que vale aqui, nunca tirar um bloco que o pacote já usa.
  */
-const POSTOS_ATE_AS_NUVENS = [
-  'faisca',
-  'construtor',
-  'inventor',
-  'explorador',
-  'mestre',
-  'arquiteto',
-  'genio',
-]
+const POSTOS_ATE_AS_NUVENS = ['arquivados', 'construtor', 'inventor', 'explorador', 'arquiteto']
 const aulas = fileURLToPath(new URL('../../../docs/aulas-interativas/', import.meta.url))
 const cursos: string[] = []
 const blocos = new Set<string>()
@@ -34,7 +26,7 @@ for await (const arquivo of new Bun.Glob('*/*/blocos.json').scan(aulas)) {
   if (!POSTOS_ATE_AS_NUVENS.includes(caminho.split('/')[0] ?? '')) continue
   cursos.push(caminho)
   const lista = await Bun.file(`${aulas}/${caminho}`).json()
-  for (const tipo of lista.blocks ?? lista['2d'] ?? []) blocos.add(tipo)
+  for (const tipo of lista.allowBlocks ?? lista.blocks ?? lista['2d'] ?? []) blocos.add(tipo)
 }
 function tipos(value: unknown): string[] {
   if (!value || typeof value !== 'object') return []

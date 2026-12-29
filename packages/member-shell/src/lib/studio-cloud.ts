@@ -366,6 +366,28 @@ type StudioMirror = Parameters<StudioCloudModule['setStudioCloudMirror']>[0]
 /** Mirror vigente por módulo carregado. Um cleanup antigo não pode apagar o sucessor. */
 const activeMirrors = new WeakMap<StudioCloudModule, Exclude<StudioMirror, null>>()
 
+/**
+ * O fechamento da aba pode interromper um envio já iniciado. Só pedir ao
+ * navegador o aviso de saída enquanto há uma gravação pendente deste jogo.
+ */
+export function guardStudioUpload(cloud: CreationsCloud, id: string, target: Window) {
+  function warn(event: BeforeUnloadEvent) {
+    event.preventDefault()
+    event.returnValue = true
+  }
+  function update() {
+    const { status } = cloud.getItemState(id)
+    if (status === 'saving' || status === 'offline') target.addEventListener('beforeunload', warn)
+    else target.removeEventListener('beforeunload', warn)
+  }
+  const unsubscribe = cloud.subscribeItems(update)
+  update()
+  return () => {
+    unsubscribe()
+    target.removeEventListener('beforeunload', warn)
+  }
+}
+
 export function createStudioCloudSync(options: {
   studio: StudioCloudModule
   cloud: CreationsCloud
@@ -498,7 +520,7 @@ export function createStudioCloudSync(options: {
     )
   }
 
-  function enqueue(id: string, flags: { thumbOnly?: boolean } = {}): void {
+  function enqueue(id: string, flags: { thumbOnly?: boolean; firstSave?: boolean } = {}): void {
     // A bandeira sobrevive à substituição do trabalho na fila (ver `pendingThumb`).
     const thumbOnly = flags.thumbOnly === true || pendingThumb.has(id)
     cloud.enqueueUpload(
@@ -563,6 +585,7 @@ export function createStudioCloudSync(options: {
         marks.clearTombstone(itemId)
       },
       ({ itemId }) => resolveStale(itemId),
+      flags.firstSave ? 'immediate' : 'idle',
     )
   }
 
@@ -695,7 +718,9 @@ export function createStudioCloudSync(options: {
   return {
     attach() {
       const mirror: Exclude<StudioMirror, null> = {
-        onChanged: (id) => enqueue(id),
+        // Um jogo sem revisão ainda não existe em outro aparelho. Não espere a janela
+        // de autosave para começar o primeiro envio. A reconciliação em lote mantém a fila normal.
+        onChanged: (id) => enqueue(id, { firstSave: marks.revision(id) === undefined }),
         onDeleted: (id) => {
           // A lápide (com a revisão conhecida) ANTES de apagar a marca.
           enqueueRemove(id)

@@ -30,6 +30,25 @@ test.each([
   }
 })
 
+test.each([
+  'classic',
+  'pro',
+] as const)('D3: loads the sealed v2 copy of a lesson %s project (the school lesson gallery) with its parts', async (kind) => {
+  const f = await setup(kind, true, { sealed: true })
+  try {
+    const loaded = await f.service.load(f.reference, f.item, AbortSignal.timeout(2000))
+    expect(loaded).toMatchObject({
+      id: f.project.id,
+      programmingLanguage: 'python',
+      kind,
+      assets: [f.asset],
+    })
+    expect(f.requests).toHaveLength(2)
+  } finally {
+    f.close()
+  }
+})
+
 test('pins every URL to its exact authorized key before any fetch', async () => {
   const f = await setup()
   try {

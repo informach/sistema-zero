@@ -1,0 +1,19 @@
+{
+  "observedAt": "2026-12-05T11:00:19Z",
+  "environment": "staging",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "serviceId": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+  "removedDeploymentId": "09ed55bd-68ff-474a-a379-1f928b929490",
+  "oldSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+  "confirmedRemoved": true,
+  "activeDeploymentsAfter": 0,
+  "beforeFiscalCountsAllZero": true,
+  "beforePaymentsFiscalDeliveries": 0,
+  "beforePaymentsOutbox": 0,
+  "afterFiscalCountsAllZero": true,
+  "afterObservationVia": "payments_readonly_connection",
+  "newDeploymentNotYetConfirmed": true,
+  "noProviderCallOrFinancialOperation": true,
+  "productionUntouched": true
+}

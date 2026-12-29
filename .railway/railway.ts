@@ -7,10 +7,13 @@ import {
   image,
   postgres,
   project,
+  redis,
   service,
   volume,
 } from 'railway/iac'
 import { productionSource } from './production-sources.ts'
+import { declaredStagingServices, stagingGateState } from './staging-gates.mjs'
+import { qualifiedStagingSource } from './staging-sources.ts'
 import { preservedVariables } from './variables.ts'
 
 const projectId = '415d5a1c-5f75-432c-8445-b395d0977ce3'
@@ -50,44 +53,73 @@ export default defineRailway((ctx) => {
     throw new Error('Selecione staging ou production do projeto sistema-zero antes de aplicar')
   }
   const production = environment === 'production'
+  const platform = production && Boolean(process.env.PRODUCTION_PLATFORM_ID)
+  if (platform && process.env.PRODUCTION_PLATFORM_ID !== 'b17a9c56-af5d-47d6-b931-b68270c9fd16')
+    throw new Error('Plataforma de produção desconhecida')
+  // No staging, preserve a instância anterior durante a atualização das rotas
+  // privadas e dê tempo às requisições em andamento antes de encerrar o processo.
+  const familyRollout = new Set([
+    'api-gateway',
+    'auth',
+    'members',
+    'funnel',
+    'community',
+    'community-kids',
+  ])
   const recorderVolume = volume('live-recorder-volume', {
     region: 'us-west2',
     sizeMB: 50000,
     allowOnlineResize: true,
     alerts: { usage: { '80': {}, '95': {}, '100': {} } },
   })
-  // Serviços só do staging (o palco de gravação) ficam numa pasta própria: a lista de produção
-  // continua sendo exatamente `services/`, com as origens qualificadas dela.
+  // A pasta de ativação contém também o palco, que permanece exclusivo de staging.
+  const stagingDirectory = new URL('./staging-services/', import.meta.url)
   const directories = [
     new URL('./services/', import.meta.url),
-    ...(production ? [] : [new URL('./staging-services/', import.meta.url)]),
+    ...(production && !platform ? [] : [stagingDirectory]),
   ]
   const apps = directories
-    .flatMap((directory) =>
-      readdirSync(directory)
+    .flatMap((directory) => {
+      const names = readdirSync(directory)
         .filter((file) => file.endsWith('.json'))
         .sort()
-        .map((file) => ({ file, directory })),
-    )
-    .map(({ file, directory }) => {
-      const name = file.slice(0, -5)
-      const config = JSON.parse(readFileSync(new URL(file, directory), 'utf8')) as {
+        .map((file) => file.slice(0, -5))
+      // Serviço do staging com portão (o app Escola) só é declarado com o id na variável
+      // (`staging-gates.mjs`): antes de o serviço existir no Railway, declarar pediria a criação.
+      const declared =
+        directory === stagingDirectory
+          ? platform
+            ? names.filter((name) => ['institutions', 'ai', 'escola', 'multiplayer'].includes(name))
+            : declaredStagingServices(names, process.env)
+          : names
+      return declared.map((name) => ({ name, directory }))
+    })
+    .map(({ name, directory }) => {
+      const config = JSON.parse(readFileSync(new URL(`${name}.json`, directory), 'utf8')) as {
         build: BuildConfig
         deploy: DeployConfig
+        /** Réplicas na região (padrão 1). O Multiplayer (6.6) roda duas, com drenagem. */
+        replicas?: number
       }
       return service(name, {
         // Native off can remove branch; preserve the qualified literal source.
         source: production
           ? productionSource(name)
-          : github('informach/sistema-zero', {
+          : (qualifiedStagingSource(name) ??
+            github('informach/sistema-zero', {
               ...(rootServices.has(name) ? { rootDirectory: '/' } : {}),
               branch: 'staging',
-            }),
+            })),
         build: config.build,
-        deploy: config.deploy,
-        replicas: { 'us-west2': 1 },
+        deploy:
+          !production && familyRollout.has(name)
+            ? { ...config.deploy, overlapSeconds: 30, drainingSeconds: 60 }
+            : config.deploy,
+        replicas: { 'us-west2': config.replicas ?? 1 },
         domains: production ? productionDomains[name] : undefined,
-        env: preservedVariables(environment, name),
+        // As variáveis dos portões abertos entram junto (`staging-gates.mjs`): a `ESCOLA_URL` do
+        // institutions só existe no painel depois da ativação do `escola`.
+        env: preservedVariables(environment, name, process.env, platform),
         ...(name === 'live-recorder'
           ? { volumeMounts: { '/data/live-recorder': recorderVolume } }
           : {}),
@@ -112,7 +144,23 @@ export default defineRailway((ctx) => {
     env: preservedVariables(environment, 'evolution-api'),
   })
 
+  // Etapa 6.6 (MP-24): o Redis da presença dos nós do Multiplayer, só no staging e só com o portão
+  // do serviço aberto (criado no painel na ativação, antes da variável de repositório). É auxiliar:
+  // perdido, os nós se anunciam de novo; nada de posse, slot ou resultado mora nele.
+  const multiplayerRedis =
+    platform || (!production && stagingGateState('multiplayer', process.env) === 'ativo')
+      ? [redis('redis-multiplayer', { region: 'us-west2' })]
+      : []
+
   return project('sistema-zero', {
-    resources: [...apps, database, evolution, postgresVolume, evolutionVolume, recorderVolume],
+    resources: [
+      ...apps,
+      database,
+      evolution,
+      postgresVolume,
+      evolutionVolume,
+      recorderVolume,
+      ...multiplayerRedis,
+    ],
   })
 })

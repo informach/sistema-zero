@@ -1,0 +1,330 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-26-inteiros-racionais",
+  "title": "Sinais, frações e operações com significado",
+  "blocks": [
+    {
+      "key": "video-26-ideia",
+      "plannedVideo": "Título: Duas condições, duas equações\n\nFala integral e direção visual no roteiro 26-inteiros-racionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-26-aplicar",
+      "plannedVideo": "Título: Tabela ou equações\n\nFala integral e direção visual no roteiro 26-inteiros-racionais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: depois de repartir, o pedaço volta ao maior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 23; o maior tem o pedaço 5 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 23,
+                  "diferenca": 5,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Soma 23 e diferença 5. O menor fica abaixo de 10?",
+                    "opcoes": ["Fica abaixo", "Passa de 10"]
+                  },
+                  "revisao": {
+                    "titulo": "Um colega resolveu: soma 23, diferença 5",
+                    "linhas": [
+                      "Dois números somam 23; a diferença é 5.",
+                      "Tiro a diferença: 23 − 5 = 18.",
+                      "Reparto 18 em 2: o maior é 9.",
+                      "Resposta: o maior é 9."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Reparto 23 em 2: 11,5, e arredondo para 12.",
+                      "Reparto 18 em 2: 9 é o menor; o maior é 9 + 5 = 14.",
+                      "Reparto 18 em 2 e junto a soma: 9 + 23 = 32."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 14,
+                  "registro": [
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 28,
+                          "fala": "Tire o pedaço: 23 menos 5, não mais."
+                        }
+                      ],
+                      "outro": "Tire a diferença da soma: 23 menos o pedaço."
+                    },
+                    {
+                      "certo": 9,
+                      "outro": "Reparta em 2 barras iguais."
+                    },
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é o menor. O maior tem o pedaço 5 a mais."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "O pedaço volta para o maior: some, não tire."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é só o pedaço. Some o menor e o pedaço."
+                        },
+                        {
+                          "valor": 23,
+                          "fala": "23 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Some o menor e o pedaço."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 28,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 9,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 4,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 5,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 14: 14 + 9 = 23 e 14 − 9 = 5.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "Esta está certa: sem o pedaço, sobram duas barras iguais.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Arredondar não vale: o pedaço da diferença tem que voltar ao maior.",
+                      "Isso! O maior é 14: 14 + 9 = 23 e 14 − 9 = 5.",
+                      "32 passa da soma. Ao maior volta só o pedaço 5."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um par só vale quando confere as duas condições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 29 e a diferença é 13. Tire o pedaço e descubra o maior.",
+                "hints": ["Tire o pedaço, reparta o resto e junte o pedaço ao maior."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 29,
+                  "diferenca": 13,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Soma 29 e diferença 13. A diferença é maior que o menor dos dois?",
+                    "opcoes": ["É maior", "É menor"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para soma 29 e diferença 13",
+                    "linhas": [
+                      "Dois números somam 29; a diferença é 13.",
+                      "Testei 20 e 9: 20 + 9 = 29. Serve!",
+                      "Confiro a soma: 20 + 9 = 29.",
+                      "Resposta: o maior é 20."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Nada: 20 + 9 = 29 confere a soma.",
+                      "Faltou somar a diferença: 20 + 13 = 33.",
+                      "Tem que servir nas duas condições: 29 − 13 = 16, 8 e 8; o maior é 21."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 21,
+                  "registro": [
+                    {
+                      "certo": 21,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "Metade da soma não confere a diferença: o maior tem 13 a mais que o menor."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "16 são as duas barras iguais juntas."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é o menor."
+                        },
+                        {
+                          "valor": 29,
+                          "fala": "29 é a soma dos dois."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 é a diferença, o pedaço."
+                        },
+                        {
+                          "valor": 42,
+                          "fala": "Somou o pedaço à soma. Tire o pedaço antes de repartir."
+                        }
+                      ],
+                      "outro": "Reparta as barras iguais e junte o pedaço ao maior."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 15,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 8,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 29,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 13,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 42,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 21: 21 + 8 = 29 e 21 − 8 = 13.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "",
+                      "A soma confere, mas e a diferença? O erro começou antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Confere só a soma. 20 − 9 = 11, e a diferença tem que ser 13.",
+                      "Com 33 e 9 a soma dá 42. Tire o pedaço 13 antes de repartir.",
+                      "O maior é 21: 21 + 8 = 29 e 21 − 8 = 13."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Duas condições, duas equações",
+      "objective": "Achar dois números pela soma e pela diferença tirando a diferença, repartindo e devolvendo o pedaço ao maior, ligar as barras às duas equações e conferir o par nas duas condições.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tabela ou equações",
+      "objective": "Achar dois números pela soma e pela diferença tirando a diferença, repartindo e devolvendo o pedaço ao maior, ligar as barras às duas equações e conferir o par nas duas condições.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar dois números pela soma e pela diferença tirando a diferença, repartindo e devolvendo o pedaço ao maior, ligar as barras às duas equações e conferir o par nas duas condições.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

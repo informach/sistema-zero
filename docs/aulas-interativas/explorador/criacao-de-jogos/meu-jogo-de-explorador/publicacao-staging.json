@@ -1,0 +1,58 @@
+{
+  "data": "2026-12-28",
+  "curso": "meu-jogo-de-explorador",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "aula-1",
+      "revisaoPublicada": "98586d5cf077e4c98251c7f9105b911035f9d62b0fc06a0b6343d100796c5f89",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 62,
+          "sha256Mp4": "013683f0b71251bb5b6be754fd90b4b775c09725bc5f2ef9b2d7f984918c6e57",
+          "sha256Capa": "2c1db7d792e2f0472c4c066bcb776c5b149cb085424fd197638c981949417b0c"
+        },
+        {
+          "parte": 2,
+          "segundos": 139,
+          "sha256Mp4": "8904a71632084076c943a9a03134c4757541cfd9e8ad78268e238feda5f6bb8b",
+          "sha256Capa": "d5121bcf3983b465ebcdae190163495a3e5a660d9762ddb69c28089586b1a440"
+        },
+        {
+          "parte": 3,
+          "segundos": 95,
+          "sha256Mp4": "a5ebe56c3c0f7e5966270e60e67680a414e04477f6d57bccf80ad83b89fa6262",
+          "sha256Capa": "d3f249a7d6e2a51d520e20277276fb115dc03fddd7e6d9982fd2ea5cc9e2fca4"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "aula-2",
+      "revisaoPublicada": "21281e192f620418f243adf28844fc12b31cc1aef65d8c5ed45fecadff1f3612",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 119,
+          "sha256Mp4": "41e86b6784d4e7ac89e8fd0f30ec38c8779956554e6be9b6a5120751205d3b2a",
+          "sha256Capa": "64e611e74d43b1e76fe20d7f52f18ddebae231a964c38940fcb94ddec68f7054"
+        },
+        {
+          "parte": 2,
+          "segundos": 125,
+          "sha256Mp4": "b24127e4de6745214f262762cf9abeb155638197f5b4a83e12ce52c1f6a95f2d",
+          "sha256Capa": "8515115670db9a0e9b0a722beb8c22ad420181b5382b5c2d301bfc253681c229"
+        },
+        {
+          "parte": 3,
+          "segundos": 97,
+          "sha256Mp4": "b0fbb018f24f1a2a35d1fefea3132746f07b836240991c91d0c4d56b7e23afdd",
+          "sha256Capa": "bea7bae0dbdde832080138b3ac0edfb6619e742dd98ef97ec8afb4d693c716a9"
+        }
+      ]
+    }
+  ]
+}

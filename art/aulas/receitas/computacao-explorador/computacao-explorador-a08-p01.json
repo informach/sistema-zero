@@ -1,0 +1,513 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1618,
+      "y": 207,
+      "escala": 0.99,
+      "de": "Para chegar",
+      "ate": "No controle"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-sinal-hall",
+      "id": "sinal-hall",
+      "x": 567,
+      "y": 145,
+      "escala": 1,
+      "de": "Para chegar",
+      "ate": "No controle"
+    },
+    {
+      "arte": "clube-sinal-painel",
+      "id": "sinal-painel",
+      "x": 1288,
+      "y": 405,
+      "escala": 1,
+      "de": "Para chegar",
+      "ate": "No controle"
+    },
+    {
+      "arte": "clube-sinal-botao",
+      "id": "tres",
+      "x": 1311,
+      "y": 418,
+      "escala": 1,
+      "de": "Para chegar",
+      "ate": "No controle"
+    },
+    {
+      "arte": "clube-sinal-apertou",
+      "id": "toque-tres",
+      "x": 1311,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "Ele aperta",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois o número",
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-porta",
+      "id": "porta0",
+      "x": 424,
+      "y": 300,
+      "escala": 1,
+      "de": "Para chegar",
+      "ate": "No controle",
+      "mover": [
+        {
+          "em": "a porta fecha",
+          "x": 682,
+          "y": 300,
+          "duracao": 0.72,
+          "arco": 0
+        },
+        {
+          "em": "a porta abre",
+          "x": 424,
+          "y": 300,
+          "duracao": 0.74,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-sinal-porta",
+      "id": "porta1",
+      "x": 1053,
+      "y": 300,
+      "escala": 1,
+      "de": "Para chegar",
+      "ate": "No controle",
+      "mover": [
+        {
+          "em": "a porta fecha",
+          "x": 913,
+          "y": 300,
+          "duracao": 0.72,
+          "arco": 0
+        },
+        {
+          "em": "a porta abre",
+          "x": 1053,
+          "y": 300,
+          "duracao": 0.74,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-sinal-andar1",
+      "id": "numero0",
+      "x": 806,
+      "y": 169,
+      "escala": 1,
+      "de": "Para chegar",
+      "ate": {
+        "fala": "e o elevador sobe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-andar2",
+      "id": "numero1",
+      "x": 806,
+      "y": 169,
+      "escala": 1,
+      "de": {
+        "fala": "e o elevador sobe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e o elevador sobe",
+        "offset": 1.02,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-andar3",
+      "id": "numero2",
+      "x": 806,
+      "y": 169,
+      "escala": 1,
+      "de": {
+        "fala": "e o elevador sobe",
+        "offset": 1.02,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No controle",
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-entrada",
+      "id": "sinal-entrada",
+      "x": 1224,
+      "y": 275,
+      "escala": 1,
+      "de": "O botão recebe",
+      "ate": "Depois o número"
+    },
+    {
+      "arte": "clube-sinal-saida",
+      "id": "sinal-saida",
+      "x": 771,
+      "y": 65,
+      "escala": 1,
+      "de": "A resposta é a saída",
+      "ate": "Agora imagine"
+    },
+    {
+      "arte": "clube-sinal-apertou",
+      "id": "junto-tres",
+      "x": 1311,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "Aperte junto com o Dedé",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "O toque foi a entrada",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-sinal-foco-andar",
+      "id": "resposta",
+      "x": 791,
+      "y": 152,
+      "escala": 1,
+      "de": {
+        "fala": "No número que muda",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No controle"
+    },
+    {
+      "arte": "clube-sinal-controle",
+      "id": "controle",
+      "x": 524,
+      "y": 338,
+      "escala": 1,
+      "de": "No controle",
+      "ate": "Agora é com você"
+    },
+    {
+      "arte": "clube-pc-visor",
+      "id": "televisao",
+      "x": 770,
+      "y": 217,
+      "escala": 1,
+      "de": "No controle",
+      "ate": "Agora é com você"
+    },
+    {
+      "arte": "clube-pc-music",
+      "id": "canal-um",
+      "x": 802,
+      "y": 246,
+      "escala": 1,
+      "de": "No controle",
+      "ate": "o canal muda"
+    },
+    {
+      "arte": "clube-pc-pista-digital",
+      "id": "canal-dois",
+      "x": 802,
+      "y": 246,
+      "escala": 1,
+      "de": "o canal muda",
+      "ate": "Agora é com você"
+    },
+    {
+      "arte": "clube-pc-carrinho",
+      "id": "piloto",
+      "x": 812,
+      "y": 430,
+      "escala": 0.88,
+      "de": "o canal muda",
+      "ate": "Agora é com você",
+      "mover": [
+        {
+          "em": {
+            "fala": "o canal muda",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1175,
+          "y": 430,
+          "duracao": 0.73,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-foto-toque",
+      "id": "troca",
+      "x": 566,
+      "y": 381,
+      "escala": 0.49,
+      "de": "Você aperta",
+      "ate": "Agora é com você"
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 560,
+      "y": 395,
+      "escala": 1,
+      "de": "Agora é com você"
+    },
+    {
+      "arte": "clube-sinal-chamada",
+      "id": "sinal-chamada",
+      "x": 1112,
+      "y": 345,
+      "escala": 1,
+      "de": "Agora é com você"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Para chegar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "dede-crianca",
+      "plano": "conjunto",
+      "zoom": 1.41,
+      "centroX": 1237,
+      "centroY": 496,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ele aperta",
+      "ate": "a porta fecha",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dede-crianca",
+      "plano": "conjunto",
+      "zoom": 1.41,
+      "centroX": 1237,
+      "centroY": 496,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora imagine",
+      "ate": {
+        "fala": "O toque foi a entrada",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "resposta",
+      "plano": "detalhe",
+      "zoom": 1.88,
+      "centroX": 900,
+      "centroY": 325,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No número que muda",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No controle",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.32,
+      "centroX": 775,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora é com você"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Ele aperta",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pressionar",
+      "segundos": 1.05,
+      "alvo": "tres"
+    },
+    {
+      "ator": "helena",
+      "em": "O botão recebe",
+      "pose": "apresentar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": "A resposta é a saída",
+      "pose": "apresentar",
+      "segundos": 1.35
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Aperte junto com o Dedé",
+        "offset": 0.54,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pressionar",
+      "segundos": 1.23,
+      "alvo": "tres",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "E onde dá",
+      "pose": "escuta",
+      "segundos": 2.5,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é com você",
+      "pose": "apresentar",
+      "segundos": 1.7
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Conhecer o elevador.",
+      "ilustracao": "sinal-hall"
+    },
+    {
+      "acao": "Tocar no número do andar.",
+      "ilustracao": "tres"
+    },
+    {
+      "acao": "Ver a mudança no visor.",
+      "ilustracao": "numero2"
+    },
+    {
+      "acao": "Apertar junto com o Dedé.",
+      "ilustracao": "junto-tres"
+    },
+    {
+      "acao": "Trocar o canal.",
+      "ilustracao": "piloto"
+    },
+    {
+      "acao": "Planejar como mostrar uma letra.",
+      "ilustracao": "sinal-chamada"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Ele aperta",
+          "offset": 0.51,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.15
+      },
+      {
+        "em": {
+          "fala": "Aperte junto com o Dedé",
+          "offset": 0.62,
+          "vez": 1,
+          "fim": true
+        },
+        "efeito": "clique",
+        "volume": 0.15,
+        "junto": true
+      },
+      {
+        "em": "Você aperta",
+        "efeito": "clique",
+        "volume": 0.12
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "c1d090ec0b94245191f4243dd9cea2922b660ff5226dac42cf77c49ee234fe95",
+    "tempos": [
+      [27.16, 27.16],
+      [27.5, 27.59],
+      [28.51, 28.11],
+      [28.57, 28.36],
+      [28.76, 28.75],
+      [29.04, 29.04]
+    ]
+  }
+}

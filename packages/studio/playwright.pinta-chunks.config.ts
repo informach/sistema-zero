@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 import base from './playwright.pinta-authority.config'
 
 export default defineConfig({
+  captureGitInfo: { diff: false },
   ...base,
   testMatch: 'pinta-local-chunks.flow.ts',
   outputDir: './.cache/pinta-local-chunks-results',

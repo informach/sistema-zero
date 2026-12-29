@@ -1,0 +1,645 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-28T00:38:40.099Z",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
+  "courseId": "fb95f0d8-9f94-469f-afb3-a19f02a06900",
+  "courseSlug": "matematica-olimpica-construtor",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/fb95f0d8-9f94-469f-afb3-a19f02a06900",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "construtor",
+  "trackId": "59497e28-667a-431b-b101-56876b25aba6",
+  "trackStatus": "published",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/59497e28-667a-431b-b101-56876b25aba6",
+  "modules": [
+    {
+      "id": "f2dd30ca-02bc-4b89-a748-09450ef66c8b",
+      "title": "Números e as primeiras contas",
+      "lessons": 5
+    },
+    {
+      "id": "680d47b1-ef10-4586-9f4f-5d63c19d88eb",
+      "title": "Multiplicar e dividir",
+      "lessons": 5
+    },
+    {
+      "id": "33cd92f5-4765-47a3-875d-53676cc4fafd",
+      "title": "Padrões e números escondidos",
+      "lessons": 5
+    },
+    {
+      "id": "63c3444c-0796-47e4-bc0c-cf9952b0af52",
+      "title": "Frações, números com vírgula e chance",
+      "lessons": 5
+    },
+    {
+      "id": "656794e4-150e-40b7-9007-d48eaf378105",
+      "title": "Preços, por cento e proporção",
+      "lessons": 5
+    },
+    {
+      "id": "725db5ce-ac49-4895-b731-9d9fad982e80",
+      "title": "Mapas, caminhos e tamanhos",
+      "lessons": 5
+    },
+    {
+      "id": "c3c0ede2-afdc-487a-a950-eed529048ff2",
+      "title": "Figuras e movimentos",
+      "lessons": 5
+    },
+    {
+      "id": "15b48857-cf69-407e-b924-dee189cf34ae",
+      "title": "Medir e ter certeza",
+      "lessons": 5
+    },
+    {
+      "id": "7dacf0d5-faf8-474b-9d6c-b232db2a0260",
+      "title": "Tempo, tabelas e pesquisas",
+      "lessons": 5
+    }
+  ],
+  "lessons": [
+    {
+      "id": "215b70e5-43d9-4279-8f3f-99d289161849",
+      "slug": "matematica-olimpica-construtor-01-o-lugar-de-cada-algarismo",
+      "title": "O lugar de cada algarismo",
+      "module": "Números e as primeiras contas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 4
+    },
+    {
+      "id": "7c4eb428-a3f6-4502-8bf7-b7cb9139181a",
+      "slug": "matematica-olimpica-construtor-02-numeros-que-passam-de-mil",
+      "title": "Números que passam de mil",
+      "module": "Números e as primeiras contas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "a4a7c8ff-b63b-4eb2-8de4-838c887b8b83",
+      "slug": "matematica-olimpica-construtor-03-somar-com-troca-e-pensar-antes",
+      "title": "Somar com troca e pensar antes",
+      "module": "Números e as primeiras contas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "550c5783-1706-46fe-8263-688cb8f5d985",
+      "slug": "matematica-olimpica-construtor-04-tirar-com-troca",
+      "title": "Tirar com troca",
+      "module": "Números e as primeiras contas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "f0152e8a-88f1-4162-ae7c-661f2c24f2c9",
+      "slug": "matematica-olimpica-construtor-05-contar-pares-sem-esquecer-nenhum",
+      "title": "Contar pares sem esquecer nenhum",
+      "module": "Números e as primeiras contas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "e1f04393-83d3-42ff-a568-585579800626",
+      "slug": "matematica-olimpica-construtor-06-multiplicar-cortando-em-pedacos",
+      "title": "Multiplicar cortando em pedaços",
+      "module": "Multiplicar e dividir",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "4a7b556f-7626-491d-8288-d6401f879db0",
+      "slug": "matematica-olimpica-construtor-07-dividir-em-etapas-e-cuidar-da-sobra",
+      "title": "Dividir em etapas e cuidar da sobra",
+      "module": "Multiplicar e dividir",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "b69ac454-c14a-4f83-b5fe-1941fd361c6b",
+      "slug": "matematica-olimpica-construtor-08-dividir-por-numero-de-dois-algarismos",
+      "title": "Dividir por número de dois algarismos",
+      "module": "Multiplicar e dividir",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "0bd7270a-0ecf-4edf-a8b0-5d3d77a57168",
+      "slug": "matematica-olimpica-construtor-09-que-conta-resolve",
+      "title": "Que conta resolve?",
+      "module": "Multiplicar e dividir",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "e9f6dd8e-5e13-4e19-b035-61831fc6d6cf",
+      "slug": "matematica-olimpica-construtor-10-garantir-e-pensar-no-pior-caso",
+      "title": "Garantir é pensar no pior caso",
+      "module": "Multiplicar e dividir",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "49a4112c-2140-4e83-bbce-48988e4dc0df",
+      "slug": "matematica-olimpica-construtor-11-padroes-que-se-repetem",
+      "title": "Padrões que se repetem",
+      "module": "Padrões e números escondidos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "e786b68f-6b32-471b-bca5-7be896785b09",
+      "slug": "matematica-olimpica-construtor-12-multiplos-e-filas-que-crescem",
+      "title": "Múltiplos e filas que crescem",
+      "module": "Padrões e números escondidos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "4eb4e10e-e897-49f7-8a08-44b53e63b102",
+      "slug": "matematica-olimpica-construtor-13-o-mesmo-dos-dois-lados",
+      "title": "O mesmo dos dois lados",
+      "module": "Padrões e números escondidos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "413b210d-9b13-4d3d-a5c0-dee6819f13f0",
+      "slug": "matematica-olimpica-construtor-14-o-numero-que-falta",
+      "title": "O número que falta",
+      "module": "Padrões e números escondidos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "0001c223-810f-4d39-bd40-fa320a137513",
+      "slug": "matematica-olimpica-construtor-15-quem-esta-nos-dois-grupos",
+      "title": "Quem está nos dois grupos",
+      "module": "Padrões e números escondidos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "91b14fed-fbc3-4848-885d-cee8a3694bf2",
+      "slug": "matematica-olimpica-construtor-16-fracao-metade-de-que",
+      "title": "Fração: metade de quê?",
+      "module": "Frações, números com vírgula e chance",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "11edad76-20b8-4f06-aaa3-7b6145f326b6",
+      "slug": "matematica-olimpica-construtor-17-fracoes-na-reta",
+      "title": "Frações na reta",
+      "module": "Frações, números com vírgula e chance",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "5abf926b-941b-4eda-bc83-00674dec4496",
+      "slug": "matematica-olimpica-construtor-18-fracoes-com-o-mesmo-valor",
+      "title": "Frações com o mesmo valor",
+      "module": "Frações, números com vírgula e chance",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "348a1b72-4576-444f-af6a-3832acd3c83e",
+      "slug": "matematica-olimpica-construtor-19-numeros-com-virgula",
+      "title": "Números com vírgula",
+      "module": "Frações, números com vírgula e chance",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "2e83f9af-7c32-4de0-a4c7-be4d43af0916",
+      "slug": "matematica-olimpica-construtor-20-a-chance-de-acontecer",
+      "title": "A chance de acontecer",
+      "module": "Frações, números com vírgula e chance",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "1e9537b7-0e0a-4b99-a725-4ed56ef1d8ff",
+      "slug": "matematica-olimpica-construtor-21-somar-e-tirar-com-virgula-o-troco",
+      "title": "Somar e tirar com vírgula: o troco",
+      "module": "Preços, por cento e proporção",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "6bfc75d2-3a22-4818-b639-10d2e74d28da",
+      "slug": "matematica-olimpica-construtor-22-multiplicar-e-dividir-com-virgula",
+      "title": "Multiplicar e dividir com vírgula",
+      "module": "Preços, por cento e proporção",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "dccac14c-fcd4-4ffa-bd60-b84a15d32078",
+      "slug": "matematica-olimpica-construtor-23-por-cento-uma-parte-de-que",
+      "title": "Por cento: uma parte de quê?",
+      "module": "Preços, por cento e proporção",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "3469fbc4-867b-4428-8826-fc669b2d418e",
+      "slug": "matematica-olimpica-construtor-24-dobro-triplo-e-partes-diferentes",
+      "title": "Dobro, triplo e partes diferentes",
+      "module": "Preços, por cento e proporção",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "48227119-9140-4511-b6c7-4103a91cacf7",
+      "slug": "matematica-olimpica-construtor-25-receita-para-mais-gente",
+      "title": "Receita para mais gente",
+      "module": "Preços, por cento e proporção",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "7939583b-04ff-44d9-bd56-962ef68d56b3",
+      "slug": "matematica-olimpica-construtor-26-a-escala-do-mapa",
+      "title": "A escala do mapa",
+      "module": "Mapas, caminhos e tamanhos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "6ff06257-37af-4554-bc00-94d947b97da6",
+      "slug": "matematica-olimpica-construtor-27-onde-fica-no-mapa",
+      "title": "Onde fica no mapa",
+      "module": "Mapas, caminhos e tamanhos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "af445d6a-aa81-4811-a7e5-8c1ef75eb0ea",
+      "slug": "matematica-olimpica-construtor-28-dois-numeros-para-um-lugar",
+      "title": "Dois números para um lugar",
+      "module": "Mapas, caminhos e tamanhos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "813b362f-4fbd-4c0c-bf9f-ebc557eb0969",
+      "slug": "matematica-olimpica-construtor-29-contar-caminhos",
+      "title": "Contar caminhos",
+      "module": "Mapas, caminhos e tamanhos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "8fd000ce-096d-4cb1-b39c-3a2b4e4c7982",
+      "slug": "matematica-olimpica-construtor-30-ampliar-e-reduzir-sem-deformar",
+      "title": "Ampliar e reduzir sem deformar",
+      "module": "Mapas, caminhos e tamanhos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "32acfd98-8ef7-4da3-8589-aae18a202e7d",
+      "slug": "matematica-olimpica-construtor-31-cantos-e-nomes-das-figuras",
+      "title": "Cantos e nomes das figuras",
+      "module": "Figuras e movimentos",
+      "published": true,
+      "sections": 5,
+      "plannedVideos": 4,
+      "provisionalVideos": 4,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "00d077c4-2ba0-40b3-b5d1-1c13414afc53",
+      "slug": "matematica-olimpica-construtor-32-espelhar-e-deslizar",
+      "title": "Espelhar e deslizar",
+      "module": "Figuras e movimentos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "531d5377-c93f-4763-a362-fbbcf05df9d1",
+      "slug": "matematica-olimpica-construtor-33-girar-em-quartos-de-volta",
+      "title": "Girar em quartos de volta",
+      "module": "Figuras e movimentos",
+      "published": true,
+      "sections": 5,
+      "plannedVideos": 4,
+      "provisionalVideos": 4,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "6e871d08-0b15-4b1a-98a0-8fed4d832b19",
+      "slug": "matematica-olimpica-construtor-34-prismas-piramides-cilindros-e-cones",
+      "title": "Prismas, pirâmides, cilindros e cones",
+      "module": "Figuras e movimentos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "ea8e380e-4872-46bf-a2fa-776f0e082397",
+      "slug": "matematica-olimpica-construtor-35-blocos-de-cubos-o-volume",
+      "title": "Blocos de cubos: o volume",
+      "module": "Figuras e movimentos",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "19ed1a42-fef7-44e7-aa13-468d59cba43b",
+      "slug": "matematica-olimpica-construtor-36-a-unidade-importa-quilo-litro-e-metro",
+      "title": "A unidade importa: quilo, litro e metro",
+      "module": "Medir e ter certeza",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "ee4c4807-ff2a-4845-ac7f-dd4a042f3889",
+      "slug": "matematica-olimpica-construtor-37-area-quantos-quadradinhos-cobrem",
+      "title": "Área: quantos quadradinhos cobrem",
+      "module": "Medir e ter certeza",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "dd80de72-6080-4e6e-a075-08a2944f9cb7",
+      "slug": "matematica-olimpica-construtor-38-perimetro-a-volta-da-figura",
+      "title": "Perímetro: a volta da figura",
+      "module": "Medir e ter certeza",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "0bea87c0-6707-4363-9d2f-3613c356551b",
+      "slug": "matematica-olimpica-construtor-39-como-saber-que-nao-existe-escolha-melhor",
+      "title": "Como saber que não existe escolha melhor",
+      "module": "Medir e ter certeza",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "682f1d95-6181-4ce1-8b28-e44403775e18",
+      "slug": "matematica-olimpica-construtor-40-certezas-contraexemplos-e-o-nao",
+      "title": "Certezas, contraexemplos e o não",
+      "module": "Medir e ter certeza",
+      "published": true,
+      "sections": 5,
+      "plannedVideos": 4,
+      "provisionalVideos": 4,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "1b0fdc9b-601d-4c94-8347-d35c0ccb3216",
+      "slug": "matematica-olimpica-construtor-41-horas-minutos-e-segundos",
+      "title": "Horas, minutos e segundos",
+      "module": "Tempo, tabelas e pesquisas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "5253b82f-d978-4a51-899e-07a79640488f",
+      "slug": "matematica-olimpica-construtor-42-semanas-meses-e-calendario",
+      "title": "Semanas, meses e calendário",
+      "module": "Tempo, tabelas e pesquisas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "9bdfdeb6-25c2-438f-9567-112616a391cd",
+      "slug": "matematica-olimpica-construtor-43-ler-tabelas-e-graficos",
+      "title": "Ler tabelas e gráficos",
+      "module": "Tempo, tabelas e pesquisas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "69b00216-d5fc-4073-bc69-31e2174f6981",
+      "slug": "matematica-olimpica-construtor-44-temperatura-a-mais-alta-e-a-mais-baixa",
+      "title": "Temperatura: a mais alta e a mais baixa",
+      "module": "Tempo, tabelas e pesquisas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    },
+    {
+      "id": "2d064368-e5b1-45a9-aa2c-e89fe1fab29d",
+      "slug": "matematica-olimpica-construtor-45-fazer-uma-pesquisa-e-contar-o-que-descobriu",
+      "title": "Fazer uma pesquisa e contar o que descobriu",
+      "module": "Tempo, tabelas e pesquisas",
+      "published": true,
+      "sections": 4,
+      "plannedVideos": 3,
+      "provisionalVideos": 3,
+      "finalVideos": 0,
+      "attachments": 0
+    }
+  ],
+  "pending": [
+    "Gravar os vídeos finais no lugar dos provisórios de 2 segundos.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão independente e ensaio com alunos antes de avaliar promoção para produção."
+  ],
+  "materials": {
+    "courseId": "fb95f0d8-9f94-469f-afb3-a19f02a06900",
+    "lessonId": "215b70e5-43d9-4279-8f3f-99d289161849",
+    "attachments": [
+      {
+        "id": "4cf5cc7f-ce39-45a9-a956-f484f4d32a1a",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 4740355,
+        "private": true
+      },
+      {
+        "id": "c95e3888-d58c-4d14-81cd-8de75e043782",
+        "label": "Apostila editável do curso",
+        "bytes": 3024009,
+        "private": true
+      },
+      {
+        "id": "cfde7b96-6e27-4e48-92ea-429ecc2953d6",
+        "label": "Atividades: apoio opcional para imprimir",
+        "bytes": 8751835,
+        "private": true
+      },
+      {
+        "id": "3605b27e-4c63-4974-b255-b001c895d8da",
+        "label": "Atividades: apoio opcional editável",
+        "bytes": 3154989,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/construtor/44d9aca5117a462f37de541ef2df66d4d067545210a02947071148c98fc75f70/capa.png",
+      "sha256": "44d9aca5117a462f37de541ef2df66d4d067545210a02947071148c98fc75f70",
+      "bytes": 791654
+    },
+    "note": "Os quatro anexos são os da apostila e do caderno de 45 aulas, trocados em 27/12/2026."
+  }
+}

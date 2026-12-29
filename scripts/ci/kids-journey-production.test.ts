@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test'
-import { runRemoteBootstrap } from '../release/kids-journey-bootstrap.mjs'
 import { kidsJourneyTargets } from '../release/kids-journey-targets.mjs'
 import { createRailwayPorts, runKidsJourneyRollout } from './kids-journey-rollout.mjs'
 
@@ -7,33 +6,27 @@ const target = kidsJourneyTargets.production
 const sha = 'a'.repeat(40)
 const oldSha = 'b'.repeat(40)
 const ids = {
-  members: ['11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222'],
+  members: [
+    '11111111-1111-4111-8111-111111111111',
+    '22222222-2222-4222-8222-222222222222',
+    // Um deployment de Members que outro operador pôs no ar durante a espera do Auth.
+    '66666666-6666-4666-8666-666666666666',
+  ],
   auth: ['33333333-3333-4333-8333-333333333333', '44444444-4444-4444-8444-444444444444'],
 }
-const preparationId = '55555555-5555-4555-8555-555555555555'
 const localEnv = {
   RAILWAY_TOKEN: 'inert-test-only',
   RAILWAY_PROJECT_ID: target.project,
   RAILWAY_ENVIRONMENT_ID: target.environment,
 }
-const remoteEnv = {
-  RAILWAY_PROJECT_ID: target.project,
-  RAILWAY_ENVIRONMENT_ID: target.environment,
-  RAILWAY_SERVICE_ID: target.members,
-  RAILWAY_DEPLOYMENT_ID: ids.members[1],
-  RAILWAY_GIT_COMMIT_SHA: sha,
-  DATABASE_URL: 'inert-only',
-  AUTH_BASE_URL: 'inert-only',
-  AUTH_INTERNAL_TOKEN: 'inert-only',
-  MEMBERS_PROFILE_ADMISSION_TOKEN: 'inert-only',
-}
-
 function fixture(
   options: {
     retire?: boolean
     wrongContext?: boolean
-    wrongAck?: boolean
     wrongProjectProbe?: boolean
+    membersDrift?: boolean
+    /** A resposta da porta da ancestralidade (o `git merge-base` do CI). */
+    ancestor?: boolean | 'throw'
   } = {},
 ) {
   const retire = options.retire !== false
@@ -41,10 +34,15 @@ function fixture(
   const commands: string[][] = []
   const order: string[] = []
   const deployed = new Set<string>()
+  const ancestry: string[][] = []
   let clock = 0
-  let initializations = 0
   const ports = createRailwayPorts(sha, localEnv, '/inert-existing-identity', {
     target: 'production',
+    isAncestor(ancestor: string, descendant: string) {
+      ancestry.push([ancestor, descendant])
+      if (options.ancestor === 'throw') throw new Error('histórico ausente')
+      return options.ancestor !== false
+    },
     now: () => clock,
     sleep: async (ms: number) => {
       clock += ms
@@ -70,39 +68,8 @@ function fixture(
           },
         })
       }
-      expect(cmd.slice(0, 4)).toEqual([
-        'bun',
-        'scripts/release/kids-journey-bootstrap.mjs',
-        '--target',
-        'production',
-      ])
-      const [action, , , nonce] = cmd.slice(4)
-      order.push(action)
-      if (action === 'initialize') initializations++
-      const result =
-        action === 'migrate'
-          ? { status: 'migrated' }
-          : action === 'initialize'
-            ? initializations > 1
-              ? { status: 'already-published', version: 1 }
-              : { status: 'initializing', version: 0, preparationId }
-            : action === 'advance'
-              ? {
-                  status: 'advanced',
-                  phase: 'ready',
-                  preparationId,
-                  processed: 1,
-                  progress: 'c'.repeat(64),
-                }
-              : { status: 'published', version: 1 }
-      return JSON.stringify({
-        kind: 'kids-journey-rollout',
-        nonce,
-        target: options.wrongAck ? 'staging' : 'production',
-        project: target.project,
-        environment: target.environment,
-        ...result,
-      })
+      // Lote FC2: a onda não roda mais comando remoto além da sonda readonly acima.
+      throw new Error('Unexpected remote command')
     },
     async fetch(_url: string, request: { body: string }) {
       const { query, variables } = JSON.parse(request.body)
@@ -118,7 +85,10 @@ function fixture(
           serviceInstance: {
             activeDeployments: [
               {
-                id: ids[service][deployed.has(service) ? 1 : 0],
+                id:
+                  options.membersDrift && service === 'members' && deployed.has('auth')
+                    ? ids.members[2]
+                    : ids[service][deployed.has(service) ? 1 : 0],
                 status: 'SUCCESS',
                 meta: { commitHash: deployed.has(service) ? sha : oldSha },
               },
@@ -148,25 +118,16 @@ function fixture(
       return { ok: true, json: async () => ({ data }) }
     },
   })
-  return { ports, calls, commands, order }
+  return { ports, calls, commands, order, ancestry }
 }
 
 describe('explicit production canonical backend boundary, without remote I/O', () => {
-  test('same algorithm keeps Members/init before Auth retirement/capture/publish and uses only actual production IDs', async () => {
+  test('same algorithm keeps Members retired before Auth, with no Kids bootstrap, using only actual production IDs', async () => {
     const f = fixture()
     expect(await runKidsJourneyRollout({ mode: 'deploy', sha }, f.ports)).toEqual({
-      status: 'published',
-      version: 1,
+      status: 'deployed',
     })
-    expect(f.order).toEqual([
-      'deploy-members',
-      'migrate',
-      'initialize',
-      'deploy-auth',
-      'advance',
-      'publish',
-      'initialize',
-    ])
+    expect(f.order).toEqual(['deploy-members', 'deploy-auth'])
     for (const { variables } of f.calls) {
       if (variables.e) expect(variables.e).toBe(target.environment)
       if (variables.input)
@@ -202,7 +163,14 @@ describe('explicit production canonical backend boundary, without remote I/O', (
     )
     expect(f.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
   })
-  test('old production deployment still blocks the exact same algorithm before migration/capture', async () => {
+  test('a Members deployment replaced while Auth retired blocks the production release', async () => {
+    const f = fixture({ membersDrift: true })
+    await expect(runKidsJourneyRollout({ mode: 'deploy', sha }, f.ports)).rejects.toThrow(
+      'Members mudou durante a onda',
+    )
+    expect(f.order).toEqual(['deploy-members', 'deploy-auth'])
+  })
+  test('old production deployment still blocks the exact same algorithm before the new Auth', async () => {
     const f = fixture({ retire: false })
     await expect(runKidsJourneyRollout({ mode: 'deploy', sha }, f.ports)).rejects.toThrow(
       'não retirados',
@@ -216,60 +184,39 @@ describe('explicit production canonical backend boundary, without remote I/O', (
     )
     expect(f.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
   })
-  test('production never treats a staging bootstrap receipt as its own barrier', async () => {
-    const f = fixture({ wrongAck: true })
-    await expect(runKidsJourneyRollout({ mode: 'deploy', sha }, f.ports)).rejects.toThrow(
-      'ACK bootstrap de produção',
-    )
-    expect(f.order).toEqual(['deploy-members', 'migrate'])
-  })
-  test.each([
-    'RAILWAY_PROJECT_ID',
-    'RAILWAY_ENVIRONMENT_ID',
-    'RAILWAY_SERVICE_ID',
-    'RAILWAY_DEPLOYMENT_ID',
-    'RAILWAY_GIT_COMMIT_SHA',
-  ])('remote production refuses wrong actual %s before any command', async (key) => {
-    let called = false
-    await expect(
-      runRemoteBootstrap(
-        {
-          target: 'production',
-          action: 'migrate',
-          sha,
-          deployment: ids.members[1],
-          nonce: 'b'.repeat(32),
-        },
-        { ...remoteEnv, [key]: 'wrong' },
-        {
-          exec: () => {
-            called = true
-            return ''
-          },
-        },
-      ),
-    ).rejects.toThrow('divergente')
-    expect(called).toBe(false)
-  })
-  test('explicit production wrapper binds a real valid target in its closed receipt', async () => {
-    const result = await runRemoteBootstrap(
-      {
-        target: 'production',
-        action: 'migrate',
-        sha,
-        deployment: ids.members[1],
-        nonce: 'b'.repeat(32),
-      },
-      remoteEnv,
-      { exec: () => '' },
-    )
-    expect(result).toEqual({
-      kind: 'kids-journey-rollout',
-      nonce: 'b'.repeat(32),
-      target: 'production',
-      project: target.project,
-      environment: target.environment,
-      status: 'migrated',
+  test('app-only production wave verifies the versioned Members without any mutation', async () => {
+    const f = fixture()
+    expect(await runKidsJourneyRollout({ mode: 'verify', sha }, f.ports)).toEqual({
+      status: 'verified',
     })
+    expect(f.order).toEqual([])
+    expect(f.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
+    const drift = fixture({ wrongContext: true })
+    await expect(runKidsJourneyRollout({ mode: 'verify', sha }, drift.ports)).rejects.toThrow(
+      'divergente',
+    )
+  })
+  test('app-only wave: the active Members commit must be an ancestor of the apps SHA', async () => {
+    // O Members no ar está no commit antigo: a porta pergunta se ele é ancestral do SHA dos apps.
+    const f = fixture()
+    await runKidsJourneyRollout({ mode: 'verify', sha }, f.ports)
+    expect(f.ancestry).toEqual([[oldSha, sha]])
+    // Fora do histórico do SHA (outro ramo): recusa, sem nenhuma mutação.
+    const otherBranch = fixture({ ancestor: false })
+    await expect(runKidsJourneyRollout({ mode: 'verify', sha }, otherBranch.ports)).rejects.toThrow(
+      'ancestral',
+    )
+    expect(otherBranch.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
+    // O git sem o histórico (checkout raso, commit desconhecido) também recusa: falha fechada.
+    const shallow = fixture({ ancestor: 'throw' })
+    await expect(runKidsJourneyRollout({ mode: 'verify', sha }, shallow.ports)).rejects.toThrow(
+      'histórico ausente',
+    )
+    // A onda `deploy` confere o deployment desta onda no próprio SHA, sem perguntar ao git.
+    const deploy = fixture({ ancestor: false })
+    expect(await runKidsJourneyRollout({ mode: 'deploy', sha }, deploy.ports)).toEqual({
+      status: 'deployed',
+    })
+    expect(deploy.ancestry).toEqual([])
   })
 })

@@ -5,6 +5,7 @@ import {
   type PensaNarratableRef,
   type PensaPendingChoice,
 } from '@sistemazero/core/pensa'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import {
   type ReactNode,
   type RefObject,
@@ -17,7 +18,12 @@ import {
   useState,
 } from 'react'
 import { DESTINATION_NAMES, pensaCopy } from '../core/copy'
-import type { PensaHostAdapter, PensaMascotPose, PensaTransport } from '../core/types'
+import {
+  PensaApiError,
+  type PensaHostAdapter,
+  type PensaMascotPose,
+  type PensaTransport,
+} from '../core/types'
 import { usePensaCredits } from './AiCredits'
 import { careMenuItems, VersionsDialog } from './CareMenu'
 import type { Composer } from './ChatPanel'
@@ -28,10 +34,10 @@ import { GameCard } from './GameCard'
 import { AlertIcon, CloseIcon } from './icons'
 import type { RenderListen } from './MissionBrief'
 import { MissionDialog } from './MissionDialog'
+import { MeusPlanos } from './meus-planos'
 import { PensaTeamDialog } from './PensaTeamDialog'
 import {
   IdeasExhausted,
-  ListSkeleton,
   LoadError,
   OperationFailed,
   type PensaToast,
@@ -42,7 +48,6 @@ import {
 } from './States'
 import { ChangeReview } from './screens/ChangeReview'
 import { Clarify } from './screens/Clarify'
-import { GameList } from './screens/GameList'
 import { Generating } from './screens/Generating'
 import { NewIdea } from './screens/NewIdea'
 import { type ProjectTab, ProjectWorkspace } from './screens/ProjectWorkspace'
@@ -56,6 +61,7 @@ export function PensaApp(props: {
   initialProjectId?: string | null
   initialHelpMissionId?: string | null
   onWorkspaceChange?(open: boolean): void
+  onOpenBoards?(): void
 }) {
   return <PensaWorkspace key={props.adapter.viewerId ?? 'session'} {...props} />
 }
@@ -89,11 +95,13 @@ function PensaWorkspace({
   initialProjectId = null,
   initialHelpMissionId = null,
   onWorkspaceChange,
+  onOpenBoards,
 }: {
   adapter: PensaHostAdapter
   initialProjectId?: string | null
   initialHelpMissionId?: string | null
   onWorkspaceChange?(open: boolean): void
+  onOpenBoards?(): void
 }) {
   const [readOnly, setReadOnly] = useState(Boolean(adapter.readOnly))
   // A sessão de suporte só leitura também se descobre pela recusa do BFF.
@@ -117,6 +125,7 @@ function PensaWorkspace({
     view?.operation?.status,
     view?.revision?.id,
     adapter.mode,
+    adapter.aiAllowed !== false,
   )
   const kids = adapter.mode === 'kids'
   const copy = pensaCopy(adapter.mode)
@@ -146,11 +155,13 @@ function PensaWorkspace({
   )
   const root = useRef<HTMLDivElement>(null)
   const narrow = useNarrow(root)
+  const explorador = useCreatorPresentation()?.band === 'explorador'
   const [creating, setCreating] = useState<boolean | null>(initialProjectId ? false : null)
   useEffect(() => {
     if (creating !== null || !state.counts) return
-    setCreating(state.counts.active + state.counts.archived === 0)
-  }, [creating, state.counts])
+    // No Explorador a página "Meus planos de jogos" vem sempre antes de começar um.
+    setCreating(!explorador && state.counts.active + state.counts.archived === 0)
+  }, [creating, state.counts, explorador])
   const [draftText, setDraftText] = useState({ key: '', value: '' })
   const [kind, setKind] = useState<'planning' | 'help'>(initialHelpMissionId ? 'help' : 'planning')
   const [helpMissionId, setHelpMissionId] = useState(initialHelpMissionId)
@@ -166,6 +177,7 @@ function PensaWorkspace({
   })
   const [joining, setJoining] = useState(false)
   const [joinError, setJoinError] = useState<string | null>(null)
+  const [joinWrongCode, setJoinWrongCode] = useState(false)
   const [teamOpen, setTeamOpen] = useState(false)
   const [versionsOpen, setVersionsOpen] = useState(false)
   const [cartaOpen, setCartaOpen] = useState(false)
@@ -240,7 +252,14 @@ function PensaWorkspace({
   const exhausted = credits.state === 'exhausted'
   const locked = Boolean(view?.project.paused || view?.project.status === 'archived')
   const blocked =
-    busy || loading || voiceBusy || operationRunning || exhausted || locked || readOnly
+    busy ||
+    loading ||
+    voiceBusy ||
+    operationRunning ||
+    exhausted ||
+    locked ||
+    readOnly ||
+    adapter.aiAllowed === false
   const owner = Boolean(view && view.team.ownerProfileId === view.team.viewerProfileId)
   const accepted = view?.revision ?? null
   const next = view?.nextAction
@@ -422,11 +441,12 @@ function PensaWorkspace({
         body: { requestId: joinKey.current.id, code },
       })
       .then((result) => openProject(result.projectId))
-      .catch((cause: unknown) =>
+      .catch((cause: unknown) => {
+        setJoinWrongCode(cause instanceof PensaApiError && [400, 404, 422].includes(cause.status))
         setJoinError(
           cause instanceof Error ? cause.message : 'Não consegui entrar com este código.',
-        ),
-      )
+        )
+      })
       .finally(() => setJoining(false))
   }
 
@@ -473,7 +493,7 @@ function PensaWorkspace({
           </>
         ) : (
           <button type="button" className="pz-btn pz-btn--card" onClick={goHome}>
-            Ver os meus jogos
+            Ver os meus planos
           </button>
         )
       }
@@ -495,22 +515,11 @@ function PensaWorkspace({
             onRetry={() => openProject(lastOpened.current!)}
           />
           <button type="button" className="pz-link-btn pz-self-center" onClick={goHome}>
-            Ver os meus jogos
+            Ver os meus planos
           </button>
         </div>
       )
-    else if (state.listState === 'loading') screen = <ListSkeleton />
-    else if (state.listState === 'failed')
-      screen = (
-        <div className="pz-screen pz-column pz-column--900">
-          <LoadError
-            title="O Pensa não abriu agora"
-            text="Os seus jogos e as suas missões estão guardados. Tente de novo daqui a pouco."
-            onRetry={() => void state.reloadList()}
-          />
-        </div>
-      )
-    else if (creating)
+    else if (creating && adapter.aiAllowed !== false && state.listState === 'ready')
       screen = (
         <NewIdea
           title={null}
@@ -523,9 +532,10 @@ function PensaWorkspace({
       )
     else
       screen = (
-        <GameList
+        <MeusPlanos
           projects={projects}
-          counts={state.counts}
+          listState={state.listState}
+          onRetry={() => void state.reloadList()}
           archived={state.archived}
           onArchived={state.setArchived}
           onOpen={openProject}
@@ -535,7 +545,10 @@ function PensaWorkspace({
           }}
           onJoin={join}
           joinError={joinError}
+          joinWrongCode={joinWrongCode}
           joining={joining}
+          onClearJoinError={() => setJoinError(null)}
+          onOpenBoards={onOpenBoards}
         />
       )
   } else if (!accepted) {
@@ -557,7 +570,7 @@ function PensaWorkspace({
           <ScreenHeader
             titleAs="strong"
             title={view.project.name}
-            back={{ label: 'Voltar aos meus jogos', onClick: goHome }}
+            back={{ label: 'Voltar para Meus planos de jogos', onClick: goHome }}
           />
           <div className="pz-column pz-column--860">
             <OperationFailed

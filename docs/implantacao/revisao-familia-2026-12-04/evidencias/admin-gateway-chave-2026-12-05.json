@@ -1,0 +1,16 @@
+{
+  "capturedAt": "2026-12-05T04:09:39.750545+00:00",
+  "environment": "staging",
+  "adminDeployment": "4c784fa4-22c9-4387-8d92-952964618a32",
+  "gatewayDeployment": "95bd3b79-253c-4f02-8477-70beb3c5e91e",
+  "runtimeIdentities": true,
+  "bothKeysPresent": true,
+  "keysMatch": true,
+  "method": "Derived HMAC of a fresh non-credential challenge computed inside each validated runtime; tags compared only in operator process memory",
+  "secretValuesExported": false,
+  "proofTagsLogged": false,
+  "limits": [
+    "Does not replace actual Admin session or request authorization proof",
+    "No environment variable, service or application data modified"
+  ]
+}

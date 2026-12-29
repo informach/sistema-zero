@@ -1,0 +1,369 @@
+[engaging, energetic, conversational voice] Banco Central. Supervisiona seu campo financeiro; o Copom, no Banco Central, decide a meta da Selic.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CVM. Acompanha o mercado de valores mobiliários.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Susep. Atua com seguros e previdência complementar aberta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Previc. Atua com previdência complementar fechada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Selic. Referência de juros. Sua meta é decidida pelo Copom.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CDI. Referência ligada aos juros de operações entre instituições financeiras.
+
+[long pause]
+
+[engaging, energetic, conversational voice] IPCA. Índice de inflação: acompanha preços por uma metodologia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] IGP-M. Outro índice de inflação, com metodologia diferente da do IPCA.
+
+[long pause]
+
+[engaging, energetic, conversational voice] TR. Significa Taxa Referencial; aparece em regras como a da poupança.
+
+[long pause]
+
+[engaging, energetic, conversational voice] PIB. Produção final de bens e serviços em um território e período.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CDB. Dívida de um banco: conhecer emissor, regra, prazo e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDB. Recibo de Depósito Bancário. Não é a mesma sigla que RDC.
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDC. Recibo de Depósito Cooperativo, ligado à cooperativa de crédito.
+
+[long pause]
+
+[engaging, energetic, conversational voice] LCI. Letra de crédito ligada ao setor imobiliário; não é a propriedade de uma casa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] LCA. Letra de crédito ligada ao agronegócio; não é participação direta numa fazenda.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Debênture. Dívida da empresa emissora. O comprador é credor, não vira sócio por esse título.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Selic. Título público com referência ligada à Selic.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Prefixado. Título público com taxa definida na contratação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro IPCA+. Combina inflação e taxa real, conforme as regras do título.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Educa+. Organiza pagamentos mensais por cinco anos, a partir de uma data. Não garante matrícula.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro RendA+. Organiza pagamentos mensais por vinte anos, a partir de uma data. Não é renda eterna.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Reserva. Tem condições próprias de remuneração e acesso; não confundir com todos os demais títulos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Poupança. Produto com regra de remuneração e data de crédito de rendimento; diferente do hábito de poupar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FGC. Protege créditos e produtos elegíveis, dentro das condições e dos limites. Não cobre todo investimento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FGCoop. Mecanismo de proteção das cooperativas, com regras próprias. Não trocar pelo nome FGC.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ação. Participação numa empresa. Pode variar de preço e não promete ganho fixo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Dividendos. Distribuições de resultados quando realizadas; não são juro fixo mensal garantido.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FII. Fundo ligado a ativos imobiliários. Conhecer carteira, riscos e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Fiagro. Fundo ligado às cadeias do agronegócio. Conhecer carteira, riscos e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] ETF. Fundo que busca acompanhar um índice; há índices de ações e de renda fixa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] BDR. Certificado negociado no Brasil que representa ativo do exterior. Ler o que ele representa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] B3. Instituição que organiza ambientes de negociação. Não é o mesmo que o Ibovespa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ibovespa. Índice de uma carteira definida por metodologia; não é a própria bolsa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma lista de produtos estudados comprova que o aluno sabe comparar investimentos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. A matriz precisa incluir relações observáveis e situações de aplicação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Como verificar se o problema foi a leitura e não o conceito?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Ofereça acesso equivalente, preserve a decisão e observe a relação numa situação nova.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O material concreto deve ser retirado automaticamente quando aparece a fórmula?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. A conexão entre representações deve ser ensinada e pode continuar disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual mudança distingue uma tarefa avançada de uma básica?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Mais relações, transferência ou análise de condições previamente ensinadas, dentro da faixa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Por que não basta subtrair inflação para obter toda taxa real exata?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Porque o poder de compra compara fatores; a subtração é uma aproximação que deve ser explicitada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual pergunta evita confundir dívida e participação?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Que relação o comprador assume com o emissor: credor de um compromisso ou participante societário?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Trocar cem por mil numa questão torna a exigência necessariamente avançada?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. A progressão deve alterar a relação ou a decisão exigida, não só a magnitude dos números.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pergunta de mediação tem o mesmo papel durante estudo e simulado?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. Ela pode ensinar no estudo e alterar a evidência de uma tentativa reservada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Que dado torna a correção útil para o planejamento?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A relação ou barreira identificada, o apoio oferecido e a resposta em nova situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] As duas questões finais comprovam domínio integral da renda variável?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. São uma amostra; combine o resultado com evidências por tópico e situações novas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A trilha adulta precisa selecionar série escolar para oferecer os fundamentos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Não. O percurso é comum até o nível mais alto, com retomadas e apoios definidos pela necessidade observada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Quais evidências faltam depois da revisão editorial dos arquivos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: Gravação e escuta, revisão da edição, uso com estudantes e análise da compreensão; revisão editorial não substitui essas etapas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso. O vídeo compara prazos; o básico reconhece a função; o intermediário escolhe uma condição adequada; o avançado altera a necessidade e pede nova análise. Cada etapa observa a mesma relação com exigência diferente. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Ligar conteúdo, representação, prática e avaliação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa. Você explica o termo e oferece outro caso. Se a relação aparece, o próximo estudo é de vocabulário e representação, sem repetir indiscriminadamente todas as operações. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Distinguir leitura, operação, matemática e conceito financeiro.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O professor escreve cem vezes um vírgula um ao quadrado. Uma estudante obtém cento e vinte porque somou dez duas vezes. Volte à linha do segundo período, calcule dez por cento de cento e dez e relacione o resultado à segunda multiplicação. Depois varie o exemplo. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Construir a passagem entre objetos, desenhos, tabelas e expressões.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na liquidez, o básico reconhece que acesso importa. O intermediário compara necessidade amanhã e resgate em noventa dias. O avançado muda a necessidade para cento e vinte dias e pergunta quais outros critérios faltam. A relação fica mais exigente sem depender de multiplicações maiores. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Variar linguagem e apoio preservando a relação financeira.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um saldo de cem chega a cento e oito. A cesta de cem passa a cento e quatro. O saldo final compra cento e oito dividido por cento e quatro cestas, aproximadamente uma vírgula zero três oito cinco. Isso explica o ganho real sem começar por uma fórmula sem significado. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Expor dados, unidade, base, período e conferência.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pergunta apresenta uma debênture vendida num aplicativo de banco. O canal de venda não muda o emissor nem dá cobertura ordinária do FGC ao produto. Outra apresenta um ETF: conhecer o índice e os ativos é necessário antes de afirmar quais riscos ele acompanha. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Distinguir instituição, indicador, contrato e ativo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Para comparar compra parcelada, o básico distingue parcela e total; o intermediário soma pagamentos; o avançado pode analisar datas sob uma taxa informada, depois de ensinar equivalência temporal. Sem essa hipótese, não é correto inferir uma taxa efetiva mensal apenas pela diferença entre os totais. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Planejar progressão com transferência e condições alteradas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O estudante escolhe o título com maior taxa, embora só possa resgatar depois da data necessária. No estudo, pergunte quando ele precisa usar o recurso. Na revisão, confronte a necessidade com o prazo e ofereça outro caso. No simulado, essa pergunta já seria uma pista de conteúdo. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Separar convite, explicação e evidência de aprendizagem.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Numa compra de oitenta com desconto de vinte, um estudante responde vinte à pergunta sobre preço final. A intervenção é distinguir o que foi retirado do que permanece, não ensinar novamente toda a multiplicação. Uma nova oferta permite verificar se a distinção foi conservada. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Usar categorias de erro e rubricas para decidir retomadas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma turma acerta as duas questões de renda variável no simulado. Ainda é preciso verificar se distingue ação, fundo, índice e retorno com distribuições em outros problemas. A pontuação daquele conjunto é real, mas a inferência sobre todo o conteúdo precisa de mais evidência. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Preservar tentativas reservadas e interpretar limites do resultado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pessoa adulta compreende parcelamento no cotidiano, mas ainda não usa fatores percentuais. O professor parte de uma oferta fictícia, representa parcelas e total e ensina a notação. Não exige que ela exponha uma dívida real para demonstrar experiência. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Definir papéis e preservar privacidade e tratamento adulto.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No plano de porcentagem, o vídeo ensina todo e parte; a prática básica reconhece a base; a intermediária calcula e distingue grandezas; a avançada muda sucessivamente os preços; o simulado reserva outra situação. Uma dúvida sobre base volta à parte correspondente do vídeo e a uma variação inédita. Explique qual intervenção preserva a decisão de quem aprende.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare sua proposta com esta relação: A análise deve conservar a relação: Integrar matriz, vídeos, prática, avaliação e atualização das fontes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ao planejar liquidez, registre o objetivo: relacionar acesso e necessidade de uso. O vídeo compara prazos; o básico reconhece a função; o intermediário escolhe uma condição adequada; o avançado altera a necessidade e pede nova análise. Cada etapa observa a mesma relação com exigência diferente. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma aluna soma corretamente com fichas e erra o enunciado que usa a palavra despesa. Você explica o termo e oferece outro caso. Se a relação aparece, o próximo estudo é de vocabulário e representação, sem repetir indiscriminadamente todas as operações. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O professor escreve cem vezes um vírgula um ao quadrado. Uma estudante obtém cento e vinte porque somou dez duas vezes. Volte à linha do segundo período, calcule dez por cento de cento e dez e relacione o resultado à segunda multiplicação. Depois varie o exemplo. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na liquidez, o básico reconhece que acesso importa. O intermediário compara necessidade amanhã e resgate em noventa dias. O avançado muda a necessidade para cento e vinte dias e pergunta quais outros critérios faltam. A relação fica mais exigente sem depender de multiplicações maiores. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um saldo de cem chega a cento e oito. A cesta de cem passa a cento e quatro. O saldo final compra cento e oito dividido por cento e quatro cestas, aproximadamente uma vírgula zero três oito cinco. Isso explica o ganho real sem começar por uma fórmula sem significado. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pergunta apresenta uma debênture vendida num aplicativo de banco. O canal de venda não muda o emissor nem dá cobertura ordinária do FGC ao produto. Outra apresenta um ETF: conhecer o índice e os ativos é necessário antes de afirmar quais riscos ele acompanha. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Para comparar compra parcelada, o básico distingue parcela e total; o intermediário soma pagamentos; o avançado pode analisar datas sob uma taxa informada, depois de ensinar equivalência temporal. Sem essa hipótese, não é correto inferir uma taxa efetiva mensal apenas pela diferença entre os totais. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O estudante escolhe o título com maior taxa, embora só possa resgatar depois da data necessária. No estudo, pergunte quando ele precisa usar o recurso. Na revisão, confronte a necessidade com o prazo e ofereça outro caso. No simulado, essa pergunta já seria uma pista de conteúdo. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Numa compra de oitenta com desconto de vinte, um estudante responde vinte à pergunta sobre preço final. A intervenção é distinguir o que foi retirado do que permanece, não ensinar novamente toda a multiplicação. Uma nova oferta permite verificar se a distinção foi conservada. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma turma acerta as duas questões de renda variável no simulado. Ainda é preciso verificar se distingue ação, fundo, índice e retorno com distribuições em outros problemas. A pontuação daquele conjunto é real, mas a inferência sobre todo o conteúdo precisa de mais evidência. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pessoa adulta compreende parcelamento no cotidiano, mas ainda não usa fatores percentuais. O professor parte de uma oferta fictícia, representa parcelas e total e ensina a notação. Não exige que ela exponha uma dívida real para demonstrar experiência. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No plano de porcentagem, o vídeo ensina todo e parte; a prática básica reconhece a base; a intermediária calcula e distingue grandezas; a avançada muda sucessivamente os preços; o simulado reserva outra situação. Uma dúvida sobre base volta à parte correspondente do vídeo e a uma variação inédita. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.

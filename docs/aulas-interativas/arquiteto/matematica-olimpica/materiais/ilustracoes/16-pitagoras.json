@@ -1,0 +1,49 @@
+{
+  "kind": "illustration",
+  "title": "Um triângulo, relações para conferir",
+  "description": "Triângulo retângulo com catetos três e quatro, e hipotenusa cinco. O ângulo reto fica entre os dois catetos; o ângulo teta está no vértice junto ao cateto quatro e à hipotenusa.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "polygon",
+      "points": [[160, 340], [560, 340], [560, 100]],
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "line",
+      "points": [[530, 340], [530, 310], [560, 310]],
+      "color": "amber",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [350, 390],
+      "text": "4",
+      "size": 32,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [600, 230],
+      "text": "3",
+      "size": 32,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [330, 170],
+      "text": "5",
+      "size": 32,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [205, 325],
+      "text": "θ",
+      "size": 29,
+      "color": "ink"
+    }
+  ]
+}

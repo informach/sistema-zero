@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
-import { createGatewayClient } from '../../src/lib/gateway-client'
+import {
+  createGatewayClient,
+  PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS,
+  PLAN_CHANGE_CANCEL_TIMEOUT_MS,
+} from '../../src/lib/gateway-client'
 
 const SECRET = 'segredo-de-borda-do-funil'
 
@@ -309,5 +313,99 @@ describe('timeout/falha de rede (nunca pendura o handler nem lança)', () => {
     const res = await gw.createPayment({ amountInCents: 3700, method: 'PIX' }, 'k1')
     expect(res.status).toBe(502)
     expect((res.body as { error: { code: string } }).error.code).toBe('GATEWAY_UNREACHABLE')
+  })
+})
+
+describe('lote 15: o cancelamento da troca (HMAC funnel; E1: o institutions saiu do cliente)', () => {
+  test('POST assinado no pathname, com o corpo do contrato; prazo de 35 s; rede vira status', async () => {
+    const captured: Request[] = []
+    const fetchImpl: typeof fetch = Object.assign(
+      async (input: string | URL | Request, init?: RequestInit) => {
+        const request = new Request(input, init)
+        captured.push(request)
+        if (request.url.endsWith('/cancel')) throw new Error('rede fora')
+        return Response.json({ ok: true })
+      },
+      { preconnect: () => {} },
+    )
+    const gateway = createGatewayClient({
+      baseUrl: 'https://gateway.example',
+      consumerId: 'funnel',
+      hmacSecret: SECRET,
+      fetchImpl,
+    })
+    // E1: a conferência, a confirmação da inscrição e a elegibilidade ao código saíram do cliente.
+    for (const name of [
+      'checkInstitutionEnrollment',
+      'confirmInstitutionEnrollment',
+      'getCodePlanEligibility',
+    ])
+      expect(name in gateway).toBe(false)
+    const canceled = await gateway.cancelSubscriptionForPlanChange(
+      '50000000-0000-4000-8000-0000000000a1',
+      {
+        accountId: '10000000-0000-4000-8000-000000000001',
+        planChangeId: '60000000-0000-4000-8000-000000000001',
+      },
+    )
+    // Rede fora não lança: vira 502 (o ciclo da troca repete).
+    expect(canceled.status).toBe(502)
+    expect(PLAN_CHANGE_CANCEL_TIMEOUT_MS).toBe(35_000)
+    expect(PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS).toBe(12_000)
+    expect(captured.map((r) => new URL(r.url).pathname)).toEqual([
+      '/subscriptions/50000000-0000-4000-8000-0000000000a1/cancel',
+    ])
+    const bodies: unknown[] = []
+    for (const request of captured) {
+      expect(request.method).toBe('POST')
+      expect(request.headers.get('x-consumer-id')).toBe('funnel')
+      const body = await request.text()
+      bodies.push(JSON.parse(body))
+      expect(
+        verifyHmacSignature({
+          secret: SECRET,
+          body: canonicalHmacMessage({ method: 'POST', path: new URL(request.url).pathname, body }),
+          signatureHeader: request.headers.get('x-signature') ?? '',
+          nowSeconds: Math.floor(Date.now() / 1000),
+          toleranceSeconds: 300,
+        }).valid,
+      ).toBe(true)
+    }
+    expect(bodies).toEqual([
+      {
+        origin: 'PLAN_CHANGE',
+        accountId: '10000000-0000-4000-8000-000000000001',
+        planChangeId: '60000000-0000-4000-8000-000000000001',
+      },
+    ])
+  })
+})
+
+describe('lote 15: o prazo curto do cancelar da troca dentro de uma requisição', () => {
+  test('o prazo pedido pela chamada vale: gateway pendurado vira 504 nele, sem lançar', async () => {
+    const fetchImpl: typeof fetch = Object.assign(
+      (_input: string | URL | Request, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))
+        }),
+      { preconnect: () => {} },
+    )
+    const gateway = createGatewayClient({
+      baseUrl: 'https://gateway.example',
+      consumerId: 'funnel',
+      hmacSecret: SECRET,
+      fetchImpl,
+    })
+    const started = Date.now()
+    const result = await gateway.cancelSubscriptionForPlanChange(
+      '50000000-0000-4000-8000-0000000000a1',
+      {
+        accountId: '10000000-0000-4000-8000-000000000001',
+        planChangeId: '60000000-0000-4000-8000-000000000001',
+      },
+      { timeoutMs: 30 },
+    )
+    expect(result.status).toBe(504)
+    expect(Date.now() - started).toBeLessThan(5_000)
   })
 })

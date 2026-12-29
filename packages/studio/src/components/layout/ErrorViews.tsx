@@ -1,6 +1,8 @@
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import type { ErrorBoundaryFallbackProps } from '#ui'
 import { Button } from '#ui'
+import { EstudioNaoAbriu } from './TelasDoEstudio'
 
 /**
  * Fallbacks temáticos para os `ErrorBoundary`. `RootErrorFallback` cobre a tela
@@ -13,6 +15,24 @@ export function RootErrorFallback({
   reset,
   onExit,
 }: ErrorBoundaryFallbackProps & { onExit?: () => void }): JSX.Element {
+  const kids = usePecasDoKids()
+  const sair = onExit
+    ? () => {
+        reset()
+        onExit()
+      }
+    : undefined
+  if (kids)
+    return (
+      <EstudioNaoAbriu
+        titulo="O Estúdio parou"
+        tecnico={error.message}
+        tentarDeNovo={() => window.location.reload()}
+        onExit={sair}
+      >
+        O que você fez continua guardado.
+      </EstudioNaoAbriu>
+    )
   return (
     <div
       role="alert"
@@ -41,15 +61,8 @@ export function RootErrorFallback({
             Recarregar
           </Button>
           {/* Navegação é do host (callbacks) — sem onExit, o botão some (espelha a Topbar). */}
-          {onExit && (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                reset()
-                onExit()
-              }}
-            >
+          {sair && (
+            <Button size="sm" variant="ghost" onClick={sair}>
               Voltar aos projetos
             </Button>
           )}
@@ -64,6 +77,12 @@ export function SectionErrorFallback({
   reset,
   title = 'Não foi possível carregar esta área',
 }: ErrorBoundaryFallbackProps & { title?: string }): JSX.Element {
+  if (usePecasDoKids())
+    return (
+      <EstudioNaoAbriu titulo="Esta parte não abriu" tecnico={error.message} tentarDeNovo={reset}>
+        Pode ter sido a internet. O que você fez continua guardado.
+      </EstudioNaoAbriu>
+    )
   return (
     <div
       role="alert"

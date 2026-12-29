@@ -11,6 +11,7 @@ export function buildGatewayErrorResponse(input: {
   code: string | number
   error: unknown
   logger: Logger
+  protectedRoute?: boolean
 }): { status: number; body: ErrorEnvelope } {
   const { code, error } = input
 
@@ -21,16 +22,20 @@ export function buildGatewayErrorResponse(input: {
       status: 400,
       body: envelope(
         'VALIDATION_ERROR',
-        error instanceof Error ? error.message : 'Requisição inválida',
+        !input.protectedRoute && error instanceof Error ? error.message : 'Requisição inválida',
       ),
     }
   }
   if (code === 'PARSE')
     return { status: 400, body: envelope('PARSE_ERROR', 'Corpo da requisição inválido') }
 
-  input.logger.error('gateway.unhandled', { error: serializeError(error) })
+  const observed = input.protectedRoute
+    ? new Error('Falha inesperada em rota protegida do Gateway')
+    : error
+  input.logger.error('gateway.unhandled', { error: serializeError(observed) })
   // Exceção inesperada (500) → Sentry com stack (o espelho de logs PULA
   // 'gateway.unhandled' de propósito — este capture é o evento canônico). No-op sem DSN.
-  Sentry.captureException(error)
+  // Na rota protegida o logger qualificado já emite o evento mínimo pelo mirror.
+  if (!input.protectedRoute) Sentry.captureException(observed)
   return { status: 500, body: envelope('INTERNAL_ERROR', 'Erro interno do gateway') }
 }

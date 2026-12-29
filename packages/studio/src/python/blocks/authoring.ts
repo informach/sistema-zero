@@ -1,3 +1,4 @@
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import { PYTHON_PINTA_REGIONS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import type { PythonProjectDocument } from '../../core/editableProject'
@@ -16,6 +17,11 @@ export { pythonOfficialModules } from '../officialModules'
 export { type PythonCatalogEntry, selectPythonPalette } from './selection'
 
 const programmingCatalog = describePythonCatalog(PYTHON_PROGRAMMING_CODECS)
+/** The Multiplayer companion: its blocks join an engine's, never stand alone. */
+const MULTIPLAYER_EXTENSION = Object.freeze({
+  id: 'multiplayer',
+  version: MULTIPLAYER_AUTHORING_VERSION,
+})
 const extensionCatalogs = new Map<
   string,
   { codecs: readonly PythonBlockCodec[]; catalog: ReturnType<typeof describePythonCatalog> }
@@ -102,6 +108,10 @@ export async function loadPythonAuthoring(
       '../extensions/raylib3d/catalog'
     )
     extension = { codecs: PYTHON_RAYLIB_3D_CODECS, options: RAYLIB_RESOLVER_OPTIONS }
+  }
+  if (extension && has(MULTIPLAYER_EXTENSION)) {
+    const { withPythonMultiplayer } = await import('../extensions/multiplayer/catalog')
+    extension = withPythonMultiplayer(extension)
   }
   if (extension) {
     // Specific official calls must precede the generic call/attribute codecs.

@@ -1,0 +1,936 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1674,
+      "y": 179,
+      "escala": 1.05,
+      "de": "o dedé escondeu",
+      "ate": "e a debinha"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1651,
+      "y": 214,
+      "escala": 1.1,
+      "de": "e a debinha"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-pistas-pista-2",
+      "id": "pista",
+      "x": 511,
+      "y": 172,
+      "escala": 1,
+      "ate": "o dedé escondeu"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "dupla",
+      "x": 823,
+      "y": 513,
+      "escala": 1.37,
+      "ate": "o dedé escondeu"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "papel-0",
+      "x": 839,
+      "y": 557,
+      "escala": 1.22,
+      "ate": "o dedé escondeu"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "papel-1",
+      "x": 968,
+      "y": 557,
+      "escala": 1.22,
+      "ate": "o dedé escondeu"
+    },
+    {
+      "arte": "clube-detetive-pistas-vidro-0",
+      "id": "vidro-0",
+      "x": 453,
+      "y": 151,
+      "escala": 1.4,
+      "de": "o dedé escondeu",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-placa-0",
+      "id": "placa-0",
+      "x": 421,
+      "y": 467,
+      "escala": 1,
+      "de": "só uma das",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-frase-0",
+      "id": "frase-0",
+      "x": 413,
+      "y": 458,
+      "escala": 1,
+      "de": "amarelo o botão",
+      "ate": "azul o botão"
+    },
+    {
+      "arte": "clube-detetive-pistas-vidro-1",
+      "id": "vidro-1",
+      "x": 823,
+      "y": 151,
+      "escala": 1.4,
+      "de": "o dedé escondeu",
+      "ate": "vamos abrir"
+    },
+    {
+      "arte": "clube-detetive-pistas-placa-1",
+      "id": "placa-1",
+      "x": 791,
+      "y": 467,
+      "escala": 1,
+      "de": "só uma das",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-frase-1",
+      "id": "frase-1",
+      "x": 783,
+      "y": 458,
+      "escala": 1,
+      "de": "azul o botão",
+      "ate": "roxo o botão"
+    },
+    {
+      "arte": "clube-detetive-pistas-vidro-2",
+      "id": "vidro-2",
+      "x": 1193,
+      "y": 151,
+      "escala": 1.4,
+      "de": "o dedé escondeu",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-placa-2",
+      "id": "placa-2",
+      "x": 1161,
+      "y": 467,
+      "escala": 1,
+      "de": "só uma das",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-frase-2",
+      "id": "frase-2",
+      "x": 1153,
+      "y": 458,
+      "escala": 1,
+      "de": "roxo o botão",
+      "ate": "em qual pote"
+    },
+    {
+      "arte": "clube-detetive-pistas-aberto",
+      "id": "aberto",
+      "x": 823,
+      "y": 151,
+      "escala": 1.4,
+      "de": "vamos abrir",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-botao",
+      "id": "botao",
+      "x": 524,
+      "y": 235,
+      "escala": 1,
+      "de": "imagine o botão",
+      "ate": "para saber quem",
+      "mover": [
+        {
+          "em": "e se o botão",
+          "x": 1264,
+          "y": 235,
+          "duracao": 0.91,
+          "arco": 118
+        },
+        {
+          "em": "falta testar",
+          "x": 895,
+          "y": 235,
+          "duracao": 0.72,
+          "arco": 94
+        },
+        {
+          "em": "vamos abrir",
+          "x": 895,
+          "y": 78,
+          "duracao": 0.72,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-sim",
+      "id": "teste-0-0",
+      "x": 546,
+      "y": 662,
+      "escala": 1,
+      "de": "a placa amarela",
+      "ate": "e se o botão"
+    },
+    {
+      "arte": "clube-detetive-pistas-sim",
+      "id": "teste-0-1",
+      "x": 916,
+      "y": 662,
+      "escala": 1,
+      "de": "a azul também",
+      "ate": "e se o botão"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "teste-0-2",
+      "x": 1286,
+      "y": 662,
+      "escala": 1,
+      "de": "já são duas",
+      "ate": "e se o botão"
+    },
+    {
+      "arte": "clube-detetive-pistas-total-0",
+      "id": "total-0",
+      "x": 709.5,
+      "y": 781,
+      "escala": 1,
+      "de": "já são duas",
+      "ate": "e se o botão"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "teste-1-0",
+      "x": 546,
+      "y": 662,
+      "escala": 1,
+      "de": {
+        "fala": "a amarela erra",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "falta testar"
+    },
+    {
+      "arte": "clube-detetive-pistas-sim",
+      "id": "teste-1-1",
+      "x": 916,
+      "y": 662,
+      "escala": 1,
+      "de": "a azul acerta",
+      "ate": "falta testar"
+    },
+    {
+      "arte": "clube-detetive-pistas-sim",
+      "id": "teste-1-2",
+      "x": 1286,
+      "y": 662,
+      "escala": 1,
+      "de": "roxa também",
+      "ate": "falta testar"
+    },
+    {
+      "arte": "clube-detetive-pistas-total-1",
+      "id": "total-1",
+      "x": 709.5,
+      "y": 781,
+      "escala": 1,
+      "de": "são duas verdades de novo",
+      "ate": "falta testar"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "teste-2-0",
+      "x": 546,
+      "y": 662,
+      "escala": 1,
+      "de": {
+        "fala": "a amarela erra",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-nao",
+      "id": "teste-2-1",
+      "x": 916,
+      "y": 662,
+      "escala": 1,
+      "de": "então também erra",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-sim",
+      "id": "teste-2-2",
+      "x": 1286,
+      "y": 662,
+      "escala": 1,
+      "de": "a roxa acerta",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-total-2",
+      "id": "total-2",
+      "x": 709.5,
+      "y": 781,
+      "escala": 1,
+      "de": "uma verdade só",
+      "ate": "para saber quem"
+    },
+    {
+      "arte": "clube-detetive-pistas-resumo",
+      "id": "resumo",
+      "x": 486,
+      "y": 176,
+      "escala": 1,
+      "de": "para saber quem",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-pistas-uma",
+      "id": "uma",
+      "x": 501,
+      "y": 423,
+      "escala": 1,
+      "de": "veja se combina",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-pistas-botoes",
+      "id": "botoes",
+      "x": 653,
+      "y": 753,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "no último desafio"
+    },
+    {
+      "arte": "clube-detetive-pistas-animais",
+      "id": "animais",
+      "x": 382,
+      "y": 191,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois vêm",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "nome",
+      "x": 787,
+      "y": 396,
+      "escala": 1,
+      "de": "toque num nome",
+      "ate": "depois toque",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-escolher",
+      "id": "escolher",
+      "x": 404,
+      "y": 454,
+      "escala": 1,
+      "de": "depois toque",
+      "ate": "quando todos"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 1065,
+      "y": 781,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "depois vêm",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-meias",
+      "id": "meias",
+      "x": 453,
+      "y": 302,
+      "escala": 1,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-par-meias",
+      "id": "par-meias",
+      "x": 509,
+      "y": 348,
+      "escala": 1,
+      "de": {
+        "fala": "toque em formar",
+        "offset": 1.11,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no quadro"
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-0",
+      "x": 526,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 524,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-1",
+      "x": 594,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 585,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-2",
+      "x": 662,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 672,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-3",
+      "x": 730,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 740,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-4",
+      "x": 798,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 808,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-5",
+      "x": 866,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 876,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-6",
+      "x": 934,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 944,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-7",
+      "x": 1002,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1012,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-8",
+      "x": 1070,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1080,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-9",
+      "x": 1138,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1148,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-10",
+      "x": 1206,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1216,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-11",
+      "x": 1274,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1284,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-meia",
+      "id": "meia-12",
+      "x": 1342,
+      "y": 364,
+      "escala": 0.36,
+      "de": "depois vêm",
+      "ate": "no quadro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em formar",
+            "offset": 1.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1352,
+          "y": 361,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "formar",
+      "x": 1028,
+      "y": 558,
+      "escala": 1,
+      "de": "toque em formar",
+      "ate": "viu como duas",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-grade",
+      "id": "grade",
+      "x": 726,
+      "y": 136,
+      "escala": 1,
+      "de": "no quadro",
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-selecionar",
+      "id": "selecionar",
+      "x": 746,
+      "y": 599,
+      "escala": 1,
+      "de": "escolha uma figura",
+      "ate": "toque numa casa"
+    },
+    {
+      "arte": "clube-detetive-pistas-casas-vazias",
+      "id": "casas-vazias",
+      "x": 880,
+      "y": 148,
+      "escala": 1,
+      "de": "toque numa casa",
+      "ate": "em cada linha"
+    },
+    {
+      "arte": "clube-detetive-pistas-fileira",
+      "id": "fileira",
+      "x": 735,
+      "y": 146,
+      "escala": 1,
+      "de": "em cada linha",
+      "ate": "em cada coluna"
+    },
+    {
+      "arte": "clube-detetive-pistas-vertical",
+      "id": "vertical",
+      "x": 737,
+      "y": 145,
+      "escala": 1,
+      "de": "em cada coluna",
+      "ate": "no último desafio"
+    },
+    {
+      "arte": "clube-detetive-pistas-caixas",
+      "id": "caixas",
+      "x": 347,
+      "y": 213,
+      "escala": 1,
+      "de": "no último desafio",
+      "ate": "vamos voltar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pistas-animais",
+      "id": "final",
+      "x": 382,
+      "y": 191,
+      "escala": 1,
+      "de": "vamos voltar"
+    },
+    {
+      "arte": "clube-detetive-pistas-botoes",
+      "id": "final-controles",
+      "x": 653,
+      "y": 753,
+      "escala": 1,
+      "de": "vamos voltar"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "placa-1",
+      "plano": "detalhe",
+      "zoom": 1.22,
+      "centroX": 960,
+      "centroY": 504,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "só uma das",
+      "ate": "vamos abrir",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "botoes",
+      "plano": "detalhe",
+      "zoom": 1.23,
+      "centroX": 960,
+      "centroY": 517,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo",
+      "ate": "no último desafio",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "caixas",
+      "plano": "detalhe",
+      "zoom": 1.36,
+      "centroX": 960,
+      "centroY": 512,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no último desafio",
+      "ate": "vamos voltar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "em qual pote",
+      "pose": "escuta",
+      "segundos": 4.44,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "em qual pote",
+      "pose": "pensar",
+      "segundos": 4.5,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "achamos o botão",
+      "pose": "comemorar",
+      "segundos": 1.93
+    },
+    {
+      "ator": "helena",
+      "em": "qual pista você",
+      "pose": "escuta",
+      "segundos": 4.52,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "qual pista você",
+      "pose": "pensar",
+      "segundos": 4.54,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Recuperar as pistas anteriores.",
+      "ilustracao": "pista"
+    },
+    {
+      "acao": "Ler cada placa junto ao pote.",
+      "ilustracao": "placa-1"
+    },
+    {
+      "acao": "Testar o botão nos três potes.",
+      "ilustracao": "botao"
+    },
+    {
+      "acao": "Comparar a quantidade de verdades.",
+      "ilustracao": "resumo"
+    },
+    {
+      "acao": "Escolher nome e bicho.",
+      "ilustracao": "animais"
+    },
+    {
+      "acao": "Formar o primeiro par.",
+      "ilustracao": "par-meias"
+    },
+    {
+      "acao": "Escolher uma figura e procurar a casa.",
+      "ilustracao": "grade"
+    },
+    {
+      "acao": "Ler o desafio das placas.",
+      "ilustracao": "caixas"
+    },
+    {
+      "acao": "Começar pelas duas pistas.",
+      "ilustracao": "final"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "toque em formar",
+          "offset": 1.11,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      }
+    ]
+  }
+}

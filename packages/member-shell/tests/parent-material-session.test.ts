@@ -4,12 +4,15 @@ mock.module('server-only', () => ({}))
 const { createMediaModule } = await import('../src/server/media')
 const { createShellRoutes } = await import('../src/routes')
 
+// Corte da área dos pais (camada 3): o responsável não tem mais sessão no Kids. Uma claim antiga
+// `kids.parent` que chegasse ao guard não baixa material de aula nem usa o upload do aluno.
 const user = {
-  id: 'parent-account',
+  id: '11111111-1111-4111-8111-111111111111',
   email: 'parent@example.com',
   role: 'customer',
+  sessionExpiresAt: '2099-01-01T00:00:00Z',
   status: 'active',
-  kids: { kind: 'parent', sessionId: 'parent-session', authenticatedAt: 123 },
+  kids: { kind: 'parent', sessionId: '22222222-2222-4222-8222-222222222222', authenticatedAt: 123 },
 }
 const media = createMediaModule({
   session: {
@@ -20,20 +23,17 @@ const media = createMediaModule({
   gateway: {},
 } as never)
 
-describe('materiais na sessão do responsável', () => {
-  test('o responsável baixa anexo da aula após a autorização do Members', async () => {
+describe('a claim antiga do responsável no Kids', () => {
+  test('não baixa anexo da aula: recusa antes de consultar o Members', async () => {
+    let resolved = false
     const routes = createShellRoutes({
       session: { audience: 'kids' },
       media,
       members: {
-        resolveAttachment: async () => ({
-          status: 200,
-          body: {
-            label: 'Material',
-            storageRef: 'https://files.example/material.zip',
-            fileType: 'application/zip',
-          },
-        }),
+        resolveAttachment: async () => {
+          resolved = true
+          return { status: 500, body: {} }
+        },
       },
     } as never)
     const response = await routes.attachmentDownload.GET(
@@ -42,9 +42,11 @@ describe('materiais na sessão do responsável', () => {
         params: Promise.resolve({ slug: 'pais', lessonId: 'a', attachmentId: 'x' }),
       },
     )
-    expect(response.status).toBe(302)
+    expect(response.status).toBe(403)
+    expect(await response.json()).toMatchObject({ error: { code: 'STUDENT_SESSION_REQUIRED' } })
+    expect(resolved).toBe(false)
   })
-  test('o responsável continua impedido de usar o guard de uploads do aluno', async () => {
+  test('continua impedida de usar o guard de uploads do aluno', async () => {
     const response = await media.requireUploadSession(
       new Request('https://kids.example/api/me/avatar', {
         method: 'POST',

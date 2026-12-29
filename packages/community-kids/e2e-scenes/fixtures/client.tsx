@@ -6,21 +6,22 @@ import { LessonSectionProvider } from '@sistemazero/member-shell/components/less
 import { SceneActivityView } from '@sistemazero/member-shell/components/scene-activity'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import { resolveLessonSplit } from '@sistemazero/member-shell/lib/lesson-split'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
-import naveDia5 from '../../../../docs/aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-5.manifesto.json'
-import ilha1 from '../../../../docs/aulas-interativas/faisca/a-ilha-do-farol/ilha-aula-1.manifesto.json'
-import ilha2 from '../../../../docs/aulas-interativas/faisca/a-ilha-do-farol/ilha-aula-2.manifesto.json'
-import ilha3 from '../../../../docs/aulas-interativas/faisca/a-ilha-do-farol/ilha-aula-3.manifesto.json'
-import cade1 from '../../../../docs/aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json'
-import cade2 from '../../../../docs/aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-2.manifesto.json'
-import farolDia1 from '../../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/desafio-dia-1.manifesto.json'
-import farolDia2 from '../../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/desafio-dia-2.manifesto.json'
-import farolDia3 from '../../../../docs/aulas-interativas/faisca/desafio-primeiro-jogo/desafio-dia-3.manifesto.json'
-import ponte from '../../../../docs/aulas-interativas/faisca/poder-a-ponte-apressada/ponte-aula-1.manifesto.json'
-import moedas from '../../../../docs/aulas-interativas/faisca/poder-moedas-no-caminho/moedas-aula-1.manifesto.json'
-import simbolos from '../../../../docs/aulas-interativas/faisca/poder-o-bau-dos-simbolos/simbolos-aula-1.manifesto.json'
-import cabana from '../../../../docs/aulas-interativas/faisca/poder-o-segredo-da-cabana/cabana-aula-1.manifesto.json'
+import ilha1 from '../../../../docs/aulas-interativas/arquivados/a-ilha-do-farol/ilha-aula-1.manifesto.json'
+import ilha2 from '../../../../docs/aulas-interativas/arquivados/a-ilha-do-farol/ilha-aula-2.manifesto.json'
+import ilha3 from '../../../../docs/aulas-interativas/arquivados/a-ilha-do-farol/ilha-aula-3.manifesto.json'
+import cade1 from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json'
+import cade2 from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-2.manifesto.json'
+import farolDia1 from '../../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-dia-1.manifesto.json'
+import farolDia2 from '../../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-dia-2.manifesto.json'
+import farolDia3 from '../../../../docs/aulas-interativas/arquivados/desafio-primeiro-jogo/desafio-dia-3.manifesto.json'
+import naveDia5 from '../../../../docs/aulas-interativas/arquivados/nave-contra-asteroides/nave-contra-asteroides-dia-5.manifesto.json'
+import ponte from '../../../../docs/aulas-interativas/arquivados/poder-a-ponte-apressada/ponte-aula-1.manifesto.json'
+import moedas from '../../../../docs/aulas-interativas/arquivados/poder-moedas-no-caminho/moedas-aula-1.manifesto.json'
+import simbolos from '../../../../docs/aulas-interativas/arquivados/poder-o-bau-dos-simbolos/simbolos-aula-1.manifesto.json'
+import cabana from '../../../../docs/aulas-interativas/arquivados/poder-o-segredo-da-cabana/cabana-aula-1.manifesto.json'
 import dino01 from '../../../../docs/aulas-interativas/inventor/corre-dino/corre-dino-aula-01.manifesto.json'
 import dino02 from '../../../../docs/aulas-interativas/inventor/corre-dino/corre-dino-aula-02.manifesto.json'
 import dino03 from '../../../../docs/aulas-interativas/inventor/corre-dino/corre-dino-aula-03.manifesto.json'
@@ -218,76 +219,69 @@ const { contentMinimum, toolMinimum } = resolveLessonSplit({
 // O vocabulário da criança, como o `KidsLessonCopy` em volta da área logada do app: sem ele o
 // ensaio montaria a experiência com as palavras do adulto ("Voltar à aula").
 /**
- * `?barras`: as barras do app de verdade em volta da aula, para o e2e não ser circular. No celular,
- * a barra de cima (`h-14`, sticky) e a de abas (fixa embaixo); em toda largura, o rodapé fixo da
- * aula (`.sz-lesson-nav-immersive`, que o CSS do Kids põe acima das abas) e o `--sz-lesson-nav-height`
- * que o `LessonSections` publica. O `.kids-aula` dá o `--sz-lesson-stage-top` do app.
+ * `?rodape`: o rodapé fixo da aula (`.sz-lesson-nav-immersive`) e o `--sz-lesson-nav-height` que o
+ * `LessonSections` publica, para o e2e não ser circular. No Kids a aula ocupa a tela inteira do
+ * celular, sem a barra de cima nem a de abas (`MainContainer`). O `.kids-aula` dá o
+ * `--sz-lesson-stage-top` do app.
  */
-const barras = params.has('barras')
+const rodape = params.has('rodape')
 const RODAPE_PX = 72
-if (barras) document.documentElement.style.setProperty('--sz-lesson-nav-height', `${RODAPE_PX}px`)
-const BARRAS_CSS = `
-.ensaio-topo { position: sticky; top: 0; z-index: 40; height: 3.5rem; background: #18213a; }
-.ensaio-abas { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; height: calc(3.5rem + env(safe-area-inset-bottom)); background: #18213a; }
-@media (min-width: 768px) { .ensaio-topo, .ensaio-abas { display: none; } }
-`
+if (rodape) {
+  document.documentElement.style.setProperty('--sz-lesson-nav-height', `${RODAPE_PX}px`)
+  document.documentElement.style.setProperty('--sz-lesson-tabs-height', '0px')
+}
 const ZAPPY_CSS = `
 .ensaio-zappy { display: block; flex: none; width: 64px; height: 64px; border-radius: 999px; background: #fbbf24; }
 `
 createRoot(root).render(
-  <LessonCopyProvider value={KIDS_LESSON_COPY}>
-    {zappy ? <style>{ZAPPY_CSS}</style> : null}
-    {barras ? (
-      <>
-        <style>{BARRAS_CSS}</style>
-        <div className="ensaio-topo" />
-      </>
-    ) : null}
-    <main className={`sz-lesson-sections${barras ? ' kids-aula' : ''}`} style={{ padding: 16 }}>
-      <button type="button">Antes da experiência</button>
-      <div style={{ height: 64 }} />
-      {params.has('split') ? (
-        <PanelGroup direction="horizontal" className="h-auto! items-start overflow-visible!">
-          <Panel
-            id="lesson-content"
-            defaultSize={50}
-            minSize={contentMinimum}
-            maxSize={100 - toolMinimum}
-            className="min-w-0 overflow-visible!"
-          >
-            <div className="sz-lesson-block" style={{ aspectRatio: '16 / 9' }}>
-              Vídeo da aula
-            </div>
-          </Panel>
-          <PanelResizeHandle
-            aria-label="Mudar o tamanho dos dois lados"
-            hitAreaMargins={{ coarse: 20, fine: 6 }}
-            className="sz-lesson-split-handle relative flex w-6 shrink-0 self-stretch items-center justify-center"
-          >
-            <span className="sz-lesson-split-grip absolute inset-y-0" />
-          </PanelResizeHandle>
-          <Panel
-            id="lesson-tool"
-            defaultSize={50}
-            minSize={toolMinimum}
-            maxSize={100 - contentMinimum}
-            className="min-w-0 overflow-visible!"
-          >
+  <PecasDoKids>
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      {zappy ? <style>{ZAPPY_CSS}</style> : null}
+      <main className={`sz-lesson-sections${rodape ? ' kids-aula' : ''}`} style={{ padding: 16 }}>
+        <button type="button">Antes da experiência</button>
+        <div style={{ height: 64 }} />
+        {params.has('split') ? (
+          <PanelGroup direction="horizontal" className="h-auto! items-start overflow-visible!">
+            <Panel
+              id="lesson-content"
+              defaultSize={50}
+              minSize={contentMinimum}
+              maxSize={100 - toolMinimum}
+              className="min-w-0 overflow-visible!"
+            >
+              <div className="sz-lesson-block" style={{ aspectRatio: '16 / 9' }}>
+                Vídeo da aula
+              </div>
+            </Panel>
+            <PanelResizeHandle
+              aria-label="Mudar o tamanho dos dois lados"
+              hitAreaMargins={{ coarse: 20, fine: 6 }}
+              className="sz-lesson-split-handle relative flex w-6 shrink-0 self-stretch items-center justify-center"
+            >
+              <span className="sz-lesson-split-grip absolute inset-y-0" />
+            </PanelResizeHandle>
+            <Panel
+              id="lesson-tool"
+              defaultSize={50}
+              minSize={toolMinimum}
+              maxSize={100 - contentMinimum}
+              className="min-w-0 overflow-visible!"
+            >
+              {experience}
+            </Panel>
+          </PanelGroup>
+        ) : (
+          <div style={{ width: '100%', maxWidth: Number(params.get('width') ?? 620) }}>
             {experience}
-          </Panel>
-        </PanelGroup>
-      ) : (
-        <div style={{ width: '100%', maxWidth: Number(params.get('width') ?? 620) }}>
-          {experience}
-        </div>
-      )}
-      <button type="button">Depois da experiência</button>
-      {barras ? (
-        <nav className="sz-lesson-nav-immersive" style={{ height: RODAPE_PX }}>
-          <button type="button">Próxima parte</button>
-        </nav>
-      ) : null}
-    </main>
-    {barras ? <div className="ensaio-abas" /> : null}
-  </LessonCopyProvider>,
+          </div>
+        )}
+        <button type="button">Depois da experiência</button>
+        {rodape ? (
+          <nav className="sz-lesson-nav-immersive" style={{ height: RODAPE_PX }}>
+            <button type="button">Próxima parte</button>
+          </nav>
+        ) : null}
+      </main>
+    </LessonCopyProvider>
+  </PecasDoKids>,
 )

@@ -126,23 +126,9 @@ export function toolsGainFamily(gain: ToolsGain): string | null {
 }
 
 /**
- * O ganho em UMA expressão curta, para encaixar numa frase maior ("E tem mais: …").
- *
- * ⚠️ NUNCA enumerar. Este texto já foi uma frase que listava todas as gavetas ganhas, e era a
- * causa da comemoração estourar a tela: ele era renderizado em `text-2xl` E repetido pelos
- * chips logo abaixo. Nomear só acontece quando há UMA gaveta; a partir daí a gente conta.
+ * O ganho em UMA frase curta. ⚠️ NUNCA enumerar: um título com o nome de todas as gavetas já fez a
+ * festa estourar a tela. Nomear só acontece quando há UMA gaveta; a partir daí a gente conta.
  */
-export function toolsGainInline(gain: ToolsGain): string {
-  const [primeira] = gain.novas
-  if (primeira) {
-    if (gain.novas.length === 1) return primeira.label
-    return `${gain.novas.length} ferramentas novas`
-  }
-  const [cresceu] = gain.cresceram
-  if (gain.cresceram.length === 1 && cresceu) return cresceu.label
-  return `${gain.cresceram.length} ferramentas maiores`
-}
-
 export function toolsGainHeadline(gain: ToolsGain): string {
   const [primeira] = gain.novas
   if (primeira) {

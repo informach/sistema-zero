@@ -1,0 +1,1 @@
+[engaging, conversational voice] Você lança uma moeda. Se der cara, lança um dado. Se der coroa, lança outra moeda. Qual é a chance de sair 6 no dado? Responda com uma fração.

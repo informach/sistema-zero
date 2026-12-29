@@ -1,0 +1,639 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-voo-jardim",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 960,
+      "y": 136,
+      "escala": 1.16
+    }
+  ],
+  "pecas": [
+    {
+      "id": "primeiro",
+      "arte": "faisca-voo-tabuleiro",
+      "x": 24,
+      "y": 125,
+      "escala": 0.76,
+      "entrada": "fixa"
+    },
+    {
+      "id": "inicio-abelha",
+      "arte": "faisca-voo-abelha",
+      "x": 71.12,
+      "y": 400.12,
+      "escala": 0.76,
+      "entrada": "fixa"
+    },
+    {
+      "id": "flor-um",
+      "arte": "faisca-voo-flor",
+      "x": 299.12,
+      "y": 172.12,
+      "escala": 0.76,
+      "entrada": "fixa"
+    },
+    {
+      "id": "antiga",
+      "arte": "faisca-plano-pedra",
+      "x": 299.12,
+      "y": 400.12,
+      "escala": 0.76
+    },
+    {
+      "id": "lado",
+      "arte": "faisca-voo-direita",
+      "x": 223.88,
+      "y": 640.28,
+      "escala": 0.76,
+      "entrada": "fixa"
+    },
+    {
+      "id": "subir",
+      "arte": "faisca-voo-cima",
+      "x": 404.76,
+      "y": 640.28,
+      "escala": 0.76,
+      "entrada": "fixa"
+    },
+    {
+      "id": "segundo",
+      "arte": "faisca-voo-tabuleiro",
+      "x": 1179,
+      "y": 125,
+      "escala": 0.76,
+      "de": {
+        "fala": "a borboleta fez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "borboleta",
+      "arte": "faisca-voo-borboleta",
+      "x": 1682.12,
+      "y": 400.12,
+      "escala": 0.76,
+      "de": {
+        "fala": "a borboleta fez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "flor-dois",
+      "arte": "faisca-voo-flor",
+      "x": 1226.12,
+      "y": 172.12,
+      "escala": 0.76,
+      "de": {
+        "fala": "a borboleta fez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "nova",
+      "arte": "faisca-plano-pedra",
+      "x": 1682.12,
+      "y": 71,
+      "escala": 0.76,
+      "de": "tem uma pedra",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": "bem em cima",
+          "x": 1682.12,
+          "y": 172.12,
+          "duracao": 0.4,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "bem em cima",
+            "offset": 0.41,
+            "vez": 1
+          },
+          "x": 1682.12,
+          "y": 172.12,
+          "duracao": 0.26,
+          "arco": 14
+        }
+      ]
+    },
+    {
+      "id": "alto",
+      "arte": "faisca-voo-cima",
+      "x": 1288.44,
+      "y": 640.28,
+      "escala": 0.76,
+      "de": {
+        "fala": "a borboleta fez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "esquerda",
+      "arte": "faisca-voo-esquerda",
+      "x": 1469.32,
+      "y": 640.28,
+      "escala": 0.76,
+      "de": {
+        "fala": "a borboleta fez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "outra",
+      "arte": "faisca-voo-esquerda",
+      "x": 1650.2,
+      "y": 640.28,
+      "escala": 0.76,
+      "de": {
+        "fala": "a borboleta fez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "realce-um",
+      "arte": "faisca-voo-foco",
+      "x": 268.72,
+      "y": 369.72,
+      "escala": 0.76,
+      "de": {
+        "fala": "quando a pedra",
+        "offset": 0.47,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o plano também",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "realce-dois",
+      "arte": "faisca-voo-foco",
+      "x": 1651.72,
+      "y": 141.72,
+      "escala": 0.76,
+      "de": {
+        "fala": "o plano também",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.34,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "positivo",
+      "arte": "faisca-plano-sim",
+      "x": 899,
+      "y": 364,
+      "escala": 0.95,
+      "de": "faça um joinha para cima",
+      "ate": {
+        "fala": "e se não chegar",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "negativo",
+      "arte": "faisca-plano-nao",
+      "x": 899,
+      "y": 614,
+      "escala": 0.95,
+      "de": {
+        "fala": "faça um joinha",
+        "offset": 0,
+        "vez": 2
+      },
+      "ate": {
+        "fala": "e se não chegar",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": {
+        "fala": "uma pedra ficou",
+        "offset": 0.36,
+        "vez": 1
+      },
+      "segundos": 1.39,
+      "alvo": "antiga"
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": "e se a gente",
+      "segundos": 1.23
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "a borboleta fez",
+      "segundos": 1.25,
+      "alvo": "borboleta"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "e ele começa",
+      "segundos": 2.04,
+      "alvo": "alto"
+    },
+    {
+      "ator": "helena",
+      "pose": "surpresa",
+      "em": {
+        "fala": "bem em cima",
+        "offset": 0.41,
+        "vez": 1
+      },
+      "segundos": 1.35,
+      "alvo": "nova"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "vamos prever",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "pose": "joinha-cima",
+      "em": "joinha para cima",
+      "segundos": 1.35
+    },
+    {
+      "ator": "helena",
+      "pose": "joinha-baixo",
+      "em": "joinha para baixo"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": {
+        "fala": "baixo",
+        "offset": 0.31,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": {
+        "fala": "e se não chegar",
+        "offset": 0.56,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": {
+        "fala": "quando a pedra",
+        "offset": 0.55,
+        "vez": 1
+      },
+      "segundos": 1.34,
+      "alvo": "antiga"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "o plano também",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "segundos": 1.4,
+      "alvo": "nova"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "agora é a sua",
+      "segundos": 1.31
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "plano da abelha",
+      "segundos": 1.11,
+      "alvo": "inicio-abelha"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "e o da borboleta",
+      "segundos": 1.15,
+      "alvo": "borboleta"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "e mude o",
+      "segundos": 1.42
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "a borboleta fez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -258,
+          "dy": -112,
+          "escala": 1.72
+        },
+        {
+          "ids": ["primeiro", "inicio-abelha", "antiga", "flor-um", "lado", "subir"],
+          "dx": 116,
+          "dy": -65,
+          "escala": 1.32
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "segundo",
+      "de": {
+        "fala": "a borboleta fez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "antes de testar",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["primeiro", "inicio-abelha", "antiga", "flor-um", "lado", "subir"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -682,
+          "dy": -38,
+          "escala": 1.09
+        },
+        {
+          "ids": ["segundo", "borboleta", "nova", "flor-dois", "alto", "esquerda", "outra"],
+          "dx": -1005,
+          "dy": -80,
+          "escala": 1.35
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "antes de testar",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se não chegar",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["primeiro", "inicio-abelha", "antiga", "flor-um", "lado", "subir"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -1310,
+          "dy": -136,
+          "escala": 1.74
+        },
+        {
+          "ids": ["segundo", "borboleta", "nova", "flor-dois", "alto", "esquerda", "outra"],
+          "dx": -65,
+          "dy": 35,
+          "escala": 1.01
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "segundo",
+      "de": {
+        "fala": "e se não chegar",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando a pedra",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["primeiro", "inicio-abelha", "antiga", "flor-um", "lado", "subir"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -682,
+          "dy": -38,
+          "escala": 1.09
+        },
+        {
+          "ids": ["segundo", "borboleta", "nova", "flor-dois", "alto", "esquerda", "outra"],
+          "dx": -1005,
+          "dy": -80,
+          "escala": 1.35
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "helena",
+      "de": {
+        "fala": "quando a pedra",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["primeiro", "inicio-abelha", "antiga", "flor-um", "lado", "subir", "realce-um"],
+          "dx": 22,
+          "dy": 78,
+          "escala": 0.93
+        },
+        {
+          "ids": [
+            "segundo",
+            "borboleta",
+            "nova",
+            "flor-dois",
+            "alto",
+            "esquerda",
+            "outra",
+            "realce-dois"
+          ],
+          "dx": 133,
+          "dy": 78,
+          "escala": 0.93
+        },
+        {
+          "ids": ["helena"],
+          "dx": 95,
+          "dy": 61,
+          "escala": 0.9
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -764,
+          "dy": -154,
+          "escala": 1.795
+        },
+        {
+          "ids": ["primeiro", "inicio-abelha", "antiga", "flor-um", "lado", "subir"],
+          "dx": 36,
+          "dy": -2,
+          "escala": 0.78
+        },
+        {
+          "ids": ["segundo", "borboleta", "nova", "flor-dois", "alto", "esquerda", "outra"],
+          "dx": 382,
+          "dy": -2,
+          "escala": 0.78
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.56,
+    "efeitos": [
+      {
+        "efeito": "passarinho",
+        "em": {
+          "fala": "a borboleta fez",
+          "offset": -0.16,
+          "vez": 1
+        },
+        "volume": 0.48
+      },
+      {
+        "efeito": "pedra",
+        "em": {
+          "fala": "bem em cima",
+          "offset": 0.4,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "sinal",
+        "em": "faça um joinha para cima",
+        "volume": 0.52
+      },
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "faça um joinha",
+          "offset": 0,
+          "vez": 2
+        },
+        "volume": 0.52
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Localizar o novo obstáculo",
+      "ilustracao": "nova"
+    },
+    {
+      "acao": "Escolher um gesto para fazer a previsão",
+      "ilustracao": "positivo"
+    },
+    {
+      "acao": "Comparar a posição das pedras sem testar as setas",
+      "ilustracao": "antiga"
+    }
+  ]
+}

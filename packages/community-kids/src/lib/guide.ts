@@ -1,5 +1,3 @@
-import type { ProfileAllowance } from './profile-allowance'
-
 /**
  * Tutorial guiado de primeiro acesso — o CÉREBRO puro (testável, sem DOM).
  *
@@ -12,21 +10,7 @@ import type { ProfileAllowance } from './profile-allowance'
  * storage com chave por profileId; só o resolver muda.
  */
 
-export type ParentGuideStep = 'profile' | 'access' | 'ready'
-export interface ParentGuideInput {
-  profilesCount: number
-  canCreateProfile: boolean
-  accessReady: boolean
-  dismissed: boolean
-}
-/** Criar um perfil não autoriza nenhum aparelho. O guia só conclui com uma autorização real. */
-export function resolveParentGuideStep(input: ParentGuideInput): ParentGuideStep | null {
-  if (input.dismissed) return null
-  if (!input.profilesCount) return input.canCreateProfile ? 'profile' : null
-  return input.accessReady ? 'ready' : 'access'
-}
-
-// ---- Fase 2: o guia da CRIANÇA (home) ----
+// ---- O guia da CRIANÇA (home) ----
 
 export type ChildGuideStep =
   /** Nunca montou o avatar → convite ao configurador (o que mais motiva). */
@@ -55,13 +39,10 @@ export type GuideWelcomeStepId =
   | 'mural'
   | 'ajuda'
   | 'voltar'
-  | `parent-${number}`
 
 export interface GuideWelcomeStep {
   id: GuideWelcomeStepId
   emoji: string
-  /** Título curto do passo, quando a tela mostra um (o guia dos pais em `/pais`). */
-  title?: string
   text: string
   /** Um link no fim da frase (o "Como fazer"): destino interno e o texto do link. */
   link?: { href: string; label: string }
@@ -112,27 +93,27 @@ export function childWelcomeSteps(input: ChildWelcomeInput): readonly GuideWelco
     {
       id: 'aulas',
       emoji: '🧭',
-      text: 'Para encontrar os cursos, clique em Cursos. Assista, jogue, crie e conclua cada aula.',
+      text: 'Abra Aprender e escolha uma trilha. Lá ficam as aulas e as atividades.',
     },
     {
       id: 'xp',
       emoji: '⚡',
-      text: 'Cada aula te dá XP e mantém o seu foguinho aceso mais um dia.',
+      text: 'XP são pontos que você pode ganhar ao estudar.',
     },
     {
       id: 'criar',
       emoji: '🎮',
-      text: 'No Estúdio você monta os seus próprios jogos, do seu jeito.',
+      text: 'Abra Criar para ver suas ferramentas. O Pinta é para desenhar e o Estúdio é para criar jogos.',
     },
     {
       id: 'mural',
       emoji: '🌟',
-      text: 'Publique o seu jogo no Mural e a turma inteira pode jogar.',
+      text: 'Se o Mural aparecer para você, explore as criações da turma. Compartilhar é opcional.',
     },
     {
       id: 'jornada',
       emoji: '🗺️',
-      text: 'Terminou um curso e publicou o jogo? O mapa mostra o seu progresso na jornada.',
+      text: 'Para continuar, volte à sua trilha em Aprender.',
     },
     // A biblioteca de ajuda (26/09/2026): consulta, não onboarding. O guia só aponta a porta.
     {
@@ -162,49 +143,6 @@ export function resolveChildGuideStep(input: ChildGuideInput): ChildGuideStep | 
   return null
 }
 
-/** Conteúdo do modal dos pais coerente com a família e com o direito de criar. */
-export function parentWelcomeSteps({
-  profilesCount,
-  canCreateProfile,
-  voiceAvailable = false,
-}: {
-  profilesCount: number
-  canCreateProfile: boolean
-  /** A fala da criança está ligada no servidor: o passo de adicionar orienta a ligá-la. */
-  voiceAvailable?: boolean
-}): readonly GuideWelcomeStep[] {
-  // Os títulos e os nomes entre aspas são os rótulos REAIS da tela (redesenho de 14/11/2026: o
-  // guia abre no Início, os cartões dos filhos moram na Família, em `/pais/familia`, e o acesso na
-  // aba Aparelhos da página de cada filho). Sem criança cadastrada, o primeiro passo é adicionar.
-  return [
-    {
-      id: 'parent-1',
-      emoji: '1️⃣',
-      title: profilesCount > 0 ? '1. Escolha a criança' : '1. Adicione a criança',
-      text:
-        profilesCount > 0
-          ? 'Use o perfil que já existe: em "Família", no menu, clique em "Acesso nos aparelhos" no cartão da criança. O progresso continua guardado.'
-          : canCreateProfile
-            ? voiceAvailable
-              ? 'Em "Família", use "Adicionar filho(a)" e coloque o nome e a data de nascimento. Ali você também pode ligar "Falar em vez de escrever", que ajuda quem ainda escreve devagar a pedir ajuda.'
-              : 'Em "Família", use "Adicionar filho(a)" e coloque o nome e a data de nascimento.'
-            : 'Confira o acesso da família antes de adicionar um perfil.',
-    },
-    {
-      id: 'parent-2',
-      emoji: '2️⃣',
-      title: '2. Autorize o aparelho',
-      text: 'Na página da criança, na aba "Aparelhos", clique em "Autorizar aparelho". Escolha "Neste aparelho" ou "Em outro aparelho" e o prazo, e clique em "Autorizar este aparelho" ou "Gerar código".',
-    },
-    {
-      id: 'parent-3',
-      emoji: '3️⃣',
-      title: '3. A criança entra',
-      text: 'No aparelho autorizado, a criança entra em "Eu sou criador(a)" e escolhe o próprio perfil. Se vocês usam este computador, clique antes em "Ir para a área da criança": no computador, ele fica embaixo do menu; no celular, no alto da tela.',
-    },
-  ]
-}
-
 // ---- Storage (padrão da casa: try/catch fail-soft, chave por viewer) ----
 // Flags duráveis vivem no localStorage deste navegador/dispositivo. O adiamento
 // "Agora não" do avatar usa sessionStorage, para voltar numa nova sessão sem
@@ -213,42 +151,9 @@ export function parentWelcomeSteps({
 
 /** Versão explícita: mudanças relevantes no roteiro podem reapresentar o guia com segurança. */
 export const GUIDE_VERSION = 'v2'
-export const PARENT_ACCESS_GUIDE_VERSION = 'v3'
-const guideKey = (audience: 'parent' | 'child', viewerId: string, flag: string) =>
-  `sz:kids:onboarding:${audience === 'parent' ? PARENT_ACCESS_GUIDE_VERSION : GUIDE_VERSION}:${audience}:${viewerId}:${flag}`
-
-/** O modal de boas-vindas já foi concluído/fechado por esta conta neste navegador. */
-export const guideWelcomeSeenKey = (accountId: string) =>
-  guideKey('parent', accountId, 'welcome-seen')
-/** O pai concluiu ("Entendi" na bolinha) ou pulou o guia. */
-export const guideDismissedKey = (accountId: string) =>
-  guideKey('parent', accountId, 'tour-complete')
-/** O guia "Seu curso está pronto" (quem comprou só um curso para pais) já abriu uma vez. */
-export const guideCourseSeenKey = (accountId: string) =>
-  guideKey('parent', accountId, 'course-seen')
-/** O responsável fechou o guia do curso ou clicou em começar. */
-export const guideCourseDoneKey = (accountId: string) =>
-  guideKey('parent', accountId, 'course-done')
-
-/**
- * Para quem é a área dos pais desta conta (15/11/2026, decisão da dona). Vem do que a família
- * comprou, sem perguntar nada:
- * - `filhos`: comprou algo para a criança (Comunidade, curso Kids, Desafio) ou já tem filho
- *   cadastrado. O guia é o de sempre: cadastrar, autorizar o aparelho, a criança entra.
- * - `curso`: comprou só um curso para pais (avulso ou de presente). Sem perfil de filho para
- *   criar, o Início leva ao curso e convida a conhecer a Comunidade.
- * Quem tem as duas coisas fica em `filhos`: o acesso da criança é o que trava o uso.
- */
-export type ParentPurpose = 'filhos' | 'curso'
-export function parentPurpose(input: {
-  profilesCount: number
-  /** O tipo do limite de perfis (`none` = a conta não libera perfil de filho). */
-  allowanceKind: ProfileAllowance['kind']
-  hasParentCourses: boolean
-}): ParentPurpose {
-  if (input.profilesCount > 0) return 'filhos'
-  return input.allowanceKind === 'none' && input.hasParentCourses ? 'curso' : 'filhos'
-}
+/** Só o guia da criança: o dos pais saiu com a área dos pais do Kids (camada 3 do corte). */
+const guideKey = (audience: 'child', viewerId: string, flag: string) =>
+  `sz:kids:onboarding:${GUIDE_VERSION}:${audience}:${viewerId}:${flag}`
 
 /** O modal de boas-vindas da CRIANÇA já auto-abriu para este perfil neste navegador. */
 export const childGuideWelcomeSeenKey = (profileId: string) =>

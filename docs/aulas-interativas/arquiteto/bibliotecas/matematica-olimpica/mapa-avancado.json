@@ -1,0 +1,2197 @@
+{
+  "biblioteca": "matematica-arquiteto-avancado",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Arranjos e filas",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 1,
+            "caso": 0,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 2,
+            "caso": 1,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 3,
+            "caso": 2,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 4,
+            "caso": 3,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.fila.advanced.1",
+            "etapa": 1,
+            "caso": 4,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 5,
+            "caso": 5,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.filas-com-bloco",
+            "etapa": 1,
+            "caso": 6,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.filas-com-bloco",
+            "etapa": 1,
+            "caso": 7,
+            "transferencia": true
+          },
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 8,
+            "caso": 8,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 4,
+            "caso": 9,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.mesa-redonda",
+            "etapa": 1,
+            "caso": 10,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.mesa-redonda",
+            "etapa": 1,
+            "caso": 11,
+            "transferencia": true
+          },
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 7,
+            "caso": 12,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 9,
+            "caso": 13,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Cinco pessoas sentam em uma mesa redonda. Só girar a mesa não muda a ordem. Quantas ordens diferentes há?"
+    },
+    {
+      "numero": 2,
+      "titulo": "Senhas e números",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.decimal.advanced.2",
+            "etapa": 1,
+            "caso": 14,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.decimal.advanced.3",
+            "etapa": 1,
+            "caso": 15,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.decimal.advanced.4",
+            "etapa": 1,
+            "caso": 16,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.decimal.advanced.1",
+            "etapa": 1,
+            "caso": 17,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 6,
+            "caso": 18,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 3,
+            "caso": 19,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 5,
+            "caso": 20,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.algarismos-e-restricoes",
+            "etapa": 1,
+            "caso": 21,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.algarismos-e-restricoes",
+            "etapa": 1,
+            "caso": 22,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l12.senhas-e-restricoes",
+            "etapa": 1,
+            "caso": 23,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.senhas-e-restricoes",
+            "etapa": 1,
+            "caso": 24,
+            "transferencia": true
+          },
+          {
+            "chave": "investigacao.contagem-casos",
+            "etapa": 1,
+            "caso": 25,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.contagem-casos",
+            "etapa": 2,
+            "caso": 26,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.contagem-casos",
+            "etapa": 3,
+            "caso": 27,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Com 0, 1 e 2, sem repetir, quantas senhas de dois algarismos começam com 0?"
+    },
+    {
+      "numero": 3,
+      "titulo": "Equipes e pares",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.contagem.advanced.2",
+            "etapa": 1,
+            "caso": 28,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.contagem.advanced.3",
+            "etapa": 1,
+            "caso": 29,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.contagem.advanced.4",
+            "etapa": 1,
+            "caso": 30,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.contagem.advanced.1",
+            "etapa": 1,
+            "caso": 31,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "contagem-casos-3",
+            "etapa": 10,
+            "caso": 32,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.combinatoria.advanced.2",
+            "etapa": 1,
+            "caso": 33,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.combinatoria.advanced.3",
+            "etapa": 1,
+            "caso": 34,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.combinatoria.advanced.4",
+            "etapa": 1,
+            "caso": 35,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.combinatoria.advanced.1",
+            "etapa": 1,
+            "caso": 36,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 6,
+            "caso": 37,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Debinha e mais 4 pessoas vão formar duplas. Quantas duplas não têm Debinha?"
+    },
+    {
+      "numero": 4,
+      "titulo": "Rotas e conjuntos",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 1,
+            "caso": 38,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.caminhos.advanced.2",
+            "etapa": 1,
+            "caso": 39,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.caminhos.advanced.3",
+            "etapa": 1,
+            "caso": 40,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.caminhos.advanced.1",
+            "etapa": 1,
+            "caso": 41,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.restricoes-caminhos-e-distribuicoes",
+            "etapa": 1,
+            "caso": 42,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.restricoes-caminhos-e-distribuicoes",
+            "etapa": 1,
+            "caso": 43,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l12.complementar-inclusao-exclusao",
+            "etapa": 1,
+            "caso": 44,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.complementar-inclusao-exclusao",
+            "etapa": 1,
+            "caso": 45,
+            "transferencia": true
+          },
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 2,
+            "caso": 46,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 9,
+            "caso": 47,
+            "transferencia": false
+          },
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 10,
+            "caso": 48,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.conjuntos.advanced.2",
+            "etapa": 1,
+            "caso": 49,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.conjuntos.advanced.3",
+            "etapa": 1,
+            "caso": 50,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.conjuntos.advanced.4",
+            "etapa": 1,
+            "caso": 51,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.conjuntos.advanced.1",
+            "etapa": 1,
+            "caso": 52,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "De 1 a 12, quantos números são múltiplos de 3 ou de 4?"
+    },
+    {
+      "numero": 5,
+      "titulo": "Garantias e dados",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 8,
+            "caso": 53,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.teto-media",
+            "etapa": 1,
+            "caso": 54,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.teto-media",
+            "etapa": 1,
+            "caso": 55,
+            "transferencia": true
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 8,
+            "caso": 56,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.gavetas.advanced.4",
+            "etapa": 1,
+            "caso": 57,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.gavetas.advanced.2",
+            "etapa": 1,
+            "caso": 58,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.gavetas.advanced.3",
+            "etapa": 1,
+            "caso": 59,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.gavetas.advanced.1",
+            "etapa": 1,
+            "caso": 60,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.probabilidade.advanced.1",
+            "etapa": 1,
+            "caso": 61,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.advanced.2",
+            "etapa": 1,
+            "caso": 62,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.advanced.3",
+            "etapa": 1,
+            "caso": 63,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.advanced.4",
+            "etapa": 1,
+            "caso": 64,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.advanced.1",
+            "etapa": 1,
+            "caso": 65,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Quatro caixas recebem 13 fichas. O que acontece sempre?"
+    },
+    {
+      "numero": 6,
+      "titulo": "Contagem dupla",
+      "rodadas": [
+        [
+          {
+            "chave": "invariantes-4",
+            "etapa": 1,
+            "caso": 66,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-4",
+            "etapa": 2,
+            "caso": 67,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-4",
+            "etapa": 3,
+            "caso": 68,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-4",
+            "etapa": 4,
+            "caso": 69,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "invariantes-4",
+            "etapa": 5,
+            "caso": 70,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-4",
+            "etapa": 6,
+            "caso": 71,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-4",
+            "etapa": 7,
+            "caso": 72,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-4",
+            "etapa": 8,
+            "caso": 73,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "invariantes-4",
+            "etapa": 9,
+            "caso": 74,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-4",
+            "etapa": 10,
+            "caso": 75,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.quadrados-magicos.advanced.1",
+            "etapa": 1,
+            "caso": 76,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Oito colegas se cumprimentam, uma vez cada dupla. Quantos cumprimentos há?"
+    },
+    {
+      "numero": 7,
+      "titulo": "Provas e exemplos",
+      "rodadas": [
+        [
+          {
+            "chave": "logica-n2-5",
+            "etapa": 1,
+            "caso": 77,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-n2-5",
+            "etapa": 2,
+            "caso": 78,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-n2-5",
+            "etapa": 4,
+            "caso": 79,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-n2-5",
+            "etapa": 7,
+            "caso": 80,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l15.conjectura-ou-teorema",
+            "etapa": 1,
+            "caso": 81,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.conjectura-ou-teorema",
+            "etapa": 1,
+            "caso": 82,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l15.contraexemplos",
+            "etapa": 1,
+            "caso": 83,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.contraexemplos",
+            "etapa": 1,
+            "caso": 84,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l15.extremos",
+            "etapa": 1,
+            "caso": 85,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.extremos",
+            "etapa": 1,
+            "caso": 86,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l15.provas",
+            "etapa": 1,
+            "caso": 87,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.provas",
+            "etapa": 1,
+            "caso": 88,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.arquiteto.divisibilidade.advanced.1",
+            "etapa": 1,
+            "caso": 89,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dizem: “n² é sempre maior que n, a partir do 1.” Que número mostra que a frase é falsa?"
+    },
+    {
+      "numero": 8,
+      "titulo": "Lógica das pistas",
+      "rodadas": [
+        [
+          {
+            "chave": "logica-n2-5",
+            "etapa": 3,
+            "caso": 90,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-n2-5",
+            "etapa": 5,
+            "caso": 91,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-n2-5",
+            "etapa": 6,
+            "caso": 92,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-n2-5",
+            "etapa": 8,
+            "caso": 93,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.logica.advanced.1",
+            "etapa": 1,
+            "caso": 94,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l15.quantificadores-negacao",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.quantificadores-negacao",
+            "etapa": 1,
+            "caso": 96,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l15.encadear-implicacoes",
+            "etapa": 1,
+            "caso": 97,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.encadear-implicacoes",
+            "etapa": 1,
+            "caso": 98,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l15.implicacao-reciproca-contrapositiva",
+            "etapa": 1,
+            "caso": 99,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.implicacao-reciproca-contrapositiva",
+            "etapa": 1,
+            "caso": 100,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "logica-n2-5",
+            "etapa": 9,
+            "caso": 101,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-n2-5",
+            "etapa": 10,
+            "caso": 102,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.logica-n2",
+            "etapa": 1,
+            "caso": 103,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.logica-n2",
+            "etapa": 2,
+            "caso": 104,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.logica-n2",
+            "etapa": 3,
+            "caso": 105,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Que frase diz o contrário de “Todos chegaram cedo”?"
+    },
+    {
+      "numero": 9,
+      "titulo": "Jogos de paridade",
+      "rodadas": [
+        [
+          {
+            "chave": "invariantes-5",
+            "etapa": 1,
+            "caso": 106,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.processo-sinais",
+            "etapa": 1,
+            "caso": 107,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.processo-sinais",
+            "etapa": 1,
+            "caso": 108,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l15.processo-bolas",
+            "etapa": 1,
+            "caso": 109,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.processo-bolas",
+            "etapa": 1,
+            "caso": 110,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l15.processo-copos",
+            "etapa": 1,
+            "caso": 111,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.processo-copos",
+            "etapa": 1,
+            "caso": 112,
+            "transferencia": true
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 4,
+            "caso": 113,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 5,
+            "caso": 114,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.paridade.advanced.1",
+            "etapa": 1,
+            "caso": 115,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l05.coloracao-triminos",
+            "etapa": 1,
+            "caso": 116,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l05.coloracao-triminos",
+            "etapa": 1,
+            "caso": 117,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l15.impossibilidade",
+            "etapa": 1,
+            "caso": 118,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.impossibilidade",
+            "etapa": 1,
+            "caso": 119,
+            "transferencia": true
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 7,
+            "caso": 120,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Cinco copos estão para cima. Em cada jogada, você vira dois. Dá para deixar todos para baixo?"
+    },
+    {
+      "numero": 10,
+      "titulo": "O que se conserva?",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l15.processo-soma",
+            "etapa": 1,
+            "caso": 121,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.processo-soma",
+            "etapa": 1,
+            "caso": 122,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.arquiteto.invariante.advanced.1",
+            "etapa": 1,
+            "caso": 123,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 3,
+            "caso": 124,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l15.processo-diferenca-absoluta",
+            "etapa": 1,
+            "caso": 125,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.processo-diferenca-absoluta",
+            "etapa": 1,
+            "caso": 126,
+            "transferencia": true
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 6,
+            "caso": 127,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 10,
+            "caso": 128,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l15.processo-camaleoes",
+            "etapa": 1,
+            "caso": 129,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.processo-camaleoes",
+            "etapa": 1,
+            "caso": 130,
+            "transferencia": true
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 2,
+            "caso": 131,
+            "transferencia": false
+          },
+          {
+            "chave": "invariantes-5",
+            "etapa": 9,
+            "caso": 132,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Cada jogada troca dois números pela diferença deles. A soma do começo é 19. O último número pode ser 4?"
+    },
+    {
+      "numero": 11,
+      "titulo": "Ciclos e restos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.ciclo.advanced.1",
+            "etapa": 1,
+            "caso": 133,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.ciclo.advanced.2",
+            "etapa": 1,
+            "caso": 134,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.ciclo.advanced.3",
+            "etapa": 1,
+            "caso": 135,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.ciclo.advanced.4",
+            "etapa": 1,
+            "caso": 136,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l10.ciclos-e-algarismos",
+            "etapa": 1,
+            "caso": 137,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.ciclos-e-algarismos",
+            "etapa": 1,
+            "caso": 138,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l10.invariante",
+            "etapa": 1,
+            "caso": 139,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.invariante",
+            "etapa": 1,
+            "caso": 140,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l10.multiplas-condicoes",
+            "etapa": 1,
+            "caso": 141,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.multiplas-condicoes",
+            "etapa": 1,
+            "caso": 142,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l10.processos-invariantes",
+            "etapa": 1,
+            "caso": 143,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.processos-invariantes",
+            "etapa": 1,
+            "caso": 144,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Você está no 8 e pula de 5 em 5, para os dois lados. Dá para chegar ao 24?"
+    },
+    {
+      "numero": 12,
+      "titulo": "Divisão e medidas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.operacoes.advanced.1",
+            "etapa": 1,
+            "caso": 145,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.operacoes.advanced.2",
+            "etapa": 1,
+            "caso": 146,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.operacoes.advanced.3",
+            "etapa": 1,
+            "caso": 147,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.operacoes.advanced.4",
+            "etapa": 1,
+            "caso": 148,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.divisao-euclidiana.advanced.1",
+            "etapa": 1,
+            "caso": 149,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "contagem-casos-5",
+            "etapa": 7,
+            "caso": 150,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.mdc.advanced.2",
+            "etapa": 1,
+            "caso": 151,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.mdc.advanced.3",
+            "etapa": 1,
+            "caso": 152,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.mdc.advanced.4",
+            "etapa": 1,
+            "caso": 153,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.mdc.advanced.1",
+            "etapa": 1,
+            "caso": 154,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.algoritmos.advanced.1",
+            "etapa": 1,
+            "caso": 155,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.medidas-unidades.advanced.1",
+            "etapa": 1,
+            "caso": 156,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.calendario.advanced.1",
+            "etapa": 1,
+            "caso": 157,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Você tem uma tira de 20 cm e outra de 30 cm. Qual é o maior pedaço que corta as duas sem sobra?"
+    },
+    {
+      "numero": 13,
+      "titulo": "Partes e trocas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.trocas-posicionais.advanced.1",
+            "etapa": 1,
+            "caso": 158,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.multiplicar-decompor.advanced.1",
+            "etapa": 1,
+            "caso": 159,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.igualdade.advanced.2",
+            "etapa": 1,
+            "caso": 160,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.igualdade.advanced.3",
+            "etapa": 1,
+            "caso": 161,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.igualdade.advanced.4",
+            "etapa": 1,
+            "caso": 162,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.igualdade.advanced.1",
+            "etapa": 1,
+            "caso": 163,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-5",
+            "etapa": 2,
+            "caso": 164,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-5",
+            "etapa": 4,
+            "caso": 165,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.fracoes.advanced.2",
+            "etapa": 1,
+            "caso": 166,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.fracoes.advanced.3",
+            "etapa": 1,
+            "caso": 167,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.fracoes.advanced.4",
+            "etapa": 1,
+            "caso": 168,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.fracoes.advanced.1",
+            "etapa": 1,
+            "caso": 169,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma coleção perde a metade e, depois, a metade do que sobrou. Que parte sobra?"
+    },
+    {
+      "numero": 14,
+      "titulo": "Modelos e sistemas",
+      "rodadas": [
+        [
+          {
+            "chave": "equacoes-5",
+            "etapa": 1,
+            "caso": 170,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-5",
+            "etapa": 3,
+            "caso": 171,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-5",
+            "etapa": 5,
+            "caso": 172,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-5",
+            "etapa": 6,
+            "caso": 173,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "equacoes-5",
+            "etapa": 7,
+            "caso": 174,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-5",
+            "etapa": 8,
+            "caso": 175,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.modelar",
+            "etapa": 1,
+            "caso": 176,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.modelar",
+            "etapa": 1,
+            "caso": 177,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l08.modelar-e-interpretar",
+            "etapa": 1,
+            "caso": 178,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.modelar-e-interpretar",
+            "etapa": 1,
+            "caso": 179,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "equacoes-5",
+            "etapa": 9,
+            "caso": 180,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-5",
+            "etapa": 10,
+            "caso": 181,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.sistemas.advanced.1",
+            "etapa": 1,
+            "caso": 182,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.equacoes",
+            "etapa": 1,
+            "caso": 183,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.equacoes",
+            "etapa": 2,
+            "caso": 184,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.equacoes",
+            "etapa": 3,
+            "caso": 185,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um aplicativo cobra R$ 5 fixos e R$ 3 por viagem. Outro cobra R$ 7 fixos e R$ 3 por viagem. Quando os dois custam o mesmo?"
+    },
+    {
+      "numero": 15,
+      "titulo": "Raízes e domínio",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.equacao.advanced.2",
+            "etapa": 1,
+            "caso": 186,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.equacao.advanced.3",
+            "etapa": 1,
+            "caso": 187,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.equacao.advanced.4",
+            "etapa": 1,
+            "caso": 188,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.equacao.advanced.1",
+            "etapa": 1,
+            "caso": 189,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.potencias.advanced.2",
+            "etapa": 1,
+            "caso": 190,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.potencias.advanced.3",
+            "etapa": 1,
+            "caso": 191,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.potencias.advanced.4",
+            "etapa": 1,
+            "caso": 192,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.potencias.advanced.1",
+            "etapa": 1,
+            "caso": 193,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.pitagoras.advanced.1",
+            "etapa": 1,
+            "caso": 194,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "A área de um quadrado é 49 cm². Quantos valores servem para o lado?"
+    },
+    {
+      "numero": 16,
+      "titulo": "Parábolas e fatores",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.funcao.advanced.2",
+            "etapa": 1,
+            "caso": 195,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.funcao.advanced.3",
+            "etapa": 1,
+            "caso": 196,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.funcao.advanced.4",
+            "etapa": 1,
+            "caso": 197,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.funcao.advanced.1",
+            "etapa": 1,
+            "caso": 198,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.polinomio.advanced.2",
+            "etapa": 1,
+            "caso": 199,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.polinomio.advanced.3",
+            "etapa": 1,
+            "caso": 200,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.polinomio.advanced.4",
+            "etapa": 1,
+            "caso": 201,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.polinomio.advanced.1",
+            "etapa": 1,
+            "caso": 202,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.polinomio.advanced.5",
+            "etapa": 1,
+            "caso": 275,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.advanced.1",
+            "etapa": 1,
+            "caso": 203,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.advanced.2",
+            "etapa": 1,
+            "caso": 276,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Qual é o menor valor de (x + 2)² + 7?"
+    },
+    {
+      "numero": 17,
+      "titulo": "Razões em cadeia",
+      "rodadas": [
+        [
+          {
+            "chave": "proporcao-5",
+            "etapa": 1,
+            "caso": 204,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-5",
+            "etapa": 2,
+            "caso": 205,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-5",
+            "etapa": 3,
+            "caso": 206,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-5",
+            "etapa": 5,
+            "caso": 207,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "proporcao-5",
+            "etapa": 6,
+            "caso": 208,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-5",
+            "etapa": 7,
+            "caso": 209,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-5",
+            "etapa": 8,
+            "caso": 210,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-5",
+            "etapa": 9,
+            "caso": 211,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-5",
+            "etapa": 10,
+            "caso": 212,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.proporcao",
+            "etapa": 1,
+            "caso": 213,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.proporcao",
+            "etapa": 2,
+            "caso": 214,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.proporcao",
+            "etapa": 3,
+            "caso": 215,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Você usa o dobro de máquinas iguais pela metade do tempo. O que acontece com a produção?"
+    },
+    {
+      "numero": 18,
+      "titulo": "Ofertas e escolhas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.porcentagem.advanced.1",
+            "etapa": 1,
+            "caso": 216,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l16.ofertas",
+            "etapa": 1,
+            "caso": 217,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l16.ofertas",
+            "etapa": 1,
+            "caso": 218,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.porcentagem-n2",
+            "etapa": 1,
+            "caso": 219,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.advanced.2",
+            "etapa": 1,
+            "caso": 277,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.advanced.3",
+            "etapa": 1,
+            "caso": 278,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.porcentagem-n2",
+            "etapa": 2,
+            "caso": 220,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.porcentagem-n2",
+            "etapa": 3,
+            "caso": 221,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.advanced.4",
+            "etapa": 1,
+            "caso": 279,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.advanced.5",
+            "etapa": 1,
+            "caso": 280,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.advanced.3",
+            "etapa": 1,
+            "caso": 281,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um preço tem 10% de desconto e, depois, mais 20%. De quanto é o desconto no total?"
+    },
+    {
+      "numero": 19,
+      "titulo": "Plano e distâncias",
+      "rodadas": [
+        [
+          {
+            "chave": "coordenadas-5",
+            "etapa": 1,
+            "caso": 222,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-5",
+            "etapa": 2,
+            "caso": 223,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-5",
+            "etapa": 3,
+            "caso": 224,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-5",
+            "etapa": 4,
+            "caso": 225,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "coordenadas-5",
+            "etapa": 5,
+            "caso": 226,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-5",
+            "etapa": 6,
+            "caso": 227,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-5",
+            "etapa": 7,
+            "caso": 228,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-5",
+            "etapa": 8,
+            "caso": 229,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "coordenadas-5",
+            "etapa": 9,
+            "caso": 230,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-5",
+            "etapa": 10,
+            "caso": 231,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.coordenadas.advanced.1",
+            "etapa": 1,
+            "caso": 232,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.coordenadas",
+            "etapa": 1,
+            "caso": 233,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.coordenadas",
+            "etapa": 2,
+            "caso": 234,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.coordenadas",
+            "etapa": 3,
+            "caso": 235,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Que ponto fica bem no meio de (−2, 1) e (6, 5)?"
+    },
+    {
+      "numero": 20,
+      "titulo": "Escalas na prática",
+      "rodadas": [
+        [
+          {
+            "chave": "proporcao-5",
+            "etapa": 4,
+            "caso": 236,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-5",
+            "etapa": 3,
+            "caso": 237,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-5",
+            "etapa": 5,
+            "caso": 238,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-5",
+            "etapa": 6,
+            "caso": 239,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "semelhanca-3",
+            "etapa": 3,
+            "caso": 240,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-3",
+            "etapa": 5,
+            "caso": 241,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-3",
+            "etapa": 7,
+            "caso": 242,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-5",
+            "etapa": 10,
+            "caso": 243,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.semelhanca",
+            "etapa": 1,
+            "caso": 244,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.semelhanca",
+            "etapa": 2,
+            "caso": 245,
+            "transferencia": false
+          },
+          {
+            "chave": "investigacao.semelhanca",
+            "etapa": 3,
+            "caso": 246,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um poste de 2 m faz sombra de 3 m. No mesmo momento, outro faz sombra de 9 m. Qual é a altura do outro?"
+    },
+    {
+      "numero": 21,
+      "titulo": "Retas e triângulos",
+      "rodadas": [
+        [
+          {
+            "chave": "semelhanca-3",
+            "etapa": 1,
+            "caso": 247,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-3",
+            "etapa": 2,
+            "caso": 248,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-3",
+            "etapa": 4,
+            "caso": 249,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "semelhanca-3",
+            "etapa": 6,
+            "caso": 250,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-3",
+            "etapa": 8,
+            "caso": 251,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-3",
+            "etapa": 9,
+            "caso": 252,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.angulos.advanced.1",
+            "etapa": 1,
+            "caso": 253,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.angulos.advanced.2",
+            "etapa": 1,
+            "caso": 282,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-5",
+            "etapa": 2,
+            "caso": 254,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.angulos.advanced.3",
+            "etapa": 1,
+            "caso": 283,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um segmento liga o meio de dois lados de um triângulo. O terceiro lado mede 18. Quanto mede o segmento?"
+    },
+    {
+      "numero": 22,
+      "titulo": "Critérios de semelhança",
+      "rodadas": [
+        [
+          {
+            "chave": "semelhanca-3",
+            "etapa": 10,
+            "caso": 255,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l06.criterios",
+            "etapa": 1,
+            "caso": 256,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l06.criterios",
+            "etapa": 1,
+            "caso": 257,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "semelhanca-5",
+            "etapa": 1,
+            "caso": 258,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.2",
+            "etapa": 1,
+            "caso": 284,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.3",
+            "etapa": 1,
+            "caso": 285,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-5",
+            "etapa": 8,
+            "caso": 259,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "semelhanca-5",
+            "etapa": 9,
+            "caso": 260,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.4",
+            "etapa": 1,
+            "caso": 286,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.5",
+            "etapa": 1,
+            "caso": 287,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.poligonos.advanced.1",
+            "etapa": 1,
+            "caso": 261,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dois retângulos têm os quatro ângulos retos. Isso basta para terem a mesma forma?"
+    },
+    {
+      "numero": 23,
+      "titulo": "Áreas em escala",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.area.advanced.1",
+            "etapa": 1,
+            "caso": 262,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.proporcao.advanced.1",
+            "etapa": 1,
+            "caso": 263,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.2",
+            "etapa": 1,
+            "caso": 288,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.2",
+            "etapa": 1,
+            "caso": 289,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.1",
+            "etapa": 1,
+            "caso": 264,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.3",
+            "etapa": 1,
+            "caso": 290,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.4",
+            "etapa": 1,
+            "caso": 291,
+            "transferencia": false
+          },
+          {
+            "chave": "semelhanca-5",
+            "etapa": 4,
+            "caso": 265,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.circulo.advanced.1",
+            "etapa": 1,
+            "caso": 266,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.3",
+            "etapa": 1,
+            "caso": 292,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.4",
+            "etapa": 1,
+            "caso": 293,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.5",
+            "etapa": 1,
+            "caso": 294,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O lado de um quadrado fica 3 vezes maior. A área fica quantas vezes maior?"
+    },
+    {
+      "numero": 24,
+      "titulo": "Cortes e volumes",
+      "rodadas": [
+        [
+          {
+            "chave": "semelhanca-5",
+            "etapa": 7,
+            "caso": 267,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.2",
+            "etapa": 1,
+            "caso": 295,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.3",
+            "etapa": 1,
+            "caso": 296,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.1",
+            "etapa": 1,
+            "caso": 268,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l19.cortes-vistas-projecoes",
+            "etapa": 1,
+            "caso": 269,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l19.cortes-vistas-projecoes",
+            "etapa": 1,
+            "caso": 270,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.4",
+            "etapa": 1,
+            "caso": 297,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.5",
+            "etapa": 1,
+            "caso": 298,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.cubos.advanced.1",
+            "etapa": 1,
+            "caso": 271,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.6",
+            "etapa": 1,
+            "caso": 299,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.7",
+            "etapa": 1,
+            "caso": 300,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.8",
+            "etapa": 1,
+            "caso": 301,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Só o raio de um cilindro dobra. O que acontece com o volume?"
+    },
+    {
+      "numero": 25,
+      "titulo": "Oficina de sólidos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.cubos.advanced.2",
+            "etapa": 1,
+            "caso": 302,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.3",
+            "etapa": 1,
+            "caso": 303,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.oficina-pecas.advanced",
+            "etapa": 1,
+            "caso": 272,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.4",
+            "etapa": 1,
+            "caso": 304,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.cubos.advanced.5",
+            "etapa": 1,
+            "caso": 305,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.6",
+            "etapa": 1,
+            "caso": 306,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.oficina-pecas.advanced",
+            "etapa": 2,
+            "caso": 273,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.7",
+            "etapa": 1,
+            "caso": 307,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.oficina-pecas.advanced",
+            "etapa": 3,
+            "caso": 274,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.8",
+            "etapa": 1,
+            "caso": 308,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.9",
+            "etapa": 1,
+            "caso": 309,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.pitagoras.advanced.2",
+            "etapa": 1,
+            "caso": 310,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um bloco cheio de 3 × 2 × 2 e outro de 3 × 1 × 2 têm a mesma vista de frente. Quantos cubos o primeiro tem a mais?"
+    }
+  ]
+}

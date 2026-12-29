@@ -30,9 +30,9 @@ export function legendaRelatoDesafio(r: RelatoDesafio): string {
 }
 
 export const PAGINA_DESAFIO_9A17 = {
-  seoTitle: 'Desafio do Primeiro Jogo: habilidades cognitivas para a vida | Sistema Zero',
+  seoTitle: 'Desafio do Primeiro Jogo: aprender a pensar criando jogos | Sistema Zero',
   description:
-    'Ajude seu filho a praticar planejamento, resolução de problemas e comunicação para a escola e a vida. Treinamento guiado com criação de jogos e programação em blocos. 5 a 17 anos; abaixo de 9, com acompanhante.',
+    'Seu filho aprende a pensar criando o primeiro jogo dele, em 3 etapas guiadas com programação em blocos: planeja, testa e corrige o que deu errado. 5 a 17 anos; abaixo de 9, com acompanhante.',
   capa: 'desafio-primeiro-jogo/farol-capa.webp',
   cta: 'Quero ajudar meu filho',
   condicoes: 'Pagamento único · 6 meses de acesso · 7 dias de garantia',
@@ -56,14 +56,14 @@ export const PAGINA_DESAFIO_9A17 = {
         label: 'Como acompanhar',
       },
     ],
-    cta: 'Conhecer o treinamento',
+    cta: 'Conhecer o Desafio',
   },
   hero: {
-    selo: 'Habilidades cognitivas para a vida · 5 a 17 anos, abaixo de 9 com acompanhante',
+    selo: 'Aprender a pensar criando jogos · 5 a 17 anos, abaixo de 9 com acompanhante',
     titulo: 'Ajude seu filho a resolver problemas e fazer escolhas ',
     destaque: 'com mais autonomia, na escola e na vida.',
     texto:
-      'Desenvolver habilidades fica mais significativo quando seu filho pode praticá-las em algo que desperta seu interesse. No Desafio do Primeiro Jogo, ele exercita planejamento, raciocínio e persistência de forma lúdica, criando uma aventura com escolhas próprias e orientação.',
+      'No Desafio do Primeiro Jogo, seu filho aprende a pensar criando uma aventura. Para o jogo funcionar, ele planeja o que vem primeiro, testa e corrige o que deu errado, com orientação e com escolhas que são dele.',
     beneficios: [
       'Dividir uma tarefa em passos que consegue executar',
       'Investigar o que falhou e explicar onde precisa de ajuda',
@@ -76,7 +76,7 @@ export const PAGINA_DESAFIO_9A17 = {
       height: 960,
       alt: 'A Chave do Farol: o personagem na trilha, a chave dourada e o farol listrado na ilha',
     },
-    legenda: 'A Chave do Farol: a aventura usada neste treinamento',
+    legenda: 'A Chave do Farol: a aventura que seu filho cria no Desafio',
     faixa: '6 meses de acesso',
   },
   jeitos: {
@@ -109,8 +109,8 @@ export const PAGINA_DESAFIO_9A17 = {
       'É por isso que usamos a programação de jogos: ela transforma uma ideia em instruções que a criança pode testar. O interesse dá uma razão para começar; o resultado visível ajuda a escolher o próximo passo; a orientação organiza o percurso. A curiosidade pode vir da história, dos personagens ou da criação. Ter o hábito de jogar não é requisito.',
   },
   farol: {
-    tag: 'O jogo é a ferramenta do treinamento',
-    titulo: 'Esse treinamento ganha forma numa aventura construída uma parte de cada vez.',
+    tag: 'O jogo é o meio para aprender a pensar',
+    titulo: 'Seu filho divide a aventura em partes e constrói uma de cada vez.',
     etapas: [
       {
         rotulo: 'Etapa 1',
@@ -199,11 +199,11 @@ export const PAGINA_DESAFIO_9A17 = {
     nota: 'Capturas reais da Chave do Farol: experiência interativa, Estúdio, objetivos do projeto e jogo em execução. Toque nas imagens para ampliar.',
   },
   treina: {
-    tag: 'Do treinamento para outras situações',
+    tag: 'Do jogo para outras situações',
     titulo:
-      'Enquanto constrói o jogo, ele pratica habilidades cognitivas para a vida, que você pode retomar fora da tela.',
+      'Enquanto constrói o jogo, ele pratica um jeito de pensar que você pode retomar fora da tela.',
     texto:
-      'Cada habilidade trabalha funções executivas importantes para lidar com os contextos da vida diária.',
+      'Cada parte do jogo pede um jeito de pensar que também aparece na rotina: na mochila, na lição de casa e na hora de explicar uma dúvida.',
     habilidades: [
       {
         titulo: 'Planejar antes de agir',
@@ -292,8 +292,7 @@ export const PAGINA_DESAFIO_9A17 = {
     ],
   },
   oferta: {
-    titulo:
-      'Comece por um treinamento guiado, com um projeto que seu filho pode construir e mostrar.',
+    titulo: 'Comece por um projeto guiado, que seu filho pode construir, testar e mostrar.',
     selo: 'Desafio do Primeiro Jogo',
     sufixo: 'pagamento único',
     porDia: '6 meses de acesso a partir da aprovação do pagamento.',
@@ -305,13 +304,13 @@ export const PAGINA_DESAFIO_9A17 = {
       'Publicação do projeto para compartilhar com a família',
       'Certificado ao cumprir as atividades de conclusão',
     ],
-    incluiLabel: 'Como o treinamento acontece',
+    incluiLabel: 'Como o Desafio acontece',
     garantia:
       '7 dias de garantia para solicitar reembolso. Pagamento único, sem renovação automática.',
     depoisTitulo: 'Para começar em casa',
     depois: [
       'Receba as orientações de acesso por e-mail e WhatsApp.',
-      'Crie ou abra o perfil do seu filho na Área dos pais.',
+      'Crie ou abra o perfil do seu filho no Sistema Zero Família, em Minha família.',
       'Separe um computador com mouse, teclado e internet. Acompanhe o primeiro acesso.',
     ],
     jaTem: 'Já tem acesso ao Desafio ou à Comunidade?',
@@ -341,7 +340,7 @@ export const PAGINA_DESAFIO_9A17 = {
   faqTitulo: 'Para escolher e começar com clareza',
   faq: [
     {
-      pergunta: 'Por que usar a programação de jogos para esse treinamento?',
+      pergunta: 'Por que usar a programação de jogos para aprender a pensar?',
       resposta:
         'Porque a criança pode colocar uma intenção em prática e observar a consequência. Ela organiza instruções, testa uma hipótese e revê o que não funcionou. A aventura oferece um objetivo; os blocos permitem construir as regras; as orientações ajudam a fazer uma parte de cada vez. Planejamento, raciocínio e comunicação são praticados durante esse percurso.',
     },
@@ -363,7 +362,7 @@ export const PAGINA_DESAFIO_9A17 = {
     {
       pergunta: 'Precisa saber programar? Quanto devo acompanhar?',
       resposta:
-        'O treinamento começa com orientação para os blocos usados no projeto e não exige conhecimento prévio. Acompanhe o primeiro acesso e ajuste sua presença ao apoio de que seu filho precisa. Alguns seguem partes com mais autonomia; outros precisam de companhia durante as atividades. Há Caderno do Aluno e orientação por mensagens na plataforma; as respostas podem levar um tempo.',
+        'O Desafio começa com orientação para os blocos usados no projeto e não exige conhecimento prévio. Acompanhe o primeiro acesso e ajuste sua presença ao apoio de que seu filho precisa. Alguns seguem partes com mais autonomia; outros precisam de companhia durante as atividades. Há Caderno do Aluno e orientação por mensagens na plataforma; as respostas podem levar um tempo.',
     },
     {
       pergunta: 'E se ele se frustrar ou quiser parar?',
@@ -388,7 +387,7 @@ export const PAGINA_DESAFIO_9A17 = {
     {
       pergunta: 'É o mesmo presente Cadê Todo Mundo?',
       resposta:
-        'São experiências diferentes. O presente usa o Cadê Todo Mundo, com 7 dias desde o resgate. Este treinamento usa A Chave do Farol, com compra separada e 6 meses de acesso. A Comunidade reúne outros projetos por assinatura. Comprar o Desafio não reinicia o presente nem contrata a Comunidade.',
+        'São experiências diferentes. O presente usa o Cadê Todo Mundo, com 7 dias desde o resgate. Este Desafio usa A Chave do Farol, com compra separada e 6 meses de acesso. A Comunidade reúne outros projetos por assinatura. Comprar o Desafio não reinicia o presente nem contrata a Comunidade.',
     },
   ],
   fim: {
@@ -410,12 +409,12 @@ export const PAGINA_DESAFIO_9A17 = {
       'Hoje, o Sistema Zero organiza esse caminho em projetos guiados. Nosso propósito é oferecer oportunidades para a criança pensar, escolher, experimentar e comunicar o que criou, usando a programação de jogos como ferramenta e respeitando o apoio de que cada uma precisa.',
     ],
     paraComecar: [
-      'Vocês usam um computador ou notebook com internet, mouse e teclado. A aula e o Estúdio de criação ficam juntos no navegador. Na Área dos pais, você cria ou abre o perfil do seu filho e acompanha o primeiro acesso.',
+      'Vocês usam um computador ou notebook com internet, mouse e teclado. A aula e o Estúdio de criação ficam juntos no navegador. No Sistema Zero Família, em Minha família, você cria ou abre o perfil do seu filho e acompanha o primeiro acesso.',
       'As aulas são gravadas. Ele pode pausar, rever uma parte e continuar em outro momento. São três etapas para realizar dentro dos 6 meses de acesso, contados da aprovação do pagamento; não é preciso concluir em três dias.',
       'Você não precisa saber programar. A orientação mostra como montar cada parte, e sua presença acompanha a necessidade de apoio dele. O Caderno do Aluno ajuda a conferir os testes; dúvidas também podem ser enviadas por mensagens na plataforma. As respostas podem levar um tempo.',
     ],
     areaDosPais: [
-      'Na Área dos pais, você acompanha aulas concluídas, entregas e jogos publicados de cada filho. O painel também sugere perguntas para conversar sobre uma criação.',
+      'Em Minha família, no Sistema Zero Família, você acompanha aulas concluídas, entregas e jogos publicados de cada filho. A página dele também sugere perguntas para conversar sobre uma criação.',
       'Isso ajuda a sair de uma pergunta muito ampla, como “Foi tudo bem?”, para olhar uma escolha concreta: “O que você mudou para funcionar?”. Você conhece melhor o que despertou interesse, onde ele precisou de ajuda e o que conseguiu mostrar.',
     ],
     matematica: {
@@ -449,9 +448,9 @@ export const PAGINA_DESAFIO_9A17 = {
       src: 'kids-aprender-criando/area-dos-pais-conversa.webp',
       width: 1092,
       height: 288,
-      alt: 'Área dos pais com três sugestões de perguntas sobre uma criação.',
+      alt: 'Três perguntas sugeridas no Progresso de um filho, no Sistema Zero Família.',
     },
-    paisLegenda: 'Na Área dos pais: sugestões para conversar sobre uma criação.',
+    paisLegenda: 'Em Minha família, sugestões para conversar sobre uma criação.',
     preparoTitulo: 'Para começar em casa, separem um computador e um primeiro momento juntos.',
     caderno: {
       src: 'desafio-primeiro-jogo/farol-caderno.png',

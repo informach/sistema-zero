@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+  <title>Toque para o gato pular</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#ffe9f5"/>
+      <stop offset="1" stop-color="#ff93b5"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="0" fill="url(#bg)"/>
+  <g opacity=".17">
+    <path d="M0 41Q47 23 68 53T160 48V0H0Z" fill="#fff"/>
+    <path d="M0 137Q37 104 82 120T160 99V160H0Z" fill="#fff"/>
+  </g>
+  <g transform="translate(34 47)">
+    <path d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#fff"/>
+  </g>
+  <circle cx="95" cy="16" r="2.5" fill="#fff"/>
+  <g id="arte">
+    <g transform="translate(80 80) scale(0.95)">
+      <g transform="translate(-80 -80)">
+        <g transform="translate(67 57) rotate(5) scale(0.7)">
+          <path d="M-50 -6L-43 -49Q-42 -56 -35 -52L-12 -35Q0 -38 14 -35L37 -52Q45 -56 45 -47L50 -4C65 65 -69 65 -50 -6Z" fill="#ffae40" stroke="#20234e" stroke-width="5.2"/>
+          <path d="M-42 -19L-37 -41L-22 -30ZM42 -19L38 -41L24 -30Z" fill="#ff695c"/>
+          <path d="M-13 -32Q-7 -4 -4 -33L3 -33Q7 -11 12 -32Q0 -36 -13 -32" fill="#ed7327"/>
+          <ellipse cx="5" cy="19" rx="29" ry="18" fill="#ffdf9b"/>
+          <g transform="translate(5 0) scale(1.26)">
+            <ellipse cx="-16" cy="0" rx="4.1" ry="5.7" fill="#20234e"/>
+            <circle cx="-17" cy="-2" r="1.55" fill="#fff"/>
+            <ellipse cx="16" cy="0" rx="4.1" ry="5.7" fill="#20234e"/>
+            <circle cx="15" cy="-2" r="1.55" fill="#fff"/>
+          </g>
+          <ellipse cx="-27" cy="11" rx="7" ry="4" fill="#ff8060"/>
+          <ellipse cx="34" cy="11" rx="7" ry="4" fill="#ff8060"/>
+          <path d="M1 11H9L5 15Z" fill="#20234e" stroke="#20234e" stroke-width="2.5"/>
+          <path d="M5 15V18Q0 26 -6 19M5 18Q10 26 16 19" fill="none" stroke="#20234e" stroke-width="3.1"/>
+          <path d="M-34 6L-56 2M-34 15L-56 19M39 6L57 2M39 15L56 20" fill="none" stroke="#20234e" stroke-width="3.5"/>
+        </g>
+        <g transform="translate(124 60) rotate(8) scale(0.7)">
+          <path d="M-2 0V-28L22 -24V-12L8 -15V6C7 20 -17 19 -17 7Q-16 -3 -2 0Z" fill="#8764fa" stroke="#20234e" stroke-width="6.571428571428571"/>
+        </g>
+        <path d="M35 119V91M23 102L35 90L47 102M54 124V110" fill="none" stroke="#20234e" stroke-width="5"/>
+        <circle cx="79" cy="84" r="15" fill="none" stroke="#fff" stroke-width="5"/>
+        <g transform="translate(98 117) rotate(-19)">
+          <path d="M-17 31L-33 7C-39 -4 -28 -9 -22 -2L-14 6V-36C-14 -48 -1 -48 -1 -36V-13Q8 -18 12 -9Q23 -11 24 -2Q36 -2 34 9L29 31Q28 38 17 38H-6Q-13 38 -17 31Z" fill="#fffaf3" stroke="#20234e" stroke-width="4.8"/>
+          <path d="M-1 -13V-4M12 -9V-1M24 -2V3" fill="none" stroke="#20234e" stroke-width="3.4"/>
+          <path d="M-11 29Q5 32 27 25Q27 36 18 36H-6Z" fill="#d7ceff"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -6,7 +6,7 @@ const twPath = Bun.resolveSync('@tailwindcss/postcss', resolve(root, 'packages/c
 const { default: tailwind } = await import(twPath)
 const postcss = createRequire(twPath)('postcss')
 const styles = new Map<string, string>()
-for (const app of ['community-kids', 'community']) {
+for (const app of ['community-kids', 'familia']) {
   const from = resolve(root, `packages/${app}/src/app/globals.css`)
   styles.set(
     app,
@@ -87,7 +87,7 @@ Bun.serve({
     if (url.pathname === '/app.js') return new Response(script)
     if (url.pathname === '/style.css')
       return new Response(
-        styles.get(url.searchParams.get('adult') ? 'community' : 'community-kids'),
+        styles.get(url.searchParams.get('adult') ? 'familia' : 'community-kids'),
         { headers: { 'content-type': 'text/css' } },
       )
     if (url.pathname === '/__state') return Response.json({ paid, activated, payCalls })

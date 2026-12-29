@@ -370,8 +370,19 @@ describe('Mundo 3D — limpeza, chão e clima (lote 9)', () => {
       // Teclado, ponteiro, foco, resize, pagehide… (o número exato muda com o toque).
       expect(added.length).toBeGreaterThan(5)
       ;(api as unknown as { disposeAll(): void }).disposeAll()
+      // O gerente do contexto da partida (`buildProjectRunContextRuntime`, comum a todos os
+      // motores) não é do mundo: vive o documento inteiro e só sai no próprio `pagehide`. O
+      // `disposeAll` encerra a execução dele (projectRun.test.ts); o ouvinte em si fica.
+      const isRunManager = (a: { target: unknown; type: string; fn: unknown }) =>
+        a.target === window &&
+        a.type === 'pagehide' &&
+        typeof a.fn === 'function' &&
+        a.fn.name === 'pageHide'
+      expect(added.filter(isRunManager)).toHaveLength(1)
       const missing = added.filter(
-        (a) => !removed.some((r) => r.target === a.target && r.type === a.type && r.fn === a.fn),
+        (a) =>
+          !isRunManager(a) &&
+          !removed.some((r) => r.target === a.target && r.type === a.type && r.fn === a.fn),
       )
       expect(missing.map((m) => m.type)).toEqual([])
     } finally {

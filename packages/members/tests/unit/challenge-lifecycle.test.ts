@@ -128,7 +128,7 @@ describe('SendChallengeLifecycleService', () => {
       templateKey: 'challenge-not-activated',
       variables: {
         nome: 'Marcos',
-        link: 'https://kids.sistemazero.com.br/login/responsavel',
+        link: 'https://comunidade.sistemazero.com.br/login',
       },
       idempotencyKey: 'challenge-not-activated:ent-1:2026-10-16',
     })
@@ -143,7 +143,9 @@ describe('SendChallengeLifecycleService', () => {
 
     expect(messaging.sent[0]?.templateKey).toBe('challenge-not-started')
     // A criança entra pelo computador autorizado; o e-mail é do responsável.
-    expect(messaging.sent[0]?.variables?.link).toBe('https://kids.sistemazero.com.br/pais')
+    expect(messaging.sent[0]?.variables?.link).toBe(
+      'https://comunidade.sistemazero.com.br/minha-familia',
+    )
   })
 
   test('Dia 1 e conclusão têm prioridade sobre lembretes de inatividade', async () => {

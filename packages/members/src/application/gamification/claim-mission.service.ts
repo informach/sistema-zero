@@ -1,23 +1,12 @@
 import type { CourseAudience } from '../../domain/course/course'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
-import {
-  MissionNotCompletedError,
-  MissionNotFoundError,
-} from '../../domain/gamification/gamification.errors'
-import {
-  assignDailyMissions,
-  assignMonthlyMissions,
-  assignWeeklyMissions,
-  MISSIONS_BY_SLUG,
-  monthlyPeriodKey,
-  periodBoundsFor,
-  periodKeyFor,
-  weeklyPeriodKey,
-} from '../../domain/gamification/missions'
+import { MissionNotFoundError } from '../../domain/gamification/gamification.errors'
+import { MISSIONS_BY_SLUG } from '../../domain/gamification/missions'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import type { LiveLessonAccessPort } from '../../domain/ports/live-lesson-access.port'
 import type { AccessCheckService } from '../access-check/access-check.service'
 import type { MissionClaimView } from '../mappers/views'
+import { claimAssignedMissionReward } from './claim-mission-reward'
 import type { GetMissionsService } from './get-missions.service'
 import { resolveMissionAccess } from './mission-access'
 
@@ -73,39 +62,14 @@ export class ClaimMissionService {
       privileged,
       now: this.clock(),
     })
-    const assigned =
-      mission.cadence === 'daily'
-        ? assignDailyMissions(userId, today, hasAccess)
-        : mission.cadence === 'monthly'
-          ? assignMonthlyMissions(userId, monthlyPeriodKey(today), hasAccess)
-          : assignWeeklyMissions(userId, weeklyPeriodKey(today), hasAccess)
-    if (!assigned.some((m) => m.slug === slug)) throw new MissionNotFoundError()
-
-    const { from, to } = periodBoundsFor(mission, today)
-    const count = await this.repo.countEventsInPeriod(
+    return claimAssignedMissionReward({
+      repo: this.repo,
       userId,
       audience,
-      [mission.goalType],
-      from,
-      to,
-    )
-    if (count < mission.target) throw new MissionNotCompletedError()
-
-    const result = await this.repo.claimMission({
-      userId,
-      audience,
-      missionSlug: mission.slug,
-      periodKey: periodKeyFor(mission, today),
-      rewardXp: mission.rewardXp,
-      rewardCoins: mission.rewardCoins,
+      mission,
       today,
-      now: this.clock(),
+      hasAccess,
+      now: this.clock,
     })
-    return {
-      claimed: result.claimed,
-      xpAwarded: result.xpAwarded,
-      coinsAwarded: result.coinsAwarded,
-      coinBalance: result.coinBalance,
-    }
   }
 }

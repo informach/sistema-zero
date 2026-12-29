@@ -1,0 +1,1 @@
+[engaging, conversational voice] P(x) é igual a (x menos 5) ao quadrado. Um quadrado nunca é negativo, então o menor valor é 0, quando x é igual a 5.

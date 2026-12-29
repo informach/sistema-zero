@@ -3,12 +3,14 @@ import { NextResponse } from 'next/server'
 import { learnerIdentity } from '../lib/learner-identity'
 import type { ProfileView, SessionUser } from '../lib/types'
 import {
+  allowsVoiceMessage,
   audioFormatFromBytes,
   SPOKEN_AUDIO_MAX_BYTES,
   SPOKEN_AUDIO_MIN_BYTES,
   SPOKEN_MAX_CHARS_HEADER,
   sanitizeSpokenContext,
   spokenTextMaxChars,
+  TEAM_MESSAGE_HEADER,
 } from '../lib/voice/transcription'
 import { hasAdultCapability } from '../server/adult-capabilities'
 import type { MembersClient } from '../server/clients'
@@ -18,7 +20,7 @@ import {
   TranscribeError,
   type TranscribeInput,
   transcribeSpeech,
-} from '../server/openrouter-transcribe'
+} from '../server/voice-transcribe'
 
 /**
  * `POST /api/voice/transcribe` (14/10/2026): a fala da criança vira texto para a equipe.
@@ -147,13 +149,14 @@ export function createVoiceRoutes({
       if (!type?.startsWith('audio/'))
         return fail(415, 'VOICE_FORMAT', 'Esse arquivo não é uma gravação de voz.')
 
+      const teamMessage = audience === 'kids' && req.headers.get(TEAM_MESSAGE_HEADER) === '1'
       // A escolha dos pais, relida AGORA: desligar vale no pedido seguinte.
       if (audience === 'adult') {
         if (!members || !(await hasAdultCapability(members, user, 'ai')))
           return fail(
             403,
             'ADULT_CAPABILITY_REQUIRED',
-            'A fala será liberada na formação avançada.',
+            'A fala não está liberada para a faixa Realizador agora.',
           )
         const preferences = await members.getAdultProfileReadonly().catch(() => null)
         if (preferences?.status !== 200 || !preferences.body)
@@ -166,7 +169,11 @@ export function createVoiceRoutes({
         if (mine.status !== 200)
           return fail(503, 'VOICE_UNAVAILABLE', 'A fala não está disponível agora.')
         const profile = mine.body?.profile
-        if (!profile || profile.id !== user.id || profile.voiceInputEnabled !== true)
+        if (
+          !profile ||
+          profile.id !== user.id ||
+          !(teamMessage ? allowsVoiceMessage(profile) : profile.voiceInputEnabled === true)
+        )
           return fail(403, 'VOICE_INPUT_DISABLED', 'A fala está desligada neste perfil.')
       }
 
@@ -215,7 +222,9 @@ export function createVoiceRoutes({
           format,
           context: readContext(req),
           // O teto maior só vem quando o formulário o pede (a ideia do Pensa); o resto, 1000.
-          maxChars: spokenTextMaxChars(req.headers.get(SPOKEN_MAX_CHARS_HEADER)),
+          maxChars: spokenTextMaxChars(
+            teamMessage ? null : req.headers.get(SPOKEN_MAX_CHARS_HEADER),
+          ),
           signal: req.signal,
         })
         return NextResponse.json({ text }, { headers: { 'Cache-Control': 'private, no-store' } })

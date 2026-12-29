@@ -1,0 +1,52 @@
+{
+  "biblioteca": "computacao-explorador-basico",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-explorador-basico-carteiro",
+      "titulo": "O carteiro da praça",
+      "bncc": ["EF02CO01", "EF02CO02"],
+      "rodadas": ["Testar uma seta", "Combinar três movimentos", "Rever o caminho após a pintura"]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-explorador-basico-mapa",
+      "titulo": "O mapa sem enfeites",
+      "bncc": ["EF02CO01"],
+      "rodadas": ["Retirar as flores", "Preservar só o sino", "Comparar os dois mapas"]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-explorador-basico-oficina",
+      "titulo": "Duas máquinas na oficina",
+      "bncc": ["EF02CO03"],
+      "rodadas": ["Preparar a impressora", "Frear na bandeira", "Corrigir a ordem trocada"]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-explorador-basico-computador",
+      "titulo": "O que dá para tocar?",
+      "bncc": ["EF02CO04"],
+      "rodadas": [
+        "Escrever com o teclado",
+        "Carimbar no programa de desenho",
+        "Trocar a tela e recuperar a figura"
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-explorador-basico-escola",
+      "titulo": "A escola e a praça",
+      "bncc": ["EF02CO05"],
+      "rodadas": ["Fotografar as flores", "Gravar o canto do pássaro", "Combinar imagem e som"]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-explorador-basico-numero",
+      "titulo": "O número sem legenda",
+      "bncc": ["EF03CO04"],
+      "rodadas": ["Completar a idade", "Ler a temperatura", "Comparar duas informações"]
+    }
+  ]
+}

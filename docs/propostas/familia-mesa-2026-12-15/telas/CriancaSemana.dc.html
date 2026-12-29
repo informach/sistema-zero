@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Theo · Semana</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.sk{padding:12px 0;border-top:1px solid var(--line)}
+.sk summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;min-height:32px}
+.tx{background:color-mix(in oklab,var(--explorador) 12%,white);color:var(--explorador)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:64px}
+.bars i{display:block;border-radius:6px 6px 2px 2px;background:color-mix(in oklab,var(--explorador) 45%,white)}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a class="on" href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px;background:rgb(255 255 255/.12)"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+
+  <main class="main" style="max-width:1240px;gap:20px">
+    <div class="crumbs"><a href="Familia.dc.html">Minha família</a><span aria-hidden="true">/</span><span>Theo</span></div>
+    <div style="background:color-mix(in oklab,var(--explorador) 13%,white);border-radius:var(--r-lg);padding:22px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <span class="av av-lg" style="background:var(--explorador)">T</span>
+      <div class="col" style="gap:6px;flex:1;min-width:240px"><h1>Theo</h1><div class="row" style="gap:8px;flex-wrap:wrap"><span class="tag" style="background:var(--explorador);color:#fff">Explorador · 7 e 8 anos</span><span class="small muted">Passa para a faixa Construtor aos 9 anos.</span></div></div>
+      <a class="btn btn-p" href="EntregarAparelho.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Abrir o Kids do Theo</a>
+    </div>
+    <nav class="tabs" aria-label="Partes da página do Theo">
+      <a class="on" href="CriancaSemana.dc.html" aria-current="page">Semana</a>
+      <a href="CriancaLimites.dc.html">Limites e aparelhos</a>
+      <a href="CriancaAutorizacoes.dc.html">Autorizações <span class="tag t-at" style="height:22px;margin-left:4px">1</span></a>
+      <a href="CriancaPerfil.dc.html">Perfil</a>
+    </nav>
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div class="row" style="gap:8px"><span class="chip on">Em casa</span><span class="chip">Na escola</span></div>
+      <span class="small muted">Últimos 7 dias · de 9 a 15 de dezembro</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:20px;align-items:start">
+      <div class="col" style="gap:20px">
+        <section class="card" aria-labelledby="oqc">
+          <div class="col" style="gap:4px;margin-bottom:6px"><h2 id="oqc">O que contou nas aulas</h2><span class="small muted">O que o Theo escreveu, falou ou desenhou, do jeito que ele contou.</span></div>
+          <div class="q" style="border-top:0">
+            <div class="col" style="gap:6px"><div class="row" style="gap:8px"><span class="tag tx">O que mudou</span><span class="tag t-nv">falado</span></div><p style="font-size:19px">“Troquei a cor da chave porque ninguém achava ela.”</p><span class="xs muted">Aula “A chave muda o curso” · Cadê Todo Mundo? · quinta</span></div>
+          </div>
+          <div class="q">
+            <div class="col" style="gap:6px"><span class="tag tx" style="align-self:flex-start">O que esperava</span><p style="font-size:19px">“Acho que o coelho vai aparecer quando eu clicar duas vezes.”</p><span class="xs muted">Antes de testar · Cadê Todo Mundo? · quarta</span></div>
+          </div>
+          <div class="q">
+            <div class="col" style="gap:6px"><span class="tag tx" style="align-self:flex-start">O que aprendeu</span><p style="font-size:19px">Desenhou o caminho que o personagem faz.</p><span class="xs muted">O primeiro achado · Cadê Todo Mundo? · segunda</span></div>
+            <div data-picture-slot style="width:140px;height:100px;border-radius:12px;background:color-mix(in oklab,var(--explorador) 10%,white);color:var(--explorador);display:grid;place-items:center;font-size:12px;font-weight:800">Desenho do Theo</div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="pra">
+          <div class="col" style="gap:4px;margin-bottom:6px"><h2 id="pra">Praticou nesta semana</h2><span class="small muted">Mostra o que o Theo fez, e não mede o quanto sabe.</span></div>
+          <details class="sk" open>
+            <summary><span>Testar e corrigir</span><span class="tag tx">3 vezes</span></summary>
+            <p class="small muted" style="margin-top:6px">Conta como registro: rodou o jogo, viu o que não funcionou e mudou um bloco. Na aula “A chave muda o curso”, duas vezes com pista do Zappy e uma sem pista.</p>
+          </details>
+          <details class="sk">
+            <summary><span>Planejar</span><span class="tag tx">1 vez</span></summary>
+          </details>
+          <details class="sk">
+            <summary><span>Explicar o que fez</span><span class="tag tx">2 vezes</span></summary>
+          </details>
+        </section>
+
+        <section class="card" aria-labelledby="jog">
+          <h2 id="jog" style="margin-bottom:14px">Jogos publicados nesta semana</h2>
+          <div class="row" style="gap:16px;align-items:center;flex-wrap:wrap">
+            <div data-picture-slot style="width:160px;height:100px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ink-2)">Capa do jogo</div>
+            <div class="col" style="gap:4px;flex:1;min-width:200px"><b>Esconde-esconde no jardim</b><span class="small muted">Publicado na sexta, no Estúdio</span></div>
+            <div class="row" style="gap:8px"><a class="btn btn-s btn-sm" href="#">Jogar</a><a class="btn btn-q btn-sm" href="#">Imprimir o cartão do jogo</a></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="tst">
+          <div class="col" style="gap:4px;margin-bottom:6px"><h2 id="tst">Testes do diário</h2><span class="small muted">Quando algo não funcionava, o que o Theo achou e o que aconteceu.</span></div>
+          <table class="tbl">
+            <thead><tr><th>O que falhava</th><th>Hipótese</th><th>Resultado</th></tr></thead>
+            <tbody>
+              <tr><td>A porta não abria com a chave</td><td><span class="tag t-nv">Suponho</span> faltava o bloco “quando tocar”</td><td><span class="tag t-ok">Se confirmou</span></td></tr>
+              <tr><td>O contador passava de três</td><td><span class="tag t-nv">Vou verificar</span> a conta começa em um</td><td><span class="tag t-bl">Ainda vai testar</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <aside class="col" style="gap:20px">
+        <section class="card col" style="gap:10px;background:var(--familia-50);border-color:transparent;box-shadow:none" aria-labelledby="con">
+          <h3 id="con" style="color:var(--familia)">Para conversar</h3>
+          <p>Que ideia você quis colocar neste jogo?</p>
+          <p>O que precisou testar ou mudar para funcionar?</p>
+          <p>O que gostaria de experimentar na próxima versão?</p>
+        </section>
+        <section class="card col" style="gap:10px" aria-labelledby="tri">
+          <h3 id="tri">Trilha do Theo</h3>
+          <span class="small" style="color:var(--explorador);font-weight:800">Faixa Explorador</span>
+          <div class="bar"><i style="width:30%;background:var(--explorador)"></i></div>
+          <p class="small">3 de 10 · agora: <b>Cadê Todo Mundo?</b></p>
+        </section>
+        <section class="card col" style="gap:10px" aria-labelledby="tmp">
+          <div class="row" style="justify-content:space-between"><h3 id="tmp">Tempo nesta semana</h3><span class="small muted">4 de 7 dias</span></div>
+          <div class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:6%"></i><i style="height:70%"></i><i style="height:6%"></i><i style="height:55%"></i><i style="height:6%"></i><i style="height:80%;background:var(--explorador)"></i></div>
+          <div class="row xs muted" style="justify-content:space-between"><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span><span>seg</span><span>hoje</span></div>
+          <p class="small muted">Hoje 54 min de 1 h 30. <a href="CriancaLimites.dc.html">Mudar o limite</a></p>
+        </section>
+        <section class="card col" style="gap:8px" aria-labelledby="tot">
+          <h3 id="tot">No total</h3>
+          <div class="row small" style="justify-content:space-between"><span class="muted">Cursos concluídos</span><b>2</b></div>
+          <div class="row small" style="justify-content:space-between"><span class="muted">Em andamento</span><b>1</b></div>
+          <div class="row small" style="justify-content:space-between"><span class="muted">Entregas</span><b>5</b></div>
+          <div class="row small" style="justify-content:space-between"><span class="muted">Medalhas</span><b>4</b></div>
+        </section>
+        <section class="card row" style="justify-content:space-between;gap:12px">
+          <div class="col" style="gap:2px"><b>Resumo da semana por e-mail</b><span class="small muted">Toda segunda, para você.</span></div>
+          <button class="switch on" aria-label="Resumo por e-mail ligado"></button>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
